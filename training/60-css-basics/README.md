@@ -24,7 +24,7 @@
 
 - 1강의 `~/profile` 폴더, Live Preview, Prettier(저장할 때 정리)를 그대로 써요.
 - 시작 파일은 6강의 `index.html`이에요. 6강까지 따라 한 내 파일을 그대로 써요.
-- 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `~/profile` 폴더에 덮어써요.
+- 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `~/profile` 폴더에 덮어써요. 슬라이드 화면에는 메뉴가 세 개인데, 내 페이지에는 6강에서 더한 "메시지 보내기"까지 네 개예요. 규칙은 똑같이 써요.
 - 새로 설치할 것은 없어요.
 
 ## 구성
@@ -150,7 +150,7 @@ footer {
 <summary>파일 구조와 다시 만드는 법</summary>
 
 ```
-start/          6강이 끝난 모양(index.html과 그림)
+start/          6강이 끝난 모양(index.html, 메뉴에 이어진 페이지들, 그림)
 examples/
   profile/      6강의 프로필에 style.css를 더한 완성 모양
   cafe-site/    카페 하루 첫 페이지와 style.css

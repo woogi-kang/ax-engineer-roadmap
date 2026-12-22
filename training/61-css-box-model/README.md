@@ -25,7 +25,7 @@
 - 1강의 `~/profile` 폴더, Live Preview(`http://127.0.0.1:3000/index.html`), Prettier(저장할 때 정리)를 그대로 써요.
 - 7강에서 `index.html`의 `head`에 연결한 `style.css`를 이어서 써요. 7강의 글꼴과 색 규칙이 `style.css` 맨 위에 있으면 돼요.
 - 6강의 블록과 인라인, `header` `main` `article` `aside` `footer`를 이어서 써요. 규칙의 선택자로 이 태그 이름을 그대로 써요.
-- 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `~/profile` 폴더에 덮어써요. 7강이 끝난 모양이에요.
+- 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `~/profile` 폴더에 덮어써요. 7강이 끝난 모양이에요. 슬라이드 화면에는 메뉴가 세 개인데, 내 페이지에는 6강에서 더한 "메시지 보내기"까지 네 개예요. 규칙은 똑같이 써요.
 - 오늘 완성한 모양은 [examples/profile/style.css](examples/profile/style.css)예요.
 
 ## 구성
@@ -175,7 +175,7 @@ margin      바깥 여백: 색이 없고, 위아래는 겹쳐요
 <summary>파일 구조와 다시 만드는 법</summary>
 
 ```
-start/           7강이 끝난 모양(index.html, style.css, 그림)
+start/           7강이 끝난 모양(index.html, style.css, 메뉴에 이어진 페이지들, 그림)
 examples/
   profile/       오늘 완성한 프로필 페이지 (index.html은 7강이 끝난 그대로예요)
   cafe-site/     카페 하루, 같은 규칙에 색만 바꿈

@@ -619,7 +619,7 @@ W("why-class", o, "카페 하루 페이지예요. p 규칙으로 글자 색을 �
 CLS = SELC["class"]
 o = [sec("sel-class")] + head("선택자", "class 선택자: HTML의 class 이름 앞에 점(.)을 붙여요", K3)
 HT = ["<h1>김하늘</h1>", '<p class="hello">안녕하세요. AI 엔지니어를 꿈꾸는 김하늘이에요.</p>']
-ed1 = Ed(96, 196, 940, HT, fname="index.html", fs=24, tid="ed-c1", nums=[17, 18], lh=1.5, folder="profile")
+ed1 = Ed(96, 196, 940, HT, fname="index.html", fs=24, tid="ed-c1", nums=[18, 19], lh=1.5, folder="profile")
 o.append(ed1.html())
 ed2 = Ed(1080, 196, 744, [".hello {", "  color: tomato;", "}"], fname="style.css", fs=34, tid="ed-c2", lang="css", nums=[1, 2, 3])
 o.append(ed2.html())
@@ -643,7 +643,7 @@ W("sel-class", o, "class 선택자예요. HTML 태그에 class 속성으로 hell
 IDC = SELC["id"]
 o = [sec("sel-id")] + head("선택자", "id 선택자: 하나뿐인 id 이름 앞에는 샵(#)을 붙여요", K3)
 HT2 = ['<a href="index.html#contact">연락처</a>', '<h2 id="contact">연락처</h2>']
-ed1 = Ed(96, 196, 940, HT2, fname="index.html", fs=24, tid="ed-i1", nums=[14, 80], lh=1.5, folder="profile")
+ed1 = Ed(96, 196, 940, HT2, fname="index.html", fs=24, tid="ed-i1", nums=[14, 81], lh=1.5, folder="profile")
 o.append(ed1.html())
 ed2 = Ed(1080, 196, 744, ["#contact {", "  color: tomato;", "}"], fname="style.css", fs=34, tid="ed-i2", lang="css", nums=[1, 2, 3])
 o.append(ed2.html())
@@ -934,7 +934,7 @@ o = [sec("e-dot")] + head("오류와 함정", "점이 빠지거나 class 이름�
 for k, (ttl, ht, css, shot, bad) in enumerate([("점이 빠졌어요", '<p class="hello">안녕하세요.</p>', ["hello {", "  color: tomato;", "}"], "e-dot", "css"), ("class 이름이 틀렸어요", '<p class="helo">안녕하세요.</p>', [".hello {", "  color: tomato;", "}"], "e-class", "html")]):
     x = 96 + k * 900
     o.append(p(f"position:absolute;left:{x}px;top:196px;font-size:32px;font-weight:900;color:{RED}", ttl, rise(1 + k)))
-    e1 = Ed(x, 250, 828, [ht], fname="index.html", fs=26, tid=f"ed-d{k}a", nums=[18], attrs=rise(1 + k))
+    e1 = Ed(x, 250, 828, [ht], fname="index.html", fs=26, tid=f"ed-d{k}a", nums=[19], attrs=rise(1 + k))
     o.append(e1.html())
     e2 = Ed(x, 250 + e1.h + 16, 828, css, fname="style.css", fs=28, tid=f"ed-d{k}b", lang="css", nums=[1, 2, 3], attrs=rise(1 + k))
     o.append(e2.html())
