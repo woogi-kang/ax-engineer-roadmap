@@ -105,7 +105,7 @@ W("loop", o, "두 방법을 그림으로 나란히 놓아 봐요. 왼쪽 양방�
 o = [sec("table", bg="#FFFFFF")] + head(P5, "화면을 바꾸는 네 가지 방법을 한 표로")
 COLS = ["", "내가 적는 것", "고칠 곳은 누가 찾나요", "한 곳 빠뜨리기", "입력칸과 커서", "따로 필요한 것"]
 WID = [330, 300, 300, 260, 260, 278]
-ROWS = [("직접 고치기 (JS 8·9강)", IMP, [("고치는 순서", None), ("내가 기억", BAD), ("생겨요", BAD), ("그대로", GR), ("없어요", GR)]),
+ROWS = [("직접 고치기 (3쪽 방식)", IMP, [("고치는 순서", None), ("내가 기억", BAD), ("생겨요", BAD), ("그대로", GR), ("없어요", GR)]),
         ("jQuery", IMP, [("고치는 순서 (짧게)", None), ("내가 기억", BAD), ("생겨요", BAD), ("그대로", GR), ("jQuery 파일", None)]),
         ("통째로 다시 그리기", SLATE, [("화면 전체 설명", None), ("찾을 필요 없어요", GR), ("없어요", GR), ("사라져요", BAD), ("없어요", GR)]),
         ("React", DEC, [("화면 전체 설명", None), ("React가 비교", GR), ("없어요", GR), ("그대로", GR), ("빌드 도구, React", COST)])]
@@ -119,7 +119,7 @@ for k, (nm, c, cells) in enumerate(ROWS):
              + p(f"width:{WID[0]}px;flex:none;font-size:30px;font-weight:700;color:{c};padding-left:16px;box-sizing:border-box;line-height:1.3", e(nm))
              + "".join(p(f"width:{w}px;flex:none;font-size:27px;font-weight:{700 if cc else 400};color:{cc or INK};padding-left:16px;box-sizing:border-box;line-height:1.35", e(t)) for (t, cc), w in zip(cells, WID[1:])) + '</div>')
 o.append(p(f"position:absolute;left:96px;top:{y + 80 + 4 * 140 + 34}px;width:1728px;font-size:26px;color:{SUB}", "빨강은 1·3파트에서 실제로 본 문제, 초록은 그 문제가 없는 칸이에요"))
-W("table", o, "지금까지 본 네 가지 방법을 한 표로 모았어요. 직접 고치기와 jQuery는 고치는 순서를 적고, 고칠 곳을 내가 기억해야 해서 한 곳을 빠뜨리는 일이 생겨요. 1파트의 합계 버그예요. 통째로 다시 그리기는 화면 전체를 설명해서 빠뜨릴 일은 없지만, 3파트에서 본 것처럼 입력칸과 커서가 사라져요. React는 화면 전체를 설명하고 고칠 곳은 React가 비교로 찾아서, 두 문제가 모두 없어요. 대신 맨 오른쪽 칸처럼 빌드 도구와 React 파일이 따로 필요해요. 이 값은 6파트에서 봐요.")
+W("table", o, "지금까지 본 네 가지 방법을 한 표로 모았어요. 직접 고치기와 jQuery는 고치는 순서를 적고, 고칠 곳을 내가 기억해야 해서 한 곳을 빠뜨리는 일이 생겨요. 1파트의 합계 버그예요. 자바스크립트 9강 27쪽의 장바구니는 고치는 줄을 render 함수 하나에 모았으니 첫 줄보다 셋째 줄에 가까워요. 통째로 다시 그리기는 화면 전체를 설명해서 빠뜨릴 일은 없지만, 3파트에서 본 것처럼 입력칸과 커서가 사라져요. React는 화면 전체를 설명하고 고칠 곳은 React가 비교로 찾아서, 두 문제가 모두 없어요. 대신 맨 오른쪽 칸처럼 빌드 도구와 React 파일이 따로 필요해요. 이 값은 6파트에서 봐요.")
 
 o = [sec("map", bg="#FFFFFF")] + head(P5, "JS 8·9강 코드가 React 6~10강에서는 이렇게 바뀌었어요")
 MAP = [("데이터", "const cart = [];", "const [cart, setCart] = useState<Menu[]>([]);", "9강"),

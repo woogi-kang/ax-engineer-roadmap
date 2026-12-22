@@ -80,7 +80,7 @@ YB1 = max(e1.top + e1.h, b1.top + b1.h)
 o.append(p(f"position:absolute;left:96px;top:{YB1 + 70:.0f}px;width:1728px;font-size:40px;font-weight:700;line-height:1.4;color:{INK}",
            f'데이터(<span style="color:{STC}">cart</span>)를 바꾼 다음, 화면의 세 곳을 <span style="color:{IMP}">사람이 기억해서</span> 고쳐요', rise(4)))
 o.append(p(f"position:absolute;left:96px;top:{YB1 + 144:.0f}px;width:1728px;font-size:28px;color:{SUB}", "자바스크립트 8강의 querySelector, textContent, createElement, append와 9강의 addEventListener로 만든 장바구니예요", rise(4)))
-W("why", o, "자바스크립트 8강과 9강에서 배운 방법으로 만든 장바구니예요. 담기 버튼을 누르면 add 함수가 cart 배열에 메뉴를 넣어요. 그런데 데이터만 바꾸면 화면은 그대로라서, 화면의 세 곳을 직접 고쳐야 해요. ① 위쪽 배지의 잔 수, ② 장바구니 목록에 붙일 li, ③ 아래 합계예요. 버튼 하나에 고칠 곳 셋을 사람이 기억해서 적는 거예요. 지금은 잘 돌아가요. 문제는 기능을 하나 더 만들 때 생겨요." + PRET + SHOT)
+W("why", o, "자바스크립트 8강과 9강에서 배운 방법으로 만든 장바구니예요. 담기 버튼을 누르면 add 함수가 cart 배열에 메뉴를 넣어요. 그런데 데이터만 바꾸면 화면은 그대로라서, 화면의 세 곳을 직접 고쳐야 해요. ① 위쪽 배지의 잔 수, ② 장바구니 목록에 붙일 li, ③ 아래 합계예요. 버튼 하나에 고칠 곳 셋을 사람이 기억해서 적는 거예요. 자바스크립트 9강 27쪽에서는 이 줄들을 render 함수 하나에 모았는데, 여기서는 버튼마다 따로 적었어요. 한곳에 모으는 방법은 14쪽에서 봐요. 지금은 잘 돌아가요. 문제는 기능을 하나 더 만들 때 생겨요." + PRET + SHOT)
 
 o = [sec("why2")] + head(P1, "빼기를 만들다 한 곳을 빠뜨리면 화면끼리 말이 달라져요")
 a1 = line_of(REL, "function removeLast")
@@ -291,7 +291,7 @@ o.append(tag(1196, b4.top + b4.h + 46, "모카를 쳤는데 모만 남았어요"
 o.append(console(1196, b4.top + b4.h + 100, 628, [("info", "> document.activeElement", ""), ("info", f"<{SH['search-2']['active']}>", "")], 22, attrs=rise(3)))
 o.append(tag(1196, b4.top + b4.h + 300, "커서가 입력칸을 떠났어요", BAD, 3, 26, lead=False))
 o.append(why("innerHTML은 화면을 글자 한 번으로 통째로 다시 적어서, 고칠 곳을 기억하지 않아도 돼요", 1))
-W("redraw", o, "고칠 곳을 기억하기 싫으면 이렇게 생각할 수도 있어요. 데이터가 바뀔 때마다 화면 전체를 처음부터 다시 그리면 되잖아요. 실제로 그렇게 만든 메뉴 찾기예요. render 함수가 innerHTML로 입력칸과 목록을 글자 한 번에 다시 적어요. innerHTML은 자바스크립트 8강에서 이름만 본 기능으로, 요소 안을 HTML 글자로 통째로 바꿔요. 고칠 곳을 기억할 필요가 없으니 화면 = f(state)와 닮았어요. 그런데 입력칸에 모카를 쳐 보면 모만 남아요. 모를 치는 순간 render가 입력칸까지 새로 만들어서, 쓰던 입력칸이 사라지고 커서도 함께 사라져요. Console에서 document.activeElement를 보면 입력칸이 아니라 body예요. 카는 어디에도 들어가지 않았어요. 화면 전체를 매번 새로 만들면 느리기도 해요." + PRET + SHOT)
+W("redraw", o, "고칠 곳을 기억하기 싫으면 이렇게 생각할 수도 있어요. 데이터가 바뀔 때마다 화면 전체를 처음부터 다시 그리면 되잖아요. 실제로 그렇게 만든 메뉴 찾기예요. render 함수가 innerHTML로 입력칸과 목록을 글자 한 번에 다시 적어요. innerHTML은 자바스크립트 8강에서 이름만 본 기능으로, 요소 안을 HTML 글자로 통째로 바꿔요. 고칠 곳을 기억할 필요가 없으니 화면 = f(state)와 닮았어요. 자바스크립트 9강 27쪽의 render도 같은 생각인데, 거기서는 글자 두 줄만 고쳐서 문제가 없었어요. 여기서는 입력칸까지 다시 만들어요. 그래서 입력칸에 모카를 쳐 보면 모만 남아요. 모를 치는 순간 render가 입력칸까지 새로 만들어서, 쓰던 입력칸이 사라지고 커서도 함께 사라져요. Console에서 document.activeElement를 보면 입력칸이 아니라 body예요. 카는 어디에도 들어가지 않았어요. 이 화면은 모를 한 번에 넣어 찍었어요. 키보드로 한글을 직접 치면 첫 자음 ㅁ에서 이미 입력칸이 바뀌어 ㅁ만 남고 목록은 비어요. 화면 전체를 매번 새로 만들면 느리기도 해요." + PRET + SHOT)
 
 o = [sec("answer")] + head(P3, "React의 답: 설명은 통째로, 고치기는 조금만")
 o.append(card(96, 210, 700, 250, p(f"font-size:28px;font-weight:700;color:{DEC}", "통째로 다시 그리기에서 가져온 것")
