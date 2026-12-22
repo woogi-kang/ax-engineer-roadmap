@@ -370,10 +370,10 @@ scikit-learn 1.9.1
 첫 학습 학생의 공부시간: 4 시간
 표준화 값: 1.21
 
---- [3] 'from sklearn.linear_model import LogisticRegression\n\ny_score = df["score"]\nX_train, X_test, s_train, s_test = train_test_split(X, y_score, test_size=0.3, random_state=42)\nX_train_scaled = scaler.fit_transform(X_train)\n\nwrong = LogisticRegression(max_iter=1000)\nwrong.fit(X_train_scaled, s_train)\nprint("클래스 :", wrong.classes_)'
+--- [3] 'from sklearn.linear_model import LogisticRegression\n\ny_score = df["score"]\nXs_train, Xs_test, s_train, s_test = train_test_split(X, y_score, test_size=0.3, random_state=42)\nscaler_s = StandardScaler()\nXs_train_scaled = scaler_s.fit_transform(Xs_train)\n\nwrong = LogisticRegression(max_iter=1000)\nwrong.fit(Xs_train_scaled, s_train)\nprint("클래스 :", wrong.classes_)'
 클래스 : [47 52 60 73 76 77 87]
 
---- [4] 'new = pd.DataFrame([[4, 7, 5]], columns=X.columns)\nprint(wrong.predict(scaler.transform(new)))'
+--- [4] 'new = pd.DataFrame([[4, 7, 5]], columns=X.columns)\nprint(wrong.predict(scaler_s.transform(new)))'
 [52]
 
 === e-two: [0]만 적기
@@ -493,7 +493,7 @@ score               0.29   1.00
 1            2            7              20       0.502    True
 0            4            7               5       0.484   False
 3            3            8              15       0.475   False
-=== x-practice: 연습을 몇 번 더 하면
+=== x-practice: 문제를 몇 개 풀면
 --- [1] 'import pandas as pd\n\ndf = pd.DataFrame({\n    "study_hours":    [1, 2, 3, 4, 5, 2, 3, 5, 4, 1],\n    "sleep_hours":    [6, 8, 5, 7, 8, 5, 8, 6, 6, 8],\n    "practice_count": [10, 15, 20, 25, 30, 12, 28, 22, 32, 8],\n    "score":          [47, 58, 60, 76, 87, 49, 73, 77, 79, 52],\n})\n\nX = df[["study_hours", "sleep_hours", "practice_count"]]\ny = df["score"] >= 60\n\nprint(f"학생 {len(X)} 명, X : {X.shape[1]}개")\nprint(df[["score"]].assign(passed=y).head())'
 학생 10 명, X : 3개
    score  passed
@@ -512,13 +512,13 @@ score               0.29   1.00
 클래스 : [False, True]
 가중치 : [ 0.873 -0.37   0.877]
 
---- [4] 'for practice in range(5, 11):\n    one = pd.DataFrame([[4, 7, practice]], columns=X.columns)\n    p = model.predict_proba(scaler.transform(one))[0, 1]\n    print(f"연습 {practice:2}번: {p:.2%}", "합격" if p >= 0.5 else "불합격")'
-연습  5번: 48.37% 불합격
-연습  6번: 50.96% 합격
-연습  7번: 53.54% 합격
-연습  8번: 56.11% 합격
-연습  9번: 58.64% 합격
-연습 10번: 61.13% 합격
+--- [4] 'for practice in range(5, 11):\n    one = pd.DataFrame([[4, 7, practice]], columns=X.columns)\n    p = model.predict_proba(scaler.transform(one))[0, 1]\n    print(f"문제 {practice:2}개: {p:.2%}", "합격" if p >= 0.5 else "불합격")'
+문제  5개: 48.37% 불합격
+문제  6개: 50.96% 합격
+문제  7개: 53.54% 합격
+문제  8개: 56.11% 합격
+문제  9개: 58.64% 합격
+문제 10개: 61.13% 합격
 
 === x-range: 범위 밖 값
 --- [1] 'import pandas as pd\n\ndf = pd.DataFrame({\n    "study_hours":    [1, 2, 3, 4, 5, 2, 3, 5, 4, 1],\n    "sleep_hours":    [6, 8, 5, 7, 8, 5, 8, 6, 6, 8],\n    "practice_count": [10, 15, 20, 25, 30, 12, 28, 22, 32, 8],\n    "score":          [47, 58, 60, 76, 87, 49, 73, 77, 79, 52],\n})\n\nX = df[["study_hours", "sleep_hours", "practice_count"]]\ny = df["score"] >= 60\n\nprint(f"학생 {len(X)} 명, X : {X.shape[1]}개")\nprint(df[["score"]].assign(passed=y).head())'
@@ -543,9 +543,9 @@ score               0.29   1.00
      study_hours  sleep_hours  practice_count
 min          1.0          5.0             8.0
 max          5.0          8.0            32.0
---- [5] 'for practice in [8, 32, 60, 100]:\n    one = pd.DataFrame([[4, 7, practice]], columns=X.columns)\n    p = model.predict_proba(scaler.transform(one))[0, 1]\n    print(f"연습 {practice:3}번: {p:.2%}")'
-연습   8번: 56.11%
-연습  32번: 93.89%
-연습  60번: 99.64%
-연습 100번: 99.99%
+--- [5] 'for practice in [8, 32, 60, 100]:\n    one = pd.DataFrame([[4, 7, practice]], columns=X.columns)\n    p = model.predict_proba(scaler.transform(one))[0, 1]\n    print(f"문제 {practice:3}개: {p:.2%}")'
+문제   8개: 56.11%
+문제  32개: 93.89%
+문제  60개: 99.64%
+문제 100개: 99.99%
 

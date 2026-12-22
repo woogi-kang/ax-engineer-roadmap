@@ -167,13 +167,14 @@ print("=== e-cont: 점수를 그대로 y에", flush=True)
 run([DATA, SPLIT, '''from sklearn.linear_model import LogisticRegression
 
 y_score = df["score"]
-X_train, X_test, s_train, s_test = train_test_split(X, y_score, test_size=0.3, random_state=42)
-X_train_scaled = scaler.fit_transform(X_train)
+Xs_train, Xs_test, s_train, s_test = train_test_split(X, y_score, test_size=0.3, random_state=42)
+scaler_s = StandardScaler()
+Xs_train_scaled = scaler_s.fit_transform(Xs_train)
 
 wrong = LogisticRegression(max_iter=1000)
-wrong.fit(X_train_scaled, s_train)
+wrong.fit(Xs_train_scaled, s_train)
 print("클래스 :", wrong.classes_)''', '''new = pd.DataFrame([[4, 7, 5]], columns=X.columns)
-print(wrong.predict(scaler.transform(new)))'''])
+print(wrong.predict(scaler_s.transform(new)))'''])
 
 print("=== e-two: [0]만 적기", flush=True)
 run(BASE + ['''new = pd.DataFrame([[4, 7, 5]], columns=X.columns)
@@ -202,14 +203,14 @@ run(BASE + ['''print(df[["sleep_hours", "score"]].corr().round(2))''', '''for sl
 print("=== x-table: 비어 있던 셀 7", flush=True)
 run(BASE + [STUDENTS])
 
-print("=== x-practice: 연습을 몇 번 더 하면", flush=True)
+print("=== x-practice: 문제를 몇 개 풀면", flush=True)
 run(BASE + ['''for practice in range(5, 11):
     one = pd.DataFrame([[4, 7, practice]], columns=X.columns)
     p = model.predict_proba(scaler.transform(one))[0, 1]
-    print(f"연습 {practice:2}번: {p:.2%}", "합격" if p >= 0.5 else "불합격")'''])
+    print(f"문제 {practice:2}개: {p:.2%}", "합격" if p >= 0.5 else "불합격")'''])
 
 print("=== x-range: 범위 밖 값", flush=True)
 run(BASE + ['''X.describe().loc[["min", "max"]]''', '''for practice in [8, 32, 60, 100]:
     one = pd.DataFrame([[4, 7, practice]], columns=X.columns)
     p = model.predict_proba(scaler.transform(one))[0, 1]
-    print(f"연습 {practice:3}번: {p:.2%}")'''])
+    print(f"문제 {practice:3}개: {p:.2%}")'''])
