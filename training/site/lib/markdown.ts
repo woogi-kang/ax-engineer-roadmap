@@ -180,7 +180,8 @@ export async function renderReadme(relDir: string, opts: ReadmeOpts = { dropTitl
 export async function renderMarkdown(md: string, map: Mapper = (h) => h, plugins: Plugin[] = []) {
   let u = unified()
     .use(remarkParse)
-    .use(remarkGfm)
+    // "1~5번, 6~8번"처럼 범위를 적은 물결표가 취소선이 되지 않게 해요. 취소선은 ~~두 개~~로만 그어요
+    .use(remarkGfm, { singleTilde: false })
     .use(remarkRehype, { allowDangerousHtml: true })
     .use(rehypeRaw)
     .use(rehypeSlug)

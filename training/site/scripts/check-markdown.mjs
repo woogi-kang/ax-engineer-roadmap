@@ -37,7 +37,8 @@ function markdown(target) {
     .flatMap((entry) => markdown(path.join(target, entry.name)));
 }
 
-const parser = unified().use(remarkParse).use(remarkGfm);
+// 물결표 하나는 취소선으로 읽지 않아요(lib/markdown.ts와 같아요)
+const parser = unified().use(remarkParse).use(remarkGfm, { singleTilde: false });
 /** 문단의 글자만 이어요. 코드와 링크는 한 글자로 바꿔서 파이썬의 ** 를 굵게 표시로 잘못 보지 않게 해요. */
 const plain = (node) => node.type === "text" ? node.value
   : node.type === "inlineCode" || node.type === "html" ? "x"
