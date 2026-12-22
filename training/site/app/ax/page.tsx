@@ -232,7 +232,7 @@ export default function Ax() {
                 실행 방법과 랩별 테스트 수는 <Link href="/ax/setup/">실습 환경 준비</Link>에 모았어요. API 키나 GPU 없이 기본 <code>mock</code> 모드로 돌아가요.
               </p>
               <pre className="ax-code-cmd">
-                <code>{`cd labs && pytest                  # 105 tests (레퍼런스 구현)
+                <code>{`cd labs && pytest                  # 109 tests (레퍼런스 구현)
 AX_LAB_TARGET=starter pytest       # TODO 직접 구현하며 통과
 cd .. && pytest skills/tests capstone/tests  # 33 tests`}</code>
               </pre>

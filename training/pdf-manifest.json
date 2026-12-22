@@ -18,7 +18,7 @@
     "htmlSha256": "45d26ae368d6d3e067431ab6d146d65727e0f94068fe99a9a6a748f5a910badc"
   },
   "07-git-restore-stash/git-restore-stash-slides.pdf": {
-    "htmlSha256": "fd16c49219ce0424c63a0d9c2cfe1c6d99120a24c6355558051983146402066d"
+    "htmlSha256": "4ce196e9372b9925d466c5ee7f75e26d2d44bcb105856fa8412877d11d8e0df8"
   },
   "08-git-merge-ways/git-merge-ways-slides.pdf": {
     "htmlSha256": "2867fd4916456287c50d81434197aaf86ace9209f825d3a6c6780ebdb5824be8"
@@ -30,7 +30,7 @@
     "htmlSha256": "d5a93ff0aa4d7161798946f2680ce841a9a77113afcd4e6ac22b6af5ca651d6a"
   },
   "11-gh-cli/gh-cli-slides.pdf": {
-    "htmlSha256": "5c8ac4917441fa85b7920457cf9267679bff958dd08706d4fddf9bd5b20c2293"
+    "htmlSha256": "94428713bad13589562553512e5e58de9f1b566017632121676df50a2543075b"
   },
   "12-python-basics/python-basics-slides.pdf": {
     "htmlSha256": "dbc32143ad00f22845d00613f3beb206118c5c388ee5221ec2a991f5decff486"
@@ -96,13 +96,13 @@
     "htmlSha256": "271dcf6fdfafe4ffe98b5aa576875382e84cd72872cb0161c167fd81c2bb807b"
   },
   "33-docker-mysql/docker-mysql-slides.pdf": {
-    "htmlSha256": "96e0a7346dd11deac58fd157a41a900ceb246a8060f0c6401f0673e0ee3e9245"
+    "htmlSha256": "d3dfbfe4a41490415e96f185112a98683c347f6be3e660b774974f2ac1d0cf36"
   },
   "34-docker-postgres/docker-postgres-slides.pdf": {
-    "htmlSha256": "58b2fafc199be87ad83958c5c1e26903c91d3275611bcdcd53c97bf5c844e7e1"
+    "htmlSha256": "052e60b2dcf9bf9dd760d3c5837261c77d958324abb050efba749d230b950ef1"
   },
   "35-docker-cli/docker-cli-slides.pdf": {
-    "htmlSha256": "b51ecc087f88481e992f5798bfb217985cef41c5253f1f60683c81943bd33762"
+    "htmlSha256": "145c26e9e82a9944fba18f1b04ffa32f43a6bf8bff6965279d39a5af0557ee28"
   },
   "36-sql-basics/sql-basics-slides.pdf": {
     "htmlSha256": "fa7cb5395e66766037ed5cd85e6c28b4b1fd99e667b4939be488143f088dc852"
@@ -282,7 +282,7 @@
     "htmlSha256": "77f11dc14224f6fd366b00cecb9e2c889e63fbf1d07c0e76a8ff4b6ba9a4d2a3"
   },
   "extras/agent-harness/agent-harness-slides.pdf": {
-    "htmlSha256": "43a32b50448a434182e1d9708dcf5977c5ff108017618787aace29ae7109ac8d"
+    "htmlSha256": "c47f71f71e7aecfc1b99caa83ab6632256bcb09438cac03d6d806185fe186069"
   },
   "100-next-cache/next-cache-slides.pdf": {
     "htmlSha256": "653cd03a0705e2bfcfdd2104b118b55d62d6c37a2d7ca0cae15135c10ac47982"
@@ -291,10 +291,10 @@
     "htmlSha256": "e51701ea57437df0629d03b25f26c0926bfea77d43f07d395bc66ca399069694"
   },
   "102-next-assets-env/next-assets-env-slides.pdf": {
-    "htmlSha256": "a4fdb600e6c229b65a4281c2910968d8e0307dae2b23dfb5aafd1ee6cc689838"
+    "htmlSha256": "c003b2328f745170f3d874b3aeae3742bcda53e43b636ab0bafccc108d798fd0"
   },
   "103-next-deploy/next-deploy-slides.pdf": {
-    "htmlSha256": "cd11a9da5f887c50732bf9d89b1fcb51c992c08d05b770c421bb32a928cb04a6"
+    "htmlSha256": "18f6b57ef9f910ac234d3f68609495f312f7e7e703b0b60158ca76e33ce6fd4b"
   },
   "104-next-server-actions/next-server-actions-slides.pdf": {
     "htmlSha256": "a31c61cadb05bf208437e55c8ea15e124cc4d4675d8a547f64dcd5dfc64cdcad"
@@ -306,7 +306,7 @@
     "htmlSha256": "cf93a4d3d635675d72be157699b8ac6ec236de1dc6f0517f909a56a61dfe17c9"
   },
   "107-next-http/next-http-slides.pdf": {
-    "htmlSha256": "cc8c18be9a45129479e7a5531117e8159193585c6be85bbe1ea38a366050c756"
+    "htmlSha256": "99dff4e9a62e16b9b998294f218454f32eb40cc5f7336565bbb4b52e1cb10f4c"
   },
   "108-next-url-state/next-url-state-slides.pdf": {
     "htmlSha256": "7f9fc35f7c90d17d08758e6bbfc742a365e35212be8eec54c9a0eaaaa2e599f2"
@@ -321,19 +321,19 @@
     "htmlSha256": "12f46540853b0dddafa88e17c4c43288636d5a448614d02ac172dcc4671ad3dc"
   },
   "112-next-cafe-order/next-cafe-order-slides.pdf": {
-    "htmlSha256": "6a34d19acd621c73734d5baeec765466715cc3f8dbe2a0181e24599bbc471d74"
+    "htmlSha256": "b52ed64b305cf612a76f49e2a644b2aec8a9b894093f5ebfd68c7b5ff1ce3818"
   },
   "113-supabase-intro/supabase-intro-slides.pdf": {
     "htmlSha256": "301ddb6850f9950b4047763f16a080093f14d6ad3727c1b4ce8aa51e9428b5b1"
   },
   "114-supabase-database/supabase-database-slides.pdf": {
-    "htmlSha256": "4a3b827092e3dca751c601b49b216b05d09037bbb3cfbc7af583c872a1a551c8"
+    "htmlSha256": "074107d914a928534bc63e275d04bc5353d344158599a6328f54acfd39dfe921"
   },
   "115-supabase-auth/supabase-auth-slides.pdf": {
-    "htmlSha256": "f00cc97b57d4e7abefe4af35ea4a797ddeda435113bfdc94663a8206fedc8f75"
+    "htmlSha256": "aed5230fda532bb9bced87ad2575582b4411bbd14eda608f63bc061a7d08559e"
   },
   "116-supabase-storage/supabase-storage-slides.pdf": {
-    "htmlSha256": "365185285141d366e9452fedd44843dbf9081590f5523712e1a49a7cdb9a3114"
+    "htmlSha256": "917efd0c26466c483b528d63212ae1feaca34a633fb1b43751c34563ac5d1c93"
   },
   "117-firebase-intro/firebase-intro-slides.pdf": {
     "htmlSha256": "550e5523d16782ad622c16a787eea2ed287ba7da480a79a32ced4105ceb9de4d"
@@ -342,13 +342,13 @@
     "htmlSha256": "fb599c3cbab6ae9f75759b59c3499499806463f9f6f50611d31fbb5a5eef6ac0"
   },
   "119-firebase-auth/firebase-auth-slides.pdf": {
-    "htmlSha256": "dce880f0810bc4bc9dad28db9a2f2e01b638883c51c5687fe5aee4d60cc84252"
+    "htmlSha256": "b3e04f5101c92b25a3f549e6ceeb8a612151fc2433eda4db6e1a411a8371dbc1"
   },
   "120-firebase-realtime/firebase-realtime-slides.pdf": {
-    "htmlSha256": "ea4b48c6039805d5e9890975b82e321868f74fed1f3a652d73e5e957bec28c76"
+    "htmlSha256": "45efb054ad2c8d7d5a534e32f015e67d8b851ee9c09591b89409d46629ed9430"
   },
   "121-team-repo-setup/team-repo-setup-slides.pdf": {
-    "htmlSha256": "243b5a9359cee449c2132e9e1842c70ddcd1e42e2fc6423ed16199e1a3fabc0e"
+    "htmlSha256": "8eb5f3c4ed5b0d34249f2a7af2d7264e5612b78fbc26ce67b408085fdb821ef5"
   },
   "122-pr-review/pr-review-slides.pdf": {
     "htmlSha256": "171c3f07ee542e3a43db689cc1316a36705c931de2e6a67f4b0207afd08fbed2"
@@ -363,7 +363,7 @@
     "htmlSha256": "01f45fe6d5595fa65c7b6b34c2c55578589ba730b99f842f3f7ec529d55a16cd"
   },
   "126-undo-after-push/undo-after-push-slides.pdf": {
-    "htmlSha256": "81d531c61008edf3fae9525262410b931f2408685ac07b649a7801dfb8fb8d18"
+    "htmlSha256": "15b5f74e9cacbdf0910e36baa0455ba16b2151b9d28e8ff50c36554e1fa0f429"
   },
   "127-history-search/history-search-slides.pdf": {
     "htmlSha256": "7b12134e03caa128e4df65ea632e0e9e933f36d55ab3576ab8f1da8bacdfcdcc"
@@ -447,7 +447,7 @@
     "htmlSha256": "64dc99ec34158aa84bb8a05cb20a3c1fb902f58c980c0668d4c537dafba36114"
   },
   "154-mcp-why/mcp-why-slides.pdf": {
-    "htmlSha256": "8b27c38939b2fe2f9bdea88b512139fd2e94b2e38a7e7a3a9cca42fb0b252cb9"
+    "htmlSha256": "ffa98ecd405e8419f7aa4538de1cb4d4cc5d34bdaffb6e8da8241bb5d713500d"
   },
   "155-mcp-server/mcp-server-slides.pdf": {
     "htmlSha256": "306a6789a111d74b09ffdf68ff44151aeba5692a47ea5d24d7469923fc7c0031"
@@ -456,7 +456,7 @@
     "htmlSha256": "24489860076792157321cf5c9e174823c15025944135bdfdbc45d1ab6e441329"
   },
   "157-mcp-client-security/mcp-client-security-slides.pdf": {
-    "htmlSha256": "6173d44d6d1f35be2de20ab02f90282bd8bf71304dab15a5827f5337bdbc7779"
+    "htmlSha256": "74278523aa4b8124a485bdce09dc0c51ab887e0764fff770a13787ac8f25fa30"
   },
   "158-why-framework/why-framework-slides.pdf": {
     "htmlSha256": "0f7f564b43296433a444ec72f62e8f0c27a8b5d9657521af53812633ff53a7a9"
@@ -483,13 +483,13 @@
     "htmlSha256": "1170888031b1ad571f62457c41bf68aebe423601de1bdbbeca6858cf39ce9931"
   },
   "166-harness-rules/harness-rules-slides.pdf": {
-    "htmlSha256": "5ad17713d1d5c10a6347cb18f0d3d73be25ac11e5408269185e95e4926216674"
+    "htmlSha256": "d856aed3afa9d668c6042ba352a6536793d8fe20e223a96f15a16414d65ba1ac"
   },
   "167-harness-skills-hooks/harness-skills-hooks-slides.pdf": {
-    "htmlSha256": "a7ae404ca25cb0d3b1ad8017ff956081520be26fd85acce81952fd0a4969b04e"
+    "htmlSha256": "92605493d0c443020ba09128bbd1582fbc9e078e1f7dce6085d1979a65124715"
   },
   "168-harness-in-code/harness-in-code-slides.pdf": {
-    "htmlSha256": "ea86ddf2defb377981a07b806ffde8c9b36e55a18e7fed16d16ebd314f71d029"
+    "htmlSha256": "ebb599b8545f8d6d4269f87522d898b02a64405234c2dfdae8cecc06f15e1185"
   },
   "169-subagents/subagents-slides.pdf": {
     "htmlSha256": "aa03815086a44335e6d263b77a2dd47f1bd069f7e6db0198f7f09345dd97d1c5"

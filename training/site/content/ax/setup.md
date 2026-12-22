@@ -35,7 +35,7 @@ pytest
 
 Windows PowerShell에서는 `source .venv/bin/activate` 대신 `.venv\Scripts\Activate.ps1`을 실행해요.
 
-레퍼런스 구현(`solution/`)을 대상으로 105개 테스트가 실행돼요. 끝에 `105 passed`가 나오면 준비가 끝난 거예요. 테스트 수는 2026-12-19에 저장소 테스트 코드로 셌어요.
+레퍼런스 구현(`solution/`)을 대상으로 109개 테스트가 실행돼요. 끝에 `109 passed`가 나오면 준비가 끝난 거예요. 테스트 수는 2026-12-22에 저장소 테스트 코드로 셌어요.
 
 직접 구현할 때는 환경 변수 `AX_LAB_TARGET=starter`를 붙여요. 같은 테스트가 `starter/` 코드를 대상으로 돌아가요. `starter/`에는 직접 채울 자리가 `TODO` 주석으로 비어 있어서, 처음에는 테스트가 실패하는 게 정상이에요.
 
@@ -95,7 +95,7 @@ pytest skills/tests capstone/tests
 
 ## Tier 2 · 엔지니어링 트랙
 
-1. 위 2절 명령으로 `105 passed`를 확인해요.
+1. 위 2절 명령으로 `109 passed`를 확인해요.
 2. `AX_LAB_TARGET=starter pytest 01-discovery/tests`를 실행하고, 실패한 테스트 이름 8개를 기록해요. 다음 강의에서 이 목록을 하나씩 지워요.
 
 ---

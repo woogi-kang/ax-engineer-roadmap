@@ -94,7 +94,7 @@ export const axSlides: Record<string, AxSlide[]> = {
       kind: "cover",
       title: "실습 환경 준비",
       subtitle: "API 키와 GPU 없이 코드 랩을 mock 모드로 한 번 통과시켜요.",
-      points: ["Tier 1과 Tier 2", "pytest 105개", "starter로 직접 구현"],
+      points: ["Tier 1과 Tier 2", "pytest 109개", "starter로 직접 구현"],
     },
     {
       kind: "compare",
@@ -114,11 +114,11 @@ export const axSlides: Record<string, AxSlide[]> = {
     {
       kind: "steps",
       kicker: "첫 실행",
-      title: "네 단계로 105개 테스트를 확인해요",
+      title: "네 단계로 109개 테스트를 확인해요",
       steps: [
         { step: "01", title: "저장소 받기", desc: "git clone으로 받고 labs 폴더로 이동해요." },
         { step: "02", title: "pytest 설치", desc: "가상 환경을 만들고 그 안에 pytest를 설치해요." },
-        { step: "03", title: "레퍼런스 실행", desc: "pytest를 치고 105 passed를 확인해요." },
+        { step: "03", title: "레퍼런스 실행", desc: "pytest를 치고 109 passed를 확인해요." },
         { step: "04", title: "starter로 바꾸기", desc: "AX_LAB_TARGET=starter를 붙여 실패 목록을 기록해요." },
       ],
     },

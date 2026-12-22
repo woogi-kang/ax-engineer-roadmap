@@ -1,6 +1,6 @@
 import ChoiceDemo, { type ChoiceItem } from "./ChoiceDemo";
 
-// 테스트 수는 2026-12-19에 labs/*/tests의 테스트 함수와 매개변수로 셌어요. 합계 105개예요.
+// 테스트 수는 2026-12-22에 labs/*/tests의 테스트 함수와 매개변수로 셌어요. 합계 109개예요.
 const labs: [string, string, number][] = [
   ["01-discovery", "AX 엔지니어의 역할", 8],
   ["02-process-redesign", "업무 분석과 재설계", 24],
@@ -10,7 +10,7 @@ const labs: [string, string, number][] = [
   ["06-enterprise-rag", "사내 지식 시스템", 10],
   ["07-agents-and-mcp", "AI 에이전트와 도구 호출", 9],
   ["08-hitl-workflows", "워크플로우 설계", 9],
-  ["09-enterprise-security", "기업 환경과 보안", 10],
+  ["09-enterprise-security", "기업 환경과 보안", 14],
   ["10-llmops-operations", "AX 서비스 운영", 9],
 ];
 
@@ -26,5 +26,5 @@ const items: ChoiceItem[] = labs.map(([dir, lesson, tests]) => ({
 }));
 
 export default function Setup() {
-  return <ChoiceDemo id="setup" prompt="실행할 코드 랩을 골라 보세요" items={items} footnote="labs 폴더에서 실행해요. 전체 105개는 인자 없이 pytest를 치면 돼요." />;
+  return <ChoiceDemo id="setup" prompt="실행할 코드 랩을 골라 보세요" items={items} footnote="labs 폴더에서 실행해요. 전체 109개는 인자 없이 pytest를 치면 돼요." />;
 }

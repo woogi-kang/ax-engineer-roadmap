@@ -95,7 +95,7 @@ export default function Home() {
       title: "AX 엔지니어링",
       badge: `이론 ${lessons.length}강 + 실습 ${practiceTotal}종`,
       text: "반복 업무를 분석하고 자동화·로컬 LLM·RAG·에이전트·보안·운영까지 테스트 코드로 검증해요.",
-      tags: ["v0.1–v1.0", "슬라이드·도해", "labs 105 tests", "로컬 LLM·RAG"],
+      tags: ["v0.1–v1.0", "슬라이드·도해", "labs 109 tests", "로컬 LLM·RAG"],
       cta: "AX 엔지니어링 허브 보기",
       featured: true,
       Icon: Layers,

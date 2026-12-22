@@ -69,7 +69,7 @@ Beauty/D2C VOC의 합성 입력 16건은 공개 데모의 재현 범위다. P1�
 | P1. 안전한 보조 도구 | [`01-discovery`](../labs/01-discovery/README.md), [`04-llm-engineering-eval`](../labs/04-llm-engineering-eval/README.md), [`06-enterprise-rag`](../labs/06-enterprise-rag/README.md) | [`capstone/`](../capstone/README.md) (최신본 인덱싱·출처 표시) |
 | P2. 담당자 승인 워크플로우 | [`02-process-redesign`](../labs/02-process-redesign/README.md), [`08-hitl-workflows`](../labs/08-hitl-workflows/README.md) | [`capstone/`](../capstone/README.md) (`legal`/`exec` 승인·반려 큐) |
 | P3. 샌드박스 통합 | [`03-reliable-automation`](../labs/03-reliable-automation/README.md), [`07-agents-and-mcp`](../labs/07-agents-and-mcp/README.md), [`09-enterprise-security`](../labs/09-enterprise-security/README.md) | [`skills/kr-public-api`](../skills/kr-public-api/SKILL.md) (Replay/Live 이중 모드) |
-| P4. 운영 파일럿 / 시뮬레이션 | [`05-local-llm-serving`](../labs/05-local-llm-serving/README.md), [`10-llmops-operations`](../labs/10-llmops-operations/README.md) | [`labs/README.ko.md`](../labs/README.ko.md) (`pytest` 80 tests) |
+| P4. 운영 파일럿 / 시뮬레이션 | [`05-local-llm-serving`](../labs/05-local-llm-serving/README.md), [`10-llmops-operations`](../labs/10-llmops-operations/README.md) | [`labs/README.ko.md`](../labs/README.ko.md) (`pytest` 109 tests) |
 | P5. 두 번째 업무 재사용 | [`labs/shared/eval_runner.py`](../labs/shared/eval_runner.py) | [`skills/hwpx-kit`](../skills/hwpx-kit/SKILL.md), [`skills/kr-public-api`](../skills/kr-public-api/SKILL.md), [`capstone/`](../capstone/README.md) |
 
 ## 모든 프로젝트의 공통 제출물
