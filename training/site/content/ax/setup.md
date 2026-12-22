@@ -40,7 +40,7 @@ Windows에서는 Git Bash(Git을 설치하면 함께 깔리는 터미널)를 열
 | `python3 -m venv .venv` | `python -m venv .venv` |
 | `source .venv/bin/activate` | `source .venv/Scripts/activate` |
 
-레퍼런스 구현(`solution/`)을 대상으로 105개 테스트가 실행돼요. 끝에 `105 passed`가 나오면 준비가 끝난 거예요. 테스트 수는 2026-12-19에 저장소 테스트 코드로 셌어요.
+레퍼런스 구현(`solution/`)을 대상으로 114개 테스트가 실행돼요. 끝에 `114 passed`가 나오면 준비가 끝난 거예요. 테스트 수는 2026-12-23에 저장소 테스트 코드로 셌어요.
 
 직접 구현할 때는 환경 변수 `AX_LAB_TARGET=starter`를 붙여요. 같은 테스트가 `starter/` 코드를 대상으로 돌아가요. `starter/`에는 직접 채울 자리가 `TODO` 주석으로 비어 있어서, 처음에는 테스트가 실패하는 게 정상이에요.
 
@@ -62,7 +62,7 @@ pytest 01-discovery/tests
 Remove-Item Env:AX_LAB_TARGET
 ```
 
-첫 줄에서 정한 값은 PowerShell 창을 닫을 때까지 남아요. 마지막 줄로 지우지 않으면 다음에 치는 `pytest`도 `starter/`를 대상으로 돌아서 `105 passed`가 나오지 않아요.
+첫 줄에서 정한 값은 PowerShell 창을 닫을 때까지 남아요. 마지막 줄로 지우지 않으면 다음에 치는 `pytest`도 `starter/`를 대상으로 돌아서 `114 passed`가 나오지 않아요.
 
 뒤 강의에서 `AX_LAB_TARGET=starter`로 시작하는 명령을 만나면 여기처럼 세 줄로 나눠 쳐요. `AX_PROVIDER=ollama AX_MODEL=...`처럼 값이 둘이면 한 줄에 하나씩 정하고, 끝나면 하나씩 지워요.
 
@@ -125,7 +125,7 @@ pytest skills/tests capstone/tests
 
 ## Tier 2 · 엔지니어링 트랙
 
-1. 위 2절 명령으로 `105 passed`를 확인해요.
+1. 위 2절 명령으로 `114 passed`를 확인해요.
 2. `AX_LAB_TARGET=starter pytest 01-discovery/tests`를 실행하고(PowerShell은 2절의 세 줄), 실패한 테스트 이름 8개를 기록해요. 다음 강의에서 이 목록을 하나씩 지워요.
 
 ---

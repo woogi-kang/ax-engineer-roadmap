@@ -35,12 +35,12 @@
 
 ## 빠른 시작 (외부 패키지·API 키 없이 1분 안에 실행)
 
-모든 랩은 Python 3.11+ 표준 라이브러리와 `pytest`만으로 동작한다. Lab 04는 기본 `mock` 모드를 제공하며(`shared/providers.py`로 `ollama`/`openai`/`anthropic`/`gemini` 선택 가능), API 키나 GPU 없이도 전체 109개 테스트를 즉시 실행할 수 있다.
+모든 랩은 Python 3.11+ 표준 라이브러리와 `pytest`만으로 동작한다. Lab 04는 기본 `mock` 모드를 제공하며(`shared/providers.py`로 `ollama`/`openai`/`anthropic`/`gemini` 선택 가능), API 키나 GPU 없이도 전체 114개 테스트를 즉시 실행할 수 있다.
 
 ```bash
 cd labs
 
-# 1) 전체 10개 랩 레퍼런스 구현(solution) 일괄 검증 (109 tests)
+# 1) 전체 10개 랩 레퍼런스 구현(solution) 일괄 검증 (114 tests)
 pytest
 
 # 2) 특정 랩을 직접 구현할 때 (starter 모드: TODO를 채워 테스트를 하나씩 통과)

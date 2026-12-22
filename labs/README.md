@@ -35,12 +35,12 @@ Every module shares the same workflow problem and architecture, branching by rol
 
 ## Quickstart (Runs in Under 1 Minute — No API Keys or GPU Required)
 
-All 10 labs run with **Python 3.11+ standard library and `pytest` only** (zero third-party runtime dependencies). Lab 04 defaults to deterministic `mock` mode (with optional `ollama`, `openai`, `anthropic`, and `gemini` providers in `shared/providers.py`), so all **109 tests** run offline.
+All 10 labs run with **Python 3.11+ standard library and `pytest` only** (zero third-party runtime dependencies). Lab 04 defaults to deterministic `mock` mode (with optional `ollama`, `openai`, `anthropic`, and `gemini` providers in `shared/providers.py`), so all **114 tests** run offline.
 
 ```bash
 cd labs
 
-# 1) Verify all 10 reference solutions at once (109 tests)
+# 1) Verify all 10 reference solutions at once (114 tests)
 pytest
 
 # 2) Implement a lab yourself (starter mode: fill in TODOs to turn tests green)
