@@ -172,22 +172,23 @@ R = "status is None or status >= 500 or status in (408, 429)"
 cell("which", "python", "which", P4, "다시 보낼 것만 고르기", W, W.replace("status is None or status >= 400", R),
      [W.replace("status is None or status >= 400", "status is None or status >= 500"), W.replace("status is None or status >= 400", "status >= 500 or status in (408, 429) or status is None")],
      "고쳐 보는 칸이에요. 지금은 400과 422도 다시 보내요. return 줄을 고쳐 앞의 네 개만 다시 보내게 해요. status is None을 맨 앞에 두지 않으면 오류가 나요. None은 숫자와 견줄 수 없어요.")
-L = '''def send(order, tries=4):
+L = '''def send(key, order, tries=4):
     wait = 1
     for n in range(1, tries + 1):
-        status = post_order("k-1", order)
+        status = post_order(key, order)
         print(f"{n}번째: {status}")
         if status == 201:
             return status, n
         print(f"  길어야 {wait}초 쉬어요")
         wait = wait * 2
 
-status, n = send({"menuId": 1, "qty": 2})
-print(f"{n}번 보내고 끝: {status}")'''
+for key, menu_id in (("k-1", 1), ("k-2", 3)):
+    status, n = send(key, {"menuId": menu_id, "qty": 2})
+    print(f"{key} {n}번 보내고 끝: {status}")'''
 cell("stop", "python", "loop", P4, "네 번째에도 안 되면 결과를 돌려주고 끝내기", L, L.replace("if status == 201:", "if n == tries or status == 201:"),
-     [L.replace("if status == 201:", "if n == tries and status == 201:"), L.replace("if status == 201:", "if n > tries or status == 201:")],
-     "고쳐 보는 칸이에요. 가짜 서버는 503만 보내요. 네 번을 다 쓰면 쉬지 않고 바로 결과를 돌려주게 if 줄을 고쳐요. 실제로 쉬는 time.sleep은 빼 뒀어요.",
-     SERVER + "\nanswers[:] = [503] * 10")
+     [L.replace("if status == 201:", "if n == tries and status == 201:"), L.replace("if status == 201:", "if n > tries or status == 201:"), L.replace("if status == 201:", "if n == tries:")],
+     "고쳐 보는 칸이에요. 가짜 서버는 k-1에는 두 번째에 201을 보내고, k-2에는 503만 보내요. 네 번을 다 쓰면 쉬지 않고 바로 결과를 돌려주게 if 줄을 고쳐요. 201이면 그 자리에서 끝나는 것은 그대로예요. 실제로 쉬는 time.sleep은 빼 뒀어요.",
+     SERVER + "\nanswers[:] = [503, 201] + [503] * 10")
 
 # ---- 5. 끝까지 안 된 주문 모으기
 U = """INSERT INTO dead_letter (idem_key, body, reason, tries)
