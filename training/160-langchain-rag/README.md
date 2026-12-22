@@ -43,7 +43,7 @@ docker start vdb
 | 1 · 들어가기 | 3~4 | RAG 4강 코드 다시 보기, 부품 세 개(저장소, 리트리버, 체인) |
 | 2 · 넣기 | 5~7 | `store.py`의 연결과 표 만들기, `Document`, `add_documents` |
 | 3 · 표 열어 보기 | 8~10 | `\d lc_chunks`, `SELECT`로 읽은 줄, RAG 4강 표와 비교 |
-| 4 · 찾기 | 11~15 | `similarity_search_with_score`, RAG 4강과 같은 거리, 애기 질문, `filter`와 `WHERE`, 칸이 아닌 꼬리표로 거르기 |
+| 4 · 찾기 | 11~15 | `similarity_search_with_score`, RAG 4강과 같은 거리, 애기 질문, `filter`와 `WHERE`, `Document`에 넣지 않은 꼬리표로 거르기 |
 | 5 · 답하기 | 16~20 | `as_retriever`, 자료 칸 만들기, 모델이 받는 글, 네 질문의 답, 해요체 이탈 |
 | 6 · 비교와 오류 | 21~23 | RAG 과목 코드와 나란히, 표 없음, `vdb` 꺼짐 |
 | 7 · 실제 상황 | 24~25 | 저장소 바꿔 끼우기(`InMemoryVectorStore`), 손으로 짠 SQL이 나은 때 |
@@ -66,11 +66,30 @@ docker start vdb
 
 ## 실습
 
-이 강의 폴더의 [src](./src)와 [data](./data)를 프로젝트 폴더에 복사해요. `data/manual`과 `src/chunks.py`는 RAG 5강과 같아요.
+이 강의는 `llm-cafe`에 이어 하지 않고 프로젝트를 새로 만들어요. RAG 과목에서 `llm-cafe`에 넣은 `pgvector`는 0.5.1인데, `langchain-postgres` 0.0.19는 0.4보다 낮은 판만 받아요. `llm-cafe`에서 설치하면 `No solution found when resolving dependencies` 오류로 멈춰요. `llm-cafe` 안에서 `uv init`을 해도 두 프로젝트가 묶여서 같은 오류가 나니, 홈 폴더로 나온 뒤 만들어요.
 
 ```bash
-uv add langchain langchain-ollama langchain-postgres "psycopg[binary]"
+cd ~
+uv init --no-package langchain-rag
+cd langchain-rag
+uv add "langchain==1.7.0" "langchain-ollama==1.2.0" "langchain-postgres==0.0.19" "psycopg[binary]"
 ```
+
+파일은 RAG 과목과 같은 모양으로 둬요. 이 강의 폴더의 [src](./src)와 [data](./data)를 통째로 받아 `langchain-rag` 안에 나란히 넣어요. `data/manual`과 `src/chunks.py`는 RAG 5강과 같아요.
+
+```
+langchain-rag/
+├── data/
+│   └── manual/        매뉴얼 여섯 개
+└── src/
+    ├── chunks.py      매뉴얼을 조각으로 나눠요
+    ├── store.py       연결, 표 만들기, 저장소 열기
+    ├── load.py        조각 넣기 (실습 1)
+    ├── search.py      찾기 (실습 3)
+    └── rag_chain.py   리트리버로 답하기 (실습 4)
+```
+
+명령은 `src` 안으로 들어가지 않고 `langchain-rag` 폴더에서 `uv run src/파일.py`로 쳐요. `chunks.py`가 `src`의 한 칸 위에서 `data/manual`을 찾아서, 파이썬 파일만 꺼내 놓으면 매뉴얼을 못 찾아요.
 
 ### 1. 표 만들고 넣기
 
@@ -101,7 +120,7 @@ def open_store() -> PGVectorStore:
 
 - 연결 주소 앞의 `postgresql+psycopg`는 "psycopg 3으로 연결한다"는 뜻이에요. 주소, 비밀번호, 포트는 RAG 4강과 같아요.
 - RAG 4강의 `chunks` 표는 건드리지 않게 새 이름 `lc_chunks`를 써요.
-- `metadata_columns`로 꼬리표를 따로 칸으로 만들면 6강처럼 `WHERE`로 거를 수 있어요.
+- `metadata_columns`에 적은 꼬리표는 따로 칸이 돼요. SQL에서 6강처럼 `WHERE source = …`로 바로 쓸 수 있어요. 적지 않은 꼬리표는 `langchain_metadata`라는 JSON 칸에 모여요.
 
 [src/load.py](./src/load.py)는 조각을 `Document`로 바꿔 넣어요.
 
@@ -114,7 +133,7 @@ ids = store.add_documents(docs)  # 임베딩 만들기와 INSERT를 한 번에 �
 ```
 
 ```bash
-uv run load.py
+uv run src/load.py
 ```
 
 ```
@@ -159,7 +178,7 @@ for doc, distance in store.similarity_search_with_score(question, k=3):
 ```
 
 ```bash
-uv run search.py
+uv run src/search.py
 ```
 
 ```
@@ -186,6 +205,7 @@ uv run search.py
 - 거리 숫자가 RAG 4강과 같아요(와이파이 0.510, 생일 0.366). 같은 임베딩 모델과 같은 `<=>` 코사인 거리를 쓰니까요. 부품은 SQL을 대신 써 줄 뿐 찾는 방법은 바꾸지 않아요.
 - "애기" 질문은 4강처럼 1등부터 엉뚱해요. 부품을 바꿔도 찾기의 약점은 그대로라서, RAG 6강의 거르기와 섞기가 여전히 필요해요.
 - `filter={"source": "allergy.md"}`는 6강의 `WHERE source = 'allergy.md'`와 같은 일이에요.
+- `Document`에 넣지 않은 꼬리표로 거르면 오류 없이 빈 목록이 와요. `load.py`는 `title`을 넣지 않아서 `filter={"title": "알레르기 안내"}`의 결과가 `[]`예요. `load.py`의 `metadata`에 `"title": c["title"]`을 더하고 `uv run src/load.py`를 다시 실행하면 `allergy.md` 조각이 나와요. 이때 `title` 칸은 만들지 않아도 돼요.
 
 ### 4. 리트리버로 답하기
 
@@ -207,7 +227,7 @@ def answer(question: str) -> Answer:
 프롬프트 틀의 지시는 RAG 5강과 거의 같아요. 역할 줄은 system 메시지로 옮겼어요. "없음" 문장은 `{not_found}` 빈칸으로 넣었어요.
 
 ```bash
-uv run rag_chain.py
+uv run src/rag_chain.py
 ```
 
 ```
@@ -250,9 +270,12 @@ uv run rag_chain.py
 
 | 메시지·증상 | 원인 | 해결 |
 | --- | --- | --- |
-| `ValueError: Id column, langchain_id, does not exist.` | 표가 아직 없어요. 칸 이야기를 하지만 실제로는 표가 없다는 뜻이에요 | `uv run load.py`로 표부터 만들어요 |
+| `No solution found when resolving dependencies` … `langchain-postgres==0.0.19 depends on pgvector>=0.2.5,<0.4` | `pgvector` 0.5.1이 들어 있는 `llm-cafe`에 설치했어요 | 홈 폴더에서 `langchain-rag` 프로젝트를 새로 만들어 설치해요 |
+| ``error: Failed to spawn: `load.py` `` | `src/`를 빼고 쳤거나 다른 폴더에서 쳤어요 | `langchain-rag` 폴더에서 `uv run src/load.py`로 쳐요 |
+| `load.py`가 `IndexError: list index out of range`로 멈추고, `search.py`는 질문만 찍어요 | `src`의 한 칸 위에 `data/manual`이 없어서 조각을 하나도 못 읽었어요 | `src`와 `data`를 나란히 두고 `uv run src/load.py`를 다시 실행해요 |
+| `ValueError: Id column, langchain_id, does not exist.` | 표가 아직 없어요. 칸 이야기를 하지만 실제로는 표가 없다는 뜻이에요 | `uv run src/load.py`로 표부터 만들어요 |
 | `sqlalchemy.exc.OperationalError: (psycopg.OperationalError) connection failed: … Connection refused` | `vdb` 컨테이너가 꺼져 있어요 | `docker start vdb` |
-| `filter`를 줬는데 결과가 비어요 | `metadata_columns`에 없는 꼬리표로 걸렀어요 | 표를 만들 때와 저장소를 열 때 두 곳 모두 꼬리표 칸 이름을 적어요 |
+| `filter`를 줬는데 결과가 비어요 | `Document`에 넣지 않은 꼬리표로 걸렀어요. 표에는 칸이 있는데 저장소를 열 때 `metadata_columns`에서 빠뜨려도 같은 일이 생겨요 | 먼저 `load.py`의 `metadata`에 그 꼬리표가 있는지 보고, 다음으로 `open_store()`의 `metadata_columns`를 봐요. `load.py`를 고쳤으면 다시 실행해요 |
 | 거리가 RAG 4강과 달라요 | 임베딩 모델이나 조각 나누기가 달라요 | `qwen3-embedding:0.6b`와 RAG 3강의 `chunks.py`를 같이 써요 |
 | `load.py`를 두 번 돌렸더니 조각이 두 배예요 | `add_documents`는 같은 글자도 새 줄로 넣어요 | 이 예제는 `make_table()`이 표를 지우고 다시 만들어요. 실제로는 조각마다 정해진 `ids`를 넘겨요 |
 
@@ -269,11 +292,12 @@ python3 ../tools/fill_llm_responses.py 160-langchain-rag
 
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너와 `pgvector/pgvector:pg18` 컨테이너(PostgreSQL 18.7, pgvector 1.0.0)에서 받았어요. 모델 파일은 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`이에요.
 - `langchain-postgres`는 0.0.x라 이름이 자주 바뀌어요. 옛 `PGVector` 클래스 예제가 인터넷에 많지만 이 강의는 `PGEngine`과 `PGVectorStore`를 써요. 덱을 만들 때 최신 문서와 다시 맞춰요.
-- `langchain-postgres` 0.0.19는 `pgvector` 파이썬 패키지 0.3.6을 함께 설치해요. RAG 과목에서 쓴 0.5.1과 다르니 같은 프로젝트에 섞지 말고 강의 폴더마다 따로 설치해요.
-- 문제 해결의 `ValueError`와 `OperationalError`는 같은 날 실제로 낸 문구예요. 꼬리표 칸에 없는 이름으로 거르면 빈 목록이 나오는 것, `add_documents`를 두 번 하면 같은 글자가 두 줄 들어가는 것도 확인했어요.
+- `langchain-postgres` 0.0.19(2026-12-22 PyPI 최신)는 `pgvector` 파이썬 패키지 0.3.6을 함께 설치해요. RAG 과목에서 쓴 0.5.1과 한 프로젝트에 설치되지 않는 것을 같은 날 확인했어요.
+- 문제 해결의 `ValueError`와 `OperationalError`는 2026-12-21에 실제로 낸 문구예요. `Document`에 넣지 않은 꼬리표로 거르면 빈 목록이 나오는 것, `add_documents`를 두 번 하면 같은 글자가 두 줄 들어가는 것도 확인했어요.
+- 거르기가 보는 순서는 2026-12-22에 PostgreSQL 17과 pgvector 0.8.6, 가짜 임베딩으로 확인했어요. `filter`의 이름이 저장소를 열 때 적은 `metadata_columns`에 있으면 그 칸을, 없으면 `langchain_metadata` JSON을 봐요. 그래서 칸을 만들지 않아도 `Document`에 넣은 꼬리표는 걸러져요.
 - 문서 불러오기(loader)와 글자 나누기(text splitter) 부품은 다루지 않아요. 조각 나누기는 RAG 3강의 `chunks.py`를 그대로 써서 결과를 비교하기 쉽게 했어요.
 
-슬라이드에만 쓰는 출력(표가 없을 때와 `vdb`가 꺼졌을 때의 오류, `psql`로 읽은 줄, 리트리버 종류와 주차 질문의 조각, 칸이 아닌 꼬리표로 거르기, 채운 프롬프트, `InMemoryVectorStore`로 바꾼 결과)은 `tools/gen_slides_extra.py`가 `tools/out/160-05.txt`~`160-11.txt`로 받아요. `lc_chunks` 표는 읽기만 해요. 슬라이드 원본은 `tools/gen.py`가 만들고, RAG 4·5·6강의 코드와 출력은 그 강의 폴더에서 읽어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
+슬라이드에만 쓰는 출력(표가 없을 때와 `vdb`가 꺼졌을 때의 오류, `psql`로 읽은 줄, 리트리버 종류와 주차 질문의 조각, 넣지 않은 꼬리표로 거르기, 채운 프롬프트, `InMemoryVectorStore`로 바꾼 결과)은 `tools/gen_slides_extra.py`가 `tools/out/160-05.txt`~`160-11.txt`로 받아요. `lc_chunks` 표는 읽기만 해요. 슬라이드 원본은 `tools/gen.py`가 만들고, RAG 4·5·6강의 코드와 출력은 그 강의 폴더에서 읽어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
 
 ```bash
 docker start vdb

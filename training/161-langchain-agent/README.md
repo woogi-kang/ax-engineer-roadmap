@@ -57,11 +57,18 @@
 
 ## 실습
 
-이 강의 폴더의 [src](./src)를 프로젝트 폴더에 복사해요. `cafe_server.py`는 3과목 3강과 같아요.
+이 강의도 프로젝트를 새로 만들어요. 3과목에서 쓰던 `llm-cafe`에는 `mcp` 2.4.0이 있어서, 거기에 설치하면 오류 없이 옛 어댑터 0.3.1이 깔리고 3번 실습이 `ImportError`로 멈춰요. `cafe_tools.py`는 1강 파일과 이름이 같아서, 한 폴더에 넣으면 1강의 `raw_loop.py`도 안 돌아요. 다른 프로젝트 폴더 안에 있다면 홈 폴더로 나온 뒤 만들어요.
 
 ```bash
-uv add langchain langchain-ollama langchain-mcp-adapters
+cd ~
+uv init --no-package langchain-agent
+cd langchain-agent
+uv add "langchain==1.7.0" "langchain-ollama==1.2.0" "langchain-mcp-adapters==0.3.2"
 ```
+
+이 강의 폴더의 [src](./src)에 든 파이썬 파일 일곱 개를 `langchain-agent` 폴더에 바로 넣어요. 3강과 달리 `src` 폴더를 따로 두지 않아요. `mcp_agent.py`와 `approval.py`가 지금 폴더에서 `cafe_server.py`를 찾으니, 명령은 모두 `langchain-agent` 폴더에서 쳐요.
+
+`cafe_server.py`는 3과목 3강 서버에서 주문 번호 짓는 법만 바꿨어요. 3과목 3강 서버는 저장된 주문 수에 1을 더해요. 3과목 5강처럼 A1을 취소해 A2만 남은 `orders.json`이 있으면 새 주문도 A2가 되어 남은 주문을 덮어써요. 그래서 남은 번호 가운데 가장 큰 수에 1을 더해요.
 
 ### 1. `@tool`로 도구 만들기
 
@@ -284,7 +291,7 @@ uv run approval.py
 | 메시지·증상 | 원인 | 해결 |
 | --- | --- | --- |
 | `Because langchain-mcp-adapters>=0.3.2 depends on mcp>=1.24.0,<2.0.0 … your requirements are unsatisfiable.` | 어댑터와 `mcp` 2.x를 한 프로젝트에 설치하려 했어요 | 서버는 `uv run --with mcp==2.4.0`으로 따로 띄우고, 이 프로젝트에는 `mcp`를 직접 설치하지 않아요 |
-| `ImportError: cannot import name 'RequestContext' from 'mcp.shared.context'` | 옛 어댑터(0.3.1)가 `mcp` 2.x 위에 설치됐어요 | 어댑터는 최신으로, `mcp`는 어댑터가 고르는 버전으로 둬요 |
+| `ImportError: cannot import name 'RequestContext' from 'mcp.shared.context'` | `mcp` 2.x가 있는 프로젝트에 설치해서 옛 어댑터(0.3.1)가 깔렸어요 | 새 프로젝트 `langchain-agent`에서 해요. 쓰던 프로젝트를 고치려면 `uv remove mcp`를 치고 `uv add "langchain-mcp-adapters==0.3.2"`를 쳐요. 이러면 `mcp`가 1.x로 내려가서 3과목 코드는 그 프로젝트에서 안 돌아요 |
 | `mcp.shared.exceptions.McpError: Connection closed` | 서버가 뜨자마자 꺼졌어요. 파일 이름이 틀렸거나, 서버 쪽 패키지 설치가 실패했어요 | 터미널에서 `uv run --with mcp==2.4.0 cafe_server.py`를 직접 실행해 오류를 봐요 |
 | `RuntimeError: Cannot use Command(resume=...) without checkpointer` | 체크포인터 없이 이어 가려고 했어요 | `create_agent(…, checkpointer=InMemorySaver())` |
 | 이어 갔더니 처음부터 다시 물어요 | 멈출 때와 이어 갈 때 `thread_id`가 달라요 | 같은 `config`를 넘겨요 |
@@ -303,7 +310,8 @@ python3 ../tools/fill_llm_responses.py 161-langchain-agent
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`이에요. 같은 날 같은 설정으로 두 번 돌렸을 때 `agent.py`의 마지막 답 줄바꿈이 달랐어요. `temperature=0`, `seed=7`이어도 글자 하나까지 같다고 약속하지 않아요.
 - 작업 컴퓨터는 프록시 설정이 있어야 uv가 패키지를 받아요. MCP stdio 클라이언트는 서버에 `PATH`, `HOME` 같은 몇 개 환경 변수만 넘겨서, `gen_responses.py`는 실행용 복사본에만 `"env"`를 붙여 돌려요. 수강생 컴퓨터에서는 필요 없어요. 수강생이 회사 프록시 뒤에 있으면 같은 이유로 `Connection closed`가 날 수 있어요.
 - `langchain-mcp-adapters` 0.3.2(2026-12-21 최신)는 `mcp<2`를 요구해요. 클라이언트 쪽 `mcp`는 1.30.0으로 설치됐고, `mcp` 2.4.0 서버와 연결해 도구 목록과 호출이 모두 됐어요. `ClientSession.initialize()`로 확인한 연결 판은 `2025-11-25`예요. 어댑터가 `mcp` 2.x를 받게 되면 서버 띄우는 줄을 `uv run cafe_server.py`로 줄여요.
-- 문제 해결의 오류 네 줄은 같은 날 실제로 낸 문구예요. 의존성 충돌 문구는 `uv pip compile`로 냈어요.
+- `mcp` 2.4.0이 있는 프로젝트에 버전 없이 `uv add langchain-mcp-adapters`를 치면 0.3.1이 깔리는 것과, 두 명령으로 0.3.2와 `mcp` 1.30.0으로 바뀌는 것은 2026-12-22에 가짜 모델로 확인했어요.
+- 문제 해결의 오류 네 줄은 2026-12-21에 실제로 낸 문구예요. 의존성 충돌 문구는 `uv pip compile`로 냈어요.
 - 3과목 5강의 도구 오염(tool poisoning) 이야기는 여기서도 그대로예요. 불러온 MCP 도구의 설명은 모델에 그대로 들어가니, 믿는 서버만 연결해요.
 - 그 밖의 미들웨어(개인정보 가리기 `PIIMiddleware`, 요약, 모델 바꾸기)는 6과목에서 다뤄요.
 

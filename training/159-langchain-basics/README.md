@@ -1,6 +1,6 @@
 # LangChain과 LangGraph 2강 · LangChain 기초
 
-> LLM API와 프롬프팅 과목에서 `ollama.chat()`으로 했던 일을 LangChain의 부품으로 다시 해요. `init_chat_model()`로 모델을 만들고, 메시지 객체로 묻고, 답을 조각으로 받고(스트리밍), 네 칸 프롬프트를 틀(`ChatPromptTemplate`)로 만들어 여러 리뷰에 한 번에 쓰고, Pydantic 모델로 구조화 출력을 받아요. 하는 일은 1과목과 같아요. 다른 점은 모델을 글자 하나로 바꿔 끼울 수 있게 모양이 통일된다는 거예요.
+> LLM API와 프롬프팅 과목에서 `ollama.chat()`으로 했던 일을 LangChain의 부품으로 다시 해요. `init_chat_model()`로 모델을 만들고, 메시지 객체로 묻고, 답을 조각으로 받고(스트리밍), 네 칸 프롬프트를 틀(`ChatPromptTemplate`)로 만들어 여러 리뷰에 한 번에 쓰고, Pydantic 모델로 구조화 출력을 받아요. 하는 일은 1과목과 같아요. 다른 점은 어느 회사 모델이든 같은 모양의 코드로 부른다는 거예요.
 
 <!-- curriculum:top -->
 
@@ -14,7 +14,7 @@
 
 ## 학습 목표
 
-- `init_chat_model("회사:모델")`로 모델을 만들고, 글자 하나만 바꿔 다른 회사 모델로 바꾸는 방법을 말해요.
+- `init_chat_model("회사:모델")`로 모델을 만들고, 다른 회사 모델로 바꿀 때 고칠 세 가지(회사 글자, 패키지와 키, 안 받는 설정)를 말해요.
 - `SystemMessage`, `HumanMessage`로 묻고, `AIMessage`의 `content`와 `usage_metadata`를 꺼내요.
 - `stream()`으로 답을 조각으로 받아요.
 - `ChatPromptTemplate`로 빈칸이 있는 프롬프트 틀을 만들고, `prompt | model`과 `batch()`로 여러 입력을 한 번에 보내요.
@@ -54,7 +54,8 @@
 | f-string 프롬프트 함수 | `ChatPromptTemplate` |
 | `format=Order.model_json_schema()` 뒤 `model_validate_json()` | `model.with_structured_output(Order)` |
 
-- 모양이 같으니, `"ollama:qwen3:4b-instruct-2507-q4_K_M"`를 `"anthropic:모델 이름"`이나 `"openai:모델 이름"`으로 바꾸고 회사 패키지(`langchain-anthropic`, `langchain-openai`)와 API 키만 준비하면 나머지 코드는 그대로예요. 이 과목은 키 없이 Ollama로만 실습해요.
+- 모양이 같으니 다른 회사 모델로 바꿀 때 메시지, 틀, `stream`, `batch` 코드는 그대로 둬요. 모델 줄의 `"ollama:qwen3:4b-instruct-2507-q4_K_M"`를 `"anthropic:모델 이름"`이나 `"openai:모델 이름"`으로 바꾸고, 회사 패키지(`langchain-anthropic`, `langchain-openai`)와 API 키를 준비해요.
+- 그 회사가 안 받는 설정은 모델 줄에서 빼요. 이 강의의 `seed=7`을 남기면 Anthropic은 모델을 부르는 순간 `TypeError`로 멈춰요. OpenAI는 GPT-6 모델이 추론을 하는 설정이면 `temperature`를 빼라고 안내해요(2026-12-22 공식 문서 확인). 이 과목은 키 없이 Ollama로만 실습해요.
 - `prompt | model`은 "앞의 결과를 뒤에 넘긴다"는 뜻의 연결이에요. 틀을 채운 메시지가 모델에 들어가요.
 
 ## 실습
@@ -151,7 +152,30 @@ Order items=[Item(menu='라떼', qty=2, option='얼음 적게'), Item(menu='레�
 - 레몬 에이드 1
 ```
 
-돌려받은 것이 글자가 아니라 `Order` 객체예요. LLM 5강에서 `format=`으로 스키마를 넘기고 `model_validate_json()`으로 검사하던 두 단계를 한 번에 해 줘요. 검사에 실패하면 `ValidationError`가 나니, 5강처럼 다시 묻는 코드는 여전히 필요해요.
+돌려받은 것이 글자가 아니라 `Order` 객체예요. LLM 5강에서 `format=`으로 스키마를 넘기고 `model_validate_json()`으로 검사하던 두 단계를 한 번에 해 줘요.
+
+검사에 실패하면 오류가 나니, 5강처럼 다시 묻는 코드는 여전히 필요해요. 이때 오류 이름이 모델 회사마다 달라요. Ollama에서는 LangChain의 `OutputParserException`이 나고, OpenAI 모델에서는 pydantic의 `ValidationError`가 그대로 나요. 5강의 `except ValidationError`만 옮겨 오면 Ollama에서는 오류를 놓치고 프로그램이 멈춰요. 그래서 둘을 함께 잡아요. `structured.py` 맨 아래에 붙여 써요.
+
+```python
+from langchain_core.exceptions import OutputParserException
+from pydantic import ValidationError
+
+
+def read_order(text: str, tries: int = 2) -> Order | None:
+    question = text
+    for attempt in range(1, tries + 1):
+        try:
+            return reader.invoke(question)
+        except (OutputParserException, ValidationError) as error:
+            print(f"[{attempt}번째 답이 형식에 맞지 않아요]")
+            question = f"{text}\n\n형식이 틀렸어요. 다시 답해 주세요: {error}"
+    return None
+
+
+print(read_order("라떼 서른 잔 주세요."))
+```
+
+`qty`는 20까지라서, 모델이 `30`을 두 번 답하면 안내 두 줄 뒤에 `None`이 찍혀요. 이때는 사람에게 넘겨요. 모델이 서른을 `3`으로 잘못 읽으면 검사를 통과해 버리니, 큰 주문은 손님에게 한 번 더 확인해요.
 
 ## 명령어 요약
 
@@ -173,7 +197,8 @@ Order items=[Item(menu='라떼', qty=2, option='얼음 적게'), Item(menu='레�
 | `KeyError: "Input to ChatPromptTemplate is missing variables {'review'}.  Expected: ['review'] Received: ['text']…` | 틀의 빈칸 이름과 넘긴 딕셔너리 키가 달라요 | 빈칸 `{review}`와 `{"review": …}`를 맞춰요 |
 | 프롬프트에 JSON 예시를 넣었더니 빈칸 오류가 나요 | 틀에서는 `{ }`가 빈칸이라서 JSON의 중괄호도 빈칸으로 읽어요 | 글자 그대로의 중괄호는 `{{ }}`로 두 번 써요 |
 | `stream()`이 한 번에 다 나와요 | 출력을 줄 끝에서만 화면에 보여 줘요 | `print(…, end=" ", flush=True)` |
-| `pydantic.ValidationError` | 모델의 답이 스키마는 맞지만 범위를 넘었어요 | LLM 5강처럼 오류를 붙여 다시 묻거나 사람에게 넘겨요 |
+| `langchain_core.exceptions.OutputParserException: Failed to parse Order from completion …` | 모델의 답이 스키마의 범위를 넘었어요. 답이 JSON이 아니면 같은 오류에 `Invalid json output`이라고 적혀요. OpenAI 모델에서는 `pydantic_core._pydantic_core.ValidationError`로 나와요 | 두 오류를 함께 잡아 다시 묻거나(실습 4) 사람에게 넘겨요 |
+| `TypeError: Messages.create() got an unexpected keyword argument 'seed'` | 바꾼 회사가 `seed`를 안 받아요 | 모델 줄에서 `seed=7`을 빼요 |
 
 ## 강사용
 
@@ -188,9 +213,10 @@ python3 ../tools/fill_llm_responses.py 159-langchain-basics
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Ollama 라이브러리 대신 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`(같은 Qwen3 4B Instruct 2507 Q4_K_M GGUF)이에요. Mac에서 라이브러리 모델로 다시 돌리면 답 글자가 조금 다를 수 있어요.
 - 다른 회사 모델 이름은 덱을 만들 때 공식 문서에서 확인해 적어요. README에는 `모델 이름`으로 비워 뒀어요.
 - `MessagesPlaceholder`, 출력 파서, 비동기(`ainvoke`, `astream`), 캐시, 콜백은 2강에서 다루지 않아요. 추적은 7강에서 해요.
-- 문제 해결의 `KeyError`는 같은 날 실제로 낸 문구예요. 뒤에 중괄호를 두 번 쓰라는 안내와 문서 주소가 이어져요.
+- `OutputParserException`과 `ValidationError`는 2026-12-22에 `qty` 30을 답하는 가짜 서버로 확인했어요(`langchain-ollama` 1.2.0, `langchain-openai` 1.8.11). `seed`의 `TypeError`는 `langchain-anthropic` 1.9.2로 확인했어요. 회사 API는 부르지 않았어요. OpenAI의 `temperature` 안내는 [배포 점검 문서](https://developers.openai.com/api/docs/guides/deployment-checklist)에 있어요.
+- 문제 해결의 `KeyError`는 2026-12-21에 실제로 낸 문구예요. 뒤에 중괄호를 두 번 쓰라는 안내와 문서 주소가 이어져요.
 
-슬라이드에만 쓰는 출력(채운 틀, 빈칸 이름과 중괄호의 `KeyError`, `response_metadata`, 조각을 더한 결과, 서른 잔 주문, 회사 패키지가 없을 때, `prompt | model`의 종류, 환경 변수로 고른 모델, `input_variables`)은 `tools/gen_slides_extra.py`가 `tools/out/159-05.txt`~`159-14.txt`로 받아요. 서른 잔 주문은 `ValidationError`를 보려던 실험인데, 모델이 3잔으로 읽어 검사를 통과했어요. 슬라이드 원본은 `tools/gen.py`가 만들고, 1과목 2강과 5강 코드는 그 강의 폴더에서 읽어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
+슬라이드에만 쓰는 출력(채운 틀, 빈칸 이름과 중괄호의 `KeyError`, `response_metadata`, 조각을 더한 결과, 서른 잔 주문, 회사 패키지가 없을 때, `prompt | model`의 종류, 환경 변수로 고른 모델, `input_variables`)은 `tools/gen_slides_extra.py`가 `tools/out/159-05.txt`~`159-14.txt`로 받아요. 서른 잔 주문은 검사 오류를 보려던 실험인데, 모델이 3잔으로 읽어 검사를 통과했어요. 슬라이드 원본은 `tools/gen.py`가 만들고, 1과목 2강과 5강 코드는 그 강의 폴더에서 읽어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
 
 ```bash
 uv run --with langchain==1.7.0 --with langchain-ollama==1.2.0 tools/gen_slides_extra.py

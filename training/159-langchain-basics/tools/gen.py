@@ -100,7 +100,7 @@ o.append(nbox(952, 420, 340, 150, "model", SLATE, "init_chat_model, 2파트", or
 for k, (title, sub, col, y) in enumerate((("AIMessage", "invoke, 2파트", A, 240), ("조각 여러 개", "stream, 3파트", A, 420), ("Order 객체", "with_structured_output, 5파트", MSG, 600))):
     o.append(arrow(1300, 495, 1400, y + 75, col, 3 + k, wipe=True))
     o.append(nbox(1410, y, 414, 150, title, col, sub, order=3 + k, fs=30, mono=title != "조각 여러 개"))
-o.append(caption(830, "가운데 model 칸은 글자 하나로 회사를 바꿔 끼워요. 나머지 칸은 그대로예요.", 5))
+o.append(caption(830, "다른 회사 모델로 바꿀 때는 가운데 model 칸만 고쳐요. 나머지 칸은 그대로예요.", 5))
 d.save("bigpic", o, "오늘 쓸 부품 다섯 개를 한 줄에 놓았어요. 왼쪽부터 손님 리뷰 같은 값을 틀에 넣으면 메시지가 돼요. 그 메시지를 모델에 넣으면 세 가지 모양으로 받을 수 있어요. invoke는 답 하나를 AIMessage로, stream은 조각 여러 개로, with_structured_output은 검사까지 끝난 Pydantic 객체로 줘요. 회색 글씨가 오늘 몇 파트에서 그 칸을 보는지예요. 이 칸들을 잇는 방법이 4파트의 파이프 기호예요.")
 
 # =====================================================================================================================
@@ -274,7 +274,7 @@ d.save("vs_format", o, "5강에서는 두 단계였어요. ollama.chat의 format
 
 V10 = O("159-10")
 VALID_ERR = V10.startswith("1 validation error") or "ValidationError" in V10 or "validation error" in V10
-o = d.page("validation", "5. 구조화 출력", "범위를 넘는 주문은 ValidationError로 막혀요" if VALID_ERR else "검사를 통과한 객체도 손님 말과 다를 수 있어요")
+o = d.page("validation", "5. 구조화 출력", "범위를 넘는 주문은 검사에서 막혀요" if VALID_ERR else "검사를 통과한 객체도 손님 말과 다를 수 있어요")
 c = Code(96, 200, 1728, 'reader.invoke("라떼 서른 잔 주세요.")\n' + src(ME + "structured.py", 9, 9).strip(), title="structured.py의 reader로", lang="py", fs=40, lh=1.8, sid="validation")
 o.append(c.html())
 o.append(c.mark(1, 0, "서른 잔", Q))
@@ -287,15 +287,16 @@ if VALID_ERR:
     if hit:
         o.append(t.mark(3, hit[0], "less than or equal to 20", SET))
     o.append(caption(200 + c.h + 40 + t.h + 40, "검사는 해 주지만 다시 묻지는 않아요. LLM API와 프롬프팅 5강의 for 문처럼 오류를 붙여 다시 묻는 코드는 우리가 짜요.", 4))
-    VALID_NOTES = ("손님이 라떼 서른 잔을 주문했어요. Item의 qty는 20까지라서 모델이 30을 넣으면 검사에서 걸려요. with_structured_output은 받은 답을 Order로 바꾸다가 pydantic의 ValidationError를 그대로 올려 보내요. "
+    VALID_NOTES = ("손님이 라떼 서른 잔을 주문했어요. Item의 qty는 20까지라서 모델이 30을 넣으면 검사에서 걸려요. with_structured_output은 받은 답을 Order로 바꾸다가 오류를 올려 보내요. Ollama에서는 OutputParserException, OpenAI 모델에서는 pydantic의 ValidationError예요. "
                    "메시지에 어느 칸이 왜 틀렸는지 적혀 있어요. 5강에서는 이 오류를 잡아서 오류 글을 붙여 한 번 더 물었어요. 그 부분은 부품이 대신해 주지 않으니 우리가 짜요. "
                    "서른 잔처럼 정말 많은 주문은 다시 물어도 소용없으니, 사람에게 넘기는 길도 같이 만들어 둬요. 화면은 오류 메시지의 앞 세 줄만 보여 줬어요.")
 else:
     o.append(t.box(2, 0, "qty=3", ERR, width=4))
     o.append(t.box(3, 0, "option='잔'", ERR, width=4))
     o.append(caption(200 + c.h + 40 + t.h + 40, "모양은 맞아서 검사를 통과했어요. 손님 말과 맞는지는 스키마가 확인하지 않아요.", 4))
-    VALID_NOTES = ("손님이 라떼 서른 잔을 주문했어요. qty는 20까지라서 30이 오면 ValidationError가 나는지 보려던 실험이에요. 그런데 오류가 나지 않았어요. "
+    VALID_NOTES = ("손님이 라떼 서른 잔을 주문했어요. qty는 20까지라서 30이 오면 검사에서 걸리는지 보려던 실험이에요. 그런데 오류가 나지 않았어요. "
                    "모델이 서른을 3으로 읽고, 남은 잔이라는 글자를 option에 넣었어요. 메뉴도 맞고 숫자도 1과 20 사이라서 검사는 통과했어요. "
+                   "정말 30이 왔다면 Ollama에서는 OutputParserException이 나요. OpenAI 모델이라면 같은 일이 pydantic의 ValidationError로 와서, 다시 묻는 코드는 두 오류를 함께 잡아요. "
                    "스키마는 모양을 맞춰 줄 뿐 손님 말과 맞는지는 확인하지 않아요. 그래서 RAG 과목의 check처럼 내용을 한 번 더 보는 코드와, 큰 주문은 사람에게 넘기는 길이 여전히 필요해요.")
 d.save("validation", o, VALID_NOTES + RUNN)
 
@@ -311,8 +312,8 @@ rows_ = [['ollama.chat(model="…", messages=[…])', 'init_chat_model("ollama:�
          ["format=스키마 뒤 model_validate_json()", "model.with_structured_output(Order)"]]
 o.append(table(96, 210, 1728, [("1과목 (ollama)", 864), ("LangChain", 864)], rows_, fs=26, rowh=96,
                colors={(i, 1): (A if i in (1, 3) else MSG) for i in range(6)}, mono_cols=(0, 1), attrs=STAGGER(1, 80)))
-o.append(caption(210 + table_h(rows_, 96) + 40, "오른쪽 칸은 init_chat_model의 회사 글자만 바꾸면 그대로 다른 회사 모델에 써요.", 2))
-d.save("compare", o, "오늘 본 것을 1과목 코드와 한 표에 놓았어요. 왼쪽은 ollama 패키지에서만 맞는 이름이고, 오른쪽은 LangChain이 회사마다 맞춰 주는 이름이에요. 하는 일은 줄마다 같아요. 그래서 1과목에서 배운 내용은 하나도 버리지 않아요. 프롬프트를 어떻게 쓰는지, 왜 검사하는지는 그대로예요. 오른쪽으로 짜 두면 Ollama에서 연습한 코드를 회사의 클라우드 모델로 옮길 때 init_chat_model의 글자와 패키지만 바꿔요.", part=("p6", "비교와 오류"))
+o.append(caption(210 + table_h(rows_, 96) + 40, "다른 회사 모델로 옮길 때는 init_chat_model 줄의 회사 글자와 설정, 그리고 패키지를 고쳐요.", 2))
+d.save("compare", o, "오늘 본 것을 1과목 코드와 한 표에 놓았어요. 왼쪽은 ollama 패키지에서만 맞는 이름이고, 오른쪽은 LangChain이 회사마다 맞춰 주는 이름이에요. 하는 일은 줄마다 같아요. 그래서 1과목에서 배운 내용은 하나도 버리지 않아요. 프롬프트를 어떻게 쓰는지, 왜 검사하는지는 그대로예요. 오른쪽으로 짜 두면 Ollama에서 연습한 코드를 회사의 클라우드 모델로 옮길 때 첫 줄과 패키지만 고쳐요. 첫 줄에서는 회사 글자를 바꾸고, seed처럼 그 회사가 안 받는 설정을 빼요. seed를 남기면 Anthropic은 모델을 부르는 순간 TypeError로 멈춰요.", part=("p6", "비교와 오류"))
 
 o = d.page("e_key", "6. 비교와 오류", "빈칸 이름이 틀리면 missing variables가 나와요")
 c = Code(96, 200, 1728, 'prompt.invoke({"text": "라떼는 고소한데 자리가 너무 좁아요."})', title="빈칸 이름을 틀린 코드", lang="py", fs=34, lh=1.7, sid="e_key")
@@ -372,7 +373,7 @@ o.append(t.html())
 o.append(t.mark(2, 1, "ChatOllama", A))
 o.append(t.mark(3, 3, "ChatAnthropic", SLATE))
 o.append(caption(200 + c.h + 40 + t.h + 40, "개발할 때는 Ollama, 서비스에서는 회사 모델처럼 자리마다 다른 값을 줘요.", 4))
-d.save("x_config", o, "실제 서비스에서는 모델 이름을 코드에 적지 않고 환경 변수로 받는 일이 많아요. 위 코드는 LLM_MODEL 값을 그대로 init_chat_model에 넘겨요. 같은 코드를 값만 바꿔 두 번 실행했어요. ollama 값이면 ChatOllama가 만들어지고, anthropic 값이면 ChatAnthropic을 만들려다 패키지가 없다고 멈춰요. 코드는 한 글자도 안 바꿨어요. 내 컴퓨터에서는 Ollama로 연습하고, 서비스 서버에서는 키가 있는 회사 모델로 돌리는 식이에요. 두 줄 모두 모델을 부르지는 않았어요." + NORUN, part=("p7", "실제 상황"))
+d.save("x_config", o, "실제 서비스에서는 모델 이름을 코드에 적지 않고 환경 변수로 받는 일이 많아요. 위 코드는 LLM_MODEL 값을 그대로 init_chat_model에 넘겨요. 같은 코드를 값만 바꿔 두 번 실행했어요. ollama 값이면 ChatOllama가 만들어지고, anthropic 값이면 ChatAnthropic을 만들려다 패키지가 없다고 멈춰요. 코드는 한 글자도 안 바꿨어요. 그래서 이 코드에는 seed를 넣지 않았어요. 회사마다 안 받는 설정이 달라서, 값만 바꿔 쓸 코드에는 옮겨 갈 회사들이 모두 받는 설정만 적어요. 내 컴퓨터에서는 Ollama로 연습하고, 서비스 서버에서는 키가 있는 회사 모델로 돌리는 식이에요. 두 줄 모두 모델을 부르지는 않았어요." + NORUN, part=("p7", "실제 상황"))
 
 o = d.page("x_team", "7. 실제 상황", "팀이 같이 쓰는 틀은 빈칸 이름부터 물어봐요")
 t = Term(96, 210, 1728, [("py", l[4:]) if l.startswith(">>> ") else ("out", l) for l in O("159-14").split("\n")], fs=44, title="파이썬", sid="x_team")
@@ -391,8 +392,8 @@ d.trouble([["KeyError: Input to ChatPromptTemplate is missing variables {'review
            ["missing variables {'\"분류\"'}", "틀 안의 JSON 중괄호를 빈칸으로 읽었어요", "글자 그대로의 중괄호는 {{ }}"],
            ["ImportError: Initializing ChatOpenAI requires the langchain-openai package", "회사 패키지가 없어요", "uv add langchain-openai, 키는 환경 변수로"],
            ["stream()이 한 번에 다 나와요", "출력을 줄 끝에서만 화면에 보여 줘요", "print(…, end=\" \", flush=True)"],
-           ["pydantic.ValidationError", "답이 스키마 범위를 넘었어요", "LLM API와 프롬프팅 5강처럼 다시 묻거나 사람에게"]],
-          "오늘 만난 오류를 한 표에 모았어요. 위 세 줄은 실제로 받은 메시지예요. 넷째 줄은 오류는 아니지만 stream을 처음 쓰면 자주 묻는 증상이에요. 터미널이 줄이 끝날 때까지 글자를 모아 두었다가 보여 줘서 그래요. 마지막 줄은 5파트의 스키마 범위를 답이 넘을 때 나는 오류예요.", fs=25, rowh=118)
+           ["OutputParserException: Failed to parse Order from completion …", "답이 스키마 범위를 넘었어요", "ValidationError(OpenAI)와 함께 잡아 다시 묻기"]],
+          "오늘 만난 오류를 한 표에 모았어요. 위 세 줄은 실제로 받은 메시지예요. 넷째 줄은 오류는 아니지만 stream을 처음 쓰면 자주 묻는 증상이에요. 터미널이 줄이 끝날 때까지 글자를 모아 두었다가 보여 줘서 그래요. 마지막 줄은 5파트의 스키마 범위를 답이 넘을 때 Ollama에서 나는 오류예요. OpenAI 모델에서는 같은 일이 pydantic의 ValidationError로 와요. LLM API와 프롬프팅 5강처럼 다시 묻는 코드는 두 오류를 함께 잡고, 다시 물어도 안 되면 사람에게 넘겨요.", fs=25, rowh=118)
 d.recap([("모델을 만들어요", "init_chat_model", 'init_chat_model("ollama:모델", temperature=0)', SLATE),
          ("규칙과 질문을 보내요", "메시지 객체", "[SystemMessage(…), HumanMessage(…)]", MSG),
          ("답을 흘려 받아요", "stream", "for chunk in model.stream(…):", A),

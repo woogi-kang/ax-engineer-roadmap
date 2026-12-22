@@ -53,8 +53,15 @@ uv add ollama "langchain==1.7.0" "langchain-ollama==1.2.0"
 | LangSmith | 실행 기록(추적)을 남겨 보고, 데이터셋으로 평가하는 서비스 | 7강 |
 
 - `create_agent()`는 안에서 LangGraph로 만든 흐름을 써요. 1강의 루프(모델 부르기 → 도구 실행 → 다시 부르기)가 그래프 하나로 들어 있어요.
-- 프레임워크는 **모델을 바꾸기 쉽게** 해 줘요. `"ollama:…"`를 `"anthropic:…"`로 바꾸면 나머지 코드는 그대로예요. 대신 **무슨 일이 일어나는지 가려요.** 모델을 몇 번 불렀는지, 어떤 글이 모델에게 갔는지는 직접 찍어 보거나 7강의 추적으로 봐야 해요.
+- 프레임워크는 **모델을 바꾸기 쉽게** 해 줘요. 메시지, 도구, `create_agent`, `invoke` 줄은 그대로 두고 모델 줄만 고쳐요. 고칠 세 가지는 아래에 적었어요.
+- 대신 무슨 일이 일어나는지 가려요. 모델을 몇 번 불렀는지, 어떤 글이 모델에게 갔는지는 직접 찍어 보거나 7강의 추적으로 봐야 해요.
 - 1~3과목을 먼저 직접 짠 까닭이 여기 있어요. 안에서 무슨 일이 일어나는지 알면, 프레임워크가 이상하게 굴 때 어디를 봐야 할지 알아요.
+
+모델 회사를 바꿀 때는 세 가지를 고쳐요.
+
+1. `init_chat_model`의 글자에서 콜론 앞 회사와 뒤의 모델 이름을 바꿔요. `"ollama:…"`가 `"anthropic:…"`이나 `"openai:…"`가 돼요.
+2. 그 회사 패키지(`langchain-anthropic`, `langchain-openai`)를 `uv add`로 넣고 API 키를 준비해요.
+3. 그 회사가 안 받는 설정을 빼요. 이 강의의 `seed=7`을 남기면 Anthropic은 모델을 부르는 순간 `TypeError`로 멈춰요. OpenAI의 `gpt-6.1-terra`와 `gpt-6-luna`도 이 강의처럼 도구를 함께 주면 같은 오류로 멈춰요. `temperature`를 안 받는 모델도 있어요. Claude 4.7과 그 뒤 모델은 `temperature=0`을 보내면 400 오류를 돌려줘요(2026-12-22 공식 문서 확인). 옮기기 전에 그 회사 문서에서 어떤 설정을 받는지 봐요.
 
 ## 실습
 
@@ -147,6 +154,7 @@ ModuleNotFoundError: No module named 'langchain.llms'
 | --- | --- | --- |
 | `ModuleNotFoundError: No module named 'langchain.chains'` | 1.0 전의 예제예요 | 새 코드는 `create_agent`로, 꼭 옛 코드가 필요하면 `langchain-classic` |
 | ``ImportError: Initializing ChatOllama requires the langchain-ollama package. Please install it with `pip install langchain-ollama` `` | 회사별 패키지를 안 넣었어요 | `uv add langchain-ollama` |
+| `TypeError: Messages.create() got an unexpected keyword argument 'seed'` (OpenAI는 `Responses.create()`) | 바꾼 회사가 `seed`를 안 받아요 | 모델 줄에서 `seed=7`을 빼요 |
 | `httpx.ConnectError: [Errno 111] Connection refused` | Ollama 서버가 꺼져 있어요 | LLM 1강처럼 Ollama를 켜요 |
 
 ## 강사용
@@ -162,7 +170,8 @@ python3 ../tools/fill_llm_responses.py 158-why-framework
 - 버전(2026-12-21 PyPI): `langchain` 1.7.0, `langchain-core` 1.9.5, `langchain-ollama` 1.2.0, `langgraph` 1.3.5, `langchain-classic` 1.1.0.
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Ollama 라이브러리 대신 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`(같은 Qwen3 4B Instruct 2507 Q4_K_M GGUF)이에요. Mac에서 라이브러리 모델로 다시 돌리면 답 글자가 조금 다를 수 있어요.
 - `langchain-classic`의 사용법, LCEL(`|`로 잇기), LangChain 바깥의 다른 프레임워크(LlamaIndex, Pydantic AI 등)는 1강에서 다루지 않아요. 다른 프레임워크는 /ax/agent-frameworks로 연결해요.
-- 문제 해결의 두 오류 문구는 같은 날 실제로 확인했어요(패키지를 숨긴 채 불러 보기, 닫힌 포트로 불러 보기).
+- 문제 해결의 `ImportError`와 `ConnectError` 문구는 같은 날 실제로 확인했어요(패키지를 숨긴 채 불러 보기, 닫힌 포트로 불러 보기).
+- `seed`의 `TypeError`는 2026-12-22에 `langchain-anthropic` 1.9.2와 `langchain-openai` 1.8.11을 가짜 서버에 이어 확인했어요. 회사 API는 부르지 않았어요. 요청을 보내기 전에 회사 SDK가 막는 오류예요. `temperature`는 [Claude 모델 지원 중단 문서](https://platform.claude.com/docs/en/about-claude/model-deprecations)의 API parameter deprecations 표에서 확인했어요.
 - "현업에서는" 링크: /ax/agent-frameworks
 
 슬라이드에만 쓰는 출력(도구 설명 JSON, `stream_mode="updates"` 순서, 콜백으로 센 모델 호출, 그래프의 길, 회사 패키지가 없을 때와 Ollama가 꺼졌을 때의 오류, 설치된 버전과 함께 받는 패키지, 모델 객체 종류)은 `tools/gen_slides_extra.py`가 `tools/out/158-04.txt`~`158-13.txt`로 받아요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.

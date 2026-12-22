@@ -175,7 +175,7 @@ for k, (w, txt, col) in enumerate(reversed(PARTS_)):
                f'<span style="font-family:{MONO}">{e(w)}</span>  {e(txt)}', fade(1 + k)))
 t = Term(96, ly + 4 * 70 + 50, 860, [("py", l[4:]) if l.startswith(">>> ") else ("out", l) for l in O("158-13").split("\n")], fs=28, title="파이썬", sid="init")
 o.append(f'<div{rise(5)}>' + t.html() + '</div>')
-d.save("init", o, "init_chat_model은 모델을 만드는 함수예요. 첫 인자 글자에서 콜론 앞이 회사, 뒤가 모델 이름이에요. ollama라고 적으면 langchain-ollama 패키지의 ChatOllama 객체를 만들어 줘요. 아래 터미널이 실제로 만들어진 객체의 종류예요. temperature와 seed는 LLM API와 프롬프팅 1강에서 본 그 값이에요. temperature처럼 자주 쓰는 옵션은 회사가 달라도 같은 이름으로 받아요. 이 줄만 바꾸면 모델이 바뀌는 것은 3파트에서 봐요." + NORUN)
+d.save("init", o, "init_chat_model은 모델을 만드는 함수예요. 첫 인자 글자에서 콜론 앞이 회사, 뒤가 모델 이름이에요. ollama라고 적으면 langchain-ollama 패키지의 ChatOllama 객체를 만들어 줘요. 아래 터미널이 실제로 만들어진 객체의 종류예요. temperature와 seed는 LLM API와 프롬프팅 1강에서 본 그 값이에요. 이 설정을 모든 회사가 받지는 않아요. 다른 회사 모델로 바꿀 때 이 줄에서 무엇을 고치는지는 3파트에서 봐요." + NORUN)
 
 o = d.page("agent_call", "2. 같은 일, 두 코드", "create_agent에 모델과 도구를 주고 messages로 물어요")
 c = Code(96, 200, 1728, src("lc_agent.py", 7, 11), title="lc_agent.py", lang="py", fs=24, lh=2.0, sid="agent_call")
@@ -254,18 +254,21 @@ o.append(tag(CX + 30, 670, "tool_calls가 없으면", GRAY, 4, size=28))
 o.append(caption(870, "점선이 조건 길이에요. 모델의 답을 보고 어디로 갈지 정해요. 이 그림을 5강에서 직접 그려요.", 5))
 d.save("graph", o, "에이전트가 어떤 모양인지 get_graph로 꺼내 봤어요. 칸은 model과 tools 두 개, 그리고 시작과 끝 표시예요. 시작하면 model로 가요. model에서 나가는 길은 조건 길이라, 모델 답에 tool_calls가 있으면 tools로, 없으면 끝으로 가요. tools를 마치면 결과를 들고 다시 model로 와요. tools에서 나가는 길에도 조건이 찍힌 것은 도구가 바로 끝내라고 할 때를 위한 판단이 들어 있어서인데, 지금은 갈 곳이 model 하나뿐이에요. 이렇게 칸과 길로 흐름을 그리는 도구가 LangGraph이고, create_agent는 LangGraph로 만든 그래프를 돌려줘요." + NORUN)
 
-o = d.page("swap", "3. 대신해 주는 것", "모델 회사를 바꿀 때는 글자 하나와 패키지 하나를 바꿔요")
+o = d.page("swap", "3. 대신해 주는 것", "모델 회사를 바꿀 때는 회사 글자, 패키지, 설정을 고쳐요")
 SW = 'model = init_chat_model("ollama:qwen3:4b-instruct-2507-q4_K_M", temperature=0, seed=7)\nmodel = init_chat_model("anthropic:claude-sonnet-4-6", temperature=0)'
 c = Code(96, 200, 1728, SW, title="바꾼 줄", lang="py", fs=30, lh=1.7, sid="swap")
 o.append(c.html())
 o.append(c.mark(1, 0, "ollama", SLATE))
 o.append(c.mark(1, 1, "anthropic", SLATE))
+sx, sy, sww, sh = c.word(0, "seed=7")
+o.append(underline(4, sx - 4, sx + sww + 4, sy + sh / 2, lt(ERR), 5))
 t = Term(96, 200 + c.h + 40, 1728, [("py", "init_chat_model('anthropic:claude-sonnet-4-6')")] + out_rows(O("158-08")), fs=28, lh=1.6, title="파이썬 · langchain-anthropic을 넣기 전", sid="swap")
 o.append(t.html())
 o.append(t.box(2, 1, "requires the langchain-anthropic package", ERR))
 fx = Code(96, 200 + c.h + 40 + t.h + 40, 1728, "uv add langchain-anthropic", title="고치기", lang="sh", fs=30, lh=1.7, sid="swap")
 o.append(f'<div{rise(3)}>' + fx.html() + '</div>')
-d.save("swap", o, "모델 회사를 바꾸려면 init_chat_model의 글자에서 콜론 앞을 바꿔요. 나머지 코드, 도구, create_agent, invoke는 하나도 안 바뀌어요. 다만 회사마다 연결 패키지가 따로 있어서, langchain-anthropic을 넣기 전에 부르면 이 ImportError가 나요. 메시지가 무엇을 설치할지 알려 줘요. pip 대신 우리는 uv add로 넣어요. 실제로 부르려면 그 회사의 API 키도 필요한데, 이 과목에서는 키를 받지 않고 Ollama로만 실습해요. 바꾼 줄은 비교하려고 적은 예시이고, 오류는 실제로 받은 메시지예요." + NORUN)
+o.append(caption(200 + c.h + 40 + t.h + 40 + fx.h + 40, "seed는 Anthropic이 안 받는 설정이라 지워요. 남기면 모델을 부를 때 TypeError로 멈춰요.", 4))
+d.save("swap", o, "모델 회사를 바꿀 때 고칠 곳은 세 군데예요. 첫째, init_chat_model의 글자에서 콜론 앞 회사와 그 뒤 모델 이름을 바꿔요. 둘째, 그 회사 연결 패키지를 넣어요. langchain-anthropic을 넣기 전에 부르면 이 ImportError가 나고, 무엇을 설치할지 메시지가 알려 줘요. pip 대신 우리는 uv add로 넣어요. 셋째, 그 회사가 안 받는 설정을 빼요. Anthropic은 seed를 안 받아서, 남겨 두면 모델을 부르는 순간 TypeError로 멈춰요. OpenAI의 gpt-6.1-terra와 gpt-6-luna도 도구를 같이 주면 seed 때문에 멈춰요. temperature를 안 받는 새 모델도 있으니 그 회사 문서를 봐요. 메시지, 도구, create_agent, invoke 줄은 그대로예요. 실제로 부르려면 그 회사의 API 키도 필요한데, 이 과목에서는 키를 받지 않고 Ollama로만 실습해요. 바꾼 줄은 비교하려고 적은 예시이고, 오류는 실제로 받은 메시지예요." + NORUN)
 
 # =====================================================================================================================
 # part 4: 가려지는 것

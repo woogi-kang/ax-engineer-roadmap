@@ -278,7 +278,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div data-build-in="fade order 3" style="position:absolute;left:292px;top:795px;width:260px;height:25px;border-radius:6px;background:rgba(31,138,76,0.4);mix-blend-mode:screen"></div>
 <p data-build-in="fade order 3" style="position:absolute;left:1432px;top:788px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:26px;font-weight:700;line-height:1.45;color:#7EE787">← MCP 도구는 await로 불러요</p>
 <p data-build-in="rise order 4" style="position:absolute;left:96px;top:936px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">이 코드는 서버를 만들지 않아요. 도구 호출과 MCP 3강의 cafe_server.py를 따로 띄워서 붙어요.</p>
-<aside>도구 호출과 MCP 3강에서 만든 카페 서버를 그대로 써요. SERVERS에 서버 이름과 띄우는 방법을 적어요. stdio 방식이라 이 프로그램이 uv run으로 서버를 직접 띄우고, 표준 입출력으로 이야기해요. get_tools는 서버에 도구 목록을 물어서 LangChain 도구 객체 리스트로 바꿔 줘요. 3과목 4강에서 Client로 list_tools를 부르고 모양을 바꾸던 일을 한 줄로 해요. MCP 도구는 await로 부르는 함수라서 에이전트도 invoke 대신 ainvoke로 불러요. 그래서 전체를 async 함수에 넣고 asyncio.run으로 돌려요.</aside>
+<aside>도구 호출과 MCP 3강에서 만든 카페 서버를 써요. 주문 번호 짓는 법만 그 과목 5강처럼 바꿨어요. SERVERS에 서버 이름과 띄우는 방법을 적어요. stdio 방식이라 이 프로그램이 uv run으로 서버를 직접 띄우고, 표준 입출력으로 이야기해요. get_tools는 서버에 도구 목록을 물어서 LangChain 도구 객체 리스트로 바꿔 줘요. 3과목 4강에서 Client로 list_tools를 부르고 모양을 바꾸던 일을 한 줄로 해요. MCP 도구는 await로 부르는 함수라서 에이전트도 invoke 대신 ainvoke로 불러요. 그래서 전체를 async 함수에 넣고 asyncio.run으로 돌려요.</aside>
 </section>
 <section id="mcp_run" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
 <p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">4. MCP 도구 불러오기</p>

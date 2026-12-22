@@ -4,14 +4,14 @@ Story: what we wrote by hand in RAG 4강 and 5강 (CREATE TABLE, ollama.embed, I
 Answer) is done again with LangChain parts on the same manual and the same vdb container, and the distances and sources come
 out the same. Part 1 rereads the RAG 4강 code and names the three parts (store, retriever, chain). Part 2 puts the chunks
 in: store.py, Document, add_documents. Part 3 opens the table with psql and sets it beside the RAG 4강 table. Part 4 finds:
-the same distances, the 애기 question still wrong, filter as WHERE, a filter on a name that is not a column. Part 5
+the same distances, the 애기 question still wrong, filter as WHERE, a filter on a tag the Document never got. Part 5
 answers: the retriever, the <doc> text that is still our code, the filled prompt, the four answers and one answer that
 left 해요체. Part 6 compares and shows the two errors. Part 7 swaps the store for InMemoryVectorStore (same order, a score
 that now goes up) and says when hand-written SQL is better.
 
 Every terminal line is real: tools/gen_responses.py (160-01..04, README answers) and tools/gen_slides_extra.py (160-05..11:
 the missing-table and refused-connection errors, rows read with psql, the retriever type and its three documents for a
-question the manual cannot answer, a filter on a non-column, the filled prompt, the in-memory store) ran Ollama 0.40.25
+question the manual cannot answer, a filter on a missing tag, the filled prompt, the in-memory store) ran Ollama 0.40.25
 with qwen3:4b-instruct-2507-q4_K_M and qwen3-embedding:0.6b, langchain 1.7.0, langchain-ollama 1.2.0, langchain-postgres
 0.0.19 and the pgvector/pgvector:pg18 container vdb. RAG 4강 (148), 5강 (149) and 6강 (150) code and output are their own
 files.
@@ -150,7 +150,7 @@ o.append(c1.band(1, 0, 4, DB, 0.20))
 c2 = Code(96, 196 + c1.h + 30, 1728, src(ME + "load.py", 13, 15), title="load.py", lang="py", fs=24, sid="load_run")
 o.append(f'<div{rise(1)}>' + c2.html() + '</div>')
 o.append(c2.mark(1, 0, "store.add_documents(docs)", DB))
-t = Term(96, 196 + c1.h + 30 + c2.h + 30, 1728, [("cmd", "uv run load.py")] + out_rows(O("160-01")), fs=22, title="터미널", sid="load_run")
+t = Term(96, 196 + c1.h + 30 + c2.h + 30, 1728, [("cmd", "uv run src/load.py")] + out_rows(O("160-01")), fs=22, title="터미널", sid="load_run")
 o.append(t.html())
 o.append(t.mark(2, 1, "18", DB))
 o.append(t.mark(3, 2, "{'source': 'allergy.md', 'no': 1}", NODE))
@@ -204,7 +204,7 @@ c = Code(96, 196, 1728, src(ME + "search.py", 7, 8), title="search.py", lang="py
 o.append(c.html())
 o.append(c.mark(1, 0, "store.similarity_search_with_score(question, k=3)", DB))
 body = S3.split("\n\n== ")[0]
-t = Term(96, 196 + c.h + 24, 1728, [("cmd", "uv run search.py")] + out_rows(body), fs=21, title="터미널", sid="search")
+t = Term(96, 196 + c.h + 24, 1728, [("cmd", "uv run src/search.py")] + out_rows(body), fs=21, title="터미널", sid="search")
 o.append(t.html())
 for k, q in enumerate(("와이파이", "생일인", "애기")):
     i = t.find(q)
@@ -242,25 +242,26 @@ c2 = Code(96, 196 + c1.h + 30, 1728, src(ME + "search.py", 12, 13), title="searc
 o.append(f'<div{rise(1)}>' + c2.html() + '</div>')
 o.append(c2.mark(1, 0, 'filter={"source": "allergy.md"}', NODE))
 bf = "== " + S3.split("\n\n== ")[1]
-t = Term(96, 196 + c1.h + 30 + c2.h + 30, 1728, [("cmd", "uv run search.py")] + out_rows(bf), fs=22, title="터미널 · 마지막 부분", sid="filter")
+t = Term(96, 196 + c1.h + 30 + c2.h + 30, 1728, [("cmd", "uv run src/search.py")] + out_rows(bf), fs=22, title="터미널 · 마지막 부분", sid="filter")
 o.append(t.html())
 o.append(t.rows_band(2, 2, 3, NODE, 0.24))
-o.append(caption(196 + c1.h + 30 + c2.h + 30 + t.h + 36, "꼬리표가 따로 칸이라서 SQL의 WHERE로 바뀌어요. 결과는 RAG 6강과 같은 allergy.md 2번, 3번이에요.", 3))
-d.save("filter", o, "RAG 6강에서는 알레르기 질문을 알레르기 안내 파일에서만 찾으려고 WHERE source를 붙였어요. 부품에서는 filter에 꼬리표 이름과 값을 dict로 넘겨요. store.py에서 source를 따로 칸으로 만들었기 때문에, 부품이 이 dict를 WHERE 조건으로 바꿔 보내요. 케이크 괜찮을까요를 알레르기 파일 안에서만 찾았더니 치즈 케이크 조각과 레몬 에이드 조각이 나왔어요. RAG 6강과 같은 두 조각이에요. 거르는 기준은 여전히 우리가 정해요." + EMB)
+o.append(caption(196 + c1.h + 30 + c2.h + 30 + t.h + 36, "filter의 이름과 값이 SQL의 WHERE로 바뀌어요. 결과는 RAG 6강과 같은 allergy.md 2번, 3번이에요.", 3))
+d.save("filter", o, "RAG 6강에서는 알레르기 질문을 알레르기 안내 파일에서만 찾으려고 WHERE source를 붙였어요. 부품에서는 filter에 꼬리표 이름과 값을 dict로 넘겨요. 부품이 이 dict를 WHERE 조건으로 바꿔 보내요. source는 store.py에서 따로 만든 칸이라 그 칸을 보고, 칸이 없는 꼬리표는 langchain_metadata JSON을 봐요. 케이크 괜찮을까요를 알레르기 파일 안에서만 찾았더니 치즈 케이크 조각과 레몬 에이드 조각이 나왔어요. RAG 6강과 같은 두 조각이에요. 거르는 기준은 여전히 우리가 정해요." + EMB)
 
-o = d.page("filter_miss", "4. 찾기", "칸이 아닌 꼬리표로 거르면 오류 없이 빈 목록이 와요")
+o = d.page("filter_miss", "4. 찾기", "Document에 넣지 않은 꼬리표로 거르면 오류 없이 빈 목록이 와요")
 t = Term(96, 220, 1728, [("py", l[4:]) if l.startswith(">>> ") else ("out", l) for l in O("160-09").rstrip("\n").split("\n")], fs=32, lh=1.7, title="파이썬", sid="filter_miss")
 o.append(t.html())
 o.append(t.box(1, 0, '"title"', ERR))
 o.append(t.mark(2, 1, "[]", ERR))
 o.append(t.tag(2, 1, "오류 메시지가 없어요", ERR))
-c = Code(96, 220 + t.h + 60, 1728, src(ME + "store.py", 18, 18) + "\n" + src(ME + "store.py", 24, 24), title="store.py · 꼬리표 칸을 적는 두 곳", lang="py", fs=26, lh=1.8, sid="filter_miss")
+c = Code(96, 220 + t.h + 60, 1728, src(ME + "load.py", 10, 10).strip(), title="load.py · title을 넣지 않은 자리", lang="py", fs=30, lh=1.8, sid="filter_miss")
 o.append(f'<div{rise(3)}>' + c.html() + '</div>')
-o.append(c.mark(3, 0, '"source"', NODE))
-o.append(c.mark(3, 0, '"no"', NODE))
-o.append(c.mark(3, 1, '"source", "no"', NODE))
-o.append(caption(220 + t.h + 60 + c.h + 60, "결과가 비면 먼저 이 두 곳에 그 꼬리표 이름이 있는지 봐요.", 4))
-d.save("filter_miss", o, "title로 걸러 봤어요. 표에 title 칸이 없고, Document를 만들 때 title을 넣지도 않았어요. 그런데 오류 없이 빈 리스트만 돌아와요. 찾은 게 없는 건지, 거르는 이름이 틀린 건지 화면만으로는 구별이 안 돼요. 이런 조용한 실패가 부품을 쓸 때 가장 찾기 어려워요. 결과가 비면 먼저 store.py에서 꼬리표 칸을 적는 두 곳, 표를 만들 때와 저장소를 열 때를 봐요." + EMB)
+o.append(c.mark(3, 0, 'metadata={"source": c["source"], "no": c["no"]}', NODE))
+c2 = Code(96, 220 + t.h + 60 + c.h + 40, 1728, src(ME + "store.py", 24, 24).strip(), title="store.py · 저장소를 여는 줄", lang="py", fs=26, lh=1.8, sid="filter_miss")
+o.append(f'<div{rise(4)}>' + c2.html() + '</div>')
+o.append(c2.mark(4, 0, 'metadata_columns=["source", "no"]', NODE))
+o.append(caption(220 + t.h + 60 + c.h + 40 + c2.h + 40, "결과가 비면 먼저 load.py의 metadata, 다음으로 저장소를 열 때의 metadata_columns를 봐요.", 5))
+d.save("filter_miss", o, "title로 걸러 봤어요. load.py에서 Document를 만들 때 title을 넣지 않았으니 걸리는 조각이 하나도 없어요. 그런데 오류 없이 빈 리스트만 돌아와요. 찾은 게 없는 건지, 거르는 이름이 틀린 건지 화면만으로는 구별이 안 돼요. 이런 조용한 실패가 부품을 쓸 때 가장 찾기 어려워요. 결과가 비면 먼저 load.py의 metadata에 그 꼬리표가 있는지 봐요. title을 더하고 load.py를 다시 돌리면, title 칸을 만들지 않아도 JSON 칸에 들어가서 걸러져요. 꼬리표를 넣었는데도 비면 저장소를 열 때의 metadata_columns를 봐요. 표에는 칸이 있는데 여기서 빠뜨리면 부품이 JSON 칸만 찾아서 또 빈 리스트가 와요." + EMB)
 
 # =====================================================================================================================
 # part 5: 답하기
@@ -303,7 +304,7 @@ o.append(caption(196 + t.h + 30, "모델은 이 글만 봐요. 답이 이상하�
 d.save("filled_prompt", o, "체인에 들어가기 직전, 채운 human 메시지를 찍었어요. 맨 위 지시 줄은 RAG 5강과 거의 같고, 역할 줄은 system 메시지로 따로 가요. 없다는 문장 자리에 정해 둔 문장이 채워졌어요. 그 아래 자료 칸에 리트리버가 준 조각 세 개가 doc id 태그로 감싸여 있어요. 맨 아래가 손님 질문이에요. 1강에서 부품이 모델에게 간 글을 가린다고 했죠. 2강에서 배운 대로 틀을 채운 결과를 찍으면 이렇게 다시 볼 수 있어요." + EMB)
 
 o = d.page("rag_run", "5. 답하기", "출처 네 개가 RAG 5강과 같아요")
-t = Term(96, 196, 1728, [("cmd", "uv run rag_chain.py")] + out_rows(O("160-04")), fs=24, title="터미널", sid="rag_run")
+t = Term(96, 196, 1728, [("cmd", "uv run src/rag_chain.py")] + out_rows(O("160-04")), fs=24, title="터미널", sid="rag_run")
 o.append(t.html())
 for k, src_ in enumerate(("seats.md#1", "points.md#3", "refund.md#3")):
     o.append(t.mark(1, t.find("출처: " + src_), src_, DB))
@@ -342,7 +343,7 @@ t = Term(96, 210 + c.h + 50, 1728, out_rows(O("160-05")), fs=36, title="터미�
 o.append(t.html())
 o.append(t.box(1, 0, "Id column, langchain_id, does not exist.", ERR))
 o.append(t.tag(2, 0, "칸이 아니라 표가 없어요", ERR))
-fx = Code(96, 210 + c.h + 50 + t.h + 50, 1728, "uv run load.py   # make_table()이 표를 만들어요\nuv run search.py", title="고치기", lang="sh", fs=30, lh=1.7, sid="e_table")
+fx = Code(96, 210 + c.h + 50 + t.h + 50, 1728, "uv run src/load.py\nuv run src/search.py", title="고치기", lang="sh", fs=30, lh=1.7, sid="e_table")
 o.append(f'<div{rise(3)}>' + fx.html() + '</div>')
 d.save("e_table", o, "load.py를 돌리기 전에 search.py부터 실행하면 이 오류가 나요. 메시지는 langchain_id 칸이 없다고 하는데, 실제로는 표 자체가 없어요. 저장소를 열 때 표의 칸부터 확인하다가 첫 칸에서 멈춘 거예요. 메시지 글자만 보면 칸을 고치러 가기 쉬워서 헷갈려요. load.py로 표부터 만들고 다시 실행해요. 화면은 아직 만들지 않은 다른 표 이름으로 열어서 받은 실제 메시지예요." + NORUN)
 
@@ -393,9 +394,9 @@ d.save("x_sql", o, "부품이 늘 나은 것은 아니에요. 조각을 넣고 �
 # =====================================================================================================================
 # wrap
 # =====================================================================================================================
-d.trouble([["ValueError: Id column, langchain_id, does not exist.", "표가 아직 없어요", "uv run load.py로 표부터 만들기"],
+d.trouble([["ValueError: Id column, langchain_id, does not exist.", "표가 아직 없어요", "uv run src/load.py로 표부터 만들기"],
            ["sqlalchemy.exc.OperationalError: … Connection refused", "vdb 컨테이너가 꺼져 있어요", "docker start vdb"],
-           ["filter를 줬는데 [] 이 와요", "metadata_columns에 없는 꼬리표예요", "표 만들 때와 저장소 열 때 두 곳에 칸 이름"],
+           ["filter를 줬는데 [] 이 와요", "Document에 넣지 않은 꼬리표예요", "load.py의 metadata, 다음으로 저장소 열 때의 metadata_columns 보기"],
            ["거리가 RAG 4강과 달라요", "임베딩 모델이나 조각 나누기가 달라요", "qwen3-embedding:0.6b, RAG 3강 chunks.py"],
            ["load.py를 두 번 돌렸더니 두 배예요", "add_documents는 같은 글자도 새 줄로 넣어요", "표를 다시 만들거나 조각마다 정한 ids 넘기기"]],
           "오늘 만난 오류를 한 표에 모았어요. 위 두 줄은 실제 메시지, 셋째 줄은 오류 없이 빈 목록이 오는 경우예요. 넷째 줄은 RAG 4강과 숫자가 다를 때 볼 곳이에요. 마지막 줄은 이 예제의 make_table이 표를 지우고 다시 만들어서 막아 둔 함정인데, 실제 서비스에서는 조각마다 정해진 id를 넘겨서 막아요.", rowh=118)

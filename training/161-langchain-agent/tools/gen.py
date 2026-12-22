@@ -183,7 +183,7 @@ o.append(c.mark(2, 12, "await client.get_tools()", TOOL))
 o.append(c.mark(3, 16, "await agent.ainvoke(", NODE))
 o.append(c.tag(3, 16, "MCP 도구는 await로 불러요", NODE))
 o.append(caption(196 + c.h + 30, "이 코드는 서버를 만들지 않아요. 도구 호출과 MCP 3강의 cafe_server.py를 따로 띄워서 붙어요.", 4))
-d.save("mcp_code", o, "도구 호출과 MCP 3강에서 만든 카페 서버를 그대로 써요. SERVERS에 서버 이름과 띄우는 방법을 적어요. stdio 방식이라 이 프로그램이 uv run으로 서버를 직접 띄우고, 표준 입출력으로 이야기해요. get_tools는 서버에 도구 목록을 물어서 LangChain 도구 객체 리스트로 바꿔 줘요. 3과목 4강에서 Client로 list_tools를 부르고 모양을 바꾸던 일을 한 줄로 해요. MCP 도구는 await로 부르는 함수라서 에이전트도 invoke 대신 ainvoke로 불러요. 그래서 전체를 async 함수에 넣고 asyncio.run으로 돌려요.", part=("p4", "MCP 도구 불러오기"))
+d.save("mcp_code", o, "도구 호출과 MCP 3강에서 만든 카페 서버를 써요. 주문 번호 짓는 법만 그 과목 5강처럼 바꿨어요. SERVERS에 서버 이름과 띄우는 방법을 적어요. stdio 방식이라 이 프로그램이 uv run으로 서버를 직접 띄우고, 표준 입출력으로 이야기해요. get_tools는 서버에 도구 목록을 물어서 LangChain 도구 객체 리스트로 바꿔 줘요. 3과목 4강에서 Client로 list_tools를 부르고 모양을 바꾸던 일을 한 줄로 해요. MCP 도구는 await로 부르는 함수라서 에이전트도 invoke 대신 ainvoke로 불러요. 그래서 전체를 async 함수에 넣고 asyncio.run으로 돌려요.", part=("p4", "MCP 도구 불러오기"))
 
 o = d.page("mcp_run", "4. MCP 도구 불러오기", "서버의 도구 네 개가 그대로 에이전트의 도구가 됐어요")
 t = Term(96, 210, 1728, [("cmd", "uv run mcp_agent.py")] + out_rows(O("161-03")), fs=36, title="터미널", sid="mcp_run")
@@ -196,7 +196,7 @@ o.append(caption(210 + t.h + 50, "도구를 쓰는 쪽 코드는 1강과 같아�
 d.save("mcp_run", o, "실행하면 먼저 불러온 도구 이름 네 개가 찍혀요. 카페 서버의 get_price, get_hours, place_order, find_order예요. 주말 영업시간을 물었더니 모델이 get_hours를 골랐고, 인자로 주말을 넣었어요. 서버가 돌려준 결과로 답했어요. 다만 끝에 느낌표가 붙었어요. 해요체로 답하라는 규칙은 지켰지만, 말투 규칙을 더 세게 걸려면 6과목의 검사가 필요해요. 이 질문에서는 쓰기 도구인 place_order를 고르지 않았어요." + RUNM)
 
 o = d.page("mcp_schema", "4. MCP 도구 불러오기", "서버의 Literal과 Field도 도구 스키마에 따라와요")
-c = Code(96, 200, 1728, src("cafe_server.py", 45, 45) + "\n" + src("cafe_server.py", 51, 51), title="cafe_server.py · 도구 호출과 MCP 3강", lang="py", fs=28, sid="mcp_schema")
+c = Code(96, 200, 1728, src("cafe_server.py", 51, 51) + "\n" + src("cafe_server.py", 57, 57), title="cafe_server.py · 도구 호출과 MCP 3강", lang="py", fs=28, sid="mcp_schema")
 o.append(c.html())
 o.append(c.mark(1, 0, 'Literal["평일", "주말"]', SET))
 o.append(c.mark(2, 1, "Field(ge=1, le=20", SET))
@@ -351,7 +351,7 @@ o.append(caption(210 + c.h + 40 + t.h + 40 + fx.h + 40, "thread_id가 멈출 때
 d.save("e_checkpointer", o, "체크포인터 줄을 빼고 Command로 이어 가려고 하면 이 RuntimeError가 나요. 멈춘 자리를 적어 둔 곳이 없으니 이어 갈 수가 없다는 뜻이에요. InMemorySaver를 다시 넣으면 돼요. 이름처럼 메모리에만 적어 두니까 프로그램을 끄면 사라져요. 오래 기다리는 승인은 6강에서 PostgresSaver로 데이터베이스에 적어요. thread_id가 다르면 오류도 없이 새 대화로 시작하니 더 헷갈려요. 이 오류는 모델을 부르기 전에 나서, 모델 호출 없이 받은 메시지예요." + NORUN, part=("p7", "오류와 실제 상황"))
 
 o = d.page("x_readonly", "7. 오류와 실제 상황", "read_only_hint가 없는 도구가 승인을 걸 후보예요")
-c = Code(96, 200, 1728, "\n".join([src("cafe_server.py", 36, 37), src("cafe_server.py", 44, 45), src("cafe_server.py", 50, 51), src("cafe_server.py", 60, 61)]),
+c = Code(96, 200, 1728, "\n".join([src("cafe_server.py", 42, 43), src("cafe_server.py", 50, 51), src("cafe_server.py", 56, 57), src("cafe_server.py", 66, 67)]),
          title="cafe_server.py · 도구 네 개의 첫 두 줄", lang="py", fs=20, sid="x_readonly")
 o.append(c.html())
 for k, i in enumerate((0, 2, 6)):
