@@ -268,7 +268,7 @@ async function walk(p, w, errs) {
   await form.scrollIntoViewIfNeeded();
   const app = form.frameLocator("iframe");
   await app.locator('form input[name="name"]').fill("수박주스");
-  await app.locator('form button[type="submit"]').click();
+  await app.locator("form button").click();
   const added = await app.getByText("수박주스 메뉴를 추가했어요").waitFor({ timeout: 5000 }).then(() => true, () => false);
   ok(w, "React 실습 칸의 폼 보내기", added && await app.locator("form").count() === 1);
 
