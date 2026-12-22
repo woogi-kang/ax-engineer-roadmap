@@ -30,7 +30,7 @@
 | `~/profile` 폴더, VS Code Live Preview와 Prettier, HTML 뼈대 | 1강 |
 | `h1` `h2` `p` `hr` 같은 글자 태그 | 2강 |
 
-준비물은 1강에서 만든 `~/profile` 폴더예요. Live Preview를 켜 두면 주소는 `http://127.0.0.1:3000/index.html`이에요. 얼굴 그림은 이 폴더의 [example/profile/images/me.png](example/profile/images/me.png)를 받아 써도 되고, 내 사진이나 그림을 이름만 `me.png`로 바꿔 넣어도 돼요. 이 그림은 실제 사람 사진이 아니라 덱을 위해 그린 얼굴이에요.
+준비물은 2강까지 만든 `~/profile` 폴더예요. 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `profile` 폴더에 덮어써요. Live Preview를 켜 두면 주소는 `http://127.0.0.1:3000/index.html`이에요. 얼굴 그림은 이 폴더의 [example/profile/images/me.png](example/profile/images/me.png)를 받아 써도 되고, 내 사진이나 그림을 이름만 `me.png`로 바꿔 넣어도 돼요. 이 그림은 실제 사람 사진이 아니라 덱을 위해 그린 얼굴이에요.
 
 ## 구성
 
@@ -100,12 +100,13 @@ profile/
   <body>
     <h1>소개</h1>
     <p>풀스택 AI/AX 엔지니어 과정에서 웹과 AI를 배우고 있어요.</p>
+    <p>요즘은 HTML로 제 페이지를 만들고 있어요.</p>
     <p><a href="index.html">홈으로 돌아가기</a></p>
   </body>
 </html>
 ```
 
-`index.html`의 body 안에 소개 페이지로 가는 줄을 더해요.
+`index.html`의 인사말 문단(`안녕하세요`로 시작하는 `p`) 아래에 소개 페이지로 가는 줄을 더해요.
 
 ```html
 <p><a href="about.html">더 자세한 소개 보기</a></p>
@@ -124,7 +125,17 @@ profile/
 </figure>
 ```
 
+같은 그림을 소개 페이지에도 작게 넣어요. `about.html`의 `h1` 아래에 적어요.
+
+```html
+<img src="images/me.png" alt="김하늘 얼굴 그림" width="120" />
+```
+
+그림 파일은 하나인데 두 페이지가 같이 써요.
+
 ### 3. 연락처 자리와 메일, GitHub 링크
+
+2강에서 `index.html`에 적은 연락처를 링크로 바꿔요. `<h2>연락처</h2>`와 바로 아래 이메일, 깃허브 문단을 지우고 그 자리에 이 세 줄을 넣어요. 새로 더하기만 하면 연락처가 두 번 나와요.
 
 ```html
 <h2 id="contact">연락처</h2>
@@ -144,7 +155,7 @@ profile/
 <hr />
 ```
 
-소개 페이지에서 연락처를 누르면 주소가 `127.0.0.1:3000/index.html#contact`로 바뀌고 연락처가 보이는 곳까지 내려가요.
+소개 페이지에서 연락처를 누르면 주소가 `127.0.0.1:3000/index.html#contact`로 바뀌고 연락처가 보이는 곳까지 내려가요. 창이 커서 페이지가 한눈에 다 보이면 화면은 움직이지 않아요. 이때는 주소 끝에 `#contact`가 붙었는지 보고, 창 높이를 줄여서 다시 눌러 봐요.
 
 ### 5. 한 칸 위로: blog/first.html
 
@@ -157,14 +168,14 @@ profile/
 <p>오늘은 링크와 이미지를 배웠어요.</p>
 ```
 
-`index.html`에서 이 글로 가는 링크는 `blog/first.html`이에요.
+`index.html`에서 이 글로 가는 링크는 `blog/first.html`이에요. 연락처 제목 위에 넣어요.
 
 ```html
 <h2>오늘 쓴 글</h2>
 <p><a href="blog/first.html">HTML로 첫 페이지를 만들었어요</a></p>
 ```
 
-완성한 파일은 이 폴더의 [example/profile](example/profile)에 있어요. 두 번째 예제인 카페 하루 세 페이지(`index.html`, `menu.html`, `location.html`)는 [example/cafe-site](example/cafe-site)에 있어요.
+완성한 파일은 이 폴더의 [example/profile](example/profile)에 있어요. 2강에서 쓴 배우고 있는 것과 좋아하는 말도 그대로 남아 있어요. 두 번째 예제인 카페 하루 세 페이지(`index.html`, `menu.html`, `location.html`)는 [example/cafe-site](example/cafe-site)에 있어요.
 
 ### 과제
 
@@ -199,8 +210,8 @@ CSS 없이 태그만으로 내 프로필 페이지를 만들어요.
 | 주소에 `%20`이 보여요 | 파일 이름에 띄어쓰기가 있어요 | 띄어쓰기 대신 `-`를 써요(`my-photo.png`) |
 | Console에 `net::ERR_UNKNOWN_URL_SCHEME` | `src`에 `C:/Users/...` 같은 내 컴퓨터 경로를 적었어요 | 그림을 `profile/images`로 복사하고 `images/me.png`로 적어요 |
 | `blog` 안 페이지에서만 깨져요 | `../`를 빠뜨렸어요 | `../index.html`, `../images/me.png`로 적어요 |
-| 아래 글이 모두 파란 밑줄 | `</a>`가 없어요 | `소개 보기</a></p>`처럼 a를 먼저 닫고 p를 닫아요 |
-| `#contact`를 눌러도 안 움직여요 | 그 페이지에 `id="contact"`가 없어요 | 다른 페이지에 있으면 `index.html#contact`로 적어요 |
+| 아래 글이 모두 파란 밑줄 | `</a>`가 없어요 | `소개 보기</a></p>`처럼 a를 먼저 닫고 p를 닫아요. 저장할 때 Prettier가 `Unexpected closing tag "p"`로 줄을 알려 줘요 |
+| `#contact`를 눌러도 안 움직여요 | 페이지가 짧아서 이미 다 보이거나, 그 페이지에 `id="contact"`가 없어요 | 주소 끝에 `#contact`가 붙었으면 창 높이를 줄여 다시 눌러요. 그래도 그대로면 `id`를 확인하고, 다른 페이지에 있으면 `index.html#contact`로 적어요 |
 | 그림이 찌그러져요 | `width`와 `height`를 둘 다 적었어요 | `width`만 적어요 |
 
 ## 강사용
