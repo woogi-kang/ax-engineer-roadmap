@@ -110,8 +110,8 @@ for (const { dir } of cur.chapters) {
 const experiments = JSON.parse(fs.readFileSync(path.join(SITE, "content/experiments.json"), "utf8"));
 // 새 장면으로 옮긴 수업은 content/experiments/<폴더>.json에 따로 있어요. 슬라이드 쪽 번호는 slide에 적어요.
 const tryDir = path.join(SITE, "content/experiments");
-for (const file of fs.existsSync(tryDir) ? fs.readdirSync(tryDir) : []) {
-  if (!file.endsWith(".json")) continue;
+for (const file of fs.existsSync(tryDir) ? fs.readdirSync(tryDir, { recursive: true }) : []) { // 번외는 extras/주제.json이에요.
+  if (!file.endsWith(".json") || file.startsWith("recorded" + path.sep)) continue;
   const data = JSON.parse(fs.readFileSync(path.join(tryDir, file), "utf8"));
   experiments[file.replace(/\.json$/, "")] = { page: (data.scenes?.[0] ?? data).slide };
 }
