@@ -354,7 +354,7 @@ AX 과정의 코드 랩도 같은 명령으로 확인해요. 테스트가 먼저
 | `uv run pytest` | 이 폴더의 테스트를 모두 찾아 돌려요 |
 | `uv run pytest -q` | 머리말을 빼고 짧게 보여 줘요. `-v`는 테스트 이름을 모두 보여 줘요 |
 | `uv run pytest "파일::이름"` | 테스트 하나만 돌려요 |
-| `uv run pytest && git commit -m "글"` | 모두 통과했을 때만 커밋해요 |
+| `uv run pytest && git commit -m "글"` | 모두 통과했을 때만 커밋해요. 고친 파일은 먼저 `git add`로 담아요 |
 
 ## 문제 해결
 
