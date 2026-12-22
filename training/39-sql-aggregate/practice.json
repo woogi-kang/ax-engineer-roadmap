@@ -918,9 +918,9 @@
     "     6 | 440000",
     "(1 row)"
    ],
-   "page": 15,
-   "title": "고른 줄이 없으면 COUNT는 0, SUM과 MAX는 빈칸이에요",
-   "part": "2. COUNT 세 가지와 NULL"
+   "page": 4,
+   "title": "집계 함수는 접고, GROUP BY는 묶은 다음 접어요",
+   "part": "들어가기"
   },
   {
    "id": "g-fix",

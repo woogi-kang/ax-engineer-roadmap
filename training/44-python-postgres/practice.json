@@ -4,48 +4,6 @@
  "source": "44-python-postgres/tools/out.json(tools/demo.py)로 실제 실행한 출력, 코드는 tools/src/*.py",
  "cells": [
   {
-   "id": "psql-auto",
-   "page": 22,
-   "title": "psql은 UPDATE 한 줄마다 바로 저장해요",
-   "part": "4 · 저장되는 순간",
-   "steps": [
-    {
-     "ps": "shop_demo=#",
-     "cmd": "UPDATE members SET phone = '010-1111-2222' WHERE member_id = 10;",
-     "out": [
-      "UPDATE 1"
-     ]
-    },
-    {
-     "cmd": "",
-     "out": [
-      "# COMMIT을 치지 않았어요.",
-      "# 저장됐을까요?",
-      "# 다시 읽어 봐요."
-     ],
-     "ps": "shop_demo=#"
-    },
-    {
-     "ps": "shop_demo=#",
-     "cmd": "SELECT member_id, name, phone FROM members WHERE member_id = 10;",
-     "out": [
-      " member_id |  name  |     phone",
-      "-----------+--------+---------------",
-      "        10 | 임준서 | 010-1111-2222",
-      "(1 row)"
-     ]
-    },
-    {
-     "cmd": "",
-     "out": [
-      "# psql은 치는 순간 저장해요.",
-      "# psycopg는 commit해야 저장해요."
-     ],
-     "ps": "shop_demo=#"
-    }
-   ]
-  },
-  {
    "id": "e-nopq",
    "page": 24,
    "title": "[binary]를 빼고 설치하면 libpq를 못 찾아요",
@@ -365,7 +323,7 @@
      "out": [
       "# courses의 첫 줄은 1, 수영 초급 아침반,",
       "# 70000이에요.",
-      "# 8번째 줄 print(rows[0][1])은",
+      "# 10번째 줄 print(rows[0][1])은",
       "# 무엇을 찍을까요?",
       "# main.py",
       " 1  import psycopg",
@@ -383,7 +341,7 @@
      ]
     },
     {
-     "ps": "8번째 줄>",
+     "ps": "10번째 줄>",
      "cmd": "수영 초급 아침반",
      "out": []
     },
@@ -1393,6 +1351,8 @@
     {
      "cmd": "",
      "out": [
+      "# 19쪽에서 넣은 신청을 지우려고",
+      "# sports.sql을 다시 넣고 시작해요.",
       "# 30번 강좌는 없어요.",
       "# enroll 함수에서 오류가 날 줄 번호를 쳐요.",
       "# main.py의 15~27번째 줄",
@@ -1599,6 +1559,48 @@
      "out": [
       "# 이번에는 저장됐어요.",
       "# with 블록으로 열면 이 줄을 대신해 줘요."
+     ],
+     "ps": "shop_demo=#"
+    }
+   ]
+  },
+  {
+   "id": "psql-auto",
+   "page": 22,
+   "title": "psql은 UPDATE 한 줄마다 바로 저장해요",
+   "part": "4 · 저장되는 순간",
+   "steps": [
+    {
+     "ps": "shop_demo=#",
+     "cmd": "UPDATE members SET phone = '010-1111-2222' WHERE member_id = 10;",
+     "out": [
+      "UPDATE 1"
+     ]
+    },
+    {
+     "cmd": "",
+     "out": [
+      "# COMMIT을 치지 않았어요.",
+      "# 저장됐을까요?",
+      "# 다시 읽어 봐요."
+     ],
+     "ps": "shop_demo=#"
+    },
+    {
+     "ps": "shop_demo=#",
+     "cmd": "SELECT member_id, name, phone FROM members WHERE member_id = 10;",
+     "out": [
+      " member_id |  name  |     phone",
+      "-----------+--------+---------------",
+      "        10 | 임준서 | 010-1111-2222",
+      "(1 row)"
+     ]
+    },
+    {
+     "cmd": "",
+     "out": [
+      "# psql은 치는 순간 저장해요.",
+      "# psycopg는 commit해야 저장해요."
      ],
      "ps": "shop_demo=#"
     }

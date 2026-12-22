@@ -256,8 +256,8 @@
     " 백준혁 |       2007 | 청소년",
     "(11 rows)"
    ],
-   "page": 14,
-   "title": "WHEN이 여러 개면 위에서부터 처음 맞는 하나만 골라요",
+   "page": 16,
+   "title": "ELSE를 빼면 어느 WHEN에도 안 맞는 줄은 빈칸(NULL)이에요",
    "part": "2. CASE로 값 붙이기"
   },
   {
@@ -396,7 +396,9 @@
     " 테니스 고급 레슨 | 고급  | 130000",
     "(8 rows)"
    ],
-   "hidden": true
+   "page": 22,
+   "title": "난이도 순서는 CASE로 번호를 매겨서 세워요",
+   "part": "3. 여러 기준으로 줄 세우기"
   },
   {
    "id": "null-sort",
@@ -427,7 +429,9 @@
     " 김민준 | user01@gmail.com",
     "(7 rows)"
    ],
-   "hidden": true
+   "page": 23,
+   "title": "NULL은 가장 큰 값처럼 서요. DESC면 맨 앞이에요",
+   "part": "3. 여러 기준으로 줄 세우기"
   },
   {
    "id": "nulls-last",
@@ -458,7 +462,9 @@
     " 주경자 | user34@gmail.com",
     "(7 rows)"
    ],
-   "hidden": true
+   "page": 24,
+   "title": "NULLS LAST, NULLS FIRST로 빈칸이 설 자리를 정해요",
+   "part": "3. 여러 기준으로 줄 세우기"
   },
   {
    "id": "x-end",

@@ -1481,6 +1481,7 @@ W("commit", o, "with 블록이 끝날 때 하는 일이 하나 더 있어요. �
 
 # ---------- rollback demo ----------
 o = frame("rollback", EB[3], "두 번째 신청에서 멈추면 첫 번째 신청도 저장되지 않아요", CP[3])
+o.append(p(f"position:absolute;left:96px;top:168px;width:1728px;font-size:24px;line-height:1.4;color:{SUB}", '19쪽에서 넣은 신청이 저장돼 있어요. README의 <b>처음으로 돌리기</b>를 하고 쳐요.'))
 L = src("rollback")
 html_, g = ed("e-rb", "main.py", L[24:], 96, 206, 940, fs=24, start=25)
 o.append(html_)
@@ -1495,7 +1496,7 @@ o += tag(t, 1, "신청했다는 메시지는 찍혔어요", GR, 1, gap=40)
 el = li(t, "TypeError")
 o += tag(t, el, "30번 강좌가 없어서 row가 None", RED, 2, gap=40)
 o.append(caption("오류로 블록을 빠져나가서 psycopg가 ROLLBACK했어요. 188번 줄은 생기지 않았어요.", t.y + t.h + 26, 4, size=28))
-W("rollback", o, "실제로 확인해 봐요. with 블록 안에서 신청을 두 번 했어요. 5번 강좌 신청은 성공해서 메시지까지 찍혔어요. 30번 강좌는 없는 강좌라서 fetchone()이 None을 돌려줬고, None에서 fee를 꺼내다가 TypeError가 났어요. 오류 때문에 블록을 빠져나갔으니 psycopg는 COMMIT 대신 ROLLBACK을 보냈어요. psql에서 세어 보면 여전히 187줄이에요. 메시지가 찍혔어도 첫 번째 신청은 저장되지 않았어요. 신청과 결제처럼 함께 성공해야 하는 일을 한 블록에 두면 반만 저장되는 일을 막을 수 있어요. 없는 강좌를 미리 막는 방법은 실제 상황 2에서 봐요." + REAL)
+W("rollback", o, "실제로 확인해 봐요. 19쪽에서 넣은 신청이 저장돼 있으니 README의 처음으로 돌리기부터 해요. with 블록 안에서 신청을 두 번 했어요. 5번 강좌 신청은 성공해서 메시지까지 찍혔어요. 30번 강좌는 없는 강좌라서 fetchone()이 None을 돌려줬고, None에서 fee를 꺼내다가 TypeError가 났어요. 오류 때문에 블록을 빠져나갔으니 psycopg는 COMMIT 대신 ROLLBACK을 보냈어요. psql에서 세어 보면 여전히 187줄이에요. 메시지가 찍혔어도 첫 번째 신청은 저장되지 않았어요. 신청과 결제처럼 함께 성공해야 하는 일을 한 블록에 두면 반만 저장되는 일을 막을 수 있어요. 없는 강좌를 미리 막는 방법은 실제 상황 2에서 봐요." + REAL)
 
 # ---------- without with ----------
 o = frame("nocommit", EB[3], "with 없이 연결하면 commit()을 직접 불러야 저장돼요", CP[3])
@@ -1609,7 +1610,7 @@ W("e-fetch", o, "fetchone 뒤에 괄호를 빼먹은 코드예요. 괄호가 없
 err_slide("e-params", "값 넘기기 오류 두 가지: 쉼표가 빠졌거나 %s에 따옴표를 붙였어요",
           [("(MONTH): 쉼표가 없어서 튜플이 아니라 글자", "e-tuple", None, [("TypeError", "튜플이 아니라 글자 str이 왔어요", RED)]),
            ("'%s': 따옴표 안에 넣음", "e-quote", None, [])],
-          "값을 넘길 때 나는 오류 두 가지예요. 첫째는 값 하나를 넘기면서 쉼표를 빼먹었을 때예요. (MONTH)는 괄호로 감싼 글자일 뿐이라서 TypeError가 나요. 끝에 got str, 글자가 왔다고 알려 줘요. (MONTH,)처럼 쉼표를 붙이면 (63,)이 나와요. 중간의 라이브러리 안쪽 줄은 길어서 점 세 개로 줄였어요. 둘째는 퍼센트 s를 작은따옴표로 감쌌을 때예요. SQL에서 글자에 따옴표를 붙이던 습관 때문에 자주 나요. 따옴표 안의 퍼센트 s는 값 자리로 쓰이지 못해서 could not determine data type 오류가 나요. 값은 SQL과 따로 가니까 따옴표가 필요 없어요. 퍼센트 s만 적어요." + REAL,
+          "값을 넘길 때 나는 오류 두 가지예요. 첫째는 값 하나를 넘기면서 쉼표를 빼먹었을 때예요. (MONTH)는 괄호로 감싼 글자일 뿐이라서 TypeError가 나요. 끝에 got str, 글자가 왔다고 알려 줘요. (MONTH,)처럼 쉼표를 붙이면 (63,)이 나와요. 19쪽에서 넣은 신청이 남아 있으면 (64,)가 나와요. 중간의 라이브러리 안쪽 줄은 길어서 점 세 개로 줄였어요. 둘째는 퍼센트 s를 작은따옴표로 감쌌을 때예요. SQL에서 글자에 따옴표를 붙이던 습관 때문에 자주 나요. 따옴표 안의 퍼센트 s는 값 자리로 쓰이지 못해서 could not determine data type 오류가 나요. 값은 SQL과 따로 가니까 따옴표가 필요 없어요. 퍼센트 s만 적어요." + REAL,
           [("(MONTH)", "(MONTH,)", "결과 (63,)"), ("= '%s'", "= %s", "값은 따로 가요")])
 
 o = frame("e-col", EB[4], "SQL의 열 이름이 표와 다르면 HINT가 맞는 이름을 알려 줘요", CP[4])
@@ -1628,6 +1629,7 @@ W("e-col", o, "SQL 안의 실수는 PostgreSQL이 찾아 줘요. 파이썬 오�
 # part 6: real cases
 # =====================================================================
 o = frame("r-seats", EB[5], "실제 상황 1 · 11월에 강좌마다 남은 자리를 보여 줘요", CP[5])
+o.append(p(f"position:absolute;left:96px;top:168px;width:1728px;font-size:24px;line-height:1.4;color:{SUB}", '5번이 17자리로 나오면 19쪽에서 넣은 신청이 남은 거예요. README의 <b>처음으로 돌리기</b>를 하고 다시 실행해요.'))
 L = src("seats")
 html_, g = ed("e-seats", "main.py", L[4:], 96, 206, 1220, fs=21, start=5)
 o.append(html_)
@@ -1639,7 +1641,7 @@ t = TT(run_rows("seats"), 1340, 206, size=22, w=484, tid="t-seats", maxb=990)
 o.append(f'<div{bi("rise", 3)}>' + t.html() + '</div>')
 o.append(spot_rows(t, li(t, "3자리"), li(t, "3자리"), 4, dim=0.5))
 o.append(spot_off(5))
-W("r-seats", o, "첫 번째 실제 상황이에요. 수강 신청 화면에 강좌마다 11월에 남은 자리를 보여 주고 싶어요. 강좌 표에 신청 표를 5강에서 배운 LEFT JOIN으로 붙이고, 4강에서 배운 COUNT로 강좌별 신청 수를 세요. 달은 퍼센트 s로 넘기고, 취소한 신청은 빼요. 신청이 없는 강좌도 0으로 나오게 LEFT JOIN을 썼어요. 파이썬에서는 정원에서 신청 수를 빼서 남은 자리를 계산해요. 12번 테니스 고급 레슨이 3자리로 가장 적어요." + REAL, ("p6", EB[5][3:]))
+W("r-seats", o, "첫 번째 실제 상황이에요. 수강 신청 화면에 강좌마다 11월에 남은 자리를 보여 주고 싶어요. 강좌 표에 신청 표를 5강에서 배운 LEFT JOIN으로 붙이고, 4강에서 배운 COUNT로 강좌별 신청 수를 세요. 달은 퍼센트 s로 넘기고, 취소한 신청은 빼요. 신청이 없는 강좌도 0으로 나오게 LEFT JOIN을 썼어요. 파이썬에서는 정원에서 신청 수를 빼서 남은 자리를 계산해요. 12번 테니스 고급 레슨이 3자리로 가장 적어요. 5번 아쿠아로빅이 17자리로 나오면 19쪽에서 넣은 신청이 남아 있는 거예요. README의 처음으로 돌리기를 하고 다시 실행해요." + REAL, ("p6", EB[5][3:]))
 
 o = frame("r-dup", EB[5], "실제 상황 2 · 없는 강좌와 이미 한 신청을 먼저 막아요", CP[5])
 L = src("dup")

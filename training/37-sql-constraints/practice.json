@@ -308,8 +308,8 @@
     "  2 | tumbler",
     "(2 rows)"
    ],
-   "page": 16,
-   "title": "GENERATED ALWAYS AS IDENTITY는 직접 넣은 번호를 막아요",
+   "page": 17,
+   "title": "BY DEFAULT는 직접 넣은 번호를 받아서 나중에 겹쳐요",
    "part": "3. 기본 키와 자동 번호"
   },
   {
