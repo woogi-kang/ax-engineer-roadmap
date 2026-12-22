@@ -5,6 +5,7 @@
 
 .seg, .calls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .calls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 
 .seg button, .calls button, .revoke, .logHead button {
   font: inherit; cursor: pointer; color: var(--sub); background: var(--card);
@@ -35,7 +36,7 @@
 .result strong { color: var(--ink); }
 .result[data-stop="0"] strong, .result[data-stop="1"] strong { color: var(--err); }
 .result[data-stop="2"] strong { color: var(--ok); }
-.result[data-stop="3"] strong { color: var(--warn); }
+.result:is([data-stop="3"], [data-stop="4"]) strong { color: var(--warn); }
 
 .logHead { margin-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; color: var(--sub); }
 .logHead span, .logHead button { display: inline-flex; align-items: center; gap: 5px; }
