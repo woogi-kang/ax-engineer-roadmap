@@ -43,14 +43,17 @@
 .proj-expect ul { margin: 0; }
 
 .proj-steps-sub { color: var(--mute); font-size: var(--fs-ui); margin: var(--sp-1) 0 0; }
-.proj-steps { list-style: none; padding: 0; margin: var(--sp-4) 0 0; display: grid; gap: var(--sp-5); }
+/* 긴 코드나 넓은 표가 단계 칸을 밀어내면 오른쪽이 잘려요. 칸 너비는 화면에 맞추고, 표와 코드 칸만 옆으로 밀리게 해요. */
+.proj-steps { list-style: none; padding: 0; margin: var(--sp-4) 0 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
 .proj-steps > li { border: 1px solid var(--line); border-radius: var(--r-l); background: var(--card); box-shadow: var(--shadow-card); overflow: hidden; scroll-margin-top: 80px; }
 .step-h { display: flex; gap: var(--sp-3); align-items: flex-start; padding: var(--sp-4) var(--sp-5); border-bottom: 1px solid var(--line); }
 .step-h .n { display: inline-grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: var(--r-full); background: var(--ac); color: var(--ac-ink); font-weight: var(--fw-bold); }
 .step-h h3 { margin: 4px 0 0; font-size: 1.15rem; }
 .step-h p { margin: 4px 0 0; color: var(--sub); font-size: var(--fs-ui); }
 .step-b { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--sp-5); padding: var(--sp-4) var(--sp-5); }
-.step-l, .step-r { min-width: 0; display: grid; gap: var(--sp-3); align-content: start; }
+.step-l, .step-r { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); align-content: start; }
+.proj-steps .prose, .step-h p { overflow-wrap: anywhere; }
+.proj-steps .table-wrap :is(td, th) { min-width: 9em; word-break: keep-all; overflow-wrap: break-word; }
 .step-r .proj-fig { margin: 0; }
 .step-blk .lab { display: inline-block; font-size: var(--fs-xs); font-weight: var(--fw-bold); color: var(--mute); margin-bottom: var(--sp-1); }
 .step-blk.must { border: 1px solid var(--warn-line); background: var(--warn-s); border-radius: var(--r-m); padding: var(--sp-3) var(--sp-4); }
