@@ -79,22 +79,21 @@ menus.json에서 메뉴를 읽어요
 두 번째  POST /admin 200  2.14초 ~ 4.38초   (0.7초에 또 눌렀어요)
 ```
 
-0초와 0.7초에 두 번 누르고 5.2초까지 지켜보면 화면은 내내 `품절`이에요. 첫 답이 오자마자 두 번째 요청이 출발해서 `판매 중`은 한 번도 그려지지 않아요. 서버는 두 번 다 저장해서 `menus.json`의 라떼는 처음과 같은 `"soldOut": true`로 끝나요. 하늘이 판매 중으로 바꾸려던 라떼가 끝까지 품절인 거예요.
+0초와 0.7초에 두 번 누르고 5.2초까지 지켜보면 화면은 내내 `품절`이에요. 첫 답이 오자마자 두 번째 요청이 출발해서 `판매 중`은 한 번도 그려지지 않아요. 서버는 두 번 다 저장해서 `menus.json`의 라떼는 처음과 같은 `"soldOut": true`로 끝나요. 점장이 판매 중으로 바꾸려던 라떼가 끝까지 품절이에요.
 
 ### useOptimistic를 쓰면 무엇이 달라질까요?
 
-같은 2초 서버에 끝 모양 `SoldOutToggle`을 붙이고 눌렀을 때의 서버 로그예요.
+같은 2초 서버에 끝 모양 `SoldOutToggle`을 붙이고 품절인 라떼를 눌렀을 때, 세 곳에 있는 값이에요.
 
-```
-품절 바꾸기 시작: 2번
-품절 바꾸기 끝: 2번
-menus.json에서 메뉴를 읽어요
- Cache  menus.json에서 메뉴를 읽어요
- POST /admin 200 in 2.2s (next.js: 2ms, application-code: 2.2s)
-  └─ ƒ toggleSoldOut(2) in 2007ms app/admin/actions.ts
-```
+| 때 | 버튼에 그린 값 | 버튼이 받은 props | `menus.json` |
+| --- | --- | --- | --- |
+| 누르기 전 | 품절 | 품절 | 품절 |
+| 누른 순간(0.03초) | 판매 중 | 품절 | 품절 |
+| 서버가 저장한 뒤(2초) | 판매 중 | 품절 | 판매 중 |
+| 성공했다는 답이 온 뒤 | 판매 중 | 판매 중 | 판매 중 |
+| 저장하지 못했다는 답이 온 뒤 | 품절 | 품절 | 품절 |
 
-서버 쪽은 앞과 똑같이 2초 걸려요. 달라진 것은 그 2초 동안 브라우저가 보여 주는 것이에요. 누르고 0.03초에 버튼이 `판매 중`(초록)으로 바뀌고 옆에 `저장하는 중`이 떠요. 2.38초에 답이 오면 `저장하는 중`만 사라지고 버튼은 `판매 중` 그대로예요. 0.7초에 한 번 더 누르면 `optimisticSoldOut`을 뒤집으니 바로 `품절`로 바뀌고, 서버도 두 번 저장해서 화면과 파일이 같은 `품절`로 끝나요. `!soldOut`을 뒤집으면 두 번째 누름이 props 기준이라 화면이 그대로 `판매 중`이다가 4.56초에야 `품절`로 바뀌어요.
+서버는 앞과 똑같이 2초 걸려요. 그동안 버튼만 먼저 `판매 중`(초록)이 되고 옆에 `저장하는 중`이 떠요. 2.38초에 답이 오면 props도 `판매 중`이 되니 `저장하는 중`만 사라져요. 실패하면 props가 `품절` 그대로라 버튼이 돌아와요. 0.7초에 한 번 더 누르면 `optimisticSoldOut`을 뒤집으니 바로 `품절`로 바뀌고, 서버도 두 번 저장해서 화면과 파일이 같은 `품절`로 끝나요. `!soldOut`을 뒤집으면 두 번째 누름이 props 기준이라 화면이 그대로 `판매 중`이다가 4.56초에야 `품절`로 바뀌어요.
 
 | | props만 그리기 | useTransition만 | useTransition + useOptimistic |
 | --- | --- | --- | --- |
@@ -189,7 +188,7 @@ menus.json에서 메뉴를 읽어요
   └─ ƒ toggleSoldOut(2) in 2026ms app/admin/actions.ts
 ```
 
-`useTransition`으로 감싸고 기다리는 동안 글자를 띄워요.
+`useTransition`으로 감싸고 기다리는 동안 글자를 띄워요. `import`는 파일 위쪽에, 나머지는 함수 안의 `return`까지를 이 코드로 바꿔요. 버튼과 글자가 나란히 있으니 `<span>` 하나로 묶어요.
 
 ```tsx
 import { useTransition } from "react";
@@ -202,9 +201,19 @@ function toggle() {
   });
 }
 
-// return 안
-<button onClick={toggle}>...</button>
-{isPending && <span className="text-sm text-gray-500">저장하는 중</span>}
+return (
+  <span className="flex items-center gap-2">
+    <button
+      onClick={toggle}
+      className={`rounded-full px-3 py-1 text-sm font-bold ${
+        soldOut ? "bg-red-100 text-red-700" : "bg-green-100 text-green-800"
+      }`}
+    >
+      {soldOut ? "품절" : "판매 중"}
+    </button>
+    {isPending && <span className="text-sm text-gray-500">저장하는 중</span>}
+  </span>
+);
 ```
 
 다시 누르면 0.03초에 `저장하는 중`이 떴다가 2.32초에 사라지고, 그때 버튼이 바뀌어요. 서버 쪽은 똑같이 2초 남짓 걸려요.
@@ -335,7 +344,7 @@ menus.json에서 메뉴를 읽어요
 | `You're importing a module that depends on "cacheLife" into a React Client Component module.` | 버튼 파일이 `data/menus.ts`의 `toggleMenuSoldOut`을 바로 import했어요 | `app/admin/actions.ts`의 `toggleSoldOut`(Server Action)을 import해요 |
 | `the chunking context (unknown) does not support external modules (request: node:fs/promises)` | 같은 원인이에요. 파일을 읽는 코드가 브라우저 쪽에 들어가려 했어요 | 위와 같아요 |
 | `⨯ Error: 일부러 낸 저장 실패예요`와 `POST /admin 500` | Server Action 안에서 `throw`했어요 | 버튼은 되돌아가고 안내가 떠요. 확인이 끝나면 `throw` 줄을 지워요 |
-| `⨯ Error: 없는 메뉴예요: 99`와 `POST /admin 500` | 그사이 지워진 메뉴를 눌렀어요 | 버튼이 되돌아가요. 새로고침하면 지금 목록이 보여요 |
+| `⨯ Error: 없는 메뉴예요: 99`와 `POST /admin 500` | 그사이 지워진 메뉴를 눌렀어요 | 버튼이 되돌아가요. 새로고침하면 지금 목록이 보여요. `menus.json`을 편집기에서 고쳤다면 `/api/revalidate/menus`를 먼저 열고 새로고침해요 |
 | 화면에 `Minified React error #441`, 응답에는 `{"digest":"4056514921"}`만 있어요 | `e.message`를 그대로 띄웠는데, 운영 build는 서버 오류 글을 브라우저에 보내지 않아요 | `catch`에서 우리가 정한 문장(`서버에 저장하지 못해서 되돌렸어요`)을 띄워요 |
 
 ## 강사용
@@ -363,16 +372,7 @@ next-optimistic-slides.pdf
 
 출력은 실제 Next.js 16.5.1, React 19.3.1, Python 3 `http.server`를 Node.js v26.14.0에서 실행해 옮겼고 경로는 `~/next-cafe`로 바꿔 적었어요. 앱 화면은 `tools/demo.js`가 Playwright 1.66.0의 Chromium으로 `next dev`(운영 장면은 `next build` 뒤 `next start`)의 `/admin`을 760 x 620으로 열고 버튼을 실제로 눌러 찍었어요. 바뀌는 시각은 페이지 안의 MutationObserver가 누른 순간부터 잰 값이고, POST 요청 시간도 같은 기준이에요. 캡처는 다른 포트에서 띄웠고 주소는 실습과 같은 `localhost:3000`으로 적었어요. 2초 지연은 실습과 같은 줄을 Server Action에 넣은 것이고, 8부 느린 네트워크의 0.6초 지연은 `demo.js`에서 Chrome DevTools Protocol로만 걸었어요(실습 코드에는 없어요). 터미널 줄은 실제로 찍힌 줄이고, VS Code 편집기와 DevTools의 Network 탭은 실제 값을 옮겨 그린 그림이에요. 장면은 `python3 tools/pages.py && PROJ=~/next-cafe node tools/demo.js`로 다시 만들 수 있어요.
 
-```bash
-# 13강 끝 모양을 ~/next-cafe에 넣고 켜기
-cp -r tools/start/app tools/start/components tools/start/data ~/next-cafe/
-cd ~/cafe-server && python3 -m http.server 8000
-cd ~/next-cafe && npm run dev
-# 장면별로 components/SoldOutToggle.tsx와 app/admin/actions.ts를 실습 순서대로 바꾸고
-# /admin에서 눌러요. 브라우저 없이 누르려면 dev 화면의 JS에서 toggleSoldOut의 ID를 찾아
-curl -X POST http://localhost:3000/admin -H "Next-Action: <toggleSoldOut ID>" \
-  -H "Accept: text/x-component" -H "Content-Type: text/plain;charset=UTF-8" --data-raw "[2]"
-```
+손으로 다시 볼 때는 `tools/start`의 `app`, `components`, `data`를 `~/next-cafe`에 넣고 공지 서버와 `npm run dev`를 켠 뒤, `components/SoldOutToggle.tsx`와 `app/admin/actions.ts`를 실습 순서대로 바꾸며 `/admin`에서 눌러요. 브라우저 없이 누르는 `curl`은 14강 실습 6에 있어요.
 
 </details>
 
