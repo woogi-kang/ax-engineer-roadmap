@@ -1,6 +1,6 @@
 # 터미널과 Git 4강 · 변경 내용 비교하기 (diff)
 
-> 2강의 네 칸 그림에서 diff가 어느 두 칸을 비교하는지 봐요. add 전, commit 전, merge 전에 무엇이 바뀌는지 확인하는 습관을 만들어요. 3강에서 쓰던 `hello-git` 저장소와 `login.md`를 그대로 써요.
+> 2강의 네 칸 그림에서 diff가 어느 두 칸을 비교하는지 봐요. add 전, commit 전, merge 전에 무엇이 바뀌는지 확인하는 습관을 만들어요. 3강에서 쓰던 `hello-git` 저장소와 `login.md`를 이어서 써요.
 
 <!-- curriculum:top -->
 
@@ -17,9 +17,42 @@
 - `git diff`와 `git diff --staged`가 네 칸 중 어느 두 칸을 비교하는지 말해요.
 - diff 출력에서 지운 줄(`-`), 넣은 줄(`+`), 위치(`@@`)를 읽어요.
 - `git show`로 커밋 하나가 무엇을 바꿨는지 봐요.
-- merge 전에 `git diff main feature/login`으로 들어올 변경을 미리 봐요.
+- merge 전에 `git diff main...feature/login`으로 들어올 변경을 미리 봐요.
 - 충돌이 났을 때 `git diff`로 충돌 난 곳을 찾아요.
 - `.gitignore`로 올리면 안 되는 파일을 Git에서 빼요.
+
+## 시작하기 전에
+
+3강 실습이 끝나면 `feature/login-error` 브랜치에 있어요. main으로 돌아와서 `login.md`를 이번 강의의 첫 모습으로 맞춰요.
+
+```bash
+cd ~/hello-git
+git status
+git checkout main
+git branch -d feature/login-error
+printf "# 로그인\n아이디\n비밀번호\n" > login.md
+git add login.md
+git commit -m "chore: 4강 시작 상태로 맞추기"
+git branch
+```
+
+- `git status`에 고친 파일이 나오면 먼저 add, commit 하고 시작해요.
+- 커밋할 때 `nothing to commit`이 나오면 이미 같은 모습이에요. 그대로 넘어가요.
+- 마지막 `git branch`에는 `* main`만 남아야 해요. 다른 브랜치가 더 있으면 `git branch -d 이름`으로 지워요.
+
+폴더가 없거나 상태가 많이 다르면 새 저장소로 시작해요. GitHub에 `hello-git-4`라는 빈 저장소를 만들고 아래 명령을 쳐요.
+
+```bash
+cd ~
+mkdir hello-git-4 && cd hello-git-4
+git init
+echo "# hello-git" > README.md
+printf "# 로그인\n아이디\n비밀번호\n" > login.md
+git add README.md login.md
+git commit -m "feat: 로그인 화면 추가"
+git remote add origin https://github.com/kim/hello-git-4.git
+git push origin main
+```
 
 ## 구성
 
@@ -28,7 +61,7 @@
 | 1. diff란? | 3–4 | status는 파일 이름만, diff는 바뀐 줄까지. 네 칸 중 어느 두 칸을 비교하나 |
 | 2. git diff | 5–8 | add 전에 고친 줄 보기, 출력 읽는 법(`-`, `+`, `@@`), add 뒤엔 빈 화면 |
 | 3. git diff --staged | 9–12 | 커밋될 내용 확인, add 뒤에 또 고쳤을 때, 커밋하고 나면 |
-| 4. git show와 브랜치 비교 | 13–15 | 커밋 하나 들여다보기, merge 전에 미리 보기, 순서를 바꾸면 뒤집히는 기호 |
+| 4. git show와 브랜치 비교 | 13–15 | 커밋 하나 들여다보기, merge 전에 점 세 개로 미리 보기, 순서를 바꾸면 뒤집히는 기호 |
 | 5. .gitignore | 16–18 | `.env` 숨기기, 자주 적는 이름 |
 | 6. 비교와 막힐 때 | 19–22 | status를 보고 명령 고르기, 아무것도 안 나올 때, 화면이 안 끝날 때, 이미 커밋한 파일 |
 | 7. 실제 상황 | 23–26 | merge 전에 충돌 미리 보고 풀기, 커밋 전에 빠진 파일 찾기 |
@@ -43,7 +76,7 @@
 | `git diff` | ① 작업 폴더와 ② 대기실 | add 전. status의 빨간 글씨 파일 |
 | `git diff --staged` | ② 대기실과 ③ 마지막 커밋 | commit 전. status의 초록 글씨 파일 |
 | `git show` | 커밋 하나와 바로 전 커밋 | commit 뒤 |
-| `git diff main feature/login` | 두 브랜치의 마지막 커밋 | merge 전 |
+| `git diff main...feature/login` | 두 브랜치가 갈라진 커밋과 feature/login의 마지막 커밋 | merge 전 |
 
 대기실이 비어 있으면 마지막 커밋과 같은 모습이 기준이 돼요. `--staged` 대신 `--cached`라고 써도 같아요.
 
@@ -64,14 +97,24 @@ index ef88ce3..7d67f3e 100644
 
 한 줄을 고치면 `-` 한 줄과 `+` 한 줄이 짝으로 나와요.
 
-### 브랜치 비교는 순서가 중요해요
+### merge 전에는 점 세 개로 비교해요
 
-`git diff A B`는 A에서 B로 가려면 무엇을 바꿔야 하는지 보여 줘요. merge 전에는 받을 쪽을 앞에 써요.
+| 명령 | 보여 주는 것 |
+| --- | --- |
+| `git diff main...feature/login` | 갈라진 뒤 feature/login에서 바뀐 것. merge하면 main에 들어올 변경이에요 |
+| `git diff main feature/login` | 두 브랜치가 지금 서로 다른 것 전부. main에서만 바뀐 것도 섞여 나와요 |
+| `git diff feature/login main` | 바로 위와 같은 차이가 `+`와 `-`만 뒤집혀 나와요 |
+
+갈라진 뒤에 main에서 `notice.md`를 새로 커밋했다고 해 봐요. 점 없이 비교하면 `notice.md`가 지워질 파일처럼 나와요. 하지만 merge해도 `notice.md`는 그대로 있어요. 그래서 merge 전에는 점 세 개를 쓰고, 받을 쪽 main을 앞에 써요.
+
+충돌이 날지 미리 보려면 이름 순서를 바꿔 두 번 봐요.
 
 ```bash
-git diff main feature/login     # main에 들어올 변경
-git diff feature/login main     # 같은 차이가 반대 기호로 나와요
+git diff main...feature/login
+git diff feature/login...main
 ```
+
+첫 번째는 feature/login에서, 두 번째는 main에서 바뀐 줄이에요. 같은 줄을 양쪽에서 다르게 고쳤으면 merge할 때 충돌이 나요. 한쪽에만 나오는 줄은 충돌 없이 합쳐져요.
 
 ## 실습
 
@@ -79,25 +122,55 @@ git diff feature/login main     # 같은 차이가 반대 기호로 나와요
 
 ```bash
 printf "# 로그인\n아이디\n비밀번호 (8자 이상)\n로그인 버튼\n" > login.md
-git diff                            # 고친 줄 보기
+git diff
 git add login.md
-git diff                            # 아무것도 안 나와요
-git diff --staged                   # 커밋될 내용
+git diff
+git diff --staged
 git commit -m "feat: 로그인 화면에 안내와 버튼 추가"
-git show                            # 방금 만든 커밋 보기
+git show
 ```
+
+| 명령 | 볼 것 |
+| --- | --- |
+| 첫 번째 `git diff` | 고친 줄이 나와요 |
+| 두 번째 `git diff` | add한 뒤라 아무것도 안 나와요 |
+| `git diff --staged` | 커밋될 내용이 나와요 |
+| `git show` | 방금 만든 커밋이 바꾼 것이 나와요 |
 
 ### 2. merge 전에 브랜치 비교하기
 
+feature/login에서 `login.md`의 제목을 바꾸고 비밀번호 찾기 줄을 더해요. 그다음 main에서 `notice.md`를 만들어 두 브랜치가 갈라지게 해요.
+
 ```bash
 git checkout -b feature/login
-# login.md 제목을 # 로그인하기로 바꾸고 비밀번호 찾기 줄을 더해요
+printf "# 로그인하기\n아이디\n비밀번호 (8자 이상)\n로그인 버튼\n비밀번호 찾기\n" > login.md
 git add login.md
 git commit -m "feat: 로그인 제목 바꾸고 비밀번호 찾기 추가"
 git checkout main
-git diff main feature/login
-git diff --stat main feature/login  # 파일 이름과 줄 수만
+echo "# 공지" > notice.md
+git add notice.md
+git commit -m "docs: 공지 파일 추가"
 ```
+
+이제 merge 전에 비교해요. `--stat`은 파일 이름과 줄 수만 보여 줘요.
+
+```bash
+git diff main...feature/login
+git diff --stat main...feature/login
+git diff --stat main feature/login
+```
+
+점 세 개를 쓴 두 명령에는 `login.md`만 나와요. 마지막 명령에는 `notice.md`도 지워질 파일처럼 나와요.
+
+합쳐서 확인하고, 다 쓴 브랜치를 지워요. 커밋 메시지 편집기가 열리면 그대로 저장하고 닫아요. vim이면 `:wq`를 치고 Enter를 눌러요.
+
+```bash
+git merge feature/login
+ls
+git branch -d feature/login
+```
+
+`ls`에 `notice.md`가 그대로 있어요.
 
 ### 3. 커밋 전에 빠진 파일 찾기
 
@@ -105,23 +178,30 @@ git diff --stat main feature/login  # 파일 이름과 줄 수만
 echo "회원가입 링크" >> login.md
 echo "# 회원가입" > signup.md
 git add login.md
-git diff --staged --stat            # 1 file changed: 하나가 빠졌어요
-git status                          # signup.md가 Untracked로 남아 있어요
+git diff --staged --stat
+git status
 git add signup.md
-git diff --staged --stat            # 2 files changed
+git diff --staged --stat
 git commit -m "feat: 회원가입 화면과 링크 추가"
 ```
+
+두 파일을 만들었는데 첫 번째 `--stat`에는 `1 file changed`가 나와요. `git status`를 보면 `signup.md`가 Untracked로 남아 있어요. `signup.md`를 add한 뒤에는 `2 files changed`가 나와요.
 
 ### 4. .gitignore 만들기
 
 ```bash
 echo "API_KEY=abc123" > .env
-git status                          # .env가 빨간 글씨로 나와요
+git status
 echo ".env" > .gitignore
-git status                          # .env는 사라지고 .gitignore만 나와요
+git status
 git add .gitignore
 git commit -m "chore: .env를 gitignore에 추가"
+git push origin main
 ```
+
+첫 번째 `git status`에는 `.env`가 빨간 글씨로 나와요. 두 번째에는 `.env`가 사라지고 `.gitignore`만 나와요.
+
+마지막 줄은 오늘 만든 커밋을 GitHub에 올려요. 혼자 쓰는 연습 저장소라 main에 바로 올려요. 5강은 이 상태에서 이어져요.
 
 자주 적는 것들이에요. 한 줄에 하나씩 쓰고, 끝에 `/`는 폴더, `*`는 아무 글자, `#`은 메모예요.
 
@@ -144,7 +224,8 @@ __pycache__/
 | `git diff --staged` | 커밋될 줄 보기 |
 | `git show` | 마지막 커밋이 바꾼 것 보기 |
 | `git show 해시` | 그 커밋이 바꾼 것 보기 |
-| `git diff main 브랜치` | merge하면 main에 들어올 변경 보기 |
+| `git diff main...브랜치` | merge하면 main에 들어올 변경 보기 |
+| `git diff main 브랜치` | 두 브랜치가 지금 어떻게 다른지 보기 |
 | `git diff --stat` | 파일 이름과 바뀐 줄 수만 보기 |
 | `git diff --staged --stat` | 커밋에 들어갈 파일 목록과 줄 수 보기 |
 | `git rm --cached 파일` | 이미 커밋한 파일을 기록 대상에서 빼기 (파일은 남아요) |

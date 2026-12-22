@@ -303,6 +303,10 @@
    "part": "3. GitHub과 연결",
    "steps": [
     {
+     "cmd": "echo \"bye\" >> hello.md",
+     "out": []
+    },
+    {
      "cmd": "git add hello.md",
      "out": []
     },
@@ -358,18 +362,18 @@
    "part": "4. 함께 작업하기",
    "steps": [
     {
-     "cmd": "cd ~/projects",
+     "cmd": "cd ~",
      "out": []
     },
     {
-     "cmd": "git clone https://github.com/kim/hello-git.git",
+     "cmd": "git clone https://github.com/kim/hello-git.git hello-git-lee",
      "out": [
-      "Cloning into 'hello-git'...",
+      "Cloning into 'hello-git-lee'...",
       "Receiving objects: 100% (9/9), done."
      ]
     },
     {
-     "cmd": "cd hello-git",
+     "cmd": "cd hello-git-lee",
      "out": [
       "# 새로 생긴 폴더로 꼭 들어가기"
      ]
@@ -383,11 +387,43 @@
    ]
   },
   {
+   "id": "s13-clone-2",
+   "page": 24,
+   "title": "팀원이 저장소를 통째로 받아요",
+   "part": "4. 함께 작업하기",
+   "steps": [
+    {
+     "cmd": "echo \"# hello-git\" > README.md",
+     "out": []
+    },
+    {
+     "cmd": "git add README.md",
+     "out": []
+    },
+    {
+     "cmd": "git commit -m \"docs: README 추가\"",
+     "out": [
+      "[main e73617d] docs: README 추가"
+     ]
+    },
+    {
+     "cmd": "git push origin main",
+     "out": [
+      "   3f9a2c1..e73617d  main -> main"
+     ]
+    }
+   ]
+  },
+  {
    "id": "s14-fetch-1",
    "page": 25,
    "title": "GitHub 소식을 받아만 와요",
    "part": "4. 함께 작업하기",
    "steps": [
+    {
+     "cmd": "cd ~/hello-git",
+     "out": []
+    },
     {
      "cmd": "git fetch origin",
      "out": [

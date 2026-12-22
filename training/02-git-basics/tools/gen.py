@@ -376,7 +376,7 @@ o += terminal(T := [("$", "git push origin main"), ("o", "Enumerating objects: 6
                ("o", "To https://github.com/kim/hello-git.git"), ("o", " * [new branch]      main -> main"),
                ("$", "git log --oneline"), ("o", f"{H2} (HEAD -> main, origin/main) feat: 인사말 추가"),
                ("o", f"{H1} feat: 인사 파일 추가")])
-write("s10-push", o, "push 뒤에 어디로(origin), 무엇을(main) 보낼지 적어요. 우리 과정에서는 -u를 쓰지 않고 매번 git push origin main처럼 둘 다 적어요. origin/main 이름표는 내 컴퓨터가 기억하는 GitHub의 main 위치예요. 처음 push 할 때 GitHub 로그인이나 토큰 입력 창이 뜰 수 있어요.", hl=H10L, lines=T)
+write("s10-push", o, "push 뒤에 어디로(origin), 무엇을(main) 보낼지 적어요. 우리 과정에서는 -u를 쓰지 않고 매번 git push origin main처럼 둘 다 적어요. origin/main 이름표는 내 컴퓨터가 기억하는 GitHub의 main 위치예요. 처음 push 할 때는 Connect to GitHub 창이 떠요. Sign in with your browser를 누르고 브라우저에서 로그인하면 push가 이어져요. 창 대신 터미널이 Username을 물어보면 Ctrl+C로 나와서 README의 GitHub 계정과 첫 로그인을 먼저 해요. 여기에 GitHub 비밀번호를 넣으면 거절돼요.", hl=H10L, lines=T)
 
 o = frame("s11-ahead", "실습 11 · 커밋만 하고 push 안 하면?", "status는 깨끗한데, GitHub에는 없어요", zh=340)
 o.append(file_card("wd-hello", "wd", 0, "hello.md", "Committed · 변경 없음", "gray"))
@@ -387,7 +387,7 @@ o.append(tag("lt-main", "lr", 0, 0, "main", "main"))
 o.append(tag("lt-origin", "lr", 1, 1, "origin/main", "origin"))
 o.append(tag("rt-main", "rm", 0, 0, "main", "rmain"))
 o.append(pop("lr", below(3), "main이 origin/main보다 한 칸 위,<br>아직 안 보낸 커밋이에요", color="#A33131"))
-o += terminal(T := [("$", "git add hello.md"), ("$", 'git commit -m "feat: 끝인사 추가"'), ("o", f"[main {H3}] feat: 끝인사 추가"),
+o += terminal(T := [("$", 'echo "bye" >> hello.md'), ("$", "git add hello.md"), ("$", 'git commit -m "feat: 끝인사 추가"'), ("o", f"[main {H3}] feat: 끝인사 추가"),
                ("$", "git status"), ("o", "nothing to commit, working tree clean"),
                ("$", "git log --oneline"), ("o", f"{H3} (HEAD -> main) feat: 끝인사 추가"),
                ("o", f"{H2} (origin/main) feat: 인사말 추가"), ("o", f"{H1} feat: 인사 파일 추가")])
@@ -409,7 +409,7 @@ o += terminal(T := [("$", "git push origin main"), ("o", "To https://github.com/
 write("s12-push2", o, f"두 번째 push부터는 바뀐 커밋만 보내요. {H2}..{H3}는 그 사이 커밋을 보냈다는 뜻이에요.", hot=['lr', 'rm'], lines=T)
 
 # ---------- 함께 작업하기 ----------
-o = frame("s13-clone", "실습 13 · 팀원 컴퓨터에서", "팀원이 저장소를 통째로 받아요", local_label="팀원 컴퓨터", transition="fade", zh=360)
+o = frame("s13-clone", "실습 13 · 팀원 역할 해 보기 (hello-git-lee 폴더)", "팀원이 저장소를 통째로 받아요", local_label="팀원 컴퓨터", transition="fade", zh=360)
 o += commits("rm", [(H3, False), (H2, False), (H1, False)], "rc")
 o.append(tag("rt-main", "rm", 0, 0, "main", "rmain"))
 N13 = 0  # the terminal has no click steps
@@ -421,10 +421,17 @@ o.append(tag("cl-origin", "lr", 0, 1, "origin/main", "origin"))
 o.append('</div>')
 o.append(file_card("cl-hello", "wd", 0, "hello.md", "최신 커밋 모습", "gray").replace("<div ", f'<div data-build-in="left order {N13 + 2}" ', 1))
 o.append(pop("lr", below(3), "origin 등록도 저절로 돼요", color="#4A2FA8", order=N13 + 2))
-o += terminal(T := [("$", "cd ~/projects"), ("$", "git clone https://github.com/kim/hello-git.git"),
-               ("o", "Cloning into 'hello-git'..."), ("o", "Receiving objects: 100% (9/9), done."),
-               ("$", "cd hello-git"), ("#", "# 새로 생긴 폴더로 꼭 들어가기"), ("$", "ls"), ("o", "hello.md")])
-write("s13-clone", o, "팀원이 이 저장소에 합류하는 장면이에요. clone은 폴더 만들기, git init, remote add origin, 커밋 받기를 한 번에 해요. clone한 폴더에서 init이나 remote add를 다시 하지 않아요. 팀원은 이어서 README.md를 만들고 add, commit, push 해요(docs: README 추가).", hot=None, lines=T)
+o.append(pop("rm", below(3), "이어서 README.md를<br>만들어 올려요", color="#4A2FA8", order=N13 + 3))
+o += terminal(T := [("$", "cd ~"), ("$", "git clone https://github.com/kim/hello-git.git hello-git-lee"),
+               ("o", "Cloning into 'hello-git-lee'..."), ("o", "Receiving objects: 100% (9/9), done."),
+               ("$", "cd hello-git-lee"), ("#", "# 새로 생긴 폴더로 꼭 들어가기"), ("$", "ls"), ("o", "hello.md")],
+              w=1092, size=26, lh=1.65)
+o.append(f'<div data-build-in="fade order {N13 + 3}" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none">')
+o += terminal([("$", 'echo "# hello-git" > README.md'), ("$", "git add README.md"), ("$", 'git commit -m "docs: README 추가"'),
+               ("o", f"[main {H4}] docs: README 추가"), ("$", "git push origin main"), ("o", f"   {H3}..{H4}  main -> main")],
+              left=1212, w=612, size=26, lh=1.65, tid="term-lee")
+o.append('</div>')
+write("s13-clone", o, "팀원이 이 저장소에 합류하는 장면이에요. 혼자 할 때는 같은 컴퓨터에 hello-git-lee 폴더를 하나 더 만들어 팀원 역할까지 해요. 주소 뒤에 이름을 적으면 그 이름으로 폴더가 생겨요. clone은 폴더 만들기, git init, remote add origin, 커밋 받기를 한 번에 해요. clone한 폴더에서 init이나 remote add를 다시 하지 않아요. 오른쪽 명령까지 치면 팀원의 README 커밋이 GitHub에 올라가고, 다음 장에서 그 커밋을 내 폴더로 받아요. push 출력은 화면 때문에 마지막 줄만 남겼어요.", hot=None, lines=T)
 
 o = frame("s14-fetch", "실습 14 · 다시 내 컴퓨터 (팀원이 README를 push했어요)", "GitHub 소식을 받아만 와요", transition="magic", zh=360)
 o.append(file_card("wd-hello", "wd", 0, "hello.md", "Committed · 변경 없음", "gray"))
@@ -436,11 +443,11 @@ o.append(tag("rt-main", "rm", 0, 0, "main", "rmain"))
 o.append(arrow("lr-rm", "left", top=ROW0 + 5, color="#6B47D6"))
 o.append(pop("lr", below(4), "origin/main만 올라갔어요", color="#4A2FA8"))
 o.append(pop("wd", under("wd", 0), "작업 폴더는 그대로예요", color="#6A7180"))
-o += terminal(T := [("$", "git fetch origin"), ("o", "From https://github.com/kim/hello-git"),
+o += terminal(T := [("$", "cd ~/hello-git"), ("$", "git fetch origin"), ("o", "From https://github.com/kim/hello-git"),
                ("o", f"   {H3}..{H4}  main       -> origin/main"), ("$", "git log --oneline origin/main"),
                ("o", f"{H4} (origin/main) docs: README 추가"), ("o", f"{H3} (HEAD -> main) feat: 끝인사 추가"),
                ("o", f"{H2} feat: 인사말 추가"), ("o", f"{H1} feat: 인사 파일 추가")])
-write("s14-fetch", o, "fetch는 GitHub의 새 소식을 받아 origin/main 이름표만 옮겨요. 내 main보다 앞선 커밋은 git log --oneline origin/main으로 봐요. 그냥 git log --oneline에는 내 main까지만 나와요. 점선 커밋은 받아 왔지만 아직 내 main에 합치지 않은 커밋이에요. 작업 폴더에는 README.md가 아직 없어요.", hl=[zoom(1, Z["lr"]["left"], ZTOP, Z["lr"]["w"], 360, pad=30, max_scale=2), zoom_off(2)], lines=T)
+write("s14-fetch", o, "fetch는 GitHub의 새 소식을 받아 origin/main 이름표만 옮겨요. 먼저 cd ~/hello-git으로 팀원 폴더에서 내 폴더로 돌아와요. 내 main보다 앞선 커밋은 git log --oneline origin/main으로 봐요. 그냥 git log --oneline에는 내 main까지만 나와요. 점선 커밋은 받아 왔지만 아직 내 main에 합치지 않은 커밋이에요. 작업 폴더에는 README.md가 아직 없어요.", hl=[zoom(1, Z["lr"]["left"], ZTOP, Z["lr"]["w"], 360, pad=30, max_scale=2), zoom_off(2)], lines=T)
 
 o = frame("s15-pull", "실습 15 · 받아서 합치기", "받아서 내 것에 합쳐요", zh=360)
 o.append(file_card("wd-hello", "wd", 0, "hello.md", "Committed · 변경 없음", "gray"))
@@ -861,7 +868,7 @@ gh.append(f'<div{bi("rise", 4)} style="position:absolute;left:{QX}px;top:{GY + 3
           + p(f"font-family:{MONO};font-size:22px;color:#1F2328;white-space:nowrap", "https://github.com/kim/hello-git.git") + '<div id="gh-copy">' + icon("Archive", 28, "#57606A") + '</div></div>'
           + p(f"font-size:26px;font-weight:700;color:{OR}", "④ 주소를 복사해 다음 장에서 써요") + '</div>')
 gh += [cursor(1, 880, 482), cursor(2, 178, 728, click=False), cursor(3, 462, 850), cursor(4, target="gh-copy"), cursor_off(5)]
-W("s8-github", gh, "github.com에 로그인하고 오른쪽 위 + 버튼에서 New repository를 눌러요. 이름만 hello-git으로 적고 README는 체크하지 않아요. README를 체크하면 GitHub에 커밋이 하나 생겨서, 내 컴퓨터의 커밋과 서로 모르는 기록이 돼요. 그러면 첫 push가 거절돼요(42쪽). GitHub 화면이 바뀌어 README가 토글로 보이면 꺼진(Off) 채로 둬요. 만든 뒤 나오는 Quick setup에서 HTTPS 주소를 복사해요. 화면은 간단히 다시 그린 모습이라 실제와 조금 달라요.")
+W("s8-github", gh, "이름만 적은 빈 저장소를 만들어요. 계정이 없으면 github.com/signup에서 먼저 만들어요. github.com에 로그인하고 오른쪽 위 + 버튼에서 New repository를 눌러요. 이름만 hello-git으로 적고 README는 체크하지 않아요. README를 체크하면 GitHub에 커밋이 하나 생겨서, 내 컴퓨터의 커밋과 서로 모르는 기록이 돼요. 그러면 첫 push가 거절돼요(42쪽). GitHub 화면이 바뀌어 README가 토글로 보이면 꺼진(Off) 채로 둬요. 만든 뒤 나오는 Quick setup에서 HTTPS 주소를 복사해요. 화면은 간단히 다시 그린 모습이라 실제와 조금 달라요.")
 
 # ---------- 27. pull-concept ----------
 pc = [sec("pull-concept", bg=BG2)] + head("개념 정리", "pull은 fetch와 merge를 한 번에 해요")

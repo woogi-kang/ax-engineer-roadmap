@@ -22,6 +22,34 @@
 - 브랜치를 GitHub에 올리고 Pull Request로 합쳐요.
 - 합친 뒤 main으로 가서 fetch, pull로 맞추고 다음 브랜치를 최신 main에서 만들어요.
 
+## 시작하기 전에
+
+2강에서 만든 `~/hello-git`을 이어서 써요. 먼저 상태를 봐요.
+
+```bash
+cd ~/hello-git
+git status
+git branch
+```
+
+`On branch main`과 `nothing to commit, working tree clean`이 나오고 브랜치 목록에 `* main`만 있으면 실습으로 가요.
+
+다르게 나오거나 폴더가 없으면 새 저장소로 시작해요. GitHub에 `hello-git-3`이라는 빈 저장소를 만들고 아래 명령을 쳐요. 그다음부터 나오는 `hello-git`은 `hello-git-3`으로 바꿔 읽어요.
+
+```bash
+cd ~
+mkdir hello-git-3 && cd hello-git-3
+git init
+echo "hello" > hello.md
+echo "# hello-git" > README.md
+git add hello.md README.md
+git commit -m "feat: 인사 파일 추가"
+git remote add origin https://github.com/kim/hello-git-3.git
+git push origin main
+```
+
+GitHub 로그인이 안 되면 2강 실습 3을 봐요.
+
 ## 구성
 
 한 장에 개념 하나, 그래프 변화 하나만 담았어요.
@@ -102,13 +130,21 @@ push 전에 커밋을 없던 일로 할 땐 `git reset 옵션 HEAD~1`을 써요.
 ### 1. 브랜치 만들고 커밋하기
 
 ```bash
-git branch                          # 브랜치 목록, * 가 지금 있는 곳
-git branch feature/login            # 만들기만
-git checkout feature/login          # 옮겨 가기 (두 줄을 한 번에: git checkout -b feature/login)
+git branch
+git branch feature/login
+git checkout feature/login
 printf "# 로그인\n아이디\n" > login.md
 git add login.md
 git commit -m "feat: 로그인 화면 추가"
 ```
+
+| 명령 | 하는 일 |
+| --- | --- |
+| `git branch` | 브랜치 목록을 봐요. `*`가 지금 있는 브랜치예요 |
+| `git branch feature/login` | 브랜치를 만들기만 해요. 아직 main에 있어요 |
+| `git checkout feature/login` | 만든 브랜치로 옮겨 가요 |
+
+만들고 옮기는 두 줄은 `git checkout -b feature/login` 한 줄로도 쳐요.
 
 ### 2. main으로 합치기
 
@@ -117,9 +153,11 @@ merge는 받는 쪽에서 해요. 먼저 main으로 가서 가져올 브랜치 �
 ```bash
 git checkout main
 git merge feature/login
-git branch -d feature/login         # 다 쓴 브랜치 지우기
+git branch -d feature/login
 git log --oneline
 ```
+
+`git branch -d`는 다 합친 브랜치를 지워요. 커밋은 main에 그대로 있어요.
 
 ### 3. Pull Request로 합치기
 
@@ -135,12 +173,20 @@ GitHub에서 Pull Request를 만들고 Merge 버튼으로 합쳐요. 그다음 �
 
 ```bash
 git checkout main
-git fetch origin                    # 받아만 오기
-git log --oneline origin/main       # GitHub 쪽 기록 확인
-git pull origin main                # 내 main 맞추기
-git branch -d feature/login-button  # 합쳐진 브랜치 지우기
-git checkout -b feature/login-error # 다음 일은 최신 main에서 새 브랜치로
+git fetch origin
+git log --oneline origin/main
+git pull origin main
+git branch -d feature/login-button
+git checkout -b feature/login-error
 ```
+
+| 명령 | 하는 일 |
+| --- | --- |
+| `git fetch origin` | GitHub의 새 커밋을 받아만 와요 |
+| `git log --oneline origin/main` | GitHub 쪽 기록을 봐요. `Merge pull request`가 맨 위에 있어요 |
+| `git pull origin main` | 내 main을 GitHub에 맞춰요 |
+| `git branch -d feature/login-button` | 합친 브랜치를 지워요 |
+| `git checkout -b feature/login-error` | 다음 일을 할 새 브랜치를 최신 main에서 만들어요 |
 
 브랜치 하나가 합쳐질 때마다 이 순서를 반복해요. pull 하기 전의 main에서 새 브랜치를 만들면 방금 합친 커밋 없이 시작해서 나중에 충돌이 나기 쉬워요.
 

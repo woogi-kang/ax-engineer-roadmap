@@ -259,13 +259,13 @@
     {
      "cmd": "",
      "out": [
-      "main에만 있는 줄",
-      "feature/login에만 있는 줄",
-      "feature/login에서 새로 생긴 줄"
+      "feature/login에서 지운 줄",
+      "feature/login에서 넣은 줄",
+      "feature/login에서 넣은 줄"
      ]
     },
     {
-     "cmd": "git diff main feature/login",
+     "cmd": "git diff main...feature/login",
      "out": [
       "diff --git a/login.md b/login.md",
       "index 60a5971..14b3837 100644",
@@ -412,7 +412,7 @@
    "part": "6. 비교와 막힐 때",
    "steps": [
     {
-     "cmd": "git diff --stat main feature/login",
+     "cmd": "git diff --stat main...feature/login",
      "out": [
       " login.md | 3 ++-",
       " 1 file changed, 2 insertions(+),",
@@ -484,25 +484,55 @@
     {
      "cmd": "",
      "out": [
-      "main의 제목",
+      "갈라질 때 있던 제목",
       "feature/login의 제목"
      ]
     },
     {
-     "cmd": "git diff main feature/login",
+     "cmd": "git diff main...feature/login",
      "out": [
       "diff --git a/login.md b/login.md",
-      "index cea7b97..14b3837 100644",
+      "index 60a5971..14b3837 100644",
       "--- a/login.md",
       "+++ b/login.md",
       "@@ -1,5 +1,6 @@",
-      "-# 로그인 페이지",
+      "-# 로그인",
       "+# 로그인하기",
       " 아이디",
       " 비밀번호 (8자 이상)",
       " 로그인 버튼",
       " 아이디 저장",
       "+비밀번호 찾기"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "br3-2",
+   "page": 23,
+   "title": "같은 줄을 양쪽에서 고쳤는지 merge 전에 봐요",
+   "part": "7. 실제 상황",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "갈라질 때 있던 제목",
+      "main의 제목"
+     ]
+    },
+    {
+     "cmd": "git diff feature/login...main",
+     "out": [
+      "diff --git a/login.md b/login.md",
+      "index 60a5971..cea7b97 100644",
+      "--- a/login.md",
+      "+++ b/login.md",
+      "@@ -1,4 +1,4 @@",
+      "-# 로그인",
+      "+# 로그인 페이지",
+      " 아이디",
+      " 비밀번호 (8자 이상)",
+      " 로그인 버튼"
      ]
     }
    ]

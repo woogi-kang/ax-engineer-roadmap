@@ -473,11 +473,12 @@ for k, (what, a, b) in enumerate([("브랜치로 옮겨 가기", "git checkout �
     for c in (a, b):
         sw.append(f'<p data-build-in="fade order {k+1}" style="font-family:{MONO};font-size:30px;font-weight:700;text-align:center;color:#1D2330;border-bottom:2px solid {HAIR};padding:22px 16px">{c}</p>')
 sw.append('</div>')
-sw.append(term(96, 560, 1728, [("$", "git switch feature/login"), ("o", "Switched to branch 'feature/login'"),
-                              ("$", "git switch -c feature/login-button"), ("o", "Switched to a new branch 'feature/login-button'")], ' data-build-in="fade order 3"'))
+sw.append(term(96, 560, 1728, [("$", "git switch -c feature/signup-form"), ("o", "Switched to a new branch 'feature/signup-form'"),
+                              ("$", "git switch main"), ("o", "Switched to branch 'main'"),
+                              ("$", "git branch -d feature/signup-form"), ("o", "Deleted branch feature/signup-form (was d6b044a).")], ' data-build-in="fade order 3"'))
 sw.append(takeaway("하는 일과 출력은 같아요. 이 덱은 checkout으로 보여 주고, switch로 쳐도 돼요.", 900))
 page("switch", "만들고 옮기기", "브랜치만 옮기는 명령, git switch", sw,
-     "git switch는 Git 2.23(2019년)에 생긴 명령이에요. checkout은 브랜치를 옮기는 일 말고 파일을 예전 모습으로 되돌리는 일도 해서 헷갈리기 쉬워요. 그래서 브랜치를 옮기는 일만 따로 떼어 switch를 만들었어요. -c는 create(만들기)의 첫 글자예요. 내 Git이 오래돼서 switch가 없다고 나오면 git --version으로 버전을 확인해요. 팀 자료나 인터넷 글에는 두 명령이 섞여 나오니 둘 다 읽을 수 있으면 돼요.",
+     "git switch는 Git 2.23(2019년)에 생긴 명령이에요. checkout은 브랜치를 옮기는 일 말고 파일을 예전 모습으로 되돌리는 일도 해서 헷갈리기 쉬워요. 그래서 브랜치를 옮기는 일만 따로 떼어 switch를 만들었어요. -c는 create(만들기)의 첫 글자예요. feature/signup-form은 switch를 써 보려고 만든 연습용 이름이라 main으로 돌아와 바로 지워요. 지우는 명령 git branch -d는 17쪽에서 배워요. 내 Git이 오래돼서 switch가 없다고 나오면 git --version으로 버전을 확인해요. 팀 자료나 인터넷 글에는 두 명령이 섞여 나오니 둘 다 읽을 수 있으면 돼요.",
      color="#2459C9")
 
 # ---------- conflict-when ----------

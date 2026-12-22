@@ -205,6 +205,16 @@ index cea7b97..14b3837 100644
  로그인 버튼
  아이디 저장
 +비밀번호 찾기"""
+DIFF_BR_MAIN = """diff --git a/login.md b/login.md
+index 60a5971..cea7b97 100644
+--- a/login.md
++++ b/login.md
+@@ -1,4 +1,4 @@
+-# 로그인
++# 로그인 페이지
+ 아이디
+ 비밀번호 (8자 이상)
+ 로그인 버튼"""
 DIFF_CC = """diff --cc login.md
 index cea7b97,14b3837..0000000
 --- a/login.md
@@ -531,8 +541,8 @@ def graph(main_moved=False):
     return g
 
 
-def order_pair(first, second):
-    """Which branch is written first: the diff shows how to turn the first into the second."""
+def order_pair(first, second, caption=None):
+    """Which branch is written first. Two names show how to turn the first into the second; three dots start at the fork."""
     col = {"main": BL, "feature/login": GR}
     o = []
     for slot, name in enumerate((first, second)):
@@ -542,14 +552,14 @@ def order_pair(first, second):
                  + p(f"font-size:22px;font-weight:700;color:{MUTE}", "앞에 쓴 쪽" if slot == 0 else "뒤에 쓴 쪽")
                  + p(f"font-family:{MONO};font-size:30px;font-weight:700;color:{col[name]}", name) + '</div>')
     o.append('<x-shape id="o-arrow" kind="arrow-right" style="position:absolute;left:1428px;top:284px;width:44px;height:34px;background:#9AA0AB"></x-shape>')
-    o.append(p(f"position:absolute;left:1100px;top:384px;width:700px;font-size:24px;line-height:1.4;color:{SUB}", f"{first}을 {second}으로 만들려면 무엇을 바꾸나", ' id="o-cap"'))
+    o.append(p(f"position:absolute;left:1100px;top:384px;width:700px;font-size:24px;line-height:1.4;color:{SUB}", caption or f"{first}을 {second}으로 만들려면 무엇을 바꾸나", ' id="o-cap"'))
     return o
 
 
-def bscene(sid, eyebrow, title, cmd, out, labels, notes, moved=False, pair=("main", "feature/login"), extra=(), transition="magic", ecolor=OR, cap_text=None):
+def bscene(sid, eyebrow, title, cmd, out, labels, notes, moved=False, pair=("main", "feature/login"), extra=(), transition="magic", ecolor=OR, cap_text=None, pair_cap=None):
     o = [sec(sid, transition)] + head(eyebrow, title, ecolor)
     o += graph(moved)
-    o += order_pair(*pair)
+    o += order_pair(*pair, pair_cap)
     T = Term([("$", cmd)] + diff_lines(out), top=482, w=1728, size=26, lh=1.4, tid="t-br")
     for (i, n, kind, text, sub, order) in labels:
         T.tint(i, n, kind, order=order)
@@ -561,15 +571,16 @@ def bscene(sid, eyebrow, title, cmd, out, labels, notes, moved=False, pair=("mai
     W(sid, o, notes)
 
 
-bscene("br1", "브랜치 비교", "merge 전에 무엇이 들어올지 미리 봐요", "git diff main feature/login", DIFF_BR,
-       [(6, 1, "r", "main에만 있는 줄", None, 1), (7, 1, "g", "feature/login에만 있는 줄", None, 1), (12, 1, "g", "feature/login에서 새로 생긴 줄", None, 2)],
-       "git diff main feature/login은 merge하면 main에 들어올 변경을 미리 보여 줘요. 3강처럼 feature/login에서 제목을 # 로그인하기로 바꾸고 비밀번호 찾기 줄을 더해 커밋한 뒤 git checkout main으로 돌아왔어요. 두 브랜치의 마지막 커밋끼리 비교해요.",
-       transition="fade")
+bscene("br1", "브랜치 비교", "merge 전에 무엇이 들어올지 미리 봐요", "git diff main...feature/login", DIFF_BR,
+       [(6, 1, "r", "feature/login에서 지운 줄", None, 1), (7, 1, "g", "feature/login에서 넣은 줄", None, 1), (12, 1, "g", "feature/login에서 넣은 줄", None, 1)],
+       "git diff main...feature/login은 merge하면 main에 들어올 변경을 미리 보여 줘요. 두 이름 사이에 점을 세 개 붙여 써요. 3강처럼 feature/login에서 제목을 # 로그인하기로 바꾸고 비밀번호 찾기 줄을 더해 커밋한 뒤 git checkout main으로 돌아왔어요. 두 브랜치가 갈라진 커밋 7e5303c와 feature/login의 마지막 커밋을 비교해서, 갈라진 뒤 feature/login에서 바뀐 줄만 나와요.",
+       transition="fade", pair_cap="갈라진 뒤 feature/login에서 바뀐 줄만 나와요",
+       cap_text=("점 세 개는 merge하면 main에 들어올 변경이에요.", ' data-build-in="fade order 2"'))
 bscene("br2", "브랜치 비교", "순서를 바꾸면 +와 -가 뒤집혀요", "git diff feature/login main", DIFF_BR_REV,
        [(6, 1, "r", "feature/login에만 있는 줄", None, 1), (7, 1, "g", "main에만 있는 줄", None, 1), (12, 1, "r", "앞 장에서는 + 였던 줄", None, 1)],
-       "git diff A B는 A를 B로 만들려면 무엇을 바꿔야 하는지 보여 줘서 순서를 바꾸면 기호가 뒤집혀요. merge 전에 볼 땐 git merge와 같은 감각으로 받을 쪽 main을 앞에 써요.",
+       "git diff A B는 A를 B로 만들려면 무엇을 바꿔야 하는지 보여 줘서 순서를 바꾸면 기호가 뒤집혀요. 점 없이 띄어 쓰면 두 브랜치의 마지막 커밋끼리 비교해요. 지금은 main에 새 커밋이 없어서 앞 장과 같은 줄이 기호만 반대로 나와요. main에 새 커밋이 생기면 main에서만 바뀐 줄도 섞여 나와요. 그래서 merge 전에는 점 세 개를 쓰고, 받을 쪽 main을 앞에 써요.",
        pair=("feature/login", "main"),
-       cap_text=("merge 전에는 받을 쪽 main을 앞에 써요.", ' data-build-in="fade order 2"'))
+       cap_text=("merge 전에는 main...feature/login으로 봐요.", ' data-build-in="fade order 2"'))
 
 # ---------- part 5: .gitignore ----------
 def file_tile(fid, name, status, style, top, extra=""):
@@ -631,7 +642,7 @@ c = [sec("compare")] + head("한눈에 비교", "status를 보고 어떤 diff를
 CMP = [("add 전", "빨간 글씨 파일", "git diff", C_WD, "① 작업 폴더 ↔ ② 대기실"),
        ("commit 전", "초록 글씨 파일", "git diff --staged", C_ST, "② 대기실 ↔ ③ 마지막 커밋"),
        ("commit 뒤", "nothing to commit", "git show", NAVY, "마지막 커밋 ↔ 바로 전 커밋"),
-       ("merge 전", "브랜치가 두 개", "git diff main 브랜치", OR, "두 브랜치의 마지막 커밋")]
+       ("merge 전", "브랜치가 두 개", "git diff main...브랜치", OR, "갈라진 커밋 ↔ 브랜치의 마지막 커밋")]
 CH = 150
 c.append(f'<div style="position:absolute;left:96px;top:236px;width:1728px;height:52px;display:flex;flex-direction:row;align-items:center;gap:32px;padding:0 24px">'
          + "".join(p(f"width:{wd}px;flex:none;font-size:24px;font-weight:700;color:{MUTE}", h) for h, wd in [("언제", 220), ("status에 보이는 것", 360), ("칠 명령", 520), ("비교하는 두 곳", 500)]) + '</div>')
@@ -643,7 +654,7 @@ for i, (when, st, cmd, col, pair) in enumerate(CMP):
              + p(f"width:520px;flex:none;font-family:{MONO};font-size:32px;font-weight:700;color:{col}", cmd)
              + p(f"width:500px;flex:none;font-size:28px;color:{INK}", pair) + '</div>')
 c.append(cap(296 + 4 * CH + 36, "빈 화면은 오류가 아니라 비교한 두 곳이 같다는 뜻이에요.", size=30, color=INK, attrs=' data-build-in="fade order 4"'))
-W("compare", c, "무엇을 칠지 헷갈리면 먼저 git status를 봐요. 빨간 글씨면 git diff, 초록 글씨면 git diff --staged, 깨끗하면 git show를 써요. merge 전에는 받을 쪽을 앞에 써서 git diff main 브랜치이름이에요. 수업에서는 이 장을 띄워 두고 상황마다 학생이 명령을 말해 보게 하세요.")
+W("compare", c, "무엇을 칠지 헷갈리면 먼저 git status를 봐요. 빨간 글씨면 git diff, 초록 글씨면 git diff --staged, 깨끗하면 git show를 써요. merge 전에는 받을 쪽을 앞에 쓰고 점 세 개를 붙여 git diff main...브랜치이름이에요. 수업에서는 이 장을 띄워 두고 상황마다 학생이 명령을 말해 보게 하세요.")
 
 tb = [sec("t-empty")] + head("막힐 때", "git diff에 아무것도 안 나와요", NAVY)
 CASES = [("이미 git add 했어요", "대기실에 올린 건 --staged로 봐요", "git diff --staged"),
@@ -670,7 +681,7 @@ tp.append(P1.html())
 kx, ky = P1.left + P1.w - 110, P1.bottom - 66
 tp.append(keys(1, kx + 8, ky + 14, "q", size=60))
 tp.append(p(f"position:absolute;left:96px;top:{P1.bottom + 36}px;width:880px;font-size:28px;line-height:1.45;color:{SUB}", "q를 누르면 나와요. Space는 다음 화면이에요.", ' data-build-in="fade order 1"'))
-P2 = Term([("$", "git diff --stat main feature/login"), ("o", " login.md | 3 ++-"), ("o", " 1 file changed, 2 insertions(+),"), ("o", " 1 deletion(-)")], left=1200, top=300, w=624, size=24, lh=1.6, tid="t-p2")
+P2 = Term([("$", "git diff --stat main...feature/login"), ("o", " login.md | 3 ++-"), ("o", " 1 file changed, 2 insertions(+),"), ("o", " 1 deletion(-)")], left=1200, top=300, w=624, size=24, lh=1.6, tid="t-p2")
 tp.append(p(f"position:absolute;left:1200px;top:236px;width:624px;font-size:30px;font-weight:700;color:{INK}", "파일 이름과 줄 수만 볼 때"))
 tp.append(P2.html())
 tp.append(f'<div style="position:absolute;left:1148px;top:236px;width:2px;height:{P1.bottom - 236}px;background:{LINE}"></div>')
@@ -696,16 +707,31 @@ g.append(f'<div data-build-in="rise order 2" style="position:absolute;left:1272p
 W("ig4", g, "Git은 이미 기록하던 파일은 .gitignore에 적어도 계속 지켜봐요. app.log를 먼저 커밋한 뒤에 *.log를 적은 상황이에요. git rm --cached는 파일은 내 폴더에 두고 Git 기록에서만 빼요. 그래서 .gitignore는 프로젝트 처음에 만드는 게 좋아요. 비밀 값을 이미 push했다면 키를 새로 발급받아요. status 안내 줄과 On branch main 줄은 화면 때문에 뺐어요.")
 
 # ---------- part 7: real situations ----------
-def br3_marks(T):
-    x, y, ww, hh = T.box(6, 2)
-    return [box(1, x - 6, y - 4, ww + 12, hh + 8, RED, 5)]
+def both_ways():
+    """Two terminals side by side: what each branch changed since the fork. The same row on both sides means a conflict."""
+    o = [sec("br3")] + head("실제 상황 1 · merge 전에 충돌 미리 보기", "같은 줄을 양쪽에서 고쳤는지 merge 전에 봐요", RED)
+    o += graph(True)
+    o.append(p(f"position:absolute;left:1100px;top:244px;width:724px;font-size:28px;line-height:1.5;color:{INK}",
+               "이름 순서를 바꿔 두 번 봐요.<br>왼쪽은 <b style=\"color:#1F8A4C\">feature/login</b>, 오른쪽은 <b style=\"color:#2459C9\">main</b>에서<br>갈라진 뒤에 바뀐 줄이에요."))
+    o.append(p(f"position:absolute;left:1100px;top:392px;width:724px;font-size:28px;font-weight:700;line-height:1.4;color:{RED}",
+               "같은 줄이 양쪽에 다 나와요.<br>이대로 merge하면 충돌이 나요.", ' data-build-in="fade order 2"'))
+    for left, cmd, out, name, tid in [(96, "git diff main...feature/login", DIFF_BR, "feature/login의 제목", "t-br"),
+                                      (972, "git diff feature/login...main", DIFF_BR_MAIN, "main의 제목", "t-br-main")]:
+        T = Term([("$", cmd)] + diff_lines(out), left=left, top=494, w=852, size=26, lh=1.4, tid=tid)
+        T.h = round(T.pady * 2 + T.rh * 13)
+        T.tint(6, 1, "r", order=1)
+        T.tint(7, 1, "g", order=1)
+        T.label(6, "갈라질 때 있던 제목", "#F28B82", order=1, x=left + 420)
+        T.label(7, name, "#7FD18B", order=1, x=left + 420)
+        o.append(T.html())
+        x, y, ww, hh = T.box(6)
+        o.append(box(2, x - 6, y - 2, ww + 12, hh + 4, RED, 5))
+    W("br3", o, "두 방향으로 비교해서 같은 줄이 양쪽에 다 나오면 merge할 때 충돌이 나요. "
+      f"그사이 main에서도 제목을 # 로그인 페이지로 바꿔 커밋했어요({HM}). 왼쪽은 갈라진 뒤 feature/login에서 바뀐 줄, 오른쪽은 main에서 바뀐 줄이에요. 갈라질 때 있던 # 로그인을 양쪽에서 서로 다르게 고쳤어요. "
+      "14쪽에도 - 줄과 + 줄이 짝으로 나왔지만 그때는 feature/login에서만 고쳐서 충돌 없이 합쳐져요.")
 
 
-bscene("br3", "실제 상황 1 · merge 전에 충돌 미리 보기", "같은 줄을 양쪽에서 고쳤는지 merge 전에 봐요", "git diff main feature/login", DIFF_BR2,
-       [(6, 1, "r", "main의 제목", None, 1), (7, 1, "g", "feature/login의 제목", None, 1)],
-       f"diff의 - 줄과 + 줄이 같은 자리의 서로 다른 제목이면 merge할 때 충돌이 날 수 있어요. 그사이 main에서도 제목을 # 로그인 페이지로 바꿔 커밋했어요({HM}). 두 브랜치의 마지막 커밋끼리 비교하기 때문에 main에서만 고친 줄도 - 쪽에 나와요.",
-       moved=True, extra=br3_marks, transition="fade", ecolor=RED,
-       cap_text=("같은 줄이 양쪽에서 달라요. 이대로 merge하면 충돌이 나요.", ' data-build-in="fade order 2"'))
+both_ways()
 
 c = [sec("conflict")] + head("실제 상황 1 · merge 전에 충돌 미리 보기", "충돌이 나면 git diff로 충돌 난 곳만 봐요", RED)
 CT = Term([("$", "git merge feature/login"), ("o", "Auto-merging login.md"), ("r", "CONFLICT (content): Merge conflict in login.md"), ("o", "Automatic merge failed; fix conflicts and then commit the result."), ("$", "git diff")] + diff_lines(DIFF_CC),
@@ -735,7 +761,7 @@ for i, (t_, col) in enumerate(CHECK):
              + p(f"width:48px;height:48px;flex:none;font-size:26px;font-weight:900;line-height:48px;text-align:center;color:#FFFFFF;background:{col};border-radius:24px", str(i + 1))
              + p(f"font-size:28px;line-height:1.45;color:{INK}", t_) + '</div>')
 o.append(cap(RL.bottom + 28, "--staged는 main의 마지막 커밋과 비교해요. 이 merge 커밋에 들어갈 내용이에요.", w=1128, size=28, attrs=' data-build-in="fade order 3"'))
-W("resolve", o, "충돌을 풀고 add한 뒤 git diff --staged를 보면 이 merge 커밋으로 main에 들어올 변경이 나와요. 브랜치 비교에서 본 것과 같은 내용이에요. 충돌 표시가 남아 있으면 여기서 + 줄로 보여요. 확인이 끝나면 커밋해요.")
+W("resolve", o, "충돌을 풀고 add한 뒤 git diff --staged를 보면 이 merge 커밋으로 main에 들어올 변경이 나와요. main의 마지막 커밋이 기준이라 - 줄에는 main의 제목 # 로그인 페이지가 나와요. 충돌 표시가 남아 있으면 여기서 + 줄로 보여요. 확인이 끝나면 커밋해요.")
 
 x2 = [sec("ex2")] + head("실제 상황 2 · 커밋 전에 빠진 파일 찾기", "커밋 전에 --stat으로 파일 목록부터 훑어요", BL)
 XT = Term([("$", 'echo "회원가입 링크" >> login.md'), ("$", 'echo "# 회원가입" > signup.md'), ("$", "git add login.md"), ("$", "git diff --staged --stat"),
@@ -758,7 +784,7 @@ ch = [sec("cheatsheet"), f'<h2 style="position:absolute;left:96px;top:96px;font-
 SUM = [("add 전", "git diff", C_WD, "status 빨간 글씨 파일의 고친 줄"),
        ("commit 전", "git diff --staged", C_ST, "커밋에 들어갈 줄, --stat으로 파일 수"),
        ("commit 뒤", "git show", NAVY, "커밋 하나가 바꾼 것"),
-       ("merge 전", "git diff main 브랜치", OR, "받을 쪽을 앞에, 충돌 나면 git diff"),
+       ("merge 전", "git diff main...브랜치", OR, "받을 쪽을 앞에, 충돌 나면 git diff"),
        ("처음부터", ".gitignore", PUR, ".env, .venv/, __pycache__/, *.log")]
 SH = 120
 ch.append(f'<div{STAGGER(1, 90)} style="position:absolute;left:0;top:0;width:1920px;height:1080px">')

@@ -821,7 +821,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div data-build-in="click order 3" style="position:absolute;left:461px;top:849px;width:2px;height:2px"></div>
 <div data-build-in="click order 4" data-target="gh-copy" style="position:absolute;left:-1px;top:-1px;width:2px;height:2px"></div>
 <div data-build-in="cursor-off order 5" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
-<aside>github.com에 로그인하고 오른쪽 위 + 버튼에서 New repository를 눌러요. 이름만 hello-git으로 적고 README는 체크하지 않아요. README를 체크하면 GitHub에 커밋이 하나 생겨서, 내 컴퓨터의 커밋과 서로 모르는 기록이 돼요. 그러면 첫 push가 거절돼요(42쪽). GitHub 화면이 바뀌어 README가 토글로 보이면 꺼진(Off) 채로 둬요. 만든 뒤 나오는 Quick setup에서 HTTPS 주소를 복사해요. 화면은 간단히 다시 그린 모습이라 실제와 조금 달라요.</aside>
+<aside>이름만 적은 빈 저장소를 만들어요. 계정이 없으면 github.com/signup에서 먼저 만들어요. github.com에 로그인하고 오른쪽 위 + 버튼에서 New repository를 눌러요. 이름만 hello-git으로 적고 README는 체크하지 않아요. README를 체크하면 GitHub에 커밋이 하나 생겨서, 내 컴퓨터의 커밋과 서로 모르는 기록이 돼요. 그러면 첫 push가 거절돼요(42쪽). GitHub 화면이 바뀌어 README가 토글로 보이면 꺼진(Off) 채로 둬요. 만든 뒤 나오는 Quick setup에서 HTTPS 주소를 복사해요. 화면은 간단히 다시 그린 모습이라 실제와 조금 달라요.</aside>
 </section>
 <section id="s9-remote" data-transition="magic" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;padding:96px;display:flex;flex-direction:column;word-break:keep-all">
 <p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#2459C9">실습 9 · GitHub과 연결하기</p>
@@ -934,7 +934,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p style="font-size:33px;line-height:1.4;white-space:pre;color:#D8DEE9">538dd06 feat: 인사 파일 추가</p>
 </div>
 <svg viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><path id="p10-0" d="M933,331 C1093,201 1281,201 1441,331" fill="none" stroke="none"></path><path id="p10-1" d="M933,383 C1093,253 1281,253 1441,383" fill="none" stroke="none"></path></svg>
-<aside>push 뒤에 어디로(origin), 무엇을(main) 보낼지 적어요. 우리 과정에서는 -u를 쓰지 않고 매번 git push origin main처럼 둘 다 적어요. origin/main 이름표는 내 컴퓨터가 기억하는 GitHub의 main 위치예요. 처음 push 할 때 GitHub 로그인이나 토큰 입력 창이 뜰 수 있어요.</aside>
+<aside>push 뒤에 어디로(origin), 무엇을(main) 보낼지 적어요. 우리 과정에서는 -u를 쓰지 않고 매번 git push origin main처럼 둘 다 적어요. origin/main 이름표는 내 컴퓨터가 기억하는 GitHub의 main 위치예요. 처음 push 할 때는 Connect to GitHub 창이 떠요. Sign in with your browser를 누르고 브라우저에서 로그인하면 push가 이어져요. 창 대신 터미널이 Username을 물어보면 Ctrl+C로 나와서 README의 GitHub 계정과 첫 로그인을 먼저 해요. 여기에 GitHub 비밀번호를 넣으면 거절돼요.</aside>
 </section>
 <section id="s11-ahead" data-transition="magic" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;padding:96px;display:flex;flex-direction:column;word-break:keep-all">
 <p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#2459C9">실습 11 · 커밋만 하고 push 안 하면?</p>
@@ -982,15 +982,16 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p id="rt-main" style="position:absolute;left:1527px;top:312px;width:77px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;line-height:38px;text-align:center;border-radius:8px;background:#6B47D6;color:#FFFFFF">main</p>
 <p data-build-in="pop order 1" data-delay="150" style="position:absolute;left:860px;top:478px;width:436px;font-size:26px;font-weight:700;line-height:1.4;color:#A33131">main이 origin/main보다 한 칸 위,<br>아직 안 보낸 커밋이에요</p>
 <div id="term" style="position:absolute;left:96px;top:600px;width:1728px;height:424px;background:#1B2029;border-radius:20px;padding:26px 36px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-variant-ligatures:none">
-<p style="font-size:29px;line-height:1.4;white-space:pre;font-weight:700;color:#F2C46D">$ git add hello.md</p>
-<p style="font-size:29px;line-height:1.4;white-space:pre;font-weight:700;color:#F2C46D">$ git commit -m "feat: 끝인사 추가"</p>
-<p style="font-size:29px;line-height:1.4;white-space:pre;color:#D8DEE9">[main 3f9a2c1] feat: 끝인사 추가</p>
-<p style="font-size:29px;line-height:1.4;white-space:pre;font-weight:700;color:#F2C46D">$ git status</p>
-<p style="font-size:29px;line-height:1.4;white-space:pre;color:#D8DEE9">nothing to commit, working tree clean</p>
-<p style="font-size:29px;line-height:1.4;white-space:pre;font-weight:700;color:#F2C46D">$ git log --oneline</p>
-<p style="font-size:29px;line-height:1.4;white-space:pre;color:#D8DEE9">3f9a2c1 (HEAD -&gt; main) feat: 끝인사 추가</p>
-<p style="font-size:29px;line-height:1.4;white-space:pre;color:#D8DEE9">a7c21f4 (origin/main) feat: 인사말 추가</p>
-<p style="font-size:29px;line-height:1.4;white-space:pre;color:#D8DEE9">538dd06 feat: 인사 파일 추가</p>
+<p style="font-size:26px;line-height:1.4;white-space:pre;font-weight:700;color:#F2C46D">$ echo "bye" &gt;&gt; hello.md</p>
+<p style="font-size:26px;line-height:1.4;white-space:pre;font-weight:700;color:#F2C46D">$ git add hello.md</p>
+<p style="font-size:26px;line-height:1.4;white-space:pre;font-weight:700;color:#F2C46D">$ git commit -m "feat: 끝인사 추가"</p>
+<p style="font-size:26px;line-height:1.4;white-space:pre;color:#D8DEE9">[main 3f9a2c1] feat: 끝인사 추가</p>
+<p style="font-size:26px;line-height:1.4;white-space:pre;font-weight:700;color:#F2C46D">$ git status</p>
+<p style="font-size:26px;line-height:1.4;white-space:pre;color:#D8DEE9">nothing to commit, working tree clean</p>
+<p style="font-size:26px;line-height:1.4;white-space:pre;font-weight:700;color:#F2C46D">$ git log --oneline</p>
+<p style="font-size:26px;line-height:1.4;white-space:pre;color:#D8DEE9">3f9a2c1 (HEAD -&gt; main) feat: 끝인사 추가</p>
+<p style="font-size:26px;line-height:1.4;white-space:pre;color:#D8DEE9">a7c21f4 (origin/main) feat: 인사말 추가</p>
+<p style="font-size:26px;line-height:1.4;white-space:pre;color:#D8DEE9">538dd06 feat: 인사 파일 추가</p>
 </div>
 <svg data-build-in="draw order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#A33131" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="848" y="304" width="260" height="54" rx="8"></rect></g></svg>
 <aside>-u 없이 작업하면 git status가 GitHub과 비교해 주지 않아요. 그래서 clean이라고만 나와요. 안 보낸 커밋은 git log --oneline에서 main이 origin/main보다 위에 있는지로 확인해요.</aside>
@@ -1055,7 +1056,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <aside>두 번째 push부터는 바뀐 커밋만 보내요. a7c21f4..3f9a2c1는 그 사이 커밋을 보냈다는 뜻이에요.</aside>
 </section>
 <section id="s13-clone" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;padding:96px;display:flex;flex-direction:column;word-break:keep-all">
-<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#2459C9">실습 13 · 팀원 컴퓨터에서</p>
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#2459C9">실습 13 · 팀원 역할 해 보기 (hello-git-lee 폴더)</p>
 <h2 id="title" style="position:absolute;left:96px;top:88px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">팀원이 저장소를 통째로 받아요</h2>
 <x-icon id="ic-local" name="Home" style="position:absolute;left:96px;top:178px;width:26px;height:26px;color:#6A7180"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path>
@@ -1102,18 +1103,29 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 </div>
 <div data-build-in="left order 2" id="cl-hello" style="position:absolute;left:116px;top:304px;width:300px;height:112px;background:#EEEFF2;border-radius:14px;padding:16px 16px;display:flex;flex-direction:column;gap:6px"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;line-height:1.3;color:#1D2330">hello.md</p><p style="font-size:23px;font-weight:700;line-height:1.3;white-space:nowrap;color:#3A4150">최신 커밋 모습</p></div>
 <p data-build-in="pop order 2" data-delay="150" style="position:absolute;left:860px;top:478px;width:436px;font-size:26px;font-weight:700;line-height:1.4;color:#4A2FA8">origin 등록도 저절로 돼요</p>
-<div id="term" style="position:absolute;left:96px;top:620px;width:1728px;height:404px;background:#1B2029;border-radius:20px;padding:26px 36px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-variant-ligatures:none">
-<p style="font-size:31px;line-height:1.4;white-space:pre;font-weight:700;color:#F2C46D">$ cd ~/projects</p>
-<p style="font-size:31px;line-height:1.4;white-space:pre;font-weight:700;color:#F2C46D">$ git clone https://github.com/kim/hello-git.git</p>
-<p style="font-size:31px;line-height:1.4;white-space:pre;color:#D8DEE9">Cloning into 'hello-git'...</p>
-<p style="font-size:31px;line-height:1.4;white-space:pre;color:#D8DEE9">Receiving objects: 100% (9/9), done.</p>
-<p style="font-size:31px;line-height:1.4;white-space:pre;font-weight:700;color:#F2C46D">$ cd hello-git</p>
-<p style="font-size:31px;line-height:1.4;white-space:pre;color:#9AA3B5"># 새로 생긴 폴더로 꼭 들어가기</p>
-<p style="font-size:31px;line-height:1.4;white-space:pre;font-weight:700;color:#F2C46D">$ ls</p>
-<p style="font-size:31px;line-height:1.4;white-space:pre;color:#D8DEE9">hello.md</p>
+<p data-build-in="pop order 3" data-delay="150" style="position:absolute;left:1368px;top:478px;width:436px;font-size:26px;font-weight:700;line-height:1.4;color:#4A2FA8">이어서 README.md를<br>만들어 올려요</p>
+<div id="term" style="position:absolute;left:96px;top:620px;width:1092px;height:404px;background:#1B2029;border-radius:20px;padding:26px 36px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-variant-ligatures:none">
+<p style="font-size:26px;line-height:1.65;white-space:pre;font-weight:700;color:#F2C46D">$ cd ~</p>
+<p style="font-size:26px;line-height:1.65;white-space:pre;font-weight:700;color:#F2C46D">$ git clone https://github.com/kim/hello-git.git hello-git-lee</p>
+<p style="font-size:26px;line-height:1.65;white-space:pre;color:#D8DEE9">Cloning into 'hello-git-lee'...</p>
+<p style="font-size:26px;line-height:1.65;white-space:pre;color:#D8DEE9">Receiving objects: 100% (9/9), done.</p>
+<p style="font-size:26px;line-height:1.65;white-space:pre;font-weight:700;color:#F2C46D">$ cd hello-git-lee</p>
+<p style="font-size:26px;line-height:1.65;white-space:pre;color:#9AA3B5"># 새로 생긴 폴더로 꼭 들어가기</p>
+<p style="font-size:26px;line-height:1.65;white-space:pre;font-weight:700;color:#F2C46D">$ ls</p>
+<p style="font-size:26px;line-height:1.65;white-space:pre;color:#D8DEE9">hello.md</p>
+</div>
+<div data-build-in="fade order 3" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none">
+<div id="term-lee" style="position:absolute;left:1212px;top:620px;width:612px;height:404px;background:#1B2029;border-radius:20px;padding:26px 36px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-variant-ligatures:none">
+<p style="font-size:26px;line-height:1.65;white-space:pre;font-weight:700;color:#F2C46D">$ echo "# hello-git" &gt; README.md</p>
+<p style="font-size:26px;line-height:1.65;white-space:pre;font-weight:700;color:#F2C46D">$ git add README.md</p>
+<p style="font-size:26px;line-height:1.65;white-space:pre;font-weight:700;color:#F2C46D">$ git commit -m "docs: README 추가"</p>
+<p style="font-size:26px;line-height:1.65;white-space:pre;color:#D8DEE9">[main e73617d] docs: README 추가</p>
+<p style="font-size:26px;line-height:1.65;white-space:pre;font-weight:700;color:#F2C46D">$ git push origin main</p>
+<p style="font-size:26px;line-height:1.65;white-space:pre;color:#D8DEE9">&nbsp;&nbsp;&nbsp;3f9a2c1..e73617d  main -&gt; main</p>
+</div>
 </div>
 
-<aside>팀원이 이 저장소에 합류하는 장면이에요. clone은 폴더 만들기, git init, remote add origin, 커밋 받기를 한 번에 해요. clone한 폴더에서 init이나 remote add를 다시 하지 않아요. 팀원은 이어서 README.md를 만들고 add, commit, push 해요(docs: README 추가).</aside>
+<aside>팀원이 이 저장소에 합류하는 장면이에요. 혼자 할 때는 같은 컴퓨터에 hello-git-lee 폴더를 하나 더 만들어 팀원 역할까지 해요. 주소 뒤에 이름을 적으면 그 이름으로 폴더가 생겨요. clone은 폴더 만들기, git init, remote add origin, 커밋 받기를 한 번에 해요. clone한 폴더에서 init이나 remote add를 다시 하지 않아요. 오른쪽 명령까지 치면 팀원의 README 커밋이 GitHub에 올라가고, 다음 장에서 그 커밋을 내 폴더로 받아요. push 출력은 화면 때문에 마지막 줄만 남겼어요.</aside>
 </section>
 <section id="s14-fetch" data-transition="magic" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;padding:96px;display:flex;flex-direction:column;word-break:keep-all">
 <p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#2459C9">실습 14 · 다시 내 컴퓨터 (팀원이 README를 push했어요)</p>
@@ -1165,18 +1177,19 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p data-build-in="pop order 1" data-delay="150" style="position:absolute;left:860px;top:530px;width:436px;font-size:26px;font-weight:700;line-height:1.4;color:#4A2FA8">origin/main만 올라갔어요</p>
 <p data-build-in="pop order 1" data-delay="150" style="position:absolute;left:116px;top:428px;width:300px;font-size:26px;font-weight:700;line-height:1.4;color:#6A7180">작업 폴더는 그대로예요</p>
 <div id="term" style="position:absolute;left:96px;top:620px;width:1728px;height:404px;background:#1B2029;border-radius:20px;padding:26px 36px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-variant-ligatures:none">
-<p style="font-size:31px;line-height:1.4;white-space:pre;font-weight:700;color:#F2C46D">$ git fetch origin</p>
-<p style="font-size:31px;line-height:1.4;white-space:pre;color:#D8DEE9">From https://github.com/kim/hello-git</p>
-<p style="font-size:31px;line-height:1.4;white-space:pre;color:#D8DEE9">&nbsp;&nbsp;&nbsp;3f9a2c1..e73617d  main       -&gt; origin/main</p>
-<p style="font-size:31px;line-height:1.4;white-space:pre;font-weight:700;color:#F2C46D">$ git log --oneline origin/main</p>
-<p style="font-size:31px;line-height:1.4;white-space:pre;color:#D8DEE9">e73617d (origin/main) docs: README 추가</p>
-<p style="font-size:31px;line-height:1.4;white-space:pre;color:#D8DEE9">3f9a2c1 (HEAD -&gt; main) feat: 끝인사 추가</p>
-<p style="font-size:31px;line-height:1.4;white-space:pre;color:#D8DEE9">a7c21f4 feat: 인사말 추가</p>
-<p style="font-size:31px;line-height:1.4;white-space:pre;color:#D8DEE9">538dd06 feat: 인사 파일 추가</p>
+<p style="font-size:27px;line-height:1.4;white-space:pre;font-weight:700;color:#F2C46D">$ cd ~/hello-git</p>
+<p style="font-size:27px;line-height:1.4;white-space:pre;font-weight:700;color:#F2C46D">$ git fetch origin</p>
+<p style="font-size:27px;line-height:1.4;white-space:pre;color:#D8DEE9">From https://github.com/kim/hello-git</p>
+<p style="font-size:27px;line-height:1.4;white-space:pre;color:#D8DEE9">&nbsp;&nbsp;&nbsp;3f9a2c1..e73617d  main       -&gt; origin/main</p>
+<p style="font-size:27px;line-height:1.4;white-space:pre;font-weight:700;color:#F2C46D">$ git log --oneline origin/main</p>
+<p style="font-size:27px;line-height:1.4;white-space:pre;color:#D8DEE9">e73617d (origin/main) docs: README 추가</p>
+<p style="font-size:27px;line-height:1.4;white-space:pre;color:#D8DEE9">3f9a2c1 (HEAD -&gt; main) feat: 끝인사 추가</p>
+<p style="font-size:27px;line-height:1.4;white-space:pre;color:#D8DEE9">a7c21f4 feat: 인사말 추가</p>
+<p style="font-size:27px;line-height:1.4;white-space:pre;color:#D8DEE9">538dd06 feat: 인사 파일 추가</p>
 </div>
 <div data-build-in="zoom order 1" data-pad="30" data-max="2" style="position:absolute;left:840px;top:228px;width:476px;height:360px"></div>
 <div data-build-in="zoom-off order 2" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
-<aside>fetch는 GitHub의 새 소식을 받아 origin/main 이름표만 옮겨요. 내 main보다 앞선 커밋은 git log --oneline origin/main으로 봐요. 그냥 git log --oneline에는 내 main까지만 나와요. 점선 커밋은 받아 왔지만 아직 내 main에 합치지 않은 커밋이에요. 작업 폴더에는 README.md가 아직 없어요.</aside>
+<aside>fetch는 GitHub의 새 소식을 받아 origin/main 이름표만 옮겨요. 먼저 cd ~/hello-git으로 팀원 폴더에서 내 폴더로 돌아와요. 내 main보다 앞선 커밋은 git log --oneline origin/main으로 봐요. 그냥 git log --oneline에는 내 main까지만 나와요. 점선 커밋은 받아 왔지만 아직 내 main에 합치지 않은 커밋이에요. 작업 폴더에는 README.md가 아직 없어요.</aside>
 </section>
 <section id="s15-pull" data-transition="magic" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;padding:96px;display:flex;flex-direction:column;word-break:keep-all">
 <p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#2459C9">실습 15 · 받아서 합치기</p>

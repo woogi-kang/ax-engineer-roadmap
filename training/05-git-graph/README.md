@@ -19,6 +19,39 @@
 - commit, push, fetch, pull, checkout, merge를 친 뒤 그림이 어떻게 바뀌는지 말해요.
 - 커밋 줄을 눌러 그 커밋에서 바뀐 파일을 봐요.
 
+## 시작하기 전에
+
+4강까지 쓴 `hello-git`을 이어서 써요. 먼저 상태를 봐요.
+
+```bash
+cd ~/hello-git
+git status
+git branch
+git log --oneline
+```
+
+아래 세 가지가 맞으면 바로 시작해요.
+
+| 확인할 것 | 다르면 |
+| --- | --- |
+| `On branch main`과 `nothing to commit, working tree clean`이 나와요 | `git checkout main`으로 가고, 고친 파일은 add, commit 해요 |
+| 브랜치 목록에 `* main`만 있어요 | `git branch -d 이름`으로 지워요. `not fully merged`가 나오면 `git merge 이름`으로 합친 뒤 지워요 |
+| 기록 첫 줄에 `main`과 `origin/main`이 같이 있어요 | `git push origin main`을 쳐요 |
+
+폴더가 없거나 상태가 많이 다르면 새 저장소로 시작해요. GitHub에 `hello-git-5`라는 빈 저장소를 만들고 아래 명령을 쳐요. 그다음부터 나오는 `hello-git`은 `hello-git-5`로 바꿔 읽어요.
+
+```bash
+cd ~
+mkdir hello-git-5 && cd hello-git-5
+git init
+echo "# hello-git" > README.md
+printf "# 로그인\n아이디\n비밀번호\n" > login.md
+git add README.md login.md
+git commit -m "feat: 로그인 화면 추가"
+git remote add origin https://github.com/kim/hello-git-5.git
+git push origin main
+```
+
 ## 구성
 
 | 파트 | 쪽 | 내용 |
@@ -45,7 +78,7 @@
 | 굵은 글씨에 색 테두리인 이름표 | 지금 있는 브랜치. 터미널의 `HEAD ->`와 같아요 |
 | 속이 빈 점 | HEAD가 가리키는 커밋 |
 | `main` 이름표 옆의 기울어진 `origin` | `main`과 `origin/main`이 같은 커밋 |
-| `origin/main` 이름표가 따로 있음 | GitHub과 차이가 있어요. 위에 있는 쪽이 앞서요 |
+| `origin/main` 이름표가 따로 있음 | GitHub과 차이가 있어요. 한 줄로 이어져 있으면 위에 있는 쪽이 앞서요 |
 | 맨 위 회색 빈 점 `Uncommitted Changes (1)` | 아직 커밋하지 않은 파일 1개 |
 | 오른쪽 커밋 번호 | 8자리. 터미널의 7자리와 앞부분이 같아요 |
 
@@ -53,38 +86,68 @@ Git Graph는 내 컴퓨터에 있는 기록만 읽어서 그려요. 팀원이 Gi
 
 | 그림 | 칠 명령 |
 | --- | --- |
-| `main`이 `origin/main`보다 위 | `git push origin main` |
-| `origin/main`이 `main`보다 위 | `git pull origin main` |
+| 한 줄로 이어져 있고 `main`이 `origin/main`보다 위 | `git push origin main` |
+| 한 줄로 이어져 있고 `origin/main`이 `main`보다 위 | `git pull origin main` |
+| `main`과 `origin/main`이 두 줄로 갈라져 있음 | `git pull origin main`으로 합친 뒤 `git push origin main` |
 | `main \| origin`으로 붙어 있음 | 할 일 없음 |
+
+두 줄로 갈라졌다는 건 나도 커밋했고 팀원도 커밋했다는 뜻이에요. Git Graph는 날짜순으로 쌓기 때문에 내가 나중에 커밋했으면 `main`이 맨 위에 있어요. 그래도 GitHub에는 내가 모르는 커밋이 있어서 바로 push하면 거절돼요.
+
+pull이 `fatal: Need to specify how to reconcile divergent branches.`로 멈추면 `git config --global pull.rebase false`를 한 번 치고 다시 pull해요.
 
 03 슬라이드는 시간이 왼쪽에서 오른쪽으로 흘러요. Git Graph는 아래에서 위로 쌓여요.
 
 ## 실습
 
-터미널에서 한 줄씩 치고, 줄마다 Git Graph가 어떻게 바뀌는지 봐요. GitHub에 올라간 커밋이 하나 있는 `hello-git` 저장소에서 시작해요.
+터미널에서 한 줄씩 치고, 줄마다 Git Graph가 어떻게 바뀌는지 봐요.
+
+먼저 main에서 커밋하고 GitHub과 맞춰요.
 
 ```bash
 echo "로그인 버튼" >> login.md
-git status                      # Git Graph 맨 위에 Uncommitted Changes (1)
+git status
 git add login.md
-git commit -m "feat: 로그인 버튼 추가"   # main이 origin/main보다 위로
-git push origin main            # main | origin으로 합쳐져요
-git fetch origin                # 팀원이 올린 커밋이 있으면 origin/main이 위로
-git pull origin main            # main이 따라 올라가요
-git checkout -b feature/login   # 같은 점에 feature/login 이름표가 더 붙어요
+git commit -m "feat: 로그인 버튼 추가"
+git push origin main
+git fetch origin
+git pull origin main
+```
+
+| 명령 | Git Graph에서 볼 것 |
+| --- | --- |
+| `git status` | 맨 위에 `Uncommitted Changes (1)`이 있어요 |
+| `git commit` | `main`이 `origin/main`보다 위로 가요 |
+| `git push origin main` | `main` 이름표 옆에 `origin`이 붙어요 |
+| `git fetch origin` | 팀원이 올린 커밋이 있으면 `origin/main`이 위로 가요 |
+| `git pull origin main` | `main`이 `origin/main`까지 따라 올라가요 |
+
+팀원이 없으면 fetch와 pull은 새로 받을 게 없어서 그림이 그대로예요.
+
+이제 브랜치를 만들어 길이 갈라졌다가 만나는 모습을 봐요.
+
+```bash
+git checkout -b feature/login
 echo "비밀번호 찾기" >> login.md
 git add login.md
-git commit -m "feat: 비밀번호 찾기 추가"  # feature/login만 위로
+git commit -m "feat: 비밀번호 찾기 추가"
 git checkout main
 echo "실행 방법은 준비 중이에요" >> README.md
 git add README.md
-git commit -m "docs: README에 실행 방법 추가"  # 길이 둘로 갈라져요
-git merge feature/login         # 두 선이 merge 커밋에서 만나요
+git commit -m "docs: README에 실행 방법 추가"
+git merge feature/login
 git push origin main
-git branch -d feature/login     # 이름표만 사라지고 점과 선은 남아요
+git branch -d feature/login
 ```
 
-`git merge`에서 vim이 열리면 Esc를 누른 뒤 `:wq`와 Enter를 쳐요. 팀원이 없으면 `git fetch origin`과 `git pull origin main`은 새로 받을 게 없어서 그림이 그대로예요.
+| 명령 | Git Graph에서 볼 것 |
+| --- | --- |
+| `git checkout -b feature/login` | 같은 점에 `feature/login` 이름표가 더 붙어요 |
+| 첫 번째 `git commit` | `feature/login`만 위로 가요 |
+| 두 번째 `git commit` | 길이 둘로 갈라져요 |
+| `git merge feature/login` | 두 선이 merge 커밋에서 만나요 |
+| `git branch -d feature/login` | 이름표만 사라지고 점과 선은 남아요 |
+
+`git merge`에서 vim이 열리면 Esc를 누른 뒤 `:wq`와 Enter를 쳐요.
 
 커밋 줄을 한 번 누르면 아래에 상세 정보와 바뀐 파일이 펼쳐져요. 파일 이름을 누르면 4강에서 본 diff 화면이 열려요.
 

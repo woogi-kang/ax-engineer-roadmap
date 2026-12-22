@@ -761,19 +761,24 @@ W("trouble", tb, "가장 흔한 건 1번이에요. 바탕화면이나 상위 폴
 
 # case 1: read the picture, pick the command
 c1 = [sec("case1")] + head("실제 상황 1", "그림만 보고 다음에 칠 명령을 골라요", BL)
-SIT = [("내가 커밋하고 아직 안 올렸어요", [R("B", 0, [MAIN], True), R("A", 0, [OM])], "git push origin main", BL),
-       ("팀원 커밋을 fetch로 받아 왔어요", [R("L", 0, [OM]), R("B", 0, [MAIN], True)], "git pull origin main", GR),
-       ("둘이 붙어 있어요", [R("B", 0, [MAIN_O], True), R("A")], "할 일 없음", "#3A4150")]
-for i, (q, rows, cmd, col) in enumerate(SIT):
-    x = 96 + i * 592
-    g, _ = gg(rows, L=x, T=240, W=544, s=1.5, tab=False, hdr=False, cols=(), pre=f"c{i}-", win_h=196, pad_top=26, shadow=False, bars=True)
+PUSH, PULL = ("git push origin main", BL), ("git pull origin main", GR)
+OM_1 = ("origin/main", 1, False, False)
+SIT = [("내가 커밋하고 아직 안 올렸어요", [R("B", 0, [MAIN], True), R("A", 0, [OM])], [PUSH]),
+       ("팀원 커밋을 fetch로 받아 왔어요", [R("L", 0, [OM]), R("B", 0, [MAIN], True)], [PULL]),
+       ("둘이 붙어 있어요", [R("B", 0, [MAIN_O], True), R("A")], [("할 일 없음", "#3A4150")]),
+       ("두 줄로 갈라졌어요", [R("D", 0, [MAIN], True), R("C", 1, [OM_1]), R("L")], [PULL, PUSH])]
+for i, (q, rows, cmds) in enumerate(SIT):
+    x = 96 + i * 440
+    g, _ = gg(rows, L=x, T=240, W=408, s=1.05, tab=False, hdr=False, cols=(), pre=f"c{i}-", win_h=196, pad_top=21 if len(rows) == 3 else 46, shadow=False, bars=True)
     c1 += g
-    c1.append(label(x, 470, 544, q, size=32, color=INK))
-    c1.append(p(f"position:absolute;left:{x}px;top:570px;width:544px;font-family:{MONO};font-size:28px;font-weight:700;line-height:1.7;text-align:center;border-radius:12px;color:#FFFFFF;background:{col}", cmd, bi("rise", i + 1)))
+    c1.append(label(x, 476, 408, q, size=28, color=INK))
+    for j, (cmd, col) in enumerate(cmds):
+        c1.append(p(f"position:absolute;left:{x}px;top:{554 + j * 64}px;width:408px;font-family:{MONO};font-size:28px;font-weight:700;line-height:1.7;text-align:center;border-radius:12px;color:#FFFFFF;background:{col}", cmd, bi("rise", i + 1)))
 c1.append(f'<div style="position:absolute;left:96px;top:720px;width:1728px;height:2px;background:{HAIR}"></div>')
-c1.append(label(96, 770, 1728, "위에 있는 쪽이 앞서요. main이 위면 push, origin/main이 위면 pull이에요.", 4, size=34))
-c1.append(label(96, 850, 1728, extra=DELAY(300), text="origin/main이 안 움직였는데 팀원이 올렸다고 하면, 먼저 git fetch origin을 쳐서 그림을 새로 받아요.", order=4, size=30, color=SUB, weight=400))
-W("case1", c1, "main과 origin/main 중 위에 있는 쪽이 앞선 쪽이에요. 학생에게 먼저 그림만 보여 주고 무엇을 칠지 말하게 한 뒤 한 칸씩 답을 보여 주세요. main이 origin/main보다 위에 있으면 내 컴퓨터가 앞선 거라 push해요. origin/main이 위에 있으면 GitHub이 앞선 거라 pull해요. 둘이 붙어 있으면 할 일이 없어요.")
+c1.append(label(96, 752, 1728, "한 줄로 이어져 있으면 위에 있는 쪽이 앞서요. main이 위면 push, origin/main이 위면 pull이에요.", 5, size=34))
+c1.append(label(96, 818, 1728, "두 줄로 갈라졌으면 누가 위에 있든 pull로 먼저 합치고, 그다음 push해요.", 5, size=34))
+c1.append(label(96, 898, 1728, extra=DELAY(300), text="origin/main이 안 움직였는데 팀원이 올렸다고 하면, 먼저 git fetch origin을 쳐서 그림을 새로 받아요.", order=5, size=30, color=SUB, weight=400))
+W("case1", c1, "두 이름표가 한 줄로 이어져 있으면 위에 있는 쪽이 앞선 쪽이에요. 학생에게 먼저 그림만 보여 주고 무엇을 칠지 말하게 한 뒤 한 칸씩 답을 보여 주세요. main이 origin/main보다 위에 있으면 내 컴퓨터가 앞선 거라 push해요. origin/main이 위에 있으면 GitHub이 앞선 거라 pull해요. 둘이 붙어 있으면 할 일이 없어요. 네 번째처럼 두 줄로 갈라졌으면 위아래로 고르지 않아요. Git Graph는 날짜순으로 쌓아서, 내가 나중에 커밋했으면 main이 위에 있어도 GitHub에는 내가 모르는 커밋이 있어요. 바로 push하면 거절돼요. git pull origin main으로 합친 뒤 push해요. pull이 Need to specify how to reconcile divergent branches로 멈추면 git config --global pull.rebase false를 한 번 치고 다시 pull해요.")
 
 # case 2: delete the finished branch, only the label goes
 c2 = [sec("case2", "magic")] + head("실제 상황 2", "다 쓴 브랜치를 지우면 이름표만 사라져요", OR)
@@ -799,7 +804,7 @@ W("case2", c2, "merge하고 push까지 끝났으면 feature/login 이름표는 �
 sm = [sec("summary")] + head("정리", "명령을 칠 때마다 Git Graph에서 한 곳씩 봐요", BL)
 ROWS = [("커밋했는지", "맨 위 회색 줄이 사라지고 새 점", "git commit"),
         ("GitHub에 올렸는지", "main | origin으로 붙었는지", "git push origin main"),
-        ("팀원이 올린 게 있는지", "origin/main이 main보다 위", "git fetch origin"),
+        ("팀원이 올린 게 있는지", "origin/main이 main보다 위거나 다른 줄", "git fetch origin"),
         ("지금 어느 브랜치인지", "굵은 글씨, 색 테두리 이름표", "git checkout 브랜치"),
         ("합쳐졌는지", "두 선이 만나는 점", "git merge 브랜치"),
         ("무엇이 바뀌었는지", "커밋 줄을 눌러 파일 목록", "git show")]

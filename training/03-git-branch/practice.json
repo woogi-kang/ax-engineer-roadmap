@@ -116,15 +116,21 @@
    "part": "2. 만들고 옮기기",
    "steps": [
     {
-     "cmd": "git switch feature/login",
+     "cmd": "git switch -c feature/signup-form",
      "out": [
-      "Switched to branch 'feature/login'"
+      "Switched to a new branch 'feature/signup-form'"
      ]
     },
     {
-     "cmd": "git switch -c feature/login-button",
+     "cmd": "git switch main",
      "out": [
-      "Switched to a new branch 'feature/login-button'"
+      "Switched to branch 'main'"
+     ]
+    },
+    {
+     "cmd": "git branch -d feature/signup-form",
+     "out": [
+      "Deleted branch feature/signup-form (was d6b044a)."
      ]
     }
    ]
