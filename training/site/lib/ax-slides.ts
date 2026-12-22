@@ -803,7 +803,7 @@ export const axSlides: Record<string, AxSlide[]> = {
         { value: "재시도 횟수", label: "일시 장애", note: "앱이 정한 만큼만 다시 하고 넘으면 멈춰요" },
         { value: "멈춰요", label: "권한·쓰기 도구", note: "다른 번호로 바꿔 보는 시도를 막고 인계해요" },
       ],
-      takeaway: "루프 상한, 권한 검사, 인계는 프롬프트가 아니라 코드에 둬요.",
+      takeaway: "루프 상한, 권한 검사, 인계는 코드에 둬요. 답은 stop_reason이 end_turn일 때만 내보내요.",
     },
   ],
   "agent-frameworks": [
