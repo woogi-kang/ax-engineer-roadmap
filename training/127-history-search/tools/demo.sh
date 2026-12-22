@@ -63,7 +63,7 @@ git add README.md && as lee "2026-12-10T15:00:00+09:00" commit -q -m "docs: READ
 git branch -q -d feature/lee-price feature/park-sale
 
 H() { git log --format=%h --grep="$1" -1; }
-SALE=$(H "^feat: 겨울 할인"); TIDY=$(H "^docs: README 문장")
+SALE=$(H "^feat: 겨울 할인"); TIDY=$(H "^docs: README 문장"); PR15=$(H "^Merge pull request #15")
 
 run() { echo; echo "\$ $*"; eval "$@" 2>&1 || true; }
 echo "# git $(git --version | cut -d' ' -f3), made by tools/demo.sh in a temporary folder (prompt ~/practice/cafe-app)"
@@ -90,6 +90,15 @@ run git show "$SALE"
 
 echo "== pr"
 run git log --oneline -6
+run git log --oneline "$PR15^1..$PR15"
+
+echo "== squash"   # the same PR merged with Squash and merge instead, in a copy of the repo
+cp -R "$REPO" "$WORK/squash" && cd "$WORK/squash"
+git reset -q --hard "$PR15^1"
+git merge -q --squash "$SALE" >/dev/null && GIT_COMMITTER_NAME=GitHub GIT_COMMITTER_EMAIL=noreply@github.com GIT_AUTHOR_DATE="2026-12-08T11:00:00+09:00" GIT_COMMITTER_DATE="2026-12-08T11:00:00+09:00" \
+  git -c user.name=park -c user.email=park@example.com commit -q -m "feat: 겨울 할인 아메리카노 4300원 (#15)"
+run git log --oneline -3
+cd "$REPO"
 
 echo "== errors"
 run git log --oneline menu.jsn
