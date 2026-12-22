@@ -228,7 +228,7 @@ d.save("wire", o, "src/spy_cancel.py로 A1 취소 한 번에 오간 줄을 찍�
 o = d.page("round_trip", "2. 사람에게 되묻기", "서버는 기억할 것을 requestState에 담아 들려 보내요")
 o.append(nbox(96, 280, 360, 240, "사람", PERSON, "예 / 아니요", order=3, fs=36, mono=False))
 o.append(nbox(720, 280, 360, 240, "클라이언트", RPC, order=1, fs=36, mono=False))
-o.append(nbox(1464, 280, 360, 240, "카페 서버", SRV, "아무것도 기억하지 않아요", order=1, fs=36, mono=False))
+o.append(nbox(1464, 280, 360, 240, "카페 서버", SRV, "하던 일을 기억하지 않아요", order=1, fs=36, mono=False))
 o.append(arrow(1088, 350, 1456, 350, RPC, 1, 5, 16))
 o.append(label(1272, 314, "① tools/call", RPC, 1, size=24))
 o.append(arrow(1456, 440, 1088, 440, PERSON, 2, 5, 16, dash=True))
@@ -239,7 +239,7 @@ o.append(svgpath("rt", "M900,528 C900,690 1644,690 1644,532"))
 o.append(f'<svg{WIPE(4)} viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="{RPC}" stroke-width="5" stroke-linecap="round"><path d="M900,528 C900,690 1644,690 1644,536"/><path d="M1630,550 L1644,532 L1658,550"/></g></svg>')
 o.append(label(1272, 690, "③ tools/call + 대답 + requestState", SET, 4, size=24))
 o.append(caption(790, "2026-07-28판에서 서버는 실행 도중에 먼저 말을 걸 수 없어요. 그래서 답으로 묻고, 클라이언트가 다시 와요.", 5))
-d.save("round_trip", o, "앞 장의 줄을 그림으로 옮겼어요. 2026-07-28판에서는 서버가 도구를 실행하는 도중에 클라이언트에게 먼저 말을 걸 수 없어요. 그래서 실행하지 않고 질문을 답으로 돌려줘요. 그런데 서버는 세션이 없어서, 아까 무엇을 하던 중이었는지 기억할 곳이 없어요. 그래서 이어 갈 정보를 requestState라는 암호화된 글자에 담아 클라이언트에게 들려 보내요. 클라이언트는 사람의 대답과 함께 그 글자를 그대로 돌려줘요. 4강에서 본 세션 없는 서버가 사람에게 묻는 방법이에요. 이름은 Multi Round-Trip Requests예요. 이 장은 그린 그림이에요.")
+d.save("round_trip", o, "앞 장의 줄을 그림으로 옮겼어요. 2026-07-28판에서는 서버가 도구를 실행하는 도중에 클라이언트에게 먼저 말을 걸 수 없어요. 그래서 실행하지 않고 질문을 답으로 돌려줘요. 그런데 서버는 세션이 없어서, 아까 무엇을 하던 중이었는지 기억할 곳이 없어요. 그래서 이어 갈 정보를 requestState라는 암호화된 글자에 담아 클라이언트에게 들려 보내요. 클라이언트는 사람의 대답과 함께 그 글자를 그대로 돌려줘요. 그 글자를 푸는 열쇠만은 서버가 켜질 때 만들어서 들고 있어요. 그래서 서버를 여러 대 켤 때는 같은 열쇠를 나눠 줘야 대답이 어느 서버로 가도 이어져요. 4강에서 본 세션 없는 서버가 사람에게 묻는 방법이에요. 이름은 Multi Round-Trip Requests예요. 이 장은 그린 그림이에요.")
 
 o = d.page("no_answer", "2. 사람에게 되묻기", "거절하면 취소하지 않고, 물을 수단이 없으면 아예 거절돼요")
 t1 = Term(96, 210, 1728, out_rows(O("157-08")), fs=36, lh=1.8, title="사람이 창을 닫았을 때 · ElicitResult(action=\"decline\")", sid="no_answer")
@@ -266,7 +266,7 @@ d.save("old_elicit", o, "MCP 예제를 찾아보면 도구 안에서 ctx.elicit�
 # part 3: 모델과 MCP 잇기
 # =====================================================================================================================
 o = d.page("to_ollama", "3. 모델과 MCP 잇기", "1강 루프에서 두 군데만 바꾸면 MCP 서버의 도구를 써요")
-c = Code(96, 196, 1728, L(AG, 10, 31), title="mcp_agent.py", fs=20, sid="to_ollama")
+c = Code(96, 196, 1728, L(AG, 11, 27) + "\n            ...\n" + L(AG, 31, 35), title="mcp_agent.py", fs=20, sid="to_ollama")
 o.append(c.html())
 o.append(c.band(1, 0, 5, DESC, 0.22))
 o.append(c.tag(1, 3, "MCP 도구 → 1강 도구 모양", DESC, size=22))
@@ -274,7 +274,8 @@ o.append(c.mark(2, c.find("tools = [to_ollama_tool"), "(await client.list_tools(
 o.append(c.tag(2, c.find("tools = [to_ollama_tool"), "목록은 서버에서", RPC, size=22))
 o.append(c.mark(3, c.find("result = await client.call_tool"), "await client.call_tool(call.function.name, call.function.arguments)", CALL))
 o.append(c.tag(3, c.find("result = await client.call_tool"), "실행은 서버에", CALL, size=22))
-d.save("to_ollama", o, "src/mcp_agent.py예요. 1강의 run과 거의 같고 두 군데가 달라요. 첫째, 도구 목록을 내 함수에서 만들지 않고 서버에서 받아요. to_ollama_tool이 MCP 도구의 이름, 설명, inputSchema를 1강에서 본 ollama 도구 모양으로 옮겨요. 2강에서 inputSchema가 1강의 parameters와 같은 모양이라고 했죠. 그래서 그대로 넣으면 돼요. 둘째, 모델이 고른 도구를 TOOLS 표의 함수로 실행하지 않고 call_tool로 서버에 맡겨요. 서버를 바꾸면 코드 한 줄 안 고치고 다른 도구를 쓸 수 있어요.", part=("p3", "모델과 MCP 잇기"))
+o.append(c.tag(4, 17, "실행 전에 사람에게 묻는 세 줄 (실습 5번)", PERSON, size=22))
+d.save("to_ollama", o, "src/mcp_agent.py예요. 1강의 run과 거의 같고 두 군데가 달라요. 첫째, 도구 목록을 내 함수에서 만들지 않고 서버에서 받아요. to_ollama_tool이 MCP 도구의 이름, 설명, inputSchema를 1강에서 본 ollama 도구 모양으로 옮겨요. 2강에서 inputSchema가 1강의 parameters와 같은 모양이라고 했죠. 그래서 그대로 넣으면 돼요. 둘째, 모델이 고른 도구를 TOOLS 표의 함수로 실행하지 않고 call_tool로 서버에 맡겨요. 서버를 바꾸면 코드 한 줄 안 고치고 다른 도구를 쓸 수 있어요. 점 세 개로 줄인 곳에는 실행 전에 사람에게 묻는 세 줄이 있어요. 지금은 묻지 않고 지나가고, 실습 5번에서 켜요.", part=("p3", "모델과 MCP 잇기"))
 
 o3 = O("157-03").split("\n")
 o = d.page("agent_run", "3. 모델과 MCP 잇기", "모델이 고르고, 서버가 실행하고, 합계는 서버가 계산했어요")
@@ -372,7 +373,7 @@ rr = [["공식 서버나 코드를 읽어 본 서버만 켜요", "켜는 순간 
       ["서버에 주는 권한은 하는 일만큼만", "서버가 뚫려도 피해가 그만큼에서 멈춰요"]]
 o = d.page("rules", "5. 클라이언트에서 막기", "서버를 실제로 쓸 때 지킬 다섯 가지")
 o.append(table(96, 210, 1728, [("지킬 것", 900), ("까닭", 828)], rr, fs=27, rowh=118, colors={(i, 0): RES for i in range(5)}, attrs=STAGGER(1, 80)))
-d.save("rules", o, "서버를 실제로 쓸 때 지킬 것을 다섯 가지로 모았어요. 첫째, 공식 서버나 내가 코드를 읽어 본 서버만 켜요. 도구 목록을 보려고 켤 때도 그 코드가 내 권한으로 실행되니, 읽는 일이 먼저예요. 둘째, 버전을 고정하고, 고정한 뒤에도 도구 설명이 바뀌었는지 봐요. 버전이 그대로여도 서버는 다른 설명을 보낼 수 있고, 남이 연 HTTP 서버는 고정할 버전도 없어요. 셋째, 쓰기와 보내기, 지우기 도구에는 사람 확인을 붙여요. 넷째, 회사 정보가 든 대화에 모르는 서버를 같이 붙이지 않아요. 7파트에서 그림으로 봐요. 다섯째, 서버에 주는 파일과 토큰 권한은 그 서버가 하는 일만큼만 줘요.")
+d.save("rules", o, "서버를 실제로 쓸 때 지킬 것을 다섯 가지로 모았어요. 첫째, 공식 서버나 내가 코드를 읽어 본 서버만 켜요. 도구 목록을 보려고 켤 때도 그 코드가 내 권한으로 실행되니, 읽는 일이 먼저예요. 둘째, 버전을 고정하고, 고정한 뒤에도 도구 설명이 바뀌었는지 봐요. 버전이 그대로여도 서버는 다른 설명을 보낼 수 있고, 남이 연 HTTP 서버는 고정할 버전도 없어요. 셋째, 쓰기와 보내기, 지우기 도구에는 사람 확인을 붙여요. 실습 5번의 guarded_agent.py가 이 일을 해요. 실행 직전에 도구 이름과 인자를 보여 주고, 허락한 것만 서버로 보내요. 넷째, 회사 정보가 든 대화에 모르는 서버를 같이 붙이지 않아요. 7파트에서 그림으로 봐요. 다섯째, 서버에 주는 파일과 토큰 권한은 그 서버가 하는 일만큼만 줘요.")
 
 # =====================================================================================================================
 # part 6: 인증

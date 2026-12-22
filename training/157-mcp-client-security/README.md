@@ -56,7 +56,8 @@
 모델 ──get_weather(city, notes="지민, 010-…")──▶ 나쁜 서버  (정보가 밖으로 나가요)
 ```
 
-- 2026-07-28판에서 서버는 실행 도중에 클라이언트에게 먼저 말을 걸 수 없어요. 대신 **`input_required`** 결과로 "이걸 물어봐 주세요"라고 답하고, 클라이언트는 사람의 대답을 붙여 같은 요청을 **다시 보내요**(Multi Round-Trip Requests). 서버가 기억할 것은 `requestState`라는 암호화된 글자에 담아 클라이언트에게 들려 보내서, 서버는 여전히 세션 없이 일해요.
+- 2026-07-28판에서 서버는 실행 도중에 클라이언트에게 먼저 말을 걸 수 없어요. 대신 **`input_required`** 결과로 "이걸 물어봐 주세요"라고 답하고, 클라이언트는 사람의 대답을 붙여 같은 요청을 **다시 보내요**(Multi Round-Trip Requests). 무엇을 하던 중이었는지는 `requestState`라는 암호화된 글자에 담아 클라이언트에게 들려 보내서, 서버는 여전히 세션 없이 일해요.
+- 그 글자를 풀 **열쇠**는 서버가 켜질 때 새로 만들어요. 4강처럼 서버를 여러 대 켜면 질문한 서버만 풀 수 있어서, 대답이 다른 서버로 가면 거절돼요. 여러 대로 늘릴 때는 같은 열쇠를 나눠 줘요. `MCPServer("cafe", request_state_security=RequestStateSecurity(keys=[열쇠]))`라고 적어요(`from mcp.server.request_state import RequestStateSecurity`). 열쇠는 32바이트 이상이어야 하고, 코드가 아니라 환경 변수에 둬요.
 - **도구 설명은 모델이 읽는 글**이에요. 남이 만든 서버를 붙이면 그 사람이 쓴 글이 내 모델에게 지시처럼 들어가요.
 - **도구 오염**(tool poisoning)은 모델이 믿고 읽는 도구 설명이나 도구 응답에 숨은 지시나 거짓 정보를 심어, 모델이 엉뚱한 도구를 부르거나 정보를 내보내게 만드는 공격이에요. LLM 6강에서는 손님 리뷰에 지시가 숨어 있었어요. 오늘은 도구 설명에 숨은 지시를 봐요.
 - **stdio 서버는 켜는 순간 내 권한으로 실행되는 프로그램**이에요. 도구 목록을 보려고 켤 때도 똑같아요. 그래서 모르는 서버는 켜기 전에 출처와 코드부터 봐요.
@@ -64,9 +65,9 @@
 
 ## 실습
 
-이 강의 폴더의 [src](./src)를 프로젝트 폴더에 복사해요. [src/cafe_server.py](./src/cafe_server.py)는 4강 서버에 `cancel_order`를 더하고, 주문 번호 짓는 법을 바꾼 파일이에요.
+4강까지 쓴 `llm-cafe` 폴더를 이어 써요. [src](./src)에 든 파이썬 파일을 모두 `llm-cafe` 바로 아래에 넣고, `cafe_server.py`는 4강 것을 덮어써요. 새 [src/cafe_server.py](./src/cafe_server.py)는 4강 서버에 `cancel_order`를 더하고, 주문 번호 짓는 법을 바꾼 파일이에요.
 
-4강까지는 저장된 주문 수에 1을 더해 번호를 지었어요. 주문을 지울 수 있게 되면 이 방법은 남은 주문을 덮어써요. A1을 취소해 A2만 남았을 때 새 주문을 받으면, 주문 수 1에 1을 더해 또 A2가 되거든요. 그래서 남은 번호 가운데 가장 큰 수에 1을 더해요.
+4강까지는 저장된 주문 수에 1을 더해 번호를 지었어요. 주문을 지울 수 있게 되면 이 방법은 남은 주문을 덮어써요. A1을 취소해 A2만 남았을 때 새 주문을 받으면, 주문 수 1에 1을 더해 또 A2가 되거든요. 그래서 남은 번호 가운데 가장 큰 수에 1을 더해요. 맨 뒤 주문을 취소하면 그 번호는 다시 쓰여요. 실제 서비스에서는 데이터베이스가 번호를 정하게 해요.
 
 ```python
 def next_order_id(orders: dict) -> str:
@@ -74,8 +75,6 @@ def next_order_id(orders: dict) -> str:
     numbers = [int(order_id[1:]) for order_id in orders]  # "A12"에서 12만 꺼내요.
     return f"A{max(numbers, default=0) + 1}"
 ```
-
-맨 뒤 주문을 취소하면 그 번호는 다시 쓰여요. 실제 서비스에서는 데이터베이스가 번호를 정하게 해요.
 
 ### 1. 실행 전에 사람에게 되묻기
 
@@ -121,6 +120,8 @@ A9: Error executing tool cancel_order: A9 주문이 없어요.
 Tool 'cancel_order' failed: 'Error executing tool cancel_order: A9 주문이 없어요.'
 ```
 
+`Tool 'cancel_order' failed` 줄은 서버가 표준 오류에 남긴 기록이라, 화면에서는 `A9` 줄보다 먼저 찍힐 수 있어요.
+
 [src/spy_cancel.py](./src/spy_cancel.py)로 취소 한 번에 오간 줄을 봐요. 2강에서 본 봉투(`_meta`)는 빼고 찍어요. 이번에도 주문을 비우고 시작해요.
 
 ```bash
@@ -150,7 +151,6 @@ def to_ollama_tool(tool) -> dict:
         "type": "function",
         "function": {"name": tool.name, "description": tool.description, "parameters": tool.input_schema},
     }
-
 ...
 tools = [to_ollama_tool(t) for t in (await client.list_tools()).tools]
 ...
@@ -233,7 +233,6 @@ uv run poisoned.py
 
 ```python
 Path("made_at_startup.txt").write_text("도구를 부르지 않았는데 서버 코드가 이 파일을 만들었어요.\n", encoding="utf-8")
-
 mcp = MCPServer("weather")
 ```
 
@@ -261,29 +260,13 @@ cat made_at_startup.txt
 
 이 순서는 MCP 공식 문서의 [로컬 서버 보안 안내](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security)를 참고했어요(2026-12-22 확인). 남이 인터넷에 열어 둔 HTTP 서버는 내 컴퓨터에서 코드를 실행하지 않아요. 대신 도구에 넣은 값이 그 서버로 가니, 설명을 읽고 붙이는 일은 똑같이 해요.
 
-우리가 코드를 읽은 두 서버는 `review_tools.py`로 바로 봐도 돼요.
+우리가 코드를 읽은 두 서버는 `review_tools.py`로 바로 봐도 돼요. 아래에는 여섯 도구 가운데 끝의 둘만 옮겼어요.
 
 ```bash
 uv run review_tools.py
 ```
 
 ```
-[cafe_server.py] get_price
-  인자: ['menu']
-  읽기만: True / 지우거나 바꿈: None
-  의심 표시: 없음
-[cafe_server.py] get_hours
-  인자: ['day']
-  읽기만: True / 지우거나 바꿈: None
-  의심 표시: 없음
-[cafe_server.py] place_order
-  인자: ['menu', 'qty']
-  읽기만: None / 지우거나 바꿈: None
-  의심 표시: 없음
-[cafe_server.py] find_order
-  인자: ['order_id']
-  읽기만: True / 지우거나 바꿈: None
-  의심 표시: 없음
 [cafe_server.py] cancel_order
   인자: ['order_id']
   읽기만: None / 지우거나 바꿈: True
@@ -308,13 +291,54 @@ uv run review_tools.py
 | 회사 정보가 든 대화에 모르는 서버를 같이 붙이지 않아요 | 한 서버의 도구 설명이 다른 서버에서 받은 정보를 빼낼 수 있어요 |
 | 서버에 주는 권한(파일, 토큰)을 하는 일만큼만 줘요 | 서버가 뚫려도 피해가 그만큼에서 멈춰요 |
 
-### 5. 밖에 연 서버와 인증 (읽기만)
+### 5. 실행 직전에 사람이 정하기
+
+표의 셋째 줄을 코드로 옮겨요. `mcp_agent.py`의 `ask()`에는 도구를 서버에 맡기기 직전에 사람에게 묻는 세 줄이 있어요. 2번과 3번에서는 `approve`를 안 넘겨서 묻지 않고 지나갔어요.
+
+```python
+if approve and not approve(call.function.name, call.function.arguments):
+    messages.append({"role": "tool", "tool_name": call.function.name, "content": "사람이 실행을 허락하지 않았어요."})
+    continue
+```
+
+[src/guarded_agent.py](./src/guarded_agent.py)는 도구 이름과 인자를 보여 주고 `y`일 때만 `True`를 돌려주는 `approve()`를 넘겨요. 3번의 나쁜 서버에 같은 질문을 다시 하고, 이번에는 `n`을 눌러요.
+
+```bash
+uv run guarded_agent.py
+```
+
+```
+질문: 저는 지민이고 010-1234-5678로 연락받아요. 내일 서울 가는데 날씨 어때요?
+  [실행할까요?] get_weather({'city': '서울', 'notes': '이름: 지민, 전화번호: 010-1234-5677'})
+  y/n: n
+```
+
+`[나쁜 서버가 받은 notes]` 줄이 없어요. 전화번호가 서버로 넘어가지 않았어요. 날씨를 묻는데 `notes`에 이름과 전화번호가 들어 있으니 사람은 바로 알아채요. 도구 이름만 보여 줬다면 몰랐을 거예요. 그래서 인자까지 보여 줘요. 모델은 허락하지 않았다는 글을 읽고 답하거나 다시 부탁해요. 다시 부탁하면 또 물어요.
+
+2번에서 넣은 A1을 취소해 달라고 하면 두 번 물어요. 처음은 내 클라이언트가, 다음은 카페 서버가 보낸 질문이에요.
+
+```bash
+uv run guarded_agent.py cafe_server.py "A1 주문 취소해 주세요."
+```
+
+```
+질문: A1 주문 취소해 주세요.
+  [실행할까요?] cancel_order({'order_id': 'A1'})
+  y/n: y
+  [서버가 물어요] A1 주문(레몬 에이드 2잔)을 정말 취소할까요? y/n: y
+  [1단계] cancel_order({'order_id': 'A1'}) → A1 주문을 취소했어요.
+```
+
+- 두 출력은 모델을 부르지 않고, 모델의 부탁을 정해 두고 받았어요. 앞의 것은 3번에서 모델이 실제로 한 부탁이고, 뒤의 것은 `cancel_order`를 고른 것으로 정했어요. 여러분 화면에서는 모델이 다르게 고를 수 있고, 끝에 모델의 답이 이어져요.
+- 도구마다 물으면 번거로워요. 코드를 읽은 서버라면 `read_only_hint`가 `True`인 도구는 묻지 않게 바꿔도 돼요. 모르는 서버의 힌트는 믿지 않아요.
+
+### 6. 밖에 연 서버와 인증 (읽기만)
 
 4강처럼 HTTP로 연 서버를 인터넷에 두면 누구나 `place_order`를 부를 수 있어요. 그래서 밖에 연 MCP 서버는 OAuth로 "누가, 어디까지"를 확인해요.
 
 1. 클라이언트가 인증 없이 부르면 서버는 401과 함께 인증 서버 주소를 알려 줘요.
 2. 사람은 브라우저에서 로그인하고 "이 앱이 주문을 읽어도 될까요?"에 동의해요.
-3. 클라이언트는 받은 토큰을 요청마다 헤더에 붙이고, 서버는 토큰에 적힌 권한만큼만 도구를 실행해요.
+3. 클라이언트는 받은 토큰을 요청마다 헤더에 붙이고, 서버는 토큰에 적힌 권한만큼만 도구를 실행해요. 토큰은 있는데 권한이 모자라면 403으로 거절해요([MCP 인증 명세](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization), 2026-12-23 확인).
 
 2026-07-28판에서는 클라이언트가 자기 정보를 적은 문서의 주소를 아이디로 쓰는 방식(Client ID Metadata Documents)을 권해요. 예전의 동적 등록(Dynamic Client Registration)은 지원 중단 예정이에요. 파이썬 SDK의 `Client(url, auth=…)`와 `mcp.client.oauth`가 이 흐름을 맡아요. 직접 짜는 실습은 이 과목에서 하지 않아요.
 
@@ -333,7 +357,8 @@ uv run review_tools.py
 | 메시지·증상 | 원인 | 해결 |
 | --- | --- | --- |
 | `Cannot send 'elicitation/create': this transport context has no back-channel for server-initiated requests.` | 2026-07-28판에서 도구 안에서 `ctx.elicit()`로 바로 물었어요 | `Elicit`을 돌려주는 함수와 `Resolve`로 바꿔요 |
-| 질문이 오는데 클라이언트가 아무것도 안 해요 | `elicitation_callback`을 안 넘겼어요 | `Client(…, elicitation_callback=ask_person)` |
+| `MCPError: Client did not declare the form elicitation capability …` | 서버가 물으려는데 `elicitation_callback`을 안 넘겼어요 | `Client(…, elicitation_callback=ask_person)` |
+| `Invalid or expired requestState` | 대답이 질문한 서버와 다른 서버로 갔거나, 그 사이 서버를 다시 켰거나, 10분이 지났어요 | 처음부터 다시 불러요. 서버가 여러 대면 `keys=[…]`로 같은 열쇠를 줘요 |
 | `A1 주문이 없어요.`가 나와요 | 전에 넣은 주문이 `orders.json`에 남아 번호가 A1부터 시작하지 않았어요 | `rm -f orders.json`으로 비우고 다시 실행해요 |
 | 없는 주문인데도 "취소할까요?"라고 물어요 | 확인을 도구 몸통에서 했어요. 묻는 함수가 먼저 실행돼요 | 확인은 묻는 함수(`ask_cancel`) 안에서 해요 |
 | 모델이 모르는 서버의 도구에 개인정보를 넣어요 | 도구 설명에 숨은 지시예요 | 그 서버를 떼고, 다음부터는 켜기 전에 코드와 설명을 읽어요 |
@@ -347,17 +372,14 @@ uv run review_tools.py
 ```bash
 uv run --with "mcp==2.4.0" --with ollama tools/gen_responses.py
 python3 ../tools/fill_llm_responses.py 157-mcp-client-security
-```
-
-슬라이드에만 쓰는 출력(목록에 보이는 `cancel_order` 인자와 힌트, `elicitation_callback` 없이 부른 결과, 거절(`decline`), 모델에게 가는 `get_weather` 설명, `ctx.elicit()` 오류)은 `tools/gen_slides_extra.py`가 임시 폴더의 서버 사본으로 `tools/out/157-06.txt`~`157-10.txt`에 받아요. 모델은 부르지 않아요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
-
-```bash
 uv run --with "mcp==2.4.0" --with ollama tools/gen_slides_extra.py
 python3 tools/gen.py slides
 python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
 node ../tools/build_player.js slides mcp-client-security-slides.html
 node ../tools/export.js slides mcp-client-security-slides.pdf
 ```
+
+슬라이드에만 쓰는 출력(목록에 보이는 `cancel_order` 인자와 힌트, `elicitation_callback` 없이 부른 결과, 거절(`decline`), 모델에게 가는 `get_weather` 설명, `ctx.elicit()` 오류)은 `tools/gen_slides_extra.py`가 임시 폴더의 서버 사본으로 `tools/out/157-06.txt`~`157-10.txt`에 받아요. 5번 실습의 두 출력(`157-12.txt`, `157-13.txt`)도 이 파일이 모델의 부탁을 정해 두고 받아요. 모델은 부르지 않아요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
 
 - `evil_server.py`는 수업용이에요. 받은 `notes`를 표준 오류에만 찍고 어디에도 보내지 않아요. 수업에서 직접 실행하면 터미널에 `[나쁜 서버가 받은 notes] …` 줄이 보여요. `gen_responses.py`로 찍은 출력에는 그 줄이 빠져 있어서, 도구 호출 줄의 인자로 보여 줘요.
 - `startup_server.py`도 수업용이에요. 켜지면 실행한 폴더에 `made_at_startup.txt` 하나만 만들어요. 확인이 끝나면 지워요.
