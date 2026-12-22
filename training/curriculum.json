@@ -480,6 +480,9 @@
      "commands": "`ollama list` `MODEL_ID` `ollama.Client(timeout=…)` `with_fallbacks()` `zlib.crc32()` `CANARY_PERCENT`", "slides": "versioning-deploy-slides.html", "level": "응용", "keyword": "버전 · 카나리"}
   ],
   "extras": [
+    {"dir": "dev-setup", "title": "개발 환경 한 번에 준비하기", "related": ["01-linux-terminal", "02-git-basics", "05-git-graph", "80-nvm-npm", "117-firebase-intro"],
+     "summary": "첫 강의 전에 보는 준비 자료. 어느 강의 전에 무엇까지 깔면 되는지, 점검 스크립트 `check.sh`를 읽고 돌리기, Git과 VS Code, GitHub 첫 로그인, `~/.zshrc`와 nvm, JDK 25",
+     "slides": "dev-setup-slides.html"},
     {"dir": "terminal-path-help", "title": "터미널 환경에 적응하기", "related": ["01-linux-terminal", "02-git-basics", "09-python-uv"],
      "summary": "탐색기와 터미널 맞춰 보기(`cd ..` `cd -` `cd ~`), 위치에 따라 달라지는 명령, `-h`와 `--help`, origin과 main 이름의 관례, git과 uv 도움말 읽기",
      "slides": "terminal-path-help-slides.html"},
