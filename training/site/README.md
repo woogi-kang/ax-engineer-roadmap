@@ -22,7 +22,7 @@ PORT=8766 npm run preview &   # PDF 다운로드도 확인하려면 먼저 필�
 # 선택 검사에는 Playwright와 Chromium이 필요해요.
 # npm install --no-save --package-lock=false playwright && npx playwright install chromium
 npm run qa       # 모든 화면을 1440, 390 폭으로 열어 넘침, 오류, 깨진 링크를 찾아요 (THEME=dark 로 어두운 화면)
-npm run qa:click # 찾기, 거르기, 플레이어, 실습 칸, 확인 문제, 테마, 휴대폰 목차를 눌러 봐요
+npm run qa:click # 찾기, 거르기, 플레이어, 탭, 실습 칸, 확인 문제, 파일 받기, 테마를 눌러 봐요
 ```
 
 ## Cloudflare Pages에서 빌드할 때
