@@ -25,6 +25,8 @@
 .kind { margin: 8px 0 0; color: var(--sub); font-size: 13px; }
 
 .graph { display: block; width: 100%; max-width: 600px; height: auto; margin: 18px auto 0; }
+.graphTall { display: none; width: 100%; max-width: 420px; height: auto; margin: 18px auto 0; }
+.graphTall .node text, .graphTall .community text { font-size: 11.5px; }
 .community rect { fill: var(--card); stroke: var(--line2); stroke-dasharray: 4 3; }
 .community text { font-size: 10px; fill: var(--mute); font-weight: 650; }
 .community[data-on="true"] rect { fill: var(--ac-s); stroke: var(--ac); stroke-dasharray: none; }
@@ -74,6 +76,10 @@
 
 @container (max-width: 510px) {
   .buttons { display: grid; }
+  .hops { grid-template-columns: repeat(3, 1fr); }
+  .hops button { text-align: center; }
+  .graph { display: none; }
+  .graphTall { display: block; }
   .steps div { grid-template-columns: 1fr; gap: 0; }
   .outcome { padding: 12px; font-size: 14px; }
 }
