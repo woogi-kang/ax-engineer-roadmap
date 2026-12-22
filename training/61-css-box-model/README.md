@@ -25,7 +25,8 @@
 - 1강의 `~/profile` 폴더, Live Preview(`http://127.0.0.1:3000/index.html`), Prettier(저장할 때 정리)를 그대로 써요.
 - 7강에서 `index.html`의 `head`에 연결한 `style.css`를 이어서 써요. 7강의 글꼴과 색 규칙이 `style.css` 맨 위에 있으면 돼요.
 - 6강의 블록과 인라인, `header` `main` `article` `aside` `footer`를 이어서 써요. 규칙의 선택자로 이 태그 이름을 그대로 써요.
-- 시작 파일은 [tools/stages/s0.css](tools/stages/s0.css)(7강이 끝난 모양)이고, 오늘 완성한 모양은 [examples/profile/style.css](examples/profile/style.css)예요.
+- 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `~/profile` 폴더에 덮어써요. 7강이 끝난 모양이에요. 슬라이드 화면에는 메뉴가 세 개인데, 내 페이지에는 6강에서 더한 "메시지 보내기"까지 네 개예요. 규칙은 똑같이 써요.
+- 오늘 완성한 모양은 [examples/profile/style.css](examples/profile/style.css)예요.
 
 ## 구성
 
@@ -33,7 +34,7 @@
 | --- | --- | --- |
 | 들어가기 | 1~3 | 표지, 순서, `profile` 폴더의 `style.css` |
 | 1 · 왜 필요한가와 큰 그림 | 4~9 | 7강 끝 화면의 불편한 점, `p`에 테두리 한 줄, 모든 태그에 테두리를 걸어 보는 상자 지도, 네 겹 그림, F12 박스 그림, 브라우저의 기본 여백 |
-| 2 · 안쪽 여백과 바깥 여백 | 10~14 | padding과 margin의 자리, 값 하나·둘·넷, 시계 방향 읽기, `margin-top` 같은 한 방향 속성, 전후 비교(눌러 보기) |
+| 2 · 안쪽 여백과 바깥 여백 | 10~14 | padding과 margin의 자리, 값 하나·둘·넷, 시계 방향 읽기, `margin-top` 같은 한 방향 속성, 전후 비교 |
 | 3 · 테두리와 카드 | 15~17 | `border`의 굵기·모양·색, `border-radius`, `article`을 카드로 |
 | 4 · 크기 | 18~22 | `max-width`, `margin: 0 auto`, 블록과 인라인의 차이, width 300px이 360px이 되는 이유, `box-sizing: border-box` |
 | 5 · 오류와 함정 | 23~25 | margin 겹침, `solid` 빠짐, width 없는 `margin: 0 auto` |
@@ -53,9 +54,9 @@ margin      바깥 여백: 색이 없고, 위아래는 겹쳐요
 - 값 하나는 네 방향 모두, 값 둘은 `위아래 좌우`, 값 넷은 `위 오른쪽 아래 왼쪽`(시계 방향)이에요. 한 방향만 바꿀 땐 `margin-bottom`처럼 이름 뒤에 방향을 붙여요.
 - `border`는 `굵기 모양 색` 세 값을 한 줄에 써요. 모양(`solid`)이 빠지면 선이 안 보여요.
 - `border-radius: 50%`를 가로세로가 같은 사진에 주면 동그라미가 돼요.
-- `width`는 기본이 내용 상자의 가로예요. padding과 border가 바깥에 더해져서 화면 폭이 커져요. `* { box-sizing: border-box; }`를 맨 위에 넣으면 width가 테두리까지 포함한 폭이에요.
+- `width`는 기본이 내용 상자의 가로예요. padding과 border가 바깥에 더해져서 상자 폭이 커져요. `* { box-sizing: border-box; }`를 맨 위에 넣으면 width가 테두리까지 포함한 폭이에요.
 - `margin: 0 auto`는 남는 자리를 양옆에 반반 나눠요. `width`나 `max-width`가 먼저 있어야 해요.
-- 인라인 태그(`span`, `a`, `strong`)는 위아래 margin이 안 먹어요. 위아래 여백이 필요하면 블록 태그에 줘요.
+- 인라인 태그(`span`, `a`, `strong`)는 위아래 margin이 안 먹어요. 위아래 여백이 필요하면 블록 태그에 줘요. `img`는 인라인이지만 크기도 위아래 margin도 먹어요.
 - 위 상자의 `margin-bottom`과 아래 상자의 `margin-top`이 만나면 더해지지 않고 큰 값 하나만 남아요.
 
 ## 실습
@@ -86,7 +87,7 @@ margin      바깥 여백: 색이 없고, 위아래는 겹쳐요
    }
    ```
 
-3. 공부 일기 `article`을 카드로 만들고 사진을 동그랗게 해요.
+3. 공부 일기 `article`을 카드로 만들고, 요즘 듣는 노래 `aside`에는 왼쪽에만 선을 긋고, 사진을 동그랗게 해요. `border-left`는 `margin-bottom`처럼 이름 뒤에 방향을 붙인 속성이라 왼쪽 선 하나만 그어요.
 
    ```css
    article {
@@ -95,6 +96,11 @@ margin      바깥 여백: 색이 없고, 위아래는 겹쳐요
      background-color: #ffffff;
      padding: 16px 20px;
      margin-bottom: 16px;
+   }
+   aside {
+     border-left: 6px solid #a23b72;
+     background-color: #f6e7ef;
+     padding: 8px 20px;
    }
    img {
      border-radius: 50%;
@@ -169,8 +175,9 @@ margin      바깥 여백: 색이 없고, 위아래는 겹쳐요
 <summary>파일 구조와 다시 만드는 법</summary>
 
 ```
+start/           7강이 끝난 모양(index.html, style.css, 메뉴에 이어진 페이지들, 그림)
 examples/
-  profile/       오늘 완성한 프로필 페이지 (index.html은 6강의 파일에 link 한 줄만 더했어요)
+  profile/       오늘 완성한 프로필 페이지 (index.html은 7강이 끝난 그대로예요)
   cafe-site/     카페 하루, 같은 규칙에 색만 바꿈
 slides/
   deck.json      슬라이드 순서와 파트 구분
@@ -186,8 +193,8 @@ css-box-model-slides.pdf    슬라이드 PDF
 ```
 
 - 브라우저 화면은 `127.0.0.1:3000`에서 연 실제 Chromium 캡처이고, 리눅스에서 찍어서 나눔고딕으로 보여요. 네 겹 그림, F12 박스 그림, border와 border-radius 견본은 슬라이드에 같은 CSS로 직접 그렸고, F12 그림의 숫자는 브라우저가 계산한 값(`getComputedStyle`)이에요.
-- 14장(전후 비교)과 26장(프로필 가운데 칼럼)은 가운데 막대를 끄는 눌러 보기 장이에요. PDF에는 막대가 놓인 처음 화면이 들어가요.
-- `s0.css`는 60 챕터 브랜치의 실제 끝 CSS예요(글꼴 맑은 고딕, 제목 44px, `.hello` 클래스까지). 7강의 `style.css`가 `s0.css`와 다르면 `tools/stages/s0.css`를 7강의 끝 모양으로 바꾸고 `node tools/shots.js tools/out`을 다시 쳐요.
+- 26장(프로필 가운데 칼럼)은 가운데 막대를 끄는 눌러 보기 장이에요. PDF에는 막대가 놓인 처음 화면이 들어가요.
+- `s0.css`는 7강의 실제 끝 CSS예요(글꼴 맑은 고딕, 제목 44px, `.hello` 클래스까지). 7강의 `style.css`가 `s0.css`와 다르면 `tools/stages/s0.css`를 7강의 끝 모양으로 바꾸고 `node tools/shots.js tools/out`을 다시 쳐요.
 
 검사, HTML, PDF를 만드는 공용 도구(`check.js`, `build_player.js`, `export.js`)는 맨 위 [tools/](../tools)에 한 벌만 있어요. 명령은 이 폴더에서 쳐요.
 

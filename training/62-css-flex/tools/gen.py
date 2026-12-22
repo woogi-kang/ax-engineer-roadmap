@@ -499,7 +499,7 @@ ORDER.append("toc")
 
 # ---------- setup ----------
 o = [sec("setup")] + head("들어가기", "8강의 profile 폴더를 이어 쓰고 묶음 div 두 개를 더해요", WEB)
-TREE = [("profile/", INK, 0, True, None), ("images/", GRAY, 1, True, None), ("me.png", GRAY, 2, False, "56 사진"),
+TREE = [("profile/", INK, 0, True, None), ("images/", GRAY, 1, True, None), ("me.png", GRAY, 2, False, "3강 사진"),
         ("index.html", WEB, 1, False, "div 두 개 더하기"), ("style.css", WEB, 1, False, "오늘 고칠 파일")]
 for i, (n_, c_, d, folder, t_) in enumerate(TREE):
     y = 230 + i * 80
@@ -509,7 +509,7 @@ for i, (n_, c_, d, folder, t_) in enumerate(TREE):
         o.append(tag(96 + d * 56 + tw(s_, 32) + 30, y + 32, t_, WEB if c_ == WEB else GRAY, 1, 26))
 HT = ['<section>', '  <h2>소개</h2>', '  <div class="intro">', '    <img src="images/me.png" … />', '    <p>터미널부터 시작해서 …</p>', '  </div>', '</section>',
       '<section>', '  <h2>공부 일기</h2>', '  <div class="cards">', '    <article>…</article>', '    <article>…</article>', '    <article>…</article>', '  </div>', '</section>']
-ed = Ed(880, 190, 944, HT, fname="index.html", fs=26, nums=list(range(21, 36)), tid="ed-setup", lh=1.45, folder="profile")
+ed = Ed(880, 190, 944, HT, fname="index.html", fs=26, nums=list(range(22, 29)) + [75, 76, 77, 78, 82, 86, 90, 91], tid="ed-setup", lh=1.45, folder="profile")
 SYNFN = syn
 o.append(ed.html())
 SYNFN = csyn
@@ -518,7 +518,7 @@ for (a_, n_), c_, k in (((2, 4), BL, 2), ((9, 5), OR, 3)):
 o.append(tag(ed.left + ed.gut + tw('  <div class="intro">', 26) + 24, ed.cy(2), "사진과 글을 한 묶음으로", BL, 2, 26))
 o.append(tag(ed.left + ed.gut + tw('  <div class="cards">', 26) + 24, ed.cy(9), "카드 세 장을 한 묶음으로", OR, 3, 26))
 o.append(note(96, 680, 720, "공부 일기에 글 두 개를 더 써서 카드가 세 장이에요. div는 6강에서 본 뜻 없는 상자예요. 가로로 놓을 자식들을 한 부모로 묶으려고 써요.", SUB, 28, rise(4)))
-W("setup", o, "8강에서 만든 profile 폴더를 그대로 써요. index.html에는 div 두 개만 더해요. 소개의 사진과 글을 class가 intro인 div로 감싸고, 공부 일기 글 세 개를 class가 cards인 div로 감싸요. 공부 일기 글은 두 개를 더 써서 세 개가 됐어요. flex는 부모 하나 안의 자식들을 줄 세우는 규칙이라, 줄 세울 것들을 먼저 한 부모로 묶어 두는 거예요. 나머지는 모두 style.css에 써요.")
+W("setup", o, "8강에서 만든 profile 폴더를 그대로 써요. index.html에는 div 두 개만 더해요. 소개의 사진과 글을 class가 intro인 div로 감싸고, 공부 일기 글 세 개를 class가 cards인 div로 감싸요. 공부 일기 글은 두 개를 더 써서 세 개가 됐어요. flex는 부모 하나 안의 자식들을 줄 세우는 규칙이라, 줄 세울 것들을 먼저 한 부모로 묶어 두는 거예요. 두 묶음 사이에는 할 줄 아는 것과 시간표가 있어서 줄 번호가 28에서 75로 건너뛰어요. 나머지는 모두 style.css에 써요.")
 
 # ---------- why ----------
 o = [sec("why")] + head("왜 필요한가", "카드를 200px로 줄였는데도 옆으로 안 가요", CSSC)
@@ -698,7 +698,7 @@ o.append(why("카드 수가 늘어도 줄 바꿈은 브라우저가 알아서 �
 W("wrap", o, f"flex-wrap은 자리가 모자랄 때 어떻게 할지 정해요. 위는 기본값 nowrap이에요. 카드 여섯 장에 width 220px을 줬지만 부모 폭에 다 들어가도록 {NOWRAP[0]:.0f}px로 줄었어요. 아래는 wrap을 준 화면이에요. 220px을 지키고, 한 줄에 못 들어간 카드는 다음 줄로 내려가요. 메뉴판처럼 카드 수가 바뀌는 목록에 써요. 줄인 폭 {NOWRAP[0]:.0f}px은 브라우저에서 실제로 읽은 값이에요." + SAMPLEN + REAL + FONTN)
 
 # ---------- flex: 1 ----------
-o = [sec("grow")] + head("자식에 거는 것", "자식에 flex: 1을 쓰면 남는 자리를 나눠 가져요", CSSC)
+o = [sec("grow")] + head("자식에 거는 것", "자식마다 flex: 1을 쓰면 부모 폭을 똑같이 나눠 가져요", CSSC)
 bgw = brs("grow", 96, 196, 1200, 0, 310, "br-grow", title="flex: 1")
 o.append(bgw.html())
 bx = B["grow"]["box"]
@@ -715,9 +715,9 @@ o.append(box(3, round(x_), round(y_), round(w_), round(h_), GR, 5, 8))
 o.append(label(96, 196 + bgw.h + 26, "검색 칸 하나에만 flex: 1을 주면 그 칸이 남는 자리를 다 가져요", GR, 30, fade(3)))
 o.append(f'<div{rise(2)} style="position:absolute;left:1350px;top:220px;width:474px;display:flex;flex-direction:column;gap:20px">'
          + p(f"font-size:30px;font-weight:700;line-height:1.4;color:{INK};word-break:keep-all", "flex: 1은 부모가 아니라 자식에 써요.")
-         + p(f"font-size:30px;line-height:1.4;color:{SUB};word-break:keep-all", "flex: 1을 쓴 자식끼리 남는 자리를 똑같이 나눠요. 그래서 카드 셋의 폭이 같아져요.") + '</div>')
+         + p(f"font-size:30px;line-height:1.4;color:{SUB};word-break:keep-all", "글자 폭은 잊고 0에서 시작해 부모 폭을 똑같이 나눠요. 그래서 글자 수가 달라도 셋의 폭이 같아요.") + '</div>')
 o.append(why("카드 수만큼 폭을 계산해서 width로 적지 않아도 돼요", 4))
-W("grow", o, "flex 1은 자식에 쓰는 규칙이에요. 남는 자리를 나눠 가지라는 뜻이에요. 맨 위는 아무것도 안 쓴 부모예요. 자식들이 글자만큼만 차지하고 오른쪽에 초록으로 칠한 자리가 남아요. 가운데는 세 자식 모두에 flex 1을 준 화면이에요. 남는 자리를 똑같이 나눠서 셋 다 274px이 됐어요. 맨 아래는 5강에서 본 입력 칸 하나에만 flex 1을 준 검색 줄이에요. 버튼은 제 크기를 지키고 입력 칸이 나머지를 다 가져요. flex 1은 flex-grow 1, flex-shrink 1, flex-basis 0을 한 번에 쓴 줄임 표기인데, 오늘은 남는 자리를 나눠 갖는다는 뜻만 기억해요." + SAMPLEN + REAL + FONTN)
+W("grow", o, "flex 1은 자식에 쓰는 규칙이에요. 내용 폭은 잊고 0에서 시작해서 부모 폭을 똑같이 나눠 가지라는 뜻이에요. 맨 위는 아무것도 안 쓴 부모예요. 자식들이 글자만큼만 차지하고 오른쪽에 초록으로 칠한 자리가 남아요. 가운데는 세 자식 모두에 flex 1을 준 화면이에요. 사이 간격을 뺀 부모 폭을 셋으로 나눠서 모두 274px이 됐어요. 맨 아래는 5강에서 본 입력 칸 하나에만 flex 1을 준 검색 줄이에요. 버튼은 제 크기를 지키고 입력 칸이 나머지를 다 가져요. flex 1은 flex-grow 1, flex-shrink 1, flex-basis 0을 한 번에 쓴 줄임 표기예요. flex-basis 0이 0에서 시작하라는 부분이에요. flex-grow 1만 쓰면 글자 폭에서 시작해 남는 자리만 나눠서 셋의 폭이 조금씩 달라요." + SAMPLEN + REAL + FONTN)
 
 # ---------- parent vs child ----------
 o = [sec("who")] + head("자식에 거는 것", "어느 속성을 부모에 쓰고 어느 속성을 자식에 쓸까요", CSSC)
@@ -728,9 +728,9 @@ o.append(f'<div style="position:absolute;left:96px;top:200px;width:1060px;height
                    + p(f"width:360px;font-family:{MONO};font-size:30px;font-weight:700;color:{CON}", e(k)) + p(f"font-size:28px;color:{INK}", e(d)) + '</div>' for i, (k, d) in enumerate(PAR)) + '</div>')
 o.append(f'<div{rise(2)} style="position:absolute;left:1220px;top:200px;width:604px;height:200px;box-sizing:border-box;border:5px solid {ITEM};border-radius:18px;background:{ITEMBG};padding:30px 36px;display:flex;flex-direction:column;gap:20px">'
          + chip("자식에 써요", "#FFFFFF", ITEM, 30, mono=False)
-         + '<div style="display:flex;flex-direction:row;align-items:center;gap:24px">' + p(f"font-family:{MONO};font-size:32px;font-weight:700;color:{ITEM}", "flex: 1") + p(f"font-size:28px;color:{INK}", "남는 자리 나눠 갖기") + '</div></div>')
+         + '<div style="display:flex;flex-direction:row;align-items:center;gap:24px">' + p(f"font-family:{MONO};font-size:32px;font-weight:700;color:{ITEM}", "flex: 1") + p(f"font-size:28px;color:{INK}", "부모 폭 똑같이 나누기") + '</div></div>')
 o.append(note(1220, 450, 604, "규칙을 썼는데 아무 일도 없으면 먼저 부모와 자식을 바꿔 쓰지 않았는지 봐요. 오류 파트에서 다시 봐요.", SUB, 28, rise(3)))
-W("who", o, "오늘 배우는 속성을 부모용과 자식용으로 나눠 봐요. display flex, flex-direction, flex-wrap, justify-content, align-items, gap은 모두 부모에 써요. 부모가 자식들을 어떻게 줄 세울지 정하는 속성이에요. 자식에 쓰는 건 오늘은 flex 1 하나예요. 각 자식이 남는 자리를 얼마나 가질지 정해요. 규칙을 썼는데 화면이 그대로라면 부모와 자식을 바꿔 쓰지 않았는지부터 봐요.")
+W("who", o, "오늘 배우는 속성을 부모용과 자식용으로 나눠 봐요. display flex, flex-direction, flex-wrap, justify-content, align-items, gap은 모두 부모에 써요. 부모가 자식들을 어떻게 줄 세울지 정하는 속성이에요. 자식에 쓰는 건 오늘은 flex 1 하나예요. 부모 폭에서 각 자식이 가져갈 몫을 정해요. 규칙을 썼는데 화면이 그대로라면 부모와 자식을 바꿔 쓰지 않았는지부터 봐요.")
 
 
 # ---------- part 4: the profile ----------
@@ -822,7 +822,7 @@ ed = cssed(96, 196, 640, csel(S5CSS, ".cards article"), 34, "ed-c2", None, 1.5)
 o.append(ed.html())
 o.append(tint(1, *ed.band(1), ITEM, 0.30))
 o.append(tint(2, *ed.band(2), GRAY, 0.30))
-o.append(tag(ed.left + ed.w + 20, ed.cy(1), "남는 자리를 똑같이", ITEM, 1, 26))
+o.append(tag(ed.left + ed.w + 20, ed.cy(1), "글 길이는 잊고 0에서 시작해 똑같이", ITEM, 1, 26))
 o.append(tag(ed.left + ed.w + 20, ed.cy(2), "8강의 카드 아래 여백은 이제 필요 없어요", GRAY, 2, 26))
 cd = B["profile-s5"]["cards"][0]
 art = B["profile-s5"]["article"]
@@ -831,7 +831,9 @@ o.append(bc.html())
 for k, a in enumerate(art[:3]):
     x_, y_, w_, h_ = bc.box(a, 0)
     o.append(p(f"position:absolute;left:{x_:.0f}px;top:{y_ + h_ - 54:.0f}px;width:{w_ - 22:.0f}px;text-align:right;font-family:{MONO};font-size:28px;font-weight:700;color:{GR}", f"{a[2]:.1f}px", fade(1)))
-W("p-cards2", o, f"카드인 article에 flex 1을 주면 남는 자리를 셋이 똑같이 나눠서 세 장 모두 {CARDW[0]}px이 돼요. 8강에서 카드 사이를 띄우려고 준 margin-bottom 16px은 이제 아래로 쌓지 않으니 0으로 지워요. 간격은 부모의 gap이 맡아요. article 규칙 전체를 고치지 않고 .cards article처럼 묶음 안의 article만 골라서 썼어요. 7강에서 배운 nav a처럼 띄어 쓴 선택자예요." + REAL + FONTN)
+for top_, nm_, rw_, nt_, c_ in ((524, "flex-grow: 1", " / ".join(f"{a[2]:.1f}" for a in B["profile-s4"]["article"][:3]), "남는 자리가 0이라 폭이 그대로예요", RED), (736, "flex: 1", " / ".join(f"{a[2]:.1f}" for a in art[:3]), "0에서 시작해 간격을 뺀 640px을 셋으로 나눠요", GR)):
+    o.append(f'<div{rise(3)} style="position:absolute;left:1524px;top:{top_}px;width:300px;display:flex;flex-direction:column;gap:6px">' + p(f"font-family:{MONO};font-size:28px;font-weight:700;color:{c_}", nm_) + p(f"font-family:{MONO};font-size:22px;line-height:1.5;color:{INK};white-space:nowrap", rw_) + p(f"font-size:24px;line-height:1.45;color:{SUB};word-break:keep-all", nt_) + '</div>')
+W("p-cards2", o, f"카드인 article에 flex 1을 주면 세 장 모두 {CARDW[0]}px이 돼요. 18쪽 카드는 간격까지 더해 부모 폭 672px을 이미 꽉 채워서 남는 자리가 없었어요. 그런데도 같아지는 건 flex 1이 글 길이로 잡힌 폭을 잊고 0에서 시작해, 간격을 뺀 640px을 셋으로 나누기 때문이에요. 오른쪽 표처럼 flex-grow 1만 쓰면 나눌 자리가 0이라 폭이 그대로예요. 8강에서 카드 사이를 띄우려고 준 margin-bottom 16px은 이제 아래로 쌓지 않으니 0으로 지워요. 간격은 부모의 gap이 맡아요. article 규칙 전체를 고치지 않고 .cards article처럼 묶음 안의 article만 골라서 썼어요. 7강에서 배운 nav a처럼 띄어 쓴 선택자예요." + REAL + FONTN)
 
 # compare slider: 61 end against 62 end
 CMP_W, CMP_H, CMP_IW = 1728, 700, 1100
@@ -879,11 +881,13 @@ for q in li:
 for a, b_ in zip(li, li[1:]):
     x_, y_, w_, h_ = bz.box([a[0] + a[2], a[1], b_[0] - a[0] - a[2], a[3]], 0)
     o.append(f'<div{fade(2)} style="position:absolute;left:{x_:.0f}px;top:{y_:.0f}px;width:{w_:.0f}px;height:{h_:.0f}px;background:repeating-linear-gradient(45deg, rgba(90,59,184,0.45) 0 3px, transparent 3px 8px)"></div>')
+x_, y_, w_, h_ = bz.box([li[-1][0] + li[-1][2], li[-1][1], 514 - li[-1][0] - li[-1][2], li[-1][3]], 0)
+o.append(f'<div{fade(2)} style="position:absolute;left:{x_:.0f}px;top:{y_:.0f}px;width:{w_:.0f}px;height:{h_:.0f}px;background:repeating-linear-gradient(45deg, rgba(90,59,184,0.45) 0 3px, transparent 3px 8px)"></div>')
 o.append(cursor(1, target="badge"))
 o.append(cursor_off(3))
-o.append(note(920, 196 + bz.h + 40, 904, "flex 배지는 display: flex가 걸린 부모에만 붙어요. 누르면 화면에 부모 테두리(점선), 자식 테두리, gap(빗금)이 그려져요. 다시 누르면 꺼져요.", INK, 30, rise(2)))
+o.append(note(920, 196 + bz.h + 40, 904, "flex 배지는 display: flex가 걸린 부모에만 붙어요. 누르면 화면에 부모 테두리(점선), 자식 테두리, gap과 남는 자리(빗금)가 그려져요. 다시 누르면 꺼져요.", INK, 30, rise(2)))
 o.append(note(920, 196 + bz.h + 200, 904, "배지가 안 보이면 flex가 다른 태그에 걸린 거예요.", RED, 28, rise(3)))
-W("f12", o, "크롬에서 F12를 누르고 Elements를 보면 display flex가 걸린 태그 옆에 flex 배지가 붙어요. 우리 페이지에서는 nav 안의 ul이에요. 배지를 누르면 화면에 부모 테두리가 점선으로, 자식 테두리와 gap이 빗금으로 그려져요. flex가 생각대로 안 될 때 어느 태그가 부모인지 이 배지로 바로 확인해요. 개발자 도구 패널과 겹쳐 그린 선은 크롬 화면을 보고 슬라이드에 그린 그림이에요." + REAL + FONTN)
+W("f12", o, "크롬에서 F12를 누르고 Elements를 보면 display flex가 걸린 태그 옆에 flex 배지가 붙어요. 우리 페이지에서는 nav 안의 ul이에요. 배지를 누르면 화면에 부모 테두리가 점선으로, 자식 테두리는 실선으로, gap과 남는 자리는 빗금으로 그려져요. 연락처 오른쪽 빗금은 gap이 아니라 남는 자리예요. flex가 생각대로 안 될 때 어느 태그가 부모인지 이 배지로 바로 확인해요. 개발자 도구 패널과 겹쳐 그린 선은 크롬 화면을 보고 슬라이드에 그린 그림이에요." + REAL + FONTN)
 
 # ---------- part 5: compare ----------
 o = [sec("compare61")] + head("8강과 비교하기", "블록 쌓기와 flex 줄 세우기는 이렇게 달라요", CSSC)
@@ -1040,13 +1044,13 @@ W("trouble", o, "막히면 이 표를 봐요. 줄이 안 서면 flex를 부모�
 
 o = [sec("recap")] + head("정리", "어떤 속성을 언제 쓰는지 한 장에 모았어요", CSSC)
 RC = [("display: flex", CON, "자식들을 한 줄로 세울 때 (부모)"), ("gap", GAPC, "자식 사이에만 간격 (부모)"), ("justify-content", MAX, "주축에서 앞, 가운데, 양 끝, 뒤 (부모)"),
-      ("align-items", CRX, "교차축에서 늘리기, 위, 가운데 (부모)"), ("flex-direction", MAX, "세로로 세우려면 column (부모)"), ("flex-wrap", ITEM, "넘치면 다음 줄로 wrap (부모)"), ("flex: 1", ITEM, "남는 자리를 나눠 갖기 (자식)")]
+      ("align-items", CRX, "교차축에서 늘리기, 위, 가운데 (부모)"), ("flex-direction", MAX, "세로로 세우려면 column (부모)"), ("flex-wrap", ITEM, "넘치면 다음 줄로 wrap (부모)"), ("flex: 1", ITEM, "부모 폭을 똑같이 나눠 갖기 (자식)")]
 for i, (k, c, d) in enumerate(RC):
     y = 196 + i * 104
     o.append(f'<div{rise(1)}{DELAY(i * 70)} style="position:absolute;left:96px;top:{y}px;width:1728px;height:90px;display:flex;flex-direction:row;align-items:center;gap:28px;border-bottom:2px solid {LINE}">'
              + p(f"width:420px;font-family:{MONO};font-size:32px;font-weight:700;color:{c}", e(k)) + p(f"flex:1;font-size:30px;color:{INK};word-break:keep-all", e(d)) + '</div>')
 o.append(caption("다음 10강에서는 grid로 페이지 전체 틀과 카드 격자를 짜요. flex는 한 줄, grid는 가로세로 칸이에요.", 955, 2))
-W("recap", o, "오늘 쓴 속성을 정리해요. 부모에 display flex를 걸면 자식들이 한 줄로 서요. gap으로 사이를 띄우고, justify-content로 주축 위치를, align-items로 교차축 위치를 정해요. 세로로 세우려면 flex-direction column, 넘치면 다음 줄로 보내려면 flex-wrap wrap이에요. 자식에는 flex 1을 줘서 남는 자리를 나눠 가져요. 다음 10강에서는 grid로 페이지 전체 틀과 카드 격자를 짜요.")
+W("recap", o, "오늘 쓴 속성을 정리해요. 부모에 display flex를 걸면 자식들이 한 줄로 서요. gap으로 사이를 띄우고, justify-content로 주축 위치를, align-items로 교차축 위치를 정해요. 세로로 세우려면 flex-direction column, 넘치면 다음 줄로 보내려면 flex-wrap wrap이에요. 자식에는 flex 1을 줘서 부모 폭을 똑같이 나눠 가져요. 다음 10강에서는 grid로 페이지 전체 틀과 카드 격자를 짜요.")
 
 o = [sec("cheatsheet")] + head("한 장 요약", "flex 한눈에 보기", CSSC)
 o.append(mini(96, 200, 820, 120, order=None, gap=20, attrs=" "))

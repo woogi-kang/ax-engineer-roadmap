@@ -21,14 +21,14 @@ def put(path, text):
 # ---------- profile ----------
 s0 = rd("start/profile/style.css")
 IMG = """
-/* 64-1: 그림이 화면보다 커지지 않게 */
+/* 11강: 그림이 화면보다 커지지 않게 */
 img {
   max-width: 100%;
   height: auto;
 }
 """
 REM = """
-/* 64-2: 글자 크기를 rem으로 */
+/* 11강: 글자 크기를 rem으로 */
 h1 {
   font-size: 2.5rem;
 }
@@ -40,7 +40,7 @@ h2 {
 }
 """
 M600 = """
-/* 64-3: 600px 이상 (태블릿) */
+/* 11강: 600px 이상 (태블릿) */
 @media (width >= 600px) {
   .intro {
     flex-direction: row;
@@ -52,7 +52,7 @@ M600 = """
 }
 """
 M900 = """
-/* 64-4: 900px 이상 (컴퓨터) */
+/* 11강: 900px 이상 (컴퓨터) */
 @media (width >= 900px) {
   .cards {
     grid-template-columns: repeat(3, 1fr);
@@ -112,13 +112,13 @@ MENU3 = """  grid-template-columns: repeat(3, 1fr);
 MENU1 = """  grid-template-columns: 1fr;
   gap: 16px;
 }"""
-PICK = """/* 63: 오늘의 추천은 두 칸, 페이지 틀 */
+PICK = """/* 10강: 오늘의 추천은 두 칸, 페이지 틀 */
 .pick {
   grid-column: span 2;
 }
 """
 c = R(c0, MENU3, MENU1)
-c = R(c, PICK, "/* 63: 페이지 틀 */\n")
+c = R(c, PICK, "/* 10강: 페이지 틀 */\n")
 c = R(c, """  grid-template-columns: 1fr 260px;
   grid-template-areas:
     "header header"
@@ -139,7 +139,7 @@ c = R(c, """header {
   align-items: flex-start;
 }""")
 C_END = """
-/* 64: 화면 크기 맞추기 */
+/* 11강: 화면 크기 맞추기 */
 img {
   max-width: 100%;
   height: auto;
@@ -172,7 +172,7 @@ img {
 """
 put(os.path.join(HERE, "stages/cafe-s0.css"), c0)
 # the trap: .pick keeps span 2 on a phone, where the grid has only one column
-put(os.path.join(HERE, "stages/cafe-trap.css"), R(c, "/* 63: 페이지 틀 */\n", PICK) + R(C_END, """  .pick {
+put(os.path.join(HERE, "stages/cafe-trap.css"), R(c, "/* 10강: 페이지 틀 */\n", PICK) + R(C_END, """  .pick {
     grid-column: span 2;
   }
 """, ""))

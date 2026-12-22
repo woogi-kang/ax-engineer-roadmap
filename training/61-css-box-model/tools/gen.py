@@ -549,7 +549,7 @@ o.append(boxes4(1000, 190, 820, 700, m=110, b=60, pd=110, fs=28, attrs=lambda k:
                       ("border", "t", "2"), ("border", "r", "2"), ("border", "b", "2"), ("border", "l", "2"),
                       ("padding", "t", "16"), ("padding", "r", "20"), ("padding", "b", "16"), ("padding", "l", "20")], numfs=30,
                 content=p(f"font-family:{MONO};font-size:34px;font-weight:700;color:{BL}", f"{cwid:.0f} × {chei:.0f}")))
-o.append(label(1000, 915, "article 하나의 값이에요. 단위는 px(화면 점 하나)예요.", SUB, 28, rise(3)))
+o.append(label(1000, 915, "article 하나의 값이에요. 단위는 모두 px예요.", SUB, 28, rise(3)))
 o.append(spot(3, 1000, 190, 820, 700, pad=10, r=18, dim=0.45))
 o.append(spot_off(4))
 W("f12", o, "크롬에서 F12를 누르고 Elements에서 태그를 고르면 오른쪽 아래에 박스 그림이 나와요. 마우스를 태그에 올리면 화면에서도 같은 색으로 칠해져요. 파랑이 내용, 초록이 안쪽 여백, 보라가 테두리, 주황이 바깥 여백이에요. 왼쪽은 공부 일기의 article이에요. 테두리 2px, 안쪽 여백 위아래 16px 좌우 20px, 아래 바깥 여백 16px이에요. 개발자 도구 화면은 실제 값을 읽어 와서 슬라이드에 그린 그림이에요." + REAL + FONTN)
@@ -749,11 +749,11 @@ o.append(b4.html())
 o.append(label(96, 905, "규칙 없음: 창 폭만큼 넓어져요", SUB, 28))
 m4 = B["profile-s4a"]["main"][0]
 S = b4.s
-o.append(dim_h(b4.X(m4[0]), b4.X(m4[0] + m4[2]), 605, "max-width: 720px", TEAL, rise(1), 28))
-o.append(label(984, 905, "max-width: 720px를 준 화면", TEAL, 28, fade(1)))
+o.append(dim_h(b4.X(m4[0]), b4.X(m4[0] + m4[2]), 605, "768px", TEAL, rise(1), 28))
+o.append(label(984, 905, "max-width: 720px를 준 화면 (안쪽 여백까지 768px)", TEAL, 28, fade(1)))
 ed = Ed(96, 950, 600, ["max-width: 720px;"], fname="style.css", fs=30, nums=[8], tid="ed-w", lh=1.3, h=92, folder="profile", attrs=rise(2))
 o.append(caption("좁은 창에서는 창 폭을 따라 줄어들어요. 그래서 max-width를 써요.", 975, 2, 96, 1500))
-W("width", o, "max-width는 상자가 이 크기보다 넓어지지 않게 막는 속성이에요. 왼쪽은 규칙이 없어서 창 폭만큼 넓어져요. 오른쪽은 header, main, footer에 max-width 720px을 줬어요. 글줄이 너무 길어지면 읽기 힘드니까 한 줄 길이를 제한하는 거예요. width로 720px을 고정하면 좁은 창에서 가로로 스크롤이 생겨서 max-width를 써요. 오른쪽 상자가 왼쪽에 붙어 있는 건 다음 장에서 가운데로 옮겨요." + REAL + FONTN)
+W("width", o, "max-width는 상자가 이 크기보다 넓어지지 않게 막는 속성이에요. 왼쪽은 규칙이 없어서 창 폭만큼 넓어져요. 오른쪽은 header, main, footer에 max-width 720px을 줬어요. 글줄이 너무 길어지면 읽기 힘드니까 한 줄 길이를 제한하는 거예요. width로 720px을 고정하면 좁은 창에서 가로로 스크롤이 생겨서 max-width를 써요. 재 보면 상자가 768px이에요. 14쪽에서 준 안쪽 여백 24px이 양쪽에 더해져서예요. 왜 더해지는지는 21쪽에서 봐요. 오른쪽 상자가 왼쪽에 붙어 있는 건 다음 장에서 가운데로 옮겨요." + REAL + FONTN)
 
 # ---------- margin: 0 auto ----------
 o = [sec("auto")] + head("크기", "margin: 0 auto는 남는 자리를 양옆에 반반 나눠요", CSSC)
@@ -766,17 +766,17 @@ bro = Br(800, 190, 1020, 790, "profile-s4", PROF_LABEL, 0, tid="br-auto")
 o.append(bro.html())
 S = bro.s
 m4 = B["profile-s4"]["main"][0]
-o.append(f'<div{rise(2)} style="position:absolute;left:{bro.X(0):.0f}px;top:{bro.Y(0):.0f}px;width:{90 * S:.0f}px;height:{790 - 62}px;background:rgba(224,178,104,0.5)"></div>')
-o.append(f'<div{rise(2)} style="position:absolute;left:{bro.X(810):.0f}px;top:{bro.Y(0):.0f}px;width:{90 * S:.0f}px;height:{790 - 62}px;background:rgba(224,178,104,0.5)"></div>')
-o.append(dim_h(bro.X(0), bro.X(90), 668, "90px", OR, rise(2), 26))
-o.append(dim_h(bro.X(810), bro.X(900), 668, "90px", OR, rise(2), 26))
-o.append(dim_h(bro.X(90), bro.X(810), 668, "720px", TEAL, rise(1), 26))
+o.append(f'<div{rise(2)} style="position:absolute;left:{bro.X(0):.0f}px;top:{bro.Y(0):.0f}px;width:{66 * S:.0f}px;height:{790 - 62}px;background:rgba(224,178,104,0.5)"></div>')
+o.append(f'<div{rise(2)} style="position:absolute;left:{bro.X(834):.0f}px;top:{bro.Y(0):.0f}px;width:{66 * S:.0f}px;height:{790 - 62}px;background:rgba(224,178,104,0.5)"></div>')
+o.append(dim_h(bro.X(0), bro.X(66), 668, "66px", OR, rise(2), 26))
+o.append(dim_h(bro.X(834), bro.X(900), 668, "66px", OR, rise(2), 26))
+o.append(dim_h(bro.X(66), bro.X(834), 668, "768px", TEAL, rise(1), 26))
 o.append(f'<div style="position:absolute;left:96px;top:660px;width:640px;display:flex;flex-direction:column;gap:26px">'
          + f'<div{rise(1)} style="display:flex;flex-direction:row;align-items:center;gap:16px">' + num(1, TEAL, 32) + p(f"font-size:32px;font-weight:700;color:{INK}", "width를 먼저 정해요") + '</div>'
          + f'<div{rise(2)} style="display:flex;flex-direction:row;align-items:center;gap:16px">' + num(2, OR, 32) + p(f"font-size:32px;font-weight:700;color:{INK}", "남는 자리를 양옆에 반반") + '</div></div>')
 o.append(spot_off(3))
-o.append(caption("창이 900px이면 남는 180px을 90px씩 나눠요. 창 폭이 바뀌어도 알아서 맞춰져요.", 850, 3, 96, 640))
-W("auto", o, "margin 값 둘에서 첫째가 위아래, 둘째가 좌우예요. 0 auto는 위아래 0, 좌우 auto라는 뜻이에요. auto는 남는 자리를 알아서 나누라는 값이에요. 창 폭이 900px이고 상자가 720px이면 남는 180px을 양옆에 90px씩 나눠서 상자가 가운데로 와요. 상자의 width나 max-width가 먼저 정해져 있어야 남는 자리가 생겨요." + REAL + FONTN)
+o.append(caption("창 900px에서 남는 132px을 66px씩 나눠요. 왜 상자가 768px인지는 21쪽에서 봐요.", 850, 3, 96, 640))
+W("auto", o, "margin 값 둘에서 첫째가 위아래, 둘째가 좌우예요. 0 auto는 위아래 0, 좌우 auto라는 뜻이에요. auto는 남는 자리를 알아서 나누라는 값이에요. 창 폭이 900px이고 상자가 768px이면 남는 132px을 양옆에 66px씩 나눠서 상자가 가운데로 와요. 창 폭이 바뀌어도 알아서 맞춰져요. 720px을 줬는데 768px인 건 14쪽에서 준 안쪽 여백 24px이 양쪽에 더해져서예요. 22쪽의 box-sizing을 넣으면 720px과 90px이 돼요. 상자의 width나 max-width가 먼저 정해져 있어야 남는 자리가 생겨요." + REAL + FONTN)
 
 # ---------- block and inline ----------
 o = [sec("blockinline")] + head("크기", "인라인 태그는 위아래 margin이 안 먹어요", CSSC)
@@ -791,7 +791,7 @@ dv = B["span-margin"]["div"][0]
 o.append(box(1, round(bro.X(sp[0]) - 6), round(bro.Y(sp[1]) - 5), round(sp[2] * S + 12), round(sp[3] * S + 10), RED, 5, 10))
 o.append(tag(bro.X(sp[0] + sp[2]) + 90, bro.Y(sp[1]) + 18, "margin-top 40px인데 줄이 안 내려가요", RED, 1, 28))
 o.append(tag(bro.X(dv[0] + dv[2]) + 30, bro.Y(dv[1]) + 18, "div는 40px 내려가요", GR, 2, 28))
-TB = [("", "블록 (p, div, article)", "인라인 (span, a, strong)"), ("width, height", "✓", "✕  (img는 ✓)"), ("margin 위아래", "✓", "✕"), ("margin 좌우", "✓", "✓"), ("padding", "✓", "좌우만 줄이 밀려요")]
+TB = [("", "블록 (p, div, article)", "인라인 (span, a, strong)"), ("width, height", "✓", "✕  (img는 ✓)"), ("margin 위아래", "✓", "✕  (img는 ✓)"), ("margin 좌우", "✓", "✓"), ("padding", "✓", "좌우만 줄이 밀려요")]
 for r_, row in enumerate(TB):
     y = 680 + r_ * 62
     for c_, v in enumerate(row):
@@ -800,7 +800,7 @@ for r_, row in enumerate(TB):
         col = INK if r_ == 0 else ({"✓": GR, "✕": RED}.get(v[0], SUB) if c_ else INK)
         o.append(p(f"position:absolute;left:{x}px;top:{y}px;width:{wd}px;font-size:{26 if r_ else 24}px;font-weight:{700 if (r_ == 0 or c_ == 0) else 400};color:{GRAY if r_ == 0 else col};word-break:keep-all", e(v), rise(3) if r_ else rise(3)))
 o.append(caption("6강의 블록과 인라인이 여기서 이어져요. 위아래 여백이 필요하면 블록 태그에 줘요.", 800, 3, 96, 640))
-W("blockinline", o, "6강에서 배운 블록과 인라인이 여기서 이어져요. 블록은 한 줄을 통째로 차지해서 width, height, 위아래 margin이 다 먹어요. 인라인은 글 줄 안에 끼는 상자라서 위아래 margin을 줘도 줄이 안 움직여요. 오른쪽 위 span은 margin-top 40px을 줬는데 같은 줄에 그대로 있고, 아래 div는 40px 내려갔어요. 좌우 margin은 인라인도 먹어요. img는 인라인이지만 3강에서 width를 줘 봤듯이 크기는 먹어요." + REAL + FONTN)
+W("blockinline", o, "6강에서 배운 블록과 인라인이 여기서 이어져요. 블록은 한 줄을 통째로 차지해서 width, height, 위아래 margin이 다 먹어요. 인라인은 글 줄 안에 끼는 상자라서 위아래 margin을 줘도 줄이 안 움직여요. 오른쪽 위 span은 margin-top 40px을 줬는데 같은 줄에 그대로 있고, 아래 div는 40px 내려갔어요. 좌우 margin은 인라인도 먹어요. img는 인라인이지만 달라요. 3강에서 width를 줘 봤듯이 크기도 먹고, 위아래 margin도 먹어서 사진 위아래를 띄울 수 있어요." + REAL + FONTN)
 
 # ---------- box-sizing problem ----------
 o = [sec("bs-problem")] + head("크기", "width 300px을 줬는데 화면에서는 360px이에요", CSSC)
@@ -824,11 +824,11 @@ for i, (v, c) in enumerate(SEG):
 o.append(p(f"position:absolute;left:{bx + 30:.0f}px;top:700px;font-family:{MONO};font-size:56px;font-weight:900;line-height:96px;color:{RED}", "= <span" + COUNT(4) + ">360</span>px", ""))
 for nm, c, x, yy in [("border", PUR, 96, 810), ("padding", GR, 96 + 10 * 3.6, 850), ("content", BL, 96 + 30 * 3.6 + 380, 810)]:
     o.append(p(f"position:absolute;left:{x:.0f}px;top:{yy}px;font-family:{MONO};font-size:26px;font-weight:700;color:{c}", nm, rise(3)))
-o.append(caption("width는 내용 상자의 가로예요. padding과 border가 바깥에 더해져서 화면 폭이 커져요.", 960, 3))
+o.append(caption("width는 내용 상자의 가로예요. padding과 border가 바깥에 더해져서 상자 폭이 커져요.", 960, 3))
 W("bs-problem", o, "width 300px은 내용 상자의 가로예요. 안쪽 여백과 테두리는 그 바깥에 더해져요. 그래서 왼쪽 테두리 10, 왼쪽 안쪽 여백 20, 내용 300, 오른쪽 안쪽 여백 20, 오른쪽 테두리 10을 모두 더하면 화면에서는 360px이에요. 칸을 300px로 맞춰 놨는데 삐져나오는 이유가 이거예요. 맞추려고 매번 빼고 더하기는 번거로워요." + REAL + FONTN)
 
 # ---------- box-sizing fix ----------
-o = [sec("bs-fix")] + head("크기", "box-sizing: border-box를 쓰면 width가 화면 폭이에요", CSSC)
+o = [sec("bs-fix")] + head("크기", "box-sizing: border-box를 쓰면 width가 테두리까지 잰 폭이에요", CSSC)
 FIXC = ["* {", "  box-sizing: border-box;", "}"]
 ed = Ed(96, 196, 760, FIXC, fname="style.css", fs=36, nums=[1, 2, 3], tid="ed-fix", lh=1.55, folder="profile", h=300)
 o.append(ed.html())
@@ -846,7 +846,7 @@ CALC = [("content", "300 − 20 − 20 − 10 − 10 = 240", BL), ("padding", "2
 for i, (k, v, c) in enumerate(CALC):
     o.append(f'<div{rise(3)}{DELAY(i * 120)} style="position:absolute;left:96px;top:{630 + i * 80}px;display:flex;flex-direction:row;align-items:center;gap:18px">' + chip(k, "#FFFFFF", c, 28) + p(f"font-family:{MONO};font-size:30px;font-weight:700;color:{INK}", e(v)) + '</div>')
 o.append(caption("별표(*)는 모든 태그예요. 이 규칙은 CSS 맨 위에 늘 한 번 넣어 두고 시작해요.", 960, 4))
-W("bs-fix", o, "box-sizing을 border-box로 바꾸면 width가 테두리까지 포함한 화면 폭이 돼요. 위의 div는 360px이고 아래 div는 300px이에요. 같은 width 300px인데 계산 방식이 달라서예요. 안쪽 내용은 300에서 안쪽 여백 40과 테두리 20을 뺀 240px이 돼요. 이 규칙은 별표 선택자로 모든 태그에 걸어서 CSS 맨 위에 한 번 넣어 두고 시작해요." + REAL + FONTN)
+W("bs-fix", o, "box-sizing을 border-box로 바꾸면 width가 테두리까지 포함한 상자 폭이 돼요. 위의 div는 360px이고 아래 div는 300px이에요. 같은 width 300px인데 계산 방식이 달라서예요. 안쪽 내용은 300에서 안쪽 여백 40과 테두리 20을 뺀 240px이 돼요. 19쪽에서 768px이던 프로필 상자도 이 규칙을 넣으면 720px이 되고, 양옆은 90px씩이에요. 이 규칙은 별표 선택자로 모든 태그에 걸어서 CSS 맨 위에 한 번 넣어 두고 시작해요." + REAL + FONTN)
 
 def fix(left, top, bad, good, order, size=30, w=1728):
     return (f'<div data-build-in="rise order {order}" style="position:absolute;left:{left}px;top:{top}px;width:{w}px;display:flex;flex-direction:row;align-items:center;gap:22px">'
@@ -943,7 +943,7 @@ W("x-cards", o, "6강에서 article은 떼어 내도 말이 되는 글이라고 
 
 # header and footer bands
 fl = open(os.path.join(HERE, "stages", "s6.css")).read().rstrip("\n").split("\n")
-f6 = fl[fl.index("/* 61-6: 머리와 바닥 띠 */"):]
+f6 = fl[fl.index("/* 8강: 머리와 바닥 띠 */"):]
 BAND = csel(f6, "header {") + csel(f6, "footer {") + ["", "header, main, footer {", "  max-width: 720px;", "  margin: 0 auto;", "  padding: 24px;", "}"]
 BAND = [l for l in BAND]
 o = [sec("x-band")] + head("실제 상황", "header와 footer를 모서리가 둥근 띠로 만들어요", CSSC)
@@ -1004,7 +1004,7 @@ for i, (k, c, d, ex) in enumerate(RC):
              + p(f"flex:1;font-size:30px;color:{INK};word-break:keep-all", e(d))
              + p(f"width:620px;font-family:{MONO};font-size:28px;font-weight:700;color:{c};background:{LC['content'][1] if c == BL else (LC['padding'][1] if c == GR else (LC['margin'][1] if c == OR else LC['border'][1]))};border-radius:10px;padding:8px 18px;white-space:nowrap", e(ex)) + '</div>')
 o.append(caption("다음 9강에서는 이 상자들을 가로로 나란히 놓아요. 세로로 서 있던 메뉴가 한 줄이 돼요.", 975, 2))
-W("recap", o, "오늘 쓴 속성을 언제 쓰는지 정리해요. 글자와 가장자리 사이는 padding이고, 상자와 상자 사이는 margin이에요. 선을 그으면 border, 모서리를 깎으면 border-radius예요. 한 줄이 너무 길어지는 걸 막으려면 max-width를 주고, width에 padding과 border를 포함시키려면 box-sizing을 border-box로 해요. 62에서는 이 상자들을 가로로 놓는 법을 배워요.")
+W("recap", o, "오늘 쓴 속성을 언제 쓰는지 정리해요. 글자와 가장자리 사이는 padding이고, 상자와 상자 사이는 margin이에요. 선을 그으면 border, 모서리를 깎으면 border-radius예요. 한 줄이 너무 길어지는 걸 막으려면 max-width를 주고, width에 padding과 border를 포함시키려면 box-sizing을 border-box로 해요. 9강에서는 이 상자들을 가로로 놓는 법을 배워요.")
 
 o = [sec("cheatsheet")] + head("한 장 요약", "상자 모델 한눈에 보기", CSSC)
 o.append(boxes4(96, 190, 760, 740, m=80, b=44, pd=80, fs=26, attrs=lambda k: "",

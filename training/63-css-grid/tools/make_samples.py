@@ -111,7 +111,7 @@ page("e-count", AREAS_CSS.format(areas=areas(["header header", "main", "footer f
 page("e-lshape", AREAS_CSS.format(areas=areas(["header header", "main aside", "main main"]), aside="aside").replace("        grid-area: footer;\n", "        grid-area: footer;\n"), AB)
 page("e-typo", AREAS_CSS.format(areas=areas(["header header", "main aside", "footer footer"]), aside="aisde"), AB)
 # grid on the child instead of the parent
-page("e-child", "      .wrap > div {\n        display: grid;\n        grid-template-columns: repeat(3, 1fr);\n      }\n", boxes(5))
+page("e-child", "      .wrap div {\n        display: grid;\n        grid-template-columns: repeat(3, 1fr);\n      }\n", boxes(5))
 # flex vs grid, same five cards
 page("fx-wrap", rule(["display: flex;", "flex-wrap: wrap;", "gap: 16px;"]) + "      .wrap > div {\n        flex: 1;\n        min-width: 200px;\n      }\n", boxes(5))
 page("fx-grid", rule(["display: grid;", "grid-template-columns: repeat(3, 1fr);", "gap: 16px;"]), boxes(5))
