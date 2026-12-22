@@ -7,7 +7,7 @@ The 10 labs share the **AX Desk** commerce operations domain and a progressive `
 
 - **Live LLM provider support**: Lab 04 (`04-llm-engineering-eval/`) connects to live providers via [`shared/providers.py`](./shared/providers.py) (`mock` by default, plus `ollama`, `openai`, `anthropic`, and `gemini` over Python stdlib `urllib.request`). All other labs are deterministic offline modules requiring no API keys or GPU.
 - **Default Anthropic model**: Without `AX_MODEL`, the provider calls `claude-sonnet-5-6` (checked against the official docs on 2026-12-22). This model rejects `temperature` and forced `tool_choice`, so a reply can arrive without a tool call. Lab 04 validates the text of such a reply against the same schema and routes it to `검토` (human review) if it fails. The automated tests use mocked replies only and never call the live API.
-- **MCP harness scope**: Lab 07 (`07-agents-and-mcp/`) implements an in-process MCP-compatible JSON-RPC 2.0 server and Tool Guard harness (`tools/list`, `tools/call` with spec-aligned `content` blocks and `structuredContent`) rather than a network/stdio transport daemon.
+- **MCP harness scope**: Lab 07 (`07-agents-and-mcp/`) implements an in-process JSON-RPC 2.0 teaching server and Tool Guard harness rather than a network/stdio transport daemon. It mimics only `tools/list`, `tools/call`, and the `content` and `structuredContent` response shape from the MCP specification, and omits request `_meta` checks, the response `resultType`, and `server/discover`. The [lab README](./07-agents-and-mcp/README.md) lists the differences (in Korean).
 
 ## 2-Tier Learning Structure
 
@@ -28,7 +28,7 @@ Every module shares the same workflow problem and architecture, branching by rol
 | 04 | `v0.4` | [`04-llm-engineering-eval/`](./04-llm-engineering-eval/) | 9 tests | Structured output, source-grounding verification, live/offline provider layer (`mock`/`ollama`/`openai`/`anthropic`/`gemini`), Golden/Holdout Release Gate |
 | 05 | `v0.5` | [`05-local-llm-serving/`](./05-local-llm-serving/) | 8 tests | VRAM & KV-cache capacity sizing, concurrency TTFT/TPOT SLA estimator, Build-vs-Buy TCO model |
 | 06 | `v0.6` | [`06-enterprise-rag/`](./06-enterprise-rag/) | 10 tests | 18-policy Hybrid Search (BM25 + sparse TF-IDF cosine + RRF), pre-retrieval ACL & effective-date filters, conflict-aware grounded abstention |
-| 07 | `v0.7` | [`07-agents-and-mcp/`](./07-agents-and-mcp/) | 9 tests | In-process MCP-compatible JSON-RPC 2.0 read-only harness, Tool Guard (allowlist, loop detection, step/cost budgets), human handoff |
+| 07 | `v0.7` | [`07-agents-and-mcp/`](./07-agents-and-mcp/) | 9 tests | In-process MCP-style JSON-RPC 2.0 read-only harness (teaching subset), Tool Guard (allowlist, loop detection, step/cost budgets), human handoff |
 | 08 | `v0.8` | [`08-hitl-workflows/`](./08-hitl-workflows/) | 9 tests | SQLite Durable HITL engine, idempotency-key (`K1→B-71`) & crash recovery (`IN_PROGRESS` reconciliation), approval queue, optimistic versioning, compensating transactions |
 | 09 | `v0.9` | [`09-enterprise-security/`](./09-enterprise-security/) | 14 tests | AI Gateway: 5-type Korean PII redaction (incl. foreign RRN), prompt-injection blocking, URL-parsed dual-egress boundary, RBAC cache isolation, audit logging |
 | 10 | `v1.0` | [`10-llmops-operations/`](./10-llmops-operations/) | 9 tests | OTLP/JSON tracing (`resourceSpans`), explicit-denominator SLI/SLO, canary comparison, circuit breaker, automatic rollback & incident memo |

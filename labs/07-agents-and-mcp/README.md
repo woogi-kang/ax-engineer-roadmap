@@ -1,14 +1,30 @@
-# Lab 07 · AX Desk `v0.7` — 에이전트 루프, Tool Guard 및 최소 MCP JSON-RPC 2.0 서버
+# Lab 07 · AX Desk `v0.7` — 에이전트 루프, Tool Guard 및 MCP를 흉내 낸 학습용 JSON-RPC 2.0 서버
 
 > 대응 강의: [07강 · 에이전트와 도구 연결(MCP)](https://axroadmap.com/ax/agents/) (Tier 2 · Engineering Track)
 
 ## 목표
 
-AX Desk 고객 문의 에이전트를 위한 **프로세스 내 MCP 호환 JSON-RPC 2.0 하네스(읽기 전용 도구 3종 + 고객 소유권 검증 + MCP `content`/`structuredContent` 응답)**와 **Tool Guard & 에이전트 루프 컨트롤러(허용 목록, 인자 검증, 중복 호출 차단, 스텝·비용 예산, 구조화 인계 요약)**를 구현한다.
+AX Desk 고객 문의 에이전트를 위한 **프로세스 안에서 도는 학습용 JSON-RPC 2.0 도구 서버(읽기 전용 도구 3종 + 고객 소유권 검증 + MCP의 `content`/`structuredContent` 응답 모양)**와 **Tool Guard & 에이전트 루프 컨트롤러(허용 목록, 인자 검증, 중복 호출 차단, 스텝·비용 예산, 구조화 인계 요약)**를 구현한다.
+
+이 서버는 MCP 명세의 `tools/list`와 `tools/call`만 흉내 낸다. 소유권 검사와 Tool Guard를 연습하는 랩이라 명세의 나머지는 뺐고, 실제 MCP 서버로 쓸 수 없다.
+
+### MCP 명세(2026-07-28판)와 다른 점
+
+2026-12-22에 [명세](https://modelcontextprotocol.io/specification/2026-07-28/basic/index)와 대조했다.
+
+| 명세가 정한 것 | 이 랩의 서버 |
+| :--- | :--- |
+| 요청마다 `params._meta`에 프로토콜 버전과 클라이언트 기능을 담고, 빠지면 서버가 `-32602`로 거절 | `_meta`를 읽지 않고 그대로 처리 |
+| 모든 결과에 `resultType`을 담고, `tools/list` 결과에는 `ttlMs`와 `cacheScope`도 담음 | 세 값 모두 없음 |
+| 지원하는 버전과 기능을 알려 주는 `server/discover`를 반드시 구현 | 없음(`-32601`) |
+| 입력 검증·업무 규칙 오류는 결과의 `isError: true`로 돌려주고, 새 구현에는 `-32000`~`-32019` 코드를 쓰지 말라고 권함(SHOULD NOT) | 차단이 눈에 띄도록 JSON-RPC 오류 `-32003`, `-32004`로 돌려줌 |
+| stdio나 Streamable HTTP로 메시지를 주고받음 | 같은 프로세스에서 `handle_request()`를 직접 부름 |
+
+이 서버를 stdio로 감싸 공식 Python SDK(`mcp` 2.4.0)의 클라이언트를 이어 보면 `server/discover`와 예전 방식인 `initialize`가 모두 `-32601`로 끝나 붙지 못한다. 실제 MCP 서버는 공식 SDK로 만든다. SDK로 만드는 연습은 [도구 호출과 MCP 3강](https://axroadmap.com/chapters/155-mcp-server/)에 있다.
 
 ## 프로덕션 요구사항 (Engineering Spec)
 
-1. **최소 MCP JSON-RPC 2.0 서버 (`mcp_server.py`)**
+1. **MCP를 흉내 낸 JSON-RPC 2.0 서버 (`mcp_server.py`)**
    - `tools/list`: 읽기 전용 도구 3종(`list_returns`, `get_pickup_status`, `get_policy_summary`)의 이름·설명·입력 스키마를 반환한다. 쓰기/취소 도구는 노출하지 않는다.
    - `tools/call`:
      - 요청한 도구와 필수 인자를 검증한다.

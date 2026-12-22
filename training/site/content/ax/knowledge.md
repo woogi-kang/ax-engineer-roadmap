@@ -45,19 +45,23 @@ flowchart TD
 
 ## 3. 프로덕션 스펙: 메타데이터 스키마와 보류(Abstention) 조건
 
-검색 단위인 **청크**(Chunk)에는 본문만 넣지 말고 열람 권한(`readers`), 시행 기간(`effective_from`, `effective_until`), 동일 주제 충돌을 감지할 그룹 키(`policy_group`)를 반드시 붙여요.
+검색 단위인 **청크**(Chunk)에는 본문만 넣지 말고 열람 권한(`readers`), 시행 기간(`effective_from`, `effective_until`), 같은 주제를 묶는 그룹 키(`policy_group`)를 반드시 붙여요. 한 묶음에 규정이 여럿일 수 있으니, 충돌인지 가려낼 판 번호(`policy_version`)와 함께 쓸 수 없는 규정이라는 표시(`mutually_exclusive`)도 적어요. 아래는 랩 데이터의 택시비 규정 `TR-05`에서 이 칸들을 옮긴 거예요.
 
 ```json
 {
-  "doc_id": "TR-02",
-  "policy_group": "domestic_meal",
-  "title": "국내 출장 식비 한도 (현행)",
+  "doc_id": "TR-05",
+  "policy_group": "taxi_deadline",
+  "policy_version": "ga-2026.06",
+  "mutually_exclusive": true,
+  "title": "야근 및 출장 택시비 정산 마감일 (총무 공지)",
   "readers": ["staff", "support", "finance"],
   "effective_from": "2026-06-01",
-  "effective_until": "2026-12-31",
-  "text": "국내 출장 식비는 하루 3만 원까지 지급합니다. 영수증은 출장 종료 후 7일 이내에 제출해야 합니다."
+  "effective_until": null,
+  "text": "출장 및 야근 택시비 영수증은 매월 20일까지 경비 시스템에 등록해야 당월 정산됩니다."
 }
 ```
+
+`effective_until`이 `null`이면 끝나는 날을 정하지 않은 규정이에요. `TR-06`은 묶음과 시행일이 `TR-05`와 같은데 판이 `fin-2026.06`이고 마감일이 25일이라 둘은 충돌해요. `policy_version`과 `mutually_exclusive`를 적지 않은 규정은 랩에서 빈 글자와 `false`로 읽어요.
 
 ### 답변 vs 보류 판정 계약
 
@@ -66,7 +70,10 @@ flowchart TD
 | 유효한 단일 규정 일치 | `answered` | `null` | `doc_id`, `effective_from`, 원문 그대로 인용(`quote`) 포함 |
 | 권한·기준일 내 일치 문서 없음 | `abstain` | `no_authorized_policy` | 미인가 문서 ID 노출 없이 담당자 확인 안내 |
 | 최상위 문서 관련도 임계치 미달 | `abstain` | `low_relevance` | 추측 답변 차단, 담당자 문의 안내 |
-| 동일 `policy_group` 유효 문서 2건 이상 | `abstain` | `conflicting_policies` | 충돌 문서 인용을 모두 제시하고 정정 전까지 보류 |
+| 같은 `policy_group` 유효 문서가 2건 이상이고, 시행일이나 판이 다르거나 `mutually_exclusive`가 `true` | `abstain` | `conflicting_policies` | 충돌 문서 인용을 모두 제시하고 정정 전까지 보류 |
+| 같은 `policy_group` 유효 문서가 2건 이상이지만, 시행일과 판이 같은 보완 조항 | `answered` | `null` | 순위가 가장 높은 조항을 원문 그대로 인용 |
+
+보완 조항은 한 규정을 나눠 적은 조항이에요. 같은 반품 안내에 “7일 이내에 신청해요”와 “영수증을 동봉해요”가 따로 있어도 서로 어긋나지 않아요. 같은 묶음에 문서가 두 건이라고 무조건 보류하면 이런 질문에도 답하지 못해요.
 
 ---
 
@@ -109,7 +116,7 @@ flowchart TD
 
 - `filter_accessible_docs`: 검색 점수 계산 전 `user_role` ACL 및 `effective_from` / `effective_until` 시점 필터링 강제
 - `hybrid_search`: 한국어 단어 + 2-gram 토큰화 기반 BM25와 TF-IDF 코사인 유사도를 RRF(`k=60`)로 결합
-- `answer_query`: 관련도 미달(`low_relevance`)·미인가(`no_authorized_policy`)·동일 `policy_group` 충돌(`conflicting_policies`) 시 보류(`abstain`)하고, 정상 답변에는 원문 일치 인용(`Citation`)을 강제
+- `answer_query`: 관련도 미달(`low_relevance`)·미인가(`no_authorized_policy`)·같은 `policy_group` 안의 충돌(`conflicting_policies`) 시 보류(`abstain`)하고, 정상 답변에는 원문 일치 인용(`Citation`)을 강제. 충돌은 시행일이나 판이 다르거나 `mutually_exclusive`가 `true`일 때만이고, 보완 조항에는 답변
 
 ### 실행 및 검증 명령어
 

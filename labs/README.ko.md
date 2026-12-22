@@ -7,7 +7,7 @@
 
 - **실제 LLM 프로바이더 지원 범위**: Lab 04(`04-llm-engineering-eval/`)가 [`shared/providers.py`](./shared/providers.py)를 통해 기본 `mock` 외에도 `ollama`, `openai`, `anthropic`, `gemini` API 호출(표준 라이브러리 `urllib.request`)을 지원한다. 나머지 랩은 API 키나 GPU 없이 오프라인으로 결정론적 실행이 가능하다.
 - **Anthropic 기본 모델**: `AX_MODEL`을 지정하지 않으면 `claude-sonnet-5-6`을 호출한다(2026-12-22 공식 문서 확인). 이 모델은 `temperature`와 강제 `tool_choice`를 받지 않으므로 도구 호출이 없는 응답이 올 수 있다. Lab 04는 그 응답의 텍스트도 같은 스키마로 검증하고, 통과하지 못하면 `검토`로 보낸다. 자동 테스트는 모의 응답만 사용하며 실제 API를 호출하지 않는다.
-- **MCP 하네스 범위**: Lab 07(`07-agents-and-mcp/`)은 네트워크·stdio 데몬이 아니라 프로세스 내부에서 동작하는 MCP 호환 JSON-RPC 2.0 서버(`tools/list`, `tools/call`의 표준 `content` 블록 및 `structuredContent`)와 Tool Guard 검증 하네스다.
+- **MCP 하네스 범위**: Lab 07(`07-agents-and-mcp/`)은 네트워크·stdio 데몬이 아니라 프로세스 내부에서 동작하는 학습용 JSON-RPC 2.0 서버와 Tool Guard 검증 하네스다. MCP 명세의 `tools/list`, `tools/call`과 `content`, `structuredContent` 응답 모양만 흉내 내고, 요청 `_meta` 검사, 응답 `resultType`, `server/discover`는 없다. [명세와 다른 점](./07-agents-and-mcp/README.md)을 랩 README에 적었다.
 
 ## 2-Tier 학습 구조
 
@@ -28,7 +28,7 @@
 | 04 | `v0.4` | [`04-llm-engineering-eval/`](./04-llm-engineering-eval/) | 9 tests | 구조화 출력, 원문 근거 검증, 실시간·오프라인 프로바이더(`mock`/`ollama`/`openai`/`anthropic`/`gemini`), Golden/Holdout Release Gate |
 | 05 | `v0.5` | [`05-local-llm-serving/`](./05-local-llm-serving/) | 8 tests | VRAM·KV Cache 용량 산정, 동시성 TTFT/TPOT SLA 추정, Build-vs-Buy TCO |
 | 06 | `v0.6` | [`06-enterprise-rag/`](./06-enterprise-rag/) | 10 tests | 18건 사내 규정 Hybrid Search(BM25+희소 TF-IDF 코사인+RRF), Pre-Retrieval ACL·시행일 필터, 충돌 감지 보류 |
-| 07 | `v0.7` | [`07-agents-and-mcp/`](./07-agents-and-mcp/) | 9 tests | 프로세스 내 MCP 호환 JSON-RPC 2.0 읽기 전용 하네스, Tool Guard(Allowlist·루프·스텝/비용 예산), 핸드오프 |
+| 07 | `v0.7` | [`07-agents-and-mcp/`](./07-agents-and-mcp/) | 9 tests | MCP를 흉내 낸 프로세스 내 JSON-RPC 2.0 읽기 전용 하네스(학습용), Tool Guard(Allowlist·루프·스텝/비용 예산), 핸드오프 |
 | 08 | `v0.8` | [`08-hitl-workflows/`](./08-hitl-workflows/) | 9 tests | SQLite Durable HITL 엔진, 멱등 키(`K1→B-71`)·장애 복구(`IN_PROGRESS` 정합성 회복), 승인 큐·낙관적 버전·보상 트랜잭션 |
 | 09 | `v0.9` | [`09-enterprise-security/`](./09-enterprise-security/) | 14 tests | AI Gateway: 한국어 PII 5종(외국인등록번호 포함) 마스킹, 프롬프트 인젝션 차단, URL 파싱 기반 이중 송출 경계, RBAC 캐시 격리, 감사 로그 |
 | 10 | `v1.0` | [`10-llmops-operations/`](./10-llmops-operations/) | 9 tests | OTLP/JSON 트레이싱(`resourceSpans`), 분모 명시 SLI/SLO, 카나리 비교, Circuit Breaker·자동 롤백·장애 메모 |

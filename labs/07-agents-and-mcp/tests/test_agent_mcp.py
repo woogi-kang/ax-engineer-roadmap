@@ -199,7 +199,7 @@ def test_agent_produces_structured_handoff_for_ambiguous_o17_black_shirts() -> N
     assert any("A와 B" in q for q in res.handoff.open_questions)
 
 
-def test_mcp_tools_call_returns_spec_compliant_content_blocks_and_structured_content() -> None:
+def test_mcp_tools_call_returns_text_content_matching_structured_content() -> None:
     server = mcp_mod.MCPServer()
     for req_id, tool_name, arguments in [
         (10, "list_returns", {"order_id": "O-22"}),

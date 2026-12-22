@@ -36,13 +36,23 @@ LangChain과 LangGraph는 2025-10-17에 PyPI에 1.0을 올렸어요. LangChain 1
 
 ## 3. 직접 짠 승인 흐름을 LangGraph로 옮기면
 
-[워크플로우 설계](/ax/workflow/)의 대리 반품 접수를 LangGraph로 쓰면 아래처럼 돼요. 모양은 LangGraph의 그래프 API, 체크포인트, interrupt 문서를 따랐고, 이 강의에서 실제로 실행해 보지는 않았어요. `submit_return()`은 이 예시를 위해 지어낸 이름이에요. 「워크플로우 설계」의 `submit_action()`처럼 멱등성 키로 한 번만 접수하는 함수라고 가정해요.
+[워크플로우 설계](/ax/workflow/)의 대리 반품 접수를 LangGraph로 쓰면 아래처럼 돼요. 모양은 LangGraph의 그래프 API, 체크포인트, interrupt 문서를 따랐어요. 아래 코드와 출력은 2026-12-22에 `langgraph` 1.3.5로 돌려서 옮겼어요. 맨 위의 `order_versions`, `read_request_version()`, `submit_return()`은 주문 시스템과 접수 API 자리에 둔 가짜예요. 실제로는 사내 DB나 API를 부르고, 접수는 「워크플로우 설계」의 `submit_action()`처럼 멱등성 키로 한 번만 해요.
 
 ```python
 from typing_extensions import TypedDict
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, interrupt
+
+# 주문 시스템과 접수 API를 흉내 낸 부분이에요. 실제로는 DB나 사내 API를 불러요.
+order_versions = {"R05": 1}
+receipts = {}
+
+def read_request_version(ticket_id: str) -> int:
+    return order_versions[ticket_id]
+
+def submit_return(action_key: str, ticket_id: str) -> str:
+    return receipts.setdefault(action_key, "B-71")  # 같은 키로 다시 불러도 접수는 하나예요
 
 class State(TypedDict):
     ticket_id: str
@@ -60,9 +70,12 @@ def route(state: State):
     return "submit" if state["decision"].get("approved") else END
 
 def submit(state: State):
-    # 승인한 버전과 지금 버전이 같은지는 프레임워크가 보지 않아요. 직접 확인해요.
-    if state["decision"]["version"] != state["request_version"]:
-        raise ValueError("stale approval")
+    # state["request_version"]은 그래프를 시작할 때 저장한 값이에요. 기다리는 동안 바뀐 것을 몰라요.
+    # 접수 직전에 주문 시스템에서 버전을 다시 읽어, 승인한 버전과 같은지 직접 확인해요.
+    approved = state["decision"]["version"]
+    current = read_request_version(state["ticket_id"])
+    if approved != current:
+        raise ValueError(f"stale approval: approved={approved}, current={current}")
     return {"receipt": submit_return(state["action_key"], state["ticket_id"])}
 
 builder = StateGraph(State)
@@ -74,18 +87,46 @@ builder.add_edge("submit", END)
 graph = builder.compile(checkpointer=InMemorySaver())  # 운영에서는 영속 체크포인터
 
 config = {"configurable": {"thread_id": "R05"}}
-first = graph.invoke({"ticket_id": "R05", "action_key": "K1", "request_version": 1,
-                      "decision": {}, "receipt": ""}, config)
-# first["__interrupt__"]에 담당자에게 보여 줄 승인 요청이 들어 있어요
+request = {"ticket_id": "R05", "action_key": "K1", "request_version": 1, "decision": {}, "receipt": ""}
+first = graph.invoke(request, config)
+print(first["__interrupt__"][0].value)  # 담당자에게 보여 줄 승인 요청
+
+done = graph.invoke(Command(resume={"approved": True, "version": 1}), config)
+print(done["receipt"])
+```
+
+```
+{'ticket_id': 'R05', 'version': 1}
+B-71
+```
+
+### 기다리는 동안 요청이 바뀌면
+
+승인은 며칠 뒤에 올 수 있어요. 그사이 고객이 주소를 바꾸면 주문 시스템의 버전은 2가 돼요. 하지만 체크포인트에 저장된 `state["request_version"]`은 그래프를 시작할 때 넣은 1 그대로예요. 위 코드에서 마지막 두 줄을 아래처럼 바꿔 돌리면 버전 1 승인이 접수 직전에 막혀요.
+
+```python
+order_versions["R05"] = 2  # 기다리는 동안 고객이 주소를 바꿨어요
 done = graph.invoke(Command(resume={"approved": True, "version": 1}), config)
 ```
+
+오류 출력의 끝부분이에요. `receipts`는 빈 채로 남아요.
+
+```
+ValueError: stale approval: approved=1, current=2
+```
+
+`submit`에서 승인 버전을 `state["request_version"]`과 비교하면 1과 1이라 검사를 통과하고, 버전 1에 한 승인으로 버전 2 요청이 접수돼요. LangGraph의 interrupt 문서도 오래 멈춘 뒤에는 쓰기 작업 전에 바깥 상태를 다시 읽으라고 적어요(확인일 2026-12-22). 막힌 뒤에는 `request_version`을 2로 넣어 그래프를 처음부터 다시 실행하고, 바뀐 내용으로 승인을 새로 받아요.
+
+버전을 다시 읽은 뒤 접수하기 직전에 요청이 바뀔 수도 있어요. 이 틈까지 막으려면 승인한 버전을 접수하는 쪽에 함께 넘겨요. 그쪽에서 「워크플로우 설계」의 조건부 `UPDATE`처럼 버전이 같을 때만 접수하게 해요.
+
+### 줄어드는 것과 남는 것
 
 | 「워크플로우 설계」에서 직접 짠 것 | LangGraph에서 | 그래도 직접 짜는 것 |
 | :--- | :--- | :--- |
 | `PENDING_APPROVAL` 저장 후 중단 | `interrupt()`와 체크포인터 | 담당자 화면과 승인 기록(누가, 언제) |
 | 재시작 뒤 상태 복구 | 영속 체크포인터와 같은 `thread_id` | 체크포인트 DB의 백업·보존 기간 |
 | 동작 번호 `K1`로 중복 접수 막기 | 없음 | 멱등성 키와 서버 쪽 중복 검사 |
-| 승인 뒤 요청 변경(`approved_version`) | 없음 | 버전 비교 |
+| 승인 뒤 요청 변경(`approved_version`) | 없음 | 접수 직전에 주문 시스템의 버전을 다시 읽어 승인한 버전과 비교 |
 | 부분 실패 뒤 보상 | 없음(노드로 짤 수는 있어요) | 보상 함수와 그 멱등성 |
 
 LangChain의 `create_agent`를 쓴다면 `HumanInTheLoopMiddleware`에 `interrupt_on`으로 멈출 도구와 허용할 결정(`approve`, `edit`, `reject`)을 적고 체크포인터를 함께 넘겨요. 문서는 사람 승인에 체크포인터가 꼭 필요하다고 적어요. 안에서는 같은 interrupt를 써요.

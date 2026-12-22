@@ -1,4 +1,4 @@
-"""Starter skeleton for Lab 07: Minimal MCP JSON-RPC 2.0 Server (AX Desk v0.7).
+"""Starter skeleton for Lab 07: MCP-style JSON-RPC 2.0 teaching server (AX Desk v0.7).
 
 Fill in the TODOs below and run:
     AX_LAB_TARGET=starter pytest 07-agents-and-mcp/tests
@@ -43,7 +43,10 @@ TOOL_DEFINITIONS: list[dict[str, Any]] = [
 
 
 class MCPServer:
-    """In-memory minimal MCP JSON-RPC 2.0 server with customer ownership checks."""
+    """In-memory teaching server: JSON-RPC 2.0 with the shape of MCP tools/list and tools/call.
+
+    Not a conforming MCP server. See "MCP 명세(2026-07-28판)와 다른 점" in this lab's README.
+    """
 
     def __init__(self) -> None:
         self._orders: dict[str, dict[str, Any]] = {
@@ -113,7 +116,7 @@ class MCPServer:
         *,
         caller_customer_id: str,
     ) -> dict[str, Any]:
-        """Handle a JSON-RPC 2.0 MCP request ('tools/list' or 'tools/call').
+        """Handle an MCP-style JSON-RPC 2.0 request ('tools/list' or 'tools/call').
 
         TODO:
         1. Validate jsonrpc == "2.0" and extract request id & method.
@@ -122,7 +125,7 @@ class MCPServer:
            - Extract params["name"] and params["arguments"].
            - Enforce customer ownership for list_returns(order_id) and get_pickup_status(return_id).
              Return JSON-RPC error code -32003 if caller_customer_id does not match the resource owner.
-           - Return an MCP-compliant CallToolResult envelope:
+           - Return the CallToolResult fields this lab uses:
              {"jsonrpc": "2.0", "id": req_id, "result": {
                  "content": [{"type": "text", "text": json.dumps(payload, ensure_ascii=False)}],
                  "structuredContent": payload,
