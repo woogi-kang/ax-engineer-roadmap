@@ -1,12 +1,20 @@
 # 실습 칸 (바로 쳐 보기)
 
-챕터 화면의 "바로 쳐 보기"는 챕터 폴더의 `practice.json`을 읽어요. 칸은 세 가지예요.
+챕터 화면의 "바로 쳐 보기"는 챕터 폴더의 `practice.json`을 읽어요. 칸은 일곱 가지이고, 한 챕터에는 한 가지만 써요.
 
 | 종류 | 챕터 | 실행 | 수업 출력이 오는 곳 |
 | --- | --- | --- | --- |
-| `python` | 12~28, 45 | 브라우저 안 Pyodide(파이썬 3.14) | 챕터 `tools/run_nb.py`를 실제 Jupyter 커널로 실행한 출력 |
-| `sql` | 36~43 | 브라우저 안 PGlite(PostgreSQL 19) | 챕터 `tools/demo.py`가 실제 `postgres:18` psql에서 담은 `tools/out.json` |
-| `replay` | 01~11, 29~35, 44, 46~53 | 실행하지 않아요. 친 명령이 맞으면 수업 출력을 보여 줘요 | 덱의 터미널 화면, `tools/out.json`, `tools/demo-output.txt`, 노트북 챕터는 `tools/demo.log` |
+| `python` | 12~28, 45~46, 129~130, 138~143, 145~147, 149~175 | 브라우저 안 Pyodide(파이썬 3.14) | 기초(12~28)와 45는 챕터 `tools/run_nb.py`나 `tools/practice.py`를 실행한 출력, 46과 129부터는 칸의 코드나 맞는 답을 파이썬 3.14로 실행한 출력 |
+| `sql` | 36~43, 116, 148 | 브라우저 안 PGlite(PostgreSQL 19) | 43까지는 챕터 `tools/demo.py`가 실제 `postgres:18` psql에서 담은 `tools/out.json`, 116과 148은 PGlite로 실행한 출력 |
+| `js` | 66~72, 76~78 | 브라우저 안 자바스크립트 | 수업 코드를 실행한 출력 |
+| `dom` | 74~75 | 작은 화면(iframe) 안의 자바스크립트 | 수업 코드를 실행한 화면과 콘솔 |
+| `react` | 83~93, 99, 104~112 | 작은 화면(iframe) 안의 React | 수업 코드를 실행한 화면과 콘솔 |
+| `html` | 54~65 | 작은 화면(iframe) 안의 HTML과 CSS | 수업 코드를 그린 화면 |
+| `replay` | 01~11, 29~35, 44, 47~53, 80~82, 94~98, 100~103, 113~115, 117~128 | 실행하지 않아요. 친 명령이 맞으면 수업 출력을 보여 줘요 | 덱의 터미널 화면, `tools/out.json`, `tools/demo-output.txt`, 노트북 챕터는 `tools/demo.log` |
+
+번외는 `dev-setup`, `terminal-path-help`가 `replay`, `agent-harness`가 `python`, `react-internals`가 `react`, 나머지 React 번외 셋이 `dom`이에요. 어디서 온 출력인지는 파일마다 `source`에 적어요.
+138부터의 AI 챕터는 브라우저에서 모델을 부르지 않아요. 모델 답이 필요한 칸은 수업에서 받은 기록이나 답을 정해 둔 함수를 쓰고, 그 사실을 `source`나 칸의 `diff`에 적어요.
+148은 PGlite에 pgvector가 없어서 거리 연산을 같은 식의 함수로 만들어 써요.
 
 32는 MySQL과 PostgreSQL 화면을 읽는 챕터라, 수업에서 실제로 친 SQL을 따라 치면 그 화면이 나오는 재생형이에요(프롬프트 `mysql>`, `cafe=#`은 step의 `ps`).
 47~53(머신러닝)은 브라우저에서 돌리지 않고, 수업에서 실제 Jupyter 커널로 실행한 출력을 보여 줘요. 셀 하나가 step 하나이고, 여러 줄 코드는 칸에 그대로 붙여 넣어 Ctrl+Enter(Mac은 Cmd+Enter)로 실행해요. 그림이 나오는 셀은 `note`로 슬라이드를 보라고 알려요.
