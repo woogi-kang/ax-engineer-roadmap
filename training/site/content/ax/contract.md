@@ -241,6 +241,8 @@ cd labs
 AX_LAB_TARGET=starter pytest 01-discovery/tests -k golden
 ```
 
+Windows에서는 Git Bash를 열고 `python3`만 `python`으로 바꿔 쳐요. PowerShell은 명령 앞에 붙은 `AX_LAB_TARGET=starter`를 알아듣지 못해요. [실습 환경 준비](/ax/setup/) 2절의 방법으로 나눠 쳐요.
+
 통과하면 규칙을 그대로 두고 Holdout을 한 번 돌려요.
 
 ```bash

@@ -204,6 +204,8 @@ cd labs
 AX_LAB_TARGET=starter pytest 02-process-redesign/tests
 ```
 
+Windows에서는 Git Bash를 열고 `python3`만 `python`으로 바꿔 쳐요. PowerShell은 명령 앞에 붙은 `AX_LAB_TARGET=starter`를 알아듣지 못해요. [실습 환경 준비](/ax/setup/) 2절의 방법으로 나눠 쳐요.
+
 앞 강의에서 남겨 둔 ROI 시험은 이렇게 돌려요. 채웠다면 끝줄에 `3 passed, 5 deselected`가 나와요.
 
 ```bash
