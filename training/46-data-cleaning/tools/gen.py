@@ -836,7 +836,7 @@ o += cell({"id": "c-drop", "lines": DR, "n": 22, "out": ["891 => 888"]}, 96, T2,
 o.append(underline(2, cx(96, "df = "), cx(96, 'df = df[df["fare"] < 512]'), ly(T2, 1) + LH() / 2 - 4, K4, 5))
 o.append(tag(cx(96, DR[1]) + 40, ly(T2, 1), "512 미만만 남겨서 df에 다시 담아요", K4, 2, 26))
 o.append(tag(cx(96, "891 => 888", True) + 40, oy(T2, 3, 0), "세 줄이 빠졌어요", GR, 3, 26))
-o.append(p(f"position:absolute;left:1220px;top:290px;width:604px;font-size:28px;line-height:1.6;color:{INK}", "튀는 116명을 다 지우면<br>1등석 승객이 거의 사라져요.<br>수업에서는 혼자 동떨어진<br>512만 지웠어요.", rise(1)))
+o.append(p(f"position:absolute;left:1220px;top:290px;width:604px;font-size:28px;line-height:1.6;color:{INK}", "튀는 116명을 다 지우면<br>1등석 216명 중 104명,<br>거의 절반이 빠져요.<br>수업에서는 혼자 동떨어진<br>512만 지웠어요.", rise(1)))
 W("drop", o, "튀는 값이라고 다 지우지는 않아요. 116명 중 104명이 1등석이라 비싼 요금이 틀린 값이 아니에요. 6파트에서 다시 봐요. 요금을 큰 순서로 보면 512.33이 세 명이고 그다음은 263이라 512만 동떨어져 있어요. 그래서 수업에서는 512 미만인 행만 남겨서 df에 다시 담았어요. 지운다는 건 남길 행을 골라 다시 담는 거예요. 891행이 888행이 됐어요. 뒤의 .copy()는 고른 표를 새 표로 떼어 두는 메서드예요. pandas 3부터는 빼도 경고가 나지 않지만, 수업 코드처럼 붙여 두면 예전 버전에서도 안전해요." + REAL)
 
 o = [sec("dup")] + head(EB4, "duplicated()는 앞에 나온 행과 15칸이 모두 같은 행을 찾아요", K4)
@@ -987,7 +987,7 @@ for k, (c, v, col) in enumerate([("1등석", 104, K4), ("3등석", 7, "#D9B3C7")
     o.append(p(f"position:absolute;left:{260 + v / 104 * 1300 + 20:.0f}px;top:{y}px;font-family:{MONO};font-size:34px;font-weight:700;line-height:80px;color:{INK}", f'<span{COUNT(1) if k == 0 else ""}>{v}</span>명', fade(1)))
 o.append(p(f"position:absolute;left:1080px;top:230px;width:744px;font-size:30px;line-height:1.6;color:{INK}", "4파트의 outliers에서 객실 등급을 세었어요.<br>비싼 1등석 표가 대부분이에요.", rise(2)))
 o.append(caption("튀는 값은 틀린 값이 아닐 수 있어요. 누구인지 보고 지울지 정해요.", 940, 3))
-W("x-fare", o, "4파트에서 고른 튀는 요금 116명을 객실 등급별로 세어 봐요. 1강의 value_counts를 outliers 표의 pclass 열에 썼어요. 104명이 1등석이에요. 1등석은 원래 비싸서 요금이 높은 게 자연스러워요. 이 사람들을 다 지우면 1등석 승객이 거의 사라져서 데이터가 한쪽으로 쏠려요. 그래서 수업에서는 혼자 동떨어진 512만 지웠어요. IQR은 살펴볼 후보를 알려 줄 뿐이고, 지울지는 사람이 정해요." + REAL, ("p6", "실제 상황"))
+W("x-fare", o, "4파트에서 고른 튀는 요금 116명을 객실 등급별로 세어 봐요. 1강의 value_counts를 outliers 표의 pclass 열에 썼어요. 104명이 1등석이에요. 1등석은 원래 비싸서 요금이 높은 게 자연스러워요. 이 사람들을 다 지우면 1등석 216명 중 104명, 거의 절반이 빠져서 데이터가 한쪽으로 쏠려요. 그래서 수업에서는 혼자 동떨어진 512만 지웠어요. IQR은 살펴볼 후보를 알려 줄 뿐이고, 지울지는 사람이 정해요." + REAL, ("p6", "실제 상황"))
 
 o = [sec("x-hist")] + head(EB6, "평균으로 채우면 29.7살에 177명이 몰려요", K6)
 T = 196

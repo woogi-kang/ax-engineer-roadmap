@@ -589,8 +589,8 @@ o.append(df("dl-df", 96 + 85, cbot(T2, 1) + 16, ["day", "shop", "category", "amo
 o.append(tag(cx(96, "spend.head(3)") + 40, ly(T2, 0), "괄호를 비우면 다섯 줄", GRAY, 2, 28))
 o.append(p(f"position:absolute;left:1100px;top:226px;width:724px;font-size:30px;font-weight:700;color:{K3}", "수업 코드의 주석", fade(3)))
 o.append(strip(1100, 290, 724, 300, [seg([("# spend.shape", "#9AA1AE")], 34), seg([("# spend.head(5)", "#9AA1AE")], 34), seg([("# spend.info()", "#9AA1AE")], 34)], fade(3), 48))
-o.append(p(f"position:absolute;left:1100px;top:620px;width:724px;font-size:28px;line-height:1.55;color:{SUB}", "#를 지우고 한 줄씩 실행해 봐요.<br>info()는 열마다 이름, 빈칸 수, 타입을 보여 줘요.", fade(3)))
-W("d-look", o, "표를 받으면 shape로 크기부터, head로 앞 몇 줄부터 봐요. shape는 괄호 없이 적고 (행, 열)이 나와요. 2파트 배열의 shape와 같은 이름이에요. head(3)는 위에서 세 줄만 보여 줘요. 데이터가 수천 줄이어도 앞만 보고 모양을 알 수 있어요. 수업 코드에 주석으로 남긴 info()는 열마다 타입을 줄글로 알려 줘요. 직접 지워 가며 실행해 봐요." + REAL)
+o.append(p(f"position:absolute;left:1100px;top:620px;width:724px;font-size:28px;line-height:1.55;color:{SUB}", "#를 지우고 한 줄씩 실행해 봐요.<br>info()는 열마다 이름, 빈칸이 아닌 칸 수,<br>타입을 보여 줘요.", fade(3)))
+W("d-look", o, "표를 받으면 shape로 크기부터, head로 앞 몇 줄부터 봐요. shape는 괄호 없이 적고 (행, 열)이 나와요. 2파트 배열의 shape와 같은 이름이에요. head(3)는 위에서 세 줄만 보여 줘요. 데이터가 수천 줄이어도 앞만 보고 모양을 알 수 있어요. 수업 코드에 주석으로 남긴 info()는 열마다 빈칸이 아닌 칸 수(Non-Null Count)와 타입을 알려 줘요. 이 표는 네 열 모두 12 non-null이에요. 12행이 다 차 있고 빈칸은 없다는 뜻이에요. 직접 지워 가며 실행해 봐요." + REAL)
 
 o = [sec("d-col")] + head(EB3, "열 이름 하나를 대괄호에 넣으면 그 열만 나와요", K3)
 T = 200
