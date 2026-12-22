@@ -66,7 +66,7 @@
 | `for name, qty in cart_items.items():` | 바퀴마다 한 쌍을 `name`, `qty`에 나눠 담아요 |
 | `for p, q in self.items.items():` | `p`에 `Product` 객체, `q`에 수량 |
 
-앞의 `self.items`는 `__init__`에서 만든 칸 이름이고, 뒤의 `.items()`는 딕셔너리 메서드예요. 12~18쪽의 `play.py`는 `shopping-cart` 폴더에 새 파일로 만들고 `uv run play.py`로 실행해요. 실습 7번을 하기 전이면 `cart.py`에 테스트 코드가 남아 있어서 7, 8, 16~18, 29쪽에서 테스트 영수증이 먼저 찍혀요. 그 아래 줄부터 견줘 봐요.
+앞의 `self.items`는 `__init__`에서 만든 칸 이름이고, 뒤의 `.items()`는 딕셔너리 메서드예요. 12~18쪽의 `play.py`는 `shopping-cart` 폴더에 새 파일로 만들고 `uv run play.py`로 실행해요. 실습 5번까지 한 `cart.py`는 `uv run cart.py`를 치면 영수증이 세 장 나와요. 7, 8, 29쪽은 마지막 장을 화면과 견줘요. 실습 7번을 하기 전이면 16~18쪽과 29쪽의 `uv run main.py`에서도 테스트 영수증이 먼저 찍혀요.
 
 ### 파일을 나누는 이유와 import 모양
 
