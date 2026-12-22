@@ -551,10 +551,10 @@ LV = ["#2459C9", "#1F8A4C", "#B26A00", "#A23B72"]   # indentation levels 1-4
 cover([("from product import Product", "#C7B8F2"), ("", W_), ("class Cart:", W_), ("    def show(self):", W_),
        ("        for p, q in self.items.items():", "#8FD8DE"), ("            print(p.name, q)", W_), ("", W_), ('if __name__ == "__main__":', "#F2C48D"), ("    cart.show()", W_)],
       "미니 프로젝트<br>장바구니 만들기", "들여쓰기, items(),<br>모듈과 import",
-      "오늘 수업에서 만든 장바구니 프로젝트 코드로 세 가지를 다시 봐요. 줄마다 들여쓰기가 무슨 뜻인지, for p, q in self.items.items()에 무엇이 담기는지, 파일을 나누고 import하는 이유예요. 예제는 모두 수업 레포의 product.py와 cart.py에서 가져왔어요. 오른쪽 코드의 색칠한 세 줄이 오늘 풀 세 가지예요.", h1size=92)
+      "오늘은 장바구니 프로젝트를 만들고, 그 코드로 세 가지를 봐요. 줄마다 들여쓰기가 무슨 뜻인지, for p, q in self.items.items()에 무엇이 담기는지, 파일을 나누고 import하는 이유예요. 예제는 모두 강의 폴더 examples/shopping-cart의 product.py와 cart.py에서 가져왔어요. 오른쪽 코드의 색칠한 세 줄이 오늘 풀 세 가지예요.", h1size=92)
 
 # ---------- ready ----------
-o = [sec("ready")] + head("들어가기", "수업에서 만든 shopping-cart 폴더에서 해요", CM)
+o = [sec("ready")] + head("들어가기", "오늘은 shopping-cart 폴더를 만들어서 해요", CM)
 o.append(f'<div{STAGGER(1)} style="position:absolute;left:0;top:0;width:1920px;height:1080px">')
 for i, (a_, b_) in enumerate([("a, b, c = 튜플로 꺼내 담기", "2강"), ("딕셔너리 items(), for k, v", "4강"), ("if와 4칸 들여쓰기", "6강"), ("def, return", "8강"), ("class, __init__, 메서드, __str__", "13·14강"), ("클래스 변수 Product.next_id", "15강")]):
     o.append(f'<div style="position:absolute;left:96px;top:{220 + i * 110}px;width:780px;height:96px;display:flex;flex-direction:row;gap:24px;align-items:center;border-bottom:2px solid {LINE}">'
@@ -574,8 +574,8 @@ for i, (f_, d_, c_) in enumerate(FILES):
 o.append('</div>')
 t_, g_ = term("rd-term", [("uv run cart.py", [])], FX, 720, FWD, fs=30, attrs=at(3))
 o.append(t_)
-o.append(p(f"position:absolute;left:{FX}px;top:{720 + g_['h'] + 20:.0f}px;width:{FWD}px;font-size:28px;color:{SUB}", "VS Code로 폴더를 열고 터미널에서 쳐요.", at(3, "fade")))
-W("ready", o, "수업에서 만든 shopping-cart 폴더를 VS Code로 열어요. product.py에는 상품 틀 Product, cart.py에는 장바구니 틀 Cart가 있어요. main.py는 uv init이 처음 만들어 준 파일이에요. 파일을 실행할 때는 터미널에서 uv run 파일이름을 쳐요. 왼쪽 목록은 오늘 다시 꺼내 쓸 내용이고, 옆 숫자가 배운 챕터예요. 슬라이드의 코드는 수업 레포의 코드 그대로이고, 출력은 tools/demo.sh가 같은 파일을 uv로 실제로 실행한 결과예요.")
+o.append(p(f"position:absolute;left:{FX}px;top:{720 + g_['h'] + 20:.0f}px;width:{FWD}px;font-size:28px;color:{SUB}", "교안 실습 1~5번에서 두 파일을 채우면 이렇게 실행돼요.", at(3, "fade")))
+W("ready", o, "오늘은 shopping-cart 폴더를 새로 만들어요. 교안 실습 1번에서 uv init으로 폴더를 만들어 VS Code로 열고, 2~5번에서 product.py에 상품 틀 Product, cart.py에 장바구니 틀 Cart를 채워요. main.py는 uv init이 처음 만들어 준 파일이에요. 파일을 실행할 때는 터미널에서 uv run 파일이름을 쳐요. 왼쪽 목록은 오늘 다시 꺼내 쓸 내용이고, 옆 숫자가 배운 챕터예요. 슬라이드의 코드는 강의 폴더 examples/shopping-cart의 완성 코드 그대로이고, 출력은 tools/demo.sh가 같은 파일을 uv로 실제로 실행한 결과예요.")
 
 # ---------- part 1 ----------
 o = [sec("w-why")] + head(EB1, "장바구니 코드에서 자주 막히는 세 곳이에요", K1)

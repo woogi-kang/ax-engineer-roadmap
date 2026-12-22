@@ -52,7 +52,7 @@
 
 | 이렇게 쓰면 | 파이썬이 찾는 메서드 | 없으면 |
 | --- | --- | --- |
-| `Bread("팥", 1000)` | `__init__` | 재료 없이 찍기 |
+| `Bread("팥", 1000)` | `__init__` | `TypeError: Bread() takes no arguments` |
 | `print(a)`, `str(a)`, `f"{a}"` | `__str__` (없으면 `__repr__`을 빌려 써요) | `<__main__.Bread object at 0x...>` |
 | 셀 마지막 줄의 `a` | `__repr__` | `<__main__.Bread at 0x...>` |
 | `print([a, b])` | 안의 값은 `__repr__` | `[<__main__.Bread object at 0x...>, ...]` |

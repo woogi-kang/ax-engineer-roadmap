@@ -16,7 +16,7 @@ class Cart:
         in_cart_qty = self.items.get(product, 0)
         # 더 담을 수 있는 수량
         extra_qty = product.stock - in_cart_qty
-        if qty > extra_qty: # 재고 수량 범위를 벋어난 경우
+        if qty > extra_qty: # 재고 수량 범위를 벗어난 경우
             print(f"재고가 부족합니다. (담을 수 있는 수량:{extra_qty}개)")
             return
 
@@ -25,7 +25,7 @@ class Cart:
 
     # 장바구니에서 상품 제거(빼기)
     def remove(self, product, qty):
-        # 장바구니에 없는 상품은 뺄수 없음
+        # 장바구니에 없는 상품은 뺄 수 없음
         if product not in self.items:
             print("장바구니에 해당 상품이 없습니다.")
             return
@@ -33,7 +33,7 @@ class Cart:
         # 담은 수량 이상 빼면 상품을 통째 삭제
         if qty >= self.items[product]:
             del self.items[product]     # 해당 상품을 딕셔너리에서 삭제
-            print(f"{product.name}을 장바구니에서 모두 뺐습니다.")
+            print(f"{product.name}을(를) 장바구니에서 모두 뺐습니다.")
         else:
             self.items[product] -= qty
             print(f"{product.name} {qty}개를 뺐습니다.")

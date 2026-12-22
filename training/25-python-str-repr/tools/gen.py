@@ -418,7 +418,7 @@ W("r-basic", o, "__repr__을 더 만들어요. __repr__은 만든 사람이 보�
 # r-who: a plain table; the spotlight walks down the rows
 o = [sec("r-who")] + head(EB3, "print는 __str__, 셀과 리스트 안은 __repr__을 찾아요", K3)
 CW = [500, 380, 400, 388]
-rows_, ys = plain_rows(96, 196, 1728, [['Bread("팥", 1000)', "__init__", "찍기", "재료 없이 찍기"],
+rows_, ys = plain_rows(96, 196, 1728, [['Bread("팥", 1000)', "__init__", "찍기", "TypeError"],
                                        ["print(a), str(a), f\"{a}\"", "__str__", "팥 붕어빵 1,000원", "<... object at 0x...>"],
                                        ["셀 마지막 줄의 a", "__repr__", "Bread('팥', 1000)", "<... at 0x...>"],
                                        ["print([a, b])", "안의 값은 __repr__", "[Bread('팥', 1000), ...]", "[<... object ...>, ...]"],
@@ -429,7 +429,7 @@ for i, y in enumerate(ys):
     o.append(spot(i + 1, 96, y, 1728, 104, pad=6, r=12))
 o.append(spot_off(6))
 o.append(caption("손님에게 보여 줄 땐 __str__, 무엇이 들었는지 확인할 땐 __repr__이에요.", 840, 6))
-W("r-who", o, "세 메서드가 언제 불리는지 표로 모았어요. 한 줄씩 짚어 가며 봐요. 찍을 때는 __init__, print와 str과 f-string은 __str__, 셀 마지막 줄과 리스트 안의 값은 __repr__이에요. 오른쪽 두 칸은 메서드가 있을 때와 없을 때 무엇이 보이는지예요. intro처럼 우리가 이름을 지은 메서드는 우리가 부를 때만 실행돼요. 손님에게 보여 줄 땐 __str__, 개발하면서 무엇이 들었는지 확인할 땐 __repr__이라고 기억하면 돼요.")
+W("r-who", o, "세 메서드가 언제 불리는지 표로 모았어요. 한 줄씩 짚어 가며 봐요. 찍을 때는 __init__, print와 str과 f-string은 __str__, 셀 마지막 줄과 리스트 안의 값은 __repr__이에요. 오른쪽 두 칸은 메서드가 있을 때와 없을 때 무엇이 보이는지예요. __init__이 없는 틀에 재료를 넣으면 TypeError: Bread() takes no arguments가 나요. intro처럼 우리가 이름을 지은 메서드는 우리가 부를 때만 실행돼요. 손님에게 보여 줄 땐 __str__, 개발하면서 무엇이 들었는지 확인할 땐 __repr__이라고 기억하면 돼요.")
 
 # ---------- 누가 불릴까: a slide students press in the browser (tools/lab_who.js) ----------
 LW_CSS = ("<style>"
