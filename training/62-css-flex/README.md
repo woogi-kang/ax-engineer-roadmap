@@ -48,7 +48,7 @@
   └ 교차축은 주축과 직각(기본 세로)
 ```
 
-- `display: flex`는 줄 세울 것들의 바로 위 부모에 써요. 자식에 쓰면 그 자식 안의 글자만 줄을 서요.
+- `display: flex`는 줄 세울 것들의 바로 위 부모에 써요. 자식에 쓰면 그 자식 안의 것들만 줄을 서요. 카드에 쓰면 카드끼리가 아니라 카드 안의 제목과 글이 옆으로 갈라져요.
 - flex만 쓰면 기본값 세 가지가 들어가요. 주축 앞부터(`justify-content: flex-start`), 한 줄 지키기(`flex-wrap: nowrap`), 교차축으로 늘리기(`align-items: stretch`)예요.
 - `gap`은 자식과 자식 사이에만 간격을 줘요. 8강처럼 자식마다 `margin`을 주면 마지막 자식 뒤에도 여백이 남아요.
 - `justify-content`는 주축에서 어디에 모을지(`flex-start`, `center`, `space-between`, `flex-end`), `align-items`는 교차축에서 어디에 맞출지(`stretch`, `flex-start`, `center`) 정해요.
