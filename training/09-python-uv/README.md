@@ -305,8 +305,9 @@ uv tree --depth 1
 | `bash: uv: command not found` (Mac은 `zsh: command not found: uv`) | 설치 뒤 터미널을 새로 열지 않았어요. 터미널을 닫고 다시 열어요 |
 | ``error: No `pyproject.toml` found in current directory or any parent directory`` | 프로젝트 폴더 밖이에요. `pwd`로 위치를 보고 `cd hello-uv` |
 | `ModuleNotFoundError: No module named 'fastapi'` | 패키지를 넣지 않았거나 가상환경을 켜지 않고 `python3 main.py`로 실행했어요. `uv add fastapi` 뒤 `uv run main.py` |
-| `error: Failed to spawn: main.py` | `--no-package` 없이 `uv init`을 쳐서 `main.py` 대신 `src/` 폴더가 생겼어요. 만든 폴더를 지우고 `uv init --no-package 이름`으로 다시 만들어요 |
+| `error: Failed to spawn: main.py` | `--no-package` 없이 `uv init`을 쳐서 `main.py` 대신 `src/` 폴더가 생겼어요. `cd ~`로 폴더 밖에 나온 뒤 만든 폴더를 지우고 `uv init --no-package 이름`으로 다시 만들어요 |
 | ``error: Cannot initialize a project in ... because `pyproject.toml` already exists`` (uv 0.11은 `error: Project is already initialized in ...`) | 이미 만든 프로젝트 안이에요. `uv init`은 처음 한 번만 쳐요 |
+| ``Adding `이름` as member of workspace`` | 프로젝트 안에서 `uv init --no-package 이름`을 쳤어요. 오류 없이 안쪽에 프로젝트가 하나 더 생기고, 바깥 `pyproject.toml`에 `[tool.uv.workspace]` 칸이 붙어요. 안쪽 폴더와 그 칸을 지우고 `cd ~`로 나와서 다시 쳐요 |
 | 자료에 `pip install 패키지`가 나와요 | 우리 프로젝트에서는 `uv add 패키지`로 바꿔 쳐요 |
 | `.python-version` 숫자가 슬라이드와 달라요 | 컴퓨터에 이미 있던 파이썬을 썼어요. 그대로 써도 돼요 |
 | 노트북에서 ipykernel을 설치하라는 알림이 떠요 | Install 대신 터미널에서 `uv add --dev ipykernel`. 그다음 커널을 다시 골라요 |

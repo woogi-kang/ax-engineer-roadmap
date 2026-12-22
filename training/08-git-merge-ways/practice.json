@@ -116,7 +116,7 @@
   {
    "id": "noff-1",
    "page": 8,
-   "title": "--no-ff: 그래도 합치기 커밋을 만들어요",
+   "title": "--no-ff: 그래도 merge 커밋을 만들어요",
    "part": "1. 갈라지지 않았을 때",
    "steps": [
     {
@@ -154,7 +154,7 @@
   {
    "id": "merge-1",
    "page": 10,
-   "title": "merge: 두 길을 잇는 합치기 커밋이 생겨요",
+   "title": "merge: 두 길을 잇는 merge 커밋이 생겨요",
    "part": "2. 갈라졌을 때",
    "steps": [
     {
@@ -333,7 +333,7 @@
   {
    "id": "pl-false-1",
    "page": 21,
-   "title": "pull.rebase false: 합치기 커밋으로 합쳐요",
+   "title": "pull.rebase false: merge 커밋으로 합쳐요",
    "part": "4. git pull은 무엇을 하나",
    "steps": [
     {
@@ -464,6 +464,48 @@
    ]
   },
   {
+   "id": "cf-rb-2",
+   "page": 28,
+   "title": "충돌을 풀고 rebase를 끝까지 이어 가요",
+   "part": "6. 충돌과 오류",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# 충돌이 난 자리에 로그인하기 줄만 남기고 저장했어요"
+     ]
+    },
+    {
+     "cmd": "cat login.md",
+     "out": [
+      "# 로그인하기",
+      "아이디"
+     ]
+    },
+    {
+     "cmd": "git add login.md",
+     "out": []
+    },
+    {
+     "cmd": "git rebase --continue",
+     "out": [
+      "[detached HEAD 4cb5a0b] feat: 로그인 제목 바꾸기",
+      " 1 file changed, 1 insertion(+), 1 deletion(-)",
+      "Successfully rebased and updated refs/heads/feature/login-title."
+     ]
+    },
+    {
+     "cmd": "git log --oneline",
+     "out": [
+      "4cb5a0b (HEAD -> feature/login-title) feat: 로그인 제목 바꾸기",
+      "af72dcd (main) feat: 로그인 제목 다듬기",
+      "6d19f01 feat: 아이디 입력 추가",
+      "9f452aa feat: 로그인 화면 추가"
+     ]
+    }
+   ]
+  },
+  {
    "id": "warn-1",
    "page": 29,
    "title": "push한 브랜치는 rebase하지 않아요",
@@ -477,6 +519,36 @@
      "cmd": "git push origin feature/login-button",
      "out": [
       " ! [rejected]        feature/login-button -> feature/login-button (non-fast-forward)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "warn-2",
+   "page": 29,
+   "title": "GitHub에 있는 모습으로 되돌리고 main은 pull로 받아요",
+   "part": "6. 충돌과 오류",
+   "steps": [
+    {
+     "cmd": "git reset --hard origin/feature/login-button",
+     "out": [
+      "HEAD is now at 3573c9a fix: 버튼 글자 고치기"
+     ]
+    },
+    {
+     "cmd": "git pull origin main",
+     "out": [
+      "Merge made by the 'ort' strategy.",
+      " README.md | 1 +",
+      " 1 file changed, 1 insertion(+)",
+      " create mode 100644 README.md"
+     ]
+    },
+    {
+     "cmd": "git push origin feature/login-button",
+     "out": [
+      "To https://github.com/kim/merge-lab.git",
+      "   3573c9a..c47d12c  feature/login-button -> feature/login-button"
      ]
     }
    ]

@@ -78,8 +78,8 @@
       "note": "8번은 fix의 변경을 docs로 보내요. 조회만 해서 아무것도 바뀌지 않았어요."
     },
     {
-      "run": "gh pr merge 7",
-      "note": "GitHub이 docs를 main에 합쳤어요. 기본 방식이라 부모가 둘인 합치기 커밋이 새로 생겼어요."
+      "run": "gh pr merge 7 --merge",
+      "note": "GitHub이 docs를 main에 합쳤어요. --merge를 붙여서 부모가 둘인 merge 커밋이 새로 생겼어요."
     },
     {
       "run": "git pull origin main",
@@ -88,25 +88,25 @@
   ],
   "predict": {
     "after": 3,
-    "ask": "gh pr merge 7로 7번을 합치면 GitHub의 main은 어느 커밋을 가리킬까요?",
+    "ask": "gh pr merge 7 --merge로 7번을 합치면 GitHub의 main은 어느 커밋을 가리킬까요?",
     "options": [
       "노트 시작 그대로",
       "설치 문서",
-      "새 합치기 커밋"
+      "새 merge 커밋"
     ],
-    "answer": "새 합치기 커밋",
+    "answer": "새 merge 커밋",
     "expect": {
       "tip": "github/main",
       "map": {
         "노트 시작": "노트 시작 그대로",
-        "Merge pull request #7 from team/docs": "새 합치기 커밋"
+        "Merge pull request #7 from team/docs": "새 merge 커밋"
       }
     },
-    "why": "gh pr merge는 웹의 Merge pull request 버튼과 같아요. 기본은 fast-forward가 가능해도 합치기 커밋을 하나 만들어요. --squash나 --rebase를 붙이면 모양이 달라져요."
+    "why": "gh pr merge 7 --merge는 웹의 Create a merge commit 버튼과 같아요. main이 앞으로 가기만 하면 되는 때에도 merge 커밋을 하나 만들어요. 옵션 없이 gh pr merge 7만 치면 어떤 방식으로 합칠지 gh가 물어봐요."
   },
   "again": {
-    "run": "gh pr merge 8",
-    "ask": "마지막 화면에서 gh pr merge 8로 8번을 합치면 GitHub main에도 '오타 고침'이 들어갈까요?",
+    "run": "gh pr merge 8 --merge",
+    "ask": "마지막 화면에서 gh pr merge 8 --merge로 8번을 합치면 GitHub main에도 '오타 고침'이 들어갈까요?",
     "options": [
       "안 들어가요",
       "들어가요"

@@ -224,6 +224,8 @@ node ../../tools/export.js slides terminal-path-help-slides.pdf
 
 터미널 출력은 bash 5.2, GNU coreutils 9.4, git 2.43, uv 0.11.32에서 실제로 실행했어요. 터미널 창에서 보이는 모양대로 `ls`는 가로로 옮겼어요. Mac의 `ls --help`, 설명서 화면, `open .`, `explorer .`는 이 환경에서 실행할 수 없어서 출력을 옮기지 않았어요.
 
+`practice.json`의 출력은 실습 준비 칸의 폴더에서 2026-12-22에 git 2.54.0과 uv 0.14.0으로 실행했어요. 홈 폴더 경로만 `/home/kim`으로 바꿨어요. uv 버전이 달라서 오류 둘째 줄이 슬라이드(`Caused by:`)와 조금 달라요(`cause:`).
+
 </details>
 
 ---

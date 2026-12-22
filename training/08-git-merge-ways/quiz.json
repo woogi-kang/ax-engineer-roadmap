@@ -7,26 +7,38 @@
           "id": "f1",
           "q": "main은 B에 있고, 브랜치에는 D, E가 있어요. B 뒤로 main에는 새 커밋이 없어요. main에서 `git merge feature/login-button`을 치면 어떻게 되나요?",
           "choices": [
-            "합치기 커밋 M이 새로 생겨요",
+            "merge 커밋 M이 새로 생겨요",
             "main 이름표만 E로 옮겨지고 해시는 그대로예요",
             "D, E가 새 해시로 다시 만들어져요",
             "변경이 대기실에 올라가고 커밋 전에 멈춰요"
           ],
           "answer": 1,
-          "explain": "main 쪽에 새 커밋이 없으면 Git은 main 이름표를 E로 옮기기만 해요. 출력에 `Fast-forward`가 나오고 합치기 커밋은 생기지 않아요.",
+          "notes": [
+            "merge 커밋은 두 길이 갈라졌거나 `--no-ff`를 붙였을 때 생겨요.",
+            "",
+            "새 해시로 다시 만드는 건 rebase예요. 여기서는 원래 커밋을 그대로 써요.",
+            "커밋 전에 멈추는 건 `--squash`를 붙였을 때예요."
+          ],
+          "explain": "main 쪽에 새 커밋이 없으면 Git은 main 이름표를 E로 옮기기만 해요. 출력에 `Fast-forward`가 나오고 merge 커밋은 생기지 않아요.",
           "page": 7
         },
         {
           "id": "f2",
-          "q": "`git merge --no-ff feature/login-button`의 `--no-ff`는 무슨 일을 하나요?",
+          "q": "main에 커밋이 2개 있고, 거기서 만든 `feature/menu`에 커밋 3개를 더했어요. main에는 새 커밋이 없어요. main에서 `git merge --no-ff feature/menu`를 치면 `git log --oneline`은 몇 줄인가요?",
           "choices": [
-            "fast-forward가 되는 상황에서도 합치기 커밋을 만들어요",
-            "갈라졌으면 합치지 않고 멈춰요",
-            "브랜치 커밋 여러 개를 커밋 하나로 모아요",
-            "브랜치 커밋을 main 끝 뒤로 옮겨 붙여요"
+            "6줄",
+            "5줄",
+            "3줄",
+            "7줄"
           ],
           "answer": 0,
-          "explain": "no fast-forward, 빨리 감기를 하지 말라는 뜻이에요. 부모가 B와 E 둘인 합치기 커밋 M이 생겨서 D, E가 브랜치에서 왔다는 게 기록에 남아요.",
+          "notes": [
+            "",
+            "main의 커밋 2개와 브랜치의 커밋 3개만 센 값이에요. `--no-ff` 없이 합쳤다면 이 답이 맞아요.",
+            "브랜치 커밋이 하나로 모이는 건 squash예요. `--no-ff`는 커밋 3개를 그대로 둬요.",
+            "커밋 메시지를 저장하면 합치기가 끝나요. 따로 커밋을 더 하지 않아요."
+          ],
+          "explain": "fast-forward가 되는 상황이지만 `--no-ff`를 붙여서 merge 커밋이 하나 더 생겨요. 2개에 3개를 더하고 merge 커밋 1개를 더해 6줄이에요. 부모가 둘인 커밋이 남아서 커밋 3개가 브랜치에서 왔다는 걸 알 수 있어요.",
           "page": 8
         }
       ]
@@ -36,15 +48,21 @@
       "questions": [
         {
           "id": "g1",
-          "q": "`git rebase main` 뒤에 D, E의 메시지와 내용은 그대로인데 해시가 바뀌었어요. 왜 그런가요?",
+          "q": "`feature/menu`에 내 커밋이 3개 있고, 그사이 main에 커밋 1개가 더 생겼어요. `feature/menu`에서 `git rebase main`을 치면 해시가 바뀌는 커밋은 몇 개인가요?",
           "choices": [
-            "rebase가 커밋 메시지를 새로 적어서요",
-            "부모 커밋이 B에서 C로 바뀌어서요",
-            "rebase가 파일 내용을 고쳐서요",
-            "main 이름표가 움직여서요"
+            "맨 위 커밋 1개",
+            "내 커밋 3개",
+            "main의 커밋까지 4개",
+            "메시지가 그대로라 0개"
           ],
           "answer": 1,
-          "explain": "커밋 해시는 내용, 메시지, 날짜, 부모 커밋으로 정해져요. rebase는 D의 부모를 B에서 C로 바꿔 다시 만들어서 해시가 새로 나와요. E도 부모가 바뀌어서 같이 새 커밋이 돼요.",
+          "notes": [
+            "맨 위 커밋의 부모도 새로 만든 커밋으로 바뀌어요. 아래 두 커밋도 부모가 바뀌었어요.",
+            "",
+            "main의 커밋은 옮기지 않아요. main이 가진 커밋 해시는 그대로예요.",
+            "메시지와 고친 내용이 같아도 부모가 바뀌면 해시가 달라져요."
+          ],
+          "explain": "커밋 해시는 내용, 메시지, 날짜, 부모 커밋으로 정해져요. 첫 커밋의 부모가 main 끝으로 바뀌고, 그 위의 두 커밋도 부모가 새 커밋으로 바뀌어요. 그래서 3개가 모두 새 해시로 다시 만들어져요.",
           "page": 12
         },
         {
@@ -58,6 +76,12 @@
             "`git branch -d feature/login-button`으로 브랜치를 지워요"
           ],
           "answer": 2,
+          "notes": [
+            "`stopped before committing`은 커밋하기 전에 멈췄다는 뜻이에요. 변경은 아직 대기실에 있어요.",
+            "`--continue`는 rebase가 충돌로 멈췄을 때 써요. 여기서는 rebase를 하지 않았어요.",
+            "",
+            "커밋도 하기 전에 지울 순서가 아니에요. 커밋한 뒤에도 `-d`로는 지워지지 않아서 `-D`를 써요."
+          ],
           "explain": "`--squash`는 브랜치의 변경을 모아 대기실에 올리고 커밋 전에 멈춰요. 커밋은 직접 해요. 커밋하면 S 하나가 main에 생겨요.",
           "page": 14
         },
@@ -65,12 +89,18 @@
           "id": "g3",
           "q": "squash로 합친 뒤 `git branch -d feature/login-button`을 치면 `error: the branch 'feature/login-button' is not fully merged.`가 나와요. 왜 그런가요?",
           "choices": [
-            "S가 D, E와 선으로 이어지지 않아서 Git이 합쳐지지 않았다고 봐요",
+            "S가 D, E와 선으로 이어져 있지 않아요",
             "squash가 실패해서 변경이 main에 들어가지 않았어요",
             "브랜치에 아직 커밋하지 않은 파일이 남아 있어요",
-            "main이 아니라 브랜치에 서 있어서요"
+            "main이 아니라 지우려는 브랜치에 서 있어서요"
           ],
           "answer": 0,
+          "notes": [
+            "",
+            "변경은 S에 담겨 main에 들어갔어요. 실패했다면 `CONFLICT` 같은 메시지가 먼저 나와요.",
+            "`not fully merged`는 커밋이 이어지지 않았다는 말이에요. 커밋하지 않은 파일과는 상관없어요.",
+            "지우려는 브랜치에 서 있으면 다른 메시지가 나와요. 지금은 main에 서 있어요."
+          ],
           "explain": "Git은 커밋을 선으로 따라가서 합쳐졌는지 봐요. S의 부모는 C 하나라서 D, E와 이어지지 않아요. 변경이 main에 있는 걸 확인한 뒤 `git branch -D`로 지워요.",
           "page": 16
         }
@@ -81,15 +111,21 @@
       "questions": [
         {
           "id": "c1",
-          "q": "네 방법 가운데 D, E의 해시가 바뀌거나 main 기록에 D, E가 들어가지 않는 방법 두 개는 무엇인가요?",
+          "q": "브랜치에 `수정`, `다시 수정` 같은 자잘한 커밋이 5개 있어요. main 기록에는 기능 하나를 한 줄로만 남기고 싶어요. 어느 방법이 맞나요?",
           "choices": [
-            "fast-forward와 merge",
-            "merge와 squash",
-            "fast-forward와 rebase",
-            "rebase와 squash"
+            "merge",
+            "fast-forward",
+            "rebase",
+            "squash"
           ],
           "answer": 3,
-          "explain": "rebase는 D', E'를 새로 만들어서 해시가 바뀌어요. squash는 D, E 대신 S를 만들어서 D, E가 main에 없어요. fast-forward와 merge는 원래 커밋을 그대로 써요.",
+          "notes": [
+            "브랜치의 커밋 5개가 main 기록에 그대로 들어가요. merge 커밋까지 6줄이 늘어요.",
+            "갈라지지 않았을 때만 되고, 되더라도 커밋 5개가 모두 들어가요.",
+            "커밋 5개를 새 해시로 다시 만들어요. main에는 여전히 5줄이 늘어요.",
+            ""
+          ],
+          "explain": "squash는 브랜치의 변경을 모아 대기실에 올리고, 커밋 하나로 남겨요. merge와 fast-forward는 원래 커밋을 그대로 넣고, rebase는 같은 수의 커밋을 새로 만들어요.",
           "page": 18
         },
         {
@@ -98,10 +134,16 @@
           "choices": [
             "login.md 파일 내용",
             "브랜치 이름",
-            "기록 모양(`git log --oneline` 줄 수)",
+            "기록 모양과 커밋 수",
             "main에 들어간 변경 내용"
           ],
           "answer": 2,
+          "notes": [
+            "출발점이 같아서 합친 뒤의 파일 내용은 똑같아요.",
+            "합치는 방법은 브랜치 이름을 바꾸지 않아요.",
+            "",
+            "두 방법 모두 브랜치의 변경을 전부 가져와요. 커밋을 몇 개로 남기느냐만 달라요."
+          ],
           "explain": "출발점이 같으면 어느 방법으로 합쳐도 파일 내용은 같아요. 다른 건 기록 모양이에요. 들어가기의 예시도 기록은 6줄과 4줄인데 login.md는 똑같았어요.",
           "page": 17
         }
@@ -120,20 +162,33 @@
             "`git config --global --unset pull.ff`"
           ],
           "answer": 0,
+          "notes": [
+            "",
+            "내 커밋을 옮겨 붙이는 설정이에요. push한 커밋의 해시가 바뀔 수 있어서 수업에서는 쓰지 않아요.",
+            "갈라졌을 때 합치지 않고 멈추는 설정이에요. 지금 상황에서는 또 멈춰요.",
+            "`pull.ff only`를 지우는 명령이에요. 지금은 pull 설정이 하나도 없어서 나온 메시지예요."
+          ],
           "explain": "힌트 세 줄은 merge, rebase, fast-forward only 중에서 고르라는 뜻이에요. 수업은 6강에서 `pull.rebase false`(merge로 합치기)를 골랐어요.",
           "page": 20
         },
         {
           "id": "p2",
-          "q": "`pull.rebase true`가 설정된 컴퓨터에서 `git pull origin main`을 치면 무슨 일이 일어나나요?",
+          "q": "kim이 `docs: 가격 추가`를 커밋한 뒤 pull했어요. pull 전과 후의 기록이 아래와 같아요. 이 컴퓨터에는 어떤 설정이 있나요?",
+          "code": "# pull 전\n319919b (HEAD -> main) docs: 가격 추가\n245c63c (origin/main) docs: 메뉴판\n\n# pull 후\n526a022 (HEAD -> main) docs: 가격 추가\n3be38a5 (origin/main) docs: 휴무일 추가\n245c63c docs: 메뉴판",
           "choices": [
-            "합치기 커밋 M을 만들어 합쳐요",
-            "내 커밋 D를 C 뒤로 옮겨 붙여서 D의 해시가 새로 나와요",
-            "갈라졌으면 받지 않고 멈춰요",
-            "받아 온 변경을 대기실에 올리고 멈춰요"
+            "`pull.rebase false`",
+            "`pull.rebase true`",
+            "`pull.ff only`",
+            "pull 설정이 하나도 없어요"
           ],
           "answer": 1,
-          "explain": "`pull.rebase true`면 pull이 rebase와 같은 일을 해요. 출력은 `Successfully rebased and updated refs/heads/main.`이고, 기록은 한 줄에 D 해시는 새것이에요. 수업에서는 보기만 하고 설정을 바꾸지 않아요.",
+          "notes": [
+            "merge로 합쳤다면 맨 위에 `Merge branch 'main' of ...` 커밋이 있어야 해요.",
+            "",
+            "`only`는 갈라졌을 때 받지 않고 멈춰요. 여기서는 lee의 커밋을 받았어요.",
+            "설정이 없으면 `fatal: Need to specify how to reconcile divergent branches.`로 멈춰요."
+          ],
+          "explain": "kim의 커밋 해시가 319919b에서 526a022로 바뀌었고 merge 커밋이 없어요. 받아 온 커밋 뒤로 내 커밋을 옮겨 붙인 rebase예요. 수업 설정인 `pull.rebase false`였다면 319919b가 그대로 남고 merge 커밋이 하나 더 생겨요.",
           "page": 22
         },
         {
@@ -146,6 +201,12 @@
             "`pull.rebase true`"
           ],
           "answer": 2,
+          "notes": [
+            "이 설정이면 갈라졌을 때 merge로 합쳐요. 멈추지 않아요.",
+            "설정이 없을 때는 `fatal: Need to specify how to reconcile divergent branches.`가 나와요.",
+            "",
+            "이 설정이면 내 커밋을 옮겨 붙여요. fast-forward가 안 돼도 멈추지 않아요."
+          ],
           "explain": "`pull.ff only`는 갈라지지 않았을 때만 fast-forward로 받고, 갈라졌으면 멈춰요. `git config --global --unset pull.ff`로 지우고 수업 설정만 남겨요.",
           "page": 23
         }
@@ -164,20 +225,33 @@
             "`git merge --no-ff 브랜치`"
           ],
           "answer": 3,
-          "explain": "Create a merge commit은 갈라지지 않았어도 늘 합치기 커밋을 만들어서 `--no-ff`와 같아요. Squash and merge는 squash, Rebase and merge는 rebase 뒤 fast-forward와 같아요.",
+          "notes": [
+            "Squash and merge 버튼이 하는 일이에요. 커밋 하나로 모아요.",
+            "Rebase and merge 버튼이 이 명령으로 커밋을 옮긴 뒤 fast-forward해요.",
+            "GitHub의 커밋을 내 컴퓨터로 받는 명령이에요. PR을 합친 다음에 쳐요.",
+            ""
+          ],
+          "explain": "Create a merge commit은 갈라지지 않았어도 늘 merge 커밋을 만들어서 `--no-ff`와 같아요. Squash and merge는 squash, Rebase and merge는 rebase 뒤 fast-forward와 같아요.",
           "page": 25
         },
         {
           "id": "h2",
-          "q": "PR #1을 Squash and merge로 합쳤어요. GitHub의 main 기록에는 무엇이 남나요?",
+          "q": "검색 기능 PR #4에는 커밋이 3개 있었어요. 합친 뒤 main의 기록이 아래와 같아요. 어느 버튼으로 합쳤나요?",
+          "code": "32a05d1 feat: 검색 창 추가 (#4)\nd4d456f docs: 실행 방법 추가\nb123b52 docs: README 추가",
           "choices": [
-            "PR 제목 뒤에 `(#1)`을 붙인 커밋 하나",
-            "`Merge pull request #1 from kim/feature/login-button` 합치기 커밋",
-            "해시가 새로 생긴 D', E' 두 개",
-            "브랜치의 D, E가 해시 그대로"
+            "Squash and merge",
+            "Create a merge commit",
+            "Rebase and merge",
+            "아직 합치지 않았어요"
           ],
           "answer": 0,
-          "explain": "Squash and merge는 PR 제목 뒤에 `(#1)`을 붙인 커밋 하나를 만들어요. 합치기 커밋 메시지는 Create a merge commit, D', E'는 Rebase and merge의 결과예요.",
+          "notes": [
+            "",
+            "`Merge pull request #4 from ...` 커밋과 브랜치의 커밋 3개가 함께 보여야 해요.",
+            "커밋 3개가 새 해시로 따로따로 보여야 해요. 하나로 모이지 않아요.",
+            "기록 맨 위 한 줄에 PR 번호가 있어요. 합치지 않은 PR은 main 기록에 나오지 않아요."
+          ],
+          "explain": "Squash and merge는 커밋 3개를 모아 PR 제목 뒤에 `(#4)`를 붙인 커밋 하나로 남겨요. Create a merge commit은 `Merge pull request #4 from ...` 커밋과 원래 커밋 3개, Rebase and merge는 새 해시 커밋 3개가 남아요.",
           "page": 26
         }
       ]
@@ -191,37 +265,56 @@
           "choices": [
             "merge로 합칠 때만 나요",
             "rebase로 합칠 때만 나요",
-            "merge, rebase, squash 모두 나요",
+            "세 방법 모두 `CONFLICT`가 나요",
             "squash로 합치면 충돌 없이 끝나요"
           ],
           "answer": 2,
+          "notes": [
+            "rebase도 커밋을 옮길 때 같은 줄을 만나면 멈춰요.",
+            "merge도 같은 줄을 다르게 고쳤으면 멈춰요. 3강에서 본 충돌이에요.",
+            "",
+            "squash도 변경을 모으다가 같은 줄을 만나면 `CONFLICT`를 내요."
+          ],
           "explain": "합치는 방법은 기록 모양만 바꾸고, 충돌이 나는지는 바꾸지 않아요. 같은 줄을 다르게 고쳤으면 Git은 방법과 상관없이 물어봐요.",
           "page": 27
         },
         {
           "id": "x2",
-          "q": "rebase 중에 충돌이 났어요. 표시 세 줄을 지우고 남길 내용으로 고친 뒤 `git add login.md`까지 쳤어요. 다음 명령은 무엇인가요?",
+          "q": "`feature/price`에서 `git rebase main`을 치다가 충돌이 났어요. 내 브랜치에서 커밋한 가격은 얼마인가요?",
+          "code": "<<<<<<< HEAD\n라테 5000원\n=======\n라테 5500원\n>>>>>>> 3b38e2f (feat: 가격 올리기)",
           "choices": [
-            "`git commit -m \"fix: 충돌 해결\"`",
-            "`git rebase --continue`",
-            "`git rebase main`",
-            "`git push origin feature/login-button`"
+            "5000원. 내 브랜치에 서 있으니 `HEAD` 쪽이에요",
+            "5500원. 아래쪽이 옮기던 내 커밋이에요",
+            "둘 다 main에서 온 값이에요",
+            "둘 다 내 브랜치에서 온 값이에요"
           ],
           "answer": 1,
-          "explain": "rebase는 커밋을 하나씩 옮기다 멈춘 상태라서 commit 대신 `git rebase --continue`로 이어 가요. 헷갈리면 `git rebase --abort`로 rebase 전 모습으로 돌아가요.",
+          "notes": [
+            "`HEAD` 아래는 지금 옮겨 붙이는 자리인 main의 내용이에요. merge 충돌과 반대라 헷갈리기 쉬워요.",
+            "",
+            "두 줄 모두 커밋된 내용이에요. 어느 쪽인지는 표시 이름으로 알 수 있어요.",
+            "main은 5000원, 내 브랜치는 5500원으로 한 줄씩 고쳤어요."
+          ],
+          "explain": "rebase는 main 끝으로 가서 내 커밋을 하나씩 얹어요. 그래서 `HEAD` 쪽이 main, 아래쪽이 내 커밋이에요. 커밋 메시지 `feat: 가격 올리기`도 힌트예요. 남길 줄만 두고 `git add price.md`, `git rebase --continue`로 이어 가요.",
           "page": 28
         },
         {
           "id": "x3",
-          "q": "이미 push한 feature/login-button을 rebase한 뒤 push했더니 `! [rejected] feature/login-button -> feature/login-button (non-fast-forward)`가 나왔어요. 어떻게 하나요?",
+          "q": "PR을 올린 `feature/search`를 습관처럼 rebase했더니 push가 `(non-fast-forward)`로 거절됐어요. 그 뒤로 새 커밋은 없고 `git status`도 깨끗해요. 무엇을 하나요?",
           "choices": [
-            "힌트대로 pull한 뒤 다시 push해요",
-            "`git rebase main`을 한 번 더 쳐요",
-            "`git branch -D`로 지우고 새로 만들어요",
-            "더 치지 말고 멈춘 뒤 도움을 받아요"
+            "힌트대로 `git pull origin feature/search`를 친 뒤 push해요",
+            "`git rebase --abort`로 rebase를 취소하고 `git push origin feature/search`를 쳐요",
+            "`git branch -D feature/search`로 지우고 main에서 같은 이름으로 만들어 다시 push해요",
+            "`git reset --hard origin/feature/search`로 되돌리고 main을 pull한 뒤 push해요"
           ],
           "answer": 3,
-          "explain": "pull하면 D, E와 D', E'가 둘 다 기록에 들어가고 합치기 커밋까지 생겨요. 메시지가 같은 커밋이 두 쌍 보여서 읽기 어려워요. 이 상태가 되면 멈추고 물어봐요. rebase는 push 전, 나만 가진 커밋에만 써요.",
+          "notes": [
+            "커밋이 새 해시와 옛 해시로 두 벌 들어가고 merge 커밋까지 생겨요. 기록을 읽기 어려워져요.",
+            "rebase는 이미 끝났어요. `fatal: no rebase in progress`가 나오고 바뀌는 게 없어요.",
+            "main에는 아직 내 커밋이 없어요. 새로 만든 브랜치에도 없어서 올린 작업이 빠져요.",
+            ""
+          ],
+          "explain": "GitHub에 있는 모습으로 되돌리면 옛 해시의 커밋으로 돌아가요. 이어서 `git pull origin main`으로 최신 main을 받아 합치면 거절 없이 올라가요. `reset --hard`는 커밋하지 않은 변경과 rebase 뒤에 만든 커밋을 지우니, 둘 다 없을 때만 쳐요. rebase는 push 전, 나만 가진 커밋에만 써요.",
           "page": 29
         }
       ]
@@ -231,15 +324,21 @@
       "questions": [
         {
           "id": "r1",
-          "q": "PR을 올려서 브랜치를 이미 push했어요. 리뷰를 기다리는 동안 main에 새 커밋 F가 들어왔어요. 내 브랜치에 F를 받을 때 맞는 방법은 무엇인가요?",
+          "q": "브랜치 두 개가 있어요. `feature/search`는 PR을 올려서 push했고, `feature/footer`는 아직 push하지 않았어요. main에 새 커밋이 들어왔어요. 기록을 되도록 한 줄로 두면서 main을 받으려면 어떻게 하나요?",
           "choices": [
-            "브랜치에서 `git rebase main` 뒤 push해요",
-            "브랜치에서 `git pull origin main`으로 합친 뒤 push해요",
-            "main에서 `git merge --squash feature/login-button`을 쳐요",
-            "브랜치를 `git branch -D`로 지우고 새로 만들어요"
+            "둘 다 `git rebase main`",
+            "search는 `git pull origin main`, footer는 `git rebase main`",
+            "search는 `git rebase main`, footer는 `git pull origin main`",
+            "둘 다 받지 않고 PR이 합쳐질 때까지 기다려요"
           ],
           "answer": 1,
-          "explain": "이미 push한 브랜치는 rebase하면 push가 거절돼요. 내 브랜치에서 pull하면 `pull.rebase false` 설정대로 합치기 커밋 M이 생겨요. M은 원래 커밋을 바꾸지 않아서 push가 거절 없이 올라가요.",
+          "notes": [
+            "`feature/search`는 이미 push해서 rebase하면 해시가 달라져 push가 거절돼요.",
+            "",
+            "둘의 순서가 바뀌었어요. push한 쪽을 rebase하면 거절되고, push 전인 쪽은 merge 커밋이 하나 더 생겨요.",
+            "main을 받지 않으면 PR을 합칠 때 충돌을 한꺼번에 풀게 돼요."
+          ],
+          "explain": "push한 커밋은 해시를 바꾸면 안 되니 pull로 합쳐요. 아직 나만 가진 커밋은 최신 main 뒤로 rebase해도 돼요. footer는 먼저 main으로 가서 `git pull origin main`으로 내 main을 맞춘 뒤 돌아와서 rebase해요.",
           "page": 32
         },
         {
@@ -249,9 +348,15 @@
             "브랜치를 한 번 더 push해요",
             "브랜치에서 `git rebase main`을 친 뒤 다시 `-d`로 지워요",
             "브랜치를 지우지 않고 그 위에서 다음 작업을 이어 가요",
-            "PR 화면의 Merged 표시를 확인하고 `git branch -D feature/login-button`으로 지워요"
+            "Merged 표시를 확인하고 `git branch -D`로 지워요"
           ],
           "answer": 3,
+          "notes": [
+            "변경은 이미 main에 들어갔어요. 다시 push해도 `-d`는 똑같이 거절해요.",
+            "커밋이 여러 개면 rebase하다가 이미 합친 줄에서 충돌이 나기 쉬워요. 곧 지울 브랜치라 고칠 필요가 없어요.",
+            "옛 커밋 위에서 계속하면 다음 PR에 이미 합친 커밋이 또 보이고 충돌이 나기 쉬워요.",
+            ""
+          ],
           "explain": "GitHub이 변경을 모아 S 하나로 넣어서, S는 내 브랜치 커밋과 이어지지 않아요. 그래서 `-d`가 거절해요. Merged 표시를 본 뒤 `-D`로 지우고, 다음 작업은 최신 main에서 새 브랜치로 시작해요.",
           "page": 33
         }

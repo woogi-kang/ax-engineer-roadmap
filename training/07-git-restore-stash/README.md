@@ -21,6 +21,42 @@
 - pull이나 checkout이 막혔을 때 `git stash`, `git stash list`, `git stash pop`으로 풀어요.
 - pop에서 충돌이 나면 3강처럼 풀고 `git stash drop`으로 서랍을 비워요.
 
+## 시작하기 전에
+
+5강까지 쓴 `hello-git`을 이어서 써요. 먼저 상태를 봐요.
+
+```bash
+cd ~/hello-git
+git status
+git branch
+```
+
+`On branch main`과 `nothing to commit, working tree clean`이 나오고 브랜치 목록에 `* main`만 있어야 해요. 고친 파일이 나오면 add, commit 하고, 다른 브랜치에 있으면 `git checkout main`을 쳐요.
+
+`login.md`에는 앞 강의에서 적은 줄이 남아 있어요. 이번 강의의 첫 모습인 세 줄로 맞춰요.
+
+```bash
+printf "# 로그인\n아이디\n비밀번호\n" > login.md
+git add login.md
+git commit -m "chore: 7강 시작 상태로 맞추기"
+git push origin main
+```
+
+커밋할 때 `nothing to commit`이 나오면 이미 같은 모습이에요. 앞 강의에서 한 커밋이 쌓여 있어서 `git log`는 슬라이드보다 길게 나와요. 파일 내용과 나머지 결과는 같아요.
+
+폴더가 없거나 상태가 많이 다르면 새 저장소로 시작해요. GitHub에 `hello-git-7`이라는 빈 저장소를 만들고 아래 명령을 쳐요. 그다음부터 나오는 `hello-git`은 `hello-git-7`로 바꿔 읽어요.
+
+```bash
+cd ~
+mkdir hello-git-7 && cd hello-git-7
+git init
+printf "# 로그인\n아이디\n비밀번호\n" > login.md
+git add login.md
+git commit -m "feat: 로그인 화면 추가"
+git remote add origin https://github.com/kim/hello-git-7.git
+git push origin main
+```
+
 ## 구성
 
 | 파트 | 쪽 | 내용 |
@@ -78,7 +114,7 @@ pull이나 checkout이 `Please commit your changes or stash them`으로 멈추�
 
 ### 1. 망친 파일 되돌리기
 
-GitHub에 올라간 커밋이 하나 있는 `hello-git` 저장소에서 시작해요. `login.md`에는 `# 로그인`, `아이디`, `비밀번호` 세 줄이 있어요.
+`login.md`에는 `# 로그인`, `아이디`, `비밀번호` 세 줄이 있어요.
 
 첫 줄은 실수예요. `>>` 대신 `>`를 써서 파일을 통째로 덮어써요.
 
@@ -186,7 +222,39 @@ git push origin main
 
 ### 4. pop에서 충돌이 나면
 
-팀원과 내가 같은 줄을 고쳤으면 `git stash pop`에서 충돌이 나요.
+팀원과 내가 같은 줄을 고쳤으면 `git stash pop`에서 충돌이 나요. 같은 저장소를 `lee-7` 폴더에 한 번 더 clone해서 팀원 몫까지 해 봐요.
+
+```bash
+cd ~
+git clone https://github.com/kim/hello-git.git lee-7
+cd lee-7
+```
+
+`lee-7` 폴더의 `login.md`를 편집기로 열어 마지막 줄 `비밀번호 찾기`를 `비밀번호 재설정`으로 고치고 저장해요. 그다음 올려요.
+
+```bash
+git add login.md
+git commit -m "fix: 비밀번호 찾기를 재설정으로 바꾸기"
+git push origin main
+```
+
+이제 내 차례예요. `hello-git` 폴더의 `login.md`에서 같은 마지막 줄을 `비밀번호 찾기 (이메일)`로 고치고 저장해요. 커밋하지 않고 서랍에 넣었다가 꺼내요.
+
+```bash
+cd ~/hello-git
+git stash
+git pull origin main
+git stash pop
+```
+
+`git stash pop`에서 이런 줄이 나와요.
+
+```
+CONFLICT (content): Merge conflict in login.md
+The stash entry is kept in case you need it again.
+```
+
+`login.md`를 열면 두 사람이 고친 줄이 표시와 함께 들어 있어요.
 
 ```
 <<<<<<< Updated upstream
