@@ -495,10 +495,10 @@
     "htmlSha256": "a1c0ff37c3da9f518a70181d336cc65557563abd04ac755a09720771a33b05ca"
   },
   "170-llm-cost/llm-cost-slides.pdf": {
-    "htmlSha256": "f752397681a4e77e818445377111aed70ff252a6a67c07f9ec0ca9fc9ed0a677"
+    "htmlSha256": "132b9ea8f0e99bfa49a0baa23295ba4ed0cfea3ac69ccf256d64814440a0365c"
   },
   "171-tracing-logs/tracing-logs-slides.pdf": {
-    "htmlSha256": "44595d9d4b38832d93d90b946b27d8571b3efe7cb9f877373a7bd51190631a12"
+    "htmlSha256": "02562d6b32d381252109c3a92798334b982d6e75a046d7c015af9cbf0eb6f502"
   },
   "172-eval-ci/eval-ci-slides.pdf": {
     "htmlSha256": "934fbc8196e58b9b93b92e14405f9a77adc1bfdc3934757894c47f82da90bf38"
