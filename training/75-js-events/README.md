@@ -22,9 +22,9 @@
 
 ## 시작하기 전에
 
-- 8강의 `~/js-web` 폴더를 그대로 써요. `index.html`은 화면, `style.css`는 모양(74의 `.soldout`), `main.js`는 동작이에요. `script` 태그는 8강처럼 `body` 맨 끝에 있어요.
-- VS Code로 폴더를 열고 `index.html`에서 Show Preview를 누르면 Live Preview 서버가 `http://127.0.0.1:3000`에서 켜져요. Console을 보려면 Chrome에서 `http://127.0.0.1:3000/index.html`을 열고 F12(Mac `Cmd+Option+I`)를 눌러 Console 탭을 골라요. HTML과 CSS 1강의 `launch.json`으로 F5를 눌러 열어도 돼요.
-- 예제마다 `index.html`의 `h1` 아래 내용과 `main.js`를 바꿔 저장해요. 화면이 안 바뀌면 새로 고침(`Ctrl+R`, Mac `Cmd+R`)해요.
+- 8강의 `~/js-web` 폴더를 그대로 써요. `index.html`은 화면, `style.css`는 모양(8강의 `.soldout`), `main.js`는 동작이에요. `script` 태그는 8강처럼 `body` 맨 끝에 있어요.
+- VS Code로 폴더를 열고 `index.html`에서 Show Preview를 누르면 Live Preview 서버가 `http://127.0.0.1:3000`에서 켜져요. Console을 보려면 Chrome에서 `http://127.0.0.1:3000/index.html`을 열고 F12(Mac `Cmd+Option+I`)를 눌러 Console 탭을 골라요. 8강에서 `~/profile/.vscode` 폴더를 `js-web` 안에 복사했다면 F5로 열어도 돼요.
+- 예제마다 `index.html`의 `h1`과 `script` 줄 사이, 그리고 `main.js`를 바꿔 저장해요. `script` 줄까지 지우면 오류도 없이 아무 일도 안 일어나요. 화면이 안 바뀌면 새로 고침(`Ctrl+R`, Mac `Cmd+R`)해요.
 - HTML과 CSS 5강의 form, 2강의 `if`와 `Number()`, 4강의 함수와 `setTimeout`, 5강의 객체와 `for...of`, 6강의 `find`와 `reduce`, 8강의 `querySelector` `textContent` `createElement` `append` `classList`를 이어서 써요.
 
 ## 구성
@@ -36,7 +36,7 @@
 | 2 · 클릭으로 화면 바꾸기 | 10~12 | 5강의 카운터 완성, 빼기 버튼, 이름 붙인 함수 넘기기 |
 | 3 · 이벤트 객체와 target | 13~14 | `event`, `event.type`, `event.target`, `querySelectorAll`로 버튼 세 개 |
 | 4 · 입력과 보내기 | 15~19 | `input`과 `value`, 보내면 새로 열리는 주문서, `preventDefault`, form에 거는 이유(`required`, Enter), 세 이벤트 정리 |
-| 5 · 앞에서 배운 것과 비교 | 20~21 | HTML의 `onclick`, 69 `setTimeout`, 58 form, `node main.js` |
+| 5 · 앞에서 배운 것과 비교 | 20~21 | HTML의 `onclick`, 4강의 `setTimeout`, HTML과 CSS 5강의 form, `node main.js` |
 | 6 · 오류와 함정 | 22~26 | 괄호 붙인 함수, `null`, 틀린 이벤트 이름, `preventdefault` 오타와 Preserve log, 글자인 `value` |
 | 7 · 실제 상황 | 27~29 | 담기와 빼기 장바구니, 페이지 이동 없는 주문서, 메뉴 검색 |
 | 정리 | 30~32 | 막힐 때, 언제 무엇을 쓰는지, 한 장 요약 |
@@ -58,7 +58,7 @@
 
 ## 실습
 
-`index.html`의 `<h1>우리 카페</h1>` 아래와 `main.js`를 바꾸고 저장한 뒤 브라우저에서 봐요. Console 출력은 실제 Chromium에서 누르고 쳐서 받은 값이에요.
+`index.html`의 `<h1>우리 카페</h1>`과 `<script src="main.js"></script>` 사이, 그리고 `main.js`를 바꾸고 저장한 뒤 브라우저에서 봐요. HTML 칸이 없는 실습은 바로 앞 실습의 `index.html`을 그대로 써요. Console 출력은 실제 Chromium에서 누르고 쳐서 받은 값이에요.
 
 ### 1. 눌러도 안 늘어나는 카운터
 
@@ -117,8 +117,17 @@ console.log("3. 끝");
 
 ### 4. 잔 수 카운터
 
+빼기 버튼을 하나 더 둬요.
+
+```html
+<button id="add">라떼 한 잔 추가</button>
+<button id="sub">한 잔 빼기</button>
+<p id="count">0잔</p>
+```
+
 ```javascript
 const addButton = document.querySelector("#add");
+const subButton = document.querySelector("#sub");
 const countText = document.querySelector("#count");
 let count = 0;
 
@@ -126,11 +135,7 @@ addButton.addEventListener("click", () => {
   count++;
   countText.textContent = `${count}잔`;
 });
-```
 
-`let count = 0`은 함수 밖에 둬요. 함수 안에 두면 누를 때마다 0부터 다시 세서 늘 `1잔`이에요. 빼기 버튼(`<button id="sub">한 잔 빼기</button>`)을 더하면 그 버튼에도 `addEventListener`를 하나 더 붙여요.
-
-```javascript
 subButton.addEventListener("click", () => {
   if (count > 0) {
     count--;
@@ -138,6 +143,8 @@ subButton.addEventListener("click", () => {
   countText.textContent = `${count}잔`;
 });
 ```
+
+추가를 두 번, 빼기를 세 번 누르면 `2잔`까지 늘었다가 `0잔`에서 멈춰요. `let count = 0`은 함수 밖에 둬요. 함수 안에 두면 누를 때마다 0부터 다시 세요.
 
 ### 5. 이벤트 객체와 target
 
@@ -326,7 +333,7 @@ searchInput.addEventListener("input", () => {
 show(menus);
 ```
 
-`라`를 치면 라떼 하나(품절이라 줄이 그어져요), `카`를 치면 아메리카노와 모카가 남아요.
+`라`를 치면 라떼 하나(품절이라 줄이 그어져요), `카`를 치면 아메리카노와 모카가 남아요. 한글은 글자를 만드는 중에도 `input`이 불려서, `ㄹ`만 친 순간에는 목록이 비고 `0개`예요. `라`가 되면 라떼가 나와요.
 
 ## 명령어 요약
 
@@ -348,12 +355,13 @@ show(menus);
 
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
-| 눌러도 아무 일이 없어요 | 이벤트 이름 오타(`"onclick"`, `"Click"`) | `"click"` `"input"` `"submit"`을 소문자로 |
+| 눌러도 아무 일이 없어요 | 이벤트 이름 오타(`"onclick"`, `"Click"`), 또는 `index.html`을 바꾸다 `script` 줄을 지웠거나 `main.js`를 저장하지 않았어요 | `"click"` `"input"` `"submit"`을 소문자로 적고, `body` 끝의 `<script src="main.js"></script>`와 저장을 확인해요 |
 | 열자마자 한 번 실행되고 끝나요 | `addEventListener("click", addOne())`처럼 괄호를 붙였어요 | `addEventListener("click", addOne)` |
 | `Uncaught TypeError: Cannot read properties of null (reading 'addEventListener')` | `querySelector`가 태그를 못 찾았어요 | id 철자, `script`가 `body` 맨 끝인지 확인 |
 | 보내면 페이지가 새로 열리고 값이 사라져요 | `submit` 함수에 `preventDefault`가 없어요 | 함수 첫 줄에 `event.preventDefault();` |
 | `Uncaught TypeError: event.preventdefault is not a function`이 보였다 사라져요 | 오타로 막지 못해 페이지가 넘어가며 Console이 지워졌어요 | `preventDefault`(D 대문자), Console 톱니바퀴의 Preserve log |
 | `1 + 2`가 `12`가 돼요 | 칸의 `value`는 늘 글자예요 | `Number(칸.value)` |
+| 검색 칸에 한글을 치는데 목록이 잠깐 비어요 | 글자를 만드는 중에도 `input`이 불려요 | 고장이 아니에요. 글자가 완성되면 다시 나와요 |
 | 늘 `1잔`이에요 | `count`를 함수 안에서 만들었어요 | `let count = 0`을 함수 밖으로 |
 | 빈칸인데 주문이 받아져요 | 버튼의 `click`에 걸었어요 | form의 `submit`에 걸고 칸에 `required` |
 
