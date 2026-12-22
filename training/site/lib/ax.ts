@@ -46,9 +46,10 @@ export const lessons: Lesson[] = [
     ] },
   { slug: "setup", part: 0, adds: "mock 모드 pytest · 브라우저 실습 · 코드 랩 지도", cover: "automation", title: "실습 환경 준비", summary: "API 키와 GPU 없이 코드 랩을 mock 모드로 한 번 통과시키고, 어떤 실습을 어디서 하는지 확인해요.",
     quizzes: [
-      {question: "API 키 없이 labs를 실행하면 어떤 모드로 돌아갈까요?", options: ["실제 모델을 호출하는 live 모드", "기본 mock 모드", "실행할 수 없다"], correct: 1, why: "코드 랩은 기본값이 mock 모드라 API 키나 GPU 없이 테스트를 통과시켜 볼 수 있어요."},
-      {question: "직접 구현한 starter 코드로 테스트하려면 어떻게 할까요?", options: ["환경 변수 AX_LAB_TARGET을 starter로 정하고 pytest를 실행한다", "solution 폴더를 지운다", "pytest에 --starter 옵션을 준다"], correct: 0, why: "AX_LAB_TARGET이 starter면 레퍼런스 구현 대신 starter 코드를 대상으로 같은 테스트를 실행해요. macOS, Linux, Git Bash는 명령 앞에 AX_LAB_TARGET=starter를 붙이고, PowerShell은 $env:AX_LAB_TARGET을 먼저 정해요."},
-      {question: "코드를 설치하지 않는 수강생은 어디서 실습할까요?", options: ["실습을 건너뛴다", "강의 페이지와 연결된 브라우저 실습", "강사 컴퓨터에서만 가능하다"], correct: 1, why: "강의마다 Tier 1 과제와 브라우저 실습이 있어요. 서버나 API 키 없이 같은 판단 과정을 연습해요."},
+      {question: "어제 105 passed를 봤어요. 오늘 터미널을 새로 열고 labs 폴더로 가서 pytest를 쳤더니 ‘command not found: pytest’가 나와요. 무엇부터 할까요?", options: ["저장소를 지우고 처음부터 다시 받는다", "명령 앞에 AX_LAB_TARGET=solution을 붙인다", "source .venv/bin/activate로 가상 환경을 켠다"], correct: 2, why: "pytest는 labs/.venv 안에 깔려 있고, 터미널을 새로 열면 가상 환경이 꺼져 있어요. Windows Git Bash는 source .venv/Scripts/activate예요. AX_LAB_TARGET은 어느 코드를 시험할지만 정해요."},
+      {question: "저장소 맨 위 폴더에서 pytest를 쳤더니 “ModuleNotFoundError: No module named 'shared'”가 나와요. 어떻게 할까요?", options: ["uv pip install shared로 패키지를 깐다", "cd labs로 옮긴 뒤 다시 친다", "starter 안에 shared 폴더를 만든다"], correct: 1, why: "shared는 인터넷에서 받는 패키지가 아니라 labs 안에 있는 폴더예요. labs에서 실행해야 그 폴더를 찾아요. 이름만 보고 설치하면 관계없는 패키지가 깔릴 수 있어요."},
+      {question: "AX_LAB_TARGET=starter pytest 01-discovery/tests를 처음 쳤더니 8 failed가 나왔어요. 여덟 개 모두 NotImplementedError예요. 무슨 뜻일까요?", options: ["starter의 함수를 아직 채우지 않았다", "파이썬 버전이 낮아 문법이 깨졌다", "solution의 함수가 지워졌다"], correct: 0, why: "starter의 함수는 직접 채울 자리라 NotImplementedError를 내게 해 두었어요. 고장이 아니에요. 함수를 하나 채우고 다시 치면 실패 수가 줄어요."},
+      {question: "PowerShell에서 $env:AX_LAB_TARGET을 starter로 정하고 01 랩을 시험했어요. 같은 창에서 pytest만 쳤더니 105개가 모두 실패해요. 원인은 무엇일까요?", options: ["첫 시험이 solution 코드를 덮어썼다", "정한 값이 창에 남아 starter를 시험했다", "가상 환경이 꺼져 pytest가 바뀌었다"], correct: 1, why: "PowerShell에서 정한 값은 창을 닫을 때까지 남아요. Remove-Item Env:AX_LAB_TARGET으로 지우면 다시 solution을 시험해서 105 passed가 나와요."},
     ] },
   { slug: "role", part: 1, adds: "역할 정의 · 책임 축 세 개 · 역할 경계 표 · 운영 모델 세 가지", title: "AX 엔지니어의 역할과 경계", summary: "AX 엔지니어가 맡는 책임과 업무 책임자·데이터 소유자·보안·법무가 내리는 결정을 나눠요.", project: "support",
     quizzes: [

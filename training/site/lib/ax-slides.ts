@@ -109,7 +109,7 @@ export const axSlides: Record<string, AxSlide[]> = {
       right: {
         title: "Tier 2 · 엔지니어링",
         tone: "neutral",
-        points: ["Python 3.11 이상과 pytest", "starter의 TODO 구현", "같은 테스트로 통과 확인"],
+        points: ["Git과 uv(파이썬 3.11 이상)", "starter의 TODO 구현", "같은 테스트로 통과 확인"],
       },
     },
     {
@@ -118,8 +118,8 @@ export const axSlides: Record<string, AxSlide[]> = {
       title: "네 단계로 114개 테스트를 확인해요",
       steps: [
         { step: "01", title: "저장소 받기", desc: "git clone으로 받고 labs 폴더로 이동해요." },
-        { step: "02", title: "pytest 설치", desc: "가상 환경을 만들고 그 안에 pytest를 설치해요." },
-        { step: "03", title: "레퍼런스 실행", desc: "pytest를 치고 114 passed를 확인해요." },
+        { step: "02", title: "레퍼런스 실행", desc: "uv run pytest를 치면 가상 환경과 pytest를 준비하고 테스트까지 돌려요." },
+        { step: "03", title: "결과 확인", desc: "끝에 105 passed가 나왔는지 봐요. 다음부터는 가상 환경을 켜고 pytest만 쳐요." },
         { step: "04", title: "starter로 바꾸기", desc: "환경 변수 AX_LAB_TARGET을 starter로 정하고 실패 목록을 기록해요." },
       ],
     },
@@ -139,8 +139,8 @@ export const axSlides: Record<string, AxSlide[]> = {
       kicker: "막혔을 때",
       title: "자주 만나는 세 가지 오류",
       items: [
-        { badge: "01", title: "pytest를 찾을 수 없어요", desc: "가상 환경을 켰는지 확인하고 그 안에 pytest를 설치해요." },
-        { badge: "02", title: "문법 오류가 여러 파일에서 나요", desc: "Python 3.11보다 낮은 버전이에요. 버전을 확인해요." },
+        { badge: "01", title: "pytest를 찾을 수 없어요", desc: "가상 환경이 꺼져 있어요. 터미널을 새로 열 때마다 labs 폴더에서 다시 켜요." },
+        { badge: "02", title: "shared 모듈이 없다고 나와요", desc: "저장소 맨 위에서 pytest를 쳤어요. labs 폴더로 옮겨 다시 쳐요." },
         { badge: "03", title: "starter 테스트가 실패해요", desc: "정상이에요. 실패 메시지를 보고 TODO를 하나씩 채워요." },
       ],
     },
