@@ -4,7 +4,7 @@
 
     uv run --with langchain==1.7.0 --with langchain-ollama==1.2.0 tools/gen_slides_extra.py
 
-결과는 tools/out/162-05.txt~162-14.txt에 저장돼요. 기존 162-01~04는 건드리지 않아요.
+결과는 tools/out/162-05.txt~162-15.txt에 저장돼요. 기존 162-01~04는 건드리지 않아요.
 
 - 162-05 4강 create_agent가 안에서 만든 그래프의 Mermaid 글자 (모델을 부르지 않아요)
 - 162-06 invoke가 돌려준 상태 딕셔너리 전체 (좋은 리뷰, 모델 1번)
@@ -16,6 +16,7 @@
 - 162-12 실제 상황: 문의를 분류해 담당 노드로 나누기 (모델 3번)
 - 162-13 실제 상황: table-1의 상담 기록 전체 (모델 2번)
 - 162-14 stream_mode="updates"로 본 좋은 리뷰 (모델 1번, 162-07과 같은 입력)
+- 162-15 틀린 키 lable을 고르는 함수가 읽으려다 멈출 때 (모델 없이)
 """
 
 import io
@@ -129,6 +130,32 @@ try:
 except Exception as error:  # noqa: BLE001
     if need("162-09"):
         save("162-09", last_line(error))
+
+
+# 162-15: 틀린 키 lable 뒤에 갈림길이 있을 때
+def classify(state: ReviewState) -> dict:
+    return {"lable": "좋음"}
+
+
+def route(state: ReviewState) -> str:
+    if state["label"] == "좋음":
+        return "thank"
+    return "apologize"
+
+
+builder = StateGraph(ReviewState)
+builder.add_node("classify", classify)
+builder.add_node("thank", thank)
+builder.add_node("apologize", apologize)
+builder.add_edge(START, "classify")
+builder.add_conditional_edges("classify", route, ["thank", "apologize"])
+builder.add_edge("thank", END)
+builder.add_edge("apologize", END)
+try:
+    builder.compile().invoke({"review": "직원분이 친절해요!"})
+except Exception as error:  # noqa: BLE001
+    if need("162-15"):
+        save("162-15", last_line(error))
 
 # 162-10: START 엣지 빠짐
 builder = StateGraph(ReviewState)

@@ -161,7 +161,7 @@ ModuleNotFoundError: No module named 'langchain.llms'
 | `ModuleNotFoundError: No module named 'langchain.chains'` | 1.0 전의 예제예요 | 새 코드는 `create_agent`로, 꼭 옛 코드가 필요하면 `langchain-classic` |
 | ``ImportError: Initializing ChatOllama requires the langchain-ollama package. Please install it with `pip install langchain-ollama` `` | 회사별 패키지를 안 넣었어요 | `uv add langchain-ollama` |
 | `TypeError: Messages.create() got an unexpected keyword argument 'seed'` (OpenAI는 `Responses.create()`) | 바꾼 회사가 `seed`를 안 받아요 | 모델 줄에서 `seed=7`을 빼요 |
-| `httpx.ConnectError: [Errno 61] Connection refused` (리눅스는 111) | `lc_agent.py`를 돌렸는데 Ollama 서버가 꺼져 있어요 | LLM 1강처럼 Ollama를 켜요 |
+| `httpx.ConnectError: [Errno 61] Connection refused` (리눅스는 111) | `lc_agent.py`를 돌렸는데 Ollama 서버가 꺼져 있어요. 이 줄 아래에 `During task with name 'model' …` 한 줄이 더 붙어요 | LLM 1강처럼 Ollama를 켜요 |
 | `ConnectionError: Failed to connect to Ollama. Please check that Ollama is downloaded, running and accessible.` | `raw_loop.py`에서 만나는 같은 문제예요. `ollama` 패키지가 오류를 풀어서 알려 줘요 | LLM 1강처럼 Ollama를 켜요 |
 | ``error: Failed to spawn: `raw_loop.py` `` | 파이썬 파일이 `src` 안에 있거나 다른 폴더에서 쳤어요 | 파일을 `llm-cafe`에 바로 꺼내 놓고 그 폴더에서 쳐요 |
 

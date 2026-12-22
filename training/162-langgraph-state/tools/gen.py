@@ -9,8 +9,8 @@ create_agent with StateGraph and shows three errors and one silent mistake. Part
 and one question goes to the wrong desk because the classification was wrong.
 
 Every terminal line is real: tools/gen_responses.py (README answers, 162-01..04) and tools/gen_slides_extra.py
-(162-05..14) ran Ollama 0.40.25 with qwen3:4b-instruct-2507-q4_K_M, langchain 1.7.0, langchain-ollama 1.2.0 and
-langgraph 1.3.5. The error cases (162-08..11) and the agent graph (162-05) do not call the model.
+(162-05..15) ran Ollama 0.40.25 with qwen3:4b-instruct-2507-q4_K_M, langchain 1.7.0, langchain-ollama 1.2.0 and
+langgraph 1.3.5. The error cases (162-08..11, 162-15) and the agent graph (162-05) do not call the model.
 
 Layout rules (Stageshow SKILL.md, references/craft, framing, annotations, teaching, read for this deck):
 1. one focal object a slide: the code, the terminal or one graph drawing; a small diagram on the side is a satellite
@@ -148,6 +148,7 @@ o.append(c.tag(3, 5, "classify가 채워요", ST, size=30))
 o.append(c.tag(3, 6, "thank나 apologize가 채워요", ST, size=30))
 o.append(caption(c.top + c.h + 50, "키 이름과 타입만 적는 클래스예요. 2강의 Pydantic 모델과 달리 값을 검사하지는 않아요.", 4))
 o.append(why("노드가 여러 개여도 상태에 어떤 키가 있는지 이 다섯 줄만 보면 알아요", 4))
+o.append(p(f"position:absolute;left:96px;top:{c.top + c.h + 116}px;width:1728px;font-size:30px;color:{GRAY}", "전체 코드는 이 강의 폴더의 src/review_graph.py예요. 7쪽부터는 볼 부분만 옮겼어요."))
 d.save("typed", o, "그래프를 만들 때 제일 먼저 상태의 모양을 정해요. TypedDict는 이 강의에서 처음 쓰는 도구예요. 이 딕셔너리에는 review, label, reply 세 키가 있고 셋 다 글자라고 적어 두는 클래스예요. review는 처음에 우리가 넣고, label은 분류 노드가, reply는 답글 노드가 채워요. 2강의 Pydantic 모델과 모양이 비슷하지만, TypedDict는 값을 검사하지 않아요. 숫자를 넣어도 오류가 나지 않는다는 뜻이에요. 대신 편집기가 키 이름을 알려 줘서 오타를 줄여 줘요.", part=("p2", "상태와 노드"))
 
 NODE = '''class Label(BaseModel):
@@ -436,14 +437,18 @@ d.save("compare", o, "오늘 배운 그래프와 4강의 create_agent를 나란�
 TYPO = '''def classify(state: ReviewState) -> dict:
     return {"lable": "좋음"}'''
 o = d.page("e_typo", "6. 비교와 오류", "상태에 없는 키를 돌려주면 오류 없이 버려져요")
-c = Code(96, 200, 1728, TYPO, title="오타가 있는 노드", fs=44, sid="e_typo")
+c = Code(96, 196, 1728, TYPO, title="오타가 있는 노드", fs=36, sid="e_typo")
 o.append(c.html())
 o.append(c.box(1, 1, '"lable"', ERR, pad=-1, width=4))
-t = Term(96, c.top + c.h + 40, 1728, [("py", 'graph.invoke({"review": "직원분이 친절해요!"})')] + out_rows(O("162-08")), fs=40, title="파이썬", sid="e_typo")
+t = Term(96, c.top + c.h + 32, 1728, [("py", 'graph.invoke({"review": "직원분이 친절해요!"})')] + out_rows(O("162-08")), fs=34, title="파이썬 · 이 노드 하나뿐인 그래프", sid="e_typo")
 o.append(f'<div{rise(2)}>' + t.html() + '</div>')
-o.append(t.tag(3, 1, "label이 없어요. 오류도 없어요", ERR, size=36))
-o.append(caption(t.top + t.h + 50, "결과에 있어야 할 키가 없으면 노드가 돌려준 키 이름부터 상태와 맞춰 봐요.", 4))
-d.save("e_typo", o, "제일 찾기 어려운 실수부터 봐요. classify가 label 대신 lable이라고 오타를 낸 키를 돌려줬어요. 이 장은 모델을 부르지 않고 좋음을 바로 돌려주게 줄였어요. 실행하면 오류가 나지 않아요. 그래프는 상태에 없는 키를 조용히 버리고, 결과에는 review만 남아요. TypedDict가 값을 검사하지 않는다고 했던 게 이런 뜻이에요. 결과에서 키가 빠졌으면 노드가 돌려준 딕셔너리의 키 이름과 상태 클래스를 나란히 놓고 비교해요." + RUN0)
+o.append(t.tag(3, 1, "label이 없는데 오류도 없어요", ERR, size=32))
+t2 = Term(96, t.top + t.h + 32, 1728, [("cmd", "uv run review_graph.py")] + out_rows(O("162-15")), fs=30, title="터미널 · 갈림길이 있는 수업 그래프에 같은 오타가 있을 때, 마지막 두 줄", sid="e_typo", tid="etypo_t")
+o.append(f'<div{rise(4)}>' + t2.html() + '</div>')
+o.append(t2.box(5, t2.find("KeyError"), "KeyError: 'label'", ERR))
+o.append(t2.tag(5, t2.find("KeyError"), 'route가 state["label"]을 읽다가 멈춰요', ERR, size=30))
+o.append(caption(t2.top + t2.h + 40, "둘 다 노드가 돌려준 키 이름을 상태 클래스와 맞춰 봐요.", 5))
+d.save("e_typo", o, "제일 찾기 어려운 실수부터 봐요. classify가 label 대신 lable이라고 오타를 낸 키를 돌려줬어요. 이 장은 모델을 부르지 않고 좋음을 바로 돌려주게 줄였어요. 가운데 화면은 이 노드 하나만 있는 그래프예요. 오류가 나지 않아요. 그래프는 상태에 없는 키를 조용히 버리고, 결과에는 review만 남아요. TypedDict가 값을 검사하지 않는다고 했던 게 이런 뜻이에요. 아래 화면은 우리 수업 그래프처럼 뒤에 갈림길이 있을 때예요. route가 state에서 label을 꺼내려는데 없으니 KeyError: 'label'로 멈춰요. 틀린 곳은 route가 아니라 앞의 classify예요. 결과에서 키가 빠졌거나 KeyError에 상태의 키 이름이 찍혔으면, 노드가 돌려준 딕셔너리의 키 이름과 상태 클래스를 나란히 놓고 비교해요." + RUN0)
 
 RT = '''def route(state: ReviewState) -> str:
     if state["label"] == "좋음":
@@ -526,12 +531,13 @@ d.save("desk_run", o, "문의 세 개를 stream의 updates로 넣었어요. 아�
 # wrap
 # =====================================================================================================================
 d.trouble([["노드가 값을 돌려줬는데 상태에 없어요", "돌려준 키가 상태에 없는 이름(lable)이에요", "상태 클래스의 키 이름과 맞추기"],
+           ["KeyError: 'label'", "앞 노드가 돌려준 키 이름이 틀려서 상태에 label이 없어요", "앞 노드의 키 이름을 상태 클래스와 맞추기"],
            ["KeyError: 'thanks'", "고르는 함수가 add_conditional_edges 목록에 없는 이름을 돌려줬어요", "그 목록과 add_node에 적은 이름을 둘 다 맞추기"],
            ["ValueError: Graph must have an entrypoint", "START에서 나가는 엣지가 없어요", 'builder.add_edge(START, "첫 노드")'],
            ["ValueError: Checkpointer requires … thread_id", "체크포인터가 있는데 config 없이 불렀어요", '{"configurable": {"thread_id": …}}'],
            ["대화를 기억하지 못해요", "부를 때마다 thread_id가 달라요", "같은 대화는 같은 thread_id"],
            ["엉뚱한 노드로 가요", "고르는 함수가 아니라 분류가 틀렸어요", "stream으로 분류 값을 찍어 보고 프롬프트에 예시 더하기"]],
-          "오늘 만난 오류와 증상을 한 표에 모았어요. 가운데 두 줄은 실제 오류 메시지의 앞부분이라 그대로 검색하면 돼요. 첫 줄과 마지막 두 줄은 오류가 나지 않아서 더 찾기 어려운 증상이에요. 엉뚱한 노드로 가면 stream으로 분류 노드가 돌려준 값을 먼저 찍어 봐요.", fs=25, rowh=102, cols=(("메시지·증상", 640), ("원인", 484), ("해결", 604)))
+          "오늘 만난 오류와 증상을 한 표에 모았어요. KeyError와 ValueError로 시작하는 네 줄은 실제 오류 메시지의 앞부분이라 그대로 검색하면 돼요. 첫 줄과 마지막 두 줄은 오류가 나지 않아서 더 찾기 어려운 증상이에요. 엉뚱한 노드로 가면 stream으로 분류 노드가 돌려준 값을 먼저 찍어 봐요.", fs=25, rowh=96, cols=(("메시지·증상", 640), ("원인", 484), ("해결", 604)))
 d.recap([("상태 모양 정하기", "TypedDict", "class ReviewState(TypedDict): ...", ST),
          ("노드를 넣고 잇기", "add_edge", 'builder.add_edge(START, "classify")', ST),
          ("조건에 따라 가기", "조건부 엣지", 'add_conditional_edges("classify", route, [...])', ST),

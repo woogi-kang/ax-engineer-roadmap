@@ -180,7 +180,7 @@
       "questions": [
         {
           "id": "e1",
-          "q": "손님이 라떼 두 잔과 케이크 한 조각을 말했고, 모델이 `place_order`를 두 번 한꺼번에 골랐어요. 둘 다 승인하려면 무엇을 보낼까요?",
+          "q": "손님이 라떼 두 잔과 아메리카노 한 잔을 말했고, 모델이 `place_order`를 두 번 한꺼번에 골랐어요. 둘 다 승인하려면 무엇을 보낼까요?",
           "choices": [
             "`{\"decisions\": [{\"type\": \"approve\"}]}`",
             "`{\"decisions\": [{\"type\": \"approve\"}, {\"type\": \"approve\"}]}`",

@@ -373,7 +373,7 @@ o.append(t.html())
 o.append(t.mark(2, 1, "ChatOllama", A))
 o.append(t.mark(3, 3, "ChatAnthropic", SLATE))
 o.append(caption(200 + c.h + 40 + t.h + 40, "개발할 때는 Ollama, 서비스에서는 회사 모델처럼 자리마다 다른 값을 줘요.", 4))
-d.save("x_config", o, "실제 서비스에서는 모델 이름을 코드에 적지 않고 환경 변수로 받는 일이 많아요. 위 코드는 LLM_MODEL 값을 그대로 init_chat_model에 넘겨요. 같은 코드를 값만 바꿔 두 번 실행했어요. ollama 값이면 ChatOllama가 만들어지고, anthropic 값이면 ChatAnthropic을 만들려다 패키지가 없다고 멈춰요. 코드는 한 글자도 안 바꿨어요. 값은 맥과 Git Bash라면 LLM_MODEL=값 uv run 파일 이름처럼 명령 앞에 붙이고, PowerShell이라면 $env:LLM_MODEL에 먼저 넣어요. 안 넣으면 KeyError로 멈춰요. 그래서 이 코드에는 seed를 넣지 않았어요. 회사마다 안 받는 설정이 달라서, 값만 바꿔 쓸 코드에는 옮겨 갈 회사들이 모두 받는 설정만 적어요. 내 컴퓨터에서는 Ollama로 연습하고, 서비스 서버에서는 키가 있는 회사 모델로 돌리는 식이에요. 두 줄 모두 모델을 부르지는 않았어요." + NORUN, part=("p7", "실제 상황"))
+d.save("x_config", o, "실제 서비스에서는 모델 이름을 코드에 적지 않고 환경 변수로 받는 일이 많아요. 위 코드는 LLM_MODEL 값을 그대로 init_chat_model에 넘겨요. 같은 코드를 값만 바꿔 두 번 실행했어요. ollama 값이면 ChatOllama가 만들어지고, anthropic 값이면 ChatAnthropic을 만들려다 패키지가 없다고 멈춰요. 코드는 한 글자도 안 바꿨어요. 값은 맥과 Git Bash라면 LLM_MODEL=값 uv run 파일 이름처럼 명령 앞에 붙이고, PowerShell이라면 $env:LLM_MODEL에 먼저 넣어요. 안 넣으면 KeyError로 멈춰요. 그리고 이 코드에는 temperature와 seed를 넣지 않았어요. 회사마다 안 받는 설정이 달라서, 값만 바꿔 쓸 코드에는 옮겨 갈 회사들이 모두 받는 설정만 적어요. 내 컴퓨터에서는 Ollama로 연습하고, 서비스 서버에서는 키가 있는 회사 모델로 돌리는 식이에요. 두 줄 모두 모델을 부르지는 않았어요." + NORUN, part=("p7", "실제 상황"))
 
 o = d.page("x_team", "7. 실제 상황", "팀이 같이 쓰는 틀은 빈칸 이름부터 물어봐요")
 t = Term(96, 210, 1728, [("py", l[4:]) if l.startswith(">>> ") else ("out", l) for l in O("159-14").split("\n")], fs=44, title="파이썬", sid="x_team")
