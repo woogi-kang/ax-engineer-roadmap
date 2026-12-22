@@ -5,7 +5,7 @@
       "questions": [
         {
           "id": "w1",
-          "q": "`my-cafe`에서 만든 컴포넌트 세 개를 그대로 `next-cafe`의 페이지에 넣으려고 해요. Build Error가 나는 파일은 무엇일까요?",
+          "q": "React 9강까지 `my-cafe`에서 만든 컴포넌트 세 개를 그대로 `next-cafe`의 페이지에 넣으려고 해요. Build Error가 나는 파일은 무엇일까요?",
           "choices": [
             "카페 이름을 적은 `Header.tsx`",
             "잔 수를 `useState`로 세는 `MenuCard.tsx`",
