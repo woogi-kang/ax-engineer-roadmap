@@ -32,7 +32,7 @@
    "page": 19,
    "part": "4 · state는 누가 갖나요",
    "title": "검색해도 잔 수가 남게 옮기기",
-   "goal": "모카를 두 번 담고 검색 칸에 라를 넣었다가 지우면 모카가 0잔이 돼요. 잔 수 state를 App으로 옮기고 카드에는 onAdd를 넘겨요. 위쪽 장바구니 숫자가 올라가고, 검색해도 그대로 남으면 돼요. 카드 안에 있던 잔 수는 지워도 돼요.",
+   "goal": "모카를 두 번 담고 검색 칸에 ‘라’를 넣었다가 지우면 모카가 0잔이 돼요. 잔 수 state를 App으로 옮기고 카드에는 onAdd를 넘겨요. 위쪽 장바구니 숫자가 올라가고, 검색해도 그대로 남으면 돼요. 카드 안에 있던 잔 수는 지워도 돼요.",
    "code": "import { useState } from \"react\";\n\nconst menus = [\n  { id: 1, name: \"아메리카노\" },\n  { id: 2, name: \"라떼\" },\n  { id: 3, name: \"모카\" },\n  { id: 4, name: \"녹차\" },\n];\n\ntype MenuCardProps = {\n  name: string;\n};\n\nfunction MenuCard({ name }: MenuCardProps) {\n  const [qty, setQty] = useState(0);\n\n  return (\n    <div className=\"flex items-center justify-between rounded border border-gray-200 bg-white p-3\">\n      <span>\n        {name} {qty}잔\n      </span>\n      <button className=\"rounded bg-blue-600 px-3 py-1 text-sm text-white cursor-pointer\" onClick={() => setQty(qty + 1)}>\n        담기\n      </button>\n    </div>\n  );\n}\n\nfunction App() {\n  const [keyword, setKeyword] = useState(\"\");\n  const shown = menus.filter((m) => m.name.includes(keyword));\n\n  return (\n    <main className=\"max-w-md flex flex-col gap-2\">\n      <p className=\"font-bold\">장바구니 0잔</p>\n      <input\n        className=\"w-full rounded border border-gray-200 bg-white px-3 py-2 text-sm\"\n        placeholder=\"메뉴 찾기\"\n        value={keyword}\n        onChange={(e) => setKeyword(e.target.value)}\n      />\n      {shown.map((m) => (\n        <MenuCard key={m.id} name={m.name} />\n      ))}\n    </main>\n  );\n}\n"
   },
   {

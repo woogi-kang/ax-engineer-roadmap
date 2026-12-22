@@ -16,7 +16,7 @@
    "page": 18,
    "part": "3 · key 제대로 쓰기",
    "title": "메모가 엉뚱한 메뉴로 가는 key 고치기",
-   "goal": "라떼 칸에 얼음 적게를 적고 버튼을 눌러요. 글자가 아메리카노 칸에 붙어요. MenuRows의 key 한 군데만 고치고 실행한 다음 똑같이 해 봐요. 이번에는 글자가 라떼를 따라가야 해요.",
+   "goal": "라떼 칸에 ‘얼음 적게’를 적고 버튼을 눌러요. 글자가 아메리카노 칸에 붙어요. MenuRows의 key 한 군데만 고치고 실행한 다음 똑같이 해 봐요. 이번에는 글자가 라떼를 따라가야 해요.",
    "code": "import { useState } from \"react\";\n\ntype Menu = { id: number; name: string };\n\n// 이 함수의 key만 고쳐요\nfunction MenuRows({ menus }: { menus: Menu[] }) {\n  return (\n    <ul className=\"flex flex-col gap-2\">\n      {menus.map((m, index) => (\n        <li key={index} className=\"flex items-center gap-2 rounded border border-gray-200 bg-white p-2\">\n          <span className=\"w-20 shrink-0 font-semibold text-sm\">{m.name}</span>\n          <input className=\"w-full rounded border border-gray-200 px-2 py-1 text-sm\" placeholder=\"요청 메모\" />\n        </li>\n      ))}\n    </ul>\n  );\n}\n\n// 아래는 버튼을 누르면 맨 앞에 콜드브루를 넣는 코드예요. 9강에서 배우니 지금은 읽지 않아도 돼요\nfunction App() {\n  const [menus, setMenus] = useState<Menu[]>([\n    { id: 1, name: \"아메리카노\" },\n    { id: 2, name: \"라떼\" },\n    { id: 3, name: \"모카\" },\n  ]);\n\n  return (\n    <div className=\"max-w-md\">\n      <button\n        className=\"mb-3 rounded bg-blue-600 px-3 py-1 text-sm text-white cursor-pointer disabled:opacity-50\"\n        disabled={menus.length > 3}\n        onClick={() => setMenus([{ id: 4, name: \"콜드브루\" }, ...menus])}\n      >\n        맨 앞에 콜드브루 넣기\n      </button>\n      <MenuRows menus={menus} />\n    </div>\n  );\n}\n"
   },
   {
@@ -24,7 +24,7 @@
    "page": 24,
    "part": "4 · 골라서 그려요",
    "title": "품절인 라떼에 배지와 안내 글 넣기",
-   "goal": "라떼는 soldOut이 true인데 다른 카드와 똑같아요. MenuCard를 고쳐서 품절이면 이름 옆에 품절 배지를 붙이고, 담기 버튼 대신 오늘은 품절이에요가 나오게 해요. 다 했으면 모카도 품절로 바꿔 봐요.",
+   "goal": "라떼는 soldOut이 true인데 다른 카드와 똑같아요. MenuCard를 고쳐서 품절이면 이름 옆에 품절 배지를 붙이고, 담기 버튼 대신 ‘오늘은 품절이에요’가 나오게 해요. 다 했으면 모카도 품절로 바꿔 봐요.",
    "code": "type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nconst menus: Menu[] = [\n  { id: 1, name: \"아메리카노\", price: 4500, soldOut: false },\n  { id: 2, name: \"라떼\", price: 5000, soldOut: true },\n  { id: 3, name: \"모카\", price: 5500, soldOut: false },\n  { id: 4, name: \"녹차\", price: 4800, soldOut: false },\n];\n\ntype MenuCardProps = {\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nfunction MenuCard({ name, price, soldOut }: MenuCardProps) {\n  return (\n    <div className=\"rounded-lg border border-gray-200 bg-white p-3 shadow\">\n      <h2 className=\"text-lg font-bold text-gray-900\">{name}</h2>\n      <p className=\"mt-2 text-sm text-gray-600\">{price}원</p>\n      <button className=\"mt-2 rounded bg-blue-600 px-3 py-1 text-sm text-white cursor-pointer\">담기</button>\n    </div>\n  );\n}\n\nfunction App() {\n  return (\n    <section className=\"max-w-md flex flex-col gap-2\">\n      {menus.map((m) => (\n        <MenuCard key={m.id} name={m.name} price={m.price} soldOut={m.soldOut} />\n      ))}\n    </section>\n  );\n}\n"
   },
   {
