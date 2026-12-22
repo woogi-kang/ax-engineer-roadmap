@@ -88,13 +88,39 @@ export const menus: Menu[] = [
 ];
 ```
 
-`src/components/MenuList.tsx`에서 분류 state를 만들고 `filter`로 걸러요.
+`src/components/MenuList.tsx`의 import 줄 아래에 분류 이름과 버튼 모양을 적어요.
+
+```tsx
+const categories = ["전체", "커피", "차", "디저트"];
+const activeBtn = "rounded-full bg-amber-700 px-4 py-1 font-bold text-white";
+const idleBtn = "rounded-full bg-amber-200 px-4 py-1 font-bold text-amber-900";
+```
+
+`MenuList` 함수 안에 분류 state를 더하고, 9강에서 만든 `shown` 줄을 분류로 거르게 바꿔요. 검색 조건은 2번에서 다시 넣어요.
 
 ```tsx
 const [category, setCategory] = useState("전체");
 
 const shown = menus.filter((m) => category === "전체" || m.category === category);
 ```
+
+`<SearchBox />` 바로 아래에 분류 버튼을 놓아요. 지금 고른 분류만 진한 색이에요.
+
+```tsx
+<div className="mt-4 flex justify-center gap-2">
+  {categories.map((c) => (
+    <button
+      key={c}
+      className={category === c ? activeBtn : idleBtn}
+      onClick={() => setCategory(c)}
+    >
+      {c}
+    </button>
+  ))}
+</div>
+```
+
+차를 누르면 녹차와 유자차 두 장만 남고, 전체를 누르면 여덟 장이 돌아와요.
 
 ### 2. 조건 넓히기 (3파트)
 
@@ -113,13 +139,26 @@ const shown = menus.filter((m) => {
 });
 ```
 
-분류 버튼은 이름 배열을 `map`으로 돌려 만들고, 품절 빼기는 체크박스 하나로 만들어요. 개수와 안내 글은 `shown`에서 바로 얻어요.
+분류 버튼 아래에 품절 빼기 체크박스와 개수를 놓아요. 개수는 state로 두지 않고 `shown`에서 바로 얻어요.
 
 ```tsx
-const categories = ["전체", "커피", "차", "디저트"];
+<label className="mt-4 flex items-center justify-center gap-2 text-amber-900">
+  <input
+    type="checkbox"
+    checked={hideSold}
+    onChange={(e) => setHideSold(e.target.checked)}
+  />
+  품절 빼기
+</label>
+<p className="mt-4 text-center text-amber-700">{shown.length}개</p>
+```
 
-<p>{shown.length}개</p>
-{shown.length === 0 && <p>찾는 메뉴가 없어요</p>}
+그 아래의 안내 글과 카드는 10강에서 쓰던 그대로예요. 둘 다 `shown`을 보니 조건이 늘어도 고칠 것이 없어요.
+
+```tsx
+{shown.length === 0 && (
+  <p className="mt-4 text-center text-amber-700">찾는 메뉴가 없어요</p>
+)}
 {shown.map((m) => (
   <MenuCard
     key={m.id}
@@ -136,14 +175,22 @@ const categories = ["전체", "커피", "차", "디저트"];
 
 ### 3. 메뉴판 완성하기 (6파트)
 
-`maxPrice` state와 가격 조건 한 줄, 조건을 모두 처음으로 돌리는 `reset` 함수를 더해요.
+가격 조건을 담을 state를 더해요.
 
 ```tsx
 const [maxPrice, setMaxPrice] = useState(10000);
+```
 
+`shown`을 만드는 `filter` 안에서는 가격을 묻는 줄을 더하고 `return` 줄을 바꿔요.
+
+```tsx
 const matchPrice = m.price <= maxPrice;
 return matchName && matchCategory && matchSold && matchPrice;
+```
 
+`shown` 아래에 조건을 모두 처음으로 돌리는 `reset` 함수를 만들어요.
+
+```tsx
 function reset() {
   setKeyword("");
   setCategory("전체");
@@ -152,21 +199,51 @@ function reset() {
 }
 ```
 
+분류 버튼과 품절 빼기 사이에 가격 버튼 두 개를 놓아요.
+
+```tsx
+<div className="mt-3 flex justify-center gap-2">
+  <button
+    className={maxPrice === 10000 ? activeBtn : idleBtn}
+    onClick={() => setMaxPrice(10000)}
+  >
+    전체 가격
+  </button>
+  <button
+    className={maxPrice === 5000 ? activeBtn : idleBtn}
+    onClick={() => setMaxPrice(5000)}
+  >
+    5000원 이하
+  </button>
+</div>
+```
+
+개수 아래에는 조건 지우기 버튼을 놓아요. 누르면 방금 만든 `reset`이 불려요.
+
+```tsx
+<button
+  className="mx-auto mt-4 block rounded-lg border border-amber-300 px-4 py-1 text-amber-900"
+  onClick={reset}
+>
+  조건 지우기
+</button>
+```
+
 디저트와 5000원 이하를 고르면 마들렌과 쿠키 두 장이 남고, 조건 지우기를 누르면 여덟 장이 돌아와요.
 
-같은 `menus`에서 다른 조건으로 한 번 더 걸러 오늘의 추천을 만들어요. 원본이 그대로라서 걸러 낸 목록을 여러 개 만들어도 서로 섞이지 않아요.
+같은 `menus`에서 다른 조건으로 한 번 더 걸러 오늘의 추천을 만들어요. 원본이 그대로라서 걸러 낸 목록을 여러 개 만들어도 서로 섞이지 않아요. `picks`는 `shown` 아래에, 추천 글은 `<SearchBox />` 위에 적어요.
 
 ```tsx
 const picks = menus.filter((m) => !m.soldOut && m.price <= 4500);
 ```
 
 ```tsx
-<p className="…">
+<p className="mx-auto mt-4 max-w-sm rounded-xl bg-amber-100 px-4 py-2 text-center font-bold text-amber-900">
   오늘의 추천: {picks.map((m) => m.name).join(", ")}
 </p>
 ```
 
-추천에는 아메리카노와 쿠키가 나오고, 차를 눌러도 추천은 그대로예요.
+추천에는 아메리카노와 쿠키가 나오고, 차를 눌러도 추천은 그대로예요. 다 만든 모양은 [React 12강의 시작 파일](../91-react-localstorage/start)에 있어요. 막히면 견줘 봐요.
 
 ## 명령어 요약
 
@@ -188,7 +265,7 @@ const picks = menus.filter((m) => !m.soldOut && m.price <= 4500);
 | 카드가 하나도 안 나와요(오류 메시지 없음) | `filter` 함수에 `{ }`를 열고 `return`을 안 썼어요 | `return`을 쓰거나 `{ }` 없이 한 줄로 써요 |
 | 걸러도 카드가 그대로예요 | `shown`을 만들고 `menus.map`으로 그렸어요 | `shown.map`으로 바꿔요 |
 | 검색어를 지워도 메뉴가 안 돌아와요 | 걸러 낸 결과를 원본 state에 덮어썼어요 | 원본 `menus`는 두고 조건 state만 바꿔요 |
-| 글자를 치면 한 글자씩 늦게 걸러져요 | `shown`을 state에 담고 `set` 바로 다음 줄에서 `keyword`를 썼어요 | `shown`은 `const shown = menus.filter(...)`로 그릴 때 계산해요 |
+| 글자를 치면 한 번씩 늦게 걸러져요 | `shown`을 state에 담고 `set` 바로 다음 줄에서 `keyword`를 썼어요 | `shown`은 `const shown = menus.filter(...)`로 그릴 때 계산해요 |
 | 담기를 눌러도 장바구니가 0잔이에요. Console에 `onAdd is not a function`이 나올 때도 있어요 | 카드를 그리는 줄에서 `id`나 `onAdd`를 빠뜨렸어요 | `id={m.id}`와 `onAdd={onAdd}`를 다시 적어요 |
 | 검색어 끝에 공백이 있으면 0개예요 | `includes`가 공백도 글자로 찾아요 | `keyword.trim()`을 써요 |
 

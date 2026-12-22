@@ -44,7 +44,7 @@ W("state", o, "서버의 답은 나중에 와요. 그래서 menus를 state로 �
 o = [sec("effect")] + head(P3, "useEffect 안에 async 함수를 만들고, 바로 불러요")
 ee = ed("ok", "components/MenuList.tsx", a=13, b=22, top=196, w=1150, fs=34)
 o.append(ee.html())
-RUN = [(0, "처음 그린 뒤 effect가 실행돼요", BRW), (7, "만든 함수를 바로 불러요", FETC), (2, "서버의 답을 기다려요", FETC), (3, "JSON을 배열로 읽어요", PYC), (4, "state에 담으면 다시 그려요", BRW)]
+RUN = [(0, "처음 그린 다음 effect가 실행돼요", BRW), (7, "만든 함수를 바로 불러요", FETC), (2, "서버의 답을 기다려요", FETC), (3, "JSON을 배열로 읽어요", PYC), (4, "state에 담으면 다시 그려요", BRW)]
 for k, (i, t_, c) in enumerate(RUN):
     x, y, w_, h_ = ee.band(i)
     o.append(run(1 + k, x, y, w_, h_))
@@ -81,7 +81,7 @@ sl = SH["ok"]["server"][:2]
 tm, th, tly = term(96, 196, 1728, [("cmd", "uv run python -m http.server 8000"), ("out", "Serving HTTP on 0.0.0.0 port 8000 (http://0.0.0.0:8000/) ..."), ("out", sl[0]), ("out", sl[1])], 28, "터미널 · cafe-server")
 o.append(tmark(tmark(tm, "200 -", 1, PYC, -1), "304 -", 2, GRAY, -1))
 LY = 196 + th + 70
-LN = [("effect 1번째", "처음 그린 뒤", "200", "내용을 받아요", PYC), ("effect 2번째", "StrictMode가 한 번 더", "304", "지난번과 같아요 (내용은 안 보내요)", GRAY)]
+LN = [("effect 1번째", "처음 그린 다음", "200", "내용을 받아요", PYC), ("effect 2번째", "StrictMode가 한 번 더", "304", "지난번과 같아요 (내용은 안 보내요)", GRAY)]
 for k, (a_, s_, c_, t_, col_) in enumerate(LN):
     y = LY + k * 170
     o.append(nbox(96, y, 520, 130, a_, BRW, s_, 1 + k, fs=34))
@@ -114,8 +114,8 @@ o.append(link(4, 900 + 40, ej2.cy(2) + 20, rx + rw_ - 20, ry, FILEC, 4))
 o.append(tag(900, ej2.top + ej2.h + 46, "라떼의 품절도 JSON의 \"soldOut\": true에서 와요", FILEC, 4, 28, lead=False))
 o.append(caption(ej2.top + ej2.h + 120, "MenuCard는 그대로예요. 바뀐 건 menus가 오는 곳이에요. App의 handleAdd는 실습 3번에서 고쳐요", 5, INK, 30, x=900, w=924))
 DY = ej2.top + ej2.h + 230
-o.append(p(f"position:absolute;left:900px;top:{DY}px;width:924px;box-sizing:border-box;padding:16px 24px;border-radius:12px;background:#FBEAEA;font-family:{MONO};font-size:24px;color:{RED};white-space:pre;text-decoration:line-through", '89  import { menus } from "../data/menu";', rise(5)))
-o.append(p(f"position:absolute;left:900px;top:{DY + 84}px;width:924px;box-sizing:border-box;padding:16px 24px;border-radius:12px;background:#E6F4EC;font-family:{MONO};font-size:24px;color:{PYC};white-space:pre", '92  const [menus, setMenus] = useState&lt;Menu[]&gt;([]);', rise(6)))
+o.append(p(f"position:absolute;left:900px;top:{DY}px;width:924px;box-sizing:border-box;padding:16px 24px;border-radius:12px;background:#FBEAEA;font-family:{MONO};font-size:24px;color:{RED};white-space:pre;text-decoration:line-through", '10강  import { menus } from "../data/menu";', rise(5)))
+o.append(p(f"position:absolute;left:900px;top:{DY + 84}px;width:924px;box-sizing:border-box;padding:16px 24px;border-radius:12px;background:#E6F4EC;font-family:{MONO};font-size:24px;color:{PYC};white-space:pre", '13강  const [menus, setMenus] = useState&lt;Menu[]&gt;([]);', rise(6)))
 W("result", o, "받아 온 메뉴로 화면이 그려져요. 담기 버튼을 두 번 누르면 장바구니가 2잔이 돼요. 10강에서 만든 그대로예요. 라떼의 품절 표시는 menus.json의 soldOut 값에서 왔어요. 바뀐 것은 menus가 어디서 오는지예요. MenuCard는 한 글자도 고치지 않았어요. 화면의 앱은 장바구니 목록을 뺀 작은 앱이라 App도 그대로예요. 여러분의 App은 handleAdd에서 menus를 찾아 쓰니까, 실습 3번처럼 누른 메뉴를 통째로 받게 고쳐요. 안 고치면 menus를 가져올 수 없다는 오류가 나고 화면이 하얘져요." + SHOT + " 서버 요청 줄은 파이썬 서버(uv run python -m http.server 8000)를 실제로 켜고 찍힌 그대로예요.")
 
 # =====================================================================================================================
@@ -316,13 +316,14 @@ tm, th, tly = term(680, 196, 1144, [("cmd", "npm run dev"), ("dim", "⋮"), ("ou
 o.append(tmark(tm, "ECONNREFUSED", 3, RED, 0))
 xe = 704
 o.append(tag(xe, tly(3) + 70, "연결을 거절당했어요. 8000번에서 듣는 서버가 없어요", RED, 3, 28, lead=False))
-cof = [("error", "Failed to load resource: the server responded with a status of 502 (Bad Gateway)", ""), ("error", "Uncaught (in promise) TypeError: Failed to execute 'json' on 'Response': Unexpected end of JSON input", "")]
-cy5 = 196 + th + 120
+cof = [("error", "Failed to load resource: the server responded with a status of 502 (Bad Gateway)", ""), ("error", "Uncaught (in promise) SyntaxError: Failed to execute 'json' on 'Response': Unexpected end of JSON input", "")]
+o.append(p(f"position:absolute;left:{xe}px;top:{tly(3) + 110}px;width:1120px;font-size:24px;color:{SUB}", "컴퓨터에 따라 AggregateError [ECONNREFUSED]로 나와요. ECONNREFUSED만 찾으면 돼요", fade(3)))
+cy5 = 196 + th + 150
 o.append(console(680, cy5, 1144, cof, 22, rise(4)))
 fy = cy5 + con_h(cof, 1144, 22) + 40
 o.append(p(f"position:absolute;left:680px;top:{fy}px;font-size:28px;font-weight:700;color:{PYC}", "고치기: 서버 터미널에서 다시 켜요", fade(5)))
 o.append(chip(680, fy + 54, "$ uv run python -m http.server 8000", PYC, fade(5), 28))
-W("e_off", o, "파이썬 서버를 켜지 않았거나 꺼졌으면 카드가 하나도 없는 화면이 돼요. Vite가 8000번에 다녀오려 했지만 연결을 거절당했어요. 앱을 켠 터미널에 http proxy error와 ECONNREFUSED가 찍히고, Vite는 브라우저에 Bad Gateway라는 502 번호를 돌려줘요. Console에는 502와 Unexpected end of JSON input이 나와요. 서버 터미널에서 uv run python -m http.server 8000을 다시 치면 고쳐져요. 이럴 때 빈 화면 대신 안내를 보여 주는 방법은 다음 챕터에서 배워요." + CONS + SRV)
+W("e_off", o, "파이썬 서버를 켜지 않았거나 꺼졌으면 카드가 하나도 없는 화면이 돼요. Vite가 8000번에 다녀오려 했지만 연결을 거절당했어요. 앱을 켠 터미널에 http proxy error와 ECONNREFUSED가 찍혀요. 컴퓨터에 따라 Error 자리에 AggregateError가 나오기도 하니 ECONNREFUSED라는 글자를 찾아요. Vite는 브라우저에 Bad Gateway라는 502 번호를 돌려줘요. Console에는 502와 Unexpected end of JSON input이 나와요. 서버 터미널에서 uv run python -m http.server 8000을 다시 치면 고쳐져요. 이럴 때 빈 화면 대신 안내를 보여 주는 방법은 다음 챕터에서 배워요." + CONS + SRV)
 
 # =====================================================================================================================
 # Part 6: real situations

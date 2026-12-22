@@ -278,7 +278,7 @@ TBL = [("", "export default", "이름 붙여 내보내기"),
        ("내보내기", "export default Footer;", "export function Footer() { … }"),
        ("가져오기", 'import Footer from "./components/Footer";', 'import { Footer } from "./components/Footer";'),
        ("파일 하나에", "하나만", "여러 개"),
-       ("가져올 때 이름", "중괄호 없이", "중괄호 안에, 내보낸 이름 그대로"),
+       ("가져올 때 이름", "마음대로 정해요 (파일 이름과 같게 맞춰요)", "내보낸 이름 그대로"),
        ("이 수업에서는", "컴포넌트 하나에 파일 하나, 이 방법", "모양만 알아 두기")]
 rows_ = []
 for k, (a_, b_, c_) in enumerate(TBL):
@@ -289,19 +289,19 @@ for k, (a_, b_, c_) in enumerate(TBL):
                  + p(f"width:300px;flex:none;font-size:28px;font-weight:700;color:{SUB}", e(a_)) + cell(b_, RC if hd else INK) + cell(c_, FTR if hd else INK) + '</div>')
 o.append(f'<div{STAGGER(1, 80)} style="position:absolute;left:96px;top:220px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
 o.append(tag(96, 860, "Vite가 만든 App.tsx도, 이 덱의 컴포넌트 파일도 export default예요", RC, 2, 30, lead=False))
-W("twoways", o, "두 방법을 나란히 놓았어요. export default는 파일의 대표 하나를 내보내요. 가져올 때 중괄호 없이 적어요. 이름 붙여 내보내기는 파일 하나에서 여러 개를 내보낼 수 있고, 가져올 때 중괄호 안에 내보낸 이름을 똑같이 적어요. 이 수업에서는 컴포넌트 하나에 파일 하나를 두고 export default로 내보내요. Vite가 만들어 준 App.tsx도 그 모양이에요. 이름 붙여 내보내기는 남의 코드나 라이브러리에서 자주 보이니 모양만 알아 둬요.")
+W("twoways", o, "두 방법을 나란히 놓았어요. export default는 파일의 대표 하나를 내보내요. 가져올 때 중괄호 없이 적고, 이름은 가져오는 쪽에서 마음대로 정할 수 있어요. 헷갈리지 않게 파일 이름과 같게 맞춰요. 이름 붙여 내보내기는 파일 하나에서 여러 개를 내보낼 수 있고, 가져올 때 중괄호 안에 내보낸 이름을 똑같이 적어요. 이 수업에서는 컴포넌트 하나에 파일 하나를 두고 export default로 내보내요. Vite가 만들어 준 App.tsx도 그 모양이에요. 이름 붙여 내보내기는 남의 코드나 라이브러리에서 자주 보이니 모양만 알아 둬요.")
 
 o = [sec("vs")] + head(P3, "앞에서 배운 것과 나란히 놓고 봐요")
-VS = [("28 파이썬 모듈", "from cart import Cart", 'import Footer from "./components/Footer";', "파일로 나누고 import로 가져와 써요"),
-      ("69 JS 함수", "function total() { return 9500; }", "function Footer() { return <footer>…</footer>; }", "컴포넌트도 함수예요. 돌려주는 값이 화면 조각이에요"),
-      ("59 HTML 태그", "<footer>…</footer>", "<Footer />", "대문자로 시작하면 내가 만든 컴포넌트예요"),
-      ("74 DOM", "menuList.append(li);", "<MenuList />", "화면에 붙이는 일은 React가 해요")]
+VS = [("파이썬 프로그래밍 17강 모듈", "from cart import Cart", 'import Footer from "./components/Footer";', "파일로 나누고 import로 가져와 써요"),
+      ("자바스크립트 4강 함수", "function total() { return 9500; }", "function Footer() { return <footer>…</footer>; }", "컴포넌트도 함수예요. 돌려주는 값이 화면 조각이에요"),
+      ("HTML과 CSS 6강 태그", "<footer>…</footer>", "<Footer />", "대문자로 시작하면 내가 만든 컴포넌트예요"),
+      ("자바스크립트 8강 DOM", "menuList.append(li);", "<MenuList />", "화면에 붙이는 일은 React가 해요")]
 rows_ = [f'<div style="height:66px;display:flex;flex-direction:row;align-items:center">' + p(f"width:240px;font-size:24px;font-weight:700;color:{GRAY}", "앞 챕터") + p(f"width:460px;font-size:24px;font-weight:700;color:{GRAY}", "그때 쓴 코드") + p(f"width:720px;font-size:24px;font-weight:700;color:{RC}", "오늘 코드") + p(f"flex:1;font-size:24px;font-weight:700;color:{GRAY}", "같은 점") + '</div>']
 for k, (a_, b_, c_, d_) in enumerate(VS):
     py = k == 0
     lb = (f'<span style="color:#AF00DB">from</span> cart <span style="color:#AF00DB">import</span> <span style="color:#267F99">Cart</span>' if py else light(b_))
     rows_.append(f'<div style="height:118px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
-                 + p(f"width:240px;flex:none;font-size:28px;font-weight:700;color:{INK}", e(a_))
+                 + p(f"width:240px;flex:none;font-size:26px;line-height:1.35;font-weight:700;color:{INK};word-break:keep-all", e(a_))
                  + p(f"width:460px;flex:none;padding-right:20px;box-sizing:border-box;font-family:{MONO};font-size:22px;white-space:pre", lb)
                  + p(f"width:720px;flex:none;padding-right:20px;box-sizing:border-box;font-family:{MONO};font-size:22px;white-space:pre", light(c_))
                  + p(f"flex:1;font-size:24px;line-height:1.4;color:{SUB};word-break:keep-all", e(d_)) + '</div>')

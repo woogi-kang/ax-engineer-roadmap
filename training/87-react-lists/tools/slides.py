@@ -266,10 +266,10 @@ W("addone", o, "녹차를 메뉴에 더해 달래요. menu.ts의 배열 끝에 �
 o = [sec("vs74")] + head(P2, "자바스크립트 8강에서는 반복문으로 하나씩 만들어 붙였어요")
 C74 = ["for (const m of menus) {", '  const li = document.createElement("li");', "  li.textContent = `${m.name} ${m.price}원`;", "  menuList.append(li);", "}"]
 C87 = ["{menus.map((m) => (", "  <MenuCard key={m.id} name={m.name} price={m.price} />", "))}"]
-o.append(p(f"position:absolute;left:96px;top:200px;font-size:30px;font-weight:700;color:{GRAY}", "74 DOM (main.js)"))
+o.append(p(f"position:absolute;left:96px;top:200px;font-size:30px;font-weight:700;color:{GRAY}", "자바스크립트 8강 DOM (main.js)"))
 e74 = Ed(96, 250, 840, C74, fname="main.js", fs=24, path="js-web › main.js")
 o.append(e74.html())
-o.append(p(f"position:absolute;left:984px;top:200px;font-size:30px;font-weight:700;color:{RC}", "87 React (MenuList.tsx)", rise(1)))
+o.append(p(f"position:absolute;left:984px;top:200px;font-size:30px;font-weight:700;color:{RC}", "React 8강 (MenuList.tsx)", rise(1)))
 e87 = Ed(984, 250, 840, C87, fname="MenuList.tsx", fs=24, path="my-cafe › src › components")
 o.append(f'<div{rise(1)}>' + e87.html() + '</div>')
 ROWS = [("메뉴를 돌며", "for...of", "menus.map"), ("화면 조각 만들기", "createElement로 만들고 글자 넣기", "<MenuCard … />를 돌려주기"),

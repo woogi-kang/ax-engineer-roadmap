@@ -56,7 +56,7 @@
 - 브라우저는 한 번 받은 답을 넣어 뒀다가 다시 쓰기도 해요. 그래서 `fetch`에 `{ cache: "no-cache" }`를 붙여, 넣어 둔 답을 쓰기 전에 바뀐 것이 있는지 서버에 꼭 물어보게 해요.
 - `fetch`는 서버에 물어서 Promise를 돌려줘요. 자바스크립트 12강처럼 `await`로 기다려요. 답의 몸통을 읽는 `res.json()`도 Promise라서 `await`가 한 번 더 필요해요.
 - 서버의 답은 나중에 와요. 그래서 `menus`는 `useState<Menu[]>([])`로 빈 배열에서 시작하고, 답이 오면 `setMenus(data)`로 채워서 화면을 다시 그려요.
-- 서버에 물어보는 일은 그리는 도중이 아니라 그린 뒤에 해요. `useEffect(() => { ... }, [])` 안에서 처음 한 번만 불러요.
+- 서버에 물어보는 일은 그리는 도중이 아니라 그린 다음에 해요. 9강에서 본 것처럼 React는 화면의 HTML을 고친 다음에 `useEffect`를 실행해요. 그래서 `useEffect(() => { ... }, [])` 안에서 처음 한 번만 불러요.
 - effect 함수 자체는 `async`로 못 만들어요. 안에 `async function loadMenus()`를 만들고 바로 불러요.
 - 앱은 5173번, 파이썬 서버는 8000번이에요. 포트가 달라서 브라우저가 막는 것이 CORS예요. 서버에 허락 표시를 다는 방법은 백엔드에서 배워요. 오늘은 `vite.config.ts`의 `proxy`로 Vite가 대신 8000번에 다녀오게 해서 피해 가요.
 
@@ -91,6 +91,8 @@ uv run python -m http.server 8000
 ```
 Serving HTTP on 0.0.0.0 port 8000 (http://0.0.0.0:8000/) ...
 ```
+
+맥에서는 `0.0.0.0` 자리에 `::`, 아래 요청 줄의 `127.0.0.1` 자리에 `::1`이 보이기도 해요. 주소를 적는 방법이 다를 뿐 뜻은 같아요.
 
 브라우저에서 `http://localhost:8000/api/menus.json`을 열면 파일 내용이 그대로 보여요. 서버 터미널에는 요청 줄이 한 줄 찍혀요.
 
@@ -269,7 +271,7 @@ export default defineConfig({
 | `res.status` | 서버가 준 번호예요. 200이면 잘 왔어요 |
 | `res.ok` | 번호가 200번대면 true예요 |
 | `useState<Menu[]>([])` | 빈 배열로 시작하는 메뉴 state를 만들어요 |
-| `useEffect(() => { loadMenus(); }, [])` | 처음 그린 뒤 한 번만 불러요 |
+| `useEffect(() => { loadMenus(); }, [])` | 처음 그린 다음 한 번만 불러요 |
 | `server: { proxy: { "/api": "http://localhost:8000" } }` | `/api`로 시작하는 주소를 8000번으로 넘겨요 |
 | `npm run dev` | 개발 서버를 켜요 |
 
@@ -282,7 +284,9 @@ export default defineConfig({
 | 화면이 하얗고 `does not provide an export named 'menus'` | `menu.ts`에서 `menus`를 지웠는데 `App.tsx`가 아직 가져와요 | 실습 3번처럼 `App.tsx`의 import와 `handleAdd`를 고쳐요 |
 | `menus.json`을 고치고 새로고침해도 옛 가격이에요 | 브라우저가 받아 둔 답을 다시 썼어요 | `fetch`에 `{ cache: "no-cache" }`를 붙였는지 봐요 |
 | `blocked by CORS policy` | 앱에서 `http://localhost:8000/...`를 바로 불렀어요 | `fetch("/api/menus.json")`로 적고 `proxy`를 써요 |
-| `502 (Bad Gateway)`, `http proxy error`, `ECONNREFUSED` | 파이썬 서버가 꺼져 있어요 | 서버 터미널에서 `uv run python -m http.server 8000`을 다시 쳐요 |
+| `502 (Bad Gateway)`, `http proxy error`, `ECONNREFUSED` | 파이썬 서버가 꺼져 있어요. 컴퓨터에 따라 `AggregateError [ECONNREFUSED]`로 나와요 | 서버 터미널에서 `uv run python -m http.server 8000`을 다시 쳐요 |
+| 서버를 켤 때 `OSError: [Errno 48] Address already in use` | 다른 터미널에서 켠 서버가 8000번을 쓰고 있어요 | 먼저 켠 터미널에서 `Ctrl+C`로 끄거나, 그 서버를 그대로 써요 |
+| `Expected ',' or ']' after array element in JSON` | `menus.json`에서 앞 줄 끝의 쉼표를 빠뜨렸어요 | 새로 더한 줄의 바로 앞 줄 끝에 쉼표를 붙여요 |
 | `menus.filter is not a function` | `res.json()` 앞의 `await`가 빠졌어요 | `await res.json()`으로 고쳐요 |
 | `useEffect must not return anything besides a function` | `useEffect(async () => ...)`로 썼어요 | 안에 async 함수를 만들어 불러요 |
 | 서버 터미널에 요청 줄이 끝없이 찍혀요 | `fetch`가 `useEffect` 밖, 컴포넌트 함수 몸통에 있어요 | `useEffect(() => { ... }, [])` 안으로 옮겨요 |

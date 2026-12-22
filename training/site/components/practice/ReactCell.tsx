@@ -63,6 +63,8 @@ function buildDoc(runtime: Runtime, userJs: string, hasApp: boolean, channel: st
     if (v === null) return "null";
     if (v === undefined) return "undefined";
     if (typeof v === "string") return v;
+    if (v instanceof Error) return v.name + ": " + v.message;
+    if (v instanceof Promise) return "Promise";
     try { return JSON.stringify(v); } catch(e) { return String(v); }
   }
   function send(kind, args){

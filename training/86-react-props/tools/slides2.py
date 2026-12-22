@@ -97,7 +97,7 @@ bK = Browser(1330, 196, 494, "nochildren")
 o.append(bK.html())
 o.append(tag(1330, 196 + bK.h + 34, "커피 제목 아래 카드가 없어요", RED, 1, 26, lead=False))
 o.append(fixline(96, eK.top + eK.h + 30, 1100, '      </h2>\n      {children}\n    </section>', 3))
-W("enochildren", o, "MenuSection에서 children을 받기만 하고 {children}을 적지 않았어요. 화면에는 커피 제목만 남고 카드 세 장이 사라져요. 부모가 태그 사이에 카드를 넣어도, 자식이 그 자리를 정해 주지 않으면 그려지지 않아요. VS Code는 children에 흐린 밑줄을 긋고 'children' is declared but its value is never read, 곧 받아 놓고 한 번도 안 썼다고 알려 줘요. 제목 아래에 {children}을 적어요." + SHOT + TSC + PRET + " 제목 h2의 긴 className은 …로 줄여 보여 줘요.")
+W("enochildren", o, "MenuSection에서 children을 받기만 하고 {children}을 적지 않았어요. 화면에는 커피 제목만 남고 카드 세 장이 사라져요. 부모가 태그 사이에 카드를 넣어도, 자식이 그 자리를 정해 주지 않으면 그려지지 않아요. VS Code는 children에 흐린 밑줄을 긋고 'children' is declared but its value is never read, 곧 받아 놓고 한 번도 안 썼다고 알려 줘요. 개발 서버에서는 화면이 뜨지만, npm run build는 이 메시지로 멈춰요. 제목 아래에 {children}을 적어요." + SHOT + TSC + PRET + " 제목 h2의 긴 className은 …로 줄여 보여 줘요.")
 
 # =====================================================================================================================
 # Part 5: real situations
@@ -168,7 +168,11 @@ bB = Browser(1404, 196, 420, "x_button", y0=cards[3]["rect"][1] - 60, h_css=card
 o.append(bB.html())
 for b in dom("x_button")["button"][3:]:
     o.append(box(4, *bB.rect(b["rect"], 5), BTN, 4, 14))
-W("xbutton", o, "디저트는 미리 예약을 받아서 버튼 글자를 예약으로 바꿔 달래요. 6강에서 만든 OrderButton은 담기만 보여 줘요. OrderButton에 text라는 props를 더하고, MenuCard에는 buttonText라는 props를 더해 기본값을 담기로 정해요. MenuCard는 받은 buttonText를 OrderButton의 text로 다시 넘겨요. MenuList의 디저트 카드에만 buttonText=\"예약\"을 넘기면, 값이 MenuList에서 MenuCard를 거쳐 OrderButton까지 내려가요. 커피 카드는 넘기지 않았으니 담기 그대로예요. props는 이렇게 여러 층을 거쳐 내려갈 수 있어요." + SHOT + PRET + SHORT)
+o.append(note(1404, 196 + bB.h + 40, 420, "할인을 넣기 전 코드(23쪽)에서 이어서 만들어요.", INK, 26, rise(2)))
+o.append(note(1404, 196 + bB.h + 140, 420, "type에도 한 줄씩 더해요.", INK, 26, rise(3)))
+o.append(p(f"position:absolute;left:1404px;top:{196 + bB.h + 190}px;width:420px;font-family:{MONO};font-size:22px;line-height:1.6;color:{INK};white-space:pre", light("buttonText?: string;\ntext: string;"), rise(3)))
+o.append(note(1404, 196 + bB.h + 290, 420, "세 파일의 전체 코드는 README의 더 해 보기에 있어요.", SUB, 24, rise(3)))
+W("xbutton", o, "디저트는 미리 예약을 받아서 버튼 글자를 예약으로 바꿔 달래요. 24쪽의 할인을 넣기 전 코드에서 이어서 만들어요. 6강에서 만든 OrderButton은 담기만 보여 줘요. OrderButton에 text라는 props를 더하고, MenuCard에는 buttonText라는 props를 더해 기본값을 담기로 정해요. type에도 두 이름을 한 줄씩 더해요. 빠뜨리면 VS Code가 빨간 밑줄로 알려 줘요. MenuCard는 받은 buttonText를 OrderButton의 text로 다시 넘겨요. MenuList의 디저트 카드에만 buttonText=\"예약\"을 넘기면, 값이 MenuList에서 MenuCard를 거쳐 OrderButton까지 내려가요. 커피 카드는 넘기지 않았으니 담기 그대로예요. props는 이렇게 여러 층을 거쳐 내려갈 수 있어요." + SHOT + PRET + SHORT)
 
 # =====================================================================================================================
 # wrap-up
@@ -188,7 +192,7 @@ for k, (a_, b_, c_) in enumerate(TR):
                  + p(f"width:470px;box-sizing:border-box;padding-right:24px;font-size:26px;line-height:1.4;color:{SUB}", e(b_))
                  + p(f"flex:1;font-size:26px;line-height:1.4;font-weight:700;color:{GR}", e(c_)) + '</div>')
 o.append(f'<div{STAGGER(1, 60)} style="position:absolute;left:96px;top:200px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-W("trouble", o, "막혔을 때 보는 표예요. 앞의 네 줄은 VS Code의 빨간 밑줄이나 Vite 빨간 화면에서 보여요. 화면이 하얗게 비면 F12 Console을 열어요. Objects are not valid는 매개변수를 여러 개로 받았을 때, read only는 받은 props를 고쳤을 때 나요. 마지막 줄은 오류는 아니지만 children을 받아 놓고 안 그렸다는 뜻이에요. 화면에서 카드가 사라졌다면 이 밑줄부터 찾아봐요.", ("wrap", "정리"))
+W("trouble", o, "막혔을 때 보는 표예요. 앞의 네 줄은 VS Code의 빨간 밑줄이나 Vite 빨간 화면에서 보여요. 화면이 하얗게 비면 F12 Console을 열어요. Objects are not valid는 매개변수를 여러 개로 받았을 때, read only는 받은 props를 고쳤을 때 나요. 마지막 줄은 children을 받아 놓고 안 그렸다는 뜻이에요. 개발 서버에서는 화면이 뜨지만 npm run build는 이 메시지로 멈춰요. 화면에서 카드가 사라졌다면 이 밑줄부터 찾아봐요.", ("wrap", "정리"))
 
 o = [sec("recap")] + head("정리", "이럴 때 이렇게 해요")
 RCP = [("컴포넌트마다 다른 값을 보여 주고 싶어요", "부모가 넘겨요", '<MenuCard name="라떼" price={5000} />', VAL),
@@ -206,7 +210,7 @@ for k, (when, what, code, c) in enumerate(RCP):
 o.append(f'<div{STAGGER(1, 70)} style="position:absolute;left:96px;top:196px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
 o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:790px;width:1728px;height:140px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:28px;padding:0 36px">'
          + p(f"font-size:28px;font-weight:700;color:{RC};white-space:nowrap", "다음에 배울 것")
-         + p(f"font-size:28px;line-height:1.45;color:{INK}", "87 map: 카드 세 줄도 메뉴 데이터를 배열 하나로 빼고, map으로 MenuCard를 메뉴 수만큼 그려요.") + '</div>')
+         + p(f"font-size:28px;line-height:1.45;color:{INK}", "8강 map: 카드 세 줄도 메뉴 데이터를 배열 하나로 빼고, map으로 MenuCard를 메뉴 수만큼 그려요.") + '</div>')
 W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 같은 컴포넌트에 다른 값을 보여 주려면 부모가 태그에 값을 넘기고, 자식은 꺼내 받아요. 받을 값의 모양은 type으로 적고, 안 넘겨도 되는 값은 물음표와 기본값으로 정해요. 태그 사이에 넣은 내용은 children으로 받아 그려요. 받은 props는 고치지 않고 새 변수에 계산해요. 아직 남은 불편이 있어요. 메뉴가 열 개면 <MenuCard ... /> 줄도 열 줄이에요. 다음 8강에서는 메뉴 정보를 배열 하나로 빼고 자바스크립트 5강에서 배운 map으로 카드를 그려요. 나중에 서버에서 메뉴를 받아 오는 방법(fetch)도 배우는데, 받아 온 값도 이렇게 props로 넘겨요.")
 
 o = [sec("cheatsheet", bg="#FFFFFF")] + head("한 장 요약", "props를 넘기고 받을 때 쓰는 줄")

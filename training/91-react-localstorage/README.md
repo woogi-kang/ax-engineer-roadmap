@@ -64,8 +64,9 @@ App                 cart (state, 메모리)
 - 서랍에는 글자만 들어가요. 배열과 객체는 `JSON.stringify(cart)`로 글자로 바꿔 넣고, 꺼낼 때 `JSON.parse(saved)`로 되돌려요.
 - 없는 이름을 꺼내면 `null`이에요. 그래서 `saved ? JSON.parse(saved) : []`로 대비해요.
 - 저장은 `useEffect(() => { localStorage.setItem("cart", JSON.stringify(cart)); }, [cart]);`로 해요. `cart`가 바뀔 때마다 실행돼요.
-- 불러오기는 처음 값 자리에서 하는 `useState(() => { ... })`가 안전해요. effect로 읽으면 저장 effect가 먼저 `[]`를 써서, 읽기 전에 서랍이 덮일 수 있어요(개발 서버에서 실제로 일어나요).
-- 서랍 값은 손님이 고칠 수도 있어요. 읽는 코드를 `try` `catch`로 감싸 두면 깨진 값에도 앱이 멈추지 않아요.
+- 불러오기는 처음 값 자리에서 하는 `useState(() => { ... })`가 안전해요. effect로 읽으면 3잔을 꺼내도 `cart`는 다음에 그릴 때 바뀌어요. 그사이 저장 effect가 처음 값 `[]`를 서랍에 써요. 개발 서버의 StrictMode는 effect를 한 번 더 실행하니, 두 번째에는 이미 덮인 `[]`를 읽어요.
+- 배포한 앱에서는 effect를 한 번만 실행해서 3잔이 돌아와요. 그래도 저장 effect를 불러오기 effect보다 위에 적으면 배포한 앱에서도 0잔이 돼요. 처음 값 자리에서 읽으면 순서를 걱정하지 않아도 돼요.
+- 서랍 값은 손님이 고칠 수도 있어요. 읽는 코드를 `try` `catch`로 감싸 두면 `{깨짐`처럼 JSON이 아닌 값에도 앱이 멈추지 않아요. `null`이나 `3`은 올바른 JSON이라서 `catch`로 가지 않고, 배열이 아니니 `cart.reduce`에서 멈춰요. 배열인지까지 확인하는 순서는 직접 해 보기에서 따라가 봐요.
 
 ## 실습
 
@@ -83,10 +84,18 @@ localStorage.setItem("count", 3)
 localStorage.getItem("count")
 typeof localStorage.getItem("count")
 localStorage.getItem("menu")
-localStorage.removeItem("count")
 ```
 
-Application 탭의 Local Storage에서 같은 값을 눈으로 확인해요.
+한 줄씩 치면 차례로 `undefined`, `'3'`, `'string'`, `null`이 나와요. 숫자 3을 넣었는데 글자 `'3'`이 나오고, 넣은 적 없는 `menu`는 `null`이에요.
+
+Application 탭의 Local Storage에서 `http://localhost:5173`을 눌러요. `count` 옆에 `3`이 보이면 Console로 돌아와서 지워요.
+
+```js
+localStorage.removeItem("count")
+localStorage.getItem("count")
+```
+
+이번에는 `undefined`와 `null`이 나와요. Application 탭에서도 `count`가 없어졌어요.
 
 ### 2. 저장하기 (4파트)
 
@@ -128,7 +137,7 @@ const [cart, setCart] = useState<CartItem[]>(() => {
 });
 ```
 
-Console에서 `localStorage.setItem("cart", "{깨짐")`을 치고 새로고침해도 빈 장바구니로 시작해요.
+Console에서 `localStorage.setItem("cart", "{깨짐")`을 치고 새로고침해도 빈 장바구니로 시작해요. 2강에서 본 `npm run lint`를 돌리면 `error`를 쓰지 않았다는 경고가 한 줄 나와요. 경고일 뿐이라 앱은 그대로 돌아가요. 무엇이 깨졌는지 보고 싶으면 `return []` 위에 `console.log(error);`를 적어요.
 
 ## 명령어 요약
 
@@ -150,7 +159,7 @@ Console에서 `localStorage.setItem("cart", "{깨짐")`을 치고 새로고침�
 | 서랍 값까지 `[]`가 돼요 | 저장 effect가 처음 값을 덮었어요. 처음 값 함수로 읽어요. |
 | `[object Object]`가 보여요 | `setItem`에 `JSON.stringify(cart)`로 넣어요. |
 | 첫 방문에 화면이 멈춰요 | `getItem`이 `null`일 수 있어요. `saved ? ... : []`로 대비해요. |
-| `SyntaxError ... is not valid JSON` | 서랍에 깨진 값이 있어요. Application 탭에서 지우고, 읽는 코드를 `try` `catch`로 감싸요. |
+| `SyntaxError: "[object Object]" is not valid JSON`이나 `SyntaxError: Expected property name or '}' in JSON at position 1` | 서랍에 깨진 값이 있어요. Application 탭에서 지우고, 읽는 코드를 `try` `catch`로 감싸요. |
 | 오류는 없는데 값이 안 남아요 | 저장과 불러오기의 이름이 같은지 봐요. |
 
 ## 강사용
