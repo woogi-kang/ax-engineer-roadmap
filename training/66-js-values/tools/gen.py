@@ -586,9 +586,9 @@ for nm, a, b, when, c, bg, y, od, ic in PLACES:
              + f'<div style="display:flex;flex-direction:column;gap:12px;flex:1">' + p(f"font-size:44px;font-weight:900;color:{c}", e(nm))
              + p(f"font-size:28px;color:{INK};word-break:keep-all", e(a)) + p(f"font-size:28px;color:{SUB};word-break:keep-all", e(b)) + '</div>'
              + p(f"flex:none;font-size:26px;font-weight:700;color:#FFFFFF;background:{c};border-radius:999px;padding:6px 22px", e(when)) + '</div>')
-o.append(note(96, 810, 700, "둘 다 안에 같은 자바스크립트 엔진이 들어 있어서 문법이 똑같아요.", SUB, 26, fade(4)))
+o.append(note(96, 810, 700, "둘 다 같은 자바스크립트 표준을 따라서 문법이 같아요. Chrome과 Node.js는 엔진(V8)까지 같아요.", SUB, 26, fade(4)))
 o.append(caption("오늘은 Node.js로 터미널에서 실행하며 문법부터 익혀요.", 960, 5))
-W("big", o, "큰 그림이에요. 자바스크립트를 실행하는 곳은 두 군데예요. 하나는 브라우저예요. index.html과 함께 main.js를 받아서, 버튼을 누르면 화면을 바꾸는 일을 해요. 앞 장에서 본 카운터가 그 모습이고, 9강에서 직접 만들어요. 다른 하나는 Node.js예요. 내 컴퓨터에 설치해서 터미널에서 node main.js로 파일을 실행해요. 둘 다 안에 같은 자바스크립트 엔진이 들어 있어서 문법이 똑같아요. 그래서 오늘은 화면 걱정 없이 Node.js로 실행하면서 값과 변수부터 익혀요.")
+W("big", o, "큰 그림이에요. 자바스크립트를 실행하는 곳은 두 군데예요. 하나는 브라우저예요. index.html과 함께 main.js를 받아서, 버튼을 누르면 화면을 바꾸는 일을 해요. 앞 장에서 본 카운터가 그 모습이에요. 화면을 바꾸는 법은 8강에서, 버튼에 반응하는 법은 9강에서 배워요. 다른 하나는 Node.js예요. 내 컴퓨터에 설치해서 터미널에서 node main.js로 파일을 실행해요. 둘 다 같은 자바스크립트 표준을 따라서 문법이 같아요. Chrome과 Node.js는 엔진(V8)까지 같아요. 그래서 오늘은 화면 걱정 없이 Node.js로 실행하면서 값과 변수부터 익혀요.")
 
 # where it runs: python vs js
 o = [sec("where")] + head("큰 그림", "파이썬은 uv run, 자바스크립트는 node로 터미널에서 실행해요")
@@ -1097,7 +1097,7 @@ o.append(f'<div{STAGGER(1, 60)} style="position:absolute;left:96px;top:256px;wid
 for i in (3, 4, 8):
     o.append(tint_x(2, 96, 256 + i * 64 + 2, 1728, 58, RED, 0.10, 0))
 o.append(caption("빨간 줄은 파이썬 버릇대로 쓰면 틀리는 곳이에요.", 975, 3))
-W("compare", o, "오늘 배운 것을 파이썬 옆에 모았어요. 찍기는 print 대신 console.log, 주석은 샵 대신 두 빗금, 변수는 처음에 const나 let을 붙여요. 값 끼우기는 f-string 대신 백틱과 달러 중괄호, 글자 수는 len 대신 점 length예요. 빨갛게 칠한 세 줄은 파이썬 버릇대로 쓰면 틀리는 곳이에요. True를 대문자로 쓰면 ReferenceError, 빈 값은 둘로 나뉘고, -1 번호는 undefined가 나와요. 나머지는 이름만 다르고 하는 일은 같아요.")
+W("compare", o, "오늘 배운 것을 파이썬 옆에 모았어요. 찍기는 print 대신 console.log, 주석은 샵 대신 두 빗금, 변수는 처음에 const나 let을 붙여요. 값 끼우기는 f-string 대신 백틱과 달러 중괄호, 글자 수는 len 대신 점 length예요. 빨갛게 칠한 세 줄은 파이썬 버릇대로 쓰면 틀리는 곳이에요. True를 대문자로 쓰면 ReferenceError, 빈 값은 둘로 나뉘고, -1 번호는 undefined가 나와요. 나머지는 이름만 다르고, 한글과 영어 글자라면 하는 일이 같아요. 이모지는 length가 2로 나오기도 해요. 파이썬의 len은 1이에요.")
 
 # ======================================================================
 # part 6: errors and real situations
@@ -1193,7 +1193,7 @@ TR = [("node: command not found", "Node.js가 없거나, 설치 뒤 VS Code를 �
       ("고쳤는데 예전 결과가 나와요", "저장하지 않았어요(탭의 흰 점)", "저장하고 다시 node main.js"),
       ("ReferenceError: prise is not defined", "만든 적 없는 이름이에요. 철자, 대소문자, True", "만든 이름과 똑같이 써요"),
       ("TypeError: Assignment to constant variable.", "const 칸에 다시 넣었어요", "바꿀 값이면 let으로 만들어요"),
-      ("SyntaxError: Identifier 'price' has already been declared", "let이나 const로 같은 이름을 두 번 만들었어요", "두 번째부터는 let 없이 넣어요"),
+      ("SyntaxError: Identifier 'price' has already been declared", "let이나 const로 같은 이름을 두 번 만들었어요", "바꿀 값이면 첫 줄만 let으로 만들어요. 다른 값이면 이름을 바꿔요"),
       ("TypeError: menu.length is not a function", "length에 괄호를 붙였거나 메서드 철자가 틀렸어요", "menu.length, toUpperCase()"),
       ("${menu}가 글자 그대로 찍혀요", "큰따옴표로 감쌌어요", "백틱(`)으로 감싸요"),
       ("[Function: toUpperCase]", "메서드 뒤 괄호를 뺐어요", "toUpperCase()처럼 괄호를 붙여요")]
@@ -1227,7 +1227,7 @@ o.append(f'<div{rise(3)} style="position:absolute;left:1280px;top:220px;width:54
          + p(f"font-size:32px;font-weight:700;color:{INK}", "아메리카노 L 한 잔") + p(f"font-size:44px;font-weight:900;color:{OR}", "4500원") + '</div>')
 o.append(note(1280, 650, 544, "값만 바꾸면 같은 세 줄로 다른 주문을 찍어요. 화면에 그리는 법은 8강에서 배워요.", INK, 26, rise(4)))
 o.append(caption("const 네 개와 템플릿 문자열 세 줄이에요.", 975, 5))
-W("x-receipt", o, "첫 번째 실제 상황이에요. 우리 카페 주문 한 건을 영수증 세 줄로 찍어요. 가게 이름, 메뉴, 크기, 가격을 const 네 개에 담았어요. 그리고 템플릿 문자열 세 줄로 값을 끼워 넣었어요. 초록으로 칠한 변수 이름과 달러 중괄호가 짝이에요. 메뉴가 라떼로 바뀌어도 const 한 줄만 고치면 돼요. 지금은 터미널에만 찍지만, 5강에서는 브라우저 페이지 화면에 그리는 맛보기도 해요." + REAL, ("p7", "실제 상황"))
+W("x-receipt", o, "첫 번째 실제 상황이에요. 우리 카페 주문 한 건을 영수증 세 줄로 찍어요. 가게 이름, 메뉴, 크기, 가격을 const 네 개에 담았어요. 그리고 템플릿 문자열 세 줄로 값을 끼워 넣었어요. 초록으로 칠한 변수 이름과 달러 중괄호가 짝이에요. 메뉴가 라떼로 바뀌어도 const 한 줄만 고치면 돼요. 지금은 터미널에만 찍고, 브라우저 화면에 그리는 법은 8강에서 배워요." + REAL, ("p7", "실제 상황"))
 
 # real 2: memo and code
 XM = code_of("x-memo")

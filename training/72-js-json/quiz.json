@@ -5,39 +5,39 @@
       "questions": [
         {
           "id": "s1",
-          "q": "`const latte = { name: \"라떼\", price: 5000 };`을 `console.log(\"주문: \" + latte);`처럼 글자에 그대로 붙이면 무엇이 찍히나요?",
+          "q": "아래 코드를 실행하면 무엇이 찍힐까요?",
+          "code": "const pick = { qty: 2 };\nconsole.log(`선택: ${pick}`);",
           "choices": [
-            "`주문: [object Object]`",
-            "`주문: {\"name\":\"라떼\",\"price\":5000}`",
-            "`SyntaxError`가 나요"
+            "`선택: { qty: 2 }`",
+            "`선택: [object Object]`",
+            "`선택: 2`"
           ],
-          "answer": 0,
-          "explain": "객체를 글자에 그대로 이어 붙이면 내용이 풀리지 않고 `[object Object]`로 바뀌어요. 글자로 바꾸려면 `JSON.stringify()`를 써요.",
+          "answer": 1,
+          "notes": [
+            "`console.log(pick)`처럼 객체만 찍을 때 Node가 보여 주는 모양이에요. 글자 안에 넣으면 이 모양이 안 나와요.",
+            "",
+            "2를 넣으려면 `${pick.qty}`처럼 키까지 적어야 해요."
+          ],
+          "explain": "객체를 글자 안에 넣으면 내용 대신 `[object Object]`만 남아요. 내용을 살리려면 `JSON.stringify(pick)`을 넣어요.",
           "page": 4
         },
         {
           "id": "s2",
-          "q": "객체를 JSON 글자로 바꾸는 직렬화와, 받은 JSON 글자를 객체로 되살리는 역직렬화에 쓰는 함수는 각각 무엇인가요?",
+          "q": "아래 코드를 실행하면 무엇이 찍힐까요?",
+          "code": "const prices = [4500, 5000];\nconst text = JSON.stringify(prices);\nconsole.log(text[0], text.length);",
           "choices": [
-            "직렬화는 `JSON.parse`, 역직렬화는 `JSON.stringify`",
-            "직렬화는 `JSON.stringify`, 역직렬화는 `JSON.parse`",
-            "둘 다 `JSON.convert`"
-          ],
-          "answer": 1,
-          "explain": "`JSON.stringify(객체)`로 한 줄 글자로 만들고, 받은 쪽에서 `JSON.parse(글자)`로 다시 객체로 되살려요.",
-          "page": 5
-        },
-        {
-          "id": "s3",
-          "q": "`const text = JSON.stringify(latte);`에서 `typeof text`의 결과는 무엇인가요?",
-          "choices": [
-            "`object`",
-            "`json`",
-            "`string`"
+            "`4500 5000`",
+            "`[ 2`",
+            "`[ 11`"
           ],
           "answer": 2,
-          "explain": "화면에 찍으면 비슷해 보여도 `JSON.stringify`가 돌려준 결과는 객체가 아니라 문자열(`string`)이에요.",
-          "page": 6
+          "notes": [
+            "`prices[0]`과 `prices[1]`을 찍었다면 맞아요. `text`는 배열이 아니라 글자예요.",
+            "2는 배열의 칸 수예요. `text.length`는 글자 수를 세요.",
+            ""
+          ],
+          "explain": "`text`는 `[4500,5000]`이라는 글자예요. 첫 글자는 여는 대괄호이고, 숫자와 쉼표와 괄호를 세면 11글자예요.",
+          "page": 7
         }
       ]
     },
@@ -46,27 +46,55 @@
       "questions": [
         {
           "id": "m1",
-          "q": "`JSON.stringify(order, null, 2)`에서 마지막 숫자 `2`는 무슨 일을 하나요?",
+          "q": "아래 코드를 실행하면 무엇이 찍힐까요?",
+          "code": "const mocha = { name: \"모카\", sale: undefined, memo: null };\nconsole.log(JSON.stringify(mocha));",
           "choices": [
-            "두 칸씩 들여 써서 사람이 읽기 좋은 모양으로 만들어 줘요",
-            "앞의 키 2개만 골라서 변환해요",
-            "같은 JSON을 2번 반복해서 적어요"
+            "`{\"name\":\"모카\",\"memo\":null}`",
+            "`{\"name\":\"모카\"}`",
+            "`{\"name\":\"모카\",\"sale\":undefined,\"memo\":null}`"
           ],
           "answer": 0,
-          "explain": "`JSON.stringify(값, null, 2)`는 줄을 나누고 2칸씩 들여 써서 파일에 저장할 때 읽기 편하게 해 줘요.",
-          "page": 9
+          "notes": [
+            "",
+            "`null`은 JSON에 담기는 값이에요. 빠지는 것은 `undefined`인 `sale`뿐이에요.",
+            "`undefined`는 JSON에 적을 수 없는 값이에요. 객체에서는 칸째 빠져요."
+          ],
+          "explain": "`undefined`인 칸은 빠지고 `null`인 칸은 남아요. 비어 있다는 것을 받는 쪽에 알리려면 `null`을 써요.",
+          "page": 12
         },
         {
           "id": "m2",
-          "q": "객체 안에 `undefined` 값이나 함수가 들어 있을 때 `JSON.stringify`를 실행하면 어떻게 되나요?",
+          "q": "`JSON.parse`로 읽을 메뉴 파일을 손으로 적었어요. 오류 없이 읽히는 것은 어느 것일까요?",
           "choices": [
-            "함수 코드까지 글자로 그대로 들어가요",
-            "JSON에 담을 수 없는 값이라 객체에서는 키째로 빠지고, 배열에서는 `null`이 돼요",
-            "무조건 `SyntaxError`가 나요"
+            "`{ \"name\": \"모카\", \"hot\": True }`",
+            "`{ name: \"모카\", \"hot\": true }`",
+            "`{ \"name\": \"모카\", \"hot\": true }`"
+          ],
+          "answer": 2,
+          "notes": [
+            "대문자 `True`는 파이썬 모양이에요. JSON은 소문자 `true`를 써요.",
+            "JS 객체라면 되지만 JSON은 키에도 큰따옴표가 있어야 해요.",
+            ""
+          ],
+          "explain": "JSON의 키는 늘 큰따옴표로 감싸요. 참과 거짓은 소문자 `true`, `false`예요.",
+          "page": 11
+        },
+        {
+          "id": "m3",
+          "q": "`JSON.stringify(menu)`를 `JSON.stringify(menu, null, 4)`로 바꿔 저장했어요. 받는 쪽에서 `JSON.parse`한 결과는 어떻게 달라질까요?",
+          "choices": [
+            "키가 네 개만 남아요",
+            "똑같은 객체가 나와요",
+            "들여 쓴 칸 때문에 오류가 나요"
           ],
           "answer": 1,
-          "explain": "JSON에 담을 수 있는 값은 문자열, 숫자, 불리언, `null`, 배열, 객체 여섯 가지뿐이에요. 함수와 `undefined`는 빠지거나 배열 안에서 `null`로 바뀌어요.",
-          "page": 12
+          "notes": [
+            "셋째 칸은 들여 쓸 칸 수예요. 담을 키를 고르는 자리는 둘째 칸이에요.",
+            "",
+            "줄바꿈과 띄어쓰기는 사람이 읽기 좋게 넣은 거예요. `JSON.parse`는 건너뛰고 읽어요."
+          ],
+          "explain": "4는 네 칸씩 들여 쓰라는 뜻이에요. 모양만 달라지고 담긴 값은 같아요.",
+          "page": 9
         }
       ]
     },
@@ -75,26 +103,38 @@
       "questions": [
         {
           "id": "p1",
-          "q": "`const text = '{\"name\":\"라떼\",\"price\":5000}';`을 `const latte = JSON.parse(text);`로 바꾼 뒤 `typeof latte`와 `latte.price + 500`은 각각 무엇인가요?",
+          "q": "재고에 하나를 더하려고 했어요. 무엇이 찍힐까요?",
+          "code": "const item = JSON.parse('{\"stock\":\"3\"}');\nconsole.log(item.stock + 1);",
           "choices": [
-            "`string`과 `5000500`",
-            "`object`와 `5000`",
-            "`object`와 `5500`"
+            "`4`",
+            "`NaN`",
+            "`31`"
           ],
           "answer": 2,
-          "explain": "`JSON.parse`로 되살린 `latte`는 진짜 객체이고 `latte.price`는 숫자 `5000`이라 `500`을 더하면 `5500`이 돼요.",
+          "notes": [
+            "JSON에 `\"stock\":3`이라고 적혀 있었다면 맞아요. 지금은 3이 큰따옴표 안에 있어요.",
+            "`+`는 글자를 만나면 이어 붙여요. 계산이 안 될 때 나오는 `NaN`이 아니에요.",
+            ""
+          ],
+          "explain": "큰따옴표 안의 3은 parse한 뒤에도 글자예요. `Number(item.stock) + 1`로 숫자로 바꾸면 4가 나와요.",
           "page": 14
         },
         {
           "id": "p2",
-          "q": "JSON 글자로 받은 메뉴 배열을 `JSON.parse(text)`로 되살리면 무엇을 할 수 있나요?",
+          "q": "아래 코드를 실행하면 무엇이 찍힐까요?",
+          "code": "const text = '[{\"name\":\"우유\",\"left\":12},{\"name\":\"시럽\",\"left\":2}]';\nconst low = JSON.parse(text).filter((s) => s.left < 5).map((s) => s.name);\nconsole.log(low);",
           "choices": [
-            "`length`, `menus[1].name`, `filter`, `map` 같은 배열 기능을 그대로 쓸 수 있어요",
-            "`console.log`로 찍기만 할 수 있고 `filter`는 못 써요",
-            "다시 문자열로만 읽을 수 있어요"
+            "`[ '우유', '시럽' ]`",
+            "`[ '시럽' ]`",
+            "`[ { name: '시럽', left: 2 } ]`"
           ],
-          "answer": 0,
-          "explain": "`JSON.parse`를 거치면 일반 자바스크립트 객체 배열이 되므로 5강에서 배운 `filter`와 `map`을 그대로 쓸 수 있어요.",
+          "answer": 1,
+          "notes": [
+            "`left < 5`에 맞는 것만 남아요. 우유는 12라서 빠져요.",
+            "",
+            "`filter`까지만 했다면 맞아요. 뒤의 `map`이 이름만 뽑아요."
+          ],
+          "explain": "parse한 결과는 배열이에요. `filter`로 5보다 적게 남은 것을 고르고 `map`으로 이름만 뽑아요.",
           "page": 15
         }
       ]
@@ -104,26 +144,38 @@
       "questions": [
         {
           "id": "f1",
-          "q": "Node.js에서 `menu` 객체를 `menu.json` 파일에 보기 좋게 저장하는 코드로 맞는 것은 무엇인가요?",
+          "q": "같은 파일 이름으로 두 번 저장했어요. `count.json`에는 무엇이 남을까요?",
+          "code": "const fs = require(\"fs\");\nfs.writeFileSync(\"count.json\", JSON.stringify({ n: 1 }));\nfs.writeFileSync(\"count.json\", JSON.stringify({ n: 2 }));\nconsole.log(fs.readFileSync(\"count.json\", \"utf8\"));",
           "choices": [
-            "`fs.writeFileSync(\"menu.json\", menu);`",
-            "`fs.writeFileSync(\"menu.json\", JSON.stringify(menu, null, 2));`",
-            "`fs.readFileSync(\"menu.json\", JSON.stringify(menu));`"
+            "`{\"n\":2}`",
+            "`{\"n\":1}{\"n\":2}`",
+            "`{\"n\":1}`"
           ],
-          "answer": 1,
-          "explain": "`fs.writeFileSync(파일 이름, 글자)`에 저장할 때는 객체를 `JSON.stringify`로 글자로 바꿔 넘겨요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "뒤에 이어 적지 않아요. `writeFileSync`는 있던 내용을 지우고 새로 적어요.",
+            "파일이 있어도 멈추거나 건너뛰지 않아요. 나중에 적은 것이 남아요."
+          ],
+          "explain": "`writeFileSync`는 같은 이름의 파일이 있으면 새 내용으로 덮어써요. 전에 있던 것을 남기려면 먼저 읽어서 합친 다음 저장해요.",
           "page": 16
         },
         {
           "id": "f2",
-          "q": "`fs.readFileSync(\"menu.json\", \"utf8\")`가 돌려주는 값의 타입과, 이어서 꼭 해야 하는 작업은 무엇인가요?",
+          "q": "`shop.json`에 `{\"open\":9}`가 들어 있어요. 9를 찍으려면 괄호 안에 무엇을 넣을까요?",
+          "code": "const fs = require(\"fs\");\nconst text = fs.readFileSync(\"shop.json\", \"utf8\");\nconsole.log(      );",
           "choices": [
-            "객체를 돌려주므로 바로 키를 꺼내 쓰면 돼요",
-            "배열을 돌려주므로 `JSON.stringify`를 해요",
-            "글자(`string`)를 돌려주므로 `JSON.parse`로 객체로 되살려야 해요"
+            "`text.open`",
+            "`JSON.stringify(text).open`",
+            "`JSON.parse(text).open`"
           ],
           "answer": 2,
-          "explain": "`readFileSync`는 파일 내용을 글자로 읽어 와요. 그래서 읽은 뒤 `JSON.parse(text)`를 거쳐야 객체로 쓸 수 있어요.",
+          "notes": [
+            "`text`는 글자라서 `open`이라는 키가 없어요. `undefined`가 찍혀요.",
+            "`stringify`는 글자를 돌려줘요. 글자에는 `open`이 없어서 `undefined`가 찍혀요.",
+            ""
+          ],
+          "explain": "파일에서 읽은 것은 늘 글자예요. `JSON.parse`로 객체로 바꾼 다음 키를 꺼내요.",
           "page": 17
         }
       ]
@@ -133,38 +185,56 @@
       "questions": [
         {
           "id": "e1",
-          "q": "`const text = '{\"name\":\"라떼\",\"price\":5000}';`에 `JSON.parse`를 하지 않고 `text.price`를 읽으면 무엇이 나오나요?",
+          "q": "`JSON.parse`가 `Unexpected token ']'`라며 멈췄어요. 어디를 고칠까요?",
+          "code": "const text = '[\"모카\",\"라떼\",]';\nJSON.parse(text);",
           "choices": [
-            "`undefined`",
-            "`5000`",
-            "`SyntaxError`"
-          ],
-          "answer": 0,
-          "explain": "`text`는 아직 문자열이라 `price` 키가 없어서 오류 없이 `undefined`가 나와요.",
-          "page": 18
-        },
-        {
-          "id": "e2",
-          "q": "다음 중 `JSON.parse`에 넣었을 때 `SyntaxError`가 나는 잘못된 JSON 글자는 무엇인가요?",
-          "choices": [
-            "`'{\"name\":\"라떼\",\"price\":5000}'`",
-            "`'{\"name\":\"라떼\",\"price\":5000,}'` (맨 끝 쉼표)",
-            "`'[1, 2, 3]'`"
+            "맨 끝의 `]`를 지워요",
+            "`\"라떼\"` 뒤의 쉼표를 지워요",
+            "`\"라떼\"`를 `'라떼'`로 바꿔요"
           ],
           "answer": 1,
-          "explain": "JSON은 작은따옴표나 맨 끝 쉼표를 허용하지 않아요. 키와 문자열은 큰따옴표로 감싸고 마지막 쉼표는 지워야 해요.",
+          "notes": [
+            "대괄호는 짝이 맞아요. 지우면 `Unexpected end of JSON input`으로 바뀔 뿐이에요.",
+            "",
+            "JSON의 글자는 큰따옴표만 돼요. 바꾸면 이번에는 작은따옴표에서 멈춰요."
+          ],
+          "explain": "쉼표 다음에는 값이 와야 하는데 `]`가 나왔어요. `Unexpected token` 뒤의 글자를 찾고 그 바로 앞을 봐요.",
           "page": 20
         },
         {
-          "id": "e3",
-          "q": "폴더에 `menu.json`이 있는데 `fs.readFileSync(\"menus.json\", \"utf8\")`처럼 파일 이름을 잘못 쓰면 어떤 코드의 오류가 나나요?",
+          "id": "e2",
+          "q": "`qty`가 `undefined`로 나와요. 까닭은 무엇일까요?",
+          "code": "const text = JSON.stringify({ qty: 2 });\nconsole.log(text.qty);",
           "choices": [
-            "`SyntaxError`",
-            "`TypeError`",
-            "`ENOENT` (파일을 찾을 수 없음)"
+            "`text`가 아직 글자예요",
+            "`qty`가 JSON에 담기지 않아요",
+            "`const`로 만들어서 못 읽어요"
+          ],
+          "answer": 0,
+          "notes": [
+            "",
+            "숫자 2는 JSON에 담기는 값이에요. `text`를 찍어 보면 `{\"qty\":2}`가 보여요.",
+            "`const`는 다시 담는 것만 막아요. 읽는 데는 상관이 없어요."
+          ],
+          "explain": "`stringify`가 돌려준 것은 글자예요. 글자에는 `qty`라는 키가 없어서 오류 없이 `undefined`가 나와요.",
+          "page": 18
+        },
+        {
+          "id": "e3",
+          "q": "새 폴더에서 아래 코드를 처음 실행했더니 `ENOENT`로 시작하는 오류가 났어요. 무엇부터 볼까요?",
+          "code": "const fs = require(\"fs\");\nconst stock = JSON.parse(fs.readFileSync(\"stock.json\", \"utf8\"));\nconsole.log(stock);",
+          "choices": [
+            "`stock.json` 안의 끝 쉼표",
+            "`JSON.parse`의 철자",
+            "`stock.json`이 폴더에 있는지"
           ],
           "answer": 2,
-          "explain": "없는 파일 이름을 읽으려 하면 `ENOENT` 오류가 나요. 폴더 안의 파일 이름과 한 글자씩 맞춰 봐야 해요.",
+          "notes": [
+            "파일을 열지 못해서 안의 내용은 아직 읽지도 않았어요. 끝 쉼표가 문제라면 `SyntaxError`가 나요.",
+            "철자가 틀리면 `JSON.pares is not a function` 같은 `TypeError`가 나요.",
+            ""
+          ],
+          "explain": "`ENOENT`는 그런 파일이 없다는 뜻이에요. 읽을 파일을 만들어 뒀는지, 이름과 폴더가 맞는지 봐요.",
           "page": 22
         }
       ]
@@ -174,26 +244,38 @@
       "questions": [
         {
           "id": "r1",
-          "q": "설정 파일 `config.json`의 `closeHour`를 21로 고쳐 저장하는 올바른 순서는 무엇인가요?",
+          "q": "`price.json`에는 `{\"latte\":5000}`이 있어요. 실행하면 5300이 찍히는데 파일은 그대로예요. 어느 줄을 더할까요?",
+          "code": "const fs = require(\"fs\");\nconst price = JSON.parse(fs.readFileSync(\"price.json\", \"utf8\"));\nprice.latte = 5300;\nconsole.log(price.latte);",
           "choices": [
-            "`readFileSync` → `JSON.parse` → `config.closeHour = 21` → `JSON.stringify` → `writeFileSync`",
-            "`writeFileSync` → `JSON.parse` → `readFileSync`",
-            "`readFileSync` → `config.closeHour = 21` → `writeFileSync`"
+            "`fs.writeFileSync(\"price.json\", JSON.stringify(price));`",
+            "`fs.writeFileSync(\"price.json\", JSON.parse(price));`",
+            "`fs.writeFileSync(\"price.json\", price);`"
           ],
           "answer": 0,
-          "explain": "파일을 읽어 객체로 바꾼 뒤 값을 고치고, 다시 JSON 글자로 바꿔 파일에 덮어써요.",
+          "notes": [
+            "",
+            "`price`는 이미 객체예요. `JSON.parse`에 넣으면 `\"[object Object]\" is not valid JSON` 오류가 나요.",
+            "객체를 그대로 넣으면 `ERR_INVALID_ARG_TYPE` 오류가 나요. 글자로 바꿔 넣어야 해요."
+          ],
+          "explain": "객체는 메모리에서만 바뀌었어요. 글자로 바꿔 다시 저장해야 파일이 바뀌어요.",
           "page": 24
         },
         {
           "id": "r2",
-          "q": "프로그램을 껐다 켜도 남는 장바구니 코드에서 `if (fs.existsSync(\"cart.json\"))`를 먼저 확인하는 이유는 무엇인가요?",
+          "q": "방문 횟수를 세는 `main.js`예요. `visit.json`이 없는 폴더에서 세 번 실행하면 세 번째에 무엇이 찍힐까요?",
+          "code": "const fs = require(\"fs\");\nlet visit = { n: 0 };\nif (fs.existsSync(\"visit.json\")) {\n  visit = JSON.parse(fs.readFileSync(\"visit.json\", \"utf8\"));\n}\nvisit.n++;\nconsole.log(`${visit.n}번째`);\nfs.writeFileSync(\"visit.json\", JSON.stringify(visit));",
           "choices": [
-            "파일을 지우기 위해서예요",
-            "처음 실행할 때는 `cart.json`이 아직 없어서, 파일이 있을 때만 읽고 없으면 빈 배열 `[]`로 시작하려고요",
-            "`JSON.stringify`를 건너뛰려고요"
+            "`1번째`",
+            "`3번째`",
+            "`2번째`"
           ],
           "answer": 1,
-          "explain": "파일이 없는 첫 실행에 바로 `readFileSync`를 부르면 `ENOENT` 오류가 나므로 `fs.existsSync`로 먼저 확인해요.",
+          "notes": [
+            "파일에 저장하지 않았다면 실행할 때마다 `1번째`예요. 마지막 줄이 횟수를 남겨 둬요.",
+            "",
+            "첫 실행에서도 1을 더하고 찍어요. 두 번째가 `2번째`, 세 번째가 `3번째`예요."
+          ],
+          "explain": "첫 실행은 파일이 없어서 0에서 시작해요. 실행할 때마다 앞에서 남긴 숫자를 읽어 1을 더해요.",
           "page": 25
         }
       ]

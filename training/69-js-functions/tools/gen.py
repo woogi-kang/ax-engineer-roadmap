@@ -598,7 +598,7 @@ o.append(f'<svg data-build-in="draw order 4" viewBox="0 0 1920 1080" style="posi
          f'<path d="M{BX + 30},{ed.cy(3)} C{BX + 100},{ed.cy(3)} {BX + 100},{ed.cy(7)} {BX + 30},{ed.cy(7)}"/></g></svg>')
 ly = ed.top + ed.h + 36
 o.append(label(96, ly, "주황 화살표: 7번 줄에서 불러서 함수 안 4번 줄로 들어가요", OR, size=26, attrs=fade(3)))
-o.append(label(96, ly + 50, "초록 점선: 함수가 끝나면 부른 자리 다음인 8번 줄로 돌아와요", GR, size=26, attrs=fade(4)))
+o.append(label(96, ly + 50, "초록 선: 함수가 끝나면 부른 자리 다음인 8번 줄로 돌아와요", GR, size=26, attrs=fade(4)))
 o.append(rect(1210, 640, 614, 260, CARD, border=(2, LINE), r=18, attrs=rise(5)))
 o.append(label(1250, 670, "실행 순서", INK, size=30, attrs=rise(5)))
 o.append(label(1250, 730, "1번 줄, 7번 줄, 4번 줄, 8번 줄", OR, size=30, attrs=rise(5)))
@@ -946,8 +946,8 @@ o.append(con.html([2, 3]))
 pyh, _, _ = pypanel(1150, 200, 674, ["def make_receipt():", '    message = "감사합니다"', "", "make_receipt()", "print(message)"],
                      ["NameError: name 'message'", "is not defined"], fs=24, title="파이썬 프로그래밍 9강도 같아요", outc=[RED, RED], attrs=rise(4))
 o.append(pyh)
-o.append(caption("함수 안 변수는 부를 때마다 새로 생기고, 함수가 끝나면 사라져요.", order=5, top=985))
-W("local", o, "makeReceipt 안에서 만든 message는 함수 안에서만 쓰는 지역 변수예요. 함수 안에서는 잘 찍히지만, 함수 밖 7번 줄에서 찍으면 message가 정의되지 않았다는 ReferenceError가 나요. 함수를 부를 때마다 새로 생기고 함수가 끝나면 사라지기 때문이에요. 파이썬 프로그래밍 9강의 NameError와 같은 상황이에요. 함수 밖에서 그 값이 필요하면 return으로 돌려줘요." + REAL + PYREAL + ERRCUT)
+o.append(caption("함수 안에서 만든 이름은 그 함수 안에 적은 코드에서만 보이고, 부를 때마다 새로 생겨요.", order=5, top=985))
+W("local", o, "makeReceipt 안에서 만든 message는 함수 안에서만 쓰는 지역 변수예요. 함수 안에서는 잘 찍히지만, 함수 밖 7번 줄에서 찍으면 message가 정의되지 않았다는 ReferenceError가 나요. message라는 이름은 그 함수의 중괄호 안에 적은 코드에서만 보이기 때문이에요. 함수를 부를 때마다 message는 새로 생겨요. 파이썬 프로그래밍 9강의 NameError와 같은 상황이에요. 함수 밖에서 그 값이 필요하면 return으로 돌려줘요." + REAL + PYREAL + ERRCUT)
 
 # =====================================================================================
 # scope: block
@@ -1113,7 +1113,7 @@ errslide("e-parens", "괄호를 빼면 값 대신 [Function: 이름]이 찍혀�
 
 errslide("e-braces", "화살표 함수에 { }를 쓰고 return을 빼면 undefined예요", "e-braces",
          "double1과 double2는 같아 보이지만 결과가 달라요. 중괄호가 없는 double1은 화살표 뒤 식의 값을 돌려줘서 20이에요. double2는 중괄호를 썼으니 본문이에요. 본문에서 n * 2를 계산만 하고 return이 없어서 undefined가 돌아와요. 중괄호를 쓰면 return을 꼭 적고, 한 줄이면 중괄호를 빼요." + REAL,
-         fix_lines=["const double2 = (n) => {", "  return n * 2;", "};", "", "// 또는 한 줄로", "const double2 = (n) => n * 2;"],
+         fix_lines=["const double2 = (n) => {", "  return n * 2;", "};", "", "// 한 줄로 쓰면", "// const double2 = (n) => n * 2;"],
          marks=lambda ed, con: [hl(ed, 2, "err", order=1, word="계산만 해요"), box(2, con.left + 14, con.ry(1) + 2, tw("undefined", 28) + 20, con.rowh[1] - 4, color="#F14C4C", width=4)],
          side=lambda fx: [tint(4, *fx.span(1, "  ", "return"), GR, 0.45)])
 
@@ -1125,12 +1125,13 @@ errslide("e-nan", "인자를 빼먹으면 계산 결과가 NaN이 돼요", "e-na
          side=lambda fx: [tint(4, *fx.span(0, "function total(price, ", "qty = 1"), GR, 0.45)])
 
 errslide("e-timeout", "setTimeout에 괄호를 붙이면 바로 불리고 오류가 나요", "e-timeout",
-         "2초 뒤에 찍으려고 했는데 라떼 나왔어요가 바로 찍혔어요. sayDone()처럼 괄호를 붙이면 그 자리에서 함수를 불러 버려요. sayDone은 return이 없어서 undefined를 돌려주고, setTimeout에는 함수 대신 undefined가 넘어가요. 그래서 Node는 callback 칸에는 함수를 넣어야 하는데 undefined를 받았다는 TypeError를 내고 멈춰요. 다음 손님 받을게요는 찍히지 않아요. 함수를 넘길 때는 괄호 없이 이름만 써요." + REAL + ERRCUT,
+         "2초 뒤에 찍으려고 했는데 라떼 나왔어요가 바로 찍혔어요. sayDone()처럼 괄호를 붙이면 그 자리에서 함수를 불러 버려요. sayDone은 return이 없어서 undefined를 돌려주고, setTimeout에는 함수 대신 undefined가 넘어가요. 그래서 Node는 callback 칸에는 함수를 넣어야 하는데 undefined를 받았다는 TypeError를 내고 멈춰요. 다음 손님 받을게요는 찍히지 않아요. 브라우저에서는 이 오류가 안 나요. 라떼 나왔어요가 바로 찍히고 다음 줄로 넘어가요. 화면 코드에서 기다리지 않고 바로 실행되면 이 괄호부터 봐요. 함수를 넘길 때는 괄호 없이 이름만 써요." + REAL + ERRCUT,
          fix_lines=["setTimeout(sayDone, 2000);", "", "// 또는 화살표 함수로 감싸기", "setTimeout(() => sayDone(), 2000);"],
          marks=lambda ed, con: [box(1, *[v for v in ed.span(4, "setTimeout(", "sayDone()")[:2]], ed.span(4, "setTimeout(", "sayDone()")[2], ed.span(4, "setTimeout(", "sayDone()")[3], color=RED, width=4),
                                 tag(con.left + con.w + 30, con.rcy(0), "2초를 안 기다리고 바로", RED, order=2, size=26),
                                 tag(con.left + con.w + 30, con.rcy(1), "함수 대신 undefined를 받았어요", RED, order=3, size=26)],
-         side=lambda fx: [tint(4, *fx.span(0, "setTimeout(", "sayDone"), GR, 0.45)], con_fs=22, ed_fs=28)
+         side=lambda fx: [tint(4, *fx.span(0, "setTimeout(", "sayDone"), GR, 0.45),
+                          label(1150, 548, "Node에서는 오류가 나고, 브라우저에서는 오류 없이 바로 실행돼요.", SUB, size=26, w=674, weight=500, attrs=rise(4))], con_fs=22, ed_fs=28)
 
 # names: two errors on one slide
 o = [sec("e-names")] + head("오류와 함정", "함수 이름은 대소문자까지 같아야 하고, 변수와 겹치면 안 돼요")
@@ -1214,11 +1215,12 @@ o.append(f'<div{PATH(4, "bell-p2", 1400)} style="position:absolute;left:{TX1 - 1
 o.append(label(TX0 - 20, 260, "다 받았어요", INK, size=24, attrs=rise(1)))
 o.append(label(TX0 + (TX1 - TX0) / 3 - 30, 450, "13번", OR, size=28, attrs=rise(3)))
 o.append(label(TX1 - 50, 450, "12번", OR, size=28, attrs=rise(5)))
-o.append(rect(1240, 560, 584, 340, CARD, border=(2, LINE), r=18, attrs=rise(6)))
+o.append(rect(1240, 560, 584, 412, CARD, border=(2, LINE), r=18, attrs=rise(6)))
 o.append(label(1280, 590, "먼저 부른 12번보다", INK, size=28, attrs=rise(6)))
 o.append(label(1280, 640, "1초 기다린 13번이 먼저 울려요.", OR, size=28, attrs=rise(6)))
-o.append(label(1280, 720, "출력 순서는 코드 순서가 아니라 기다린 시간이 정해요.", SUB, size=26, w=500, weight=500, attrs=rise(6)))
-W("x-bell", o, "callBell은 진동벨 번호와 기다릴 초를 받아서 setTimeout에 화살표 함수를 맡겨요. 12번은 3초, 13번은 1초로 불렀어요. 두 번 부르는 동안 기다리지 않으니 주문을 다 받았어요가 먼저 찍혀요. 1초 뒤 13번이 울리고, 3초 뒤 12번이 울려요. 먼저 부른 12번이 나중에 울리는 거예요. 화살표 함수 안에서 매개변수 number를 쓰는 것도 눈여겨봐요. 함수 안에 만든 함수는 바깥 함수의 매개변수를 쓸 수 있어요." + REAL)
+o.append(label(1280, 700, "바로 쓴 줄이 먼저 끝나고, 맡긴 함수끼리는 기다린 시간이 짧은 순서예요.", SUB, size=26, w=504, weight=500, attrs=rise(6)))
+o.append(label(1280, 826, "callBell은 바로 끝났지만, 안에서 만든 함수가 number를 계속 쓰고 있어서 3초 뒤에도 12번이 찍혀요.", SUB, size=26, w=504, weight=500, attrs=rise(6)))
+W("x-bell", o, "callBell은 진동벨 번호와 기다릴 초를 받아서 setTimeout에 화살표 함수를 맡겨요. 12번은 3초, 13번은 1초로 불렀어요. 두 번 부르는 동안 기다리지 않으니 주문을 다 받았어요가 먼저 찍혀요. 1초 뒤 13번이 울리고, 3초 뒤 12번이 울려요. 먼저 부른 12번이 나중에 울리는 거예요. callBell은 맡기기만 하고 바로 끝났어요. 그런데 3초 뒤에도 12번이 제대로 찍혀요. 함수 안에서 만든 함수는 바깥 함수의 매개변수를 쓸 수 있고, 쓰는 동안에는 그 값이 남아 있기 때문이에요. callBell을 두 번 불렀으니 number도 12와 13이 따로 있어요." + REAL)
 
 # =====================================================================================
 # trouble

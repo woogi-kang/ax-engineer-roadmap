@@ -672,7 +672,7 @@
    ]
   },
   "xform_3": {
-   "code": "const qtyText = \"3\";\nconst qty = Number(qtyText);\nif (!qtyText) {\n  console.log(\"수량을 적어 주세요\");\n} else if (qty > 0) {\n  console.log(\"주문 수량\", qty);\n} else {\n  console.log(\"숫자로 적어 주세요\");\n}",
+   "code": "const qtyText = \"3\";\nconst qty = Number(qtyText);\nif (!qtyText) {\n  console.log(\"수량을 적어 주세요\");\n} else if (qty > 0) {\n  console.log(\"주문 수량\", qty);\n} else {\n  console.log(\"0보다 큰 숫자로 적어 주세요\");\n}",
    "lines": [
     [
      [
@@ -687,7 +687,7 @@
    ]
   },
   "xform_empty": {
-   "code": "const qtyText = \"\";\nconst qty = Number(qtyText);\nif (!qtyText) {\n  console.log(\"수량을 적어 주세요\");\n} else if (qty > 0) {\n  console.log(\"주문 수량\", qty);\n} else {\n  console.log(\"숫자로 적어 주세요\");\n}",
+   "code": "const qtyText = \"\";\nconst qty = Number(qtyText);\nif (!qtyText) {\n  console.log(\"수량을 적어 주세요\");\n} else if (qty > 0) {\n  console.log(\"주문 수량\", qty);\n} else {\n  console.log(\"0보다 큰 숫자로 적어 주세요\");\n}",
    "lines": [
     [
      [
@@ -698,11 +698,11 @@
    ]
   },
   "xform_bad": {
-   "code": "const qtyText = \"3잔\";\nconst qty = Number(qtyText);\nif (!qtyText) {\n  console.log(\"수량을 적어 주세요\");\n} else if (qty > 0) {\n  console.log(\"주문 수량\", qty);\n} else {\n  console.log(\"숫자로 적어 주세요\");\n}",
+   "code": "const qtyText = \"3잔\";\nconst qty = Number(qtyText);\nif (!qtyText) {\n  console.log(\"수량을 적어 주세요\");\n} else if (qty > 0) {\n  console.log(\"주문 수량\", qty);\n} else {\n  console.log(\"0보다 큰 숫자로 적어 주세요\");\n}",
    "lines": [
     [
      [
-      "숫자로 적어 주세요",
+      "0보다 큰 숫자로 적어 주세요",
       null
      ]
     ]

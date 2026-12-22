@@ -2184,49 +2184,49 @@
     "check": "이것도 배경이 칠해지지 않아요. 변수 이름은 대소문자를 가려서 --dark와 --Dark는 다른 변수예요."
   },
   "66-js-values": {
-    "page": 14,
-    "name": "const 배열에 한 잔 더 담아도 될까?",
-    "why": "주문 목록에 한 잔을 넣는 것과 목록 전체를 새로 만드는 것은 서로 다른 동작이에요.",
+    "page": 25,
+    "name": "대문자로 바꿨는데 왜 그대로 latte일까?",
+    "why": "메서드가 돌려준 새 글자와 변수에 든 글자는 서로 달라요. 새 글자를 다시 담아야 변수가 바뀌어요.",
     "labels": [
-      "선언",
-      "실행한 코드",
-      "주문 목록"
+      "실행한 줄",
+      "돌려받은 값",
+      "code에 든 값"
     ],
     "frames": [
       [
-        "주문 시작",
+        "소문자로 시작",
         [
-          "const cups",
-          "실행 전",
-          "[]"
+          "let code = \"latte\";",
+          "없음",
+          "latte"
         ],
-        "const cups = []로 빈 주문 목록을 만들었어요."
+        "직원이 주문 코드를 소문자 latte로 적었어요. 이 글자를 code에 담았어요."
       ],
       [
-        "차 추가",
+        "바꾸기만 하기",
         [
-          "const cups",
-          "cups.push('차')",
-          "[차]"
+          "code.toUpperCase();",
+          "LATTE",
+          "latte"
         ],
-        "cups가 가리키던 배열 안에 한 잔이 들어갔어요."
+        "대문자로 바꾼 새 글자 LATTE를 돌려받았어요. 어디에도 담지 않아서 code는 그대로 latte예요."
       ],
       [
-        "새 배열 대입 시도",
+        "다시 담기",
         [
-          "const cups",
-          "cups = []",
-          "[차]"
+          "code = code.toUpperCase();",
+          "LATTE",
+          "LATTE"
         ],
-        "다른 배열을 대입하는 순간 TypeError가 나요. 처음 배열에는 차가 남아요."
+        "이번에는 돌려받은 LATTE를 code에 다시 담았어요. 이제 code를 찍으면 LATTE가 나와요."
       ]
     ],
-    "ask": "const cups = [] 다음에 cups.push('차')를 실행하면 어떻게 될까요?",
-    "answer": "차가 추가돼요",
-    "wrong": "TypeError가 나요",
-    "hint": "cups라는 이름을 다른 배열로 연결하는 줄이 어디인지 찾아보세요.",
-    "try": "let cups = []로 시작해서 차를 추가한 다음 cups = []를 실행하면 마지막에 몇 잔이 보일까요?",
-    "check": "0잔이에요. let으로 선언한 cups에는 새 빈 배열을 대입할 수 있어요."
+    "ask": "let code = \"latte\" 다음 줄에 code.toUpperCase();만 적었어요. 그다음 code를 찍으면 무엇이 나올까요?",
+    "answer": "latte",
+    "wrong": "LATTE",
+    "hint": "돌려받은 새 글자를 어느 이름에 담았는지 찾아보세요.",
+    "try": "첫 줄을 const code = \"latte\"로 바꾸고 code = code.toUpperCase();를 실행하면 어떻게 될까요?",
+    "check": "TypeError가 나고 그 줄에서 멈춰요. const로 만든 이름에는 값을 다시 담을 수 없어요. 다시 담을 이름은 let으로 만들어요."
   },
   "67-js-conditions": {
     "page": 24,

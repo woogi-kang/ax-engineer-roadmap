@@ -23,7 +23,7 @@
 
 ## 시작하기 전에
 
-- 1강에서 설치한 Node.js 22와 `~/js-basics/main.js`, VS Code 터미널(Terminal > New Terminal)을 그대로 써요. `node -v`로 버전이 나오는지 먼저 봐요.
+- 1강에서 설치한 Node.js(v22 이상)와 `~/js-basics/main.js`, VS Code 터미널(Terminal > New Terminal)을 그대로 써요. `node -v`로 버전이 나오는지 먼저 봐요.
 - 1강의 `let` `const`, 템플릿 문자열(`` `${menu} ${qty}잔` ``), 2강의 연산과 `if`, 3강의 `for` 반복을 이어서 써요.
 - 파이썬 프로그래밍 8강~9강(함수, 기본값, 지역 변수), 10강(`lambda`, 함수를 값처럼 넘기기)과 비교해요. 파이썬 코드는 읽기만 해요.
 - 배열과 객체, `map` `filter`는 다음 5강에서 배워요. 이 강의 예제에는 넣지 않았어요.
@@ -69,7 +69,7 @@ const a = total(4500, 2);          ← 인자를 넣어 부르고, 돌려받은 
 
 ## 실습
 
-`main.js`에 아래 코드를 하나씩 적고 저장한 뒤, VS Code 터미널에서 `node main.js`를 쳐요. 위 화살표 키를 누르면 지난 명령이 다시 나와요.
+`main.js` 내용을 지우고 아래 코드를 하나씩 적어요. 저장한 뒤 VS Code 터미널에서 `node main.js`를 쳐요. 위 화살표 키를 누르면 지난 명령이 다시 나와요.
 
 ### 1. 가장 짧은 함수
 
@@ -293,14 +293,14 @@ checkout(10000, couponDiscount);
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
 | 터미널에 `[Function: todayMenu]`가 찍혀요 | 부를 때 `()`를 빼서 함수 자체가 찍혔어요 | `todayMenu()`처럼 괄호를 붙여요 |
-| `undefined` | `return`이 없거나, 화살표 함수에 `{ }`를 남기고 `return`을 안 적었어요 | `return`을 적거나 `{ }`를 같이 빼요 |
+| `undefined` | `return`이 없거나, 화살표 함수에 `{ }`를 남기고 `return`을 안 적었어요. 문장 안에 `undefined`가 끼어 있으면 인자를 빼먹었어요 | `return`을 적거나 `{ }`를 같이 빼요. 빼먹은 인자는 넣거나 기본값을 줘요 |
 | `NaN` | 인자를 빼먹어 `undefined`로 계산했어요 | 인자 개수를 맞추거나 기본값을 줘요 |
 | `ReferenceError: message is not defined` | 함수나 블록 안에서 만든 이름을 밖에서 썼어요 | 값이 밖에서 필요하면 `return`으로 돌려받아요 |
 | `ReferenceError: Total is not defined` | 대소문자가 달라요 | 만든 이름 그대로 `total`로 불러요 |
 | `ReferenceError: Cannot access 'add2' before initialization` | `let` `const`나 `const`에 담은 함수를 만들기 전에 썼어요(임시 사각지대) | 만드는 줄을 쓰는 줄보다 위로 옮기거나 부르는 줄을 아래로 내려요 |
 | 값 대신 `undefined`가 찍혀요 (옛 코드의 `var`) | `var` 변수를 값을 담기 전에 읽었어요 | 값을 담는 줄 아래에서 읽고, 새 코드는 `let` `const`를 써요 |
 | `SyntaxError: Identifier 'price' has already been declared` | 함수 이름과 같은 이름의 변수를 또 만들었어요 | 결과 변수에 `menuPrice`처럼 다른 이름을 붙여요 |
-| `TypeError [ERR_INVALID_ARG_TYPE]: The "callback" argument must be of type function. Received undefined` | `setTimeout(sayDone(), 2000)`처럼 괄호를 붙여 넘겨서 함수가 바로 불리고 `undefined`가 넘어갔어요 | `setTimeout(sayDone, 2000)`으로 이름만 넘겨요 |
+| `TypeError [ERR_INVALID_ARG_TYPE]: The "callback" argument must be of type function. Received undefined` | `setTimeout(sayDone(), 2000)`처럼 괄호를 붙여 넘겨서 함수가 바로 불리고 `undefined`가 넘어갔어요. 이 오류는 Node에서만 나고, 브라우저에서는 오류 없이 바로 실행돼요 | `setTimeout(sayDone, 2000)`으로 이름만 넘겨요 |
 
 ## 강사용
 
