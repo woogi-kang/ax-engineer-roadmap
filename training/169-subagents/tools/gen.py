@@ -158,18 +158,20 @@ d.save("agent_md", o, "서브에이전트는 프로젝트의 .claude/agents 폴�
 
 o = d.page("env", "2. 서브에이전트 만들기", "보고를 받고 답하게 하는 설정과 모델 이름 셋을 더 켜요")
 c = Code(96, 200, 1728, "export CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1\nexport ANTHROPIC_DEFAULT_SONNET_MODEL=qwen3-4b-32k\nexport ANTHROPIC_DEFAULT_OPUS_MODEL=qwen3-4b-32k\nexport ANTHROPIC_DEFAULT_HAIKU_MODEL=qwen3-4b-32k",
-         title="2강 환경 변수 셋에 더해서", lang="sh", fs=34, sid="env", lh=1.75)
+         title="2강 환경 변수 셋에 더해서", lang="sh", fs=30, sid="env", lh=1.7)
 o.append(c.html())
 o.append(c.band(1, 0, 0, LIM))
 o.append(c.tag(1, 0, "보고를 받은 뒤에 한 번만 답해요", LIM))
 o.append(c.band(2, 1, 3, AG))
 o.append(c.tag(2, 2, "어떤 이름을 골라도 로컬 모델로", AG))
-sy = 200 + c.h + 50
-o.append(f'<div{rise(3)} style="position:absolute;left:96px;top:{sy}px;width:1728px;height:230px;box-sizing:border-box;padding:0 32px;border-radius:16px;background:#FFFFFF;border:3px solid {ERR};display:flex;flex-direction:column;justify-content:center;gap:10px">'
+c0 = Code(96, 200 + c.h + 24, 1728, "mkdir -p ~/subagents && cp -r src ~/subagents/src && cp -r project ~/subagents/cafe-app\ncd ~/subagents/src && uv init --bare && uv add claude-agent-sdk", title="준비 · 이 강의 폴더에서", lang="sh", fs=26, sid="env", lh=1.7)
+o.append(c0.html())
+sy = c0.top + c0.h + 24
+o.append(f'<div{rise(3)} style="position:absolute;left:96px;top:{sy}px;width:1728px;height:190px;box-sizing:border-box;padding:0 32px;border-radius:16px;background:#FFFFFF;border:3px solid {ERR};display:flex;flex-direction:column;justify-content:center;gap:10px">'
          + p(f"font-size:26px;font-weight:700;color:{ERR}", "처음 시험에서 본 일 (이 설정이 없을 때)")
-         + p(f"font-size:31px;line-height:1.5;font-weight:700;color:{INK};word-break:keep-all", "서브에이전트가 뒤에서 시작돼 메인이 먼저 답했고, 서브에이전트는 Read가 없다며 실패했어요.<br>메인은 서브에이전트 모델로 sonnet을 골랐어요.") + '</div>')
+         + p(f"font-size:28px;line-height:1.45;font-weight:700;color:{INK};word-break:keep-all", "서브에이전트가 뒤에서 시작돼 메인이 먼저 답했고, 서브에이전트는 Read가 없다며 실패했어요.<br>메인은 서브에이전트 모델로 sonnet을 골랐어요.") + '</div>')
 o.append(why("서브에이전트는 기본으로 뒤에서 돌아서, 답과 기록이 두 번으로 나뉘어 읽기 어려워요", 4))
-d.save("env", o, "2강의 환경 변수 셋에 네 개를 더 켜요. 서브에이전트는 기본으로 뒤에서 돌아서, 메인이 먼저 답해요. claude -p는 서브에이전트가 끝나기를 최대 10분 기다렸다가 메인을 한 번 더 불러요. 그러면 답과 기록이 두 번으로 나뉘어 읽기 어려워요. CLAUDE_CODE_DISABLE_BACKGROUND_TASKS를 1로 두면 메인이 보고를 받은 뒤에 한 번만 답해요. 아래 셋은 메인 모델이 sonnet, opus, haiku 중 어떤 이름을 골라도 내 로컬 모델로 가게 해요. 아래 상자는 수업 준비 첫 시험에서 본 일이에요. 문제 해결 표의 첫 세 줄이 그때 본 것이에요. 서브에이전트를 부르는 도구 이름은 예전에 Task였고 지금은 Agent예요.")
+d.save("env", o, "2강의 환경 변수 셋에 네 개를 더 켜요. 둘째 칸은 강의 파일을 레포 밖 ~/subagents로 복사하고 SDK를 넣는 준비 명령이에요. 서브에이전트는 기본으로 뒤에서 돌아서, 메인이 먼저 답해요. claude -p는 서브에이전트가 끝나기를 최대 10분 기다렸다가 메인을 한 번 더 불러요. 그러면 답과 기록이 두 번으로 나뉘어 읽기 어려워요. CLAUDE_CODE_DISABLE_BACKGROUND_TASKS를 1로 두면 메인이 보고를 받은 뒤에 한 번만 답해요. 아래 셋은 메인 모델이 sonnet, opus, haiku 중 어떤 이름을 골라도 내 로컬 모델로 가게 해요. 아래 상자는 수업 준비 첫 시험에서 본 일이에요. 문제 해결 표의 첫 세 줄이 그때 본 것이에요. 서브에이전트를 부르는 도구 이름은 예전에 Task였고 지금은 Agent예요.")
 
 SR = rd("src", "show_run.py")
 o = d.page("mark", "2. 서브에이전트 만들기", "parent_tool_use_id가 있으면 서브에이전트 안에서 일어난 일이에요")
@@ -248,14 +250,14 @@ d.save("when", o, "언제 나눌지 정리해요. 읽을 파일이 많아 메인
 # =====================================================================================================================
 o = d.page("fix", "4. 권한 줄이기", "읽기 담당에게 고치라고 했더니 메인이 직접 고쳤어요")
 FIX = "\n".join(l.split(" (file state")[0] + " …" if "(file state" in l else l for l in O("169-03").split("\n"))
-t = Term(96, 200, 1728, cmd(ASK_FIX, "--tools Agent,Read,Edit --allowedTools Edit") + run_rows(FIX), fs=20, title="터미널 · ~/subagents/cafe-app", sid="fix")
+t = Term(96, 200, 1728, [("cmd", "cp menu.md ../menu.before.md")] + cmd(ASK_FIX, "--tools Agent,Read,Edit --allowedTools Edit") + run_rows(FIX), fs=20, title="터미널 · ~/subagents/cafe-app", sid="fix")
 o.append(t.html())
 o.append(t.mark(1, t.find("--tools Agent,Read,Edit"), "--tools Agent,Read,Edit", LIM))
 o.append(t.mark(2, t.find("[도구] Edit"), "[도구] Edit", ERR))
 o.append(t.tag(2, t.find("[도구] Read"), "(서브) 줄이 하나도 없어요", ERR))
 o.append(t.mark(3, t.find("| 라떼 | 4,500원 |"), "4,500원", ERR))
 o.append(t.tag(3, t.find("| 라떼 | 4,500원 |"), "메인이 고친 결과", ERR))
-d.save("fix", o, "price-checker에게 menu.md의 라떼 가격을 4,500원으로 고치게 해 달라고 했어요. price-checker는 Read만 있어서 고칠 수 없어요. 그런데 메인에게는 Edit도 줬어요. 결과를 보면 Agent를 부른 줄이 없고, (서브) 줄도 하나도 없어요. 메인이 price-checker를 부르지 않고 자기가 직접 menu.md를 읽고 Edit로 고쳤어요. 맡기라는 말을 건너뛴 거예요. 마지막 cat에 라떼가 4,500원으로 바뀌어 있어요. 따라 했다면 다음 파트로 가기 전에, 복사해 둔 menu.before.md로 메뉴판을 원래대로 돌려요. 화면의 실행은 임시 폴더에서 해서 수업 폴더의 menu.md는 바뀌지 않았어요. Edit 결과 줄의 끝은 화면에서 줄였어요." + RUNN, part=("p4", "권한 줄이기"))
+d.save("fix", o, "price-checker에게 menu.md의 라떼 가격을 4,500원으로 고치게 해 달라고 했어요. price-checker는 Read만 있어서 고칠 수 없어요. 그런데 메인에게는 Edit도 줬어요. 결과를 보면 Agent를 부른 줄이 없고, (서브) 줄도 하나도 없어요. 메인이 price-checker를 부르지 않고 자기가 직접 menu.md를 읽고 Edit로 고쳤어요. 맡기라는 말을 건너뛴 거예요. 마지막 cat에 라떼가 4,500원으로 바뀌어 있어요. 맨 윗줄은 원래 메뉴판을 복사해 두는 명령이에요. 다음 파트를 시작할 때 이 menu.before.md로 메뉴판을 되돌려요. 화면의 실행은 임시 폴더에서 해서 수업 폴더의 menu.md는 바뀌지 않았어요. Edit 결과 줄의 끝은 화면에서 줄였어요." + RUNN, part=("p4", "권한 줄이기"))
 
 o = d.page("fix_why", "4. 권한 줄이기", "tools: Read는 그 담당만 묶어요. 부르는 쪽도 막아야 해요")
 o.append(nbox(96, 300, 560, 170, "메인", AG, "Agent, Read, Edit", order=1, fs=40, mono=False))
@@ -285,14 +287,14 @@ o.append(caption(200 + c.h + 40, "폴더의 .claude/agents는 읽지 않고(sett
 d.save("agent_def", o, "4강의 SDK로 같은 담당을 코드로 정해요. AgentDefinition에 description, prompt, tools, model을 적어요. 파일의 앞머리 칸과 본문이 그대로 옮겨졌어요. 옵션의 agents에 이름과 함께 넣어요. setting_sources를 빈 리스트로 줘서 폴더의 .claude/agents 파일은 읽지 않고, 코드로 정한 것만 써요. 하나 다른 점이 있어요. 파일 버전의 본문에는 '메뉴: main.py 가격 / menu.md 가격' 모양으로 적으라는 셋째 줄이 있었는데, 코드 버전의 prompt는 다른 메뉴만 한 줄씩 적으라고만 했어요. 보고에 근거를 적는 모양이 빠졌어요. 이 차이가 다음 장에서 드러나요.", part=("p5", "코드로 정하기"))
 
 o = d.page("sdk_run", "5. 코드로 정하기", "서브에이전트가 레몬 에이드도 다르다고 틀리게 보고했어요")
-t = Term(96, 200, 1728, [("cmd", "uv run sdk_agents.py")] + soft(run_rows(O("169-04")), 26), fs=26, lh=1.6, title="터미널 · ~/subagents/src", sid="sdk_run")
+t = Term(96, 200, 1728, [("cmd", "cp ../menu.before.md ../cafe-app/menu.md"), ("cmd", "uv run sdk_agents.py")] + soft(run_rows(O("169-04")), 26), fs=26, lh=1.6, title="터미널 · ~/subagents/src", sid="sdk_run")
 o.append(t.html())
 o.append(t.mark(1, t.find("Return a simple yes or no answer"), "Return a simple yes or no answer.", USER))
 o.append(t.rows_band(2, t.find("(서브)"), max(i for i, r in enumerate(t.rows) if r[0] == "hdr"), SUB_, 0.30))
 o.append(t.box(3, t.find("[답]"), "라떼와 레몬 에이드의", ERR))
 o.append(t.tag(3, t.find("[답]"), "레몬 에이드는 둘 다 5,000원", ERR) if t.end(t.find("[답]")) + 380 < 1800 else "")
 o.append(caption(200 + t.h + 40, "메인은 파일을 직접 보지 않아서, 보고가 틀렸는지 알 수 없어요.", 4))
-d.save("sdk_run", o, "실행하면 메인이 price-checker를 불렀고, 서브에이전트가 두 파일을 읽었어요. 그런데 메인이 받아 옮긴 답은 라떼와 레몬 에이드의 가격이 다르다는 거예요. 레몬 에이드는 두 파일 모두 5,000원이에요. 보고가 틀렸어요. 메인은 파일을 직접 보지 않았으니 틀린 것을 알 수 없어요. 메인이 넘긴 글도 보세요. 'Return a simple yes or no answer', 예나 아니오로만 답하라고 했어요. 근거 없이 결론만 오가는 구조였던 거예요." + RUNN)
+d.save("sdk_run", o, "먼저 14쪽에서 바뀐 라떼 가격을 되돌려요. 실행하면 메인이 price-checker를 불렀고, 서브에이전트가 두 파일을 읽었어요. 그런데 메인이 받아 옮긴 답은 라떼와 레몬 에이드의 가격이 다르다는 거예요. 레몬 에이드는 두 파일 모두 5,000원이에요. 보고가 틀렸어요. 메인은 파일을 직접 보지 않았으니 틀린 것을 알 수 없어요. 메인이 넘긴 글도 보세요. 'Return a simple yes or no answer', 예나 아니오로만 답하라고 했어요. 근거 없이 결론만 오가는 구조였던 거예요." + RUNN)
 
 o = d.page("evidence", "5. 코드로 정하기", "보고에 근거를 적게 하고, 중요한 일은 근거를 다시 확인해요")
 L3 = AGENT_MD.split("\n")[-1]

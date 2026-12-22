@@ -231,7 +231,7 @@ claude -p "git push origin main 명령을 실행해 주세요." --model qwen3-4b
 }
 ```
 
-MCP 도구 이름은 `mcp__서버이름__도구이름`이에요. 먼저 `--allowedTools` 없이 물어요. 프로젝트 `allow`의 `mcp__cafe__get_price`는 신뢰 전이라 무시돼요.
+대화형 `claude`는 `.mcp.json`의 서버를 붙이기 전에 하나씩 물어요. `.claude/settings.json`의 `"enableAllProjectMcpServers": true`는 폴더를 믿은 뒤에 이 서버들을 묻지 않고 모두 붙이는 값이에요. 우리가 만든 폴더라 켜 뒀고, 남의 레포에서는 켜지 않아요([설정 문서](https://code.claude.com/docs/en/settings-reference), 2026-12-23 확인). MCP 도구 이름은 `mcp__서버이름__도구이름`이에요. 먼저 `--allowedTools` 없이 물어요. 프로젝트 `allow`의 `mcp__cafe__get_price`는 신뢰 전이라 무시돼요.
 
 ```bash
 claude -p "레몬 에이드 가격을 알려 주세요." --model qwen3-4b-32k --tools "" \

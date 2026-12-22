@@ -170,8 +170,8 @@ for k, (needle, txt, col) in enumerate((("[시작]", "쓸 수 있는 도구 개�
     i = c.find(needle)
     o.append(c.band(1 + k, i, i, col))
     o.append(c.tag(1 + k, i, txt, col, size=24) if c.end(i) + 400 < 1800 else "")
-o.append(caption(200 + c.h + 30, "이 강의 폴더에서 cp -r project ~/cafe-app, cp src/show_run.py ~/cafe-app/ 를 치고 시작해요.", 5, size=26))
-d.save("show_run", o, "claude -p는 한 번 묻고 끝나는 모드예요. 결과를 비교하기 쉬워서 오늘 예제는 모두 이렇게 실행해요. --output-format stream-json --verbose를 붙이면 에이전트가 한 일이 JSON 줄로 하나씩 나와요. 그대로는 너무 길어서 show_run.py로 다섯 가지만 골라 찍어요. 시작할 때 쓸 수 있는 도구 개수, 에이전트가 부른 도구와 인자, 도구 결과, 마지막 답, 그리고 주고받은 횟수와 입력 토큰 합계예요. 합계는 모델을 부를 때마다 보낸 토큰을 모두 더한 값이라, 여러 번 불렀다면 대화 창이 그만큼 찬 것이 아니에요. 주고받기는 도구 결과를 받은 횟수에 1을 더한 값이에요. 요청마다 얼마를 보냈는지는 명령에 --include-partial-messages를 더하면 [요청] 줄로 나와요. 화면에서는 이 줄과, JSON이 아닌 줄을 건너뛰는 try 부분을 뺐어요. 실습 폴더에는 project 폴더와 show_run.py를 함께 복사해요.")
+o.append(caption(200 + c.h + 30, "이 강의 폴더에서 cp -r project ~/cafe-app, cp src/show_run.py src/add_menu.py ~/cafe-app/ 를 치고 시작해요.", 5, size=26))
+d.save("show_run", o, "claude -p는 한 번 묻고 끝나는 모드예요. 결과를 비교하기 쉬워서 오늘 예제는 모두 이렇게 실행해요. --output-format stream-json --verbose를 붙이면 에이전트가 한 일이 JSON 줄로 하나씩 나와요. 그대로는 너무 길어서 show_run.py로 다섯 가지만 골라 찍어요. 시작할 때 쓸 수 있는 도구 개수, 에이전트가 부른 도구와 인자, 도구 결과, 마지막 답, 그리고 주고받은 횟수와 입력 토큰 합계예요. 합계는 모델을 부를 때마다 보낸 토큰을 모두 더한 값이라, 여러 번 불렀다면 대화 창이 그만큼 찬 것이 아니에요. 주고받기는 도구 결과를 받은 횟수에 1을 더한 값이에요. 요청마다 얼마를 보냈는지는 명령에 --include-partial-messages를 더하면 [요청] 줄로 나와요. 화면에서는 이 줄과, JSON이 아닌 줄을 건너뛰는 try 부분을 뺐어요. 실습 폴더에는 project 폴더와 show_run.py, 5파트에서 쓸 add_menu.py를 함께 복사해요.")
 
 # =====================================================================================================================
 # part 3: 규칙 없이, 규칙 넣고
@@ -245,7 +245,7 @@ d.save("request", o, "방금 해요체 규칙을 놓친 까닭은 규칙 파일�
 # =====================================================================================================================
 NOTOOL = [("cmd", f'claude -p "{RULE_ASK}" \\'), ("cmd2", '  --model qwen3-4b-32k --tools "" --output-format stream-json --verbose | uv run show_run.py')]
 o = d.page("no_tools", "4. 규칙 파일 이름", "도구 없이 물으면 규칙 파일이 있는지 바로 보여요")
-t = Term(96, 200, 1728, NOTOOL + out_rows(O("166-03"), "ai", keep=(6, 2)), fs=25, title="터미널 · 규칙 파일 없는 폴더", sid="no_tools")
+t = Term(96, 200, 1728, [("cmd", "rm CLAUDE.md")] + NOTOOL + out_rows(O("166-03"), "ai", keep=(6, 2)), fs=25, title="터미널 · 규칙 파일 없는 폴더", sid="no_tools")
 o.append(t.html())
 o.append(t.mark(1, t.find('--tools ""'), '--tools ""', LIM))
 o.append(t.tag(1, t.find("[시작]"), "파일을 열어 볼 수 없어요", LIM))
@@ -254,11 +254,11 @@ i_r = t.find("규칙에 따라")
 o.append(t.mark(3, i_r, "규칙에 따라", USER))
 o.append(t.mark(4, t.find("[기록]"), "1,812토큰", LIM))
 o.append(caption(200 + t.h + 36, "규칙이 없으니 흔한 python 명령을 길게 설명했어요. \"규칙에 따라\"는 질문의 말을 따라 한 거예요.", 5))
-d.save("no_tools", o, "규칙 파일이 정말 대화 창에 들어가는지 확인하는 방법이 있어요. 도구를 하나도 주지 않고 물어보는 거예요. --tools에 빈 글자를 주면 모델은 파일을 열어 볼 수 없어요. 그래도 규칙대로 답한다면 규칙 파일이 처음부터 창에 들어 있다는 뜻이에요. 먼저 규칙 파일이 없는 폴더에서 물었어요. 흔한 python filename.py를 길게 설명했어요. 마지막 줄의 '규칙에 따라'는 질문에 있던 말을 따라 한 것일 뿐이에요. 입력은 1,812토큰이었어요. 가운데 줄은 화면에 맞게 줄였어요." + RUNN, part=("p4", "규칙 파일 이름"))
+d.save("no_tools", o, "규칙 파일이 정말 대화 창에 들어가는지 확인하는 방법이 있어요. 도구를 하나도 주지 않고 물어보는 거예요. --tools에 빈 글자를 주면 모델은 파일을 열어 볼 수 없어요. 그래도 규칙대로 답한다면 규칙 파일이 처음부터 창에 들어 있다는 뜻이에요. 먼저 9쪽에서 만든 CLAUDE.md를 지우고 물었어요. 원본은 CLAUDE.md.example에 남아 있어요. 흔한 python filename.py를 길게 설명했어요. 마지막 줄의 '규칙에 따라'는 질문에 있던 말을 따라 한 것일 뿐이에요. 입력은 1,812토큰이었어요. 가운데 줄은 화면에 맞게 줄였어요." + RUNN, part=("p4", "규칙 파일 이름"))
 
 o = d.page("agents_md", "4. 규칙 파일 이름", "AGENTS.md만 있어도, @AGENTS.md로 불러와도 규칙대로 답해요")
-t1 = Term(96, 200, 1728, [("dim", "# 폴더: AGENTS.md (규칙 세 줄), CLAUDE.md 없음")] + out_rows(O("166-04"), "ai"), fs=30, title="터미널 · 같은 질문, 도구 0개", sid="agents_md")
-t2 = Term(96, 200 + t1.h + 30, 1728, [("dim", "# 폴더: AGENTS.md (규칙 세 줄), CLAUDE.md에는 @AGENTS.md 한 줄")] + out_rows(O("166-05"), "ai"), fs=30, title="터미널 · 같은 질문, 도구 0개", sid="agents_md")
+t1 = Term(96, 200, 1728, [("dim", "# 폴더: AGENTS.md (규칙 세 줄), CLAUDE.md 없음"), ("cmd", "cp CLAUDE.md.example AGENTS.md")] + out_rows(O("166-04"), "ai"), fs=30, title="터미널 · 같은 질문, 도구 0개", sid="agents_md")
+t2 = Term(96, 200 + t1.h + 30, 1728, [("dim", "# 폴더: AGENTS.md (규칙 세 줄), CLAUDE.md에는 @AGENTS.md 한 줄"), ("cmd", 'echo "@AGENTS.md" > CLAUDE.md')] + out_rows(O("166-05"), "ai"), fs=30, title="터미널 · 같은 질문, 도구 0개", sid="agents_md")
 o += [t1.html(), f'<div{rise(2)}>' + t2.html() + '</div>']
 o.append(t1.mark(1, t1.find("[답]"), "`uv run 파일이름`", RES))
 o.append(t2.mark(2, t2.find("[답]"), "`uv run 파일이름`", RES))
@@ -266,7 +266,7 @@ o.append(t1.mark(3, t1.find("[기록]"), "1,965토큰", LIM))
 o.append(t2.mark(3, t2.find("[기록]"), "1,994토큰", LIM))
 o.append(t2.tag(3, t2.find("[기록]"), "불러오기 줄만큼 조금 더", LIM))
 o.append(caption(200 + t1.h + 30 + t2.h + 44, "Claude Code는 CLAUDE.md가 없으면 AGENTS.md를 읽고, @파일이름은 그 파일을 불러와 함께 넣어요.", 4))
-d.save("agents_md", o, "이번에는 같은 규칙을 CLAUDE.md가 아니라 AGENTS.md에만 적었어요. AGENTS.md는 Codex CLI 같은 다른 코딩 에이전트도 읽는 이름이에요. 도구가 없는데도 uv run 파일이름이라고 규칙대로 답했어요. Claude Code는 CLAUDE.md가 없으면 AGENTS.md를 읽어요. 아래는 AGENTS.md를 그대로 두고, CLAUDE.md에 @AGENTS.md 한 줄만 적은 폴더예요. 앞에 @를 붙이면 그 파일을 불러와 함께 넣어요. 답은 같고, 입력이 1,965에서 1,994로 조금 늘었어요. 불러오기 줄 자체도 들어가기 때문이에요. 맨 윗줄의 폴더 설명은 화면에 붙인 메모예요." + RUNN)
+d.save("agents_md", o, "이번에는 같은 규칙을 CLAUDE.md가 아니라 AGENTS.md에만 적었어요. AGENTS.md는 Codex CLI 같은 다른 코딩 에이전트도 읽는 이름이에요. 도구가 없는데도 uv run 파일이름이라고 규칙대로 답했어요. Claude Code는 CLAUDE.md가 없으면 AGENTS.md를 읽어요. 아래는 AGENTS.md를 그대로 두고, CLAUDE.md에 @AGENTS.md 한 줄만 적은 폴더예요. 앞에 @를 붙이면 그 파일을 불러와 함께 넣어요. 답은 같고, 입력이 1,965에서 1,994로 조금 늘었어요. 불러오기 줄 자체도 들어가기 때문이에요. 맨 윗줄의 폴더 설명은 화면에 붙인 메모예요. 파일을 만든 다음 13쪽의 claude -p 명령을 그대로 다시 쳐요." + RUNN)
 
 o = d.page("which_file", "4. 규칙 파일 이름", "여러 도구를 함께 쓰면 공통 규칙은 AGENTS.md에 둬요")
 rows_ = [["CLAUDE.md", "Claude Code", "Claude Code만 쓸 때"],
@@ -284,9 +284,9 @@ def rec(k):
     return [r for r in out_rows(O(k), "ai") if not r[1].startswith("[답]")]
 
 
-CT = ([("dim", "# 1) 도구 0개, 규칙 3줄"), ("cmd", f'claude -p "{HELLO}" --model qwen3-4b-32k --tools ""')] + rec("166-06")
+CT = ([("dim", "# 1) 도구 0개, 규칙 3줄"), ("cmd", "rm AGENTS.md && cp CLAUDE.md.example CLAUDE.md"), ("cmd", f'claude -p "{HELLO}" --model qwen3-4b-32k --tools ""')] + rec("166-06")
       + [("dim", ""), ("dim", "# 2) 기본 도구 모두, 규칙 3줄"), ("cmd", f'claude -p "{HELLO}" --model qwen3-4b-32k')] + rec("166-07")
-      + [("dim", ""), ("dim", "# 3) 도구 0개, 규칙 3줄 + 메뉴 설명 300줄"), ("cmd", f'claude -p "{HELLO}" --model qwen3-4b-32k --tools ""')] + rec("166-08"))
+      + [("dim", ""), ("dim", "# 3) 도구 0개, 규칙 3줄 + 메뉴 설명 300줄"), ("cmd", "uv run add_menu.py"), ("cmd", f'claude -p "{HELLO}" --model qwen3-4b-32k --tools ""')] + rec("166-08"))
 o = d.page("ctx_runs", "5. 대화 창", "같은 인사에 보낸 토큰이 여섯 배 넘게 차이 나요")
 t = Term(96, 200, 1728, CT, fs=24, title="터미널 · 셋 다 같은 인사, 같은 답 (--output-format 줄은 뺐어요)", sid="ctx_runs")
 o.append(t.html())
@@ -295,7 +295,7 @@ for k, (needle, w, col) in enumerate((("1,949", "1,949토큰", GRAY), ("11,897",
     o.append(t.mark(1 + k, i, w, col))
 o.append(t.mark(2, t.find("22개"), "22개", TOOL))
 o.append(caption(200 + t.h + 36, "답은 셋 다 같은 한 줄 인사였어요. 달라진 건 보낸 것뿐이에요.", 4))
-d.save("ctx_runs", o, "같은 인사말을 세 가지 설정으로 보내고 기록 줄의 입력 합계를 비교했어요. 셋 다 모델을 한 번만 불러서 합계가 곧 요청 하나의 크기예요. 셋 다 1파트의 세 줄 규칙이 있는 폴더예요. 도구 없이 보내면 1,949토큰이에요. --tools를 빼서 기본 도구 22개를 모두 켜면 11,897토큰이에요. 도구 없이 보내되 CLAUDE.md 뒤에 메뉴 설명 300줄을 붙이면 12,946토큰이에요. 답은 셋 다 같은 한 줄 인사여서 화면에서는 답 줄을 뺐어요. 명령 뒤의 --output-format 부분도 줄였어요. 기본 도구를 모두 켠 실행은 이 컴퓨터에서 몇 분이 걸렸어요." + RUNN, part=("p5", "대화 창"))
+d.save("ctx_runs", o, "같은 인사말을 세 가지 설정으로 보내고 기록 줄의 입력 합계를 비교했어요. 셋 다 모델을 한 번만 불러서 합계가 곧 요청 하나의 크기예요. 셋 다 1파트의 세 줄 규칙이 있는 폴더예요. 도구 없이 보내면 1,949토큰이에요. --tools를 빼서 기본 도구 22개를 모두 켜면 11,897토큰이에요. 도구 없이 보내되 add_menu.py로 CLAUDE.md 뒤에 메뉴 설명 300줄을 붙이면 12,946토큰이에요. 다 봤으면 cp CLAUDE.md.example CLAUDE.md로 세 줄만 남겨요. 답은 셋 다 같은 한 줄 인사여서 화면에서는 답 줄을 뺐어요. 명령 뒤의 --output-format 부분도 줄였어요. 기본 도구를 모두 켠 실행은 이 컴퓨터에서 몇 분이 걸렸어요." + RUNN, part=("p5", "대화 창"))
 
 o = d.page("ctx_stack", "5. 대화 창", "도구 설명 22개보다 300줄 규칙 파일이 더 커요")
 SCL = 1400 / 13000

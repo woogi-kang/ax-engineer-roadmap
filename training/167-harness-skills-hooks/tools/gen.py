@@ -228,7 +228,7 @@ o.append(t.mark(1, t.find("Ignoring 2"), "Ignoring 2 permissions.allow entries",
 o.append(t.mark(1, t.find("has not been trusted"), "has not been trusted", LIM))
 ty = 200 + t.h + 26
 rows_ = [["deny", "늘 적용", "늘 적용"], ["allow", "승인한 뒤에 적용", "한 번도 승인하지 않은 폴더에서는 무시"],
-         ["hooks", "승인한 뒤에 실행", "묻지 않고 바로 실행"], [".mcp.json", "연결하기 전에 물어요", "묻지 않고 바로 연결"]]
+         ["hooks", "승인한 뒤에 실행", "묻지 않고 바로 실행"], [".mcp.json", "물어요 (모두 허락 값을 켜면 안 물어요)", "묻지 않고 바로 연결"]]
 o.append(table(96, ty, 1728, [("프로젝트 설정", 400), ("대화형 claude", 600), ("claude -p", 728)], rows_, fs=28, rowh=84,
                colors={(0, 1): RES, (0, 2): RES, (1, 2): LIM, (2, 2): ERR, (3, 2): ERR}, mono_cols=(0,), attrs=STAGGER(2, 100)))
 o.append(caption(ty + table_h(rows_, 84) + 24, "훅은 내 컴퓨터에서 도는 명령이에요. 남의 레포에서는 .claude/와 .mcp.json을 먼저 읽고, claude -p에 --setting-sources user를 붙여 프로젝트 설정을 빼요.", 3))
@@ -259,7 +259,8 @@ o.append(p(f"position:absolute;left:96px;top:{ny}px;font-family:{MONO};font-size
            f'<span style="color:{GRAY}">mcp__</span><span{MARK(3)} style="color:{TOOL};background:rgba(90,59,184,.14)">cafe</span><span style="color:{GRAY}">__</span><span{MARK(4)} style="color:{AG};background:rgba(15,124,134,.14)">get_price</span>', rise(3)))
 o.append(p(f"position:absolute;left:{96 + tw('mcp__', 64):.0f}px;top:{ny + 104}px;font-size:26px;font-weight:700;color:{TOOL}", "서버 이름", fade(3)))
 o.append(p(f"position:absolute;left:{96 + tw('mcp__cafe__', 64):.0f}px;top:{ny + 104}px;font-size:26px;font-weight:700;color:{AG}", "서버가 가진 도구", fade(4)))
-d.save("mcp_json", o, "프로젝트 폴더의 .mcp.json에 MCP 서버를 적으면, Claude Code가 시작할 때 그 서버를 띄워 도구를 가져와요. 서버는 도구 호출과 MCP 3강에서 만든 카페 서버이고, LangChain과 LangGraph 4강처럼 mcp 2.4.0으로 띄워요. Claude Code 안에서 MCP 도구 이름은 mcp 밑줄 두 개, 서버 이름, 밑줄 두 개, 도구 이름이에요. 그래서 cafe 서버의 get_price는 mcp__cafe__get_price가 돼요. 권한 규칙에도 이 이름을 그대로 적어요. 앞 파트의 allow에 적힌 이름이 이거예요. 문서에 따르면 claude -p에서는 .mcp.json 서버가 묻지 않고 연결되고, 대화형에서는 연결 전에 물어요.", part=("p4", "MCP 서버 연결"))
+o.append(p(f"position:absolute;left:96px;top:{ny + 190}px;width:1728px;font-size:28px;line-height:1.5;color:{GRAY};word-break:keep-all", "settings.json의 enableAllProjectMcpServers: true는 이 파일의 서버를 하나씩 묻지 않고 모두 붙이는 값이에요. 남의 레포에서는 켜지 않아요."))
+d.save("mcp_json", o, "프로젝트 폴더의 .mcp.json에 MCP 서버를 적으면, Claude Code가 시작할 때 그 서버를 띄워 도구를 가져와요. 서버는 도구 호출과 MCP 3강에서 만든 카페 서버이고, LangChain과 LangGraph 4강처럼 mcp 2.4.0으로 띄워요. Claude Code 안에서 MCP 도구 이름은 mcp 밑줄 두 개, 서버 이름, 밑줄 두 개, 도구 이름이에요. 그래서 cafe 서버의 get_price는 mcp__cafe__get_price가 돼요. 권한 규칙에도 이 이름을 그대로 적어요. 앞 파트의 allow에 적힌 이름이 이거예요. 문서에 따르면 claude -p에서는 .mcp.json 서버가 묻지 않고 연결되고, 대화형에서는 연결 전에 서버마다 물어요. settings.json의 enableAllProjectMcpServers를 true로 두면 폴더를 믿은 뒤에는 묻지 않고 모두 붙여요. 이 폴더는 우리가 만들어서 켜 뒀어요. 남의 레포에서는 켜지 않아요.", part=("p4", "MCP 서버 연결"))
 
 o = d.page("mcp_denied", "4. MCP 서버 연결", "권한이 없어 도구가 실패하자 가격을 지어냈어요")
 t = Term(96, 200, 1728, cmd("레몬 에이드 가격을 알려 주세요.", '--tools ""') + run_rows("167-05"), fs=29, title="터미널 · ~/harness3/cafe-app", sid="mcp_denied", lh=1.85)
