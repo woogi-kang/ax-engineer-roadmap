@@ -137,9 +137,35 @@ export default function KeyTest() {
 
 ### 2. set과 effect를 Console로 보기
 
-1. `App.tsx`의 `handleAdd`에 `setCount(count + 1)`을 세 번 적고 눌러 봐요. 그다음 `setCount((c) => c + 1)` 세 줄로 바꿔 봐요.
-2. `set` 바로 다음 줄에 `console.log`를 붙여 옛값이 찍히는지 봐요.
-3. `MenuList.tsx`에서 탭 제목을 바꾸는 effect를 찾아요. 첫 줄에 `console.log("effect");`를, 마지막 줄에 `return () => console.log("정리");`를 붙이고 페이지를 새로 열어요. 개발 중에는 이 순서로 세 줄이 찍혀요.
+`src/components/SetTest.tsx` 파일을 만들고 아래 코드를 적어요. 한 번 누르면 `set`을 세 번 불러요.
+
+```tsx
+import { useState } from "react";
+
+export default function SetTest() {
+  const [count, setCount] = useState(0);
+
+  function addThree() {
+    setCount(count + 1);
+    setCount(count + 1);
+    setCount(count + 1);
+    console.log("set 다음 줄:", count);
+  }
+
+  return (
+    <button className="border px-2" onClick={addThree}>
+      {count}잔
+    </button>
+  );
+}
+```
+
+실습 1처럼 `App.tsx`에 `import SetTest from "./components/SetTest";`와 `<SetTest />`를 넣어요.
+
+1. `0잔` 버튼을 한 번 눌러요. 세 번 불렀는데 `1잔`이고, Console에는 옛값인 `set 다음 줄: 0`이 찍혀요.
+2. `setCount` 세 줄을 모두 `setCount((c) => c + 1);`로 바꾸고, 페이지를 새로 고친 뒤 한 번 눌러요. 이번에는 `3잔`이에요. Console에는 그대로 `set 다음 줄: 0`이 찍혀요.
+3. 다 봤으면 `App.tsx`에 넣은 두 줄을 지우고 `SetTest.tsx`도 지워요.
+4. `MenuList.tsx`에서 탭 제목을 바꾸는 effect를 찾아요. 첫 줄에 `console.log("effect");`를, 마지막 줄에 `return () => console.log("정리");`를 붙이고 페이지를 새로 열어요. 개발 중에는 이 순서로 세 줄이 찍혀요.
 
    ```
    effect
@@ -147,7 +173,7 @@ export default function KeyTest() {
    effect
    ```
 
-4. 다 보고 나면 붙인 줄을 지워요.
+5. 다 보고 나면 붙인 줄을 지워요.
 
 ## 명령어 요약
 

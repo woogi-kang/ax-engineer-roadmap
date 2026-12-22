@@ -124,7 +124,7 @@ i_c = ed.find("} catch")
 o.append(ed.tint(2, i_c, 3, GRAY, 0.30))
 o.append(tag(ed.end(i_c + 1) + 30, ed.cy(i_c + 1), "한 번도 안 불려요", GRAY, 2, 26))
 desc = unc["desc"].split("\n")
-cl, chh = devtools_console(1140, 196, 684, [("info", [rj[0]["text"]], "main.js:10"), ("info", [rj[1]["text"]], "main.js:15"),
+cl, chh = devtools_console(1140, 196, 684, [("info", [rj[0]["text"]], "main.js:10"), ("info", [rj[1]["text"]], "main.js:14"),
                                             ("error", [unc["text"] + " " + desc[0], desc[1].strip().replace("http://127.0.0.1:3000/", "")], "main.js:5")], fs=21, attrs=rise(1))
 o.append(cl)
 o.append(box(3, 1140 + 18 + 34 - 6, 196 + 49 + 2 * (20 + 21 * 1.45 + 1) + 8, len(unc["text"]) * 21 * 0.6 + 12, 21 * 1.45 + 4, RED, 4, 8))

@@ -393,13 +393,13 @@
     "htmlSha256": "3b350d90f4b98c22c47b0b0c3e65010ab98c6d9a1870df5f14cfe68d368713ba"
   },
   "extras/react-why/react-why-slides.pdf": {
-    "htmlSha256": "ca72c5dd9cdeecd681131948ddf431de270f632e8bc69ecfbb618b29cce2ae99"
+    "htmlSha256": "217b29a758ce1a1a24a244f14e3bb17138d46cf0d56658c38eca99cce20915e6"
   },
   "extras/react-internals/react-internals-slides.pdf": {
-    "htmlSha256": "5a88d34c82dced8c092e63609cf6c8f1ff2488e820fa1e207ee3fa7fd171384c"
+    "htmlSha256": "872430a1e5662d9a91fb9263099c1c63c4944e495039f79832e99ad2003c0a73"
   },
   "extras/react-js-runtime/react-js-runtime-slides.pdf": {
-    "htmlSha256": "d4bca6b2e09bfee0eb1a6ed796b2c3c62c123ec20a67997da5196fdbc8771fa5"
+    "htmlSha256": "a3565e550d7bfac35e03a6094105f5d055eaaa1b214fe44327f57ae713a7f9fa"
   },
   "138-llm-how-it-works/llm-how-it-works-slides.pdf": {
     "htmlSha256": "ba3bec4e17aabd81b3ff684db44402978945ff0ee377d0a4084a0d4bc27bafee"
