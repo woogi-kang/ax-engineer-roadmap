@@ -1,0 +1,81 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-22T09:30:00Z"
+  },
+  "lists": "css",
+  "title": "AI로 서비스 로고 만들기",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "why-brief",
+    "map",
+    "brand",
+    "brief",
+    "brief-words",
+    "types",
+    "criteria",
+    "small",
+    "color",
+    "files",
+    "folder",
+    "install",
+    "prompt",
+    "ask-back",
+    "concepts",
+    "no-skill",
+    "choose",
+    "request",
+    "tradeoff",
+    "kit",
+    "place",
+    "css",
+    "result",
+    "rights",
+    "trouble",
+    "wrap"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "p1": {
+      "description": "왜 필요한가",
+      "start": "why"
+    },
+    "p2": {
+      "description": "브랜딩 기초",
+      "start": "brand"
+    },
+    "p3": {
+      "description": "시안 받기",
+      "start": "folder"
+    },
+    "p4": {
+      "description": "고르고 고치기",
+      "start": "choose"
+    },
+    "p5": {
+      "description": "서비스에 넣기",
+      "start": "kit"
+    },
+    "p6": {
+      "description": "조심할 것과 정리",
+      "start": "rights"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

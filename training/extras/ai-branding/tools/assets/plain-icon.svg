@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="모임콕 앱 아이콘">
+  <rect width="512" height="512" rx="112" fill="#FF5A47"/>
+  <g transform="translate(46 25) scale(3)">
+    <path d="M70 140C55 122 14 108 14 66a56 56 0 1 1 112 0c0 42-41 56-56 74z" fill="#FFFFFF"/>
+    <g fill="#FF5A47">
+      <circle cx="70" cy="44" r="15"/>
+      <circle cx="51" cy="78" r="15"/>
+      <circle cx="89" cy="78" r="15"/>
+    </g>
+  </g>
+</svg>

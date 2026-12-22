@@ -508,5 +508,8 @@
   },
   "174-versioning-deploy/versioning-deploy-slides.pdf": {
     "htmlSha256": "a721fa21f5fcefc1f6c8a13c7df3afbbbd2dca1ddff84aa172e8f8ff02347b02"
+  },
+  "extras/ai-branding/ai-branding-slides.pdf": {
+    "htmlSha256": "f803e239eba467c240be72b945797140f6fc274af1fc82d691ba80e829f40863"
   }
 }
