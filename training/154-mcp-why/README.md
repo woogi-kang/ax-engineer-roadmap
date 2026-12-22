@@ -206,7 +206,7 @@ echo '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' | uv run serve
 | `uv run server.py`가 아무것도 안 하고 멈춰 있어요 | stdio 서버는 입력을 기다려요 | 정상이에요. 클라이언트가 켜고 끄는 서버예요. 직접 켰으면 `Ctrl+D`(Windows는 `Ctrl+Z`와 Enter)로 꺼요 |
 | 맞는 요청을 `echo`로 보냈는데 아무 답도 없어요 | 답을 쓰기 전에 입력이 닫혀 서버가 꺼졌어요 | 서버를 켜 둔 채로 그 줄을 붙여 넣어요 |
 | `{"jsonrpc":"2.0","id":1,"error":{"code":-32602,"message":"params._meta is missing the required envelope key(s): io.modelcontextprotocol/clientCapabilities"}}` | 2026-07-28판 요청에 봉투 값이 빠졌어요 | 직접 보내지 말고 SDK의 `Client`를 써요 |
-| 서버에서 `print()`를 했더니 클라이언트가 깨져요 | stdio 서버의 표준 출력은 JSON-RPC만 오가는 길이에요 | 서버에서 찍을 것은 `print(..., file=sys.stderr)`로 보내요 |
+| 서버에서 `print()`를 했더니 클라이언트가 깨져요 | stdio 서버의 표준 출력은 JSON-RPC만 오가는 길이에요 | `server.py` 맨 위에 `import sys`를 적고, 찍을 것은 `print(..., file=sys.stderr)`로 보내요 |
 
 ## 강사용
 

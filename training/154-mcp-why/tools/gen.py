@@ -280,7 +280,7 @@ d.save("old_sdk", o, "MCP 예제를 검색하면 from mcp.server.fastmcp import 
 SP = src("spy.py").split("\n")
 SPY = [l for l in SP if l.startswith("SPY =")][0]
 o = d.page("spy", "5. 오가는 말 보기", "서버 앞뒤에 tee를 끼워 오가는 줄을 파일에 남겨요")
-c = Code(96, 200, 1728, SPY, title="spy.py", fs=38, lh=1.7, sid="spy")
+c = Code(96, 200, 1728, SPY, title="spy.py", fs=32, lh=1.7, sid="spy")
 o.append(c.html())
 y0 = 200 + c.h + 120
 box_ = [("Client", RPC, 96), ("tee", GRAY, 540), ("server.py", SRV, 984), ("tee", GRAY, 1428)]
@@ -293,7 +293,7 @@ o.append(f'<svg{WIPE(2)} viewBox="0 0 1920 1080" style="position:absolute;left:0
 o.append(big(nbox(762, y0 + 280, 396, 150, "wire.log", SET, "오간 줄이 모두 여기에", order=3, fs=38)))
 for x in (738, 1626):
     o.append(arrow(x, y0 + 168, 960 + (x - 960) * 0.25, y0 + 272, SET, 3, 4, 14, dash=True))
-d.save("spy", o, "클라이언트와 서버 사이를 오가는 줄을 보고 싶어요. spy.py는 서버를 바로 켜지 않고 작은 셸 명령으로 감싸요. tee는 받은 글을 그대로 다음으로 넘기면서 파일에도 한 부 적는 명령이에요. 클라이언트가 보낸 줄은 앞의 tee를 지나며 wire.log에 적히고 서버로 가요. 서버의 답은 뒤의 tee를 지나며 적히고 클라이언트로 돌아가요. 클라이언트와 서버는 사이에 누가 끼었는지 몰라요. macOS와 리눅스, Windows의 Git Bash에서 돌아가요.", part=("p5", "오가는 말 보기"))
+d.save("spy", o, "클라이언트와 서버 사이를 오가는 줄을 보고 싶어요. spy.py는 서버를 바로 켜지 않고 작은 셸 명령으로 감싸요. tee는 받은 글을 그대로 다음으로 넘기면서 파일에도 한 부 적는 명령이에요. 클라이언트가 보낸 줄은 앞의 tee를 지나며 wire.log에 적히고 서버로 가요. 서버의 답은 뒤의 tee를 지나며 적히고 클라이언트로 돌아가요. 클라이언트와 서버는 사이에 누가 끼었는지 몰라요. shlex.quote는 파이썬 경로에 빈칸이나 역슬래시가 있어도 셸이 그대로 읽게 따옴표로 감싸는 함수예요. macOS와 리눅스, Windows의 Git Bash에서 돌아가요.", part=("p5", "오가는 말 보기"))
 
 o = d.page("six", "5. 오가는 말 보기", "도구 한 번 부르는 데 오간 줄은 여섯 개, 요청과 답 세 쌍이에요")
 rows = [("cmd", "uv run spy.py")] + [("json", l) for l in WIRE]
@@ -368,13 +368,13 @@ o.append(t.html())
 o.append(t.box(1, t.find("Failed to parse"), "Failed to parse JSONRPC message from server", lt(ERR)))
 o.append(t.mark(2, t.find("input_value"), "input_value='가격을 찾아요: 라떼'", ERR))
 fy = 196 + t.h + 30
-fx = Code(96, fy, 1000, PR.replace(")", ", file=sys.stderr)"), title="고치기", fs=34, lh=1.7, sid="print")
+fx = Code(96, fy, 1000, "import sys  # 파일 맨 위에 적어요\n\n" + PR.replace(")", ", file=sys.stderr)"), title="고치기", fs=32, lh=1.55, sid="print")
 o.append(f'<div{rise(3)}>' + fx.html() + '</div>')
 t2 = Term(1136, fy, 688, out_rows(O("154-08")), fs=fit_fs(out_rows(O("154-08")), 688, 23), lh=1.7, title="고친 뒤", sid="print")
 o.append(f'<div{rise(3)}>' + t2.html() + '</div>')
 o.append(t2.mark(4, 3, "가격을 찾아요: 라떼", GRAY))
 o.append(caption(fy + max(fx.h, t2.h) + 30, "stdout은 JSON-RPC만 다니는 길이에요. 서버의 기록은 stderr로 보내요.", 4, size=34))
-d.save("print", o, "서버 도구 안에 확인용 print 한 줄을 넣고 client.py를 다시 돌렸어요. 결과는 나왔지만 Failed to parse JSONRPC message from server가 찍혀요. print가 쓴 가격을 찾아요 라떼가 stdout으로 나가서, 클라이언트가 그 줄을 JSON-RPC 메시지로 읽으려다 실패했어요. 운이 나쁘면 진짜 답이 뒤섞여 연결이 깨져요. 서버에서 무언가 찍고 싶으면 file=sys.stderr를 붙여 표준 오류로 보내요. 고친 뒤에는 오류 없이 끝나고, 그 줄은 터미널에 기록으로만 보여요. 고친 서버는 임시 폴더의 사본이에요. 트레이스백 가운데 줄과 맨 끝의 안내 주소 한 줄은 줄였어요." + RUNM)
+d.save("print", o, "서버 도구 안에 확인용 print 한 줄을 넣고 client.py를 다시 돌렸어요. 결과는 나왔지만 Failed to parse JSONRPC message from server가 찍혀요. print가 쓴 가격을 찾아요 라떼가 stdout으로 나가서, 클라이언트가 그 줄을 JSON-RPC 메시지로 읽으려다 실패했어요. 운이 나쁘면 진짜 답이 뒤섞여 연결이 깨져요. 서버에서 무언가 찍고 싶으면 파일 맨 위에 import sys를 적고, print에 file=sys.stderr를 붙여 표준 오류로 보내요. 고친 뒤에는 오류 없이 끝나고, 그 줄은 터미널에 기록으로만 보여요. 고친 서버는 임시 폴더의 사본이에요. 트레이스백 가운데 줄과 맨 끝의 안내 주소 한 줄은 줄였어요." + RUNM)
 
 # =====================================================================================================================
 # part 6: 2026-07-28판
@@ -466,7 +466,7 @@ d.trouble([["ModuleNotFoundError: No module named 'mcp.server.fastmcp'", "SDK 1.
            ["uv run server.py가 아무것도 안 하고 멈춰 있어요", "stdio 서버는 입력을 기다려요", "정상이에요. 클라이언트가 켜고 꺼요. 직접 켰으면 Ctrl+D"],
            ["params._meta is missing the required envelope key(s)", "요청에 봉투 값이 빠졌어요", "직접 쓰지 말고 SDK의 Client를 써요"],
            ["Received request before initialization was complete", "_meta 없는 옛 방식 요청이에요", "initialize부터 하거나 Client를 써요"],
-           ["Failed to parse JSONRPC message from server", "서버에서 print()로 stdout에 썼어요", "print(..., file=sys.stderr)"]],
+           ["Failed to parse JSONRPC message from server", "서버에서 print()로 stdout에 썼어요", "import sys를 적고 print(..., file=sys.stderr)"]],
           "오늘 만난 메시지를 한 표에 모았어요. 다섯 줄 모두 오늘 실제로 받은 메시지예요. 둘째 줄은 오류는 아니지만 처음 서버를 켜 본 사람이 가장 많이 묻는 증상이에요. 셋째와 넷째 줄은 JSON을 손으로 보낼 때만 나와요. 평소에는 SDK의 Client가 알아서 채워요.",
           cols=(("메시지·증상", 760), ("원인", 440), ("해결", 528)), fs=23, rowh=126)
 d.recap([("도구를 서버로 열어요", "MCPServer", 'mcp = MCPServer("cafe")', SRV),
