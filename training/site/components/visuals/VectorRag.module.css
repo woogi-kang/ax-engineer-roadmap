@@ -28,7 +28,7 @@
 .linkOk { stroke: var(--ac); stroke-width: 1.5; }
 .linkCut { stroke: var(--err); stroke-width: 1.2; stroke-dasharray: 4 3; }
 .dot circle { fill: var(--line2); }
-.dot text { font-size: 10px; fill: var(--mute); }
+.dot text { font-size: 11px; fill: var(--mute); }
 .dot[data-state="kept"] circle { fill: var(--ac); }
 .dot[data-state="kept"] text { fill: var(--ink); font-weight: 650; }
 .dot[data-state="cut"] circle { fill: var(--card); stroke: var(--err); stroke-width: 2; }
@@ -73,6 +73,7 @@
 
 @container (max-width: 510px) {
   .buttons { display: grid; }
+  .dot text, .query text { font-size: 15px; }
   .list li { grid-template-columns: 18px 1fr; }
   .tag { grid-column: 2; white-space: normal; }
   .outcome { padding: 12px; font-size: 14px; }
