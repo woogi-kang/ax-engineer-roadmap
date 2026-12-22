@@ -1,5 +1,4 @@
 // 완성 화면 그림. 예시 답안을 실제로 열어서 찍은 화면만 담아요.
-import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { figure, shot, text } from "./kit.mjs";
@@ -12,11 +11,9 @@ async function snap(page, tmp, name, options = {}) {
 }
 const open = (browser, width, height, scale = 2) => browser.newPage({ viewport: { width, height }, deviceScaleFactor: scale, colorScheme: "light", locale: "ko-KR" });
 
-/* 플리마켓: README의 폴더 모양대로 그림을 images/에 두고 폭 셋으로 열어요 */
+/* 플리마켓: 예시 답안을 폭 셋으로 열어요 */
 async function threeWidths({ browser, tmp, projects }) {
-  const from = path.join(projects, "flea-market/solution"), dir = path.join(tmp, "flea-market");
-  fs.mkdirSync(path.join(dir, "images"), { recursive: true });
-  for (const f of fs.readdirSync(from)) fs.copyFileSync(path.join(from, f), path.join(dir, f.endsWith(".png") ? "images" : "", f));
+  const dir = path.join(projects, "flea-market/solution");
   const views = [[390, 24, 172], [700, 212, 262], [1280, 490, 466]], H = 540, shots = [];
   for (const [width, x, w] of views) {
     const page = await open(browser, width, Math.round((H * width) / w));

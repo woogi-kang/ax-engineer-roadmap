@@ -125,11 +125,8 @@ for (const c of cur.chapters) if (!fs.existsSync(path.join(SITE, "assets", "cove
 // 미니 프로젝트의 시작 파일과 예시 답안을 내려받게 하고, README 그림(img/)도 함께 옮겨요(README와 제작 메모는 빼요).
 for (const p of cur.projects ?? []) {
   for (const kind of ["starter", "solution", "img"]) {
-    const from = path.join(ROOT, "projects", p.dir, kind);
-    if (!fs.existsSync(from)) continue;
-    for (const f of fs.readdirSync(from)) {
-      if (fs.statSync(path.join(from, f)).isFile()) copy(path.join(from, f), path.join(PUB, "projects", p.dir, kind, f));
-    }
+    // 예시 답안의 images/ 같은 하위 폴더도 그대로 옮겨야 HTML의 그림 주소가 맞아요.
+    copyTree(path.join(ROOT, "projects", p.dir, kind), path.join(PUB, "projects", p.dir, kind), (name) => name.startsWith(".") || name === "__pycache__");
   }
 }
 

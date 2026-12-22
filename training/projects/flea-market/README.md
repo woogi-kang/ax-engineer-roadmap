@@ -274,7 +274,7 @@ Prettier가 붙인 `/>` 때문에 나오는 `Info: Trailing slash on void elemen
 
 ## 예시 답안
 
-다 해 본 뒤에 비교해 보세요. 글과 색이 달라도 칸과 배치가 같으면 괜찮아요. 파일 전체는 [solution](./solution) 폴더에 있어요. 폴더 안 파일이 모두 한 곳에 있으니, 열어 볼 때는 `market.png`와 `map.png`를 `images` 폴더로 옮겨요.
+다 해 본 뒤에 비교해 보세요. 글과 색이 달라도 칸과 배치가 같으면 괜찮아요. 파일 전체는 [solution](./solution) 폴더에 있어요. 파일을 하나씩 받았으면 `market.png`와 `map.png`는 `images` 폴더에 넣고 열어요.
 
 `index.html`의 칸 뼈대예요. 판매자 카드와 글은 줄였어요.
 
