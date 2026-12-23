@@ -26,6 +26,6 @@
 
 ## 근거
 
-- `check.sh` 출력은 2026-12-23 macOS에서 `tools/demo.py`로 `HOME`과 `PATH`를 작업 폴더로 바꿔 실제로 돌렸어요. bash 3.2.57과 zsh에서 같은 결과가 나와야 통과예요. Windows Git Bash에서는 돌려 보지 못했어요.
+- `check.sh` 출력은 2026-12-23 macOS에서 `tools/demo.py`로 `HOME`과 `PATH`를 작업 폴더로 바꿔 실제로 돌렸어요. bash 3.2.57과 zsh에서 같은 결과가 나와야 통과예요. Windows는 영어 Windows Server 2025의 Git Bash에서 돌렸어요. 한국어 Windows에서는 돌려 보지 못했어요.
 - 모두 갖춘 경우는 이 컴퓨터에 없는 Git Credential Manager와 JDK 25를 버전만 답하는 가짜 명령으로 바꿔 돌렸어요. 새로 설치하지 않으려고 이렇게 했고, 해설의 강사용에 밝혀요.
-- 설치 방법은 공식 문서(git-scm.com, code.visualstudio.com, nodejs.org, nvm, docs.nvm-windows.com, adoptium.net, firebase.google.com, docs.github.com, brew.sh)와 winget-pkgs 저장소에서 2026-12-23에 확인했어요. 설치 명령은 실행하지 않았어요.
+- 설치 방법은 공식 문서(git-scm.com, code.visualstudio.com, nodejs.org, nvm, docs.nvm-windows.com, adoptium.net, firebase.google.com, docs.github.com, brew.sh)와 winget-pkgs 저장소에서 2026-12-23에 확인했어요. nvm-windows와 JDK 25의 `winget` 줄은 Windows에서 실행했고, Mac의 설치 명령은 실행하지 않았어요.

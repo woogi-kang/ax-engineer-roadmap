@@ -374,7 +374,7 @@ AX 과정의 코드 랩도 같은 명령으로 확인해요. 테스트가 먼저
 <details>
 <summary>파일 구조와 다시 만드는 법</summary>
 
-단계마다의 코드는 `tools/stages.py`에 있고, 슬라이드와 실습 칸과 `examples/`가 모두 그 코드를 써요. `examples/start/`는 18강 끝 모양, `examples/teammate/`는 두 줄이 망가진 `report.py`, `examples/cafe-report/`는 이 강의의 끝 모양이에요. `tools/demo.py`는 장면을 실제로 실행해서 `tools/out/`에 남기고, `--check`를 붙이면 그 결과가 지금도 같은지 봐요. `tools/lab_values.js`는 14쪽 눌러 보기이고, 표의 숫자는 `gen.py`가 세 함수를 돌려 넣어요. 터미널 출력은 2026-12-23 macOS에서 uv 0.14.0, 파이썬 3.15.3, pytest 9.2.0으로 실행했어요. 파이썬 3.14.11로도 돌려 보니 버전을 적은 줄, 파일 경로, 커밋 번호, `No module named 'price'` 뒤의 `Did you mean`만 달랐어요. 걸린 시간은 돌릴 때마다 달라서 `0.01s`로 맞췄어요. 슬라이드에는 `...`으로 표시한 가운데 줄과 점 줄 오른쪽의 퍼센트를 빼고 실은 곳이 있어요. 실제 터미널에서는 통과가 초록, 실패가 빨강으로 나와요. Windows Git Bash에서는 돌려 보지 못했어요.
+단계마다의 코드는 `tools/stages.py`에 있고, 슬라이드와 실습 칸과 `examples/`가 모두 그 코드를 써요. `examples/start/`는 18강 끝 모양, `examples/teammate/`는 두 줄이 망가진 `report.py`, `examples/cafe-report/`는 이 강의의 끝 모양이에요. `tools/demo.py`는 장면을 실제로 실행해서 `tools/out/`에 남기고, `--check`를 붙이면 그 결과가 지금도 같은지 봐요. `tools/lab_values.js`는 14쪽 눌러 보기이고, 표의 숫자는 `gen.py`가 세 함수를 돌려 넣어요. 터미널 출력은 2026-12-23 macOS에서 uv 0.14.0, 파이썬 3.15.3, pytest 9.2.0으로 실행했어요. 파이썬 3.14.11로도 돌려 보니 버전을 적은 줄, 파일 경로, 커밋 번호, `No module named 'price'` 뒤의 `Did you mean`만 달랐어요. 걸린 시간은 돌릴 때마다 달라서 `0.01s`로 맞췄어요. 슬라이드에는 `...`으로 표시한 가운데 줄과 점 줄 오른쪽의 퍼센트를 빼고 실은 곳이 있어요. 실제 터미널에서는 통과가 초록, 실패가 빨강으로 나와요. 영어 Windows Server 2025의 Git Bash에서 따라 해도 통과와 실패 개수가 같았어요. 한국어 Windows에서는 돌려 보지 못했어요.
 
 브라우저 실습 칸은 Pyodide에 들어 있는 pytest 9.0.2로 돌아요. 칸의 코드를 `test_price.py`로 저장하고 진짜 pytest를 불러요. `tools/practice.py`는 처음 코드, 맞는 답, 틀린 답을 pytest 9.2.0으로 돌리고, 명령으로 돌린 출력과 같은지도 봐요.
 

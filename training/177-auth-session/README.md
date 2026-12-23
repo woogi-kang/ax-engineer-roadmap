@@ -384,7 +384,7 @@ python3 tools/gen.py slides && node ../tools/build_player.js slides auth-session
 node tools/practice.mjs
 ```
 
-출력은 Node.js 26.14.0에서 만들었고 24.11.1에서도 같았어요(오류 화면의 `at ...` 줄만 달라요). Windows Git Bash와 Safari에서는 돌려 보지 못했어요. 401을 보낼 때 규격은 `WWW-Authenticate` 헤더도 함께 보내라고 해요. 쿠키로 로그인하는 이 강의와 Supabase 3강의 코드에는 없어요.
+출력은 Node.js 26.14.0에서 만들었고 24.11.1에서도 같았어요(오류 화면의 `at ...` 줄만 달라요). 영어 Windows Server 2025의 Git Bash에서도 Node.js 22.24.0으로 `curl`까지 같은 결과가 나왔어요. 한국어 Windows, Windows의 브라우저, Safari에서는 돌려 보지 못했어요. 401을 보낼 때 규격은 `WWW-Authenticate` 헤더도 함께 보내라고 해요. 쿠키로 로그인하는 이 강의와 Supabase 3강의 코드에는 없어요.
 
 확인한 문서(2026-12-23): OWASP Cheat Sheet의 [비밀번호 저장](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)(`scrypt` N=2^14, r=8, p=5는 여기 적힌 조합 가운데 하나), [세션 관리](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html), [권한 확인](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html), [IDOR 막기](https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html), [CSRF 막기](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html). [RFC 9110 15.5절](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.2), [MDN Set-Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie), Node.js의 [crypto](https://nodejs.org/api/crypto.html)와 [--env-file](https://nodejs.org/api/cli.html#--env-filefile).
 

@@ -383,7 +383,7 @@ node ../../tools/build_player.js slides dev-setup-slides.html
 
 - 새로 설치하지 않으려고 GCM 3.0.2와 JDK 25.0.5.1은 버전만 답하는 가짜 명령으로 돌렸어요. Git이 없는 경우는 `xcode-select`가 실패하게 바꿔 만들었어요.
 - push는 이 컴퓨터의 빈 저장소로, 비밀번호 거절은 같은 답을 돌려주는 로컬 서버로 돌리고 주소만 `github.com`으로 맞췄어요.
-- 설치 명령, GitHub 로그인, Windows Git Bash는 실행하지 않았어요. 공식 문서와 각 강의의 글자를 따랐어요.
+- Windows는 영어 Windows Server 2025의 Git Bash에서 `check.sh`와 실습 5, 6의 `winget` 줄을 돌려 확인했어요. Mac의 설치 명령과 GitHub 로그인은 실행하지 않고 공식 문서와 각 강의의 글자를 따랐어요.
 
 2026-12-23에 확인한 버전은 Git for Windows 2.56.1, VS Code 1.151, GCM 3.0.2, nvm 0.42.0, nvm-windows 2.1.0, Node 26.15.1(LTS)이에요. 확인한 문서는 [Git](https://git-scm.com/install), [VS Code](https://code.visualstudio.com/docs/setup/setup-overview), [Node.js](https://nodejs.org/en/download), [nvm](https://github.com/nvm-sh/nvm), [nvm-windows](https://docs.nvm-windows.com/install/installers), [Firebase 에뮬레이터](https://firebase.google.com/docs/emulator-suite/install_and_configure), [GitHub 로그인 기억](https://docs.github.com/en/get-started/git-basics/caching-your-github-credentials-in-git)이에요.
 

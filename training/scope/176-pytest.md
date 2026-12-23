@@ -44,4 +44,4 @@
 - 터미널 출력은 2026-12-23 macOS에서 `tools/demo.py`로 uv 0.14.0, 파이썬 3.15.3, pytest 9.2.0에서 실제로 실행했어요. 파이썬 3.14.11에서도 돌렸고, 버전을 적은 줄, 파일 경로, 커밋 번호, `No module named 'price'` 뒤에 3.15가 붙이는 `Did you mean: 'trace'?`만 달랐어요.
 - 브라우저 실습 칸은 Pyodide(파이썬 3.14)에 들어 있는 pytest 9.0.2로 돌아요. 칸의 코드를 `test_price.py`로 저장하고 진짜 `pytest.main`을 불러요. 맞는 답과 틀린 답의 출력이 pytest 9.2.0을 명령으로 돌린 것과 같은지 `tools/practice.py`가 확인해요.
 - pytest의 이름 규칙, 종료 코드, `parametrize`, `raises`는 docs.pytest.org의 9.2 문서를, `--dev`는 docs.astral.sh/uv를 2026-12-23에 확인했어요.
-- Windows Git Bash에서는 돌려 보지 못했어요.
+- Windows는 2026-12-23에 영어 Windows Server 2025의 Git Bash에서 돌렸어요. 한국어 Windows에서는 돌려 보지 못했어요.

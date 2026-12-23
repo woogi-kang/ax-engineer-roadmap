@@ -93,7 +93,7 @@ Remove-Item Env:AX_LAB_TARGET
 
 뒤 강의에서 `AX_LAB_TARGET=starter`로 시작하는 명령을 만나면 여기처럼 세 줄로 나눠 쳐요. `AX_PROVIDER=ollama AX_MODEL=...`처럼 값이 둘이면 한 줄에 하나씩 정하고, 끝나면 하나씩 지워요.
 
-이 절의 PowerShell 문법은 2026-12-22에 Microsoft와 파이썬 공식 문서로 확인했어요. Windows에서 직접 돌려 보지는 않았어요.
+이 절의 PowerShell 문법은 2026-12-22에 Microsoft와 파이썬 공식 문서로 확인했어요. 2026-12-23에는 영어 Windows Server 2025의 Git Bash, Windows PowerShell 5.1, PowerShell 7.6에서 이 절의 명령을 돌려 봤어요.
 
 ### 스킬과 캡스톤 테스트
 
