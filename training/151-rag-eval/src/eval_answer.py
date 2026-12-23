@@ -34,8 +34,10 @@ def judge(rows: list[tuple], reply: str) -> Grounded:
         model=MODEL,
         messages=[{"role": "user", "content": prompt}],
         format=Grounded.model_json_schema(),
-        options={"temperature": 0, "seed": 7},
+        options={"temperature": 0, "seed": 7, "num_predict": 500},
     )
+    if response.done_reason == "length":  # 판정이 끝나지 않으면 사람이 보게 "아니요"로 남겨요
+        return Grounded(label="아니요", reason="판정이 500토큰에서 잘렸어요")
     return Grounded.model_validate_json(response.message.content)
 
 

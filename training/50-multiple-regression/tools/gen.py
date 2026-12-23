@@ -568,7 +568,7 @@ for i, (n_, c_, d, folder) in enumerate(tree):
     o.append(p(f"position:absolute;left:{TX + d * 56}px;top:{y}px;font-family:{MONO};font-size:32px;font-weight:700;line-height:64px;color:{c_};white-space:nowrap", ("▸ " if folder else "") + e(n_), at))
 o.append(tag(TX + 56 + 32 * 0.6 * 11 + 40, 290 + 3 * 80 + 32, "1강 노트북", GRAY, 3, 26))
 o.append(tag(TX + 56 + 32 * 0.6 * 11 + 40, 290 + 4 * 80 + 32, "오늘 노트북", JP, 3, 26))
-o.append(caption("seaborn과 scikit-learn이 dependencies에 있으면 준비 끝이에요. 커널은 .venv를 골라요(터미널과 Git 10강).", 930, 4))
+o.append(caption("seaborn과 scikit-learn이 dependencies에 있으면 준비 끝이에요. 커널은 .venv를 골라요(터미널과 Git 11강).", 930, 4))
 W("setup", o, "데이터 분석 1강부터 쓰는 ml-basics 프로젝트를 그대로 써요. 오늘 쓰는 seaborn은 데이터 분석 2강에서, scikit-learn은 머신러닝 기초 1강에서 이미 넣었어요. pyproject.toml의 dependencies에 둘이 보이면 새로 설치할 건 없어요. 없으면 uv add seaborn matplotlib, uv add scikit-learn으로 넣어요. VS Code에서 multi.ipynb를 새로 만들고 커널은 .venv로 골라요." + REAL)
 
 # ---------- font ----------

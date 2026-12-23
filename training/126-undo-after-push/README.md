@@ -1,4 +1,4 @@
-# 터미널과 Git 17강 · 푸시한 커밋 되돌리기
+# 터미널과 Git 18강 · 푸시한 커밋 되돌리기
 
 > 이미 push한 커밋이 잘못됐을 때 기록을 지우지 않고 되돌리는 커밋을 하나 더 올리는 방법(`git revert`)을 봐요.
 
@@ -6,11 +6,11 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/126-undo-after-push/undo-after-push-slides.html) · [PDF 받기](https://axroadmap.com/decks/126-undo-after-push/undo-after-push-slides.pdf) | [터미널과 Git 16강 · API 키와 환경 변수 관리](../125-secrets-sharing) | [터미널과 Git 18강 · 변경 이력 추적하기 (log, blame)](../127-history-search) |
+| [브라우저로 열기](https://axroadmap.com/decks/126-undo-after-push/undo-after-push-slides.html) · [PDF 받기](https://axroadmap.com/decks/126-undo-after-push/undo-after-push-slides.pdf) | [터미널과 Git 17강 · API 키와 환경 변수 관리](../125-secrets-sharing) | [터미널과 Git 19강 · 변경 이력 추적하기 (log, blame)](../127-history-search) |
 
 <!-- /curriculum:top -->
 
-2강에서 `git revert`를 한 번 쳐 봤고, 6강 케이스 8에서 push 전이면 `reset`으로 고친다고 배웠어요. 6강은 이미 push했다면 팀에 알리라고 하고 끝났어요. 이 챕터가 그다음 이야기예요. 2강, 6강, 7강, 8강을 마친 뒤에 봐요. 예제는 6강의 `~/practice/team-intro`(kim, lee, park)와 우리 카페 `cafe-app`이에요.
+2강에서 `git revert`를 한 번 쳐 봤고, 7강 케이스 8에서 push 전이면 `reset`으로 고친다고 배웠어요. 7강은 이미 push했다면 팀에 알리라고 하고 끝났어요. 이 챕터가 그다음 이야기예요. 2강, 7강, 8강, 9강을 마친 뒤에 봐요. 예제는 7강의 `~/practice/team-intro`(kim, lee, park)와 우리 카페 `cafe-app`이에요.
 
 ## 이런 분께 맞아요
 
@@ -37,7 +37,7 @@
 | | push 전 (내 컴퓨터에만) | push 뒤 (GitHub과 팀원에게도) |
 | --- | --- | --- |
 | 혼자 쓰는 레포 | `git reset HEAD~1` 뒤 고쳐서 다시 커밋 (2강). 고친 내용은 파일에 남아요 | `git revert --no-edit 해시`, `git push origin main` |
-| 팀 레포 | `git status`가 깨끗한지 보고 `git branch 이름` 뒤 `git reset --hard HEAD~1` (6강 케이스 8) | `git revert --no-edit 해시`, PR이면 `-m 1`이나 Revert 버튼 |
+| 팀 레포 | `git status`가 깨끗한지 보고 `git branch 이름` 뒤 `git reset --hard HEAD~1` (7강 케이스 8) | `git revert --no-edit 해시`, PR이면 `-m 1`이나 Revert 버튼 |
 
 push한 커밋은 GitHub과 팀원 컴퓨터에도 있어요. reset으로 내 컴퓨터에서만 지우면 push가 거절되고, `--force`로 밀어 올리면 그사이 팀원이 올린 커밋까지 지워져요. revert는 실수한 커밋을 그대로 두고, 그 커밋이 한 일을 거꾸로 하는 새 커밋을 만들어요. 기록이 어긋나지 않아서 팀원은 평소처럼 pull만 하면 돼요.
 
@@ -62,7 +62,7 @@ PR 이름표의 커밋은 이미 main 기록 안에 있어서 다시 merge해도
 
 ## 실습
 
-6강에서 만든 `~/practice/team-intro`에서 해요. 되돌릴 커밋은 실습마다 직접 만들어요. 연습 커밋이 GitHub의 main에 올라가니, 팀원과 같이 쓰는 레포라면 미리 알려요. 팀원 레포를 건드리고 싶지 않으면 11강 실습 3번처럼 `undo-lab` 레포를 새로 만들고, 첫 줄의 `team-intro`를 `undo-lab`으로 바꿔서 해요.
+7강에서 만든 `~/practice/team-intro`에서 해요. 되돌릴 커밋은 실습마다 직접 만들어요. 연습 커밋이 GitHub의 main에 올라가니, 팀원과 같이 쓰는 레포라면 미리 알려요. 팀원 레포를 건드리고 싶지 않으면 12강 실습 3번처럼 `undo-lab` 레포를 새로 만들고, 첫 줄의 `team-intro`를 `undo-lab`으로 바꿔서 해요.
 
 해시는 사람마다 달라요. `해시`라고 적힌 자리에는 `git log --oneline`에서 본 내 화면의 값 7자리를 넣어요.
 
@@ -166,7 +166,7 @@ git push origin main
 
 ### 4. PR로 합친 merge 커밋 되돌리기
 
-PR을 Create a merge commit으로 합친 것과 같은 모양을 터미널에서 만들어요. `--no-ff`는 8강에서 본 옵션이에요.
+PR을 Create a merge commit으로 합친 것과 같은 모양을 터미널에서 만들어요. `--no-ff`는 9강에서 본 옵션이에요.
 
 ```bash
 git checkout -b feature/menu-board
@@ -225,7 +225,7 @@ git reset HEAD~1
 git status
 ```
 
-`meeting.md`가 `modified`로 보여요. 커밋만 사라지고 적은 줄은 남았어요. 실습을 마쳤으면 `git restore meeting.md`로 치워요(7강).
+`meeting.md`가 `modified`로 보여요. 커밋만 사라지고 적은 줄은 남았어요. 실습을 마쳤으면 `git restore meeting.md`로 치워요(8강).
 
 ## 명령어 요약
 
@@ -246,11 +246,11 @@ git status
 | --- | --- | --- |
 | `error: commit 4eb1e87... is a merge but no -m option was given.` | merge 커밋이에요 | `git revert -m 1 --no-edit 해시` |
 | `CONFLICT (content): Merge conflict in README.md` | 되돌릴 줄을 뒤 커밋이 또 고쳤어요 | 충돌 표시를 고치고 `git add`, `git revert --continue`. 그만두려면 `git revert --abort` |
-| `error: Your local changes to the following files would be overwritten by merge:`<br>`fatal: revert failed` | 되돌릴 파일을 고치던 중이에요. 아직 아무것도 안 바뀌었어요 | 고치던 것을 커밋하거나 `git stash`(7강)로 치운 뒤 다시 revert해요 |
+| `error: Your local changes to the following files would be overwritten by merge:`<br>`fatal: revert failed` | 되돌릴 파일을 고치던 중이에요. 아직 아무것도 안 바뀌었어요 | 고치던 것을 커밋하거나 `git stash`(8강)로 치운 뒤 다시 revert해요 |
 | `! [rejected]        main -> main (non-fast-forward)` | push한 커밋을 reset으로 지웠어요 | `git pull origin main`으로 다시 받은 뒤 revert해요. `--force`는 쓰지 않아요 |
 | `Already up to date.` | 되돌린 PR 이름표를 다시 merge했어요 | 되돌린 커밋을 `git revert --no-edit 해시`로 한 번 더 되돌려요 |
 | 편집기가 열리고 터미널이 멈춰요 | 커밋 메시지 화면이에요 | Esc, `:wq`, Enter. VS Code가 편집기면 탭을 닫아요 |
-| revert했는데 비밀 값이 GitHub 기록에 보여요 | revert는 기록을 지우지 않아요 | 키를 새로 발급받아 옛 키를 못 쓰게 해요. 16강 "API 키와 환경 변수 관리"를 봐요 |
+| revert했는데 비밀 값이 GitHub 기록에 보여요 | revert는 기록을 지우지 않아요 | 키를 새로 발급받아 옛 키를 못 쓰게 해요. 17강 "API 키와 환경 변수 관리"를 봐요 |
 | 비밀 값을 넣은 커밋을 revert했더니 내 `.env`가 없어졌어요 | 파일을 넣은 커밋을 되돌려서 내 폴더에서도 빠졌어요 | `.gitignore`에 `.env`를 적은 뒤 파일을 새로 만들고 새 키를 넣어요. 다음에는 `git rm --cached .env`로 빼요. 내 파일은 남아요 |
 
 ## 강사용
@@ -296,6 +296,6 @@ node ../tools/export.js slides undo-after-push-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 터미널과 Git 16강 · API 키와 환경 변수 관리](../125-secrets-sharing) · [커리큘럼](../README.md) · [다음: 터미널과 Git 18강 · 변경 이력 추적하기 (log, blame) →](../127-history-search)
+[← 이전: 터미널과 Git 17강 · API 키와 환경 변수 관리](../125-secrets-sharing) · [커리큘럼](../README.md) · [다음: 터미널과 Git 19강 · 변경 이력 추적하기 (log, blame) →](../127-history-search)
 
 <!-- /curriculum:nav -->

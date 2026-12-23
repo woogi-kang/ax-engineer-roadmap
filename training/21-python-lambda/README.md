@@ -27,7 +27,7 @@
 
 | 할 일 | 슬라이드 |
 | --- | :---: |
-| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 터미널과 Git 9강 · 25–27쪽 |
+| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 터미널과 Git 10강 · 25–27쪽 |
 | 리스트, 튜플, `for`, `append`, `join`, f-string | 2강 |
 | 딕셔너리 | 4강 |
 | `if`, 한 줄 `값1 if 조건 else 값2` | 6강 |
@@ -38,9 +38,9 @@
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
 | 들어가기 | 1–3 | 표지, 오늘의 순서, `basics.ipynb` 다시 열기 |
-| 1. 왜 필요한가 | 4–6 | 가격을 바꿀 때마다 다시 적는 `for` 네 줄(왜 필요한가), `map`과 `filter` 그림(큰 그림), 가장 짧은 `map` |
+| 1. 왜 필요한가 | 4–6 | 가격을 바꿀 때마다 다시 적는 `for` 세 줄(왜 필요한가), `map`과 `filter` 그림(큰 그림), 가장 짧은 `map` |
 | 2. 함수를 값처럼, lambda | 7–11 | 함수를 변수에 담기, 다른 함수에 넘기기, `def`와 `lambda` 비교, 바로 넘기기, 매개변수 여러 개와 한 줄 if else |
-| 3. map | 12–15 | `for` 네 줄이 `map` 한 줄로, 값을 하나씩 넣는 그림, `<map object>`, `str` `int` `len` 넘기기 |
+| 3. map | 12–15 | `for` 세 줄이 `map` 한 줄로, 값을 하나씩 넣는 그림, `<map object>`, `str` `int` `len` 넘기기 |
 | 4. filter | 16–19 | `for`와 `if`로 골라 담기를 한 줄로, `True`만 남는 그림, 딕셔너리 키 고르기, 고른 다음 `map`으로 바꾸기 |
 | 5. 오류와 함정 | 20–24 | 번호와 `len`을 못 쓰는 `map`, 한 번 꺼내면 비는 `map`, 넘길 함수에 괄호, `lambda` 안의 `return`, 긴 `lambda` |
 | 6. 실습 | 25–27 | 10% 올린 가격표, 품절이 아니고 싼 메뉴, 튜플 주문 기록 |
@@ -203,8 +203,9 @@ print(sum(map(lambda o: o[2], orders)))
 | `TypeError: object of type 'map' has no len()` | `map` 결과에 `len`을 썼어요. `list()`로 바꿔 담아요 |
 | 두 번째 `list(m)`이 `[]`예요 | `map`은 한 번 꺼내면 비어요. `ups = list(m)`처럼 리스트로 담아 두고 써요 |
 | `TypeError: add10() missing 1 required positional argument: 'x'` | 넘길 함수에 괄호를 붙였어요. `map(add10, xs)`처럼 이름만 적어요 |
+| `TypeError: 'function' object is not iterable` | 순서가 바뀌었어요. `map(함수, 리스트)`처럼 함수를 앞에 적어요 |
 | `SyntaxError: invalid syntax` | `lambda` 안에 `return`을 적었어요. `lambda x: x + 10`처럼 값만 적어요 |
-| `lambda`가 한눈에 안 읽혀요 | 조건이 여러 개예요. `def`로 만들고 이름만 넘겨요 |
+| `lambda`가 한눈에 안 읽혀요 | 한 줄 `if else`를 겹쳐 적었어요. `def`로 만들고 이름만 넘겨요 |
 
 `SyntaxError` 메시지 끝에는 셀마다 다른 파일 이름과 줄 번호가 괄호로 붙어요. 슬라이드에서는 그 부분을 빼고 옮겼어요.
 

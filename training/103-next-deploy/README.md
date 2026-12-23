@@ -24,7 +24,7 @@
 ## 시작하기 전에
 
 - 2강의 `~/next-cafe`(`npx create-next-app@latest next-cafe`의 추천 기본값, Next.js 16.5.1)에 7~9강에서 고친 모양을 써요. 메뉴와 공지는 `${process.env.MENU_API_URL}/api/...json`으로 받아요(`use cache`, `cacheLife("hours")`). `.env.local`에는 `MENU_API_URL`과 `NEXT_PUBLIC_SHOP_PHONE`이 있어요. 사이트 주소는 `data/site.ts`의 `siteUrl` 한 곳에 있어요.
-- 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `~/next-cafe` 폴더에 덮어써요. 폴더부터 없으면 `npx create-next-app@latest next-cafe`(추천 기본값)로 먼저 만들어요. 점으로 시작하는 파일도 들어 있어서 터미널에서 풀어요.
+- 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `~/next-cafe` 폴더에 덮어써요. 폴더부터 없으면 `npx create-next-app@latest next-cafe`(추천 기본값)로 먼저 만들어요. 점으로 시작하는 파일도 들어 있어서 터미널에서 풀어요. Windows에서 `unzip: command not found`가 나오면 `unzip -o`를 `/c/Windows/System32/tar.exe -xf`로, `-d`를 `-C`로 바꿔 쳐요.
 
 ```bash
 unzip -o ~/Downloads/103-next-deploy-start.zip -d ~/next-cafe
@@ -34,7 +34,7 @@ cp .env.example .env.local
 
 - 시작 파일에 메뉴 사진은 없어요. `public/images`에 아무 사진이나 `americano.jpg`, `latte.jpg`, `mocha.jpg`, `greentea.jpg`라는 이름으로 넣어요. `app/favicon.ico`가 있으면 지워요(8강).
 - React 13강의 `~/cafe-server`와 파이썬 서버(`uv run python -m http.server 8000`)를 켜 둬요. build할 때 메뉴를 물어요. `api/menus.json`의 메뉴마다 9강에서 더한 `image` 칸이 있어야 사진이 나와요.
-- 터미널과 Git 2강의 `git add`, `git commit -m`, `git push origin main`과 11강의 `gh repo create`를 배운 것으로 써요.
+- 터미널과 Git 2강의 `git add`, `git commit -m`, `git push origin main`과 12강의 `gh repo create`를 배운 것으로 써요.
 - Vercel 배포는 vercel.com의 무료 Hobby 요금제와 GitHub 계정이 있어야 해요. 슬라이드의 Vercel 화면은 공식 문서의 순서대로 그린 그림이고, 주소의 `haneul`은 예시 계정 이름이에요.
 - 다루지 않아요: 도메인 연결, Vercel CLI 배포, 다른 호스팅(Netlify, Cloudflare 등), `output: "export"` 정적 내보내기, Docker로 배포, revalidate 주소에 비밀 값 확인을 넣는 코드, 모니터링과 로그 분석.
 

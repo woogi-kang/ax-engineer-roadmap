@@ -35,7 +35,7 @@ uv run pytest
 
 `uv run`은 3.11 이상인 파이썬을 찾아 `labs/.venv`에 가상 환경(프로젝트마다 따로 쓰는 파이썬 설치 공간)을 만들고, 그 안에 `pytest`를 깔아 실행해요.
 
-레퍼런스 구현(`solution/`)을 대상으로 114개 테스트가 실행돼요. 끝에 `114 passed`가 나오면 준비가 끝난 거예요. 테스트 수는 2026-12-23에 저장소 테스트 코드로 셌어요.
+레퍼런스 구현(`solution/`)을 대상으로 116개 테스트가 실행돼요. 끝에 `116 passed`가 나오면 준비가 끝난 거예요. 테스트 수는 2026-12-23에 저장소 테스트 코드로 셌어요.
 
 ### 가상 환경 켜기
 
@@ -89,15 +89,15 @@ pytest 01-discovery/tests
 Remove-Item Env:AX_LAB_TARGET
 ```
 
-첫 줄에서 정한 값은 PowerShell 창을 닫을 때까지 남아요. 마지막 줄로 지우지 않으면 다음에 치는 `pytest`도 `starter/`를 대상으로 돌아서 `114 passed`가 나오지 않아요.
+첫 줄에서 정한 값은 PowerShell 창을 닫을 때까지 남아요. 마지막 줄로 지우지 않으면 다음에 치는 `pytest`도 `starter/`를 대상으로 돌아서 `116 passed`가 나오지 않아요.
 
 뒤 강의에서 `AX_LAB_TARGET=starter`로 시작하는 명령을 만나면 여기처럼 세 줄로 나눠 쳐요. `AX_PROVIDER=ollama AX_MODEL=...`처럼 값이 둘이면 한 줄에 하나씩 정하고, 끝나면 하나씩 지워요.
 
-이 절의 PowerShell 문법은 2026-12-22에 Microsoft와 파이썬 공식 문서로 확인했어요. Windows에서 직접 돌려 보지는 않았어요.
+이 절의 PowerShell 문법은 2026-12-22에 Microsoft와 파이썬 공식 문서로 확인했어요. 2026-12-23에는 영어 Windows Server 2025의 Git Bash, Windows PowerShell 5.1, PowerShell 7.6에서 이 절의 명령을 돌려 봤어요.
 
 ### 스킬과 캡스톤 테스트
 
-한국형 스킬과 캡스톤 테스트는 저장소 맨 위 폴더에서 실행해요. 33개예요. 캡스톤은 FastAPI 앱이라 코드 랩과 달리 외부 패키지가 필요해요. 가상 환경을 켠 `labs` 폴더에서 이어서 쳐요.
+한국형 스킬과 캡스톤 테스트는 저장소 맨 위 폴더에서 실행해요. 39개예요. 캡스톤은 FastAPI 앱이라 코드 랩과 달리 외부 패키지가 필요해요. 가상 환경을 켠 `labs` 폴더에서 이어서 쳐요.
 
 ```bash
 uv pip install fastapi uvicorn httpx
@@ -105,7 +105,7 @@ cd ..
 pytest skills/tests capstone/tests
 ```
 
-끝에 `33 passed`가 나오면 돼요. uv 없이 준비했다면 첫 줄을 `python -m pip install fastapi uvicorn httpx`로 바꿔 쳐요.
+끝에 `39 passed`가 나오면 돼요. uv 없이 준비했다면 첫 줄을 `python -m pip install fastapi uvicorn httpx`로 바꿔 쳐요.
 
 ---
 
@@ -120,7 +120,7 @@ pytest skills/tests capstone/tests
 | `05-local-llm-serving` | [로컬 LLM과 인프라](/ax/local/) | 9 |
 | `06-enterprise-rag` | [사내 지식 시스템](/ax/knowledge/) | 10 |
 | `07-agents-and-mcp` | [AI 에이전트와 도구 호출](/ax/agents/) | 9 |
-| `08-hitl-workflows` | [워크플로우 설계](/ax/workflow/) | 9 |
+| `08-hitl-workflows` | [워크플로우 설계](/ax/workflow/) | 11 |
 | `09-enterprise-security` | [기업 환경과 보안](/ax/enterprise/) | 14 |
 | `10-llmops-operations` | [AX 서비스 운영](/ax/operations/) | 13 |
 
@@ -158,7 +158,7 @@ pytest skills/tests capstone/tests
 
 ## Tier 2 · 엔지니어링 트랙
 
-1. ‘이론 정리’ 탭 2절의 명령으로 `114 passed`를 확인해요.
+1. ‘이론 정리’ 탭 2절의 명령으로 `116 passed`를 확인해요.
 2. `AX_LAB_TARGET=starter pytest 01-discovery/tests`를 실행하고(PowerShell은 2절의 세 줄), 실패한 테스트 이름 8개를 기록해요. [문제 발견과 실행 계약](/ax/contract/)에서 함수를 채우며 이 목록을 하나씩 지워요.
 
 ---

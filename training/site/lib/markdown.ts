@@ -19,7 +19,7 @@ const courseDir = /^(?:\d+-[a-z0-9-]+|extras\/[a-z0-9-]+)$/;
 const decks = path.join(ROOT, "site/public/decks");
 
 // 폴더째 받는 zip이에요. 만드는 쪽(scripts/folder-zip.mjs)과 규칙이 같아야 해요.
-const folderLink = /^((?:\d+-[a-z0-9-]+|extras\/[a-z0-9-]+))\/(start|src|project|data(?:\/[a-z0-9-]+)?)$/;
+const folderLink = /^((?:\d+-[a-z0-9-]+|(?:extras|projects)\/[a-z0-9-]+))\/(start|starter|src|project|data(?:\/[a-z0-9-]+)?)$/;
 
 /** 빌드 전에 복사한 수업 자료만 노출해요. 제작용 slides와 tools 폴더는 탐색하지 않아요. */
 export function lessonFiles(dir: string) {
@@ -57,8 +57,9 @@ export function mapRepoLink(fromDir: string, href: string): string {
   if ((m = rel.match(/^updates\/([^/]+)\/img\/(.+)$/))) return `/updates/${m[1]}/img/${m[2]}`;
   if ((m = rel.match(folderLink))) {
     const zip = `${m[1]}/${m[2].replace("/", "-")}.zip`;
-    if (!fs.existsSync(path.join(decks, zip))) throw new Error(`${fromDir}/README.md: ${href}의 zip이 없어요. node scripts/copy-assets.mjs를 다시 돌려요`);
-    return `/decks/${zip}`;
+    const url = zip.startsWith("projects/") ? `/${zip}` : `/decks/${zip}`;
+    if (!fs.existsSync(path.join(ROOT, "site/public", url))) throw new Error(`${fromDir}/README.md: ${href}의 zip이 없어요. node scripts/copy-assets.mjs를 다시 돌려요`);
+    return url;
   }
   if (courseDir.test(fromDir) && rel.startsWith(fromDir + "/")) {
     const file = path.join(decks, rel);
@@ -73,8 +74,8 @@ export function mapRepoLink(fromDir: string, href: string): string {
   return `${REPO_URL}/${isDir ? "tree" : "blob"}/main/training/${encodeURI(rel)}${h}`;
 }
 
-/** 강의마다 start.zip이라 받은 폴더에서 헷갈려요. 강의 이름을 앞에 붙여 저장해요. */
-export const zipName = (href: string) => href.replace(/^\/decks\//, "").replaceAll("/", "-").replace(/^extras-/, "");
+/** 강의마다 start.zip, 프로젝트마다 starter.zip이라 받은 폴더에서 헷갈려요. 강의나 프로젝트 이름을 앞에 붙여 저장해요. */
+export const zipName = (href: string) => href.replace(/^\/(?:decks\/)?/, "").replaceAll("/", "-").replace(/^(?:extras|projects)-/, "");
 
 function cells(row: Element) {
   return row.children.filter((c): c is Element => c.type === "element" && (c.tagName === "td" || c.tagName === "th"));
@@ -135,7 +136,7 @@ function rewrite(map: Mapper) {
       }
       if (el.tagName === "img") el.properties.loading = "lazy";
       // 폴더 링크는 여는 대신 zip을 받으니, 받는 파일이라고 링크에 적어요
-      if (el.tagName === "a" && /^\/decks\/.+\.zip$/.test(nv)) {
+      if (el.tagName === "a" && /^\/(?:decks|projects)\/.+\.zip$/.test(nv)) {
         el.properties.download = zipName(nv);
         el.children.push({ type: "text", value: " " }, { type: "element", tagName: "span", properties: { className: ["zip-tag"] }, children: [{ type: "text", value: "zip 받기" }] });
       }

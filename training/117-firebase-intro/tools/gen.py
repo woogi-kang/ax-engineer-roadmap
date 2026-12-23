@@ -5,8 +5,8 @@ for real (an order turns up in git status as a change to data/orders.json, /abou
 answers it with Firebase this time: one Firebase project holding Firestore (documents) and Authentication, which the
 browser talks to through the web SDK, guarded by security rules. Part 2 installs firebase and firebase-tools (tag f117),
 starts the Emulator Suite with the demo project id demo-next-cafe, writes one document from a node script and finds it
-in the Emulator UI. Part 3 walks the products the course uses, the console steps (placeholders: a real Google account
-is needed), lib/firebase/client.ts, the "손님 한마디" component and firestore.rules. Part 4 compares a Supabase row with
+in the Emulator UI. Part 3 walks the products the course uses, the console steps (as text from the Firebase docs),
+lib/firebase/client.ts, the "손님 한마디" component and firestore.rules. Part 4 compares a Supabase row with
 a Firestore document, Supabase with Firebase, Spark with Blaze (firebase.google.com/pricing, 2026-12-17) and why
 Storage stays out (Blaze only since the September 2024 change). Part 5: Java older than 25, the 101-character write the
 rule refuses, test-mode rules (open, then expired), the emulator not running, a second connect with another host.
@@ -15,8 +15,8 @@ Part 6: two terminals for daily work, keeping emulator data with --export-on-exi
 Every code box is the file at tag f112 or f117 of the next-cafe repo or a tools/variants file (tools/out/res.json, by
 tools/capture.sh and tools/collect.py). Terminal lines, emulator logs, error strings and browser pictures
 (tools/out/shots, Playwright and Chromium) are what the Emulator Suite (firebase-tools 16.0.0, Java 25) and `next dev`
-really gave. Console screens need a real Google account: they are labeled placeholders, listed in
-tools/out/pending_shots.json.
+really gave. Console screens need a real Google account, so the console steps are numbered text read from the Firebase
+docs (2026-12-23), never a drawing of the screen.
 
 Layout rules (Stageshow skill, github.com/benjitaylor/skills: SKILL.md and references craft, framing, annotations,
 motion, teaching, verify, review): one focal object per slide; labels sit on the subject; say it once (notes carry
@@ -43,18 +43,10 @@ FB = "#C25A0C"     # the Firebase project
 BRW, NXS, DOC, AUTHC, ERRC = GR, BL, PUR, TEAL, RED   # one color per role on every slide
 TERM = " 터미널 줄은 tools/capture.sh가 next-cafe(태그 f117, Node.js 26.14.0, firebase-tools 16.0.0)에서 실제로 실행해 받은 출력이고, 터미널 창은 그림이에요."
 APP = " 앱 화면은 에뮬레이터에 붙인 next-cafe를 실제로 띄워 Chromium으로 찍었어요."
-CONSOLE = " 점선 칸은 Firebase 콘솔 화면 자리예요. 실제 Google 계정이 있어야 찍을 수 있어서 강사가 따로 찍어 넣어요."
+CONSOLE = " 콘솔에서 누르는 순서는 Firebase 문서를 2026-12-23에 읽고 옮겼어요. 괄호 안의 한국어 이름은 한국어 문서에서 가져왔어요. 그 문서는 AI가 번역한 글이라 콘솔의 글자와 다를 수 있어요."
 PRICE = " 요금과 한도는 firebase.google.com/pricing을 2026-12-17에 읽은 값이에요. 바뀔 수 있으니 수업 전에 한 번 더 확인해요."
-PENDING = []      # (shot, what, where) still to be taken
 
 exec(open(os.path.join(HERE, "base.py")).read())
-_base_sec, CUR = sec, None
-
-
-def sec(sid, transition="fade", bg="#F6F5F1"):
-    global CUR
-    CUR = sid
-    return _base_sec(sid, transition, bg)
 
 
 # ---------- code from the repo ----------
@@ -243,25 +235,26 @@ class Win:
                 + f'</div><img src="{uri}" style="position:absolute;left:0;top:{BAR}px;width:{self.w}px;height:{self.h - BAR}px"></div>')
 
 
-def console_slot(x, y, w, h, shot, what, where, attrs=""):
-    """A Firebase console screen: tools/out/shots/<shot>.png when the instructor has added it, else a labeled dashed frame."""
-    p_ = os.path.join(SHOTS, shot + ".png")
-    if os.path.exists(p_):
-        im = Image.open(p_)
-        hh = int(w * im.size[1] / im.size[0])
-        return (f'<img{attrs} src="{img_uri(p_)}" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{hh}px;border-radius:12px;'
-                f'box-shadow:0 2px 0 #D9D6CE, 0 18px 40px rgba(29,35,48,0.12)">')
-    if shot not in [s for s, _, _, _ in PENDING]:
-        PENDING.append((shot, what, where, CUR))
-    return (f'<div{attrs} style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;box-sizing:border-box;border-radius:16px;border:4px dashed #B9B5AB;background:#EFEDE7;'
-            f'display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:0 40px">'
-            + p(f"font-size:30px;font-weight:900;color:{GRAY}", "콘솔 화면 자리")
-            + p(f"font-size:26px;line-height:1.45;color:{SUB};text-align:center;word-break:keep-all", e(what))
-            + p(f"font-size:22px;color:{FB};text-align:center;word-break:keep-all", e(where))
-            + p(f"font-family:{MONO};font-size:18px;color:{GRAY}", e(f"tools/out/shots/{shot}.png")) + '</div>')
+def ui(text):
+    """The name of a menu, tab or button, as the docs write it."""
+    return f'<b style="font-weight:900;white-space:nowrap">{e(text)}</b>'
+
+
+def steps_card(x, y, w, h, title, items, foot, color, fs=28):
+    """What to press in a cloud console, in order, as text. Never a drawing of the screen: the steps and the names come from
+    the official docs. items: (html, smaller html or None). foot: (html, address or None)."""
+    rows = "".join('<div style="display:flex;flex-direction:row;align-items:flex-start;gap:20px">'
+                   + p(f"flex:none;width:44px;height:44px;border-radius:50%;background:{color};color:#FFFFFF;font-size:24px;font-weight:900;line-height:44px;text-align:center", str(k + 1))
+                   + '<div style="flex:1;min-width:0">' + p(f"font-size:{fs}px;line-height:44px;color:{INK};word-break:keep-all", t)
+                   + (p(f"font-size:24px;line-height:1.45;color:{SUB};word-break:keep-all", s) if s else "") + '</div></div>'
+                   for k, (t, s) in enumerate(items))
+    last = p(f"font-size:24px;line-height:1.45;color:{SUB};word-break:keep-all", foot[0])
+    if foot[1]:
+        last += p(f"font-size:24px;line-height:1.45;font-weight:700;color:{color};white-space:nowrap", e(foot[1]))
+    return (f'<div style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:3px solid {color};padding:28px 34px;display:flex;flex-direction:column">'
+            + p(f"font-size:26px;font-weight:900;color:{color}", title)
+            + f'<div style="flex:1;display:flex;flex-direction:column;justify-content:space-evenly">{rows}</div>'
+            + f'<div style="border-top:2px solid {LINE};padding-top:16px">{last}</div></div>')
 
 
 exec(open(os.path.join(HERE, "slides.py")).read())
-with open(os.path.join(HERE, "out", "pending_shots.json"), "w") as f:
-    json.dump([{"slide": PAGE.get(sid, 0), "id": sid, "shot": "tools/out/shots/" + s + ".png", "what": w, "where": wh} for s, w, wh, sid in PENDING], f, ensure_ascii=False, indent=1)
-print("pending shots:", ", ".join(s for s, _, _, _ in PENDING) or "none")

@@ -345,7 +345,7 @@ def mark_at(lines, i, needle, size, left, top, prefix_from_line=True):
 # cover
 # =====================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px;overflow:hidden">',
-       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 터미널과 Git 16강</p>',
+       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 터미널과 Git 17강</p>',
        f'<h1{SLAM(1)} style="font-size:96px;font-weight:900;line-height:1.15;color:#F6F5F1">API 키와<br>환경 변수 관리</h1>',
        '<p style="font-size:40px;line-height:1.4;color:#BFC6D4">값은 레포 밖에서 나누고,<br>새면 키부터 바꿔요</p>']
 cl = sh("after", ["git check-ignore -v .env.local", "git status --short"]) + [("d", "")]
@@ -354,7 +354,7 @@ ct, cw = term(cl, RIGHT - cw, 540 - theight(len(cl), 25) // 2, size=25, tid="cov
 cov.append(ct)
 cov.append(shine(2, "cov-term"))
 W("cover", cov, "DB 주소나 API 키 같은 비밀 값을 팀원과 어떻게 나누는지, 새어 나갔을 때 무엇부터 하는지 모은 챕터예요. "
-  "순서대로 듣는 중이면 지금은 6쪽까지와 3파트, 실습 1번부터 4번까지만 봐요. 2강과 4강만 알면 돼요. .env.local은 Next.js 9강, Vercel은 Next.js 10강, DATABASE_URL은 Supabase 2강에서 나와요. 나머지는 Next.js 10강까지 마친 뒤 돌아와서 봐요. "
+  "순서대로 듣는 중이면 지금은 6쪽까지와 3파트, 실습 1번부터 4번까지만 봐요. 2강과 5강만 알면 돼요. .env.local은 Next.js 9강, Vercel은 Next.js 10강, DATABASE_URL은 Supabase 2강에서 나와요. 나머지는 Next.js 10강까지 마친 뒤 돌아와서 봐요. "
   "팀 레포 cafe-app 하나로 kim, lee, park 세 사람이 같이 작업하는 장면이에요. "
   "오른쪽 터미널은 .env.local이 .gitignore에 걸려서 git status에 안 나오는 모습이에요. 이 자료의 끝에서 만드는 상태예요. "
   "터미널 출력은 tools/demo.sh로 임시 폴더에서 실제로 실행한 결과예요.", ("intro", "들어가기"))
@@ -585,7 +585,7 @@ W("env-example", o, "레포에는 값 대신 이름만 적은 .env.example을 �
   "cat으로 열면 어떤 이름이 필요한지 보여요. 비밀이 아닌 값은 그대로 적어 두고, 비밀번호 자리는 [YOUR-PASSWORD]처럼 자리 표시만 해요. Supabase 2강의 .env.example과 같은 모양이에요. "
   "cp로 .env.local을 만들고 자리 표시를 진짜 값으로 바꿔요. 값은 다음 장의 방법으로 받아요. "
   ".gitignore의 .env*가 .env로 시작하는 파일을 모두 무시하고, !.env.example이 그중 .env.example만 다시 올리게 해요. 그래서 마지막 git status --short가 아무것도 안 보여요. Next.js 9강에서 본 create-next-app의 .gitignore와 같은 줄이에요. "
-  "레포를 처음 만들 때 .gitignore와 .env.example을 같이 올리는 순서는 12강 '팀 저장소 처음 설정하기'에서 다뤄요. "
+  "레포를 처음 만들 때 .gitignore와 .env.example을 같이 올리는 순서는 13강 '팀 저장소 처음 설정하기'에서 다뤄요. "
   "터미널 출력은 tools/demo.sh로 임시 폴더에서 실제로 실행한 결과예요. ls는 터미널 창에서 보이는 모양대로 가로로 옮겼어요.", ("share", "값 나눠 주기"))
 
 o = [sec("ways")] + head(EB2, "값을 건네는 길을 비교해 봐요", GR)
@@ -682,7 +682,7 @@ inner = (f'<div style="display:flex;flex-direction:row;height:100%">'
          + p(f"font-size:24px;color:{SUB}", "Git") + '</div>'
          f'<div style="flex:1;padding:40px 48px;display:flex;flex-direction:column;gap:28px;align-items:flex-start">'
          + p(f"font-size:34px;font-weight:700;color:{INK}", "Environment Variables")
-         + field("Key", "DATABASE_URL", "v-key", w=VFW) + field("Value", "••••••••••••••••••••", "v-val", w=VFW, dots=True) + seg + save + '</div></div>')
+         + field("Name", "DATABASE_URL", "v-key", w=VFW) + field("Value", "••••••••••••••••••••", "v-val", w=VFW, dots=True) + seg + save + '</div></div>')
 o.append(f'<div id="vercel" style="position:absolute;left:{BRX}px;top:{BRY}px;width:{BRW}px;height:{BRH}px;background:{CARD};border:1px solid #D2CEC4;border-radius:16px;overflow:hidden;box-shadow:{SH_HERO};display:flex;flex-direction:column">'
          '<div style="height:52px;flex:none;background:#EEECE6;display:flex;flex-direction:row;align-items:center;gap:9px;padding:0 18px">'
          + "".join('<div style="width:13px;height:13px;border-radius:7px;background:#C9CED8"></div>' for _ in range(3))
@@ -704,7 +704,7 @@ o.append(lab(1392, SAVE_Y + 10, "바꾼 값은 새 배포부터<br>적용돼요.
 o.append(lead(1380, VAL_Y + 32, CX0 + VFW + 14, VAL_Y + 32, INK, order=1, at=DELAY(250)))
 o.append(lab(1392, VAL_Y - 10, "볼트의 값을<br>붙여 넣어요", INK, 30, order=1, at=DELAY(250)))
 W("vercel-env", o, "배포된 앱은 사람이 아니라 Vercel 서버가 값을 읽어요. 그래서 Vercel 프로젝트의 Settings > Environment Variables에 넣어요. Next.js 10강에서 본 화면이에요. "
-  "Key에 DATABASE_URL, Value에 볼트에 있는 값을 붙여 넣어요. Type을 Secret으로 두면 저장한 뒤에는 화면에서 값을 다시 볼 수 없어요. "
+  "Name에 DATABASE_URL, Value에 볼트에 있는 값을 붙여 넣어요. Type을 Secret으로 두면 저장한 뒤에는 화면에서 값을 다시 볼 수 없어요. "
   "환경 변수를 바꿔도 이미 배포된 버전에는 적용되지 않고 새 배포부터 적용돼요. 그래서 값을 바꾸면 Next.js 10강에서 본 Redeploy를 눌러요. "
   "보통 Vercel 프로젝트를 만든 사람이 넣어요. 다른 팀원은 값을 볼트에서 받으면 돼요. "
   "Vercel 화면은 vercel.com/docs/environment-variables 문서를 바탕으로 줄여서 다시 그린 그림이에요. 실제 화면에는 환경 선택처럼 칸이 더 있어요.")
@@ -790,7 +790,7 @@ o = [sec("order", "magic")] + head(EB4, "새어 나갔으면 키부터 바꿔요
 o.append(progress(4))
 STEPS = [("1", "키를 바꿔요", "DB 비밀번호 다시 만들기, 토큰 다시 발급하기. 옛 값은 이제 못 써요."),
          ("2", "볼트와 Vercel에 새 값을 넣어요", "각자 .env.local은 아직 그대로 둬요. 팀원에게 이 순서를 알려요."),
-         ("3", "파일을 기록에서 빼고 push해요", "한 사람이 git rm --cached로 빼고 .gitignore에 적어요 (4강)."),
+         ("3", "파일을 기록에서 빼고 push해요", "한 사람이 git rm --cached로 빼고 .gitignore에 적어요 (5강)."),
          ("4", "각자 pull한 뒤 .env.local을 새로 만들어요", "cp .env.example .env.local을 치고 볼트의 새 값을 넣어요.")]
 for i, (n, h_, d) in enumerate(STEPS):
     y = 206 + i * 134
@@ -906,7 +906,7 @@ TH = theight(len(tl), TS)
 if TY_ + TH > 950:
     WARN.append(f"untrack terminal too tall: {TY_ + TH}")
 UL = tw_ + TX_ + 44
-SPOTS = [("git rm --cached .env.local", "파일은 두고<br>기록 대상에서만 빼요 (4강)"),
+SPOTS = [("git rm --cached .env.local", "파일은 두고<br>기록 대상에서만 빼요 (5강)"),
          (".gitignore:1:.env*", "이제 .gitignore가<br>막아 줘요"),
          ("delete mode 100644 .env.local", "다음 커밋부터<br>레포에 없어요"),
          (f"{H1}..{H2}", "GitHub에도<br>올렸어요")]
@@ -915,7 +915,7 @@ for k, (needle, note) in enumerate(SPOTS, 1):
     o.append(lspot(k, TX_, TY_, tw_, TH, ty(TY_, r, TS), lh(TS), bg=T_BG, bar=RED))
     o.append(lab(UL, ty(TY_, r, TS) - 8, note, RED if k < 4 else GR, 30, order=k, at=DELAY(150) + DIM("untrack-notes")))
 o.append(lspot_off(5))
-W("untrack", o, "3번, 파일을 git 기록 대상에서 빼요. 4강에서 본 git rm --cached예요. 내 컴퓨터의 .env.local 파일은 그대로 두고, git이 더는 추적하지 않게 해요. "
+W("untrack", o, "3번, 파일을 git 기록 대상에서 빼요. 5강에서 본 git rm --cached예요. 내 컴퓨터의 .env.local 파일은 그대로 두고, git이 더는 추적하지 않게 해요. "
   "git status --short의 D는 다음 커밋에서 레포에서 지워진다는 뜻이에요. .gitignore와 .env.example은 새 파일이라 ??로 보여요. "
   "git check-ignore -v는 .gitignore 몇째 줄이 이 파일을 막는지 알려 줘요. 첫째 줄 .env*가 막고 있어요. 원래 .gitignore가 있던 레포라면 덮어쓰지 말고 빠진 줄만 더해요. "
   "커밋 결과에 delete mode .env.local이 보이고, push까지 해요. git add .이 아니라 파일 이름을 적어서 add했어요. "
@@ -1008,7 +1008,7 @@ o.append(hair(L, 220 + 6 * 104, 1728))
 o.append(lab(L, 900, chip("git check-ignore -v .env.local", INK, 28) + "  로 1번 줄을 바로 확인할 수 있어요.", SUB, 28))
 W("checklist", o, "오늘 내용을 점검표 여섯 줄로 모았어요. 팀 레포를 만든 날, 새 팀원이 온 날, 배포 전에 한 번씩 위에서부터 확인해요. "
   "첫 줄은 git check-ignore -v .env.local로 바로 확인돼요. 아무것도 안 나오면 .gitignore가 .env.local을 막지 못하는 상태예요. "
-  "레포를 처음 만들 때 이 점검표의 앞 두 줄을 같이 해 두는 방법은 12강 '팀 저장소 처음 설정하기'에서 이어서 봐요. "
+  "레포를 처음 만들 때 이 점검표의 앞 두 줄을 같이 해 두는 방법은 13강 '팀 저장소 처음 설정하기'에서 이어서 봐요. "
   "팀원이 떠날 때는 볼트 권한을 거두고, 그 사람이 알던 중요한 키를 바꿔 두면 안전해요.")
 
 # =====================================================================================

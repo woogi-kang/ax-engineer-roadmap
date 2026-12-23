@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { ROOT } from "./content";
-import { mapRepoLink, renderMarkdown } from "./markdown";
+import { mapRepoLink, renderMarkdown, zipName } from "./markdown";
 import { renderInline } from "./inline";
 
 /** README에 이 순서로 있어야 하는 절이에요. 없거나 순서가 다르면 빌드를 멈춰요. */
@@ -41,16 +41,26 @@ export type ProjectText = {
 export function projectFiles(dir: string, kind: "starter" | "solution") {
   const base = path.join(ROOT, "projects", dir, kind);
   if (!fs.existsSync(base)) return [];
-  // 내려받기 주소에 그대로 들어가니 영문, 숫자, 점, 밑줄, 붙임표로 된 이름만 받아요
+  // 점으로 시작하는 파일은 하나씩 받게 복사하지 않고 zip에만 담아요(scripts/copy-assets.mjs).
+  // 나머지는 내려받기 주소에 그대로 들어가니 영문, 숫자, 점, 밑줄, 붙임표로 된 이름만 받아요
   return fs
     .readdirSync(base, { recursive: true, encoding: "utf8" })
-    .filter((f) => !f.includes("__pycache__") && fs.statSync(path.join(base, f)).isFile())
+    .filter((f) => !f.split(path.sep).some((part) => part.startsWith(".") || part === "__pycache__") && fs.statSync(path.join(base, f)).isFile())
     .map((name) => {
       const f = name.split(path.sep).join("/");
       if (!/^[A-Za-z0-9][A-Za-z0-9._-]*(?:\/[A-Za-z0-9][A-Za-z0-9._-]*)*$/.test(f)) throw new Error(`projects/${dir}/${kind}/${f}: 파일 이름은 영문, 숫자, ., _, -만 써요`);
       return f;
     })
     .sort();
+}
+
+/** "시작 파일 받기"가 주는 것. 파일이 둘 이상이면 starter 폴더 zip, 하나면 그 파일이에요. */
+export function starterDownload(dir: string) {
+  const files = projectFiles(dir, "starter");
+  const zip = `/projects/${dir}/starter.zip`;
+  if (fs.existsSync(path.join(ROOT, "site/public", zip))) return { href: zip, name: zipName(zip), zip: true };
+  if (files.length > 1) throw new Error(`projects/${dir}/starter의 zip이 없어요. node scripts/copy-assets.mjs를 다시 돌려요`);
+  return files.length ? { href: `/projects/${dir}/starter/${files[0]}`, name: files[0].split("/").at(-1)!, zip: false } : null;
 }
 
 /** "## " 같은 제목 줄에서 글을 나눠요. 코드 블록(```) 안의 줄은 제목으로 보지 않아요. */

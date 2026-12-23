@@ -72,7 +72,7 @@ $ TEST_PW=… node scripts/check-rules.mjs
 - 모든 실습은 에뮬레이터로 해요. 프로젝트 ID는 `demo-queue-ticket`이에요. 콘솔 프로젝트도, 카드 등록도 필요 없어요. 무료 Spark 요금제 안에서 끝나게 Storage는 쓰지 않아요.
 - 이 문서의 1강~4강은 Firebase 과목의 강의예요. 1강 [Firebase 소개와 요금제](../../117-firebase-intro), 2강 [Firestore 데이터베이스](../../118-firebase-firestore), 3강 [로그인 (Auth)](../../119-firebase-auth), 4강 [실시간 주문 현황 만들기](../../120-firebase-realtime)예요.
 - 강의를 따라 만든 `~/next-cafe`가 없어도 돼요. 강의 파일에 기대는 곳은 단계마다 강의와 실습 번호를 적었어요.
-- 시작 파일을 받아 둬요. 로그인 파일들은 3강에서 쓴 것과 같고, 로그인한 뒤 `/ticket`으로 가게만 바꿨어요.
+- [시작 파일](./starter/) 일곱 개를 받아 둬요. 로그인 파일들은 3강에서 쓴 것과 같고, 로그인한 뒤 `/ticket`으로 가게만 바꿨어요.
   - [env.example](./starter/env.example) → `.env.local` (3단계)
   - [make-demo-key.mjs](./starter/make-demo-key.mjs) → `scripts/make-demo-key.mjs` (3단계. 2강에서 쓴 것과 같고 프로젝트 ID만 `demo-queue-ticket`이에요)
   - [LoginForm.tsx](./starter/LoginForm.tsx) → `components/LoginForm.tsx` (4단계)

@@ -24,7 +24,7 @@
 
 - 1강의 `~/js-basics` 폴더와 Node.js를 그대로 써요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 터미널을 연 뒤, `main.js`를 고쳐 저장하고 `node main.js`를 쳐요.
 - 5강의 배열(`push`, `for...of`, `map`, `filter`)과 객체, 객체가 담긴 배열(장바구니)을 알고 있어야 해요. 4강의 화살표 함수와 함수를 값으로 넘기기도 이어서 써요.
-- 파이썬 비교는 13(슬라이싱, `sum`), 20(`copy`), 22(`sorted`, `key`)를 다시 봐요.
+- 파이썬 비교는 파이썬 프로그래밍 2강(슬라이싱, `sum`), 9강(`copy`), 11강(`sorted`, `key`)을 다시 봐요.
 
 ## 구성
 
@@ -52,9 +52,9 @@ splice(1, 2)   라떼, 모카를 뺌    원본이 바뀜 (1번부터 2개)
 - `sort()`는 숫자도 글자로 보고 첫 글자부터 비교해서 `[ 10000, 4500, 5000, 900 ]`처럼 나와요. 숫자 오름차순은 `sort((a, b) => a - b)`예요.
 - `sort`와 `splice`는 원본을 바꿔요. 원본을 지키려면 `[...xs].sort(...)`처럼 복사해서 써요.
 - `find`는 조건에 맞는 첫 칸 하나를 돌려주고, 없으면 `undefined`예요. `filter`는 맞는 칸을 모두 담은 배열이에요.
-- `reduce((합계, 칸) => 새 합계, 처음 값)`은 칸을 하나씩 더해 값 하나로 합쳐요. 빈 배열에서는 처음 값이 꼭 있어야 해요.
+- `reduce((합계, 칸) => 새 합계, 처음 값)`은 칸을 하나씩 더해 값 하나로 합쳐요. 배열이 비어 있거나 칸이 객체면 처음 값이 꼭 있어야 해요.
 - `const b = a`는 복사가 아니라 이름 하나를 더 붙이는 거예요. 복사는 `const b = [...a]`예요.
-- 구조 분해는 `const [a, b] = xs;`(순서로)와 `const { name, price } = m;`(키 이름으로)예요.
+- 구조 분해는 `const [a, b] = xs;`(순서로)와 `const { name, price } = m;`(키 이름으로)예요. 파이썬은 칸 수와 이름 수가 같아야 하지만, JS는 달라도 멈추지 않고 남는 이름에 `undefined`를 담아요.
 
 | 하는 일 | JS | 파이썬 |
 | --- | --- | --- |
@@ -162,9 +162,10 @@ console.log(first, second);
 | 메시지나 증상 | 원인 | 해결 |
 | --- | --- | --- |
 | `[ 10000, 4500, 5000, 900 ]` | `sort()`가 숫자를 글자로 비교했어요 | `sort((a, b) => a - b)` |
-| `sort` 결과가 그대로예요 | 중괄호를 열고 `return`을 빼먹었어요 | 한 줄로 쓰거나 `return a - b;` |
+| `sort` 결과가 그대로예요 | 중괄호를 열고 `return`을 빼먹었거나, `a > b`처럼 `true`나 `false`를 돌려줬어요 | `(a, b) => a - b`처럼 빼서 숫자를 돌려줘요 |
 | 원본 배열이 바뀌었어요 | `sort`, `splice`는 원본을 바꿔요 | `[...xs].sort(...)`로 복사해서 써요 |
 | `TypeError: Reduce of empty array with no initial value` | 빈 배열에 처음 값 없이 `reduce`를 썼어요 | `reduce(..., 0)` |
+| 합계가 `[object Object]50005500`처럼 나와요 | 객체 배열에 처음 값 없이 `reduce`를 써서 첫 객체에 글자로 이어 붙였어요 | `reduce(..., 0)` |
 | `TypeError: Cannot read properties of undefined (reading 'price')` | `find`가 못 찾아서 `undefined`예요 | `if (hit) { ... }`로 먼저 물어요 |
 | `Math.max(prices)`가 `NaN` | 배열을 통째로 넘겼어요 | `Math.max(...prices)` |
 | `a`도 같이 바뀌었어요 | `const b = a`는 같은 배열에 이름을 하나 더 붙인 거예요 | `const b = [...a]` |

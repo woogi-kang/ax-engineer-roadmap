@@ -44,4 +44,4 @@
 
 - 터미널 출력은 2026-12-23 macOS, Node 26.14.0에서 `tools/demo.mjs`로 실제로 실행했어요. Node 24.11.1에서도 돌렸고 오류 화면의 `at ...` 줄만 달랐어요. 쿠키 속성 장면은 `tools/browser.mjs`로 Chromium 160에서 기록했어요.
 - 비밀번호 저장, 세션, 접근 확인은 OWASP Cheat Sheet(Password Storage, Session Management, Authorization, Insecure Direct Object Reference Prevention, CSRF Prevention)를, 상태 코드는 RFC 9110 15.5절과 MDN을, 쿠키는 MDN Set-Cookie를, `scrypt`, `timingSafeEqual`, `--env-file`은 Node 26 문서를 2026-12-23에 확인했어요.
-- Windows Git Bash와 Safari에서는 돌려 보지 못했어요.
+- Windows는 2026-12-23에 영어 Windows Server 2025의 Git Bash에서 `curl`로 확인할 수 있는 데까지 돌렸어요. 한국어 Windows, Windows의 브라우저, Safari에서는 돌려 보지 못했어요.

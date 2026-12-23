@@ -28,7 +28,7 @@
 | `WHERE`(`AND` `OR` `IN` `LIKE` `IS NULL`), `AS`, `ORDER BY`, `TIME` 자료형 | 1강 |
 | 파이썬 `if`, `elif`, `else`와 한 줄 `if else` | 파이썬 프로그래밍 6강 |
 
-Docker와 데이터베이스 7강에서 켠 `my-pg` 컨테이너를 그대로 써요. Windows Git Bash에서는 Docker와 데이터베이스 2강처럼 새 창마다 `export MSYS_NO_PATHCONV=1`을 먼저 쳐요. 이 줄이 없으면 아래 `/tmp/sports.sql` 같은 컨테이너 안 경로가 Windows 경로로 바뀌어서 파일을 못 찾아요. 컨테이너가 없으면 먼저 켜요. `shop_demo`가 이미 있어서 `already exists`가 나오면 그대로 다음으로 가요.
+Docker와 데이터베이스 7강에서 켠 `my-pg` 컨테이너를 그대로 써요. Windows Git Bash에서는 Docker와 데이터베이스 2강처럼 새 창마다 `export MSYS_NO_PATHCONV=1`을 먼저 쳐요. 이 줄이 없으면 아래 `/tmp/sports.sql` 같은 컨테이너 안 경로가 Windows 경로로 바뀌어서 파일을 못 찾아요. 컨테이너가 없으면 먼저 켜고, `docker logs --tail 3 my-pg`에 `ready to accept connections`가 보일 때 다음 줄을 쳐요. `shop_demo`가 이미 있어서 `already exists`가 나오면 그대로 다음으로 가요.
 
 ```bash
 docker run -d --name my-pg -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 -v pgdata:/var/lib/postgresql postgres:18

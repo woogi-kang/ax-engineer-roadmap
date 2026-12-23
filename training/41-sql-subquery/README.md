@@ -211,14 +211,14 @@ FROM courses;
 
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
-| `more than one row returned by a subquery used as an expression` | `=` 뒤 서브쿼리가 여러 줄을 돌려줬어요 | `IN (...)`으로 바꿔요 |
+| `more than one row returned by a subquery used as an expression` | 값 하나가 들어갈 자리(`=`, `>` 뒤나 `SELECT` 칸)에서 서브쿼리가 여러 줄을 돌려줬어요 | `=` 뒤라면 `IN (...)`으로 바꿔요. `>` 뒤나 `SELECT` 칸이라면 `MAX`, `AVG`, `LIMIT 1`로 값 하나만 남겨요 |
 | `subquery must return only one column` | `SELECT` 칸이나 `=` 뒤 서브쿼리가 열을 두 개 이상 꺼냈어요 | 열마다 서브쿼리를 하나씩 써요 |
 | `aggregate functions are not allowed in WHERE` | `WHERE`에 `SUM`, `COUNT`를 썼어요 | `HAVING`이나 `FROM` 서브쿼리를 써요 |
 | `aggregate function calls cannot be nested` | `AVG(SUM(...))`처럼 집계를 겹쳐 썼어요 | 안쪽 집계를 `FROM` 서브쿼리로 빼요 |
 | `missing FROM-clause entry for table "paid"` | `FROM` 서브쿼리에 `AS paid`를 안 붙였어요 | 닫는 괄호 뒤에 `AS paid`를 붙여요 |
 | `syntax error at or near "SELECT"` | 서브쿼리를 괄호로 감싸지 않았어요 | `( )`로 감싸요 |
 | 앞 표시가 `shop_demo(#`에서 안 바뀌어요 | 괄호를 열고 닫지 않았어요 | `)`와 `;`를 마저 쳐요. 처음부터 다시 치려면 `Ctrl+C` |
-| `NOT IN` 결과가 0줄이에요 | 안쪽 목록에 NULL이 섞였어요 | 비어 있지 않은 열(회원 번호 등)로 목록을 만들어요 |
+| `NOT IN` 결과가 0줄이에요 | 안쪽 목록에 NULL이 섞였어요. NULL과 다른지 물으면 답이 참이 아니라서 모든 줄이 걸러져요 | 안쪽에서 빈 값을 빼요. 맡은 강좌가 없는 강사는 `NOT IN (SELECT instructor_id FROM courses WHERE instructor_id IS NOT NULL)`로 찾아요 |
 
 이 챕터는 바깥 줄마다 안쪽을 다시 계산하는 서브쿼리(상관 서브쿼리), `EXISTS`, `ANY`와 `ALL`, `WITH`(CTE)는 다루지 않아요.
 

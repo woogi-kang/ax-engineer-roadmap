@@ -463,7 +463,7 @@ d.save("x_company", o, "회사에 이미 주문 시스템이 있다고 해 봐�
 # wrap
 # =====================================================================================================================
 d.trouble([["ModuleNotFoundError: No module named 'mcp.server.fastmcp'", "SDK 1.x 예제를 따라 했어요", "from mcp.server.mcpserver import MCPServer"],
-           ["uv run server.py가 아무것도 안 하고 멈춰 있어요", "stdio 서버는 입력을 기다려요", "정상이에요. 클라이언트가 켜고 꺼요. 직접 켰으면 Ctrl+D"],
+           ["uv run server.py가 아무것도 안 하고 멈춰 있어요", "stdio 서버는 입력을 기다려요", "정상이에요. 클라이언트가 켜고 꺼요. 직접 켰으면 Ctrl+D(Windows는 Ctrl+Z, Enter)"],
            ["params._meta is missing the required envelope key(s)", "요청에 봉투 값이 빠졌어요", "직접 쓰지 말고 SDK의 Client를 써요"],
            ["Received request before initialization was complete", "_meta 없는 옛 방식 요청이에요", "initialize부터 하거나 Client를 써요"],
            ["Failed to parse JSONRPC message from server", "서버에서 print()로 stdout에 썼어요", "import sys를 적고 print(..., file=sys.stderr)"]],

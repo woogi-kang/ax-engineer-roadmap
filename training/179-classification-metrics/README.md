@@ -382,7 +382,7 @@ python3 tools/gen.py slides
 node ../tools/build_player.js slides classification-metrics-slides.html
 ```
 
-`run_nb.py`는 `datasets/reservations.csv`가 있는 `ml-basics`에서 돌려요. 출력은 2026-12-23 macOS에서 Python 3.14.1, scikit-learn 1.9.1, pandas 3.1.1, NumPy 2.5.5로 만들었어요. scikit-learn 1.10.0과 pandas 3.1.2에서도 노트북 셀의 출력이 같았어요. Windows에서는 돌려 보지 못했어요.
+`run_nb.py`는 `datasets/reservations.csv`가 있는 `ml-basics`에서 돌려요. 출력은 2026-12-23 macOS에서 Python 3.14.1, scikit-learn 1.9.1, pandas 3.1.1, NumPy 2.5.5로 만들었어요. scikit-learn 1.10.0과 pandas 3.1.2에서도 노트북 셀의 출력이 같았어요. 영어 Windows Server 2025에서 `metrics.ipynb`를 돌려도 셀의 출력이 같았어요. Windows의 VS Code 화면은 보지 못했어요.
 
 확인한 문서(2026-12-23, scikit-learn 1.10.0): [confusion_matrix](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.confusion_matrix.html), [precision_score](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_score.html), [recall_score](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.recall_score.html), [train_test_split](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html), [DummyClassifier](https://scikit-learn.org/stable/modules/generated/sklearn.dummy.DummyClassifier.html), [판단 기준 조정](https://scikit-learn.org/stable/modules/classification_threshold.html), [교차 검증](https://scikit-learn.org/stable/modules/cross_validation.html). 기준을 자동으로 고르는 `TunedThresholdClassifierCV`는 판단 기준 조정 문서에 있어요.
 

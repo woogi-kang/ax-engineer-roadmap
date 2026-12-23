@@ -39,3 +39,4 @@ save("150-02", psql("CREATE EXTENSION IF NOT EXISTS pg_trgm;\n"
                     "FROM chunks ORDER BY score DESC LIMIT 3;"))
 save("150-03", run("compare.py"))
 save("150-04", run("rerank_demo.py"))
+save("150-12", run("hybrid_rag.py"))   # 05~11은 gen_slides_extra.py가 만들어요

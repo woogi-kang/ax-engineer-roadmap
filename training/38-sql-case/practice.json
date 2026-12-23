@@ -1,7 +1,7 @@
 {
  "v": 1,
  "kind": "sql",
- "source": "38-sql-case/tools/demo.py가 실제 postgres:18 psql에서 실행한 화면. e-sms 칸은 PGlite 0.6.0에서 실행한 화면",
+ "source": "38-sql-case/tools/demo.py가 실제 postgres:18 psql에서 실행한 화면. e-sms 칸도 postgres:18.7 컨테이너의 psql에서 확인(2026-12-23)",
  "prompt": "shop_demo",
  "cells": [
   {

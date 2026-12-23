@@ -9,16 +9,17 @@ const day = "2026-12-01";
 const won = (value: number) => `${value.toLocaleString("ko-KR")}원`;
 
 export default function AxReportLab({ rows }: { rows: Order[] }) {
+  const [onlyDay, setOnlyDay] = useState(false);
   const [skipCancelled, setSkipCancelled] = useState(false);
   const [countOnce, setCountOnce] = useState(false);
   const [changeAmount, setChangeAmount] = useState(false);
-  const orders = rows.filter((row) => row.date === day);
   const seen = new Map<string, Order>();
   const included: Order[] = [];
   let duplicate: Order | undefined;
   let conflict = "";
 
-  for (const row of orders) {
+  // report.py처럼 파일 전체를 읽으며 번호를 대조하고, 더할 행만 골라 담아요.
+  for (const row of rows) {
     const first = seen.get(row.order);
     if (first) {
       const amount = changeAmount && !duplicate ? row.amount + 1000 : row.amount;
@@ -28,20 +29,30 @@ export default function AxReportLab({ rows }: { rows: Order[] }) {
     } else {
       seen.set(row.order, row);
     }
+    if (onlyDay && row.date !== day) continue;
     if (!skipCancelled || row.status === "PAID") included.push(row);
   }
 
   const total = included.reduce((sum, item) => sum + item.amount, 0);
-  const complete = skipCancelled && countOnce;
-  let note = "12월 1일의 모든 행을 더했어요. 취소와 중복을 하나씩 빼 보세요.";
+  const left = [
+    !onlyDay && "다음 날 주문 A106",
+    !skipCancelled && "취소한 A102",
+    !countOnce && "두 번 들어온 A103",
+  ].filter(Boolean);
+  const complete = !left.length;
+  let note = `아직 남은 행: ${left.join(", ")}`;
   if (complete) note = "A103은 한 번만 세고, 금액이 같은 A105도 별도 주문으로 더했어요.";
-  else if (skipCancelled) note = "취소한 A102는 빠졌지만 A103을 두 번 더했어요.";
-  else if (countOnce) note = "A103은 한 번만 셌지만 취소한 A102가 남아 있어요.";
+  else if (left.length === 3) note = "파일의 모든 행을 더했어요. 12월 1일 결제가 아닌 행을 하나씩 빼 보세요.";
 
   return (
     <section className={styles.lab} aria-label="12월 1일 결제 보고서 검산">
       <h3>어떤 행을 빼야 할까요?</h3>
       <div className={styles.options}>
+        <label>
+          <input type="checkbox" checked={onlyDay}
+            onChange={(event) => setOnlyDay(event.target.checked)} />
+          12월 1일 주문만 계산
+        </label>
         <label>
           <input type="checkbox" checked={skipCancelled}
             onChange={(event) => setSkipCancelled(event.target.checked)} />

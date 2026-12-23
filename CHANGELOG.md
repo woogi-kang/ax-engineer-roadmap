@@ -4,11 +4,34 @@
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-23
+
+### Added
+
+- 정규 강의를 114편에서 177편으로 늘림: LLM API와 프롬프팅, RAG, 도구 호출과 MCP, LangChain과 LangGraph, AI 에이전트와 하네스, LLM 운영 여섯 과목 36편, CSS 4편, FastAPI 9편(첫 서버부터 PostgreSQL 저장, React·Next.js 연결까지), 파이썬 명령줄 도구, pytest, 로그인과 세션, 재시도와 멱등성, 분류 모델 채점, Git 충돌 풀기
+- 배운 것으로 혼자 만들어 보는 미니 프로젝트 13개와 단계별 완료 기준, 예시 답안 추가. 시작 파일은 zip 하나로 받을 수 있음
+- 번외 6편(개발 환경 준비, AI로 서비스 로고 만들기, 웹과 React의 원리 4편) 추가. 도구·협업 번외 8편은 121~128강으로 옮기고 옛 주소는 새 주소로 넘김
+- AX 과정을 여섯 파트로 다시 짜고 벡터 RAG, 그래프 RAG, 도구 호출, 에이전트 프레임워크, 멀티 에이전트 강의 추가
+- 확인 문제를 2,852개로 늘리고 모든 문제에 보기마다 해설 추가. 바로 쳐 보는 실습 칸 2,613개, 단계마다 눌러 보는 장면과 실험 216개
+- 교안 전체를 읽고 돌려 본 조사 기록과 판정(`training/audit/`) 추가
+
+### Changed
+
+- 강의 번호를 과목 안 번호로 바꾸고(폴더와 주소는 그대로) '터미널과 Git' 3강을 둘로 나눔. 충돌 풀기는 새 강의로 이어짐
+- 학습 사이트 화면을 새로 디자인하고 채용 공고를 2026-12-18 기준으로 갱신
+- 교안의 비밀 값, 권한, 데이터 손실 안내와 실습 순서를 바로잡음. Firebase 콘솔 메뉴 이름은 공식 문서의 표현으로 적음. 앞 강의에서 이어지는 과목에는 시작 파일을 넣음
+- Docker, PostgreSQL, pgvector, Neo4j, Ollama 실습을 실제 컨테이너와 모델로 다시 돌려 출력을 맞춤
+- 10단계 랩의 시작 코드, 안내, 테스트를 강의와 맞추고 테스트를 116개로 늘림. 기술 기초 문서 7편에 실행 예시와 그림을 더함
+
 ### Fixed
 
 - Lab 04 Anthropic 프로바이더의 기본 모델을 2026-11-30에 종료된 `claude-sonnet-4-5`에서 `claude-sonnet-5-6`으로 바꾸고, 요청 파라미터와 도구 호출이 없거나 중간에 끊긴 응답의 처리를 새 모델에 맞춤(2026-12-22 실제 API로 실행해 `golden`·`holdout` Release Gate 통과 확인)
 - Lab 04 평가 리포트에 폴백 이유와 건수를 표시해 연결 오류와 모델 성능 문제를 구분하고, macOS 인증서 오류 해결법을 `labs/` README에 추가
 - 상용 API 호출이 실패하면 서버가 보낸 오류 메시지도 기록하고, `ANTHROPIC_BASE_URL`을 `/v1` 없이 설정해도 404가 나지 않도록 수정
+- Lab 08 `submit_action()`에 같은 `action_key`로 두 요청이 동시에 오면 늦은 쪽이 SQLite 오류 대신 먼저 저장된 결과를 받도록 수정
+- 캡스톤 보고서를 `DRAFT`에서 한 번만 승인하거나 반려할 수 있게 수정. 이미 결정한 보고서를 다시 결정하면 HTTP `400`으로 거절하고, 두 사람이 동시에 결정해도 하나만 저장
+- 캡스톤 `.env.example`을 복사해 README대로 켜면 컨테이너가 시작하지 못하거나 밖에서 접속되지 않던 문제 수정
+- 카페 알레르기 답변 예제(152강)가 손님이 말하지 않은 재료를 고르지 않게 하고, RAG 강의에서 끝없이 되풀이되는 답을 끊음
 
 ## [0.6.0] - 2026-12-17
 
@@ -177,7 +200,8 @@
 - 공개 기여 규칙과 GitHub Issue·PR 템플릿
 - 로드맵·업무 전환 8단계·성숙도·실습·사례·템플릿 전체 영어판
 
-[Unreleased]: https://github.com/woogi-kang/ax-engineer-roadmap/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/woogi-kang/ax-engineer-roadmap/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/woogi-kang/ax-engineer-roadmap/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/woogi-kang/ax-engineer-roadmap/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/woogi-kang/ax-engineer-roadmap/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/woogi-kang/ax-engineer-roadmap/compare/v0.3.0...v0.4.0

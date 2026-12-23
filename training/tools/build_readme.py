@@ -65,13 +65,16 @@ def check_pdf_manifest(root, data):
 
 
 def number_chapters(data):
-    """과목(stages) 안에서 1부터 세는 번호를 붙이고, 학습 순서대로 늘어놓아요. 사이트(lib/content.ts)와 같은 규칙이에요."""
+    """과목(stages) 안에서 1부터 세는 번호를 붙이고, 학습 순서대로 늘어놓아요. 사이트(lib/content.ts)와 같은 규칙이에요.
+
+    묶음에는 폴더 번호가 from~to인 챕터와 also에 적은 번호의 챕터가 들어가요. 묶음 안의 순서는 chapters에 적은 순서예요."""
     ordered = []
     for stage in data["stages"]:
         seq = 0
         for g in stage["groups"]:
             for c in data["chapters"]:
-                if int(g["from"]) <= int(c["dir"].split("-")[0]) <= int(g["to"]):
+                no = c["dir"].split("-")[0]
+                if int(g["from"]) <= int(no) <= int(g["to"]) or no in g.get("also", []):
                     if "subject" in c:
                         raise SystemExit(f"{c['dir']}: 묶음 두 곳에 들어 있어요")
                     seq += 1

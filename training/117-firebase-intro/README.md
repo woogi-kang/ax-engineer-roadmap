@@ -88,7 +88,7 @@ mv next-cafe next-cafe-supabase
 npx create-next-app@latest next-cafe
 ```
 
-[시작 파일](./start/)을 받아 `unzip -o ~/Downloads/117-firebase-intro-start.zip -d ~/next-cafe`로 덮어써요. `.gitignore`처럼 점으로 시작하는 파일은 Finder에 안 보여서 명령으로 풀어요. 이 파일은 Next.js 19강 끝 모양이에요. 메뉴 사진은 들어 있지 않아서 앞 폴더에서 가져와요.
+[시작 파일](./start/)을 받아 `unzip -o ~/Downloads/117-firebase-intro-start.zip -d ~/next-cafe`로 덮어써요. `.gitignore`처럼 점으로 시작하는 파일은 Finder에 안 보여서 명령으로 풀어요. Windows에서 `unzip: command not found`가 나오면 `unzip -o`를 `/c/Windows/System32/tar.exe -xf`로, `-d`를 `-C`로 바꿔 쳐요. 이 파일은 Next.js 19강 끝 모양이에요. 메뉴 사진은 들어 있지 않아서 앞 폴더에서 가져와요.
 
 ```bash
 cd ~/next-cafe
@@ -234,9 +234,11 @@ ID는 실행할 때마다 달라요. 브라우저에서 http://127.0.0.1:4000 �
 
 ### 5. (집에서) 콘솔 프로젝트 만들기
 
-1. Google 계정으로 console.firebase.google.com에 들어가 새 프로젝트를 만들고 이름을 `next-cafe`로 적어요. 요금제는 Spark 그대로 둬요.
-2. 프로젝트 설정의 내 앱에서 웹 앱을 등록하면 `firebaseConfig`가 나와요. apiKey, authDomain, projectId, appId 넷을 `.env.local`에 옮겨요.
-3. 왼쪽 메뉴의 Databases & Storage > Firestore([TK: 콘솔의 한국어 메뉴 이름])에서 Create database를 눌러 데이터베이스를 만들고, 프로덕션 모드를 골라요. 영문 이름은 [Firestore 빠른 시작](https://firebase.google.com/docs/firestore/quickstart) 문서를 2026-12-22에 보고 적었어요. 테스트 모드는 누구나 읽고 덮어쓰는 규칙으로 시작해요.
+1. Google 계정으로 [console.firebase.google.com](https://console.firebase.google.com/)에 로그인해 새 프로젝트를 만들고 이름을 `next-cafe`로 적어요. 중간에 묻는 Gemini in Firebase와 Google Analytics는 선택 사항이라 켜지 않아도 돼요. 마지막에 Create project를 눌러요. 요금제는 Spark 그대로 둬요.
+2. 프로젝트 첫 화면의 Web 아이콘을 누르고, 앱 닉네임을 적고, Register app을 누르면 `firebaseConfig`가 나와요. apiKey, authDomain, projectId, appId 넷을 `.env.local`에 옮겨요. 이 값은 Settings > General 탭의 Your apps에서 다시 볼 수 있어요.
+3. 왼쪽 메뉴의 Databases & Storage > Firestore에서 Create database를 눌러요. 에디션을 물으면 Standard edition, 위치는 서울(`asia-northeast3`), 규칙 모드는 프로덕션 모드(Production mode)를 고르고 Create를 눌러요. 위치는 만든 뒤에 바꿀 수 없어요. 테스트 모드는 누구나 읽고 덮어쓰는 규칙으로 시작해요.
+
+순서와 영문 이름은 [웹 앱에 Firebase 추가](https://firebase.google.com/docs/web/setup), [Firestore 빠른 시작](https://firebase.google.com/docs/firestore/quickstart) 문서를 2026-12-23에 보고 적었어요. Databases & Storage는 [한국어 요금 문서](https://firebase.google.com/docs/firestore/pricing?hl=ko)에 데이터베이스 및 스토리지로 적혀 있어요. 메뉴가 한국어라 찾기 어려우면 문서가 쓰는 주소 `https://console.firebase.google.com/project/_/firestore`로 바로 열어요.
 
 수업에서는 에뮬레이터용 값을 `.env.local` 끝에 넣어요. 데모 프로젝트라 apiKey와 appId는 아무 글자나 돼요. `.env.example`에는 같은 이름을 값 없이 적어 둬요.
 

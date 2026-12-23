@@ -416,7 +416,7 @@ for i, inner in enumerate(steps_):
     o.append(f'<div style="position:absolute;left:1000px;top:{352 + i * 120}px;width:824px;height:104px;display:flex;flex-direction:row;align-items:center;gap:18px">' + num(i + 1, JP, 40) + inner + '</div>')
 o.append('</div>')
 o.append(caption("기억이 안 나면 왼쪽에 적힌 챕터를 먼저 다시 봐요.", 900, 3))
-W("ready", o, "터미널과 Git 9강에서 만든 hello-uv 폴더를 VS Code로 열고, basics.ipynb를 다시 열어요. 13강의 Bread 틀에서 이어서 해요. self와 __init__이 헷갈리면 13강의 3파트를, __str__이 헷갈리면 14강을 먼저 봐요. 클래스 변수를 볼 때 9강의 전역 변수가 떠오를 거예요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요.")
+W("ready", o, "터미널과 Git 10강에서 만든 hello-uv 폴더를 VS Code로 열고, basics.ipynb를 다시 열어요. 13강의 Bread 틀에서 이어서 해요. self와 __init__이 헷갈리면 13강의 3파트를, __str__이 헷갈리면 14강을 먼저 봐요. 클래스 변수를 볼 때 9강의 전역 변수가 떠오를 거예요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요.")
 
 # ---------- part 1 ----------
 o = [sec("w-why")] + head(EB1, "개와 고양이 클래스를 따로 만들면 같은 코드를 두 번 적어요", K1)

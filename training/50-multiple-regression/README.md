@@ -24,7 +24,7 @@
 
 | 할 일 | 챕터 |
 | --- | :---: |
-| VS Code 노트북과 커널 고르기 | 터미널과 Git 10강 |
+| VS Code 노트북과 커널 고르기 | 터미널과 Git 11강 |
 | f-string 소수점 `:.2f`, `for` | 파이썬 프로그래밍 2강 |
 | `if` `elif`로 고르기 | 파이썬 프로그래밍 6강 |
 | `import 모듈 as 별명`, `from 모듈 import 이름` | 파이썬 프로그래밍 17강 |
@@ -92,7 +92,7 @@ dependencies = [
 ]
 ```
 
-`dependencies`만 옮겼어요. 버전 숫자는 받은 날에 따라 달라요. seaborn이나 scikit-learn이 없으면 `uv add seaborn matplotlib`, `uv add scikit-learn`을 쳐요. VS Code에서 `multi.ipynb`를 만들고 커널은 `.venv`를 골라요(터미널과 Git 10강).
+`dependencies`만 옮겼어요. 버전 숫자는 받은 날에 따라 달라요. seaborn이나 scikit-learn이 없으면 `uv add seaborn matplotlib`, `uv add scikit-learn`을 쳐요. VS Code에서 `multi.ipynb`를 만들고 커널은 `.venv`를 골라요(터미널과 Git 11강).
 
 ### 2. 불러오기와 글꼴
 

@@ -23,7 +23,7 @@
 ## 시작하기 전에
 
 - 3강의 끝 상태를 써요. `~/next-cafe`에 `/login`, `/api/session`의 `__session` 쿠키(5일), `lib/auth.ts`의 `getUser()`, `/my-orders`와 `components/MyOrders.tsx`(`getDocs`), Firestore `orders` 컬렉션이 있어요.
-- 3강 폴더가 없으면 [1강 실습 0](../117-firebase-intro)처럼 새 앱을 만들고, 그 강의의 시작 파일 대신 이 강의의 [시작 파일](./start/)을 받아 `unzip -o ~/Downloads/120-firebase-realtime-start.zip -d ~/next-cafe`로 덮어써요. 그다음 1강 실습 2와 2강 실습 2의 설치를 하고, 1강 실습 5의 `.env.local` 다섯 줄을 넣고, `node scripts/make-demo-key.mjs`로 연습용 키를 만들어요. 마지막으로 `.env.local`에 `FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099`를 더해요.
+- 3강 폴더가 없으면 [1강 실습 0](../117-firebase-intro)처럼 새 앱을 만들고, 그 강의의 시작 파일 대신 이 강의의 [시작 파일](./start/)을 받아 `unzip -o ~/Downloads/120-firebase-realtime-start.zip -d ~/next-cafe`로 덮어써요. Windows에서 `unzip: command not found`가 나오면 `unzip -o`를 `/c/Windows/System32/tar.exe -xf`로, `-d`를 `-C`로 바꿔 쳐요. 그다음 1강 실습 2와 2강 실습 2의 설치를 하고, 1강 실습 5의 `.env.local` 다섯 줄을 넣고, `node scripts/make-demo-key.mjs`로 연습용 키를 만들어요. 마지막으로 `.env.local`에 `FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099`를 더해요.
 - 새로 설치할 패키지는 없어요. 실습에는 새로 배우는 줄을 싣고, 긴 파일은 이름에 이번 강의를 마친 전체 코드 링크를 달았어요.
 - 에뮬레이터는 끄면 메뉴와 계정, 주문이 모두 사라져요. 실습이 끝날 때까지 켜 둬요.
 - 테스트 계정은 사장님 `owner@example.com`, 손님 `a@example.com`, 직원 `staff@example.com`이에요. 비밀번호는 6자 이상 아무 값이나 넣어요.

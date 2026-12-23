@@ -375,7 +375,7 @@ def build():
     o2, pos, _, _ = scene([C(C_X, n=1), C(C_P, n=2, out=["20"])], s=1.25, toolbar=False, sel="c-p", pre="cv-", x=1180, y=330, right=2100)
     o += o2 + [selbar(28, pos["c-p"][0], pos["c-p"][2], pre="cv-"), '</div>']
     o.append(shine(1, "cv-c-p-box"))
-    W("cover", o, "9강에서 VS Code에 Jupyter를 연결하고 첫 셀을 실행했어요. 이번 챕터는 그 노트북을 손에 익히는 시간이에요. 셀을 실행하는 세 가지 키, 실행 번호 읽는 법, 명령 모드와 편집 모드, Windows와 Mac 단축키를 차례로 봐요.", ("intro", "들어가기"))
+    W("cover", o, "10강에서 VS Code에 Jupyter를 연결하고 첫 셀을 실행했어요. 이번 챕터는 그 노트북을 손에 익히는 시간이에요. 셀을 실행하는 세 가지 키, 실행 번호 읽는 법, 명령 모드와 편집 모드, Windows와 Mac 단축키를 차례로 봐요.", ("intro", "들어가기"))
 
     ORDER.append("toc")   # written last, after page numbers are known
 
@@ -417,17 +417,17 @@ def build():
     o.append(f'<div{PATH(2, "bp-back")} style="position:absolute;left:1067px;top:{y2 - 9:.0f}px;width:18px;height:18px;border-radius:50%;background:{GR};box-shadow:0 0 0 6px rgba(31,138,76,.18)"></div>')
     o.append(p(f"position:absolute;left:1150px;top:{y2 + 34:.0f}px;font-size:26px;font-weight:700;color:{GR}", "결과를 돌려줘요", bi("fade", 2)))
     o.append(caption("값은 파일이 아니라 커널이 기억해요.", 880, left=1330, width=494, size=28, color=SUB, order=2))
-    W("big", o, "노트북에서 셀을 실행하면 코드가 커널로 가요. 커널은 VS Code가 뒤에서 켜 둔 파이썬이에요. 9강에서 고른 .venv의 파이썬이 커널이 돼요. 1번 셀의 x = 10을 실행하면 커널이 x를 기억해요. 2번 셀을 실행하면 커널이 기억한 x로 계산하고, 결과 20을 2번 셀 바로 아래로 돌려줘요. notebook.ipynb 파일에는 코드와 출력이 저장되고, x 같은 값은 커널에만 있어요. 그래서 VS Code를 다시 열면 값을 다시 만들어야 해요.", None)
+    W("big", o, "노트북에서 셀을 실행하면 코드가 커널로 가요. 커널은 VS Code가 뒤에서 켜 둔 파이썬이에요. 10강에서 고른 .venv의 파이썬이 커널이 돼요. 1번 셀의 x = 10을 실행하면 커널이 x를 기억해요. 2번 셀을 실행하면 커널이 기억한 x로 계산하고, 결과 20을 2번 셀 바로 아래로 돌려줘요. notebook.ipynb 파일에는 코드와 출력이 저장되고, x 같은 값은 커널에만 있어요. 그래서 VS Code를 다시 열면 값을 다시 만들어야 해요.", None)
 
     # ---------- ready: what chapter 09 already did ----------
-    o = [sec("ready")] + head("들어가기", "준비는 9강에서 마쳤어요", JP)
-    done = [("Python, Jupyter 확장 설치", "9강 · 25쪽", False), ("uv add --dev ipykernel", "9강 · 26쪽", True), ("커널로 .venv 고르기", "9강 · 27쪽", True)]
+    o = [sec("ready")] + head("들어가기", "준비는 10강에서 마쳤어요", JP)
+    done = [("Python, Jupyter 확장 설치", "10강 · 25쪽", False), ("uv add --dev ipykernel", "10강 · 26쪽", True), ("커널로 .venv 고르기", "10강 · 27쪽", True)]
     for i, (a_, b_, mono) in enumerate(done):
         o.append(hairrow(96, 240 + i * 120, 700, 120,
                          f'<x-icon name="CheckCircle" style="width:44px;height:44px;color:{GR}"></x-icon>'
                          + p(f"flex:1;{'font-family:' + MONO + ';' if mono and a_.startswith('uv') else ''}font-size:30px;font-weight:700;color:{INK}", e(a_))
                          + p(f"font-size:24px;font-weight:700;color:{GRAY};white-space:nowrap", e(b_)), top_line=i > 0))
-    o.append(p(f"position:absolute;left:96px;top:620px;width:700px;font-size:27px;line-height:1.5;color:{SUB}", "하나라도 빠졌으면 9강 슬라이드의 그 쪽부터 따라 해요."))
+    o.append(p(f"position:absolute;left:96px;top:620px;width:700px;font-size:27px;line-height:1.5;color:{SUB}", "하나라도 빠졌으면 10강 슬라이드의 그 쪽부터 따라 해요."))
     # command palette: the one new action on this slide
     o.append(p(f"position:absolute;left:900px;top:236px;font-size:26px;font-weight:700;color:{INK}", "새 노트북 만들기"))
     o.append(f'<div style="position:absolute;left:900px;top:290px;display:flex;flex-direction:row;align-items:center;gap:18px">'
@@ -440,8 +440,8 @@ def build():
     o.append(p(f"position:absolute;left:900px;top:760px;width:924px;font-size:27px;line-height:1.5;color:{SUB}", "열린 노트북을 hello-uv 폴더에 저장하고, 오른쪽 위 커널이 .venv인지 봐요.", bi("fade", 2)))
     o.append(cursor_off(2))
     o.append(f'<div style="position:absolute;left:96px;top:880px;width:1728px;height:1.5px;background:{HAIR}"></div>')
-    o.append(caption("이번 챕터는 9강에서 만든 hello-uv 폴더를 VS Code로 열고 시작해요.", 910, size=30))
-    W("ready", o, "9강의 7파트에서 확장 두 개를 설치하고, uv add --dev ipykernel로 커널 패키지를 넣고, 노트북 커널로 .venv를 골랐어요. 이 세 가지가 끝나야 셀이 실행돼요. 새 노트북은 9강처럼 탐색기에서 notebook.ipynb 파일을 만들어도 되고, 명령 팔레트에서 Create: New Jupyter Notebook을 골라도 돼요. 명령 팔레트로 만들면 이름 없는 노트북이 열려서, 저장할 때 hello-uv 폴더 안에 이름을 붙여요. 새로 만들면 커널을 다시 골라야 할 수 있어요. 메뉴 글자는 VS Code 버전에 따라 조금 달라요.")
+    o.append(caption("이번 챕터는 10강에서 만든 hello-uv 폴더를 VS Code로 열고 시작해요.", 910, size=30))
+    W("ready", o, "10강의 7파트에서 확장 두 개를 설치하고, uv add --dev ipykernel로 커널 패키지를 넣고, 노트북 커널로 .venv를 골랐어요. 이 세 가지가 끝나야 셀이 실행돼요. 새 노트북은 10강처럼 탐색기에서 notebook.ipynb 파일을 만들어도 되고, 명령 팔레트에서 Create: New Jupyter Notebook을 골라도 돼요. 명령 팔레트로 만들면 이름 없는 노트북이 열려서, 저장할 때 hello-uv 폴더 안에 이름을 붙여요. 새로 만들면 커널을 다시 골라야 할 수 있어요. 메뉴 글자는 VS Code 버전에 따라 조금 달라요.")
 
     # ---------- smallest run: Shift+Enter ----------
     o = [sec("first")] + head("들어가기", "Shift+Enter 한 번이면 셀이 실행돼요", JP)
@@ -454,7 +454,7 @@ def build():
     o += lead(1, "c-x-n", "실행한 순서대로 번호가 붙어요", side="l", edge=640)
     o += lead(2, "o-20", "결과는 셀 바로 아래에 나와요", side="l", edge=640)
     o.append(keycard(96, 720, 544, "Shift+Enter", "Shift+Enter", "실행하고 다음 셀로 내려가요.<br>Windows와 Mac이 같아요."))
-    W("first", o, "가장 많이 쓰는 키부터 눌러 봐요. 1번 셀을 고른 채 Shift+Enter를 치면 셀이 실행되고 [1] 번호가 붙어요. x = 10은 값을 기억만 해서 출력이 없어요. 파란 막대는 2번 셀로 내려가요. 한 번 더 치면 2번 셀이 실행되고 결과 20이 셀 바로 아래에 나와요. 마지막 셀에서 치면 아래에 빈 셀을 하나 만들어 줘요. 9강에서 첫 셀을 실행할 때 쓴 키예요. 출력은 tools/run_nb.py로 hello-uv 커널에서 실제로 실행한 결과예요.", None)
+    W("first", o, "가장 많이 쓰는 키부터 눌러 봐요. 1번 셀을 고른 채 Shift+Enter를 치면 셀이 실행되고 [1] 번호가 붙어요. x = 10은 값을 기억만 해서 출력이 없어요. 파란 막대는 2번 셀로 내려가요. 한 번 더 치면 2번 셀이 실행되고 결과 20이 셀 바로 아래에 나와요. 마지막 셀에서 치면 아래에 빈 셀을 하나 만들어 줘요. 10강에서 첫 셀을 실행할 때 쓴 키예요. 출력은 tools/run_nb.py로 hello-uv 커널에서 실제로 실행한 결과예요.", None)
 
     # ---------- part 1: the notebook screen ----------
     EB1 = "1. 노트북 화면 읽기"
@@ -473,7 +473,7 @@ def build():
         o.append(spot(i, target=tid, pad=10, r=12))
         o += lead(i, tid, text, z=41, **kw)
     o.append(spot_off(6))
-    W("screen", o, "VS Code에서 노트북을 열면 보이는 화면을 단순하게 그렸어요. 오른쪽 위는 커널 이름이에요. 9강에서 고른 .venv가 보여야 해요. 위쪽 줄에는 셀을 더하는 + Code, + Markdown과 전체 실행, 다시 시작 버튼이 있어요. 셀 왼쪽의 파란 막대는 지금 고른 셀이에요. 대괄호 숫자는 몇 번째로 실행했는지 보여 줘요. 실행하지 않은 셀은 비어 있어요. 출력은 셀 바로 아래에 붙어요. 맨 아래 칸은 글을 적는 마크다운 셀이에요. 실제 화면은 VS Code 버전과 테마에 따라 색과 글자가 조금 달라요.", ("screen", "노트북 화면 읽기"))
+    W("screen", o, "VS Code에서 노트북을 열면 보이는 화면을 단순하게 그렸어요. 오른쪽 위는 커널 이름이에요. 10강에서 고른 .venv가 보여야 해요. 위쪽 줄에는 셀을 더하는 + Code, + Markdown과 전체 실행, 다시 시작 버튼이 있어요. 셀 왼쪽의 파란 막대는 지금 고른 셀이에요. 대괄호 숫자는 몇 번째로 실행했는지 보여 줘요. 실행하지 않은 셀은 비어 있어요. 출력은 셀 바로 아래에 붙어요. 맨 아래 칸은 글을 적는 마크다운 셀이에요. 실제 화면은 VS Code 버전과 테마에 따라 색과 글자가 조금 달라요.", ("screen", "노트북 화면 읽기"))
 
     o = [sec("kinds")] + head(EB1, "셀은 코드 셀과 마크다운 셀 두 가지예요", BL)
     w_, top = window(96, 214, 1728, toolbar=False)
@@ -656,7 +656,7 @@ def build():
     o.append(spot(1, target="cp-mem", pad=6, r=14))
     o.append(spot_off(2))
     o.append(caption("파이썬 프로그래밍 1강부터는 노트북 셀에서 실습해요.", 900, size=28, color=SUB, order=2))
-    W("compare", o, "9강에서 배운 uv run main.py와 노트북을 나란히 놓았어요. 파일은 실행할 때마다 맨 위부터 끝까지 돌고, 끝나면 값이 사라져요. 노트북은 셀 하나씩 실행하고, 값은 커널이 계속 기억해요. 그래서 하나씩 시험해 보며 배울 때는 노트북이 편하고, 다 만든 프로그램을 돌릴 때는 파일이 편해요. 파이썬 프로그래밍 1강부터는 hello-uv 노트북에서 실습해요.", ("compare", "파일 실행과 비교하고 막힐 때 보기"))
+    W("compare", o, "10강에서 배운 uv run main.py와 노트북을 나란히 놓았어요. 파일은 실행할 때마다 맨 위부터 끝까지 돌고, 끝나면 값이 사라져요. 노트북은 셀 하나씩 실행하고, 값은 커널이 계속 기억해요. 그래서 하나씩 시험해 보며 배울 때는 노트북이 편하고, 다 만든 프로그램을 돌릴 때는 파일이 편해요. 파이썬 프로그래밍 1강부터는 hello-uv 노트북에서 실습해요.", ("compare", "파일 실행과 비교하고 막힐 때 보기"))
 
     o = [sec("err-md")] + head(EBC, "설명 글을 코드 셀에 적으면 SyntaxError가 나요", TEAL)
     o2, pos, _, G = scene([C(C_X, n=1), {"id": "c-bad", "lines": ["오늘 배운 것"], "n": 2, "out": [SYN_ERR], "err": True, "oids": ["o-syn"]}], s=1.45, toolbar=False, sel="c-bad")
@@ -686,7 +686,7 @@ def build():
                          + p(f"width:520px;flex:none;font-size:26px;color:{SUB}", e(a_))
                          + p(f"flex:1;font-size:28px;font-weight:700;color:{INK};white-space:nowrap", e(cmd))))
     o.append('</div>')
-    W("trouble", o, "첫 두 줄은 모드를 헷갈려서 나요. 셀 테두리와 커서로 지금 모드를 봐요. 한글 입력 상태에서는 명령 모드 글자 키가 먹지 않을 수 있어서 한/영 키로 영문으로 바꿔요. NameError는 Restart 장에서, SyntaxError는 바로 앞 장에서 본 오류예요. 셀이 끝나지 않으면 셀 왼쪽에 도는 표시가 계속 보여요. Mac 실행 키는 다른 프로그램의 Jupyter와 VS Code 기본 설정이 다른 곳이에요. 커널이 .venv가 아니라서 나는 ModuleNotFoundError는 9강의 31쪽을 봐요.")
+    W("trouble", o, "첫 두 줄은 모드를 헷갈려서 나요. 셀 테두리와 커서로 지금 모드를 봐요. 한글 입력 상태에서는 명령 모드 글자 키가 먹지 않을 수 있어서 한/영 키로 영문으로 바꿔요. NameError는 Restart 장에서, SyntaxError는 바로 앞 장에서 본 오류예요. 셀이 끝나지 않으면 셀 왼쪽에 도는 표시가 계속 보여요. Mac 실행 키는 다른 프로그램의 Jupyter와 VS Code 기본 설정이 다른 곳이에요. 커널이 .venv가 아니라서 나는 ModuleNotFoundError는 10강의 31쪽을 봐요.")
 
     # ---------- part 5: real notes written in a notebook ----------
     EBM = "5. 노트북에 수업 내용 정리하기"
@@ -796,7 +796,7 @@ def build():
                     ("노트북에서 찾기", "", "Ctrl+F", "Cmd+F"), ("노트북 저장", "", "Ctrl+S", "Cmd+S"), ("명령 팔레트", "", "Ctrl+Shift+P", "Cmd+Shift+P"),
                     ("확장 화면 열기", "", "Ctrl+Shift+X", "Cmd+Shift+X")], rid_prefix="ke")
     o.append(caption("Windows의 Ctrl은 Mac에서 Cmd예요.", 948, size=28, color=SUB))
-    W("keys-edit", o, "셀 안에서 코드를 고칠 때는 VS Code의 보통 편집 키를 그대로 써요. 주석 키는 줄 앞에 #을 붙였다 뗐다 해요. 여러 줄을 고르고 누르면 한 번에 바뀌어요. 노트북은 저장해야 출력까지 .ipynb 파일에 남아요. 탭 이름 옆에 동그라미가 있으면 아직 저장하지 않은 거예요. 명령 팔레트는 메뉴를 몰라도 이름으로 기능을 찾는 창이에요. 확장 화면 키는 9강에서 Jupyter 확장을 설치할 때 쓴 키예요.")
+    W("keys-edit", o, "셀 안에서 코드를 고칠 때는 VS Code의 보통 편집 키를 그대로 써요. 주석 키는 줄 앞에 #을 붙였다 뗐다 해요. 여러 줄을 고르고 누르면 한 번에 바뀌어요. 노트북은 저장해야 출력까지 .ipynb 파일에 남아요. 탭 이름 옆에 동그라미가 있으면 아직 저장하지 않은 거예요. 명령 팔레트는 메뉴를 몰라도 이름으로 기능을 찾는 창이에요. 확장 화면 키는 10강에서 Jupyter 확장을 설치할 때 쓴 키예요.")
 
     # ---------- summary ----------
     o = [f'<section id="cheatsheet" data-transition="fade" style="background:{BG};color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
@@ -817,8 +817,8 @@ def build():
              f'<b>패키지는 터미널에서 <span style="font-family:{MONO};color:{TEAL}">uv add 패키지</span></b> ' + sub("알림의 Install 버튼은 쓰지 않아요.")]
     o.append(f'<div style="position:absolute;left:96px;top:660px;width:1728px;border-top:3px solid {INK};padding-top:26px;display:flex;flex-direction:column;gap:14px">'
              + "".join(p(f"font-size:30px;font-weight:400;line-height:1.4;color:{INK}", r) for r in rules) + '</div>')
-    o.append(p(f"position:absolute;left:96px;top:880px;width:1728px;font-size:26px;color:{SUB}", "다음 11강에서는 터미널에서 GitHub을 다루는 gh를 배워요. 파이썬 프로그래밍은 1강부터 이 노트북에서 실습해요."))
-    W("cheatsheet", o, "노트북에서 매일 쓰는 키는 이 여섯 개예요. 실행은 Shift+Enter 하나로 시작해도 충분해요. 결과가 이상하면 Restart 뒤 Run All로 위에서부터 다시 실행해요. 노트북에서 쓸 패키지도 9강에서 배운 대로 터미널에서 uv add로 넣어요. VS Code 알림의 Install 버튼은 pip로 넣어서 쓰지 않아요.")
+    o.append(p(f"position:absolute;left:96px;top:880px;width:1728px;font-size:26px;color:{SUB}", "다음 12강에서는 터미널에서 GitHub을 다루는 gh를 배워요. 파이썬 프로그래밍은 1강부터 이 노트북에서 실습해요."))
+    W("cheatsheet", o, "노트북에서 매일 쓰는 키는 이 여섯 개예요. 실행은 Shift+Enter 하나로 시작해도 충분해요. 결과가 이상하면 Restart 뒤 Run All로 위에서부터 다시 실행해요. 노트북에서 쓸 패키지도 10강에서 배운 대로 터미널에서 uv add로 넣어요. VS Code 알림의 Install 버튼은 pip로 넣어서 쓰지 않아요.")
 
     # ---------- toc (page numbers from ORDER) ----------
     page = {sid: i + 1 for i, sid in enumerate(ORDER)}
@@ -840,7 +840,7 @@ def build():
     t.append(p(f"position:absolute;left:96px;top:960px;width:1728px;font-size:26px;color:{SUB}",
                f"{page['why']}–{page['first']}쪽은 노트북이 왜 필요한지와 첫 실행, {page['cheatsheet']}쪽은 한 장 요약이에요."))
     with open(os.path.join(OUT, "toc.html"), "w") as f:
-        f.write("\n".join(t) + f"\n<aside>{e('9강에서 만든 hello-uv 폴더와 notebook.ipynb를 그대로 써요. 들어가기에서 노트북이 왜 필요한지 보고 첫 셀을 실행해요. 1파트는 화면을 읽는 법, 2파트부터 직접 키를 눌러 봐요. 5파트는 변수 이름 규칙과 자료형을 노트북에 정리해요. 6파트 표는 수업 중에 옆에 띄워 두고 봐도 돼요.')}</aside>\n</section>\n")
+        f.write("\n".join(t) + f"\n<aside>{e('10강에서 만든 hello-uv 폴더와 notebook.ipynb를 그대로 써요. 들어가기에서 노트북이 왜 필요한지 보고 첫 셀을 실행해요. 1파트는 화면을 읽는 법, 2파트부터 직접 키를 눌러 봐요. 5파트는 변수 이름 규칙과 자료형을 노트북에 정리해요. 6파트 표는 수업 중에 옆에 띄워 두고 봐도 돼요.')}</aside>\n</section>\n")
 
     deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-10-30T05:00:00Z"}, "lists": "css", "title": "Jupyter 노트북 사용하기", "order": ORDER,
             "sections": SECTIONS,

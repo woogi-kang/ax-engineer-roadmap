@@ -227,7 +227,7 @@ node ../tools/export.js slides tool-calling-slides.pdf
 ```
 
 - `convert_function_to_tool`은 `ollama` 0.6.5의 안쪽 함수(`ollama._utils`)예요. 버전이 바뀌면 `schema.py`를 먼저 확인해요.
-- 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Ollama 라이브러리 대신 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`(같은 Qwen3 4B Instruct 2507 Q4_K_M GGUF)이에요. Mac에서 라이브러리 모델로 다시 돌리면 답 글자가 조금 다를 수 있어요.
+- 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Ollama 라이브러리 대신 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`(같은 Qwen3 4B Instruct 2507 Q4_K_M GGUF)이에요. Mac에서 라이브러리 모델로 다시 돌리면 답 글자가 조금 다를 수 있어요. M1 Max에서는 고른 도구와 인자가 모두 같았고, 도구 없이 물은 라떼 값(`153-04.txt`)만 4,000원이 아니라 4,500원이었어요(2026-12-23). 메뉴판을 보지 않고 맞힌 값이에요.
 - 클라우드 API(Claude, OpenAI)의 도구 호출 모양, 스트리밍 중 도구 호출, 병렬 실행, 도구 결과를 구조화 출력으로 받기는 1강에서 다루지 않아요. 같은 생각을 앱마다 다시 짜야 하는 불편이 2강 MCP의 출발점이에요.
 - "현업에서는" 링크: /ax/tool-calling
 

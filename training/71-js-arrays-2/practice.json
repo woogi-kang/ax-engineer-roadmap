@@ -134,7 +134,8 @@
       "expect": [
         "0",
         "TypeError: Reduce of empty array with no initial value"
-      ]
+      ],
+      "diff": "둘째 줄 오류 문구는 브라우저마다 조금 달라요. Safari는 reduce를 소문자로 적어요."
     },
     {
       "id": "p6c1",

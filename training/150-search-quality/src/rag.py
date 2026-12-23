@@ -40,8 +40,10 @@ def answer(conn, question: str) -> tuple[Answer, list[str]]:
         model=MODEL,
         messages=[{"role": "user", "content": build_prompt(question, rows)}],
         format=Answer.model_json_schema(),
-        options={"temperature": 0, "seed": 7},
+        options={"temperature": 0, "seed": 7, "num_predict": 500},
     )
+    if response.done_reason == "length":  # 같은 글자를 되풀이하면 500토큰에서 잘려요
+        return Answer(answer=NOT_FOUND, sources=[]), ["답이 끝나지 않아 500토큰에서 잘랐어요"]
     result = Answer.model_validate_json(response.message.content)
     given = [f"{source}#{no}" for source, no, content, distance in rows]
     return result, check(result, given)

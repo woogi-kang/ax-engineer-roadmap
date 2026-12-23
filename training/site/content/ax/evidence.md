@@ -166,7 +166,7 @@ P1 기준의 ‘20개’는 사례 수만 세지 않아요. 출처가 충돌하�
 - (가)와 (나)는 ACL의 효과를 보는 짝이에요. `staff`에서는 사내 계약 기준이 차단돼 지체상금률 대조가 보류되고, `legal`에서는 `0.15% > 0.10%` 충돌이 떠요. 두 화면의 ‘권한 없는 문서 N건 차단’ 숫자를 함께 옮겨요.
 - (다)는 최신본 관리를 봐요. v2.1을 켜면 v2.0이 제외되고 지체상금률 판정이 바뀌어요. 끄면 v2.0으로 돌아와요. 감사 로그에 켜고 끈 줄이 각각 남는지 확인해요.
 - (라)는 P2의 ‘권한 없는 승인’ 시험이에요. 차단 문구와 로그 줄이 근거예요.
-- (마)는 실패로 기록할 항목이에요. 브라우저 워크벤치는 승인 뒤 문서가 바뀌어도 보고서 상태를 그대로 둬요. 승인한 뒤 반려를 다시 누를 수 있는지도 시험해 두면 P2의 ‘승인 상태 전이’와 ‘오래된 데이터’ 기준을 시험한 근거가 돼요.
+- (마)는 실패로 기록할 항목이에요. 브라우저 워크벤치는 승인 뒤 문서가 바뀌어도 보고서 상태를 그대로 둬요. 승인한 뒤에는 승인과 반려 버튼이 사라지고 `새 초안 만들기`만 남아요. 이 화면까지 옮겨 두면 P2의 ‘승인 상태 전이’와 ‘오래된 데이터’ 기준을 시험한 근거가 돼요.
 
 최초 평가는 이런 표로 적어요. (라)와 (마)를 2026-12-22에 브라우저에서 돌려 나온 값이에요.
 
@@ -226,9 +226,9 @@ P1 기준의 ‘20개’는 사례 수만 세지 않아요. 출처가 충돌하�
 
 1. 저장소 루트에서 `pytest skills/tests capstone/tests`를 돌리고 마지막 요약 줄을 그대로 증거 문서에 붙여요. 이 결과는 기술 메커니즘 연습 기록이라 P단계 통과 근거 칸에는 넣지 않아요.
 2. `cd capstone && uvicorn app.main:app --reload --port 8000`으로 서버를 켜고 `http://127.0.0.1:8000/docs`에서 Tier 1의 (나)와 (라)에 해당하는 요청을 보내요. 교차 검토는 `POST /api/review`, 초안은 `POST /api/reports`, 승인·반려는 `POST /api/reports/{report_id}/decision`이에요. `capstone/sample_data/`에는 시방서 v2.1 샘플이 없어요. (다)와 (마)를 돌리려면 개정본을 만들어 `POST /api/documents/upload`로 올려야 해요. 하지 않았다면 미확인으로 남겨요. `staff`가 보낸 승인 요청은 403으로 막혀요. 브라우저 화면과 달리 이 시도는 감사 로그에 남지 않으니 403 응답 본문을 근거로 붙여요. 그다음 `GET /api/audit-logs`를 `role=legal`로 불러 응답을 붙여요. `CROSS_REVIEW_QUERY` 줄의 `public_api_mode`, `excluded_superseded`, `excluded_by_acl`, `high_findings`가 2절의 어느 칸에 들어가는지 적어요.
-3. `capstone/app/report_service.py`의 `decide_report()`를 읽어요. 결정 전에 무엇을 확인하는지 적고, 이미 `APPROVED`나 `REJECTED`인 보고서를 다시 결정할 때 막는 검사가 있는지 찾아요. 없다면 어느 줄 앞에 넣을지 짚어요.
-4. 같은 함수의 `add_audit_log()` 호출에서 `detail`에 담기는 값을 확인해요. P2의 “수정과 거절 이유가 다음 평가에 반영된다”와 “승인 기록만으로 누가 무엇을 허용했는지 재구성할 수 있다”를 채우려면 무엇이 더 필요한지 적어요. 이유를 받으려면 `capstone/app/main.py`의 `ReportDecisionPayload`도 바꿔야 해요. 보고서가 어느 문서 버전으로 만들어졌는지 남길 위치도 함께 정해요. 권한이 없어 막힌 승인 시도까지 남기려면 어디에 기록할지도 적어요. 지금은 로그를 남기기 전에 `PermissionError`로 끝나요.
-5. `capstone/tests/test_workbench.py`에서 `test_report_generation_hitl_approval_and_hwpx_download`와 `test_rbac_blocks_unauthorized_audit_logs_and_restricted_reports`를 읽어요. 3·4번을 고치면 영향받을 단언(assert)을 골라 적어요. 역할을 `X-AX-Role` 헤더로 받는다는 점은 증거 문서의 미확인 목록에 “운영 인증(SSO/OIDC) 미연동”으로 옮겨요.
+3. `capstone/app/report_service.py`의 `decide_report()`와 여기서 부르는 `capstone/app/db.py`의 `deciding_report()`를 읽어요. 결정 전에 무엇을 확인하는지 차례로 적고, 이미 `APPROVED`나 `REJECTED`인 보고서를 다시 결정하면 어디에서 막히는지 찾아요. 두 사람이 같은 `DRAFT`를 보고 동시에 결정을 보내도 하나만 남는 이유도 적어요.
+4. `decide_report()`의 `add_audit_log()` 호출에서 `detail`에 담기는 값을 확인해요. P2의 “수정과 거절 이유가 다음 평가에 반영된다”와 “승인 기록만으로 누가 무엇을 허용했는지 재구성할 수 있다”를 채우려면 무엇이 더 필요한지 적어요. 이유를 받으려면 `capstone/app/main.py`의 `ReportDecisionPayload`도 바꿔야 해요. 보고서가 어느 문서 버전으로 만들어졌는지 남길 위치도 함께 정해요. 권한이 없어 막힌 승인 시도까지 남기려면 어디에 기록할지도 적어요. 지금은 로그를 남기기 전에 `PermissionError`로 끝나요.
+5. `capstone/tests/test_workbench.py`에서 `test_report_generation_hitl_approval_and_hwpx_download`와 `test_rbac_blocks_unauthorized_audit_logs_and_restricted_reports`를 읽어요. 4번대로 고치면 영향받을 단언(assert)을 골라 적어요. 역할을 `X-AX-Role` 헤더로 받는다는 점은 증거 문서의 미확인 목록에 “운영 인증(SSO/OIDC) 미연동”으로 옮겨요.
 
 <details>
 <summary>풀이 확인하기</summary>
@@ -237,7 +237,7 @@ P1 기준의 ‘20개’는 사례 수만 세지 않아요. 출처가 충돌하�
 
 **1. 요약 줄**
 
-`33 passed`가 나와요. 뒤에 붙는 경고 수와 시간은 컴퓨터마다 달라요.
+`39 passed`가 나와요. 뒤에 붙는 경고 수와 시간은 컴퓨터마다 달라요.
 
 **2. 네 값이 들어갈 칸**
 
@@ -252,9 +252,15 @@ P1 기준의 ‘20개’는 사례 수만 세지 않아요. 출처가 충돌하�
 
 **3. `decide_report()`가 확인하는 것**
 
-보고서가 있는지(404), 승인할 수 있는 역할인지(403), 결정 값이 `APPROVED`나 `REJECTED`인지(400)를 차례로 봐요. 이미 결정한 보고서를 막는 검사는 없어요. `exec`로 승인한 보고서에 `legal`로 반려를 보내면 200이 오고 상태가 `REJECTED`로 바뀌어요.
+보고서가 있는지(404), 승인할 수 있는 역할인지(403), 결정 값이 `APPROVED`나 `REJECTED`인지(400), 보고서가 아직 `DRAFT`인지(400)를 차례로 봐요. `exec`로 승인한 보고서에 `legal`로 반려를 보내면 400과 함께 이 문구가 와요.
 
-검사는 `status_label = …` 줄 앞에 넣어요. 그 아래부터 HWPX 파일을 새로 만드니 더 늦으면 파일이 먼저 바뀌어요. `report["status"]`가 `DRAFT`가 아니면 `ValueError`를 내게 하면 두 번째 결정은 400으로 막혀요.
+```text
+초안(DRAFT) 상태의 보고서만 승인하거나 반려할 수 있습니다. 현재 상태: APPROVED
+```
+
+마지막 검사는 `deciding_report()`의 `UPDATE`에 있어요. `WHERE id = ? AND status = 'DRAFT'`가 상태를 확인하면서 바꾸니, 두 사람이 동시에 보내도 한쪽만 1행을 바꿔요. 다른 쪽은 0행이라 `ValueError`로 끝나요. 「[워크플로우 설계](/ax/workflow/)」의 조건부 UPDATE와 같은 방법이에요.
+
+HWPX 파일은 상태를 바꾼 쪽만 만들어요. 상태를 바꾸기 전에 만들면, 두 사람이 모두 승인을 눌렀을 때 늦은 쪽이 같은 이름의 파일을 자기 이름으로 덮어쓸 수 있어요.
 
 **4. `detail`에 더 필요한 것**
 
@@ -262,7 +268,7 @@ P1 기준의 ‘20개’는 사례 수만 세지 않아요. 출처가 충돌하�
 
 **5. 영향을 받을 단언**
 
-3번 검사만 넣으면 기존 시험은 모두 통과해요. 같은 보고서를 두 번 결정하는 시험이 없어서예요. 새 시험을 하나 더해요. 4번의 `reason`을 꼭 적는 칸으로 만들면 `test_report_generation_hitl_approval_and_hwpx_download`가 실패해요. 요청에 이유가 없어 403보다 먼저 422가 오니 `assert denied.status_code == 403`에서 멈춰요. 그 아래 승인 요청에도 이유를 넣어야 해요. `test_rbac_blocks_unauthorized_audit_logs_and_restricted_reports`는 결정 요청을 보내지 않아 그대로 통과해요.
+4번의 `reason`을 꼭 적는 칸으로 만들면 `test_report_generation_hitl_approval_and_hwpx_download`가 실패해요. 요청에 이유가 없어 403보다 먼저 422가 오니 `assert denied.status_code == 403`에서 멈춰요. 그 아래 승인 요청에도 이유를 넣어야 해요. 승인·반려 상태를 보는 다른 시험도 같은 까닭으로 실패해요. 이 시험들은 `_decide()` 함수로 요청을 보내니 그 함수에 이유를 한 번만 넣으면 돼요. `test_rbac_blocks_unauthorized_audit_logs_and_restricted_reports`는 결정 요청을 보내지 않아 그대로 통과해요.
 
 </details>
 

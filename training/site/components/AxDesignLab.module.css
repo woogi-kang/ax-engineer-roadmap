@@ -154,6 +154,7 @@
 .assumptions[open] summary::before { transform: rotate(90deg); }
 .assumptions summary:hover { color: var(--ink); }
 .lab .assumptions p { margin: 0 0 8px; }
+.assumptions a { color: var(--ac); text-decoration: underline; text-underline-offset: 3px; }
 
 @container (max-width: 560px) {
   .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }

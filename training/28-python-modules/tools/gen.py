@@ -966,14 +966,14 @@ for i, (f_, d_, c_, b_, who, wc) in enumerate(FILES2):
 o.append('</div>')
 for i, (f_, d_, c_, b_, who, wc) in enumerate(FILES2):
     o.append(p(f"position:absolute;left:{FXX + 500}px;top:{BY0 + i * 116 + 28}px;font-family:{MONO};font-size:28px;font-weight:700;color:#FFFFFF;background:{wc};border-radius:22px;padding:4px 22px", who, at(4, "fade") + DELAY(i * 100)))
-RS = [("찾기", "상품을 고칠 땐 product.py만 열어요. 139줄을 뒤지지 않아요", K4), ("같이 쓰기", "Product 하나를 cart.py와 main.py가 import해서 같이 써요. 복사하지 않아요", K4), ("나눠 일하기", "터미널과 Git 6강처럼 여럿이 일할 때 각자 다른 파일을 고쳐서 충돌이 줄어요", K4)]
+RS = [("찾기", "상품을 고칠 땐 product.py만 열어요. 139줄을 뒤지지 않아요", K4), ("같이 쓰기", "Product 하나를 cart.py와 main.py가 import해서 같이 써요. 복사하지 않아요", K4), ("나눠 일하기", "터미널과 Git 7강처럼 여럿이 일할 때 각자 다른 파일을 고쳐서 충돌이 줄어요", K4)]
 for i, (t_, d_, c_) in enumerate(RS):
     o.append(f'<div{at(2 + i)}{DIM("mw")} style="position:absolute;left:{96 + i * 592}px;top:640px;width:552px;height:300px;display:flex;flex-direction:column;gap:14px;border-top:4px solid {c_};padding-top:22px">'
              + '<div style="display:flex;flex-direction:row;align-items:center;gap:16px">' + num(i + 1, c_, 36) + p(f"font-size:34px;font-weight:700;color:{INK}", e(t_)) + '</div>'
              + p(f"font-size:28px;line-height:1.5;color:{INK}", e(d_)) + '</div>')
 o.append(pulse(3, "mw-0"))
 o.append(caption("나눈 파일은 import로 다시 이어서 써요.", 950, 5))
-W("m-why", o, "파일을 나누는 이유는 세 가지예요. 첫째, 찾기 쉬워요. 상품 코드를 고칠 땐 product.py만 열면 되고, 139줄짜리 한 파일을 뒤지지 않아도 돼요. 둘째, 같이 쓸 수 있어요. Product는 cart.py에서도 main.py에서도 필요한데, 복사해 붙이지 않고 import로 불러 써요. 복사해 두면 고칠 때 두 곳을 다 고쳐야 해요. 셋째, 나눠 일하기 좋아요. 터미널과 Git 6강의 팀 레포처럼 kim은 product.py, lee는 cart.py를 맡으면 같은 줄을 동시에 고칠 일이 줄어서 충돌이 덜 나요.", ("p4", "모듈과 import"))
+W("m-why", o, "파일을 나누는 이유는 세 가지예요. 첫째, 찾기 쉬워요. 상품 코드를 고칠 땐 product.py만 열면 되고, 139줄짜리 한 파일을 뒤지지 않아도 돼요. 둘째, 같이 쓸 수 있어요. Product는 cart.py에서도 main.py에서도 필요한데, 복사해 붙이지 않고 import로 불러 써요. 복사해 두면 고칠 때 두 곳을 다 고쳐야 해요. 셋째, 나눠 일하기 좋아요. 터미널과 Git 7강의 팀 레포처럼 kim은 product.py, lee는 cart.py를 맡으면 같은 줄을 동시에 고칠 일이 줄어서 충돌이 덜 나요.", ("p4", "모듈과 import"))
 
 o = [sec("m-file")] + head(EB4, "파일 하나가 모듈 하나예요. 이름은 .py를 뺀 부분이에요", K4)
 for i, (f_, c_, b_) in enumerate([("product", CP, CPBG), ("cart", CC, CCBG), ("coupon", CU, CUBG)]):
@@ -981,7 +981,7 @@ for i, (f_, c_, b_) in enumerate([("product", CP, CPBG), ("cart", CC, CCBG), ("c
     o.append(p(f"position:absolute;left:96px;top:{y}px;font-family:{MONO};font-size:48px;font-weight:700;line-height:1.4;color:{c_};white-space:pre", e(f_) + f'<span{MARK(1)} style="color:#B8BDC7;text-decoration:line-through;text-decoration-thickness:4px">.py</span>'))
     o.append(harrow(560, y + 22, 120, "#C9CED8", WIPE(2)))
     o.append(p(f"position:absolute;left:720px;top:{y}px;font-family:{MONO};font-size:48px;font-weight:700;line-height:1.4;color:{INK};white-space:pre", "import " + f'<span style="color:{c_}">{e(f_)}</span>', at(2, "fade") + DELAY(200)))
-o.append(p(f"position:absolute;left:96px;top:{T + 470}px;font-size:28px;font-weight:700;color:{SUB}", "터미널과 Git 9강에서 본 import도 같은 문법이에요", at(3, "fade")))
+o.append(p(f"position:absolute;left:96px;top:{T + 470}px;font-size:28px;font-weight:700;color:{SUB}", "터미널과 Git 10강에서 본 import도 같은 문법이에요", at(3, "fade")))
 o.append(p(f"position:absolute;left:96px;top:{T + 520}px;font-family:{MONO};font-size:40px;font-weight:700;line-height:1.4;color:{INK};white-space:pre", "import fastapi", at(3)))
 o.append(tag(520, T + 548, "uv add로 받아 온 남의 모듈", GRAY, 3, size=28))
 o.append(f'<div{at(4)} style="position:absolute;left:1240px;top:{T + 20}px;width:584px;display:flex;flex-direction:column;gap:18px;border-left:4px solid {K4};padding-left:30px">'
@@ -991,7 +991,7 @@ o.append(f'<div{at(4)} style="position:absolute;left:1240px;top:{T + 20}px;width
          + p(f"font-size:28px;line-height:1.5;color:{INK}", "띄어쓰기와 -는 쓸 수 없어요.")
          + p(f"font-family:{MONO};font-size:30px;font-weight:700;color:{RED};text-decoration:line-through", "shop-cart.py") + '</div>')
 o.append(caption("실행한 파일과 같은 폴더에 있는 모듈은 이름만 적으면 찾아요.", 950, 5))
-W("m-file", o, "파이썬 파일 하나를 모듈이라고 불러요. 모듈 이름은 파일 이름에서 .py를 뺀 부분이에요. product.py는 product 모듈이라서 import product로 불러요. 터미널과 Git 9강에서 uv add fastapi 뒤에 import fastapi를 쳤던 것도 같은 문법이에요. 그때는 남이 만든 모듈을 받아 왔고, 오늘은 내가 만든 파일을 불러요. import 뒤에는 변수 이름처럼 적어야 해서, 파일 이름은 영문 소문자와 밑줄로 지어요. 띄어쓰기나 -가 들어간 파일은 import할 수 없어요.")
+W("m-file", o, "파이썬 파일 하나를 모듈이라고 불러요. 모듈 이름은 파일 이름에서 .py를 뺀 부분이에요. product.py는 product 모듈이라서 import product로 불러요. 터미널과 Git 10강에서 uv add fastapi 뒤에 import fastapi를 쳤던 것도 같은 문법이에요. 그때는 남이 만든 모듈을 받아 왔고, 오늘은 내가 만든 파일을 불러요. import 뒤에는 변수 이름처럼 적어야 해서, 파일 이름은 영문 소문자와 밑줄로 지어요. 띄어쓰기나 -가 들어간 파일은 import할 수 없어요.")
 
 o = [sec("m-import")] + head(EB4, "import product는 모듈을 통째로 불러와요", K4)
 MI = code_lines("import", "main.py")

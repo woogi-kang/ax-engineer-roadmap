@@ -386,14 +386,14 @@ P1, P2, P3, P4, P5 = (f"{i} · {t}" for i, (t, c) in enumerate(PARTS, 1))
 # ======================================================================================
 CUR[0] = "cover"
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px;overflow:hidden">',
-       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 터미널과 Git 17강</p>',
+       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 터미널과 Git 18강</p>',
        f'<h1{SLAM(1)} style="width:760px;font-size:100px;font-weight:900;line-height:1.15;color:#F6F5F1">푸시한 커밋<br>되돌리기</h1>',
        '<p style="width:760px;font-size:40px;line-height:1.4;color:#BFC6D4">지우지 말고,<br>되돌리는 커밋을 하나 더 올려요</p>']
 cl = C("noedit", 0)
 cov.append(term(cl, 980, 380, 844, size=24, tid="cov-term", extra="background:#262D3A"))
 check_real(cl, "noedit")
 cov.append(shine(2, "cov-term"))
-W("cover", cov, "push한 커밋을 되돌리는 방법을 모은 챕터예요. 2강에서 revert를 한 번 쳐 봤고, 6강 케이스 8에서 push 전이면 reset으로 고친다고 배웠어요. 6강은 이미 push했다면 팀에 알리라고 하고 끝났어요. 이 덱은 그다음 이야기예요. 2강, 6강, 7강, 8강을 마친 뒤에 봐요. 터미널은 tools/demo.sh로 실제 git 2.43.0에서 실행한 결과예요.", ("intro", "들어가기"))
+W("cover", cov, "push한 커밋을 되돌리는 방법을 모은 챕터예요. 2강에서 revert를 한 번 쳐 봤고, 7강 케이스 8에서 push 전이면 reset으로 고친다고 배웠어요. 7강은 이미 push했다면 팀에 알리라고 하고 끝났어요. 이 덱은 그다음 이야기예요. 2강, 7강, 8강, 9강을 마친 뒤에 봐요. 터미널은 tools/demo.sh로 실제 git 2.43.0에서 실행한 결과예요.", ("intro", "들어가기"))
 
 ORDER.append("toc")
 
@@ -463,7 +463,7 @@ o.append(lab(RXR + 40, (RY["gh"] + RY["lee"]) // 2 - 18, "pull", LEE, 26, mono=T
 o.append(lab(1380, RY["lee"] + 40, "1d726d0을 거꾸로 한 새 커밋", KIM, 24, order=4))
 o.append(lab(1000, 800, "지우지 않으니 세 곳의 기록이 계속 같아요.", INK, 30, order=5))
 o.append(why("누구의 기록도 지우지 않아서, 다른 사람은 평소처럼 pull만 하면 돼요", 5))
-W("bigpic", o, "push 전에는 고쳐 쓰고, push 뒤에는 되돌리는 커밋을 하나 더 써요. 이게 이 덱 전체의 규칙이에요. 왼쪽은 2강에서 본 장면이에요. 커밋이 내 컴퓨터에만 있으면 git reset HEAD~1로 커밋만 취소하고, 고쳐서 다시 커밋해요. 고친 내용은 파일에 그대로 남아요. --hard를 붙이면 내용까지 지워지니 여기서는 붙이지 않아요. 오른쪽은 이미 push한 경우예요. GitHub과 lee 컴퓨터에도 1d726d0이 있어요. 이때는 git revert로 1d726d0이 한 일을 거꾸로 하는 새 커밋을 만들고, 평소처럼 push해요. lee는 평소처럼 pull만 하면 돼요. 점 색은 6강처럼 커밋한 사람이에요. 빨간 고리는 실수한 커밋, 화살표 점은 되돌리는 커밋이에요. 그림은 개념을 보여 주려고 그린 것이고, 해시는 tools/demo.sh의 실제 값이에요.")
+W("bigpic", o, "push 전에는 고쳐 쓰고, push 뒤에는 되돌리는 커밋을 하나 더 써요. 이게 이 덱 전체의 규칙이에요. 왼쪽은 2강에서 본 장면이에요. 커밋이 내 컴퓨터에만 있으면 git reset HEAD~1로 커밋만 취소하고, 고쳐서 다시 커밋해요. 고친 내용은 파일에 그대로 남아요. --hard를 붙이면 내용까지 지워지니 여기서는 붙이지 않아요. 오른쪽은 이미 push한 경우예요. GitHub과 lee 컴퓨터에도 1d726d0이 있어요. 이때는 git revert로 1d726d0이 한 일을 거꾸로 하는 새 커밋을 만들고, 평소처럼 push해요. lee는 평소처럼 pull만 하면 돼요. 점 색은 7강처럼 커밋한 사람이에요. 빨간 고리는 실수한 커밋, 화살표 점은 되돌리는 커밋이에요. 그림은 개념을 보여 주려고 그린 것이고, 해시는 tools/demo.sh의 실제 값이에요.")
 
 # ======================================================================================
 # part 1: one revert
@@ -511,7 +511,7 @@ kc.append('</div>')
 o.append("".join(kc))
 o.append(pen_box(3, L + 16, ty(EY, 1, ES), 1180 - 32, lh(ES) * 3, GR, 4))
 o.append(lab(1340, EY + 30, "닫으면 커밋이 생겨요", GR, 28, order=3))
-W("edit", o, "git revert 해시만 치면 되돌리는 커밋의 메시지를 고치라고 편집기가 열려요. 6강에서 pull하다 만난 vim과 같은 화면이에요. 첫 줄 Revert \"chore: 안 쓰는 파일 정리\"가 메시지이고, 그 아래 This reverts commit 줄이 어느 커밋을 되돌렸는지 적어 둬요. 고칠 게 없으면 Esc, :wq, Enter로 저장하고 닫아요. 닫는 순간 커밋이 만들어지고 터미널에 결과 세 줄이 찍혀요. VS Code가 편집기로 설정된 사람은 탭이 열려요. 그 탭을 닫으면 돼요. 편집기 안의 글은 tools/demo.sh에서 git이 실제로 넘긴 파일 그대로이고, vim 창 모양과 아래 상태 줄은 다시 그린 화면이에요. 스크립트에는 터미널이 없어서 편집기가 열리게 --edit를 붙여 실행했어요.")
+W("edit", o, "git revert 해시만 치면 되돌리는 커밋의 메시지를 고치라고 편집기가 열려요. 7강에서 pull하다 만난 vim과 같은 화면이에요. 첫 줄 Revert \"chore: 안 쓰는 파일 정리\"가 메시지이고, 그 아래 This reverts commit 줄이 어느 커밋을 되돌렸는지 적어 둬요. 고칠 게 없으면 Esc, :wq, Enter로 저장하고 닫아요. 닫는 순간 커밋이 만들어지고 터미널에 결과 세 줄이 찍혀요. VS Code가 편집기로 설정된 사람은 탭이 열려요. 그 탭을 닫으면 돼요. 편집기 안의 글은 tools/demo.sh에서 git이 실제로 넘긴 파일 그대로이고, vim 창 모양과 아래 상태 줄은 다시 그린 화면이에요. 스크립트에는 터미널이 없어서 편집기가 열리게 --edit를 붙여 실행했어요.")
 
 # --no-edit
 o = [sec("noedit")] + head(P1, "--no-edit를 붙이면 편집기 없이 바로 끝나요", BL)
@@ -639,7 +639,7 @@ ST = OUTL("conflict", 4)
 o.append(lab(L, CY + CH + 30, "git status를 치면", SUB, 26, order=4))
 o.append(lab(L, CY + CH + 70, ST[3], INK, 26, mono=True, order=4))
 o.append(lab(L, CY + CH + 112, "되돌리는 중이라는 뜻이에요. 다음 장에서 마저 끝내요.", SUB, 26, order=4))
-W("conflict", o, "되돌릴 줄을 뒤 커밋이 또 고쳤으면 revert도 충돌이 나요. 팀 이름을 원래 team-intro로 돌리기로 해서 kim이 4aab595를 되돌렸어요. 그런데 그 뒤에 lee가 같은 줄 끝에 (3명)을 붙였어요. git은 # 깃벗 팀을 # team-intro로 바꾸려는데 지금 줄이 # 깃벗 팀 (3명)이라 어떻게 바꿀지 몰라요. 6강에서 같은 줄을 둘이 고쳐서 난 충돌과 같은 원리예요. hint는 고친 뒤 add하고 git revert --continue, 그만두려면 git revert --abort를 치라고 해요. git status에도 You are currently reverting commit 4aab595.가 보여요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
+W("conflict", o, "되돌릴 줄을 뒤 커밋이 또 고쳤으면 revert도 충돌이 나요. 팀 이름을 원래 team-intro로 돌리기로 해서 kim이 4aab595를 되돌렸어요. 그런데 그 뒤에 lee가 같은 줄 끝에 (3명)을 붙였어요. git은 # 깃벗 팀을 # team-intro로 바꾸려는데 지금 줄이 # 깃벗 팀 (3명)이라 어떻게 바꿀지 몰라요. 7강에서 같은 줄을 둘이 고쳐서 난 충돌과 같은 원리예요. hint는 고친 뒤 add하고 git revert --continue, 그만두려면 git revert --abort를 치라고 해요. git status에도 You are currently reverting commit 4aab595.가 보여요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
 
 # resolve
 o = [sec("resolve")] + head(P2, "충돌 표시를 고치고 add, 그리고 --continue", GR)
@@ -677,7 +677,7 @@ o.append(lab(AX, RT - 50, "그만두고 싶으면", SUB, 26, order=4))
 o.append(term(al, AX, RT, 564, size=24, tid="t-abort", attrs=bi("rise", 4)))
 o.append(lab(AX, RT + theight(len(al), 24) + 20, "revert 전으로 돌아가요", SUB, 24, order=4))
 o.append(why("충돌을 푼 뒤 되돌리기를 마저 끝낼지 그만둘지 git에게 알려 줘요", 5))
-W("resolve", o, "충돌 표시가 있는 파일을 고치고, add하고, git revert --continue로 마저 끝내요. <<<<<<< HEAD 아래는 지금 내 main의 줄이고, >>>>>>> parent of 4aab595 위는 4aab595 바로 전의 줄이에요. 이름은 team-intro로 돌리고 (3명)은 남기기로 했으니 # team-intro (3명)으로 적고 표시 세 줄은 지워요. 6강에서 충돌을 푼 방법과 같아요. 마지막만 git commit 대신 git revert --continue예요. 이때 편집기가 열리고 메시지 아래에 # Conflicts: 줄이 보여요. 그대로 저장하고 닫으면 돼요. 손대기 전으로 돌아가고 싶으면 git revert --abort를 쳐요. 파일 내용은 실제 출력이고, 흰 칸은 VS Code에서 연 README.md를 다시 그린 것이에요. 실습 스크립트에서는 printf로 파일을 고쳤어요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
+W("resolve", o, "충돌 표시가 있는 파일을 고치고, add하고, git revert --continue로 마저 끝내요. <<<<<<< HEAD 아래는 지금 내 main의 줄이고, >>>>>>> parent of 4aab595 위는 4aab595 바로 전의 줄이에요. 이름은 team-intro로 돌리고 (3명)은 남기기로 했으니 # team-intro (3명)으로 적고 표시 세 줄은 지워요. 7강에서 충돌을 푼 방법과 같아요. 마지막만 git commit 대신 git revert --continue예요. 이때 편집기가 열리고 메시지 아래에 # Conflicts: 줄이 보여요. 그대로 저장하고 닫으면 돼요. 손대기 전으로 돌아가고 싶으면 git revert --abort를 쳐요. 파일 내용은 실제 출력이고, 흰 칸은 VS Code에서 연 README.md를 다시 그린 것이에요. 실습 스크립트에서는 printf로 파일을 고쳤어요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
 
 # ======================================================================================
 # part 3: merge commit and PR
@@ -699,7 +699,7 @@ for k, (sub, t, c, yy) in enumerate([("is a merge", "merge 커밋이에요", PUR
     o.append(lab(lx, yy, sub, c, 28, mono=True, order=2 + k))
     o.append(lab(lx, yy + 46, t, INK, 28, order=2 + k, w=600))
 o.append(caption("PR을 Create a merge commit으로 합친 커밋은 부모가 둘이라 이 메시지가 나와요.", 860, order=4, size=30))
-W("merge-err", o, "PR을 합친 merge 커밋을 그냥 revert하면 멈춰요. lee가 feature/menu 이름표에서 메뉴판을 만들고 PR #3을 올렸고, kim이 8강에서 본 Create a merge commit으로 합쳤어요. 그런데 메뉴판을 다음 주에 공개하기로 해서 되돌리려고 해요. git은 is a merge but no -m option was given이라며 멈춰요. merge 커밋에는 부모가 둘이라 어느 쪽을 기준으로 되돌릴지 알려 줘야 해요. 다음 장에서 부모 둘을 봐요. fatal: revert failed라도 아무것도 바뀌지 않았으니 걱정하지 않아도 돼요. PR #3 merge는 스크립트에서 git merge --no-ff로 GitHub과 같은 merge 커밋을 만들었어요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.", ("merge", "merge 커밋과 PR"))
+W("merge-err", o, "PR을 합친 merge 커밋을 그냥 revert하면 멈춰요. lee가 feature/menu 이름표에서 메뉴판을 만들고 PR #3을 올렸고, kim이 9강에서 본 Create a merge commit으로 합쳤어요. 그런데 메뉴판을 다음 주에 공개하기로 해서 되돌리려고 해요. git은 is a merge but no -m option was given이라며 멈춰요. merge 커밋에는 부모가 둘이라 어느 쪽을 기준으로 되돌릴지 알려 줘야 해요. 다음 장에서 부모 둘을 봐요. fatal: revert failed라도 아무것도 바뀌지 않았으니 걱정하지 않아도 돼요. PR #3 merge는 스크립트에서 git merge --no-ff로 GitHub과 같은 merge 커밋을 만들었어요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.", ("merge", "merge 커밋과 PR"))
 
 # parents
 o = [sec("parents")] + head(P3, "merge 커밋에는 부모가 둘이에요", PUR)
@@ -728,7 +728,7 @@ o.append(lab(1000, BY_ + 20, "2번 부모 = feature/menu의 끝", GR, 26, order=
 o.append(lab(1440, 650, "-m 1", PUR, 56, mono=True, order=3))
 o.append(lab(1440, 730, "1번 부모 쪽에서 보면 이 합치기가<br>가져온 변경을 빼 달라는 뜻이에요", INK, 24, order=3, w=384))
 o.append(why("PR을 합친 커밋은 main이 1번 부모라서, PR을 되돌릴 때는 거의 늘 -m 1이에요", 4))
-W("parents", o, "merge 커밋에는 부모가 둘이고, -m 1은 1번 부모를 기준으로 삼으라는 뜻이에요. git log -1로 보면 Merge: 줄에 해시가 둘 있어요. 앞의 97cb7b9가 1번 부모, 합치기 직전의 main이에요. 뒤의 5404e6d가 2번 부모, feature/menu 이름표가 가리키던 마지막 커밋이에요. -m 1을 주면 main 쪽에서 볼 때 이 합치기가 들여온 것, 곧 PR의 변경 전체를 빼요. PR을 GitHub에서 합치면 main이 늘 1번 부모라서 거의 언제나 -m 1이에요. -m 2를 주면 feature/menu 쪽을 기준으로 삼아서, 그동안 main에 들어온 변경을 빼 버려요. 터미널은 실제 출력이고, 아래 점 그림은 그 두 부모를 그린 것이에요. 8강에서 본 merge 커밋 그림과 같은 모양이에요.")
+W("parents", o, "merge 커밋에는 부모가 둘이고, -m 1은 1번 부모를 기준으로 삼으라는 뜻이에요. git log -1로 보면 Merge: 줄에 해시가 둘 있어요. 앞의 97cb7b9가 1번 부모, 합치기 직전의 main이에요. 뒤의 5404e6d가 2번 부모, feature/menu 이름표가 가리키던 마지막 커밋이에요. -m 1을 주면 main 쪽에서 볼 때 이 합치기가 들여온 것, 곧 PR의 변경 전체를 빼요. PR을 GitHub에서 합치면 main이 늘 1번 부모라서 거의 언제나 -m 1이에요. -m 2를 주면 feature/menu 쪽을 기준으로 삼아서, 그동안 main에 들어온 변경을 빼 버려요. 터미널은 실제 출력이고, 아래 점 그림은 그 두 부모를 그린 것이에요. 9강에서 본 merge 커밋 그림과 같은 모양이에요.")
 
 # -m 1
 o = [sec("m1")] + head(P3, "-m 1로 되돌리면 PR이 들여온 파일이 빠져요", PUR)
@@ -816,7 +816,7 @@ o.append(lab(1140, 480, "2 · 되돌리는 새 PR이 만들어져요", INK, 28, 
 o.append(lab(1140, 920, "PR #4를 합쳐야 main이 바뀌어요", PUR, 26, order=3))
 o.append(pulse(3, "pr4"))
 o.append(why("되돌리는 일도 PR로 올려서, 팀이 보고 나서 합쳐요", 4))
-W("button", o, "GitHub에서는 합쳐진 PR 화면 아래쪽의 Revert 버튼으로 같은 일을 해요. 누르면 main에 바로 들어가지 않고, 되돌리는 커밋을 담은 새 PR이 만들어져요. 이 새 PR을 리뷰하고 Merge pull request로 합쳐야 main이 바뀌어요. 저장소에 쓰기 권한(write)이 있어야 버튼이 보여요. 안 보이면 레포를 만든 사람이나 관리자(Admin)에게 권한을 받아요. 리뷰하고 합치는 흐름은 13강(코드 리뷰와 PR 병합)에서 다뤄요. 화면은 GitHub 공식 문서(Reverting a pull request)의 순서를 보고 다시 그린 화면이에요. 새 PR의 이름표 revert-3-feature/menu, 제목, 본문 Reverts kim/team-intro#3은 GitHub이 보통 붙이는 이름이고, 문서에는 적혀 있지 않아서 실제 화면과 조금 다를 수 있어요.")
+W("button", o, "GitHub에서는 합쳐진 PR 화면 아래쪽의 Revert 버튼으로 같은 일을 해요. 누르면 main에 바로 들어가지 않고, 되돌리는 커밋을 담은 새 PR이 만들어져요. 이 새 PR을 리뷰하고 Merge pull request로 합쳐야 main이 바뀌어요. 저장소에 쓰기 권한(write)이 있어야 버튼이 보여요. 안 보이면 레포를 만든 사람이나 관리자(Admin)에게 권한을 받아요. 리뷰하고 합치는 흐름은 14강(코드 리뷰와 PR 병합)에서 다뤄요. 화면은 GitHub 공식 문서(Reverting a pull request)의 순서를 보고 다시 그린 화면이에요. 새 PR의 이름표 revert-3-feature/menu, 제목, 본문 Reverts kim/team-intro#3은 GitHub이 보통 붙이는 이름이고, 문서에는 적혀 있지 않아서 실제 화면과 조금 다를 수 있어요.")
 
 # after the button
 o = [sec("button-after")] + head(P3, "Revert PR을 합치면 main에 커밋이 두 개 생겨요", PUR)
@@ -862,7 +862,7 @@ o.append(dot(1560, 460, LEE, attrs=bi("fade", 2)))
 o.append(lab(LX2, 540, "GitHub이 한 칸 앞서 있어서<br>그대로 올리면 1d726d0이<br>사라져요. 그래서 막아요.", INK, 26, order=2, w=444))
 o.append(lab(LX2, 700, "hint대로 pull 하면<br>1d726d0이 다시 내려와요.", SUB, 26, order=3, w=444))
 o.append(lab(LX2, 800, "처음부터 revert가 맞아요.", RED, 28, order=3))
-W("reset-push", o, "push한 커밋을 reset으로 지우면 내 컴퓨터만 바뀌고, push는 거절돼요. 1파트 처음으로 돌아가서 kim이 revert 대신 6강 케이스 8의 git reset --hard HEAD~1을 쳤다고 해 볼게요. 내 log에서는 1d726d0이 사라졌어요. 그런데 GitHub에는 아직 있어서 push하면 non-fast-forward로 거절돼요. 6강에서 lee의 push가 거절된 장면과 같은 메시지예요. hint대로 git pull origin main을 치면 1d726d0이 그대로 다시 내려와요. 결국 revert를 해야 해요. reset을 쳐 버렸다면 당황하지 말고 pull로 다시 받은 뒤 revert하면 돼요. 이 장과 다음 장은 1파트 직전 상태를 복사한 저장소에서 실행했어요. 첫 log는 아래쪽을 …로 줄였어요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.", ("reset", "reset과 비교"))
+W("reset-push", o, "push한 커밋을 reset으로 지우면 내 컴퓨터만 바뀌고, push는 거절돼요. 1파트 처음으로 돌아가서 kim이 revert 대신 7강 케이스 8의 git reset --hard HEAD~1을 쳤다고 해 볼게요. 내 log에서는 1d726d0이 사라졌어요. 그런데 GitHub에는 아직 있어서 push하면 non-fast-forward로 거절돼요. 7강에서 lee의 push가 거절된 장면과 같은 메시지예요. hint대로 git pull origin main을 치면 1d726d0이 그대로 다시 내려와요. 결국 revert를 해야 해요. reset을 쳐 버렸다면 당황하지 말고 pull로 다시 받은 뒤 revert하면 돼요. 이 장과 다음 장은 1파트 직전 상태를 복사한 저장소에서 실행했어요. 첫 log는 아래쪽을 …로 줄였어요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.", ("reset", "reset과 비교"))
 
 # --force
 o = [sec("force")] + head(P4, "--force로 밀어 올리면 lee가 올린 커밋까지 지워져요", RED)
@@ -895,7 +895,7 @@ o.append(term(fk, L, 700, 820, size=20, tid="t-force", title="kim", attrs=bi("ri
 o.append(term(fl_, 960, 700, 864, size=20, tid="t-fetch", title="lee", attrs=bi("rise", 3)))
 o.append(pen_box(3, 960 + 16, ty(700, 2, 20), 864 - 32, lh(20), RED, 4))
 o.append(caption("그래서 이 과정에서는 push한 커밋을 reset하거나 --force로 올리지 않아요.", 930, order=4, size=30))
-W("force", o, "--force는 GitHub 기록을 내 기록으로 덮어써서, 그사이 다른 사람이 올린 커밋까지 지워요. 앞 장에서 거절된 kim이 hint 대신 git push --force origin main을 쳤다고 해 볼게요. 마침 그사이 lee가 사라진 lee.md를 다시 만들어 cbb1b7c로 push해 뒀어요. kim의 force push는 GitHub을 kim 컴퓨터와 똑같이 맞추니까 1d726d0뿐 아니라 lee의 cbb1b7c도 GitHub에서 사라져요. kim의 출력에는 forced update 한 줄뿐이라 kim은 lee 커밋이 지워진 줄도 몰라요. lee는 나중에 fetch를 해 보고서야 알아요. 6강에서도 --force는 쓰지 않는다고 했어요. 혼자 쓰는 저장소여도 이 과정에서는 revert만 써요. 실습은 1파트 직전 상태를 복사한 저장소에서 했고, 점 그림은 그 실행 결과를 그린 것이에요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
+W("force", o, "--force는 GitHub 기록을 내 기록으로 덮어써서, 그사이 다른 사람이 올린 커밋까지 지워요. 앞 장에서 거절된 kim이 hint 대신 git push --force origin main을 쳤다고 해 볼게요. 마침 그사이 lee가 사라진 lee.md를 다시 만들어 cbb1b7c로 push해 뒀어요. kim의 force push는 GitHub을 kim 컴퓨터와 똑같이 맞추니까 1d726d0뿐 아니라 lee의 cbb1b7c도 GitHub에서 사라져요. kim의 출력에는 forced update 한 줄뿐이라 kim은 lee 커밋이 지워진 줄도 몰라요. lee는 나중에 fetch를 해 보고서야 알아요. 7강에서도 --force는 쓰지 않는다고 했어요. 혼자 쓰는 저장소여도 이 과정에서는 revert만 써요. 실습은 1파트 직전 상태를 복사한 저장소에서 했고, 점 그림은 그 실행 결과를 그린 것이에요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
 
 # ======================================================================================
 # part 5: real situations
@@ -943,8 +943,8 @@ ZB = ZY + theight(len(zl), ZS) + 36
 o.append(lab(L, ZB + 4, "할 일", SUB, 26, order=3))
 o.append(lab(L + 110, ZB, "1. 키를 새로 발급받아 옛 키를 못 쓰게 해요", INK, 30, order=3))
 o.append(lab(L + 110, ZB + 50, "2. git rm --cached .env와 .gitignore로 빼요. 내 파일은 남아요", INK, 30, order=3))
-o.append(lab(L + 110, ZB + 104, "자세한 순서는 16강 'API 키와 환경 변수 관리'를 봐요", SUB, 24, order=3))
-W("secret", o, "비밀 값을 push했다면 revert만으로는 부족해요. 키를 새로 발급받는 게 먼저예요. revert하면 파일은 사라지지만, git show 8dd0ac1을 치면 키가 그대로 보여요. GitHub에서도 그 커밋을 열면 누구나 볼 수 있어요. 그래서 키를 발급한 서비스에서 옛 키를 폐기하고 새 키를 받아요. revert로 뺄 때는 하나 더 있어요. .env를 넣은 커밋을 되돌리는 거라 내 폴더의 .env도 같이 지워져요. 화면의 ls -a에도 없어요. 내 파일은 남기고 레포에서만 빼려면 16강처럼 git rm --cached .env를 치고 .gitignore에 .env를 적어 커밋해요. 이미 revert했다면 .gitignore에 .env부터 적고, .env를 새로 만들어 새 키를 넣어요. 기록에서까지 지우는 방법은 이 과정에서 다루지 않아요. 자세한 순서는 16강(API 키와 환경 변수 관리)을 봐요. 화면의 키는 데모용 가짜 값이에요. git show는 커밋 줄, 메시지, 키가 든 줄만 남기고 나머지는 …로 줄였어요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
+o.append(lab(L + 110, ZB + 104, "자세한 순서는 17강 'API 키와 환경 변수 관리'를 봐요", SUB, 24, order=3))
+W("secret", o, "비밀 값을 push했다면 revert만으로는 부족해요. 키를 새로 발급받는 게 먼저예요. revert하면 파일은 사라지지만, git show 8dd0ac1을 치면 키가 그대로 보여요. GitHub에서도 그 커밋을 열면 누구나 볼 수 있어요. 그래서 키를 발급한 서비스에서 옛 키를 폐기하고 새 키를 받아요. revert로 뺄 때는 하나 더 있어요. .env를 넣은 커밋을 되돌리는 거라 내 폴더의 .env도 같이 지워져요. 화면의 ls -a에도 없어요. 내 파일은 남기고 레포에서만 빼려면 17강처럼 git rm --cached .env를 치고 .gitignore에 .env를 적어 커밋해요. 이미 revert했다면 .gitignore에 .env부터 적고, .env를 새로 만들어 새 키를 넣어요. 기록에서까지 지우는 방법은 이 과정에서 다루지 않아요. 자세한 순서는 17강(API 키와 환경 변수 관리)을 봐요. 화면의 키는 데모용 가짜 값이에요. git show는 커밋 줄, 메시지, 키가 든 줄만 남기고 나머지는 …로 줄였어요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
 
 # pushed or not
 o = [sec("pushed")] + head(P5, "실제 상황 3 · push했는지 헷갈릴 때", OR)
@@ -961,8 +961,8 @@ o.append(lab(BXR + 30, ty(KY2, 2, KS2) - 4, "위쪽: 내 컴퓨터에만 → res
 o.append(f'<div{bi("fade", 3)} style="position:absolute;left:{BXR}px;top:{ty(KY2, 3, KS2) + 4}px;width:8px;height:{lh(KS2) * 3 - 8}px;border-radius:4px;background:{RED}"></div>')
 o.append(lab(BXR + 30, ty(KY2, 3, KS2) + 30, "여기부터: GitHub에도 → revert", RED, 28, order=3))
 o.append(lab(L, KY2 + theight(len(kk), KS2) + 50, "먼저 git fetch origin으로 origin/main 표시를 새로 받아 와요.", INK, 32, order=4))
-o.append(lab(L, KY2 + theight(len(kk), KS2) + 104, "push 전이면 2강과 6강 케이스 8처럼 reset으로 고쳐도 돼요.", SUB, 28, order=4))
-W("pushed", o, "push했는지 헷갈리면 git fetch origin 뒤에 git log --oneline에서 origin/main 표시를 찾아요. origin/main은 마지막으로 받아 온 GitHub main의 위치예요. 그보다 위에 있는 커밋은 아직 내 컴퓨터에만 있어요. 이 커밋은 2강이나 6강 케이스 8처럼 reset으로 고쳐도 아무도 몰라요. origin/main이 붙은 커밋과 그 아래는 이미 GitHub에 있으니 revert해요. fetch를 먼저 하는 까닭은 다른 컴퓨터에서 push했을 수도 있어서예요. 질문: 0b7deba를 고쳐서 다시 커밋하고 싶다면 무엇을 칠까요? git reset HEAD~1이에요. 적어 둔 영업시간은 README.md에 남아요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
+o.append(lab(L, KY2 + theight(len(kk), KS2) + 104, "push 전이면 2강과 7강 케이스 8처럼 reset으로 고쳐도 돼요.", SUB, 28, order=4))
+W("pushed", o, "push했는지 헷갈리면 git fetch origin 뒤에 git log --oneline에서 origin/main 표시를 찾아요. origin/main은 마지막으로 받아 온 GitHub main의 위치예요. 그보다 위에 있는 커밋은 아직 내 컴퓨터에만 있어요. 이 커밋은 2강이나 7강 케이스 8처럼 reset으로 고쳐도 아무도 몰라요. origin/main이 붙은 커밋과 그 아래는 이미 GitHub에 있으니 revert해요. fetch를 먼저 하는 까닭은 다른 컴퓨터에서 push했을 수도 있어서예요. 질문: 0b7deba를 고쳐서 다시 커밋하고 싶다면 무엇을 칠까요? git reset HEAD~1이에요. 적어 둔 영업시간은 README.md에 남아요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
 
 # summary table
 o = [sec("summary")] + head("정리", "push 전에는 reset, push 뒤에는 revert예요", INK)
@@ -971,7 +971,7 @@ o.append(lab(L + 300, 278, "내 컴퓨터에만", SUB, 24))
 o.append(lab(L + 1040, 230, "push 뒤", RED, 34))
 o.append(lab(L + 1040, 278, "GitHub에도", SUB, 24))
 cells = [("혼자 쓰는 레포", [("git reset HEAD~1", "고쳐서 다시 커밋해요 (2강). 내용은 남아요"), ("git revert --no-edit 해시", "+ git push origin main")]),
-         ("팀 레포", [("git branch 이름 → git reset --hard", "6강 케이스 8. git status가 깨끗할 때만 쳐요"), ("git revert --no-edit 해시", "PR이면 -m 1이나 Revert 버튼")])]
+         ("팀 레포", [("git branch 이름 → git reset --hard", "7강 케이스 8. git status가 깨끗할 때만 쳐요"), ("git revert --no-edit 해시", "PR이면 -m 1이나 Revert 버튼")])]
 for r, (rn, cc) in enumerate(cells):
     y = 360 + r * 230
     o.append(hair(L, y, 1728))
@@ -983,7 +983,7 @@ for r, (rn, cc) in enumerate(cells):
 o.append(hair(L, 360 + 2 * 230, 1728))
 o.append(f'<div{bi("fade", 3)} style="position:absolute;left:{L + 1020}px;top:362px;width:708px;height:456px;background:{tint(RED, .06)};border-left:6px solid {RED}"></div>')
 o.append(lab(L, 870, "혼자 쓰는 레포여도 push 뒤에는 revert예요. --force는 이 과정에서 쓰지 않아요.", INK, 32, order=3))
-W("summary", o, "push 전이면 고쳐 쓰고, push 뒤면 되돌리는 커밋을 하나 더 써요. 혼자 쓰는 레포에서 push 전이면 2강의 git reset HEAD~1로 커밋만 취소하고 고쳐서 다시 커밋해요. 고친 내용은 파일에 남아요. 팀 레포에서 main에 잘못 커밋했는데 아직 push 전이면 6강 케이스 8처럼 이름표를 만들어 두고 git reset --hard HEAD~1을 쳐요. --hard는 커밋하지 않은 변경까지 지우니 git status가 깨끗한지 먼저 봐요. push 뒤에는 혼자든 팀이든 git revert --no-edit 해시를 치고 push해요. PR을 합친 merge 커밋이면 -m 1을 붙이거나 GitHub의 Revert 버튼을 써요. 혼자 쓰는 레포에서는 --force가 덜 위험하지만, 다른 컴퓨터에서 받아 둔 기록과 어긋나니 이 과정에서는 쓰지 않아요.")
+W("summary", o, "push 전이면 고쳐 쓰고, push 뒤면 되돌리는 커밋을 하나 더 써요. 혼자 쓰는 레포에서 push 전이면 2강의 git reset HEAD~1로 커밋만 취소하고 고쳐서 다시 커밋해요. 고친 내용은 파일에 남아요. 팀 레포에서 main에 잘못 커밋했는데 아직 push 전이면 7강 케이스 8처럼 이름표를 만들어 두고 git reset --hard HEAD~1을 쳐요. --hard는 커밋하지 않은 변경까지 지우니 git status가 깨끗한지 먼저 봐요. push 뒤에는 혼자든 팀이든 git revert --no-edit 해시를 치고 push해요. PR을 합친 merge 커밋이면 -m 1을 붙이거나 GitHub의 Revert 버튼을 써요. 혼자 쓰는 레포에서는 --force가 덜 위험하지만, 다른 컴퓨터에서 받아 둔 기록과 어긋나니 이 과정에서는 쓰지 않아요.")
 
 # trouble
 o = [sec("trouble")] + head("정리", "되돌리다 막히면 이 표를 봐요", RED)
@@ -1004,7 +1004,7 @@ for i, (q, a_, c_) in enumerate(tr):
     o.append(lab(L + 700, y + 34, e(a_), SUB, 28, order=1, at=DELAY(i * 120)))
     o.append(lab(L + 1160, y + 34, e(c_), INK, 26, mono=True, order=1, at=DELAY(i * 120)))
 o.append(hair(L, 262 + len(tr) * 108, 1728))
-W("trouble", o, "막혔을 때 메시지로 줄을 찾아요. 1번은 13쪽, 2번은 11쪽과 12쪽이에요. 충돌을 풀다 그만두려면 git revert --abort예요. 3번은 되돌릴 파일을 고치다가 커밋하지 않고 revert를 쳤을 때 나와요. 뒤에 would be overwritten by merge와 revert failed가 이어져요. 아무것도 바뀌지 않았으니, 고치던 것을 커밋하거나 7강의 git stash로 치우고 다시 쳐요. 4번은 17쪽이에요. 이미 reset을 쳤다면 pull로 다시 받은 뒤 revert하면 돼요. 5번은 20쪽이에요. 6번은 6쪽이고, VS Code가 편집기면 탭을 닫아요. 표의 영어 메시지는 실제 출력의 앞부분이에요.")
+W("trouble", o, "막혔을 때 메시지로 줄을 찾아요. 1번은 13쪽, 2번은 11쪽과 12쪽이에요. 충돌을 풀다 그만두려면 git revert --abort예요. 3번은 되돌릴 파일을 고치다가 커밋하지 않고 revert를 쳤을 때 나와요. 뒤에 would be overwritten by merge와 revert failed가 이어져요. 아무것도 바뀌지 않았으니, 고치던 것을 커밋하거나 8강의 git stash로 치우고 다시 쳐요. 4번은 17쪽이에요. 이미 reset을 쳤다면 pull로 다시 받은 뒤 revert하면 돼요. 5번은 20쪽이에요. 6번은 6쪽이고, VS Code가 편집기면 탭을 닫아요. 표의 영어 메시지는 실제 출력의 앞부분이에요.")
 
 # ---------- toc ----------
 page = {sid: i + 1 for i, sid in enumerate(ORDER)}

@@ -23,7 +23,7 @@
 ## 시작하기 전에
 
 - 15강의 끝 모양 `~/next-cafe`(Next.js 16.5.1, React 19.3.1, `npm run dev`의 `http://localhost:3000`)를 이어서 고쳐요. 메뉴 줄은 `app/layout.tsx`에 있고, `app/menu/page.tsx`가 15강의 검색어와 정렬(URL)로 고른 메뉴를 `MenuCard`로 그려요. 카드 안의 `QtyButton`(`'use client'`)은 5강부터 쓴 `useState`로 자기 잔 수만 세요.
-- 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `~/next-cafe` 폴더에 덮어써요. 점으로 시작하는 파일은 Finder에 안 보이니 `unzip -o ~/Downloads/109-next-zustand-start.zip -d ~/next-cafe`로 풀어요. 폴더부터 없으면 `npx create-next-app@latest next-cafe`(추천 기본값)로 먼저 만들어요. 덮어쓴 뒤 `cp .env.example .env.local`과 `npm install zod`를 쳐요. 메뉴 사진은 들어 있지 않으니 `public/images`에 아무 사진이나 `americano.jpg`, `latte.jpg`, `mocha.jpg`, `greentea.jpg`, `new.jpg`라는 이름으로 넣어요.
+- 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `~/next-cafe` 폴더에 덮어써요. 점으로 시작하는 파일은 Finder에 안 보이니 `unzip -o ~/Downloads/109-next-zustand-start.zip -d ~/next-cafe`로 풀어요. Windows에서 `unzip: command not found`가 나오면 `unzip -o`를 `/c/Windows/System32/tar.exe -xf`로, `-d`를 `-C`로 바꿔 쳐요. 폴더부터 없으면 `npx create-next-app@latest next-cafe`(추천 기본값)로 먼저 만들어요. 덮어쓴 뒤 `cp .env.example .env.local`과 `npm install zod`를 쳐요. 메뉴 사진은 들어 있지 않으니 `public/images`에 아무 사진이나 `americano.jpg`, `latte.jpg`, `mocha.jpg`, `greentea.jpg`, `new.jpg`라는 이름으로 넣어요.
 - React 13강의 `~/cafe-server`와 파이썬 서버(`uv run python -m http.server 8000`)를 켜 둬요. 메뉴 페이지의 공지를 물어요.
 - React 10강의 부모 state와 함수 props, React 12강의 localStorage와 `JSON.stringify` `JSON.parse`, `useState(() => ...)` 처음 값, 개발 서버(StrictMode)에서 두 번 실행되는 것, 5강의 서버 컴포넌트와 `'use client'`, 10강의 `npm run build`와 `npm start`, 자바스크립트 5~6강의 `map` `filter` `find` `reduce`, 자바스크립트 11강의 펼치기를 배운 것으로 써요.
 - 다루지 않아요: Redux, Jotai, 서버 데이터 캐시(17강), 장바구니를 서버에 저장하기, Zustand의 devtools와 immer 미들웨어, `useSyncExternalStore` 직접 쓰기.

@@ -183,6 +183,14 @@ class DurableWorkflowEngine:
                 (action_key,),
             ).fetchone()
 
+    def _replay_submit(self, row: sqlite3.Row, ticket_id: str) -> ActionResult:
+        """Answer a repeated ``action_key`` with the saved action, never with a new one."""
+        if row["ticket_id"] != ticket_id:
+            raise ValueError(
+                f"Idempotency key conflict: {row['action_key']} belongs to {row['ticket_id']}, not {ticket_id}"
+            )
+        return self._row_to_result(row, replayed=True)
+
     def submit_action(
         self,
         action_key: str,
@@ -201,25 +209,24 @@ class DurableWorkflowEngine:
 
         existing = self._fetch_row(action_key)
         if existing is not None:
-            if existing["ticket_id"] != ticket_id:
-                raise ValueError(
-                    f"Idempotency key conflict: {action_key} belongs to {existing['ticket_id']}, not {ticket_id}"
-                )
-            return self._row_to_result(existing, replayed=True)
+            return self._replay_submit(existing, ticket_id)
 
         payload_json = json.dumps(payload, ensure_ascii=False, sort_keys=True)
         now = _utc_now()
         initial_state = STATE_PENDING_APPROVAL if requires_approval else STATE_APPROVED
         approved_version = None if requires_approval else version
 
+        # Another request may have saved the same key after the lookup above. The primary key
+        # lets only one INSERT through, and only that caller goes on to run the action.
         with self._transaction() as conn:
-            conn.execute(
+            cur = conn.execute(
                 """
                 INSERT INTO workflows (
                     action_key, ticket_id, payload_json, state,
                     request_version, approved_version, receipt_id,
                     compensation_id, error, updated_at
                 ) VALUES (?, ?, ?, ?, ?, ?, NULL, NULL, NULL, ?)
+                ON CONFLICT (action_key) DO NOTHING
                 """,
                 (
                     action_key,
@@ -231,7 +238,14 @@ class DurableWorkflowEngine:
                     now,
                 ),
             )
-            self._record_state(conn, action_key, initial_state)
+            created = cur.rowcount == 1
+            if created:
+                self._record_state(conn, action_key, initial_state)
+
+        if not created:
+            existing = self._fetch_row(action_key)
+            assert existing is not None
+            return self._replay_submit(existing, ticket_id)
 
         if requires_approval:
             row = self._fetch_row(action_key)

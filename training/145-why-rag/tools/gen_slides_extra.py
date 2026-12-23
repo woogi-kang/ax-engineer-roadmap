@@ -4,7 +4,7 @@
 
     145-03  영업시간 질문: 그냥 묻기와 매뉴얼 통째로 붙이기 (src/common.py의 ask())
     145-04  낱말 검색 1등 파일(points.md) 하나만 붙여 묻기
-    145-05  매뉴얼 여섯 파일을 열 벌 이어 붙여 묻기 (기본 컨텍스트 4096을 넘길 때)
+    145-05  매뉴얼 여섯 파일을 열 벌 이어 붙여 묻기 (컨텍스트 창 4096을 넘길 때)
     145-06  낱말 검색 파일을 keyword.py로 지었을 때의 ImportError (/tmp/rag에서 실행, uv run src/keyword.py와 같은 출력)
 
 있는 파일은 덮지 않아요. 다시 받으려면 그 파일을 지우고 돌려요.
@@ -17,7 +17,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "src"))
-from common import ask, load_manual  # noqa: E402
+from common import MODEL, ask, load_manual  # noqa: E402
 
 OUT = HERE / "out"
 OUT.mkdir(exist_ok=True)
@@ -65,8 +65,10 @@ if not (OUT / "145-05.txt").exists():
     ten = "\n\n".join([everything] * 10)
     head = f"# 여섯 파일을 열 벌 이어 붙이기 ({len(ten)}자)\n"
     try:
-        a, t = ask(stuffed(ten, BQ))
-        save("145-05", head + block(BQ, a, t))
+        # 그래픽 메모리가 큰 컴퓨터는 기본 창이 4096보다 커서, 수강생의 기본값으로 맞춰 보내요
+        r = ollama.chat(model=MODEL, messages=[{"role": "user", "content": stuffed(ten, BQ)}],
+                        options={"temperature": 0, "seed": 7, "num_ctx": 4096})
+        save("145-05", head + block(BQ, r.message.content.strip(), r.prompt_eval_count))
     except ollama.ResponseError as err:
         save("145-05", head + f"ollama._types.ResponseError: {err.error} (status code: {err.status_code})")
 

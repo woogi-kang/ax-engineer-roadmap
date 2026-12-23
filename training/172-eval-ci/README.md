@@ -131,6 +131,7 @@ $ echo $?
 
 - 지난 판 v1은 "뷰는 예쁜데 커피가 너무 써요"를 나쁨으로, "주차는 불편했지만 디저트가 다 맛있었어요"를 좋음으로 나눴어요. 칭찬과 불만이 같이 있는 리뷰를 한쪽으로 몰았어요.
 - v2는 섞임의 뜻과 "~지만", "~는데"라는 힌트를 적어서 10개를 다 맞혔어요. 점수가 올랐고 바닥도 넘어서 0으로 끝났어요.
+- 점수는 컴퓨터마다 조금 달라요. M1 Max에서는 v1이 7/10, v2가 9/10이라 `통과: 70% → 90%`가 나왔어요(2026-12-23). v2가 "주문하고 20분을 기다렸어요."를 섞임으로 나눴어요. 숫자가 달라도 바닥을 넘고 지난 판보다 높으면 통과예요.
 - 리뷰 10개는 수업용이에요. 실제로는 수십에서 수백 개를 모아요. 개수가 적으면 한 개 차이가 10%p라서 우연히 오르내리기 쉬워요.
 
 ### 2. 나빠진 프롬프트가 막히는지
@@ -326,6 +327,7 @@ node ../tools/export.js slides eval-ci-slides.pdf
 `blindcheck.py`는 브라우저 없이 글자 겹침을 어림으로 봐요.
 
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. `gen_responses.py`는 `project`를 임시 폴더에 복사해 돌리고, 172-02는 그 복사본의 `config.py`만 v3로 바꿔요.
+- 2026-12-23에 M1 Max에서 `run_eval.py`와 `judge_vs_human.py`를 두 번씩 돌렸고, 두 번의 결과가 같았어요. v3는 6/10으로 막혔고, 심판은 같은 두 답글에서 사람과 갈려 6/8이었어요. 2절의 v4 표는 v2가 100%일 때의 이야기예요. 내 컴퓨터의 v2가 90%면 숫자를 바꿔 설명해요.
 - `llm-eval.yml`은 이 저장소의 워크플로가 아니라 강의 폴더 안의 예시라서 이 저장소에서는 돌지 않아요. 문법은 `actionlint`로 보고, `git diff` 단계는 합친 커밋을 `--depth 2`로 받은 연습 저장소에서, 모델 받기와 평가 단계는 가짜 Ollama 서버로 돌려 확인했어요(2026-12-22). 기다리는 줄은 3초 늦게 뜨는 서버와, 처음 3초 동안 연결만 받고 끊는 서버로 봤어요. `--retry-connrefused`만 쓰면 뒤의 경우에 멈춰서 `--retry-all-errors`를 썼어요. GitHub에서는 아직 돌리지 않았어요. 수업 전에 강사 저장소에 올려 한 번 돌려 보고, 걸린 시간과 화면을 덱에 넣어요.
 - 판(`actions/checkout@v7`, `astral-sh/setup-uv@v10.4.2`)은 2026-12-22에 각 저장소의 태그에서 확인했어요. [setup-uv는 v8.0.0부터](https://github.com/astral-sh/setup-uv/releases/tag/v8.0.0) `v8`, `v8.0` 같은 앞자리 태그를 만들지 않아요. 건너뛴 검사와 병합 조건은 [GitHub 문서](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/collaborating-on-repositories-with-code-quality-features/troubleshooting-required-status-checks)를 봤어요(2026-12-22 확인).
 - 2절의 v4 표는 v2와 답이 같고 "뷰는 예쁜데 커피가 너무 써요."만 나쁨으로 답하는 가짜 서버로 `run_eval.py`를 돌린 결과예요.

@@ -385,15 +385,41 @@ class WorkbenchDB:
                 ).fetchall()
         return [self._row_to_report(r) for r in rows]
 
-    def update_report_status(
-        self, report_id: int, status: str, approved_by: str, hwpx_path: str
-    ) -> None:
+    def set_draft_path(self, report_id: int, hwpx_path: str) -> None:
+        """Store the draft file path. A report decided in the meantime stays as decided."""
         with self._connect() as conn:
             conn.execute(
                 """
+                UPDATE review_reports SET hwpx_path = ?, updated_at = ?
+                WHERE id = ? AND status = 'DRAFT'
+                """,
+                (hwpx_path, utc_now(), report_id),
+            )
+
+    @contextmanager
+    def deciding_report(
+        self, report_id: int, *, status: str, approved_by: str, hwpx_path: str
+    ) -> Iterator[None]:
+        """Move a ``DRAFT`` report to ``status`` and run the caller's block before committing.
+
+        The status check and the change are one ``UPDATE``, so only one of two simultaneous
+        decisions reaches the block. If the block fails, the report stays ``DRAFT``.
+        """
+        with self._connect() as conn:
+            cur = conn.execute(
+                """
                 UPDATE review_reports
                 SET status = ?, approved_by = ?, hwpx_path = ?, updated_at = ?
-                WHERE id = ?
+                WHERE id = ? AND status = 'DRAFT'
                 """,
                 (status, approved_by, hwpx_path, utc_now(), report_id),
             )
+            if cur.rowcount != 1:
+                current = conn.execute(
+                    "SELECT status FROM review_reports WHERE id = ?", (report_id,)
+                ).fetchone()
+                raise ValueError(
+                    "초안(DRAFT) 상태의 보고서만 승인하거나 반려할 수 있습니다. "
+                    f"현재 상태: {current['status'] if current else '없음'}"
+                )
+            yield

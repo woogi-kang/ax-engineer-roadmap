@@ -27,7 +27,7 @@
   - `/orders`: `OrderBoard`가 `useQuery`의 `refetchInterval: 5000`으로 `/api/orders`를 5초마다 다시 받아요(17강).
   - `/admin/orders`: `OrderAdmin`이 `useMutation`으로 `PATCH /api/orders/:id`를 보내 완료로 바꿔요(18강).
   - `data/orders.ts`: 14강에서 만든 `addOrder`, `getOrders`, `updateOrderStatus`, `OrderError`가 `data/orders.json`에 주문을 적어요.
-- 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `~/next-cafe` 폴더에 덮어써요. 점으로 시작하는 파일은 Finder에 안 보이니 `unzip -o ~/Downloads/112-next-cafe-order-start.zip -d ~/next-cafe`로 풀어요. 폴더부터 없으면 `npx create-next-app@latest next-cafe`(추천 기본값)로 먼저 만들어요. 덮어쓴 뒤 `cp .env.example .env.local`과 `npm install zod zustand @tanstack/react-query @tanstack/react-query-devtools`를 쳐요. 메뉴 사진은 들어 있지 않으니 `public/images`에 아무 사진이나 `americano.jpg`, `latte.jpg`, `mocha.jpg`, `greentea.jpg`, `new.jpg`라는 이름으로 넣어요.
+- 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `~/next-cafe` 폴더에 덮어써요. 점으로 시작하는 파일은 Finder에 안 보이니 `unzip -o ~/Downloads/112-next-cafe-order-start.zip -d ~/next-cafe`로 풀어요. Windows에서 `unzip: command not found`가 나오면 `unzip -o`를 `/c/Windows/System32/tar.exe -xf`로, `-d`를 `-C`로 바꿔 쳐요. 폴더부터 없으면 `npx create-next-app@latest next-cafe`(추천 기본값)로 먼저 만들어요. 덮어쓴 뒤 `cp .env.example .env.local`과 `npm install zod zustand @tanstack/react-query @tanstack/react-query-devtools`를 쳐요. 메뉴 사진은 들어 있지 않으니 `public/images`에 아무 사진이나 `americano.jpg`, `latte.jpg`, `mocha.jpg`, `greentea.jpg`, `new.jpg`라는 이름으로 넣어요.
 - React 13강의 `~/cafe-server`와 파이썬 서버(`uv run python -m http.server 8000`)를 켜 둬요. `/menu`의 공지를 물어요.
 - 11강의 `"use server"`와 Server Action, 12강의 `useActionState`와 zod `safeParse`, `z.flattenError`, 자바스크립트 7강의 `JSON.stringify`와 `JSON.parse`를 배운 것으로 써요.
 - 다루지 않아요: 로그인과 회원, 결제, 실시간 알림(WebSocket), 데이터베이스(다음 챕터).

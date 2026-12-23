@@ -178,6 +178,7 @@
     "176-pytest": "2026-12-23",
     "177-auth-session": "2026-12-23",
     "178-retry-idempotency": "2026-12-23",
-    "179-classification-metrics": "2026-12-23"
+    "179-classification-metrics": "2026-12-23",
+    "188-git-conflicts": "2026-12-23"
   }
 }

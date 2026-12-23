@@ -44,7 +44,7 @@
 - VS Code와 확장: [HTML 문서 구조](../../54-html-basics)에서 설치한 Live Preview, 저장할 때 정리하는 Prettier를 그대로 써요. 브라우저는 Chrome이에요.
 - 폴더: `mkdir ~/flea-market`로 만들고 File > Open Folder로 열어요.
 - `launch.json`: [HTML 문서 구조](../../54-html-basics)에서 만든 `~/profile/.vscode` 폴더를 통째로 `~/flea-market` 안에 복사해요. `~/profile`을 지웠으면 그 강의의 "수업 launch.json 넣기" 내용대로 `.vscode/launch.json`을 새로 만들어요. F5를 누르면 Chrome이 `http://127.0.0.1:3000/지금 연 파일`을 열어요.
-- 시작 파일 세 개를 받아요.
+- [시작 파일](./starter/) 세 개를 받아요.
   - [info.txt](./starter/info.txt): 페이지에 들어갈 글감이에요. 행사 정보, 판매자 8팀, 시간표, 신청서에 받을 것이 적혀 있어요. 옆에 열어 두고 옮겨 써요.
   - [market.png](./starter/market.png), [map.png](./starter/map.png): 폴더에 `images` 폴더를 만들고 그 안에 넣어요. 둘 다 Pillow로 그린 그림이에요.
 - 뼈대 코드는 없어요. 빈 파일에서 시작해요. JavaScript는 쓰지 않아요.

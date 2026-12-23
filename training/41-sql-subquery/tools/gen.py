@@ -1021,7 +1021,9 @@ si = next(i for i, r in enumerate(hard) if r[1] == "100000")
 ry = 498 + RH * (si + 1)
 o.append(pen_box(4, 96 - 8, ry - 4, 700 + 16, RH + 8, RED, width=5))
 o.append(p(f"position:absolute;left:96px;top:{lgb + 22}px;font-size:25px;font-weight:700;color:{RED};white-space:nowrap", "빨간 칸의 헬스 근력 중급은 새 평균보다 싸요", bi("rise", 4)))
-W("w-auto", o, "서브쿼리는 실행할 때마다 평균을 새로 구해요. 20만 원짜리 헬스 PT 집중 강좌를 하나 넣었어요. 평균 수강료가 104666.67원으로 올라가요. 왼쪽은 처음에 손으로 적은 97857로 고른 결과예요. 7개가 나오는데, 맨 아래 헬스 근력 중급 10만 원은 새 평균보다 싸요. 숫자가 옛날 평균에 멈춰 있어서 틀린 줄이 섞였어요. 오른쪽 서브쿼리는 새 평균으로 다시 계산해서 6개만 골라요. 데이터는 계속 바뀌니까, 기준이 되는 값은 손으로 적지 말고 서브쿼리로 그때그때 구해요." + REAL)
+o.append(p(f"position:absolute;left:990px;top:872px;font-size:25px;font-weight:700;color:{INK};white-space:nowrap", "다 봤으면 넣은 강좌를 지워요. 다음 장부터 다시 14개로 해요.", bi("rise", 4)))
+o.append(p(f"position:absolute;left:990px;top:916px;font-family:{MONO};font-size:24px;font-weight:700;color:{GR};white-space:nowrap", "DELETE FROM courses WHERE course_id = 15;", bi("rise", 4)))
+W("w-auto", o, "서브쿼리는 실행할 때마다 평균을 새로 구해요. 20만 원짜리 헬스 PT 집중 강좌를 하나 넣었어요. 평균 수강료가 104666.67원으로 올라가요. 왼쪽은 처음에 손으로 적은 97857로 고른 결과예요. 7개가 나오는데, 맨 아래 헬스 근력 중급 10만 원은 새 평균보다 싸요. 숫자가 옛날 평균에 멈춰 있어서 틀린 줄이 섞였어요. 오른쪽 서브쿼리는 새 평균으로 다시 계산해서 6개만 골라요. 데이터는 계속 바뀌니까, 기준이 되는 값은 손으로 적지 말고 서브쿼리로 그때그때 구해요. 다 봤으면 넣은 강좌를 DELETE로 지워요. 지우지 않으면 뒤에 나오는 평균과 줄 수가 화면과 달라져요." + REAL)
 
 
 # =====================================================================
@@ -1100,8 +1102,8 @@ o.append(p(f"position:absolute;left:{VX + 28}px;top:{VY + 22}px;font-size:26px;f
 o.append(f'<div{bi("rise", 4)} style="position:absolute;left:{VX + 60}px;top:{VY + 90}px;width:364px;height:300px;background:#FFFFFF;border:3px dashed {IN_C};border-radius:22px"></div>')
 o.append(p(f"position:absolute;left:{VX + 60}px;top:{VY + 200}px;width:364px;text-align:center;font-size:25px;font-weight:700;line-height:1.5;color:{IN_C}", "11월 신청 목록<br>32명", bi("rise", 4)))
 o.append(p(f"position:absolute;left:{VX + 28}px;top:{VY + 420}px;width:430px;font-size:26px;font-weight:700;line-height:1.45;color:{INK}", "점선 밖 8명이<br>NOT IN 결과예요", bi("rise", 4)))
-o.append(caption("NOT IN 목록 안에 NULL이 하나라도 있으면 결과가 0줄이 돼요. 안쪽 열에 빈 값이 없는지 먼저 봐요.", VY + 520 + 36, 5, size=24, color=SUB, left=1340, width=484))
-W("i-notin", o, "NOT IN은 목록에 없는 사람을 골라요. 안쪽 쿼리는 11월 신청 표에 나온 회원 번호 목록이에요. 바깥 쿼리는 그 목록에 없는 회원만 골라요. 결과는 8명이에요. 오른쪽 그림처럼 회원 40명 중 11월 신청자 32명을 빼면 8명이 남아요. 한 가지 주의할 점이 있어요. NOT IN의 목록 안에 NULL이 하나라도 섞이면 결과가 0줄이 돼요. 회원 번호처럼 비어 있지 않은 열로 목록을 만들어요." + REAL)
+o.append(caption("NOT IN 목록 안에 NULL이 하나라도 있으면 결과가 0줄이 돼요. 빈 값이 있는 열이면 안쪽에 IS NOT NULL을 걸어요.", VY + 520 + 36, 5, size=24, color=SUB, left=1340, width=484))
+W("i-notin", o, "NOT IN은 목록에 없는 사람을 골라요. 안쪽 쿼리는 11월 신청 표에 나온 회원 번호 목록이에요. 바깥 쿼리는 그 목록에 없는 회원만 골라요. 결과는 8명이에요. 오른쪽 그림처럼 회원 40명 중 11월 신청자 32명을 빼면 8명이 남아요. 한 가지 주의할 점이 있어요. NOT IN의 목록 안에 NULL이 하나라도 섞이면 결과가 0줄이 돼요. NULL과 다른지 물으면 답이 참이 아니라서 모든 줄이 걸러져요. 회원 번호처럼 비어 있지 않은 열로 목록을 만들거나, 안쪽 WHERE에 IS NOT NULL을 걸어서 빈 값을 빼요." + REAL)
 
 # ---------- i-join: the same with JOIN ----------
 o = frame("i-join", EB2, "JOIN으로 써도 같은 두 사람이 나와요", C2)
@@ -1343,14 +1345,14 @@ o += tb
 W("c-python", o, "파이썬 프로그래밍 12강에서 배운 컴프리헨션으로 같은 일을 해 봐요. 파이썬에서는 수강료 목록의 평균을 먼저 구해서 변수 avg에 담고, 다음 줄에서 avg보다 큰 값만 골랐어요. 결과는 SQL과 같은 여섯 개 수강료예요. 파이썬은 평균을 변수에 담아 두고 다음 줄에서 써요. SQL에는 변수가 없으니, 평균을 구하는 SELECT를 쓸 자리에 괄호로 바로 넣어요. 두 줄이 한 문장이 된 거예요. 색칠한 부분끼리 같은 일을 해요." + " 파이썬 출력은 fees.py를 실제로 실행한 결과예요.", ("p5", "비교하고 속 들여다보기"))
 
 o = frame("cmp", EB5, "서브쿼리를 넣는 자리는 네 곳이에요", C5)
-rows_ = [[kw("WHERE 열 > (…)", C1), "값 하나", kw("fee > (SELECT AVG(fee) …)"), "없어요"],
+rows_ = [[kw("WHERE 열 > (…)", C1), "값 하나", kw("fee > (SELECT AVG(fee) …)"), "FROM 임시 표와 JOIN"],
          [kw("WHERE 열 IN (…)", C2), "목록", kw("member_id IN (SELECT member_id …)"), "JOIN"],
          [kw("FROM (…) AS 이름", C3), "표", kw("FROM (SELECT … GROUP BY …) AS paid"), "HAVING (거르기만 할 때)"],
-         [kw("SELECT (…) AS 이름", C4), "값 하나", kw("(SELECT COUNT(*) FROM members) AS 전체"), "없어요"]]
+         [kw("SELECT (…) AS 이름", C4), "값 하나", kw("(SELECT COUNT(*) FROM members) AS 전체"), "CROSS JOIN (안 다뤄요)"]]
 tb, y0 = table(96, 220, ["자리", "결과 모양", "예", "같은 일을 하는 다른 방법"], rows_, [420, 200, 720, 388], "cmp-tb", size=26, rh=110, order=1, stagger=True, bold_first=False)
 o += tb
 o.append(caption("모양이 맞지 않으면 오류가 나요. 어떤 모양이 나오는지는 안쪽 SELECT만 따로 쳐서 확인해요.", y0 + 4 * 110 + 50, 5, size=29))
-W("cmp", o, "지금까지 본 네 자리를 한 표에 모았어요. WHERE의 비교 기호 뒤에는 값 하나가 나오는 서브쿼리를 둬요. IN 괄호 안에는 목록이 나오는 서브쿼리를 둬요. 같은 일을 JOIN으로도 할 수 있어요. FROM 뒤에는 표가 나오는 서브쿼리를 두고 AS로 이름을 붙여요. 거르기만 할 때는 HAVING이 더 짧아요. SELECT 칸에는 값 하나가 나오는 서브쿼리를 둬요. 자리에 맞지 않는 모양을 넣으면 다음 파트에서 볼 오류가 나요. 그래서 안쪽 SELECT만 따로 쳐서 모양부터 확인하는 습관이 가장 쓸모 있어요.")
+W("cmp", o, "지금까지 본 네 자리를 한 표에 모았어요. WHERE의 비교 기호 뒤에는 값 하나가 나오는 서브쿼리를 둬요. IN 괄호 안에는 목록이 나오는 서브쿼리를 둬요. 같은 일을 JOIN으로도 할 수 있어요. FROM 뒤에는 표가 나오는 서브쿼리를 두고 AS로 이름을 붙여요. 거르기만 할 때는 HAVING이 더 짧아요. SELECT 칸에는 값 하나가 나오는 서브쿼리를 둬요. 비교 기호 뒤와 SELECT 칸도 평균을 임시 표로 만들어 붙이는 방법이 있지만, 문장이 길어져서 수업에서는 서브쿼리로 써요. 자리에 맞지 않는 모양을 넣으면 다음 파트에서 볼 오류가 나요. 그래서 안쪽 SELECT만 따로 쳐서 모양부터 확인하는 습관이 가장 쓸모 있어요.")
 
 o = frame("explain", EB5, "EXPLAIN ANALYZE로 보면 안쪽 쿼리가 먼저 한 번 돌아요", C5)
 o.append(p(f"position:absolute;left:{1824 - 260}px;top:56px;width:260px;height:44px;border-radius:22px;background:{GRAY};text-align:center;font-size:22px;font-weight:700;line-height:44px;color:#FFFFFF", "참고, 읽기만"))
@@ -1388,7 +1390,7 @@ W("explain", o, "이 장은 참고로 읽기만 해요. 쿼리 앞에 EXPLAIN AN
 # part 6: errors and real cases
 # =====================================================================
 o = frame("x-table", EB6, "서브쿼리에서 자주 만나는 오류 여섯 가지", C6)
-tr = [("more than one row returned by a subquery used as an expression", "= 뒤 서브쿼리가 여러 줄을 돌려줬어요", "IN (…)으로 바꿔요"),
+tr = [("more than one row returned by a subquery used as an expression", "값 하나가 들어갈 자리(=, > 뒤나 SELECT 칸)에서 서브쿼리가 여러 줄을 돌려줬어요", "=은 IN, 그 밖은 MAX나 AVG"),
       ("subquery must return only one column", "SELECT 칸 서브쿼리가 열 두 개를 꺼냈어요", "열마다 서브쿼리 하나"),
       ("aggregate functions are not allowed in WHERE", "WHERE에 SUM, COUNT를 썼어요", "HAVING이나 FROM 서브쿼리"),
       ("aggregate function calls cannot be nested", "AVG(SUM(…))처럼 겹쳐 썼어요", "안쪽 집계를 FROM 서브쿼리로"),
@@ -1404,7 +1406,7 @@ for i, (q, a_, c_) in enumerate(tr):
     o.append(p(f"position:absolute;left:96px;top:{y + 60}px;width:1280px;font-size:24px;color:{SUB}", e(a_), ra))
     o.append(p(f"position:absolute;left:1400px;top:{y + 36}px;width:424px;font-size:25px;font-weight:700;color:{INK};white-space:nowrap", e(c_), ra))
 o.append(f'<div style="position:absolute;left:96px;top:{262 + 6 * 112}px;width:1728px;height:2px;background:{LINE}"></div>')
-W("x-table", o, "서브쿼리에서 자주 만나는 오류 여섯 가지예요. 첫째, 등호 뒤 서브쿼리가 여러 줄을 돌려주면 more than one row 오류가 나요. IN으로 바꿔요. 둘째, SELECT 칸 서브쿼리가 열을 두 개 꺼내면 only one column 오류가 나요. 셋째, WHERE에 SUM이나 COUNT를 쓰면 not allowed in WHERE가 나요. HAVING이나 FROM 서브쿼리를 써요. 넷째, AVG 안에 SUM을 겹쳐 쓰면 cannot be nested가 나요. 다섯째, FROM 서브쿼리에 AS 이름을 안 붙이고 paid 점 열 이름으로 부르면 paid라는 표를 못 찾는다고 나와요. 여섯째, 괄호 없이 SELECT를 바로 쓰면 SELECT 근처에서 문법 오류가 나요. 다섯째와 여섯째는 다음 장에서 실제 화면으로 봐요.", ("p6", "오류와 실제 상황"))
+W("x-table", o, "서브쿼리에서 자주 만나는 오류 여섯 가지예요. 첫째, 값 하나가 들어갈 자리에서 서브쿼리가 여러 줄을 돌려주면 more than one row 오류가 나요. 등호 뒤라면 IN으로 바꿔요. 크다, 작다를 비교하는 자리나 SELECT 칸이라면 MAX, AVG, LIMIT 1로 값 하나만 남겨요. 둘째, SELECT 칸 서브쿼리가 열을 두 개 꺼내면 only one column 오류가 나요. 셋째, WHERE에 SUM이나 COUNT를 쓰면 not allowed in WHERE가 나요. HAVING이나 FROM 서브쿼리를 써요. 넷째, AVG 안에 SUM을 겹쳐 쓰면 cannot be nested가 나요. 다섯째, FROM 서브쿼리에 AS 이름을 안 붙이고 paid 점 열 이름으로 부르면 paid라는 표를 못 찾는다고 나와요. 여섯째, 괄호 없이 SELECT를 바로 쓰면 SELECT 근처에서 문법 오류가 나요. 다섯째와 여섯째는 다음 장에서 실제 화면으로 봐요.", ("p6", "오류와 실제 상황"))
 
 o = frame("x-paren", EB6, "괄호와 AS 이름을 빼먹으면 이렇게 막혀요", C6)
 L1 = P("x-paren")
@@ -1513,7 +1515,7 @@ for i, (t_, c, rows) in enumerate(groups):
         o.append(p(f"position:absolute;left:{x}px;top:{y + 42}px;width:{GW}px;font-size:23px;color:{SUB}", e(d_)))
 o.append(f'<div style="position:absolute;left:96px;top:690px;width:1728px;height:2px;background:{LINE}"></div>')
 o.append(p(f"position:absolute;left:96px;top:716px;font-size:26px;font-weight:700;color:{RED}", "막히면"))
-errs = [("more than one row …", "= 대신 IN"), ("must return only one column", "열 하나만"), ("not allowed in WHERE", "HAVING이나 FROM 서브쿼리"), ('missing FROM-clause entry', "AS 이름 붙이기")]
+errs = [("more than one row …", "=은 IN, 그 밖은 MAX나 AVG"), ("must return only one column", "열 하나만"), ("not allowed in WHERE", "HAVING이나 FROM 서브쿼리"), ('missing FROM-clause entry', "AS 이름 붙이기")]
 for k, (a_, b_) in enumerate(errs):
     x = 96 + (k % 2) * 864
     y = 770 + (k // 2) * 90

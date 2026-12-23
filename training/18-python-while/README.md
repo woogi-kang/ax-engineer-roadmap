@@ -29,7 +29,7 @@
 
 | 할 일 | 슬라이드 |
 | --- | :---: |
-| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 터미널과 Git 9강 · 25–27쪽 |
+| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 터미널과 Git 10강 · 25–27쪽 |
 | `+=`, `-=` | 1강 |
 | 리스트, `for`, f-string 칸 맞추기, `print`의 `end`, `sum` `max` `min` `count` | 2강 |
 | 2차원 리스트 `scores[i][j]` | 3강 |

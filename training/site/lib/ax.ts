@@ -1,7 +1,7 @@
 export const projects = [
   { slug: "report", title: "사내 보고서 자동화", summary: "주문 내역에서 취소와 중복을 걸러 일일 결제 보고서를 만들어요.", files: ["orders.csv", "report.py"], basics: ["09-python-uv", "15-python-dict", "39-sql-aggregate"] },
   { slug: "support", title: "고객 문의 처리 시스템", summary: "반품 문의 20건 중 자동으로 답해도 되는 범위를 정해요.", files: ["tickets.csv", "answers.csv", "evaluate.py", "tickets-new.csv", "answers-new.csv"], basics: ["17-python-if", "19-python-functions"] },
-  { slug: "intranet", title: "내부망 사내 지식 검색", summary: "직원 권한과 출장 날짜에 맞는 규정만 찾아 근거와 함께 보여 줘요.", files: ["policies.json", "intranet.py"], basics: ["29-docker-basics", "36-sql-basics"] },
+  { slug: "intranet", title: "내부망 사내 지식 검색", summary: "직원 권한과 출장 날짜에 맞는 규정만 찾아 근거와 함께 보여 줘요.", files: ["policies.json", "intranet.py"], basics: ["15-python-dict", "23-python-comprehension", "129-python-errors-files"] },
   { slug: "tools", title: "도구 호출을 멈추고 인계하기", summary: "반품 조회 에이전트 앞에 예산·허용 목록·반복 차단·인계 장치를 두고 하나씩 꺼 봐요.", files: ["guard.py"], basics: ["17-python-if", "19-python-functions"] },
   { slug: "approval", title: "승인과 재시도 안전하게 처리하기", summary: "응답이 끊긴 접수, 승인 뒤 바뀐 요청, 바뀐 초안을 가상 주문 시스템으로 확인해요.", files: ["approval.py"], basics: ["19-python-functions", "43-sql-transaction"] },
 ] as const;
@@ -46,17 +46,18 @@ export const lessons: Lesson[] = [
     ] },
   { slug: "setup", part: 0, adds: "mock 모드 pytest · 브라우저 실습 · 코드 랩 지도", cover: "automation", title: "실습 환경 준비", summary: "API 키와 GPU 없이 코드 랩을 mock 모드로 한 번 통과시키고, 어떤 실습을 어디서 하는지 확인해요.",
     quizzes: [
-      {question: "어제 114 passed를 봤어요. 오늘 터미널을 새로 열고 labs 폴더로 가서 pytest를 쳤더니 ‘command not found: pytest’가 나와요. 무엇부터 할까요?", options: ["저장소를 지우고 처음부터 다시 받는다", "명령 앞에 AX_LAB_TARGET=solution을 붙인다", "source .venv/bin/activate로 가상 환경을 켠다"], correct: 2, why: "pytest는 labs/.venv 안에 깔려 있고, 터미널을 새로 열면 가상 환경이 꺼져 있어요. Windows Git Bash는 source .venv/Scripts/activate예요. AX_LAB_TARGET은 어느 코드를 시험할지만 정해요."},
+      {question: "어제 116 passed를 봤어요. 오늘 터미널을 새로 열고 labs 폴더로 가서 pytest를 쳤더니 ‘command not found: pytest’가 나와요. 무엇부터 할까요?", options: ["저장소를 지우고 처음부터 다시 받는다", "명령 앞에 AX_LAB_TARGET=solution을 붙인다", "source .venv/bin/activate로 가상 환경을 켠다"], correct: 2, why: "pytest는 labs/.venv 안에 깔려 있고, 터미널을 새로 열면 가상 환경이 꺼져 있어요. Windows Git Bash는 source .venv/Scripts/activate예요. AX_LAB_TARGET은 어느 코드를 시험할지만 정해요."},
       {question: "저장소 맨 위 폴더에서 pytest를 쳤더니 “ModuleNotFoundError: No module named 'shared'”가 나와요. 어떻게 할까요?", options: ["uv pip install shared로 패키지를 깐다", "cd labs로 옮긴 뒤 다시 친다", "starter 안에 shared 폴더를 만든다"], correct: 1, why: "shared는 인터넷에서 받는 패키지가 아니라 labs 안에 있는 폴더예요. labs에서 실행해야 그 폴더를 찾아요. 이름만 보고 설치하면 관계없는 패키지가 깔릴 수 있어요."},
       {question: "AX_LAB_TARGET=starter pytest 01-discovery/tests를 처음 쳤더니 8 failed가 나왔어요. 여덟 개 모두 NotImplementedError예요. 무슨 뜻일까요?", options: ["starter의 함수를 아직 채우지 않았다", "파이썬 버전이 낮아 문법이 깨졌다", "solution의 함수가 지워졌다"], correct: 0, why: "starter의 함수는 직접 채울 자리라 NotImplementedError를 내게 해 두었어요. 고장이 아니에요. 함수를 하나 채우고 다시 치면 실패 수가 줄어요."},
-      {question: "PowerShell에서 $env:AX_LAB_TARGET을 starter로 정하고 01 랩을 시험했어요. 같은 창에서 pytest만 쳤더니 114개가 모두 실패해요. 원인은 무엇일까요?", options: ["첫 시험이 solution 코드를 덮어썼다", "정한 값이 창에 남아 starter를 시험했다", "가상 환경이 꺼져 pytest가 바뀌었다"], correct: 1, why: "PowerShell에서 정한 값은 창을 닫을 때까지 남아요. Remove-Item Env:AX_LAB_TARGET으로 지우면 다시 solution을 시험해서 114 passed가 나와요."},
+      {question: "PowerShell에서 $env:AX_LAB_TARGET을 starter로 정하고 01 랩을 시험했어요. 같은 창에서 pytest만 쳤더니 116개가 모두 실패해요. 원인은 무엇일까요?", options: ["첫 시험이 solution 코드를 덮어썼다", "정한 값이 창에 남아 starter를 시험했다", "가상 환경이 꺼져 pytest가 바뀌었다"], correct: 1, why: "PowerShell에서 정한 값은 창을 닫을 때까지 남아요. Remove-Item Env:AX_LAB_TARGET으로 지우면 다시 solution을 시험해서 116 passed가 나와요."},
     ] },
   { slug: "role", part: 1, adds: "역할 정의 · 책임 축 세 개 · 역할 경계 표 · 운영 모델 세 가지", title: "AX 엔지니어의 역할과 경계", summary: "AX 엔지니어가 맡는 책임과 업무 책임자·데이터 소유자·보안·법무가 내리는 결정을 나눠요.", project: "support",
     quizzes: [
-      {question: "역할 경계 표에는 책임이 7줄 있고, 주된 소유자가 AX·엔지니어링 책임자인 줄은 1개예요. AX 엔지니어가 다른 소유자와 함께 일하는 줄은 몇 개일까요?", options: ["1개", "6개", "7개"], correct: 1, why: "7줄에서 직접 소유하는 1줄을 빼면 6줄이에요. 이 6줄에서는 결정을 다른 소유자가 내리고, AX 엔지니어는 측정·설계·구현을 맡아요."},
+      {question: "주문 데이터에 반품 상태 값이 비어 있는 행이 있어요. ‘접수 전’인지 ‘기록 누락’인지에 따라 답이 달라져요. 누가 무엇을 할까요?", options: ["AX 엔지니어가 더 자주 쓰이는 뜻을 골라 빈 값을 채운다", "데이터 소유자가 뜻을 정하고, AX 엔지니어가 빈 값을 처리하는 검사를 만든다", "업무 책임자가 뜻을 정하고, 데이터 소유자가 빈 값을 처리하는 검사를 만든다"], correct: 1, why: "원본 데이터의 정의와 품질은 데이터 소유자 몫이에요. AX 엔지니어는 정해진 뜻을 데이터 계약에 적고, 빈 값이 들어오면 멈추거나 따로 모으는 검사를 만들어요. 업무 책임자는 업무 목표와 최종 판단을 맡아요."},
       {question: "상담팀이 계좌번호가 적힌 문의 T025를 외부 모델 API로 보내 달라고 해요. 누가 승인할까요?", options: ["AX 엔지니어가 판단해 바로 보낸다", "요청한 상담팀장이 승인한다", "보안·법무 책임자가 승인하고, AX 엔지니어는 경로를 문서화하고 통제를 구현한다"], correct: 2, why: "보안 정책과 예외 승인은 보안·법무 책임자 몫이에요. AX 엔지니어는 대신 승인하지 않고, 승인 전까지 외부 전송을 막아요."},
       {question: "배포 석 달 뒤, 상담원의 모든 질문과 수정 요청이 중앙 AX팀으로만 와요. 무엇부터 정할까요?", options: ["업무 책임자와 교육·지원·수정 권한·인수인계 기준을 정한다", "AX팀 인원을 늘려 계속 받는다", "모든 수정 요청을 자동화한다"], correct: 0, why: "중앙 AX팀이 모든 수정·지원의 영구 담당자가 되는 것은 역할 모델의 위험 신호예요. 실제 사용과 절차 변경은 조직·업무 책임자와 함께 넘겨야 해요."},
       {question: "엔지니어가 상담팀장의 말만 듣고 ‘파손·오배송 보상 승인’을 자동화 범위에 혼자 넣었어요. 어디서 바로잡을까요?", options: ["모델 프롬프트에 보상 규정을 더 넣는다", "범위를 업무 책임자와 다시 합의하고, 합의 전까지 사람 담당으로 둔다", "롤백 스위치만 추가하고 진행한다"], correct: 1, why: "업무 목표와 범위의 최종 판단은 업무 책임자 몫이에요. 예외 승인처럼 위험한 행동은 합의가 끝날 때까지 사람이 맡는 범위에 남겨요."},
+      {question: "고객지원팀, 운영팀, 총무팀에 AX 엔지니어가 한 명씩 있어요. 세 사람이 문의 분류기를 따로 만들었고, 개인정보를 가리는 규칙도 서로 달라요. 어떤 운영 모델의 어떤 위험일까요?", options: ["현업 임베디드의 팀별 고립과 중복 구현", "중앙 AX팀의 플랫폼 구축이 앞설 위험", "허브 앤드 스포크의 책임과 지원 경계가 흐려질 위험"], correct: 0, why: "엔지니어가 저마다 부서 안에 있어서 실제 병목은 잘 보지만, 같은 기능을 세 번 만들었어요. 중앙 AX팀이라면 한 조직이 만들었을 테고, 허브 앤드 스포크라면 개인정보 규칙을 중앙 기반팀이 한 벌로 관리해요."},
     ] },
   { slug: "discovery", part: 1, adds: "관찰·인터뷰 · 기준선과 선행·후행 지표 · 업무 후보 평가표", title: "업무 발견 인터뷰와 기준선 측정", summary: "담당자 인터뷰로 업무 발굴 카드를 쓰고, 기준선을 잰 뒤 평가표로 먼저 분석할 업무 하나를 골라요.", project: "support", cover: "analysis",
     quizzes: [

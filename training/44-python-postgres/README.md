@@ -1,6 +1,6 @@
 # SQL 9강 · 파이썬에서 PostgreSQL 사용하기
 
-> 지금까지 psql 창에 직접 치던 SQL을 파이썬 프로그램이 보내게 해요. psycopg로 `my-pg`의 `shop_demo`에 접속해서 강좌 목록을 받아 찍고, 수강 신청을 한 줄 넣어요. 터미널과 Git 9강의 uv, 파이썬 프로그래밍 2~14강의 파이썬, Docker와 데이터베이스 7강의 컨테이너, 3강부터 쓰는 스포츠 센터 데이터를 이어서 써요.
+> 지금까지 psql 창에 직접 치던 SQL을 파이썬 프로그램이 보내게 해요. psycopg로 `my-pg`의 `shop_demo`에 접속해서 강좌 목록을 받아 찍고, 수강 신청을 한 줄 넣어요. 터미널과 Git 10강의 uv, 파이썬 프로그래밍 2~14강의 파이썬, Docker와 데이터베이스 7강의 컨테이너, 3강부터 쓰는 스포츠 센터 데이터를 이어서 써요.
 
 <!-- curriculum:top -->
 
@@ -23,7 +23,7 @@
 
 | 할 일 | 강의 |
 | --- | :---: |
-| `uv init --no-package`, `uv add`, `uv run main.py` | 터미널과 Git 9강 |
+| `uv init --no-package`, `uv add`, `uv run main.py` | 터미널과 Git 10강 |
 | 튜플과 리스트, `for`, f-string 포맷(`:>2`, `:,`) | 파이썬 프로그래밍 2강 |
 | 딕셔너리(`c["fee"]`) | 파이썬 프로그래밍 4강 |
 | `if`, 함수(`def`, `return`) | 파이썬 프로그래밍 6강, 8강 |
@@ -123,7 +123,7 @@ uv run main.py
 연결 성공: ('shop_demo', 'postgres')
 ```
 
-`cafe1234`는 내 컴퓨터에서만 쓰는 연습용 비밀번호라서 코드에 적었어요. 진짜 비밀번호는 코드에 적지 않아요. 터미널과 Git 4강에서 `.env`를 `.gitignore`에 적어 숨긴 것처럼 코드 밖에 두고, GitHub에 올리지 않아요. 비밀 값을 코드 밖에 두는 방법은 LLM API와 프롬프팅 2강에서 다시 나와요.
+`cafe1234`는 내 컴퓨터에서만 쓰는 연습용 비밀번호라서 코드에 적었어요. 진짜 비밀번호는 코드에 적지 않아요. 터미널과 Git 5강에서 `.env`를 `.gitignore`에 적어 숨긴 것처럼 코드 밖에 두고, GitHub에 올리지 않아요. 비밀 값을 코드 밖에 두는 방법은 LLM API와 프롬프팅 2강에서 다시 나와요.
 
 ### 3. 강좌 목록 찍기
 
@@ -238,7 +238,7 @@ shop_demo=# SELECT * FROM enrollments ORDER BY enrollment_id DESC LIMIT 2;
 | --- | --- | --- |
 | `ModuleNotFoundError: No module named 'psycopg'` | 이 프로젝트에 psycopg를 안 넣었어요 | `uv add "psycopg[binary]"` 뒤 `uv run main.py` |
 | `ImportError: no pq wrapper available.` | `[binary]` 없이 넣어서 접속 부품(libpq)을 못 찾았어요 | `uv add "psycopg[binary]"` |
-| `connection failed: ... port 5433 failed: Connection refused` | DSN의 포트가 컨테이너와 다르거나 컨테이너가 꺼졌어요 | `docker ps`로 확인하고 `-p` 왼쪽 숫자를 `port=`에 적어요 |
+| `connection failed: ... port 5433 failed: Connection refused` | DSN의 포트가 컨테이너와 다르거나 컨테이너가 꺼졌어요 | `docker ps`로 확인하고 `-p` 왼쪽 숫자를 `port=`에 적어요. 아래에 `Multiple connection attempts failed`와 주소별 줄이 더 나올 수 있어요. `OperationalError` 줄만 읽으면 돼요 |
 | `FATAL:  password authentication failed for user "postgres"` | 비밀번호가 `POSTGRES_PASSWORD`와 달라요 | `password=cafe1234` |
 | `<bound method Cursor.fetchone of ...>`가 찍혀요 | `fetchone` 뒤 괄호를 뺐어요 | `fetchone()` |
 | `TypeError: query parameters should be a sequence or a mapping, got str` | `(MONTH)`처럼 쉼표 없이 넘겨서 튜플이 아니에요 | `(MONTH,)` |

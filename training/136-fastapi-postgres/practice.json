@@ -1,0 +1,213 @@
+{
+ "v": 1,
+ "kind": "sql",
+ "source": "터미널 칸은 tools/demo.py가 실제 서버에 curl로 보내 tools/out/res.json에 모은 출력이에요(date와 server 줄은 뺐어요). SQL 칸은 postgres:18의 psql, 파이썬 칸은 파이썬 3.14로 맞는 답을 실행한 출력이에요.",
+ "prompt": "shop_demo",
+ "setup": "DROP TABLE IF EXISTS orders;\nDROP TABLE IF EXISTS menus;\n\nCREATE TABLE menus (\n  id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  name text NOT NULL,\n  price integer NOT NULL CHECK (price > 0),\n  sold_out boolean NOT NULL DEFAULT false\n);\n\nCREATE TABLE orders (\n  id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  menu_id integer NOT NULL REFERENCES menus (id),\n  qty integer NOT NULL CHECK (qty BETWEEN 1 AND 10),\n  status text NOT NULL DEFAULT '접수'\n);\n\nINSERT INTO menus (name, price, sold_out) VALUES\n  ('아메리카노', 4500, false),\n  ('라떼', 5000, true),\n  ('모카', 5500, false),\n  ('녹차', 4800, false);\n",
+ "cells": [
+  {
+   "id": "fk",
+   "chain": "fk",
+   "page": 9,
+   "title": "없는 메뉴 번호로 주문 넣어 보기",
+   "part": "3 · 데이터베이스 준비하기",
+   "code": "INSERT INTO orders (menu_id, qty)\nVALUES (4, 1)\nRETURNING id;\nINSERT INTO orders (menu_id, qty)\nVALUES (9, 1)\nRETURNING id;",
+   "expect": [
+    "shop_demo=# INSERT INTO orders (menu_id, qty)",
+    "shop_demo-# VALUES (4, 1)",
+    "shop_demo-# RETURNING id;",
+    " id",
+    "----",
+    "  1",
+    "(1 row)",
+    "",
+    "INSERT 0 1",
+    "shop_demo=# INSERT INTO orders (menu_id, qty)",
+    "shop_demo-# VALUES (9, 1)",
+    "shop_demo-# RETURNING id;",
+    "ERROR:  insert or update on table \"orders\" violates foreign key constraint \"orders_menu_id_fkey\"",
+    "DETAIL:  Key (menu_id)=(9) is not present in table \"menus\"."
+   ],
+   "kind": "sql"
+  },
+  {
+   "id": "yield0",
+   "chain": "yield",
+   "page": 15,
+   "title": "준비",
+   "part": "4 · 연결을 빌려주는 get_conn",
+   "code": "class Conn:\n    \"\"\"psycopg 연결을 흉내 내요. with 블록을 나가면 닫혀요.\"\"\"\n    def __enter__(self):\n        print(\"연결 열기\")\n        self.closed = False\n        return self\n\n    def __exit__(self, *error):\n        self.closed = True\n        print(\"COMMIT, 연결 닫기\")\n\n    def execute(self, sql):\n        if self.closed:\n            print(\"OperationalError: the connection is closed\")\n        else:\n            print(\"실행:\", sql)\n\n\ndef fastapi_call(path_function, dependency):\n    \"\"\"FastAPI가 Depends를 다루는 순서를 흉내 내요.\"\"\"\n    given = dependency()\n    if hasattr(given, \"__next__\"):\n        conn = next(given)  # yield까지 실행\n        path_function(conn)\n        next(given, None)  # yield 아래를 마저 실행\n    else:\n        path_function(given)",
+   "hidden": true,
+   "kind": "python"
+  },
+  {
+   "id": "yield",
+   "chain": "yield",
+   "page": 15,
+   "title": "SQL을 보내기도 전에 연결이 닫히는 get_conn 고치기",
+   "part": "4 · 연결을 빌려주는 get_conn",
+   "code": "def get_conn():\n    with Conn() as conn:\n        return conn\n\n\ndef read_menus(conn):\n    conn.execute(\"SELECT * FROM menus\")\n\n\nfastapi_call(read_menus, get_conn)",
+   "expect": [
+    "연결 열기",
+    "실행: SELECT * FROM menus",
+    "COMMIT, 연결 닫기"
+   ],
+   "diff": "고쳐 보는 칸이에요. 연결을 연 채로 빌려주려면 어느 낱말로 적어야 하나요? `get_conn`에서 한 낱말만 바꿔서 열기, 실행, 닫기 순서로 찍히게 해요. 진짜 psycopg와 FastAPI 대신 순서만 흉내 낸 코드예요.",
+   "kind": "python"
+  },
+  {
+   "id": "cols",
+   "chain": "cols",
+   "page": 17,
+   "title": "JSON 이름과 맞지 않는 열 이름 고치기",
+   "part": "5 · 함수마다 SQL로 바꾸기",
+   "code": "SELECT id, name, sold_out AS soldOut\nFROM menus\nWHERE id = 2;",
+   "expect": [
+    "shop_demo=# SELECT id, name, sold_out AS \"soldOut\"",
+    "shop_demo-# FROM menus",
+    "shop_demo-# WHERE id = 2;",
+    " id | name | soldOut",
+    "----+------+---------",
+    "  2 | 라떼 | t",
+    "(1 row)",
+    ""
+   ],
+   "diff": "고쳐 보는 칸이에요. 열 이름이 `soldout`으로 나와서 `Menu` 모델의 `soldOut`과 맞지 않아요. 첫 줄만 고쳐서 이름이 `soldOut`이 되게 해요.",
+   "kind": "sql"
+  },
+  {
+   "id": "insert",
+   "chain": "insert",
+   "page": 23,
+   "title": "넣은 주문의 번호를 바로 돌려받기",
+   "part": "5 · 함수마다 SQL로 바꾸기",
+   "code": "INSERT INTO orders (menu_id, qty)\nVALUES (3, 2);",
+   "expect": [
+    "shop_demo=# INSERT INTO orders (menu_id, qty)",
+    "shop_demo-# VALUES (3, 2)",
+    "shop_demo-# RETURNING id, menu_id AS \"menuId\", qty, status;",
+    " id | menuId | qty | status",
+    "----+--------+-----+--------",
+    "  1 |      3 |   2 | 접수",
+    "(1 row)",
+    "",
+    "INSERT 0 1"
+   ],
+   "diff": "고쳐 보는 칸이에요. 지금은 `INSERT 0 1`만 나와서 주문 번호를 몰라요. INSERT 문장 끝에 한 줄을 이어서 id, `\"menuId\"`, qty, status 네 열을 받아요. `create_order`가 이 줄을 손님에게 돌려줘요.",
+   "kind": "sql"
+  },
+  {
+   "id": "tx",
+   "chain": "tx",
+   "page": 26,
+   "title": "되돌린 주문과 다음 주문 번호 예상하기",
+   "part": "6 · 트랜잭션과 오류 잡기",
+   "code": "BEGIN;\nINSERT INTO orders (menu_id, qty)\nVALUES (1, 2)\nRETURNING id;\nROLLBACK;\nSELECT count(*) FROM orders;\nINSERT INTO orders (menu_id, qty)\nVALUES (1, 2)\nRETURNING id;",
+   "expect": [
+    "shop_demo=# BEGIN;",
+    "BEGIN",
+    "shop_demo=*# INSERT INTO orders (menu_id, qty)",
+    "shop_demo-*# VALUES (1, 2)",
+    "shop_demo-*# RETURNING id;",
+    " id",
+    "----",
+    "  1",
+    "(1 row)",
+    "",
+    "INSERT 0 1",
+    "shop_demo=*# ROLLBACK;",
+    "ROLLBACK",
+    "shop_demo=# SELECT count(*) FROM orders;",
+    " count",
+    "-------",
+    "     0",
+    "(1 row)",
+    "",
+    "shop_demo=# INSERT INTO orders (menu_id, qty)",
+    "shop_demo-# VALUES (1, 2)",
+    "shop_demo-# RETURNING id;",
+    " id",
+    "----",
+    "  2",
+    "(1 row)",
+    "",
+    "INSERT 0 1"
+   ],
+   "kind": "sql"
+  },
+  {
+   "id": "fk400",
+   "kind": "replay",
+   "page": 28,
+   "part": "6 · 트랜잭션과 오류 잡기",
+   "title": "주문이 있는 메뉴는 지우지 않고 품절로 바꾸기",
+   "steps": [
+    {
+     "cmd": "curl -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}'",
+     "out": [
+      "{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}"
+     ],
+     "cwd": "~/cafe-api"
+    },
+    {
+     "cmd": "curl -i -X DELETE localhost:8000/menus/1",
+     "out": [
+      "HTTP/1.1 400 Bad Request",
+      "content-length: 88",
+      "content-type: application/json",
+      "",
+      "{\"detail\":\"주문이 있는 메뉴는 지울 수 없어요. 품절로 바꿔 주세요\"}"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "ForeignKeyViolation을 except로 잡아서 500 대신 400이 와요."
+    },
+    {
+     "cmd": "curl -X PUT localhost:8000/menus/1 -H \"Content-Type: application/json\" -d '{\"name\": \"아메리카노\", \"price\": 4500, \"soldOut\": true}'",
+     "out": [
+      "{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":true}"
+     ],
+     "cwd": "~/cafe-api"
+    }
+   ]
+  },
+  {
+   "id": "restart",
+   "kind": "replay",
+   "page": 33,
+   "part": "8 · 실제 상황",
+   "title": "서버를 껐다 켠 뒤에도 남은 유자차 찾기",
+   "steps": [
+    {
+     "cmd": "curl -X POST localhost:8000/menus -H \"Content-Type: application/json\" -d '{\"name\": \"유자차\", \"price\": 5200}'",
+     "out": [
+      "{\"id\":5,\"name\":\"유자차\",\"price\":5200,\"soldOut\":false}"
+     ],
+     "cwd": "~/cafe-api"
+    },
+    {
+     "cmd": "curl -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 5, \"qty\": 1}'",
+     "out": [
+      "{\"id\":1,\"menuId\":5,\"qty\":1,\"status\":\"접수\"}"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "여기서 서버 터미널의 서버를 Ctrl+C로 끄고 다시 켰어요."
+    },
+    {
+     "cmd": "curl localhost:8000/menus",
+     "out": [
+      "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false},{\"id\":5,\"name\":\"유자차\",\"price\":5200,\"soldOut\":false}]"
+     ],
+     "cwd": "~/cafe-api"
+    },
+    {
+     "cmd": "curl localhost:8000/orders",
+     "out": [
+      "[{\"id\":1,\"menuId\":5,\"qty\":1,\"status\":\"접수\"}]"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "7강에서는 서버를 다시 켜면 둘 다 사라졌어요. 지금은 데이터베이스가 갖고 있어요."
+    }
+   ]
+  }
+ ]
+}

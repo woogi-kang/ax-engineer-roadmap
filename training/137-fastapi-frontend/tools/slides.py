@@ -100,7 +100,7 @@ o.append(arrow(546, 705, 1374, 705, REQ, 3, 5, 22, wipe=True))
 o.append(label(960, 664, "fetch(\"http://localhost:8000/menus\")", REQ, 3, 24))
 o.append(p(f"position:absolute;left:810px;top:736px;width:300px;padding:8px 0;border-radius:12px;background:{GR};text-align:center;font-size:26px;font-weight:900;color:#FFFFFF", "검사 없음", fade(4)))
 o.append(label(960, 820, "서버에서 서버로 묻는 일이에요", GR, 4, 24, mono=False))
-o.append(caption(890, "CORS는 화면 속 코드를 지키려고 브라우저가 하는 검사예요. curl과 서버는 하지 않아요", 5, SUB, 28))
+o.append(caption(890, "CORS는 화면 속 코드가 다른 사이트의 답을 몰래 읽지 못하게 브라우저가 하는 검사예요. curl과 서버는 하지 않아요", 5, SUB, 28))
 W("big", o, "오늘의 큰 그림이에요. 오른쪽이 8강까지 만든 FastAPI, 8000번이에요. 왼쪽 위는 브라우저예요. 화면은 Vite가 5173번에서 내줬어요. 이 화면 속 코드가 8000번에 fetch를 보내면 출처가 달라서 브라우저가 CORS 검사를 해요. 왼쪽 아래는 Next 서버, 3000번이에요. Next.js 6강의 서버 컴포넌트는 Next 서버에서 실행되니까 같은 fetch라도 서버가 서버에 묻는 일이에요. 여기에는 검사가 없어요. CORS는 내가 연 화면의 코드가 다른 사이트의 데이터를 몰래 읽지 못하게 브라우저가 거는 규칙이에요. 그래서 앞 장의 curl처럼 브라우저가 아닌 쪽은 아무것도 막히지 않아요. 색은 브라우저 파랑, FastAPI 초록, 화면을 내주는 Vite와 Next 서버 갈색, 요청 주황으로 모든 장에서 같아요.")
 
 o = [sec("origin")] + H(P2, "출처는 프로토콜, 호스트, 포트 세 칸이 다 같아야 같아요")

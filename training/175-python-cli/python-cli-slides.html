@@ -185,7 +185,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <svg data-build-in="draw order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#A33131" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M1530,778 L1559,781 1588,776"></path></g></svg>
 <p data-build-in="fade order 1" data-delay="300" style="position:absolute;left:1516px;top:832px;white-space:nowrap;font-size:26px;font-weight:700;line-height:1.35;color:#A33131;text-align:left;">일부러 틀리게 적었어요</p>
 <p style="position:absolute;left:96px;top:950px;white-space:nowrap;font-size:32px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">한 줄에 메뉴, 가격, 잔수예요. 남은 두 파일도 echo로 같은 방법으로 만들어요.</p>
-<aside>터미널과 Git 9강에서 한 것처럼 uv init --no-package로 새 폴더를 만들고 들어가요. 주문 파일은 echo와 꺾쇠로 만들어요. 꺾쇠 하나는 새로 쓰기, 두 개는 끝에 이어 쓰기예요. 터미널과 Git 1강에서 했어요. 한 줄이 주문 하나고, 메뉴와 가격과 잔수를 빈칸으로 띄워요. 수요일 파일의 둘째 줄은 잔수를 숫자 대신 두잔이라고 적었어요. 나중에 이 줄 때문에 프로그램이 멈추는 장면을 볼 거예요. VS Code로 만들어도 되지만 마지막 줄 끝에서 Enter를 한 번 쳐야 해요. 안 치면 파일 두 개를 이어 붙일 때 두 줄이 한 줄로 붙어요.</aside>
+<aside>터미널과 Git 10강에서 한 것처럼 uv init --no-package로 새 폴더를 만들고 들어가요. 주문 파일은 echo와 꺾쇠로 만들어요. 꺾쇠 하나는 새로 쓰기, 두 개는 끝에 이어 쓰기예요. 터미널과 Git 1강에서 했어요. 한 줄이 주문 하나고, 메뉴와 가격과 잔수를 빈칸으로 띄워요. 수요일 파일의 둘째 줄은 잔수를 숫자 대신 두잔이라고 적었어요. 나중에 이 줄 때문에 프로그램이 멈추는 장면을 볼 거예요. VS Code로 만들어도 되지만 마지막 줄 끝에서 Enter를 한 번 쳐야 해요. 안 치면 파일 두 개를 이어 붙일 때 두 줄이 한 줄로 붙어요.</aside>
 </section>
 <section id="hard" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
 <p id="eyebrow" style="position:absolute;left:96px;top:44px;width:1728px;font-size:26px;font-weight:700;color:#2459C9">1. 파일 이름이 코드 안에 있으면</p>
@@ -652,7 +652,7 @@ return { enter() { way = 'out'; end = 'pipe'; draw(); } };
 <p style="position:absolute;left:1240px;top:384px;white-space:nowrap;font-size:30px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;"><span style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;color:#0B7285;white-space:nowrap">!.env.example</span> 보기 파일은<br>다시 넣어요</p>
 <p data-build-in="fade order 2" style="position:absolute;left:1240px;top:800px;white-space:nowrap;font-size:36px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">안 알려 주면 못 읽어요</p>
 <p data-build-in="fade order 2" style="position:absolute;left:1240px;top:862px;white-space:nowrap;font-size:30px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">파이썬이 스스로 .env를<br>찾아 읽지는 않아요</p>
-<aside>늘 쓸 값은 .env라는 글자 파일에 이름=값으로 적어 둬요. 순서가 중요해요. 파일을 만들기 전에 .gitignore부터 적어서 Git이 보지 않게 해요. uv init이 만든 .gitignore에는 .env가 없어요. 느낌표가 붙은 줄은 이름만 적은 보기 파일은 올리겠다는 뜻이에요. .env는 VS Code로 만들어요. echo로 만들면 값이 터미널 기록에 남아요. 실행할 때 --env-file .env를 붙이면 uv가 파일을 읽어 환경 변수로 넣어 줘요. 붙이지 않으면 키가 없다고 나와요. 화면의 값은 지어낸 연습용이에요. 비밀 값이 커밋에 들어갔을 때 할 일은 터미널과 Git 16강에 있어요. 출력은 tools/demo.py에서 실제로 실행한 결과예요.</aside>
+<aside>늘 쓸 값은 .env라는 글자 파일에 이름=값으로 적어 둬요. 순서가 중요해요. 파일을 만들기 전에 .gitignore부터 적어서 Git이 보지 않게 해요. uv init이 만든 .gitignore에는 .env가 없어요. 느낌표가 붙은 줄은 이름만 적은 보기 파일은 올리겠다는 뜻이에요. .env는 VS Code로 만들어요. echo로 만들면 값이 터미널 기록에 남아요. 실행할 때 --env-file .env를 붙이면 uv가 파일을 읽어 환경 변수로 넣어 줘요. 붙이지 않으면 키가 없다고 나와요. 화면의 값은 지어낸 연습용이에요. 비밀 값이 커밋에 들어갔을 때 할 일은 터미널과 Git 17강에 있어요. 출력은 tools/demo.py에서 실제로 실행한 결과예요.</aside>
 </section>
 <section id="final" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
 <p id="eyebrow" style="position:absolute;left:96px;top:44px;width:1728px;font-size:26px;font-weight:700;color:#0B7285">5. 환경 변수와 비밀 값</p>
@@ -702,7 +702,7 @@ return { enter() { way = 'out'; end = 'pipe'; draw(); } };
 <p data-build-in="rise order 1" data-delay="300" style="position:absolute;left:896px;top:596px;width:480px;height:112px;display:flex;align-items:center;font-size:30px;color:#4A5262"><span>안내가 결과에 섞였어요</span></p>
 <p data-build-in="rise order 1" data-delay="300" style="position:absolute;left:1386px;top:596px;width:438px;height:112px;display:flex;align-items:center;font-size:30px;font-weight:700;color:#1D2330"><span>file=sys.stderr를 더해요</span></p>
 <div style="position:absolute;left:96px;top:708px;width:1728px;height:2px;background:#DCD8CE"></div>
-<p data-build-in="rise order 1" data-delay="400" style="position:absolute;left:96px;top:708px;width:790px;height:112px;display:flex;align-items:center;"><span><span style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;color:#A33131;white-space:nowrap">'cp949' codec can't decode</span></span></p>
+<p data-build-in="rise order 1" data-delay="400" style="position:absolute;left:96px;top:708px;width:790px;height:112px;display:flex;align-items:center;"><span><span style="font-size:32px;font-weight:700;color:#1D2330">한글이 깨져 나와요</span></span></p>
 <p data-build-in="rise order 1" data-delay="400" style="position:absolute;left:896px;top:708px;width:480px;height:112px;display:flex;align-items:center;font-size:30px;color:#4A5262"><span>Windows의 파이썬 3.14 이하예요</span></p>
 <p data-build-in="rise order 1" data-delay="400" style="position:absolute;left:1386px;top:708px;width:438px;height:112px;display:flex;align-items:center;font-size:30px;font-weight:700;color:#1D2330"><span>export PYTHONUTF8=1</span></p>
 <div style="position:absolute;left:96px;top:820px;width:1728px;height:2px;background:#DCD8CE"></div>
@@ -710,7 +710,7 @@ return { enter() { way = 'out'; end = 'pipe'; draw(); } };
 <p data-build-in="rise order 1" data-delay="500" style="position:absolute;left:896px;top:820px;width:480px;height:112px;display:flex;align-items:center;font-size:30px;color:#4A5262"><span>.env를 안 읽었어요</span></p>
 <p data-build-in="rise order 1" data-delay="500" style="position:absolute;left:1386px;top:820px;width:438px;height:112px;display:flex;align-items:center;font-size:30px;font-weight:700;color:#1D2330"><span>--env-file .env를 붙여요</span></p>
 <div style="position:absolute;left:96px;top:932px;width:1728px;height:2px;background:#DCD8CE"></div>
-<aside>막혔을 때 화면에 나온 글을 왼쪽 칸에서 찾아요. 셋째 줄은 오류가 아니라 키보드로 칠 글을 기다리는 거예요. Ctrl과 C를 같이 눌러 나와요. 다섯째 줄은 Windows에서 파이썬 3.14 이하를 쓸 때 볼 수 있어요. 파이프로 들어온 한글을 다른 방식으로 읽으려다 멈춘 거예요. export PYTHONUTF8=1을 한 번 치고 다시 돌려요. 3.15부터는 처음부터 UTF-8로 읽어요. 이 오류는 Mac에서 같은 조건을 흉내 내 확인했어요.</aside>
+<aside>막혔을 때 화면에 나온 글을 왼쪽 칸에서 찾아요. 셋째 줄은 오류가 아니라 키보드로 칠 글을 기다리는 거예요. Ctrl과 C를 같이 눌러 나와요. 다섯째 줄은 Windows에서 파이썬 3.14 이하를 쓸 때 볼 수 있어요. 파이프로 들어온 한글을 다른 방식으로 읽어서, 메뉴 이름이 엉뚱한 글자로 나와요. export PYTHONUTF8=1을 한 번 치고 다시 돌려요. 3.15부터는 처음부터 UTF-8로 읽어요.</aside>
 </section>
 <section id="cheatsheet" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
 <h2 style="position:absolute;left:96px;top:72px;font-size:60px;font-weight:700;line-height:1.15;color:#1D2330">한 장 요약</h2>

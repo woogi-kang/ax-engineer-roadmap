@@ -61,6 +61,39 @@ test("src, data, data/manual, project는 폴더째 담아요", () => {
   assert.equal(zipPath("extras/fonts/start"), "extras/fonts/start.zip");
 });
 
+test("미니 프로젝트의 starter는 폴더 이름 없이, 하위 폴더와 .env.example까지 담아요", () => {
+  const at = "projects/cafe-manual-bot";
+  const { root } = repo({
+    [`${at}/starter/data/manual/refund.md`]: "환불",
+    [`${at}/starter/src/rag.py`]: "1",
+    [`${at}/starter/.env.example`]: "OPENAI_API_KEY=\n",
+    [`${at}/starter/node_modules/a/index.js`]: "빼요",
+    [`${at}/starter/src/__pycache__/rag.pyc`]: "빼요",
+    [`${at}/solution/src/rag.py`]: "답안",
+  });
+  assert.deepEqual(Object.keys(unpack(folderZip(root, `${at}/starter`))).sort(), [".env.example", "data/manual/refund.md", "src/rag.py"]);
+  assert.equal(zipPath(`${at}/starter`), `${at}/starter.zip`);
+  fs.writeFileSync(path.join(root, at, "starter/.env"), "OPENAI_API_KEY=1");
+  assert.throws(() => linkedFolders(root, [at]), /비밀 값 파일/);
+  assert.throws(() => folderZip(root, `${at}/starter`), /비밀 값 파일/);
+});
+
+test("starter는 파일이 두 개 이상이거나 README가 가리킬 때만 zip으로 만들어요", () => {
+  const { root } = repo({
+    "projects/two/README.md": "[books.py](./starter/books.py)",
+    "projects/two/starter/books.py": "1",
+    "projects/two/starter/.gitignore": "2",
+    "projects/one/README.md": "[books.json](./starter/books.json)",
+    "projects/one/starter/books.json": "[]",
+    "projects/one/solution/a.txt": "a",
+    "projects/one/solution/b.txt": "b",
+    "projects/linked/README.md": "[시작 파일](./starter/)",
+    "projects/linked/starter/books.json": "[]",
+    "projects/none/README.md": "빈 폴더에서 시작해요.",
+  });
+  assert.deepEqual(linkedFolders(root, ["one", "two", "linked", "none"].map((name) => `projects/${name}`)), ["projects/linked/starter", "projects/two/starter"]);
+});
+
 test("내용이 같으면 만든 곳과 때가 달라도 바이트가 같아요", () => {
   const files = { [`${LESSON}/start/b.txt`]: "b", [`${LESSON}/start/a.txt`]: "a" };
   const one = repo(files), two = repo(Object.fromEntries(Object.entries(files).reverse()));
@@ -73,7 +106,7 @@ test("없는 폴더, 빈 폴더, 비밀 값 파일, 바로 가기가 있으면 �
   assert.throws(() => folderZip(root, `${LESSON}/start`), /폴더가 없어요/);
   fs.mkdirSync(path.join(root, LESSON, "start"));
   assert.throws(() => folderZip(root, `${LESSON}/start`), /비었어요/);
-  for (const folder of ["start", "src", "data", "project"]) for (const name of [".env", ".env.local", "app/.env.production"]) {
+  for (const folder of ["start", "starter", "src", "data", "project"]) for (const name of [".env", ".env.local", "app/.env.production"]) {
     const bad = repo({ [`${LESSON}/${folder}/a.txt`]: "a", [`${LESSON}/${folder}/${name}`]: "KEY=1" });
     assert.throws(() => folderZip(bad.root, `${LESSON}/${folder}`), /비밀 값 파일/, `${folder}/${name}`);
   }
@@ -91,7 +124,7 @@ test("Git에 올리지 않은 파일은 담지 않아요", () => {
   assert.throws(() => folderZip(none.root, `${LESSON}/start`), /git add/);
 });
 
-test("README에서 네 이름의 폴더 링크만 모아요", () => {
+test("README에서 정해 둔 이름의 폴더 링크만 모아요", () => {
   const { root } = repo({
     [`${LESSON}/README.md`]: [
       "[시작 파일](./start/) [앞 강의](../89-props/start) [코드](./src) [매뉴얼](./data/manual) <a href=\"./project/\">프로젝트</a>",

@@ -18,6 +18,7 @@ A Phase 1 near-production reference service combining the [Korean AX Skills & Co
 4. **Automated HWPX Report Generation & HITL Approval**
    - Fills a corporate `.hwpx` template with review findings and citations, targeting KS X 6101 / OWPML structural conformance (`mimetype`, `version.xml`, relative `Contents/content.hpf`, `<hh:refList>`, and `<hp:secPr>`). LibreOffice does not natively support `.hwpx`; inspect outputs in Hancom Office or an OWPML-compatible viewer.
    - Enforces `legal`/`exec`/`admin`-only approval transitions, regenerates the `.hwpx` status stamp, and records audit logs.
+   - A report changes status only once, from `DRAFT` to `APPROVED` or `REJECTED`. Deciding it again returns HTTP `400` and leaves the first decision's status, approver, file, and audit log as they were. If two people decide at the same time, only the decision saved first stays. To review a rejected case again, create a new draft report.
 
 ## Security & Demo RBAC Boundary
 

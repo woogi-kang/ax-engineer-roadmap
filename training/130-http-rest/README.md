@@ -1,6 +1,6 @@
 # FastAPI 2강 · HTTP와 REST 기초
 
-> React 13강과 Next.js 6강에서 `fetch`로 메뉴를 받아 왔지만, 받기만 했어요. React 13강의 파이썬 서버에 주문을 보내 보면 `501 Unsupported method`로 막혀요. 이번 챕터는 손님과 서버가 주고받는 말, HTTP를 curl로 한 줄씩 읽어요. 요청과 응답의 네 칸(시작 줄, 헤더, 빈 줄, 본문), 메서드(GET, POST, PUT, PATCH, DELETE), 상태 코드, 헤더, 쿼리, REST 주소 짜기를 보고, 같은 요청을 `fetch`로도 보내요. 서버는 미리 만든 연습 서버 `cafe_server.py`를 받아서 켜요. 이 서버를 FastAPI로 직접 만드는 건 다음 챕터부터예요.
+> React 13강과 Next.js 6강에서 `fetch`로 메뉴를 받아 왔지만, 받기만 했어요. React 13강의 파이썬 서버에 주문을 보내 보면 `501 Unsupported method`로 막혀요. 이번 챕터는 손님과 서버가 주고받는 말, HTTP를 curl로 한 줄씩 읽어요. 요청과 응답의 네 칸(시작 줄, 헤더, 빈 줄, 본문), 메서드(GET, POST, PUT, PATCH, DELETE), 상태 코드, 헤더, 쿼리, REST 주소 짜기를 보고, 같은 요청을 `fetch`로도 보내요. 서버는 미리 만든 연습 서버 `cafe_server.py`를 받아서 켜요. 이런 서버를 FastAPI로 직접 만들 때도 여기서 배운 말을 그대로 써요.
 
 <!-- curriculum:top -->
 
@@ -24,7 +24,7 @@
 
 ## 시작하기 전에
 
-- 터미널과 Git 9강의 uv, Docker와 데이터베이스 3강의 curl과 nginx, 자바스크립트 7강의 JSON, React 13강의 `~/cafe-server`와 `http.server`, React 14강의 `res.ok`, Next.js 6강의 서버에서 받는 `fetch`를 배운 것으로 써요.
+- 터미널과 Git 10강의 uv, Docker와 데이터베이스 3강의 curl과 nginx, 자바스크립트 7강의 JSON, React 13강의 `~/cafe-server`와 `http.server`, React 14강의 `res.ok`, Next.js 6강의 서버에서 받는 `fetch`를 배운 것으로 써요.
 - 새로 설치할 것은 없어요. 연습 서버는 파이썬 기본 기능만 써요.
 - 터미널은 두 개를 써요. 하나는 서버를 켜 두고, 다른 하나에서 손님 역할로 curl을 쳐요.
 - Windows는 Git Bash에서 쳐요. PowerShell의 `curl`은 다른 명령(`Invoke-WebRequest`)이라 옵션이 달라요. PowerShell에서 꼭 써야 하면 `curl.exe`로 적어요.

@@ -320,7 +320,7 @@ def cmdlines(prompt, block, cmd, n=0, keep=None, kind="o"):
 # =====================================================================================
 WARN_LF = out("warn-lf", "git add lee.md")[0]          # warning: in the working copy of 'lee.md', LF will be ...
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px;overflow:hidden">',
-       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 터미널과 Git 19강</p>',
+       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 터미널과 Git 20강</p>',
        f'<h1{SLAM(1)} style="font-size:100px;font-weight:900;line-height:1.15;color:#F6F5F1">Windows·Mac<br>혼합 팀 설정</h1>',
        '<p style="font-size:40px;line-height:1.4;color:#BFC6D4">줄 끝 문자, 파일 이름 대소문자,<br>실행 권한을 팀 전체가 맞춰요</p>']
 cl = [("$", "~/practice/team-intro", "git add lee.md"), ("e", "warning: in the working copy of 'lee.md',"), ("e", "LF will be replaced by CRLF"), ("e", "the next time Git touches it")]
@@ -328,8 +328,8 @@ cov.append(term(cl, 1032, 300, 760, size=27, tid="cov-term", extra="background:#
 cov.append(shine(2, "cov-term"))
 W("cover", cov, "Windows와 Mac을 같이 쓰는 팀에서 자주 만나는 문제 세 가지를 모은 챕터예요. "
   "줄 끝 문자(LF와 CRLF), 파일 이름 대소문자, 스크립트 실행 권한이에요. "
-  "1강, 2강, 6강을 마친 뒤에 봐요. "
-  "6강에서 만든 team-intro 레포를 kim은 Mac에서, lee는 Windows Git Bash에서 같이 써요. "
+  "1강, 2강, 7강을 마친 뒤에 봐요. "
+  "7강에서 만든 team-intro 레포를 kim은 Mac에서, lee는 Windows Git Bash에서 같이 써요. "
   "오른쪽 경고는 이 자료를 만들 때 실제로 실행한 결과이고, 한 줄이 길어서 세 줄로 나눠 적었어요.", ("intro", "들어가기"))
 
 ORDER.append("toc")   # written last, after page numbers are known
@@ -361,7 +361,7 @@ o.append(term(sat, SX, 490, SAT_W, size=22, tid="t-warn", attrs=SLIDE(3, 0, 60),
 o.append(caption("두 장면 모두 줄 끝에 숨은 글자 하나 때문이에요.", 956, order=4))
 W("why", o, "lee는 README.md에서 자기 줄 하나만 고쳤는데 git diff는 다섯 줄을 지우고 다섯 줄을 새로 쓴 것으로 보여 줘요. "
   "위아래 줄을 나란히 보면 글자는 똑같아 보여요. 눈에 안 보이는 줄 끝 글자가 바뀌었기 때문이에요. "
-  "이대로 commit하면 기록에 lee가 파일 전체를 고친 것으로 남아요. 6강처럼 kim도 같은 파일을 고치고 있었다면 pull할 때 고치지 않은 줄까지 충돌할 수 있어요. "
+  "이대로 commit하면 기록에 lee가 파일 전체를 고친 것으로 남아요. 7강처럼 kim도 같은 파일을 고치고 있었다면 pull할 때 고치지 않은 줄까지 충돌할 수 있어요. "
   "오른쪽 아래 경고는 lee가 Git Bash에서 echo로 만든 파일을 add할 때 떠요. 1파트에서 둘 다 풀어요. "
   "출력은 tools/demo.sh에서 git 2.43으로 실제로 실행한 결과이고, Windows 편집기가 저장한 CRLF는 printf로 똑같이 만들었고, 경고는 화면 폭 때문에 나눠 적었어요.")
 
@@ -786,12 +786,12 @@ for i, (c, t, cmd_) in enumerate(CHK):
              + '</div>')
 o.append('</div>')
 o.append(hair(L, 220 + RH2 * len(CHK), 1728))
-o.append(lab(L, 900, "새 팀 레포라면 첫 커밋에 .gitattributes를 같이 넣어요. 레포를 처음 만드는 순서는 12강 '팀 저장소 처음 설정하기'에 있어요.", SUB, 28, w=1728))
+o.append(lab(L, 900, "새 팀 레포라면 첫 커밋에 .gitattributes를 같이 넣어요. 레포를 처음 만드는 순서는 13강 '팀 저장소 처음 설정하기'에 있어요.", SUB, 28, w=1728))
 W("checklist", o, "팀에 Windows와 Mac이 섞여 있으면 이 일곱 줄을 한 번씩 확인해요. "
   "위 셋은 줄 끝 문자예요. 각자 autocrlf를 맞추고, 레포에 .gitattributes를 두고, git ls-files --eol로 저장소에 CRLF가 남았는지 봐요. "
   "가운데 둘은 대소문자예요. 이름은 git mv로 바꾸고, git ls-files의 이름과 import 이름을 맞춰요. "
   "아래 둘은 실행 권한과 경로예요. "
-  "pull 받은 뒤 프로젝트가 안 돌아가면 15강 'pull 후 실행 오류 해결하기'도 같이 봐요.")
+  "pull 받은 뒤 프로젝트가 안 돌아가면 16강 'pull 후 실행 오류 해결하기'도 같이 봐요.")
 
 # ---------- toc (page numbers from ORDER) ----------
 page = {sid: i + 1 for i, sid in enumerate(ORDER)}
