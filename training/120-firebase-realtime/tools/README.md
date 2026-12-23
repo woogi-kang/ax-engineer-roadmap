@@ -15,7 +15,9 @@
 | 보안 규칙은 거르개가 아니에요. 쿼리는 전부 되거나 전부 막혀요 | [Securely query data](https://firebase.google.com/docs/firestore/security/rules-query) | 2026-12-17 |
 | Spark의 하루 무료 한도: 읽기 50,000, 쓰기 20,000 | [Firebase pricing](https://firebase.google.com/pricing) | 2026-12-17 |
 | 콘솔에서 Storage를 여는 자리(Databases & Storage > Storage) | [Get started with Cloud Storage on Web](https://firebase.google.com/docs/storage/web/start) | 2026-12-23 |
-| Firestore 사용량은 콘솔의 Usage 화면에서 봐요. 어림값이라 청구 숫자와 다를 수 있어요 | [Monitor usage](https://firebase.google.com/docs/firestore/monitor-usage) | 2026-12-23 |
+| Firestore 사용량은 콘솔의 Usage 화면에서 봐요. 어림값이고 청구되는 횟수가 더 많을 수 있어요 | [Monitor usage](https://firebase.google.com/docs/firestore/monitor-usage) | 2026-12-23 |
+| Usage 탭의 자리(Databases & Storage > Firestore > Usage), 한국어 이름 "데이터베이스 및 스토리지"와 "사용량" | [Understand Cloud Firestore billing](https://firebase.google.com/docs/firestore/pricing), [한국어판](https://firebase.google.com/docs/firestore/pricing?hl=ko) (2026-12-08 갱신본) | 2026-12-23 |
+| Blaze로 올리려면 Cloud Billing 계정을 연결해야 해요 | [FAQs about changes to Cloud Storage for Firebase announced in September 2024](https://firebase.google.com/docs/storage/faqs-storage-changes-announced-sept-2024) | 2026-12-23 |
 | Cloud Storage for Firebase는 기본 버킷도 Blaze 요금제가 필요해요 | [FAQs about changes to Cloud Storage for Firebase announced in September 2024](https://firebase.google.com/docs/storage/faqs-storage-changes-announced-sept-2024) | 2026-12-17 |
 
 24쪽의 하루 216,000번과 90번은 잰 값이 아니라 요금 문서의 규칙으로 한 계산이에요(관리자 화면 하나를 10시간, 주문 30개). Manage session cookies와 Securely query data 문서에는 갱신 날짜가 보이지 않았어요.
@@ -49,7 +51,6 @@ tools/
   collect.py         캡처 폴더를 out/res.json, out/shots/로 모으고 pages/를 만들어요
   out/res.json       슬라이드에 넣은 실제 출력
   out/shots/         슬라이드에 넣은 실제 화면
-  out/pending_shots.json   콘솔 화면 자리 목록
   base.py, gen.py    편집기, 브라우저, 터미널, 규칙 카드 그림
   slides.py          장 내용
 firebase-realtime-slides.html   배포용 HTML
@@ -59,7 +60,7 @@ firebase-realtime-slides.pdf    슬라이드 PDF (Git에 올리지 않아요)
 - 코드는 next-cafe 저장소의 태그 `f119`에서 시작해 `f120`에서 끝나요. `git diff f119 f120`이 이 챕터의 코드 전부예요. 새로 생긴 파일은 `scripts/make-admin.mjs`이고, 고친 파일은 `components/MyOrders.tsx`, `components/OrderAdmin.tsx`, `app/admin/orders/page.tsx`, `app/api/orders/route.ts`, `app/api/orders/[id]/route.ts`, `lib/order-api.ts`, `lib/auth.ts`, `proxy.ts`, `firestore.rules`, `data/menus.ts`, `app/admin/actions.ts`, `components/MenuForm.tsx`예요. `listen-menu.mjs`와 `change-price.mjs`는 태그에 없는 실습 파일이라 `tools/practice/`에 따로 뒀어요.
 - 출력은 firebase 13.5.1(웹 SDK), firebase-admin 14.7.0, firebase-tools 16.0.0의 Emulator Suite, Next.js 16.5.1, Node.js v26.14.0에서 받았어요. 실제 Firebase 프로젝트와 Google 계정은 쓰지 않았어요(프로젝트 아이디 `demo-next-cafe`).
 - 다른 챕터와 같은 컴퓨터에서 찍느라 포트를 바꿔서 띄웠어요. next dev 3120, Firestore 8380, websocket 9180, Auth 9399, Emulator UI 4300이에요. `collect.py`가 출력에 남은 포트를 수업 기본값 3000, 8080, 9099, 4000으로 바꿔 적었어요. 슬라이드의 주소 표시줄도 기본값으로 그렸어요.
-- 콘솔 화면 두 장(20쪽 `console-storage-blaze.png`, 30쪽 `console-firestore-usage.png`)은 실제 Google 계정이 필요해서 점선 칸(콘솔 화면 자리)으로 뒀어요. 무엇을 어디서 찍는지는 `tools/out/pending_shots.json`에 있어요.
+- 20쪽(Storage 요금제 안내)과 30쪽(Firestore 사용량)은 화면 대신 누르는 순서를 글로 적었어요. 콘솔의 한국어 글자는 직접 보지 못했으니, 나중에 화면을 찍는 분은 순서와 이름이 두 쪽과 같은지 먼저 확인해요.
 - 시간(2.18초, 2.19초, 27ms, 13ms, 4.4초, 4.5초, 1.0초, 60초에 11번)은 Playwright로 띄운 브라우저 둘을 한 컴퓨터에서 돌려 잰 값이에요. 버튼을 누르거나 주문 요청이 끝난 때부터 글자가 화면에 나타난 때까지예요. 한 번 잰 값이라 돌릴 때마다 조금씩 달라요.
 - 25쪽의 1번과 12번은 `count`, `leak` 변형에서 손님 a로 메뉴와 내 주문을 다섯 번 오간 뒤 `touch-order.mjs`로 주문 하나를 바꾸고, 그 뒤에 찍힌 "주문 알림" 줄을 센 값이에요. 개발 모드(StrictMode)라 정리 함수가 없으면 들어올 때마다 구독이 2개씩 남아요. 알림 함수는 구독 수만큼 불리지만 서버로 가는 연결은 하나예요. 같은 쿼리로 `onSnapshot`을 여섯 번 부르고 디버그 기록을 세었더니 알림 함수는 6번, 서버로 보낸 `addTarget`은 1번이었어요(firebase 13.5.1, 에뮬레이터, 2026-12-23).
 - 테스트 계정은 에뮬레이터에만 있는 `owner@example.com`, `a@example.com`, `staff@example.com`이에요. 비밀번호는 저장소에 두지 않고 실행할 때 `TEST_PW`로 넘겨요. 화면의 uid는 에뮬레이터가 만든 값이에요.
