@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/53-logistic-regression/logistic-regression-slides.html) · [PDF 받기](https://axroadmap.com/decks/53-logistic-regression/logistic-regression-slides.pdf) | [머신러닝 기초 5강 · KNN 분류 (얼굴 데이터)](../52-face-knn) | [HTML과 CSS 1강 · HTML 문서 구조](../54-html-basics) |
+| [브라우저로 열기](https://axroadmap.com/decks/53-logistic-regression/logistic-regression-slides.html) · [PDF 받기](https://axroadmap.com/decks/53-logistic-regression/logistic-regression-slides.pdf) | [머신러닝 기초 5강 · KNN 분류 (얼굴 데이터)](../52-face-knn) | [머신러닝 기초 7강 · 분류 모델 채점하기](../179-classification-metrics) |
 
 <!-- /curriculum:top -->
 
@@ -292,6 +292,6 @@ node ../tools/export.js slides logistic-regression-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 머신러닝 기초 5강 · KNN 분류 (얼굴 데이터)](../52-face-knn) · [커리큘럼](../README.md) · [다음: HTML과 CSS 1강 · HTML 문서 구조 →](../54-html-basics)
+[← 이전: 머신러닝 기초 5강 · KNN 분류 (얼굴 데이터)](../52-face-knn) · [커리큘럼](../README.md) · [다음: 머신러닝 기초 7강 · 분류 모델 채점하기 →](../179-classification-metrics)
 
 <!-- /curriculum:nav -->

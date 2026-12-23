@@ -526,5 +526,8 @@
   },
   "178-retry-idempotency/retry-idempotency-slides.pdf": {
     "htmlSha256": "7590fb8a929d68c59a8514a4e3db9666f1b5557fd31f3bbabf519e034096fba3"
+  },
+  "179-classification-metrics/classification-metrics-slides.pdf": {
+    "htmlSha256": "d6ad25de6870cd0efbdb0a7d56ab458893197e450dd557ec69eb3664b8bca65d"
   }
 }

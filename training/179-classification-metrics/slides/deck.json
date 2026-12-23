@@ -1,0 +1,95 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-23T09:00:00Z"
+  },
+  "lists": "css",
+  "title": "분류 모델 채점하기",
+  "order": [
+    "cover",
+    "toc",
+    "ready",
+    "data",
+    "split",
+    "model",
+    "zero",
+    "always",
+    "rare",
+    "flow",
+    "ten",
+    "names",
+    "count",
+    "cm10",
+    "cm500",
+    "two",
+    "hand",
+    "swap",
+    "positive",
+    "nothing",
+    "proba",
+    "line",
+    "t01",
+    "lab",
+    "table",
+    "curve",
+    "f1",
+    "jobs",
+    "call",
+    "cancel",
+    "others",
+    "luck",
+    "repeat",
+    "inflate",
+    "seeds",
+    "three",
+    "final",
+    "trouble",
+    "cheatsheet"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "trap": {
+      "description": "정확도의 함정",
+      "start": "split"
+    },
+    "cells": {
+      "description": "네 칸으로 세기",
+      "start": "ten"
+    },
+    "ratio": {
+      "description": "정밀도와 재현율",
+      "start": "two"
+    },
+    "move": {
+      "description": "기준 옮기기",
+      "start": "proba"
+    },
+    "choose": {
+      "description": "무엇을 볼지 정하기",
+      "start": "jobs"
+    },
+    "split3": {
+      "description": "고르고 채점하기",
+      "start": "luck"
+    },
+    "trouble": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

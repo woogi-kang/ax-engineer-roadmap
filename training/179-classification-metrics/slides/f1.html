@@ -1,0 +1,18 @@
+<section id="f1" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:44px;width:1728px;font-size:26px;font-weight:700;color:#2459C9">4. 기준 옮기기 (threshold)</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">F1은 두 값을 섞은 숫자 하나예요. 결정은 대신 못 해요</h2>
+<p style="position:absolute;left:96px;top:220px;white-space:nowrap;font-size:44px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">F1 = 2 × 정밀도 × 재현율 / (정밀도 + 재현율)</p>
+<p data-build-in="fade order 1" style="position:absolute;left:96px;top:300px;white-space:nowrap;font-size:36px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">예약 10건: 2 × 0.6 × 0.75 / (0.6 + 0.75) = 0.667</p>
+<p data-build-in="fade order 1" style="position:absolute;left:96px;top:356px;white-space:nowrap;font-size:36px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">한쪽이라도 낮으면 F1도 낮아요. f1_score(정답, 답)로 구해요.</p>
+<div style="position:absolute;left:96px;top:440px;width:1728px;height:2px;background:#DCD8CE"></div>
+<p data-build-in="fade order 2" style="position:absolute;left:96px;top:470px;white-space:nowrap;font-size:40px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">고르기용에서 F1이 가장 높은 기준은 0.2예요 (F1 0.409)</p>
+<p data-build-in="fade order 2" style="position:absolute;left:96px;top:556px;white-space:nowrap;font-size:64px;font-weight:900;line-height:1.35;color:#A33131;text-align:left;">14명 놓침</p>
+<p data-build-in="fade order 2" style="position:absolute;left:96px;top:654px;white-space:nowrap;font-size:34px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">확인 전화를 걸려는 가게에는<br>노쇼를 너무 많이 놓쳐요</p>
+<p data-build-in="fade order 2" style="position:absolute;left:976px;top:556px;white-space:nowrap;font-size:64px;font-weight:900;line-height:1.35;color:#5A3BB8;text-align:left;">38건 헛알림</p>
+<p data-build-in="fade order 2" style="position:absolute;left:976px;top:654px;white-space:nowrap;font-size:34px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">자리를 취소하려는 가게에는<br>온 손님을 너무 많이 돌려보내요</p>
+<div style="position:absolute;left:96px;top:780px;width:1728px;height:2px;background:#DCD8CE"></div>
+<p data-build-in="fade order 3" style="position:absolute;left:96px;top:810px;white-space:nowrap;font-size:42px;font-weight:700;line-height:1.35;color:#A33131;text-align:left;">숫자 하나가 가장 높은 자리가, 내 일에 맞는 자리는 아니에요.</p>
+<p data-build-in="fade order 3" style="position:absolute;left:96px;top:880px;white-space:nowrap;font-size:38px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">무엇을 볼지는 틀렸을 때 무엇이 더 비싼지로 정해요.</p>
+<p style="position:absolute;left:96px;top:954px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">이 장은 보기만 해요. 계산하는 셀은 끝난 노트북의 [19]번이에요.</p>
+<aside>F1은 여러 모델을 빠르게 견줄 때 자주 보는 숫자예요. 정밀도와 재현율 가운데 낮은 쪽으로 끌려가서, 하나만 높은 모델이 좋은 점수를 받지 못해요. 하지만 두 값을 똑같이 중요하게 쳐요. 고르기용에서 F1이 가장 높은 기준은 0.2인데 그 자리에서 노쇼 14명을 놓치고 온 손님 38명에게 잘못 알려요. 전화를 걸려는 가게에도, 자리를 취소하려는 가게에도 어중간해요. 그래서 다음 파트에서는 할 일부터 정하고 볼 값을 골라요. 문서나 다른 사람 코드에서 F1을 만나면 정밀도와 재현율을 함께 찾아봐요. 이 장은 보기만 해요. 계산하는 셀은 끝난 노트북의 [19]번에 있어요. 셀과 출력은 tools/run_nb.py로 실제 커널에서 돌린 결과예요.</aside>
+</section>
