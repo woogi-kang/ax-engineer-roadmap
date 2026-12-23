@@ -194,21 +194,30 @@ o.append(caption(890, "넷은 이름만 알아 둬요. 그중 셋은 무료 Spar
 W("p3prod", o, "Firebase에는 제품이 많아요. 이 과정은 Firestore와 Authentication 둘만 써요. Firestore는 문서를 저장하는 데이터베이스이고, 무료 Spark 요금제에서 하루 쓰기 2만 번, 읽기 5만 번까지 써요. Authentication은 가입과 로그인이고 한 달 사용자 5만 명까지 무료예요. 나머지는 이름만 알아 둬요. Hosting은 HTML 같은 정적 사이트를 올리는 곳이고, App Hosting은 Next.js처럼 서버가 도는 앱을 올리는 곳이에요. Functions는 서버 코드를 Firebase에서 실행해요. Storage는 사진 같은 파일을 두는 곳이에요. App Hosting, Functions, Storage는 Spark에서 쓸 수 없고 Blaze 요금제가 있어야 해요. 그래서 메뉴 사진은 next-cafe의 public/images 폴더에 그대로 둬요." + PRICE)
 
 o = [sec("p3con1")] + head(P3, "진짜 프로젝트는 Firebase 콘솔에서 만들어요")
-STEPS = [("Google 계정으로 콘솔에 들어가요", "console.firebase.google.com"),
-         ("새 프로젝트를 만들어요", "이름은 next-cafe"),
-         ("요금제는 Spark 그대로 둬요", "카드를 등록하지 않아요"),
-         ("프로젝트 ID를 확인해요", ".env.local의 PROJECT_ID에 들어가요")]
-for k, (a_, b_) in enumerate(STEPS):
-    y0 = 220 + k * 170
-    o.append(badge(96, y0, k + 1, FB, k + 1 if k else None))
-    o.append(p(f"position:absolute;left:176px;top:{y0 - 2}px;font-size:30px;font-weight:900;color:{INK};white-space:nowrap", e(a_), fade(k + 1) if k else ""))
-    o.append(p(f"position:absolute;left:176px;top:{y0 + 50}px;width:640px;font-family:{MONO if k == 0 else SANS};font-size:24px;line-height:1.45;color:{SUB};word-break:keep-all", e(b_), fade(k + 1) if k else ""))
-o.append(console_slot(900, 200, 924, 700, "console-new-project", "새 프로젝트 만들기 화면: 프로젝트 이름에 next-cafe를 적은 모습", "콘솔 첫 화면 > 프로젝트 만들기"))
-o.append(say(96, 900, 760, "오늘은 콘솔 대신 demo-next-cafe로 에뮬레이터에서 연습해요", FB, 26, 4))
-W("p3con1", o, "실제로 배포할 앱은 Firebase 콘솔에 프로젝트를 만들어요. Google 계정으로 console.firebase.google.com에 들어가 새 프로젝트를 만들고 이름을 next-cafe로 적어요. 도중에 나오는 선택은 기본값으로 둬도 돼요. 요금제는 처음에 Spark예요. 카드를 등록해 Blaze로 올리지 않아요. 프로젝트가 만들어지면 프로젝트 ID를 확인해요. 이름과 같을 수도 있고 뒤에 글자가 붙을 수도 있어요. 이 ID가 .env.local의 NEXT_PUBLIC_FIREBASE_PROJECT_ID에 들어가요. 오늘 수업은 콘솔 프로젝트 없이 demo-next-cafe라는 연습용 ID로 에뮬레이터에서 해요. 콘솔 프로젝트는 집에서 따라 만들어 둬요." + CONSOLE)
+o.append(steps_card(96, 200, 1084, 690, "콘솔에서 누르는 순서", [
+    (f"{ui('console.firebase.google.com')}에 Google 계정으로 로그인해요", None),
+    ("새 Firebase 프로젝트를 만드는 단추를 눌러요", None),
+    (f"프로젝트 이름에 {ui('next-cafe')}를 적어요", f"프로젝트 ID는 이때만 {ui('Edit')}(수정)로 바꿔요. 만든 뒤에는 바꿀 수 없어요"),
+    (f"약관이 나오면 읽고 동의한 뒤 {ui('Continue')}(계속)를 눌러요", None),
+    ("Gemini in Firebase와 Google Analytics는 켜지 않아도 돼요", "둘 다 선택 사항이고, 이 과정에서는 쓰지 않아요"),
+    (f"{ui('Create project')}(프로젝트 만들기)를 눌러요", None)],
+    ("괄호 안은 한국어 문서에 적힌 이름이에요. 콘솔의 글자와 다를 수 있어요", None), FB))
+FACTS = [("요금제는 Spark 그대로 둬요", "카드를 등록하지 않아요", INK),
+         ("프로젝트 ID를 확인해요", f"{ui('Settings')} > {ui('General')} 탭 위쪽에 있어요. .env.local의 PROJECT_ID에 넣어요", INK),
+         ("오늘은 콘솔 없이 연습해요", "demo-next-cafe라는 이름으로 에뮬레이터를 써요", FB)]
+for k, (a_, b_, c) in enumerate(FACTS):
+    y0 = 226 + k * 226
+    o.append(say(1240, y0, 584, a_, c, 32, k + 1, 900))
+    o.append(say(1240, y0 + 56, 584, b_, SUB, 27, k + 1, 400))
+W("p3con1", o, "실제로 배포할 앱은 Firebase 콘솔에 프로젝트를 만들어요. Google 계정으로 console.firebase.google.com에 로그인하고 새 프로젝트를 만드는 단추를 눌러요. 이름은 next-cafe로 적어요. 프로젝트 ID는 이름을 바탕으로 저절로 정해져요. 이름과 같을 수도 있고 뒤에 글자가 붙을 수도 있어요. ID를 직접 정하고 싶으면 이때 Edit 아이콘을 눌러 고쳐요. 프로젝트를 만든 뒤에는 바꿀 수 없어요. 약관이 나오면 읽고 동의해요. 중간에 묻는 Gemini in Firebase와 Google Analytics는 선택 사항이라 켜지 않아도 돼요. Create project를 누르면 프로젝트가 만들어지고 첫 화면이 열려요. 요금제는 처음에 Spark예요. 카드를 등록해 Blaze로 올리지 않아요. 프로젝트 ID는 Settings의 General 탭에서 다시 볼 수 있어요. 이 ID가 .env.local의 NEXT_PUBLIC_FIREBASE_PROJECT_ID에 들어가요. 오늘 수업은 콘솔 프로젝트 없이 demo-next-cafe라는 연습용 ID로 에뮬레이터에서 해요. 콘솔 프로젝트는 집에서 따라 만들어 둬요." + CONSOLE)
 
 o = [sec("p3con2")] + head(P3, "웹 앱을 등록하면 firebaseConfig 값이 나와요")
-o.append(console_slot(96, 200, 820, 560, "console-web-config", "웹 앱을 등록한 뒤 보이는 firebaseConfig 객체 (apiKey, authDomain, projectId, appId 줄)", "프로젝트 설정 > 일반 > 내 앱 > SDK 설정 및 구성"))
+o.append(steps_card(96, 200, 824, 720, "콘솔에서 웹 앱을 등록하는 순서", [
+    (f"프로젝트 첫 화면 가운데의 {ui('Web')}(웹) 아이콘을 눌러요", f"등록한 앱이 이미 있으면 {ui('Add app')}(앱 추가)을 먼저 눌러요"),
+    (f"앱 닉네임에 {ui('next-cafe')}를 적어요", "콘솔에서 나만 보는 이름이에요"),
+    (f"{ui('Register app')}(앱 등록)을 눌러요", None),
+    ("화면에 나온 firebaseConfig에서 네 값을 옮겨요", None)],
+    (f"다시 볼 때는 {ui('Settings')} > {ui('General')} 탭의 {ui('Your apps')}에서 앱을 고르고 {ui('Config')}를 눌러요", "console.firebase.google.com/project/_/settings/general"), FB))
 ex = ed("f117", ".env.example", 980, 200, 844, 21, 6, 13)
 o.append(ex.html())
 MAP = [("apiKey", 1), ("authDomain", 2), ("projectId", 3), ("appId", 4)]
@@ -218,20 +227,26 @@ o.append(ex.tint(2, 6, 1, BRW, 0.28))
 o.append(say(980, 200 + ex.h + 40, 844, "콘솔의 네 값을 .env.local에 옮겨요. 콘솔에는 칸이 몇 개 더 있지만 이 과정은 이 넷만 써요.", INK, 26, 1, 400))
 o.append(say(980, 200 + ex.h + 150, 844, "EMULATOR=1이면 에뮬레이터로 붙어요. 진짜 프로젝트에 붙일 때는 비워요.", BRW, 26, 2, 700))
 o.append(why("NEXT_PUBLIC_: 브라우저 코드가 읽어야 하는 값이라 붙여요 (Next.js 9강에서 배운 규칙)"))
-W("p3con2", o, "콘솔 프로젝트에 웹 앱을 등록하면 firebaseConfig라는 객체가 나와요. 프로젝트 설정의 내 앱에서 언제든 다시 볼 수 있어요. next-cafe는 그중 apiKey, authDomain, projectId, appId 넷을 써요. 콘솔에는 칸이 몇 개 더 보이는데 이 과정에서는 쓰지 않아요. 값은 .env.local에 NEXT_PUBLIC_FIREBASE_로 시작하는 이름으로 넣어요. 오른쪽은 f117의 .env.example이에요. 팀원에게 어떤 이름이 필요한지 알려 주려고 값 없이 이름만 적었어요. 맨 아래 NEXT_PUBLIC_FIREBASE_EMULATOR는 에뮬레이터로 연습할 때만 1을 넣어요. 진짜 프로젝트에 붙일 때는 비워 둬요. Next.js 9강에서 배운 대로 브라우저 코드가 읽는 값이라 NEXT_PUBLIC_을 붙여요." + CONSOLE)
+W("p3con2", o, "콘솔 프로젝트에 웹 앱을 등록하면 firebaseConfig라는 객체가 나와요. 프로젝트 첫 화면의 Web 아이콘을 누르고, 닉네임을 적고, Register app을 눌러요. 닉네임은 콘솔에서 나만 보는 이름이에요. 이 객체는 Settings의 General 탭, Your apps에서 언제든 다시 볼 수 있어요. next-cafe는 그중 apiKey, authDomain, projectId, appId 넷을 써요. 콘솔에는 칸이 몇 개 더 보이는데 이 과정에서는 쓰지 않아요. 값은 .env.local에 NEXT_PUBLIC_FIREBASE_로 시작하는 이름으로 넣어요. 오른쪽은 f117의 .env.example이에요. 팀원에게 어떤 이름이 필요한지 알려 주려고 값 없이 이름만 적었어요. 맨 아래 NEXT_PUBLIC_FIREBASE_EMULATOR는 에뮬레이터로 연습할 때만 1을 넣어요. 진짜 프로젝트에 붙일 때는 비워 둬요. Next.js 9강에서 배운 대로 브라우저 코드가 읽는 값이라 NEXT_PUBLIC_을 붙여요." + CONSOLE)
 
 o = [sec("p3con3")] + head(P3, "Firestore 데이터베이스를 만들 때 규칙 모드를 골라요")
-o.append(console_slot(96, 200, 820, 640, "console-firestore-create", "데이터베이스 만들기 창: 위치를 고르고, 프로덕션 모드와 테스트 모드 중 하나를 고르는 단계", "Databases & Storage > Firestore > Create database ([TK: 콘솔의 한국어 메뉴 이름])"))
+o.append(steps_card(96, 200, 824, 740, "콘솔에서 데이터베이스를 만드는 순서", [
+    (f"메뉴에서 {ui('Databases & Storage')} > {ui('Firestore')}를 열어요", None),
+    (f"{ui('Create database')}(데이터베이스 만들기)를 눌러요", f"에디션을 묻는 화면이 나오면 {ui('Standard edition')}을 골라요"),
+    (f"위치를 골라요. 서울은 {ui('asia-northeast3')}이에요", "만든 뒤에는 바꿀 수 없어요"),
+    (f"규칙 모드는 {ui('Production mode')}(프로덕션 모드)를 골라요", None),
+    (f"{ui('Create')}(만들기)를 눌러요", None)],
+    ("왼쪽 메뉴가 한국어로 보이면 공식 문서의 링크 주소로 바로 열어요", "console.firebase.google.com/project/_/firestore"), FB))
 MD = [("프로덕션 모드", BRW, "Denies all reads and writes from mobile and web clients.", "브라우저의 읽기와 쓰기를 모두 막고 시작해요. 이 과정은 이쪽을 골라요"),
       ("테스트 모드", ERRC, "allows anyone to read and overwrite your data.", "누구나 읽고 덮어써요. 5파트에서 왜 위험한지 봐요")]
 for k, (t_, c, q, d_) in enumerate(MD):
-    y0 = 210 + k * 260
-    o.append(f'<div{rise(k + 1)} style="position:absolute;left:980px;top:{y0}px;width:844px;height:220px;box-sizing:border-box;padding:26px 32px;border-radius:16px;background:#FFFFFF;border:3px solid {c}">'
+    y0 = 200 + k * 276
+    o.append(f'<div{rise(k + 1)} style="position:absolute;left:980px;top:{y0}px;width:844px;height:250px;box-sizing:border-box;padding:26px 32px;border-radius:16px;background:#FFFFFF;border:3px solid {c}">'
              + p(f"font-size:32px;font-weight:900;color:{c}", t_)
-             + p(f"margin-top:14px;font-family:{MONO};font-size:21px;line-height:1.5;color:{INK}", e('"' + q + '"'))
+             + p(f"margin-top:14px;font-family:{MONO};font-size:24px;line-height:1.5;color:{INK}", e('"' + q + '"'))
              + p(f"margin-top:14px;font-size:25px;line-height:1.5;color:{SUB};word-break:keep-all", e(d_)) + '</div>')
-o.append(say(980, 740, 844, "영어 문장은 Firebase 문서(Firestore 빠른 시작, 2026-12-16에 읽음)의 설명이에요", GRAY, 22, 2, 400))
-W("p3con3", o, "콘솔 왼쪽 메뉴의 Databases & Storage에서 Firestore를 열고 Create database를 누르면 위치를 고르고 규칙 모드를 골라요. 영문 메뉴 이름은 Firestore 빠른 시작 문서를 2026-12-22에 보고 적었어요. 한국어 콘솔에서는 이름이 다를 수 있어요. 프로덕션 모드는 문서에 적힌 대로 모바일과 웹 클라이언트의 읽기와 쓰기를 모두 막고 시작해요. 테스트 모드는 누구나 데이터를 읽고 덮어쓸 수 있어요. 처음에는 테스트 모드가 편해 보이지만, 주소만 알면 아무나 손님 한마디를 지우거나 이상한 글을 넣을 수 있어요. 이 과정은 프로덕션 모드로 만들고, 허락할 일을 firestore.rules에 하나씩 적어요. 테스트 모드 규칙이 어떻게 생겼고 무슨 일이 나는지는 5파트에서 에뮬레이터로 직접 봐요. 영어 문장은 Firebase 문서의 Cloud Firestore 빠른 시작 페이지를 2026-12-16에 읽고 옮겼어요." + CONSOLE)
+o.append(say(980, 752, 844, "영어 문장은 Firestore 빠른 시작 문서의 설명이에요 (2026-12-16에 읽음)", GRAY, 24, 2, 400))
+W("p3con3", o, "콘솔 왼쪽 메뉴의 Databases & Storage에서 Firestore를 열고 Create database를 누르면 위치를 고르고 규칙 모드를 골라요. 위치는 한 번 정하면 바꿀 수 없어요. 서울은 asia-northeast3이에요. 에디션을 묻는 화면이 나오면 Standard edition을 골라요. 왼쪽 메뉴가 한국어로 보이면 칸 아래의 주소로 Firestore 화면을 바로 열어요. Firestore 빠른 시작 문서가 쓰는 링크 주소예요. 한국어 문서(firebase.google.com/docs/firestore/pricing?hl=ko)에는 Databases & Storage가 데이터베이스 및 스토리지로 적혀 있어요. 프로덕션 모드는 문서에 적힌 대로 모바일과 웹 클라이언트의 읽기와 쓰기를 모두 막고 시작해요. 테스트 모드는 누구나 데이터를 읽고 덮어쓸 수 있어요. 처음에는 테스트 모드가 편해 보이지만, 주소만 알면 아무나 손님 한마디를 지우거나 이상한 글을 넣을 수 있어요. 이 과정은 프로덕션 모드로 만들고, 허락할 일을 firestore.rules에 하나씩 적어요. 테스트 모드 규칙이 어떻게 생겼고 무슨 일이 나는지는 5파트에서 에뮬레이터로 직접 봐요. 영어 문장은 Firebase 문서의 Cloud Firestore 빠른 시작 페이지를 2026-12-16에 읽고 옮겼어요." + CONSOLE)
 
 o = [sec("p3cl1")] + head(P3, "client.ts ①: 설정 값은 비밀이 아니라 주소예요")
 cl = ed("f117", "lib/firebase/client.ts", 96, 196, 1180, 22, 0, 10)

@@ -399,12 +399,17 @@ o.append(note(96, 196 + hh + 150 + hh2, 1728, "관리자 화면은 이제 브라
 W("get", o, "Next.js 17강부터 주문 목록은 GET /api/orders로 받았어요. 3강에서 이 주소를 로그인 없이 curl로 열어 봤어요. 상태 코드는 200이고 모든 손님의 주문이 나왔어요. 3강에서 손님 이메일과 uid는 빼 두었지만, 무엇이 몇 잔 팔렸고 어떤 주문이 밀려 있는지는 그대로 보여요. 화면은 proxy로 막아도 API 주소가 열려 있으면 누구나 볼 수 있었던 거예요. 4강에서는 관리자 화면이 브라우저에서 규칙을 거쳐 orders를 직접 읽으니 이 GET이 필요 없어요. GET 함수와 lib/order-api.ts의 fetchOrders를 지웠어요. 같은 명령에 405가 와요. 405는 그 주소에 그 메서드가 없다는 뜻이에요. 주문 넣기 POST는 남아 있어요." + LOCAL)
 
 o = [sec("storage")] + head(P3, "메뉴 사진은 Storage 대신 public/images에 둬요")
-o.append(pending(96, 196, 1000, 640, "console-storage-blaze.png", "console.firebase.google.com/project/…/storage", "Spark 프로젝트에서 Databases & Storage > Storage([TK: 콘솔의 한국어 메뉴 이름])를 눌렀을 때 Blaze로 업그레이드하라는 화면"))
+o.append(steps_card(96, 196, 1000, 620, "콘솔에서 Storage를 열면 여기서 멈춰요", [
+    (f"왼쪽 메뉴에서 {ui('Databases & Storage')} > {ui('Storage')}를 열어요", None),
+    ("Spark 프로젝트에는 Blaze로 올리라는 안내가 나와요", None),
+    ("올리려면 프로젝트에 Cloud Billing 계정을 연결해야 해요", None),
+    ("이 과정은 올리지 않아요. 여기서 콘솔을 닫아요", None)],
+    ("왼쪽 메뉴가 한국어로 보이면 공식 문서의 링크 주소로 바로 열어요", "console.firebase.google.com/project/_/storage"), FIRE, 30))
 o.append(tag(1150, 240, "Cloud Storage for Firebase는 이제 Blaze 요금제가 필요해요(1강).", FIRE, 1, 30, lead=False, w=674))
 o.append(note(1150, 400, 674, "Blaze는 쓴 만큼 내는 요금제라 결제 카드를 등록해야 해요. 이 과정은 무료 Spark로 끝까지 가요.", SUB, 28, fade(2)))
 o.append(note(1150, 590, 674, "사진은 가게 주인이 미리 준비한 몇 장이에요. public/images에 두고, Firestore에는 경로만 적어요.", INK, 28, fade(3)))
 o.append(why("Supabase 4강은 무료 플랜에서 Storage를 썼어요. Firebase는 요금제가 달라요."))
-W("storage", o, "Next.js 19강부터 새 메뉴의 사진은 늘 new.jpg였어요. Supabase 4강에서는 Storage 버킷에 사진을 올렸는데, Firebase에서는 그렇게 하지 않아요. 1강에서 봤듯이 Cloud Storage for Firebase는 2024년 9월에 발표된 변경으로 이제 기본 버킷도 Blaze 요금제에서만 쓸 수 있어요. Blaze는 쓴 만큼 내는 요금제라 결제 카드를 등록해야 해요. 이 과정은 무료 Spark 요금제로 끝까지 가요. 그래서 사진은 public/images에 미리 둔 다섯 장 가운데 고르고, Firestore의 메뉴 문서에는 /images/latte.jpg 같은 경로만 적어요. 점선 칸은 Spark 프로젝트에서 Storage를 눌렀을 때 나오는 업그레이드 화면 자리예요." + PEND)
+W("storage", o, "Next.js 19강부터 새 메뉴의 사진은 늘 new.jpg였어요. Supabase 4강에서는 Storage 버킷에 사진을 올렸는데, Firebase에서는 그렇게 하지 않아요. 1강에서 봤듯이 Cloud Storage for Firebase는 2024년 9월에 발표된 변경으로 이제 기본 버킷도 Blaze 요금제에서만 쓸 수 있어요. Blaze는 쓴 만큼 내는 요금제라 결제 카드를 등록해야 해요. 이 과정은 무료 Spark 요금제로 끝까지 가요. 그래서 사진은 public/images에 미리 둔 다섯 장 가운데 고르고, Firestore의 메뉴 문서에는 /images/latte.jpg 같은 경로만 적어요. Spark 프로젝트로 콘솔에서 Storage를 열면 요금제를 올리라는 안내가 나와요. 이 과정은 거기서 멈춰요. 왼쪽 메뉴가 한국어로 보이면 칸 아래의 주소로 바로 열어요. 문서가 쓰는 링크 주소예요. 한국어 문서(firebase.google.com/docs/firestore/pricing?hl=ko)에는 Databases & Storage가 데이터베이스 및 스토리지로 적혀 있어요. 순서는 firebase.google.com/docs/storage/web/start와 같은 사이트의 Storage 변경 FAQ를 2026-12-23에 보고 적었어요.")
 
 o = [sec("images")] + head(P3, "고를 수 있는 사진을 MENU_IMAGES 한 곳에 적어요")
 ea = ed("f120", "data/menus.ts", left=96, top=196, w=900, fs=24, a=12, b=20)
@@ -542,15 +547,20 @@ o.append(note(96, 196 + sh.h + 40, 1100, "Emulator UI의 Authentication 탭에�
 W("rt2", o, "새 직원이 들어왔어요. 직원이 /login에서 staff@example.com으로 가입하면 Emulator UI의 Authentication 탭에 계정이 보여요. 사장님은 터미널에서 make-admin.mjs staff@example.com을 실행해요. 직원은 로그아웃했다가 다시 로그인해야 관리자 화면이 열려요. 5파트에서 본 것처럼 표시를 붙여도 지금 토큰에는 없기 때문이에요. 직원이 그만두면 admin을 빼야 해요. 이 덱의 스크립트는 붙이기만 하니, 빼는 스크립트를 따로 만들거나 계정을 지워요. 표시를 빼도 이미 만든 세션 쿠키는 만료될 때까지 남아 있으니 주의해요. 3강의 세션 쿠키는 5일짜리예요." + LOCAL)
 
 o = [sec("rt3")] + head(P6, "클라우드 프로젝트에서는 규칙을 배포하고 읽기 사용량을 봐요")
-o.append(pending(96, 196, 1000, 640, "console-firestore-usage.png", "console.firebase.google.com/project/…/firestore/usage", "Databases & Storage > Firestore의 Usage([TK: 콘솔의 한국어 메뉴 이름])에서 하루 읽기 횟수 그래프가 보이는 화면"))
+o.append(steps_card(96, 196, 1000, 640, "콘솔에서 읽기 횟수를 보는 순서", [
+    (f"왼쪽 메뉴에서 {ui('Databases & Storage')} > {ui('Firestore')}를 열어요", None),
+    (f"{ui('Usage')}(사용량) 탭을 눌러요", None),
+    ("기간을 바꿔 가며 읽기, 쓰기, 지우기 횟수를 봐요", None),
+    ("하루 읽기가 Spark 무료 한도 5만 번에 가까운지 봐요", "한도는 태평양 시간 자정 무렵에 다시 채워져요")],
+    ("왼쪽 메뉴가 한국어로 보이면 공식 문서의 링크 주소로 바로 열어요", "console.firebase.google.com/project/_/firestore/usage"), DATA, 30))
 items = [("규칙", "firestore.rules를 바꾸면 npx firebase deploy --only firestore:rules로 올려요. 에뮬레이터는 저장하면 바로 다시 읽었어요.", FIRE),
          ("make-admin", ".env.local에 실제 서비스 계정 키를 넣고 실행해요. 에뮬레이터 주소 두 줄은 빼요.", AUTH),
-         ("읽기", "왼쪽 Usage 화면에서 하루 읽기가 5만 번에 가까운지 봐요.", DATA)]
+         ("읽기", "Usage 화면의 숫자는 어림값이에요. 청구할 때 세는 횟수는 이보다 많을 수 있어요.", DATA)]
 for k, (t, d, c) in enumerate(items):
     y = 210 + k * 220
     o.append(p(f"position:absolute;left:1150px;top:{y}px;font-size:32px;font-weight:900;color:{c}", t, fade(k + 1)))
     o.append(p(f"position:absolute;left:1150px;top:{y + 50}px;width:674px;font-size:26px;line-height:1.45;color:{INK};word-break:keep-all", d, fade(k + 1)))
-W("rt3", o, "실제 Firebase 프로젝트에서 달라지는 점이에요. 에뮬레이터는 firestore.rules를 저장하면 바로 다시 읽었지만, 클라우드는 npx firebase deploy --only firestore:rules로 규칙을 올려야 바뀌어요. make-admin은 .env.local에 실제 서비스 계정 키를 넣고 실행해요. 이때 에뮬레이터 주소를 가리키는 FIRESTORE_EMULATOR_HOST와 FIREBASE_AUTH_EMULATOR_HOST 두 줄은 빼야 실제 프로젝트로 가요. 비공개 키는 슬라이드나 저장소에 올리지 않아요. 읽기 횟수는 콘솔 Firestore의 Usage 화면에서 봐요. 이 화면의 숫자는 어림값이고, 청구할 때 세는 숫자와 조금 다를 수 있어요. 점선 칸이 그 화면 자리예요." + PEND)
+W("rt3", o, "실제 Firebase 프로젝트에서 달라지는 점이에요. 에뮬레이터는 firestore.rules를 저장하면 바로 다시 읽었지만, 클라우드는 npx firebase deploy --only firestore:rules로 규칙을 올려야 바뀌어요. make-admin은 .env.local에 실제 서비스 계정 키를 넣고 실행해요. 이때 에뮬레이터 주소를 가리키는 FIRESTORE_EMULATOR_HOST와 FIREBASE_AUTH_EMULATOR_HOST 두 줄은 빼야 실제 프로젝트로 가요. 비공개 키는 슬라이드나 저장소에 올리지 않아요. 읽기 횟수는 콘솔 Firestore의 Usage 탭에서 봐요. 이 화면의 숫자는 어림값이고, 청구할 때 세는 횟수는 이보다 많을 수 있어요. 왼쪽 메뉴가 한국어로 보이면 칸 아래의 주소로 바로 열어요. 문서가 쓰는 링크 주소예요. 한국어 문서(firebase.google.com/docs/firestore/pricing?hl=ko)에는 Databases & Storage가 데이터베이스 및 스토리지로 적혀 있어요. 순서는 이 요금 문서의 영문판과 firebase.google.com/docs/firestore/monitor-usage를 2026-12-23에 보고 적었어요.")
 
 # =====================================================================================================================
 # wrap
@@ -644,8 +654,4 @@ deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-17T05:00:00Z"}, "lists
         "designSystems": []}
 with open(os.path.join(OUT, "deck.json"), "w") as f:
     json.dump(deck, f, ensure_ascii=False, indent=2)
-pend = [{"slide": page["storage"], "file": "console-storage-blaze.png", "what": "Spark 프로젝트에서 Storage를 눌렀을 때 Blaze로 업그레이드하라는 화면", "where": "Databases & Storage > Storage ([TK: 콘솔의 한국어 메뉴 이름])"},
-        {"slide": page["rt3"], "file": "console-firestore-usage.png", "what": "하루 읽기 횟수 그래프", "where": "Databases & Storage > Firestore > Usage ([TK: 콘솔의 한국어 메뉴 이름])"}]
-with open(os.path.join(HERE, "out", "pending_shots.json"), "w") as f:
-    json.dump(pend, f, ensure_ascii=False, indent=1)
 print(len(ORDER), "slides")
