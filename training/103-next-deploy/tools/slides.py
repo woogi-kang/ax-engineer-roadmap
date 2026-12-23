@@ -438,7 +438,7 @@ side = "".join(p(f"height:52px;padding-left:20px;border-radius:8px;font-family:{
                for t in ("General", "Domains", "Environment Variables", "Git", "Deployment Protection"))
 form = p(f"font-family:{SANS};font-size:34px;font-weight:900;color:{VBLK}", "Environment Variables")
 for k, (key, val) in enumerate(ENVV):
-    form += f'<div style="display:flex;flex-direction:row;gap:16px;margin-top:{30 if k == 0 else 14}px">' + vfield("Key" if k == 0 else "", key, 300, tid=f"ek{k}", fs=19) + vfield("Value" if k == 0 else "", val, 560, tid=f"ev{k}", fs=15) + '</div>'
+    form += f'<div style="display:flex;flex-direction:row;gap:16px;margin-top:{30 if k == 0 else 14}px">' + vfield("Name" if k == 0 else "", key, 300, tid=f"ek{k}", fs=19) + vfield("Value" if k == 0 else "", val, 560, tid=f"ev{k}", fs=15) + '</div>'
 form += (p(f"margin-top:26px;font-family:{SANS};font-size:20px;font-weight:700;color:#666666", "Environments")
          + '<div style="display:flex;flex-direction:row;gap:30px;margin-top:10px">' + "".join(p(f"font-family:{SANS};font-size:22px;color:{VBLK}", f'<span style="display:inline-block;width:24px;height:24px;border-radius:5px;background:{VBLK};color:#FFFFFF;font-size:18px;line-height:24px;text-align:center;margin-right:10px">✓</span>{t}') for t in ("Production", "Preview", "Development")) + '</div>'
          + '<div style="margin-top:34px;width:160px">' + vbtn("Save", ' id="sv"', True, 160) + '</div>')
@@ -456,7 +456,7 @@ o.append(f'<div{rise(4)} style="position:absolute;left:{RX}px;top:250px;width:41
 o.append(cursor(5, RX + 200, 250 + 56 + 28))
 o.append(card(RX, 500, 414, 300, p(f"font-size:26px;font-weight:700;line-height:1.5;color:{INK};word-break:keep-all", "환경 변수는 새 배포부터 적용돼요")
               + p(f"margin-top:12px;font-size:24px;line-height:1.5;color:{SUB};word-break:keep-all", "저장만 하면 실패한 배포는 그대로예요. 한 번 다시 배포해요"), 6, VER))
-W("envvar", o, "프로젝트의 Settings에서 Environment Variables를 열어요. Key에는 코드에 적은 이름 그대로 MENU_API_URL, Value에는 menus.json이 있는 주소의 앞부분을 넣어요. 코드가 뒤에 /api/menus.json을 붙이니 끝에 /를 붙이지 않아요. " + ("9강에서 만든 NEXT_PUBLIC_SHOP_PHONE도 같이 넣어요. " if len(ENVV) > 1 else "") + "환경은 Production, Preview, Development 셋 다 골라 두고 Save를 눌러요. 공식 문서는 환경 변수를 바꾸면 새 배포부터 적용된다고 해요. 그래서 Deployments에서 실패한 배포 옆의 점 세 개를 눌러 Redeploy해요." + VDRAW)
+W("envvar", o, "프로젝트의 Settings에서 Environment Variables를 열어요. Name에는 코드에 적은 이름 그대로 MENU_API_URL, Value에는 menus.json이 있는 주소의 앞부분을 넣어요. 코드가 뒤에 /api/menus.json을 붙이니 끝에 /를 붙이지 않아요. " + ("9강에서 만든 NEXT_PUBLIC_SHOP_PHONE도 같이 넣어요. " if len(ENVV) > 1 else "") + "환경은 Production, Preview, Development 셋 다 골라 두고 Save를 눌러요. 공식 문서는 환경 변수를 바꾸면 새 배포부터 적용된다고 해요. 그래서 Deployments에서 실패한 배포 옆의 점 세 개를 눌러 Redeploy해요." + VDRAW)
 
 # build log, success
 o = [sec("vlog")] + head(P4, "다시 배포하면 Vercel이 npm install과 npm run build를 끝까지 쳐요")

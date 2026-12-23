@@ -682,7 +682,7 @@ inner = (f'<div style="display:flex;flex-direction:row;height:100%">'
          + p(f"font-size:24px;color:{SUB}", "Git") + '</div>'
          f'<div style="flex:1;padding:40px 48px;display:flex;flex-direction:column;gap:28px;align-items:flex-start">'
          + p(f"font-size:34px;font-weight:700;color:{INK}", "Environment Variables")
-         + field("Key", "DATABASE_URL", "v-key", w=VFW) + field("Value", "••••••••••••••••••••", "v-val", w=VFW, dots=True) + seg + save + '</div></div>')
+         + field("Name", "DATABASE_URL", "v-key", w=VFW) + field("Value", "••••••••••••••••••••", "v-val", w=VFW, dots=True) + seg + save + '</div></div>')
 o.append(f'<div id="vercel" style="position:absolute;left:{BRX}px;top:{BRY}px;width:{BRW}px;height:{BRH}px;background:{CARD};border:1px solid #D2CEC4;border-radius:16px;overflow:hidden;box-shadow:{SH_HERO};display:flex;flex-direction:column">'
          '<div style="height:52px;flex:none;background:#EEECE6;display:flex;flex-direction:row;align-items:center;gap:9px;padding:0 18px">'
          + "".join('<div style="width:13px;height:13px;border-radius:7px;background:#C9CED8"></div>' for _ in range(3))
@@ -704,7 +704,7 @@ o.append(lab(1392, SAVE_Y + 10, "바꾼 값은 새 배포부터<br>적용돼요.
 o.append(lead(1380, VAL_Y + 32, CX0 + VFW + 14, VAL_Y + 32, INK, order=1, at=DELAY(250)))
 o.append(lab(1392, VAL_Y - 10, "볼트의 값을<br>붙여 넣어요", INK, 30, order=1, at=DELAY(250)))
 W("vercel-env", o, "배포된 앱은 사람이 아니라 Vercel 서버가 값을 읽어요. 그래서 Vercel 프로젝트의 Settings > Environment Variables에 넣어요. Next.js 10강에서 본 화면이에요. "
-  "Key에 DATABASE_URL, Value에 볼트에 있는 값을 붙여 넣어요. Type을 Secret으로 두면 저장한 뒤에는 화면에서 값을 다시 볼 수 없어요. "
+  "Name에 DATABASE_URL, Value에 볼트에 있는 값을 붙여 넣어요. Type을 Secret으로 두면 저장한 뒤에는 화면에서 값을 다시 볼 수 없어요. "
   "환경 변수를 바꿔도 이미 배포된 버전에는 적용되지 않고 새 배포부터 적용돼요. 그래서 값을 바꾸면 Next.js 10강에서 본 Redeploy를 눌러요. "
   "보통 Vercel 프로젝트를 만든 사람이 넣어요. 다른 팀원은 값을 볼트에서 받으면 돼요. "
   "Vercel 화면은 vercel.com/docs/environment-variables 문서를 바탕으로 줄여서 다시 그린 그림이에요. 실제 화면에는 환경 선택처럼 칸이 더 있어요.")
