@@ -620,6 +620,28 @@
    "part": "5. 자주 나는 오류와 함정"
   },
   {
+   "id": "x-where-fix",
+   "chain": "x-where-fix",
+   "code": "SELECT c.course_name, i.name\nFROM courses c\nLEFT JOIN instructors i ON c.instructor_id = i.instructor_id\nWHERE i.name <> '박서연' OR i.name IS NULL AND c.sport_id = 1\nORDER BY c.course_id;",
+   "expect": [
+    "shop_demo=# SELECT c.course_name, i.name",
+    "shop_demo-# FROM courses c",
+    "shop_demo-# LEFT JOIN instructors i ON c.instructor_id = i.instructor_id",
+    "shop_demo-# WHERE (i.name <> '박서연' OR i.name IS NULL) AND c.sport_id = 1",
+    "shop_demo-# ORDER BY c.course_id;",
+    "   course_name    |  name",
+    "------------------+--------",
+    " 수영 초급 저녁반 | 이도윤",
+    " 수영 고급반      | 이도윤",
+    " 아쿠아로빅       |",
+    "(3 rows)"
+   ],
+   "page": 30,
+   "title": "직접 고치기 · 강사가 없는 수영 강좌까지 남기기",
+   "part": "5. 자주 나는 오류와 함정",
+   "diff": "고쳐 보는 칸이에요. 그대로 실행하면 다른 종목 강좌까지 12줄이 나와요. `WHERE`에 괄호를 넣어 수영 강좌 3줄만 남겨 보세요."
+  },
+  {
    "id": "e-roster",
    "chain": "psql",
    "code": "SELECT\n    e.member_id, m.name, c.course_name, e.enroll_month, e.status\nFROM enrollments e\nLEFT JOIN members m ON e.member_id = m.member_id\nLEFT JOIN courses c ON e.course_id = c.course_id\nWHERE e.course_id = 1 AND e.enroll_month = '2026-11'\nORDER BY m.name;",
