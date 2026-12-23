@@ -30,7 +30,7 @@
 | 할 일 | 슬라이드 |
 | --- | :---: |
 | VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 터미널과 Git 9강 · 25–27쪽 |
-| 비교 `==` `>=`, `and` `or` `not`, `int()` | 1강 · 3파트 |
+| 비교 `==` `>=`, `and` `or` `not`, `int()` | 1강 · 2, 4파트 |
 | 리스트, `for`, f-string과 칸 맞추기 | 2강 |
 | `in`과 `not in` | 3강 |
 | 딕셔너리 `menu`, `get`, `items()` | 4강 |
@@ -115,7 +115,16 @@ else:
 # 5% 할인
 ```
 
-`total`을 25000, 3000으로 바꿔 실행하면 `10% 할인`, `할인 없음`이 나와요. 두 조건의 순서를 바꾸면 25000에서도 `5% 할인`이 나와요.
+`total`을 25000, 3000으로 바꿔 실행하면 `10% 할인`, `할인 없음`이 나와요. 조건 순서도 중요해요. 아래처럼 10000 조건과 그 `print`를 함께 위로 옮기면 25000에서도 `5% 할인`이 나와요.
+
+```python
+total = 25000
+if total >= 10000:
+    print("5% 할인")
+elif total >= 20000:
+    print("10% 할인")
+# 5% 할인
+```
 
 ### 2. 조건 합치기
 
@@ -199,9 +208,9 @@ if skipped:
 | 증상 | 원인과 해결 |
 | --- | --- |
 | `SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?` | `if` 뒤에 `=` 하나를 썼어요. 묻기는 `==`예요 |
-| `SyntaxError: expected ':'` | `if`, `elif`, `else` 줄 끝에 콜론이 없어요 |
+| `SyntaxError: expected ':'` | `if`, `elif`, `else` 줄 끝에 콜론이 없어요. 콜론이 있는데도 나오면 `else if 조건:`이나 `else 조건:`으로 적었는지 봐요. 조건이 더 있으면 `elif 조건:`이에요 |
 | `IndentationError: expected an indented block after 'if' statement on line 1` | `if` 다음 줄을 들여쓰지 않았어요. 4칸 들여써요 |
-| `IndentationError: unexpected indent` | 같은 `if` 안에서 칸 수가 달라요. 4칸에 맞춰요 |
+| `IndentationError: unexpected indent`, `IndentationError: unindent does not match any outer indentation level` | 같은 `if` 안에서 칸 수가 달라요. 앞은 더 들여썼을 때, 뒤는 덜 들여썼을 때 나와요. 4칸에 맞춰요 |
 | `TypeError: '>=' not supported between instances of 'str' and 'int'` | 따옴표 숫자(글자)와 숫자를 비교했어요. `int(price)`로 바꿔요 |
 | 조건이 늘 True예요 | `order == "coffee" or "latte"`처럼 `or` 뒤에 비교를 빼먹었어요. `order == "coffee" or order == "latte"` 또는 `order in ["coffee", "latte"]` |
 | 25000원인데 5% 할인이 나와요 | `elif` 순서가 바뀌었어요. 좁은 조건(큰 금액)을 위에 둬요 |

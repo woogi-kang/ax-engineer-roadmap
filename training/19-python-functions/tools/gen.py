@@ -543,7 +543,7 @@ RM = [e("def summary(prices):"), e("    return sum(prices), len(prices)"), "", e
 o += cell({"id": "c-r7", "raw": True, "lines": RM, "n": 7, "out": [f'({tok("16000", "t-16000")}, {tok("3", "t-3")})', e("16000 3")]}, 96, T, CW, FS, sel="c-r7")
 y0 = oy(T, 6, 0, FS)
 o.append(underline(1, 96 + 105, int(96 + 105 + tw("(16000, 3)", FS)), int(y0 + 28), K4))
-o.append(tag(int(96 + 105 + tw("(16000, 3)", FS) + 36), y0, "괄호로 묶인 튜플 하나로 와요 (13)", K4, 1, 30))
+o.append(tag(int(96 + 105 + tw("(16000, 3)", FS) + 36), y0, "괄호로 묶인 튜플 하나로 와요 (2강)", K4, 1, 30))
 VX2 = 1170
 o.append(var_box("v-total", "total", VX2, 230, K4, 370, 230, bi("rise", 2)))
 o.append(val(VX2, 230, 370, 230, "16000", INK, 2, "t-16000", 60))
@@ -733,7 +733,7 @@ for i, (q, a_, cmd) in enumerate(tr):
              + p(f"{'font-family:' + MONO + ';font-size:28px;' if cmd.isascii() else 'font-size:28px;'}font-weight:700;color:{GR};white-space:nowrap", e(cmd)) + '</div>')
 o.append('</div>')
 o.append(caption("결과가 이상하면 함수 안에 print를 넣어 받은 값을 찍어 봐요.", 944, 2))
-W("trouble", o, "함수에서 자주 만나는 일곱 가지와 고치는 법이에요. 첫째 줄은 괄호를 빼서 함수를 실행하지 않은 경우예요. 둘째와 셋째 줄은 칸 수와 인자 수가 맞지 않아요. def 줄을 보고 칸을 세어 봐요. 넷째 줄은 노트북에서 셀 순서가 꼬였을 때 자주 나요. 다섯째와 여섯째 줄은 return이 빠진 함수예요. 마지막 줄은 오류 없이 줄이 빠지는 경우예요. 결과가 이상하면 함수 안에 print를 넣어 매개변수에 무엇이 들어왔는지 찍어 보면 원인이 보여요.", ("trouble", "정리"))
+W("trouble", o, "함수에서 자주 만나는 일곱 가지와 고치는 법이에요. 첫째 줄은 괄호를 빼서 함수를 실행하지 않은 경우예요. 둘째와 셋째 줄은 칸 수와 인자 수가 맞지 않아요. def 줄을 보고 칸을 세어 봐요. 넷째 줄은 노트북에서 셀 순서가 꼬였을 때 자주 나요. 다섯째와 여섯째 줄은 return이 빠진 함수예요. return이 if 안에만 있어도 조건이 False면 None이 돌아와요. 합계가 첫 값만 나오면 return이 for 안에 들어가 있지 않은지 들여쓰기를 봐요. 마지막 줄은 오류 없이 줄이 빠지는 경우예요. 결과가 이상하면 함수 안에 print를 넣어 매개변수에 무엇이 들어왔는지 찍어 보면 원인이 보여요.", ("trouble", "정리"))
 
 # cheatsheet: one annotated function instead of eight cards
 o = [sec("cheatsheet")]
