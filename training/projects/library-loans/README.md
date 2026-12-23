@@ -79,7 +79,7 @@
 
 - 도구: [uv](../../09-python-uv)를 써요. `uv --version`이 `uv` 뒤에 버전 번호를 찍으면 돼요.
 - 폴더: `uv init --no-package library`를 쳐서 프로젝트 폴더 `library`를 만들고 `cd library`로 들어가요. 파일 세 개를 모두 이 폴더에 둬요.
-- 시작 파일: 두 개를 받아 `library` 폴더에 넣어요. `uv init`이 만든 `main.py`는 받은 파일로 바꿔요.
+- [시작 파일](./starter/) 두 개를 받아 `library` 폴더에 넣어요. `uv init`이 만든 `main.py`는 받은 파일로 바꿔요.
   - [books.py](./starter/books.py): 책 12권을 딕셔너리 리스트로 적어 뒀어요. 고치지 않아요.
   - [main.py](./starter/main.py): 오늘 있었던 대출과 반납 순서를 주석으로 적어 뒀어요. 맨 위에 책 수를 세어 보는 `print(len(BOOKS), "권")` 줄이 있어요. 이 줄은 1단계 확인용이라 5단계에서 지워요.
 - `input()`은 쓰지 않아요. 할 일은 모두 `main.py`에 적은 순서대로 실행돼요.

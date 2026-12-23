@@ -45,7 +45,7 @@
   mkdir datasets
   ```
 
-- 시작 파일: 두 개를 받아 넣어요.
+- [시작 파일](./starter/) 두 개를 받아 넣어요.
   - [bike_rentals.csv](./starter/bike_rentals.csv): `datasets` 폴더에 넣어요. 고치지 않아요.
   - [bike.ipynb](./starter/bike.ipynb): 프로젝트 폴더에 넣어요. 단계마다 제목과 빈 셀만 있어요.
 - 커널: VS Code로 `bike-rentals` 폴더를 열고 `bike.ipynb`의 커널로 `.venv`를 골라요([Jupyter 노트북 사용하기](../../10-vscode-jupyter)).

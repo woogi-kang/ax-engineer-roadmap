@@ -281,6 +281,14 @@ async function walk(p, w, errs) {
     .catch((e) => [e.message]);
   ok(w, "폴더 링크로 zip 받기", file === "145-why-rag-src.zip" && head === "PK\x03\x04", file);
 
+  // 미니 프로젝트의 시작 파일 받기: 파일이 여럿이면 zip, 하나면 그 파일이에요.
+  for (const [dir, want] of [["vocab-quiz", "vocab-quiz-starter.zip"], ["reading-log", "books.json"]]) {
+    await open(BASE + `/lectures/projects/${dir}/`);
+    const got = await Promise.all([p.waitForEvent("download", { timeout: 10000 }), p.locator(".ph").getByRole("link", { name: "시작 파일 받기" }).click()])
+      .then(async ([d]) => (await d.failure()) ?? d.suggestedFilename(), (e) => e.message.split("\n")[0]);
+    ok(w, `시작 파일 받기: ${dir}`, got === want, got);
+  }
+
   // 5. 확인 문제
   await open(BASE + "/chapters/13-python-strings-lists/");
   await openTab("quiz");

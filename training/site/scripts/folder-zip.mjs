@@ -6,19 +6,20 @@ import path from "node:path";
 import { crc32 } from "node:zlib";
 
 // lib/markdown.ts의 folderZip과 같은 규칙이에요. 다른 이름의 폴더 링크는 그대로 둬요.
-const COURSE = String.raw`(?:\d+-[a-z0-9-]+|extras/[a-z0-9-]+)`;
-const FOLDER = new RegExp(`^(${COURSE})/(start|src|project|data(?:/[a-z0-9-]+)?)$`);
+const COURSE = String.raw`(?:\d+-[a-z0-9-]+|(?:extras|projects)/[a-z0-9-]+)`;
+const FOLDER = new RegExp(`^(${COURSE})/(start|starter|src|project|data(?:/[a-z0-9-]+)?)$`);
 const SKIP = new Set([".git", ".venv", "node_modules", "__pycache__", ".DS_Store"]);
 
 /** 145-why-rag/data/manual → 145-why-rag/data-manual.zip */
 export const zipPath = (rel) => rel.replace(FOLDER, (_, course, folder) => `${course}/${folder.replace("/", "-")}.zip`);
 
-/** README들이 가리키는 폴더와, 링크가 없어도 이미 있는 start/ 폴더를 모아요. */
+/** README들이 가리키는 폴더를 모아요. start/와 파일이 두 개 이상인 미니 프로젝트의 starter/는 링크가 없어도 넣어요. */
 export function linkedFolders(root, dirs) {
   const found = new Set();
   for (const dir of dirs) {
     const readme = path.join(root, dir, "README.md");
     if (fs.existsSync(path.join(root, dir, "start")) && FOLDER.test(`${dir}/start`)) found.add(`${dir}/start`);
+    if (fs.existsSync(path.join(root, dir, "starter")) && FOLDER.test(`${dir}/starter`) && filesOf(root, `${dir}/starter`).length > 1) found.add(`${dir}/starter`);
     if (!fs.existsSync(readme)) continue;
     const md = fs.readFileSync(readme, "utf8").split(/^## 강사용[ \t]*$/m, 1)[0].replace(/^(```+|~~~+)[\s\S]*?^\1/gm, "");
     for (const [, href] of md.matchAll(/(?:\]\(|href=")([^)"\s#]+)/g)) {
@@ -99,9 +100,9 @@ export function zip(entries) {
   return Buffer.concat([...body, central, end]);
 }
 
-/** start는 풀면 앱 안의 경로가 바로 나오고, 나머지는 src/처럼 폴더째 나와요. */
+/** start와 starter는 풀면 앱 안의 경로가 바로 나오고, 나머지는 src/처럼 폴더째 나와요. */
 export function folderZip(root, rel) {
   const folder = rel.match(FOLDER)[2];
-  const prefix = folder === "start" ? "" : `${folder}/`;
+  const prefix = ["start", "starter"].includes(folder) ? "" : `${folder}/`;
   return zip(filesOf(root, rel).map(({ name, exec }) => ({ name: prefix + name, exec, data: fs.readFileSync(path.join(root, rel, name)) })));
 }
