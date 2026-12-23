@@ -117,7 +117,7 @@ README에서 `[시작 파일](./start/)`처럼 폴더를 가리키면 사이트�
 - `src`, `data`, `project`는 `src/…`처럼 폴더째 나옵니다. `project`도 폴더째인 것은 교안이 `cp -r project ~/cafe-app`처럼 통째로 옮기기 때문입니다.
 - Git에 올라간 파일만 담으므로 새 파일은 `git add`를 해야 들어갑니다. 한글 이름과 `.gitignore`, `.github/`도 담습니다. `node_modules`, `.venv`, `__pycache__`는 뺍니다.
 - 폴더가 없거나 비었을 때, `.env`나 `.env.local`처럼 비밀 값을 담는 파일이 있을 때 빌드가 멈춥니다. 이름만 적은 `.env.example`은 넣어도 됩니다.
-- 받은 파일 이름은 `90-react-filter-start.zip`, `vocab-quiz-starter.zip`처럼 강의나 프로젝트 폴더 이름으로 시작합니다. 점으로 시작하는 파일은 Finder에 보이지 않으므로, 그런 파일이 있으면 교안에 `unzip -o ~/Downloads/123-issue-planning-start.zip -d ~/practice/cafe-app`처럼 푸는 명령을 적습니다.
+- 받은 파일 이름은 `90-react-filter-start.zip`, `vocab-quiz-starter.zip`처럼 강의나 프로젝트 폴더 이름으로 시작합니다. 점으로 시작하는 파일은 Finder에 보이지 않으므로, 그런 파일이 있으면 교안에 `unzip -o ~/Downloads/123-issue-planning-start.zip -d ~/practice/cafe-app`처럼 푸는 명령을 적습니다. Git for Windows 2.56.1에는 `unzip`이 빠져 있으므로, Windows에서 대신 칠 `/c/Windows/System32/tar.exe -xf`(폴더를 정할 때는 `-C`)도 함께 적습니다.
 
 ### 직접 해 보기
 

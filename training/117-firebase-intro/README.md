@@ -88,7 +88,7 @@ mv next-cafe next-cafe-supabase
 npx create-next-app@latest next-cafe
 ```
 
-[시작 파일](./start/)을 받아 `unzip -o ~/Downloads/117-firebase-intro-start.zip -d ~/next-cafe`로 덮어써요. `.gitignore`처럼 점으로 시작하는 파일은 Finder에 안 보여서 명령으로 풀어요. 이 파일은 Next.js 19강 끝 모양이에요. 메뉴 사진은 들어 있지 않아서 앞 폴더에서 가져와요.
+[시작 파일](./start/)을 받아 `unzip -o ~/Downloads/117-firebase-intro-start.zip -d ~/next-cafe`로 덮어써요. `.gitignore`처럼 점으로 시작하는 파일은 Finder에 안 보여서 명령으로 풀어요. Windows에서 `unzip: command not found`가 나오면 `unzip -o`를 `/c/Windows/System32/tar.exe -xf`로, `-d`를 `-C`로 바꿔 쳐요. 이 파일은 Next.js 19강 끝 모양이에요. 메뉴 사진은 들어 있지 않아서 앞 폴더에서 가져와요.
 
 ```bash
 cd ~/next-cafe

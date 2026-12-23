@@ -24,7 +24,7 @@
 ## 시작하기 전에
 
 - 16강의 끝 모양 `~/next-cafe`를 이어서 고쳐요. `app/layout.tsx`가 `CartStoreProvider`로 감싸져 있고, 장바구니는 `stores/cart-store.ts`(Zustand, `persist`)에 있어요.
-- 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `~/next-cafe` 폴더에 덮어써요. 점으로 시작하는 파일은 Finder에 안 보이니 `unzip -o ~/Downloads/110-next-tanstack-query-start.zip -d ~/next-cafe`로 풀어요. 폴더부터 없으면 `npx create-next-app@latest next-cafe`(추천 기본값)로 먼저 만들어요. 덮어쓴 뒤 `cp .env.example .env.local`과 `npm install zod zustand`를 쳐요. 메뉴 사진은 들어 있지 않으니 `public/images`에 아무 사진이나 `americano.jpg`, `latte.jpg`, `mocha.jpg`, `greentea.jpg`, `new.jpg`라는 이름으로 넣어요.
+- 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `~/next-cafe` 폴더에 덮어써요. 점으로 시작하는 파일은 Finder에 안 보이니 `unzip -o ~/Downloads/110-next-tanstack-query-start.zip -d ~/next-cafe`로 풀어요. Windows에서 `unzip: command not found`가 나오면 `unzip -o`를 `/c/Windows/System32/tar.exe -xf`로, `-d`를 `-C`로 바꿔 쳐요. 폴더부터 없으면 `npx create-next-app@latest next-cafe`(추천 기본값)로 먼저 만들어요. 덮어쓴 뒤 `cp .env.example .env.local`과 `npm install zod zustand`를 쳐요. 메뉴 사진은 들어 있지 않으니 `public/images`에 아무 사진이나 `americano.jpg`, `latte.jpg`, `mocha.jpg`, `greentea.jpg`, `new.jpg`라는 이름으로 넣어요.
 - 14강에서 만든 Route Handler를 그대로 써요. `GET /api/orders`는 `data/orders.json`을 읽어 돌려주고, `POST /api/orders`는 주문을 더하고, `PATCH /api/orders/[id]`는 상태를 `준비 중`이나 `완료`로 바꿔요. 처음 `data/orders.json`은 빈 배열 `[]`이에요.
 - React 13강의 `~/cafe-server` 파이썬 서버(`uv run python -m http.server 8000`)를 켜 둬요. 공지(`Notice`)를 거기서 받아요.
 - React 13강의 `fetch`와 `useEffect`, React 14강의 `loading`과 `error` state와 `res.ok` 뒤 `throw`, 5강의 `'use client'`, 6강의 서버 컴포넌트에서 `await fetch`, 7강의 `use cache`, 10강의 build Route 표, 14강의 `curl`로 API 부르기를 배운 것으로 써요.

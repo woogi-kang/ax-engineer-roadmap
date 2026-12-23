@@ -118,7 +118,7 @@ When a README links to a folder, as in `[시작 파일](./start/)`, the site tur
 - `src`, `data`, and `project` unpack with the folder itself, as in `src/…`. `project` keeps its folder because the lessons move it as a whole, for example `cp -r project ~/cafe-app`.
 - The zip holds only files tracked by Git, so run `git add` on new files. Korean names, `.gitignore`, and `.github/` are included. `node_modules`, `.venv`, and `__pycache__` are left out.
 - The build stops when the folder is missing or empty, or when it contains a file for secret values such as `.env` or `.env.local`. A `.env.example` that lists only names is allowed.
-- The downloaded file name starts with the lesson or project folder, as in `90-react-filter-start.zip` and `vocab-quiz-starter.zip`. Finder hides files that start with a dot, so if there are any, give students a command such as `unzip -o ~/Downloads/123-issue-planning-start.zip -d ~/practice/cafe-app`.
+- The downloaded file name starts with the lesson or project folder, as in `90-react-filter-start.zip` and `vocab-quiz-starter.zip`. Finder hides files that start with a dot, so if there are any, give students a command such as `unzip -o ~/Downloads/123-issue-planning-start.zip -d ~/practice/cafe-app`. Git for Windows 2.56.1 ships without `unzip`, so also give the Windows replacement, `/c/Windows/System32/tar.exe -xf` (with `-C` for the target folder).
 
 ### Prediction exercise
 

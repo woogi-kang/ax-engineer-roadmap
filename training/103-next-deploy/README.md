@@ -24,7 +24,7 @@
 ## 시작하기 전에
 
 - 2강의 `~/next-cafe`(`npx create-next-app@latest next-cafe`의 추천 기본값, Next.js 16.5.1)에 7~9강에서 고친 모양을 써요. 메뉴와 공지는 `${process.env.MENU_API_URL}/api/...json`으로 받아요(`use cache`, `cacheLife("hours")`). `.env.local`에는 `MENU_API_URL`과 `NEXT_PUBLIC_SHOP_PHONE`이 있어요. 사이트 주소는 `data/site.ts`의 `siteUrl` 한 곳에 있어요.
-- 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `~/next-cafe` 폴더에 덮어써요. 폴더부터 없으면 `npx create-next-app@latest next-cafe`(추천 기본값)로 먼저 만들어요. 점으로 시작하는 파일도 들어 있어서 터미널에서 풀어요.
+- 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `~/next-cafe` 폴더에 덮어써요. 폴더부터 없으면 `npx create-next-app@latest next-cafe`(추천 기본값)로 먼저 만들어요. 점으로 시작하는 파일도 들어 있어서 터미널에서 풀어요. Windows에서 `unzip: command not found`가 나오면 `unzip -o`를 `/c/Windows/System32/tar.exe -xf`로, `-d`를 `-C`로 바꿔 쳐요.
 
 ```bash
 unzip -o ~/Downloads/103-next-deploy-start.zip -d ~/next-cafe

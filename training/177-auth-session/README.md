@@ -71,7 +71,7 @@ sha256은 아주 빨라서, 저장한 글이 새면 흔한 비밀번호를 빠�
 
 ### 1. 주소의 이름을 믿는 서버
 
-새 폴더를 만들고 받은 시작 파일을 풀어요. 점으로 시작하는 `.gitignore`와 `.env.example`은 Finder에 안 보여서, 끌어다 놓지 않고 명령으로 풀어요. 그리고 VS Code로 이 폴더를 열어요.
+새 폴더를 만들고 받은 시작 파일을 풀어요. 점으로 시작하는 `.gitignore`와 `.env.example`은 Finder에 안 보여서, 끌어다 놓지 않고 명령으로 풀어요. Windows에서 `unzip: command not found`가 나오면 마지막 줄 대신 `/c/Windows/System32/tar.exe -xf ~/Downloads/177-auth-session-start.zip`을 쳐요. 그리고 VS Code로 이 폴더를 열어요.
 
 ```bash
 mkdir -p ~/practice/login-lab
