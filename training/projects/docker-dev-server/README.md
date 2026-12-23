@@ -42,7 +42,7 @@ hiking/
     └── default.conf
 ```
 
-다 만든 뒤 `docker compose up -d`로 켜고 `docker compose ps`를 치면 이렇게 나와요. 시간 칸은 사람마다 달라요.
+다 만든 뒤 `docker compose up -d`로 켜고 `docker compose ps`를 치면 이렇게 나와요. 시간 칸은 사람마다 달라요. PORTS에 `[::]:80->80/tcp`가 하나 더 나오는 컴퓨터도 있어요.
 
 ```text
 $ docker compose ps
@@ -112,7 +112,7 @@ adminer의 `8080/tcp`와 db의 `5432/tcp`는 컨테이너끼리만 쓰는 문이
 **완료 기준**
 - `curl localhost:8080`과 `curl localhost`가 `index.html`의 세 줄을 그대로 돌려줘요. 둘째 줄이 `<h1>주말 등산 모임</h1>`이에요.
 - 3번에서 고친 글자가 컨테이너를 다시 켜지 않아도 `curl`에 바로 나와요.
-- `docker compose ps`에 NAME이 `hiking-web-1`인 줄 하나가 있고, PORTS가 `0.0.0.0:80->80/tcp`예요.
+- `docker compose ps`에 NAME이 `hiking-web-1`인 줄 하나가 있고, PORTS가 `0.0.0.0:80->80/tcp`예요. 뒤에 `, [::]:80->80/tcp`가 더 붙어도 같은 80번이에요.
 
 <details><summary>힌트</summary>
 

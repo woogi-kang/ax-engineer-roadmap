@@ -360,7 +360,8 @@
     {
      "cmd": "docker exec -it db mysql -u root -pcafe1234 cafe",
      "out": [
-      "mysql: [Warning] Using a password on the command line interface can be insecure.Reading table information for completion of table and column names",
+      "mysql: [Warning] Using a password on the command line interface can be insecure.",
+      "Reading table information for completion of table and column names",
       "Welcome to the MySQL monitor.  Commands end with ; or \\g.",
       "Server version: 8.4.13 MySQL Community Server - GPL",
       "…"

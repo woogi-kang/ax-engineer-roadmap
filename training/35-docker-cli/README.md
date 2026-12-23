@@ -143,7 +143,7 @@ docker exec -i my-pg psql -U postgres < shop_demo.sql
 (5 rows)
 ```
 
-`docker exec -it my-pg psql -U postgres -d shop_demo`로 들어가면 `\dt`, `\d product`로 표를 보고 `\q`로 나와요.
+`docker exec -it my-pg psql -U postgres -d shop_demo`로 들어가면 `\dt`, `\d product`로 표를 보고 `\q`로 나와요. 표가 창보다 넓어서 맨 아래에 `(END)`가 나오면 `q`를 눌러요.
 
 ### 3. 볼륨으로 지키기
 

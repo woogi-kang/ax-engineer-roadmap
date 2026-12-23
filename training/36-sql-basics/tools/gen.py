@@ -721,8 +721,8 @@ o.append(pen_box(2, round(t.tx - 10), round(t.top(len(lines) - 1) + 1), round(t.
 y2 = t.y + t.h + 40
 o.append(p(f"position:absolute;left:96px;top:{y2}px;font-size:28px;font-weight:700;color:{INK}", "다음부터는 -d로 바로 들어가요", bi("rise", 3)))
 o.append(mono(96, y2 + 52, "$ " + KS, PG, 30, 3))
-o.append(note(96, y2 + 110, 1728, "my-pg가 꺼져 있으면 docker start my-pg로 켜요. 컨테이너가 아예 없으면 위의 docker run부터 쳐요.", SUB, 26, 3))
-W("s-enter", o, "Docker와 데이터베이스 7강의 my-pg에 들어가서 shop_demo를 새로 만들어요. Docker와 데이터베이스 7강 수업에서 켠 my-pg 컨테이너를 그대로 써요. 컨테이너가 없으면 첫 줄 docker run으로 켜요. 비밀번호는 cafe1234이고, pgdata 볼륨을 붙여서 지워도 데이터가 남아요. docker exec로 psql을 열고, 수업 파일 첫 줄처럼 DROP DATABASE IF EXISTS로 예전 shop_demo를 지운 뒤 새로 만들어요. 처음이라 없으면 does not exist, skipping이라는 알림만 나와요. IF EXISTS는 4파트에서 자세히 봐요. 백슬래시 c로 shop_demo에 옮겨 가면 프롬프트 앞 이름이 shop_demo로 바뀌어요. 다음부터는 -d shop_demo를 붙여서 바로 들어가요." + REAL, ("p1", "shop_demo에 들어가기"))
+o.append(note(96, y2 + 110, 1728, "my-pg가 꺼져 있으면 docker start my-pg로 켜요. 컨테이너가 아예 없으면 위의 docker run부터 치고, 몇 초 뒤에 다음 줄을 쳐요.", SUB, 26, 3))
+W("s-enter", o, "Docker와 데이터베이스 7강의 my-pg에 들어가서 shop_demo를 새로 만들어요. Docker와 데이터베이스 7강 수업에서 켠 my-pg 컨테이너를 그대로 써요. 컨테이너가 없으면 첫 줄 docker run으로 켜요. 방금 켰으면 몇 초 뒤에 둘째 줄을 쳐요. 바로 치면 아직 준비가 안 돼서 connection to server 오류가 나올 수 있어요. 비밀번호는 cafe1234이고, pgdata 볼륨을 붙여서 지워도 데이터가 남아요. docker exec로 psql을 열고, 수업 파일 첫 줄처럼 DROP DATABASE IF EXISTS로 예전 shop_demo를 지운 뒤 새로 만들어요. 처음이라 없으면 does not exist, skipping이라는 알림만 나와요. IF EXISTS는 4파트에서 자세히 봐요. 백슬래시 c로 shop_demo에 옮겨 가면 프롬프트 앞 이름이 shop_demo로 바뀌어요. 다음부터는 -d shop_demo를 붙여서 바로 들어가요." + REAL, ("p1", "shop_demo에 들어가기"))
 
 # =====================================================================
 # part 2: data types

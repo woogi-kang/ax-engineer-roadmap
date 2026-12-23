@@ -82,7 +82,7 @@ Docker Desktop을 켜 두고 macOS 터미널이나 Windows Git Bash에서 따라
 
 ### 1. shop_demo 만들고 들어가기
 
-Docker와 데이터베이스 7강에서 켠 `my-pg`가 없으면 먼저 켜요.
+Docker와 데이터베이스 7강에서 켠 `my-pg`가 없으면 먼저 켜요. 새로 켰으면 `docker logs --tail 3 my-pg`에 `ready to accept connections`가 보일 때 둘째 줄을 쳐요. 바로 치면 `connection to server on socket … failed`가 나올 수 있어요. 몇 초 뒤에 다시 치면 돼요.
 
 ```bash
 docker run -d --name my-pg -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 -v pgdata:/var/lib/postgresql postgres:18
@@ -347,6 +347,7 @@ DROP TABLE IF EXISTS member;
 | `numeric field overflow` | `NUMERIC(5, 2)`에 정수 부분이 네 자리인 값 | 자릿수를 늘려 표를 만들어요 |
 | `invalid input syntax for type integer: "24,000"` | 숫자 칸에 쉼표나 글자를 넣었어요 | `24000`처럼 숫자만 적어요 |
 | `date/time field value out of range` | 2월 30일처럼 없는 날짜 | `'2026-02-28'`처럼 있는 날짜로 적어요 |
+| 맨 아래에 `:`나 `(END)`만 보이고 SQL이 안 쳐져요 | 결과가 창보다 넓거나 길어서 psql이 `less` 화면으로 열었어요 | `q`를 누르면 `shop_demo=#`로 돌아와요. 먼저 `\pset pager off`를 쳐 두면 이 화면이 안 나와요 |
 | `UPDATE 8`, `DELETE 8`처럼 숫자가 커요 | `WHERE`를 빼서 모든 줄이 바뀌었어요 | 되돌릴 수 없어요. 처음 `INSERT`부터 다시 넣고, 다음에는 `SELECT`로 먼저 확인해요 |
 | `table "type_text" does not exist` | 없는 표를 지우려고 했어요 | `DROP TABLE IF EXISTS`를 써요 |
 | `trailing junk after numeric literal at or near "3개가격"` | `AS` 뒤 이름이 숫자로 시작해요 | `AS "3개 가격"`처럼 큰따옴표로 감싸요 |

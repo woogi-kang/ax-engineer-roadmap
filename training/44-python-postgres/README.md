@@ -238,7 +238,7 @@ shop_demo=# SELECT * FROM enrollments ORDER BY enrollment_id DESC LIMIT 2;
 | --- | --- | --- |
 | `ModuleNotFoundError: No module named 'psycopg'` | 이 프로젝트에 psycopg를 안 넣었어요 | `uv add "psycopg[binary]"` 뒤 `uv run main.py` |
 | `ImportError: no pq wrapper available.` | `[binary]` 없이 넣어서 접속 부품(libpq)을 못 찾았어요 | `uv add "psycopg[binary]"` |
-| `connection failed: ... port 5433 failed: Connection refused` | DSN의 포트가 컨테이너와 다르거나 컨테이너가 꺼졌어요 | `docker ps`로 확인하고 `-p` 왼쪽 숫자를 `port=`에 적어요 |
+| `connection failed: ... port 5433 failed: Connection refused` | DSN의 포트가 컨테이너와 다르거나 컨테이너가 꺼졌어요 | `docker ps`로 확인하고 `-p` 왼쪽 숫자를 `port=`에 적어요. 아래에 `Multiple connection attempts failed`와 주소별 줄이 더 나올 수 있어요. `OperationalError` 줄만 읽으면 돼요 |
 | `FATAL:  password authentication failed for user "postgres"` | 비밀번호가 `POSTGRES_PASSWORD`와 달라요 | `password=cafe1234` |
 | `<bound method Cursor.fetchone of ...>`가 찍혀요 | `fetchone` 뒤 괄호를 뺐어요 | `fetchone()` |
 | `TypeError: query parameters should be a sequence or a mapping, got str` | `(MONTH)`처럼 쉼표 없이 넘겨서 튜플이 아니에요 | `(MONTH,)` |
