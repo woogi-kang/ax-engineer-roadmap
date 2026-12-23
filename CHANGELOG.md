@@ -9,6 +9,7 @@
 - Lab 04 Anthropic 프로바이더의 기본 모델을 2026-11-30에 종료된 `claude-sonnet-4-5`에서 `claude-sonnet-5-6`으로 바꾸고, 요청 파라미터와 도구 호출이 없거나 중간에 끊긴 응답의 처리를 새 모델에 맞춤(2026-12-22 실제 API로 실행해 `golden`·`holdout` Release Gate 통과 확인)
 - Lab 04 평가 리포트에 폴백 이유와 건수를 표시해 연결 오류와 모델 성능 문제를 구분하고, macOS 인증서 오류 해결법을 `labs/` README에 추가
 - 상용 API 호출이 실패하면 서버가 보낸 오류 메시지도 기록하고, `ANTHROPIC_BASE_URL`을 `/v1` 없이 설정해도 404가 나지 않도록 수정
+- Lab 08 `submit_action()`에 같은 `action_key`로 두 요청이 동시에 오면 늦은 쪽이 SQLite 오류 대신 먼저 저장된 결과를 받도록 수정
 
 ## [0.6.0] - 2026-12-17
 

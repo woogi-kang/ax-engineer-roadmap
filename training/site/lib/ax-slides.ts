@@ -95,7 +95,7 @@ export const axSlides: Record<string, AxSlide[]> = {
       kind: "cover",
       title: "실습 환경 준비",
       subtitle: "API 키와 GPU 없이 코드 랩을 mock 모드로 한 번 통과시켜요.",
-      points: ["Tier 1과 Tier 2", "pytest 114개", "starter로 직접 구현"],
+      points: ["Tier 1과 Tier 2", "pytest 116개", "starter로 직접 구현"],
     },
     {
       kind: "compare",
@@ -115,11 +115,11 @@ export const axSlides: Record<string, AxSlide[]> = {
     {
       kind: "steps",
       kicker: "첫 실행",
-      title: "네 단계로 114개 테스트를 확인해요",
+      title: "네 단계로 116개 테스트를 확인해요",
       steps: [
         { step: "01", title: "저장소 받기", desc: "git clone으로 받고 labs 폴더로 이동해요." },
         { step: "02", title: "레퍼런스 실행", desc: "uv run pytest를 치면 가상 환경과 pytest를 준비하고 테스트까지 돌려요." },
-        { step: "03", title: "결과 확인", desc: "끝에 114 passed가 나왔는지 봐요. 다음부터는 가상 환경을 켜고 pytest만 쳐요." },
+        { step: "03", title: "결과 확인", desc: "끝에 116 passed가 나왔는지 봐요. 다음부터는 가상 환경을 켜고 pytest만 쳐요." },
         { step: "04", title: "starter로 바꾸기", desc: "환경 변수 AX_LAB_TARGET을 starter로 정하고 실패 목록을 기록해요." },
       ],
     },
@@ -128,7 +128,7 @@ export const axSlides: Record<string, AxSlide[]> = {
       kicker: "테스트 수",
       title: "랩마다 테스트 수가 달라요",
       stats: [
-        { value: "114", label: "코드 랩 10개", note: "2026-12-23 저장소 기준" },
+        { value: "116", label: "코드 랩 10개", note: "2026-12-23 저장소 기준" },
         { value: "24", label: "가장 많은 랩", note: "02 업무 분석 · 승인을 막아야 할 행위자 값 15개 포함" },
         { value: "33", label: "스킬·캡스톤", note: "FastAPI와 httpx 설치 뒤 실행" },
       ],
