@@ -4,6 +4,15 @@ This project follows the intent of [Semantic Versioning](https://semver.org/) to
 
 ## [Unreleased]
 
+### Added
+
+- Added 8 lessons in two new subjects on local LLMs: Getting Started with Local LLMs (when to use them, finding models, sizing for your computer, runtimes) and Choosing Local Models (multimodal models, decision models, comparing models, on-device AI). The regular course grows from 177 to 185 lessons, with 94 more review questions and 64 more practice cells
+- Added the mini project "An inbox that works offline" (`offline-inbox`), bringing the total from 13 to 14
+
+### Changed
+
+- Moved the Ollama setup guide from lesson 1 of LLM APIs and Prompting to lesson 1 of Getting Started with Local LLMs
+
 ## [0.7.0] - 2026-12-23
 
 ### Added
