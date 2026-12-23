@@ -338,7 +338,7 @@ uv run --with langchain==1.7.0 --with langchain-ollama==1.2.0 --with langchain-p
 python3 ../tools/fill_llm_responses.py 160-langchain-rag
 ```
 
-- 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너와 `pgvector/pgvector:pg18` 컨테이너(PostgreSQL 18.7, pgvector 1.0.0)에서 받았어요. 모델 파일은 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`이에요.
+- 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너와 `pgvector/pgvector:pg18` 컨테이너(PostgreSQL 18.7, pgvector 1.0.0)에서 받았어요. 모델 파일은 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`이에요. 2026-12-23에 M1 Max에서 `rag_safe.py`를 뺀 실습을 차례로 돌렸을 때도 넣은 조각 수와 찾은 순서, 답의 출처 네 개가 같았어요. 세 번째 답은 "오늘은 교환할 수 있어요"로 해요체를 지켰어요.
 - `langchain-postgres`는 0.0.x라 이름이 자주 바뀌어요. 옛 `PGVector` 클래스 예제가 인터넷에 많지만 이 강의는 `PGEngine`과 `PGVectorStore`를 써요. 덱을 만들 때 최신 문서와 다시 맞춰요.
 - `langchain-postgres` 0.0.19(2026-12-22 PyPI 최신)는 `pgvector` 파이썬 패키지 0.3.6을 함께 설치해요. RAG 과목에서 쓴 0.5.1과 한 프로젝트에 설치되지 않는 것을 같은 날 확인했어요.
 - 문제 해결의 `ValueError`와 `OperationalError`는 2026-12-21에 실제로 낸 문구예요. `Document`에 넣지 않은 꼬리표로 거르면 빈 목록이 나오는 것, `add_documents`를 두 번 하면 같은 글자가 두 줄 들어가는 것도 확인했어요.
