@@ -865,9 +865,9 @@ o.append(tag(TC, oy(T1, 3, 0), "int 틀로 찍은 객체", K1, 1))
 o.append(tag(TC, oy(T1, 3, 1), "str 틀로 찍은 객체", K1, 2))
 o.append(tag(TC, oy(T1, 3, 2), "list 틀로 찍은 객체", K1, 2))
 o.append(code_ul(4, 96, T2, 1, "xs.", "append", K4))
-o.append(tag(TC, ly(T2, 1), "list 틀의 메서드 (13)", K4, 4))
+o.append(tag(TC, ly(T2, 1), "list 틀의 메서드 (2강)", K4, 4))
 o.append(code_ul(5, 96, T2, 3, 'print("Pat".', "lower", K4))
-o.append(tag(TC, ly(T2, 3), "str 틀의 메서드 (22)", K4, 5))
+o.append(tag(TC, ly(T2, 3), "str 틀의 메서드 (11강)", K4, 5))
 o.append(caption2("이미 써 온 틀처럼, 붕어빵 틀을 직접 만들어 봐요.", 960, 6))
 W("c-type", o, "int, str, list도 파이썬이 미리 만들어 둔 틀이에요. 클래스는 처음 보는 게 아니에요. 1강에서 type()을 쳤을 때 class int, class str이라고 나왔어요. 숫자 3은 int라는 틀로, 글자 팥은 str이라는 틀로, 리스트는 list 틀로 찍은 객체예요. 2강에서 쓴 append, 11강에서 쓴 lower처럼 점 뒤에 붙여 쓰던 함수가 메서드예요. 파이썬이 미리 만들어 둔 틀 안의 할 일이에요. 오늘은 이런 틀을 Bread라는 이름으로 직접 만들어요." + REAL)
 
@@ -890,7 +890,7 @@ o += cell({"id": "c-m2", "lines": ['a.flavor = "팥"', "a.price = 1000", 'b.flav
 o.append(obj("a", [("flavor", '"팥"'), ("price", "1000")], 1060, 230, 360, cls="", rh=64, fs=30, attrs=' data-build-in="rise order 1"'))
 o.append(obj("b", [("flavor", '"슈크림"'), ("price", "1200")], 1464, 230, 360, cls="", rh=64, fs=30, attrs=' data-build-in="rise order 2"'))
 o.append(tag(1060, 520, "붕어빵에 붙은 값 = 속성", K3, 2, 28, False))
-o += plain_rows(96, 680, 1728, [["값 넣기", 'b1["flavor"] = "팥"', 'a.flavor = "팥"'], ["값 꺼내기", 'b1["flavor"]', "a.flavor"]], [300, 680, 680], 3, 84, ["", "딕셔너리 (15)", "붕어빵"], 30, rid="ma-r", same=True)
+o += plain_rows(96, 680, 1728, [["값 넣기", 'b1["flavor"] = "팥"', 'a.flavor = "팥"'], ["값 꺼내기", 'b1["flavor"]', "a.flavor"]], [300, 680, 680], 3, 84, ["", "딕셔너리 (4강)", "붕어빵"], 30, rid="ma-r", same=True)
 o.append(spot(4, target="ma-r0", pad=8, r=12, dim=0.5))
 o.append(spot(5, target="ma-r1", pad=8, r=12, dim=0.5))
 o.append(spot_off(6))
@@ -928,16 +928,16 @@ o.append(caption2("bread.flavor = flavor는 a에 맛 칸을 붙이는 것과 같
 W("s-func", o, "함수의 첫 칸에 붕어빵을 넘기면 그 붕어빵에 칸을 붙일 수 있어요. __init__으로 바로 가기 전에, 이미 아는 함수로 같은 일을 해 봐요. setup 함수는 붕어빵 하나와 맛, 가격을 받아요. 8강에서 배운 대로 인자는 순서대로 들어가요. 첫 번째 칸 bread에는 a가, flavor에는 팥이, price에는 1000이 들어가요. 함수 안의 bread.flavor = flavor는 a에 맛 칸을 붙이는 것과 같아요. 첫 번째 칸이 어느 붕어빵에 붙일지 정한다는 것을 기억해 둬요. 이 칸이 곧 self가 돼요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p3", "self와 __init__"))
 
 o = [sec("s-move")] + head(EB3, "그 함수를 틀 안에 넣으면 __init__이에요", K3)
-L1 = ["", "def setup(bread, flavor, price):", "    bread.flavor = flavor", "    bread.price = price", "", "a = Bread()", 'setup(a, "팥", 1000)']
-L2 = ["class Bread:", "    def __init__(self, flavor, price):", "        self.flavor = flavor", "        self.price = price", "", "", 'a = Bread("팥", 1000)']
+L1 = ["class Bread:", "    pass", "def setup(bread, flavor, price):", "    bread.flavor = flavor", "    bread.price = price", "a = Bread()", 'setup(a, "팥", 1000)', "print(a.flavor, a.price)"]
+L2 = ["class Bread:", "    def __init__(self, flavor, price):", "        self.flavor = flavor", "        self.price = price", "", "", 'a = Bread("팥", 1000)', "print(a.flavor, a.price)"]
 T1 = 230
 o += cell({"id": "mv1", "lines": L1, "out": ["팥 1000"]}, 96, T1, 840)
 o += cell({"id": "mv2", "lines": L2, "out": ["팥 1000"], "attrs": ' data-build-in="rise order 1"'}, 984, T1, 840)
 o.append(p(f"position:absolute;left:183px;top:186px;font-size:26px;font-weight:700;color:{GRAY}", "밖에 둔 함수"))
 o.append(p(f"position:absolute;left:1071px;top:186px;font-size:26px;font-weight:700;color:{K3}", "틀 안의 __init__", ' data-build-in="fade order 1"'))
-o.append(lsp(2, 984, T1, 840, 7, 0, 1, MD))
-o.append(lsp(3, 984, T1, 840, 7, 1, 1, K3))
-o.append(lsp(4, 984, T1, 840, 7, 6, 1, BR))
+o.append(lsp(2, 984, T1, 840, 8, 0, 1, MD))
+o.append(lsp(3, 984, T1, 840, 8, 1, 1, K3))
+o.append(lsp(4, 984, T1, 840, 8, 6, 1, BR))
 o.append(lspot_off(5))
 for i, (k, d, c, o_) in enumerate([("① 들여쓰기", "class 아래로 넣어요", MD, 2), ("② setup → __init__", "찍을 때 저절로 불리는 약속된 이름", K3, 3), ("③ bread → self", "이름만 바뀌고 하는 일은 같아요", BR, 3), ('④ Bread("팥", 1000)', "a를 넘기지 않아요. 파이썬이 넣어 줘요", TEAL, 4)]):
     y = 690 + i * 70
@@ -977,16 +977,16 @@ for k, (sid, cur_line) in enumerate([("s-self1", 0), ("s-self2", 1)]):
         on = i == cur_line
         o.append(p(f"position:absolute;left:96px;top:{240 + i * 110}px;width:820px;height:92px;border-radius:14px;padding:0 28px;line-height:92px;font-family:{MONO};font-size:36px;font-weight:700;color:{INK if on else '#B4B9C3'};background:{K3BG if on else CARD};border:3px solid {K3 if on else LINE};white-space:pre", e(t), f' id="line{i}"'))
     o.append(code_box(96, 500, 820, SELF_CODE, ' id="initbox"', 34, 260))
-    o.append(obj("a", [("flavor", '"팥"'), ("price", "1000")], 1100, 240, 480, cls="", rh=68, fs=32, sid="obj-a"))
+    o.append(obj("a" if k else "self", [("flavor", '"팥"'), ("price", "1000")], 1100, 240, 480, cls="", rh=68, fs=32, sid="obj-a"))
     if k:
-        o.append(obj("b", [("flavor", '"슈크림"'), ("price", "1200")], 1100, 560, 480, cls="", rh=68, fs=32, sid="obj-b", attrs=' data-build-in="rise order 1"'))
-    o.append(pill("← self", 1610, 300 + k * 320, BR, "#FFE7C2", ' id="self-pill"', 36))
+        o.append(obj("self", [("flavor", '"슈크림"'), ("price", "1200")], 1100, 560, 480, cls="", rh=68, fs=32, sid="obj-b", attrs=' data-build-in="rise order 1"'))
+    o.append(pill("← 찍는 중", 1610, 300 + k * 320, BR, "#FFE7C2", ' id="self-pill"', 36))
     if not k:
         o.append(pulse(1, "self-pill"))
     o.append(p(f"position:absolute;left:96px;top:880px;width:1728px;font-size:34px;font-weight:700;line-height:1.4;color:{INK}",
-               ("첫째 줄에서 self는 a, 둘째 줄에서 self는 b예요. 코드 한 벌로 붕어빵마다 다른 값을 붙여요." if k else "a를 찍는 동안 self.flavor = flavor는 a.flavor = \"팥\"과 같아요."), ' id="selfnote"'))
-    W(sid, o, ("a를 찍는 동안 self는 a예요. a를 찍는 순간을 멈춰서 봐요. 파이썬이 빈 붕어빵을 하나 만들고, 그 붕어빵을 self 칸에 넣어 __init__을 불러요. 그래서 지금 self는 a를 가리켜요. self.flavor = flavor는 지금은 a.flavor = 팥과 같은 일을 해요. 다음 장으로 넘기면 b를 찍을 때를 봐요."
-                if not k else "b를 찍을 때는 self가 b라서, 코드 한 벌로 붕어빵마다 다른 값을 붙여요. b를 찍는 줄로 내려왔어요. 이번에는 새 빈 붕어빵이 self 칸에 들어가서 self가 b를 가리켜요. 같은 __init__ 코드가 이번엔 b에 슈크림과 1200을 붙여요. self라는 이름 하나가 찍을 때마다 다른 붕어빵을 가리키기 때문에 코드 한 벌로 붕어빵을 몇 개든 만들 수 있어요. self는 나 자신이라는 뜻의 영어예요. 붕어빵 입장에서 내 맛, 내 가격이라고 읽으면 쉬워요."))
+               ("첫째 줄에서 self는 a가 될 붕어빵, 둘째 줄에서 self는 b가 될 붕어빵이에요. 코드 한 벌로 붕어빵마다 다른 값을 붙여요." if k else "첫째 줄에서 self는 지금 찍는 붕어빵이에요. 다 찍으면 a라는 이름이 붙어요."), ' id="selfnote"'))
+    W(sid, o, ("self는 지금 찍고 있는 붕어빵을 가리켜요. 첫째 줄을 찍는 순간을 멈춰서 봐요. 파이썬이 빈 붕어빵을 하나 만들고, 그 붕어빵을 self 칸에 넣어 __init__을 불러요. self.flavor = flavor가 그 붕어빵에 맛 칸을 붙여요. a라는 이름은 다 찍은 뒤에 붙어요. 그래서 그림의 이름표가 아직 self예요. 다음 장으로 넘기면 b를 찍을 때를 봐요."
+                if not k else "둘째 줄을 찍을 때는 self가 새 붕어빵을 가리켜서, 코드 한 벌로 붕어빵마다 다른 값을 붙여요. 첫 붕어빵은 다 찍혀서 a라는 이름이 붙었어요. 둘째 줄로 내려오면 새 빈 붕어빵이 self 칸에 들어가요. 같은 __init__ 코드가 이번엔 그 붕어빵에 슈크림과 1200을 붙여요. 다 찍으면 b라는 이름이 붙어요. self라는 이름 하나가 찍을 때마다 다른 붕어빵을 가리키기 때문에 코드 한 벌로 붕어빵을 몇 개든 만들 수 있어요. self는 나 자신이라는 뜻의 영어예요. 붕어빵 입장에서 내 맛, 내 가격이라고 읽으면 쉬워요."))
 
 o = [sec("s-steps")] + head(EB3, "a = Bread(\"팥\", 1000) 한 줄에서 일어나는 일", K3)
 ST5 = [("①", 'Bread("팥", 1000)', "빈 붕어빵이 하나 생겨요"),
@@ -1013,7 +1013,7 @@ LAB_CSS = ("<style>"
            "#s-lab .lb-pick button.lb-on{background:#9A5B13;border-color:#9A5B13;color:#FFFFFF}"
            "#s-lab button:disabled{opacity:.45;cursor:default}"
            "#s-lab .lb-go{background:#0F7C86;border-color:#0F7C86;color:#FFFFFF}"
-           "#s-lab code{font-family:" + MONO.replace("'", '"') + ";font-size:28px;color:#1D2330;background:#F1F0EC;border-radius:8px;padding:2px 8px}"
+           "#s-lab code{font-family:" + MONO.replace("'", '"') + ";font-size:25px;color:#1D2330;background:#F1F0EC;border-radius:8px;padding:2px 8px}"
            "@keyframes lbPop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}"
            "</style>")
 
@@ -1030,7 +1030,7 @@ def code_line(txt, c=W_, sid=None):
 
 
 o = [sec("s-lab"), LAB_CSS] + head(EB3, "눌러 보기: 붕어빵 기계로 한 단계씩 찍어 봐요", K3)
-o.append('<div style="position:absolute;left:96px;top:196px;width:820px;height:224px;display:flex;flex-direction:column;gap:18px;padding:26px 0">'
+o.append('<div style="position:absolute;left:96px;top:186px;width:820px;height:130px;display:flex;flex-direction:column;gap:14px">'
          + lab_btns("lb-flavors", "맛", ["팥", "슈크림", "피자", "고구마"], "팥") + lab_btns("lb-prices", "가격", ["1000", "1200", "1500"], "1000") + '</div>')
 o.append('<div style="position:absolute;left:96px;top:440px;width:820px;height:396px;background:#252B36;border-radius:22px;padding:24px 34px;overflow:hidden">'
          + f'<div id="lb-hl" style="position:absolute;left:0;top:24px;width:820px;height:58px;background:rgba(242,196,141,.20);border-left:8px solid {CS};opacity:0;transition:top .45s ease,opacity .3s"></div>'
@@ -1055,8 +1055,8 @@ o.append(p(f"position:absolute;left:1300px;top:470px;width:480px;font-size:24px;
 o.append(f'<div style="position:absolute;left:960px;top:680px;width:864px;height:222px;border-top:3px solid {LINE};padding:18px 0;display:flex;flex-direction:column;gap:14px">'
          + '<div style="display:flex;flex-direction:row;gap:14px;align-items:center">' + p(f"font-size:24px;font-weight:700;color:{BR}", "찍은 붕어빵") + p(f"font-size:24px;font-weight:700;color:{GRAY}", "", ' id="lb-count"') + '</div>'
          + f'<div id="lb-tray" style="display:flex;flex-direction:row;gap:16px;align-items:center;height:124px">{p(f"font-size:24px;color:{GRAY}", "아직 없어요. 찍으면 여기에 쌓여요.")}</div></div>')
-o.append(f'<div style="position:absolute;left:96px;top:940px;width:1728px;height:96px;display:flex;align-items:center">'
-         + p(f"font-size:32px;font-weight:500;line-height:1.4;color:{INK}", "맛과 가격을 고르고 <b>한 단계씩</b>이나 <b>한 번에 찍기</b>를 눌러요. 브라우저로 슬라이드를 열면 눌러져요.", ' id="lb-msg"') + '</div>')
+o.append(f'<div style="position:absolute;left:96px;top:326px;width:820px;height:104px;display:flex;align-items:center">'
+         + p(f"font-size:28px;font-weight:500;line-height:1.4;color:{INK}", "맛과 가격을 고르고 <b>한 단계씩</b>이나 <b>한 번에 찍기</b>를 눌러요. 브라우저로 슬라이드를 열면 눌러져요.", ' id="lb-msg"') + '</div>')
 o.append(cursor(1, target="lb-next"))
 o.append(cursor_off(2))
 with open(os.path.join(HERE, "lab_stamp.js")) as f:
@@ -1067,12 +1067,12 @@ o = [sec("s-lr")] + head(EB3, "self.flavor = flavor는 왼쪽과 오른쪽이 �
 o.append(code_box(96, 230, 1728, [[("self.flavor", CS), (" = ", W_), ("flavor", CA)]], ' data-build-in="rise order 1"', 72, 190, "24px 80px"))
 o.append(harrow(330, 470, 80, BR, ' data-build-in="fade order 2"', 90))
 o.append(harrow(1050, 470, 80, TEAL, ' data-build-in="fade order 3"', 90))
-o.append(obj("a", [("flavor", '"팥"')], 96, 560, 620, cls="", rh=72, fs=34, attrs=' data-build-in="rise order 2"'))
+o.append(obj("self", [("flavor", '"팥"')], 96, 560, 620, cls="", rh=72, fs=34, attrs=' data-build-in="rise order 2"'))
 o.append(tag(96, 790, "붕어빵에 붙는 칸. 계속 남아서 a.flavor로 꺼내요", BR, 2, 30, False))
 o.append(p(f"position:absolute;left:820px;top:580px;height:90px;border-radius:18px;border:3px dashed {TEAL};background:{K3BG};padding:0 30px;font-family:{MONO};font-size:36px;font-weight:700;line-height:84px;color:{INK}", 'flavor = "팥"', ' data-build-in="rise order 3"'))
 o.append(tag(820, 790, "들고 온 재료. __init__이 끝나면 사라져요 (9강의 지역 변수)", TEAL, 3, 30, False))
 o.append(caption2("이름이 같아서 헷갈리면 self.이 붙었는지만 봐요.", 960, 4))
-W("s-lr", o, "self.flavor는 붕어빵에 남는 칸, 오른쪽 flavor는 끝나면 사라지는 재료예요. 가장 헷갈리는 줄을 색으로 나눠 봐요. 왼쪽 self.flavor는 붕어빵에 붙는 칸이에요. 붕어빵이 있는 동안 계속 남아서 나중에 a.flavor로 꺼낼 수 있어요. 오른쪽 flavor는 찍을 때 괄호로 들어온 재료예요. __init__의 매개변수라서 9강에서 배운 지역 변수처럼 __init__이 끝나면 사라져요. 그래서 사라지기 전에 붕어빵 칸에 옮겨 담는 줄이 self.flavor = flavor예요. 이름이 같아서 헷갈리면 self.이 붙었는지만 봐요. 보통은 알아보기 쉽게 같은 이름을 써요.")
+W("s-lr", o, "self.flavor는 붕어빵에 남는 칸, 오른쪽 flavor는 끝나면 사라지는 재료예요. 가장 헷갈리는 줄을 색으로 나눠 봐요. 왼쪽 self.flavor는 붕어빵에 붙는 칸이에요. 붕어빵이 있는 동안 계속 남아서 나중에 a.flavor로 꺼낼 수 있어요. a라는 이름은 다 찍은 뒤에 붙어서, 그림에는 self라고 적었어요. 오른쪽 flavor는 찍을 때 괄호로 들어온 재료예요. __init__의 매개변수라서 9강에서 배운 지역 변수처럼 __init__이 끝나면 사라져요. 그래서 사라지기 전에 붕어빵 칸에 옮겨 담는 줄이 self.flavor = flavor예요. 이름이 같아서 헷갈리면 self.이 붙었는지만 봐요. 보통은 알아보기 쉽게 같은 이름을 써요.")
 
 o = [sec("s-noself")] + head(EB3, "self.를 빼면 재료가 붕어빵에 안 붙어요", K3)
 NS = ["class Bread:", "    def __init__(self, flavor, price):", "        flavor = flavor", "        price = price", "", 'a = Bread("팥", 1000)', "print(a.flavor)"]
@@ -1141,7 +1141,7 @@ o += plain_rows(96, 220, 1728, [["모양", 'b1 = {"flavor": "팥", ...}', 'a = B
 o.append(spot(2, target="fc-r2", pad=6, r=12, dim=0.5))
 o.append(spot(3, target="fc-r4", pad=6, r=12, dim=0.5))
 o.append(spot_off(4))
-W("f-compare", o, "클래스는 값과 할 일을 한 틀에 두고, 재료가 모자라면 찍는 순간 알려 줘요. 1파트의 딕셔너리 방식과 비교해요. 딕셔너리는 값만 담고 할 일은 밖의 함수가 해요. 클래스는 값과 할 일이 한 틀에 같이 있어요. 값을 꺼낼 때는 대괄호와 따옴표 대신 점을 써요. 가장 큰 차이는 재료를 빠뜨렸을 때예요. 딕셔너리는 나중에 쓸 때 KeyError가 나지만, 클래스는 찍는 순간 재료가 모자라다고 알려 줘요. 잠깐 값을 담아 둘 때는 딕셔너리가 편하고, 같은 모양을 여러 개 찍어 쓸 때는 클래스가 좋아요.")
+W("f-compare", o, "클래스는 값과 할 일을 한 틀에 두고, 재료가 모자라면 찍는 순간 알려 줘요. 1파트의 딕셔너리 방식과 비교해요. 딕셔너리는 값만 담고 할 일은 밖의 함수가 해요. 클래스는 값과 할 일이 한 틀에 같이 있어요. 값을 꺼낼 때는 대괄호와 따옴표 대신 점을 써요. 가장 큰 차이는 재료를 빠뜨렸을 때예요. 딕셔너리는 나중에 쓸 때 KeyError가 나지만, 클래스는 찍는 순간 재료가 모자라다고 알려 줘요. 다만 찍은 뒤의 오타까지 막아 주지는 않아요. a.prcie = 800처럼 칸 이름을 틀리면 오류 없이 새 칸이 생기고 a.price는 1000 그대로예요. 잠깐 값을 담아 둘 때는 딕셔너리가 편하고, 같은 모양을 여러 개 찍어 쓸 때는 클래스가 좋아요.")
 
 # ---------- part 5: the error line, one reading tag, the fix ----------
 o = [sec("t-missing")] + head(EB5, "재료 수가 모자라면 missing argument", K5)
@@ -1243,7 +1243,7 @@ for i, (q, a_, cmd) in enumerate(TR):
              + '<div style="flex:1;display:flex;flex-direction:column;gap:4px">' + p(f"font-family:{MONO};font-size:24px;font-weight:700;color:{RED};white-space:nowrap", e(q)) + p(f"font-size:26px;color:{INK}", e(a_)) + '</div>'
              + p(f"width:400px;flex:none;{'font-family:' + MONO + ';' if cmd.isascii() else ''}font-size:28px;font-weight:700;color:{GR};white-space:pre", f'<span style="font-family:{SANS}">✓</span> ' + e(cmd)) + '</div>')
 o.append(caption2("헷갈리면 self 자리에 붕어빵 이름(a)을 넣어 소리 내어 읽어 봐요.", 960))
-W("trouble", o, "막히면 오류의 마지막 줄을 읽고 이 표에서 찾아요. 이번 챕터에서 자주 만나는 일을 모았어요. 1번부터 3번은 칸 수와 이름이 안 맞을 때 나는 TypeError예요. 4번은 칸 이름을 틀렸거나 __init__에서 self.를 빼먹었을 때 나요. 5번은 메서드 안에서 자기 값을 꺼낼 때 self.를 빼먹으면 나요. __init__의 재료 flavor는 __init__이 끝나면 사라졌기 때문이에요. 6번은 오류가 아니라 14강에서 해결해요. 7번처럼 괄호 없이 a = Bread라고 적으면 붕어빵이 아니라 틀 자체가 담겨요. 그래서 a.intro()를 부르면 self에 넣을 붕어빵이 없다는 오류가 나요. 막히면 self 자리에 a를 넣어 a.flavor = 팥처럼 소리 내어 읽어 봐요.", ("trouble", "정리"))
+W("trouble", o, "막히면 오류의 마지막 줄을 읽고 이 표에서 찾아요. 이번 챕터에서 자주 만나는 일을 모았어요. 1번부터 3번은 칸 수와 이름이 안 맞을 때 나는 TypeError예요. 재료를 하나 더 넣으면 takes 3 positional arguments but 4 were given이 나와요. 3과 4는 self까지 센 수예요. 4번은 칸 이름을 틀렸거나 __init__에서 self.를 빼먹었을 때 나요. 틀에 메서드를 더한 뒤 그 전에 찍은 붕어빵을 써도 같은 오류가 나요. 틀을 고쳤으면 붕어빵도 다시 찍어요. 5번은 메서드 안에서 자기 값을 꺼낼 때 self.를 빼먹으면 나요. __init__의 재료 flavor는 __init__이 끝나면 사라졌기 때문이에요. 6번은 오류가 아니라 14강에서 해결해요. 7번처럼 괄호 없이 a = Bread라고 적으면 붕어빵이 아니라 틀 자체가 담겨요. 그래서 a.intro()를 부르면 self에 넣을 붕어빵이 없다는 오류가 나요. 막히면 self 자리에 a를 넣어 a.flavor = 팥처럼 소리 내어 읽어 봐요.", ("trouble", "정리"))
 
 o = [f'<section id="cheatsheet" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">한 장 요약</h2>']
