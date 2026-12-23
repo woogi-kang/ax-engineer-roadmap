@@ -32,7 +32,7 @@
 
 | 할 일 | 슬라이드 |
 | --- | :---: |
-| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 터미널과 Git 9강 · 25–27쪽 |
+| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 터미널과 Git 10강 · 25–27쪽 |
 | 변수 할당, `print("설명", 값)`, 타입과 `type()`, `int()` `str()` | 1강 · 1–2파트 |
 | 사칙연산과 `+=`, 글자의 `+`와 `*`, 비교와 `True`·`False` | 1강 · 3–4파트 |
 

@@ -213,7 +213,7 @@ PDF를 열어 본문을 끌어서 선택하고 메모장에 붙여 넣어 봐요
 pytest capstone/tests skills/tests
 ```
 
-33개가 통과하면 준비가 끝났어요. 과제마다 코드를 고친 뒤 같은 명령을 다시 쳐서 기존 테스트가 깨지지 않았는지 봐요.
+39개가 통과하면 준비가 끝났어요. 과제마다 코드를 고친 뒤 같은 명령을 다시 쳐서 기존 테스트가 깨지지 않았는지 봐요.
 
 1. `capstone/app/ingest.py`의 `DocumentConverterRegistry.__init__()`과 `ALLOWED_STORAGE_EXTS`를 비교해요. `.jpeg`는 저장 허용 목록에는 있지만 변환기 목록에는 없어요. `convert()`가 기본값으로 `_convert_plain_text`를 고르기 때문에 `.jpeg` 이미지가 UTF-8 글자로 해석돼 청크가 돼요. 어댑터 경계로 보내도록 고칠 줄을 적어요.
 2. `capstone/app/db.py`의 `insert_document()`에서 `is_latest`를 바꾸는 `UPDATE` 문을 찾아요. 시행일로 최신 판을 정하려면 무엇을 비교해야 하는지, `capstone/app/retrieval.py`의 `search_documents()`에서 기준일 필터를 어디에 넣을지 적어요. 기존 테스트는 업로드 순서만 확인하니, 시행일이 더 이른 판을 나중에 올리는 테스트를 직접 써요.

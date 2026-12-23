@@ -25,7 +25,7 @@
 ## 시작하기 전에
 
 - VS Code와 저장할 때 정리하는 Prettier를 HTML과 CSS 1강에서 설치한 그대로 써요.
-- Node.js를 설치해요. 터미널과 Git 9강에서 uv를 설치한 것과 같은 방법이에요. 설치가 끝나면 VS Code를 껐다 켜요.
+- Node.js를 설치해요. 터미널과 Git 10강에서 uv를 설치한 것과 같은 방법이에요. 설치가 끝나면 VS Code를 껐다 켜요.
 
   ```bash
   brew install node

@@ -5,8 +5,8 @@
 <p style="position:absolute;left:1400px;top:214px;font-size:24px;font-weight:700;color:#5B6270">이렇게 해요</p>
 <div style="position:absolute;left:96px;top:262px;width:1728px;height:2px;background:#DCD8CE"></div>
 <p data-build-in="rise order 1" data-delay="0" style="position:absolute;left:96px;top:278px;width:1280px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:24px;font-weight:700;color:#A33131;white-space:nowrap">more than one row returned by a subquery used as an expression</p>
-<p data-build-in="rise order 1" data-delay="0" style="position:absolute;left:96px;top:322px;width:1280px;font-size:24px;color:#4A5262">= 뒤 서브쿼리가 여러 줄을 돌려줬어요</p>
-<p data-build-in="rise order 1" data-delay="0" style="position:absolute;left:1400px;top:298px;width:424px;font-size:25px;font-weight:700;color:#1D2330;white-space:nowrap">IN (…)으로 바꿔요</p>
+<p data-build-in="rise order 1" data-delay="0" style="position:absolute;left:96px;top:322px;width:1280px;font-size:24px;color:#4A5262">값 하나가 들어갈 자리(=, &gt; 뒤나 SELECT 칸)에서 서브쿼리가 여러 줄을 돌려줬어요</p>
+<p data-build-in="rise order 1" data-delay="0" style="position:absolute;left:1400px;top:298px;width:424px;font-size:25px;font-weight:700;color:#1D2330;white-space:nowrap">=은 IN, 그 밖은 MAX나 AVG</p>
 <div style="position:absolute;left:96px;top:374px;width:1728px;height:2px;background:#DCD8CE"></div>
 <p data-build-in="rise order 1" data-delay="70" style="position:absolute;left:96px;top:390px;width:1280px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:24px;font-weight:700;color:#A33131;white-space:nowrap">subquery must return only one column</p>
 <p data-build-in="rise order 1" data-delay="70" style="position:absolute;left:96px;top:434px;width:1280px;font-size:24px;color:#4A5262">SELECT 칸 서브쿼리가 열 두 개를 꺼냈어요</p>
@@ -28,5 +28,5 @@
 <p data-build-in="rise order 1" data-delay="350" style="position:absolute;left:96px;top:882px;width:1280px;font-size:24px;color:#4A5262">서브쿼리를 괄호로 안 감쌌어요</p>
 <p data-build-in="rise order 1" data-delay="350" style="position:absolute;left:1400px;top:858px;width:424px;font-size:25px;font-weight:700;color:#1D2330;white-space:nowrap">( )로 감싸요</p>
 <div style="position:absolute;left:96px;top:934px;width:1728px;height:2px;background:#DCD8CE"></div>
-<aside>서브쿼리에서 자주 만나는 오류 여섯 가지예요. 첫째, 등호 뒤 서브쿼리가 여러 줄을 돌려주면 more than one row 오류가 나요. IN으로 바꿔요. 둘째, SELECT 칸 서브쿼리가 열을 두 개 꺼내면 only one column 오류가 나요. 셋째, WHERE에 SUM이나 COUNT를 쓰면 not allowed in WHERE가 나요. HAVING이나 FROM 서브쿼리를 써요. 넷째, AVG 안에 SUM을 겹쳐 쓰면 cannot be nested가 나요. 다섯째, FROM 서브쿼리에 AS 이름을 안 붙이고 paid 점 열 이름으로 부르면 paid라는 표를 못 찾는다고 나와요. 여섯째, 괄호 없이 SELECT를 바로 쓰면 SELECT 근처에서 문법 오류가 나요. 다섯째와 여섯째는 다음 장에서 실제 화면으로 봐요.</aside>
+<aside>서브쿼리에서 자주 만나는 오류 여섯 가지예요. 첫째, 값 하나가 들어갈 자리에서 서브쿼리가 여러 줄을 돌려주면 more than one row 오류가 나요. 등호 뒤라면 IN으로 바꿔요. 크다, 작다를 비교하는 자리나 SELECT 칸이라면 MAX, AVG, LIMIT 1로 값 하나만 남겨요. 둘째, SELECT 칸 서브쿼리가 열을 두 개 꺼내면 only one column 오류가 나요. 셋째, WHERE에 SUM이나 COUNT를 쓰면 not allowed in WHERE가 나요. HAVING이나 FROM 서브쿼리를 써요. 넷째, AVG 안에 SUM을 겹쳐 쓰면 cannot be nested가 나요. 다섯째, FROM 서브쿼리에 AS 이름을 안 붙이고 paid 점 열 이름으로 부르면 paid라는 표를 못 찾는다고 나와요. 여섯째, 괄호 없이 SELECT를 바로 쓰면 SELECT 근처에서 문법 오류가 나요. 다섯째와 여섯째는 다음 장에서 실제 화면으로 봐요.</aside>
 </section>

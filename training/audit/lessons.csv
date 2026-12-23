@@ -1,7 +1,8 @@
 종류,과목,경로,실행 확인,처음 심각,처음 큼,처음 작음,처음 판정,확인일,마지막 심각,마지막 큼,마지막 작음,마지막 판정,재판정일,재판정 뒤 고친 작음
 정규,터미널과 Git,training/01-linux-terminal,일부,0,3,3,보강,2026-12-22,0,0,0,유지,2026-12-23,0
 정규,터미널과 Git,training/02-git-basics,일부,4,2,6,보강,2026-12-22,0,0,0,유지,2026-12-23,0
-정규,터미널과 Git,training/03-git-branch,일부,2,3,6,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,터미널과 Git,training/03-git-branch,일부,2,3,6,보강,2026-12-22,0,0,0,유지,2026-12-23,6
+정규,터미널과 Git,training/188-git-conflicts,일부,-,-,-,새 교안,-,0,0,0,유지,2026-12-23,5
 정규,터미널과 Git,training/04-git-diff,전부,2,2,2,보강,2026-12-22,0,0,0,유지,2026-12-23,0
 정규,터미널과 Git,training/05-git-graph,일부,3,1,5,보강,2026-12-22,0,0,0,유지,2026-12-23,0
 정규,터미널과 Git,training/06-team-repo,일부,1,1,1,보강,2026-12-22,0,0,0,유지,2026-12-23,0
@@ -14,15 +15,15 @@
 정규,파이썬 프로그래밍,training/13-python-strings-lists,전부,0,1,8,보강,2026-12-22,0,0,0,유지,2026-12-23,0
 정규,파이썬 프로그래밍,training/14-python-2d-lists,전부,0,1,2,보강,2026-12-22,0,0,0,유지,2026-12-23,0
 정규,파이썬 프로그래밍,training/15-python-dict,전부,0,1,5,보강,2026-12-22,0,0,0,유지,2026-12-23,1
-정규,파이썬 프로그래밍,training/16-python-sets,전부,0,0,3,유지,2026-12-22,0,0,3,유지,고치지 않음,0
-정규,파이썬 프로그래밍,training/17-python-if,전부,0,0,7,유지,2026-12-22,0,0,7,유지,고치지 않음,0
+정규,파이썬 프로그래밍,training/16-python-sets,전부,0,0,3,유지,2026-12-22,0,0,0,유지,재판정 안 함,3
+정규,파이썬 프로그래밍,training/17-python-if,전부,0,0,7,유지,2026-12-22,0,0,0,유지,재판정 안 함,7
 정규,파이썬 프로그래밍,training/18-python-while,전부,0,1,7,보강,2026-12-22,0,0,0,유지,2026-12-23,0
-정규,파이썬 프로그래밍,training/19-python-functions,전부,0,0,1,유지,2026-12-22,0,0,1,유지,고치지 않음,0
+정규,파이썬 프로그래밍,training/19-python-functions,전부,0,0,1,유지,2026-12-22,0,0,0,유지,재판정 안 함,1
 정규,파이썬 프로그래밍,training/20-python-scope,전부,0,2,3,보강,2026-12-22,0,0,0,유지,2026-12-23,1
-정규,파이썬 프로그래밍,training/21-python-lambda,전부,0,0,5,유지,2026-12-22,0,0,5,유지,고치지 않음,0
-정규,파이썬 프로그래밍,training/22-python-sorting,전부,0,0,7,유지,2026-12-22,0,0,7,유지,고치지 않음,0
-정규,파이썬 프로그래밍,training/23-python-comprehension,전부,0,0,6,유지,2026-12-22,0,0,6,유지,고치지 않음,0
-정규,파이썬 프로그래밍,training/24-python-class,전부,0,0,10,유지,2026-12-22,0,0,10,유지,고치지 않음,0
+정규,파이썬 프로그래밍,training/21-python-lambda,전부,0,0,5,유지,2026-12-22,0,0,0,유지,재판정 안 함,5
+정규,파이썬 프로그래밍,training/22-python-sorting,전부,0,0,7,유지,2026-12-22,0,0,0,유지,재판정 안 함,7
+정규,파이썬 프로그래밍,training/23-python-comprehension,전부,0,0,6,유지,2026-12-22,0,0,0,유지,재판정 안 함,6
+정규,파이썬 프로그래밍,training/24-python-class,전부,0,0,10,유지,2026-12-22,0,0,0,유지,재판정 안 함,10
 정규,파이썬 프로그래밍,training/25-python-str-repr,전부,1,0,5,보강,2026-12-22,0,0,0,유지,2026-12-23,0
 정규,파이썬 프로그래밍,training/26-python-inheritance,전부,0,2,2,보강,2026-12-22,0,0,0,유지,2026-12-23,0
 정규,파이썬 프로그래밍,training/27-python-encapsulation,전부,0,1,3,보강,2026-12-22,0,0,0,유지,2026-12-23,0
@@ -38,8 +39,8 @@
 정규,SQL,training/37-sql-constraints,일부,1,1,5,보강,2026-12-22,0,0,0,유지,2026-12-23,0
 정규,SQL,training/38-sql-case,일부,0,2,2,보강,2026-12-22,0,0,0,유지,2026-12-23,0
 정규,SQL,training/39-sql-aggregate,일부,1,1,2,보강,2026-12-22,0,0,0,유지,2026-12-23,0
-정규,SQL,training/40-sql-union-join,일부,0,0,5,유지,2026-12-22,0,0,5,유지,고치지 않음,0
-정규,SQL,training/41-sql-subquery,전부,0,0,6,유지,2026-12-22,0,0,6,유지,고치지 않음,0
+정규,SQL,training/40-sql-union-join,일부,0,0,5,유지,2026-12-22,0,0,0,유지,재판정 안 함,5
+정규,SQL,training/41-sql-subquery,전부,0,0,6,유지,2026-12-22,0,0,0,유지,재판정 안 함,6
 정규,SQL,training/42-sql-insert-select,전부,0,1,5,보강,2026-12-22,0,0,0,유지,2026-12-23,0
 정규,SQL,training/43-sql-transaction,일부,0,1,4,보강,2026-12-22,0,0,0,유지,2026-12-23,0
 정규,SQL,training/44-python-postgres,일부,0,3,5,보강,2026-12-22,0,0,0,유지,2026-12-23,0
@@ -68,8 +69,8 @@
 정규,자바스크립트,training/67-js-conditions,전부,1,1,9,보강,2026-12-22,0,0,0,유지,2026-12-23,0
 정규,자바스크립트,training/68-js-loops,전부,1,0,4,보강,2026-12-22,0,0,0,유지,2026-12-23,0
 정규,자바스크립트,training/69-js-functions,전부,0,1,8,보강,2026-12-22,0,0,0,유지,2026-12-23,0
-정규,자바스크립트,training/70-js-arrays-objects,전부,0,0,7,유지,2026-12-22,0,0,7,유지,고치지 않음,0
-정규,자바스크립트,training/71-js-arrays-2,전부,0,0,8,유지,2026-12-22,0,0,8,유지,고치지 않음,0
+정규,자바스크립트,training/70-js-arrays-objects,전부,0,0,7,유지,2026-12-22,0,0,0,유지,재판정 안 함,7
+정규,자바스크립트,training/71-js-arrays-2,전부,0,0,8,유지,2026-12-22,0,0,0,유지,재판정 안 함,8
 정규,자바스크립트,training/72-js-json,전부,0,1,6,보강,2026-12-22,0,0,0,유지,2026-12-23,0
 정규,자바스크립트,training/74-js-dom,전부,0,1,8,보강,2026-12-22,0,0,0,유지,2026-12-23,0
 정규,자바스크립트,training/75-js-events,전부,1,2,6,보강,2026-12-22,0,0,0,유지,2026-12-23,0
@@ -77,7 +78,7 @@
 정규,자바스크립트,training/77-js-spread-nullish,전부,1,0,4,보강,2026-12-22,0,0,0,유지,2026-12-23,0
 정규,자바스크립트,training/78-js-async,전부,0,3,4,보강,2026-12-22,0,0,0,유지,2026-12-23,0
 정규,React,training/80-nvm-npm,일부,1,1,3,보강,2026-12-22,0,0,0,유지,2026-12-23,1
-정규,React,training/81-vite-react,전부,0,0,8,유지,2026-12-22,0,0,8,유지,고치지 않음,0
+정규,React,training/81-vite-react,전부,0,0,8,유지,2026-12-22,0,0,0,유지,재판정 안 함,8
 정규,React,training/82-react-structure,전부,0,3,4,보강,2026-12-22,0,0,0,유지,2026-12-23,0
 정규,React,training/83-ts-basics,전부,1,2,2,보강,2026-12-22,0,0,0,유지,2026-12-23,1
 정규,React,training/84-tailwind-css,일부,1,0,6,보강,2026-12-22,0,0,0,유지,2026-12-23,2
@@ -126,7 +127,14 @@
 정규,터미널과 Git,training/127-history-search,일부,0,2,3,보강,2026-12-22,0,0,0,유지,2026-12-23,0
 정규,터미널과 Git,training/128-mixed-os-team,일부,3,1,3,보강,2026-12-22,0,0,0,유지,2026-12-23,0
 정규,FastAPI,training/129-python-errors-files,전부,0,2,5,보강,2026-12-22,0,0,0,유지,2026-12-23,1
-정규,FastAPI,training/130-http-rest,전부,1,2,5,보강,2026-12-22,0,0,1,유지,2026-12-23,0
+정규,FastAPI,training/130-http-rest,전부,1,2,5,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+정규,FastAPI,training/131-fastapi-first,전부,-,-,-,새 교안,-,0,0,0,유지,재판정 안 함,1
+정규,FastAPI,training/132-fastapi-params,전부,-,-,-,새 교안,-,0,0,0,유지,재판정 안 함,0
+정규,FastAPI,training/133-fastapi-body,전부,-,-,-,새 교안,-,0,0,0,유지,재판정 안 함,1
+정규,FastAPI,training/134-fastapi-errors,전부,-,-,-,새 교안,-,0,0,0,유지,재판정 안 함,0
+정규,FastAPI,training/135-fastapi-crud,전부,-,-,-,새 교안,-,0,0,0,유지,재판정 안 함,3
+정규,FastAPI,training/136-fastapi-postgres,전부,-,-,-,새 교안,-,0,0,0,유지,재판정 안 함,3
+정규,FastAPI,training/137-fastapi-frontend,일부,-,-,-,새 교안,-,0,0,0,유지,재판정 안 함,2
 정규,LLM API와 프롬프팅,training/138-llm-how-it-works,일부,2,2,5,보강,2026-12-22,0,0,0,유지,2026-12-23,0
 정규,LLM API와 프롬프팅,training/139-llm-first-call,일부,1,1,2,보강,2026-12-22,0,0,0,유지,2026-12-23,0
 정규,LLM API와 프롬프팅,training/140-llm-conversation,일부,2,2,1,보강,2026-12-22,0,0,0,유지,2026-12-23,0
@@ -173,10 +181,10 @@
 미니 프로젝트,미니 프로젝트,training/projects/library-loans,전부,1,0,5,보강,2026-12-22,0,0,0,유지,2026-12-23,0
 미니 프로젝트,미니 프로젝트,training/projects/docker-dev-server,일부,0,1,6,보강,2026-12-22,0,0,0,유지,2026-12-23,0
 미니 프로젝트,미니 프로젝트,training/projects/gym-pt-booking,일부,0,1,4,보강,2026-12-22,0,0,0,유지,2026-12-23,0
-미니 프로젝트,미니 프로젝트,training/projects/bike-rentals,전부,0,0,3,유지,2026-12-22,0,0,3,유지,고치지 않음,0
+미니 프로젝트,미니 프로젝트,training/projects/bike-rentals,전부,0,0,3,유지,2026-12-22,0,0,0,유지,재판정 안 함,3
 미니 프로젝트,미니 프로젝트,training/projects/used-car-ml,전부,0,1,5,보강,2026-12-22,0,0,0,유지,2026-12-23,0
 미니 프로젝트,미니 프로젝트,training/projects/flea-market,전부,0,1,5,보강,2026-12-22,0,0,0,유지,2026-12-23,0
-미니 프로젝트,미니 프로젝트,training/projects/vocab-quiz,전부,0,0,4,유지,2026-12-22,0,0,4,유지,고치지 않음,0
+미니 프로젝트,미니 프로젝트,training/projects/vocab-quiz,전부,0,0,4,유지,2026-12-22,0,0,0,유지,재판정 안 함,4
 미니 프로젝트,미니 프로젝트,training/projects/reading-log,전부,1,0,3,보강,2026-12-22,0,0,0,유지,2026-12-23,1
 미니 프로젝트,미니 프로젝트,training/projects/study-board,일부,1,2,3,보강,2026-12-22,0,0,0,유지,2026-12-23,1
 미니 프로젝트,미니 프로젝트,training/projects/study-board-supabase,일부,0,2,7,보강,2026-12-22,0,0,0,유지,2026-12-23,2
@@ -189,7 +197,7 @@ AX 강의,AX 강의,training/site/content/ax/automation.md,전부,0,2,9,보강,2
 AX 강의,AX 강의,training/site/content/ax/contract.md,일부,0,4,8,다시 쓰기,2026-12-22,0,0,0,유지,2026-12-23,2
 AX 강의,AX 강의,training/site/content/ax/cost-control.md,일부,0,1,8,보강,2026-12-22,0,0,0,유지,2026-12-23,0
 AX 강의,AX 강의,training/site/content/ax/data-contract.md,전부,0,1,5,보강,2026-12-22,0,0,0,유지,2026-12-23,0
-AX 강의,AX 강의,training/site/content/ax/discovery.md,일부,0,0,7,유지,2026-12-22,0,0,7,유지,고치지 않음,0
+AX 강의,AX 강의,training/site/content/ax/discovery.md,일부,0,0,7,유지,2026-12-22,0,0,0,유지,재판정 안 함,7
 AX 강의,AX 강의,training/site/content/ax/enterprise.md,전부,2,3,4,보강,2026-12-22,0,0,0,유지,2026-12-23,2
 AX 강의,AX 강의,training/site/content/ax/evaluation.md,전부,0,1,8,보강,2026-12-22,0,0,0,유지,2026-12-23,1
 AX 강의,AX 강의,training/site/content/ax/evidence.md,일부,0,2,5,보강,2026-12-22,0,0,0,유지,2026-12-23,1
@@ -205,22 +213,22 @@ AX 강의,AX 강의,training/site/content/ax/org-model.md,전부,0,2,3,보강,20
 AX 강의,AX 강의,training/site/content/ax/orientation.md,전부,0,1,8,보강,2026-12-22,0,0,0,유지,2026-12-23,0
 AX 강의,AX 강의,training/site/content/ax/prompting.md,일부,0,1,5,보강,2026-12-22,0,0,0,유지,2026-12-23,0
 AX 강의,AX 강의,training/site/content/ax/reuse.md,전부,0,1,5,보강,2026-12-22,0,0,0,유지,2026-12-23,1
-AX 강의,AX 강의,training/site/content/ax/role.md,전부,0,0,4,유지,2026-12-22,0,0,4,유지,고치지 않음,0
+AX 강의,AX 강의,training/site/content/ax/role.md,전부,0,0,4,유지,2026-12-22,0,0,0,유지,재판정 안 함,4
 AX 강의,AX 강의,training/site/content/ax/setup.md,일부,1,0,6,보강,2026-12-22,0,0,0,유지,2026-12-23,1
 AX 강의,AX 강의,training/site/content/ax/threat-model.md,전부,0,1,3,보강,2026-12-22,0,0,0,유지,2026-12-23,0
 AX 강의,AX 강의,training/site/content/ax/tool-calling.md,일부,0,2,3,보강,2026-12-22,0,0,0,유지,2026-12-23,0
 AX 강의,AX 강의,training/site/content/ax/vector-rag.md,전부,1,2,6,보강,2026-12-22,0,0,0,유지,2026-12-23,0
 AX 강의,AX 강의,training/site/content/ax/workflow.md,전부,0,6,5,다시 쓰기,2026-12-22,0,0,0,유지,2026-12-23,1
-AX 실습,AX 실습,training/site/public/ax/report,전부,0,0,3,유지,2026-12-22,0,0,3,유지,고치지 않음,0
+AX 실습,AX 실습,training/site/public/ax/report,전부,0,0,3,유지,2026-12-22,0,0,0,유지,재판정 안 함,3
 AX 실습,AX 실습,training/site/public/ax/support,전부,0,1,0,보강,2026-12-22,0,0,0,유지,2026-12-23,0
-AX 실습,AX 실습,training/site/public/ax/intranet,전부,0,0,3,유지,2026-12-22,0,0,3,유지,고치지 않음,0
+AX 실습,AX 실습,training/site/public/ax/intranet,전부,0,0,3,유지,2026-12-22,0,0,0,유지,재판정 안 함,3
 AX 실습,AX 실습,training/site/public/ax/tools,전부,0,1,1,보강,2026-12-22,0,0,0,유지,2026-12-23,0
 AX 실습,AX 실습,training/site/public/ax/approval,전부,0,1,3,보강,2026-12-22,0,0,0,유지,2026-12-23,0
-AX 실습,AX 실습,training/site/app/ax/lab,전부,0,0,3,유지,2026-12-22,0,0,3,유지,고치지 않음,0
+AX 실습,AX 실습,training/site/app/ax/lab,전부,0,0,3,유지,2026-12-22,0,0,0,유지,재판정 안 함,3
 AX 실습,AX 실습,training/site/app/ax/workbench,일부,0,2,7,보강,2026-12-22,0,0,0,유지,2026-12-23,0
 실전 심화,실전 심화,training/site/content/harness/operations.md,전부,0,1,2,보강,2026-12-22,0,0,0,유지,2026-12-23,1
 실전 심화,실전 심화,training/site/content/harness/security.md,전부,0,1,5,보강,2026-12-22,0,0,0,유지,2026-12-23,1
-실전 심화,실전 심화,training/site/content/harness/start.md,미실행,0,0,3,유지,2026-12-22,0,0,3,유지,고치지 않음,0
+실전 심화,실전 심화,training/site/content/harness/start.md,미실행,0,0,3,유지,2026-12-22,0,0,0,유지,재판정 안 함,3
 실전 심화,실전 심화,training/site/content/harness/workflow.md,일부,0,2,3,보강,2026-12-22,0,0,0,유지,2026-12-23,0
 기술 기초,기술 기초,technical-foundations/agent-systems.md,일부,0,2,3,보강,2026-12-22,0,0,0,유지,2026-12-23,0
 기술 기초,기술 기초,technical-foundations/evaluation-and-testing.md,일부,0,2,2,보강,2026-12-22,0,0,0,유지,2026-12-23,0

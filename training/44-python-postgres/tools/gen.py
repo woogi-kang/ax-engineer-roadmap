@@ -1154,7 +1154,7 @@ o.append(set_text(5, "min-note", "실행은 uv run main.py예요. 튜플 하나�
 t = TT(run_rows("hello"), 96, ny + 70, size=30, w=1728, tid="t-min", maxb=990)
 o.append(f'<div{bi("rise", 5)}>' + t.html() + '</div>')
 o += tag(t, 1, "('데이터베이스 이름', '접속한 계정')", GR, 5, gap=40)
-W("min", o, "가장 작은 예제예요. 일곱 줄이에요. 첫 줄 import psycopg로 라이브러리를 불러와요. 셋째 줄 DSN은 접속할 주소예요. 다음 장에서 한 칸씩 봐요. 다섯째 줄 with psycopg.connect(DSN) as conn은 그 주소로 접속하고, 연결에 conn이라는 이름을 붙여요. 여섯째 줄에서 conn.execute로 SQL을 보내요. current_database()는 지금 데이터베이스 이름, current_user는 접속한 계정이에요. 뒤에 붙은 fetchone()이 결과 첫 줄을 꺼내요. 실행은 터미널과 Git 9강에서 배운 uv run main.py예요. shop_demo와 postgres가 든 튜플 하나가 찍혔어요." + REAL)
+W("min", o, "가장 작은 예제예요. 일곱 줄이에요. 첫 줄 import psycopg로 라이브러리를 불러와요. 셋째 줄 DSN은 접속할 주소예요. 다음 장에서 한 칸씩 봐요. 다섯째 줄 with psycopg.connect(DSN) as conn은 그 주소로 접속하고, 연결에 conn이라는 이름을 붙여요. 여섯째 줄에서 conn.execute로 SQL을 보내요. current_database()는 지금 데이터베이스 이름, current_user는 접속한 계정이에요. 뒤에 붙은 fetchone()이 결과 첫 줄을 꺼내요. 실행은 터미널과 Git 10강에서 배운 uv run main.py예요. shop_demo와 postgres가 든 튜플 하나가 찍혔어요." + REAL)
 
 
 # =====================================================================
@@ -1181,7 +1181,7 @@ o.append('<div id="why" style="position:absolute;left:96px;top:968px;height:60px
          f'<p style="flex:none;font-size:24px;font-weight:900;color:{BL};white-space:nowrap">왜 이렇게 쓰나요?</p>'
          f'<p style="font-size:24px;line-height:1.3;color:{INK};white-space:nowrap">uv 0.12부터는 --no-package를 빼면 main.py 대신 src 폴더가 생겨서 uv run main.py가 멈춰요.</p></div>')
 o += side(1230, 360 + gp["h"] + 30, 594, "[binary]를 꼭 붙여요", "PostgreSQL에 접속하는 부품까지 같이 받아요. 빼면 컴퓨터에 따라 import 줄에서 오류가 나요.", OR, 3, 28, 24)
-W("setup", o, "준비부터 해요. Docker와 데이터베이스 7강에서 만든 my-pg 컨테이너를 켜고, shop_demo 데이터베이스에 sports.sql을 다시 넣어요. 8강에서 수강료와 신청 기록을 바꿨기 때문이에요. 그다음 터미널과 Git 9강에서 배운 uv로 프로젝트 폴더를 만들어요. uv init --no-package sports-app, cd sports-app, 그리고 uv add로 psycopg를 넣어요. init 뒤의 --no-package는 main.py 하나로 시작하는 프로젝트를 만들어요. uv 0.12부터는 이 옵션을 빼면 main.py 대신 src 폴더가 생겨서 uv run main.py가 멈춰요. 이름 뒤에 대괄호로 binary를 붙이고, 대괄호가 셸에서 다르게 읽히지 않게 전체를 큰따옴표로 감싸요. binary는 PostgreSQL에 접속하는 부품까지 미리 만들어 둔 묶음이에요. 출력에 psycopg와 psycopg-binary 두 개가 설치됐다고 나와요. pyproject.toml의 dependencies에도 한 줄이 생겼어요. binary를 빼면 컴퓨터에 따라 import 줄에서 오류가 나요. 오류 장에서 봐요." + REAL, ("p1", EB[0][3:]))
+W("setup", o, "준비부터 해요. Docker와 데이터베이스 7강에서 만든 my-pg 컨테이너를 켜고, shop_demo 데이터베이스에 sports.sql을 다시 넣어요. 8강에서 수강료와 신청 기록을 바꿨기 때문이에요. 그다음 터미널과 Git 10강에서 배운 uv로 프로젝트 폴더를 만들어요. uv init --no-package sports-app, cd sports-app, 그리고 uv add로 psycopg를 넣어요. init 뒤의 --no-package는 main.py 하나로 시작하는 프로젝트를 만들어요. uv 0.12부터는 이 옵션을 빼면 main.py 대신 src 폴더가 생겨서 uv run main.py가 멈춰요. 이름 뒤에 대괄호로 binary를 붙이고, 대괄호가 셸에서 다르게 읽히지 않게 전체를 큰따옴표로 감싸요. binary는 PostgreSQL에 접속하는 부품까지 미리 만들어 둔 묶음이에요. 출력에 psycopg와 psycopg-binary 두 개가 설치됐다고 나와요. pyproject.toml의 dependencies에도 한 줄이 생겼어요. binary를 빼면 컴퓨터에 따라 import 줄에서 오류가 나요. 오류 장에서 봐요." + REAL, ("p1", EB[0][3:]))
 
 # ---------- DSN ----------
 o = frame("dsn", EB[0], "DSN은 어디에, 누구로 접속할지 적은 주소예요", CP[0])
@@ -1198,7 +1198,7 @@ o.append(p(f"position:absolute;left:96px;top:680px;font-family:{MONO};font-size:
 o.append(p(f"position:absolute;left:96px;top:760px;width:1728px;font-size:27px;line-height:1.55;color:{SUB}",
            f"관리자 계정 이름은 따로 정하지 않으면 {kw('postgres')}예요. 포트는 {kw('-p 5432:5432')}의 왼쪽 숫자, 내 컴퓨터 쪽 번호를 적어요.", bi("rise", 7)))
 o.append(caption("연습용 비밀번호라서 코드에 적었어요. 진짜 비밀번호는 코드에 적지 않고, GitHub에도 올리지 않아요.", 900, 8, size=29))
-W("dsn", o, "DSN은 접속 정보를 한 줄로 적은 글자예요. 칸마다 이름=값이고, 칸 사이는 띄어쓰기예요. host=localhost는 서버가 내 컴퓨터에 있다는 뜻이에요. port=5432는 문 번호예요. dbname=shop_demo는 들어갈 데이터베이스, user=postgres는 계정, password=cafe1234는 비밀번호예요. 이 값들은 Docker와 데이터베이스 7강에서 컨테이너를 켠 명령과 짝이 맞아요. POSTGRES_PASSWORD에 적은 cafe1234가 비밀번호이고, -p 5432:5432의 왼쪽 숫자가 내 컴퓨터 쪽 포트예요. 관리자 이름은 따로 정하지 않아서 postgres예요. 컨테이너를 -p 5433:5432로 켰다면 port=5433이라고 적어요. 포트가 틀리면 어떤 오류가 나는지는 오류 장에서 봐요. 여기 적은 비밀번호는 내 컴퓨터에서만 쓰는 연습용이에요. 진짜 비밀번호는 코드에 적지 않아요. 터미널과 Git 4강에서 .env 파일을 .gitignore에 적어 숨긴 것처럼 코드 밖에 두고 GitHub에 올리지 않아요.")
+W("dsn", o, "DSN은 접속 정보를 한 줄로 적은 글자예요. 칸마다 이름=값이고, 칸 사이는 띄어쓰기예요. host=localhost는 서버가 내 컴퓨터에 있다는 뜻이에요. port=5432는 문 번호예요. dbname=shop_demo는 들어갈 데이터베이스, user=postgres는 계정, password=cafe1234는 비밀번호예요. 이 값들은 Docker와 데이터베이스 7강에서 컨테이너를 켠 명령과 짝이 맞아요. POSTGRES_PASSWORD에 적은 cafe1234가 비밀번호이고, -p 5432:5432의 왼쪽 숫자가 내 컴퓨터 쪽 포트예요. 관리자 이름은 따로 정하지 않아서 postgres예요. 컨테이너를 -p 5433:5432로 켰다면 port=5433이라고 적어요. 포트가 틀리면 어떤 오류가 나는지는 오류 장에서 봐요. 여기 적은 비밀번호는 내 컴퓨터에서만 쓰는 연습용이에요. 진짜 비밀번호는 코드에 적지 않아요. 터미널과 Git 5강에서 .env 파일을 .gitignore에 적어 숨긴 것처럼 코드 밖에 두고 GitHub에 올리지 않아요.")
 
 # ---------- with ----------
 o = frame("with", EB[0], "with 블록 안에서만 연결이 열려 있어요", CP[0])

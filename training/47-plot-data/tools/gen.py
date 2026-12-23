@@ -463,7 +463,7 @@ for i, (n_, c_, d, folder) in enumerate(tree):
     o.append(p(f"position:absolute;left:{TX + d * 56}px;top:{y}px;font-family:{MONO};font-size:32px;font-weight:700;line-height:64px;color:{c_};white-space:nowrap", ("▸ " if folder else "") + e(n_), at))
 o.append(tag(TX + 2 * 56 + 32 * 0.6 * 10 + 60, 290 + 3 * 80 + 32, "4파트에서 만들어요", GRAY, 2, 26))
 o.append(tag(TX + 56 + 32 * 0.6 * 11 + 50, 290 + 4 * 80 + 32, "오늘 노트북", JP, 2, 26))
-o.append(caption("노트북 커널은 .venv를 골라요(터미널과 Git 10강). 패키지는 uv add로만 넣어요.", 920, 3))
+o.append(caption("노트북 커널은 .venv를 골라요(터미널과 Git 11강). 패키지는 uv add로만 넣어요.", 920, 3))
 W("setup", o, "1강과 2강에서 쓴 ml-basics 프로젝트를 이어서 써요. 터미널에서 ml-basics 폴더로 들어가 datasets 폴더를 만들어요. 방금 만든 폴더는 비어 있어요. 수업에서 받은 usa_housing.csv를 이 폴더에 넣은 다음 ls로 확인해요. 파일은 이 챕터 폴더의 datasets에도 있어요. 오른쪽은 폴더 모양이에요. VS Code에서 ml-basics 폴더를 열고 house.ipynb를 만든 뒤 커널은 .venv로 골라요. office.csv는 4파트에서 노트북이 직접 만들어요." + REAL)
 
 # ---------- part 1 ----------

@@ -45,7 +45,7 @@ export function StepDone({ dir, n, total }: { dir: string; n: number; total: num
 type Item = { id: string; label: string; step?: number };
 
 /** 오른쪽 진행 패널. 지금 보는 칸을 켜 주고, 마친 단계 수를 막대로 보여 줘요. */
-export default function ProjectProgress({ dir, items, total, hasStarter }: { dir: string; items: Item[]; total: number; hasStarter: boolean }) {
+export default function ProjectProgress({ dir, items, total, starter }: { dir: string; items: Item[]; total: number; starter: { href: string; name: string } | null }) {
   const [done, setDone] = useState<number[]>([]);
   const [cur, setCur] = useState(items[0]?.id ?? "");
   useEffect(() => {
@@ -96,8 +96,8 @@ export default function ProjectProgress({ dir, items, total, hasStarter }: { dir
             </li>
           ))}
         </ol>
-        {hasStarter && (
-          <a className="btn" href="#prep">
+        {starter && (
+          <a className="btn" href={starter.href} download={starter.name}>
             <Download aria-hidden />
             시작 파일 받기
           </a>

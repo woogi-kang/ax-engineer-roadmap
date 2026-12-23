@@ -29,18 +29,18 @@
 | 05 | `v0.5` | [`05-local-llm-serving/`](./05-local-llm-serving/) | 9 tests | VRAM·KV Cache 용량 산정, 동시성 TTFT/TPOT SLA 추정, Build-vs-Buy TCO |
 | 06 | `v0.6` | [`06-enterprise-rag/`](./06-enterprise-rag/) | 10 tests | 18건 사내 규정 Hybrid Search(BM25+희소 TF-IDF 코사인+RRF), Pre-Retrieval ACL·시행일 필터, 충돌 감지 보류 |
 | 07 | `v0.7` | [`07-agents-and-mcp/`](./07-agents-and-mcp/) | 9 tests | MCP를 흉내 낸 프로세스 내 JSON-RPC 2.0 읽기 전용 하네스(학습용), Tool Guard(Allowlist·루프·스텝/비용 예산), 핸드오프 |
-| 08 | `v0.8` | [`08-hitl-workflows/`](./08-hitl-workflows/) | 9 tests | SQLite Durable HITL 엔진, 멱등 키(`K1→B-71`)·장애 복구(`IN_PROGRESS` 정합성 회복), 승인 큐·낙관적 버전·보상 트랜잭션 |
+| 08 | `v0.8` | [`08-hitl-workflows/`](./08-hitl-workflows/) | 11 tests | SQLite Durable HITL 엔진, 멱등 키(`K1→B-71`)·장애 복구(`IN_PROGRESS` 정합성 회복), 승인 큐·낙관적 버전·보상 트랜잭션 |
 | 09 | `v0.9` | [`09-enterprise-security/`](./09-enterprise-security/) | 14 tests | AI Gateway: 한국어 PII 5종(외국인등록번호 포함) 마스킹, 프롬프트 인젝션 차단, URL 파싱 기반 이중 송출 경계, RBAC 캐시 격리, 감사 로그 |
 | 10 | `v1.0` | [`10-llmops-operations/`](./10-llmops-operations/) | 13 tests | OTLP/JSON 트레이싱(`resourceSpans`), 분모 명시 SLI/SLO, 카나리 비교, Circuit Breaker·자동 롤백·장애 메모 |
 
 ## 빠른 시작 (외부 패키지·API 키 없이 1분 안에 실행)
 
-모든 랩은 Python 3.11+ 표준 라이브러리와 `pytest`만으로 동작한다. Lab 04는 기본 `mock` 모드를 제공하며(`shared/providers.py`로 `ollama`/`openai`/`anthropic`/`gemini` 선택 가능), API 키나 GPU 없이도 전체 114개 테스트를 즉시 실행할 수 있다.
+모든 랩은 Python 3.11+ 표준 라이브러리와 `pytest`만으로 동작한다. Lab 04는 기본 `mock` 모드를 제공하며(`shared/providers.py`로 `ollama`/`openai`/`anthropic`/`gemini` 선택 가능), API 키나 GPU 없이도 전체 116개 테스트를 즉시 실행할 수 있다.
 
 ```bash
 cd labs
 
-# 1) 전체 10개 랩 레퍼런스 구현(solution) 일괄 검증 (114 tests)
+# 1) 전체 10개 랩 레퍼런스 구현(solution) 일괄 검증 (116 tests)
 pytest
 
 # 2) 특정 랩을 직접 구현할 때 (starter 모드: TODO를 채워 테스트를 하나씩 통과)

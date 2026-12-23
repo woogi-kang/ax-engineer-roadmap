@@ -1,4 +1,4 @@
-# 터미널과 Git 19강 · Windows·Mac 혼합 팀 설정
+# 터미널과 Git 20강 · Windows·Mac 혼합 팀 설정
 
 > 한 줄만 고쳤는데 파일 전체가 바뀐 것으로 나올 때, 파일 이름 대소문자 하나로 배포가 멈출 때, 받은 스크립트가 실행되지 않을 때 팀 전체가 무엇을 맞추면 되는지 봐요.
 
@@ -6,11 +6,11 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/128-mixed-os-team/mixed-os-team-slides.html) · [PDF 받기](https://axroadmap.com/decks/128-mixed-os-team/mixed-os-team-slides.pdf) | [터미널과 Git 18강 · 변경 이력 추적하기 (log, blame)](../127-history-search) | [파이썬 프로그래밍 1강 · 변수와 자료형, 연산자](../12-python-basics) |
+| [브라우저로 열기](https://axroadmap.com/decks/128-mixed-os-team/mixed-os-team-slides.html) · [PDF 받기](https://axroadmap.com/decks/128-mixed-os-team/mixed-os-team-slides.pdf) | [터미널과 Git 19강 · 변경 이력 추적하기 (log, blame)](../127-history-search) | [파이썬 프로그래밍 1강 · 변수와 자료형, 연산자](../12-python-basics) |
 
 <!-- /curriculum:top -->
 
-1강, 2강, 6강을 마친 뒤에 봐요. 6강에서 만든 `team-intro` 레포를 kim은 Mac 터미널에서, lee는 Windows Git Bash에서 같이 써요. 대소문자 장면은 Next.js로 만든 `cafe-app`을 쓰지만 React와 Next.js를 몰라도 돼요. 파일 이름 한 글자만 봐요.
+1강, 2강, 7강을 마친 뒤에 봐요. 7강에서 만든 `team-intro` 레포를 kim은 Mac 터미널에서, lee는 Windows Git Bash에서 같이 써요. 대소문자 장면은 Next.js로 만든 `cafe-app`을 쓰지만 React와 Next.js를 몰라도 돼요. 파일 이름 한 글자만 봐요.
 
 ## 이런 분께 맞아요
 
@@ -85,7 +85,7 @@ Windows 디스크에는 실행 권한 칸이 없어서 git clone이 `core.filemo
 
 ## 실습
 
-6강의 `team-intro`를 새 폴더에 하나 더 받아서 해요. `내아이디`는 레포를 만든 사람의 GitHub 아이디로 바꿔요. 마지막 줄이 GitHub과의 연결을 끊어서 연습 커밋이 팀 레포에 올라가지 않아요.
+7강의 `team-intro`를 새 폴더에 하나 더 받아서 해요. `내아이디`는 레포를 만든 사람의 GitHub 아이디로 바꿔요. 마지막 줄이 GitHub과의 연결을 끊어서 연습 커밋이 팀 레포에 올라가지 않아요.
 
 ```bash
 cd ~/practice
@@ -318,6 +318,6 @@ node ../tools/export.js slides mixed-os-team-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 터미널과 Git 18강 · 변경 이력 추적하기 (log, blame)](../127-history-search) · [커리큘럼](../README.md) · [다음: 파이썬 프로그래밍 1강 · 변수와 자료형, 연산자 →](../12-python-basics)
+[← 이전: 터미널과 Git 19강 · 변경 이력 추적하기 (log, blame)](../127-history-search) · [커리큘럼](../README.md) · [다음: 파이썬 프로그래밍 1강 · 변수와 자료형, 연산자 →](../12-python-basics)
 
 <!-- /curriculum:nav -->

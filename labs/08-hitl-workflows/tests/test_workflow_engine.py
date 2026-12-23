@@ -36,17 +36,22 @@ wf = _load_target_module()
 APPROVERS = frozenset({"manager-kim", "manager-lee"})
 
 
-def _race(db_file: Path, call: Callable[[], object]) -> list[object]:
-    """Run ``call`` in two threads that both read the row before either one can write."""
+def _race(
+    db_file: Path, call: Callable[[], object], rival: Callable[[], object] | None = None
+) -> list[object]:
+    """Run ``call`` and ``rival`` (default: ``call`` again) in two threads.
+
+    Both threads read the database before either one can write.
+    """
     outcomes: list[object] = []
 
-    def run() -> None:
+    def run(target: Callable[[], object]) -> None:
         try:
-            outcomes.append(call())
+            outcomes.append(target())
         except Exception as exc:  # noqa: BLE001 - the losing thread may raise
             outcomes.append(exc)
 
-    threads = [threading.Thread(target=run) for _ in range(2)]
+    threads = [threading.Thread(target=run, args=(target,)) for target in (call, rival or call)]
     with closing(sqlite3.connect(db_file, isolation_level=None)) as blocker:
         blocker.execute("BEGIN IMMEDIATE")  # readers pass, writers wait
         for thread in threads:
@@ -327,6 +332,79 @@ def test_idempotency_key_conflict_with_different_ticket_raises() -> None:
     with pytest.raises(ValueError, match="conflict"):
         engine.submit_action("K1", "R99", {"item": "다른주문"}, requires_approval=True)
     engine.close()
+
+
+def test_simultaneous_submits_with_same_key_run_once_and_both_get_the_saved_action(
+    tmp_path: Path,
+) -> None:
+    db_file = tmp_path / "submit_race.db"
+    created: list[str] = []
+
+    def create_return(action_key: str, ticket_id: str, payload: dict[str, object]) -> str:
+        created.append(action_key)
+        return "B-71"
+
+    wf.DurableWorkflowEngine(db_file).close()  # create the tables before the race
+
+    def submit(action_key: str, requires_approval: bool) -> object:
+        with wf.DurableWorkflowEngine(db_file, create_return_fn=create_return) as worker:
+            return worker.submit_action(
+                action_key, "R05", {"item": "키보드", "qty": 1}, requires_approval=requires_approval
+            )
+
+    # Both requests find no K1 row, then both try to save one
+    waiting = _race(db_file, lambda: submit("K1", True))
+    assert [getattr(r, "state", r) for r in waiting] == ["PENDING_APPROVAL"] * 2
+    assert sorted(r.replayed for r in waiting) == [False, True]
+
+    # Without approval the winner goes on to create the return. The late request must not.
+    executed = _race(db_file, lambda: submit("K2", False))
+    assert [getattr(r, "action_key", r) for r in executed] == ["K2", "K2"]
+    assert sorted(r.replayed for r in executed) == [False, True]
+    assert next(r for r in executed if not r.replayed).receipt_id == "B-71"
+    assert created == ["K2"]
+
+    with wf.DurableWorkflowEngine(db_file) as engine:
+        assert engine.get_state_history("K1") == ["PENDING_APPROVAL"]
+        assert engine.get_state_history("K2") == ["APPROVED", "IN_PROGRESS", "COMPLETED"]
+
+
+def test_simultaneous_submits_with_same_key_but_different_content_keep_the_first(
+    tmp_path: Path,
+) -> None:
+    db_file = tmp_path / "submit_conflict_race.db"
+    created: list[tuple[str, str, object]] = []
+
+    def create_return(action_key: str, ticket_id: str, payload: dict[str, object]) -> str:
+        created.append((action_key, ticket_id, payload["qty"]))
+        return "B-71"
+
+    wf.DurableWorkflowEngine(db_file).close()  # create the tables before the race
+
+    def submit(action_key: str, ticket_id: str, qty: int) -> tuple[int, object]:
+        with wf.DurableWorkflowEngine(db_file, create_return_fn=create_return) as worker:
+            result = worker.submit_action(
+                action_key, ticket_id, {"item": "키보드", "qty": qty}, requires_approval=False
+            )
+            return qty, result
+
+    # Another ticket: the late request gets the same conflict error as a request sent later
+    outcomes = _race(db_file, lambda: submit("K1", "R05", 1), lambda: submit("K1", "R99", 1))
+    errors = [o for o in outcomes if isinstance(o, Exception)]
+    assert len(errors) == 1, outcomes
+    assert isinstance(errors[0], ValueError) and "conflict" in str(errors[0])
+    _, saved = next(o for o in outcomes if isinstance(o, tuple))
+    assert created == [("K1", saved.ticket_id, 1)]
+    with wf.DurableWorkflowEngine(db_file) as engine:
+        assert engine.lookup_action("K1").ticket_id == saved.ticket_id
+
+    # Same ticket, another payload: the saved request stays and is the only one that runs
+    created.clear()
+    outcomes = _race(db_file, lambda: submit("K2", "R05", 1), lambda: submit("K2", "R05", 2))
+    assert all(isinstance(o, tuple) for o in outcomes), outcomes
+    saved_qty = [qty for qty, result in outcomes if not result.replayed]
+    assert len(saved_qty) == 1, outcomes
+    assert created == [("K2", "R05", saved_qty[0])]
 
 
 def test_crash_recovery_reconciles_in_progress_actions_to_completed_compensated_or_retryable(

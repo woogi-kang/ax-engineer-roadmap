@@ -30,7 +30,7 @@ for k, m in enumerate(BEF):
     o.append(link(2, XA + k * CW + CW / 2, Y1 + 80, XA + j * CW + CW / 2, Y2 - 6, OR, 4))
 o.append(tag(XA + 4 * CW + 40, Y1 + 38, "원본 menus가 바뀌어요", RED, 2, 28))
 o.append(tag(XA + 4 * CW + 40, Y2 + 38, "한글은 가나다 순으로 나와요", OR, 2, 28))
-o.append(pybox(con.left, con.top + con.h + 30, 1824 - con.left, ["menus.sort()   # 22"], "파이썬 sort()와 같아요", 26, None, rise(3)))
+o.append(pybox(con.left, con.top + con.h + 30, 1824 - con.left, ["menus.sort()   # 파이썬 프로그래밍 11강"], "파이썬 sort()와 같아요", 26, None, rise(3)))
 W("sort1", o, "sort는 배열의 칸을 줄 세워요. 괄호를 비우면 칸을 글자로 보고 글자 코드 순서로 세워요. 한글은 가나다 순으로 나와요. 모카, 라떼, 아메리카노, 녹차가 녹차, 라떼, 모카, 아메리카노로 바뀌었어요. 이때 원래 배열 menus가 바뀌어요. 파이썬 프로그래밍 11강의 sort()와 같은 일이에요. 숫자 배열에서는 이 방식이 문제가 되는데 다음 장에서 봐요." + REAL + PRET)
 
 # ---- sort2
@@ -93,7 +93,7 @@ for k, (nm, pr) in enumerate([("모카", "5500"), ("아메리카노", "4500"), (
 for k, (nm, pr) in enumerate([("아메리카노", "4500"), ("라떼", "5000"), ("모카", "5500")]):
     o.append(cell1(150 + k * CW, Y2, CW - 20, 84, f"{nm} {pr}", OR, 3, 26, "#FBEBD2"))
 o.append(p(f"position:absolute;left:150px;top:{Y2 - 52}px;font-size:26px;font-weight:700;color:{OR}", "가격이 싼 순서", fade(3)))
-o.append(pybox(1136, 560, 688, ["cart.sort(key=lambda m: m[1])   # 22"], "파이썬은 key= 로 비교할 값을 골랐어요", 22, None, rise(4)))
+o.append(pybox(1136, 560, 688, ["cart.sort(key=lambda m: m[1])", "# 파이썬 프로그래밍 11강"], "파이썬은 key= 로 비교할 값을 골랐어요", 22, None, rise(4)))
 W("sort4", o, "객체가 담긴 배열은 객체끼리 빼면 안 되니까, 비교할 칸을 꺼내서 빼요. a.price - b.price는 두 객체의 가격을 꺼내서 빼요. 그러면 가격이 싼 순서로 서요. 결과는 객체 전체를 찍는 대신 map으로 이름만 뽑아서 찍었어요. 아메리카노, 라떼, 모카 순서예요. 파이썬 프로그래밍 11강에서는 key=lambda로 비교할 값을 골랐는데, JS는 그 값을 직접 빼서 비교해요." + REAL + PRET)
 
 # ---- sort5

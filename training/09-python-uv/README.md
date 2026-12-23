@@ -1,12 +1,12 @@
-# 터미널과 Git 9강 · 파이썬 개발 환경 만들기 (uv)
+# 터미널과 Git 10강 · 파이썬 개발 환경 만들기 (uv)
 
-> 파이썬 프로젝트를 uv 하나로 만들고 실행해요. 먼저 받은 프로젝트가 왜 남의 컴퓨터에서 안 돌아가는지 봐요. 그다음 `uv init`, `uv run`, `uv add`, `uv remove`, `uv sync`를 직접 쳐요. 예제 패키지는 웹 서버를 만드는 fastapi예요. uv가 만든 가상환경을 Mac과 Windows에서 직접 켜는 방법도 봐요. 머신러닝 수업에서 쓸 Jupyter 노트북을 VS Code에서 여는 준비도 해요. 마지막에 튜토리얼, 노트북, 팀 작업에서 자주 만나는 상황 세 가지를 풀어요. 터미널 명령은 1강, GitHub에 올리고 받는 명령은 2강, 6강과 같아요.
+> 파이썬 프로젝트를 uv 하나로 만들고 실행해요. 먼저 받은 프로젝트가 왜 남의 컴퓨터에서 안 돌아가는지 봐요. 그다음 `uv init`, `uv run`, `uv add`, `uv remove`, `uv sync`를 직접 쳐요. 예제 패키지는 웹 서버를 만드는 fastapi예요. uv가 만든 가상환경을 Mac과 Windows에서 직접 켜는 방법도 봐요. 머신러닝 수업에서 쓸 Jupyter 노트북을 VS Code에서 여는 준비도 해요. 마지막에 튜토리얼, 노트북, 팀 작업에서 자주 만나는 상황 세 가지를 풀어요. 터미널 명령은 1강, GitHub에 올리고 받는 명령은 2강, 7강과 같아요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/09-python-uv/python-uv-slides.html) · [PDF 받기](https://axroadmap.com/decks/09-python-uv/python-uv-slides.pdf) | [터미널과 Git 8강 · merge와 rebase 비교](../08-git-merge-ways) | [터미널과 Git 10강 · Jupyter 노트북 사용하기](../10-vscode-jupyter) |
+| [브라우저로 열기](https://axroadmap.com/decks/09-python-uv/python-uv-slides.html) · [PDF 받기](https://axroadmap.com/decks/09-python-uv/python-uv-slides.pdf) | [터미널과 Git 9강 · merge와 rebase 비교](../08-git-merge-ways) | [터미널과 Git 11강 · Jupyter 노트북 사용하기](../10-vscode-jupyter) |
 
 <!-- /curriculum:top -->
 
@@ -354,6 +354,6 @@ node ../tools/export.js slides python-uv-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 터미널과 Git 8강 · merge와 rebase 비교](../08-git-merge-ways) · [커리큘럼](../README.md) · [다음: 터미널과 Git 10강 · Jupyter 노트북 사용하기 →](../10-vscode-jupyter)
+[← 이전: 터미널과 Git 9강 · merge와 rebase 비교](../08-git-merge-ways) · [커리큘럼](../README.md) · [다음: 터미널과 Git 11강 · Jupyter 노트북 사용하기 →](../10-vscode-jupyter)
 
 <!-- /curriculum:nav -->

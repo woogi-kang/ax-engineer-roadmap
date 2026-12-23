@@ -352,7 +352,7 @@ for k, (x, n) in enumerate(zip(fx, ("mon.txt", "tue.txt", "wed.txt"))):
 o.append(underline(1, int(cx(fx[2], "모카 5500 ", 32)), int(cx(fx[2], "모카 5500 두잔", 32)), 610 + 76 + 2 * lh(32) - 4, RED))
 o.append(lab(fx[2] + 236, 610 + 76 + 3 * lh(32) + 2, "일부러 틀리게 적었어요", RED, 26, order=1, at=DELAY(300), over=True))
 o.append(lab(L, 950, "한 줄에 메뉴, 가격, 잔수예요. 남은 두 파일도 echo로 같은 방법으로 만들어요.", INK, 32))
-W("prep", o, "터미널과 Git 9강에서 한 것처럼 uv init --no-package로 새 폴더를 만들고 들어가요. 주문 파일은 echo와 꺾쇠로 만들어요. 꺾쇠 하나는 새로 쓰기, 두 개는 끝에 이어 쓰기예요. 터미널과 Git 1강에서 했어요. 한 줄이 주문 하나고, 메뉴와 가격과 잔수를 빈칸으로 띄워요. 수요일 파일의 둘째 줄은 잔수를 숫자 대신 두잔이라고 적었어요. 나중에 이 줄 때문에 프로그램이 멈추는 장면을 볼 거예요. VS Code로 만들어도 되지만 마지막 줄 끝에서 Enter를 한 번 쳐야 해요. 안 치면 파일 두 개를 이어 붙일 때 두 줄이 한 줄로 붙어요.")
+W("prep", o, "터미널과 Git 10강에서 한 것처럼 uv init --no-package로 새 폴더를 만들고 들어가요. 주문 파일은 echo와 꺾쇠로 만들어요. 꺾쇠 하나는 새로 쓰기, 두 개는 끝에 이어 쓰기예요. 터미널과 Git 1강에서 했어요. 한 줄이 주문 하나고, 메뉴와 가격과 잔수를 빈칸으로 띄워요. 수요일 파일의 둘째 줄은 잔수를 숫자 대신 두잔이라고 적었어요. 나중에 이 줄 때문에 프로그램이 멈추는 장면을 볼 거예요. VS Code로 만들어도 되지만 마지막 줄 끝에서 Enter를 한 번 쳐야 해요. 안 치면 파일 두 개를 이어 붙일 때 두 줄이 한 줄로 붙어요.")
 
 # ---------- part 1: the file name is in the code ----------
 EB1 = "1. 파일 이름이 코드 안에 있으면"
@@ -729,7 +729,7 @@ o.append(lab(1240, 290, f"{m('.env*', TEAL, 32)} .env로 시작하는 파일을<
 o.append(lab(1240, 384, f"{m('!.env.example', TEAL, 32)} 보기 파일은<br>다시 넣어요", INK, 30))
 o.append(lab(1240, 800, "안 알려 주면 못 읽어요", INK, 36, order=2))
 o.append(lab(1240, 862, "파이썬이 스스로 .env를<br>찾아 읽지는 않아요", SUB, 30, order=2))
-W("dotenv", o, "늘 쓸 값은 .env라는 글자 파일에 이름=값으로 적어 둬요. 순서가 중요해요. 파일을 만들기 전에 .gitignore부터 적어서 Git이 보지 않게 해요. uv init이 만든 .gitignore에는 .env가 없어요. 느낌표가 붙은 줄은 이름만 적은 보기 파일은 올리겠다는 뜻이에요. .env는 VS Code로 만들어요. echo로 만들면 값이 터미널 기록에 남아요. 실행할 때 --env-file .env를 붙이면 uv가 파일을 읽어 환경 변수로 넣어 줘요. 붙이지 않으면 키가 없다고 나와요. 화면의 값은 지어낸 연습용이에요. 비밀 값이 커밋에 들어갔을 때 할 일은 터미널과 Git 16강에 있어요. " + RUN)
+W("dotenv", o, "늘 쓸 값은 .env라는 글자 파일에 이름=값으로 적어 둬요. 순서가 중요해요. 파일을 만들기 전에 .gitignore부터 적어서 Git이 보지 않게 해요. uv init이 만든 .gitignore에는 .env가 없어요. 느낌표가 붙은 줄은 이름만 적은 보기 파일은 올리겠다는 뜻이에요. .env는 VS Code로 만들어요. echo로 만들면 값이 터미널 기록에 남아요. 실행할 때 --env-file .env를 붙이면 uv가 파일을 읽어 환경 변수로 넣어 줘요. 붙이지 않으면 키가 없다고 나와요. 화면의 값은 지어낸 연습용이에요. 비밀 값이 커밋에 들어갔을 때 할 일은 터미널과 Git 17강에 있어요. " + RUN)
 
 o = [sec("final")] + head(EB5, "여섯 갈래를 다 쓰면 이런 명령이 돼요", TEAL)
 o += doors(206, 170, step=False, tags=False, ins=FINAL_IN, outs=FINAL_OUT)
@@ -744,13 +744,13 @@ tr = [("the following arguments are required: file", "파일 이름을 안 적�
       ("unrecognized arguments: --totla", "옵션 이름이 틀렸어요", "--help로 이름을 봐요"),
       ("아무 일도 없이 멈춰 있어요", "-만 적고 파이프가 없어요", "Ctrl+C로 나와요"),
       ("too many values to unpack", "안내가 결과에 섞였어요", "file=sys.stderr를 더해요"),
-      ("'cp949' codec can't decode", "Windows의 파이썬 3.14 이하예요", "export PYTHONUTF8=1"),
+      ("한글이 깨져 나와요", "Windows의 파이썬 3.14 이하예요", "export PYTHONUTF8=1"),
       ("CAFE_API_KEY가 없어요", ".env를 안 읽었어요", "--env-file .env를 붙여요")]
 o += [lab(L, 212, "보이는 것", GRAY, 26), lab(L + 800, 212, "원인", GRAY, 26), lab(L + 1290, 212, "할 일", GRAY, 26)]
 cols = [(0, 790, ""), (800, 480, f"font-size:30px;color:{SUB}"), (1290, 438, f"font-size:30px;font-weight:700;color:{INK}")]
 data = [[(m(q, RED, 28) if q.isascii() or "KEY" in q else f'<span style="font-size:32px;font-weight:700;color:{INK}">{e(q)}</span>'), e(a_), e(c_)] for q, a_, c_ in tr]
 o += rows(L, 260, 1728, data, cols, 112, order_of=lambda i: 1, at_of=lambda i: DELAY(i * 100), kind="rise")
-W("trouble", o, "막혔을 때 화면에 나온 글을 왼쪽 칸에서 찾아요. 셋째 줄은 오류가 아니라 키보드로 칠 글을 기다리는 거예요. Ctrl과 C를 같이 눌러 나와요. 다섯째 줄은 Windows에서 파이썬 3.14 이하를 쓸 때 볼 수 있어요. 파이프로 들어온 한글을 다른 방식으로 읽으려다 멈춘 거예요. export PYTHONUTF8=1을 한 번 치고 다시 돌려요. 3.15부터는 처음부터 UTF-8로 읽어요. 이 오류는 Mac에서 같은 조건을 흉내 내 확인했어요.", ("trouble", "정리"))
+W("trouble", o, "막혔을 때 화면에 나온 글을 왼쪽 칸에서 찾아요. 셋째 줄은 오류가 아니라 키보드로 칠 글을 기다리는 거예요. Ctrl과 C를 같이 눌러 나와요. 다섯째 줄은 Windows에서 파이썬 3.14 이하를 쓸 때 볼 수 있어요. 파이프로 들어온 한글을 다른 방식으로 읽어서, 메뉴 이름이 엉뚱한 글자로 나와요. export PYTHONUTF8=1을 한 번 치고 다시 돌려요. 3.15부터는 처음부터 UTF-8로 읽어요.", ("trouble", "정리"))
 
 o = [f'<section id="cheatsheet" data-transition="fade" style="background:{BG};color:{INK};font-family:{SANS};font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:{L}px;top:72px;font-size:60px;font-weight:700;line-height:1.15;color:{INK}">한 장 요약</h2>']

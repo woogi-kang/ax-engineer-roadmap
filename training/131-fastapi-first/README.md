@@ -24,7 +24,7 @@
 ## 시작하기 전에
 
 - FastAPI 1강(`uv init --no-package`, `~/cafe-orders`, `json.dumps`), 2강(curl `-i` `-v`, 요청과 응답의 네 칸, 상태 코드, 연습 서버 `cafe_server.py`)을 배운 것으로 써요.
-- 터미널과 Git 9강의 uv, 파이썬 프로그래밍 4강의 딕셔너리 리스트, 8강의 `return`과 `None`, 13강의 클래스로 객체 만들기, 16강의 `@property`, 17강의 `from 모듈 import 이름`을 이어서 써요.
+- 터미널과 Git 10강의 uv, 파이썬 프로그래밍 4강의 딕셔너리 리스트, 8강의 `return`과 `None`, 13강의 클래스로 객체 만들기, 16강의 `@property`, 17강의 `from 모듈 import 이름`을 이어서 써요.
 - React 13강의 `~/cafe-server`와 `uv run python -m http.server 8000`, 자바스크립트 7강의 JSON, Docker와 데이터베이스 3강의 웹 서버와 앱 서버(nginx)를 비교에 써요.
 - 시작 코드는 없어요. 홈 폴더에서 새 프로젝트 `~/cafe-api`를 만들어요. 이 폴더를 이번 과목 9강까지 계속 키워요.
 - 터미널은 두 개를 써요. 하나는 서버를 켜 두고, 다른 하나에서 손님 역할로 curl을 쳐요. React 13강의 `http.server`나 2강의 연습 서버가 켜져 있으면 먼저 `Ctrl+C`로 꺼요. 같은 8000번이라, Mac에서는 오류 없이 같이 켜져서 엉뚱한 서버가 답할 수 있어요.
@@ -217,6 +217,8 @@ curl localhost:8000/
 {"message":"우리 카페 API예요"}
 ```
 
+Mac에서는 본문 끝에 색이 뒤집힌 `%`가 하나 붙어 보여요. FastAPI는 본문 끝에 줄바꿈을 넣지 않고, zsh는 줄바꿈 없이 끝난 출력 뒤에 이 표시를 붙여요. 응답에 든 글자가 아니에요.
+
 터미널 1에는 이 줄이 쌓여요.
 
 ```
@@ -342,6 +344,7 @@ curl localhost:8000/menus
 | `Could not find a default file to run, please provide an explicit path` | 폴더에 `main.py`(또는 `app.py`, `api.py`)가 없어요 | 파일 이름을 `main.py`로 두거나 `uv run fastapi dev 파일이름.py`로 켜요 |
 | `{"detail":"Not Found"}` (404) | 함수를 달지 않은 주소예요 | `@app.get`의 주소와 curl의 주소를 한 글자씩 비교해요 |
 | `{"detail":"Method Not Allowed"}` (405) | 그 주소에 없는 메서드예요 | 응답의 `allow` 헤더를 봐요 |
+| curl 본문 끝에 `%`가 붙어 보여요(Mac) | 본문이 줄바꿈 없이 끝나서 zsh가 붙인 표시예요 | 고칠 것이 없어요. 응답에 든 글자가 아니에요 |
 | 200인데 본문이 `null` | 함수에 `return`이 없어서 `None`이 갔어요 | `return menus`처럼 돌려줄 값을 적어요 |
 | `SyntaxError: expected ':'`, curl이 답 없이 멈춰요 | 문법 오류로 앱이 다시 뜨지 못했어요 | 서버 터미널 맨 아래 줄과 줄 번호를 보고 고친 뒤 저장해요. curl은 `Ctrl+C`로 멈춰요 |
 

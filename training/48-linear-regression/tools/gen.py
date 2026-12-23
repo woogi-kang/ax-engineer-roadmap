@@ -518,7 +518,7 @@ for i, (n_, c_, d, folder) in enumerate(tree):
 o.append(tag(TX + 2 * 56 + 32 * 0.6 * 12 + 50, 290 + 2 * 80 + 32, "데이터 분석 3강에서 저장", K4, 2, 26))
 o.append(tag(TX + 56 + 32 * 0.6 * 11 + 50, 290 + 4 * 80 + 32, "데이터 분석 3강 노트북", GRAY, 2, 26))
 o.append(tag(TX + 56 + 32 * 0.6 * 11 + 50, 290 + 5 * 80 + 32, "오늘 노트북", JP, 2, 26))
-o.append(caption("노트북 커널은 .venv를 골라요(터미널과 Git 10강). 패키지는 uv add로만 넣어요.", 930, 3))
+o.append(caption("노트북 커널은 .venv를 골라요(터미널과 Git 11강). 패키지는 uv add로만 넣어요.", 930, 3))
 W("setup", o, "데이터 분석 1강부터 쓰는 ml-basics 프로젝트를 이어서 써요. 터미널에서 uv add scikit-learn을 쳐서 머신러닝 도구를 넣어요. scikit-learn이 안에서 쓰는 패키지 다섯 개가 같이 설치돼요. datasets 폴더에는 데이터 분석 3강에서 저장한 office.csv가 있어야 해요. 없으면 데이터 분석 3강의 저장 셀을 다시 실행하거나 이 챕터 폴더의 datasets에서 받아 넣어요. VS Code에서 model.ipynb를 새로 만들고 커널은 .venv로 골라요." + REAL)
 
 # ---------- part 1 ----------

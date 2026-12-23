@@ -1,4 +1,4 @@
-# 터미널과 Git 16강 · API 키와 환경 변수 관리
+# 터미널과 Git 17강 · API 키와 환경 변수 관리
 
 > DB 주소 같은 비밀 값을 팀원에게 어떻게 건네는지, 단체방에 붙였거나 `.env.local`을 커밋했을 때 무엇부터 하는지 봐요.
 
@@ -6,15 +6,15 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/125-secrets-sharing/secrets-sharing-slides.html) · [PDF 받기](https://axroadmap.com/decks/125-secrets-sharing/secrets-sharing-slides.pdf) | [터미널과 Git 15강 · pull 후 실행 오류 해결하기](../124-after-pull) | [터미널과 Git 17강 · 푸시한 커밋 되돌리기](../126-undo-after-push) |
+| [브라우저로 열기](https://axroadmap.com/decks/125-secrets-sharing/secrets-sharing-slides.html) · [PDF 받기](https://axroadmap.com/decks/125-secrets-sharing/secrets-sharing-slides.pdf) | [터미널과 Git 16강 · pull 후 실행 오류 해결하기](../124-after-pull) | [터미널과 Git 18강 · 푸시한 커밋 되돌리기](../126-undo-after-push) |
 
 <!-- /curriculum:top -->
 
-순서대로 듣는 중이라면 `.env.local`과 Vercel을 아직 안 배웠어요. 지금은 먼저 볼 것만 보고 17강으로 넘어가요. Next.js 10강까지 마치면 이 강의로 돌아와 나머지를 봐요.
+순서대로 듣는 중이라면 `.env.local`과 Vercel을 아직 안 배웠어요. 지금은 먼저 볼 것만 보고 18강으로 넘어가요. Next.js 10강까지 마치면 이 강의로 돌아와 나머지를 봐요.
 
 | 언제 | 볼 것 | 알아야 하는 것 |
 | --- | --- | --- |
-| 지금 | 3~6쪽과 3파트, 실습 1~4번 | 2강의 `git reset`, 4강의 `.gitignore` |
+| 지금 | 3~6쪽과 3파트, 실습 1~4번 | 2강의 `git reset`, 5강의 `.gitignore` |
 | Next.js 10강을 마친 뒤 | 7쪽, 2파트와 4파트, 실습 5번 | Next.js 9강의 `.env.local`과 `NEXT_PUBLIC_`, 10강의 Vercel 환경 변수 |
 
 `DATABASE_URL`은 Supabase 2강에서 직접 만들어요. 그전에는 비밀번호가 든 DB 주소라고만 알아도 돼요. 팀 레포 `cafe-app` 하나로 kim, lee, park 세 사람이 작업하는 장면이에요.
@@ -191,7 +191,7 @@ Proton Pass나 Bitwarden 계정이 필요해요. 짝이 있으면 둘이 하고,
 | 명령 | 하는 일 |
 | --- | --- |
 | `git check-ignore -v .env.local` | `.gitignore` 몇째 줄이 이 파일을 막는지 보여 줘요 |
-| `git rm --cached .env.local` | 파일은 두고 git 기록 대상에서만 빼요 (4강) |
+| `git rm --cached .env.local` | 파일은 두고 git 기록 대상에서만 빼요 (5강) |
 | `git log --oneline -- 파일` | 그 파일을 건드린 커밋만 보여요 |
 | `git show HEAD~1:파일` | 하나 전 커밋에 있던 그 파일의 내용을 보여요 |
 | `cp .env.example .env.local` | 이름만 적힌 파일을 복사해서 내 값 파일을 만들어요 |
@@ -275,6 +275,6 @@ node ../tools/export.js slides secrets-sharing-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 터미널과 Git 15강 · pull 후 실행 오류 해결하기](../124-after-pull) · [커리큘럼](../README.md) · [다음: 터미널과 Git 17강 · 푸시한 커밋 되돌리기 →](../126-undo-after-push)
+[← 이전: 터미널과 Git 16강 · pull 후 실행 오류 해결하기](../124-after-pull) · [커리큘럼](../README.md) · [다음: 터미널과 Git 18강 · 푸시한 커밋 되돌리기 →](../126-undo-after-push)
 
 <!-- /curriculum:nav -->

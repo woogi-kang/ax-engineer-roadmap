@@ -4,11 +4,34 @@ This project follows the intent of [Semantic Versioning](https://semver.org/) to
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-23
+
+### Added
+
+- Grew the regular course from 114 to 177 lessons: 36 lessons in six new subjects (LLM APIs and prompting, RAG, tool calling and MCP, LangChain and LangGraph, AI agents and harnesses, LLM operations), 4 on CSS, 9 on FastAPI (from a first server to PostgreSQL storage and a React or Next.js front end), and single lessons on Python command-line tools, pytest, sign-in and sessions, retries and idempotency, classification metrics, and Git conflicts
+- Added 13 mini projects that learners build on their own, with completion criteria for each step and a sample solution. Starter files download as one zip
+- Added 6 extra lessons (setting up a development environment, designing a service logo with AI, and four on how the web and React work). The 8 tools and collaboration extras became lessons 121–128, and their old addresses redirect to the new ones
+- Reorganized the AX course into six parts and added lessons on vector RAG, graph RAG, tool calling, agent frameworks, and multi-agent systems
+- Raised the number of review questions to 2,852, each with an explanation for every choice. The course now has 2,613 practice cells and 216 step-by-step scenes and experiments
+- Added the records and verdicts from reading and running every lesson (`training/audit/`)
+
+### Changed
+
+- Lessons are now numbered within each subject, while folders and addresses stay the same. Lesson 3 of "Terminal and Git" was split in two, and resolving conflicts continues in a new lesson
+- Redesigned the learning site and updated the job postings to 2026-12-18
+- Corrected the guidance on secrets, permissions, and data loss, and the order of the exercises. Firebase console menu names now follow the official documentation. Subjects that continue from an earlier lesson include starter files
+- Reran the Docker, PostgreSQL, pgvector, Neo4j, and Ollama exercises on real containers and models and matched the printed output
+- Aligned the starter code, instructions, and tests of the 10-stage labs with the lessons, now 116 tests, and added runnable examples and diagrams to all 7 technical foundations guides
+
 ### Fixed
 
 - Moved the Lab 04 Anthropic provider default from `claude-sonnet-4-5`, retired on 2026-11-30, to `claude-sonnet-5-6`, and adapted the request parameters and the handling of replies with no tool call or cut-off output to the new model (a live API run on 2026-12-22 passed the `golden` and `holdout` release gates)
 - The Lab 04 eval report now lists fallback reasons with counts, so connection errors are not mistaken for poor model quality, and the `labs/` READMEs explain how to fix the macOS certificate error
 - Failed commercial API calls now keep the error message sent by the server, and `ANTHROPIC_BASE_URL` no longer causes a 404 when set without `/v1`
+- When two requests with the same `action_key` reach Lab 08 `submit_action()` at once, the late one now gets the result saved first instead of a SQLite error
+- A capstone report can now be approved or rejected only once, from `DRAFT`. Deciding it again returns HTTP `400`, and only one of two simultaneous decisions is saved
+- The capstone container no longer fails to start, or stays unreachable from the host, when `.env.example` is copied as the README describes
+- The café allergy example (lesson 152) no longer swaps in an ingredient the customer did not mention, and the RAG lessons now stop an answer that repeats itself without end
 
 ## [0.6.0] - 2026-12-17
 
@@ -177,7 +200,8 @@ This project follows the intent of [Semantic Versioning](https://semver.org/) to
 - Public contribution rules and GitHub issue and pull-request templates
 - Complete English edition of the roadmap, lifecycle, maturity model, practice path, case, and toolkit
 
-[Unreleased]: https://github.com/woogi-kang/ax-engineer-roadmap/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/woogi-kang/ax-engineer-roadmap/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/woogi-kang/ax-engineer-roadmap/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/woogi-kang/ax-engineer-roadmap/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/woogi-kang/ax-engineer-roadmap/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/woogi-kang/ax-engineer-roadmap/compare/v0.3.0...v0.4.0

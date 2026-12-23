@@ -511,6 +511,7 @@
 .ax-guide p { margin: 0 0 var(--sp-3); color: var(--sub); font-size: var(--fs-ui); }
 .ax-guide ol { margin: 0; padding-left: var(--sp-5); font-size: var(--fs-ui); line-height: var(--lh-body); }
 .ax-guide li + li { margin-top: var(--sp-2); }
+.ax-guide li a, .ax-guide p a { color: var(--ac); text-decoration: underline; text-underline-offset: 3px; }
 
 /* 이전·다음 */
 .ax-pager a { min-width: 0; overflow-wrap: anywhere; }

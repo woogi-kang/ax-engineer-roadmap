@@ -24,8 +24,8 @@
 
 | 할 일 | 챕터 |
 | --- | :---: |
-| `uv add`, `uv add --dev` | 터미널과 Git 9강 |
-| VS Code 노트북, 커널 고르기 | 터미널과 Git 10강 |
+| `uv add`, `uv add --dev` | 터미널과 Git 10강 |
+| VS Code 노트북, 커널 고르기 | 터미널과 Git 11강 |
 | 문자열 인덱스 `s[0]`, 슬라이싱 `[:]` | 파이썬 프로그래밍 2강 |
 | `if`, `elif` | 파이썬 프로그래밍 6강 |
 | `x, y = 함수()` | 파이썬 프로그래밍 8강 |
@@ -88,7 +88,7 @@ Installed 8 packages in 7ms
  + seaborn==0.13.2
 ```
 
-1강을 안 했다면 먼저 `uv init --no-package ml-basics`, `cd ml-basics`, `uv add numpy pandas`, `uv add --dev ipykernel`을 쳐요. 시간과 버전 숫자는 컴퓨터마다 달라요. VS Code로 `ml-basics` 폴더를 열고 `titanic.ipynb`를 만든 뒤, 오른쪽 위 커널에서 `.venv`를 골라요(터미널과 Git 10강).
+1강을 안 했다면 먼저 `uv init --no-package ml-basics`, `cd ml-basics`, `uv add numpy pandas`, `uv add --dev ipykernel`을 쳐요. 시간과 버전 숫자는 컴퓨터마다 달라요. VS Code로 `ml-basics` 폴더를 열고 `titanic.ipynb`를 만든 뒤, 오른쪽 위 커널에서 `.venv`를 골라요(터미널과 Git 11강).
 
 ### 2. 불러와서 훑어보기
 

@@ -26,7 +26,8 @@ type RawChapter = {
 };
 type RawExtra = { dir: string; title: string; related: string[]; summary: string; slides: string };
 type RawUpdate = { dir: string; date: string; title: string; summary: string };
-type RawStage = { title: string; summary: string; groups: { title: string; from: string; to: string }[] };
+// also: from~to 밖에 있지만 이 묶음에 들어가는 폴더 번호예요. 나중에 나뉜 강의를 앞 묶음에 넣을 때 써요
+type RawStage = { title: string; summary: string; groups: { title: string; from: string; to: string; also?: string[] }[] };
 type RawProject = { dir: string; title: string; goal: string; level: LevelName; hours: number; review: { from: string; to: string }[] };
 type Raw = { pages: string; stages: RawStage[]; chapters: RawChapter[]; extras: RawExtra[]; projects?: RawProject[]; updates: RawUpdate[] };
 
@@ -37,7 +38,7 @@ export type Chapter = RawChapter & {
   no: string;
   /** 과목 안에서 1부터 세는 강의 번호. no는 폴더 앞 번호라 주소, 표지 파일, 덱 PDF 이름에만 써요 */
   seq: number;
-  /** 화면에 보이는 번호, "터미널과 Git 12강" */
+  /** 화면에 보이는 번호, "터미널과 Git 13강" */
   label: string;
   trackKey: TrackKey;
   stageNo: number;
@@ -125,7 +126,7 @@ export function load() {
     const s = display.stages[si] ?? stage;
     let seq = 0;
     const groups = s.groups.map((g) => {
-      const list = chapters.filter((c) => Number(c.no) >= Number(g.from) && Number(c.no) <= Number(g.to));
+      const list = chapters.filter((c) => (Number(c.no) >= Number(g.from) && Number(c.no) <= Number(g.to)) || g.also?.includes(c.no));
       for (const c of list) {
         if (c.stageNo) throw new Error(`${c.dir}: 묶음 두 곳에 들어 있어요`);
         c.seq = ++seq;

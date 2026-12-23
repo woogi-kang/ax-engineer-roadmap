@@ -256,7 +256,7 @@ def send(key, order, tries=4):
   3번째: 201 {"id": 2, "menuId": 1, "qty": 2}
 ```
 
-맨 아래 `menuId`를 `9`로 바꿔 돌리면 400이라 한 번에 끝나요. `1`로 되돌리고 서버를 끈 다음 돌리면 `Connection refused`가 네 번 나오고 멈춰요. 키와 기다린 시간, 주문 번호는 할 때마다 달라요. Windows에서는 `Connection refused` 대신 다른 글이 나올 수 있는데, `None`이 네 번이면 같은 결과예요.
+맨 아래 `menuId`를 `9`로 바꿔 돌리면 400이라 한 번에 끝나요. `1`로 되돌리고 서버를 끈 다음 돌리면 `Connection refused`가 네 번 나오고 멈춰요. 키와 기다린 시간, 주문 번호는 할 때마다 달라요. Windows에서는 `Connection refused` 대신 `timed out`이 나올 수 있는데, `None`이 네 번이면 같은 결과예요.
 
 ### 6. 끝까지 안 된 주문 모으고 다시 보내기
 
@@ -365,7 +365,8 @@ WHERE id = 2 RETURNING idem_key, body;
 | 키를 붙였는데 주문이 두 건이에요 | 다시 보낼 때마다 키를 새로 만들어요 | 키는 반복문 앞에서 한 번만 만들어요 |
 | `Connection refused` | 주문 서버가 꺼졌어요 | 서버 터미널을 봐요 |
 | 서버에 `500 OperationalError` | PostgreSQL에 접속하지 못했어요 | `docker start my-pg`를 쳐요 |
-| `Address already in use` | 8000번을 다른 서버가 쓰고 있어요 | `cafe-api`처럼 앞 강의에서 켠 서버를 Ctrl+C로 꺼요 |
+| `Address already in use`. Windows는 오류 없이 켜지는데, 주문을 보내도 새 서버 터미널이 조용해요 | 8000번을 다른 서버가 쓰고 있어요 | `cafe-api`처럼 앞 강의에서 켠 서버를 Ctrl+C로 꺼요 |
+| psql 맨 아래에 `(END)`만 보이고 SQL이 안 쳐져요 | 표가 창보다 넓어서 psql이 `less` 화면으로 열었어요 | `q`를 누르면 돌아와요 |
 | psql의 `INSERT`가 답이 없어요 | 다른 창이 같은 키를 넣고 `COMMIT`을 안 했어요 | 그 창에서 `COMMIT;`이나 `ROLLBACK;`을 쳐요 |
 
 ## 강사용
@@ -383,7 +384,7 @@ python3 tools/gen.py slides
 node ../tools/build_player.js slides retry-idempotency-slides.html
 ```
 
-출력은 2026-12-23 macOS에서 uv 0.14.0, Python 3.14.1, psycopg 3.3.10, curl 8.7.1, PostgreSQL 17.8로 만들었어요. Python 3.15.3으로도 실습을 처음부터 따라 해 보니 결과가 같았어요. 수강생이 쓰는 `postgres:18` 컨테이너와 Windows Git Bash에서는 돌려 보지 못했어요. 이 강의에서 쓰는 문법은 PostgreSQL 18 문서의 설명과 같고, 브라우저 실습 칸의 PostgreSQL 19에서도 같은 결과가 나와요. psql로 들어가는 `docker exec` 줄은 SQL 1강에서 쓰던 것과 같아요.
+출력은 2026-12-23 macOS에서 uv 0.14.0, Python 3.14.1, psycopg 3.3.10, curl 8.7.1, PostgreSQL 17.8로 만들었어요. Python 3.15.3으로도 실습을 처음부터 따라 해 보니 결과가 같았어요. 영어 Windows Server 2025의 Git Bash에서도 Python 3.15.3과 PostgreSQL 17로 따라 한 결과가 같았어요. `postgres:18` 컨테이너(PostgreSQL 18.7)에서도 1단계부터 7단계까지 포트만 바꿔 따라 했고 결과가 같았어요. 브라우저 실습 칸의 PostgreSQL 19에서도 같은 결과가 나와요. 한국어 Windows에서는 돌려 보지 못했어요.
 
 확인한 문서(2026-12-23): PostgreSQL 18의 [INSERT](https://www.postgresql.org/docs/18/sql-insert.html)와 [Read Committed](https://www.postgresql.org/docs/18/transaction-iso.html#XACT-READ-COMMITTED), [시퀀스와 ON CONFLICT](https://www.postgresql.org/docs/18/functions-sequence.html), [psycopg 트랜잭션](https://www.psycopg.org/psycopg3/docs/basic/transactions.html), Python 3.14의 [urllib.request](https://docs.python.org/3.14/library/urllib.request.html), RFC 9110의 [멱등 메서드](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2)와 [Retry-After](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.3), [RFC 6585의 429](https://www.rfc-editor.org/rfc/rfc6585.html#section-4), [Idempotency-Key 초안 9판](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/), [Stripe의 멱등 키](https://docs.stripe.com/api/idempotent_requests), AWS의 [Timeouts, retries, and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)와 [Exponential Backoff And Jitter](https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/).
 

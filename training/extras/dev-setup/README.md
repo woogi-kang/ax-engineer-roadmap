@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 관련 챕터 | 번외 목록 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/extras/dev-setup/dev-setup-slides.html) · [PDF 받기](https://axroadmap.com/decks/extras/dev-setup/dev-setup-slides.pdf) | [터미널과 Git 1강 · 터미널 기본 명령어](../../01-linux-terminal), [터미널과 Git 2강 · Git 시작하기](../../02-git-basics), [터미널과 Git 5강 · 커밋 기록 한눈에 보기](../../05-git-graph), [React 1강 · Node.js와 npm 설치](../../80-nvm-npm), [Firebase 1강 · Firebase 소개와 요금제](../../117-firebase-intro) | [번외 목록](../README.md) |
+| [브라우저로 열기](https://axroadmap.com/decks/extras/dev-setup/dev-setup-slides.html) · [PDF 받기](https://axroadmap.com/decks/extras/dev-setup/dev-setup-slides.pdf) | [터미널과 Git 1강 · 터미널 기본 명령어](../../01-linux-terminal), [터미널과 Git 2강 · Git 시작하기](../../02-git-basics), [터미널과 Git 6강 · 커밋 기록 한눈에 보기](../../05-git-graph), [React 1강 · Node.js와 npm 설치](../../80-nvm-npm), [Firebase 1강 · Firebase 소개와 요금제](../../117-firebase-intro) | [번외 목록](../README.md) |
 
 <!-- /curriculum:top -->
 
@@ -16,10 +16,10 @@
 
 | 언제까지 | 준비할 것 | 이 번외에서 | 자세한 강의 |
 | --- | --- | --- | --- |
-| 첫날 | Git, VS Code | 실습 1, 2 | [터미널과 Git 1강](../../01-linux-terminal), [5강](../../05-git-graph) |
+| 첫날 | Git, VS Code | 실습 1, 2 | [터미널과 Git 1강](../../01-linux-terminal), [6강](../../05-git-graph) |
 | 첫 push 전 | GitHub 계정, 이름과 메일, 브라우저 로그인 | 실습 3 | [터미널과 Git 2강](../../02-git-basics) |
-| 터미널과 Git 9강 전 | uv | 강의에서 | [터미널과 Git 9강](../../09-python-uv) |
-| 터미널과 Git 11강 전 | gh | 강의에서 | [터미널과 Git 11강](../../11-gh-cli) |
+| 터미널과 Git 10강 전 | uv | 강의에서 | [터미널과 Git 10강](../../09-python-uv) |
+| 터미널과 Git 12강 전 | gh | 강의에서 | [터미널과 Git 12강](../../11-gh-cli) |
 | 자바스크립트 1강 전 | Node.js | 강의에서 | [자바스크립트 1강](../../66-js-values) |
 | React 1강 전 | nvm과 Node 26 | 실습 5 | [React 1강](../../80-nvm-npm) |
 | Firebase 1강 전 | JDK 25 | 실습 6 | [Firebase 1강](../../117-firebase-intro) |
@@ -131,8 +131,8 @@ Git이 없는 Mac에서는 이렇게 나와요. 버전과 있음, 없음은 컴�
   없음  GCM        실습 3에서 준비해요
 
 [나중에] 적힌 강의를 시작하기 전까지
-  없음  uv         터미널과 Git 9강에서 설치해요
-  없음  gh         터미널과 Git 11강에서 설치해요
+  없음  uv         터미널과 Git 10강에서 설치해요
+  없음  gh         터미널과 Git 12강에서 설치해요
   없음  Node       자바스크립트 1강에서 설치해요
   없음  nvm        React 1강 전까지, 실습 5
   낮음  JDK        지금 1.8.0_511, 25 이상이 필요해요, 실습 6
@@ -383,7 +383,7 @@ node ../../tools/build_player.js slides dev-setup-slides.html
 
 - 새로 설치하지 않으려고 GCM 3.0.2와 JDK 25.0.5.1은 버전만 답하는 가짜 명령으로 돌렸어요. Git이 없는 경우는 `xcode-select`가 실패하게 바꿔 만들었어요.
 - push는 이 컴퓨터의 빈 저장소로, 비밀번호 거절은 같은 답을 돌려주는 로컬 서버로 돌리고 주소만 `github.com`으로 맞췄어요.
-- 설치 명령, GitHub 로그인, Windows Git Bash는 실행하지 않았어요. 공식 문서와 각 강의의 글자를 따랐어요.
+- Windows는 영어 Windows Server 2025의 Git Bash에서 `check.sh`와 실습 5, 6의 `winget` 줄을 돌려 확인했어요. Mac의 설치 명령과 GitHub 로그인은 실행하지 않고 공식 문서와 각 강의의 글자를 따랐어요.
 
 2026-12-23에 확인한 버전은 Git for Windows 2.56.1, VS Code 1.151, GCM 3.0.2, nvm 0.42.0, nvm-windows 2.1.0, Node 26.15.1(LTS)이에요. 확인한 문서는 [Git](https://git-scm.com/install), [VS Code](https://code.visualstudio.com/docs/setup/setup-overview), [Node.js](https://nodejs.org/en/download), [nvm](https://github.com/nvm-sh/nvm), [nvm-windows](https://docs.nvm-windows.com/install/installers), [Firebase 에뮬레이터](https://firebase.google.com/docs/emulator-suite/install_and_configure), [GitHub 로그인 기억](https://docs.github.com/en/get-started/git-basics/caching-your-github-credentials-in-git)이에요.
 

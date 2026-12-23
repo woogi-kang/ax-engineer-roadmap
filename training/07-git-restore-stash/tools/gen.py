@@ -316,7 +316,7 @@ def num(i, color, size=56):
 # cover
 # ======================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:#1D2330;color:#F6F5F1;font-family:{SANS};padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#8FB3FF">풀스택 AI/AX 엔지니어 · 터미널과 Git 7강</p>',
+       '<p style="font-size:28px;font-weight:700;color:#8FB3FF">풀스택 AI/AX 엔지니어 · 터미널과 Git 8강</p>',
        f'<h1{SLAM(1)} style="font-size:96px;font-weight:900;line-height:1.1;color:#F6F5F1">변경 취소와<br>임시 저장<br>(restore, stash)</h1>',
        '<p style="font-size:40px;line-height:1.4;color:#BFC6D4">git restore와 git stash</p>']
 cov.append(f'<div id="cov-code" style="position:absolute;left:1120px;top:330px;width:672px;height:420px;background:#252B36;border-radius:24px;padding:44px 48px;display:flex;flex-direction:column;justify-content:center;gap:10px;font-family:{MONO}">')
@@ -467,7 +467,7 @@ o.append(label(x + w3 + 48, round(y + 6), 700, "restore하면 돌아오는 세 �
 o.append(lspot(2, T.left, T.top, T.w, T.h, y9 - 6, h9 + 12, bg="#1B2029", bar=GR))
 o.append(label(x + w9 + 48, round(y9 - 2), 700, "이 줄은 사라져요", "#7EE2A8", 2, size=26))
 o.append(lspot_off(3))
-W("r2", o, "restore는 되돌릴 수 없으니, 4강에서 배운 git diff로 사라질 줄부터 봐요. - 세 줄이 원래 있던 줄, + 한 줄이 새로 생긴 줄이에요. restore를 치면 + 줄은 사라지고 - 줄이 돌아와요. 사라지는 + 줄 중에 남길 게 있는지 꼭 확인하고 넘어가요.")
+W("r2", o, "restore는 되돌릴 수 없으니, 5강에서 배운 git diff로 사라질 줄부터 봐요. - 세 줄이 원래 있던 줄, + 한 줄이 새로 생긴 줄이에요. restore를 치면 + 줄은 사라지고 - 줄이 돌아와요. 사라지는 + 줄 중에 남길 게 있는지 꼭 확인하고 넘어가요.")
 
 o = frame("r3", "실습 1 · 고친 걸 버리기", "git restore로 ② 대기실 모습으로 돌려요")
 o.append(doc("wd-doc", "wd", ["로그인 버튼"], "덮어씀", "red", marks={0: "add"}, w=360))
@@ -538,7 +538,7 @@ T = Term([("$", "git restore --staged memo.md"), ("$", "git status"), ("o", "On 
           ("o", ""), ("o", "Untracked files:"), ("#", '  (use "git add <file>..." to include in what will be committed)'), ("r", "\tmemo.md")],
          96, zbot() + 32, 1728, 1024 - zbot() - 32)
 o += T.html()
-W("s2", o, "git restore --staged는 대기실에서만 내리고, 파일은 작업 폴더에 그대로 둬요. memo.md는 처음 만든 파일이라 다시 Untracked가 됐어요. 이제 git commit -m \"feat: 로그인 버튼 추가\"로 login.md만 커밋하고 push해요. 실습에서는 memo.md를 rm으로 지우고 넘어가요. 계속 둘 파일이면 4강에서 배운 .gitignore에 적어요.")
+W("s2", o, "git restore --staged는 대기실에서만 내리고, 파일은 작업 폴더에 그대로 둬요. memo.md는 처음 만든 파일이라 다시 Untracked가 됐어요. 이제 git commit -m \"feat: 로그인 버튼 추가\"로 login.md만 커밋하고 push해요. 실습에서는 memo.md를 rm으로 지우고 넘어가요. 계속 둘 파일이면 5강에서 배운 .gitignore에 적어요.")
 
 # s3: the two restores in a ruled table, then the proof in the terminal
 c3 = [sec("s3")] + head("실습 2 · restore 두 가지", "--staged가 붙으면 대기실만 바꿔요", C_UN)
@@ -775,9 +775,9 @@ for i, (k, l) in enumerate(fl):
 for t1, c, line in [("받은 쪽 (lee)", PUR, 5), ("내 쪽 (서랍)", C_SH, 7)]:
     y = FT + 24 + 54 + line * FLH
     pc.append(p(f"position:absolute;left:{FX + FW - 40 - 240}px;top:{y}px;width:240px;text-align:right;font-size:26px;font-weight:700;line-height:{FLH}px;color:{c}", t1, ' data-build-in="pop order 1"' + DELAY(150)))
-W("pop-c", pc, "같은 줄을 둘 다 고쳤으면 pop에서 충돌이 나고, 서랍의 내용은 지워지지 않고 남아요. 이번엔 lee가 비밀번호 찾기를 비밀번호 재설정으로 바꿔 push했고, 나는 같은 줄에 (이메일)을 붙이던 중이었어요. stash와 pull까지는 잘 되고 pop에서 충돌이 나요. 3강에서 본 충돌 표시와 같지만, 이름이 HEAD 대신 Updated upstream, 브랜치 이름 대신 Stashed changes로 나와요. 위가 받은 것, 아래가 내 것이에요. 서랍이 남아 있으니 풀다가 틀려도 다시 꺼낼 수 있어요.")
+W("pop-c", pc, "같은 줄을 둘 다 고쳤으면 pop에서 충돌이 나고, 서랍의 내용은 지워지지 않고 남아요. 이번엔 lee가 비밀번호 찾기를 비밀번호 재설정으로 바꿔 push했고, 나는 같은 줄에 (이메일)을 붙이던 중이었어요. stash와 pull까지는 잘 되고 pop에서 충돌이 나요. 4강에서 본 충돌 표시와 같지만, 이름이 HEAD 대신 Updated upstream, 브랜치 이름 대신 Stashed changes로 나와요. 위가 받은 것, 아래가 내 것이에요. 서랍이 남아 있으니 풀다가 틀려도 다시 꺼낼 수 있어요.")
 
-pr = [sec("pop-r")] + head("막힐 때 · 충돌 풀기", "3강처럼 풀고, 서랍을 비워요", RED)
+pr = [sec("pop-r")] + head("막힐 때 · 충돌 풀기", "4강처럼 풀고, 서랍을 비워요", RED)
 rsteps = [("파일을 고쳐요", "표시 줄 세 개를 지우고 남길 내용으로", None), ("git add login.md", "다 풀었다고 알려요", None), ("git stash drop", "남아 있던 서랍을 비워요", C_SH),
           ('git commit -m "..."', "늘 하던 대로 커밋하고 push해요", None)]
 SX, SW = 96, 600
@@ -798,14 +798,14 @@ T = Term([("$", "cat login.md"), ("o", "# 로그인 페이지"), ("o", "아이�
           ("o", f"[main {H3}] feat: 비밀번호 재설정에 이메일 안내 추가"), ("$", "git push origin main"), ("o", f"   {HL2}..{H3}  main -> main")],
          736, 210, 1088, 814, lh=1.7)
 pr += T.html()
-W("pop-r", pr, "푸는 법은 3강과 같고, 마지막에 git stash drop으로 남은 서랍을 지우는 단계만 더해요. 표시 줄 세 개를 지우고 남길 내용으로 고친 뒤 git add해요. 여기서는 둘을 합쳐 비밀번호 재설정 (이메일)로 했어요. drop은 꺼내지 않고 버리는 명령이라, 파일에 이미 반영한 뒤에만 써요. git stash list에 아무것도 안 나오면 서랍이 빈 거예요. push 출력의 첫 줄 To https://github.com/kim/hello-git.git은 화면 때문에 뺐어요.")
+W("pop-r", pr, "푸는 법은 4강과 같고, 마지막에 git stash drop으로 남은 서랍을 지우는 단계만 더해요. 표시 줄 세 개를 지우고 남길 내용으로 고친 뒤 git add해요. 여기서는 둘을 합쳐 비밀번호 재설정 (이메일)로 했어요. drop은 꺼내지 않고 버리는 명령이라, 파일에 이미 반영한 뒤에만 써요. git stash list에 아무것도 안 나오면 서랍이 빈 거예요. push 출력의 첫 줄 To https://github.com/kim/hello-git.git은 화면 때문에 뺐어요.")
 
 tb = [sec("t-1")] + head("막힐 때", "이런 메시지가 나오면 이렇게 해요", RED)
 cases = [("No local changes to save", "고친 게 없거나 새 파일만 있어요. 새 파일은 add해야 서랍에 들어가요", "git add 파일<br>git stash"),
          ("stash list에 여러 줄이 있어요", "꺼내는 걸 잊었어요. 맨 위 {0}부터 하나씩 꺼내요", "git stash pop"),
          ("CONFLICT ... The stash entry is kept", "같은 줄을 둘 다 고쳤어요. 20쪽처럼 풀어요", "git add 파일<br>git stash drop"),
          ("error: pathspec 'signup2.md' did not match", "파일 이름이 틀렸어요. status로 이름을 확인해요", "git status"),
-         ("fatal: Need to specify how to reconcile divergent branches.", "pull 설정이 없어요. 6강에서 한 설정을 한 번 쳐요", "git config --global<br>pull.rebase false")]
+         ("fatal: Need to specify how to reconcile divergent branches.", "pull 설정이 없어요. 7강에서 한 설정을 한 번 쳐요", "git config --global<br>pull.rebase false")]
 tb.append(hair(96, 210, 1728, INK))
 RH = 162
 for i, (q, a_, cmd) in enumerate(cases):
@@ -816,7 +816,7 @@ for i, (q, a_, cmd) in enumerate(cases):
               + p(f"font-size:26px;color:{SUB}", e(a_)) + '</div>'
               + p(f"width:420px;flex:none;font-family:{MONO};font-size:28px;font-weight:700;line-height:1.45;color:{INK}", cmd) + '</div>')
     tb.append(hair(96, y + RH, 1728))
-W("t-1", tb, "자주 나오는 메시지 다섯 가지와 고치는 명령이에요. 1번은 새로 만든 파일만 있을 때 나요. Git이 아직 모르는 Untracked 파일은 stash에 들어가지 않아서, git add로 올린 뒤 stash해요. 2번은 pop을 잊고 또 stash했을 때예요. 3번은 19쪽과 20쪽의 장면이에요. 4번은 restore에 없는 파일 이름을 적었을 때예요. 파일 이름은 Tab 키로 자동 완성하면 틀리지 않아요. 5번은 pull 설정을 안 한 컴퓨터에서 내 main과 GitHub main이 갈라졌을 때 나요. 6강에서 친 git config --global pull.rebase false를 한 번 치면 돼요.")
+W("t-1", tb, "자주 나오는 메시지 다섯 가지와 고치는 명령이에요. 1번은 새로 만든 파일만 있을 때 나요. Git이 아직 모르는 Untracked 파일은 stash에 들어가지 않아서, git add로 올린 뒤 stash해요. 2번은 pop을 잊고 또 stash했을 때예요. 3번은 19쪽과 20쪽의 장면이에요. 4번은 restore에 없는 파일 이름을 적었을 때예요. 파일 이름은 Tab 키로 자동 완성하면 틀리지 않아요. 5번은 pull 설정을 안 한 컴퓨터에서 내 main과 GitHub main이 갈라졌을 때 나요. 7강에서 친 git config --global pull.rebase false를 한 번 치면 돼요.")
 
 # ======================================================================
 # part 6: 팀에서 쓰기 (real situations). A five-step timeline on top, the proof below.
@@ -888,6 +888,6 @@ for c, sit, cmd, note in rows:
               + p(f"flex:1;font-size:28px;color:{SUB}", note) + '</div>')
     y += hgt
     cs.append(hair(96, y, 1728))
-cs.append(p(f"position:absolute;left:96px;top:{y + 40}px;width:1728px;font-size:30px;font-weight:700;color:{INK}", "막히면 git status의 괄호 안 안내부터 읽어요. 8강에서는 갈라진 기록을 합치는 여러 방법을 비교해요."))
+cs.append(p(f"position:absolute;left:96px;top:{y + 40}px;width:1728px;font-size:30px;font-weight:700;color:{INK}", "막히면 git status의 괄호 안 안내부터 읽어요. 9강에서는 갈라진 기록을 합치는 여러 방법을 비교해요."))
 W("cheatsheet", cs, "언제 무엇을 쓰는지 한 장으로 모았어요. 수업 끝에 이 장을 띄워 두고, 팀 레포에서 pull이 막힌 상황을 한 번 더 만들어 직접 풀어 보게 해요. 세 명령 모두 커밋하기 전의 변경만 다뤄요. 커밋한 뒤의 되돌리기는 2강과 3강의 reset, revert를 써요.")
 print("ok")

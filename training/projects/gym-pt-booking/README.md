@@ -71,7 +71,7 @@
   uv add "psycopg[binary]"
   ```
 
-- 시작 파일: 두 개를 받아 `gym-pt` 폴더에 넣어요.
+- [시작 파일](./starter/) 두 개를 받아 `gym-pt` 폴더에 넣어요.
   - [seed.sql](./starter/seed.sql): 회원 12명, 트레이너 5명, 12월 수업 8개, 예약 25건이에요. 고치지 않아요.
   - [questions.sql](./starter/questions.sql): 운영자 질문 10개를 주석으로 적어 뒀어요. 질문마다 아래 빈 줄에 SQL을 적어요.
 - SQL 파일 넣는 법: 첫 줄처럼 파일을 통째로 넣어요. 직접 쳐 보고 싶을 때는 둘째 줄로 psql에 들어가요.

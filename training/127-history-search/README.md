@@ -1,4 +1,4 @@
-# 터미널과 Git 18강 · 변경 이력 추적하기 (log, blame)
+# 터미널과 Git 19강 · 변경 이력 추적하기 (log, blame)
 
 > 팀 레포에서 "이 줄은 언제, 누가, 왜 바꿨지?"가 궁금할 때 `git log`, `git blame`, `git show`로 커밋을 찾고 PR까지 따라가요.
 
@@ -6,11 +6,11 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/127-history-search/history-search-slides.html) · [PDF 받기](https://axroadmap.com/decks/127-history-search/history-search-slides.pdf) | [터미널과 Git 17강 · 푸시한 커밋 되돌리기](../126-undo-after-push) | [터미널과 Git 19강 · Windows·Mac 혼합 팀 설정](../128-mixed-os-team) |
+| [브라우저로 열기](https://axroadmap.com/decks/127-history-search/history-search-slides.html) · [PDF 받기](https://axroadmap.com/decks/127-history-search/history-search-slides.pdf) | [터미널과 Git 18강 · 푸시한 커밋 되돌리기](../126-undo-after-push) | [터미널과 Git 20강 · Windows·Mac 혼합 팀 설정](../128-mixed-os-team) |
 
 <!-- /curriculum:top -->
 
-2강(log), 4강(diff), 5강(그래프), 6강(팀 레포)을 마친 뒤에 봐요. 실습 4번은 13강에서 합친 PR을 따라가요. 예제는 kim, lee, park 세 사람이 같이 고치는 우리 카페 레포 `cafe-app`이고, 메뉴 파일 `menu.json`의 아메리카노 가격이 4500원에서 4300원으로 바뀐 사정을 따라가요.
+2강(log), 5강(diff), 6강(그래프), 7강(팀 레포)을 마친 뒤에 봐요. 실습 4번은 14강에서 합친 PR을 따라가요. 예제는 kim, lee, park 세 사람이 같이 고치는 우리 카페 레포 `cafe-app`이고, 메뉴 파일 `menu.json`의 아메리카노 가격이 4500원에서 4300원으로 바뀐 사정을 따라가요.
 
 ## 이런 분께 맞아요
 
@@ -50,7 +50,7 @@
 
 ### 해시 자리 수
 
-`git log --oneline`은 7자리, `git blame`과 5강의 Git Graph는 8자리로 보여 줘요. 앞부분이 같으면 같은 커밋이고, `git show`에는 어느 쪽을 넣어도 돼요.
+`git log --oneline`은 7자리, `git blame`과 6강의 Git Graph는 8자리로 보여 줘요. 앞부분이 같으면 같은 커밋이고, `git show`에는 어느 쪽을 넣어도 돼요.
 
 ### 커밋에서 PR로
 
@@ -67,15 +67,15 @@ git log --oneline 8fbc9d7^1..8fbc9d7
 dbe17f0 feat: 겨울 할인 아메리카노 4300원
 ```
 
-`8fbc9d7^1`은 17강에서 본 1번 부모, 곧 합치기 전의 main이에요. 그다음부터 합친 커밋까지 새로 들어온 것만 나와요. `dbe17f0`이 있으니 #15가 맞아요. 전체 기록에서 #15 줄 아래에 있던 `79e8147`은 여기에 없어요. PR 없이 main에 바로 올린 커밋이에요.
+`8fbc9d7^1`은 18강에서 본 1번 부모, 곧 합치기 전의 main이에요. 그다음부터 합친 커밋까지 새로 들어온 것만 나와요. `dbe17f0`이 있으니 #15가 맞아요. 전체 기록에서 #15 줄 아래에 있던 `79e8147`은 여기에 없어요. PR 없이 main에 바로 올린 커밋이에요.
 
-Squash and merge(8강)로 합친 레포에는 Merge 줄이 없어요. `feat: 겨울 할인 아메리카노 4300원 (#15)`처럼 커밋 제목 끝의 `(#번호)`가 PR 번호예요. 둘 다 안 보이면 GitHub 레포의 Pull requests 검색칸에 커밋 해시를 7자리 이상 넣거나, 터미널에서 `gh pr list --search 해시 --state merged`를 쳐요.
+Squash and merge(9강)로 합친 레포에는 Merge 줄이 없어요. `feat: 겨울 할인 아메리카노 4300원 (#15)`처럼 커밋 제목 끝의 `(#번호)`가 PR 번호예요. 둘 다 안 보이면 GitHub 레포의 Pull requests 검색칸에 커밋 해시를 7자리 이상 넣거나, 터미널에서 `gh pr list --search 해시 --state merged`를 쳐요.
 
 GitHub에서 파일을 열면 위쪽의 History가 `git log -- 파일`, 파일 칸 위의 Blame이 `git blame 파일`과 같은 기록을 보여 줘요.
 
 ## 실습
 
-6강에서 만든 팀 레포 `~/practice/team-intro`에서 해요. 13강에서 README.md에 모임 규칙을 넣은 PR을 따라가요. 레포마다 커밋이 달라서 해시와 이름은 내 화면에 나온 값으로 바꿔 쳐요.
+7강에서 만든 팀 레포 `~/practice/team-intro`에서 해요. 14강에서 README.md에 모임 규칙을 넣은 PR을 따라가요. 레포마다 커밋이 달라서 해시와 이름은 내 화면에 나온 값으로 바꿔 쳐요.
 
 ### 1. 파일 하나의 기록
 
@@ -94,7 +94,7 @@ git log -p -- README.md
 git log -S "모임 규칙" --oneline
 ```
 
-`docs: 모임 규칙 추가` 커밋이 나와요. 13강을 안 했다면 README.md에 있는 다른 낱말로 바꿔 쳐요.
+`docs: 모임 규칙 추가` 커밋이 나와요. 14강을 안 했다면 README.md에 있는 다른 낱말로 바꿔 쳐요.
 
 ### 3. 줄의 마지막 손
 
@@ -123,9 +123,9 @@ git log --oneline
 git log --oneline 머지해시^1..머지해시
 ```
 
-`docs: 모임 규칙 추가`가 보이면 PR 번호를 맞게 찾은 거예요. 13강에서 더한 `docs: 모임 장소 추가`도 같이 나와요. 6강에서 만든 `docs: 팀 이름을 깃벗으로 정하기`는 없어요. main에 바로 올린 커밋이라 PR이 없어요.
+`docs: 모임 규칙 추가`가 보이면 PR 번호를 맞게 찾은 거예요. 14강에서 더한 `docs: 모임 장소 추가`도 같이 나와요. 7강에서 만든 `docs: 팀 이름을 깃벗으로 정하기`는 없어요. main에 바로 올린 커밋이라 PR이 없어요.
 
-12강부터 15강까지 만든 `cafe-app`이 있다면 Squash로 합친 기록도 봐요.
+13강부터 16강까지 만든 `cafe-app`이 있다면 Squash로 합친 기록도 봐요.
 
 ```bash
 cd ~/practice/cafe-app
@@ -134,7 +134,7 @@ git log --oneline -5
 
 Merge 줄이 없고, 제목 끝에 `(#번호)`가 붙어 있어요.
 
-13강을 건너뛰어서 PR이 없다면 17강 실습 4번에서 만든 `Merge branch 'feature/menu-board'` 줄로 해 봐요. PR 번호는 없지만, 들어온 커밋을 뽑는 명령은 똑같아요.
+14강을 건너뛰어서 PR이 없다면 18강 실습 4번에서 만든 `Merge branch 'feature/menu-board'` 줄로 해 봐요. PR 번호는 없지만, 들어온 커밋을 뽑는 명령은 똑같아요.
 
 GitHub에서 `team-intro` 레포를 열고 `README.md`를 누른 뒤, History와 Blame 버튼도 눌러 봐요.
 
@@ -150,7 +150,7 @@ GitHub에서 `team-intro` 레포를 열고 `README.md`를 누른 뒤, History와
 | `git blame 파일` | 줄마다 마지막으로 바꾼 커밋, 사람, 시각 |
 | `git blame -L 시작,끝 파일` | 그 줄 범위만 |
 | `git blame -w 파일` | 공백만 바꾼 커밋은 건너뛰기 |
-| `git show 해시` | 커밋 하나의 메시지 본문과 diff (4강) |
+| `git show 해시` | 커밋 하나의 메시지 본문과 diff (5강) |
 | `git log --oneline 머지해시^1..머지해시` | 그 PR이 들여온 커밋만 |
 | `q` | pager 화면 나가기 |
 
@@ -197,7 +197,7 @@ node ../tools/build_player.js slides history-search-slides.html
 node ../tools/export.js slides history-search-slides.pdf
 ```
 
-터미널 출력은 git 2.54.0에서 실제로 실행했어요. `demo.sh`는 `mktemp -d`로 만든 임시 폴더에서 `git -c user.name=kim ...`처럼 세 사람 이름으로 커밋을 만들고, `GIT_PAGER=cat`으로 pager 없이 실행한 뒤 폴더를 지워요. GitHub 버튼으로 합친 merge 커밋은 `git merge --no-ff`(8강)로, Squash로 합친 커밋은 `git merge --squash`로 흉내 냈어요. 슬라이드의 pager 맨 아래 `:`, VS Code 창, GitHub 화면은 그림으로 그렸어요.
+터미널 출력은 git 2.54.0에서 실제로 실행했어요. `demo.sh`는 `mktemp -d`로 만든 임시 폴더에서 `git -c user.name=kim ...`처럼 세 사람 이름으로 커밋을 만들고, `GIT_PAGER=cat`으로 pager 없이 실행한 뒤 폴더를 지워요. GitHub 버튼으로 합친 merge 커밋은 `git merge --no-ff`(9강)로, Squash로 합친 커밋은 `git merge --squash`로 흉내 냈어요. 슬라이드의 pager 맨 아래 `:`, VS Code 창, GitHub 화면은 그림으로 그렸어요.
 
 확인한 문서:
 
@@ -218,6 +218,6 @@ History 버튼 자리는 문서에 적혀 있지 않아서 실제 GitHub 화면 
 
 <!-- curriculum:nav -->
 
-[← 이전: 터미널과 Git 17강 · 푸시한 커밋 되돌리기](../126-undo-after-push) · [커리큘럼](../README.md) · [다음: 터미널과 Git 19강 · Windows·Mac 혼합 팀 설정 →](../128-mixed-os-team)
+[← 이전: 터미널과 Git 18강 · 푸시한 커밋 되돌리기](../126-undo-after-push) · [커리큘럼](../README.md) · [다음: 터미널과 Git 20강 · Windows·Mac 혼합 팀 설정 →](../128-mixed-os-team)
 
 <!-- /curriculum:nav -->

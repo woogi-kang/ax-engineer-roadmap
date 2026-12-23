@@ -833,16 +833,16 @@ for k, (n_, a, c, sub) in enumerate(UP):
     o.append(f'<div{rise(2)}{DELAY(k * 80)} style="position:absolute;left:820px;top:{y}px;width:1004px;height:92px;display:flex;flex-direction:row;align-items:center;gap:28px;border-bottom:2px solid {LINE}">'
              + p(f"width:360px;flex:none;font-family:{MONO};font-size:30px;font-weight:700;color:{NM if n_.startswith('node_') else (PKG if 'package' in n_ else INK)}", e(n_))
              + p(f"width:150px;flex:none;font-size:28px;font-weight:900;color:{c}", a) + p(f"font-size:26px;color:{SUB};word-break:keep-all", sub) + '</div>')
-o.append(note(96, 820, 1728, "터미널과 Git 9강에서 uv의 .venv를 올리지 않은 것과 같아요. 받은 사람은 npm install로 만들어요.", INK, 30, rise(3)))
+o.append(note(96, 820, 1728, "터미널과 Git 10강에서 uv의 .venv를 올리지 않은 것과 같아요. 받은 사람은 npm install로 만들어요.", INK, 30, rise(3)))
 o.append(whybox("크고 언제든 다시 만들 수 있는 폴더라서, 올리면 저장소만 무거워져요."))
-W("gitignore", o, "프로젝트를 GitHub에 올릴 때 node_modules는 올리지 않아요. 앞 장에서 본 것처럼 npm install로 언제든 다시 만들 수 있고, 패키지가 늘면 아주 커져요. 프로젝트 폴더 맨 위에 .gitignore 파일을 만들고 node_modules라고 한 줄 적어요. 그러면 git이 이 폴더를 못 본 척해서 git add에 들어가지 않아요. 내가 쓴 코드, package.json, package-lock.json, .nvmrc는 올려요. 받은 사람은 이 파일들로 같은 Node와 같은 패키지를 다시 만들어요. 터미널과 Git 9강에서 uv가 만든 .venv를 올리지 않은 것과 같은 이유예요. 다음 시간에 Vite로 만드는 React 프로젝트에는 .gitignore가 처음부터 들어 있어요.")
+W("gitignore", o, "프로젝트를 GitHub에 올릴 때 node_modules는 올리지 않아요. 앞 장에서 본 것처럼 npm install로 언제든 다시 만들 수 있고, 패키지가 늘면 아주 커져요. 프로젝트 폴더 맨 위에 .gitignore 파일을 만들고 node_modules라고 한 줄 적어요. 그러면 git이 이 폴더를 못 본 척해서 git add에 들어가지 않아요. 내가 쓴 코드, package.json, package-lock.json, .nvmrc는 올려요. 받은 사람은 이 파일들로 같은 Node와 같은 패키지를 다시 만들어요. 터미널과 Git 10강에서 uv가 만든 .venv를 올리지 않은 것과 같은 이유예요. 다음 시간에 Vite로 만드는 React 프로젝트에는 .gitignore가 처음부터 들어 있어요.")
 
 o = [sec("uv-compare")] + head(P4, "uv가 파이썬에서 한 일을 Node에서는 nvm과 npm이 나눠 해요")
 rows = [("프로젝트 만들기", "uv init", "npm init"), ("목록 파일", "pyproject.toml", "package.json"), ("정확한 버전 기록", "uv.lock", "package-lock.json"),
         ("받은 코드가 사는 곳", ".venv", "node_modules"), ("패키지 넣기", "uv add 이름", "npm install 이름"), ("목록대로 다시 받기", "uv sync", "npm install"),
         ("실행", "uv run main.py", "npm start (scripts)"), ("언어 버전 적어 두기", ".python-version", ".nvmrc (nvm)"), ("GitHub에 안 올리는 것", ".venv", "node_modules")]
-o.append(table(96, 196, 1728, ["할 일", "파이썬 uv (터미널과 Git 9강)", "Node npm (오늘)"], [(e(a), e(b), e(c)) for a, b, c in rows], [520, 560, 648], fs=28, rowh=76, mono=[1, 2], colors={2: NPM}, attrs=STAGGER(1)))
-W("uv-compare", o, "터미널과 Git 9강에서 파이썬 프로젝트를 uv로 만들었어요. 오늘 배운 npm과 하는 일이 거의 같아요. uv init이 npm init, pyproject.toml이 package.json, uv.lock이 package-lock.json이에요. 받은 코드가 사는 곳은 .venv와 node_modules이고, 둘 다 GitHub에 올리지 않아요. uv add가 npm install 이름, 목록대로 다시 받는 uv sync가 이름 없는 npm install이에요. 언어 버전은 uv가 직접 고르지만, Node에서는 nvm이 맡고 .nvmrc에 적어요. 새 언어를 배울 때 이렇게 아는 도구와 짝을 맞춰 보면 빨리 익숙해져요.")
+o.append(table(96, 196, 1728, ["할 일", "파이썬 uv (터미널과 Git 10강)", "Node npm (오늘)"], [(e(a), e(b), e(c)) for a, b, c in rows], [520, 560, 648], fs=28, rowh=76, mono=[1, 2], colors={2: NPM}, attrs=STAGGER(1)))
+W("uv-compare", o, "터미널과 Git 10강에서 파이썬 프로젝트를 uv로 만들었어요. 오늘 배운 npm과 하는 일이 거의 같아요. uv init이 npm init, pyproject.toml이 package.json, uv.lock이 package-lock.json이에요. 받은 코드가 사는 곳은 .venv와 node_modules이고, 둘 다 GitHub에 올리지 않아요. uv add가 npm install 이름, 목록대로 다시 받는 uv sync가 이름 없는 npm install이에요. 언어 버전은 uv가 직접 고르지만, Node에서는 nvm이 맡고 .nvmrc에 적어요. 새 언어를 배울 때 이렇게 아는 도구와 짝을 맞춰 보면 빨리 익숙해져요.")
 
 # =====================================================================================================================
 # Part 5: errors

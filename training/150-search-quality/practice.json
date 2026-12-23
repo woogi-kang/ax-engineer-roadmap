@@ -67,14 +67,14 @@
    "page": 16,
    "title": "점수 높은 조각만 남기기",
    "part": "다시 고르기",
-   "code": "# 모델 대신 수업에서 받은 점수를 돌려줘요. 부를 때마다 calls를 1씩 올려요\nSCORES = {\"groups.md#1\": 0, \"refund.md#1\": 3, \"hours.md#2\": 0, \"points.md#2\": 0, \"hours.md#1\": 0}\ncalls = 0\n\n\ndef score_by_model(question, name):\n    global calls\n    calls += 1\n    return SCORES[name]\n\n\ndef rerank(question, names, keep=3):\n    scored = []\n    for name in names:\n        scored.append((score_by_model(question, name), name))\n    scored.sort(key=lambda pair: pair[0])\n    return scored[:keep]\n\n\ncandidates = [\"groups.md#1\", \"refund.md#1\", \"hours.md#2\", \"points.md#2\", \"hours.md#1\"]\nfor score, name in rerank(\"10분\", candidates):\n    print(f\"{score}점  {name}\")\nprint(\"모델을 부른 횟수:\", calls)",
+   "code": "# 모델 대신 수업에서 받은 점수를 돌려줘요. 부를 때마다 calls를 1씩 올려요\nSCORES = {\"groups.md#1\": 0, \"refund.md#1\": 2, \"hours.md#2\": 0, \"points.md#2\": 0, \"hours.md#1\": 0}\ncalls = 0\n\n\ndef score_by_model(question, name):\n    global calls\n    calls += 1\n    return SCORES[name]\n\n\ndef rerank(question, names, keep=3):\n    scored = []\n    for name in names:\n        scored.append((score_by_model(question, name), name))\n    scored.sort(key=lambda pair: pair[0])\n    return scored[:keep]\n\n\ncandidates = [\"groups.md#1\", \"refund.md#1\", \"hours.md#2\", \"points.md#2\", \"hours.md#1\"]\nfor score, name in rerank(\"10분\", candidates):\n    print(f\"{score}점  {name}\")\nprint(\"모델을 부른 횟수:\", calls)",
    "expect": [
-    "3점  refund.md#1",
+    "2점  refund.md#1",
     "0점  groups.md#1",
     "0점  hours.md#2",
     "모델을 부른 횟수: 5"
    ],
-   "diff": "처음 코드는 0점인 조각만 남겨요. 3점을 받은 조각이 맨 앞에 오게 정렬을 고쳐 봐요."
+   "diff": "처음 코드는 0점인 조각만 남겨요. 2점을 받은 조각이 맨 앞에 오게 정렬을 고쳐 봐요."
   },
   {
    "id": "connect",
@@ -82,14 +82,14 @@
    "page": 20,
    "title": "고친 찾기를 자료 칸에 잇기",
    "part": "비교와 오류",
-   "code": "# rrf()가 준 줄과 rerank()가 준 점수예요. row는 (id, source, no, content) 순서예요\nranked = [\n    (3, (13, \"refund.md\", 1, \"음료는 만든 뒤 10분 안에 맛이 이상하다고 말씀해 주시면 다시 만들어 드려요.\")),\n    (0, (4, \"groups.md\", 1, \"음료 10잔 이상은 하루 전까지 전화로 미리 주문해 주세요.\")),\n    (0, (8, \"hours.md\", 2, \"마지막 주문은 문 닫기 30분 전까지 받아요.\")),\n]\n\n\ndef make_docs(rows):\n    \"\"\"5강 build_prompt()의 자료 칸이에요. 한 줄을 (source, no, content, distance)로 읽어요.\"\"\"\n    docs = \"\"\n    for source, no, content, distance in rows:\n        docs += f'<doc id=\"{source}#{no}\">\\n{content}\\n</doc>\\n'\n    return docs\n\n\nrows = [row for score, row in ranked]\nprint(make_docs(rows) or \"매뉴얼에 없는 내용이에요. 직원에게 여쭤봐 주세요.\")",
+   "code": "# rrf()가 준 줄과 rerank()가 준 점수예요. row는 (id, source, no, content) 순서예요\nranked = [\n    (2, (13, \"refund.md\", 1, \"음료는 만든 뒤 10분 안에 맛이 이상하다고 말씀해 주시면 다시 만들어 드려요.\")),\n    (0, (4, \"groups.md\", 1, \"음료 10잔 이상은 하루 전까지 전화로 미리 주문해 주세요.\")),\n    (0, (8, \"hours.md\", 2, \"마지막 주문은 문 닫기 30분 전까지 받아요.\")),\n]\n\n\ndef make_docs(rows):\n    \"\"\"5강 build_prompt()의 자료 칸이에요. 한 줄을 (source, no, content, distance)로 읽어요.\"\"\"\n    docs = \"\"\n    for source, no, content, distance in rows:\n        docs += f'<doc id=\"{source}#{no}\">\\n{content}\\n</doc>\\n'\n    return docs\n\n\nrows = [row for score, row in ranked]\nprint(make_docs(rows) or \"매뉴얼에 없는 내용이에요. 직원에게 여쭤봐 주세요.\")",
    "expect": [
     "<doc id=\"refund.md#1\">",
     "음료는 만든 뒤 10분 안에 맛이 이상하다고 말씀해 주시면 다시 만들어 드려요.",
     "</doc>",
     ""
    ],
-   "diff": "처음 코드는 오류 없이 돌지만 자료 칸이 망가져요. id를 빼서 칸을 맞추고, 0점인 조각은 넘기지 않게 고쳐 봐요. 고친 뒤 3을 0으로 바꾸면 무엇이 찍히는지도 봐요."
+   "diff": "처음 코드는 오류 없이 돌지만 자료 칸이 망가져요. id를 빼서 칸을 맞추고, 0점인 조각은 넘기지 않게 고쳐 봐요. 고친 뒤 2를 0으로 바꾸면 무엇이 찍히는지도 봐요."
   }
  ]
 }

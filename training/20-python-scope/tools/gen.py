@@ -298,7 +298,7 @@ o.append(p(f"position:absolute;left:1060px;top:360px;font-size:24px;font-weight:
 done = [("print의 sep, end", "2강"), ("copy()", "2강"), ("get, stock[name] -= 1", "4강"), ("sorted(..., reverse=True)", "5강"), ("if, for", "6, 7강"), ("def, return, None", "8강")]
 o += rows(1060, 400, [520, 160], done, None, 74, None, 27)
 o.append(caption("기억이 안 나는 줄은 오른쪽 챕터를 먼저 다시 봐요.", 900, 4))
-W("ready", o, "1강부터 쓰던 basics.ipynb에 이어서 적어요. 터미널과 Git 9강에서 만든 hello-uv 폴더를 VS Code로 열고 노트북을 열어요. 오른쪽 위 커널이 .venv인지 꼭 확인해요. 이번에는 Restart를 누르고 시작해요. 앞 강의 셀에서 만든 total이나 name이 커널에 남아 있으면, 오늘 볼 NameError 대신 옛값이 찍혀요. 2강의 print sep, end와 copy, 4강의 get과 재고 줄이기, 5강의 sorted reverse를 다시 만나요. 8강의 def와 return은 이번 챕터 내내 써요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 셀 번호는 파트마다 [1]부터 다시 셌어요.")
+W("ready", o, "1강부터 쓰던 basics.ipynb에 이어서 적어요. 터미널과 Git 10강에서 만든 hello-uv 폴더를 VS Code로 열고 노트북을 열어요. 오른쪽 위 커널이 .venv인지 꼭 확인해요. 이번에는 Restart를 누르고 시작해요. 앞 강의 셀에서 만든 total이나 name이 커널에 남아 있으면, 오늘 볼 NameError 대신 옛값이 찍혀요. 2강의 print sep, end와 copy, 4강의 get과 재고 줄이기, 5강의 sorted reverse를 다시 만나요. 8강의 def와 return은 이번 챕터 내내 써요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 셀 번호는 파트마다 [1]부터 다시 셌어요.")
 
 # ---------- part 1 ----------
 o = [sec("s-why")] + head(EB1, "8강의 함수로 쓰다 보면 두 군데서 막혀요", K1)

@@ -151,8 +151,8 @@
     "10% 할인",
     "5% 할인"
    ],
-   "page": 12,
-   "title": "조건 순서를 바꾸면 결과가 달라져요",
+   "page": 13,
+   "title": "if를 따로 쓰면 둘 다 실행될 수 있어요",
    "part": "2. if, else, elif"
   },
   {
@@ -365,8 +365,8 @@
     "SyntaxError: expected ':'"
    ],
    "err": true,
-   "page": 27,
-   "title": "if 뒤에는 = 하나가 아니라 == 두 개예요",
+   "page": 28,
+   "title": "콜론과 들여쓰기를 빠뜨리면 실행 전에 멈춰요",
    "part": "5. 자주 나는 오류"
   },
   {
@@ -377,8 +377,8 @@
     "IndentationError: expected an indented block after 'if' statement on line 1"
    ],
    "err": true,
-   "page": 27,
-   "title": "if 뒤에는 = 하나가 아니라 == 두 개예요",
+   "page": 28,
+   "title": "콜론과 들여쓰기를 빠뜨리면 실행 전에 멈춰요",
    "part": "5. 자주 나는 오류"
   },
   {

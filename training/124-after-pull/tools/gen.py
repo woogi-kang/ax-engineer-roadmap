@@ -337,13 +337,13 @@ META_CUT = "출력은 tools/demo.sh로 실제로 실행한 결과이고, 가운�
 # cover
 # =====================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};overflow:hidden">',
-       p("position:absolute;left:128px;top:150px;font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px", "풀스택 AI/AX 엔지니어 · 터미널과 Git 15강"),
+       p("position:absolute;left:128px;top:150px;font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px", "풀스택 AI/AX 엔지니어 · 터미널과 Git 16강"),
        f'<h1{SLAM(1)} style="position:absolute;left:128px;top:206px;font-size:96px;font-weight:900;line-height:1.15;color:#F6F5F1;white-space:nowrap">pull 후<br>실행 오류 해결하기</h1>',
        p("position:absolute;left:128px;top:460px;font-size:38px;line-height:1.4;color:#BFC6D4", "바뀐 파일을 읽고, 순서대로 맞추기")]
 cl = [("$", P, "git pull origin main"), ("o", "Fast-forward"), ("$", P, "npm run dev"), ("e", "Error: Module not found: Can't resolve 'zustand'")]
 cov.append(term(cl, 128, 600, 1000, size=28, tid="cov-term", extra="background:#262D3A", where="cover"))
 cov.append(shine(2, "cov-term"))
-W("cover", cov, "팀 프로젝트에서 git pull origin main을 받은 뒤 npm run dev가 안 될 때 보는 챕터예요. Next.js 1~10강과 6강 팀 저장소 수업을 본 분이 대상이에요. 예제는 수업에서 만든 우리 카페 앱(cafe-app)을 kim, lee, park 세 사람이 같이 고치는 상황이에요. 표지 터미널은 뒤에서 하나씩 다시 나와요.", ("intro", "들어가기"))
+W("cover", cov, "팀 프로젝트에서 git pull origin main을 받은 뒤 npm run dev가 안 될 때 보는 챕터예요. Next.js 1~10강과 7강 팀 저장소 수업을 본 분이 대상이에요. 예제는 수업에서 만든 우리 카페 앱(cafe-app)을 kim, lee, park 세 사람이 같이 고치는 상황이에요. 표지 터미널은 뒤에서 하나씩 다시 나와요.", ("intro", "들어가기"))
 
 ORDER.append("toc")
 
@@ -557,14 +557,14 @@ GX = 1440
 xg, yg, wg, hg = span_box(GY, L, GS, 7, 0, 59)
 o.append(lab(GX, yg - 24, "pull 방식을 안 정했어요", RED, 30, order=1, w=380))
 o.append(run(2, L + 8, ty(GY, 8, GS), 1284, lh(GS)))
-o.append(lab(GX, ty(GY, 8, GS) + 8, "6강의 설정을 한 번만 해요", GR, 30, order=2, w=380))
+o.append(lab(GX, ty(GY, 8, GS) + 8, "7강의 설정을 한 번만 해요", GR, 30, order=2, w=380))
 o.append(run(3, L + 8, ty(GY, 9, GS), 1284, lh(GS)))
 o.append(run_off(4))
 xc, yc, wc, hc = span_box(GY, L, GS, 11, 0, 55)
 o.append(pen_box(4, xc, yc, wc, hc, ROSE))
 o.append(lab(GX, yc - 4, "다음 장에서 풀어요", ROSE, 30, order=4))
 o.append(progress(2))
-W("lock-diverge", o, "kim은 자기 이름표 feature/open-date에서 일하는 중이에요. 그사이 lee의 PR이 합쳐져서 main이 앞서갔어요. 내 PR을 올리기 전에 그 main을 내 이름표로 받아 충돌을 여기서 풀어요. 12강에서 main을 막아 두었으니 main에서 풀면 올릴 수가 없어요. 이렇게 둘 다 커밋한 상태에서 pull하면 git이 합치는 방법을 먼저 물어볼 수 있어요. 이 출력은 pull.rebase 설정이 없는 컴퓨터에서 나와요. 6강에서 git config --global pull.rebase false를 한 번 해 두었다면 이 장면은 건너뛰어요. 새 컴퓨터나 새 계정이면 다시 나올 수 있어요. 설정 명령은 출력이 없어요. 다시 pull하면 이번에는 merge로 합치려다가 CONFLICT가 나요. kim의 dayjs와 lee의 TanStack Query가 package.json의 같은 자리에 들어갔기 때문이에요. hint 줄 일부는 …로 줄였고, 출력은 tools/demo.sh로 실제로 실행한 결과예요.", ("lock", "package-lock.json 충돌"))
+W("lock-diverge", o, "kim은 자기 이름표 feature/open-date에서 일하는 중이에요. 그사이 lee의 PR이 합쳐져서 main이 앞서갔어요. 내 PR을 올리기 전에 그 main을 내 이름표로 받아 충돌을 여기서 풀어요. 13강에서 main을 막아 두었으니 main에서 풀면 올릴 수가 없어요. 이렇게 둘 다 커밋한 상태에서 pull하면 git이 합치는 방법을 먼저 물어볼 수 있어요. 이 출력은 pull.rebase 설정이 없는 컴퓨터에서 나와요. 7강에서 git config --global pull.rebase false를 한 번 해 두었다면 이 장면은 건너뛰어요. 새 컴퓨터나 새 계정이면 다시 나올 수 있어요. 설정 명령은 출력이 없어요. 다시 pull하면 이번에는 merge로 합치려다가 CONFLICT가 나요. kim의 dayjs와 lee의 TanStack Query가 package.json의 같은 자리에 들어갔기 때문이에요. hint 줄 일부는 …로 줄였고, 출력은 tools/demo.sh로 실제로 실행한 결과예요.", ("lock", "package-lock.json 충돌"))
 
 # ---------- lock-conflict ----------
 o = [sec("lock-conflict")] + head(EB2, "package.json과 package-lock.json이 둘 다 충돌했어요", ROSE)
@@ -581,7 +581,7 @@ jl = [("$", P, "npm run dev"), ("e", "npm error code EJSONPARSE"), ("e", "npm er
 JY = KY + theight(len(cl_), KS) + 28
 o.append(term(jl, L, JY, 1260, size=KS, tid="json-term", attrs=bi("rise", 2), where="lock-conflict"))
 o.append(lab(1400, JY + 40, "표시가 남은 package.json은<br>npm이 못 읽어요", RED, 30, order=2, w=420, at=DELAY(200)))
-W("lock-conflict", o, "둘 다 패키지를 넣으면 package.json과 package-lock.json이 같은 자리에서 충돌해요. git status의 Unmerged paths에 두 파일이 both modified로 나와요. lee가 새로 만든 components/QueryProvider.tsx는 충돌 없이 들어와서 Changes to be committed에 있어요. 이 상태로 npm run dev를 치면 npm이 package.json을 JSON으로 못 읽어서 EJSONPARSE가 나요. 충돌을 풀기 전에는 개발 서버도 못 켜요. 여기서도 kim은 feature/open-date에 있어요. 6강에서 본 대로 git merge --abort로 pull 전으로 돌아갈 수도 있지만, 이번엔 풀어 볼게요. git status의 앞뒤 안내 줄과 EJSONPARSE의 긴 줄은 …로 줄였고, 출력은 tools/demo.sh로 실제로 실행한 결과예요.")
+W("lock-conflict", o, "둘 다 패키지를 넣으면 package.json과 package-lock.json이 같은 자리에서 충돌해요. git status의 Unmerged paths에 두 파일이 both modified로 나와요. lee가 새로 만든 components/QueryProvider.tsx는 충돌 없이 들어와서 Changes to be committed에 있어요. 이 상태로 npm run dev를 치면 npm이 package.json을 JSON으로 못 읽어서 EJSONPARSE가 나요. 충돌을 풀기 전에는 개발 서버도 못 켜요. 여기서도 kim은 feature/open-date에 있어요. 7강에서 본 대로 git merge --abort로 pull 전으로 돌아갈 수도 있지만, 이번엔 풀어 볼게요. git status의 앞뒤 안내 줄과 EJSONPARSE의 긴 줄은 …로 줄였고, 출력은 tools/demo.sh로 실제로 실행한 결과예요.")
 
 # ---------- lock-markers ----------
 o = [sec("lock-markers")] + head(EB2, "package.json은 읽고 고치지만, lock은 손으로 안 고쳐요", ROSE)
@@ -609,10 +609,10 @@ html_lk, hlk = editor(lk, 1000, 210, 824, "package-lock.json", size=ES2, tid="ed
 o.append(html_lk)
 o.append(f'<div{bi("rise", 3)} style="position:absolute;left:1040px;top:{210 + hlk + 24}px;width:784px;font-size:28px;font-weight:700;line-height:1.4;color:{RED}">'
          'npm이 만든 파일이에요. 패키지마다 정확한 버전과 위치가 수백 개 들어 있어서 손으로 맞추기 어려워요.</div>')
-o.append(lab(L, 210 + hpj + 30, "6강에서 본 표시 그대로예요.", INK, 30, order=1, at=DELAY(300)))
+o.append(lab(L, 210 + hpj + 30, "7강에서 본 표시 그대로예요.", INK, 30, order=1, at=DELAY(300)))
 o.append(lab(L, 210 + hpj + 80, e("<<<<<<< 아래가 내 것, ======= 아래가 들어온 것이에요."), SUB, 28, order=2, w=860))
 o.append(why("lock은 npm이 package.json을 보고 만드는 결과물이라, 원본을 고친 뒤 npm이 다시 쓰게 해요.", order=3))
-W("lock-markers", o, "package.json의 충돌은 사람이 읽고 고칠 수 있지만, package-lock.json은 고치지 않고 npm이 다시 만들게 해요. 왼쪽 package.json은 6강에서 본 충돌 표시와 같아요. HEAD 쪽이 kim이 넣은 dayjs, 아래쪽이 lee가 넣은 TanStack Query예요. 둘 다 필요한 패키지라서 두 줄을 다 남기면 돼요. 오른쪽 package-lock.json도 지금은 충돌이 한 곳뿐이라 쉬워 보여요. 하지만 lock에는 패키지마다 정확한 버전, 받을 주소, 검사값이 들어 있고, 손으로 맞추면 어긋나기 쉬워요. 그래서 원본인 package.json만 고치고 lock은 npm install로 다시 만들어요. 두 편집기는 tools/demo.sh로 실제로 실행한 결과에서 sed로 본 줄을 그대로 옮겼어요.")
+W("lock-markers", o, "package.json의 충돌은 사람이 읽고 고칠 수 있지만, package-lock.json은 고치지 않고 npm이 다시 만들게 해요. 왼쪽 package.json은 7강에서 본 충돌 표시와 같아요. HEAD 쪽이 kim이 넣은 dayjs, 아래쪽이 lee가 넣은 TanStack Query예요. 둘 다 필요한 패키지라서 두 줄을 다 남기면 돼요. 오른쪽 package-lock.json도 지금은 충돌이 한 곳뿐이라 쉬워 보여요. 하지만 lock에는 패키지마다 정확한 버전, 받을 주소, 검사값이 들어 있고, 손으로 맞추면 어긋나기 쉬워요. 그래서 원본인 package.json만 고치고 lock은 npm install로 다시 만들어요. 두 편집기는 tools/demo.sh로 실제로 실행한 결과에서 sed로 본 줄을 그대로 옮겼어요.")
 
 # ---------- lock-fix ----------
 o = [sec("lock-fix")] + head(EB2, "package.json은 두 줄 다 남기고, lock은 다시 만들어요", ROSE)
@@ -653,8 +653,8 @@ o.append(lab(1240, ty(FY, 1, FS) + 10, "package.json을 보고<br>kim의 dayjs�
 o.append(run(4, L + 8, ty(FY, 4, FS), 1084, lh(FS) * 6))
 o.append(lab(1240, ty(FY, 5, FS), "두 파일을 같이 올리고<br>main에는 PR로 합쳐요", INK, 28, order=4, w=560, at=DELAY(200)))
 o.append(run_off(5))
-o.append(why("restore는 7강에서 배웠고, --theirs는 충돌 난 파일을 들어온 쪽 내용으로 되돌려요.", order=2))
-W("lock-fix", o, "package.json은 두 줄을 다 남기고, package-lock.json은 한쪽을 고른 뒤 npm install로 다시 만들어요. 첫 클릭에 충돌 표시 세 줄이 빠지고 두 패키지가 남아요. 줄 순서는 npm처럼 알파벳 순서로 맞췄어요. 둘째 클릭의 git restore --theirs는 7강에서 배운 restore에 들어온 쪽(theirs)을 고르는 옵션을 붙인 거예요. 이 순간 lock에는 lee의 TanStack Query만 있고 kim의 dayjs는 없어요. 셋째 클릭에 npm install이 package.json을 보고 dayjs를 lock에 다시 채워요. 오른쪽 숫자는 grep -c로 lock 안의 dayjs 항목을 센 실제 값이에요. 고치기 전 편집기의 긴 해시는 앞 7자리만 적었어요. 마지막으로 두 파일을 add하고 6강에서 본 fix: 형식으로 커밋한 뒤 내 이름표 feature/open-date를 push해요. main은 12강에서 막아 두었으니 PR을 열어 합쳐요. 출력은 tools/demo.sh로 실제로 실행한 결과예요.")
+o.append(why("restore는 8강에서 배웠고, --theirs는 충돌 난 파일을 들어온 쪽 내용으로 되돌려요.", order=2))
+W("lock-fix", o, "package.json은 두 줄을 다 남기고, package-lock.json은 한쪽을 고른 뒤 npm install로 다시 만들어요. 첫 클릭에 충돌 표시 세 줄이 빠지고 두 패키지가 남아요. 줄 순서는 npm처럼 알파벳 순서로 맞췄어요. 둘째 클릭의 git restore --theirs는 8강에서 배운 restore에 들어온 쪽(theirs)을 고르는 옵션을 붙인 거예요. 이 순간 lock에는 lee의 TanStack Query만 있고 kim의 dayjs는 없어요. 셋째 클릭에 npm install이 package.json을 보고 dayjs를 lock에 다시 채워요. 오른쪽 숫자는 grep -c로 lock 안의 dayjs 항목을 센 실제 값이에요. 고치기 전 편집기의 긴 해시는 앞 7자리만 적었어요. 마지막으로 두 파일을 add하고 7강에서 본 fix: 형식으로 커밋한 뒤 내 이름표 feature/open-date를 push해요. main은 13강에서 막아 두었으니 PR을 열어 합쳐요. 출력은 tools/demo.sh로 실제로 실행한 결과예요.")
 
 # =====================================================================
 # part 3: .env.example
@@ -682,7 +682,7 @@ o.append(f'<div{bi("rise", 3)} style="position:absolute;left:{NX_}px;top:{210 + 
          + p(f"font-size:24px;font-weight:700;color:{SUB};margin-top:6px", "내 컴퓨터에만 · 진짜 값 · git이 무시해요")
          + p(f"font-size:24px;font-weight:700;color:{RED};margin-top:18px", "아직 없어요") + '</div>')
 o.append(progress(3))
-W("env-pull", o, "pull로 .env.example이 새로 왔거나 줄이 늘었으면, 내 .env.local에도 같은 이름의 값이 있어야 해요. park이 메뉴를 메뉴 서버에서 받도록 바꾸면서 MENU_API_URL을 쓰기 시작했어요. Next.js 9강에서 본 대로 진짜 값은 .env.local에 두고, GitHub에는 이름과 예시 값만 적은 .env.example을 올려요. .gitignore가 2줄 늘어난 것도 .env.example만 올라가게 하는 !.env.example 줄 때문이에요. 둘째 클릭에 ls -a 결과를 보면 .env.example은 왔지만 .env.local은 없어요. .env.local은 git이 무시해서 pull로 절대 오지 않아요. 진짜 비밀 값을 팀원에게 받는 방법은 16강(API 키와 환경 변수 관리)에서 다뤄요. pull 출력과 ls -a의 일부 줄은 …로 줄였고, 출력은 tools/demo.sh로 실제로 실행한 결과예요.", ("env", "환경 변수가 늘었을 때"))
+W("env-pull", o, "pull로 .env.example이 새로 왔거나 줄이 늘었으면, 내 .env.local에도 같은 이름의 값이 있어야 해요. park이 메뉴를 메뉴 서버에서 받도록 바꾸면서 MENU_API_URL을 쓰기 시작했어요. Next.js 9강에서 본 대로 진짜 값은 .env.local에 두고, GitHub에는 이름과 예시 값만 적은 .env.example을 올려요. .gitignore가 2줄 늘어난 것도 .env.example만 올라가게 하는 !.env.example 줄 때문이에요. 둘째 클릭에 ls -a 결과를 보면 .env.example은 왔지만 .env.local은 없어요. .env.local은 git이 무시해서 pull로 절대 오지 않아요. 진짜 비밀 값을 팀원에게 받는 방법은 17강(API 키와 환경 변수 관리)에서 다뤄요. pull 출력과 ls -a의 일부 줄은 …로 줄였고, 출력은 tools/demo.sh로 실제로 실행한 결과예요.", ("env", "환경 변수가 늘었을 때"))
 
 # ---------- env-error ----------
 o = [sec("env-error")] + head(EB3, "값이 없으면 주소 자리에 undefined가 그대로 들어가요", SLATE)
@@ -862,8 +862,8 @@ for i, (t, c, items) in enumerate(cols2):
     for s_, is_code in items:
         if is_code and tw(s_, 22) * 1.08 + 24 > 560:
             WARN.append(f"case-mine: code too wide {s_}")
-o.append(lab(L, 880, ".env.local은 git이 무시해서 add 해도 안 올라가요. 값은 16강(API 키와 환경 변수 관리)의 방법으로 전해요.", SUB, 28, order=3, w=1728))
-W("case-mine", o, "반대로 내가 패키지, 환경 변수, Node 버전을 바꿨다면 팀원이 오늘 자료처럼 막히지 않게 같이 올려요. 패키지는 npm install 패키지이름으로 넣으면 package.json과 lock이 같이 바뀌고, 두 파일을 같이 커밋해요. 환경 변수는 .env.local에만 적으면 나만 돼요. .env.example에 이름과 예시 값을 더해 올리고, PR 설명에 새 이름을 적어요. 진짜 값은 채팅방에 붙여 넣지 말고 16강(API 키와 환경 변수 관리)에서 본 방법으로 전해요. Node 버전을 올렸다면 .nvmrc와 engines를 같이 맞춰요. 커밋 메시지는 6강에서 본 대로 feat:이나 chore: 같은 형식을 써요.")
+o.append(lab(L, 880, ".env.local은 git이 무시해서 add 해도 안 올라가요. 값은 17강(API 키와 환경 변수 관리)의 방법으로 전해요.", SUB, 28, order=3, w=1728))
+W("case-mine", o, "반대로 내가 패키지, 환경 변수, Node 버전을 바꿨다면 팀원이 오늘 자료처럼 막히지 않게 같이 올려요. 패키지는 npm install 패키지이름으로 넣으면 package.json과 lock이 같이 바뀌고, 두 파일을 같이 커밋해요. 환경 변수는 .env.local에만 적으면 나만 돼요. .env.example에 이름과 예시 값을 더해 올리고, PR 설명에 새 이름을 적어요. 진짜 값은 채팅방에 붙여 넣지 말고 17강(API 키와 환경 변수 관리)에서 본 방법으로 전해요. Node 버전을 올렸다면 .nvmrc와 engines를 같이 맞춰요. 커밋 메시지는 7강에서 본 대로 feat:이나 chore: 같은 형식을 써요.")
 
 # ---------- trouble ----------
 o = [sec("trouble")] + head("정리", "pull 뒤에 막히면 위에서부터 맞는 줄을 찾아요", INK)

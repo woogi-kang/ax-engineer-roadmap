@@ -8,7 +8,8 @@
 
 | 내용 | 문서 | 읽은 날 |
 | --- | --- | --- |
-| Admin SDK 설치, 서비스 계정 키(새 비공개 키 생성), `cert`로 앱 만들기 | [Add the Firebase Admin SDK to your server](https://firebase.google.com/docs/admin/setup) | 2026-12-16 |
+| Admin SDK 설치, 서비스 계정 키(새 비공개 키 생성), `cert`로 앱 만들기 | [Add the Firebase Admin SDK to your server](https://firebase.google.com/docs/admin/setup) | 2026-12-16, 키 받는 순서는 2026-12-23 |
+| Vercel에서 환경 변수를 넣는 순서, Config와 Secret, 다음 배포부터 들어가요 | [Managing environment variables](https://vercel.com/docs/environment-variables/managing-environment-variables), [Config and Secret environment variables](https://vercel.com/docs/environment-variables/sensitive-environment-variables) | 2026-12-23 |
 | 서버용 라이브러리는 보안 규칙을 모두 건너뛰고 IAM으로 권한을 받아요 | [Get started with Cloud Firestore Security Rules](https://firebase.google.com/docs/firestore/security/get-started) | 2026-12-16 |
 | 트랜잭션은 읽기를 쓰기보다 먼저 하고, 함수가 여러 번 돌 수 있어요 | [Transactions and batched writes](https://firebase.google.com/docs/firestore/manage-data/transactions) | 2026-12-16 |
 | `FIRESTORE_EMULATOR_HOST`가 있으면 Admin SDK가 에뮬레이터로 가요 | [Connect your app to the Cloud Firestore Emulator](https://firebase.google.com/docs/emulator-suite/connect_firestore) | 2026-12-16 |
@@ -34,7 +35,7 @@ tools/
   base.py          편집기, 터미널, 브라우저 그림
   gen.py           장 생성 (도우미를 정의하고 slides.py를 실행)
   slides.py        34장의 내용
-  out/             res.json, shots/*.png, pending_shots.json
+  out/             res.json, shots/*.png
 firebase-firestore-slides.html   배포용 HTML
 firebase-firestore-slides.pdf    슬라이드 PDF (커밋하지 않아요)
 ```
@@ -52,12 +53,10 @@ firebase-firestore-slides.pdf    슬라이드 PDF (커밋하지 않아요)
 - 30쪽의 빌드 실패는 `.env.local`에서 `FIREBASE_`와 `FIRESTORE_`로 시작하는 줄을 모두 지우고, 성공은 에뮬레이터를 켠 채로 `npm run build`를 돌려 받았어요. 빌드 중에도 Firestore를 읽어서 에뮬레이터가 켜져 있어야 해요.
 - `git diff --stat f117 f118`은 강의를 만든 next-cafe 저장소의 태그로 받은 출력이라 20쪽에만 남겼어요. 실습 칸에는 README를 처음부터 따라 한 폴더에서 받은 `git status --short`를 넣었어요. `make-demo-key.mjs`는 `f118` 태그에 없어요.
 - `race.mjs`는 끝날 때 5번과 6번을 지워요. 지우는 줄은 화면을 찍은 뒤에 더했고 출력은 같아요. 어느 메뉴가 5번이 되는지는 돌릴 때마다 달라요.
-- 콘솔 메뉴 이름(설정 > 서비스 계정, 새 비공개 키 생성, 키 생성)은 [Admin SDK 문서](https://firebase.google.com/docs/admin/setup)의 한국어판과 영어판을 2026-12-22에 보고 맞췄어요.
+- 콘솔 메뉴 이름(설정 > 서비스 계정, 새 비공개 키 생성, 키 생성)은 [Admin SDK 문서](https://firebase.google.com/docs/admin/setup)의 한국어판과 영어판을 2026-12-23에 보고 맞췄어요.
 - 클라우드 프로젝트에서 받은 출력은 없어요. Vercel 배포, 클라우드 오류 문구, 실제 콘솔 화면은 확인하지 않았어요. 키 파일의 칸 이름은 `project_id`가 오류 메시지에 나온 것만 직접 확인했고, 나머지 칸은 Admin SDK 문서와 `cert`가 받는 이름을 따랐어요.
 - `f118`에서 알아 둘 점: `deleteMenu`는 문서가 있는지 보지 않아서 없는 번호도 조용히 성공해요(17쪽에서 일부러 보여 줘요). `data/menus.json`은 seed에 쓰려고 그대로 남아 있어요.
-- 콘솔 화면 두 장은 실제 Google 계정이 있어야 찍을 수 있어서 점선 자리만 두었어요. 찍으면 같은 이름으로 `tools/out/shots/`에 넣고 `gen.py`를 다시 실행해요. 목록은 `tools/out/pending_shots.json`에도 있어요.
-  - `console_service_account.png` (7쪽): Firebase 콘솔 › 프로젝트 설정 › 서비스 계정 › 새 비공개 키 생성 버튼과 확인 창의 키 생성 버튼
-  - `vercel_env_firebase.png` (29쪽): Vercel › 프로젝트 › Settings › Environment Variables에 `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY`를 더한 모습. 값은 가려요
+- 7쪽(서비스 계정 키)과 29쪽(Vercel 환경 변수)은 화면 대신 누르는 순서를 글로 적었어요. 나중에 화면을 찍는 분은 순서와 이름이 두 쪽과 같은지 먼저 확인하고, 키 값은 가려요.
 
 ## 다시 만들기
 

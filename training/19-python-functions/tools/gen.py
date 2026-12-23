@@ -272,7 +272,7 @@ ORDER.append("toc")
 
 # ---------- ready: plain checklist and four steps, no cards ----------
 o = [sec("ready")] + head("들어가기", "7강에서 이어서 해요", JP)
-done = [("hello-uv 노트북, 커널 .venv", "터미널과 Git 9강"), ("변수 이름 규칙, Restart", "터미널과 Git 10강"), ("f-string, 리스트, for, 튜플 꺼내 담기", "2강"), ("딕셔너리 menu[\"latte\"], None", "4강"), ("if, elif, else", "6강"), ("range, while, break", "7강")]
+done = [("hello-uv 노트북, 커널 .venv", "터미널과 Git 10강"), ("변수 이름 규칙, Restart", "터미널과 Git 11강"), ("f-string, 리스트, for, 튜플 꺼내 담기", "2강"), ("딕셔너리 menu[\"latte\"], None", "4강"), ("if, elif, else", "6강"), ("range, while, break", "7강")]
 for i, (a_, b_) in enumerate(done):
     o.append(f'<div{bi("rise", 1)}{DELAY(i * 90)} style="position:absolute;left:96px;top:{220 + i * 112}px;width:800px;height:100px;display:flex;flex-direction:row;gap:24px;align-items:center;border-bottom:2px solid {LINE}">'
              + f'<x-icon name="CheckCircle" style="width:44px;height:44px;color:{GR}"></x-icon>'
@@ -286,7 +286,7 @@ steps_ = [p(f"font-size:32px;color:{INK}", "VS Code로 hello-uv 폴더 열기"),
 for i, inner in enumerate(steps_):
     o.append(f'<div{bi("rise", 2)}{DELAY(90 + i * 90)} style="position:absolute;left:1000px;top:{320 + i * 112}px;width:824px;height:100px;display:flex;flex-direction:row;gap:20px;align-items:center;border-bottom:2px solid {LINE}">' + num(i + 1, JP, 36) + inner + '</div>')
 o.append(caption("기억이 안 나면 왼쪽에 적힌 챕터를 먼저 다시 봐요.", 920, 3))
-W("ready", o, "터미널과 Git 9강에서 만든 hello-uv 폴더를 VS Code로 열고, 1강부터 쓰던 basics.ipynb를 다시 열어요. 터미널과 Git 10강의 변수 이름 규칙은 함수 이름에도 그대로 써요. 2강의 f-string과 for, 튜플 꺼내 담기, 4강의 딕셔너리와 None, 6강의 if, 7강의 반복을 함수 안에서 그대로 써요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 셀 번호는 파트마다 [1]부터 다시 셌어요.")
+W("ready", o, "터미널과 Git 10강에서 만든 hello-uv 폴더를 VS Code로 열고, 1강부터 쓰던 basics.ipynb를 다시 열어요. 터미널과 Git 11강의 변수 이름 규칙은 함수 이름에도 그대로 써요. 2강의 f-string과 for, 튜플 꺼내 담기, 4강의 딕셔너리와 None, 6강의 if, 7강의 반복을 함수 안에서 그대로 써요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 셀 번호는 파트마다 [1]부터 다시 셌어요.")
 
 # ---------- part 1 ----------
 o = [sec("f-why")] + head(EB1, "같은 계산을 손님마다 복사하고 있어요", K1)
@@ -366,7 +366,7 @@ o.append(leader([(IND_X, 780), (IND_X, L2Y + LH(FSP) / 2 - 6)], GR, 2))
 o.append(p(f"position:absolute;left:{IND_X - 30:.0f}px;top:790px;font-size:30px;font-weight:700;color:{GR};white-space:nowrap", "4칸 들여쓴 줄이 함수 몸통이에요", bi("fade", 2) + DELAY(150)))
 o.append(tag(1080, 811, "이름은 하는 일로: calc_total, print_menu", GRAY, 3, 30, lead=False))
 o.append(caption("모양은 if, for와 같아요. 콜론 뒤 4칸 들여쓴 줄이 한 덩어리예요.", 930, 4))
-W("d-shape", o, "def 줄은 def, 이름, 괄호, 콜론, 들여쓴 몸통의 다섯 조각으로 읽어요. def는 함수를 만든다는 표시예요. hello는 함수 이름이고 터미널과 Git 10강에서 배운 변수 이름 규칙을 그대로 따라요. 괄호는 재료를 받는 칸인데 지금은 비어 있어요. 3파트에서 채워요. 줄 끝 콜론과 다음 줄 4칸 들여쓰기는 6강의 if, 2강의 for와 같아요. 함수 이름은 calc_total처럼 하는 일이 보이게 지으면 나중에 읽기 쉬워요.", ("p2", "정의와 호출"))
+W("d-shape", o, "def 줄은 def, 이름, 괄호, 콜론, 들여쓴 몸통의 다섯 조각으로 읽어요. def는 함수를 만든다는 표시예요. hello는 함수 이름이고 터미널과 Git 11강에서 배운 변수 이름 규칙을 그대로 따라요. 괄호는 재료를 받는 칸인데 지금은 비어 있어요. 3파트에서 채워요. 줄 끝 콜론과 다음 줄 4칸 들여쓰기는 6강의 if, 2강의 for와 같아요. 함수 이름은 calc_total처럼 하는 일이 보이게 지으면 나중에 읽기 쉬워요.", ("p2", "정의와 호출"))
 
 o = [sec("d-def")] + head(EB2, "정의만 하면 아무것도 찍히지 않아요", K2)
 T, FS, CW = 220, 40, 1000
@@ -543,7 +543,7 @@ RM = [e("def summary(prices):"), e("    return sum(prices), len(prices)"), "", e
 o += cell({"id": "c-r7", "raw": True, "lines": RM, "n": 7, "out": [f'({tok("16000", "t-16000")}, {tok("3", "t-3")})', e("16000 3")]}, 96, T, CW, FS, sel="c-r7")
 y0 = oy(T, 6, 0, FS)
 o.append(underline(1, 96 + 105, int(96 + 105 + tw("(16000, 3)", FS)), int(y0 + 28), K4))
-o.append(tag(int(96 + 105 + tw("(16000, 3)", FS) + 36), y0, "괄호로 묶인 튜플 하나로 와요 (13)", K4, 1, 30))
+o.append(tag(int(96 + 105 + tw("(16000, 3)", FS) + 36), y0, "괄호로 묶인 튜플 하나로 와요 (2강)", K4, 1, 30))
 VX2 = 1170
 o.append(var_box("v-total", "total", VX2, 230, K4, 370, 230, bi("rise", 2)))
 o.append(val(VX2, 230, 370, 230, "16000", INK, 2, "t-16000", 60))
@@ -648,7 +648,7 @@ o.append(tag(TX, BY + 32, "def 셀을 지워도 커널은 기억해요", OR, 3, 
 o.append(tag(TX, BY + 84, "Restart 뒤 위에서부터 실행하면 드러나요", OR, 3, 28, lead=False))
 o.append(cursor_off(4))
 o.append(caption("def 셀을 먼저 실행하고, 부르는 셀은 아래에 둬요.", 930, 4))
-W("t-name", o, "파이썬은 위에서부터 실행해서, def보다 먼저 부르면 그런 이름이 없다는 NameError가 나요. 첫 줄에서 welcome을 찾았는데 아직 def를 만나지 않았어요. 오류에서 셀이 멈춰서 아래 def도 실행되지 않았어요. 그래서 다음 셀에서 다시 불러도 같은 오류가 나요. 노트북에서는 def 셀을 지워도 커널이 함수를 기억하고 있어서 괜찮아 보이다가, 터미널과 Git 10강에서 배운 Restart 뒤에 위에서부터 실행하면 오류가 드러나요. 이 두 셀은 따로 띄운 새 커널에서 실행했어요." + REAL)
+W("t-name", o, "파이썬은 위에서부터 실행해서, def보다 먼저 부르면 그런 이름이 없다는 NameError가 나요. 첫 줄에서 welcome을 찾았는데 아직 def를 만나지 않았어요. 오류에서 셀이 멈춰서 아래 def도 실행되지 않았어요. 그래서 다음 셀에서 다시 불러도 같은 오류가 나요. 노트북에서는 def 셀을 지워도 커널이 함수를 기억하고 있어서 괜찮아 보이다가, 터미널과 Git 11강에서 배운 Restart 뒤에 위에서부터 실행하면 오류가 드러나요. 이 두 셀은 따로 띄운 새 커널에서 실행했어요." + REAL)
 
 # ---------- part 6 ----------
 o = [sec("x-total")] + head(EB6, "장바구니 총액을 함수로 만들어요", K6)
@@ -733,7 +733,7 @@ for i, (q, a_, cmd) in enumerate(tr):
              + p(f"{'font-family:' + MONO + ';font-size:28px;' if cmd.isascii() else 'font-size:28px;'}font-weight:700;color:{GR};white-space:nowrap", e(cmd)) + '</div>')
 o.append('</div>')
 o.append(caption("결과가 이상하면 함수 안에 print를 넣어 받은 값을 찍어 봐요.", 944, 2))
-W("trouble", o, "함수에서 자주 만나는 일곱 가지와 고치는 법이에요. 첫째 줄은 괄호를 빼서 함수를 실행하지 않은 경우예요. 둘째와 셋째 줄은 칸 수와 인자 수가 맞지 않아요. def 줄을 보고 칸을 세어 봐요. 넷째 줄은 노트북에서 셀 순서가 꼬였을 때 자주 나요. 다섯째와 여섯째 줄은 return이 빠진 함수예요. 마지막 줄은 오류 없이 줄이 빠지는 경우예요. 결과가 이상하면 함수 안에 print를 넣어 매개변수에 무엇이 들어왔는지 찍어 보면 원인이 보여요.", ("trouble", "정리"))
+W("trouble", o, "함수에서 자주 만나는 일곱 가지와 고치는 법이에요. 첫째 줄은 괄호를 빼서 함수를 실행하지 않은 경우예요. 둘째와 셋째 줄은 칸 수와 인자 수가 맞지 않아요. def 줄을 보고 칸을 세어 봐요. 넷째 줄은 노트북에서 셀 순서가 꼬였을 때 자주 나요. 다섯째와 여섯째 줄은 return이 빠진 함수예요. return이 if 안에만 있어도 조건이 False면 None이 돌아와요. 합계가 첫 값만 나오면 return이 for 안에 들어가 있지 않은지 들여쓰기를 봐요. 마지막 줄은 오류 없이 줄이 빠지는 경우예요. 결과가 이상하면 함수 안에 print를 넣어 매개변수에 무엇이 들어왔는지 찍어 보면 원인이 보여요.", ("trouble", "정리"))
 
 # cheatsheet: one annotated function instead of eight cards
 o = [sec("cheatsheet")]

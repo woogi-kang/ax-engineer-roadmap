@@ -6,7 +6,6 @@ LOG = RES["logs"]
 HOST = "localhost:3000"
 UIH = "127.0.0.1:4000/firestore/default/data/menus/"
 DEP = "The `credentials` option is deprecated."
-SHOT_AT = {}     # console shot -> slide id, for tools/out/pending_shots.json
 
 
 def tl(name):
@@ -43,11 +42,6 @@ def flag(x, y, text, color, order=None, size=24):
     """a small filled label (잘못된 예, 117 and the like)"""
     at = fade(order) if order else ""
     return p(f"position:absolute;left:{x}px;top:{y}px;padding:4px 16px;border-radius:8px;background:{color};color:#FFFFFF;font-size:{size}px;font-weight:900;white-space:nowrap", e(text), at)
-
-
-def console_shot(sid, x, y, w, h, shot, what, where, attrs=""):
-    SHOT_AT[shot] = sid
-    return cloudframe(x, y, w, h, shot, what, where, attrs)
 
 
 def clean(lines):
@@ -147,17 +141,21 @@ o.append(why("서버용과 브라우저용 SDK는 다른 패키지예요. 1강�
 W("min1", o, "먼저 패키지 두 개를 설치해요. firebase-admin은 서버에서 Firestore를 다루는 공식 도구, Admin SDK예요. 1강에서 설치한 firebase 패키지는 브라우저용 웹 SDK라서 이름도 하는 일도 달라요. server-only는 Supabase 2강에서 lib/db.ts에 붙였던 그 표시예요. 이 파일을 브라우저 쪽 코드가 불러오면 빌드를 멈춰 줘요. 설치하면 eslint 플러그인끼리 버전이 맞지 않는다는 경고가 길게 나오는데 오늘 일과는 상관없어요. 마지막 줄의 7 moderate severity vulnerabilities는 npm audit으로 따라가 보면 1강에서 개발용으로 설치한 firebase-tools가 쓰는 패키지들이에요. 배포하는 앱 코드에 들어가는 것은 아니에요. 버전은 찍은 날 기준이에요." + TERM)
 
 o = [sec("min2")] + head(P2, "서비스 계정 키 파일을 받아요", BL)
-o.append(console_shot("min2", 96, 196, 1000, 520, "console_service_account", "새 비공개 키를 만드는 화면",
-                      "Firebase 콘솔 › 프로젝트 설정 › 서비스 계정 › 새 비공개 키 생성 버튼과 확인 창의 키 생성 버튼이 보이게 찍어요"))
+o.append(steps_card(96, 196, 960, 620, "콘솔에서 누르는 순서", [
+    (f"{ui('Settings')}(설정) > {ui('Service accounts')}(서비스 계정) 탭을 열어요", None),
+    (f"{ui('Generate New Private Key')}(새 비공개 키 생성)를 눌러요", None),
+    (f"확인 창에서 {ui('Generate Key')}(키 생성)를 눌러요", None),
+    ("내려받은 JSON 파일을 열어 오른쪽 세 칸을 찾아요", None)],
+    ("메뉴가 안 보이면 공식 문서의 링크 주소로 바로 열어요", "console.firebase.google.com/project/_/settings/serviceaccounts/adminsdk"), FSC, 30))
 kj = ["{", '  "project_id": "demo-next-cafe",', '  "private_key": "-----BEGIN PRIVATE KEY-----\\nMIIE…",', '  "client_email": "firebase-adminsdk@demo-next-cafe.iam.gserviceaccount.com",', "  …", "}"]
-fk = ted(1140, 196, 684, kj, "demo-next-cafe-….json", 18, path="받은 키 파일 (연습용 값)", clip=True)
+fk = ted(1096, 196, 728, kj, "demo-next-cafe-….json", 18, path="받은 키 파일 (연습용 값)", clip=True)
 o.append(up(fk.html(), 1))
 o.append(fk.tint(2, 1, 3, KEYC, 0.28))
-o.append(tag(1140, fk.top + fk.h + 40, "오늘 쓰는 칸은 이 셋이에요. 다른 칸은 줄였어요", KEYC, 2, 26, False, w=684))
-o.append(say(1140, 560, 684, "이 파일 하나로 프로젝트의 모든 데이터를 읽고 써요", ERRC, 28, 3))
-o.append(say(1140, 660, 684, "저장소에 올리지 않아요. 세 값을 .env.local로 옮기고 파일은 안전한 곳에 둬요", INK, 26, 4, 400))
+o.append(tag(1096, fk.top + fk.h + 40, "오늘 쓰는 칸은 이 셋이에요. 다른 칸은 줄였어요", KEYC, 2, 26, False, w=728))
+o.append(say(1096, 590, 728, "이 파일 하나로 프로젝트의 모든 데이터를 읽고 써요", ERRC, 28, 3))
+o.append(say(1096, 680, 728, "저장소에 올리지 않아요. 세 값을 .env.local로 옮기고 파일은 안전한 곳에 둬요", INK, 26, 4, 400))
 o.append(why("키 파일은 비밀번호와 같아요. 코드 폴더 밖에 두면 git에 실수로 올라가지 않아요", 5))
-W("min2", o, "Admin SDK는 서비스 계정이라는 서버용 계정으로 Firebase에 들어가요. 키는 Firebase 콘솔에서 받아요. 프로젝트 설정의 서비스 계정 탭에서 새 비공개 키 생성을 누르고, 확인 창에서 키 생성을 누르면 JSON 파일이 하나 내려와요. 왼쪽 자리는 콘솔 화면을 찍어 넣을 곳이에요. 실제 프로젝트가 있어야 찍을 수 있어서 비워 뒀어요. 오른쪽은 파일 모양이에요. 오늘 쓰는 칸은 project_id, private_key, client_email 셋이에요. 값은 에뮬레이터 연습용으로 만든 가짜이고 키는 가렸어요. Firebase 문서는 이 파일을 안전하게 보관하라고 하고, 새어 나가면 남이 이 프로젝트의 사용자인 척할 수도 있다고 적어 둬요. 그래서 저장소에 올리지 않고, 세 값만 .env.local로 옮겨요. 문서 내용은 firebase.google.com/docs/admin/setup을 2026년 12월에 본 기준이에요.")
+W("min2", o, "Admin SDK는 서비스 계정이라는 서버용 계정으로 Firebase에 들어가요. 키는 Firebase 콘솔에서 받아요. 설정의 서비스 계정 탭에서 새 비공개 키 생성을 누르고, 확인 창에서 키 생성을 누르면 JSON 파일이 하나 내려와요. 왼쪽 칸에는 영문 콘솔의 이름과 한국어 문서의 이름을 나란히 적었어요. 메뉴가 안 보이면 칸 아래의 주소로 열어요. 오른쪽은 파일 모양이에요. 오늘 쓰는 칸은 project_id, private_key, client_email 셋이에요. 값은 에뮬레이터 연습용으로 만든 가짜이고 키는 가렸어요. Firebase 문서는 이 파일을 안전하게 보관하라고 하고, 새어 나가면 남이 이 프로젝트의 사용자인 척할 수도 있다고 적어 둬요. 그래서 저장소에 올리지 않고, 세 값만 .env.local로 옮겨요. 누르는 순서와 문서 내용은 firebase.google.com/docs/admin/setup을 2026-12-23에 본 기준이에요.")
 
 o = [sec("min3")] + head(P2, "세 값을 .env.local에 옮겨요", BL)
 ex = ed("f118", ".env.example", 96, 196, 1100, 22, 14, 20)
@@ -527,15 +525,21 @@ W("er6", o, "seed 스크립트를 그냥 node scripts/seed-menus.mjs로 돌리�
 # Part 6: real world
 # =====================================================================================================================
 o = [sec("rt1")] + head(P6, "Vercel에도 세 값을 넣어요", GR)
-o.append(console_shot("rt1", 96, 184, 1000, 560, "vercel_env_firebase", "Vercel 환경 변수 화면",
-                      "Vercel › 프로젝트 › Settings › Environment Variables에 FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL, FIREBASE_PRIVATE_KEY를 더한 모습. 값은 가려서 찍어요"))
-KS = f'<span style="font-family:{SANS};font-size:22px">'
+o.append(steps_card(96, 184, 1000, 586, "Vercel에서 넣는 순서", [
+    ("Vercel 대시보드에서 next-cafe 프로젝트를 골라요", None),
+    (f"사이드바에서 {ui('Environment Variables')}를 눌러요", None),
+    (f"종류는 {ui('Secret')}으로 둬요", "저장한 뒤에는 값을 다시 볼 수 없어요. 고칠 때는 새 값을 넣어요"),
+    ("이름과 값에 오른쪽 위의 세 가지를 하나씩 적어요", None),
+    (f"쓸 환경을 골라요. 손님이 보는 주소는 {ui('Production')}이에요", None),
+    (f"{ui('Save')}를 눌러요", None)],
+    ("넣은 값은 다음 배포부터 들어가요", None), FSC))
+KS = f'<span style="font-family:{SANS};font-size:24px">'
 for k, (t_, c) in enumerate([("FIREBASE_PROJECT_ID", KEYC), ("FIREBASE_CLIENT_EMAIL", KEYC), ("FIREBASE_PRIVATE_KEY", KEYC),
                              (f"FIRESTORE_EMULATOR_HOST {KS}넣지 않아요</span>", ERRC), (f"NEXT_PUBLIC_FIREBASE_EMULATOR {KS}넣지 않아요</span>", ERRC)]):
-    o.append(chip(1140, 200 + k * 92, t_, c, fade(k + 1), 21))
+    o.append(chip(1140, 200 + k * 92, t_, c, fade(k + 1), 24))
 o.append(say(1140, 680, 684, "에뮬레이터 값이 남아 있으면 배포한 서버도 127.0.0.1을 찾아가요", INK, 26, 6))
 o.append(caption(790, "배포는 4강에서 관리자 확인을 넣은 뒤에 해요. 지금은 누구나 /admin에서 메뉴를 바꿀 수 있어요", 7, INK, 28))
-W("rt1", o, "배포한 앱도 같은 값이 필요해요. 다만 배포는 4강에서 관리자 확인을 넣은 뒤에 해요. 지금 올리면 주소를 아는 사람 누구나 /admin에서 메뉴를 더하고 지울 수 있어요. 오늘은 무엇을 넣을지만 봐요. Next.js 10강에서 한 것처럼 Vercel 프로젝트의 Settings, Environment Variables에 FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL, FIREBASE_PRIVATE_KEY를 더해요. 값은 실제 Firebase 프로젝트에서 받은 키 파일에서 옮겨요. 오늘 쓴 가짜 키는 에뮬레이터에서만 통해요. FIRESTORE_EMULATOR_HOST와 1강의 NEXT_PUBLIC_FIREBASE_EMULATOR는 넣지 않아요. 남아 있으면 배포한 서버가 있지도 않은 에뮬레이터를 찾아가요. private_key는 여러 줄이라 붙여 넣는 방법에 따라 줄바꿈이 다르게 들어갈 수 있는데, admin.ts의 replace가 \\n 글자도 받아 주니 걱정을 덜어요. 왼쪽 자리는 Vercel 화면을 찍어 넣을 곳이에요. 실제 계정이 있어야 찍을 수 있어서 비워 뒀어요.")
+W("rt1", o, "배포한 앱도 같은 값이 필요해요. 다만 배포는 4강에서 관리자 확인을 넣은 뒤에 해요. 지금 올리면 주소를 아는 사람 누구나 /admin에서 메뉴를 더하고 지울 수 있어요. 오늘은 무엇을 넣을지만 봐요. Next.js 10강에서 한 것처럼 Vercel 프로젝트의 Environment Variables에 FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL, FIREBASE_PRIVATE_KEY를 더해요. 종류는 Config와 Secret 둘이에요. Secret으로 저장하면 값을 다시 볼 수 없어서 비공개 키에 맞아요. 저장한 값은 다음 배포부터 들어가요. 값은 실제 Firebase 프로젝트에서 받은 키 파일에서 옮겨요. 오늘 쓴 가짜 키는 에뮬레이터에서만 통해요. FIRESTORE_EMULATOR_HOST와 1강의 NEXT_PUBLIC_FIREBASE_EMULATOR는 넣지 않아요. 남아 있으면 배포한 서버가 있지도 않은 에뮬레이터를 찾아가요. private_key는 여러 줄이라 붙여 넣는 방법에 따라 줄바꿈이 다르게 들어갈 수 있는데, admin.ts의 replace가 \\n 글자도 받아 주니 걱정을 덜어요. 누르는 순서는 vercel.com/docs/environment-variables/managing-environment-variables를 2026-12-23에 보고 적었어요.")
 
 o = [sec("rt2")] + head(P6, "next build도 Firestore를 읽어요", GR)
 rows = [("cmd", "npm run build")] + [("dim", bo[k0 - 1]), ("ok", bo[k0]), ("ok", bo[k0 + 2]), ("dim", "…")] + \

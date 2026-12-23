@@ -184,13 +184,15 @@ def answer(conn, question: str) -> tuple[Answer, list[str]]:
         model=MODEL,
         messages=[{"role": "user", "content": build_prompt(question, rows)}],
         format=Answer.model_json_schema(),
-        options={"temperature": 0, "seed": 7},
+        options={"temperature": 0, "seed": 7, "num_predict": 500},
     )
+    if response.done_reason == "length":
+        return Answer(answer=NOT_FOUND, sources=[]), ["답이 끝나지 않아 500토큰에서 잘랐어요"]
     result = Answer.model_validate_json(response.message.content)
     given = [f"{source}#{no}" for source, no, content, distance in rows]
     return result, check(result, given)'''
 o = d.page("schema", "3. 답과 출처 받기", "Answer 모델 하나로 답과 출처를 같이 받아요")
-c = Code(96, 196, 1728, ANS, title="rag.py", fs=26, sid="schema")
+c = Code(96, 196, 1728, ANS, title="rag.py", fs=24, sid="schema")
 o.append(c.html())
 o.append(c.tag(1, 1, "손님에게 할 말", A))
 o.append(c.tag(1, 2, "답에 쓴 <doc> id 목록", SRC))
@@ -199,7 +201,7 @@ o.append(c.tag(2, c.find("format="), "이 두 칸짜리 JSON으로만 답하게 
 o.append(c.band(3, c.find("given ="), c.find("given ="), SRC, 0.3))
 o.append(c.tag(3, c.find("given ="), "넘겨준 이름 목록", SRC))
 o.append(why("답과 출처를 한 번에 칸으로 받아야 코드가 출처만 따로 꺼내 확인해요", 4))
-d.save("schema", o, "LLM API와 프롬프팅 5강의 구조화 출력을 그대로 써요. Answer 모델에 answer와 sources 두 칸을 두었어요. answer는 손님에게 할 말 한두 문장, sources는 답에 쓴 doc의 id 목록이에요. format에 이 모델의 JSON 스키마를 넘기면 모델은 두 칸짜리 JSON으로만 답해요. temperature 0과 seed 7은 같은 질문에 같은 답이 오게 고정한 거예요. 마지막 두 줄에서 search()가 준 조각 이름 목록 given을 만들어 check()에 같이 넘겨요." + RUNN, part=("p3", "답과 출처 받기"))
+d.save("schema", o, "LLM API와 프롬프팅 5강의 구조화 출력을 그대로 써요. Answer 모델에 answer와 sources 두 칸을 두었어요. answer는 손님에게 할 말 한두 문장, sources는 답에 쓴 doc의 id 목록이에요. format에 이 모델의 JSON 스키마를 넘기면 모델은 두 칸짜리 JSON으로만 답해요. temperature 0과 seed 7은 같은 질문에 같은 답이 오게 고정한 거예요. num_predict 500은 모델이 같은 글자를 끝없이 되풀이할 때를 막아요. 길이에서 잘린 답이면 없음 문장으로 바꾸고 확인할 일로 남겨요. 마지막 두 줄에서 search()가 준 조각 이름 목록 given을 만들어 check()에 같이 넘겨요." + RUNN, part=("p3", "답과 출처 받기"))
 
 o = d.page("raw", "3. 답과 출처 받기", "모델이 보낸 건 JSON 글자 한 줄이에요")
 r6 = O("149-06").split("\n")

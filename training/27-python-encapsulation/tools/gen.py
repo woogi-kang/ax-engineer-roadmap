@@ -428,7 +428,7 @@ for i, inner in enumerate(steps_):
     o.append(f'<div style="position:absolute;left:1000px;top:{352 + i * 120}px;width:824px;height:104px;display:flex;flex-direction:row;align-items:center;gap:18px">' + num(i + 1, JP, 40) + inner + '</div>')
 o.append('</div>')
 o.append(caption("기억이 안 나면 왼쪽에 적힌 챕터를 먼저 다시 봐요.", 900, 3))
-W("ready", o, "터미널과 Git 9강에서 만든 hello-uv 폴더를 VS Code로 열고 basics.ipynb를 다시 열어요. 13강의 도장 카드에서 이어서 해요. 메서드 안에서 if로 값을 막는 건 14강에서, 상속과 super는 15강에서 배웠어요. 3파트에서 객체 속을 딕셔너리로 들여다보니 4강의 딕셔너리 모양도 떠올려 두세요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요.")
+W("ready", o, "터미널과 Git 10강에서 만든 hello-uv 폴더를 VS Code로 열고 basics.ipynb를 다시 열어요. 13강의 도장 카드에서 이어서 해요. 메서드 안에서 if로 값을 막는 건 14강에서, 상속과 super는 15강에서 배웠어요. 3파트에서 객체 속을 딕셔너리로 들여다보니 4강의 딕셔너리 모양도 떠올려 두세요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요.")
 
 # ---------- part 1 ----------
 o = [sec("w-why")] + head(EB1, "도장 수를 밖에서 아무 값으로나 바꿀 수 있어요", K1)

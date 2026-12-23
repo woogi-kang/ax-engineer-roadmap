@@ -276,6 +276,7 @@ ORDER BY 누적결제 DESC, member_id;
 | `aggregate functions are not allowed in WHERE` | `WHERE`에 `COUNT`, `SUM`을 적었어요 | 그 조건을 `GROUP BY` 뒤 `HAVING`으로 옮겨요 |
 | `column "누적신청" does not exist` | `HAVING`에 AS 이름을 적었어요 | `HAVING COUNT(*) >= 18`처럼 함수를 다시 적어요 |
 | `function sum(character varying) does not exist` | 글자 열을 `SUM`, `AVG`에 넣었어요 | 숫자 열인지 확인해요. 글자 열은 `COUNT`, `MIN`, `MAX`만 돼요 |
+| 맨 아래에 `:`나 `(END)`만 보이고 SQL이 안 쳐져요 | 결과가 창보다 넓거나 길어서 psql이 `less` 화면으로 열었어요 | `q`를 누르면 `shop_demo=#`로 돌아와요. 먼저 `\pset pager off`를 쳐 두면 이 화면이 안 나와요 |
 | 평균이 생각보다 낮아요 | 취소한 0원까지 개수에 들어갔어요 | `WHERE status <> '취소'`로 먼저 걸러요 |
 | `SUM` 결과가 빈칸이에요 | `WHERE`로 고른 줄이 하나도 없어요 | `WHERE` 조건을 확인해요. 그때 `COUNT(*)`는 0이에요 |
 | `GROUP BY` 결과 순서가 실행할 때마다 달라요 | 묶음 순서는 정해져 있지 않아요 | `ORDER BY`를 붙여요 |

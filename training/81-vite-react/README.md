@@ -34,7 +34,7 @@
 | 들어가기 | 1~3 | 표지, 순서, Node 26과 홈 폴더에서 시작하기 |
 | 1 · 왜 필요한가 | 4~5 | `script`로 부른 `App.tsx`가 첫 줄에서 멈추는 장면, Vite가 번역해서 보내는 큰 그림 |
 | 2 · 만들기 명령과 선택 화면 | 6~15 | 명령 네 줄, 다섯 조각 읽기, `--`를 빼면 생기는 일, `react-ts`의 뜻, 처음 한 번 묻는 `Ok to proceed?`, 선택 화면 읽기, 질문 세 개, `Done. Now run:`과 만들어진 폴더 |
-| 3 · 설치하고 켜기 | 16~21 | `package.json`, `npm install`과 `node_modules`, `npm run dev`와 localhost:5173, 저장하면 바로 바뀌는 HMR, `Ctrl+C`로 끄기, 터미널과 Git 9강의 uv와 비교 |
+| 3 · 설치하고 켜기 | 16~21 | `package.json`, `npm install`과 `node_modules`, `npm run dev`와 localhost:5173, 저장하면 바로 바뀌는 HMR, `Ctrl+C`로 끄기, 터미널과 Git 10강의 uv와 비교 |
 | 4 · Oxlint와 ESLint | 22~25 | 린터가 하는 일, 같은 실수를 두 검사기로, 비교표, 설정 파일 |
 | 5 · 오류와 함정 | 26~29 | 홈 폴더에서 `npm run dev`, `npm install` 전에 켜기, 같은 이름으로 또 만들기, 서버 두 개 |
 | 6 · 실제 상황 | 30~32 | 친구 프로젝트 받기, 질문 없이 한 번에 만들기, 다음 날 다시 켜기 |
@@ -106,10 +106,11 @@ create-vite v9.4.0
   npm run dev
 ```
 
-### 2. 부품 받기
+### 2. 폴더를 열고 부품 받기
+
+VS Code에서 File > Open Folder로 홈 폴더 안의 `my-cafe`를 열어요. 창이 바뀌면 Terminal > New Terminal로 터미널을 새로 열어요. 이 터미널은 `my-cafe` 폴더에서 시작해요. 폴더를 열지 않고 홈 폴더에 있던 터미널을 이어 쓴다면 `cd my-cafe`를 먼저 쳐요.
 
 ```bash
-cd my-cafe
 npm install
 ```
 
@@ -169,7 +170,7 @@ Found 1 warning and 0 errors.
 | 명령 | 하는 일 |
 | --- | --- |
 | `npm create vite@latest my-cafe -- --template react-ts` | React와 TypeScript 틀로 `my-cafe` 프로젝트 만들기 |
-| `npm create vite@latest admin-page -- --template react-ts --no-interactive` | 질문 없이 기본값으로 한 번에 만들기 |
+| `npm create vite@latest admin-page -- --template react-ts --no-interactive` | 질문 없이 한 번에 만들기 (Oxlint, No, No로 답한 것과 같아요) |
 | `cd my-cafe` | 만든 프로젝트 폴더로 들어가기 |
 | `npm install` | `package.json` 목록대로 부품을 `node_modules`에 받기 |
 | `npm run dev` | 개발 서버 켜기 (`http://localhost:5173/`) |
@@ -182,7 +183,7 @@ Found 1 warning and 0 errors.
 | --- | --- | --- |
 | `Select a framework:`부터 물어요 | `--`를 빼서 `--template`을 npm이 가져갔어요 | `Ctrl+C`로 멈추고 `--`를 넣어 다시 쳐요 |
 | `npm error enoent Could not read package.json` | 프로젝트 폴더 밖(홈 폴더 등)에서 쳤어요 | `cd my-cafe` 뒤 다시 쳐요 |
-| `sh: vite: command not found` (리눅스는 `sh: 1: vite: not found`) | `npm install`을 하지 않아 `node_modules`가 없어요 | `npm install` 뒤 `npm run dev` |
+| `sh: vite: command not found` (리눅스는 `sh: 1: vite: not found`, Windows는 `'vite' is not recognized as an internal or external command`) | `npm install`을 하지 않아 `node_modules`가 없어요 | `npm install` 뒤 `npm run dev` |
 | `Target directory "my-cafe" is not empty.` | 같은 이름의 폴더가 이미 있어요 | Cancel operation을 고르고 다른 이름으로 만들어요 |
 | `Port 5173 is in use, trying another one...` | 다른 프로젝트의 서버가 5173번을 쓰고 있어요 | 터미널에 나온 새 주소(5174)로 열거나 안 쓰는 서버를 꺼요 |
 | `Found another Vite dev process for this project` | 같은 프로젝트에서 서버를 또 켰어요 | 먼저 켠 터미널을 찾아 써요 |
@@ -209,7 +210,7 @@ vite-react-slides.pdf    슬라이드 PDF
 
 - 터미널 줄은 `HOME=/Users/haneul`로 실제로 친 명령의 출력(색 포함)이고, 터미널 창과 VS Code 편집기는 그 출력으로 그린 그림이에요. npm 캐시는 `/tmp`에 두고 돌려서, 26쪽 로그 경로만 npm 기본값(`~/.npm`)으로 바꿔 적었어요.
 - `npm install` 전 오류는 리눅스에서 실행해서 `sh: 1: vite: not found`로 나와요. Mac 문구는 노트와 문제 해결 표에 적었어요.
-- - Oxlint는 AI 에이전트 환경 변수가 있으면 짧은 출력으로 바뀌어서, `demo.py`가 그런 변수를 지우고 실행해요.
+- Oxlint는 AI 에이전트 환경 변수가 있으면 짧은 출력으로 바뀌어서, `demo.py`가 그런 변수를 지우고 실행해요.
 - Oxlint 규칙 수(885개 넘게)와 "50~100배 빠름"은 oxc.rs의 Oxlint 문서(2026-12 확인)에서 옮겼어요. 검사 시간은 `node_modules/.bin`의 oxlint와 eslint를 다섯 번씩 돌려 가장 짧은 값이에요.
 - 이 챕터는 `index.html`에서 `main.tsx`, `App.tsx`로 이어지는 흐름과 파일마다의 역할, `npm run build`와 `dist`를 다루지 않아요(3강). nvm, `npm init`, `package.json` 기초, `.gitignore`의 `node_modules`는 1강에서 다뤄요.
 

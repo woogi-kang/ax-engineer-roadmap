@@ -1,12 +1,12 @@
-# 터미널과 Git 10강 · Jupyter 노트북 사용하기
+# 터미널과 Git 11강 · Jupyter 노트북 사용하기
 
-> 9강에서 VS Code에 Jupyter를 연결하고 첫 셀을 실행했어요. 이번 챕터는 노트북을 손에 익혀요. 셀을 실행하는 키 세 가지, 실행 번호 읽는 법, Restart와 Run All, 명령 모드와 편집 모드를 차례로 봐요. 변수 이름 규칙과 컨벤션(표기법)은 마크다운 셀에, 기본 자료형은 코드 셀에 정리하고 `type()`으로 확인해요. 마지막에 Windows와 Mac 단축키를 한 표로 모았어요.
+> 10강에서 VS Code에 Jupyter를 연결하고 첫 셀을 실행했어요. 이번 챕터는 노트북을 손에 익혀요. 셀을 실행하는 키 세 가지, 실행 번호 읽는 법, Restart와 Run All, 명령 모드와 편집 모드를 차례로 봐요. 변수 이름 규칙과 컨벤션(표기법)은 마크다운 셀에, 기본 자료형은 코드 셀에 정리하고 `type()`으로 확인해요. 마지막에 Windows와 Mac 단축키를 한 표로 모았어요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/10-vscode-jupyter/vscode-jupyter-slides.html) · [PDF 받기](https://axroadmap.com/decks/10-vscode-jupyter/vscode-jupyter-slides.pdf) | [터미널과 Git 9강 · 파이썬 개발 환경 만들기 (uv)](../09-python-uv) | [터미널과 Git 11강 · GitHub CLI 사용하기](../11-gh-cli) |
+| [브라우저로 열기](https://axroadmap.com/decks/10-vscode-jupyter/vscode-jupyter-slides.html) · [PDF 받기](https://axroadmap.com/decks/10-vscode-jupyter/vscode-jupyter-slides.pdf) | [터미널과 Git 10강 · 파이썬 개발 환경 만들기 (uv)](../09-python-uv) | [터미널과 Git 12강 · GitHub CLI 사용하기](../11-gh-cli) |
 
 <!-- /curriculum:top -->
 
@@ -24,9 +24,9 @@
 
 ## 시작하기 전에
 
-9강의 7파트를 먼저 끝내요. 이 챕터는 그 위에서 시작해요.
+10강의 7파트를 먼저 끝내요. 이 챕터는 그 위에서 시작해요.
 
-| 할 일 | 9강 슬라이드 |
+| 할 일 | 10강 슬라이드 |
 | --- | :---: |
 | VS Code에 Python, Jupyter 확장(Microsoft) 설치 | 25쪽 |
 | `uv add --dev ipykernel`로 커널 넣기 | 26쪽 |
@@ -36,7 +36,7 @@
 
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
-| 들어가기 | 1–6 | 표지, 오늘의 순서, 파일 실행과 노트북의 차이, 셀과 커널 큰 그림, 9강에서 한 준비와 새 노트북 만들기, 첫 실행(`Shift+Enter`) |
+| 들어가기 | 1–6 | 표지, 오늘의 순서, 파일 실행과 노트북의 차이, 셀과 커널 큰 그림, 10강에서 한 준비와 새 노트북 만들기, 첫 실행(`Shift+Enter`) |
 | 1. 노트북 화면 읽기 | 7–8 | 화면의 다섯 곳, 코드 셀과 마크다운 셀 |
 | 2. 셀 실행하기 | 9–14 | `Ctrl+Enter`, `Alt+Enter`, 실행 번호와 커널이 기억하는 값, 같은 셀 다시 실행, Restart와 Run All, 위쪽 버튼 |
 | 3. 명령 모드와 편집 모드 | 15–20 | 두 모드와 `Esc`·`Enter`, 키로만 셀 만들기(네 장), 명령 모드 글자 키 |
@@ -128,7 +128,7 @@ Mac의 실행 키는 Cmd가 아니라 control이에요. VS Code 기본 설정이
 
 ### 1. 노트북 열기
 
-VS Code에서 File > Open Folder로 9강의 `hello-uv` 폴더 자체를 열어요. 9강에서 만든 `notebook.ipynb`를 열고 오른쪽 위 커널이 `.venv`인지 봐요. 새로 만들 땐 명령 팔레트(`Ctrl+Shift+P`, Mac `Cmd+Shift+P`)에서 `Create: New Jupyter Notebook`을 골라요.
+VS Code에서 File > Open Folder로 10강의 `hello-uv` 폴더 자체를 열어요. 10강에서 만든 `notebook.ipynb`를 열고 오른쪽 위 커널이 `.venv`인지 봐요. 새로 만들 땐 명령 팔레트(`Ctrl+Shift+P`, Mac `Cmd+Shift+P`)에서 `Create: New Jupyter Notebook`을 골라요.
 
 ### 2. 실행 키 세 가지
 
@@ -253,7 +253,7 @@ print(type(grade_type))   # <class 'list'>
 | 셀이 끝나지 않고 계속 돌아요 | 위쪽 Interrupt로 멈춰요 |
 | Mac에서 `Cmd+Enter`로 실행이 안 돼요 | Mac 실행 키는 `control+Enter`예요 |
 | 대괄호 숫자가 뒤죽박죽이에요 | 누른 순서대로 실행했어요. Restart 뒤 Run All |
-| 셀에서 `ModuleNotFoundError` | 커널이 `.venv`가 아니에요. 9강의 문제 해결 표를 봐요 |
+| 셀에서 `ModuleNotFoundError` | 커널이 `.venv`가 아니에요. 10강의 문제 해결 표를 봐요 |
 | ipykernel을 설치하라는 알림이 떠요 | Install 대신 터미널에서 `uv add --dev ipykernel` (09) |
 
 ## 강사용
@@ -294,6 +294,6 @@ node ../tools/export.js slides vscode-jupyter-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 터미널과 Git 9강 · 파이썬 개발 환경 만들기 (uv)](../09-python-uv) · [커리큘럼](../README.md) · [다음: 터미널과 Git 11강 · GitHub CLI 사용하기 →](../11-gh-cli)
+[← 이전: 터미널과 Git 10강 · 파이썬 개발 환경 만들기 (uv)](../09-python-uv) · [커리큘럼](../README.md) · [다음: 터미널과 Git 12강 · GitHub CLI 사용하기 →](../11-gh-cli)
 
 <!-- /curriculum:nav -->

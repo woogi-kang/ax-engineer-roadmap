@@ -22,7 +22,7 @@
 ## 시작하기 전에
 
 - 2강의 끝 상태를 써요. `~/next-cafe`에 웹 SDK(`firebase`), Admin SDK(`firebase-admin`), `lib/firebase/client.ts`, `lib/firebase/admin.ts`, `menus` 컬렉션, `firestore.rules`, `firebase.json`이 있어요. 주문은 아직 `data/orders.json`에 있어요.
-- 2강 폴더가 없으면 [1강 실습 0](../117-firebase-intro)처럼 새 앱을 만들고, 그 강의의 시작 파일 대신 이 강의의 [시작 파일](./start/)을 받아 `unzip -o ~/Downloads/119-firebase-auth-start.zip -d ~/next-cafe`로 덮어써요. 그다음 1강 실습 2와 2강 실습 2의 설치를 하고, 1강 실습 5의 `.env.local` 다섯 줄을 넣고, `node scripts/make-demo-key.mjs`로 연습용 키를 만들어요.
+- 2강 폴더가 없으면 [1강 실습 0](../117-firebase-intro)처럼 새 앱을 만들고, 그 강의의 시작 파일 대신 이 강의의 [시작 파일](./start/)을 받아 `unzip -o ~/Downloads/119-firebase-auth-start.zip -d ~/next-cafe`로 덮어써요. Windows에서 `unzip: command not found`가 나오면 `unzip -o`를 `/c/Windows/System32/tar.exe -xf`로, `-d`를 `-C`로 바꿔 쳐요. 그다음 1강 실습 2와 2강 실습 2의 설치를 하고, 1강 실습 5의 `.env.local` 다섯 줄을 넣고, `node scripts/make-demo-key.mjs`로 연습용 키를 만들어요.
 - 이번 강의를 마친 모양은 [완성 파일](../120-firebase-realtime/start/)에 있어요. 실습에는 새로 배우는 줄만 싣고, 파일 이름에 전체 코드 링크를 달았어요. 새 파일은 링크를 열어 통째로 옮기고, 있던 파일은 달라진 줄만 고쳐요.
 - 새로 설치할 패키지는 없어요. 로그인은 이미 설치한 `firebase`의 `firebase/auth`, 서버 쪽은 `firebase-admin`의 `firebase-admin/auth`를 써요.
 - Firebase Emulator Suite를 1강, 2강처럼 써요. 끄면 메뉴와 계정, 주문이 모두 사라지니 실습이 끝날 때까지 켜 둬요. 새로 켰으면 `scripts/seed-menus.mjs`로 메뉴를 다시 넣고, 계정도 다시 가입해요.
@@ -97,7 +97,7 @@ npm run dev
 
 ### 2. 로그인 방법 켜기와 에뮬레이터
 
-클라우드 프로젝트라면 Firebase 콘솔의 Security > Authentication([TK: 콘솔의 한국어 메뉴 이름])에서 Sign-in method 탭을 열고, Email/Password와 Google을 각각 켜고 저장해요. 메뉴 이름은 2026-12-23에 [공식 문서](https://firebase.google.com/docs/auth/web/password-auth)로 확인했어요. 연습은 에뮬레이터로 해요. `firebase.json`의 `emulators`에는 1강부터 `auth` 9099번이 있어서, 실습 1에서 켠 터미널의 표에 Authentication `127.0.0.1:9099` 줄이 이미 있어요. 에뮬레이터는 콘솔 설정 없이 이메일 가입을 바로 받아요.
+클라우드 프로젝트라면 Firebase 콘솔의 Security > Authentication에서 Sign-in method 탭을 열고, Email/password와 Google을 각각 켜고 Save를 눌러요. 메뉴 이름은 2026-12-23에 [공식 문서](https://firebase.google.com/docs/auth/web/password-auth)로 확인했어요. 메뉴가 한국어라 찾기 어려우면 문서가 쓰는 주소 `https://console.firebase.google.com/project/_/authentication/providers`로 바로 열어요. 연습은 에뮬레이터로 해요. `firebase.json`의 `emulators`에는 1강부터 `auth` 9099번이 있어서, 실습 1에서 켠 터미널의 표에 Authentication `127.0.0.1:9099` 줄이 이미 있어요. 에뮬레이터는 콘솔 설정 없이 이메일 가입을 바로 받아요.
 
 ### 3. 브라우저와 서버에 Auth 만들기
 

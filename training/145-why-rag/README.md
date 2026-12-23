@@ -256,7 +256,7 @@ uv run --with ollama tools/gen_responses.py
 python3 ../tools/fill_llm_responses.py 145-why-rag
 ```
 
-슬라이드에만 쓰는 출력(영업시간 질문 두 방법, `points.md` 하나만 붙이기, 매뉴얼 열 벌의 컨텍스트 오류, `keyword.py` 이름 오류)은 `tools/gen_slides_extra.py`가 `tools/out/145-03.txt`~`145-06.txt`로 받아요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
+슬라이드에만 쓰는 출력(영업시간 질문 두 방법, `points.md` 하나만 붙이기, 매뉴얼 열 벌의 컨텍스트 오류, `keyword.py` 이름 오류)은 `tools/gen_slides_extra.py`가 `tools/out/145-03.txt`~`145-06.txt`로 받아요. 145-05는 창 크기가 다른 컴퓨터에서도 같은 오류가 나게 그 요청에만 `num_ctx`를 4096으로 줘요. 2026-12-23에 기본 창이 32768인 M1 Max에서도 같은 오류(7740토큰, 4096토큰)를 받았어요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
 
 ```bash
 uv run --with ollama tools/gen_slides_extra.py

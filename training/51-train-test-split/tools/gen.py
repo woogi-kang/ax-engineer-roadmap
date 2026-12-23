@@ -622,7 +622,7 @@ for i, (n_, c_, d, folder) in enumerate(tree):
 o.append(tag(TX + 112 + 32 * 0.6 * 10 + 40, 290 + 3 * 76 + 32, "6파트에서 써요", GRAY, 2, 26))
 o.append(tag(TX + 56 + 32 * 0.6 * 11 + 40, 290 + 4 * 76 + 32, "3강 노트북", GRAY, 2, 26))
 o.append(tag(TX + 56 + 32 * 0.6 * 11 + 40, 290 + 5 * 76 + 32, "오늘 노트북", JP, 2, 26))
-o.append(caption("scikit-learn이 dependencies에 있으면 준비 끝이에요. 커널은 .venv를 골라요(터미널과 Git 10강).", 930, 3))
+o.append(caption("scikit-learn이 dependencies에 있으면 준비 끝이에요. 커널은 .venv를 골라요(터미널과 Git 11강).", 930, 3))
 W("setup", o, "데이터 분석 1강부터 쓰는 ml-basics 프로젝트를 그대로 써요. 오늘 쓰는 train_test_split과 StandardScaler는 1강에서 넣은 scikit-learn 안에 들어 있어요. 그래서 새로 설치할 건 없어요. pyproject.toml에 scikit-learn이 없으면 uv add scikit-learn으로 넣어요. VS Code에서 split.ipynb를 새로 만들고 커널은 .venv로 골라요. datasets 폴더의 office.csv는 데이터 분석 3강에서 만든 오피스텔 데이터예요. 6파트에서 다시 꺼내 써요." + REAL)
 
 # ---------- start ----------

@@ -93,7 +93,7 @@ def create_draft_report(
         findings=review_result["findings"],
         citations=review_result["citations"],
     )
-    db.update_report_status(report_id, "DRAFT", "", str(final_path))
+    db.set_draft_path(report_id, str(final_path))
     db.add_audit_log(
         actor_role=review_result["role"],
         action="REPORT_DRAFT_CREATED",
@@ -114,7 +114,10 @@ def decide_report(
     approver_name: str,
     approver_role: str,
 ) -> dict[str, Any]:
-    """HITL approval/rejection transition that regenerates the HWPX status stamp."""
+    """Decide a report once: ``DRAFT -> APPROVED`` or ``DRAFT -> REJECTED``.
+
+    Both results are final. A rejected review starts over as a new draft report.
+    """
     report = db.get_report(report_id)
     if not report:
         raise KeyError(f"보고서를 찾을 수 없습니다: {report_id}")
@@ -129,23 +132,22 @@ def decide_report(
     status_label = "승인 완료(최종본)" if normalized == "APPROVED" else "반려(재검토 필요)"
     suffix = REPORT_STATUS_SUFFIX[normalized]
     out_path = output_dir.resolve() / f"review_report_{int(report['id'])}_{suffix}.hwpx"
-    _render_report_hwpx(
-        template_path=template_path,
-        output_path=out_path,
-        title=report["title"],
-        approval_status_label=status_label,
-        reviewer_role=report["reviewer_role"],
-        approved_by=f"{approver_name} ({approver_role})",
-        summary=report["summary"],
-        findings=report["findings"],
-        citations=report["citations"],
-    )
-    db.update_report_status(
-        report_id=report_id,
-        status=normalized,
-        approved_by=f"{approver_name} ({approver_role})",
-        hwpx_path=str(out_path),
-    )
+    approved_by = f"{approver_name} ({approver_role})"
+    # Two approvals write to the same file name, so render only after winning the transition.
+    with db.deciding_report(
+        report_id, status=normalized, approved_by=approved_by, hwpx_path=str(out_path)
+    ):
+        _render_report_hwpx(
+            template_path=template_path,
+            output_path=out_path,
+            title=report["title"],
+            approval_status_label=status_label,
+            reviewer_role=report["reviewer_role"],
+            approved_by=approved_by,
+            summary=report["summary"],
+            findings=report["findings"],
+            citations=report["citations"],
+        )
     db.add_audit_log(
         actor_role=approver_role,
         action=f"REPORT_{normalized}",

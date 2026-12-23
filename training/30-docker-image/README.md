@@ -218,7 +218,7 @@ git remote add origin https://github.com/kim/cafe.git
 git push origin main
 ```
 
-처음 해 본다면 [터미널과 Git 2강](../02-git-basics)의 "GitHub에 올리기"를 같이 봐요. [11강](../11-gh-cli)에서 배운 `gh`로 하면 1번과 `git remote add` 대신, 커밋한 뒤 `gh repo create cafe --public --source=. --remote=origin`을 쳐요.
+처음 해 본다면 [터미널과 Git 2강](../02-git-basics)의 "GitHub에 올리기"를 같이 봐요. [12강](../11-gh-cli)에서 배운 `gh`로 하면 1번과 `git remote add` 대신, 커밋한 뒤 `gh repo create cafe --public --source=. --remote=origin`을 쳐요.
 
 친구는 Docker Desktop만 설치하고 아래처럼 쳐요. 혼자 한다면 `~/cafe`에서 `docker compose down`을 쳐서 8080을 비워요. 그다음 `mkdir ~/friend`, `cd ~/friend`로 새 폴더에 들어가 친구 역할을 해 봐요.
 

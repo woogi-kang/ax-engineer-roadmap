@@ -59,6 +59,7 @@ print("=== 3. 여러 데이터에 쓰기")
 run(['''names = ["latte", "tea", "coffee"]
 print([len(m) for m in names])
 print([m[0] for m in names])
+print([c for c in "tea"])
 print([n * n for n in range(1, 6)])''',
      '''orders = [("kim", "latte", 2), ("lee", "cake", 1), ("park", "coffee", 3), ("kim", "tea", 1)]
 print([o[0] for o in orders])

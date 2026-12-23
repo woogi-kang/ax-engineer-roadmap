@@ -4,7 +4,7 @@ Story: what we wrote by hand in RAG 4강 and 5강 (CREATE TABLE, ollama.embed, I
 Answer) is done again with LangChain parts on the same manual and the same vdb container, and the distances and sources come
 out the same. Part 1 rereads the RAG 4강 code and names the three parts (store, retriever, chain). Part 2 puts the chunks
 in: store.py, Document, add_documents. Part 3 opens the table with psql and sets it beside the RAG 4강 table. Part 4 finds:
-the same distances, the 애기 question still wrong, filter as WHERE, a filter on a tag the Document never got. Part 5
+the same distances, the 애기 question still a close call, filter as WHERE, a filter on a tag the Document never got. Part 5
 answers: the retriever, the <doc> text that is still our code, the filled prompt, the four answers and one answer that
 left 해요체. Part 6 compares and shows the two errors. Part 7 swaps the store for InMemoryVectorStore (same order, a score
 that now goes up) and says when hand-written SQL is better.
@@ -224,15 +224,16 @@ for k, dist in enumerate(("0.510", "0.798", "0.833")):
 o.append(caption(200 + t1.h + 40 + t2.h + 40, "같은 임베딩 모델, 같은 <=> 코사인 거리예요. 부품은 SQL을 대신 써 줄 뿐 찾는 방법은 그대로예요.", 4))
 d.save("same_dist", o, "위는 RAG 4강에서 SQL로 찾은 결과, 아래는 오늘 부품으로 찾은 결과예요. 조각 순서도 거리 숫자도 같아요. 같은 임베딩 모델로 같은 글자를 벡터로 바꾸고, 같은 코사인 거리 연산자로 줄을 세웠으니까요. 부품이 안에서 보내는 쿼리도 ORDER BY embedding <=> 질문 벡터 LIMIT 3과 같은 일을 해요. 그래서 부품을 바꿨다고 찾기가 좋아지지는 않아요. 좋아지지도 나빠지지도 않는다는 것을 숫자로 확인한 거예요." + EMB)
 
-o = d.page("aegi", "4. 찾기", "애기 질문은 부품을 바꿔도 1등부터 엉뚱해요")
+o = d.page("aegi", "4. 찾기", "애기 질문의 붙어 있는 거리는 부품을 바꿔도 그대로예요")
 bk = block(S3, "질문: 애기")
 t = Term(96, 210, 1728, out_rows(bk), lh=1.9, fs=36, title="터미널", sid="aegi")
 o.append(t.html())
 o.append(t.mark(1, 0, "애기 데리고 가도 되나요?", Q))
-o.append(t.box(2, 1, "반려동물은", ERR))
+for k in range(1, 4):
+    o.append(t.mark(2, k, t.rows[k][1].split()[0], ERR))
 o.append(t.tag(3, 1, "유모차 문장은 이 조각 뒷부분에 있어요", GRAY, size=24, w=270))
-o.append(caption(210 + t.h + 50, "찾기의 약점은 부품이 고쳐 주지 않아요. RAG 6강의 거르기, 낱말 검색 섞기가 여전히 필요해요.", 4))
-d.save("aegi", o, "세 번째 질문은 RAG 4강에서도 틀렸던 질문이에요. 아기와 함께 가도 되는지 물었는데 1등이 반려동물 조각이에요. 거리도 0.673으로 다른 조각과 거의 차이가 없어요. 이 조각 뒷부분에 유모차는 1층 어디든 들어올 수 있다는 문장이 있어서 완전히 엉뚱하지는 않지만, 애기라는 말과 반려동물이 가까워 보인 거예요. 부품은 찾는 방법을 바꾸지 않으니 이 약점도 그대로예요. RAG 6강에서 배운 거르기와 낱말 검색 섞기, 7강의 평가가 여전히 필요해요." + EMB)
+o.append(caption(210 + t.h + 50, "1등은 맞았지만 아슬아슬해요. 이 약점은 부품이 고쳐 주지 않아서, RAG 6강의 섞기와 다시 고르기가 여전히 필요해요.", 4))
+d.save("aegi", o, "세 번째 질문은 RAG 4강에서 아슬아슬하게 맞은 질문이에요. 1등 seats.md 3번은 반려동물 이야기로 시작하지만, 뒷부분에 유모차는 1층 어디든 들어올 수 있다는 문장이 있어서 맞는 조각이에요. 그런데 세 거리가 0.673, 0.688, 0.692로 거의 붙어 있어요. 2등 환불과 3등 적립은 애기와 상관없는 조각이에요. 질문을 조금만 바꿔도 순서가 뒤집힐 수 있어요. 부품은 찾는 방법을 바꾸지 않으니 이 약점도 그대로예요. RAG 6강에서 배운 낱말 검색 섞기와 다시 고르기, 7강의 평가가 여전히 필요해요." + EMB)
 
 o = d.page("filter", "4. 찾기", "filter는 RAG 6강의 WHERE와 같은 일을 해요")
 c1 = Code(96, 196, 1728, src("150-search-quality/src/hybrid.py", 16, 18), title="RAG 6강 · hybrid.py", lang="py", fs=22, sid="filter")
