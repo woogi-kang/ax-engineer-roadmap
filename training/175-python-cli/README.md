@@ -369,7 +369,7 @@ cat mon.txt tue.txt wed.txt | REPORT_MIN=20000 uv run report.py - | uv run bars.
 | `건너뜀:`에 주문 두 개가 붙어 나와요 | 앞 파일의 마지막 줄 끝에 줄바꿈이 없어요 | 마지막 줄 끝에서 `Enter`를 치고 저장해요 |
 | 실패했는데 `echo $?`가 0이에요 | 파이프로 이으면 맨 뒤 프로그램의 번호가 남아요. `echo $?`를 두 번 치면 앞의 `echo`가 남긴 0이 나와요 | 그 명령만 따로 치고 바로 한 번 확인해요 |
 | `REPORT_MIN`을 못 찾는다는 `command not found` | 등호 양쪽에 빈칸을 뒀어요 | `REPORT_MIN=10000`처럼 붙여 써요 |
-| `'cp949' codec can't decode` | Windows에서 파이썬 3.14 이하가 파이프의 한글을 다른 방식으로 읽었어요 | `export PYTHONUTF8=1`을 치고 다시 해요 |
+| `모카`가 `紐⑥뭅`처럼 깨져 나와요 | Windows에서 파이썬 3.14 이하가 파이프의 한글을 다른 방식으로 읽었어요 | `export PYTHONUTF8=1`을 치고 다시 해요 |
 
 ## 강사용
 
@@ -378,7 +378,7 @@ cat mon.txt tue.txt wed.txt | REPORT_MIN=20000 uv run report.py - | uv run bars.
 
 단계마다의 `report.py` 코드는 `tools/stages.py`에 있고, 슬라이드와 실습 칸과 `examples/cafe-report/`가 모두 그 코드를 써요. `tools/demo.py`는 장면을 실제로 실행해서 `tools/out/`에 남기고, `--check`를 붙이면 그 결과가 지금도 같은지 봐요. `tools/gen.py`는 슬라이드를, `tools/practice.py`는 실습 칸을 만들어요.
 
-터미널 출력은 2026-12-23 macOS에서 uv 0.14.0, 파이썬 3.15.3으로 실행했어요. 파이썬 3.14.11로도 돌려 보니 첫 `uv run`이 찍는 버전 줄만 달랐어요. 실제 터미널에서는 파이썬 3.14부터 argparse의 도움말과 오류에 색이 들어가요. 슬라이드에는 색을 뺀 글자를 실었어요. Windows Git Bash에서는 돌려 보지 못했어요. `cp949` 오류는 macOS의 파이썬 3.14.11에 `PYTHONIOENCODING=cp949`를 걸어 흉내 냈고, `PYTHONUTF8=1`로 풀리는 것까지 확인했어요. 파이썬 3.15부터는 UTF-8이 기본이에요.
+터미널 출력은 2026-12-23 macOS에서 uv 0.14.0, 파이썬 3.15.3으로 실행했어요. 파이썬 3.14.11로도 돌려 보니 첫 `uv run`이 찍는 버전 줄만 달랐어요. 실제 터미널에서는 파이썬 3.14부터 argparse의 도움말과 오류에 색이 들어가요. 슬라이드에는 색을 뺀 글자를 실었어요. Windows는 영어 Windows Server 2025의 Git Bash에서 파이썬 3.15.3으로 따라 했고 결과가 같았어요. 한글이 깨지는 모습은 그 Windows의 파이썬 3.14.11을 한국어 코드 페이지(949)로 바꿔 흉내 냈고, `PYTHONUTF8=1`로 풀리는 것까지 확인했어요. 한국어 Windows에서는 돌려 보지 못했어요. 파이썬 3.15부터는 UTF-8이 기본이에요.
 
 ```bash
 python3 tools/demo.py /tmp/cafe-demo --check

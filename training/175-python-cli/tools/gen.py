@@ -744,13 +744,13 @@ tr = [("the following arguments are required: file", "파일 이름을 안 적�
       ("unrecognized arguments: --totla", "옵션 이름이 틀렸어요", "--help로 이름을 봐요"),
       ("아무 일도 없이 멈춰 있어요", "-만 적고 파이프가 없어요", "Ctrl+C로 나와요"),
       ("too many values to unpack", "안내가 결과에 섞였어요", "file=sys.stderr를 더해요"),
-      ("'cp949' codec can't decode", "Windows의 파이썬 3.14 이하예요", "export PYTHONUTF8=1"),
+      ("한글이 깨져 나와요", "Windows의 파이썬 3.14 이하예요", "export PYTHONUTF8=1"),
       ("CAFE_API_KEY가 없어요", ".env를 안 읽었어요", "--env-file .env를 붙여요")]
 o += [lab(L, 212, "보이는 것", GRAY, 26), lab(L + 800, 212, "원인", GRAY, 26), lab(L + 1290, 212, "할 일", GRAY, 26)]
 cols = [(0, 790, ""), (800, 480, f"font-size:30px;color:{SUB}"), (1290, 438, f"font-size:30px;font-weight:700;color:{INK}")]
 data = [[(m(q, RED, 28) if q.isascii() or "KEY" in q else f'<span style="font-size:32px;font-weight:700;color:{INK}">{e(q)}</span>'), e(a_), e(c_)] for q, a_, c_ in tr]
 o += rows(L, 260, 1728, data, cols, 112, order_of=lambda i: 1, at_of=lambda i: DELAY(i * 100), kind="rise")
-W("trouble", o, "막혔을 때 화면에 나온 글을 왼쪽 칸에서 찾아요. 셋째 줄은 오류가 아니라 키보드로 칠 글을 기다리는 거예요. Ctrl과 C를 같이 눌러 나와요. 다섯째 줄은 Windows에서 파이썬 3.14 이하를 쓸 때 볼 수 있어요. 파이프로 들어온 한글을 다른 방식으로 읽으려다 멈춘 거예요. export PYTHONUTF8=1을 한 번 치고 다시 돌려요. 3.15부터는 처음부터 UTF-8로 읽어요. 이 오류는 Mac에서 같은 조건을 흉내 내 확인했어요.", ("trouble", "정리"))
+W("trouble", o, "막혔을 때 화면에 나온 글을 왼쪽 칸에서 찾아요. 셋째 줄은 오류가 아니라 키보드로 칠 글을 기다리는 거예요. Ctrl과 C를 같이 눌러 나와요. 다섯째 줄은 Windows에서 파이썬 3.14 이하를 쓸 때 볼 수 있어요. 파이프로 들어온 한글을 다른 방식으로 읽어서, 메뉴 이름이 엉뚱한 글자로 나와요. export PYTHONUTF8=1을 한 번 치고 다시 돌려요. 3.15부터는 처음부터 UTF-8로 읽어요.", ("trouble", "정리"))
 
 o = [f'<section id="cheatsheet" data-transition="fade" style="background:{BG};color:{INK};font-family:{SANS};font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:{L}px;top:72px;font-size:60px;font-weight:700;line-height:1.15;color:{INK}">한 장 요약</h2>']

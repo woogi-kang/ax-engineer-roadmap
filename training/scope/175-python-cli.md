@@ -41,4 +41,4 @@
 
 - 터미널 출력은 2026-12-23 macOS에서 `tools/demo.py`로 uv 0.14.0과 파이썬 3.15.3에서 실제로 실행했어요. 파이썬 3.14.11에서도 돌렸고, 첫 `uv run`이 찍는 버전 줄만 달랐어요. 이 함수들의 코드는 단계마다 `tools/stages.py`에 있어요.
 - argparse, sys, os, 명령줄 환경 변수는 docs.python.org의 3.15.3 문서와 3.15의 새 기능 문서를, `--env-file`의 순서는 docs.astral.sh/uv를 2026-12-23에 확인했어요.
-- Windows Git Bash에서는 돌려 보지 못했어요. 파이프로 받은 한글이 깨지는 오류는 `PYTHONIOENCODING=cp949`로 흉내 내서 확인했어요.
+- Windows는 2026-12-23에 영어 Windows Server 2025의 Git Bash에서 돌렸어요. 파이썬 3.14 이하에서 한글이 깨지는 모습은 파이썬의 코드 페이지를 949로 바꿔 흉내 냈어요. 한국어 Windows에서는 돌려 보지 못했어요.
