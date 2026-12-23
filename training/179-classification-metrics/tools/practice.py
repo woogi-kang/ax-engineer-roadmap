@@ -64,8 +64,9 @@ print(f"늘 온다: {noshow / total:.1%}")''', ("{noshow / total", "{(total - no
 
 cell("ten", "count", P2, "예약 10건을 네 갈래로 세기", NB["ten"]["code"])
 cell("cells", "cm500", P2, "예약 500건에서 놓침과 헛알림을 바로잡기", '''tp, fn, fp, tn = 0, 0, 0, 0
-for chance, gone in zip(proba, y_val):
-    alarm = chance >= 0.5
+for i in range(len(proba)):
+    alarm = proba[i] >= 0.5
+    gone = y_val[i]
     if alarm and gone:
         tp += 1
     elif alarm:
@@ -92,11 +93,11 @@ replay("skl", "hand", P3, "손으로 구한 값과 scikit-learn 값 맞춰 보�
        cm10="슬라이드 13쪽의 truth와 guess를 이어서 써요. 줄이 실제, 칸이 답이에요.", sk="손으로 구한 값과 같아요.", swap="정답과 답을 거꾸로 넣었어요. 오류 없이 두 값이 서로 바뀌어요.")
 
 cell("cut", "table", P4, "기준을 바꿔 가며 예약 500건 채점하기", '''for t in [0.02, 0.05, 0.1, 0.2, 0.3, 0.5]:
-    alarms = [gone for chance, gone in zip(proba, y_val) if chance >= t]
+    alarms = [y_val[i] for i in range(len(proba)) if proba[i] >= t]
     found = sum(alarms)
     print(t, "알림", len(alarms), "찾음", found, f"정밀도 {found / len(alarms):.1%} 재현율 {found / sum(y_val):.1%}")''', before=DATA)
 cell("pick", "call", P5, "재현율 80%를 지키는 가장 높은 기준 찾기", '''def recall(t):
-    found = [chance >= t for chance, gone in zip(proba, y_val) if gone]
+    found = [proba[i] >= t for i in range(len(proba)) if y_val[i]]
     return sum(found) / len(found)
 
 def pick():
