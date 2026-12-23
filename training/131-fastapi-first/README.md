@@ -26,7 +26,7 @@
 - FastAPI 1강(`uv init --no-package`, `~/cafe-orders`, `json.dumps`), 2강(curl `-i` `-v`, 요청과 응답의 네 칸, 상태 코드, 연습 서버 `cafe_server.py`)을 배운 것으로 써요.
 - 터미널과 Git 10강의 uv, 파이썬 프로그래밍 4강의 딕셔너리 리스트, 8강의 `return`과 `None`, 13강의 클래스로 객체 만들기, 16강의 `@property`, 17강의 `from 모듈 import 이름`을 이어서 써요.
 - React 13강의 `~/cafe-server`와 `uv run python -m http.server 8000`, 자바스크립트 7강의 JSON, Docker와 데이터베이스 3강의 웹 서버와 앱 서버(nginx)를 비교에 써요.
-- 시작 코드는 없어요. 홈 폴더에서 새 프로젝트 `~/cafe-api`를 만들어요. 이 폴더를 이번 과목 9강까지 계속 키워요.
+- 시작 코드는 없어요. 홈 폴더에서 새 프로젝트 `~/cafe-api`를 만들어요. 이 폴더를 이번 과목 13강까지 계속 키워요.
 - 터미널은 두 개를 써요. 하나는 서버를 켜 두고, 다른 하나에서 손님 역할로 curl을 쳐요. React 13강의 `http.server`나 2강의 연습 서버가 켜져 있으면 먼저 `Ctrl+C`로 꺼요. 같은 8000번이라, Mac에서는 오류 없이 같이 켜져서 엉뚱한 서버가 답할 수 있어요.
 - Windows는 Git Bash에서 쳐요. PowerShell의 `curl`은 다른 명령이라 옵션이 달라요.
 

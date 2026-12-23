@@ -330,8 +330,8 @@ for k, (nm, rng, items, c) in enumerate(STG):
         o.append(arrow(x + bx_w + 8, 470, x + bx_w + gap - 8, 470, SUB, 1, 4, 14))
 o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:780px;width:1728px;height:150px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:28px;padding:0 36px">'
          + p(f"font-size:28px;font-weight:700;color:{RC};white-space:nowrap", "다음에 배울 것")
-         + p(f"font-size:27px;line-height:1.45;color:{INK};word-break:keep-all", "10강에서는 답이 오지 않아 다시 보낸 주문이 두 건이 되지 않게 막아요. 로그인(쿠키와 인증)과 배포는 뒤 과목에서 다뤄요.") + '</div>')
-W("map", o, "1강부터 오늘까지를 한 장으로 정리해요. 1강에서 파이썬으로 파일에 주문을 저장했고, 2강에서 손님과 서버가 주고받는 HTTP를 curl로 읽었어요. 3강부터 7강까지 FastAPI로 그 서버를 직접 만들었어요. 경로와 쿼리, POST와 BaseModel, 상태 코드와 HTTPException, 메뉴 CRUD 순서였어요. 8강에서 메모리 대신 PostgreSQL에 저장해서 서버를 다시 켜도 주문이 남게 했고, 오늘 9강에서 그 API를 React와 Next.js 화면에 붙였어요. 메뉴판은 파일에서 시작해 데이터베이스까지 왔고, 화면은 같은 메뉴를 API로 받아요. 다음 10강에서는 주문을 다시 보내도 한 건만 남게 고쳐요. 오늘 다루지 않은 쿠키, 로그인, credentials, 배포와 환경 변수는 뒤 과목에서 다뤄요.")
+         + p(f"font-size:27px;line-height:1.45;color:{INK};word-break:keep-all", "10강에서는 답이 오지 않아 다시 보낸 주문이 두 건이 되지 않게 막아요. 11강부터 cafe-api로 돌아와 13강에서 로그인을 붙여요.") + '</div>')
+W("map", o, "1강부터 오늘까지를 한 장으로 정리해요. 1강에서 파이썬으로 파일에 주문을 저장했고, 2강에서 손님과 서버가 주고받는 HTTP를 curl로 읽었어요. 3강부터 7강까지 FastAPI로 그 서버를 직접 만들었어요. 경로와 쿼리, POST와 BaseModel, 상태 코드와 HTTPException, 메뉴 CRUD 순서였어요. 8강에서 메모리 대신 PostgreSQL에 저장해서 서버를 다시 켜도 주문이 남게 했고, 오늘 9강에서 그 API를 React와 Next.js 화면에 붙였어요. 메뉴판은 파일에서 시작해 데이터베이스까지 왔고, 화면은 같은 메뉴를 API로 받아요. 다음 10강에서는 새 폴더에서 주문을 다시 보내도 한 건만 남게 막아 봐요. 11강부터는 cafe-api로 돌아와 파일을 나누고 비밀번호를 .env로 옮긴 다음, 12강에서 테스트를, 13강에서 로그인을 붙여요. 쿠키, credentials, 배포는 이 과목에서 다루지 않아요.")
 
 # ---------- order and toc ----------
 PARTS = [("Warning", RED, "왜 막히나요", "why", "why_log"), ("Lightbulb", CLI, "큰 그림", "big", "allow"),
