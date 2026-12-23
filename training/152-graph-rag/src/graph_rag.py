@@ -94,7 +94,7 @@ def compare(conn, question: str) -> None:
 
     ingredient = pick_ingredient(question)
     print("고른 재료:", ingredient)
-    if ingredient == "없음":
+    if ingredient == "없음" or ingredient not in question:  # 손님이 말하지 않은 재료로 바꿔 고르면 묻지 않아요
         print(NOT_FOUND)
         return
     facts = graph_facts(ingredient)
