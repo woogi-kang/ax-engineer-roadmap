@@ -1,231 +1,238 @@
-종류,과목,경로,실행 확인,심각,큼,작음,판정,확인일
-정규,터미널과 Git,training/01-linux-terminal,일부,0,3,3,보강,2026-12-22
-정규,터미널과 Git,training/02-git-basics,일부,4,2,6,보강,2026-12-22
-정규,터미널과 Git,training/03-git-branch,일부,2,3,6,보강,2026-12-22
-정규,터미널과 Git,training/04-git-diff,전부,2,2,2,보강,2026-12-22
-정규,터미널과 Git,training/05-git-graph,일부,3,1,5,보강,2026-12-22
-정규,터미널과 Git,training/06-team-repo,일부,1,1,1,보강,2026-12-22
-정규,터미널과 Git,training/07-git-restore-stash,전부,2,1,3,보강,2026-12-22
-정규,터미널과 Git,training/08-git-merge-ways,일부,1,2,2,보강,2026-12-22
-정규,터미널과 Git,training/09-python-uv,일부,2,0,2,보강,2026-12-22
-정규,터미널과 Git,training/10-vscode-jupyter,일부,0,1,1,보강,2026-12-22
-정규,터미널과 Git,training/11-gh-cli,일부,2,1,3,보강,2026-12-22
-정규,파이썬 프로그래밍,training/12-python-basics,전부,0,1,7,보강,2026-12-22
-정규,파이썬 프로그래밍,training/13-python-strings-lists,전부,0,1,8,보강,2026-12-22
-정규,파이썬 프로그래밍,training/14-python-2d-lists,전부,0,1,2,보강,2026-12-22
-정규,파이썬 프로그래밍,training/15-python-dict,전부,0,1,5,보강,2026-12-22
-정규,파이썬 프로그래밍,training/16-python-sets,전부,0,0,3,유지,2026-12-22
-정규,파이썬 프로그래밍,training/17-python-if,전부,0,0,7,유지,2026-12-22
-정규,파이썬 프로그래밍,training/18-python-while,전부,0,1,7,보강,2026-12-22
-정규,파이썬 프로그래밍,training/19-python-functions,전부,0,0,1,유지,2026-12-22
-정규,파이썬 프로그래밍,training/20-python-scope,전부,0,2,3,보강,2026-12-22
-정규,파이썬 프로그래밍,training/21-python-lambda,전부,0,0,5,유지,2026-12-22
-정규,파이썬 프로그래밍,training/22-python-sorting,전부,0,0,7,유지,2026-12-22
-정규,파이썬 프로그래밍,training/23-python-comprehension,전부,0,0,6,유지,2026-12-22
-정규,파이썬 프로그래밍,training/24-python-class,전부,0,0,10,유지,2026-12-22
-정규,파이썬 프로그래밍,training/25-python-str-repr,전부,1,0,5,보강,2026-12-22
-정규,파이썬 프로그래밍,training/26-python-inheritance,전부,0,2,2,보강,2026-12-22
-정규,파이썬 프로그래밍,training/27-python-encapsulation,전부,0,1,3,보강,2026-12-22
-정규,파이썬 프로그래밍,training/28-python-modules,전부,1,2,10,보강,2026-12-22
-정규,Docker와 데이터베이스,training/29-docker-basics,미실행,1,3,7,보강,2026-12-22
-정규,Docker와 데이터베이스,training/30-docker-image,일부,1,1,3,보강,2026-12-22
-정규,Docker와 데이터베이스,training/31-nginx-basics,미실행,0,2,3,보강,2026-12-22
-정규,Docker와 데이터베이스,training/32-database-basics,일부,1,0,5,보강,2026-12-22
-정규,Docker와 데이터베이스,training/33-docker-mysql,일부,0,3,4,보강,2026-12-22
-정규,Docker와 데이터베이스,training/34-docker-postgres,일부,1,3,5,보강,2026-12-22
-정규,Docker와 데이터베이스,training/35-docker-cli,일부,0,3,5,보강,2026-12-22
-정규,SQL,training/36-sql-basics,일부,2,1,2,보강,2026-12-22
-정규,SQL,training/37-sql-constraints,일부,1,1,5,보강,2026-12-22
-정규,SQL,training/38-sql-case,일부,0,2,2,보강,2026-12-22
-정규,SQL,training/39-sql-aggregate,일부,1,1,2,보강,2026-12-22
-정규,SQL,training/40-sql-union-join,일부,0,0,5,유지,2026-12-22
-정규,SQL,training/41-sql-subquery,전부,0,0,6,유지,2026-12-22
-정규,SQL,training/42-sql-insert-select,전부,0,1,5,보강,2026-12-22
-정규,SQL,training/43-sql-transaction,일부,0,1,4,보강,2026-12-22
-정규,SQL,training/44-python-postgres,일부,0,3,5,보강,2026-12-22
-정규,데이터 분석,training/45-numpy-pandas,전부,1,1,7,보강,2026-12-22
-정규,데이터 분석,training/46-data-cleaning,일부,1,1,7,보강,2026-12-22
-정규,데이터 분석,training/47-plot-data,일부,0,2,12,보강,2026-12-22
-정규,머신러닝 기초,training/48-linear-regression,일부,1,1,6,보강,2026-12-22
-정규,머신러닝 기초,training/49-gradient-descent,전부,0,2,6,보강,2026-12-22
-정규,머신러닝 기초,training/50-multiple-regression,전부,1,1,5,보강,2026-12-22
-정규,머신러닝 기초,training/51-train-test-split,전부,1,0,1,보강,2026-12-22
-정규,머신러닝 기초,training/52-face-knn,전부,0,1,2,보강,2026-12-22
-정규,머신러닝 기초,training/53-logistic-regression,전부,0,1,2,보강,2026-12-22
-정규,HTML과 CSS,training/54-html-basics,일부,0,2,12,보강,2026-12-22
-정규,HTML과 CSS,training/55-html-text,일부,0,1,4,보강,2026-12-22
-정규,HTML과 CSS,training/56-html-links-images,일부,0,2,4,보강,2026-12-22
-정규,HTML과 CSS,training/57-html-lists-tables,일부,1,2,4,보강,2026-12-22
-정규,HTML과 CSS,training/58-html-forms,일부,0,3,6,보강,2026-12-22
-정규,HTML과 CSS,training/59-html-semantic,일부,1,1,7,보강,2026-12-22
-정규,HTML과 CSS,training/60-css-basics,일부,1,2,7,보강,2026-12-22
-정규,HTML과 CSS,training/61-css-box-model,일부,0,1,6,보강,2026-12-22
-정규,HTML과 CSS,training/62-css-flex,일부,0,2,4,보강,2026-12-22
-정규,HTML과 CSS,training/63-css-grid,일부,0,3,5,보강,2026-12-22
-정규,HTML과 CSS,training/64-css-responsive,일부,1,3,6,보강,2026-12-22
-정규,HTML과 CSS,training/65-css-finish,일부,1,3,8,보강,2026-12-22
-정규,자바스크립트,training/66-js-values,일부,0,1,4,보강,2026-12-22
-정규,자바스크립트,training/67-js-conditions,전부,1,1,9,보강,2026-12-22
-정규,자바스크립트,training/68-js-loops,전부,1,0,4,보강,2026-12-22
-정규,자바스크립트,training/69-js-functions,전부,0,1,8,보강,2026-12-22
-정규,자바스크립트,training/70-js-arrays-objects,전부,0,0,7,유지,2026-12-22
-정규,자바스크립트,training/71-js-arrays-2,전부,0,0,8,유지,2026-12-22
-정규,자바스크립트,training/72-js-json,전부,0,1,6,보강,2026-12-22
-정규,자바스크립트,training/74-js-dom,전부,0,1,8,보강,2026-12-22
-정규,자바스크립트,training/75-js-events,전부,1,2,6,보강,2026-12-22
-정규,자바스크립트,training/76-js-try-catch,전부,0,2,5,보강,2026-12-22
-정규,자바스크립트,training/77-js-spread-nullish,전부,1,0,4,보강,2026-12-22
-정규,자바스크립트,training/78-js-async,전부,0,3,4,보강,2026-12-22
-정규,React,training/80-nvm-npm,일부,1,1,3,보강,2026-12-22
-정규,React,training/81-vite-react,전부,0,0,8,유지,2026-12-22
-정규,React,training/82-react-structure,전부,0,3,4,보강,2026-12-22
-정규,React,training/83-ts-basics,전부,1,2,2,보강,2026-12-22
-정규,React,training/84-tailwind-css,일부,1,0,6,보강,2026-12-22
-정규,React,training/85-react-components,일부,0,2,8,보강,2026-12-22
-정규,React,training/86-react-props,일부,0,1,8,보강,2026-12-22
-정규,React,training/87-react-lists,일부,0,2,6,보강,2026-12-22
-정규,React,training/88-react-state-effect,일부,1,4,7,다시 쓰기,2026-12-22
-정규,React,training/89-react-function-props,일부,0,1,8,보강,2026-12-22
-정규,React,training/90-react-filter,일부,1,1,3,보강,2026-12-22
-정규,React,training/91-react-localstorage,일부,1,0,9,보강,2026-12-22
-정규,React,training/92-react-fetch,일부,2,0,5,보강,2026-12-22
-정규,React,training/93-react-loading-error,일부,1,2,2,보강,2026-12-22
-정규,Next.js,training/94-why-nextjs,일부,1,0,4,보강,2026-12-22
-정규,Next.js,training/95-nextjs-setup,일부,1,0,4,보강,2026-12-22
-정규,Next.js,training/96-next-routing,일부,1,0,2,보강,2026-12-22
-정규,Next.js,training/97-next-special-files,일부,1,0,3,보강,2026-12-22
-정규,Next.js,training/98-next-server-client,전부,1,2,2,보강,2026-12-22
-정규,Next.js,training/99-next-fetch,전부,0,1,1,보강,2026-12-22
-정규,Next.js,training/100-next-cache,전부,1,3,1,보강,2026-12-22
-정규,Next.js,training/101-next-metadata,전부,1,1,4,보강,2026-12-22
-정규,Next.js,training/102-next-assets-env,일부,2,0,2,보강,2026-12-22
-정규,Next.js,training/103-next-deploy,일부,1,1,4,보강,2026-12-22
-정규,Next.js,training/104-next-server-actions,일부,2,2,4,보강,2026-12-22
-정규,Next.js,training/105-next-action-state,전부,2,3,4,보강,2026-12-22
-정규,Next.js,training/106-next-optimistic,전부,1,1,5,보강,2026-12-22
-정규,Next.js,training/107-next-http,일부,4,0,2,보강,2026-12-22
-정규,Next.js,training/108-next-url-state,전부,0,2,3,보강,2026-12-22
-정규,Next.js,training/109-next-zustand,전부,0,2,5,보강,2026-12-22
-정규,Next.js,training/110-next-tanstack-query,전부,1,0,5,보강,2026-12-22
-정규,Next.js,training/111-next-query-mutation,전부,0,1,4,보강,2026-12-22
-정규,Next.js,training/112-next-cafe-order,전부,3,3,2,보강,2026-12-22
-정규,Supabase,training/113-supabase-intro,일부,0,1,3,보강,2026-12-22
-정규,Supabase,training/114-supabase-database,일부,1,1,6,보강,2026-12-22
-정규,Supabase,training/115-supabase-auth,일부,1,2,2,보강,2026-12-22
-정규,Supabase,training/116-supabase-storage,일부,2,2,6,보강,2026-12-22
-정규,Firebase,training/117-firebase-intro,일부,1,4,6,다시 쓰기,2026-12-22
-정규,Firebase,training/118-firebase-firestore,일부,2,0,5,보강,2026-12-22
-정규,Firebase,training/119-firebase-auth,일부,1,3,2,보강,2026-12-22
-정규,Firebase,training/120-firebase-realtime,일부,0,2,1,보강,2026-12-22
-정규,터미널과 Git,training/121-team-repo-setup,일부,2,4,0,다시 쓰기,2026-12-22
-정규,터미널과 Git,training/122-pr-review,일부,0,2,2,보강,2026-12-22
-정규,터미널과 Git,training/123-issue-planning,일부,1,3,2,보강,2026-12-22
-정규,터미널과 Git,training/124-after-pull,일부,2,4,0,다시 쓰기,2026-12-22
-정규,터미널과 Git,training/125-secrets-sharing,일부,2,3,1,보강,2026-12-22
-정규,터미널과 Git,training/126-undo-after-push,일부,3,0,3,보강,2026-12-22
-정규,터미널과 Git,training/127-history-search,일부,0,2,3,보강,2026-12-22
-정규,터미널과 Git,training/128-mixed-os-team,일부,3,1,3,보강,2026-12-22
-정규,FastAPI,training/129-python-errors-files,전부,0,2,5,보강,2026-12-22
-정규,FastAPI,training/130-http-rest,전부,1,2,5,보강,2026-12-22
-정규,LLM API와 프롬프팅,training/138-llm-how-it-works,일부,2,2,5,보강,2026-12-22
-정규,LLM API와 프롬프팅,training/139-llm-first-call,일부,1,1,2,보강,2026-12-22
-정규,LLM API와 프롬프팅,training/140-llm-conversation,일부,2,2,1,보강,2026-12-22
-정규,LLM API와 프롬프팅,training/141-prompt-four-parts,일부,0,1,5,보강,2026-12-22
-정규,LLM API와 프롬프팅,training/142-structured-output,일부,1,3,7,보강,2026-12-22
-정규,LLM API와 프롬프팅,training/143-prompt-eval-injection,일부,0,4,6,다시 쓰기,2026-12-22
-정규,RAG,training/145-why-rag,일부,1,2,3,보강,2026-12-22
-정규,RAG,training/146-embeddings,일부,0,1,4,보강,2026-12-22
-정규,RAG,training/147-chunking,일부,2,1,1,보강,2026-12-22
-정규,RAG,training/148-pgvector,일부,1,1,4,보강,2026-12-22
-정규,RAG,training/149-rag-answer,일부,1,1,4,보강,2026-12-22
-정규,RAG,training/150-search-quality,일부,1,2,2,보강,2026-12-22
-정규,RAG,training/151-rag-eval,일부,1,3,3,보강,2026-12-22
-정규,RAG,training/152-graph-rag,일부,1,3,7,보강,2026-12-22
-정규,도구 호출과 MCP,training/153-tool-calling,일부,0,2,0,보강,2026-12-22
-정규,도구 호출과 MCP,training/154-mcp-why,전부,0,1,4,보강,2026-12-22
-정규,도구 호출과 MCP,training/155-mcp-server,일부,0,1,2,보강,2026-12-22
-정규,도구 호출과 MCP,training/156-mcp-resources-http,전부,0,1,5,보강,2026-12-22
-정규,도구 호출과 MCP,training/157-mcp-client-security,일부,2,3,3,보강,2026-12-22
-정규,LangChain과 LangGraph,training/158-why-framework,일부,1,1,3,보강,2026-12-22
-정규,LangChain과 LangGraph,training/159-langchain-basics,일부,2,2,3,보강,2026-12-22
-정규,LangChain과 LangGraph,training/160-langchain-rag,일부,3,2,1,보강,2026-12-22
-정규,LangChain과 LangGraph,training/161-langchain-agent,일부,1,2,4,보강,2026-12-22
-정규,LangChain과 LangGraph,training/162-langgraph-state,일부,1,1,4,보강,2026-12-22
-정규,LangChain과 LangGraph,training/163-langgraph-interrupt,일부,0,3,2,보강,2026-12-22
-정규,LangChain과 LangGraph,training/164-langsmith,일부,0,3,4,보강,2026-12-22
-정규,AI 에이전트와 하네스,training/165-workflow-vs-agent,일부,0,1,2,보강,2026-12-22
-정규,AI 에이전트와 하네스,training/166-harness-rules,일부,2,2,2,보강,2026-12-22
-정규,AI 에이전트와 하네스,training/167-harness-skills-hooks,일부,4,2,6,보강,2026-12-22
-정규,AI 에이전트와 하네스,training/168-harness-in-code,일부,1,2,2,보강,2026-12-22
-정규,AI 에이전트와 하네스,training/169-subagents,일부,1,1,3,보강,2026-12-22
-정규,LLM 운영,training/170-llm-cost,일부,1,2,2,보강,2026-12-22
-정규,LLM 운영,training/171-tracing-logs,일부,1,2,2,보강,2026-12-22
-정규,LLM 운영,training/172-eval-ci,일부,3,2,2,보강,2026-12-22
-정규,LLM 운영,training/173-guardrails,일부,0,3,1,보강,2026-12-22
-정규,LLM 운영,training/174-versioning-deploy,일부,1,2,1,보강,2026-12-22
-번외,번외,training/extras/terminal-path-help,일부,1,2,3,보강,2026-12-22
-번외,번외,training/extras/agent-harness,일부,2,3,7,보강,2026-12-22
-번외,번외,training/extras/react-how-web-works,전부,1,1,3,보강,2026-12-22
-번외,번외,training/extras/react-why,전부,0,2,2,보강,2026-12-22
-번외,번외,training/extras/react-internals,전부,2,2,5,보강,2026-12-22
-번외,번외,training/extras/react-js-runtime,전부,1,1,3,보강,2026-12-22
-미니 프로젝트,미니 프로젝트,training/projects/git-study-notes,일부,3,1,5,보강,2026-12-22
-미니 프로젝트,미니 프로젝트,training/projects/library-loans,전부,1,0,5,보강,2026-12-22
-미니 프로젝트,미니 프로젝트,training/projects/docker-dev-server,일부,0,1,6,보강,2026-12-22
-미니 프로젝트,미니 프로젝트,training/projects/gym-pt-booking,일부,0,1,4,보강,2026-12-22
-미니 프로젝트,미니 프로젝트,training/projects/bike-rentals,전부,0,0,3,유지,2026-12-22
-미니 프로젝트,미니 프로젝트,training/projects/used-car-ml,전부,0,1,5,보강,2026-12-22
-미니 프로젝트,미니 프로젝트,training/projects/flea-market,전부,0,1,5,보강,2026-12-22
-미니 프로젝트,미니 프로젝트,training/projects/vocab-quiz,전부,0,0,4,유지,2026-12-22
-미니 프로젝트,미니 프로젝트,training/projects/reading-log,전부,1,0,3,보강,2026-12-22
-미니 프로젝트,미니 프로젝트,training/projects/study-board,일부,1,2,3,보강,2026-12-22
-미니 프로젝트,미니 프로젝트,training/projects/study-board-supabase,일부,0,2,7,보강,2026-12-22
-미니 프로젝트,미니 프로젝트,training/projects/queue-ticket,일부,1,2,5,보강,2026-12-22
-AX 강의,AX 강의,training/site/content/ax/adoption.md,전부,0,1,8,보강,2026-12-22
-AX 강의,AX 강의,training/site/content/ax/agent-frameworks.md,일부,1,1,7,보강,2026-12-22
-AX 강의,AX 강의,training/site/content/ax/agents.md,전부,0,3,9,보강,2026-12-22
-AX 강의,AX 강의,training/site/content/ax/analysis.md,일부,2,3,7,보강,2026-12-22
-AX 강의,AX 강의,training/site/content/ax/automation.md,전부,0,2,9,보강,2026-12-22
-AX 강의,AX 강의,training/site/content/ax/contract.md,일부,0,4,8,다시 쓰기,2026-12-22
-AX 강의,AX 강의,training/site/content/ax/cost-control.md,일부,0,1,8,보강,2026-12-22
-AX 강의,AX 강의,training/site/content/ax/data-contract.md,전부,0,1,5,보강,2026-12-22
-AX 강의,AX 강의,training/site/content/ax/discovery.md,일부,0,0,7,유지,2026-12-22
-AX 강의,AX 강의,training/site/content/ax/enterprise.md,전부,2,3,4,보강,2026-12-22
-AX 강의,AX 강의,training/site/content/ax/evaluation.md,전부,0,1,8,보강,2026-12-22
-AX 강의,AX 강의,training/site/content/ax/evidence.md,일부,0,2,5,보강,2026-12-22
-AX 강의,AX 강의,training/site/content/ax/graph-rag.md,일부,0,3,4,보강,2026-12-22
-AX 강의,AX 강의,training/site/content/ax/ingestion.md,전부,0,3,2,보강,2026-12-22
-AX 강의,AX 강의,training/site/content/ax/integration.md,일부,0,2,3,보강,2026-12-22
-AX 강의,AX 강의,training/site/content/ax/knowledge.md,전부,1,3,3,보강,2026-12-22
-AX 강의,AX 강의,training/site/content/ax/local.md,일부,2,2,7,보강,2026-12-22
-AX 강의,AX 강의,training/site/content/ax/models.md,일부,1,3,9,보강,2026-12-22
-AX 강의,AX 강의,training/site/content/ax/multi-agent.md,전부,0,1,6,보강,2026-12-22
-AX 강의,AX 강의,training/site/content/ax/operations.md,전부,1,3,5,보강,2026-12-22
-AX 강의,AX 강의,training/site/content/ax/org-model.md,전부,0,2,3,보강,2026-12-22
-AX 강의,AX 강의,training/site/content/ax/orientation.md,전부,0,1,8,보강,2026-12-22
-AX 강의,AX 강의,training/site/content/ax/prompting.md,일부,0,1,5,보강,2026-12-22
-AX 강의,AX 강의,training/site/content/ax/reuse.md,전부,0,1,5,보강,2026-12-22
-AX 강의,AX 강의,training/site/content/ax/role.md,전부,0,0,4,유지,2026-12-22
-AX 강의,AX 강의,training/site/content/ax/setup.md,일부,1,0,6,보강,2026-12-22
-AX 강의,AX 강의,training/site/content/ax/threat-model.md,전부,0,1,3,보강,2026-12-22
-AX 강의,AX 강의,training/site/content/ax/tool-calling.md,일부,0,2,3,보강,2026-12-22
-AX 강의,AX 강의,training/site/content/ax/vector-rag.md,전부,1,2,6,보강,2026-12-22
-AX 강의,AX 강의,training/site/content/ax/workflow.md,전부,0,6,5,다시 쓰기,2026-12-22
-AX 실습,AX 실습,training/site/public/ax/report,전부,0,0,3,유지,2026-12-22
-AX 실습,AX 실습,training/site/public/ax/support,전부,0,1,0,보강,2026-12-22
-AX 실습,AX 실습,training/site/public/ax/intranet,전부,0,0,3,유지,2026-12-22
-AX 실습,AX 실습,training/site/public/ax/tools,전부,0,1,1,보강,2026-12-22
-AX 실습,AX 실습,training/site/public/ax/approval,전부,0,1,3,보강,2026-12-22
-AX 실습,AX 실습,training/site/app/ax/lab,전부,0,0,3,유지,2026-12-22
-AX 실습,AX 실습,training/site/app/ax/workbench,일부,0,2,7,보강,2026-12-22
-실전 심화,실전 심화,training/site/content/harness/operations.md,전부,0,1,2,보강,2026-12-22
-실전 심화,실전 심화,training/site/content/harness/security.md,전부,0,1,5,보강,2026-12-22
-실전 심화,실전 심화,training/site/content/harness/start.md,미실행,0,0,3,유지,2026-12-22
-실전 심화,실전 심화,training/site/content/harness/workflow.md,일부,0,2,3,보강,2026-12-22
-기술 기초,기술 기초,technical-foundations/agent-systems.md,일부,0,2,3,보강,2026-12-22
-기술 기초,기술 기초,technical-foundations/evaluation-and-testing.md,일부,0,2,2,보강,2026-12-22
-기술 기초,기술 기초,technical-foundations/llm-foundations.md,일부,0,2,1,보강,2026-12-22
-기술 기초,기술 기초,technical-foundations/production-operations.md,일부,0,2,3,보강,2026-12-22
-기술 기초,기술 기초,technical-foundations/security-and-privacy.md,일부,1,1,3,보강,2026-12-22
-기술 기초,기술 기초,technical-foundations/software-and-api.md,일부,0,2,2,보강,2026-12-22
-기술 기초,기술 기초,technical-foundations/tools-and-mcp.md,일부,2,1,2,보강,2026-12-22
+종류,과목,경로,실행 확인,처음 심각,처음 큼,처음 작음,처음 판정,확인일,마지막 심각,마지막 큼,마지막 작음,마지막 판정,재판정일,재판정 뒤 고친 작음
+정규,터미널과 Git,training/01-linux-terminal,일부,0,3,3,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,터미널과 Git,training/02-git-basics,일부,4,2,6,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,터미널과 Git,training/03-git-branch,일부,2,3,6,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,터미널과 Git,training/04-git-diff,전부,2,2,2,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,터미널과 Git,training/05-git-graph,일부,3,1,5,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,터미널과 Git,training/06-team-repo,일부,1,1,1,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,터미널과 Git,training/07-git-restore-stash,전부,2,1,3,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,터미널과 Git,training/08-git-merge-ways,일부,1,2,2,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,터미널과 Git,training/09-python-uv,일부,2,0,2,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,터미널과 Git,training/10-vscode-jupyter,일부,0,1,1,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,터미널과 Git,training/11-gh-cli,일부,2,1,3,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,파이썬 프로그래밍,training/12-python-basics,전부,0,1,7,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,파이썬 프로그래밍,training/13-python-strings-lists,전부,0,1,8,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,파이썬 프로그래밍,training/14-python-2d-lists,전부,0,1,2,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,파이썬 프로그래밍,training/15-python-dict,전부,0,1,5,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+정규,파이썬 프로그래밍,training/16-python-sets,전부,0,0,3,유지,2026-12-22,0,0,3,유지,고치지 않음,0
+정규,파이썬 프로그래밍,training/17-python-if,전부,0,0,7,유지,2026-12-22,0,0,7,유지,고치지 않음,0
+정규,파이썬 프로그래밍,training/18-python-while,전부,0,1,7,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,파이썬 프로그래밍,training/19-python-functions,전부,0,0,1,유지,2026-12-22,0,0,1,유지,고치지 않음,0
+정규,파이썬 프로그래밍,training/20-python-scope,전부,0,2,3,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+정규,파이썬 프로그래밍,training/21-python-lambda,전부,0,0,5,유지,2026-12-22,0,0,5,유지,고치지 않음,0
+정규,파이썬 프로그래밍,training/22-python-sorting,전부,0,0,7,유지,2026-12-22,0,0,7,유지,고치지 않음,0
+정규,파이썬 프로그래밍,training/23-python-comprehension,전부,0,0,6,유지,2026-12-22,0,0,6,유지,고치지 않음,0
+정규,파이썬 프로그래밍,training/24-python-class,전부,0,0,10,유지,2026-12-22,0,0,10,유지,고치지 않음,0
+정규,파이썬 프로그래밍,training/25-python-str-repr,전부,1,0,5,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,파이썬 프로그래밍,training/26-python-inheritance,전부,0,2,2,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,파이썬 프로그래밍,training/27-python-encapsulation,전부,0,1,3,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,파이썬 프로그래밍,training/28-python-modules,전부,1,2,10,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+정규,Docker와 데이터베이스,training/29-docker-basics,미실행,1,3,7,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+정규,Docker와 데이터베이스,training/30-docker-image,일부,1,1,3,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+정규,Docker와 데이터베이스,training/31-nginx-basics,미실행,0,2,3,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+정규,Docker와 데이터베이스,training/32-database-basics,일부,1,0,5,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,Docker와 데이터베이스,training/33-docker-mysql,일부,0,3,4,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+정규,Docker와 데이터베이스,training/34-docker-postgres,일부,1,3,5,보강,2026-12-22,0,0,0,유지,2026-12-23,3
+정규,Docker와 데이터베이스,training/35-docker-cli,일부,0,3,5,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+정규,SQL,training/36-sql-basics,일부,2,1,2,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,SQL,training/37-sql-constraints,일부,1,1,5,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,SQL,training/38-sql-case,일부,0,2,2,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,SQL,training/39-sql-aggregate,일부,1,1,2,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,SQL,training/40-sql-union-join,일부,0,0,5,유지,2026-12-22,0,0,5,유지,고치지 않음,0
+정규,SQL,training/41-sql-subquery,전부,0,0,6,유지,2026-12-22,0,0,6,유지,고치지 않음,0
+정규,SQL,training/42-sql-insert-select,전부,0,1,5,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,SQL,training/43-sql-transaction,일부,0,1,4,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,SQL,training/44-python-postgres,일부,0,3,5,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,데이터 분석,training/45-numpy-pandas,전부,1,1,7,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,데이터 분석,training/46-data-cleaning,일부,1,1,7,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,데이터 분석,training/47-plot-data,일부,0,2,12,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,머신러닝 기초,training/48-linear-regression,일부,1,1,6,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,머신러닝 기초,training/49-gradient-descent,전부,0,2,6,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,머신러닝 기초,training/50-multiple-regression,전부,1,1,5,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,머신러닝 기초,training/51-train-test-split,전부,1,0,1,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,머신러닝 기초,training/52-face-knn,전부,0,1,2,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,머신러닝 기초,training/53-logistic-regression,전부,0,1,2,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,HTML과 CSS,training/54-html-basics,일부,0,2,12,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,HTML과 CSS,training/55-html-text,일부,0,1,4,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,HTML과 CSS,training/56-html-links-images,일부,0,2,4,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,HTML과 CSS,training/57-html-lists-tables,일부,1,2,4,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,HTML과 CSS,training/58-html-forms,일부,0,3,6,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,HTML과 CSS,training/59-html-semantic,일부,1,1,7,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,HTML과 CSS,training/60-css-basics,일부,1,2,7,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,HTML과 CSS,training/61-css-box-model,일부,0,1,6,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,HTML과 CSS,training/62-css-flex,일부,0,2,4,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,HTML과 CSS,training/63-css-grid,일부,0,3,5,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,HTML과 CSS,training/64-css-responsive,일부,1,3,6,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,HTML과 CSS,training/65-css-finish,일부,1,3,8,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,자바스크립트,training/66-js-values,일부,0,1,4,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,자바스크립트,training/67-js-conditions,전부,1,1,9,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,자바스크립트,training/68-js-loops,전부,1,0,4,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,자바스크립트,training/69-js-functions,전부,0,1,8,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,자바스크립트,training/70-js-arrays-objects,전부,0,0,7,유지,2026-12-22,0,0,7,유지,고치지 않음,0
+정규,자바스크립트,training/71-js-arrays-2,전부,0,0,8,유지,2026-12-22,0,0,8,유지,고치지 않음,0
+정규,자바스크립트,training/72-js-json,전부,0,1,6,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,자바스크립트,training/74-js-dom,전부,0,1,8,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,자바스크립트,training/75-js-events,전부,1,2,6,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,자바스크립트,training/76-js-try-catch,전부,0,2,5,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,자바스크립트,training/77-js-spread-nullish,전부,1,0,4,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,자바스크립트,training/78-js-async,전부,0,3,4,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,React,training/80-nvm-npm,일부,1,1,3,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+정규,React,training/81-vite-react,전부,0,0,8,유지,2026-12-22,0,0,8,유지,고치지 않음,0
+정규,React,training/82-react-structure,전부,0,3,4,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,React,training/83-ts-basics,전부,1,2,2,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+정규,React,training/84-tailwind-css,일부,1,0,6,보강,2026-12-22,0,0,0,유지,2026-12-23,2
+정규,React,training/85-react-components,일부,0,2,8,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+정규,React,training/86-react-props,일부,0,1,8,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+정규,React,training/87-react-lists,일부,0,2,6,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+정규,React,training/88-react-state-effect,일부,1,4,7,다시 쓰기,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,React,training/89-react-function-props,일부,0,1,8,보강,2026-12-22,0,0,0,유지,2026-12-23,2
+정규,React,training/90-react-filter,일부,1,1,3,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+정규,React,training/91-react-localstorage,일부,1,0,9,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+정규,React,training/92-react-fetch,일부,2,0,5,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+정규,React,training/93-react-loading-error,일부,1,2,2,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+정규,Next.js,training/94-why-nextjs,일부,1,0,4,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,Next.js,training/95-nextjs-setup,일부,1,0,4,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,Next.js,training/96-next-routing,일부,1,0,2,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,Next.js,training/97-next-special-files,일부,1,0,3,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,Next.js,training/98-next-server-client,전부,1,2,2,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,Next.js,training/99-next-fetch,전부,0,1,1,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,Next.js,training/100-next-cache,전부,1,3,1,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,Next.js,training/101-next-metadata,전부,1,1,4,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,Next.js,training/102-next-assets-env,일부,2,0,2,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,Next.js,training/103-next-deploy,일부,1,1,4,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,Next.js,training/104-next-server-actions,일부,2,2,4,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,Next.js,training/105-next-action-state,전부,2,3,4,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,Next.js,training/106-next-optimistic,전부,1,1,5,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,Next.js,training/107-next-http,일부,4,0,2,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,Next.js,training/108-next-url-state,전부,0,2,3,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,Next.js,training/109-next-zustand,전부,0,2,5,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,Next.js,training/110-next-tanstack-query,전부,1,0,5,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,Next.js,training/111-next-query-mutation,전부,0,1,4,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+정규,Next.js,training/112-next-cafe-order,전부,3,3,2,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,Supabase,training/113-supabase-intro,일부,0,1,3,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,Supabase,training/114-supabase-database,일부,1,1,6,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,Supabase,training/115-supabase-auth,일부,1,2,2,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+정규,Supabase,training/116-supabase-storage,일부,2,2,6,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,Firebase,training/117-firebase-intro,일부,1,4,6,다시 쓰기,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,Firebase,training/118-firebase-firestore,일부,2,0,5,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+정규,Firebase,training/119-firebase-auth,일부,1,3,2,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+정규,Firebase,training/120-firebase-realtime,일부,0,2,1,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,터미널과 Git,training/121-team-repo-setup,일부,2,4,0,다시 쓰기,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,터미널과 Git,training/122-pr-review,일부,0,2,2,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,터미널과 Git,training/123-issue-planning,일부,1,3,2,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,터미널과 Git,training/124-after-pull,일부,2,4,0,다시 쓰기,2026-12-22,0,0,0,유지,2026-12-23,1
+정규,터미널과 Git,training/125-secrets-sharing,일부,2,3,1,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,터미널과 Git,training/126-undo-after-push,일부,3,0,3,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,터미널과 Git,training/127-history-search,일부,0,2,3,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,터미널과 Git,training/128-mixed-os-team,일부,3,1,3,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,FastAPI,training/129-python-errors-files,전부,0,2,5,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+정규,FastAPI,training/130-http-rest,전부,1,2,5,보강,2026-12-22,0,0,1,유지,2026-12-23,0
+정규,LLM API와 프롬프팅,training/138-llm-how-it-works,일부,2,2,5,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,LLM API와 프롬프팅,training/139-llm-first-call,일부,1,1,2,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,LLM API와 프롬프팅,training/140-llm-conversation,일부,2,2,1,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,LLM API와 프롬프팅,training/141-prompt-four-parts,일부,0,1,5,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,LLM API와 프롬프팅,training/142-structured-output,일부,1,3,7,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,LLM API와 프롬프팅,training/143-prompt-eval-injection,일부,0,4,6,다시 쓰기,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,RAG,training/145-why-rag,일부,1,2,3,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,RAG,training/146-embeddings,일부,0,1,4,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,RAG,training/147-chunking,일부,2,1,1,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,RAG,training/148-pgvector,일부,1,1,4,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,RAG,training/149-rag-answer,일부,1,1,4,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,RAG,training/150-search-quality,일부,1,2,2,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,RAG,training/151-rag-eval,일부,1,3,3,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,RAG,training/152-graph-rag,일부,1,3,7,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,도구 호출과 MCP,training/153-tool-calling,일부,0,2,0,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,도구 호출과 MCP,training/154-mcp-why,전부,0,1,4,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,도구 호출과 MCP,training/155-mcp-server,일부,0,1,2,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,도구 호출과 MCP,training/156-mcp-resources-http,전부,0,1,5,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,도구 호출과 MCP,training/157-mcp-client-security,일부,2,3,3,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,LangChain과 LangGraph,training/158-why-framework,일부,1,1,3,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,LangChain과 LangGraph,training/159-langchain-basics,일부,2,2,3,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,LangChain과 LangGraph,training/160-langchain-rag,일부,3,2,1,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,LangChain과 LangGraph,training/161-langchain-agent,일부,1,2,4,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,LangChain과 LangGraph,training/162-langgraph-state,일부,1,1,4,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,LangChain과 LangGraph,training/163-langgraph-interrupt,일부,0,3,2,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,LangChain과 LangGraph,training/164-langsmith,일부,0,3,4,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,AI 에이전트와 하네스,training/165-workflow-vs-agent,일부,0,1,2,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,AI 에이전트와 하네스,training/166-harness-rules,일부,2,2,2,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+정규,AI 에이전트와 하네스,training/167-harness-skills-hooks,일부,4,2,6,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,AI 에이전트와 하네스,training/168-harness-in-code,일부,1,2,2,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,AI 에이전트와 하네스,training/169-subagents,일부,1,1,3,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,LLM 운영,training/170-llm-cost,일부,1,2,2,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+정규,LLM 운영,training/171-tracing-logs,일부,1,2,2,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+정규,LLM 운영,training/172-eval-ci,일부,3,2,2,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,LLM 운영,training/173-guardrails,일부,0,3,1,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+정규,LLM 운영,training/174-versioning-deploy,일부,1,2,1,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+번외,번외,training/extras/terminal-path-help,일부,1,2,3,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+번외,번외,training/extras/agent-harness,일부,2,3,7,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+번외,번외,training/extras/react-how-web-works,전부,1,1,3,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+번외,번외,training/extras/react-why,전부,0,2,2,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+번외,번외,training/extras/react-internals,전부,2,2,5,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+번외,번외,training/extras/react-js-runtime,전부,1,1,3,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+미니 프로젝트,미니 프로젝트,training/projects/git-study-notes,일부,3,1,5,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+미니 프로젝트,미니 프로젝트,training/projects/library-loans,전부,1,0,5,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+미니 프로젝트,미니 프로젝트,training/projects/docker-dev-server,일부,0,1,6,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+미니 프로젝트,미니 프로젝트,training/projects/gym-pt-booking,일부,0,1,4,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+미니 프로젝트,미니 프로젝트,training/projects/bike-rentals,전부,0,0,3,유지,2026-12-22,0,0,3,유지,고치지 않음,0
+미니 프로젝트,미니 프로젝트,training/projects/used-car-ml,전부,0,1,5,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+미니 프로젝트,미니 프로젝트,training/projects/flea-market,전부,0,1,5,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+미니 프로젝트,미니 프로젝트,training/projects/vocab-quiz,전부,0,0,4,유지,2026-12-22,0,0,4,유지,고치지 않음,0
+미니 프로젝트,미니 프로젝트,training/projects/reading-log,전부,1,0,3,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+미니 프로젝트,미니 프로젝트,training/projects/study-board,일부,1,2,3,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+미니 프로젝트,미니 프로젝트,training/projects/study-board-supabase,일부,0,2,7,보강,2026-12-22,0,0,0,유지,2026-12-23,2
+미니 프로젝트,미니 프로젝트,training/projects/queue-ticket,일부,1,2,5,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+AX 강의,AX 강의,training/site/content/ax/adoption.md,전부,0,1,8,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+AX 강의,AX 강의,training/site/content/ax/agent-frameworks.md,일부,1,1,7,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+AX 강의,AX 강의,training/site/content/ax/agents.md,전부,0,3,9,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+AX 강의,AX 강의,training/site/content/ax/analysis.md,일부,2,3,7,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+AX 강의,AX 강의,training/site/content/ax/automation.md,전부,0,2,9,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+AX 강의,AX 강의,training/site/content/ax/contract.md,일부,0,4,8,다시 쓰기,2026-12-22,0,0,0,유지,2026-12-23,2
+AX 강의,AX 강의,training/site/content/ax/cost-control.md,일부,0,1,8,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+AX 강의,AX 강의,training/site/content/ax/data-contract.md,전부,0,1,5,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+AX 강의,AX 강의,training/site/content/ax/discovery.md,일부,0,0,7,유지,2026-12-22,0,0,7,유지,고치지 않음,0
+AX 강의,AX 강의,training/site/content/ax/enterprise.md,전부,2,3,4,보강,2026-12-22,0,0,0,유지,2026-12-23,2
+AX 강의,AX 강의,training/site/content/ax/evaluation.md,전부,0,1,8,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+AX 강의,AX 강의,training/site/content/ax/evidence.md,일부,0,2,5,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+AX 강의,AX 강의,training/site/content/ax/graph-rag.md,일부,0,3,4,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+AX 강의,AX 강의,training/site/content/ax/ingestion.md,전부,0,3,2,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+AX 강의,AX 강의,training/site/content/ax/integration.md,일부,0,2,3,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+AX 강의,AX 강의,training/site/content/ax/knowledge.md,전부,1,3,3,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+AX 강의,AX 강의,training/site/content/ax/local.md,일부,2,2,7,보강,2026-12-22,0,0,0,유지,2026-12-23,3
+AX 강의,AX 강의,training/site/content/ax/models.md,일부,1,3,9,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+AX 강의,AX 강의,training/site/content/ax/multi-agent.md,전부,0,1,6,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+AX 강의,AX 강의,training/site/content/ax/operations.md,전부,1,3,5,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+AX 강의,AX 강의,training/site/content/ax/org-model.md,전부,0,2,3,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+AX 강의,AX 강의,training/site/content/ax/orientation.md,전부,0,1,8,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+AX 강의,AX 강의,training/site/content/ax/prompting.md,일부,0,1,5,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+AX 강의,AX 강의,training/site/content/ax/reuse.md,전부,0,1,5,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+AX 강의,AX 강의,training/site/content/ax/role.md,전부,0,0,4,유지,2026-12-22,0,0,4,유지,고치지 않음,0
+AX 강의,AX 강의,training/site/content/ax/setup.md,일부,1,0,6,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+AX 강의,AX 강의,training/site/content/ax/threat-model.md,전부,0,1,3,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+AX 강의,AX 강의,training/site/content/ax/tool-calling.md,일부,0,2,3,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+AX 강의,AX 강의,training/site/content/ax/vector-rag.md,전부,1,2,6,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+AX 강의,AX 강의,training/site/content/ax/workflow.md,전부,0,6,5,다시 쓰기,2026-12-22,0,0,0,유지,2026-12-23,1
+AX 실습,AX 실습,training/site/public/ax/report,전부,0,0,3,유지,2026-12-22,0,0,3,유지,고치지 않음,0
+AX 실습,AX 실습,training/site/public/ax/support,전부,0,1,0,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+AX 실습,AX 실습,training/site/public/ax/intranet,전부,0,0,3,유지,2026-12-22,0,0,3,유지,고치지 않음,0
+AX 실습,AX 실습,training/site/public/ax/tools,전부,0,1,1,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+AX 실습,AX 실습,training/site/public/ax/approval,전부,0,1,3,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+AX 실습,AX 실습,training/site/app/ax/lab,전부,0,0,3,유지,2026-12-22,0,0,3,유지,고치지 않음,0
+AX 실습,AX 실습,training/site/app/ax/workbench,일부,0,2,7,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+실전 심화,실전 심화,training/site/content/harness/operations.md,전부,0,1,2,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+실전 심화,실전 심화,training/site/content/harness/security.md,전부,0,1,5,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+실전 심화,실전 심화,training/site/content/harness/start.md,미실행,0,0,3,유지,2026-12-22,0,0,3,유지,고치지 않음,0
+실전 심화,실전 심화,training/site/content/harness/workflow.md,일부,0,2,3,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+기술 기초,기술 기초,technical-foundations/agent-systems.md,일부,0,2,3,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+기술 기초,기술 기초,technical-foundations/evaluation-and-testing.md,일부,0,2,2,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+기술 기초,기술 기초,technical-foundations/llm-foundations.md,일부,0,2,1,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+기술 기초,기술 기초,technical-foundations/production-operations.md,일부,0,2,3,보강,2026-12-22,0,0,0,유지,2026-12-23,0
+기술 기초,기술 기초,technical-foundations/security-and-privacy.md,일부,1,1,3,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+기술 기초,기술 기초,technical-foundations/software-and-api.md,일부,0,2,2,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+기술 기초,기술 기초,technical-foundations/tools-and-mcp.md,일부,2,1,2,보강,2026-12-22,0,0,0,유지,2026-12-23,1
+번외,번외,training/extras/dev-setup,전부,-,-,-,새 교안,-,0,0,0,유지,2026-12-23,1
+정규,파이썬 프로그래밍,training/175-python-cli,전부,-,-,-,새 교안,-,0,0,0,유지,2026-12-23,0
+정규,파이썬 프로그래밍,training/176-pytest,전부,-,-,-,새 교안,-,0,0,0,유지,2026-12-23,1
+정규,Next.js,training/177-auth-session,전부,-,-,-,새 교안,-,0,0,0,유지,2026-12-23,4
+정규,FastAPI,training/178-retry-idempotency,전부,-,-,-,새 교안,-,0,0,0,유지,2026-12-23,2
+정규,머신러닝 기초,training/179-classification-metrics,전부,-,-,-,새 교안,-,0,0,0,유지,2026-12-23,1
+미니 프로젝트,미니 프로젝트,training/projects/cafe-manual-bot,전부,-,-,-,새 교안,-,0,0,0,유지,2026-12-23,2

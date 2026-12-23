@@ -1,6 +1,6 @@
 # 교안 전체 조사 진행표
 
-과목이 끝날 때마다 갱신해요. 결과는 [lessons.csv](lessons.csv), 결함은 `findings/`, 개념 연결은 [concepts.csv](concepts.csv)에 있어요.
+고치기 전 조사 단계(2026-12-22)의 기록이에요. 고친 뒤의 판정은 [REPORT.md](REPORT.md) 1절과 lessons.csv의 "마지막" 칸에 있어요. 이 기록은 과목이 끝날 때마다 갱신했어요. 결과는 [lessons.csv](lessons.csv), 결함은 `findings/`, 개념 연결은 [concepts.csv](concepts.csv)에 있어요.
 
 - 대상 230편 중 230편 조사, 0편 남음
 - 판정: 유지 20, 보강 203, 다시 쓰기 7
