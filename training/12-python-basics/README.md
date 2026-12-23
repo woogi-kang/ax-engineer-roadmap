@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/12-python-basics/python-basics-slides.html) · [PDF 받기](https://axroadmap.com/decks/12-python-basics/python-basics-slides.pdf) | [터미널과 Git 19강 · Windows·Mac 혼합 팀 설정](../128-mixed-os-team) | [파이썬 프로그래밍 2강 · 문자열과 리스트, for 반복문](../13-python-strings-lists) |
+| [브라우저로 열기](https://axroadmap.com/decks/12-python-basics/python-basics-slides.html) · [PDF 받기](https://axroadmap.com/decks/12-python-basics/python-basics-slides.pdf) | [터미널과 Git 20강 · Windows·Mac 혼합 팀 설정](../128-mixed-os-team) | [파이썬 프로그래밍 2강 · 문자열과 리스트, for 반복문](../13-python-strings-lists) |
 
 <!-- /curriculum:top -->
 
@@ -393,6 +393,6 @@ node ../tools/export.js slides python-basics-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 터미널과 Git 19강 · Windows·Mac 혼합 팀 설정](../128-mixed-os-team) · [커리큘럼](../README.md) · [다음: 파이썬 프로그래밍 2강 · 문자열과 리스트, for 반복문 →](../13-python-strings-lists)
+[← 이전: 터미널과 Git 20강 · Windows·Mac 혼합 팀 설정](../128-mixed-os-team) · [커리큘럼](../README.md) · [다음: 파이썬 프로그래밍 2강 · 문자열과 리스트, for 반복문 →](../13-python-strings-lists)
 
 <!-- /curriculum:nav -->

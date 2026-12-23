@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/10-vscode-jupyter/vscode-jupyter-slides.html) · [PDF 받기](https://axroadmap.com/decks/10-vscode-jupyter/vscode-jupyter-slides.pdf) | [터미널과 Git 9강 · 파이썬 개발 환경 만들기 (uv)](../09-python-uv) | [터미널과 Git 11강 · GitHub CLI 사용하기](../11-gh-cli) |
+| [브라우저로 열기](https://axroadmap.com/decks/10-vscode-jupyter/vscode-jupyter-slides.html) · [PDF 받기](https://axroadmap.com/decks/10-vscode-jupyter/vscode-jupyter-slides.pdf) | [터미널과 Git 10강 · 파이썬 개발 환경 만들기 (uv)](../09-python-uv) | [터미널과 Git 12강 · GitHub CLI 사용하기](../11-gh-cli) |
 
 <!-- /curriculum:top -->
 
@@ -294,6 +294,6 @@ node ../tools/export.js slides vscode-jupyter-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 터미널과 Git 9강 · 파이썬 개발 환경 만들기 (uv)](../09-python-uv) · [커리큘럼](../README.md) · [다음: 터미널과 Git 11강 · GitHub CLI 사용하기 →](../11-gh-cli)
+[← 이전: 터미널과 Git 10강 · 파이썬 개발 환경 만들기 (uv)](../09-python-uv) · [커리큘럼](../README.md) · [다음: 터미널과 Git 12강 · GitHub CLI 사용하기 →](../11-gh-cli)
 
 <!-- /curriculum:nav -->

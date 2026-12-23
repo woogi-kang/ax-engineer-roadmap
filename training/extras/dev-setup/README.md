@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 관련 챕터 | 번외 목록 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/extras/dev-setup/dev-setup-slides.html) · [PDF 받기](https://axroadmap.com/decks/extras/dev-setup/dev-setup-slides.pdf) | [터미널과 Git 1강 · 터미널 기본 명령어](../../01-linux-terminal), [터미널과 Git 2강 · Git 시작하기](../../02-git-basics), [터미널과 Git 5강 · 커밋 기록 한눈에 보기](../../05-git-graph), [React 1강 · Node.js와 npm 설치](../../80-nvm-npm), [Firebase 1강 · Firebase 소개와 요금제](../../117-firebase-intro) | [번외 목록](../README.md) |
+| [브라우저로 열기](https://axroadmap.com/decks/extras/dev-setup/dev-setup-slides.html) · [PDF 받기](https://axroadmap.com/decks/extras/dev-setup/dev-setup-slides.pdf) | [터미널과 Git 1강 · 터미널 기본 명령어](../../01-linux-terminal), [터미널과 Git 2강 · Git 시작하기](../../02-git-basics), [터미널과 Git 6강 · 커밋 기록 한눈에 보기](../../05-git-graph), [React 1강 · Node.js와 npm 설치](../../80-nvm-npm), [Firebase 1강 · Firebase 소개와 요금제](../../117-firebase-intro) | [번외 목록](../README.md) |
 
 <!-- /curriculum:top -->
 

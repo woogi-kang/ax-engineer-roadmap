@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/05-git-graph/git-graph-slides.html) · [PDF 받기](https://axroadmap.com/decks/05-git-graph/git-graph-slides.pdf) | [터미널과 Git 4강 · 변경 내용 비교하기 (diff)](../04-git-diff) | [터미널과 Git 6강 · 함께 작업하고 충돌 해결하기](../06-team-repo) |
+| [브라우저로 열기](https://axroadmap.com/decks/05-git-graph/git-graph-slides.html) · [PDF 받기](https://axroadmap.com/decks/05-git-graph/git-graph-slides.pdf) | [터미널과 Git 5강 · 변경 내용 비교하기 (diff)](../04-git-diff) | [터미널과 Git 7강 · 함께 작업하고 충돌 해결하기](../06-team-repo) |
 
 <!-- /curriculum:top -->
 
@@ -289,6 +289,6 @@ node ../tools/export.js slides git-graph-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 터미널과 Git 4강 · 변경 내용 비교하기 (diff)](../04-git-diff) · [커리큘럼](../README.md) · [다음: 터미널과 Git 6강 · 함께 작업하고 충돌 해결하기 →](../06-team-repo)
+[← 이전: 터미널과 Git 5강 · 변경 내용 비교하기 (diff)](../04-git-diff) · [커리큘럼](../README.md) · [다음: 터미널과 Git 7강 · 함께 작업하고 충돌 해결하기 →](../06-team-repo)
 
 <!-- /curriculum:nav -->

@@ -1,0 +1,515 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "180-git-conflicts 덱의 터미널 화면(챕터 도구로 실제 실행한 출력). 35쪽 칸은 git 2.54로 따로 실행한 출력",
+ "cells": [
+  {
+   "id": "start-1",
+   "page": 3,
+   "title": "3강이 끝난 모습에서 시작해요",
+   "part": "1. 충돌 풀기",
+   "steps": [
+    {
+     "cmd": "git log --oneline",
+     "out": [
+      "486cb9c (HEAD -> main) Merge branch 'docs/login-guide'",
+      "f0e6c3e feat: 반가움 인사 추가",
+      "29bd96c docs: README에 로그인 안내 추가",
+      "4e60a09 feat: 비밀번호 입력 추가"
+     ]
+    },
+    {
+     "cmd": "cat login.md",
+     "out": [
+      "# 로그인",
+      "아이디",
+      "비밀번호"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1-korean-1",
+   "page": 5,
+   "title": "feature/login-title에서 제목을 바꿔요",
+   "part": "1. 충돌 풀기",
+   "steps": [
+    {
+     "cmd": "git checkout -b feature/login-title",
+     "out": []
+    },
+    {
+     "cmd": "printf \"# 로그인하기\\n아이디\\n비밀번호\\n\" > login.md",
+     "out": []
+    },
+    {
+     "cmd": "git add login.md",
+     "out": []
+    },
+    {
+     "cmd": "git commit -m \"feat: 로그인 제목 바꾸기\"",
+     "out": [
+      "[feature/login-title 4ad88f3] feat: 로그인 제목 바꾸기"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2-main-1",
+   "page": 6,
+   "title": "main에서는 같은 줄을 다르게",
+   "part": "1. 충돌 풀기",
+   "steps": [
+    {
+     "cmd": "git checkout main",
+     "out": []
+    },
+    {
+     "cmd": "printf \"# 로그인 페이지\\n아이디\\n비밀번호\\n\" > login.md",
+     "out": []
+    },
+    {
+     "cmd": "git add login.md",
+     "out": []
+    },
+    {
+     "cmd": "git commit -m \"feat: 로그인 제목 다듬기\"",
+     "out": [
+      "[main 84f4952] feat: 로그인 제목 다듬기"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3-conflict-1",
+   "page": 7,
+   "title": "합치려니 멈췄어요: 충돌",
+   "part": "1. 충돌 풀기",
+   "steps": [
+    {
+     "cmd": "git merge feature/login-title",
+     "out": [
+      "CONFLICT (content): Merge conflict in login.md",
+      "Automatic merge failed; fix conflicts and then commit the result."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abort-1",
+   "page": 9,
+   "title": "헷갈리면 merge 전으로 돌아가요",
+   "part": "1. 충돌 풀기",
+   "steps": [
+    {
+     "cmd": "git merge --abort",
+     "out": []
+    },
+    {
+     "cmd": "git status",
+     "out": [
+      "On branch main",
+      "nothing to commit, working tree clean"
+     ]
+    },
+    {
+     "cmd": "git merge feature/login-title",
+     "out": [
+      "CONFLICT (content): Merge conflict in login.md",
+      "Automatic merge failed; fix conflicts and then commit the result."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c4-resolve-1",
+   "page": 10,
+   "title": "고치고 add, commit하면 끝",
+   "part": "1. 충돌 풀기",
+   "steps": [
+    {
+     "cmd": "printf \"# 로그인하기\\n아이디\\n비밀번호\\n\" > login.md",
+     "out": []
+    },
+    {
+     "cmd": "git add login.md",
+     "out": []
+    },
+    {
+     "cmd": "git commit -m \"fix: 로그인 제목 충돌 해결\"",
+     "out": [
+      "[main a4c0a4f] fix: 로그인 제목 충돌 해결"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p0-branch-1",
+   "page": 12,
+   "title": "새 브랜치에서 로그인 버튼을 만들어요",
+   "part": "2. GitHub에서 함께",
+   "steps": [
+    {
+     "cmd": "git push origin main",
+     "out": []
+    },
+    {
+     "cmd": "git checkout -b feature/login-button",
+     "out": []
+    },
+    {
+     "cmd": "echo \"로그인 버튼\" >> login.md",
+     "out": []
+    },
+    {
+     "cmd": "git add login.md",
+     "out": []
+    },
+    {
+     "cmd": "git commit -m \"feat: 로그인 버튼 추가\"",
+     "out": [
+      "[feature/login-button 4776218] feat: 로그인 버튼 추가"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p1-push-1",
+   "page": 13,
+   "title": "브랜치째 GitHub에 올려요",
+   "part": "2. GitHub에서 함께",
+   "steps": [
+    {
+     "cmd": "git push origin feature/login-button",
+     "out": [
+      " * [new branch]      feature/login-button -> feature/login-button"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p3-fetch-1",
+   "page": 16,
+   "title": "main으로 가서 fetch로 받아만 와요",
+   "part": "2. GitHub에서 함께",
+   "steps": [
+    {
+     "cmd": "git checkout main",
+     "out": [
+      "Switched to branch 'main'"
+     ]
+    },
+    {
+     "cmd": "git fetch origin",
+     "out": [
+      "   a4c0a4f..0e04baf  main       -> origin/main"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p3-log-1",
+   "page": 17,
+   "title": "GitHub 쪽 기록을 먼저 확인해요",
+   "part": "2. GitHub에서 함께",
+   "steps": [
+    {
+     "cmd": "git log --oneline origin/main",
+     "out": [
+      "0e04baf (origin/main) Merge pull request #1 from kim/feature/login-button",
+      "4776218 (origin/feature/login-button, feature/login-button) feat: 로그인 버튼 추가",
+      "a4c0a4f (HEAD -> main) fix: 로그인 제목 충돌 해결"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p3-pull-1",
+   "page": 18,
+   "title": "pull로 내 main을 맞춰요",
+   "part": "2. GitHub에서 함께",
+   "steps": [
+    {
+     "cmd": "git pull origin main",
+     "out": [
+      "Updating a4c0a4f..0e04baf",
+      "Fast-forward"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p4-delete-1",
+   "page": 19,
+   "title": "합쳐진 feature/login-button는 지워요",
+   "part": "2. GitHub에서 함께",
+   "steps": [
+    {
+     "cmd": "git branch -d feature/login-button",
+     "out": [
+      "Deleted branch feature/login-button (was 4776218)."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p5-next-1",
+   "page": 20,
+   "title": "다음 일은 최신 main에서 새 브랜치로",
+   "part": "2. GitHub에서 함께",
+   "steps": [
+    {
+     "cmd": "git checkout -b feature/login-error",
+     "out": [
+      "Switched to a new branch 'feature/login-error'"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sc-adjacent-1",
+   "page": 22,
+   "title": "다른 줄인데도 충돌이 나요",
+   "part": "3. 충돌 시나리오",
+   "steps": [
+    {
+     "cmd": "git merge feature/login-email",
+     "out": [
+      "CONFLICT (content): Merge conflict in login.md",
+      "Automatic merge failed; fix conflicts and then commit the result."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rs-adjacent-2",
+   "page": 23,
+   "title": "둘 다 남기면 돼요",
+   "part": "3. 충돌 시나리오",
+   "steps": [
+    {
+     "cmd": "printf \"이메일\\n비밀번호 (8자 이상)\\n\" > login.md",
+     "out": []
+    },
+    {
+     "cmd": "git add login.md",
+     "out": []
+    },
+    {
+     "cmd": "git commit -m \"fix: 로그인 입력 충돌 해결\"",
+     "out": [
+      "[main a7c76b5] fix: 로그인 입력 충돌 해결"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sc-delete-1",
+   "page": 24,
+   "title": "한쪽은 파일을 지우고, 한쪽은 고쳤어요",
+   "part": "3. 충돌 시나리오",
+   "steps": [
+    {
+     "cmd": "git merge chore/remove-old-login",
+     "out": [
+      "CONFLICT (modify/delete): old-login.md deleted in chore/remove-old-login and modified in HEAD.",
+      "Automatic merge failed; fix conflicts and then commit the result."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rs-delete-1",
+   "page": 25,
+   "title": "지울지 남길지 골라요",
+   "part": "3. 충돌 시나리오",
+   "steps": [
+    {
+     "cmd": "git status",
+     "out": [
+      "Unmerged paths:",
+      "  (use \"git add/rm <file>...\" as appropriate to mark resolution)",
+      "    deleted by them: old-login.md"
+     ]
+    },
+    {
+     "cmd": "git rm old-login.md",
+     "out": [
+      "rm 'old-login.md'"
+     ]
+    },
+    {
+     "cmd": "git commit -m \"chore: 옛 로그인 화면 삭제 반영\"",
+     "out": [
+      "[main 7e68b90] chore: 옛 로그인 화면 삭제 반영"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sc-addadd-1",
+   "page": 26,
+   "title": "둘 다 signup.md를 새로 만들었어요",
+   "part": "3. 충돌 시나리오",
+   "steps": [
+    {
+     "cmd": "git merge feature/signup",
+     "out": [
+      "CONFLICT (add/add): Merge conflict in signup.md",
+      "Automatic merge failed; fix conflicts and then commit the result."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rs-addadd-2",
+   "page": 27,
+   "title": "목록이면 둘 다 살려요",
+   "part": "3. 충돌 시나리오",
+   "steps": [
+    {
+     "cmd": "echo \"- 이메일\" > signup.md",
+     "out": []
+    },
+    {
+     "cmd": "echo \"- 전화번호\" >> signup.md",
+     "out": []
+    },
+    {
+     "cmd": "git add signup.md",
+     "out": []
+    },
+    {
+     "cmd": "git commit -m \"fix: 회원가입 항목 합치기\"",
+     "out": [
+      "[main 23d0c5f] fix: 회원가입 항목 합치기"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sc-pull-1",
+   "page": 28,
+   "title": "팀원이 먼저 같은 줄을 push했어요",
+   "part": "3. 충돌 시나리오",
+   "steps": [
+    {
+     "cmd": "git push origin main",
+     "out": [
+      " ! [rejected]        main -> main (fetch first)"
+     ]
+    },
+    {
+     "cmd": "git pull origin main",
+     "out": [
+      "fatal: Need to specify how to reconcile divergent branches."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rs-pull-1",
+   "page": 30,
+   "title": "다시 pull하면 익숙한 충돌이에요",
+   "part": "3. 충돌 시나리오",
+   "steps": [
+    {
+     "cmd": "git pull origin main",
+     "out": [
+      "CONFLICT (content): Merge conflict in login.md"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rs-pull-3",
+   "page": 30,
+   "title": "다시 pull하면 익숙한 충돌이에요",
+   "part": "3. 충돌 시나리오",
+   "steps": [
+    {
+     "cmd": "printf \"# 로그인하기\\n아이디\\n\" > login.md",
+     "out": []
+    },
+    {
+     "cmd": "git add login.md",
+     "out": []
+    },
+    {
+     "cmd": "git commit -m \"fix: 팀원과 로그인 제목 충돌 해결\"",
+     "out": []
+    },
+    {
+     "cmd": "git push origin main",
+     "out": [
+      "   82b872c..1ebdd15  main -> main"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rs-pr-1",
+   "page": 32,
+   "title": "내 브랜치에서 main을 받아 풀고, 다시 push",
+   "part": "3. 충돌 시나리오",
+   "steps": [
+    {
+     "cmd": "git checkout feature/login-title",
+     "out": []
+    },
+    {
+     "cmd": "git pull origin main",
+     "out": [
+      "CONFLICT (content): Merge conflict in login.md"
+     ]
+    },
+    {
+     "cmd": "printf \"# 로그인하기\\n아이디\\n비밀번호\\n\" > login.md",
+     "out": []
+    },
+    {
+     "cmd": "git add login.md",
+     "out": []
+    },
+    {
+     "cmd": "git commit -m \"fix: main과 로그인 제목 충돌 해결\"",
+     "out": []
+    },
+    {
+     "cmd": "git push origin feature/login-title",
+     "out": [
+      "   c7149cd..8feb440  feature/login-title -> feature/login-title"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "err-unmerged-1",
+   "page": 35,
+   "title": "브랜치가 안 지워져요",
+   "part": "4. 막힐 때와 요약",
+   "steps": [
+    {
+     "cmd": "git branch -d feature/login",
+     "out": [
+      "error: the branch 'feature/login' is not fully merged",
+      "hint: If you are sure you want to delete it, run 'git branch -D feature/login'"
+     ]
+    },
+    {
+     "cmd": "git merge feature/login",
+     "out": [
+      "Updating 2d16b6f..ce2ce58",
+      "Fast-forward"
+     ]
+    },
+    {
+     "cmd": "git branch -d feature/login",
+     "out": [
+      "Deleted branch feature/login (was ce2ce58)."
+     ]
+    }
+   ]
+  }
+ ]
+}

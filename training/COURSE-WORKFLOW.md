@@ -164,7 +164,7 @@ StrictMode를 끄고 기록합니다. 개발 중에 두 번 불리는 것과 다
 
 | 파일 | 등록 및 검토 항목 |
 | --- | --- |
-| [curriculum.json](curriculum.json) | 정규는 `chapters`에 폴더·파일명·제목·분류·난이도·목표를 적고 `stages[].groups` 범위에 포함합니다. 번외는 `extras`에 폴더·파일명·제목·요약·관련 강의를 적습니다. |
+| [curriculum.json](curriculum.json) | 정규는 `chapters`에 폴더·파일명·제목·분류·난이도·목표를 적고 `stages[].groups` 범위에 포함합니다. 폴더 번호가 범위 밖인 강의는 묶음의 `also`에 번호를 적고, `chapters`에서 배우는 순서대로 놓습니다. 번외는 `extras`에 폴더·파일명·제목·요약·관련 강의를 적습니다. |
 | [course-display.json](site/content/course-display.json) | 목록의 `shortGoals`와 단계별 표시 범위를 확인합니다. 같은 순번의 `stages`가 있으면 사이트가 이쪽을 우선합니다. |
 | [course-source.json](course-source.json) | 정규 강의만 `published`에 최초 공개일을 `YYYY-MM-DD`로 기록합니다. 수정일로 덮어쓰지 않습니다. |
 | `site/content/experiments/<폴더>.json` 또는 [experiments.json](site/content/experiments.json) | 정규는 폴더명, 번외는 `extras/주제`를 키로 씁니다. 슬라이드 순서가 바뀌면 문제와 다시 보기 링크도 재확인합니다. |

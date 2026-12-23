@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/123-issue-planning/issue-planning-slides.html) · [PDF 받기](https://axroadmap.com/decks/123-issue-planning/issue-planning-slides.pdf) | [터미널과 Git 13강 · 코드 리뷰와 PR 병합](../122-pr-review) | [터미널과 Git 15강 · pull 후 실행 오류 해결하기](../124-after-pull) |
+| [브라우저로 열기](https://axroadmap.com/decks/123-issue-planning/issue-planning-slides.html) · [PDF 받기](https://axroadmap.com/decks/123-issue-planning/issue-planning-slides.pdf) | [터미널과 Git 14강 · 코드 리뷰와 PR 병합](../122-pr-review) | [터미널과 Git 16강 · pull 후 실행 오류 해결하기](../124-after-pull) |
 
 <!-- /curriculum:top -->
 
@@ -246,6 +246,6 @@ node ../tools/export.js slides issue-planning-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 터미널과 Git 13강 · 코드 리뷰와 PR 병합](../122-pr-review) · [커리큘럼](../README.md) · [다음: 터미널과 Git 15강 · pull 후 실행 오류 해결하기 →](../124-after-pull)
+[← 이전: 터미널과 Git 14강 · 코드 리뷰와 PR 병합](../122-pr-review) · [커리큘럼](../README.md) · [다음: 터미널과 Git 16강 · pull 후 실행 오류 해결하기 →](../124-after-pull)
 
 <!-- /curriculum:nav -->

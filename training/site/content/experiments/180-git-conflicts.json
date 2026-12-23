@@ -1,0 +1,38 @@
+{
+  "scene": "git",
+  "slide": 7,
+  "title": "같은 줄을 다르게 고치고 합치면?",
+  "why": "양쪽 브랜치가 같은 줄을 고치면 Git은 어느 쪽이 맞는지 고르지 않아요. 두 내용을 파일에 나란히 적어 두고 사람이 고를 때까지 멈춰요.",
+  "start": {
+    "commits": [
+      { "id": "A", "msg": "로그인 화면", "files": { "login.md": "# 로그인" } },
+      { "id": "B", "msg": "제목: 로그인하기", "parents": ["A"], "files": { "login.md": "# 로그인하기" } },
+      { "id": "C", "msg": "제목: 로그인 페이지", "parents": ["A"], "files": { "login.md": "# 로그인 페이지" } }
+    ],
+    "branches": { "main": "C", "feature/login-title": "B" },
+    "head": "main"
+  },
+  "intro": "login.md의 제목 줄을 feature/login-title에서는 '로그인하기'로, main에서는 '로그인 페이지'로 고쳐 커밋했어요. 지금 main에 있어요.",
+  "steps": [
+    { "run": "git merge feature/login-title", "note": "합치다가 멈췄어요. login.md에 두 제목과 충돌 표시 세 줄이 같이 들어갔고, 새 커밋은 아직 없어요." },
+    { "run": "echo \"# 로그인하기\" > login.md", "note": "표시 세 줄을 지우고 남길 제목만 적었어요. 에디터로 고쳐도 같아요." },
+    { "run": "git add login.md", "note": "이 파일의 충돌을 풀었다고 Git에 알려요." },
+    { "run": "git commit -m \"제목 충돌 해결\"", "note": "두 길을 잇는 커밋이 생기고 main이 그 커밋으로 옮겨 갔어요. 이제 합치기가 끝났어요." }
+  ],
+  "predict": {
+    "after": 1,
+    "ask": "main에서 git merge feature/login-title을 치면 login.md는 어떻게 될까요?",
+    "options": ["main의 제목이 남아요", "합쳐 오는 쪽 제목으로 바뀌어요", "두 제목이 다 적히고 멈춰요"],
+    "answer": "두 제목이 다 적히고 멈춰요",
+    "expect": { "result": true, "map": { "conflict": "두 제목이 다 적히고 멈춰요", "ok": "합쳐 오는 쪽 제목으로 바뀌어요", "noop": "main의 제목이 남아요" } },
+    "why": "같은 줄이 양쪽에서 달라졌어요. Git은 한쪽을 버리지 않고 <<<<<<< HEAD 아래에 main 것, ======= 아래에 합쳐 오는 쪽 것을 적어 둬요."
+  },
+  "again": {
+    "run": "git log --oneline",
+    "ask": "충돌을 풀고 커밋한 뒤 git log --oneline을 치면 커밋이 몇 개 나올까요?",
+    "options": ["2개", "3개", "4개"],
+    "answer": "4개",
+    "expect": { "count": "main", "map": { "2": "2개", "3": "3개", "4": "4개" } },
+    "why": "처음 커밋, 양쪽에서 제목을 고친 커밋 두 개, 충돌을 풀며 만든 커밋까지 네 개예요. 고르지 않은 제목의 커밋도 기록에는 남아요."
+  }
+}

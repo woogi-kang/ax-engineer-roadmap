@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/127-history-search/history-search-slides.html) · [PDF 받기](https://axroadmap.com/decks/127-history-search/history-search-slides.pdf) | [터미널과 Git 17강 · 푸시한 커밋 되돌리기](../126-undo-after-push) | [터미널과 Git 19강 · Windows·Mac 혼합 팀 설정](../128-mixed-os-team) |
+| [브라우저로 열기](https://axroadmap.com/decks/127-history-search/history-search-slides.html) · [PDF 받기](https://axroadmap.com/decks/127-history-search/history-search-slides.pdf) | [터미널과 Git 18강 · 푸시한 커밋 되돌리기](../126-undo-after-push) | [터미널과 Git 20강 · Windows·Mac 혼합 팀 설정](../128-mixed-os-team) |
 
 <!-- /curriculum:top -->
 
@@ -218,6 +218,6 @@ History 버튼 자리는 문서에 적혀 있지 않아서 실제 GitHub 화면 
 
 <!-- curriculum:nav -->
 
-[← 이전: 터미널과 Git 17강 · 푸시한 커밋 되돌리기](../126-undo-after-push) · [커리큘럼](../README.md) · [다음: 터미널과 Git 19강 · Windows·Mac 혼합 팀 설정 →](../128-mixed-os-team)
+[← 이전: 터미널과 Git 18강 · 푸시한 커밋 되돌리기](../126-undo-after-push) · [커리큘럼](../README.md) · [다음: 터미널과 Git 20강 · Windows·Mac 혼합 팀 설정 →](../128-mixed-os-team)
 
 <!-- /curriculum:nav -->
