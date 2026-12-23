@@ -115,7 +115,7 @@ W("pr-flow", "\n".join(f))
 
 # ---------- pr-github ----------
 g = [sec("pr-github"), head("GitHub에서 함께", "Pull Request 화면에서 할 일", "#6B47D6")]
-g.append('<div style="position:absolute;left:96px;top:260px;width:1100px;height:660px;background:#FFFFFF;border:2px solid #D0D7DE;border-radius:20px"></div>')
+g.append('<div style="position:absolute;left:96px;top:260px;width:1100px;height:602px;background:#FFFFFF;border:2px solid #D0D7DE;border-radius:20px"></div>')
 g.append(f'<p id="pr-title" style="position:absolute;left:136px;top:296px;width:1020px;font-size:36px;font-weight:700;color:#1D2330">feat: 로그인 버튼 추가 <span style="color:#6A7180">#1</span></p>')
 g.append(f'<div id="pr-base" style="position:absolute;left:136px;top:366px;width:1020px;display:flex;flex-direction:row;gap:12px;align-items:center">'
          f'<p style="font-size:24px;font-weight:700;color:#FFFFFF;background:#1F8A4C;padding:4px 16px;border-radius:20px">Open</p>'
@@ -128,14 +128,18 @@ g.append(f'<div id="pr-files" style="position:absolute;left:136px;top:614px;widt
          f'<p style="font-size:24px;font-weight:700;color:#1D2330">Files changed</p><p style="font-family:{MONO};font-size:24px;color:#1A7340">+ 로그인 버튼</p></div>')
 g.append('<div id="pr-btns" style="position:absolute;left:136px;top:762px;width:1020px;display:flex;flex-direction:row;gap:16px;align-items:center">'
          '<p style="font-size:26px;font-weight:700;color:#FFFFFF;background:#1F8A4C;padding:12px 24px;border-radius:10px">Merge pull request</p>'
+         '<p style="font-size:26px;color:#6A7180">→</p>'
+         '<p style="font-size:26px;font-weight:700;color:#FFFFFF;background:#1F8A4C;padding:12px 24px;border-radius:10px">Confirm merge</p>'
+         '<p style="font-size:26px;color:#6A7180">→</p>'
          '<p style="font-size:26px;font-weight:700;color:#1D2330;background:#F6F8FA;border:2px solid #D0D7DE;padding:10px 22px;border-radius:10px">Delete branch</p></div>')
-anns = [(296, "제목: 커밋 메시지처럼 타입: 요약"), (366, "어디로 ← 무엇을 합치는지"), (440, "무엇을 왜 바꿨는지"), (614, "바뀐 줄 확인, 댓글로 리뷰"), (762, "합치고 나면 GitHub 브랜치 삭제")]
+anns = [(296, "제목: 커밋 메시지처럼 타입: 요약"), (366, "어디로 ← 무엇을 합치는지"), (440, "무엇을 왜 바꿨는지"), (614, "바뀐 줄 확인, 댓글로 리뷰"), (762, "차례로 눌러 합치고, 브랜치 삭제")]
 for i, (y, txt) in enumerate(anns):
     g.append(f'<div data-build-in="fade order {i+1}" style="position:absolute;left:1236px;top:{y}px;width:588px;display:flex;flex-direction:row;gap:14px;align-items:center">'
              f'<p style="width:44px;height:44px;flex:none;font-size:26px;font-weight:900;line-height:44px;text-align:center;color:#FFFFFF;background:#6B47D6;border-radius:22px">{i+1}</p>'
              f'<p style="font-size:26px;font-weight:700;color:#1D2330">{txt}</p></div>')
 g += [spot(k + 1, target=t, pad=10, r=12, dim=0.5) for k, t in enumerate(["pr-title", "pr-base", "pr-desc", "pr-files", "pr-btns"])] + [spot_off(6)]
-g.append('<aside>push 하면 GitHub 저장소 화면 위쪽에 Compare &amp; pull request 버튼이 떠요. 누르면 이 화면이 나와요. 화면 모양은 GitHub 업데이트에 따라 조금 다를 수 있어요. Merge pull request를 누르면 GitHub 안에서 merge 커밋이 생기고, 내 컴퓨터에는 다음 장처럼 pull로 받아요.</aside></section>')
+g.append('<p style="position:absolute;left:96px;top:904px;width:1728px;font-size:32px;font-weight:700;line-height:1.4;color:#1D2330">이 화면은 Compare &amp; pull request를 누르고, 제목을 확인한 뒤 Create pull request를 누르면 나와요.</p>')
+g.append('<aside>push 하면 GitHub 저장소 화면 위쪽에 Compare &amp; pull request 버튼이 떠요. 누르고 제목을 확인한 뒤 Create pull request를 누르면 이 화면이 나와요. 화면 모양은 GitHub 업데이트에 따라 조금 다를 수 있어요. Merge pull request를 누르면 Confirm merge 버튼이 나와요. Confirm merge까지 눌러야 GitHub 안에서 merge 커밋이 생기고, 내 컴퓨터에는 다음 장처럼 pull로 받아요.</aside></section>')
 W("pr-github", "\n".join(g))
 
 # ---------- strategy ----------
@@ -467,7 +471,7 @@ for k, (msg, sit, fix) in enumerate(rows):
               f'<p style="width:280px;flex:none;font-size:28px;font-weight:700;color:#1D2330">{sit}</p>'
               f'<p style="font-size:28px;color:#4A5262">{fix}</p></div>')
 cs.append('</div></div>')
-cs.append(takeaway("어떤 충돌이든 막히면 git merge --abort로 처음으로 돌아갈 수 있어요.", 900, order=2))
+cs.append(takeaway("CONFLICT로 멈춘 merge는 커밋하기 전이면 git merge --abort로 돌아갈 수 있어요.", 900, order=2))
 page("conflict-sum", EBS, "메시지로 충돌 종류를 알아봐요", cs,
      "메시지 첫 단어만 봐도 무엇을 할지 알 수 있어요. 충돌을 푼 뒤에는 git status로 남은 충돌 파일이 없는지 확인하고 커밋해요.")
 

@@ -87,7 +87,7 @@
         },
         {
           "id": "g2",
-          "q": "GitHub에서 Merge pull request를 누른 뒤 main에서 `git fetch origin`을 쳤어요. 무엇이 바뀌나요?",
+          "q": "GitHub에서 Merge pull request와 Confirm merge를 누른 뒤 main에서 `git fetch origin`을 쳤어요. 무엇이 바뀌나요?",
           "code": "   a4c0a4f..0e04baf  main -> origin/main",
           "choices": [
             "내 main이 GitHub과 같아져요",

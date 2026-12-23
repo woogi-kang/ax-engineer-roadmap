@@ -1,5 +1,5 @@
 # Generates the hand-drawn pages of the branch deck (cover, toc, concept, reset, error pages).
-# The conflict and Pull Request pages moved to 180-git-conflicts/tools/gen_pages.py.
+# The conflict and Pull Request pages moved to 188-git-conflicts/tools/gen_pages.py.
 # Usage: python3 tools/gen_pages.py slides
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
@@ -171,7 +171,7 @@ m.append(node(o0 + 664, ym, BL, 22, "merge", ' data-build-in="pop order 2"'))
 m.append(pill(o0 + 544, yu - 66, "docs", "orange"))
 m.append(pill(o0 + 664, ym + 40, "main", "main", ' data-build-in="rise order 2"'))
 m.append('<p style="position:absolute;left:96px;top:900px;width:1728px;font-size:28px;font-weight:700;color:#1D2330">명령은 똑같이 git merge 브랜치이름. 어느 쪽이 될지는 Git이 정해요.</p>')
-m.append('<aside>왼쪽은 feature/login, 오른쪽은 docs/login-guide를 합친 모습이에요. merge 커밋(흰 점)은 부모가 둘이라 두 줄기의 기록을 모두 품고 있어요. 팀 작업에서는 GitHub의 Pull Request로 합칠 때 대부분 오른쪽처럼 merge 커밋이 생겨요.</aside></section>')
+m.append('<aside>왼쪽은 feature/login, 오른쪽은 docs/login-guide를 합친 모습이에요. merge 커밋(흰 점)은 부모가 둘이라 두 줄기의 기록을 모두 품고 있어요. 팀 작업에서는 다음 강의에서 배울 Pull Request로 합칠 때 대부분 오른쪽처럼 merge 커밋이 생겨요.</aside></section>')
 W("merge-kinds", "\n".join(m))
 
 # ---------- errors ----------
