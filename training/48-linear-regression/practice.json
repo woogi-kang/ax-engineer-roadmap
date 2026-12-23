@@ -40,6 +40,7 @@
    "page": 4,
    "title": "맨 위 세 셀: 불러오기, 한글 글꼴, office.csv 읽기",
    "part": "들어가기",
+   "nb": true,
    "steps": [
     {
      "cmd": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt",
@@ -65,6 +66,7 @@
    "page": 9,
    "title": "가장 짧은 학습: 만들고, 문제와 정답을 넣고, fit",
    "part": "1 · 왜 필요한가",
+   "nb": true,
    "steps": [
     {
      "cmd": "from sklearn.linear_model import LinearRegression\n\nmodel = LinearRegression()\n\nX = office[[\"area\"]]\ny = office[\"price\"]\nmodel.fit(X, y)\n\nprint(\"기울기 w:\", model.coef_[0], \"정답: 450\")\nprint(\"절편 b:\", model.intercept_, \"정답: 5000\")",
@@ -80,6 +82,7 @@
    "page": 9,
    "title": "가장 짧은 학습: 만들고, 문제와 정답을 넣고, fit",
    "part": "1 · 왜 필요한가",
+   "nb": true,
    "steps": [
     {
      "cmd": "model.coef_",
@@ -100,6 +103,7 @@
    "page": 11,
    "title": "model을 셀에 치면 어떤 모델인지 이름이 나와요",
    "part": "2 · 학습하고 예측하기",
+   "nb": true,
    "steps": [
     {
      "cmd": "model",
@@ -114,6 +118,7 @@
    "page": 12,
    "title": "X는 대괄호 두 겹으로 표, y는 한 겹으로 한 줄이에요",
    "part": "2 · 학습하고 예측하기",
+   "nb": true,
    "steps": [
     {
      "cmd": "print(X.shape, y.shape)",
@@ -128,6 +133,7 @@
    "page": 16,
    "title": "model.predict(new): 학습 때와 같은 열 이름의 표를 넣어요",
    "part": "2 · 학습하고 예측하기",
+   "nb": true,
    "steps": [
     {
      "cmd": "new = pd.DataFrame({\"area\": [33, 59]})\nmodel.predict(new).round(-1)",
@@ -142,6 +148,7 @@
    "page": 16,
    "title": "model.predict(new): 학습 때와 같은 열 이름의 표를 넣어요",
    "part": "2 · 학습하고 예측하기",
+   "nb": true,
    "steps": [
     {
      "cmd": "model.predict(new)",
@@ -164,6 +171,7 @@
    "page": 17,
    "title": "직선 그리기: 면적 순서로 정렬한 뒤 plot으로 이어요",
    "part": "2 · 학습하고 예측하기",
+   "nb": true,
    "steps": [
     {
      "cmd": "y_pred = model.predict(X)\n\nline = X.sort_values(\"area\")\nline_pred = model.predict(line)\n\nplt.figure(figsize=(8, 5))\nplt.scatter(office[\"area\"], office[\"price\"], alpha=0.6, label=\"실제 시세\")\nplt.plot(line[\"area\"], line_pred, color=\"red\", label=\"모델의 직선\")\nplt.title(\"오피스텔 시세 200건\")\nplt.xlabel(\"면적\")\nplt.ylabel(\"가격\")\nplt.legend()\nplt.show()",
@@ -177,6 +185,7 @@
    "page": 17,
    "title": "직선 그리기: 면적 순서로 정렬한 뒤 plot으로 이어요",
    "part": "2 · 학습하고 예측하기",
+   "nb": true,
    "steps": [
     {
      "cmd": "line.head(3)",
@@ -194,6 +203,7 @@
    "page": 18,
    "title": "predict(X)로 예측한 200건을 정답 옆에 놓아 봐요",
    "part": "2 · 학습하고 예측하기",
+   "nb": true,
    "steps": [
     {
      "cmd": "print(len(y_pred))\nprint(y_pred[:3])",
@@ -209,6 +219,7 @@
    "page": 18,
    "title": "predict(X)로 예측한 200건을 정답 옆에 놓아 봐요",
    "part": "2 · 학습하고 예측하기",
+   "nb": true,
    "steps": [
     {
      "cmd": "errors = y - y_pred\ntable = pd.DataFrame({\"정답\": y, \"예측\": y_pred, \"오차\": errors}).round(0)\ntable.head()",
@@ -228,6 +239,7 @@
    "page": 19,
    "title": "오차를 그냥 더하면 0이 돼요. +와 -가 서로 지워져서예요",
    "part": "3 · 채점하기",
+   "nb": true,
    "steps": [
     {
      "cmd": "print(\"오차 합:\", errors.sum().round(6))",
@@ -242,6 +254,7 @@
    "page": 20,
    "title": "MAE: 오차의 절댓값을 평균 내요. 평균 2,510만 원쯤 틀려요",
    "part": "3 · 채점하기",
+   "nb": true,
    "steps": [
     {
      "cmd": "print(\"오차 절댓값 평균:\", errors.abs().mean())",
@@ -256,6 +269,7 @@
    "page": 23,
    "title": "인자 순서를 바꾸면",
    "part": "3 · 채점하기",
+   "nb": true,
    "steps": [
     {
      "cmd": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt",
@@ -297,6 +311,7 @@
    "page": 25,
    "title": "np.ones로 True 200개를 만들고 특이 매물만 False로",
    "part": "4 · 특이 매물과 데이터 분석 3강 비교",
+   "nb": true,
    "steps": [
     {
      "cmd": "special = [17, 134, 178, 172, 122]\n\nnormal = np.ones(len(office), dtype=bool)\nnormal[special] = False\nprint(\"특이 매물:\", special)\nprint(\"정상 매물:\", normal.sum())",
@@ -312,6 +327,7 @@
    "page": 25,
    "title": "np.ones로 True 200개를 만들고 특이 매물만 False로",
    "part": "4 · 특이 매물과 데이터 분석 3강 비교",
+   "nb": true,
    "steps": [
     {
      "cmd": "print(normal[14:20])",
@@ -326,6 +342,7 @@
    "page": 26,
    "title": "특이 매물 5건을 빼고 채점하면 R²가 0.80에서 0.92로 올라요",
    "part": "4 · 특이 매물과 데이터 분석 3강 비교",
+   "nb": true,
    "steps": [
     {
      "cmd": "all_rows = np.ones(len(office), dtype=bool)\ncases = [(\"전체 200건\", all_rows), (\"특이 매물 뺀 195건\", normal)]\n\nfor name, mask in cases:\n    y_true = y[mask]\n    y_hat = y_pred[mask]\n    mae = mean_absolute_error(y_true, y_hat)\n    rmse = root_mean_squared_error(y_true, y_hat)\n    r2 = r2_score(y_true, y_hat)\n    print(f\"{name} MAE {mae:,.0f} | RMSE {rmse:,.0f} | R2 {r2:.2f}\")",
@@ -341,6 +358,7 @@
    "page": 27,
    "title": "데이터 분석 3강의 상관계수를 제곱하면 오늘의 R²와 같아요",
    "part": "4 · 특이 매물과 데이터 분석 3강 비교",
+   "nb": true,
    "steps": [
     {
      "cmd": "print(\"상관계수:\", office[\"area\"].corr(office[\"price\"]))\nprint(\"상관계수 제곱:\", office[\"area\"].corr(office[\"price\"]) ** 2)",
@@ -356,6 +374,7 @@
    "page": 28,
    "title": "X를 1차원으로",
    "part": "5 · 오류와 함정",
+   "nb": true,
    "steps": [
     {
      "cmd": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt",
@@ -394,6 +413,7 @@
    "page": 30,
    "title": "predict에 숫자만, 리스트로",
    "part": "5 · 오류와 함정",
+   "nb": true,
    "steps": [
     {
      "cmd": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt",
@@ -450,6 +470,7 @@
    "page": 31,
    "title": "fit 전에 predict",
    "part": "5 · 오류와 함정",
+   "nb": true,
    "steps": [
     {
      "cmd": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt",
@@ -472,6 +493,7 @@
    "page": 32,
    "title": "special을 넣은 원래 셀",
    "part": "5 · 오류와 함정",
+   "nb": true,
    "steps": [
     {
      "cmd": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt",
@@ -526,6 +548,7 @@
    "page": 33,
    "title": "오피스텔 견적표",
    "part": "6 · 실제 상황",
+   "nb": true,
    "steps": [
     {
      "cmd": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt",
@@ -578,6 +601,7 @@
    "page": 34,
    "title": "오차가 1만이 넘는 줄을 고르면 데이터 분석 3강의 특이 매물 5건이 나와요",
    "part": "6 · 실제 상황",
+   "nb": true,
    "steps": [
     {
      "cmd": "big = table[table[\"오차\"] > 10000]\nbig",
@@ -597,6 +621,7 @@
    "page": 35,
    "title": "특이 매물 빼고 다시 학습",
    "part": "6 · 실제 상황",
+   "nb": true,
    "steps": [
     {
      "cmd": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt",
@@ -641,6 +666,7 @@
    "page": 36,
    "title": "미국 집값을 면적으로",
    "part": "6 · 실제 상황",
+   "nb": true,
    "steps": [
     {
      "cmd": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt",

@@ -20,6 +20,7 @@
    "page": 8,
    "title": "사진 한 칸은 0(검정)부터 1(흰색) 사이 숫자예요",
    "part": "2 · 사진은 숫자 표",
+   "nb": true,
    "steps": [
     {
      "cmd": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn.datasets import fetch_olivetti_faces",
@@ -59,6 +60,7 @@
    "page": 12,
    "title": "40명의 첫 사진을 4줄 × 10칸에 그려요",
    "part": "2 · 사진은 숫자 표",
+   "nb": true,
    "steps": [
     {
      "cmd": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn.datasets import fetch_olivetti_faces",
@@ -104,6 +106,7 @@
    "page": 29,
    "title": "사진 한 장을 대괄호 없이 넣으면 2D를 달라고 해요",
    "part": "5 · 오류와 함정",
+   "nb": true,
    "steps": [
     {
      "cmd": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn.datasets import fetch_olivetti_faces",
@@ -193,6 +196,7 @@
    "page": 33,
    "title": "같은 사람인데 다른 사람보다 멀 때도 있어요",
    "part": "5 · 오류와 함정",
+   "nb": true,
    "steps": [
     {
      "cmd": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn.datasets import fetch_olivetti_faces",
@@ -252,6 +256,7 @@
    "page": 35,
    "title": "K=5 모델이 틀린 13장을 모아 보면 헷갈린 사람이 보여요",
    "part": "6 · 실제 상황",
+   "nb": true,
    "steps": [
     {
      "cmd": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn.datasets import fetch_olivetti_faces",

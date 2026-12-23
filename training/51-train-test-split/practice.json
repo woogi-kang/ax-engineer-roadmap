@@ -20,6 +20,7 @@
    "page": 4,
    "title": "맨 위 셀은 3강과 같은 학생 10명, 같은 X와 y예요",
    "part": "들어가기",
+   "nb": true,
    "steps": [
     {
      "cmd": "import pandas as pd\nimport matplotlib.pyplot as plt\nfrom sklearn.linear_model import LinearRegression, SGDRegressor\nfrom sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score",
@@ -36,6 +37,7 @@
    "page": 5,
    "title": "3강의 R² 0.99는 학습한 10명으로 다시 친 시험이에요",
    "part": "1 · 왜 필요한가",
+   "nb": true,
    "steps": [
     {
      "cmd": "model = LinearRegression()\nmodel.fit(X, y)\ny_pred = model.predict(X)\nprint(f\"MAE: {mean_absolute_error(y, y_pred):.4f}\")\nprint(f\"R2: {r2_score(y, y_pred):.4f}\")",
@@ -51,6 +53,7 @@
    "page": 9,
    "title": "train_test_split은 네 가지를 X 두 개, y 두 개 순서로 돌려줘요",
    "part": "2 · 나눠서 채점하기",
+   "nb": true,
    "steps": [
     {
      "cmd": "from sklearn.model_selection import train_test_split\n\nX_train, X_test, y_train, y_test = train_test_split(\n    X,\n    y,\n    test_size=0.3,\n    random_state=42\n)\n\nprint(\"X_train:\", X_train.shape)\nprint(\"X_test:\", X_test.shape)\nprint(\"y_train:\", y_train.shape)\nprint(\"y_test:\", y_test.shape)",
@@ -68,6 +71,7 @@
    "page": 10,
    "title": "test_size는 채점용 비율, random_state는 섞는 순서 번호예요",
    "part": "2 · 나눠서 채점하기",
+   "nb": true,
    "steps": [
     {
      "cmd": "for size in [0.2, 0.3, 0.5]:\n    X_a, X_b, y_a, y_b = train_test_split(X, y, test_size=size, random_state=42)\n    print(size, \"→ 학습용\", len(X_a), \"명, 채점용\", len(X_b), \"명\")",
@@ -84,6 +88,7 @@
    "page": 11,
    "title": "나누기 전에 섞어요. 채점용은 8번, 1번, 5번 학생이에요",
    "part": "2 · 나눠서 채점하기",
+   "nb": true,
    "steps": [
     {
      "cmd": "print(\"학습용 학생:\", list(X_train.index))\nprint(\"채점용 학생:\", list(X_test.index))",
@@ -99,6 +104,7 @@
    "page": 12,
    "title": "random_state를 빼면 실행할 때마다 다른 학생이 채점용이 돼요",
    "part": "2 · 나눠서 채점하기",
+   "nb": true,
    "steps": [
     {
      "cmd": "X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3)\nprint(\"채점용 학생:\", list(X_test.index))",
@@ -131,6 +137,7 @@
    "page": 13,
    "title": "학습용 7명으로 fit, 채점용 3명으로 채점해요",
    "part": "2 · 나눠서 채점하기",
+   "nb": true,
    "steps": [
     {
      "cmd": "test_model = LinearRegression()\ntest_model.fit(X_train, y_train)\n\ntest_pred = test_model.predict(X_test)\n\nprint(f\"MAE: {mean_absolute_error(y_test, test_pred):.4f}\")\nprint(f\"MSE: {mean_squared_error(y_test, test_pred):.4f}\")\nprint(f\"R2: {r2_score(y_test, test_pred):.4f}\")",
@@ -147,6 +154,7 @@
    "page": 14,
    "title": "학습한 7명으로 재면 0.9992, 처음 보는 3명은 0.93이에요",
    "part": "2 · 나눠서 채점하기",
+   "nb": true,
    "steps": [
     {
      "cmd": "train_pred = test_model.predict(X_train)\nprint(f\"학습용 7명 R2: {r2_score(y_train, train_pred):.4f}\")\nprint(f\"채점용 3명 R2: {r2_score(y_test, test_pred):.4f}\")",
@@ -162,6 +170,7 @@
    "page": 15,
    "title": "크기를 안 맞추고 SGD로 배우면 기울기가 수백억으로 터져요",
    "part": "3 · 열의 크기 맞추기",
+   "nb": true,
    "steps": [
     {
      "cmd": "raw = SGDRegressor(\n    loss=\"squared_error\",\n    learning_rate=\"constant\",\n    eta0=0.01,\n    max_iter=3000,\n    random_state=42\n)\n\nraw.fit(X_train, y_train)\nprint(\"기울기 w:\", raw.coef_)\nprint(\"예측:\", raw.predict(X_test))",
@@ -177,6 +186,7 @@
    "page": 16,
    "title": "describe()로 보면 열마다 숫자가 퍼진 크기가 달라요",
    "part": "3 · 열의 크기 맞추기",
+   "nb": true,
    "steps": [
     {
      "cmd": "X.describe().round(2)",
@@ -199,6 +209,7 @@
    "page": 17,
    "title": "표준화: 평균을 빼고 표준편차로 나눠요. 점 모양은 그대로예요",
    "part": "3 · 열의 크기 맞추기",
+   "nb": true,
    "steps": [
     {
      "cmd": "x = X_train[\"study_hours\"]\nprint(list(x))\nprint(\"평균:\", x.mean().round(2))\nprint(\"표준편차:\", x.std(ddof=0).round(2))\nprint(\"첫 학생:\", ((x.iloc[0] - x.mean()) / x.std(ddof=0)).round(2))",
@@ -216,6 +227,7 @@
    "page": 18,
    "title": "StandardScaler: 학습용은 fit_transform, 채점용은 transform",
    "part": "3 · 열의 크기 맞추기",
+   "nb": true,
    "steps": [
     {
      "cmd": "from sklearn.preprocessing import StandardScaler\n\nscaler = StandardScaler()\n\nX_train_scaled = scaler.fit_transform(X_train)\nX_test_scaled = scaler.transform(X_test)\n\nscaled_df = pd.DataFrame(X_train_scaled, columns=features)\nscaled_df.round(2)",
@@ -237,6 +249,7 @@
    "page": 19,
    "title": "fit은 자를 만들고, transform은 그 자로 재요. 채점용도 같은 자예요",
    "part": "3 · 열의 크기 맞추기",
+   "nb": true,
    "steps": [
     {
      "cmd": "print(\"평균:\", scaler.mean_.round(2))\nprint(\"표준편차:\", scaler.scale_.round(2))",
@@ -252,6 +265,7 @@
    "page": 20,
    "title": "바꾼 학습용 표는 열마다 평균 0, 표준편차 1이에요",
    "part": "3 · 열의 크기 맞추기",
+   "nb": true,
    "steps": [
     {
      "cmd": "print(\"평균:\", X_train_scaled.mean(axis=0).round(2))\nprint(\"표준편차:\", X_train_scaled.std(axis=0).round(2))",
@@ -267,6 +281,7 @@
    "page": 21,
    "title": "크기를 맞춘 표로 SGD를 학습하면 채점용 R²가 0.95예요",
    "part": "4 · SGD로 세 열 배우기",
+   "nb": true,
    "steps": [
     {
      "cmd": "sgd = SGDRegressor(\n    loss=\"squared_error\",\n    learning_rate=\"constant\",\n    eta0=0.01,\n    max_iter=3000,\n    random_state=42\n)\n\nsgd.fit(X_train_scaled, y_train)\n\nsgd_pred = sgd.predict(X_test_scaled)\n\nprint(f\"MAE: {mean_absolute_error(y_test, sgd_pred):.4f}\")\nprint(f\"MSE: {mean_squared_error(y_test, sgd_pred):.4f}\")\nprint(f\"R2: {r2_score(y_test, sgd_pred):.4f}\")",
@@ -291,6 +306,7 @@
    "page": 22,
    "title": "partial_fit 반복으로 epoch마다 기울기 셋과 MSE를 적어 둬요",
    "part": "4 · SGD로 세 열 배우기",
+   "nb": true,
    "steps": [
     {
      "cmd": "sgd_curve = SGDRegressor(\n    loss=\"squared_error\",\n    learning_rate=\"constant\",\n    eta0=0.01,\n    random_state=42\n)\n\nepochs = 500\nhistory = []\n\nfor epoch in range(epochs):\n    sgd_curve.partial_fit(X_train_scaled, y_train)\n    pred = sgd_curve.predict(X_train_scaled)\n    history.append({\n        \"epoch\": epoch + 1,\n        \"w1\": sgd_curve.coef_[0],\n        \"w2\": sgd_curve.coef_[1],\n        \"w3\": sgd_curve.coef_[2],\n        \"bias\": sgd_curve.intercept_[0],\n        \"mse\": mean_squared_error(y_train, pred),\n    })\n\nhistory_df = pd.DataFrame(history)\nhistory_df.round(2).tail()",
@@ -310,6 +326,7 @@
    "page": 23,
    "title": "기울기 셋이 epoch마다 어떻게 바뀌는지 한 그래프에 그려요",
    "part": "4 · SGD로 세 열 배우기",
+   "nb": true,
    "steps": [
     {
      "cmd": "fig, ax = plt.subplots(figsize=(10, 5))\n\nax.plot(history_df[\"epoch\"], history_df[\"w1\"], label=\"study\")\nax.plot(history_df[\"epoch\"], history_df[\"w2\"], label=\"sleep\")\nax.plot(history_df[\"epoch\"], history_df[\"w3\"], label=\"count\")\n\nax.set_title(\"기울기 w1, w2, w3의 변화\")\nax.set_xlabel(\"epoch\")\nax.legend()\nax.grid(alpha=0.3)\nplt.show()",
@@ -323,6 +340,7 @@
    "page": 26,
    "title": "네 칸 순서를 바꿔 적으면 y_train에 X_test가 들어가요",
    "part": "5 · 오류와 함정",
+   "nb": true,
    "steps": [
     {
      "cmd": "X_train, y_train, X_test, y_test = train_test_split(\n    X, y, test_size=0.3, random_state=42\n)\nprint(\"y_train:\", y_train.shape)",
@@ -349,6 +367,7 @@
    "page": 27,
    "title": "채점용에 fit_transform을 쓰면 오류 없이 점수가 떨어져요",
    "part": "5 · 오류와 함정",
+   "nb": true,
    "steps": [
     {
      "cmd": "wrong = StandardScaler().fit_transform(X_test)\nprint(pd.DataFrame(X_test_scaled, columns=features).round(2))\nprint(pd.DataFrame(wrong, columns=features).round(2))",
@@ -379,6 +398,7 @@
    "page": 28,
    "title": "바꾸지 않은 X_test를 predict에 넣으면 249점이 나와요",
    "part": "5 · 오류와 함정",
+   "nb": true,
    "steps": [
     {
      "cmd": "bad = sgd.predict(X_test)\nprint(\"예측:\", bad.round(1))",
@@ -396,6 +416,7 @@
    "page": 29,
    "title": "바꾼 열의 기울기 9.37은 '1시간에 9.37점'이 아니에요",
    "part": "5 · 오류와 함정",
+   "nb": true,
    "steps": [
     {
      "cmd": "print(\"공부 시간 표준편차:\", scaler.scale_[0].round(2), \"시간\")\nprint(\"기울기 w1:\", sgd.coef_[0].round(2))",
@@ -417,6 +438,7 @@
    "page": 30,
    "title": "새 학생 예측: 학습용 자로 바꾼 다음 predict에 넣어요",
    "part": "6 · 실제 상황",
+   "nb": true,
    "steps": [
     {
      "cmd": "new = pd.DataFrame({\n    \"study_hours\": [4],\n    \"sleep_hours\": [7],\n    \"practice_count\": [30],\n})\nnew_scaled = scaler.transform(new)\nprint(new_scaled.round(2))\nprint(\"SGD:\", sgd.predict(new_scaled).round(2))\nprint(\"LinearRegression:\", test_model.predict(new).round(2))",
@@ -433,6 +455,7 @@
    "page": 31,
    "title": "random_state만 바꿔도 3명 채점 점수가 0.89에서 0.98까지 흔들려요",
    "part": "6 · 실제 상황",
+   "nb": true,
    "steps": [
     {
      "cmd": "for seed in [0, 1, 2, 3, 42]:\n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=seed)\n    m = LinearRegression()\n    m.fit(X_train, y_train)\n    r2 = r2_score(y_test, m.predict(X_test))\n    print(f\"random_state={seed:2} 채점용 {list(X_test.index)} R2 {r2:.2f}\")",
@@ -452,6 +475,7 @@
    "page": 32,
    "title": "오피스텔 200건: 나눠서 채점하고, 2강에서 터진 SGD 살리기",
    "part": "6 · 실제 상황",
+   "nb": true,
    "steps": [
     {
      "cmd": "office = pd.read_csv(\"datasets/office.csv\")\nXo = office[[\"area\"]]\nyo = office[\"price\"]\n\nXo_train, Xo_test, yo_train, yo_test = train_test_split(Xo, yo, test_size=0.2, random_state=42)\nprint(Xo_train.shape, Xo_test.shape)",

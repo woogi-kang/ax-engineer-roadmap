@@ -31,6 +31,7 @@
    "page": 4,
    "title": "4파트에서 만들 표를 미리 봐요",
    "part": "1 · 왜 필요한가",
+   "nb": true,
    "steps": [
     {
      "cmd": "office.head()",
@@ -51,6 +52,7 @@
    "page": 6,
    "title": "오늘 쓰는 도구 셋: 표는 pandas, 그림은 matplotlib, 난수는 NumPy",
    "part": "1 · 왜 필요한가",
+   "nb": true,
    "steps": [
     {
      "cmd": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt",
@@ -63,6 +65,7 @@
    "page": 7,
    "title": "노트북 맨 위 두 셀: 불러오기와 한글 글꼴",
    "part": "2 · matplotlib 그림판",
+   "nb": true,
    "steps": [
     {
      "cmd": "import platform\n\nos_name = platform.system()\nif os_name == \"Windows\":\n    plt.rcParams[\"font.family\"] = \"Malgun Gothic\"\nelif os_name == \"Darwin\":\n    plt.rcParams[\"font.family\"] = \"AppleGothic\"",
@@ -75,6 +78,7 @@
    "page": 8,
    "title": "가장 짧은 그래프",
    "part": "2 · matplotlib 그림판",
+   "nb": true,
    "steps": [
     {
      "cmd": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt",
@@ -96,6 +100,7 @@
    "page": 12,
    "title": "label만 적고 legend를 빼면",
    "part": "2 · matplotlib 그림판",
+   "nb": true,
    "steps": [
     {
      "cmd": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt",
@@ -117,6 +122,7 @@
    "page": 14,
    "title": "pd.read_csv로 미국 집값 300채를 불러와요",
    "part": "3 · 산점도와 상관계수",
+   "nb": true,
    "steps": [
     {
      "cmd": "house = pd.read_csv(\"datasets/usa_housing.csv\")\nprint(house.shape)\nhouse.head()",
@@ -145,6 +151,7 @@
    "page": 16,
    "title": "같은 그림에 scatter를 두 번 부르면 위에 겹쳐 찍어요",
    "part": "3 · 산점도와 상관계수",
+   "nb": true,
    "steps": [
     {
      "cmd": "small = house[(house[\"YearBuilt\"] > 2015) & (house[\"CrimeRate\"] < 45)]\nsmall.shape",
@@ -159,6 +166,7 @@
    "page": 17,
    "title": "U자 모양이면 상관계수가 0이 나와요",
    "part": "3 · 산점도와 상관계수",
+   "nb": true,
    "steps": [
     {
      "cmd": "import pandas as pd",
@@ -177,6 +185,7 @@
    "page": 20,
    "title": "연습 데이터를 만드는 셀 하나를 줄마다 봐요",
    "part": "4 · 연습 데이터 만들기",
+   "nb": true,
    "steps": [
     {
      "cmd": "rng = np.random.default_rng(42)\n\nn = 200\narea = rng.uniform(20, 85, n)\nprice = area * 450 + 5000 + rng.normal(0, 2500, n).round(-1)\n\nspecial = rng.choice(n, 5, replace=False)\nprice[special] += rng.uniform(15000, 25000, 5).round(-1)\n\noffice = pd.DataFrame({\"area\": area, \"price\": price})\noffice.describe().round(1)",
@@ -199,6 +208,7 @@
    "page": 21,
    "title": "시드와 난수",
    "part": "4 · 연습 데이터 만들기",
+   "nb": true,
    "steps": [
     {
      "cmd": "import numpy as np",
@@ -270,6 +280,7 @@
    "page": 28,
    "title": "price[special] += …: 고른 다섯 칸에만 값을 더해요",
    "part": "4 · 연습 데이터 만들기",
+   "nb": true,
    "steps": [
     {
      "cmd": "office.loc[special]",
@@ -289,6 +300,7 @@
    "page": 30,
    "title": "to_csv(…, index=False)로 저장해야 다시 읽을 때 깔끔해요",
    "part": "4 · 연습 데이터 만들기",
+   "nb": true,
    "steps": [
     {
      "cmd": "office.to_csv(\"datasets/office.csv\", index=False)",
@@ -301,6 +313,7 @@
    "page": 30,
    "title": "index=False가 없으면",
    "part": "4 · 연습 데이터 만들기",
+   "nb": true,
    "steps": [
     {
      "cmd": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt",
@@ -358,6 +371,7 @@
    "page": 32,
    "title": "정렬 없이 선으로",
    "part": "5 · 오류와 함정",
+   "nb": true,
    "steps": [
     {
      "cmd": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt",
@@ -379,6 +393,7 @@
    "page": 33,
    "title": "x와 y 개수가 다르면",
    "part": "5 · 오류와 함정",
+   "nb": true,
    "steps": [
     {
      "cmd": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt",
@@ -398,6 +413,7 @@
    "page": 34,
    "title": "경로를 틀리면",
    "part": "5 · 오류와 함정",
+   "nb": true,
    "steps": [
     {
      "cmd": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt",
@@ -416,6 +432,7 @@
    "page": 35,
    "title": "두 줄을 한 그래프에",
    "part": "6 · 실제 상황",
+   "nb": true,
    "steps": [
     {
      "cmd": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt",
@@ -437,6 +454,7 @@
    "page": 36,
    "title": "만든 오피스텔 200건을 그려서 직선이 보이는지 확인해요",
    "part": "6 · 실제 상황",
+   "nb": true,
    "steps": [
     {
      "cmd": "plt.figure(figsize=(8, 5))\nplt.scatter(office[\"area\"], office[\"price\"], alpha=0.6)\nplt.title(\"오피스텔 시세 200건\")\nplt.xlabel(\"면적\")\nplt.ylabel(\"가격\")\nplt.show()\n\nprint(\"상관계수:\", office[\"area\"].corr(office[\"price\"]))",
@@ -452,6 +470,7 @@
    "page": 37,
    "title": "미국 집값은 어느 열이 가격과 관계있을까",
    "part": "6 · 실제 상황",
+   "nb": true,
    "steps": [
     {
      "cmd": "import pandas as pd",

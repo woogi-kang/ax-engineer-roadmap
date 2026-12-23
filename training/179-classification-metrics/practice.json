@@ -6,6 +6,7 @@
   {
    "id": "first",
    "kind": "replay",
+   "nb": true,
    "page": 6,
    "part": "정확도의 함정",
    "title": "정확도 93.2%인 모델이 노쇼를 몇 명 찾았을까",
@@ -125,6 +126,7 @@
   {
    "id": "skl",
    "kind": "replay",
+   "nb": true,
    "page": 17,
    "part": "정밀도와 재현율",
    "title": "손으로 구한 값과 scikit-learn 값 맞춰 보기",
@@ -222,6 +224,7 @@
   {
    "id": "end",
    "kind": "replay",
+   "nb": true,
    "page": 33,
    "part": "고르기용으로 고르고, 채점은 한 번만",
    "title": "200번 재 보고, 채점용은 한 번만 열기",

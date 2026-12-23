@@ -26,6 +26,7 @@
    "page": 3,
    "title": "1강의 ml-basics에 새 노트북 gd.ipynb를 만들어요",
    "part": "들어가기",
+   "nb": true,
    "steps": [
     {
      "cmd": "import pandas as pd\nimport matplotlib.pyplot as plt\n\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.linear_model import SGDRegressor\nfrom sklearn.metrics import mean_squared_error",
@@ -42,6 +43,7 @@
    "page": 4,
    "title": "1강처럼 LinearRegression은 w 10, b 35를 한 번에 계산해요",
    "part": "1 · 왜 필요한가",
+   "nb": true,
    "steps": [
     {
      "cmd": "df = pd.DataFrame({\n    \"hours\": [1, 2, 3, 4, 5],\n    \"scores\": [47, 53, 65, 73, 87]\n})\n\nX = df[[\"hours\"]]\ny = df[\"scores\"]\ndf",
@@ -69,6 +71,7 @@
    "page": 8,
    "title": "손실 함수: w와 b를 넣으면 틀린 정도 하나가 나와요",
    "part": "2 · 손실과 경사",
+   "nb": true,
    "steps": [
     {
      "cmd": "pred = 0 * df[\"hours\"] + 0\nprint(\"w = 0, b = 0 일 때 MSE =\", round(mean_squared_error(y, pred), 1))",
@@ -83,6 +86,7 @@
    "page": 9,
    "title": "b를 35로 두고 w만 바꾸면 MSE가 47.2, 14.2, 3.2, 14.2, 47.2",
    "part": "2 · 손실과 경사",
+   "nb": true,
    "steps": [
     {
      "cmd": "for w in [8, 9, 10, 11, 12]:\n    pred = w * df[\"hours\"] + 35\n    mse = mean_squared_error(y, pred)\n    print(\"w =\", w, \"MSE =\", round(mse, 1))",
@@ -101,6 +105,7 @@
    "page": 10,
    "title": "w와 MSE를 그래프로 그리면 바닥이 하나인 U자가 나와요",
    "part": "2 · 손실과 경사",
+   "nb": true,
    "steps": [
     {
      "cmd": "ws = [w / 2 for w in range(12, 29)]\nlosses = [mean_squared_error(y, w * df[\"hours\"] + 35) for w in ws]\n\nfig, ax = plt.subplots(figsize=(7, 4))\nax.plot(ws, losses, marker=\"o\")\nax.set_title(\"b = 35일 때 기울기 w에 따른 MSE\")\nax.set_xlabel(\"기울기 w\")\nax.set_ylabel(\"MSE\")\nplt.show()",
@@ -114,6 +119,7 @@
    "page": 12,
    "title": "미분은 그 자리에 댄 자가 얼마나 기울었는지예요",
    "part": "2 · 손실과 경사",
+   "nb": true,
    "steps": [
     {
      "cmd": "def loss(w):\n    pred = w * df[\"hours\"] + 35\n    return mean_squared_error(y, pred)\n\nprint(loss(8), loss(10), loss(12))",
@@ -136,6 +142,7 @@
    "page": 14,
    "title": "손으로 다섯 걸음: w가 8에서 9.42로, MSE가 47.2에서 6.87로",
    "part": "2 · 손실과 경사",
+   "nb": true,
    "steps": [
     {
      "cmd": "w = 8\nfor step in range(1, 6):\n    slope = (loss(w + 0.001) - loss(w)) / 0.001\n    w = w - 0.01 * slope\n    print(\"걸음\", step, \"| 경사 =\", round(slope, 1), \"| 새 w =\", round(w, 2), \"| MSE =\", round(loss(w), 2))",
@@ -154,6 +161,7 @@
    "page": 15,
    "title": "학습률은 한 걸음의 크기예요: 0.002, 0.01, 0.1로 다섯 걸음",
    "part": "3 · 학습률",
+   "nb": true,
    "steps": [
     {
      "cmd": "for lr in [0.002, 0.01, 0.1]:\n    w = 8\n    path = [w]\n    for step in range(5):\n        slope = (loss(w + 0.001) - loss(w)) / 0.001\n        w = w - lr * slope\n        path.append(round(w, 2))\n    print(\"학습률\", lr, \":\", path)",
@@ -170,6 +178,7 @@
    "page": 17,
    "title": "학습률 비교",
    "part": "3 · 학습률",
+   "nb": true,
    "steps": [
     {
      "cmd": "import pandas as pd\nimport matplotlib.pyplot as plt\n\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.linear_model import SGDRegressor\nfrom sklearn.metrics import mean_squared_error",
@@ -224,6 +233,7 @@
    "page": 19,
    "title": "괄호 안의 값 다섯 개: 손실, 학습률 방식, 학습률, 순서, 시드",
    "part": "4 · SGDRegressor로 학습하기",
+   "nb": true,
    "steps": [
     {
      "cmd": "sgd = SGDRegressor(\n    loss=\"squared_error\",      # 손실 함수: 오차 제곱 평균(MSE)\n    learning_rate=\"constant\",  # 학습률을 처음 값 그대로\n    eta0=0.01,                 # 학습률: 한 번에 고치는 보폭\n    shuffle=False,             # 데이터 순서를 섞지 않음\n    random_state=42            # 난수 시드\n)\nsgd",
@@ -238,6 +248,7 @@
    "page": 21,
    "title": "1000번 반복하며 epoch마다 w, b, MSE를 딕셔너리로 기록해요",
    "part": "4 · SGDRegressor로 학습하기",
+   "nb": true,
    "steps": [
     {
      "cmd": "epochs = 1000\nhistory = []\n\nfor epoch in range(epochs):\n    sgd.partial_fit(X, y)\n\n    y_pred = sgd.predict(X)\n    mse = mean_squared_error(y, y_pred)\n\n    history.append({\n        \"epoch\": epoch + 1,\n        \"weight\": sgd.coef_[0],\n        \"bias\": sgd.intercept_[0],\n        \"mse\": mse\n    })\n\nhistory_df = pd.DataFrame(history)\nhistory_df",
@@ -265,6 +276,7 @@
    "page": 22,
    "title": "기록에서 epoch 8개만 골라 보면 MSE가 1369.8에서 3.25로 줄어요",
    "part": "4 · SGDRegressor로 학습하기",
+   "nb": true,
    "steps": [
     {
      "cmd": "history_df[history_df[\"epoch\"].isin([1, 5, 10, 50, 100, 300, 500, 1000])]",
@@ -287,6 +299,7 @@
    "page": 23,
    "title": "학습 곡선: epoch마다 MSE가 줄어드는 그래프",
    "part": "4 · SGDRegressor로 학습하기",
+   "nb": true,
    "steps": [
     {
      "cmd": "plt.figure(figsize=(10, 5))\nplt.plot(history_df[\"epoch\"], history_df[\"mse\"], color=\"blue\", label=\"학습 손실(Training Loss)\")\nplt.title(\"epoch마다 MSE가 줄어요\")\nplt.xlabel(\"Epoch\")\nplt.ylabel(\"MSE\")\nplt.grid(alpha=0.3)\nplt.legend()\nplt.show()",
@@ -300,6 +313,7 @@
    "page": 24,
    "title": "w는 지나쳤다 돌아오고, b는 천천히 올라와요",
    "part": "4 · SGDRegressor로 학습하기",
+   "nb": true,
    "steps": [
     {
      "cmd": "fig, axes = plt.subplots(1, 2, figsize=(12, 5))\n\naxes[0].plot(history_df[\"epoch\"], history_df[\"weight\"], color=\"blue\")\naxes[0].set_title(\"기울기 w\")\naxes[0].set_xlabel(\"Epoch\")\naxes[0].grid(alpha=0.3)\n\naxes[1].plot(history_df[\"epoch\"], history_df[\"bias\"], color=\"blue\")\naxes[1].set_title(\"절편 b\")\naxes[1].set_xlabel(\"Epoch\")\naxes[1].grid(alpha=0.3)\n\nplt.show()",
@@ -313,6 +327,7 @@
    "page": 25,
    "title": "1000 epoch 뒤 6시간 예측은 95.52점, LinearRegression은 95.00점",
    "part": "4 · SGDRegressor로 학습하기",
+   "nb": true,
    "steps": [
     {
      "cmd": "print(f\"기울기(w): {sgd.coef_[0]:.2f}\")\nprint(f\"절편(b): {sgd.intercept_[0]:.2f}\")\n\nnew_data = pd.DataFrame({\"hours\": [6]})\nprediction = sgd.predict(new_data)\nprint(f\"예측 성적: {prediction[0]:.2f}점\")",
@@ -329,6 +344,7 @@
    "page": 27,
    "title": "loss=\"mse\"라고 쓰면 InvalidParameterError가 나요",
    "part": "5 · 오류와 함정",
+   "nb": true,
    "steps": [
     {
      "cmd": "import pandas as pd\nimport matplotlib.pyplot as plt\n\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.linear_model import SGDRegressor\nfrom sklearn.metrics import mean_squared_error",
@@ -358,6 +374,7 @@
    "page": 28,
    "title": "learning_rate를 빼면",
    "part": "5 · 오류와 함정",
+   "nb": true,
    "steps": [
     {
      "cmd": "import pandas as pd\nimport matplotlib.pyplot as plt\n\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.linear_model import SGDRegressor\nfrom sklearn.metrics import mean_squared_error",
@@ -389,6 +406,7 @@
    "page": 29,
    "title": "partial_fit 대신 fit",
    "part": "5 · 오류와 함정",
+   "nb": true,
    "steps": [
     {
      "cmd": "import pandas as pd\nimport matplotlib.pyplot as plt\n\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.linear_model import SGDRegressor\nfrom sklearn.metrics import mean_squared_error",
@@ -431,6 +449,7 @@
    "page": 30,
    "title": "반복 셀을 두 번 실행",
    "part": "5 · 오류와 함정",
+   "nb": true,
    "steps": [
     {
      "cmd": "import pandas as pd\nimport matplotlib.pyplot as plt\n\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.linear_model import SGDRegressor\nfrom sklearn.metrics import mean_squared_error",
@@ -516,6 +535,7 @@
    "page": 31,
    "title": "MSE가 3.3 밑으로 처음 내려간 epoch는 504예요",
    "part": "6 · 실제 상황",
+   "nb": true,
    "steps": [
     {
      "cmd": "history_df[history_df[\"mse\"] < 3.3].head(1)",
@@ -539,6 +559,7 @@
    "page": 32,
    "title": "학생 두 명 더",
    "part": "6 · 실제 상황",
+   "nb": true,
    "steps": [
     {
      "cmd": "import pandas as pd\nimport matplotlib.pyplot as plt\n\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.linear_model import SGDRegressor\nfrom sklearn.metrics import mean_squared_error",
@@ -600,6 +621,7 @@
    "page": 33,
    "title": "데이터 분석 3강 오피스텔에 SGD",
    "part": "6 · 실제 상황",
+   "nb": true,
    "steps": [
     {
      "cmd": "import pandas as pd\nimport matplotlib.pyplot as plt\n\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.linear_model import SGDRegressor\nfrom sklearn.metrics import mean_squared_error",

@@ -116,7 +116,7 @@ def main():
         if title and not re.search("[가-힣]", title):
             title = None
         cid = re.sub(r"[^\w-]+", "-", cid).strip("-")
-        cells.append({"id": cid, "page": p["no"], "title": title or p["title"], "part": deck.part(p["no"]), "steps": steps})
+        cells.append({"id": cid, "page": p["no"], "title": title or p["title"], "part": deck.part(p["no"]), **({} if cid == "setup" else {"nb": True}), "steps": steps})
         return True
 
     # 설치 명령: 덱에 나오는 명령만

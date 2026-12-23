@@ -20,6 +20,7 @@
    "page": 4,
    "title": "수업 셀 1",
    "part": "들어가기",
+   "nb": true,
    "steps": [
     {
      "cmd": "import pandas as pd\n\ndf = pd.DataFrame({\n    \"study_hours\":    [1, 2, 3, 4, 5, 2, 3, 5, 4, 1],\n    \"sleep_hours\":    [6, 8, 5, 7, 8, 5, 8, 6, 6, 8],\n    \"practice_count\": [10, 15, 20, 25, 30, 12, 28, 22, 32, 8],\n    \"score\":          [47, 58, 60, 76, 87, 49, 73, 77, 79, 52],\n})\n\nX = df[[\"study_hours\", \"sleep_hours\", \"practice_count\"]]\ny = df[\"score\"] >= 60\n\nprint(f\"학생 {len(X)} 명, X : {X.shape[1]}개\")\nprint(df[[\"score\"]].assign(passed=y).head())",
@@ -46,6 +47,7 @@
    "page": 5,
    "title": "직선으로 합격 맞히기",
    "part": "1 · 왜 필요한가",
+   "nb": true,
    "steps": [
     {
      "cmd": "import pandas as pd\n\ndf = pd.DataFrame({\n    \"study_hours\":    [1, 2, 3, 4, 5, 2, 3, 5, 4, 1],\n    \"sleep_hours\":    [6, 8, 5, 7, 8, 5, 8, 6, 6, 8],\n    \"practice_count\": [10, 15, 20, 25, 30, 12, 28, 22, 32, 8],\n    \"score\":          [47, 58, 60, 76, 87, 49, 73, 77, 79, 52],\n})\n\nX = df[[\"study_hours\", \"sleep_hours\", \"practice_count\"]]\ny = df[\"score\"] >= 60\n\nprint(f\"학생 {len(X)} 명, X : {X.shape[1]}개\")\nprint(df[[\"score\"]].assign(passed=y).head())",
@@ -72,6 +74,7 @@
    "page": 13,
    "title": "수업 셀 2와 stratify",
    "part": "2 · 정답 만들고 나누기",
+   "nb": true,
    "steps": [
     {
      "cmd": "import pandas as pd\n\ndf = pd.DataFrame({\n    \"study_hours\":    [1, 2, 3, 4, 5, 2, 3, 5, 4, 1],\n    \"sleep_hours\":    [6, 8, 5, 7, 8, 5, 8, 6, 6, 8],\n    \"practice_count\": [10, 15, 20, 25, 30, 12, 28, 22, 32, 8],\n    \"score\":          [47, 58, 60, 76, 87, 49, 73, 77, 79, 52],\n})\n\nX = df[[\"study_hours\", \"sleep_hours\", \"practice_count\"]]\ny = df[\"score\"] >= 60\n\nprint(f\"학생 {len(X)} 명, X : {X.shape[1]}개\")\nprint(df[[\"score\"]].assign(passed=y).head())",
@@ -121,6 +124,7 @@
    "page": 15,
    "title": "번호로 꺼내기와 이름표로 꺼내기",
    "part": "2 · 정답 만들고 나누기",
+   "nb": true,
    "steps": [
     {
      "cmd": "import pandas as pd\n\ndf = pd.DataFrame({\n    \"study_hours\":    [1, 2, 3, 4, 5, 2, 3, 5, 4, 1],\n    \"sleep_hours\":    [6, 8, 5, 7, 8, 5, 8, 6, 6, 8],\n    \"practice_count\": [10, 15, 20, 25, 30, 12, 28, 22, 32, 8],\n    \"score\":          [47, 58, 60, 76, 87, 49, 73, 77, 79, 52],\n})\n\nX = df[[\"study_hours\", \"sleep_hours\", \"practice_count\"]]\ny = df[\"score\"] >= 60\n\nprint(f\"학생 {len(X)} 명, X : {X.shape[1]}개\")\nprint(df[[\"score\"]].assign(passed=y).head())",
@@ -165,6 +169,7 @@
    "page": 17,
    "title": "수업 셀 4와 더 찍어 보기",
    "part": "3 · 모델 만들기",
+   "nb": true,
    "steps": [
     {
      "cmd": "import pandas as pd\n\ndf = pd.DataFrame({\n    \"study_hours\":    [1, 2, 3, 4, 5, 2, 3, 5, 4, 1],\n    \"sleep_hours\":    [6, 8, 5, 7, 8, 5, 8, 6, 6, 8],\n    \"practice_count\": [10, 15, 20, 25, 30, 12, 28, 22, 32, 8],\n    \"score\":          [47, 58, 60, 76, 87, 49, 73, 77, 79, 52],\n})\n\nX = df[[\"study_hours\", \"sleep_hours\", \"practice_count\"]]\ny = df[\"score\"] >= 60\n\nprint(f\"학생 {len(X)} 명, X : {X.shape[1]}개\")\nprint(df[[\"score\"]].assign(passed=y).head())",
@@ -214,6 +219,7 @@
    "page": 20,
    "title": "수업 셀 6",
    "part": "4 · 확률 구하기",
+   "nb": true,
    "steps": [
     {
      "cmd": "import pandas as pd\n\ndf = pd.DataFrame({\n    \"study_hours\":    [1, 2, 3, 4, 5, 2, 3, 5, 4, 1],\n    \"sleep_hours\":    [6, 8, 5, 7, 8, 5, 8, 6, 6, 8],\n    \"practice_count\": [10, 15, 20, 25, 30, 12, 28, 22, 32, 8],\n    \"score\":          [47, 58, 60, 76, 87, 49, 73, 77, 79, 52],\n})\n\nX = df[[\"study_hours\", \"sleep_hours\", \"practice_count\"]]\ny = df[\"score\"] >= 60\n\nprint(f\"학생 {len(X)} 명, X : {X.shape[1]}개\")\nprint(df[[\"score\"]].assign(passed=y).head())",
@@ -256,6 +262,7 @@
    "page": 22,
    "title": "가중치를 곱해 더한 합계",
    "part": "4 · 확률 구하기",
+   "nb": true,
    "steps": [
     {
      "cmd": "import pandas as pd\n\ndf = pd.DataFrame({\n    \"study_hours\":    [1, 2, 3, 4, 5, 2, 3, 5, 4, 1],\n    \"sleep_hours\":    [6, 8, 5, 7, 8, 5, 8, 6, 6, 8],\n    \"practice_count\": [10, 15, 20, 25, 30, 12, 28, 22, 32, 8],\n    \"score\":          [47, 58, 60, 76, 87, 49, 73, 77, 79, 52],\n})\n\nX = df[[\"study_hours\", \"sleep_hours\", \"practice_count\"]]\ny = df[\"score\"] >= 60\n\nprint(f\"학생 {len(X)} 명, X : {X.shape[1]}개\")\nprint(df[[\"score\"]].assign(passed=y).head())",
@@ -316,6 +323,7 @@
    "page": 23,
    "title": "S자 곡선이 0과 1 사이에 머무는 이유",
    "part": "4 · 확률 구하기",
+   "nb": true,
    "steps": [
     {
      "cmd": "import numpy as np\n\nfor z in [-10, -5, -2, 0, 2, 5, 10]:\n    e = np.exp(-z)\n    print(f\"합계 {z:3}: np.exp(-z) = {e:10.4f}, 확률 = {1 / (1 + e):.4f}\")",
@@ -336,6 +344,7 @@
    "page": 25,
    "title": "predict와 predict_proba 펼쳐 보기",
    "part": "4 · 확률 구하기",
+   "nb": true,
    "steps": [
     {
      "cmd": "import pandas as pd\n\ndf = pd.DataFrame({\n    \"study_hours\":    [1, 2, 3, 4, 5, 2, 3, 5, 4, 1],\n    \"sleep_hours\":    [6, 8, 5, 7, 8, 5, 8, 6, 6, 8],\n    \"practice_count\": [10, 15, 20, 25, 30, 12, 28, 22, 32, 8],\n    \"score\":          [47, 58, 60, 76, 87, 49, 73, 77, 79, 52],\n})\n\nX = df[[\"study_hours\", \"sleep_hours\", \"practice_count\"]]\ny = df[\"score\"] >= 60\n\nprint(f\"학생 {len(X)} 명, X : {X.shape[1]}개\")\nprint(df[[\"score\"]].assign(passed=y).head())",
@@ -392,6 +401,7 @@
    "page": 26,
    "title": "두 칸을 더하면 1",
    "part": "4 · 확률 구하기",
+   "nb": true,
    "steps": [
     {
      "cmd": "import pandas as pd\n\ndf = pd.DataFrame({\n    \"study_hours\":    [1, 2, 3, 4, 5, 2, 3, 5, 4, 1],\n    \"sleep_hours\":    [6, 8, 5, 7, 8, 5, 8, 6, 6, 8],\n    \"practice_count\": [10, 15, 20, 25, 30, 12, 28, 22, 32, 8],\n    \"score\":          [47, 58, 60, 76, 87, 49, 73, 77, 79, 52],\n})\n\nX = df[[\"study_hours\", \"sleep_hours\", \"practice_count\"]]\ny = df[\"score\"] >= 60\n\nprint(f\"학생 {len(X)} 명, X : {X.shape[1]}개\")\nprint(df[[\"score\"]].assign(passed=y).head())",
@@ -442,6 +452,7 @@
    "page": 27,
    "title": "채점용 3명",
    "part": "4 · 확률 구하기",
+   "nb": true,
    "steps": [
     {
      "cmd": "import pandas as pd\n\ndf = pd.DataFrame({\n    \"study_hours\":    [1, 2, 3, 4, 5, 2, 3, 5, 4, 1],\n    \"sleep_hours\":    [6, 8, 5, 7, 8, 5, 8, 6, 6, 8],\n    \"practice_count\": [10, 15, 20, 25, 30, 12, 28, 22, 32, 8],\n    \"score\":          [47, 58, 60, 76, 87, 49, 73, 77, 79, 52],\n})\n\nX = df[[\"study_hours\", \"sleep_hours\", \"practice_count\"]]\ny = df[\"score\"] >= 60\n\nprint(f\"학생 {len(X)} 명, X : {X.shape[1]}개\")\nprint(df[[\"score\"]].assign(passed=y).head())",
@@ -495,6 +506,7 @@
    "page": 29,
    "title": "점수를 그대로 y에",
    "part": "5 · 오류와 함정",
+   "nb": true,
    "steps": [
     {
      "cmd": "import pandas as pd\n\ndf = pd.DataFrame({\n    \"study_hours\":    [1, 2, 3, 4, 5, 2, 3, 5, 4, 1],\n    \"sleep_hours\":    [6, 8, 5, 7, 8, 5, 8, 6, 6, 8],\n    \"practice_count\": [10, 15, 20, 25, 30, 12, 28, 22, 32, 8],\n    \"score\":          [47, 58, 60, 76, 87, 49, 73, 77, 79, 52],\n})\n\nX = df[[\"study_hours\", \"sleep_hours\", \"practice_count\"]]\ny = df[\"score\"] >= 60\n\nprint(f\"학생 {len(X)} 명, X : {X.shape[1]}개\")\nprint(df[[\"score\"]].assign(passed=y).head())",
@@ -535,6 +547,7 @@
    "page": 30,
    "title": "[0]만 적기",
    "part": "5 · 오류와 함정",
+   "nb": true,
    "steps": [
     {
      "cmd": "import pandas as pd\n\ndf = pd.DataFrame({\n    \"study_hours\":    [1, 2, 3, 4, 5, 2, 3, 5, 4, 1],\n    \"sleep_hours\":    [6, 8, 5, 7, 8, 5, 8, 6, 6, 8],\n    \"practice_count\": [10, 15, 20, 25, 30, 12, 28, 22, 32, 8],\n    \"score\":          [47, 58, 60, 76, 87, 49, 73, 77, 79, 52],\n})\n\nX = df[[\"study_hours\", \"sleep_hours\", \"practice_count\"]]\ny = df[\"score\"] >= 60\n\nprint(f\"학생 {len(X)} 명, X : {X.shape[1]}개\")\nprint(df[[\"score\"]].assign(passed=y).head())",
@@ -576,6 +589,7 @@
    "page": 31,
    "title": "transform 안 한 새 학생",
    "part": "5 · 오류와 함정",
+   "nb": true,
    "steps": [
     {
      "cmd": "import pandas as pd\n\ndf = pd.DataFrame({\n    \"study_hours\":    [1, 2, 3, 4, 5, 2, 3, 5, 4, 1],\n    \"sleep_hours\":    [6, 8, 5, 7, 8, 5, 8, 6, 6, 8],\n    \"practice_count\": [10, 15, 20, 25, 30, 12, 28, 22, 32, 8],\n    \"score\":          [47, 58, 60, 76, 87, 49, 73, 77, 79, 52],\n})\n\nX = df[[\"study_hours\", \"sleep_hours\", \"practice_count\"]]\ny = df[\"score\"] >= 60\n\nprint(f\"학생 {len(X)} 명, X : {X.shape[1]}개\")\nprint(df[[\"score\"]].assign(passed=y).head())",
@@ -621,6 +635,7 @@
    "page": 32,
    "title": "너무 작은 test_size와 stratify",
    "part": "5 · 오류와 함정",
+   "nb": true,
    "steps": [
     {
      "cmd": "import pandas as pd\n\ndf = pd.DataFrame({\n    \"study_hours\":    [1, 2, 3, 4, 5, 2, 3, 5, 4, 1],\n    \"sleep_hours\":    [6, 8, 5, 7, 8, 5, 8, 6, 6, 8],\n    \"practice_count\": [10, 15, 20, 25, 30, 12, 28, 22, 32, 8],\n    \"score\":          [47, 58, 60, 76, 87, 49, 73, 77, 79, 52],\n})\n\nX = df[[\"study_hours\", \"sleep_hours\", \"practice_count\"]]\ny = df[\"score\"] >= 60\n\nprint(f\"학생 {len(X)} 명, X : {X.shape[1]}개\")\nprint(df[[\"score\"]].assign(passed=y).head())",
@@ -647,6 +662,7 @@
    "page": 33,
    "title": "수면 가중치 -0.37 읽기",
    "part": "5 · 오류와 함정",
+   "nb": true,
    "steps": [
     {
      "cmd": "import pandas as pd\n\ndf = pd.DataFrame({\n    \"study_hours\":    [1, 2, 3, 4, 5, 2, 3, 5, 4, 1],\n    \"sleep_hours\":    [6, 8, 5, 7, 8, 5, 8, 6, 6, 8],\n    \"practice_count\": [10, 15, 20, 25, 30, 12, 28, 22, 32, 8],\n    \"score\":          [47, 58, 60, 76, 87, 49, 73, 77, 79, 52],\n})\n\nX = df[[\"study_hours\", \"sleep_hours\", \"practice_count\"]]\ny = df[\"score\"] >= 60\n\nprint(f\"학생 {len(X)} 명, X : {X.shape[1]}개\")\nprint(df[[\"score\"]].assign(passed=y).head())",
@@ -699,6 +715,7 @@
    "page": 34,
    "title": "비어 있던 셀 7",
    "part": "6 · 실제 상황",
+   "nb": true,
    "steps": [
     {
      "cmd": "import pandas as pd\n\ndf = pd.DataFrame({\n    \"study_hours\":    [1, 2, 3, 4, 5, 2, 3, 5, 4, 1],\n    \"sleep_hours\":    [6, 8, 5, 7, 8, 5, 8, 6, 6, 8],\n    \"practice_count\": [10, 15, 20, 25, 30, 12, 28, 22, 32, 8],\n    \"score\":          [47, 58, 60, 76, 87, 49, 73, 77, 79, 52],\n})\n\nX = df[[\"study_hours\", \"sleep_hours\", \"practice_count\"]]\ny = df[\"score\"] >= 60\n\nprint(f\"학생 {len(X)} 명, X : {X.shape[1]}개\")\nprint(df[[\"score\"]].assign(passed=y).head())",
@@ -745,6 +762,7 @@
    "page": 35,
    "title": "문제를 몇 개 풀면",
    "part": "6 · 실제 상황",
+   "nb": true,
    "steps": [
     {
      "cmd": "import pandas as pd\n\ndf = pd.DataFrame({\n    \"study_hours\":    [1, 2, 3, 4, 5, 2, 3, 5, 4, 1],\n    \"sleep_hours\":    [6, 8, 5, 7, 8, 5, 8, 6, 6, 8],\n    \"practice_count\": [10, 15, 20, 25, 30, 12, 28, 22, 32, 8],\n    \"score\":          [47, 58, 60, 76, 87, 49, 73, 77, 79, 52],\n})\n\nX = df[[\"study_hours\", \"sleep_hours\", \"practice_count\"]]\ny = df[\"score\"] >= 60\n\nprint(f\"학생 {len(X)} 명, X : {X.shape[1]}개\")\nprint(df[[\"score\"]].assign(passed=y).head())",
@@ -791,6 +809,7 @@
    "page": 36,
    "title": "범위 밖 값",
    "part": "6 · 실제 상황",
+   "nb": true,
    "steps": [
     {
      "cmd": "import pandas as pd\n\ndf = pd.DataFrame({\n    \"study_hours\":    [1, 2, 3, 4, 5, 2, 3, 5, 4, 1],\n    \"sleep_hours\":    [6, 8, 5, 7, 8, 5, 8, 6, 6, 8],\n    \"practice_count\": [10, 15, 20, 25, 30, 12, 28, 22, 32, 8],\n    \"score\":          [47, 58, 60, 76, 87, 49, 73, 77, 79, 52],\n})\n\nX = df[[\"study_hours\", \"sleep_hours\", \"practice_count\"]]\ny = df[\"score\"] >= 60\n\nprint(f\"학생 {len(X)} 명, X : {X.shape[1]}개\")\nprint(df[[\"score\"]].assign(passed=y).head())",

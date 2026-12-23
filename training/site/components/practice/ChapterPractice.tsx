@@ -24,6 +24,7 @@ type Cell = {
   err?: boolean;
   cut?: number;
   steps?: { cmd: string; out: string[]; cwd?: string; note?: string }[];
+  nb?: boolean; // 재생형 칸이 터미널이 아니라 노트북 셀일 때 true
 };
 type Data = { kind: AnyKind; cells: Cell[]; prompt?: string; source?: string };
 
@@ -38,7 +39,7 @@ const LEAD = {
   sql: "SQL을 고쳐서 바로 실행해 봐요. 브라우저 안에서 PostgreSQL 19가 돌아가요. 수업은 PostgreSQL 18이라서 화면이 조금 다를 수 있어요.",
   replay: "수업에서 친 명령을 똑같이 쳐 봐요. 맞으면 수업에서 실제로 나온 화면이 나와요.",
 };
-const MIXED = "코드 칸은 고쳐서 바로 실행해요. 터미널 칸은 실행하지 않고, 수업에서 친 명령을 똑같이 치면 그때 나온 화면이 나와요.";
+const mixed = (nb: boolean) => `코드 칸은 고쳐서 바로 실행해요. ${nb ? "노트북 칸은 실행하지 않고, 수업에서 친 코드를" : "터미널 칸은 실행하지 않고, 수업에서 친 명령을"} 똑같이 치면 그때 나온 화면이 나와요.`;
 
 export function practiceOf(dir: string): Data | null {
   const p = path.join(ROOT, dir, "practice.json");
@@ -62,7 +63,7 @@ export default function ChapterPractice({ dir, no }: { dir: string; no?: string 
     if (kind === "html" || kind === "dom" || kind === "react") {
       pt.cells.push({ kind, id: c.id, code: c.code ?? "", page: c.page, title: c.title, goal: c.goal });
     } else if (kind === "replay") {
-      pt.cells.push({ kind, id: c.id, page: c.page, title: c.title, steps: c.steps ?? [], diff: c.diff });
+      pt.cells.push({ kind, id: c.id, page: c.page, title: c.title, steps: c.steps ?? [], diff: c.diff, nb: c.nb });
     } else {
       const expect = c.expect ?? [];
       pt.cells.push({
@@ -88,7 +89,7 @@ export default function ChapterPractice({ dir, no }: { dir: string; no?: string 
   return (
     <section className="sec practice" id="practice" aria-labelledby="practice-h">
       <SecHead title={<span id="practice-h">바로 쳐 보기</span>} right={<span className="cnt">실습 칸 {count}개</span>} />
-      <p className="pc-lead">{kinds.size > 1 ? MIXED : LEAD[[...kinds][0]]}</p>
+      <p className="pc-lead">{kinds.size > 1 ? mixed(data.cells.some((c) => c.nb)) : LEAD[[...kinds][0]]}</p>
       <PracticeBox dir={dir} parts={parts} />
     </section>
   );

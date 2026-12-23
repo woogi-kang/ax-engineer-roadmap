@@ -49,7 +49,7 @@ def cell(id, slide, part, title, code, fix=None, wrong=(), hint="", before=""):
 
 
 def replay(id, slide, part, title, *names, **note):
-    CELLS.append({"id": id, "kind": "replay", "page": PAGE[slide], "part": part, "title": title, "steps": [
+    CELLS.append({"id": id, "kind": "replay", "nb": True, "page": PAGE[slide], "part": part, "title": title, "steps": [
         {"cmd": NB[k]["code"], "out": NB[k]["out"], **({"note": note[k]} if k in note else {})} for k in names]})
 
 
