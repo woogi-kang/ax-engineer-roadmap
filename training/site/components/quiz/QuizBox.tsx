@@ -62,7 +62,7 @@ export default function QuizBox({ parts }: { parts: ViewPart[] }) {
   useEffect(() => {
     digit.current = (e) => {
       const t = e.target instanceof HTMLElement ? e.target : null;
-      if (!item || answered || e.altKey || e.ctrlKey || e.metaKey || t?.isContentEditable || t?.closest("input, textarea, select")) return;
+      if (!item || answered || document.querySelector("dialog[open]") || e.altKey || e.ctrlKey || e.metaKey || t?.isContentEditable || t?.closest("input, textarea, select")) return;
       const r = card.current?.getBoundingClientRect();
       if (!r?.height || r.bottom < 0 || r.top > innerHeight || !/^[1-9]$/.test(e.key) || Number(e.key) > item.q.choices.length) return;
       e.preventDefault();
