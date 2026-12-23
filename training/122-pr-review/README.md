@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/122-pr-review/pr-review-slides.html) · [PDF 받기](https://axroadmap.com/decks/122-pr-review/pr-review-slides.pdf) | [터미널과 Git 12강 · 팀 저장소 처음 설정하기](../121-team-repo-setup) | [터미널과 Git 14강 · 이슈로 업무 나누기](../123-issue-planning) |
+| [브라우저로 열기](https://axroadmap.com/decks/122-pr-review/pr-review-slides.html) · [PDF 받기](https://axroadmap.com/decks/122-pr-review/pr-review-slides.pdf) | [터미널과 Git 13강 · 팀 저장소 처음 설정하기](../121-team-repo-setup) | [터미널과 Git 15강 · 이슈로 업무 나누기](../123-issue-planning) |
 
 <!-- /curriculum:top -->
 
@@ -280,6 +280,6 @@ node ../tools/export.js slides pr-review-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 터미널과 Git 12강 · 팀 저장소 처음 설정하기](../121-team-repo-setup) · [커리큘럼](../README.md) · [다음: 터미널과 Git 14강 · 이슈로 업무 나누기 →](../123-issue-planning)
+[← 이전: 터미널과 Git 13강 · 팀 저장소 처음 설정하기](../121-team-repo-setup) · [커리큘럼](../README.md) · [다음: 터미널과 Git 15강 · 이슈로 업무 나누기 →](../123-issue-planning)
 
 <!-- /curriculum:nav -->

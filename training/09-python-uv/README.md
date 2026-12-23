@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/09-python-uv/python-uv-slides.html) · [PDF 받기](https://axroadmap.com/decks/09-python-uv/python-uv-slides.pdf) | [터미널과 Git 8강 · merge와 rebase 비교](../08-git-merge-ways) | [터미널과 Git 10강 · Jupyter 노트북 사용하기](../10-vscode-jupyter) |
+| [브라우저로 열기](https://axroadmap.com/decks/09-python-uv/python-uv-slides.html) · [PDF 받기](https://axroadmap.com/decks/09-python-uv/python-uv-slides.pdf) | [터미널과 Git 9강 · merge와 rebase 비교](../08-git-merge-ways) | [터미널과 Git 11강 · Jupyter 노트북 사용하기](../10-vscode-jupyter) |
 
 <!-- /curriculum:top -->
 
@@ -354,6 +354,6 @@ node ../tools/export.js slides python-uv-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 터미널과 Git 8강 · merge와 rebase 비교](../08-git-merge-ways) · [커리큘럼](../README.md) · [다음: 터미널과 Git 10강 · Jupyter 노트북 사용하기 →](../10-vscode-jupyter)
+[← 이전: 터미널과 Git 9강 · merge와 rebase 비교](../08-git-merge-ways) · [커리큘럼](../README.md) · [다음: 터미널과 Git 11강 · Jupyter 노트북 사용하기 →](../10-vscode-jupyter)
 
 <!-- /curriculum:nav -->

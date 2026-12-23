@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/125-secrets-sharing/secrets-sharing-slides.html) · [PDF 받기](https://axroadmap.com/decks/125-secrets-sharing/secrets-sharing-slides.pdf) | [터미널과 Git 15강 · pull 후 실행 오류 해결하기](../124-after-pull) | [터미널과 Git 17강 · 푸시한 커밋 되돌리기](../126-undo-after-push) |
+| [브라우저로 열기](https://axroadmap.com/decks/125-secrets-sharing/secrets-sharing-slides.html) · [PDF 받기](https://axroadmap.com/decks/125-secrets-sharing/secrets-sharing-slides.pdf) | [터미널과 Git 16강 · pull 후 실행 오류 해결하기](../124-after-pull) | [터미널과 Git 18강 · 푸시한 커밋 되돌리기](../126-undo-after-push) |
 
 <!-- /curriculum:top -->
 
@@ -275,6 +275,6 @@ node ../tools/export.js slides secrets-sharing-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 터미널과 Git 15강 · pull 후 실행 오류 해결하기](../124-after-pull) · [커리큘럼](../README.md) · [다음: 터미널과 Git 17강 · 푸시한 커밋 되돌리기 →](../126-undo-after-push)
+[← 이전: 터미널과 Git 16강 · pull 후 실행 오류 해결하기](../124-after-pull) · [커리큘럼](../README.md) · [다음: 터미널과 Git 18강 · 푸시한 커밋 되돌리기 →](../126-undo-after-push)
 
 <!-- /curriculum:nav -->

@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/126-undo-after-push/undo-after-push-slides.html) · [PDF 받기](https://axroadmap.com/decks/126-undo-after-push/undo-after-push-slides.pdf) | [터미널과 Git 16강 · API 키와 환경 변수 관리](../125-secrets-sharing) | [터미널과 Git 18강 · 변경 이력 추적하기 (log, blame)](../127-history-search) |
+| [브라우저로 열기](https://axroadmap.com/decks/126-undo-after-push/undo-after-push-slides.html) · [PDF 받기](https://axroadmap.com/decks/126-undo-after-push/undo-after-push-slides.pdf) | [터미널과 Git 17강 · API 키와 환경 변수 관리](../125-secrets-sharing) | [터미널과 Git 19강 · 변경 이력 추적하기 (log, blame)](../127-history-search) |
 
 <!-- /curriculum:top -->
 
@@ -296,6 +296,6 @@ node ../tools/export.js slides undo-after-push-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 터미널과 Git 16강 · API 키와 환경 변수 관리](../125-secrets-sharing) · [커리큘럼](../README.md) · [다음: 터미널과 Git 18강 · 변경 이력 추적하기 (log, blame) →](../127-history-search)
+[← 이전: 터미널과 Git 17강 · API 키와 환경 변수 관리](../125-secrets-sharing) · [커리큘럼](../README.md) · [다음: 터미널과 Git 19강 · 변경 이력 추적하기 (log, blame) →](../127-history-search)
 
 <!-- /curriculum:nav -->

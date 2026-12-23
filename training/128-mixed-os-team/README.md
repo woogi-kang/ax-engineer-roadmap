@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/128-mixed-os-team/mixed-os-team-slides.html) · [PDF 받기](https://axroadmap.com/decks/128-mixed-os-team/mixed-os-team-slides.pdf) | [터미널과 Git 18강 · 변경 이력 추적하기 (log, blame)](../127-history-search) | [파이썬 프로그래밍 1강 · 변수와 자료형, 연산자](../12-python-basics) |
+| [브라우저로 열기](https://axroadmap.com/decks/128-mixed-os-team/mixed-os-team-slides.html) · [PDF 받기](https://axroadmap.com/decks/128-mixed-os-team/mixed-os-team-slides.pdf) | [터미널과 Git 19강 · 변경 이력 추적하기 (log, blame)](../127-history-search) | [파이썬 프로그래밍 1강 · 변수와 자료형, 연산자](../12-python-basics) |
 
 <!-- /curriculum:top -->
 
@@ -318,6 +318,6 @@ node ../tools/export.js slides mixed-os-team-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 터미널과 Git 18강 · 변경 이력 추적하기 (log, blame)](../127-history-search) · [커리큘럼](../README.md) · [다음: 파이썬 프로그래밍 1강 · 변수와 자료형, 연산자 →](../12-python-basics)
+[← 이전: 터미널과 Git 19강 · 변경 이력 추적하기 (log, blame)](../127-history-search) · [커리큘럼](../README.md) · [다음: 파이썬 프로그래밍 1강 · 변수와 자료형, 연산자 →](../12-python-basics)
 
 <!-- /curriculum:nav -->

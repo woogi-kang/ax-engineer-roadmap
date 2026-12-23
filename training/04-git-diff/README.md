@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/04-git-diff/git-diff-slides.html) · [PDF 받기](https://axroadmap.com/decks/04-git-diff/git-diff-slides.pdf) | [터미널과 Git 3강 · 브랜치 만들고 합치기](../03-git-branch) | [터미널과 Git 5강 · 커밋 기록 한눈에 보기](../05-git-graph) |
+| [브라우저로 열기](https://axroadmap.com/decks/04-git-diff/git-diff-slides.html) · [PDF 받기](https://axroadmap.com/decks/04-git-diff/git-diff-slides.pdf) | [터미널과 Git 4강 · 충돌 풀고 Pull Request로 합치기](../180-git-conflicts) | [터미널과 Git 6강 · 커밋 기록 한눈에 보기](../05-git-graph) |
 
 <!-- /curriculum:top -->
 
@@ -339,6 +339,6 @@ node ../tools/export.js slides git-diff-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 터미널과 Git 3강 · 브랜치 만들고 합치기](../03-git-branch) · [커리큘럼](../README.md) · [다음: 터미널과 Git 5강 · 커밋 기록 한눈에 보기 →](../05-git-graph)
+[← 이전: 터미널과 Git 4강 · 충돌 풀고 Pull Request로 합치기](../180-git-conflicts) · [커리큘럼](../README.md) · [다음: 터미널과 Git 6강 · 커밋 기록 한눈에 보기 →](../05-git-graph)
 
 <!-- /curriculum:nav -->

@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/06-team-repo/team-repo-slides.html) · [PDF 받기](https://axroadmap.com/decks/06-team-repo/team-repo-slides.pdf) | [터미널과 Git 5강 · 커밋 기록 한눈에 보기](../05-git-graph) | [터미널과 Git 7강 · 변경 취소와 임시 저장 (restore, stash)](../07-git-restore-stash) |
+| [브라우저로 열기](https://axroadmap.com/decks/06-team-repo/team-repo-slides.html) · [PDF 받기](https://axroadmap.com/decks/06-team-repo/team-repo-slides.pdf) | [터미널과 Git 6강 · 커밋 기록 한눈에 보기](../05-git-graph) | [터미널과 Git 8강 · 변경 취소와 임시 저장 (restore, stash)](../07-git-restore-stash) |
 
 <!-- /curriculum:top -->
 
@@ -379,6 +379,6 @@ node ../tools/export.js slides team-repo-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 터미널과 Git 5강 · 커밋 기록 한눈에 보기](../05-git-graph) · [커리큘럼](../README.md) · [다음: 터미널과 Git 7강 · 변경 취소와 임시 저장 (restore, stash) →](../07-git-restore-stash)
+[← 이전: 터미널과 Git 6강 · 커밋 기록 한눈에 보기](../05-git-graph) · [커리큘럼](../README.md) · [다음: 터미널과 Git 8강 · 변경 취소와 임시 저장 (restore, stash) →](../07-git-restore-stash)
 
 <!-- /curriculum:nav -->

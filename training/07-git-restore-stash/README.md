@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/07-git-restore-stash/git-restore-stash-slides.html) · [PDF 받기](https://axroadmap.com/decks/07-git-restore-stash/git-restore-stash-slides.pdf) | [터미널과 Git 6강 · 함께 작업하고 충돌 해결하기](../06-team-repo) | [터미널과 Git 8강 · merge와 rebase 비교](../08-git-merge-ways) |
+| [브라우저로 열기](https://axroadmap.com/decks/07-git-restore-stash/git-restore-stash-slides.html) · [PDF 받기](https://axroadmap.com/decks/07-git-restore-stash/git-restore-stash-slides.pdf) | [터미널과 Git 7강 · 함께 작업하고 충돌 해결하기](../06-team-repo) | [터미널과 Git 9강 · merge와 rebase 비교](../08-git-merge-ways) |
 
 <!-- /curriculum:top -->
 
@@ -330,6 +330,6 @@ node ../tools/export.js slides git-restore-stash-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 터미널과 Git 6강 · 함께 작업하고 충돌 해결하기](../06-team-repo) · [커리큘럼](../README.md) · [다음: 터미널과 Git 8강 · merge와 rebase 비교 →](../08-git-merge-ways)
+[← 이전: 터미널과 Git 7강 · 함께 작업하고 충돌 해결하기](../06-team-repo) · [커리큘럼](../README.md) · [다음: 터미널과 Git 9강 · merge와 rebase 비교 →](../08-git-merge-ways)
 
 <!-- /curriculum:nav -->

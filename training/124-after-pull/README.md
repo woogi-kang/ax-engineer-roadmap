@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/124-after-pull/after-pull-slides.html) · [PDF 받기](https://axroadmap.com/decks/124-after-pull/after-pull-slides.pdf) | [터미널과 Git 14강 · 이슈로 업무 나누기](../123-issue-planning) | [터미널과 Git 16강 · API 키와 환경 변수 관리](../125-secrets-sharing) |
+| [브라우저로 열기](https://axroadmap.com/decks/124-after-pull/after-pull-slides.html) · [PDF 받기](https://axroadmap.com/decks/124-after-pull/after-pull-slides.pdf) | [터미널과 Git 15강 · 이슈로 업무 나누기](../123-issue-planning) | [터미널과 Git 17강 · API 키와 환경 변수 관리](../125-secrets-sharing) |
 
 <!-- /curriculum:top -->
 
@@ -393,6 +393,6 @@ node ../tools/export.js slides after-pull-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 터미널과 Git 14강 · 이슈로 업무 나누기](../123-issue-planning) · [커리큘럼](../README.md) · [다음: 터미널과 Git 16강 · API 키와 환경 변수 관리 →](../125-secrets-sharing)
+[← 이전: 터미널과 Git 15강 · 이슈로 업무 나누기](../123-issue-planning) · [커리큘럼](../README.md) · [다음: 터미널과 Git 17강 · API 키와 환경 변수 관리 →](../125-secrets-sharing)
 
 <!-- /curriculum:nav -->

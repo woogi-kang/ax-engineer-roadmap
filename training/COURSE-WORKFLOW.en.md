@@ -166,7 +166,7 @@ Numbered lessons keep [practice](site/scripts/practice/README.md) in `practice.j
 
 | File | Check |
 | --- | --- |
-| [curriculum.json](curriculum.json) | Regular lessons use `chapters` and `stages[].groups` ranges. Check titles, tracks, levels, goals, folder and deck filenames. Supplementary lessons use `extras` with a folder, filename, title, summary and related lessons. |
+| [curriculum.json](curriculum.json) | Regular lessons use `chapters` and `stages[].groups` ranges. For a lesson whose folder number falls outside the range, add the number to the group's `also` list and place the lesson in `chapters` in learning order. Check titles, tracks, levels, goals, folder and deck filenames. Supplementary lessons use `extras` with a folder, filename, title, summary and related lessons. |
 | [course-display.json](site/content/course-display.json) | Update `shortGoals` and display ranges. Entries at the same `stages` index take precedence. |
 | [course-source.json](course-source.json) | Record the first publication date of numbered lessons under `published` as `YYYY-MM-DD`. Preserve dates when editing. |
 | `site/content/experiments/<folder>.json` or [experiments.json](site/content/experiments.json) | Use the lesson folder or `extras/topic` as the key. Recheck question and review links after reordering slides. |

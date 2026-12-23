@@ -1,0 +1,10 @@
+<section id="cheatsheet" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;padding:112px 128px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-size:64px;font-weight:700;line-height:1.15;color:#1D2330">한 장 요약</h2>
+<div style="display:flex;flex-direction:row;gap:24px;flex:1">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;padding:8px 28px"><h3 style="font-size:36px;font-weight:700;color:#A33131">충돌 풀기</h3><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;line-height:1.8;color:#1D2330">파일에서 고르기<br>표시 세 줄 지우기<br>git add 파일<br>git commit -m &quot;...&quot;<br><br>막히면<br>git merge --abort</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;border-left:2px solid #D9D6CD;padding:8px 28px"><h3 style="font-size:36px;font-weight:700;color:#8A5200">충돌 종류</h3><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;line-height:1.8;color:#1D2330">content<br>같은 줄, 옆 줄<br><br>modify/delete<br>git rm 또는 git add<br><br>add/add<br>같은 이름 새 파일</p></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;border-left:2px solid #D9D6CD;padding:8px 28px"><h3 style="font-size:36px;font-weight:700;color:#5A3BB8">GitHub과 함께</h3><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;line-height:1.8;color:#1D2330">git push origin 이름<br>→ Pull Request<br>→ Merge<br>git checkout main<br>git fetch origin<br>git pull origin main</p></div>
+</div>
+<p style="font-size:28px;font-weight:700;color:#1D2330">pull 설정은 처음 한 번: <span style="color:#5A3BB8">git config --global pull.rebase false</span> · main에는 직접 커밋하지 않기</p>
+<aside>오늘 배운 명령을 충돌 풀기, 충돌 종류, GitHub 세 묶음으로 모았어요. 수업 끝에 이 장을 띄워 두고, 충돌 메시지를 하나씩 읽어 주며 무엇부터 할지 학생이 직접 말해 보게 해요. 다음 강의에서는 합치기 전에 무엇이 바뀌는지 git diff로 미리 봐요.</aside>
+</section>

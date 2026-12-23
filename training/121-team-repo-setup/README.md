@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/121-team-repo-setup/team-repo-setup-slides.html) · [PDF 받기](https://axroadmap.com/decks/121-team-repo-setup/team-repo-setup-slides.pdf) | [터미널과 Git 11강 · GitHub CLI 사용하기](../11-gh-cli) | [터미널과 Git 13강 · 코드 리뷰와 PR 병합](../122-pr-review) |
+| [브라우저로 열기](https://axroadmap.com/decks/121-team-repo-setup/team-repo-setup-slides.html) · [PDF 받기](https://axroadmap.com/decks/121-team-repo-setup/team-repo-setup-slides.pdf) | [터미널과 Git 12강 · GitHub CLI 사용하기](../11-gh-cli) | [터미널과 Git 14강 · 코드 리뷰와 PR 병합](../122-pr-review) |
 
 <!-- /curriculum:top -->
 
@@ -357,6 +357,6 @@ GitHub 설정 화면은 다시 그렸어요. 메뉴와 체크 상자 이름은 �
 
 <!-- curriculum:nav -->
 
-[← 이전: 터미널과 Git 11강 · GitHub CLI 사용하기](../11-gh-cli) · [커리큘럼](../README.md) · [다음: 터미널과 Git 13강 · 코드 리뷰와 PR 병합 →](../122-pr-review)
+[← 이전: 터미널과 Git 12강 · GitHub CLI 사용하기](../11-gh-cli) · [커리큘럼](../README.md) · [다음: 터미널과 Git 14강 · 코드 리뷰와 PR 병합 →](../122-pr-review)
 
 <!-- /curriculum:nav -->

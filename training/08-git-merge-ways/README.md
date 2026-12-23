@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/08-git-merge-ways/git-merge-ways-slides.html) · [PDF 받기](https://axroadmap.com/decks/08-git-merge-ways/git-merge-ways-slides.pdf) | [터미널과 Git 7강 · 변경 취소와 임시 저장 (restore, stash)](../07-git-restore-stash) | [터미널과 Git 9강 · 파이썬 개발 환경 만들기 (uv)](../09-python-uv) |
+| [브라우저로 열기](https://axroadmap.com/decks/08-git-merge-ways/git-merge-ways-slides.html) · [PDF 받기](https://axroadmap.com/decks/08-git-merge-ways/git-merge-ways-slides.pdf) | [터미널과 Git 8강 · 변경 취소와 임시 저장 (restore, stash)](../07-git-restore-stash) | [터미널과 Git 10강 · 파이썬 개발 환경 만들기 (uv)](../09-python-uv) |
 
 <!-- /curriculum:top -->
 
@@ -319,6 +319,6 @@ node ../tools/export.js slides git-merge-ways-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 터미널과 Git 7강 · 변경 취소와 임시 저장 (restore, stash)](../07-git-restore-stash) · [커리큘럼](../README.md) · [다음: 터미널과 Git 9강 · 파이썬 개발 환경 만들기 (uv) →](../09-python-uv)
+[← 이전: 터미널과 Git 8강 · 변경 취소와 임시 저장 (restore, stash)](../07-git-restore-stash) · [커리큘럼](../README.md) · [다음: 터미널과 Git 10강 · 파이썬 개발 환경 만들기 (uv) →](../09-python-uv)
 
 <!-- /curriculum:nav -->
