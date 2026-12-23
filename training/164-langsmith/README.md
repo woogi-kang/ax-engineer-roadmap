@@ -147,7 +147,7 @@ uv run --env-file .env trace_graph.py
 Failed to multipart ingest runs: langsmith.utils.LangSmithAuthError: Authentication failed for …/runs/multipart. HTTPError('401 Client Error: Unauthorized for url: …/runs/multipart', …
 ```
 
-프로그램이 고장 난 것은 아니에요. 키를 넣거나, 보내지 않을 거면 `LANGSMITH_TRACING`을 `false`로 바꿔요. 이 메시지는 키가 없으면 401로 거절하는 연습용 주소를 내 컴퓨터에 띄워서 받았고, 주소는 `…`로 줄였어요. 실제 LangSmith에서는 뒷부분 글자가 조금 다를 수 있어요.
+프로그램이 고장 난 것은 아니에요. 키를 넣거나, 보내지 않을 거면 `LANGSMITH_TRACING`을 `false`로 바꿔요. 실제 LangSmith 주소로 보내도 이 메시지가 나왔어요(2026-12-23). 주소는 `…`로 줄였고, 그 뒤에는 거절된 기록의 번호가 길게 이어져요. 맨 앞에는 `LangSmithMissingAPIKeyWarning: API key must be provided when using hosted LangSmith API`라는 경고도 나와요.
 
 ### 3. 데이터셋과 평가 함수로 채점하기
 
@@ -361,7 +361,8 @@ python3 ../tools/fill_llm_responses.py 164-langsmith
 
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`이에요. 평가 점수는 돌릴 때마다 조금씩 달라질 수 있어요. 같은 날 앞선 실행에서는 다섯 개짜리 데이터셋이 모두 통과해서, 틀리는 예가 나오도록 리뷰 세 개를 더했어요.
 - 2026-12-23에는 6강의 끝 폴더에서 1절부터 5절까지 차례로 돌려 봤어요(Python 3.14, `langchain` 1.7.0, `langgraph` 1.3.5와 1.3.6, `langsmith` 0.18.2). 답을 고정한 가짜 모델과 내 컴퓨터에 띄운 가짜 LangSmith 주소를 썼어요. `tools/out/164-05.txt`(키가 없을 때의 메시지)와 `pii_check.py`의 출력은 이때 받은 결과예요. 가짜 모델은 `164-09.txt`에 있는 실제 답을 그대로 돌려줘요.
-- 실제 LangSmith로는 보내 보지 않았어요. 문제 해결 첫 줄의 메시지는 LangSmith 주소로 나가는 연결이 막힌 컴퓨터에서 받았어요. 계정이 생기면 `ls_eval.py`의 출력과 화면 캡처 세 장(나무, 실험 결과, 두 실험 비교)을 README와 덱에 더해요. 터미널에 나오는 글자는 `langsmith` 0.18.2의 코드에서 확인했어요.
+- 같은 날 M1 Max에서 진짜 모델로 1, 3, 5절을 돌렸을 때도 두 점수는 7/8이었고, 예시를 더한 뒤 분류는 8/8, 전화번호를 센 결과도 같았어요. 다만 말투가 틀린 답글은 음악 리뷰가 아니라 "라떼는 고소한데 자리가 너무 좁아요."의 답글이었어요.
+- 실제 LangSmith에는 계정이 없어서 기록을 남겨 보지 않았어요. 키 없이 `LANGSMITH_TRACING=true`만 켰을 때 401로 거절되는 것까지 봤어요(2026-12-23). 문제 해결 첫 줄의 메시지는 LangSmith 주소로 나가는 연결이 막힌 컴퓨터에서 받았어요. 계정이 생기면 `ls_eval.py`의 출력과 화면 캡처 세 장(나무, 실험 결과, 두 실험 비교)을 README와 덱에 더해요. 터미널에 나오는 글자는 `langsmith` 0.18.2의 코드에서 확인했어요.
 - 화면 이름, 요금, 무료 한도는 자주 바뀌어서 README에 적지 않았어요. 덱을 만들 때 공식 문서와 맞춰요.
 - LLM이 채점하는 평가 함수(LLM-as-judge)는 RAG 7강에서 했으니 여기서는 규칙 검사 두 개만 써요. 프롬프트 관리(Prompt Hub), 사용자 피드백, 온라인 평가는 다루지 않아요.
 - `LocalTracer`는 수업용으로 줄인 코드예요. 실제로는 LangSmith를 쓰거나, LLM 운영 2강의 추적과 로그로 이어 가요.
