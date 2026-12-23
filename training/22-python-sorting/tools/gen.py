@@ -519,7 +519,7 @@ o.append(tag(TX, ly(T, 1), "m에 튜플이 하나씩", K3, 1))
 for i, (n_, v) in enumerate([('"latte"', "5000"), ('"cake"', "6500"), ('"coffee"', "4500")]):
     o.append(row(96, 600 + i * 110, 1100, 96, small("m =", GRAY, 30, 90, True) + tup([n_, v], hi=(1,), dim=(0,), w=200) + arrow(60, K3) + small("m[1]", K3, 30, 100, True) + chip(v, K3, K3BG, 32), 2 + i).replace("<div ", '<div data-dimgroup="pi" ', 1))
 o.append(tag(1180, 710, "가격으로 비교하고, 결과는 튜플 그대로", K3, 5))
-W("p-index", o, "원하는 칸으로 세우려면 그 칸을 꺼내는 lambda를 key에 넣어요. 가격순으로 세우고 싶은데 이미 있는 함수가 없어서 10강의 lambda로 만들어요. key=lambda m: m[1]은 튜플 하나를 m으로 받아 둘째 칸, 곧 가격을 돌려줘요. sorted는 이 가격으로 비교해서 4500, 5000, 6500 순으로 세워요. 결과에는 튜플이 그대로 들어가요. reverse=True를 같이 주면 비싼 것부터예요. 이름은 m[0]이라 key=lambda m: m[0]이면 그냥 sorted와 같아요." + REAL)
+W("p-index", o, "원하는 칸으로 세우려면 그 칸을 꺼내는 lambda를 key에 넣어요. 가격순으로 세우고 싶은데 이미 있는 함수가 없어서 10강의 lambda로 만들어요. key=lambda m: m[1]은 튜플 하나를 m으로 받아 둘째 칸, 곧 가격을 돌려줘요. sorted는 이 가격으로 비교해서 4500, 5000, 6500 순으로 세워요. 결과에는 튜플이 그대로 들어가요. reverse=True를 같이 주면 비싼 것부터예요. 이름은 m[0]이라 key=lambda m: m[0]을 넣어요. 이 자료처럼 이름이 겹치지 않으면 그냥 sorted와 결과가 같아요. 앞 장의 cake처럼 겹치면 그냥 sorted는 둘째 칸까지 비교하고, m[0]만 주면 처음 적은 순서가 남아요." + REAL)
 
 o = [sec("p-multi")] + head(EB3, "판매량 많은 순, 같으면 이름순으로 세워요", K3)
 T, FW = 210, 1728
@@ -542,7 +542,7 @@ GW = 552
 for g, (code, mode, said) in enumerate([("sorted(sales)", "key", "키만, 이름이 abc 순으로"), ("sorted(sales.values())", "val", "값만, 메뉴 이름은 빠져요"), ("sorted(sales.items())", None, "(키, 값) 튜플, 첫 칸 이름순")]):
     x = 96 + g * (GW + 36)
     o.append(lbl(x, 640, code, K3, g + 1, 28, mono=True))
-    o.append(lockers(SALES_P, x, 690, 126, 150, K3, K3BG, hi=(0, 1, 2, 3) if mode is None else (), fs=32, kfs=22, gap=16, mode=mode, attrs=at("rise", g + 1) + DIM("pd")))
+    o.append(lockers(sorted(SALES_P, key=lambda kv: int(kv[1]) if mode == "val" else kv[0]), x, 690, 126, 150, K3, K3BG, hi=(0, 1, 2, 3) if mode is None else (), fs=32, kfs=22, gap=16, mode=mode, attrs=at("rise", g + 1) + DIM("pd")))
     o.append(lbl(x, 860, said, SUB if mode else K3, g + 1, 26))
 W("p-dict", o, "딕셔너리는 sorted에 무엇을 넘기느냐에 따라 키, 값, 짝 중 하나가 줄 서요. 4강의 판매량 딕셔너리로 돌아와요. 딕셔너리를 그대로 넘기면 키만 줄 세워요. values()를 넘기면 판매량만 줄 세우는데 어느 메뉴인지가 빠져요. items()를 넘기면 키와 값을 묶은 튜플 리스트가 돼요. 앞 장의 튜플 규칙대로 첫 칸인 이름 순이에요. 이름과 판매량을 같이 두고 판매량으로 세우려면 다음 장처럼 items()에 key를 줘요." + REAL)
 
@@ -585,10 +585,11 @@ for i, v in enumerate(['"coffee"', '"latte"', '"tea"']):
     o.append(vbox(f"ms{i}", v, SX + i * (SWD + 16), 752, SWD, 96, K4 if i in (0, 2) else GRAY, K4BG if i in (0, 2) else FAINT, at("rise", 3), 34))
 for lx, lt in ((SX, "min"), (SX + 2 * (SWD + 16), "max")):
     o.append(p(f"position:absolute;left:{lx}px;top:864px;width:{SWD}px;text-align:center;font-family:{MONO};font-size:30px;font-weight:700;color:{K4}", lt, at("fade", 4)))
-o.append(tag(SX + 3 * (SWD + 16) + 24, 800, "맨 앞이 min, 맨 뒤가 max", K4, 4))
+o.append(tag(SX + 3 * (SWD + 16) + 24, 776, "맨 앞이 min, 맨 뒤가 max", K4, 4))
+o.append(tag(SX + 3 * (SWD + 16) + 24, 836, "같은 값이 여럿이면 먼저 나온 하나만", GR, 4))
 o.append(grow(4, "ms0"))
 o.append(grow(4, "ms2"))
-W("m-basic", o, "max(xs, key=함수)는 함수 결과가 가장 큰 원래 값을 돌려줘요. 2강에서 max와 min은 가장 큰 값과 가장 작은 값을 줬어요. 비교 규칙은 sorted와 같아서 글자는 abc 순이에요. tea가 가장 크고 coffee가 가장 작아요. max와 min도 key를 받아요. key=len을 주면 길이로 비교해서 가장 긴 coffee를 돌려줘요. 돌아오는 건 길이 6이 아니라 원래 값이에요. sorted로 줄 세운 맨 뒤가 max, 맨 앞이 min이라고 생각하면 돼요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p4", "max와 min"))
+W("m-basic", o, "max(xs, key=함수)는 함수 결과가 가장 큰 원래 값을 돌려줘요. 2강에서 max와 min은 가장 큰 값과 가장 작은 값을 줬어요. 비교 규칙은 sorted와 같아서 글자는 abc 순이에요. tea가 가장 크고 coffee가 가장 작아요. max와 min도 key를 받아요. key=len을 주면 길이로 비교해서 가장 긴 coffee를 돌려줘요. 돌아오는 건 길이 6이 아니라 원래 값이에요. sorted로 줄 세운 맨 뒤가 max, 맨 앞이 min이라고 생각하면 돼요. 같은 값이 여럿이면 max와 min은 처음 나온 하나만 돌려줘요. 공동 1위가 있는지 보려면 sorted로 세워서 봐요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p4", "max와 min"))
 
 o = [sec("m-dict")] + head(EB4, "가장 많이 팔린 메뉴는 max(sales, key=sales.get)", K4)
 T, FW = 210, 1100
@@ -646,7 +647,7 @@ o.append(tag(96 + 1180 + 30, ly(T2, 0), "비교할 때만 숫자로", GR, 2))
 o.append(tag(96 + 1180 + 30, oy(T2, 1, 0), "\"5000\"은 그대로 글자", OR, 3))
 o.append(fix(96, 700, '[4500, "5000", 6500]', "[4500, 5000, 6500]", 4, 34))
 o.append(caption("한 리스트에는 같은 타입을 담아요. 섞였으면 key로 맞춰 비교해요.", 900, 4))
-W("t-mix", o, "숫자와 글자가 섞인 리스트는 크기를 비교할 수 없어서 TypeError가 나요. 가격 하나가 글자 \"5000\"으로 들어갔어요. sorted가 4500과 \"5000\"을 비교하려다 str과 int 사이에는 < 를 쓸 수 없다는 오류를 내요. max와 min도 똑같은 오류가 나요. key=int를 주면 비교할 때만 숫자로 바꿔서 줄 세워요. 결과에는 \"5000\"이 글자로 그대로 남아요. 처음부터 같은 타입으로 담는 게 가장 좋아요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p5", "오류와 함정"))
+W("t-mix", o, "숫자와 글자가 섞인 리스트는 크기를 비교할 수 없어서 TypeError가 나요. 가격 하나가 글자 \"5000\"으로 들어갔어요. sorted가 4500과 \"5000\"을 비교하려다 str과 int 사이에는 < 를 쓸 수 없다는 오류를 내요. max와 min도 같은 오류가 나요. max는 < 자리에 >가 나오는데 뜻은 같아요. max(sales, sales.get)처럼 key=를 빠뜨려도 함수와 딕셔너리를 비교하다가 비슷한 오류가 나요. key=int를 주면 비교할 때만 숫자로 바꿔서 줄 세워요. \"5000\"처럼 숫자 모양인 글자에만 통해요. latte 같은 이름이 섞였으면 ValueError가 나니 리스트에서 먼저 빼요. 결과에는 \"5000\"이 글자로 그대로 남아요. 처음부터 같은 타입으로 담는 게 가장 좋아요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p5", "오류와 함정"))
 
 o = [sec("t-paren")] + head(EB5, "key에 괄호를 붙이면 TypeError가 나요", K5)
 T1, T2, FW = 210, 400, 1728
@@ -685,7 +686,7 @@ o.append(lsp(1, 96, T, FW, 4, 1, bar=K3))
 o.append(tag(TX, ly(T, 1), "두 기준 (3파트)", K3, 1))
 o.append(lsp(2, 96, T, FW, 4, 2, 2, bar=GR))
 o.append(lspot_off(3))
-o.append(tag(TX, ly(T, 2), "1위부터 (18)", GR, 2))
+o.append(tag(TX, ly(T, 2), "1위부터 (7강)", GR, 2))
 o.append(row(96, 640, 1500, 110, small("key 결과", GRAY, 30, 180) + tup(["-15", "'juice'"], hi=(1,), w=180) + small("<", K6, 40) + tup(["-15", "'tea'"], hi=(1,), w=180), 3))
 o.append(tag(1220, 695, "-15가 같아서 이름으로, juice가 먼저", K6, 3))
 o.append(caption("줄 세우기, 자르기, 번호 붙이기를 이어서 순위표를 만들어요.", 900, 4))
@@ -733,9 +734,9 @@ W("x-score", o, "정렬, max, map을 섞어서 성적표를 점수순으로 세�
 # ---------- wrap up ----------
 o = [sec("trouble")] + head("정리", "막히면 오류의 마지막 줄을 봐요", RED)
 TR = [("max(sales)가 엉뚱한 이름이에요", "딕셔너리는 키끼리 비교해요", "key=sales.get"),
-      ("prices를 찍으니 None이에요", "prices = prices.sort()로 받았어요", "prices.sort()만"),
+      ("prices를 찍으니 None이에요", "prices = prices.sort()로 받았어요", "리스트부터 다시 만들기"),
       ("['10', '100', '9'] 순서예요", "글자는 앞 글자부터 비교해요", "key=int"),
-      ("TypeError: '<' not supported ...", "숫자와 글자를 섞었어요", "타입 맞추기, key=int"),
+      ("TypeError: '<' not supported ...", "숫자와 글자를 섞었어요", "숫자 모양이면 key=int"),
       ("TypeError: len() takes exactly ...", "key에 괄호를 붙였어요", "key=len"),
       ("NameError: name 'kv' is not defined", "lambda kv: 를 빠뜨렸어요", "key=lambda kv: kv[1]"),
       ("ValueError: max() iterable ... empty", "빈 리스트에 max를 썼어요", "default=0")]
@@ -748,7 +749,7 @@ for i, (q, a_, cmd) in enumerate(TR):
              + p(f"width:480px;flex:none;font-size:26px;font-weight:500;color:{SUB};white-space:nowrap", e(a_))
              + p(f"flex:1;{'font-family:' + MONO + ';font-size:26px;' if cmd.isascii() else 'font-size:27px;'}font-weight:700;color:{GR};white-space:nowrap", e(cmd)) + '</div>')
 o.append(caption("순서가 이상하면 map(key 함수, 리스트)로 비교할 값을 먼저 찍어 봐요.", 940, 2))
-W("trouble", o, "순서가 이상하거나 오류가 나면 무엇끼리 비교했는지부터 봐요. 1번과 3번은 오류 없이 순서만 이상한 경우예요. 2번은 sort가 값을 돌려주지 않아서 생겨요. 4번은 타입이 섞였을 때, 5번과 6번은 key에 함수를 잘못 넣었을 때예요. 7번은 고른 결과가 비었을 때예요. 순서가 기대와 다르면 10강의 map으로 key 함수 결과를 먼저 찍어 보면 원인이 보여요.", ("trouble", "정리"))
+W("trouble", o, "순서가 이상하거나 오류가 나면 무엇끼리 비교했는지부터 봐요. 1번과 3번은 오류 없이 순서만 이상한 경우예요. 2번은 sort가 값을 돌려주지 않아서 생겨요. 이미 None이 됐으니 prices를 만든 셀을 다시 실행한 뒤 prices.sort()만 써요. 4번은 타입이 섞였을 때예요. 이름이 섞였으면 key=int도 안 통하니 먼저 빼요. 5번과 6번은 key에 함수를 잘못 넣었을 때예요. 7번은 고른 결과가 비었을 때예요. 순서가 기대와 다르면 10강의 map으로 key 함수 결과를 먼저 찍어 보면 원인이 보여요.", ("trouble", "정리"))
 
 o = [f'<section id="cheatsheet" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">한 장 요약</h2>']
