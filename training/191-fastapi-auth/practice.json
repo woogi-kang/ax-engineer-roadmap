@@ -1,0 +1,262 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "191-fastapi-auth/tools/practice.py. 출력은 tools/demo.py가 FastAPI 서버와 PostgreSQL 18.6에 실제로 보낸 결과예요.",
+ "cells": [
+  {
+   "id": "open",
+   "page": 3,
+   "part": "누구나 메뉴를 지워요",
+   "title": "로그인 없이 메뉴를 지워 보기",
+   "steps": [
+    {
+     "cmd": "curl -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}'",
+     "out": [
+      "{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "204예요. 서버가 누구인지 묻지 않았어요."
+    },
+    {
+     "cmd": "curl -X PUT localhost:8000/menus/1 -H \"Content-Type: application/json\" -d '{\"name\": \"아메리카노\", \"price\": 100}'",
+     "out": [
+      "{\"id\":1,\"name\":\"아메리카노\",\"price\":100,\"soldOut\":false}"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "녹차가 없어졌어요."
+    }
+   ]
+  },
+  {
+   "id": "hash",
+   "page": 9,
+   "part": "비밀번호를 해시로 저장하기",
+   "title": "같은 비밀번호로 해시를 두 번 만들기",
+   "steps": [
+    {
+     "cmd": "uv run try_hash.py",
+     "out": [
+      "$argon2id$v=19$m=65536,t=3,p=4$C6XfsCPDdCrl5g6FYDF7Uw$774mHO8TmniPgtKsY3emye5IlN3lkN1H0B6KFeq7ezA",
+      "$argon2id$v=19$m=65536,t=3,p=4$p/EswBL379LkwMuywqPHdA$CM+Ky+5a5p6BOdf/kn5qbVvoLPq8r7x0BA6Q86VteDM",
+      "False",
+      "True",
+      "False"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "앞의 두 줄은 달라요. 아래 셋은 두 해시가 같은지, 맞는 비밀번호, 틀린 비밀번호예요."
+    }
+   ]
+  },
+  {
+   "id": "login",
+   "page": 16,
+   "part": "로그인하면 토큰 주기",
+   "title": "틀린 비밀번호와 없는 이름의 답을 견주기",
+   "steps": [
+    {
+     "cmd": "curl -i -X POST localhost:8000/token -d \"username=haneul\" -d \"password=cafe-pass-2\"",
+     "out": [
+      "HTTP/1.1 401 Unauthorized",
+      "date: Wed, 23 Dec 2026 07:10:20 GMT",
+      "server: uvicorn",
+      "www-authenticate: Bearer",
+      "content-length: 51",
+      "content-type: application/json",
+      "vary: Origin",
+      "",
+      "{\"detail\":\"이름이나 비밀번호가 달라요\"}"
+     ],
+     "cwd": "~/cafe-api"
+    },
+    {
+     "cmd": "curl -i -X POST localhost:8000/token -d \"username=nobody\" -d \"password=cafe-pass-1\"",
+     "out": [
+      "HTTP/1.1 401 Unauthorized",
+      "date: Wed, 23 Dec 2026 07:10:21 GMT",
+      "server: uvicorn",
+      "www-authenticate: Bearer",
+      "content-length: 51",
+      "content-type: application/json",
+      "vary: Origin",
+      "",
+      "{\"detail\":\"이름이나 비밀번호가 달라요\"}"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "상태 코드와 문구가 앞의 답과 같아요."
+    }
+   ]
+  },
+  {
+   "id": "me",
+   "page": 20,
+   "part": "토큰으로 손님 찾기",
+   "title": "토큰 네 가지로 누구인지 묻기",
+   "steps": [
+    {
+     "cmd": "curl -i localhost:8000/users/me",
+     "out": [
+      "HTTP/1.1 401 Unauthorized",
+      "date: Wed, 23 Dec 2026 07:10:44 GMT",
+      "server: uvicorn",
+      "www-authenticate: Bearer",
+      "content-length: 30",
+      "content-type: application/json",
+      "vary: Origin",
+      "",
+      "{\"detail\":\"Not authenticated\"}"
+     ],
+     "cwd": "~/cafe-api"
+    },
+    {
+     "cmd": "curl -i localhost:8000/users/me -H \"Authorization: Bearer $TOKEN\"",
+     "out": [
+      "HTTP/1.1 200 OK",
+      "date: Wed, 23 Dec 2026 07:10:44 GMT",
+      "server: uvicorn",
+      "content-length: 40",
+      "content-type: application/json",
+      "vary: Origin",
+      "",
+      "{\"id\":1,\"name\":\"haneul\",\"isAdmin\":false}"
+     ],
+     "cwd": "~/cafe-api"
+    },
+    {
+     "cmd": "curl -i localhost:8000/users/me -H \"Authorization: Bearer $FAKE\"",
+     "out": [
+      "HTTP/1.1 401 Unauthorized",
+      "date: Wed, 23 Dec 2026 07:10:48 GMT",
+      "server: uvicorn",
+      "www-authenticate: Bearer",
+      "content-length: 42",
+      "content-type: application/json",
+      "vary: Origin",
+      "",
+      "{\"detail\":\"다시 로그인해 주세요\"}"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "FAKE는 sub만 2로 고친 토큰이에요."
+    },
+    {
+     "cmd": "curl -i localhost:8000/users/me -H \"Authorization: Bearer $OLD\"",
+     "out": [
+      "HTTP/1.1 401 Unauthorized",
+      "date: Wed, 23 Dec 2026 07:10:49 GMT",
+      "server: uvicorn",
+      "www-authenticate: Bearer",
+      "content-length: 42",
+      "content-type: application/json",
+      "vary: Origin",
+      "",
+      "{\"detail\":\"다시 로그인해 주세요\"}"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "OLD는 기한이 1분 지난 토큰이에요."
+    }
+   ]
+  },
+  {
+   "id": "boss",
+   "page": 23,
+   "part": "사장님만, 내 주문만",
+   "title": "사장님으로 바꾸고 같은 토큰으로 다시 보내기",
+   "steps": [
+    {
+     "cmd": "curl -i -X DELETE localhost:8000/menus/4 -H \"Authorization: Bearer $BOSS\"",
+     "out": [
+      "HTTP/1.1 403 Forbidden",
+      "date: Wed, 23 Dec 2026 07:11:26 GMT",
+      "server: uvicorn",
+      "content-length: 43",
+      "content-type: application/json",
+      "vary: Origin",
+      "",
+      "{\"detail\":\"사장님만 할 수 있어요\"}"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "boss로 로그인했지만 아직 손님이에요."
+    },
+    {
+     "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo -c \"UPDATE users SET is_admin = true WHERE name = 'boss'\"",
+     "out": [
+      "UPDATE 1"
+     ],
+     "cwd": "~/cafe-api"
+    },
+    {
+     "cmd": "curl -i -X DELETE localhost:8000/menus/4 -H \"Authorization: Bearer $BOSS\"",
+     "out": [
+      "HTTP/1.1 204 No Content",
+      "date: Wed, 23 Dec 2026 07:11:27 GMT",
+      "server: uvicorn",
+      "content-type: application/json",
+      "vary: Origin",
+      ""
+     ],
+     "cwd": "~/cafe-api",
+     "note": "토큰은 그대로인데 이제 204예요."
+    }
+   ]
+  },
+  {
+   "id": "mine",
+   "page": 25,
+   "part": "사장님만, 내 주문만",
+   "title": "같은 주소를 세 사람의 토큰으로 열기",
+   "steps": [
+    {
+     "cmd": "curl localhost:8000/orders -H \"Authorization: Bearer $TOKEN\"",
+     "out": [
+      "[{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}]"
+     ],
+     "cwd": "~/cafe-api"
+    },
+    {
+     "cmd": "curl localhost:8000/orders -H \"Authorization: Bearer $BADA\"",
+     "out": [
+      "[{\"id\":2,\"menuId\":3,\"qty\":1,\"status\":\"접수\"}]"
+     ],
+     "cwd": "~/cafe-api"
+    },
+    {
+     "cmd": "curl localhost:8000/orders -H \"Authorization: Bearer $BOSS\"",
+     "out": [
+      "[{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"},{\"id\":2,\"menuId\":3,\"qty\":1,\"status\":\"접수\"}]"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "boss는 사장님이라 둘 다 보여요."
+    }
+   ]
+  },
+  {
+   "id": "brute",
+   "page": 33,
+   "part": "운영에 쓰기 전에",
+   "title": "틀린 비밀번호를 100번 보내기",
+   "steps": [
+    {
+     "cmd": "for i in $(seq 1 100); do curl -s -o /dev/null -w \"%{http_code}\\n\" localhost:8000/token -d \"username=haneul\" -d \"password=guess-$i\"; done | sort | uniq -c",
+     "out": [
+      " 100 401"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "401이 100번이에요. 막는 답은 한 번도 없었어요. 내 컴퓨터의 연습 서버에만 보내요."
+    },
+    {
+     "cmd": "curl -i -X POST localhost:8000/token -d \"username=haneul\" -d \"password=cafe-pass-1\"",
+     "out": [
+      "HTTP/1.1 200 OK",
+      "date: Wed, 23 Dec 2026 07:13:54 GMT",
+      "server: uvicorn",
+      "content-length: 160",
+      "content-type: application/json",
+      "vary: Origin",
+      "",
+      "{\"access_token\":\"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwiZXhwIjoxNzk4MDExODM1fQ._R_sqhUheqdwwrgSfiEiMGBmIxurz4UpzmXhl6HSO6Y\",\"token_type\":\"bearer\"}"
+     ],
+     "cwd": "~/cafe-api"
+    }
+   ]
+  }
+ ]
+}
