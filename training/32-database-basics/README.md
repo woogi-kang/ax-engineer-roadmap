@@ -249,7 +249,7 @@ node ../tools/build_player.js slides database-basics-slides.html
 node ../tools/export.js slides database-basics-slides.pdf
 ```
 
-출력은 Docker 29.9.2에서 `mysql:8.4`(MySQL 8.4.13)와 `postgres:18`(PostgreSQL 18.6) 이미지로 실행한 결과예요. 26쪽 회원 표 실습 칸의 출력은 PGlite 0.6.0(PostgreSQL 19)에서 실행한 결과예요. 실행 시간(`0.01 sec`)은 수강생 화면과 조금 다를 수 있어요. 3쪽의 `uv run main.py` 출력도 실제로 두 번 실행해서 옮겼어요.
+출력은 Docker 29.9.2에서 `mysql:8.4`(MySQL 8.4.13)와 `postgres:18`(PostgreSQL 18.6) 이미지로 실행한 결과예요. 26쪽 회원 표 실습 칸의 출력도 `postgres:18`(PostgreSQL 18.7) 컨테이너의 psql에서 같은 결과로 확인했어요(2026-12-23). 실행 시간(`0.01 sec`)은 수강생 화면과 조금 다를 수 있어요. 3쪽의 `uv run main.py` 출력도 실제로 두 번 실행해서 옮겼어요.
 
 범위: 데이터베이스와 DBMS, 관계형과 표, 행과 열, `INT`와 `VARCHAR`, 기본 키, 서버 안의 데이터베이스와 표, SQL 네 문장(`CREATE DATABASE`, `CREATE TABLE`, `INSERT`, `SELECT`)과 `WHERE`, MySQL과 PostgreSQL의 차이를 다뤄요. 서버 켜기와 접속은 5강(MySQL), 6강(PostgreSQL)에서 해요. `JOIN`, 인덱스, 트랜잭션, `UPDATE`와 `DELETE`, `AUTO_INCREMENT`와 `SERIAL` 실습, 날짜와 소수 타입, 파이썬에서 데이터베이스 연결하기는 다루지 않아요.
 
