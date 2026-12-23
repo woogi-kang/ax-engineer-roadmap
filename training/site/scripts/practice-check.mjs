@@ -56,36 +56,37 @@ const skipped = [];
 for (const d of dirs) {
   const file = path.join(ROOT, d, "practice.json");
   const data = JSON.parse(fs.readFileSync(file, "utf8"));
-  if (data.kind === "replay" || data.kind === "html" || data.kind === "dom") continue;
-  if (data.kind === "react") {
-    for (const cell of data.cells) {
-      if (cell.hidden || !cell.code) continue;
-      total++;
-      try {
-        const cleaned = cell.code
-          .replace(/^\s*import\s+[\s\S]*?from\s+["'][^"']+["'];?\s*$/gm, "")
-          .replace(/^\s*import\s+["'][^"']+["'];?\s*$/gm, "")
-          .replace(/^\s*export\s+default\s+/gm, "")
-          .replace(/^\s*export\s+(?=(?:async\s+)?(?:function|const|let|var|class|interface|type)\b)/gm, "");
-        sucraseTransform(cleaned, { transforms: ["typescript", "jsx"], jsxRuntime: "classic" });
-        same++;
-      } catch (err) {
-        bad.push({ d, cell, c: { a: [String(err?.message ?? err)], b: ["(TSX/JSX 변환 성공)"] } });
-      }
-    }
-    console.log(`${d}: ${data.cells.filter((c) => !c.hidden).length}칸 (react)`);
-    continue;
-  }
-  if (!["python", "sql", "js"].includes(data.kind)) throw new Error(`${d}: unknown exercise kind ${data.kind}`);
+  const kindOf = (cell) => cell.kind ?? data.kind; // 한 강의에 여러 종류를 섞기도 해요(178, 179)
   if (data.packages && !hasPackages(data.packages)) {
     skipped.push(d);
     continue;
   }
-  let changed = false;
+  let react = 0;
   for (const cell of data.cells) {
-    if (cell.hidden || !cell.expect) continue;
-    const kind = cell.kind ?? data.kind; // 한 강의에 여러 종류를 섞은 칸(178)
-    if (!["python", "sql", "js"].includes(kind)) throw new Error(`${d} ${cell.id}: expect를 견줄 수 없는 종류예요 ${kind}`);
+    if (kindOf(cell) !== "react" || cell.hidden || !cell.code) continue;
+    react++;
+    total++;
+    try {
+      const cleaned = cell.code
+        .replace(/^\s*import\s+[\s\S]*?from\s+["'][^"']+["'];?\s*$/gm, "")
+        .replace(/^\s*import\s+["'][^"']+["'];?\s*$/gm, "")
+        .replace(/^\s*export\s+default\s+/gm, "")
+        .replace(/^\s*export\s+(?=(?:async\s+)?(?:function|const|let|var|class|interface|type)\b)/gm, "");
+      sucraseTransform(cleaned, { transforms: ["typescript", "jsx"], jsxRuntime: "classic" });
+      same++;
+    } catch (err) {
+      bad.push({ d, cell, c: { a: [String(err?.message ?? err)], b: ["(TSX/JSX 변환 성공)"] } });
+    }
+  }
+  if (react) console.log(`${d}: ${react}칸 (react)`);
+  // 재생, HTML, DOM 칸은 견줄 수업 출력이 없어요.
+  const runs = data.cells.filter((cell) => !cell.hidden && !["react", "replay", "html", "dom"].includes(kindOf(cell)));
+  if (!runs.length) continue;
+  let changed = false;
+  for (const cell of runs) {
+    const kind = kindOf(cell);
+    if (!["python", "sql", "js"].includes(kind)) throw new Error(`${d} ${cell.id}: 모르는 칸 종류예요 ${kind}`);
+    if (!cell.expect) continue;
     total++;
     const job = jobOf(data, cell);
     let r;
@@ -122,7 +123,7 @@ for (const d of dirs) {
     }
   }
   if (changed) fs.writeFileSync(file, JSON.stringify(data, null, 1) + "\n");
-  console.log(`${d}: ${data.cells.filter((c) => !c.hidden).length}칸`);
+  console.log(`${d}: ${runs.length}칸`);
 }
 await sql?.close();
 

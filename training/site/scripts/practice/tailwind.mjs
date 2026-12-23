@@ -89,7 +89,7 @@ function lessonTexts() {
     const practice = path.join(ROOT, dir, "practice.json");
     if (!fs.existsSync(practice)) continue;
     const { kind, cells } = JSON.parse(fs.readFileSync(practice, "utf8"));
-    if (kind === "react") for (const cell of cells) out.push({ where: `${dir}/practice.json ${cell.id}`, text: cell.goal ?? "", code: cell.code ?? "" });
+    for (const cell of cells) if ((cell.kind ?? kind) === "react") out.push({ where: `${dir}/practice.json ${cell.id}`, text: cell.goal ?? "", code: cell.code ?? "" });
   }
   return out;
 }

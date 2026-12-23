@@ -65,7 +65,7 @@ function notedCommands(code) {
         if (!bare) found.push([at, line.trim()]);
         break;
       }
-      const doc = c === "<" && line[i - 1] !== "<" && /^<<-?\s*(["']?)([\w.-]+)\1/.exec(line.slice(i));
+      const doc = c === "<" && line[i - 1] !== "<" && /^<<-?\s*(["']?)([A-Za-z_][\w.-]*)\1/.exec(line.slice(i)); // $((1<<2))의 숫자는 heredoc이 아니에요
       if (doc) { ends.push(doc[2]); i += doc[0].length - 1; }
       if (!/\s/.test(c)) bare = false;
     }
@@ -84,7 +84,7 @@ for (const file of files) {
   visit(parser.parse(fs.readFileSync(file, "utf8")), (node) => {
     if (node.type === "code" && node.lang === "mermaid") blocks.push(node);
     if (node.type === "heading" && node.depth === 2 && plain(node) === "강사용") lesson = false;
-    if (lesson && node.type === "code" && SHELL.has(node.lang)) for (const [at, line] of notedCommands(node.value))
+    if (lesson && node.type === "code" && SHELL.has(node.lang?.toLowerCase())) for (const [at, line] of notedCommands(node.value))
       errors.push(`${name}:${node.position.start.line + 1 + at} 명령 뒤 설명 ${line}`);
     if (node.type === "image" && !/^([a-z]+:|\/|#)/i.test(node.url)) {
       const image = path.resolve(path.dirname(file), decodeURI(node.url.split(/[?#]/)[0]));
