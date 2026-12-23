@@ -10,6 +10,6 @@
 <div data-build-in="rise order 4" style="position:absolute;left:1400px;top:340px;width:364px;height:300px;background:#FFFFFF;border:3px dashed #B26A00;border-radius:22px"></div>
 <p data-build-in="rise order 4" style="position:absolute;left:1400px;top:450px;width:364px;text-align:center;font-size:25px;font-weight:700;line-height:1.5;color:#B26A00">11월 신청 목록<br>32명</p>
 <p data-build-in="rise order 4" style="position:absolute;left:1368px;top:670px;width:430px;font-size:26px;font-weight:700;line-height:1.45;color:#1D2330">점선 밖 8명이<br>NOT IN 결과예요</p>
-<p data-build-in="rise order 5" style="position:absolute;left:1340px;top:806px;width:484px;font-size:24px;font-weight:700;line-height:1.45;color:#4A5262">NOT IN 목록 안에 NULL이 하나라도 있으면 결과가 0줄이 돼요. 안쪽 열에 빈 값이 없는지 먼저 봐요.</p>
-<aside>NOT IN은 목록에 없는 사람을 골라요. 안쪽 쿼리는 11월 신청 표에 나온 회원 번호 목록이에요. 바깥 쿼리는 그 목록에 없는 회원만 골라요. 결과는 8명이에요. 오른쪽 그림처럼 회원 40명 중 11월 신청자 32명을 빼면 8명이 남아요. 한 가지 주의할 점이 있어요. NOT IN의 목록 안에 NULL이 하나라도 섞이면 결과가 0줄이 돼요. 회원 번호처럼 비어 있지 않은 열로 목록을 만들어요. psql 화면은 tools/demo.py로 실제 Docker와 PostgreSQL 18을 실행한 결과예요.</aside>
+<p data-build-in="rise order 5" style="position:absolute;left:1340px;top:806px;width:484px;font-size:24px;font-weight:700;line-height:1.45;color:#4A5262">NOT IN 목록 안에 NULL이 하나라도 있으면 결과가 0줄이 돼요. 빈 값이 있는 열이면 안쪽에 IS NOT NULL을 걸어요.</p>
+<aside>NOT IN은 목록에 없는 사람을 골라요. 안쪽 쿼리는 11월 신청 표에 나온 회원 번호 목록이에요. 바깥 쿼리는 그 목록에 없는 회원만 골라요. 결과는 8명이에요. 오른쪽 그림처럼 회원 40명 중 11월 신청자 32명을 빼면 8명이 남아요. 한 가지 주의할 점이 있어요. NOT IN의 목록 안에 NULL이 하나라도 섞이면 결과가 0줄이 돼요. NULL과 다른지 물으면 답이 참이 아니라서 모든 줄이 걸러져요. 회원 번호처럼 비어 있지 않은 열로 목록을 만들거나, 안쪽 WHERE에 IS NOT NULL을 걸어서 빈 값을 빼요. psql 화면은 tools/demo.py로 실제 Docker와 PostgreSQL 18을 실행한 결과예요.</aside>
 </section>

@@ -692,11 +692,11 @@ o.append(p(f"position:absolute;left:1000px;top:490px;font-family:{MONO};font-siz
 # the map to Python
 MAPY = 640
 o.append(f'<div{rise(3)} style="position:absolute;left:96px;top:{MAPY}px;width:1728px;height:2px;background:{LINE}"></div>')
-for k, (js, py, what) in enumerate([("배열 [ ]", "리스트 [ ]  (13)", "순서대로 번호로 꺼내요"), ("객체 { }", "딕셔너리 { }  (15)", "이름(키)으로 꺼내요"), ("객체가 담긴 배열", "딕셔너리 리스트  (15)", "장바구니, 주문 목록")]):
+for k, (js, py, what) in enumerate([("배열 [ ]", "2강의 리스트 [ ]", "순서대로 번호로 꺼내요"), ("객체 { }", "4강의 딕셔너리 { }", "이름(키)으로 꺼내요"), ("객체가 담긴 배열", "4강의 딕셔너리 리스트", "장바구니, 주문 목록")]):
     y = MAPY + 40 + k * 96
     c = [IDX, KEY, TEAL][k]
     o.append(f'<div{rise(3)}{DELAY(k * 80)} style="position:absolute;left:96px;top:{y}px;width:1728px;display:flex;flex-direction:row;align-items:center">'
-             + p(f"width:460px;font-size:34px;font-weight:700;color:{c}", e(js)) + p(f"width:560px;font-size:30px;color:{PYC}", "파이썬의 " + e(py))
+             + p(f"width:460px;font-size:34px;font-weight:700;color:{c}", e(js)) + p(f"width:560px;font-size:30px;color:{PYC}", "파이썬 프로그래밍 " + e(py))
              + p(f"flex:1;font-size:30px;color:{SUB}", e(what)) + '</div>')
 W("big", o, "오늘 배우는 두 가지를 먼저 그림으로 봐요. 배열은 칸마다 0부터 번호가 붙어 있어서 번호로 꺼내요. 객체는 칸마다 이름이 붙어 있어서 이름으로 꺼내요. 파이썬으로 치면 배열은 파이썬 프로그래밍 2강의 리스트, 객체는 파이썬 프로그래밍 4강의 딕셔너리예요. 둘을 섞어서 객체가 담긴 배열을 만들면 장바구니처럼 같은 모양의 데이터 여러 개를 담을 수 있어요.")
 
@@ -712,7 +712,7 @@ o.append(underline(2, con.lx(0, 0, "[ "), con.lx(0, 0, "[ '아메리카노'"), y
 o.append(tag(1290, 600, "'작은따옴표': 글자라는 표시예요", GR, 2, 32, lead=False))
 o.append(tag(1290, 670, "글자는 초록으로 칠해 보여 줘요", GR, 3, 32, lead=False))
 o.append(tag(1290, 740, "대괄호 안쪽 양 끝에 한 칸씩 띄어요", GRAY, 4, 32, lead=False))
-o.append(pybox(96, 800, 1150, ['print(["아메리카노", "라떼", "모카"])   # 13'], "파이썬 print와 거의 같은 모양이에요", 28, ["['아메리카노', '라떼', '모카']"], rise(5)))
+o.append(pybox(96, 800, 1150, ['print(["아메리카노", "라떼", "모카"])   # 파이썬 프로그래밍 2강'], "파이썬 print와 거의 같은 모양이에요", 28, ["['아메리카노', '라떼', '모카']"], rise(5)))
 W("smallest", o, "가장 짧은 배열이에요. 대괄호 안에 값을 쉼표로 나눠 적고 const 변수에 담아요. node main.js로 실행하면 터미널에 한 줄이 나와요. 글자는 작은따옴표로 감싸고 초록으로 칠해 보여 줘요. 우리는 큰따옴표로 적었지만 Node는 작은따옴표로 보여 줄 뿐 같은 글자예요. 대괄호 안쪽 양 끝에 한 칸씩 띄는 것만 빼면 파이썬 프로그래밍 2강에서 리스트를 print한 모양과 같아요." + REAL + PRET)
 
 # index and length
@@ -787,7 +787,7 @@ o.append(ed.lsp(2, 3, 2))
 o.append(ed.lsp(3, 5))
 o.append(lspot_off(4))
 CMP = [("menus.includes(\"라떼\")", "\"라떼\" in menus", "true / True"), ("menus.indexOf(\"녹차\")", "menus.index(\"녹차\")", "-1 / ValueError"), ("menus.join(\", \")", "\", \".join(menus)", "순서가 반대예요")]
-TY = 640
+TY = 596
 o.append(p(f"position:absolute;left:96px;top:{TY}px;width:520px;font-size:24px;font-weight:700;color:{JSC}", "JS"))
 o.append(p(f"position:absolute;left:660px;top:{TY}px;width:520px;font-size:24px;font-weight:700;color:{PYC}", "파이썬"))
 for k, (js, py, n_) in enumerate(CMP):
@@ -795,7 +795,8 @@ for k, (js, py, n_) in enumerate(CMP):
     o.append(f'<div{rise(k + 1)} style="position:absolute;left:96px;top:{y}px;width:1728px;height:82px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
              + p(f"width:564px;font-family:{MONO};font-size:28px;font-weight:700;color:{INK}", e(js)) + p(f"width:560px;font-family:{MONO};font-size:28px;color:{PYC}", e(py))
              + p(f"flex:1;font-size:28px;font-weight:700;color:{[GR, RED, OR][k]}", e(n_)) + '</div>')
-W("find", o, "배열에 값이 있는지는 includes로 물어요. 있으면 true, 없으면 false예요. 파이썬의 in과 같은 일이에요. 몇 번 칸에 있는지는 indexOf로 찾아요. 없으면 -1을 돌려줘요. 파이썬 index는 없으면 ValueError가 났지만 JS는 오류 없이 -1이에요. join은 칸을 글자 하나로 이어요. 파이썬은 사이에 넣을 글자 뒤에 점을 찍고 join을 불렀는데, JS는 배열 뒤에 점을 찍고 사이 글자를 괄호에 넣어요. 순서가 반대라 헷갈리기 쉬워요." + REAL + PRET)
+o.append(p(f"position:absolute;left:96px;top:{TY + 354}px;width:1728px;font-size:28px;line-height:1.4;color:{INK}", f'JS에서는 배열에 <span style="font-family:{MONO};font-weight:700">in</span>을 쓰면 번호를 찾아서 <span style="font-family:{MONO};font-weight:700">"라떼" in menus</span>가 false예요. 값은 includes로 물어요.', rise(4)))
+W("find", o, "배열에 값이 있는지는 includes로 물어요. 있으면 true, 없으면 false예요. 파이썬의 in과 같은 일이에요. JS에도 in이 있지만 배열에 쓰면 값이 아니라 번호를 찾아요. 라떼 in menus는 false, 1 in menus는 true예요. 몇 번 칸에 있는지는 indexOf로 찾아요. 없으면 -1을 돌려줘요. 파이썬 index는 없으면 ValueError가 났지만 JS는 오류 없이 -1이에요. join은 칸을 글자 하나로 이어요. 파이썬은 사이에 넣을 글자 뒤에 점을 찍고 join을 불렀는데, JS는 배열 뒤에 점을 찍고 사이 글자를 괄호에 넣어요. 순서가 반대라 헷갈리기 쉬워요." + REAL + PRET)
 
 # =====================================================================================================================
 # Part 2: walking an array
@@ -1141,7 +1142,7 @@ o.append(caption("오류가 안 나서 더 찾기 어려워요. undefined가 보
 W("e-index", o, "배열에 없는 번호를 꺼내면 파이썬은 IndexError가 났어요. JS는 오류 없이 undefined를 돌려줘요. -1도 마찬가지예요. 파이썬에서는 -1이 마지막 칸이었지만 JS에서는 -1번 칸을 찾다가 없으니 undefined예요. 오류가 안 나니 프로그램은 계속 돌고, 엉뚱한 곳에서 문제가 터져요. 마지막 칸은 menus.length - 1로 꺼내요." + REAL + PRET, ("p5", "오류와 함정"))
 
 # typo in a key, then TypeError
-o = [sec("e-typo")] + head(P5, "키 이름을 틀리면 다음 줄에서 TypeError가 나요", RED)
+o = [sec("e-typo")] + head(P5, "키 이름을 틀리면 undefined가 나오고, 점을 또 찍으면 TypeError가 나요", RED)
 ed = eds("etypo", 96, 196, 1728, 28, lh=1.5)
 o.append(ed.html())
 o.append(ed.ringw(1, 1, "console.log(latte.", "nmae", RED))
@@ -1240,7 +1241,7 @@ o.append(ed.lsp(1, 3, 1))
 o.append(ed.lsp(2, 4, 2, bar=GR))
 o.append(ed.lsp(3, 6, 2, bar=OR))
 o.append(lspot_off(4))
-o.append(pybox(1096, con.top + con.h + 40, 728, ["if name in counts:", "    counts[name] += 1", "else:", "    counts[name] = 1"], "파이썬 프로그래밍 4강에서 세던 방법과 같아요", 24, None, rise(4)))
+o.append(pybox(1096, con.top + con.h + 40, 728, ["if name in counts:", "    counts[name] += 1", "else:", "    counts[name] = 1"], "파이썬 프로그래밍 6강에서 세던 방법과 같아요", 24, None, rise(4)))
 o.append(objcard(96, ed.top + ed.h + 40, 620, [("라떼", "3"), ("아메리카노", "1"), ("모카", "1")], title="counts", fs=26, rowh=52, keyw=260, attrs=rise(4)))
 o.append(tag(740, ed.top + ed.h + 140, "키는 메뉴 이름, 값은 잔 수예요", KEY, 4, 28))
 W("x-count", o, "주문 기록 배열에서 메뉴마다 몇 잔인지 세요. 빈 객체 counts를 숫자판으로 써요. 주문을 하나씩 돌면서 그 메뉴 이름이 키로 있으면 1을 더하고, 없으면 1로 새 칸을 만들어요. 키가 변수 name에 들어 있으니 대괄호로 꺼내요. 결과를 찍으면 라떼 3, 아메리카노 1, 모카 1이에요. Node는 한글 키를 작은따옴표로 감싸서 보여 주지만 키는 그대로 라떼예요. 파이썬 프로그래밍 6강에서 딕셔너리와 if로 세던 방법과 같아요. JS의 if와 else는 2강에서 배웠어요." + REAL + PRET)
@@ -1280,7 +1281,7 @@ def htmlsyn(line):
     return "".join(out)
 
 
-o = [sec("x-button")] + head(P6, "다음 시간 맛보기: 브라우저에서 버튼을 누르면 배열에 주문이 쌓여요", GR)
+o = [sec("x-button")] + head(P6, "8강 맛보기: 브라우저에서 버튼을 누르면 배열에 주문이 쌓여요", GR)
 BODY = HTML_L[7:11]
 hed = Ed(96, 196, 820, [l[4:] for l in BODY], fname="index.html", fs=22, start=8, raw_html={k: htmlsyn(l[4:]) for k, l in enumerate(BODY)})
 o.append(hed.html())
@@ -1302,7 +1303,7 @@ o.append(cc.html().replace(f'style="position:absolute;left:{BX}px', f'{rise(2)} 
 o.append(med.lsp(3, 5, 2, bar=GR))
 o.append(lspot_off(4))
 o.append(tag(96, med.top + med.h + 22, "이 장은 따라 치지 않아요. node가 아니라 브라우저에서 도는 코드예요", GRAY, 4, 24, lead=False, w=820))
-W("x-button", o, "이 장은 따라 치지 않고 보기만 해요. 오늘은 node로 터미널에서 실행했지만, 다음 시간에는 브라우저에서 HTML과 같이 실행해요. 그때 오늘 배운 배열이 화면과 어떻게 만나는지 맛만 봐요. index.html에 버튼 하나와 몇 잔인지 보여 줄 p를 두었어요. main.js 맨 위 두 줄은 HTML에서 버튼과 p를 찾아 오는 줄이에요. addEventListener는 버튼을 누를 때마다 화살표 함수를 불러 달라는 뜻이에요. 4강에서 함수를 값으로 넘긴 것과 같아요. 함수 안에서는 오늘 배운 push로 주문 배열에 라떼를 넣고, length로 몇 잔인지 글자를 바꿔요. 세 번 누르면 화면은 3잔, 브라우저 F12의 Console에는 칸이 하나씩 늘어난 배열이 찍혀요. querySelector와 addEventListener는 다음 DOM 수업에서 자세히 배워요." + " 브라우저 그림은 이 index.html과 main.js를 실제 Chromium으로 열고 버튼을 세 번 누른 캡처예요. 콘솔 줄도 그때 받은 값이에요." + PRET)
+W("x-button", o, "이 장은 따라 치지 않고 보기만 해요. 오늘은 node로 터미널에서 실행했지만, 8강부터는 브라우저에서 HTML과 같이 실행해요. 그때 오늘 배운 배열이 화면과 어떻게 만나는지 맛만 봐요. index.html에 버튼 하나와 몇 잔인지 보여 줄 p를 두었어요. main.js 맨 위 두 줄은 HTML에서 버튼과 p를 찾아 오는 줄이에요. addEventListener는 버튼을 누를 때마다 화살표 함수를 불러 달라는 뜻이에요. 4강에서 함수를 값으로 넘긴 것과 같아요. 함수 안에서는 오늘 배운 push로 주문 배열에 라떼를 넣고, length로 몇 잔인지 글자를 바꿔요. 세 번 누르면 화면은 3잔, 브라우저 F12의 Console에는 칸이 하나씩 늘어난 배열이 찍혀요. querySelector는 8강, addEventListener는 9강에서 자세히 배워요." + " 브라우저 그림은 이 index.html과 main.js를 실제 Chromium으로 열고 버튼을 세 번 누른 캡처예요. 콘솔 줄도 그때 받은 값이에요." + PRET)
 
 
 # =====================================================================================================================
@@ -1347,8 +1348,8 @@ for k, (when, what, code, c) in enumerate(RC):
 o.append(f'<div{STAGGER(1, 70)} style="position:absolute;left:96px;top:200px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
 o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:830px;width:1728px;height:130px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:28px;padding:0 36px">'
          + p(f"font-size:28px;font-weight:700;color:{WEB};white-space:nowrap", "다음 수업")
-         + p(f"font-size:28px;line-height:1.45;color:{INK}", "DOM: 태그를 찾아 오고(querySelector), 누를 때 함수를 부르고(addEventListener), 배열을 화면에 그려요.") + '</div>')
-W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 순서 있는 값 여러 개는 배열, 이름 붙은 값 여러 개는 객체, 같은 모양 데이터 여러 개는 객체 배열이에요. 배열을 돌 때는 for...of나 forEach, 바꾼 새 배열은 map, 고른 새 배열은 filter를 써요. 다음 수업은 DOM이에요. 맛보기로 본 버튼처럼 HTML 태그를 찾아 오고, 누를 때 함수를 부르고, 배열 내용을 화면에 그려요.")
+         + p(f"font-size:28px;line-height:1.45;color:{INK}", "배열 메서드: 배열의 일부를 잘라 내고(slice), 줄을 세우고(sort), 값 하나로 합쳐요(reduce). 화면 바꾸기는 8강에서 배워요.") + '</div>')
+W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 순서 있는 값 여러 개는 배열, 이름 붙은 값 여러 개는 객체, 같은 모양 데이터 여러 개는 객체 배열이에요. 배열을 돌 때는 for...of나 forEach, 바꾼 새 배열은 map, 고른 새 배열은 filter를 써요. 다음 수업은 배열 메서드예요. 배열의 일부를 잘라 내고, 줄을 세우고, 값 하나로 합쳐요. 맛보기로 본 버튼처럼 화면을 바꾸는 일은 8강에서 배워요.")
 
 o = [sec("cheatsheet", bg="#FFFFFF")] + head("한 장 요약", "배열과 객체에서 자주 쓰는 줄")
 CA = [("만들기", 'const xs = ["라떼", "모카"];'), ("꺼내기", "xs[0]   xs[xs.length - 1]"), ("칸 수", "xs.length"), ("바꾸기", 'xs[1] = "녹차";'),
@@ -1403,7 +1404,7 @@ for i, (ic, c, h, a, b) in enumerate(PARTS):
              f'<p style="flex:1;font-size:40px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:28px;color:{GRAY}">{rng}</p></div>')
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page.get("setup", 0)}쪽은 준비, {page.get("trouble", 0)}–{page.get("cheatsheet", 0)}쪽은 막힐 때와 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("1파트에서 배열을 만들고 번호로 꺼내요. 2파트는 배열을 도는 for...of와 forEach, 새 배열을 만드는 map과 filter예요. 3파트는 이름으로 꺼내는 객체, 4파트는 객체를 배열에 담은 장바구니예요. 5파트는 오류 없이 undefined가 나오는 함정들, 6파트는 영수증, 품절 메뉴, 주문 세기예요. 마지막 장은 다음 수업에서 브라우저로 넘어가면 어떻게 되는지 맛만 봐요.") + "</aside>\n</section>\n")
+    f.write("\n".join(t) + "\n<aside>" + e("1파트에서 배열을 만들고 번호로 꺼내요. 2파트는 배열을 도는 for...of와 forEach, 새 배열을 만드는 map과 filter예요. 3파트는 이름으로 꺼내는 객체, 4파트는 객체를 배열에 담은 장바구니예요. 5파트는 오류 없이 undefined가 나오는 함정들, 6파트는 영수증, 품절 메뉴, 주문 세기예요. 마지막 장은 8강에서 브라우저로 넘어가면 어떻게 되는지 맛만 봐요.") + "</aside>\n</section>\n")
 deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-02T09:00:00Z"}, "lists": "js", "title": "배열과 객체", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
