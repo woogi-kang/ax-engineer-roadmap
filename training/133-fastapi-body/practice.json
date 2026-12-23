@@ -1,0 +1,223 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "133-fastapi-body/tools/out/res.json(tools/demo.py로 실제 실행한 화면). 파이썬 칸은 맞는 답을 파이썬 3.14로 실행한 출력이에요.",
+ "cells": [
+  {
+   "id": "why",
+   "kind": "replay",
+   "page": 4,
+   "part": "1 · 왜 본문으로 받나요",
+   "title": "쿼리로 받는 서버에 본문을 보내면",
+   "steps": [
+    {
+     "cmd": "curl -X POST \"localhost:8000/orders?menuId=1&qty=2\"",
+     "out": [
+      "{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}"
+     ],
+     "cwd": "~",
+     "note": "주문은 됐지만 내용이 주소에 드러나요. 이번에는 2강처럼 본문으로 보내요."
+    },
+    {
+     "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}' localhost:8000/orders",
+     "out": [
+      "HTTP/1.1 422 Unprocessable Content",
+      "date: Mon, 21 Dec 2026 06:15:34 GMT",
+      "server: uvicorn",
+      "content-length: 92",
+      "content-type: application/json",
+      "",
+      "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"menuId\"],\"msg\":\"Field required\",\"input\":null}]}"
+     ],
+     "cwd": "~",
+     "note": "loc가 query예요. 서버는 쿼리만 기다렸어요."
+    }
+   ]
+  },
+  {
+   "id": "dot",
+   "kind": "python",
+   "chain": "dot",
+   "page": 12,
+   "part": "2 · BaseModel로 본문 받기",
+   "title": "주문 객체에서 값 꺼내기",
+   "code": "class OrderIn:\n    def __init__(self, menuId, qty=1):\n        self.menuId = menuId\n        self.qty = qty\n\n\norder = OrderIn(3, 2)\nnew = {\n    \"id\": 1,\n    \"menuId\": order[\"menuId\"],\n    \"qty\": order[\"qty\"],\n    \"status\": \"접수\",\n}\nprint(new)",
+   "expect": [
+    "{'id': 1, 'menuId': 3, 'qty': 2, 'status': '접수'}"
+   ],
+   "diff": "고쳐 보는 칸이에요. `order`는 딕셔너리가 아니라 객체예요. 값을 꺼내는 두 곳을 고쳐요. 여기서는 `BaseModel` 대신 같은 칸이 있는 보통 클래스로 적었어요. 오류 글은 수업과 같아요."
+  },
+  {
+   "id": "post",
+   "kind": "replay",
+   "page": 13,
+   "part": "2 · BaseModel로 본문 받기",
+   "title": "주문 두 건 넣고 목록 보기",
+   "steps": [
+    {
+     "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}' localhost:8000/orders",
+     "out": [
+      "HTTP/1.1 200 OK",
+      "date: Mon, 21 Dec 2026 06:15:36 GMT",
+      "server: uvicorn",
+      "content-length: 45",
+      "content-type: application/json",
+      "",
+      "{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}"
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 3, \"qty\": 1}' localhost:8000/orders",
+     "out": [
+      "{\"id\":2,\"menuId\":3,\"qty\":1,\"status\":\"접수\"}"
+     ],
+     "cwd": "~",
+     "note": "id가 2예요. 서버가 앞 주문 수를 세어 붙였어요."
+    },
+    {
+     "cmd": "curl localhost:8000/orders",
+     "out": [
+      "[{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"},{\"id\":2,\"menuId\":3,\"qty\":1,\"status\":\"접수\"}]"
+     ],
+     "cwd": "~"
+    }
+   ]
+  },
+  {
+   "id": "range",
+   "kind": "python",
+   "chain": "range",
+   "page": 17,
+   "part": "3 · 기본값과 Field",
+   "title": "1잔과 10잔도 받는 범위 만들기",
+   "code": "def check_qty(qty):\n    if qty > 1 and qty < 10:\n        return \"받아요\"\n    return \"422\"\n\n\nfor qty in (0, 1, 2, 10, 11):\n    print(qty, check_qty(qty))",
+   "expect": [
+    "0 422",
+    "1 받아요",
+    "2 받아요",
+    "10 받아요",
+    "11 422"
+   ],
+   "diff": "고쳐 보는 칸이에요. `Field(ge=1, le=10)`과 같은 답이 나와야 해요. 지금은 1잔과 10잔을 돌려보내요."
+  },
+  {
+   "id": "e422",
+   "kind": "replay",
+   "page": 20,
+   "part": "4 · 422 읽기",
+   "title": "같은 422, 다른 까닭",
+   "steps": [
+    {
+     "cmd": "curl -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": \"두 잔\"}' localhost:8000/orders",
+     "out": [
+      "{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"body\",\"qty\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"두 잔\"}]}"
+     ],
+     "cwd": "~",
+     "note": "qty를 정수로 바꿀 수 없어요."
+    },
+    {
+     "cmd": "curl -X POST -H \"Content-Type: application/json\" -d \"{'menuId': 1, 'qty': 2}\" localhost:8000/orders",
+     "out": [
+      "{\"detail\":[{\"type\":\"json_invalid\",\"loc\":[\"body\",1],\"msg\":\"JSON decode error\",\"input\":{},\"ctx\":{\"error\":\"Expecting property name enclosed in double quotes\"}}]}"
+     ],
+     "cwd": "~",
+     "note": "작은따옴표라서 JSON부터 틀렸어요."
+    },
+    {
+     "cmd": "curl -i -X POST -d '{\"menuId\": 1, \"qty\": 2}' localhost:8000/orders",
+     "out": [
+      "HTTP/1.1 422 Unprocessable Content",
+      "date: Mon, 21 Dec 2026 06:15:49 GMT",
+      "server: uvicorn",
+      "content-length: 174",
+      "content-type: application/json",
+      "",
+      "{\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":\"{\\\"menuId\\\": 1, \\\"qty\\\": 2}\"}]}"
+     ],
+     "cwd": "~",
+     "note": "본문은 맞지만 Content-Type 헤더가 빠졌어요."
+    }
+   ]
+  },
+  {
+   "id": "example",
+   "kind": "python",
+   "chain": "example",
+   "page": 22,
+   "part": "5 · /docs에서 본문 보기",
+   "title": "/docs의 본문 예시 만들기",
+   "code": "import json\n\ntext = '''{\"properties\": {\n  \"menuId\": {\"type\": \"integer\", \"title\": \"Menuid\"},\n  \"qty\": {\"type\": \"integer\", \"maximum\": 10.0, \"minimum\": 1.0, \"title\": \"Qty\", \"default\": 1}\n}, \"required\": [\"menuId\"]}'''\nschema = json.loads(text)\n\nexample = {}\nfor name, rule in schema[\"properties\"].items():\n    example[name] = 0\n\nprint(json.dumps(example))",
+   "expect": [
+    "{\"menuId\": 0, \"qty\": 1}"
+   ],
+   "diff": "고쳐 보는 칸이에요. `/docs`의 예시는 `{\"menuId\": 0, \"qty\": 1}`이에요. 기본값이 적힌 칸은 0 대신 그 값을 넣어요. `text`는 수업 서버의 `openapi.json`에서 `OrderIn` 부분만 옮겼어요."
+  },
+  {
+   "id": "all",
+   "kind": "python",
+   "chain": "all",
+   "page": 27,
+   "part": "6 · fetch와 앞 강의 비교",
+   "title": "틀린 칸을 한 번에 모두 알려 주기",
+   "code": "def check(body):\n    errors = []\n    if \"menuId\" not in body:\n        return [\"menuId: missing\"]\n    if body.get(\"qty\", 1) > 10:\n        return [\"qty: less_than_equal\"]\n    return errors\n\n\nprint(check({\"menuId\": 4}))\nprint(check({\"menuId\": 1, \"qty\": 50}))\nprint(check({\"qty\": 50}))",
+   "expect": [
+    "[]",
+    "['qty: less_than_equal']",
+    "['menuId: missing', 'qty: less_than_equal']"
+   ],
+   "diff": "고쳐 보는 칸이에요. 마지막 본문은 두 칸이 틀렸는데 하나만 알려 줘요. FastAPI의 422처럼 둘 다 나오게 해요. 그래야 손님이 한 번에 고쳐요."
+  },
+  {
+   "id": "reload",
+   "kind": "replay",
+   "page": 29,
+   "part": "7 · 오류와 함정",
+   "title": "저장하면 주문은 어디로 가나요",
+   "steps": [
+    {
+     "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}' localhost:8000/orders",
+     "out": [
+      "HTTP/1.1 200 OK",
+      "date: Mon, 21 Dec 2026 06:16:12 GMT",
+      "server: uvicorn",
+      "content-length: 45",
+      "content-type: application/json",
+      "",
+      "{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}"
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "curl localhost:8000/orders",
+     "out": [
+      "[{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}]"
+     ],
+     "cwd": "~",
+     "note": "여기서 main.py를 저장했어요. 서버가 다시 켜진 뒤 같은 명령을 한 번 더 쳐요."
+    },
+    {
+     "cmd": "curl localhost:8000/orders",
+     "out": [
+      "[]"
+     ],
+     "cwd": "~",
+     "note": "주문이 사라졌어요. orders는 서버가 켜져 있는 동안만 남는 목록이에요."
+    }
+   ]
+  },
+  {
+   "id": "total",
+   "kind": "python",
+   "chain": "total",
+   "page": 34,
+   "part": "8 · 실제 상황",
+   "title": "주문 세 건의 합계 구하기",
+   "code": "prices = {1: 4500, 2: 5000, 3: 5500, 4: 4800}\norders = [\n    {\"id\": 1, \"menuId\": 1, \"qty\": 2, \"status\": \"접수\"},\n    {\"id\": 2, \"menuId\": 3, \"qty\": 1, \"status\": \"접수\"},\n    {\"id\": 3, \"menuId\": 4, \"qty\": 3, \"status\": \"접수\"},\n]\n\ntotal = 0\nfor o in orders:\n    total += prices[o[\"id\"]] * o[\"qty\"]\n\nprint(total)",
+   "expect": [
+    "28900"
+   ],
+   "diff": "고쳐 보는 칸이에요. 아메리카노 2잔, 모카 1잔, 녹차 3잔이라 28900원이 맞아요. 지금은 주문 번호로 값을 찾고 있어요. 주문 세 건은 수업 서버가 실제로 돌려준 목록이에요."
+  }
+ ]
+}

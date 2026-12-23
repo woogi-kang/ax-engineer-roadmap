@@ -43,7 +43,7 @@ i_ = t2.find('"json_invalid"')
 o.append(t2.box(3, i_, '"json_invalid"', RED))
 o.append(note(96, t2.top + t2.h + 12, 1728, "json_invalid: JSON 모양부터 틀렸어요. 칸 검사까지 가지도 못해요", RED, 26, fade(3)))
 o.append(caption(t2.top + t2.h + 90, "앞 장의 missing, 3파트의 less_than_equal과 함께 오늘 자주 볼 type이에요", 4, SUB, 28))
-W("e_types", o, "type 이름만 봐도 고칠 곳이 보여요. 위는 qty에 두 잔이라는 글자를 보냈어요. int_parsing, 정수로 바꿀 수 없는 글자라는 뜻이에요. loc는 body, qty이고 input에 보낸 글자가 그대로 있어요. 아래는 2강에서 400을 받았던 작은따옴표 JSON이에요. FastAPI는 json_invalid로 답해요. JSON 모양부터 틀려서 칸 검사까지 가지 못했어요. ctx의 error에 큰따옴표로 감싼 이름이 필요하다는 파이썬 json 모듈의 설명이 들어 있어요. loc의 1은 본문에서 몇 번째 글자에서 막혔는지예요. 1강에서 json.loads가 낸 JSONDecodeError와 같은 문장이에요." + CURLN)
+W("e_types", o, "type 이름만 봐도 고칠 곳이 보여요. 위는 qty에 두 잔이라는 글자를 보냈어요. int_parsing, 정수로 바꿀 수 없는 글자라는 뜻이에요. loc는 body, qty이고 input에 보낸 글자가 그대로 있어요. 아래는 2강에서 400을 받았던 작은따옴표 JSON이에요. FastAPI는 json_invalid로 답해요. JSON 모양부터 틀려서 칸 검사까지 가지 못했어요. ctx의 error에 큰따옴표로 감싼 이름이 필요하다는 파이썬 json 모듈의 설명이 들어 있어요. loc의 1은 막힌 글자의 자리예요. 리스트 번호처럼 0부터 세니, 여는 중괄호 바로 다음의 작은따옴표예요. 1강에서 json.loads가 낸 JSONDecodeError와 같은 문장이에요." + CURLN)
 
 o = [sec("e_ctype")] + head(P4, "Content-Type을 빼면, 2강 연습 서버는 415, FastAPI는 422예요")
 t1 = cterm(96, 196, 1728, "e422", 3, 25, "터미널 · 손님 · 우리 서버 (FastAPI)", keep=drop_headers, lh=1.6)
