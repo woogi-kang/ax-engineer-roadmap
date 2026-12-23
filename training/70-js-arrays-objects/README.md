@@ -25,7 +25,7 @@
 - 1강의 `~/js-basics` 폴더와 Node.js를 그대로 써요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 아래쪽 터미널을 연 뒤, `main.js`를 고쳐 저장하고 `node main.js`를 쳐요. `console.log`로 찍은 값이 터미널에 나와요.
 - 저장하면 Prettier가 줄을 정리해요. 저장하지 않고 실행하면 예전 내용이 실행되니 탭의 흰 점을 확인해요. 같은 명령은 위 화살표 키로 다시 불러요.
 - 1강의 `let` `const`, 템플릿 문자열, 2강의 비교 연산과 `!`, `if` `else`, 3강의 `for`, 4강의 화살표 함수와 함수를 값으로 넘기기를 이어서 써요.
-- 파이썬 비교는 13(리스트), 15(딕셔너리), 17(`if`로 세기), 21(map, filter), 23(컴프리헨션), 28(장바구니)을 다시 봐요.
+- 파이썬 비교는 파이썬 프로그래밍 2강(리스트), 4강(딕셔너리), 6강(`if`로 세기), 10강(`map`, `filter`), 12강(컴프리헨션), 17강(장바구니)을 다시 봐요.
 
 ## 구성
 
@@ -37,7 +37,7 @@
 | 3 · 객체 | 17~23 | 배열 두 개로 짝 맞추기의 문제, 객체 만들고 꺼내기, 변수로 꺼내기와 없는 키, 바꾸기·더하기·지우기, `in`과 `Object.keys` `values` `entries`, 키와 값 같이 돌기, 파이썬 딕셔너리와 비교 |
 | 4 · 객체가 담긴 배열 | 24~26 | 장바구니, `console.table`, 객체 배열에 `map`과 `filter` |
 | 5 · 오류와 함정 | 27~30 | 없는 번호와 -1, 키 오타 뒤의 TypeError, `return` 없는 `map`, 객체를 돌려주는 화살표 함수 |
-| 6 · 실제 상황 | 31~34 | 영수증과 합계, 품절 메뉴 빼기, 메뉴별 주문 수 세기, 다음 시간 맛보기(브라우저에서 버튼 카운터) |
+| 6 · 실제 상황 | 31~34 | 영수증과 합계, 품절 메뉴 빼기, 메뉴별 주문 수 세기, 8강 맛보기(브라우저에서 버튼 카운터) |
 | 정리 | 35~37 | 막힐 때, 언제 무엇을 쓰는지, 한 장 요약 |
 
 ## 핵심 개념
@@ -184,7 +184,7 @@ console.log("합계", total);
 합계 19500
 ```
 
-`console.log(cart)` 대신 `console.table(cart)`를 치면 장바구니가 표로 찍혀요.
+맨 아래에 `console.table(cart);`를 더하면 장바구니가 표로 찍혀요.
 
 ### 6. 메뉴별 주문 수 세기
 
@@ -207,9 +207,9 @@ console.log(counts);
 
 Node는 한글 키를 작은따옴표로 감싸서 보여 줘요. 키는 그대로 `라떼`예요.
 
-### 7. 다음 시간 맛보기: 브라우저에서 버튼 카운터
+### 7. 8강 맛보기: 브라우저에서 버튼 카운터
 
-이 코드는 따라 치지 않고 읽기만 해요. `document`는 브라우저에만 있어서 `node main.js`로는 돌아가지 않아요. 다음 시간에 HTML 페이지와 같이 브라우저에서 실행해요. 버튼을 누를 때마다 주문 배열에 라떼가 들어가고 글자가 1잔, 2잔으로 바뀌어요. `querySelector`와 `addEventListener`는 다음 DOM 수업에서 자세히 배워요. 완성 파일은 [examples/js-basics](examples/js-basics)에 있어요.
+이 코드는 따라 치지 않고 읽기만 해요. `document`는 브라우저에만 있어서 `node main.js`로는 돌아가지 않아요. 8강부터 HTML 페이지와 같이 브라우저에서 실행해요. 버튼을 누를 때마다 주문 배열에 라떼가 들어가고 글자가 1잔, 2잔으로 바뀌어요. `querySelector`는 8강, `addEventListener`는 9강에서 자세히 배워요. 완성 파일은 [examples/js-basics](examples/js-basics)에 있어요.
 
 ```html
 <h1>우리 카페 주문</h1>
@@ -276,6 +276,8 @@ button.addEventListener("click", () => {
 | `TypeError: Cannot read properties of undefined (reading 'length')` | 점 앞에 있는 것이 `undefined`예요 | 앞 줄로 거슬러 올라가 찍어 봐요 |
 | `map` 결과가 `[ undefined, undefined, undefined ]` | 중괄호를 열고 `return`을 뺐어요 | `return`을 적거나 중괄호 없이 한 줄로 써요 |
 | 객체 대신 `undefined`가 담겨요 | `(p) => { price: p }`처럼 썼어요 | `(p) => ({ price: p })` |
+| `SyntaxError: Unexpected token ':'` | `(m) => { name: m.name, price: m.price }`처럼 키 두 개를 중괄호로만 감쌌어요 | `(m) => ({ name: m.name, price: m.price })` |
+| `NaN원`이나 `합계 NaN`이 나와요 | `item.prcie`처럼 키 이름을 틀려서 `undefined`로 셈했어요 | 객체에 적은 키 이름과 똑같이 고쳐요 |
 | `TypeError: Assignment to constant variable.` | `const` 변수에 새 배열을 담았어요 | 칸만 고치거나, 다시 담을 거면 `let` |
 | `indexOf`가 `-1`이에요 | 배열에 그 값이 없어요 | `includes`로 있는지 먼저 물어요 |
 
@@ -302,7 +304,7 @@ js-arrays-objects-slides.pdf    슬라이드 PDF
 ```
 
 - 수업은 Node.js를 깔고 VS Code 터미널에서 `node main.js`로 실행해요. 터미널 줄은 Node.js v22.23.5에서 `FORCE_COLOR=1`로 실제로 실행한 출력(색 포함)이고, 터미널 창은 그 출력으로 그린 그림이에요. 덱의 경로 `/Users/haneul/js-basics`는 오류 줄의 경로를 수강생 화면과 비슷하게 보이려고 만든 폴더예요.
-- 34장(다음 시간 맛보기)만 브라우저예요. 브라우저 화면은 실제 Chromium 캡처이고 리눅스 글꼴로 보여요. Console 줄은 그때 받은 값이에요. 따라 치지 않는 장이라고 장에 적었어요.
+- 34장(8강 맛보기)만 브라우저예요. 브라우저 화면은 실제 Chromium 캡처이고 리눅스 글꼴로 보여요. Console 줄은 그때 받은 값이에요. 따라 치지 않는 장이라고 장에 적었어요.
 - 1강~4강의 약속을 따라요. 큰따옴표와 세미콜론(Prettier), `let`과 `const`만, `alert` `prompt`는 쓰지 않아요.
 
 검사, HTML, PDF를 만드는 공용 도구(`check.js`, `build_player.js`, `export.js`)는 맨 위 [tools/](../tools)에 한 벌만 있어요. 명령은 이 폴더에서 쳐요.
