@@ -1,0 +1,17 @@
+{
+  "page": 10,
+  "name": "질문을 받을 수 없는 클라이언트가 취소를 부르면?",
+  "why": "elicitation_callback을 넘기지 않은 Client는 사람에게 물을 수 없다고 서버에 알린 셈이라, 서버가 묻지도 실행하지도 않고 거절해요.",
+  "labels": ["클라이언트", "결과"],
+  "frames": [
+    ["예라고 대답", ["elicitation_callback 있음, ok true", "A1 주문을 취소했어요."], "사람이 받아들여서 실행했어요."],
+    ["창을 닫음", ["elicitation_callback 있음, decline", "A1 주문을 취소하지 않았어요."], "받아들이지 않았으니 지우지 않아요."],
+    ["물을 수단 없음", ["elicitation_callback 없음", "MCPError: Client did not declare the form elicitation capability …"], "묻지 못하면 실행하지 않아요."]
+  ],
+  "ask": "elicitation_callback 없이 만든 Client로 cancel_order를 부르면 주문은 어떻게 될까요?",
+  "answer": "실행 자체가 거절돼요",
+  "wrong": "묻지 않고 바로 취소돼요",
+  "hint": "Resolve가 붙은 인자 answer는 누가 채우는지 떠올려 보세요.",
+  "try": "없는 주문 A9를 cancel_order로 부르면 사람에게 물어볼까요?",
+  "check": "묻지 않아요. 묻는 함수 ask_cancel이 먼저 주문을 찾아보고 ToolError로 끝내서 \"A9 주문이 없어요.\"가 바로 와요."
+}

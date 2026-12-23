@@ -1,4 +1,4 @@
-# 22 · 정렬과 sorted, max, min 제대로 쓰기
+# 파이썬 프로그래밍 11강 · 정렬 (sorted, max, min)
 
 > 판매량 딕셔너리에서 가장 많이 팔린 메뉴를 물었는데 `max(sales)`가 `tea`를 돌려줘요. 키끼리 abc 순으로 비교했기 때문이에요. 이번에는 `sorted`와 `sort`의 차이를 보고, `key=`로 무엇을 기준으로 비교할지 정해요. 튜플과 딕셔너리를 줄 세우고, `max`와 `min`으로 가장 큰 것과 작은 것을 골라요.
 
@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/22-python-sorting/python-sorting-slides.html) · [PDF 받기](https://axroadmap.com/decks/22-python-sorting/python-sorting-slides.pdf) | [21 · 함수 3 (lambda, map, filter)](../21-python-lambda) | [23 · 리스트 컴프리헨션](../23-python-comprehension) |
+| [브라우저로 열기](https://axroadmap.com/decks/22-python-sorting/python-sorting-slides.html) · [PDF 받기](https://axroadmap.com/decks/22-python-sorting/python-sorting-slides.pdf) | [파이썬 프로그래밍 10강 · 람다와 map, filter](../21-python-lambda) | [파이썬 프로그래밍 12강 · 리스트 컴프리헨션](../23-python-comprehension) |
 
 <!-- /curriculum:top -->
 
@@ -24,16 +24,16 @@
 
 ## 시작하기 전에
 
-12~21에서 쓰던 `hello-uv`의 `basics.ipynb`와 그때 배운 내용을 그대로 써요.
+1~10강에서 쓰던 `hello-uv`의 `basics.ipynb`와 그때 배운 내용을 그대로 써요.
 
 | 할 일 | 슬라이드 |
 | --- | :---: |
-| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 09 · 25–27쪽 |
-| 리스트, 튜플, `sort`, `sorted`, `max`, `min`, `[:3]` 자르기 | 13 |
-| 딕셔너리 `get`, `values`, `items` | 15 |
-| `sorted(..., reverse=True)` | 16 |
-| `enumerate()` | 18 |
-| `lambda`, `map`, `filter` | 21 |
+| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 터미널과 Git 10강 · 25–27쪽 |
+| 리스트, 튜플, `sort`, `sorted`, `max`, `min`, `[:3]` 자르기 | 2강 |
+| 딕셔너리 `get`, `values`, `items` | 4강 |
+| `sorted(..., reverse=True)` | 5강 |
+| `enumerate()` | 7강 |
+| `lambda`, `map`, `filter` | 10강 |
 
 ## 구성
 
@@ -202,12 +202,13 @@ for i, kv in enumerate(rank[:3], 1):
 | 증상 | 원인과 해결 |
 | --- | --- |
 | `max(sales)`가 엉뚱한 이름이에요 | 딕셔너리는 키끼리 abc 순으로 비교해요. `max(sales, key=sales.get)`으로 써요 |
-| `prices`를 찍으니 `None`이에요 | `prices = prices.sort()`로 받았어요. `prices.sort()`만 써요 |
+| `prices`를 찍으니 `None`이에요 | `prices = prices.sort()`로 받아서 리스트를 잃었어요. `prices`를 만든 셀을 다시 실행한 뒤 `prices.sort()`만 써요 |
 | `['10', '100', '9']` 순서예요 | 글자는 앞 글자부터 비교해요. `key=int`를 넣어요 |
-| `TypeError: '<' not supported between instances of 'str' and 'int'` | 숫자와 글자를 섞었어요. 타입을 맞추거나 `key=int`를 넣어요 |
+| `TypeError: '<' not supported between instances of 'str' and 'int'` | 숫자와 글자를 섞었어요. `max`를 썼으면 `'<'` 자리에 `'>'`가 나와요. 글자가 `"5000"`처럼 숫자 모양이면 `key=int`를 넣고, 이름이 섞였으면 리스트에서 먼저 빼요 |
 | `TypeError: len() takes exactly one argument (0 given)` | `key`에 괄호를 붙였어요. `key=len`처럼 이름만 적어요 |
 | `NameError: name 'kv' is not defined` | `lambda kv:`를 빠뜨렸어요. `key=lambda kv: kv[1]`로 써요 |
 | `TypeError: sorted expected 1 argument, got 2` | `key=`를 빠뜨렸어요. `sorted(sales, key=sales.get)`으로 써요 |
+| `TypeError: '>' not supported between instances of 'builtin_function_or_method' and 'dict'` | `max(sales, sales.get)`처럼 `key=`를 빠뜨렸어요. `max(sales, key=sales.get)`으로 써요 |
 | `ValueError: max() iterable argument is empty` | 빈 리스트에 `max`를 썼어요. `default=0`을 넣어요 |
 
 순서가 기대와 다르면 `list(map(len, names))`처럼 key 함수의 결과를 먼저 찍어 봐요.
@@ -251,6 +252,6 @@ node ../tools/export.js slides python-sorting-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 21 · 함수 3 (lambda, map, filter)](../21-python-lambda) · [커리큘럼](../README.md) · [다음: 23 · 리스트 컴프리헨션 →](../23-python-comprehension)
+[← 이전: 파이썬 프로그래밍 10강 · 람다와 map, filter](../21-python-lambda) · [커리큘럼](../README.md) · [다음: 파이썬 프로그래밍 12강 · 리스트 컴프리헨션 →](../23-python-comprehension)
 
 <!-- /curriculum:nav -->

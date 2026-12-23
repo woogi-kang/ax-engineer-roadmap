@@ -62,16 +62,21 @@ export default function SideNav() {
               {s.title}
             </>
           }
-          hrefs={s.chapters.map((c) => c.href)}
+          hrefs={[...s.chapters.map((c) => c.href), ...(s.project ? [s.project.href] : [])]}
           count={s.chapters.length}
         >
           {s.chapters.map((c) => (
             <NavLink key={c.href} href={c.href}>
-              <span className="n">{c.seq}</span>
+              <span className="n" title={c.label}>{c.seq}</span>
               {c.t}
-              <span className="dn" title={`수업 자료 ${c.no}`}>{c.no}</span>
             </NavLink>
           ))}
+          {s.project && (
+            <NavLink href={s.project.href}>
+              <span className="n" title="미니 프로젝트">✦</span>
+              미니 프로젝트
+            </NavLink>
+          )}
         </NavFold>
         </div>
       ))}

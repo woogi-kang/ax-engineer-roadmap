@@ -1,0 +1,9 @@
+이름: get_price
+설명: 메뉴 이름을 받아 가격을 알려 줘요.
+입력: {"menu": {"title": "Menu", "type": "string"}}
+
+이름: get_hours
+설명: 요일 종류를 받아 영업시간을 알려 줘요.
+입력: {"day": {"title": "Day", "type": "string"}}
+
+직접 불러 보기: 라떼은(는) 4500원이에요.

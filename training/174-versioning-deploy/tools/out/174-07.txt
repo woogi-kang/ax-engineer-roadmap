@@ -1,0 +1,4 @@
+NAME                             ID              SIZE      MODIFIED    
+qwen3-4b-32k:latest              61738c9678bc    2.5 GB    4 hours ago    
+qwen3-embedding:0.6b             547b136d5c6d    639 MB    6 hours ago    
+qwen3:4b-instruct-2507-q4_K_M    7d17a4cf14ec    2.5 GB    6 hours ago

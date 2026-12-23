@@ -1,0 +1,86 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-21T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "워크플로와 에이전트",
+  "order": [
+    "cover",
+    "toc",
+    "agent_loop",
+    "compare",
+    "ladder",
+    "ask",
+    "chain_code",
+    "chain_run",
+    "chain_gate",
+    "route_code",
+    "route_run",
+    "route_vague",
+    "par_code",
+    "par_run",
+    "par_time",
+    "ef_code",
+    "ef_run",
+    "ef_miss",
+    "ef_limit",
+    "choose",
+    "graph",
+    "x_jobs",
+    "x_combo",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "들어가기",
+      "start": "agent_loop"
+    },
+    "p2": {
+      "description": "이어 붙이기",
+      "start": "chain_code"
+    },
+    "p3": {
+      "description": "나눠 보내기",
+      "start": "route_code"
+    },
+    "p4": {
+      "description": "동시에 돌리기",
+      "start": "par_code"
+    },
+    "p5": {
+      "description": "평가하고 고치기",
+      "start": "ef_code"
+    },
+    "p6": {
+      "description": "무엇을 고를까",
+      "start": "choose"
+    },
+    "p7": {
+      "description": "실제 상황",
+      "start": "x_jobs"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

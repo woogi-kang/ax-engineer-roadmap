@@ -1,0 +1,3 @@
+$ uv run report.py tue.txt --totla
+usage: report.py [-h] [--min MIN] [--total] file
+report.py: error: unrecognized arguments: --totla

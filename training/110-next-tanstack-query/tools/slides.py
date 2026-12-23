@@ -22,8 +22,8 @@ def head_label(x, y, text, color, order=None, size=26):
 # cover
 # =====================================================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 110</p>',
-       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.22;color:#F6F5F1">TanStack Query 1<br>읽기와 캐시</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · Next.js 17강</p>',
+       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.22;color:#F6F5F1">TanStack Query:<br>조회와 캐시</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">서버에 있는 주문 목록을<br>새로 고침 없이 5초마다 받아요</p>']
 CX = 1240
 for k, (t, c, sub) in enumerate([("data/orders.json", "#7FA6F2", "Next 서버 · 주문의 주인"), ("QueryClient", "#7FD3D9", "캐시 · [\"orders\"]"), ("/orders", "#8FD6A8", "주문 현황 화면")]):
@@ -31,7 +31,7 @@ for k, (t, c, sub) in enumerate([("data/orders.json", "#7FA6F2", "Next 서버 ·
 for k in range(2):
     cov.append(arrow(CX + 260, 170 + k * 260 + 150, CX + 260, 170 + (k + 1) * 260 - 10, "#E79A2C", 3 + k, 5, 20))
 cov.append(p(f"position:absolute;left:{CX + 300}px;top:{170 + 150 + 30}px;font-family:{MONO};font-size:24px;font-weight:700;color:#E3A0C4", "5초마다", fade(4)))
-W("cover", cov, "오늘은 서버에 있는 주문 목록을 TanStack Query로 받아 주문 현황 화면을 만들어요. 109에서 장바구니를 Zustand에 담았죠. 장바구니는 내 브라우저가 주인이지만, 주문 목록은 서버의 data/orders.json이 주인이고 다른 손님이 주문하면 바뀌어요. 그래서 화면에 있는 건 언제든 낡을 수 있는 사본이에요. useQuery 하나로 받는 중, 실패, 다시 받기를 맡기고, 받은 데이터를 담아 두는 캐시를 들여다봐요. 이 덱은 수업 내용을 복습하도록 정리했어요. 사용한 버전은 Next.js 16.5.1, React 19.3.1, @tanstack/react-query 5.108.7, Node.js 26.14.0이에요.")
+W("cover", cov, "오늘은 서버에 있는 주문 목록을 TanStack Query로 받아 주문 현황 화면을 만들어요. 16강에서 장바구니를 Zustand에 담았죠. 장바구니는 내 브라우저가 주인이지만, 주문 목록은 서버의 data/orders.json이 주인이고 다른 손님이 주문하면 바뀌어요. 그래서 화면에 있는 건 언제든 낡을 수 있는 사본이에요. useQuery 하나로 받는 중, 실패, 다시 받기를 맡기고, 받은 데이터를 담아 두는 캐시를 들여다봐요. 이 덱은 수업 내용을 복습하도록 정리했어요. 사용한 버전은 Next.js 16.5.1, React 19.3.1, @tanstack/react-query 5.108.7, Node.js 26.14.0이에요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
@@ -48,16 +48,16 @@ for k, (x, st, lab, c) in enumerate(WB):
     if st == "why_reload":
         o.append(box(3, *bw.rect(domp(st, "1번"), 6), BRW, 5, 12))
 tq_rows = trunc([("cmd", POST1), ("out", RES["whyPost"].strip())], 1728, 20)
-tq, tqh, _ = term(96, 600, 1728, tq_rows, 20, "다른 터미널 · 107의 POST /api/orders", rise(2))
+tq, tqh, _ = term(96, 600, 1728, tq_rows, 20, "다른 터미널 · 14강의 POST /api/orders", rise(2))
 o.append(tq)
-o.append(caption(600 + tqh + 40, "92처럼 useEffect로 한 번 받은 주문은, 서버가 바뀌어도 그대로예요", 4, SUB, 30))
-W("why", o, "109까지 만든 next-cafe에 주문 현황 화면 /orders를 만들어요. 92에서 배운 대로 useEffect 안에서 fetch로 /api/orders를 한 번 받아 그렸어요. 처음엔 주문이 없어요. 다른 터미널에서 107처럼 curl로 하늘 님 주문을 넣어요. 서버의 data/orders.json에는 1번 주문이 생겼는데, 10초가 지나도 내 화면은 아직 주문이 없다고 해요. F5를 눌러야 1번이 나와요. 카운터에 띄워 둔 화면이라면 바리스타가 계속 F5를 눌러야 해요. 왜 이런지, 직접 고치려면 무엇이 필요한지 이어서 봐요." + SHOT + TERM)
+o.append(caption(600 + tqh + 40, "React 13강처럼 useEffect로 한 번 받은 주문은, 서버가 바뀌어도 그대로예요", 4, SUB, 30))
+W("why", o, "16강까지 만든 next-cafe에 주문 현황 화면 /orders를 만들어요. React 13강에서 배운 대로 useEffect 안에서 fetch로 /api/orders를 한 번 받아 그렸어요. 처음엔 주문이 없어요. 다른 터미널에서 14강처럼 curl로 하늘 님 주문을 넣어요. 서버의 data/orders.json에는 1번 주문이 생겼는데, 10초가 지나도 내 화면은 아직 주문이 없다고 해요. F5를 눌러야 1번이 나와요. 카운터에 띄워 둔 화면이라면 바리스타가 계속 F5를 눌러야 해요. 왜 이런지, 직접 고치려면 무엇이 필요한지 이어서 봐요." + SHOT + TERM)
 
 # owner: cart vs orders
 o = [sec("owner")] + head(P1, "장바구니는 내가 주인이고, 주문 목록은 서버가 주인이에요")
 o.append(outline(None, 96, 220, 900, 620, BRW, 4, 22))
 o.append(head_label(130, 244, "내 브라우저", BRW))
-o.append(nbox(150, 320, 380, 200, "장바구니", ZUS, "Zustand (109)", 1, fs=38))
+o.append(nbox(150, 320, 380, 200, "장바구니", ZUS, "Zustand (16강)", 1, fs=38))
 o.append(tag(150, 560, "내가 담을 때만 바뀌어요", ZUS, 1, 26, lead=False))
 o.append(tag(150, 600, "내가 주인이라 늘 맞아요", ZUS, 1, 26, lead=False))
 o.append(nbox(580, 320, 380, 200, "주문 목록 사본", OLD, "화면에 그린 것", 3, fs=36, attrs=' id="copy"'))
@@ -71,7 +71,7 @@ o.append(label(1160, 390, "GET /api/orders", SRV, 2, 22))
 o.append(nbox(1350, 640, 424, 150, "다른 손님 · 바리스타", ERRC, "POST · PATCH", 4, fs=30))
 o.append(arrow(1562, 632, 1562, 530, ERRC, 4, 5, 20))
 o.append(caption(880, "서버 데이터는 받는 중, 실패, 낡음, 다시 받기를 챙겨야 해요", 5, INK, 34))
-W("owner", o, "왜 이런 일이 생길까요. 109의 장바구니는 내 브라우저에 있고 내가 담을 때만 바뀌어요. 내가 주인이라 화면과 값이 어긋날 일이 없어요. 주문 목록은 달라요. 진짜 주인은 Next 서버의 data/orders.json이고, 다른 손님이 주문하거나 바리스타가 완료를 누르면 서버에서 바뀌어요. 내 화면은 받아 온 순간의 사본이라 그 뒤의 변화를 몰라요. 이런 서버 데이터는 받는 중, 실패, 낡음, 다시 받기를 늘 챙겨야 해요. 이 일을 맡는 도구가 오늘 배우는 TanStack Query예요.")
+W("owner", o, "왜 이런 일이 생길까요. 16강의 장바구니는 내 브라우저에 있고 내가 담을 때만 바뀌어요. 내가 주인이라 화면과 값이 어긋날 일이 없어요. 주문 목록은 달라요. 진짜 주인은 Next 서버의 data/orders.json이고, 다른 손님이 주문하거나 바리스타가 완료를 누르면 서버에서 바뀌어요. 내 화면은 받아 온 순간의 사본이라 그 뒤의 변화를 몰라요. 이런 서버 데이터는 받는 중, 실패, 낡음, 다시 받기를 늘 챙겨야 해요. 이 일을 맡는 도구가 오늘 배우는 TanStack Query예요.")
 
 # effect: the useEffect version needs
 o = [sec("effect")] + head(P1, "useEffect로 직접 만들면 챙길 일이 네 가지예요")
@@ -83,7 +83,7 @@ for order, (a_, n_, c, t, yk) in enumerate([(1, 3, QRY, "① 받는 중 · 실�
     o.append(tag(1210, ee.cy(yk), t, c, order, 26))
 o.append(card(1210, 560, 614, 200, p(f"font-size:26px;font-weight:900;color:{ERRC}", "④ 같은 주문을 쓰는 컴포넌트가 하나 더")
          + p(f"margin-top:10px;font-size:24px;line-height:1.5;color:{INK};word-break:keep-all", "이 코드를 또 쓰고, 요청도 두 번 나가요 (20쪽)"), 4, ERRC))
-W("effect", o, "92와 93에서 배운 것만으로 F5 없이 바뀌게 만들 수는 있어요. 대신 챙길 일이 많아요. 첫째, 주문, 받는 중, 실패, 받은 시각을 state 네 개로 따로 둬요. 둘째, fetch를 try로 감싸 실패하면 catch에서 표시하고, finally에서 받는 중을 꺼요. 셋째, 5초마다 다시 받으려면 setInterval을 걸고, 화면에서 사라질 때 clearInterval로 정리해야 해요. 넷째, 머리말에 주문 건수를 보여 주는 컴포넌트가 하나 더 생기면 이 코드를 또 쓰고, 같은 주소로 요청도 두 번 나가요. 이 네 가지를 한 번의 호출로 맡기는 게 useQuery예요." + PRET + " 그리는 부분(return)은 다음 줄부터 이어져요.")
+W("effect", o, "React 13강과 14강에서 배운 것만으로 F5 없이 바뀌게 만들 수는 있어요. 대신 챙길 일이 많아요. 첫째, 주문, 받는 중, 실패, 받은 시각을 state 네 개로 따로 둬요. 둘째, fetch를 try로 감싸 실패하면 catch에서 표시하고, finally에서 받는 중을 꺼요. 셋째, 5초마다 다시 받으려면 setInterval을 걸고, 화면에서 사라질 때 clearInterval로 정리해야 해요. 넷째, 머리말에 주문 건수를 보여 주는 컴포넌트가 하나 더 생기면 이 코드를 또 쓰고, 같은 주소로 요청도 두 번 나가요. 이 네 가지를 한 번의 호출로 맡기는 게 useQuery예요." + PRET + " 그리는 부분(return)은 다음 줄부터 이어져요.")
 
 # =====================================================================================================================
 # Part 2: smallest example
@@ -127,7 +127,7 @@ RY2 = le.top + le.h + 50
 for k, (t, c, order) in enumerate([("① useState: 캐시 보관함을 처음 한 번만 (10쪽)", CACHE, 1), ("② QueryClientProvider로 앱을 감싸요", QRY, 2),
                                     ("③ layout은 서버 컴포넌트 그대로, Providers만 'use client'", QRY, 3), ("④ 메뉴 줄에 주문 현황 링크를 더해요", BRW, 4)]):
     o.append(tag(1150, RY2 + k * 52, t, c, order, 23, lead=False, w=674))
-W("providers", o, "app/providers.tsx를 새로 만들어요. 맨 위에 use client를 적어요. QueryClient는 받은 데이터를 담아 두는 캐시 보관함이에요. useState에 함수로 넘겨서 처음 한 번만 만들어요. defaultOptions의 staleTime 60초는 4파트에서 봐요. QueryClientProvider에 이 보관함을 넘겨 감싸면, 그 아래 컴포넌트는 모두 같은 보관함을 써요. 109의 CartStoreProvider도 여기 안으로 옮겼어요. 오른쪽은 app/layout.tsx예요. CartStoreProvider 자리를 Providers로 바꾸고, 메뉴 줄에 주문 현황 링크를 더했어요. layout은 metadata를 내보내는 서버 컴포넌트 그대로 두고, 브라우저에서 돌아야 하는 감싸개만 따로 파일로 뺀 거예요." + PRET + " layout.tsx는 바뀐 곳만 보여 주려고 들여쓰기를 줄였어요.")
+W("providers", o, "app/providers.tsx를 새로 만들어요. 맨 위에 use client를 적어요. QueryClient는 받은 데이터를 담아 두는 캐시 보관함이에요. useState에 함수로 넘겨서 처음 한 번만 만들어요. defaultOptions의 staleTime 60초는 4파트에서 봐요. QueryClientProvider에 이 보관함을 넘겨 감싸면, 그 아래 컴포넌트는 모두 같은 보관함을 써요. 16강의 CartStoreProvider도 여기 안으로 옮겼어요. 오른쪽은 app/layout.tsx예요. CartStoreProvider 자리를 Providers로 바꾸고, 메뉴 줄에 주문 현황 링크를 더했어요. layout은 metadata를 내보내는 서버 컴포넌트 그대로 두고, 브라우저에서 돌아야 하는 감싸개만 따로 파일로 뺀 거예요." + PRET + " layout.tsx는 바뀐 곳만 보여 주려고 들여쓰기를 줄였어요.")
 
 # fetchOrders + useQuery
 o = [sec("usequery")] + head(P2, "받는 함수를 따로 두고, useQuery에 캐시 이름과 함께 넘겨요")
@@ -135,7 +135,7 @@ oa = ed("lib/order-api.ts", left=96, top=210, w=830, fs=21)
 o.append(oa.html())
 o.append(oa.tint(1, oa.find("fetch("), 1, SRV, 0.24))
 o.append(oa.tint(1, oa.find("throw"), 1, ERRC, 0.24))
-o.append(tag(96, oa.top + oa.h + 40, "93처럼 res.ok가 아니면 throw (12쪽)", ERRC, 1, 24, lead=False))
+o.append(tag(96, oa.top + oa.h + 40, "React 14강처럼 res.ok가 아니면 throw (12쪽)", ERRC, 1, 24, lead=False))
 ob = ed("components/OrderBoard.tsx", left=970, top=210, w=854, fs=21, a=0, b=11)
 o.append(ob.html())
 for order, (needle, c, t) in enumerate([("queryKey", QRY, "캐시 칸의 이름 (11쪽)"), ("queryFn", SRV, "받는 함수"), ("refetchInterval", REF, "5초마다 다시 받기 (18쪽)")], 2):
@@ -144,7 +144,7 @@ for order, (needle, c, t) in enumerate([("queryKey", QRY, "캐시 칸의 이름 
 o.append(tag(970, ob.top + ob.h + 40, "queryKey · queryFn · refetchInterval", QRY, 2, 24, lead=False, mono=True))
 o.append(tag(970, ob.top + ob.h + 84, "돌려받는 값: data, isPending, isError, dataUpdatedAt", SUB, 3, 22, lead=False))
 o.append(why("받는 법(queryFn)과 담을 칸(queryKey)만 알려 주면 언제 받을지는 useQuery가 정해요", 4))
-W("usequery", o, "주문을 받아 오는 함수는 lib/order-api.ts에 따로 둬요. fetch로 /api/orders를 부르고, 93처럼 res.ok가 아니면 throw해요. 그다음 components/OrderBoard.tsx에서 useQuery를 불러요. 객체 하나를 넘기는데, queryKey는 받은 데이터를 담을 캐시 칸의 이름이고, queryFn은 그 데이터를 받는 함수예요. 괄호 없이 함수 이름만 넘겨요. refetchInterval 5000은 5초마다 다시 받으라는 뜻이에요. useQuery는 data, isPending, isError, dataUpdatedAt 같은 값을 돌려줘요. 하나씩은 3파트에서 봐요. useQuery는 hook이라 이 파일도 맨 위에 use client가 있어요." + PRET)
+W("usequery", o, "주문을 받아 오는 함수는 lib/order-api.ts에 따로 둬요. fetch로 /api/orders를 부르고, React 14강처럼 res.ok가 아니면 throw해요. 그다음 components/OrderBoard.tsx에서 useQuery를 불러요. 객체 하나를 넘기는데, queryKey는 받은 데이터를 담을 캐시 칸의 이름이고, queryFn은 그 데이터를 받는 함수예요. 괄호 없이 함수 이름만 넘겨요. refetchInterval 5000은 5초마다 다시 받으라는 뜻이에요. useQuery는 data, isPending, isError, dataUpdatedAt 같은 값을 돌려줘요. 하나씩은 3파트에서 봐요. useQuery는 hook이라 이 파일도 맨 위에 use client가 있어요." + PRET)
 
 # the screen + curl
 o = [sec("screen")] + head(P2, "주문을 넣으면 새로 고침 없이 5초 안에 화면에 나와요")
@@ -171,9 +171,9 @@ qa = ed("app/providers.tsx", left=96, top=200, w=860, fs=22, a=8, b=18)
 o.append(qa.html())
 o.append(qa.under(1, qa.find("useState("), "useState(", CACHE, 5))
 CS = "  const [store] = useState(() => createCartStore());"
-cs = Ed(1010, 200, 814, [CS.strip()], fname="CartStoreProvider.tsx", fs=21, start=12, path="components › CartStoreProvider.tsx (109)", attrs=rise(2))
+cs = Ed(1010, 200, 814, [CS.strip()], fname="CartStoreProvider.tsx", fs=21, start=12, path="components › CartStoreProvider.tsx (16강)", attrs=rise(2))
 o.append(cs.html())
-o.append(tag(1010, cs.top + cs.h + 36, "109의 장바구니 store와 같은 모양이에요", ZUS, 2, 24, lead=False))
+o.append(tag(1010, cs.top + cs.h + 36, "16강의 장바구니 store와 같은 모양이에요", ZUS, 2, 24, lead=False))
 RY = 450
 o.append(head_label(1010, RY - 8, "React가 다시 그릴 때마다 함수가 다시 불려요", SUB, 3, 24))
 for k in range(3):
@@ -185,7 +185,7 @@ o.append(head_label(1010, RY + 256, "함수 안에 그냥 new QueryClient()", ER
 for k in range(3):
     o.append(nbox(1010 + k * 280, RY + 296, 240, 64, f"새 보관함 {k + 1}", ERRC, None, 5, fs=24))
 o.append(why("다시 그릴 때마다 새 보관함을 만들면 받아 둔 주문이 비어요", 6))
-W("client", o, "QueryClient를 왜 useState로 만들까요. React는 state가 바뀌거나 부모가 다시 그리면 컴포넌트 함수를 다시 불러요. 함수 안에 그냥 new QueryClient()라고 쓰면 다시 그릴 때마다 새 보관함이 생겨서, 그때까지 받아 둔 주문이 담긴 캐시가 비어요. useState에 함수를 넘기면 그 함수는 처음 한 번만 불리고, 다음부터는 처음 만든 보관함을 그대로 돌려줘요. 109의 CartStoreProvider가 store를 만든 모양과 똑같아요. 파일 맨 위, 함수 밖에 만들면 안 되느냐고요. 그러면 Next 서버에서는 여러 손님의 요청이 보관함 하나를 같이 쓰게 돼요. 그래서 TanStack Query 공식 문서도 이 모양을 권해요. 오른쪽 아래 그림은 이 규칙을 나타낸 그림이에요." + PRET)
+W("client", o, "QueryClient를 왜 useState로 만들까요. React는 state가 바뀌거나 부모가 다시 그리면 컴포넌트 함수를 다시 불러요. 함수 안에 그냥 new QueryClient()라고 쓰면 다시 그릴 때마다 새 보관함이 생겨서, 그때까지 받아 둔 주문이 담긴 캐시가 비어요. useState에 함수를 넘기면 그 함수는 처음 한 번만 불리고, 다음부터는 처음 만든 보관함을 그대로 돌려줘요. 16강의 CartStoreProvider가 store를 만든 모양과 똑같아요. 파일 맨 위, 함수 밖에 만들면 안 되느냐고요. 그러면 Next 서버에서는 여러 손님의 요청이 보관함 하나를 같이 쓰게 돼요. TanStack Query 공식 문서의 Pages Router 예제도 이렇게 useState로 만들어요. App Router 안내는 같은 일을 getQueryClient라는 함수로 해요. 오른쪽 아래 그림은 이 규칙을 나타낸 그림이에요." + PRET)
 
 # queryKey
 o = [sec("querykey")] + head(P3, "queryKey는 캐시 칸의 이름이에요. 같은 이름이면 같은 칸을 봐요")
@@ -220,10 +220,10 @@ o.append(arrow(FX + 160, 330, FX + 160, 470, BRW, 3, 5, 18))
 o.append(arrow(FX + 500, 330, FX + 500, 470, ERRC, 2, 5, 18))
 o.append(nbox(FX, 480, 320, 130, "돌려줌", BRW, "data · 성공", 3, fs=30))
 o.append(nbox(FX + 344, 480, 320, 130, "throw", ERRC, "error · 실패", 2, fs=30))
-o.append(card(FX, 660, 664, 220, p(f"font-size:26px;font-weight:900;color:{ERRC}", "fetch는 404, 500에도 throw하지 않아요 (93)")
+o.append(card(FX, 660, 664, 220, p(f"font-size:26px;font-weight:900;color:{ERRC}", "fetch는 404, 500에도 throw하지 않아요 (React 14강)")
          + p(f"margin-top:10px;font-family:{MONO};font-size:21px;color:{SUB}", short(logl(RES["typoLog"], "GET /api/order ")[0]["l"]))
          + p(f"margin-top:10px;font-size:23px;line-height:1.5;color:{INK};word-break:keep-all", "res.ok를 보고 직접 throw해야 실패로 넘어가요"), 4, ERRC))
-W("queryfn", o, "queryFn은 데이터를 받는 함수예요. useQuery는 이 함수가 값을 돌려주면 성공으로, throw하면 실패로 봐요. 그런데 93에서 봤듯이 fetch는 서버가 404나 500으로 답해도 throw하지 않아요. 응답이 왔으니 성공이라고 보는 거예요. 그래서 res.ok가 아니면 직접 throw해야 해요. 이 줄을 빼면 404 응답 본문을 주문 목록으로 알고 그리려다 엉뚱한 화면이 돼요. 오른쪽 아래 줄은 주소를 /api/order로 잘못 적었을 때 dev 터미널에 찍힌 실제 줄이에요. 21쪽에서 이어서 봐요." + PRET + TERM)
+W("queryfn", o, "queryFn은 데이터를 받는 함수예요. useQuery는 이 함수가 값을 돌려주면 성공으로, throw하면 실패로 봐요. 그런데 React 14강에서 봤듯이 fetch는 서버가 404나 500으로 답해도 throw하지 않아요. 응답이 왔으니 성공이라고 보는 거예요. 그래서 res.ok가 아니면 직접 throw해야 해요. 이 줄을 빼면 404 응답 본문을 주문 목록으로 알고 그리려다 엉뚱한 화면이 돼요. 오른쪽 아래 줄은 주소를 /api/order로 잘못 적었을 때 dev 터미널에 찍힌 실제 줄이에요. 21쪽에서 이어서 봐요." + PRET + TERM)
 
 # three branches
 o = [sec("branches")] + head(P3, "isPending, isError, data 세 갈래로 나눠 그려요")
@@ -275,8 +275,8 @@ for k, (t, s, c) in enumerate(steps):
     o.append(nbox(x, FY, 400, 140, t, c, s, 2 + k, fs=30))
     if k < 3:
         o.append(arrow(x + 404, FY + 70, x + 442, FY + 70, c, 2 + k + 1, 4, 14))
-o.append(card(96, FY + 190, 1728, 150, p(f"font-size:26px;line-height:1.55;color:{INK};word-break:keep-all", f'99의 /menu는 서버 컴포넌트라 메뉴가 HTML에 들어 있었어요. <b style="color:{QRY}">useQuery는 브라우저에서 받아서</b> 주문은 HTML에 없어요. build의 Route 표에서도 /orders는 ○(미리 만든 HTML)예요.'), 6))
-W("firsthtml", o, "/orders를 curl로 받아 보면 주문 대신 주문을 불러오는 중이라는 줄이 들어 있어요. useQuery는 브라우저에서 도는 hook이에요. 그래서 처음 받은 HTML에는 isPending일 때의 화면만 있고, 브라우저가 JS를 실행한 뒤에 /api/orders를 따로 받아 다시 그려요. 99의 메뉴판은 서버 컴포넌트에서 받아서 소스 보기에도 메뉴가 있었죠. 그래서 검색에 나와야 하는 메뉴판은 서버 컴포넌트가, 열어 둔 채 계속 바뀌는 주문 현황은 useQuery가 맞아요. 25쪽에서 다시 비교해요." + TERM)
+o.append(card(96, FY + 190, 1728, 150, p(f"font-size:26px;line-height:1.55;color:{INK};word-break:keep-all", f'6강의 /menu는 서버 컴포넌트라 메뉴가 HTML에 들어 있었어요. <b style="color:{QRY}">useQuery는 브라우저에서 받아서</b> 주문은 HTML에 없어요. build의 Route 표에서도 /orders는 ○(미리 만든 HTML)예요.'), 6))
+W("firsthtml", o, "/orders를 curl로 받아 보면 주문 대신 주문을 불러오는 중이라는 줄이 들어 있어요. useQuery는 브라우저에서 도는 hook이에요. 그래서 처음 받은 HTML에는 isPending일 때의 화면만 있고, 브라우저가 JS를 실행한 뒤에 /api/orders를 따로 받아 다시 그려요. 6강의 메뉴판은 서버 컴포넌트에서 받아서 소스 보기에도 메뉴가 있었죠. 그래서 검색에 나와야 하는 메뉴판은 서버 컴포넌트가, 열어 둔 채 계속 바뀌는 주문 현황은 useQuery가 맞아요. 25쪽에서 다시 비교해요." + TERM)
 
 # =====================================================================================================================
 # Part 4: cache and refetch
@@ -386,7 +386,7 @@ o.append(tq2)
 nE = len(logl(RES["twice-effect"], "GET /api/orders"))
 nQ = len(logl(RES["twice-query"], "GET /api/orders"))
 o.append(tag(720, 236 + teh + 30 + tq2h + 44, f"화면을 16초 열어 둔 동안: useEffect {nE}번, useQuery {nQ}번", REF, 4, 26, lead=False))
-W("onekey", o, "머리말에 주문 건수를 보여 주는 OrderCount를 하나 더 만들었어요. OrderBoard와 같은 queryKey [\"orders\"]로 useQuery를 불러요. 두 컴포넌트를 같은 화면에 둬도 dev 터미널에는 5초에 GET /api/orders가 한 줄만 찍혀요. 같은 칸을 보니 요청도 하나를 같이 써요. 같은 두 컴포넌트를 5쪽처럼 useEffect로 만들면 5초마다 두 줄이 찍혀요. 화면을 16초 열어 둔 동안 " + f"useEffect는 {nE}번, useQuery는 {nQ}번 받았어요." + " useEffect 쪽 첫 줄들이 더 많은 건 개발 중에 React가 effect를 한 번 더 실행해 보기 때문이에요(88의 StrictMode). OrderCount는 이 비교를 위해 만든 실험용 컴포넌트예요." + SHOT + TERM + " 줄 앞의 초는 첫 줄부터 센 시간이고 실험 스크립트가 붙인 표시예요. useEffect 쪽은 10줄 가운데 마지막 6줄만 옮겼어요.")
+W("onekey", o, "머리말에 주문 건수를 보여 주는 OrderCount를 하나 더 만들었어요. OrderBoard와 같은 queryKey [\"orders\"]로 useQuery를 불러요. 두 컴포넌트를 같은 화면에 둬도 dev 터미널에는 5초에 GET /api/orders가 한 줄만 찍혀요. 같은 칸을 보니 요청도 하나를 같이 써요. 같은 두 컴포넌트를 5쪽처럼 useEffect로 만들면 5초마다 두 줄이 찍혀요. 화면을 16초 열어 둔 동안 " + f"useEffect는 {nE}번, useQuery는 {nQ}번 받았어요." + " useEffect 쪽 첫 줄들이 더 많은 건 개발 중에 React가 effect를 한 번 더 실행해 보기 때문이에요(React 9강의 StrictMode). OrderCount는 이 비교를 위해 만든 실험용 컴포넌트예요." + SHOT + TERM + " 줄 앞의 초는 첫 줄부터 센 시간이고 실험 스크립트가 붙인 표시예요. useEffect 쪽은 10줄 가운데 마지막 6줄만 옮겼어요.")
 
 # retries
 o = [sec("retry")] + head(P4, "실패하면 바로 포기하지 않고 세 번 더 해 봐요")

@@ -1,0 +1,11 @@
+body {
+  font-family: sans-serif;
+  margin: 24px;
+}
+h1 {
+  color: #2459c9;
+  font-size: 32px;
+}
+.secret {
+  display: none;
+}

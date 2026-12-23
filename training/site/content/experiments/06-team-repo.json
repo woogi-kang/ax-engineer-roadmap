@@ -1,0 +1,113 @@
+{
+  "scene": "git",
+  "slide": 20,
+  "title": "push 거절과 충돌은 언제 생길까?",
+  "why": "팀원이 먼저 올린 커밋이 내게 없으면 push가 거절돼요. 그 커밋을 받아 합칠 때 같은 줄을 고쳤다면 충돌이 나요.",
+  "start": {
+    "commits": [
+      {
+        "id": "A",
+        "msg": "메뉴판",
+        "files": {
+          "menu.md": "# 메뉴"
+        }
+      },
+      {
+        "id": "B",
+        "msg": "제목: 카페 메뉴",
+        "parents": [
+          "A"
+        ],
+        "files": {
+          "menu.md": "# 카페 메뉴"
+        }
+      },
+      {
+        "id": "C",
+        "msg": "제목: 오늘의 메뉴",
+        "parents": [
+          "A"
+        ],
+        "files": {
+          "menu.md": "# 오늘의 메뉴"
+        }
+      }
+    ],
+    "branches": {
+      "main": "C"
+    },
+    "head": "main",
+    "remote": {
+      "main": "B"
+    },
+    "tracking": {
+      "origin/main": "A"
+    }
+  },
+  "intro": "같은 제목 줄을 팀원은 '카페 메뉴'로, 나는 '오늘의 메뉴'로 고쳐 커밋했어요. 팀원이 먼저 GitHub에 올렸어요.",
+  "steps": [
+    {
+      "run": "git push origin main",
+      "note": "GitHub에 내가 모르는 커밋이 있어서 거절됐어요. 아직 아무것도 합치지 않았어요.",
+      "error": true
+    },
+    {
+      "run": "git pull origin main",
+      "note": "팀원의 커밋을 받아 합치다가 같은 줄에서 멈췄어요. 파일에 충돌 표시가 들어갔어요."
+    },
+    {
+      "run": "echo \"# 오늘의 카페 메뉴\" > menu.md",
+      "note": "충돌 표시를 지우고 두 사람이 정한 제목만 남겼어요."
+    },
+    {
+      "run": "git add menu.md",
+      "note": "고친 파일을 대기실에 올리면 이 파일의 충돌이 풀렸다는 뜻이에요."
+    },
+    {
+      "run": "git commit -m \"제목 합치기\"",
+      "note": "부모가 두 개인 merge 커밋이 생겼어요. 팀원의 커밋도 내 기록 안에 들어왔어요."
+    },
+    {
+      "run": "git push origin main",
+      "note": "이제 GitHub의 커밋을 모두 포함해서 거절 없이 올라가요."
+    }
+  ],
+  "predict": {
+    "after": 1,
+    "ask": "처음 화면에서 git push를 치면 무엇이 먼저 나올까요?",
+    "options": [
+      "push 거절",
+      "충돌",
+      "그대로 올라감"
+    ],
+    "answer": "push 거절",
+    "expect": {
+      "result": true,
+      "map": {
+        "rejected": "push 거절",
+        "conflict": "충돌",
+        "ok": "그대로 올라감"
+      }
+    },
+    "why": "push는 파일을 합치지 않아요. GitHub에 내게 없는 커밋이 있으면 거절만 해요. 충돌은 다음 pull에서 합칠 때 나요."
+  },
+  "again": {
+    "run": "git log --oneline",
+    "ask": "마지막 화면의 '제목 합치기' 커밋은 부모가 몇 개일까요?",
+    "options": [
+      "1개",
+      "2개",
+      "3개"
+    ],
+    "answer": "2개",
+    "expect": {
+      "parents": "제목 합치기",
+      "map": {
+        "1": "1개",
+        "2": "2개",
+        "3": "3개"
+      }
+    },
+    "why": "내 '오늘의 메뉴' 커밋과 팀원의 '카페 메뉴' 커밋을 둘 다 부모로 가져요. 그래서 두 갈래가 한 점으로 모여요."
+  }
+}

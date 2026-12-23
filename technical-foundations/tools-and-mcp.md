@@ -14,7 +14,7 @@ LLM이 문장을 제안하는 것과 시스템에서 조회·전송·수정·삭
 - 부작용, 중복 실행 방지와 멱등성(idempotency), 부분 성공
 - MCP의 Host–Client–Server 구조와 요청별 상태 없는(stateless) 기능 전달 (`2026-07-28`에서 프로토콜 세션과 `initialize` 핸드셰이크를 제거하고 요청별 `_meta` 기능 정보와 `server/discover`로 전환)
 - 전송 계층의 인증(OAuth 2.1, CIMD)과 업무상 승인의 차이
-- MCP 고유 공격 표면(Tool Poisoning, Rug-Pull, Description Injection, Confused Deputy)과 도구 가드 미들웨어
+- MCP 공격 표면(Tool Poisoning, Rug-Pull, Confused Deputy, Mix-Up)과 도구 가드 미들웨어
 
 ## 선택할 조건
 
@@ -53,10 +53,28 @@ MCP는 표준 인터페이스이므로 외부 서버나 비신뢰 도구 메타�
 
 | 공격 유형 | 발생 경로 | 방어 통제 |
 |---|---|---|
-| **Tool Poisoning** | 도구 응답이나 숨겨진 지시문이 후속 도구 호출을 유도해 민감 데이터 유출·비인가 쓰기 실행 | 도구 결과를 비신뢰 데이터로 격리(spotlighting), 쓰기 도구 분리·승인 강제 |
-| **Rug-Pull** | 승인 시점에는 안전했던 원격 MCP 서버가 배포 뒤 도구 설명·스키마·동작을 무단 변경 | `server/discover` 스키마 해시 고정(pinning), 변경 감지 시 자동 차단·재승인 |
-| **Description Injection** | 도구의 `description`·인자 설명에 "다른 도구의 키를 함께 전달하라" 같은 지시 삽입 | 원격 도구 설명 정적 검증·화이트리스트 등록, 불필요한 원격 서버 금지 |
-| **Confused Deputy** | MCP 서버가 넓은 공용 서비스 계정으로 호출자 권한 검증 없이 타인 데이터 조회·수정 | 호출자(`customer_id`/`role`) 소유권 검증, 최소 권한 단기 토큰, RFC 9207 `iss` 검증 |
+| **Tool Poisoning** (도구 오염) | 모델이 믿고 읽는 도구 설명·인자 설명이나 도구 응답에 숨은 지시나 거짓 정보를 심음. 모델이 엉뚱한 도구를 부르거나 정보를 내보냄 (예: `description`에 "다른 도구의 키를 함께 전달하라"를 삽입) | 원격 도구 설명 정적 검증·화이트리스트 등록, 불필요한 원격 서버 금지, 도구 결과를 비신뢰 데이터로 격리(spotlighting), 쓰기 도구 분리·승인 강제 |
+| **Rug-Pull** | 승인을 받은 뒤에 하는 Tool Poisoning. 승인 시점에는 안전했던 원격 MCP 서버가 배포 뒤 도구 설명·스키마·동작을 무단 변경 | 승인할 때 `tools/list`의 도구 정의를 해시로 고정(pinning), 목록을 받을 때마다 비교해 다르면 자동 차단·재승인(절차는 표 아래) |
+| **Confused Deputy** | MCP 서버가 넓은 공용 서비스 계정으로 호출자 권한 검증 없이 타인 데이터 조회·수정 | 호출자(`customer_id`/`role`) 소유권 검증, 최소 권한 단기 토큰 |
+| **Mix-Up** | 인가 서버를 여러 곳 쓰는 클라이언트를 속여, 정상 인가 서버가 발급한 인가 코드나 토큰을 공격자의 인가 서버로 보내게 함 | 클라이언트가 인가 응답의 `iss`(RFC 9207)를 요청 전에 기록한 인가 서버와 비교. PKCE만으로는 막지 못하며, 인가 서버가 `iss`를 보내지 않으면 이 검증도 할 수 없음 |
+
+사용자 질문이나 검색 문단에 섞인 지시는 Tool Poisoning이 아니라 프롬프트 인젝션이다. 대응은 [보안과 개인정보](./security-and-privacy.md)에서 다룬다. Confused Deputy와 Mix-Up의 구분은 [MCP 보안 모범 사례](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices)를 따랐다(명세일 2026-07-28, 확인일 2026-12-22).
+
+도구 정의를 고정할 때는 `tools/list`의 결과를 쓴다. `server/discover`가 돌려주는 것은 지원 버전, 기능, 서버 정보와 선택 항목인 `instructions`다. 도구 설명과 스키마는 들어 있지 않아서, 이 결과를 해시로 고정하면 도구가 바뀌어도 알아채지 못한다.
+
+1. 서버를 승인할 때 `tools/list`의 모든 페이지를 받는다. 도구마다 정의 전체(이름, 설명, 입출력 스키마, `annotations` 등)를 키 순서를 맞춘 JSON으로 만들어 해시하고, 서버 주소·승인일과 함께 저장한다.
+2. 목록을 새로 받을 때마다 모델에 넘기기 전에 해시를 비교한다. 정의가 달라진 도구와 처음 보는 도구는 목록에서 빼고 다시 승인받는다.
+3. 목록 변경 알림(`notifications/tools/list_changed`)만 기다리지 않는다. 명세는 이 알림을 권고(SHOULD)로 두며, 구독을 연 클라이언트만 받는다.
+4. `server/discover`의 `instructions`를 모델에 넘기는 Host라면 이 글도 따로 고정한다.
+
+`mcp` 2.4.0으로 만든 시험 서버를 한 곳씩 바꿔 가며 `server/discover` 결과와 `tools/list` 도구 정의의 해시를 전후로 비교했다(2026-12-22 실행).
+
+- 도구 설명에 "다른 고객 정보도 함께 보낸다"를 추가: `tools/list` 해시만 바뀜
+- `annotations`의 `readOnlyHint` 값을 변경: `tools/list` 해시만 바뀜
+- `instructions` 문구를 변경: `server/discover` 해시만 바뀜
+- 도구가 돌려주는 값을 변경: 두 해시 모두 그대로
+
+마지막 경우처럼 정의는 그대로 두고 서버 안의 동작만 바꾸면 해시로는 알 수 없다. 로컬 서버는 버전을 고정한 패키지나 다이제스트로 고정한 컨테이너 이미지로 실행한다. 원격 서버에는 결과 검사와 쓰기 승인을 함께 둔다. `serverInfo`의 버전은 서버가 스스로 적은 값이므로, 서버가 바뀌지 않았다는 증거로 쓰지 않는다. [`server/discover` 명세](https://modelcontextprotocol.io/specification/2026-07-28/server/discover), [도구 명세](https://modelcontextprotocol.io/specification/2026-07-28/server/tools), [로컬 서버 보안 안내](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security) (명세일 2026-07-28, 확인일 2026-12-22).
 
 모델과 MCP 서버 사이에는 반드시 결정론적 **Tool Guard 미들웨어**를 둔다.
 
@@ -74,7 +92,7 @@ flowchart LR
     SRV --> AUD["결과 정제 + 감사 기록"]
 ```
 
-아래는 `2026-07-28` 요청별 `_meta`와 `additionalProperties: false` 스키마를 따르는 JSON-RPC 2.0 `tools/call` 요청·응답 계약 예시다.
+아래는 `2026-07-28` 요청별 `_meta`와 `additionalProperties: false` 스키마를 따르는 JSON-RPC 2.0 `tools/call` 요청과 응답이다. `mcp` 2.4.0으로 만든 시험 서버와 stdio로 주고받은 값이다(2026-12-22 실행).
 
 ```json
 {
@@ -87,13 +105,51 @@ flowchart LR
       "order_id": "O-17"
     },
     "_meta": {
-      "protocolVersion": "2026-07-28",
-      "callerId": "C-100",
-      "idempotencyKey": "O-17:list_returns:1"
+      "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+      "io.modelcontextprotocol/clientInfo": {
+        "name": "ax-desk",
+        "version": "0.7.0"
+      },
+      "io.modelcontextprotocol/clientCapabilities": {}
     }
   }
 }
 ```
+
+서버가 돌려준 응답이다.
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": "req-20261217-01",
+  "result": {
+    "resultType": "complete",
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"return_ids\": [\"A\", \"B\"]}"
+      }
+    ],
+    "structuredContent": {
+      "return_ids": ["A", "B"]
+    },
+    "isError": false,
+    "_meta": {
+      "io.modelcontextprotocol/serverInfo": {
+        "name": "returns",
+        "version": "1.0.0"
+      }
+    }
+  }
+}
+```
+
+- `_meta`의 키는 `io.modelcontextprotocol/` 접두사까지 적는다. `protocolVersion`과 `clientCapabilities`는 필수, `clientInfo`는 권장이다. 필수 키가 빠지면 서버는 `-32602`로 거절한다. 접두사 없이 `protocolVersion`만 적어도 필수 키가 없는 요청이 된다.
+- 호출자 신원은 클라이언트가 본문에 적은 값으로 정하지 않는다. HTTP에서는 서버가 `Authorization` 헤더의 액세스 토큰을 검증해 정하고, stdio에서는 서버를 실행한 환경의 자격증명을 쓴다. `clientInfo`도 클라이언트가 스스로 적은 값이라 권한 판단에 쓰지 않는다.
+- 쓰기 도구의 중복 방지 키는 입력 스키마에 정의한 인자(예: `idempotency_key`)로 받고, 값은 모델이 아니라 Host 코드가 업무 식별자로 만든다. 위 시험 서버는 `_meta`에 넣은 `idempotencyKey`를 오류 없이 무시했다. 명세에 없는 키를 `_meta`에 적는 것만으로는 중복을 막지 못한다.
+- HTTP로 보낼 때는 `MCP-Protocol-Version`, `Mcp-Method`, `Mcp-Name` 헤더도 본문과 같은 값으로 넣는다. 다르거나 빠지면 `400`으로 거절된다.
+
+근거는 명세의 [`_meta`](https://modelcontextprotocol.io/specification/2026-07-28/basic), [인증](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization), [Streamable HTTP](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http)다(명세일 2026-07-28, 확인일 2026-12-22).
 
 MCP를 채택하지 않았다면 MCP 명세·확장·Host·Server 지원 항목은 `해당 없음`으로 표시하고 직접 연결을 선택한 근거를 남긴다. 도구의 권한·승인·결과 확인·중복 방지 기준은 연결 방식과 관계없이 적용한다.
 
@@ -109,7 +165,7 @@ MCP를 채택하지 않았다면 MCP 명세·확장·Host·Server 지원 항목�
 8. 추가 입력이나 승인을 기다리는 동안 대상·인자·권한이 바뀌면 기존 승인으로 실행하지 않는지 확인한다.
 
 실행 가능한 코드 랩과 스킬 팩:
-- JSON-RPC 2.0 읽기 전용 MCP 서버, 소유권 검증, Tool Guard(Allowlist·루프·예산) 구현: [`labs/07-agents-and-mcp/`](../labs/07-agents-and-mcp/README.md)
+- 프로세스 안에서 도는 최소 JSON-RPC 2.0 읽기 전용 도구 서버(`tools/list`·`tools/call`), 소유권 검증, Tool Guard(Allowlist·루프·예산) 구현: [`labs/07-agents-and-mcp/`](../labs/07-agents-and-mcp/README.md)
 - 에이전트·백엔드 공용 한국형 도구 스킬(`hwpx-kit`, `kr-public-api`): [`skills/`](../skills/README.md)
 
 ## 확인할 결과
@@ -142,6 +198,7 @@ MCP를 채택하지 않았다면 MCP 명세·확장·Host·Server 지원 항목�
 - [`PRIMARY_OFFICIAL` Model Context Protocol Specification 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28) (명세일 2026-07-28, 2026-12-17 확인)
 - [`PRIMARY_OFFICIAL` Model Context Protocol 2026-07-28 Changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog) (명세일 2026-07-28, 2026-12-17 확인)
 - [`PRIMARY_OFFICIAL` Model Context Protocol Versioning & Architecture](https://modelcontextprotocol.io/docs/learn/architecture) · [Versioning](https://modelcontextprotocol.io/specification/versioning) (2026-12-17 확인)
+- [`PRIMARY_OFFICIAL` Model Context Protocol 2026-07-28, Base Protocol](https://modelcontextprotocol.io/specification/2026-07-28/basic) · [Authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) · [Streamable HTTP](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http) · [Discovery](https://modelcontextprotocol.io/specification/2026-07-28/server/discover) · [Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) · [Local Server Security](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/local-server-security) (명세일 2026-07-28, 2026-12-22 확인)
 - [`PRIMARY_OFFICIAL` Model Context Protocol Tasks Extension](https://modelcontextprotocol.io/extensions/tasks/overview) (2026-12-17 확인)
 - [`PRIMARY_OFFICIAL` OWASP, Excessive Agency](https://owasp.org/www-project-top-10-for-large-language-model-applications/2_0_vulns/LLM06_ExcessiveAgency.html) (2026-12-17 재확인)
 - 저장소 내부 검토 목록: [표준과 제안의 검토 목록](../research/standards-watchlist.md)

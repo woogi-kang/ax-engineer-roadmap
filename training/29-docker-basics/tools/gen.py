@@ -355,15 +355,15 @@ LAB = {"img": OR, "ct": GR}
 
 # ---------- cover ----------
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px">',
-       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#8FB3FF", "풀스택 AI/AX 엔지니어 · 29"),
-       f'<h1{SLAM(1)} style="position:absolute;left:128px;top:360px;font-size:100px;font-weight:900;line-height:1.22;padding-bottom:16px;color:#F6F5F1">Docker 1<br>컨테이너 실행하기</h1>',
+       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#8FB3FF", "풀스택 AI/AX 엔지니어 · Docker와 데이터베이스 1강"),
+       f'<h1{SLAM(1)} style="position:absolute;left:128px;top:360px;font-size:100px;font-weight:900;line-height:1.22;padding-bottom:16px;color:#F6F5F1">컨테이너<br>실행하기</h1>',
        p("position:absolute;left:128px;top:630px;font-size:40px;line-height:1.4;color:#BFC6D4", "설치하고, Hub에서 받고,<br>켜고 끄기")]
 _ps = OUTP("port", "docker ps")
 t = Term([("$", P, "docker run -d --name web -p 8080:80 nginx"), ("d", OUTP("port", "docker run")[0][:24] + "…"), ("o", ""), ("$", P, "docker ps"),
           ("o", "IMAGE   STATUS        PORTS"), ("g", "nginx   Up 1 second   0.0.0.0:8080->80/tcp")], 1000, 330, size=27, w=1040, tid="cov-term", bleed=True)
 cov.append(t.html())
 cov.append(shine(2, "cov-term"))
-W("cover", cov, "29 챕터는 Docker를 처음 써 봐요. Docker는 프로그램을 실행 환경과 함께 상자에 담아 어느 컴퓨터에서나 똑같이 켜는 도구예요. 오늘은 Windows와 Mac에 Docker Desktop을 설치하고, Docker Hub에서 믿을 수 있는 이미지를 골라 받고, 컨테이너를 켜고 끄고 지워요. 마지막에는 브라우저로 컨테이너 안의 웹 서버에 들어가 봐요. 표지 오른쪽 docker ps 출력은 화면에 맞게 IMAGE, STATUS, PORTS 칸만 남겼어요.", ("intro", "들어가기"))
+W("cover", cov, "이번 강의에서는 Docker를 처음 써 봐요. Docker는 프로그램을 실행 환경과 함께 상자에 담아 어느 컴퓨터에서나 똑같이 켜는 도구예요. 오늘은 Windows와 Mac에 Docker Desktop을 설치하고, Docker Hub에서 믿을 수 있는 이미지를 골라 받고, 컨테이너를 켜고 끄고 지워요. 마지막에는 브라우저로 컨테이너 안의 웹 서버에 들어가 봐요. 표지 오른쪽 docker ps 출력은 화면에 맞게 IMAGE, STATUS, PORTS 칸만 남겼어요.", ("intro", "들어가기"))
 
 ORDER.append("toc")   # written last, after page numbers are known
 
@@ -426,7 +426,7 @@ for i, (a, c, b_, cm) in enumerate(rows):
     o.append(p(f"position:absolute;left:420px;top:{y + 24}px;font-size:30px;color:{INK}", b_, bi("fade", 4)))
     o.append(p(f"position:absolute;left:1100px;top:{y + 24}px;font-family:{MONO};font-size:30px;font-weight:700;color:{INK}", cm, bi("fade", 4)))
 o.append(f'<div style="position:absolute;left:96px;top:944px;width:1728px;height:1px;background:{LINE}"></div>')
-W("mold", o, "24 클래스에서 클래스는 붕어빵 틀, 객체는 붕어빵이라고 했어요. Docker도 같아요. 이미지는 Docker Hub에서 받아 두는 틀이고, 받은 뒤로는 바뀌지 않아요. docker run으로 틀에서 찍어 낸 것이 컨테이너예요. 틀 하나로 붕어빵을 여러 개 찍듯이, nginx 이미지 하나로 컨테이너 web, web2, test를 따로 켤 수 있어요. 받은 이미지 목록은 docker images, 컨테이너 목록은 docker ps로 봐요.")
+W("mold", o, "파이썬 프로그래밍 13강 클래스에서 클래스는 붕어빵 틀, 객체는 붕어빵이라고 했어요. Docker도 같아요. 이미지는 Docker Hub에서 받아 두는 틀이고, 받은 뒤로는 바뀌지 않아요. docker run으로 틀에서 찍어 낸 것이 컨테이너예요. 틀 하나로 붕어빵을 여러 개 찍듯이, nginx 이미지 하나로 컨테이너 web, web2, test를 따로 켤 수 있어요. 받은 이미지 목록은 docker images, 컨테이너 목록은 docker ps로 봐요.")
 
 o = frame("big", EB1, "Docker Hub에서 이미지를 받아서 내 컴퓨터에서 컨테이너로 켜요", BL)
 o.append(f'<x-icon name="Home" style="position:absolute;left:96px;top:222px;width:28px;height:28px;color:{GRAY}"></x-icon>')
@@ -511,8 +511,8 @@ o.append(cursor_off(3))
 o.append(spot(3, target="virt", pad=10))
 o.append(spot_off(4))
 o.append(f'<div{bi("rise", 4)} style="position:absolute;left:1180px;top:690px;width:644px;background:#FFFFFF;border:1px solid {LINE};border-radius:18px;padding:26px 30px">'
-         + p(f"font-size:26px;font-weight:700;color:{RED}", "사용 안 함이면") + p(f"font-size:24px;line-height:1.5;color:{INK};margin-top:8px", "컴퓨터를 켤 때 BIOS(UEFI) 설정에서 가상화를 켜야 해요. 메뉴가 회사마다 달라서 강사와 같이 해요.") + '</div>')
-W("win-check", o, "Docker Desktop은 Windows 안에 작은 리눅스를 켜요. 그러려면 CPU의 가상화 기능이 켜져 있어야 해요. Ctrl+Shift+Esc로 작업 관리자를 열고 왼쪽 성능, 위의 CPU를 눌러요. 오른쪽 아래 가상화 줄이 사용이면 준비된 거예요. 사용 안 함이면 컴퓨터를 켤 때 BIOS(UEFI) 설정 화면에서 켜야 해요. Intel은 VT-x, AMD는 SVM이라는 이름이 많아요. 메뉴가 제조사마다 달라서 수업 시간에 같이 봐요. Windows 10은 22H2, Windows 11은 23H2 이상이고 메모리는 8GB 이상이어야 해요. 작업 관리자는 실제 화면이 아니라 위치만 보이게 그렸어요.", ("p2", "설치하기"))
+         + p(f"font-size:26px;font-weight:700;color:{RED}", "사용 안 함이면") + p(f"font-size:24px;line-height:1.5;color:{INK};margin-top:8px", "설정 &gt; 시스템 &gt; 복구 &gt; 고급 시작의 지금 다시 시작을 눌러요. 다시 켜진 화면에서 문제 해결 &gt; 고급 옵션 &gt; UEFI 설정으로 들어가요. Intel VT-x, Intel Virtualization Technology, SVM Mode 가운데 보이는 것을 켜고 저장해요.") + '</div>')
+W("win-check", o, "Docker Desktop은 Windows 안에 작은 리눅스를 켜요. 그러려면 CPU의 가상화 기능이 켜져 있어야 해요. Ctrl+Shift+Esc로 작업 관리자를 열고 왼쪽 성능, 위의 CPU를 눌러요. 오른쪽 아래 가상화 줄이 사용이면 준비된 거예요. 사용 안 함이면 UEFI 설정 화면에서 켜요. BIOS라고 부르기도 해요. Windows 설정에서 시스템, 복구를 열고 고급 시작 옆의 지금 다시 시작을 눌러요. Windows 10은 업데이트 및 보안, 복구에 있어요. 다시 켜진 화면에서 문제 해결, 고급 옵션, UEFI 설정, 다시 시작을 차례로 눌러요. Intel은 Intel VT-x나 Intel Virtualization Technology, AMD는 SVM Mode라는 이름이 많아요. 켜고 저장한 뒤 Windows로 돌아와서 작업 관리자의 가상화 줄을 다시 봐요. 메뉴 위치는 제조사마다 달라서, Microsoft의 가상화 켜기 문서에 있는 제조사별 안내를 따라가면 돼요. Windows 10은 22H2, Windows 11은 23H2 이상이고 메모리는 8GB 이상이어야 해요. 작업 관리자는 실제 화면이 아니라 위치만 보이게 그렸어요.", ("p2", "설치하기"))
 
 o = frame("win-wsl", EB2, "WSL 2와 Hyper-V는 Windows 안에 리눅스를 켜는 두 방법이에요", TEAL)
 o.append(f'<div style="position:absolute;left:96px;top:240px;width:880px;height:600px;background:#FFFFFF;border:3px solid #9AA3B5;border-radius:24px;padding:28px 36px">'
@@ -535,7 +535,7 @@ o.append(caption("Docker Desktop 설치 창에 Use WSL 2 instead of Hyper-V 칸�
 W("win-wsl", o, "1파트 끝에서 Windows와 Mac은 컨테이너를 돌릴 작은 리눅스가 필요하다고 했어요. Windows에서 그 리눅스를 켜는 방법이 두 가지예요. WSL 2는 Windows 안에서 리눅스를 켜는 기능이에요. Windows Home에서도 되고 Docker Desktop이 기본으로 골라요. Hyper-V는 가상 컴퓨터를 켜는 Windows 기능인데 Pro, Enterprise, Education에만 있어요. 수업에서는 WSL 2로 통일해요. 설치 창의 Use WSL 2 instead of Hyper-V 칸이 보이면 켠 채로 두면 돼요.")
 
 o = frame("win-install", EB2, "Windows는 WSL을 켠 뒤 Docker Desktop을 설치해요", TEAL)
-st = [("1", "관리자 PowerShell", "시작 메뉴에서 PowerShell을 오른쪽 클릭, 관리자 권한으로 실행", "wsl --install", "끝나면 컴퓨터를 다시 시작해요"),
+st = [("1", "관리자 PowerShell", "시작 메뉴에서 PowerShell을 오른쪽 클릭, 관리자 권한으로 실행", "wsl --install", "끝나면 컴퓨터를 다시 시작해요. 우분투 창이 열리면 새 이름과 비밀번호를 정해요. 비밀번호는 쳐도 안 보여요"),
       ("2", "Git Bash 또는 PowerShell", "winget으로 Docker Desktop 설치", "winget install -e --id Docker.DockerDesktop", "설치 창이 뜨면 OK, 끝나면 Close"),
       ("3", "다시 시작", "컴퓨터를 한 번 더 다시 시작해요", None, "시작 메뉴에서 Docker Desktop을 열어요")]
 for i, (n, where, what, c_, after) in enumerate(st):
@@ -548,8 +548,8 @@ for i, (n, where, what, c_, after) in enumerate(st):
         tt = Term([("$", "PS" if i == 0 else P, c_)], 224, y + 120, size=28, w=1000, tid=f"t-win{i}", bar=False, attrs=bi("rise", i + 1))
         tt.PT = 14
         o.append(tt.html().replace(f"height:{tt.h}px", f"height:{tt.h - 20}px").replace("padding:24px", "padding:12px"))
-    o.append(p(f"position:absolute;left:1290px;top:{y + 78}px;width:500px;font-size:26px;font-weight:700;line-height:1.45;color:{TEAL}", e(after), bi("rise", i + 1)))
-W("win-install", o, "Windows 설치는 세 단계예요. 먼저 시작 메뉴에서 PowerShell을 오른쪽 클릭해 관리자 권한으로 열고 wsl --install을 쳐요. WSL과 기본 리눅스가 설치되고, 끝나면 컴퓨터를 다시 시작해요. 다음으로 winget install -e --id Docker.DockerDesktop을 쳐요. 09에서 uv를 winget으로 설치한 것과 같은 방법이에요. 설치 창이 뜨면 OK를 누르고 끝나면 Close를 눌러요. docker.com에서 Download for Windows 버튼으로 설치 파일을 받아도 같아요. 한 번 더 다시 시작한 뒤 시작 메뉴에서 Docker Desktop을 열어요. docker 명령은 01부터 써 온 Git Bash에서 쳐요. Windows 명령의 출력은 이 환경에서 실행할 수 없어서 옮기지 않았어요.")
+    o.append(p(f"position:absolute;left:1290px;top:{y + (30 if i == 0 else 78)}px;width:500px;font-size:26px;font-weight:700;line-height:1.45;color:{TEAL}", e(after), bi("rise", i + 1)))
+W("win-install", o, "Windows 설치는 세 단계예요. 먼저 시작 메뉴에서 PowerShell을 오른쪽 클릭해 관리자 권한으로 열고 wsl --install을 쳐요. WSL과 기본 리눅스인 우분투가 설치되고, 끝나면 컴퓨터를 다시 시작해요. 우분투 창이 열리면 우분투에서 쓸 이름과 비밀번호를 새로 정해요. 비밀번호는 칠 때 화면에 아무것도 안 나와요. 고장이 아니니 그대로 치고 Enter를 눌러요. Windows 비밀번호와 달라도 돼요. 다음으로 winget install -e --id Docker.DockerDesktop을 쳐요. 터미널과 Git 10강에서 uv를 winget으로 설치한 것과 같은 방법이에요. 설치 창이 뜨면 OK를 누르고 끝나면 Close를 눌러요. docker.com에서 Download for Windows 버튼으로 설치 파일을 받아도 같아요. 한 번 더 다시 시작한 뒤 시작 메뉴에서 Docker Desktop을 열어요. docker 명령은 터미널과 Git 1강부터 써 온 Git Bash에서 쳐요. Windows 명령의 출력은 이 환경에서 실행할 수 없어서 옮기지 않았어요.")
 
 o = frame("mac-chip", EB2, "Mac은 칩 종류를 보고 맞는 설치 파일을 골라요", TEAL)
 for i, (lab, val, dl) in enumerate([("칩", "Apple M2", "Apple Silicon"), ("프로세서", "2.4 GHz Intel Core i5", "Intel Chip")]):
@@ -582,7 +582,7 @@ o.append(cursor(3, 96 + 20 + 26 + 18 + 120, 480 + 54 + 22 + 64 + 32))
 o.append(f'<div{bi("rise", 4)} style="position:absolute;left:1080px;top:480px;width:744px;background:#FFFFFF;border:1px solid {LINE};border-radius:18px;padding:28px 34px">'
          + p(f"font-size:28px;font-weight:700;color:{INK}", "brew 없이 설치할 때") + p(f"font-size:25px;line-height:1.55;color:{SUB};margin-top:10px", "앞 장 버튼으로 Docker.dmg를 받아 열고, Docker 아이콘을 Applications 폴더로 끌어 놓아요.") + '</div>')
 o.append(cursor_off(4))
-W("mac-install", o, "Mac은 09에서 uv를 설치한 것처럼 brew로 설치해요. brew install --cask docker-desktop을 쳐요. --cask는 터미널 명령이 아니라 창이 있는 앱을 설치한다는 뜻이에요. 설치가 끝나면 Finder의 Applications 폴더에서 Docker를 두 번 눌러 열어요. brew를 쓰지 않으면 앞 장의 버튼으로 Docker.dmg를 받고, 열린 창에서 Docker 아이콘을 Applications 폴더로 끌어 놓아요. brew 설치 출력은 이 환경에서 실행할 수 없어서 옮기지 않았어요.")
+W("mac-install", o, "Mac은 터미널과 Git 10강에서 uv를 설치한 것처럼 brew로 설치해요. brew install --cask docker-desktop을 쳐요. --cask는 터미널 명령이 아니라 창이 있는 앱을 설치한다는 뜻이에요. 설치가 끝나면 Finder의 Applications 폴더에서 Docker를 두 번 눌러 열어요. brew를 쓰지 않으면 앞 장의 버튼으로 Docker.dmg를 받고, 열린 창에서 Docker 아이콘을 Applications 폴더로 끌어 놓아요. brew 설치 출력은 이 환경에서 실행할 수 없어서 옮기지 않았어요.")
 
 o = frame("first-run", EB2, "처음 열면 약관에 Accept를 누르고 Engine running을 기다려요", TEAL)
 agree = (p(f"position:absolute;left:60px;top:50px;font-size:34px;font-weight:700;color:{INK}", "Docker Subscription Service Agreement")
@@ -604,7 +604,7 @@ o.append(cursor_off(2))
 o.append(spot(3, target="engine-ok", pad=8))
 o.append(spot_off(4))
 o.append(caption("로그인 화면이 나오면 건너뛰어도 돼요.<br>오늘 받는 이미지는 로그인 없이 받아요.", 790, 4, width=860, size=28))
-W("first-run", o, "Windows와 Mac 모두 Docker Desktop을 처음 열면 약관 창이 떠요. Accept를 누르면 Docker Desktop이 켜져요. 계정 로그인이나 설문 화면이 나오면 건너뛰어도 돼요. 오늘 받는 공식 이미지는 로그인 없이 받을 수 있어요. 창 왼쪽 아래가 Engine running으로 바뀌면 준비된 거예요. 처음에는 작은 리눅스를 켜느라 1~2분 걸리기도 해요. Docker Desktop 창을 닫아도 엔진은 뒤에서 계속 돌아요. Windows는 화면 오른쪽 아래 알림 영역, Mac은 화면 위 메뉴 막대에 고래 아이콘이 보여요. " + DESK_NOTE)
+W("first-run", o, "Windows와 Mac 모두 Docker Desktop을 처음 열면 약관 창이 떠요. Accept를 누르면 Docker Desktop이 켜져요. 개인 학습은 무료이고, 큰 회사에서 업무로 쓰면 유료 구독이 필요해요. 계정 로그인이나 설문 화면이 나오면 건너뛰어도 돼요. 오늘 받는 공식 이미지는 로그인 없이 받을 수 있어요. 창 왼쪽 아래가 Engine running으로 바뀌면 준비된 거예요. 처음에는 작은 리눅스를 켜느라 1~2분 걸리기도 해요. Docker Desktop 창을 닫아도 엔진은 뒤에서 계속 돌아요. Windows는 화면 오른쪽 아래 알림 영역, Mac은 화면 위 메뉴 막대에 고래 아이콘이 보여요. " + DESK_NOTE)
 
 o = frame("check", EB2, "터미널에서 docker --version과 hello-world로 확인해요", TEAL)
 hw = OUTP("check", "docker run hello-world")
@@ -651,7 +651,7 @@ o.append(spot(3, target="dd-engine", pad=4, dim=0.35))
 o.append(spot_off(4))
 o.append(f'<div{bi("rise", 3)} style="position:absolute;left:96px;top:820px;width:520px">' + p(f"font-size:30px;font-weight:700;color:{GR}", "엔진 상태") + p(f"font-size:26px;color:{INK};margin-top:6px", "Engine running이어야 명령이 돼요") + '</div>')
 o.append(svg(f'<path d="M560,842 L{WX - 30},842 L{WX + 16},{214 + 760 - 29}" stroke="{GR}" stroke-width="2.5" fill="none"/><circle cx="{WX + 16}" cy="{214 + 760 - 29}" r="6" fill="{GR}" stroke="#FFFFFF" stroke-width="2"/>', 3, "fade"))
-W("desk-tour", o, "Docker Desktop 왼쪽에 메뉴가 여러 개 있어요. 오늘은 두 개만 기억해요. Containers는 내 컴퓨터의 컨테이너 목록이고 터미널의 docker ps -a와 같아요. Images는 받아 둔 이미지 목록이고 docker images와 같아요. Volumes는 30에서 써요. 왼쪽 아래 엔진 상태가 Engine running이어야 터미널 명령도 돼요. " + DESK_NOTE)
+W("desk-tour", o, "Docker Desktop 왼쪽에 메뉴가 여러 개 있어요. 오늘은 두 개만 기억해요. Containers는 내 컴퓨터의 컨테이너 목록이고 터미널의 docker ps -a와 같아요. Images는 받아 둔 이미지 목록이고 docker images와 같아요. Volumes는 2강에서 써요. 왼쪽 아래 엔진 상태가 Engine running이어야 터미널 명령도 돼요. " + DESK_NOTE)
 
 o = frame("desk-list", EB3, "Containers 화면으로 상태를 보고, 명령은 터미널에서 쳐요", DK)
 hdr = '<div style="display:flex;flex-direction:row;align-items:center;height:56px;border-bottom:1px solid #E6E2D9;padding:0 10px">' + "".join(p(f"width:{w_}px;font-size:21px;font-weight:700;color:{SUB}", n) for n, w_ in (("Name", 310), ("Image", 180), ("Status", 180), ("Port(s)", 160), ("Actions", 200))) + '</div>'
@@ -681,7 +681,7 @@ for i, (b_, c_) in enumerate(maps):
     o.append(p(f"position:absolute;left:260px;top:{y}px;font-family:{MONO};font-size:28px;font-weight:700;color:{DK}", e(c_), bi("fade", i + 1)))
 o.append(p(f"position:absolute;left:1000px;top:830px;width:824px;font-size:30px;font-weight:700;line-height:1.5;color:{INK}", "버튼과 명령이 하는 일이 같아요.", bi("fade", 4)))
 o.append(p(f"position:absolute;left:1000px;top:886px;width:824px;font-size:26px;line-height:1.55;color:{SUB}", "수업에서는 터미널 명령으로 하고, 결과는 이 화면으로 확인해요.", bi("fade", 4)))
-W("desk-list", o, "Containers 화면에는 컨테이너마다 이름, 이미지, 상태, 포트가 한 줄씩 나와요. 초록 점은 켜짐, 회색 점은 꺼짐이에요. 줄 끝 버튼은 4파트에서 칠 명령과 같은 일을 해요. Stop은 docker stop, Start는 docker start, Delete는 docker rm이에요. 05에서 Git Graph는 결과를 그림으로 확인할 때만 썼죠. Docker Desktop도 같아요. 명령은 터미널에서 치고 결과는 이 화면으로 확인해요. 실제 화면은 버튼이 아이콘으로 나와요. " + DESK_NOTE)
+W("desk-list", o, "Containers 화면에는 컨테이너마다 이름, 이미지, 상태, 포트가 한 줄씩 나와요. 초록 점은 켜짐, 회색 점은 꺼짐이에요. 줄 끝 버튼은 4파트에서 칠 명령과 같은 일을 해요. Stop은 docker stop, Start는 docker start, Delete는 docker rm이에요. 터미널과 Git 6강에서 Git Graph는 결과를 그림으로 확인할 때만 썼죠. Docker Desktop도 같아요. 명령은 터미널에서 치고 결과는 이 화면으로 확인해요. 실제 화면은 버튼이 아이콘으로 나와요. " + DESK_NOTE)
 
 o = frame("hub-search", EB3, "hub.docker.com에서 검색하면 같은 이름이 수십만 개 나와요", DK)
 crop = (20, 96, 1590, 700)
@@ -727,11 +727,11 @@ k_ = sx_(crop, 1728)
 o.append(h_[0])
 o.append(spot(3, 96 + (1184 - 40) * k_, 520 + (482 - 370) * k_, 316 * k_, 42 * k_, pad=10))
 o.append(spot_off(4))
-rows = [("nginx", "태그를 안 쓰면 latest (최신)"), ("python:3.12", "파이썬 3.12"), ("python:3.12-slim", "필요 없는 것을 뺀 작은 버전")]
+rows = [("nginx", "태그를 안 쓰면 latest (기본)"), ("python:3.12", "파이썬 3.12"), ("python:3.12-slim", "필요 없는 것을 뺀 작은 버전")]
 for i, (a, b_) in enumerate(rows):
     y = 214 + i * 96
     o.append(f'<div{bi("rise", 2)}{DELAY(i * 80)} style="position:absolute;left:1060px;top:{y}px;width:764px;display:flex;flex-direction:row;align-items:baseline;gap:24px">' + p(f"width:340px;font-family:{MONO};font-size:30px;font-weight:700;color:{INK}", e(a)) + p(f"font-size:25px;color:{SUB}", e(b_)) + '</div>')
-W("hub-tags", o, "이미지 이름 뒤에 콜론을 찍고 태그를 붙여요. 태그는 버전 이름이에요. python:3.12는 파이썬 3.12가 든 이미지, python:3.12-slim은 그중 필요 없는 것을 빼서 작게 만든 버전이에요. 태그를 안 쓰고 nginx라고만 치면 latest, 가장 최신 태그를 받아요. 오른쪽은 실제 python 이미지의 Tags 탭에서 3.12-slim을 검색한 화면이에요. 태그마다 오른쪽에 docker pull 명령이 적혀 있어서 그대로 복사해 쓰면 돼요.")
+W("hub-tags", o, "이미지 이름 뒤에 콜론을 찍고 태그를 붙여요. 태그는 버전 이름이에요. python:3.12는 파이썬 3.12가 든 이미지, python:3.12-slim은 그중 필요 없는 것을 빼서 작게 만든 버전이에요. 태그를 안 쓰고 nginx라고만 치면 기본 태그 latest를 받아요. 받아 둔 latest는 저절로 새 버전이 되지 않아요. 새로 받으려면 docker pull을 다시 쳐요. 오른쪽은 실제 python 이미지의 Tags 탭에서 3.12-slim을 검색한 화면이에요. 태그마다 오른쪽에 docker pull 명령이 적혀 있어서 그대로 복사해 쓰면 돼요.")
 
 o = frame("pull", EB3, "docker pull로 받고 docker images로 받은 이미지를 봐요", DK)
 pl = OUTP("pull", "docker pull nginx")
@@ -886,6 +886,8 @@ for cx_, lab_, c_, right in ((_c1, "내 컴퓨터 문", BL, True), (_c2, "컨테
     o.append(f'<div{bi("fade", 1)} style="position:absolute;left:{cx_ - 1:.0f}px;top:290px;width:2px;height:30px;background:{c_}"></div>')
     st_ = f"right:{1920 - cx_ - 14:.0f}px;text-align:right" if right else f"left:{cx_ - 14:.0f}px"
     o.append(p(f"position:absolute;{st_};top:328px;font-size:24px;font-weight:700;color:{c_};white-space:nowrap", lab_, bi("pop", 1)))
+o.append(p(f"position:absolute;left:1270px;top:206px;width:554px;font-size:24px;font-weight:700;line-height:1.45;color:{INK}", "포트는 만들 때 정해요. 앞에서 켠 web은 끄고 지운 뒤 새로 만들어요."))
+o.append(Term([("$", P, "docker stop web"), ("$", P, "docker rm web")], 1270, 290, size=24, w=554, tid="t-first", bar=False).html())
 o.append(f'<div style="position:absolute;left:96px;top:440px;width:700px;height:300px;background:#FFFFFF;border:3px solid #9AA3B5;border-radius:24px">'
          + p(f"position:absolute;left:30px;top:24px;font-size:26px;font-weight:700;color:{GRAY}", "내 컴퓨터")
          + p(f"position:absolute;left:30px;top:120px;width:200px;height:90px;background:#E6EEF8;border:3px solid {BL};border-radius:14px;font-family:{MONO};font-size:32px;font-weight:700;line-height:84px;text-align:center;color:{BL}", "8080")
@@ -900,7 +902,7 @@ ps_ = OUTP("port", "docker ps")
 cut = ps_[0].index("PORTS")
 tp = Term([("o", "PORTS                  NAMES"), ("g", ps_[1][cut:])], 96, 790, size=24, w=700, tid="t-ports", bar=False, attrs=bi("rise", 4))
 o.append(tp.html())
-W("port", o, "-p는 publish, 문을 연다는 옵션이에요. 콜론 왼쪽이 내 컴퓨터의 문 번호, 오른쪽이 컨테이너 안의 문 번호예요. nginx는 컨테이너 안에서 80번 문으로 기다려요. -p 8080:80을 붙여 켜면 내 컴퓨터 8080번으로 들어온 요청이 컨테이너 80번으로 넘어가요. 그래서 브라우저에서 localhost:8080을 열면 Welcome to nginx! 화면이 나와요. docker ps의 PORTS 칸에도 0.0.0.0:8080->80/tcp가 생겼어요. 앞에서 -p 없이 만든 web은 지우고 새로 켰어요. 지우는 과정은 5파트에서 봐요. 브라우저 안 화면은 실제로 localhost:8080을 연 결과예요. docker ps 출력은 PORTS와 NAMES 칸만 남겼어요.")
+W("port", o, "포트는 컨테이너를 만들 때 정해요. 켜져 있는 web에는 나중에 붙일 수 없어서 docker stop web으로 끄고 docker rm web으로 지운 다음 새로 만들어요. 지우지 않고 치면 이름이 겹쳤다는 오류가 나와요. rm은 5파트에서 다시 봐요. -p는 publish, 문을 연다는 옵션이에요. 콜론 왼쪽이 내 컴퓨터의 문 번호, 오른쪽이 컨테이너 안의 문 번호예요. nginx는 컨테이너 안에서 80번 문으로 기다려요. -p 8080:80을 붙여 켜면 내 컴퓨터 8080번으로 들어온 요청이 컨테이너 80번으로 넘어가요. 그래서 브라우저에서 localhost:8080을 열면 Welcome to nginx! 화면이 나와요. docker ps의 PORTS 칸에도 0.0.0.0:8080->80/tcp가 생겼어요. 브라우저 안 화면은 실제로 localhost:8080을 연 결과예요. docker ps 출력은 PORTS와 NAMES 칸만 남겼어요.")
 
 o = frame("port-two", EB4, "같은 이미지로 두 개를 켤 때는 이름과 내 컴퓨터 문을 다르게 줘요", GR)
 lines = [("$", P, "docker run -d --name web2 -p 8081:80 nginx")] + [("o", l) for l in OUTP("two", "docker run")] + [("$", P, "docker ps")] + [("o", l) for l in OUTP("two", "docker ps")]
@@ -956,8 +958,8 @@ vx = t.sx(vi, '"Ubuntu')
 o.append(pen_box(7, round(vx - 4), round(t.top(vi) - 2), round(t.sw('"Ubuntu 24.04.5 LTS"') + 8), round(t.lp + 4), OR))
 ei = next(i for i, l in enumerate(lines) if l[0] == "#" and l[2] == "exit")
 o += tag(t, ei, "exit로 나오면 컨테이너도 꺼져요", GRAY, 8)
-o.append(caption("내 컴퓨터가 Windows나 Mac이어도 01에서 배운 리눅스 명령을 바로 쳐 볼 수 있어요.", t.y + t.h + 36, 8, size=30))
-W("run-it", o, "nginx는 뒤에서 켜 두는 서버였어요. 이번에는 컨테이너 안에 들어가서 직접 명령을 쳐 봐요. -it는 -i와 -t를 합친 옵션이에요. -i는 내 키보드 입력을 컨테이너에 보내고, -t는 터미널 화면을 붙여 줘요. --name my-server로 이름을 붙이고, 이미지 ubuntu:24.04 뒤에 안에서 켤 프로그램 bash를 적어요. 순서는 옵션, 이미지, 안에서 켤 프로그램이에요. 프롬프트가 root@ID:/#로 바뀌면 컨테이너 안이에요. 여기는 작은 우분투 리눅스라서 01에서 배운 ls, cd, cat을 그대로 쓸 수 있어요. exit로 나오면 bash가 끝나면서 컨테이너도 꺼져요. docker ps -a에 Exited로 남아요. 켜 둔 컨테이너에 다시 들어가는 docker exec는 다음 챕터 30에서 배워요. 가운데 받는 줄과 ls 출력은 줄였어요. 프롬프트의 ID는 컨테이너마다 달라요. " + MADE)
+o.append(caption(cmd("| head -2") + "는 앞의 두 줄만 보기, " + cmd("whoami") + "는 지금 쓰는 계정 이름 보기예요.", t.y + t.h + 36, 8, size=30))
+W("run-it", o, "nginx는 뒤에서 켜 두는 서버였어요. 이번에는 컨테이너 안에 들어가서 직접 명령을 쳐 봐요. -it는 -i와 -t를 합친 옵션이에요. -i는 내 키보드 입력을 컨테이너에 보내고, -t는 터미널 화면을 붙여 줘요. --name my-server로 이름을 붙이고, 이미지 ubuntu:24.04 뒤에 안에서 켤 프로그램 bash를 적어요. 순서는 옵션, 이미지, 안에서 켤 프로그램이에요. 프롬프트가 root@ID:/#로 바뀌면 컨테이너 안이에요. 내 컴퓨터가 Windows나 Mac이어도 여기는 작은 우분투 리눅스라서 터미널과 Git 1강에서 배운 ls, cd, cat을 그대로 쓸 수 있어요. cat 뒤의 | head -2는 앞의 두 줄만 보여 달라는 말이고, whoami는 지금 어떤 계정으로 들어와 있는지 물어요. root는 이 컨테이너의 관리자예요. exit로 나오면 bash가 끝나면서 컨테이너도 꺼져요. docker ps -a에 Exited로 남아요. 켜 둔 컨테이너에 다시 들어가는 docker exec는 다음 2강에서 배워요. 가운데 받는 줄과 ls 출력은 줄였어요. 프롬프트의 ID는 컨테이너마다 달라요. " + MADE)
 
 # ---------- part 5: common errors ----------
 EB5 = "5. 자주 나는 오류"
@@ -1066,9 +1068,9 @@ o.append(t2.html())
 o.append(p(f"position:absolute;left:984px;top:{214 + t2.h + 18}px;font-size:26px;font-weight:700;color:{RED}", "새로 켠 뒤: GET 줄이 없어요", bi("rise", 1)))
 yb = 214 + max(t1.h, t2.h) + 110
 o.append(f'<div{bi("rise", 2)} style="position:absolute;left:96px;top:{yb}px;width:1728px;height:230px;background:#F0EBFD;border-radius:24px;padding:34px 44px">'
-         + p(f"font-size:32px;font-weight:700;color:{PUR}", "다음 챕터 30에서")
+         + p(f"font-size:32px;font-weight:700;color:{PUR}", "다음 2강에서")
          + p(f"font-size:28px;line-height:1.6;color:{INK};margin-top:12px", "켜 둔 컨테이너 안에 들어가 보고,<br>볼륨으로 컨테이너 밖에 데이터를 남겨요.") + '</div>')
-W("x-lost", o, "logs 장에서 web에는 localhost:8080에 들어온 기록이 쌓여 있었어요. web을 stop, rm으로 지우고 같은 명령으로 새로 켠 뒤 logs를 보면 켜질 때 준비 과정만 있고 GET 줄이 없어요. 컨테이너 안에 쌓인 것은 컨테이너를 지우면 같이 사라져요. 로그뿐 아니라 컨테이너 안에서 만든 파일도 같아요. 그래서 데이터베이스처럼 남겨야 하는 데이터는 컨테이너 밖에 둬요. 그 방법인 볼륨을 30에서 배워요. 출력은 화면에 맞게 줄 뒤쪽을 …로 줄였어요. " + MADE)
+W("x-lost", o, "logs 장에서 web에는 localhost:8080에 들어온 기록이 쌓여 있었어요. web을 stop, rm으로 지우고 같은 명령으로 새로 켠 뒤 logs를 보면 켜질 때 준비 과정만 있고 GET 줄이 없어요. 컨테이너 안에 쌓인 것은 컨테이너를 지우면 같이 사라져요. 로그뿐 아니라 컨테이너 안에서 만든 파일도 같아요. 그래서 데이터베이스처럼 남겨야 하는 데이터는 컨테이너 밖에 둬요. 그 방법인 볼륨을 2강에서 배워요. 출력은 화면에 맞게 줄 뒤쪽을 …로 줄였어요. " + MADE)
 
 # ---------- summary ----------
 o = frame("cheatsheet", "정리", "한 장 요약", INK)
@@ -1088,7 +1090,7 @@ for (t_, c, rows), x, y0 in zip(groups, xs, ys):
         o.append(p(f"position:absolute;left:{x}px;top:{y}px;width:{w_}px;font-family:{MONO};font-size:{24 if len(k) > 34 else 27}px;font-weight:700;color:{INK};white-space:nowrap", e(k)))
         o.append(p(f"position:absolute;left:{x}px;top:{y + 42}px;width:{w_}px;font-size:23px;color:{SUB}", e(d)))
 o.append(caption("이미지는 Docker Official Image 마크부터 골라요. 명령은 터미널, 확인은 Docker Desktop이에요.", 920, None, size=28))
-W("cheatsheet", o, "오늘 쓴 명령을 세 묶음으로 모았어요. 설치 확인 두 개, 이미지 세 개, 컨테이너 일곱 줄이에요. 이미지는 Docker Hub에서 Docker Official Image 마크가 붙은 것부터 골라요. 명령은 터미널에서 치고, 결과는 Docker Desktop 화면으로 확인해요. 실습이 끝나면 docker ps -a와 docker images로 남은 것을 확인하고 rm, rmi로 정리해요. 다음 챕터 30에서는 켜 둔 컨테이너에 들어가는 exec와 볼륨, compose를 배워요.", ("trouble", "정리"))
+W("cheatsheet", o, "오늘 쓴 명령을 세 묶음으로 모았어요. 설치 확인 두 개, 이미지 세 개, 컨테이너 일곱 줄이에요. 이미지는 Docker Hub에서 Docker Official Image 마크가 붙은 것부터 골라요. 명령은 터미널에서 치고, 결과는 Docker Desktop 화면으로 확인해요. 실습이 끝나면 docker ps -a와 docker images로 남은 것을 확인하고 rm, rmi로 정리해요. 다음 2강에서는 켜 둔 컨테이너에 들어가는 exec와 볼륨, compose를 배워요.", ("trouble", "정리"))
 
 # ---------- toc ----------
 page = {sid: i + 1 for i, sid in enumerate(ORDER)}
@@ -1112,7 +1114,7 @@ o = [x for x in o if 'id="eyebrow"' not in x]
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(o) + f"\n<aside>{e('여섯 파트로 나눴어요. 1파트에서 Docker가 무엇인지 그림으로 보고, 2파트에서 Windows와 Mac에 설치해요. 3파트에서 Docker Desktop 화면과 Docker Hub에서 이미지 고르는 법을 보고, 4파트에서 nginx 컨테이너를 켜고 끄고 브라우저로 열고, 우분투 컨테이너 안에 들어가 봐요. 5파트는 자주 나는 오류 다섯 가지, 6파트는 실습이에요.')}</aside>\n</section>\n")
 
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-12T01:00:00Z"}, "lists": "css", "title": "Docker 1 (컨테이너 실행하기)", "order": ORDER,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-12T01:00:00Z"}, "lists": "css", "title": "컨테이너 실행하기", "order": ORDER,
         "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

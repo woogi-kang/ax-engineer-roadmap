@@ -1,12 +1,12 @@
-# 55 · HTML 2: 글자 태그
+# HTML과 CSS 2강 · 텍스트 태그
 
-> 54에서 만든 `~/profile/index.html`에 글을 채워요. 제목(`h1`~`h6`), 문단(`p`), 줄바꿈(`br`), 가로줄(`hr`), 강조(`strong`, `em`), 인용(`blockquote`), 코드(`pre`, `code`), 특수 문자(`&lt;`, `&amp;`, `&nbsp;`)를 하나씩 써 보고, 오늘 수업 과제인 프로필 페이지를 HTML 태그만으로 완성해요. 편집기는 VS Code, 화면은 54처럼 Live Preview로 보고, 저장할 때 Prettier가 줄을 정리해요.
+> 1강에서 만든 `~/profile/index.html`에 글을 채워요. 제목(`h1`~`h6`), 문단(`p`), 줄바꿈(`br`), 가로줄(`hr`), 강조(`strong`, `em`), 인용(`blockquote`), 코드(`pre`, `code`), 특수 문자(`&lt;`, `&amp;`, `&nbsp;`)를 하나씩 써 보고, 오늘 수업 과제인 프로필 페이지를 HTML 태그만으로 완성해요. 편집기는 VS Code, 화면은 1강처럼 Live Preview로 보고, 저장할 때 Prettier가 줄을 정리해요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/55-html-text/html-text-slides.html) · [PDF 받기](https://axroadmap.com/decks/55-html-text/html-text-slides.pdf) | [54 · 웹 페이지의 뼈대 (HTML 1)](../54-html-basics) | [56 · HTML 3: 링크와 이미지](../56-html-links-images) |
+| [브라우저로 열기](https://axroadmap.com/decks/55-html-text/html-text-slides.html) · [PDF 받기](https://axroadmap.com/decks/55-html-text/html-text-slides.pdf) | [HTML과 CSS 1강 · HTML 문서 구조](../54-html-basics) | [HTML과 CSS 3강 · 링크와 이미지](../56-html-links-images) |
 
 <!-- /curriculum:top -->
 
@@ -25,17 +25,17 @@
 
 | 할 일 | 챕터 |
 | --- | :---: |
-| `~/profile` 폴더, `index.html` 기본 틀, Live Preview, Prettier 저장 설정 | 54 |
-| 파이썬 문자열의 `\n`과 따옴표 (비교 장에서만) | 13 |
-| 들여쓰기를 상자 안의 상자로 읽기 (비교 장에서만) | 28 |
+| `~/profile` 폴더, `index.html` 기본 틀, Live Preview, Prettier 저장 설정 | 1강 |
+| 파이썬 문자열의 `\n`과 따옴표 (비교 장에서만) | 파이썬 프로그래밍 2강 |
+| 들여쓰기를 상자 안의 상자로 읽기 (비교 장에서만) | 파이썬 프로그래밍 17강 |
 
-새로 설치할 확장은 없어요.
+새로 설치할 확장은 없어요. 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `profile` 폴더에 덮어써요.
 
 ## 구성
 
 | 파트 | 쪽 | 내용 |
 | --- | --- | --- |
-| 들어가기 | 1~3 | 표지, 오늘의 순서, 54의 폴더 그대로 열기 |
+| 들어가기 | 1~3 | 표지, 오늘의 순서, 1강의 폴더 그대로 열기 |
 | 1 · 왜 필요한가 | 4~6 | 태그 없는 글, 태그는 이름표, 가장 작은 예(`h1`, `p`) |
 | 2 · 제목과 문단 | 7~13 | `h1`~`h6`, 제목 차례, `p`, 엔터와 여러 칸, 저장하면 Prettier가 줄 정리, `br`, `hr` |
 | 3 · 글자에 뜻 더하기 | 14~17 | `strong`과 `b`, `em`과 `i`, `span`, 안쪽부터 닫기 |
@@ -55,8 +55,8 @@
 | `br` | 줄만 바꾸기 (닫는 태그 없음) | 주소, 연락처처럼 한 덩어리 안에서 줄을 나눌 때 |
 | `hr` | 주제가 바뀌는 곳 (닫는 태그 없음) | 자기소개와 연락처 사이 |
 | `strong` / `b` | 중요해요 / 눈에 띄게만 | 꼭 지켜야 할 날짜, 경고는 `strong` |
-| `em` / `i` | 힘줘서 읽기 / 책 제목, 외국어 | 다른 말 말고 이 말이라고 힘줄 때 `em` |
-| `span` | 뜻도 모양도 없는 상자 | 59에서 이름(class)을 붙이고 CSS로 칠할 때 |
+| `em` / `i` | 힘줘서 읽기 / 외국어, 전문 용어 | 다른 말 말고 이 말이라고 힘줄 때 `em` |
+| `span` | 뜻도 모양도 없는 상자 | 6강에서 이름(class)을 붙이고 CSS로 칠할 때 |
 | `blockquote` | 다른 사람의 말 | 좋아하는 말, 책의 한 구절 |
 | `pre` | 친 그대로 (칸과 줄 유지) | 띄어쓰기가 뜻이 있는 글 |
 | `code` | 코드 조각 | 명령, 파일 이름. 여러 줄이면 `pre` 안에 넣어요 |
@@ -75,7 +75,7 @@ HTML은 엔터, 빈 줄, 여러 칸 띄어쓰기를 모두 띄어쓰기 한 칸�
 
 ### 1. 연습 파일에 제목과 문단 넣기
 
-`~/profile` 폴더를 VS Code에서 열고 `practice.html`을 새로 만들어요. 54의 `index.html`과 같은 기본 틀을 적고 `<title>`만 `연습`으로 바꿔요. `<body>` 안에 아래를 넣고 Live Preview로 봐요.
+`~/profile` 폴더를 VS Code에서 열고 `practice.html`을 새로 만들어요. 1강의 `index.html`과 같은 기본 틀을 적고 `<title>`만 `연습`으로 바꿔요. `<body>` 안에 아래를 넣고 Live Preview로 봐요.
 
 ```html
 <h1>제목 1</h1>
@@ -118,6 +118,8 @@ HTML은 엔터, 빈 줄, 여러 칸 띄어쓰기를 모두 띄어쓰기 한 칸�
 
 겹친 태그는 열 때와 거꾸로 `</em>`, `</strong>` 순서로 닫아요.
 
+일부러 틀려 봐요. 셋째 줄 끝을 `<em>금요일까지</strong></em> 내요.</p>`로 바꾸고 저장해요. 화면은 멀쩡해 보이지만 줄이 정리되지 않아요. VS Code 오른쪽 아래의 Prettier를 누르면 출력 창에 `SyntaxError: Unexpected closing tag "strong"`와 고장 난 줄이 보여요. 순서를 되돌리고 저장하면 다시 정리돼요.
+
 ### 4. 인용, 코드, 특수 문자
 
 ```html
@@ -130,7 +132,7 @@ HTML은 엔터, 빈 줄, 여러 칸 띄어쓰기를 모두 띄어쓰기 한 칸�
 <p>&copy; 2026 김하늘</p>
 ```
 
-`<h1>`을 그냥 쓰면 브라우저가 진짜 제목 태그로 읽어서 뒤의 글이 커져요.
+`&lt;h1&gt;`을 `<h1>`로 바꿔 보면 브라우저가 진짜 제목 태그로 읽어서 뒤의 글이 커져요. 보고 나서 되돌려요.
 
 ### 5. 수업 과제: 프로필 페이지 채우기
 
@@ -155,7 +157,7 @@ HTML은 엔터, 빈 줄, 여러 칸 띄어쓰기를 모두 띄어쓰기 한 칸�
 </body>
 ```
 
-이름과 글은 내 것으로 바꿔요. 링크와 사진은 56에서 넣어요.
+이름과 글은 내 것으로 바꿔요. 링크와 사진은 3강에서 넣어요.
 
 ## 명령어 요약
 
@@ -208,7 +210,7 @@ html-text-slides.html   배포용 HTML
 html-text-slides.pdf    슬라이드 PDF
 ```
 
-편집기 칸의 글은 `out.json`의 실제 파일 내용이고, 브라우저 칸은 Chromium(Playwright)이 그린 그림이에요. 오류 장의 메시지는 터미널에서 실행한 Prettier 3.8.1의 실제 출력이에요. VS Code에서는 같은 문장이 Prettier 출력 창에 나와요. 리눅스에서 찍어서 브라우저 글꼴이 수강생 화면과 다를 수 있어요.
+편집기 칸의 글은 `out.json`의 실제 파일 내용이고, 브라우저 칸은 Chromium(Playwright)이 그린 그림이에요. 오류 장의 메시지는 터미널에서 실행한 Prettier 3.8.1의 실제 출력이에요. VS Code에서는 같은 문장이 Prettier 출력 창에 나와요. 15쪽과 30쪽은 macOS, 나머지는 리눅스에서 찍어서 브라우저 글꼴이 수강생 화면과 다를 수 있어요. 몇 장만 다시 찍을 땐 `node tools/demo.js /tmp/html-text-demo em x-cafe`처럼 이름을 적어요.
 
 공용 도구(`check.js`, `build_player.js`, `export.js`)는 맨 위 [tools/](../tools)에 한 벌만 있어요. 명령은 이 폴더에서 쳐요.
 
@@ -226,6 +228,6 @@ node ../tools/export.js slides html-text-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 54 · 웹 페이지의 뼈대 (HTML 1)](../54-html-basics) · [커리큘럼](../README.md) · [다음: 56 · HTML 3: 링크와 이미지 →](../56-html-links-images)
+[← 이전: HTML과 CSS 1강 · HTML 문서 구조](../54-html-basics) · [커리큘럼](../README.md) · [다음: HTML과 CSS 3강 · 링크와 이미지 →](../56-html-links-images)
 
 <!-- /curriculum:nav -->

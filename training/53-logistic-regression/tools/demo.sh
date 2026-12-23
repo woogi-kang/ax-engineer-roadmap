@@ -12,7 +12,7 @@ export NO_COLOR=1
 [ -f /root/.ccr/ca-bundle.crt ] && export UV_SYSTEM_CERTS=1
 run() { echo; echo "\$ $*"; eval "$@" 2>&1; }
 run uv --version
-run uv init ml-basics
+run uv init --no-package ml-basics
 run cd ml-basics
 run uv add numpy pandas
 run uv add --dev ipykernel
@@ -20,7 +20,7 @@ run uv add seaborn matplotlib
 run uv add scikit-learn
 run cat pyproject.toml
 # nbclient stands in for VS Code. It goes into a copy so the project stays as students have it.
-cp -r "$ROOT/ml-basics" "$ROOT/nb-check"
+cp -RP "$ROOT/ml-basics" "$ROOT/nb-check"
 cd "$ROOT/nb-check" && uv sync -q && uv pip install -q nbclient nbformat \
   && echo && .venv/bin/python --version \
   && .venv/bin/python -c "import sklearn; print('scikit-learn', sklearn.__version__)" \

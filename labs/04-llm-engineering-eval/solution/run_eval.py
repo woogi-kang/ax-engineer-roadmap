@@ -1,7 +1,12 @@
-"""CLI runner comparing baseline & candidate models against AX Desk Release Gates."""
+"""CLI runner comparing baseline & candidate models against AX Desk Release Gates.
+
+Prints only the golden split by default, so tuning a prompt never shows the holdout answers.
+Use ``--split holdout`` once, after the prompt is final, and ``--prompt FILE`` to try a prompt copy.
+"""
 
 from __future__ import annotations
 
+import argparse
 import os
 import sys
 from pathlib import Path
@@ -12,7 +17,7 @@ if str(LABS_ROOT) not in sys.path:
 
 from shared.eval_runner import ClassificationOutcome, ReleaseGate, Ticket, load_tickets, run_eval
 from shared.providers import LLMProvider, MockProvider, build_provider
-from classifier import classify_ticket  # type: ignore[import-not-found]
+import classifier  # type: ignore[import-not-found]
 
 
 def all_review_baseline(ticket: Ticket) -> ClassificationOutcome:
@@ -30,7 +35,20 @@ def all_review_baseline(ticket: Ticket) -> ClassificationOutcome:
     )
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="AX Desk 분류기 후보를 Release Gate로 비교합니다.")
+    parser.add_argument(
+        "--split", choices=("golden", "holdout", "all"), default="golden", help="채점할 평가셋 (기본값: golden)"
+    )
+    parser.add_argument("--prompt", type=Path, help="SYSTEM_PROMPT 대신 쓸 텍스트 파일 (mock 모델은 읽지 않음)")
+    return parser.parse_args()
+
+
 def main() -> int:
+    args = parse_args()
+    if args.prompt:
+        classifier.SYSTEM_PROMPT = args.prompt.read_text(encoding="utf-8").strip()
+        print(f"프롬프트: {args.prompt}")
     dataset = LABS_ROOT / "shared" / "datasets" / "ax_desk_tickets.jsonl"
     gate = ReleaseGate()
     provider_env = os.getenv("AX_PROVIDER", "mock").strip().lower()
@@ -50,7 +68,8 @@ def main() -> int:
             (f"{live.name}:{live.model}", live),
         ]
 
-    for split in ("golden", "holdout"):
+    for split in ("golden", "holdout") if args.split == "all" else (args.split,):
+        fallback_lines: list[str] = []
         tickets = load_tickets(dataset, split=split)
         print(f"\n=== AX Desk Eval Report · split={split} (n={len(tickets)}) ===")
         print(
@@ -58,7 +77,9 @@ def main() -> int:
         )
         print("| --- | --- | --- | --- | --- | --- | --- | --- | --- |")
         for name, provider in candidates:
-            fn = all_review_baseline if provider is None else (lambda t, p=provider: classify_ticket(t, p))
+            fn = all_review_baseline if provider is None else (
+                lambda t, p=provider: classifier.classify_ticket(t, p)
+            )
             report = run_eval(model_name=name, tickets=tickets, classify_fn=fn, split_label=split)
             passed, reasons = report.check_gate(gate)
             verdict = "PASS" if passed else f"FAIL ({'; '.join(reasons)})"
@@ -69,6 +90,17 @@ def main() -> int:
                 f"| {report.estimated_agent_minutes} / {report.baseline_agent_minutes} "
                 f"| {report.p95_latency_ms} | ${report.cost_per_1k_tickets_usd:.4f} | {verdict} |"
             )
+            reasons_seen = list(report.fallback_reasons.items())
+            fallback_lines += [f"- {name}: {reason} ({count}건)" for reason, count in reasons_seen[:5]]
+            if len(reasons_seen) > 5:
+                fallback_lines.append(f"- {name}: 그 밖의 이유 {len(reasons_seen) - 5}가지")
+            if report.fallback_count == report.total:
+                fallback_lines.append(
+                    f"- {name}: 쓸 수 있는 답이 한 건도 없습니다. 이 줄의 오안내 0건은 모델 성적이 아닙니다."
+                )
+        if fallback_lines:
+            print("\n폴백 이유")
+            print("\n".join(fallback_lines))
     return 0
 
 

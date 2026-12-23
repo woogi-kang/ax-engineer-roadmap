@@ -306,11 +306,12 @@ def plain(line):
     return re.sub(r"\x1b\[[0-9;]*m", "", line)
 
 
-def fold(lines):
-    """Node's gray `at` lines (its own internals) are folded into one quiet line."""
+def fold(lines, keep=None):
+    """Node's gray `at` lines (its own internals) are folded into one quiet line. Lines up to the one holding `keep` stay."""
     out, n, tail = [], 0, ""
-    for l in lines:
-        if plain(l).startswith("    at ") and ("node:" in plain(l) or "<anonymous>" in plain(l)):
+    last = max((k for k, l in enumerate(lines) if keep and keep in plain(l)), default=-1)
+    for k, l in enumerate(lines):
+        if k > last and plain(l).startswith("    at ") and ("node:" in plain(l) or "<anonymous>" in plain(l)):
             n += 1
             tail = " {" if plain(l).endswith(" {") else ""
             continue
@@ -323,7 +324,7 @@ def fold(lines):
     return out
 
 
-def term_rows(name, only=None, run=0):
+def term_rows(name, only=None, run=0, keep=None):
     """One row per console call (its lines), and one row for an uncaught error (blank lines and the version kept)."""
     r = NS[name]["runs"][run]
     rows = []
@@ -331,7 +332,7 @@ def term_rows(name, only=None, run=0):
         if only is None or k in only:
             rows.append(("out", c.rstrip("\n").split("\n")))
     if r["stderr"] and (only is None or "err" in only):
-        rows.append(("err", fold(r["stderr"].rstrip("\n").split("\n"))))
+        rows.append(("err", fold(r["stderr"].rstrip("\n").split("\n"), keep)))
     return rows
 
 
@@ -572,8 +573,8 @@ def two_runs(name):
 # cover
 # =====================================================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#F2C94C;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 72</p>',
-       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">JSON으로<br>데이터 저장하고<br>주고받기</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#F2C94C;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 자바스크립트 7강</p>',
+       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">JSON 다루기</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">객체를 글자로 바꿔 파일과 서버로 보내고<br>받은 글자를 다시 객체로 되살려요</p>']
 CX = 1130
 
@@ -596,13 +597,13 @@ cov.append(p(f"position:absolute;left:{CX + 30}px;top:610px;font-family:{MONO};f
 cov.append(cov_obj(674, 4))
 cov.append(p(f"position:absolute;left:{CX}px;top:852px;font-size:26px;font-weight:700;color:#8FB4F5", "다시 객체", rise(4)))
 cov.append(shine(5, "cov-h1"))
-W("cover", cov, "객체를 글자로 바꾸는 약속, JSON을 배워요. 70에서 장바구니를 객체 배열에 담았어요. 그런데 프로그램을 끄면 그 객체는 사라져요. 파일에 남기거나 서버로 보내려면 글자로 바꿔야 해요. 오늘은 JSON.stringify로 객체를 글자로 바꾸고, JSON.parse로 글자를 다시 객체로 되살려요. 마지막에는 파일에 저장하고 읽어서 장바구니가 껐다 켜도 남게 만들어요.")
+W("cover", cov, "객체를 글자로 바꾸는 약속, JSON을 배워요. 5강에서 장바구니를 객체 배열에 담았어요. 그런데 프로그램을 끄면 그 객체는 사라져요. 파일에 남기거나 서버로 보내려면 글자로 바꿔야 해요. 오늘은 JSON.stringify로 객체를 글자로 바꾸고, JSON.parse로 글자를 다시 객체로 되살려요. 마지막에는 파일에 저장하고 읽어서 장바구니가 껐다 켜도 남게 만들어요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
 # setup
 # =====================================================================================================================
-o = [sec("setup")] + head("들어가기", "66에서 만든 js-basics 폴더의 main.js를 node로 실행해요", WEB)
+o = [sec("setup")] + head("들어가기", "1강에서 만든 js-basics 폴더의 main.js를 node로 실행해요", WEB)
 TREE = [("js-basics/", INK, 0, True, None), ("main.js", JSC, 1, False, "예제마다 바꿔 저장할 파일"), ("menu.json", TXT, 1, False, "오늘 코드가 만들 파일")]
 for i, (n_, c_, d, folder, t_) in enumerate(TREE):
     y = 230 + i * 76
@@ -612,7 +613,7 @@ for i, (n_, c_, d, folder, t_) in enumerate(TREE):
         o.append(tag(96 + d * 56 + tw(s_, 34) + 30, y + 32, t_, c_, 1, 26))
 st = Term(96, 500, 820, [("out", [NODE_V])], 28, cmd="node -v", attrs=rise(1))
 o.append(st.html())
-o.append(tag(96, st.top + st.h + 40, "66에서 설치한 Node.js 버전이 나오면 준비 끝이에요", GRAY, 1, 26, lead=False))
+o.append(tag(96, st.top + st.h + 40, "1강에서 설치한 Node.js 버전이 나오면 준비 끝이에요", GRAY, 1, 26, lead=False))
 STEPS = [("VS Code에서 js-basics 폴더 열기", "File > Open Folder"), ("터미널 열기", "Terminal > New Terminal · Windows Ctrl+` · Mac control+`"),
          ("node main.js 치기", "결과는 그 터미널에 바로 나와요"), ("main.js를 고치고 저장한 뒤 다시 실행", "↑ 키를 누르면 앞 명령이 다시 나와요")]
 for i, (t_, s2) in enumerate(STEPS):
@@ -620,7 +621,7 @@ for i, (t_, s2) in enumerate(STEPS):
     o.append(f'<div{rise(2 + i)} style="position:absolute;left:1010px;top:{y}px;width:810px;display:flex;flex-direction:row;align-items:center;gap:26px">'
              + num(i + 1, JSC, 40) + '<div style="display:flex;flex-direction:column;gap:4px">' + p(f"font-size:32px;font-weight:700;color:{INK};word-break:keep-all", e(t_)) + p(f"font-size:24px;color:{GRAY}", e(s2)) + '</div></div>')
 o.append(caption("4파트부터는 main.js 옆에 .json 파일이 생겨요. VS Code 왼쪽 파일 목록에서 바로 열어 봐요.", 940, 6))
-W("setup", o, "66에서 만든 js-basics 폴더를 그대로 써요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 아래쪽 터미널을 열어요. node -v를 쳐서 버전이 나오면 준비가 끝났어요. 예제마다 main.js 내용을 바꿔 저장하고 node main.js를 쳐요. 4파트부터는 코드가 menu.json 같은 파일을 js-basics 폴더 안에 만들어요. VS Code 왼쪽 파일 목록에 새 파일이 보이면 눌러서 열어 봐요." + " node -v 줄은 이 덱을 만든 Node.js로 실제로 친 결과예요.")
+W("setup", o, "1강에서 만든 js-basics 폴더를 그대로 써요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 아래쪽 터미널을 열어요. node -v를 쳐서 버전이 나오면 준비가 끝났어요. 예제마다 main.js 내용을 바꿔 저장하고 node main.js를 쳐요. 4파트부터는 코드가 menu.json 같은 파일을 js-basics 폴더 안에 만들어요. VS Code 왼쪽 파일 목록에 새 파일이 보이면 눌러서 열어 봐요." + " node -v 줄은 이 덱을 만든 Node.js로 실제로 친 결과예요.")
 
 # =====================================================================================================================
 # Part 1: why JSON
@@ -641,7 +642,7 @@ for k, (t_, s_) in enumerate(DEST):
              + p(f"font-size:34px;font-weight:700;color:{INK}", e(t_)) + p(f"font-size:26px;color:{GRAY}", e(s_)) + '</div>')
 o.append(tag(96, DY + 190, "세 곳 모두 받는 쪽은 글자만 읽어요", TXT, 3, 28, lead=False))
 o.append(caption("객체를 그대로 글자로 바꾸면 내용이 사라져요. 내용을 살린 채 글자로 바꾸는 약속이 JSON이에요.", 900, 4))
-W("why", o, "70에서 만든 라떼 객체를 찍으면 Node가 키와 값을 보기 좋게 보여 줘요. 그런데 객체를 글자에 붙이면 주문: [object Object]가 나와요. 템플릿 문자열에 넣어도 같아요. 객체가 글자로 바뀔 때 내용 대신 이건 객체라는 이름표만 남은 거예요. 파일에 저장하거나 서버로 보내거나 다른 프로그램에 넘길 때 받는 쪽은 글자만 읽어요. 그래서 객체의 내용을 살린 채 글자로 바꾸는 약속이 필요해요. 그 약속이 오늘 배울 JSON이에요." + REAL + PRET, ("p1", "객체를 글자로"))
+W("why", o, "5강에서 만든 라떼 객체를 찍으면 Node가 키와 값을 보기 좋게 보여 줘요. 그런데 객체를 글자에 붙이면 주문: [object Object]가 나와요. 템플릿 문자열에 넣어도 같아요. 객체가 글자로 바뀔 때 내용 대신 이건 객체라는 이름표만 남은 거예요. 파일에 저장하거나 서버로 보내거나 다른 프로그램에 넘길 때 받는 쪽은 글자만 읽어요. 그래서 객체의 내용을 살린 채 글자로 바꾸는 약속이 필요해요. 그 약속이 오늘 배울 JSON이에요." + REAL + PRET, ("p1", "객체를 글자로"))
 
 # big picture
 o = [sec("big")] + head(P1, "객체를 JSON 글자로 바꿔 보내고, 받은 글자를 다시 객체로 되살려요")
@@ -678,7 +679,7 @@ o.append(con.html())
 o.append(box(2, con.left + 10, con.ry(0) + 2, ttw('{"name":"라떼","price":5000}', 36) + 30, con.ys[0][1] - 4, TXT, 4, 8))
 o.append(tag(1240, con.cy(0), "키에도 큰따옴표가 붙은 한 줄 글자", TXT, 2, 32))
 o.append(tag(1240, con.cy(1), "typeof로 물으면 string(글자)이에요", TXT, 3, 32))
-W("smallest", o, "가장 짧은 예제예요. 라떼 객체를 JSON.stringify에 넣으면 JSON 글자가 돌아와요. 돌려받은 값을 text에 담아 찍으면 키와 값이 모두 담긴 한 줄이 나와요. 키에도 큰따옴표가 붙어 있어요. typeof로 물어보면 string이에요. 66에서 배운 글자와 같은 종류라서 파일에 쓰거나 서버로 보낼 수 있어요." + REAL + PRET)
+W("smallest", o, "가장 짧은 예제예요. 라떼 객체를 JSON.stringify에 넣으면 JSON 글자가 돌아와요. 돌려받은 값을 text에 담아 찍으면 키와 값이 모두 담긴 한 줄이 나와요. 키에도 큰따옴표가 붙어 있어요. typeof로 물어보면 string이에요. 1강에서 배운 글자와 같은 종류라서 파일에 쓰거나 서버로 보낼 수 있어요." + REAL + PRET)
 
 # look: object print vs JSON text
 o = [sec("look")] + head(P1, "찍으면 비슷해 보여도 하나는 객체, 하나는 글자예요")
@@ -694,10 +695,10 @@ o.append(p(f"position:absolute;left:96px;top:{CY}px;font-family:{MONO};font-size
 CH = list('{"name":"라떼"')
 o.append(cells(96, CY + 100, [e(c) for c in CH], w=84, h=84, fs=32, color=TXT, idxfs=22, attrs=[rise(3)] * len(CH)))
 o.append(p(f"position:absolute;left:{96 + len(CH) * 84 + 24}px;top:{CY + 118}px;font-family:{MONO};font-size:32px;font-weight:700;color:{GRAY}", "… 37칸", rise(4)))
-o.append(tag(96, CY + 250, "text[0]은 첫 글자 {, length는 글자 37개. 66의 글자 다루기가 그대로 돼요", TXT, 4, 28, lead=False))
+o.append(tag(96, CY + 250, "text[0]은 첫 글자 {, length는 글자 37개. 1강의 글자 다루기가 그대로 돼요", TXT, 4, 28, lead=False))
 o.append(tag(1136, 236, "파란 줄: 객체를 Node가 보기 좋게 보여 준 모양", OBJ, 1, 26, lead=False, w=688))
 o.append(tag(1136, 290, "주황 줄: JSON 글자", TXT, 2, 26, lead=False, w=688))
-W("look", o, "객체와 JSON 글자를 나란히 찍었어요. 첫 줄은 객체예요. Node가 키는 따옴표 없이, 글자 값은 작은따옴표로 보기 좋게 보여 줘요. 둘째 줄은 JSON 글자예요. 키와 글자 값에 모두 큰따옴표가 있고 쉼표 뒤에 띄어쓰기가 없어요. text는 글자라서 66에서 배운 대로 text[0]으로 첫 글자를 꺼내고 length로 글자 수를 셀 수 있어요. 첫 글자는 중괄호, 전체는 37글자예요. 객체처럼 보여도 칸이 37개인 글자일 뿐이에요." + REAL + PRET)
+W("look", o, "객체와 JSON 글자를 나란히 찍었어요. 첫 줄은 객체예요. Node가 키는 따옴표 없이, 글자 값은 작은따옴표로 보기 좋게 보여 줘요. 둘째 줄은 JSON 글자예요. 키와 글자 값에 모두 큰따옴표가 있고 쉼표 뒤에 띄어쓰기가 없어요. text는 글자라서 1강에서 배운 대로 text[0]으로 첫 글자를 꺼내고 length로 글자 수를 셀 수 있어요. 첫 글자는 중괄호, 전체는 37글자예요. 객체처럼 보여도 칸이 37개인 글자일 뿐이에요." + REAL + PRET)
 
 # =====================================================================================================================
 # Part 2: more stringify
@@ -717,7 +718,7 @@ o.append(objbox(540, AY + 50, 420, [("name", '"라떼"'), ("qty", "1")], 26, ris
 o.append(arrow(990, AY + 110, 1100, AY + 110, OBJ, 2))
 o.append(strip(1120, AY + 70, 704, '[{"name":"아메리카노","qty":2},…]', 26, rise(2)))
 o.append(tag(1120, AY + 200, "대괄호와 중괄호까지 글자 하나하나가 돼요", TXT, 2, 26, lead=False))
-W("array", o, "배열도 JSON.stringify에 넣을 수 있어요. 70의 장바구니처럼 객체가 담긴 배열을 넣으면 대괄호 안에 중괄호 객체가 쉼표로 이어진 한 줄 글자가 나와요. 결과는 역시 string이에요. 장바구니 전체를 한 줄로 바꿨으니 이제 파일에 쓰거나 서버로 보낼 수 있어요." + REAL + PRET)
+W("array", o, "배열도 JSON.stringify에 넣을 수 있어요. 5강의 장바구니처럼 객체가 담긴 배열을 넣으면 대괄호 안에 중괄호 객체가 쉼표로 이어진 한 줄 글자가 나와요. 결과는 역시 string이에요. 장바구니 전체를 한 줄로 바꿨으니 이제 파일에 쓰거나 서버로 보낼 수 있어요." + REAL + PRET)
 
 # pretty
 o = [sec("pretty")] + head(P2, "JSON.stringify(값, null, 2)는 두 칸씩 들여 써서 읽기 좋게 해요")
@@ -752,7 +753,7 @@ for k, (li, pre, word, name_, sub) in enumerate(KINDS):
              + num(k + 1, TXT, 32) + p(f"width:200px;font-size:34px;font-weight:700;color:{INK}", e(name_)) + p(f"font-family:{MONO};font-size:28px;color:{SUB}", e(sub)) + '</div>')
     o.append(jd.ringw(k + 1, li, pre, word, TXT))
 o.append(note(KX, 960, 884, "키는 언제나 큰따옴표로 감싼 글자예요.", INK, 28, rise(7)))
-W("rules", o, "JSON 글자에 담을 수 있는 값은 여섯 가지뿐이에요. 큰따옴표로 감싼 문자열, 숫자, true와 false, 비어 있다는 뜻의 null, 대괄호 배열, 중괄호 객체예요. 배열과 객체 안에는 다시 이 여섯 가지가 들어가요. 키는 늘 큰따옴표로 감싼 글자예요. 왼쪽은 앞 장에서 찍은 JSON을 그대로 옮겨 왔어요. 66에서 배운 값의 종류와 거의 같은데, undefined와 함수는 목록에 없어요. 그 둘이 어떻게 되는지는 두 장 뒤에서 봐요." + " 왼쪽 글자는 앞 장 출력을 그대로 옮기고 VS Code의 JSON 색으로 칠했어요.")
+W("rules", o, "JSON 글자에 담을 수 있는 값은 여섯 가지뿐이에요. 큰따옴표로 감싼 문자열, 숫자, true와 false, 비어 있다는 뜻의 null, 대괄호 배열, 중괄호 객체예요. 배열과 객체 안에는 다시 이 여섯 가지가 들어가요. 키는 늘 큰따옴표로 감싼 글자예요. 왼쪽은 앞 장에서 찍은 JSON을 그대로 옮겨 왔어요. 1강에서 배운 값의 종류와 거의 같은데, undefined와 함수는 목록에 없어요. 그 둘이 어떻게 되는지는 두 장 뒤에서 봐요." + " 왼쪽 글자는 앞 장 출력을 그대로 옮기고 VS Code의 JSON 색으로 칠했어요.")
 
 # JS object literal vs JSON text
 o = [sec("vsobj")] + head(P2, "JS 객체는 코드, JSON은 글자라서 적는 규칙이 더 엄격해요")
@@ -784,7 +785,7 @@ o.append(box(3, con.left + 10, con.ry(2) + 2, ttw("[1,null,null]", 26) + 30, con
 o.append(tag(con.left, 608, "② 배열: 자리를 지키려고 null이 돼요 (NaN도 null)", RED, 3, 28, lead=False, w=con.w))
 o.append(lspot_off(4))
 o.append(caption("함수는 코드라서 글자로 못 보내요. 받는 쪽에서 다시 만들어 써요.", 760, 4))
-W("dropped", o, "JSON에 담을 수 있는 여섯 가지에 undefined와 함수는 없어요. 그래서 stringify는 객체에서 값이 undefined인 칸과 함수가 담긴 칸을 통째로 빼요. 오류는 나지 않아서 빠진 걸 모르고 넘어가기 쉬워요. 배열에서는 칸을 빼면 번호가 밀리니까 그 자리에 null을 넣어요. 67에서 본 NaN도 null이 돼요. 함수는 코드라서 글자로 보낼 수 없어요. 받는 쪽 프로그램에서 함수를 다시 만들어 써요." + REAL + PRET)
+W("dropped", o, "JSON에 담을 수 있는 여섯 가지에 undefined와 함수는 없어요. 그래서 stringify는 객체에서 값이 undefined인 칸과 함수가 담긴 칸을 통째로 빼요. 오류는 나지 않아서 빠진 걸 모르고 넘어가기 쉬워요. 배열에서는 칸을 빼면 번호가 밀리니까 그 자리에 null을 넣어요. 2강에서 본 NaN도 null이 돼요. 함수는 코드라서 글자로 보낼 수 없어요. 받는 쪽 프로그램에서 함수를 다시 만들어 써요." + REAL + PRET)
 
 # Python
 o = [sec("py")] + head(P2, "파이썬 딕셔너리를 찍은 모양은 JSON과 글자가 달라요")
@@ -802,7 +803,7 @@ def hl3(s, pairs):
 
 
 ROWSY = 236
-ROW3 = [("파이썬 print (15)", PYC, PYD["out"].strip(), [("'라떼'", RED, 1), ("True", RED, 2), ("None", RED, 3)]),
+ROW3 = [("파이썬 print (파이썬 프로그래밍 4강)", PYC, PYD["out"].strip(), [("'라떼'", RED, 1), ("True", RED, 2), ("None", RED, 3)]),
         ("Node가 찍은 객체", OBJ, JSL[0], [("'라떼'", RED, 1), ("true", GR, 2), ("null", GR, 3)]),
         ("JSON 글자", TXT, JSL[1], [('"라떼"', GR, 1), ("true", GR, 2), ("null", GR, 3)])]
 for k, (lab, col, line, marks) in enumerate(ROW3):
@@ -811,7 +812,7 @@ for k, (lab, col, line, marks) in enumerate(ROW3):
     o.append(p(f"position:absolute;left:96px;top:{y + 46}px;width:1728px;height:76px;box-sizing:border-box;border-radius:12px;background:#FFFFFF;border:2px solid {LINE};padding:0 24px;font-family:{MONO};font-size:32px;line-height:72px;color:{INK};white-space:nowrap", hl3(line, marks)))
 o.append(pybox(96, 720, 1100, PYJ["code"].strip().split("\n")[2:], "참고, 읽기만: 파이썬도 json 모듈로 같은 JSON을 만들어요", 24, [PYJ["out"].strip()], rise(4)))
 o.append(tag(1240, 800, "글자 따옴표, True, None을 JSON 약속대로 바꿔 줘요", PYC, 4, 26, lead=False, w=584))
-W("py", o, "15에서 배운 파이썬 딕셔너리를 print한 모양과 JSON을 비교해요. 파이썬은 글자를 작은따옴표로, 참을 대문자 True로, 빈 값을 None으로 찍어요. JSON은 큰따옴표, 소문자 true, null이에요. Node가 찍은 객체 모양도 JSON과 같지 않아요. 글자가 작은따옴표예요. 그래서 찍힌 모양을 복사해서 JSON 파일에 붙이면 안 되고, 꼭 stringify로 만든 글자를 써요. 파이썬에도 json이라는 모듈이 있어서 dumps로 같은 JSON 글자를 만들어요. 파이썬과 JS가 서로 데이터를 주고받을 수 있는 까닭이에요. 이 셀은 읽기만 해요." + " 파이썬 줄은 python3로, JS 줄은 Node.js v22.23.5로 실제로 실행한 출력이에요.")
+W("py", o, "파이썬 프로그래밍 4강에서 배운 딕셔너리를 print한 모양과 JSON을 비교해요. 파이썬은 글자를 작은따옴표로, 참을 대문자 True로, 빈 값을 None으로 찍어요. JSON은 큰따옴표, 소문자 true, null이에요. Node가 찍은 객체 모양도 JSON과 같지 않아요. 글자가 작은따옴표예요. 그래서 찍힌 모양을 복사해서 JSON 파일에 붙이면 안 되고, 꼭 stringify로 만든 글자를 써요. 파이썬에도 json이라는 모듈이 있어서 dumps로 같은 JSON 글자를 만들어요. 파이썬과 JS가 서로 데이터를 주고받을 수 있는 까닭이에요. 이 셀은 읽기만 해요." + " 파이썬 줄은 python3로, JS 줄은 Node.js v22.23.5로 실제로 실행한 출력이에요.")
 
 # =====================================================================================================================
 # Part 3: parse
@@ -833,7 +834,7 @@ o.append(p(f"position:absolute;left:96px;top:670px;font-family:{MONO};font-size:
 W("parse", o, "이번에는 거꾸로 JSON 글자를 객체로 되살려요. 서버나 파일에서 받은 글자라고 생각해요. JSON 안에 큰따옴표가 들어 있으니 코드에 적을 때는 바깥을 작은따옴표로 감쌌어요. Prettier도 이럴 때는 작은따옴표를 그대로 둬요. JSON.parse에 글자를 넣으면 객체가 돌아와요. 찍으면 Node가 객체 모양으로 보여 주고 typeof는 object예요. 이제 latte.price로 값을 꺼내 500을 더할 수 있어요." + REAL + PRET, ("p3", "parse로 되살리기"))
 
 # parse an array, then 70's filter and map
-o = [sec("parsearr")] + head(P3, "받은 배열도 parse하면 70의 filter, map을 그대로 써요")
+o = [sec("parsearr")] + head(P3, "받은 배열도 parse하면 5강의 filter, map을 그대로 써요")
 ed = eds("parsearr", 96, 200, 1728, 26)
 o.append(ed.html())
 con = Term(96, ed.top + ed.h + 30, 900, term_rows("parsearr"), 28)
@@ -844,10 +845,10 @@ o.append(ed.lsp(3, 6, 2, bar=GR))
 o.append(lspot_off(4))
 o.append(box(2, con.left + 10, con.ry(1) + 2, ttw("라떼", 28) + 30, con.ys[1][1] - 4, OBJ, 4, 8))
 SX = 1040
-o.append(p(f"position:absolute;left:{SX}px;top:{con.top + 10}px;font-size:28px;font-weight:700;color:{GRAY}", "70에서 배운 줄", rise(3)))
+o.append(p(f"position:absolute;left:{SX}px;top:{con.top + 10}px;font-size:28px;font-weight:700;color:{GRAY}", "5강에서 배운 줄", rise(3)))
 for k, (lab, col) in enumerate([("menus.length → 칸 수", IDX), ("menus[1].name → 객체 배열 꺼내기", OBJ), ("filter(…).map(…) → 고르고 뽑기", GR)]):
     o.append(p(f"position:absolute;left:{SX}px;top:{con.top + 70 + k * 70}px;font-family:{MONO};font-size:28px;font-weight:700;color:{col}", e(lab), rise(3) + DELAY(k * 80)))
-W("parsearr", o, "JSON 글자가 대괄호로 시작하면 parse한 결과는 배열이에요. 글자가 길어서 Prettier가 등호 뒤에서 줄을 나눴어요. 한 번 parse하고 나면 70에서 배운 것을 그대로 써요. length로 칸 수를 세고, menus[1].name처럼 객체 배열에서 꺼내고, filter로 5000원 이상만 고른 뒤 map으로 이름만 뽑아요. 받은 데이터를 다루는 일은 대부분 parse 한 줄 다음부터 70의 배열과 객체 다루기예요." + REAL + PRET)
+W("parsearr", o, "JSON 글자가 대괄호로 시작하면 parse한 결과는 배열이에요. 글자가 길어서 Prettier가 등호 뒤에서 줄을 나눴어요. 한 번 parse하고 나면 5강에서 배운 것을 그대로 써요. length로 칸 수를 세고, menus[1].name처럼 객체 배열에서 꺼내고, filter로 5000원 이상만 고른 뒤 map으로 이름만 뽑아요. 받은 데이터를 다루는 일은 대부분 parse 한 줄 다음부터 5강의 배열과 객체 다루기예요." + REAL + PRET)
 
 # =====================================================================================================================
 # Part 4: files
@@ -859,14 +860,14 @@ o.append(ed.html())
 o.append(ed.lsp(1, 0, bar=GRAY))
 o.append(ed.lsp(2, 2, bar=TXT))
 o.append(lspot_off(3))
-o.append(tag(96, ed.top + ed.h + 36, "require(\"fs\"): Node에 들어 있는 파일 도구 fs를 불러와요. 28의 import와 같은 일이에요", GRAY, 1, 26, lead=False, w=1240))
+o.append(tag(96, ed.top + ed.h + 36, "require(\"fs\"): Node에 들어 있는 파일 도구 fs를 불러와요. 파이썬 프로그래밍 17강의 import와 같은 일이에요", GRAY, 1, 26, lead=False, w=1240))
 con = Term(96, ed.top + ed.h + 110, 1240, term_rows("fswrite"), 28)
 o.append(con.html())
 o.append(explorer(1380, 196, 444, ["main.js", "menu.json"], new={"menu.json": rise(3)}))
 fj = fed("fswrite", "menu.json", 1380, 470, 444, 26)
 o.append(fj.html().replace('style="position:absolute;left:1380px', f'{rise(3)} style="position:absolute;left:1380px', 1))
 o.append(tag(1380, fj.top + fj.h + 40, "들여 쓴 JSON 글자가 그대로 파일에 들어갔어요", TXT, 3, 24, lead=False, w=444))
-W("fswrite", o, "JSON 글자를 파일에 저장해요. 첫 줄의 require는 Node에 들어 있는 파일 도구 fs를 불러오는 줄이에요. 28에서 파이썬 모듈을 import로 불러온 것과 같은 일이에요. fs.writeFileSync에 파일 이름과 글자를 넣으면 js-basics 폴더에 그 파일이 생겨요. 글자는 stringify에 null과 2를 넣어 사람이 읽기 좋게 만들었어요. 실행하면 VS Code 왼쪽 목록에 menu.json이 생기고, 열어 보면 들여 쓴 JSON이 들어 있어요. 같은 이름 파일이 이미 있으면 새 내용으로 덮어써요." + REAL + PRET + " 파일 목록과 menu.json 창은 실행 뒤 폴더에 생긴 파일로 그린 그림이에요.", ("p4", "파일에 저장하고 읽기"))
+W("fswrite", o, "JSON 글자를 파일에 저장해요. 첫 줄의 require는 Node에 들어 있는 파일 도구 fs를 불러오는 줄이에요. 파이썬 프로그래밍 17강에서 파이썬 모듈을 import로 불러온 것과 같은 일이에요. fs.writeFileSync에 파일 이름과 글자를 넣으면 js-basics 폴더에 그 파일이 생겨요. 글자는 stringify에 null과 2를 넣어 사람이 읽기 좋게 만들었어요. 실행하면 VS Code 왼쪽 목록에 menu.json이 생기고, 열어 보면 들여 쓴 JSON이 들어 있어요. 같은 이름 파일이 이미 있으면 새 내용으로 덮어써요." + REAL + PRET + " 파일 목록과 menu.json 창은 실행 뒤 폴더에 생긴 파일로 그린 그림이에요.", ("p4", "파일에 저장하고 읽기"))
 
 o = [sec("fsread")] + head(P4, "fs.readFileSync는 글자를 돌려줘요. 그래서 parse해요")
 fj = fed("fsread", "menu.json", 96, 196, 520, 26, after=False)
@@ -874,7 +875,7 @@ o.append(fj.html())
 ed = eds("fsread", 656, 196, 1168, 28)
 o.append(ed.html())
 o.append(ed.ringw(1, 1, 'const text = fs.readFileSync("menu.json", ', '"utf8"', OR))
-o.append(tag(656, ed.top + ed.h + 36, "\"utf8\": 글자로 읽으라는 뜻이에요 (54의 UTF-8)", OR, 1, 26, lead=False))
+o.append(tag(656, ed.top + ed.h + 36, "\"utf8\": 글자로 읽으라는 뜻이에요 (HTML과 CSS 1강의 UTF-8)", OR, 1, 26, lead=False))
 con = Term(656, ed.top + ed.h + 100, 1168, term_rows("fsread"), 28)
 o.append(con.html())
 o.append(ed.lsp(2, 2))
@@ -886,7 +887,7 @@ o.append(arrow(96 + 260, fj.top + fj.h + 30, 96 + 260, fj.top + fj.h + 150, TXT,
 o.append(strip(96, fj.top + fj.h + 170, 520, "파일 → 글자 (text)", 26, rise(2)))
 o.append(arrow(96 + 260, fj.top + fj.h + 250, 96 + 260, fj.top + fj.h + 330, OBJ, 3))
 o.append(p(f"position:absolute;left:96px;top:{fj.top + fj.h + 350}px;width:520px;height:66px;box-sizing:border-box;border:3px solid {OBJ};border-radius:12px;background:#FFFFFF;font-family:{MONO};font-size:26px;font-weight:700;line-height:60px;padding-left:22px;color:{OBJ}", "parse → 객체 (menu)", rise(3)))
-W("fsread", o, "앞에서 저장한 menu.json을 읽어요. fs.readFileSync에 파일 이름과 utf8을 넣으면 파일 내용을 글자로 돌려줘요. utf8은 54에서 본 UTF-8, 글자를 숫자로 저장하는 방식이에요. 이걸 빼면 글자가 아니라 숫자 덩어리가 돌아와요. typeof로 물으면 string이에요. 파일에서 읽은 건 늘 글자라서 JSON.parse로 객체로 되살린 다음에 menu.name처럼 꺼내요. 저장은 stringify 다음 writeFileSync, 읽기는 readFileSync 다음 parse예요." + REAL + PRET)
+W("fsread", o, "앞에서 저장한 menu.json을 읽어요. fs.readFileSync에 파일 이름과 utf8을 넣으면 파일 내용을 글자로 돌려줘요. utf8은 HTML과 CSS 1강에서 본 UTF-8, 글자를 숫자로 저장하는 방식이에요. 이걸 빼면 글자가 아니라 숫자 덩어리가 돌아와요. typeof로 물으면 string이에요. 파일에서 읽은 건 늘 글자라서 JSON.parse로 객체로 되살린 다음에 menu.name처럼 꺼내요. 저장은 stringify 다음 writeFileSync, 읽기는 readFileSync 다음 parse예요." + REAL + PRET)
 
 # =====================================================================================================================
 # Part 5: errors
@@ -902,25 +903,27 @@ o.append(lspot_off(3))
 o.append(box(1, con.left + 10, con.ry(0) + 2, 220, con.ys[0][1] * 2 - 4, RED, 4, 8))
 o.append(box(2, con.left + 10, con.ry(2) + 2, 220, con.ys[2][1] - 4, GR, 4, 8))
 o.append(f'<div{rise(3)} style="position:absolute;left:96px;top:{con.top + con.h + 70}px;width:1728px;display:flex;flex-direction:column;gap:16px">'
-         + p(f"font-size:32px;font-weight:700;line-height:1.45;color:{INK};word-break:keep-all", f'text는 <span style="color:{TXT}">글자</span>라서 price라는 키가 없어요. 없는 키는 70에서 본 대로 undefined, 거기에 500을 더하면 NaN이에요.')
+         + p(f"font-size:32px;font-weight:700;line-height:1.45;color:{INK};word-break:keep-all", f'text는 <span style="color:{TXT}">글자</span>라서 price라는 키가 없어요. 없는 키는 5강에서 본 대로 undefined, 거기에 500을 더하면 NaN이에요.')
          + p(f"font-size:32px;font-weight:700;line-height:1.45;color:{GR};word-break:keep-all", "받은 글자는 먼저 JSON.parse로 객체로 바꾸고 꺼내요.") + '</div>')
-W("e-noparse", o, "가장 자주 하는 실수예요. 파일이나 서버에서 받은 건 글자예요. 글자에 점을 찍고 price를 꺼내면 오류 없이 undefined가 나와요. 글자에는 price라는 칸이 없으니까요. 70에서 없는 키를 꺼내면 undefined라고 배웠어요. 거기에 500을 더하면 67에서 본 NaN이 돼요. 오류가 안 나서 한참 뒤에야 알아채요. undefined가 보이면 그 값이 글자인지 typeof로 확인하고, 글자라면 JSON.parse부터 해요. 4번 줄처럼 parse한 다음 꺼내면 5500이 나와요." + REAL + PRET)
+W("e-noparse", o, "가장 자주 하는 실수예요. 파일이나 서버에서 받은 건 글자예요. 글자에 점을 찍고 price를 꺼내면 오류 없이 undefined가 나와요. 글자에는 price라는 칸이 없으니까요. 5강에서 없는 키를 꺼내면 undefined라고 배웠어요. 거기에 500을 더하면 2강에서 본 NaN이 돼요. 오류가 안 나서 한참 뒤에야 알아채요. undefined가 보이면 그 값이 글자인지 typeof로 확인하고, 글자라면 JSON.parse부터 해요. 4번 줄처럼 parse한 다음 꺼내면 5500이 나와요." + REAL + PRET)
 
 o = [sec("e-quote")] + head(P5, "JSON 안의 작은따옴표는 SyntaxError예요", RED)
 ed = eds("equote", 96, 196, 1728, 30)
 o.append(ed.html())
 o.append(ed.ringw(1, 0, 'const text = "{', "'name'", RED))
-con = Term(96, ed.top + ed.h + 24, 1240, term_rows("equote"), 22, lh=1.4)
+con = Term(96, ed.top + ed.h + 24, 1240, term_rows("equote", keep="main.js:"), 22, lh=1.4)
 o.append(con.html())
 ER = len(con.rows) - 1
 o.append(box(2, con.left + 10, con.ly(ER, 0) - 4, 560, con.lh * 3 + 8, RED, 4, 8))
 o.append(underline(2, con.lx(ER, 4, ""), con.lx(ER, 4, "SyntaxError: Expected property name or '}'"), con.ly(ER, 4) + con.lh, RED, 4))
+AT = "    at Object.<anonymous> (/Users/haneul/js-basics/"
+o.append(underline(3, con.lx(ER, 6, AT), con.lx(ER, 6, AT + "main.js:2"), con.ly(ER, 6) + con.lh, RED, 4))
 RX = 1380
 o.append(note(RX, 470, 444, e("<anonymous_script>:1은 parse에 넣은 JSON 글자 첫 줄이에요. ^가 막힌 글자를 가리켜요."), RED, 26, fade(2)))
 o.append(note(RX, 610, 444, "position 1: 0부터 세서 1번 글자, 작은따옴표에서 멈췄어요. main.js:2가 parse한 줄이에요.", RED, 26, fade(3)))
 o.append(f'<div{rise(4)} style="position:absolute;left:{RX}px;top:{con.top + con.h - 96}px;width:444px">' + p(f"font-size:28px;font-weight:700;color:{INK}", "고치기")
          + p(f"font-family:{MONO};font-size:26px;font-weight:700;color:{GR};margin-top:8px;white-space:nowrap", e("'{\"name\": \"라떼\"}'")) + '</div>')
-W("e-quote", o, "JSON 글자 안에 작은따옴표를 쓰면 parse가 SyntaxError를 내고 멈춰요. JSON은 큰따옴표만 받아요. 이번 오류는 맨 위 세 줄이 main.js가 아니라 parse에 넣은 JSON 글자를 보여 줘요. anonymous_script 1은 그 글자의 첫 줄이라는 뜻이고, ^가 막힌 글자 아래에 있어요. SyntaxError 줄의 position 1은 0부터 세서 1번 글자, 바로 작은따옴표에서 멈췄다는 뜻이에요. 우리 코드의 몇 번 줄인지는 main.js:2가 적힌 줄에서 봐요. 고칠 때는 JSON 안을 큰따옴표로 바꾸고 바깥을 작은따옴표로 감싸요." + REAL + PRET + FOLD)
+W("e-quote", o, "JSON 글자 안에 작은따옴표를 쓰면 parse가 SyntaxError를 내고 멈춰요. JSON은 큰따옴표만 받아요. 이번 오류는 맨 위 세 줄이 main.js가 아니라 parse에 넣은 JSON 글자를 보여 줘요. anonymous_script 1은 그 글자의 첫 줄이라는 뜻이고, ^가 막힌 글자 아래에 있어요. SyntaxError 줄의 position 1은 0부터 세서 1번 글자, 바로 작은따옴표에서 멈췄다는 뜻이에요. 우리 코드의 몇 번 줄인지는 그 아래 at 줄 끝의 main.js:2에서 봐요. 고칠 때는 JSON 안을 큰따옴표로 바꾸고 바깥을 작은따옴표로 감싸요." + REAL + PRET + " main.js:2 아래의 회색 at 줄 일곱 개(Node 안쪽 기록)는 한 줄로 줄였어요.")
 
 o = [sec("e-comma")] + head(P5, "맨 끝 쉼표 하나로도 parse가 멈춰요", RED)
 ed = eds("ecomma", 96, 196, 1728, 30)
@@ -983,7 +986,9 @@ o.append(lspot_off(3))
 o.append(p(f"position:absolute;left:1096px;top:{con.top + con.h + 60}px;font-size:28px;font-weight:700;color:{GRAY}", "합계"))
 o.append(p(f"position:absolute;left:1096px;top:{con.top + con.h + 100}px;font-family:{MONO};font-size:96px;font-weight:700;color:{GR}", "29000", ' id="sum"' + COUNT(3)))
 o.append(tag(1096, con.top + con.h + 260, "5000 × 2 + 5500 + 4500 × 3", GRAY, 3, 28, lead=False, mono=True))
-W("x-api", o, "카페 주문 서버가 오늘 주문 목록을 JSON으로 보내 줬다고 해요. 서버에서 직접 받는 방법은 브라우저 수업에서 배우니까, 오늘은 받은 글자를 orders.json 파일로 둔다고 치고 읽어요. 읽은 글자를 parse하면 shop 키와 orders 배열이 든 객체예요. 객체 안의 배열은 data.orders로 꺼내고, 68의 for...of로 돌면서 가격 곱하기 개수를 더해요. 서버가 주는 데이터는 대부분 이렇게 객체 안에 배열이 든 모양이에요. parse 한 줄 다음은 70에서 배운 대로예요." + REAL + PRET)
+o.append(f'<div style="position:absolute;left:1096px;top:890px;width:728px;height:127px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE}"></div>')
+o.append(note(1128, 914, 664, "먼저 js-basics에 orders.json을 만들고 왼쪽 위 내용을 붙여 넣어요. 파일이 없으면 22쪽의 ENOENT 오류가 나요.", INK, 26))
+W("x-api", o, "카페 주문 서버가 오늘 주문 목록을 JSON으로 보내 줬다고 해요. 서버에서 직접 받는 방법은 React 13강에서 배우니까, 오늘은 받은 글자를 orders.json 파일로 둔다고 치고 읽어요. 이 파일은 코드가 만들어 주지 않아요. js-basics에 orders.json을 먼저 만들고 왼쪽 위 내용을 붙여 넣은 다음 실행해요. 읽은 글자를 parse하면 shop 키와 orders 배열이 든 객체예요. 객체 안의 배열은 data.orders로 꺼내고, 5강의 for...of로 돌면서 가격 곱하기 개수를 더해요. 서버가 주는 데이터는 대부분 이렇게 객체 안에 배열이 든 모양이에요. parse 한 줄 다음은 5강에서 배운 대로예요." + REAL + PRET)
 
 o = [sec("x-settings")] + head(P6, "설정 파일을 읽고 고쳐서 다시 저장해요", GR)
 ed = eds("xsettings", 96, 196, 1728, 26)
@@ -991,7 +996,7 @@ o.append(ed.html())
 BY = ed.top + ed.h + 36
 b0 = fed("xsettings", "config.json", 96, BY + 46, 560, 26, after=False)
 b1 = fed("xsettings", "config.json", 696, BY + 46, 560, 26, after=True, raw_html={3: jsonsyn('  "closeHour": ').replace("", "") + f'<span{MARK(3)} style="color:{JS["num"]};background:#1F8A4C66;border-radius:4px">21</span>' + jsonsyn(",")})
-o.append(p(f"position:absolute;left:96px;top:{BY}px;font-size:26px;font-weight:700;color:{GRAY}", "실행 전"))
+o.append(p(f"position:absolute;left:96px;top:{BY}px;font-size:26px;font-weight:700;color:{GRAY}", "실행 전: config.json을 먼저 만들어요"))
 o.append(p(f"position:absolute;left:696px;top:{BY}px;font-size:26px;font-weight:700;color:{GR}", "실행 뒤", rise(3)))
 o.append(b0.html())
 o.append(b1.html().replace('style="position:absolute;left:696px', f'{rise(3)} style="position:absolute;left:696px', 1))
@@ -1000,8 +1005,8 @@ o.append(con.html())
 o.append(ed.lsp(1, 1, 2))
 o.append(ed.lsp(2, 3, 2, bar=GR))
 o.append(lspot_off(3))
-o.append(note(1296, con.top + con.h + 30, 528, "VS Code의 settings.json, 54의 launch.json도 JSON 파일이에요.", INK, 26, rise(4)))
-W("x-settings", o, "가게 설정을 config.json에 두고 프로그램이 읽어 써요. 영업 시간을 코드에 적지 않고 파일에 두면 코드를 고치지 않고도 바꿀 수 있어요. 읽어서 parse하면 객체이니 70에서 배운 대로 config.closeHour에 21을 넣어 바꾸고, 다시 stringify해서 같은 이름으로 저장해요. 실행 뒤 파일을 열면 closeHour만 21로 바뀌었어요. 다른 줄은 그대로예요. 54에서 만든 launch.json과 Prettier 설정을 넣은 VS Code의 settings.json도 이런 JSON 파일이에요." + REAL + PRET)
+o.append(note(96, 946, 1160, "VS Code의 settings.json과 launch.json은 주석도 적을 수 있는 JSON 모양(jsonc)이에요. JSON.parse로 읽을 파일에는 주석을 넣지 않아요.", INK, 26, rise(4)))
+W("x-settings", o, "가게 설정을 config.json에 두고 프로그램이 읽어 써요. 이 파일도 먼저 만들어요. 실행 전이라고 적힌 내용을 js-basics의 config.json에 붙여 넣어요. 영업 시간을 코드에 적지 않고 파일에 두면 코드를 고치지 않고도 바꿀 수 있어요. 읽어서 parse하면 객체이니 5강에서 배운 대로 config.closeHour에 21을 넣어 바꾸고, 다시 stringify해서 같은 이름으로 저장해요. 실행 뒤 파일을 열면 closeHour만 21로 바뀌었어요. 다른 줄은 그대로예요. HTML과 CSS 1강에서 만든 launch.json과 Prettier 설정을 넣은 VS Code의 settings.json도 비슷하게 생겼어요. 이 두 파일은 VS Code가 읽는 jsonc라서 주석을 적어도 돼요. JSON.parse는 주석을 만나면 오류를 내니 config.json에는 적지 않아요." + REAL + PRET)
 
 o = [sec("x-cart")] + head(P6, "장바구니를 파일에 두면 프로그램을 껐다 켜도 남아요", GR)
 ed = eds("xcart", 96, 196, 1120, 26)
@@ -1018,7 +1023,7 @@ o.append(box(5, con.left + 10, con.ry(2) + 2, con.w - 20, con.ys[2][1] - 4, GR, 
 cj = fed("xcart", "cart.json", 96, ed.top + ed.h + 150, 1120, 24)
 o.append(cj.html().replace('style="position:absolute;left:96px', f'{rise(5)} style="position:absolute;left:96px', 1))
 o.append(tag(1256, con.top + con.h + 50, "두 번 실행했더니 라떼가 두 개예요. 첫 번째 라떼가 파일에 남아 있었어요", GR, 5, 26, lead=False, w=568))
-W("x-cart", o, "70의 장바구니는 프로그램이 끝나면 사라졌어요. 이번에는 cart.json에 저장해요. 시작할 때 fs.existsSync로 파일이 있는지 물어서, 있으면 읽어 parse하고 없으면 빈 배열로 시작해요. existsSync는 파일이 있으면 true를 돌려줘요. 라떼를 하나 push하고 다시 stringify해서 저장해요. node main.js를 두 번 치면 처음에는 1개, 두 번째에는 2개가 나와요. 첫 번째 실행이 남긴 파일을 두 번째 실행이 읽었기 때문이에요. 32에서 본 데이터베이스처럼 끄고 켜도 남는 저장 공간을 파일로 만든 거예요." + REAL + PRET + " 아래 cart.json은 두 번 실행한 뒤 폴더에 남은 파일 그대로예요.")
+W("x-cart", o, "5강의 장바구니는 프로그램이 끝나면 사라졌어요. 이번에는 cart.json에 저장해요. 시작할 때 fs.existsSync로 파일이 있는지 물어서, 있으면 읽어 parse하고 없으면 빈 배열로 시작해요. existsSync는 파일이 있으면 true를 돌려줘요. 라떼를 하나 push하고 다시 stringify해서 저장해요. node main.js를 두 번 치면 처음에는 1개, 두 번째에는 2개가 나와요. 첫 번째 실행이 남긴 파일을 두 번째 실행이 읽었기 때문이에요. Docker와 데이터베이스 4강에서 본 데이터베이스처럼 끄고 켜도 남는 저장 공간을 파일로 만든 거예요." + REAL + PRET + " 아래 cart.json은 두 번 실행한 뒤 폴더에 남은 파일 그대로예요.")
 
 
 # =====================================================================================================================
@@ -1032,7 +1037,7 @@ TR = [("Cannot find module", "js-basics가 아닌 폴더에서 실행했어요",
       ("Expected double-quoted property name", "JSON 맨 끝에 쉼표가 남았어요", "끝 쉼표를 지워요"),
       ('"[object Object]" is not valid JSON', "이미 객체인 값을 parse했어요", "parse 없이 그대로 써요"),
       ("Unexpected end of JSON input", "빈 글자를 parse했어요 (빈 파일)", "파일에 내용이 있는지 열어 봐요"),
-      ("ENOENT: no such file or directory", "파일 이름이 틀렸거나 다른 폴더예요", "철자와 터미널 폴더를 봐요"),
+      ("ENOENT: no such file or directory", "아직 안 만들었거나 이름, 폴더가 틀렸어요", "파일 목록과 철자, 폴더를 봐요"),
       ("저장한 파일에 칸이 없어요", "값이 undefined나 함수였어요", "여섯 가지 값만 담겨요")]
 o.append(p(f"position:absolute;left:96px;top:196px;font-size:26px;font-weight:700;color:{GRAY}", "보이는 것"))
 o.append(p(f"position:absolute;left:800px;top:196px;font-size:26px;font-weight:700;color:{GRAY}", "까닭"))
@@ -1045,7 +1050,7 @@ for k, (a, b, c) in enumerate(TR):
                  + p(f"width:560px;box-sizing:border-box;padding-right:24px;font-size:26px;line-height:1.4;color:{SUB}", e(b))
                  + p(f"flex:1;font-size:26px;line-height:1.4;font-weight:700;color:{GR}", e(c)) + '</div>')
 o.append(f'<div{STAGGER(1, 60)} style="position:absolute;left:96px;top:244px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-W("trouble", o, "막혔을 때 보는 표예요. [object Object]가 보이면 객체를 글자에 그대로 붙인 거예요. 받은 값에서 undefined나 NaN이 나오면 parse를 빼먹었는지 봐요. parse 오류는 대부분 JSON 글자의 따옴표와 끝 쉼표 때문이에요. Unexpected end of JSON input은 빈 글자를 parse했다는 뜻이라 파일이 비어 있지 않은지 열어 봐요. ENOENT는 파일 이름이나 터미널 폴더를 확인해요. 저장한 파일에 칸이 빠졌다면 그 값이 undefined나 함수였어요.", ("end", "정리"))
+W("trouble", o, "막혔을 때 보는 표예요. [object Object]가 보이면 객체를 글자에 그대로 붙인 거예요. 받은 값에서 undefined나 NaN이 나오면 parse를 빼먹었는지 봐요. parse 오류는 대부분 JSON 글자의 따옴표와 끝 쉼표 때문이에요. Unexpected end of JSON input은 빈 글자를 parse했다는 뜻이라 파일이 비어 있지 않은지 열어 봐요. ENOENT는 읽을 파일을 만들어 뒀는지, 파일 이름과 터미널 폴더가 맞는지 확인해요. 저장한 파일에 칸이 빠졌다면 그 값이 undefined나 함수였어요.", ("end", "정리"))
 
 o = [sec("recap")] + head("정리", "이럴 때 이걸 써요")
 RC = [("객체, 배열을 글자로 바꿀 때", "JSON.stringify(값)", TXT),
@@ -1062,8 +1067,8 @@ for k, (when, code, c) in enumerate(RC):
 o.append(f'<div{STAGGER(1, 70)} style="position:absolute;left:96px;top:200px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
 o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:830px;width:1728px;height:130px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:28px;padding:0 36px">'
          + p(f"font-size:28px;font-weight:700;color:{WEB};white-space:nowrap", "이어서")
-         + p(f"font-size:28px;line-height:1.45;color:{INK}", "저장은 stringify 다음 writeFileSync, 읽기는 readFileSync 다음 parse예요. 브라우저 수업에서는 서버에서 JSON을 받아 와요.") + '</div>')
-W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 객체와 배열을 글자로 바꿀 때는 stringify, 사람이 열어 볼 파일이면 null과 2를 더 넣어요. 받은 JSON 글자는 parse로 객체로 되살려요. 파일은 writeFileSync로 쓰고 readFileSync로 utf8을 넣어 읽어요. 순서만 기억하면 돼요. 저장은 stringify 다음 writeFileSync, 읽기는 readFileSync 다음 parse예요. 브라우저 수업에서는 서버에서 JSON을 받아 와요. 받은 다음은 오늘과 같아요.")
+         + p(f"font-size:28px;line-height:1.45;color:{INK}", "저장은 stringify 다음 writeFileSync, 읽기는 readFileSync 다음 parse예요. 서버에서 JSON을 받아 오는 법은 React 13강에서 배워요.") + '</div>')
+W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 객체와 배열을 글자로 바꿀 때는 stringify, 사람이 열어 볼 파일이면 null과 2를 더 넣어요. 받은 JSON 글자는 parse로 객체로 되살려요. 파일은 writeFileSync로 쓰고 readFileSync로 utf8을 넣어 읽어요. 순서만 기억하면 돼요. 저장은 stringify 다음 writeFileSync, 읽기는 readFileSync 다음 parse예요. 서버에서 JSON을 받아 오는 법은 React 13강에서 배워요. 받은 다음은 오늘과 같아요.")
 
 o = [sec("cheatsheet", bg="#FFFFFF")] + head("한 장 요약", "JSON과 파일에서 자주 쓰는 줄")
 CA = [("글자로", "JSON.stringify(latte)"), ("들여 쓰기", "JSON.stringify(latte, null, 2)"), ("객체로", "JSON.parse(text)"), ("종류 묻기", "typeof text"),
@@ -1124,7 +1129,7 @@ for i, (ic, c, h, a, b) in enumerate(PARTS):
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page.get("setup", 0)}쪽은 준비, {page.get("trouble", 0)}–{page.get("cheatsheet", 0)}쪽은 막힐 때와 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + "\n<aside>" + e("1파트에서 객체를 JSON 글자로 바꾸는 stringify를 처음 써요. 2파트는 배열, 들여 쓰기, JSON에 담기는 값 여섯 가지와 빠지는 값, 파이썬과 비교예요. 3파트는 글자를 객체로 되살리는 parse, 4파트는 JSON을 파일에 저장하고 읽는 fs예요. 5파트는 parse를 빼먹거나 따옴표, 끝 쉼표, 파일 이름 때문에 나는 오류들이고, 6파트는 주문 목록 합계, 설정 파일 고치기, 껐다 켜도 남는 장바구니예요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-03T06:00:00Z"}, "lists": "js", "title": "JS 7: JSON으로 데이터 저장하고 주고받기", "order": ORDER, "sections": SECTIONS,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-03T06:00:00Z"}, "lists": "js", "title": "JSON 다루기", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

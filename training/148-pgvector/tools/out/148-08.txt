@@ -1,0 +1,1 @@
+`psycopg.errors.UndefinedFunction: operator does not exist: vector <=> double precision[]`

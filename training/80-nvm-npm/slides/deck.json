@@ -5,7 +5,7 @@
     "at": "2026-12-07T15:00:00Z"
   },
   "lists": "js",
-  "title": "React 1: nvm과 npm, Node 버전 고르고 패키지 받기",
+  "title": "Node.js와 npm 설치",
   "order": [
     "cover",
     "toc",

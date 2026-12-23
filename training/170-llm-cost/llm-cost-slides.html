@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>비용과 토큰</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>section{position:relative;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+[data-pdf="hide"]{visibility:hidden}
+section *{box-sizing:border-box}
+p,h1,h2,h3,ul,ol{margin:0}
+h1{font-size:96px;font-weight:600;line-height:1.1} h2{font-size:64px;font-weight:600;line-height:1.15} h3{font-size:44px;font-weight:600;line-height:1.2} p{font-size:32px;line-height:1.4}
+x-icon,x-shape{display:block;flex:none}
+x-icon svg,x-shape svg{display:block;width:100%;height:100%}
+x-shape[kind=ellipse]{border-radius:50%}
+table{border-collapse:collapse;width:100%}
+td,th{padding:0.35em 0.6em;text-align:left;border-bottom:1px solid #ccc;vertical-align:top}
+aside{display:none}
+.cp-cover{position:absolute;bottom:52px;font:400 20px/1.5 'Noto Sans KR',Arial,sans-serif;letter-spacing:0;white-space:pre;pointer-events:none}
+html,body{margin:0;height:100%;background:#E9E7E1;transition:background .3s;overflow:hidden;font-family:'Noto Sans KR',Arial,sans-serif}
+#pl-stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;overflow:hidden;background:#F6F5F1}
+#pl-stage>section{position:absolute;left:0;top:0;visibility:hidden}
+#pl-stage>section.on{visibility:visible}
+#pl-cp{position:absolute;right:28px;bottom:16px;z-index:40;margin:0;font:400 15px/1.4 'Noto Sans KR',Arial,sans-serif;white-space:nowrap;pointer-events:none;color:rgba(29,35,48,.5)}
+#pl-cp.dark{color:rgba(246,245,241,.5)}
+#pl-cp.off{display:none}
+#pl-cp.chip{padding:2px 10px;border-radius:7px;background:var(--cpbg);right:18px;bottom:14px}
+[data-build-in]{transition:opacity .45s ease,transform .45s ease}
+.pending{opacity:0!important}
+.pending.rise{transform:translateY(40px)!important}
+.pending.pop{transform:scale(.85)!important}
+.hint{position:fixed;top:50%;width:56px;height:56px;margin-top:-28px;padding:0;border:0;border-radius:50%;background:rgba(14,17,23,.6);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity .2s,background .2s}
+.hint svg{display:block;width:24px;height:24px}
+#pl-hl{left:20px}
+#pl-hr{right:20px}
+body.ui .hint{opacity:.7}
+body.ui .hint:hover{opacity:1;background:rgba(14,17,23,.85)}
+#pl-rotate{display:none;position:fixed;left:16px;right:16px;top:16px;padding:12px 16px;border-radius:12px;background:rgba(14,17,23,.88);color:#FFFFFF;font-size:15px;line-height:1.5;text-align:center}
+@media (orientation:portrait) and (max-width:900px){#pl-rotate{display:block}.hint{display:none}}
+#pl-copy{position:fixed;display:none;width:34px;height:34px;padding:0;align-items:center;justify-content:center;border:1px solid #C9CED8;border-radius:8px;background:rgba(255,255,255,.94);color:#4A5263;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:background .15s,color .15s,border-color .15s}
+#pl-copy:hover{background:#FFFFFF;color:#1D2330;border-color:#8C94A4}
+#pl-copy svg{display:block;width:var(--ic,18px);height:var(--ic,18px);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#pl-copy .ok{display:none}
+#pl-copy.done{background:#1F8A4C;border-color:#1F8A4C;color:#FFFFFF}
+#pl-copy.done .cp{display:none}
+#pl-copy.done .ok{display:block}
+#pl-copy[data-tip]:hover::after{content:attr(data-tip);position:absolute;right:0;top:calc(100% + 8px);white-space:nowrap;padding:6px 10px;border-radius:8px;background:#FFFFFF;color:#1D2330;font:500 14px 'Noto Sans KR',Arial,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.25);pointer-events:none}
+#pl-toast{position:fixed;left:50%;top:24px;transform:translateX(-50%);padding:10px 20px;border-radius:10px;background:rgba(14,17,23,.9);color:#FFFFFF;font-size:18px;opacity:0;transition:opacity .2s;pointer-events:none}
+#pl-toast.show{opacity:1}
+#pl-bar{position:fixed;z-index:100;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:6px;border-radius:14px;color:#E6E9EF;font-size:15px;background:rgba(14,17,23,.88);box-shadow:0 4px 18px rgba(0,0,0,.25);opacity:0;transition:opacity .2s}
+body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
+#pl-bar button{position:relative;height:40px;min-width:40px;display:flex;align-items:center;justify-content:center;background:transparent;color:#E6E9EF;border:0;border-radius:10px;padding:0 8px;font:inherit;cursor:pointer}
+#pl-bar button:hover{background:#2C3340}
+#pl-bar button.on{background:#5A3BB8}
+#pl-bar svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#pl-bar .sep{width:1px;height:24px;margin:0 6px;background:#3A4250}
+#pl-count{font-variant-numeric:tabular-nums;white-space:nowrap;padding:0 10px!important}
+#pl-go{display:none;width:64px;height:32px;margin:0 4px;background:#252B36;color:#E6E9EF;border:1px solid #5A6475;border-radius:8px;padding:0 8px;font:inherit;text-align:center}
+#pl-bar.jump #pl-go{display:block}
+#pl-bar.jump #pl-count{display:none}
+#pl-anim .slash{display:none}
+#pl-anim.on .slash{display:inline}
+#pl-bar button[data-tip]:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);white-space:nowrap;padding:6px 10px;border-radius:8px;background:#FFFFFF;color:#1D2330;font-size:14px;font-weight:500;box-shadow:0 2px 8px rgba(0,0,0,.25);pointer-events:none}
+#pl-help{position:fixed;z-index:100;left:50%;bottom:76px;transform:translateX(-50%);display:none;padding:16px 20px;border-radius:12px;background:#FFFFFF;color:#1D2330;font-size:16px;line-height:1.5;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+#pl-help.show{display:block}
+#pl-help table{border-collapse:collapse}
+#pl-help td{padding:4px 10px;border:0}
+#pl-help td:first-child{text-align:right;white-space:nowrap}
+#pl-help kbd{display:inline-block;min-width:26px;padding:1px 7px;border:1px solid #C9CED8;border-bottom-width:2px;border-radius:6px;background:#F6F5F1;font:500 14px 'JetBrains Mono',monospace;text-align:center}
+#pl-help p{margin:10px 0 0;font-size:14px;color:#6A7180}
+#pl-notes{position:fixed;z-index:100;right:92px;bottom:80px;max-height:calc(100vh - 96px);width:min(460px,calc(100vw - 184px));display:none;flex-direction:column;border-radius:14px;background:#FFFFFF;color:#1D2330;box-shadow:0 8px 30px rgba(0,0,0,.3);overflow:hidden}
+#pl-notes.show{display:flex}
+#pl-notes .nin{flex:1;min-height:0;display:flex;flex-direction:column}
+#pl-notes .nh{display:flex;align-items:flex-start;gap:10px;padding:16px 18px 14px;border-bottom:1px solid #ECEAE4;cursor:grab;touch-action:none;user-select:none}
+#pl-notes .grip{flex:none;width:12px;height:20px;margin:1px -2px 0 -6px;fill:#B8BDC7}
+#pl-notes .nh:hover .grip{fill:#6A7180}
+#pl-notes.moving,#pl-notes.moving *{cursor:grabbing!important;user-select:none}
+#pl-notes.moving{box-shadow:0 14px 44px rgba(0,0,0,.38)}
+#pl-notes .rz{position:absolute;z-index:2;touch-action:none}
+#pl-notes .rz[data-d=n]{left:14px;right:14px;top:0;height:7px;cursor:ns-resize}
+#pl-notes .rz[data-d=s]{left:14px;right:14px;bottom:0;height:7px;cursor:ns-resize}
+#pl-notes .rz[data-d=e]{top:14px;bottom:14px;right:0;width:7px;cursor:ew-resize}
+#pl-notes .rz[data-d=w]{top:14px;bottom:14px;left:0;width:7px;cursor:ew-resize}
+#pl-notes .rz[data-d=nw]{left:0;top:0;width:16px;height:16px;cursor:nwse-resize}
+#pl-notes .rz[data-d=ne]{right:0;top:0;width:16px;height:16px;cursor:nesw-resize}
+#pl-notes .rz[data-d=sw]{left:0;bottom:0;width:16px;height:16px;cursor:nesw-resize}
+#pl-notes .rz[data-d=se]{right:0;bottom:0;width:22px;height:22px;cursor:nwse-resize;--g:#B8BDC7;background:linear-gradient(135deg,transparent 40%,var(--g) 40%,var(--g) 47%,transparent 47%,transparent 60%,var(--g) 60%,var(--g) 67%,transparent 67%) 0 0/16px 16px no-repeat}
+#pl-notes .rz[data-d=se]:hover,#pl-notes.moving .rz[data-d=se]{--g:#6A7180}
+#pl-notes .nh-t{flex:1;min-width:0}
+#pl-notes .nh-k{font-size:13px;font-weight:500;color:#6A7180;letter-spacing:.02em}
+#pl-notes .nh-h{margin-top:2px;font-size:19px;font-weight:700;line-height:1.35}
+#pl-notes .nx{flex:none;width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:#6A7180;font-size:22px;line-height:1;cursor:pointer}
+#pl-notes .nx:hover{background:#F0EEE8;color:#1D2330}
+#pl-notes .nb{flex:1;overflow:auto;padding:16px 18px 18px}
+#pl-notes .lead{margin:0 0 14px;padding-left:12px;border-left:4px solid #5A3BB8;font-size:19px;font-weight:700;line-height:1.55;text-wrap:pretty}
+#pl-notes ul{margin:0;padding:0;list-style:none}
+#pl-notes li{position:relative;margin:0 0 10px;padding-left:18px;font-size:17px;line-height:1.65;text-wrap:pretty}
+#pl-notes li::before{content:'';position:absolute;left:3px;top:.72em;width:6px;height:6px;border-radius:50%;background:#B8BDC7}
+#pl-notes code{padding:1px 6px;border-radius:5px;background:#F1EEF9;color:#3F2A8C;font:500 .9em 'JetBrains Mono',monospace;white-space:nowrap}
+#pl-notes .ch{padding:0 6px;border-radius:999px;background:#E8EEFB;color:#2459C9;font-weight:700}
+#pl-notes .meta{margin-top:14px;padding-top:12px;border-top:1px dashed #E1DED6;font-size:14px;line-height:1.6;color:#6A7180}
+#pl-notes .none{font-size:16px;color:#6A7180}
+#pl-notes .nf{display:flex;gap:12px;justify-content:space-between;padding:10px 36px 10px 18px;border-top:1px solid #ECEAE4;background:#FAF9F6;font-size:13px;color:#6A7180}
+#pl-notes .nf b{font-weight:500;color:#1D2330}
+#pl-notes .nf span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pl-notes .nf span:first-child{flex:none;white-space:nowrap}
+@media (max-width:640px){#pl-notes{left:12px;right:12px;width:auto}#pl-notes .rz,#pl-notes .grip{display:none}#pl-notes .nh{cursor:default}#pl-bar button{min-width:34px;padding:0 5px}#pl-bar .sep{margin:0 2px}}
+[data-build-in^="spot"],[data-build-in^="cursor"],[data-build-in^="click"]{visibility:hidden}
+[data-build-in^="draw"]{stroke-dasharray:1;transition:opacity .45s ease,stroke-dashoffset .7s cubic-bezier(.6,0,.3,1)}
+.pending.draw{opacity:1!important;stroke-dashoffset:1}
+.pl-spot{position:absolute;z-index:40;pointer-events:none;border-radius:18px;opacity:0;box-shadow:0 0 0 4px rgba(255,255,255,.92),0 0 0 4000px rgba(10,12,18,.62);transition:left .6s cubic-bezier(.65,0,.35,1),top .6s cubic-bezier(.65,0,.35,1),width .6s cubic-bezier(.65,0,.35,1),height .6s cubic-bezier(.65,0,.35,1),opacity .4s ease}
+.pl-spot.on{opacity:1}
+.pl-cur{position:absolute;z-index:45;width:40px;height:56px;margin:-4px 0 0 -6px;pointer-events:none;opacity:0;transition:left .8s cubic-bezier(.65,0,.35,1),top .8s cubic-bezier(.65,0,.35,1),opacity .3s ease}
+.pl-cur.on{opacity:1}
+.pl-rip{position:absolute;z-index:44;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:5px solid #2459C9;opacity:0;pointer-events:none}
+.pl-rip.go{animation:pl-rip .6s ease-out}
+@keyframes pl-rip{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(3)}}
+#pl-stage [data-pdf="hide"]{visibility:inherit}
+[data-build-in^="lspot"],[data-build-in^="run"],[data-build-in^="zoom"],[data-build-in^="blur"],[data-build-in^="text"],[data-build-in^="pan"],[data-build-in^="kenburns"],[data-build-in^="pulse"],[data-build-in^="grow"],[data-build-in^="shine"],[data-build-in^="shake"]{visibility:hidden}
+[data-build-in^="wipe"]{clip-path:inset(0 0 0 0);transition:opacity .2s ease,clip-path .6s cubic-bezier(.65,0,.35,1)}
+.pending.wipe{opacity:1!important;clip-path:inset(0 100% 0 0)}
+[data-build-in^="slam"]{transition:opacity .25s ease,transform .5s cubic-bezier(.34,1.45,.64,1)}
+.pending.slam{transform:scale(2.2)!important}
+[data-build-in^="slide"]{transition:opacity .3s ease,transform .6s cubic-bezier(.16,1,.3,1)}
+.pending.slide{transform:translate(var(--dx,0px),var(--dy,60px))!important}
+.pending.stagger{opacity:1!important}
+[data-build-in^="stagger"]>*{transition:opacity .35s ease,transform .4s cubic-bezier(.2,.7,.2,1)}
+.pending.stagger>*{opacity:0;transform:translateY(18px)}
+[data-build-in^="mark"]{transition:background-color .45s ease,color .45s ease,text-decoration-color .45s ease,box-shadow .45s ease}
+.pending.mark{opacity:1!important;background-color:transparent!important;color:inherit!important;text-decoration-color:transparent!important;box-shadow:none!important}
+[data-dimgroup]{transition:opacity .45s ease,transform .45s ease,filter .4s ease}
+.pl-dim{filter:grayscale(1) opacity(.38)}
+.pl-blurs>*{transition:opacity .45s ease,transform .45s ease,filter .5s ease}
+.pl-bl{filter:blur(6px) opacity(.5)}
+.pl-veil{position:absolute;z-index:30;pointer-events:none;opacity:.8;transition:left .45s cubic-bezier(.65,0,.35,1),top .45s cubic-bezier(.65,0,.35,1),width .45s cubic-bezier(.65,0,.35,1),height .45s cubic-bezier(.65,0,.35,1),opacity .35s ease}
+.pl-lbar{position:absolute;z-index:31;width:7px;border-radius:4px;background:#2459C9;pointer-events:none;transition:top .45s cubic-bezier(.65,0,.35,1),height .45s cubic-bezier(.65,0,.35,1),left .45s,opacity .35s ease}
+.pl-run{position:absolute;z-index:29;pointer-events:none;border-radius:8px;background:rgba(31,138,76,.17);box-shadow:inset 7px 0 0 #1F8A4C;transition:left .4s cubic-bezier(.65,0,.35,1),top .4s cubic-bezier(.65,0,.35,1),width .4s,height .4s,opacity .3s ease}
+.pl-off{opacity:0!important}</style></head>
+<body>
+<div id="pl-stage">
+<section id="cover" data-transition="fade" style="background:#1D2330;color:#F6F5F1;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">
+<p style="font-size:28px;font-weight:700;color:#7FD3D9;letter-spacing:2px">풀스택 AI/AX 엔지니어 · LLM 운영 1강</p>
+<h1 id="cov-h1" data-build-in="slam order 1" style="max-width:900px;font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1;word-break:keep-all">LLM 호출의<br>비용과 토큰</h1>
+<p style="max-width:900px;font-size:38px;line-height:1.45;color:#BFC6D4;word-break:keep-all">호출마다 토큰과 시간을 남기고,<br>단가표로 바꿔 줄여요</p>
+<p data-build-in="rise order 1" style="position:absolute;left:1120px;top:300px;padding:6px 16px;border-radius:10px;background:#252C3A;border:3px solid #8FB3FF;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:34px;font-weight:700;color:#8FB3FF;white-space:nowrap">입력 303</p>
+<p data-build-in="rise order 1" data-delay="120" style="position:absolute;left:1120px;top:400px;padding:6px 16px;border-radius:10px;background:#252C3A;border:3px solid #5FD3D9;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:34px;font-weight:700;color:#5FD3D9;white-space:nowrap">출력 229</p>
+<p data-build-in="fade order 2" style="position:absolute;left:1400px;top:352px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:34px;font-weight:700;color:#BFC6D4">× 단가</p>
+<svg data-build-in="fade order 2" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="#8FB3FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M1430,470 L1430,560"></path><path d="M1423,546 L1430,560 L1437,546"></path></g></svg>
+<p data-build-in="rise order 3" style="position:absolute;left:1300px;top:590px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:72px;font-weight:900;color:#F6F5F1">$28.96</p>
+<p data-build-in="fade order 3" style="position:absolute;left:1300px;top:690px;font-size:28px;color:#BFC6D4">Sonnet 5.5, 하루 1만 번</p>
+<aside>앞 과목들에서 리뷰 나누기, 답글 쓰기, 매뉴얼 답하기를 만들었어요. 손님이 많아지면 이 호출이 하루에 수천, 수만 번 일어나요. 오늘은 호출 한 번마다 토큰 수와 시간을 남기고, 그 숫자를 클라우드 모델 단가로 바꿔 하루 비용을 어림해요. 오른쪽 숫자는 오늘 실제로 센 토큰 수와 Sonnet 5.5 단가로 셈한 하루 값이에요. 그다음 답 길이, 캐시, 모델 고르기로 이 숫자를 줄여요.</aside>
+<p class="cp-cover" style="left: 128px; color: rgba(246, 245, 241, 0.55);">© 2026 Woogi Kang (AX Engineer Roadmap) · MIT License
+저작권·라이선스 표시를 유지하면 자유롭게 복제·수정·배포·활용할 수 있어요.</p></section>
+<section id="toc" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:#1D2330">오늘의 순서</h2>
+<div data-build-in="rise order 1" data-delay="0" style="position:absolute;left:96px;top:210px;width:844px;height:112px;display:flex;flex-direction:row;align-items:center;gap:24px;border-bottom:2px solid #E1DED6"><p style="width:56px;font-size:56px;font-weight:900;color:#B26A00">1</p><x-icon name="Lightbulb" style="width:44px;height:44px;color:#B26A00"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path>
+  <path d="M9 18h6"></path>
+  <path d="M10 22h4"></path>
+</svg></x-icon><p style="flex:1;font-size:34px;font-weight:700;color:#1D2330">들어가기</p><p style="font-size:26px;color:#6A7180;white-space:nowrap">3~5쪽</p></div>
+<div data-build-in="rise order 1" data-delay="60" style="position:absolute;left:96px;top:342px;width:844px;height:112px;display:flex;flex-direction:row;align-items:center;gap:24px;border-bottom:2px solid #E1DED6"><p style="width:56px;font-size:56px;font-weight:900;color:#2459C9">2</p><x-icon name="Code" style="width:44px;height:44px;color:#2459C9"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <polyline points="16 18 22 12 16 6"></polyline>
+  <polyline points="8 6 2 12 8 18"></polyline>
+</svg></x-icon><p style="flex:1;font-size:34px;font-weight:700;color:#1D2330">기록하기</p><p style="font-size:26px;color:#6A7180;white-space:nowrap">6~10쪽</p></div>
+<div data-build-in="rise order 1" data-delay="120" style="position:absolute;left:96px;top:474px;width:844px;height:112px;display:flex;flex-direction:row;align-items:center;gap:24px;border-bottom:2px solid #E1DED6"><p style="width:56px;font-size:56px;font-weight:900;color:#0F7C86">3</p><x-icon name="Chat" style="width:44px;height:44px;color:#0F7C86"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+</svg></x-icon><p style="flex:1;font-size:34px;font-weight:700;color:#1D2330">답 짧게 받기</p><p style="font-size:26px;color:#6A7180;white-space:nowrap">11~13쪽</p></div>
+<div data-build-in="rise order 1" data-delay="180" style="position:absolute;left:96px;top:606px;width:844px;height:112px;display:flex;flex-direction:row;align-items:center;gap:24px;border-bottom:2px solid #E1DED6"><p style="width:56px;font-size:56px;font-weight:900;color:#5A3BB8">4</p><x-icon name="Database" style="width:44px;height:44px;color:#5A3BB8"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+  <path d="M3 5V19A9 3 0 0 0 21 19V5"></path>
+  <path d="M3 12A9 3 0 0 0 21 12"></path>
+</svg></x-icon><p style="flex:1;font-size:34px;font-weight:700;color:#1D2330">캐시</p><p style="font-size:26px;color:#6A7180;white-space:nowrap">14~17쪽</p></div>
+<div data-build-in="rise order 1" data-delay="240" style="position:absolute;left:96px;top:738px;width:844px;height:112px;display:flex;flex-direction:row;align-items:center;gap:24px;border-bottom:2px solid #E1DED6"><p style="width:56px;font-size:56px;font-weight:900;color:#1F8A4C">5</p><x-icon name="Link" style="width:44px;height:44px;color:#1F8A4C"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+</svg></x-icon><p style="flex:1;font-size:34px;font-weight:700;color:#1D2330">모델 나눠 쓰기</p><p style="font-size:26px;color:#6A7180;white-space:nowrap">18~19쪽</p></div>
+<div data-build-in="rise order 1" data-delay="300" style="position:absolute;left:980px;top:210px;width:844px;height:112px;display:flex;flex-direction:row;align-items:center;gap:24px;border-bottom:2px solid #E1DED6"><p style="width:56px;font-size:56px;font-weight:900;color:#A23B72">6</p><x-icon name="Star" style="width:44px;height:44px;color:#A23B72"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+</svg></x-icon><p style="flex:1;font-size:34px;font-weight:700;color:#1D2330">실제 상황</p><p style="font-size:26px;color:#6A7180;white-space:nowrap">20~22쪽</p></div>
+<p style="position:absolute;left:980px;top:372px;width:844px;font-size:28px;line-height:1.5;color:#4A5262">23~25쪽은 막힐 때, 정리, 한 장 요약이에요.</p>
+<aside>1파트는 같은 묶음이 모델에 따라 40배 차이 나는 청구서에서 시작해, 무엇에 값을 매기는지 봐요. 2파트는 호출마다 토큰과 시간을 남기고 단가로 셈해요. 3파트는 답을 짧게 받고, 4파트는 같은 앞부분을 다시 읽지 않는 캐시를 봐요. 5파트는 일에 맞게 모델을 나눠 쓰고, 6파트는 한 달 예산, 도구 설명의 숨은 토큰, 한도 걸기예요.</aside>
+</section>
+<section id="bill" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">1. 들어가기</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">같은 일인데 모델에 따라 하루 1.45달러와 57.92달러예요</h2>
+<p data-build-in="rise order 1" style="position:absolute;left:96px;top:220px;width:1728px;font-size:30px;font-weight:700;color:#B26A00">리뷰 5개 나누기 + 답글 1개, 이 묶음을 하루 1만 번 돌리면</p>
+<div id="b0" data-build-in="wipe order 2" style="position:absolute;left:420px;top:340px;width:30px;height:80px;border-radius:8px;background:#2459C9"></div><p style="position:absolute;left:96px;top:354px;width:300px;text-align:right;font-size:36px;font-weight:700;line-height:1.45;color:#1D2330;white-space:nowrap">Haiku 5.5</p><p data-build-in="fade order 2" style="position:absolute;left:468px;top:354px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:36px;font-weight:700;line-height:1.45;color:#2459C9;white-space:nowrap">1.45달러</p>
+<div id="b1" data-build-in="wipe order 2" style="position:absolute;left:420px;top:490px;width:602px;height:80px;border-radius:8px;background:#2459C9"></div><p style="position:absolute;left:96px;top:504px;width:300px;text-align:right;font-size:36px;font-weight:700;line-height:1.45;color:#1D2330;white-space:nowrap">Sonnet 5.5</p><p data-build-in="fade order 2" style="position:absolute;left:1040px;top:504px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:36px;font-weight:700;line-height:1.45;color:#2459C9;white-space:nowrap">28.96달러</p>
+<div id="b2" data-build-in="wipe order 2" style="position:absolute;left:420px;top:640px;width:1205px;height:80px;border-radius:8px;background:#A33131"></div><p style="position:absolute;left:96px;top:654px;width:300px;text-align:right;font-size:36px;font-weight:700;line-height:1.45;color:#1D2330;white-space:nowrap">Opus 5.5</p><p data-build-in="fade order 2" style="position:absolute;left:1643px;top:654px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:36px;font-weight:700;line-height:1.45;color:#A33131;white-space:nowrap">57.92달러</p>
+<p data-build-in="fade order 3" style="position:absolute;left:420px;top:738px;width:1205px;text-align:right;font-size:32px;font-weight:700;color:#A33131">Haiku의 40배</p>
+<p data-build-in="rise order 3" style="position:absolute;left:96px;top:860px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">세 줄 모두 토큰 수는 똑같아요. 고른 모델의 단가만 달라요.</p>
+<aside>앞 과목에서 만든 리뷰 나누기와 답글 쓰기를 한 묶음으로 보고, 이 묶음이 하루 1만 번 돈다고 쳤어요. 같은 묶음을 Haiku 5.5로 돌리면 하루 1.45달러, Sonnet 5.5는 28.96달러, Opus 5.5는 57.92달러예요. 토큰 수는 세 줄 모두 같아요. 고른 모델의 단가만 다른데 40배 차이가 나요. 한 달이면 이 차이가 서른 배로 커져요. 오늘은 이 숫자가 어디서 나오는지 직접 셈하고, 같은 일을 덜 쓰는 방법을 봐요. 막대의 값은 log_costs.py가 찍은 마지막 세 줄이에요. 단가는 2026-12-21에 확인한 Anthropic 가격표 값이에요. 출력은 Ollama 0.40.25와 qwen3:4b-instruct-2507-q4_K_M으로 실제로 받은 결과예요. 시간은 컴퓨터마다 크게 달라요.</aside>
+</section>
+<section id="what" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">1. 들어가기</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">클라우드 모델은 읽은 토큰과 쓴 토큰에 따로 값을 매겨요</h2>
+<div data-build-in="rise order 1" style="position:absolute;left:96px;top:290px;width:910px;height:160px;border-radius:12px;display:flex;flex-direction:row;overflow:hidden"><div style="width:170px;flex:none;height:100%;background:#3F5873;display:flex;align-items:center;justify-content:center;border-right:3px solid #FFFFFF;box-sizing:border-box"><p style="font-size:32px;font-weight:700;color:#FFFFFF;white-space:nowrap">규칙</p></div><div style="width:190px;flex:none;height:100%;background:#6A7180;display:flex;align-items:center;justify-content:center;border-right:3px solid #FFFFFF;box-sizing:border-box"><p style="font-size:32px;font-weight:700;color:#FFFFFF;white-space:nowrap">앞 대화</p></div><div style="width:190px;flex:none;height:100%;background:#2459C9;display:flex;align-items:center;justify-content:center;border-right:3px solid #FFFFFF;box-sizing:border-box"><p style="font-size:32px;font-weight:700;color:#FFFFFF;white-space:nowrap">자료</p></div><div style="width:230px;flex:none;height:100%;background:#4A78D6;display:flex;align-items:center;justify-content:center;border-right:3px solid #FFFFFF;box-sizing:border-box"><p style="font-size:32px;font-weight:700;color:#FFFFFF;white-space:nowrap">도구 설명</p></div><div style="width:130px;flex:none;height:100%;background:#B26A00;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:32px;font-weight:700;color:#FFFFFF;white-space:nowrap">질문</p></div></div>
+<p data-build-in="fade order 1" style="position:absolute;left:96px;top:234px;font-size:30px;font-weight:700;color:#2459C9">입력 토큰 (모델이 읽은 것 전부)</p>
+<svg data-build-in="fade order 2" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="#1D2330" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M1020,370 L1176,370"></path><path d="M1160,378 L1176,370 L1160,362"></path></g></svg>
+<div data-build-in="rise order 2" style="position:absolute;left:1184px;top:290px;width:220px;height:160px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:4px solid #1D2330;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:0 12px"><p style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:38px;font-weight:700;color:#1D2330;white-space:nowrap">모델</p></div>
+<svg data-build-in="fade order 2" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="#0F7C86" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M1412,370 L1500,370"></path><path d="M1484,378 L1500,370 L1484,362"></path></g></svg>
+<div data-build-in="rise order 2" style="position:absolute;left:1508px;top:290px;width:316px;height:160px;border-radius:12px;display:flex;flex-direction:row;overflow:hidden"><div style="width:316px;flex:none;height:100%;background:#0F7C86;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:32px;font-weight:700;color:#FFFFFF;white-space:nowrap">답</p></div></div>
+<p data-build-in="fade order 2" style="position:absolute;left:1508px;top:234px;font-size:30px;font-weight:700;color:#0F7C86">출력 토큰</p>
+<p data-build-in="rise order 3" style="position:absolute;left:96px;top:590px;width:1728px;font-size:60px;font-weight:700;color:#1D2330;white-space:nowrap"><span style="color:#2459C9">입력 토큰 × 입력 단가</span>  +  <span style="color:#0F7C86">출력 토큰 × 출력 단가</span></p>
+<p data-build-in="rise order 3" style="position:absolute;left:96px;top:700px;font-size:36px;color:#4A5262">÷ 1,000,000 (단가는 100만 토큰당 달러)</p>
+<p data-build-in="fade order 4" style="position:absolute;left:541px;top:464px;width:800px;text-align:center;font-size:30px;font-weight:700;line-height:1.45;color:#B26A00;white-space:nowrap">손님이 친 것은 이것뿐</p>
+<p data-build-in="rise order 4" style="position:absolute;left:96px;top:860px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">질문이 몇 토큰이어도, 같이 보내는 규칙과 자료와 도구 설명이 모두 입력이에요.</p>
+<aside>클라우드 모델은 한 번 부를 때마다 두 가지 토큰 수로 값을 매겨요. 모델이 읽은 토큰이 입력이고, 모델이 쓴 토큰이 출력이에요. 입력에는 손님이 친 질문만 들어가는 게 아니에요. 시스템 프롬프트의 규칙, 앞 대화, RAG로 붙인 자료, 에이전트라면 도구 설명까지 매번 같이 가요. 그래서 질문은 몇 토큰인데 입력은 수백, 수천 토큰이 돼요. 값은 입력 토큰에 입력 단가를, 출력 토큰에 출력 단가를 곱해 더하고, 단가가 100만 토큰당 값이라 100만으로 나눠요. 로컬 모델은 돈 대신 시간과 컴퓨터를 쓰고, 그 시간도 오늘 같이 재요. 띠의 칸 크기는 비율을 보여 주려고 그린 그림이에요.</aside>
+</section>
+<section id="big" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">1. 들어가기</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">호출마다 남기고, 단가로 셈하고, 세 가지로 줄여요</h2>
+<div data-build-in="rise order 1" style="position:absolute;left:96px;top:260px;width:402px;height:150px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:4px solid #B26A00;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:0 12px"><p style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:34px;font-weight:700;color:#B26A00;white-space:nowrap">호출</p><p style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:22px;line-height:1.35;color:#4A5262;text-align:center;word-break:keep-all">ollama.chat()</p></div>
+<svg data-build-in="fade order 2" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="#B26A00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M506,335 L530,335"></path><path d="M517,341 L530,335 L517,329"></path></g></svg>
+<div data-build-in="rise order 2" style="position:absolute;left:538px;top:260px;width:402px;height:150px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:4px solid #2459C9;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:0 12px"><p style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:34px;font-weight:700;color:#2459C9;white-space:nowrap">기록 한 줄</p><p style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:22px;line-height:1.35;color:#4A5262;text-align:center;word-break:keep-all">토큰 수, 걸린 시간</p></div>
+<svg data-build-in="fade order 3" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="#2459C9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M948,335 L972,335"></path><path d="M959,341 L972,335 L959,329"></path></g></svg>
+<div data-build-in="rise order 3" style="position:absolute;left:980px;top:260px;width:402px;height:150px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:4px solid #2459C9;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:0 12px"><p style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:34px;font-weight:700;color:#2459C9;white-space:nowrap">단가표</p><p style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:22px;line-height:1.35;color:#4A5262;text-align:center;word-break:keep-all">100만 토큰당 달러</p></div>
+<svg data-build-in="fade order 4" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="#2459C9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M1390,335 L1414,335"></path><path d="M1401,341 L1414,335 L1401,329"></path></g></svg>
+<div data-build-in="rise order 4" style="position:absolute;left:1422px;top:260px;width:402px;height:150px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:4px solid #2459C9;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:0 12px"><p style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:34px;font-weight:700;color:#2459C9;white-space:nowrap">어림</p><p style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:22px;line-height:1.35;color:#4A5262;text-align:center;word-break:keep-all">하루, 한 달</p></div>
+<div data-build-in="rise order 5" data-delay="0" style="position:absolute;left:96px;top:560px;width:560px;height:150px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:4px solid #0F7C86;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:0 12px"><p style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:34px;font-weight:700;color:#0F7C86;white-space:nowrap">답 짧게</p><p style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:22px;line-height:1.35;color:#4A5262;text-align:center;word-break:keep-all">출력이 다섯 배 비싸요</p></div>
+<p data-build-in="fade order 5" style="position:absolute;left:96px;top:722px;width:560px;text-align:center;font-size:22px;font-weight:700;color:#6A7180">3파트</p>
+<div data-build-in="rise order 5" data-delay="120" style="position:absolute;left:680px;top:560px;width:560px;height:150px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:4px solid #5A3BB8;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:0 12px"><p style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:34px;font-weight:700;color:#5A3BB8;white-space:nowrap">캐시</p><p style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:22px;line-height:1.35;color:#4A5262;text-align:center;word-break:keep-all">같은 앞부분은 한 번만</p></div>
+<p data-build-in="fade order 5" style="position:absolute;left:680px;top:722px;width:560px;text-align:center;font-size:22px;font-weight:700;color:#6A7180">4파트</p>
+<div data-build-in="rise order 5" data-delay="240" style="position:absolute;left:1264px;top:560px;width:560px;height:150px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:4px solid #1F8A4C;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:0 12px"><p style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:34px;font-weight:700;color:#1F8A4C;white-space:nowrap">모델 나눠 쓰기</p><p style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:22px;line-height:1.35;color:#4A5262;text-align:center;word-break:keep-all">쉬운 일은 싼 모델로</p></div>
+<p data-build-in="fade order 5" style="position:absolute;left:1264px;top:722px;width:560px;text-align:center;font-size:22px;font-weight:700;color:#6A7180">5파트</p>
+<svg data-build-in="fade order 5" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="#2459C9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M1623,418 L1623,548"></path><path d="M1617,535 L1623,548 L1629,535"></path></g></svg>
+<p data-build-in="fade order 5" style="position:absolute;left:1623px;top:474px;transform:translate(-50%,-50%);padding:4px 14px;border-radius:10px;background:#F6F5F1;font-family:'Noto Sans KR', Arial, sans-serif;font-size:24px;font-weight:700;color:#2459C9;white-space:nowrap">줄일 곳 찾기</p>
+<p data-build-in="rise order 5" style="position:absolute;left:96px;top:820px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">재지 않으면 줄일 곳도 몰라요. 2파트가 기록, 3~5파트가 줄이기예요.</p>
+<aside>오늘의 큰 그림이에요. 모델을 부를 때마다 응답에 든 토큰 수와 걸린 시간을 기록에 한 줄 남겨요. 그 기록을 단가표로 바꾸면 하루, 한 달 비용이 어림돼요. 어디서 돈이 나가는지 보이면 줄일 곳이 보여요. 줄이는 방법은 세 가지예요. 출력이 입력보다 다섯 배 비싸서 답을 짧게 받는 것, 앞부분이 같은 프롬프트를 다시 읽지 않는 캐시, 쉬운 일을 작고 싼 모델로 보내는 것이에요. 2파트에서 기록과 셈을 하고, 3파트부터 하나씩 해 봐요.</aside>
+</section>
+<section id="ask_code" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">2. 기록하기</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">응답에 든 토큰 수를 호출마다 한 줄씩 남겨요</h2>
+<div style="position:absolute;left:96px;top:200px;width:1728px;height:710px;background:#1F1F1F;border-radius:16px;overflow:hidden"><div style="height:56px;background:#181818;display:flex;flex-direction:row;align-items:flex-end"><div style="height:48px;min-width:240px;box-sizing:border-box;padding:0 24px;background:#1F1F1F;border-top:2px solid #0078D4;display:flex;align-items:center;gap:12px"><p style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:19px;font-weight:900;color:#3E9FD6">PY</p><p style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:22px;color:#FFFFFF;white-space:nowrap">usage.py</p></div><p style="margin-left:auto;margin-right:22px;align-self:center;font-family:'Noto Sans KR', Arial, sans-serif;font-size:20px;color:#8B949E;white-space:nowrap"></p></div><div style="padding:18px 0"><div style="height:32.6px;display:flex;align-items:center;padding-left:36px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:21px;white-space:pre;color:#D4D4D4"><span style="white-space:pre"><span style="color:#569CD6">def</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#DCDCAA">ask</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">system</span><span style="color:#D4D4D4">:</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">str</span><span style="color:#D4D4D4">,</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">user</span><span style="color:#D4D4D4">:</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">str</span><span style="color:#D4D4D4">,</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">label</span><span style="color:#D4D4D4">:</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">str</span><span style="color:#D4D4D4">,</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">num_predict</span><span style="color:#D4D4D4">:</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">int</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#D4D4D4">|</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#569CD6">None</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#D4D4D4">=</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#569CD6">None</span><span style="color:#D4D4D4">)</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#D4D4D4">-</span><span style="color:#D4D4D4">&gt;</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">str</span><span style="color:#D4D4D4">:</span></span></div><div style="height:32.6px;display:flex;align-items:center;padding-left:36px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:21px;white-space:pre;color:#D4D4D4"><span style="white-space:pre"><span style="color:#D4D4D4">&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:#CE9178">"""모델에&nbsp;한&nbsp;번&nbsp;묻고,&nbsp;토큰&nbsp;수와&nbsp;걸린&nbsp;시간을&nbsp;LOG에&nbsp;남겨요."""</span></span></div><div style="height:32.6px;display:flex;align-items:center;padding-left:36px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:21px;white-space:pre;color:#D4D4D4"><span style="white-space:pre"><span style="color:#D4D4D4">&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:#9CDCFE">options</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#D4D4D4">=</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#D4D4D4">{</span><span style="color:#CE9178">"temperature"</span><span style="color:#D4D4D4">:</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#B5CEA8">0</span><span style="color:#D4D4D4">,</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#CE9178">"seed"</span><span style="color:#D4D4D4">:</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#B5CEA8">7</span><span style="color:#D4D4D4">}</span></span></div><div style="height:32.6px;display:flex;align-items:center;padding-left:36px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:21px;white-space:pre;color:#D4D4D4"><span style="white-space:pre"><span style="color:#D4D4D4">&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:#C586C0">if</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">num_predict</span><span style="color:#D4D4D4">:</span></span></div><div style="height:32.6px;display:flex;align-items:center;padding-left:36px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:21px;white-space:pre;color:#D4D4D4"><span style="white-space:pre"><span style="color:#D4D4D4">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:#9CDCFE">options</span><span style="color:#D4D4D4">[</span><span style="color:#CE9178">"num_predict"</span><span style="color:#D4D4D4">]</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#D4D4D4">=</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">num_predict</span><span style="color:#D4D4D4">&nbsp;&nbsp;</span><span style="color:#6A9955">#&nbsp;답&nbsp;토큰&nbsp;수의&nbsp;상한</span></span></div><div style="height:32.6px;display:flex;align-items:center;padding-left:36px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:21px;white-space:pre;color:#D4D4D4"><span style="white-space:pre"><span style="color:#D4D4D4">&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:#9CDCFE">start</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#D4D4D4">=</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">time</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">perf_counter</span><span style="color:#D4D4D4">(</span><span style="color:#D4D4D4">)</span></span></div><div style="height:32.6px;display:flex;align-items:center;padding-left:36px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:21px;white-space:pre;color:#D4D4D4"><span style="white-space:pre"><span style="color:#D4D4D4">&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:#9CDCFE">response</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#D4D4D4">=</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">ollama</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">chat</span><span style="color:#D4D4D4">(</span></span></div><div style="height:32.6px;display:flex;align-items:center;padding-left:36px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:21px;white-space:pre;color:#D4D4D4"><span style="white-space:pre"><span style="color:#D4D4D4">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:#9CDCFE">model</span><span style="color:#D4D4D4">=</span><span style="color:#9CDCFE">MODEL</span><span style="color:#D4D4D4">,</span></span></div><div style="height:32.6px;display:flex;align-items:center;padding-left:36px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:21px;white-space:pre;color:#D4D4D4"><span style="white-space:pre"><span style="color:#D4D4D4">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:#9CDCFE">messages</span><span style="color:#D4D4D4">=</span><span style="color:#D4D4D4">[</span><span style="color:#D4D4D4">{</span><span style="color:#CE9178">"role"</span><span style="color:#D4D4D4">:</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#CE9178">"system"</span><span style="color:#D4D4D4">,</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#CE9178">"content"</span><span style="color:#D4D4D4">:</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">system</span><span style="color:#D4D4D4">}</span><span style="color:#D4D4D4">,</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#D4D4D4">{</span><span style="color:#CE9178">"role"</span><span style="color:#D4D4D4">:</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#CE9178">"user"</span><span style="color:#D4D4D4">,</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#CE9178">"content"</span><span style="color:#D4D4D4">:</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">user</span><span style="color:#D4D4D4">}</span><span style="color:#D4D4D4">]</span><span style="color:#D4D4D4">,</span></span></div><div style="height:32.6px;display:flex;align-items:center;padding-left:36px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:21px;white-space:pre;color:#D4D4D4"><span style="white-space:pre"><span style="color:#D4D4D4">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:#9CDCFE">options</span><span style="color:#D4D4D4">=</span><span style="color:#9CDCFE">options</span><span style="color:#D4D4D4">,</span></span></div><div style="height:32.6px;display:flex;align-items:center;padding-left:36px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:21px;white-space:pre;color:#D4D4D4"><span style="white-space:pre"><span style="color:#D4D4D4">&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:#D4D4D4">)</span></span></div><div style="height:32.6px;display:flex;align-items:center;padding-left:36px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:21px;white-space:pre;color:#D4D4D4"><span style="white-space:pre"><span style="color:#D4D4D4">&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:#9CDCFE">LOG</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">append</span><span style="color:#D4D4D4">(</span><span style="color:#D4D4D4">{</span></span></div><div style="height:32.6px;display:flex;align-items:center;padding-left:36px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:21px;white-space:pre;color:#D4D4D4"><span style="white-space:pre"><span style="color:#D4D4D4">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:#CE9178">"label"</span><span style="color:#D4D4D4">:</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">label</span><span style="color:#D4D4D4">,</span></span></div><div style="height:32.6px;display:flex;align-items:center;padding-left:36px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:21px;white-space:pre;color:#D4D4D4"><span style="white-space:pre"><span style="color:#D4D4D4">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:#CE9178">"input"</span><span style="color:#D4D4D4">:</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">response</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">prompt_eval_count</span><span style="color:#D4D4D4">,</span></span></div><div style="height:32.6px;display:flex;align-items:center;padding-left:36px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:21px;white-space:pre;color:#D4D4D4"><span style="white-space:pre"><span style="color:#D4D4D4">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:#CE9178">"output"</span><span style="color:#D4D4D4">:</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">response</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">eval_count</span><span style="color:#D4D4D4">,</span></span></div><div style="height:32.6px;display:flex;align-items:center;padding-left:36px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:21px;white-space:pre;color:#D4D4D4"><span style="white-space:pre"><span style="color:#D4D4D4">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:#CE9178">"seconds"</span><span style="color:#D4D4D4">:</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">time</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">perf_counter</span><span style="color:#D4D4D4">(</span><span style="color:#D4D4D4">)</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#D4D4D4">-</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">start</span><span style="color:#D4D4D4">,</span></span></div><div style="height:32.6px;display:flex;align-items:center;padding-left:36px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:21px;white-space:pre;color:#D4D4D4"><span style="white-space:pre"><span style="color:#D4D4D4">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:#CE9178">"prompt_seconds"</span><span style="color:#D4D4D4">:</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">response</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">prompt_eval_duration</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#D4D4D4">/</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#B5CEA8">1</span><span style="color:#9CDCFE">e9</span><span style="color:#D4D4D4">,</span><span style="color:#D4D4D4">&nbsp;&nbsp;</span><span style="color:#6A9955">#&nbsp;입력을&nbsp;읽는&nbsp;데&nbsp;걸린&nbsp;시간</span></span></div><div style="height:32.6px;display:flex;align-items:center;padding-left:36px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:21px;white-space:pre;color:#D4D4D4"><span style="white-space:pre"><span style="color:#D4D4D4">&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:#D4D4D4">}</span><span style="color:#D4D4D4">)</span></span></div><div style="height:32.6px;display:flex;align-items:center;padding-left:36px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:21px;white-space:pre;color:#D4D4D4"><span style="white-space:pre"><span style="color:#D4D4D4">&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:#C586C0">return</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">response</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">message</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">content</span></span></div></div></div>
+<div data-build-in="fade order 1" style="position:absolute;left:342px;top:701px;width:336px;height:25px;border-radius:6px;background:rgba(36,89,201,0.4);mix-blend-mode:screen"></div>
+<p data-build-in="fade order 1" style="position:absolute;left:722px;top:695px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:26px;font-weight:700;line-height:1.45;color:#8FB3FF">← 읽은 토큰 (입력)</p>
+<div data-build-in="fade order 2" style="position:absolute;left:355px;top:734px;width:247px;height:25px;border-radius:6px;background:rgba(15,124,134,0.4);mix-blend-mode:screen"></div>
+<p data-build-in="fade order 2" style="position:absolute;left:647px;top:727px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:26px;font-weight:700;line-height:1.45;color:#5FD3D9">← 쓴 토큰 (출력)</p>
+<div data-build-in="fade order 3" style="position:absolute;left:367px;top:766px;width:348px;height:25px;border-radius:6px;background:rgba(90,59,184,0.4);mix-blend-mode:screen"></div>
+<p data-build-in="fade order 3" style="position:absolute;left:760px;top:760px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:26px;font-weight:700;line-height:1.45;color:#C4B2FF">← 걸린 시간</p>
+<div data-build-in="fade order 3" style="position:absolute;left:456px;top:799px;width:449px;height:25px;border-radius:6px;background:rgba(90,59,184,0.4);mix-blend-mode:screen"></div>
+<div id="why" data-build-in="rise order 4" style="position:absolute;left:96px;top:976px;max-width:1480px;height:60px;box-sizing:border-box;display:flex;flex-direction:row;align-items:center;gap:18px;padding:0 26px;border-radius:12px;background:#EAF6FA;border:2px solid #A9D7E6"><p style="flex:none;font-size:24px;font-weight:900;color:#0F7C86;white-space:nowrap">왜 이렇게 쓰나요?</p><p style="font-size:24px;line-height:1.3;color:#1D2330;white-space:nowrap">기록이 없으면 청구서가 와도 어느 일이 돈을 썼는지 몰라요</p></div>
+<aside>usage.py의 ask 함수예요. LLM API와 프롬프팅 2강에서 본 응답 칸 이름을 그대로 써요. prompt_eval_count가 모델이 읽은 토큰 수, eval_count가 모델이 쓴 토큰 수예요. 부르기 전에 time.perf_counter로 시작 시각을 잡고, 끝난 뒤 빼서 걸린 초를 구해요. prompt_eval_duration은 입력을 읽는 데 걸린 시간이고 나노초라서 1e9로 나눠 초로 바꿔요. 이 값은 4파트 캐시에서 다시 봐요. 이렇게 모은 한 줄 한 줄이 LOG 목록에 쌓여요. label에 무슨 일이었는지 적어 두면, 나중에 분류와 답글 중 어디서 돈이 나갔는지 나눠 볼 수 있어요. 클라우드 API도 응답에 usage 칸으로 같은 숫자를 줘요.</aside>
+</section>
+<section id="log_out" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">2. 기록하기</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">답글 하나가 분류 다섯 번보다 토큰도 시간도 더 써요</h2>
+<div style="position:absolute;left:96px;top:200px;width:1728px;height:599px;background:#1E1E1E;border-radius:16px;overflow:hidden"><div style="height:52px;background:#2D2D2D;display:flex;flex-direction:row;align-items:center;gap:10px;padding:0 20px"><div style="width:14px;height:14px;border-radius:50%;background:#FF5F57"></div><div style="width:14px;height:14px;border-radius:50%;background:#FEBC2E"></div><div style="width:14px;height:14px;border-radius:50%;background:#28C840"></div><p style="margin-left:14px;font-family:'Noto Sans KR', Arial, sans-serif;font-size:20px;color:#BBBBBB;white-space:nowrap">터미널</p></div><div style="padding:16px 24px 0 24px;display:flex;flex-direction:column"><div style="display:flex;flex-direction:row;height:57.0px;align-items:center"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:38px;color:#8B949E;white-space:pre">$&nbsp;</p><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:38px;line-height:57.0px;white-space:pre;color:#FFFFFF">uv&nbsp;run&nbsp;src/log_costs.py</p></div><div style="display:flex;flex-direction:row;height:57.0px;align-items:center"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:38px;line-height:57.0px;white-space:pre;color:#C9D1D9">일&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;입력&nbsp;&nbsp;&nbsp;&nbsp;출력&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;초</p></div><div style="display:flex;flex-direction:row;height:57.0px;align-items:center"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:38px;line-height:57.0px;white-space:pre;color:#C9D1D9">분류&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;48&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3&nbsp;&nbsp;&nbsp;&nbsp;0.5</p></div><div style="display:flex;flex-direction:row;height:57.0px;align-items:center"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:38px;line-height:57.0px;white-space:pre;color:#C9D1D9">분류&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;51&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3&nbsp;&nbsp;&nbsp;&nbsp;0.5</p></div><div style="display:flex;flex-direction:row;height:57.0px;align-items:center"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:38px;line-height:57.0px;white-space:pre;color:#C9D1D9">분류&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;53&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3&nbsp;&nbsp;&nbsp;&nbsp;0.5</p></div><div style="display:flex;flex-direction:row;height:57.0px;align-items:center"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:38px;line-height:57.0px;white-space:pre;color:#C9D1D9">분류&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;51&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3&nbsp;&nbsp;&nbsp;&nbsp;0.5</p></div><div style="display:flex;flex-direction:row;height:57.0px;align-items:center"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:38px;line-height:57.0px;white-space:pre;color:#C9D1D9">분류&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;46&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3&nbsp;&nbsp;&nbsp;&nbsp;0.4</p></div><div style="display:flex;flex-direction:row;height:57.0px;align-items:center"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:38px;line-height:57.0px;white-space:pre;color:#C9D1D9">답글&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;54&nbsp;&nbsp;&nbsp;214&nbsp;&nbsp;&nbsp;20.5</p></div><div style="display:flex;flex-direction:row;height:57.0px;align-items:center"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:38px;line-height:57.0px;white-space:pre;color:#C9D1D9">합계&nbsp;입력&nbsp;303토큰,&nbsp;출력&nbsp;229토큰</p></div></div></div>
+<div data-build-in="fade order 1" style="position:absolute;left:108px;top:384px;width:1704px;height:281px;border-radius:6px;background:rgba(36,89,201,0.2);mix-blend-mode:screen"></div>
+<p data-build-in="fade order 1" style="position:absolute;left:705px;top:501px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:32px;font-weight:700;line-height:1.45;color:#8FB3FF">← 분류는 출력 3토큰, 0.5초 안팎</p>
+<div data-build-in="fade order 2" style="position:absolute;left:108px;top:669px;width:1704px;height:53px;border-radius:6px;background:rgba(15,124,134,0.3);mix-blend-mode:screen"></div>
+<p data-build-in="fade order 2" style="position:absolute;left:705px;top:672px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:32px;font-weight:700;line-height:1.45;color:#5FD3D9">← 출력 214토큰, 20.5초</p>
+<div data-build-in="fade order 3" style="position:absolute;left:301px;top:727px;width:146px;height:51px;border-radius:6px;background:rgba(36,89,201,0.38);mix-blend-mode:screen"></div>
+<div data-build-in="fade order 3" style="position:absolute;left:578px;top:727px;width:146px;height:51px;border-radius:6px;background:rgba(15,124,134,0.38);mix-blend-mode:screen"></div>
+<p data-build-in="rise order 4" style="position:absolute;left:96px;top:849px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">분류 다섯 번의 출력을 다 더해도 15토큰이에요. 답글 한 번이 그 열네 배를 써요.</p>
+<aside>log_costs.py는 리뷰 다섯 개를 분류하고 답글 하나를 써요. 분류는 한 번에 입력 50토큰 안팎, 출력은 좋음이나 나쁨 같은 낱말 하나라 3토큰이에요. 0.5초면 끝나요. 답글은 입력이 54토큰으로 분류와 비슷한데, 출력이 214토큰이고 20.5초 걸렸어요. 시간이 출력 토큰 수를 따라가요. 모델은 토큰을 하나씩 이어 쓰니까요. 합계는 입력 303토큰, 출력 229토큰이에요. 이 토큰 수는 이 로컬 모델이 센 값이라, Claude 모델로 보내면 같은 글도 토큰 수가 조금 달라요. 어림에만 쓰고, 실제 청구는 콘솔의 사용량으로 확인해요. 출력은 Ollama 0.40.25와 qwen3:4b-instruct-2507-q4_K_M으로 실제로 받은 결과예요. 시간은 컴퓨터마다 크게 달라요.</aside>
+</section>
+<section id="prices" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">2. 기록하기</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">같은 표에서 출력 단가는 입력의 다섯 배예요</h2>
+<div data-build-in="stagger order 1" data-gap="80" style="position:absolute;left:96px;top:230px;width:1720px;display:flex;flex-direction:column"><div style="height:118px;display:flex;flex-direction:row;align-items:center"><p style="width:560px;flex:none;font-size:38px;font-weight:700;color:#4A5262">모델 (100만 토큰당 달러)</p><p style="width:260px;flex:none;font-size:38px;font-weight:700;color:#4A5262">입력</p><p style="width:260px;flex:none;font-size:38px;font-weight:700;color:#4A5262">출력</p><p style="width:340px;flex:none;font-size:38px;font-weight:700;color:#4A5262">캐시 쓰기 5분</p><p style="width:300px;flex:none;font-size:38px;font-weight:700;color:#4A5262">캐시 읽기</p></div><div style="min-height:130px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:560px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'Noto Sans KR', Arial, sans-serif;font-size:40px;line-height:1.35;color:#1D2330;font-weight:400;word-break:keep-all">Haiku 5.5</p><p style="width:260px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:40px;line-height:1.35;color:#2459C9;font-weight:700;word-break:keep-all">0.10</p><p style="width:260px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:40px;line-height:1.35;color:#0F7C86;font-weight:700;word-break:keep-all">0.50</p><p style="width:340px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:40px;line-height:1.35;color:#1D2330;font-weight:400;word-break:keep-all">0.125</p><p style="width:300px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:40px;line-height:1.35;color:#1D2330;font-weight:400;word-break:keep-all">0.01</p></div><div style="min-height:130px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:560px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'Noto Sans KR', Arial, sans-serif;font-size:40px;line-height:1.35;color:#1D2330;font-weight:400;word-break:keep-all">Sonnet 5.5</p><p style="width:260px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:40px;line-height:1.35;color:#2459C9;font-weight:700;word-break:keep-all">2.00</p><p style="width:260px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:40px;line-height:1.35;color:#0F7C86;font-weight:700;word-break:keep-all">10.00</p><p style="width:340px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:40px;line-height:1.35;color:#1D2330;font-weight:400;word-break:keep-all">2.50</p><p style="width:300px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:40px;line-height:1.35;color:#1D2330;font-weight:400;word-break:keep-all">0.10</p></div><div style="min-height:130px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:560px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'Noto Sans KR', Arial, sans-serif;font-size:40px;line-height:1.35;color:#1D2330;font-weight:400;word-break:keep-all">Opus 5.5</p><p style="width:260px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:40px;line-height:1.35;color:#2459C9;font-weight:700;word-break:keep-all">4.00</p><p style="width:260px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:40px;line-height:1.35;color:#0F7C86;font-weight:700;word-break:keep-all">20.00</p><p style="width:340px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:40px;line-height:1.35;color:#1D2330;font-weight:400;word-break:keep-all">5.00</p><p style="width:300px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:40px;line-height:1.35;color:#1D2330;font-weight:400;word-break:keep-all">0.20</p></div></div>
+<div data-build-in="fade order 2" style="position:absolute;left:900px;top:222px;width:232px;height:526px;box-sizing:border-box;border:5px solid #0F7C86;border-radius:10px"></div>
+<p data-build-in="fade order 2" style="position:absolute;left:916px;top:761px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:32px;font-weight:700;line-height:1.45;color:#0F7C86">입력의 5배</p>
+<p data-build-in="rise order 3" style="position:absolute;left:96px;top:860px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">단가는 자주 바뀌어요. 쓰기 전에 가격 페이지를 다시 확인해요. (2026-12-21 확인)</p>
+<aside>Anthropic 가격 페이지에서 2026-12-21에 옮긴 단가예요. 단위는 100만 토큰당 달러예요. 어느 모델이든 출력 단가가 입력의 다섯 배예요. 모델이 글을 읽는 것보다 한 토큰씩 써 나가는 일이 훨씬 비싸서 그래요. 그래서 3파트에서 답 길이부터 줄여요. 오른쪽 두 칸은 4파트의 캐시 값이에요. 캐시 읽기는 Sonnet과 Opus에서 입력의 20분의 1, Haiku는 10분의 1이에요. Haiku는 프롬프트가 10만 토큰을 넘으면 더 비싼 단가가 붙어요. 급하지 않은 일을 모아 보내는 배치 API는 입력과 출력 모두 절반이에요. 원화 환율은 바뀌어서 달러로만 적었어요. 단가는 2026-12-21에 확인한 Anthropic 가격표 값이에요.</aside>
+</section>
+<section id="cost_calc" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">2. 기록하기</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">28.96달러는 토큰 수에 단가를 곱해 나온 값이에요</h2>
+<div style="position:absolute;left:96px;top:200px;width:1728px;height:278px;background:#1F1F1F;border-radius:16px;overflow:hidden"><div style="height:56px;background:#181818;display:flex;flex-direction:row;align-items:flex-end"><div style="height:48px;min-width:240px;box-sizing:border-box;padding:0 24px;background:#1F1F1F;border-top:2px solid #0078D4;display:flex;align-items:center;gap:12px"><p style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:19px;font-weight:900;color:#3E9FD6">PY</p><p style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:22px;color:#FFFFFF;white-space:nowrap">usage.py</p></div><p style="margin-left:auto;margin-right:22px;align-self:center;font-family:'Noto Sans KR', Arial, sans-serif;font-size:20px;color:#8B949E;white-space:nowrap"></p></div><div style="padding:18px 0"><div style="height:46.5px;display:flex;align-items:center;padding-left:36px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;white-space:pre;color:#D4D4D4"><span style="white-space:pre"><span style="color:#569CD6">def</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#DCDCAA">cost</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">input_tokens</span><span style="color:#D4D4D4">:</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">int</span><span style="color:#D4D4D4">,</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">output_tokens</span><span style="color:#D4D4D4">:</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">int</span><span style="color:#D4D4D4">,</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">model</span><span style="color:#D4D4D4">:</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">str</span><span style="color:#D4D4D4">)</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#D4D4D4">-</span><span style="color:#D4D4D4">&gt;</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">float</span><span style="color:#D4D4D4">:</span></span></div><div style="height:46.5px;display:flex;align-items:center;padding-left:36px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;white-space:pre;color:#D4D4D4"><span style="white-space:pre"><span style="color:#D4D4D4">&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:#CE9178">"""토큰&nbsp;수를&nbsp;클라우드&nbsp;모델&nbsp;단가로&nbsp;바꿔요(달러)."""</span></span></div><div style="height:46.5px;display:flex;align-items:center;padding-left:36px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;white-space:pre;color:#D4D4D4"><span style="white-space:pre"><span style="color:#D4D4D4">&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:#9CDCFE">price</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#D4D4D4">=</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">PRICES</span><span style="color:#D4D4D4">[</span><span style="color:#9CDCFE">model</span><span style="color:#D4D4D4">]</span></span></div><div style="height:46.5px;display:flex;align-items:center;padding-left:36px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;white-space:pre;color:#D4D4D4"><span style="white-space:pre"><span style="color:#D4D4D4">&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:#C586C0">return</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">input_tokens</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#D4D4D4">*</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">price</span><span style="color:#D4D4D4">[</span><span style="color:#CE9178">"input"</span><span style="color:#D4D4D4">]</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#D4D4D4">+</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">output_tokens</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#D4D4D4">*</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">price</span><span style="color:#D4D4D4">[</span><span style="color:#CE9178">"output"</span><span style="color:#D4D4D4">]</span><span style="color:#D4D4D4">)</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#D4D4D4">/</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#B5CEA8">1_000_000</span></span></div></div></div>
+<div data-build-in="lspot order 1" data-ly="414" data-lh="46" data-bg="#1F1F1F" data-bar="#0F7C86" style="position:absolute;left:96px;top:256px;width:1728px;height:222px"></div>
+<p data-build-in="rise order 2" style="position:absolute;left:96px;top:574px;width:1728px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:52px;font-weight:700;color:#1D2330;white-space:nowrap">( <span style="color:#2459C9">303</span> × 2.00 + <span style="color:#0F7C86">229</span> × 10.00 ) ÷ 1,000,000 = <span style="color:#2459C9">0.002896</span></p>
+<p data-build-in="rise order 3" style="position:absolute;left:96px;top:698px;width:1728px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:52px;font-weight:700;color:#1D2330;white-space:nowrap">0.002896 × 10,000번 = <span id="sum" style="color:#2459C9">28.96</span> 달러</p>
+<p data-build-in="fade order 2" style="position:absolute;left:96px;top:528px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:28px;font-weight:700;line-height:1.45;color:#6A7180">합계 토큰 (7쪽 출력)</p>
+<svg data-build-in="draw order 4" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#2459C9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M765,708 C792,680 909,682 936,731 C938,774 864,792 810,786 C751,778 749,726 783,694"></path></g></svg>
+<div data-build-in="lspot-off order 4" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
+<p data-build-in="rise order 4" style="position:absolute;left:96px;top:844px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">Sonnet 5.5 단가로 셈했어요. Haiku 5.5면 같은 토큰이 1.45달러예요.</p>
+<aside>cost 함수는 앞 장의 셈을 그대로 코드로 옮긴 거예요. PRICES에서 모델의 단가를 꺼내, 입력 토큰에 입력 단가를, 출력 토큰에 출력 단가를 곱해 더하고 100만으로 나눠요. 아래는 Sonnet 5.5로 직접 넣어 본 값이에요. 합계 입력 303토큰에 2달러, 출력 229토큰에 10달러를 곱하면 묶음 한 번에 0.002896달러예요. 1센트도 안 되는 돈이에요. 그런데 하루 1만 번이면 28.96달러가 돼요. 한 번은 작아도 횟수가 곱해져서 커지는 게 LLM 비용이에요. 1파트 첫 장의 막대가 이 셈으로 나왔어요. 단가는 2026-12-21에 확인한 Anthropic 가격표 값이에요.</aside>
+</section>
+<section id="split" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">2. 기록하기</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">Sonnet으로 셈하면 비용의 78%가 답글 하나에서 나와요</h2>
+<div data-build-in="rise order 1" id="split" style="position:absolute;left:96px;top:300px;width:1728px;height:130px;border-radius:12px;display:flex;flex-direction:row;overflow:hidden"><div style="width:387px;flex:none;height:100%;background:#2459C9;display:flex;align-items:center;justify-content:center;border-right:3px solid #FFFFFF;box-sizing:border-box"><p style="font-size:34px;font-weight:700;color:#FFFFFF;white-space:nowrap">분류 5번  22%</p></div><div style="width:1341px;flex:none;height:100%;background:#0F7C86;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:34px;font-weight:700;color:#FFFFFF;white-space:nowrap">답글 1번  78%</p></div></div>
+<p data-build-in="fade order 1" style="position:absolute;left:96px;top:250px;font-size:28px;font-weight:700;color:#1D2330">묶음 한 번의 Sonnet 5.5 값 0.002896달러</p>
+<div data-build-in="stagger order 2" data-gap="90" style="position:absolute;left:96px;top:500px;width:1728px;display:flex;flex-direction:column"><div style="height:88px;display:flex;flex-direction:row;align-items:center"><p style="width:380px;flex:none;font-size:32px;font-weight:700;color:#4A5262">일</p><p style="width:400px;flex:none;font-size:32px;font-weight:700;color:#4A5262">입력 토큰</p><p style="width:400px;flex:none;font-size:32px;font-weight:700;color:#4A5262">출력 토큰</p><p style="width:548px;flex:none;font-size:32px;font-weight:700;color:#4A5262">값</p></div><div style="min-height:100px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:380px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'Noto Sans KR', Arial, sans-serif;font-size:34px;line-height:1.35;color:#1D2330;font-weight:400;word-break:keep-all">분류 5번</p><p style="width:400px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'Noto Sans KR', Arial, sans-serif;font-size:34px;line-height:1.35;color:#2459C9;font-weight:700;word-break:keep-all">입력 249</p><p style="width:400px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'Noto Sans KR', Arial, sans-serif;font-size:34px;line-height:1.35;color:#1D2330;font-weight:400;word-break:keep-all">출력 15</p><p style="width:548px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:34px;line-height:1.35;color:#1D2330;font-weight:400;word-break:keep-all">0.000648달러</p></div><div style="min-height:100px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:380px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'Noto Sans KR', Arial, sans-serif;font-size:34px;line-height:1.35;color:#1D2330;font-weight:400;word-break:keep-all">답글 1번</p><p style="width:400px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'Noto Sans KR', Arial, sans-serif;font-size:34px;line-height:1.35;color:#1D2330;font-weight:400;word-break:keep-all">입력 54</p><p style="width:400px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'Noto Sans KR', Arial, sans-serif;font-size:34px;line-height:1.35;color:#0F7C86;font-weight:700;word-break:keep-all">출력 214</p><p style="width:548px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:34px;line-height:1.35;color:#0F7C86;font-weight:700;word-break:keep-all">0.002248달러</p></div></div>
+<div data-build-in="fade order 3" style="position:absolute;left:72px;top:684px;width:1776px;height:108px;box-sizing:border-box;border:4px solid #0F7C86;border-radius:10px"></div>
+<p data-build-in="rise order 3" style="position:absolute;left:96px;top:860px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">줄일 곳은 토큰이 많고 단가가 비싼 출력 쪽이에요. 다음 파트에서 답 길이를 줄여요.</p>
+<aside>기록에 label을 남겨 둔 덕분에 묶음을 일별로 나눠 셈할 수 있어요. 분류 다섯 번은 입력 249토큰, 출력 15토큰으로 0.000648달러예요. 답글 한 번은 입력 54토큰에 출력 214토큰으로 0.002248달러예요. 묶음 값의 78%가 답글 하나예요. 출력 214토큰에 비싼 출력 단가 10달러가 곱해진 게 거의 전부예요. 그러니 분류 프롬프트를 아무리 다듬어도 크게 줄지 않고, 답글의 길이를 줄이는 쪽이 효과가 커요. 이 장의 값은 앞 장의 기록을 Sonnet 5.5 단가로 셈한 거예요. 단가는 2026-12-21에 확인한 Anthropic 가격표 값이에요.</aside>
+</section>
+<section id="short_code" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">3. 답 짧게 받기</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">같은 리뷰에 세 가지로 답글을 받아 비교해요</h2>
+<div style="position:absolute;left:96px;top:200px;width:1728px;height:352px;background:#1F1F1F;border-radius:16px;overflow:hidden"><div style="height:56px;background:#181818;display:flex;flex-direction:row;align-items:flex-end"><div style="height:48px;min-width:240px;box-sizing:border-box;padding:0 24px;background:#1F1F1F;border-top:2px solid #0078D4;display:flex;align-items:center;gap:12px"><p style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:19px;font-weight:900;color:#3E9FD6">PY</p><p style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:22px;color:#FFFFFF;white-space:nowrap">shorter.py</p></div><p style="margin-left:auto;margin-right:22px;align-self:center;font-family:'Noto Sans KR', Arial, sans-serif;font-size:20px;color:#8B949E;white-space:nowrap"></p></div><div style="padding:18px 0"><div style="height:37.2px;display:flex;align-items:center;padding-left:36px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:24px;white-space:pre;color:#D4D4D4"><span style="white-space:pre"><span style="color:#C586C0">from</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">usage</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#C586C0">import</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">LOG</span><span style="color:#D4D4D4">,</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">PRICES</span><span style="color:#D4D4D4">,</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">ask</span><span style="color:#D4D4D4">,</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">cost</span></span></div><div style="height:37.2px;display:flex;align-items:center;padding-left:36px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:24px;white-space:pre;color:#D4D4D4"><span style="white-space:pre">&nbsp;</span></div><div style="height:37.2px;display:flex;align-items:center;padding-left:36px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:24px;white-space:pre;color:#D4D4D4"><span style="white-space:pre"><span style="color:#9CDCFE">review</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#D4D4D4">=</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#CE9178">"주문하고&nbsp;20분을&nbsp;기다렸어요."</span></span></div><div style="height:37.2px;display:flex;align-items:center;padding-left:36px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:24px;white-space:pre;color:#D4D4D4"><span style="white-space:pre"><span style="color:#9CDCFE">answers</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#D4D4D4">=</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#D4D4D4">[</span><span style="color:#D4D4D4">]</span></span></div><div style="height:37.2px;display:flex;align-items:center;padding-left:36px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:24px;white-space:pre;color:#D4D4D4"><span style="white-space:pre"><span style="color:#9CDCFE">answers</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">append</span><span style="color:#D4D4D4">(</span><span style="color:#DCDCAA">ask</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">"당신은&nbsp;'우리&nbsp;카페'&nbsp;사장님이에요.&nbsp;리뷰에&nbsp;답글을&nbsp;써요."</span><span style="color:#D4D4D4">,</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">review</span><span style="color:#D4D4D4">,</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#CE9178">"그냥"</span><span style="color:#D4D4D4">)</span><span style="color:#D4D4D4">)</span></span></div><div style="height:37.2px;display:flex;align-items:center;padding-left:36px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:24px;white-space:pre;color:#D4D4D4"><span style="white-space:pre"><span style="color:#9CDCFE">answers</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">append</span><span style="color:#D4D4D4">(</span><span style="color:#DCDCAA">ask</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">"당신은&nbsp;'우리&nbsp;카페'&nbsp;사장님이에요.&nbsp;리뷰에&nbsp;해요체&nbsp;두&nbsp;문장으로&nbsp;답글을&nbsp;써요."</span><span style="color:#D4D4D4">,</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">review</span><span style="color:#D4D4D4">,</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#CE9178">"두&nbsp;문장"</span><span style="color:#D4D4D4">)</span><span style="color:#D4D4D4">)</span></span></div><div style="height:37.2px;display:flex;align-items:center;padding-left:36px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:24px;white-space:pre;color:#D4D4D4"><span style="white-space:pre"><span style="color:#9CDCFE">answers</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">append</span><span style="color:#D4D4D4">(</span><span style="color:#DCDCAA">ask</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">"당신은&nbsp;'우리&nbsp;카페'&nbsp;사장님이에요.&nbsp;리뷰에&nbsp;해요체&nbsp;두&nbsp;문장으로&nbsp;답글을&nbsp;써요."</span><span style="color:#D4D4D4">,</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">review</span><span style="color:#D4D4D4">,</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#CE9178">"상한&nbsp;30"</span><span style="color:#D4D4D4">,</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">num_predict</span><span style="color:#D4D4D4">=</span><span style="color:#B5CEA8">30</span><span style="color:#D4D4D4">)</span><span style="color:#D4D4D4">)</span></span></div></div></div>
+<svg data-build-in="draw order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#B8BEC9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M807.84,456.0 L863,459.0 918,454.0 973,459.0 1028,454.0"></path></g></svg>
+<div data-build-in="fade order 2" style="position:absolute;left:884px;top:464px;width:213px;height:29px;border-radius:6px;background:rgba(178,106,0,0.4);mix-blend-mode:screen"></div>
+<div data-build-in="fade order 3" style="position:absolute;left:1547px;top:501px;width:210px;height:29px;border-radius:6px;background:rgba(162,59,114,0.4);mix-blend-mode:screen"></div>
+<p data-build-in="fade order 1" style="position:absolute;left:96px;top:612px;white-space:nowrap;font-size:38px;font-weight:700;line-height:1.45;color:#6A7180"><span style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;display:inline-block;width:240px">그냥</span>길이를 정하지 않아요</p>
+<p data-build-in="fade order 2" style="position:absolute;left:96px;top:704px;white-space:nowrap;font-size:38px;font-weight:700;line-height:1.45;color:#B26A00"><span style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;display:inline-block;width:240px">두 문장</span>프롬프트로 길이를 정해요</p>
+<p data-build-in="fade order 3" style="position:absolute;left:96px;top:796px;white-space:nowrap;font-size:38px;font-weight:700;line-height:1.45;color:#A23B72"><span style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;display:inline-block;width:240px">상한 30</span>같은 프롬프트에 출력 토큰 상한 30</p>
+<div id="why" data-build-in="rise order 4" style="position:absolute;left:96px;top:976px;max-width:1480px;height:60px;box-sizing:border-box;display:flex;flex-direction:row;align-items:center;gap:18px;padding:0 26px;border-radius:12px;background:#EAF6FA;border:2px solid #A9D7E6"><p style="flex:none;font-size:24px;font-weight:900;color:#0F7C86;white-space:nowrap">왜 이렇게 쓰나요?</p><p style="font-size:24px;line-height:1.3;color:#1D2330;white-space:nowrap">출력 단가가 다섯 배라, 같은 일이면 답 길이가 비용을 가장 크게 바꿔요</p></div>
+<aside>shorter.py는 주문하고 20분 기다렸다는 리뷰 하나에 답글을 세 번 받아요. 첫 번째는 길이를 정하지 않았어요. 두 번째는 시스템 프롬프트에 해요체 두 문장으로라고 길이를 정했어요. 세 번째는 같은 프롬프트에 num_predict 30을 더 줬어요. num_predict는 Ollama의 옵션 이름이고, 모델이 쓸 수 있는 출력 토큰 수의 상한이에요. 클라우드 API에서는 max_tokens가 같은 일을 해요. 세 줄 모두 usage.py의 ask를 거쳐서 토큰 수가 LOG에 남아요. 아래 표는 각 줄이 무엇을 바꿨는지예요.</aside>
+</section>
+<section id="short_out" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">3. 답 짧게 받기</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">두 문장으로 정하니 출력이 214토큰에서 39토큰이 됐어요</h2>
+<div style="position:absolute;left:96px;top:200px;width:1728px;height:359px;background:#1E1E1E;border-radius:16px;overflow:hidden"><div style="height:52px;background:#2D2D2D;display:flex;flex-direction:row;align-items:center;gap:10px;padding:0 20px"><div style="width:14px;height:14px;border-radius:50%;background:#FF5F57"></div><div style="width:14px;height:14px;border-radius:50%;background:#FEBC2E"></div><div style="width:14px;height:14px;border-radius:50%;background:#28C840"></div><p style="margin-left:14px;font-family:'Noto Sans KR', Arial, sans-serif;font-size:20px;color:#BBBBBB;white-space:nowrap">터미널</p></div><div style="padding:16px 24px 0 24px;display:flex;flex-direction:column"><div style="display:flex;flex-direction:row;height:39.0px;align-items:center"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;color:#8B949E;white-space:pre">$&nbsp;</p><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;line-height:39.0px;white-space:pre;color:#FFFFFF">uv&nbsp;run&nbsp;src/shorter.py</p></div><div style="display:flex;flex-direction:row;height:39.0px;align-items:center"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;line-height:39.0px;white-space:pre;color:#C9D1D9">그냥&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;입력&nbsp;&nbsp;54&nbsp;출력&nbsp;214&nbsp;&nbsp;1만&nbsp;번이면&nbsp;Sonnet&nbsp;&nbsp;22.48달러</p></div><div style="display:flex;flex-direction:row;height:39.0px;align-items:center"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;line-height:39.0px;white-space:pre;color:#C9D1D9">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;답:&nbsp;안녕하세요,&nbsp;우리&nbsp;카페&nbsp;사장님입니다!&nbsp;😊&nbsp;&nbsp;&nbsp;20분을&nbsp;기다리셨다는&nbsp;말씀,&nbsp;정말&nbsp;아쉬운&nbsp;일이에요.&nbsp;저희는&nbsp;항상&nbsp;손님들의&nbsp;시간을&nbsp;</p></div><div style="display:flex;flex-direction:row;height:39.0px;align-items:center"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;line-height:39.0px;white-space:pre;color:#C9D1D9">두&nbsp;문장&nbsp;&nbsp;&nbsp;입력&nbsp;&nbsp;61&nbsp;출력&nbsp;&nbsp;39&nbsp;&nbsp;1만&nbsp;번이면&nbsp;Sonnet&nbsp;&nbsp;&nbsp;5.12달러</p></div><div style="display:flex;flex-direction:row;height:39.0px;align-items:center"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;line-height:39.0px;white-space:pre;color:#C9D1D9">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;답:&nbsp;안녕하세요,&nbsp;미안해요.&nbsp;20분&nbsp;기다리셨다는&nbsp;말씀&nbsp;정말&nbsp;이해합니다.&nbsp;다음엔&nbsp;더&nbsp;빠르게&nbsp;준비할&nbsp;수&nbsp;있도록&nbsp;노력하겠습니다!</p></div><div style="display:flex;flex-direction:row;height:39.0px;align-items:center"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;line-height:39.0px;white-space:pre;color:#C9D1D9">상한&nbsp;30&nbsp;&nbsp;입력&nbsp;&nbsp;61&nbsp;출력&nbsp;&nbsp;30&nbsp;&nbsp;1만&nbsp;번이면&nbsp;Sonnet&nbsp;&nbsp;&nbsp;4.22달러</p></div><div style="display:flex;flex-direction:row;height:39.0px;align-items:center"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;line-height:39.0px;white-space:pre;color:#C9D1D9">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;답:&nbsp;안녕하세요,&nbsp;미안해요.&nbsp;20분&nbsp;기다리셨다는&nbsp;말씀&nbsp;정말&nbsp;이해합니다.&nbsp;다음엔&nbsp;더&nbsp;빠르</p></div></div></div>
+<div data-build-in="fade order 1" style="position:absolute;left:368px;top:310px;width:118px;height:33px;border-radius:6px;background:rgba(15,124,134,0.38);mix-blend-mode:screen"></div>
+<div data-build-in="fade order 2" style="position:absolute;left:376px;top:388px;width:118px;height:33px;border-radius:6px;background:rgba(15,124,134,0.38);mix-blend-mode:screen"></div>
+<div data-build-in="fade order 3" style="position:absolute;left:368px;top:466px;width:118px;height:33px;border-radius:6px;background:rgba(162,59,114,0.38);mix-blend-mode:screen"></div>
+<svg data-build-in="draw order 4" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#8FB3FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="798.32" y="387.0" width="122.24000000000001" height="35.0" rx="8"></rect></g></svg>
+<div data-build-in="wipe order 4" style="position:absolute;left:330px;top:649px;width:1214px;height:62px;border-radius:8px;background:#0F7C86"></div><p style="position:absolute;left:96px;top:656px;width:210px;text-align:right;font-size:34px;font-weight:700;line-height:1.45;color:#1D2330;white-space:nowrap">그냥</p><p data-build-in="fade order 4" style="position:absolute;left:1562px;top:656px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:34px;font-weight:700;line-height:1.45;color:#0F7C86;white-space:nowrap">22.48달러</p>
+<div data-build-in="wipe order 4" style="position:absolute;left:330px;top:737px;width:276px;height:62px;border-radius:8px;background:#0F7C86"></div><p style="position:absolute;left:96px;top:744px;width:210px;text-align:right;font-size:34px;font-weight:700;line-height:1.45;color:#1D2330;white-space:nowrap">두 문장</p><p data-build-in="fade order 4" style="position:absolute;left:624px;top:744px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:34px;font-weight:700;line-height:1.45;color:#0F7C86;white-space:nowrap">5.12달러</p>
+<div data-build-in="wipe order 4" style="position:absolute;left:330px;top:825px;width:228px;height:62px;border-radius:8px;background:#A23B72"></div><p style="position:absolute;left:96px;top:832px;width:210px;text-align:right;font-size:34px;font-weight:700;line-height:1.45;color:#1D2330;white-space:nowrap">상한 30</p><p data-build-in="fade order 4" style="position:absolute;left:576px;top:832px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:34px;font-weight:700;line-height:1.45;color:#A23B72;white-space:nowrap">4.22달러</p>
+<p data-build-in="fade order 4" style="position:absolute;left:330px;top:593px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:28px;font-weight:700;line-height:1.45;color:#6A7180">1만 번이면 Sonnet 5.5</p>
+<aside>길이를 정하지 않은 답글은 출력이 214토큰이에요. 이모지까지 붙여서 길게 썼고, 70글자에서 잘라 찍었어요. 두 문장으로 정하니 39토큰이 됐어요. 1만 번이면 Sonnet 5.5로 22.48달러가 5.12달러, 4분의 1 아래로 줄었어요. 프롬프트 한 줄을 바꿨을 뿐이에요. 입력은 길이 지시 몇 토큰만큼 54에서 61로 늘었지만, 입력 단가가 싸서 거의 영향이 없어요. 상한 30은 4.22달러로 더 싸지만, 다음 장에서 보듯 답이 잘려요. 아래 막대는 각 줄 끝의 달러 값이에요. 단가는 2026-12-21에 확인한 Anthropic 가격표 값이에요. 출력은 Ollama 0.40.25와 qwen3:4b-instruct-2507-q4_K_M으로 실제로 받은 결과예요. 시간은 컴퓨터마다 크게 달라요.</aside>
+</section>
+<section id="cut" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">3. 답 짧게 받기</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">num_predict는 30토큰에서 말을 끊어요</h2>
+<div style="position:absolute;left:96px;top:210px;width:1728px;display:flex;flex-direction:column;gap:34px"><div data-build-in="rise order 1" style="box-sizing:border-box;padding:16px 32px 26px 32px;border-radius:20px;background:#FFFFFF;border:3px solid #0F7C86"><p style="font-size:22px;font-weight:700;color:#0F7C86;line-height:1.4">두 문장 · 출력 39토큰</p><p style="margin-top:8px;font-size:46px;line-height:1.5;color:#1D2330;word-break:keep-all">안녕하세요, 미안해요. 20분 기다리셨다는 말씀 정말 <span data-build-in="mark order 2" style="background:rgba(178,106,0,0.3);border-radius:6px">이해합니다</span>. 다음엔 더 빠르게 준비할 수 있도록 <span data-build-in="mark order 2" style="background:rgba(178,106,0,0.3);border-radius:6px">노력하겠습니다</span>!</p></div><div data-build-in="rise order 1" style="box-sizing:border-box;padding:16px 32px 26px 32px;border-radius:20px;background:#FFFFFF;border:3px solid #A23B72"><p style="font-size:22px;font-weight:700;color:#A23B72;line-height:1.4">두 문장 + num_predict 30 · 출력 30토큰</p><p style="margin-top:8px;font-size:46px;line-height:1.5;color:#1D2330;word-break:keep-all">안녕하세요, 미안해요. 20분 기다리셨다는 말씀 정말 이해합니다. <span data-build-in="mark order 1" style="background:rgba(163,49,49,0.32);border-radius:6px">다음엔 더 빠르</span></p></div><p data-build-in="rise order 3" style="font-size:44px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all"><span style="color:#A23B72">상한</span>은 넘치지 않게 막는 안전장치, <span style="color:#B26A00">길이</span>는 프롬프트로 정해요.</p></div>
+<p data-build-in="rise order 3" style="position:absolute;left:96px;top:860px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">두 문장이라 했는데 세 문장에 "~습니다"가 섞였어요. 이런 답을 자동으로 잡는 일은 3강에서 해요.</p>
+<aside>아래 말풍선이 num_predict 30을 준 답이에요. 30토큰째에서 다음엔 더 빠르까지 쓰고 끊겼어요. 모델은 상한이 있는지 모르고 쓰다가 잘려요. 그래서 상한을 길이 조절에 쓰면 손님은 끊긴 문장을 받아요. 상한은 모델이 길게 늘어놓아 비용이 넘치는 것을 막는 안전장치로 넉넉하게 두고, 길이는 프롬프트로 정해요. 위의 두 문장 답도 완벽하지 않아요. 두 문장이라 했는데 세 문장이고, 해요체라 했는데 이해합니다, 노력하겠습니다가 섞였어요. 작은 모델은 이런 지시를 자주 놓쳐요. M1 Max에서 2026년 12월 23일에 돌렸을 때는 두 문장 해요체로 맞게 나왔어요. 맞을 때도 있고 틀릴 때도 있어서 검사가 필요해요. 이런 답을 사람이 매번 보지 않고 잡는 방법은 3강 평가에서 해요. 출력은 Ollama 0.40.25와 qwen3:4b-instruct-2507-q4_K_M으로 실제로 받은 결과예요. 시간은 컴퓨터마다 크게 달라요.</aside>
+</section>
+<section id="cache_idea" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">4. 캐시</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">앞부분이 같으면 두 번째부터는 질문만 새로 읽어요</h2>
+<p data-build-in="fade order 1" style="position:absolute;left:96px;top:216px;font-size:26px;font-weight:700;color:#1D2330">1번째 요청</p>
+<div data-build-in="rise order 1" style="position:absolute;left:96px;top:260px;width:1728px;height:100px;border-radius:12px;display:flex;flex-direction:row;overflow:hidden"><div style="width:1180px;flex:none;height:100%;background:#2459C9;display:flex;align-items:center;justify-content:center;border-right:3px solid #FFFFFF;box-sizing:border-box"><p style="font-size:26px;font-weight:700;color:#FFFFFF;white-space:nowrap">규칙 + 매뉴얼 6개 파일  약 820토큰</p></div><div style="width:548px;flex:none;height:100%;background:#B26A00;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:26px;font-weight:700;color:#FFFFFF;white-space:nowrap">와이파이 비밀번호는 어디서 봐요?</p></div></div>
+<p data-build-in="fade order 1" style="position:absolute;left:286px;top:366px;width:800px;text-align:center;font-size:26px;font-weight:700;line-height:1.45;color:#2459C9;white-space:nowrap">처음부터 읽어요</p>
+<p data-build-in="fade order 2" style="position:absolute;left:96px;top:416px;font-size:26px;font-weight:700;color:#1D2330">2번째 요청</p>
+<div data-build-in="rise order 2" style="position:absolute;left:96px;top:460px;width:1728px;height:100px;border-radius:12px;display:flex;flex-direction:row;overflow:hidden"><div style="width:1180px;flex:none;height:100%;background:#C9D3E8;display:flex;align-items:center;justify-content:center;border-right:3px solid #FFFFFF;box-sizing:border-box"><p style="font-size:26px;font-weight:700;color:#2459C9;white-space:nowrap">규칙 + 매뉴얼 6개 파일  약 820토큰</p></div><div style="width:548px;flex:none;height:100%;background:#B26A00;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:26px;font-weight:700;color:#FFFFFF;white-space:nowrap">생일 할인 있어요?</p></div></div>
+<p data-build-in="fade order 2" style="position:absolute;left:286px;top:566px;width:800px;text-align:center;font-size:26px;font-weight:700;line-height:1.45;color:#2459C9;white-space:nowrap">기억해 둔 것을 꺼내 써요</p>
+<p data-build-in="fade order 2" style="position:absolute;left:96px;top:616px;font-size:26px;font-weight:700;color:#1D2330">3번째 요청</p>
+<div data-build-in="rise order 2" style="position:absolute;left:96px;top:660px;width:1728px;height:100px;border-radius:12px;display:flex;flex-direction:row;overflow:hidden"><div style="width:1180px;flex:none;height:100%;background:#C9D3E8;display:flex;align-items:center;justify-content:center;border-right:3px solid #FFFFFF;box-sizing:border-box"><p style="font-size:26px;font-weight:700;color:#2459C9;white-space:nowrap">규칙 + 매뉴얼 6개 파일  약 820토큰</p></div><div style="width:548px;flex:none;height:100%;background:#B26A00;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:26px;font-weight:700;color:#FFFFFF;white-space:nowrap">포인트는 언제 사라져요?</p></div></div>
+<p data-build-in="fade order 2" style="position:absolute;left:286px;top:766px;width:800px;text-align:center;font-size:26px;font-weight:700;line-height:1.45;color:#2459C9;white-space:nowrap">기억해 둔 것을 꺼내 써요</p>
+<p data-build-in="fade order 3" style="position:absolute;left:1150px;top:566px;width:800px;text-align:center;font-size:26px;font-weight:700;line-height:1.45;color:#B26A00;white-space:nowrap">새로 읽는 건 이 부분뿐</p>
+<p data-build-in="rise order 3" style="position:absolute;left:96px;top:880px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">Ollama는 이 일을 저절로 해요. 클라우드 API는 캐시 표시를 붙여 켜요.</p>
+<aside>RAG 과목처럼 매뉴얼을 통째로 시스템 프롬프트에 넣고 질문만 바꿔 세 번 묻는 장면이에요. 세 요청의 앞부분, 규칙과 매뉴얼 6개 파일 약 820토큰은 글자 하나까지 같아요. 바뀌는 건 끝의 질문 몇 토큰뿐이에요. 모델은 첫 요청에서 앞부분을 다 읽고, 읽은 결과를 메모리에 남겨 둬요. 두 번째 요청이 같은 앞부분으로 시작하면 그 결과를 꺼내 쓰고 질문만 새로 읽어요. 이걸 프롬프트 캐시라고 해요. 로컬에서는 시간이 줄고, 클라우드에서는 값이 줄어요. 띠의 길이는 비율을 보여 주려고 그린 그림이에요.</aside>
+</section>
+<section id="cache_out" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">4. 캐시</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">입력은 그대로 830토큰인데 읽는 시간은 7.55초에서 0.40초예요</h2>
+<div style="position:absolute;left:96px;top:200px;width:1728px;height:228px;background:#1F1F1F;border-radius:16px;overflow:hidden"><div style="height:56px;background:#181818;display:flex;flex-direction:row;align-items:flex-end"><div style="height:48px;min-width:240px;box-sizing:border-box;padding:0 24px;background:#1F1F1F;border-top:2px solid #0078D4;display:flex;align-items:center;gap:12px"><p style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:19px;font-weight:900;color:#3E9FD6">PY</p><p style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:22px;color:#FFFFFF;white-space:nowrap">cache_demo.py</p></div><p style="margin-left:auto;margin-right:22px;align-self:center;font-family:'Noto Sans KR', Arial, sans-serif;font-size:20px;color:#8B949E;white-space:nowrap"></p></div><div style="padding:18px 0"><div style="height:34.1px;display:flex;align-items:center;padding-left:36px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:22px;white-space:pre;color:#D4D4D4"><span style="white-space:pre"><span style="color:#9CDCFE">ollama</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">generate</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">model</span><span style="color:#D4D4D4">=</span><span style="color:#9CDCFE">MODEL</span><span style="color:#D4D4D4">,</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">prompt</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">""</span><span style="color:#D4D4D4">,</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">keep_alive</span><span style="color:#D4D4D4">=</span><span style="color:#B5CEA8">0</span><span style="color:#D4D4D4">)</span><span style="color:#D4D4D4">&nbsp;&nbsp;</span><span style="color:#6A9955">#&nbsp;모델&nbsp;내리기</span></span></div><div style="height:34.1px;display:flex;align-items:center;padding-left:36px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:22px;white-space:pre;color:#D4D4D4"><span style="white-space:pre">&nbsp;</span></div><div style="height:34.1px;display:flex;align-items:center;padding-left:36px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:22px;white-space:pre;color:#D4D4D4"><span style="white-space:pre"><span style="color:#C586C0">for</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">question</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#C586C0">in</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#D4D4D4">[</span><span style="color:#CE9178">"와이파이&nbsp;비밀번호는&nbsp;어디서&nbsp;봐요?"</span><span style="color:#D4D4D4">,</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#CE9178">"생일&nbsp;할인&nbsp;있어요?"</span><span style="color:#D4D4D4">,</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#CE9178">"포인트는&nbsp;언제&nbsp;사라져요?"</span><span style="color:#D4D4D4">]</span><span style="color:#D4D4D4">:</span></span></div><div style="height:34.1px;display:flex;align-items:center;padding-left:36px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:22px;white-space:pre;color:#D4D4D4"><span style="white-space:pre"><span style="color:#D4D4D4">&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:#DCDCAA">ask</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">SYSTEM</span><span style="color:#D4D4D4">,</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">question</span><span style="color:#D4D4D4">,</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">question</span><span style="color:#D4D4D4">)</span></span></div></div></div>
+<div data-build-in="fade order 1" style="position:absolute;left:656px;top:278px;width:166px;height:26px;border-radius:6px;background:rgba(162,59,114,0.4);mix-blend-mode:screen"></div>
+<div style="position:absolute;left:96px;top:452px;width:1728px;height:242px;background:#1E1E1E;border-radius:16px;overflow:hidden"><div style="height:52px;background:#2D2D2D;display:flex;flex-direction:row;align-items:center;gap:10px;padding:0 20px"><div style="width:14px;height:14px;border-radius:50%;background:#FF5F57"></div><div style="width:14px;height:14px;border-radius:50%;background:#FEBC2E"></div><div style="width:14px;height:14px;border-radius:50%;background:#28C840"></div><p style="margin-left:14px;font-family:'Noto Sans KR', Arial, sans-serif;font-size:20px;color:#BBBBBB;white-space:nowrap">터미널</p></div><div style="padding:16px 24px 0 24px;display:flex;flex-direction:column"><div style="display:flex;flex-direction:row;height:39.0px;align-items:center"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;color:#8B949E;white-space:pre">$&nbsp;</p><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;line-height:39.0px;white-space:pre;color:#FFFFFF">uv&nbsp;run&nbsp;src/cache_demo.py</p></div><div style="display:flex;flex-direction:row;height:39.0px;align-items:center"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;line-height:39.0px;white-space:pre;color:#C9D1D9">입력&nbsp;832토큰,&nbsp;입력&nbsp;읽기&nbsp;7.55초,&nbsp;전체&nbsp;12.8초&nbsp;&nbsp;와이파이&nbsp;비밀번호는&nbsp;어디서&nbsp;봐요?</p></div><div style="display:flex;flex-direction:row;height:39.0px;align-items:center"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;line-height:39.0px;white-space:pre;color:#C9D1D9">입력&nbsp;824토큰,&nbsp;입력&nbsp;읽기&nbsp;0.40초,&nbsp;전체&nbsp;5.9초&nbsp;&nbsp;생일&nbsp;할인&nbsp;있어요?</p></div><div style="display:flex;flex-direction:row;height:39.0px;align-items:center"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;line-height:39.0px;white-space:pre;color:#C9D1D9">입력&nbsp;827토큰,&nbsp;입력&nbsp;읽기&nbsp;0.43초,&nbsp;전체&nbsp;3.2초&nbsp;&nbsp;포인트는&nbsp;언제&nbsp;사라져요?</p></div></div></div>
+<svg data-build-in="draw order 2" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#8FB3FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M120,595.0 L173,598.0 225,593.0 278,598.0"></path></g></svg>
+<svg data-build-in="draw order 2" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#8FB3FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M120,634.0 L173,637.0 225,632.0 278,637.0"></path></g></svg>
+<svg data-build-in="draw order 2" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#8FB3FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M120,673.0 L173,676.0 225,671.0 278,676.0"></path></g></svg>
+<svg data-build-in="draw order 3" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#C4B2FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="307.28" y="561.0" width="217.20000000000002" height="35.0" rx="8"></rect></g></svg>
+<div data-build-in="fade order 4" style="position:absolute;left:305px;top:601px;width:221px;height:33px;border-radius:6px;background:rgba(90,59,184,0.38);mix-blend-mode:screen"></div>
+<div data-build-in="fade order 4" style="position:absolute;left:305px;top:640px;width:221px;height:33px;border-radius:6px;background:rgba(90,59,184,0.38);mix-blend-mode:screen"></div>
+<div data-build-in="wipe order 4" style="position:absolute;left:330px;top:734px;width:1132px;height:36px;border-radius:8px;background:#5A3BB8"></div><p style="position:absolute;left:96px;top:735px;width:210px;text-align:right;font-size:24px;font-weight:700;line-height:1.45;color:#1D2330;white-space:nowrap">1번째 입력 읽기</p><p data-build-in="fade order 4" style="position:absolute;left:1480px;top:735px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:24px;font-weight:700;line-height:1.45;color:#5A3BB8;white-space:nowrap">7.55초</p>
+<div data-build-in="wipe order 4" style="position:absolute;left:330px;top:786px;width:60px;height:36px;border-radius:8px;background:#5A3BB8"></div><p style="position:absolute;left:96px;top:787px;width:210px;text-align:right;font-size:24px;font-weight:700;line-height:1.45;color:#1D2330;white-space:nowrap">2번째 입력 읽기</p><p data-build-in="fade order 4" style="position:absolute;left:408px;top:787px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:24px;font-weight:700;line-height:1.45;color:#5A3BB8;white-space:nowrap">0.40초</p>
+<div data-build-in="wipe order 4" style="position:absolute;left:330px;top:838px;width:64px;height:36px;border-radius:8px;background:#5A3BB8"></div><p style="position:absolute;left:96px;top:839px;width:210px;text-align:right;font-size:24px;font-weight:700;line-height:1.45;color:#1D2330;white-space:nowrap">3번째 입력 읽기</p><p data-build-in="fade order 4" style="position:absolute;left:412px;top:839px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:24px;font-weight:700;line-height:1.45;color:#5A3BB8;white-space:nowrap">0.43초</p>
+<aside>cache_demo.py는 먼저 keep_alive 0으로 모델을 메모리에서 내려요. 앞서 읽어 둔 게 하나도 없는 상태에서 시작하려는 거예요. 그다음 같은 시스템 프롬프트로 질문 세 개를 차례로 보내요. 입력 토큰은 세 번 모두 830개 안팎으로 거의 같아요. 그런데 입력을 읽는 시간은 첫 번째가 7.55초, 두 번째와 세 번째는 0.4초 남짓이에요. 두 번째부터는 앞부분을 다시 읽지 않고 질문만 읽었으니까요. 첫 번째 전체 12.8초에는 모델을 메모리에 다시 올리는 시간도 들어 있어요. 응답의 prompt_eval_count는 꺼내 쓴 부분까지 세어서 숫자로는 차이가 안 보이고, 시간에서 보여요. 출력은 Ollama 0.40.25와 qwen3:4b-instruct-2507-q4_K_M으로 실제로 받은 결과예요. 시간은 컴퓨터마다 크게 달라요.</aside>
+</section>
+<section id="cache_cloud" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">4. 캐시</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">클라우드에서는 캐시로 읽은 입력을 20분의 1 값에 받아요</h2>
+<div style="position:absolute;left:96px;top:200px;width:1728px;height:203px;background:#1F1F1F;border-radius:16px;overflow:hidden"><div style="height:56px;background:#181818;display:flex;flex-direction:row;align-items:flex-end"><div style="height:48px;min-width:240px;box-sizing:border-box;padding:0 24px;background:#1F1F1F;border-top:2px solid #0078D4;display:flex;align-items:center;gap:12px"><p style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:19px;font-weight:900;color:#CBCB41">{ }</p><p style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:22px;color:#FFFFFF;white-space:nowrap">Anthropic API 요청 본문 (참고, 읽기만)</p></div><p style="margin-left:auto;margin-right:22px;align-self:center;font-family:'Noto Sans KR', Arial, sans-serif;font-size:20px;color:#8B949E;white-space:nowrap"></p></div><div style="padding:18px 0"><div style="height:37.2px;display:flex;align-items:center;padding-left:36px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:24px;white-space:pre;color:#D4D4D4"><span style="white-space:pre"><span style="color:#9CDCFE">"system"</span><span style="color:#D4D4D4">:</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#D4D4D4">[</span><span style="color:#D4D4D4">{</span><span style="color:#9CDCFE">"type"</span><span style="color:#D4D4D4">:</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#CE9178">"text"</span><span style="color:#D4D4D4">,</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#CE9178">"text"</span><span style="color:#D4D4D4">:</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#CE9178">"규칙과&nbsp;매뉴얼&nbsp;…"</span><span style="color:#D4D4D4">,</span></span></div><div style="height:37.2px;display:flex;align-items:center;padding-left:36px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:24px;white-space:pre;color:#D4D4D4"><span style="white-space:pre"><span style="color:#D4D4D4">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span style="color:#9CDCFE">"cache_control"</span><span style="color:#D4D4D4">:</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#D4D4D4">{</span><span style="color:#9CDCFE">"type"</span><span style="color:#D4D4D4">:</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#CE9178">"ephemeral"</span><span style="color:#D4D4D4">}</span><span style="color:#D4D4D4">}</span><span style="color:#D4D4D4">]</span><span style="color:#D4D4D4">,</span></span></div><div style="height:37.2px;display:flex;align-items:center;padding-left:36px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:24px;white-space:pre;color:#D4D4D4"><span style="white-space:pre"><span style="color:#9CDCFE">"messages"</span><span style="color:#D4D4D4">:</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#D4D4D4">[</span><span style="color:#D4D4D4">{</span><span style="color:#9CDCFE">"role"</span><span style="color:#D4D4D4">:</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#CE9178">"user"</span><span style="color:#D4D4D4">,</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#9CDCFE">"content"</span><span style="color:#D4D4D4">:</span><span style="color:#D4D4D4">&nbsp;</span><span style="color:#CE9178">"생일&nbsp;할인&nbsp;있어요?"</span><span style="color:#D4D4D4">}</span><span style="color:#D4D4D4">]</span></span></div></div></div>
+<div data-build-in="fade order 1" style="position:absolute;left:301px;top:315px;width:555px;height:29px;border-radius:6px;background:rgba(162,59,114,0.4);mix-blend-mode:screen"></div>
+<p data-build-in="fade order 1" style="position:absolute;left:931px;top:311px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:26px;font-weight:700;line-height:1.45;color:#F29AC6">← 여기까지 캐시에 넣어요</p>
+<div data-build-in="stagger order 2" data-gap="100" style="position:absolute;left:96px;top:463px;width:1728px;display:flex;flex-direction:column"><div style="height:84px;display:flex;flex-direction:row;align-items:center"><p style="width:330px;flex:none;font-size:28px;font-weight:700;color:#4A5262">Sonnet 5.5, 세 번</p><p style="width:960px;flex:none;font-size:28px;font-weight:700;color:#4A5262">셈</p><p style="width:438px;flex:none;font-size:28px;font-weight:700;color:#4A5262">입력 값</p></div><div style="min-height:96px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:330px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'Noto Sans KR', Arial, sans-serif;font-size:30px;line-height:1.35;color:#1D2330;font-weight:400;word-break:keep-all">캐시 없이</p><p style="width:960px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;line-height:1.35;color:#1D2330;font-weight:400;word-break:keep-all">2,483토큰 × 2.00</p><p style="width:438px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;line-height:1.35;color:#2459C9;font-weight:700;word-break:keep-all">0.00497달러</p></div><div style="min-height:96px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:330px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'Noto Sans KR', Arial, sans-serif;font-size:30px;line-height:1.35;color:#1D2330;font-weight:400;word-break:keep-all">캐시를 쓰면</p><p style="width:960px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;line-height:1.35;color:#1D2330;font-weight:400;word-break:keep-all">832 × 2.50 (쓰기)  +  1,651 × 0.10 (읽기)</p><p style="width:438px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;line-height:1.35;color:#1F8A4C;font-weight:700;word-break:keep-all">약 0.00225달러</p></div></div>
+<p data-build-in="fade order 3" style="position:absolute;left:426px;top:760px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:26px;font-weight:700;line-height:1.45;color:#6A7180">첫 번째는 캐시에 쓰느라 입력보다 25% 비싸고, 다음부터 20분의 1이에요</p>
+<p data-build-in="rise order 3" style="position:absolute;left:96px;top:859px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">앞 장의 토큰 수로 셈하면, 5분 안에 이어 물을 때 세 번 만에 입력 값이 절반 아래로 줄어요.</p>
+<aside>Anthropic API에서는 요청의 한 덩어리에 cache_control 표시를 붙여 캐시를 켜요. 표시를 붙인 곳까지가 캐시에 들어가요. 첫 요청은 그 부분을 캐시에 쓰면서 입력 단가보다 25% 비싼 쓰기 단가를 내요. 다음 요청부터 같은 앞부분은 캐시 읽기 단가 0.1달러, 입력의 20분의 1로 받아요. 캐시는 5분 동안 남고, 읽을 때마다 다시 5분으로 늘어나요. 질문이 그보다 뜸하면 매번 새로 써서 캐시를 안 쓸 때보다 25% 더 내요. 아래 표는 앞 장의 실제 토큰 수를 이 단가로 셈한 값이에요. 캐시 없이 0.00497달러, 캐시를 쓰면 약 0.00225달러예요. 질문 몇 토큰까지 캐시로 셈한 어림이고, cache_demo.py가 찍은 마지막 줄이에요. 위 코드는 API 키가 필요해서 이 강의에서는 돌리지 않고 모양만 봐요. 실제 응답의 usage에는 cache_creation_input_tokens와 cache_read_input_tokens 칸이 따로 와서 캐시가 됐는지 확인할 수 있어요. 앞부분이 너무 짧으면 표시를 붙여도 캐시되지 않으니, 최소 길이는 공식 문서에서 확인해요. 단가는 2026-12-21에 확인한 Anthropic 가격표 값이에요.</aside>
+</section>
+<section id="cache_order" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">4. 캐시</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">바뀌지 않는 것을 앞에, 바뀌는 것을 뒤에 둬요</h2>
+<p data-build-in="fade order 1" style="position:absolute;left:96px;top:226px;font-size:30px;font-weight:700;color:#1F8A4C">캐시가 되는 순서</p>
+<div data-build-in="rise order 1" style="position:absolute;left:96px;top:280px;width:1728px;height:110px;border-radius:12px;display:flex;flex-direction:row;overflow:hidden"><div style="width:300px;flex:none;height:100%;background:#3F5873;display:flex;align-items:center;justify-content:center;border-right:3px solid #FFFFFF;box-sizing:border-box"><p style="font-size:26px;font-weight:700;color:#FFFFFF;white-space:nowrap">규칙</p></div><div style="width:360px;flex:none;height:100%;background:#4A78D6;display:flex;align-items:center;justify-content:center;border-right:3px solid #FFFFFF;box-sizing:border-box"><p style="font-size:26px;font-weight:700;color:#FFFFFF;white-space:nowrap">도구 설명</p></div><div style="width:620px;flex:none;height:100%;background:#2459C9;display:flex;align-items:center;justify-content:center;border-right:3px solid #FFFFFF;box-sizing:border-box"><p style="font-size:26px;font-weight:700;color:#FFFFFF;white-space:nowrap">매뉴얼</p></div><div style="width:448px;flex:none;height:100%;background:#B26A00;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:26px;font-weight:700;color:#FFFFFF;white-space:nowrap">질문</p></div></div>
+<p data-build-in="fade order 1" style="position:absolute;left:96px;top:411px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:26px;font-weight:700;line-height:1.45;color:#1F8A4C">질문 앞까지는 요청마다 같아요</p>
+<p data-build-in="fade order 2" style="position:absolute;left:96px;top:530px;font-size:30px;font-weight:700;color:#A33131">캐시가 안 되는 순서</p>
+<div data-build-in="rise order 2" id="bad" style="position:absolute;left:96px;top:584px;width:1728px;height:110px;border-radius:12px;display:flex;flex-direction:row;overflow:hidden"><div style="width:300px;flex:none;height:100%;background:#A33131;display:flex;align-items:center;justify-content:center;border-right:3px solid #FFFFFF;box-sizing:border-box"><p style="font-size:26px;font-weight:700;color:#FFFFFF;white-space:nowrap">오늘 12-21 14:03</p></div><div style="width:230px;flex:none;height:100%;background:#E8B4B4;display:flex;align-items:center;justify-content:center;border-right:3px solid #FFFFFF;box-sizing:border-box"><p style="font-size:26px;font-weight:700;color:#A33131;white-space:nowrap">규칙</p></div><div style="width:276px;flex:none;height:100%;background:#E8B4B4;display:flex;align-items:center;justify-content:center;border-right:3px solid #FFFFFF;box-sizing:border-box"><p style="font-size:26px;font-weight:700;color:#A33131;white-space:nowrap">도구 설명</p></div><div style="width:474px;flex:none;height:100%;background:#E8B4B4;display:flex;align-items:center;justify-content:center;border-right:3px solid #FFFFFF;box-sizing:border-box"><p style="font-size:26px;font-weight:700;color:#A33131;white-space:nowrap">매뉴얼</p></div><div style="width:448px;flex:none;height:100%;background:#B26A00;display:flex;align-items:center;justify-content:center;box-sizing:border-box"><p style="font-size:26px;font-weight:700;color:#FFFFFF;white-space:nowrap">질문</p></div></div>
+<p data-build-in="fade order 2" style="position:absolute;left:96px;top:715px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:26px;font-weight:700;line-height:1.45;color:#A33131">맨 앞 한 글자가 바뀌면 뒤는 전부 처음부터 다시 읽어요</p>
+<div data-build-in="shake order 3" data-target="bad" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
+<p data-build-in="rise order 3" style="position:absolute;left:96px;top:840px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">날짜, 손님 이름, 무작위 순서 목록처럼 바뀌는 값은 질문 쪽으로 옮겨요.</p>
+<aside>캐시는 앞에서부터 글자가 같은 데까지만 꺼내 써요. 그래서 순서가 중요해요. 위처럼 규칙, 도구 설명, 매뉴얼처럼 요청마다 같은 것을 앞에 두고, 바뀌는 질문을 맨 뒤에 두면 앞부분 전체가 캐시돼요. 아래처럼 시스템 프롬프트 첫 줄에 지금 시각을 넣으면, 요청마다 맨 앞이 달라져서 뒤의 매뉴얼까지 매번 처음부터 읽어요. 한 글자라도 다르면 거기서부터는 새 글이니까요. 손님 이름, 무작위로 섞은 목록, 요청 번호도 같은 문제를 만들어요. 이런 값이 꼭 필요하면 질문 쪽으로 옮겨요. 띠는 순서를 보여 주려고 그린 그림이에요.</aside>
+</section>
+<section id="route" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">5. 모델 나눠 쓰기</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">쉬운 일은 작은 모델, 어려운 일은 큰 모델로 보내요</h2>
+<div data-build-in="rise order 1" style="position:absolute;left:96px;top:440px;width:340px;height:160px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:4px solid #B26A00;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:0 12px"><p style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:34px;font-weight:700;color:#B26A00;white-space:nowrap">들어온 일</p><p style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:22px;line-height:1.35;color:#4A5262;text-align:center;word-break:keep-all">종류를 보고 나눠요</p></div>
+<svg data-build-in="fade order 2" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="#1F8A4C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M444,520 L600,310"></path><path d="M597,326 L600,310 L586,317"></path></g></svg>
+<div data-build-in="rise order 2" style="position:absolute;left:610px;top:230px;width:1214px;height:160px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:3px solid #1F8A4C;display:flex;flex-direction:row;align-items:center;gap:28px;padding:0 32px"><p style="width:300px;flex:none;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:34px;font-weight:700;color:#1F8A4C;white-space:nowrap">Haiku · 로컬</p><div style="flex:1;display:flex;flex-direction:column;gap:6px"><p style="font-size:30px;font-weight:700;color:#1D2330;word-break:keep-all">리뷰 분류, 낱말 뽑기, 형식 바꾸기</p><p style="font-size:24px;color:#4A5262;word-break:keep-all">출력이 짧고 정답이 분명해요</p></div></div>
+<svg data-build-in="fade order 3" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="#2459C9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M444,520 L600,520"></path><path d="M586,527 L600,520 L586,513"></path></g></svg>
+<div data-build-in="rise order 3" style="position:absolute;left:610px;top:440px;width:1214px;height:160px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:3px solid #2459C9;display:flex;flex-direction:row;align-items:center;gap:28px;padding:0 32px"><p style="width:300px;flex:none;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:34px;font-weight:700;color:#2459C9;white-space:nowrap">Sonnet</p><div style="flex:1;display:flex;flex-direction:column;gap:6px"><p style="font-size:30px;font-weight:700;color:#1D2330;word-break:keep-all">답글, 요약, 매뉴얼 답</p><p style="font-size:24px;color:#4A5262;word-break:keep-all">글의 질이 중요해요</p></div></div>
+<svg data-build-in="fade order 4" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="#A23B72" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M444,520 L600,730"></path><path d="M586,723 L600,730 L597,714"></path></g></svg>
+<div data-build-in="rise order 4" style="position:absolute;left:610px;top:650px;width:1214px;height:160px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:3px solid #A23B72;display:flex;flex-direction:row;align-items:center;gap:28px;padding:0 32px"><p style="width:300px;flex:none;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:34px;font-weight:700;color:#A23B72;white-space:nowrap">Opus</p><div style="flex:1;display:flex;flex-direction:column;gap:6px"><p style="font-size:30px;font-weight:700;color:#1D2330;word-break:keep-all">계획, 코드 고치기, 에이전트</p><p style="font-size:24px;color:#4A5262;word-break:keep-all">틀리면 다시 하는 값이 더 커요</p></div></div>
+<p data-build-in="rise order 4" style="position:absolute;left:96px;top:890px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">에이전트와 하네스 1강의 나눠 보내기와 같은 모양이에요. 나누는 기준이 비용과 난이도예요.</p>
+<aside>모든 일을 가장 좋은 모델에 보낼 필요는 없어요. 리뷰를 좋음, 나쁨, 섞임으로 나누는 일은 출력이 낱말 하나고 정답이 분명해서 작고 싼 모델로 충분해요. 오늘 쓴 로컬 모델도 이 일을 해요. 답글, 요약, 매뉴얼 답처럼 글의 질이 손님에게 보이는 일은 중간 모델에 보내요. 계획을 세우거나 코드를 고치는 에이전트는 큰 모델에 보내요. 작은 모델이 틀려서 여러 번 다시 돌면 결국 더 비싸지니까요. 에이전트와 하네스 1강에서 종류마다 다른 프롬프트로 나눠 보냈던 것처럼, 여기서는 종류마다 다른 모델로 나눠 보내요.</aside>
+</section>
+<section id="route_cost" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">5. 모델 나눠 쓰기</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">분류만 Haiku로 보내면 하루 28.96달러가 22.80달러가 돼요</h2>
+<p data-build-in="fade order 1" style="position:absolute;left:96px;top:260px;font-size:30px;font-weight:700;color:#1D2330">모두 Sonnet 5.5</p>
+<div data-build-in="wipe order 1" style="position:absolute;left:96px;top:316px;width:1332px;height:56px;border-radius:8px;background:#2459C9"></div><p data-build-in="fade order 1" style="position:absolute;left:1446px;top:321px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;line-height:1.45;color:#2459C9;white-space:nowrap">28.96달러</p>
+<p data-build-in="fade order 2" style="position:absolute;left:96px;top:430px;font-size:30px;font-weight:700;color:#1D2330">분류는 Haiku 5.5, 답글은 Sonnet 5.5</p>
+<div data-build-in="wipe order 2" style="position:absolute;left:96px;top:486px;width:1049px;height:56px;border-radius:8px;background:#1F8A4C"></div><p data-build-in="fade order 2" style="position:absolute;left:1163px;top:491px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;line-height:1.45;color:#1F8A4C;white-space:nowrap">22.80달러</p>
+<p data-build-in="fade order 3" style="position:absolute;left:96px;top:600px;font-size:30px;font-weight:700;color:#1D2330">모두 Haiku 5.5</p>
+<div data-build-in="wipe order 3" style="position:absolute;left:96px;top:656px;width:67px;height:56px;border-radius:8px;background:#6A7180"></div><p data-build-in="fade order 3" style="position:absolute;left:181px;top:661px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;line-height:1.45;color:#6A7180;white-space:nowrap">1.45달러</p>
+<p data-build-in="fade order 2" style="position:absolute;left:1365px;top:492px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:30px;font-weight:700;line-height:1.45;color:#1F8A4C">← 21% 줄어요</p>
+<p data-build-in="rise order 3" style="position:absolute;left:96px;top:820px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">답글이 비용 대부분이라 분류만 옮기면 이만큼이에요. 답글을 옮기려면 두 모델의 평가 점수부터 재요.</p>
+<aside>2파트의 기록으로 나눠 보내기를 셈해 봤어요. 모두 Sonnet 5.5면 하루 28.96달러예요. 분류 다섯 번만 Haiku 5.5로 보내고 답글은 Sonnet 5.5에 두면 22.80달러로 21% 줄어요. 생각보다 덜 줄죠. 앞에서 본 것처럼 비용의 78%가 답글이라서 그래요. 모두 Haiku로 보내면 1.45달러까지 떨어지지만, 그건 작은 모델의 답글이 손님에게 내보낼 만할 때 얘기예요. 그래서 모델을 바꾸기 전에 RAG 7강이나 LangChain과 LangGraph 7강처럼 같은 평가 질문으로 두 모델의 점수를 재고, 점수가 거의 같을 때만 싼 모델로 바꿔요. 평가를 자동으로 돌리는 방법은 3강에서 해요. 가운데 줄 값은 기록의 토큰 수로 셈한 거예요. 단가는 2026-12-21에 확인한 Anthropic 가격표 값이에요.</aside>
+</section>
+<section id="month" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">6. 실제 상황</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">하루 어림에 30을 곱해 한 달 예산을 잡아요</h2>
+<div data-build-in="stagger order 1" data-gap="90" style="position:absolute;left:96px;top:220px;width:1728px;display:flex;flex-direction:column"><div style="height:108px;display:flex;flex-direction:row;align-items:center"><p style="width:560px;flex:none;font-size:38px;font-weight:700;color:#4A5262">모델</p><p style="width:520px;flex:none;font-size:38px;font-weight:700;color:#4A5262">하루 (달러)</p><p style="width:648px;flex:none;font-size:38px;font-weight:700;color:#4A5262">한 달, ×30 (달러)</p></div><div style="min-height:120px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:560px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'Noto Sans KR', Arial, sans-serif;font-size:40px;line-height:1.35;color:#1D2330;font-weight:400;word-break:keep-all">Haiku 5.5</p><p style="width:520px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:40px;line-height:1.35;color:#1D2330;font-weight:400;word-break:keep-all">1.45</p><p style="width:648px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:40px;line-height:1.35;color:#2459C9;font-weight:700;word-break:keep-all">43.44</p></div><div style="min-height:120px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:560px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'Noto Sans KR', Arial, sans-serif;font-size:40px;line-height:1.35;color:#1D2330;font-weight:400;word-break:keep-all">Sonnet 5.5</p><p style="width:520px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:40px;line-height:1.35;color:#1D2330;font-weight:400;word-break:keep-all">28.96</p><p style="width:648px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:40px;line-height:1.35;color:#2459C9;font-weight:700;word-break:keep-all">868.80</p></div><div style="min-height:120px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:560px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'Noto Sans KR', Arial, sans-serif;font-size:40px;line-height:1.35;color:#1D2330;font-weight:400;word-break:keep-all">Opus 5.5</p><p style="width:520px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:40px;line-height:1.35;color:#1D2330;font-weight:400;word-break:keep-all">57.92</p><p style="width:648px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:40px;line-height:1.35;color:#2459C9;font-weight:700;word-break:keep-all">1,737.60</p></div></div>
+<p data-build-in="rise order 2" style="position:absolute;left:96px;top:738px;font-size:30px;font-weight:700;color:#A33131">이 셈에 빠진 것</p>
+<p data-build-in="rise order 2" style="position:absolute;left:96px;top:794px;width:1728px;font-size:30px;line-height:1.5;color:#1D2330;word-break:keep-all">실패해서 다시 보낸 요청 · 에이전트가 도구를 여러 번 부른 반복 · 평가를 돌린 호출 · 손님 수가 느는 것</p>
+<p data-build-in="rise order 3" style="position:absolute;left:96px;top:918px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">어림은 시작점이에요. 실제 값은 매일 기록을 합쳐 확인해요.</p>
+<aside>하루 값에 30을 곱하면 한 달 예산이 나와요. 같은 묶음을 Sonnet 5.5로 하루 1만 번 돌리면 한 달 868.80달러, Opus 5.5면 1,737.60달러예요. 한 달 값은 하루 값을 반올림하기 전 숫자로 셈했어요. 그런데 이 셈은 늘 실제보다 작게 나와요. 실패해서 다시 보낸 요청, 에이전트가 도구를 부르며 여러 번 돈 반복, 평가를 돌린 호출이 빠졌으니까요. 그래서 어림으로 예산을 잡고, 서비스가 돌기 시작하면 2파트처럼 남긴 기록을 매일 합쳐서 어림과 비교해요. 클라우드라면 응답의 usage 칸 값을 그대로 기록해요. 단가는 2026-12-21에 확인한 Anthropic 가격표 값이에요.</aside>
+</section>
+<section id="agent_tokens" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">6. 실제 상황</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">도구 설명과 앞 대화는 요청마다 입력으로 다시 가요</h2>
+<div style="position:absolute;left:96px;top:200px;width:1728px;height:302px;background:#1E1E1E;border-radius:16px;overflow:hidden"><div style="height:52px;background:#2D2D2D;display:flex;flex-direction:row;align-items:center;gap:10px;padding:0 20px"><div style="width:14px;height:14px;border-radius:50%;background:#FF5F57"></div><div style="width:14px;height:14px;border-radius:50%;background:#FEBC2E"></div><div style="width:14px;height:14px;border-radius:50%;background:#28C840"></div><p style="margin-left:14px;font-family:'Noto Sans KR', Arial, sans-serif;font-size:20px;color:#BBBBBB;white-space:nowrap">터미널 · 같은 질문 "라떼 얼마예요?"</p></div><div style="padding:16px 24px 0 24px;display:flex;flex-direction:column"><div style="display:flex;flex-direction:row;height:54.0px;align-items:center"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:36px;color:#8B949E;white-space:pre">$&nbsp;</p><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:36px;line-height:54.0px;white-space:pre;color:#FFFFFF">uv&nbsp;run&nbsp;--with&nbsp;ollama&nbsp;tools/gen_slides_extra.py</p></div><div style="display:flex;flex-direction:row;height:54.0px;align-items:center"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:36px;line-height:54.0px;white-space:pre;color:#C9D1D9">규칙&nbsp;+&nbsp;질문&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;입력&nbsp;&nbsp;&nbsp;36토큰</p></div><div style="display:flex;flex-direction:row;height:54.0px;align-items:center"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:36px;line-height:54.0px;white-space:pre;color:#C9D1D9">+&nbsp;도구&nbsp;설명&nbsp;2개&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;입력&nbsp;&nbsp;272토큰</p></div><div style="display:flex;flex-direction:row;height:54.0px;align-items:center"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:36px;line-height:54.0px;white-space:pre;color:#C9D1D9">+&nbsp;앞&nbsp;대화&nbsp;6줄&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;입력&nbsp;&nbsp;386토큰</p></div></div></div>
+<div data-build-in="fade order 1" style="position:absolute;left:660px;top:325px;width:117px;height:48px;border-radius:6px;background:rgba(36,89,201,0.38);mix-blend-mode:screen"></div>
+<div data-build-in="fade order 2" style="position:absolute;left:650px;top:379px;width:139px;height:48px;border-radius:6px;background:rgba(36,89,201,0.38);mix-blend-mode:screen"></div>
+<div data-build-in="fade order 3" style="position:absolute;left:639px;top:433px;width:139px;height:48px;border-radius:6px;background:rgba(36,89,201,0.38);mix-blend-mode:screen"></div>
+<div data-build-in="wipe order 1" style="position:absolute;left:420px;top:562px;width:115px;height:62px;border-radius:8px;background:#2459C9"></div><p style="position:absolute;left:96px;top:569px;width:300px;text-align:right;font-size:34px;font-weight:700;line-height:1.45;color:#1D2330;white-space:nowrap">규칙 + 질문</p><p data-build-in="fade order 1" style="position:absolute;left:553px;top:569px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:34px;font-weight:700;line-height:1.45;color:#2459C9;white-space:nowrap">36토큰</p>
+<div data-build-in="wipe order 2" style="position:absolute;left:420px;top:652px;width:870px;height:62px;border-radius:8px;background:#2459C9"></div><p style="position:absolute;left:96px;top:659px;width:300px;text-align:right;font-size:34px;font-weight:700;line-height:1.45;color:#1D2330;white-space:nowrap">+ 도구 설명 2개</p><p data-build-in="fade order 2" style="position:absolute;left:1308px;top:659px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:34px;font-weight:700;line-height:1.45;color:#2459C9;white-space:nowrap">272토큰</p>
+<div data-build-in="wipe order 3" style="position:absolute;left:420px;top:742px;width:1235px;height:62px;border-radius:8px;background:#2459C9"></div><p style="position:absolute;left:96px;top:749px;width:300px;text-align:right;font-size:34px;font-weight:700;line-height:1.45;color:#1D2330;white-space:nowrap">+ 앞 대화 6줄</p><p data-build-in="fade order 3" style="position:absolute;left:1673px;top:749px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:34px;font-weight:700;line-height:1.45;color:#2459C9;white-space:nowrap">386토큰</p>
+<p data-build-in="rise order 4" style="position:absolute;left:96px;top:856px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">질문은 그대로인데 같이 가는 것만 늘었어요.</p>
+<aside>같은 질문 라떼 얼마예요를 세 번 보냈어요. 규칙과 질문만 보내면 입력 36토큰이에요. 가격 찾기와 주문 찾기 도구 설명 두 개를 붙이니 272토큰이 됐어요. 앞 대화 여섯 줄까지 붙이면 386토큰이에요. 에이전트는 이걸 매 단계 다시 보내요. 도구가 열 개, 대화가 길어지고, 도구를 세 번 부르면 질문 하나에 수천 토큰이 돼요. 에이전트와 하네스 2강에서 규칙 파일과 도구 설명이 대화 창을 차지했던 것과 같은 이야기예요. 그래서 에이전트 비용은 어림 대신 실제 기록으로 재요. 이 출력은 슬라이드용으로 tools/gen_slides_extra.py에서 따로 받았고, 답은 한 토큰만 받았어요. 출력은 Ollama 0.40.25와 qwen3:4b-instruct-2507-q4_K_M으로 실제로 받은 결과예요. 시간은 컴퓨터마다 크게 달라요.</aside>
+</section>
+<section id="limit" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">6. 실제 상황</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">청구 한도는 콘솔에서, 호출 한도는 코드에서 걸어요</h2>
+<div data-build-in="rise order 1" data-dimgroup="lim" style="position:absolute;left:96px;top:220px;width:1728px;height:130px;box-sizing:border-box;border-top:2px solid #E1DED6;display:flex;flex-direction:row;align-items:center;gap:32px"><p style="width:240px;flex:none;font-size:34px;font-weight:900;color:#2459C9;white-space:nowrap">콘솔</p><p style="width:560px;flex:none;font-size:34px;font-weight:700;color:#1D2330;white-space:nowrap">한 달 사용 한도</p><p style="flex:1;font-size:28px;color:#4A5262;word-break:keep-all">넘으면 API가 요청을 받지 않아요</p></div>
+<div data-build-in="rise order 2" data-dimgroup="lim" style="position:absolute;left:96px;top:370px;width:1728px;height:130px;box-sizing:border-box;border-top:2px solid #E1DED6;display:flex;flex-direction:row;align-items:center;gap:32px"><p style="width:240px;flex:none;font-size:34px;font-weight:900;color:#A23B72;white-space:nowrap">코드</p><p style="width:560px;flex:none;font-size:34px;font-weight:700;color:#1D2330;white-space:nowrap">호출 횟수, 토큰 수 한도</p><p style="flex:1;font-size:28px;color:#4A5262;word-break:keep-all">LangChain과 LangGraph 4강의 호출 횟수 제한</p></div>
+<div data-build-in="rise order 3" data-dimgroup="lim" style="position:absolute;left:96px;top:520px;width:1728px;height:130px;box-sizing:border-box;border-top:2px solid #E1DED6;display:flex;flex-direction:row;align-items:center;gap:32px"><p style="width:240px;flex:none;font-size:34px;font-weight:900;color:#A23B72;white-space:nowrap">호출 하나</p><p style="width:560px;flex:none;font-size:34px;font-weight:700;color:#1D2330;white-space:nowrap">출력 토큰 상한</p><p style="flex:1;font-size:28px;color:#4A5262;word-break:keep-all">num_predict, 클라우드는 max_tokens</p></div>
+<div data-build-in="rise order 4" data-dimgroup="lim" style="position:absolute;left:96px;top:670px;width:1728px;height:130px;box-sizing:border-box;border-top:2px solid #E1DED6;display:flex;flex-direction:row;align-items:center;gap:32px"><p style="width:240px;flex:none;font-size:34px;font-weight:900;color:#1F8A4C;white-space:nowrap">기록</p><p style="width:560px;flex:none;font-size:34px;font-weight:700;color:#1D2330;white-space:nowrap">날마다 합쳐 보기</p><p style="flex:1;font-size:28px;color:#4A5262;word-break:keep-all">어림과 실제가 벌어지면 바로 알아요</p></div>
+<p data-build-in="rise order 4" style="position:absolute;left:96px;top:850px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">한 겹만 두면 코드 실수 하나로 밤새 같은 요청이 돌 수 있어요.</p>
+<aside>비용이 넘치지 않게 여러 겹으로 막아요. 맨 바깥은 클라우드 콘솔의 월 사용 한도예요. 넘으면 API가 요청을 받지 않아서 청구서가 끝없이 커지지 않아요. 그 안쪽은 코드예요. LangChain과 LangGraph 4강에서 에이전트가 모델과 도구를 부르는 횟수를 제한했던 것처럼, 요청 하나가 쓸 수 있는 호출 수와 토큰 수에 한도를 둬요. 호출 하나에는 오늘 본 출력 토큰 상한을 걸어요. 마지막으로 2파트의 기록을 날마다 합쳐 봐요. 반복문 실수 하나로 같은 요청이 밤새 돌면 콘솔 한도에 걸리기 전까지 돈이 나가니까요. 기록을 모아 보는 방법은 다음 강의에서 더 해요.</aside>
+</section>
+<section id="trouble" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">막힐 때</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">오늘 만난 문제를 메시지나 증상으로 찾아요</h2>
+<div data-build-in="stagger order 1" data-gap="60" style="position:absolute;left:96px;top:200px;width:1728px;display:flex;flex-direction:column"><div style="height:124px;display:flex;flex-direction:row;align-items:center"><p style="width:520px;flex:none;font-size:26px;font-weight:700;color:#4A5262">메시지·증상</p><p style="width:640px;flex:none;font-size:26px;font-weight:700;color:#4A5262">원인</p><p style="width:568px;flex:none;font-size:26px;font-weight:700;color:#4A5262">해결</p></div><div style="min-height:136px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:520px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;line-height:1.35;color:#1D2330;font-weight:400;word-break:keep-all">첫 호출만 몇 초 더 걸려요</p><p style="width:640px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'Noto Sans KR', Arial, sans-serif;font-size:28px;line-height:1.35;color:#1D2330;font-weight:400;word-break:keep-all">모델을 메모리에 올리고, 앞부분을 처음 읽어요</p><p style="width:568px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'Noto Sans KR', Arial, sans-serif;font-size:28px;line-height:1.35;color:#1D2330;font-weight:400;word-break:keep-all">정상이에요. 시간을 잴 때 첫 호출은 따로 봐요</p></div><div style="min-height:136px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:520px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;line-height:1.35;color:#1D2330;font-weight:400;word-break:keep-all">두 번째도 빨라지지 않아요</p><p style="width:640px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'Noto Sans KR', Arial, sans-serif;font-size:28px;line-height:1.35;color:#1D2330;font-weight:400;word-break:keep-all">앞부분이 매번 달라요 (날짜, 무작위 순서)</p><p style="width:568px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'Noto Sans KR', Arial, sans-serif;font-size:28px;line-height:1.35;color:#1D2330;font-weight:400;word-break:keep-all">바뀌는 값은 프롬프트 뒤로 옮겨요</p></div><div style="min-height:136px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:520px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;line-height:1.35;color:#1D2330;font-weight:400;word-break:keep-all">답이 중간에 잘려요</p><p style="width:640px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'Noto Sans KR', Arial, sans-serif;font-size:28px;line-height:1.35;color:#1D2330;font-weight:400;word-break:keep-all">num_predict 상한에 걸렸어요</p><p style="width:568px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'Noto Sans KR', Arial, sans-serif;font-size:28px;line-height:1.35;color:#1D2330;font-weight:400;word-break:keep-all">길이는 프롬프트로 정하고 상한은 넉넉하게</p></div><div style="min-height:136px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:520px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;line-height:1.35;color:#1D2330;font-weight:400;word-break:keep-all">어림한 값과 청구서가 달라요</p><p style="width:640px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'Noto Sans KR', Arial, sans-serif;font-size:28px;line-height:1.35;color:#1D2330;font-weight:400;word-break:keep-all">토큰 세는 방법이 다르고, 재시도와 반복이 빠졌어요</p><p style="width:568px;flex:none;padding-right:16px;box-sizing:border-box;font-family:'Noto Sans KR', Arial, sans-serif;font-size:28px;line-height:1.35;color:#1D2330;font-weight:400;word-break:keep-all">실제 응답의 usage 값을 기록해 합쳐요</p></div></div>
+<aside>오늘 만날 수 있는 증상을 한 표에 모았어요. 오늘은 오류 메시지가 나는 일이 없어서 모두 증상이에요. 시간을 잴 때 첫 호출이 느린 건 모델을 메모리에 올리는 시간 때문이라 늘 따로 봐요. 캐시가 안 되면 프롬프트 앞부분에 바뀌는 값이 있는지부터 찾아요.</aside>
+</section>
+<section id="recap" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">정리</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">오늘 배운 것을 언제 쓰나요</h2>
+<div data-build-in="stagger order 1" data-gap="70" style="position:absolute;left:96px;top:200px;width:1728px;display:flex;flex-direction:column"><div style="height:84px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:520px;flex:none;font-size:28px;color:#1D2330">호출마다 토큰을 남겨요</p><p style="width:320px;flex:none;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;color:#2459C9;white-space:nowrap">eval_count</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:22px;color:#4A5262;white-space:pre">response.prompt_eval_count, eval_count</p></div><div style="height:84px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:520px;flex:none;font-size:28px;color:#1D2330">걸린 시간을 재요</p><p style="width:320px;flex:none;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;color:#5A3BB8;white-space:nowrap">perf_counter</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:22px;color:#4A5262;white-space:pre">time.perf_counter() - start</p></div><div style="height:84px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:520px;flex:none;font-size:28px;color:#1D2330">달러로 바꿔요</p><p style="width:320px;flex:none;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;color:#2459C9;white-space:nowrap">cost()</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:22px;color:#4A5262;white-space:pre">(입력 × 입력 단가 + 출력 × 출력 단가) / 1e6</p></div><div style="height:84px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:520px;flex:none;font-size:28px;color:#1D2330">답 길이를 정해요</p><p style="width:320px;flex:none;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;color:#B26A00;white-space:nowrap">프롬프트</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:22px;color:#4A5262;white-space:pre">"해요체 두 문장으로"</p></div><div style="height:84px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:520px;flex:none;font-size:28px;color:#1D2330">넘치지 않게 막아요</p><p style="width:320px;flex:none;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;color:#A23B72;white-space:nowrap">num_predict</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:22px;color:#4A5262;white-space:pre">options={"num_predict": 30}</p></div><div style="height:84px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:520px;flex:none;font-size:28px;color:#1D2330">앞부분을 다시 쓰게 해요</p><p style="width:320px;flex:none;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;color:#5A3BB8;white-space:nowrap">캐시</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:22px;color:#4A5262;white-space:pre">바뀌지 않는 것을 앞에, 질문을 뒤에</p></div></div>
+<div data-build-in="rise order 2" style="position:absolute;left:96px;top:764px;width:1728px;height:150px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid #E1DED6;display:flex;flex-direction:row;align-items:center;gap:28px;padding:0 36px"><p style="font-size:28px;font-weight:700;color:#0F7C86;white-space:nowrap">다음 강의</p><p style="font-size:28px;line-height:1.45;color:#1D2330;word-break:keep-all">다음 강의에서는 요청 한 번을 단계로 나눠 어디서 시간이 드는지 재고, 요청마다 JSON 기록을 남겨요.</p></div>
+<aside>오늘 쓴 것을 언제 쓰는지로 정리해요. 호출마다 응답의 토큰 수와 걸린 시간을 남기고, cost 함수로 단가를 곱해 달러로 바꿔요. 줄일 때는 답 길이를 프롬프트로 정하고, 넘치지 않게 num_predict로 상한을 걸어요. 캐시가 되도록 바뀌지 않는 것을 앞에 두고, 쉬운 일은 작은 모델로 보내요. 다음 강의에서는 요청 하나를 임베딩, 찾기, 모델, 검사 단계로 나눠 재는 추적과, 요청마다 남기는 기록을 만들어요.</aside>
+</section>
+<section id="cheatsheet" data-transition="fade" style="background:#FFFFFF;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">한 장 요약</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">LLM 비용을 재고 줄이는 법</h2>
+<p style="position:absolute;left:96px;top:192px;font-size:32px;font-weight:900;color:#2459C9">코드와 셈</p>
+<div style="position:absolute;left:96px;top:250px;width:840px;height:88px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:370px;flex:none;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:23px;font-weight:700;color:#2459C9;white-space:nowrap">prompt_eval_count</p><p style="flex:1;font-size:24px;line-height:1.35;color:#1D2330;word-break:keep-all">입력 토큰 수</p></div>
+<div style="position:absolute;left:96px;top:338px;width:840px;height:88px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:370px;flex:none;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:23px;font-weight:700;color:#2459C9;white-space:nowrap">eval_count</p><p style="flex:1;font-size:24px;line-height:1.35;color:#1D2330;word-break:keep-all">출력 토큰 수</p></div>
+<div style="position:absolute;left:96px;top:426px;width:840px;height:88px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:370px;flex:none;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:23px;font-weight:700;color:#2459C9;white-space:nowrap">prompt_eval_duration</p><p style="flex:1;font-size:24px;line-height:1.35;color:#1D2330;word-break:keep-all">입력 읽는 시간 (나노초)</p></div>
+<div style="position:absolute;left:96px;top:514px;width:840px;height:88px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:370px;flex:none;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:23px;font-weight:700;color:#2459C9;white-space:nowrap">num_predict</p><p style="flex:1;font-size:24px;line-height:1.35;color:#1D2330;word-break:keep-all">출력 토큰 상한</p></div>
+<div style="position:absolute;left:96px;top:602px;width:840px;height:88px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:370px;flex:none;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:23px;font-weight:700;color:#2459C9;white-space:nowrap">keep_alive=0</p><p style="flex:1;font-size:24px;line-height:1.35;color:#1D2330;word-break:keep-all">모델을 메모리에서 내리기</p></div>
+<div style="position:absolute;left:96px;top:690px;width:840px;height:88px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:370px;flex:none;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:23px;font-weight:700;color:#2459C9;white-space:nowrap">÷ 1,000,000</p><p style="flex:1;font-size:24px;line-height:1.35;color:#1D2330;word-break:keep-all">단가는 100만 토큰당</p></div>
+<p style="position:absolute;left:984px;top:192px;font-size:32px;font-weight:900;color:#0F7C86">낱말</p>
+<div style="position:absolute;left:984px;top:250px;width:840px;height:88px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:300px;flex:none;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:23px;font-weight:700;color:#0F7C86;white-space:nowrap">입력 토큰</p><p style="flex:1;font-size:24px;line-height:1.35;color:#1D2330;word-break:keep-all">모델이 읽은 것 전부</p></div>
+<div style="position:absolute;left:984px;top:338px;width:840px;height:88px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:300px;flex:none;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:23px;font-weight:700;color:#0F7C86;white-space:nowrap">출력 토큰</p><p style="flex:1;font-size:24px;line-height:1.35;color:#1D2330;word-break:keep-all">모델이 쓴 것, 입력의 5배 값</p></div>
+<div style="position:absolute;left:984px;top:426px;width:840px;height:88px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:300px;flex:none;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:23px;font-weight:700;color:#0F7C86;white-space:nowrap">프롬프트 캐시</p><p style="flex:1;font-size:24px;line-height:1.35;color:#1D2330;word-break:keep-all">같은 앞부분은 다시 안 읽어요</p></div>
+<div style="position:absolute;left:984px;top:514px;width:840px;height:88px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:300px;flex:none;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:23px;font-weight:700;color:#0F7C86;white-space:nowrap">캐시 쓰기, 읽기</p><p style="flex:1;font-size:24px;line-height:1.35;color:#1D2330;word-break:keep-all">입력의 1.25배, 20분의 1 (Sonnet)</p></div>
+<div style="position:absolute;left:984px;top:602px;width:840px;height:88px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:300px;flex:none;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:23px;font-weight:700;color:#0F7C86;white-space:nowrap">나눠 쓰기</p><p style="flex:1;font-size:24px;line-height:1.35;color:#1D2330;word-break:keep-all">쉬운 일은 작은 모델로</p></div>
+<div style="position:absolute;left:984px;top:690px;width:840px;height:88px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:300px;flex:none;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:23px;font-weight:700;color:#0F7C86;white-space:nowrap">배치 API</p><p style="flex:1;font-size:24px;line-height:1.35;color:#1D2330;word-break:keep-all">급하지 않은 일, 절반 값</p></div>
+<aside>왼쪽은 오늘 쓴 코드 이름, 오른쪽은 오늘 배운 낱말이에요. 단가 숫자는 바뀌니 표 대신 가격 페이지를 다시 봐요.</aside>
+</section>
+<p id="pl-cp">© 2026 Woogi Kang · AX Engineer Roadmap · MIT License</p>
+</div>
+<button id="pl-hl" class="hint" aria-label="이전 쪽"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15,5 8,12 15,19"/></svg></button><button id="pl-hr" class="hint" aria-label="다음 쪽"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,5 16,12 9,19"/></svg></button>
+<button id="pl-copy" data-tip="복사" aria-label="복사"><svg class="cp" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></svg><svg class="ok" viewBox="0 0 24 24"><polyline points="5,12.5 10,17.5 19,7"/></svg></button>
+<div id="pl-toast"></div>
+<div id="pl-rotate">휴대폰을 가로로 돌리면 슬라이드가 크게 보여요</div>
+<div id="pl-notes"><div class="nin"></div><i class="rz" data-d="n"></i><i class="rz" data-d="s"></i><i class="rz" data-d="e"></i><i class="rz" data-d="w"></i><i class="rz" data-d="nw"></i><i class="rz" data-d="ne"></i><i class="rz" data-d="sw"></i><i class="rz" data-d="se"></i></div>
+<div id="pl-bar"><button id="pl-prev" data-tip="이전 (←)" aria-label="이전"><svg viewBox="0 0 24 24"><polyline points="15,5 8,12 15,19"/></svg></button><button id="pl-count" data-tip="눌러서 쪽 번호로 가기" aria-label="쪽 번호로 가기"></button><input id="pl-go" inputmode="numeric" placeholder="쪽" aria-label="쪽 번호"><button id="pl-next" data-tip="다음 (→)" aria-label="다음"><svg viewBox="0 0 24 24"><polyline points="9,5 16,12 9,19"/></svg></button><span class="sep"></span><button id="pl-replay" data-tip="다시 보기 (R)" aria-label="다시 보기"><svg viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><polyline points="3.5,3.5 3.5,8.5 8.5,8.5"/></svg></button><button id="pl-anim" data-tip="애니메이션 끄기 (A)" aria-label="애니메이션 끄기"><svg viewBox="0 0 24 24"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1-5.1-1.9 5.1-1.9z"/><path d="M18.5 16v4M16.5 18h4"/><line class="slash" x1="4" y1="4" x2="20" y2="20"/></svg></button><button id="pl-nb" data-tip="발표자 노트 (N)" aria-label="발표자 노트"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8.5h6M9 12h6M9 15.5h4"/></svg></button><button id="pl-fs" data-tip="전체 화면 (F)" aria-label="전체 화면"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="pl-pdf" data-tip="PDF 받기" aria-label="PDF 받기"><svg viewBox="0 0 24 24"><path d="M12 4v11"/><polyline points="7,10.5 12,15.5 17,10.5"/><path d="M5 19.5h14"/></svg></button><button id="pl-help-btn" data-tip="단축키 (?)" aria-label="단축키"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4"/><line x1="12" y1="17" x2="12" y2="17.1"/></svg></button></div>
+<div id="pl-help"><table><tr><td><kbd>→</kbd> <kbd>Space</kbd></td><td>다음 (애니메이션을 하나씩)</td></tr><tr><td><kbd>←</kbd></td><td>이전</td></tr><tr><td>숫자 뒤 <kbd>Enter</kbd></td><td>그 장으로 가기</td></tr><tr><td><kbd>R</kbd></td><td>지금 장 애니메이션 다시 보기</td></tr><tr><td><kbd>A</kbd></td><td>애니메이션 끄고 켜기</td></tr><tr><td><kbd>N</kbd></td><td>발표자 노트</td></tr><tr><td><kbd>F</kbd></td><td>전체 화면</td></tr><tr><td><kbd>?</kbd></td><td>이 안내 열고 닫기</td></tr></table><p>화면 양옆 화살표 버튼은 남은 애니메이션을 건너뛰고 바로 넘겨요.<br>노트 카드는 위쪽을 끌면 옮겨지고, 가장자리를 끌면 크기가 바뀌어요.</p></div>
+<script>const PDF_NAME="llm-cost-slides.pdf";
+
+const stage=document.getElementById('pl-stage');
+const slides=[...stage.children].filter(el=>el.tagName==="SECTION");
+const $=id=>document.getElementById(id);
+let cur=0, step=0;
+const HL_KINDS=['draw','type','spot','spot-off','cursor','click','cursor-off','wipe','slam','slide','stagger','count','mark','path','morph','lspot','lspot-off','run','run-off','zoom','zoom-off','blur','blur-off','text','pan','kenburns','pulse','grow','shine','shake'];
+const steps=slides.map(s=>{
+  const els=[...s.querySelectorAll('[data-build-in]')];
+  const groups=[];let auto=0;
+  for(const el of els){
+    const spec=el.getAttribute('data-build-in');
+    const m=spec.match(/order\s+(\d+)/)||spec.match(/\s(\d+)$/);
+    const k=m?+m[1]:++auto;
+    (groups[k]=groups[k]||[]).push(el);
+    const kind=spec.trim().split(/\s+/)[0];
+    el.dataset.fx=HL_KINDS.includes(kind)?kind:/rise/.test(spec)?'rise':/pop/.test(spec)?'pop':/fly/.test(spec)?'fly':'fade';
+    if(kind==='slide'){el.style.setProperty('--dx',(el.dataset.dx||0)+'px');el.style.setProperty('--dy',(el.dataset.dy||60)+'px');}
+    if(kind==='draw')[el,...el.querySelectorAll('path,rect,circle,ellipse,line,polyline,polygon')].forEach(x=>x.setAttribute('pathLength','1'));
+  }
+  return groups.filter(Boolean);
+});
+// seen[i]: how far slide i has been built, so coming back to it does not replay what was already shown
+const seen=slides.map(()=>0);
+let animOn=true;try{animOn=localStorage.getItem('slides-anim')!=='off';}catch(e){}
+// The 1920x1080 stage is scaled to the window. A window that is not 16:9 gets bands on two sides:
+// when a band has room, the side arrows or the bottom bar move into it so they do not cover the slide.
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage._s=s;stage.style.transform='translate(-50%,-50%) scale('+s+')';
+  const bx=(innerWidth-1920*s)/2,by=(innerHeight-1080*s)/2,side=bx>=80?Math.round((bx-56)/2)+'px':'20px';
+  $('pl-hl').style.left=side;$('pl-hr').style.right=side;$('pl-bar').style.bottom=by>=60?Math.round((by-52)/2)+'px':'16px';}
+fit();
+
+function setBuild(i,n,animate){
+  steps[i].forEach((g,gi)=>g.forEach(el=>{
+    const was=el.classList.contains('pending');
+    const fly=animate&&was&&gi<n&&el.dataset.fx==='fly'&&el.dataset.from&&slides[i].querySelector('#'+el.dataset.from);
+    if(!animate||fly)el.style.transition='none';
+    el.classList.toggle('pending',gi>=n);el.classList.toggle(el.dataset.fx,gi>=n);
+    if(fly)flyIn(el,slides[i].querySelector('#'+el.dataset.from));
+    if(!animate||fly){void el.offsetWidth;el.style.transition='';}
+    entryFx(el,animate&&was&&gi<n,gi<n,i);
+    if(el.dataset.delay)el.style.transitionDelay=animate&&was&&gi<n?el.dataset.delay+'ms':'';
+  }));
+  hlState(i,n,animate);
+  fxState(i,n,animate);
+  const fx=slides[i]._fx;if(fx&&fx.step)try{fx.step(n,animate);}catch(e){console.error(e);}
+}
+// moves el from the centre of src to its own place, so a value looks like it travels there
+function flyIn(el,src){
+  const a=rectIn(src),b=rectIn(el);
+  const dx=a.x+a.w/2-(b.x+b.w/2),dy=a.y+a.h/2-(b.y+b.h/2);
+  const z=el.style.zIndex;el.style.zIndex=50;
+  const k=Math.max(.12,Math.min(1,Math.max(a.w/b.w,a.h/b.h))),m=(1+k)/2;
+  el.animate([{transformOrigin:'50% 50%',transform:'translate('+dx+'px,'+dy+'px) scale('+k+')',opacity:.3},{transformOrigin:'50% 50%',transform:'translate('+dx*.45+'px,'+(dy*.45-50)+'px) scale('+m+')',opacity:1,offset:.5},{transformOrigin:'50% 50%',transform:'none',opacity:1}],{duration:900,easing:'cubic-bezier(.4,0,.2,1)'}).onfinish=()=>{el.style.zIndex=z;};
+}
+// ---- highlights: typing, spotlight hole, mouse pointer (tools/HIGHLIGHT.md) ----
+function textNodes(el){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),a=[];while(w.nextNode())a.push(w.currentNode);return a;}
+const CUR_SVG='<svg viewBox="0 0 22 30" width="40" height="56"><path d="M2,2 L2,24 L8,18 L12,28 L16,26 L12,16 L20,16 Z" fill="#1D2330" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>';
+function hlParts(s){
+  if(!s._spot){
+    s._spot=document.createElement('div');s._spot.className='pl-spot';
+    s._cur=document.createElement('div');s._cur.className='pl-cur';s._cur.innerHTML=CUR_SVG;
+    s._rip=document.createElement('div');s._rip.className='pl-rip';
+    s.append(s._spot,s._rip,s._cur);
+  }
+  return s;
+}
+function hlState(i,n,animate){
+  const s=slides[i];let spot=null,cur=null,curNew=false;
+  steps[i].forEach((g,gi)=>{if(gi>=n)return;g.forEach(el=>{const f=el.dataset.fx;
+    if(f==='spot')spot=el;else if(f==='spot-off')spot=null;
+    else if(f==='cursor'||f==='click'){cur=el;curNew=gi===n-1;}else if(f==='cursor-off')cur=null;});});
+  if(!spot&&!cur&&!s._spot)return;
+  hlParts(s);
+  const sp=s._spot,cu=s._cur;
+  const box=el=>(el.dataset.target&&s.querySelector('#'+el.dataset.target))||el;
+  const still=x=>{x.style.transition='none';};
+  const free=x=>{void x.offsetWidth;x.style.transition='';};
+  if(spot){
+    const r=rectIn(box(spot)),pad=+(spot.dataset.pad||12),rad=spot.dataset.r||'18px';
+    sp.style.boxShadow='0 0 0 4px rgba(255,255,255,.92),0 0 0 4000px rgba(10,12,18,'+(spot.dataset.dim||.62)+')';
+    const wasOn=sp.classList.contains('on');
+    if(!animate||!wasOn)still(sp);
+    Object.assign(sp.style,{left:(r.x-pad)+'px',top:(r.y-pad)+'px',width:(r.w+2*pad)+'px',height:(r.h+2*pad)+'px',borderRadius:rad});
+    if(!animate||!wasOn)free(sp);
+    if(!animate)still(sp);sp.classList.add('on');if(!animate)free(sp);
+  }else{if(!animate)still(sp);sp.classList.remove('on');if(!animate)free(sp);}
+  if(cur){
+    const r=rectIn(box(cur)),x=r.x+r.w/2,y=r.y+r.h/2,wasOn=cu.classList.contains('on');
+    if(animate&&!wasOn){still(cu);cu.style.left=(x+220)+'px';cu.style.top=(y+160)+'px';free(cu);}
+    if(!animate)still(cu);
+    cu.style.left=x+'px';cu.style.top=y+'px';cu.classList.add('on');
+    if(!animate)free(cu);
+    if(animate&&curNew&&cur.dataset.fx==='click'){clearTimeout(s._ripT);s._ripT=setTimeout(()=>{const rp=s._rip;rp.style.left=x+'px';rp.style.top=y+'px';rp.classList.remove('go');void rp.offsetWidth;rp.classList.add('go');},820);}
+  }else{if(!animate)still(cu);cu.classList.remove('on');if(!animate)free(cu);}
+}
+// ---- more highlights (tools/HIGHLIGHT.md): entry kinds that need script, then marker states ----
+function entryFx(el,fresh,shown,i){
+  const f=el.dataset.fx,s=slides[i];
+  if(f==='stagger'){const gap=+(el.dataset.gap||70);[...el.children].forEach((c,k)=>{if(fresh){c.style.transitionDelay=(k*gap)+'ms';}else{c.style.transition='none';c.style.transitionDelay='';void c.offsetWidth;c.style.transition='';}});}
+  else if(f==='count'){countFx(el,fresh,shown);}
+  else if(f==='path'&&fresh){const p=s.querySelector('#'+el.dataset.path);if(p)pathFx(el,p);}
+  else if(f==='morph'){const a=s.querySelector('#'+el.dataset.from);if(a){if(fresh)morphFx(a,el);a.style.visibility=shown?'hidden':'';}}
+}
+function countFx(el,fresh,shown){
+  if(el._cnt===undefined){const tn=textNodes(el).find(t=>/\d/.test(t.nodeValue));el._cntNode=tn;el._cnt=tn?tn.nodeValue:'';}
+  const tn=el._cntNode;if(!tn)return;cancelAnimationFrame(el._raf);
+  if(!fresh){tn.nodeValue=el._cnt;return;}
+  const m=el._cnt.match(/[\d,]*\d(\.\d+)?/);if(!m){tn.nodeValue=el._cnt;return;}
+  const to=parseFloat(m[0].replace(/,/g,'')),dec=(m[1]||'').length-1>0?(m[1].length-1):0,comma=m[0].includes(','),t0=performance.now(),ms=+(el.dataset.ms||1200);
+  const fmt=v=>{let t=v.toFixed(dec);if(comma)t=Number(t).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});return el._cnt.slice(0,m.index)+t+el._cnt.slice(m.index+m[0].length);};
+  const tick=now=>{const k=Math.min(1,(now-t0)/ms);tn.nodeValue=fmt(to*(1-Math.pow(1-k,3)));if(k<1)el._raf=requestAnimationFrame(tick);else tn.nodeValue=el._cnt;};
+  tn.nodeValue=fmt(0);el._raf=requestAnimationFrame(tick);
+}
+function pathFx(el,p){
+  const b=rectIn(el),cx=b.x+b.w/2,cy=b.y+b.h/2,L=p.getTotalLength(),S=stage.getBoundingClientRect(),k=stage._s,M=p.getScreenCTM(),fr=[];
+  for(let j=0;j<=24;j++){const q=p.getPointAtLength(L*j/24),x=((M.a*q.x+M.c*q.y+M.e)-S.left)/k,y=((M.b*q.x+M.d*q.y+M.f)-S.top)/k;fr.push({transform:'translate('+(x-cx)+'px,'+(y-cy)+'px)',opacity:j?1:0});}
+  fr[fr.length-1].transform='none';
+  el.animate(fr,{duration:+(el.dataset.ms||1400),easing:'cubic-bezier(.45,0,.25,1)'});
+}
+function morphFx(a,b){
+  [a,b].forEach(x=>x.querySelectorAll('[data-m]').forEach(t=>{if(getComputedStyle(t).display==='inline')t.style.display='inline-block';}));
+  const from={};a.querySelectorAll('[data-m]').forEach(t=>from[t.dataset.m]=rectIn(t));
+  a.style.visibility='hidden';
+  b.style.transition='none';b.classList.remove('pending','morph');void b.offsetWidth;b.style.transition='';
+  b.querySelectorAll('[data-m]').forEach(t=>{const p=from[t.dataset.m],q=rectIn(t);
+    if(p)t.animate([{transform:'translate('+(p.x-q.x)+'px,'+(p.y-q.y)+'px)'},{transform:'none'}],{duration:850,easing:'cubic-bezier(.65,0,.35,1)'});
+    else t.animate([{opacity:0},{opacity:0,offset:.55},{opacity:1}],{duration:850,easing:'ease'});});
+  const g=a.cloneNode(true);g.removeAttribute('id');g.style.visibility='inherit';g.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));
+  g.querySelectorAll('[data-m]').forEach(t=>{if(b.querySelector('[data-m="'+t.dataset.m+'"]'))t.style.visibility='hidden';});
+  a.parentNode.insertBefore(g,a);g.animate([{opacity:1},{opacity:0}],{duration:450,easing:'ease'}).onfinish=()=>g.remove();
+}
+function fxParts(s){
+  if(!s._veil){
+    s._veil=[0,1].map(()=>{const d=document.createElement('div');d.className='pl-veil pl-off';return d;});
+    s._lbar=document.createElement('div');s._lbar.className='pl-lbar pl-off';
+    s._run=document.createElement('div');s._run.className='pl-run pl-off';
+    s.append(s._run,...s._veil,s._lbar);
+  }
+  return s;
+}
+function mbox(el){return{x:parseFloat(el.style.left)||0,y:parseFloat(el.style.top)||0,w:parseFloat(el.style.width)||0,h:parseFloat(el.style.height)||0};}
+function fxState(i,n,animate){
+  const s=slides[i];let ls=null,rn=null,zm=null,bl=null,last=null;const txt=new Map(),pan=new Map(),kb=new Map(),dims={};
+  steps[i].forEach((g,gi)=>g.forEach(el=>{const f=el.dataset.fx,shown=gi<n;
+    if(el.dataset.dimgroup&&shown){const d=dims[el.dataset.dimgroup]=dims[el.dataset.dimgroup]||{max:-1,els:[]};d.max=Math.max(d.max,gi);d.els.push([el,gi]);}
+    if(el.dataset.dimgroup&&!shown)el.classList.remove('pl-dim');
+    if(!shown)return;
+    if(f==='lspot')ls=el;else if(f==='lspot-off')ls=null;
+    else if(f==='run')rn=el;else if(f==='run-off')rn=null;
+    else if(f==='zoom')zm=el;else if(f==='zoom-off')zm=null;
+    else if(f==='blur')bl=el;else if(f==='blur-off')bl=null;
+    else if(f==='text')txt.set(el.dataset.target,el);
+    else if(f==='pan')pan.set(el.dataset.target,el);
+    else if(f==='kenburns')kb.set(el.dataset.target,el);
+    if(animate&&gi===n-1&&/^(pulse|grow|shine|shake|text)$/.test(f))(last=last||[]).push(el);
+  }));
+  Object.values(dims).forEach(d=>d.els.forEach(([el,gi])=>el.classList.toggle('pl-dim',gi<d.max)));
+  const instant=(el,fn)=>{if(!animate){el.style.transition='none';fn();void el.offsetWidth;el.style.transition='';}else fn();};
+  const any=ls||rn||s._veil;
+  if(any){fxParts(s);
+    if(ls){const b=mbox(ls),ly=+ls.dataset.ly,lh=+ls.dataset.lh,bg=ls.dataset.bg||'#FFFFFF',[v1,v2]=s._veil,wasOn=!v1.classList.contains('pl-off');
+      const put=()=>{Object.assign(v1.style,{left:b.x+'px',top:b.y+'px',width:b.w+'px',height:Math.max(0,ly-b.y)+'px',background:bg});
+        Object.assign(v2.style,{left:b.x+'px',top:(ly+lh)+'px',width:b.w+'px',height:Math.max(0,b.y+b.h-ly-lh)+'px',background:bg});
+        Object.assign(s._lbar.style,{left:(b.x+8)+'px',top:(ly+6)+'px',height:Math.max(0,lh-12)+'px',background:ls.dataset.bar||'#2459C9'});};
+      [v1,v2,s._lbar].forEach(x=>instant(x,()=>{}));
+      if(!animate||!wasOn){[v1,v2,s._lbar].forEach(x=>{x.style.transition='none';});put();[v1,v2,s._lbar].forEach(x=>{void x.offsetWidth;x.style.transition='';});}else put();
+      [v1,v2,s._lbar].forEach(x=>instant(x,()=>x.classList.remove('pl-off')));
+    }else [...s._veil,s._lbar].forEach(x=>instant(x,()=>x.classList.add('pl-off')));
+    if(rn){const b=mbox(rn),wasOn=!s._run.classList.contains('pl-off');
+      const put=()=>Object.assign(s._run.style,{left:b.x+'px',top:b.y+'px',width:b.w+'px',height:b.h+'px'});
+      if(!animate||!wasOn){s._run.style.transition='none';put();void s._run.offsetWidth;s._run.style.transition='';}else put();
+      instant(s._run,()=>s._run.classList.remove('pl-off'));
+    }else instant(s._run,()=>s._run.classList.add('pl-off'));
+  }
+  // blur everything on the slide except the part that holds the target
+  if(bl||s.classList.contains('pl-blurs')){s.classList.add('pl-blurs');
+    const t=bl&&s.querySelector('#'+bl.dataset.target);
+    [...s.children].forEach(c=>{if(c.tagName==='ASIDE'||/^pl-(?!bl\b|dim\b)/.test(c.className)||c.hasAttribute('data-build-in')&&/^(lspot|run|zoom|blur|text|pan|kenburns|pulse|grow|shine|shake|spot|cursor|click)/.test(c.getAttribute('data-build-in')))return;
+      instant(c,()=>c.classList.toggle('pl-bl',!!t&&!c.contains(t)&&c!==t));});
+    if(!bl&&!animate)s.classList.remove('pl-blurs');
+  }
+  // text values: the element keeps its last text in the HTML (for the PDF); data-start is what shows before any text step
+  s.querySelectorAll('[data-start]').forEach(t=>{if(t._final===undefined)t._final=t.textContent;const m=txt.get(t.id);t.textContent=m?m.dataset.text:t.dataset.start;});
+  pan.forEach((m,id)=>{const t=s.querySelector('#'+id);if(t){t.style.transition=animate?'transform '+(m.dataset.ms||2000)+'ms cubic-bezier(.65,0,.35,1)':'none';t.style.transform='translateY('+(m.dataset.y||0)+'px)';}});
+  s.querySelectorAll('[data-panned]').forEach(t=>{if(!pan.has(t.id)){t.style.transition='none';t.style.transform='';}});
+  pan.forEach((m,id)=>{const t=s.querySelector('#'+id);if(t)t.dataset.panned=1;});
+  kb.forEach((m,id)=>{const t=s.querySelector('#'+id);if(t){t.style.transformOrigin=m.dataset.origin||'50% 50%';t.style.transition=animate?'transform '+(m.dataset.ms||6000)+'ms linear':'none';t.style.transform='scale('+(m.dataset.scale||1.12)+')';t.dataset.kb=1;}});
+  s.querySelectorAll('[data-kb]').forEach(t=>{if(!kb.has(t.id)){t.style.transition='none';t.style.transform='';}});
+  // camera: zoom the whole slide into the marker's box
+  if(zm){const b=mbox(zm),pad=+(zm.dataset.pad||40),k=Math.min(1920/(b.w+2*pad),1080/(b.h+2*pad),+(zm.dataset.max||3));
+    s.style.transformOrigin='0 0';s.style.transition=animate?'transform .9s cubic-bezier(.65,0,.35,1)':'none';
+    s.style.transform='translate('+(960-(b.x+b.w/2)*k)+'px,'+(540-(b.y+b.h/2)*k)+'px) scale('+k+')';}
+  else if(s.style.transform){s.style.transition=animate?'transform .9s cubic-bezier(.65,0,.35,1)':'none';s.style.transform='';}
+  (last||[]).forEach(m=>{const t=s.querySelector('#'+m.dataset.target);if(!t)return;const f=m.dataset.fx;
+    if(f==='pulse')t.animate([{transform:'scale(1)'},{transform:'scale(1.07)'},{transform:'scale(1)'},{transform:'scale(1.07)'},{transform:'scale(1)'}],{duration:900,easing:'ease-in-out'});
+    else if(f==='grow')t.animate([{transform:'scale(1)'},{transform:'scale(1.2)',offset:.4},{transform:'scale(1)'}],{duration:800,easing:'cubic-bezier(.2,.7,.2,1)'});
+    else if(f==='shake')t.animate([0,-14,14,-10,10,-5,0].map(x=>({transform:'translateX('+x+'px)'})),{duration:480,easing:'ease-out'});
+    else if(f==='text')t.animate([{backgroundColor:'rgba(255,214,64,.6)'},{backgroundColor:'rgba(255,214,64,0)'}],{duration:900,easing:'ease-out'});
+    else if(f==='shine'){const r=rectIn(t),g=document.createElement('div');Object.assign(g.style,{position:'absolute',left:r.x+'px',top:r.y+'px',width:r.w+'px',height:r.h+'px',overflow:'hidden',pointerEvents:'none',zIndex:35,borderRadius:getComputedStyle(t).borderRadius});
+      g.innerHTML='<div style="position:absolute;top:0;left:-40%;width:30%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg)"></div>';s.appendChild(g);
+      g.firstChild.animate([{left:'-40%'},{left:'120%'}],{duration:800,easing:'ease-in-out'}).onfinish=()=>g.remove();}
+  });
+}
+function rectIn(el){const r=el.getBoundingClientRect(),S=stage.getBoundingClientRect(),k=stage._s;return{x:(r.left-S.left)/k,y:(r.top-S.top)/k,w:r.width/k,h:r.height/k};}
+function topIds(sec){return [...sec.querySelectorAll('[id]')].filter(el=>!el.parentElement.closest('section [id]'));}
+function show(n,dir){
+  if(n<0||n>=slides.length)return;
+  const a=slides[cur],b=slides[n];
+  if(a._fx&&a._fx.leave&&n!==cur)try{a._fx.leave();}catch(e){console.error(e);}
+  const target=(!animOn||dir<0)?steps[n].length:seen[n];
+  setBuild(n,target,false);
+  const magic=b.getAttribute('data-transition')==='magic'&&Math.abs(n-cur)===1&&n!==cur;
+  if(magic){
+    const before={};
+    for(const el of topIds(a))before[el.id]={r:rectIn(el),o:getComputedStyle(el).opacity};
+    a.classList.remove('on');b.classList.add('on');
+    const moved=[];
+    for(const el of topIds(b)){
+      const p=before[el.id];
+      if(!p){el.animate([{opacity:0},{opacity:getComputedStyle(el).opacity}],{duration:450,easing:'ease'});continue;}
+      const q=rectIn(el);
+      const dx=p.r.x-q.x,dy=p.r.y-q.y,sx=q.w?p.r.w/q.w:1,sy=q.h?p.r.h/q.h:1;
+      if(Math.abs(dx)<1&&Math.abs(dy)<1&&Math.abs(sx-1)<.01&&Math.abs(sy-1)<.01&&p.o===getComputedStyle(el).opacity)continue;
+      el.animate([{transformOrigin:'0 0',transform:'translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')',opacity:p.o},{transformOrigin:'0 0',transform:'none',opacity:getComputedStyle(el).opacity}],{duration:700,easing:'cubic-bezier(.4,0,.2,1)'});
+    }
+  }else{
+    a.classList.remove('on');b.classList.add('on');
+    if(n!==cur)b.animate([{opacity:0},{opacity:1}],{duration:400,easing:'ease'});
+  }
+  cur=n;step=target;seen[n]=Math.max(seen[n],step);
+  if(b._fx&&b._fx.enter)try{b._fx.enter();}catch(e){console.error(e);}
+  hideCopy();update();
+}
+function next(){if(animOn&&step<steps[cur].length){step++;seen[cur]=Math.max(seen[cur],step);setBuild(cur,step,true);update();}else show(cur+1,1);}
+function prev(){show(cur-1,-1);}
+// the on-screen arrows turn the page at once, without stepping through the builds left on this slide
+function nextPage(){show(cur+1,1);}
+// R or the bar button: put this slide back to its first screen, so its builds can be watched again with → or Space
+function replay(){
+  if(!steps[cur].length){toast('이 장은 애니메이션이 없어요');return;}
+  if(!animOn){toast('애니메이션이 꺼져 있어요. A로 켜면 다시 볼 수 있어요',2600);return;}
+  step=0;seen[cur]=0;setBuild(cur,0,false);
+  slides[cur].animate([{opacity:.4},{opacity:1}],{duration:300,easing:'ease'});
+  hideCopy();toast('처음 화면으로 돌렸어요. → 키를 누르면 다시 나와요',2400);update();
+}
+function go(n){n=Math.max(0,Math.min(slides.length-1,n));if(n!==cur)show(n,n<cur?-1:1);}
+// ---- presenter notes: the aside's plain text laid out as a card ----
+// first sentence = the point of the slide, the rest one sentence per line, notes about how outputs were made go to the bottom
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const META=/실제로 실행한 결과|셀 번호가|그 부분은 빼고 옮겼어요/;
+function slideTitle(s){const h=s.querySelector('h1,h2,h3');return h?h.textContent.trim():'';}
+function markNote(t){
+  // code-like words (names with _ . ( ) =, ...Error, a lowercase word standing alone, not inside an English phrase such as New repository) become code chips, chapter numbers before 에서/의 become pills
+  let out='',last=0;
+  t.replace(/[A-Za-z_]\w*(?:\.\w+)*(?:\([^()\s]*\))?|\[[^\]\s]*\]/g,(w,i)=>{
+    const alone=!/[A-Za-z]\s*$/.test(t.slice(0,i))&&!/^\s*[A-Za-z]/.test(t.slice(i+w.length));
+    const code=/[_().=\[\]]/.test(w)||/Error$/.test(w)||(alone&&/^[a-z][a-z0-9]+$/.test(w));
+    out+=esc(t.slice(last,i))+(code?'<code>'+esc(w)+'</code>':esc(w));last=i+w.length;return w;});
+  out+=esc(t.slice(last));
+  return out.replace(/(^|[^\w>])(0[1-9]|[12][0-9])(?=(에서|의|챕터)[\s,.])/g,'$1<span class="ch">$2</span>');
+}
+function renderNotes(text){
+  const t=text.replace(/\s+/g,' ').trim();
+  const ss=t?t.split(/(?<=[.?!])\s+(?=\S)/):[];
+  const main=ss.filter(x=>!META.test(x)),meta=ss.filter(x=>META.test(x));
+  const n=steps[cur].length,title=slideTitle(slides[cur]),nt=cur+1<slides.length?slideTitle(slides[cur+1]):'';
+  const body=main.length?'<p class="lead">'+markNote(main[0])+'</p><ul>'+main.slice(1).map(x=>'<li>'+markNote(x)+'</li>').join('')+'</ul>'+(meta.length?'<div class="meta">'+meta.map(markNote).join(' ')+'</div>':'')
+    :'<p class="none">이 장은 노트가 없어요.</p>';
+  $('pl-notes').querySelector('.nin').innerHTML='<div class="nh" title="끌어서 옮기기, 두 번 누르면 처음 자리"><svg class="grip" viewBox="0 0 12 20"><circle cx="3" cy="4" r="1.6"/><circle cx="9" cy="4" r="1.6"/><circle cx="3" cy="10" r="1.6"/><circle cx="9" cy="10" r="1.6"/><circle cx="3" cy="16" r="1.6"/><circle cx="9" cy="16" r="1.6"/></svg><div class="nh-t"><div class="nh-k">발표자 노트 · '+(cur+1)+' / '+slides.length+'</div><div class="nh-h">'+esc(title)+'</div></div><button class="nx" aria-label="노트 닫기">×</button></div>'
+    +'<div class="nb">'+body+'</div>'
+    +'<div class="nf"><span>'+(n?'애니메이션 <b>'+step+' / '+n+'</b>':'애니메이션 없음')+'</span><span>'+(nt?'다음 장 <b>'+esc(nt)+'</b>':'마지막 장')+'</span></div>';
+  $('pl-notes').querySelector('.nx').onclick=()=>notes(false);
+}
+function notes(show){const el=$('pl-notes');el.classList.toggle('show',show===undefined?!el.classList.contains('show'):show);$('pl-nb').classList.toggle('on',el.classList.contains('show'));placeNotes();}
+// The notes card works like a window: drag the top strip to move it, drag an edge or corner to resize it,
+// double-click the top strip to put it back. Position and size are kept in localStorage (slides-notes-box).
+// On phone width the card keeps its fixed layout.
+const NBOX='slides-notes-box',NMIN_W=300,NMIN_H=180,NGAP=8;
+let nbox=null;try{nbox=JSON.parse(localStorage.getItem(NBOX));}catch(e){}
+const nwin=()=>innerWidth>640;
+function placeNotes(){
+  const el=$('pl-notes');
+  if(!nbox||!nwin()){el.style.cssText='';return;}
+  const vw=innerWidth,vh=innerHeight;
+  const w=Math.max(NMIN_W,Math.min(nbox.w,vw-2*NGAP));
+  const h=nbox.h?Math.max(NMIN_H,Math.min(nbox.h,vh-2*NGAP)):0;
+  el.style.right=el.style.bottom='auto';el.style.width=w+'px';el.style.height=h?h+'px':'';
+  const left=Math.max(NGAP,Math.min(nbox.x,vw-w-NGAP));
+  el.style.left=left+'px';
+  const oh=h||Math.min(el.offsetHeight||NMIN_H,vh-2*NGAP);
+  const top=Math.max(NGAP,Math.min(nbox.y,vh-Math.min(oh,vh-2*NGAP)-NGAP));
+  el.style.top=top+'px';el.style.maxHeight=h?'none':(vh-top-NGAP)+'px';
+}
+function saveNotes(){try{nbox?localStorage.setItem(NBOX,JSON.stringify(nbox)):localStorage.removeItem(NBOX);}catch(e){}}
+let ndrag=null,nlast=0;
+$('pl-notes').addEventListener('pointerdown',e=>{
+  if(!nwin()||e.button!==0||e.target.closest('.nx'))return;
+  const rz=e.target.closest('.rz'),el=$('pl-notes');
+  if(!rz&&!e.target.closest('.nh'))return;
+  e.preventDefault();
+  const r=el.getBoundingClientRect();
+  // double-click on the top strip puts the card back where it started
+  const now=Date.now();
+  if(!rz&&now-nlast<350){nlast=0;nbox=null;saveNotes();placeNotes();toast('노트 창을 처음 자리로 돌렸어요');return;}
+  nlast=rz?0:now;
+  ndrag={d:rz?rz.dataset.d:'move',x:e.clientX,y:e.clientY,r,h:nbox&&nbox.h?r.height:0};
+  el.setPointerCapture(e.pointerId);el.classList.add('moving');
+});
+$('pl-notes').addEventListener('pointermove',e=>{
+  if(!ndrag)return;
+  const d=ndrag.d,dx=e.clientX-ndrag.x,dy=e.clientY-ndrag.y,r=ndrag.r;
+  let x=r.left,y=r.top,w=r.width,h=ndrag.h;
+  if(d==='move'){x+=dx;y+=dy;}
+  else{
+    if(d.includes('e'))w=Math.max(NMIN_W,r.width+dx);
+    if(d.includes('w')){w=Math.max(NMIN_W,r.width-dx);x=r.right-w;}
+    if(d.includes('s'))h=Math.max(NMIN_H,r.height+dy);
+    if(d.includes('n')){h=Math.max(NMIN_H,r.height-dy);y=r.bottom-h;}
+  }
+  nbox={x,y,w,h};placeNotes();
+  const el=$('pl-notes');nbox.x=parseFloat(el.style.left);nbox.y=parseFloat(el.style.top);nbox.w=el.offsetWidth;
+});
+function endDrag(){if(!ndrag)return;ndrag=null;$('pl-notes').classList.remove('moving');saveNotes();}
+$('pl-notes').addEventListener('pointerup',endDrag);
+$('pl-notes').addEventListener('pointercancel',endDrag);
+function update(){
+  $('pl-count').textContent=(cur+1)+' / '+slides.length;
+  const aside=slides[cur].querySelector('aside');
+  renderNotes(aside?aside.textContent:'');
+  bandColor();
+  // A sandboxed preview (about:srcdoc) blocks replaceState; the page number just stays out of the address there.
+  try{history.replaceState(null,'','#'+(cur+1));}catch(e){}
+}
+let toastT;
+function toast(msg,ms){const t=$('pl-toast');clearTimeout(toastT);if(!msg){t.classList.remove('show');return;}t.textContent=msg;t.classList.add('show');toastT=setTimeout(()=>t.classList.remove('show'),ms||1800);}
+function setAnim(on){
+  animOn=on;try{localStorage.setItem('slides-anim',on?'on':'off');}catch(e){}
+  animBtn();
+  if(!on){step=steps[cur].length;seen[cur]=step;setBuild(cur,step,true);}
+  toast(on?'애니메이션을 켰어요':'애니메이션을 껐어요. 모든 장을 다 펼쳐서 보여 줘요');update();
+}
+function animBtn(){const b=$('pl-anim');b.classList.toggle('on',!animOn);b.dataset.tip=animOn?'애니메이션 끄기 (A)':'애니메이션 켜기 (A)';b.setAttribute('aria-label',b.dataset.tip);}
+function help(show){const h=$('pl-help');h.classList.toggle('show',show===undefined?!h.classList.contains('show'):show);$('pl-bar').classList.toggle('keep',h.classList.contains('show'));}
+function fullscreen(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+// Page jump: type the page number, then Enter
+let jump='',jumpT;
+function setJump(v){jump=v;clearTimeout(jumpT);if(jump){toast(jump+'쪽으로 가려면 Enter',4000);jumpT=setTimeout(()=>{jump='';},4000);}else toast('');}
+addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('input'))return;
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(/^[0-9]$/.test(e.key)){setJump((jump+e.key).slice(0,3));return;}
+  if(jump&&e.key==='Enter'){e.preventDefault();const n=+jump;setJump('');if(n>0)go(n-1);return;}
+  if(jump&&e.key==='Backspace'){e.preventDefault();setJump(jump.slice(0,-1));return;}
+  if(e.key==='Escape'){setJump('');help(false);return;}
+  if(e.key==='?'){help();return;}
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next();}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev();}
+  else if(e.key==='Home')go(0);
+  else if(e.key==='End')go(slides.length-1);
+  else if(e.key==='n'||e.key==='N')notes();
+  else if(e.key==='a'||e.key==='A')setAnim(!animOn);
+  else if(e.key==='r'||e.key==='R')replay();
+  else if(e.key==='f'||e.key==='F')fullscreen();
+});
+// Mouse: only the left and right arrow buttons turn the page. Clicks on the slide itself do nothing,
+// so text can be selected and copied anywhere.
+$('pl-hl').onclick=prev;$('pl-hr').onclick=nextPage;
+// Copy button on code blocks: boxes whose text lines are all monospace.
+// Terminal blocks copy only the commands after "$ ", other blocks copy every line.
+const isMono=el=>/JetBrains/.test(getComputedStyle(el).fontFamily);
+function isBox(el){const cs=getComputedStyle(el),c=cs.backgroundColor.match(/[\d.]+/g);return (c&&(c[3]===undefined||+c[3]>.5))||parseFloat(cs.borderTopWidth)>0;}
+function lines(el){return [...el.querySelectorAll('p')].filter(p=>getComputedStyle(p).position!=='absolute');}
+const boxes=[...stage.querySelectorAll('section div')].filter(el=>{
+  if(!isBox(el))return false;
+  const ps=lines(el);
+  if(!ps.length||!ps.every(isMono)||el.textContent.trim().length<3)return false;
+  // skip small labels such as folder boxes and key caps: keep commands, several lines, or a wide box
+  return ps.length>1||/\$\s/.test(el.textContent)||el.getBoundingClientRect().width/stage._s>=360;
+});
+const codes=boxes.filter(b=>!boxes.some(o=>o!==b&&o.contains(b)));
+codes.forEach(el=>{if(codeText(el).text.trim())el.dataset.code='';});
+function brText(n){return [...n.childNodes].map(c=>c.nodeType===3?c.nodeValue:c.nodeName==='BR'?'\n':brText(c)).join('');}
+function codeText(el){
+  const ls=lines(el).flatMap(p=>brText(p).split('\n')).map(l=>l.replace(/\u00a0/g,' ').replace(/\s+$/,''));
+  const cmds=ls.map(l=>l.match(/^\s*(?:\S*\s)?\$\s+(.+)$/)).filter(Boolean).map(m=>m[1]);
+  return cmds.length?{text:cmds.join('\n'),label:'명령 복사'}:{text:ls.join('\n').replace(/^\n+|\n+$/g,''),label:'복사'};
+}
+let hovered=null,copyT=0;
+const copyBtn=$('pl-copy');
+function setCopyTip(t){copyBtn.dataset.tip=t;copyBtn.setAttribute('aria-label',t);}
+function copySize(){return Math.round(Math.max(24,Math.min(34,34*stage._s*1.3)));}
+function hideCopy(){hovered=null;copyBtn.style.display='none';}
+// The button goes in the box's top-right corner. If text of the slide sits there (a short one-line box,
+// a small label such as "Python"), it tries the bottom-right corner, then just outside the box or on its corner.
+function textRects(){
+  const out=[],w=document.createTreeWalker(slides[cur],NodeFilter.SHOW_TEXT);
+  while(w.nextNode()){const t=w.currentNode;if(!t.nodeValue.trim()||t.parentElement.closest('aside,.pending'))continue;
+    const rg=document.createRange();rg.selectNodeContents(t);for(const c of rg.getClientRects())if(c.width&&c.height)out.push(c);}
+  return out;
+}
+function placeCopy(r,w){
+  // the side arrows and the bottom bar show while the mouse moves, so the button keeps off them too
+  const h=w,g=Math.round(w*.24),txt=textRects().concat(['pl-hl','pl-hr','pl-bar','pl-cp'].map(id=>$(id).getBoundingClientRect()));
+  const spots=[[r.right-g-w,r.top+g],[r.right-g-w,r.bottom-g-h],[r.right+g,r.top],[r.right-w/2,r.top-h/2],[r.right-w,r.top-g-h],[r.right-w,r.bottom+g],[r.right-w/2,r.bottom-h/2],[r.left-g-w,r.top],[r.left-w/2,r.top-h/2]];
+  const inView=([x,y])=>x>=4&&y>=4&&x+w<=innerWidth-4&&y+h<=innerHeight-4;
+  const hits=([x,y])=>txt.filter(c=>c.right>x-3&&c.left<x+w+3&&c.bottom>y-3&&c.top<y+h+3).length;
+  const ok=spots.filter(inView),free=ok.find(s=>!hits(s));
+  if(free)return [...free,0];
+  const best=ok.sort((a,b)=>hits(a)-hits(b))[0]||spots[0];
+  return [...best,hits(best)];
+}
+function showCopy(el){
+  if(hovered===el)return;
+  hovered=el;const q=el.getBoundingClientRect();
+  // a cover box may run off the edge of the screen: use the part that is on screen
+  const r={left:Math.max(q.left,0),top:Math.max(q.top,0),right:Math.min(q.right,innerWidth),bottom:Math.min(q.bottom,innerHeight)};
+  // on a small screen the slide shrinks, so the button shrinks with it (34px at full size, 24px at the smallest);
+  // when no spot is free of slide text, a 22px button tries again
+  let z=copySize(),[x,y,hit]=placeCopy(r,z);
+  if(hit&&z>22){const t=placeCopy(r,22);if(t[2]<hit){[x,y]=t;z=22;}}
+  setCopyTip(codeText(el).label);clearTimeout(copyT);copyBtn.classList.remove('done');
+  copyBtn.style.width=copyBtn.style.height=z+'px';copyBtn.style.setProperty('--ic',Math.round(z*.53)+'px');copyBtn.style.left=x+'px';copyBtn.style.top=y+'px';copyBtn.style.display='flex';
+}
+// while the mouse travels from the box to a button placed outside it, keep the button
+function nearCopy(x,y){
+  if(!hovered||copyBtn.style.display==='none')return false;
+  const a=hovered.getBoundingClientRect(),b=copyBtn.getBoundingClientRect();
+  return x>=Math.min(a.left,b.left)&&x<=Math.max(a.right,b.right)&&y>=Math.min(a.top,b.top)&&y<=Math.max(a.bottom,b.bottom)&&(x>=b.left-12&&x<=b.right+12||y>=b.top-12&&y<=b.bottom+12);
+}
+addEventListener('mousemove',e=>{
+  const t=e.target;
+  const onUi=t.closest&&t.closest('#pl-bar,#pl-notes,#pl-help,#pl-copy,.hint');
+  if(t===copyBtn||copyBtn.contains(t)||nearCopy(e.clientX,e.clientY))return;
+  // find the box by position, because drawings placed over a box can be the event target
+  let c=null,area=Infinity;
+  if(!onUi)for(const el of slides[cur].querySelectorAll('[data-code]')){
+    if(el.closest('.pending'))continue;
+    const r=el.getBoundingClientRect();
+    if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom&&r.width*r.height<area){c=el;area=r.width*r.height;}
+  }
+  if(c)showCopy(c);else hideCopy();
+});
+async function writeClip(text){
+  try{await navigator.clipboard.writeText(text);return true;}catch(e){}
+  const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+  let ok=false;try{ok=document.execCommand('copy');}catch(e){}
+  ta.remove();return ok;
+}
+copyBtn.onclick=async()=>{
+  if(!hovered)return;
+  const ok=await writeClip(codeText(hovered).text);
+  clearTimeout(copyT);
+  if(!ok){toast('복사가 안 돼요. 드래그해서 선택해 주세요',2600);return;}
+  const label=codeText(hovered).label;
+  copyBtn.classList.add('done');setCopyTip('복사했어요');
+  copyT=setTimeout(()=>{copyBtn.classList.remove('done');setCopyTip(label);},1500);
+};
+$('pl-prev').onclick=prev;$('pl-next').onclick=next;
+// a clicked button keeps focus, and Space or Enter would press it again on top of the key's own action
+for(const btn of document.querySelectorAll('button'))btn.addEventListener('click',()=>btn.blur());
+addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1));if(n>0)go(n-1);});
+addEventListener('resize',()=>{hideCopy();placeNotes();});
+$('pl-nb').onclick=()=>notes();
+$('pl-fs').onclick=fullscreen;
+$('pl-anim').onclick=()=>setAnim(!animOn);
+$('pl-replay').onclick=replay;
+$('pl-help-btn').onclick=()=>help();
+// the PDF of this deck sits next to the HTML with the same name (주제-slides.pdf)
+$('pl-pdf').onclick=()=>{const a=document.createElement('a');a.href=PDF_NAME;a.download=PDF_NAME;document.body.appendChild(a);a.click();a.remove();};
+// the page counter turns into a page-number box when clicked
+$('pl-count').onclick=()=>{$('pl-bar').classList.add('jump');$('pl-go').focus();};
+$('pl-go').addEventListener('blur',()=>{$('pl-go').value='';$('pl-bar').classList.remove('jump');});
+$('pl-go').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){const n=parseInt(e.target.value);e.target.blur();if(n>0)go(n-1);}
+  else if(e.key==='Escape'){e.target.blur();}
+});
+let tx=null;addEventListener('touchstart',e=>{tx=e.target.closest&&e.target.closest('#pl-notes')?null:e.touches[0].clientX;});addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)(d<0?next:prev)();tx=null;});
+// slide scripts: see the note at the top of build_player.js
+slides.forEach(s=>{
+  const js=s.querySelector('script[type="text/slide-js"]');
+  if(!js)return;
+  try{s._fx=new Function('sec','api',js.textContent)(s,{animOn:()=>animOn,rectIn})||{};}catch(e){console.error(e);}
+});
+const start=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1));
+slides.forEach((s,i)=>setBuild(i,0,false));
+cur=start;step=animOn?0:steps[cur].length;seen[cur]=step;setBuild(cur,step,false);
+animBtn();
+slides[cur].classList.add('on');update();
+// The bands around the stage take a slightly darker shade of the slide's own background.
+function bandColor(){
+  const c=(getComputedStyle(slides[cur]).backgroundColor.match(/[\d.]+/g)||[]).map(Number);
+  const [r,g,b]=c.length>=3&&c[3]!==0?c:[246,245,241],f=(.3*r+.59*g+.11*b)>128?.95:.7;
+  document.body.style.background='rgb('+[r,g,b].map(v=>Math.round(v*f)).join(',')+')';
+  // the copyright line in the bottom-right corner follows the slide's shade; the cover has its own line
+  // where a box of the slide (a window drawn to the slide's edge) runs under it, it sits on a chip of the slide's colour
+  const cp=$('pl-cp');cp.classList.toggle('dark',f<.9);cp.classList.toggle('off',cur===0);
+  cp.style.setProperty('--cpbg','rgb('+[r,g,b].join(',')+')');cp.classList.toggle('chip',cur>0&&cpUnder(slides[cur]));
+}
+function cpUnder(sec){
+  if(sec._cpu!==undefined)return sec._cpu;
+  const k=stage._s,S=sec.getBoundingClientRect(),cp=$('pl-cp'),w=cp.offsetWidth+16,h=cp.offsetHeight+8;
+  const z={l:1920-28-w+8,t:1080-16-h+4,r:1920-20,b:1080-12};
+  return sec._cpu=[...sec.querySelectorAll('*')].some(el=>{
+    if(el.closest('aside'))return false;const cs=getComputedStyle(el);
+    if(cs.backgroundColor==='rgba(0, 0, 0, 0)'&&cs.borderTopWidth==='0px'&&!/^(IMG|svg)$/i.test(el.tagName))return false;
+    const q=el.getBoundingClientRect(),x=(q.left-S.left)/k,y=(q.top-S.top)/k,qw=q.width/k,qh=q.height/k;
+    if(!qw||!qh||(qw>=1900&&qh>=1000))return false;
+    return x<z.r&&x+qw>z.l&&y<z.b&&y+qh>z.t;});
+}
+bandColor();
+// The arrows and the bottom bar show while the mouse moves and hide 2 seconds after it stops,
+// so they do not sit on top of the slide on a small screen. They stay while the mouse is on them.
+let uiT=0;
+function showUi(ms){document.body.classList.add('ui');clearTimeout(uiT);uiT=setTimeout(()=>document.body.classList.remove('ui'),ms);}
+addEventListener('mousemove',e=>{const on=e.target.closest&&e.target.closest('#pl-bar,#pl-help,.hint');if(on){document.body.classList.add('ui');clearTimeout(uiT);}else showUi(2000);});
+document.documentElement.addEventListener('mouseleave',()=>{clearTimeout(uiT);document.body.classList.remove('ui');});
+addEventListener('touchstart',()=>showUi(3000),{passive:true});
+addEventListener('resize',fit);
+// In a small window the whole slide gets small: suggest full screen once per visit (not on a touch screen).
+try{if(stage._s<.7&&!document.fullscreenElement&&!matchMedia('(pointer:coarse)').matches&&!sessionStorage.getItem('slides-fs-tip')){sessionStorage.setItem('slides-fs-tip','1');setTimeout(()=>toast('전체 화면(F)으로 보면 글자가 커져요',4000),600);}}catch(e){}
+if(slides[cur]._fx&&slides[cur]._fx.enter)try{slides[cur]._fx.enter();}catch(e){console.error(e);}
+</script>
+</body></html>

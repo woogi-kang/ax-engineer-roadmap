@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="모임콕">
+<title>모임콕</title>
+<rect width="512" height="512" fill="#FF5640"/>
+<path d="M253.02 94.85A31.8 31.8 0 0 1 284.88 125.42A84.8 84.8 0 0 0 386.92 205.14A31.8 31.8 0 0 1 424.28 228.66A175.96 175.96 0 1 1 253.02 94.85Z" fill="#FFFFFF"/>
+<circle cx="369.61" cy="122.13" r="68.9" fill="#FFD23F"/>
+<ellipse cx="214.23" cy="275.05" rx="24.38" ry="30.23" fill="#33120E"/>
+<ellipse cx="309.63" cy="275.05" rx="24.38" ry="30.23" fill="#33120E"/>
+</svg>

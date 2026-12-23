@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BookOpen, ChevronRight, Code2, PlayCircle } from "lucide-react";
-import { PageHead, SecHead } from "@/components/ui";
+import { ArrowRight, ChevronRight, Code2 } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
-import { axNumber, lessons, phases, projects } from "@/lib/ax";
+import { axNumber, lessons, parts, projects, type PartId } from "@/lib/ax";
 import { axSlides } from "@/lib/ax-slides";
 import { REPO_URL, breadcrumbJsonLd, courseJsonLd, pageMeta } from "@/lib/seo";
 import "./study.css";
@@ -11,20 +10,82 @@ import "./study.css";
 export const metadata: Metadata = pageMeta({
   path: "/ax/",
   title: "AX 엔지니어링",
-  description: "슬라이드와 도해로 AX 엔지니어링 10개 핵심 이론을 익히고, 브라우저 실무 프로젝트와 코드 랩으로 연습해요.",
+  description:
+    `오리엔테이션부터 운영과 정착까지 여섯 파트로 AX 엔지니어링 ${lessons.length}강과 브라우저 실습, 로컬 코드 랩을 익혀요.`,
   keywords: ["AX 엔지니어링", "AI 업무 자동화 강의", "RAG 실습", "LLM 평가 Eval", "로컬 LLM", "AI 에이전트 MCP"],
 });
 
+const PART_META: Record<
+  PartId,
+  {
+    cover: string;
+    coverAlt: string;
+    practiceLabel: string;
+    practiceTitle: string;
+    practiceHref: string;
+    practiceCta: string;
+  }
+> = {
+  0: {
+    cover: "/ax/covers/role.jpg",
+    coverAlt: "오리엔테이션 커버 일러스트",
+    practiceLabel: "첫 실습",
+    practiceTitle: "코드 랩 mock 모드로 pytest 한 번 통과하기",
+    practiceHref: "/ax/setup/",
+    practiceCta: "환경 준비 →",
+  },
+  1: {
+    cover: "/ax/covers/automation.jpg",
+    coverAlt: "파트 1 문제 정의와 재설계 커버 일러스트",
+    practiceLabel: "연계 실습",
+    practiceTitle: "사내 보고서 자동화 (orders.csv · report.py)",
+    practiceHref: "/ax/projects/report/",
+    practiceCta: "브라우저 실습 →",
+  },
+  2: {
+    cover: "/ax/covers/knowledge.jpg",
+    coverAlt: "파트 2 LLM과 사내 지식 시스템 커버 일러스트",
+    practiceLabel: "연계 실습",
+    practiceTitle: "고객 문의 Eval · 내부망 사내 지식 검색",
+    practiceHref: "/ax/projects/support/",
+    practiceCta: "브라우저 실습 →",
+  },
+  3: {
+    cover: "/ax/covers/agents.jpg",
+    coverAlt: "파트 3 데이터와 시스템 연결 커버 일러스트",
+    practiceLabel: "연계 실습",
+    practiceTitle: "도구 호출을 멈추고 인계하기 · 승인과 재시도",
+    practiceHref: "/ax/projects/tools/",
+    practiceCta: "브라우저 실습 →",
+  },
+  4: {
+    cover: "/ax/covers/enterprise.jpg",
+    coverAlt: "파트 4 보안과 배포 경계 커버 일러스트",
+    practiceLabel: "연계 실습",
+    practiceTitle: "우리 회사에 맞는 AI 설계하기 (설계 시뮬레이터)",
+    practiceHref: "/ax/lab/",
+    practiceCta: "설계 실습 →",
+  },
+  5: {
+    cover: "/ax/covers/operations.jpg",
+    coverAlt: "파트 5 운영과 정착 커버 일러스트",
+    practiceLabel: "캡스톤",
+    practiceTitle: "워크벤치 실행과 증거 패키지 작성",
+    practiceHref: "/ax/workbench/",
+    practiceCta: "캡스톤 시작 →",
+  },
+};
+
 export default function Ax() {
-  const projectTitle = new Map(projects.map((p) => [p.slug, p.title]));
   return (
-    <div className="ax-study">
+    <div className="ax-study ax-hub">
       <JsonLd
         data={[
           breadcrumbJsonLd([["AX 엔지니어링", "/ax/"]]),
           courseJsonLd({
-            name: "AX 엔지니어링 핵심 이론 10강 & 실무 실습",
-            description: "문제 정의, 자동화, LLM·Eval, 로컬 인프라, RAG, 에이전트·MCP, 워크플로우, 보안, 운영을 슬라이드와 브라우저 실습으로 익히는 과정이에요.",
+            name: `AX 엔지니어링 ${lessons.length}강 & 실무 실습`,
+            description:
+              "문제 정의, 자동화, LLM·평가, RAG, 데이터·통합, 에이전트·워크플로우, 보안·인프라, 운영과 정착을 슬라이드와 브라우저 실습으로 익히는 과정이에요.",
             path: "/ax/",
             items: [
               ...lessons.map((l, i) => ({ name: `${axNumber(i)}강 · ${l.title}`, path: `/ax/${l.slug}/` })),
@@ -33,108 +94,159 @@ export default function Ax() {
           }),
         ]}
       />
-      <PageHead
-        title="AX 엔지니어링"
-        lede="AX 엔지니어에게 필요한 핵심 이론을 슬라이드와 도해로 익히고, 실무 프로젝트와 코드 랩으로 직접 연습해요."
-      />
 
-      <div className="ax-pillars" aria-label="AX 엔지니어링 구성">
-        <a className="ax-pillar-card" href="#lessons">
-          <span className="ax-pillar-tag"><BookOpen aria-hidden />PART 1 · 이론 강의</span>
-          <strong>AX 엔지니어 핵심 역량 10강</strong>
-          <p>문제 정의, 자동화, LLM·Eval, 로컬 인프라, RAG, 에이전트·MCP, 워크플로우, 보안, 운영까지 슬라이드와 도해로 정리했어요.</p>
-        </a>
-        <a className="ax-pillar-card" href="#projects">
-          <span className="ax-pillar-tag"><PlayCircle aria-hidden />PART 2 · 실무 · 실습</span>
-          <strong>브라우저 실습 &amp; 코드 랩</strong>
-          <p>이론에서 배운 개념을 코드 없이 브라우저 시뮬레이터로 연습하고, 개발자는 GitHub 코드 랩(<code>labs/</code> · 105 tests)과 <code>skills/</code>·<code>capstone/</code>(33 tests)로 직접 구현해요.</p>
-        </a>
-      </div>
+      <header className="ax-evo-head">
+        <span className="eyebrow">AX ENGINEERING · 6 PARTS</span>
+        <h1>
+          문제 정의에서 <span className="ax-key-word">운영과 정착</span>까지 여섯 파트
+        </h1>
+        <p className="lede">
+          {lessons.length}강을 여섯 파트로 묶었어요. 파트마다 남길 산출물과 실습이 있고, 마지막에 캡스톤 증거 패키지로 정리해요. 처음이라면 <Link href="/ax/orientation/">과정 지도</Link>부터 봐요.
+        </p>
+      </header>
 
-      <section className="sec" id="lessons">
-        <SecHead title="PART 1 · AX 엔지니어링 이론 강의 (10강)" />
-        {phases.map((phase) => {
-          const group = lessons.filter((l) => l.phase === phase.id);
-          const cleanTitle = phase.title.replace(/^Phase \d+ · /, "");
+      <nav className="ax-ver-rail" aria-label="파트 이동">
+        {parts.map((part) => (
+          <a key={part.id} href={`#part-${part.id}`} className={`ax-ver-step${part.id === 0 ? " is-hi" : ""}`}>
+            <span>{part.id}. {part.title}</span>
+            <span className="mono">{part.gates.length ? part.gates.join("·") : "시작"}</span>
+          </a>
+        ))}
+      </nav>
+
+      <section className="ax-evo-stack" id="lessons" aria-label="여섯 파트와 강의 목록">
+        {parts.map((part) => {
+          const meta = PART_META[part.id];
+          const group = lessons.filter((l) => l.part === part.id);
           return (
-            <div className="ax-phase-group" key={phase.id}>
-              <div className="ax-phase-group-head">
-                <span className="ax-phase-ver">영역 {phase.id}</span>
-                <h3>{cleanTitle}</h3>
-                <span className="ax-phase-desc">{phase.summary}</span>
+            <article className="ax-evo-card" id={`part-${part.id}`} key={part.id}>
+              <div className="ax-evo-media">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={meta.cover} alt={meta.coverAlt} loading={part.id < 2 ? "eager" : "lazy"} />
+                <span className="ax-evo-ver-badge">
+                  PART {part.id}{part.gates.length ? ` · ${part.gates.join("·")}` : ""}
+                </span>
               </div>
-              <nav className="ax-card-grid" aria-label={cleanTitle}>
-                {group.map((l) => {
-                  const idx = lessons.indexOf(l);
-                  const slideCount = axSlides[l.slug]?.length ?? 5;
-                  return (
-                    <Link className="ax-lesson-card" key={l.slug} href={`/ax/${l.slug}/`}>
-                      <div className="ax-lesson-thumb">
-                        <img src={`/ax/covers/${l.slug}.jpg`} alt={`${l.title} 커버 일러스트`} loading="lazy" />
-                        <span className="ax-lesson-no">{axNumber(idx)}강</span>
-                        <span className="ax-lesson-slides">슬라이드 {slideCount}장</span>
-                      </div>
-                      <div className="ax-lesson-body">
-                        <strong>{l.title}</strong>
-                        <p>{l.adds}</p>
-                        <span className="ax-lesson-foot">
-                          <span>연계 실습 · {projectTitle.get(l.project)}</span>
-                          <ChevronRight aria-hidden />
-                        </span>
-                      </div>
-                    </Link>
-                  );
-                })}
-              </nav>
-            </div>
+              <div className="ax-evo-body">
+                <div>
+                  <h2 className="ax-evo-title">{part.title}</h2>
+                  <p className="ax-evo-cap">{part.summary}</p>
+                  <p className="ax-evo-cap"><strong>남길 산출물</strong> · {part.deliverable}</p>
+                </div>
+
+                <ul className="ax-evo-lessons">
+                  {group.map((l) => {
+                    const idx = lessons.indexOf(l);
+                    const slideCount = axSlides[l.slug]?.length ?? 0;
+                    return (
+                      <li key={l.slug}>
+                        <Link className="ax-evo-lesson-link" href={`/ax/${l.slug}/`}>
+                          <span className="ax-evo-lesson-main">
+                            <span className="ax-evo-lesson-no">{axNumber(idx)}강</span>
+                            <strong>{l.title}</strong>
+                            <span className="ax-evo-lesson-adds">· {l.adds}</span>
+                          </span>
+                          <span className="ax-evo-lesson-go">
+                            <small>{slideCount ? `슬라이드 ${slideCount}장` : "읽기"}</small>
+                            <span>열기 ›</span>
+                          </span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+
+                <div className="ax-evo-foot">
+                  <span>
+                    {meta.practiceLabel}: <strong>{meta.practiceTitle}</strong>
+                  </span>
+                  <Link href={meta.practiceHref}>{meta.practiceCta}</Link>
+                </div>
+              </div>
+            </article>
           );
         })}
       </section>
 
-      <section className="sec" id="projects">
-        <SecHead title="PART 2 · 실무 · 실습 (이론 적용 연습)" />
-        <p className="ax-note">코드 설치 없이 브라우저에서 바로 실습하는 3개 업무 프로젝트, 아키텍처 설계 시뮬레이터, 한국형 AX 문서·공공 API 워크벤치 체험이에요.</p>
-        <nav className="rows" aria-label="AX 프로젝트">
-          {projects.map((p, i) => (
-            <Link className="row" key={p.slug} href={`/ax/projects/${p.slug}/`}>
-              <span className="no">{axNumber(i)}</span>
-              <span className="tx"><strong>{p.title}</strong><span>{p.summary}</span></span>
-              <span className="meta"><span className="badge">브라우저 실습</span></span>
-              <ChevronRight className="go" aria-hidden />
-            </Link>
-          ))}
-          <Link className="row" href="/ax/lab/" id="lab">
-            <span className="no">04</span>
-            <span className="tx"><strong>우리 회사에 맞는 AI 설계하기</strong><span>예산, 외부 통신, GPU 조건을 바꿔 시스템 구성을 비교해 보세요.</span></span>
-            <span className="meta"><span className="badge">설계 시뮬레이터</span></span>
-            <ChevronRight className="go" aria-hidden />
+      <section className="ax-evo-bottom-wrap" id="projects" aria-label="실무 실습, 캡스톤, 코드 랩">
+        <div className="sh">
+          <h2>브라우저 실무 실습 &amp; 로컬 코드 랩</h2>
+          <Link href="/ax/lab/">
+            아키텍처 설계 시뮬레이터 <ChevronRight aria-hidden="true" />
           </Link>
-          <Link className="row" href="/ax/workbench/" id="workbench">
-            <span className="no">05</span>
-            <span className="tx"><strong>한국형 AX 문서·공공 API 워크벤치</strong><span>HWPX 최신본·열람 권한(ACL), PMS/ERP, 공공 API 4종 교차 검토와 HITL 승인을 체험해 보세요.</span></span>
-            <span className="meta"><span className="badge">준서비스 캡스톤</span></span>
-            <ChevronRight className="go" aria-hidden />
-          </Link>
-        </nav>
+        </div>
 
-        <div className="ax-code-labs" id="code-labs">
-          <div className="ax-code-labs-head">
-            <span className="ax-pillar-tag"><Code2 aria-hidden />개발자용 코드 구현 실습</span>
-            <h3>
-              GitHub 코드 랩 (
-              <a href={`${REPO_URL}/tree/main/labs`} target="_blank" rel="noopener"><code>labs/01</code> ~ <code>labs/10</code></a>
-              ) ·{" "}
-              <a href={`${REPO_URL}/tree/main/skills`} target="_blank" rel="noopener"><code>skills/</code></a> ·{" "}
-              <a href={`${REPO_URL}/tree/main/capstone`} target="_blank" rel="noopener"><code>capstone/</code></a>
-            </h3>
-            <p>
-              10개 이론 강의를 Python 표준 라이브러리와 <code>pytest</code>로 직접 구현하고, 한국형 AX 스킬 팩과 FastAPI DocOps 캡스톤 서비스까지 로컬에서 검증해 볼 수 있어요.
-              기본 <code>mock</code> 모드를 제공해 API 키나 GPU 없이도 모든 테스트와 Eval 게이트를 통과시켜 볼 수 있습니다.
-            </p>
+        <div className="ax-evo-bottom">
+          <div className="ax-evo-workbench" id="workbench">
+            <div>
+              <span className="badge ac">준서비스 캡스톤</span>
+              <h3>한국형 AX 문서·공공 API 워크벤치</h3>
+              <p>
+                HWPX 최신본(v2.1)·역할별 열람 권한(ACL)·PMS/ERP·공공 API 4종 교차 검토와 HITL 승인 게이트를 브라우저에서 체험해요. 파트 5의 운영·정착 강의를 마친 뒤 종합 과제로 진행하고, 실행 기록은 마지막 강의 <Link href="/ax/evidence/">캡스톤 증거 패키지 작성</Link>에서 증거 문서로 묶어요.
+              </p>
+            </div>
+
+            <div className="ax-evo-quick-labs" aria-label="브라우저 실습 목록">
+              {projects.map((p, i) => (
+                <Link key={p.slug} href={`/ax/projects/${p.slug}/`} className="ax-quick-lab-item">
+                  <span className="mono">실습 {i + 1}</span>
+                  <strong>{p.title}</strong>
+                  <ChevronRight aria-hidden="true" />
+                </Link>
+              ))}
+              <Link href="/ax/lab/" id="lab" className="ax-quick-lab-item">
+                <span className="mono">시뮬</span>
+                <strong>우리 회사에 맞는 AI 설계하기 (시뮬레이터)</strong>
+                <ChevronRight aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="ax-evo-wb-foot">
+              <Link className="btn pri" href="/ax/workbench/">
+                워크벤치 체험하기 <ArrowRight aria-hidden="true" />
+              </Link>
+            </div>
           </div>
-          <pre className="ax-code-cmd"><code>{`cd labs && pytest                  # 10개 랩 레퍼런스 구현 검증
-AX_LAB_TARGET=starter pytest       # 직접 TODO 구현하며 테스트 통과하기
-cd .. && pytest skills/tests capstone/tests`}</code></pre>
+
+          <div className="ax-evo-terminal" id="code-labs">
+            <div>
+              <span className="ax-term-k">
+                <Code2 size={15} aria-hidden="true" />
+                LOCAL PYTHON CODE LABS · MOCK MODE
+              </span>
+              <h3>
+                GitHub 코드 랩 (
+                <a href={`${REPO_URL}/tree/main/labs`} target="_blank" rel="noopener noreferrer">
+                  <code>labs/01</code>~<code>labs/10</code>
+                </a>
+                ) ·{" "}
+                <a href={`${REPO_URL}/tree/main/skills`} target="_blank" rel="noopener noreferrer">
+                  <code>skills/</code>
+                </a>{" "}
+                ·{" "}
+                <a href={`${REPO_URL}/tree/main/capstone`} target="_blank" rel="noopener noreferrer">
+                  <code>capstone/</code>
+                </a>
+              </h3>
+              <p>
+                실행 방법과 랩별 테스트 수는 <Link href="/ax/setup/">실습 환경 준비</Link>에 모았어요. API 키나 GPU 없이 기본 <code>mock</code> 모드로 돌아가요.
+              </p>
+              <p>
+                먼저 레퍼런스 구현으로 테스트를 모두 통과시켜요. 그다음 <code>AX_LAB_TARGET</code>을 <code>starter</code>로 정하고, <code>starter/</code>의 <code>TODO</code>를 직접 채우며 같은 테스트를 통과시켜요. 마지막 줄은 한국형 스킬과 캡스톤 테스트예요.
+              </p>
+              <pre className="ax-code-cmd">
+                <code>{`cd labs
+pytest
+AX_LAB_TARGET=starter pytest
+cd ..
+pytest skills/tests capstone/tests`}</code>
+              </pre>
+              <p>
+                Windows에서는 Git Bash를 열고 그대로 쳐요. PowerShell은 <code>AX_LAB_TARGET</code>을 정하는 모양이 달라요. <Link href="/ax/setup/">실습 환경 준비</Link> 2절을 봐요.
+              </p>
+            </div>
+            <span className="ax-term-foot">Python 표준 라이브러리 + pytest · 로컬 즉시 검증</span>
+          </div>
         </div>
       </section>
     </div>

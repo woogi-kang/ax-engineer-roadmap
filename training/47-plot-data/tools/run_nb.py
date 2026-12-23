@@ -82,14 +82,14 @@ SMALL = '''small = house[(house["YearBuilt"] > 2015) & (house["CrimeRate"] < 45)
 small.shape'''
 SCAT = '''plt.figure(figsize=(6, 3))
 plt.scatter(house["SquareFeet"], house["Price"], alpha=0.4, label="전체 300채")
-plt.scatter(small["SquareFeet"], small["Price"], alpha=0.4, color="red", s=50, label="2015 이후 건축")
+plt.scatter(small["SquareFeet"], small["Price"], alpha=0.4, color="red", s=50, label="2015년 뒤, 범죄율 45 미만")
 plt.xlabel("면적")
 plt.ylabel("가격")
 plt.legend()
 plt.show()
 
 print("전체 300채의 상관계수:", round(house["SquareFeet"].corr(house["Price"]), 2))
-print("2015 이후 건축 상관계수:", round(small["SquareFeet"].corr(small["Price"]), 2))'''
+print("고른 10채의 상관계수:", round(small["SquareFeet"].corr(small["Price"]), 2))'''
 MAKE = '''rng = np.random.default_rng(42)
 
 n = 200
@@ -110,78 +110,20 @@ plt.ylabel("가격")
 plt.show()
 
 print("상관계수:", office["area"].corr(office["price"]))'''
-FIT = '''from sklearn.linear_model import LinearRegression
-
-model = LinearRegression()
-
-X = office[["area"]]
-y = office["price"]
-model.fit(X, y)
-
-print("기울기 w:", model.coef_[0], "정답: 450")
-print("절편 b:", model.intercept_, "정답: 5000")'''
-PRED = '''new = pd.DataFrame({"area": [33, 59]})
-model.predict(new).round(-1)'''
-DRAW = '''y_pred = model.predict(X)
-
-line = X.sort_values("area")
-line_pred = model.predict(line)
-
-plt.figure(figsize=(8, 5))
-plt.scatter(office["area"], office["price"], alpha=0.6, label="실제 시세")
-plt.plot(line["area"], line_pred, color="red", label="모델의 직선")
-plt.title("오피스텔 시세 200건")
-plt.xlabel("면적")
-plt.ylabel("가격")
-plt.legend()
-plt.show()'''
-METRIC = '''from sklearn.metrics import mean_absolute_error, mean_squared_error, root_mean_squared_error, r2_score
-
-print(f"MAE = {mean_absolute_error(y, y_pred):,.0f}")
-print(f"MSE = {mean_squared_error(y, y_pred):,.0f}")
-print(f"RMSE = {root_mean_squared_error(y, y_pred):,.0f}")
-print(f"R2 = {r2_score(y, y_pred)}")'''
-NORMAL = '''normal = np.ones(len(office), dtype=bool)
-normal[special] = False
-print("특이 매물:", special)
-print("정상 매물:", normal.sum())'''
-CASES = '''all_rows = np.ones(len(office), dtype=bool)
-cases = [("전체 200건", all_rows), ("특이 매물 뺀 195건", normal)]
-
-for name, mask in cases:
-    y_true = y[mask]
-    y_hat = y_pred[mask]
-    mae = mean_absolute_error(y_true, y_hat)
-    rmse = root_mean_squared_error(y_true, y_hat)
-    r2 = r2_score(y_true, y_hat)
-    print(f"{name} MAE {mae:,.0f} | RMSE {rmse:,.0f} | R2 {r2:.2f}")'''
-CASES_BUG = CASES.replace('("특이 매물 뺀 195건", normal)', '("특이 매물 뺀 195건", special)')
-CORE = [IMPORTS, FONTCELL, 'house = pd.read_csv("datasets/usa_housing.csv")', SMALL.replace("\nsmall.shape", ""),
-        MAKE.replace("\noffice.describe().round(1)", ""), FIT.split("\n\nprint")[0]]   # what later notebooks need before their own cells
+MAKE_ONLY = MAKE.replace("\noffice.describe().round(1)", "")   # 표만 만들고 요약은 빼요
 
 print("=== main: 수업 순서 그대로 한 노트북")
-run([IMPORTS, FONTCELL, LINE, HOUSE, SMALL, SCAT, MAKE, SAVE, OSCAT, FIT, PRED, DRAW, METRIC, NORMAL, CASES,
+run([IMPORTS, FONTCELL, LINE, HOUSE, SMALL, SCAT, MAKE, SAVE, OSCAT,
      # extra looks used on slides, same kernel
      'office.head()',
-     'print(X.shape, y.shape)',
-     'X.head(3)',
-     'y.head(3)',
-     '''errors = y - y_pred
-table = pd.DataFrame({"정답": y, "예측": y_pred, "오차": errors}).round(0)
-table.head()''',
-     '''print("MAE 직접:", errors.abs().mean())
-print("MSE 직접:", (errors ** 2).mean())
-print("RMSE 직접:", ((errors ** 2).mean()) ** 0.5)''',
-     '''base = np.full(len(y), y.mean())
-print("평균만 찍은 R2:", r2_score(y, base))
-print("1 - 모델 오차 / 평균 오차:", 1 - (errors ** 2).sum() / ((y - y.mean()) ** 2).sum())''',
      'office.loc[special]',
      '''base_ = office["area"] * 450 + 5000
 print((office["area"].head(3)).round(1).tolist())
 print((base_.head(3)).round(0).tolist())
 print((office["price"] - base_).head(3).round(0).tolist())
 print(office["price"].head(3).round(0).tolist())''',
-     'print(model.predict(pd.DataFrame({"area": [0]})))',
+     '''new_house = house[house["YearBuilt"] > 2015]
+print(len(new_house), round(new_house["SquareFeet"].corr(new_house["Price"]), 2))''',
      ], "main")
 
 print("=== min: 가장 짧은 그래프")
@@ -219,7 +161,7 @@ print("=== e-file: 경로를 틀리면")
 run([IMPORTS, 'house = pd.read_csv("usa_housing.csv")'])
 
 print("=== csv: index=False가 없으면")
-run(CORE + [SAVE, '''with open("datasets/office.csv") as f:
+run([IMPORTS, MAKE_ONLY, SAVE, '''with open("datasets/office.csv") as f:
     print(f.read()[:120])''',
             '''office.to_csv("datasets/office_index.csv")
 with open("datasets/office_index.csv") as f:
@@ -257,60 +199,21 @@ print("잡음 평균, 표준편차:", noise.mean().round(0), noise.std().round(0
 print("잡음이 ±5000 안:", (abs(noise) <= 5000).mean())''',
      ])
 
-print("=== e-1d: X를 1차원으로")
-run(CORE + ['model.fit(office["area"], office["price"])'])
-
-print("=== e-pred: predict에 숫자만")
-run(CORE + ['model.predict(33)', 'model.predict([[33], [59]])'])
-
-print("=== e-mask: special을 넣은 원래 셀")
-run(CORE + ['y_pred = model.predict(X)', METRIC.split("\n")[0], NORMAL, CASES_BUG])
-
-print("=== e-order: 인자 순서를 바꾸면")
-run(CORE + ['y_pred = model.predict(X)', METRIC.split("\n")[0],
-            '''print("MAE", mean_absolute_error(y, y_pred), mean_absolute_error(y_pred, y))
-print("R2 ", r2_score(y, y_pred), r2_score(y_pred, y))'''])
-
 print("=== e-plot: 정렬 없이 선으로")
-run(CORE + ['''plt.figure(figsize=(8, 5))
+run([IMPORTS, MAKE_ONLY, '''plt.figure(figsize=(8, 5))
 plt.plot(office["area"], office["price"])
 plt.show()'''], "eplot")
 
 print("=== e-font: 글꼴 없이", flush=True)
 run([IMPORTS, LINE], "efont", "plain")
 
-print("=== x-normal: 특이 매물 빼고 다시 학습")
-run(CORE + [NORMAL,
-            '''clean = office[normal]
-model2 = LinearRegression()
-model2.fit(clean[["area"]], clean["price"])
-print("기울기:", model.coef_[0].round(1), "=>", model2.coef_[0].round(1))
-print("절편:", model.intercept_.round(0), "=>", model2.intercept_.round(0))''',
-            '''p = model2.predict(clean[["area"]])
-print("MAE", round(mean_absolute_error(clean["price"], p)), "RMSE", round(root_mean_squared_error(clean["price"], p)), "R2", round(r2_score(clean["price"], p), 2))'''.replace("print(", "from sklearn.metrics import mean_absolute_error, root_mean_squared_error, r2_score\nprint(", 1),
-            ])
+print("=== corr0: U자 관계의 상관계수")
+run(["import pandas as pd",
+     '''bowl = pd.DataFrame({"x": range(-5, 6)})
+bowl["y"] = bowl["x"] ** 2
+print(bowl["x"].corr(bowl["y"]))'''])
 
-print("=== x-house: 미국 집값을 면적으로")
-run(CORE + ['''from sklearn.metrics import r2_score
-
-hm = LinearRegression()
-hm.fit(house[["SquareFeet"]], house["Price"])
-print("기울기:", hm.coef_[0].round(1))
-print("R2:", round(r2_score(house["Price"], hm.predict(house[["SquareFeet"]])), 3))''',
-            '''for col in ["Bedrooms", "Bathrooms", "SquareFeet", "YearBuilt", "CrimeRate", "SchoolRating"]:
-    print(col, round(house[col].corr(house["Price"]), 2))''',
-            '''sm = LinearRegression()
-sm.fit(small[["SquareFeet"]], small["Price"])
-print("10채 R2:", round(r2_score(small["Price"], sm.predict(small[["SquareFeet"]])), 2))
-print("10채 직선으로 300채:", round(r2_score(house["Price"], sm.predict(house[["SquareFeet"]])), 2))''',
-            ], "xhouse")
-
-print("=== x-quote: 오피스텔 견적표")
-run(CORE + ['''quote = pd.DataFrame({"area": [25, 40, 60, 80]})
-quote["예상 가격"] = model.predict(quote).round(-1)
-quote''',
-            '''from sklearn.metrics import mean_absolute_error
-mae = mean_absolute_error(y, model.predict(X))
-quote["아래"] = (quote["예상 가격"] - mae).round(-1)
-quote["위"] = (quote["예상 가격"] + mae).round(-1)
-quote'''])
+print("=== x-cols: 미국 집값은 어느 열이 가격과 관계있을까")
+run(["import pandas as pd", 'house = pd.read_csv("datasets/usa_housing.csv")',
+     '''for col in ["Bedrooms", "Bathrooms", "SquareFeet", "YearBuilt", "CrimeRate", "SchoolRating"]:
+    print(col, round(house[col].corr(house["Price"]), 2))'''])

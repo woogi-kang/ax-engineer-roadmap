@@ -1,0 +1,4 @@
+Limit  (cost=1.46..1.47 rows=3 width=16)
+  ->  Sort  (cost=1.46..1.50 rows=18 width=16)
+        Sort Key: ((embedding <=> '[-0.008744994,-0.04426584,-0.0032167577,-0.08602324,0.014798813,- …
+        ->  Seq Scan on chunks  (cost=0.00..1.22 rows=18 width=16)

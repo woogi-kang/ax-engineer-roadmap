@@ -39,9 +39,9 @@ const W = 900;
   }
 
   const semSel = { header: 'body > header', nav: 'nav', main: 'main', section: 'main > section', article: 'article', aside: 'aside', footer: 'body > footer', h1: 'h1', h2: 'h2', img: 'img' };
-  await shot('profile-start', 'examples/profile-start/index.html', { h1: 'h1', h2: 'h2', ul: 'ul' });
+  await shot('profile-start', 'tools/samples/profile-start/index.html', { h1: 'h1', h2: 'h2', ul: 'ul' });
   await shot('profile-div', 'examples/profile-div/index.html', { h1: 'h1', h2: 'h2', ul: 'ul', img: 'img', p: 'body p' });
-  await shot('profile', 'examples/profile/index.html', semSel);
+  await shot('profile', 'tools/samples/profile/index.html', semSel);
   await shot('cafe', 'examples/cafe-site/index.html', semSel);
   await shot('blockinline', 'tools/samples/blockinline.html', { h2: 'h2', p: 'body > p', div: 'body > div', strong: 'strong', a: 'a', span: 'span' });
   await shot('mini', 'tools/samples/mini.html', { header: 'header', main: 'main', footer: 'footer' });
@@ -49,14 +49,14 @@ const W = 900;
   await shot('e-two-main', 'tools/samples/e-two-main.html', { main: 'main' });
   await page.goto(url('tools/samples/e-div-in-p.html'));
   log.push('\n### dom e-div-in-p (document.body.innerHTML after parsing)\n' + await page.evaluate(() => document.body.innerHTML));
-  await aria('profile-start', 'examples/profile-start/index.html');
+  await aria('profile-start', 'tools/samples/profile-start/index.html');
   await aria('profile-div', 'examples/profile-div/index.html');
-  await aria('profile', 'examples/profile/index.html');
+  await aria('profile', 'tools/samples/profile/index.html');
   await aria('cafe', 'examples/cafe-site/index.html');
   await aria('mini', 'tools/samples/mini.html');
   await aria('e-div-in-p', 'tools/samples/e-div-in-p.html');
   // the page title the tab shows, and the id link moving the page
-  await page.goto(url('examples/profile/index.html'));
+  await page.goto(url('tools/samples/profile/index.html'));
   log.push('\n### title\n' + await page.title());
   await page.setViewportSize({ width: W, height: 700 });
   await page.click('text=연락처 >> nth=0');

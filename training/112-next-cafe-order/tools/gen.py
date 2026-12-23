@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "Next.js 19: 미니 프로젝트, 카페 주문 앱" (112) and slides/deck.json.
+"""Generates every slide of the deck "미니 프로젝트: 카페 주문 앱" (Next.js 19강) and slides/deck.json.
 
 Story: 104 to 111 built the pieces one by one (menus added and sold out by the shop, an order API, a search kept in the
 URL, a cart in Zustand, the order board polled by TanStack Query and marked done with useMutation). Part 1 puts them in a
@@ -6,7 +6,7 @@ row and finds the gap: the cart has coffee in it and no order button. The big pi
 two new files. Part 2 writes app/cart/actions.ts (placeOrder) and components/OrderForm.tsx (useActionState) and places
 the first order. Part 3 takes each step: the hidden field items (JSON.stringify), readItems and zod (empty cart, a value
 that is not JSON, an empty name), addOrder of 107, why the server fills in names and prices, OrderError for a sold-out
-menu, orderId and the useEffect that empties the cart. Part 4 follows the customer through the browser from /menu?q=카 to
+menu, orderId and sendOrder, which empties the cart. Part 4 follows the customer through the browser from /menu?q=카 to
 /admin/orders. Part 5 sorts the five states. Part 6 compares placeOrder with POST /api/orders and useActionState with
 useMutation. Part 7: no "use server", a sync export, an array in the hidden field. Part 8: mocha sold out while in the
 cart, a price changed in the hidden field, why data/*.json cannot stay on Vercel (the next chapter).
@@ -217,7 +217,7 @@ def trunc(rows, w, fs):
     return out
 
 
-PARTSTRIP = [("검색", URLC, "108"), ("담기", CART, "109"), ("주문", ACT, "112"), ("완료 화면", ACT, "112"), ("주문 현황", QRY, "110"), ("가게가 완료", QRY, "111")]
+PARTSTRIP = [("검색", URLC, "15강"), ("담기", CART, "16강"), ("주문", ACT, "19강"), ("완료 화면", ACT, "19강"), ("주문 현황", QRY, "17강"), ("가게가 완료", QRY, "18강")]
 
 
 def strip_(now):

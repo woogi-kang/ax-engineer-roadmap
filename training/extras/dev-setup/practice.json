@@ -1,0 +1,233 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "tools/demo.py로 2026-12-23에 macOS(bash 3.2.57, git 2.54.0)에서 실제로 실행한 출력. GCM과 JDK 줄은 버전만 답하는 가짜 명령, push는 로컬 저장소로 실행하고 주소만 맞췄어요",
+ "cells": [
+  {
+   "id": "read-check",
+   "page": 8,
+   "title": "실행하기 전에 낱말 세기",
+   "part": "2. 받은 스크립트를 읽고 실행하기",
+   "steps": [
+    {
+     "cmd": "grep -c sudo check.sh",
+     "out": [
+      "0"
+     ],
+     "cwd": "~/setup",
+     "note": "관리자 권한으로 실행하는 줄이 없어요."
+    },
+    {
+     "cmd": "grep -c install check.sh",
+     "out": [
+      "0"
+     ],
+     "cwd": "~/setup",
+     "note": "설치하는 줄도 없어요. 보기만 하는 스크립트예요."
+    }
+   ]
+  },
+  {
+   "id": "run-check",
+   "page": 9,
+   "title": "점검 스크립트 돌리기",
+   "part": "2. 받은 스크립트를 읽고 실행하기",
+   "steps": [
+    {
+     "cmd": "bash check.sh",
+     "out": [
+      "[첫날] Git과 VS Code",
+      "  없음  Git        실습 1에서 준비해요",
+      "  있음  VS Code    응용 프로그램 폴더에 있어요",
+      "",
+      "[첫 push 전] 터미널과 Git 2강",
+      "  없음  user.name  실습 3에서 준비해요",
+      "  없음  GCM        실습 3에서 준비해요",
+      "",
+      "[나중에] 적힌 강의를 시작하기 전까지",
+      "  없음  uv         터미널과 Git 10강에서 설치해요",
+      "  없음  gh         터미널과 Git 12강에서 설치해요",
+      "  없음  Node       자바스크립트 1강에서 설치해요",
+      "  없음  nvm        React 1강 전까지, 실습 5",
+      "  낮음  JDK        지금 1.8.0_511, 25 이상이 필요해요, 실습 6",
+      "",
+      "첫날 준비에서 1개가 빠졌어요. [첫날]의 없음부터 채워요."
+     ],
+     "cwd": "~/setup",
+     "note": "맨 위 [첫날] 묶음의 없음부터 봐요. Git이 없는 Mac에서 나오는 결과예요."
+    }
+   ],
+   "diff": "버전과 있음, 없음은 컴퓨터마다 달라요"
+  },
+  {
+   "id": "run-again",
+   "page": 13,
+   "title": "Git을 깐 뒤 다시 점검하기",
+   "part": "3. 첫날: Git과 VS Code",
+   "steps": [
+    {
+     "cmd": "git --version",
+     "out": [
+      "git version 2.54.0 (Apple Git-157)"
+     ],
+     "cwd": "~/setup",
+     "note": "버전이 나오면 터미널이 Git을 찾은 거예요."
+    },
+    {
+     "cmd": "bash check.sh",
+     "out": [
+      "[첫날] Git과 VS Code",
+      "  있음  Git        2.54.0",
+      "  있음  VS Code    응용 프로그램 폴더에 있어요",
+      "",
+      "[첫 push 전] 터미널과 Git 2강",
+      "  없음  user.name  실습 3에서 준비해요",
+      "  없음  GCM        실습 3에서 준비해요",
+      "",
+      "[나중에] 적힌 강의를 시작하기 전까지",
+      "  없음  uv         터미널과 Git 10강에서 설치해요",
+      "  없음  gh         터미널과 Git 12강에서 설치해요",
+      "  없음  Node       자바스크립트 1강에서 설치해요",
+      "  없음  nvm        React 1강 전까지, 실습 5",
+      "  낮음  JDK        지금 1.8.0_511, 25 이상이 필요해요, 실습 6",
+      "",
+      "첫날 준비가 끝났어요. 나머지는 적힌 강의 전에 채워요."
+     ],
+     "cwd": "~/setup",
+     "note": "Git 줄이 있음으로 바뀌고 맨 아래 문장도 바뀌었어요."
+    }
+   ],
+   "diff": "버전과 있음, 없음은 컴퓨터마다 달라요"
+  },
+  {
+   "id": "first-push",
+   "page": 18,
+   "title": "첫 커밋을 만들어 올리기",
+   "part": "4. GitHub 첫 로그인",
+   "steps": [
+    {
+     "cmd": "git init",
+     "out": [
+      "Initialized empty Git repository in /Users/kim/first-push/.git/"
+     ],
+     "cwd": "~/first-push"
+    },
+    {
+     "cmd": "echo \"hello\" > hello.md",
+     "out": [],
+     "cwd": "~/first-push"
+    },
+    {
+     "cmd": "git add hello.md",
+     "out": [],
+     "cwd": "~/first-push"
+    },
+    {
+     "cmd": "git commit -m \"feat: 인사 파일 추가\"",
+     "out": [
+      "[main (root-commit) b7a4c86] feat: 인사 파일 추가",
+      " 1 file changed, 1 insertion(+)",
+      " create mode 100644 hello.md"
+     ],
+     "cwd": "~/first-push"
+    },
+    {
+     "cmd": "git remote add origin https://github.com/kim/first-push.git",
+     "out": [],
+     "cwd": "~/first-push"
+    },
+    {
+     "cmd": "git push origin main",
+     "out": [
+      "To https://github.com/kim/first-push.git",
+      " * [new branch]      main -> main"
+     ],
+     "cwd": "~/first-push"
+    }
+   ],
+   "diff": "커밋 번호는 내 화면과 달라요"
+  },
+  {
+   "id": "zshrc",
+   "page": 20,
+   "title": "설정 파일에 한 줄 더하기",
+   "part": "5. ~/.zshrc, Node, JDK",
+   "steps": [
+    {
+     "cmd": "touch ~/.zshrc",
+     "out": [],
+     "cwd": "~"
+    },
+    {
+     "cmd": "echo \"echo 안녕하세요\" >> ~/.zshrc",
+     "out": [],
+     "cwd": "~",
+     "note": "꺾쇠 두 개는 파일 맨 끝에 덧붙여요."
+    },
+    {
+     "cmd": "cat ~/.zshrc",
+     "out": [
+      "echo 안녕하세요"
+     ],
+     "cwd": "~",
+     "note": "파일에 적힌 글자만 나와요. 인사말은 새 터미널을 열 때 찍혀요."
+    }
+   ]
+  },
+  {
+   "id": "read-nvm",
+   "page": 21,
+   "title": "nvm 설치 스크립트 먼저 보기",
+   "part": "5. ~/.zshrc, Node, JDK",
+   "steps": [
+    {
+     "cmd": "grep -c sudo nvm-install.sh",
+     "out": [
+      "0"
+     ],
+     "cwd": "~/setup",
+     "note": "0줄이에요. 관리자 권한을 쓰지 않아요."
+    },
+    {
+     "cmd": "grep -n \"Appending nvm\" nvm-install.sh",
+     "out": [
+      "566:      nvm_echo \"=> Appending nvm source string to $NVM_PROFILE\""
+     ],
+     "cwd": "~/setup",
+     "note": "설정 파일에 nvm을 부르는 줄을 더한다는 안내예요."
+    }
+   ]
+  },
+  {
+   "id": "run-last",
+   "page": 27,
+   "title": "다 채운 뒤 점검하기",
+   "part": "5. ~/.zshrc, Node, JDK",
+   "steps": [
+    {
+     "cmd": "bash check.sh",
+     "out": [
+      "[첫날] Git과 VS Code",
+      "  있음  Git        2.54.0",
+      "  있음  VS Code    1.151.1",
+      "",
+      "[첫 push 전] 터미널과 Git 2강",
+      "  있음  user.name  이름과 메일을 적어 뒀어요",
+      "  있음  GCM        3.0.2",
+      "",
+      "[나중에] 적힌 강의를 시작하기 전까지",
+      "  있음  uv         0.9.15",
+      "  있음  gh         2.107.0",
+      "  있음  Node       v26.14.0",
+      "  있음  nvm        .zshrc에 부르는 줄이 있어요",
+      "  있음  JDK        25.0.5.1",
+      "",
+      "모두 준비됐어요."
+     ],
+     "cwd": "~/setup"
+    }
+   ],
+   "diff": "버전과 있음, 없음은 컴퓨터마다 달라요"
+  }
+ ]
+}

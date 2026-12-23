@@ -1,0 +1,17 @@
+{
+  "page": 11,
+  "name": "서버를 새로 켜도 주문 번호가 이어질까?",
+  "why": "place_order는 주문을 서버 파일 옆 orders.json에 저장하고, 파일에 든 주문 수에 1을 더해 번호를 지어요. 서버가 꺼졌다 켜져도 파일은 남아요.",
+  "labels": ["부른 도구", "결과"],
+  "frames": [
+    ["첫 번째 Inspector 실행", ["place_order 라떼 2잔", "A1, 9000원"], "Inspector는 서버를 켜고, 한 번 부르고, 꺼요."],
+    ["두 번째 Inspector 실행", ["place_order 아메리카노 1잔", "A2, 4000원"], "서버를 새로 켰지만 orders.json에 A1이 남아 있었어요."],
+    ["세 번째 Inspector 실행", ["find_order A1", "라떼 2잔, 9000원"], "저장된 주문을 번호로 찾았어요."]
+  ],
+  "ask": "Inspector로 place_order를 두 번 부르면 두 번째 주문 번호는 무엇일까요? Inspector는 부를 때마다 서버를 새로 켜요.",
+  "answer": "A2",
+  "wrong": "A1",
+  "hint": "주문 번호를 지을 때 서버가 무엇을 세는지 place_order 코드에서 찾아보세요.",
+  "try": "qty=0으로 place_order를 부르면 어떤 결과가 올까요?",
+  "check": "\"Input should be greater than or equal to 1\"이 담긴 isError: true 결과가 와요. Field(ge=1)로 막아 둬서 함수가 실행되기 전에 거절돼요."
+}

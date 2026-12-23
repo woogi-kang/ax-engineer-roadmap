@@ -52,7 +52,7 @@ def find_file(chapter, name):
 
 def scene_opts(chapter):
     """demo.py의 scene(이름, 입력, setup=/pre=/seed=/keep=) 호출을 읽어 장면마다 숨은 준비를 알아내요.
-    fresh()가 있는 demo.py는 장면마다 shop_demo을 새로 만들어요(keep=True면 앞 장면에 이어서)."""
+    fresh()가 있는 demo.py는 장면마다 shop_demo를 새로 만들어요(keep=True면 앞 장면에 이어서)."""
     path = os.path.join(ROOT, chapter, "tools", "demo.py")
     src = open(path, encoding="utf8").read()
     tree = ast.parse(src)
@@ -111,8 +111,9 @@ def main():
                 if o.get("pre"):
                     cells.append({"id": name + "-pre", "chain": chain, "code": o["pre"], "hidden": True})
             src = "\n".join(code)
-            first = next((l for l in code if l.strip()), "")
-            p = deck.find(first, last) or deck.find(first)
+            # 첫 줄이 덱에 없는 장면은 앞 장면 준비용이라 숨겨요
+            seen = deck.find(next((l for l in code if l.strip()), ""))
+            p = seen and deck.best(name, code, [l for l in shown if not PROMPT.match(l)], last)
             if p:
                 last = p["no"]
             cell = {"id": name + (f"-{k + 1}" if len(runs) > 1 else ""), "chain": chain, "code": src, "expect": shown}

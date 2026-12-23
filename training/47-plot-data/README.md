@@ -1,12 +1,12 @@
-# 47 · 그래프 그리기와 연습 데이터 만들기
+# 데이터 분석 3강 · 데이터 시각화와 연습 데이터 만들기
 
-> 머신러닝 기초 수업의 두 번째 노트북 앞부분을 한 챕터로 정리했어요. matplotlib으로 선 그래프와 산점도를 그려 데이터를 눈으로 보고, NumPy 난수로 정답 규칙을 아는 오피스텔 시세 200건을 만들어 파일로 저장해요. 45, 46의 `ml-basics` 프로젝트와 pandas를 이어서 쓰고, 여기서 만든 `office.csv`로 다음 챕터에서 첫 머신러닝 모델을 만들어요.
+> 머신러닝 기초 수업의 두 번째 노트북 앞부분을 한 챕터로 정리했어요. matplotlib으로 선 그래프와 산점도를 그려 데이터를 눈으로 보고, NumPy 난수로 정답 규칙을 아는 오피스텔 시세 200건을 만들어 파일로 저장해요. 1강, 2강의 `ml-basics` 프로젝트와 pandas를 이어서 쓰고, 여기서 만든 `office.csv`로 다음 챕터에서 첫 머신러닝 모델을 만들어요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/47-plot-data/plot-data-slides.html) · [PDF 받기](https://axroadmap.com/decks/47-plot-data/plot-data-slides.pdf) | [46 · 데이터 정리하기 (타이타닉 전처리)](../46-data-cleaning) | [48 · 첫 머신러닝 모델 (선형 회귀)](../48-linear-regression) |
+| [브라우저로 열기](https://axroadmap.com/decks/47-plot-data/plot-data-slides.html) · [PDF 받기](https://axroadmap.com/decks/47-plot-data/plot-data-slides.pdf) | [데이터 분석 2강 · 데이터 전처리 (타이타닉)](../46-data-cleaning) | [머신러닝 기초 1강 · 선형 회귀](../48-linear-regression) |
 
 <!-- /curriculum:top -->
 
@@ -25,23 +25,23 @@
 
 | 할 일 | 챕터 |
 | --- | :---: |
-| `uv add`, `uv add --dev` | 09 |
-| VS Code 노트북, 커널 고르기 | 10 |
-| 리스트, `len()`, `for` | 13 |
-| `if`, `elif` | 17 |
-| `+=`로 더해서 다시 담기 | 18 |
-| `x, y = 함수()` | 19 |
-| `import 모듈 as 별명` | 28 |
-| `ml-basics` 프로젝트, 배열 계산, DataFrame, `df[(조건1) & (조건2)]` | 45 |
-| `describe()`, 한글 글꼴 셀, `ax.hist` | 46 |
+| `uv add`, `uv add --dev` | 터미널과 Git 10강 |
+| VS Code 노트북, 커널 고르기 | 터미널과 Git 11강 |
+| 리스트, `len()`, `for` | 파이썬 프로그래밍 2강 |
+| `if`, `elif` | 파이썬 프로그래밍 6강 |
+| `+=`로 더해서 다시 담기 | 파이썬 프로그래밍 1강 |
+| `x, y = 함수()` | 파이썬 프로그래밍 8강 |
+| `import 모듈 as 별명` | 파이썬 프로그래밍 17강 |
+| `ml-basics` 프로젝트, 배열 계산, DataFrame, `df[(조건1) & (조건2)]` | 1강 |
+| `describe()`, 한글 글꼴 셀, `ax.hist` | 2강 |
 
 ## 구성
 
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
 | 들어가기 | 1~3 | 표지, 목차, `datasets` 폴더와 `house.ipynb` 만들기 |
-| 1 · 왜 필요한가 | 4~7 | 숫자만 봐서는 안 보이는 규칙, 머신러닝 다섯 단계 중 오늘의 자리, 도구 세 개, 가장 짧은 그래프 |
-| 2 · matplotlib 그림판 | 8~13 | 첫 두 셀(불러오기, 글꼴), 그래프 각 부분의 이름, `plt.subplots`와 `figsize`, `ax.plot`의 네 자리, 이름 붙이기와 `legend`, `ax.`와 `plt.` 두 방식 |
+| 1 · 왜 필요한가 | 4~6 | 숫자만 봐서는 안 보이는 규칙, 머신러닝 다섯 단계 중 오늘의 자리, 도구 세 개 |
+| 2 · matplotlib 그림판 | 7~13 | 첫 두 셀(불러오기, 글꼴), 가장 짧은 그래프, 그래프 각 부분의 이름, `plt.subplots`와 `figsize`, `ax.plot`의 네 자리, 이름 붙이기와 `legend`, `ax.`와 `plt.` 두 방식 |
 | 3 · 산점도와 상관계수 | 14~18 | `pd.read_csv`와 경로, `plt.scatter`와 `alpha`, 두 번 찍기와 `color` `s` `label`, `corr()`, 점이 적을 때의 함정 |
 | 4 · 연습 데이터 만들기 | 19~30 | 왜 직접 만드는지, 만드는 셀 전체, 시드, 부르는 순서, `uniform`, `normal`, `round(-1)`, 가격 공식, `choice`와 `replace`, `price[special] +=`, `describe()`로 확인, `to_csv`와 `index=False` |
 | 5 · 오류와 함정 | 31~34 | 한글 글꼴 경고, `plot`으로 이은 실타래, x와 y 개수가 다를 때, 경로를 틀렸을 때 |
@@ -50,18 +50,17 @@
 
 ## 핵심 개념
 
-```
-그래프로 보기 ─────────────▶ 연습 데이터 만들기 ──────────────▶ 저장
-fig, ax = plt.subplots()       rng = np.random.default_rng(42)     office.to_csv(..., index=False)
-ax.plot(x, y)  선               area  = rng.uniform(20, 85, 200)
-plt.scatter(x, y)  점           price = area * 450 + 5000 + 잡음
-df["a"].corr(df["b"])           special = rng.choice(200, 5, ...)
-```
+| 순서 | 코드 | 하는 일 |
+| --- | --- | --- |
+| 1. 선으로 보기 | `fig, ax = plt.subplots()`<br>`ax.plot(x, y)` | 월처럼 순서가 있는 값을 이어요 |
+| 2. 점으로 보기 | `plt.scatter(x, y)`<br>`df["a"].corr(df["b"])` | 행마다 점을 찍고, 같이 움직이는 정도를 숫자로 봐요 |
+| 3. 연습 데이터 만들기 | `rng = np.random.default_rng(42)`<br>`area = rng.uniform(20, 85, 200)`<br>`special = rng.choice(200, 5, replace=False)` | 정답 규칙(면적 × 450 + 5000)에 잡음을 더하고, 다섯 건은 값을 올려요 |
+| 4. 저장 | `office.to_csv("datasets/office.csv", index=False)` | 머신러닝 기초 1강에서 다시 불러 써요 |
 
 - 그림판(`fig`)은 바깥 종이 전체, 그래프 칸(`ax`)은 그 안에 선과 점을 그리는 칸이에요. 이름을 붙이는 명령은 `ax.set_`으로 시작해요.
 - `plot`과 `scatter`는 둘 다 첫째 자리가 가로 x, 둘째 자리가 세로 y예요. 두 리스트는 같은 자리끼리 짝이라 개수가 같아야 해요.
 - `plot`은 행 순서대로 점을 이어요. 월처럼 순서가 있는 데이터에 쓰고, 행마다 따로인 데이터는 `scatter`로 찍어요.
-- 상관계수는 1에 가까우면 오른쪽 위로, -1에 가까우면 오른쪽 아래로 줄을 서고, 0 근처면 흩어져 있다는 뜻이에요.
+- 상관계수는 두 열이 직선을 따라 같이 움직이는 정도예요. 1에 가까우면 오른쪽 위로, -1에 가까우면 오른쪽 아래로 줄을 서요. 0 근처는 직선 관계가 거의 없다는 뜻이고, U자처럼 휘어진 관계도 0이 나올 수 있어요. 0이어도 먼저 그려 봐요.
 - 컴퓨터 난수는 시작 번호(시드)로 정해지는 계산이에요. 시드가 같으면 같은 순서로 같은 숫자가 나와서 친구와 결과를 맞춰 볼 수 있어요.
 - 실제 데이터는 정답 규칙을 아무도 몰라요. 규칙(가격 = 면적 × 450 + 5000)을 정해 두고 만든 데이터라야 모델이 규칙을 잘 찾았는지 확인할 수 있어요.
 
@@ -69,12 +68,14 @@ df["a"].corr(df["b"])           special = rng.choice(200, 5, ...)
 
 ### 1. 데이터 폴더 준비
 
-45, 46의 `ml-basics` 폴더에서 쳐요. 수업에서 받은 `usa_housing.csv`를 `datasets` 폴더에 넣어요. 파일은 이 챕터의 [datasets](datasets) 폴더에도 있어요.
+1강, 2강의 `ml-basics` 폴더에서 쳐요.
 
 ```bash
 cd ml-basics
 mkdir datasets
 ```
+
+새 `datasets` 폴더에 `usa_housing.csv`를 넣어요. 파일은 이 챕터의 [datasets](datasets) 폴더에 있어요. 실제 거래 기록이 아니라 연습용으로 만든 값이에요. 다 넣고 노트북까지 만들면 폴더가 이런 모양이에요.
 
 ```
 ml-basics/
@@ -84,7 +85,7 @@ ml-basics/
 └── pyproject.toml
 ```
 
-45, 46을 안 했다면 먼저 `uv init ml-basics`, `cd ml-basics`, `uv add numpy pandas`, `uv add --dev ipykernel`, `uv add seaborn matplotlib`을 쳐요. VS Code로 `ml-basics` 폴더를 열고 `house.ipynb`를 만든 뒤, 오른쪽 위 커널에서 `.venv`를 골라요(10).
+1강, 2강을 안 했다면 먼저 `uv init --no-package ml-basics`, `cd ml-basics`, `uv add numpy pandas`, `uv add --dev ipykernel`, `uv add seaborn matplotlib`을 쳐요. VS Code로 `ml-basics` 폴더를 열고 `house.ipynb`를 만든 뒤, 오른쪽 위 커널에서 `.venv`를 골라요(터미널과 Git 11강).
 
 ### 2. 첫 두 셀
 
@@ -138,22 +139,22 @@ small = house[(house["YearBuilt"] > 2015) & (house["CrimeRate"] < 45)]
 
 plt.figure(figsize=(6, 3))
 plt.scatter(house["SquareFeet"], house["Price"], alpha=0.4, label="전체 300채")
-plt.scatter(small["SquareFeet"], small["Price"], alpha=0.4, color="red", s=50, label="2015 이후 건축")
+plt.scatter(small["SquareFeet"], small["Price"], alpha=0.4, color="red", s=50, label="2015년 뒤, 범죄율 45 미만")
 plt.xlabel("면적")
 plt.ylabel("가격")
 plt.legend()
 plt.show()
 
 print("전체 300채의 상관계수:", round(house["SquareFeet"].corr(house["Price"]), 2))
-print("2015 이후 건축 상관계수:", round(small["SquareFeet"].corr(small["Price"]), 2))
+print("고른 10채의 상관계수:", round(small["SquareFeet"].corr(small["Price"]), 2))
 ```
 
 ```
 전체 300채의 상관계수: 0.08
-2015 이후 건축 상관계수: 0.89
+고른 10채의 상관계수: 0.89
 ```
 
-300채 전체로는 관계가 거의 없는데, 고른 10채만 보면 높게 나와요. 점이 적으면 우연히 줄을 설 수 있어요.
+300채 전체로는 관계가 거의 없는데, 2015년 뒤에 짓고 범죄율이 45보다 낮은 10채만 보면 높게 나와요. 점이 적으면 우연히 줄을 설 수 있어요. 범죄율 조건을 빼고 20채로 늘리면 0.45로 내려가요.
 
 ### 5. 연습 데이터 만들기
 
@@ -191,7 +192,7 @@ max     84.5  65581.6
 | `.round(-1)` | 10의 자리까지 반올림 (`1234.5678` → `1230.0`) |
 | `choice(n, 5, replace=False)` | 0부터 n-1번 중에서, 5개, 뽑은 번호는 다시 안 넣기 |
 
-시드 42를 똑같이 쓰면 위 표와 같은 숫자가 나와요. 셀을 나눠 실행하거나 순서를 바꾸면 달라져요.
+시드 42를 똑같이 쓰면 위 표와 같은 숫자가 나와요. 이 셀은 몇 번을 실행해도 같아요. 셀을 여러 개로 나눴다면 난수를 뽑는 셀 하나만 다시 실행하거나 순서를 바꿀 때 숫자가 달라져요. 그때는 `rng`를 만드는 첫 줄부터 차례로 다시 실행해요.
 
 ### 6. 저장하고 그려 보기
 
@@ -249,7 +250,7 @@ print("상관계수:", office["area"].corr(office["price"]))
 | 범례가 안 나와요 | `label`만 적고 `legend()`를 안 불렀어요 | `ax.legend()` 또는 `plt.legend()` |
 | 선이 실타래처럼 엉켜요 | 순서 없는 데이터를 `plot`으로 이었어요 | `scatter`로 찍기 |
 | 다시 불러온 표에 `Unnamed: 0` 열이 있어요 | `to_csv`에 `index=False`를 빼고 저장했어요 | `index=False`를 붙여 다시 저장 |
-| 친구나 슬라이드와 난수가 달라요 | 시드를 안 정했거나 셀을 나눠, 또는 여러 번 실행했어요 | `default_rng(42)` 셀을 처음부터 한 번 실행 |
+| 친구나 슬라이드와 난수가 달라요 | 시드를 안 정했거나, 나눈 셀 하나만 다시 실행했거나, 순서를 바꿨어요 | `default_rng(42)`가 있는 첫 줄부터 차례로 다시 실행 |
 
 ## 강사용
 
@@ -282,7 +283,7 @@ plot-data-slides.html        배포용 HTML
 plot-data-slides.pdf         강사용 PDF
 ```
 
-출력은 `FONT=나눔고딕.ttf bash tools/demo.sh /tmp/새폴더 > tools/demo.log 2>&1`로 다시 만들어요. `demo.sh`는 다음 챕터에서 쓸 학습, 평가 셀까지 같이 실행해서 `scikit-learn`도 넣어요. 공용 도구는 맨 위 [tools/](../tools)에 있어요. 명령은 이 폴더에서 쳐요.
+출력은 `FONT=나눔고딕.ttf bash tools/demo.sh /tmp/새폴더 > tools/demo.log 2>&1`로 다시 만들어요. 공용 도구는 맨 위 [tools/](../tools)에 있어요. 명령은 이 폴더에서 쳐요.
 
 ```bash
 python3 tools/gen.py slides
@@ -298,6 +299,6 @@ node ../tools/export.js slides plot-data-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 46 · 데이터 정리하기 (타이타닉 전처리)](../46-data-cleaning) · [커리큘럼](../README.md) · [다음: 48 · 첫 머신러닝 모델 (선형 회귀) →](../48-linear-regression)
+[← 이전: 데이터 분석 2강 · 데이터 전처리 (타이타닉)](../46-data-cleaning) · [커리큘럼](../README.md) · [다음: 머신러닝 기초 1강 · 선형 회귀 →](../48-linear-regression)
 
 <!-- /curriculum:nav -->

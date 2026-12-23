@@ -5,41 +5,56 @@
       "questions": [
         {
           "id": "b1",
-          "q": "`BEGIN` 없이 `UPDATE courses SET fee = 65000 WHERE course_id = 5;`를 쳤어요. 이 변경은 언제 저장되나요?",
+          "q": "`BEGIN` 없이 `UPDATE` 세 개를 차례로 쳤어요. 두 번째가 실수였어요. 여기서 `ROLLBACK;`을 치면 어떻게 되나요?",
           "choices": [
-            "`COMMIT;`을 칠 때",
-            "psql을 `\\q`로 나갈 때",
-            "치자마자 바로",
-            "다음 SELECT를 칠 때"
+            "세 `UPDATE`가 모두 되돌아가요",
+            "마지막 `UPDATE`만 되돌아가요",
+            "하나도 되돌아가지 않아요"
           ],
           "answer": 2,
-          "explain": "psql은 문장마다 몰래 BEGIN과 COMMIT을 해요. 이것을 자동 커밋이라고 해서 BEGIN이 없으면 치자마자 저장돼요.",
+          "notes": [
+            "묶으려면 첫 `UPDATE` 앞에서 `BEGIN`을 쳐야 해요.",
+            "`ROLLBACK`은 문장 하나를 골라 되돌리지 않아요. 돌아갈 `BEGIN`도 없어요.",
+            ""
+          ],
+          "explain": "`BEGIN`이 없으면 문장마다 치는 순간 저장돼요. 세 문장이 이미 하나씩 확정됐어요.",
           "page": 7
         },
         {
           "id": "b2",
-          "q": "`BEGIN;`을 친 뒤 프롬프트가 `shop_demo=*#`으로 바뀌었어요. `*`는 무슨 뜻인가요?",
+          "q": "프롬프트가 `shop_demo=*#`이에요. 방금 고친 값을 남기고 일을 끝내려면 무엇을 치나요?",
           "choices": [
-            "지금 트랜잭션 안이고 아직 확정 전이에요",
-            "오류가 나서 ROLLBACK만 받아요",
-            "관리자 계정으로 들어왔어요",
-            "문장이 덜 끝났어요"
+            "`COMMIT;`",
+            "`\\q`",
+            "`BEGIN;`"
           ],
           "answer": 0,
-          "explain": "`*`는 트랜잭션 안이라는 표시예요. `COMMIT`하면 사라지고 `shop_demo=#`으로 돌아와요. 오류 뒤에는 `!`로 바뀌어요.",
+          "notes": [
+            "",
+            "확정하지 않고 나가면 고친 값이 버려져요.",
+            "이미 트랜잭션 안이라 경고만 나와요. 저장은 안 돼요."
+          ],
+          "explain": "`*`는 아직 확정하지 않은 트랜잭션 안이라는 표시예요. `COMMIT`하면 `*`가 사라져요.",
           "page": 8
         },
         {
           "id": "b3",
-          "q": "`BEGIN;` 뒤에 정원을 30으로 바꾸고 9월 신청 64줄을 지웠어요. 여기서 `ROLLBACK;`을 치면 어떻게 되나요?",
+          "q": "1번 강좌는 처음에 수강료 70000원, 정원 20명이었어요. 이 문장을 모두 치면 어떻게 되나요?",
+          "code": "BEGIN;\nUPDATE courses SET fee = 50000 WHERE course_id = 1;\nCOMMIT;\nBEGIN;\nUPDATE courses SET fee = 40000 WHERE course_id = 1;\nUPDATE courses SET capacity = 99 WHERE course_id = 1;\nROLLBACK;",
           "choices": [
-            "마지막 DELETE만 되돌아가요",
-            "정원 변경만 되돌아가요",
-            "이미 저장돼서 아무것도 안 돌아가요",
-            "정원도 64줄도 한꺼번에 원래대로 돌아가요"
+            "70000원, 20명",
+            "50000원, 20명",
+            "40000원, 20명",
+            "50000원, 99명"
           ],
-          "answer": 3,
-          "explain": "ROLLBACK은 BEGIN 뒤의 문장을 한꺼번에 되돌려요. 정원은 25, 9월 신청은 64줄 그대로였어요.",
+          "answer": 1,
+          "notes": [
+            "첫 묶음은 `COMMIT`으로 확정했어요. 뒤의 `ROLLBACK`이 그 앞까지 가지 못해요.",
+            "",
+            "`ROLLBACK`은 마지막 문장만이 아니라 두 번째 `BEGIN` 뒤의 문장을 모두 되돌려요.",
+            "정원을 바꾼 문장도 두 번째 묶음 안에 있어요. 함께 되돌아가요."
+          ],
+          "explain": "`ROLLBACK`은 바로 앞의 `BEGIN` 때로 돌아가요. 그 앞에서 `COMMIT`한 50000원은 그대로예요.",
           "page": 10
         }
       ]
@@ -49,41 +64,53 @@
       "questions": [
         {
           "id": "w1",
-          "q": "창 1에서 `BEGIN;` 뒤 수강료를 65000으로 바꾸고 아직 COMMIT하지 않았어요. 창 2에서 같은 강좌를 SELECT하면 무엇이 보이나요?",
+          "q": "신청이 모두 187줄이에요. 창 1이 `BEGIN` 뒤에 9월 신청 64줄을 지우고 아직 `COMMIT`하지 않았어요. 창 2에서 세면 몇 줄인가요?",
           "choices": [
-            "원래 값 60000",
-            "바꾼 값 65000",
-            "빈칸",
-            "오류가 나요"
+            "123줄",
+            "187줄",
+            "대답 없이 기다려요"
           ],
-          "answer": 0,
-          "explain": "확정하지 않은 변경은 바꾼 창에서만 보여요. 창 1에서 COMMIT한 뒤에야 창 2에도 65000이 보였어요.",
+          "answer": 1,
+          "notes": [
+            "창 1에서 셌을 때의 숫자예요. 확정 전의 변경은 창 1에만 보여요.",
+            "",
+            "읽기만 할 때는 기다리지 않아요. 같은 줄을 고치려고 할 때 기다려요."
+          ],
+          "explain": "창 2는 마지막으로 확정된 모습을 봐요. 창 1이 `COMMIT`한 뒤에 다시 세면 123줄이에요.",
           "page": 12
         },
         {
           "id": "w2",
-          "q": "창 1이 BEGIN 안에서 5번 강좌 정원을 고치는 중이에요. 창 2가 같은 줄에 UPDATE를 치면 어떻게 되나요?",
+          "q": "정원이 20명인 강좌예요. 두 사람이 모두 20을 읽었어요. 한 사람이 `SET capacity = 25`로 확정하고, 다음 사람이 `SET capacity = 21`로 확정했어요. 마지막 정원은 몇 명인가요?",
           "choices": [
-            "창 2의 UPDATE가 바로 실행되고 창 1의 변경이 사라져요",
-            "창 2에 오류가 나요",
-            "창 1이 COMMIT할 때까지 대답 없이 기다려요",
-            "창 2의 UPDATE가 무시돼요"
+            "26명",
+            "25명",
+            "21명"
           ],
           "answer": 2,
-          "explain": "같은 줄을 고치려는 다른 창은 기다려요. 창 1이 COMMIT하는 순간 창 2가 실행돼서 25 + 5 + 1 = 31로 둘 다 반영됐어요.",
+          "notes": [
+            "두 사람 것을 모두 더하려면 `SET capacity = capacity + 5`, `SET capacity = capacity + 1`로 적어야 해요.",
+            "나중에 확정한 값이 앞의 값을 덮어써요.",
+            ""
+          ],
+          "explain": "차례로 들어가도 숫자를 그대로 적으면 앞 사람의 변경이 사라져요. 지금 값에 더하고 빼는 일은 `capacity + 1`처럼 데이터베이스가 계산하게 해요.",
           "page": 13
         },
         {
           "id": "w3",
-          "q": "`BEGIN;` 뒤 UPDATE를 하고 COMMIT 없이 `\\q`로 psql을 나갔어요. 그 UPDATE는 어떻게 되나요?",
+          "q": "`BEGIN;`을 치고 회원 한 명을 `INSERT`한 뒤 `\\q`로 나갔어요. 다시 들어와서 `COMMIT;`을 치면 어떻게 되나요?",
           "choices": [
-            "나갈 때 저절로 COMMIT돼요",
-            "다음에 들어오면 이어서 COMMIT할 수 있어요",
-            "버려져서 바뀌지 않아요",
-            "반만 저장돼요"
+            "넣은 회원이 확정돼요",
+            "경고만 나오고 넣은 회원은 없어요",
+            "같은 회원이 두 번 들어가요"
           ],
-          "answer": 2,
-          "explain": "COMMIT 없이 나가면 바꾼 내용은 버려져요. 다른 창에서 보니 수강료가 60000 그대로였어요. 끝내기 전에 프롬프트의 `*`를 확인해요.",
+          "answer": 1,
+          "notes": [
+            "확정할 트랜잭션은 나갈 때 끝났어요. 이어서 할 수 없어요.",
+            "",
+            "`COMMIT`은 문장을 다시 실행하지 않아요."
+          ],
+          "explain": "나가는 순간 `ROLLBACK`한 것처럼 버려져요. 새로 들어온 psql에는 끝낼 트랜잭션이 없어서 `WARNING`이 나와요.",
           "page": 14
         }
       ]
@@ -92,42 +119,57 @@
       "part": "모두 되거나 모두 안 되거나",
       "questions": [
         {
-          "id": "a1",
-          "q": "BEGIN 안에서 UPDATE는 됐는데 다음 INSERT가 `duplicate key` 오류로 실패했어요. 프롬프트가 `shop_demo=!#`일 때 SELECT를 치면 무엇이 나오나요?",
-          "choices": [
-            "UPDATE한 결과가 보여요",
-            "`current transaction is aborted, commands ignored until end of transaction block`",
-            "`there is no transaction in progress`",
-            "원래 값이 보여요"
-          ],
-          "answer": 1,
-          "explain": "오류가 난 트랜잭션은 ROLLBACK만 받아요. ROLLBACK을 치면 앞의 UPDATE까지 같이 되돌아가요.",
-          "page": 17
-        },
-        {
           "id": "a2",
-          "q": "오류로 `!#`이 된 상태에서 `COMMIT;`을 쳤어요. psql은 무엇이라고 대답하나요?",
+          "q": "둘째 `UPDATE`는 열 이름을 `fe`로 잘못 적어서 오류가 나요. 끝까지 치고 나면 세 강좌의 수강료는 어떻게 되나요?",
+          "code": "BEGIN;\nUPDATE courses SET fee = 1000 WHERE course_id = 1;\nUPDATE courses SET fe = 2000 WHERE course_id = 2;\nUPDATE courses SET fee = 3000 WHERE course_id = 3;\nCOMMIT;",
           "choices": [
-            "`COMMIT`",
-            "`WARNING: there is no transaction in progress`",
-            "`ROLLBACK`",
-            "`ERROR: syntax error`"
+            "셋 다 처음 값 그대로예요",
+            "1번과 3번만 바뀌어요",
+            "1번만 바뀌어요"
           ],
-          "answer": 2,
-          "explain": "실패한 트랜잭션은 확정할 수 없어서 COMMIT을 쳐도 ROLLBACK이라고 대답해요. 184번 신청은 원래대로 신청, 150000이었어요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "오류가 난 뒤의 문장은 실행되지 않아요. 3번 `UPDATE`도 무시돼요.",
+            "앞에서 성공한 문장도 같은 묶음이라 함께 되돌아가요."
+          ],
+          "explain": "실패한 트랜잭션에서는 `COMMIT;`을 쳐도 대답이 `ROLLBACK`이에요. 오류를 고쳐서 `BEGIN`부터 다시 쳐요.",
           "page": 18
         },
         {
           "id": "a3",
-          "q": "PostgreSQL에서 `BEGIN;` 뒤 `DROP TABLE enrollments;`를 치고 `ROLLBACK;`하면 어떻게 되나요?",
+          "q": "네 문장을 하는 일에 따라 바르게 나눈 것은 무엇인가요?",
+          "code": "① ALTER TABLE courses ADD COLUMN room VARCHAR(10);\n② INSERT INTO sports VALUES (6, '배드민턴');\n③ COMMIT;\n④ UPDATE courses SET fee = 80000 WHERE course_id = 1;",
           "choices": [
-            "표가 돌아오고 187줄 그대로예요",
-            "표는 돌아오지만 줄은 비어 있어요",
-            "DROP TABLE은 치는 순간 저장돼서 안 돌아와요",
-            "BEGIN 안에서는 DROP TABLE을 칠 수 없어요"
+            "DDL ①②, DML ④, TCL ③",
+            "DDL ①, DML ②④, TCL ③",
+            "DDL ①, DML ②, TCL ③④"
           ],
-          "answer": 0,
-          "explain": "PostgreSQL은 `DROP TABLE`과 `TRUNCATE`도 ROLLBACK으로 되돌려요. 모든 데이터베이스가 그렇지는 않아서 MySQL은 DROP TABLE을 치는 순간 저장돼요.",
+          "answer": 1,
+          "notes": [
+            "`INSERT`는 표의 모양이 아니라 표 안의 줄을 다뤄요. DML이에요.",
+            "",
+            "`UPDATE`는 줄을 고치는 DML이에요. TCL은 묶음을 확정하거나 취소하는 문장이에요."
+          ],
+          "explain": "표의 모양을 바꾸면 DDL, 줄을 다루면 DML, 묶음을 끝내면 TCL이에요.",
+          "page": 19
+        },
+        {
+          "id": "a4",
+          "q": "PostgreSQL에서 이 문장을 모두 치면 `courses` 표에 무엇이 남나요?",
+          "code": "BEGIN;\nALTER TABLE courses ADD COLUMN room VARCHAR(10);\nUPDATE courses SET room = 'A';\nROLLBACK;",
+          "choices": [
+            "비어 있는 `room` 열만 남아요",
+            "`room` 열과 값 `A`가 모두 남아요",
+            "`room` 열이 아예 없어요"
+          ],
+          "answer": 2,
+          "notes": [
+            "열을 더한 것도 같은 묶음이라 함께 되돌아가요. PostgreSQL은 `ALTER TABLE`도 묶어 줘요.",
+            "`COMMIT`하지 않고 `ROLLBACK`했어요.",
+            ""
+          ],
+          "explain": "PostgreSQL은 대부분의 DDL을 트랜잭션에 넣어 줘요. MySQL처럼 DDL을 치는 순간 확정하는 데이터베이스도 있어요.",
           "page": 19
         }
       ]
@@ -137,29 +179,38 @@
       "questions": [
         {
           "id": "d1",
-          "q": "지울 줄이 6줄인 것을 SELECT로 확인했어요. BEGIN 안에서 DELETE를 쳤더니 `DELETE 77`이 나왔어요. 무엇을 하나요?",
+          "q": "먼저 센 숫자도 12, `DELETE` 뒤의 숫자도 12예요. 그런데 `RETURNING`으로 보니 지우면 안 되는 회원이 섞여 있어요. 무엇을 하나요?",
           "choices": [
-            "`COMMIT;`으로 확정해요",
-            "`ROLLBACK;`으로 되돌리고 WHERE를 다시 봐요",
-            "psql을 나갔다 들어와요",
-            "지운 71줄을 INSERT로 다시 넣어요"
+            "숫자가 같으니 `COMMIT`해요",
+            "`ROLLBACK`하고 `WHERE`를 고쳐요",
+            "그 회원만 `INSERT`하고 `COMMIT`해요"
           ],
           "answer": 1,
-          "explain": "숫자가 다르면 WHERE가 잘못된 거예요. 실제로 AND를 OR로 쳤고, ROLLBACK 뒤 187줄 그대로였어요.",
-          "page": 21
+          "notes": [
+            "같은 `WHERE`로 셌으니 조건이 틀려도 숫자는 같아요. 지운 줄도 눈으로 봐야 해요.",
+            "",
+            "지운 값을 손으로 옮기다 틀리기 쉬워요. 아직 확정 전이라 되돌리면 돼요."
+          ],
+          "explain": "숫자는 잘못 친 것을 잡아 주고, `RETURNING`은 잘못 고른 것을 잡아 줘요. 둘 다 맞을 때 `COMMIT`해요.",
+          "page": 20
         },
         {
           "id": "d2",
-          "q": "BEGIN 안에서 DELETE할 때 지운 줄을 바로 보려면 무엇을 붙이나요?",
+          "q": "10월 취소 신청은 8줄인데 `DELETE 72`가 나왔어요. `ROLLBACK;`을 친 다음 무엇을 고치나요?",
+          "code": "DELETE FROM enrollments\nWHERE enroll_month = '2026-10' OR status = '취소';",
           "choices": [
-            "`LIMIT`",
-            "`ORDER BY`",
-            "`RETURNING`",
-            "`IF EXISTS`"
+            "`OR`를 `AND`로 바꿔요",
+            "`BEGIN;`을 빼고 다시 쳐요",
+            "`'2026-10'`의 따옴표를 빼요"
           ],
-          "answer": 2,
-          "explain": "`DELETE ... RETURNING enrollment_id, member_id, course_id`로 지운 6줄을 보고, 먼저 센 숫자와 같으면 COMMIT해요.",
-          "page": 20
+          "answer": 0,
+          "notes": [
+            "",
+            "지우는 줄 수는 그대로이고 되돌릴 수만 없게 돼요.",
+            "글자 열과 숫자를 견줄 수 없다는 오류가 나요."
+          ],
+          "explain": "`OR`는 둘 중 하나만 맞아도 골라요. 10월 신청 전부와 다른 달 취소까지 72줄이 걸렸어요.",
+          "page": 21
         }
       ]
     },
@@ -168,29 +219,54 @@
       "questions": [
         {
           "id": "g1",
-          "q": "Git의 `git restore 파일`(07)과 닮은 트랜잭션 명령은 무엇인가요?",
+          "q": "어제 `COMMIT`한 수강료가 틀렸다는 것을 오늘 알았어요. 데이터베이스에서는 어떻게 고치나요?",
           "choices": [
-            "`BEGIN;`",
-            "`COMMIT;`",
-            "`ROLLBACK;`",
-            "`\\q`"
+            "`BEGIN;`을 치고 `ROLLBACK;`을 쳐요",
+            "Git처럼 어제의 커밋을 찾아 돌아가요",
+            "맞는 값을 알아내 다시 `UPDATE`해요"
           ],
           "answer": 2,
-          "explain": "확정 전에 고친 것을 버리는 쪽이 `ROLLBACK`이에요. `git commit`은 `COMMIT`과 닮았지만, COMMIT한 뒤에는 Git처럼 되돌아갈 기록이 남지 않아요.",
+          "notes": [
+            "방금 연 묶음만 되돌려요. 어제 확정한 값에는 닿지 않아요.",
+            "`COMMIT`한 뒤에는 골라서 돌아갈 기록이 남지 않아요.",
+            ""
+          ],
+          "explain": "Git은 커밋마다 기록이 남지만 데이터베이스의 `COMMIT`은 지금 값만 남겨요. 그래서 확정 전에 확인해요.",
           "page": 22
         },
         {
           "id": "g2",
-          "q": "`BEGIN;` 상태에서 `BEGIN;`을 한 번 더 치면 어떻게 되나요?",
+          "q": "`UPDATE 1`을 본 뒤 `COMMIT;`을 쳤더니 `WARNING:  there is no transaction in progress`가 나왔어요. 앞의 `UPDATE`는 어떻게 됐나요?",
           "choices": [
-            "`ERROR`가 나고 트랜잭션이 실패해요",
-            "`WARNING: there is already a transaction in progress`가 나오고 그대로 이어져요",
-            "앞 트랜잭션이 COMMIT돼요",
-            "트랜잭션이 두 겹으로 생겨요"
+            "치는 순간 이미 저장됐어요",
+            "저장되지 않아서 다시 쳐야 해요",
+            "경고가 나면서 되돌아갔어요"
+          ],
+          "answer": 0,
+          "notes": [
+            "",
+            "`BEGIN`이 없으면 `COMMIT`을 기다리지 않고 바로 저장돼요.",
+            "`WARNING`은 안내예요. 앞에서 한 일을 되돌리지 않아요."
+          ],
+          "explain": "`BEGIN`을 안 쳐서 끝낼 트랜잭션이 없다는 뜻이에요. 다음부터 고칠 수도 있는 문장 앞에서는 `BEGIN`부터 쳐요.",
+          "page": 23
+        },
+        {
+          "id": "g3",
+          "q": "`UPDATE`를 쳤는데 한참 동안 `UPDATE 1`도 오류도 안 나와요. 무엇부터 확인하나요?",
+          "choices": [
+            "열 이름을 잘못 적었는지",
+            "`BEGIN`을 치고 안 끝낸 창이 있는지",
+            "`WHERE` 조건에 맞는 줄이 있는지"
           ],
           "answer": 1,
-          "explain": "WARNING은 오류가 아니라 안내예요. 이미 트랜잭션 안이니 그대로 이어서 쳐요.",
-          "page": 23
+          "notes": [
+            "이름이 틀리면 기다리지 않고 바로 `ERROR`가 나와요.",
+            "",
+            "맞는 줄이 없으면 바로 `UPDATE 0`이 나와요."
+          ],
+          "explain": "다른 창이 같은 줄을 고치는 중이면 그 창이 `COMMIT`이나 `ROLLBACK`할 때까지 기다려요.",
+          "page": 24
         }
       ]
     },
@@ -199,28 +275,36 @@
       "questions": [
         {
           "id": "s1",
-          "q": "요가 수강료를 5% 올리면 얼마가 되는지 미리 보고 싶어요. 저장하지 않고 보는 방법은 무엇인가요?",
+          "q": "수강료를 5% 올린 값을 보기만 하려고 `BEGIN;` 뒤에 `UPDATE`를 쳤어요. 그대로 두고 점심을 먹으러 가면 어떤 문제가 생기나요?",
           "choices": [
-            "`UPDATE ... RETURNING`만 치고 나중에 원래 값으로 다시 UPDATE해요",
-            "`BEGIN;` 뒤 `UPDATE ... RETURNING`으로 보고 `ROLLBACK;`해요",
-            "`BEGIN;` 뒤 UPDATE하고 `COMMIT;`해요",
-            "`SELECT ... RETURNING`을 쳐요"
+            "다른 사람에게 오른 수강료가 보여요",
+            "시간이 지나면 저절로 확정돼요",
+            "그 강좌를 고치려는 다른 창이 계속 기다려요"
           ],
-          "answer": 1,
-          "explain": "BEGIN 안에서 바꾼 값을 RETURNING으로 보고 ROLLBACK하면 원래 값(65000, 75000)으로 돌아가요.",
+          "answer": 2,
+          "notes": [
+            "확정하지 않은 값은 내 창에만 보여요.",
+            "`COMMIT`을 치지 않으면 확정되지 않아요.",
+            ""
+          ],
+          "explain": "미리보기도 줄을 고친 상태예요. 값을 보고 나면 바로 `ROLLBACK;`으로 끝내요.",
           "page": 25
         },
         {
           "id": "s2",
-          "q": "신청 기록이 있는 10번 회원을 탈퇴시키려고 해요. 한 묶음으로 처리하는 순서로 맞는 것은 무엇인가요?",
+          "q": "14번 강좌를 없애려고 해요. 신청 표 `enrollments`에 이 강좌의 신청이 8줄 있어요. 맞는 순서는 무엇인가요?",
           "choices": [
-            "`BEGIN;` 회원 DELETE, 신청 DELETE, `COMMIT;`",
-            "`BEGIN;` 신청 DELETE, 회원 DELETE, `COMMIT;`",
-            "회원 DELETE만 치면 신청도 같이 지워져요",
-            "신청 DELETE, `COMMIT;`, 회원 DELETE, `ROLLBACK;`"
+            "`BEGIN;` 강좌 지우기, 신청 지우기, `COMMIT;`",
+            "`BEGIN;` 신청 지우기, 강좌 지우기, `COMMIT;`",
+            "신청 지우기, `BEGIN;` 강좌 지우기, `COMMIT;`"
           ],
           "answer": 1,
-          "explain": "회원부터 지우면 외래 키에 막혀요(37). 자식 표인 신청 5줄부터 지우고 회원을 지운 뒤 둘을 한 번에 확정해요.",
+          "notes": [
+            "신청이 강좌를 가리키고 있어서 첫 문장이 외래 키 오류로 막혀요.",
+            "",
+            "신청 지우기가 묶음 밖이라 바로 저장돼요. 강좌 지우기가 실패하면 신청만 사라져요."
+          ],
+          "explain": "가리키는 쪽인 신청부터 지우고 강좌를 지워요. 두 문장을 한 묶음에 넣어야 하나만 지워지는 일이 없어요.",
           "page": 27
         }
       ]

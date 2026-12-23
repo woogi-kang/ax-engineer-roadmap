@@ -5,26 +5,36 @@
       "questions": [
         {
           "id": "w1",
-          "q": "2초 걸리는 품절 버튼에서 안 눌린 줄 알고 0.7초에 한 번 더 눌렀을 때 라떼가 끝까지 품절로 남는 까닭은 무엇인가요?",
+          "q": "좋아요 버튼의 `toggleLike`는 저장된 값을 뒤집어요. 처음 값은 `false`예요. 답이 3초 걸리는 동안 버튼이 그대로라 한 번 더 눌렀어요. 끝나면 저장된 값은 무엇인가요?",
           "choices": [
-            "Next.js가 Server Action을 한 번에 하나씩 보내 두 번 다 저장하면서 `판매 중`이 됐다가 다시 `품절`로 돌아왔기 때문이에요",
-            "두 번째 클릭은 브라우저가 무시하기 때문이에요",
-            "서버가 500 오류를 냈기 때문이에요"
+            "`true`. 두 번째 누름은 무시돼요",
+            "`false`. 두 번 뒤집혀요",
+            "`true`. 먼저 온 답만 저장돼요"
           ],
-          "answer": 0,
-          "explain": "진행 표시도 즉각적인 화면 반응도 없어서 두 번 눌렀고, 두 요청이 차례로 실행돼 원래 상태로 끝나 버려요.",
+          "answer": 1,
+          "notes": [
+            "버튼을 막지 않으면 누를 때마다 요청이 가요. 두 번째 요청도 차례를 기다렸다가 출발해요.",
+            "",
+            "서버는 온 요청을 차례로 모두 처리해요. 두 번째 답도 저장을 마친 뒤에 와요."
+          ],
+          "explain": "`false`가 `true`가 됐다가 다시 `false`가 돼요. 누른 결과를 바로 보여 주면 두 번 누를 일이 줄어요.",
           "page": 5
         },
         {
           "id": "w2",
-          "q": "`useOptimistic`으로 먼저 바꿔 보여 준 뒤 서버 저장이 실패했을 때 되돌리는 코드를 따로 쓰지 않아도 되는 까닭은 무엇인가요?",
+          "q": "저장이 실패하니 버튼이 `판매 중`에서 `품절`로 돌아왔어요. 이 `품절`은 어디에서 온 값인가요?",
           "choices": [
-            "`useOptimistic`이 `localStorage`에서 옛 값을 복구하기 때문이에요",
-            "`useOptimistic` 값은 transition이 기다리는 동안만 쓰이고, 끝나면 서버가 준 원래 `props`(품절)를 그대로 그리기 때문이에요",
-            "실패하면 Next.js가 페이지를 자동 새로고침하기 때문이에요"
+            "서버가 마지막으로 보낸 props",
+            "`catch`에서 다시 넣은 값",
+            "`menus.json`을 새로 읽은 값"
           ],
-          "answer": 1,
-          "explain": "성공하면 새 `props`로 이어지고, 실패하면 `props`가 옛 값 그대로라 transition이 끝나면 저절로 돌아가요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "`catch`에서는 안내 문장만 넣어요. 버튼 값을 되돌리는 코드는 쓰지 않았어요.",
+            "실패한 응답에는 새 목록이 없어요. 브라우저가 파일을 직접 읽지도 않아요."
+          ],
+          "explain": "`useOptimistic`의 값은 기다리는 동안만 쓰여요. 끝나면 버튼은 처음 받은 `soldOut` props를 다시 그려요.",
           "page": 6
         }
       ]
@@ -34,26 +44,36 @@
       "questions": [
         {
           "id": "m1",
-          "q": "품절 버튼 `SoldOutToggle`에서 폼 대신 `onClick`으로 `toggleSoldOut(id)`를 부를 때, `toggleSoldOut`이 받는 인자는 무엇인가요?",
+          "q": "메뉴를 지우는 버튼을 만들고 `onClick={() => deleteMenu(id)}`를 적었어요. `actions.ts`의 함수는 어떻게 시작하나요?",
           "choices": [
-            "`FormData` 객체",
-            "`prevState`와 `FormData`",
-            "메뉴 번호 하나(`id: number`)"
+            "`export async function deleteMenu(formData: FormData)`",
+            "`export async function deleteMenu(prevState: MenuFormState)`",
+            "`export async function deleteMenu(id: number)`"
           ],
           "answer": 2,
-          "explain": "폼에서 부르지 않으므로 `FormData` 대신 필요한 값(`id`)만 바로 넘겨 함수처럼 불러요.",
+          "notes": [
+            "`FormData`는 `<form>`으로 보낼 때 들어와요. 여기서는 번호 하나를 직접 넘겼어요.",
+            "`prevState`는 `useActionState`가 넣어 주는 값이에요. 이 버튼은 그 훅을 쓰지 않아요.",
+            ""
+          ],
+          "explain": "버튼에서 함수처럼 부르면 괄호에 넣은 값이 그대로 가요. 넘긴 것이 `id`니 받는 자리도 `id`예요.",
           "page": 7
         },
         {
           "id": "m2",
-          "q": "`toggleSoldOut(2)`가 성공한 뒤 브라우저가 받은 응답(`POST /admin 200`) 안에 라떼 버튼의 새 `props`가 실려 오는 까닭은 무엇인가요?",
+          "q": "`toggleSoldOut`에서 `updateTag(\"menus\")` 줄을 빠뜨렸어요. props만 그리는 버튼에서 라떼의 `품절`을 눌렀고 `POST /admin 200`이 왔어요. 버튼은 어떻게 되나요?",
           "choices": [
-            "`toggleSoldOut` 안에서 `updateTag(\"menus\")`를 불러 캐시를 지웠고, Next가 `/admin`을 새 목록으로 다시 그려 같은 응답에 실어 보냈기 때문이에요",
-            "브라우저가 응답을 받은 뒤 자동으로 `GET /admin`을 한 번 더 보냈기 때문이에요",
-            "`SoldOutToggle`이 `useState`로 직접 `props`를 수정했기 때문이에요"
+            "`판매 중`으로 바뀌어요",
+            "`품절` 그대로예요",
+            "버튼이 목록에서 사라져요"
           ],
-          "answer": 0,
-          "explain": "응답 헤더 `x-action-revalidated: 1`과 함께 새 목록이 실려 오고, 이 답이 와야 `props`가 바뀌어요.",
+          "answer": 1,
+          "notes": [
+            "파일은 `판매 중`이 됐지만 응답에 새 목록이 실려 오지 않아요. 버튼이 받은 props는 옛 값이에요.",
+            "",
+            "목록은 그대로 있어요. 메뉴를 지운 것이 아니라 품절 값만 바꿨어요."
+          ],
+          "explain": "`updateTag(\"menus\")`가 있어야 Next가 새 목록을 그려 같은 응답에 실어 보내요. 200은 액션이 끝났다는 뜻일 뿐이에요.",
           "page": 9
         }
       ]
@@ -63,26 +83,36 @@
       "questions": [
         {
           "id": "t1",
-          "q": "`useTransition`의 `startTransition(async () => { await toggleSoldOut(id); })`를 붙였을 때, 누르고 1초 뒤 화면은 어떤 상태인가요?",
+          "q": "3초 걸리는 `toggleSoldOut`을 `startTransition`으로 감쌌어요. 라떼의 `품절`을 누르고 1초가 지났을 때 무엇이 보이나요?",
           "choices": [
-            "버튼 글자도 바로 `판매 중`으로 바뀌어요",
-            "`isPending`이 `true`라 `저장하는 중`은 뜨지만, 버튼 글자는 `props`를 그리므로 아직 `품절` 그대로예요",
-            "`저장하는 중`이 2초 뒤에 떠요"
+            "`품절`과 `저장하는 중`",
+            "`판매 중`과 `저장하는 중`",
+            "`판매 중`만"
           ],
-          "answer": 1,
-          "explain": "`useTransition`은 기다리는 중임을 알려 주지만, 버튼 자체를 먼저 바꾸려면 `useOptimistic`이 필요해요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "버튼 글자는 아직 props를 그려요. 먼저 바꿔 보여 주려면 `useOptimistic`이 더 있어야 해요.",
+            "답은 3초 뒤에 와요. 그 전에는 props도 그대로이고 기다린다는 표시가 떠 있어요."
+          ],
+          "explain": "`isPending`은 기다리는 중인지만 알려 줘요. 버튼 글자는 답에 실려 온 새 props를 받아야 바뀌어요.",
           "page": 11
         },
         {
           "id": "t2",
-          "q": "`useTransition` 버튼을 0초와 0.7초에 두 번 눌렀을 때 두 번째 요청과 `isPending`은 어떻게 동작하나요?",
+          "q": "3초 걸리는 버튼을 0초와 0.5초에 눌렀어요. 두 번째 `POST /admin`은 언제쯤 출발하나요?",
           "choices": [
-            "두 요청이 동시에 나가고 첫 번째가 끝나면 `isPending`이 바로 `false`가 돼요",
-            "두 번째 클릭은 `startTransition`이 자동으로 취소해요",
-            "두 번째 요청은 첫 답이 온 뒤에 출발하고, `isPending`은 두 요청이 다 끝날 때까지 `true`로 이어져요"
+            "0.5초쯤",
+            "6초쯤",
+            "3초쯤"
           ],
           "answer": 2,
-          "explain": "Next.js는 한 화면에서 Server Action을 한 번에 하나씩 보내며, `isPending`은 모든 일이 끝날 때까지 유지돼요.",
+          "notes": [
+            "누른 때는 0.5초지만 Next.js는 Server Action을 한 번에 하나씩 보내요. 앞 요청의 답을 기다려요.",
+            "6초쯤은 두 번째 답이 올 때예요. 두 번째 요청은 첫 답이 오면 바로 출발해요.",
+            ""
+          ],
+          "explain": "첫 요청이 3초쯤 끝나고, 그다음 두 번째 요청이 출발해요. `isPending`은 두 일이 다 끝날 때까지 `true`예요.",
           "page": 13
         }
       ]
@@ -92,39 +122,54 @@
       "questions": [
         {
           "id": "o1",
-          "q": "`setOptimisticSoldOut(!optimisticSoldOut)`을 반드시 `startTransition` 안에서 불러야 하는 까닭은 무엇인가요?",
+          "q": "`setOptimisticSoldOut(!optimisticSoldOut);`을 `startTransition` 바로 위 줄로 옮겼어요. 누르면 어떻게 되나요?",
           "choices": [
-            "transition 밖에서 부르면 React가 콘솔에 경고를 찍고 값이 곧바로 원래 `props`로 돌아가기 때문이에요",
-            "transition 밖에서는 타입 오류가 나서 빌드가 안 되기 때문이에요",
-            "transition 안에서만 `toggleSoldOut`을 `import`할 수 있기 때문이에요"
+            "타입이 맞지 않아 build가 멈춰요",
+            "전과 똑같이 돌고 아무 말도 없어요",
+            "Console에 경고가 떠요"
           ],
-          "answer": 0,
-          "explain": "`useOptimistic`은 transition이 진행되는 동안 임시 값을 유지하는 훅이라 `startTransition` 안이나 폼 `action` 안에서 바꿔요.",
+          "answer": 2,
+          "notes": [
+            "모양은 맞는 코드라 `tsc`와 build는 지나가요. 눌렀을 때 브라우저가 알려 줘요.",
+            "버튼이 바뀌어 보일 수는 있어요. 그래도 Console에는 `An optimistic state update occurred outside a transition or action`이 찍혀요.",
+            ""
+          ],
+          "explain": "transition 밖에서 바꾼 값은 언제 돌아갈지 보장되지 않아요. `startTransition`에 넘긴 함수 안에서 불러요.",
           "page": 15
         },
         {
           "id": "o2",
-          "q": "빠르게 두 번 누를 때 `setOptimisticSoldOut(!soldOut)` 대신 `setOptimisticSoldOut(!optimisticSoldOut)`을 써야 하는 까닭은 무엇인가요?",
-          "code": "startTransition(async () => {\n  setOptimisticSoldOut(!optimisticSoldOut);\n  await toggleSoldOut(id);\n});",
+          "q": "장바구니 버튼이 받은 `count` props는 8이에요. 서버 답이 오기 전에 세 번 눌렀어요. 화면에는 몇이 보이나요?",
+          "code": "const [optimisticCount, setOptimisticCount] = useOptimistic(count);\nconst [isPending, startTransition] = useTransition();\n\nfunction add() {\n  startTransition(async () => {\n    setOptimisticCount(count + 1);\n    await addOne(id);\n  });\n}",
           "choices": [
-            "`soldOut`은 읽기 전용이라 `!` 연산자를 못 써서예요",
-            "서버 답이 오기 전에는 `soldOut`이 아직 처음 값(`true`)이라 두 번째 누름도 계속 `false`를 넣어 두 번째 클릭이 바로 안 보이기 때문이에요",
-            "`!soldOut`을 쓰면 서버에 요청이 가지 않기 때문이에요"
+            "`8`",
+            "`9`",
+            "`11`"
           ],
           "answer": 1,
-          "explain": "지금 화면에 보이는 값(`optimisticSoldOut`)을 뒤집어야 연달아 눌러도 누른 대로 바로 보여요.",
+          "notes": [
+            "첫 번째로 누른 순간 이미 9로 바뀌어요. 답이 오기 전이라 8로 돌아가지도 않아요.",
+            "",
+            "지금 보이는 값에 더하는 `optimisticCount + 1`이었다면 11이에요. 이 코드는 `count`에 더해요."
+          ],
+          "explain": "답이 오기 전에는 `count`가 계속 8이라 세 번 모두 9를 넣어요. 지금 보이는 `optimisticCount`를 바탕으로 바꿔요.",
           "page": 17
         },
         {
           "id": "o3",
-          "q": "끝 모양 `SoldOutToggle`에서 세 훅(`useOptimistic`, `useTransition`, `useState`)이 각각 맡는 역할로 맞는 것은 무엇인가요?",
+          "q": "안내 문장을 `useState(\"\")` 대신 `useOptimistic(\"\")`에 넣었어요. 저장이 실패하면 안내는 어떻게 되나요?",
           "choices": [
-            "`useOptimistic`: 실패 안내, `useTransition`: 먼저 그릴 값, `useState`: 메뉴 번호",
-            "`useOptimistic`: 캐시 삭제, `useTransition`: 파일 저장, `useState`: `isPending`",
-            "`useOptimistic`: 먼저 그릴 값, `useTransition`: 기다리는 표시(`isPending`), `useState`: 실패 안내 문구(`error`)"
+            "버튼이 돌아올 때 함께 사라져요",
+            "다음에 누를 때까지 남아 있어요",
+            "새로고침해도 그대로 남아 있어요"
           ],
-          "answer": 2,
-          "explain": "세 훅이 각각 임시 화면 값, 진행 표시, 오류 메시지 상태를 깔끔하게 나눠 맡아요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "다음에 누를 때까지 남는 것은 `useState`에 넣었을 때예요. `setError(\"\")`로 지우기 전까지 그대로예요.",
+            "두 훅 모두 브라우저 메모리에만 있어요. 새로고침하면 처음 값으로 돌아가요."
+          ],
+          "explain": "`useOptimistic`의 값은 transition이 끝나면 처음 넘긴 `\"\"`로 돌아가요. 끝난 뒤에도 보여 줄 문장은 `useState`에 둬요.",
           "page": 18
         }
       ]
@@ -134,26 +179,37 @@
       "questions": [
         {
           "id": "f1",
-          "q": "`toggleSoldOut` 안에서 `throw new Error(...)`가 발생했을 때 `POST /admin` 응답의 상태 코드와 `x-action-revalidated` 헤더는 어떻게 되나요?",
+          "q": "라떼는 지금 `품절`이에요. `throw`를 이렇게 저장한 뒤로 옮기고 눌렀어요. 답이 온 뒤 파일과 버튼은 각각 무엇인가요?",
+          "code": "export async function toggleSoldOut(id: number) {\n  await toggleMenuSoldOut(id);\n  throw new Error(\"저장한 뒤에 난 오류예요\");\n  updateTag(\"menus\");\n}",
           "choices": [
-            "상태 코드는 `500`이고, `updateTag`까지 가지 못해 `x-action-revalidated` 헤더가 없어요",
-            "상태 코드는 `200`, `x-action-revalidated: 1`이 와요",
-            "상태 코드는 `404`예요"
+            "파일 `판매 중`, 버튼 `품절`",
+            "파일 `품절`, 버튼 `품절`",
+            "파일 `판매 중`, 버튼 `판매 중`"
           ],
           "answer": 0,
-          "explain": "`throw`에서 함수가 멈춰 파일도 바뀌지 않고 `updateTag`도 실행되지 않아요. 브라우저에서는 `await toggleSoldOut(id)`가 오류를 다시 던져 `catch`로 넘어가요.",
+          "notes": [
+            "",
+            "`throw`가 저장보다 앞에 있을 때의 결과예요. 여기서는 `toggleMenuSoldOut`이 이미 파일을 바꿨어요.",
+            "`updateTag`까지 가지 못해 새 목록이 오지 않았어요. 버튼은 옛 props로 돌아가요."
+          ],
+          "explain": "실패했다고 파일까지 되돌려지지는 않아요. 버튼은 옛 props로 돌아가니 파일과 화면이 달라져요.",
           "page": 20
         },
         {
           "id": "f2",
-          "q": "서버 저장이 실패했을 때 `SoldOutToggle`의 `try / catch`에서 `catch` 블록이 없다면 어떻게 되나요?",
+          "q": "`startTransition` 안에 `await toggleSoldOut(id);`만 있고 `try`와 `catch`가 없어요. 서버가 500으로 답하면 관리 화면은 어떻게 되나요?",
           "choices": [
-            "조용히 버튼만 돌아와요",
-            "오류가 화면 밖으로 터져 Next.js 오류 화면이 떠요",
-            "자동으로 한 번 더 재시도해요"
+            "버튼만 `품절`로 돌아와요",
+            "목록과 폼 대신 오류 화면이 떠요",
+            "`저장하는 중`이 계속 떠 있어요"
           ],
           "answer": 1,
-          "explain": "`catch`로 잡아 `setError(...)` 안내를 띄우고 transition이 끝나면 버튼이 자연스럽게 원래 `props`로 돌아가요.",
+          "notes": [
+            "`catch`가 있을 때의 모습이에요. 받지 않은 오류는 버튼에서 멈추지 않고 위로 올라가요.",
+            "",
+            "답이 왔으니 기다리는 일은 끝났어요. 남은 것은 아무도 받지 않은 오류예요."
+          ],
+          "explain": "`startTransition` 안에서 받지 않은 오류는 가장 가까운 `error.tsx`로 가요. 없으면 Next의 오류 화면이 관리 화면을 덮어요.",
           "page": 21
         }
       ]
@@ -163,26 +219,36 @@
       "questions": [
         {
           "id": "c1",
-          "q": "`view-source:localhost:3000/admin`에서 105의 메뉴 추가 폼과 106의 품절 버튼을 비교하면 어떤 차이가 있나요?",
+          "q": "느린 휴대전화에서 HTML은 왔는데 JavaScript가 아직 안 왔어요. 지금 눌러도 서버로 가는 것은 무엇인가요?",
           "choices": [
-            "품절 버튼에도 숨은 칸 4개가 붙어 JS 없이 눌려요",
-            "둘 다 JS 없이는 화면에 아예 보이지 않아요",
-            "메뉴 추가 폼에는 `$ACTION_...` 숨은 칸 4개가 있어 JS 전에도 POST할 수 있고, 품절 버튼은 그냥 `<button>`이라 JS가 붙어야 눌려요"
+            "품절 버튼",
+            "메뉴 추가 폼",
+            "둘 다"
           ],
-          "answer": 2,
-          "explain": "손님이 쓰는 입력은 폼으로 만드는 편이 좋고, 관리 화면의 빠른 토글 버튼은 `onClick` + `useTransition` + `useOptimistic`이 잘 맞아요.",
+          "answer": 1,
+          "notes": [
+            "`onClick`은 JavaScript가 와야 붙어요. 그 전에는 눌러도 아무 일이 없어요.",
+            "",
+            "폼에만 숨은 칸과 `method=\"POST\"`가 있어요. 품절 버튼의 HTML은 그냥 `<button>`이에요."
+          ],
+          "explain": "폼은 숨은 칸에 액션 번호가 있어서 브라우저가 직접 보낼 수 있어요. 손님이 쓰는 입력은 폼으로 만들어요.",
           "page": 23
         },
         {
           "id": "c2",
-          "q": "기다리는 동안 쓰는 훅 넷 중, 폼이 아닌 일반 버튼의 `onClick`에서 쓰는 두 훅은 무엇인가요?",
+          "q": "장바구니의 수량 `+` 버튼에는 폼이 없어요. 누르자마자 숫자를 바꾸고 저장하는 중도 보여 주려면 무엇을 쓰나요?",
           "choices": [
-            "`useTransition`과 `useOptimistic`",
             "`useActionState`와 `useFormStatus`",
-            "`useEffect`와 `useMemo`"
+            "`useFormStatus`와 `useOptimistic`",
+            "`useTransition`과 `useOptimistic`"
           ],
-          "answer": 0,
-          "explain": "폼이면 `useActionState`+`useFormStatus`, 폼이 아닌 버튼이면 `useTransition`+`useOptimistic`을 짝으로 써요.",
+          "answer": 2,
+          "notes": [
+            "둘 다 `<form>`에 붙는 훅이에요. 폼이 없는 버튼에서는 기다리는지 알 수 없어요.",
+            "`useFormStatus`는 자기를 감싼 `<form>`의 상태를 읽어요. 폼이 없으면 늘 `false`예요.",
+            ""
+          ],
+          "explain": "숫자는 `useOptimistic`으로 먼저 바꾸고, 저장하는 중은 `useTransition`의 `isPending`으로 보여 줘요.",
           "page": 24
         }
       ]
@@ -192,39 +258,37 @@
       "questions": [
         {
           "id": "e1",
-          "q": "`SoldOutToggle.tsx`에서 `app/admin/actions.ts` 대신 `data/menus.ts`의 `toggleMenuSoldOut`을 바로 `import`하면 왜 막히나요?",
+          "q": "`\"use client\"`를 적은 `MenuCount.tsx`에서 `import { getMenus } from \"@/data/menus\"`를 했어요. 이 컴포넌트를 쓴 페이지를 열면 어떻게 되나요?",
           "choices": [
-            "`data` 폴더는 `components` 폴더에서 `import`할 수 없어서예요",
-            "`\"use client\"` 파일이 `import`한 파일은 브라우저 묶음에 들어가는데, `data/menus.ts`의 `\"use cache\"`와 `node:fs/promises`는 브라우저로 갈 수 없어요",
-            "함수 이름이 달라서예요"
+            "브라우저가 `menus.json`을 직접 읽어요",
+            "빈 배열이 와서 0개로 보여요",
+            "페이지 대신 오류가 떠요"
           ],
-          "answer": 1,
-          "explain": "클라이언트 컴포넌트에서는 `\"use server\"` 파일의 Server Action(`toggleSoldOut`)을 `import`해야 해요.",
+          "answer": 2,
+          "notes": [
+            "브라우저에는 서버의 파일을 읽는 `node:fs/promises`가 없어요. 그래서 묶기 전에 막혀요.",
+            "조용히 빈 배열을 주지 않아요. 브라우저로 보낼 수 없는 코드라고 알려 줘요.",
+            ""
+          ],
+          "explain": "`\"use client\"` 파일이 가져온 파일은 모두 브라우저로 가요. 데이터는 서버 컴포넌트가 읽어 props로 넘겨요.",
           "page": 26
         },
         {
           "id": "e2",
-          "q": "`catch (e) { setError((e as Error).message); }`처럼 서버 오류 문구를 그대로 화면에 띄우면 `next build` 뒤 `next start` 운영 서버에서는 어떻게 보이나요?",
+          "q": "서버에서 `throw new Error(\"재고 서버 비밀번호가 틀렸어요\")`가 났고, `catch`에서 `e.message`를 화면에 띄웠어요. `npm run build` 뒤 `npm start`로 열면 손님에게 무엇이 보이나요?",
           "choices": [
-            "`dev` 때와 똑같이 한국어 오류 문구가 보여요",
-            "오류 자체가 발생하지 않아요",
-            "운영 서버는 서버 오류 문구를 브라우저로 보내지 않아 `digest`만 오고, 화면에는 `Minified React error #441` 같은 문장이 떠요"
-          ],
-          "answer": 2,
-          "explain": "비밀번호나 파일 경로가 새지 않도록 운영 서버는 서버 오류 글을 숨겨요. 사용자 안내는 `catch`에서 우리가 정한 문장으로 적어요.",
-          "page": 27
-        },
-        {
-          "id": "e3",
-          "q": "`SoldOutToggle.tsx` 맨 첫 줄의 `\"use client\";`를 빠뜨리면 어떤 오류가 나나요?",
-          "choices": [
-            "`useOptimistic` 등 브라우저 훅을 서버 컴포넌트에 가져왔다는 Build Error가 나요",
-            "버튼은 그려지지만 색만 회색이 돼요",
-            "`toggleSoldOut`이 두 번 실행돼요"
+            "`Minified React error`로 시작하는 영어",
+            "`재고 서버 비밀번호가 틀렸어요`",
+            "`500 Internal Server Error`"
           ],
           "answer": 0,
-          "explain": "`useOptimistic`, `useState`, `useTransition` 모두 클라이언트 훅이라 `\"use client\";`가 꼭 필요해요.",
-          "page": 25
+          "notes": [
+            "",
+            "`npm run dev`에서만 이렇게 보여요. 운영 서버는 오류 글을 브라우저로 보내지 않아요.",
+            "500은 응답의 상태 코드예요. `e.message`에는 상태 코드의 이름이 들어 있지 않아요."
+          ],
+          "explain": "운영 서버는 `digest` 번호만 보내서 비밀이 새지 않아요. 손님에게 보일 안내는 우리가 정한 문장으로 적어요.",
+          "page": 27
         }
       ]
     },
@@ -233,26 +297,36 @@
       "questions": [
         {
           "id": "s1",
-          "q": "다른 창에서 이미 지워진 99번 시즌 메뉴의 품절 버튼을 누르면 화면은 어떻게 반응하나요?",
+          "q": "관리 화면을 열어 둔 사이 다른 창에서 1번 아메리카노를 지웠어요. 내 화면에 남은 아메리카노의 `판매 중`을 누르면 어떻게 보이나요?",
           "choices": [
-            "99번 메뉴가 파일에 새로 만들어져요",
-            "먼저 `품절`로 바뀌었다가 서버가 `없는 메뉴예요: 99`(500)를 던지면 버튼이 `판매 중`으로 돌아오고 안내 문구가 떠요",
-            "화면이 영원히 `저장하는 중`으로 멈춰요"
+            "`품절`로 바뀌고 그대로 있어요",
+            "`품절`이 됐다가 `판매 중`으로 돌아와요",
+            "아무 변화 없이 `판매 중`이에요"
           ],
           "answer": 1,
-          "explain": "실제 운영 중에도 동시 수정으로 인한 실패를 안전하게 되돌리고 안내할 수 있어요.",
+          "notes": [
+            "서버는 1번을 찾지 못해 오류를 던져요. 저장되지 않은 값은 남아 있을 수 없어요.",
+            "",
+            "누른 순간에는 서버 답을 모르니 먼저 `품절`을 그려요. 답이 온 뒤에 돌아와요."
+          ],
+          "explain": "서버가 `없는 메뉴예요: 1`을 던지고 `catch`가 받아요. 버튼은 돌아오고 안내 문장이 떠요.",
           "page": 28
         },
         {
           "id": "s2",
-          "q": "지연 줄을 지우고 `/admin`에서 모카를 품절로 바꾼 뒤 손님 `/menu`를 새로고침하면 바로 품절이 보이는 까닭은 무엇인가요?",
+          "q": "손님이 `/menu`를 열어 두고 고르는 중이에요. 그때 점장이 모카를 품절로 바꿨어요. 손님 화면은 언제 바뀌나요?",
           "choices": [
-            "`useOptimistic`이 `/menu` 페이지까지 함께 바꾸기 때문이에요",
-            "`/menu`는 `\"use cache\"`를 쓰지 않기 때문이에요",
-            "`toggleSoldOut` 안의 `updateTag(\"menus\")`가 `getMenus()` 캐시를 지워 `/menu`도 파일을 새로 읽기 때문이에요"
+            "손님이 새로고침할 때",
+            "점장이 누른 순간",
+            "저장이 끝난 순간"
           ],
-          "answer": 2,
-          "explain": "`/admin`과 `/menu`가 같은 `menus` 태그 캐시를 공유하므로 `updateTag(\"menus\")` 한 번으로 손님 화면까지 반영돼요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "`useOptimistic`은 버튼을 누른 브라우저의 화면만 먼저 바꿔요. 다른 사람의 화면에는 닿지 않아요.",
+            "`updateTag`는 서버의 메모를 버려요. 이미 열린 다른 브라우저에 알려 주지는 않아요."
+          ],
+          "explain": "저장한 뒤에 온 요청부터 새 목록을 받아요. 열려 있는 화면을 저절로 바꾸는 일은 여기서 다루지 않아요.",
           "page": 29
         }
       ]

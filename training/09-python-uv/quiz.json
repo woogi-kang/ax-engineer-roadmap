@@ -8,26 +8,38 @@
           "q": "lee가 kim의 프로젝트를 clone해서 `python3 main.py`로 바로 실행했더니 `ModuleNotFoundError`가 났어요. 왜 그런가요?",
           "choices": [
             "clone할 때 main.py가 빠졌어요",
-            "fastapi는 kim 컴퓨터의 가상환경에만 있고 GitHub에는 올라가지 않아요",
+            "fastapi는 kim 컴퓨터의 가상환경에만 있어요",
             "lee 컴퓨터의 파이썬이 main.py를 읽지 못해요",
             ".gitignore가 main.py를 막았어요"
           ],
           "answer": 1,
+          "notes": [
+            "main.py가 빠졌다면 `No such file or directory`가 나와요. 여기서는 main.py를 읽다가 멈췄어요.",
+            "",
+            "파이썬은 main.py를 읽었어요. 그 안에 적힌 fastapi를 찾지 못한 거예요.",
+            "`.gitignore`에는 `.venv`가 적혀 있어요. main.py는 GitHub에 올라가요."
+          ],
           "explain": "코드와 목록 파일은 받았지만 코드가 쓰는 패키지는 따라오지 않았어요. 패키지는 kim 컴퓨터의 가상환경 안에만 설치돼 있어요. uv로는 `uv sync` 한 번이면 풀려요.",
           "page": 3
         },
         {
           "id": "w2",
-          "q": "아래 오류의 마지막 줄은 무엇을 알려 주나요?",
-          "code": "Traceback (most recent call last):\n  File \"/home/lee/hello-uv/main.py\", line 1, in <module>\n    import fastapi\nModuleNotFoundError: No module named 'fastapi'",
+          "q": "report.py를 실행했더니 아래 오류가 나왔어요. 무엇을 알려 주나요?",
+          "code": "Traceback (most recent call last):\n  File \"/home/park/sales/report.py\", line 3, in <module>\n    import requests\nModuleNotFoundError: No module named 'requests'",
           "choices": [
-            "`fastapi`라는 패키지를 찾지 못했어요",
-            "main.py 파일을 찾지 못했어요",
-            "1번 줄의 글자를 잘못 적었어요",
-            "python3가 설치되어 있지 않아요"
+            "3번 줄의 `requests`가 이 파이썬에 없어요",
+            "report.py 파일을 찾지 못했어요",
+            "report.py의 1번 줄이 잘못됐어요",
+            "이 컴퓨터에 파이썬이 없어요"
           ],
           "answer": 0,
-          "explain": "main.py 첫 줄 `import fastapi`가 fastapi를 불러오려 했는데, 이 컴퓨터에는 fastapi가 없어서 찾지 못했다는 뜻이에요.",
+          "notes": [
+            "",
+            "파일이 없으면 `can't open file`이 나와요. 이 오류는 파일 안의 3번 줄까지 읽은 뒤에 났어요.",
+            "멈춘 자리는 `line 3`이에요. 1번 줄은 문제없이 지나갔어요.",
+            "파이썬이 없으면 Traceback 자체가 나오지 않아요. 파이썬이 이 오류를 알려 준 거예요."
+          ],
+          "explain": "맨 마지막 줄이 오류의 이름과 까닭이고, 그 위 두 줄이 멈춘 자리예요. 3번 줄 `import requests`가 requests를 불러오려 했는데 이 파이썬에 그 패키지가 없어요.",
           "page": 3
         }
       ]
@@ -45,25 +57,37 @@
             "프로젝트, pyproject.toml"
           ],
           "answer": 2,
+          "notes": [
+            "가상환경은 패키지를 담는 상자이고 `.venv`는 그 상자의 폴더 이름이에요.",
+            "커널은 노트북 셀을 실행하는 파이썬이에요. Jupyter는 노트북 도구 이름이에요.",
+            "",
+            "프로젝트는 내가 만드는 폴더이고 `pyproject.toml`은 그 설명서예요."
+          ],
           "explain": "남이 만든 코드 묶음을 패키지라고 하고, PyPI라는 인터넷 창고에 60만 개 넘게 모여 있어요. 오늘 예시 패키지는 웹 서버를 만드는 fastapi예요.",
           "page": 5
         },
         {
           "id": "b2",
-          "q": "가상환경(.venv)을 프로젝트 폴더마다 따로 두는 이유는 무엇인가요?",
+          "q": "A 프로젝트와 B 프로젝트가 둘 다 fastapi 0.110을 써요. B 폴더에서만 fastapi를 0.162로 올렸어요. A 프로젝트는 어떻게 되나요?",
           "choices": [
-            "파이썬 코드를 더 빨리 실행하려고요",
-            "패키지를 GitHub에 함께 올리려고요",
-            "파이썬을 컴퓨터에 설치하지 않으려고요",
-            "프로젝트마다 필요한 패키지 버전이 달라도 부딪히지 않게 하려고요"
+            "A의 fastapi도 0.162로 바뀌어요",
+            "A의 `pyproject.toml`에 0.162가 적혀요",
+            "B가 쓰는 동안 A는 실행되지 않아요",
+            "A는 자기 `.venv`의 0.110을 그대로 써요"
           ],
           "answer": 3,
-          "explain": "컴퓨터 파이썬에 바로 넣으면 모든 프로젝트가 패키지 한 벌을 같이 써요. A는 fastapi 0.162, B는 0.110이 필요하면 둘 중 하나가 깨져요. 그래서 폴더마다 .venv 상자를 둬요.",
+          "notes": [
+            "A 폴더와 B 폴더는 `.venv`가 따로 있어요. B에서 바꾼 버전은 A에 닿지 않아요.",
+            "목록 파일 `pyproject.toml`과 `uv.lock`도 폴더마다 따로 있어요.",
+            "두 폴더가 같은 패키지를 써도 돼요. 상자가 달라서 서로 막지 않아요.",
+            ""
+          ],
+          "explain": "uv는 프로젝트 폴더마다 `.venv`를 따로 둬요. 컴퓨터 파이썬 하나에 넣었다면 버전을 올리는 순간 A도 같이 바뀌었을 거예요.",
           "page": 6
         },
         {
           "id": "b3",
-          "q": "넣은 패키지의 정확한 버전을 따라온 패키지까지 적어 두는 파일은 무엇인가요?",
+          "q": "`uv add requests`를 쳤더니 certifi도 따라 들어왔어요. 팀원이 똑같은 certifi 버전을 받게 해 주는 파일은 무엇인가요?",
           "choices": [
             "`pyproject.toml`",
             "`uv.lock`",
@@ -71,7 +95,13 @@
             "`.gitignore`"
           ],
           "answer": 1,
-          "explain": "`pyproject.toml`에는 내가 고른 패키지가, `uv.lock`에는 따라온 것까지 정확한 버전이 적혀요. `.python-version`은 쓸 파이썬 버전이에요.",
+          "notes": [
+            "내가 넣은 requests만 적혀 있어요. 따라온 certifi는 여기에 없어요.",
+            "",
+            "쓸 파이썬 버전만 적혀 있어요.",
+            "Git에 올리지 않을 목록이에요. 패키지 버전과는 상관없어요."
+          ],
+          "explain": "`pyproject.toml`에는 내가 고른 requests가, `uv.lock`에는 따라온 certifi까지 정확한 버전이 적혀요. 팀원이 `uv sync`를 치면 `uv.lock`에 적힌 버전 그대로 설치돼요.",
           "page": 7
         }
       ]
@@ -84,23 +114,38 @@
           "q": "Windows에서 PowerShell을 열고 uv를 설치하는 명령은 무엇인가요?",
           "choices": [
             "`brew install uv`",
-            "`uv --version`",
-            "`winget install --id=astral-sh.uv -e`"
+            "`winget install --id=Git.Git -e`",
+            "`winget install --id=astral-sh.uv -e`",
+            "`uv add uv`"
           ],
           "answer": 2,
-          "explain": "Windows는 winget, Mac은 터미널에서 `brew install uv`로 설치해요. `uv --version`은 설치가 끝났는지 확인하는 명령이에요.",
+          "notes": [
+            "Mac에서 Homebrew로 설치하는 명령이에요. PowerShell에는 brew가 없어요.",
+            "uv가 아니라 Git을 설치하는 명령이에요. winget은 `--id` 뒤에 적은 프로그램을 설치해요.",
+            "",
+            "uv로 패키지를 넣는 명령이에요. uv가 아직 없어서 실행되지 않아요."
+          ],
+          "explain": "Windows는 winget, Mac은 터미널에서 `brew install uv`로 설치해요. 설치가 끝나면 터미널을 새로 열고 `uv --version`으로 확인해요.",
           "page": 8
         },
         {
           "id": "i2",
-          "q": "uv 설치가 끝났어요. 바로 다음에 할 일은 무엇인가요?",
+          "q": "PowerShell에서 uv 설치를 마쳤어요. 아까부터 열어 둔 Git Bash에서 `uv --version`을 치니 아래처럼 나와요. 무엇부터 하나요?",
+          "code": "bash: uv: command not found",
           "choices": [
-            "터미널을 닫았다가 새로 열고 `uv --version`으로 확인해요",
-            "같은 설치 명령을 한 번 더 쳐요",
-            "설치한 터미널에서 바로 `uv init`을 쳐요"
+            "Git Bash를 닫고 새로 열어서 다시 쳐요",
+            "winget으로 uv를 한 번 더 설치해요",
+            "`cd`로 프로젝트 폴더에 들어가서 다시 쳐요",
+            "`uv sync`로 파이썬부터 받아요"
           ],
           "answer": 0,
-          "explain": "설치가 끝나면 터미널을 새로 열어야 uv 명령을 찾아요. Windows는 Git Bash를 새로 열어요. `uv --version`에 버전이 나오면 준비가 끝났어요.",
+          "notes": [
+            "",
+            "설치는 이미 끝났어요. 다시 설치해도 열려 있던 Git Bash는 그대로예요.",
+            "프로젝트 폴더와 상관없이 uv라는 명령 자체를 못 찾은 거예요. 어느 폴더에서 쳐도 똑같이 나와요.",
+            "uv가 실행되지 않으니 파이썬을 받는 명령도 실행되지 않아요."
+          ],
+          "explain": "열려 있던 터미널은 새로 생긴 명령의 자리를 몰라요. 터미널을 새로 열면 uv를 찾아요. 버전이 나오면 준비가 끝났어요.",
           "page": 8
         }
       ]
@@ -110,40 +155,59 @@
       "questions": [
         {
           "id": "k1",
-          "q": "`uv init hello-uv`로 만든 폴더를 `ls -a`로 보면 `.git`이 있어요. 왜 있나요?",
+          "q": "`uv init --no-package hello-uv`로 만든 폴더를 `ls -a`로 보면 `.git`이 있어요. 왜 있나요?",
           "choices": [
-            "GitHub에서 clone한 폴더라서요",
             "uv init이 git init까지 해 줘서요",
+            "GitHub에서 clone한 폴더라서요",
             "`.python-version`이 만들어서요",
             "`uv run`을 처음 쳐서요"
           ],
-          "answer": 1,
+          "answer": 0,
+          "notes": [
+            "",
+            "아직 GitHub과 연결하지 않은 새 폴더예요. clone한 적이 없어요.",
+            "`.python-version`에는 파이썬 버전 숫자만 적혀 있어요.",
+            "`uv run`은 `.venv`와 `uv.lock`을 만들어요. `.git`은 그 전부터 있었어요."
+          ],
           "explain": "uv init은 git init까지 해 줘서 `.git`과 `.gitignore`가 같이 생겨요. 그래서 수업 저장소 hello-git 안이 아니라 홈 폴더에서 시작해요.",
           "page": 9
         },
         {
           "id": "k2",
-          "q": "새 프로젝트에서 `uv run main.py`를 처음 치면 폴더에 새로 생기는 것은 무엇인가요?",
+          "q": "`cafe-order` 프로젝트 폴더에서 `ls -A`를 쳤더니 아래처럼 나왔어요. 아직 하지 않은 일은 무엇인가요?",
+          "code": ".git  .gitignore  .python-version  README.md  main.py  pyproject.toml",
           "choices": [
-            "`pyproject.toml`과 `README.md`",
-            "`.git`과 `.gitignore`",
-            "`.python-version`",
-            "`.venv`와 `uv.lock`"
+            "`uv init`으로 프로젝트 만들기",
+            "`git init`으로 저장소 만들기",
+            "`cd`로 폴더에 들어오기",
+            "`uv run`이나 `uv add` 치기"
           ],
           "answer": 3,
-          "explain": "처음 실행할 때 uv가 가상환경 `.venv`를 만들고 그 안의 파이썬으로 실행해요. `uv.lock`도 이때 생겨요. 나머지는 `uv init`이 만든 파일이에요.",
+          "notes": [
+            "`pyproject.toml`이 있으니 `uv init`은 이미 쳤어요.",
+            "`.git`이 있어요. `uv init`이 `git init`까지 해 줬어요.",
+            "`cd`로 들어오지 않았다면 이 파일들이 아니라 `cafe-order` 폴더 이름이 보여요.",
+            ""
+          ],
+          "explain": "`.venv`와 `uv.lock`이 없어요. 두 가지는 `uv run`이나 `uv add`를 처음 칠 때 생겨요. 나머지는 `uv init`이 만든 파일이에요.",
           "page": 11
         },
         {
           "id": "k3",
           "q": "Windows Git Bash에서 uv가 만든 `.venv`를 직접 켜는 명령은 무엇인가요?",
           "choices": [
-            "`source .venv/bin/activate`",
             "`source .venv/Scripts/activate`",
+            "`source .venv/bin/activate`",
             "`.venv\\Scripts\\activate`",
             "`deactivate`"
           ],
-          "answer": 1,
+          "answer": 0,
+          "notes": [
+            "",
+            "macOS와 Linux에서 켜는 명령이에요. Windows의 `.venv`에는 bin 대신 Scripts 폴더가 있어요.",
+            "PowerShell에서 켜는 명령이에요. Git Bash는 앞에 `source`를 붙이고 `/`로 적어요.",
+            "켠 가상환경을 끄는 명령이에요."
+          ],
           "explain": "Git Bash는 bin 대신 Scripts 폴더예요. macOS와 Linux는 `source .venv/bin/activate`, PowerShell은 `.venv\\Scripts\\activate`, 끄기는 `deactivate`예요. 수업 실습은 그래도 `uv run`으로 적어요.",
           "page": 13
         }
@@ -162,20 +226,33 @@
             "`pyproject.toml`, `main.py`, `README.md`"
           ],
           "answer": 0,
+          "notes": [
+            "",
+            "셋 다 `uv init`이 만든 뒤로 그대로예요. 코드에서 fastapi를 불러오는 줄은 내가 적어요.",
+            "`.venv`는 바뀌지만, 파이썬 버전과 Git 저장소는 그대로예요.",
+            "`pyproject.toml`은 맞아요. main.py와 README.md는 `uv add`가 건드리지 않아요."
+          ],
           "explain": "`pyproject.toml`의 dependencies 칸에 fastapi를 적고, `uv.lock`에 정확한 버전을 적고, `.venv`에 설치해요. 예전의 pip 설치와 목록 적기를 합친 일이에요.",
           "page": 15
         },
         {
           "id": "a2",
-          "q": "`uv add fastapi`로 하나만 넣었는데 `Installed 11 packages`가 나왔어요. 왜 그런가요?",
+          "q": "`uv add requests`를 쳤더니 아래처럼 나왔어요. `pyproject.toml`의 `dependencies`에는 몇 개가 적히나요?",
+          "code": "Resolved 6 packages in 376ms\nInstalled 5 packages in 28ms\n + certifi==2026.11.20\n + charset-normalizer==3.5.3\n + idna==3.22\n + requests==2.34.2\n + urllib3==2.8.1",
           "choices": [
-            "uv가 자주 쓰는 패키지를 미리 같이 넣어서요",
-            "명령을 여러 번 쳐서요",
-            "fastapi가 쓰는 패키지와 그 아래 단계 패키지까지 따라 들어와서요",
-            "uv 캐시에 있던 패키지가 다 들어가서요"
+            "5개",
+            "1개",
+            "0개",
+            "6개"
           ],
-          "answer": 2,
-          "explain": "`uv tree --depth 2`로 보면 fastapi가 바로 쓰는 패키지가 6개, 그 아래 단계에서 4개가 더 들어와요. 고른 1개와 따라온 10개를 합쳐 11개예요.",
+          "answer": 1,
+          "notes": [
+            "따라온 4개는 `pyproject.toml`에 적히지 않아요. `uv.lock`에 적혀요.",
+            "",
+            "직접 넣은 requests는 적혀요. 비어 있으면 `uv sync`가 설치할 것을 알 수 없어요.",
+            "`Resolved 6 packages`는 설치한 5개에 이 프로젝트 자신을 더한 수예요."
+          ],
+          "explain": "`dependencies`에는 내가 넣은 `\"requests>=2.34.2\"` 한 줄만 적혀요. 나머지 4개는 requests가 쓰려고 따라온 패키지라 `uv.lock`에 적혀요. `uv tree`를 치면 무엇이 무엇을 데려왔는지 보여요.",
           "page": 16
         },
         {
@@ -188,6 +265,12 @@
             "두 번째는 패키지를 설치하지 않아서요"
           ],
           "answer": 1,
+          "notes": [
+            "`uv remove`는 `.venv`에서도 지워요. 뺀 뒤 실행하면 `ModuleNotFoundError`가 나와요.",
+            "",
+            "`uv remove`가 `pyproject.toml`에서도 fastapi 줄을 지웠어요.",
+            "`Installed 11 packages`가 나와요. 받는 일만 건너뛰고 설치는 했어요."
+          ],
           "explain": "처음에는 인터넷에서 받아 준비하는 `Prepared` 줄이 있었어요. 다시 넣을 때는 uv 캐시라는 보관함에서 꺼내서 11개가 0.002초 만에 들어갔어요.",
           "page": 19
         }
@@ -206,6 +289,12 @@
             "`.venv`"
           ],
           "answer": 3,
+          "notes": [
+            "내가 고른 패키지가 적힌 설명서예요. 없으면 팀원이 무엇을 설치할지 몰라요.",
+            "정확한 버전 목록이에요. 이 파일이 있어야 팀원도 같은 버전을 받아요.",
+            "쓸 파이썬 버전이에요. `uv sync`가 이 파일을 보고 파이썬을 골라요.",
+            ""
+          ],
           "explain": "uv init이 만든 `.gitignore`에 `.venv`가 적혀 있어서 `git status`에도 안 보여요. `.venv`는 크고 다시 만들 수 있어서 올리지 않아요. 나머지 세 파일은 꼭 같이 올려요.",
           "page": 20
         },
@@ -213,26 +302,38 @@
           "id": "s2",
           "q": "lee가 kim의 프로젝트를 clone하고 `cd hello-uv`까지 했어요. 파이썬 받기, `.venv` 만들기, 패키지 설치를 한 번에 하는 명령은 무엇인가요?",
           "choices": [
-            "`uv init hello-uv`",
+            "`uv init --no-package hello-uv`",
             "`uv add fastapi`",
             "`uv sync`",
             "`python3 main.py`"
           ],
           "answer": 2,
+          "notes": [
+            "새 프로젝트를 만드는 명령이에요. clone한 폴더에는 이미 프로젝트가 있어요.",
+            "목록에 새 패키지를 넣는 명령이에요. 이미 적혀 있는 목록을 설치할 때는 쓰지 않아요.",
+            "",
+            "설치 없이 바로 실행해요. `.venv` 밖의 파이썬이라 fastapi를 못 찾아요."
+          ],
           "explain": "`uv sync`가 `.python-version`의 파이썬을 받고, `.venv`를 만들고, `uv.lock`에 적힌 버전 그대로 패키지 11개를 설치해요. 그 뒤 `uv run main.py`가 fastapi 버전을 찍어요.",
           "page": 22
         },
         {
           "id": "s3",
-          "q": "팀원이 `uv add`로 패키지를 넣고 push했어요. 나는 `git pull origin main`을 쳤어요. 왜 `uv sync`를 한 번 더 치나요?",
+          "q": "팀원이 `uv add requests`를 하고 main.py에서 requests를 쓴 뒤 모두 push했어요. 나는 `git pull origin main`만 하고 `uv sync`를 잊은 채 `uv run main.py`를 쳤어요. 어떻게 되나요?",
           "choices": [
-            "pull은 `pyproject.toml`과 `uv.lock`만 바꾸고 내 `.venv`는 그대로라서요",
-            "pull이 내 `.venv`를 지워서요",
-            "pull만으로는 `uv.lock`이 받아지지 않아서요",
-            "`uv sync`를 쳐야 pull이 끝나서요"
+            "빠진 패키지를 설치한 뒤 실행돼요",
+            "`ModuleNotFoundError`가 나서 멈춰요",
+            "`uv.lock`이 없다며 멈춰요",
+            "pull하기 전의 main.py가 실행돼요"
           ],
           "answer": 0,
-          "explain": "목록은 바뀌었지만 내 `.venv`에는 아직 그 패키지가 없어요. `uv run`도 실행 전에 같은 일을 하지만, 받은 뒤에는 `uv sync`로 설치가 끝났는지 눈으로 확인해요.",
+          "notes": [
+            "",
+            "`python main.py`로 `.venv`의 파이썬을 직접 부르면 이 오류가 나요. `uv run`은 실행하기 전에 먼저 맞춰요.",
+            "`uv.lock`은 pull로 이미 받았어요. `uv run`은 이 목록을 보고 설치만 해요.",
+            "`uv run`은 지금 목록대로 실행해요. 예전 코드로 돌아가지 않아요."
+          ],
+          "explain": "`uv run`은 실행 전에 `.venv`를 `uv.lock`에 맞춰요. 그래서 `Installed 4 packages`가 먼저 나오고 실행돼요. 수업에서는 설치가 끝났는지 눈으로 보려고 pull 뒤에 `uv sync`를 쳐요.",
           "page": 23
         }
       ]
@@ -250,6 +351,12 @@
             "`requires-python` 줄"
           ],
           "answer": 1,
+          "notes": [
+            "실행에 꼭 필요한 패키지가 적히는 칸이에요. `--dev`를 빼고 넣으면 여기에 적혀요.",
+            "",
+            "`uv add`로 넣은 것은 늘 `pyproject.toml`에 적혀요. 팀원도 `uv sync`로 받아요.",
+            "쓸 수 있는 파이썬 버전을 적는 줄이에요."
+          ],
           "explain": "`--dev`를 붙이면 dependencies가 아니라 dependency-groups의 dev 칸에 적혀요. 실행에 꼭 필요한 패키지와 개발할 때만 쓰는 도구를 나눠 두는 거예요. `uv sync`는 dev 칸도 함께 설치해요.",
           "page": 26
         },
@@ -259,24 +366,37 @@
           "choices": [
             "`Python 3.12 (/usr/bin/python3)`",
             "`Existing Jupyter Server...`",
-            "`★ .venv (Python 3.14.6)`"
+            "`★ .venv (Python 3.14.6)`",
+            "`.venv (Python 3.13.14) ~/hello-313/.venv`"
           ],
           "answer": 2,
-          "explain": "노트북 커널은 꼭 hello-uv 안의 `.venv`를 골라요. VS Code는 열린 폴더 안의 `.venv`를 목록 맨 위에 별표로 보여 줘요. 컴퓨터에 원래 있던 파이썬을 고르면 넣은 패키지를 못 찾아요.",
+          "notes": [
+            "컴퓨터에 원래 있던 파이썬이에요. `uv add`로 넣은 패키지가 없어요.",
+            "다른 곳에서 켜 둔 Jupyter 서버에 붙을 때 골라요. 수업에서는 쓰지 않아요.",
+            "",
+            "다른 프로젝트의 `.venv`예요. 이 프로젝트에 넣은 패키지와 목록이 달라요."
+          ],
+          "explain": "노트북 커널은 꼭 hello-uv 안의 `.venv`를 골라요. VS Code는 열린 폴더 안의 `.venv`를 목록 맨 위에 별표로 보여 줘요.",
           "page": 27
         },
         {
           "id": "j3",
-          "q": "노트북 셀에서 아래 코드를 실행했더니 `/home/kim/hello-uv/.venv/bin/python`이 나왔어요. 무슨 뜻인가요?",
+          "q": "fastapi를 넣어 둔 hello-uv 폴더의 노트북에서 `import fastapi`가 `ModuleNotFoundError`로 멈췄어요. 아래 셀을 실행하니 `/usr/bin/python3`이 나왔어요. 무엇을 하나요?",
           "code": "import sys\nprint(sys.executable)",
           "choices": [
-            "컴퓨터에 원래 있던 파이썬이 커널이에요",
-            "커널이 아직 골라지지 않았어요",
-            "ipykernel이 설치되지 않았어요",
-            "커널로 hello-uv의 `.venv`를 맞게 골랐어요"
+            "터미널에서 `uv add fastapi`를 한 번 더 쳐요",
+            "셀에서 `pip install fastapi`를 실행해요",
+            "VS Code의 Jupyter 확장을 다시 설치해요",
+            "오른쪽 위 커널 이름을 눌러 `.venv`로 바꿔요"
           ],
           "answer": 3,
-          "explain": "이 셀은 지금 커널이 어느 파이썬인지 보여 줘요. hello-uv/.venv 안이면 맞게 고른 거예요. 그래서 uv add로 넣은 fastapi도 노트북에서 바로 불러와요.",
+          "notes": [
+            "fastapi는 `.venv`에 이미 있어요. 커널이 다른 파이썬이면 몇 번을 넣어도 못 찾아요.",
+            "컴퓨터 파이썬에 들어가요. `pyproject.toml`에 적히지 않아서 팀원은 또 못 찾아요.",
+            "확장은 셀을 실행하고 있어요. 고른 파이썬이 다를 뿐이에요.",
+            ""
+          ],
+          "explain": "`sys.executable`은 지금 커널이 어느 파이썬인지 보여 줘요. `/usr/bin/python3`은 컴퓨터에 원래 있던 파이썬이에요. hello-uv의 `.venv`로 바꾸면 `.../hello-uv/.venv/bin/python`이 나오고 fastapi도 불러와요.",
           "page": 28
         }
       ]
@@ -286,15 +406,22 @@
       "questions": [
         {
           "id": "o1",
-          "q": "옛 강의에 받은 프로젝트를 맞추는 명령으로 `pip install -r requirements.txt`가 나와요. uv에서는 무엇으로 바꿔 치나요?",
+          "q": "옛 강의가 새 폴더에서 아래 네 줄을 치라고 해요. app.py는 그대로 쓴다면 uv로는 어떤 순서로 치나요?",
+          "code": "python -m venv venv\nsource venv/bin/activate\npip install flask\npython app.py",
           "choices": [
-            "`uv add`",
-            "`uv sync`",
-            "`uv init 이름`",
-            "`uv run main.py`"
+            "`uv sync`, `uv run app.py`",
+            "`uv init --no-package 이름`, `cd 이름`, `pip install flask`, `python app.py`",
+            "`uv init --no-package 이름`, `cd 이름`, `uv add flask`, `uv run app.py`",
+            "`uv init --no-package 이름`, `cd 이름`, `uv run flask`"
           ],
-          "answer": 1,
-          "explain": "받은 프로젝트 맞추기는 `uv sync`예요. 패키지 넣기는 `uv add`, 가상환경 만들기는 `uv init 이름`, 실행은 `uv run main.py`로 바꿔요.",
+          "answer": 2,
+          "notes": [
+            "`uv sync`는 이미 목록이 있는 프로젝트를 받을 때 써요. 새 프로젝트에는 아직 목록이 없어요.",
+            "uv 명령과 예전 명령을 섞으면 flask가 `pyproject.toml`에 적히지 않아요.",
+            "",
+            "`uv run`은 실행하는 명령이에요. flask를 넣는 줄이 빠졌어요."
+          ],
+          "explain": "가상환경을 만들고 켜는 두 줄은 `uv init`과 `uv run`이 대신해요. `pip install`은 `uv add`로, `python app.py`는 `uv run app.py`로 바꿔요. app.py는 만든 폴더 안에 둬요.",
           "page": 29
         },
         {
@@ -303,9 +430,16 @@
           "choices": [
             "둘 다 fastapi와 따라온 10개를 모두 지워요",
             "`uv remove`는 fastapi 하나만 지우고, `pip uninstall`은 11개를 모두 지워요",
+            "`pip uninstall`은 `.venv`에서 지우고, `uv remove`는 `pyproject.toml`에서만 지워요",
             "`pip uninstall`은 fastapi 하나만 지워서 10개가 남고, `uv remove`는 11개를 모두 빼요"
           ],
-          "answer": 2,
+          "answer": 3,
+          "notes": [
+            "`pip uninstall`은 이름을 적은 패키지만 지워요. 따라온 10개가 그대로 남아요.",
+            "반대로 적었어요. 따라온 것까지 정리하는 쪽은 `uv remove`예요.",
+            "`uv remove`는 `.venv`에서도 지워요. 목록만 고치지 않아요.",
+            ""
+          ],
           "explain": "`pip uninstall fastapi`는 따라온 10개를 남겨요. `uv remove`는 다른 패키지가 쓰지 않으면 따라온 것까지 함께 빼요. 예전 방식은 따라 치지 않고 눈으로만 봐요.",
           "page": 29
         }
@@ -316,16 +450,22 @@
       "questions": [
         {
           "id": "t1",
-          "q": "홈 폴더에서 `uv add fastapi`를 쳤더니 아래 메시지가 나왔어요. 어떻게 고치나요?",
-          "code": "error: No `pyproject.toml` found in current directory or any parent directory",
+          "q": "새 프로젝트를 만들려고 명령을 쳤더니 아래처럼 나왔어요. `pwd`를 보니 `/home/kim/hello-uv`예요. 어떻게 하나요?",
+          "code": "$ uv init --no-package cafe-menu\nAdding `cafe-menu` as member of workspace `/home/kim/hello-uv`\nInitialized project `cafe-menu` at `/home/kim/hello-uv/cafe-menu`",
           "choices": [
-            "터미널을 닫았다가 다시 열어요",
-            "`uv init`을 한 번 더 쳐요",
-            "uv를 다시 설치해요",
-            "`pwd`로 위치를 보고 `cd hello-uv`로 프로젝트 폴더에 들어가요"
+            "`uv sync`로 두 프로젝트를 합쳐요",
+            "안쪽 폴더를 지우고 `cd ~`로 나와서 다시 만들어요",
+            "오류라서 만들어진 게 없으니 한 번 더 쳐요",
+            "uv를 지우고 다시 설치해요"
           ],
-          "answer": 3,
-          "explain": "프로젝트 폴더 밖, pyproject.toml이 없는 곳에서 친 경우예요. 터미널을 다시 여는 건 `command not found`일 때 하는 일이에요.",
+          "answer": 1,
+          "notes": [
+            "`uv sync`는 이 폴더의 `.venv`를 목록에 맞춰요. 겹쳐 만든 프로젝트는 그대로 남아요.",
+            "",
+            "오류가 아니라 프로젝트가 만들어졌다는 말이에요. 다만 원하던 자리가 아니에요.",
+            "uv는 제대로 동작했어요. 친 자리가 hello-uv 안이었을 뿐이에요."
+          ],
+          "explain": "프로젝트 안에서 `uv init --no-package 이름`을 치면 안쪽에 프로젝트가 하나 더 생겨요. 안쪽 폴더와 hello-uv의 `pyproject.toml`에 붙은 `[tool.uv.workspace]` 칸을 지우고, 홈 폴더로 나와서 다시 만들어요. 만들기 전에 `pwd`로 위치를 봐요.",
           "page": 30
         },
         {
@@ -334,9 +474,16 @@
           "choices": [
             "알림의 Install 버튼을 눌러요",
             "VS Code를 다시 열어요",
-            "알림을 닫고 터미널에서 `uv add --dev ipykernel`을 쳐요"
+            "알림을 닫고 터미널에서 `uv add --dev ipykernel`을 쳐요",
+            "알림을 닫고 터미널에서 `uv add ipykernel`을 쳐요"
           ],
           "answer": 2,
+          "notes": [
+            "Install은 pip로 넣어요. `pyproject.toml`에 적히지 않아서 팀원은 받지 못해요.",
+            "다시 열어도 ipykernel이 없는 건 그대로예요. 셀을 실행하면 알림이 또 떠요.",
+            "",
+            "`--dev`를 빼면 실행에 꼭 필요한 패키지 칸에 적혀요. 노트북은 열리지만 자리가 달라요."
+          ],
           "explain": "알림의 Install은 pip로 넣어서 `pyproject.toml`과 `uv.lock`에 적히지 않아요. 터미널에서 uv로 넣어야 팀원도 `uv sync`로 받아요.",
           "page": 31
         }
@@ -352,23 +499,36 @@
             "`uv add requests`",
             "`uv run requests`",
             "`uv sync requests`",
-            "`uv init requests`"
+            "`uv init --no-package requests`"
           ],
           "answer": 0,
+          "notes": [
+            "",
+            "`uv run` 뒤에는 실행할 파일을 적어요. requests를 넣지 않아요.",
+            "`uv sync`는 목록에 있는 것을 설치해요. requests는 아직 목록에 없어요.",
+            "`uv init`은 새 프로젝트를 만들어요. requests라는 이름의 프로젝트가 생겨요."
+          ],
           "explain": "`pip install 패키지`는 `uv add 패키지`로 바꿔 쳐요. 이렇게 넣으면 `pyproject.toml`에 requests가 적혀서 팀원도 `uv sync`로 받아요.",
           "page": 32
         },
         {
           "id": "e2",
-          "q": "kim이 `uv add requests`로 패키지를 넣었어요. 팀원에게 보내려면 `git add` 뒤에 어떤 파일을 적나요?",
+          "q": "kim이 `uv add requests`를 하고 main.py에서 requests를 쓰게 고쳤어요. 그런데 `git add main.py`만 하고 push했어요. lee가 pull과 `uv sync`를 마치고 `uv run main.py`를 치면 어떻게 되나요?",
+          "code": "$ git status --short\n M main.py\n M pyproject.toml\n M uv.lock",
           "choices": [
-            "`.venv`",
-            "`pyproject.toml uv.lock`",
-            "`main.py`",
-            "`.venv uv.lock`"
+            "`uv sync`가 requests를 설치해서 잘 실행돼요",
+            "`git pull origin main`부터 거절돼요",
+            "`uv run`이 `import requests`를 보고 저절로 설치해요",
+            "requests를 찾지 못해 `ModuleNotFoundError`가 나요"
           ],
-          "answer": 1,
-          "explain": "`git status --short`에 바뀐 파일은 `pyproject.toml`과 `uv.lock` 두 개예요. `.venv`는 올리지 않아요. lee는 pull 뒤 `uv sync`로 `.venv`에 설치해요.",
+          "answer": 3,
+          "notes": [
+            "`uv sync`는 받은 목록대로만 설치해요. 목록에 requests가 없으니 설치되지 않아요.",
+            "pull은 막히지 않아요. main.py는 정상으로 받아져요.",
+            "코드만 보고 패키지를 알아서 넣어 주지는 않아요. `uv.lock`에 적힌 것만 설치해요.",
+            ""
+          ],
+          "explain": "lee에게는 고친 main.py만 갔고 목록 파일은 그대로예요. kim이 `git add pyproject.toml uv.lock` 뒤 커밋해서 push하면, lee는 pull과 `uv sync`로 requests를 받아요.",
           "page": 34
         }
       ]

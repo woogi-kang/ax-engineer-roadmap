@@ -1,0 +1,6 @@
+name: ChatOllama
+run_type: llm
+걸린 시간: 405672ms
+inputs: {"prompts": ["Human: 카페 리뷰를 좋음, 나쁨, 섞임 중 하나로 분류해요. 칭찬과 불만이 같이 있으면 섞임이에요.\n\n<review>\n직원분이 친절해요!\n</review>"]}
+outputs 글자: {"label": "좋음"}
+usage_metadata: {'input_tokens': 63, 'output_tokens': 14, 'total_tokens': 77}

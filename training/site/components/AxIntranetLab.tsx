@@ -4,7 +4,7 @@ import { useState } from "react";
 import policies from "../public/ax/intranet/policies.json";
 import styles from "./AxIntranetLab.module.css";
 
-// 아래 질문은 모든 실습 참여자에게 공개하는 테스트 입력입니다.
+// 아래 질문은 모든 실습 참여자에게 공개하는 테스트 입력이에요.
 const questions = ["출장 식비 한도", "정산 예외 처리", "숙박비 한도", "택시비 마감일", "식대 얼마예요?"];
 const days = ["2026-05-31", "2026-06-01", "2026-07-01", "2027-01-01"];
 

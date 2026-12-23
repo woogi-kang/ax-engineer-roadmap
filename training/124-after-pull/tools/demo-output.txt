@@ -1,0 +1,1218 @@
+
+== scene 1: kim pulls lee's zustand change
+
+$ node -v
+v22.23.5
+
+$ npm -v
+11.21.3
+
+$ git pull origin main
+From https://github.com/kim/cafe-app
+ * branch            main       -> FETCH_HEAD
+   1163601..49783e3  main       -> origin/main
+Updating 1163601..49783e3
+Fast-forward
+ app/page.tsx             |  3 +++
+ components/CartCount.tsx |  8 ++++++++
+ package-lock.json        | 36 +++++++++++++++++++++++++++++++++---
+ package.json             |  3 ++-
+ stores/cart-store.ts     | 11 +++++++++++
+ 5 files changed, 57 insertions(+), 4 deletions(-)
+ create mode 100644 components/CartCount.tsx
+ create mode 100644 stores/cart-store.ts
+
+$ git diff --stat HEAD@{1}
+ app/page.tsx             |  3 +++
+ components/CartCount.tsx |  8 ++++++++
+ package-lock.json        | 36 +++++++++++++++++++++++++++++++++---
+ package.json             |  3 ++-
+ stores/cart-store.ts     | 11 +++++++++++
+ 5 files changed, 57 insertions(+), 4 deletions(-)
+
+$ git diff HEAD@{1} -- package.json
+diff --git a/package.json b/package.json
+index 20e3b97..e80825c 100644
+--- a/package.json
++++ b/package.json
+@@ -11,7 +11,8 @@
+   "dependencies": {
+     "next": "16.5.3",
+     "react": "19.3.1",
+-    "react-dom": "19.3.1"
++    "react-dom": "19.3.1",
++    "zustand": "^5.1.0"
+   },
+   "devDependencies": {
+     "@tailwindcss/turbopack": "4.3.3",
+(curl: HTTP 500)
+
+$ npm run dev
+
+> cafe-app@0.1.0 dev
+> next dev
+
+▲ Next.js 16.5.3 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.0.2.2:3000
+✓ Ready in 367ms
+✓ Running next.config.ts took 45ms
+- Cache Components enabled
+- Partial Prefetching enabled
+
+⨯ ./stores/cart-store.ts:1:1
+Error: Module not found: Can't resolve 'zustand'
+> 1 | import { create } from "zustand";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  2 |
+  3 | type CartState = {
+  4 |   count: number;
+
+
+
+Import traces:
+  Client Component Browser:
+    ./stores/cart-store.ts [Client Component Browser]
+    ./components/CartCount.tsx [Client Component Browser]
+    ./components/CartCount.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./stores/cart-store.ts [Client Component SSR]
+    ./components/CartCount.tsx [Client Component SSR]
+    ./components/CartCount.tsx [Server Component]
+    ./app/page.tsx [Server Component]
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+ GET / 500 in 1000ms (next.js: 891ms, application-code: 109ms)
+
+
+$ ls node_modules/zustand
+ls: cannot access 'node_modules/zustand': No such file or directory
+
+$ npm install
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: eslint-plugin-import@2.32.0
+npm warn Found: eslint@10.17.0
+npm warn node_modules/eslint
+npm warn   dev eslint@"^10" from the root project
+npm warn   10 more (@eslint-community/eslint-utils, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer eslint@"^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9" from eslint-plugin-import@2.32.0
+npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-import
+npm warn   eslint-plugin-import@"^2.32.0" from eslint-config-next@16.5.3
+npm warn   node_modules/eslint-config-next
+npm warn   1 more (eslint-import-resolver-typescript)
+npm warn
+npm warn Conflicting peer dependency: eslint@9.39.5
+npm warn node_modules/eslint
+npm warn   peer eslint@"^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9" from eslint-plugin-import@2.32.0
+npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-import
+npm warn     eslint-plugin-import@"^2.32.0" from eslint-config-next@16.5.3
+npm warn     node_modules/eslint-config-next
+npm warn     1 more (eslint-import-resolver-typescript)
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: eslint-plugin-jsx-a11y@6.10.2
+npm warn Found: eslint@10.17.0
+npm warn node_modules/eslint
+npm warn   dev eslint@"^10" from the root project
+npm warn   10 more (@eslint-community/eslint-utils, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9" from eslint-plugin-jsx-a11y@6.10.2
+npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-jsx-a11y
+npm warn   eslint-plugin-jsx-a11y@"^6.10.0" from eslint-config-next@16.5.3
+npm warn   node_modules/eslint-config-next
+npm warn
+npm warn Conflicting peer dependency: eslint@9.39.5
+npm warn node_modules/eslint
+npm warn   peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9" from eslint-plugin-jsx-a11y@6.10.2
+npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-jsx-a11y
+npm warn     eslint-plugin-jsx-a11y@"^6.10.0" from eslint-config-next@16.5.3
+npm warn     node_modules/eslint-config-next
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: eslint-plugin-react@7.37.5
+npm warn Found: eslint@10.17.0
+npm warn node_modules/eslint
+npm warn   dev eslint@"^10" from the root project
+npm warn   10 more (@eslint-community/eslint-utils, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7" from eslint-plugin-react@7.37.5
+npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-react
+npm warn   eslint-plugin-react@"^7.37.0" from eslint-config-next@16.5.3
+npm warn   node_modules/eslint-config-next
+npm warn
+npm warn Conflicting peer dependency: eslint@9.39.5
+npm warn node_modules/eslint
+npm warn   peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7" from eslint-plugin-react@7.37.5
+npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-react
+npm warn     eslint-plugin-react@"^7.37.0" from eslint-config-next@16.5.3
+npm warn     node_modules/eslint-config-next
+
+added 1 package, and audited 351 packages in 983ms
+
+137 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+$ ls node_modules/zustand
+LICENSE
+README.md
+esm
+index.d.ts
+index.js
+middleware
+middleware.d.ts
+middleware.js
+package.json
+react
+react.d.ts
+react.js
+shallow.d.ts
+shallow.js
+traditional.d.ts
+traditional.js
+ts_version_4.5_and_above_is_required.d.ts
+vanilla
+vanilla.d.ts
+vanilla.js
+(curl: HTTP 200)
+
+$ npm run dev
+
+> cafe-app@0.1.0 dev
+> next dev
+
+▲ Next.js 16.5.3 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.0.2.2:3000
+✓ Ready in 422ms
+✓ Running next.config.ts took 44ms
+- Cache Components enabled
+- Partial Prefetching enabled
+
+ GET / 200 in 346ms (next.js: 180ms, application-code: 166ms)
+
+
+== scene 1b: npm ci
+
+$ npm ci
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: eslint-plugin-import@2.32.0
+npm warn Found: eslint@10.17.0
+npm warn node_modules/eslint
+npm warn   dev eslint@"^10" from the root project
+npm warn   10 more (@eslint-community/eslint-utils, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer eslint@"^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9" from eslint-plugin-import@2.32.0
+npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-import
+npm warn   eslint-plugin-import@"^2.32.0" from eslint-config-next@16.5.3
+npm warn   node_modules/eslint-config-next
+npm warn   1 more (eslint-import-resolver-typescript)
+npm warn
+npm warn Conflicting peer dependency: eslint@9.39.5
+npm warn node_modules/eslint
+npm warn   peer eslint@"^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9" from eslint-plugin-import@2.32.0
+npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-import
+npm warn     eslint-plugin-import@"^2.32.0" from eslint-config-next@16.5.3
+npm warn     node_modules/eslint-config-next
+npm warn     1 more (eslint-import-resolver-typescript)
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: eslint-plugin-jsx-a11y@6.10.2
+npm warn Found: eslint@10.17.0
+npm warn node_modules/eslint
+npm warn   dev eslint@"^10" from the root project
+npm warn   10 more (@eslint-community/eslint-utils, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9" from eslint-plugin-jsx-a11y@6.10.2
+npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-jsx-a11y
+npm warn   eslint-plugin-jsx-a11y@"^6.10.0" from eslint-config-next@16.5.3
+npm warn   node_modules/eslint-config-next
+npm warn
+npm warn Conflicting peer dependency: eslint@9.39.5
+npm warn node_modules/eslint
+npm warn   peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9" from eslint-plugin-jsx-a11y@6.10.2
+npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-jsx-a11y
+npm warn     eslint-plugin-jsx-a11y@"^6.10.0" from eslint-config-next@16.5.3
+npm warn     node_modules/eslint-config-next
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: eslint-plugin-react@7.37.5
+npm warn Found: eslint@10.17.0
+npm warn node_modules/eslint
+npm warn   dev eslint@"^10" from the root project
+npm warn   10 more (@eslint-community/eslint-utils, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7" from eslint-plugin-react@7.37.5
+npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-react
+npm warn   eslint-plugin-react@"^7.37.0" from eslint-config-next@16.5.3
+npm warn   node_modules/eslint-config-next
+npm warn
+npm warn Conflicting peer dependency: eslint@9.39.5
+npm warn node_modules/eslint
+npm warn   peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7" from eslint-plugin-react@7.37.5
+npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-react
+npm warn     eslint-plugin-react@"^7.37.0" from eslint-config-next@16.5.3
+npm warn     node_modules/eslint-config-next
+
+added 350 packages, and audited 351 packages in 11s
+
+137 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+== scene 1c: package.json changed by hand, lock not updated
+
+$ git diff package.json
+diff --git a/package.json b/package.json
+index e80825c..1f66309 100644
+--- a/package.json
++++ b/package.json
+@@ -12,7 +12,8 @@
+     "next": "16.5.3",
+     "react": "19.3.1",
+     "react-dom": "19.3.1",
+-    "zustand": "^5.1.0"
++    "zustand": "^5.1.0",
++    "dayjs": "^1.11.20"
+   },
+   "devDependencies": {
+     "@tailwindcss/turbopack": "4.3.3",
+
+$ npm ci
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: eslint-plugin-import@2.32.0
+npm warn Found: eslint@10.17.0
+npm warn node_modules/eslint
+npm warn   dev eslint@"^10" from the root project
+npm warn   10 more (@eslint-community/eslint-utils, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer eslint@"^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9" from eslint-plugin-import@2.32.0
+npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-import
+npm warn   eslint-plugin-import@"^2.32.0" from eslint-config-next@16.5.3
+npm warn   node_modules/eslint-config-next
+npm warn   1 more (eslint-import-resolver-typescript)
+npm warn
+npm warn Conflicting peer dependency: eslint@9.39.5
+npm warn node_modules/eslint
+npm warn   peer eslint@"^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9" from eslint-plugin-import@2.32.0
+npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-import
+npm warn     eslint-plugin-import@"^2.32.0" from eslint-config-next@16.5.3
+npm warn     node_modules/eslint-config-next
+npm warn     1 more (eslint-import-resolver-typescript)
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: eslint-plugin-jsx-a11y@6.10.2
+npm warn Found: eslint@10.17.0
+npm warn node_modules/eslint
+npm warn   dev eslint@"^10" from the root project
+npm warn   10 more (@eslint-community/eslint-utils, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9" from eslint-plugin-jsx-a11y@6.10.2
+npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-jsx-a11y
+npm warn   eslint-plugin-jsx-a11y@"^6.10.0" from eslint-config-next@16.5.3
+npm warn   node_modules/eslint-config-next
+npm warn
+npm warn Conflicting peer dependency: eslint@9.39.5
+npm warn node_modules/eslint
+npm warn   peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9" from eslint-plugin-jsx-a11y@6.10.2
+npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-jsx-a11y
+npm warn     eslint-plugin-jsx-a11y@"^6.10.0" from eslint-config-next@16.5.3
+npm warn     node_modules/eslint-config-next
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: eslint-plugin-react@7.37.5
+npm warn Found: eslint@10.17.0
+npm warn node_modules/eslint
+npm warn   dev eslint@"^10" from the root project
+npm warn   10 more (@eslint-community/eslint-utils, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7" from eslint-plugin-react@7.37.5
+npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-react
+npm warn   eslint-plugin-react@"^7.37.0" from eslint-config-next@16.5.3
+npm warn   node_modules/eslint-config-next
+npm warn
+npm warn Conflicting peer dependency: eslint@9.39.5
+npm warn node_modules/eslint
+npm warn   peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7" from eslint-plugin-react@7.37.5
+npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-react
+npm warn     eslint-plugin-react@"^7.37.0" from eslint-config-next@16.5.3
+npm warn     node_modules/eslint-config-next
+npm error code EUSAGE
+npm error
+npm error `npm ci` can only install packages when your package.json and package-lock.json or npm-shrinkwrap.json are in sync. Please update your lock file with `npm install` before continuing.
+npm error
+npm error Missing: dayjs@1.11.23 from lock file
+npm error
+npm error Clean install a project
+npm error
+npm error Usage:
+npm error npm ci
+npm error
+npm error Options:
+npm error [--install-strategy <hoisted|nested|shallow|linked>] [--legacy-bundling]
+npm error [--global-style] [--omit <dev|optional|peer> [--omit <dev|optional|peer> ...]]
+npm error [--include <prod|dev|optional|peer> [--include <prod|dev|optional|peer> ...]]
+npm error [--strict-peer-deps] [--foreground-scripts] [--ignore-scripts]
+npm error [--allow-directory <all|none|root>] [--allow-file <all|none|root>]
+npm error [--allow-git <all|none|root>] [--allow-remote <all|none|root>]
+npm error [--allow-scripts <package-list> [--allow-scripts <package-list> ...]]
+npm error [--strict-allow-scripts] [--dangerously-allow-all-scripts] [--no-audit]
+npm error [--no-bin-links] [--no-fund] [--dry-run]
+npm error [-w|--workspace <workspace-name> [-w|--workspace <workspace-name> ...]]
+npm error [--workspaces] [--include-workspace-root] [--install-links]
+npm error
+npm error   --install-strategy
+npm error     Sets the strategy for installing packages in node_modules.
+npm error
+npm error   --legacy-bundling
+npm error     Instead of hoisting package installs in `node_modules`, install packages
+npm error
+npm error   --global-style
+npm error     Only install direct dependencies in the top level `node_modules`,
+npm error
+npm error   --omit
+npm error     Dependency types to omit from the installation tree on disk.
+npm error
+npm error   --include
+npm error     Option that allows for defining which types of dependencies to install.
+npm error
+npm error   --strict-peer-deps
+npm error     If set to `true`, and `--legacy-peer-deps` is not set, then _any_
+npm error
+npm error   --foreground-scripts
+npm error     Run all build scripts (ie, `preinstall`, `install`, and
+npm error
+npm error   --ignore-scripts
+npm error     If true, npm does not run scripts specified in package.json files.
+npm error
+npm error   --allow-directory
+npm error     Limits the ability for npm to install dependencies from directories.
+npm error
+npm error   --allow-file
+npm error     Limits the ability for npm to install dependencies from tarball files.
+npm error
+npm error   --allow-git
+npm error     Limits the ability for npm to fetch dependencies from git references.
+npm error
+npm error   --allow-remote
+npm error     Limits the ability for npm to fetch dependencies from urls.
+npm error
+npm error   --allow-scripts
+npm error     Comma-separated list of packages whose install-time lifecycle scripts
+npm error
+npm error   --strict-allow-scripts
+npm error     If `true`, turn the install-script policy from a warning into a hard
+npm error
+npm error   --dangerously-allow-all-scripts
+npm error     If `true`, bypass the `allowScripts` policy entirely and run every
+npm error
+npm error   --audit
+npm error     When "true" submit audit reports alongside the current npm command to the
+npm error
+npm error   --bin-links
+npm error     Tells npm to create symlinks (or `.cmd` shims on Windows) for package
+npm error
+npm error   --fund
+npm error     When "true" displays the message at the end of each `npm install`
+npm error
+npm error   --dry-run
+npm error     Indicates that you don't want npm to make any changes and that it should
+npm error
+npm error   -w|--workspace
+npm error     Enable running a command in the context of the configured workspaces of the
+npm error
+npm error   --workspaces
+npm error     Set to true to run the command in the context of **all** configured
+npm error
+npm error   --include-workspace-root
+npm error     Include the workspace root when workspaces are enabled for a command.
+npm error
+npm error   --install-links
+npm error     When set file: protocol dependencies will be packed and installed as
+npm error
+npm error
+npm error aliases: clean-install, ic, install-clean, isntall-clean
+npm error
+npm error Run "npm help ci" for more info
+npm error A complete log of this run can be found in: /tmp/demo/npm-cache/_logs/2026-12-17T07_14_37_428Z-debug-0.log
+
+$ npm install
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: eslint-plugin-import@2.32.0
+npm warn Found: eslint@10.17.0
+npm warn node_modules/eslint
+npm warn   dev eslint@"^10" from the root project
+npm warn   10 more (@eslint-community/eslint-utils, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer eslint@"^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9" from eslint-plugin-import@2.32.0
+npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-import
+npm warn   eslint-plugin-import@"^2.32.0" from eslint-config-next@16.5.3
+npm warn   node_modules/eslint-config-next
+npm warn   1 more (eslint-import-resolver-typescript)
+npm warn
+npm warn Conflicting peer dependency: eslint@9.39.5
+npm warn node_modules/eslint
+npm warn   peer eslint@"^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9" from eslint-plugin-import@2.32.0
+npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-import
+npm warn     eslint-plugin-import@"^2.32.0" from eslint-config-next@16.5.3
+npm warn     node_modules/eslint-config-next
+npm warn     1 more (eslint-import-resolver-typescript)
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: eslint-plugin-jsx-a11y@6.10.2
+npm warn Found: eslint@10.17.0
+npm warn node_modules/eslint
+npm warn   dev eslint@"^10" from the root project
+npm warn   10 more (@eslint-community/eslint-utils, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9" from eslint-plugin-jsx-a11y@6.10.2
+npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-jsx-a11y
+npm warn   eslint-plugin-jsx-a11y@"^6.10.0" from eslint-config-next@16.5.3
+npm warn   node_modules/eslint-config-next
+npm warn
+npm warn Conflicting peer dependency: eslint@9.39.5
+npm warn node_modules/eslint
+npm warn   peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9" from eslint-plugin-jsx-a11y@6.10.2
+npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-jsx-a11y
+npm warn     eslint-plugin-jsx-a11y@"^6.10.0" from eslint-config-next@16.5.3
+npm warn     node_modules/eslint-config-next
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: eslint-plugin-react@7.37.5
+npm warn Found: eslint@10.17.0
+npm warn node_modules/eslint
+npm warn   dev eslint@"^10" from the root project
+npm warn   10 more (@eslint-community/eslint-utils, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7" from eslint-plugin-react@7.37.5
+npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-react
+npm warn   eslint-plugin-react@"^7.37.0" from eslint-config-next@16.5.3
+npm warn   node_modules/eslint-config-next
+npm warn
+npm warn Conflicting peer dependency: eslint@9.39.5
+npm warn node_modules/eslint
+npm warn   peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7" from eslint-plugin-react@7.37.5
+npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-react
+npm warn     eslint-plugin-react@"^7.37.0" from eslint-config-next@16.5.3
+npm warn     node_modules/eslint-config-next
+
+added 1 package, and audited 352 packages in 1s
+
+137 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+$ git status --short
+ M package-lock.json
+ M package.json
+
+== scene 2: kim pulls with no pull.rebase setting
+
+$ GIT_CONFIG_GLOBAL=/tmp/demo/no-pull-config git pull origin main
+From https://github.com/kim/cafe-app
+ * branch            main       -> FETCH_HEAD
+   49783e3..3e13b06  main       -> origin/main
+hint: You have divergent branches and need to specify how to reconcile them.
+hint: You can do so by running one of the following commands sometime before
+hint: your next pull:
+hint: 
+hint:   git config pull.rebase false  # merge
+hint:   git config pull.rebase true   # rebase
+hint:   git config pull.ff only       # fast-forward only
+hint: 
+hint: You can replace "git config" with "git config --global" to set a default
+hint: preference for all repositories. You can also pass --rebase, --no-rebase,
+hint: or --ff-only on the command line to override the configured default per
+hint: invocation.
+fatal: Need to specify how to reconcile divergent branches.
+
+== scene 2: kim pulls (pull.rebase false)
+
+$ git config --global pull.rebase
+false
+
+$ git pull origin main
+From https://github.com/kim/cafe-app
+ * branch            main       -> FETCH_HEAD
+Auto-merging package-lock.json
+CONFLICT (content): Merge conflict in package-lock.json
+Auto-merging package.json
+CONFLICT (content): Merge conflict in package.json
+Automatic merge failed; fix conflicts and then commit the result.
+
+$ git status
+On branch feature/open-date
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Changes to be committed:
+	new file:   components/QueryProvider.tsx
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+	both modified:   package-lock.json
+	both modified:   package.json
+
+
+$ sed -n 12,22p package.json
+<<<<<<< HEAD
+    "dayjs": "^1.11.23",
+=======
+    "@tanstack/react-query": "^5.108.7",
+>>>>>>> 3e13b0600d65f358bea91e26c6333aeda9166c61
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+
+$ grep -n -m 3 -e '<<<<<<<' -e '=======' -e '>>>>>>>' package-lock.json
+11:<<<<<<< HEAD
+13:=======
+15:>>>>>>> 3e13b0600d65f358bea91e26c6333aeda9166c61
+
+$ grep -c '<<<<<<<' package-lock.json
+1
+
+$ sed -n 8,17p package-lock.json
+      "name": "cafe-app",
+      "version": "0.1.0",
+      "dependencies": {
+<<<<<<< HEAD
+        "dayjs": "^1.11.23",
+=======
+        "@tanstack/react-query": "^5.108.7",
+>>>>>>> 3e13b0600d65f358bea91e26c6333aeda9166c61
+        "next": "16.5.3",
+        "react": "19.3.1",
+
+$ npm run dev
+npm error code EJSONPARSE
+npm error JSON.parse Invalid package.json: JSONParseError: Expected property name or '}' in JSON at position 203 (line 12 column 1) while parsing near "...  \"dependencies\": {\n<<<<<<< HEAD\n    \"da..."
+npm error JSON.parse Failed to parse JSON data.
+npm error JSON.parse Note: package.json must be actual JSON, not just JavaScript.
+npm error A complete log of this run can be found in: /tmp/demo/npm-cache/_logs/2026-12-17T07_14_43_700Z-debug-0.log
+
+(kim edits package.json by hand: keeps both lines)
+
+$ sed -n 12,18p package.json
+    "@tanstack/react-query": "^5.108.7",
+    "dayjs": "^1.11.23",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zustand": "^5.1.0"
+  },
+
+$ git restore --theirs package-lock.json
+
+$ grep -c '<<<<<<<' package-lock.json
+0
+
+$ grep -c '"node_modules/dayjs"' package-lock.json
+0
+
+$ npm install
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: eslint-plugin-import@2.32.0
+npm warn Found: eslint@10.17.0
+npm warn node_modules/eslint
+npm warn   dev eslint@"^10" from the root project
+npm warn   10 more (@eslint-community/eslint-utils, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer eslint@"^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9" from eslint-plugin-import@2.32.0
+npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-import
+npm warn   eslint-plugin-import@"^2.32.0" from eslint-config-next@16.5.3
+npm warn   node_modules/eslint-config-next
+npm warn   1 more (eslint-import-resolver-typescript)
+npm warn
+npm warn Conflicting peer dependency: eslint@9.39.5
+npm warn node_modules/eslint
+npm warn   peer eslint@"^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9" from eslint-plugin-import@2.32.0
+npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-import
+npm warn     eslint-plugin-import@"^2.32.0" from eslint-config-next@16.5.3
+npm warn     node_modules/eslint-config-next
+npm warn     1 more (eslint-import-resolver-typescript)
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: eslint-plugin-jsx-a11y@6.10.2
+npm warn Found: eslint@10.17.0
+npm warn node_modules/eslint
+npm warn   dev eslint@"^10" from the root project
+npm warn   10 more (@eslint-community/eslint-utils, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9" from eslint-plugin-jsx-a11y@6.10.2
+npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-jsx-a11y
+npm warn   eslint-plugin-jsx-a11y@"^6.10.0" from eslint-config-next@16.5.3
+npm warn   node_modules/eslint-config-next
+npm warn
+npm warn Conflicting peer dependency: eslint@9.39.5
+npm warn node_modules/eslint
+npm warn   peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9" from eslint-plugin-jsx-a11y@6.10.2
+npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-jsx-a11y
+npm warn     eslint-plugin-jsx-a11y@"^6.10.0" from eslint-config-next@16.5.3
+npm warn     node_modules/eslint-config-next
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: eslint-plugin-react@7.37.5
+npm warn Found: eslint@10.17.0
+npm warn node_modules/eslint
+npm warn   dev eslint@"^10" from the root project
+npm warn   10 more (@eslint-community/eslint-utils, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7" from eslint-plugin-react@7.37.5
+npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-react
+npm warn   eslint-plugin-react@"^7.37.0" from eslint-config-next@16.5.3
+npm warn   node_modules/eslint-config-next
+npm warn
+npm warn Conflicting peer dependency: eslint@9.39.5
+npm warn node_modules/eslint
+npm warn   peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7" from eslint-plugin-react@7.37.5
+npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-react
+npm warn     eslint-plugin-react@"^7.37.0" from eslint-config-next@16.5.3
+npm warn     node_modules/eslint-config-next
+
+added 2 packages, and audited 354 packages in 942ms
+
+139 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+$ grep -c '"node_modules/dayjs"' package-lock.json
+1
+
+$ git add package.json package-lock.json
+
+$ git commit -m "fix: package-lock.json 충돌 해결"
+[feature/open-date d5c3714] fix: package-lock.json 충돌 해결
+
+$ git push origin feature/open-date
+To https://github.com/kim/cafe-app.git
+ * [new branch]      feature/open-date -> feature/open-date
+
+== scene 3: kim pulls park's change
+
+$ git pull origin main
+From https://github.com/kim/cafe-app
+ * branch            main       -> FETCH_HEAD
+   d5c3714..956cc97  main       -> origin/main
+Updating d5c3714..956cc97
+Fast-forward
+ .env.example  |  1 +
+ .gitignore    |  2 ++
+ app/page.tsx  | 11 ++++++++++-
+ data/menus.ts |  7 +++++++
+ 4 files changed, 20 insertions(+), 1 deletion(-)
+ create mode 100644 .env.example
+ create mode 100644 data/menus.ts
+
+$ git diff HEAD@{1} -- .env.example
+diff --git a/.env.example b/.env.example
+new file mode 100644
+index 0000000..d4e9355
+--- /dev/null
++++ b/.env.example
+@@ -0,0 +1 @@
++MENU_API_URL=http://localhost:8000
+
+$ ls -a
+.
+..
+.env.example
+.git
+.gitignore
+.next
+AGENTS.md
+README.md
+app
+components
+data
+eslint.config.mjs
+next-env.d.ts
+next.config.ts
+node_modules
+package-lock.json
+package.json
+public
+stores
+tsconfig.json
+(curl: HTTP 500)
+
+$ npm run dev
+
+> cafe-app@0.1.0 dev
+> next dev
+
+▲ Next.js 16.5.3 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.0.2.2:3000
+✓ Ready in 369ms
+✓ Running next.config.ts took 43ms
+- Cache Components enabled
+- Partial Prefetching enabled
+
+⨯ Error [TypeError]: Failed to parse URL from undefined/api/menus.json
+    at ignore-listed frames {
+  environmentName: 'Cache',
+  digest: '1945426712',
+  [cause]: Error [TypeError]: Invalid URL
+      at ignore-listed frames {
+    environmentName: 'Cache'
+  }
+}
+ GET / 500 in 528ms (next.js: 225ms, application-code: 304ms)
+⨯ TypeError: Failed to parse URL from undefined/api/menus.json
+    at ignore-listed frames {
+  digest: '1945426712',
+  [cause]: TypeError: Invalid URL
+      at ignore-listed frames {
+    code: 'ERR_INVALID_URL',
+    input: 'undefined/api/menus.json'
+  }
+}
+⨯ TypeError: Failed to parse URL from undefined/api/menus.json
+    at ignore-listed frames {
+  digest: '1945426712',
+  [cause]: TypeError: Invalid URL
+      at ignore-listed frames {
+    code: 'ERR_INVALID_URL',
+    input: 'undefined/api/menus.json'
+  }
+}
+
+== scene 3b: .env.local made while the dev server runs
+
+$ cp .env.example .env.local
+
+$ cat .env.local
+MENU_API_URL=http://localhost:8000
+(curl: HTTP 200)
+
+(dev server log after cp, same terminal)
+
+> cafe-app@0.1.0 dev
+> next dev
+
+▲ Next.js 16.5.3 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.0.2.2:3000
+✓ Ready in 369ms
+✓ Running next.config.ts took 43ms
+- Cache Components enabled
+- Partial Prefetching enabled
+
+⨯ Error [TypeError]: Failed to parse URL from undefined/api/menus.json
+    at ignore-listed frames {
+  environmentName: 'Cache',
+  digest: '1945426712',
+  [cause]: Error [TypeError]: Invalid URL
+      at ignore-listed frames {
+    environmentName: 'Cache'
+  }
+}
+ GET / 500 in 528ms (next.js: 225ms, application-code: 304ms)
+⨯ TypeError: Failed to parse URL from undefined/api/menus.json
+    at ignore-listed frames {
+  digest: '1945426712',
+  [cause]: TypeError: Invalid URL
+      at ignore-listed frames {
+    code: 'ERR_INVALID_URL',
+    input: 'undefined/api/menus.json'
+  }
+}
+⨯ TypeError: Failed to parse URL from undefined/api/menus.json
+    at ignore-listed frames {
+  digest: '1945426712',
+  [cause]: TypeError: Invalid URL
+      at ignore-listed frames {
+    code: 'ERR_INVALID_URL',
+    input: 'undefined/api/menus.json'
+  }
+}
+  Reload env: .env.local
+ GET / 200 in 143ms (next.js: 41ms, application-code: 102ms)
+
+== scene 3c: restart
+(curl: HTTP 200)
+
+$ npm run dev
+
+> cafe-app@0.1.0 dev
+> next dev
+
+▲ Next.js 16.5.3 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.0.2.2:3000
+- Environments: .env.local
+✓ Ready in 379ms
+✓ Running next.config.ts took 39ms
+- Cache Components enabled
+- Partial Prefetching enabled
+
+ GET / 200 in 390ms (next.js: 184ms, application-code: 206ms)
+
+$ curl -s localhost:3000 | grep -o '아메리카노[^<]*'
+아메리카노
+
+$ git status --short
+
+== scene 4: kim pulls the Node pin
+
+$ git pull origin main
+From https://github.com/kim/cafe-app
+ * branch            main       -> FETCH_HEAD
+   956cc97..6736499  main       -> origin/main
+Updating 956cc97..6736499
+Fast-forward
+ .nvmrc       | 1 +
+ package.json | 3 +++
+ 2 files changed, 4 insertions(+)
+ create mode 100644 .nvmrc
+
+$ cat .nvmrc
+26
+
+$ sed -n 1,8p package.json
+{
+  "name": "cafe-app",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+
+$ node -v
+v22.23.5
+
+$ npm install
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: eslint-plugin-import@2.32.0
+npm warn Found: eslint@10.17.0
+npm warn node_modules/eslint
+npm warn   dev eslint@"^10" from the root project
+npm warn   10 more (@eslint-community/eslint-utils, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer eslint@"^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9" from eslint-plugin-import@2.32.0
+npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-import
+npm warn   eslint-plugin-import@"^2.32.0" from eslint-config-next@16.5.3
+npm warn   node_modules/eslint-config-next
+npm warn   1 more (eslint-import-resolver-typescript)
+npm warn
+npm warn Conflicting peer dependency: eslint@9.39.5
+npm warn node_modules/eslint
+npm warn   peer eslint@"^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9" from eslint-plugin-import@2.32.0
+npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-import
+npm warn     eslint-plugin-import@"^2.32.0" from eslint-config-next@16.5.3
+npm warn     node_modules/eslint-config-next
+npm warn     1 more (eslint-import-resolver-typescript)
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: eslint-plugin-jsx-a11y@6.10.2
+npm warn Found: eslint@10.17.0
+npm warn node_modules/eslint
+npm warn   dev eslint@"^10" from the root project
+npm warn   10 more (@eslint-community/eslint-utils, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9" from eslint-plugin-jsx-a11y@6.10.2
+npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-jsx-a11y
+npm warn   eslint-plugin-jsx-a11y@"^6.10.0" from eslint-config-next@16.5.3
+npm warn   node_modules/eslint-config-next
+npm warn
+npm warn Conflicting peer dependency: eslint@9.39.5
+npm warn node_modules/eslint
+npm warn   peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9" from eslint-plugin-jsx-a11y@6.10.2
+npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-jsx-a11y
+npm warn     eslint-plugin-jsx-a11y@"^6.10.0" from eslint-config-next@16.5.3
+npm warn     node_modules/eslint-config-next
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: eslint-plugin-react@7.37.5
+npm warn Found: eslint@10.17.0
+npm warn node_modules/eslint
+npm warn   dev eslint@"^10" from the root project
+npm warn   10 more (@eslint-community/eslint-utils, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7" from eslint-plugin-react@7.37.5
+npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-react
+npm warn   eslint-plugin-react@"^7.37.0" from eslint-config-next@16.5.3
+npm warn   node_modules/eslint-config-next
+npm warn
+npm warn Conflicting peer dependency: eslint@9.39.5
+npm warn node_modules/eslint
+npm warn   peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7" from eslint-plugin-react@7.37.5
+npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-react
+npm warn     eslint-plugin-react@"^7.37.0" from eslint-config-next@16.5.3
+npm warn     node_modules/eslint-config-next
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'cafe-app@0.1.0',
+npm warn EBADENGINE   required: { node: '>=26' },
+npm warn EBADENGINE   current: { node: 'v22.23.5', npm: '11.21.3' }
+npm warn EBADENGINE }
+
+up to date, audited 354 packages in 777ms
+
+139 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+$ npm ci
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: eslint-plugin-import@2.32.0
+npm warn Found: eslint@10.17.0
+npm warn node_modules/eslint
+npm warn   dev eslint@"^10" from the root project
+npm warn   10 more (@eslint-community/eslint-utils, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer eslint@"^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9" from eslint-plugin-import@2.32.0
+npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-import
+npm warn   eslint-plugin-import@"^2.32.0" from eslint-config-next@16.5.3
+npm warn   node_modules/eslint-config-next
+npm warn   1 more (eslint-import-resolver-typescript)
+npm warn
+npm warn Conflicting peer dependency: eslint@9.39.5
+npm warn node_modules/eslint
+npm warn   peer eslint@"^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9" from eslint-plugin-import@2.32.0
+npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-import
+npm warn     eslint-plugin-import@"^2.32.0" from eslint-config-next@16.5.3
+npm warn     node_modules/eslint-config-next
+npm warn     1 more (eslint-import-resolver-typescript)
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: eslint-plugin-jsx-a11y@6.10.2
+npm warn Found: eslint@10.17.0
+npm warn node_modules/eslint
+npm warn   dev eslint@"^10" from the root project
+npm warn   10 more (@eslint-community/eslint-utils, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9" from eslint-plugin-jsx-a11y@6.10.2
+npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-jsx-a11y
+npm warn   eslint-plugin-jsx-a11y@"^6.10.0" from eslint-config-next@16.5.3
+npm warn   node_modules/eslint-config-next
+npm warn
+npm warn Conflicting peer dependency: eslint@9.39.5
+npm warn node_modules/eslint
+npm warn   peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9" from eslint-plugin-jsx-a11y@6.10.2
+npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-jsx-a11y
+npm warn     eslint-plugin-jsx-a11y@"^6.10.0" from eslint-config-next@16.5.3
+npm warn     node_modules/eslint-config-next
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: eslint-plugin-react@7.37.5
+npm warn Found: eslint@10.17.0
+npm warn node_modules/eslint
+npm warn   dev eslint@"^10" from the root project
+npm warn   10 more (@eslint-community/eslint-utils, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7" from eslint-plugin-react@7.37.5
+npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-react
+npm warn   eslint-plugin-react@"^7.37.0" from eslint-config-next@16.5.3
+npm warn   node_modules/eslint-config-next
+npm warn
+npm warn Conflicting peer dependency: eslint@9.39.5
+npm warn node_modules/eslint
+npm warn   peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7" from eslint-plugin-react@7.37.5
+npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-react
+npm warn     eslint-plugin-react@"^7.37.0" from eslint-config-next@16.5.3
+npm warn     node_modules/eslint-config-next
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'cafe-app@0.1.0',
+npm warn EBADENGINE   required: { node: '>=26' },
+npm warn EBADENGINE   current: { node: 'v22.23.5', npm: '11.21.3' }
+npm warn EBADENGINE }
+
+added 353 packages, and audited 354 packages in 12s
+
+139 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+(curl: HTTP 200)
+
+$ npm run dev
+
+> cafe-app@0.1.0 dev
+> next dev
+
+▲ Next.js 16.5.3 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.0.2.2:3000
+- Environments: .env.local
+✓ Ready in 427ms
+✓ Running next.config.ts took 61ms
+- Cache Components enabled
+- Partial Prefetching enabled
+
+ GET / 200 in 517ms (next.js: 252ms, application-code: 265ms)
+
+
+== scene 4b: engine-strict in .npmrc
+
+$ printf 'engine-strict=true\n' > .npmrc
+
+$ npm install
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: eslint-plugin-import@2.32.0
+npm warn Found: eslint@10.17.0
+npm warn node_modules/eslint
+npm warn   dev eslint@"^10" from the root project
+npm warn   10 more (@eslint-community/eslint-utils, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer eslint@"^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9" from eslint-plugin-import@2.32.0
+npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-import
+npm warn   eslint-plugin-import@"^2.32.0" from eslint-config-next@16.5.3
+npm warn   node_modules/eslint-config-next
+npm warn   1 more (eslint-import-resolver-typescript)
+npm warn
+npm warn Conflicting peer dependency: eslint@9.39.5
+npm warn node_modules/eslint
+npm warn   peer eslint@"^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9" from eslint-plugin-import@2.32.0
+npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-import
+npm warn     eslint-plugin-import@"^2.32.0" from eslint-config-next@16.5.3
+npm warn     node_modules/eslint-config-next
+npm warn     1 more (eslint-import-resolver-typescript)
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: eslint-plugin-jsx-a11y@6.10.2
+npm warn Found: eslint@10.17.0
+npm warn node_modules/eslint
+npm warn   dev eslint@"^10" from the root project
+npm warn   10 more (@eslint-community/eslint-utils, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9" from eslint-plugin-jsx-a11y@6.10.2
+npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-jsx-a11y
+npm warn   eslint-plugin-jsx-a11y@"^6.10.0" from eslint-config-next@16.5.3
+npm warn   node_modules/eslint-config-next
+npm warn
+npm warn Conflicting peer dependency: eslint@9.39.5
+npm warn node_modules/eslint
+npm warn   peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9" from eslint-plugin-jsx-a11y@6.10.2
+npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-jsx-a11y
+npm warn     eslint-plugin-jsx-a11y@"^6.10.0" from eslint-config-next@16.5.3
+npm warn     node_modules/eslint-config-next
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: eslint-plugin-react@7.37.5
+npm warn Found: eslint@10.17.0
+npm warn node_modules/eslint
+npm warn   dev eslint@"^10" from the root project
+npm warn   10 more (@eslint-community/eslint-utils, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7" from eslint-plugin-react@7.37.5
+npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-react
+npm warn   eslint-plugin-react@"^7.37.0" from eslint-config-next@16.5.3
+npm warn   node_modules/eslint-config-next
+npm warn
+npm warn Conflicting peer dependency: eslint@9.39.5
+npm warn node_modules/eslint
+npm warn   peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7" from eslint-plugin-react@7.37.5
+npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-react
+npm warn     eslint-plugin-react@"^7.37.0" from eslint-config-next@16.5.3
+npm warn     node_modules/eslint-config-next
+npm error code EBADENGINE
+npm error engine Unsupported engine
+npm error engine Not compatible with your version of node/npm: cafe-app@0.1.0
+npm error notsup Not compatible with your version of node/npm: cafe-app@0.1.0
+npm error notsup Required: {"node":">=26"}
+npm error notsup Actual:   {"node":"v22.23.5","npm":"11.21.3"}
+npm error A complete log of this run can be found in: /tmp/demo/npm-cache/_logs/2026-12-17T07_15_25_833Z-debug-0.log
+
+== scene 5: port 3000 taken by another program
+(curl: HTTP 200)
+
+$ npm run dev
+
+> cafe-app@0.1.0 dev
+> next dev
+
+⚠ Port 3000 is in use by process 11329, using available port 3001 instead.
+▲ Next.js 16.5.3 (Turbopack)
+- Local:         http://localhost:3001
+- Network:       http://192.0.2.2:3001
+- Environments: .env.local
+✓ Ready in 434ms
+✓ Running next.config.ts took 35ms
+- Cache Components enabled
+- Partial Prefetching enabled
+
+ GET / 200 in 411ms (next.js: 185ms, application-code: 226ms)
+
+
+== scene 5b: same project started twice
+(curl: HTTP 200)
+
+$ npm run dev
+
+> cafe-app@0.1.0 dev
+> next dev
+
+⚠ Port 3000 is in use by process 11329, using available port 3002 instead.
+▲ Next.js 16.5.3 (Turbopack)
+- Local:         http://localhost:3002
+- Network:       http://192.0.2.2:3002
+- Environments: .env.local
+✓ Ready in 386ms
+✓ Running next.config.ts took 48ms
+⨯ Another next dev server is already running.
+
+- Local:        http://localhost:3001
+- PID:          11444
+- Dir:          /Users/kim/practice/cafe-app
+- Log:          .next/dev/logs/next-development.log
+
+You can access the existing server at http://localhost:3001,
+or run kill 11444 to stop it and start a new one.
+
+
+== scene 6: .next is a cache
+
+$ du -sh .next
+62M	.next
+
+$ rm -rf .next
+
+$ ls -a | grep next
+next-env.d.ts
+next.config.ts
+(curl: HTTP 200)
+
+$ npm run dev
+
+> cafe-app@0.1.0 dev
+> next dev
+
+⚠ Port 3000 is in use by process 11329, using available port 3001 instead.
+▲ Next.js 16.5.3 (Turbopack)
+- Local:         http://localhost:3001
+- Network:       http://192.0.2.2:3001
+- Environments: .env.local
+✓ Ready in 354ms
+✓ Running next.config.ts took 37ms
+- Cache Components enabled
+- Partial Prefetching enabled
+
+ GET / 200 in 399ms (next.js: 204ms, application-code: 195ms)
+
+
+$ du -sh .next
+67M	.next

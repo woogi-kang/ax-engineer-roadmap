@@ -1,0 +1,988 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>변경 이력 추적하기 (log, blame)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>section{position:relative;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+[data-pdf="hide"]{visibility:hidden}
+section *{box-sizing:border-box}
+p,h1,h2,h3,ul,ol{margin:0}
+h1{font-size:96px;font-weight:600;line-height:1.1} h2{font-size:64px;font-weight:600;line-height:1.15} h3{font-size:44px;font-weight:600;line-height:1.2} p{font-size:32px;line-height:1.4}
+x-icon,x-shape{display:block;flex:none}
+x-icon svg,x-shape svg{display:block;width:100%;height:100%}
+x-shape[kind=ellipse]{border-radius:50%}
+table{border-collapse:collapse;width:100%}
+td,th{padding:0.35em 0.6em;text-align:left;border-bottom:1px solid #ccc;vertical-align:top}
+aside{display:none}
+.cp-cover{position:absolute;bottom:52px;font:400 20px/1.5 'Noto Sans KR',Arial,sans-serif;letter-spacing:0;white-space:pre;pointer-events:none}
+html,body{margin:0;height:100%;background:#E9E7E1;transition:background .3s;overflow:hidden;font-family:'Noto Sans KR',Arial,sans-serif}
+#pl-stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;overflow:hidden;background:#F6F5F1}
+#pl-stage>section{position:absolute;left:0;top:0;visibility:hidden}
+#pl-stage>section.on{visibility:visible}
+#pl-cp{position:absolute;right:28px;bottom:16px;z-index:40;margin:0;font:400 15px/1.4 'Noto Sans KR',Arial,sans-serif;white-space:nowrap;pointer-events:none;color:rgba(29,35,48,.5)}
+#pl-cp.dark{color:rgba(246,245,241,.5)}
+#pl-cp.off{display:none}
+#pl-cp.chip{padding:2px 10px;border-radius:7px;background:var(--cpbg);right:18px;bottom:14px}
+[data-build-in]{transition:opacity .45s ease,transform .45s ease}
+.pending{opacity:0!important}
+.pending.rise{transform:translateY(40px)!important}
+.pending.pop{transform:scale(.85)!important}
+.hint{position:fixed;top:50%;width:56px;height:56px;margin-top:-28px;padding:0;border:0;border-radius:50%;background:rgba(14,17,23,.6);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity .2s,background .2s}
+.hint svg{display:block;width:24px;height:24px}
+#pl-hl{left:20px}
+#pl-hr{right:20px}
+body.ui .hint{opacity:.7}
+body.ui .hint:hover{opacity:1;background:rgba(14,17,23,.85)}
+#pl-rotate{display:none;position:fixed;left:16px;right:16px;top:16px;padding:12px 16px;border-radius:12px;background:rgba(14,17,23,.88);color:#FFFFFF;font-size:15px;line-height:1.5;text-align:center}
+@media (orientation:portrait) and (max-width:900px){#pl-rotate{display:block}.hint{display:none}}
+#pl-copy{position:fixed;display:none;width:34px;height:34px;padding:0;align-items:center;justify-content:center;border:1px solid #C9CED8;border-radius:8px;background:rgba(255,255,255,.94);color:#4A5263;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);transition:background .15s,color .15s,border-color .15s}
+#pl-copy:hover{background:#FFFFFF;color:#1D2330;border-color:#8C94A4}
+#pl-copy svg{display:block;width:var(--ic,18px);height:var(--ic,18px);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#pl-copy .ok{display:none}
+#pl-copy.done{background:#1F8A4C;border-color:#1F8A4C;color:#FFFFFF}
+#pl-copy.done .cp{display:none}
+#pl-copy.done .ok{display:block}
+#pl-copy[data-tip]:hover::after{content:attr(data-tip);position:absolute;right:0;top:calc(100% + 8px);white-space:nowrap;padding:6px 10px;border-radius:8px;background:#FFFFFF;color:#1D2330;font:500 14px 'Noto Sans KR',Arial,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.25);pointer-events:none}
+#pl-toast{position:fixed;left:50%;top:24px;transform:translateX(-50%);padding:10px 20px;border-radius:10px;background:rgba(14,17,23,.9);color:#FFFFFF;font-size:18px;opacity:0;transition:opacity .2s;pointer-events:none}
+#pl-toast.show{opacity:1}
+#pl-bar{position:fixed;z-index:100;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:6px;border-radius:14px;color:#E6E9EF;font-size:15px;background:rgba(14,17,23,.88);box-shadow:0 4px 18px rgba(0,0,0,.25);opacity:0;transition:opacity .2s}
+body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
+#pl-bar button{position:relative;height:40px;min-width:40px;display:flex;align-items:center;justify-content:center;background:transparent;color:#E6E9EF;border:0;border-radius:10px;padding:0 8px;font:inherit;cursor:pointer}
+#pl-bar button:hover{background:#2C3340}
+#pl-bar button.on{background:#5A3BB8}
+#pl-bar svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#pl-bar .sep{width:1px;height:24px;margin:0 6px;background:#3A4250}
+#pl-count{font-variant-numeric:tabular-nums;white-space:nowrap;padding:0 10px!important}
+#pl-go{display:none;width:64px;height:32px;margin:0 4px;background:#252B36;color:#E6E9EF;border:1px solid #5A6475;border-radius:8px;padding:0 8px;font:inherit;text-align:center}
+#pl-bar.jump #pl-go{display:block}
+#pl-bar.jump #pl-count{display:none}
+#pl-anim .slash{display:none}
+#pl-anim.on .slash{display:inline}
+#pl-bar button[data-tip]:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);white-space:nowrap;padding:6px 10px;border-radius:8px;background:#FFFFFF;color:#1D2330;font-size:14px;font-weight:500;box-shadow:0 2px 8px rgba(0,0,0,.25);pointer-events:none}
+#pl-help{position:fixed;z-index:100;left:50%;bottom:76px;transform:translateX(-50%);display:none;padding:16px 20px;border-radius:12px;background:#FFFFFF;color:#1D2330;font-size:16px;line-height:1.5;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+#pl-help.show{display:block}
+#pl-help table{border-collapse:collapse}
+#pl-help td{padding:4px 10px;border:0}
+#pl-help td:first-child{text-align:right;white-space:nowrap}
+#pl-help kbd{display:inline-block;min-width:26px;padding:1px 7px;border:1px solid #C9CED8;border-bottom-width:2px;border-radius:6px;background:#F6F5F1;font:500 14px 'JetBrains Mono',monospace;text-align:center}
+#pl-help p{margin:10px 0 0;font-size:14px;color:#6A7180}
+#pl-notes{position:fixed;z-index:100;right:92px;bottom:80px;max-height:calc(100vh - 96px);width:min(460px,calc(100vw - 184px));display:none;flex-direction:column;border-radius:14px;background:#FFFFFF;color:#1D2330;box-shadow:0 8px 30px rgba(0,0,0,.3);overflow:hidden}
+#pl-notes.show{display:flex}
+#pl-notes .nin{flex:1;min-height:0;display:flex;flex-direction:column}
+#pl-notes .nh{display:flex;align-items:flex-start;gap:10px;padding:16px 18px 14px;border-bottom:1px solid #ECEAE4;cursor:grab;touch-action:none;user-select:none}
+#pl-notes .grip{flex:none;width:12px;height:20px;margin:1px -2px 0 -6px;fill:#B8BDC7}
+#pl-notes .nh:hover .grip{fill:#6A7180}
+#pl-notes.moving,#pl-notes.moving *{cursor:grabbing!important;user-select:none}
+#pl-notes.moving{box-shadow:0 14px 44px rgba(0,0,0,.38)}
+#pl-notes .rz{position:absolute;z-index:2;touch-action:none}
+#pl-notes .rz[data-d=n]{left:14px;right:14px;top:0;height:7px;cursor:ns-resize}
+#pl-notes .rz[data-d=s]{left:14px;right:14px;bottom:0;height:7px;cursor:ns-resize}
+#pl-notes .rz[data-d=e]{top:14px;bottom:14px;right:0;width:7px;cursor:ew-resize}
+#pl-notes .rz[data-d=w]{top:14px;bottom:14px;left:0;width:7px;cursor:ew-resize}
+#pl-notes .rz[data-d=nw]{left:0;top:0;width:16px;height:16px;cursor:nwse-resize}
+#pl-notes .rz[data-d=ne]{right:0;top:0;width:16px;height:16px;cursor:nesw-resize}
+#pl-notes .rz[data-d=sw]{left:0;bottom:0;width:16px;height:16px;cursor:nesw-resize}
+#pl-notes .rz[data-d=se]{right:0;bottom:0;width:22px;height:22px;cursor:nwse-resize;--g:#B8BDC7;background:linear-gradient(135deg,transparent 40%,var(--g) 40%,var(--g) 47%,transparent 47%,transparent 60%,var(--g) 60%,var(--g) 67%,transparent 67%) 0 0/16px 16px no-repeat}
+#pl-notes .rz[data-d=se]:hover,#pl-notes.moving .rz[data-d=se]{--g:#6A7180}
+#pl-notes .nh-t{flex:1;min-width:0}
+#pl-notes .nh-k{font-size:13px;font-weight:500;color:#6A7180;letter-spacing:.02em}
+#pl-notes .nh-h{margin-top:2px;font-size:19px;font-weight:700;line-height:1.35}
+#pl-notes .nx{flex:none;width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:#6A7180;font-size:22px;line-height:1;cursor:pointer}
+#pl-notes .nx:hover{background:#F0EEE8;color:#1D2330}
+#pl-notes .nb{flex:1;overflow:auto;padding:16px 18px 18px}
+#pl-notes .lead{margin:0 0 14px;padding-left:12px;border-left:4px solid #5A3BB8;font-size:19px;font-weight:700;line-height:1.55;text-wrap:pretty}
+#pl-notes ul{margin:0;padding:0;list-style:none}
+#pl-notes li{position:relative;margin:0 0 10px;padding-left:18px;font-size:17px;line-height:1.65;text-wrap:pretty}
+#pl-notes li::before{content:'';position:absolute;left:3px;top:.72em;width:6px;height:6px;border-radius:50%;background:#B8BDC7}
+#pl-notes code{padding:1px 6px;border-radius:5px;background:#F1EEF9;color:#3F2A8C;font:500 .9em 'JetBrains Mono',monospace;white-space:nowrap}
+#pl-notes .ch{padding:0 6px;border-radius:999px;background:#E8EEFB;color:#2459C9;font-weight:700}
+#pl-notes .meta{margin-top:14px;padding-top:12px;border-top:1px dashed #E1DED6;font-size:14px;line-height:1.6;color:#6A7180}
+#pl-notes .none{font-size:16px;color:#6A7180}
+#pl-notes .nf{display:flex;gap:12px;justify-content:space-between;padding:10px 36px 10px 18px;border-top:1px solid #ECEAE4;background:#FAF9F6;font-size:13px;color:#6A7180}
+#pl-notes .nf b{font-weight:500;color:#1D2330}
+#pl-notes .nf span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pl-notes .nf span:first-child{flex:none;white-space:nowrap}
+@media (max-width:640px){#pl-notes{left:12px;right:12px;width:auto}#pl-notes .rz,#pl-notes .grip{display:none}#pl-notes .nh{cursor:default}#pl-bar button{min-width:34px;padding:0 5px}#pl-bar .sep{margin:0 2px}}
+[data-build-in^="spot"],[data-build-in^="cursor"],[data-build-in^="click"]{visibility:hidden}
+[data-build-in^="draw"]{stroke-dasharray:1;transition:opacity .45s ease,stroke-dashoffset .7s cubic-bezier(.6,0,.3,1)}
+.pending.draw{opacity:1!important;stroke-dashoffset:1}
+.pl-spot{position:absolute;z-index:40;pointer-events:none;border-radius:18px;opacity:0;box-shadow:0 0 0 4px rgba(255,255,255,.92),0 0 0 4000px rgba(10,12,18,.62);transition:left .6s cubic-bezier(.65,0,.35,1),top .6s cubic-bezier(.65,0,.35,1),width .6s cubic-bezier(.65,0,.35,1),height .6s cubic-bezier(.65,0,.35,1),opacity .4s ease}
+.pl-spot.on{opacity:1}
+.pl-cur{position:absolute;z-index:45;width:40px;height:56px;margin:-4px 0 0 -6px;pointer-events:none;opacity:0;transition:left .8s cubic-bezier(.65,0,.35,1),top .8s cubic-bezier(.65,0,.35,1),opacity .3s ease}
+.pl-cur.on{opacity:1}
+.pl-rip{position:absolute;z-index:44;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:5px solid #2459C9;opacity:0;pointer-events:none}
+.pl-rip.go{animation:pl-rip .6s ease-out}
+@keyframes pl-rip{0%{opacity:.9;transform:scale(.4)}100%{opacity:0;transform:scale(3)}}
+#pl-stage [data-pdf="hide"]{visibility:inherit}
+[data-build-in^="lspot"],[data-build-in^="run"],[data-build-in^="zoom"],[data-build-in^="blur"],[data-build-in^="text"],[data-build-in^="pan"],[data-build-in^="kenburns"],[data-build-in^="pulse"],[data-build-in^="grow"],[data-build-in^="shine"],[data-build-in^="shake"]{visibility:hidden}
+[data-build-in^="wipe"]{clip-path:inset(0 0 0 0);transition:opacity .2s ease,clip-path .6s cubic-bezier(.65,0,.35,1)}
+.pending.wipe{opacity:1!important;clip-path:inset(0 100% 0 0)}
+[data-build-in^="slam"]{transition:opacity .25s ease,transform .5s cubic-bezier(.34,1.45,.64,1)}
+.pending.slam{transform:scale(2.2)!important}
+[data-build-in^="slide"]{transition:opacity .3s ease,transform .6s cubic-bezier(.16,1,.3,1)}
+.pending.slide{transform:translate(var(--dx,0px),var(--dy,60px))!important}
+.pending.stagger{opacity:1!important}
+[data-build-in^="stagger"]>*{transition:opacity .35s ease,transform .4s cubic-bezier(.2,.7,.2,1)}
+.pending.stagger>*{opacity:0;transform:translateY(18px)}
+[data-build-in^="mark"]{transition:background-color .45s ease,color .45s ease,text-decoration-color .45s ease,box-shadow .45s ease}
+.pending.mark{opacity:1!important;background-color:transparent!important;color:inherit!important;text-decoration-color:transparent!important;box-shadow:none!important}
+[data-dimgroup]{transition:opacity .45s ease,transform .45s ease,filter .4s ease}
+.pl-dim{filter:grayscale(1) opacity(.38)}
+.pl-blurs>*{transition:opacity .45s ease,transform .45s ease,filter .5s ease}
+.pl-bl{filter:blur(6px) opacity(.5)}
+.pl-veil{position:absolute;z-index:30;pointer-events:none;opacity:.8;transition:left .45s cubic-bezier(.65,0,.35,1),top .45s cubic-bezier(.65,0,.35,1),width .45s cubic-bezier(.65,0,.35,1),height .45s cubic-bezier(.65,0,.35,1),opacity .35s ease}
+.pl-lbar{position:absolute;z-index:31;width:7px;border-radius:4px;background:#2459C9;pointer-events:none;transition:top .45s cubic-bezier(.65,0,.35,1),height .45s cubic-bezier(.65,0,.35,1),left .45s,opacity .35s ease}
+.pl-run{position:absolute;z-index:29;pointer-events:none;border-radius:8px;background:rgba(31,138,76,.17);box-shadow:inset 7px 0 0 #1F8A4C;transition:left .4s cubic-bezier(.65,0,.35,1),top .4s cubic-bezier(.65,0,.35,1),width .4s,height .4s,opacity .3s ease}
+.pl-off{opacity:0!important}</style></head>
+<body>
+<div id="pl-stage">
+<section id="cover" data-transition="fade" style="background:#1D2330;color:#F6F5F1;font-family:'Noto Sans KR', Arial, sans-serif;padding:150px 128px;display:flex;flex-direction:column;justify-content:flex-start;gap:40px;overflow:hidden">
+<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 터미널과 Git 19강</p>
+<h1 data-build-in="slam order 1" style="font-size:100px;font-weight:900;line-height:1.15;color:#F6F5F1">변경 이력 추적하기<br>(log, blame)</h1>
+<p style="font-size:40px;line-height:1.4;color:#BFC6D4">이 가격은 언제, 누가, 왜 바꿨을까?<br>log, blame, show로 PR까지 따라가요</p>
+<div id="cov-term" style="position:absolute;left:128px;top:700px;width:1300px;height:182px;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;background:#262D3A"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/cafe-app $</span> git blame -L 2,2 menu.json</p><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#D8DEE9">dbe17f0e (park 2026-12-08 10:00:00 +0900 2)     "americano": 4300,</p></div>
+<div data-build-in="shine order 2" data-target="cov-term" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
+<aside>팀 레포에서 "이 줄 누가 언제 왜 바꿨지?"를 스스로 찾는 챕터예요. 2강(log), 5강(diff), 6강(그래프), 7강(팀 레포)을 마친 뒤에 봐요. 예제는 kim, lee, park 세 사람이 같이 고치는 우리 카페 레포 cafe-app이고, 메뉴 파일 menu.json의 아메리카노 가격을 따라가요. 표지의 터미널은 오늘이 끝날 때쯤 읽을 수 있게 될 한 줄이에요. 2번 줄 4300원을 park이 12월 8일에 dbe17f0e 커밋으로 바꿨다는 뜻이에요. 출력은 tools/demo.sh가 임시 폴더에 세 사람 이름으로 커밋을 실제로 만들고 git 2.43.0으로 실행한 결과예요.</aside>
+<p class="cp-cover" style="left: 128px; color: rgba(246, 245, 241, 0.55);">© 2026 Woogi Kang (AX Engineer Roadmap) · MIT License
+저작권·라이선스 표시를 유지하면 자유롭게 복제·수정·배포·활용할 수 있어요.</p></section>
+<section id="why" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:44px;width:1000px;font-size:26px;font-weight:700;color:#1D2330">들어가기</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">아메리카노가 언제부터 4300원이었죠?</h2>
+<div id="t-cat" style="position:absolute;left:96px;top:210px;width:710px;height:362px;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div><p style="margin:-4px 0 0 14px;font-family:'Noto Sans KR', Arial, sans-serif;font-size:20px;font-weight:700;line-height:1.2;color:#8A93A3">menu.json</p></div><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/cafe-app $</span> cat menu.json</p><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#D8DEE9">{</p><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#D8DEE9">    "americano": 4300,</p><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#D8DEE9">    "vanilla_latte": 5500,</p><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#D8DEE9">    "latte": 5000</p><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#D8DEE9">}</p></div>
+<svg data-build-in="draw order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#A33131" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M186,368 C244,345 499,347 558,386 C562,421 401,436 284,431 C156,425 150,382 225,356"></path></g></svg>
+<p data-build-in="fade order 1" style="position:absolute;left:96px;top:602px;white-space:nowrap;font-size:32px;font-weight:700;line-height:1.35;color:#A33131;text-align:left;">손님: "어제까지 4500원 아니었어요?"</p>
+<div id="t-log" style="position:absolute;left:838px;top:210px;width:992px;height:521px;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/cafe-app $</span> git log --oneline</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">1c2b140 docs: README 문장 다듬기</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">8fbc9d7 Merge pull request #15 from kim/feature/park-sale</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">dbe17f0 feat: 겨울 할인 아메리카노 4300원</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">79e8147 style: menu.json 들여쓰기 4칸으로</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">d2379c9 docs: README에 영업시간 추가</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">0269725 Merge pull request #12 from kim/feature/lee-price</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">1f8d735 fix: 아메리카노 4500원으로</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">a38ac62 feat: 바닐라라떼 추가</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">de956f1 feat: 메뉴판 첫 버전</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">6b14726 docs: 첫 README</p></div>
+<div data-build-in="spot order 2" data-target="t-log" data-pad="10" data-r="20px" data-dim="0.45" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
+<div data-build-in="spot-off order 3" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
+<p data-build-in="fade order 3" style="position:absolute;left:838px;top:761px;white-space:nowrap;font-size:30px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">커밋 10개 · 어느 것이 이 줄을 바꿨는지 안 보여요</p>
+<p id="caption" data-build-in="rise order 3" style="position:absolute;left:96px;top:900px;width:1728px;font-size:32px;font-weight:700;line-height:1.4;color:#1D2330">2강에서 배운 git log --oneline은 레포 전체 기록이라, 가격 한 줄을 찾기엔 너무 넓어요.</p>
+<aside>레포 전체 기록으로는 가격 한 줄을 바꾼 커밋을 바로 찾기 어려워요. 팀에서 일하면 이런 질문이 자주 와요. 손님이나 팀원이 "아메리카노가 언제부터 4300원이었어요?" 하고 물으면, 누가 언제 왜 바꿨는지 기록으로 답해야 해요. 첫 클릭에 menu.json의 4300을, 둘째 클릭에 2강에서 배운 git log --oneline을 비춰요. 커밋이 10개뿐인데도 README 커밋과 merge 커밋이 섞여서 어느 것인지 한눈에 안 보여요. 수강생에게 "이 목록에서 4300원을 만든 커밋은 어느 것 같아요?" 하고 먼저 물어보세요. 제목에 4300원이 적힌 커밋을 고르겠지만, 커밋 제목은 사람이 쓴 거라 늘 믿을 수는 없어요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.</aside>
+</section>
+<section id="map" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:44px;width:1000px;font-size:26px;font-weight:700;color:#1D2330">들어가기</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">질문이 좁아질수록 쓰는 명령이 달라져요</h2>
+<div id="nd0" style="position:absolute;left:96px;top:250px;width:396px;height:128px;box-sizing:border-box;background:#FFFFFF;border:3px solid #2459C9;border-radius:18px;display:flex;flex-direction:column;justify-content:center;padding:0 26px;gap:4px;box-shadow:0 24px 60px rgba(29,35,48,.14)"><p style="font-size:24px;font-weight:700;color:#2459C9">파일</p><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;color:#1D2330;white-space:nowrap">menu.json</p></div>
+<p style="position:absolute;left:96px;top:410px;width:396px;font-size:30px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">이 파일을 바꾼 커밋은?</p>
+<p style="position:absolute;left:96px;top:464px;width:396px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:24px;font-weight:700;line-height:1.35;color:#2459C9;text-align:left;">git log -- menu.json</p>
+<p style="position:absolute;left:96px;top:506px;white-space:nowrap;font-size:24px;font-weight:700;line-height:1.35;color:#6A7180;text-align:left;">4–6쪽</p>
+<div id="nd1" data-build-in="pop order 2" style="position:absolute;left:540px;top:250px;width:396px;height:128px;box-sizing:border-box;background:#FFFFFF;border:3px solid #1F8A4C;border-radius:18px;display:flex;flex-direction:column;justify-content:center;padding:0 26px;gap:4px;box-shadow:0 24px 60px rgba(29,35,48,.14)"><p style="font-size:24px;font-weight:700;color:#1F8A4C">줄</p><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;color:#1D2330;white-space:nowrap">"americano": 4300</p></div>
+<p data-build-in="fade order 2" style="position:absolute;left:540px;top:410px;width:396px;font-size:30px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">이 줄을 마지막에 바꾼 커밋은?</p>
+<p data-build-in="fade order 2" style="position:absolute;left:540px;top:464px;width:396px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:24px;font-weight:700;line-height:1.35;color:#1F8A4C;text-align:left;">git blame menu.json</p>
+<p data-build-in="fade order 2" style="position:absolute;left:540px;top:506px;white-space:nowrap;font-size:24px;font-weight:700;line-height:1.35;color:#6A7180;text-align:left;">7–9쪽</p>
+<svg data-build-in="draw order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><defs><marker id="ah34740" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F8A4C"></path></marker></defs><path d="M498,314 L528,314" fill="none" stroke="#1F8A4C" stroke-width="5" stroke-linecap="round" marker-end="url(#ah34740)"></path></svg>
+<div id="nd2" data-build-in="pop order 3" style="position:absolute;left:984px;top:250px;width:396px;height:128px;box-sizing:border-box;background:#FFFFFF;border:3px solid #5A3BB8;border-radius:18px;display:flex;flex-direction:column;justify-content:center;padding:0 26px;gap:4px;box-shadow:0 24px 60px rgba(29,35,48,.14)"><p style="font-size:24px;font-weight:700;color:#5A3BB8">커밋</p><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;color:#1D2330;white-space:nowrap">dbe17f0</p></div>
+<p data-build-in="fade order 3" style="position:absolute;left:984px;top:410px;width:396px;font-size:30px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">왜 바꿨지?</p>
+<p data-build-in="fade order 3" style="position:absolute;left:984px;top:464px;width:396px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:24px;font-weight:700;line-height:1.35;color:#5A3BB8;text-align:left;">git show dbe17f0</p>
+<p data-build-in="fade order 3" style="position:absolute;left:984px;top:506px;white-space:nowrap;font-size:24px;font-weight:700;line-height:1.35;color:#6A7180;text-align:left;">10쪽</p>
+<svg data-build-in="draw order 2" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><defs><marker id="ah66100" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5A3BB8"></path></marker></defs><path d="M942,314 L972,314" fill="none" stroke="#5A3BB8" stroke-width="5" stroke-linecap="round" marker-end="url(#ah66100)"></path></svg>
+<div id="nd3" data-build-in="pop order 4" style="position:absolute;left:1428px;top:250px;width:396px;height:128px;box-sizing:border-box;background:#FFFFFF;border:3px solid #5A3BB8;border-radius:18px;display:flex;flex-direction:column;justify-content:center;padding:0 26px;gap:4px;box-shadow:0 24px 60px rgba(29,35,48,.14)"><p style="font-size:24px;font-weight:700;color:#5A3BB8">PR</p><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;color:#1D2330;white-space:nowrap">#15</p></div>
+<p data-build-in="fade order 4" style="position:absolute;left:1428px;top:410px;width:396px;font-size:30px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">어디서 이야기했지?</p>
+<p data-build-in="fade order 4" style="position:absolute;left:1428px;top:464px;width:396px;font-size:24px;font-weight:700;line-height:1.35;color:#5A3BB8;text-align:left;">Merge 줄 · GitHub 검색</p>
+<p data-build-in="fade order 4" style="position:absolute;left:1428px;top:506px;white-space:nowrap;font-size:24px;font-weight:700;line-height:1.35;color:#6A7180;text-align:left;">11–13쪽</p>
+<svg data-build-in="draw order 3" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><defs><marker id="ah68302" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5A3BB8"></path></marker></defs><path d="M1386,314 L1416,314" fill="none" stroke="#5A3BB8" stroke-width="5" stroke-linecap="round" marker-end="url(#ah68302)"></path></svg>
+<div style="position:absolute;left:96px;top:610px;width:1728px;height:2px;background:#DCD8CE"></div>
+<p style="position:absolute;left:96px;top:640px;white-space:nowrap;font-size:26px;font-weight:700;line-height:1.35;color:#6A7180;text-align:left;">이미 배운 것</p>
+<p style="position:absolute;left:96px;top:690px;display:flex;gap:18px;align-items:center;font-size:26px;color:#4A5262"><span style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;color:#1D2330;background:#ECEAE3;border-radius:8px;padding:2px 12px;white-space:nowrap">git log --oneline</span>2강 · 레포 전체 기록&nbsp;&nbsp;<span style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;color:#1D2330;background:#ECEAE3;border-radius:8px;padding:2px 12px;white-space:nowrap">git show 해시</span>5강 · 커밋 하나&nbsp;&nbsp;<span style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;color:#1D2330;background:#ECEAE3;border-radius:8px;padding:2px 12px;white-space:nowrap">git diff</span>5강 · 바뀐 줄</p>
+<p data-build-in="fade order 4" style="position:absolute;left:96px;top:780px;white-space:nowrap;font-size:26px;font-weight:700;line-height:1.35;color:#1F8A4C;text-align:left;">오늘 더하는 것</p>
+<p data-build-in="stagger order 4" data-gap="120" style="position:absolute;left:96px;top:830px;display:flex;gap:18px;align-items:center"><span style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;color:#1F8A4C;background:#ECEAE3;border-radius:8px;padding:2px 12px;white-space:nowrap">-- 파일</span><span style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;color:#1F8A4C;background:#ECEAE3;border-radius:8px;padding:2px 12px;white-space:nowrap">-p</span><span style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;color:#1F8A4C;background:#ECEAE3;border-radius:8px;padding:2px 12px;white-space:nowrap">-S "글자"</span><span style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;color:#1F8A4C;background:#ECEAE3;border-radius:8px;padding:2px 12px;white-space:nowrap">blame</span><span style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;color:#1F8A4C;background:#ECEAE3;border-radius:8px;padding:2px 12px;white-space:nowrap">-L</span><span style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;color:#1F8A4C;background:#ECEAE3;border-radius:8px;padding:2px 12px;white-space:nowrap">-w</span></p>
+<aside>질문을 파일, 줄, 커밋, PR 순서로 좁혀 가면 명령도 하나씩 바뀌어요. 오늘 자료는 이 네 칸을 왼쪽부터 차례로 걸어가요. 파일 단위로는 git log에 파일 이름을 붙이고, 줄 단위로는 git blame을 써요. 커밋을 찾으면 5강에서 배운 git show로 메시지 본문을 읽어 이유를 찾고, 마지막으로 그 커밋이 들어온 PR을 찾아 리뷰 대화까지 봐요. 아래 줄은 2강과 5강에서 이미 배운 명령과 오늘 새로 더하는 옵션이에요. 새로 배우는 것은 옵션 몇 개뿐이라는 점을 짚어 주세요. 6강의 Git Graph에서 커밋을 눌러 본 것도 같은 기록을 보는 다른 창이에요. 그림은 설명을 위해 그렸어요.</aside>
+</section>
+<section id="file-log" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:44px;width:1000px;font-size:26px;font-weight:700;color:#2459C9">1. 파일의 기록</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">파일 이름을 붙이면 그 파일을 바꾼 커밋만 나와요</h2>
+<div id="t-all" style="position:absolute;left:96px;top:200px;width:870px;height:488px;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div><p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/cafe-app $</span> git log --oneline</p><p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:#D8DEE9">1c2b140 docs: README 문장 다듬기</p><p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:#D8DEE9">8fbc9d7 Merge pull request #15 from kim/feature/park-sale</p><p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:#D8DEE9;margin:0 -14px;padding:0 14px"><span data-build-in="mark order 1" style="display:block;color:#F2C46D;font-weight:700;background:rgba(242,196,109,.16);margin:0 -14px;padding:0 14px">dbe17f0 feat: 겨울 할인 아메리카노 4300원</span></p><p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:#D8DEE9;margin:0 -14px;padding:0 14px"><span data-build-in="mark order 1" style="display:block;color:#F2C46D;font-weight:700;background:rgba(242,196,109,.16);margin:0 -14px;padding:0 14px">79e8147 style: menu.json 들여쓰기 4칸으로</span></p><p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:#D8DEE9">d2379c9 docs: README에 영업시간 추가</p><p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:#D8DEE9">0269725 Merge pull request #12 from kim/feature/lee-price</p><p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:#D8DEE9;margin:0 -14px;padding:0 14px"><span data-build-in="mark order 1" style="display:block;color:#F2C46D;font-weight:700;background:rgba(242,196,109,.16);margin:0 -14px;padding:0 14px">1f8d735 fix: 아메리카노 4500원으로</span></p><p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:#D8DEE9;margin:0 -14px;padding:0 14px"><span data-build-in="mark order 1" style="display:block;color:#F2C46D;font-weight:700;background:rgba(242,196,109,.16);margin:0 -14px;padding:0 14px">a38ac62 feat: 바닐라라떼 추가</span></p><p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:#D8DEE9;margin:0 -14px;padding:0 14px"><span data-build-in="mark order 1" style="display:block;color:#F2C46D;font-weight:700;background:rgba(242,196,109,.16);margin:0 -14px;padding:0 14px">de956f1 feat: 메뉴판 첫 버전</span></p><p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:#D8DEE9">6b14726 docs: 첫 README</p></div>
+<div id="t-file" data-build-in="slide order 2" data-dx="300" data-dy="0" style="position:absolute;left:954px;top:430px;width:904px;height:326px;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;box-shadow:0 14px 36px rgba(29,35,48,.32);"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/cafe-app $</span> git log --oneline -- menu.json</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">dbe17f0 feat: 겨울 할인 아메리카노 4300원</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">79e8147 style: menu.json 들여쓰기 4칸으로</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">1f8d735 fix: 아메리카노 4500원으로</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">a38ac62 feat: 바닐라라떼 추가</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">de956f1 feat: 메뉴판 첫 버전</p></div>
+<p data-build-in="fade order 1" style="position:absolute;left:1010px;top:220px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#B26A00;text-align:left;">노란 줄 · menu.json을 바꾼 커밋</p>
+<p data-build-in="fade order 1" data-delay="200" style="position:absolute;left:1010px;top:264px;white-space:nowrap;font-size:26px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">Merge 줄과 README 커밋은 빠져요</p>
+<svg data-build-in="draw order 3" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#2459C9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M1626,533 L1690,536 1754,531 1818,536"></path></g></svg>
+<p data-build-in="fade order 3" style="position:absolute;left:1586px;top:378px;white-space:nowrap;font-size:30px;font-weight:700;line-height:1.35;color:#2459C9;text-align:left;">-- 뒤는 파일 이름</p>
+<p id="caption" data-build-in="rise order 2" style="position:absolute;left:96px;top:796px;width:1728px;font-size:30px;font-weight:700;line-height:1.4;color:#1D2330">파일 이름만 붙였는데 10개가 5개로 줄었어요.</p>
+<div id="why" data-build-in="rise order 3" style="position:absolute;left:96px;top:976px;max-width:1480px;height:60px;box-sizing:border-box;display:flex;flex-direction:row;align-items:center;gap:18px;padding:0 26px;border-radius:12px;background:#EAF0FB;border:2px solid #B7C8EE"><p style="flex:none;font-size:24px;font-weight:900;color:#2459C9;white-space:nowrap">왜 이렇게 쓰나요?</p><p style="font-size:24px;line-height:1.3;color:#1D2330;white-space:nowrap">-- 뒤는 파일 이름이라고 못 박아요. 이름이 틀려도 커밋으로 착각하지 않아요.</p></div>
+<div id="progress" style="position:absolute;right:96px;top:42px;display:flex;flex-direction:row;gap:28px;font-size:22px;font-weight:700;line-height:30px;white-space:nowrap"><span style="display:flex;align-items:center;gap:8px;color:#2459C9"><span style="width:30px;height:30px;border-radius:50%;background:#2459C9;color:#FFFFFF;font-size:18px;font-weight:900;line-height:30px;text-align:center">1</span>파일</span><span style="display:flex;align-items:center;gap:8px;color:#B4B0A6"><span style="width:30px;height:30px;border-radius:50%;background:#E4E0D6;color:#8E8A80;font-size:18px;font-weight:900;line-height:30px;text-align:center">2</span>줄</span><span style="display:flex;align-items:center;gap:8px;color:#B4B0A6"><span style="width:30px;height:30px;border-radius:50%;background:#E4E0D6;color:#8E8A80;font-size:18px;font-weight:900;line-height:30px;text-align:center">3</span>커밋과 PR</span><span style="display:flex;align-items:center;gap:8px;color:#B4B0A6"><span style="width:30px;height:30px;border-radius:50%;background:#E4E0D6;color:#8E8A80;font-size:18px;font-weight:900;line-height:30px;text-align:center">4</span>함정과 상황</span></div>
+<aside>git log 뒤에 -- 와 파일 이름을 붙이면 그 파일을 바꾼 커밋만 나와요. 왼쪽은 2강에서 본 레포 전체 기록이고, 첫 클릭에 menu.json을 바꾼 다섯 줄이 노랗게 칠해져요. 둘째 클릭에 같은 명령에 -- menu.json만 붙인 결과가 들어와요. 바꾼 것은 파일 이름 하나뿐이고, 노란 다섯 줄만 그대로 남았어요. README만 고친 커밋은 menu.json을 안 건드려서 빠져요. merge 커밋은 두 갈래를 합치기만 하고 menu.json 내용을 새로 만들지 않아서 기본으로 빠져요. 빼기 두 개(--)는 "여기부터는 파일 이름"이라는 표시예요. 빼도 대개 동작하지만, 파일 이름이 틀렸을 때 차이가 나요. 14쪽에서 봐요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.</aside>
+</section>
+<section id="file-patch" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:44px;width:1000px;font-size:26px;font-weight:700;color:#2459C9">1. 파일의 기록</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">-p를 붙이면 바뀐 줄까지 같이 나와요</h2>
+<div id="t-patch" style="position:absolute;left:96px;top:196px;width:1100px;height:677px;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/cafe-app $</span> git log -p -- menu.json</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#F2C46D">commit dbe17f0e875a484f022612c7d23248a43c9b3108</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">Author: park &lt;park@example.com&gt;</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">Date:   Tue Dec 8 10:00:00 2026 +0900</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">&nbsp;</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">    feat: 겨울 할인 아메리카노 4300원</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">    </p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">    12월 31일까지만 할인해요. 1월 1일에 4500원으로 돌려요.</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">&nbsp;</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">@@ -1,5 +1,5 @@</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9"> {</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">-    "americano": 4500,</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">+    "americano": 4300,</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#8A93A3">…</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9"><span style="background:#D8DEE9;color:#1B2029;padding:0 6px">:</span></p></div>
+<div data-build-in="lspot order 1" data-ly="342" data-lh="78" data-bg="#1B2029" data-bar="#2459C9" style="position:absolute;left:96px;top:196px;width:1100px;height:677px"></div>
+<svg data-build-in="draw order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#2459C9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M1236,381 L1166,381"></path></g></svg><svg data-build-in="fade order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><circle cx="1166" cy="381" r="7" fill="#2459C9"></circle></svg>
+<p data-build-in="fade order 1" data-dimgroup="pt" style="position:absolute;left:1250px;top:360px;white-space:nowrap;font-size:30px;font-weight:700;line-height:1.35;color:#2459C9;text-align:left;">누가 · 언제</p>
+<div data-build-in="lspot order 2" data-ly="537" data-lh="39" data-bg="#1B2029" data-bar="#B26A00" style="position:absolute;left:96px;top:196px;width:1100px;height:677px"></div>
+<svg data-build-in="draw order 2" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#B26A00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M1236,556 L1166,556"></path></g></svg><svg data-build-in="fade order 2" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><circle cx="1166" cy="556" r="7" fill="#B26A00"></circle></svg>
+<p data-build-in="fade order 2" data-dimgroup="pt" style="position:absolute;left:1250px;top:535px;white-space:nowrap;font-size:30px;font-weight:700;line-height:1.35;color:#B26A00;text-align:left;">왜 · 메시지 본문</p>
+<div data-build-in="lspot order 3" data-ly="693" data-lh="78" data-bg="#1B2029" data-bar="#1F8A4C" style="position:absolute;left:96px;top:196px;width:1100px;height:677px"></div>
+<svg data-build-in="draw order 3" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#1F8A4C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M1236,732 L1166,732"></path></g></svg><svg data-build-in="fade order 3" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><circle cx="1166" cy="732" r="7" fill="#1F8A4C"></circle></svg>
+<p data-build-in="fade order 3" data-dimgroup="pt" style="position:absolute;left:1250px;top:711px;white-space:nowrap;font-size:30px;font-weight:700;line-height:1.35;color:#1F8A4C;text-align:left;">무엇을 · 5강에서 본 - +</p>
+<div data-build-in="lspot-off order 4" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
+<svg data-build-in="draw order 4" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#A33131" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M95,807 C110,783 177,785 192,825 C193,861 151,876 121,871 C87,865 86,821 105,794"></path></g></svg>
+<div data-build-in="stagger order 4" data-gap="160" style="position:absolute;left:1250px;top:792px;display:flex;flex-direction:row;align-items:center;gap:12px"><span style="display:inline-block;font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:700;line-height:1.2;color:#1D2330;background:#FFFFFF;border:2px solid #C9CED8;border-bottom-width:6px;border-radius:12px;padding:8px 18px">q</span></div>
+<p data-build-in="fade order 4" data-delay="200" style="position:absolute;left:1340px;top:802px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#A33131;text-align:left;">나가기 · Space는 다음 쪽</p>
+<p data-build-in="fade order 4" data-delay="300" style="position:absolute;left:1250px;top:866px;width:560px;font-size:24px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">맨 아래 : 은 아래가 더 있다는 뜻이에요.<br>터미널 환경 번외 31쪽, 5강과 같은 화면이에요.</p>
+<div id="why" data-build-in="rise order 4" style="position:absolute;left:96px;top:976px;max-width:1480px;height:60px;box-sizing:border-box;display:flex;flex-direction:row;align-items:center;gap:18px;padding:0 26px;border-radius:12px;background:#EAF0FB;border:2px solid #B7C8EE"><p style="flex:none;font-size:24px;font-weight:900;color:#2459C9;white-space:nowrap">왜 이렇게 쓰나요?</p><p style="font-size:24px;line-height:1.3;color:#1D2330;white-space:nowrap">커밋마다 git show를 따로 치지 않고, 바뀐 줄을 한 번에 훑어요.</p></div>
+<aside>-p(patch)를 붙이면 커밋마다 누가, 언제, 왜, 무엇을 바꿨는지 한 화면에 이어서 나와요. 커밋 목록을 보고 git show를 하나씩 치던 일을 한 번에 해요. 첫 클릭은 Author와 Date, 둘째 클릭은 메시지 본문, 셋째 클릭은 5강에서 배운 diff예요. 빼기 줄이 지운 4500, 더하기 줄이 넣은 4300이에요. 출력이 길어서 수강생 화면에서는 pager가 열리고 맨 아래에 콜론(:)만 보여요. 멈춘 게 아니에요. Space로 다음 쪽, q로 나와요. 5강의 pager 장, 그리고 터미널 환경에 적응하기 번외 31쪽(설명서 화면이 열리면 q로 나와요)과 같은 화면이에요. 출력은 tools/demo.sh에서 GIT_PAGER=cat으로 실제로 실행한 결과이고, 첫 커밋만 남기고 diff 머리 줄(diff --git, index, ---, +++)과 뒤쪽 커밋은 줄였어요. 맨 아래 콜론은 pager 화면을 그린 거예요.</aside>
+</section>
+<section id="pickaxe" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:44px;width:1000px;font-size:26px;font-weight:700;color:#2459C9">1. 파일의 기록</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">-S는 그 글자가 생기거나 사라진 커밋을 찾아요</h2>
+<div id="t-pick" style="position:absolute;left:96px;top:200px;width:1080px;height:245px;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div><p style="height:51px;font-size:34px;line-height:51px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/cafe-app $</span> git log -S "4500" --oneline</p><p style="height:51px;font-size:34px;line-height:51px;white-space:pre;color:#D8DEE9">dbe17f0 feat: 겨울 할인 아메리카노 4300원</p><p style="height:51px;font-size:34px;line-height:51px;white-space:pre;color:#D8DEE9">1f8d735 fix: 아메리카노 4500원으로</p></div>
+<svg data-build-in="draw order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#2459C9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M728,315 L788,318 848,313 908,318"></path></g></svg>
+<p data-build-in="fade order 1" style="position:absolute;left:1240px;top:272px;white-space:nowrap;font-size:30px;font-weight:700;line-height:1.35;color:#2459C9;text-align:left;">"4500" 글자를 찾아요</p>
+<div style="position:absolute;left:96px;top:686px;width:1728px;height:4px;background:#CFCABF"></div>
+<div style="position:absolute;left:136px;top:674px;width:28px;height:28px;border-radius:50%;background:#CFCABF;border:4px solid #F6F5F1"></div>
+<p style="position:absolute;left:136px;top:580px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;line-height:1.35;color:#6A7180;text-align:left;">"americano": 4000</p>
+<p style="position:absolute;left:136px;top:730px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;line-height:1.35;color:#2459C9;text-align:left;">de956f1</p>
+<p style="position:absolute;left:136px;top:774px;white-space:nowrap;font-size:24px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">kim · 12-01 · 메뉴판 첫 버전</p>
+<div style="position:absolute;left:540px;top:674px;width:28px;height:28px;border-radius:50%;background:#2459C9;border:4px solid #F6F5F1"></div>
+<p style="position:absolute;left:540px;top:580px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">"americano": 4500</p>
+<p style="position:absolute;left:540px;top:730px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;line-height:1.35;color:#1F8A4C;text-align:left;">1f8d735</p>
+<p style="position:absolute;left:540px;top:774px;white-space:nowrap;font-size:24px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">lee · 12-03 · 4500원으로</p>
+<p data-build-in="fade order 2" style="position:absolute;left:540px;top:824px;font-family:'Noto Sans KR', Arial, sans-serif;font-size:24px;font-weight:700;line-height:1.35;color:#FFFFFF;background:#2459C9;border-radius:8px;padding:4px 14px;white-space:nowrap">생김</p>
+<div style="position:absolute;left:984px;top:674px;width:28px;height:28px;border-radius:50%;background:#CFCABF;border:4px solid #F6F5F1"></div>
+<p style="position:absolute;left:984px;top:580px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;line-height:1.35;color:#6A7180;text-align:left;">"americano": 4500</p>
+<p style="position:absolute;left:984px;top:730px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;line-height:1.35;color:#B26A00;text-align:left;">79e8147</p>
+<p style="position:absolute;left:984px;top:774px;white-space:nowrap;font-size:24px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">park · 12-05 · 들여쓰기만</p>
+<div style="position:absolute;left:1428px;top:674px;width:28px;height:28px;border-radius:50%;background:#2459C9;border:4px solid #F6F5F1"></div>
+<p style="position:absolute;left:1428px;top:580px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">"americano": 4300</p>
+<p style="position:absolute;left:1428px;top:730px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;line-height:1.35;color:#B26A00;text-align:left;">dbe17f0</p>
+<p style="position:absolute;left:1428px;top:774px;white-space:nowrap;font-size:24px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">park · 12-08 · 겨울 할인</p>
+<p data-build-in="fade order 3" style="position:absolute;left:1428px;top:824px;font-family:'Noto Sans KR', Arial, sans-serif;font-size:24px;font-weight:700;line-height:1.35;color:#FFFFFF;background:#A33131;border-radius:8px;padding:4px 14px;white-space:nowrap">사라짐</p>
+<svg data-build-in="draw order 2" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#2459C9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M754,395 C794,395 802,414 802,574"></path></g></svg>
+<svg data-build-in="draw order 3" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#A33131" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M876,344 C1283,344 1690,414 1690,574"></path></g></svg>
+<p data-build-in="fade order 4" style="position:absolute;left:984px;top:824px;white-space:nowrap;font-size:24px;font-weight:700;line-height:1.35;color:#6A7180;text-align:left;">4500이 그대로라 안 나와요</p>
+<div id="why" data-build-in="rise order 4" style="position:absolute;left:96px;top:976px;max-width:1480px;height:60px;box-sizing:border-box;display:flex;flex-direction:row;align-items:center;gap:18px;padding:0 26px;border-radius:12px;background:#EAF0FB;border:2px solid #B7C8EE"><p style="flex:none;font-size:24px;font-weight:900;color:#2459C9;white-space:nowrap">왜 이렇게 쓰나요?</p><p style="font-size:24px;line-height:1.3;color:#1D2330;white-space:nowrap">가격처럼 찾을 글자가 분명하면 커밋을 하나씩 열어 보지 않아도 돼요.</p></div>
+<aside>-S "4500"은 4500이라는 글자가 새로 생기거나 사라진 커밋만 골라요. 결과는 두 줄이고, 아래로 갈수록 오래된 커밋이에요. 둘째 클릭은 lee의 1f8d735, 4500이 처음 생긴 커밋이에요. 셋째 클릭은 park의 dbe17f0, 4500이 사라지고 4300이 들어온 커밋이에요. 가운데 79e8147은 들여쓰기만 바꿨어요. 4500이 적힌 줄을 고쳤지만 4500이 나온 횟수는 그대로라서 -S에 안 걸려요. 이 차이를 수강생에게 먼저 물어봐도 좋아요. 따옴표는 띄어쓰기가 든 글자를 찾을 때 꼭 필요하고, 4500처럼 붙은 글자는 없어도 결과가 같아요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요. 아래 시간 줄은 git log -p로 본 값을 그림으로 옮겼어요.</aside>
+</section>
+<section id="blame" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:44px;width:1000px;font-size:26px;font-weight:700;color:#1F8A4C">2. 한 줄의 마지막 손</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">git blame은 줄마다 마지막으로 바꾼 커밋을 보여 줘요</h2>
+<div id="t-blame" style="position:absolute;left:96px;top:220px;width:1330px;height:362px;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/cafe-app $</span> git blame menu.json</p><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#D8DEE9">de956f12 (kim  2026-12-01 10:00:00 +0900 1) {</p><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#D8DEE9">dbe17f0e (park 2026-12-08 10:00:00 +0900 2)     "americano": 4300,</p><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#D8DEE9">79e81471 (park 2026-12-05 18:00:00 +0900 3)     "vanilla_latte": 5500,</p><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#D8DEE9">79e81471 (park 2026-12-05 18:00:00 +0900 4)     "latte": 5000</p><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#D8DEE9">de956f12 (kim  2026-12-01 10:00:00 +0900 5) }</p></div>
+<div data-build-in="fade order 1" style="position:absolute;left:128px;top:600px;width:144px;height:5px;background:#5A3BB8"></div>
+<p data-build-in="fade order 1" data-dimgroup="bc" style="position:absolute;left:128px;top:616px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#5A3BB8;text-align:left;">해시 8자리</p>
+<div data-build-in="fade order 2" style="position:absolute;left:308px;top:600px;width:432px;height:5px;background:#B26A00"></div>
+<p data-build-in="fade order 2" data-dimgroup="bc" style="position:absolute;left:308px;top:616px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#B26A00;text-align:left;">누가 · 언제</p>
+<div data-build-in="fade order 3" style="position:absolute;left:866px;top:600px;width:18px;height:5px;background:#2459C9"></div>
+<p data-build-in="fade order 3" data-dimgroup="bc" style="position:absolute;left:866px;top:616px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#2459C9;text-align:left;">줄</p>
+<div data-build-in="fade order 3" style="position:absolute;left:992px;top:600px;width:324px;height:5px;background:#1F8A4C"></div>
+<p data-build-in="fade order 3" data-dimgroup="bc" style="position:absolute;left:992px;top:616px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#1F8A4C;text-align:left;">지금 내용</p>
+<div data-build-in="lspot order 4" data-ly="378" data-lh="45" data-bg="#1B2029" data-bar="#B26A00" style="position:absolute;left:96px;top:220px;width:1330px;height:362px"></div>
+<p data-build-in="fade order 4" style="position:absolute;left:1470px;top:380px;width:350px;font-size:30px;font-weight:700;line-height:1.35;color:#B26A00;text-align:left;">2번 줄 4300은<br>park이 12월 8일에</p>
+<p id="caption" data-build-in="rise order 4" style="position:absolute;left:96px;top:740px;width:1728px;font-size:30px;font-weight:700;line-height:1.4;color:#4A5262">log --oneline은 7자리, blame은 8자리예요. 앞부분이 같으면 같은 커밋이에요.</p>
+<div id="why" data-build-in="rise order 4" style="position:absolute;left:96px;top:976px;max-width:1480px;height:60px;box-sizing:border-box;display:flex;flex-direction:row;align-items:center;gap:18px;padding:0 26px;border-radius:12px;background:#EAF0FB;border:2px solid #B7C8EE"><p style="flex:none;font-size:24px;font-weight:900;color:#2459C9;white-space:nowrap">왜 이렇게 쓰나요?</p><p style="font-size:24px;line-height:1.3;color:#1D2330;white-space:nowrap">줄 하나에서 출발해요. 커밋 목록을 위에서부터 뒤지지 않아도 돼요.</p></div>
+<div id="progress" style="position:absolute;right:96px;top:42px;display:flex;flex-direction:row;gap:28px;font-size:22px;font-weight:700;line-height:30px;white-space:nowrap"><span style="display:flex;align-items:center;gap:8px;color:#B4B0A6"><span style="width:30px;height:30px;border-radius:50%;background:#E4E0D6;color:#8E8A80;font-size:18px;font-weight:900;line-height:30px;text-align:center">1</span>파일</span><span style="display:flex;align-items:center;gap:8px;color:#1F8A4C"><span style="width:30px;height:30px;border-radius:50%;background:#1F8A4C;color:#FFFFFF;font-size:18px;font-weight:900;line-height:30px;text-align:center">2</span>줄</span><span style="display:flex;align-items:center;gap:8px;color:#B4B0A6"><span style="width:30px;height:30px;border-radius:50%;background:#E4E0D6;color:#8E8A80;font-size:18px;font-weight:900;line-height:30px;text-align:center">3</span>커밋과 PR</span><span style="display:flex;align-items:center;gap:8px;color:#B4B0A6"><span style="width:30px;height:30px;border-radius:50%;background:#E4E0D6;color:#8E8A80;font-size:18px;font-weight:900;line-height:30px;text-align:center">4</span>함정과 상황</span></div>
+<aside>git blame 파일은 줄마다 그 줄을 마지막으로 바꾼 커밋, 사람, 시각을 붙여 보여 줘요. blame은 "탓하다"라는 뜻이지만 사람을 탓하려는 게 아니라 물어볼 사람을 찾는 명령이에요. 왼쪽부터 커밋 해시 앞 8자리, 이름, 날짜와 시각, 줄 번호, 지금 내용이에요. log --oneline은 7자리, 6강의 Git Graph는 8자리였죠. 앞부분이 같으면 같은 커밋이에요. 넷째 클릭에 americano 줄을 비춰요. 4300은 park이 12월 8일에 dbe17f0e로 바꿨어요. 그런데 3번, 4번 줄도 park이에요. 라떼 가격은 kim이 처음 적었는데 왜 park일까요? 다음다음 장의 질문으로 남겨 두세요. blame도 화면보다 길면 pager가 열려요. q로 나와요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.</aside>
+</section>
+<section id="blame-L" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:44px;width:1000px;font-size:26px;font-weight:700;color:#1F8A4C">2. 한 줄의 마지막 손</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">-L 2,2로 보고 싶은 줄만 잘라 봐요</h2>
+<div id="editor" style="position:absolute;left:96px;top:200px;width:700px;height:338px;background:#FFFFFF;border-radius:16px;box-shadow:0 24px 60px rgba(29,35,48,.14);overflow:hidden"><p style="position:absolute;left:0;top:0;width:700px;height:52px;background:#ECEAE3;font-size:22px;font-weight:700;line-height:52px;color:#4A5262;padding-left:24px;box-sizing:border-box">menu.json · VS Code</p><p style="position:absolute;left:0;top:70px;width:60px;text-align:right;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;line-height:50px;color:#9AA0AC">1</p><p style="position:absolute;left:90px;top:70px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;line-height:50px;color:#1D2330;white-space:pre">{</p><p style="position:absolute;left:0;top:120px;width:60px;text-align:right;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;line-height:50px;color:#9AA0AC">2</p><p style="position:absolute;left:90px;top:120px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;line-height:50px;color:#1D2330;white-space:pre">    "americano": 4300,</p><p style="position:absolute;left:0;top:170px;width:60px;text-align:right;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;line-height:50px;color:#9AA0AC">3</p><p style="position:absolute;left:90px;top:170px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;line-height:50px;color:#1D2330;white-space:pre">    "vanilla_latte": 5500,</p><p style="position:absolute;left:0;top:220px;width:60px;text-align:right;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;line-height:50px;color:#9AA0AC">4</p><p style="position:absolute;left:90px;top:220px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;line-height:50px;color:#1D2330;white-space:pre">    "latte": 5000</p><p style="position:absolute;left:0;top:270px;width:60px;text-align:right;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;line-height:50px;color:#9AA0AC">5</p><p style="position:absolute;left:90px;top:270px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;line-height:50px;color:#1D2330;white-space:pre">}</p></div>
+<svg data-build-in="draw order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#1F8A4C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="166" y="320" width="610" height="50" rx="8"></rect></g></svg>
+<svg data-build-in="draw order 2" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#2459C9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="166" y="320" width="610" height="100" rx="8"></rect></g></svg>
+<p style="position:absolute;left:836px;top:270px;width:380px;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">왼쪽 줄 번호를<br>그대로 적어요</p>
+<div id="t-L" style="position:absolute;left:96px;top:580px;width:1270px;height:302px;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div><p style="height:42px;font-size:28px;line-height:42px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/cafe-app $</span> git blame -L 2,2 menu.json</p><p style="height:42px;font-size:28px;line-height:42px;white-space:pre;color:#D8DEE9">dbe17f0e (park 2026-12-08 10:00:00 +0900 2)     "americano": 4300,</p><p style="height:42px;font-size:28px;line-height:42px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/cafe-app $</span> git blame -L 2,3 menu.json</p><p style="height:42px;font-size:28px;line-height:42px;white-space:pre;color:#D8DEE9">dbe17f0e (park 2026-12-08 10:00:00 +0900 2)     "americano": 4300,</p><p style="height:42px;font-size:28px;line-height:42px;white-space:pre;color:#D8DEE9">79e81471 (park 2026-12-05 18:00:00 +0900 3)     "vanilla_latte": 5500,</p></div>
+<div data-build-in="run order 1" style="position:absolute;left:108px;top:648px;width:1246px;height:84px"></div>
+<div data-build-in="run order 2" style="position:absolute;left:108px;top:732px;width:1246px;height:126px"></div>
+<div data-build-in="run-off order 3" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
+<p data-build-in="fade order 1" style="position:absolute;left:1402px;top:650px;white-space:nowrap;font-size:30px;font-weight:700;line-height:1.35;color:#1F8A4C;text-align:left;">-L 2,2 · 2번 줄만</p>
+<p data-build-in="fade order 2" style="position:absolute;left:1402px;top:734px;white-space:nowrap;font-size:30px;font-weight:700;line-height:1.35;color:#2459C9;text-align:left;">-L 2,3 · 2번부터 3번까지</p>
+<p data-build-in="fade order 2" data-delay="200" style="position:absolute;left:1402px;top:784px;white-space:nowrap;font-size:26px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">시작,끝 · 쉼표 뒤에 띄어쓰기 없이</p>
+<div id="why" data-build-in="rise order 3" style="position:absolute;left:96px;top:976px;max-width:1480px;height:60px;box-sizing:border-box;display:flex;flex-direction:row;align-items:center;gap:18px;padding:0 26px;border-radius:12px;background:#EAF0FB;border:2px solid #B7C8EE"><p style="flex:none;font-size:24px;font-weight:900;color:#2459C9;white-space:nowrap">왜 이렇게 쓰나요?</p><p style="font-size:24px;line-height:1.3;color:#1D2330;white-space:nowrap">긴 파일에서 보고 싶은 줄만 남겨요. 번호는 VS Code 왼쪽 줄 번호예요.</p></div>
+<aside>-L 시작,끝을 붙이면 그 줄 범위만 blame해요. 파일이 수백 줄이면 blame 전체는 pager로 길게 열리니, 궁금한 줄 번호를 VS Code 왼쪽에서 보고 그대로 적어요. 첫 클릭은 2번 줄만, 둘째 클릭은 2번부터 3번까지예요. 시작과 끝이 같으면 한 줄이에요. 쉼표 뒤에 띄어쓰기를 넣지 않아요. 줄 번호는 지금 내 파일 기준이라 VS Code의 번호와 같아요. 고치고 아직 커밋하지 않은 줄은 Not Committed Yet으로 나와요. VS Code 창은 그림으로 그렸고, 터미널 출력은 tools/demo.sh에서 실제로 실행한 결과예요.</aside>
+</section>
+<section id="blame-w" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:44px;width:1000px;font-size:26px;font-weight:700;color:#1F8A4C">2. 한 줄의 마지막 손</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">들여쓰기만 바꾼 커밋이 줄을 가져가면 -w로 건너뛰어요</h2>
+<div id="t-nw" style="position:absolute;left:96px;top:196px;width:1200px;height:326px;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/cafe-app $</span> git blame menu.json</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">de956f12 (kim  2026-12-01 10:00:00 +0900 1) {</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">dbe17f0e (park 2026-12-08 10:00:00 +0900 2)     "americano": 4300,</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">79e81471 (park 2026-12-05 18:00:00 +0900 3)     "vanilla_latte": 5500,</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">79e81471 (park 2026-12-05 18:00:00 +0900 4)     "latte": 5000</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">de956f12 (kim  2026-12-01 10:00:00 +0900 5) }</p></div>
+<svg data-build-in="draw order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#A33131" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="114" y="381" width="1164" height="78" rx="8"></rect></g></svg>
+<svg data-build-in="draw order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#A33131" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M1332,420 L1286,420"></path></g></svg><svg data-build-in="fade order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><circle cx="1286" cy="420" r="7" fill="#A33131"></circle></svg>
+<p data-build-in="fade order 1" style="position:absolute;left:1344px;top:361px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#A33131;text-align:left;">79e8147 · park · 12월 5일</p>
+<p data-build-in="fade order 1" style="position:absolute;left:1344px;top:405px;white-space:nowrap;font-size:26px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">style: 들여쓰기 4칸으로</p>
+<div id="t-w" data-build-in="rise order 2" style="position:absolute;left:96px;top:562px;width:1200px;height:326px;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/cafe-app $</span> git blame -w menu.json</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">de956f12 (kim  2026-12-01 10:00:00 +0900 1) {</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">dbe17f0e (park 2026-12-08 10:00:00 +0900 2)     "americano": 4300,</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9"><span data-build-in="mark order 3" style="background:rgba(31,138,76,0.55);color:#FFFFFF;border-radius:4px">a38ac62c</span> (park 2026-12-02 11:00:00 +0900 3)     "vanilla_latte": 5500,</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9"><span data-build-in="mark order 3" style="background:rgba(31,138,76,0.55);color:#FFFFFF;border-radius:4px">de956f12</span> (kim  2026-12-01 10:00:00 +0900 4)     "latte": 5000</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">de956f12 (kim  2026-12-01 10:00:00 +0900 5) }</p></div>
+<svg data-build-in="draw order 2" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#1F8A4C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M640,665 L656,668 672,663"></path></g></svg>
+<p data-build-in="fade order 2" style="position:absolute;left:1344px;top:624px;white-space:nowrap;font-size:30px;font-weight:700;line-height:1.35;color:#1F8A4C;text-align:left;">-w · 공백 변화는 못 본 척</p>
+<svg data-build-in="draw order 3" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#1F8A4C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M1332,786 L1286,786"></path></g></svg><svg data-build-in="fade order 3" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><circle cx="1286" cy="786" r="7" fill="#1F8A4C"></circle></svg>
+<p data-build-in="fade order 3" style="position:absolute;left:1344px;top:727px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#1F8A4C;text-align:left;">바닐라라떼 · park 12월 2일</p>
+<p data-build-in="fade order 3" style="position:absolute;left:1344px;top:771px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#1F8A4C;text-align:left;">라떼 5000 · kim 12월 1일</p>
+<div id="why" data-build-in="rise order 3" style="position:absolute;left:96px;top:976px;max-width:1480px;height:60px;box-sizing:border-box;display:flex;flex-direction:row;align-items:center;gap:18px;padding:0 26px;border-radius:12px;background:#EAF0FB;border:2px solid #B7C8EE"><p style="flex:none;font-size:24px;font-weight:900;color:#2459C9;white-space:nowrap">왜 이렇게 쓰나요?</p><p style="font-size:24px;line-height:1.3;color:#1D2330;white-space:nowrap">줄 맞춤만 한 커밋에 가려진, 그 줄을 처음 쓴 커밋을 찾아요.</p></div>
+<aside>들여쓰기만 바꾼 커밋도 blame에서는 그 줄을 바꾼 커밋으로 보여요. -w를 붙이면 공백(whitespace) 변화를 못 본 척하고 그 전 커밋을 찾아요. 위는 앞 장의 blame이에요. park이 12월 5일에 들여쓰기를 2칸에서 4칸으로 바꾸면서 3번, 4번 줄을 가져갔어요. 숫자는 하나도 안 바뀌었어요. 아래는 -w 하나만 더한 결과예요. 바닐라라떼 줄은 park이 12월 2일에 메뉴를 더한 a38ac62c로, 라떼 줄은 kim이 처음 적은 de956f12로 돌아가요. 앞 장의 질문(라떼가 왜 park?)의 답이에요. Prettier 같은 정리 도구를 한 번 돌린 커밋이 있으면 blame이 그 커밋으로 덮여요. 그럴 때 -w부터 붙여 봐요. GitHub에는 이런 커밋을 blame에서 빼 주는 .git-blame-ignore-revs 파일도 있지만 이 자료에서는 다루지 않아요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.</aside>
+</section>
+<section id="show" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:44px;width:1000px;font-size:26px;font-weight:700;color:#5A3BB8">3. 커밋에서 PR까지</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">git show로 커밋을 열면 '왜'가 적혀 있어요</h2>
+<div id="t-show" style="position:absolute;left:96px;top:196px;width:1080px;height:716px;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/cafe-app $</span> git show dbe17f0</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#F2C46D">commit dbe17f0e875a484f022612c7d23248a43c9b3108</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">Author: park &lt;park@example.com&gt;</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">Date:   Tue Dec 8 10:00:00 2026 +0900</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">&nbsp;</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">    feat: 겨울 할인 아메리카노 4300원</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">    </p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">    12월 31일까지만 할인해요. 1월 1일에 4500원으로 돌려요.</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">&nbsp;</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#8A93A3">@@ -1,5 +1,5 @@</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9"> {</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#FF9C94">-    "americano": 4500,</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#7FD18B">+    "americano": 4300,</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">     "vanilla_latte": 5500,</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">     "latte": 5000</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9"> }</p></div>
+<svg data-build-in="draw order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#5A3BB8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M1220,478 L660,478"></path></g></svg><svg data-build-in="fade order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><circle cx="660" cy="478" r="7" fill="#5A3BB8"></circle></svg>
+<p data-build-in="fade order 1" data-dimgroup="sh" style="position:absolute;left:1232px;top:457px;white-space:nowrap;font-size:30px;font-weight:700;line-height:1.35;color:#5A3BB8;text-align:left;">제목 · 무엇을</p>
+<div data-build-in="zoom order 2" data-pad="60" data-max="2.0" style="position:absolute;left:96px;top:527px;width:1080px;height:59px"></div>
+<div data-build-in="zoom-off order 3" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
+<svg data-build-in="draw order 3" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#B26A00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M1220,556 L932,556"></path></g></svg><svg data-build-in="fade order 3" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><circle cx="932" cy="556" r="7" fill="#B26A00"></circle></svg>
+<p data-build-in="fade order 3" data-dimgroup="sh" style="position:absolute;left:1232px;top:535px;white-space:nowrap;font-size:30px;font-weight:700;line-height:1.35;color:#B26A00;text-align:left;">본문 · 왜</p>
+<svg data-build-in="draw order 4" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#1F8A4C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M1220,732 L500,732"></path></g></svg><svg data-build-in="fade order 4" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><circle cx="500" cy="732" r="7" fill="#1F8A4C"></circle></svg>
+<p data-build-in="fade order 4" data-dimgroup="sh" style="position:absolute;left:1232px;top:711px;white-space:nowrap;font-size:30px;font-weight:700;line-height:1.35;color:#1F8A4C;text-align:left;">diff · 5강에서 본 - +</p>
+<p data-build-in="fade order 4" style="position:absolute;left:1232px;top:800px;white-space:nowrap;font-size:26px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">본문은 -m을 한 번 더</p>
+<p data-build-in="fade order 4" style="position:absolute;left:1232px;top:842px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">git commit -m "제목"<br>&nbsp;&nbsp;-m "본문"</p>
+<div id="progress" style="position:absolute;right:96px;top:42px;display:flex;flex-direction:row;gap:28px;font-size:22px;font-weight:700;line-height:30px;white-space:nowrap"><span style="display:flex;align-items:center;gap:8px;color:#B4B0A6"><span style="width:30px;height:30px;border-radius:50%;background:#E4E0D6;color:#8E8A80;font-size:18px;font-weight:900;line-height:30px;text-align:center">1</span>파일</span><span style="display:flex;align-items:center;gap:8px;color:#B4B0A6"><span style="width:30px;height:30px;border-radius:50%;background:#E4E0D6;color:#8E8A80;font-size:18px;font-weight:900;line-height:30px;text-align:center">2</span>줄</span><span style="display:flex;align-items:center;gap:8px;color:#5A3BB8"><span style="width:30px;height:30px;border-radius:50%;background:#5A3BB8;color:#FFFFFF;font-size:18px;font-weight:900;line-height:30px;text-align:center">3</span>커밋과 PR</span><span style="display:flex;align-items:center;gap:8px;color:#B4B0A6"><span style="width:30px;height:30px;border-radius:50%;background:#E4E0D6;color:#8E8A80;font-size:18px;font-weight:900;line-height:30px;text-align:center">4</span>함정과 상황</span></div>
+<aside>git show 해시는 5강에서 diff를 보려고 쓴 명령이지만, 오늘은 메시지 본문을 읽으려고 열어요. 커밋 메시지에 이유가 적혀 있으면 질문의 "왜"가 바로 풀려요. 첫 클릭은 제목, 둘째 클릭에 본문을 크게 당겨 봐요. "12월 31일까지만 할인해요. 1월 1일에 4500원으로 돌려요." 손님 질문의 답이 여기 있어요. 넷째 클릭은 5강에서 본 diff예요. 화면에 맞추려고 diff 머리 줄(diff --git, index, ---, +++)은 줄였어요. 커밋할 때 -m을 두 번 쓰면 첫 번째는 제목, 두 번째는 빈 줄 아래 본문이 돼요. 왜 바꿨는지 한 줄만 적어 둬도 나중의 팀원이 덜 헤매요. 해시는 log --oneline의 7자리든 blame의 8자리든 다 돼요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.</aside>
+</section>
+<section id="to-pr" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:44px;width:1000px;font-size:26px;font-weight:700;color:#5A3BB8">3. 커밋에서 PR까지</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">Merge 줄에 PR 번호와 이름표가 있어요</h2>
+<div id="t-6" style="position:absolute;left:96px;top:196px;width:1110px;height:407px;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/cafe-app $</span> git log --oneline -6</p><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#D8DEE9">1c2b140 docs: README 문장 다듬기</p><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#D8DEE9">8fbc9d7 Merge pull request #15 from kim/feature/park-sale</p><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#D8DEE9">dbe17f0 feat: 겨울 할인 아메리카노 4300원</p><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#D8DEE9">79e8147 style: menu.json 들여쓰기 4칸으로</p><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#D8DEE9">d2379c9 docs: README에 영업시간 추가</p><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#D8DEE9">0269725 Merge pull request #12 from kim/feature/lee-price</p></div>
+<div data-build-in="lspot order 1" data-ly="399" data-lh="45" data-bg="#1B2029" data-bar="#B26A00" style="position:absolute;left:96px;top:196px;width:1110px;height:407px"></div>
+<div data-build-in="lspot order 2" data-ly="354" data-lh="45" data-bg="#1B2029" data-bar="#5A3BB8" style="position:absolute;left:96px;top:196px;width:1110px;height:407px"></div>
+<div data-build-in="lspot-off order 3" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
+<svg data-build-in="draw order 3" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#5A3BB8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M614,395 L641,398 668,393"></path></g></svg>
+<p data-build-in="fade order 1" style="position:absolute;left:1260px;top:401px;white-space:nowrap;font-size:30px;font-weight:700;line-height:1.35;color:#B26A00;text-align:left;">찾은 커밋</p>
+<p data-build-in="fade order 2" style="position:absolute;left:1260px;top:356px;white-space:nowrap;font-size:30px;font-weight:700;line-height:1.35;color:#5A3BB8;text-align:left;">PR #15 · 끝에 합친 이름표</p>
+<div id="gh-search" data-build-in="slide order 4" data-dx="300" data-dy="200" style="position:absolute;left:1000px;top:640px;width:824px;height:310px;background:#FFFFFF;border:1px solid #D2CEC4;border-radius:16px;overflow:hidden;box-shadow:0 14px 36px rgba(29,35,48,.32)"><div style="position:absolute;left:0;top:0;width:100%;height:52px;background:#EEECE6;display:flex;flex-direction:row;align-items:center;gap:9px;padding:0 18px;box-sizing:border-box"><div style="width:13px;height:13px;border-radius:7px;background:#C9CED8"></div><div style="width:13px;height:13px;border-radius:7px;background:#C9CED8"></div><div style="width:13px;height:13px;border-radius:7px;background:#C9CED8"></div><p style="margin-left:14px;font-family:'Noto Sans KR', Arial, sans-serif;font-size:20px;font-weight:500;color:#4A5262;background:#FFFFFF;border-radius:9px;padding:4px 16px;white-space:nowrap">github.com/kim/cafe-app/pulls</p></div><div style="position:absolute;left:28px;top:80px;width:768px;height:56px;box-sizing:border-box;border:2px solid #D0D7DE;border-radius:10px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;line-height:52px;padding-left:20px;color:#1D2330">is:pr dbe17f0</div><div id="pr-row" style="position:absolute;left:28px;top:168px;width:768px;height:120px;border-top:1px solid #D0D7DE;border-bottom:1px solid #D0D7DE"><div style="position:absolute;left:12px;top:30px;width:28px;height:28px;border-radius:50%;background:#5A3BB8"></div><p style="position:absolute;left:60px;top:20px;font-size:28px;font-weight:700;color:#1D2330;white-space:nowrap">feat: 겨울 할인 아메리카노 4300원</p><p style="position:absolute;left:60px;top:68px;font-size:22px;color:#4A5262;white-space:nowrap">#15 · park · Merged</p></div></div>
+<div data-build-in="click order 5" data-target="pr-row" style="position:absolute;left:-1px;top:-1px;width:2px;height:2px"></div>
+<p data-build-in="fade order 4" style="position:absolute;left:96px;top:653px;white-space:nowrap;font-size:30px;font-weight:700;line-height:1.35;color:#5A3BB8;text-align:left;">어느 줄인지 모르겠으면</p>
+<p data-build-in="fade order 4" style="position:absolute;left:96px;top:701px;width:820px;font-size:32px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">GitHub Pull requests 검색칸에<br>커밋 해시 7자리를 넣어요.</p>
+<div id="why" data-build-in="rise order 4" style="position:absolute;left:96px;top:976px;max-width:1480px;height:60px;box-sizing:border-box;display:flex;flex-direction:row;align-items:center;gap:18px;padding:0 26px;border-radius:12px;background:#EAF0FB;border:2px solid #B7C8EE"><p style="flex:none;font-size:24px;font-weight:900;color:#2459C9;white-space:nowrap">왜 이렇게 쓰나요?</p><p style="font-size:24px;line-height:1.3;color:#1D2330;white-space:nowrap">PR에는 리뷰 대화가 남아 있어서 커밋 메시지보다 사정이 자세해요.</p></div>
+<aside>GitHub의 Merge pull request 버튼으로 합치면 기록에 Merge pull request #번호 줄이 생겨요. 이 번호가 PR 번호이고, 줄 끝은 합친 이름표예요. 첫 클릭은 앞에서 찾은 dbe17f0, 둘째 클릭은 #15 줄이에요. 끝의 feature/park-sale을 보면 park의 할인 작업인 걸 알 수 있어요. #15를 GitHub에서 열면 park이 올린 PR과 리뷰 대화를 볼 수 있어요. 여기서는 바로 위 줄이지만 늘 그렇지는 않아요. 다른 PR이 먼저 합쳐지면 그 줄이 사이에 끼고, PR 없이 main에 바로 올린 커밋도 있어요. 그래서 위쪽 Merge 줄 가운데 이름표가 맞는 것을 고르고, 다음 장처럼 확인해요. 이름표로도 모르겠으면 GitHub 레포의 Pull requests 검색칸에 해시를 넣어요. GitHub 문서에 따르면 해시는 7자리 이상이면 돼요. 터미널에서는 gh pr list --search 해시 --state merged예요. PR 번호를 찾으면 팀 대화방에서 "PR #15 보면 돼요"처럼 짧게 공유할 수 있어요. PR 리뷰 자체는 14강(코드 리뷰와 PR 병합)에서 다뤄요. 터미널은 tools/demo.sh에서 실제로 실행한 결과예요. 이 merge 커밋은 GitHub 버튼으로 합친 모양을 흉내 내려고 demo.sh에서 git merge --no-ff(9강)으로 만들었어요. GitHub 검색 화면은 공식 문서를 보고 단순하게 다시 그렸고 PR 제목은 예시예요.</aside>
+</section>
+<section id="pr-check" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:44px;width:1000px;font-size:26px;font-weight:700;color:#5A3BB8">3. 커밋에서 PR까지</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">그 PR에 정말 들었는지 뽑아 봐요</h2>
+<div id="t-range" style="position:absolute;left:96px;top:196px;width:1110px;height:218px;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div><p style="height:42px;font-size:28px;line-height:42px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/cafe-app $</span> git log --oneline 8fbc9d7^1..8fbc9d7</p><p style="height:42px;font-size:28px;line-height:42px;white-space:pre;color:#D8DEE9">8fbc9d7 Merge pull request #15 from kim/feature/park-sale</p><p style="height:42px;font-size:28px;line-height:42px;white-space:pre;color:#D8DEE9">dbe17f0 feat: 겨울 할인 아메리카노 4300원</p></div>
+<svg data-build-in="draw order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#B26A00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M800,302 L850,305 901,300 951,305"></path></g></svg>
+<p data-build-in="fade order 1" style="position:absolute;left:1260px;top:238px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#B26A00;text-align:left;">8fbc9d7^1 = 1번 부모,<br>합치기 전 main (18강)</p>
+<div data-build-in="lspot order 2" data-ly="348" data-lh="42" data-bg="#1B2029" data-bar="#B26A00" style="position:absolute;left:96px;top:196px;width:1110px;height:218px"></div>
+<div data-build-in="lspot-off order 3" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
+<p data-build-in="fade order 2" style="position:absolute;left:1260px;top:346px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#B26A00;text-align:left;">dbe17f0이 있으니 #15가 맞아요</p>
+<div id="not-in" data-build-in="rise order 3" style="position:absolute;left:96px;top:442px;width:1728px;height:120px;box-sizing:border-box;border-radius:18px;background:rgba(163,49,49,0.07);border:2px solid rgba(163,49,49,0.3);padding:18px 34px"><p style="font-size:30px;font-weight:700;color:#A33131;white-space:nowrap">79e8147은 이 목록에 없어요</p><p style="margin-top:6px;font-size:27px;color:#1D2330;white-space:nowrap">앞 장에서는 #15 줄 아래에 있었지만, PR 없이 main에 바로 올린 커밋이에요.</p></div>
+<div id="t-squash" data-build-in="slide order 4" data-dx="0" data-dy="100" style="position:absolute;left:96px;top:592px;width:1110px;height:260px;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;box-shadow:0 14px 36px rgba(29,35,48,.32);"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div><p style="margin:-4px 0 0 14px;font-family:'Noto Sans KR', Arial, sans-serif;font-size:20px;font-weight:700;line-height:1.2;color:#8A93A3">같은 PR을 Squash and merge로 합쳤다면</p></div><p style="height:42px;font-size:28px;line-height:42px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/cafe-app $</span> git log --oneline -3</p><p style="height:42px;font-size:28px;line-height:42px;white-space:pre;color:#D8DEE9">7e961b1 feat: 겨울 할인 아메리카노 4300원 (#15)</p><p style="height:42px;font-size:28px;line-height:42px;white-space:pre;color:#D8DEE9">79e8147 style: menu.json 들여쓰기 4칸으로</p><p style="height:42px;font-size:28px;line-height:42px;white-space:pre;color:#D8DEE9">d2379c9 docs: README에 영업시간 추가</p></div>
+<svg data-build-in="draw order 5" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#5A3BB8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M762,740 L804,743 847,738"></path></g></svg>
+<p data-build-in="fade order 5" style="position:absolute;left:1260px;top:682px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#5A3BB8;text-align:left;">Merge 줄이 없고<br>제목 끝에 번호가 붙어요</p>
+<div id="why" style="position:absolute;left:96px;top:976px;max-width:1480px;height:60px;box-sizing:border-box;display:flex;flex-direction:row;align-items:center;gap:18px;padding:0 26px;border-radius:12px;background:#EAF0FB;border:2px solid #B7C8EE"><p style="flex:none;font-size:24px;font-weight:900;color:#2459C9;white-space:nowrap">왜 이렇게 쓰나요?</p><p style="font-size:24px;line-height:1.3;color:#1D2330;white-space:nowrap">가까이 있다고 같은 PR은 아니에요. 들어온 커밋을 뽑아 보면 헷갈리지 않아요.</p></div>
+<aside>Merge 줄을 찾았으면 그 커밋이 정말 그 PR에 들었는지 확인해요. 두 해시 사이에는 마침표 두 개를 붙여 적어요. 8fbc9d7^1..8fbc9d7은 합치기 전 main 다음부터 합친 커밋까지, 곧 이 PR이 들여온 커밋만 보여 줘요. ^1은 18강에서 본 1번 부모예요. 결과에 dbe17f0이 있으니 #15가 맞아요. 셋째 클릭은 반대 예예요. 앞 장의 목록에서 79e8147은 #15 줄 아래에 있었어요. 가까운 줄만 보면 이것도 #15로 읽기 쉬워요. 그런데 뽑아 보면 없어요. park이 PR 없이 main에 바로 올린 커밋이거든요. 아래 터미널은 같은 PR을 Squash and merge로 합친 레포예요. PR의 커밋이 하나로 합쳐져서 Merge 줄이 없고, 제목 끝의 (#15)가 PR 번호예요. 16강까지 한 cafe-app이 이 모양이에요. 물어봐요. 두 모양이 섞인 레포라면 무엇부터 볼까요? 찾은 커밋의 제목 끝에 (#번호)가 있는지 먼저 보고, 없으면 Merge 줄을 찾아요. 출력은 모두 tools/demo.sh에서 실제로 실행한 결과예요. 아래는 레포를 복사해 git merge --squash로 합치고, GitHub처럼 제목 끝에 번호를 붙였어요.</aside>
+</section>
+<section id="gh-file" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:44px;width:1000px;font-size:26px;font-weight:700;color:#5A3BB8">3. 커밋에서 PR까지</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">GitHub 파일 화면에도 History와 Blame이 있어요</h2>
+<div id="gh-file-win" style="position:absolute;left:96px;top:196px;width:1200px;height:620px;background:#FFFFFF;border:1px solid #D2CEC4;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px rgba(29,35,48,.14)"><div style="position:absolute;left:0;top:0;width:100%;height:52px;background:#EEECE6;display:flex;flex-direction:row;align-items:center;gap:9px;padding:0 18px;box-sizing:border-box"><div style="width:13px;height:13px;border-radius:7px;background:#C9CED8"></div><div style="width:13px;height:13px;border-radius:7px;background:#C9CED8"></div><div style="width:13px;height:13px;border-radius:7px;background:#C9CED8"></div><p style="margin-left:14px;font-family:'Noto Sans KR', Arial, sans-serif;font-size:20px;font-weight:500;color:#4A5262;background:#FFFFFF;border-radius:9px;padding:4px 16px;white-space:nowrap">github.com/kim/cafe-app/blob/main/menu.json</p></div><p style="position:absolute;left:40px;top:84px;font-size:30px;font-weight:700;color:#2459C9;white-space:nowrap">cafe-app <span style="color:#6A7180">/</span> <span style="color:#1D2330">menu.json</span></p><p id="btn-history" style="position:absolute;left:1000px;top:80px;width:160px;height:48px;box-sizing:border-box;border:1px solid #D0D7DE;border-radius:10px;background:#F6F8FA;font-size:24px;font-weight:700;line-height:46px;text-align:center;color:#1D2330;white-space:nowrap;">History</p><div style="position:absolute;left:40px;top:168px;width:1120px;height:412px;box-sizing:border-box;border:1px solid #D0D7DE;border-radius:12px;overflow:hidden"><div style="position:absolute;left:0;top:0;width:1120px;height:68px;background:#F6F8FA;border-bottom:1px solid #D0D7DE"></div><p id="btn-code" style="position:absolute;left:16px;top:10px;width:110px;height:48px;box-sizing:border-box;border:1px solid #D0D7DE;border-radius:10px;background:#FFFFFF;font-size:24px;font-weight:700;line-height:46px;text-align:center;color:#1D2330;white-space:nowrap;">Code</p><p id="btn-blame" style="position:absolute;left:126px;top:10px;width:116px;height:48px;box-sizing:border-box;border:1px solid #D0D7DE;border-radius:10px;background:#F6F8FA;font-size:24px;font-weight:700;line-height:46px;text-align:center;color:#1D2330;white-space:nowrap;">Blame</p><p style="position:absolute;left:0;top:92px;width:56px;text-align:right;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:24px;line-height:54px;color:#9AA0AC">1</p><p style="position:absolute;left:88px;top:92px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;line-height:54px;color:#1D2330;white-space:pre">{</p><p style="position:absolute;left:0;top:146px;width:56px;text-align:right;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:24px;line-height:54px;color:#9AA0AC">2</p><p style="position:absolute;left:88px;top:146px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;line-height:54px;color:#1D2330;white-space:pre">    "americano": 4300,</p><p style="position:absolute;left:0;top:200px;width:56px;text-align:right;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:24px;line-height:54px;color:#9AA0AC">3</p><p style="position:absolute;left:88px;top:200px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;line-height:54px;color:#1D2330;white-space:pre">    "vanilla_latte": 5500,</p><p style="position:absolute;left:0;top:254px;width:56px;text-align:right;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:24px;line-height:54px;color:#9AA0AC">4</p><p style="position:absolute;left:88px;top:254px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;line-height:54px;color:#1D2330;white-space:pre">    "latte": 5000</p><p style="position:absolute;left:0;top:308px;width:56px;text-align:right;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:24px;line-height:54px;color:#9AA0AC">5</p><p style="position:absolute;left:88px;top:308px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;line-height:54px;color:#1D2330;white-space:pre">}</p></div></div>
+<div data-build-in="click order 1" data-target="btn-history" style="position:absolute;left:-1px;top:-1px;width:2px;height:2px"></div>
+<svg data-build-in="draw order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#5A3BB8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M1340,300 L1264,300"></path></g></svg><svg data-build-in="fade order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><circle cx="1264" cy="300" r="7" fill="#5A3BB8"></circle></svg>
+<p data-build-in="fade order 1" data-dimgroup="gf" style="position:absolute;left:1352px;top:260px;white-space:nowrap;font-size:32px;font-weight:700;line-height:1.35;color:#5A3BB8;text-align:left;">History</p>
+<p data-build-in="fade order 1" data-dimgroup="gf" style="position:absolute;left:1352px;top:304px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">= git log -- menu.json</p>
+<div data-build-in="click order 2" data-target="btn-blame" style="position:absolute;left:-1px;top:-1px;width:2px;height:2px"></div>
+<svg data-build-in="draw order 2" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#5A3BB8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M1340,398 L386,398"></path></g></svg><svg data-build-in="fade order 2" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><circle cx="386" cy="398" r="7" fill="#5A3BB8"></circle></svg>
+<p data-build-in="fade order 2" data-dimgroup="gf" style="position:absolute;left:1352px;top:358px;white-space:nowrap;font-size:32px;font-weight:700;line-height:1.35;color:#5A3BB8;text-align:left;">Blame</p>
+<p data-build-in="fade order 2" data-dimgroup="gf" style="position:absolute;left:1352px;top:402px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">= git blame menu.json</p>
+<div data-build-in="cursor-off order 3" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
+<p data-build-in="fade order 3" style="position:absolute;left:1352px;top:600px;width:470px;font-size:26px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">Blame 화면에서 커밋 메시지를<br>누르면 커밋 화면이 열려요.<br>git show와 같은 내용이에요.</p>
+<p id="caption" data-build-in="rise order 3" style="position:absolute;left:96px;top:870px;width:1728px;font-size:30px;font-weight:700;line-height:1.4;color:#1D2330">터미널이 없는 팀원에게는 이 버튼 두 개를 알려 주면 돼요.</p>
+<aside>GitHub에서 파일을 열면 위쪽에 History 버튼, 파일 칸 위에 Code와 Blame 버튼이 있어요. History는 git log -- 파일, Blame은 git blame 파일과 같은 기록을 웹으로 보여 줘요. 공식 문서에 따르면 Blame 화면은 줄 옆에 커밋 메시지, 작성자, 날짜를 묶어서 보여 주고, 커밋 메시지를 누르면 그 커밋 화면이 열려요. Code를 누르면 원래 화면으로 돌아와요. 기획자나 디자이너처럼 터미널을 안 쓰는 팀원에게는 이 두 버튼을 알려 주세요. GitHub 화면은 공식 문서(Viewing and understanding files)와 실제 화면 배치를 보고 단순하게 다시 그렸어요. History 버튼 자리는 문서에 적혀 있지 않아서 실제 화면을 기준으로 그렸고, GitHub 화면은 바뀔 수 있어요. 수업 전에 실제 레포에서 한 번 눌러 보세요.</aside>
+</section>
+<section id="typo" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:44px;width:1000px;font-size:26px;font-weight:700;color:#B26A00">4. 함정과 실제 상황</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">파일 이름이 틀리면 --가 있을 때와 없을 때가 달라요</h2>
+<div id="t-err" style="position:absolute;left:96px;top:236px;width:1600px;height:260px;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div><p style="height:42px;font-size:28px;line-height:42px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/cafe-app $</span> git log --oneline menu.jsn</p><p style="height:42px;font-size:28px;line-height:42px;white-space:pre;color:#FF9C94">fatal: ambiguous argument 'menu.jsn': unknown revision or path not in the working tree.</p><p style="height:42px;font-size:28px;line-height:42px;white-space:pre;color:#FF9C94">Use '--' to separate paths from revisions, like this:</p><p style="height:42px;font-size:28px;line-height:42px;white-space:pre;color:#FF9C94">'git &lt;command&gt; [&lt;revision&gt;...] -- [&lt;file&gt;...]'</p></div>
+<div data-build-in="shake order 1" data-target="t-err" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
+<svg data-build-in="draw order 2" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#A33131" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M808,342 L876,345 944,340"></path></g></svg>
+<p data-build-in="fade order 2" style="position:absolute;left:808px;top:188px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#A33131;text-align:left;">커밋 이름인지 파일 이름인지 몰라요</p>
+<div id="t-noerr" data-build-in="rise order 3" style="position:absolute;left:96px;top:566px;width:1100px;height:176px;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div><p style="height:42px;font-size:28px;line-height:42px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/cafe-app $</span> git log --oneline -- menu.jsn</p><p style="height:42px;font-size:28px;line-height:42px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/cafe-app $</span> </p></div>
+<svg data-build-in="draw order 4" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#B26A00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="116" y="677" width="381" height="40" rx="8"></rect></g></svg>
+<p data-build-in="fade order 3" style="position:absolute;left:1260px;top:636px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#B26A00;text-align:left;">-- 뒤면 아무 말 없이 끝나요</p>
+<p data-build-in="fade order 4" style="position:absolute;left:1260px;top:682px;width:560px;font-size:26px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">기록이 없는 건지 오타인지<br>구분이 안 돼요</p>
+<p id="caption" data-build-in="rise order 4" style="position:absolute;left:96px;top:830px;width:1728px;font-size:30px;font-weight:700;line-height:1.4;color:#1D2330">결과가 비면 ls로 파일 이름부터 봐요. Tab 자동 완성을 쓰면 오타가 줄어요.</p>
+<div id="progress" style="position:absolute;right:96px;top:42px;display:flex;flex-direction:row;gap:28px;font-size:22px;font-weight:700;line-height:30px;white-space:nowrap"><span style="display:flex;align-items:center;gap:8px;color:#B4B0A6"><span style="width:30px;height:30px;border-radius:50%;background:#E4E0D6;color:#8E8A80;font-size:18px;font-weight:900;line-height:30px;text-align:center">1</span>파일</span><span style="display:flex;align-items:center;gap:8px;color:#B4B0A6"><span style="width:30px;height:30px;border-radius:50%;background:#E4E0D6;color:#8E8A80;font-size:18px;font-weight:900;line-height:30px;text-align:center">2</span>줄</span><span style="display:flex;align-items:center;gap:8px;color:#B4B0A6"><span style="width:30px;height:30px;border-radius:50%;background:#E4E0D6;color:#8E8A80;font-size:18px;font-weight:900;line-height:30px;text-align:center">3</span>커밋과 PR</span><span style="display:flex;align-items:center;gap:8px;color:#B26A00"><span style="width:30px;height:30px;border-radius:50%;background:#B26A00;color:#FFFFFF;font-size:18px;font-weight:900;line-height:30px;text-align:center">4</span>함정과 상황</span></div>
+<aside>파일 이름에 오타가 나면 -- 가 없을 때는 에러가, 있을 때는 빈 결과가 나와요. 위는 menu.json을 menu.jsn으로 잘못 친 경우예요. git은 menu.jsn이 커밋 이름인지 파일 이름인지 몰라서 ambiguous argument라고 하고, 파일이면 -- 로 나눠 달라고 알려 줘요. 아래처럼 -- 를 붙이면 git은 menu.jsn을 파일 이름으로 믿고, 그런 파일을 바꾼 커밋이 없으니 아무것도 안 찍고 끝나요. 에러가 없으니 "기록이 없네" 하고 넘어가기 쉬워요. 그래서 결과가 비면 먼저 ls로 이름을 보고, 파일 이름은 Tab으로 자동 완성해요. 지워진 파일의 기록을 볼 때는 -- 가 꼭 있어야 해요. 에러는 실제 출력 세 줄 그대로예요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.</aside>
+</section>
+<section id="case1" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:44px;width:1000px;font-size:26px;font-weight:700;color:#B26A00">4. 함정과 실제 상황</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">상황 1 · "아메리카노 4500원 아니었어요?"</h2>
+<div id="t-c1" style="position:absolute;left:96px;top:186px;width:1136px;height:755px;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/cafe-app $</span> git blame -L 2,2 menu.json</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">dbe17f0e (park 2026-12-08 10:00:00 +0900 2)     "americano": 4300,</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/cafe-app $</span> git show --stat dbe17f0</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#F2C46D">commit dbe17f0e875a484f022612c7d23248a43c9b3108</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">Author: park &lt;park@example.com&gt;</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">Date:   Tue Dec 8 10:00:00 2026 +0900</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">&nbsp;</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">    feat: 겨울 할인 아메리카노 4300원</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">    </p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">    12월 31일까지만 할인해요. 1월 1일에 4500원으로 돌려요.</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">&nbsp;</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9"> menu.json | 2 +-</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9"> 1 file changed, 1 insertion(+), 1 deletion(-)</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/cafe-app $</span> git log --oneline -3</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">1c2b140 docs: README 문장 다듬기</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">8fbc9d7 Merge pull request #15 from kim/feature/park-sale</p><p style="height:39px;font-size:26px;line-height:39px;white-space:pre;color:#D8DEE9">dbe17f0 feat: 겨울 할인 아메리카노 4300원</p></div>
+<p style="position:absolute;left:1262px;top:254px;width:44px;height:44px;border-radius:50%;background:#B26A00;color:#FFFFFF;font-size:26px;font-weight:900;line-height:44px;text-align:center">1</p>
+<div data-build-in="run order 1" style="position:absolute;left:108px;top:254px;width:1112px;height:78px"></div>
+<p data-build-in="fade order 1" data-dimgroup="c1" style="position:absolute;left:1324px;top:256px;width:500px;font-size:28px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">줄 → 커밋 · park의 dbe17f0</p>
+<p style="position:absolute;left:1262px;top:332px;width:44px;height:44px;border-radius:50%;background:#B26A00;color:#FFFFFF;font-size:26px;font-weight:900;line-height:44px;text-align:center">2</p>
+<div data-build-in="run order 2" style="position:absolute;left:108px;top:332px;width:1112px;height:429px"></div>
+<p data-build-in="fade order 2" data-dimgroup="c1" style="position:absolute;left:1324px;top:334px;width:500px;font-size:28px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">커밋 → 왜 · 12월 31일까지 할인</p>
+<p style="position:absolute;left:1262px;top:761px;width:44px;height:44px;border-radius:50%;background:#B26A00;color:#FFFFFF;font-size:26px;font-weight:900;line-height:44px;text-align:center">3</p>
+<div data-build-in="run order 3" style="position:absolute;left:108px;top:761px;width:1112px;height:156px"></div>
+<p data-build-in="fade order 3" data-dimgroup="c1" style="position:absolute;left:1324px;top:763px;width:500px;font-size:28px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">커밋 → PR · 이름표를 보니 #15</p>
+<div data-build-in="run-off order 4" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
+<p data-build-in="fade order 4" style="position:absolute;left:1262px;top:831px;white-space:nowrap;font-size:26px;font-weight:700;line-height:1.35;color:#6A7180;text-align:left;">답장</p>
+<p data-build-in="fade order 4" style="position:absolute;left:1262px;top:871px;width:562px;font-size:28px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">12월 31일까지 겨울 할인이라 4300원이에요. 1월 1일에 4500원으로 돌아가요.</p>
+<aside>손님 질문에 답하는 흐름이에요. 줄에서 커밋으로, 커밋에서 이유로, 이유에서 PR로 세 번만 건너가요. 1번 blame -L 2,2로 2번 줄의 마지막 커밋 dbe17f0을 찾아요. 2번 git show --stat으로 본문을 읽어요. --stat은 5강에서 본 옵션이라 diff 대신 바뀐 파일 이름만 짧게 나와요. 3번 log --oneline -3의 Merge 줄 끝에 feature/park-sale이 있어요. park의 할인 작업이니 PR #15예요. 앞에서처럼 git log --oneline 8fbc9d7^1..8fbc9d7로 확인해요. 리뷰 대화가 더 궁금하면 GitHub에서 #15를 열어요. 수강생에게 "이 답을 park에게 묻지 않고 찾았다"는 점을 짚어 주세요. 커밋 본문이 비어 있었다면 PR이나 park에게 물어봐야 했을 거예요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.</aside>
+</section>
+<section id="case2" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:44px;width:1000px;font-size:26px;font-weight:700;color:#B26A00">4. 함정과 실제 상황</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">상황 2 · README에서 영업시간 줄이 사라졌어요</h2>
+<div id="t-c2a" style="position:absolute;left:96px;top:196px;width:1100px;height:236px;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div><p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/cafe-app $</span> git blame README.md</p><p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:#D8DEE9">^6b14726 (kim 2026-12-01 09:00:00 +0900 1) # 우리 카페 메뉴판</p><p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:#D8DEE9">d2379c9d (kim 2026-12-04 09:30:00 +0900 2) </p><p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:#D8DEE9">1c2b140d (lee 2026-12-10 15:00:00 +0900 3) 메뉴와 가격은 menu.json에 있어요.</p></div>
+<svg data-build-in="draw order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#A33131" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="737" y="300" width="430" height="108" rx="8"></rect></g></svg>
+<p data-build-in="fade order 1" style="position:absolute;left:1230px;top:306px;white-space:nowrap;font-size:30px;font-weight:700;line-height:1.35;color:#A33131;text-align:left;">지운 줄은 blame에 없어요</p>
+<p data-build-in="fade order 1" style="position:absolute;left:1230px;top:352px;white-space:nowrap;font-size:26px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">blame은 지금 남은 줄만 보여 줘요</p>
+<p data-build-in="fade order 1" style="position:absolute;left:1230px;top:396px;white-space:nowrap;font-size:26px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">해시 앞 ^는 첫 커밋 표시. 빼고 써요</p>
+<div id="t-c2b" style="position:absolute;left:96px;top:466px;width:1100px;height:488px;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div></div><p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/cafe-app $</span> git log -S 영업시간 --oneline -- README.md</p><p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:#D8DEE9">1c2b140 docs: README 문장 다듬기</p><p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:#D8DEE9">d2379c9 docs: README에 영업시간 추가</p><p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:#F2C46D"><span style="color:#8FB3FF">~/practice/cafe-app $</span> git show 1c2b140</p><p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:#F2C46D">commit 1c2b140d44f0877151a48880642df9c611fbecb0</p><p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:#D8DEE9">Author: lee &lt;lee@example.com&gt;</p><p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:#D8DEE9">&nbsp;</p><p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:#D8DEE9">    docs: README 문장 다듬기</p><p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:#D8DEE9">&nbsp;</p><p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:#D8DEE9;margin:0 -14px;padding:0 14px"><span data-build-in="mark order 3" style="display:block;color:#FF9C94;font-weight:700;background:rgba(163,49,49,0.28);margin:0 -14px;padding:0 14px">-영업시간: 매일 8시~21시</span></p><p style="height:36px;font-size:24px;line-height:36px;white-space:pre;color:#7FD18B">+메뉴와 가격은 menu.json에 있어요.</p></div>
+<div data-build-in="lspot order 2" data-ly="570" data-lh="72" data-bg="#1B2029" data-bar="#2459C9" style="position:absolute;left:96px;top:466px;width:1100px;height:488px"></div>
+<div data-build-in="lspot-off order 3" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
+<p data-build-in="fade order 2" style="position:absolute;left:1230px;top:566px;white-space:nowrap;font-size:30px;font-weight:700;line-height:1.35;color:#2459C9;text-align:left;">-S로 생긴 커밋과 사라진 커밋</p>
+<p data-build-in="fade order 2" style="position:absolute;left:1230px;top:612px;white-space:nowrap;font-size:26px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">위가 지운 커밋, 아래가 쓴 커밋</p>
+<p data-build-in="fade order 3" style="position:absolute;left:1230px;top:818px;white-space:nowrap;font-size:30px;font-weight:700;line-height:1.35;color:#A33131;text-align:left;">lee가 문장을 다듬다 지웠어요</p>
+<p data-build-in="fade order 4" style="position:absolute;left:1230px;top:864px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">실수인지 lee에게 물어봐요</p>
+<p data-build-in="fade order 4" style="position:absolute;left:1230px;top:908px;white-space:nowrap;font-size:24px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">되돌리기는 18강 푸시한 커밋 되돌리기</p>
+<aside>지운 줄은 blame으로 못 찾아요. blame은 지금 파일에 남은 줄에만 커밋을 붙이기 때문이에요. 이럴 때 -S로 그 글자가 사라진 커밋을 찾아요. 1번 blame README.md에는 영업시간이 없어요. 첫 줄 해시 앞의 ^는 레포의 첫 커밋이 쓴 줄이라는 표시예요. git show에는 ^를 빼고 6b14726만 넣어요. 붙인 채로 치면 오류도 없이 아무것도 안 나와요. 2번 git log -S 영업시간 -- README.md는 영업시간이라는 글자가 생긴 d2379c9(kim)와 사라진 1c2b140(lee)을 보여 줘요. 위가 최근이에요. 3번 git show 1c2b140의 빼기 줄에서 lee가 문장을 다듬으면서 영업시간 줄을 지운 걸 확인해요. 커밋 제목이 "문장 다듬기"라서 제목만 보면 찾기 어려웠을 거예요. 일부러 지웠는지는 기록만으로 알 수 없어요. lee에게 먼저 물어보고, 되살려야 하면 18강(푸시한 커밋 되돌리기)을 봐요. -S 뒤의 한글도 따옴표 없이 동작해요. 출력은 tools/demo.sh에서 실제로 실행한 결과이고, git show는 머리 줄과 바뀐 줄만 남기고 Date와 diff 머리 줄은 줄였어요.</aside>
+</section>
+<section id="summary" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<h2 style="position:absolute;left:96px;top:80px;font-size:64px;font-weight:700;line-height:1.15;color:#1D2330">질문으로 명령을 골라요</h2>
+<p style="position:absolute;left:96px;top:200px;white-space:nowrap;font-size:26px;font-weight:700;line-height:1.35;color:#6A7180;text-align:left;">질문</p>
+<p style="position:absolute;left:856px;top:200px;white-space:nowrap;font-size:26px;font-weight:700;line-height:1.35;color:#6A7180;text-align:left;">명령</p>
+<div style="position:absolute;left:96px;top:250px;width:1728px;height:2px;background:#DCD8CE"></div>
+<p data-build-in="fade order 1" data-delay="0" style="position:absolute;left:96px;top:272px;white-space:nowrap;font-size:32px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">이 파일을 바꾼 커밋은?</p>
+<p data-build-in="fade order 1" data-delay="0" style="position:absolute;left:856px;top:272px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;line-height:1.35;color:#2459C9;text-align:left;">git log --oneline -- 파일</p>
+<div style="position:absolute;left:96px;top:338px;width:1728px;height:2px;background:#DCD8CE"></div>
+<p data-build-in="fade order 1" data-delay="90" style="position:absolute;left:96px;top:360px;white-space:nowrap;font-size:32px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">무엇을 바꿨는지까지 보려면?</p>
+<p data-build-in="fade order 1" data-delay="90" style="position:absolute;left:856px;top:360px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;line-height:1.35;color:#2459C9;text-align:left;">git log -p -- 파일</p>
+<div style="position:absolute;left:96px;top:426px;width:1728px;height:2px;background:#DCD8CE"></div>
+<p data-build-in="fade order 1" data-delay="180" style="position:absolute;left:96px;top:448px;white-space:nowrap;font-size:32px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">이 글자는 언제 생기고 사라졌나?</p>
+<p data-build-in="fade order 1" data-delay="180" style="position:absolute;left:856px;top:448px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;line-height:1.35;color:#2459C9;text-align:left;">git log -S "글자" --oneline</p>
+<div style="position:absolute;left:96px;top:514px;width:1728px;height:2px;background:#DCD8CE"></div>
+<p data-build-in="fade order 1" data-delay="270" style="position:absolute;left:96px;top:536px;white-space:nowrap;font-size:32px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">이 줄은 마지막에 누가 바꿨나?</p>
+<p data-build-in="fade order 1" data-delay="270" style="position:absolute;left:856px;top:536px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;line-height:1.35;color:#1F8A4C;text-align:left;">git blame -L 줄,줄 파일</p>
+<div style="position:absolute;left:96px;top:602px;width:1728px;height:2px;background:#DCD8CE"></div>
+<p data-build-in="fade order 1" data-delay="360" style="position:absolute;left:96px;top:624px;white-space:nowrap;font-size:32px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">들여쓰기 커밋은 건너뛰려면?</p>
+<p data-build-in="fade order 1" data-delay="360" style="position:absolute;left:856px;top:624px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;line-height:1.35;color:#1F8A4C;text-align:left;">git blame -w 파일</p>
+<div style="position:absolute;left:96px;top:690px;width:1728px;height:2px;background:#DCD8CE"></div>
+<p data-build-in="fade order 1" data-delay="450" style="position:absolute;left:96px;top:712px;white-space:nowrap;font-size:32px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">왜 바꿨나?</p>
+<p data-build-in="fade order 1" data-delay="450" style="position:absolute;left:856px;top:712px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;line-height:1.35;color:#5A3BB8;text-align:left;">git show 해시</p>
+<div style="position:absolute;left:96px;top:778px;width:1728px;height:2px;background:#DCD8CE"></div>
+<p data-build-in="fade order 1" data-delay="540" style="position:absolute;left:96px;top:800px;white-space:nowrap;font-size:32px;font-weight:700;line-height:1.35;color:#1D2330;text-align:left;">어느 PR로 들어왔나?</p>
+<p data-build-in="fade order 1" data-delay="540" style="position:absolute;left:856px;top:800px;white-space:nowrap;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;line-height:1.35;color:#5A3BB8;text-align:left;">git log --oneline 머지해시^1..머지해시</p>
+<div style="position:absolute;left:96px;top:866px;width:1728px;height:2px;background:#DCD8CE"></div>
+<svg data-build-in="draw order 2" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#B26A00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="86" y="518" width="1748" height="80" rx="8"></rect></g></svg>
+<p data-build-in="fade order 2" style="position:absolute;left:96px;top:900px;white-space:nowrap;font-size:30px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">pager 화면에서는 q · 파일 이름 앞에는 -- · 지운 줄은 blame 대신 -S</p>
+<aside>오늘 본 명령을 질문에 맞춰 한 장에 모았어요. 질문이 좁아질수록 아래 줄로 내려가요. 막히면 이 표에서 지금 내 질문과 같은 줄을 찾아 그 명령을 쳐요. 둘째 클릭은 가장 자주 쓰게 될 blame -L 줄이에요. 마지막 줄 세 가지는 오늘 본 함정이에요. 긴 출력은 q로 나오고, 파일 이름 앞에는 --를 붙이고, 지운 줄은 blame이 아니라 -S로 찾아요. 수업 뒤에 자기 팀 레포에서 아무 줄이나 하나 골라 blame, show, PR 순서로 따라가 보게 해 주세요.</aside>
+</section>
+<p id="pl-cp">© 2026 Woogi Kang · AX Engineer Roadmap · MIT License</p>
+</div>
+<button id="pl-hl" class="hint" aria-label="이전 쪽"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15,5 8,12 15,19"/></svg></button><button id="pl-hr" class="hint" aria-label="다음 쪽"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,5 16,12 9,19"/></svg></button>
+<button id="pl-copy" data-tip="복사" aria-label="복사"><svg class="cp" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></svg><svg class="ok" viewBox="0 0 24 24"><polyline points="5,12.5 10,17.5 19,7"/></svg></button>
+<div id="pl-toast"></div>
+<div id="pl-rotate">휴대폰을 가로로 돌리면 슬라이드가 크게 보여요</div>
+<div id="pl-notes"><div class="nin"></div><i class="rz" data-d="n"></i><i class="rz" data-d="s"></i><i class="rz" data-d="e"></i><i class="rz" data-d="w"></i><i class="rz" data-d="nw"></i><i class="rz" data-d="ne"></i><i class="rz" data-d="sw"></i><i class="rz" data-d="se"></i></div>
+<div id="pl-bar"><button id="pl-prev" data-tip="이전 (←)" aria-label="이전"><svg viewBox="0 0 24 24"><polyline points="15,5 8,12 15,19"/></svg></button><button id="pl-count" data-tip="눌러서 쪽 번호로 가기" aria-label="쪽 번호로 가기"></button><input id="pl-go" inputmode="numeric" placeholder="쪽" aria-label="쪽 번호"><button id="pl-next" data-tip="다음 (→)" aria-label="다음"><svg viewBox="0 0 24 24"><polyline points="9,5 16,12 9,19"/></svg></button><span class="sep"></span><button id="pl-replay" data-tip="다시 보기 (R)" aria-label="다시 보기"><svg viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><polyline points="3.5,3.5 3.5,8.5 8.5,8.5"/></svg></button><button id="pl-anim" data-tip="애니메이션 끄기 (A)" aria-label="애니메이션 끄기"><svg viewBox="0 0 24 24"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1-5.1-1.9 5.1-1.9z"/><path d="M18.5 16v4M16.5 18h4"/><line class="slash" x1="4" y1="4" x2="20" y2="20"/></svg></button><button id="pl-nb" data-tip="발표자 노트 (N)" aria-label="발표자 노트"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8.5h6M9 12h6M9 15.5h4"/></svg></button><button id="pl-fs" data-tip="전체 화면 (F)" aria-label="전체 화면"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="pl-pdf" data-tip="PDF 받기" aria-label="PDF 받기"><svg viewBox="0 0 24 24"><path d="M12 4v11"/><polyline points="7,10.5 12,15.5 17,10.5"/><path d="M5 19.5h14"/></svg></button><button id="pl-help-btn" data-tip="단축키 (?)" aria-label="단축키"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4"/><line x1="12" y1="17" x2="12" y2="17.1"/></svg></button></div>
+<div id="pl-help"><table><tr><td><kbd>→</kbd> <kbd>Space</kbd></td><td>다음 (애니메이션을 하나씩)</td></tr><tr><td><kbd>←</kbd></td><td>이전</td></tr><tr><td>숫자 뒤 <kbd>Enter</kbd></td><td>그 장으로 가기</td></tr><tr><td><kbd>R</kbd></td><td>지금 장 애니메이션 다시 보기</td></tr><tr><td><kbd>A</kbd></td><td>애니메이션 끄고 켜기</td></tr><tr><td><kbd>N</kbd></td><td>발표자 노트</td></tr><tr><td><kbd>F</kbd></td><td>전체 화면</td></tr><tr><td><kbd>?</kbd></td><td>이 안내 열고 닫기</td></tr></table><p>화면 양옆 화살표 버튼은 남은 애니메이션을 건너뛰고 바로 넘겨요.<br>노트 카드는 위쪽을 끌면 옮겨지고, 가장자리를 끌면 크기가 바뀌어요.</p></div>
+<script>const PDF_NAME="history-search-slides.pdf";
+
+const stage=document.getElementById('pl-stage');
+const slides=[...stage.children].filter(el=>el.tagName==="SECTION");
+const $=id=>document.getElementById(id);
+let cur=0, step=0;
+const HL_KINDS=['draw','type','spot','spot-off','cursor','click','cursor-off','wipe','slam','slide','stagger','count','mark','path','morph','lspot','lspot-off','run','run-off','zoom','zoom-off','blur','blur-off','text','pan','kenburns','pulse','grow','shine','shake'];
+const steps=slides.map(s=>{
+  const els=[...s.querySelectorAll('[data-build-in]')];
+  const groups=[];let auto=0;
+  for(const el of els){
+    const spec=el.getAttribute('data-build-in');
+    const m=spec.match(/order\s+(\d+)/)||spec.match(/\s(\d+)$/);
+    const k=m?+m[1]:++auto;
+    (groups[k]=groups[k]||[]).push(el);
+    const kind=spec.trim().split(/\s+/)[0];
+    el.dataset.fx=HL_KINDS.includes(kind)?kind:/rise/.test(spec)?'rise':/pop/.test(spec)?'pop':/fly/.test(spec)?'fly':'fade';
+    if(kind==='slide'){el.style.setProperty('--dx',(el.dataset.dx||0)+'px');el.style.setProperty('--dy',(el.dataset.dy||60)+'px');}
+    if(kind==='draw')[el,...el.querySelectorAll('path,rect,circle,ellipse,line,polyline,polygon')].forEach(x=>x.setAttribute('pathLength','1'));
+  }
+  return groups.filter(Boolean);
+});
+// seen[i]: how far slide i has been built, so coming back to it does not replay what was already shown
+const seen=slides.map(()=>0);
+let animOn=true;try{animOn=localStorage.getItem('slides-anim')!=='off';}catch(e){}
+// The 1920x1080 stage is scaled to the window. A window that is not 16:9 gets bands on two sides:
+// when a band has room, the side arrows or the bottom bar move into it so they do not cover the slide.
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage._s=s;stage.style.transform='translate(-50%,-50%) scale('+s+')';
+  const bx=(innerWidth-1920*s)/2,by=(innerHeight-1080*s)/2,side=bx>=80?Math.round((bx-56)/2)+'px':'20px';
+  $('pl-hl').style.left=side;$('pl-hr').style.right=side;$('pl-bar').style.bottom=by>=60?Math.round((by-52)/2)+'px':'16px';}
+fit();
+
+function setBuild(i,n,animate){
+  steps[i].forEach((g,gi)=>g.forEach(el=>{
+    const was=el.classList.contains('pending');
+    const fly=animate&&was&&gi<n&&el.dataset.fx==='fly'&&el.dataset.from&&slides[i].querySelector('#'+el.dataset.from);
+    if(!animate||fly)el.style.transition='none';
+    el.classList.toggle('pending',gi>=n);el.classList.toggle(el.dataset.fx,gi>=n);
+    if(fly)flyIn(el,slides[i].querySelector('#'+el.dataset.from));
+    if(!animate||fly){void el.offsetWidth;el.style.transition='';}
+    entryFx(el,animate&&was&&gi<n,gi<n,i);
+    if(el.dataset.delay)el.style.transitionDelay=animate&&was&&gi<n?el.dataset.delay+'ms':'';
+  }));
+  hlState(i,n,animate);
+  fxState(i,n,animate);
+  const fx=slides[i]._fx;if(fx&&fx.step)try{fx.step(n,animate);}catch(e){console.error(e);}
+}
+// moves el from the centre of src to its own place, so a value looks like it travels there
+function flyIn(el,src){
+  const a=rectIn(src),b=rectIn(el);
+  const dx=a.x+a.w/2-(b.x+b.w/2),dy=a.y+a.h/2-(b.y+b.h/2);
+  const z=el.style.zIndex;el.style.zIndex=50;
+  const k=Math.max(.12,Math.min(1,Math.max(a.w/b.w,a.h/b.h))),m=(1+k)/2;
+  el.animate([{transformOrigin:'50% 50%',transform:'translate('+dx+'px,'+dy+'px) scale('+k+')',opacity:.3},{transformOrigin:'50% 50%',transform:'translate('+dx*.45+'px,'+(dy*.45-50)+'px) scale('+m+')',opacity:1,offset:.5},{transformOrigin:'50% 50%',transform:'none',opacity:1}],{duration:900,easing:'cubic-bezier(.4,0,.2,1)'}).onfinish=()=>{el.style.zIndex=z;};
+}
+// ---- highlights: typing, spotlight hole, mouse pointer (tools/HIGHLIGHT.md) ----
+function textNodes(el){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),a=[];while(w.nextNode())a.push(w.currentNode);return a;}
+const CUR_SVG='<svg viewBox="0 0 22 30" width="40" height="56"><path d="M2,2 L2,24 L8,18 L12,28 L16,26 L12,16 L20,16 Z" fill="#1D2330" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>';
+function hlParts(s){
+  if(!s._spot){
+    s._spot=document.createElement('div');s._spot.className='pl-spot';
+    s._cur=document.createElement('div');s._cur.className='pl-cur';s._cur.innerHTML=CUR_SVG;
+    s._rip=document.createElement('div');s._rip.className='pl-rip';
+    s.append(s._spot,s._rip,s._cur);
+  }
+  return s;
+}
+function hlState(i,n,animate){
+  const s=slides[i];let spot=null,cur=null,curNew=false;
+  steps[i].forEach((g,gi)=>{if(gi>=n)return;g.forEach(el=>{const f=el.dataset.fx;
+    if(f==='spot')spot=el;else if(f==='spot-off')spot=null;
+    else if(f==='cursor'||f==='click'){cur=el;curNew=gi===n-1;}else if(f==='cursor-off')cur=null;});});
+  if(!spot&&!cur&&!s._spot)return;
+  hlParts(s);
+  const sp=s._spot,cu=s._cur;
+  const box=el=>(el.dataset.target&&s.querySelector('#'+el.dataset.target))||el;
+  const still=x=>{x.style.transition='none';};
+  const free=x=>{void x.offsetWidth;x.style.transition='';};
+  if(spot){
+    const r=rectIn(box(spot)),pad=+(spot.dataset.pad||12),rad=spot.dataset.r||'18px';
+    sp.style.boxShadow='0 0 0 4px rgba(255,255,255,.92),0 0 0 4000px rgba(10,12,18,'+(spot.dataset.dim||.62)+')';
+    const wasOn=sp.classList.contains('on');
+    if(!animate||!wasOn)still(sp);
+    Object.assign(sp.style,{left:(r.x-pad)+'px',top:(r.y-pad)+'px',width:(r.w+2*pad)+'px',height:(r.h+2*pad)+'px',borderRadius:rad});
+    if(!animate||!wasOn)free(sp);
+    if(!animate)still(sp);sp.classList.add('on');if(!animate)free(sp);
+  }else{if(!animate)still(sp);sp.classList.remove('on');if(!animate)free(sp);}
+  if(cur){
+    const r=rectIn(box(cur)),x=r.x+r.w/2,y=r.y+r.h/2,wasOn=cu.classList.contains('on');
+    if(animate&&!wasOn){still(cu);cu.style.left=(x+220)+'px';cu.style.top=(y+160)+'px';free(cu);}
+    if(!animate)still(cu);
+    cu.style.left=x+'px';cu.style.top=y+'px';cu.classList.add('on');
+    if(!animate)free(cu);
+    if(animate&&curNew&&cur.dataset.fx==='click'){clearTimeout(s._ripT);s._ripT=setTimeout(()=>{const rp=s._rip;rp.style.left=x+'px';rp.style.top=y+'px';rp.classList.remove('go');void rp.offsetWidth;rp.classList.add('go');},820);}
+  }else{if(!animate)still(cu);cu.classList.remove('on');if(!animate)free(cu);}
+}
+// ---- more highlights (tools/HIGHLIGHT.md): entry kinds that need script, then marker states ----
+function entryFx(el,fresh,shown,i){
+  const f=el.dataset.fx,s=slides[i];
+  if(f==='stagger'){const gap=+(el.dataset.gap||70);[...el.children].forEach((c,k)=>{if(fresh){c.style.transitionDelay=(k*gap)+'ms';}else{c.style.transition='none';c.style.transitionDelay='';void c.offsetWidth;c.style.transition='';}});}
+  else if(f==='count'){countFx(el,fresh,shown);}
+  else if(f==='path'&&fresh){const p=s.querySelector('#'+el.dataset.path);if(p)pathFx(el,p);}
+  else if(f==='morph'){const a=s.querySelector('#'+el.dataset.from);if(a){if(fresh)morphFx(a,el);a.style.visibility=shown?'hidden':'';}}
+}
+function countFx(el,fresh,shown){
+  if(el._cnt===undefined){const tn=textNodes(el).find(t=>/\d/.test(t.nodeValue));el._cntNode=tn;el._cnt=tn?tn.nodeValue:'';}
+  const tn=el._cntNode;if(!tn)return;cancelAnimationFrame(el._raf);
+  if(!fresh){tn.nodeValue=el._cnt;return;}
+  const m=el._cnt.match(/[\d,]*\d(\.\d+)?/);if(!m){tn.nodeValue=el._cnt;return;}
+  const to=parseFloat(m[0].replace(/,/g,'')),dec=(m[1]||'').length-1>0?(m[1].length-1):0,comma=m[0].includes(','),t0=performance.now(),ms=+(el.dataset.ms||1200);
+  const fmt=v=>{let t=v.toFixed(dec);if(comma)t=Number(t).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});return el._cnt.slice(0,m.index)+t+el._cnt.slice(m.index+m[0].length);};
+  const tick=now=>{const k=Math.min(1,(now-t0)/ms);tn.nodeValue=fmt(to*(1-Math.pow(1-k,3)));if(k<1)el._raf=requestAnimationFrame(tick);else tn.nodeValue=el._cnt;};
+  tn.nodeValue=fmt(0);el._raf=requestAnimationFrame(tick);
+}
+function pathFx(el,p){
+  const b=rectIn(el),cx=b.x+b.w/2,cy=b.y+b.h/2,L=p.getTotalLength(),S=stage.getBoundingClientRect(),k=stage._s,M=p.getScreenCTM(),fr=[];
+  for(let j=0;j<=24;j++){const q=p.getPointAtLength(L*j/24),x=((M.a*q.x+M.c*q.y+M.e)-S.left)/k,y=((M.b*q.x+M.d*q.y+M.f)-S.top)/k;fr.push({transform:'translate('+(x-cx)+'px,'+(y-cy)+'px)',opacity:j?1:0});}
+  fr[fr.length-1].transform='none';
+  el.animate(fr,{duration:+(el.dataset.ms||1400),easing:'cubic-bezier(.45,0,.25,1)'});
+}
+function morphFx(a,b){
+  [a,b].forEach(x=>x.querySelectorAll('[data-m]').forEach(t=>{if(getComputedStyle(t).display==='inline')t.style.display='inline-block';}));
+  const from={};a.querySelectorAll('[data-m]').forEach(t=>from[t.dataset.m]=rectIn(t));
+  a.style.visibility='hidden';
+  b.style.transition='none';b.classList.remove('pending','morph');void b.offsetWidth;b.style.transition='';
+  b.querySelectorAll('[data-m]').forEach(t=>{const p=from[t.dataset.m],q=rectIn(t);
+    if(p)t.animate([{transform:'translate('+(p.x-q.x)+'px,'+(p.y-q.y)+'px)'},{transform:'none'}],{duration:850,easing:'cubic-bezier(.65,0,.35,1)'});
+    else t.animate([{opacity:0},{opacity:0,offset:.55},{opacity:1}],{duration:850,easing:'ease'});});
+  const g=a.cloneNode(true);g.removeAttribute('id');g.style.visibility='inherit';g.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));
+  g.querySelectorAll('[data-m]').forEach(t=>{if(b.querySelector('[data-m="'+t.dataset.m+'"]'))t.style.visibility='hidden';});
+  a.parentNode.insertBefore(g,a);g.animate([{opacity:1},{opacity:0}],{duration:450,easing:'ease'}).onfinish=()=>g.remove();
+}
+function fxParts(s){
+  if(!s._veil){
+    s._veil=[0,1].map(()=>{const d=document.createElement('div');d.className='pl-veil pl-off';return d;});
+    s._lbar=document.createElement('div');s._lbar.className='pl-lbar pl-off';
+    s._run=document.createElement('div');s._run.className='pl-run pl-off';
+    s.append(s._run,...s._veil,s._lbar);
+  }
+  return s;
+}
+function mbox(el){return{x:parseFloat(el.style.left)||0,y:parseFloat(el.style.top)||0,w:parseFloat(el.style.width)||0,h:parseFloat(el.style.height)||0};}
+function fxState(i,n,animate){
+  const s=slides[i];let ls=null,rn=null,zm=null,bl=null,last=null;const txt=new Map(),pan=new Map(),kb=new Map(),dims={};
+  steps[i].forEach((g,gi)=>g.forEach(el=>{const f=el.dataset.fx,shown=gi<n;
+    if(el.dataset.dimgroup&&shown){const d=dims[el.dataset.dimgroup]=dims[el.dataset.dimgroup]||{max:-1,els:[]};d.max=Math.max(d.max,gi);d.els.push([el,gi]);}
+    if(el.dataset.dimgroup&&!shown)el.classList.remove('pl-dim');
+    if(!shown)return;
+    if(f==='lspot')ls=el;else if(f==='lspot-off')ls=null;
+    else if(f==='run')rn=el;else if(f==='run-off')rn=null;
+    else if(f==='zoom')zm=el;else if(f==='zoom-off')zm=null;
+    else if(f==='blur')bl=el;else if(f==='blur-off')bl=null;
+    else if(f==='text')txt.set(el.dataset.target,el);
+    else if(f==='pan')pan.set(el.dataset.target,el);
+    else if(f==='kenburns')kb.set(el.dataset.target,el);
+    if(animate&&gi===n-1&&/^(pulse|grow|shine|shake|text)$/.test(f))(last=last||[]).push(el);
+  }));
+  Object.values(dims).forEach(d=>d.els.forEach(([el,gi])=>el.classList.toggle('pl-dim',gi<d.max)));
+  const instant=(el,fn)=>{if(!animate){el.style.transition='none';fn();void el.offsetWidth;el.style.transition='';}else fn();};
+  const any=ls||rn||s._veil;
+  if(any){fxParts(s);
+    if(ls){const b=mbox(ls),ly=+ls.dataset.ly,lh=+ls.dataset.lh,bg=ls.dataset.bg||'#FFFFFF',[v1,v2]=s._veil,wasOn=!v1.classList.contains('pl-off');
+      const put=()=>{Object.assign(v1.style,{left:b.x+'px',top:b.y+'px',width:b.w+'px',height:Math.max(0,ly-b.y)+'px',background:bg});
+        Object.assign(v2.style,{left:b.x+'px',top:(ly+lh)+'px',width:b.w+'px',height:Math.max(0,b.y+b.h-ly-lh)+'px',background:bg});
+        Object.assign(s._lbar.style,{left:(b.x+8)+'px',top:(ly+6)+'px',height:Math.max(0,lh-12)+'px',background:ls.dataset.bar||'#2459C9'});};
+      [v1,v2,s._lbar].forEach(x=>instant(x,()=>{}));
+      if(!animate||!wasOn){[v1,v2,s._lbar].forEach(x=>{x.style.transition='none';});put();[v1,v2,s._lbar].forEach(x=>{void x.offsetWidth;x.style.transition='';});}else put();
+      [v1,v2,s._lbar].forEach(x=>instant(x,()=>x.classList.remove('pl-off')));
+    }else [...s._veil,s._lbar].forEach(x=>instant(x,()=>x.classList.add('pl-off')));
+    if(rn){const b=mbox(rn),wasOn=!s._run.classList.contains('pl-off');
+      const put=()=>Object.assign(s._run.style,{left:b.x+'px',top:b.y+'px',width:b.w+'px',height:b.h+'px'});
+      if(!animate||!wasOn){s._run.style.transition='none';put();void s._run.offsetWidth;s._run.style.transition='';}else put();
+      instant(s._run,()=>s._run.classList.remove('pl-off'));
+    }else instant(s._run,()=>s._run.classList.add('pl-off'));
+  }
+  // blur everything on the slide except the part that holds the target
+  if(bl||s.classList.contains('pl-blurs')){s.classList.add('pl-blurs');
+    const t=bl&&s.querySelector('#'+bl.dataset.target);
+    [...s.children].forEach(c=>{if(c.tagName==='ASIDE'||/^pl-(?!bl\b|dim\b)/.test(c.className)||c.hasAttribute('data-build-in')&&/^(lspot|run|zoom|blur|text|pan|kenburns|pulse|grow|shine|shake|spot|cursor|click)/.test(c.getAttribute('data-build-in')))return;
+      instant(c,()=>c.classList.toggle('pl-bl',!!t&&!c.contains(t)&&c!==t));});
+    if(!bl&&!animate)s.classList.remove('pl-blurs');
+  }
+  // text values: the element keeps its last text in the HTML (for the PDF); data-start is what shows before any text step
+  s.querySelectorAll('[data-start]').forEach(t=>{if(t._final===undefined)t._final=t.textContent;const m=txt.get(t.id);t.textContent=m?m.dataset.text:t.dataset.start;});
+  pan.forEach((m,id)=>{const t=s.querySelector('#'+id);if(t){t.style.transition=animate?'transform '+(m.dataset.ms||2000)+'ms cubic-bezier(.65,0,.35,1)':'none';t.style.transform='translateY('+(m.dataset.y||0)+'px)';}});
+  s.querySelectorAll('[data-panned]').forEach(t=>{if(!pan.has(t.id)){t.style.transition='none';t.style.transform='';}});
+  pan.forEach((m,id)=>{const t=s.querySelector('#'+id);if(t)t.dataset.panned=1;});
+  kb.forEach((m,id)=>{const t=s.querySelector('#'+id);if(t){t.style.transformOrigin=m.dataset.origin||'50% 50%';t.style.transition=animate?'transform '+(m.dataset.ms||6000)+'ms linear':'none';t.style.transform='scale('+(m.dataset.scale||1.12)+')';t.dataset.kb=1;}});
+  s.querySelectorAll('[data-kb]').forEach(t=>{if(!kb.has(t.id)){t.style.transition='none';t.style.transform='';}});
+  // camera: zoom the whole slide into the marker's box
+  if(zm){const b=mbox(zm),pad=+(zm.dataset.pad||40),k=Math.min(1920/(b.w+2*pad),1080/(b.h+2*pad),+(zm.dataset.max||3));
+    s.style.transformOrigin='0 0';s.style.transition=animate?'transform .9s cubic-bezier(.65,0,.35,1)':'none';
+    s.style.transform='translate('+(960-(b.x+b.w/2)*k)+'px,'+(540-(b.y+b.h/2)*k)+'px) scale('+k+')';}
+  else if(s.style.transform){s.style.transition=animate?'transform .9s cubic-bezier(.65,0,.35,1)':'none';s.style.transform='';}
+  (last||[]).forEach(m=>{const t=s.querySelector('#'+m.dataset.target);if(!t)return;const f=m.dataset.fx;
+    if(f==='pulse')t.animate([{transform:'scale(1)'},{transform:'scale(1.07)'},{transform:'scale(1)'},{transform:'scale(1.07)'},{transform:'scale(1)'}],{duration:900,easing:'ease-in-out'});
+    else if(f==='grow')t.animate([{transform:'scale(1)'},{transform:'scale(1.2)',offset:.4},{transform:'scale(1)'}],{duration:800,easing:'cubic-bezier(.2,.7,.2,1)'});
+    else if(f==='shake')t.animate([0,-14,14,-10,10,-5,0].map(x=>({transform:'translateX('+x+'px)'})),{duration:480,easing:'ease-out'});
+    else if(f==='text')t.animate([{backgroundColor:'rgba(255,214,64,.6)'},{backgroundColor:'rgba(255,214,64,0)'}],{duration:900,easing:'ease-out'});
+    else if(f==='shine'){const r=rectIn(t),g=document.createElement('div');Object.assign(g.style,{position:'absolute',left:r.x+'px',top:r.y+'px',width:r.w+'px',height:r.h+'px',overflow:'hidden',pointerEvents:'none',zIndex:35,borderRadius:getComputedStyle(t).borderRadius});
+      g.innerHTML='<div style="position:absolute;top:0;left:-40%;width:30%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg)"></div>';s.appendChild(g);
+      g.firstChild.animate([{left:'-40%'},{left:'120%'}],{duration:800,easing:'ease-in-out'}).onfinish=()=>g.remove();}
+  });
+}
+function rectIn(el){const r=el.getBoundingClientRect(),S=stage.getBoundingClientRect(),k=stage._s;return{x:(r.left-S.left)/k,y:(r.top-S.top)/k,w:r.width/k,h:r.height/k};}
+function topIds(sec){return [...sec.querySelectorAll('[id]')].filter(el=>!el.parentElement.closest('section [id]'));}
+function show(n,dir){
+  if(n<0||n>=slides.length)return;
+  const a=slides[cur],b=slides[n];
+  if(a._fx&&a._fx.leave&&n!==cur)try{a._fx.leave();}catch(e){console.error(e);}
+  const target=(!animOn||dir<0)?steps[n].length:seen[n];
+  setBuild(n,target,false);
+  const magic=b.getAttribute('data-transition')==='magic'&&Math.abs(n-cur)===1&&n!==cur;
+  if(magic){
+    const before={};
+    for(const el of topIds(a))before[el.id]={r:rectIn(el),o:getComputedStyle(el).opacity};
+    a.classList.remove('on');b.classList.add('on');
+    const moved=[];
+    for(const el of topIds(b)){
+      const p=before[el.id];
+      if(!p){el.animate([{opacity:0},{opacity:getComputedStyle(el).opacity}],{duration:450,easing:'ease'});continue;}
+      const q=rectIn(el);
+      const dx=p.r.x-q.x,dy=p.r.y-q.y,sx=q.w?p.r.w/q.w:1,sy=q.h?p.r.h/q.h:1;
+      if(Math.abs(dx)<1&&Math.abs(dy)<1&&Math.abs(sx-1)<.01&&Math.abs(sy-1)<.01&&p.o===getComputedStyle(el).opacity)continue;
+      el.animate([{transformOrigin:'0 0',transform:'translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')',opacity:p.o},{transformOrigin:'0 0',transform:'none',opacity:getComputedStyle(el).opacity}],{duration:700,easing:'cubic-bezier(.4,0,.2,1)'});
+    }
+  }else{
+    a.classList.remove('on');b.classList.add('on');
+    if(n!==cur)b.animate([{opacity:0},{opacity:1}],{duration:400,easing:'ease'});
+  }
+  cur=n;step=target;seen[n]=Math.max(seen[n],step);
+  if(b._fx&&b._fx.enter)try{b._fx.enter();}catch(e){console.error(e);}
+  hideCopy();update();
+}
+function next(){if(animOn&&step<steps[cur].length){step++;seen[cur]=Math.max(seen[cur],step);setBuild(cur,step,true);update();}else show(cur+1,1);}
+function prev(){show(cur-1,-1);}
+// the on-screen arrows turn the page at once, without stepping through the builds left on this slide
+function nextPage(){show(cur+1,1);}
+// R or the bar button: put this slide back to its first screen, so its builds can be watched again with → or Space
+function replay(){
+  if(!steps[cur].length){toast('이 장은 애니메이션이 없어요');return;}
+  if(!animOn){toast('애니메이션이 꺼져 있어요. A로 켜면 다시 볼 수 있어요',2600);return;}
+  step=0;seen[cur]=0;setBuild(cur,0,false);
+  slides[cur].animate([{opacity:.4},{opacity:1}],{duration:300,easing:'ease'});
+  hideCopy();toast('처음 화면으로 돌렸어요. → 키를 누르면 다시 나와요',2400);update();
+}
+function go(n){n=Math.max(0,Math.min(slides.length-1,n));if(n!==cur)show(n,n<cur?-1:1);}
+// ---- presenter notes: the aside's plain text laid out as a card ----
+// first sentence = the point of the slide, the rest one sentence per line, notes about how outputs were made go to the bottom
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const META=/실제로 실행한 결과|셀 번호가|그 부분은 빼고 옮겼어요/;
+function slideTitle(s){const h=s.querySelector('h1,h2,h3');return h?h.textContent.trim():'';}
+function markNote(t){
+  // code-like words (names with _ . ( ) =, ...Error, a lowercase word standing alone, not inside an English phrase such as New repository) become code chips, chapter numbers before 에서/의 become pills
+  let out='',last=0;
+  t.replace(/[A-Za-z_]\w*(?:\.\w+)*(?:\([^()\s]*\))?|\[[^\]\s]*\]/g,(w,i)=>{
+    const alone=!/[A-Za-z]\s*$/.test(t.slice(0,i))&&!/^\s*[A-Za-z]/.test(t.slice(i+w.length));
+    const code=/[_().=\[\]]/.test(w)||/Error$/.test(w)||(alone&&/^[a-z][a-z0-9]+$/.test(w));
+    out+=esc(t.slice(last,i))+(code?'<code>'+esc(w)+'</code>':esc(w));last=i+w.length;return w;});
+  out+=esc(t.slice(last));
+  return out.replace(/(^|[^\w>])(0[1-9]|[12][0-9])(?=(에서|의|챕터)[\s,.])/g,'$1<span class="ch">$2</span>');
+}
+function renderNotes(text){
+  const t=text.replace(/\s+/g,' ').trim();
+  const ss=t?t.split(/(?<=[.?!])\s+(?=\S)/):[];
+  const main=ss.filter(x=>!META.test(x)),meta=ss.filter(x=>META.test(x));
+  const n=steps[cur].length,title=slideTitle(slides[cur]),nt=cur+1<slides.length?slideTitle(slides[cur+1]):'';
+  const body=main.length?'<p class="lead">'+markNote(main[0])+'</p><ul>'+main.slice(1).map(x=>'<li>'+markNote(x)+'</li>').join('')+'</ul>'+(meta.length?'<div class="meta">'+meta.map(markNote).join(' ')+'</div>':'')
+    :'<p class="none">이 장은 노트가 없어요.</p>';
+  $('pl-notes').querySelector('.nin').innerHTML='<div class="nh" title="끌어서 옮기기, 두 번 누르면 처음 자리"><svg class="grip" viewBox="0 0 12 20"><circle cx="3" cy="4" r="1.6"/><circle cx="9" cy="4" r="1.6"/><circle cx="3" cy="10" r="1.6"/><circle cx="9" cy="10" r="1.6"/><circle cx="3" cy="16" r="1.6"/><circle cx="9" cy="16" r="1.6"/></svg><div class="nh-t"><div class="nh-k">발표자 노트 · '+(cur+1)+' / '+slides.length+'</div><div class="nh-h">'+esc(title)+'</div></div><button class="nx" aria-label="노트 닫기">×</button></div>'
+    +'<div class="nb">'+body+'</div>'
+    +'<div class="nf"><span>'+(n?'애니메이션 <b>'+step+' / '+n+'</b>':'애니메이션 없음')+'</span><span>'+(nt?'다음 장 <b>'+esc(nt)+'</b>':'마지막 장')+'</span></div>';
+  $('pl-notes').querySelector('.nx').onclick=()=>notes(false);
+}
+function notes(show){const el=$('pl-notes');el.classList.toggle('show',show===undefined?!el.classList.contains('show'):show);$('pl-nb').classList.toggle('on',el.classList.contains('show'));placeNotes();}
+// The notes card works like a window: drag the top strip to move it, drag an edge or corner to resize it,
+// double-click the top strip to put it back. Position and size are kept in localStorage (slides-notes-box).
+// On phone width the card keeps its fixed layout.
+const NBOX='slides-notes-box',NMIN_W=300,NMIN_H=180,NGAP=8;
+let nbox=null;try{nbox=JSON.parse(localStorage.getItem(NBOX));}catch(e){}
+const nwin=()=>innerWidth>640;
+function placeNotes(){
+  const el=$('pl-notes');
+  if(!nbox||!nwin()){el.style.cssText='';return;}
+  const vw=innerWidth,vh=innerHeight;
+  const w=Math.max(NMIN_W,Math.min(nbox.w,vw-2*NGAP));
+  const h=nbox.h?Math.max(NMIN_H,Math.min(nbox.h,vh-2*NGAP)):0;
+  el.style.right=el.style.bottom='auto';el.style.width=w+'px';el.style.height=h?h+'px':'';
+  const left=Math.max(NGAP,Math.min(nbox.x,vw-w-NGAP));
+  el.style.left=left+'px';
+  const oh=h||Math.min(el.offsetHeight||NMIN_H,vh-2*NGAP);
+  const top=Math.max(NGAP,Math.min(nbox.y,vh-Math.min(oh,vh-2*NGAP)-NGAP));
+  el.style.top=top+'px';el.style.maxHeight=h?'none':(vh-top-NGAP)+'px';
+}
+function saveNotes(){try{nbox?localStorage.setItem(NBOX,JSON.stringify(nbox)):localStorage.removeItem(NBOX);}catch(e){}}
+let ndrag=null,nlast=0;
+$('pl-notes').addEventListener('pointerdown',e=>{
+  if(!nwin()||e.button!==0||e.target.closest('.nx'))return;
+  const rz=e.target.closest('.rz'),el=$('pl-notes');
+  if(!rz&&!e.target.closest('.nh'))return;
+  e.preventDefault();
+  const r=el.getBoundingClientRect();
+  // double-click on the top strip puts the card back where it started
+  const now=Date.now();
+  if(!rz&&now-nlast<350){nlast=0;nbox=null;saveNotes();placeNotes();toast('노트 창을 처음 자리로 돌렸어요');return;}
+  nlast=rz?0:now;
+  ndrag={d:rz?rz.dataset.d:'move',x:e.clientX,y:e.clientY,r,h:nbox&&nbox.h?r.height:0};
+  el.setPointerCapture(e.pointerId);el.classList.add('moving');
+});
+$('pl-notes').addEventListener('pointermove',e=>{
+  if(!ndrag)return;
+  const d=ndrag.d,dx=e.clientX-ndrag.x,dy=e.clientY-ndrag.y,r=ndrag.r;
+  let x=r.left,y=r.top,w=r.width,h=ndrag.h;
+  if(d==='move'){x+=dx;y+=dy;}
+  else{
+    if(d.includes('e'))w=Math.max(NMIN_W,r.width+dx);
+    if(d.includes('w')){w=Math.max(NMIN_W,r.width-dx);x=r.right-w;}
+    if(d.includes('s'))h=Math.max(NMIN_H,r.height+dy);
+    if(d.includes('n')){h=Math.max(NMIN_H,r.height-dy);y=r.bottom-h;}
+  }
+  nbox={x,y,w,h};placeNotes();
+  const el=$('pl-notes');nbox.x=parseFloat(el.style.left);nbox.y=parseFloat(el.style.top);nbox.w=el.offsetWidth;
+});
+function endDrag(){if(!ndrag)return;ndrag=null;$('pl-notes').classList.remove('moving');saveNotes();}
+$('pl-notes').addEventListener('pointerup',endDrag);
+$('pl-notes').addEventListener('pointercancel',endDrag);
+function update(){
+  $('pl-count').textContent=(cur+1)+' / '+slides.length;
+  const aside=slides[cur].querySelector('aside');
+  renderNotes(aside?aside.textContent:'');
+  bandColor();
+  // A sandboxed preview (about:srcdoc) blocks replaceState; the page number just stays out of the address there.
+  try{history.replaceState(null,'','#'+(cur+1));}catch(e){}
+}
+let toastT;
+function toast(msg,ms){const t=$('pl-toast');clearTimeout(toastT);if(!msg){t.classList.remove('show');return;}t.textContent=msg;t.classList.add('show');toastT=setTimeout(()=>t.classList.remove('show'),ms||1800);}
+function setAnim(on){
+  animOn=on;try{localStorage.setItem('slides-anim',on?'on':'off');}catch(e){}
+  animBtn();
+  if(!on){step=steps[cur].length;seen[cur]=step;setBuild(cur,step,true);}
+  toast(on?'애니메이션을 켰어요':'애니메이션을 껐어요. 모든 장을 다 펼쳐서 보여 줘요');update();
+}
+function animBtn(){const b=$('pl-anim');b.classList.toggle('on',!animOn);b.dataset.tip=animOn?'애니메이션 끄기 (A)':'애니메이션 켜기 (A)';b.setAttribute('aria-label',b.dataset.tip);}
+function help(show){const h=$('pl-help');h.classList.toggle('show',show===undefined?!h.classList.contains('show'):show);$('pl-bar').classList.toggle('keep',h.classList.contains('show'));}
+function fullscreen(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+// Page jump: type the page number, then Enter
+let jump='',jumpT;
+function setJump(v){jump=v;clearTimeout(jumpT);if(jump){toast(jump+'쪽으로 가려면 Enter',4000);jumpT=setTimeout(()=>{jump='';},4000);}else toast('');}
+addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('input'))return;
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(/^[0-9]$/.test(e.key)){setJump((jump+e.key).slice(0,3));return;}
+  if(jump&&e.key==='Enter'){e.preventDefault();const n=+jump;setJump('');if(n>0)go(n-1);return;}
+  if(jump&&e.key==='Backspace'){e.preventDefault();setJump(jump.slice(0,-1));return;}
+  if(e.key==='Escape'){setJump('');help(false);return;}
+  if(e.key==='?'){help();return;}
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next();}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev();}
+  else if(e.key==='Home')go(0);
+  else if(e.key==='End')go(slides.length-1);
+  else if(e.key==='n'||e.key==='N')notes();
+  else if(e.key==='a'||e.key==='A')setAnim(!animOn);
+  else if(e.key==='r'||e.key==='R')replay();
+  else if(e.key==='f'||e.key==='F')fullscreen();
+});
+// Mouse: only the left and right arrow buttons turn the page. Clicks on the slide itself do nothing,
+// so text can be selected and copied anywhere.
+$('pl-hl').onclick=prev;$('pl-hr').onclick=nextPage;
+// Copy button on code blocks: boxes whose text lines are all monospace.
+// Terminal blocks copy only the commands after "$ ", other blocks copy every line.
+const isMono=el=>/JetBrains/.test(getComputedStyle(el).fontFamily);
+function isBox(el){const cs=getComputedStyle(el),c=cs.backgroundColor.match(/[\d.]+/g);return (c&&(c[3]===undefined||+c[3]>.5))||parseFloat(cs.borderTopWidth)>0;}
+function lines(el){return [...el.querySelectorAll('p')].filter(p=>getComputedStyle(p).position!=='absolute');}
+const boxes=[...stage.querySelectorAll('section div')].filter(el=>{
+  if(!isBox(el))return false;
+  const ps=lines(el);
+  if(!ps.length||!ps.every(isMono)||el.textContent.trim().length<3)return false;
+  // skip small labels such as folder boxes and key caps: keep commands, several lines, or a wide box
+  return ps.length>1||/\$\s/.test(el.textContent)||el.getBoundingClientRect().width/stage._s>=360;
+});
+const codes=boxes.filter(b=>!boxes.some(o=>o!==b&&o.contains(b)));
+codes.forEach(el=>{if(codeText(el).text.trim())el.dataset.code='';});
+function brText(n){return [...n.childNodes].map(c=>c.nodeType===3?c.nodeValue:c.nodeName==='BR'?'\n':brText(c)).join('');}
+function codeText(el){
+  const ls=lines(el).flatMap(p=>brText(p).split('\n')).map(l=>l.replace(/\u00a0/g,' ').replace(/\s+$/,''));
+  const cmds=ls.map(l=>l.match(/^\s*(?:\S*\s)?\$\s+(.+)$/)).filter(Boolean).map(m=>m[1]);
+  return cmds.length?{text:cmds.join('\n'),label:'명령 복사'}:{text:ls.join('\n').replace(/^\n+|\n+$/g,''),label:'복사'};
+}
+let hovered=null,copyT=0;
+const copyBtn=$('pl-copy');
+function setCopyTip(t){copyBtn.dataset.tip=t;copyBtn.setAttribute('aria-label',t);}
+function copySize(){return Math.round(Math.max(24,Math.min(34,34*stage._s*1.3)));}
+function hideCopy(){hovered=null;copyBtn.style.display='none';}
+// The button goes in the box's top-right corner. If text of the slide sits there (a short one-line box,
+// a small label such as "Python"), it tries the bottom-right corner, then just outside the box or on its corner.
+function textRects(){
+  const out=[],w=document.createTreeWalker(slides[cur],NodeFilter.SHOW_TEXT);
+  while(w.nextNode()){const t=w.currentNode;if(!t.nodeValue.trim()||t.parentElement.closest('aside,.pending'))continue;
+    const rg=document.createRange();rg.selectNodeContents(t);for(const c of rg.getClientRects())if(c.width&&c.height)out.push(c);}
+  return out;
+}
+function placeCopy(r,w){
+  // the side arrows and the bottom bar show while the mouse moves, so the button keeps off them too
+  const h=w,g=Math.round(w*.24),txt=textRects().concat(['pl-hl','pl-hr','pl-bar','pl-cp'].map(id=>$(id).getBoundingClientRect()));
+  const spots=[[r.right-g-w,r.top+g],[r.right-g-w,r.bottom-g-h],[r.right+g,r.top],[r.right-w/2,r.top-h/2],[r.right-w,r.top-g-h],[r.right-w,r.bottom+g],[r.right-w/2,r.bottom-h/2],[r.left-g-w,r.top],[r.left-w/2,r.top-h/2]];
+  const inView=([x,y])=>x>=4&&y>=4&&x+w<=innerWidth-4&&y+h<=innerHeight-4;
+  const hits=([x,y])=>txt.filter(c=>c.right>x-3&&c.left<x+w+3&&c.bottom>y-3&&c.top<y+h+3).length;
+  const ok=spots.filter(inView),free=ok.find(s=>!hits(s));
+  if(free)return [...free,0];
+  const best=ok.sort((a,b)=>hits(a)-hits(b))[0]||spots[0];
+  return [...best,hits(best)];
+}
+function showCopy(el){
+  if(hovered===el)return;
+  hovered=el;const q=el.getBoundingClientRect();
+  // a cover box may run off the edge of the screen: use the part that is on screen
+  const r={left:Math.max(q.left,0),top:Math.max(q.top,0),right:Math.min(q.right,innerWidth),bottom:Math.min(q.bottom,innerHeight)};
+  // on a small screen the slide shrinks, so the button shrinks with it (34px at full size, 24px at the smallest);
+  // when no spot is free of slide text, a 22px button tries again
+  let z=copySize(),[x,y,hit]=placeCopy(r,z);
+  if(hit&&z>22){const t=placeCopy(r,22);if(t[2]<hit){[x,y]=t;z=22;}}
+  setCopyTip(codeText(el).label);clearTimeout(copyT);copyBtn.classList.remove('done');
+  copyBtn.style.width=copyBtn.style.height=z+'px';copyBtn.style.setProperty('--ic',Math.round(z*.53)+'px');copyBtn.style.left=x+'px';copyBtn.style.top=y+'px';copyBtn.style.display='flex';
+}
+// while the mouse travels from the box to a button placed outside it, keep the button
+function nearCopy(x,y){
+  if(!hovered||copyBtn.style.display==='none')return false;
+  const a=hovered.getBoundingClientRect(),b=copyBtn.getBoundingClientRect();
+  return x>=Math.min(a.left,b.left)&&x<=Math.max(a.right,b.right)&&y>=Math.min(a.top,b.top)&&y<=Math.max(a.bottom,b.bottom)&&(x>=b.left-12&&x<=b.right+12||y>=b.top-12&&y<=b.bottom+12);
+}
+addEventListener('mousemove',e=>{
+  const t=e.target;
+  const onUi=t.closest&&t.closest('#pl-bar,#pl-notes,#pl-help,#pl-copy,.hint');
+  if(t===copyBtn||copyBtn.contains(t)||nearCopy(e.clientX,e.clientY))return;
+  // find the box by position, because drawings placed over a box can be the event target
+  let c=null,area=Infinity;
+  if(!onUi)for(const el of slides[cur].querySelectorAll('[data-code]')){
+    if(el.closest('.pending'))continue;
+    const r=el.getBoundingClientRect();
+    if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom&&r.width*r.height<area){c=el;area=r.width*r.height;}
+  }
+  if(c)showCopy(c);else hideCopy();
+});
+async function writeClip(text){
+  try{await navigator.clipboard.writeText(text);return true;}catch(e){}
+  const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+  let ok=false;try{ok=document.execCommand('copy');}catch(e){}
+  ta.remove();return ok;
+}
+copyBtn.onclick=async()=>{
+  if(!hovered)return;
+  const ok=await writeClip(codeText(hovered).text);
+  clearTimeout(copyT);
+  if(!ok){toast('복사가 안 돼요. 드래그해서 선택해 주세요',2600);return;}
+  const label=codeText(hovered).label;
+  copyBtn.classList.add('done');setCopyTip('복사했어요');
+  copyT=setTimeout(()=>{copyBtn.classList.remove('done');setCopyTip(label);},1500);
+};
+$('pl-prev').onclick=prev;$('pl-next').onclick=next;
+// a clicked button keeps focus, and Space or Enter would press it again on top of the key's own action
+for(const btn of document.querySelectorAll('button'))btn.addEventListener('click',()=>btn.blur());
+addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1));if(n>0)go(n-1);});
+addEventListener('resize',()=>{hideCopy();placeNotes();});
+$('pl-nb').onclick=()=>notes();
+$('pl-fs').onclick=fullscreen;
+$('pl-anim').onclick=()=>setAnim(!animOn);
+$('pl-replay').onclick=replay;
+$('pl-help-btn').onclick=()=>help();
+// the PDF of this deck sits next to the HTML with the same name (주제-slides.pdf)
+$('pl-pdf').onclick=()=>{const a=document.createElement('a');a.href=PDF_NAME;a.download=PDF_NAME;document.body.appendChild(a);a.click();a.remove();};
+// the page counter turns into a page-number box when clicked
+$('pl-count').onclick=()=>{$('pl-bar').classList.add('jump');$('pl-go').focus();};
+$('pl-go').addEventListener('blur',()=>{$('pl-go').value='';$('pl-bar').classList.remove('jump');});
+$('pl-go').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){const n=parseInt(e.target.value);e.target.blur();if(n>0)go(n-1);}
+  else if(e.key==='Escape'){e.target.blur();}
+});
+let tx=null;addEventListener('touchstart',e=>{tx=e.target.closest&&e.target.closest('#pl-notes')?null:e.touches[0].clientX;});addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)(d<0?next:prev)();tx=null;});
+// slide scripts: see the note at the top of build_player.js
+slides.forEach(s=>{
+  const js=s.querySelector('script[type="text/slide-js"]');
+  if(!js)return;
+  try{s._fx=new Function('sec','api',js.textContent)(s,{animOn:()=>animOn,rectIn})||{};}catch(e){console.error(e);}
+});
+const start=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1));
+slides.forEach((s,i)=>setBuild(i,0,false));
+cur=start;step=animOn?0:steps[cur].length;seen[cur]=step;setBuild(cur,step,false);
+animBtn();
+slides[cur].classList.add('on');update();
+// The bands around the stage take a slightly darker shade of the slide's own background.
+function bandColor(){
+  const c=(getComputedStyle(slides[cur]).backgroundColor.match(/[\d.]+/g)||[]).map(Number);
+  const [r,g,b]=c.length>=3&&c[3]!==0?c:[246,245,241],f=(.3*r+.59*g+.11*b)>128?.95:.7;
+  document.body.style.background='rgb('+[r,g,b].map(v=>Math.round(v*f)).join(',')+')';
+  // the copyright line in the bottom-right corner follows the slide's shade; the cover has its own line
+  // where a box of the slide (a window drawn to the slide's edge) runs under it, it sits on a chip of the slide's colour
+  const cp=$('pl-cp');cp.classList.toggle('dark',f<.9);cp.classList.toggle('off',cur===0);
+  cp.style.setProperty('--cpbg','rgb('+[r,g,b].join(',')+')');cp.classList.toggle('chip',cur>0&&cpUnder(slides[cur]));
+}
+function cpUnder(sec){
+  if(sec._cpu!==undefined)return sec._cpu;
+  const k=stage._s,S=sec.getBoundingClientRect(),cp=$('pl-cp'),w=cp.offsetWidth+16,h=cp.offsetHeight+8;
+  const z={l:1920-28-w+8,t:1080-16-h+4,r:1920-20,b:1080-12};
+  return sec._cpu=[...sec.querySelectorAll('*')].some(el=>{
+    if(el.closest('aside'))return false;const cs=getComputedStyle(el);
+    if(cs.backgroundColor==='rgba(0, 0, 0, 0)'&&cs.borderTopWidth==='0px'&&!/^(IMG|svg)$/i.test(el.tagName))return false;
+    const q=el.getBoundingClientRect(),x=(q.left-S.left)/k,y=(q.top-S.top)/k,qw=q.width/k,qh=q.height/k;
+    if(!qw||!qh||(qw>=1900&&qh>=1000))return false;
+    return x<z.r&&x+qw>z.l&&y<z.b&&y+qh>z.t;});
+}
+bandColor();
+// The arrows and the bottom bar show while the mouse moves and hide 2 seconds after it stops,
+// so they do not sit on top of the slide on a small screen. They stay while the mouse is on them.
+let uiT=0;
+function showUi(ms){document.body.classList.add('ui');clearTimeout(uiT);uiT=setTimeout(()=>document.body.classList.remove('ui'),ms);}
+addEventListener('mousemove',e=>{const on=e.target.closest&&e.target.closest('#pl-bar,#pl-help,.hint');if(on){document.body.classList.add('ui');clearTimeout(uiT);}else showUi(2000);});
+document.documentElement.addEventListener('mouseleave',()=>{clearTimeout(uiT);document.body.classList.remove('ui');});
+addEventListener('touchstart',()=>showUi(3000),{passive:true});
+addEventListener('resize',fit);
+// In a small window the whole slide gets small: suggest full screen once per visit (not on a touch screen).
+try{if(stage._s<.7&&!document.fullscreenElement&&!matchMedia('(pointer:coarse)').matches&&!sessionStorage.getItem('slides-fs-tip')){sessionStorage.setItem('slides-fs-tip','1');setTimeout(()=>toast('전체 화면(F)으로 보면 글자가 커져요',4000),600);}}catch(e){}
+if(slides[cur]._fx&&slides[cur]._fx.enter)try{slides[cur]._fx.enter();}catch(e){console.error(e);}
+</script>
+</body></html>

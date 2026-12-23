@@ -51,7 +51,7 @@
   "url": "http://127.0.0.1:3000/examples/cafe-site/index.html",
   "title": "카페 하루",
   "charset": "UTF-8",
-  "text": "카페 하루\n\n매일 아침 8시에 문을 여는 동네 카페예요.\n\n아메리카노 4000원, 카페라테 4500원"
+  "text": "카페 하루\n\n매일 아침 9시에 문을 여는 동네 카페예요.\n\n아메리카노 4000원, 카페라테 4500원"
  },
  "bodyflat": {
   "url": "http://127.0.0.1:3000/tools/pages/bodyflat.html",

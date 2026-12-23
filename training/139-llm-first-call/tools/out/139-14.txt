@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "~/llm-cafe/attr.py", line 10, in <module>
+    print(response.content)
+          ^^^^^^^^^^^^^^^^
+  File "/tmp/olv/lib/python3.13/site-packages/pydantic/main.py", line 1110, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'ChatResponse' object has no attribute 'content'

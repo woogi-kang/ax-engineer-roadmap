@@ -232,8 +232,8 @@ def widest(lines, fs):
 
 # ---------- cover ----------
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       f'<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 보충 학습 자료</p>',
-       f'<h1{SLAM(1)} style="font-size:84px;font-weight:900;line-height:1.1;color:#F6F5F1">클래스 2<br>__str__과<br>__repr__</h1>',
+       f'<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 파이썬 프로그래밍 14강</p>',
+       f'<h1{SLAM(1)} style="font-size:76px;font-weight:900;line-height:1.1;color:#F6F5F1">객체를 글자로<br>보여 주기<br>__str__, __repr__</h1>',
        f'<p style="font-size:40px;line-height:1.4;color:#BFC6D4">print했을 때<br>붕어빵이 보이게 만들기</p>',
        '<div id="cov-code" style="position:absolute;left:900px;top:300px;width:900px;height:480px;background:#252B36;border-radius:24px;padding:44px 48px;display:flex;flex-direction:column;justify-content:center;gap:16px">']
 for line, c in [("class Bread:", CK), ("    def __str__(self):", W_), ('        return "팥 붕어빵 1,000원"', CS), ("", W_),
@@ -241,12 +241,12 @@ for line, c in [("class Bread:", CK), ("    def __str__(self):", W_), ('        
     cov.append(p(f"font-family:{MONO};font-size:30px;font-weight:700;line-height:1.45;color:{c};white-space:pre", e(line) if line else "&#160;"))
 cov.append('</div>')
 cov.append(shine(2, "cov-code"))
-W("cover", cov, "24에서 붕어빵 틀을 만들었어요. 그런데 붕어빵을 통째로 print하면 꺾쇠괄호 안에 낯선 글자가 나왔어요. 이번 챕터는 그 글자를 우리가 원하는 글자로 바꿔요. 파이썬이 정해진 순간에 알아서 부르는 메서드 두 개, __str__과 __repr__을 배워요. 왜 필요한지, 언제 불리는지, 둘이 어떻게 다른지를 차례로 봐요. 그다음 붕어빵을 여러 개 담아 정렬하고, 판매할 때마다 재고가 줄어드는 노점을 만들어요.", ("intro", "들어가기"))
+W("cover", cov, "13강에서 붕어빵 틀을 만들었어요. 그런데 붕어빵을 통째로 print하면 꺾쇠괄호 안에 낯선 글자가 나왔어요. 이번 챕터는 그 글자를 우리가 원하는 글자로 바꿔요. 파이썬이 정해진 순간에 알아서 부르는 메서드 두 개, __str__과 __repr__을 배워요. 왜 필요한지, 언제 불리는지, 둘이 어떻게 다른지를 차례로 봐요. 그다음 붕어빵을 여러 개 담아 정렬하고, 판매할 때마다 재고가 줄어드는 노점을 만들어요.", ("intro", "들어가기"))
 ORDER.append("toc")
 
 # ---------- ready: a plain checklist and the four steps, no cards ----------
-o = [sec("ready")] + head("들어가기", "24에서 이어서 해요", JP)
-rows_, _ = plain_rows(96, 196, 780, [("class, __init__, self", "24"), ("메서드와 a.intro()", "24"), ("f-string과 칸 맞추기", "13"), ("return과 print의 차이", "19"), ("sorted와 key=lambda", "22")],
+o = [sec("ready")] + head("들어가기", "13강에서 이어서 해요", JP)
+rows_, _ = plain_rows(96, 196, 780, [("class, __init__, self", "13강"), ("메서드와 a.intro()", "13강"), ("f-string과 칸 맞추기", "2강"), ("return과 print의 차이", "8강"), ("sorted와 key=lambda", "11강")],
                       [620, 100], head_=["이번에 다시 쓰는 것", "챕터"], rh=96, fs=30,
                       row_attrs=[f' data-build-in="rise order 1"{DELAY(i * 90)}' for i in range(5)])
 o += rows_
@@ -257,7 +257,7 @@ for i, part in enumerate([p(f"font-size:32px;color:{INK}", "VS Code로 hello-uv 
                           p(f"font-size:32px;color:{INK}", "셀에 적고") + kbd("Shift+Enter", 28) + p(f"font-size:32px;color:{INK}", "로 실행")]):
     o.append(f'<div data-build-in="rise order {i + 2}" style="position:absolute;left:1000px;top:{262 + i * 112}px;width:824px;height:80px;display:flex;flex-direction:row;align-items:center;gap:20px">'
              + p(f"width:56px;height:56px;flex:none;border-radius:50%;background:{JP};color:#FFFFFF;font-size:30px;font-weight:900;line-height:56px;text-align:center", str(i + 1)) + part + '</div>')
-W("ready", o, "09에서 만든 hello-uv 폴더를 VS Code로 열고, basics.ipynb를 다시 열어요. 24의 Bread 틀에서 이어서 해요. 왼쪽 목록 오른쪽 숫자는 그 내용을 배운 챕터예요. 기억이 안 나면 그 챕터를 먼저 다시 봐요. 이번 챕터의 두 메서드는 글자를 return해야 해요. 19의 return과 print의 차이를 떠올려 두세요. 4파트에서는 22의 sorted와 key=lambda를 써요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 0x로 시작하는 주소는 실행할 때마다 달라져요.")
+W("ready", o, "터미널과 Git 10강에서 만든 hello-uv 폴더를 VS Code로 열고, basics.ipynb를 다시 열어요. 13강의 Bread 틀에서 이어서 해요. 왼쪽 목록 오른쪽 숫자는 그 내용을 배운 챕터예요. 기억이 안 나면 그 챕터를 먼저 다시 봐요. 이번 챕터의 두 메서드는 글자를 return해야 해요. 8강의 return과 print의 차이를 떠올려 두세요. 4파트에서는 11강의 sorted와 key=lambda를 써요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 0x로 시작하는 주소는 실행할 때마다 달라져요.")
 
 # ---------- part 1 ----------
 o = [sec("w-why")] + head(EB1, "숫자와 리스트는 잘 보이는데, 붕어빵은 안 보여요", K1)
@@ -270,7 +270,7 @@ o += cell(c2, 96, 500, 1728, 28, attrs=' data-build-in="rise order 1"', box_w=90
 y0 = oy(500, 9, 0, 28)
 o.append(underline(2, 201, int(cx(96, c2["out"][0], 28)), int(y0 + 17), RED))
 o.append(tag(cx(96, c2["out"][0], 28) + 40, y0, "Bread는 우리가 만든 틀이라 파이썬이 몰라요", RED, 2))
-W("w-why", o, "24의 마지막 오류 장면에서 시작해요. 숫자, 글자, 리스트를 print하면 우리가 넣은 그대로 보여요. 그런데 우리가 만든 붕어빵을 print하면 꺾쇠괄호 안에 낯선 글자가 나와요. 리스트에 담아 찍어도 마찬가지예요. int, str, list는 파이썬이 만든 틀이라 어떻게 보여 줄지 이미 정해져 있어요. Bread는 우리가 오늘 만든 틀이라 파이썬이 보여 주는 법을 몰라요. 그래서 틀에 보여 주는 법을 적어 줘야 해요. 주소는 실행할 때마다 달라요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p1", "왜 필요한가"))
+W("w-why", o, "13강의 마지막 오류 장면에서 시작해요. 숫자, 글자, 리스트를 print하면 우리가 넣은 그대로 보여요. 그런데 우리가 만든 붕어빵을 print하면 꺾쇠괄호 안에 낯선 글자가 나와요. 리스트에 담아 찍어도 마찬가지예요. int, str, list는 파이썬이 만든 틀이라 어떻게 보여 줄지 이미 정해져 있어요. Bread는 우리가 오늘 만든 틀이라 파이썬이 보여 주는 법을 몰라요. 그래서 틀에 보여 주는 법을 적어 줘야 해요. 주소는 실행할 때마다 달라요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p1", "왜 필요한가"))
 
 # w-big: the class is the hero; each trigger on the left draws a line to the method Python looks for
 o = [sec("w-big")] + head(EB1, "정해진 순간에 파이썬이 틀에서 찾아 부르는 메서드", K1)
@@ -293,7 +293,7 @@ for k, d, c in svg:
              f'<g fill="none" stroke="{c}" stroke-width="5" stroke-linecap="round">{d}</g></svg>')
 o.append(p(f"position:absolute;left:{MX + 60}px;top:{810 + 38}px;font-size:24px;font-weight:700;color:{GRAY}", "우리가 이름 지은 메서드라 우리가 불러요", ' data-build-in="fade order 5"'))
 o.append(caption("앞뒤 밑줄 두 개는 파이썬과 약속한 이름이에요. 틀에 없으면 기본 모양을 써요.", 950, 6))
-W("w-big", o, "큰 그림을 봐요. 틀 안의 메서드 중에 앞뒤로 밑줄이 두 개씩 붙은 것들은 파이썬과 약속한 이름이에요. 24의 __init__이 그랬어요. 찍는 순간 파이썬이 틀에서 __init__을 찾아 불렀어요. 마찬가지로 print할 때는 __str__을, 셀 마지막 줄이나 리스트 안에서 보여 줄 때는 __repr__을 찾아요. 우리는 이 메서드를 직접 부르지 않고, 이름만 맞게 적어 둬요. 틀에 없으면 파이썬은 앞 장에서 본 기본 모양을 써요. intro처럼 우리가 이름을 지은 메서드는 우리가 직접 불러야 해요.")
+W("w-big", o, "큰 그림을 봐요. 틀 안의 메서드 중에 앞뒤로 밑줄이 두 개씩 붙은 것들은 파이썬과 약속한 이름이에요. 13강의 __init__이 그랬어요. 찍는 순간 파이썬이 틀에서 __init__을 찾아 불렀어요. 마찬가지로 print할 때는 __str__을, 셀 마지막 줄이나 리스트 안에서 보여 줄 때는 __repr__을 찾아요. 우리는 이 메서드를 직접 부르지 않고, 이름만 맞게 적어 둬요. 틀에 없으면 파이썬은 앞 장에서 본 기본 모양을 써요. intro처럼 우리가 이름을 지은 메서드는 우리가 직접 불러야 해요.")
 
 # w-min: the returned text flies from the return line to the output
 o = [sec("w-min")] + head(EB1, "가장 짧은 __str__: 글자 하나를 돌려주기", K1)
@@ -305,7 +305,7 @@ rx = cx(96, '        return ', FS)
 o.append(anchor("w-min-ret", rx, ly(196, 6, FS) - 24, tw('"붕어빵이에요"', FS), 48))
 o.append(tag(1130, ly(196, 6, FS), "print하지 않고 return해요", GR, 1))
 o.append(tag(cx(96, "붕어빵이에요", FS) + 40, oy(196, 10, 0, FS), "__str__이 돌려준 글자를 print가 찍어요", K1, 3))
-W("w-min", o, "가장 짧은 __str__을 만들어요. 틀 안에 def __str__(self)를 적고 글자 하나를 return했어요. print(a)를 쳤더니 낯선 글자 대신 붕어빵이에요가 나왔어요. print가 a를 찍기 전에 a의 틀에서 __str__을 찾아 부르고, 돌려받은 글자를 찍은 거예요. __str__ 안에서 print하지 않고 return해요. 19에서 배운 것처럼 return한 글자를 print가 받아서 찍어요. 지금은 어떤 붕어빵이든 같은 글자가 나와요. 다음 파트에서 맛과 가격이 들어가게 바꿔요." + REAL)
+W("w-min", o, "가장 짧은 __str__을 만들어요. 틀 안에 def __str__(self)를 적고 글자 하나를 return했어요. print(a)를 쳤더니 낯선 글자 대신 붕어빵이에요가 나왔어요. print가 a를 찍기 전에 a의 틀에서 __str__을 찾아 부르고, 돌려받은 글자를 찍은 거예요. __str__ 안에서 print하지 않고 return해요. 8강에서 배운 것처럼 return한 글자를 print가 받아서 찍어요. 지금은 어떤 붕어빵이든 같은 글자가 나와요. 다음 파트에서 맛과 가격이 들어가게 바꿔요." + REAL)
 
 # ---------- part 2 ----------
 o = [sec("s-basic")] + head(EB2, "__str__에 self의 값을 넣어 붕어빵마다 다르게", K2)
@@ -320,14 +320,14 @@ o.append(hl(96, 196, 1220, 5, 2, "run", 1, FS))
 o.append(tag(1350, ly(196, 6, FS), "손님에게 보여 줄 메뉴판 글씨", K2, 1))
 o.append(tag(cx(96, "슈크림 붕어빵 1,200원", FS) + 50, oy(196, 12, 0, FS), "print(a): self가 a", K2, 4))
 o.append(tag(cx(96, "슈크림 붕어빵 1,200원", FS) + 50, oy(196, 12, 1, FS), "print(b): self가 b", K2, 4))
-W("s-basic", o, "__str__ 안에서 self를 쓰면 붕어빵마다 다른 글자를 돌려줄 수 있어요. 13의 f-string에 self.flavor와 self.price를 넣고, 가격에는 천 단위 콤마를 붙였어요. print(a)에서는 self가 a라서 팥 붕어빵 1,000원이, print(b)에서는 슈크림 붕어빵 1,200원이 나와요. __str__은 손님에게 보여 주는 메뉴판 글씨라고 생각하면 돼요. 사람이 읽기 좋은 글자로 적어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p2", "__str__"))
+W("s-basic", o, "__str__ 안에서 self를 쓰면 붕어빵마다 다른 글자를 돌려줄 수 있어요. 2강의 f-string에 self.flavor와 self.price를 넣고, 가격에는 천 단위 콤마를 붙였어요. print(a)에서는 self가 a라서 팥 붕어빵 1,000원이, print(b)에서는 슈크림 붕어빵 1,200원이 나와요. __str__은 손님에게 보여 주는 메뉴판 글씨라고 생각하면 돼요. 사람이 읽기 좋은 글자로 적어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p2", "__str__"))
 
 o = [sec("s-where")] + head(EB2, "print 말고도 글자가 필요한 곳에서 불려요", K2)
 FS = 34
 c2a = {"id": "c-s2", "lines": ["print(str(a))", 'print(f"주문: {a}")', 'print("오늘의 빵:", b)'], "n": 2, "out": ["팥 붕어빵 1,000원", "주문: 팥 붕어빵 1,000원", "오늘의 빵: 슈크림 붕어빵 1,200원"]}
 o += cell(c2a, 96, 196, 1000, FS)
 TX = 1160
-for i, t in enumerate(["12의 타입 바꾸기 str()에 넣어도", "f-string 중괄호 안에 넣어도", "print에 쉼표로 넘겨도"]):
+for i, t in enumerate(["1강의 타입 바꾸기 str()에 넣어도", "f-string 중괄호 안에 넣어도", "print에 쉼표로 넘겨도"]):
     o.append(lspot(i + 1, *cbox(96, 196, 1000, 3, FS), 196 + 10 + i * LH(FS), LH(FS), bar=K2))
     o.append(tag(TX, ly(196, i, FS), t, K2, i + 1))
 o.append(lspot_off(4))
@@ -336,11 +336,11 @@ T3 = 600
 o += cell(c3a, 96, T3, 1000, FS, attrs=' data-build-in="rise order 4"')
 o.append(tag(TX, ly(T3, 0, FS), "바꾼 글자는 더하기로 이을 수 있어요", K2, 4))
 o.append(caption("파이썬이 붕어빵을 글자로 바꿔야 할 때마다 __str__을 불러요.", 920, 5))
-W("s-where", o, "__str__은 print할 때만 불리는 게 아니에요. 12에서 숫자를 글자로 바꾸던 str()에 붕어빵을 넣어도, f-string 중괄호 안에 넣어도, print에 쉼표로 여러 개를 넘겨도 불려요. 공통점은 파이썬이 붕어빵을 글자로 바꿔야 하는 순간이라는 거예요. str(a)로 바꾼 글자는 더하기로 다른 글자와 이을 수도 있어요." + REAL)
+W("s-where", o, "__str__은 print할 때만 불리는 게 아니에요. 1강에서 숫자를 글자로 바꾸던 str()에 붕어빵을 넣어도, f-string 중괄호 안에 넣어도, print에 쉼표로 여러 개를 넘겨도 불려요. 공통점은 파이썬이 붕어빵을 글자로 바꿔야 하는 순간이라는 거예요. str(a)로 바꾼 글자는 더하기로 다른 글자와 이을 수도 있어요." + REAL)
 
 o = [sec("s-intro")] + head(EB2, "intro는 우리가 부르고, __str__은 파이썬이 불러요", K2)
 FS = 30
-for k, (lbl, col, lines) in enumerate([("24의 intro", GRAY, ["    def intro(self):", '        print(self.flavor, "붕어빵")', "", "a.intro()", "print(a)   # 여전히 <... object>"]),
+for k, (lbl, col, lines) in enumerate([("13강의 intro", GRAY, ["    def intro(self):", '        print(self.flavor, "붕어빵")', "", "a.intro()", "print(a)   # 여전히 <... object>"]),
                                        ("__str__", K2, ["    def __str__(self):", '        return f"{self.flavor} 붕어빵"', "", "print(a)", 'f"주문: {a}"'])]):
     left = 96 + k * 882
     # one group per side, so blur() keeps the label, the cell and its pen mark sharp together
@@ -359,7 +359,7 @@ rows_, _ = plain_rows(96, 560, 1728, [["누가 부르나요", "우리가 a.intro
                                       ["다른 글자와 잇기", "안 돼요", "f-string, 더하기로 이어요"]],
                       [300, 680, 680], order0=3, rh=96, head_=["", "intro", "__str__"], fs=30)
 o += rows_
-W("s-intro", o, "24에서 만든 intro도 붕어빵을 소개했어요. 그런데 __str__을 쓰는 이유가 있어요. intro는 우리가 직접 a.intro()로 불러야 하고, 안에서 바로 print해 버려요. 그래서 print(a)는 여전히 낯선 글자가 나오고, 소개 글자를 주문서나 영수증에 이어 붙일 수도 없어요. __str__은 print, str, f-string이 알아서 부르고 글자를 돌려줘요. 돌려받은 글자는 어디에든 다시 쓸 수 있어요. 파이썬이 원래 쓰던 방법에 우리 붕어빵이 끼어드는 거예요.")
+W("s-intro", o, "13강에서 만든 intro도 붕어빵을 소개했어요. 그런데 __str__을 쓰는 이유가 있어요. intro는 우리가 직접 a.intro()로 불러야 하고, 안에서 바로 print해 버려요. 그래서 print(a)는 여전히 낯선 글자가 나오고, 소개 글자를 주문서나 영수증에 이어 붙일 수도 없어요. __str__은 print, str, f-string이 알아서 부르고 글자를 돌려줘요. 돌려받은 글자는 어디에든 다시 쓸 수 있어요. 파이썬이 원래 쓰던 방법에 우리 붕어빵이 끼어드는 거예요.")
 
 # ---------- part 3 ----------
 o = [sec("r-cell")] + head(EB3, "__str__을 만들었는데도 낯선 글자가 남아요", K3)
@@ -376,7 +376,7 @@ cr2 = {"id": "c-r2", "lines": ["print([a, b])"], "n": 2, "out": ["[<__main__.Bre
 o += cell(cr2, 96, T2, 1728, FS, attrs=' data-build-in="rise order 3"', box_w=1155)
 o.append(tag(cx(96, "print([a, b])", FS) + 40, ly(T2, 0, FS), "리스트 안의 붕어빵도 __str__을 쓰지 않아요", RED, 3))
 o.append(underline(4, 201, int(cx(96, cr2["out"][0], FS)), int(oy(T2, 1, 0, FS) + 20), RED))
-W("r-cell", o, "__str__을 만들었는데도 낯선 글자가 남는 곳이 두 군데 있어요. 하나는 셀 마지막 줄에 print 없이 이름만 적었을 때예요. 10에서 배운 대로 셀 마지막 줄의 값은 저절로 보이는데, 이때는 __str__이 아닌 다른 메서드를 써요. 노트북은 object라는 말을 빼고 보여 줘서 모양이 조금 달라요. 다른 하나는 붕어빵을 리스트에 담아 print했을 때예요. 리스트는 __str__로 찍지만, 리스트 안의 값은 __repr__이라는 메서드로 보여 줘요. 다음 장에서 이 차이를 이미 본 적이 있다는 걸 확인해요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p3", "__repr__"))
+W("r-cell", o, "__str__을 만들었는데도 낯선 글자가 남는 곳이 두 군데 있어요. 하나는 셀 마지막 줄에 print 없이 이름만 적었을 때예요. 터미널과 Git 11강에서 배운 대로 셀 마지막 줄의 값은 저절로 보이는데, 이때는 __str__이 아닌 다른 메서드를 써요. 노트북은 object라는 말을 빼고 보여 줘서 모양이 조금 달라요. 다른 하나는 붕어빵을 리스트에 담아 print했을 때예요. 리스트는 __str__로 찍지만, 리스트 안의 값은 __repr__이라는 메서드로 보여 줘요. 다음 장에서 이 차이를 이미 본 적이 있다는 걸 확인해요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p3", "__repr__"))
 
 # r-known: the big 팥 and '팥' fly out of the outputs they came from
 o = [sec("r-known")] + head(EB3, "이 차이는 \"팥\"에서 이미 봤어요", K3)
@@ -392,7 +392,7 @@ for k, (lbl, big, sub, col, src) in enumerate([("str  손님용", "팥", "print,
     o.append(p(f"position:absolute;left:{x}px;top:520px;width:{400 if k == 0 else 394}px;font-size:26px;line-height:1.45;color:{SUB}", e(sub), f' data-build-in="fade order {k + 1}"'))
 o.append(ring(3, 1430, 318, int(tw("'팥'", 150)) - 10, 150, TEAL))
 o.append(caption("글자라는 게 보이게 따옴표까지 붙이는 쪽이 repr이에요.", 920, 3))
-W("r-known", o, "str과 repr의 차이는 이미 본 적이 있어요. 셀 마지막 줄에 팥을 적으면 따옴표가 붙은 팥이 나왔어요. print하면 따옴표 없이 팥만 나와요. 13에서 리스트를 찍었을 때 안의 글자마다 따옴표가 붙어 있던 것도 같은 이유예요. 파이썬은 글자를 보여 주는 방법을 두 가지 갖고 있어요. 손님에게 보여 주는 str은 따옴표 없이, 만든 사람이 보는 repr은 글자라는 게 보이게 따옴표까지 붙여요. str()과 repr() 함수로 직접 확인할 수도 있어요. 붕어빵의 __str__과 __repr__이 바로 이 두 방법이에요." + REAL)
+W("r-known", o, "str과 repr의 차이는 이미 본 적이 있어요. 셀 마지막 줄에 팥을 적으면 따옴표가 붙은 팥이 나왔어요. print하면 따옴표 없이 팥만 나와요. 2강에서 리스트를 찍었을 때 안의 글자마다 따옴표가 붙어 있던 것도 같은 이유예요. 파이썬은 글자를 보여 주는 방법을 두 가지 갖고 있어요. 손님에게 보여 주는 str은 따옴표 없이, 만든 사람이 보는 repr은 글자라는 게 보이게 따옴표까지 붙여요. str()과 repr() 함수로 직접 확인할 수도 있어요. 붕어빵의 __str__과 __repr__이 바로 이 두 방법이에요." + REAL)
 
 o = [sec("r-basic")] + head(EB3, "__repr__까지 만들면 어디서나 보여요", K3)
 FS = 26
@@ -418,7 +418,7 @@ W("r-basic", o, "__repr__을 더 만들어요. __repr__은 만든 사람이 보�
 # r-who: a plain table; the spotlight walks down the rows
 o = [sec("r-who")] + head(EB3, "print는 __str__, 셀과 리스트 안은 __repr__을 찾아요", K3)
 CW = [500, 380, 400, 388]
-rows_, ys = plain_rows(96, 196, 1728, [['Bread("팥", 1000)', "__init__", "찍기", "재료 없이 찍기"],
+rows_, ys = plain_rows(96, 196, 1728, [['Bread("팥", 1000)', "__init__", "찍기", "TypeError"],
                                        ["print(a), str(a), f\"{a}\"", "__str__", "팥 붕어빵 1,000원", "<... object at 0x...>"],
                                        ["셀 마지막 줄의 a", "__repr__", "Bread('팥', 1000)", "<... at 0x...>"],
                                        ["print([a, b])", "안의 값은 __repr__", "[Bread('팥', 1000), ...]", "[<... object ...>, ...]"],
@@ -429,7 +429,7 @@ for i, y in enumerate(ys):
     o.append(spot(i + 1, 96, y, 1728, 104, pad=6, r=12))
 o.append(spot_off(6))
 o.append(caption("손님에게 보여 줄 땐 __str__, 무엇이 들었는지 확인할 땐 __repr__이에요.", 840, 6))
-W("r-who", o, "세 메서드가 언제 불리는지 표로 모았어요. 한 줄씩 짚어 가며 봐요. 찍을 때는 __init__, print와 str과 f-string은 __str__, 셀 마지막 줄과 리스트 안의 값은 __repr__이에요. 오른쪽 두 칸은 메서드가 있을 때와 없을 때 무엇이 보이는지예요. intro처럼 우리가 이름을 지은 메서드는 우리가 부를 때만 실행돼요. 손님에게 보여 줄 땐 __str__, 개발하면서 무엇이 들었는지 확인할 땐 __repr__이라고 기억하면 돼요.")
+W("r-who", o, "세 메서드가 언제 불리는지 표로 모았어요. 한 줄씩 짚어 가며 봐요. 찍을 때는 __init__, print와 str과 f-string은 __str__, 셀 마지막 줄과 리스트 안의 값은 __repr__이에요. 오른쪽 두 칸은 메서드가 있을 때와 없을 때 무엇이 보이는지예요. __init__이 없는 틀에 재료를 넣으면 TypeError: Bread() takes no arguments가 나요. intro처럼 우리가 이름을 지은 메서드는 우리가 부를 때만 실행돼요. 손님에게 보여 줄 땐 __str__, 개발하면서 무엇이 들었는지 확인할 땐 __repr__이라고 기억하면 돼요.")
 
 # ---------- 누가 불릴까: a slide students press in the browser (tools/lab_who.js) ----------
 LW_CSS = ("<style>"
@@ -536,9 +536,9 @@ for k, i in enumerate([12, 13, 12, 13]):
 o.append(run_off(5))
 o.append(tag(cx(96, "for b in breads:", FS) + 40, ly(196, 12, FS), "하나씩 꺼내 print", GR, 1))
 o.append(tag(cx(96, "슈크림 붕어빵 1,200원", FS) + 50, oy(196, 14, 1, FS), "b는 붕어빵 하나라서 __str__을 써요", K4, 5))
-W("l-for", o, "이제 __str__과 __repr__이 모두 있는 틀로 붕어빵 세 개를 리스트에 담아요. for로 하나씩 꺼내 print하면 b는 붕어빵 하나라서 __str__의 메뉴판 글씨가 나와요. 24의 실습에서는 b.intro()를 불렀는데, 이제는 print(b)만 쳐도 돼요. 이 셀의 breads를 다음 두 장에서 계속 써요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p4", "붕어빵 여러 개 다루기"))
+W("l-for", o, "이제 __str__과 __repr__이 모두 있는 틀로 붕어빵 세 개를 리스트에 담아요. for로 하나씩 꺼내 print하면 b는 붕어빵 하나라서 __str__의 메뉴판 글씨가 나와요. 13강의 실습에서는 b.intro()를 불렀는데, 이제는 print(b)만 쳐도 돼요. 이 셀의 breads를 다음 두 장에서 계속 써요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p4", "붕어빵 여러 개 다루기"))
 
-o = [sec("l-comp")] + head(EB4, "23의 컴프리헨션으로 맛만, 가격만, 비싼 것만", K4)
+o = [sec("l-comp")] + head(EB4, "12강의 컴프리헨션으로 맛만, 가격만, 비싼 것만", K4)
 FS = 40
 cl2 = {"id": "c-l2", "lines": ["print([b.flavor for b in breads])", "print(sum([b.price for b in breads]))", "print([b for b in breads if b.price >= 1200])"], "n": 2,
        "out": ["['팥', '슈크림', '피자']", "3700", "[Bread('슈크림', 1200), Bread('피자', 1500)]"]}
@@ -551,9 +551,9 @@ y2 = oy(TC, 3, 2, FS)
 o.append(underline(4, 201, int(cx(96, cl2["out"][2], FS)), int(y2 + 26), TEAL))
 o.append(tag(cx(96, cl2["out"][2], FS) + 50, y2, "리스트 안이라 __repr__", K3, 4))
 o.append(caption("__repr__이 없었다면 마지막 줄은 <... object at 0x...>뿐이었어요.", 820, 5))
-W("l-comp", o, "23의 컴프리헨션을 붕어빵 리스트에 써요. b.flavor로 맛 칸만 모으고, b.price로 가격만 모아 sum에 넘겼어요. 마지막 줄은 1200원 이상인 붕어빵을 통째로 골라 담았어요. 골라 담은 리스트를 print하니 안의 붕어빵은 __repr__로 보여요. __repr__을 만들지 않았다면 무엇이 골라졌는지 알 수 없는 낯선 글자만 나왔을 거예요." + REAL)
+W("l-comp", o, "12강의 컴프리헨션을 붕어빵 리스트에 써요. b.flavor로 맛 칸만 모으고, b.price로 가격만 모아 sum에 넘겼어요. 마지막 줄은 1200원 이상인 붕어빵을 통째로 골라 담았어요. 골라 담은 리스트를 print하니 안의 붕어빵은 __repr__로 보여요. __repr__을 만들지 않았다면 무엇이 골라졌는지 알 수 없는 낯선 글자만 나왔을 거예요." + REAL)
 
-o = [sec("l-sort")] + head(EB4, "22의 key=lambda로 가격순 정렬과 가장 비싼 붕어빵", K4)
+o = [sec("l-sort")] + head(EB4, "11강의 key=lambda로 가격순 정렬과 가장 비싼 붕어빵", K4)
 FS = 32
 cl3 = {"id": "c-l3", "lines": ["print(sorted(breads, key=lambda b: b.price, reverse=True))", "print(max(breads, key=lambda b: b.price))"], "n": 3,
        "out": ["[Bread('피자', 1500), Bread('슈크림', 1200), Bread('팥', 1000)]", "피자 붕어빵 1,500원"]}
@@ -566,7 +566,7 @@ ye = oy(T4, 1, 0, FS)
 o.append(box(3, 193, int(ye - 23), int(tw(cl4["out"][0], FS)) + 16, 46, RED))
 o.append(tag(cx(96, "print(sorted(breads))", FS) + 40, ly(T4, 0, FS), "붕어빵끼리는 무엇으로 비교할지 몰라요", RED, 3))
 o.append(fix(96, 760, "sorted(breads)", "sorted(breads, key=lambda b: b.price)", 4))
-W("l-sort", o, "22에서 배운 key=lambda를 붕어빵에 써요. 가격 칸으로 비교하라고 알려 주면 비싼 순으로 정렬되고, max로 가장 비싼 붕어빵을 고를 수 있어요. key 없이 sorted를 부르면 TypeError가 나요. 숫자끼리는 크기를 비교할 수 있지만 붕어빵끼리는 맛으로 비교할지 가격으로 비교할지 몰라서예요. max가 돌려준 값은 붕어빵 하나라서 print가 __str__의 메뉴판 글씨를 찍었어요." + REAL)
+W("l-sort", o, "11강에서 배운 key=lambda를 붕어빵에 써요. 가격 칸으로 비교하라고 알려 주면 비싼 순으로 정렬되고, max로 가장 비싼 붕어빵을 고를 수 있어요. key 없이 sorted를 부르면 TypeError가 나요. 숫자끼리는 크기를 비교할 수 있지만 붕어빵끼리는 맛으로 비교할지 가격으로 비교할지 몰라서예요. max가 돌려준 값은 붕어빵 하나라서 print가 __str__의 메뉴판 글씨를 찍었어요." + REAL)
 
 o = [sec("st-sell")] + head(EB4, "메서드로 재고와 판매 개수를 바꿔요", K4)
 FS = 27
@@ -588,17 +588,17 @@ o.append(set_text(3, "ss-when", "sell(3) 뒤 s의 상태"))
 o.append(set_text(3, "ss-stock", "7"))
 o.append(set_text(3, "ss-sold", "3"))
 o.append(p(f"position:absolute;left:{SX}px;top:510px;width:474px;font-size:28px;font-weight:700;line-height:1.5;color:{INK}", "바뀐 값은 다음에 부를 때까지 남아 있어요. 이걸 상태라고 불러요.", ' data-build-in="rise order 4"'))
-W("st-sell", o, "붕어빵 노점 하나를 틀로 만들어요. 재고는 재료로 받고, 판매 개수는 24에서 본 것처럼 0에서 시작해요. sell 메서드는 판 개수만큼 재고를 빼고 판매 개수를 더해요. sell을 부를 때마다 칸의 값이 바뀌고, 바뀐 값은 다음에 부를 때까지 노점에 남아 있어요. 이렇게 객체가 지금 들고 있는 값을 상태라고 불러요. __str__이 있어서 print(s)만 쳐도 지금 상태가 보여요." + REAL)
+W("st-sell", o, "붕어빵 노점 하나를 틀로 만들어요. 재고는 재료로 받고, 판매 개수는 13강에서 본 것처럼 0에서 시작해요. sell 메서드는 판 개수만큼 재고를 빼고 판매 개수를 더해요. sell을 부를 때마다 칸의 값이 바뀌고, 바뀐 값은 다음에 부를 때까지 노점에 남아 있어요. 이렇게 객체가 지금 들고 있는 값을 상태라고 불러요. __str__이 있어서 print(s)만 쳐도 지금 상태가 보여요." + REAL)
 
 o = [sec("st-if")] + head(EB4, "재고가 모자라면 팔지 않게 if로 막아요", K4)
 SI = ["class Stall:", "    def __init__(self, name, stock):", "        self.name = name", "        self.stock = stock", "        self.sold = 0", "", "    def sell(self, qty):", "        if qty > self.stock:", '            return "재고가 모자라요"', "        self.stock = self.stock - qty", "        self.sold = self.sold + qty", '        return "판매 완료"', "", 's = Stall("팥", 5)', "print(s.sell(3))", "print(s.sell(4))", "print(s.stock, s.sold)"]
 o += cell({"id": "c-st2", "lines": SI, "n": 6, "out": ["판매 완료", "재고가 모자라요", "2 3"]}, 96, 176, 1200, FS)
 o.append(hl(96, 176, 1200, 7, 2, "err", 1, FS))
-o.append(tag(cx(96, '            return "재고가 모자라요"', FS) + 40, ly(176, 7.5, FS), "17의 if로 막기", RED, 1, size=26))
+o.append(tag(cx(96, '            return "재고가 모자라요"', FS) + 40, ly(176, 7.5, FS), "6강의 if로 막기", RED, 1, size=26))
 OX = 520
 for j, (t, c) in enumerate([("5개 중 3개를 팔았어요", GR), ("4개는 막혔어요. return에서 바로 끝나요", RED), ("남은 2개, 판매 3개 그대로", GR)]):
     o.append(tag(OX, oy(176, 17, j, FS), t, c, j + 2, size=26).replace("<p ", "<p" + DIM("st-if") + " ", 1))
-W("st-if", o, "재고보다 많이 팔면 재고가 마이너스가 돼요. sell 안에 17의 if를 넣어서, 재고가 모자라면 글자를 return하고 바로 끝나게 했어요. 19에서 배운 대로 return을 만나면 아래 줄은 실행하지 않아서 재고와 판매 개수가 바뀌지 않아요. 3개를 판 뒤 남은 2개는 그대로예요. 메서드 안에 값을 지키는 규칙을 둘 수 있어서 재고가 마이너스가 되는 일을 막아요." + REAL)
+W("st-if", o, "재고보다 많이 팔면 재고가 마이너스가 돼요. sell 안에 6강의 if를 넣어서, 재고가 모자라면 글자를 return하고 바로 끝나게 했어요. 8강에서 배운 대로 return을 만나면 아래 줄은 실행하지 않아서 재고와 판매 개수가 바뀌지 않아요. 3개를 판 뒤 남은 2개는 그대로예요. 메서드 안에 값을 지키는 규칙을 둘 수 있어서 재고가 마이너스가 되는 일을 막아요." + REAL)
 
 # ---------- part 5: the bad line, the error, one reading tag, the fix ----------
 FS = 30
@@ -613,7 +613,7 @@ o.append(tag(cx(96, ct["out"][1], FS) + 60, ye, "글자 대신 None", RED, 2))
 o.append(shake(2, "tp-err"))     # the one shake of the deck: the moment print(a) fails
 o += morph_fix("tp-bad", 96, 860, [("p", "print("), ("f", "self.flavor"), ("c", ", "), ("q1", '"'), ("s", "붕어빵"), ("q2", '"'), ("e", ")")],
                [("r", "return "), ("o", 'f"{'), ("f", "self.flavor"), ("m", "} "), ("s", "붕어빵"), ("q2", '"')], 3, 4)
-W("t-print", o, "가장 많이 하는 실수예요. __str__ 안에서 return 대신 print를 썼어요. 출력을 보면 팥 붕어빵이 먼저 찍히고 바로 TypeError가 나요. __str__이 불려서 안의 print가 실행된 뒤, 돌려준 값이 글자가 아니라 None이었기 때문이에요. 19에서 배운 대로 return이 없는 함수는 None을 돌려줘요. __str__과 __repr__은 꼭 글자를 return해요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p5", "오류와 함정"))
+W("t-print", o, "가장 많이 하는 실수예요. __str__ 안에서 return 대신 print를 썼어요. 출력을 보면 팥 붕어빵이 먼저 찍히고 바로 TypeError가 나요. __str__이 불려서 안의 print가 실행된 뒤, 돌려준 값이 글자가 아니라 None이었기 때문이에요. 8강에서 배운 대로 return이 없는 함수는 None을 돌려줘요. __str__과 __repr__은 꼭 글자를 return해요. 파이썬 3.15부터는 같은 오류가 Bread.__str__() must return a str, not NoneType으로 나와요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p5", "오류와 함정"))
 
 o = [sec("t-int")] + head(EB5, "숫자를 돌려줘도 returned non-string", K5)
 ct = {"id": "c-t2", "lines": B_INIT + ["", "    def __str__(self):", "        return self.price", ""] + AB + ["print(a)"], "n": 2, "out": ["TypeError: __str__ returned non-string (type int)"], "err": True}
@@ -625,7 +625,7 @@ xa = cx(96, "TypeError: __str__ returned non-string ", FS)
 o.append(underline(2, int(xa), int(xa + tw("(type int)", FS)), int(ye + 18), RED))
 o.append(tag(cx(96, ct["out"][0], FS) + 50, ye, "int = 숫자", RED, 2))
 o += morph_fix("ti-bad", 96, 830, [("r", "return "), ("v", "self.price")], [("r", "return "), ("o", 'f"{'), ("v", "self.price"), ("w", '}원"')], 3, 4)
-W("t-int", o, "이번엔 return은 했는데 가격 숫자를 그대로 돌려줬어요. 오류 끝의 type int가 숫자를 돌려줬다는 뜻이에요. __str__과 __repr__은 이름 그대로 글자를 돌려줘야 해요. 12에서 배운 str()로 바꿔 return str(self.price)라고 적거나, 화면처럼 f-string으로 감싸서 돌려줘요." + REAL)
+W("t-int", o, "이번엔 return은 했는데 가격 숫자를 그대로 돌려줬어요. 오류 끝의 type int가 숫자를 돌려줬다는 뜻이에요. __str__과 __repr__은 이름 그대로 글자를 돌려줘야 해요. 1강에서 배운 str()로 바꿔 return str(self.price)라고 적거나, 화면처럼 f-string으로 감싸서 돌려줘요." + REAL)
 
 o = [sec("t-under")] + head(EB5, "밑줄이 하나면 오류 없이 그냥 무시돼요", K5)
 ct = {"id": "c-t3", "lines": B_INIT + ["", "    def _str_(self):", '        return f"{self.flavor} 붕어빵"', ""] + AB + ["print(a)"], "n": 3, "out": ["<__main__.Bread object at 0x7fc8a2a6bcb0>"]}
@@ -638,7 +638,7 @@ yo = oy(196, 11, 0, FS)
 o.append(tag(cx(96, ct["out"][0], FS) + 50, yo, "오류 없이 기본 모양", RED, 2))
 us = lambda: f'<span{MARK(4)} style="color:{GR};background:#BFE5CC;border-radius:4px">_</span>'
 o.append(fix(96, 830, "def _str_(self):", "def _" + us() + "str_" + us() + "(self):", 3, raw=True))
-W("t-under", o, "밑줄을 하나씩만 적었어요. 24의 __init__ 때는 TypeError가 났는데, 이번에는 오류가 안 나요. 파이썬이 print할 때 __str__을 찾았는데 없어서 그냥 기본 모양을 쓴 거예요. _str_은 이름이 비슷한 평범한 메서드일 뿐이에요. 오류가 없어서 오히려 찾기 어려우니, 낯선 글자가 그대로 나오면 밑줄 개수부터 봐요." + REAL)
+W("t-under", o, "밑줄을 하나씩만 적었어요. 13강의 __init__ 때는 TypeError가 났는데, 이번에는 오류가 안 나요. 파이썬이 print할 때 __str__을 찾았는데 없어서 그냥 기본 모양을 쓴 거예요. _str_은 이름이 비슷한 평범한 메서드일 뿐이에요. 오류가 없어서 오히려 찾기 어려우니, 낯선 글자가 그대로 나오면 밑줄 개수부터 봐요." + REAL)
 
 o = [sec("t-plus")] + head(EB5, "글자에 붕어빵을 바로 더하면 can only concatenate", K5)
 ct = {"id": "c-t4", "lines": B_INIT + [""] + B_STR + [""] + AB + ['print("주문: " + a)'], "n": 4, "out": ['TypeError: can only concatenate str (not "Bread") to str'], "err": True}
@@ -650,7 +650,7 @@ o.append(underline(2, 201, int(cx(96, ct["out"][0], FS)), int(ye + 18), RED))
 sa = lambda s: f'<span{MARK(4)} style="color:{GR};background:#BFE5CC;border-radius:4px">{s}</span>'
 o.append(fix(96, 820, '"주문: " + a', e('"주문: " + ') + sa("str(") + "a" + sa(")"), 3, raw=True))
 o.append(caption('f"주문: {a}"나 print("주문:", a)처럼 적어도 __str__이 불려요.', 920, 5))
-W("t-plus", o, "__str__을 만들었으니 글자에 바로 더해도 될 것 같지만 TypeError가 나요. 글자에는 글자만 더할 수 있다는 뜻이에요. 더하기는 붕어빵을 글자로 바꿔 주지 않아요. 2파트에서 본 것처럼 str(a)로 먼저 바꾸거나, f-string 중괄호에 넣거나, print에 쉼표로 넘기면 __str__이 불려요. 12에서 숫자와 글자를 더할 때 난 오류와 같은 원리예요." + REAL)
+W("t-plus", o, "__str__을 만들었으니 글자에 바로 더해도 될 것 같지만 TypeError가 나요. 글자에는 글자만 더할 수 있다는 뜻이에요. 더하기는 붕어빵을 글자로 바꿔 주지 않아요. 2파트에서 본 것처럼 str(a)로 먼저 바꾸거나, f-string 중괄호에 넣거나, print에 쉼표로 넘기면 __str__이 불려요. 1강에서 숫자와 글자를 더할 때 난 오류와 같은 원리예요." + REAL)
 
 # ---------- part 6 ----------
 XS = ["class Stall:", "    def __init__(self, flavor, price, stock):", "        self.flavor = flavor", "        self.price = price", "        self.stock = stock", "        self.sold = 0", "", "    def sell(self, qty):", "        if qty > self.stock:", '            return f"{self.flavor} 재고가 모자라요"', "        self.stock = self.stock - qty", "        self.sold = self.sold + qty", '        return f"{self.flavor} {qty}개 판매"', "", "    def __str__(self):", '        return f"{self.flavor}: 판매 {self.sold}개, 매출 {self.sold * self.price:,}원"']
@@ -682,14 +682,14 @@ FS = 27
 XM = ["class Drink:", "    def __init__(self, name, price):", "        self.name = name", "        self.price = price", "", "    def __str__(self):", '        return f"{self.name:<7}{self.price:>6,}원"', "", "    def __repr__(self):", "        return f\"Drink('{self.name}', {self.price})\"", "", 'menu = [Drink("latte", 5000), Drink("tea", 4000), Drink("coffee", 4500)]', "for d in sorted(menu, key=lambda d: d.price):", "    print(d)", "print([d for d in menu if d.price < 5000])"]
 o += cell({"id": "c-x2", "lines": XM, "n": 3, "out": ["tea     4,000원", "coffee  4,500원", "latte   5,000원", "[Drink('tea', 4000), Drink('coffee', 4500)]"]}, 96, 176, 1340, FS)
 o.append(hl(96, 176, 1340, 5, 2, "run", 1, FS))
-o.append(tag(1470, ly(176, 5.5, FS), "손님용: 13의 칸 맞추기", GR, 1, size=26))
+o.append(tag(1470, ly(176, 5.5, FS), "손님용: 2강의 칸 맞추기", GR, 1, size=26))
 o.append(hl(96, 176, 1340, 8, 2, "mark", 2, FS))
 o.append(tag(1470, ly(176, 8.5, FS), "개발자용: 코드 모양", BL, 2, size=26))
 mx = cx(96, "latte   5,000원", FS) + 60
 o.append(f'<div data-build-in="fade order 3" style="position:absolute;left:{mx - 30:.0f}px;top:{oy(176, 15, 0, FS) - 18:.0f}px;width:6px;height:{LH(FS) * 2 + 36:.0f}px;border-radius:3px;background:{GR}"></div>')
 o.append(tag(mx, oy(176, 15, 1, FS), "가격순 메뉴판 줄은 __str__", GR, 3, size=26, lead=False))
 o.append(tag(cx(96, "[Drink('tea', 4000), Drink('coffee', 4500)]", FS) + 50, oy(176, 15, 3, FS), "골라 담은 리스트는 __repr__", BL, 4, size=26))
-W("x-menu", o, "카페 메뉴판을 만들어요. __str__은 13의 칸 맞추기로 이름은 왼쪽 7칸, 가격은 오른쪽 6칸에 맞춰 손님용 줄을 만들어요. __repr__은 개발자가 확인할 때 쓰는 주문표 모양이에요. 22의 sorted와 key로 가격순 정렬해 하나씩 print하면 메뉴판 줄이 나오고, 23의 컴프리헨션으로 골라 담은 리스트를 print하면 주문표 모양이 나와요. 한 틀에 두 메서드를 다 두면 어디서 찍어도 알아보기 쉬워요." + REAL)
+W("x-menu", o, "카페 메뉴판을 만들어요. __str__은 2강의 칸 맞추기로 이름은 왼쪽 7칸, 가격은 오른쪽 6칸에 맞춰 손님용 줄을 만들어요. __repr__은 개발자가 확인할 때 쓰는 주문표 모양이에요. 11강의 sorted와 key로 가격순 정렬해 하나씩 print하면 메뉴판 줄이 나오고, 12강의 컴프리헨션으로 골라 담은 리스트를 print하면 주문표 모양이 나와요. 한 틀에 두 메서드를 다 두면 어디서 찍어도 알아보기 쉬워요." + REAL)
 
 # ---------- wrap up: plain rows, no boxes ----------
 o = [sec("trouble")] + head("정리", "막히면 오류의 마지막 줄을 봐요", RED)
@@ -711,7 +711,7 @@ for i, (q, a_, cmd) in enumerate(TR):
              + p(f"{'font-family:' + MONO + ';font-size:25px;' if cmd.isascii() else 'font-size:26px;'}font-weight:700;color:{GR};white-space:pre", e(cmd)) + '</div>')
 o += group(g, STAGGER(1, 90))
 o.append(caption("낯선 글자가 나오면 \"지금 파이썬이 어느 메서드를 찾았을까\"부터 생각해요.", 944, 2))
-W("trouble", o, "이번 챕터에서 자주 만나는 일을 모았어요. 1번과 2번은 어느 메서드가 불리는지와 관련돼요. print는 __str__, 리스트 안은 __repr__이에요. 3번부터 5번은 두 메서드가 꼭 글자를 돌려줘야 해서 생기는 오류예요. 6번은 22의 key를, 7번은 17의 if를 메서드 안에서 쓰면 해결돼요. 낯선 글자가 나오면 지금 파이썬이 어느 메서드를 찾았을지부터 생각해 보세요.", ("trouble", "정리"))
+W("trouble", o, "이번 챕터에서 자주 만나는 일을 모았어요. 1번과 2번은 어느 메서드가 불리는지와 관련돼요. print는 __str__, 리스트 안은 __repr__이에요. 1번에서 이름을 맞게 고쳤는데도 주소가 그대로면, 클래스 셀을 실행한 뒤 붕어빵을 다시 찍어요. 이미 찍어 둔 a는 고치기 전 틀로 만든 붕어빵이에요. 3번부터 5번은 두 메서드가 꼭 글자를 돌려줘야 해서 생기는 오류예요. 6번은 11강의 key를, 7번은 6강의 if를 메서드 안에서 쓰면 해결돼요. 낯선 글자가 나오면 지금 파이썬이 어느 메서드를 찾았을지부터 생각해 보세요.", ("trouble", "정리"))
 
 o = [sec("cheatsheet")] + [f'<h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">한 장 요약</h2>']
 CH = [("def __str__(self):", "print, str(), f-string에서 보일 글자", K2), ("def __repr__(self):", "셀 마지막 줄, 리스트 안에서 보일 글자", K3),
@@ -725,8 +725,8 @@ for i, (k, d, c) in enumerate(CH):
              + p(f"font-family:{MONO};font-size:34px;font-weight:700;color:{c};white-space:pre", e(k)) + p(f"font-size:28px;font-weight:500;color:{INK}", e(d)) + '</div>')
 o += group(g, STAGGER(1, 90))
 o.append(p(f"position:absolute;left:96px;top:830px;width:1728px;font-size:34px;font-weight:700;line-height:1.5;color:{INK}", "__str__은 손님용 메뉴판, __repr__은 만든 사람용 주문표예요.", ' data-build-in="rise order 2"'))
-o.append(p(f"position:absolute;left:96px;top:900px;width:1728px;font-size:30px;font-weight:500;line-height:1.5;color:{SUB}", "다음 챕터: 26에서 틀을 물려받아 슈크림 붕어빵 틀을 만들어요."))
-W("cheatsheet", o, "이번 챕터에서 배운 것을 한 장에 모았어요. __str__과 __repr__은 파이썬이 정해진 순간에 알아서 부르는 메서드예요. print와 str과 f-string은 __str__을, 셀 마지막 줄과 리스트 안의 값은 __repr__을 찾아요. 둘 다 꼭 글자를 return해요. 하나만 만든다면 __repr__이에요. 붕어빵 여러 개는 22의 key로 정렬하고, 메서드 안에서 재고 같은 상태를 바꿔요. 26에서는 이 틀을 물려받아 새 틀을 만드는 상속을 배워요.")
+o.append(p(f"position:absolute;left:96px;top:900px;width:1728px;font-size:30px;font-weight:500;line-height:1.5;color:{SUB}", "다음: 15강에서 틀을 물려받아 강아지와 고양이 틀을 만들어요."))
+W("cheatsheet", o, "이번 챕터에서 배운 것을 한 장에 모았어요. __str__과 __repr__은 파이썬이 정해진 순간에 알아서 부르는 메서드예요. print와 str과 f-string은 __str__을, 셀 마지막 줄과 리스트 안의 값은 __repr__을 찾아요. 둘 다 꼭 글자를 return해요. 하나만 만든다면 __repr__이에요. 붕어빵 여러 개는 11강의 key로 정렬하고, 메서드 안에서 재고 같은 상태를 바꿔요. 15강에서는 이 틀을 물려받아 새 틀을 만드는 상속을 배워요.")
 
 # ---------- toc: number, title, what is inside, pages; split by hairlines ----------
 page = {sid: i + 1 for i, sid in enumerate(ORDER)}
@@ -750,7 +750,7 @@ t.append(p(f"position:absolute;left:96px;top:930px;font-size:26px;color:{SUB}", 
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + "\n<aside>" + e("여섯 파트로 나눴어요. 1파트는 붕어빵을 print했을 때의 문제와 파이썬이 알아서 부르는 메서드 그림이에요. 2파트와 3파트가 중심이에요. __str__과 __repr__을 하나씩 만들고, 언제 어느 쪽이 불리는지 표로 정리해요. 4파트는 붕어빵 여러 개를 정렬하고 상태를 바꾸는 메서드, 5파트는 자주 나는 오류, 6파트는 노점과 카페 실습이에요. 파트마다 새 커널에서 위에서부터 차례로 실행해요.") + "</aside>\n</section>\n")
 
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-05T06:00:00Z"}, "lists": "css", "title": "클래스 2 (__str__과 __repr__)", "order": ORDER,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-05T06:00:00Z"}, "lists": "css", "title": "객체를 글자로 보여 주기 (__str__, __repr__)", "order": ORDER,
         "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

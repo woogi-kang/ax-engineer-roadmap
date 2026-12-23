@@ -1,0 +1,4 @@
+# LLM_MODEL=ollama:qwen3:4b-instruct-2507-q4_K_M
+ChatOllama qwen3:4b-instruct-2507-q4_K_M
+# LLM_MODEL=anthropic:claude-sonnet-4-6
+ImportError: Initializing ChatAnthropic requires the langchain-anthropic package. Please install it with `pip install langchain-anthropic`

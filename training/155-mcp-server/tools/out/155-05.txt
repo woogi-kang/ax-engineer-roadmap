@@ -1,0 +1,6 @@
+Added stdio MCP server cafe with command: python cafe_server.py to local config
+File modified: ~/.claude.json [project: ~/cafe-mcp]
+
+Checking MCP server health…
+
+cafe: python cafe_server.py - √ Connected

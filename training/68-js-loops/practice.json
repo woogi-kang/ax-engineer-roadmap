@@ -93,6 +93,21 @@
       ]
     },
     {
+      "id": "p4f1",
+      "chain": "p4f1",
+      "page": 21,
+      "title": "고쳐 보기: 3번 손님만 건너뛰고 5번 손님까지 불러요",
+      "code": "for (let i = 1; i < 5; i++) {\n  if (i === 3) {\n    break;\n  }\n  console.log(`${i}번 손님`);\n}",
+      "expect": [
+        "1번 손님",
+        "2번 손님",
+        "4번 손님",
+        "5번 손님"
+      ],
+      "diff": "처음 코드는 2번 손님에서 끝나요. 두 곳을 고쳐서 1번, 2번, 4번, 5번 손님이 나오게 해 보세요.",
+      "part": "4. 멈추기, 건너뛰기, 겹치기"
+    },
+    {
       "id": "p4c3",
       "chain": "p4c3",
       "page": 23,
@@ -119,7 +134,8 @@
       "expect": [
         "0",
         "TypeError: Assignment to constant variable."
-      ]
+      ],
+      "diff": "둘째 줄 오류 문구는 브라우저마다 달라요. Safari에서는 \"TypeError: Attempted to assign to readonly property.\"라고 나와요."
     },
     {
       "id": "p6c1",

@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "React 12: 새로고침해도 남기기 (useEffect와 localStorage)" (91) and slides/deck.json.
+"""Generates every slide of the deck "localStorage에 데이터 저장하기" (React 12강) and slides/deck.json.
 
 Story: 89 ended with a mini cafe whose cart lives in App (useState). Press F5 and the cart is empty. The deck opens there
 (part 1), then learns the five lines of the browser's drawer, localStorage, in the Console (part 2: setItem, getItem,

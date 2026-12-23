@@ -45,13 +45,14 @@ printf "# 로그인하기\n아이디\n비밀번호 (8자 이상)\n로그인 버�
 t; r git add login.md; r git commit -m '"feat: 로그인 제목 바꾸고 비밀번호 찾기 추가"'
 r git checkout main
 step "9 브랜치 비교"
-r git diff main feature/login
+r git diff main...feature/login
 r git diff feature/login main
-r git diff --stat main feature/login
+r git diff --stat main...feature/login
 step "10 main에서 같은 줄 고침"
 printf "# 로그인 페이지\n아이디\n비밀번호 (8자 이상)\n로그인 버튼\n아이디 저장\n" > login.md
 t; r git add login.md; r git commit -m '"feat: 로그인 제목 다듬기"'
-r git diff main feature/login
+r git diff main...feature/login
+r git diff feature/login...main
 step "11 충돌"
 t; r git merge feature/login
 r git diff

@@ -812,15 +812,15 @@ def psql_table(lines):
 # cover
 # =====================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px">',
-       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#9DC1E6", "풀스택 AI/AX 엔지니어 · 40"),
-       f'<h1{SLAM(1)} style="position:absolute;left:128px;top:350px;padding-bottom:14px;font-size:100px;font-weight:900;line-height:1.3;color:#F6F5F1">SQL 5</h1>',
+       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#9DC1E6", "풀스택 AI/AX 엔지니어 · SQL 5강"),
+       f'<h1{SLAM(1)} style="position:absolute;left:128px;top:350px;padding-bottom:14px;font-size:100px;font-weight:900;line-height:1.3;color:#F6F5F1">UNION과 JOIN</h1>',
        p("position:absolute;left:128px;top:500px;font-size:52px;font-weight:700;line-height:1.3;color:#F6F5F1", "UNION으로 쌓고<br>JOIN으로 붙이기"),
        p("position:absolute;left:128px;top:680px;font-size:30px;line-height:1.5;color:#BFC6D4", "PostgreSQL · UNION ALL, UNION,<br>JOIN, LEFT JOIN, FULL JOIN")]
 cl = P("j-basic")
 t = term_q(cl, 960, 360, size=19, w=864, tid="cov-term", lh=1.5)
 cov.append(t.html())
 cov.append(shine(2, "cov-term"))
-W("cover", cov, "40 챕터는 SQL 5예요. 지금까지는 표 하나에서만 골라 봤어요. 오늘은 두 결과를 하나로 합쳐요. 결과를 위아래로 쌓는 UNION과, 두 표를 옆으로 붙이는 JOIN이에요. 오른쪽은 신청 표와 회원 표를 JOIN으로 붙여서 회원 번호 옆에 이름이 나온 화면이에요. 예제는 수업에서 쓴 체육 센터 표 다섯 개예요." + REAL, ("intro", "들어가기"))
+W("cover", cov, "이번 강의는 SQL 5강, UNION과 JOIN이에요. 지금까지는 표 하나에서만 골라 봤어요. 오늘은 두 결과를 하나로 합쳐요. 결과를 위아래로 쌓는 UNION과, 두 표를 옆으로 붙이는 JOIN이에요. 오른쪽은 신청 표와 회원 표를 JOIN으로 붙여서 회원 번호 옆에 이름이 나온 화면이에요. 예제는 수업에서 쓴 체육 센터 표 다섯 개예요." + REAL, ("intro", "들어가기"))
 
 ORDER.append("toc")   # written last, after page numbers are known
 
@@ -945,7 +945,7 @@ o.append(hd(NX, LY + 60, "선 하나가 ON 한 줄이에요", C2, 28, 4))
 o.append(mono(NX, LY + 112, "e.member_id = m.member_id", TM, 26, 4))
 o.append(mono(NX, LY + 156, "e.course_id = c.course_id", TC, 26, 4))
 o.append(mono(NX, LY + 200, "c.instructor_id = i.instructor_id", TI, 26, 4))
-W("db", o, "수업에서 쓴 체육 센터 표 다섯 개는 번호 열로 이어져 있어요. 가운데 enrollments가 신청 표예요. 한 줄이 신청 한 건이고, 누가 신청했는지는 member_id, 무슨 강좌인지는 course_id로만 적혀 있어요. member_id는 members 표의 member_id를, course_id는 courses 표의 course_id를 가리켜요. 37에서 배운 외래 키예요. courses의 instructor_id는 instructors 표를 가리켜요. 오늘 JOIN은 이 선을 따라 표를 이어요. 표 이름 옆의 e, m, c, i는 오늘 쓸 짧은 별명이에요. 표가 없으면 오른쪽처럼 sports.sql을 컨테이너에 복사하고 psql -f로 실행해요. 35에서 배운 방법이에요. 처음에는 지울 표가 없다는 NOTICE가 나오고, 마지막에 INSERT 0 187까지 나오면 끝이에요." + REAL)
+W("db", o, "수업에서 쓴 체육 센터 표 다섯 개는 번호 열로 이어져 있어요. 가운데 enrollments가 신청 표예요. 한 줄이 신청 한 건이고, 누가 신청했는지는 member_id, 무슨 강좌인지는 course_id로만 적혀 있어요. member_id는 members 표의 member_id를, course_id는 courses 표의 course_id를 가리켜요. 2강에서 배운 외래 키예요. courses의 instructor_id는 instructors 표를 가리켜요. 오늘 JOIN은 이 선을 따라 표를 이어요. 표 이름 옆의 e, m, c, i는 오늘 쓸 짧은 별명이에요. 표가 없으면 오른쪽처럼 sports.sql을 컨테이너에 복사하고 psql -f로 실행해요. Docker와 데이터베이스 7강에서 배운 방법이에요. 처음에는 지울 표가 없다는 NOTICE가 나오고, 마지막에 INSERT 0 187까지 나오면 끝이에요." + REAL)
 
 # =====================================================================
 # smallest example
@@ -1028,10 +1028,10 @@ for sid, sc, op in (("u-all3", "u-all3", "UNION ALL"), ("u-union", "u-union", "U
     yb = CY0 + 46 + n * CH
     PY_ = gc["y"] + gc["h"] + 40
     if sid == "u-all3":
-        o.append(hd(96, PY_, "13의 리스트 더하기와 같아요", GRAY, 24))
+        o.append(hd(96, PY_, "파이썬 프로그래밍 2강의 리스트 더하기와 같아요", GRAY, 24))
         pyl = ["[27, 17] + [11, 19, 35, 17, 20]", "# [27, 17, 11, 19, 35, 17, 20]"]
     else:
-        o.append(hd(96, PY_, "16의 집합 합집합과 같아요", GRAY, 24))
+        o.append(hd(96, PY_, "파이썬 프로그래밍 5강의 집합 합집합과 같아요", GRAY, 24))
         pyl = ["{27, 17} | {11, 19, 35, 17, 20}", "# 17은 한 번만 남아요"]
     pc, _ = code(pyl, 96, PY_ + 42, 860, size=24, cid="u3-py", raw={0: e(pyl[0]), 1: f'<span style="color:{GRAY}">{e(pyl[1])}</span>'}, lh=1.45)
     o.append(pc)
@@ -1046,11 +1046,11 @@ for sid, sc, op in (("u-all3", "u-all3", "UNION ALL"), ("u-union", "u-union", "U
     else:
         o.append(hd(TX_, 300, "겹친 번호 두 개가 빠져요", C1, 30, 2))
         o.append(note(TX_, 350, 1824 - TX_, "12줄에서 10줄이 됐어요. 한 번이라도 신청한 회원 명단이에요.", SUB, 26, 2))
-        o.append(hd(TX_, 560, "36의 DISTINCT와 같은 일", GRAY, 28, 3))
+        o.append(hd(TX_, 560, "1강의 DISTINCT와 같은 일", GRAY, 28, 3))
         o.append(note(TX_, 610, 1824 - TX_, "합친 다음 겹치는 줄을 하나만 남겨요. 겹칠 일이 없으면 UNION ALL이 더 빨라요.", SUB, 26, 3))
     notes = ("세 달을 이으면 UNION ALL은 겹친 번호까지 다 남겨요. 이번에는 수업 코드 그대로 9월, 10월, 11월 세 SELECT를 UNION ALL로 이었어요. 마지막 줄의 ORDER BY는 세 결과를 다 합친 다음에 번호 순으로 세워요. 12줄 중 빨간 칸이 두 번째로 나온 번호예요. 11번은 10월과 11월, 17번은 9월과 10월에 신청해서 두 번씩 나와요. 신청 건수를 세려면 이게 맞아요."
              if sid == "u-all3" else
-             "UNION은 겹친 줄을 하나만 남겨요. 같은 문장에서 ALL만 뺐어요. 결과가 12줄에서 10줄이 됐어요. 두 번 나오던 11번과 17번이 한 번씩만 남았어요. 세 달 동안 수영 고급반을 한 번이라도 신청한 회원 명단이 필요하면 UNION, 신청 건수가 필요하면 UNION ALL이에요. 36에서 배운 DISTINCT처럼 합친 다음에 겹치는 줄을 지워요. 겹칠 일이 없는 결과라면 지우는 일을 안 하는 UNION ALL이 더 빨라요.")
+             "UNION은 겹친 줄을 하나만 남겨요. 같은 문장에서 ALL만 뺐어요. 결과가 12줄에서 10줄이 됐어요. 두 번 나오던 11번과 17번이 한 번씩만 남았어요. 세 달 동안 수영 고급반을 한 번이라도 신청한 회원 명단이 필요하면 UNION, 신청 건수가 필요하면 UNION ALL이에요. 1강에서 배운 DISTINCT처럼 합친 다음에 겹치는 줄을 지워요. 겹칠 일이 없는 결과라면 지우는 일을 안 하는 UNION ALL이 더 빨라요.")
     W(sid, o, notes + REAL)
 
 # ---- a label column
@@ -1178,7 +1178,7 @@ o = frame("j-on", EB2, "JOIN 뒤에는 붙일 표를, ON 뒤에는 짝을 맞출
 o += parts(150, 226, [("JOIN", PG, "붙일 표 앞에", None), ("members m", TM, "붙일 표와 별명", None), ("ON", PG, "짝 맞출 조건", None),
                       ("e.member_id", TE, "신청 표의<br>회원 번호", None), ("=", INK, None, None), ("m.member_id", TM, "회원 표의<br>회원 번호", None)],
           size=50, order=1, lab=26, drop=36, stagger=True, lw=300)
-o.append(note(150, 476, 1620, "두 값이 같은 줄끼리 짝을 지어요. 37에서 enrollments.member_id가 members.member_id를 가리키게 만든 외래 키 선과 같아요.", INK, 28, 5))
+o.append(note(150, 476, 1620, "두 값이 같은 줄끼리 짝을 지어요. 2강에서 enrollments.member_id가 members.member_id를 가리키게 만든 외래 키 선과 같아요.", INK, 28, 5))
 bj = P("j-basic")
 t = term_q(bj, 96, 572, size=20, w=1100, tid="t-on", lh=1.45)
 o.append(t.html())
@@ -1186,7 +1186,7 @@ o.append(hbox(t, 2, "JOIN members m ON e.member_id = m.member_id", C2, 6, which=
 RX = t.x + t.w + 50
 o.append(hd(RX, 620, "FROM은 하나, JOIN은 여러 번", C2, 28, 6))
 o.append(note(RX, 668, 1824 - RX, "FROM에 먼저 적은 표에 JOIN으로 다른 표를 붙여요. WHERE는 붙인 다음에 골라요.", SUB, 25, 6))
-W("j-on", o, "JOIN 뒤에는 붙일 표를, ON 뒤에는 짝을 맞출 조건을 적어요. 한 줄을 조각내 봤어요. JOIN 다음에 붙일 표 members와 별명 m을 적어요. ON 다음에는 어떤 줄끼리 짝지을지 조건을 적어요. 신청 표의 member_id와 회원 표의 member_id가 같은 줄끼리예요. 37에서 외래 키로 이어 둔 그 선이에요. 아래가 실제로 친 문장이에요. FROM에 신청 표, JOIN으로 회원 표를 붙이고, 붙인 다음에 WHERE로 11월 헬스 PT 입문만 골랐어요." + REAL)
+W("j-on", o, "JOIN 뒤에는 붙일 표를, ON 뒤에는 짝을 맞출 조건을 적어요. 한 줄을 조각내 봤어요. JOIN 다음에 붙일 표 members와 별명 m을 적어요. ON 다음에는 어떤 줄끼리 짝지을지 조건을 적어요. 신청 표의 member_id와 회원 표의 member_id가 같은 줄끼리예요. 2강에서 외래 키로 이어 둔 그 선이에요. 아래가 실제로 친 문장이에요. FROM에 신청 표, JOIN으로 회원 표를 붙이고, 붙인 다음에 WHERE로 11월 헬스 PT 입문만 골랐어요." + REAL)
 
 # ---- pairing rows, animated
 o = frame("j-anim", EB2, "JOIN은 member_id가 같은 줄을 찾아서 옆에 붙여요", C2)
@@ -1360,7 +1360,7 @@ o.append(hbox(t, 2, "FULL JOIN", C3, 1, which="box"))
 iT = at(ff, "윤태호")
 o += tag(t, iT, "강좌 칸이 NULL", NUL, 2, gap=40)
 o.append(note(TX0, t.y + t.h + 26, 904, "아쿠아로빅도 윤태호도 남아서 15줄이에요. FULL OUTER JOIN이라고 적어도 같아요.", INK, 25, 2))
-W("f-full", o, "FULL JOIN은 양쪽 표의 줄을 모두 남겨요. 수업에서 친 문장이에요. 짝이 있는 13줄에, 강사가 없는 아쿠아로빅 한 줄과, 강좌가 없는 윤태호 한 줄이 더해져서 15줄이에요. 아쿠아로빅 줄은 강사 이름이 NULL이고, 윤태호 줄은 강좌 번호와 강좌 이름이 NULL이에요. ORDER BY course_id로 세웠더니 NULL인 윤태호가 맨 끝으로 갔어요. 36에서 본 것처럼 오름차순에서 NULL은 끝에 와요. 수업 코드처럼 FULL OUTER JOIN이라고 적어도 같아요." + REAL)
+W("f-full", o, "FULL JOIN은 양쪽 표의 줄을 모두 남겨요. 수업에서 친 문장이에요. 짝이 있는 13줄에, 강사가 없는 아쿠아로빅 한 줄과, 강좌가 없는 윤태호 한 줄이 더해져서 15줄이에요. 아쿠아로빅 줄은 강사 이름이 NULL이고, 윤태호 줄은 강좌 번호와 강좌 이름이 NULL이에요. ORDER BY course_id로 세웠더니 NULL인 윤태호가 맨 끝으로 갔어요. 1강에서 본 것처럼 오름차순에서 NULL은 끝에 와요. 수업 코드처럼 FULL OUTER JOIN이라고 적어도 같아요." + REAL)
 
 # ---- the three side by side
 o = frame("f-cmp", EB3, "세 JOIN은 짝이 없는 줄을 어디까지 남기느냐만 달라요", C3)
@@ -1394,7 +1394,7 @@ for k, (a_, b_) in enumerate(cmp_rows):
     y = 840 + k * 50
     o.append(mono(96, y, a_, INK, 24, 4))
     o.append(p(f"position:absolute;left:640px;top:{y}px;font-size:24px;color:{SUB};white-space:nowrap", e(b_), bi("rise", 4)))
-W("f-cmp", o, "세 JOIN은 짝이 없는 줄을 어디까지 남기느냐만 달라요. 원 두 개가 강좌 표와 강사 표예요. 겹친 곳이 ON 조건이 맞는 짝이에요. JOIN은 겹친 곳만 남겨서 13줄이에요. LEFT JOIN은 왼쪽 원 전체를 남겨서 짝 없는 아쿠아로빅까지 14줄이에요. FULL JOIN은 두 원 전체를 남겨서 윤태호까지 15줄이에요. 36에서 배운 COUNT 별표로 줄 수를 세어 봐도 13, 14, 15예요. 어느 JOIN을 쓸지는 짝이 없는 줄을 결과에 보여 줄지로 정해요." + " COUNT(*) 결과는 tools/demo.py로 실제 PostgreSQL 18에서 센 값이에요.")
+W("f-cmp", o, "세 JOIN은 짝이 없는 줄을 어디까지 남기느냐만 달라요. 원 두 개가 강좌 표와 강사 표예요. 겹친 곳이 ON 조건이 맞는 짝이에요. JOIN은 겹친 곳만 남겨서 13줄이에요. LEFT JOIN은 왼쪽 원 전체를 남겨서 짝 없는 아쿠아로빅까지 14줄이에요. FULL JOIN은 두 원 전체를 남겨서 윤태호까지 15줄이에요. 1강에서 배운 COUNT 별표로 줄 수를 세어 봐도 13, 14, 15예요. 어느 JOIN을 쓸지는 짝이 없는 줄을 결과에 보여 줄지로 정해요." + " COUNT(*) 결과는 tools/demo.py로 실제 PostgreSQL 18에서 센 값이에요.")
 
 # ---- find rows with no partner
 o = frame("l-find", EB3, "LEFT JOIN 뒤에 IS NULL을 걸면 짝이 없는 줄만 골라져요", C3)
@@ -1414,19 +1414,19 @@ for k, (h_, b_, col) in enumerate(steps):
     o.append(mono(96, y, h_, col, 26, k + 1))
     o.append(p(f"position:absolute;left:700px;top:{y + 2}px;width:1124px;font-size:25px;line-height:1.45;color:{SUB}", e(b_), bi("rise", k + 1)))
 RX = t.x + t.w + 50
-o.append(note(RX, 260, 1824 - RX, "36에서 비어 있는 값은 = NULL이 아니라 IS NULL로 찾았어요. 여기서도 같아요.", SUB, 25, 2))
-W("l-find", o, "LEFT JOIN 뒤에 IS NULL을 걸면 짝이 없는 줄만 골라져요. 한 번도 신청하지 않은 회원을 찾아서 안내 문자를 보내려고 해요. 먼저 members를 왼쪽에 두고 enrollments를 LEFT JOIN으로 붙여요. 회원 40명이 다 남고, 신청이 없는 회원은 신청 표 칸이 모두 NULL로 채워져요. 여기에 WHERE로 신청 번호가 NULL인 줄만 남기면 짝이 없던 회원만 나와요. 40번 채윤서 한 명이에요. 전화번호도 NULL이라 이메일로 연락해야겠어요. 36에서처럼 NULL은 등호가 아니라 IS NULL로 찾아요." + REAL)
+o.append(note(RX, 260, 1824 - RX, "1강에서 비어 있는 값은 = NULL이 아니라 IS NULL로 찾았어요. 여기서도 같아요.", SUB, 25, 2))
+W("l-find", o, "LEFT JOIN 뒤에 IS NULL을 걸면 짝이 없는 줄만 골라져요. 한 번도 신청하지 않은 회원을 찾아서 안내 문자를 보내려고 해요. 먼저 members를 왼쪽에 두고 enrollments를 LEFT JOIN으로 붙여요. 회원 40명이 다 남고, 신청이 없는 회원은 신청 표 칸이 모두 NULL로 채워져요. 여기에 WHERE로 신청 번호가 NULL인 줄만 남기면 짝이 없던 회원만 나와요. 40번 채윤서 한 명이에요. 전화번호도 NULL이라 이메일로 연락해야겠어요. 1강에서처럼 NULL은 등호가 아니라 IS NULL로 찾아요." + REAL)
 
 # =====================================================================
 # part 4: compare
 # =====================================================================
 o = frame("c-py", EB4, "파이썬으로 하던 리스트 잇기, 집합 합치기, 딕셔너리 찾기와 같아요", C4)
-rows_ = [("UNION ALL", "13 리스트 +", "[27, 17] + [11, 17]", "[27, 17, 11, 17]", C1),
-         ("UNION", "16 집합 |", "{27, 17} | {11, 17}", "{27, 17, 11}", C1),
-         ("JOIN", "15 딕셔너리 찾기", 'names[3]', "'박도현'", C2),
-         ("LEFT JOIN", "15 get()", 'names.get(40)', "None", C3)]
+rows_ = [("UNION ALL", "2강 리스트 +", "[27, 17] + [11, 17]", "[27, 17, 11, 17]", C1),
+         ("UNION", "5강 집합 |", "{27, 17} | {11, 17}", "{27, 17, 11}", C1),
+         ("JOIN", "4강 딕셔너리 찾기", 'names[3]', "'박도현'", C2),
+         ("LEFT JOIN", "4강 get()", 'names.get(40)', "None", C3)]
 X0, X1, X2, X3 = 96, 400, 760, 1380
-o.append(hd(X1, 214, "앞에서 배운 것", GRAY, 24))
+o.append(hd(X1, 214, "파이썬 프로그래밍", GRAY, 24))
 o.append(hd(X2, 214, "파이썬 코드", GRAY, 24))
 o.append(hd(X3, 214, "결과", GRAY, 24))
 RH_ = 132
@@ -1440,7 +1440,7 @@ for k, (sq, ch_, py, res, col) in enumerate(rows_):
     o.append(mono(X3, y + 46, res, NUL if res == "None" else INK, 28, None, ra))
 o.append(rule(96, 262 + 4 * RH_, 1728))
 o.append(note(96, 262 + 4 * RH_ + 30, 1728, "names는 회원 번호를 키로, 이름을 값으로 담은 딕셔너리예요. 없는 키를 get()으로 꺼내면 None이 나오듯이, LEFT JOIN은 짝이 없으면 NULL을 채워요.", INK, 27, 4))
-W("c-py", o, "파이썬으로 하던 리스트 잇기, 집합 합치기, 딕셔너리 찾기와 같아요. UNION ALL은 13에서 배운 리스트 더하기처럼 그대로 이어 붙여서 17이 두 번 남아요. UNION은 16의 집합 합집합처럼 겹친 값을 하나만 남겨요. JOIN은 15의 딕셔너리에서 키로 값을 찾는 것과 같아요. 회원 번호를 키로 이름을 담은 names에서 3을 찾으면 박도현이 나오죠. JOIN은 신청 한 줄마다 이 찾기를 해 줘요. LEFT JOIN은 get과 비슷해요. 없는 키 40을 get으로 꺼내면 오류 대신 None이 나오듯, 짝이 없으면 NULL을 채워요. 파이썬과 달리 SQL은 표가 커도 한 문장이면 돼요.")
+W("c-py", o, "파이썬으로 하던 리스트 잇기, 집합 합치기, 딕셔너리 찾기와 같아요. UNION ALL은 파이썬 프로그래밍 2강에서 배운 리스트 더하기처럼 그대로 이어 붙여서 17이 두 번 남아요. UNION은 파이썬 프로그래밍 5강의 집합 합집합처럼 겹친 값을 하나만 남겨요. JOIN은 파이썬 프로그래밍 4강의 딕셔너리에서 키로 값을 찾는 것과 같아요. 회원 번호를 키로 이름을 담은 names에서 3을 찾으면 박도현이 나오죠. JOIN은 신청 한 줄마다 이 찾기를 해 줘요. LEFT JOIN은 get과 비슷해요. 없는 키 40을 get으로 꺼내면 오류 대신 None이 나오듯, 짝이 없으면 NULL을 채워요. 파이썬과 달리 SQL은 표가 커도 한 문장이면 돼요.")
 
 o = frame("c-when", EB4, "열 모양이 같은 결과를 이으면 UNION, 번호로 짝지어 붙이면 JOIN이에요", C4)
 cols_ = ["", "UNION · UNION ALL", "JOIN · LEFT JOIN · FULL JOIN"]
@@ -1505,14 +1505,16 @@ t1 = term_q(xo, 96, 214, size=19, w=860, tid="t-xon", lh=1.42)
 o.append(t1.html())
 o.append(hbox(t1, 3, "e.member_id = c.course_id", RED, 1, which="box"))
 _, rr = psql_table(body(eo))
-t2 = term_q(body(eo)[:2] + [l for l in body(eo)[2:] if l.strip()], 990, 214 + 6 * t1.lp, size=19, w=834, tid="t-xon2", lh=1.42)
+# only the three columns the statement on the left selects (the e-roster rows are the same rows with two more columns)
+fixed = [("+" if l.startswith("-") else " |").join(l.split("+" if l.startswith("-") else " |")[:3]).rstrip() for l in body(eo) if l.strip()]
+t2 = term_q(fixed, 990, 214 + 6 * t1.lp, size=19, w=834, tid="t-xon2", lh=1.42)
 o.append(hd(990, 214, "고친 ON: e.course_id = c.course_id", GR, 26, 2))
 o.append(note(990, 262, 834, "같은 문장에서 이 한 곳만 고친 결과예요. 모두 수영 초급 아침반이에요.", SUB, 24, 2))
 o.append(t2.html())
 i_b = at(xo, "   3 | 박도현")
 o.append(obox(1, t1.x + 16, t1.top(i_b) - 2, t1.w - 32, t1.lp + 4, RED, sw=3, r=10))
 o += tag(t1, at(xo, "22 | 고은채"), "강좌 이름이 비었어요", RED, 1, gap=150)
-o.append(note(96, t1.y + t1.h + 30, 1728, "회원 번호(member_id)와 강좌 번호(course_id)를 짝지었어요. 3번 회원은 3번 강좌 '수영 중급 새벽반'에 붙고, 15번이 넘는 회원은 짝이 없어서 NULL이에요. 수업 코드에 있던 실수라서 고쳐서 썼어요.", INK, 25, 3))
+o.append(note(96, t1.y + t1.h + 30, 1728, "회원 번호(member_id)와 강좌 번호(course_id)를 짝지었어요. 3번 회원은 3번 강좌 '수영 중급 새벽반'에 붙고, 14번이 넘는 회원은 짝이 없어서 NULL이에요. 수업 코드에 있던 실수라서 고쳐서 썼어요.", INK, 25, 3))
 W("x-on", o, "ON에 엉뚱한 열을 짝지으면 오류 없이 틀린 결과가 나와요. 수업 코드의 세 번째 줄을 그대로 실행했어요. 강좌 표를 붙이면서 신청 표의 member_id와 강좌 표의 course_id를 짝지었어요. 회원 번호와 강좌 번호는 뜻이 다른 숫자인데 둘 다 정수라서 PostgreSQL은 그냥 실행해요. 3번 회원 박도현은 3번 강좌 수영 중급 새벽반에 붙었고, 강좌는 14번까지라서 22번 같은 회원은 짝이 없어 NULL이 됐어요. 오른쪽처럼 신청 표의 course_id와 강좌 표의 course_id를 짝지어야 해요. ON에는 같은 뜻의 열끼리, 보통 외래 키와 그 키가 가리키는 열을 적어요." + REAL)
 
 o = frame("x-nocol", EB5, "SELECT 뒤에 열을 빼먹으면 오류 없이 칸이 없는 줄만 나와요", C5)
@@ -1538,11 +1540,12 @@ ia = at(xw, " 아쿠아로빅")
 o += tag(t, ia, "두 번째에는 있어요", NUL, 2, gap=170)
 RX = t.x + t.w + 50
 o.append(hd(RX, 240, "아쿠아로빅이 빠졌어요", RED, 30, 1))
-o.append(note(RX, 290, 1824 - RX, "강사가 NULL인데 NULL <> '박서연'은 참이 아니에요. 36에서 = NULL이 0줄이던 것과 같은 이유예요.", SUB, 25, 1))
+o.append(note(RX, 290, 1824 - RX, "강사가 NULL인데 NULL <> '박서연'은 참이 아니에요. 1강에서 = NULL이 0줄이던 것과 같은 이유예요.", SUB, 25, 1))
 o.append(hd(RX, 560, "NULL 줄도 남기려면", GR, 30, 3))
-o.append(mono(RX, 610, "OR i.name IS NULL", GR, 28, 3))
-o.append(note(RX, 660, 1824 - RX, "조건에 IS NULL을 더해요. 38에서 배운 괄호로 AND와 OR를 묶어요.", SUB, 25, 3))
-W("x-where", o, "LEFT JOIN 뒤 WHERE에서 오른쪽 표 열을 비교하면 NULL 줄이 사라져요. 수영 강좌 중 박서연 강사가 아닌 강좌를 보려고 WHERE에 i.name이 박서연이 아니다를 적었어요. 이도윤 강좌 두 개만 나오고, 강사가 없는 아쿠아로빅이 사라졌어요. 강사 이름이 NULL이면 박서연과 다른지 비교한 결과도 참이 아니라서 WHERE에서 걸러져요. 36에서 = NULL로 찾으면 0줄이던 것과 같은 이유예요. 아래처럼 WHERE를 빼면 아쿠아로빅이 NULL로 남아 있어요. NULL 줄도 남기려면 괄호로 묶어서 OR i.name IS NULL을 더해요." + REAL)
+o.append(mono(RX, 610, "WHERE (i.name <> '박서연' OR i.name IS NULL)", GR, 23, 3))
+o.append(mono(RX, 645, "\u00a0\u00a0AND c.sport_id = 1;", GR, 23, 3))
+o.append(note(RX, 694, 1824 - RX, "3강에서 배운 괄호로 OR를 먼저 묶어요. 아쿠아로빅까지 3줄이 나와요. 괄호를 빼면 다른 종목까지 12줄이에요.", SUB, 25, 3))
+W("x-where", o, "LEFT JOIN 뒤 WHERE에서 오른쪽 표 열을 비교하면 NULL 줄이 사라져요. 수영 강좌 중 박서연 강사가 아닌 강좌를 보려고 WHERE에 i.name이 박서연이 아니다를 적었어요. 이도윤 강좌 두 개만 나오고, 강사가 없는 아쿠아로빅이 사라졌어요. 강사 이름이 NULL이면 박서연과 다른지 비교한 결과도 참이 아니라서 WHERE에서 걸러져요. 1강에서 = NULL로 찾으면 0줄이던 것과 같은 이유예요. 아래처럼 WHERE를 빼면 아쿠아로빅이 NULL로 남아 있어요. NULL 줄도 남기려면 괄호로 묶어서 OR i.name IS NULL을 더해요. 괄호로 묶으면 수영 강좌 세 줄이 나와요. AND를 OR보다 먼저 묶기 때문에 괄호를 빼면 다른 종목 강좌까지 열두 줄이 나와요." + REAL)
 
 # =====================================================================
 # part 6: real situations
@@ -1562,7 +1565,7 @@ o.append(hd(RX, 250, "11월 수영 초급 아침반", C6, 28, 1))
 o.append(note(RX, 296, 1824 - RX, "번호만 있던 신청 7건에 이름과 강좌 이름이 붙었어요.", SUB, 25, 1))
 o.append(hd(RX, 520, "취소 2건", RED, 28, 2))
 o.append(note(RX, 566, 1824 - RX, "명단을 뽑을 때는 AND e.status <> '취소'를 더해요.", SUB, 25, 2))
-W("e-roster", o, "강좌 명단을 뽑아 봐요. 수업에서 친 문장을 ON만 고쳐서 실행했어요. 11월 수영 초급 아침반 신청 일곱 건에 회원 이름과 강좌 이름이 붙었어요. 신청 표는 짝이 반드시 있어서 LEFT JOIN을 JOIN으로 바꿔도 결과가 같아요. 회원이 지워졌는데 신청 기록만 남은 경우까지 대비하려고 LEFT JOIN으로 썼어요. 상태가 취소인 두 줄은 실제로 오지 않을 사람이에요. 출석부로 쓰려면 WHERE에 AND status가 취소가 아니다를 더해요. 이름 순 정렬은 세 글자 이름끼리라서 가나다 순으로 나와요." + REAL, ("p6", "실제 상황 예제"))
+W("e-roster", o, "강좌 명단을 뽑아 봐요. 수업에서 친 문장을 ON만 고쳐서 실행했어요. 11월 수영 초급 아침반 신청 일곱 건에 회원 이름과 강좌 이름이 붙었어요. 신청 표의 회원 번호와 강좌 번호는 외래 키라서 짝이 반드시 있어요. 그래서 LEFT JOIN을 JOIN으로 바꿔도 결과가 같아요. 외래 키가 없는 표라면 회원이 지워지고 신청 기록만 남을 수 있어요. 그때는 LEFT JOIN으로 써야 신청 줄이 빠지지 않아요. 상태가 취소인 두 줄은 실제로 오지 않을 사람이에요. 출석부로 쓰려면 WHERE에 AND status가 취소가 아니다를 더해요. 이름 순 정렬은 세 글자 이름끼리라서 가나다 순으로 나와요." + REAL, ("p6", "실제 상황 예제"))
 
 o = frame("e-contact", EB6, "연락처 한 목록: JOIN한 결과 두 개를 UNION ALL로 이어요", C6)
 ec = P("e-contact")
@@ -1615,8 +1618,8 @@ for k, (a_, b_, c_, col) in enumerate(srow):
     o.append(p(f"position:absolute;left:{X_[1]}px;top:{y + 34}px;font-size:27px;color:{INK};white-space:nowrap", e(b_), ra))
     o.append(p(f"position:absolute;left:{X_[2]}px;top:{y + 34}px;font-size:27px;color:{SUB};white-space:nowrap", e(c_), ra))
 o.append(rule(96, 262 + 5 * 106, 1728))
-o.append(caption("다음 41에서는 SELECT 안에 SELECT를 넣는 서브쿼리를 배워요. 평균보다 비싼 강좌처럼 한 번 계산한 결과로 다시 골라요.", 262 + 5 * 106 + 36, 2, size=28, color=SUB))
-W("sum", o, "언제 무엇을 쓰는지 한 장에 모았어요. 위 두 줄은 위아래로 쌓는 UNION이에요. 겹쳐도 되면 UNION ALL, 겹친 줄을 지워야 하면 UNION이에요. 아래 세 줄은 옆으로 붙이는 JOIN이에요. 짝이 있는 줄만 필요하면 JOIN, 왼쪽 표를 빠짐없이 보면서 짝이 없으면 비워 두려면 LEFT JOIN, 양쪽 모두 빠짐없이 보려면 FULL JOIN이에요. 다음 41에서는 SELECT 안에 SELECT를 넣는 서브쿼리를 배워요.")
+o.append(caption("다음 6강에서는 SELECT 안에 SELECT를 넣는 서브쿼리를 배워요. 평균보다 비싼 강좌처럼 한 번 계산한 결과로 다시 골라요.", 262 + 5 * 106 + 36, 2, size=28, color=SUB))
+W("sum", o, "언제 무엇을 쓰는지 한 장에 모았어요. 위 두 줄은 위아래로 쌓는 UNION이에요. 겹쳐도 되면 UNION ALL, 겹친 줄을 지워야 하면 UNION이에요. 아래 세 줄은 옆으로 붙이는 JOIN이에요. 짝이 있는 줄만 필요하면 JOIN, 왼쪽 표를 빠짐없이 보면서 짝이 없으면 비워 두려면 LEFT JOIN, 양쪽 모두 빠짐없이 보려면 FULL JOIN이에요. 다음 6강에서는 SELECT 안에 SELECT를 넣는 서브쿼리를 배워요.")
 
 o = frame("cheat", "정리", "오늘 친 문장 모양", INK)
 cards_ = [("위아래로 쌓기", C1, ["SELECT 열1, 열2 FROM 표A", "UNION ALL        -- UNION", "SELECT 열1, 열2 FROM 표B", "ORDER BY 열1;    -- 맨 끝에 한 번"]),
@@ -1662,7 +1665,7 @@ o = [x for x in o if 'id="eyebrow"' not in x]
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(o) + f"\n<aside>{e('여섯 파트로 나눴어요. 1파트는 결과를 위아래로 쌓는 UNION이에요. 2파트는 두 표를 옆으로 붙이는 JOIN, 3파트는 짝이 없는 줄도 남기는 LEFT JOIN과 FULL JOIN이에요. 4파트에서 파이썬으로 하던 일과 비교하고, 5파트는 자주 나는 오류와 함정, 6파트는 수업 코드로 푸는 실제 상황 예제예요.')}</aside>\n</section>\n")
 
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-18T00:00:00Z"}, "lists": "css", "title": "SQL 5 (UNION과 JOIN으로 결과 합치기)", "order": ORDER,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-18T00:00:00Z"}, "lists": "css", "title": "UNION과 JOIN", "order": ORDER,
         "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

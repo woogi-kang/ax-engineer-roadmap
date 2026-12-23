@@ -5,7 +5,7 @@
     "at": "2026-12-14T05:00:00Z"
   },
   "lists": "js",
-  "title": "Next.js 3: 폴더로 만드는 페이지 주소",
+  "title": "파일 기반 라우팅",
   "order": [
     "cover",
     "toc",

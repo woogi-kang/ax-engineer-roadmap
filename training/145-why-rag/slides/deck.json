@@ -1,0 +1,86 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-21T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "왜 RAG인가",
+  "order": [
+    "cover",
+    "toc",
+    "hook",
+    "birthday",
+    "map",
+    "ask_code",
+    "stroller",
+    "manual",
+    "stuff_code",
+    "stuff_out",
+    "tokens",
+    "overflow",
+    "kw_code",
+    "kw_out",
+    "kw_birthday",
+    "kw_baby",
+    "kw_paste",
+    "rag_big",
+    "rag_map",
+    "compare",
+    "e_import",
+    "x_cases",
+    "x_choose",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "들어가기",
+      "start": "hook"
+    },
+    "p2": {
+      "description": "그냥 묻기",
+      "start": "ask_code"
+    },
+    "p3": {
+      "description": "통째로 붙이기",
+      "start": "manual"
+    },
+    "p4": {
+      "description": "낱말로 찾기",
+      "start": "kw_code"
+    },
+    "p5": {
+      "description": "RAG 큰 그림",
+      "start": "rag_big"
+    },
+    "p6": {
+      "description": "비교와 오류",
+      "start": "compare"
+    },
+    "p7": {
+      "description": "실제 상황",
+      "start": "x_cases"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

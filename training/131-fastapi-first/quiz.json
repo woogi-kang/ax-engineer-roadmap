@@ -1,0 +1,360 @@
+{
+ "parts": [
+  {
+   "part": "왜 API 서버인가요",
+   "questions": [
+    {
+     "id": "post-existing-file",
+     "q": "`python -m http.server 8000`을 켠 폴더에 `stock.json`이 있어요. 컵 개수를 줄이려고 `curl -X POST localhost:8000/stock.json`을 보내면 무엇이 오나요?",
+     "choices": [
+      "`200`과 `stock.json`의 내용",
+      "`404 File not found`",
+      "`501 Unsupported method`"
+     ],
+     "answer": 2,
+     "notes": [
+      "GET으로 부를 때의 답이에요. 파일을 주는 일은 GET만 해요.",
+      "파일이 없을 때의 답이에요. 여기서는 파일이 있어도 POST를 처리할 줄 몰라요.",
+      ""
+     ],
+     "explain": "주소에 파일이 있는지와 상관없이 이 서버는 POST를 처리하지 못해요. 받은 내용으로 답을 만들려면 앱 서버가 있어야 해요.",
+     "page": 3
+    },
+    {
+     "id": "our-part",
+     "q": "영업 시간을 `GET /hours`로 알려 주고 싶어요. FastAPI 서버에서 우리가 직접 써야 하는 것은 무엇인가요?",
+     "choices": [
+      "8000번에서 요청을 받아들이는 코드",
+      "`/hours`에 돌려줄 값을 정하는 함수",
+      "딕셔너리를 JSON 글자로 바꾸는 코드"
+     ],
+     "answer": 1,
+     "notes": [
+      "요청을 받는 일은 uvicorn이 해요.",
+      "",
+      "return한 값을 JSON으로 바꾸는 일은 FastAPI가 해요."
+     ],
+     "explain": "uvicorn이 받고 FastAPI가 함수를 골라 JSON으로 바꿔요. 우리는 어느 주소에 무엇을 돌려줄지만 적어요.",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "part": "프로젝트 만들기",
+   "questions": [
+    {
+     "id": "after-no-matches",
+     "q": "새 프로젝트에서 `uv add fastapi[standard]`를 쳤더니 `zsh: no matches found`가 나왔어요. 지금 `pyproject.toml`의 `dependencies`는 어떤 모양인가요?",
+     "choices": [
+      "`[]`",
+      "`[\"fastapi\"]`",
+      "`[\"fastapi[standard]\"]`"
+     ],
+     "answer": 0,
+     "notes": [
+      "",
+      "대괄호만 떼고 설치된 게 아니에요. zsh가 명령 전체를 멈췄어요.",
+      "적히려면 uv가 실행돼야 해요. 이 오류는 uv가 아니라 zsh가 낸 거예요."
+     ],
+     "explain": "zsh가 파일 이름 패턴을 찾다 멈춰서 uv는 실행되지 않았어요. 바뀐 파일이 없으니 큰따옴표로 감싸 다시 치면 돼요.",
+     "page": 8
+    },
+    {
+     "id": "lock-version",
+     "q": "`pyproject.toml`에는 `fastapi[standard]>=0.168.3`, `uv.lock`에는 0.168.3이 적혀 있어요. 그사이 0.168.4가 나왔어요. 두 파일을 받은 팀원이 `uv sync`를 치면 FastAPI는 몇 버전이 설치되나요?",
+     "choices": [
+      "새로 나온 0.168.4",
+      "물어보고 고른 버전",
+      "`uv.lock`에 적힌 0.168.3"
+     ],
+     "answer": 2,
+     "notes": [
+      "`>=0.168.3`만 보면 맞는 버전이지만, `uv.lock`이 있으면 거기 적힌 버전을 써요.",
+      "`uv sync`는 버전을 묻지 않아요. 적힌 대로 설치해요.",
+      ""
+     ],
+     "explain": "`pyproject.toml`은 쓸 수 있는 범위, `uv.lock`은 실제로 쓴 버전이에요. 그래서 두 파일을 함께 Git에 올려요.",
+     "page": 10
+    }
+   ]
+  },
+  {
+   "part": "가장 작은 서버",
+   "questions": [
+    {
+     "id": "name-or-path",
+     "q": "`main.py`에 아래 함수만 있어요. 인사말을 받으려면 어디로 요청을 보내야 하나요?",
+     "code": "@app.get(\"/hello\")\ndef greet():\n    return {\"message\": \"안녕하세요\"}",
+     "choices": [
+      "`localhost:8000/greet`",
+      "`localhost:8000/hello`",
+      "`localhost:8000/message`"
+     ],
+     "answer": 1,
+     "notes": [
+      "`greet`는 함수 이름이에요. 이 주소로 보내면 404가 와요.",
+      "",
+      "`message`는 돌려주는 딕셔너리의 키예요. 주소가 아니에요."
+     ],
+     "explain": "주소는 `@app.get(\"/hello\")`의 괄호 안에서 정해요. 함수 이름은 주소와 달라도 돼요.",
+     "page": 12
+    },
+    {
+     "id": "save-after-stop",
+     "q": "서버 터미널에서 `Ctrl+C`를 누른 뒤 `main.py`의 인사말을 바꾸고 저장했어요. 이어서 `curl localhost:8000/`을 치면 어떻게 되나요?",
+     "choices": [
+      "`curl: (7) Failed to connect`가 나와요",
+      "바꾸기 전의 인사말이 와요",
+      "바꾼 인사말이 와요"
+     ],
+     "answer": 0,
+     "notes": [
+      "",
+      "예전 답을 보관해 두었다가 주는 곳은 없어요. 답하려면 서버가 켜져 있어야 해요.",
+      "저장을 지켜보던 프로그램도 `Ctrl+C`로 같이 꺼졌어요. 스스로 다시 켜지지 않아요."
+     ],
+     "explain": "저장하면 다시 켜지는 것은 `fastapi dev`가 켜져 있을 때예요. 껐으면 `uv run fastapi dev`를 다시 쳐요.",
+     "page": 15
+    }
+   ]
+  },
+  {
+   "part": "메뉴 주소 더하기",
+   "questions": [
+    {
+     "id": "python-to-json",
+     "q": "아래 값을 return하면 `curl`에 어떤 본문이 오나요?",
+     "code": "return {\"open\": True, \"memo\": None, \"tables\": [2, 4]}",
+     "choices": [
+      "`{\"open\":True,\"memo\":None,\"tables\":[2,4]}`",
+      "`{\"open\":true,\"memo\":null,\"tables\":[2,4]}`",
+      "`{\"open\":true,\"tables\":[2,4]}`"
+     ],
+     "answer": 1,
+     "notes": [
+      "`True`와 `None`은 파이썬 표기예요. JSON으로 바뀌면 소문자 `true`와 `null`이 돼요.",
+      "",
+      "`None`인 칸도 사라지지 않아요. `null`로 남아요."
+     ],
+     "explain": "`True`는 `true`, `None`은 `null`, 리스트는 배열이 돼요. 키는 그대로예요.",
+     "page": 17
+    },
+    {
+     "id": "return-number",
+     "q": "`menus`에는 메뉴가 네 개 있어요. `curl localhost:8000/count`의 본문은 무엇인가요?",
+     "code": "@app.get(\"/count\")\ndef count():\n    return len(menus)",
+     "choices": [
+      "`{\"count\":4}`",
+      "`[4]`",
+      "`4`"
+     ],
+     "answer": 2,
+     "notes": [
+      "함수 이름이 키로 붙지 않아요. 이렇게 받으려면 `return {\"count\": len(menus)}`라고 적어요.",
+      "리스트를 돌려준 게 아니라서 대괄호가 붙지 않아요.",
+      ""
+     ],
+     "explain": "return한 값만 JSON으로 바뀌어요. 숫자를 돌려주면 본문도 숫자 하나예요.",
+     "page": 17
+    }
+   ]
+  },
+  {
+   "part": "curl로 응답 읽기",
+   "questions": [
+    {
+     "id": "wrong-both",
+     "q": "지금 서버에는 `GET /`와 `GET /menus`만 있어요. `s`를 빠뜨려 `curl -i -X DELETE localhost:8000/menu`를 보내면 몇 번이 오나요?",
+     "choices": [
+      "404",
+      "405",
+      "501"
+     ],
+     "answer": 0,
+     "notes": [
+      "",
+      "405는 주소가 있고 메서드만 다를 때예요. `/menu`는 주소부터 없어요.",
+      "메서드를 처리할 줄 모르는 `http.server`의 번호예요."
+     ],
+     "explain": "맞는 주소가 없으니 404예요. `/menus`로 고쳐 보내면 그때 메서드가 달라서 405가 와요.",
+     "page": 21
+    },
+    {
+     "id": "log-port",
+     "q": "서버 터미널에 `127.0.0.1:63789 - \"GET /menus HTTP/1.1\" 200`이 찍혔어요. 다음 요청은 어디로 보내야 하나요?",
+     "choices": [
+      "`localhost:63789/menus`",
+      "`localhost:200/menus`",
+      "`localhost:8000/menus`"
+     ],
+     "answer": 2,
+     "notes": [
+      "63789는 이 요청을 보낸 curl 쪽 포트예요. 요청마다 바뀌고, 서버가 기다리는 번호가 아니에요.",
+      "200은 요청이 잘 됐다는 상태 코드예요.",
+      ""
+     ],
+     "explain": "로그 앞의 주소는 보낸 곳이에요. 서버는 계속 8000번에서 기다려요.",
+     "page": 19
+    }
+   ]
+  },
+  {
+   "part": "/docs와 openapi.json",
+   "questions": [
+    {
+     "id": "docs-title",
+     "q": "아래 함수를 더하고 `/docs`를 열면 `GET /today` 옆에 어떤 글자가 보이나요?",
+     "code": "@app.get(\"/today\")\ndef today_special():\n    return {\"name\": \"오늘의 메뉴\"}",
+     "choices": [
+      "Today",
+      "Today Special",
+      "오늘의 메뉴"
+     ],
+     "answer": 1,
+     "notes": [
+      "주소에서 온 글자가 아니에요. 함수 이름을 써요.",
+      "",
+      "돌려주는 값은 설명 글자가 되지 않아요."
+     ],
+     "explain": "함수 이름 `today_special`에서 밑줄을 띄어쓰기로, 낱말 첫 글자를 대문자로 바꾼 글자예요.",
+     "page": 23
+    },
+    {
+     "id": "docs-refresh",
+     "q": "`/docs`를 열어 둔 채로 `main.py`에 `@app.get(\"/hours\")` 함수를 더하고 저장했어요. 서버는 다시 켜졌어요. 화면에 `/hours`가 보이게 하려면 무엇을 하나요?",
+     "choices": [
+      "`openapi.json` 파일에 `/hours`를 적어요",
+      "`uv add`로 문서 패키지를 더 설치해요",
+      "브라우저에서 `/docs`를 새로 고쳐요"
+     ],
+     "answer": 2,
+     "notes": [
+      "`/openapi.json`은 폴더에 있는 파일이 아니에요. FastAPI가 코드를 읽어 만들어요.",
+      "문서 화면은 이미 나오고 있어요. 더 설치할 것이 없어요.",
+      ""
+     ],
+     "explain": "다시 켜진 서버의 `/openapi.json`에는 `/hours`가 들어 있어요. 화면이 그 JSON을 새로 읽으면 한 줄이 늘어요.",
+     "page": 24
+    }
+   ]
+  },
+  {
+   "part": "앞 강의와 비교",
+   "questions": [
+    {
+     "id": "who-answered",
+     "q": "`fastapi dev`를 켰는데 `curl -i localhost:8000/menus`에 `404 File not found`와 `Server: SimpleHTTP Python/3.15.3`이 왔어요. 무엇부터 해야 하나요?",
+     "choices": [
+      "앞에서 켠 `http.server`를 찾아 꺼요",
+      "`@app.get(\"/menus\")`의 철자를 고쳐요",
+      "`main.py`의 함수에 `return`을 더해요"
+     ],
+     "answer": 0,
+     "notes": [
+      "",
+      "FastAPI가 답한 404라면 `{\"detail\":\"Not Found\"}`와 `server: uvicorn`이 와요. 우리 코드까지 오지 않은 요청이에요.",
+      "`return`이 없으면 404가 아니라 200과 `null`이 와요."
+     ],
+     "explain": "`Server` 헤더가 답한 프로그램을 알려 줘요. Mac에서는 `http.server`와 FastAPI가 오류 없이 같이 켜질 수 있어서, 앞 강의의 서버를 꺼야 해요.",
+     "page": 26
+    },
+    {
+     "id": "which-server",
+     "q": "카페 사이트에 두 가지를 넣어요. 바뀌지 않는 로고 그림 `logo.png`와, 부를 때마다 달라지는 남은 자리 수예요. 앱 서버의 함수가 꼭 있어야 하는 것은 무엇인가요?",
+     "choices": [
+      "로고 그림",
+      "남은 자리 수",
+      "둘 다"
+     ],
+     "answer": 1,
+     "notes": [
+      "폴더에 있는 파일을 그대로 보내면 돼요. nginx 같은 웹 서버가 하는 일이에요.",
+      "",
+      "로고는 만들어 낼 답이 없어요. 웹 서버가 파일을 바로 주면 돼요."
+     ],
+     "explain": "부를 때마다 답이 달라지면 코드를 실행해 답을 만들어야 해요. 있는 파일은 웹 서버가 그대로 줘요.",
+     "page": 27
+    }
+   ]
+  },
+  {
+   "part": "자주 나는 오류",
+   "questions": [
+    {
+     "id": "print-not-return",
+     "q": "아래처럼 `return` 대신 `print`를 썼어요. `curl localhost:8000/menus`에는 무엇이 오나요?",
+     "code": "@app.get(\"/menus\")\ndef read_menus():\n    print(menus)",
+     "choices": [
+      "메뉴 네 개",
+      "아무것도 안 와요",
+      "`null`"
+     ],
+     "answer": 2,
+     "notes": [
+      "메뉴는 서버 터미널에 찍혀요. 손님에게 가는 것은 return한 값이에요.",
+      "응답은 와요. 함수가 돌려준 `None`이 본문이 돼요.",
+      ""
+     ],
+     "explain": "`print`는 서버 터미널에 찍고 끝나요. `return`이 없으니 `None`이 돌아가고, JSON으로는 `null`이에요.",
+     "page": 31
+    },
+    {
+     "id": "which-file",
+     "q": "폴더에 `app.py`와 `server.py`가 있고 `main.py`는 없어요. 두 파일 모두 `app = FastAPI()`가 있어요. `uv run fastapi dev`를 치면 어떻게 되나요?",
+     "choices": [
+      "`app.py`의 앱을 켜요",
+      "`server.py`의 앱을 켜요",
+      "파일을 못 찾았다고 하고 끝나요"
+     ],
+     "answer": 0,
+     "notes": [
+      "",
+      "`server.py`는 스스로 찾는 이름이 아니에요. 켜려면 `uv run fastapi dev server.py`라고 적어요.",
+      "`main.py`가 없으면 `app.py`, `api.py`도 찾아봐요. 셋 다 없을 때 나는 오류예요."
+     ],
+     "explain": "`main.py`, `app.py`, `api.py` 순서로 찾아요. 출력에는 `Using import string: app:app`이 나와요.",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "part": "실제 상황",
+   "questions": [
+    {
+     "id": "unknown-query",
+     "q": "오늘 만든 서버에 `curl \"localhost:8000/?name=kim\"`을 보내면 무엇이 오나요?",
+     "choices": [
+      "`{\"detail\":\"Not Found\"}`",
+      "`{\"message\":\"우리 카페 API예요\"}`",
+      "`{\"message\":\"kim\"}`"
+     ],
+     "answer": 1,
+     "notes": [
+      "물음표 앞의 주소는 `/`예요. `home()`이 받는 주소라 404가 아니에요.",
+      "",
+      "`home()`은 `name`을 받겠다고 적지 않았어요. 정해 둔 인사말만 돌려줘요."
+     ],
+     "explain": "함수가 받겠다고 적지 않은 쿼리는 오류 없이 지나쳐요. 쿼리를 받는 법은 4강에서 배워요.",
+     "page": 33
+    },
+    {
+     "id": "string-false",
+     "q": "라떼 품절을 풀려고 `\"soldOut\": True`를 `\"soldOut\": \"False\"`로 고쳐 저장했어요. `/menus`의 라떼는 `soldOut`이 어떻게 오나요?",
+     "choices": [
+      "`false`",
+      "`null`",
+      "`\"False\"`"
+     ],
+     "answer": 2,
+     "notes": [
+      "따옴표 없이 `False`라고 적었을 때의 답이에요.",
+      "`None`을 넣었을 때의 답이에요.",
+      ""
+     ],
+     "explain": "따옴표로 감싸면 글자예요. JSON에도 글자 `\"False\"`로 가서, 화면에서 참·거짓으로 쓸 수 없어요. 따옴표를 빼고 저장해요.",
+     "page": 34
+    }
+   ]
+  }
+ ]
+}

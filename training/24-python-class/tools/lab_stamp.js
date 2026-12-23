@@ -22,7 +22,7 @@ function mark(line) {
   hl.style.opacity = 1; hl.style.top = (24 + LINE_Y[line]) + 'px';
 }
 function msg(n, text) {
-  $('lb-msg').innerHTML = n ? `<b style="color:#0F7C86;font-size:34px;margin-right:14px">${'①②③④⑤'[n - 1]}</b>${text}` : text;
+  $('lb-msg').innerHTML = n ? `<b style="color:#0F7C86;font-size:30px;margin-right:10px">${'①②③④⑤'[n - 1]}</b>${text}` : text;
 }
 function row(k, v) {
   return `<div class="lb-row" style="height:60px;display:flex;align-items:center;gap:14px;border-radius:12px;background:#FBF0E0;border:2px solid #E1DED6;padding:0 16px;animation:lbPop .5s ease">`
@@ -83,7 +83,6 @@ function advance() {
 }
 function finishCard() {
   made.push({ name: name(), flavor, price });
-  if (made.length > NAMES.length) made = made.slice(-1);
   if (card) { const c = card; c.style.opacity = 0; c.style.transform = 'translateY(260px) scale(.4)'; setTimeout(() => c.remove(), 800); card = null; }
   step = 0; mark(0); lock(false); tray(); callLine();
   msg(0, made.length >= NAMES.length ? '틀 하나로 붕어빵 네 개를 찍었어요. 처음부터를 누르면 다시 시작해요.' : '다른 맛과 가격을 골라 한 번 더 찍어 봐요. self는 이번엔 새 붕어빵을 가리켜요.');
@@ -92,6 +91,7 @@ function stop() { clearInterval(timer); timer = null; }
 function auto() {
   stop();
   if (step === 5) finishCard();
+  if (made.length >= NAMES.length) { buttons(); return; }   // 네 번째를 담고 나면 더 찍지 않아요
   advance();
   timer = setInterval(() => { if (step >= 5) { stop(); buttons(); return; } advance(); }, 1300);
   buttons();

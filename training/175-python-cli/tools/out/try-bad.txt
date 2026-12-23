@@ -1,0 +1,3 @@
+$ uv run try_min.py
+usage: try_min.py [-h] [--min MIN] [--total] file
+try_min.py: error: the following arguments are required: file

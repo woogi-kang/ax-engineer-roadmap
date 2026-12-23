@@ -1,0 +1,95 @@
+{
+ "v": 1,
+ "kind": "python",
+ "source": "tools/out의 실제 순위와 점수(150), 출력은 Pyodide로 돌린 값",
+ "cells": [
+  {
+   "id": "filter-pre",
+   "chain": "filter",
+   "code": "CHUNKS = [\n    (1, 'allergy.md', 1, '라떼와 바닐라 라떼에는 우유가 들어가요. 우유 대신 귀리 음료로 바꿀 수 있고 500원이 더해져요.'),\n    (2, 'allergy.md', 2, '치즈 케이크와 스콘에는 밀과 달걀이 들어가요. 아몬드 쿠키에는 견과류가 들어가요.'),\n    (3, 'allergy.md', 3, '레몬 에이드와 아메리카노에는 주요 알레르기 재료가 들어가지 않아요. 다만 같은 작업대에서 우유를 다뤄서 아주 적은 양이 섞일 수 있어요.'),\n    (4, 'groups.md', 1, '음료 10잔 이상은 하루 전까지 전화로 미리 주문해 주시면 시간에 맞춰 준비해 드려요.'),\n    (5, 'groups.md', 2, '2층 전체를 빌리는 예약은 평일 저녁 6시 이후에만 받아요. 최소 15명부터이고, 한 사람에 음료 한 잔 이상 주문해 주셔야 해요.'),\n    (6, 'groups.md', 3, '예약을 취소하려면 하루 전까지 알려 주세요. 당일 취소는 예약금 2만 원을 돌려드리지 않아요.'),\n    (7, 'hours.md', 1, '평일은 오전 8시부터 오후 9시까지 문을 열어요. 주말과 공휴일은 오전 10시부터 오후 8시까지예요.'),\n    (8, 'hours.md', 2, '마지막 주문은 문 닫기 30분 전까지 받아요.'),\n    (9, 'hours.md', 3, '매달 첫째 월요일은 정기 휴무예요. 정기 휴무가 공휴일과 겹치면 그다음 화요일에 쉬어요.'),\n    (10, 'points.md', 1, '음료 한 잔에 도장 하나를 찍어 드려요. 도장 열 개를 모으면 아메리카노 한 잔을 무료로 드려요.'),\n    (11, 'points.md', 2, '도장은 마지막으로 찍은 날부터 1년이 지나면 사라져요.'),\n    (12, 'points.md', 3, '생일이 있는 달에는 케이크 한 조각을 20% 할인해 드려요. 회원 앱에 생일을 등록해 두셔야 해요.'),\n    (13, 'refund.md', 1, '음료는 만든 뒤 10분 안에 맛이 이상하다고 말씀해 주시면 같은 메뉴로 한 번 다시 만들어 드려요.'),\n    (14, 'refund.md', 2, '이미 드신 음료는 환불하지 않아요. 결제를 잘못한 경우에는 영수증을 보여 주시면 당일에 한해 취소해 드려요.'),\n    (15, 'refund.md', 3, '케이크와 빵은 포장을 뜯지 않았다면 구매 다음 날까지 교환할 수 있어요.'),\n    (16, 'seats.md', 1, '2층 창가 자리에는 콘센트가 있어요. 와이파이 이름은 우리카페, 비밀번호는 영수증 아래쪽에 적혀 있어요.'),\n    (17, 'seats.md', 2, '노트북 작업은 평일 오후 2시부터 5시까지 자유롭게 하실 수 있어요. 주말 낮에는 자리가 붐벼서 2시간까지만 부탁드려요.'),\n    (18, 'seats.md', 3, '반려동물은 1층 테라스 자리에서만 함께하실 수 있어요. 유모차는 1층 어디든 들어올 수 있어요.'),\n]\n",
+   "hidden": true
+  },
+  {
+   "id": "filter",
+   "chain": "filter",
+   "page": 21,
+   "title": "거른 뒤 조각이 0개일 때",
+   "part": "비교와 오류",
+   "code": "# CHUNKS에는 매뉴얼 조각 18개가 (id, source, no, content) 모양으로 들어 있어요\nsource = \"allergy\"\n\nfound = [row for row in CHUNKS if row[1] == source]\nprint(\"찾은 조각 수:\", len(found))\nfor chunk_id, source, no, content in found:\n    print(f\"{source}#{no}  {content[:22]}\")",
+   "expect": [
+    "찾은 조각 수: 3",
+    "allergy.md#1  라떼와 바닐라 라떼에는 우유가 들어가요.",
+    "allergy.md#2  치즈 케이크와 스콘에는 밀과 달걀이 들어",
+    "allergy.md#3  레몬 에이드와 아메리카노에는 주요 알레르"
+   ],
+   "diff": "처음 코드는 오류 없이 0개가 나와요. 저장된 이름과 글자까지 같게 source를 고쳐 봐요."
+  },
+  {
+   "id": "trgm-pre",
+   "chain": "trgm",
+   "code": "CHUNKS = [\n    (1, 'allergy.md', 1, '라떼와 바닐라 라떼에는 우유가 들어가요. 우유 대신 귀리 음료로 바꿀 수 있고 500원이 더해져요.'),\n    (2, 'allergy.md', 2, '치즈 케이크와 스콘에는 밀과 달걀이 들어가요. 아몬드 쿠키에는 견과류가 들어가요.'),\n    (3, 'allergy.md', 3, '레몬 에이드와 아메리카노에는 주요 알레르기 재료가 들어가지 않아요. 다만 같은 작업대에서 우유를 다뤄서 아주 적은 양이 섞일 수 있어요.'),\n    (4, 'groups.md', 1, '음료 10잔 이상은 하루 전까지 전화로 미리 주문해 주시면 시간에 맞춰 준비해 드려요.'),\n    (5, 'groups.md', 2, '2층 전체를 빌리는 예약은 평일 저녁 6시 이후에만 받아요. 최소 15명부터이고, 한 사람에 음료 한 잔 이상 주문해 주셔야 해요.'),\n    (6, 'groups.md', 3, '예약을 취소하려면 하루 전까지 알려 주세요. 당일 취소는 예약금 2만 원을 돌려드리지 않아요.'),\n    (7, 'hours.md', 1, '평일은 오전 8시부터 오후 9시까지 문을 열어요. 주말과 공휴일은 오전 10시부터 오후 8시까지예요.'),\n    (8, 'hours.md', 2, '마지막 주문은 문 닫기 30분 전까지 받아요.'),\n    (9, 'hours.md', 3, '매달 첫째 월요일은 정기 휴무예요. 정기 휴무가 공휴일과 겹치면 그다음 화요일에 쉬어요.'),\n    (10, 'points.md', 1, '음료 한 잔에 도장 하나를 찍어 드려요. 도장 열 개를 모으면 아메리카노 한 잔을 무료로 드려요.'),\n    (11, 'points.md', 2, '도장은 마지막으로 찍은 날부터 1년이 지나면 사라져요.'),\n    (12, 'points.md', 3, '생일이 있는 달에는 케이크 한 조각을 20% 할인해 드려요. 회원 앱에 생일을 등록해 두셔야 해요.'),\n    (13, 'refund.md', 1, '음료는 만든 뒤 10분 안에 맛이 이상하다고 말씀해 주시면 같은 메뉴로 한 번 다시 만들어 드려요.'),\n    (14, 'refund.md', 2, '이미 드신 음료는 환불하지 않아요. 결제를 잘못한 경우에는 영수증을 보여 주시면 당일에 한해 취소해 드려요.'),\n    (15, 'refund.md', 3, '케이크와 빵은 포장을 뜯지 않았다면 구매 다음 날까지 교환할 수 있어요.'),\n    (16, 'seats.md', 1, '2층 창가 자리에는 콘센트가 있어요. 와이파이 이름은 우리카페, 비밀번호는 영수증 아래쪽에 적혀 있어요.'),\n    (17, 'seats.md', 2, '노트북 작업은 평일 오후 2시부터 5시까지 자유롭게 하실 수 있어요. 주말 낮에는 자리가 붐벼서 2시간까지만 부탁드려요.'),\n    (18, 'seats.md', 3, '반려동물은 1층 테라스 자리에서만 함께하실 수 있어요. 유모차는 1층 어디든 들어올 수 있어요.'),\n]\n",
+   "hidden": true
+  },
+  {
+   "id": "trgm",
+   "chain": "trgm",
+   "page": 9,
+   "title": "글자를 세 개씩 묶어 점수 매기기",
+   "part": "글자로 찾기",
+   "code": "# pg_trgm이 하는 일을 짧게 옮긴 코드예요. CHUNKS에는 매뉴얼 조각 18개가 있어요\nimport re\n\n\ndef trigrams(text):\n    \"\"\"낱말마다 앞에 빈칸 둘, 뒤에 빈칸 하나를 붙여 세 글자씩 묶어요.\"\"\"\n    result = set()\n    for word in re.findall(r\"\\w+\", text):\n        padded = word\n        for i in range(len(padded) - 2):\n            result.add(padded[i:i + 3])\n    return result\n\n\ndef score(question, content):\n    \"\"\"질문의 묶음 가운데 조각에도 있는 것의 비율이에요.\"\"\"\n    q = trigrams(question)\n    return len(q & trigrams(content)) / len(q) if q else 0\n\n\nfor question in [\"스콘\", \"라스트 오더\", \"10분\"]:\n    ranked = sorted(CHUNKS, key=lambda row: score(question, row[3]), reverse=True)\n    for chunk_id, source, no, content in ranked[:2]:\n        print(f\"{question} | {source}#{no} | {score(question, content):.2f}\")",
+   "expect": [
+    "스콘 | allergy.md#2 | 0.67",
+    "스콘 | allergy.md#1 | 0.00",
+    "라스트 오더 | allergy.md#1 | 0.14",
+    "라스트 오더 | hours.md#1 | 0.14",
+    "10분 | refund.md#1 | 1.00",
+    "10분 | groups.md#1 | 0.50"
+   ],
+   "diff": "처음 코드는 빈칸을 붙이지 않아서 두 글자 낱말의 묶음이 하나도 없어요. padded에 빈칸을 붙여 0.67, 0.14, 1.00이 나오게 해 봐요. 낱말 하나일 때는 pg_trgm과 같은 점수가 나오고, 문장으로 물으면 조금 다를 수 있어요."
+  },
+  {
+   "id": "rrf",
+   "chain": "rrf",
+   "page": 14,
+   "title": "두 순위를 RRF로 섞기",
+   "part": "섞기",
+   "code": "# 수업에서 \"10분\"을 찾은 순서예요\nby_vector = [\"groups.md#1\", \"hours.md#2\", \"points.md#2\", \"refund.md#1\", \"groups.md#2\"]\nby_keyword = [\"refund.md#1\", \"groups.md#1\", \"hours.md#1\"]\n\n\ndef rrf_scores(*result_lists, k=60):\n    scores = {}\n    for results in result_lists:\n        for rank, name in enumerate(results):\n            scores[name] = scores.get(name, 0) + 1 / (k + rank)\n    return scores\n\n\nscores = rrf_scores(by_vector, by_keyword)\nfor name in sorted(scores, key=lambda n: scores[n], reverse=True)[:3]:\n    print(f\"{name}  {scores[name]:.5f}\")",
+   "expect": [
+    "groups.md#1  0.03252",
+    "refund.md#1  0.03202",
+    "hours.md#2  0.01613"
+   ],
+   "diff": "처음 코드는 1등을 0등으로 세어서 점수가 수업보다 조금씩 커요. 1등부터 세게 고친 다음, by_vector에서 refund.md#1을 2등 자리로 옮기면 두 조각의 점수가 어떻게 되는지도 봐요."
+  },
+  {
+   "id": "rerank",
+   "chain": "rerank",
+   "page": 16,
+   "title": "점수 높은 조각만 남기기",
+   "part": "다시 고르기",
+   "code": "# 모델 대신 수업에서 받은 점수를 돌려줘요. 부를 때마다 calls를 1씩 올려요\nSCORES = {\"groups.md#1\": 0, \"refund.md#1\": 2, \"hours.md#2\": 0, \"points.md#2\": 0, \"hours.md#1\": 0}\ncalls = 0\n\n\ndef score_by_model(question, name):\n    global calls\n    calls += 1\n    return SCORES[name]\n\n\ndef rerank(question, names, keep=3):\n    scored = []\n    for name in names:\n        scored.append((score_by_model(question, name), name))\n    scored.sort(key=lambda pair: pair[0])\n    return scored[:keep]\n\n\ncandidates = [\"groups.md#1\", \"refund.md#1\", \"hours.md#2\", \"points.md#2\", \"hours.md#1\"]\nfor score, name in rerank(\"10분\", candidates):\n    print(f\"{score}점  {name}\")\nprint(\"모델을 부른 횟수:\", calls)",
+   "expect": [
+    "2점  refund.md#1",
+    "0점  groups.md#1",
+    "0점  hours.md#2",
+    "모델을 부른 횟수: 5"
+   ],
+   "diff": "처음 코드는 0점인 조각만 남겨요. 2점을 받은 조각이 맨 앞에 오게 정렬을 고쳐 봐요."
+  },
+  {
+   "id": "connect",
+   "chain": "connect",
+   "page": 20,
+   "title": "고친 찾기를 자료 칸에 잇기",
+   "part": "비교와 오류",
+   "code": "# rrf()가 준 줄과 rerank()가 준 점수예요. row는 (id, source, no, content) 순서예요\nranked = [\n    (2, (13, \"refund.md\", 1, \"음료는 만든 뒤 10분 안에 맛이 이상하다고 말씀해 주시면 다시 만들어 드려요.\")),\n    (0, (4, \"groups.md\", 1, \"음료 10잔 이상은 하루 전까지 전화로 미리 주문해 주세요.\")),\n    (0, (8, \"hours.md\", 2, \"마지막 주문은 문 닫기 30분 전까지 받아요.\")),\n]\n\n\ndef make_docs(rows):\n    \"\"\"5강 build_prompt()의 자료 칸이에요. 한 줄을 (source, no, content, distance)로 읽어요.\"\"\"\n    docs = \"\"\n    for source, no, content, distance in rows:\n        docs += f'<doc id=\"{source}#{no}\">\\n{content}\\n</doc>\\n'\n    return docs\n\n\nrows = [row for score, row in ranked]\nprint(make_docs(rows) or \"매뉴얼에 없는 내용이에요. 직원에게 여쭤봐 주세요.\")",
+   "expect": [
+    "<doc id=\"refund.md#1\">",
+    "음료는 만든 뒤 10분 안에 맛이 이상하다고 말씀해 주시면 다시 만들어 드려요.",
+    "</doc>",
+    ""
+   ],
+   "diff": "처음 코드는 오류 없이 돌지만 자료 칸이 망가져요. id를 빼서 칸을 맞추고, 0점인 조각은 넘기지 않게 고쳐 봐요. 고친 뒤 2를 0으로 바꾸면 무엇이 찍히는지도 봐요."
+  }
+ ]
+}

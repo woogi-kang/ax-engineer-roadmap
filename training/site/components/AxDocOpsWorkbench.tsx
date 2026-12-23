@@ -21,15 +21,16 @@ const ROLES: { id: Role; label: string }[] = [
   { id: "exec", label: "임원 (exec)" },
 ];
 
+// 회사와 사업자등록번호는 지어낸 예시예요. 번호는 검증 숫자가 맞지 않아 실제 사업자와 겹치지 않아요.
 const VENDORS = [
-  { bizNo: "314-86-54321", name: "(주)구일엔지니어링", status: "폐업자", active: false, note: "2025-11-30 폐업 · 계약 보류 대상" },
+  { bizNo: "314-86-54320", name: "(주)구일엔지니어링", status: "폐업자", active: false, note: "2025-11-30 폐업 · 계약 보류 대상" },
   { bizNo: "120-81-98765", name: "(주)세움데이터", status: "휴업자", active: false, note: "휴업 상태 · 계약 전 소명 필요" },
   { bizNo: "211-88-12345", name: "(주)한빛시스템즈", status: "계속사업자", active: true, note: "부가가치세 일반과세자 · 정상" },
 ];
 
 export default function AxDocOpsWorkbench() {
   const [role, setRole] = useState<Role>("staff");
-  const [vendorBizNo, setVendorBizNo] = useState<string>("314-86-54321");
+  const [vendorBizNo, setVendorBizNo] = useState<string>("314-86-54320");
   const [useV21, setUseV21] = useState<boolean>(false);
   const [reportStatus, setReportStatus] = useState<ReportStatus>("NONE");
   const [approver, setApprover] = useState<string>("");
@@ -50,31 +51,36 @@ export default function AxDocOpsWorkbench() {
     const excludedSuperseded = useV21 ? 2 : 1;
     const excludedAcl = canSeeLegalPolicy ? 0 : 1;
 
+    // 서버의 인용과 같은 조항 번호예요. v2.0은 제3조, 테스트가 올리는 v2.1은 제1조에 지체상금률이 있어요.
+    const specClause = useV21 ? "C01" : "C03";
+    const specCite = `[시방서 ${specVersion} · ${specClause}]`;
+    const policyCite = "[사내 계약 기준 v1.0 · C03]";
+
     const findings: Finding[] = [];
 
     if (!canSeeLegalPolicy) {
       findings.push({
         level: "참고",
         tone: "ac",
-        title: `사내 규정 대조 보류 (ACL ${excludedAcl}건 차단)`,
-        detail: `최신 시방서(${specVersion}, 지체상금률 ${specRate.toFixed(2)}%)만 조회됐어요. 법무·임원 전용 계약 기준은 검색 전 차단되므로 'legal' 또는 'exec'에서 확인하세요.`,
-        citation: `[시방서 ${specVersion} · C03]`,
+        title: `사내 규정 대조 보류 (권한 없는 문서 ${excludedAcl}건)`,
+        detail: `최신 시방서(${specVersion}, 지체상금률 하루 ${specRate.toFixed(2)}%)만 보여요. 사내 계약 기준은 법무팀과 임원만 볼 수 있어서 상한과 비교하지 못했어요. 역할을 법무팀이나 임원으로 바꿔서 확인해요.`,
+        citation: specCite,
       });
     } else if (specRate > 0.1) {
       findings.push({
         level: "위험",
         tone: "err",
         title: `계약 리스크 · 지체상금률 초과 (${specRate.toFixed(2)}% > 0.10%)`,
-        detail: `최신 시방서(${specVersion}) 조건이 사내 허용 상한(0.10%)을 넘어요. 발주처 질의 또는 임원 예외 승인이 필요합니다.`,
-        citation: `[시방서 ${specVersion} · C03] · [사내 계약 기준 v1.0 · C02]`,
+        detail: `최신 시방서(${specVersion}) 조건이 사내 허용 상한(하루 0.10%)을 넘어요. 발주처(일을 맡긴 기관)에 질문하거나 임원의 예외 승인을 받아야 해요.`,
+        citation: `${specCite} · ${policyCite}`,
       });
     } else {
       findings.push({
         level: "정상",
         tone: "ok",
         title: `계약 기준 충족 (${specRate.toFixed(2)}% ≤ 0.10%)`,
-        detail: `개정 시방서(${specVersion})가 사내 허용 상한 이내로 조정되어 별도 예외 승인 없이 진행할 수 있어요.`,
-        citation: `[시방서 ${specVersion} · C01] · [사내 계약 기준 v1.0 · C02]`,
+        detail: `개정 시방서(${specVersion})의 지체상금률이 사내 허용 상한(하루 0.10%) 안이에요. 이 항목은 예외 승인을 받지 않아도 돼요.`,
+        citation: `${specCite} · ${policyCite}`,
       });
     }
 
@@ -90,8 +96,8 @@ export default function AxDocOpsWorkbench() {
       level: "주의",
       tone: "warn",
       title: "법제처 관련 법령 · 국가계약법 시행규칙 제75조",
-      detail: "용역 계약 지체상금률 원칙 0.125%. 특수조건으로 상향할 때는 산정 근거를 확인해야 해요.",
-      citation: "[법제처 국가계약법 시행규칙 제75조 · 시행 2026-01-01]",
+      detail: "용역 계약의 지체상금률은 하루 0.125%가 기준이에요. 특수조건으로 더 높게 정했다면 그렇게 정한 근거를 확인해야 해요. 2026-12-22에 확인해 저장해 둔 내용이에요.",
+      citation: "[법제처 국가계약법 시행규칙 제75조 · 시행 2026-12-10]",
     });
 
     findings.push({
@@ -125,7 +131,7 @@ export default function AxDocOpsWorkbench() {
 
   const handleReset = () => {
     setRole("staff");
-    setVendorBizNo("314-86-54321");
+    setVendorBizNo("314-86-54320");
     setUseV21(false);
     setReportStatus("NONE");
     setApprover("");
@@ -211,11 +217,11 @@ export default function AxDocOpsWorkbench() {
             교차 검토 결과 · 고위험 {review.riskCount}건
           </strong>
           <span className={styles.govMeta}>
-            최신본 {review.specVersion} · 구버전 {review.excludedSuperseded}건 제외 · ACL {review.excludedAcl}건 차단
+            최신본 {review.specVersion} · 구버전 문서 {review.excludedSuperseded}건 제외 · 권한 없는 문서 {review.excludedAcl}건 차단
           </span>
         </div>
         <p className={styles.summaryText}>
-          사내 HWPX 문서, Mock PMS, 공공 Open API 4종(나라장터·국세청·법제처·기업마당 Replay)을 한 번에 대조한 결과예요.
+          사내 문서, 프로젝트 관리 시스템(PMS)의 과거 기록, 공공 API 네 곳(나라장터, 국세청, 법제처, 기업마당)의 저장된 응답을 대조한 결과예요. ‘위험’은 계약 전에 꼭 풀어야 할 항목이고, 위의 고위험 건수가 그 수예요. ‘주의’는 근거를 한 번 더 볼 항목이에요. 회사, 사업자등록번호, 공고, 지원사업, 금액은 모두 지어낸 예시이고 법령 조항만 실제 내용이에요.
         </p>
 
         <ul className={styles.list}>
@@ -241,7 +247,7 @@ export default function AxDocOpsWorkbench() {
             {approver && <span>승인자: {approver}</span>}
           </div>
           <div className={styles.actions}>
-            {reportStatus === "NONE" ? (
+            {reportStatus !== "DRAFT" ? (
               <button
                 className={styles.btnPrimary}
                 type="button"
@@ -252,7 +258,7 @@ export default function AxDocOpsWorkbench() {
                   log(`[${role}] HWPX 검토 보고서 초안 생성 (고위험 ${review.riskCount}건)`);
                 }}
               >
-                <FileCheck2 size={15} aria-hidden="true" /> HWPX 초안 생성
+                <FileCheck2 size={15} aria-hidden="true" /> {reportStatus === "NONE" ? "HWPX 초안 생성" : "새 초안 만들기"}
               </button>
             ) : (
               <>

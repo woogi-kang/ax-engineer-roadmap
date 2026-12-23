@@ -67,7 +67,7 @@ tj, tjh, tjl = term2(96, 790, 1728, rows_of(NJ), 23, "next-cafe · npm run dev",
 o.append(tj)
 pj = next(i for i, l in enumerate(NJ) if "POST /admin" in l)
 o.append(tag(96 + 24 + tw(NJ[pj], 23) + 30, tjl(pj), "아래에 createMenu 줄이 없어요. 브라우저가 폼을 그대로 보냈어요", SRV, 4, 24))
-W("nojs", o, "JavaScript를 끄면 폼이 안 될까요? 돼요. F12로 DevTools를 열고 Ctrl+Shift+P(Mac은 Cmd+Shift+P)로 명령 메뉴를 열어 Disable JavaScript를 고르고 새로고침해요. 흑임자라떼, 6000을 넣고 누르면 페이지가 한 번 새로 열리면서 목록 맨 아래에 흑임자라떼 6000원이 붙어요. 9쪽에서 본 것처럼 HTML 자체가 method=\"POST\" 폼이고 숨은 칸에 함수 번호가 있으니, JavaScript 없이도 브라우저가 58의 폼처럼 그냥 보내요. 터미널에는 POST /admin 200만 있고 └─ ƒ createMenu 줄이 없어요. 다 보면 같은 메뉴에서 Enable JavaScript로 되돌려요." + " 브라우저 화면은 JavaScript를 끈 Chromium(Playwright의 javaScriptEnabled false)에서 실제로 누르고 찍은 캡처이고, DevTools 명령 메뉴는 그림이에요(글꼴은 리눅스의 나눔고딕이에요)." + TERM)
+W("nojs", o, "JavaScript를 끄면 폼이 안 될까요? 돼요. F12로 DevTools를 열고 Ctrl+Shift+P(Mac은 Cmd+Shift+P)로 명령 메뉴를 열어 Disable JavaScript를 고르고 새로고침해요. 흑임자라떼, 6000을 넣고 누르면 페이지가 한 번 새로 열리면서 목록 맨 아래에 흑임자라떼 6000원이 붙어요. 9쪽에서 본 것처럼 HTML 자체가 method=\"POST\" 폼이고 숨은 칸에 함수 번호가 있으니, JavaScript 없이도 브라우저가 HTML과 CSS 5강의 폼처럼 그냥 보내요. 터미널에는 POST /admin 200만 있고 └─ ƒ createMenu 줄이 없어요. 다 보면 같은 메뉴에서 Enable JavaScript로 되돌려요." + " 브라우저 화면은 JavaScript를 끈 Chromium(Playwright의 javaScriptEnabled false)에서 실제로 누르고 찍은 캡처이고, DevTools 명령 메뉴는 그림이에요(글꼴은 리눅스의 나눔고딕이에요)." + TERM)
 
 # curl with the hidden field
 o = [sec("curl")] + head(P5, "curl로 숨은 칸을 그대로 보내도 저장돼요")
@@ -94,7 +94,7 @@ o.append(tag(RX, tcl(7), "3. 200, 화면 없이 저장됐어요", BRW, 3, 26, le
 o.append(tag(RX, tcl(11), "4. 파일에 5번이 들어갔어요", FILEC, 4, 26, lead=False))
 o.append(note(RX, tcl(13) - 10, 494, "$로 시작하는 이름은 작은따옴표로 감싸요. 큰따옴표 안에서는 셸이 변수로 읽어 지워요", SUB, 23, fade(4)))
 o.append(why("--form-string은 값을 글자 그대로 폼 칸으로 보내요(-F는 @로 시작하면 파일로 읽어요)", 5))
-W("curl", o, "JavaScript를 끈 폼이 하는 일을 curl로 똑같이 해 봐요. 첫 줄은 /admin의 HTML에서 grep -o로 숨은 칸 이름만 뽑아요. 둘째 명령은 그 이름을 칸 이름으로, 값은 비워서 name, price와 같이 보내요. -H \"Origin: ...\"은 브라우저가 늘 붙이는 어느 사이트에서 보냈는지 머리말이에요. 200이 오고 data/menus.json에 5번 바닐라라떼가 들어가요. 숫자는 내 화면에 나온 값으로 바꿔요. 이름이 $로 시작해서 작은따옴표로 감싸요. --form-string은 값을 글자 그대로 보내서, -F처럼 @로 시작하는 값을 파일로 읽지 않아요. tools/post.sh 바닐라라떼 5800은 이 두 단계를 한 번에 해요." + TERM + " 둘째 명령은 실제로 한 줄로 쳤고, 읽기 쉽게 줄 끝 \\로 나눠 보여 줘요.")
+W("curl", o, "JavaScript를 끈 폼이 하는 일을 curl로 똑같이 해 봐요. 첫 줄은 /admin의 HTML에서 grep -o로 숨은 칸 이름만 뽑아요. 둘째 명령은 그 이름을 칸 이름으로, 값은 비워서 name, price와 같이 보내요. -H \"Origin: ...\"은 브라우저가 늘 붙이는 어느 사이트에서 보냈는지 머리말이에요. 200이 오고 data/menus.json에 5번 바닐라라떼가 들어가요. 숫자는 내 화면에 나온 값으로 바꿔요. 이름이 $로 시작해서 작은따옴표로 감싸요. --form-string은 값을 글자 그대로 보내서, -F처럼 @로 시작하는 값을 파일로 읽지 않아요." + TERM + " 둘째 명령은 실제로 한 줄로 쳤고, 읽기 쉽게 줄 끝 \\로 나눠 보여 줘요.")
 
 # JS on and off
 o = [sec("jsonoff")] + head(P5, "JavaScript를 켜면 바뀐 조각을, 끄면 페이지 전체를 받아요")
@@ -159,8 +159,8 @@ o.append(box(2, *bp.rect(next(x["rect"] for x in PA if x["text"].startswith("공
 o.append(box(3, *bp.rect(next(x["rect"] for x in PA if x["text"] == "원"), 4), ERRC, 5, 8))
 o.append(tag(1264, 196 + bp.h + 40, "Number(\"abc\")는 NaN, JSON에는 null", ERRC, 3, 24, lead=False))
 o.append(tag(1264, 196 + bp.h + 84, "required는 화면에서 누를 때만 막아요", SUB, 4, 24, lead=False))
-o.append(tag(1264, 196 + bp.h + 128, "값은 서버에서 다시 검사해요 (105)", SRV, 4, 24, lead=False))
-W("forged", o, "그런데 Origin은 브라우저가 붙일 때만 믿을 수 있어요. curl은 아무 값이나 적을 수 있어요. 우리 주소 localhost:3000을 적고 name=공짜커피, price=-4500을 보내면 200이고 그대로 저장돼요. name을 비우고 price=abc를 보내도 200이에요. Number(\"abc\")는 NaN인데 JSON에는 NaN이 없어서 null로 적혔어요. /admin을 열면 공짜커피 -4500원과 이름 없는 원 줄이 보여요. 브라우저의 required와 type=\"number\"는 화면에서 누를 때만 막아요. 그래서 Server Action은 공개 POST 주소라고 생각하고, 들어온 값은 서버에서 다시 검사해요. 그 검사는 105에서 Zod로 해요. 누가 보냈는지(로그인) 확인하는 것은 뒤의 강의에서 해요." + " 명령과 결과는 tools/public.js가 같은 개발 서버에 차례로 보내고 받은 실제 값이고, 오른쪽은 그 뒤 Chromium으로 연 /admin 캡처예요." + TERM + " 명령은 한 줄로 쳤고 읽기 쉽게 줄 끝 \\로 나눠 보여 줘요.")
+o.append(tag(1264, 196 + bp.h + 128, "값은 서버에서 다시 검사해요 (12강)", SRV, 4, 24, lead=False))
+W("forged", o, "그런데 Origin은 브라우저가 붙일 때만 믿을 수 있어요. curl은 아무 값이나 적을 수 있어요. 우리 주소 localhost:3000을 적고 name=공짜커피, price=-4500을 보내면 200이고 그대로 저장돼요. name을 비우고 price=abc를 보내도 200이에요. Number(\"abc\")는 NaN인데 JSON에는 NaN이 없어서 null로 적혔어요. /admin을 열면 공짜커피 -4500원과 이름 없는 원 줄이 보여요. 브라우저의 required와 type=\"number\"는 화면에서 누를 때만 막아요. 그래서 Server Action은 공개 POST 주소라고 생각하고, 들어온 값은 서버에서 다시 검사해요. 그 검사는 12강에서 Zod로 해요. 누가 보냈는지(로그인) 확인하는 것은 뒤의 강의에서 해요." + " 명령과 결과는 tools/public.js가 같은 개발 서버에 차례로 보내고 받은 실제 값이고, 오른쪽은 그 뒤 Chromium으로 연 /admin 캡처예요." + TERM + " 명령은 한 줄로 쳤고 읽기 쉽게 줄 끝 \\로 나눠 보여 줘요.")
 
 # =====================================================================================================================
 # Part 7: compare
@@ -170,15 +170,15 @@ T3 = [["만드는 곳", "HTML 파일", f"{C('app/api/…/route.ts')}의 {C('GET(
       ["부르는 법", f"{C('action')}에 적은 주소로 보내기", f"정한 주소를 {C('fetch')}, 다른 프로그램도", f"{C('<form action={함수}>')}가 지금 페이지로 POST"],
       ["돌려주는 것", "다음 페이지", f"{C('Response.json(…)')} 데이터", "다시 그린 화면"],
       ["캐시 버리기", "없어요", f"{C('revalidateTag')}, {C('revalidatePath')}", f"{C('updateTag')}, {C('revalidatePath')}, {C('refresh()')}"]]
-o.append(table(96, 210, 1728, ["", "58의 HTML 폼", "Route Handler (99, 100)", "Server Action (104)"], T3, [250, 400, 520, 558], rh=130, hh=70, fs=26,
+o.append(table(96, 210, 1728, ["", "HTML과 CSS 5강의 HTML 폼", "Route Handler (6강, 7강)", "Server Action (11강)"], T3, [250, 400, 520, 558], rh=130, hh=70, fs=26,
                colors=[SUB, GRAY, PYC, SRV], attrs=STAGGER(1, 90)))
 o.append(outline(2, 96 + 250 + 400 + 520, 210, 558, 70 + 130 * 4, SRV, 4, 12))
-o.append(caption(850, "다른 프로그램이 부를 쓰기 주소가 필요하면 107에서 Route Handler로 만들어요", 3, SUB, 28))
-W("cmp3", o, "폼을 보내는 세 가지를 나란히 놓았어요. 58의 HTML 폼은 action에 적은 주소로 보내고 다음 페이지를 받아요. 99와 100의 Route Handler는 app/api 아래 route.ts에 GET 같은 함수를 만들고, 내가 정한 주소를 fetch로 불러 데이터를 받아요. 다른 프로그램도 부를 수 있어요. Server Action은 주소를 따로 만들지 않고 <form action={함수}>가 지금 페이지로 POST를 보내 다시 그린 화면을 받아요. 같은 앱의 폼에서 데이터를 바꿀 때는 Server Action을 써요. 휴대폰 앱처럼 다른 프로그램이 부를 쓰기 주소가 필요하면 107에서 Route Handler로 만들어요.")
+o.append(caption(850, "다른 프로그램이 부를 쓰기 주소가 필요하면 14강에서 Route Handler로 만들어요", 3, SUB, 28))
+W("cmp3", o, "폼을 보내는 세 가지를 나란히 놓았어요. HTML과 CSS 5강의 HTML 폼은 action에 적은 주소로 보내고 다음 페이지를 받아요. 6강과 7강의 Route Handler는 app/api 아래 route.ts에 GET 같은 함수를 만들고, 내가 정한 주소를 fetch로 불러 데이터를 받아요. 다른 프로그램도 부를 수 있어요. Server Action은 주소를 따로 만들지 않고 <form action={함수}>가 지금 페이지로 POST를 보내 다시 그린 화면을 받아요. 같은 앱의 폼에서 데이터를 바꿀 때는 Server Action을 써요. 휴대폰 앱처럼 다른 프로그램이 부를 쓰기 주소가 필요하면 14강에서 Route Handler로 만들어요.")
 
 o = [sec("choose")] + head(P7, "저장한 뒤 부를 함수는 무엇을 버릴지로 골라요")
 CH = [('updateTag("menus")', "태그를 단 메모를 모두 버리고, 지금 화면도 같은 응답에서 새로", "Server Action에서만", SRV),
-      ('revalidateTag("menus", "max")', "옛 값 표시만 하고, 다음 손님부터 새로", "Route Handler 등 (100)", CACHE),
+      ('revalidateTag("menus", "max")', "옛 값 표시만 하고, 다음 손님부터 새로", "Route Handler 등 (7강)", CACHE),
       ('revalidatePath("/admin")', "그 주소 하나의 메모만 버려요", "둘 다", GRAY),
       ("refresh()", "메모는 두고 지금 화면만 다시 그려요", "Server Action에서만", GRAY)]
 rows_ = []
@@ -190,7 +190,7 @@ for k, (fn, what, where, c) in enumerate(CH):
 o.append(f'<div{STAGGER(1, 90)} style="position:absolute;left:96px;top:210px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
 o.append(outline(2, 86, 204, 1748, 156, SRV, 4, 12))
 o.append(caption(850, "여러 페이지가 같이 쓰는 메뉴를 폼에서 바꿨으니 이 챕터는 updateTag(\"menus\")예요", 3, INK, 28))
-W("choose", o, "메뉴를 저장한 뒤 부를 함수를 고르는 표예요. 이 챕터처럼 Server Action에서 여러 페이지가 같이 쓰는 데이터를 바꾸고 방금 넣은 사람이 바로 봐야 하면 updateTag예요. 바깥 프로그램이 주소로 알려 주는 경우, 100의 /api/revalidate/menus처럼 Route Handler에서는 updateTag를 못 쓰니 revalidateTag를 써요. revalidatePath는 그 주소 하나만 버려서 데이터를 한 페이지만 쓸 때 맞아요. refresh()는 메모를 버리지 않고 지금 화면만 다시 그려서, 캐시를 쓰지 않는 값이 바뀌었을 때 써요. updateTag와 refresh()는 Server Action 안에서만 부를 수 있다고 공식 문서에 적혀 있어요.")
+W("choose", o, "메뉴를 저장한 뒤 부를 함수를 고르는 표예요. 이 챕터처럼 Server Action에서 여러 페이지가 같이 쓰는 데이터를 바꾸고 방금 넣은 사람이 바로 봐야 하면 updateTag예요. 바깥 프로그램이 주소로 알려 주는 경우, 7강의 /api/revalidate/menus처럼 Route Handler에서는 updateTag를 못 쓰니 revalidateTag를 써요. revalidatePath는 그 주소 하나만 버려서 데이터를 한 페이지만 쓸 때 맞아요. refresh()는 메모를 버리지 않고 지금 화면만 다시 그려서, 캐시를 쓰지 않는 값이 바뀌었을 때 써요. updateTag와 refresh()는 Server Action 안에서만 부를 수 있다고 공식 문서에 적혀 있어요.")
 
 # =====================================================================================================================
 # Part 8: errors
@@ -241,7 +241,7 @@ o.append(b3w.html())
 o.append(box(2, *b3w.rect(li_rect("noname", "바닐라라떼"), 4), ERRC, 5, 8))
 o.append(tag(1140, 196 + b3w.h + 40, "formData.get(\"price\")는 null, Number(null)은 0", ERRC, 3, 25, lead=False))
 o.append(why("get(\"이름\")과 input의 name=\"이름\"은 꼭 같은 글자로 적어요", 4))
-W("er3", o, "가격 input에서 name=\"price\" 줄을 빠뜨리고 바닐라라떼, 5800을 넣어 봤어요. 오류는 하나도 없는데 목록에 바닐라라떼 0원이 생겨요. 브라우저는 name이 없는 칸을 보내지 않아요(58). 그래서 formData.get(\"price\")가 null을 받았고 Number(null)은 0이에요. 화면에 5800을 적었는데 0원이 됐으니, 이상한 값이 들어가면 input의 name과 get의 이름이 같은지 먼저 봐요." + SHOT + EDIT + CLIP)
+W("er3", o, "가격 input에서 name=\"price\" 줄을 빠뜨리고 바닐라라떼, 5800을 넣어 봤어요. 오류는 하나도 없는데 목록에 바닐라라떼 0원이 생겨요. 브라우저는 name이 없는 칸을 보내지 않아요(HTML과 CSS 5강). 그래서 formData.get(\"price\")가 null을 받았고 Number(null)은 0이에요. 화면에 5800을 적었는데 0원이 됐으니, 이상한 값이 들어가면 input의 name과 get의 이름이 같은지 먼저 봐요." + SHOT + EDIT + CLIP)
 
 o = [sec("er4")] + head(P8, "redirect 아래의 updateTag는 돌지 않아요")
 e4 = ed("app/admin/actions.ts", left=96, top=196, w=960, fs=22, state="redirorder")
@@ -261,14 +261,14 @@ for i, l in enumerate(RL):
     if "GET /menu/5" in l:
         o.append(tint(4, 112, t4l(i - 1) - 17, 1696, 68, "#E3B341", 0.22))
 o.append(tag(96, 196 + max(e4.h, b4.h) + 40 + t4h + 36, "상세 페이지가 메뉴 네 개짜리 옛 메모(Cache)를 읽었어요", CACHE, 4, 26, lead=False))
-W("er4", o, "redirect를 먼저 적고 그 아래에 updateTag를 적으면 어떻게 될까요? 누르면 /menu/5로 가긴 하는데 찾는 메뉴가 없어요.가 나오고 탭 제목도 없는 메뉴 | 우리 카페예요. redirect는 97의 notFound()처럼 그 자리에서 함수를 끝내서 아래 updateTag가 돌지 않았어요. 그래서 상세 페이지가 메뉴 네 개짜리 옛 메모를 읽었어요. 터미널의 GET /menu/5 위 줄에 Cache가 붙어 있어요. updateTag를 redirect 위로 올리면 18쪽처럼 바닐라라떼 상세 페이지가 떠요." + SHOT + TERM + EDIT)
+W("er4", o, "redirect를 먼저 적고 그 아래에 updateTag를 적으면 어떻게 될까요? 누르면 /menu/5로 가긴 하는데 찾는 메뉴가 없어요.가 나오고 탭 제목도 없는 메뉴 | 우리 카페예요. redirect는 4강의 notFound()처럼 그 자리에서 함수를 끝내서 아래 updateTag가 돌지 않았어요. 그래서 상세 페이지가 메뉴 네 개짜리 옛 메모를 읽었어요. 터미널의 GET /menu/5 위 줄에 Cache가 붙어 있어요. updateTag를 redirect 위로 올리면 18쪽처럼 바닐라라떼 상세 페이지가 떠요." + SHOT + TERM + EDIT)
 
 o = [sec("er5")] + head(P8, "Route Handler에서 updateTag를 부르면 오류예요")
 e5 = ed("app/api/revalidate/menus/route.ts", left=96, top=196, w=900, fs=24, state="routeupd")
 o.append(e5.html())
 o.append(e5.boxw(1, e5.find("updateTag(\"menus\")"), 'updateTag("menus")', ERRC))
 fix = Ed(1000, 196, 824, ['import { revalidateTag } from "next/cache";', "", "export async function GET() {", '  revalidateTag("menus", "max");', "  return Response.json({ revalidated: true });", "}"],
-         fname="route.ts", fs=22, path="100의 모양 그대로", attrs=rise(4))
+         fname="route.ts", fs=22, path="7강의 모양 그대로", attrs=rise(4))
 o.append(fix.html())
 o.append(fix.boxw(4, 3, 'revalidateTag("menus", "max")', CACHE))
 RU = [l for l in log_lines(SP["routeupd"]["log"]) if l.strip()]
@@ -277,7 +277,7 @@ RR = wrap_rows(rows_of(RU), 1728, 21)
 t5, t5h, t5l = term2(96, 196 + max(e5.h, fix.h) + 40, 1728, RR, 21, "next-cafe · npm run dev", attrs=rise(2))
 o.append(t5)
 o.append(underline(3, 96 + 24 + tw("⨯ Error: ", 21), 96 + 24 + tw("⨯ Error: updateTag can only be called from within a Server Action.", 21), t5l(0) + 15, ERRC, 4))
-W("er5", o, "100에서 만든 /api/revalidate/menus의 revalidateTag를 updateTag로 바꿔 보면 주소를 열 때 500이고 Error: updateTag can only be called from within a Server Action.이 찍혀요. 메시지 뒤쪽이 답을 알려 줘요. Route Handler나 다른 곳에서는 revalidateTag를 쓰라고요. updateTag는 방금 저장한 사람에게 새 화면을 같은 응답으로 돌려주는 함수라 Server Action 안에서만 돼요. 주소로 부르는 곳에서는 100의 모양 그대로 revalidateTag(\"menus\", \"max\")를 써요." + TERM + WRAPN + EDIT)
+W("er5", o, "7강에서 만든 /api/revalidate/menus의 revalidateTag를 updateTag로 바꿔 보면 주소를 열 때 500이고 Error: updateTag can only be called from within a Server Action.이 찍혀요. 메시지 뒤쪽이 답을 알려 줘요. Route Handler나 다른 곳에서는 revalidateTag를 쓰라고요. updateTag는 방금 저장한 사람에게 새 화면을 같은 응답으로 돌려주는 함수라 Server Action 안에서만 돼요. 주소로 부르는 곳에서는 7강의 모양 그대로 revalidateTag(\"menus\", \"max\")를 써요." + TERM + WRAPN + EDIT)
 
 # =====================================================================================================================
 # Part 9: real situations
@@ -319,7 +319,7 @@ for i, (k, l) in enumerate(RB):
 o.append(tag(1330, tbl(ai), "build 때 목록을 만들어 두고 한 시간 동안 써요", BRW, 1, 26, lead=False, w=494))
 o.append(tag(1330, tbl(ai) + 140, "메뉴를 넣으면 updateTag(\"menus\")가 메모를 버려서 바로 바뀌어요", SRV, 2, 26, lead=False, w=494))
 o.append(tag(1330, tbl(ai) + 300, "/menu, /api/menus도 같은 menus 메모라 같이 바뀌어요", CACHE, 3, 26, lead=False, w=494))
-W("rt2", o, "npm run build를 치면 Route 표에 /admin이 103에서 본 ○와 1h 1d로 생겨요. ○는 build 때 미리 만든 페이지예요. /admin도 getMenus()를 쓰니 cacheLife(\"hours\")를 따라 만든 목록을 한 시간 동안 써요. 그런데 폼은 그 한 시간을 기다리지 않아요. 메뉴를 넣으면 updateTag(\"menus\")가 메모를 버려서 /admin, /menu, /api/menus가 바로 새 목록으로 바뀌어요. 17쪽의 표가 npm run build와 npm start로 잰 바로 그 모양이에요." + " 터미널 줄은 실제 build 출력에서 Route 표 부분만 옮겼어요(앞쪽 줄은 …로 줄였어요). Google Fonts를 받을 수 없는 환경이라 next/font에 가짜 글꼴을 주고 build했어요.")
+W("rt2", o, "npm run build를 치면 Route 표에 /admin이 10강에서 본 ○와 1h 1d로 생겨요. ○는 build 때 미리 만든 페이지예요. /admin도 getMenus()를 쓰니 cacheLife(\"hours\")를 따라 만든 목록을 한 시간 동안 써요. 그런데 폼은 그 한 시간을 기다리지 않아요. 메뉴를 넣으면 updateTag(\"menus\")가 메모를 버려서 /admin, /menu, /api/menus가 바로 새 목록으로 바뀌어요. 17쪽의 표가 npm run build와 npm start로 잰 바로 그 모양이에요." + " 터미널 줄은 실제 build 출력에서 Route 표 부분만 옮겼어요(앞쪽 줄은 …로 줄였어요). Google Fonts를 받을 수 없는 환경이라 next/font에 가짜 글꼴을 주고 build했어요.")
 
 o = [sec("rt3")] + head(P9, "Vercel에서는 data/menus.json에 쓸 수 없어요")
 o.append(nbox(96, 220, 820, 200, "내 컴퓨터", BRW, "npm run dev · npm start\ndata/menus.json 쓰기 됨", 1, fs=34, subfs=24))
@@ -331,7 +331,7 @@ o.append(card(1004, 460, 820, 300, qt, 3, ERRC))
 o.append(p(f"position:absolute;left:96px;top:470px;width:820px;font-size:28px;line-height:1.6;color:{INK};word-break:keep-all", "Vercel의 함수는 요청이 올 때 잠깐 켜지는 서버예요. 쓴 파일은 그 서버가 꺼지면 사라지고, 다른 서버에서는 보이지도 않아요.", fade(3)))
 o.append(nbox(96, 810, 1728, 130, "뒤의 Supabase 강의: getMenus와 addMenu의 속만 데이터베이스로", FILEC, None, 4, fs=30))
 o.append(caption(950, "폼과 createMenu, updateTag는 그대로 써요", 4, SUB, 26))
-W("rt3", o, "내 컴퓨터의 npm run dev와 npm start에서는 data/menus.json에 잘 써져요. 그런데 103에서 올린 Vercel에서는 안 돼요. Vercel 문서는 함수의 파일 시스템이 읽기 전용이고 /tmp만 최대 500MB까지 잠깐 쓸 수 있다고 적어요. /tmp의 파일도 그 함수가 꺼지면 사라지고 다른 인스턴스에서는 보이지 않아요. 손님이 많으면 서버가 여러 개 켜지니 파일로는 메뉴를 나눠 쓸 수 없어요. 그래서 실제 가게는 메뉴를 데이터베이스에 둬요. 뒤의 Supabase 강의에서 getMenus와 addMenu의 속만 데이터베이스로 바꾸고, 이 챕터의 폼과 createMenu는 그대로 써요." + " 두 상자는 그림이고, 인용은 Vercel 문서의 Runtimes 쪽(vercel.com/docs/functions/runtimes)에서 옮겼어요. 이번에 Vercel에 배포해 쓰기를 시험하지는 않았어요.")
+W("rt3", o, "내 컴퓨터의 npm run dev와 npm start에서는 data/menus.json에 잘 써져요. 그런데 10강에서 올린 Vercel에서는 안 돼요. Vercel 문서는 함수의 파일 시스템이 읽기 전용이고 /tmp만 최대 500MB까지 잠깐 쓸 수 있다고 적어요. /tmp의 파일도 그 함수가 꺼지면 사라지고 다른 인스턴스에서는 보이지 않아요. 손님이 많으면 서버가 여러 개 켜지니 파일로는 메뉴를 나눠 쓸 수 없어요. 그래서 실제 가게는 메뉴를 데이터베이스에 둬요. 뒤의 Supabase 강의에서 getMenus와 addMenu의 속만 데이터베이스로 바꾸고, 이 챕터의 폼과 createMenu는 그대로 써요." + " 두 상자는 그림이고, 인용은 Vercel 문서의 Runtimes 쪽(vercel.com/docs/functions/runtimes)에서 옮겼어요. 이번에 Vercel에 배포해 쓰기를 시험하지는 않았어요.")
 
 # =====================================================================================================================
 # wrap up
@@ -361,7 +361,7 @@ RCP = [("화면의 폼으로 데이터를 바꿔요", '"use server" + <form acti
        ("저장한 뒤 여러 페이지를 새로", 'updateTag("menus")', "Server Action에서만", SRV),
        ("한 주소만, 또는 화면만 다시", "revalidatePath · refresh()", "메모를 버리는 범위가 달라요", GRAY),
        ("끝나고 다른 페이지로", "redirect(`/menu/${id}`)", "updateTag 다음 줄에", SRV),
-       ("누구나 부를 수 있어요", "서버에서 값 검사", "105에서 Zod로", ERRC)]
+       ("누구나 부를 수 있어요", "서버에서 값 검사", "12강에서 Zod로", ERRC)]
 rows_ = []
 for k, (when, what, code_, c) in enumerate(RCP):
     rows_.append(f'<div style="height:116px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
@@ -369,7 +369,7 @@ for k, (when, what, code_, c) in enumerate(RCP):
                  + p(f"width:660px;flex:none;font-family:{MONO};font-size:26px;font-weight:700;color:{c}", e(what))
                  + p(f"flex:1;font-size:24px;color:{SUB}", e(code_)) + '</div>')
 o.append(f'<div{STAGGER(1, 70)} style="position:absolute;left:96px;top:200px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 화면의 폼으로 데이터를 바꿀 때는 \"use server\" 파일의 async 함수를 form의 action에 넣어요. 값은 formData.get으로 꺼내는데 늘 글자나 null이라 숫자는 Number()로 바꿔요. 저장한 뒤에는 updateTag(\"menus\")로 메뉴를 쓰는 모든 페이지를 새로 고쳐요. 한 주소만이면 revalidatePath, 메모는 두고 화면만이면 refresh()예요. 다른 페이지로 보낼 때는 updateTag 다음에 redirect를 적어요. Server Action은 누구나 부를 수 있는 주소라 값 검사가 필요해요. 그건 다음 105에서 useActionState, Zod와 같이 해요.")
+W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 화면의 폼으로 데이터를 바꿀 때는 \"use server\" 파일의 async 함수를 form의 action에 넣어요. 값은 formData.get으로 꺼내는데 늘 글자나 null이라 숫자는 Number()로 바꿔요. 저장한 뒤에는 updateTag(\"menus\")로 메뉴를 쓰는 모든 페이지를 새로 고쳐요. 한 주소만이면 revalidatePath, 메모는 두고 화면만이면 refresh()예요. 다른 페이지로 보낼 때는 updateTag 다음에 redirect를 적어요. Server Action은 누구나 부를 수 있는 주소라 값 검사가 필요해요. 그건 다음 12강에서 useActionState, Zod와 같이 해요.")
 
 o = [sec("cheatsheet", bg="#FFFFFF")] + head("한 장 요약", "폼 하나와 Server Action 하나")
 CODE_A = '"use server";\n\nimport { updateTag } from "next/cache";\nimport { redirect } from "next/navigation";\n\nexport async function createMenu(formData: FormData) {\n  const name = String(formData.get("name"));\n  const price = Number(formData.get("price"));\n  const menu = await addMenu(name, price);\n  updateTag("menus");\n  redirect(`/menu/${menu.id}`); // 쓸 때만, 맨 끝에\n}'
@@ -378,7 +378,7 @@ o.append(p(f"position:absolute;left:96px;top:192px;font-size:30px;font-weight:90
 o.append(p(f"position:absolute;left:96px;top:244px;width:1000px;font-family:{MONO};font-size:22px;line-height:1.6;white-space:pre", light(CODE_A)))
 o.append(p(f"position:absolute;left:1160px;top:192px;font-size:30px;font-weight:900;color:{BRW}", "app/admin/page.tsx"))
 o.append(p(f"position:absolute;left:1160px;top:244px;width:664px;font-family:{MONO};font-size:22px;line-height:1.6;white-space:pre", light(CODE_B)))
-CHK = [("숨은 칸 찾기", "curl -s 주소 | grep -o '\\$ACTION_ID_[0-9a-f]*'"), ("JS 없이 보내기", "bash tools/post.sh 바닐라라떼 5800"),
+CHK = [("숨은 칸 찾기", "curl -s 주소 | grep -o '\\$ACTION_ID_[0-9a-f]*'"), ("JS 없이 보내기", "curl 주소 -H \"Origin: http://localhost:3000\" \\\n  --form-string '$ACTION_ID_…=' --form-string \"name=…\""),
        ("하지 않기", "Route Handler에서 updateTag\nredirect 아래에 updateTag\n값 검사 없이 저장")]
 y = 500
 for k, (a_, b_) in enumerate(CHK):
@@ -418,7 +418,7 @@ for i, (ic, c, h, a_, b_) in enumerate(PARTS):
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page.get("trouble", 0)}~{page.get("cheatsheet", 0)}쪽은 막힐 때, 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + "\n<aside>" + e("1파트는 파이썬 서버가 POST를 받지 못하는 장면과 큰 그림이에요. 2파트는 메뉴 파일을 옮기고 폼과 Server Action을 처음 눌러 봐요. 3파트는 브라우저가 받은 폼, \"use server\"의 자리, formData.get을 하나씩 봐요. 4파트는 저장한 뒤 화면을 새로 고치는 updateTag와 비슷한 함수들이에요. 5파트는 JavaScript를 끄고 보내 보고, 6파트는 Server Action이 누구나 부를 수 있는 주소라는 것을 curl로 확인해요. 7파트는 비교, 8파트는 자주 하는 실수 다섯 가지, 9파트는 완성한 화면과 build, 그리고 Vercel 이야기예요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-15T09:00:00Z"}, "lists": "js", "title": "Next.js 11: 폼과 Server Action", "order": ORDER, "sections": SECTIONS,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-15T09:00:00Z"}, "lists": "js", "title": "폼과 Server Action", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

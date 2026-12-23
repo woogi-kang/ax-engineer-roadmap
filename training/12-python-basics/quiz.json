@@ -6,43 +6,55 @@
         {
           "id": "v1",
           "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "age = 25\nage = 26\nage = age + 1\nprint(age)",
+          "code": "price = 4500\ntotal = price * 2\nprice = 5000\nprint(total)",
           "choices": [
-            "`27`",
-            "`26`",
-            "`25`",
-            "`52`"
+            "`10000`",
+            "`9000`",
+            "`5000`"
           ],
-          "answer": 0,
-          "explain": "같은 이름에 다시 넣으면 마지막 값만 남아서 `age`는 26이에요. `age = age + 1`은 오른쪽부터 계산해서 26에 1을 더한 27을 다시 넣어요.",
+          "answer": 1,
+          "notes": [
+            "`total`은 두 번째 줄에서 이미 9000으로 정해졌어요. `price`를 바꿔도 `total`을 다시 계산하지 않아요.",
+            "",
+            "`price`에는 5000이 들어 있지만, 찍은 이름은 `total`이에요."
+          ],
+          "explain": "`total = price * 2`는 그때의 `price` 4500으로 계산한 9000을 넣어요. 새 가격으로 구하려면 `total = price * 2`를 한 번 더 실행해요.",
           "page": 9,
           "verify": "py"
         },
         {
           "id": "v2",
-          "q": "셀에 아래 세 줄을 적고 실행하면 출력에 무엇이 보이나요?",
-          "code": "user_name = \"kim\"\nage\nuser_name",
+          "q": "셀에 아래 네 줄을 적고 실행하면 출력에 무엇이 보이나요?",
+          "code": "size = \"large\"\ncount = 3\nsize\ncount",
           "choices": [
-            "`27`과 `'kim'` 두 줄",
-            "`kim` 한 줄",
-            "`'kim'` 한 줄",
-            "아무것도 안 보여요"
+            "`'large'`와 `3` 두 줄",
+            "`'large'` 한 줄",
+            "`3` 한 줄"
           ],
           "answer": 2,
-          "explain": "이름만 적는 방법은 셀의 마지막 줄 하나만 보여 줘요. `age` 줄도 실행은 되지만 화면에 안 나와요. 문자열이라 따옴표까지 붙은 `'kim'`이 보이고, 여러 값을 보려면 줄마다 `print()`를 써요.",
+          "notes": [
+            "`size` 줄도 실행됐지만 이름만 적은 줄은 셀의 마지막 줄일 때만 보여요.",
+            "먼저 적은 줄이 아니라 맨 마지막 줄이 보여요.",
+            ""
+          ],
+          "explain": "이름만 적으면 셀의 마지막 줄 `count`의 값만 보여요. 둘 다 보려면 `print(size)`, `print(count)`처럼 줄마다 `print()`를 써요.",
           "page": 10
         },
         {
           "id": "v3",
-          "q": "`age = 25`를 실행한 뒤 다른 셀에 `Age`를 적었더니 오류가 났어요. 어떤 오류인가요?",
+          "q": "`user_name = \"kim\"`을 적은 셀은 실행하지 않고, 아래 셀의 `print(user_name)`만 실행했어요. 어떻게 되나요?",
           "choices": [
-            "`TypeError: can only concatenate str (not \"int\") to str`",
-            "`NameError: name 'Age' is not defined`",
-            "`ValueError: invalid literal for int() with base 10: 'Age'`",
-            "오류 없이 `25`가 보여요"
+            "`kim`이 찍혀요",
+            "`user_name`이 찍혀요",
+            "`NameError: name 'user_name' is not defined`가 나요"
           ],
-          "answer": 1,
-          "explain": "파이썬은 대문자와 소문자를 다른 글자로 봐요. `age`에 값을 넣었어도 `Age`는 모르는 이름이라 `NameError`가 나요.",
+          "answer": 2,
+          "notes": [
+            "셀에 적어만 두고 실행하지 않으면 커널은 그 값을 몰라요.",
+            "따옴표가 없어서 글자가 아니라 변수 이름으로 읽어요. `user_name`이라는 글자를 찍으려면 `print(\"user_name\")`으로 적어요.",
+            ""
+          ],
+          "explain": "값을 넣는 셀을 실행해야 커널이 `user_name`을 기억해요. 위 셀부터 실행하거나 Run All을 눌러요.",
           "page": 11
         }
       ]
@@ -53,44 +65,56 @@
         {
           "id": "t1",
           "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "print(\"25\" + \"1\")",
+          "code": "a = \"10\"\nb = 5\nprint(a + str(b))",
           "choices": [
-            "`26`",
+            "`15`",
             "`TypeError`가 나요",
-            "`25 1`",
-            "`251`"
+            "`105`"
           ],
-          "answer": 3,
-          "explain": "따옴표로 감싼 `\"25\"`와 `\"1\"`은 숫자가 아니라 글자(str)예요. 글자끼리 `+`는 이어 붙이기라서 26이 아니라 251이 나와요.",
+          "answer": 2,
+          "notes": [
+            "`a`는 따옴표로 감싼 글자예요. 15를 얻으려면 `int(a) + b`로 적어요.",
+            "`a + b`라면 글자와 숫자라서 `TypeError`가 나요. 여기서는 `str(b)`로 `b`를 글자로 바꿨어요.",
+            ""
+          ],
+          "explain": "`str(b)`는 글자 `\"5\"`예요. 글자끼리 `+`는 이어 붙이기라서 105가 찍혀요.",
           "page": 14,
           "verify": "py"
         },
         {
           "id": "t2",
           "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "print(int(3.9))",
+          "code": "print(int(5.2) + int(2.9))",
           "choices": [
-            "`4`",
-            "`3.9`",
-            "`3`",
-            "`ValueError`가 나요"
+            "`7`",
+            "`8`",
+            "`8.1`"
           ],
-          "answer": 2,
-          "explain": "`int()`에 실수를 넣으면 반올림하지 않고 소수점 아래를 버려요. 그래서 4가 아니라 3이에요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "`int()`는 반올림하지 않아요. `int(2.9)`는 3이 아니라 2예요.",
+            "더하기 전에 `int()`가 두 값의 소수점 아래를 먼저 버려요."
+          ],
+          "explain": "`int(5.2)`는 5, `int(2.9)`는 2라서 합은 7이에요.",
           "page": 15,
           "verify": "py"
         },
         {
           "id": "t3",
-          "q": "`int(\"3.5\")`를 실행했더니 `ValueError: invalid literal for int() with base 10: '3.5'`가 났어요. 3.5를 숫자로 받으려면 무엇을 쓰나요?",
+          "q": "키가 글자 `\"172.5\"`로 들어왔어요. 5를 더해 `177.5`를 얻으려면 어떻게 적나요?",
           "choices": [
-            "`float(\"3.5\")`",
-            "`str(\"3.5\")`",
-            "`int(3.5)`",
-            "`int(\"삼\")`"
+            "`int(\"172.5\") + 5`",
+            "`float(\"172.5\") + 5`",
+            "`\"172.5\" + 5`"
           ],
-          "answer": 0,
-          "explain": "소수점이 있는 글자는 `int()`가 바로 못 읽어요. `float(\"3.5\")`로 바꾸면 3.5가 나와요. `int(3.5)`는 오류는 없지만 소수점 아래를 버려서 3이 돼요.",
+          "answer": 1,
+          "notes": [
+            "`int()`는 소수점이 있는 글자를 못 읽어요. `ValueError`가 나요.",
+            "",
+            "글자와 숫자는 바로 더할 수 없어요. `TypeError`가 나요."
+          ],
+          "explain": "소수점이 있는 글자는 `float()`로 바꿔요. `172.5 + 5`가 되어 177.5가 나와요.",
           "page": 16
         }
       ]
@@ -101,46 +125,57 @@
         {
           "id": "a1",
           "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "print(2 ** 3 // 3)",
+          "code": "print(20 - 2 ** 3 // 3)",
           "choices": [
-            "`1`",
-            "`8`",
-            "`2.6666666666666665`",
-            "`2`"
+            "`4`",
+            "`18`",
+            "`17.333333333333332`"
           ],
-          "answer": 3,
-          "explain": "`**`는 `//`보다 한 계단 위라서 먼저 풀어요. 2 ** 3 = 8을 먼저 하고 8 // 3 = 2예요. 3 // 3을 먼저 하면 1이 나와서 틀려요.",
+          "answer": 1,
+          "notes": [
+            "왼쪽 `20 - 8`부터 하면 4가 나와요. 빼기는 `**`와 `//`가 끝난 다음이에요.",
+            "",
+            "`8 / 3`으로 나눴을 때 나오는 값이에요. `//`는 몫만 남겨요."
+          ],
+          "explain": "`2 ** 3`이 8, `8 // 3`이 2, 마지막에 `20 - 2`라서 18이에요.",
           "page": 21,
           "verify": "py"
         },
         {
           "id": "a2",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "print(8 / 2 * 4)",
+          "q": "아직 온 손님이 없어서 `people`에 0이 들어 있어요. 아래 코드를 실행하면 어떻게 되나요?",
+          "code": "total = 18500\npeople = 0\nprint(total // people)",
           "choices": [
-            "`1.0`",
-            "`16.0`",
-            "`16`",
-            "`1`"
+            "`0`이 찍혀요",
+            "`18500`이 찍혀요",
+            "`ZeroDivisionError`가 나고 멈춰요"
           ],
-          "answer": 1,
-          "explain": "`/`와 `*`는 같은 순위라서 왼쪽부터 풀어요. 8 / 2 = 4.0을 먼저 하고 4를 곱해 16.0이에요. 나누기가 들어가서 결과가 실수예요.",
-          "page": 22,
-          "verify": "py"
+          "answer": 2,
+          "notes": [
+            "0에 무엇을 곱하면 0이지만, 0으로 나누는 계산은 답이 없어요.",
+            "0으로 나누는 것은 나누지 않는 것과 달라요. 파이썬은 원래 값을 돌려주지 않아요.",
+            ""
+          ],
+          "explain": "`/`, `//`, `%` 모두 오른쪽이 0이면 `ZeroDivisionError`가 나요. 오류가 나면 나누는 수에 무엇이 들어 있는지 먼저 확인해요.",
+          "page": 18
         },
         {
           "id": "a3",
           "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "print(-3 ** 2)",
+          "code": "print(12 / 2 * 3)",
           "choices": [
-            "`-9`",
-            "`9`",
-            "`-6`",
-            "`6`"
+            "`18.0`",
+            "`18`",
+            "`2.0`"
           ],
           "answer": 0,
-          "explain": "`**`가 앞의 빼기 기호보다 먼저라서 -(3 ** 2) = -9예요. -3을 제곱하려면 `(-3) ** 2`처럼 괄호로 묶어서 9를 얻어요.",
-          "page": 24,
+          "notes": [
+            "",
+            "`/`가 들어가면 나눠떨어져도 결과가 실수예요. 소수점이 붙어요.",
+            "뒤의 `2 * 3`부터 했을 때 나오는 값이에요. `/`와 `*`는 같은 계단이라 왼쪽부터 풀어요."
+          ],
+          "explain": "왼쪽 `12 / 2`가 6.0이고, 여기에 3을 곱해 18.0이에요.",
+          "page": 22,
           "verify": "py"
         }
       ]
@@ -150,44 +185,54 @@
       "questions": [
         {
           "id": "c1",
-          "q": "`age = 25`에서 age가 30인지 확인하려고 셀에 `age = 30`을 적었어요. 어떻게 되나요?",
+          "q": "`total`이 14000인지 확인하려고 셀에 `print(total = 14000)`을 적었어요. 실행하면 어떻게 되나요?",
           "choices": [
-            "`False`가 나와요",
-            "`SyntaxError`가 나요",
-            "오류 없이 age가 30으로 바뀌어요",
-            "`True`가 나와요"
+            "`TypeError`가 나고 `total`은 그대로예요",
+            "오류 없이 `total`에 14000이 들어가요",
+            "`True`나 `False`가 찍혀요"
           ],
-          "answer": 2,
-          "explain": "`=` 하나는 넣기라서 age에 30이 들어가요. 같은지 물으려면 `==` 두 개를 써서 `age == 30`으로 적어요. 오류가 안 나서 알아채기 어려워요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "셀에 `total = 14000`만 적었을 때 그렇게 돼요. `print()` 괄호 안에서는 값을 넣지 못해요.",
+            "같은지 묻는 기호는 `==`예요. `print(total == 14000)`으로 적어야 `True`나 `False`가 나와요."
+          ],
+          "explain": "`print()` 괄호 안에 `=` 하나를 쓰면 `TypeError: print() got an unexpected keyword argument 'total'`이 나요. 비교는 `==` 두 개로 적어요.",
           "page": 29
         },
         {
           "id": "c2",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "height = 110\nage = 9\nprint(height >= 120 and age >= 7)",
+          "q": "놀이기구 조건이 `height >= 120 and age >= 7`이에요. 어떤 값일 때 `True`가 되나요?",
           "choices": [
-            "`True`",
-            "`9`",
-            "`110`",
-            "`False`"
+            "`height = 119`, `age = 30`",
+            "`height = 150`, `age = 6`",
+            "`height = 120`, `age = 7`"
           ],
-          "answer": 3,
-          "explain": "`and`는 둘 다 True일 때만 True예요. 110 >= 120이 False라서 나이가 맞아도 결과는 False예요.",
-          "page": 34,
-          "verify": "py"
+          "answer": 2,
+          "notes": [
+            "`119 >= 120`이 False예요. `and`는 하나라도 False면 False예요.",
+            "키는 맞지만 `6 >= 7`이 False예요.",
+            ""
+          ],
+          "explain": "`>=`는 크거나 같다는 뜻이라 딱 120, 딱 7이어도 True예요. 둘 다 True라서 결과도 True예요.",
+          "page": 34
         },
         {
           "id": "c3",
           "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "print(2 + 3 > 4 and not False)",
+          "code": "total = 3000\nhas_coupon = False\nprint(not total > 5000, not has_coupon and total > 5000)",
           "choices": [
-            "`False`",
-            "`True`",
-            "`5`",
-            "`SyntaxError`가 나요"
+            "`True True`",
+            "`False False`",
+            "`True False`"
           ],
-          "answer": 1,
-          "explain": "계산, 비교, not, and 순서로 풀어요. 2 + 3이 5가 되고, 5 > 4가 True, not False가 True, 마지막에 True and True가 True예요.",
+          "answer": 2,
+          "notes": [
+            "`not`이 뒤의 식 전체를 뒤집었다고 보면 둘째가 True가 돼요. `not`은 `and`보다 먼저라서 `has_coupon`만 뒤집어요.",
+            "`not total`을 먼저 했다고 보면 첫째가 False가 돼요. 비교가 `not`보다 먼저라서 `total > 5000`부터 풀어요.",
+            ""
+          ],
+          "explain": "첫째는 `total > 5000`이 False라서 `not False`, True예요. 둘째는 `True and False`라서 False예요.",
           "page": 35,
           "verify": "py"
         }
@@ -198,33 +243,39 @@
       "questions": [
         {
           "id": "o1",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "qty = \"3\"\ntotal = 4500 * int(qty) + 5000\nprint(\"한 사람:\", total // 3)",
+          "q": "여섯 명이 똑같이 나눠 내고 남는 돈을 구해요. 무엇이 찍히나요?",
+          "code": "qty = \"2\"\ntotal = 5000 * int(qty) + 3000\nprint(\"남는 돈:\", total % 6)",
           "choices": [
-            "`한 사람: 6166.666666666667`",
-            "`한 사람: 2`",
-            "`한 사람: 6166`",
-            "`한 사람: 18500`"
+            "`남는 돈: 2166`",
+            "`남는 돈: 4`",
+            "`남는 돈: 2166.6666666666665`"
           ],
-          "answer": 2,
-          "explain": "`int(qty)`로 글자 \"3\"을 정수 3으로 바꿔서 합계는 18500이에요. 몫 `//`는 소수점 아래를 버려서 한 사람 몫은 6166이에요. 남는 2원은 나머지 `%`로 구해요.",
+          "answer": 1,
+          "notes": [
+            "2166은 `total // 6`으로 구한 한 사람 몫이에요.",
+            "",
+            "`total / 6`으로 나눈 값이에요. `%`는 나누고 남은 수만 돌려줘요."
+          ],
+          "explain": "`int(qty)`가 2라서 `total`은 13000이에요. 2166원씩 여섯 명이 내면 12996원이고 4원이 남아요.",
           "page": 37,
           "verify": "py"
         },
         {
           "id": "o2",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "is_member = False\ntotal = 18500\ndiscount = is_member or total >= 50000\nprint(\"할인:\", discount)",
+          "q": "회원이거나 쿠폰이 있고, 그러면서 10000원 이상일 때만 할인해요. 어떤 식이 맞나요?",
           "choices": [
-            "`할인: False`",
-            "`할인: True`",
-            "`할인: 18500`",
-            "`할인: None`"
+            "`(is_member or has_coupon) and total >= 10000`",
+            "`is_member or has_coupon and total >= 10000`",
+            "`is_member and has_coupon and total >= 10000`"
           ],
           "answer": 0,
-          "explain": "`or`는 하나라도 True면 True예요. 회원이 아니라 False이고 18500 >= 50000도 False라서 False or False는 False예요.",
-          "page": 38,
-          "verify": "py"
+          "notes": [
+            "",
+            "`and`를 `or`보다 먼저 풀어요. 그래서 회원이면 3000원만 사도 True가 돼요.",
+            "회원이면서 쿠폰까지 있어야 True예요. 둘 중 하나면 되니까 `or`로 이어요."
+          ],
+          "explain": "`or`를 먼저 풀어야 해서 괄호로 묶어요. 그다음 금액 조건을 `and`로 이으면 두 조건을 모두 지켜요.",
+          "page": 38
         }
       ]
     }

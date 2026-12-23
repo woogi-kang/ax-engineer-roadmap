@@ -117,6 +117,10 @@ def hybrid_search(
     1. Return [] if docs is empty or tokenize(query) is empty.
     2. Build document token lists from doc_id, title, text, and keywords.
     3. Compute Okapi BM25 (k1=1.5, b=0.75) and sparse TF-IDF cosine similarity for each doc.
+       BM25 idf   = ln((N - df + 0.5) / (df + 0.5) + 1)
+       TF-IDF     = (1 + ln(count)) * (ln((N + 1) / (df + 1)) + 1), same formula for query and docs
+       N is the number of docs passed in, df the number of docs containing the token.
+       min_vector_score=0.12 in answer_query() is tuned to this TF-IDF formula.
     4. Rank docs with bm25_score > 0 and docs with vector_score > 0 separately, then compute:
        rrf_score = (1 / (rrf_k + bm25_rank) if bm25_rank else 0)
                  + (1 / (rrf_k + vec_rank) if vec_rank else 0)

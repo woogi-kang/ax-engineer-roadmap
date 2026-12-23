@@ -663,8 +663,8 @@ P1, P2, P3, P4, P5, P6, P7 = "1. 누르면 실행하기", "2. 클릭으로 화�
 # cover
 # =====================================================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#F2C94C;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 75</p>',
-       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">이벤트로<br>버튼에 반응하기</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#F2C94C;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 자바스크립트 9강</p>',
+       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">이벤트 처리</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">누르면, 치면, 보내면<br>맡겨 둔 함수를 브라우저가 불러요</p>']
 CX, CY = 1130, 260
 cov.append(f'<div{rise(2)} style="position:absolute;left:{CX}px;top:{CY}px;width:330px;height:96px;border-radius:18px;background:#F6F5F1;display:flex;align-items:center;justify-content:center">'
@@ -676,14 +676,14 @@ cov.append(f'<div{rise(4)} style="position:absolute;left:{CX + 360}px;top:{CY + 
 cov.append(p(f"position:absolute;left:{CX}px;top:{CY + 330}px;font-family:{MONO};font-size:72px;font-weight:900;color:#F6F5F1", "3잔", ' id="cov-n" data-start="0잔"' + rise(2)))
 cov.append(text(5, "cov-n", "3잔"))
 cov.append(shine(6, "cov-h1"))
-W("cover", cov, "버튼을 누르거나, 칸에 글자를 치거나, 주문서를 보낼 때 우리 코드가 움직이게 만들어요. 74에서는 main.js로 화면의 글자를 바꿨어요. 그런데 그 코드는 페이지를 열 때 한 번만 실행됐어요. 오늘은 '누를 때마다' 실행되게 하는 addEventListener를 배워요. 함께 이벤트 객체, event.target, preventDefault도 봐요.")
+W("cover", cov, "버튼을 누르거나, 칸에 글자를 치거나, 주문서를 보낼 때 우리 코드가 움직이게 만들어요. 8강에서는 main.js로 화면의 글자를 바꿨어요. 그런데 그 코드는 페이지를 열 때 한 번만 실행됐어요. 오늘은 '누를 때마다' 실행되게 하는 addEventListener를 배워요. 함께 이벤트 객체, event.target, preventDefault도 봐요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
 # setup
 # =====================================================================================================================
-o = [sec("setup")] + head("들어가기", "74의 js-web 폴더를 Live Preview와 F12로 봐요", WEB)
-TREE = [("js-web/", INK, 0, True, None), ("index.html", WEB, 1, False, "화면: 버튼, 칸, 주문서"), ("style.css", PUR, 1, False, "74의 .soldout"), ("main.js", JSC, 1, False, "오늘 주로 고칠 파일")]
+o = [sec("setup")] + head("들어가기", "8강의 js-web 폴더를 Live Preview와 F12로 봐요", WEB)
+TREE = [("js-web/", INK, 0, True, None), ("index.html", WEB, 1, False, "화면: 버튼, 칸, 주문서"), ("style.css", PUR, 1, False, "8강의 .soldout"), ("main.js", JSC, 1, False, "오늘 주로 고칠 파일")]
 for i, (n_, c_, d, folder, t_) in enumerate(TREE):
     y = 220 + i * 76
     s_ = ("▸ " if folder else "") + n_
@@ -693,19 +693,19 @@ for i, (n_, c_, d, folder, t_) in enumerate(TREE):
 sh = hed("counter", 96, 560, 26, w=820)
 o.append(addattr(sh.html(), rise(2)))
 o.append(sh.under(3, len(sh.lines) - 1, "", '<script src="main.js"></script>', JSC, 5))
-o.append(tag(96, sh.top + sh.h + 36, "74처럼 body 맨 끝에서 main.js를 불러요", JSC, 3, 26, lead=False))
+o.append(tag(96, sh.top + sh.h + 36, "8강처럼 body 맨 끝에서 main.js를 불러요", JSC, 3, 26, lead=False))
 STEPS = [("VS Code에서 js-web 폴더 열기", "File > Open Folder"), ("index.html에서 Show Preview", "Live Preview 서버 127.0.0.1:3000"),
-         ("Chrome에서 그 주소를 열고 F12 → Console", "54의 F5로 열어도 돼요 · Mac Cmd+Option+I"), ("main.js를 고치고 저장", "화면이 안 바뀌면 새로 고침 Ctrl+R · Mac Cmd+R")]
+         ("Chrome에서 그 주소를 열고 F12 → Console", "Mac은 Cmd+Option+I · 8강에서 .vscode를 복사했다면 F5도 돼요"), ("main.js를 고치고 저장", "화면이 안 바뀌면 새로 고침 Ctrl+R · Mac Cmd+R")]
 for i, (t_, s2) in enumerate(STEPS):
     y = 220 + i * 170
     o.append(f'<div{rise(4 + i)} style="position:absolute;left:1000px;top:{y}px;width:824px;display:flex;flex-direction:row;align-items:center;gap:26px">'
              + num(i + 1, WEB, 40) + '<div style="display:flex;flex-direction:column;gap:4px">' + p(f"font-size:32px;font-weight:700;color:{INK};word-break:keep-all", e(t_)) + p(f"font-size:24px;color:{GRAY};word-break:keep-all", e(s2)) + '</div></div>')
-W("setup", o, "74에서 만든 js-web 폴더를 그대로 써요. index.html은 화면, style.css는 모양, main.js는 동작이에요. VS Code로 폴더를 열고 index.html에서 Show Preview를 누르면 Live Preview 서버가 127.0.0.1:3000에서 켜져요. Console을 보려면 Chrome에서 그 주소를 열고 F12를 눌러 Console 탭을 골라요. 54에서 만든 launch.json으로 F5를 눌러 열어도 돼요. main.js를 고치고 저장한 뒤 페이지를 새로 고쳐서 다시 확인해요. 오늘 예제마다 index.html의 body 내용과 main.js를 바꿔 가며 써요." + PRET)
+W("setup", o, "8강에서 만든 js-web 폴더를 그대로 써요. index.html은 화면, style.css는 모양, main.js는 동작이에요. VS Code로 폴더를 열고 index.html에서 Show Preview를 누르면 Live Preview 서버가 127.0.0.1:3000에서 켜져요. Console을 보려면 Chrome에서 그 주소를 열고 F12를 눌러 Console 탭을 골라요. 8강에서 ~/profile/.vscode 폴더를 js-web 안에 복사했다면 F5로 열어도 돼요. main.js를 고치고 저장한 뒤 페이지를 새로 고쳐서 다시 확인해요. 오늘 예제마다 index.html에서 h1과 script 줄 사이, 그리고 main.js를 바꿔 가며 써요. script 줄까지 지우면 main.js를 부르지 않아서 오류도 없이 아무 일도 안 일어나요." + PRET)
 
 # =====================================================================================================================
 # Part 1
 # =====================================================================================================================
-o = [sec("why")] + head(P1, "74에서 배운 대로 적었더니, 눌러도 숫자가 안 올라가요")
+o = [sec("why")] + head(P1, "8강에서 배운 대로 적었더니, 눌러도 숫자가 안 올라가요")
 ed = jed("why", 96, 200, 30, maxw=960)
 o.append(ed.html())
 br = Br(1100, 200, 724, [("why/load", ""), ("why/after3", fade(3))], cw=420, ch=150)
@@ -721,7 +721,7 @@ cy_ = br.pt(0, 150)[1]
 o.append(tag(1100, cn.top + cn.h + 40, "세 번 눌러도 그대로 1잔, Console도 한 줄뿐이에요", RED, 3, 28, lead=False))
 o.append(tag(ed.left + 20, ed.top + ed.h + 50, "5~7번 줄은 페이지를 열 때 딱 한 번 실행됐어요", RED, 1, 28, lead=False))
 o.append(caption("코드는 위에서 아래로 한 번 실행되고 끝나요. '누를 때마다'는 어떻게 적을까요?", 950, 4))
-W("why", o, "74에서 배운 querySelector와 textContent로 잔 수 카운터를 만들어 봤어요. 버튼을 찾고, count를 1 올리고, 글자를 바꿨어요. 페이지를 열면 벌써 1잔이에요. 버튼을 세 번 눌러도 1잔 그대로이고 Console에도 한 줄만 찍혀요. main.js는 페이지를 열 때 위에서 아래로 한 번 실행되고 끝나기 때문이에요. 버튼은 찾아 두었지만 '누를 때 이걸 해 줘'라고 알려 준 적이 없어요. 오늘은 그걸 알려 주는 방법을 배워요." + SHOT + PRET, ("p1", "누르면 실행하기"))
+W("why", o, "8강에서 배운 querySelector와 textContent로 잔 수 카운터를 만들어 봤어요. 버튼을 찾고, count를 1 올리고, 글자를 바꿨어요. 페이지를 열면 벌써 1잔이에요. 버튼을 세 번 눌러도 1잔 그대로이고 Console에도 한 줄만 찍혀요. main.js는 페이지를 열 때 위에서 아래로 한 번 실행되고 끝나기 때문이에요. 버튼은 찾아 두었지만 '누를 때 이걸 해 줘'라고 알려 준 적이 없어요. 오늘은 그걸 알려 주는 방법을 배워요." + SHOT + PRET, ("p1", "누르면 실행하기"))
 
 # big picture
 o = [sec("big")] + head(P1, "브라우저는 누를 때까지 기다렸다가, 맡겨 둔 함수를 불러요")
@@ -737,7 +737,7 @@ for k, (nm, wh) in enumerate([("click", "버튼을 눌렀어요"), ("input", "�
     o.append(f'<div{rise(5)}{DELAY(80 * k)} style="position:absolute;left:{96 + k * 580}px;top:780px;display:flex;flex-direction:row;align-items:center;gap:20px">'
              + p(f"font-family:{MONO};font-size:34px;font-weight:700;color:{EVC}", f'"{nm}"') + p(f"font-size:28px;color:{SUB}", e(wh)) + '</div>')
 o.append(caption("우리는 '어디서, 무슨 일이 나면, 무엇을 할지'만 미리 적어 둬요. 부르는 건 브라우저예요.", 900, 6))
-W("big", o, "큰 그림부터 봐요. 사람이 버튼을 누르면 브라우저가 알아채요. 브라우저에서 일어난 이런 일을 이벤트라고 불러요. 누르기는 click, 칸에 글자 치기는 input, 주문서 보내기는 submit이에요. 브라우저는 미리 맡겨 둔 목록을 봐요. 이 버튼에서 click이 나면 이 함수를 불러 달라고 적혀 있으면, 그 함수를 불러요. 우리가 할 일은 그 목록에 한 줄 적어 두는 것뿐이에요. 함수를 부르는 건 브라우저예요. 69에서 setTimeout에 함수를 맡겨 두면 2초 뒤에 불러 줬던 것과 같은 방식이에요.")
+W("big", o, "큰 그림부터 봐요. 사람이 버튼을 누르면 브라우저가 알아채요. 브라우저에서 일어난 이런 일을 이벤트라고 불러요. 누르기는 click, 칸에 글자 치기는 input, 주문서 보내기는 submit이에요. 브라우저는 미리 맡겨 둔 목록을 봐요. 이 버튼에서 click이 나면 이 함수를 불러 달라고 적혀 있으면, 그 함수를 불러요. 우리가 할 일은 그 목록에 한 줄 적어 두는 것뿐이에요. 함수를 부르는 건 브라우저예요. 4강에서 setTimeout에 함수를 맡겨 두면 2초 뒤에 불러 줬던 것과 같은 방식이에요.")
 
 # smallest
 o = [sec("smallest")] + head(P1, "addEventListener로 '누를 때 할 일'을 맡겨요")
@@ -768,7 +768,7 @@ for s_, c in segs:
 code = "".join(f'<span style="color:{c}">{e(s_)}</span>' for s_, c in segs)
 o.append(f'<div style="position:absolute;left:96px;top:250px;width:1728px;height:150px;box-sizing:border-box;border-radius:20px;background:{ED_BG}"></div>')
 o.append(p(f"position:absolute;left:140px;top:290px;font-family:{MONO};font-size:{FS}px;font-weight:700;line-height:72px;white-space:pre", code.replace(f"color:{INK}", "color:#D4D4D4")))
-LAB = [(0, "대상: 어디서", "74의 querySelector로 찾은 태그", TGC), (2, "이벤트 이름: 무슨 일이 나면", "브라우저가 정해 둔 이름을 글자로", EVC), (4, "함수: 무엇을", "69의 화살표 함수, 부르지 않고 넘겨요", FNC)]
+LAB = [(0, "대상: 어디서", "8강의 querySelector로 찾은 태그", TGC), (2, "이벤트 이름: 무슨 일이 나면", "브라우저가 정해 둔 이름을 글자로", EVC), (4, "함수: 무엇을", "4강의 화살표 함수, 부르지 않고 넘겨요", FNC)]
 for k, (si, t1, t2, c) in enumerate(LAB):
     cx_ = xs[si] + tw(segs[si][0], FS) / 2
     o.append(f'<svg{WIPE(1 + k)} style="position:absolute;left:{cx_ - 3:.0f}px;top:410px" width="6" height="{80 + k * 0:.0f}"><rect width="6" height="80" fill="{c}"/></svg>')
@@ -779,7 +779,7 @@ o.append(f'<div{rise(4)} style="position:absolute;left:96px;top:720px;width:1728
          + p(f"font-size:30px;font-weight:700;color:{INK};white-space:nowrap", "소리 내어 읽으면")
          + p(f"font-size:32px;line-height:1.45;color:{INK}", f'<b style="color:{TGC}">이 버튼</b>에서 <b style="color:{EVC}">click</b>이 나면 <b style="color:{FNC}">이 함수</b>를 불러 줘') + '</div>')
 o.append(why("click, input은 브라우저가 정해 둔 이름이라 글자로 넘겨요", 5))
-W("read", o, "addEventListener 줄은 세 칸으로 읽어요. 점 앞은 대상이에요. 74에서 querySelector로 찾아 담은 태그예요. 괄호 안 첫째 칸은 이벤트 이름이에요. click처럼 브라우저가 정해 둔 이름을 따옴표로 감싸 글자로 넘겨요. 둘째 칸은 함수예요. 69에서 배운 화살표 함수를 그 자리에 바로 적었어요. 이 함수는 지금 실행되지 않고 맡겨지기만 해요. 소리 내어 읽으면 이 버튼에서 click이 나면 이 함수를 불러 줘, 이렇게 돼요. addEventListener라는 이름도 이벤트를 듣는 함수를 더한다는 뜻이에요.")
+W("read", o, "addEventListener 줄은 세 칸으로 읽어요. 점 앞은 대상이에요. 8강에서 querySelector로 찾아 담은 태그예요. 괄호 안 첫째 칸은 이벤트 이름이에요. click처럼 브라우저가 정해 둔 이름을 따옴표로 감싸 글자로 넘겨요. 둘째 칸은 함수예요. 4강에서 배운 화살표 함수를 그 자리에 바로 적었어요. 이 함수는 지금 실행되지 않고 맡겨지기만 해요. 소리 내어 읽으면 이 버튼에서 click이 나면 이 함수를 불러 줘, 이렇게 돼요. addEventListener라는 이름도 이벤트를 듣는 함수를 더한다는 뜻이에요.")
 
 # order
 o = [sec("order")] + head(P1, "맡기는 줄은 바로 지나가고, 함수 안은 누를 때 실행돼요")
@@ -800,8 +800,8 @@ o.append(cursor(4, bx, by))
 o.append(cursor_off(6))
 o.append(tag(ed.left, ed.top + ed.h + 46, "회색 줄(맡기기)은 함수 안을 실행하지 않고 지나가요", GRAY, 2, 28, lead=False))
 o.append(tag(ed.left, ed.top + ed.h + 96, "그래서 '3. 끝'이 '2. 눌렀어요'보다 먼저 찍혀요", FNC, 5, 28, lead=False))
-o.append(caption("69의 setTimeout도 함수를 맡겨 두면 나중에 불러 줬어요. 이번엔 '나중'이 누를 때예요.", 950, 6))
-W("order", o, "실행 순서를 Console로 확인해요. 페이지를 열면 1번 줄의 1. 시작이 찍혀요. 4번부터 6번 줄은 함수를 맡기기만 하고 지나가요. 함수 안의 5번 줄은 아직 실행되지 않아요. 그다음 8번 줄의 3. 끝이 찍혀요. 버튼을 누르면 그제야 5번 줄이 실행돼서 2. 눌렀어요가 나와요. 두 번 눌러서 앞에 2가 붙었어요. 번호는 2가 3보다 작지만 실제로는 3이 먼저예요. 69의 setTimeout에서 2초 뒤 코드가 아래 줄보다 늦게 찍혔던 것과 같아요." + SHOT + PRET)
+o.append(caption("4강의 setTimeout도 함수를 맡겨 두면 나중에 불러 줬어요. 이번엔 '나중'이 누를 때예요.", 950, 6))
+W("order", o, "실행 순서를 Console로 확인해요. 페이지를 열면 1번 줄의 1. 시작이 찍혀요. 4번부터 6번 줄은 함수를 맡기기만 하고 지나가요. 함수 안의 5번 줄은 아직 실행되지 않아요. 그다음 8번 줄의 3. 끝이 찍혀요. 버튼을 누르면 그제야 5번 줄이 실행돼서 2. 눌렀어요가 나와요. 두 번 눌러서 앞에 2가 붙었어요. 번호는 2가 3보다 작지만 실제로는 3이 먼저예요. 4강의 setTimeout에서 2초 뒤 코드가 아래 줄보다 늦게 찍혔던 것과 같아요." + SHOT + PRET)
 
 # lab: press the button on the slide
 LAB_JS = r"""
@@ -853,7 +853,7 @@ W("lab", o, "눌러 보기 장이에요. 이 장의 보라 버튼은 진짜 버�
 # =====================================================================================================================
 # Part 2: click changes the page
 # =====================================================================================================================
-o = [sec("counter")] + head(P2, "70 맛보기의 잔 수 카운터를 끝까지 만들어요")
+o = [sec("counter")] + head(P2, "5강에서 맛본 잔 수 카운터를 끝까지 만들어요")
 hd = hed("counter", 96, 196, 24)
 o.append(hd.html())
 ed = jed("counter", 96, hd.top + hd.h + 24, 30, maxw=950)
@@ -870,9 +870,9 @@ o.append(ed.lsp(2, 5, 2, bar=FNC))
 o.append(lspot_off(5))
 o.append(tag(ed.end(2) + 30, ed.cy(2), "함수 밖: 처음 한 번만 0", TEAL, 1, 26))
 o.append(tag(1080, br.y + br.h + 50, "누를 때마다 6~7번 줄이 실행돼서 1잔, 2잔, 3잔", FNC, 2, 28, lead=False, w=744))
-o.append(tag(1080, br.y + br.h + 150, "count를 함수 안에 두면 누를 때마다 0부터 다시 세서 늘 1잔이에요 (69의 지역 변수)", GRAY, 5, 26, lead=False, w=744))
-o.append(caption("74의 textContent 바꾸기를 addEventListener 함수 안에 넣었더니 누를 때마다 바뀌어요.", 950, 6))
-W("counter", o, "첫 장에서 막혔던 카운터를 고쳐요. 바뀐 건 count++와 글자 바꾸기 두 줄을 addEventListener의 함수 안으로 옮긴 것뿐이에요. 이제 버튼을 누를 때마다 두 줄이 실행돼서 1잔, 2잔, 3잔으로 늘어요. count는 함수 밖에 둬요. let count = 0은 페이지를 열 때 한 번만 실행되고, 함수는 그 count를 이어서 키워요. count를 함수 안에 두면 누를 때마다 새 count가 0으로 만들어져서 늘 1잔이에요. 69에서 배운 지역 변수 이야기예요. 70 맛보기에서는 배열에 push하고 length를 셌는데, 잔 수만 필요하니 숫자 하나로 줄였어요." + SHOT + PRET, ("p2", "클릭으로 화면 바꾸기"))
+o.append(tag(1080, br.y + br.h + 150, "count를 함수 안에 두면 누를 때마다 0부터 다시 세서 늘 1잔이에요 (4강의 지역 변수)", GRAY, 5, 26, lead=False, w=744))
+o.append(caption("8강의 textContent 바꾸기를 addEventListener 함수 안에 넣었더니 누를 때마다 바뀌어요.", 950, 6))
+W("counter", o, "첫 장에서 막혔던 카운터를 고쳐요. 바뀐 건 count++와 글자 바꾸기 두 줄을 addEventListener의 함수 안으로 옮긴 것뿐이에요. 이제 버튼을 누를 때마다 두 줄이 실행돼서 1잔, 2잔, 3잔으로 늘어요. count는 함수 밖에 둬요. let count = 0은 페이지를 열 때 한 번만 실행되고, 함수는 그 count를 이어서 키워요. count를 함수 안에 두면 누를 때마다 새 count가 0으로 만들어져서 늘 1잔이에요. 4강에서 배운 지역 변수 이야기예요. 5강 맛보기에서는 배열에 push하고 length를 셌는데, 잔 수만 필요하니 숫자 하나로 줄였어요." + SHOT + PRET, ("p2", "클릭으로 화면 바꾸기"))
 
 o = [sec("minus")] + head(P2, "버튼이 둘이면 addEventListener도 둘이에요")
 ed = jed("minus", 96, 196, 25, lh=1.45, maxw=930)
@@ -890,9 +890,9 @@ o.append(ed.lsp(1, 5, 4, bar=GR))
 o.append(ed.lsp(2, 10, 6, bar=RED))
 o.append(lspot_off(5))
 o.append(tag(1060, br.y + br.h + 44, "2잔에서 빼기를 세 번: 1잔, 0잔, 그리고 0잔 그대로", RED, 4, 26, lead=False, w=764))
-o.append(tag(ed.end(11) + 24, ed.cy(11), "67의 if: 0 밑으로 안 내려가게", RED, 2, 24))
+o.append(tag(ed.end(11) + 24, ed.cy(11), "2강의 if: 0 밑으로 안 내려가게", RED, 2, 24))
 o.append(caption("버튼마다 대상이 다르니 따로 붙여요. 함수끼리는 같은 count를 같이 써요.", 950, 6))
-W("minus", o, "빼기 버튼을 더해요. index.html에 버튼을 하나 더 두고 id를 sub로 붙였어요. main.js에서 querySelector로 찾아 subButton에 담고, 그 버튼에도 addEventListener를 붙여요. 대상이 다르면 줄도 따로예요. 빼기 함수에는 67의 if를 넣어서 count가 0보다 클 때만 1을 빼요. 그래서 0잔에서 더 눌러도 마이너스가 되지 않아요. 두 함수는 함수 밖의 count 하나를 같이 써요. 더하기로 2잔을 만든 뒤 빼기를 세 번 눌렀어요." + SHOT + PRET)
+W("minus", o, "빼기 버튼을 더해요. index.html에 버튼을 하나 더 두고 id를 sub로 붙였어요. main.js에서 querySelector로 찾아 subButton에 담고, 그 버튼에도 addEventListener를 붙여요. 대상이 다르면 줄도 따로예요. 빼기 함수에는 2강의 if를 넣어서 count가 0보다 클 때만 1을 빼요. 그래서 0잔에서 더 눌러도 마이너스가 되지 않아요. 두 함수는 함수 밖의 count 하나를 같이 써요. 더하기로 2잔을 만든 뒤 빼기를 세 번 눌렀어요." + SHOT + PRET)
 
 o = [sec("named")] + head(P2, "함수에 이름을 붙여 넘겨도 돼요. 괄호 없이 이름만 적어요")
 ed = jed("named", 96, 210, 32, maxw=1040, extra=1050)
@@ -902,9 +902,9 @@ o.append(tag(ed.end(9) + 30, ed.cy(9), "괄호 없음", FNC, 1, 28))
 br = Br(1180, 210, 644, [("named/c2", "")], cw=340, ch=150)
 o.append(br.html())
 o.append(pybox(1180, br.y + br.h + 40, 644, ['button.addEventListener("click", () => {', "  count++;", "});"], "앞 장처럼 화살표 함수를 바로 적은 것과 같아요", 22, attrs=rise(2)).replace("파이썬", "").replace(f"color:{PYC}", f"color:{GRAY}"))
-o.append(tag(96, ed.top + ed.h + 50, "69에서 함수를 값으로 넘길 때도 괄호 없이 이름만 적었어요", SUB, 2, 28, lead=False))
+o.append(tag(96, ed.top + ed.h + 50, "4강에서 함수를 값으로 넘길 때도 괄호 없이 이름만 적었어요", SUB, 2, 28, lead=False))
 o.append(why("이름이 있으면 무슨 일을 하는지 읽히고, 여러 버튼에 같이 붙일 수 있어요", 3))
-W("named", o, "함수를 그 자리에 적지 않고 위에서 function으로 만들어 이름을 붙여도 돼요. addEventListener의 둘째 칸에는 그 이름만 적어요. 괄호를 붙이지 않는 게 중요해요. 괄호를 붙이면 지금 바로 부르라는 뜻이 돼요. 이 함정은 오류 파트에서 실제로 봐요. 이름을 붙이면 addOne처럼 무슨 일을 하는지 이름으로 읽히고, 같은 함수를 여러 버튼에 붙일 수도 있어요. 69에서 함수를 값처럼 다른 함수에 넘길 때 괄호 없이 이름만 적은 것과 같아요." + SHOT + PRET)
+W("named", o, "함수를 그 자리에 적지 않고 위에서 function으로 만들어 이름을 붙여도 돼요. addEventListener의 둘째 칸에는 그 이름만 적어요. 괄호를 붙이지 않는 게 중요해요. 괄호를 붙이면 지금 바로 부르라는 뜻이 돼요. 이 함정은 오류 파트에서 실제로 봐요. 이름을 붙이면 addOne처럼 무슨 일을 하는지 이름으로 읽히고, 같은 함수를 여러 버튼에 붙일 수도 있어요. 4강에서 함수를 값처럼 다른 함수에 넘길 때 괄호 없이 이름만 적은 것과 같아요." + SHOT + PRET)
 
 # =====================================================================================================================
 # Part 3: the event object and target
@@ -920,12 +920,12 @@ o.append(br.html())
 bx, by = br.at("eventobj")
 o.append(cursor(2, bx, by))
 o.append(cursor_off(5))
-o.append(tag(1320, cn.cy(0), "event: 이번 일을 적은 객체 (70)", EVC, 2, 26, lead=False))
+o.append(tag(1320, cn.cy(0), "event: 이번 일을 적은 객체 (5강)", EVC, 2, 26, lead=False))
 o.append(tag(1320, cn.cy(1), "event.type: 무슨 일", EVC, 3, 26, lead=False))
 o.append(tag(1320, cn.cy(2), "event.target: 누른 그 태그", TGC, 4, 26, lead=False))
 o.append(tag(ed.end(2) + 30, ed.cy(2), "이름은 보통 event", FNC, 1, 26))
 o.append(why("같은 함수를 여러 곳에 붙이면, 어디서 무슨 일이 났는지 알아야 해서요", 5))
-W("eventobj", o, "브라우저는 맡겨 둔 함수를 부를 때 인자를 하나 넣어 줘요. 이번에 일어난 일을 적은 객체예요. 이벤트 객체라고 불러요. 화살표 함수의 괄호 안에 매개변수 이름을 하나 적어 받아요. 이름은 마음대로 지어도 되지만 보통 event라고 적어요. 찍어 보면 PointerEvent라는 객체가 나와요. 70에서 본 객체처럼 키와 값이 잔뜩 들어 있어요. 그중 오늘 쓸 건 두 개예요. event.type은 무슨 일이 났는지, 여기서는 click이에요. event.target은 그 일이 일어난 태그, 여기서는 누른 버튼이에요. Console은 태그를 HTML 모양으로 보여 줘요." + SHOT + PRET, ("p3", "이벤트 객체와 target"))
+W("eventobj", o, "브라우저는 맡겨 둔 함수를 부를 때 인자를 하나 넣어 줘요. 이번에 일어난 일을 적은 객체예요. 이벤트 객체라고 불러요. 화살표 함수의 괄호 안에 매개변수 이름을 하나 적어 받아요. 이름은 마음대로 지어도 되지만 보통 event라고 적어요. 찍어 보면 PointerEvent라는 객체가 나와요. 5강에서 본 객체처럼 키와 값이 잔뜩 들어 있어요. 그중 오늘 쓸 건 두 개예요. event.type은 무슨 일이 났는지, 여기서는 click이에요. event.target은 그 일이 일어난 태그, 여기서는 누른 버튼이에요. Console은 태그를 HTML 모양으로 보여 줘요." + SHOT + PRET, ("p3", "이벤트 객체와 target"))
 
 o = [sec("target")] + head(P3, "event.target으로 버튼 세 개를 함수 하나로 처리해요")
 hd = hed("target", 96, 196, 22)
@@ -945,9 +945,9 @@ o.append(cn.html())
 o.append(ed.lsp(2, 3, 1, bar=GR))
 o.append(ed.lsp(3, 5, 1, bar=TGC))
 o.append(lspot_off(5))
-o.append(tag(ed.end(3) + 24, ed.cy(3), "70의 for...of로 하나씩 붙여요", GR, 2, 24))
+o.append(tag(ed.end(3) + 24, ed.cy(3), "5강의 for...of로 하나씩 붙여요", GR, 2, 24))
 o.append(why("querySelector는 첫 하나만 찾아서, 여러 개는 querySelectorAll로 모아요", 1))
-W("target", o, "메뉴 버튼 세 개에 같은 일을 시켜요. 세 버튼에 class를 menu로 똑같이 붙였어요. 74의 querySelector는 맞는 태그 중 첫 하나만 찾아요. 여러 개를 모두 찾을 때는 querySelectorAll을 써요. 찾은 태그들이 배열처럼 모여서 70의 for...of로 하나씩 꺼낼 수 있어요. 버튼마다 같은 함수를 붙이고, 함수 안에서는 event.target으로 누른 버튼을 알아내요. 그 버튼의 textContent가 메뉴 이름이에요. 라떼를 누르면 라떼, 모카를 누르면 모카가 찍혀요. 버튼이 30개여도 이 코드는 그대로예요." + SHOT + PRET)
+W("target", o, "메뉴 버튼 세 개에 같은 일을 시켜요. 세 버튼에 class를 menu로 똑같이 붙였어요. 8강의 querySelector는 맞는 태그 중 첫 하나만 찾아요. 여러 개를 모두 찾을 때는 querySelectorAll을 써요. 찾은 태그들이 배열처럼 모여서 5강의 for...of로 하나씩 꺼낼 수 있어요. 버튼마다 같은 함수를 붙이고, 함수 안에서는 event.target으로 누른 버튼을 알아내요. 그 버튼의 textContent가 메뉴 이름이에요. 라떼를 누르면 라떼, 모카를 누르면 모카가 찍혀요. 버튼이 30개여도 이 코드는 그대로예요." + SHOT + PRET)
 
 # =====================================================================================================================
 # Part 4: input and submit
@@ -965,9 +965,9 @@ cn = con(1180, br.y + br.h + 30, 644, crows("input"), 24, row_attrs={k: rise(1 i
 o.append(cn.html())
 o.append(tag(96, ed.top + ed.h + 46, "haneul을 치면 함수가 여섯 번 불려요. 칠 때마다 value가 한 글자씩 길어져요", SUB, 3, 26, lead=False, w=1040))
 o.append(why("칸에 친 글자는 textContent가 아니라 value에 들어 있어요", 2))
-W("input", o, "글자를 치는 칸에는 input 이벤트를 붙여요. 한 글자 칠 때마다, 지울 때도 불려요. 58의 닉네임 칸에 haneul을 쳤더니 함수가 여섯 번 불렸어요. 칸에 지금 들어 있는 글자는 value로 꺼내요. 74의 textContent는 p나 버튼처럼 태그 사이에 적힌 글자예요. input 칸의 글자는 태그 사이가 아니라 칸 안에 있어서 value에 들어 있어요. 칠 때마다 아래 p의 인사말이 바로 바뀌어요. 한글을 치면 글자를 조합하는 동안에도 불려서 줄 수가 더 많아질 수 있어요." + SHOT + PRET, ("p4", "입력과 보내기"))
+W("input", o, "글자를 치는 칸에는 input 이벤트를 붙여요. 한 글자 칠 때마다, 지울 때도 불려요. HTML과 CSS 5강의 닉네임 칸에 haneul을 쳤더니 함수가 여섯 번 불렸어요. 칸에 지금 들어 있는 글자는 value로 꺼내요. 8강의 textContent는 p나 버튼처럼 태그 사이에 적힌 글자예요. input 칸의 글자는 태그 사이가 아니라 칸 안에 있어서 value에 들어 있어요. 칠 때마다 아래 p의 인사말이 바로 바뀌어요. 한글을 치면 글자를 조합하는 동안에도 불려서 줄 수가 더 많아질 수 있어요." + SHOT + PRET, ("p4", "입력과 보내기"))
 
-o = [sec("submitwhy")] + head(P4, "58의 주문서에 submit을 걸었더니, 보내자마자 페이지가 새로 열려요")
+o = [sec("submitwhy")] + head(P4, "HTML과 CSS 5강 주문서에 submit을 걸면 페이지가 새로 열려요")
 hd = hed("submitwhy", 96, 196, 21, lh=1.35, maxw=970)
 o.append(hd.html())
 ed = jed("submitwhy", 96, hd.top + hd.h + 24, 24, lh=1.4, maxw=970)
@@ -981,8 +981,8 @@ cn = con(1100, br.y + br.h + 30, 724, crows("submitwhy"), 26, row_attrs={0: rise
 o.append(cn.html())
 o.append(f'<div{fade(2)} style="position:absolute;left:{cn.left}px;top:{cn.top + CON_TAB}px;width:{cn.w}px;height:{cn.h - CON_TAB}px;background:#FFFFFF;border-radius:0 0 14px 14px"></div>')
 o.append(tag(1100, cn.top + cn.h + 40, "Console 줄도 지워지고, 주소 뒤에 ?menu=모카&qty=2가 붙어요. 고른 모카와 2도 사라져요", RED, 2, 26, lead=False, w=724))
-o.append(caption("58에서는 이게 맞았어요. 받아 줄 다른 페이지(서버)로 옮겨 가는 게 form이 원래 하는 일이에요.", 950, 3))
-W("submitwhy", o, "58에서 만든 주문서에 submit 이벤트를 붙였어요. submit은 form을 보낼 때 불려요. 메뉴는 모카, 잔 수는 2를 넣고 주문하기를 눌렀어요. Console에 주문서를 보냈어요가 찍히긴 해요. 그런데 바로 주소 뒤에 물음표와 menu=모카, qty=2가 붙으면서 페이지가 새로 열려요. 고른 값도, Console 줄도 사라져요. 58에서 배운 대로 form은 action 주소로 이름과 값을 실어 보내요. action을 안 적으면 지금 페이지로 보내요. 받아 줄 서버가 있을 땐 맞는 동작이지만, 오늘처럼 JS가 이 페이지에서 받으려면 이 이동을 막아야 해요." + SHOT + PRET)
+o.append(caption("HTML과 CSS 5강에서는 이게 맞았어요. 받아 줄 다른 페이지(서버)로 옮겨 가는 게 form이 원래 하는 일이에요.", 950, 3))
+W("submitwhy", o, "HTML과 CSS 5강에서 만든 주문서에 submit 이벤트를 붙였어요. submit은 form을 보낼 때 불려요. 메뉴는 모카, 잔 수는 2를 넣고 주문하기를 눌렀어요. Console에 주문서를 보냈어요가 찍히긴 해요. 그런데 바로 주소 뒤에 물음표와 menu=모카, qty=2가 붙으면서 페이지가 새로 열려요. 고른 값도, Console 줄도 사라져요. HTML과 CSS 5강에서 배운 대로 form은 action 주소로 이름과 값을 실어 보내요. action을 안 적으면 지금 페이지로 보내요. 받아 줄 서버가 있을 땐 맞는 동작이지만, 오늘처럼 JS가 이 페이지에서 받으려면 이 이동을 막아야 해요." + SHOT + PRET)
 
 o = [sec("prevent")] + head(P4, "event.preventDefault()로 원래 하던 일(페이지 이동)을 막아요")
 ed = jed("prevent", 96, 200, 26, maxw=1050)
@@ -1001,7 +1001,7 @@ o.append(tag(96, ed.top + ed.h + 46, "select의 값도 input처럼 value로 꺼�
 o.append(why("받을 서버가 없으니, 페이지를 옮기지 말고 JS가 그 자리에서 받으려고요", 3))
 W("prevent", o, "함수 첫 줄에 event.preventDefault()를 적어요. 브라우저가 이 일로 원래 하려던 동작을 하지 말라는 뜻이에요. form을 보내면 원래 다른 주소로 옮겨 가는데, 그걸 막아요. 이제 주문하기를 눌러도 주소가 그대로이고 고른 값도 남아 있어요. 그 자리에서 select와 input의 value를 꺼내 아래 p에 주문 받았어요를 적었어요. select도 input처럼 고른 option의 value가 value에 들어 있어요. Console에 찍힌 2는 검은 글자예요. 칸의 value는 숫자 칸이어도 글자라는 뜻이에요. 이건 오류 파트에서 다시 봐요." + SHOT + PRET)
 
-o = [sec("required")] + head(P4, "submit은 버튼이 아니라 form에 걸어요. 58의 검사를 통과해야 불려요")
+o = [sec("required")] + head(P4, "submit은 form에 걸어요. HTML과 CSS 5강의 검사를 통과해야 불려요")
 br1 = Br(96, 220, 844, [("required/bubble", "")], cw=420, ch=200)
 o.append(br1.html())
 br2 = Br(980, 220, 844, [("required/enter", "")], cw=420, ch=200, attrs=rise(2))
@@ -1015,7 +1015,7 @@ c2 = con(980, br2.y + br2.h + 24, 844, crows("required"), 26)
 o.append(addattr(c2.html(), rise(2)))
 o.append(tag(980, c2.top + c2.h + 34, "버튼을 안 눌러도 Enter로 보내면 submit이 불려요", GR, 2, 24, lead=False, w=844))
 o.append(why("버튼 click은 빈칸이어도 불리지만, form의 submit은 검사를 통과해야 불려서요", 3))
-W("required", o, "submit 이벤트는 버튼이 아니라 form에 붙였어요. 이유가 두 가지예요. 첫째, 58에서 잔 수 칸에 required를 붙였어요. 비운 채 주문하기를 누르면 Chrome이 이 입력란을 작성하세요 말풍선을 띄우고 보내지 않아요. 이때 submit 함수는 불리지 않아요. 검사를 통과한 주문서만 받는 거예요. 버튼에 click을 붙였다면 빈칸이어도 불렸을 거예요. 둘째, 칸에서 Enter를 눌러 보내도 submit이 불려요. 보내는 방법이 무엇이든 form의 submit 하나로 받아요." + " 왼쪽 말풍선은 한국어로 설정한 실제 Chromium 창을 통째로 찍은 그림이에요." + SHOT + PRET)
+W("required", o, "submit 이벤트는 버튼이 아니라 form에 붙였어요. 이유는 입력 검사예요. HTML과 CSS 5강에서 잔 수 칸에 required를 붙였어요. 비운 채 주문하기를 누르면 Chrome이 이 입력란을 작성하세요 말풍선을 띄우고 보내지 않아요. 이때 submit 함수는 불리지 않아요. 검사를 통과한 주문서만 받는 거예요. 버튼에 click을 붙였다면 빈칸이어도 불렸을 거예요. 오른쪽처럼 칸에서 Enter를 눌러 보내도 submit이 불려요. 이때는 브라우저가 버튼의 click도 함께 일으켜서, Enter만으로는 둘의 차이가 드러나지 않아요. 차이는 왼쪽처럼 검사에 걸렸을 때 나요." + " 왼쪽 말풍선은 한국어로 설정한 실제 Chromium 창을 통째로 찍은 그림이에요." + SHOT + PRET)
 
 o = [sec("three")] + head(P4, "세 이벤트를 한 장에 모았어요")
 TH = [("이벤트", 300), ("언제 불려요", 420), ("어디에 붙여요", 360), ("함수 안에서 자주 쓰는 것", 648)]
@@ -1033,7 +1033,7 @@ for k, (a, b, c, d) in enumerate(TR3):
                  + p(f"flex:1;font-family:{MONO};font-size:30px;color:{FNC}", e(d)) + '</div>')
 o.append(f'<div{STAGGER(1, 120)} style="position:absolute;left:96px;top:270px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
 o.append(caption("모양은 셋 다 같아요. 대상.addEventListener(\"이름\", 함수)", 790, 2))
-W("three", o, "4파트까지 배운 세 이벤트를 모았어요. click은 버튼을 누를 때 불리고, 누른 버튼은 event.target이에요. input은 칸에 한 글자 칠 때마다 불리고, 지금 글자는 칸의 value예요. submit은 form을 보낼 때, 58의 검사를 통과한 뒤에 불려요. 함수 첫 줄에 preventDefault를 적어 페이지 이동을 막아요. 이름과 대상만 다르고 적는 모양은 셋 다 같아요.")
+W("three", o, "4파트까지 배운 세 이벤트를 모았어요. click은 버튼을 누를 때 불리고, 누른 버튼은 event.target이에요. input은 칸에 한 글자 칠 때마다 불리고, 지금 글자는 칸의 value예요. submit은 form을 보낼 때, HTML과 CSS 5강의 검사를 통과한 뒤에 불려요. 함수 첫 줄에 preventDefault를 적어 페이지 이동을 막아요. 이름과 대상만 다르고 적는 모양은 셋 다 같아요.")
 
 # =====================================================================================================================
 # Part 5: compare with what we know
@@ -1045,6 +1045,7 @@ o.append(hd.under(1, 0, '<button id="add" ', 'onclick="addOne()"', RED, 5))
 ed = jed("onclick", 96, hd.top + hd.h + 24, 28, maxw=980)
 o.append(ed.html())
 o.append(tag(96, ed.top + ed.h + 40, "두 번 누르면 2잔. 잘 돌아가요", GRAY, None, 26, lead=False))
+o.append(tag(96, ed.top + ed.h + 86, "봤으면 버튼에서 onclick=\"addOne()\"을 지우고 다음으로 가요", RED, 4, 26, lead=False))
 RS = [("화면과 동작을 나눠 고쳐요", "index.html은 화면, main.js는 동작. 버튼 글자를 고칠 때 JS를 건드리지 않아요"),
       ("버튼이 30개여도 한 번에 붙여요", "querySelectorAll과 for...of. onclick은 태그마다 적어야 해요"),
       ("동작을 찾을 곳이 한 군데예요", "무슨 일이 일어나는지 main.js만 보면 돼요")]
@@ -1054,12 +1055,12 @@ for k, (t1, t2) in enumerate(RS):
              + num(k + 1, GR, 40) + '<div style="display:flex;flex-direction:column;gap:8px">' + p(f"font-size:32px;font-weight:700;color:{INK};word-break:keep-all", e(t1))
              + p(f"font-size:25px;line-height:1.5;color:{SUB};word-break:keep-all", e(t2)) + '</div></div>')
 o.append(why("HTML은 화면, main.js는 동작: 한쪽을 고쳐도 다른 쪽은 그대로예요", 4))
-W("onclick", o, "버튼 태그에 onclick 속성을 적고 그 안에 함수를 부르는 코드를 적어도 동작해요. 옛 코드나 인터넷 예제에서 자주 보여요. 그런데 수업에서는 main.js에 addEventListener로 적어요. 74에서 파일을 나눈 이유와 같아요. index.html은 화면이고 main.js는 동작이라, 버튼 글자를 바꿀 때 JS를 건드리지 않아요. 버튼이 30개면 onclick은 30번 적어야 하지만 addEventListener는 for...of 한 번이면 돼요. 동작이 궁금하면 main.js 한 곳만 보면 돼요. onclick은 읽을 줄만 알면 돼요." + SHOT + PRET, ("p5", "앞에서 배운 것과 비교"))
+W("onclick", o, "버튼 태그에 onclick 속성을 적고 그 안에 함수를 부르는 코드를 적어도 동작해요. 옛 코드나 인터넷 예제에서 자주 보여요. 그런데 수업에서는 main.js에 addEventListener로 적어요. 8강에서 파일을 나눈 이유와 같아요. index.html은 화면이고 main.js는 동작이라, 버튼 글자를 바꿀 때 JS를 건드리지 않아요. 버튼이 30개면 onclick은 30번 적어야 하지만 addEventListener는 for...of 한 번이면 돼요. 동작이 궁금하면 main.js 한 곳만 보면 돼요. onclick은 읽을 줄만 알면 돼요. 다 봤으면 버튼에서 onclick을 지워요. 남겨 두면 다음 장부터 누를 때 함수가 한 번 더 불려서 화면과 다르게 나와요." + SHOT + PRET, ("p5", "앞에서 배운 것과 비교"))
 
-o = [sec("compare")] + head(P5, "69의 setTimeout, 58의 form, node와 나란히 보면")
-CMP = [("함수를 언제 불러요", ("69 setTimeout(함수, 2000)", "2초가 지나면"), ("75 addEventListener(\"click\", 함수)", "사람이 누르면")),
-       ("주문서는 누가 받아요", ("58 form action", "다른 페이지(서버)로 옮겨 가서"), ("75 submit + preventDefault", "이 페이지의 JS가 그 자리에서")),
-       ("프로그램은 언제 끝나요", ("66~72 node main.js", "마지막 줄까지 실행하면 끝"), ("75 브라우저의 main.js", "탭을 닫을 때까지 기다려요"))]
+o = [sec("compare")] + head(P5, "4강의 setTimeout, HTML과 CSS 5강의 form, node와 나란히 보면")
+CMP = [("함수를 언제 불러요", ("setTimeout(함수, 2000) · 4강", "2초가 지나면"), ("addEventListener(\"click\", 함수)", "사람이 누르면")),
+       ("주문서는 누가 받아요", ("form action · HTML과 CSS 5강", "다른 페이지(서버)로 옮겨 가서"), ("submit + preventDefault", "이 페이지의 JS가 그 자리에서")),
+       ("프로그램은 언제 끝나요", ("node main.js · 1강~7강", "마지막 줄과 맡겨 둔 setTimeout까지 하면 끝"), ("브라우저의 main.js", "탭을 닫을 때까지 기다려요"))]
 o.append(p(f"position:absolute;left:600px;top:200px;font-size:26px;font-weight:700;color:{GRAY}", "앞에서 배운 것"))
 o.append(p(f"position:absolute;left:1220px;top:200px;font-size:26px;font-weight:700;color:{FNC}", "오늘"))
 for k, (q, a, b) in enumerate(CMP):
@@ -1068,7 +1069,7 @@ for k, (q, a, b) in enumerate(CMP):
              + p(f"width:504px;font-size:32px;font-weight:700;color:{INK}", e(q))
              + '<div style="width:620px;display:flex;flex-direction:column;gap:10px">' + p(f"font-family:{MONO};font-size:25px;color:{SUB};white-space:nowrap", e(a[0])) + p(f"font-size:30px;color:{INK}", e(a[1])) + '</div>'
              + '<div style="flex:1;display:flex;flex-direction:column;gap:10px">' + p(f"font-family:{MONO};font-size:25px;color:{FNC};white-space:nowrap", e(b[0])) + p(f"font-size:30px;font-weight:700;color:{INK}", e(b[1])) + '</div></div>')
-W("compare", o, "오늘 배운 것을 앞에서 배운 것과 나란히 놓았어요. 69의 setTimeout은 함수를 맡겨 두면 시간이 지나서 불러 줬어요. addEventListener도 함수를 맡겨 두는 건 같고, 부르는 때가 사람이 누를 때예요. 58의 form은 보내면 다른 페이지로 옮겨 가서 그쪽이 받았어요. 오늘은 preventDefault로 이동을 막고 이 페이지의 JS가 받아요. 66부터 72까지 node main.js는 마지막 줄까지 실행하면 끝나고 터미널에 프롬프트가 다시 나왔어요. 브라우저의 main.js는 마지막 줄을 지나도 페이지가 살아 있어서, 맡겨 둔 함수를 부를 일이 생길 때까지 기다려요.")
+W("compare", o, "오늘 배운 것을 앞에서 배운 것과 나란히 놓았어요. 4강의 setTimeout은 함수를 맡겨 두면 시간이 지나서 불러 줬어요. addEventListener도 함수를 맡겨 두는 건 같고, 부르는 때가 사람이 누를 때예요. HTML과 CSS 5강의 form은 보내면 다른 페이지로 옮겨 가서 그쪽이 받았어요. 오늘은 preventDefault로 이동을 막고 이 페이지의 JS가 받아요. 1강부터 7강까지 node main.js는 할 일이 다 끝나면 터미널에 프롬프트가 다시 나왔어요. 보통은 마지막 줄이 끝이고, 4강의 setTimeout처럼 맡겨 둔 일이 있으면 그것까지 하고 끝나요. 브라우저의 main.js는 마지막 줄을 지나도 페이지가 살아 있어서, 맡겨 둔 함수를 부를 일이 생길 때까지 기다려요.")
 
 # =====================================================================================================================
 # Part 6: mistakes
@@ -1090,7 +1091,7 @@ FIX = Ed(96, ed.top + ed.h + 30, ed.w, ['addButton.addEventListener("click", add
 o.append(FIX.html())
 o.append(tag(96, FIX.top + FIX.h + 36, "고친 줄: 이름만 넘겨요", GR, 4, 26, lead=False))
 o.append(caption("addOne()은 지금 불러서 나온 값(undefined)을 넘겨요. 함수를 넘기려면 괄호를 빼요.", 950, 5))
-W("eparen", o, "가장 많이 하는 실수예요. 이름을 넘길 때 습관처럼 괄호를 붙였어요. addOne()은 지금 바로 함수를 부르라는 뜻이에요. 그래서 페이지를 열 때 한 번 불려서 벌써 1잔이에요. 그리고 함수가 돌려준 값을 addEventListener에 넘겨요. addOne은 return이 없으니 undefined를 돌려줘요. 브라우저는 undefined를 받고 아무것도 맡지 않아요. 오류도 안 나요. 그래서 눌러도 그대로예요. 69의 setTimeout에서 본 함정과 같아요. 괄호를 빼고 이름만 넘겨요." + SHOT + PRET, ("p6", "오류와 함정"))
+W("eparen", o, "가장 많이 하는 실수예요. 이름을 넘길 때 습관처럼 괄호를 붙였어요. addOne()은 지금 바로 함수를 부르라는 뜻이에요. 그래서 페이지를 열 때 한 번 불려서 벌써 1잔이에요. 그리고 함수가 돌려준 값을 addEventListener에 넘겨요. addOne은 return이 없으니 undefined를 돌려줘요. 브라우저는 undefined를 받고 아무것도 맡지 않아요. 오류도 안 나요. 그래서 눌러도 그대로예요. 4강의 setTimeout에서 본 함정과 같아요. 괄호를 빼고 이름만 넘겨요. 눌렀을 때 잔 수가 늘면 20쪽에서 적은 onclick이 버튼에 남아 있는지 봐요." + SHOT + PRET, ("p6", "오류와 함정"))
 
 o = [sec("enull")] + head(P6, "아이디 오타면 null에서 addEventListener를 찾다가 멈춰요")
 ed = jed("enull", 96, 200, 26, lh=1.4, extra=1400)
@@ -1099,10 +1100,10 @@ o.append(ed.ringw(1, 0, "const addButton = document.querySelector(", '"#ad"', RE
 o.append(tag(ed.end(0) + 30, ed.cy(0), "index.html에는 id=\"add\"", RED, 1, 26))
 cn = con(96, ed.top + ed.h + 30, 1728, crows("enull"), 26)
 o.append(addattr(cn.html(), rise(2)))
-o.append(tag(96, cn.top + cn.h + 36, "못 찾은 querySelector는 null을 돌려줘요(74). null에는 addEventListener가 없어요", SUB, 3, 28, lead=False))
+o.append(tag(96, cn.top + cn.h + 36, "못 찾은 querySelector는 null을 돌려줘요(8강). null에는 addEventListener가 없어요", SUB, 3, 28, lead=False))
 o.append(tag(96, cn.top + cn.h + 86, "script를 head에 둬도 같은 오류가 나요. 태그가 아직 없을 때 찾았기 때문이에요", GRAY, 3, 26, lead=False))
 o.append(caption("reading 뒤의 이름을 보고, 그 점 앞의 변수를 거슬러 올라가 확인해요.", 950, 4))
-W("enull", o, "아이디를 add 대신 ad로 잘못 적었어요. 74에서 배운 것처럼 querySelector는 맞는 태그를 못 찾으면 null을 돌려줘요. 오류는 그다음 줄에서 나요. null에서 addEventListener를 꺼내려다 Cannot read properties of null이라는 TypeError가 나고, 거기서 프로그램이 멈춰요. reading 뒤 괄호 안의 이름이 꺼내려던 것이에요. 오른쪽 main.js:5가 5번 줄이라는 뜻이에요. 그 줄의 점 앞에 있는 addButton이 왜 null인지 위로 올라가 찾아요. script 태그를 head에 둔 경우도 같은 오류가 나요. 74의 오류 장을 다시 봐요." + SHOT + PRET)
+W("enull", o, "아이디를 add 대신 ad로 잘못 적었어요. 8강에서 배운 것처럼 querySelector는 맞는 태그를 못 찾으면 null을 돌려줘요. 오류는 그다음 줄에서 나요. null에서 addEventListener를 꺼내려다 Cannot read properties of null이라는 TypeError가 나고, 거기서 프로그램이 멈춰요. reading 뒤 괄호 안의 이름이 꺼내려던 것이에요. 오른쪽 main.js:5가 5번 줄이라는 뜻이에요. 그 줄의 점 앞에 있는 addButton이 왜 null인지 위로 올라가 찾아요. script 태그를 head에 둔 경우도 같은 오류가 나요. 8강의 오류 장을 다시 봐요." + SHOT + PRET)
 
 o = [sec("ename")] + head(P6, "이벤트 이름이 틀려도 오류 없이 아무 일도 안 일어나요")
 ed = jed("ename", 96, 200, 30)
@@ -1125,6 +1126,7 @@ ed = jed("eprevent", 96, 200, 26, lh=1.4)
 o.append(ed.html())
 o.append(ed.ringw(1, 4, "  event.", "preventdefault", RED))
 o.append(tag(96, ed.top + ed.h + 46, "D는 대문자: preventDefault", GR, 1, 28, lead=False))
+o.append(tag(560, ed.top + ed.h + 46, "index.html은 16쪽 주문서로 바꾸고 해요", GRAY, None, 26, lead=False))
 cn = con(96, ed.top + ed.h + 96, 1100, crows("eprevent"), 24, row_attrs={0: rise(2)})
 o.append(cn.html())
 o.append(f'<div{fade(3)} style="position:absolute;left:{cn.left}px;top:{cn.top + CON_TAB}px;width:{cn.w}px;height:{cn.h - CON_TAB}px;background:#FFFFFF;border-radius:0 0 14px 14px"></div>')
@@ -1136,10 +1138,12 @@ o.append(f'<div{rise(4)} style="position:absolute;left:1240px;top:{br.y + br.h +
          + f'<div style="width:28px;height:28px;flex:none;border-radius:6px;background:#1A73E8;display:flex;align-items:center;justify-content:center;color:#FFFFFF;font-size:22px;font-weight:900">✓</div>'
          + p(f"font-size:26px;line-height:1.45;color:{INK};word-break:keep-all", "Console 톱니바퀴 → <b>Preserve log</b>를 켜면 넘어가도 줄이 남아요") + '</div>')
 o.append(caption("함수가 오류로 멈춰도 원래 하던 일은 해요. 막는 줄이 실행되지 않았으니까요.", 950, 5))
-W("eprevent", o, "preventDefault의 D를 소문자로 적었어요. 그런 함수는 없어서 TypeError가 나고 함수가 거기서 멈춰요. 문제는 막는 줄이 실행되지 못했다는 거예요. 그래서 브라우저는 원래 하던 대로 페이지를 옮겨요. 오류 줄은 찍히자마자 페이지가 새로 열리며 Console과 함께 지워져요. 눈으로는 그냥 페이지가 새로 열린 것처럼 보여요. 이럴 땐 Console 오른쪽 위 톱니바퀴를 눌러 Preserve log를 켜요. 페이지를 옮겨도 Console 줄이 남아서 오류를 읽을 수 있어요." + SHOT + PRET)
+W("eprevent", o, "preventDefault의 D를 소문자로 적었어요. index.html은 16쪽의 주문서로 바꾸고 해요. 그런 함수는 없어서 TypeError가 나고 함수가 거기서 멈춰요. 문제는 막는 줄이 실행되지 못했다는 거예요. 그래서 브라우저는 원래 하던 대로 페이지를 옮겨요. 오류 줄은 찍히자마자 페이지가 새로 열리며 Console과 함께 지워져요. 눈으로는 그냥 페이지가 새로 열린 것처럼 보여요. 이럴 땐 Console 오른쪽 위 톱니바퀴를 눌러 Preserve log를 켜요. 페이지를 옮겨도 Console 줄이 남아서 오류를 읽을 수 있어요." + SHOT + PRET)
 
 o = [sec("estring")] + head(P6, "칸의 value는 늘 글자라서, 1 + \"2\"가 12가 돼요")
-ed = jed("estring", 96, 200, 25, lh=1.45)
+hd = hed("estring", 96, 190, 20, lh=1.35, maxw=1000)
+o.append(hd.html())
+ed = jed("estring", 96, hd.top + hd.h + 14, 21, lh=1.34)
 o.append(ed.html())
 o.append(ed.under(1, 6, "  count = count + ", "moreInput.value", RED, 5))
 br = Br(1140, 200, 684, [("estring/load", ""), ("estring/c1", fade(2))], cw=380, ch=150)
@@ -1149,14 +1153,14 @@ o.append(cursor(2, bx, by))
 o.append(cursor_off(3))
 cn = con(1140, br.y + br.h + 24, 684, crows("estring"), 26, row_attrs={0: rise(2)})
 o.append(cn.html())
-FX = jed("estringfix", 96, ed.top + ed.h + 40, 25, a=7, b=7, attrs=rise(3))
+FX = jed("estringfix", 96, ed.top + ed.h + 14, 21, a=7, b=7, attrs=rise(3))
 o.append(FX.html())
 o.append(FX.under(3, 0, "  count = count + ", "Number(moreInput.value)", GR, 5))
 cn2 = con(1140, cn.top + cn.h + 24, 684, crows("estringfix"), 26)
 o.append(addattr(cn2.html(), rise(3)))
 o.append(tag(cn2.left + 400, cn2.cy(0), "고친 뒤: 3잔", GR, 3, 24, lead=False))
-o.append(caption("숫자 칸(type=\"number\")이어도 value는 글자예요. 67의 Number()로 바꿔서 더해요.", 950, 4))
-W("estring", o, "1잔이 있을 때 2잔을 더 담았더니 3잔이 아니라 12잔이 나왔어요. input 칸의 value는 숫자 칸이어도 늘 글자예요. Console에 typeof를 찍으면 string이에요. 67에서 숫자와 글자를 더하면 글자로 이어 붙인다고 배웠어요. 그래서 1과 글자 2가 이어져 12가 돼요. 오류가 없어서 알아채기 어려워요. 67의 Number로 글자를 숫자로 바꾼 뒤 더하면 3이 돼요. Console에서 12는 검은 글자, 3은 파란 숫자로 보이는 차이도 단서예요." + SHOT + PRET)
+o.append(caption("숫자 칸(type=\"number\")이어도 value는 글자예요. 2강의 Number()로 바꿔서 더해요.", 950, 4))
+W("estring", o, "index.html은 h1 아래를 화면의 다섯 줄로 바꾸고 해요. 1잔이 있을 때 2잔을 더 담았더니 3잔이 아니라 12잔이 나왔어요. input 칸의 value는 숫자 칸이어도 늘 글자예요. Console에 typeof를 찍으면 string이에요. 2강에서 숫자와 글자를 더하면 글자로 이어 붙인다고 배웠어요. 그래서 1과 글자 2가 이어져 12가 돼요. 오류가 없어서 알아채기 어려워요. 2강의 Number로 글자를 숫자로 바꾼 뒤 더하면 3이 돼요. Console에서 12는 검은 글자, 3은 파란 숫자로 보이는 차이도 단서예요." + SHOT + PRET)
 
 # =====================================================================================================================
 # Part 7: real situations
@@ -1164,58 +1168,66 @@ W("estring", o, "1잔이 있을 때 2잔을 더 담았더니 3잔이 아니라 1
 o = [sec("xcart")] + head(P7, "담기와 빼기가 되는 장바구니 합계")
 ed = jed("xcart", 96, 196, 21, a=7, lh=1.42)
 o.append(ed.html())
-o.append(p(f"position:absolute;left:{ed.left + 20}px;top:{ed.top + ed.h + 16}px;font-size:22px;color:{GRAY}", "1~6번 줄은 74와 같은 menus 배열이에요"))
-br = Br(1290, 196, 534, [("xcart/three", ""), ("xcart/undo", fade(5))], cw=300, ch=200)
+o.append(p(f"position:absolute;left:{ed.left + 20}px;top:{ed.top + ed.h + 16}px;font-size:22px;color:{GRAY}", "1~6번 줄은 8강과 같은 menus 배열이에요"))
+hd = hed("xcart", 1250, 196, 19, w=574)
+o.append(hd.html())
+br = Br(1250, hd.top + hd.h + 24, 574, [("xcart/three", ""), ("xcart/undo", fade(5))], cw=300, ch=195)
 o.append(br.html())
 ux, uy = br.at("xcart", "마지막 빼기")
 o.append(cursor(5, ux, uy))
 o.append(cursor_off(6))
-o.append(ed.lsp(1, 13, 1, bar=TGC))
+o.append(ed.lsp(1, 13, 2, bar=TGC))
 o.append(ed.lsp(2, 6, 1, bar=GR))
 o.append(ed.lsp(3, 4, 6, bar=FNC))
 o.append(ed.lsp(4, 19, 4, bar=RED))
 o.append(lspot_off(6))
-LB = [(1, "누른 버튼 글자로 71의 find", TGC), (2, "71의 reduce로 합계", GR), (3, "화면 다시 그리기는 함수 하나로", FNC), (4, "70의 pop으로 마지막 빼기", RED)]
-for k, (o_, t_, c_) in enumerate(LB):
-    o.append(tag(1290, br.y + br.h + 50 + k * 70, t_, c_, o_, 26, lead=False, w=534))
-o.append(tag(1290, br.y + br.h + 330, "14800원에서 빼기를 누르면 10000원", RED, 5, 24, lead=False, w=534))
-W("xcart", o, "메뉴 버튼으로 담고, 마지막 빼기로 빼는 장바구니예요. 메뉴 데이터는 74와 같은 menus 배열이에요. 담기 버튼 셋은 class가 add라서 querySelectorAll과 for...of로 같은 함수를 붙였어요. 함수 안에서는 누른 버튼의 글자로 71의 find를 써서 menus에서 그 메뉴 객체를 찾아 cart에 push해요. 화면을 다시 그리는 일은 render 함수 하나에 모았어요. 이름은 map과 join으로, 합계는 71의 reduce로 구해요. 빼기 버튼은 70의 pop으로 마지막 메뉴를 빼고 render를 불러요. 아메리카노, 모카, 녹차를 담으면 14800원, 빼기를 누르면 10000원이에요." + SHOT + PRET, ("p7", "실제 상황"))
+# labels on the dark editor use a lighter shade of each idea's color, so they stay readable
+o.append(tag(ed.end(14) + 24, ed.cy(14), "↑ 누른 버튼 글자로 6강의 find", "#B9A6F2", 1, 22, lead=False))
+o.append(tag(ed.end(6) + 24, ed.cy(6), "6강의 reduce로 합계", "#6CCB8F", 2, 22))
+o.append(tag(ed.end(4) + 24, ed.cy(4), "화면 다시 그리기는 함수 하나로", "#E5A84B", 3, 22))
+o.append(tag(ed.end(20) + 24, ed.cy(20), "5강의 pop으로 마지막 빼기", "#F0908C", 4, 22))
+o.append(tag(1250, br.y + br.h + 40, "14800원에서 빼기를 누르면 10000원", RED, 5, 24, lead=False, w=574))
+W("xcart", o, "메뉴 버튼으로 담고, 마지막 빼기로 빼는 장바구니예요. 메뉴 데이터는 8강과 같은 menus 배열이에요. index.html에는 담기 버튼 셋과 id가 undo인 빼기 버튼, 담은 메뉴를 적을 items, 합계를 적을 total을 뒀어요. 담기 버튼 셋은 class가 add라서 querySelectorAll과 for...of로 같은 함수를 붙였어요. 함수 안에서는 누른 버튼의 글자로 6강의 find를 써서 menus에서 그 메뉴 객체를 찾아 cart에 push해요. 화면을 다시 그리는 일은 render 함수 하나에 모았어요. 이름은 map과 join으로, 합계는 6강의 reduce로 구해요. 빼기 버튼은 5강의 pop으로 마지막 메뉴를 빼고 render를 불러요. 아메리카노, 모카, 녹차를 담으면 14800원, 빼기를 누르면 10000원이에요. index.html과 main.js에 그대로 옮길 코드는 교안 실습 8에 있어요." + SHOT + PRET, ("p7", "실제 상황"))
 
-o = [sec("xorder")] + head(P7, "58 주문서를 페이지 이동 없이 받아 목록에 쌓아요")
+o = [sec("xorder")] + head(P7, "HTML과 CSS 5강의 주문서를 페이지 이동 없이 받아 목록에 쌓아요")
 ed = jed("xorder", 96, 196, 23, a=7, lh=1.45)
 o.append(ed.html())
-o.append(p(f"position:absolute;left:{ed.left + 20}px;top:{ed.top + ed.h + 16}px;font-size:22px;color:{GRAY}", "1~6번 줄은 74와 같은 menus 배열이에요"))
+o.append(p(f"position:absolute;left:{ed.left + 20}px;top:{ed.top + ed.h + 16}px;font-size:22px;color:{GRAY}", "1~6번 줄은 8강과 같은 menus 배열이에요"))
+k_ol = next(k for k, l in enumerate(html_lines("xorder")) if 'id="orders"' in l)
+hd = hed("xorder", 96, ed.top + ed.h + 64, 21, a=k_ol, b=k_ol + 2, w=ed.w)
+o.append(hd.html())
+o.append(tag(hd.end(1) + 24, hd.cy(1), "4파트 주문서 HTML에 이 줄을 더해요", "#6CCB8F", None, 22))
 br = Br(1220, 196, 604, [("xorder/one", ""), ("xorder/two", fade(4))], cw=360, ch=230)
 o.append(br.html())
 o.append(ed.lsp(1, 7, 1, bar=FNC))
 o.append(ed.lsp(2, 9, 1, bar=RED))
 o.append(ed.lsp(3, 10, 3, bar=GR))
 o.append(lspot_off(5))
-LB = [(1, "4파트의 preventDefault", FNC), (2, "6파트의 Number()", RED), (3, "74의 createElement와 append", GR), (4, "녹차 1잔을 더 보내면 한 줄 더", INK)]
+LB = [(1, "4파트의 preventDefault", FNC), (2, "6파트의 Number()", RED), (3, "8강의 createElement와 append", GR), (4, "녹차 1잔을 더 보내면 한 줄 더", INK)]
 for k, (o_, t_, c_) in enumerate(LB):
     o.append(tag(1220, br.y + br.h + 50 + k * 70, t_, c_, o_, 26, lead=False, w=604))
-W("xorder", o, "4파트의 주문서를 완성해요. submit 함수 첫 줄에서 preventDefault로 페이지 이동을 막아요. 고른 메뉴 이름으로 menus에서 메뉴 객체를 찾고, 잔 수는 Number로 숫자로 바꿔요. 6파트에서 본 12잔 함정을 피하는 거예요. 74의 createElement로 li를 만들어 메뉴, 잔 수, 금액을 적고 append로 ol 끝에 붙여요. 그래서 주문할 때마다 목록이 한 줄씩 쌓여요. 모카 2잔, 녹차 1잔을 차례로 보냈어요. 주소는 끝까지 그대로예요." + SHOT + PRET)
+W("xorder", o, "4파트의 주문서를 완성해요. index.html에는 주문을 쌓을 ol을 한 줄 더하고 id를 orders로 붙였어요. submit 함수 첫 줄에서 preventDefault로 페이지 이동을 막아요. 고른 메뉴 이름으로 menus에서 메뉴 객체를 찾고, 잔 수는 Number로 숫자로 바꿔요. 6파트에서 본 12잔 함정을 피하는 거예요. 8강의 createElement로 li를 만들어 메뉴, 잔 수, 금액을 적고 append로 ol 끝에 붙여요. 그래서 주문할 때마다 목록이 한 줄씩 쌓여요. 모카 2잔, 녹차 1잔을 차례로 보냈어요. 주소는 끝까지 그대로예요." + SHOT + PRET)
 
 o = [sec("xsearch")] + head(P7, "검색 칸에 칠 때마다 메뉴를 걸러 보여 줘요")
 ed = jed("xsearch", 96, 196, 22, a=7, lh=1.34)
 o.append(ed.html())
-o.append(p(f"position:absolute;left:{ed.left + 20}px;top:{ed.top + ed.h + 16}px;font-size:22px;color:{GRAY}", "1~6번 줄은 74와 같은 menus 배열이에요"))
+o.append(p(f"position:absolute;left:{ed.left + 20}px;top:{ed.top + ed.h + 16}px;font-size:22px;color:{GRAY}", "1~6번 줄은 8강과 같은 menus 배열이고, index.html은 실습 9에 있어요"))
 br = Br(1260, 196, 564, [("xsearch/load", ""), ("xsearch/ra", fade(3)), ("xsearch/ka", fade(4))], cw=320, ch=250)
 o.append(br.html())
 o.append(ed.lsp(1, 5, 1, bar=GRAY))
 o.append(ed.lsp(2, 17, 4, bar=EVC))
 o.append(ed.lsp(3, 22, 1, bar=GR))
 o.append(lspot_off(5))
-LB = [(1, '목록 비우기: textContent = ""', GRAY), (2, "칠 때마다 70의 filter와 66의 includes", EVC), (3, "열 때 한 번은 메뉴 넷 모두", GR), (4, "라떼는 74의 .soldout으로 줄 긋기", PUR)]
+LB = [(1, '목록 비우기: textContent = ""', GRAY), (2, "칠 때마다 5강의 filter와 1강의 includes", EVC), (3, "열 때 한 번은 메뉴 넷 모두", GR), (4, "라떼는 8강의 .soldout으로 줄 긋기", PUR)]
 for k, (o_, t_, c_) in enumerate(LB):
     o.append(tag(1260, br.y + br.h + 50 + k * 70, t_, c_, o_, 26, lead=False, w=564))
-W("xsearch", o, "검색 칸에 글자를 칠 때마다 메뉴판을 걸러 보여 줘요. show 함수는 받은 메뉴 배열로 목록을 그려요. 먼저 ul의 textContent를 빈 글자로 바꿔 안의 li를 모두 지우고, 74처럼 li를 만들어 붙여요. 품절이면 74의 soldout class를 붙여 줄을 그어요. 검색 칸에는 input 이벤트를 붙였어요. 칠 때마다 value를 꺼내 70의 filter와 66의 includes로 이름에 그 글자가 든 메뉴만 골라 show에 넘겨요. 페이지를 열 때는 맨 아래 줄이 한 번 실행돼서 메뉴 넷이 다 보여요. 라를 치면 라떼, 카를 치면 아메리카노와 모카가 남아요." + SHOT + PRET)
+W("xsearch", o, "검색 칸에 글자를 칠 때마다 메뉴판을 걸러 보여 줘요. index.html은 실습 9의 네 줄로 바꾸고 해요. show 함수는 받은 메뉴 배열로 목록을 그려요. 먼저 ul의 textContent를 빈 글자로 바꿔 안의 li를 모두 지우고, 8강처럼 li를 만들어 붙여요. 품절이면 8강의 soldout class를 붙여 줄을 그어요. 검색 칸에는 input 이벤트를 붙였어요. 칠 때마다 value를 꺼내 5강의 filter와 1강의 includes로 이름에 그 글자가 든 메뉴만 골라 show에 넘겨요. 페이지를 열 때는 맨 아래 줄이 한 번 실행돼서 메뉴 넷이 다 보여요. 라를 치면 라떼, 카를 치면 아메리카노와 모카가 남아요. 한글은 글자를 만드는 중에도 input이 불려요. ㄹ만 친 순간에는 이름에 ㄹ이 든 메뉴가 없어서 목록이 비고 0개가 됐다가, 라가 되면 라떼가 나와요. 고장이 아니에요." + SHOT + PRET)
 
 # =====================================================================================================================
 # end
 # =====================================================================================================================
 o = [sec("trouble")] + head("막힐 때", "이렇게 나오면 여기를 봐요", RED)
-TR = [("눌러도 아무 일이 없어요", "이벤트 이름 오타 (onclick, Click)", '"click" "input" "submit" 소문자로'),
+TR = [("눌러도 아무 일이 없어요", "이벤트 이름 오타, 지워진 script 줄", '"click" 소문자로, body 끝의 script 줄'),
       ("열자마자 한 번 실행되고 끝나요", "함수 이름 뒤에 괄호를 붙였어요", "addEventListener(\"click\", addOne)"),
       ("Cannot read properties of null", "querySelector가 못 찾았어요", "id 철자, script가 body 맨 끝인지"),
       ("페이지가 새로 열리고 값이 사라져요", "submit에 preventDefault가 없어요", "함수 첫 줄에 event.preventDefault()"),
@@ -1234,7 +1246,7 @@ for k, (a, b, c) in enumerate(TR):
                  + p(f"width:550px;box-sizing:border-box;padding-right:24px;font-size:26px;line-height:1.4;color:{SUB};word-break:keep-all", e(b))
                  + p(f"flex:1;font-family:{SANS if re.search("[가-힣]", c) else MONO};font-size:{26 if re.search("[가-힣]", c) else 24}px;line-height:1.4;font-weight:700;color:{GR}", e(c)) + '</div>')
 o.append(f'<div{STAGGER(1, 60)} style="position:absolute;left:96px;top:244px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-W("trouble", o, "막혔을 때 보는 표예요. 눌러도 아무 일이 없으면 이벤트 이름 철자부터 봐요. 열자마자 한 번 실행되고 끝나면 함수 이름 뒤에 괄호가 있는지 봐요. Cannot read properties of null은 querySelector가 태그를 못 찾은 거예요. 페이지가 새로 열리면 preventDefault를 빼먹은 거예요. 오류가 보였다 사라지면 Preserve log를 켜요. 숫자 더하기가 이상하면 value를 Number로 바꿔요.", ("end", "정리"))
+W("trouble", o, "막혔을 때 보는 표예요. 눌러도 아무 일이 없으면 이벤트 이름 철자부터 봐요. 철자가 맞으면 index.html의 body 끝에 script 줄이 남아 있는지, main.js를 저장했는지 봐요. 열자마자 한 번 실행되고 끝나면 함수 이름 뒤에 괄호가 있는지 봐요. Cannot read properties of null은 querySelector가 태그를 못 찾은 거예요. 페이지가 새로 열리면 preventDefault를 빼먹은 거예요. 오류가 보였다 사라지면 Preserve log를 켜요. 숫자 더하기가 이상하면 value를 Number로 바꿔요.", ("end", "정리"))
 
 o = [sec("recap")] + head("정리", "이럴 때 이걸 써요")
 RC = [("누를 때 할 일을 맡기기", "addEventListener", 'button.addEventListener("click", () => { … });', FNC),
@@ -1252,8 +1264,8 @@ for k, (when, what, code, c) in enumerate(RC):
 o.append(f'<div{STAGGER(1, 70)} style="position:absolute;left:96px;top:200px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
 o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:830px;width:1728px;height:110px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:28px;padding:0 36px">'
          + p(f"font-size:28px;font-weight:700;color:{JSC};white-space:nowrap", "다음 챕터")
-         + p(f"font-size:28px;line-height:1.45;color:{INK}", "76 예외 처리: 오늘 본 TypeError 같은 오류를 try와 catch로 잡아서 프로그램이 멈추지 않게 해요.") + '</div>')
-W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 누를 때 할 일은 addEventListener로 맡겨요. 함수 이름으로 맡길 땐 괄호를 빼요. 무엇이 눌렸는지는 event.target, 여러 버튼은 querySelectorAll과 for...of예요. 칸에 칠 때마다는 input 이벤트와 value, 주문서는 submit과 preventDefault예요. 다음 76에서는 오늘 여러 번 본 TypeError 같은 오류를 try와 catch로 잡아서, 오류가 나도 프로그램이 멈추지 않게 하는 법을 배워요.")
+         + p(f"font-size:28px;line-height:1.45;color:{INK}", "10강 예외 처리: 오늘 본 TypeError 같은 오류를 try와 catch로 잡아서 프로그램이 멈추지 않게 해요.") + '</div>')
+W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 누를 때 할 일은 addEventListener로 맡겨요. 함수 이름으로 맡길 땐 괄호를 빼요. 무엇이 눌렸는지는 event.target, 여러 버튼은 querySelectorAll과 for...of예요. 칸에 칠 때마다는 input 이벤트와 value, 주문서는 submit과 preventDefault예요. 다음 10강에서는 오늘 여러 번 본 TypeError 같은 오류를 try와 catch로 잡아서, 오류가 나도 프로그램이 멈추지 않게 하는 법을 배워요.")
 
 o = [sec("cheatsheet", bg="#FFFFFF")] + head("한 장 요약", "이벤트에서 자주 쓰는 줄")
 CA = [("맡기기", 'el.addEventListener("click", () => { … });'), ("이름으로", 'el.addEventListener("click", addOne);'), ("이벤트 객체", "(event) => { … }"),
@@ -1305,8 +1317,8 @@ for i, (ic, c, h, a, b) in enumerate(PARTS):
              f'<p style="flex:1;font-size:38px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:28px;color:{GRAY}">{rng}</p></div>')
 t.append(f'<p style="position:absolute;left:{96 + 884}px;top:{220 + 3 * 160 + 50}px;font-size:28px;color:{SUB}">{page.get("setup", 0)}쪽은 실습 준비, {page.get("trouble", 0)}–{page.get("cheatsheet", 0)}쪽은 막힐 때와 정리예요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("1파트에서 누르면 실행되는 함수를 맡기는 법과 실행 순서를 봐요. 2파트는 잔 수 카운터를 완성하고, 3파트는 브라우저가 넣어 주는 이벤트 객체와 event.target이에요. 4파트는 칸에 치는 input과 주문서를 보내는 submit, preventDefault예요. 5파트에서 HTML의 onclick, 69의 setTimeout, 58의 form과 비교하고, 6파트는 자주 나는 실수, 7파트는 장바구니, 주문서, 메뉴 검색이에요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-04T09:00:00Z"}, "lists": "js", "title": "JS 10: 이벤트로 버튼에 반응하기", "order": ORDER, "sections": SECTIONS,
+    f.write("\n".join(t) + "\n<aside>" + e("1파트에서 누르면 실행되는 함수를 맡기는 법과 실행 순서를 봐요. 2파트는 잔 수 카운터를 완성하고, 3파트는 브라우저가 넣어 주는 이벤트 객체와 event.target이에요. 4파트는 칸에 치는 input과 주문서를 보내는 submit, preventDefault예요. 5파트에서 HTML의 onclick, 4강의 setTimeout, HTML과 CSS 5강의 form과 비교하고, 6파트는 자주 나는 실수, 7파트는 장바구니, 주문서, 메뉴 검색이에요.") + "</aside>\n</section>\n")
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-04T09:00:00Z"}, "lists": "js", "title": "이벤트 처리", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

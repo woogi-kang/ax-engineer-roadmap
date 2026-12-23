@@ -3,12 +3,14 @@
 Flow (CLAUDE.md 챕터 설계 틀): why (a cloned project fails) -> big picture (python, packages, .venv, uv)
 -> install -> smallest example (uv init, uv run) -> one part at a time (add, tree, remove, sync, Jupyter)
 -> compare with the old way -> errors -> three real situations -> summary.
-Jupyter setup must stay on pages 25-27: chapters 10 and 12-26 cite "09 · 25–27쪽".
+Jupyter setup must stay on pages 25-27: chapters 10 and 12-26 cite "10강 · 25–27쪽".
 
 Design (Stageshow rules moved to HTML slides, tools/DESIGN.md): one hero per slide, terms labelled on the
 picture with leader lines instead of side cards, lists drawn as hairline rows instead of bordered cards,
 terminals sized to their lines, values that move between places fly there.
 Terminal output comes from tools/demo.sh (uv 0.11.32, Python 3.14.6); paths are rewritten to /home/kim, /home/lee.
+Projects are made with `uv init --no-package`: from uv 0.12 a bare `uv init` makes src/ instead of main.py.
+The two init messages on the trouble slide come from uv 0.14.0 (demo.sh with UV_NEW=...), the uv students install now.
 Usage (in 09-python-uv): python3 tools/gen.py slides
 """
 import html, json, os, sys
@@ -133,6 +135,14 @@ def lead(order, label_x, label_y, tx, ty, text, color, w=520, size=28, align="le
     lab = p(f"position:absolute;left:{left:.0f}px;top:{label_y - size * 0.75:.0f}px;width:{w}px;font-size:{size}px;font-weight:{weight};line-height:1.5;"
             f"text-align:{align};color:{color}", text, bi("fade", order))
     return [svg, lab]
+
+
+def why(text, order=None):
+    """One-line "왜 이렇게 쓰나요?" box, bottom-left on every deck (CLAUDE.md 2-3)."""
+    at = bi("rise", order) if order else ""
+    return (f'<div id="why"{at} style="position:absolute;left:96px;top:976px;max-width:1480px;height:60px;box-sizing:border-box;display:flex;flex-direction:row;align-items:center;gap:18px;padding:0 26px;border-radius:12px;background:#EAF6FA;border:2px solid #A9D7E6">'
+            + p(f"flex:none;font-size:24px;font-weight:900;color:{TEAL};white-space:nowrap", "왜 이렇게 쓰나요?")
+            + p(f"font-size:24px;line-height:1.3;color:{INK};white-space:nowrap", text) + '</div>')
 
 
 def tag(text, color, left, top, attrs=""):
@@ -284,10 +294,10 @@ C1, C2, C3, C4, C5, C6, C7, C8, C9, C10 = RED, BL, TEAL, BL, NAVY, PUR, JP, OR, 
 # =====================================================================================
 o = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center">',
      p("position:absolute;left:128px;top:300px;width:820px;font-size:28px;font-weight:700;color:#7FD6DC", "풀스택 AI/AX 엔지니어 · 보충 학습 자료"),
-     f'<h1{SLAM(1)} style="position:absolute;left:128px;top:356px;width:820px;font-size:104px;font-weight:900;line-height:1.12;color:#F6F5F1">uv로<br>파이썬 시작하기</h1>',
+     f'<h1{SLAM(1)} style="position:absolute;left:128px;top:356px;width:820px;font-size:104px;font-weight:900;line-height:1.12;color:#F6F5F1">파이썬 개발 환경<br>만들기 (uv)</h1>',
      p("position:absolute;left:128px;top:620px;width:820px;font-size:38px;line-height:1.45;color:#BFC6D4", "프로젝트를 만들고, 패키지를 넣고,<br>다른 컴퓨터에서 그대로 받기")]
 o.append(f'<div id="cov-code" style="position:absolute;left:1010px;top:240px;width:1000px;height:900px;background:#11151C;border-radius:24px;padding:44px 48px;display:flex;flex-direction:column;font-family:{MONO}">')
-for k, l in [("$", "$ uv init hello-uv"), ("o", "Initialized project `hello-uv`"), ("$", "$ cd hello-uv"), ("$", "$ uv add fastapi"), ("o", "Installed 11 packages in 5ms"),
+for k, l in [("$", "$ uv init --no-package hello-uv"), ("o", "Initialized project `hello-uv`"), ("$", "$ cd hello-uv"), ("$", "$ uv add fastapi"), ("o", "Installed 11 packages in 5ms"),
              ("$", "$ uv run main.py"), ("H", "fastapi 버전: 0.162.2"), ("$", "$ uv sync"), ("o", "Resolved 12 packages in 1ms")]:
     col = {"$": "#F2C46D", "o": "#9AA3B2", "H": "#FFE7A8"}[k]
     o.append(p(f"font-size:32px;line-height:64px;height:64px;white-space:pre;font-weight:{700 if k != 'o' else 400};color:{col}", e(l)))
@@ -415,13 +425,15 @@ W("install", o, "uv 설치는 컴퓨터마다 한 번만 해요. Mac은 터미�
 # 4. uv init, uv run (smallest example)
 # =====================================================================================
 o = [sec("init")] + head(EB4, "uv init으로 프로젝트를 만들어요", C4)
-t = Term([("$", "cd ~"), ("$", "uv init hello-uv"), ("o", "Downloading cpython-3.14.6-linux-x86_64-gnu"), ("o", "  (download) (34.3MiB)"), ("o", " Downloaded cpython-3.14.6-linux-x86_64-gnu"),
+t = Term([("$", "cd ~"), ("$", "uv init --no-package hello-uv"), ("o", "Downloading cpython-3.14.6-linux-x86_64-gnu"), ("o", "  (download) (34.3MiB)"), ("o", " Downloaded cpython-3.14.6-linux-x86_64-gnu"),
           ("g", "Initialized project `hello-uv`"), ("g", "  at `/home/kim/hello-uv`"), ("$", "cd hello-uv"), ("$", "ls -a")], 96, 220, 880, size=28, lh=54)
 o += t.parts
 ff, rows, fh = folder(FILES0, 1020, 220, 804, pop=FILES0, build_new=1, rh=82)
 o += ff
+o.append(note("← 꼭 붙여요", t.tx(32) + 8, t.ly(1) - 20, 260, "#7FD6DC", 26, attrs=bi("fade", 1), weight=700))
 o.append(note("← 파이썬이 없어서 받았어요", t.tx(23), t.ly(3) - 20, 410, "#7FD6DC", 26, attrs=bi("fade", 2), weight=700))
-W("init", o, "uv init 뒤에 적은 이름으로 프로젝트 폴더가 생겨요. 수업 저장소 hello-git 안이 아니라 홈 폴더에서 시작해요. 컴퓨터에 파이썬이 없어서 uv가 3.14.6을 받았어요. 파이썬이 이미 있는 컴퓨터는 Downloading 줄이 없고 있던 버전을 써요. uv init은 git init까지 해 줘서 .git도 생겨요. 출력은 tools/demo.sh로 실제로 실행한 결과이고, 긴 줄은 화면 폭에 맞춰 두 줄로 나눴으며 ls -a 출력은 오른쪽 그림과 같아서 뺐어요.",
+o.append(why("--no-package를 빼면 main.py 대신 src 폴더가 생겨서 uv run main.py가 멈춰요.", 3))
+W("init", o, "uv init --no-package 뒤에 적은 이름으로 프로젝트 폴더가 생겨요. --no-package는 main.py 하나로 시작하는 연습용 프로젝트를 만들라는 옵션이에요. uv 0.12부터는 이 옵션 없이 치면 main.py 대신 src 폴더가 생겨서, 다음 장의 uv run main.py가 Failed to spawn 오류로 멈춰요(30쪽). 그래서 수업에서는 늘 --no-package를 붙여요. 수업 저장소 hello-git 안이 아니라 홈 폴더에서 시작해요. 컴퓨터에 파이썬이 없어서 uv가 3.14.6을 받았어요. 파이썬이 이미 있는 컴퓨터는 Downloading 줄이 없고 있던 버전을 써요. uv init은 git init까지 해 줘서 .git도 생겨요. 출력은 tools/demo.sh로 실제로 실행한 결과이고, 긴 줄은 화면 폭에 맞춰 두 줄로 나눴으며 ls -a 출력은 오른쪽 그림과 같아서 뺐어요.",
   ("init", "프로젝트 만들고 실행하기"))
 
 o = [sec("init-files")] + head(EB4, "pyproject.toml은 프로젝트 설명서예요", C4)
@@ -480,17 +492,17 @@ for k in (1, 3, 5):
     o.append(box(2, t.tx(0) - 8, t.lt(k) + 8, 10 * 27 * CW + 16, t.lh - 16, GR, width=4))
 o.append(note("켜면 프롬프트 앞에 (hello-uv)가 붙어요.", 1000, t.y + t.h + 24, 824, GR, 28, attrs=bi("fade", 2), weight=700))
 o.append(caption("켜는 걸 잊어도 uv run은 늘 동작해요. 수업 실습은 uv run으로 적어요.", 900, attrs=bi("fade", 3)))
-W("act", o, "uv가 만든 .venv도 예전 방식과 같은 가상환경이라 activate로 직접 켤 수 있어요. 켜면 프롬프트 앞에 프로젝트 이름 (hello-uv)가 붙어요. which python으로 보면 .venv 안의 python을 쓰고 있어요. 켠 상태에서는 uv run 없이 python main.py로 실행해도 돼요. Windows Git Bash는 bin 대신 Scripts 폴더예요. PowerShell에서 스크립트 실행이 막혔다는 오류가 나면 Git Bash에서 쳐요. 다 쓰면 deactivate로 꺼요. 출력은 tools/demo.sh로 실제로 실행한 결과이고, 폴더 주소는 01처럼 /home/kim으로 바꿨어요.")
+W("act", o, "uv가 만든 .venv도 예전 방식과 같은 가상환경이라 activate로 직접 켤 수 있어요. 켜면 프롬프트 앞에 프로젝트 이름 (hello-uv)가 붙어요. which python으로 보면 .venv 안의 python을 쓰고 있어요. 켠 상태에서는 uv run 없이 python main.py로 실행해도 돼요. Windows Git Bash는 bin 대신 Scripts 폴더예요. PowerShell에서 스크립트 실행이 막혔다는 오류가 나면 Git Bash에서 쳐요. 다 쓰면 deactivate로 꺼요. 출력은 tools/demo.sh로 실제로 실행한 결과이고, 폴더 주소는 1강처럼 /home/kim으로 바꿨어요.")
 
 o = [sec("pyver")] + head(EB4, "파이썬 버전은 .python-version이 정해요", C4)
-t = Term([("$", "cd ~"), ("$", "uv init --python 3.13 hello-313"), ("o", "Initialized project `hello-313` at `/home/kim/hello-313`"), ("$", "cd hello-313"),
+t = Term([("$", "cd ~"), ("$", "uv init --no-package --python 3.13 hello-313"), ("o", "Initialized project `hello-313` at `/home/kim/hello-313`"), ("$", "cd hello-313"),
           ("$", "cat .python-version"), ("H", "3.13"), ("$", "uv run python --version"), ("o", "Downloading cpython-3.13.14-linux-x86_64-gnu (download) (33.2MiB)"),
           ("o", " Downloaded cpython-3.13.14-linux-x86_64-gnu (download)"), ("o", "Using CPython 3.13.14"), ("o", "Creating virtual environment at: .venv"), ("H", "Python 3.13.14")],
          96, 220, 1728, size=27, lh=50)
 o += t.parts
-o += lead(1, 1300, t.ly(1), t.tx(34) + 16, t.ly(1), "버전을 정해서 만들어요", C4, w=500)
+o += lead(1, 1300, t.ly(1), t.tx(47) + 16, t.ly(1), "버전을 정해서 만들어요", C4, w=500)
 o += lead(2, 1300, t.ly(4) + 4, t.tx(66) + 16, t.ly(7), "없는 버전은 uv가 받아요", C4, w=500)
-W("pyver", o, "보기만 해도 되는 장이에요. 수업 프로젝트는 uv init 이름으로 만들면 돼요. 회사나 강의에서 파이썬 버전을 정해 줄 때 --python 버전을 붙여요. 이 컴퓨터에 3.13이 없어서 uv가 받아 왔어요. 폴더마다 버전이 달라도 그 폴더에서 uv run을 치면 그 폴더의 버전으로 실행돼요. 출력은 tools/demo.sh로 실제로 실행한 결과예요.")
+W("pyver", o, "보기만 해도 되는 장이에요. 수업 프로젝트는 uv init --no-package 이름으로 만들면 돼요. 회사나 강의에서 파이썬 버전을 정해 줄 때 --python 버전을 더 붙여요. 이 컴퓨터에 3.13이 없어서 uv가 받아 왔어요. 폴더마다 버전이 달라도 그 폴더에서 uv run을 치면 그 폴더의 버전으로 실행돼요. 출력은 tools/demo.sh로 실제로 실행한 결과예요.")
 
 # =====================================================================================
 # 5. uv add, uv tree, uv remove
@@ -519,7 +531,7 @@ o.append(f'<svg{WIPE(2)} viewBox="0 0 1920 1080" style="position:absolute;left:0
 o += lead(2, 1060, (t.lt(4) + t.lt(10)) / 2, bx_ + 22, (t.lt(4) + t.lt(10)) / 2, "fastapi가 쓰는 패키지 6개", C5, w=700, dot=False)
 o.append(note("그 아래 단계에서 4개가 더 들어와서 모두 11개예요.", 1060, (t.lt(4) + t.lt(10)) / 2 + 40, 764, SUB, 28, attrs=bi("fade", 2)))
 o.append(caption("pyproject.toml에는 내가 고른 fastapi 하나만 적혀요. 뺄 때는 따라온 것까지 함께 빠져요.", 920, attrs=bi("fade", 3)))
-W("tree", o, "uv tree는 어떤 패키지가 어떤 패키지 때문에 들어왔는지 나무 모양으로 보여 줘요. 01에서 본 폴더 지도와 같은 모양이에요. --depth 2는 두 단계까지만 보여 달라는 뜻이에요. fastapi가 바로 쓰는 패키지가 여섯 개이고, 그 아래 단계에서 pydantic-core, anyio, idna, annotated-types 네 개가 더 들어와요. fastapi는 데이터 검사를 pydantic에, 웹 요청 처리를 starlette에 맡겨요. 출력은 tools/demo.sh로 실제로 실행한 결과예요.")
+W("tree", o, "uv tree는 어떤 패키지가 어떤 패키지 때문에 들어왔는지 나무 모양으로 보여 줘요. 1강에서 본 폴더 지도와 같은 모양이에요. --depth 2는 두 단계까지만 보여 달라는 뜻이에요. fastapi가 바로 쓰는 패키지가 여섯 개이고, 그 아래 단계에서 pydantic-core, anyio, idna, annotated-types 네 개가 더 들어와요. fastapi는 데이터 검사를 pydantic에, 웹 요청 처리를 starlette에 맡겨요. 출력은 tools/demo.sh로 실제로 실행한 결과예요.")
 
 o = [sec("use")] + head(EB5, "넣은 패키지를 코드에서 불러와요", C5)
 cc, ys, chh = code_card("c-main", "main.py", MAIN_REQ, 96, 220, 1100, BL, 40, lh=68)
@@ -596,7 +608,7 @@ o.append(p(f"position:absolute;left:1336px;top:590px;width:460px;font-family:{MO
 o.append(note("파이썬 받기, .venv 만들기, 패키지 11개 설치", 1336, 640, 460, SUB, 26, attrs=bi("fade", 3)))
 o.append(note(".venv는 올라가지 않아요", 128, 590, 460, GRAY, 26))
 o.append(caption("uv.lock에 적힌 버전 그대로 설치돼서 kim과 lee의 환경이 같아져요.", 800, attrs=bi("fade", 4)))
-W("sync-flow", o, "lee는 uv sync 한 번으로 kim과 같은 .venv를 만들어요. 06의 팀 레포처럼 kim이 프로젝트를 GitHub에 올리고 lee가 clone했어요. GitHub에는 .venv가 없으니 lee 컴퓨터에도 없어요. uv sync가 .python-version의 파이썬을 받고, .venv를 만들고, uv.lock에 적힌 버전 그대로 패키지를 설치해요. 1장에서 python3 main.py가 실패한 lee 컴퓨터가 이 방법으로 풀려요.")
+W("sync-flow", o, "lee는 uv sync 한 번으로 kim과 같은 .venv를 만들어요. 7강의 팀 레포처럼 kim이 프로젝트를 GitHub에 올리고 lee가 clone했어요. GitHub에는 .venv가 없으니 lee 컴퓨터에도 없어요. uv sync가 .python-version의 파이썬을 받고, .venv를 만들고, uv.lock에 적힌 버전 그대로 패키지를 설치해요. 1장에서 python3 main.py가 실패한 lee 컴퓨터가 이 방법으로 풀려요.")
 
 o = [sec("sync-term")] + head(EB6, "lee 컴퓨터에서 uv sync를 쳐 봐요", C6)
 o.append(tag("lee 컴퓨터", LEE, 96, 196))
@@ -667,7 +679,7 @@ for k, (a_, b_) in enumerate(stp):
     o.append(f'<div{bi("fade", k + 1)} style="position:absolute;left:1270px;top:{yy}px;width:554px;height:{234 if k < 2 else 210}px;{"border-bottom:2px solid " + LINE + ";" if k < 2 else ""}padding-top:20px;display:flex;flex-direction:row;gap:20px">'
              + p(f"width:52px;height:52px;flex:none;border-radius:50%;background:{JP};color:#FFFFFF;font-size:26px;font-weight:900;line-height:52px;text-align:center", str(k + 1))
              + '<div style="display:flex;flex-direction:column;gap:10px">' + p(f"font-size:32px;font-weight:700;line-height:1.3;color:{INK}", a_) + p(f"font-size:26px;line-height:1.45;color:{SUB}", b_) + '</div></div>')
-W("jup-ext", o, "확장은 VS Code에 기능을 더하는 프로그램이고, 노트북에는 Python과 Jupyter 두 개가 필요해요. 05에서 Git Graph를 설치한 것과 같은 화면이에요. Python 확장은 파이썬 코드를 읽고 실행하는 기능, Jupyter 확장은 .ipynb 노트북을 여는 기능이에요. 둘 다 만든 곳이 Microsoft인 것을 골라요. 이름이 비슷한 다른 확장이 많아요. Python을 설치하면 Pylance 같은 확장이 함께 깔리는데 그대로 둬요. 컴퓨터마다 한 번만 설치해요. 왼쪽 그림은 실제 화면을 단순하게 그린 거예요.")
+W("jup-ext", o, "확장은 VS Code에 기능을 더하는 프로그램이고, 노트북에는 Python과 Jupyter 두 개가 필요해요. 6강에서 Git Graph를 설치한 것과 같은 화면이에요. Python 확장은 파이썬 코드를 읽고 실행하는 기능, Jupyter 확장은 .ipynb 노트북을 여는 기능이에요. 둘 다 만든 곳이 Microsoft인 것을 골라요. 이름이 비슷한 다른 확장이 많아요. Python을 설치하면 Pylance 같은 확장이 함께 깔리는데 그대로 둬요. 컴퓨터마다 한 번만 설치해요. 왼쪽 그림은 실제 화면을 단순하게 그린 거예요.")
 
 o = [sec("jup-kernel")] + head(EB7, "uv add --dev ipykernel로 커널을 넣어요", C7)
 t = Term([("$", "cd ~/hello-uv"), ("$", "uv add --dev ipykernel"), ("o", "Resolved 44 packages in 1.43s"), ("#", "  … Downloading 줄 생략 …"), ("o", "Prepared 28 packages in 7.29s"),
@@ -728,13 +740,13 @@ o.append(keys(1, 1420, 300, "Shift+Enter"))
 y2, h2, c2 = geo[2]
 o.append(underline(5, 96 + 112 + 15 * 27 * CW, 96 + 112 + 30 * 27 * CW, y2 + c2 + 14 + 40, GR))
 o += lead(5, 1420, y2 + c2 + 14 + 20, 96 + 112 + 36 * 27 * CW + 14, y2 + c2 + 14 + 20, ".venv면 잘 고른 거예요", GR, w=404, size=28)
-W("jup-run", o, "셀을 누르고 Shift+Enter를 치면 실행하고 다음 셀로 넘어가요. 셀 왼쪽의 실행 버튼을 눌러도 돼요. 2번 셀은 지금 커널이 어느 파이썬인지 보여 줘요. hello-uv/.venv 안이면 맞게 고른 거예요. 3번 셀처럼 uv add로 넣은 fastapi도 노트북에서 바로 불러와요. 4번 셀처럼 셀 마지막 줄이 값이면 print 없이도 그 값을 보여 줘요. 출력은 tools/demo.sh가 hello-uv의 커널로 같은 셀을 실제로 실행한 결과이고, 폴더 주소만 01처럼 /home/kim으로 바꿨어요.")
+W("jup-run", o, "셀을 누르고 Shift+Enter를 치면 실행하고 다음 셀로 넘어가요. 셀 왼쪽의 실행 버튼을 눌러도 돼요. 2번 셀은 지금 커널이 어느 파이썬인지 보여 줘요. hello-uv/.venv 안이면 맞게 고른 거예요. 3번 셀처럼 uv add로 넣은 fastapi도 노트북에서 바로 불러와요. 4번 셀처럼 셀 마지막 줄이 값이면 print 없이도 그 값을 보여 줘요. 출력은 tools/demo.sh가 hello-uv의 커널로 같은 셀을 실제로 실행한 결과이고, 폴더 주소만 1강처럼 /home/kim으로 바꿨어요.")
 
 # =====================================================================================
 # 8. compare with the old way
 # =====================================================================================
 o = [sec("compare")] + head(EB8, "인터넷 자료의 예전 명령은 이렇게 바꿔 쳐요", C8)
-cmpr = [("파이썬 설치", "python.org에서 받아 설치", "없으면 uv가 받아요", False), ("가상환경 만들기", "python3 -m venv .venv", "uv init 이름", True),
+cmpr = [("파이썬 설치", "python.org에서 받아 설치", "없으면 uv가 받아요", False), ("가상환경 만들기", "python3 -m venv .venv", "uv init --no-package 이름", True),
         ("가상환경 켜기", "source .venv/bin/activate", "uv run이 알아서 켜요", False), ("패키지 넣기", "pip install fastapi", "uv add fastapi", True),
         ("목록 적기", "pip freeze > requirements.txt", "uv add가 알아서 적어요", False), ("받은 프로젝트 맞추기", "pip install -r requirements.txt", "uv sync", True),
         ("실행", "python main.py", "uv run main.py", True), ("패키지 빼기", "pip uninstall fastapi  (10개 남아요)", "uv remove fastapi  (11개 다 빠져요)", True)]
@@ -756,22 +768,29 @@ W("compare", o, "인터넷 자료나 옛 강의에 왼쪽 명령이 나오면 �
 # 9. errors
 # =====================================================================================
 o = [sec("trouble")] + head(EB9, "uv에서 자주 만나는 메시지", C9)
+# messages 2 and 5 come from uv 0.14.0 (the uv students install now); uv 0.11 prints the others the same way
 cases = [("bash: uv: command not found", "uv:", "설치 뒤 터미널을 새로 열지 않았어요", "터미널 닫고 다시 열기", False),
+         ("error: Failed to spawn: main.py\n  cause: No such file or directory (os error 2)", "Failed to spawn", "--no-package 없이 uv init을 쳐서 main.py가 없어요", "uv init --no-package 이름", True),
          ("error: No `pyproject.toml` found in current directory or any parent directory", "No `pyproject.toml` found", "프로젝트 폴더 밖에서 쳤어요", "cd hello-uv", True),
          ("ModuleNotFoundError: No module named 'fastapi'", "ModuleNotFoundError", "패키지를 안 넣었거나 python3로 실행했어요", "uv add fastapi\nuv run main.py", True),
-         ("error: Project is already initialized in `/home/kim/hello-uv`", "already initialized", "이미 만든 프로젝트 안에서 uv init을 쳤어요", "uv init은 처음 한 번만", False)]
+         ("error: Cannot initialize a project in `/home/kim/hello-uv`\nbecause `pyproject.toml` already exists", "already exists", "이미 만든 프로젝트 안에서 uv init을 쳤어요", "uv init은 처음 한 번만", False)]
+RH, WL = 156, 1.45
 for i, (msg, key, why_, fix, mfix) in enumerate(cases):
-    yy = 214 + i * 196
-    o.append(f'<div{bi("fade", i + 1)} style="position:absolute;left:96px;top:{yy}px;width:1728px;height:196px;border-bottom:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:40px">'
-             + '<div style="width:1150px;flex:none;display:flex;flex-direction:column;gap:14px">'
-             + p(f"font-family:{MONO};font-size:{24 if len(msg) > 60 else 27}px;font-weight:700;line-height:1.35;color:{RED}", e(msg))
-             + p(f"font-size:28px;color:{SUB}", e(why_)) + '</div>'
+    yy = 214 + i * RH
+    ml = msg.split("\n")
+    fs = 24 if max(len(x) for x in ml) > 60 else 27
+    o.append(f'<div{bi("fade", i + 1)} style="position:absolute;left:96px;top:{yy}px;width:1728px;height:{RH}px;border-bottom:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:40px">'
+             + '<div style="width:1150px;flex:none;display:flex;flex-direction:column;gap:12px">'
+             + p(f"font-family:{MONO};font-size:{fs}px;font-weight:700;line-height:1.35;white-space:pre;color:{RED}", "<br>".join(e(x) for x in ml))
+             + p(f"font-size:28px;line-height:{WL};color:{SUB}", e(why_)) + '</div>'
              + p(f"flex:1;{'font-family:' + MONO + ';' if mfix else ''}font-size:28px;font-weight:700;line-height:1.55;white-space:nowrap;color:{INK}", e(fix).replace(chr(10), "<br>"))
              + '</div>')
-    kx = msg.index(key)
-    fs = 24 if len(msg) > 60 else 27
-    o.append(underline(i + 1, 96 + kx * fs * CW, 96 + (kx + len(key)) * fs * CW, yy + 196 / 2 - 36 + fs * 1.35 - 2 - (0 if True else 0), RED))
-W("trouble", o, "uv를 쓰다 막히면 메시지에서 밑줄 친 부분을 먼저 읽어요. 1번은 설치 직후에 가장 많이 나요. Mac 기본 터미널은 zsh라서 zsh: command not found: uv로 보여요. 2번은 홈 폴더처럼 pyproject.toml이 없는 곳에서 uv add를 친 경우예요. pwd로 위치를 보고 프로젝트 폴더로 cd 해요. 3번은 uv add를 안 했거나, 가상환경을 켜지 않고 python3 main.py로 실행한 경우예요. 4번은 이미 pyproject.toml이 있는 폴더라 다시 만들 필요가 없어요. 메시지는 tools/demo.sh로 실제로 실행한 결과예요.",
+    k = next(j for j, x in enumerate(ml) if key in x)
+    kx = ml[k].index(key)
+    blk = len(ml) * fs * 1.35 + 12 + 28 * WL
+    top_ = yy + (RH - 2 - blk) / 2
+    o.append(underline(i + 1, 96 + kx * fs * CW, 96 + (kx + len(key)) * fs * CW, top_ + (k + 1) * fs * 1.35 - 2, RED))
+W("trouble", o, "uv를 쓰다 막히면 메시지에서 밑줄 친 부분을 먼저 읽어요. 1번은 설치 직후에 가장 많이 나요. Mac 기본 터미널은 zsh라서 zsh: command not found: uv로 보여요. 2번은 uv 0.12부터 --no-package 없이 uv init을 쳤을 때 나요. main.py 대신 src 폴더가 생겨서 실행할 파일이 없어요. 만든 폴더를 지우고 uv init --no-package 이름으로 다시 만들어요. 3번은 홈 폴더처럼 pyproject.toml이 없는 곳에서 uv add를 친 경우예요. pwd로 위치를 보고 프로젝트 폴더로 cd 해요. 4번은 uv add를 안 했거나, 가상환경을 켜지 않고 python3 main.py로 실행한 경우예요. 5번은 이미 pyproject.toml이 있는 폴더라 다시 만들 필요가 없어요. uv 0.11에서는 같은 경우에 error: Project is already initialized로 보여요. 메시지는 tools/demo.sh로 실제로 실행한 결과이고, 2번과 5번은 지금 설치되는 uv 0.14.0의 메시지예요.",
   ("trouble", "막힐 때"))
 
 o = [sec("trouble2")] + head(EB9, "노트북과 pull에서 막힐 때", C9)
@@ -788,7 +807,7 @@ for i, (q, a_, fix, mfix, c) in enumerate(cases):
              + p(f"font-size:28px;color:{SUB}", e(a_)) + '</div>'
              + p(f"flex:1;{'font-family:' + MONO + ';' if mfix else ''}font-size:28px;font-weight:700;line-height:1.55;white-space:pre;color:{INK}", e(fix))
              + '</div>')
-W("trouble2", o, "노트북 문제는 대부분 커널이 .venv가 아니어서 생겨요. 1번은 ipykernel 없이 셀을 실행하면 VS Code가 띄우는 알림이에요. Install 버튼은 pip로 설치해서 pyproject.toml과 uv.lock에 적히지 않으니, 알림을 닫고 터미널에서 uv add --dev ipykernel을 쳐요. 2번은 hello-uv의 부모 폴더를 열었거나, clone 뒤 uv sync를 안 해서 .venv가 없을 때 나요. 3번은 컴퓨터에 원래 있던 파이썬을 커널로 고른 경우예요. 4번은 내 컴퓨터와 GitHub에 서로 다른 커밋이 있을 때 git pull에서 나요. 06에서 본 대로 git config --global pull.rebase false를 한 번 치고 다시 pull해요. fatal 메시지는 tools/demo.sh로 실제로 실행한 결과예요.")
+W("trouble2", o, "노트북 문제는 대부분 커널이 .venv가 아니어서 생겨요. 1번은 ipykernel 없이 셀을 실행하면 VS Code가 띄우는 알림이에요. Install 버튼은 pip로 설치해서 pyproject.toml과 uv.lock에 적히지 않으니, 알림을 닫고 터미널에서 uv add --dev ipykernel을 쳐요. 2번은 hello-uv의 부모 폴더를 열었거나, clone 뒤 uv sync를 안 해서 .venv가 없을 때 나요. 3번은 컴퓨터에 원래 있던 파이썬을 커널로 고른 경우예요. 4번은 내 컴퓨터와 GitHub에 서로 다른 커밋이 있을 때 git pull에서 나요. 7강에서 본 대로 git config --global pull.rebase false를 한 번 치고 다시 pull해요. fatal 메시지는 tools/demo.sh로 실제로 실행한 결과예요.")
 
 # =====================================================================================
 # 10. real situations
@@ -806,7 +825,7 @@ for k in (0, 1):
     o.append(f'<div{bi("fade", 1)} style="position:absolute;left:128px;top:{410 + k * 60 + 22}px;width:{len(tut[k]) * 27 * CW + 8:.0f}px;height:3px;background:{GRAY}"></div>')
 o.append(note("uv init과 uv run이 대신해요", 132 + 26 * 27 * CW + 30, 410 + 30 - 18, 260, GRAY, 22, attrs=bi("fade", 1), weight=700))
 o.append(box(2, 122, 410 + 2 * 60 - 2, 20 * 27 * CW + 20, 48, OR))
-t = Term([("$", "uv init cafe-order"), ("o", "Initialized project `cafe-order` at `/home/kim/cafe-order`"), ("$", "cd cafe-order"), ("$", "uv add requests"),
+t = Term([("$", "uv init --no-package cafe-order"), ("o", "Initialized project `cafe-order` at `/home/kim/cafe-order`"), ("$", "cd cafe-order"), ("$", "uv add requests"),
           ("o", "Using CPython 3.14.6"), ("o", "Creating virtual environment at: .venv"), ("o", "Resolved 6 packages in 223ms"), ("o", "Prepared 4 packages in 309ms"),
           ("H", "Installed 5 packages in 4ms"), ("g", " + requests==2.34.2  + urllib3==2.8.0  …"), ("$", "uv run main.py"), ("H", "requests 버전: 2.34.2")],
          860, 220, 964, size=24, lh=46, builds={0: 1, 1: 1, 2: 1, 3: 2, 4: 2, 5: 2, 6: 2, 7: 2, 8: 2, 9: 2, 10: 3, 11: 3})
@@ -857,7 +876,7 @@ W("real-team", o, "팀원이 패키지를 넣고 push했으면 git pull origin m
 # summary
 # =====================================================================================
 o = [sec("cheatsheet")] + head("정리", "언제 무엇을 치나", INK)
-cs = [("새 프로젝트를 만들 때", "uv init 이름"), ("코드를 실행할 때", "uv run main.py"), ("패키지를 넣을 때 (pip install 대신)", "uv add 패키지"),
+cs = [("새 프로젝트를 만들 때", "uv init --no-package 이름"), ("코드를 실행할 때", "uv run main.py"), ("패키지를 넣을 때 (pip install 대신)", "uv add 패키지"),
       ("패키지를 뺄 때", "uv remove 패키지"), ("받은 프로젝트를 맞출 때 (clone, pull 뒤)", "uv sync"), ("노트북 커널을 넣을 때", "uv add --dev ipykernel")]
 rws = [[(e(a_), "font-size:30px"), (e(b_), f"font-family:{MONO};font-weight:700;font-size:32px;color:{TEAL}")] for a_, b_ in cs]
 tb, top = hrows(96, 210, [900, 828], rws, 92, header=["이럴 때", "이렇게"], attrs_by_row={i: bi("rise", 1) + DELAY(i * 80) for i in range(len(rws))})
@@ -865,8 +884,8 @@ o += tb
 o.append(f'<div style="position:absolute;left:96px;top:{top + 6 * 92 + 40}px;width:1728px;display:flex;flex-direction:row;gap:60px;align-items:center">'
          + p(f"font-size:28px;font-weight:700;color:{INK}", f'GitHub에 올려요 <span style="font-family:{MONO};color:{GR}">pyproject.toml  uv.lock  .python-version</span>')
          + p(f"font-size:28px;font-weight:700;color:{INK}", f'올리지 않아요 <span style="font-family:{MONO};color:{RED}">.venv</span>') + '</div>')
-o.append(note("다음 챕터: 10 · VS Code에서 Jupyter 노트북 쓰기. 오늘 만든 hello-uv 노트북을 손에 익혀요.", 96, top + 6 * 92 + 120, 1728, SUB, 28, weight=700))
-W("cheatsheet", o, "파이썬 프로젝트에서 치는 uv 명령은 거의 이 여섯 개예요. 새 프로젝트는 uv init, 실행은 uv run, 패키지는 uv add와 uv remove, 받은 프로젝트는 uv sync예요. 인터넷 자료에 pip install이 보이면 uv add로 바꿔 쳐요. GitHub에는 목록 파일 세 개를 올리고 .venv는 올리지 않아요. 다음 10챕터에서는 오늘 만든 hello-uv의 노트북을 손에 익혀요.",
+o.append(note("다음 챕터: 11강 · Jupyter 노트북 사용하기. 오늘 만든 hello-uv 노트북을 손에 익혀요.", 96, top + 6 * 92 + 120, 1728, SUB, 28, weight=700))
+W("cheatsheet", o, "파이썬 프로젝트에서 치는 uv 명령은 거의 이 여섯 개예요. 새 프로젝트는 uv init --no-package 이름, 실행은 uv run, 패키지는 uv add와 uv remove, 받은 프로젝트는 uv sync예요. 인터넷 자료에 pip install이 보이면 uv add로 바꿔 쳐요. GitHub에는 목록 파일 세 개를 올리고 .venv는 올리지 않아요. 다음 11강에서는 오늘 만든 hello-uv의 노트북을 손에 익혀요.",
   ("summary", "정리"))
 
 # =====================================================================================
@@ -893,7 +912,7 @@ with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + f"\n<aside>{e('1, 2파트는 눈으로 보는 배경이에요. 3파트에서 uv를 설치하고, 4파트부터 직접 따라 쳐요. 4파트에서 만든 hello-uv 폴더를 5, 6, 7파트와 실제 상황 예제에서 계속 써요. 8파트의 예전 방식은 따라 치지 않아요.')}</aside>\n</section>\n")
 
 assert page["jup-ext"] == 25 and page["jup-kernel"] == 26 and page["jup-pick"] == 27, "Jupyter setup must stay on pages 25-27"
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-10-30T02:00:00Z"}, "lists": "css", "title": "uv로 파이썬 시작하기", "order": ORDER,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-10-30T02:00:00Z"}, "lists": "css", "title": "파이썬 개발 환경 만들기 (uv)", "order": ORDER,
         "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

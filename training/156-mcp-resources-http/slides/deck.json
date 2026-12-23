@@ -1,0 +1,88 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-21T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "리소스, 프롬프트, HTTP",
+  "order": [
+    "cover",
+    "toc",
+    "three",
+    "big",
+    "res_code",
+    "res_list",
+    "template",
+    "res_missing",
+    "app_picks",
+    "prompt_code",
+    "prompt_get",
+    "prompt_args",
+    "human_picks",
+    "http_code",
+    "http_client",
+    "curl",
+    "header_mismatch",
+    "two",
+    "memory",
+    "where_state",
+    "compare",
+    "port_busy",
+    "no_mcp_path",
+    "x_shared",
+    "x_lan",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "들어가기",
+      "start": "three"
+    },
+    "p2": {
+      "description": "리소스",
+      "start": "res_code"
+    },
+    "p3": {
+      "description": "프롬프트",
+      "start": "prompt_code"
+    },
+    "p4": {
+      "description": "HTTP로 열기",
+      "start": "http_code"
+    },
+    "p5": {
+      "description": "세션이 없다는 것",
+      "start": "two"
+    },
+    "p6": {
+      "description": "비교와 오류",
+      "start": "compare"
+    },
+    "p7": {
+      "description": "실제 상황",
+      "start": "x_shared"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

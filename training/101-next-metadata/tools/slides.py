@@ -1,5 +1,5 @@
 # Slides of deck 101, cover to part 3. Run through gen.py, which defines the helpers.
-P1, P2, P3, P4, P5, P6 = "1. 왜 필요한가", "2. 가장 작은 예제", "3. 하나씩 보기", "4. 94와 비교", "5. 오류와 함정", "6. 실제 상황"
+P1, P2, P3, P4, P5, P6 = "1. 왜 필요한가", "2. 가장 작은 예제", "3. 하나씩 보기", "4. 1강과 비교", "5. 오류와 함정", "6. 실제 상황"
 TABK = [(82, 545), (555, 1020), (1035, 1492), (1508, 1965)]   # x of each tab in a tab-strip grab (3000 px wide, 2x)
 OGIMG = os.path.join(HERE, "pages", "og", "app", "opengraph-image.png")
 ICON = os.path.join(HERE, "pages", "icon", "app", "icon.png")
@@ -138,7 +138,7 @@ def ovl(x, y, w, state, crop, attrs="", tid=None):
 # cover
 # =====================================================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 101</p>',
+       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · Next.js 8강</p>',
        f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">메타데이터와<br>SEO</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">화면에는 안 보이는 head 몇 줄이<br>탭 이름, 검색 결과, 공유 카드를 정해요</p>']
 CX = 1240
@@ -146,7 +146,7 @@ cov.append(nbox(CX, 150, 520, 150, "&lt;head&gt;", "#E6EDF7", "title · descript
 for k, (t, c) in enumerate([("탭 이름", "#7FA6F2"), ("검색 결과", "#B9A6F2"), ("공유 카드", "#E79A2C")]):
     cov.append(nbox(CX + k * 180, 560, 160, 110, t, c, None, 3 + k, fs=28, fill="#252C3A"))
     cov.append(arrow(CX + 260, 312, CX + k * 180 + 80, 548, c, 3 + k, 4, 18))
-W("cover", cov, "오늘은 Next.js의 메타데이터를 배워요. 메타데이터는 페이지 화면에는 안 보이지만 HTML의 head에 들어가는 정보예요. 브라우저 탭 이름, 검색 결과의 제목과 설명, 메신저에 링크를 보냈을 때 뜨는 미리보기 카드가 모두 여기서 나와요. 99에서 만든 next-cafe를 이어서 고쳐요. 이 덱은 수업 내용을 복습하도록 정리했어요. Next.js 16.5.1과 공식 문서(nextjs.org/docs) 기준이에요.")
+W("cover", cov, "오늘은 Next.js의 메타데이터를 배워요. 메타데이터는 페이지 화면에는 안 보이지만 HTML의 head에 들어가는 정보예요. 브라우저 탭 이름, 검색 결과의 제목과 설명, 메신저에 링크를 보냈을 때 뜨는 미리보기 카드가 모두 여기서 나와요. 7강까지 만든 next-cafe를 이어서 고쳐요. 이 덱은 수업 내용을 복습하도록 정리했어요. Next.js 16.5.1과 공식 문서(nextjs.org/docs) 기준이에요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
@@ -162,8 +162,8 @@ for k, u in enumerate(URLS):
     cx = tr(k)[0] + tr(k)[2] / 2
     o.append(label(cx, 200 + shh + 50, u, SUB, 2, 26))
 o.append(caption(200 + shh + 110, "주소는 넷인데 탭 이름은 하나라서, 탭만 보고는 어느 페이지인지 몰라요", 3))
-o.append(note(96, 200 + shh + 170, 1728, "99까지 만든 next-cafe 그대로예요. 탭 이름은 95에서 layout.tsx에 적은 title 한 줄에서 나와요.", SUB, 26, fade(3)))
-W("why", o, "99까지 만든 next-cafe에서 홈, 메뉴, 모카 상세, 가게 소개를 탭 네 개로 열었어요. 주소는 모두 다른데 탭 이름은 모두 우리 카페예요. 탭을 여러 개 띄우면 어느 탭이 메뉴인지 하나씩 눌러 봐야 알아요. 탭 이름은 95에서 layout.tsx의 metadata에 적은 title 한 줄에서 나와요. layout은 모든 페이지가 같이 쓰니 모든 탭이 같은 이름이 된 거예요." + TABS)
+o.append(note(96, 200 + shh + 170, 1728, "7강까지 만든 next-cafe 그대로예요. 탭 이름은 2강에서 layout.tsx에 적은 title 한 줄에서 나와요.", SUB, 26, fade(3)))
+W("why", o, "7강까지 만든 next-cafe에서 홈, 메뉴, 모카 상세, 가게 소개를 탭 네 개로 열었어요. 주소는 모두 다른데 탭 이름은 모두 우리 카페예요. 탭을 여러 개 띄우면 어느 탭이 메뉴인지 하나씩 눌러 봐야 알아요. 탭 이름은 2강에서 layout.tsx의 metadata에 적은 title 한 줄에서 나와요. layout은 모든 페이지가 같이 쓰니 모든 탭이 같은 이름이 된 거예요." + TABS)
 
 o = [sec("why2")] + head(P1, "모카 링크를 친구에게 보내면, 카드에 영어 안내문이 떠요")
 S0 = hd("s0", "/menu/3")
@@ -222,13 +222,13 @@ o.append(em.lsp(3, 3, bar=TTL))
 o.append(em.lsp(4, 4, bar=DSC))
 o.append(lspot_off(5))
 TX = 1280
-o.append(tag(TX, em.cy(0), "Metadata 타입만 가져와요 (83)", PAG, 1, 26))
+o.append(tag(TX, em.cy(0), "Metadata 타입만 가져와요 (React 7강)", PAG, 1, 26))
 o.append(tag(TX, em.cy(2), "이름은 꼭 metadata", PAG, 2, 26))
 o.append(tag(TX, em.cy(3), "탭 이름, 검색 결과 제목", TTL, 3, 26))
 o.append(tag(TX, em.cy(4), "검색 결과 설명, 카드 설명", DSC, 4, 26))
 o.append(tag(TX, em.cy(7), "화면은 그대로예요", SUB, 5, 26))
 o.append(why("화면에 그리는 일과 따로라서, 함수 밖에 정해진 이름으로 내보내면 Next가 찾아 읽어요", 5))
-W("min1", o, "가장 작은 예제는 가게 소개 페이지예요. app/about/page.tsx 맨 위에 다섯 줄을 더해요. 첫 줄은 next에서 Metadata 타입을 가져와요. 83에서 배운 import type이에요. 그다음 export const metadata로 객체를 내보내요. 이름은 꼭 metadata여야 Next가 찾아요. title은 탭 이름과 검색 결과 제목이 되고, description은 검색 결과와 공유 카드의 설명이 돼요. 화면을 그리는 About 함수는 하나도 안 바꿨어요. metadata는 화면에 그리지 않으니 컴포넌트 밖에 따로 적어요." + PRET)
+W("min1", o, "가장 작은 예제는 가게 소개 페이지예요. app/about/page.tsx 맨 위에 다섯 줄을 더해요. 첫 줄은 next에서 Metadata 타입을 가져와요. React 7강에서 배운 import type이에요. 그다음 export const metadata로 객체를 내보내요. 이름은 꼭 metadata여야 Next가 찾아요. title은 탭 이름과 검색 결과 제목이 되고, description은 검색 결과와 공유 카드의 설명이 돼요. 화면을 그리는 About 함수는 하나도 안 바꿨어요. metadata는 화면에 그리지 않으니 컴포넌트 밖에 따로 적어요." + PRET)
 
 o = [sec("min2")] + head(P2, "저장하면 탭 이름이 가게 소개로 바뀌고, head에도 두 줄이 들어가요")
 sh, shh, tr = strip(96, 196, 1728, "min", 330)
@@ -315,9 +315,9 @@ for k, u in enumerate(["/menu/1", "/menu/2", "/menu/3", "/menu/9"]):
     o.append(p(f"position:absolute;left:{GX}px;top:{yy}px;font-family:{MONO};font-size:22px;font-weight:700;color:{SUB}", u, rise(4)))
     t_, th_ = onetab(GX, yy + 38, 534, "gen", k, rise(4))
     o.append(t_)
-o.append(note(GX, 880, 534, "params는 96, getMenus는 99 그대로예요.", SUB, 24, fade(2)))
+o.append(note(GX, 880, 534, "params는 3강, getMenus는 6강 그대로예요.", SUB, 24, fade(2)))
 o.append(why("메뉴 이름은 서버에서 받아야 알 수 있어서, 값 대신 값을 만드는 함수를 내보내요", 5))
-W("p3gen", o, "모카 상세 같은 [id] 페이지는 주소마다 메뉴가 달라요. 메뉴 이름은 파이썬 서버에서 받아 봐야 알아서 metadata 객체에 미리 적을 수 없어요. 이럴 때는 generateMetadata라는 async 함수를 내보내요. 96에서 본 params에서 id를 꺼내고, 99의 getMenus로 메뉴를 받아 찾아요. 없는 번호면 제목을 없는 메뉴로 돌려주고, 있으면 메뉴 이름과 가격으로 title과 description을 돌려줘요. 돌려준 title에도 layout의 template이 붙어요. 오른쪽은 실제 탭이에요. 아메리카노, 라떼, 모카마다 이름이 다르고 9번은 없는 메뉴예요." + PRET + TABS)
+W("p3gen", o, "모카 상세 같은 [id] 페이지는 주소마다 메뉴가 달라요. 메뉴 이름은 파이썬 서버에서 받아 봐야 알아서 metadata 객체에 미리 적을 수 없어요. 이럴 때는 generateMetadata라는 async 함수를 내보내요. 3강에서 본 params에서 id를 꺼내고, 6강의 getMenus로 메뉴를 받아 찾아요. 없는 번호면 제목을 없는 메뉴로 돌려주고, 있으면 메뉴 이름과 가격으로 title과 description을 돌려줘요. 돌려준 title에도 layout의 template이 붙어요. 오른쪽은 실제 탭이에요. 아메리카노, 라떼, 모카마다 이름이 다르고 9번은 없는 메뉴예요." + PRET + TABS)
 
 o = [sec("p3memo")] + head(P3, "getMenus를 두 번 불러도 파이썬 서버에는 한 번만 물어요")
 e1 = ed("log", "app/menu/[id]/page.tsx", a=10, b=13, left=96, top=196, w=860, fs=21, path="generateMetadata")
@@ -334,7 +334,8 @@ NY = 196 + e1.h + 50 + th1 + 50
 o.append(p(f"position:absolute;left:96px;top:{NY}px;font-size:30px;color:{SUB}", f'getMenus() 부른 횟수 <span{COUNT(3)} style="font-size:64px;font-weight:900;color:{PAG}">2</span>', fade(3)))
 o.append(p(f"position:absolute;left:964px;top:{NY}px;font-size:30px;color:{SUB}", f'파이썬 서버가 받은 요청 <span{COUNT(3)} style="font-size:64px;font-weight:900;color:{BOT}">1</span>', fade(3)))
 o.append(caption(NY + 110, "한 번 그리는 동안 같은 주소로 보낸 fetch는 Next가 한 번만 보내고 결과를 나눠 줘요", 4, INK, 28))
-W("p3memo", o, "generateMetadata와 page가 둘 다 getMenus를 불러요. 파이썬 서버에 두 번 묻는 걸까요? 두 함수에 console.log를 하나씩 넣고 모카 상세를 새로고침했어요. npm run dev 터미널에는 두 줄이 다 찍혀요. 그런데 파이썬 서버 터미널에는 GET /api/menus.json이 한 줄뿐이에요. 페이지 하나를 그리는 동안 같은 주소로 보낸 fetch는 Next가 한 번만 보내고 결과를 나눠 주기 때문이에요. 공식 문서는 이것을 요청 메모이제이션이라고 불러요. 그래서 metadata 때문에 데이터를 따로 받는 함수를 만들 필요가 없어요. 터미널 줄은 끝의 시간 설명만 줄였어요." + PRET + TERM)
+o.append(note(96, NY + 170, 1728, '7강의 "use cache"를 잠깐 지우고 잰 값이에요. 캐시가 있으면 새로고침해도 요청이 0번이에요.', SUB, 24, fade(4)))
+W("p3memo", o, "generateMetadata와 page가 둘 다 getMenus를 불러요. 파이썬 서버에 두 번 묻는 걸까요? 두 함수에 console.log를 하나씩 넣고 모카 상세를 새로고침했어요. npm run dev 터미널에는 두 줄이 다 찍혀요. 그런데 파이썬 서버 터미널에는 GET /api/menus.json이 한 줄뿐이에요. 페이지 하나를 그리는 동안 같은 주소로 보낸 fetch는 Next가 한 번만 보내고 결과를 나눠 주기 때문이에요. 공식 문서는 이것을 요청 메모이제이션이라고 불러요. 그래서 metadata 때문에 데이터를 따로 받는 함수를 만들 필요가 없어요. 이 장은 7강에서 더한 use cache를 잠깐 지우고 잰 값이에요. use cache가 있으면 새로고침해도 파이썬 서버에 새 요청이 없어서 이 차이가 안 보여요. 둘은 나눠 쓰는 범위가 달라요. 7강의 캐시는 여러 손님이 같은 메모를 나눠 쓰고, 요청 메모이제이션은 페이지를 한 번 그리는 동안만 나눠 써요. 터미널 줄은 끝의 시간 설명만 줄였어요." + PRET + TERM)
 
 o = [sec("p3og")] + head(P3, "app 폴더에 opengraph-image.png를 두면 카드 그림이 생겨요")
 ex, eys, exh = explorer(96, 196, 470, [(0, "app", "open"), (1, "about", "dir"), (1, "menu", "dir"), (1, "favicon.ico", "file"), (1, "layout.tsx", "tsx"), (1, "opengraph-image.png", "file", OGC), (1, "page.tsx", "tsx")], 24)
@@ -359,10 +360,10 @@ def cardchat(state, url):
 
 
 o.append(compare("ogcmp", 410, 196, CWW, CHH, cardchat("s0", "/menu/3"), cardchat("og", "/menu/3")))
-o.append(p(f"position:absolute;left:96px;top:{196 + CHH // 2 - 80}px;width:280px;font-size:30px;font-weight:900;line-height:1.4;color:{GRAY}", "전<br><span style=\"font-size:24px;font-weight:400\">99 끝 모양</span>"))
+o.append(p(f"position:absolute;left:96px;top:{196 + CHH // 2 - 80}px;width:280px;font-size:30px;font-weight:900;line-height:1.4;color:{GRAY}", "전<br><span style=\"font-size:24px;font-weight:400\">7강 끝 모양</span>"))
 o.append(p(f"position:absolute;left:1550px;top:{196 + CHH // 2 - 80}px;width:274px;font-size:30px;font-weight:900;line-height:1.4;color:{OGC}", "후<br><span style=\"font-size:24px;font-weight:400;color:#1D2330\">template<br>generateMetadata<br>opengraph-image</span>"))
 o.append(caption(930, "가운데 막대를 끌면 카드가 바뀌어요", None, SUB, 26, 410, 1100))
-W("p3card", o, "같은 모카 링크를 보냈을 때 카드가 어떻게 달라졌는지 비교해요. 가운데 파란 막대를 좌우로 끌어 봐요. 왼쪽은 99 끝 모양이에요. 우리 카페와 영어 안내문뿐이에요. 오른쪽은 지금까지 더한 세 가지가 모인 카드예요. template과 generateMetadata로 모카 | 우리 카페가 제목이 되고, 설명에 가격이 들어가고, opengraph-image로 그림이 붙었어요. PDF에는 반반 나눈 모습만 들어가요." + CARD)
+W("p3card", o, "같은 모카 링크를 보냈을 때 카드가 어떻게 달라졌는지 비교해요. 가운데 파란 막대를 좌우로 끌어 봐요. 왼쪽은 7강 끝 모양이에요. 우리 카페와 영어 안내문뿐이에요. 오른쪽은 지금까지 더한 세 가지가 모인 카드예요. template과 generateMetadata로 모카 | 우리 카페가 제목이 되고, 설명에 가격이 들어가고, opengraph-image로 그림이 붙었어요. PDF에는 반반 나눈 모습만 들어가요." + CARD)
 
 o = [sec("p3icon")] + head(P3, "favicon.ico를 지우고 icon.png를 두면 탭 그림이 바뀌어요")
 ex, eys, exh = explorer(96, 196, 470, [(0, "app", "open"), (1, "favicon.ico", "file", RED), (1, "icon.png", "file", OGC), (1, "layout.tsx", "tsx"), (1, "opengraph-image.png", "file"), (1, "page.tsx", "tsx")], 24)
@@ -398,7 +399,7 @@ o.append(hv)
 o.append(link(4, es.end(es.find("menuPages =")) + 10, es.cy(es.find("menuPages =")), 1162, hcy(5), PAG))
 o.append(tag(1150, 196 + hvh + 40, "메뉴가 늘면 목록도 저절로 늘어요", PAG, 4, 26, lead=False))
 o.append(why("주소를 손으로 적어 두면 메뉴가 늘 때마다 고쳐야 해서, 데이터로 만들어요", 5))
-W("p3sitemap", o, "검색 엔진은 링크를 따라가며 페이지를 찾는데, 사이트맵을 주면 페이지 목록을 한 번에 알려 줄 수 있어요. app 폴더에 sitemap.ts를 만들고 주소 목록을 돌려주는 함수를 export default로 내보내요. 메뉴 상세 주소는 99의 getMenus로 받은 메뉴에 map을 써서 만들어요. 70에서 배운 map이에요. siteUrl은 data/site.ts에 따로 적어 둔 주소예요. 6파트에서 다시 봐요. 저장하고 localhost:3000/sitemap.xml을 열면 Next가 XML로 바꿔 준 목록이 나와요. 메뉴가 늘면 목록도 저절로 늘어요. 실제 출력은 url, loc, /url이 한 줄씩인데 여기서는 주소마다 한 줄로 모아 보여 줘요." + PRET)
+W("p3sitemap", o, "검색 엔진은 링크를 따라가며 페이지를 찾는데, 사이트맵을 주면 페이지 목록을 한 번에 알려 줄 수 있어요. app 폴더에 sitemap.ts를 만들고 주소 목록을 돌려주는 함수를 export default로 내보내요. 메뉴 상세 주소는 6강의 getMenus로 받은 메뉴에 map을 써서 만들어요. 자바스크립트 5강에서 배운 map이에요. siteUrl은 data/site.ts에 따로 적어 둔 주소예요. 6파트에서 다시 봐요. 저장하고 localhost:3000/sitemap.xml을 열면 Next가 XML로 바꿔 준 목록이 나와요. 메뉴가 늘면 목록도 저절로 늘어요. 실제 출력은 url, loc, /url이 한 줄씩인데 여기서는 주소마다 한 줄로 모아 보여 줘요." + PRET)
 
 o = [sec("p3robots")] + head(P3, "robots.ts는 검색 로봇에게 들어와도 되는 곳을 알려 줘요")
 er = ed("final", "app/robots.ts", left=96, top=196, w=900, fs=25)
@@ -409,8 +410,8 @@ o.append(hv)
 o.append(er.tint(1, er.find("userAgent"), 1, BOT, 0.18))
 o.append(er.tint(2, er.find("disallow"), 1, BOT, 0.18))
 o.append(er.tint(3, er.find("sitemap:"), 1, BOT, 0.18))
-NOTES_ = [("User-Agent: *", "모든 검색 로봇에게", 1), ("Disallow: /api/", "99의 Route Handler 주소는 빼 주세요", 2), ("Sitemap", "목록은 여기 있어요", 3)]
+NOTES_ = [("User-Agent: *", "모든 검색 로봇에게", 1), ("Disallow: /api/", "6강의 Route Handler 주소는 빼 주세요", 2), ("Sitemap", "목록은 여기 있어요", 3)]
 for k, (a_, b_, od) in enumerate(NOTES_):
     o.append(p(f"position:absolute;left:1060px;top:{196 + hvh + 40 + k * 60}px;font-size:26px;color:{SUB}", f'<b style="font-family:{MONO};color:{BOT}">{e(a_)}</b>  {e(b_)}', fade(od)))
 o.append(note(96, 196 + er.h + 40, 900, "robots.txt는 부탁이에요. 착한 로봇만 지키니 비밀 정보를 숨기는 데는 못 써요.", SUB, 26, fade(4)))
-W("p3robots", o, "검색 로봇은 사이트에 들어오면 먼저 /robots.txt를 읽어요. 어디까지 들어와도 되는지 적은 안내문이에요. app 폴더에 robots.ts를 만들고 규칙 객체를 돌려주면 Next가 글자 파일로 바꿔 줘요. userAgent 별표는 모든 로봇이라는 뜻이에요. allow는 들어와도 되는 곳, disallow는 빼 달라는 곳이에요. 99에서 만든 /api/menus 같은 데이터 주소는 검색 결과에 나올 필요가 없어서 뺐어요. sitemap 줄로 앞 장의 목록 위치도 알려 줘요. robots.txt는 부탁일 뿐이라 지키지 않는 로봇도 있어요. 숨겨야 할 정보는 로그인 같은 다른 방법으로 지켜야 해요." + PRET)
+W("p3robots", o, "검색 로봇은 사이트에 들어오면 먼저 /robots.txt를 읽어요. 어디까지 들어와도 되는지 적은 안내문이에요. app 폴더에 robots.ts를 만들고 규칙 객체를 돌려주면 Next가 글자 파일로 바꿔 줘요. userAgent 별표는 모든 로봇이라는 뜻이에요. allow는 들어와도 되는 곳, disallow는 빼 달라는 곳이에요. 6강에서 만든 /api/menus 같은 데이터 주소는 검색 결과에 나올 필요가 없어서 뺐어요. sitemap 줄로 앞 장의 목록 위치도 알려 줘요. robots.txt는 부탁일 뿐이라 지키지 않는 로봇도 있어요. 숨겨야 할 정보는 로그인 같은 다른 방법으로 지켜야 해요." + PRET)

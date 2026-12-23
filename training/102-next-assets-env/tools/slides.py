@@ -1,5 +1,5 @@
 # Slides of deck 102, cover to part 3. Run through gen.py, which defines the helpers.
-P1, P2, P3, P4, P5, P6, P7 = "1. 왜 필요한가", "2. 이미지", "3. 글꼴", "4. 환경 변수", "5. 56, 60, 99와 비교", "6. 오류와 함정", "7. 실제 상황"
+P1, P2, P3, P4, P5, P6, P7 = "1. 왜 필요한가", "2. 이미지", "3. 글꼴", "4. 환경 변수", "5. HTML과 CSS 3강, 7강, Next.js 6강과 비교", "6. 오류와 함정", "7. 실제 상황"
 from urllib.parse import urlsplit
 KB = lambda n: f"{n:,} B"
 
@@ -44,13 +44,13 @@ assert JPG["size"] > 2_000_000 and WEBP["type"] == "image/webp" and len(G_CSS) =
 # cover
 # =====================================================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 102</p>',
+       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · Next.js 9강</p>',
        f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">이미지, 폰트,<br>환경 변수</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">사진은 줄여서, 글꼴은 우리 서버에서,<br>서버 주소는 코드 밖에 둬요</p>']
 CX = 1240
 for k, (t, c, sub) in enumerate([("next/image", "#5BC4CC", "2.0MB 사진 → 6KB"), ("next/font", "#B9A6F2", "구글에 묻지 않는 글꼴"), (".env.local", "#E9B04A", "MENU_API_URL=…")]):
     cov.append(nbox(CX, 200 + k * 230, 520, 150, t, c, sub, 2 + k, fs=38, fill="#252C3A", subc="#C9D2E3"))
-W("cover", cov, "오늘은 Next.js가 사진, 글꼴, 설정 값을 다루는 방법을 배워요. 100까지 만든 next-cafe에 메뉴 사진을 넣고, 제목에 손글씨 느낌 글꼴을 입히고, 코드에 박혀 있던 파이썬 서버 주소를 코드 밖으로 빼요. 셋 다 103에서 배포하기 전에 정리해 둘 일이에요. 이 덱은 수업 내용을 복습하도록 정리했어요. 기준은 Next.js 16.5.1과 공식 문서예요.")
+W("cover", cov, "오늘은 Next.js가 사진, 글꼴, 설정 값을 다루는 방법을 배워요. 8강까지 만든 next-cafe에 메뉴 사진을 넣고, 제목에 손글씨 느낌 글꼴을 입히고, 코드에 박혀 있던 파이썬 서버 주소를 코드 밖으로 빼요. 셋 다 10강에서 배포하기 전에 정리해 둘 일이에요. 이 덱은 수업 내용을 복습하도록 정리했어요. 기준은 Next.js 16.5.1과 공식 문서예요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
@@ -78,7 +78,7 @@ wline = next(l for l in EL if "warning" in l)
 tl, th_, tlf = term(RX, 470, 584, [("cmd", "npx eslint app/page.tsx"), ("warn", "8:7  warning  Using `<img>` could result in"), ("warn", "slower LCP and higher bandwidth. …"), ("dim", "@next/next/no-img-element")], 19, "next-cafe · ESLint", rise(5))
 o.append(tl)
 o.append(tag(RX, 470 + th_ + 36, "create-next-app의 ESLint도 img를 바꾸라고 해요", SUB, 5, 24, lead=False, w=584))
-W("why", o, "56에서 배운 img 태그로 오늘의 추천 사진을 넣었어요. 사진은 휴대폰으로 찍은 것처럼 4032×3024에 2MB가 넘어요. 늦게 오는 모습이 보이게 사진 응답을 2.5초 늦춰서 찍었어요. 0.9초에는 사진 자리가 비어 있어서 오늘의 추천 글자가 바로 위에 붙어 있어요. 사진이 도착하면 그 자리를 차지하면서 글자가 360px 아래로 밀려 내려가요. 읽던 글자가 갑자기 움직이는 거예요. 게다가 화면에는 480px로 그리는데 원본 2MB를 그대로 받아요. create-next-app에 들어 있는 ESLint를 돌리면 img 대신 next/image의 Image를 쓰라는 경고가 나와요. 경고 줄은 길어서 앞부분만 두 줄로 나눠 옮겼어요." + SLOW + PIC + SHOT)
+W("why", o, "HTML과 CSS 3강에서 배운 img 태그로 오늘의 추천 사진을 넣었어요. 사진은 휴대폰으로 찍은 것처럼 4032×3024에 2MB가 넘어요. 늦게 오는 모습이 보이게 사진 응답을 2.5초 늦춰서 찍었어요. 0.9초에는 사진 자리가 비어 있어서 오늘의 추천 글자가 바로 위에 붙어 있어요. 사진이 도착하면 그 자리를 차지하면서 글자가 360px 아래로 밀려 내려가요. 읽던 글자가 갑자기 움직이는 거예요. 게다가 화면에는 480px로 그리는데 원본 2MB를 그대로 받아요. create-next-app에 들어 있는 ESLint를 돌리면 img 대신 next/image의 Image를 쓰라는 경고가 나와요. 경고 줄은 길어서 앞부분만 두 줄로 나눠 옮겼어요." + SLOW + PIC + SHOT)
 
 o = [sec("why2")] + head(P1, "구글 글꼴을 link로 붙이면, 늦게 바뀌고 브라우저가 구글에 물어요")
 el1 = ed("w_font", "app/layout.tsx", left=96, top=196, w=760, fs=21, a=26, b=31)
@@ -86,7 +86,7 @@ o.append(el1.html())
 o.append(el1.lsp(1, 1, 3, bar=GOOG))
 el2 = ed("w_font", "app/globals.css", left=96, top=196 + el1.h + 30, w=760, fs=21, a=-3)
 o.append(el2.html())
-o.append(tag(96, 196 + el1.h + 30 + el2.h + 36, "60에서 배운 font-family로 제목에 Jua를 입혀요", SUB, 1, 24, lead=False))
+o.append(tag(96, 196 + el1.h + 30 + el2.h + 36, "HTML과 CSS 7강에서 배운 font-family로 제목에 Jua를 입혀요", SUB, 1, 24, lead=False))
 FX = 920
 c1, ch1 = crop_css(FX, 196, 440, "w_font_slow_900", 60, 150)
 c2, ch2 = crop_css(FX + 464, 196, 440, "w_font_slow_4000", 60, 150, rise(2))
@@ -100,7 +100,7 @@ o.append(sat_label(FX + 464, 196 + ch2 + 14, f"4초: Jua · 제목 폭 {w4:.0f}p
 rows = [(r["url"].split("/")[2] + "/" + r["url"].split("/")[-1][:22] + ("…" if len(r["url"].split("/")[-1]) > 22 else ""), r["type"].split(";")[0].split("/")[-1], KB(r["size"]), GOOG) for r in G_CSS + G_FILES]
 o.append(netrows(FX, 470, 904, rows, 19, rise(4), "Network · 브라우저가 구글에 보낸 요청"))
 o.append(tag(FX, 470 + 92 + 44 * len(rows) + 40, "손님 브라우저가 페이지를 열 때마다 구글에 물어요", GOOG, 4, 24, lead=False))
-W("why2", o, "글꼴도 60에서 배운 방법대로 붙여 봤어요. layout.tsx의 head에 구글 글꼴 주소를 link로 넣고, globals.css에서 제목에 Jua를 입혀요. 글꼴 응답을 2.5초 늦춰 찍으면 0.9초에는 기본 글꼴로 보이다가, 글꼴이 오면 Jua로 바뀌면서 제목 폭이 154px에서 126px로 줄어요. 글자가 다른 글꼴로 갈아입는 순간이 보이는 거예요. Network 탭을 보면 손님의 브라우저가 fonts.googleapis.com에 CSS를, fonts.gstatic.com에 글꼴 파일을 물어요. 페이지를 여는 사람마다 구글에 요청이 가요." + PRET + SLOW + SHOT)
+W("why2", o, "글꼴도 HTML과 CSS 7강에서 배운 방법대로 붙여 봤어요. layout.tsx의 head에 구글 글꼴 주소를 link로 넣고, globals.css에서 제목에 Jua를 입혀요. 글꼴 응답을 2.5초 늦춰 찍으면 0.9초에는 기본 글꼴로 보이다가, 글꼴이 오면 Jua로 바뀌면서 제목 폭이 154px에서 126px로 줄어요. 글자가 다른 글꼴로 갈아입는 순간이 보이는 거예요. Network 탭을 보면 손님의 브라우저가 fonts.googleapis.com에 CSS를, fonts.gstatic.com에 글꼴 파일을 물어요. 페이지를 여는 사람마다 구글에 요청이 가요." + PRET + SLOW + SHOT)
 
 o = [sec("why3")] + head(P1, "파이썬 서버 주소가 코드 두 곳에 적혀 있어요")
 e1 = ed("w_env", "data/menus.ts", left=96, top=196, w=1000, fs=22, a=9, b=19)
@@ -110,11 +110,11 @@ e2 = ed("w_env", "components/Notice.tsx", left=96, top=196 + e1.h + 30, w=1000, 
 o.append(e2.html())
 o.append(e2.boxw(2, e2.find("localhost:8000"), "http://localhost:8000", ENVC))
 CY_ = [("친구 컴퓨터는 8001번이에요", "두 파일을 고쳐야 하고, 고친 채 올리면 내 컴퓨터가 깨져요"),
-       ("배포한 서버에는 localhost:8000이 없어요", "103에서 올릴 서버는 다른 주소로 물어야 해요"),
+       ("배포한 서버에는 localhost:8000이 없어요", "10강에서 올릴 서버는 다른 주소로 물어야 해요"),
        ("비밀 키였다면", "코드에 적은 값은 git push와 함께 GitHub에 올라가요")]
 for k, (a_, b_) in enumerate(CY_):
     o.append(card(1160, 196 + k * 250, 664, 220, p(f"font-size:30px;font-weight:900;line-height:1.35;color:{ENVC}", e(a_)) + p(f"margin-top:12px;font-size:25px;line-height:1.5;color:{SUB}", e(b_)), 3 + k, ENVC if k < 2 else ERRC))
-W("why3", o, "100까지 만든 next-cafe는 메뉴와 공지를 파이썬 서버에서 받아요. 그런데 주소 http://localhost:8000이 data/menus.ts와 components/Notice.tsx 두 곳에 그대로 적혀 있어요. 같이 작업하는 친구 컴퓨터에서는 파이썬 서버가 8001번에서 돈다면 두 파일을 고쳐야 하고, 고친 채로 올리면 이번엔 내 컴퓨터에서 안 돼요. 103에서 배포하면 서버 컴퓨터에는 localhost:8000이 없어서 주소가 또 달라져요. 이 값이 비밀번호나 API 키였다면 git push 한 번에 GitHub에 그대로 올라가요. 주소처럼 컴퓨터마다 달라지는 값은 코드 밖에 두는 게 좋아요." + PRET)
+W("why3", o, "8강까지 만든 next-cafe는 메뉴와 공지를 파이썬 서버에서 받아요. 그런데 주소 http://localhost:8000이 data/menus.ts와 components/Notice.tsx 두 곳에 그대로 적혀 있어요. 같이 작업하는 친구 컴퓨터에서는 파이썬 서버가 8001번에서 돈다면 두 파일을 고쳐야 하고, 고친 채로 올리면 이번엔 내 컴퓨터에서 안 돼요. 10강에서 배포하면 서버 컴퓨터에는 localhost:8000이 없어서 주소가 또 달라져요. 이 값이 비밀번호나 API 키였다면 git push 한 번에 GitHub에 그대로 올라가요. 주소처럼 컴퓨터마다 달라지는 값은 코드 밖에 두는 게 좋아요." + PRET)
 
 # big picture
 o = [sec("big")] + head(P1, "사진과 글꼴은 Next 서버가 준비하고, 주소는 코드 밖에서 읽어요")
@@ -148,7 +148,7 @@ N_ = [tok("i", S("ctl", "import") + " " + S("var", "Image") + " " + S("ctl", "fr
       "  " + tok("c", S("attr", "className") + "=" + S("str", '"mt-6 rounded-xl"')), tok("z", S("br", "/>"))]
 cA, hA, cyA = code_card(96, 250, 980, O_, 28, ' id="im0"' + MORPH_FROM(), title="page.tsx", path="next-cafe › app")
 cB, hB, cyB = code_card(96, 250, 980, N_, 28, MORPH(1, "im0"), title="page.tsx", path="next-cafe › app")
-o.append(p(f"position:absolute;left:96px;top:196px;font-size:28px;font-weight:900;color:{GRAY}", "56의 img", ' data-pdf="hide"'))
+o.append(p(f"position:absolute;left:96px;top:196px;font-size:28px;font-weight:900;color:{GRAY}", "HTML과 CSS 3강의 img", ' data-pdf="hide"'))
 o += [cA, cB]
 o.append(p(f"position:absolute;left:96px;top:196px;font-size:28px;font-weight:900;color:{IMGC};background:#F6F5F1;padding-right:300px", "next/image의 Image", fade(1)))
 o.append(tag(740, cyB(0), "next에 들어 있는 부품", IMGC, 1, 24))
@@ -222,8 +222,8 @@ oh, ohh, osc = ovl(1040, 196, 784, "i_remote_err-overlay-2", rise(2), maxh=700)
 o.append(oh)
 o.append(box(3, 1062, 432, 744, 76, ERRC, 4, 10))
 o.append(tag(1040, 196 + ohh + 40, "이 호스트(raw.githubusercontent.com)는 next.config에 없어요", ERRC, 3, 24, lead=False))
-o.append(note(96, 196 + ea.h + 30, 880, "56에서 만든 라떼 그림을 GitHub 주소로 불러왔어요.", SUB, 24))
-W("img5", o, "가게 소개 page에 56 챕터에서 그린 라떼 그림을 GitHub 주소로 넣어 봤어요. 그대로 저장하면 페이지가 열리지 않고 Next.js 오류 창이 떠요. Invalid src prop, hostname raw.githubusercontent.com is not configured under images in your next.config.js라고 해요. Image는 사진을 Next 서버가 대신 받아서 줄여 주는 부품이라, 아무 주소나 받으면 남의 서버 사진을 줄여 주는 창구가 돼 버려요. 그래서 받을 곳을 next.config에 적은 주소만 허락해요." + PRET + OVL)
+o.append(note(96, 196 + ea.h + 30, 880, "HTML과 CSS 3강에서 만든 라떼 그림을 GitHub 주소로 불러왔어요.", SUB, 24))
+W("img5", o, "가게 소개 page에 HTML과 CSS 3강 챕터에서 그린 라떼 그림을 GitHub 주소로 넣어 봤어요. 그대로 저장하면 페이지가 열리지 않고 Next.js 오류 창이 떠요. Invalid src prop, hostname raw.githubusercontent.com is not configured under images in your next.config.js라고 해요. Image는 사진을 Next 서버가 대신 받아서 줄여 주는 부품이라, 아무 주소나 받으면 남의 서버 사진을 줄여 주는 창구가 돼 버려요. 그래서 받을 곳을 next.config에 적은 주소만 허락해요." + PRET + OVL)
 
 o = [sec("img6")] + head(P2, "next.config.ts의 images.remotePatterns에 받을 곳을 적어요")
 ec = ed("i_remote", "next.config.ts", left=96, top=196, w=960, fs=24, a=14, b=23)
@@ -291,7 +291,7 @@ o.append(el.lsp(1, 1, 1, bar=FONTC))
 o.append(lspot_off(2))
 o.append(el.tint(2, 6, 3, FONTC, 0.18))
 o.append(tag(el.end(7) + 30, el.cy(7), "weight가 없어도 돼요 (가변 글꼴)", FONTC, 2, 22))
-o.append(note(96, 196 + el.h + 14, 1060, "11~19줄 metadata는 101에서 만든 그대로예요.", SUB, 22))
+o.append(note(96, 196 + el.h + 14, 1060, "11~19줄 metadata는 8강에서 만든 그대로예요.", SUB, 22))
 eb2 = Ed(96, 196 + el.h + 66, 1060, LM[20:24], fname="layout.tsx", fs=21, start=21, path="next-cafe › app › layout.tsx", clip=True, min_fs=17)
 o.append(eb2.html())
 o.append(eb2.under(3, 3, "${notoSansKr.className}", FONTC))
@@ -299,5 +299,5 @@ el.h = el.h + 66 + eb2.h
 bs_, hs_ = bshot(1220, 196, 604, "f_site_menu", url="localhost:3000/menu", h_css=620, attrs=rise(4))
 o.append(hs_)
 o.append(tag(1220, 196 + bs_.h + 36, "메뉴, 소개 page까지 모두 Noto Sans KR", FONTC, 4, 24, lead=False, w=604))
-o.append(note(96, 196 + el.h + 26, 1060, "95에서 본 Geist 줄도 같은 방법이에요. 한글이 없는 글꼴이라 Noto Sans KR로 바꿨어요.", SUB, 24, fade(4)))
-W("font4", o, "page 하나가 아니라 사이트 전체에 글꼴을 입히려면 모든 page를 감싸는 layout.tsx에서 해요. Noto_Sans_KR을 불러서 body의 className에 notoSansKr.className을 더해요. Noto Sans KR은 굵기를 자유롭게 고를 수 있는 가변 글꼴이라 weight를 적지 않아도 돼요. 이제 메뉴, 가게 소개 page까지 모두 Noto Sans KR로 나와요. create-next-app이 처음 넣어 둔 Geist 줄도 같은 방법이었어요. Geist에는 한글이 없어서 우리 카페에는 Noto Sans KR로 바꿨어요. Jua처럼 제목에만 쓰는 글꼴은 page에서 그대로 써요. 11~19줄의 metadata는 101에서 채운 값을 건드리지 않아요." + PRET + SHOT)
+o.append(note(96, 196 + el.h + 26, 1060, "2강에서 본 Geist 줄도 같은 방법이에요. 한글이 없는 글꼴이라 Noto Sans KR로 바꿨어요.", SUB, 24, fade(4)))
+W("font4", o, "page 하나가 아니라 사이트 전체에 글꼴을 입히려면 모든 page를 감싸는 layout.tsx에서 해요. Noto_Sans_KR을 불러서 body의 className에 notoSansKr.className을 더해요. Noto Sans KR은 굵기를 자유롭게 고를 수 있는 가변 글꼴이라 weight를 적지 않아도 돼요. 이제 메뉴, 가게 소개 page까지 모두 Noto Sans KR로 나와요. create-next-app이 처음 넣어 둔 Geist 줄도 같은 방법이었어요. Geist에는 한글이 없어서 우리 카페에는 Noto Sans KR로 바꿨어요. Jua처럼 제목에만 쓰는 글꼴은 page에서 그대로 써요. 11~19줄의 metadata는 8강에서 채운 값을 건드리지 않아요." + PRET + SHOT)

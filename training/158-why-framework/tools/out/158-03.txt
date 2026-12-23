@@ -1,0 +1,6 @@
+>>> from langchain.chains import RetrievalQA
+ModuleNotFoundError: No module named 'langchain.chains'
+>>> from langchain.agents import AgentExecutor
+ImportError: cannot import name 'AgentExecutor' from 'langchain.agents'
+>>> from langchain.llms import Ollama
+ModuleNotFoundError: No module named 'langchain.llms'

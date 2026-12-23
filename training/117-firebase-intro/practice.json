@@ -1,0 +1,286 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "117-firebase-intro 덱의 터미널 화면(챕터 도구로 실제 실행한 출력)",
+ "cells": [
+  {
+   "id": "why-1",
+   "page": 3,
+   "title": "주문이 내 노트북의 파일 하나에 쌓여요",
+   "part": "1 · 왜 필요한가",
+   "steps": [
+    {
+     "cmd": "git status --short",
+     "out": [
+      " M data/orders.json"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "min1-2",
+   "page": 6,
+   "title": "firebase는 앱에, firebase-tools는 개발용으로 설치해요",
+   "part": "2 · 가장 작은 예제",
+   "steps": [
+    {
+     "cmd": "npm ls firebase firebase-tools",
+     "out": [
+      "next-cafe@0.1.0 ~/next-cafe",
+      "+-- firebase-tools@16.0.0",
+      "`-- firebase@13.5.1"
+     ]
+    },
+    {
+     "cmd": "npx firebase --version",
+     "out": [
+      "16.0.0"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "min2-2",
+   "page": 7,
+   "title": "에뮬레이터를 켜면 Firestore와 Auth가 내 컴퓨터에서 떠요",
+   "part": "2 · 가장 작은 예제",
+   "steps": [
+    {
+     "cmd": "npx firebase emulators:start --project demo-next-cafe",
+     "out": [
+      "i  emulators: Starting emulators: auth, firestore",
+      "i  emulators: Detected demo project ID \"demo-next-cafe\", emulated services will use a demo config",
+      "uration and attempts to access non-emulated services for this project will fail.",
+      "i  firestore: Firestore Emulator logging to firestore-debug.log",
+      "✔  firestore: Firestore Emulator was started in standard edition.",
+      "✔  firestore: Firestore Emulator UI websocket is running on 9150.",
+      "  ✔  All emulators ready! It is now safe to connect your app.",
+      "  i  View Emulator UI at http://127.0.0.1:4000/",
+      "  Emulator         Host:Port        View in Emulator UI",
+      "  Authentication   127.0.0.1:9099   http://127.0.0.1:4000/auth",
+      "  Firestore        127.0.0.1:8080   http://127.0.0.1:4000/firestore",
+      "  Emulator Hub host: 127.0.0.1 port: 4400"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "min3-2",
+   "page": 8,
+   "title": "스크립트 하나로 첫 문서를 써요",
+   "part": "2 · 가장 작은 예제",
+   "steps": [
+    {
+     "cmd": "node scripts/hello-firestore.mjs",
+     "out": [
+      "새 문서 ID: WhgWVZrQLdj4gRgo3ESU",
+      "WhgWVZrQLdj4gRgo3ESU 라떼가 고소해요"
+     ]
+    },
+    {
+     "cmd": "node scripts/hello-firestore.mjs \"아메리카노가 진해요\"",
+     "out": [
+      "새 문서 ID: 4zYQxiYpgNO45WnzUR0q",
+      "4zYQxiYpgNO45WnzUR0q 아메리카노가 진해요",
+      "WhgWVZrQLdj4gRgo3ESU 라떼가 고소해요"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "er1-1",
+   "page": 23,
+   "title": "Java가 25보다 낮으면 에뮬레이터가 켜지지 않아요",
+   "part": "5 · 오류와 함정",
+   "steps": [
+    {
+     "cmd": "java -version",
+     "out": [
+      "openjdk version \"21.0.13.1\" 2026-11-17"
+     ]
+    },
+    {
+     "cmd": "npx firebase emulators:start --project demo-next-cafe",
+     "out": [
+      "i  emulators: Shutting down emulators.",
+      "Error: firebase-tools no longer supports Java version before 25. Please install a JDK at version 25 or above to get a compatibl",
+      "e runtime.",
+      "",
+      "# JDK 25를 설치하고 새 터미널을 연 뒤"
+     ]
+    },
+    {
+     "cmd": "java -version",
+     "out": [
+      "openjdk version \"25.0.5.1\" 2026-11-17"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "er2-2",
+   "page": 24,
+   "title": "101자를 남기면 규칙이 막아요: PERMISSION_DENIED",
+   "part": "5 · 오류와 함정",
+   "steps": [
+    {
+     "cmd": "node scripts/hello-firestore.mjs \"$(node -p '\"가\".repeat(101)')\"",
+     "note": "$( ) 안의 명령이 가를 101번 이어 쓴 글자를 만들어 넣어요.",
+     "out": [
+      "[FirebaseError: 7 PERMISSION_DENIED:",
+      "false for 'create' @ L7] {",
+      "  code: 'permission-denied',"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "er3-2",
+   "page": 25,
+   "title": "테스트 모드 규칙은 누구에게나 열려 있다가, 날짜가 지나면 닫혀요",
+   "part": "5 · 오류와 함정",
+   "steps": [
+    {
+     "cmd": "node scripts/hello-firestore.mjs \"$(node -p '\"가\".repeat(101)')\"",
+     "note": "$( ) 안의 명령이 가를 101번 이어 쓴 글자를 만들어 넣어요.",
+     "out": [
+      "새 문서 ID: ofyFnAJMUDJfbLvypQbl"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "er4-1",
+   "page": 26,
+   "title": "에뮬레이터를 안 켰으면 화면은 조용히 비어 있어요",
+   "part": "5 · 오류와 함정",
+   "steps": [
+    {
+     "cmd": "node scripts/hello-firestore.mjs",
+     "out": [
+      "@firebase/firestore: Firestore (13.5.0): GrpcConnection RPC 'Write' stream 0x380bf9c7 error. Code: 14 Message: 14 UNAVAILABLE: No connection establish",
+      "ed. Last error: Error: connect ECONNREFUSED 127.0.0.1:8080.",
+      "(같은 줄이 20초 동안 7번 찍히고 끝나지 않아요)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "er5-2",
+   "page": 27,
+   "title": "처음 요청을 보낸 뒤에 다른 주소로 다시 연결하면 오류가 나요",
+   "part": "5 · 오류와 함정",
+   "steps": [
+    {
+     "cmd": "node scripts/hello-twice.mjs",
+     "out": [
+      "새 문서 ID: GONnfY9h3qptL3CGqxYv",
+      "같은 주소로 한 번 더 연결: 지나갔어요",
+      "[FirebaseError: Firestore has already been started and its settings can no longer be changed. You can only modify settings before calling any other me",
+      "thods on a Firestore object.] {",
+      "  code: 'failed-precondition',"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rt1-2",
+   "page": 28,
+   "title": "매일 쓰는 순서: .env.local 한 줄과 터미널 두 개",
+   "part": "6 · 실제 상황",
+   "steps": [
+    {
+     "cmd": "npx firebase emulators:start --project demo-next-cafe",
+     "out": [
+      "…",
+      "  ✔  All emulators ready! It is now safe to connect your app.",
+      "  i  View Emulator UI at http://127.0.0.1:4000/"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rt1-3",
+   "page": 28,
+   "title": "매일 쓰는 순서: .env.local 한 줄과 터미널 두 개",
+   "part": "6 · 실제 상황",
+   "steps": [
+    {
+     "cmd": "npm run dev",
+     "out": [
+      "▲ Next.js 16.5.1 (Turbopack)",
+      "- Local:         http://localhost:3000",
+      "- Environments: .env.local",
+      "✓ Ready in 264ms"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rt2-1",
+   "page": 29,
+   "title": "에뮬레이터는 끄면 데이터가 사라져요. --export-on-exit로 남겨요",
+   "part": "6 · 실제 상황",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# 그냥 껐다 켠 뒤"
+     ]
+    },
+    {
+     "cmd": "node scripts/hello-firestore.mjs",
+     "out": [
+      "새 문서 ID: pVlwXgoVbuhMn7hgo13t",
+      "pVlwXgoVbuhMn7hgo13t 라떼가 고소해요"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rt2-2",
+   "page": 29,
+   "title": "에뮬레이터는 끄면 데이터가 사라져요. --export-on-exit로 남겨요",
+   "part": "6 · 실제 상황",
+   "steps": [
+    {
+     "cmd": "npx firebase emulators:start --project demo-next-cafe --export-on-exit=./emulator-data",
+     "out": [
+      "… (Ctrl+C)",
+      "i  Automatically exporting data using --export-on-exit \"./emulator-data\" please",
+      " wait for the export to finish...",
+      "✔  Export complete"
+     ]
+    },
+    {
+     "cmd": "npx firebase emulators:start --project demo-next-cafe --import=./emulator-data --export-on-exit",
+     "out": [
+      "i  firestore: Importing data from ~/next-cafe/emulator-data/firestore_export/fi",
+      "restore_export.overall_export_metadata"
+     ]
+    },
+    {
+     "cmd": "node scripts/hello-firestore.mjs \"아메리카노가 진해요\"",
+     "out": [
+      "새 문서 ID: 9sv63275CsEjUD7O9htA",
+      "9sv63275CsEjUD7O9htA 아메리카노가 진해요"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rt2-3",
+   "page": 29,
+   "title": "에뮬레이터는 끄면 데이터가 사라져요. --export-on-exit로 남겨요",
+   "part": "6 · 실제 상황",
+   "steps": [
+    {
+     "cmd": "git status --short",
+     "out": [
+      "?? emulator-data/"
+     ]
+    }
+   ]
+  }
+ ]
+}

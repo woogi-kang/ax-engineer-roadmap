@@ -163,12 +163,13 @@ rec("e-time", KS, ["SELECT course_name, start_time,",
                    "       END AS 시간대",
                    "FROM courses",
                    "ORDER BY start_time;"])
-rec("e-sms", KS, ["SELECT name, birth_year, phone,",
-                  "       CASE WHEN birth_year <= 1960 THEN '할인' ELSE '청소년' END AS 안내",
-                  "FROM members",
-                  "WHERE (birth_year <= 1960 OR birth_year >= 2000)",
-                  "  AND phone IS NOT NULL",
-                  "ORDER BY birth_year DESC, name;"])
+rec("e-sms", KS, *[["SELECT name, region, birth_year, phone,",
+                    "       CASE WHEN birth_year <= 1960 THEN '할인' ELSE '청소년' END AS 안내",
+                    "FROM members",
+                    w,
+                    "  AND region = '마포구' AND phone IS NOT NULL",
+                    "ORDER BY birth_year DESC, name;"]
+                   for w in ("WHERE (birth_year <= 1960 OR birth_year >= 2000)", "WHERE birth_year <= 1960 OR birth_year >= 2000")])
 
 with open(os.path.join(HERE, "out.json"), "w") as f:
     json.dump(OUT, f, ensure_ascii=False, indent=1)

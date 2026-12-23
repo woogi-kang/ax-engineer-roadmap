@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState, useEffect } from "react";
+import { useActionState } from "react";
 import { placeOrder, type OrderFormState } from "@/app/cart/actions";
 import { useCartStore } from "./CartStoreProvider";
 
@@ -10,15 +10,15 @@ const initialState: OrderFormState = { message: "" };
 export default function OrderForm() {
   const items = useCartStore((s) => s.items);
   const clear = useCartStore((s) => s.clear);
-  const [state, formAction, pending] = useActionState(placeOrder, initialState);
+  const [state, formAction, pending] = useActionState(sendOrder, initialState);
 
-  useEffect(() => {
-    if (state.orderId) {
-      clear();
-    }
-  }, [state.orderId, clear]);
+  async function sendOrder(prevState: OrderFormState, formData: FormData) {
+    const next = await placeOrder(prevState, formData);
+    if (next.orderId) clear();
+    return next;
+  }
 
-  if (state.orderId) {
+  if (state.orderId && items.length === 0) {
     return (
       <div className="mt-6">
         <p className="text-xl font-bold text-amber-900">{state.message}</p>
@@ -59,7 +59,7 @@ export default function OrderForm() {
       >
         {pending ? "주문하는 중..." : "주문하기"}
       </button>
-      {state.message && !state.errors && (
+      {state.message && !state.errors && !state.orderId && (
         <p className="text-red-700">{state.message}</p>
       )}
     </form>

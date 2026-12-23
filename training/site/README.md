@@ -22,7 +22,7 @@ PORT=8766 npm run preview &   # PDF 다운로드도 확인하려면 먼저 필�
 # 선택 검사에는 Playwright와 Chromium이 필요해요.
 # npm install --no-save --package-lock=false playwright && npx playwright install chromium
 npm run qa       # 모든 화면을 1440, 390 폭으로 열어 넘침, 오류, 깨진 링크를 찾아요 (THEME=dark 로 어두운 화면)
-npm run qa:click # 찾기, 거르기, 플레이어, 실습 칸, 확인 문제, 테마, 휴대폰 목차를 눌러 봐요
+npm run qa:click # 찾기, 거르기, 플레이어, 탭, 실습 칸, 확인 문제, 파일 받기, 테마를 눌러 봐요
 ```
 
 ## Cloudflare Pages에서 빌드할 때
@@ -44,7 +44,8 @@ npm run qa:click # 찾기, 거르기, 플레이어, 실습 칸, 확인 문제, �
 | AX 강의, 에이전트 심화, 실무 프로젝트 | `content/ax/`, `content/harness/`, `public/ax/` (목차, 퀴즈와 연결 정보는 `lib/ax.ts`) |
 | 강의 단계, 묶음, 레벨, 챕터, 꿀팁, 소식 | `training/curriculum.json` |
 | 목록의 단계별 표시와 짧은 목표 | `content/course-display.json` |
-| 슬라이드 쪽 번호, 예측 문제, 해설 | `content/experiments.json` |
+| 직접 해 보기 장면 | `content/experiments/<폴더>.json`. React 장면의 단계별 값은 `scripts/record-react.mjs`가 실제 React로 돌려 `content/experiments/recorded/`에 써요 |
+| 아직 장면으로 옮기지 않은 강의의 예측 문제 | `content/experiments.json` |
 | 챕터 교안, 학습 목표, 구성(파트와 쪽) | 챕터 `README.md` (`lib/chapter.ts`) |
 | 슬라이드, PDF | 빌드할 때 HTML을 `public/decks/`로 복사해요. PDF는 `pdf-manifest.json`에 등록한 버전만 R2에서 불러와요. |
 | 로드맵 5단계, 주제 문서, 업무 사례, 공개 사례, 실패·중단 사례, 템플릿, 채용 현황, 용어 사전 | [저장소 루트](../../README.md) (다른 작업본은 `ROADMAP_DIR`로 지정) |
@@ -52,6 +53,7 @@ npm run qa:click # 찾기, 거르기, 플레이어, 실습 칸, 확인 문제, �
 | 로드맵 주제와 강의 챕터 잇기 | `content/roadmap-links.json` |
 | 덱 표지 그림 | `assets/covers/` (`npm run covers -- 폴더`로 찍어요. 표지의 옛 강의 이름은 사이트 이름으로 바꿔 찍어요) |
 | 파트 첫 장 그림 | `assets/parts/<폴더>/<쪽>.jpg`, 꿀팁은 `assets/parts/extras/<폴더>/` (`node scripts/shoot-parts.mjs [폴더]`로 찍어요. 덱이나 README 구성 표를 고치면 다시 찍어요) |
+| 미니 프로젝트 그림 | `../projects/<이름>/img/` (`npm run figures -- 이름`으로 찍어요. 도해는 `scripts/project-figures/diagrams.mjs`, 예시 답안 화면은 `screens.mjs`에 있어요) |
 | 도구 로고 | `assets/logos/` (devicon MIT 컬러 로고, uv, HTML5, React, Next.js는 Simple Icons CC0) |
 
 ## 주소
@@ -81,7 +83,7 @@ npm run qa:click # 찾기, 거르기, 플레이어, 실습 칸, 확인 문제, �
 | `components/ui.tsx` | `Ic`(lucide 아이콘 이름으로), `Ict`(아이콘 칸), `Logo`, `Cover`, `More`(펼쳐 보기), `Crumb`, `PageHead`, `SecHead`, `Diff` |
 | `components/` | `Lesson`(교안 절, `lib/lesson.ts`가 명령 카드, 문제 해결 카드, 코드 복사 버튼을 만들어요), `SideNav`, `SearchDialog`, `FilterChips`(거르기), `DeckLayout`(슬라이드와 목차), `ChapterBody`(스크롤 교안과 실습), `LecCard`, `LibTiles` |
 | `lib/` | `content.ts`(강의), `roadmap.ts`(로드맵 레포), `links.ts`, `chapter.ts`, `markdown.ts`, `search.ts`, `site.ts`(이름, 메뉴, 아이콘), `logos.ts` |
-| `scripts/` | `copy-assets.mjs`, `copy-engines.mjs`, `check-build.mjs`, `practice-check.mjs`, `shoot-covers.mjs`, `shoot-parts.mjs`, `qa.cjs`, `practice/`(실습 칸 데이터 만들기) |
+| `scripts/` | `copy-assets.mjs`, `copy-engines.mjs`, `check-build.mjs`, `practice-check.mjs`, `shoot-covers.mjs`, `shoot-parts.mjs`, `project-figures/`(미니 프로젝트 그림), `check-markdown.mjs`, `qa.cjs`, `practice/`(실습 칸 데이터 만들기) |
 | `engines/` | 실습 칸 엔진 코드(파이썬 Pyodide, SQL PGlite, psql 화면 모양). 브라우저 워커와 `scripts/practice-check.mjs`가 같이 써요. `scripts/copy-engines.mjs`가 빌드 전에 `public/engines/`로 복사해요 |
 | `app/library/` | 업무 사례, 공개 AX 사례, 실패·중단 사례, 실무 템플릿을 탭으로 연결해요. 채용 현황은 머리글 메뉴에서 열어요. 모양은 `library.css`, 데이터는 `lib/library.ts`(case.json, 공개·실패 사례 JSON, 월간 채용 JSON, 직무 해설과 추가 공고), 거르기는 `components/LibFilter.tsx`(묶음 여러 개와 찾기 칸, 주소 뒤 `?키=값`), 복사 버튼은 `components/CopyText.tsx` |
 
@@ -113,6 +115,7 @@ npm run qa:click # 찾기, 거르기, 플레이어, 실습 칸, 확인 문제, �
           "code": "word = \"python\"\nprint(word[2:5])",
           "choices": ["`yth`", "`tho`", "`thon`"],
           "answer": 1,
+          "notes": ["`yth`는 1번 선부터 자른 `word[1:4]`예요.", "", "`thon`은 끝까지 자른 `word[2:6]`이에요."],
           "explain": "`[2:5]`는 2번 선부터 5번 선까지 잘라요.",
           "page": 7,
           "verify": "py"
@@ -124,7 +127,9 @@ npm run qa:click # 찾기, 거르기, 플레이어, 실습 칸, 확인 문제, �
 ```
 
 - `part`는 챕터 README 구성 표의 파트 이름에서 앞 번호를 뺀 것이에요. 들어가기와 정리 파트에는 문제를 두지 않아요.
+- `notes`는 보기마다 왜 틀렸는지 적는 칸이에요. 틀린 보기를 고르면 그 줄이 먼저 나와요. 보기와 개수를 맞추고 정답 자리는 `""`로 비워요. 없어도 되지만, 새 문제에는 적어요.
+- 번외 강의는 `extras/<이름>/quiz.json`에 같은 형식으로 둬요. `code`의 색은 정규 강의는 번호로, 번외는 이름으로 정해요(`react-`로 시작하면 tsx, 나머지는 bash).
 - `answer`는 정답 보기 번호(0부터), `page`는 다시 볼 슬라이드 쪽이에요. 그 파트 쪽 안이어야 해요.
-- 문제, 정답, 해설은 교안과 덱의 실제 출력에만 근거해요. 그 챕터까지 배운 범위(CLAUDE.md 수업 규칙)를 넘지 않아요.
+- 문제, 정답, 해설은 교안과 덱의 실제 출력에만 근거해요. 그 챕터까지 배운 범위(`training/scope/`의 범위 파일)를 넘지 않아요.
 - `verify: "py"`를 붙이면 점검할 때 `code`를 python3로 실행해서 출력이 정답 보기와 같은지 봐요.
 - `npm run quiz`(빌드 뒤에도 저절로 돌아요)가 형식, 파트 이름, 쪽 번호, 정답 번호, 실행 결과를 확인해요.

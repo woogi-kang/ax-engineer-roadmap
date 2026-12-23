@@ -108,7 +108,7 @@ export default async function GlossaryPage() {
                 {x.link.chapters?.map((n) => {
                   const c = byNo.get(n)!;
                   return (
-                    <Link key={n} className="gl-topic" href={`/chapters/${c.dir}/`} title={`${c.stageTitle} ${c.seq} · 수업 자료 ${n}`}>
+                    <Link key={n} className="gl-topic" href={`/chapters/${c.dir}/`} title={c.label}>
                       <Logo k={chapterLogo(n, c.track)} size={18} />
                       {c.title}
                     </Link>

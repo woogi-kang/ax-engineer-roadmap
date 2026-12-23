@@ -1,0 +1,5 @@
+뜻으로: groups.md#1, hours.md#2, points.md#2, refund.md#1, groups.md#2
+글자로: refund.md#1, groups.md#1, hours.md#1
+groups.md#1  0.03252
+refund.md#1  0.03202
+hours.md#2  0.01613

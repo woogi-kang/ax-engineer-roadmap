@@ -5,17 +5,17 @@
     "at": "2026-11-25T13:00:00Z"
   },
   "lists": "css",
-  "title": "다중 선형 회귀와 ML 기초 정리",
+  "title": "다중 선형 회귀",
   "order": [
     "cover",
     "toc",
     "setup",
     "font",
+    "data",
     "why",
     "big",
     "formula",
     "terms",
-    "data",
     "seaborn",
     "subplots",
     "sargs",
@@ -74,7 +74,7 @@
     },
     "p2": {
       "description": "그래프로 먼저 보기",
-      "start": "data"
+      "start": "seaborn"
     }
   },
   "faces": {

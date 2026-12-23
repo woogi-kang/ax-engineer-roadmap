@@ -27,12 +27,13 @@ def mpl(kind):
     os.environ.pop("MATPLOTLIBRC", None)   # a machine-wide rc would win over the folder above
 
 
-def run(cells, name=None, kind="ko"):
+def run(cells, name=None, kind="ko", first=1):
+    """first: number of the first chart. With first=0 the first chart (empty axes, not in the deck) is not saved."""
     mpl(kind)
     nb = nbformat.v4.new_notebook()
     nb.cells = [nbformat.v4.new_code_cell(c) for c in cells]
     nbclient.NotebookClient(nb, kernel_name="python3", allow_errors=True, timeout=300).execute()
-    k = 0
+    k = first - 1
     for c in nb.cells:
         print(f"--- [{c.execution_count}] {c.source!r}")
         for o in c.outputs:
@@ -44,6 +45,7 @@ def run(cells, name=None, kind="ko"):
                 d = o.get("data", {})
                 if "image/png" in d and name:
                     k += 1
+                if "image/png" in d and name and k:
                     fn = os.path.join(SHOTS, f"{name}-{k}.png")
                     with open(fn, "wb") as f:
                         f.write(base64.b64decode(d["image/png"]))
@@ -90,6 +92,9 @@ sns.scatterplot(data=df, x="sleep_hours", y="score", ax=axes[1])
 sns.scatterplot(data=df, x="practice_count", y="score", ax=axes[2])
 
 plt.show()'''
+AXES = '''fig, axes = plt.subplots(1, 3, figsize=(16, 5))
+print(type(axes))
+print(axes.shape)'''
 CORR = '''corr = df.corr()
 corr.round(2)'''
 HEAT = '''plt.figure(figsize=(7, 5))
@@ -142,8 +147,16 @@ for col in cols:
 NOSLEEP = '''two_cols = ["study_hours", "practice_count"]
 m2 = LinearRegression()
 m2.fit(df[two_cols], y)
-print(f"수면 뺀 두 열 R2 {r2_score(y, m2.predict(df[two_cols])):.2f}")
-print(f"세 열 R2 {r2_score(y, y_pred):.2f}")'''
+print(f"수면 뺀 두 열 R2 {r2_score(y, m2.predict(df[two_cols])):.4f}")
+print(f"세 열 R2 {r2_score(y, y_pred):.4f}")'''
+RANDOM = '''import numpy as np
+
+rng = np.random.default_rng(42)
+junk = df[two_cols].copy()
+junk["random"] = rng.normal(0, 1, 10)
+m3 = LinearRegression()
+m3.fit(junk, y)
+print(f"난수 더한 세 열 R2 {r2_score(y, m3.predict(junk)):.4f}")'''
 PLAN = '''plan = pd.DataFrame({
     "study_hours":    [2, 3, 2, 2],
     "sleep_hours":    [6, 6, 7, 6],
@@ -159,19 +172,18 @@ table["오차 크기"] = table["오차"].abs()
 table.sort_values(by="오차 크기", ascending=False).head(3)'''
 CORE = [IMPORTS, FONTCELL, DATA.replace("\ndf", ""), ONE.split("\nprint")[0], XY, FIT.split("\n\nprint")[0]]
 
-print("=== main: multi.ipynb, 수업 순서 그대로 뒤에 학습 단계", flush=True)
-run([IMPORTS, FONTCELL, DATA, ONE, SCATTER, CORR, HEAT, XY, FIT, COEF, PRED, HAND, SCORE, TRUEPRED, EACH, NOSLEEP, PLAN, ERRT,
-     'print(type(axes))\nprint(axes.shape)',
-     'X.head(3)',
-     'model.coef_.shape',
-     'new',
-     '''more = pd.DataFrame({
+MORE = '''more = pd.DataFrame({
     "study_hours":    [3, 4, 3, 3],
     "sleep_hours":    [7, 7, 8, 7],
     "practice_count": [20, 20, 20, 21]
 })
-model.predict(more).round(2)''',
-     ], "main")
+model.predict(more).round(2)'''
+
+# Same order as the pages of the deck, so the cell numbers on the slides are the numbers a student gets.
+# The last four cells are not numbered on the slides.
+print("=== main: multi.ipynb, 덱의 쪽 순서 그대로", flush=True)
+run([IMPORTS, FONTCELL, DATA, ONE, AXES, SCATTER, CORR, HEAT, XY, FIT, MORE, PRED, HAND, SCORE, TRUEPRED, EACH, NOSLEEP, RANDOM, PLAN, ERRT,
+     COEF, 'X.head(3)', 'model.coef_.shape', 'new'], "main", first=0)
 
 print("=== heat-nov: vmin, vmax 없이", flush=True)
 run([IMPORTS, FONTCELL, DATA.replace("\ndf", ""), 'corr = df.corr()', HEAT.replace("    vmin=-1,\n    vmax=1,\n", "")], "nov")

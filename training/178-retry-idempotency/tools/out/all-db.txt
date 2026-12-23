@@ -1,0 +1,13 @@
+shop_demo=# SELECT id, idem_key, body, reason, tries FROM dead_letter;
+ id | idem_key |          body           |               reason               | tries
+----+----------+-------------------------+------------------------------------+-------
+  1 | k1-0001  | {"menuId": 1, "qty": 2} | None 답을 못 받았어요: timed out   |     4
+  2 | k1-0002  | {"menuId": 9, "qty": 1} | 400 {"error": "9번 메뉴는 없어요"} |     1
+(2 rows)
+
+shop_demo=# SELECT * FROM cafe_order;
+ id | menu_id | qty | idem_key
+----+---------+-----+----------
+  1 |       1 |   2 | k1-0001
+  5 |       3 |   1 | k1-0003
+(2 rows)

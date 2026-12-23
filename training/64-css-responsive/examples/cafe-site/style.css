@@ -1,0 +1,152 @@
+/* 7강까지: 글꼴과 색 */
+body {
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  line-height: 1.7;
+}
+
+h1 {
+  color: #6b4423;
+}
+
+.menu-name {
+  color: #6b4423;
+  font-size: 26px;
+}
+
+.price {
+  color: #c2410c;
+  font-weight: 700;
+}
+
+footer {
+  color: #6a7180;
+  text-align: center;
+}
+
+/* 8강: 상자 모델 */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background-color: #f6f1e8;
+}
+header,
+main,
+footer {
+  padding: 24px;
+}
+header {
+  background-color: #f1dfc4;
+  border-radius: 0 0 16px 16px;
+}
+section {
+  margin-bottom: 32px;
+}
+article {
+  border: 2px solid #d9c3a0;
+  border-radius: 12px;
+  background-color: #ffffff;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+}
+aside {
+  border-left: 6px solid #a23b72;
+  background-color: #f6e7ef;
+  padding: 8px 20px;
+}
+footer {
+  background-color: #5a3a1c;
+  color: #ffffff;
+  border-radius: 16px 16px 0 0;
+}
+footer a {
+  color: #ffffff;
+}
+
+/* 9강: flex로 가로로 놓기, 10강: .menu-list는 grid로 */
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+nav ul {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.menu-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+.menu-list article {
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+footer {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* 10강: 페이지 틀 */
+body {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "header"
+    "main"
+    "aside"
+    "footer";
+  gap: 24px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+header {
+  grid-area: header;
+}
+main {
+  grid-area: main;
+}
+aside {
+  grid-area: aside;
+  align-self: start;
+}
+footer {
+  grid-area: footer;
+}
+
+/* 11강: 화면 크기 맞추기 */
+img {
+  max-width: 100%;
+  height: auto;
+}
+@media (width >= 600px) {
+  header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .menu-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pick {
+    grid-column: span 2;
+  }
+}
+@media (width >= 900px) {
+  .menu-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  body {
+    grid-template-columns: 1fr 260px;
+    grid-template-areas:
+      "header header"
+      "main aside"
+      "footer footer";
+  }
+}

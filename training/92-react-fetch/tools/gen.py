@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "React 13: 서버에서 메뉴 불러오기" (92) and slides/deck.json.
+"""Generates every slide of the deck "서버에서 데이터 불러오기" (React 13강) and slides/deck.json.
 
 Story: 89 ended with App = Header, MenuList, Footer; App keeps the cup count and passes onAdd; MenuList keeps the search
 keyword and maps `menus` from src/data/menu.ts. The deck opens there: changing the price of one drink means opening the app's

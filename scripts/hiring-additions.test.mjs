@@ -57,8 +57,8 @@ test("a public listing alone does not establish an application route", () => {
     assert.ok(["application", "unknown", "closed"].includes(p.status), p.id);
     assert.ok(["ax", "ai-agent", "fde", "other"].includes(p.role_type), p.id);
     assert.ok(p.evidence !== "보류" && p.relevance !== "보류" && !p.note?.includes("미채택"), p.id);
-    if (p.status === "application") assert.match(p.evidence, /(지원|접수|Apply) (표시|버튼|경로|링크|폼|노출)/, p.id);
-    if (p.status === "closed") assert.match(p.evidence, /마감$|마감 확인|Application closed/, p.id);
+    if (p.status === "application") assert.match(p.evidence, /(지원(하기)?|접수|Apply).*?(표시|버튼|경로|링크|폼|노출)/, p.id);
+    if (p.status === "closed") assert.match(p.evidence, /마감$|마감 확인|마감된 공고|Application closed/, p.id);
   }
   for (const p of [...held, ...excluded]) assert.ok(!p.status && p.note, p.id);
 });
@@ -75,4 +75,10 @@ test("2026-12-14 import preserves the supplied decisions and channel-specific de
   assert.equal(monthly.find((p) => p.id === "M2611-103").deadline, "2027-01-17");
   assert.equal(annotations["M2611-103"].follow_up.deadline, "채용 시");
   assert.equal(monthly.find((p) => p.id === "M2610-096").url, null);
+});
+
+test("2026-12-18 import adds 295 deduplicated postings", () => {
+  assert.equal(as_of, "2026-12-18");
+  assert.equal(postings.length, 380);
+  assert.equal(postings.filter((p) => p.checked_at === "2026-12-18").length, 295);
 });

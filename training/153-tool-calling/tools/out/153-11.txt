@@ -1,0 +1,3 @@
+{"type": "function", "function": {"name": "price", "description": "", "parameters": {"type": "object", "required": ["x"], "properties": {"x": {"type": "string", "description": ""}}}}}
+부르고 싶은 도구: price({'x': '카페 라떼'})
+답 글자: ''

@@ -1,0 +1,6 @@
+$ uv run report.py
+Traceback (most recent call last):
+  File "/Users/haneul/cafe-report/report.py", line 19, in <module>
+    with open(sys.argv[1], encoding="utf-8") as f:
+              ~~~~~~~~^^^
+IndexError: list index out of range

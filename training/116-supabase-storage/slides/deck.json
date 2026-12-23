@@ -5,7 +5,7 @@
     "at": "2026-12-15T05:00:00Z"
   },
   "lists": "js",
-  "title": "Supabase 4: Storage",
+  "title": "파일 저장소 (Storage)",
   "order": [
     "cover",
     "toc",

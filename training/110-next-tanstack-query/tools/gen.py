@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "Next.js 17: TanStack Query 1, 읽기와 캐시" (110) and slides/deck.json.
+"""Generates every slide of the deck "TanStack Query: 조회와 캐시" (Next.js 17강) and slides/deck.json.
 
 Story: 109 put the cart in Zustand; the browser owns it. The order list lives on the server (data/orders.json) and
 changes when other customers order, so the screen only holds a copy. Part 1 opens /orders written the 92 way (one

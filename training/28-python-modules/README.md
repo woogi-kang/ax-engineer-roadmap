@@ -1,12 +1,12 @@
-# 28 · 미니 프로젝트: 장바구니 (들여쓰기, items, 모듈)
+# 파이썬 프로그래밍 17강 · 미니 프로젝트: 장바구니 만들기
 
-> 수업에서 만든 장바구니 프로젝트(`product.py`, `cart.py`, `main.py`)를 다시 읽으면서 자주 막히는 세 가지를 풀어요. 들여쓰기가 어느 상자 소속인지 정하는 규칙, `for p, q in self.items.items()`에 무엇이 담기는지, 파일을 나누고 `import`하는 이유예요. 13의 꺼내 담기, 15의 `items()`, 17의 들여쓰기, 24~26의 클래스를 그대로 이어서 써요.
+> `product.py`, `cart.py`, `main.py` 세 파일로 장바구니 프로젝트를 만들고, 그 코드에서 자주 막히는 세 가지를 풀어요. 들여쓰기가 어느 상자 소속인지 정하는 규칙, `for p, q in self.items.items()`에 무엇이 담기는지, 파일을 나누고 `import`하는 이유예요. 2강의 꺼내 담기, 4강의 `items()`, 6강의 들여쓰기, 13~15강의 클래스를 그대로 이어서 써요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/28-python-modules/python-modules-slides.html) · [PDF 받기](https://axroadmap.com/decks/28-python-modules/python-modules-slides.pdf) | [27 · 클래스 4 (캡슐화)](../27-python-encapsulation) | [29 · Docker 1 (컨테이너 실행하기)](../29-docker-basics) |
+| [브라우저로 열기](https://axroadmap.com/decks/28-python-modules/python-modules-slides.html) · [PDF 받기](https://axroadmap.com/decks/28-python-modules/python-modules-slides.pdf) | [파이썬 프로그래밍 16강 · 캡슐화와 property](../27-python-encapsulation) | [파이썬 프로그래밍 18강 · 파이썬 명령줄 도구](../175-python-cli) |
 
 <!-- /curriculum:top -->
 
@@ -14,6 +14,7 @@
 
 이 챕터를 마치면 다음을 할 수 있어요.
 
+- 상품 틀 `Product`와 장바구니 틀 `Cart`를 두 파일에 나눠 만들고 `uv run`으로 실행해요.
 - 줄의 칸 수를 보고 그 줄이 `class`, `def`, `if`, `for` 중 어느 상자 안에 있는지 말해요.
 - VS Code에서 `Tab`과 `Shift+Tab`으로 여러 줄의 칸을 한꺼번에 맞춰요.
 - `a, b = (1, 2)`에서 출발해 `for p, q in cart.items.items():`에 무엇이 담기는지 설명해요.
@@ -26,14 +27,14 @@
 
 | 할 일 | 챕터 |
 | --- | :---: |
-| `a, b, c = 튜플`로 꺼내 담기 | 13 |
-| 딕셔너리 `items()`, `for k, v in d.items():`, `get()` | 15 |
-| `if`와 4칸 들여쓰기, 한 줄 `if else` | 17 |
-| `def`, `return` | 19 |
-| `class`, `__init__`, 메서드, `__str__` | 24, 25 |
-| 클래스 변수 | 26 |
+| `a, b, c = 튜플`로 꺼내 담기 | 2강 |
+| 딕셔너리 `items()`, `for k, v in d.items():`, `get()` | 4강 |
+| `if`와 4칸 들여쓰기, 한 줄 `if else` | 6강 |
+| `def`, `return` | 8강 |
+| `class`, `__init__`, 메서드, `__str__` | 13, 14강 |
+| 클래스 변수 | 15강 |
 
-수업에서 만든 `shopping-cart` 폴더를 VS Code로 열고 터미널에서 따라 쳐요. 코드는 수업 때 만든 장바구니 예제와 같아요.
+`shopping-cart` 폴더는 오늘 새로 만들어요. 아래 [실습](#실습) 1~5번을 먼저 하면 슬라이드에 나오는 `product.py`와 `cart.py`가 내 폴더에도 생겨요. 치다가 막히면 완성한 [product.py](./examples/shopping-cart/product.py), [cart.py](./examples/shopping-cart/cart.py)를 받아서 견줘 봐요.
 
 ## 구성
 
@@ -54,15 +55,7 @@
 
 콜론(`:`)으로 끝난 줄 다음은 4칸 더 들어가서 그 상자 안이 돼요. 같은 칸에서 시작하는 줄은 같은 상자이고, 왼쪽으로 나오면 그 상자가 끝나요.
 
-```python
-class Cart:                                  # 0칸
-    def add(self, product, qty):             # 4칸: Cart 상자 안
-        if product.is_sold_out():            # 8칸: add 상자 안
-            print("품절된 상품입니다.")         # 12칸: if 상자 안
-            return                           # 12칸: 품절일 때만 멈춰요
-```
-
-`return`을 8칸으로 꺼내면 `if` 밖이라 언제나 실행돼서, 아무것도 담기지 않아요.
+실습 3번의 `add`에서 `def`는 4칸이라 `Cart` 안이고, `if`는 8칸이라 `add` 안이에요. `return`은 12칸이라 `if` 안이고, 품절일 때만 실행돼요. `return`을 8칸으로 꺼내면 `if` 밖이라 언제나 실행돼서, 아무것도 담기지 않아요.
 
 ### `for p, q in 딕셔너리.items()`
 
@@ -73,9 +66,11 @@ class Cart:                                  # 0칸
 | `for name, qty in cart_items.items():` | 바퀴마다 한 쌍을 `name`, `qty`에 나눠 담아요 |
 | `for p, q in self.items.items():` | `p`에 `Product` 객체, `q`에 수량 |
 
-앞의 `self.items`는 `__init__`에서 만든 칸 이름이고, 뒤의 `.items()`는 딕셔너리 메서드예요.
+앞의 `self.items`는 `__init__`에서 만든 칸 이름이고, 뒤의 `.items()`는 딕셔너리 메서드예요. 12~18쪽의 `play.py`는 `shopping-cart` 폴더에 새 파일로 만들고 `uv run play.py`로 실행해요. 실습 5번까지 한 `cart.py`는 `uv run cart.py`를 치면 영수증이 세 장 나와요. 7, 8, 29쪽은 마지막 장을 화면과 견줘요. 실습 7번을 하기 전이면 16~18쪽과 29쪽의 `uv run main.py`에서도 테스트 영수증이 먼저 찍혀요.
 
-### import 모양
+### 파일을 나누는 이유와 import 모양
+
+상품을 고칠 때 `product.py`만 열면 돼서 찾기 쉬워요. `Product` 하나를 `cart.py`와 `main.py`가 복사 없이 같이 써요. 여럿이 일할 때 다른 파일을 맡으면 같은 줄을 동시에 고칠 일이 줄어요. 나눈 파일은 `import`로 이어요.
 
 | 모양 | 쓰는 법 | 고르는 때 |
 | --- | --- | --- |
@@ -89,39 +84,194 @@ class Cart:                                  # 0칸
 
 ## 실습
 
-### 1. 지금 코드 실행하기
+5번까지 장바구니를 만들고, 6번부터 파일을 나눠 쓰는 법을 연습해요.
+
+### 1. 프로젝트 만들기
+
+`hello-uv` 안이 아니라 홈 폴더에서 시작해요.
 
 ```bash
-uv run cart.py
+cd ~
+uv init --no-package shopping-cart
+cd shopping-cart
+uv run main.py
 ```
 
-`cart.py` 맨 아래의 테스트 코드가 실행돼서 장바구니가 세 번 찍혀요.
+`Hello from shopping-cart!`가 나오면 VS Code에서 File > Open Folder로 `shopping-cart` 폴더를 열어요. 이제부터 명령은 이 폴더의 터미널에서 쳐요.
 
-### 2. `items()`로 한 쌍씩 꺼내기
+### 2. 상품 틀 만들기
 
-`play.py`를 새로 만들어요.
+`product.py`를 새로 만들어요. 상품 번호는 15강의 클래스 변수로 하나씩 늘려요. `15_000`은 15000과 같은 숫자이고, 읽기 쉽게 끊어 적은 거예요.
 
 ```python
-cart_items = {"텀블러": 1, "무선 이어폰": 2}
+class Product:
+    next_id = 1
 
-for name, qty in cart_items.items():
-    print(name, qty)
+    def __init__(self, name, price, stock):
+        self.id = Product.next_id
+        Product.next_id += 1
+        self.name = name
+        self.price = price
+        self.stock = stock
+
+    def is_sold_out(self):
+        return self.stock == 0
+
+    def __str__(self):
+        stock_text = "품절" if self.is_sold_out() else f"재고 {self.stock}개"
+        return f"{self.id}: {self.name:<10} {self.price:>8,} {stock_text}"
 ```
 
-```bash
-uv run play.py
+`main.py`에 있던 내용을 지우고 이렇게 적어요.
+
+```python
+from product import Product
+
+print(Product("텀블러", 15_000, 10))
+print(Product("마우스패드", 9_000, 0))
+```
+
+`uv run main.py`를 치면 두 상품이 번호와 함께 나와요.
+
+```
+1: 텀블러          15,000 재고 10개
+2: 마우스패드         9,000 품절
+```
+
+### 3. 장바구니에 담기
+
+`cart.py`를 새로 만들어요. 장바구니 `self.items`는 딕셔너리예요. 키는 상품 객체, 값은 담은 수량이에요.
+
+```python
+from product import Product
+
+
+class Cart:
+    def __init__(self):
+        self.items = {}
+
+    def add(self, product, qty):
+        if product.is_sold_out():
+            print("품절된 상품입니다.")
+            return
+
+        in_cart_qty = self.items.get(product, 0)
+        extra_qty = product.stock - in_cart_qty
+        if qty > extra_qty:
+            print(f"재고가 부족합니다. (담을 수 있는 수량:{extra_qty}개)")
+            return
+
+        self.items[product] = self.items.get(product, 0) + qty
+        print(f"{product.name} {qty}개를 담았습니다.")
+```
+
+`main.py`를 이렇게 바꿔요. 재고가 10개인 텀블러를 2개, 9개 차례로 담아요. 무엇이 찍힐지 먼저 예상하고 `uv run main.py`를 쳐요.
+
+```python
+from product import Product
+from cart import Cart
+
+tumbler = Product("텀블러", 15_000, 10)
+pad = Product("마우스패드", 9_000, 0)
+
+cart = Cart()
+cart.add(tumbler, 2)
+cart.add(tumbler, 9)
+cart.add(pad, 1)
 ```
 
 ```
-텀블러 1
-무선 이어폰 2
+텀블러 2개를 담았습니다.
+재고가 부족합니다. (담을 수 있는 수량:8개)
+품절된 상품입니다.
 ```
 
-`for name, qty in cart_items:`처럼 `.items()`를 빼면 `ValueError: too many values to unpack (expected 2)`가 나요.
+### 4. 합계와 영수증
 
-### 3. import하면 테스트 코드가 같이 실행돼요
+`cart.py` 맨 아래에 이어서 적어요. 모두 `Cart`의 메서드라서 `def`를 `add`의 `def`와 같은 4칸에 맞춰요. `sum()` 안은 12강의 컴프리헨션에서 대괄호를 뺀 모양이고 결과는 같아요.
 
-`main.py`를 이렇게 바꿔요.
+```python
+    def is_empty(self):
+        return len(self.items) == 0
+
+    def subtotal(self):
+        return sum(p.price * q for p, q in self.items.items())
+
+    def shipping(self):
+        if self.is_empty(): return 0
+        return 0 if self.subtotal() >= 30_000 else 3_000
+
+    def total(self):
+        return self.subtotal() + self.shipping()
+
+    def show(self):
+        line = "-" * 40
+        print(line)
+        if self.is_empty():
+            print("장바구니 비어있습니다.")
+        for p, q in self.items.items():
+            print(f"{p.name:<10} x {q:<3} = {p.price * q:>12,}원")
+        print(line)
+        print(f"{'상품 합계':<10} {self.subtotal():>15,}원")
+        print(f"{'배송비':<10} {self.shipping():>15,}원")
+        print(f"{'결제 금액':<10} {self.total():>15,}원")
+        print(line)
+```
+
+`main.py` 맨 아래에 `cart.show()`를 더하고 `uv run main.py`를 치면, 앞의 세 줄 뒤에 영수증이 나와요.
+
+```
+----------------------------------------
+텀블러        x 2   =       30,000원
+----------------------------------------
+상품 합계               30,000원
+배송비                      0원
+결제 금액               30,000원
+----------------------------------------
+```
+
+첫 `cart.add(tumbler, 2)`의 2를 1로 바꾸면 영수증의 수량은 몇일까요? 먼저 예상하고 실행해 봐요. 1개만 담으면 9개를 더 담을 수 있어서 이번에는 10이 나와요. 확인했으면 다시 2로 되돌려요.
+
+### 5. 결제, 빼기, 테스트 코드
+
+`cart.py` 맨 아래에 결제를 이어 적어요. 영수증을 찍고, 담은 수량만큼 재고를 줄이고, `clear()`로 장바구니를 비워요.
+
+```python
+    def checkout(self):
+        if self.is_empty(): return
+
+        self.show()
+        for p, q in self.items.items():
+            p.stock -= q
+        self.items.clear()
+        print("결제가 완료되었습니다. 감사합니다!")
+```
+
+`main.py`의 `cart.show()`를 `cart.checkout()`으로 바꾸고 그 아래에 `print(tumbler)`를 적어요. 다시 실행하면 영수증 아래에 결제 안내가 나오고, 마지막 줄의 텀블러 재고가 10개에서 8개로 줄어요.
+
+빼기 `remove(self, product, qty)`는 직접 만들어 봐요. 장바구니에 없는 상품이면 안내만 찍고 끝내요. 담은 수량보다 적게 빼면 수량만 줄이고, 그 밖에는 `del self.items[product]`로 상품을 통째로 빼요. 다 만들면 [완성한 cart.py](./examples/shopping-cart/cart.py)의 26~40번 줄과 견줘요.
+
+끝으로 `cart.py` 맨 아래에 테스트 코드를 붙여요. 이번에는 `Cart` 밖이라 맨 왼쪽에서 시작해요.
+
+```python
+tumbler = Product("텀블러", 15_000, 10)
+earphone = Product("무선 이어폰", 89_000, 3)
+
+cart = Cart()
+cart.show()
+cart.add(tumbler, 1)
+cart.show()
+cart.add(earphone, 2)
+cart.show()
+```
+
+`uv run cart.py`를 치면 영수증이 세 장 찍혀요. 텀블러 1개만 담은 둘째 영수증에는 합계가 3만 원보다 적어서 배송비 3,000원이 붙어요.
+
+슬라이드는 `cart.py` 51번 줄처럼 줄 번호로 코드를 가리켜요. 주석까지 적힌 완성 파일의 번호라서, 맞춰 보려면 내 파일의 내용을 완성 파일의 내용으로 바꿔요.
+
+### 6. import하면 테스트 코드가 같이 실행돼요
+
+`main.py`를 이렇게 바꾸고 `uv run main.py`를 쳐요. 몇 줄이 나올까요?
 
 ```python
 from cart import Cart
@@ -130,39 +280,21 @@ print("main.py 시작")
 cart = Cart()
 ```
 
-```bash
-uv run main.py
-```
-
 `cart.py`의 테스트 출력이 먼저 줄줄이 나오고, `main.py 시작`은 맨 끝에 나와요.
 
-### 4. 테스트 코드를 `if __name__ == "__main__":` 안에 넣기
+### 7. 테스트 코드를 `if __name__ == "__main__":` 안에 넣기
 
-`cart.py` 맨 아래 테스트 코드를 이렇게 바꿔요.
+`cart.py`에서 테스트 코드 바로 위에 `if __name__ == "__main__":`을 적어요. 그 아래 테스트 코드를 모두 고르고 `Tab`을 한 번 누르면 4칸씩 들어가요. 앞부분은 이런 모양이에요.
 
 ```python
-# 테스트 코드
 if __name__ == "__main__":
     tumbler = Product("텀블러", 15_000, 10)
     earphone = Product("무선 이어폰", 89_000, 3)
-
-    cart = Cart()
-    cart.add(tumbler, 1)
-    cart.add(earphone, 2)
-    cart.show()
 ```
 
-```bash
-uv run main.py
-```
+이제 `uv run main.py`를 치면 `main.py 시작` 한 줄만 나와요. `uv run cart.py`로 직접 실행하면 테스트는 그대로 돌아요.
 
-```
-main.py 시작
-```
-
-`uv run cart.py`로 직접 실행하면 테스트는 그대로 돌아요.
-
-### 5. 쿠폰 모듈 더하기
+### 8. 쿠폰 모듈 더하기
 
 `coupon.py`를 새로 만들어요.
 
@@ -174,7 +306,7 @@ def discount(code):
     return COUPONS.get(code, 0)
 ```
 
-`main.py`를 이렇게 바꿔요.
+`main.py`를 이렇게 바꾸고 `uv run main.py`를 쳐요.
 
 ```python
 from product import Product
@@ -192,10 +324,6 @@ pay = cart.total() - discount("VIP")
 print(f"결제할 금액: {pay:,}원")
 ```
 
-```bash
-uv run main.py
-```
-
 ```
 WELCOME   3,000원 할인
 VIP       5,000원 할인
@@ -209,7 +337,7 @@ VIP       5,000원 할인
 
 | 코드 | 하는 일 |
 | --- | --- |
-| `Tab` / `Shift+Tab` | 고른 줄을 4칸 안으로, 밖으로 (VS Code) |
+| `Tab` / `Shift+Tab` | 고른 줄을 4칸 안으로, 밖으로 (VS Code). 한 줄이면 줄 번호를 눌러 줄 전체를 골라요 |
 | `a, b = (1, 2)` | 튜플을 두 칸에 나눠 담기 |
 | `for p, q in d.items():` | 키와 값을 한 쌍씩 꺼내기 |
 | `import product` | 모듈을 통째로 불러와서 `product.Product`로 쓰기 |
@@ -228,7 +356,8 @@ VIP       5,000원 할인
 | 오류는 없는데 줄(`-----`)이 상품마다 찍혀요 | `print(line)`이 `for` 상자 안에 들어갔어요 | `for`와 같은 칸으로 꺼내요 |
 | `TypeError: cannot unpack non-iterable Product object` | 딕셔너리를 `.items()` 없이 돌아서 키 하나만 나왔어요 | `for p, q in cart.items.items():` |
 | `ValueError: too many values to unpack (expected 2)` | 글자 키를 `.items()` 없이 돌아서 글자로 쪼개졌어요 | `.items()`를 붙여요 |
-| `ModuleNotFoundError: No module named 'prodcut'` | 파일 이름 오타, 또는 다른 폴더에서 실행했어요 | 파일 이름을 확인하고 프로젝트 폴더에서 `uv run`해요 |
+| `ModuleNotFoundError: No module named 'prodcut'` | 파일 이름 오타이거나, 모듈 파일이 실행한 파일과 다른 폴더에 있어요 | 파일 이름을 확인하고 두 파일을 같은 폴더에 둬요 |
+| ``error: Failed to spawn: `main.py` `` | 그 파일이 없는 폴더에서 쳤어요 | `cd ~/shopping-cart`로 옮겨서 다시 쳐요 |
 | `ImportError: cannot import name 'product' from 'product'` | 모듈 안에 그 이름이 없어요. 대소문자가 달라요 | `Did you mean`에 나온 이름(`Product`)으로 고쳐요 |
 | `NameError: name 'Product' is not defined. Did you mean: 'product'?` | `import product`만 하고 `Product`라고 썼어요 | `product.Product(...)`로 쓰거나 `from product import Product`로 바꿔요 |
 | import했더니 테스트 출력이 먼저 나와요 | 테스트 코드가 `if __name__ == "__main__":` 밖에 있어요 | 테스트 코드를 그 안에 4칸 들여 넣어요 |
@@ -240,26 +369,14 @@ VIP       5,000원 할인
 <details>
 <summary>파일 구조와 다시 만드는 법</summary>
 
-```
-slides/
-  deck.json        슬라이드 순서와 파트 구분 (gen.py가 만들어요)
-  *.html           한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
-tools/
-  src/             수업 레포의 product.py, cart.py (수업 때 쓴 그대로)
-  scenes.py        장마다 보여 줄 파일과 명령 (gen.py와 demo.sh가 같이 읽어요)
-  run_scenes.py    장마다 새 프로젝트를 복사해 파일을 쓰고 명령을 실행 (demo.sh가 불러요)
-  demo.sh          uv 프로젝트를 만들고 모든 장면을 실제로 실행해서 tools/out.json에 저장
-  out.json         실제 실행 출력
-  gen.py           모든 장과 deck.json 생성 (에디터, 터미널, 들여쓰기 상자 그림)
-python-modules-slides.html  배포용 HTML
-python-modules-slides.pdf   슬라이드 PDF
-```
+슬라이드에 나오는 코드의 원본은 `examples/shopping-cart/`의 `product.py`와 `cart.py`예요. `tools/scenes.py`에 장마다 보여 줄 파일과 명령이 있고, `gen.py`와 `demo.sh`가 이 파일을 같이 읽어요. `demo.sh`는 uv 프로젝트를 만들고 `run_scenes.py`로 모든 장면을 실제로 실행해서 `tools/out.json`에 저장해요. `gen.py`는 `slides/`의 모든 장과 `deck.json`을 만들어요.
 
 검사, HTML, PDF를 만드는 공용 도구는 맨 위 [tools/](../tools)에 한 벌만 있어요. 명령은 이 폴더에서 쳐요.
 
 ```bash
 bash tools/demo.sh
 python3 tools/gen.py slides
+python3 tools/practice.py
 node ../tools/check.js slides shots
 node ../tools/build_player.js slides python-modules-slides.html
 node ../tools/export.js slides python-modules-slides.pdf
@@ -277,6 +394,6 @@ node ../tools/export.js slides python-modules-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 27 · 클래스 4 (캡슐화)](../27-python-encapsulation) · [커리큘럼](../README.md) · [다음: 29 · Docker 1 (컨테이너 실행하기) →](../29-docker-basics)
+[← 이전: 파이썬 프로그래밍 16강 · 캡슐화와 property](../27-python-encapsulation) · [커리큘럼](../README.md) · [다음: 파이썬 프로그래밍 18강 · 파이썬 명령줄 도구 →](../175-python-cli)
 
 <!-- /curriculum:nav -->

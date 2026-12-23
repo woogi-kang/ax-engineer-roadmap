@@ -1,14 +1,15 @@
 // 배포본에는 슬라이드 HTML과 정적 자료를 넣어요. PDF는 개발 서버에서만 복사해요.
 import fs from "node:fs";
 import path from "node:path";
-import { siHtml5, siReact, siNextdotjs, siSupabase, siFirebase } from "simple-icons";
+import { siHtml5, siReact, siNextdotjs, siSupabase, siFirebase, siFastapi } from "simple-icons";
+import { folderZip, linkedFolders, zipPath } from "./folder-zip.mjs";
 
 const SITE = path.resolve(import.meta.dirname, "..");
 const ROOT = path.resolve(SITE, "..");
 const PUB = path.join(SITE, "public");
 const cur = JSON.parse(fs.readFileSync(path.join(ROOT, "curriculum.json"), "utf8"));
 
-for (const d of ["decks", "updates", "img"]) fs.rmSync(path.join(PUB, d), { recursive: true, force: true });
+for (const d of ["decks", "updates", "img", "projects"]) fs.rmSync(path.join(PUB, d), { recursive: true, force: true });
 
 // 별도 탭에서 여는 슬라이드에도 사이트 파비콘을 표시해요. 원본 덱은 그대로 둬요.
 const favicon = '<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">';
@@ -47,9 +48,13 @@ function deck(srcDir, destDir, slides) {
   }
   // 예제끼리 참조하는 CSS·그림·스크립트도 같은 상대 경로로 옮겨요.
   const dir = path.basename(srcDir);
-  const materials = ["example", "examples", "datasets", "sports.sql"];
+  const materials = ["example", "examples", "datasets", "data", "sports.sql"];
   if (dir === "35-docker-cli") materials.push("tools/shop_demo.sql");
   if (dir === "61-css-box-model") materials.push("tools/stages");
+  if (["62-css-flex", "63-css-grid", "64-css-responsive", "65-css-finish"].includes(dir)) materials.push("tools/stages");
+  if (["62-css-flex", "63-css-grid"].includes(dir)) materials.push("tools/samples");
+  if (dir === "130-http-rest") materials.push("cafe_server.py");
+  if (dir === "136-fastapi-postgres") materials.push("cafe.sql");
   if (dir === "68-js-loops") materials.push("tools/samples");
   for (const name of materials) {
     const from = path.join(srcDir, name);
@@ -59,18 +64,29 @@ function deck(srcDir, destDir, slides) {
     else {
       for (const file of fs.readdirSync(from, { recursive: true })) {
         const launch = file.split(path.sep).join("/") === "profile/.vscode/launch.json";
+        // tools/stages의 HTML은 캡처용 틀이라 style.css와 그림이 없어요. CSS 단계 파일만 옮겨요.
+        if (name === "tools/stages" && file.endsWith(".html")) continue;
         if ((launch || !file.split(path.sep).some(part => part.startsWith("."))) && fs.statSync(path.join(from, file)).isFile()) {
           copy(path.join(from, file), path.join(destDir, name, file));
         }
       }
     }
   }
-  // 59~61강에서는 56강과 같은 예제의 첫 화면만 고쳐요. 기존 하위 페이지 링크를 유지해요.
-  if (["59-html-semantic", "60-css-basics", "61-css-box-model"].includes(dir)) {
+  // 59~65강에서는 56강과 같은 예제의 첫 화면만 고쳐요. 기존 하위 페이지 링크를 유지해요.
+  // 프로필의 나머지 페이지(소개, 메시지 보내기, 블로그 글)는 그 강의의 시작 파일에서 먼저 채워요.
+  if (["59-html-semantic", "60-css-basics", "61-css-box-model", "62-css-flex", "63-css-grid", "64-css-responsive", "65-css-finish"].includes(dir)) {
     for (const sub of ["cafe-site", "profile", "profile-start", "profile-div"]) {
       const project = path.join(destDir, "examples", sub);
       if (!fs.existsSync(path.join(project, "index.html"))) continue;
       const cafe = sub === "cafe-site";
+      const start = path.join(srcDir, "start");
+      if (sub === "profile" && fs.existsSync(start)) {
+        for (const file of fs.readdirSync(start, { recursive: true })) {
+          const from = path.join(start, file);
+          const to = path.join(project, file);
+          if (fs.statSync(from).isFile() && !fs.existsSync(to)) copy(from, to);
+        }
+      }
       for (const name of cafe ? ["menu.html", "location.html"] : ["about.html"]) {
         if (!fs.existsSync(path.join(project, name))) {
           copy(path.join(ROOT, "56-html-links-images", "example", cafe ? sub : "profile", name), path.join(project, name));
@@ -82,6 +98,14 @@ function deck(srcDir, destDir, slides) {
 
 for (const c of cur.chapters) deck(path.join(ROOT, c.dir), path.join(PUB, "decks", c.dir), c.slides);
 for (const e of cur.extras) deck(path.join(ROOT, "extras", e.dir), path.join(PUB, "decks", "extras", e.dir), e.slides);
+// 교안이 가리키는 start, src, data, project 폴더와 미니 프로젝트의 starter 폴더는 zip 하나로 받게 해요(scripts/folder-zip.mjs).
+const courses = [...cur.chapters.map((c) => c.dir), ...cur.extras.map((e) => `extras/${e.dir}`)];
+for (const rel of linkedFolders(ROOT, [...courses, ...(cur.projects ?? []).map((p) => `projects/${p.dir}`)])) {
+  const to = path.join(PUB, rel.startsWith("projects/") ? "" : "decks", zipPath(rel));
+  fs.mkdirSync(path.dirname(to), { recursive: true });
+  fs.writeFileSync(to, folderZip(ROOT, rel));
+  files++;
+}
 for (const u of cur.updates) {
   const img = path.join(ROOT, "updates", u.dir, "img");
   if (!fs.existsSync(img)) continue;
@@ -108,12 +132,21 @@ if (fs.existsSync(caseDir)) {
   }
 }
 // 웹과 React 강의도 같은 크기의 컬러 로고로 표시해요.
-for (const { slug, hex, path: shape } of [siHtml5, siReact, siNextdotjs, siSupabase, siFirebase]) {
+for (const { slug, hex, path: shape } of [siHtml5, siReact, siNextdotjs, siSupabase, siFirebase, siFastapi]) {
   fs.writeFileSync(path.join(PUB, "img", "logos", slug + ".svg"),
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#${hex}" d="${shape}"/></svg>\n`);
   files++;
 }
 // 새 챕터인데 표지가 없으면 알려 줘요(node scripts/shoot-covers.mjs 폴더)
 for (const c of cur.chapters) if (!fs.existsSync(path.join(SITE, "assets", "covers", `${c.dir.split("-")[0]}.jpg`))) console.warn(`copy-assets: ${c.dir} 표지가 없어요. node scripts/shoot-covers.mjs ${c.dir}`);
+
+
+// 미니 프로젝트의 시작 파일과 예시 답안을 내려받게 하고, README 그림(img/)도 함께 옮겨요(README와 제작 메모는 빼요).
+for (const p of cur.projects ?? []) {
+  for (const kind of ["starter", "solution", "img"]) {
+    // 예시 답안의 images/ 같은 하위 폴더도 그대로 옮겨야 HTML의 그림 주소가 맞아요.
+    copyTree(path.join(ROOT, "projects", p.dir, kind), path.join(PUB, "projects", p.dir, kind), (name) => name.startsWith(".") || name === "__pycache__");
+  }
+}
 
 console.log(`copy-assets: ${files}개 파일을 public/으로 복사했어요`);

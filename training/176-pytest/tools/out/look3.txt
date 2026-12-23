@@ -1,0 +1,4 @@
+$ uv run try_price.py
+4500
+14000
+10000

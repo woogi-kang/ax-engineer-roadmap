@@ -1,0 +1,4 @@
+{"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "cancel_order", "arguments": {"order_id": "A1"}}}
+{"jsonrpc": "2.0", "id": 4, "result": {"inputRequests": {"__main__:ask_cancel": {"method": "elicitation/create", "params": {"message": "A1 주문(라떼 1잔)을 정말 취소할까요?", "mode": "form", "requestedSchema": {"properties": {"ok": {"description": "정말 취소하면 true", "title": "Ok", "type": "boolean"}}, "required": ["ok"], "type": "object"}}}}, "requestState": "v1.v6Fk88ePh…(줄임)", "resultType": "input_required"}}
+{"jsonrpc": "2.0", "id": 5, "method": "tools/call", "params": {"inputResponses": {"__main__:ask_cancel": {"action": "accept", "content": {"ok": true}}}, "requestState": "v1.v6Fk88ePh…(줄임)", "name": "cancel_order", "arguments": {"order_id": "A1"}}}
+{"jsonrpc": "2.0", "id": 5, "result": {"content": [{"text": "A1 주문을 취소했어요.", "type": "text"}], "isError": false, "resultType": "complete", "structuredContent": {"result": "A1 주문을 취소했어요."}}}

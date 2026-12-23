@@ -31,7 +31,7 @@ tg, tgh, tgl = term(720, 196 + nhh + 26, 1104, LG, 21, "npm run dev", rise(5))
 o.append(tg)
 FX = 16  # the ƒ glyph falls back to a wider font, measured on the capture
 o.append(underline(5, FX + 720 + 24 + tw(LG[1][1][:LG[1][1].index("toggleSoldOut")], 21), FX + 720 + 24 + tw(LG[1][1][:LG[1][1].index("toggleSoldOut") + len("toggleSoldOut(3)")], 21), tgl(1) + 14, ACTC, 5))
-W("sa1", o, "이제 104에서 만든 Server Action을 HTTP 눈으로 다시 봐요. 관리 화면에서 모카의 판매 중 버튼을 누르면 품절로 바뀌어요. 이때 브라우저는 지금 페이지 주소인 /admin으로 POST 요청을 보내요. 헤더의 next-action에 어느 함수인지 번호가 적혀 있고, accept는 text/x-component, 화면 조각으로 답해 달라는 뜻이에요. 본문은 함수에 넘긴 인자 [3], 모카의 번호예요. dev 서버 터미널에도 POST /admin 200과 함께 그 요청이 부른 함수 toggleSoldOut(3)이 찍혀요. Server Action은 Next가 이 요청을 대신 만들어 주는 것이었어요." + SHOT + NET + DEVLOG)
+W("sa1", o, "이제 11강에서 만든 Server Action을 HTTP 눈으로 다시 봐요. 관리 화면에서 모카의 판매 중 버튼을 누르면 품절로 바뀌어요. 이때 브라우저는 지금 페이지 주소인 /admin으로 POST 요청을 보내요. 헤더의 next-action에 어느 함수인지 번호가 적혀 있고, accept는 text/x-component, 화면 조각으로 답해 달라는 뜻이에요. 본문은 함수에 넘긴 인자 [3], 모카의 번호예요. dev 서버 터미널에도 POST /admin 200과 함께 그 요청이 부른 함수 toggleSoldOut(3)이 찍혀요. Server Action은 Next가 이 요청을 대신 만들어 주는 것이었어요." + SHOT + NET + DEVLOG)
 
 o = [sec("sa2")] + head(P5, "같은 요청을 curl로 보내도 모카가 품절로 바뀌어요")
 FS = 22
@@ -83,17 +83,17 @@ o.append(bN.html())
 LG = [("out", l) for l in logl("nojs", "/admin")]
 tg, tgh, _, _, _ = T(1280, 196 + bN.h + 26, 544, LG, 18, "npm run dev", rise(4))
 o.append(tg)
-W("sa3", o, "Server Action을 받은 form은 JavaScript가 꺼져 있어도 돌아가요. Chromium에서 JavaScript를 끄고 관리 화면의 메뉴 추가 폼에 바닐라라떼, 5800을 넣어 보냈어요. 이번에는 브라우저가 58에서 본 보통 폼처럼 /admin에 POST를 보내요. content-type은 multipart/form-data, 폼 칸을 나눠 담는 모양이에요. Form Data에는 우리가 넣은 name과 price 말고도 $ACTION으로 시작하는 칸이 있어요. $ACTION_1:0의 id가 createMenu의 함수 번호예요. 헤더 대신 본문에 번호를 담은 거예요. 응답은 화면 조각이 아니라 HTML 페이지 전체이고, 바닐라라떼 메뉴를 추가했어요가 보여요. JavaScript가 있든 없든 Server Action은 POST 요청이에요." + NET + " 함수 번호와 $ACTION_KEY는 앞 열 자만 남기고 줄였어요. 화면은 JavaScript를 끈 Chromium에서 찍었어요." + DEVLOG)
+W("sa3", o, "Server Action을 받은 form은 JavaScript가 꺼져 있어도 돌아가요. Chromium에서 JavaScript를 끄고 관리 화면의 메뉴 추가 폼에 바닐라라떼, 5800을 넣어 보냈어요. 이번에는 브라우저가 HTML과 CSS 5강에서 본 보통 폼처럼 /admin에 POST를 보내요. content-type은 multipart/form-data, 폼 칸을 나눠 담는 모양이에요. Form Data에는 우리가 넣은 name과 price 말고도 $ACTION으로 시작하는 칸이 있어요. $ACTION_1:0의 id가 createMenu의 함수 번호예요. 헤더 대신 본문에 번호를 담은 거예요. 응답은 화면 조각이 아니라 HTML 페이지 전체이고, 바닐라라떼 메뉴를 추가했어요가 보여요. JavaScript가 있든 없든 Server Action은 POST 요청이에요." + NET + " 함수 번호와 $ACTION_KEY는 앞 열 자만 남기고 줄였어요. 화면은 JavaScript를 끈 Chromium에서 찍었어요." + DEVLOG)
 
 # =====================================================================================================================
 # Part 6: compare
 # =====================================================================================================================
 o = [sec("cmp1")] + head(P6, "우리 앱 안에서는 Server Action, 밖에서 부를 땐 Route Handler")
-CMP = [("부르는 쪽", "우리 앱의 폼과 컴포넌트", "누구나: Console, curl, 다른 앱"), ("주소", "페이지 주소 (POST /admin)", "내가 정한 주소 (/api/orders)"),
+CMP = [("부르는 쪽", "우리 앱의 폼과 컴포넌트 (번호를 알면 밖에서도)", "누구나: Console, curl, 다른 앱"), ("주소", "페이지 주소 (POST /admin)", "내가 정한 주소 (/api/orders)"),
        ("어느 일인지", "Next-Action 헤더의 함수 번호", "메서드와 주소"), ("본문", "Next가 만들어요 ([3], FormData)", "내가 정해요 (JSON)"),
        ("응답", "화면 조각 (text/x-component)", "내가 정해요 (JSON과 상태 코드)")]
 rows_ = [f'<div style="height:80px;display:flex;flex-direction:row;align-items:center">' + p("width:300px", "")
-         + p(f"width:714px;font-size:32px;font-weight:900;color:{ACTC}", "Server Action (104~106)") + p(f"flex:1;font-size:32px;font-weight:900;color:{SRV}", "Route Handler (107)") + '</div>']
+         + p(f"width:714px;font-size:32px;font-weight:900;color:{ACTC}", "Server Action (11~13강)") + p(f"flex:1;font-size:32px;font-weight:900;color:{SRV}", "Route Handler (14강)") + '</div>']
 for k, (a_, b_, c_) in enumerate(CMP):
     rows_.append(f'<div style="height:112px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
                  + p(f"width:300px;font-size:28px;font-weight:700;color:{SUB}", e(a_))
@@ -101,7 +101,7 @@ for k, (a_, b_, c_) in enumerate(CMP):
                  + p(f"flex:1;font-size:28px;color:{INK}", e(c_)) + '</div>')
 o.append(f'<div{STAGGER(1, 80)} style="position:absolute;left:96px;top:196px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
 o.append(caption(890, "관리 화면 버튼은 Server Action 그대로, 키오스크와 주방 화면은 /api/orders를 불러요", 2, SUB, 30))
-W("cmp1", o, "두 가지를 나란히 놓아 봐요. Server Action은 우리 앱의 폼과 컴포넌트가 부르는 함수예요. 주소는 페이지 주소이고, 어느 함수인지는 Next-Action 헤더의 번호로 정해요. 본문과 응답 모양도 Next가 정해요. 그래서 우리 앱 안에서 쓰기에는 가장 편해요. Route Handler는 내가 주소와 메서드를 정하고 본문과 응답도 JSON으로 정해요. 누구나 부를 수 있어요. 관리 화면의 품절 버튼과 메뉴 추가는 Server Action 그대로 두고, 109의 키오스크와 110, 111의 주방 화면처럼 다른 화면이나 다른 앱이 부를 일은 /api/orders로 해요.")
+W("cmp1", o, "두 가지를 나란히 놓아 봐요. Server Action은 우리 앱의 폼과 컴포넌트가 쓰라고 만든 함수예요. 번호를 알면 밖에서도 부를 수 있으니 값 검사는 여기서도 해요. 주소는 페이지 주소이고, 어느 함수인지는 Next-Action 헤더의 번호로 정해요. 본문과 응답 모양도 Next가 정해요. 그래서 우리 앱 안에서 쓰기에는 가장 편해요. Route Handler는 내가 주소와 메서드를 정하고 본문과 응답도 JSON으로 정해요. 누구나 부를 수 있어요. 관리 화면의 품절 버튼과 메뉴 추가는 Server Action 그대로 두고, 6강의 키오스크와 17강, 18강의 주방 화면처럼 다른 화면이나 다른 앱이 부를 일은 /api/orders로 해요.")
 
 o = [sec("cmp2")] + head(P6, "참고 · axios는 JSON 바꾸기와 400 확인을 대신 해 줘요")
 AX = RES["axios"]["code"].split("\n")
@@ -205,7 +205,7 @@ o.append(t2)
 xx = tword(96, FS, wr2, t2l, "녹차는 지금 품절이에요")
 o.append(underline(4, xx[0], xx[0] + xx[2], xx[1] + xx[3] - 4, ERRC, 5))
 o.append(card(96, 196 + thh + 30 + t2h + 40, 1180, 150, p(f"font-size:26px;line-height:1.5;color:{INK};word-break:keep-all", "toggleSoldOut의 updateTag(\"menus\")가 getMenus의 저장을 지워서, API도 새 메뉴를 읽어요"), 5, SRV))
-W("rt1", o, "실제 가게처럼 npm run build 뒤 npm start로 띄우고 써 봐요. 녹차를 주문하면 201이 와요. 그런데 녹차가 다 떨어져서 관리 화면에서 품절 버튼을 눌렀어요. 같은 주문을 다시 보내면 바로 400, 녹차는 지금 품절이에요가 와요. getMenus는 100에서 1시간 저장을 붙였는데 어떻게 바로 알았을까요? 106의 toggleSoldOut이 updateTag(\"menus\")로 menus 꼬리표가 붙은 저장을 지웠기 때문이에요. 다음 주문에서 addOrder가 getMenus를 부르면 menus.json을 새로 읽어요. 화면의 Server Action과 주문 API가 같은 메뉴 데이터를 보고 있어요." + TERM + " 응답 헤더는 상태 줄만 남겼어요." + SHOT)
+W("rt1", o, "실제 가게처럼 npm run build 뒤 npm start로 띄우고 써 봐요. 녹차를 주문하면 201이 와요. 그런데 녹차가 다 떨어져서 관리 화면에서 품절 버튼을 눌렀어요. 같은 주문을 다시 보내면 바로 400, 녹차는 지금 품절이에요가 와요. getMenus는 7강에서 1시간 저장을 붙였는데 어떻게 바로 알았을까요? 13강의 toggleSoldOut이 updateTag(\"menus\")로 menus 꼬리표가 붙은 저장을 지웠기 때문이에요. 다음 주문에서 addOrder가 getMenus를 부르면 menus.json을 새로 읽어요. 화면의 Server Action과 주문 API가 같은 메뉴 데이터를 보고 있어요." + TERM + " 응답 헤더는 상태 줄만 남겼어요." + SHOT)
 
 o = [sec("rt2")] + head(P8, "menus.json을 손으로 고치면 계속 품절일 수 있어요")
 HE = RES["files"]["handEdited"].split("\n")
@@ -221,9 +221,9 @@ o.append(th)
 for k, (nd, c_, nth) in enumerate([('"녹차는 지금 품절이에요"', ERRC, 0), ('{"revalidated":true}', SRV, 0), ("201 Created", OKC, 0)]):
     xx = tword(780, FS, wr, tl, nd, nth)
     o.append(box(2 + k, xx[0] - 3, xx[1] + 2, xx[2] + 6, xx[3] - 4, c_, 4, 6))
-o.append(card(96, 196 + eh.h + 110, 640, 240, p(f"font-size:26px;line-height:1.5;color:{INK};word-break:keep-all", "getMenus는 1시간 저장(100)이라 옛 메뉴를 봐요. 파일만 고치면 Next는 몰라요")
+o.append(card(96, 196 + eh.h + 110, 640, 240, p(f"font-size:26px;line-height:1.5;color:{INK};word-break:keep-all", "getMenus는 1시간 저장(7강)이라 옛 메뉴를 봐요. 파일만 고치면 Next는 몰라요")
               + p(f"margin-top:12px;font-size:24px;line-height:1.5;color:{SUB};word-break:keep-all", "관리 화면 버튼을 쓰거나 /api/revalidate/menus를 열어요"), 5, SRV))
-W("rt2", o, "이번에는 관리 화면 대신 data/menus.json을 손으로 열어 녹차의 soldOut을 false로 고쳤어요. 그런데 주문을 보내면 여전히 녹차는 지금 품절이에요가 와요. getMenus는 100에서 붙인 1시간 저장이라, 파일이 바뀐 것을 모르고 저장해 둔 옛 메뉴를 써요. 관리 화면 버튼은 updateTag로 저장을 지웠지만 손으로 고친 파일은 아무도 알려 주지 않았어요. 100에서 만든 /api/revalidate/menus를 열면 revalidated true가 오고, 다시 보낸 주문은 201이에요. 메뉴는 되도록 관리 화면이나 API로 바꾸고, 파일을 직접 고쳤다면 저장을 지워요." + TERM + " 응답 헤더는 상태 줄만 남겼어요.")
+W("rt2", o, "이번에는 관리 화면 대신 data/menus.json을 손으로 열어 녹차의 soldOut을 false로 고쳤어요. 그런데 주문을 보내면 여전히 녹차는 지금 품절이에요가 와요. getMenus는 7강에서 붙인 1시간 저장이라, 파일이 바뀐 것을 모르고 저장해 둔 옛 메뉴를 써요. 관리 화면 버튼은 updateTag로 저장을 지웠지만 손으로 고친 파일은 아무도 알려 주지 않았어요. 7강에서 만든 /api/revalidate/menus를 열면 revalidated true가 오고, 다시 보낸 주문은 201이에요. 메뉴는 되도록 관리 화면이나 API로 바꾸고, 파일을 직접 고쳤다면 저장을 지워요." + TERM + " 응답 헤더는 상태 줄만 남겼어요.")
 
 o = [sec("rt3")] + head(P8, "orders.json의 쉼표 하나로 목록 API가 500이에요")
 BR = RES["files"]["broken"].rstrip("\n").split("\n")
@@ -241,8 +241,8 @@ o.append(box(3, 108, tl(jg) - 15, tw(wr[jg][1], FS) + 26, 30, SRV, 4, 8))
 rows2 = [("cmd", C("fixed")["cmd"]), ("out", C("fixed")["out"].strip())]
 t2, t2h, t2l, idx2, wr2 = T(1236, 196 + eb.h + 30, 588, rows2, FS, "쉼표를 지운 뒤", rise(4))
 o.append(t2)
-o.append(card(1236, 196 + eb.h + 30 + t2h + 30, 588, 220, p(f"font-size:25px;line-height:1.5;color:{INK};word-break:keep-all", "JSON은 마지막 칸 뒤에 쉼표를 못 둬요(72). 500이면 dev 로그의 at 줄로 파일을 찾아요"), 4, GRAY))
-W("rt3", o, "주문 목록을 정리하려고 orders.json을 손으로 고치다 마지막 칸 뒤에 쉼표를 남겼어요. 72에서 본 대로 JSON은 끝 쉼표를 허락하지 않아요. GET /api/orders를 부르면 500이 와요. 500은 서버 코드가 터졌다는 뜻이니 브라우저가 아니라 dev 터미널을 봐요. SyntaxError와 함께 at getOrders (data/orders.ts:27:15) 줄이 있고, 아래 코드 조각이 JSON.parse 줄을 짚어요. 우리 코드의 getOrders가 orders.json을 읽다 터졌다는 뜻이에요. 쉼표를 지우거나 []로 되돌리면 다시 읽혀요. 실제 가게라면 사람이 파일을 직접 고치지 않게 데이터베이스를 써요. 그건 백엔드 수업에서 다뤄요." + TERM + " 오류 줄은 작업용 프로젝트의 orders.json을 잠시 이렇게 바꾸고 받은 실제 메시지예요.")
+o.append(card(1236, 196 + eb.h + 30 + t2h + 30, 588, 220, p(f"font-size:25px;line-height:1.5;color:{INK};word-break:keep-all", "JSON은 마지막 칸 뒤에 쉼표를 못 둬요(자바스크립트 7강). 500이면 dev 로그의 at 줄로 파일을 찾아요"), 4, GRAY))
+W("rt3", o, "주문 목록을 정리하려고 orders.json을 손으로 고치다 마지막 칸 뒤에 쉼표를 남겼어요. 자바스크립트 7강에서 본 대로 JSON은 끝 쉼표를 허락하지 않아요. GET /api/orders를 부르면 500이 와요. 500은 서버 코드가 터졌다는 뜻이니 브라우저가 아니라 dev 터미널을 봐요. SyntaxError와 함께 at getOrders (data/orders.ts:27:15) 줄이 있고, 아래 코드 조각이 JSON.parse 줄을 짚어요. 우리 코드의 getOrders가 orders.json을 읽다 터졌다는 뜻이에요. 쉼표를 지우거나 []로 되돌리면 다시 읽혀요. 실제 가게라면 사람이 파일을 직접 고치지 않게 데이터베이스를 써요. 그건 백엔드 수업에서 다뤄요." + TERM + " 오류 줄은 작업용 프로젝트의 orders.json을 잠시 이렇게 바꾸고 받은 실제 메시지예요.")
 
 # =====================================================================================================================
 # wrap up
@@ -256,7 +256,7 @@ TR = [("405 Method Not Allowed", "그 메서드의 함수가 없어요", "메서
       ("SyntaxError: Unexpected end of JSON input", "204에 res.json()", "res.status만 봐요"),
       ("No response is returned from route handler", "return을 빠뜨렸어요. 저장은 됐어요", "return Response.json(…)"),
       ("500 · SyntaxError … is not valid JSON", ".catch 없음, 또는 orders.json이 깨짐", ".catch(() => null), 쉼표"),
-      ("손으로 품절을 풀었는데 계속 400", "getMenus가 1시간 저장(100)", "버튼, /api/revalidate/menus")]
+      ("손으로 품절을 풀었는데 계속 400", "getMenus가 1시간 저장(7강)", "버튼, /api/revalidate/menus")]
 rows_ = []
 for k, (a_, b_, c_) in enumerate(TR):
     rows_.append(f'<div style="height:84px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
@@ -334,8 +334,8 @@ for i, (ic, c, h, a_, b_) in enumerate(PARTS):
              f'<p style="flex:1;font-size:38px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:28px;color:{GRAY}">{rng}</p></div>')
 t.append(f'<p style="position:absolute;left:96px;top:900px;font-size:30px;color:{SUB}">{page.get("trouble", 0)}~{page.get("cheatsheet", 0)}쪽은 막힐 때, 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("1파트는 106까지의 앱에 주문을 보내 보는 장면과 큰 그림이에요. 2파트는 curl로 GET 하나, Console로 POST 하나를 보내고 dev 서버 로그를 읽어요. 3파트는 메서드, 상태 코드, Content-Type, fetch와 curl의 세 칸, res.ok를 하나씩 봐요. 4파트는 주문 API를 GET, POST, PATCH, DELETE 차례로 만들어요. 5파트는 Server Action도 POST 요청이라는 것을 확인해요. 6파트는 Server Action과 Route Handler, fetch와 axios 비교, 7파트는 자주 나는 실수 넷, 8파트는 품절과 손으로 고친 파일, 깨진 orders.json이에요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-15T06:00:00Z"}, "lists": "js", "title": "Next.js 14: HTTP 요청 다시 보기와 쓰기 API", "order": ORDER, "sections": SECTIONS,
+    f.write("\n".join(t) + "\n<aside>" + e("1파트는 13강까지의 앱에 주문을 보내 보는 장면과 큰 그림이에요. 2파트는 curl로 GET 하나, Console로 POST 하나를 보내고 dev 서버 로그를 읽어요. 3파트는 메서드, 상태 코드, Content-Type, fetch와 curl의 세 칸, res.ok를 하나씩 봐요. 4파트는 주문 API를 GET, POST, PATCH, DELETE 차례로 만들어요. 5파트는 Server Action도 POST 요청이라는 것을 확인해요. 6파트는 Server Action과 Route Handler, fetch와 axios 비교, 7파트는 자주 나는 실수 넷, 8파트는 품절과 손으로 고친 파일, 깨진 orders.json이에요.") + "</aside>\n</section>\n")
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-15T06:00:00Z"}, "lists": "js", "title": "HTTP 요청과 API 만들기", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

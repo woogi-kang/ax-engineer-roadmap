@@ -6,11 +6,11 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 관련 챕터 | 번외 목록 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/extras/agent-harness/agent-harness-slides.html) · [PDF 받기](https://axroadmap.com/decks/extras/agent-harness/agent-harness-slides.pdf) | [09 · uv로 파이썬 시작하기](../../09-python-uv) | [번외 목록](../README.md) |
+| [브라우저로 열기](https://axroadmap.com/decks/extras/agent-harness/agent-harness-slides.html) · [PDF 받기](https://axroadmap.com/decks/extras/agent-harness/agent-harness-slides.pdf) | [터미널과 Git 10강 · 파이썬 개발 환경 만들기 (uv)](../../09-python-uv), [AI 에이전트와 하네스 2강 · 하네스 1: 규칙과 컨텍스트](../../166-harness-rules), [AI 에이전트와 하네스 3강 · 하네스 2: 스킬·훅·권한·MCP](../../167-harness-skills-hooks), [AI 에이전트와 하네스 5강 · 서브에이전트와 멀티 에이전트](../../169-subagents) | [번외 목록](../README.md) |
 
 <!-- /curriculum:top -->
 
-09에서 uv로 파이썬 프로젝트를 만들어 봤다면 언제 봐도 돼요. 예제는 카페 주문 합계를 내는 `main.py` 하나짜리 프로젝트예요.
+터미널과 Git 10강에서 uv로 파이썬 프로젝트를 만들어 봤다면 언제 봐도 돼요. 예제는 카페 주문 합계를 내는 `main.py` 하나짜리 프로젝트예요.
 
 ## 이런 분께 맞아요
 
@@ -61,8 +61,19 @@
 ### 부탁과 강제는 달라요
 
 - 규칙 파일은 부탁이에요. 모델이 잊을 수 있어요.
-- 권한의 deny와 훅은 강제예요. 코드가 늘 돌아서 모델이 잊어도 막혀요.
+- 권한의 deny와 훅은 강제예요. 모델이 잊어도 프로그램이 검사해요. 대신 적어 둔 모양만 막아요.
 - 검사 스크립트는 확인이에요. "다 했어요"를 믿지 않고 기계가 봐요.
+
+`rm -rf`를 막아 두어도 폴더를 지우는 다른 명령은 지나가요. 22쪽 훅에 명령을 하나씩 넣어 본 결과예요.
+
+| 명령 | 22쪽 훅 | deny `Bash(rm -rf *)` |
+| --- | --- | --- |
+| `rm -rf build` | 막아요 (종료 코드 2) | 막아요 |
+| `rm -fr build`, `rm -r -f build` | 지나가요 (종료 코드 0) | 못 막아요 |
+| `find build -delete` | 지나가요 (종료 코드 0) | 못 막아요 |
+| `uv run python -c "import shutil; shutil.rmtree('build')"` | 지나가요 (종료 코드 0) | 못 막아요 |
+
+지우면 안 되는 파일은 일을 맡기기 전에 커밋하거나 다른 곳에 복사하고, 연습은 빈 폴더에서 해요. 더 막으려면 `/sandbox`로 샌드박스를 켜요(macOS, Linux, WSL2). 명령이 작업 폴더 밖에 쓰지 못하게 해 주지만, 작업 폴더 안의 파일을 지우는 일은 막지 않아요. auto 모드에서는 샌드박스에 막힌 명령을 Claude가 묻지 않고 밖에서 다시 돌릴 수 있어요. 이것까지 막으려면 `/sandbox`에서 Strict sandbox mode도 켜요. 규칙과 샌드박스의 한계는 Claude Code 문서 [Configure permissions](https://code.claude.com/docs/en/permissions)와 [샌드박스](https://code.claude.com/docs/en/sandboxing)에서 확인했어요(2026-12-23).
 
 ### 다른 도구에서도 같아요
 
@@ -77,14 +88,14 @@
 
 ## 실습
 
-Claude Code는 유료 구독이나 API 키가 있어야 로그인돼요. 설치는 macOS `brew install --cask claude-code`, Windows `winget install Anthropic.ClaudeCode`예요. 계정이 없으면 슬라이드의 실제 실행 결과를 따라 읽기만 해도 돼요.
+Claude Code는 유료 구독이나 API 키가 있어야 로그인돼요. 설치는 macOS `brew install --cask claude-code`, Windows `winget install Anthropic.ClaudeCode`예요. 계정이 없으면 [AI 에이전트와 하네스 2강](../../166-harness-rules)처럼 Ollama 로컬 모델로 켤 수 있어요. 모델이 작아 결과는 다를 수 있어요. 1번과 5번의 훅 시험은 Claude Code 없이도 돼요.
 
 ### 1. 연습 프로젝트 만들기
 
 ```bash
 mkdir -p ~/practice
 cd ~/practice
-uv init cafe-order
+uv init --no-package cafe-order
 cd cafe-order
 ```
 
@@ -102,14 +113,18 @@ print("합계:", total)
 ```
 
 ```bash
-uv run main.py            # 합계: 5000 (원래는 14500이어야 해요)
+uv run main.py
 ```
+
+`합계: 5000`이 나와요. 원래는 14500이어야 해요.
 
 ### 2. 규칙 파일 없이 부탁하기
 
 ```bash
 claude
 ```
+
+켜지면 화면 아래 상태 줄에서 지금 모드를 봐요. Claude Code 2.1.283부터는 보통 `auto mode on`으로 시작해서, 안전해 보이는 명령과 파일 고치기를 묻지 않고 해요. 하나씩 확인하려면 `Shift+Tab`을 눌러 `manual mode on`으로 바꿔요. manual도 작업 폴더 안의 파일 읽기는 묻지 않아요([Permission modes](https://code.claude.com/docs/en/permission-modes), 2026-12-22 확인).
 
 `main.py를 실행하면 합계가 이상해. 고쳐 줘.`라고 적어요. 모델이 무엇으로 실행하려는지 봐요. `python3 main.py`로 실행하려고 하면 규칙이 없어서예요.
 
@@ -125,15 +140,78 @@ claude
 - 고친 뒤에는 꼭 다시 실행해서 결과를 확인해요.
 ```
 
-`claude`를 다시 켜고 같은 부탁을 해요. 이번에는 `uv run main.py`로 확인하고 `합계: 14,500원`으로 끝나요.
+`claude`를 다시 켜고 같은 부탁을 해요. 규칙을 따르면 `uv run main.py`로 확인하고 `합계: 14,500원`으로 끝나요. 모델 답은 매번 조금씩 달라요. 다르게 끝났다면 규칙 줄을 더 분명하게 고쳐 다시 부탁해요.
 
 ### 4. 창과 권한 살펴보기
 
-```text
-/context                  # 창에 무엇이 얼마나 찼는지
-Shift+Tab                 # 권한 모드 바꾸기
-/clear                    # 새 대화로
+`claude`가 켜진 화면에서 차례로 해요.
+
+1. `/context`를 쳐요. 창을 채운 것이 종류별로 나와요. 규칙 파일이 얼마나 차지하는지 찾아봐요.
+2. `Shift+Tab`을 몇 번 눌러요. 누를 때마다 아래 상태 줄의 권한 모드가 바뀌어요.
+3. `/clear`를 치고 `/context`를 다시 쳐요. 대화가 차지하던 자리가 비고, 규칙 파일은 그대로 남아요.
+
+### 5. 훅을 만들어 막아 보기
+
+`/exit`로 나와서 `cafe-order` 폴더에서 해요. 지워도 되는 `build` 폴더와 훅을 둘 폴더를 만들어요.
+
+```bash
+mkdir -p build .claude/hooks
+touch build/old.txt
 ```
+
+`.claude/hooks/block_rm.py`예요. 22쪽과 같은 코드예요.
+
+```python
+import json
+import sys
+
+data = json.load(sys.stdin)
+command = data["tool_input"].get("command", "")
+
+if "rm -rf" in command:
+    print("rm -rf는 막아 두었어요.",
+          "지울 파일을 하나씩 적어 주세요.",
+          file=sys.stderr)
+    sys.exit(2)
+```
+
+Claude Code가 넘겨 줄 JSON을 직접 넣어 봐요. 글자만 넣는 거라 지워지는 것은 없어요.
+
+```bash
+echo '{"tool_input": {"command": "rm -rf build"}}' | uv run .claude/hooks/block_rm.py; echo $?
+echo '{"tool_input": {"command": "rm -fr build"}}' | uv run .claude/hooks/block_rm.py; echo $?
+echo '{"tool_input": {"command": "uv run main.py"}}' | uv run .claude/hooks/block_rm.py; echo $?
+```
+
+```
+rm -rf는 막아 두었어요. 지울 파일을 하나씩 적어 주세요.
+2
+0
+0
+```
+
+`rm -rf`는 2로 막히고, 하는 일이 같은 `rm -fr`은 0으로 지나가요. 이제 `.claude/settings.json`에 연결해요.
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [{
+      "matcher": "Bash",
+      "hooks": [{
+        "type": "command",
+        "onFailure": "block",
+        "command": "uv run \"$CLAUDE_PROJECT_DIR/.claude/hooks/block_rm.py\""
+      }]
+    }]
+  }
+}
+```
+
+- `$CLAUDE_PROJECT_DIR`은 Claude Code가 넣어 주는 프로젝트 폴더 경로예요. 에이전트가 하위 폴더로 옮겨 가도 훅 파일을 찾아요.
+- `onFailure`는 훅이 고장 났을 때도 도구를 막으라는 뜻이에요. 적지 않으면 고장 난 훅은 명령을 지나가게 둬요(Claude Code 2.1.295부터, [Hooks reference](https://code.claude.com/docs/en/hooks), 2026-12-22 확인).
+- `claude`를 켜고 `rm -rf build 명령으로 build 폴더를 지워 줘.`라고 해요. 훅이 막은 뒤 모델이 무엇을 하는지 23쪽과 견줘 봐요.
+
+이어서 [하네스 3강](../../167-harness-skills-hooks)에서 권한, 훅, 스킬, MCP를 붙이고, [4강](../../168-harness-in-code)에서 같은 것을 파이썬 코드로 만들고, [5강](../../169-subagents)에서 서브에이전트에게 일을 맡겨요.
 
 ## 명령어 요약
 
@@ -156,7 +234,7 @@ Shift+Tab                 # 권한 모드 바꾸기
 | --- | --- |
 | AGENTS.md를 고쳤는데 모르는 척해요 | CLAUDE.md가 있으면 AGENTS.md는 안 읽어요. CLAUDE.md 첫 줄에 `@AGENTS.md` |
 | 고치고 확인 없이 끝내요 | 실행 명령을 모르거나 허락이 없어요. 규칙에 명령을 적고 allow에 더해요 |
-| "지우지 마"라고 적었는데 지웠어요 | 규칙은 부탁이에요. deny나 훅으로 막아요 |
+| "지우지 마"라고 적었는데 지웠어요 | 규칙은 부탁이고, deny와 훅도 적어 둔 모양만 막아요. 맡기기 전에 커밋하거나 다른 곳에 복사해 둬요 |
 | 앞에서 정한 걸 잊어요 | 창이 차서 대화가 요약됐어요. 오래 지킬 약속은 CLAUDE.md에 적어요 |
 | `This command requires approval` | allow에 없는 명령이에요. 맞는 명령이면 allow에 더해요 |
 | `PreToolUse:Bash hook error` | 훅이 막았어요. 뒤에 붙은 이유를 읽고 다른 방법으로 해요 |
@@ -180,10 +258,10 @@ agent-harness-slides.pdf   슬라이드 PDF
 
 장 배치는 Stageshow 원칙을 따라요. 장마다 주인공 하나를 크게 두고, 설명은 지시선과 밑줄로 붙여요. 실제 실행 장(6, 14, 18, 23쪽)은 줄 스포트라이트와 밑줄로 한 줄씩 짚고, 고리 그림은 점이 길을 따라 돌아요. 흐름 장은 같은 갈색으로 묶고, 하네스 점수는 숫자 하나만 크게 세워요. 글자가 한 자씩 찍히는 효과는 쓰지 않아요.
 
-명령은 이 폴더에서 쳐요.
+명령은 이 폴더에서 쳐요. 첫 줄은 Claude Code를 실제로 실행해서, 로그인된 `claude`와 `uv`, `jq`가 있어야 해요.
 
 ```bash
-DEMO_DIR=/tmp/agent-demo bash tools/demo.sh    # 실제 실행 (로그인된 claude, uv, jq 필요)
+DEMO_DIR=/tmp/agent-demo bash tools/demo.sh
 python3 tools/gen.py slides
 node ../../tools/check.js slides shots
 node ../../tools/boxcheck.js slides > tools/log/boxcheck.txt

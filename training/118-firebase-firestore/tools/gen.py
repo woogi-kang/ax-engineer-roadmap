@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "Firebase 2: Firestore" (118) and slides/deck.json.
+"""Generates every slide of the deck "Firestore 데이터베이스" (Firebase 2강) and slides/deck.json.
 
 Story: 117 ended with the web SDK writing guest notes (reviews) from the browser, while the menus still live in
 data/menus.json. 118 moves the menus to the Firestore collection menus. The Next server reads and writes them with the
@@ -37,7 +37,6 @@ PRET = " 코드는 저장할 때 Prettier가 정리한 모양 그대로예요."
 TERM = " 터미널 줄은 Firebase 에뮬레이터와 next dev를 켜고 실제로 찍힌 줄을 옮겼고, 터미널 창은 그림이에요. 포트는 기본값(3000, 8080, 4000)으로 바꿔 적었어요."
 SHOT = " 브라우저 화면은 에뮬레이터에 붙여 실제로 띄운 앱을 Chromium으로 찍은 그림이에요."
 EMU = " 에뮬레이터 화면은 Emulator Suite UI를 Chromium으로 찍은 그림이에요."
-PENDING = []      # (shot, what, where) console screens still to be taken
 
 exec(open(os.path.join(HERE, "base.py")).read())
 KW |= {"async", "new", "typeof", "type", "void", "undefined", "of", "as"}
@@ -248,17 +247,26 @@ def win(x, y, w, shot, url, y0=0, y1=None, attrs="", tid=None):
     return Win(x, y, w, shot, url, y0, y1, attrs, tid)
 
 
-def cloudframe(x, y, w, h, shot, what, path_text, attrs="", page=None):
-    """A console picture: tools/out/shots/<shot>.png when someone has taken it, else a dashed frame that says what to take."""
-    p_ = os.path.join(SHOTS, shot + ".png")
-    if os.path.exists(p_):
-        return f'<img{attrs} src="{img_uri(p_)}" style="position:absolute;left:{x}px;top:{y}px;width:{w}px;border-radius:12px;box-shadow:0 18px 40px rgba(29,35,48,0.12)">'
-    if shot not in [s for s, _, _ in PENDING]:
-        PENDING.append((shot, what, path_text))
-    return (f'<div{attrs} style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;box-sizing:border-box;border-radius:14px;border:3px dashed {FSC};background:#FFFFFF;padding:26px 30px;display:flex;flex-direction:column;gap:12px">'
-            + p(f"font-size:24px;font-weight:900;color:{FSC}", e("콘솔 화면 자리: " + what))
-            + p(f"font-size:24px;font-weight:700;color:{INK};line-height:1.45;word-break:keep-all", e(path_text))
-            + p(f"font-family:{MONO};font-size:18px;color:{GRAY}", e(f"tools/out/shots/{shot}.png")) + '</div>')
+def ui(text):
+    """The name of a menu, tab or button, as the docs write it."""
+    return f'<b style="font-weight:900;white-space:nowrap">{e(text)}</b>'
+
+
+def steps_card(x, y, w, h, title, items, foot, color, fs=28):
+    """What to press in a cloud console, in order, as text. Never a drawing of the screen: the steps and the names come from
+    the official docs. items: (html, smaller html or None). foot: (html, address or None)."""
+    rows = "".join('<div style="display:flex;flex-direction:row;align-items:flex-start;gap:20px">'
+                   + p(f"flex:none;width:44px;height:44px;border-radius:50%;background:{color};color:#FFFFFF;font-size:24px;font-weight:900;line-height:44px;text-align:center", str(k + 1))
+                   + '<div style="flex:1;min-width:0">' + p(f"font-size:{fs}px;line-height:44px;color:{INK};word-break:keep-all", t)
+                   + (p(f"font-size:24px;line-height:1.45;color:{SUB};word-break:keep-all", s) if s else "") + '</div></div>'
+                   for k, (t, s) in enumerate(items))
+    last = p(f"font-size:24px;line-height:1.45;color:{SUB};word-break:keep-all", foot[0])
+    if foot[1]:
+        last += p(f"font-size:24px;line-height:1.45;font-weight:700;color:{color};white-space:nowrap", e(foot[1]))
+    return (f'<div style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:3px solid {color};padding:28px 34px;display:flex;flex-direction:column">'
+            + p(f"font-size:26px;font-weight:900;color:{color}", title)
+            + f'<div style="flex:1;display:flex;flex-direction:column;justify-content:space-evenly">{rows}</div>'
+            + f'<div style="border-top:2px solid {LINE};padding-top:16px">{last}</div></div>')
 
 
 def say(x, y, w, text, color=INK, size=28, order=None, weight=700, attrs=""):
@@ -266,7 +274,3 @@ def say(x, y, w, text, color=INK, size=28, order=None, weight=700, attrs=""):
 
 
 exec(open(os.path.join(HERE, "slides.py")).read())
-PAGE = {sid: i + 1 for i, sid in enumerate(ORDER)}
-with open(os.path.join(HERE, "out", "pending_shots.json"), "w") as f:
-    json.dump([{"slide": PAGE.get(SHOT_AT.get(s), 0), "shot": s + ".png", "what": w, "where": wh} for s, w, wh in PENDING], f, ensure_ascii=False, indent=1)
-print("pending shots:", ", ".join(s for s, _, _ in PENDING) or "none")

@@ -1,4 +1,4 @@
-# 21 · 함수 3 (lambda, map, filter)
+# 파이썬 프로그래밍 10강 · 람다와 map, filter
 
 > 리스트의 모든 가격을 바꾸거나 일부만 고를 때마다 빈 리스트, `for`, `append`를 다시 적었어요. 이번에는 함수도 값이라서 변수에 담고 다른 함수에 넘길 수 있다는 걸 봐요. 한 줄짜리 함수 `lambda`를 만들고, 리스트 전체에 함수를 쓰는 `map`과 골라내는 `filter`에 넘겨요.
 
@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/21-python-lambda/python-lambda-slides.html) · [PDF 받기](https://axroadmap.com/decks/21-python-lambda/python-lambda-slides.pdf) | [20 · 함수 2 (기본값, 지역 변수와 전역 변수)](../20-python-scope) | [22 · 정렬과 sorted, max, min 제대로 쓰기](../22-python-sorting) |
+| [브라우저로 열기](https://axroadmap.com/decks/21-python-lambda/python-lambda-slides.html) · [PDF 받기](https://axroadmap.com/decks/21-python-lambda/python-lambda-slides.pdf) | [파이썬 프로그래밍 9강 · 기본값 매개변수와 변수 범위](../20-python-scope) | [파이썬 프로그래밍 11강 · 정렬 (sorted, max, min)](../22-python-sorting) |
 
 <!-- /curriculum:top -->
 
@@ -23,24 +23,24 @@
 
 ## 시작하기 전에
 
-12~20에서 쓰던 `hello-uv`의 `basics.ipynb`와 그때 배운 내용을 그대로 써요.
+1~9강에서 쓰던 `hello-uv`의 `basics.ipynb`와 그때 배운 내용을 그대로 써요.
 
 | 할 일 | 슬라이드 |
 | --- | :---: |
-| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 09 · 25–27쪽 |
-| 리스트, 튜플, `for`, `append`, `join`, f-string | 13 |
-| 딕셔너리 | 15 |
-| `if`, 한 줄 `값1 if 조건 else 값2` | 17 |
-| `def`, 매개변수, `return` | 19, 20 |
+| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 터미널과 Git 10강 · 25–27쪽 |
+| 리스트, 튜플, `for`, `append`, `join`, f-string | 2강 |
+| 딕셔너리 | 4강 |
+| `if`, 한 줄 `값1 if 조건 else 값2` | 6강 |
+| `def`, 매개변수, `return` | 8, 9강 |
 
 ## 구성
 
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
 | 들어가기 | 1–3 | 표지, 오늘의 순서, `basics.ipynb` 다시 열기 |
-| 1. 왜 필요한가 | 4–6 | 가격을 바꿀 때마다 다시 적는 `for` 네 줄(왜 필요한가), `map`과 `filter` 그림(큰 그림), 가장 짧은 `map` |
+| 1. 왜 필요한가 | 4–6 | 가격을 바꿀 때마다 다시 적는 `for` 세 줄(왜 필요한가), `map`과 `filter` 그림(큰 그림), 가장 짧은 `map` |
 | 2. 함수를 값처럼, lambda | 7–11 | 함수를 변수에 담기, 다른 함수에 넘기기, `def`와 `lambda` 비교, 바로 넘기기, 매개변수 여러 개와 한 줄 if else |
-| 3. map | 12–15 | `for` 네 줄이 `map` 한 줄로, 값을 하나씩 넣는 그림, `<map object>`, `str` `int` `len` 넘기기 |
+| 3. map | 12–15 | `for` 세 줄이 `map` 한 줄로, 값을 하나씩 넣는 그림, `<map object>`, `str` `int` `len` 넘기기 |
 | 4. filter | 16–19 | `for`와 `if`로 골라 담기를 한 줄로, `True`만 남는 그림, 딕셔너리 키 고르기, 고른 다음 `map`으로 바꾸기 |
 | 5. 오류와 함정 | 20–24 | 번호와 `len`을 못 쓰는 `map`, 한 번 꺼내면 비는 `map`, 넘길 함수에 괄호, `lambda` 안의 `return`, 긴 `lambda` |
 | 6. 실습 | 25–27 | 10% 올린 가격표, 품절이 아니고 싼 메뉴, 튜플 주문 기록 |
@@ -203,8 +203,9 @@ print(sum(map(lambda o: o[2], orders)))
 | `TypeError: object of type 'map' has no len()` | `map` 결과에 `len`을 썼어요. `list()`로 바꿔 담아요 |
 | 두 번째 `list(m)`이 `[]`예요 | `map`은 한 번 꺼내면 비어요. `ups = list(m)`처럼 리스트로 담아 두고 써요 |
 | `TypeError: add10() missing 1 required positional argument: 'x'` | 넘길 함수에 괄호를 붙였어요. `map(add10, xs)`처럼 이름만 적어요 |
+| `TypeError: 'function' object is not iterable` | 순서가 바뀌었어요. `map(함수, 리스트)`처럼 함수를 앞에 적어요 |
 | `SyntaxError: invalid syntax` | `lambda` 안에 `return`을 적었어요. `lambda x: x + 10`처럼 값만 적어요 |
-| `lambda`가 한눈에 안 읽혀요 | 조건이 여러 개예요. `def`로 만들고 이름만 넘겨요 |
+| `lambda`가 한눈에 안 읽혀요 | 한 줄 `if else`를 겹쳐 적었어요. `def`로 만들고 이름만 넘겨요 |
 
 `SyntaxError` 메시지 끝에는 셀마다 다른 파일 이름과 줄 번호가 괄호로 붙어요. 슬라이드에서는 그 부분을 빼고 옮겼어요.
 
@@ -247,6 +248,6 @@ node ../tools/export.js slides python-lambda-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 20 · 함수 2 (기본값, 지역 변수와 전역 변수)](../20-python-scope) · [커리큘럼](../README.md) · [다음: 22 · 정렬과 sorted, max, min 제대로 쓰기 →](../22-python-sorting)
+[← 이전: 파이썬 프로그래밍 9강 · 기본값 매개변수와 변수 범위](../20-python-scope) · [커리큘럼](../README.md) · [다음: 파이썬 프로그래밍 11강 · 정렬 (sorted, max, min) →](../22-python-sorting)
 
 <!-- /curriculum:nav -->

@@ -4,14 +4,14 @@ P5, P6, P7 = "5. 비교하기", "6. 오류와 함정", "7. 실제 상황"
 # =====================================================================================================================
 # Part 5: compare
 # =====================================================================================================================
-o = [sec("cmp1")] + head(P5, "106의 useOptimistic은 React가 되돌리고, onMutate는 내가 되돌려요")
+o = [sec("cmp1")] + head(P5, "13강의 useOptimistic은 React가 되돌리고, onMutate는 내가 되돌려요")
 OPT = open(os.path.join(HERE, "..", "..", "106-next-optimistic", "tools", "start", "components", "SoldOutToggle.tsx")).read().split("\n")[11:25]
 OMU = ["useMutation({", '  mutationFn: (id: number) => patchOrderStatus(id, "완료"),', "  onMutate: async (id) => {", '    await queryClient.cancelQueries({ queryKey: ["orders"] });',
        '    const before = queryClient.getQueryData<Order[]>(["orders"]);', '    queryClient.setQueryData<Order[]>(["orders"], (old = []) =>',
        '      old.map((o) => (o.id === id ? { ...o, status: "완료" } : o)),', "    );", "    return { before };", "  },", "  onError: (_error, _id, context) => {",
        '    queryClient.setQueryData(["orders"], context?.before);', "  },", '  onSettled: () => queryClient.invalidateQueries({ queryKey: ["orders"] }),', "});"]
-o.append(p(f"position:absolute;left:96px;top:192px;font-size:28px;font-weight:900;color:{SLATE}", "106 · Server Action과 useOptimistic"))
-e1 = Ed(96, 240, 720, OPT, fname="SoldOutToggle.tsx", fs=21, start=12, path="106 · components", clip=True, min_fs=17)
+o.append(p(f"position:absolute;left:96px;top:192px;font-size:28px;font-weight:900;color:{SLATE}", "13강 · Server Action과 useOptimistic"))
+e1 = Ed(96, 240, 720, OPT, fname="SoldOutToggle.tsx", fs=21, start=12, path="13강 · components", clip=True, min_fs=17)
 o.append(e1.html())
 o.append(tag(96, 240 + e1.h + 40, "임시 값은 Transition이 끝나면 사라져요", SLATE, 1, 24, lead=False))
 o.append(tag(96, 240 + e1.h + 84, "실패하면 원래 props로 저절로 돌아가요", SLATE, 1, 24, lead=False))
@@ -22,10 +22,10 @@ for k, (needle, n, c) in enumerate([("setQueryData<Order[]>", 3, WRITE), ("onErr
     o.append(e2.lsp(3 + k, e2.find(needle), n, c))
 o.append(lspot_off(6))
 o.append(tag(860, 240 + e2.h + 40, "캐시 칸을 먼저 고치고, 실패하면 before로 직접 되돌려요", WRITE, 6, 24, lead=False))
-W("cmp1", o, "106의 SoldOutToggle은 useOptimistic으로 서버 대답 전에 품절 표시를 먼저 바꿨어요. 임시 값은 Transition이 끝나면 사라지고, 실패하면 React가 원래 props로 돌려놔요. TanStack Query에서 같은 일을 하려면 onMutate에서 캐시 칸을 직접 고쳐요. 먼저 오는 중인 받기를 cancelQueries로 멈추고, 지금 값을 before로 챙긴 뒤 setQueryData로 1번을 완료로 바꿔요. 실패하면 onError에서 before로 직접 되돌리고, 성공이든 실패든 onSettled에서 다시 받아요. 이 장은 공식 문서의 모양을 옮긴 코드라 실행하지 않았어요. 오늘 앱은 다시 받기가 수십 밀리초라 낙관적 업데이트 없이 onSuccess만 써요.")
+W("cmp1", o, "13강의 SoldOutToggle은 useOptimistic으로 서버 대답 전에 품절 표시를 먼저 바꿨어요. 임시 값은 Transition이 끝나면 사라지고, 실패하면 React가 원래 props로 돌려놔요. TanStack Query에서 같은 일을 하려면 onMutate에서 캐시 칸을 직접 고쳐요. 먼저 오는 중인 받기를 cancelQueries로 멈추고, 지금 값을 before로 챙긴 뒤 setQueryData로 1번을 완료로 바꿔요. 실패하면 onError에서 before로 직접 되돌리고, 성공이든 실패든 onSettled에서 다시 받아요. 이 장은 공식 문서의 모양을 옮긴 코드라 실행하지 않았어요. 오늘 앱은 다시 받기가 수십 밀리초라 낙관적 업데이트 없이 onSuccess만 써요.")
 
 o = [sec("cmp2")] + head(P5, "서버 데이터를 바꾸는 세 가지 길이에요")
-CM = [("", "104·105 Server Action", "106 useOptimistic", "111 useMutation"),
+CM = [("", "11강·12강 Server Action", "13강 useOptimistic", "18강 useMutation"),
       ("서버에 보내는 길", "Server Action 함수", "Server Action 함수", "PATCH /api/orders/1"),
       ("화면을 맞추는 쪽", "Next가 페이지를 다시 그려요", "Next가 다시 그리고, 그 전까지 임시 값", "같은 키를 다시 받아요"),
       ("기다리는 표시", "useFormStatus의 pending", "useTransition의 isPending", "isPending과 variables"),
@@ -41,7 +41,7 @@ for k, r_ in enumerate(CM):
 o.append(f'<div{STAGGER(1, 80)} style="position:absolute;left:96px;top:200px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
 o.append(outline(2, 96 + 330 + 2 * 466 - 14, 196, 480, 80 + 5 * 110 + 8, WRITE, 4, 12))
 o.append(caption(880, "주문 관리와 주문 현황처럼 두 화면이 한 데이터를 보면 같은 키 하나로 맞추는 쪽이 편해요", 2, INK, 28))
-W("cmp2", o, "서버 데이터를 바꾸는 길을 세 가지 배웠어요. 104와 105의 Server Action은 폼에서 함수를 바로 부르고, updateTag 같은 것으로 Next가 페이지를 다시 그려요. 106은 여기에 useOptimistic을 더해 대답 전에 임시 값을 보여 줬어요. 오늘의 useMutation은 Route Handler에 PATCH를 보내고, 같은 키를 다시 받아서 맞춰요. 기다리는 표시와 실패를 다루는 곳도 달라요. 어느 하나가 늘 낫지는 않아요. 폼과 서버 컴포넌트 화면이면 Server Action, 여러 화면이 한 데이터를 같이 보는 클라이언트 화면이면 useMutation이 편해요.")
+W("cmp2", o, "서버 데이터를 바꾸는 길을 세 가지 배웠어요. 11강과 12강의 Server Action은 폼에서 함수를 바로 부르고, updateTag 같은 것으로 Next가 페이지를 다시 그려요. 13강은 여기에 useOptimistic을 더해 대답 전에 임시 값을 보여 줬어요. 오늘의 useMutation은 Route Handler에 PATCH를 보내고, 같은 키를 다시 받아서 맞춰요. 기다리는 표시와 실패를 다루는 곳도 달라요. 어느 하나가 늘 낫지는 않아요. 폼과 서버 컴포넌트 화면이면 Server Action, 여러 화면이 한 데이터를 같이 보는 클라이언트 화면이면 useMutation이 편해요.")
 
 o = [sec("cmp3")] + head(P5, "같은 순간, prefetch가 있을 때와 없을 때의 첫 화면이에요")
 CW = 760
@@ -132,7 +132,7 @@ YB = 196 + t9h + 40
 o.append(chip(96, YB, "app/admin/orders/loading.tsx", OKC, rise(4), 26))
 o.append(p(f"position:absolute;left:600px;top:{YB + 6}px;font-size:27px;color:{INK}", "를 두면 Next가 이 page를 Suspense로 감싸요. 오류가 사라져요", fade(4)))
 o.append(tag(96, YB + 100, f"이 상태로 build하면: {[l for l in caps('13-build-noloading.log').split(chr(10)) if l.startswith('Error occurred prerendering')][0].split(' Read more')[0]}", ERRC, 5, 22, lead=False, mono=True))
-W("er4", o, "loading.tsx를 지우고 /admin/orders를 열면 화면은 나오지만 dev 터미널과 화면 구석에 오류가 떠요. Next.js encountered uncached data during prerendering이에요. 미리 만들 수 없는 것을 Suspense 밖에서 기다렸다는 뜻이에요. 고치는 법 첫째 줄이 Suspense로 감싸라는 [stream]이에요. 97에서 배운 loading.tsx를 두면 Next가 page를 Suspense로 감싸 줘요. 오류가 가리키는 줄은 page.tsx 19번째 줄의 await connection()이에요. 이 상태로 npm run build를 치면 Error occurred prerendering page로 build가 멈춰요." + TERM + " 고치는 법의 [cache], [block] 줄과 Learn more 줄은 줄였어요. 아래 빨간 줄은 같은 상태로 build했을 때 실제로 찍힌 줄이에요.")
+W("er4", o, "loading.tsx를 지우고 /admin/orders를 열면 화면은 나오지만 dev 터미널과 화면 구석에 오류가 떠요. Next.js encountered uncached data during prerendering이에요. 미리 만들 수 없는 것을 Suspense 밖에서 기다렸다는 뜻이에요. 고치는 법 첫째 줄이 Suspense로 감싸라는 [stream]이에요. 4강에서 배운 loading.tsx를 두면 Next가 page를 Suspense로 감싸 줘요. 오류가 가리키는 줄은 page.tsx 19번째 줄의 await connection()이에요. 이 상태로 npm run build를 치면 Error occurred prerendering page로 build가 멈춰요." + TERM + " 고치는 법의 [cache], [block] 줄과 Learn more 줄은 줄였어요. 아래 빨간 줄은 같은 상태로 build했을 때 실제로 찍힌 줄이에요.")
 
 # =====================================================================================================================
 # Part 7: real situations
@@ -169,8 +169,8 @@ o.append(cb.html())
 o.append(ca.html())
 o.append(box(4, *ca.rect(R("counter_after", "status", "완료", 0), 6), OKC, 5, 10))
 o.append(p(f"position:absolute;left:960px;top:{236 + ca.h + 30}px;font-size:64px;font-weight:900;color:{READ};line-height:1", f'<span{COUNT(3)}>{SC["tablets"]["counterMs"] / 1000:.1f}</span><span style="font-size:30px"> 초 뒤</span>', fade(3)))
-o.append(p(f"position:absolute;left:960px;top:{236 + ca.h + 110}px;width:864px;font-size:24px;line-height:1.5;color:{SUB};word-break:keep-all", "110의 refetchInterval 5000이 다음 차례에 받아 왔어요. 다른 기기는 캐시가 따로예요", fade(3)))
-W("rt2", o, "실제 가게처럼 화면 두 대를 띄웠어요. 주방 태블릿은 주문 관리, 계산대는 110의 주문 현황이에요. 서로 다른 브라우저라 QueryClient와 캐시 칸도 따로예요. 주방에서 1번을 누르면 주방 화면은 invalidateQueries로 바로 완료가 돼요. 계산대는 그 사실을 몰라요. 110에서 넣은 refetchInterval 5000이 다음 차례에 다시 받으면서 따라와요. 이번 실행에서는 누르고 " + f"{SC['tablets']['counterMs'] / 1000:.1f}초 뒤에 계산대가 완료로 바뀌었어요." + " 5초보다 빨리 맞춰야 하면 112 이후에 실시간 알림 같은 방법을 써요." + SHOT + " 두 화면은 Playwright의 다른 브라우저 컨텍스트 두 개예요.")
+o.append(p(f"position:absolute;left:960px;top:{236 + ca.h + 110}px;width:864px;font-size:24px;line-height:1.5;color:{SUB};word-break:keep-all", "17강의 refetchInterval 5000이 다음 차례에 받아 왔어요. 다른 기기는 캐시가 따로예요", fade(3)))
+W("rt2", o, "실제 가게처럼 화면 두 대를 띄웠어요. 주방 태블릿은 주문 관리, 계산대는 17강의 주문 현황이에요. 서로 다른 브라우저라 QueryClient와 캐시 칸도 따로예요. 주방에서 1번을 누르면 주방 화면은 invalidateQueries로 바로 완료가 돼요. 계산대는 그 사실을 몰라요. 17강에서 넣은 refetchInterval 5000이 다음 차례에 다시 받으면서 따라와요. 이번 실행에서는 누르고 " + f"{SC['tablets']['counterMs'] / 1000:.1f}초 뒤에 계산대가 완료로 바뀌었어요." + " 5초보다 빨리 맞춰야 하면 19강 이후에 실시간 알림 같은 방법을 써요." + SHOT + " 두 화면은 Playwright의 다른 브라우저 컨텍스트 두 개예요.")
 
 o = [sec("rt3")] + head(P7, "npm start에서도 새 주문이 새로고침마다 들어 있어요")
 SN = caps("16-start-new-order.txt").rstrip("\n").split("\n")
@@ -184,7 +184,7 @@ o.append(tint(2, 112, t11l(i11) - 16, 1696, 32, "#7EE787", 0.20))
 o.append(tint(1, 112, t11l(next(i for i, (k, l) in enumerate(rows) if l.startswith('{"id":4'))) - 16, 1696, 32, "#E3B341", 0.22))
 o.append(tag(96, 196 + t11h + 50, "◐ /admin/orders: 주문은 build 때가 아니라 요청 때 읽어요", SRV, 3, 28, lead=False))
 o.append(tag(96, 196 + t11h + 106, "그래서 build한 뒤에 들어온 4번 별 님도 첫 HTML에 있어요", OKC, 3, 26, lead=False))
-W("rt3", o, "손님에게 내보낼 모양으로 확인해요. npm run build 뒤 npm start로 띄우고 curl로 받으면 주문 세 줄이 들어 있어요. 그다음 4번 별 님의 주문을 하나 더 넣고 다시 받으면 4번이 바로 들어 있어요. 19장에서 본 ◐ 표시 덕분이에요. 틀만 build 때 만들고 주문은 요청이 올 때마다 getOrders로 읽어요. connection()이 없어서 build 때 주문이 굳었다면 4번은 안 보였을 거예요." + TERM + " 이 출력은 같은 코드를 npm start로 띄워 받은 실제 값이에요.")
+W("rt3", o, "손님에게 내보낼 모양으로 확인해요. npm run build 뒤 npm start로 띄우고 curl로 받으면 주문 세 줄이 들어 있어요. 그다음 4번 별 님의 주문을 하나 더 넣고 다시 받으면 4번이 바로 들어 있어요. 19장에서 본 ◐ 표시 덕분이에요. 틀만 build 때 만들고 주문은 요청이 올 때마다 getOrders로 읽어요. 주문까지 build 때 만들어 굳었다면 4번은 안 보였을 거예요." + TERM + " 이 출력은 같은 코드를 npm start로 띄워 받은 실제 값이에요.")
 
 # =====================================================================================================================
 # wrap up
@@ -221,7 +221,7 @@ for k, (when, what, code_, c) in enumerate(RCP):
                  + p(f"width:640px;font-family:{MONO};font-size:24px;font-weight:700;color:{c}", e(what))
                  + p(f"flex:1;font-size:24px;color:{SUB}", e(code_)) + '</div>')
 o.append(f'<div{STAGGER(1, 70)} style="position:absolute;left:96px;top:200px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 버튼으로 서버 데이터를 바꿀 때는 useMutation에 mutationFn을 넣고 mutate를 불러요. 누른 줄만 기다리게 하려면 isPending과 variables를 같이 봐요. 바꾼 뒤에는 onSuccess에서 invalidateQueries를 돌려줘서 같은 키를 보는 화면을 다시 받게 해요. 첫 HTML부터 목록을 채우려면 서버에서 prefetchQuery, dehydrate, HydrationBoundary를 짝으로 쓰고, 서버에서는 getOrders를 바로 불러요. 요청 때마다 새로 만들 화면은 connection()과 loading.tsx를 같이 둬요. 112에서는 이것들을 모아 카페 주문 화면을 끝까지 만들어요.")
+W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 버튼으로 서버 데이터를 바꿀 때는 useMutation에 mutationFn을 넣고 mutate를 불러요. 누른 줄만 기다리게 하려면 isPending과 variables를 같이 봐요. 바꾼 뒤에는 onSuccess에서 invalidateQueries를 돌려줘서 같은 키를 보는 화면을 다시 받게 해요. 첫 HTML부터 목록을 채우려면 서버에서 prefetchQuery, dehydrate, HydrationBoundary를 짝으로 쓰고, 서버에서는 getOrders를 바로 불러요. 요청 때마다 새로 만들 화면은 connection()과 loading.tsx를 같이 둬요. 19강에서는 이것들을 모아 카페 주문 화면을 끝까지 만들어요.")
 
 o = [sec("cheatsheet", bg="#FFFFFF")] + head("한 장 요약", "쓰기와 미리 받기에 쓰는 줄")
 CA = [("쓰기", 'const queryClient = useQueryClient();\nconst mutation = useMutation({\n  mutationFn: (id: number) => patchOrderStatus(id, "완료"),\n  onSuccess: () =>\n    queryClient.invalidateQueries({ queryKey: ["orders"] }),\n});'),
@@ -272,8 +272,8 @@ for i, (ic, c, h, a_, b_) in enumerate(PARTS):
              f'<p style="flex:1;font-size:38px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:28px;color:{GRAY}">{rng}</p></div>')
 t.append(f'<p style="position:absolute;left:96px;top:900px;font-size:30px;color:{SUB}">{page.get("trouble", 0)}~{page.get("cheatsheet", 0)}쪽은 막힐 때, 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("1파트는 curl로 주문을 바꾸던 가게와, 버튼에서 PATCH만 불렀을 때 화면이 안 바뀌는 장면이에요. 2파트는 useMutation과 onSuccess 한 줄, 3파트는 mutationFn, 누른 줄만 기다리기, 일어나는 순서, 같은 키, onSuccess의 모양이에요. 4파트는 서버에서 미리 받아 첫 HTML을 채워요. 5파트는 106과 비교하고, 6파트는 함정 넷, 7파트는 실패 안내, 화면 두 대, npm start 확인이에요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-15T09:00:00Z"}, "lists": "js", "title": "Next.js 18: TanStack Query 2, 쓰기와 서버에서 미리 받기", "order": ORDER, "sections": SECTIONS,
+    f.write("\n".join(t) + "\n<aside>" + e("1파트는 curl로 주문을 바꾸던 가게와, 버튼에서 PATCH만 불렀을 때 화면이 안 바뀌는 장면이에요. 2파트는 useMutation과 onSuccess 한 줄, 3파트는 mutationFn, 누른 줄만 기다리기, 일어나는 순서, 같은 키, onSuccess의 모양이에요. 4파트는 서버에서 미리 받아 첫 HTML을 채워요. 5파트는 13강과 비교하고, 6파트는 함정 넷, 7파트는 실패 안내, 화면 두 대, npm start 확인이에요.") + "</aside>\n</section>\n")
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-15T09:00:00Z"}, "lists": "js", "title": "TanStack Query: 변경과 미리 불러오기", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

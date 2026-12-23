@@ -1,0 +1,13 @@
+shop_demo=# SELECT count(*) FROM cafe_order;
+ count
+-------
+     3
+(1 row)
+
+shop_demo=# SELECT id, idem_key, tries FROM dead_letter ORDER BY id;
+ id | idem_key  | tries
+----+-----------+-------
+  1 | k1-0001   |     4
+  2 | k1-0002-2 |     2
+  3 | k1-0002   |     1
+(3 rows)

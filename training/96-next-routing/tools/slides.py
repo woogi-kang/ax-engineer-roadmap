@@ -4,8 +4,8 @@
 # cover
 # =====================================================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#C9CED8;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 96</p>',
-       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">폴더로 만드는<br>페이지 주소</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#C9CED8;letter-spacing:2px">풀스택 AI/AX 엔지니어 · Next.js 3강</p>',
+       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">파일 기반<br>라우팅</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">Next.js는 app 폴더 구조가<br>그대로 주소가 돼요</p>']
 # the address bar, cut into pieces, each pointing down to its folder
 cov.append(f'<div style="position:absolute;left:1090px;top:250px;width:700px;height:84px;border-radius:42px;background:#2A3242;border:3px solid #4A5468"></div>')
@@ -39,7 +39,7 @@ for k, shot in enumerate(("v_home", "v_menu", "v_about")):
         o.append(cursor(k, *[v + d / 2 for v, d in zip(b.pt(btn[0], btn[1]), (btn[2] * b.s, btn[3] * b.s))]))
 o.append(caption(700, "세 화면 모두 주소가 localhost:5173/ 하나예요", 3, RED))
 o.append(note(96, 770, 1500, "메뉴 화면만 따로 열 주소가 없어서, 친구에게 \"메뉴 화면\"을 보낼 수도 없어요", None, 30, rise(4)))
-W("why", o, "React만으로 만든 앱은 화면이 바뀌어도 주소가 그대로예요. 88에서 배운 useState로 홈, 메뉴, 소개 화면을 바꾸는 카페 앱을 만들어 봤어요. 버튼을 누르면 화면은 바뀌지만 주소창은 계속 localhost:5173/예요. 그래서 메뉴 화면만 바로 여는 주소가 없고, 친구에게 메뉴 화면을 보내 줄 수도 없어요." + " 브라우저 화면은 Vite 8.4.2로 만든 react-ts 앱을 npm run dev로 띄우고 실제 Chromium에서 버튼을 눌러 찍은 캡처예요(글꼴은 리눅스의 나눔고딕이에요)." + PRET)
+W("why", o, "React만으로 만든 앱은 화면이 바뀌어도 주소가 그대로예요. React 9강에서 배운 useState로 홈, 메뉴, 소개 화면을 바꾸는 카페 앱을 만들어 봤어요. 버튼을 누르면 화면은 바뀌지만 주소창은 계속 localhost:5173/예요. 그래서 메뉴 화면만 바로 여는 주소가 없고, 친구에게 메뉴 화면을 보내 줄 수도 없어요." + " 브라우저 화면은 Vite 8.4.2로 만든 react-ts 앱을 npm run dev로 띄우고 실제 Chromium에서 버튼을 눌러 찍은 캡처예요(글꼴은 리눅스의 나눔고딕이에요)." + PRET)
 
 o = [sec("why2")] + head(P1, "새로고침하면 보던 화면을 잃고 홈으로 돌아가요")
 ew = ed("v_switch", "src/App.tsx", top=196, w=1060, fs=21, a=2, b=22, path="my-cafe › src › App.tsx")
@@ -53,7 +53,7 @@ o.append(b.html())
 o.append(box(3, *b.rect(dom("v_reload")["h1"][0]["rect"], 8), RED, 5, 10))
 o.append(tag(1210, 300 + b.h + 50, "처음 값 \"home\"으로 다시 시작해요", RED, 3, 28, lead=False))
 o.append(caption(890, "주소에 화면이 적혀 있으면 새로고침해도, 주소를 보내도 같은 화면이 열려요", 4))
-W("why2", o, "새로고침하면 보던 화면을 잃고 홈으로 돌아가요. 이 앱에서 지금 보이는 화면은 state 하나가 정해요. 메뉴를 보다가 F5를 누르면 앱이 처음부터 다시 실행되고, state는 처음 값 home으로 돌아가요. 91에서 F5를 누르면 장바구니가 비던 것과 같은 일이에요. 주소에 화면이 적혀 있으면 새로고침해도, 주소를 친구에게 보내도 같은 화면이 열려요. React Router 같은 라이브러리를 더해서 풀 수도 있지만, Next.js는 폴더만 만들면 이 일을 해 줘요." + " 브라우저 화면은 Vite 앱에서 메뉴를 누르고 F5를 누른 뒤 실제 Chromium으로 찍은 캡처예요." + PRET)
+W("why2", o, "새로고침하면 보던 화면을 잃고 홈으로 돌아가요. 이 앱에서 지금 보이는 화면은 state 하나가 정해요. 메뉴를 보다가 F5를 누르면 앱이 처음부터 다시 실행되고, state는 처음 값 home으로 돌아가요. React 12강에서 F5를 누르면 장바구니가 비던 것과 같은 일이에요. 주소에 화면이 적혀 있으면 새로고침해도, 주소를 친구에게 보내도 같은 화면이 열려요. React Router 같은 라이브러리를 더해서 풀 수도 있지만, Next.js는 폴더만 만들면 이 일을 해 줘요." + " 브라우저 화면은 Vite 앱에서 메뉴를 누르고 F5를 누른 뒤 실제 Chromium으로 찍은 캡처예요." + PRET)
 
 # big picture: URL pieces and folders
 o = [sec("big")] + head(P1, "Next.js는 주소의 조각 하나를 폴더 하나로 찾아가요")
@@ -100,10 +100,10 @@ o.append(ew.html())
 o.append(ew.tint(1, 3, 2, PAGEC, 0.26))
 bh = brow("n_home", 1268, 196, 556, h_css=300)
 o.append(bh.html())
-o.append(tag(456, ew.top + ew.h + 50, "95에서 만든 첫 화면을 제목과 한 줄만 남기고 줄였어요", PAGEC, 2, 28, lead=False))
+o.append(tag(456, ew.top + ew.h + 50, "2강에서 만든 첫 화면을 제목과 한 줄만 남기고 줄였어요", PAGEC, 2, 28, lead=False))
 o.append(caption(800, "주소 /를 열면 Next.js는 app 폴더 바로 아래의 page.tsx를 보여 줘요", 3))
-o.append(note(96, 866, 1600, "page.tsx는 화면을 돌려주는 컴포넌트를 export default로 내보내요. 85에서 만든 컴포넌트와 같아요", None, 28, rise(4)))
-W("start", o, "app/page.tsx가 주소 /의 화면이에요. 95에서 만든 next-cafe의 app 폴더에는 layout.tsx와 page.tsx가 있어요. 95에서 만든 첫 화면을 우리 카페 제목과 영업시간 한 줄만 남기고 줄였어요. 95에서 붙인 Header, MenuList, Footer 컴포넌트는 이 챕터에서는 쓰지 않아요. 저장하면 localhost:3000이 바로 바뀌어요. page.tsx 안은 85에서 만든 컴포넌트와 같아요. 화면을 돌려주는 함수를 export default로 내보내요." + SHOT + PRET)
+o.append(note(96, 866, 1600, "page.tsx는 화면을 돌려주는 컴포넌트를 export default로 내보내요. React 6강에서 만든 컴포넌트와 같아요", None, 28, rise(4)))
+W("start", o, "app/page.tsx가 주소 /의 화면이에요. 2강에서 만든 next-cafe의 app 폴더에는 layout.tsx와 page.tsx가 있어요. 2강에서 만든 첫 화면을 우리 카페 제목과 영업시간 한 줄만 남기고 줄였어요. 2강에서 붙인 Header, MenuList, Footer 컴포넌트는 이 챕터에서는 쓰지 않아요. 저장하면 localhost:3000이 바로 바뀌어요. page.tsx 안은 React 6강에서 만든 컴포넌트와 같아요. 화면을 돌려주는 함수를 export default로 내보내요." + SHOT + PRET)
 
 # about: 404, then a folder and a page.tsx
 o = [sec("about")] + head(P2, "about 폴더와 page.tsx를 만들면 /about이 열려요")
@@ -137,9 +137,9 @@ for k, (ri, url, fp) in enumerate(MAP):
     o.append(link(k + 1, 660, yy, 960, yy, URLC, 4))
     o.append(pill(980, yy - 30, url, URLC, rise(k + 1) + DELAY(250), 30))
     o.append(p(f"position:absolute;left:1300px;top:{yy - 18:.0f}px;font-family:{MONO};font-size:24px;color:{GRAY};white-space:nowrap", e(fp), fade(k + 1) + DELAY(350)))
-o.append(tag(980, ys[1], "layout.tsx는 주소를 만들지 않아요(97에서)", GRAY, 5, 24, lead=False))
+o.append(tag(980, ys[1], "layout.tsx는 주소를 만들지 않아요(4강에서)", GRAY, 5, 24, lead=False))
 o.append(why("폴더 이름이 주소라서, 주소만 보고도 고칠 page.tsx를 바로 찾아요", 6))
-W("rule", o, "page.tsx가 있는 폴더까지의 길이 곧 주소예요. app 바로 아래 page.tsx는 /, about 폴더의 page.tsx는 /about이에요. 폴더 안에 폴더를 또 만들면 주소도 이어져서 about/map/page.tsx는 /about/map이 돼요. menu 폴더의 page.tsx는 /menu예요. layout.tsx는 주소를 만들지 않고 여러 페이지가 같이 쓰는 틀이에요. 97에서 자세히 봐요. 주소만 보고도 고칠 파일을 바로 찾을 수 있는 게 이 방식의 좋은 점이에요.")
+W("rule", o, "page.tsx가 있는 폴더까지의 길이 곧 주소예요. app 바로 아래 page.tsx는 /, about 폴더의 page.tsx는 /about이에요. 폴더 안에 폴더를 또 만들면 주소도 이어져서 about/map/page.tsx는 /about/map이 돼요. menu 폴더의 page.tsx는 /menu예요. layout.tsx는 주소를 만들지 않고 여러 페이지가 같이 쓰는 틀이에요. 4강에서 자세히 봐요. 주소만 보고도 고칠 파일을 바로 찾을 수 있는 게 이 방식의 좋은 점이에요.")
 
 # pageonly: a folder without page.tsx
 o = [sec("pageonly")] + head(P2, "page.tsx가 없는 폴더는 주소가 생기지 않아요")
@@ -172,8 +172,8 @@ o.append(caption(820, "가게 소개 아래 \"오시는 길\"처럼 묶이는 �
 W("nested", o, "폴더 안에 폴더를 만들면 주소도 한 칸 더 길어져요. about 폴더 안에 map 폴더를 만들고 page.tsx를 두면 주소는 /about/map이에요. 가게 소개 아래 오시는 길처럼 묶이는 페이지는 폴더도 같이 묶어 두면 찾기 쉬워요. 이때 about 폴더의 page.tsx와 map 폴더의 page.tsx는 서로 다른 화면이에요." + SHOT + PRET)
 
 # compare with 56
-o = [sec("c56")] + head(P2, "56의 HTML은 파일이 주소였고, Next.js는 폴더가 주소예요")
-CX = [(96, "56 HTML 페이지", GRAY, [("about.html", "/about.html"), ("blog/first.html", "/blog/first.html"), ("images/me.png", "/images/me.png")], "폴더 안 파일은 모두 주소가 돼요"),
+o = [sec("c56")] + head(P2, "HTML과 CSS 3강의 HTML은 파일이 주소였고, Next.js는 폴더가 주소예요")
+CX = [(96, "HTML과 CSS 3강 HTML 페이지", GRAY, [("about.html", "/about.html"), ("blog/first.html", "/blog/first.html"), ("images/me.png", "/images/me.png")], "폴더 안 파일은 모두 주소가 돼요"),
       (984, "Next.js App Router", RC, [("app/about/page.tsx", "/about"), ("app/about/map/page.tsx", "/about/map"), ("app/menu/MenuList.tsx", "주소 없음")], "page.tsx만 주소가 돼요")]
 for k, (x, title, col, rws, foot) in enumerate(CX):
     o.append(p(f"position:absolute;left:{x}px;top:200px;font-size:34px;font-weight:900;color:{col}", e(title), rise(k + 1) if k else ""))
@@ -190,8 +190,8 @@ o.append(f'<div{rise(3)} style="position:absolute;left:96px;top:690px;width:1728
          + '<div style="display:flex;flex-direction:row;gap:22px;margin-top:22px">'
          + "".join(p(f"padding:10px 20px;border-radius:12px;border:3px solid {c_};font-family:{MONO};font-size:26px;font-weight:700;color:{c_};white-space:nowrap", e(n_))
                    for n_, c_ in (("page.tsx", PAGEC), ("layout.tsx", SLATE), ("loading.tsx", SLATE), ("error.tsx", SLATE), ("not-found.tsx", SLATE)))
-         + '</div>' + p(f"margin-top:20px;font-size:24px;color:{SUB}", "오늘은 page.tsx만 써요. 나머지 넷은 97에서 하나씩 왜 필요한지 봐요") + '</div>')
-W("c56", o, "56의 HTML은 파일이 주소였고, Next.js는 폴더가 주소예요. 56에서는 about.html 파일이 그대로 /about.html 주소가 됐고, images 폴더의 그림도 주소로 열렸어요. Next.js는 폴더 이름이 주소이고, 그 폴더의 page.tsx만 화면으로 열려요. 그래서 MenuList.tsx 같은 파일은 주소가 없어요. 폴더를 쓰는 덕분에 한 주소에 필요한 파일을 한 폴더에 모을 수 있어요. 폴더 안에는 page.tsx 말고도 layout, loading, error, not-found처럼 이름이 정해진 파일이 더 있어요. 97에서 하나씩 왜 필요한지 봐요.")
+         + '</div>' + p(f"margin-top:20px;font-size:24px;color:{SUB}", "오늘은 page.tsx만 써요. 나머지 넷은 4강에서 하나씩 왜 필요한지 봐요") + '</div>')
+W("c56", o, "HTML과 CSS 3강의 HTML은 파일이 주소였고, Next.js는 폴더가 주소예요. HTML과 CSS 3강에서는 about.html 파일이 그대로 /about.html 주소가 됐고, images 폴더의 그림도 주소로 열렸어요. Next.js는 폴더 이름이 주소이고, 그 폴더의 page.tsx만 화면으로 열려요. 그래서 MenuList.tsx 같은 파일은 주소가 없어요. 폴더를 쓰는 덕분에 한 주소에 필요한 파일을 한 폴더에 모을 수 있어요. 폴더 안에는 page.tsx 말고도 layout, loading, error, not-found처럼 이름이 정해진 파일이 더 있어요. 4강에서 하나씩 왜 필요한지 봐요.")
 
 # =====================================================================================================================
 # Part 3: Link
@@ -214,7 +214,7 @@ o.append(el.html())
 o.append(el.tint(2, 0, 2, LINKC, 0.28))
 o.append(el.tint(3, 2, 1, RED, 0.30))
 o.append(caption(890, "Link는 바뀐 부분만 받아 오고, a는 페이지를 통째로 새로 받아요", 4))
-W("linkwhy", o, "Link로 옮기면 메모가 남고, a로 옮기면 지워져요. 맨 위 메뉴 줄에 메모 칸을 하나 두고 라떼 두 잔이라고 쳐 봤어요. Link로 만든 메뉴를 누르면 주소는 /menu로 바뀌는데 메모는 그대로 있고, 브라우저가 보낸 요청은 2개뿐이에요. 56에서 배운 a 태그로 만든 소개를 누르면 메모가 지워지고 요청이 20개 나가요. 페이지 전체와 글꼴, CSS, 스크립트를 처음부터 다시 받기 때문이에요. Link는 바뀐 화면 조각만 받아 와서 빠르고, 입력한 글자도 남아요." + SHOT + " 요청 수는 누른 뒤 Chromium이 보낸 요청을 실제로 센 값이에요." + PRET)
+W("linkwhy", o, "Link로 옮기면 메모가 남고, a로 옮기면 지워져요. 맨 위 메뉴 줄에 메모 칸을 하나 두고 라떼 두 잔이라고 쳐 봤어요. Link로 만든 메뉴를 누르면 주소는 /menu로 바뀌는데 메모는 그대로 있고, 브라우저가 보낸 요청은 2개뿐이에요. HTML과 CSS 3강에서 배운 a 태그로 만든 소개를 누르면 메모가 지워지고 요청이 20개 나가요. 페이지 전체와 글꼴, CSS, 스크립트를 처음부터 다시 받기 때문이에요. Link는 바뀐 화면 조각만 받아 와서 빠르고, 입력한 글자도 남아요." + SHOT + " 요청 수는 누른 뒤 Chromium이 보낸 요청을 실제로 센 값이에요." + PRET)
 
 o = [sec("linkcode")] + head(P3, "Link는 next/link에서 불러오고, 화면에는 a 태그로 그려져요")
 e1 = ed("n_dyn", "app/layout.tsx", left=96, top=196, w=900, fs=26, a=2, b=3)
@@ -246,14 +246,14 @@ o.append(el.lsp(1, 1, 5, LINKC))
 o.append(el.lsp(2, 6, 1, PAGEC))
 o.append(tag(el.left + el.w + 30, el.cy(3), "모든 페이지 맨 위에 같이 나와요", LINKC, 1, 26))
 o.append(tag(el.left + el.w + 30, el.cy(6), "이 자리에 주소마다 page.tsx가 들어가요", PAGEC, 2, 26))
-o.append(note(el.left + el.w + 30, el.cy(6) + 60, 680, "layout.tsx가 하는 일은 97에서 자세히 봐요", GRAY, 24, fade(2)))
+o.append(note(el.left + el.w + 30, el.cy(6) + 60, 680, "layout.tsx가 하는 일은 4강에서 자세히 봐요", GRAY, 24, fade(2)))
 row = []
 for k, shot in enumerate(("nav_home", "nav_menu", "nav_about")):
     x = 96 + k * 594
     b = brow(shot, x, 600, 540, h_css=200)
     row.append(b.html())
 o.append(f'<div{STAGGER(3, 160)}>' + "".join(row) + '</div>')
-W("navlayout", o, "메뉴 줄은 layout.tsx에 한 번만 적어요. app/layout.tsx의 body 안에 nav를 두고 Link 세 개를 넣었어요. 그 아래 children 자리에 주소마다 다른 page.tsx가 들어가요. 그래서 홈, 메뉴, 소개 어느 페이지를 열어도 맨 위 메뉴 줄은 같고 아래만 바뀌어요. 페이지마다 메뉴 줄을 복사할 필요가 없어요. layout.tsx가 하는 일은 97에서 자세히 봐요." + SHOT + PRET)
+W("navlayout", o, "메뉴 줄은 layout.tsx에 한 번만 적어요. app/layout.tsx의 body 안에 nav를 두고 Link 세 개를 넣었어요. 그 아래 children 자리에 주소마다 다른 page.tsx가 들어가요. 그래서 홈, 메뉴, 소개 어느 페이지를 열어도 맨 위 메뉴 줄은 같고 아래만 바뀌어요. 페이지마다 메뉴 줄을 복사할 필요가 없어요. layout.tsx가 하는 일은 4강에서 자세히 봐요." + SHOT + PRET)
 
 o = [sec("history")] + head(P3, "주소가 바뀌니까 브라우저의 뒤로 가기도 그대로 돼요")
 H = [("/", URLC), ("/menu", URLC), ("/about", URLC)]

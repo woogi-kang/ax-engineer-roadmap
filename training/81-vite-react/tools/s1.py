@@ -4,8 +4,8 @@
 # cover
 # =====================================================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#7FD4F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 81</p>',
-       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">Vite로<br>React 프로젝트<br>만들기</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#7FD4F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · React 2강</p>',
+       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">Vite로<br>프로젝트 만들기</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">명령 한 줄로 프로젝트를 만들고<br>내 컴퓨터에서 켜 봐요</p>']
 CL = 1010
 cov.append(f'<div{rise(2)} style="position:absolute;left:{CL}px;top:250px;width:780px;height:96px;border-radius:16px;background:#11151C;border:2px solid #2B3242;display:flex;align-items:center;padding:0 28px">'
@@ -26,22 +26,22 @@ ORDER.append("toc")
 # =====================================================================================================================
 # setup
 # =====================================================================================================================
-o = [sec("setup")] + head("들어가기", "80에서 맞춘 Node 26으로, 홈 폴더에서 시작해요", RCT)
+o = [sec("setup")] + head("들어가기", "1강에서 맞춘 Node 26으로, 홈 폴더에서 시작해요", RCT)
 st = TT(96, 230, 860, [cmd("~", "node -v"), ("line", [[V["node"], "default", False, False]]), cmd("~", "npm -v"), ("line", [[V["npm"], "default", False, False]]), cmd("~", "pwd"), ("line", [["/Users/haneul", "default", False, False]])], 30, attrs=rise(1))
 o.append(st.html())
-o.append(tag(96, st.top + st.h + 44, "node가 v26으로 시작하면 준비 끝이에요. 다르면 80의 nvm use 26", GRAY, 1, 26, lead=False))
+o.append(tag(96, st.top + st.h + 44, "node가 v26으로 시작하면 준비 끝이에요. 다르면 1강의 nvm use 26", GRAY, 1, 26, lead=False))
 STEPS = [("VS Code 터미널 열기", "Terminal > New Terminal · Windows Ctrl+` · Mac control+`"), ("홈 폴더로 가기", "cd ~ 를 치고 pwd로 확인해요"),
          ("프로젝트 폴더는 만들지 않기", "오늘 명령이 my-cafe 폴더를 직접 만들어요"), ("다 만든 뒤 my-cafe 폴더 열기", "File > Open Folder로 열면 파일이 왼쪽에 보여요")]
 for i, (t_, s2) in enumerate(STEPS):
     y = 240 + i * 160
     o.append(f'<div{rise(2 + i)} style="position:absolute;left:1040px;top:{y}px;width:790px;display:flex;flex-direction:row;align-items:center;gap:26px">'
              + num(i + 1, RCT, 40) + '<div style="display:flex;flex-direction:column;gap:4px">' + p(f"font-size:32px;font-weight:700;color:{INK};word-break:keep-all", e(t_)) + p(f"font-size:24px;color:{GRAY};word-break:keep-all", e(s2)) + '</div></div>')
-W("setup", o, "오늘은 80에서 nvm으로 맞춘 Node 26을 써요. VS Code에서 Terminal 메뉴의 New Terminal로 터미널을 열고 node -v를 쳐서 v26으로 시작하는지 봐요. 다른 버전이면 80에서 배운 nvm use 26으로 바꿔요. npm -v도 숫자가 나오면 돼요. 이번에는 폴더를 미리 만들지 않아요. 홈 폴더에서 명령을 치면 그 명령이 my-cafe 폴더를 만들어 줘요. 다 만든 뒤에 VS Code로 my-cafe 폴더를 열어요." + REAL)
+W("setup", o, "오늘은 1강에서 nvm으로 맞춘 Node 26을 써요. VS Code에서 Terminal 메뉴의 New Terminal로 터미널을 열고 node -v를 쳐서 v26으로 시작하는지 봐요. 다른 버전이면 1강에서 배운 nvm use 26으로 바꿔요. npm -v도 숫자가 나오면 돼요. 이번에는 폴더를 미리 만들지 않아요. 홈 폴더에서 명령을 치면 그 명령이 my-cafe 폴더를 만들어 줘요. 다 만든 뒤에 VS Code로 my-cafe 폴더를 열어요." + REAL)
 
 # =====================================================================================================================
 # part 1: why
 # =====================================================================================================================
-o = [sec("why-hand")] + head("1 · 왜 필요한가", "74처럼 script로 App.tsx를 불렀더니 첫 줄에서 멈췄어요", RCT)
+o = [sec("why-hand")] + head("1 · 왜 필요한가", "자바스크립트 8강처럼 script로 App.tsx를 불렀더니 첫 줄에서 멈췄어요", RCT)
 HTML_L = open(os.path.join(HERE, "hand", "index.html")).read().rstrip("\n").split("\n")
 TSX_L = open(os.path.join(HERE, "hand", "App.tsx")).read().rstrip("\n").split("\n")
 ed1 = Ed(96, 210, 800, HTML_L, fname="index.html", fs=21, folder="react-by-hand")
@@ -62,10 +62,10 @@ o.append(f'<div style="position:absolute;left:976px;top:{CON_Y}px;width:848px;he
 o.append(tag(1000, 210 + 58 + 125, "빈 화면", GRAY, 2, 30, lead=False))
 o.append(ed2.ringw(3, 0, "const shop", ": string", RED))
 o.append(ed2.under(4, 3, "  return ", "<h1>{shop}</h1>", RED))
-o.append(tag(ed2.left + ed2.w + 28, ed2.cy(0), "TypeScript, 83에서 배워요", RED, 3, 26))
+o.append(tag(ed2.left + ed2.w + 28, ed2.cy(0), "TypeScript, 4강에서 배워요", RED, 3, 26))
 o.append(tag(ed2.left + ed2.w + 28, ed2.cy(3), "JSX, 다음 챕터부터 배워요", RED, 4, 26))
 o.append(caption("브라우저는 자바스크립트만 읽어요. 그 앞에서 번역해 줄 도구가 필요해요.", order=5))
-W("why-hand", o, "브라우저는 자바스크립트만 읽어요. 74에서 main.js를 script 태그로 불렀던 것처럼 App.tsx를 불러 봤어요. 화면은 비어 있고, F12 Console에 SyntaxError가 떠요. 첫 줄의 콜론 string은 TypeScript 문법이라 자바스크립트로는 틀린 줄이에요. 그 줄을 지워도 다음에 나오는 h1 태그 모양에서 또 멈춰요. JSX라는 React의 문법이에요. 둘 다 이번 주에 배울 거예요. 그러니 브라우저에 보내기 전에 자바스크립트로 바꿔 주는 번역기가 있어야 해요. React 부품도 받아 와야 하고, 고칠 때마다 다시 번역해서 새로고침해 주는 서버도 필요해요. 이걸 다 손으로 맞추는 대신 Vite를 써요."
+W("why-hand", o, "브라우저는 자바스크립트만 읽어요. 자바스크립트 8강에서 main.js를 script 태그로 불렀던 것처럼 App.tsx를 불러 봤어요. 화면은 비어 있고, F12 Console에 SyntaxError가 떠요. 첫 줄의 콜론 string은 TypeScript 문법이라 자바스크립트로는 틀린 줄이에요. 그 줄을 지워도 다음에 나오는 h1 태그 모양에서 또 멈춰요. JSX라는 React의 문법이에요. 둘 다 이번 주에 배울 거예요. 그러니 브라우저에 보내기 전에 자바스크립트로 바꿔 주는 번역기가 있어야 해요. React 부품도 받아 와야 하고, 고칠 때마다 다시 번역해서 새로고침해 주는 서버도 필요해요. 이걸 다 손으로 맞추는 대신 Vite를 써요."
   + " 페이지는 연습용 서버(python3 -m http.server 3000)로 띄워 Playwright Chromium에서 열었어요. 오류 글은 그때 받은 실제 메시지이고, Console 칸은 그 글로 그린 그림이에요.", ("p1", "왜 필요한가"))
 
 # ---- big picture ----
@@ -170,7 +170,7 @@ o.append(chip(1220, 470, "-ts", TPL, 40, rise(2)))
 o.append(p(f"position:absolute;left:1340px;top:470px;font-size:40px;font-weight:700;line-height:66px;color:{TPL}", "= TypeScript", rise(2)))
 o.append(note(1220, 610, 600, "--template을 빼면 이 두 질문이 나와요. 옵션 하나로 두 질문을 건너뛴 거예요.", SUB, 28, rise(3)))
 o.append(note(1220, 790, 600, "JavaScript 틀은 react, TypeScript 틀은 react-ts예요. 수업은 react-ts를 써요.", GRAY, 24, rise(4)))
-W("variant", o, "--template을 아예 빼고 쳐 봤어요. 그러면 프레임워크를 고르라고 하고, React를 고르면 다시 어떤 판을 쓸지 물어요. 맨 위가 TypeScript예요. 그러니 react-ts는 React를 고르고 TypeScript를 고른 것과 같아요. 옵션 하나로 질문 두 개를 건너뛴 거예요. TypeScript는 자바스크립트에 타입을 붙인 언어이고 83에서 배워요. React Compiler나 RSC 같은 다른 보기는 오늘 다루지 않아요." + REAL)
+W("variant", o, "--template을 아예 빼고 쳐 봤어요. 그러면 프레임워크를 고르라고 하고, React를 고르면 다시 어떤 판을 쓸지 물어요. 맨 위가 TypeScript예요. 그러니 react-ts는 React를 고르고 TypeScript를 고른 것과 같아요. 옵션 하나로 질문 두 개를 건너뛴 거예요. TypeScript는 자바스크립트에 타입을 붙인 언어이고 4강에서 배워요. React Compiler나 RSC 같은 다른 보기는 오늘 다루지 않아요." + REAL)
 
 # ---- first run: Ok to proceed ----
 o = [sec("proceed")] + head("2 · 만들기 명령과 선택 화면", "처음 한 번은 create-vite를 받아도 되는지 물어요", RCT)
@@ -240,8 +240,8 @@ ty = TT(96, td.top + td.h + 26, 900, lines(LN("c_yes_install", after="Install wi
 o.append(ty.html())
 o.append(p(f"position:absolute;left:96px;top:{ty.top - 2}px;width:900px;text-align:right;padding-right:80px;box-sizing:border-box;font-size:22px;font-weight:700;line-height:44px;color:#9D9D9D", "Yes를 골랐다면", rise(3)))
 TREE = [("my-cafe/", INK, 0, "", None), ("public/", INK, 1, "그림 파일", "82"), ("src/", DIRC, 1, "내가 고칠 코드, App.tsx가 여기 있어요", "82"),
-        (".gitignore", INK, 1, "git에 안 올릴 것 (80)", None), (".oxlintrc.json", OXC, 1, "린터 설정", "4파트"), ("index.html", INK, 1, "첫 페이지", "82"),
-        ("package.json", NPMC, 1, "부품 목록과 명령 (80)", "다음 장"), ("README.md", INK, 1, "안내 글", None), ("tsconfig.json 외 2개", INK, 1, "TypeScript 설정", "83"),
+        (".gitignore", INK, 1, "git에 안 올릴 것 (1강)", None), (".oxlintrc.json", OXC, 1, "린터 설정", "4파트"), ("index.html", INK, 1, "첫 페이지", "82"),
+        ("package.json", NPMC, 1, "부품 목록과 명령 (1강)", "다음 장"), ("README.md", INK, 1, "안내 글", None), ("tsconfig.json 외 2개", INK, 1, "TypeScript 설정", "83"),
         ("vite.config.ts", PKG, 1, "Vite 설정", "82")]
 for i, (n_, c_, d, lab, ref) in enumerate(TREE):
     y = 220 + i * 70
@@ -249,4 +249,4 @@ for i, (n_, c_, d, lab, ref) in enumerate(TREE):
     if lab:
         o.append(p(f"position:absolute;left:1420px;top:{y + 6}px;width:404px;font-size:22px;line-height:44px;color:{SUB};white-space:nowrap", e(lab) + (f' <span style="color:{RCT};font-weight:700">· {e(ref)}</span>' if ref else ""), rise(4) + DELAY(i * 50)))
 o.append(p(f"position:absolute;left:1060px;top:930px;width:764px;font-size:24px;font-weight:700;line-height:1.4;color:{OR};word-break:keep-all", "node_modules는 아직 없어요. 부품은 npm install이 받아요.", rise(5)))
-W("done", o, "No를 고르면 폴더를 만들고 Done, Now run과 함께 다음에 칠 세 줄을 알려 줘요. cd my-cafe, npm install, npm run dev예요. 위 줄의 Scaffolding은 뼈대를 세운다는 뜻이고, 홈 폴더 아래 my-cafe에 만들었다고 알려 줘요. 아래 작은 칸은 마지막 질문에 Yes를 골랐을 때예요. 설치를 이어서 하고 Starting dev server로 서버까지 켜요. 오른쪽은 만들어진 폴더예요. 파일이 열 개 남짓 생겼어요. 하나하나는 82에서 읽고, 오늘은 package.json만 봐요. 눈여겨볼 것은 node_modules가 아직 없다는 거예요. 부품은 다음 명령 npm install이 받아요." + REAL + " 오른쪽 폴더는 ls -a로 본 실제 목록이고, tsconfig 세 개는 한 줄로 줄였어요.", None)
+W("done", o, "No를 고르면 폴더를 만들고 Done, Now run과 함께 다음에 칠 세 줄을 알려 줘요. cd my-cafe, npm install, npm run dev예요. 위 줄의 Scaffolding은 뼈대를 세운다는 뜻이고, 홈 폴더 아래 my-cafe에 만들었다고 알려 줘요. 아래 작은 칸은 마지막 질문에 Yes를 골랐을 때예요. 설치를 이어서 하고 Starting dev server로 서버까지 켜요. 오른쪽은 만들어진 폴더예요. 파일이 열 개 남짓 생겼어요. 하나하나는 3강에서 읽고, 오늘은 package.json만 봐요. 눈여겨볼 것은 node_modules가 아직 없다는 거예요. 부품은 다음 명령 npm install이 받아요." + REAL + " 오른쪽 폴더는 ls -a로 본 실제 목록이고, tsconfig 세 개는 한 줄로 줄였어요.", None)

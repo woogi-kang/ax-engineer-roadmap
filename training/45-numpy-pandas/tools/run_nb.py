@@ -120,6 +120,6 @@ top[["shop", "amount"]]''',
 print(f"식비 {food}원, 예산 20000원보다 {food - 20000}원 더 썼어요")''',
      '''big = spend[spend["amount"] >= 10000]
 total = big["amount"].sum()
-print(f"1만 원 넘는 지출 {len(big)}번, 합계 {total}원")
+print(f"1만 원 이상 지출 {len(big)}번, 합계 {total}원")
 big["category"].value_counts()''',
      ])

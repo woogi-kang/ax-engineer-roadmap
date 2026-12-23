@@ -4,42 +4,6 @@
  "source": "09-python-uv 덱의 터미널 화면(챕터 도구로 실제 실행한 출력)",
  "cells": [
   {
-   "id": "cover-1",
-   "page": 1,
-   "title": "uv로 파이썬 시작하기",
-   "part": "들어가기",
-   "steps": [
-    {
-     "cmd": "uv init hello-uv",
-     "out": [
-      "Initialized project `hello-uv`"
-     ]
-    },
-    {
-     "cmd": "cd hello-uv",
-     "out": []
-    },
-    {
-     "cmd": "uv add fastapi",
-     "out": [
-      "Installed 11 packages in 5ms"
-     ]
-    },
-    {
-     "cmd": "uv run main.py",
-     "out": [
-      "fastapi 버전: 0.162.2"
-     ]
-    },
-    {
-     "cmd": "uv sync",
-     "out": [
-      "Resolved 12 packages in 1ms"
-     ]
-    }
-   ]
-  },
-  {
    "id": "why-1",
    "page": 3,
    "title": "받은 프로젝트를 실행했더니 오류가 나요",
@@ -112,7 +76,7 @@
      "out": []
     },
     {
-     "cmd": "uv init hello-uv",
+     "cmd": "uv init --no-package hello-uv",
      "out": [
       "Downloading cpython-3.14.6-linux-x86_64-gnu",
       "  (download) (34.3MiB)",
@@ -127,7 +91,9 @@
     },
     {
      "cmd": "ls -a",
-     "out": []
+     "out": [
+      ".  ..  .git  .gitignore  .python-version  README.md  main.py  pyproject.toml"
+     ]
     }
    ]
   },
@@ -169,13 +135,25 @@
    "steps": [
     {
      "cmd": "source .venv/bin/activate",
+     "out": [],
+     "note": "프롬프트 앞에 (hello-uv)가 붙어요."
+    },
+    {
+     "cmd": "which python",
      "out": [
-      "(hello-uv) $ which python",
-      "/home/kim/hello-uv/.venv/bin/python",
-      "(hello-uv) $ python main.py",
-      "Hello from hello-uv!",
-      "(hello-uv) $ deactivate"
+      "/home/kim/hello-uv/.venv/bin/python"
      ]
+    },
+    {
+     "cmd": "python main.py",
+     "out": [
+      "Hello from hello-uv!"
+     ]
+    },
+    {
+     "cmd": "deactivate",
+     "out": [],
+     "note": "프롬프트가 원래대로 돌아와요."
     }
    ]
   },
@@ -190,7 +168,7 @@
      "out": []
     },
     {
-     "cmd": "uv init --python 3.13 hello-313",
+     "cmd": "uv init --no-package --python 3.13 hello-313",
      "out": [
       "Initialized project `hello-313` at `/home/kim/hello-313`"
      ]
@@ -375,7 +353,10 @@
    "steps": [
     {
      "cmd": "git clone https://github.com/kim/hello-uv.git",
-     "out": []
+     "out": [
+      "Cloning into 'hello-uv'...",
+      "done."
+     ]
     },
     {
      "cmd": "cd hello-uv",
@@ -435,7 +416,7 @@
    "part": "10. 실제 상황 예제",
    "steps": [
     {
-     "cmd": "uv init cafe-order",
+     "cmd": "uv init --no-package cafe-order",
      "out": [
       "Initialized project `cafe-order` at `/home/kim/cafe-order`"
      ]

@@ -12,7 +12,7 @@
  "nvmv": {
   "cmd": "nvm -v",
   "cwd": "/Users/haneul",
-  "out": "0.41.0\r\n"
+  "out": "0.42.0\r\n"
  },
  "nonvm": {
   "cmd": "PS1=\"$ \" exec bash --norc --noprofile -i",

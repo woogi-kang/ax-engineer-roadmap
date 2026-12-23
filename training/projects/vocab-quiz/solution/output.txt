@@ -1,0 +1,31 @@
+$ node practice.js
+== 단어장 ==
+모두 8개
+apple, book, river, window, library, promise, zebra, weather
+쉬운 단어 4개: apple, book, river, window
+promise의 뜻: 약속
+banana 찾기: undefined
+뜻이 빠진 단어가 있나요? true
+모든 단어에 레벨이 있나요? true
+짧은 단어부터: book, apple, river, zebra, window, library, promise, weather
+원래 순서 그대로: apple, book
+
+== 채점 ==
+apple ← Apple 맞음
+river ← rivr 틀림
+promise ← promise 맞음
+점수: 2 / 3 잘했어요
+한 번 더 해 봐요 / 만점이에요!
+
+== 파일 ==
+읽은 값: string [
+되살린 값: object 8개
+{
+  en: 'zebra',
+  level: 2,
+  example: { sentence: 'A _____ has black and white stripes.' }
+}
+오답 노트 1개: river
+
+$ node practice.js
+오답 노트 2개: river, river

@@ -1,12 +1,12 @@
-# 23 · 리스트 컴프리헨션
+# 파이썬 프로그래밍 12강 · 리스트 컴프리헨션
 
-> 21에서 `map`과 `filter`로 리스트 전체를 바꾸고 골랐어요. 한 줄이지만 `list`, `map`, `lambda`를 풀어 가며 읽어야 했어요. 이번에는 같은 일을 대괄호 안에 `for`를 넣어 `[p + 500 for p in prices]`처럼 적어요. 이 모양을 리스트 컴프리헨션이라고 불러요. 같은 모양으로 딕셔너리와 집합도 만들고, 22의 `sorted`, `max`와 함께 써요.
+> 10강에서 `map`과 `filter`로 리스트 전체를 바꾸고 골랐어요. 한 줄이지만 `list`, `map`, `lambda`를 풀어 가며 읽어야 했어요. 이번에는 같은 일을 대괄호 안에 `for`를 넣어 `[p + 500 for p in prices]`처럼 적어요. 이 모양을 리스트 컴프리헨션이라고 불러요. 같은 모양으로 딕셔너리와 집합도 만들고, 11강의 `sorted`, `max`와 함께 써요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/23-python-comprehension/python-comprehension-slides.html) · [PDF 받기](https://axroadmap.com/decks/23-python-comprehension/python-comprehension-slides.pdf) | [22 · 정렬과 sorted, max, min 제대로 쓰기](../22-python-sorting) | [24 · 클래스 1 (붕어빵 틀과 붕어빵)](../24-python-class) |
+| [브라우저로 열기](https://axroadmap.com/decks/23-python-comprehension/python-comprehension-slides.html) · [PDF 받기](https://axroadmap.com/decks/23-python-comprehension/python-comprehension-slides.pdf) | [파이썬 프로그래밍 11강 · 정렬 (sorted, max, min)](../22-python-sorting) | [파이썬 프로그래밍 13강 · 클래스와 객체](../24-python-class) |
 
 <!-- /curriculum:top -->
 
@@ -17,24 +17,24 @@
 - `for`와 `append`로 새 리스트를 만드는 코드를 `[넣을 값 for 이름 in 리스트]`로 옮겨 적어요.
 - 같은 일을 `for`, `map`/`filter`, 컴프리헨션 세 가지로 쓰고 비교해요.
 - `for` 뒤에 `if`를 붙여 골라 담고, 앞에 한 줄 `if else`를 넣어 값을 바꿔 적어요. 두 자리의 차이를 말해요.
-- 튜플 리스트를 `for name, menu_name, qty in orders`처럼 꺼내 담고, `range()`, 문자열에도 써요.
+- 튜플 리스트를 `for name, menu_name, qty in orders`처럼 꺼내 담고, `in` 뒤에 `range()`와 문자열도 써요.
 - `{키: 값 for ...}`로 딕셔너리를, `{값 for ...}`로 집합을 만들어요.
 - 만든 리스트를 `sum`, `max`, `sorted`에 바로 넘겨요.
 - 찍기만 하거나 여러 줄을 하거나 `break`가 필요하면 `for`가 더 낫다는 걸 알아요.
 
 ## 시작하기 전에
 
-12~22에서 쓰던 `hello-uv`의 `basics.ipynb`와 그때 배운 내용을 그대로 써요.
+1~11강에서 쓰던 `hello-uv`의 `basics.ipynb`와 그때 배운 내용을 그대로 써요.
 
 | 할 일 | 슬라이드 |
 | --- | :---: |
-| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 09 · 25–27쪽 |
-| 리스트, 튜플, `for`, `append`, `join`, f-string | 13 |
-| 2차원 리스트 | 14 |
-| 딕셔너리 `items()`, 집합 | 15, 16 |
-| `if`, 한 줄 `값1 if 조건 else 값2` | 17 |
-| `range()` | 18 |
-| `lambda`, `map`, `filter`, `sorted`의 `key` | 21, 22 |
+| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 터미널과 Git 10강 · 25–27쪽 |
+| 리스트, 튜플, `for`, `append`, `join`, f-string | 2강 |
+| 2차원 리스트 | 3강 |
+| 딕셔너리 `items()`, 집합 | 4, 5강 |
+| `if`, 한 줄 `값1 if 조건 else 값2` | 6강 |
+| `range()` | 7강 |
+| `lambda`, `map`, `filter`, `sorted`의 `key` | 10, 11강 |
 
 ## 구성
 
@@ -179,6 +179,7 @@ print(max(scores, key=lambda s: s[1])[0])
 | `[x if x > 0 else 0 for x in xs]` | 모든 값을 조건에 따라 바꾼 새 리스트 |
 | `[n for n, s in pairs]` | 튜플을 꺼내 담아 이름으로 쓰기 |
 | `[n * n for n in range(1, 6)]` | `range`로 숫자를 만들며 계산 |
+| `[c for c in "tea"]` | 문자열에서 글자를 하나씩 모으기 |
 | `{k: v for k, v in d.items()}` | 딕셔너리 컴프리헨션 |
 | `{x for x in xs}` | 집합 컴프리헨션 |
 | `sum([...])` `max([...])` | 모은 값을 바로 넘기기 |
@@ -188,7 +189,9 @@ print(max(scores, key=lambda s: s[1])[0])
 | 증상 | 원인과 해결 |
 | --- | --- |
 | `SyntaxError: invalid syntax` | 뒤의 `if`에 `else`를 붙였어요. 고르려면 `else`를 빼고, 바꾸려면 `if else`를 `for` 앞으로 옮겨요 |
+| `SyntaxError: expected 'else' after 'if' expression` | `for` 앞의 `if`에 `else`가 없어요. 고르려면 `if`를 `for` 뒤로 옮기고, 바꾸려면 `else`를 붙여요 |
 | `NameError: name 'x' is not defined` | 앞의 값과 뒤의 `for`에서 이름이 달라요. `[p + 10 for p in prices]`처럼 맞춰요 |
+| 오류는 없는데 `[15, 15, 15, 15]`처럼 같은 값만 나와요 | 이름이 어긋났는데 앞에서 만든 `x`가 커널에 남아 있어요. 이름을 맞추고, 커널을 다시 시작해 위에서부터 실행해요 |
 | `[None, None]`이 같이 나와요 | 대괄호 안에서 `print`를 했어요. 찍기만 할 때는 `for`를 써요 |
 | `<generator object <genexpr> at 0x...>`가 나와요 | 소괄호로 감쌌어요. 리스트가 필요하면 대괄호로 써요 |
 | 개수가 줄었어요 | `for` 뒤에 `if`를 붙여 골랐어요. 모든 값을 바꾸려면 `if else`를 앞에 넣어요 |
@@ -236,6 +239,6 @@ node ../tools/export.js slides python-comprehension-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 22 · 정렬과 sorted, max, min 제대로 쓰기](../22-python-sorting) · [커리큘럼](../README.md) · [다음: 24 · 클래스 1 (붕어빵 틀과 붕어빵) →](../24-python-class)
+[← 이전: 파이썬 프로그래밍 11강 · 정렬 (sorted, max, min)](../22-python-sorting) · [커리큘럼](../README.md) · [다음: 파이썬 프로그래밍 13강 · 클래스와 객체 →](../24-python-class)
 
 <!-- /curriculum:nav -->

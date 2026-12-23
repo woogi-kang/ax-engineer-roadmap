@@ -713,15 +713,14 @@ def kw(text, color):
 # cover
 # =====================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px">',
-       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#9DC1E6", "풀스택 AI/AX 엔지니어 · 37"),
-       f'<h1{SLAM(1)} style="position:absolute;left:128px;top:350px;padding-bottom:14px;font-size:100px;font-weight:900;line-height:1.3;color:#F6F5F1">SQL 2</h1>',
-       p("position:absolute;left:128px;top:500px;font-size:52px;font-weight:700;line-height:1.3;color:#F6F5F1", "제약 조건으로 표 설계하기"),
-       p("position:absolute;left:128px;top:600px;width:720px;font-size:32px;line-height:1.5;color:#BFC6D4", "잘못된 데이터가 표에 못 들어오게<br>표에 규칙을 붙여요")]
+       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#9DC1E6", "풀스택 AI/AX 엔지니어 · SQL 2강"),
+       f'<h1{SLAM(1)} style="position:absolute;left:128px;top:350px;padding-bottom:14px;font-size:92px;font-weight:900;line-height:1.3;color:#F6F5F1">제약 조건으로<br>테이블 설계하기</h1>',
+       p("position:absolute;left:128px;top:660px;width:720px;font-size:32px;line-height:1.5;color:#BFC6D4", "잘못된 데이터가 표에 못 들어오게<br>표에 규칙을 붙여요")]
 L = P("ck", 0, "INSERT INTO product VALUES (1, 'earphone', 0")
 t = PT(L, 860, 320, size=17, w=964, tid="cov-term", lh=1.55)
 cov.append(t.html())
 cov.append(shine(2, "cov-term"))
-W("cover", cov, "37 챕터는 SQL 2, 제약 조건으로 표 설계하기예요. 36에서는 규칙 없는 표를 만들고 데이터를 넣고 고치고 지웠어요. 규칙이 없으면 가격 0원, 재고 -1개 같은 값도 그대로 들어가요. 오늘은 표에 규칙을 붙여서 잘못된 행이 들어오는 순간 PostgreSQL이 막게 해요. 오른쪽 화면처럼 규칙에 걸린 행은 ERROR와 함께 돌려보내고, 맞는 행만 INSERT 0 1로 들어가요." + REAL, ("intro", "들어가기"))
+W("cover", cov, "이번 강의는 SQL 2강, 제약 조건으로 테이블 설계하기예요. 1강에서는 규칙 없는 표를 만들고 데이터를 넣고 고치고 지웠어요. 규칙이 없으면 가격 0원, 재고 -1개 같은 값도 그대로 들어가요. 오늘은 표에 규칙을 붙여서 잘못된 행이 들어오는 순간 PostgreSQL이 막게 해요. 오른쪽 화면처럼 규칙에 걸린 행은 ERROR와 함께 돌려보내고, 맞는 행만 INSERT 0 1로 들어가요." + REAL, ("intro", "들어가기"))
 
 ORDER.append("toc")   # written last, after page numbers are known
 
@@ -740,7 +739,7 @@ o.append(rring(t, r2, " 1 ", 1, RED) if False else "")
 o += tag(t, r2, "id 1이 두 번, 이메일도 겹쳐요, 나이 -3", RED, 1, gap=60)
 o += tag(t, r3, "이름과 이메일이 비었어요", RED, 2, gap=60)
 o.append(caption("세 INSERT가 모두 INSERT 0 1로 들어갔어요. 막아 줄 규칙이 없었기 때문이에요.", t.y + t.h + 40, 3, size=30))
-W("why", o, "36에서 만든 것처럼 규칙 없는 회원 표를 만들고 행 세 개를 넣었어요. 첫 행은 정상이에요. 두 번째 행은 id가 1로 첫 행과 겹치고, 이메일도 kim@mail.com으로 같아요. 나이는 -3이에요. 세 번째 행은 이름과 이메일이 비어 있어요. 그런데 세 INSERT 모두 INSERT 0 1, 잘 들어갔다고 나와요. 표는 타입만 맞으면 받아요. 이런 행이 쌓이면 회원 1번을 찾을 때 두 명이 나오고, 이메일로 로그인할 때 누구인지 모르게 돼요. 오늘은 이런 행을 표가 처음부터 거절하게 만들어요." + REAL)
+W("why", o, "1강에서 만든 것처럼 규칙 없는 회원 표를 만들고 행 세 개를 넣었어요. 첫 행은 정상이에요. 두 번째 행은 id가 1로 첫 행과 겹치고, 이메일도 kim@mail.com으로 같아요. 나이는 -3이에요. 세 번째 행은 이름과 이메일이 비어 있어요. 그런데 세 INSERT 모두 INSERT 0 1, 잘 들어갔다고 나와요. 표는 타입만 맞으면 받아요. 이런 행이 쌓이면 회원 1번을 찾을 때 두 명이 나오고, 이메일로 로그인할 때 누구인지 모르게 돼요. 오늘은 이런 행을 표가 처음부터 거절하게 만들어요." + REAL)
 
 # =====================================================================
 # big picture: the gatekeeper
@@ -794,7 +793,7 @@ o.append(under(t, er, '"product_price_check"', 2, OR))
 o += tag(t, er + 1, "막힌 행", RED, 2, gap=48)
 o += tag(t, ok, "맞는 값은 들어가요", OKC, 3, gap=48)
 o.append(caption("열 뒤에 규칙을 적으면, 그 열에 들어오는 값마다 PostgreSQL이 검사해요.", t.y + t.h + 40, 3, size=30))
-W("min", o, "가장 짧은 예부터 봐요. product 표의 price 열 뒤에 CHECK (price > 0)을 붙였어요. 가격은 0보다 커야 한다는 규칙이에요. 이 줄을 빼면 36에서 만든 표와 똑같아요. 이제 -89000원을 넣으면 ERROR가 나요. ERROR 줄의 product_price_check가 걸린 규칙의 이름이에요. 이름은 PostgreSQL이 표 이름, 열 이름, check를 이어서 지었어요. DETAIL 줄에는 막힌 행이 그대로 나와요. 가격을 89000으로 고쳐 넣으면 INSERT 0 1로 들어가요. 오늘 배우는 규칙은 모두 이렇게 열 뒤나 표 끝에 한 줄씩 붙여요. CREATE TABLE에서 줄을 나눠 치면 psql 앞 표시가 shop_demo(#로 바뀌어요. 괄호가 아직 안 닫혔다는 뜻이에요." + REAL)
+W("min", o, "가장 짧은 예부터 봐요. product 표의 price 열 뒤에 CHECK (price > 0)을 붙였어요. 가격은 0보다 커야 한다는 규칙이에요. 이 줄을 빼면 1강에서 만든 표와 똑같아요. 이제 -89000원을 넣으면 ERROR가 나요. ERROR 줄의 product_price_check가 걸린 규칙의 이름이에요. 이름은 PostgreSQL이 표 이름, 열 이름, check를 이어서 지었어요. DETAIL 줄에는 막힌 행이 그대로 나와요. 가격을 89000으로 고쳐 넣으면 INSERT 0 1로 들어가요. 오늘 배우는 규칙은 모두 이렇게 열 뒤나 표 끝에 한 줄씩 붙여요. CREATE TABLE에서 줄을 나눠 치면 psql 앞 표시가 shop_demo(#로 바뀌어요. 괄호가 아직 안 닫혔다는 뜻이에요." + REAL)
 
 # =====================================================================
 # part 1: NOT NULL, DEFAULT
@@ -829,7 +828,7 @@ o.append(spot_off(4))
 _x = t.sx(sel + 1, "points")
 o.append(pen_box(4, round(_x - 10), round(t.top(sel + 3) - 2), round(t.sw("points") + 20), round(2 * t.lp + 4), C1, width=4))
 o.append(caption("TIMESTAMPTZ 끝의 +00은 세계 표준시(UTC)예요. 컨테이너의 시간대가 UTC라서 그래요. 한국 시간은 9시간 더해요.", t.y + t.h + 36, 5, size=26, color=SUB))
-W("n-df", o, "DEFAULT는 INSERT에서 그 열을 안 적었을 때 넣을 값이에요. points는 안 적으면 0, joined_at은 안 적으면 now(), 지금 시각이에요. kim은 id와 name만 적었어요. SELECT로 보면 points에 0, joined_at에 넣은 순간의 시각이 들어 있어요. lee는 points를 500으로 직접 적었어요. 적은 값이 있으면 DEFAULT는 쓰이지 않아요. 가입 시각, 포인트, 재고처럼 처음 값이 정해져 있는 열에 DEFAULT를 붙여요. joined_at 끝의 +00은 36에서 본 TIMESTAMPTZ의 시간대예요. 컨테이너가 세계 표준시로 돌고 있어서 +00으로 나와요." + REAL)
+W("n-df", o, "DEFAULT는 INSERT에서 그 열을 안 적었을 때 넣을 값이에요. points는 안 적으면 0, joined_at은 안 적으면 now(), 지금 시각이에요. kim은 id와 name만 적었어요. SELECT로 보면 points에 0, joined_at에 넣은 순간의 시각이 들어 있어요. lee는 points를 500으로 직접 적었어요. 적은 값이 있으면 DEFAULT는 쓰이지 않아요. 가입 시각, 포인트, 재고처럼 처음 값이 정해져 있는 열에 DEFAULT를 붙여요. joined_at 끝의 +00은 1강에서 본 TIMESTAMPTZ의 시간대예요. 컨테이너가 세계 표준시로 돌고 있어서 +00으로 나와요." + REAL)
 
 L = P("df", 0, "\\d member")
 o = frame("n-d", EB1, "\\d 표 이름으로 붙은 규칙을 확인해요", C1)
@@ -845,7 +844,7 @@ o.append(spot(2, x=round(xs_d - 14), y=round(top_), w=round(t.sw("now()") + 40),
 o.append(spot_off(3))
 o += side(96, t.y + t.h + 40, 860, f"{kw('Nullable', C1)} 칸에 not null", "NOT NULL을 붙인 열이에요.", INK, 3, hsize=28, bsize=24)
 o += side(1000, t.y + t.h + 40, 824, f"{kw('Default', C1)} 칸에 기본값", "안 적었을 때 들어갈 값이에요.", INK, 3, hsize=28, bsize=24)
-W("n-d", o, "표에 어떤 규칙이 붙었는지는 백슬래시 d 뒤에 표 이름을 쳐서 봐요. 34에서 표 구조를 볼 때 쓴 명령이에요. Nullable 칸에 not null이 적힌 열이 NOT NULL을 붙인 열이에요. name 하나예요. Default 칸에는 기본값이 나와요. points는 0, joined_at은 now()예요. 표를 만든 뒤 규칙을 제대로 적었는지, 남이 만든 표에 어떤 규칙이 있는지 볼 때 이 명령부터 쳐요. 백슬래시 명령이라 끝에 세미콜론을 안 붙여요." + REAL)
+W("n-d", o, "표에 어떤 규칙이 붙었는지는 백슬래시 d 뒤에 표 이름을 쳐서 봐요. Docker와 데이터베이스 6강에서 표 구조를 볼 때 쓴 명령이에요. Nullable 칸에 not null이 적힌 열이 NOT NULL을 붙인 열이에요. name 하나예요. Default 칸에는 기본값이 나와요. points는 0, joined_at은 now()예요. 표를 만든 뒤 규칙을 제대로 적었는지, 남이 만든 표에 어떤 규칙이 있는지 볼 때 이 명령부터 쳐요. 백슬래시 명령이라 끝에 세미콜론을 안 붙여요." + REAL)
 
 # =====================================================================
 # part 2: UNIQUE, CHECK, names
@@ -906,8 +905,8 @@ tb, y0 = table(96, 232, ["오류에 나온 이름", "규칙", "짓는 법"], row
 o += tb
 o.append(f'<div{bi("rise", 6)} style="position:absolute;left:96px;top:{y0 + 5 * 96 + 44:.0f}px;width:1728px;height:130px;background:{T_BG};border-radius:18px;padding:0 34px;display:flex;flex-direction:column;justify-content:center">'
          + p(f"font-family:{MONO};font-size:24px;color:{TCOL['e']};white-space:pre", e('ERROR:  null value in column "name" of relation "member" violates not-null constraint'))
-         + p(f"font-size:22px;color:#BFC6D4;margin-top:8px", "NOT NULL은 이름이 없어요. 대신 열 이름이 나와요.") + '</div>')
-W("k-rule", o, "이름을 안 붙이면 PostgreSQL이 정해진 규칙으로 지어요. UNIQUE는 표 이름, 열 이름, key를 밑줄로 이어요. CHECK는 끝이 check, 기본 키는 표 이름 뒤에 pkey, 4파트에서 볼 외래 키는 fkey예요. 열 두 개로 만든 기본 키도 표 이름 뒤에 pkey예요. 그래서 ERROR 줄에서 이름의 끝만 봐도 어느 종류의 규칙에 걸렸는지 알 수 있어요. NOT NULL은 이름이 없고, 대신 어느 열이 비었는지 열 이름이 나와요. 이 표는 오늘 덱의 실제 오류에서 모았어요.")
+         + p(f"font-size:22px;color:#BFC6D4;margin-top:8px", "NOT NULL 오류에는 규칙 이름 대신 열 이름이 나와요. 이름은 18부터 member_name_not_null처럼 지어 둬요.") + '</div>')
+W("k-rule", o, "이름을 안 붙이면 PostgreSQL이 정해진 규칙으로 지어요. UNIQUE는 표 이름, 열 이름, key를 밑줄로 이어요. CHECK는 끝이 check, 기본 키는 표 이름 뒤에 pkey, 4파트에서 볼 외래 키는 fkey예요. 열 두 개로 만든 기본 키도 표 이름 뒤에 pkey예요. 그래서 ERROR 줄에서 이름의 끝만 봐도 어느 종류의 규칙에 걸렸는지 알 수 있어요. NOT NULL도 PostgreSQL 18부터 member_name_not_null처럼 표 이름, 열 이름, not_null을 이은 이름이 있어요. 다만 오류에는 그 이름 대신 어느 열이 비었는지 열 이름이 나와요. 이 표는 오늘 덱의 실제 오류에서 모았어요.")
 
 # =====================================================================
 # part 3: PRIMARY KEY, SERIAL, IDENTITY, composite
@@ -926,7 +925,7 @@ o += tag(t, e2, "비우면 안 돼요 (NOT NULL)", C1, 3, gap=40)
 o.append(lspot_t(t, ix, ix, 4))
 o.append(spot_off(5))
 o += tag(t, ix, "표에 하나만 둘 수 있어요", C3, 5, gap=48)
-W("p-pk", o, "32에서 기본 키는 겹치지 않고 비울 수 없는 번호라고 했어요. 진동벨 번호처럼 행 하나를 가리키는 번호예요. id 뒤에 PRIMARY KEY를 붙이고 실제로 확인해 봐요. id 1을 두 번 넣으면 member_pkey에 걸려요. 오류 문장이 UNIQUE와 똑같은 duplicate key예요. id를 NULL로 넣으면 not-null 오류가 나요. NOT NULL과 같아요. 그래서 기본 키는 NOT NULL과 UNIQUE를 합친 규칙이에요. 백슬래시 d로 보면 id의 Nullable에 not null이 저절로 붙었고, 아래 Indexes에 member_pkey가 있어요. 기본 키는 표에 하나만 둘 수 있어요." + REAL, ("p3", "기본 키와 자동 번호"))
+W("p-pk", o, "Docker와 데이터베이스 4강에서 기본 키는 겹치지 않고 비울 수 없는 번호라고 했어요. 영수증의 주문 번호처럼 행 하나를 가리키는 번호예요. id 뒤에 PRIMARY KEY를 붙이고 실제로 확인해 봐요. id 1을 두 번 넣으면 member_pkey에 걸려요. 오류 문장이 UNIQUE와 똑같은 duplicate key예요. id를 NULL로 넣으면 not-null 오류가 나요. NOT NULL과 같아요. 그래서 기본 키는 NOT NULL과 UNIQUE를 합친 규칙이에요. 백슬래시 d로 보면 id의 Nullable에 not null이 저절로 붙었고, 아래 Indexes에 member_pkey가 있어요. 기본 키는 표에 하나만 둘 수 있어요." + REAL, ("p3", "기본 키와 자동 번호"))
 
 o = frame("p-sr", EB3, "SERIAL은 번호를 1, 2, 3 차례로 채워 줘요", C3)
 L = P("sr")
@@ -1160,7 +1159,7 @@ o += tag(t, r3, "RESTART IDENTITY면 1번", OKC, 3, gap=40)
 o += side(1330, 230, 494, kw("DELETE FROM 표;", C4), "행을 하나씩 지워요. WHERE로 골라 지울 수 있어요. 번호는 이어서 써요.", C4, 1, hsize=26, bsize=24)
 o += side(1330, 450, 494, kw("TRUNCATE 표;", C4), "WHERE 없이 표를 통째로 비워요. 표 모양과 규칙은 남아요.", C4, 2, hsize=26, bsize=24)
 o += side(1330, 650, 494, kw("TRUNCATE 표", OKC) + "<br>" + kw("RESTART IDENTITY;", OKC), "비우면서 자동 번호도 1로 돌려요. 연습 데이터를 처음부터 다시 넣을 때 써요.", OKC, 3, hsize=26, bsize=24)
-W("f-tr", o, "표의 행을 모두 지우는 방법은 두 가지예요. 36에서 배운 DELETE는 행을 하나씩 지우고, WHERE로 고를 수도 있어요. DELETE로 다 지운 뒤 새로 넣으면 번호는 3번이에요. 번호표 기계는 지운 번호를 다시 주지 않아요. TRUNCATE는 WHERE 없이 표를 통째로 비워요. 결과도 DELETE 2가 아니라 TRUNCATE TABLE로 나와요. TRUNCATE만 쓰면 번호는 여전히 이어져서 4번이에요. 뒤에 RESTART IDENTITY를 붙이면 번호도 1부터 다시 세요. 실습 데이터를 깨끗이 지우고 다시 넣을 때 이 모양을 써요. 표 자체와 규칙은 남아요. 표까지 없애는 건 DROP TABLE이에요." + REAL)
+W("f-tr", o, "표의 행을 모두 지우는 방법은 두 가지예요. 1강에서 배운 DELETE는 행을 하나씩 지우고, WHERE로 고를 수도 있어요. DELETE로 다 지운 뒤 새로 넣으면 번호는 3번이에요. 번호표 기계는 지운 번호를 다시 주지 않아요. TRUNCATE는 WHERE 없이 표를 통째로 비워요. 결과도 DELETE 2가 아니라 TRUNCATE TABLE로 나와요. TRUNCATE만 쓰면 번호는 여전히 이어져서 4번이에요. 뒤에 RESTART IDENTITY를 붙이면 번호도 1부터 다시 세요. 실습 데이터를 깨끗이 지우고 다시 넣을 때 이 모양을 써요. 표 자체와 규칙은 남아요. 표까지 없애는 건 DROP TABLE이에요." + REAL)
 
 o = frame("f-trfk", EB4, "외래 키로 이어진 표는 한 줄에 같이 적어서 비워요", C4)
 L1 = P("tc-fk")
@@ -1178,9 +1177,9 @@ o.append(f'<div{bi("rise", 4)}>' + t2.html() + '</div>')
 o.append(under(t2, li(t2, "NOTICE"), 'truncate cascades to table "orders"', 4, OR))
 o += tag(t2, li(t2, "NOTICE"), "CASCADE는 이어진 표도 비워요", C4, 4, gap=40)
 cy = t2.y + t2.h + 24
-o.append(p(f"position:absolute;left:96px;top:{cy}px;font-size:24px;font-weight:700;color:{GRAY}", "수업 예시: 표 여섯 개를 한 줄로 비우고 번호도 1부터", bi("rise", 5)))
-o.append(p(f"position:absolute;left:96px;top:{cy + 40}px;width:1728px;padding:12px 22px;box-sizing:border-box;border-radius:12px;background:{CARD};border:2px solid #CFCAC0;font-family:{MONO};font-size:24px;font-weight:700;line-height:1.4;color:{INK};white-space:nowrap", "TRUNCATE enrollments, lockers, courses, instructors, sports, members RESTART IDENTITY;", bi("rise", 5)))
-W("f-trfk", o, "외래 키로 이어진 표는 부모만 따로 비울 수 없어요. member만 TRUNCATE하면 orders가 member를 가리킨다고 ERROR가 나요. HINT는 orders도 같이 비우거나 CASCADE를 쓰라고 해요. 쉼표로 표 이름을 이어 적으면 한 번에 비워져요. 같이 비우니 적는 순서는 상관없어요. member, orders 순서로 적어도 돼요. CASCADE를 붙이면 이어진 자식 표까지 알아서 비우고, NOTICE로 어느 표를 비웠는지 알려 줘요. 어디까지 지워질지 헷갈리면 CASCADE 대신 표 이름을 다 적어요. 수업에서 쓴 줄도 같은 모양이에요. 연결된 표 여섯 개를 한 줄에 적고 RESTART IDENTITY로 번호까지 1부터 다시 세요." + REAL)
+o.append(p(f"position:absolute;left:96px;top:{cy}px;font-size:24px;font-weight:700;color:{GRAY}", "6파트에서 만들 장바구니 표 세 개도 한 줄에 적어요", bi("rise", 5)))
+o.append(p(f"position:absolute;left:96px;top:{cy + 40}px;width:1728px;padding:12px 22px;box-sizing:border-box;border-radius:12px;background:{CARD};border:2px solid #CFCAC0;font-family:{MONO};font-size:24px;font-weight:700;line-height:1.4;color:{INK};white-space:nowrap", "TRUNCATE cart_item, member, product RESTART IDENTITY;", bi("rise", 5)))
+W("f-trfk", o, "외래 키로 이어진 표는 부모만 따로 비울 수 없어요. member만 TRUNCATE하면 orders가 member를 가리킨다고 ERROR가 나요. HINT는 orders도 같이 비우거나 CASCADE를 쓰라고 해요. 쉼표로 표 이름을 이어 적으면 한 번에 비워져요. 같이 비우니 적는 순서는 상관없어요. member, orders 순서로 적어도 돼요. CASCADE를 붙이면 이어진 자식 표까지 알아서 비우고, NOTICE로 어느 표를 비웠는지 알려 줘요. 어디까지 지워질지 헷갈리면 CASCADE 대신 표 이름을 다 적어요. 6파트에서 만들 장바구니 표 세 개도 같은 모양으로 비워요. cart_item이 member와 product를 가리키니 셋을 한 줄에 적고, RESTART IDENTITY로 번호까지 1부터 다시 세요." + REAL)
 
 # =====================================================================
 # part 5: ALTER TABLE
@@ -1198,15 +1197,15 @@ o.append(lspot_t(t, sel + 3, sel + 4, 1))
 o.append(spot_off(2))
 o += tag(t, sel + 4, "이미 겹친 이메일", RED, 1, gap=40)
 o.append(under(t, er + 1, "Key (email)=(kim@mail.com) is duplicated", 2, RED))
-o += tag(t, up, "36의 UPDATE로 먼저 고쳐요", C5, 3, gap=40)
+o += tag(t, up, "1강의 UPDATE로 먼저 고쳐요", C5, 3, gap=40)
 o += tag(t, a2 + 1, "이제 붙어요", OKC, 4, gap=40)
 o.append(caption("규칙은 지금 들어 있는 행까지 검사해요. 어긋난 행부터 고쳐야 붙어요.", t.y + t.h + 40, 4, size=30))
-W("a-add", o, "표를 다 만든 뒤에 규칙이 필요해질 때가 많아요. 들어가기의 규칙 없는 회원 표처럼요. ALTER TABLE 표 이름 ADD CONSTRAINT 이름 다음에 규칙을 적으면 나중에 더할 수 있어요. 그런데 email에 UNIQUE를 더하려고 하니 ERROR가 나요. kim@mail.com이 이미 두 번 들어 있어서예요. 규칙은 새로 들어올 행뿐 아니라 지금 있는 행까지 검사해요. 36에서 배운 UPDATE로 lee의 이메일을 고친 뒤 다시 치면 ALTER TABLE이 나오고 규칙이 붙어요." + REAL, ("p5", "나중에 규칙 바꾸기"))
+W("a-add", o, "표를 다 만든 뒤에 규칙이 필요해질 때가 많아요. 들어가기의 규칙 없는 회원 표처럼요. ALTER TABLE 표 이름 ADD CONSTRAINT 이름 다음에 규칙을 적으면 나중에 더할 수 있어요. 그런데 email에 UNIQUE를 더하려고 하니 ERROR가 나요. kim@mail.com이 이미 두 번 들어 있어서예요. 규칙은 새로 들어올 행뿐 아니라 지금 있는 행까지 검사해요. 1강에서 배운 UPDATE로 lee의 이메일을 고친 뒤 다시 치면 ALTER TABLE이 나오고 규칙이 붙어요." + REAL, ("p5", "나중에 규칙 바꾸기"))
 
 o = frame("a-col", EB5, "NOT NULL과 DEFAULT는 ALTER COLUMN으로 바꿔요", C5)
 L = P("al-col", 0, None, "\\d member")
 L2 = P("al-col", 0, "\\d member")
-t = PT(L, 96, 214, size=28, w=1728, lh=1.5, tid="t-ac", maxb=760)
+t = PT(L, 96, 214, size=26, w=1728, lh=1.4, tid="t-ac", maxb=700)
 er = li(t, "ERROR")
 o.append(t.html())
 o.append(under(t, er, "contains null values", 1, RED))
@@ -1214,9 +1213,9 @@ o += tag(t, li(t, "UPDATE member"), "비어 있던 이름부터 채워요", C5, 
 pkl = li(t, "ADD PRIMARY KEY")
 o += tag(t, pkl, "기본 키도 나중에 붙여요", C3, 3, gap=40)
 o += tag(t, li(t, "ADD COLUMN"), "열을 더하면서 기본값까지", C1, 4, gap=40)
-t2 = PT(L2[:8], 96, t.y + t.h + 26, size=24, w=1728, lh=1.4, tid="t-ac2", bar=False, maxb=985)
+t2 = PT(L2, 96, t.y + t.h + 26, size=24, w=1728, lh=1.4, tid="t-ac2", bar=False, maxb=1010)
 o.append(f'<div{bi("rise", 5)}>' + t2.html() + '</div>')
-W("a-col", o, "열 하나에 붙는 NOT NULL과 DEFAULT는 ALTER COLUMN으로 바꿔요. name에 SET NOT NULL을 하려니 ERROR가 나요. 3번 회원의 이름이 비어 있어서예요. 앞 장처럼 UPDATE로 이름부터 채우면 붙어요. 기본 키도 ADD PRIMARY KEY로 나중에 붙일 수 있어요. ADD COLUMN으로 열을 새로 더하면서 DEFAULT를 같이 적으면, 이미 있던 행의 points에도 0이 채워져요. 아래 백슬래시 d에 바뀐 결과가 모였어요." + REAL)
+W("a-col", o, "열 하나에 붙는 NOT NULL과 DEFAULT는 ALTER COLUMN으로 바꿔요. name에 SET NOT NULL을 하려니 ERROR가 나요. 3번 회원의 이름이 비어 있어서예요. 앞 장처럼 UPDATE로 이름부터 채우면 붙어요. 기본 키도 ADD PRIMARY KEY로 나중에 붙일 수 있어요. ADD COLUMN으로 열을 새로 더하면서 DEFAULT를 같이 적으면, 이미 있던 행의 points에도 0이 채워져요. 아래 백슬래시 d에 바뀐 결과가 모였어요. 기본 키와 UNIQUE는 맨 아래 Indexes에 이름이 나와요." + REAL)
 
 o = frame("a-drop", EB5, "DROP CONSTRAINT 이름으로 규칙을 지워요", C5)
 L = P("al-drop")
@@ -1231,7 +1230,7 @@ ix = li(t, "Indexes")
 o.append(lspot_t(t, ix, len(L) - 1, 4))
 o.append(spot_off(5))
 o += tag(t, len(L) - 1, "member_email_key가 없어졌어요", C5, 5, gap=40)
-W("a-drop", o, "규칙을 지울 때는 DROP CONSTRAINT 뒤에 규칙 이름을 적어요. 2파트에서 본 이름이 여기서 쓰여요. 이름을 모르면 먼저 백슬래시 d로 봐요. NOT NULL은 이름이 없어서 ALTER COLUMN name DROP NOT NULL로 빼요. 기본값은 SET DEFAULT로 바꿔요. 바꾼 기본값은 앞으로 넣는 행에만 쓰이고, 이미 있는 행의 값은 그대로예요. 백슬래시 d로 보면 Indexes에 member_pkey만 남고 member_email_key가 없어졌어요." + REAL)
+W("a-drop", o, "규칙을 지울 때는 DROP CONSTRAINT 뒤에 규칙 이름을 적어요. 2파트에서 본 이름이 여기서 쓰여요. 이름을 모르면 먼저 백슬래시 d로 봐요. NOT NULL의 이름은 백슬래시 d에 안 나와요. 그래서 열 이름을 적는 ALTER COLUMN name DROP NOT NULL로 빼요. 기본값은 SET DEFAULT로 바꿔요. 바꾼 기본값은 앞으로 넣는 행에만 쓰이고, 이미 있는 행의 값은 그대로예요. 백슬래시 d로 보면 Indexes에 member_pkey만 남고 member_email_key가 없어졌어요." + REAL)
 
 # =====================================================================
 # part 6: errors, traps, the shopping cart
@@ -1283,8 +1282,8 @@ o.append(caption(f"{kw('NOT NULL UNIQUE', C2)}, {kw('NOT NULL DEFAULT 0 CHECK (.
 W("x-fix", o, "앞 장의 구멍은 NOT NULL로 막아요. email은 NOT NULL UNIQUE, points는 NOT NULL DEFAULT 0 CHECK로 바꿨어요. 한 열에 규칙을 여러 개 띄어서 이어 적으면 돼요. 이제 email이 비면 not-null 오류가 나요. points에 NULL을 직접 적어도 막아요. points를 아예 빼면 DEFAULT 0이 들어가요. 그래서 비어 있으면 안 되는 열에는 UNIQUE, CHECK, DEFAULT를 붙일 때 NOT NULL을 같이 붙여요." + REAL)
 
 # --- the shopping cart of 28 ---
-o = frame("e-map", EB6, "28의 장바구니를 표 세 개로 옮겨요", C6)
-o.append(p(f"position:absolute;left:96px;top:226px;font-size:26px;font-weight:700;color:{GRAY}", "28의 파이썬 코드"))
+o = frame("e-map", EB6, "파이썬 프로그래밍 17강의 장바구니를 표 세 개로 옮겨요", C6)
+o.append(p(f"position:absolute;left:96px;top:226px;font-size:26px;font-weight:700;color:{GRAY}", "파이썬 프로그래밍 17강의 파이썬 코드"))
 code_l = ["class Product:", "    def __init__(self, name,", "                 price, stock):", "        self.id = Product.next_id", "        self.name = name", "        self.price = price", "        self.stock = stock", "", "class Cart:", "    def __init__(self):", "        self.items = {}  # {상품: 수량}"]
 ed, g = editor("e-py", "product.py, cart.py", code_l, 96, 270, 760, fs=24, nums=False)
 o.append(ed)
@@ -1297,7 +1296,7 @@ o.append(link(1, g["tx"] + tw("        self.stock = stock", 24) + 20, gcy(g, 5),
 o.append(link(2, g["tx"] + tw("        self.items = {}  # {상품: 수량}", 24) - 140, gcy(g, 10) - 16, 996, 520, C4))
 o += side(96, 270 + g["h"] + 36, 760, "items 딕셔너리의 키 = 복합 기본 키", f"딕셔너리 키가 겹치지 않듯이, {kw('(member_id, product_id)', C3)} 쌍도 겹치면 안 돼요.", INK, 4, hsize=27, bsize=24)
 o.append(p(f"position:absolute;left:1000px;top:900px;width:824px;font-size:24px;line-height:1.5;color:{SUB}", "파이썬 장바구니는 한 사람 것이었지만, 표에는 회원이 여럿이라 member 표와 member_id가 더 생겨요.", bi("rise", 3)))
-W("e-map", o, "28 미니 프로젝트의 장바구니를 표로 옮겨 봐요. Product 클래스의 칸 id, name, price, stock은 product 표의 열이 돼요. Product.next_id로 번호를 세던 일은 IDENTITY가 해요. Cart의 items 딕셔너리는 상품을 키로, 수량을 값으로 담았어요. 표로 옮기면 cart_item 표의 product_id와 qty예요. 파이썬 장바구니는 한 사람 것이었지만, 데이터베이스에는 회원이 여럿이니 member 표와 member_id가 더 생겨요. 15에서 딕셔너리 키는 겹치지 않는다고 했어요. 그 규칙이 표에서는 (member_id, product_id) 복합 기본 키예요.")
+W("e-map", o, "파이썬 프로그래밍 17강 미니 프로젝트의 장바구니를 표로 옮겨 봐요. Product 클래스의 칸 id, name, price, stock은 product 표의 열이 돼요. Product.next_id로 번호를 세던 일은 IDENTITY가 해요. Cart의 items 딕셔너리는 상품을 키로, 수량을 값으로 담았어요. 표로 옮기면 cart_item 표의 product_id와 qty예요. 파이썬 장바구니는 한 사람 것이었지만, 데이터베이스에는 회원이 여럿이니 member 표와 member_id가 더 생겨요. 파이썬 프로그래밍 4강에서 딕셔너리 키는 겹치지 않는다고 했어요. 그 규칙이 표에서는 (member_id, product_id) 복합 기본 키예요.")
 
 o = frame("e-make", EB6, "규칙을 붙여 member, product, cart_item을 만들어요", C6)
 L = P("ex-make")
@@ -1320,18 +1319,18 @@ up = li(t, "UPDATE cart_item")
 e2 = li(t, "ERROR", up)
 e3 = li(t, "ERROR", e2 + 1)
 o += tag(t, e1, "같은 상품을 또 담으면 막혀요", C3, 1, gap=30)
-o += tag(t, up, "qty를 늘려요, 28의 get(product, 0) + qty", C5, 2, gap=30)
+o += tag(t, up, "qty를 늘려요, 장바구니 코드의 get(product, 0) + qty", C5, 2, gap=30)
 o += tag(t, e2, "9번 상품은 없어요", C4, 3, gap=30)
 o += tag(t, e3, "0개는 못 담아요", C2, 4, gap=30)
 prods = [l.split("|") for l in L if re.match(r"^\s+\d+ \|", l)]
 px_ = 96
-o.append(p(f"position:absolute;left:96px;top:{t.y + t.h + 30}px;font-size:22px;font-weight:700;color:{GRAY}", "product 표에 넣어 둔 28의 상품 (SELECT * FROM product 결과)"))
+o.append(p(f"position:absolute;left:96px;top:{t.y + t.h + 30}px;font-size:22px;font-weight:700;color:{GRAY}", "product 표에 넣어 둔 파이썬 프로그래밍 17강의 상품 (SELECT * FROM product 결과)"))
 cs = []
 for pr in prods:
     txt = f"{pr[0].strip()} {pr[1].strip()} {int(pr[2]):,}원" + (" 품절" if pr[3].strip() == "0" else "")
     cs.append(chip(0, 0, txt, C3, VOBG, None, size=22, mono=False).replace("position:absolute;left:0px;top:0px;", "position:relative;"))
 o.append(f'<div style="position:absolute;left:96px;top:{t.y + t.h + 72}px;display:flex;gap:16px">' + "".join(cs) + '</div>')
-W("e-cart", o, "28의 상품 다섯 개를 product 표에 넣었어요. 이름은 psql 표가 줄이 맞게 영어로 바꿨어요. kim이 이어폰 하나와 텀블러 두 개를 담았어요. 텀블러를 하나 더 담으려고 INSERT를 또 치면 복합 기본 키에 걸려요. 28의 cart.py에서는 self.items.get(product, 0) + qty로 수량을 늘렸어요. 표에서도 같아요. UPDATE로 qty를 1 늘려요. 없는 9번 상품을 담으면 외래 키에, 0개를 담으면 CHECK에 걸려요. 파이썬 코드에서 if로 막던 실수를 표의 규칙이 막아요. 마지막 SELECT에 텀블러가 3개로 한 줄만 있어요." + REAL)
+W("e-cart", o, "파이썬 프로그래밍 17강의 상품 다섯 개를 product 표에 넣었어요. 이름은 psql 표가 줄이 맞게 영어로 바꿨어요. kim이 이어폰 하나와 텀블러 두 개를 담았어요. 텀블러를 하나 더 담으려고 INSERT를 또 치면 복합 기본 키에 걸려요. 파이썬 프로그래밍 17강의 cart.py에서는 self.items.get(product, 0) + qty로 수량을 늘렸어요. 표에서도 같아요. UPDATE로 qty를 1 늘려요. 없는 9번 상품을 담으면 외래 키에, 0개를 담으면 CHECK에 걸려요. 파이썬 코드에서 if로 막던 실수를 표의 규칙이 막아요. 마지막 SELECT에 텀블러가 3개로 한 줄만 있어요." + REAL)
 
 o = frame("e-leave", EB6, "탈퇴, 상품 삭제, 같은 이메일도 규칙대로 처리돼요", C6)
 L = P("ex-leave")
@@ -1367,8 +1366,8 @@ tb, y0 = table(96, 206, ["규칙", "언제", "예"], rows_, [560, 560, 608], "su
 o += tb
 o.append(f'<div style="position:absolute;left:96px;top:{y0 + 8 * 72 + 30:.0f}px;width:1728px;height:96px;background:{CARD};border:2px solid {LINE};border-radius:16px;padding:0 30px;display:flex;align-items:center;gap:24px">'
          + p(f"font-size:26px;font-weight:700;color:{INK};white-space:nowrap", "다음에 배울 것")
-         + p(f"font-size:24px;color:{SUB};white-space:nowrap", f"표 여러 개를 이어 읽는 {kw('JOIN', BL)}, 개수와 합계를 세는 {kw('COUNT', BL)} {kw('SUM', BL)}, 묶어서 세는 {kw('GROUP BY', BL)}") + '</div>')
-W("sum", o, "오늘 배운 규칙을 한 장에 모았어요. 꼭 있어야 하는 값은 NOT NULL, 안 적으면 채울 값은 DEFAULT, 겹치면 안 되는 값은 UNIQUE, 범위가 정해진 값은 CHECK예요. 행마다 다른 번호는 기본 키로, 번호는 GENERATED ALWAYS AS IDENTITY로 채워요. 쌍이 겹치면 안 되면 복합 기본 키, 다른 표의 번호만 받으려면 REFERENCES예요. 이미 만든 표는 ALTER TABLE로 고쳐요. 오늘 만든 member, product, cart_item은 외래 키로 이어져 있어요. 다음에는 이렇게 이어진 표를 한 번에 읽는 JOIN과, 개수와 합계를 세는 집계 함수를 배워요.", ("end", "정리"))
+         + p(f"font-size:24px;color:{SUB};white-space:nowrap", f"3강은 조건을 섞고 {kw('CASE', BL)}로 값 붙이기, 4강은 {kw('COUNT', BL)} {kw('SUM', BL)} {kw('GROUP BY', BL)}로 세기, 5강은 {kw('JOIN', BL)}으로 표 이어 읽기") + '</div>')
+W("sum", o, "오늘 배운 규칙을 한 장에 모았어요. 꼭 있어야 하는 값은 NOT NULL, 안 적으면 채울 값은 DEFAULT, 겹치면 안 되는 값은 UNIQUE, 범위가 정해진 값은 CHECK예요. 행마다 다른 번호는 기본 키로, 번호는 GENERATED ALWAYS AS IDENTITY로 채워요. 쌍이 겹치면 안 되면 복합 기본 키, 다른 표의 번호만 받으려면 REFERENCES예요. 이미 만든 표는 ALTER TABLE로 고쳐요. 오늘 만든 member, product, cart_item은 외래 키로 이어져 있어요. 다음 3강에서는 조건을 섞는 법과, 조건에 따라 값을 붙이는 CASE를 배워요. 개수와 합계를 세는 집계 함수는 4강, 이어진 표를 한 번에 읽는 JOIN은 5강이에요.", ("end", "정리"))
 
 o = frame("cheat", "치트시트", "규칙을 붙인 CREATE TABLE 한 장", INK)
 CL = ["CREATE TABLE member (",
@@ -1412,7 +1411,7 @@ PL = [(C1, EB1[3:], "NOT NULL, DEFAULT와 now(), \\d로 규칙 보기", "n-nn", 
       (C3, EB3[3:], "PRIMARY KEY, SERIAL과 함정, GENERATED ALWAYS AS IDENTITY, 복합 기본 키와 복합 UNIQUE", "p-pk", "p-cu"),
       (C4, EB4[3:], "FOREIGN KEY, 부모 행 지우기, ON DELETE CASCADE, RESTRICT, SET NULL, 만들고 지우는 순서, TRUNCATE", "f-pic", "f-trfk"),
       (C5, EB5[3:], "ALTER TABLE ADD CONSTRAINT, ALTER COLUMN, DROP CONSTRAINT", "a-add", "a-drop"),
-      (C6, EB6[3:], "오류 읽기, NULL 함정, 28 장바구니를 member, product, cart_item으로", "x-read", "e-leave")]
+      (C6, EB6[3:], "오류 읽기, NULL 함정, 파이썬 프로그래밍 17강 장바구니를 member, product, cart_item으로", "x-read", "e-leave")]
 o = frame("toc", "", "오늘의 순서", INK)
 for i, (c, h, s_, a, b) in enumerate(PL):
     y = 214 + i * 116
@@ -1425,9 +1424,9 @@ o.append(f'<div style="position:absolute;left:96px;top:{214 + len(PL) * 116}px;w
 o.append(p(f"position:absolute;left:96px;top:{214 + len(PL) * 116 + 30}px;font-size:26px;color:{SUB}", f"{page['why']}–{page['min']}쪽은 들어가기, {page['sum']}–{page['cheat']}쪽은 정리와 치트시트예요."))
 o = [x for x in o if 'id="eyebrow"' not in x]
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(o) + f"\n<aside>{e('여섯 파트로 나눴어요. 1파트는 비우면 안 되는 열과 기본값, 2파트는 겹치면 안 되는 값과 범위예요. 3파트에서 기본 키와 자동 번호, 열 두 개로 만든 기본 키를 보고, 4파트에서 외래 키로 회원과 주문을 이어요. 5파트는 만든 표에 규칙을 더하고 지우는 ALTER TABLE이에요. 6파트에서 오류를 모아 읽고, 28의 장바구니를 표 세 개로 옮겨요.')}</aside>\n</section>\n")
+    f.write("\n".join(o) + f"\n<aside>{e('여섯 파트로 나눴어요. 1파트는 비우면 안 되는 열과 기본값, 2파트는 겹치면 안 되는 값과 범위예요. 3파트에서 기본 키와 자동 번호, 열 두 개로 만든 기본 키를 보고, 4파트에서 외래 키로 회원과 주문을 이어요. 5파트는 만든 표에 규칙을 더하고 지우는 ALTER TABLE이에요. 6파트에서 오류를 모아 읽고, 파이썬 프로그래밍 17강의 장바구니를 표 세 개로 옮겨요.')}</aside>\n</section>\n")
 
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-17T00:00:00Z"}, "lists": "css", "title": "SQL 2 (제약 조건으로 표 설계하기)", "order": ORDER,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-17T00:00:00Z"}, "lists": "css", "title": "제약 조건으로 테이블 설계하기", "order": ORDER,
         "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

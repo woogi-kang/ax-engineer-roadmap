@@ -24,9 +24,9 @@ who() {
 r() { echo "\$ $*"; eval "$@" 2>&1 | sed "s#$D/github.git#$URL#g; s#$D/github#https://github.com/kim/team-intro#g" || true; }
 step() { echo; echo "=== $*"; }
 # GitHub의 Merge pull request 버튼 대신
-web_merge() { # branch number author
+web_merge() { # branch number. 같은 레포의 브랜치로 연 PR이라 from 뒤에 레포 주인 kim이 붙어요
   ( export HOME="$D/home-web"; cd "$D/web" && git fetch -q origin && git checkout -q main && git merge -q -q --ff-only origin/main 2>/dev/null || true
-    t; git merge -q --no-ff "origin/$1" -m "Merge pull request #$2 from $3/$1" && git push -q origin main 2>/dev/null )
+    t; git merge -q --no-ff "origin/$1" -m "Merge pull request #$2 from kim/$1" && git push -q origin main 2>/dev/null )
 }
 
 git init -q --bare -b main "$D/github.git"
@@ -50,7 +50,7 @@ r 'echo "안녕하세요, lee예요" > lee.md'
 t; r git add lee.md; r git commit -m '"docs: lee 자기소개 추가"'
 r git push origin feature/lee-intro
 step "C3 PR 합친 뒤 main 받기 (lee PR #1 merge)"
-web_merge feature/lee-intro 1 lee
+web_merge feature/lee-intro 1
 r git checkout main
 r git pull origin main
 r git branch -d feature/lee-intro
@@ -69,8 +69,8 @@ who lee
 r 'echo "취미: 보드게임" >> lee.md'
 t; r git add lee.md; r git commit -m '"docs: lee 취미 추가"'
 r git push origin feature/lee-hobby
-web_merge feature/kim-intro 2 kim
-web_merge feature/lee-hobby 3 lee
+web_merge feature/kim-intro 2
+web_merge feature/lee-hobby 3
 for p in kim lee; do who $p; r git checkout main; r git pull origin main; r git log --oneline; done
 
 step "C5 같은 줄을 고친 PR 두 개"
@@ -84,14 +84,14 @@ r git checkout -b feature/team-about-lee
 r "sed -i 's/소개: 준비 중/소개: 매주 화요일 스터디/' README.md"
 t; r git add README.md; r git commit -m '"docs: 팀 소개에 모임 날짜 쓰기"'
 r git push origin feature/team-about-lee
-web_merge feature/team-about 4 kim
+web_merge feature/team-about 4
 step "C5b lee: 내 브랜치에서 main 받아 충돌 풀기"
 t; r git pull origin main
 r cat README.md
 r "printf '# 깃벗 팀\n\n소개: 매주 화요일 깃 공부 모임\n\n## 멤버\n' > README.md"
 t; r git add README.md; r git commit -m '"fix: 팀 소개 충돌 해결"'
 r git push origin feature/team-about-lee
-web_merge feature/team-about-lee 5 lee
+web_merge feature/team-about-lee 5
 r git checkout main
 r git pull origin main
 r git log --oneline
@@ -104,7 +104,7 @@ r git checkout -b feature/kim-member
 r 'echo "- kim" >> README.md'
 t; r git add README.md; r git commit -m '"docs: 멤버에 kim 추가"'
 r git push origin feature/kim-member
-web_merge feature/kim-member 6 kim
+web_merge feature/kim-member 6
 who lee
 r 'echo "- lee" >> README.md'
 r git pull origin main

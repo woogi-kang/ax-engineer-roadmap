@@ -1,0 +1,451 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "123-issue-planning 덱의 터미널 화면(챕터 도구로 실제 실행한 출력)",
+ "cells": [
+  {
+   "id": "why-1",
+   "page": 3,
+   "title": "단톡방에서 정하면 같은 화면을 둘이 만들어요",
+   "part": "들어가기",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "kim의 터미널"
+     ]
+    },
+    {
+     "cmd": "gh pr list",
+     "out": [
+      "Showing 2 of 2 open pull requests in kim/cafe-app",
+      "",
+      "ID  TITLE                 BRANCH             CREATED AT",
+      "#3  feat: 메뉴 목록 화면  feature/menu-list  less than a minute ago",
+      "#2  feat: 메뉴 목록 화면  feature/menu       less than a minute ago"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "checklist-1",
+   "page": 6,
+   "title": "할 일은 - [ ] 로 적으면 체크박스가 돼요",
+   "part": "1. 좋은 이슈 쓰기",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "kim의 터미널"
+     ]
+    },
+    {
+     "cmd": "cat menu-list.md",
+     "out": [
+      "메뉴 목록 화면을 만들어요.",
+      "",
+      "## 할 일",
+      "- [ ] 메뉴 데이터 만들기 (이름, 가격)",
+      "- [ ] /menu 화면에 카드로 보여 주기",
+      "- [ ] 가격에 천 단위 쉼표 넣기",
+      "",
+      "## 완료 조건",
+      "- /menu에서 메뉴 6개가 이름, 가격과 함께 보여요"
+     ],
+     "cwd": "~/practice"
+    }
+   ]
+  },
+  {
+   "id": "create-1",
+   "page": 8,
+   "title": "--assignee와 --label로 맡을 사람과 종류를 같이 적어요",
+   "part": "2. 담당자와 라벨",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "kim의 터미널"
+     ]
+    },
+    {
+     "cmd": "gh issue create --title \"메뉴 목록 화면 만들기\" \\\n  --assignee lee --label enhancement \\\n  --body-file ../menu-list.md",
+     "out": [
+      "Creating issue in kim/cafe-app",
+      "",
+      "https://github.com/kim/cafe-app/issues/3"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "assignee-1",
+   "page": 9,
+   "title": "내가 맡은 이슈만 보려면 --assignee @me",
+   "part": "2. 담당자와 라벨",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "kim의 터미널"
+     ]
+    },
+    {
+     "cmd": "gh issue list --assignee lee",
+     "out": [
+      "Showing 1 of 1 issue in kim/cafe-app that matches your search",
+      "",
+      "ID  TITLE                  LABELS       UPDATED",
+      "#3  메뉴 목록 화면 만들기  enhancement  less than a minute ago"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "assignee-2",
+   "page": 9,
+   "title": "내가 맡은 이슈만 보려면 --assignee @me",
+   "part": "2. 담당자와 라벨",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "lee의 터미널"
+     ]
+    },
+    {
+     "cmd": "gh issue list --assignee @me",
+     "out": [
+      "Showing 1 of 1 issue in kim/cafe-app that matches your search",
+      "",
+      "ID  TITLE                  LABELS       UPDATED",
+      "#3  메뉴 목록 화면 만들기  enhancement  less than a minute ago"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "view-1",
+   "page": 11,
+   "title": "맡은 이슈는 gh issue view 번호로 열어 봐요",
+   "part": "2. 담당자와 라벨",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "lee의 터미널"
+     ]
+    },
+    {
+     "cmd": "gh issue view 3",
+     "out": [
+      "메뉴 목록 화면 만들기 kim/cafe-app#3",
+      "Open • kim (kim) opened less than a minute ago • 0 comments",
+      "Assignees: lee (lee)",
+      "Labels: enhancement",
+      "  메뉴 목록 화면을 만들어요.",
+      "  ## 할 일",
+      "  [ ] 메뉴 데이터 만들기 (이름, 가격)",
+      "  [ ] /menu 화면에 카드로 보여 주기",
+      "  [ ] 가격에 천 단위 쉼표 넣기",
+      "  ## 완료 조건",
+      "  • /menu에서 메뉴 6개가 이름, 가격과 함께 보여요",
+      "View this issue on GitHub: https://github.com/kim/cafe-app/issues/3"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "branch-1",
+   "page": 12,
+   "title": "이름표와 커밋에 이슈 번호를 넣어요",
+   "part": "3. 이름표와 PR로 닫기",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "lee의 터미널"
+     ]
+    },
+    {
+     "cmd": "git checkout -b feature/3-menu-list",
+     "out": [
+      "Switched to a new branch 'feature/3-menu-list'"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git add app/menu/page.tsx",
+     "out": [],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git commit -m \"feat: 메뉴 목록 화면 추가 (#3)\"",
+     "out": [
+      "[feature/3-menu-list b2e7a95] feat: 메뉴 목록 화면 추가 (#3)",
+      " 1 file changed, 5 insertions(+)",
+      " create mode 100644 app/menu/page.tsx"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "pr-closes-1",
+   "page": 13,
+   "title": "PR 본문에 Closes #3 을 적어요",
+   "part": "3. 이름표와 PR로 닫기",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "lee의 터미널"
+     ]
+    },
+    {
+     "cmd": "git push origin feature/3-menu-list",
+     "out": [
+      "To https://github.com/kim/cafe-app.git",
+      " * [new branch]      feature/3-menu-list -> feature/3-menu-list"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "gh pr create --title \"feat: 메뉴 목록 화면\" --body \"Closes #3\"",
+     "out": [
+      "https://github.com/kim/cafe-app/pull/4"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "pr-closes-2",
+   "page": 13,
+   "title": "PR 본문에 Closes #3 을 적어요",
+   "part": "3. 이름표와 PR로 닫기",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "kim의 터미널"
+     ]
+    },
+    {
+     "cmd": "gh pr view 4",
+     "out": [
+      "feat: 메뉴 목록 화면 kim/cafe-app#4",
+      "Open • lee (lee) wants to merge 1 commit into main from feature/3-menu-list • less than a minute ago",
+      "+5 -0 • No checks",
+      "  Closes #3",
+      "View this pull request on GitHub: https://github.com/kim/cafe-app/pull/4"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "merged-1",
+   "page": 14,
+   "title": "합치면 이슈가 닫혀요. Closes가 없으면 그대로예요",
+   "part": "3. 이름표와 PR로 닫기",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "kim의 터미널"
+     ]
+    },
+    {
+     "cmd": "gh pr review 3 --approve",
+     "out": [
+      "✓ Approved pull request kim/cafe-app#3"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "gh pr merge 3 --squash",
+     "out": [
+      "✓ Squashed and merged pull request kim/cafe-app#3 (feat: 메뉴 목록 화면)"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "gh issue list",
+     "out": [
+      "Showing 1 of 1 open issue in kim/cafe-app",
+      "",
+      "ID  TITLE                  LABELS  UPDATED",
+      "#1  메뉴 목록 화면 만들기          less than a minute ago"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "merged-2",
+   "page": 14,
+   "title": "합치면 이슈가 닫혀요. Closes가 없으면 그대로예요",
+   "part": "3. 이름표와 PR로 닫기",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "kim의 터미널"
+     ]
+    },
+    {
+     "cmd": "gh pr review 4 --approve",
+     "out": [
+      "✓ Approved pull request kim/cafe-app#4"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "gh pr merge 4 --squash",
+     "out": [
+      "✓ Squashed and merged pull request kim/cafe-app#4 (feat: 메뉴 목록 화면)"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "gh issue list",
+     "out": [
+      "Showing 2 of 2 open issues in kim/cafe-app",
+      "",
+      "ID  TITLE                  LABELS         UPDATED",
+      "#2  첫 화면 만들기         enhancement    less than a minute ago",
+      "#1  README에 팀 규칙 적기  documentation  less than a minute ago"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "dev-trap-1",
+   "page": 16,
+   "title": "main이 아닌 이름표로 합치면 닫히지 않아요",
+   "part": "3. 이름표와 PR로 닫기",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "park의 터미널"
+     ]
+    },
+    {
+     "cmd": "gh pr create --base dev --title \"feat: 첫 화면\" --body \"Closes #2\"",
+     "out": [
+      "https://github.com/kim/cafe-app/pull/5"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "dev-trap-2",
+   "page": 16,
+   "title": "main이 아닌 이름표로 합치면 닫히지 않아요",
+   "part": "3. 이름표와 PR로 닫기",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "kim의 터미널"
+     ]
+    },
+    {
+     "cmd": "gh pr merge 5 --squash",
+     "out": [
+      "✓ Squashed and merged pull request kim/cafe-app#5 (feat: 첫 화면)"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "gh issue view 2",
+     "out": [
+      "첫 화면 만들기 kim/cafe-app#2",
+      "Open • kim (kim) opened less than a minute ago • 0 comments",
+      "Assignees: park (park)"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "gh issue close 2 --comment \"dev에 합쳤어요. #5 참고\"",
+     "out": [
+      "✓ Closed issue kim/cafe-app#2 (첫 화면 만들기)"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "split-1",
+   "page": 18,
+   "title": "이슈가 너무 크면 한 사람 몫으로 쪼개요",
+   "part": "5. 실제 상황",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "kim의 터미널"
+     ]
+    },
+    {
+     "cmd": "gh issue close 7 --comment \"#8, #9, #10으로 나눴어요\"",
+     "out": [
+      "✓ Closed issue kim/cafe-app#7 (장바구니 기능 만들기)"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "gh issue list",
+     "out": [
+      "Showing 5 of 5 open issues in kim/cafe-app",
+      "",
+      "ID   TITLE                           LABELS         UPDATED",
+      "#10  주문하기 버튼                   enhancement    less than a minute ago",
+      "#9   장바구니 수량 바꾸기            enhancement    less than a minute ago",
+      "#8   장바구니에 메뉴 담기            enhancement    less than a minute ago"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "bug-2",
+   "page": 19,
+   "title": "버그는 다시 해 볼 수 있게 적고 bug 라벨을 붙여요",
+   "part": "5. 실제 상황",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "park의 터미널"
+     ]
+    },
+    {
+     "cmd": "gh issue create \\\n  --title \"장바구니 합계가 0원으로 보여요\" \\\n  --label bug --assignee park --body-file ../bug.md",
+     "out": [
+      "Creating issue in kim/cafe-app",
+      "",
+      "https://github.com/kim/cafe-app/issues/6"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git checkout -b fix/6-cart-total main",
+     "out": [
+      "Switched to a new branch 'fix/6-cart-total'"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  }
+ ]
+}

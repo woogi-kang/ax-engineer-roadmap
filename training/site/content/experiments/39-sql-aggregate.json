@@ -1,0 +1,369 @@
+{
+  "scenes": [
+    {
+      "scene": "table",
+      "lang": "sql",
+      "slide": 20,
+      "title": "무엇으로 묶느냐에 따라 결과는 몇 줄일까?",
+      "why": "GROUP BY에 적은 열의 값이 모두 같은 줄끼리 한 묶음이 되고, 묶음마다 결과가 한 줄 나와요.",
+      "setup": [
+        "CREATE TABLE enrollments (id INT, enroll_month TEXT, status TEXT, pay_amount INT)",
+        "INSERT INTO enrollments VALUES (54, '2026-09', '취소', 0), (55, '2026-09', '완료', 110000), (115, '2026-10', '완료', 110000), (116, '2026-10', '취소', 0), (179, '2026-11', '신청', 110000), (180, '2026-11', '신청', 110000)"
+      ],
+      "start": {
+        "enrollments": {
+          "cols": [
+            "id",
+            "enroll_month",
+            "status",
+            "pay_amount"
+          ],
+          "rows": [
+            [
+              54,
+              "2026-09",
+              "취소",
+              0
+            ],
+            [
+              55,
+              "2026-09",
+              "완료",
+              110000
+            ],
+            [
+              115,
+              "2026-10",
+              "완료",
+              110000
+            ],
+            [
+              116,
+              "2026-10",
+              "취소",
+              0
+            ],
+            [
+              179,
+              "2026-11",
+              "신청",
+              110000
+            ],
+            [
+              180,
+              "2026-11",
+              "신청",
+              110000
+            ]
+          ]
+        }
+      },
+      "intro": "테니스 중급 레슨(강좌 11번)에 들어온 신청 여섯 줄이에요. 달은 세 가지, 상태도 세 가지예요.",
+      "steps": [
+        {
+          "run": "SELECT COUNT(*) AS 건수, SUM(pay_amount) AS 합계 FROM enrollments;",
+          "note": "GROUP BY가 없으면 여섯 줄이 한 줄로 접혀요.",
+          "result": {
+            "cols": [
+              "건수",
+              "합계"
+            ],
+            "rows": [
+              [
+                6,
+                440000
+              ]
+            ]
+          }
+        },
+        {
+          "run": "SELECT enroll_month, COUNT(*) AS 건수, SUM(pay_amount) AS 합계 FROM enrollments GROUP BY enroll_month ORDER BY enroll_month;",
+          "note": "달이 같은 두 줄씩 묶여서 세 줄이에요. 합계도 달마다 따로 더했어요.",
+          "result": {
+            "cols": [
+              "enroll_month",
+              "건수",
+              "합계"
+            ],
+            "rows": [
+              [
+                "2026-09",
+                2,
+                110000
+              ],
+              [
+                "2026-10",
+                2,
+                110000
+              ],
+              [
+                "2026-11",
+                2,
+                220000
+              ]
+            ]
+          }
+        },
+        {
+          "run": "SELECT enroll_month, status, COUNT(*) AS 건수 FROM enrollments GROUP BY enroll_month, status ORDER BY enroll_month, status;",
+          "note": "달과 상태가 모두 같은 줄은 11월 신청 두 줄뿐이에요. 그 둘만 묶이고 나머지 네 줄은 저마다 한 묶음이에요.",
+          "result": {
+            "cols": [
+              "enroll_month",
+              "status",
+              "건수"
+            ],
+            "rows": [
+              [
+                "2026-09",
+                "완료",
+                1
+              ],
+              [
+                "2026-09",
+                "취소",
+                1
+              ],
+              [
+                "2026-10",
+                "완료",
+                1
+              ],
+              [
+                "2026-10",
+                "취소",
+                1
+              ],
+              [
+                "2026-11",
+                "신청",
+                2
+              ]
+            ]
+          }
+        },
+        {
+          "run": "SELECT enroll_month, COUNT(*) AS 건수 FROM enrollments WHERE status <> '취소' GROUP BY enroll_month HAVING COUNT(*) >= 2;",
+          "note": "WHERE가 취소 두 줄을 먼저 빼서 달마다 1건, 1건, 2건이 돼요. HAVING은 2건 이상인 11월 묶음만 남겨요.",
+          "result": {
+            "cols": [
+              "enroll_month",
+              "건수"
+            ],
+            "rows": [
+              [
+                "2026-11",
+                2
+              ]
+            ]
+          }
+        }
+      ],
+      "predict": {
+        "after": 3,
+        "ask": "GROUP BY enroll_month, status로 묶으면 결과는 몇 줄일까요?",
+        "options": [
+          "3줄",
+          "5줄",
+          "6줄"
+        ],
+        "answer": "5줄",
+        "expr": "SELECT COUNT(*) || '줄' FROM (SELECT 1 FROM enrollments GROUP BY enroll_month, status) t",
+        "why": "달과 상태의 짝이 9월 취소, 9월 완료, 10월 완료, 10월 취소, 11월 신청으로 다섯 가지예요. 11월 신청 두 줄은 짝이 같아서 한 묶음이에요."
+      },
+      "again": {
+        "run": "SELECT status, COUNT(*) AS 건수, SUM(pay_amount) AS 합계 FROM enrollments GROUP BY status ORDER BY status;",
+        "result": {
+          "cols": [
+            "status",
+            "건수",
+            "합계"
+          ],
+          "rows": [
+            [
+              "신청",
+              2,
+              220000
+            ],
+            [
+              "완료",
+              2,
+              220000
+            ],
+            [
+              "취소",
+              2,
+              0
+            ]
+          ]
+        },
+        "ask": "같은 여섯 줄을 상태로만 묶으면 몇 줄일까요?",
+        "options": [
+          "2줄",
+          "3줄",
+          "6줄"
+        ],
+        "answer": "3줄",
+        "expr": "SELECT COUNT(*) || '줄' FROM (SELECT 1 FROM enrollments GROUP BY status) t",
+        "why": "상태가 신청, 완료, 취소 세 가지라서 세 줄이에요. 결과 줄 수는 표의 줄 수가 아니라 묶는 값이 몇 가지인지로 정해져요."
+      }
+    },
+    {
+      "scene": "table",
+      "lang": "sql",
+      "slide": 14,
+      "title": "0원 한 건이 평균을 얼마나 낮출까?",
+      "why": "0은 숫자라서 평균의 건수에 들어가요. NULL은 값이 없다는 표시라 AVG와 COUNT(열)이 건너뛰어요.",
+      "setup": [
+        "CREATE TABLE payments (id INT, member TEXT, amount INT)",
+        "INSERT INTO payments VALUES (1, '민지', 6000), (2, '민지', 3000), (3, '준호', 0)"
+      ],
+      "start": {
+        "payments": {
+          "cols": [
+            "id",
+            "member",
+            "amount"
+          ],
+          "rows": [
+            [
+              1,
+              "민지",
+              6000
+            ],
+            [
+              2,
+              "민지",
+              3000
+            ],
+            [
+              3,
+              "준호",
+              0
+            ]
+          ]
+        }
+      },
+      "intro": "민지가 두 번 결제했고, 준호는 취소해서 0원으로 기록됐어요.",
+      "steps": [
+        {
+          "run": "SELECT SUM(amount) AS 합계, COUNT(*) AS 건수, ROUND(AVG(amount)) AS 평균 FROM payments;",
+          "note": "0원도 한 건으로 세요. 9,000원을 3으로 나눠요.",
+          "result": {
+            "cols": [
+              "합계",
+              "건수",
+              "평균"
+            ],
+            "rows": [
+              [
+                9000,
+                3,
+                3000
+              ]
+            ]
+          }
+        },
+        {
+          "run": "SELECT SUM(amount) AS 합계, COUNT(*) AS 건수, ROUND(AVG(amount)) AS 평균 FROM payments WHERE amount > 0;",
+          "note": "취소 건을 조건으로 빼니 합계는 같고 나눌 건수만 줄었어요.",
+          "result": {
+            "cols": [
+              "합계",
+              "건수",
+              "평균"
+            ],
+            "rows": [
+              [
+                9000,
+                2,
+                4500
+              ]
+            ]
+          }
+        },
+        {
+          "run": "UPDATE payments SET amount = NULL WHERE id = 3;",
+          "note": "취소 금액을 0 대신 NULL로 바꿨어요.",
+          "out": "UPDATE 1",
+          "tables": {
+            "payments": {
+              "cols": [
+                "id",
+                "member",
+                "amount"
+              ],
+              "rows": [
+                [
+                  1,
+                  "민지",
+                  6000
+                ],
+                [
+                  2,
+                  "민지",
+                  3000
+                ],
+                [
+                  3,
+                  "준호",
+                  null
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "run": "SELECT SUM(amount) AS 합계, ROUND(AVG(amount)) AS 평균 FROM payments;",
+          "note": "AVG는 NULL인 행을 건너뛰어요. 그래서 평균이 4,500원이에요.",
+          "result": {
+            "cols": [
+              "합계",
+              "평균"
+            ],
+            "rows": [
+              [
+                9000,
+                4500
+              ]
+            ]
+          }
+        }
+      ],
+      "predict": {
+        "after": 1,
+        "ask": "세 건을 모두 넣어 AVG(amount)를 계산하면 평균은 얼마일까요?",
+        "options": [
+          "3,000원",
+          "4,500원"
+        ],
+        "answer": "3,000원",
+        "expr": "SELECT to_char(AVG(amount), 'FM9,999') || '원' FROM payments",
+        "why": "0은 비어 있는 값이 아니라 숫자 0이에요. 그래서 세 건으로 나눠 3,000원이에요."
+      },
+      "again": {
+        "run": "SELECT COUNT(*) AS 행수, COUNT(amount) AS 금액있는행 FROM payments;",
+        "result": {
+          "cols": [
+            "행수",
+            "금액있는행"
+          ],
+          "rows": [
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        "ask": "마지막 화면(취소 금액이 NULL)에서 COUNT(*)는 몇일까요?",
+        "options": [
+          "2",
+          "3"
+        ],
+        "answer": "3",
+        "expr": "SELECT COUNT(*)::text FROM payments",
+        "why": "COUNT(*)는 행 자체를 세서 NULL이 있어도 3이에요. NULL을 건너뛰는 건 COUNT(amount)처럼 열을 적었을 때예요."
+      }
+    }
+  ]
+}

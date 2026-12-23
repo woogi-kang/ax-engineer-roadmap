@@ -1,0 +1,104 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-19T16:00:00Z"
+  },
+  "lists": "js",
+  "title": "HTTP와 REST 기초",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "big",
+    "start",
+    "first",
+    "url",
+    "dash_i",
+    "dash_v",
+    "post",
+    "msg",
+    "patch",
+    "put",
+    "delete",
+    "methods",
+    "codes",
+    "who",
+    "ctype",
+    "headers",
+    "query",
+    "json",
+    "rest",
+    "api",
+    "fetch",
+    "fetchmap",
+    "e_json",
+    "e_body",
+    "e_404",
+    "e_conn",
+    "e_typo",
+    "x_flow",
+    "x_twice",
+    "x_members",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "왜 HTTP를 알아야 하나요",
+      "start": "why"
+    },
+    "p2": {
+      "description": "요청과 응답 읽기",
+      "start": "first"
+    },
+    "p3": {
+      "description": "메서드로 할 일 말하기",
+      "start": "post"
+    },
+    "p4": {
+      "description": "상태 코드 읽기",
+      "start": "codes"
+    },
+    "p5": {
+      "description": "헤더와 쿼리",
+      "start": "ctype"
+    },
+    "p6": {
+      "description": "REST로 주소 짜기",
+      "start": "rest"
+    },
+    "p7": {
+      "description": "fetch로 보내기",
+      "start": "fetch"
+    },
+    "p8": {
+      "description": "자주 나는 오류",
+      "start": "e_json"
+    },
+    "p9": {
+      "description": "실제 상황",
+      "start": "x_flow"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

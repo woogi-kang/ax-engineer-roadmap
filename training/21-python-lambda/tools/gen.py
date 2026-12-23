@@ -357,11 +357,11 @@ FULL = 1728         # full content width
 # ---------- cover ----------
 cover([(PR, "#E6E9EF"), ("", "#E6E9EF"), ("list(map(lambda p: p + 500, prices))", "#8FD8DE"), ("# [5000, 5500, 7000]", "#9AA1AE"), ("", "#E6E9EF"),
        ("list(filter(lambda p: p >= 5000, prices))", "#E3B877"), ("# [5000, 6500]", "#9AA1AE")],
-      "함수 3<br>lambda<br>map, filter", "짧은 함수는 이름 없이 만들고<br>리스트 전체에 한 번에 쓰기",
-      "이번 챕터는 함수를 값처럼 넘겨서 리스트 전체에 한 번에 쓰는 법이에요. 19와 20에서 def로 함수를 만들었어요. 이번에는 함수를 변수에 담고 다른 함수에 넘겨요. 한 줄짜리 함수는 lambda로 이름 없이 만들어요. 값마다 함수를 쓰는 map, 조건에 맞는 값만 남기는 filter를 같이 배워요. 22의 정렬과 23의 리스트 컴프리헨션이 이 챕터를 바탕으로 해요.")
+      "람다와<br>map, filter", "짧은 함수는 이름 없이 만들고<br>리스트 전체에 한 번에 쓰기",
+      "이번 챕터는 함수를 값처럼 넘겨서 리스트 전체에 한 번에 쓰는 법이에요. 8강과 9강에서 def로 함수를 만들었어요. 이번에는 함수를 변수에 담고 다른 함수에 넘겨요. 한 줄짜리 함수는 lambda로 이름 없이 만들어요. 값마다 함수를 쓰는 map, 조건에 맞는 값만 남기는 filter를 같이 배워요. 11강의 정렬과 12강의 리스트 컴프리헨션이 이 챕터를 바탕으로 해요.")
 
 # ---------- ready ----------
-o = [sec("ready")] + head("들어가기", "20에서 이어서 basics.ipynb에 적어요", JP)
+o = [sec("ready")] + head("들어가기", "9강에서 이어서 basics.ipynb에 적어요", JP)
 STEPS = [("VS Code로 hello-uv 폴더 열기", None), ("탐색기에서 basics.ipynb 열기", None), ("오른쪽 위 커널이 .venv인지 보기", "venv-row"), ("셀에 적고 Shift+Enter로 실행", None)]
 for i, (s_, rid) in enumerate(STEPS):
     y = 220 + i * 150
@@ -369,27 +369,27 @@ for i, (s_, rid) in enumerate(STEPS):
     o.append(f'<div{idt} data-build-in="rise order {i + 1}"{DIM("rd")} style="position:absolute;left:{L}px;top:{y}px;width:980px;height:110px;display:flex;flex-direction:row;align-items:center;gap:30px">'
              + num(i + 1, JP, 48) + p(f"font-size:38px;font-weight:700;color:{INK};white-space:nowrap", e(s_)) + '</div>')
 o.append(txt(1180, 214, "앞에서 배운 것", 26, GRAY))
-for i, (a_, b_) in enumerate([("리스트, 튜플, for, append", "13"), ("딕셔너리 키로 for 돌기", "15"), ("if, 한 줄 if else", "17"), ("def, return, 괄호를 뺀 hello", "19"), ("키워드 인자 reverse=True", "20")]):
+for i, (a_, b_) in enumerate([("리스트, 튜플, for, append", "2강"), ("딕셔너리 키로 for 돌기", "4강"), ("if, 한 줄 if else", "6강"), ("def, return, 괄호를 뺀 hello", "8강")]):
     y = 266 + i * 104
     o.append(f'<div style="position:absolute;left:1180px;top:{y}px;width:644px;height:104px;display:flex;flex-direction:row;align-items:center;gap:20px;border-bottom:2px solid {LINE}">'
              + p(f"flex:1;font-size:30px;font-weight:500;color:{INK};white-space:nowrap", e(a_))
              + p(f"font-size:26px;font-weight:700;color:{JP};background:#F8EADF;border-radius:999px;padding:4px 18px", b_) + '</div>')
 o.append(caption("기억이 안 나는 줄은 오른쪽 번호의 챕터를 먼저 다시 봐요."))
-W("ready", o, "노트북을 열고 커널이 .venv인지 먼저 확인해요. 09에서 만든 hello-uv 폴더를 VS Code로 열고, 12부터 쓰던 basics.ipynb를 다시 열어요. 커널이 .venv가 아니면 셀이 실행되지 않거나 다른 파이썬으로 돌아가요. 13의 리스트와 튜플, 15의 딕셔너리, 17의 한 줄 if else, 19의 def와 return을 그대로 써요. 19에서 괄호를 빼고 hello만 적으면 함수 자체가 나왔던 장면을 기억해 두면 2파트가 쉬워요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 셀 번호는 파트마다 [1]부터 다시 셌어요.")
+W("ready", o, "노트북을 열고 커널이 .venv인지 먼저 확인해요. 터미널과 Git 10강에서 만든 hello-uv 폴더를 VS Code로 열고, 1강부터 쓰던 basics.ipynb를 다시 열어요. 커널이 .venv가 아니면 셀이 실행되지 않거나 다른 파이썬으로 돌아가요. 2강의 리스트와 튜플, 4강의 딕셔너리, 6강의 한 줄 if else, 8강의 def와 return을 그대로 써요. 8강에서 괄호를 빼고 hello만 적으면 함수 자체가 나왔던 장면을 기억해 두면 2파트가 쉬워요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 셀 번호는 파트마다 [1]부터 다시 셌어요.")
 
 # ---------- part 1 ----------
 CFS[0] = 40
-o = [sec("l-why")] + head(EB1, "가격을 바꿀 때마다 for 네 줄을 다시 적어요", K1)
+o = [sec("l-why")] + head(EB1, "가격을 바꿀 때마다 for 세 줄을 다시 적어요", K1)
 WHY = [PR, "up = []", "for p in prices:", "    up.append(p + 500)", "print(up)", "down = []", "for p in prices:", "    down.append(p - 500)", "print(down)"]
 T = 196
 WHYR = list(WHY)
 WHYR[3] = RAW + e("    up.append(") + mk("p + 500", 3) + ")"
 WHYR[7] = RAW + e("    down.append(") + mk("p - 500", 3) + ")"
 o += cell({"id": "c-why", "lines": WHYR, "n": 1, "out": ["[5000, 5500, 7000]", "[4000, 4500, 6000]"]}, L, T, 1300, sel="c-why")
-o.append(lsp(1, L, T, 1300, 9, 1, 4, K1))
-o.append(tag(tx(L, WHY[1:]), ly(T, 1) + LHf() / 2, "500원 올리는 네 줄", K1, 1, 32))
-o.append(lsp(2, L, T, 1300, 9, 5, 4, K1))
-o.append(tag(tx(L, WHY[1:]), ly(T, 5) + LHf() / 2, "500원 내리는 네 줄", K1, 2, 32))
+o.append(lsp(1, L, T, 1300, 9, 1, 3, K1))
+o.append(tag(tx(L, WHY[1:]), ly(T, 1) + LHf() / 2, "500원 올리는 세 줄", K1, 1, 32))
+o.append(lsp(2, L, T, 1300, 9, 5, 3, K1))
+o.append(tag(tx(L, WHY[1:]), ly(T, 5) + LHf() / 2, "500원 내리는 세 줄", K1, 2, 32))
 o.append(lspot_off(3))
 o.append(tag(tx(L, WHY[1:]), ly(T, 3), "다른 건 여기뿐", OR, 3, 30))
 o.append(tag(tx(L, WHY[1:]), ly(T, 7), "다른 건 여기뿐", OR, 3, 30))
@@ -398,7 +398,7 @@ o.append(f'<div data-build-in="rise order 4" style="position:absolute;left:1030p
          + p(f"font-size:26px;font-weight:700;color:{K3}", "이번 챕터에서 배우면 한 줄이에요")
          + p(f"font-family:{MONO};font-size:28px;font-weight:700;color:{INK};white-space:pre", e(SAT)) + '</div>')
 o.append(caption("두 덩어리에서 다른 건 한 줄뿐이에요."))
-W("l-why", o, "같은 틀을 두 번 적었는데 다른 건 한 줄뿐이에요. 13의 가격 리스트로 모든 가격을 500원 올리고, 다시 500원 내려 봐요. 빈 리스트를 만들고, for로 돌고, append로 담는 네 줄이 두 번 나와요. 두 덩어리에서 달라진 건 p + 500과 p - 500이에요. 값마다 같은 일을 해서 새 리스트를 만드는 틀은 앞으로도 자주 나와요. 오른쪽 아래 한 줄이 이번 챕터에서 배울 모양이에요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p1", "왜 필요한가"))
+W("l-why", o, "같은 틀을 두 번 적었는데 다른 건 한 줄뿐이에요. 2강의 가격 리스트로 모든 가격을 500원 올리고, 다시 500원 내려 봐요. 빈 리스트를 만들고, for로 돌고, append로 담는 세 줄이 두 번 나와요. 두 덩어리에서 달라진 건 p + 500과 p - 500이에요. 값마다 같은 일을 해서 새 리스트를 만드는 틀은 앞으로도 자주 나와요. 오른쪽 아래 한 줄이 이번 챕터에서 배울 모양이에요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p1", "왜 필요한가"))
 
 o = [sec("l-big")] + head(EB1, "map은 하나씩 바꾸고, filter는 골라내요", K1)
 o.append(txt(L, 196, "map(함수, 리스트)", 36, K3, mono_=True))
@@ -426,7 +426,7 @@ for (k0, k1, y, col, lab, od) in [(9, 25, 572, K2, "x를 받아 x + 10을 돌려
     o.append(bracket(od, ax(k0), ax(k1), y, col))
     o.append(txt(ax(k0), y + 10, e(lab), 30, col, attrs=f' data-build-in="fade order {od}"' + DELAY(250)))
 o.append(caption("함수와 리스트를 map에 넘기면, 값마다 함수를 써서 결과를 모아 줘요."))
-W("l-min", o, "lambda로 함수를 만들고, map이 값마다 쓰고, list가 모아요. numbers의 값 1, 2, 3에 10씩 더해요. lambda x: x + 10은 x를 받아 x + 10을 돌려주는 함수예요. 2파트에서 자세히 봐요. map은 이 함수를 numbers의 값마다 써요. 1을 넣으면 11, 2를 넣으면 12, 3을 넣으면 13이 나와요. 마지막으로 list로 감싸서 [11, 12, 13] 리스트로 모아요. list가 왜 필요한지는 3파트에서 봐요. 앞 장의 for 네 줄이 한 줄이 됐어요." + REAL)
+W("l-min", o, "lambda로 함수를 만들고, map이 값마다 쓰고, list가 모아요. numbers의 값 1, 2, 3에 10씩 더해요. lambda x: x + 10은 x를 받아 x + 10을 돌려주는 함수예요. 2파트에서 자세히 봐요. map은 이 함수를 numbers의 값마다 써요. 1을 넣으면 11, 2를 넣으면 12, 3을 넣으면 13이 나와요. 마지막으로 list로 감싸서 [11, 12, 13] 리스트로 모아요. list가 왜 필요한지는 3파트에서 봐요. 4쪽의 for 세 줄이 한 줄이 됐어요." + REAL)
 
 # ---------- part 2 ----------
 CFS[0] = 40
@@ -448,7 +448,7 @@ o.append(f'<div id="fnbox" style="position:absolute;left:1180px;top:370px;width:
 o.append(txt(1180, 620, "같은 함수에 이름이 하나 더 생겨요", 30, K2, attrs=' data-build-in="fade order 3"'))
 o.append(pulse(3, "fnbox"))
 o.append(caption("괄호를 빼면 함수를 실행하지 않고 값처럼 다룰 수 있어요."))
-W("v-value", o, "괄호 없이 적은 함수 이름은 함수 그 자체라서 변수에 담을 수 있어요. 19에서 괄호를 빼고 hello만 적었더니 함수 자체가 나왔어요. 함수도 숫자나 리스트처럼 하나의 값이에요. 그래서 plus = add10처럼 다른 변수에 담을 수 있어요. 괄호가 없으니 add10을 실행하지 않고 함수 그대로 담아요. 이제 plus와 add10은 같은 함수를 가리켜서 plus(5)도 15예요. print(add10)의 0x로 시작하는 숫자는 함수가 저장된 메모리 위치라서 화면마다 달라요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p2", "함수를 값처럼, lambda"))
+W("v-value", o, "괄호 없이 적은 함수 이름은 함수 그 자체라서 변수에 담을 수 있어요. 8강에서 괄호를 빼고 hello만 적었더니 함수 자체가 나왔어요. 함수도 숫자나 리스트처럼 하나의 값이에요. 그래서 plus = add10처럼 다른 변수에 담을 수 있어요. 괄호가 없으니 add10을 실행하지 않고 함수 그대로 담아요. 이제 plus와 add10은 같은 함수를 가리켜서 plus(5)도 15예요. print(add10)의 0x로 시작하는 숫자는 함수가 저장된 메모리 위치라서 화면마다 달라요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p2", "함수를 값처럼, lambda"))
 
 CFS[0] = 38
 o = [sec("v-pass")] + head(EB2, "함수를 다른 함수에 넘길 수 있어요", K2)
@@ -475,7 +475,7 @@ o = [sec("d-side")] + head(EB2, "lambda는 한 줄로 만드는 이름 없는 �
 LB, LX, LC, LV = "#9DBDEB", "#8FD8DE", "#F2A0A0", "#B8E8BE"
 WH = "#E6E9EF"
 sp = lambda t, c, sid=None, at="": (f'<span{" id=" + chr(34) + sid + chr(34) if sid else ""}{at} style="display:inline-block;white-space:pre;color:{c}">{e(t)}</span>')
-o.append(txt(L, 196, "19의 def", 26, GRAY))
+o.append(txt(L, 196, "8강의 def", 26, GRAY))
 DEFBOX = f"position:absolute;left:{L}px;top:240px;width:760px;height:170px;border-radius:22px;padding:24px 40px;display:flex;flex-direction:column;justify-content:center;gap:4px"
 DEFF = f"font-family:{MONO};font-size:38px;font-weight:700;line-height:1.45;white-space:pre"
 o.append(f'<div style="{DEFBOX};background:#252B36">'
@@ -501,7 +501,7 @@ for i, (k0, k1, code, d_, c_, lx) in enumerate(PIECES):
     o.append(f'<div data-build-in="fade order {od}" style="position:absolute;left:{lx}px;top:752px;width:400px;display:flex;flex-direction:column;gap:6px">'
              + p(f"font-family:{MONO};font-size:34px;font-weight:700;color:{c_}", e(code)) + p(f"font-size:28px;font-weight:700;color:{INK};white-space:nowrap", e(d_)) + '</div>')
 o.append(caption("이름, 괄호, return을 빼고 매개변수와 돌려줄 값만 남긴 모양이에요."))
-W("d-side", o, "lambda는 def에서 이름, 괄호, return을 빼고 매개변수와 돌려줄 값만 남긴 함수예요. 위는 19에서 배운 def 함수예요. 아래 lambda도 같은 일을 하는 함수예요. def의 x와 x + 10이 그대로 lambda로 옮겨 가요. lambda는 def처럼 함수를 만든다는 표시예요. 그 뒤 x가 매개변수인데 괄호 없이 적어요. 콜론 뒤에는 돌려줄 값을 적어요. return을 쓰지 않아도 이 값이 돌아가요. 함수 이름 자리가 없어서 이름 없는 함수라고 불러요. 몸통에는 값 하나만 적을 수 있어요.")
+W("d-side", o, "lambda는 def에서 이름, 괄호, return을 빼고 매개변수와 돌려줄 값만 남긴 함수예요. 위는 8강에서 배운 def 함수예요. 아래 lambda도 같은 일을 하는 함수예요. def의 x와 x + 10이 그대로 lambda로 옮겨 가요. lambda는 def처럼 함수를 만든다는 표시예요. 그 뒤 x가 매개변수인데 괄호 없이 적어요. 콜론 뒤에는 돌려줄 값을 적어요. return을 쓰지 않아도 이 값이 돌아가요. 함수 이름 자리가 없어서 이름 없는 함수라고 불러요. 몸통에는 값 하나만 적을 수 있어요.")
 
 CFS[0] = 38
 o = [sec("d-call")] + head(EB2, "lambda는 다른 함수에 바로 넘길 때 써요", K2)
@@ -529,16 +529,16 @@ o += cell({"id": "c-d3", "lines": DM, "n": 5, "out": ["9000", "비쌈 보통"]},
 o.append(uline(1, L, DM[0], 18, 28, ly(T, 0), K2))
 o.append(tag(tx(L, DM), ly(T, 0), "쉼표로 둘", K2, 1, 30))
 o.append(uline(2, L, DM[2], 18, len(DM[2]), ly(T, 2), K2))
-o.append(tag(tx(L, DM), ly(T, 2), "17의 한 줄 if else", K2, 2, 30))
+o.append(tag(tx(L, DM), ly(T, 2), "6강의 한 줄 if else", K2, 2, 30))
 TR = [("이름", "있어요", "없어요"), ("몸통", "여러 줄", "값 하나"), ("return", "적어요", "안 적어요"), ("언제", "여러 번 부를 함수", "다른 함수에 바로 넘길 때")]
 o += rows_plain(L, 540, FULL, ["", "def", "lambda"], TR, [240, 640, 760], 3, 80, 32, ids=["dm-r0", "dm-r1", "dm-r2", "dm-r3"])
 o.append(blur(4, "dm-r1"))
 o.append(blur_off(5))
-W("d-more", o, "lambda도 매개변수를 여러 개 받고, 값 하나로 계산되는 한 줄 if else를 쓸 수 있어요. price_of는 가격과 잔 수를 쉼표로 받아 곱한 값을 돌려줘요. 콜론 뒤에는 값 하나만 올 수 있어서 17의 if 문은 못 넣어요. 대신 17에서 배운 한 줄 if else는 값 하나로 계산되니까 쓸 수 있어요. 아래 표에 def와 lambda를 나란히 정리했어요. 가장 큰 차이는 몸통이에요. def는 여러 줄, lambda는 값 하나예요. 여러 번 부를 함수는 def, 다른 함수에 바로 넘길 짧은 함수는 lambda로 만들어요." + REAL)
+W("d-more", o, "lambda도 매개변수를 여러 개 받고, 값 하나로 계산되는 한 줄 if else를 쓸 수 있어요. price_of는 가격과 잔 수를 쉼표로 받아 곱한 값을 돌려줘요. 콜론 뒤에는 값 하나만 올 수 있어서 6강의 if 문은 못 넣어요. 대신 6강에서 배운 한 줄 if else는 값 하나로 계산되니까 쓸 수 있어요. 아래 표에 def와 lambda를 나란히 정리했어요. 가장 큰 차이는 몸통이에요. def는 여러 줄, lambda는 값 하나예요. 여러 번 부를 함수는 def, 다른 함수에 바로 넘길 짧은 함수는 lambda로 만들어요." + REAL)
 
 # ---------- part 3 ----------
 CFS[0] = 32
-o = [sec("m-three")] + head(EB3, "for 네 줄이 map 한 줄이 돼요", K3)
+o = [sec("m-three")] + head(EB3, "for 세 줄이 map 한 줄이 돼요", K3)
 MT = [PR, "", "def add500(p):", "    return p + 500", "", "print(list(map(add500, prices)))", "print(list(map(lambda p: p + 500, prices)))", "print(prices)"]
 T = 196
 o += cell({"id": "c-m1", "lines": MT, "n": 1, "out": ["[5000, 5500, 7000]", "[5000, 5500, 7000]", "[4500, 5000, 6500]"]}, L, T, FULL, sel="c-m1")
@@ -555,7 +555,7 @@ o.append(f'<div data-build-in="rise order 4" style="position:absolute;left:1180p
          + p(f"font-size:26px;font-weight:700;color:{GRAY};margin-bottom:6px", "1파트의 for도 같은 결과예요")
          + "".join(p(f"font-family:{MONO};font-size:30px;font-weight:700;line-height:1.45;color:{INK};white-space:pre", e(l)) for l in FOR3) + '</div>')
 o.append(caption("map(함수, 리스트)는 for와 append로 새 리스트를 만드는 일을 한 줄로 줄여요."))
-W("m-three", o, "for와 append 네 줄, def 넘기기, lambda 넘기기 모두 같은 결과예요. 결과는 셋 다 [5000, 5500, 7000]이에요. def로 넘길 때는 add500에 괄호를 붙이지 않아요. 2파트에서 본 것처럼 함수를 넘기는 거라서예요. map은 새 결과를 만들고 prices는 그대로 둬요. 13의 sorted가 원본을 두고 새 리스트를 준 것과 같아요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p3", "map"))
+W("m-three", o, "for와 append 세 줄, def 넘기기, lambda 넘기기 모두 같은 결과예요. 결과는 셋 다 [5000, 5500, 7000]이에요. def로 넘길 때는 add500에 괄호를 붙이지 않아요. 2파트에서 본 것처럼 함수를 넘기는 거라서예요. map은 새 결과를 만들고 prices는 그대로 둬요. 2강의 sorted가 원본을 두고 새 리스트를 준 것과 같아요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p3", "map"))
 
 o = [sec("m-pic")] + head(EB3, "map은 값을 하나씩 함수에 넣어요", K3)
 pp, yb = pipe2("mp", L, 230, ["4500", "5000", "6500"], "lambda p: p + 500", ["5000", "5500", "7000"], K3, K3BG, [1, 2, 3], w=280, h=140, fs=40, band_h=120)
@@ -573,7 +573,7 @@ o.append(vtext(3, "mp-p", "6500"))
 o.append(vtext(3, "mp-r", "7000"))
 o.append(txt(L, yb + 30, "넣은 순서대로 3개가 나와요", 30, K3, attrs=' data-build-in="fade order 4"'))
 o.append(caption("map이 리스트의 값을 차례로 lambda의 p에 넣고, 돌려받은 값을 모아요."))
-W("m-pic", o, "map은 리스트의 값을 하나씩 lambda의 p 칸에 넣고, 돌려받은 값을 순서대로 모아요. 첫 값 4500이 p 칸에 들어가서 5000이 돌아와요. 다음 5000이 들어가 5500, 6500이 들어가 7000이 돌아와요. 그래서 결과는 원래 순서 그대로이고 개수도 같아요. lambda의 p는 13에서 for p in prices:라고 적었을 때 p와 같은 역할이에요.")
+W("m-pic", o, "map은 리스트의 값을 하나씩 lambda의 p 칸에 넣고, 돌려받은 값을 순서대로 모아요. 첫 값 4500이 p 칸에 들어가서 5000이 돌아와요. 다음 5000이 들어가 5500, 6500이 들어가 7000이 돌아와요. 그래서 결과는 원래 순서 그대로이고 개수도 같아요. lambda의 p는 2강에서 for p in prices:라고 적었을 때 p와 같은 역할이에요.")
 
 CFS[0] = 34
 o = [sec("m-obj")] + head(EB3, "map만 찍으면 &lt;map object&gt;가 나와요", K3)
@@ -601,7 +601,7 @@ for od, (li, k0, k1, lab, col) in enumerate([(0, 15, 18, "str: 숫자를 글자�
     o.append(uline(od, L, MB[li], k0, k1, ly(T, li), col))
     o.append(tag(TX_, ly(T, li), lab, col, od, 28))
 o.append(caption("str, int, len처럼 이미 있는 함수로 되는 일은 lambda 없이 이름만 넘겨요."))
-W("m-builtin", o, "str, int, len처럼 이미 있는 함수는 lambda 없이 괄호 뺀 이름만 map에 넘겨요. 12에서 배운 str, int와 13의 len도 함수라서 이름만 넘기면 돼요. map(str, prices)는 가격마다 str을 써서 글자 리스트를 만들어요. 13의 join은 글자만 이을 수 있어서 숫자 리스트를 넣으면 오류가 나요. map(str, prices)를 넘기면 쉼표로 이은 한 줄이 돼요. int는 반대로 글자를 숫자로 바꾸고, len은 값마다 길이를 재요." + REAL)
+W("m-builtin", o, "str, int, len처럼 이미 있는 함수는 lambda 없이 괄호 뺀 이름만 map에 넘겨요. 1강에서 배운 str, int와 2강의 len도 함수라서 이름만 넘기면 돼요. map(str, prices)는 가격마다 str을 써서 글자 리스트를 만들어요. 2강의 join은 글자만 이을 수 있어서 숫자 리스트를 넣으면 오류가 나요. map(str, prices)를 넘기면 쉼표로 이은 한 줄이 돼요. int는 반대로 글자를 숫자로 바꾸고, len은 값마다 길이를 재요." + REAL)
 
 # ---------- part 4 ----------
 CFS[0] = 40
@@ -610,13 +610,13 @@ FF = ["prices = [4500, 5000, 6500, 3000]", "big = []", "for p in prices:", "    
 T = 196
 o += cell({"id": "c-f1", "lines": FF, "n": 1, "out": ["[5000, 6500]", "[5000, 6500]"]}, L, T, FULL, sel="c-f1")
 o.append(lsp(1, L, T, FULL, 7, 1, 4, K4))
-o.append(tag(tx(L, FF[1:6]), ly(T, 3), "17에서 for 안의 if로 골라 담기", K4, 1, 30))
+o.append(tag(tx(L, FF[1:6]), ly(T, 3), "6강에서 for 안의 if로 골라 담기", K4, 1, 30))
 o.append(lsp(2, L, T, FULL, 7, 6, 1, GR))
 o.append(lspot_off(3))
 o.append(box(3, round(ox(L, "", 0)) - 14, round(oy(T, 7, 0) - LHf() / 2) - 6, round(tw("[5000, 6500]")) + 28, round(oy(T, 7, 1) - oy(T, 7, 0) + LHf()) + 12, GR, 5, 12))
 o.append(tag(ox(L, "[5000, 6500]", 12) + 40, (oy(T, 7, 0) + oy(T, 7, 1)) / 2, "결과가 같아요", GR, 3, 30))
 o.append(caption("for 안의 if로 골라 담는 일은 filter 한 줄로 줄여요."))
-W("f-for", o, "for 안의 if로 골라 담던 다섯 줄을 filter 한 줄로 바꿀 수 있어요. 17에서 5000원 이상인 가격만 big에 담았어요. filter의 첫째 인자는 조건 함수이고, 둘째는 리스트예요. 조건 함수가 True를 돌려준 값만 남아요. lambda p: p >= 5000은 p가 5000 이상인지 True나 False로 답해요. filter도 map처럼 결과를 꺼내 줄 준비만 하니까 list로 감싸서 봐요. 원본 prices는 그대로예요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p4", "filter"))
+W("f-for", o, "for 안의 if로 골라 담던 네 줄을 filter 한 줄로 바꿀 수 있어요. 6강에서 5000원 이상인 가격만 big에 담았어요. filter의 첫째 인자는 조건 함수이고, 둘째는 리스트예요. 조건 함수가 True를 돌려준 값만 남아요. lambda p: p >= 5000은 p가 5000 이상인지 True나 False로 답해요. filter도 map처럼 결과를 꺼내 줄 준비만 하니까 list로 감싸서 봐요. 원본 prices는 그대로예요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p4", "filter"))
 
 o = [sec("f-pic")] + head(EB4, "True를 받은 값만 아래로 내려가요", K4)
 pp, yb = pipe2("fp", L, 220, ["4500", "5000", "6500", "3000"], "lambda p: p >= 5000", ["4500", "5000", "6500", "3000"], K4, K4BG, [1, 2, 3, 4], w=210, h=130, gap=16, keep=[False, True, True, False], fs=36)
@@ -649,7 +649,7 @@ for i, (k, v) in enumerate(LK):
 o.append(f'<div data-build-in="fly order 3" data-from="lk0" style="position:absolute;left:{L}px;top:770px">{chip(RES_FD, K4, K4BG, 38)}</div>')
 o.append(txt(L + 470, 782, "키만 담긴 리스트예요. 재고 숫자는 없어요.", 30, SUB, attrs=' data-build-in="fade order 3"'))
 o.append(caption("딕셔너리를 넘기면 키로 골라서, 조건에 맞는 키만 남겨요."))
-W("f-dict", o, "filter에 딕셔너리를 넘기면 키가 하나씩 들어가고, 조건에 맞는 키만 남아요. 15에서 딕셔너리를 for로 돌면 키가 나왔던 것과 같아요. 그래서 lambda의 m은 coffee, latte 같은 메뉴 이름이고, 재고는 stock[m]으로 꺼내요. 재고가 0인 latte와 tea는 False라서 빠지고 coffee와 cake만 남았어요. 결과는 키만 담은 리스트라서 재고 숫자는 없어요. 재고까지 같이 담은 딕셔너리로 고르는 방법은 23에서 배워요." + REAL)
+W("f-dict", o, "filter에 딕셔너리를 넘기면 키가 하나씩 들어가고, 조건에 맞는 키만 남아요. 4강에서 딕셔너리를 for로 돌면 키가 나왔던 것과 같아요. 그래서 lambda의 m은 coffee, latte 같은 메뉴 이름이고, 재고는 stock[m]으로 꺼내요. 재고가 0인 latte와 tea는 False라서 빠지고 coffee와 cake만 남았어요. 결과는 키만 담은 리스트라서 재고 숫자는 없어요. 재고까지 같이 담은 딕셔너리로 고르는 방법은 12강에서 배워요." + REAL)
 
 CFS[0] = 30
 o = [sec("f-chain")] + head(EB4, "고른 다음 바꾸려면 filter 결과를 map에 넘겨요", K4)
@@ -669,7 +669,7 @@ o.append(txt(ax2(i_f), 700, "① 안쪽 filter가 먼저 골라요", 30, K4, att
 o.append(bracket(3, ax2(5), ax2(len(AN2) - 1), 780, K3))
 o.append(txt(ax2(5), 790, "② 바깥 map이 고른 값을 바꿔요", 30, K3, attrs=' data-build-in="fade order 3"'))
 o.append(caption("고르고 바꾸기를 같이 할 땐 filter로 고른 결과를 map에 넘겨요."))
-W("f-chain", o, "고른 다음 바꾸려면 filter로 고른 결과를 map에 넘겨요. 5000원 이상인 메뉴만 10% 할인해 봐요. 먼저 filter로 5000원 이상을 골라 big에 담아요. 그다음 big을 map에 넘겨서 9를 곱하고 10으로 몫 나누기해요. 마지막 줄처럼 filter를 map 안에 바로 넣어도 결과는 같아요. 다만 괄호가 겹쳐서 안쪽 filter부터 읽어야 해요. 처음에는 두 번에 나눠 쓰고 중간 결과를 찍어 보는 편이 좋아요. 같은 일을 한 줄로 더 읽기 쉽게 쓰는 방법은 23의 리스트 컴프리헨션이에요." + REAL)
+W("f-chain", o, "고른 다음 바꾸려면 filter로 고른 결과를 map에 넘겨요. 5000원 이상인 메뉴만 10% 할인해 봐요. 먼저 filter로 5000원 이상을 골라 big에 담아요. 그다음 big을 map에 넘겨서 9를 곱하고 10으로 몫 나누기해요. 마지막 줄처럼 filter를 map 안에 바로 넣어도 결과는 같아요. 다만 괄호가 겹쳐서 안쪽 filter부터 읽어야 해요. 처음에는 두 번에 나눠 쓰고 중간 결과를 찍어 보는 편이 좋아요. 같은 일을 한 줄로 더 읽기 쉽게 쓰는 방법은 12강의 리스트 컴프리헨션이에요." + REAL)
 
 # ---------- part 5 ----------
 CFS[0] = 32
@@ -725,7 +725,7 @@ o.append(tag(tx(L, TP) + 20, ly(T, 3), "map보다 먼저 x 없이 실행돼요",
 o.append(underline(2, round(ox(L, TPO, 19)), round(ox(L, TPO, len(TPO))), round(oy(T, 4, 0) + LHf() * 0.42), RED))
 o.append(fix(L, 600, "map(add10(), [1, 2, 3])", "map(add10, [1, 2, 3])", 3, 48))
 o.append(caption("함수를 넘길 땐 괄호 없이 이름만 적어요."))
-W("t-paren", o, "map에 넘길 함수에 괄호를 붙이면 map이 돌기 전에 그 자리에서 먼저 실행돼요. 습관처럼 add10()이라고 적으면 add10이 x 없이 불려요. x에 넣을 값이 없으니 19에서 본 missing 1 required positional argument 오류가 나요. 함수를 넘길 때는 괄호 없이 이름만 적어요. 괄호는 map이 값을 하나씩 넣으면서 대신 붙여 줘요." + REAL)
+W("t-paren", o, "map에 넘길 함수에 괄호를 붙이면 map이 돌기 전에 그 자리에서 먼저 실행돼요. 습관처럼 add10()이라고 적으면 add10이 x 없이 불려요. x에 넣을 값이 없으니 8강에서 본 missing 1 required positional argument 오류가 나요. 함수를 넘길 때는 괄호 없이 이름만 적어요. 괄호는 map이 값을 하나씩 넣으면서 대신 붙여 줘요." + REAL)
 
 CFS[0] = 40
 o = [sec("t-return")] + head(EB5, "lambda 안에 return을 쓰면 SyntaxError가 나요", K5)
@@ -757,7 +757,7 @@ o.append(runl(3, L, T2, 1100, 1))
 o.append(runl(4, L, T2, 1100, 3))
 o.append(runl(5, L, T2, 1100, 4))
 o.append(tag(ox(L, "비쌈 보통 쌈", 8) + 40, oy(T2, 8, 0), "결과는 같아요", GRAY, 5, 30))
-W("t-long", o, "조건이 두 개를 넘으면 lambda 대신 def로 나눠 써요. 한 줄 if else를 괄호로 겹치면 lambda 한 줄에 조건 두 개를 넣을 수 있고 결과도 맞아요. 그런데 어디까지가 어느 조건인지 읽기 어려워요. 아래 def처럼 if와 elif로 나눠 쓰면 19에서 본 모양이라 금방 읽혀요. label(5000)을 따라가면 첫 if는 False라 건너뛰고, elif에서 보통을 돌려줘요. map에는 map(label, prices)처럼 이름만 넘기면 돼요. lambda는 한 줄로 바로 읽히는 짧은 일에만 써요." + REAL)
+W("t-long", o, "한 줄 if else를 겹쳐야 하면 lambda 대신 def로 나눠 써요. 26쪽처럼 and로 잇기만 하는 조건은 lambda로 둬도 돼요. 한 줄 if else를 괄호로 겹치면 lambda 한 줄에 조건 두 개를 넣을 수 있고 결과도 맞아요. 그런데 어디까지가 어느 조건인지 읽기 어려워요. 아래 def처럼 if와 elif로 나눠 쓰면 8강에서 본 모양이라 금방 읽혀요. label(5000)을 따라가면 첫 if는 False라 건너뛰고, elif에서 보통을 돌려줘요. map에는 map(label, prices)처럼 이름만 넘기면 돼요. lambda는 한 줄로 바로 읽히는 짧은 일에만 써요." + REAL)
 
 # ---------- part 6 ----------
 CFS[0] = 32
@@ -774,7 +774,7 @@ o.append(lsp(3, L, T, FULL, 8, 7, 1, K6))
 o.append(tag(TX_, ly(T, 7), "메뉴마다 한 줄, \\n으로 이어 찍기", K6, 3, 28))
 o.append(lspot_off(4))
 o.append(caption("한 줄 계산은 lambda, 줄 만들기처럼 긴 일은 def로 만들어 map에 넘겨요."))
-W("x-raise", o, "한 줄 계산은 lambda로, 줄 만들기처럼 긴 일은 def로 만들어 map에 넘겨요. 메뉴 가격을 10% 올려 봐요. 11을 곱하고 10으로 몫 나누기하면 10% 오른 값이 돼요. 먼저 lambda로 새 가격만 리스트로 뽑았어요. 딕셔너리를 넘겨서 m에는 메뉴 이름이 들어가고, 가격은 menu[m]이에요. 원래 가격과 새 가격을 나란히 찍는 줄은 길어서 line이라는 def로 만들었어요. map(line, menu)가 메뉴마다 한 줄씩 만들고, join이 줄바꿈 \\n으로 이어서 한 번에 찍어요. 13의 칸 맞추기와 천 단위 콤마를 그대로 썼어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p6", "실습"))
+W("x-raise", o, "한 줄 계산은 lambda로, 줄 만들기처럼 긴 일은 def로 만들어 map에 넘겨요. 메뉴 가격을 10% 올려 봐요. 11을 곱하고 10으로 몫 나누기하면 10% 오른 값이 돼요. 먼저 lambda로 새 가격만 리스트로 뽑았어요. 딕셔너리를 넘겨서 m에는 메뉴 이름이 들어가고, 가격은 menu[m]이에요. 원래 가격과 새 가격을 나란히 찍는 줄은 길어서 line이라는 def로 만들었어요. map(line, menu)가 메뉴마다 한 줄씩 만들고, join이 줄바꿈 \\n으로 이어서 한 번에 찍어요. 2강의 칸 맞추기와 천 단위 콤마를 그대로 썼어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p6", "실습"))
 
 CFS[0] = 30
 o = [sec("x-soldout")] + head(EB6, "품절이 아니고 5000원 미만인 메뉴를 골라요", K6)
@@ -783,12 +783,12 @@ T = 196
 o += cell({"id": "c-x2", "lines": XS, "n": 2, "out": ["['coffee', 'cake', 'tea']", "['coffee', 'tea']"]}, L, T, FULL, sel="c-x2")
 ia = XS[3].index(" and ") + 1
 o.append(uline(1, L, XS[3], ia, ia + 3, ly(T, 3), K6))
-o.append(tag(tx(L, XS[2:]), ly(T, 3), "17의 and", K6, 1, 28))
+o.append(tag(tx(L, XS[2:]), ly(T, 3), "6강의 and", K6, 1, 28))
 o += rows_plain(L, 540, FULL, ["m", "stock[m] > 0", "menu[m] < 5000", "둘 다"], [("coffee", "True", "True", "True"), ("latte", "False", "False", "False"), ("cake", "True", "False", "False"), ("tea", "True", "True", "True")], [300, 420, 440, 300], 2, 70, 30, ids=["xs0", "xs1", "xs2", "xs3"], chips=True)
 o.append(spot(3, target="xs2", pad=8, r=12))
 o.append(spot_off(4))
 o.append(caption("조건이 두 개면 lambda 안에서 and로 이어요."))
-W("x-soldout", o, "조건이 두 개면 lambda 안에서 17의 and로 이어요. 메뉴판과 재고 딕셔너리를 같이 써요. 먼저 재고가 남은 메뉴만 골랐어요. latte가 빠졌어요. 다음에는 재고가 있고 5000원 미만인 메뉴를 골라요. 표처럼 두 조건이 모두 True인 coffee와 tea만 남아요. cake는 재고가 있지만 6500원이라 빠져요. 조건이 더 늘어나면 앞에서 본 것처럼 def로 만들어 넘겨요." + REAL)
+W("x-soldout", o, "조건이 두 개면 lambda 안에서 6강의 and로 이어요. 메뉴판과 재고 딕셔너리를 같이 써요. 먼저 재고가 남은 메뉴만 골랐어요. latte가 빠졌어요. 다음에는 재고가 있고 5000원 미만인 메뉴를 골라요. 표처럼 두 조건이 모두 True인 coffee와 tea만 남아요. cake는 재고가 있지만 6500원이라 빠져요. 조건이 더 늘어나면 앞에서 본 것처럼 def로 만들어 넘겨요." + REAL)
 
 CFS[0] = 28
 o = [sec("x-orders")] + head(EB6, "튜플로 적은 주문 기록을 고르고 꺼내요", K6)
@@ -813,7 +813,7 @@ o.append(box(1, L + 420 + 600 - 8, 702, 296, 126, K4))
 o.append(box(2, L + 420 - 8, 702, 296, 126, K3))
 o = [re.sub(r'<p( style="[^"]*">7</p>)', lambda m_: "<p" + COUNT(3, 900) + m_.group(1), x_) for x_ in o]
 o.append(caption("튜플 하나가 lambda의 o 칸에 들어가고, 번호로 칸을 꺼내요.", 900))
-W("x-orders", o, "filter와 map에는 튜플 하나씩 들어가고, 번호로 칸을 꺼내요. 13에서 배운 튜플로 주문 기록을 적었어요. 튜플 하나가 이름, 메뉴, 잔 수예요. filter에 넘기면 튜플 하나씩 o 칸에 들어가요. o[2]가 잔 수라서 2잔 이상인 주문만 골랐어요. 그 결과를 map에 넘겨 o[0], 곧 이름만 꺼냈어요. 마지막 줄은 모든 주문의 잔 수를 map으로 꺼내 sum에 바로 넘겼어요. sum은 list로 바꾸지 않아도 값을 하나씩 꺼내 더해요. 모두 7잔이에요." + REAL)
+W("x-orders", o, "filter와 map에는 튜플 하나씩 들어가고, 번호로 칸을 꺼내요. 2강에서 배운 튜플로 주문 기록을 적었어요. 튜플 하나가 이름, 메뉴, 잔 수예요. filter에 넘기면 튜플 하나씩 o 칸에 들어가요. o[2]가 잔 수라서 2잔 이상인 주문만 골랐어요. 그 결과를 map에 넘겨 o[0], 곧 이름만 꺼냈어요. 마지막 줄은 모든 주문의 잔 수를 map으로 꺼내 sum에 바로 넘겼어요. sum은 list로 바꾸지 않아도 값을 하나씩 꺼내 더해요. 모두 7잔이에요." + REAL)
 
 # ---------- wrap up ----------
 TRB = [("<map object at 0x...>가 나와요", "map 결과를 그대로 찍었어요", "list(map(...))"),
@@ -822,7 +822,7 @@ TRB = [("<map object at 0x...>가 나와요", "map 결과를 그대로 찍었어
        ("두 번째 list(m)이 []예요", "map은 한 번 꺼내면 비어요", "리스트로 담아 두기"),
        ("TypeError: add10() missing 1 required ...", "넘길 함수에 괄호를 붙였어요", "map(add10, xs)"),
        ("SyntaxError: invalid syntax", "lambda 안에 return을 적었어요", "lambda x: x + 10"),
-       ("lambda가 한눈에 안 읽혀요", "조건이 여러 개예요", "def로 만들어 넘기기")]
+       ("lambda가 한눈에 안 읽혀요", "if else를 겹쳐 적었어요", "def로 만들어 넘기기")]
 o = [sec("trouble")] + head("정리", "막히면 오류의 마지막 줄을 봐요", RED)
 o.append(f'<div style="position:absolute;left:{L}px;top:196px;width:{FULL}px;height:50px;display:flex;flex-direction:row;align-items:center;gap:30px;border-bottom:3px solid {INK}">'
          + p("width:50px;flex:none", "") + p(f"width:860px;flex:none;font-size:24px;font-weight:700;color:{GRAY}", "보이는 것") + p(f"width:400px;flex:none;font-size:24px;font-weight:700;color:{GRAY}", "까닭") + p(f"flex:1;font-size:24px;font-weight:700;color:{GRAY}", "고치기") + '</div>')
@@ -833,8 +833,8 @@ for i, (q, a_, cmd) in enumerate(TRB, 1):
              + p(f"width:860px;flex:none;{'font-family:' + MONO + ';font-size:26px;' if q.isascii() else 'font-size:28px;'}font-weight:700;color:{INK};white-space:nowrap", e(q))
              + p(f"width:400px;flex:none;font-size:26px;font-weight:500;color:{SUB};white-space:nowrap", e(a_))
              + p(f"flex:1;{'font-family:' + MONO + ';font-size:26px;' if cmd.isascii() else 'font-size:27px;'}font-weight:700;color:{GR};white-space:nowrap", e(cmd)) + '</div>')
-o.append(caption("결과가 이상하면 list()로 바꿔 중간 결과를 찍어 봐요."))
-W("trouble", o, "이번 챕터에서 막히는 일은 대부분 list()로 바꿔 담으면 풀려요. 1번부터 4번은 map과 filter 결과가 리스트가 아니라서 생겨요. 5번은 함수를 넘길 때 괄호를 붙인 경우예요. 6번과 7번은 lambda에 너무 많은 걸 넣으려다 생겨요. 고르고 바꾸기를 겹쳐 쓸 때는 중간 결과를 list로 찍어 보면 어디서 틀렸는지 보여요.", ("trouble", "정리"))
+o.append(caption("결과가 이상하면 ups = list(m)처럼 담아서 찍어 보고, 그 뒤에는 ups를 써요."))
+W("trouble", o, "이번 챕터에서 막히는 일은 대부분 list()로 바꿔 담으면 풀려요. 1번부터 4번은 map과 filter 결과가 리스트가 아니라서 생겨요. 5번은 함수를 넘길 때 괄호를 붙인 경우예요. 6번과 7번은 lambda에 너무 많은 걸 넣으려다 생겨요. map(xs, f)처럼 순서를 바꿔 적으면 'function' object is not iterable이 나와요. 함수를 앞에 적어요. 고르고 바꾸기를 겹쳐 쓸 때는 big = list(filter(...))처럼 중간 결과를 변수에 담아 찍어 보면 어디서 틀렸는지 보여요. print(list(m))으로 바로 꺼내면 m이 비어서 뒤의 코드가 꺼낼 값이 없어요. 담아 둔 변수를 이어서 써요.", ("trouble", "정리"))
 
 CH = [("lambda x: x + 10", "이름 없는 한 줄 함수", K2), ("plus = add10", "괄호 없이 함수 담기", K2), ("map(f, xs)", "값마다 f를 써요", K3), ("list(map(...))", "리스트로 모으기", K3),
       ("map(str, xs)", "있는 함수는 이름만", K3), ("filter(f, xs)", "True인 값만 남겨요", K4), ("filter(f, d)", "딕셔너리는 키가 들어가요", K4), ("def label(p):", "길어지면 def로 넘기기", K6)]
@@ -846,14 +846,14 @@ for i, (k, d, c) in enumerate(CH):
              + p(f"width:420px;flex:none;font-family:{MONO};font-size:36px;font-weight:700;color:{c};white-space:pre", e(k))
              + p(f"flex:1;font-size:34px;font-weight:700;color:{INK};white-space:nowrap", e(d)) + '</div>')
 o.append(p(f"position:absolute;left:{L}px;top:820px;width:{FULL}px;font-size:38px;font-weight:700;color:{INK}", "함수를 넘길 땐 괄호 없이 이름만 적어요."))
-o.append(p(f"position:absolute;left:{L}px;top:890px;width:{FULL}px;font-size:32px;font-weight:500;color:{SUB}", "다음 챕터 22에서는 sorted, max, min의 key에 lambda를 넣어 줄 세울 기준을 정해요."))
-W("cheatsheet", o, "함수는 값이라서 담고 넘길 수 있고, 넘길 땐 괄호 없이 이름만 적어요. lambda는 이름 없이 값 하나를 돌려주는 짧은 함수예요. map은 값마다 함수를 써서 결과를 모으고, filter는 True를 받은 값만 남겨요. 결과를 리스트로 보려면 list로 감싸요. 22에서는 sorted, max, min에 lambda를 넘겨서 무엇을 기준으로 줄 세울지 정해요.")
+o.append(p(f"position:absolute;left:{L}px;top:890px;width:{FULL}px;font-size:32px;font-weight:500;color:{SUB}", "다음 11강에서는 sorted, max, min의 key에 lambda를 넣어 줄 세울 기준을 정해요."))
+W("cheatsheet", o, "함수는 값이라서 담고 넘길 수 있고, 넘길 땐 괄호 없이 이름만 적어요. lambda는 이름 없이 값 하나를 돌려주는 짧은 함수예요. map은 값마다 함수를 써서 결과를 모으고, filter는 True를 받은 값만 남겨요. 결과를 리스트로 보려면 list로 감싸요. 11강에서는 sorted, max, min에 lambda를 넘겨서 무엇을 기준으로 줄 세울지 정해요.")
 
 finish([("Lightbulb", K1, "왜 필요한가", "되풀이하는 for와 append, map과 filter 그림, 가장 짧은 map", "l-why", "l-min"),
         ("Code", K2, "함수를 값처럼, lambda", "함수 담기와 넘기기, def와 lambda 비교, 바로 넘기기", "v-value", "d-more"),
-        ("Settings", K3, "map", "for 네 줄을 한 줄로, 하나씩 넣는 그림, map object, str과 len 넘기기", "m-three", "m-builtin"),
+        ("Settings", K3, "map", "for 세 줄을 한 줄로, 하나씩 넣는 그림, map object, str과 len 넘기기", "m-three", "m-builtin"),
         ("Search", K4, "filter", "골라 담기를 한 줄로, True만 남는 그림, 딕셔너리 키, map과 이어 쓰기", "f-for", "f-chain"),
         ("Warning", K5, "오류와 함정", "번호와 len, 한 번만 꺼내지는 map, 괄호, return, 긴 lambda", "t-list", "t-long"),
         ("Star", K6, "실습", "10% 인상 가격표, 품절 아닌 메뉴, 튜플 주문 기록", "x-raise", "x-orders")],
        "여섯 파트로 나눠서 map과 filter를 3, 4파트에서 집중해서 봐요. 1파트는 for와 append를 되풀이하는 장면과 map, filter 그림이에요. 2파트는 함수를 값처럼 담고 넘기는 법과 lambda예요. 5파트는 자주 나는 오류, 6파트는 카페 실습이에요. 파트마다 새 커널에서 위에서부터 차례로 실행해요.",
-       "함수 3 (lambda, map, filter)")
+       "람다와 map, filter")

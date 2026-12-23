@@ -33,7 +33,7 @@ const SCENES = [
   { name: 'min', files: { 'index.html': page(T, `${INTRO}\n<p><a href="about.html">소개 보기</a></p>`),
                           'about.html': page('김하늘 소개', '<h1>소개</h1>\n<p>풀스택 AI/AX 엔지니어 과정에서 웹과 AI를 배우고 있어요.</p>') },
     shots: [['min-index', 'index.html'], ['min-about', 'index.html', { click: 'text=소개 보기' }]] },
-  { name: 'final', files: {},
+  { name: 'final', files: { 'index.html': fs.readFileSync(path.join(HERE, 'deck-index.html'), 'utf8') },
     shots: [['final-index', 'index.html'], ['final-contact', 'index.html#contact'], ['final-about', 'about.html'],
             ['final-about-click', 'about.html', { click: 'text=연락처' }], ['final-first', 'blog/first.html'],
             ['final-first-home', 'blog/first.html', { click: 'text=홈으로' }]] },

@@ -5,41 +5,53 @@
       "questions": [
         {
           "id": "w1",
-          "q": "이미지와 컨테이너를 붕어빵에 빗대면 어떻게 되나요?",
+          "q": "nginx 이미지 하나로 컨테이너 `web`과 `web2`를 켰어요. `web`을 끄고 지우면 어떻게 되나요?",
           "choices": [
-            "이미지는 붕어빵 틀, 컨테이너는 그 틀로 찍은 붕어빵",
-            "둘 다 붕어빵 틀",
-            "이미지는 가게, 컨테이너는 손님",
-            "이미지는 붕어빵, 컨테이너는 붕어빵 틀"
+            "`web2`도 같이 꺼져요",
+            "nginx 이미지도 같이 지워져요",
+            "`web2`와 nginx 이미지는 그대로예요"
           ],
-          "answer": 0,
-          "explain": "이미지는 Docker Hub에서 받아 두는 틀이고 받은 뒤로 바뀌지 않아요. `docker run`으로 틀에서 찍어 낸 것이 컨테이너예요. 틀 하나로 web, web2, test처럼 컨테이너를 여러 개 켤 수 있어요.",
+          "answer": 2,
+          "notes": [
+            "같은 틀로 찍어도 컨테이너는 하나하나 따로예요. `web2`는 계속 켜져 있어요.",
+            "이미지는 컨테이너를 찍는 틀이에요. 붕어빵을 버려도 틀은 남아요. 이미지를 지우는 명령은 `docker rmi`예요.",
+            ""
+          ],
+          "explain": "이미지는 붕어빵 틀, 컨테이너는 그 틀로 찍은 붕어빵이에요. 하나를 버려도 틀과 다른 붕어빵은 그대로예요.",
           "page": 5
         },
         {
           "id": "w2",
-          "q": "가상 머신과 비교했을 때 컨테이너가 가볍고 몇 초 만에 켜지는 까닭은 무엇인가요?",
+          "q": "가상 머신은 켜는 데 오래 걸리는데 컨테이너는 몇 초 만에 켜져요. 까닭은 무엇인가요?",
           "choices": [
-            "파이썬으로만 만들어서",
-            "아래 운영체제를 같이 쓰고 앱과 필요한 것만 담아서",
-            "운영체제를 하나 더 통째로 켜서",
-            "인터넷에서 실행되어서"
+            "컨테이너는 운영체제를 하나 더 켜지 않고 아래 운영체제를 같이 써요",
+            "컨테이너는 내 컴퓨터가 아니라 Docker Hub에서 돌아가요",
+            "컨테이너는 앱 화면만 담고 앱은 내 컴퓨터에 설치해 둬요"
           ],
-          "answer": 1,
+          "answer": 0,
+          "notes": [
+            "",
+            "Docker Hub는 이미지를 받는 곳이에요. 컨테이너는 내 컴퓨터에서 돌아가요.",
+            "컨테이너에는 앱과 앱에 필요한 것이 다 들어 있어요. 그래서 내 컴퓨터에 파이썬이 없어도 파이썬 컨테이너가 켜져요."
+          ],
           "explain": "가상 머신은 컴퓨터 안에 운영체제를 하나 더 통째로 켜서 무거워요. 컨테이너는 아래 운영체제를 같이 쓰고 앱과 앱에 필요한 것만 담아요.",
           "page": 7
         },
         {
           "id": "w3",
-          "q": "터미널에서 `docker pull nginx`를 치면 무슨 일이 일어나나요?",
+          "q": "처음 쓰는 컴퓨터에서 `docker pull nginx`만 쳤어요. nginx는 어디에 보이나요?",
           "choices": [
-            "nginx 컨테이너가 바로 켜져요",
-            "Docker Desktop이 Docker Hub에서 nginx 이미지를 받아 와요",
-            "GitHub에서 nginx 코드를 받아요",
-            "내 이미지를 Docker Hub에 올려요"
+            "`docker ps`에만 보여요",
+            "`docker images`에만 보여요",
+            "두 목록에 다 보여요"
           ],
           "answer": 1,
-          "explain": "`pull`은 Docker Hub에서 이미지를 받아 오는 명령이에요. 받은 이미지로 컨테이너를 켜는 일은 `docker run`이 해요.",
+          "notes": [
+            "`docker ps`는 켜진 컨테이너 목록이에요. `pull`은 이미지만 받고 컨테이너는 켜지 않아요.",
+            "",
+            "`pull` 다음에 `docker run nginx`까지 쳐야 컨테이너 목록에도 나와요."
+          ],
+          "explain": "`pull`은 Docker Hub에서 이미지를 받아 두기만 해요. 받은 이미지로 컨테이너를 켜는 일은 `docker run`이 해요.",
           "page": 6
         }
       ]
@@ -49,42 +61,53 @@
       "questions": [
         {
           "id": "i1",
-          "q": "Windows에서 Docker Desktop을 쓰기 전에 작업 관리자의 성능 > CPU 화면에서 무엇을 확인하나요?",
+          "q": "Windows 작업 관리자의 성능 > CPU에 `가상화: 사용 안 함`이 보여요. 먼저 무엇을 하나요?",
           "choices": [
-            "가상화가 사용인지",
-            "CPU 사용률이 50% 아래인지",
-            "속도가 3GHz 이상인지",
-            "코어가 8개 이상인지"
+            "Docker Desktop을 지우고 다시 설치해요",
+            "관리자 PowerShell에서 `wsl --install`을 한 번 더 쳐요",
+            "UEFI 설정에 들어가 Intel VT-x나 SVM Mode를 켜요"
           ],
-          "answer": 0,
-          "explain": "Docker Desktop은 Windows 안에 작은 리눅스를 켜요. 그러려면 CPU의 가상화 기능이 켜져 있어야 해요. 사용 안 함이면 BIOS(UEFI) 설정에서 켜요.",
+          "answer": 2,
+          "notes": [
+            "Docker Desktop은 CPU의 가상화 기능 위에서 돌아가요. 기능이 꺼져 있으면 다시 설치해도 안 켜져요.",
+            "WSL 2도 가상화가 켜져 있어야 돌아가요. 가상화부터 켜요.",
+            ""
+          ],
+          "explain": "가상화는 Windows가 아니라 UEFI 설정에서 켜요. 설정 > 시스템 > 복구의 고급 시작으로 들어가고, 켠 뒤에 작업 관리자를 다시 봐요.",
           "page": 8
         },
         {
           "id": "i2",
-          "q": "Windows에 Docker Desktop을 설치할 때 수업에서 고르는 방법은 무엇인가요?",
+          "q": "친구 Mac의 이 Mac에 관하여에는 `칩 Apple M3`, 내 Mac에는 `프로세서 2.3 GHz Intel Core i7`이 보여요. 친구가 받아 둔 `Docker.dmg`를 얻어 왔는데 내 Mac에 맞지 않아요. 까닭은 무엇인가요?",
           "choices": [
-            "가상 머신 프로그램을 따로 설치",
-            "Hyper-V",
-            "아무것도 켜지 않아요",
-            "WSL 2"
+            "칩에 따라 설치 파일이 달라요",
+            "설치 파일은 받은 사람만 열 수 있어요",
+            "Intel Mac에서는 brew로만 설치할 수 있어요"
           ],
-          "answer": 3,
-          "explain": "WSL 2는 Windows Home과 Pro 모두에서 되고 Docker Desktop이 기본으로 골라요. Hyper-V는 Pro, Enterprise, Education에만 있어서 WSL 2를 못 쓸 때만 골라요.",
-          "page": 9
+          "answer": 0,
+          "notes": [
+            "",
+            "파일에 주인이 정해져 있지 않아요. 칩만 맞으면 나눠 써도 돼요.",
+            "docker.com에도 Intel Chip용 버튼이 있어요. brew는 칩에 맞는 파일을 알아서 고르는 방법이에요."
+          ],
+          "explain": "친구가 받은 것은 Apple Silicon용이에요. 내 Mac은 Intel이라서 Download for Mac - Intel Chip을 받아야 해요.",
+          "page": 11
         },
         {
           "id": "i3",
-          "q": "설치를 마치고 `docker run hello-world`를 처음 쳤더니 `Unable to find image 'hello-world:latest' locally`가 먼저 나왔어요. 무슨 뜻인가요?",
-          "code": "~ $ docker run hello-world\nUnable to find image 'hello-world:latest' locally\nlatest: Pulling from library/hello-world\n…\nHello from Docker!",
+          "q": "`docker run hello-world`가 잘 됐어요. 같은 명령을 한 번 더 치면 `Unable to find image` 줄이 또 나오나요?",
           "choices": [
-            "인터넷이 끊겼어요",
-            "내 컴퓨터에 이미지가 없어서 Docker Hub에서 받아 와요",
-            "설치가 잘못되었어요",
-            "이름을 잘못 적었어요"
+            "나와요. `docker run`은 칠 때마다 이미지를 새로 받아요",
+            "안 나와요. 받아 둔 이미지를 써요",
+            "안 나와요. 앞에서 만든 컨테이너를 다시 켜요"
           ],
           "answer": 1,
-          "explain": "처음에는 내 컴퓨터에 이미지가 없어서 Hub에서 받아 와요. 뒤에 `Hello from Docker!`가 보이면 설치에 성공한 거예요.",
+          "notes": [
+            "`docker run`은 내 컴퓨터에 이미지가 없을 때만 받아요.",
+            "",
+            "`docker run`은 칠 때마다 새 컨테이너를 만들어요. 꺼 둔 컨테이너를 다시 켜는 명령은 `docker start`예요."
+          ],
+          "explain": "`Unable to find image … locally`는 내 컴퓨터에 이미지가 없다는 뜻이에요. 두 번째에는 이미지가 있어서 바로 `Hello from Docker!`가 나와요.",
           "page": 14
         }
       ]
@@ -94,41 +117,55 @@
       "questions": [
         {
           "id": "h1",
-          "q": "Docker Hub에서 nginx를 검색하면 비슷한 이미지가 아주 많아요. 수업에서는 어떤 이미지부터 고르나요?",
+          "q": "Docker Hub에서 mysql을 검색했더니 `mysql`에는 Docker Official Image 마크가 있고, `fastdb/mysql`에는 마크가 없는데 별이 더 많아요. 어느 것부터 고르나요?",
           "choices": [
-            "별이 가장 많은 이미지",
-            "Docker Official Image 마크가 붙은 이미지",
-            "이름이 가장 긴 이미지",
-            "마크가 없는 이미지"
+            "`mysql`. Docker가 관리하고 보안 업데이트를 해요",
+            "`fastdb/mysql`. 별이 많으면 안전한 이미지예요",
+            "`fastdb/mysql`. 이름 앞에 회사가 붙으면 Docker가 확인한 이미지예요"
           ],
-          "answer": 1,
-          "explain": "Docker Official Image는 Docker가 직접 관리하고 보안 업데이트를 꾸준히 해요. 마크가 없으면 누구나 올린 이미지라 안에 무엇이 있는지 알 수 없어요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "별은 사람들이 누른 숫자예요. 안에 무엇이 있는지 확인해 주지 않아요.",
+            "`/` 앞은 올린 곳의 이름이고 누구나 지을 수 있어요. 회사가 직접 올렸다고 확인된 이미지에는 Verified Publisher 마크가 붙어요."
+          ],
+          "explain": "이름과 별이 아니라 마크를 봐요. 공식 이미지는 이름에 `/`가 없고 Docker Official Image 마크가 붙어요.",
           "page": 18
         },
         {
           "id": "h2",
-          "q": "`python:3.12-slim`에서 `3.12-slim`은 무엇인가요?",
+          "q": "파이썬 3.13이 든 작은 이미지를 받으려고 해요. 어떻게 치나요?",
           "choices": [
-            "포트 번호",
-            "올린 회사 이름",
-            "컨테이너 이름",
-            "태그(버전)"
+            "`docker pull 3.13-slim:python`",
+            "`docker pull python-3.13:slim`",
+            "`docker pull python 3.13-slim`",
+            "`docker pull python:3.13-slim`"
           ],
           "answer": 3,
-          "explain": "이미지 이름 뒤 콜론 다음이 태그예요. 태그로 버전을 골라요. `3.12-slim`은 파이썬 3.12에서 필요 없는 것을 빼서 작게 만든 버전이에요.",
+          "notes": [
+            "순서가 바뀌었어요. 이미지 이름을 먼저, 콜론 뒤에 태그를 적어요.",
+            "이러면 이미지 이름이 `python-3.13`이 돼요. 버전은 콜론 뒤 태그에 적어요.",
+            "이름과 태그 사이는 빈칸이 아니라 콜론이에요.",
+            ""
+          ],
+          "explain": "이미지 이름, 콜론, 태그 순서로 붙여 적어요. 태그 `3.13-slim`은 파이썬 3.13에서 필요 없는 것을 뺀 작은 버전이에요.",
           "page": 19
         },
         {
           "id": "h3",
-          "q": "태그 없이 `docker pull nginx`라고만 치면 어떤 태그를 받나요?",
+          "q": "석 달 전에 `docker pull nginx`로 받아 뒀어요. 그사이 새 버전이 나왔어요. 오늘 `docker run nginx`를 치면 무엇이 켜지나요?",
           "choices": [
-            "태그가 없어서 오류가 나요",
-            "`1.0`",
-            "`stable`",
-            "`latest`"
+            "오늘 나온 새 버전",
+            "석 달 전에 받아 둔 버전",
+            "태그가 없어서 오류가 나요"
           ],
-          "answer": 3,
-          "explain": "태그를 안 쓰면 가장 최신인 `latest`를 받아요. 출력에도 `Using default tag: latest`가 나와요.",
+          "answer": 1,
+          "notes": [
+            "`docker run`은 내 컴퓨터에 `nginx:latest`가 있으면 그것을 써요. 새 버전을 받으려면 `docker pull nginx`를 다시 쳐요.",
+            "",
+            "태그를 안 쓰면 `latest`를 붙여서 찾아요. 오류는 나지 않아요."
+          ],
+          "explain": "`latest`는 태그를 안 썼을 때 붙는 기본 이름이에요. 받아 둔 `latest`가 저절로 새 버전이 되지는 않아요.",
           "page": 20
         }
       ]
@@ -138,41 +175,55 @@
       "questions": [
         {
           "id": "r1",
-          "q": "`docker run -d --name web nginx`에서 `-d`는 무엇을 하나요?",
+          "q": "`docker run --name web nginx`를 쳤더니 글이 쭉 나오고 프롬프트가 안 돌아와요. 까닭은 무엇인가요?",
           "choices": [
-            "이미지를 받아만 둬요",
-            "컨테이너를 지워요",
-            "뒤에서 켜고 프롬프트를 바로 돌려줘요",
-            "디버그 기록을 켜요"
+            "이미지를 아직 받는 중이에요",
+            "`--name`에 쓴 이름이 맞는지 물어보는 중이에요",
+            "`-d`가 없어서 nginx가 터미널을 붙잡고 있어요"
           ],
           "answer": 2,
-          "explain": "`-d`는 detach, 뒤에서 켜라는 옵션이에요. 긴 컨테이너 ID 한 줄만 찍고 프롬프트가 돌아와요. `-d` 없이 켜면 nginx가 터미널을 붙잡고 끝나지 않아요.",
+          "notes": [
+            "이미지를 받는 동안에는 `Pulling fs layer` 같은 줄이 나와요. 다 받아도 nginx는 끝나지 않아요.",
+            "`docker run`은 이름을 되묻지 않아요. 이름이 겹치면 바로 오류를 내고 끝나요.",
+            ""
+          ],
+          "explain": "nginx는 웹 서버라서 멈출 때까지 켜져 있어요. `Ctrl+C`로 멈추고, 뒤에서 켜려면 `docker run -d --name web nginx`처럼 `-d`를 붙여요.",
           "page": 23
         },
         {
           "id": "r2",
-          "q": "`docker stop web`을 친 뒤 `docker ps`에 web이 안 보여요. web은 어디에서 볼 수 있나요?",
+          "q": "우분투 컨테이너 `my-server` 안에서 `exit`를 치고 내 터미널로 나왔어요. `docker ps`에 `my-server`가 보이나요?",
           "choices": [
-            "`docker ps -a`에 Exited로 남아 있어요",
-            "지워져서 어디에도 없어요",
-            "`docker logs`에만 있어요",
-            "`docker images`"
+            "보여요. 나만 나왔고 컨테이너는 켜져 있어요",
+            "안 보여요. 꺼져서 `docker ps -a`에만 있어요",
+            "안 보여요. 지워져서 `docker ps -a`에도 없어요"
           ],
-          "answer": 0,
-          "explain": "`stop`은 끄기만 하고 지우지 않아요. `docker ps`는 켜진 것만, `docker ps -a`는 꺼진 것까지 전부 보여 줘서 web이 Exited로 남아 있어요. `docker start web`으로 같은 컨테이너를 다시 켤 수 있어요.",
-          "page": 24
+          "answer": 1,
+          "notes": [
+            "컨테이너는 안에서 켠 프로그램이 끝나면 꺼져요. `exit`가 `bash`를 끝내서 컨테이너도 꺼졌어요.",
+            "",
+            "`exit`는 끄기만 해요. 지우려면 `docker rm my-server`를 쳐야 해요."
+          ],
+          "explain": "`bash`가 끝나면 컨테이너도 꺼져요. 꺼진 컨테이너는 `docker ps -a`에 `Exited`로 남아요.",
+          "page": 32
         },
         {
           "id": "r3",
-          "q": "`-p 8080:80`에서 콜론 왼쪽 8080은 무엇인가요?",
+          "q": "`docker run -d --name blog -p 3000:80 nginx`로 켰어요. 브라우저 주소창에 무엇을 치나요?",
           "choices": [
-            "이미지 버전",
-            "컨테이너 개수",
-            "내 컴퓨터의 문 번호",
-            "컨테이너 안의 문 번호"
+            "`localhost:3000`",
+            "`localhost:80`",
+            "`localhost:3000:80`",
+            "`blog:3000`"
           ],
-          "answer": 2,
-          "explain": "콜론 왼쪽이 내 컴퓨터의 문 번호, 오른쪽이 컨테이너 안의 문 번호예요. 내 컴퓨터 8080번으로 들어온 요청이 컨테이너 80번으로 넘어가서 `localhost:8080`에서 nginx 화면이 열려요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "80은 컨테이너 안의 문이에요. 브라우저는 내 컴퓨터 쪽 문으로 들어가요.",
+            "주소에는 문 번호를 하나만 적어요. `3000:80`은 `-p` 뒤에만 써요.",
+            "`blog`는 docker 명령에서 부르는 이름이에요. 내 컴퓨터를 부르는 이름은 `localhost`예요."
+          ],
+          "explain": "콜론 왼쪽이 내 컴퓨터의 문, 오른쪽이 컨테이너 안의 문이에요. 3000번으로 들어간 요청이 컨테이너 80번으로 넘어가요.",
           "page": 29
         }
       ]
@@ -182,41 +233,53 @@
       "questions": [
         {
           "id": "e1",
-          "q": "`docker ps`를 쳤더니 `failed to connect to the docker API`가 나와요. 먼저 무엇을 하나요?",
+          "q": "아침에 노트북을 켜고 `docker ps`를 쳤더니 `failed to connect to the docker API`가 나와요. 먼저 무엇을 하나요?",
           "choices": [
-            "Docker를 지우고 다시 설치해요",
-            "포트 번호를 바꿔요",
-            "`docker rm`을 쳐요",
+            "`docker start web`으로 컨테이너를 켜요",
+            "`docker run hello-world`로 설치를 다시 확인해요",
             "Docker Desktop을 열고 Engine running을 기다려요"
           ],
-          "answer": 3,
-          "explain": "docker 명령은 Docker Desktop의 엔진에 일을 시켜요. 엔진이 꺼져 있으면 일을 받을 곳이 없어서 이 오류가 나요. 컴퓨터를 다시 켠 뒤에 자주 나요.",
+          "answer": 2,
+          "notes": [
+            "`docker start`도 엔진에 일을 시키는 명령이라 같은 오류가 나요.",
+            "엔진이 꺼져 있으면 `docker run`도 같은 오류가 나요. 설치가 잘못된 게 아니에요.",
+            ""
+          ],
+          "explain": "docker 명령은 Docker Desktop의 엔진에 일을 시켜요. 엔진이 꺼져 있으면 어떤 명령을 쳐도 이 오류가 나와요.",
           "page": 33
         },
         {
           "id": "e2",
-          "q": "켜져 있는 web을 `docker rm web`으로 지우려고 했더니 `container is running`이 나왔어요. 수업에서는 어떻게 지우나요?",
+          "q": "`docker run -d --name web2 -p 8080:80 nginx`가 `port is already allocated`로 실패했어요. 바로 이어서 `docker run -d --name web2 -p 8081:80 nginx`를 치면 어떻게 되나요?",
           "choices": [
-            "`docker rmi web`",
-            "`docker restart web`",
-            "Docker Desktop을 껐다 켜요",
-            "`docker stop web` 뒤 `docker rm web`"
+            "이름이 이미 있다는 오류가 나요",
+            "`web2`가 8081번 문으로 켜져요",
+            "`port is already allocated`가 또 나와요"
           ],
-          "answer": 3,
-          "explain": "켜진 컨테이너는 바로 못 지워요. 수업에서는 `docker stop`으로 끄고 `docker rm`으로 지우는 두 단계로 해요.",
-          "page": 34
+          "answer": 0,
+          "notes": [
+            "",
+            "실패한 `web2`가 `Created` 상태로 남아 있어요. `docker rm web2`를 먼저 쳐야 켜져요.",
+            "8081번 문은 비어 있어서 포트 오류는 안 나요. 이번에는 이름이 문제예요."
+          ],
+          "explain": "포트가 겹쳐 켜지 못해도 컨테이너는 만들어져서 이름을 차지해요. `docker rm web2`로 지운 다음 8081로 켜요.",
+          "page": 36
         },
         {
           "id": "e3",
-          "q": "web과 web2를 다 지웠는데 `docker rmi nginx`가 `container a669a15ddb87 is using its referenced image`로 막혀요. 까닭은 무엇인가요?",
+          "q": "`docker rmi python:3.12`가 `is using its referenced image`로 막혔어요. `docker ps`를 보니 켜진 컨테이너는 없어요. 다음에 무엇을 치나요?",
           "choices": [
-            "포트 8080이 쓰이고 있어서",
-            "nginx로 만든 꺼진 컨테이너가 아직 남아 있어서",
-            "nginx 이미지가 Docker Hub에 없어서",
-            "Docker Desktop이 꺼져 있어서"
+            "`docker stop python:3.12`",
+            "`docker ps -a`",
+            "`docker pull python:3.12`"
           ],
           "answer": 1,
-          "explain": "꺼진 컨테이너라도 그 이미지로 만든 것이 남아 있으면 이미지를 못 지워요. `docker ps -a`로 이름을 찾아 `docker rm`으로 지운 뒤 `rmi`를 다시 쳐요.",
+          "notes": [
+            "`stop`에는 컨테이너 이름을 적어요. `python:3.12`는 이미지 이름이고, 켜진 컨테이너도 없어요.",
+            "",
+            "이미지를 새로 받아도 막고 있는 컨테이너는 그대로 남아요."
+          ],
+          "explain": "`docker ps`는 켜진 것만 보여 줘요. `docker ps -a`로 꺼진 컨테이너를 찾아 `docker rm`으로 지운 뒤 `docker rmi`를 다시 쳐요.",
           "page": 37
         }
       ]
@@ -226,29 +289,37 @@
       "questions": [
         {
           "id": "p1",
-          "q": "같은 코드를 `python:3.11`과 `python:3.12` 이미지로 실행했어요. 어떤 결과가 나왔나요?",
-          "code": "docker run python:3.11 python -c 'menu = {\"latte\": 4500}; print(f\"라떼: {menu[\"latte\"]}원\")'\ndocker run python:3.12 python -c 'menu = {\"latte\": 4500}; print(f\"라떼: {menu[\"latte\"]}원\")'",
+          "q": "이 코드는 파이썬 3.11에서 `SyntaxError`가 나요. 3.11에서도 `라떼: 4500원`이 나오게 하려면 둘째 줄을 어떻게 고치나요?",
+          "code": "menu = {\"latte\": 4500}\nprint(f\"라떼: {menu[\"latte\"]}원\")",
           "choices": [
-            "둘 다 `라떼: 4500원`",
-            "3.11은 `라떼: 4500원`, 3.12는 `SyntaxError`",
-            "3.11은 `SyntaxError`, 3.12는 `라떼: 4500원`",
-            "둘 다 `SyntaxError`"
+            "`print(\"라떼: {menu[\"latte\"]}원\")`",
+            "`print(f\"라떼: {menu[latte]}원\")`",
+            "`print(f\"라떼: {menu['latte']}원\")`"
           ],
           "answer": 2,
-          "explain": "f-string 중괄호 안에서 같은 큰따옴표를 다시 쓰는 문법은 3.12부터 돼요. 파이썬을 따로 설치하지 않고도 이미지로 두 버전을 바로 비교할 수 있어요.",
+          "notes": [
+            "`f`를 빼도 큰따옴표가 `menu[`에서 닫혀서 `SyntaxError`가 나요.",
+            "따옴표가 없으면 `latte`를 변수로 찾아서 `NameError`가 나요.",
+            ""
+          ],
+          "explain": "3.11은 f-string 안에서 바깥과 같은 따옴표를 다시 쓰지 못해요. 안쪽을 작은따옴표로 바꾸면 3.11과 3.12에서 모두 돼요.",
           "page": 38
         },
         {
           "id": "p2",
-          "q": "web을 stop, rm으로 지우고 같은 명령으로 새로 켰어요. `docker logs web`에 전에 쌓인 GET 줄이 남아 있나요?",
+          "q": "`web`에 GET 기록이 4줄 쌓였어요. `docker restart web`을 친 뒤 `docker logs web`을 보면 그 4줄이 있나요?",
           "choices": [
-            "네, 4줄 그대로 남아 있어요",
-            "아니요, 컨테이너를 지우면 안에 쌓인 기록도 같이 사라져요",
-            "Docker Hub에 올라가 있어요",
-            "이미지에 저장되어서 남아요"
+            "있어요. 같은 컨테이너를 껐다 켰어요",
+            "없어요. 컨테이너가 꺼질 때 기록도 지워져요",
+            "있어요. 기록은 nginx 이미지에 저장돼요"
           ],
-          "answer": 1,
-          "explain": "컨테이너 안에 쌓인 것은 컨테이너를 지우면 같이 사라져요. 그래서 남겨야 하는 데이터는 컨테이너 밖에 두고, 그 방법인 볼륨을 30에서 배워요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "꺼지기만 한 컨테이너에는 기록이 남아요. 기록은 `docker rm`으로 지울 때 같이 사라져요.",
+            "이미지는 받은 뒤로 바뀌지 않아요. 기록은 컨테이너에 쌓여요."
+          ],
+          "explain": "`restart`는 같은 컨테이너를 껐다 켜서 기록이 남아요. `docker rm`으로 지우고 새로 만들면 새 컨테이너라서 앞의 4줄이 없어요.",
           "page": 39
         }
       ]

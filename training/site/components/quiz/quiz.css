@@ -41,6 +41,8 @@
 .qz-fb > b { font-size: var(--fs-ui); }
 .qz-fb.ok > b { color: var(--ok); }
 .qz-fb.no > b { color: var(--err); }
+.qz-fb .qz-why { color: var(--ink); }
+.qz-why > span:first-child { margin-right: 4px; font-weight: var(--fw-semibold); }
 .qz-fb p { margin: 4px 0 0; color: var(--sub); font-size: var(--fs-ui); line-height: 1.65; overflow-wrap: anywhere; }
 
 .qz-nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 16px; }

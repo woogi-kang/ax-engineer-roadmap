@@ -1,0 +1,23 @@
+{
+  "action_requests": [
+    {
+      "name": "place_order",
+      "args": {
+        "menu": "라떼",
+        "qty": 2
+      },
+      "description": "Tool execution requires approval\n\nTool: place_order\nArgs: {'menu': '라떼', 'qty': 2}"
+    }
+  ],
+  "review_configs": [
+    {
+      "action_name": "place_order",
+      "allowed_decisions": [
+        "approve",
+        "edit",
+        "reject",
+        "respond"
+      ]
+    }
+  ]
+}

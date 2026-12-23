@@ -94,9 +94,32 @@ function referencesPendingLocalWorkflow(result) {
     return false;
   }
 }
+// 아직 운영 사이트에 배포되지 않은 새 강의·번외·미니 프로젝트 주소(사이트가 화면을 만드는 curriculum.json 목록에 있고 파일도 있음)
+const curriculum = JSON.parse(fs.readFileSync(path.join(root, "training", "curriculum.json"), "utf8"));
+const lessonSections = {
+  chapters: { listed: curriculum.chapters, folder: ["training"] },
+  extras: { listed: curriculum.extras, folder: ["training", "extras"] },
+  "lectures/projects": { listed: curriculum.projects, folder: ["training", "projects"] },
+};
+function referencesPendingLesson(result) {
+  try {
+    const { hostname, pathname } = new URL(result.url);
+    if (hostname !== "axroadmap.com") return false;
+    const match = pathname.match(/^\/(ax|chapters|extras|lectures\/projects)\/([a-z0-9-]+)\/?$/);
+    if (!match) return false;
+    const [, section, name] = match;
+    if (section === "ax") return fs.existsSync(path.join(root, "training", "site", "content", "ax", `${name}.md`));
+    const { listed, folder } = lessonSections[section];
+    return listed.some(({ dir }) => dir === name) && fs.existsSync(path.join(root, ...folder, name, "README.md"));
+  } catch {
+    return false;
+  }
+}
 const allowPendingLocalWorkflow =
   process.env.GITHUB_ACTIONS !== "true" || process.env.GITHUB_EVENT_NAME === "pull_request";
-const pending = allowPendingLocalWorkflow ? broken.filter(referencesPendingLocalWorkflow) : [];
+const pending = allowPendingLocalWorkflow
+  ? broken.filter((result) => referencesPendingLocalWorkflow(result) || referencesPendingLesson(result))
+  : [];
 const fatalBroken = broken.filter((result) => !pending.includes(result));
 const blocked = results.filter(
   (result) =>
@@ -112,7 +135,7 @@ for (const result of fatalBroken) {
   for (const file of references.get(result.url) ?? []) console.error(`  - ${file}`);
 }
 for (const result of pending) {
-  console.warn(`PENDING ${result.status} ${result.url} (로컬 workflow가 아직 기본 브랜치에 없음)`);
+  console.warn(`PENDING ${result.status} ${result.url} (이 브랜치에만 있는 workflow나 강의·번외·프로젝트라 아직 운영 주소에 없음)`);
 }
 for (const result of blocked) {
   console.warn(

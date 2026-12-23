@@ -1,12 +1,12 @@
-# 17 · 제어문 1 (조건문 if)
+# 파이썬 프로그래밍 6강 · 조건문 (if)
 
-> 지금까지 셀은 적은 줄을 위에서부터 모두 실행했어요. 이번에는 `if`로 조건에 따라 실행할 줄을 골라요. 12의 비교와 `and`, `or`, `not`, 14의 `in`을 조건으로 쓰고, 13의 `for` 안에 `if`를 넣어 골라 담아요. 15, 16에서 "참고, 읽기만"으로 둔 코드도 이번에 직접 쳐요. 같은 카페 예제를 18까지 이어서 써요.
+> 지금까지 셀은 적은 줄을 위에서부터 모두 실행했어요. 이번에는 `if`로 조건에 따라 실행할 줄을 골라요. 1강의 비교와 `and`, `or`, `not`, 3강의 `in`을 조건으로 쓰고, 2강의 `for` 안에 `if`를 넣어 골라 담아요. 4, 5강에서 "참고, 읽기만"으로 둔 코드도 이번에 직접 쳐요. 같은 카페 예제를 7강까지 이어서 써요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/17-python-if/python-if-slides.html) · [PDF 받기](https://axroadmap.com/decks/17-python-if/python-if-slides.pdf) | [16 · 파이썬 기초 5 (집합)](../16-python-sets) | [18 · 제어문 2 (반복 제어 while, break)](../18-python-while) |
+| [브라우저로 열기](https://axroadmap.com/decks/17-python-if/python-if-slides.html) · [PDF 받기](https://axroadmap.com/decks/17-python-if/python-if-slides.pdf) | [파이썬 프로그래밍 5강 · 집합](../16-python-sets) | [파이썬 프로그래밍 7강 · 반복문 (while, break)](../18-python-while) |
 
 <!-- /curriculum:top -->
 
@@ -20,21 +20,21 @@
 - `and`, `or`, `not`, `not in`, `9 <= hour < 18`로 조건을 합쳐요.
 - `0`, `""`, `[]`, `{}`, `set()`, `None`은 False로 친다는 걸 `bool()`로 확인해요.
 - `for` 안에 `if`를 넣어 조건에 맞는 값을 골라 담고 세요.
-- 한 줄 `값1 if 조건 else 값2`, 15의 `get`, 16의 `discard`를 원래 `if` 코드와 나란히 읽어요.
+- 한 줄 `값1 if 조건 else 값2`, 4강의 `get`, 5강의 `discard`를 원래 `if` 코드와 나란히 읽어요.
 - `=`와 `==`, 콜론, 들여쓰기, `or` 함정, 글자와 숫자 비교 오류를 고쳐요.
 
 ## 시작하기 전에
 
-12~16에서 쓰던 `hello-uv`의 `basics.ipynb`와 그때 배운 내용을 그대로 써요.
+1~5강에서 쓰던 `hello-uv`의 `basics.ipynb`와 그때 배운 내용을 그대로 써요.
 
 | 할 일 | 슬라이드 |
 | --- | :---: |
-| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 09 · 25–27쪽 |
-| 비교 `==` `>=`, `and` `or` `not`, `int()` | 12 · 3파트 |
-| 리스트, `for`, f-string과 칸 맞추기 | 13 |
-| `in`과 `not in` | 14 |
-| 딕셔너리 `menu`, `get`, `items()` | 15 |
-| 집합, `discard` | 16 |
+| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 터미널과 Git 10강 · 25–27쪽 |
+| 비교 `==` `>=`, `and` `or` `not`, `int()` | 1강 · 2, 4파트 |
+| 리스트, `for`, f-string과 칸 맞추기 | 2강 |
+| `in`과 `not in` | 3강 |
+| 딕셔너리 `menu`, `get`, `items()` | 4강 |
+| 집합, `discard` | 5강 |
 
 ## 구성
 
@@ -43,8 +43,8 @@
 | 들어가기 | 1–3 | 표지, 오늘의 순서, `basics.ipynb` 다시 열기 |
 | 1. 참과 거짓으로 길 고르기 | 4–7 | 메뉴판에 없는 주문에서 나는 `KeyError`(왜 필요한가), 갈림길 그림(큰 그림), 가장 짧은 `if`와 콜론, 들여쓰기, 조건은 True나 False가 나오는 식 |
 | 2. if, else, elif | 8–13 | False면 건너뛰기, 들여쓴 줄까지가 if, `else`, `elif`와 할인율, 조건 순서를 바꾸면 달라지는 결과, `if` 여러 개와 `elif` 비교 |
-| 3. 조건 합치기 | 14–20 | 12의 놀이기구 조건을 `and`로, if 안의 if를 `and`로 줄이기, `or`, `not`과 `not in`, 범위 `9 <= hour < 18`, 비어 있으면 False(`bool()`), `if orders:`와 `if len(orders) > 0:` |
-| 4. for와 함께, 줄여 쓰기 | 21–26 | for 안의 if로 골라 담기, 조건에 맞는 것 세기와 `count`, `items()`에서 찾기, 한 줄 `if else`, 15의 `get` 풀어 읽기, 16의 `discard`와 중복 없애기 긴 코드 직접 치기 |
+| 3. 조건 합치기 | 14–20 | 1강의 놀이기구 조건을 `and`로, if 안의 if를 `and`로 줄이기, `or`, `not`과 `not in`, 범위 `9 <= hour < 18`, 비어 있으면 False(`bool()`), `if orders:`와 `if len(orders) > 0:` |
+| 4. for와 함께, 줄여 쓰기 | 21–26 | for 안의 if로 골라 담기, 조건에 맞는 것 세기와 `count`, `items()`에서 찾기, 한 줄 `if else`, 4강의 `get` 풀어 읽기, 5강의 `discard`와 중복 없애기 긴 코드 직접 치기 |
 | 5. 자주 나는 오류 | 27–30 | `=`와 `==`(`SyntaxError`), 콜론과 들여쓰기(`IndentationError`), `or "latte"` 함정, `"4500" >= 4000`(`TypeError`) |
 | 6. 실습 | 31–34 | 장바구니 금액별 할인, 점수로 등급 매기기, 메뉴판에 없는 주문 빼고 계산하기, 어떤 모양을 쓸지 고르기 |
 | 정리 | 35–36 | 막힐 때, 한 장 요약 |
@@ -115,7 +115,16 @@ else:
 # 5% 할인
 ```
 
-`total`을 25000, 3000으로 바꿔 실행하면 `10% 할인`, `할인 없음`이 나와요. 두 조건의 순서를 바꾸면 25000에서도 `5% 할인`이 나와요.
+`total`을 25000, 3000으로 바꿔 실행하면 `10% 할인`, `할인 없음`이 나와요. 조건 순서도 중요해요. 아래처럼 10000 조건과 그 `print`를 함께 위로 옮기면 25000에서도 `5% 할인`이 나와요.
+
+```python
+total = 25000
+if total >= 10000:
+    print("5% 할인")
+elif total >= 20000:
+    print("10% 할인")
+# 5% 할인
+```
 
 ### 2. 조건 합치기
 
@@ -199,9 +208,9 @@ if skipped:
 | 증상 | 원인과 해결 |
 | --- | --- |
 | `SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?` | `if` 뒤에 `=` 하나를 썼어요. 묻기는 `==`예요 |
-| `SyntaxError: expected ':'` | `if`, `elif`, `else` 줄 끝에 콜론이 없어요 |
+| `SyntaxError: expected ':'` | `if`, `elif`, `else` 줄 끝에 콜론이 없어요. 콜론이 있는데도 나오면 `else if 조건:`이나 `else 조건:`으로 적었는지 봐요. 조건이 더 있으면 `elif 조건:`이에요 |
 | `IndentationError: expected an indented block after 'if' statement on line 1` | `if` 다음 줄을 들여쓰지 않았어요. 4칸 들여써요 |
-| `IndentationError: unexpected indent` | 같은 `if` 안에서 칸 수가 달라요. 4칸에 맞춰요 |
+| `IndentationError: unexpected indent`, `IndentationError: unindent does not match any outer indentation level` | 같은 `if` 안에서 칸 수가 달라요. 앞은 더 들여썼을 때, 뒤는 덜 들여썼을 때 나와요. 4칸에 맞춰요 |
 | `TypeError: '>=' not supported between instances of 'str' and 'int'` | 따옴표 숫자(글자)와 숫자를 비교했어요. `int(price)`로 바꿔요 |
 | 조건이 늘 True예요 | `order == "coffee" or "latte"`처럼 `or` 뒤에 비교를 빼먹었어요. `order == "coffee" or order == "latte"` 또는 `order in ["coffee", "latte"]` |
 | 25000원인데 5% 할인이 나와요 | `elif` 순서가 바뀌었어요. 좁은 조건(큰 금액)을 위에 둬요 |
@@ -240,7 +249,7 @@ node ../tools/export.js slides python-if-slides.pdf
 
 코드 칸 위의 색 띠는 그 줄이 실행됐는지(초록), 건너뛰었는지(회색), 문제인지(빨강), 눈여겨볼 줄인지(파랑) 표시해요. 클릭할 때마다 하나씩 나타나요.
 
-범위는 처음 제안한 열 묶음 그대로예요. `match`, `input()`, 바다코끼리 연산자 `:=`는 다루지 않아요. 27쪽의 오류 메시지에 `:=`가 나오지만 배우지 않은 기호라 넘어가도 된다고 적었어요. 15, 16의 "참고, 읽기만" 코드는 4파트(25, 26쪽)에서 직접 치는 셀로 바꿨어요.
+범위는 처음 제안한 열 묶음 그대로예요. `match`, `input()`, 바다코끼리 연산자 `:=`는 다루지 않아요. 27쪽의 오류 메시지에 `:=`가 나오지만 배우지 않은 기호라 넘어가도 된다고 적었어요. 4, 5강의 "참고, 읽기만" 코드는 4파트(25, 26쪽)에서 직접 치는 셀로 바꿨어요.
 
 </details>
 
@@ -248,6 +257,6 @@ node ../tools/export.js slides python-if-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 16 · 파이썬 기초 5 (집합)](../16-python-sets) · [커리큘럼](../README.md) · [다음: 18 · 제어문 2 (반복 제어 while, break) →](../18-python-while)
+[← 이전: 파이썬 프로그래밍 5강 · 집합](../16-python-sets) · [커리큘럼](../README.md) · [다음: 파이썬 프로그래밍 7강 · 반복문 (while, break) →](../18-python-while)
 
 <!-- /curriculum:nav -->

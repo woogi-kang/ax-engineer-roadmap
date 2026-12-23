@@ -1,11 +1,11 @@
-"""Generates every slide of the deck "Next.js 15: URL에 상태 두기, 검색과 searchParams" (108) and slides/deck.json.
+"""Generates every slide of the deck "URL로 검색 상태 관리하기" (Next.js 15강) and slides/deck.json.
 
 Story: 90's useState search forgets the word on reload, and the address 107 hands a friend (/menu?q=라) shows all four
 menus because the page never reads it. The big picture: the address carries the state; the server page reads it with
 searchParams and draws the filtered list; the browser's MenuFilter only changes the address (router.replace). Part 2 is
 the smallest page that filters, part 3 reads it piece by piece (the three shapes of a value, the Promise, sort, q and
 sort together, the HTML that already holds the result). Part 4 builds MenuFilter (three hooks, URLSearchParams,
-router.replace and its dev log, push against replace on the back button, defaultValue, Link). Part 5 is the build table
+router.replace and its dev log, push against replace on the back button, defaultValue and following the address, Link). Part 5 is the build table
 (○ to ◐), loading.tsx first and the menus after it, getMenus still cached. Part 6 compares, part 7 shows the traps, part 8
 copies an address into a new tab and sends Hangul with curl.
 

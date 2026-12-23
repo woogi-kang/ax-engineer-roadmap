@@ -1,0 +1,9 @@
+아메리카노
+모델이 요청을 받지 못했어요: model 'qwen9:4b' not found
+
+바닐라 라떼
+모델이 요청을 받지 못했어요: model 'qwen9:4b' not found
+
+레몬 에이드
+모델이 요청을 받지 못했어요: model 'qwen9:4b' not found
+

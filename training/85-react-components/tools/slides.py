@@ -22,8 +22,8 @@ def proj_items(comps, colored=(), extra_attrs=None, show_rest=True):
 # cover
 # =====================================================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 85</p>',
-       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">컴포넌트<br>만들고 나누기</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · React 6강</p>',
+       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">컴포넌트<br>만들기</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">화면을 이름 붙은 조각으로 나눠 파일에 담고<br>import로 다시 모아 한 화면을 만들어요</p>']
 AX, AY = 1190, 230
 cov.append(f'<div{rise(2)} style="position:absolute;left:{AX}px;top:{AY}px;width:560px;height:620px;box-sizing:border-box;border-radius:20px;border:3px solid #5C6B85;background:#252C3A"></div>')
@@ -40,7 +40,7 @@ for k, (nm, c) in enumerate([("Header", "#7FA6F2"), ("MenuList", "#5BC48A"), ("F
     cov.append(p(f"position:absolute;left:{AX + 10 + k * 190}px;top:{AY + 650}px;font-family:{MONO};font-size:24px;color:#8D97AA;white-space:nowrap", f"{nm}.tsx", f' id="cov-src-{nm}"' + rise(2)))
 for k in range(3):
     cov.append(p(f"position:absolute;left:{AX + 70 + k * 150}px;top:{AY + 300}px;padding:10px 20px;border-radius:999px;background:#E79A2C;font-size:24px;font-weight:700;color:#1D2330", "담기", fade(4) + DELAY(k * 90)))
-W("cover", cov, "오늘은 React 화면을 조각으로 나눠요. 84에서 Tailwind로 꾸민 메뉴 카드가 App.tsx 한 파일에 다 들어 있어요. 이 화면을 머리말, 메뉴 목록, 꼬리말, 담기 버튼처럼 이름 붙은 조각으로 나누고, 조각마다 파일을 만들어 import로 다시 모아요. 이 조각을 컴포넌트라고 불러요. 이 덱은 수업 내용을 복습하도록 정리했어요.")
+W("cover", cov, "오늘은 React 화면을 조각으로 나눠요. 5강에서 Tailwind로 꾸민 메뉴 카드가 App.tsx 한 파일에 다 들어 있어요. 이 화면을 머리말, 메뉴 목록, 꼬리말, 담기 버튼처럼 이름 붙은 조각으로 나누고, 조각마다 파일을 만들어 import로 다시 모아요. 이 조각을 컴포넌트라고 불러요. 이 덱은 수업 내용을 복습하도록 정리했어요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
@@ -59,7 +59,7 @@ o.append(bw.html())
 for k, b in enumerate(dom("add")["button"]):
     o.append(box(2, *bw.rect(b["rect"], 6), BTN, 4, 10))
 o.append(tag(96, 960, "같은 네 줄을 세 번 붙여 넣었어요. 메뉴가 열 개면 열 번이에요", INK, 2, 30, lead=False))
-W("why", o, "84에서 만든 메뉴판이에요. App.tsx 한 파일에 제목과 카드 세 장이 들어 있어요. 이제 카드마다 담기 버튼을 하나씩 붙여요. 아메리카노 카드에 버튼을 만들고, 그 네 줄을 복사해서 라떼와 모카 카드에도 붙여 넣었어요. 화면은 잘 나와요. 그런데 왼쪽 코드를 보면 똑같은 버튼 코드가 세 번 있어요. 버튼은 아직 눌러도 아무 일이 없어요. 누르면 일하게 만드는 건 뒤에서 배워요." + SHOT + PRET, ("p1", "왜 나누나요"))
+W("why", o, "5강에서 만든 메뉴판이에요. App.tsx 한 파일에 제목과 카드 세 장이 들어 있어요. 이제 카드마다 담기 버튼을 하나씩 붙여요. 아메리카노 카드에 버튼을 만들고, 그 네 줄을 복사해서 라떼와 모카 카드에도 붙여 넣었어요. 화면은 잘 나와요. 그런데 왼쪽 코드를 보면 똑같은 버튼 코드가 세 번 있어요. 버튼은 아직 눌러도 아무 일이 없어요. 누르면 일하게 만드는 건 뒤에서 배워요." + SHOT + PRET, ("p1", "왜 나누나요"))
 
 o = [sec("miss")] + head(P1, "버튼 색을 바꾸다가 한 곳을 빠뜨렸어요")
 em = ed("miss", a=6, b=27, top=196, w=1180, fs=19)
@@ -77,7 +77,7 @@ b3 = dom("miss")["button"][2]
 o.append(ring(2, *bm.rect(b3["rect"], 4), RED, 5))
 o.append(shake(3, "miss-br"))
 o.append(tag(96, 960, "고칠 곳이 여러 군데면 하나쯤 빠뜨리기 쉬워요", INK, 3, 30, lead=False))
-W("miss", o, "담기 버튼을 초록색 둥근 버튼으로 바꿔 달라는 요청이 왔어요. 첫 번째와 두 번째 버튼의 className을 고쳤어요. 세 번째는 깜빡했어요. 오류는 하나도 안 나요. 화면을 보면 모카 카드의 버튼만 예전 갈색 네모 모양이에요. 같은 코드가 여러 군데 있으면 고칠 때마다 모두 찾아 고쳐야 하고, 하나만 빠뜨려도 이렇게 어긋나요. 74에서 HTML 두 페이지에 같은 코드를 복사해 뒀다가 한쪽만 고친 장면과 같아요." + SHOT + PRET)
+W("miss", o, "담기 버튼을 초록색 둥근 버튼으로 바꿔 달라는 요청이 왔어요. 첫 번째와 두 번째 버튼의 className을 고쳤어요. 세 번째는 깜빡했어요. 오류는 하나도 안 나요. 화면을 보면 모카 카드의 버튼만 예전 갈색 네모 모양이에요. 같은 코드가 여러 군데 있으면 고칠 때마다 모두 찾아 고쳐야 하고, 하나만 빠뜨려도 이렇게 어긋나요. 자바스크립트 8강에서 HTML 두 페이지에 같은 코드를 복사해 뒀다가 한쪽만 고친 장면과 같아요." + SHOT + PRET)
 
 # big picture: the page as named pieces
 o = [sec("big")] + head(P1, "화면을 이름 붙은 조각으로 나눠요. 이 조각이 컴포넌트예요")
@@ -113,7 +113,7 @@ for k in range(3):
     o.append(node(x, 700, 270, 84, "OrderButton", BTN, 3, fs=24) if k == 0 else p(f"position:absolute;left:{x}px;top:700px;width:270px;height:84px;box-sizing:border-box;border-radius:14px;border:4px dashed {BTN};font-family:{MONO};font-size:24px;font-weight:700;color:{BTN};line-height:76px;padding-left:24px;white-space:nowrap", "&lt;OrderButton /&gt;", rise(3)))
 o.append(tag(TX + 1000 - 560 + 180, 742 - 120, "한 번 만들고 세 번 써요", BTN, 3, 26, lead=False))
 o.append(tag(TX, 960, "컴포넌트는 화면 조각 하나를 돌려주는 함수예요", INK, 5, 30, lead=False))
-W("big", o, "왼쪽은 오늘 끝에 만들 화면이에요. 모양은 지금과 같아요. 이 화면을 이름 붙은 조각으로 나눠 봐요. 맨 위 머리말은 Header, 카드 세 장이 든 메뉴 목록은 MenuList, 아래 가게 정보는 Footer예요. 담기 버튼은 OrderButton이라는 조각 하나를 만들어 카드마다 써요. 맨 위의 App이 이 조각들을 모아 한 화면을 만들어요. React에서는 이렇게 화면 조각 하나를 맡는 것을 컴포넌트라고 불러요. 컴포넌트는 화면 조각을 돌려주는 함수예요. 버튼 모양을 고칠 때는 OrderButton 한 곳만 고치면 세 버튼이 같이 바뀌어요." + SHOT)
+W("big", o, "왼쪽은 오늘 끝에 만들 화면이에요. 카드와 버튼은 지금과 같고, 영업시간과 꼬리말만 새로 생겨요. 이 화면을 이름 붙은 조각으로 나눠 봐요. 맨 위 머리말은 Header, 카드 세 장이 든 메뉴 목록은 MenuList, 아래 가게 정보는 Footer예요. 담기 버튼은 OrderButton이라는 조각 하나를 만들어 카드마다 써요. 맨 위의 App이 이 조각들을 모아 한 화면을 만들어요. React에서는 이렇게 화면 조각 하나를 맡는 것을 컴포넌트라고 불러요. 컴포넌트는 화면 조각을 돌려주는 함수예요. 버튼 모양을 고칠 때는 OrderButton 한 곳만 고치면 세 버튼이 같이 바뀌어요." + SHOT)
 
 # smallest component, in App.tsx
 o = [sec("smallest")] + head(P1, "화면 조각을 돌려주는 함수를 만들고, 태그처럼 불러요")
@@ -131,7 +131,7 @@ for b in dom("inline")["button"]:
     o.append(box(4, *bs.rect(b["rect"], 5), GR, 4, 999))
 o.append(note(1330, bs.top + bs.h + 26, 494, "&lt;header&gt;처럼 소문자는 HTML 태그<br>&lt;OrderButton /&gt;처럼 대문자는<br>내가 만든 컴포넌트예요", SUB, 24, rise(4)))
 o.append(why("버튼 코드를 함수 하나에 두면 고칠 곳이 세 군데에서 한 군데로 줄어요.", 5))
-W("smallest", o, "가장 작은 컴포넌트를 만들어요. App 함수 위에 OrderButton이라는 함수를 하나 더 적어요. 69에서 배운 함수와 모양이 같아요. 다른 점은 return이 돌려주는 값이 화면 조각이라는 것이에요. 82에서 본 HTML처럼 생긴 코드를 JSX라고 했어요. 이 함수를 부를 때는 OrderButton()이 아니라 태그처럼 <OrderButton />이라고 적어요. 닫는 태그 없이 끝에 슬래시를 붙인 모양이에요. 이름은 꼭 대문자로 시작해요. 소문자로 시작하면 React가 header, button 같은 HTML 태그로 알아들어요. 카드 세 장에 <OrderButton />을 한 줄씩 넣으니 버튼 세 개가 모두 같은 초록 버튼으로 나와요." + SHOT + PRET)
+W("smallest", o, "가장 작은 컴포넌트를 만들어요. App 함수 위에 OrderButton이라는 함수를 하나 더 적어요. 자바스크립트 4강에서 배운 함수와 모양이 같아요. 다른 점은 return이 돌려주는 값이 화면 조각이라는 것이에요. 3강에서 본 HTML처럼 생긴 코드를 JSX라고 했어요. 이 함수를 부를 때는 OrderButton()이 아니라 태그처럼 <OrderButton />이라고 적어요. 닫는 태그 없이 끝에 슬래시를 붙인 모양이에요. 이름은 꼭 대문자로 시작해요. 소문자로 시작하면 React가 header, button 같은 HTML 태그로 알아들어요. 카드 세 장에 <OrderButton />을 한 줄씩 넣으니 버튼 세 개가 모두 같은 초록 버튼으로 나와요." + SHOT + PRET)
 
 # one place
 o = [sec("oneplace")] + head(P1, "버튼 모양은 이제 함수 한 곳에서 고쳐요")
@@ -198,11 +198,11 @@ PX = 1330
 o.append(sat_label(PX, 196, "./components/OrderButton 찾아가기", GR, rise(5)))
 xh2, ys2, _ = explorer(PX, 236, 494, [(0, "src", "open", APP), (1, "components", "open", GR), (2, "OrderButton.tsx", "tsx", BTN), (1, "App.tsx", "tsx", APP)], fs=24)
 o.append(f'<div{rise(5)}>' + xh2 + '</div>')
-o.append(note(PX, 236 + 52 + 4 * 42 + 40, 494, "./ 는 App.tsx가 있는 src 폴더예요. 56에서 본 상대 경로와 같아요.", SUB, 24, rise(5)))
+o.append(note(PX, 236 + 52 + 4 * 42 + 40, 494, "./ 는 App.tsx가 있는 src 폴더예요. HTML과 CSS 3강에서 본 상대 경로와 같아요.", SUB, 24, rise(5)))
 o.append(p(f"position:absolute;left:96px;top:{ei.top + ei.h + 26}px;width:1180px;font-size:26px;line-height:1.6;color:{INK}",
            f'<span style="color:{RC};font-weight:700">import</span> 가져와요 · <span style="color:{BTN};font-weight:700">OrderButton</span> 이 파일에서 부를 이름 · <span style="color:{GR};font-weight:700">"./components/OrderButton"</span> 파일 경로(.tsx는 빼요)', rise(1)))
 o.append(why("import 한 줄로 가져오면 버튼을 고칠 때 OrderButton.tsx 하나만 열면 돼요.", 6))
-W("import", o, "이제 App.tsx 맨 위에 import 줄을 적어요. import는 가져온다는 뜻이에요. 그 뒤 OrderButton은 이 파일에서 부를 이름이고, from 뒤 따옴표 안은 가져올 파일의 경로예요. 점 슬래시는 지금 파일인 App.tsx가 있는 src 폴더라는 뜻이에요. 거기서 components 폴더로 들어가 OrderButton 파일을 찾아요. 56에서 이미지 경로를 적던 방식과 같아요. 끝의 .tsx는 빼도 Vite가 찾아 줘요. main.tsx처럼 './App.tsx'라고 붙여 적어도 돼요. 카드 안의 <OrderButton />은 그대로 두면 돼요. 저장하면 화면은 전과 똑같아요. 코드가 파일 두 개로 나뉘었을 뿐이에요. 탐색기 그림은 VS Code를 따라 그린 그림이에요." + PRET)
+W("import", o, "이제 App.tsx 맨 위에 import 줄을 적어요. import는 가져온다는 뜻이에요. 그 뒤 OrderButton은 이 파일에서 부를 이름이고, from 뒤 따옴표 안은 가져올 파일의 경로예요. 점 슬래시는 지금 파일인 App.tsx가 있는 src 폴더라는 뜻이에요. 거기서 components 폴더로 들어가 OrderButton 파일을 찾아요. HTML과 CSS 3강에서 이미지 경로를 적던 방식과 같아요. 끝의 .tsx는 빼도 Vite가 찾아 줘요. main.tsx처럼 './App.tsx'라고 붙여 적어도 돼요. 카드 안의 <OrderButton />은 그대로 두면 돼요. 저장하면 화면은 전과 똑같아요. 코드가 파일 두 개로 나뉘었을 뿐이에요. 탐색기 그림은 VS Code를 따라 그린 그림이에요." + PRET)
 
 # split into Header, MenuList, Footer
 o = [sec("split")] + head(P2, "머리말, 메뉴 목록, 꼬리말도 같은 방법으로 떼어 내요")
@@ -222,7 +222,7 @@ o.append(outline(1, *bp.rect(D["header"][0]["rect"], 5), HDR, 3))
 o.append(outline(2, *bp.rect(D["section"][0]["rect"], 5), MNU, 3))
 o.append(outline(3, *bp.rect(D["footer"][0]["rect"], 5), FTR, 3))
 o.append(tag(96, ep.top + ep.h + 50, f"App.tsx는 {len(ep.lines)}줄이 됐어요. 화면 순서가 한눈에 보여요", APP, 4, 28, lead=False))
-W("split", o, "같은 방법으로 머리말은 Header.tsx, 카드 세 장이 든 메뉴 목록은 MenuList.tsx, 가게 정보는 Footer.tsx로 옮겨요. 파일마다 함수를 하나 만들고 export default로 내보내요. App.tsx는 맨 위에서 셋을 import하고, return 안에는 <Header />, <MenuList />, <Footer /> 세 줄만 남아요. 이제 App.tsx만 봐도 화면이 위에서부터 머리말, 메뉴 목록, 꼬리말 순서라는 걸 알 수 있어요. 오른쪽 화면은 전과 똑같아요. 새 파일의 코드는 다음 장들에서 하나씩 봐요." + SHOT + PRET)
+W("split", o, "같은 방법으로 머리말은 Header.tsx, 카드 세 장이 든 메뉴 목록은 MenuList.tsx, 가게 정보는 Footer.tsx로 옮겨요. 파일마다 함수를 하나 만들고 export default로 내보내요. App.tsx는 맨 위에서 셋을 import하고, return 안에는 <Header />, <MenuList />, <Footer /> 세 줄만 남아요. 이제 App.tsx만 봐도 화면이 위에서부터 머리말, 메뉴 목록, 꼬리말 순서라는 걸 알 수 있어요. 오른쪽 화면에서 카드와 버튼은 그대로고, 영업시간과 꼬리말만 새로 생겼어요. 새 파일의 코드는 다음 장들에서 하나씩 봐요." + SHOT + PRET)
 
 # export default function
 o = [sec("exportfn")] + head(P2, "export default는 함수 앞에 붙여도 되고, 맨 아래에 따로 적어도 돼요")
@@ -278,7 +278,7 @@ TBL = [("", "export default", "이름 붙여 내보내기"),
        ("내보내기", "export default Footer;", "export function Footer() { … }"),
        ("가져오기", 'import Footer from "./components/Footer";', 'import { Footer } from "./components/Footer";'),
        ("파일 하나에", "하나만", "여러 개"),
-       ("가져올 때 이름", "중괄호 없이", "중괄호 안에, 내보낸 이름 그대로"),
+       ("가져올 때 이름", "마음대로 정해요 (파일 이름과 같게 맞춰요)", "내보낸 이름 그대로"),
        ("이 수업에서는", "컴포넌트 하나에 파일 하나, 이 방법", "모양만 알아 두기")]
 rows_ = []
 for k, (a_, b_, c_) in enumerate(TBL):
@@ -289,21 +289,21 @@ for k, (a_, b_, c_) in enumerate(TBL):
                  + p(f"width:300px;flex:none;font-size:28px;font-weight:700;color:{SUB}", e(a_)) + cell(b_, RC if hd else INK) + cell(c_, FTR if hd else INK) + '</div>')
 o.append(f'<div{STAGGER(1, 80)} style="position:absolute;left:96px;top:220px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
 o.append(tag(96, 860, "Vite가 만든 App.tsx도, 이 덱의 컴포넌트 파일도 export default예요", RC, 2, 30, lead=False))
-W("twoways", o, "두 방법을 나란히 놓았어요. export default는 파일의 대표 하나를 내보내요. 가져올 때 중괄호 없이 적어요. 이름 붙여 내보내기는 파일 하나에서 여러 개를 내보낼 수 있고, 가져올 때 중괄호 안에 내보낸 이름을 똑같이 적어요. 이 수업에서는 컴포넌트 하나에 파일 하나를 두고 export default로 내보내요. Vite가 만들어 준 App.tsx도 그 모양이에요. 이름 붙여 내보내기는 남의 코드나 라이브러리에서 자주 보이니 모양만 알아 둬요.")
+W("twoways", o, "두 방법을 나란히 놓았어요. export default는 파일의 대표 하나를 내보내요. 가져올 때 중괄호 없이 적고, 이름은 가져오는 쪽에서 마음대로 정할 수 있어요. 헷갈리지 않게 파일 이름과 같게 맞춰요. 이름 붙여 내보내기는 파일 하나에서 여러 개를 내보낼 수 있고, 가져올 때 중괄호 안에 내보낸 이름을 똑같이 적어요. 이 수업에서는 컴포넌트 하나에 파일 하나를 두고 export default로 내보내요. Vite가 만들어 준 App.tsx도 그 모양이에요. 이름 붙여 내보내기는 남의 코드나 라이브러리에서 자주 보이니 모양만 알아 둬요.")
 
 o = [sec("vs")] + head(P3, "앞에서 배운 것과 나란히 놓고 봐요")
-VS = [("28 파이썬 모듈", "from cart import Cart", 'import Footer from "./components/Footer";', "파일로 나누고 import로 가져와 써요"),
-      ("69 JS 함수", "function total() { return 9500; }", "function Footer() { return <footer>…</footer>; }", "컴포넌트도 함수예요. 돌려주는 값이 화면 조각이에요"),
-      ("59 HTML 태그", "<footer>…</footer>", "<Footer />", "대문자로 시작하면 내가 만든 컴포넌트예요"),
-      ("74 DOM", "menuList.append(li);", "<MenuList />", "화면에 붙이는 일은 React가 해요")]
+VS = [("파이썬 프로그래밍 17강 모듈", "from cart import Cart", 'import Footer from "./components/Footer";', "파일로 나누고 import로 가져와 써요"),
+      ("자바스크립트 4강 함수", "function total() { return 9500; }", "function Footer() { return <footer>…</footer>; }", "컴포넌트도 함수예요. 돌려주는 값이 화면 조각이에요"),
+      ("HTML과 CSS 6강 태그", "<footer>…</footer>", "<Footer />", "대문자로 시작하면 내가 만든 컴포넌트예요"),
+      ("자바스크립트 8강 DOM", "menuList.append(li);", "<MenuList />", "화면에 붙이는 일은 React가 해요")]
 rows_ = [f'<div style="height:66px;display:flex;flex-direction:row;align-items:center">' + p(f"width:240px;font-size:24px;font-weight:700;color:{GRAY}", "앞 챕터") + p(f"width:460px;font-size:24px;font-weight:700;color:{GRAY}", "그때 쓴 코드") + p(f"width:720px;font-size:24px;font-weight:700;color:{RC}", "오늘 코드") + p(f"flex:1;font-size:24px;font-weight:700;color:{GRAY}", "같은 점") + '</div>']
 for k, (a_, b_, c_, d_) in enumerate(VS):
     py = k == 0
     lb = (f'<span style="color:#AF00DB">from</span> cart <span style="color:#AF00DB">import</span> <span style="color:#267F99">Cart</span>' if py else light(b_))
     rows_.append(f'<div style="height:118px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
-                 + p(f"width:240px;flex:none;font-size:28px;font-weight:700;color:{INK}", e(a_))
+                 + p(f"width:240px;flex:none;font-size:26px;line-height:1.35;font-weight:700;color:{INK};word-break:keep-all", e(a_))
                  + p(f"width:460px;flex:none;padding-right:20px;box-sizing:border-box;font-family:{MONO};font-size:22px;white-space:pre", lb)
                  + p(f"width:720px;flex:none;padding-right:20px;box-sizing:border-box;font-family:{MONO};font-size:22px;white-space:pre", light(c_))
                  + p(f"flex:1;font-size:24px;line-height:1.4;color:{SUB};word-break:keep-all", e(d_)) + '</div>')
 o.append(f'<div{STAGGER(1, 90)} style="position:absolute;left:96px;top:200px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-W("vs", o, "오늘 배운 것을 앞 챕터와 나란히 놓았어요. 28에서 파이썬 장바구니를 cart.py, product.py로 나누고 from cart import Cart로 가져왔어요. React 컴포넌트 파일도 같은 생각이에요. 69에서 배운 함수와 컴포넌트는 모양이 같아요. 돌려주는 값이 숫자 대신 화면 조각이라는 점만 달라요. 59에서 쓴 footer 태그는 소문자라서 HTML 태그이고, 오늘 만든 Footer는 대문자라서 우리 컴포넌트예요. 74에서는 createElement와 append로 직접 화면에 붙였어요. React에서는 return에 적어 두면 화면에 붙이는 일을 React가 해요.")
+W("vs", o, "오늘 배운 것을 앞 챕터와 나란히 놓았어요. 파이썬 프로그래밍 17강에서 파이썬 장바구니를 cart.py, product.py로 나누고 from cart import Cart로 가져왔어요. React 컴포넌트 파일도 같은 생각이에요. 자바스크립트 4강에서 배운 함수와 컴포넌트는 모양이 같아요. 돌려주는 값이 숫자 대신 화면 조각이라는 점만 달라요. HTML과 CSS 6강에서 쓴 footer 태그는 소문자라서 HTML 태그이고, 오늘 만든 Footer는 대문자라서 우리 컴포넌트예요. 자바스크립트 8강에서는 createElement와 append로 직접 화면에 붙였어요. React에서는 return에 적어 두면 화면에 붙이는 일을 React가 해요.")

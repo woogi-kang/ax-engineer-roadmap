@@ -5,27 +5,39 @@
       "questions": [
         {
           "id": "w1",
-          "q": "`function sayHello() { ... }`로 함수를 정의만 해 두고 호출하지 않으면 어떻게 되나요?",
+          "q": "아래 코드를 실행하면 `어서 오세요`가 몇 번 찍힐까요?",
+          "code": "function greet() {\n  console.log(\"어서 오세요\");\n}\n\ngreet;\nconsole.log(\"영업 시작\");",
           "choices": [
-            "중괄호 안의 코드가 자동으로 한 번 실행돼요",
-            "아무것도 실행되지 않아요. 이름 뒤에 `()`를 붙여 불러야 실행돼요",
-            "`ReferenceError`가 나요"
+            "0번",
+            "1번",
+            "2번"
           ],
-          "answer": 1,
-          "explain": "함수는 정의만 하면 준비만 끝난 상태예요. `sayHello();`처럼 불러야 중괄호 안의 코드가 실행돼요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "함수를 만드는 것만으로는 안의 코드가 실행되지 않아요. 부르는 줄 `greet();`가 있어야 해요.",
+            "`greet;`에는 괄호가 없어요. 함수를 가리키기만 하고 부르지는 않아요."
+          ],
+          "explain": "찍히는 것은 `영업 시작` 한 줄이에요. `greet();`처럼 괄호를 붙여야 함수 안의 코드가 실행돼요.",
           "page": 6
         },
         {
           "id": "w2",
-          "q": "`function total(price, qty) { return price * qty; }`와 `total(4500, 2)`에서 매개변수와 인자가 바르게 짝지어진 것은 무엇인가요?",
+          "q": "배달비를 2500원에서 3000원으로 올려야 해요. 메뉴 40개의 값을 `pay(price)` 함수 하나로 계산하고 있어요. 몇 곳을 고칠까요?",
+          "code": "function pay(price) {\n  return price + 2500;\n}\n\nconsole.log(pay(9000));\nconsole.log(pay(12000));",
           "choices": [
-            "매개변수는 `price, qty`, 인자는 `4500, 2`예요",
-            "매개변수는 `4500, 2`, 인자는 `price, qty`예요",
-            "둘 다 `total`이에요"
+            "메뉴마다 한 곳씩 40곳",
+            "함수 안 한 곳",
+            "함수 안 한 곳과 부르는 줄 40곳"
           ],
-          "answer": 0,
-          "explain": "함수를 정의할 때 괄호 안에 적는 받는 칸(`price, qty`)이 매개변수이고, 부를 때 넣는 실제 값(`4500, 2`)이 인자예요.",
-          "page": 7
+          "answer": 1,
+          "notes": [
+            "`price + 2500`을 메뉴마다 따로 적었다면 40곳이에요. 지금은 함수 안에만 있어요.",
+            "",
+            "부르는 줄은 메뉴 값만 넘겨요. 배달비가 적혀 있지 않아서 고칠 것이 없어요."
+          ],
+          "explain": "계산이 함수 안에 한 번만 적혀 있어요. 거기를 3000으로 고치면 부른 곳마다 새 값이 나와요.",
+          "page": 4
         }
       ]
     },
@@ -34,38 +46,56 @@
       "questions": [
         {
           "id": "p1",
-          "q": "`function order(menu, qty)`를 `order(\"라떼\")`처럼 인자를 하나 빼고 부르면 자바스크립트에서는 어떻게 되나요?",
+          "q": "인자의 순서를 바꿔 불렀어요. 무엇이 찍힐까요?",
+          "code": "function order(menu, qty) {\n  console.log(`${menu} ${qty}잔`);\n}\n\norder(3, \"라떼\");",
           "choices": [
-            "파이썬처럼 바로 `TypeError`가 나요",
-            "오류 대신 `qty`에 `undefined`가 들어가요",
-            "`qty`에 자동으로 `0`이 들어가요"
+            "`라떼 3잔`",
+            "`3 라떼잔`",
+            "`TypeError`가 나요"
           ],
           "answer": 1,
-          "explain": "자바스크립트는 인자가 모자라도 오류를 내지 않고 빈 자리에 `undefined`를 넣어요. 남는 인자는 조용히 버려요.",
-          "page": 10
+          "notes": [
+            "매개변수 이름을 보고 맞춰 넣지 않아요. 적은 순서대로 넣어요.",
+            "",
+            "자바스크립트는 숫자 칸에 글자가 와도 멈추지 않아요. 결과를 보고 알아차려야 해요."
+          ],
+          "explain": "첫 번째 값 3이 `menu`에, 두 번째 값 `라떼`가 `qty`에 들어가요. 짝은 순서로 맞춰요.",
+          "page": 9
         },
         {
           "id": "p2",
-          "q": "함수 안에서 `console.log(price * qty)`만 쓰고 `return`을 쓰지 않았어요. 이 함수의 결과를 `const a = totalLog(4500, 2);`에 담으면 `a`는 무엇이 되나요?",
+          "q": "아래 코드를 실행하면 무엇이 찍힐까요?",
+          "code": "function addShot(cup) {\n  console.log(cup);\n}\n\nconst price = addShot(3000);\nconsole.log(price + 500);",
           "choices": [
-            "`9000`",
-            "`0`",
-            "`undefined`"
+            "`3000`, `NaN`",
+            "`3000`, `3500`",
+            "`3500`"
           ],
-          "answer": 2,
-          "explain": "`console.log`는 화면에 찍기만 하고 값을 돌려주지 않아요. `return`이 없는 함수의 반환값은 `undefined`예요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "`addShot`에 `return price + 500;`이 있었다면 둘째 줄이 맞아요. 지금은 돌려주는 값이 없어요.",
+            "함수 안의 `console.log`도 부를 때 실행돼요. 3000이 먼저 찍혀요."
+          ],
+          "explain": "`addShot`은 3000을 찍기만 하고 값을 돌려주지 않아요. `price`에는 `undefined`가 담기고, `undefined + 500`은 `NaN`이에요.",
           "page": 13
         },
         {
           "id": "p3",
-          "q": "함수 본문에서 `return` 문을 만나면 그 아래에 남아 있는 줄들은 어떻게 되나요?",
+          "q": "`fee(12000)`을 부르면 무엇이 찍힐까요?",
+          "code": "function fee(total) {\n  if (total >= 10000) {\n    return 0;\n    console.log(\"무료\");\n  }\n  return 3000;\n}\n\nconsole.log(fee(12000));",
           "choices": [
-            "실행하지 않고 그 자리에서 바로 함수를 끝내고 돌아가요",
-            "아래 줄까지 모두 실행한 뒤 마지막에 값을 돌려줘요",
-            "`SyntaxError`가 나요"
+            "`무료`, `0`",
+            "`0`",
+            "`3000`"
           ],
-          "answer": 0,
-          "explain": "`return`을 만나는 순간 값을 돌려주고 함수 실행이 끝나요.",
+          "answer": 1,
+          "notes": [
+            "`무료`를 찍는 줄은 `return 0;` 아래에 있어요. `return`을 만나면 함수가 바로 끝나요.",
+            "",
+            "12000은 10000 이상이라 `if` 안에서 끝나요. `return 3000;`까지 가지 않아요."
+          ],
+          "explain": "`return 0;`에서 함수가 끝나고 0이 부른 자리로 돌아와요. 아래 두 줄은 실행되지 않아요.",
           "page": 14
         }
       ]
@@ -75,38 +105,56 @@
       "questions": [
         {
           "id": "h1",
-          "q": "`const total = (price, qty) => { return price * qty; };`를 한 줄 화살표 함수로 줄여 쓴 모양은 무엇인가요?",
+          "q": "아래 함수를 한 줄 화살표 함수로 바꾸려고 해요. 하는 일이 똑같은 것은 어느 것일까요?",
+          "code": "function half(n) {\n  return n / 2;\n}",
           "choices": [
-            "`const total = (price, qty) => price * qty;`",
-            "`const total = (price, qty) => { price * qty };`",
-            "`const total = function(price, qty) => price * qty;`"
+            "`const half = (n) => { n / 2 };`",
+            "`const half = (n) => return n / 2;`",
+            "`const half = (n) => n / 2;`"
           ],
-          "answer": 0,
-          "explain": "화살표 함수의 본문이 `return` 한 줄이면 중괄호 `{ }`와 `return`을 함께 생략할 수 있어요.",
-          "page": 16
+          "answer": 2,
+          "notes": [
+            "중괄호를 쓰면 `return`이 있어야 해요. 이대로면 `undefined`가 돌아와요.",
+            "`SyntaxError: Unexpected token 'return'`이 나요. 한 줄 모양에서는 중괄호와 `return`을 함께 빼요.",
+            ""
+          ],
+          "explain": "본문이 `return` 한 줄이면 중괄호와 `return`을 함께 빼요. 화살표 뒤 계산 값이 그대로 돌아와요.",
+          "page": 17
         },
         {
           "id": "h2",
-          "q": "함수를 정의한 줄보다 **위에서** 호출할 수 있는 것은 무엇인가요?",
+          "q": "아래 코드를 실행하면 어떻게 될까요?",
+          "code": "console.log(triple(2));\nconsole.log(double(4));\n\nfunction triple(n) {\n  return n * 3;\n}\nconst double = (n) => n * 2;",
           "choices": [
-            "`const add = (a, b) => a + b;` 같은 화살표 함수",
-            "`function add(a, b) { return a + b; }` 같은 함수 선언",
-            "`const add = function(a, b) { ... };` 같은 함수 표현식"
+            "첫 줄에서 `ReferenceError`가 나고 하나도 안 찍혀요",
+            "`6`을 찍고 둘째 줄에서 `ReferenceError`가 나요",
+            "`6`, `8`이 찍혀요"
           ],
           "answer": 1,
-          "explain": "호이스팅 덕분에 `function` 선언은 위에서 불러도 동작하지만, `const`나 `let`에 담은 함수 표현식·화살표 함수는 만들기 전에 부르면 오류가 나요.",
+          "notes": [
+            "`triple`은 함수 선언이라 위에서 불러도 돼요. 첫 줄은 6을 찍어요.",
+            "",
+            "`double`도 함수 선언이었다면 맞아요. `const`에 담은 함수는 담는 줄 아래에서만 불러요."
+          ],
+          "explain": "함수 선언은 실행 전에 통째로 적혀 있어요. `const`에 담은 `double`은 마지막 줄까지 가야 쓸 수 있어요.",
           "page": 19
         },
         {
           "id": "h3",
-          "q": "선언하기 전에 변수를 읽었을 때 `var`와 `let`/`const`의 차이는 무엇인가요?",
+          "q": "인터넷에서 찾은 옛 코드예요. 무엇이 찍힐까요?",
+          "code": "console.log(stock);\nvar stock = 5;\nconsole.log(stock);",
           "choices": [
-            "둘 다 `undefined`가 나와요",
-            "`var`는 오류가 나고 `let`/`const`는 `undefined`가 나와요",
-            "`var`는 `undefined`가 나오고, `let`과 `const`는 초기화 전에 쓸 수 없다는 오류가 나요"
+            "`undefined`, `5`",
+            "`ReferenceError`가 나요",
+            "`5`, `5`"
           ],
-          "answer": 2,
-          "explain": "`var`는 선언 전에도 `undefined`로 읽히지만, `let`과 `const`는 선언 줄에 닿기 전까지 접근하면 오류가 나요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "`let`이나 `const`였다면 맞아요. `var`는 값을 담기 전에 읽어도 멈추지 않아요.",
+            "실행 전에 적어 두는 것은 `stock`이라는 이름뿐이에요. 값 5는 둘째 줄에서 들어가요."
+          ],
+          "explain": "`var`로 만든 이름은 실행 전에 `undefined`로 적혀 있어요. 오류 없이 잘못된 값이 나오니 새 코드에는 `let`과 `const`를 써요.",
           "page": 21
         }
       ]
@@ -116,26 +164,38 @@
       "questions": [
         {
           "id": "s1",
-          "q": "`for (let i = 1; i <= 3; i++) { ... }` 반복이 끝난 뒤 바깥에서 `console.log(i);`를 쓰면 어떻게 되나요?",
+          "q": "아래 코드를 실행하면 무엇이 찍힐까요?",
+          "code": "const stock = 0;\nif (stock === 0) {\n  const note = \"매진\";\n}\nconsole.log(note);",
           "choices": [
-            "`3`이 찍혀요",
-            "`4`가 찍혀요",
-            "`ReferenceError`가 나요. `let`과 `const`는 중괄호 `{ }` 블록 안에서만 살아 있어요"
+            "`ReferenceError`가 나요",
+            "`매진`이 찍혀요",
+            "`undefined`가 찍혀요"
           ],
-          "answer": 2,
-          "explain": "`let`과 `const`는 블록 범위를 가져서 `for`나 함수의 `{ }` 밖에서는 보이지 않아요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "`note`를 `if` 앞에서 `let note;`로 만들어 뒀다면 맞아요. 지금은 `if`의 중괄호 안에서 만들었어요.",
+            "`var`로 만들었다면 `매진`, 만들지 않은 이름이면 오류예요. 중괄호 밖에서는 `note`라는 이름이 없어요."
+          ],
+          "explain": "`const`로 만든 이름은 자기가 들어 있는 중괄호 안에서만 보여요. 밖에서 쓰려면 `if` 앞에서 만들어요.",
           "page": 24
         },
         {
           "id": "s2",
-          "q": "함수 안에서 바깥 변수 `stamps`를 직접 바꾸는 방법과 `return`으로 새 값을 돌려받는 방법 중 수업에서 권하는 쪽은 무엇인가요?",
+          "q": "아래 코드를 실행하면 무엇이 찍힐까요?",
+          "code": "function addStamp(count) {\n  return count + 1;\n}\n\nlet stamps = 0;\naddStamp(stamps);\naddStamp(stamps);\nconsole.log(stamps);",
           "choices": [
-            "`return`으로 새 값을 돌려받아 다시 담는 방법 (`stamps = addStamp(stamps);`)",
-            "항상 바깥 변수를 함수 안에서 직접 바꾸는 방법",
-            "바깥 변수를 `const`로 바꾸는 방법"
+            "`1`",
+            "`2`",
+            "`0`"
           ],
-          "answer": 0,
-          "explain": "바깥 변수를 직접 바꾸면 어디서 값이 바뀌었는지 추적하기 어려워요. `return`으로 돌려받는 쪽이 더 안전해요.",
+          "answer": 2,
+          "notes": [
+            "`stamps = addStamp(stamps);`라고 한 번 담았다면 맞아요. 돌려받은 값을 아무 데도 담지 않았어요.",
+            "두 번 다 `stamps`에 담았다면 맞아요. 지금은 두 번 다 0을 넘겼어요.",
+            ""
+          ],
+          "explain": "`count`는 0을 넘겨받은 새 칸이에요. 바깥 `stamps`를 바꾸려면 `stamps = addStamp(stamps);`로 돌려받아 담아요.",
           "page": 25
         }
       ]
@@ -145,27 +205,38 @@
       "questions": [
         {
           "id": "c1",
-          "q": "`function hello() { return \"어서 오세요\"; }`에서 `console.log(hello);`처럼 괄호 `()`를 빼고 쓰면 무엇이 찍히나요?",
+          "q": "아래 코드를 실행하면 무엇이 찍힐까요?",
+          "code": "const exclaim = (t) => t + \"~\";\n\nfunction shout(text, fn) {\n  return fn(text);\n}\n\nconsole.log(shout(\"어서오세요\", exclaim));",
           "choices": [
-            "`어서 오세요`",
-            "`[Function: hello]` (함수 자체)",
-            "`undefined`"
+            "`[Function: exclaim]`",
+            "`어서오세요~`",
+            "`어서오세요`"
           ],
           "answer": 1,
-          "explain": "괄호를 빼면 함수를 실행하지 않고 함수 자체를 값으로 가리켜요.",
-          "page": 26
+          "notes": [
+            "`fn`을 괄호 없이 찍었다면 맞아요. `shout`은 `fn(text)`로 불러서 값을 돌려줘요.",
+            "",
+            "`fn`을 부르지 않고 `text`를 그대로 돌려줬다면 맞아요."
+          ],
+          "explain": "`exclaim`을 괄호 없이 넘기면 `fn` 칸에 함수가 들어가요. `fn(text)`가 `exclaim(\"어서오세요\")`가 돼요.",
+          "page": 27
         },
         {
           "id": "c2",
-          "q": "아래 코드를 실행하면 터미널에 찍히는 순서는 무엇인가요?",
-          "code": "console.log(\"주문 받았어요\");\nsetTimeout(() => {\n  console.log(\"라떼 나왔어요\");\n}, 2000);\nconsole.log(\"다음 손님 받을게요\");",
+          "q": "기다리는 시간이 0이에요. 무엇이 찍힐까요?",
+          "code": "console.log(\"A\");\nsetTimeout(() => console.log(\"B\"), 0);\nconsole.log(\"C\");",
           "choices": [
-            "`주문 받았어요` → `라떼 나왔어요` → `다음 손님 받을게요`",
-            "`라떼 나왔어요` → `주문 받았어요` → `다음 손님 받을게요`",
-            "`주문 받았어요` → `다음 손님 받을게요` → (2초 뒤) `라떼 나왔어요`"
+            "`A`, `B`, `C`",
+            "`B`, `A`, `C`",
+            "`A`, `C`, `B`"
           ],
           "answer": 2,
-          "explain": "`setTimeout`은 넘겨받은 콜백 함수를 2000밀리초(2초) 뒤에 실행하도록 예약하고 바로 다음 줄로 넘어가요.",
+          "notes": [
+            "0밀리초여도 바로 부르지 않아요. 바로 쓴 줄이 다 끝난 다음이에요.",
+            "`setTimeout`보다 위에 있는 `A`가 먼저 실행돼요.",
+            ""
+          ],
+          "explain": "맡긴 함수는 바로 쓴 줄이 모두 끝난 다음에 불려요. 시간이 0이어도 `C`보다 늦어요.",
           "page": 29
         }
       ]
@@ -175,38 +246,56 @@
       "questions": [
         {
           "id": "e1",
-          "q": "`const double2 = (n) => { n * 2; };`에서 `double2(10)`의 결과는 무엇인가요?",
+          "q": "배달비를 더한 값이 나와야 하는데 다르게 나와요. 무엇이 찍힐까요?",
+          "code": "const withFee = (n) => { n + 3000; };\nconsole.log(withFee(9000));",
           "choices": [
+            "`12000`",
             "`undefined`",
-            "`20`",
             "`NaN`"
           ],
-          "answer": 0,
-          "explain": "화살표 함수에 중괄호 `{ }`를 썼으면 `return`을 꼭 적어야 해요. `return`이 없으면 계산만 하고 `undefined`를 돌려줘요.",
+          "answer": 1,
+          "notes": [
+            "중괄호를 뺐거나 `return`을 적었다면 맞아요.",
+            "",
+            "빠진 인자가 없어서 계산은 돼요. 계산한 값을 돌려주지 않을 뿐이에요."
+          ],
+          "explain": "`{ n + 3000; }`은 계산만 하고 값을 돌려주지 않아요. `return n + 3000;`으로 적거나 중괄호를 빼요.",
           "page": 31
         },
         {
           "id": "e2",
-          "q": "`function total(price, qty) { return price * qty; }`를 `total(4500)`으로 부르면 왜 `NaN`이 나오나요?",
+          "q": "3만 원을 두 사람이 나누려고 했는데 `NaN`이 나왔어요. 어디를 고칠까요?",
+          "code": "function split(total, people) {\n  return total / people;\n}\n\nconsole.log(split(30000));",
           "choices": [
-            "`4500`이 문자열이라서요",
-            "`qty`에 `undefined`가 들어가서 `4500 * undefined`가 `NaN`이 되기 때문이에요",
-            "`return`이 빠져서요"
+            "`split(\"30000\")`처럼 글자로 넘겨요",
+            "`return` 앞에 `console.log`를 넣어요",
+            "`split(30000, 2)`처럼 하나 더 넘겨요"
           ],
-          "answer": 1,
-          "explain": "인자를 빼먹으면 `undefined`가 들어가 계산 결과가 `NaN`이 돼요. `qty = 1`처럼 기본값을 주면 막을 수 있어요.",
+          "answer": 2,
+          "notes": [
+            "글자로 바꿔도 `people`이 비어 있어서 여전히 `NaN`이에요.",
+            "찍는 곳이 바뀔 뿐이에요. `people`이 비어 있으면 계산은 여전히 `NaN`이에요.",
+            ""
+          ],
+          "explain": "`people`이 `undefined`라서 `30000 / undefined`가 `NaN`이 됐어요. 인자를 넣으면 15000이 나와요.",
           "page": 32
         },
         {
           "id": "e3",
-          "q": "`setTimeout(sayDone(), 2000);`처럼 콜백 이름 뒤에 `()`를 붙이면 어떤 일이 생기나요?",
+          "q": "`setTimeout(ring(), 3000);`을 `node main.js`로 실행했더니 `딩동`이 바로 찍히고 `TypeError`가 났어요. 왜 그럴까요?",
+          "code": "function ring() {\n  console.log(\"딩동\");\n}\n\nsetTimeout(ring(), 3000);",
           "choices": [
-            "2초 뒤에 `sayDone`이 두 번 실행돼요",
-            "아무 일도 안 일어나고 조용히 끝나요",
-            "`sayDone()`이 기다리지 않고 바로 실행되고, 그 반환값(`undefined`)이 `setTimeout`에 넘어가 `TypeError`가 나요"
+            "`ring()`이 먼저 불려서 `undefined`가 넘어갔어요",
+            "3000이 너무 커서 `setTimeout`이 기다리지 못했어요",
+            "`ring`을 만들기 전에 불러서 찾지 못했어요"
           ],
-          "answer": 2,
-          "explain": "`setTimeout`에는 함수 자체인 `sayDone`을 괄호 없이 넘겨야 해요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "3000밀리초는 3초예요. 시간이 문제라면 `딩동`이 바로 찍힐 이유가 없어요.",
+            "`딩동`이 찍힌 것을 보면 `ring`은 찾았어요. 못 찾았다면 `딩동` 없이 `ReferenceError`가 나요."
+          ],
+          "explain": "괄호를 붙이면 그 자리에서 불러요. `setTimeout(ring, 3000);`처럼 이름만 넘겨요. 브라우저에서는 오류 없이 바로 실행만 돼요.",
           "page": 33
         }
       ]
@@ -216,26 +305,38 @@
       "questions": [
         {
           "id": "r1",
-          "q": "할인 함수를 넘겨받는 `checkout(price, discount = noDiscount)` 패턴의 장점은 무엇인가요?",
+          "q": "`checkout`은 그대로 두고 학생 할인 1000원을 쓰려고 해요. 어떻게 부를까요?",
+          "code": "const noDiscount = (price) => price;\nconst studentDiscount = (price) => price - 1000;\n\nfunction checkout(price, discount = noDiscount) {\n  console.log(discount(price));\n}",
           "choices": [
-            "`checkout` 코드를 고치지 않고도 `memberDiscount`, `couponDiscount` 같은 할인 함수를 갈아 끼울 수 있어요",
-            "할인 금액이 항상 0원으로 고정돼요",
-            "`return` 없이도 값이 자동으로 저장돼요"
+            "`checkout(10000, studentDiscount)`",
+            "`checkout(10000, studentDiscount(10000))`",
+            "`checkout(studentDiscount)`"
           ],
           "answer": 0,
-          "explain": "함수를 인자로 넘기면 계산 방식만 바꿔 끼워 재사용할 수 있고, 인자를 안 넘기면 기본값 `noDiscount`가 쓰여요.",
+          "notes": [
+            "",
+            "9000이라는 숫자가 `discount` 칸에 들어가요. 숫자는 부를 수 없어서 `TypeError: discount is not a function`이 나요.",
+            "함수가 `price` 칸에 들어가요. 두 번째 칸은 기본값 `noDiscount`가 되고, 금액 대신 `[Function: studentDiscount]`가 찍혀요."
+          ],
+          "explain": "`checkout`은 넘겨받은 함수를 `discount(price)`로 불러요. 할인 함수의 이름만 넘기면 9000이 찍혀요.",
           "page": 36
         },
         {
           "id": "r2",
-          "q": "`callBell(12, 3); callBell(13, 1); console.log(\"주문을 다 받았어요\");`를 실행하면 터미널에 가장 먼저 찍히는 줄과 마지막에 찍히는 줄은 무엇인가요?",
+          "q": "아래 코드를 실행하면 어떤 순서로 찍힐까요?",
+          "code": "function call(number, seconds) {\n  setTimeout(() => console.log(`${number}번`), seconds * 1000);\n}\n\ncall(7, 2);\ncall(8, 1);\nconsole.log(\"접수 끝\");",
           "choices": [
-            "가장 먼저 `12번 진동벨이 울려요`, 마지막에 `주문을 다 받았어요`",
-            "가장 먼저 `주문을 다 받았어요`, 마지막에 `12번 진동벨이 울려요`",
-            "가장 먼저 `13번 진동벨이 울려요`, 마지막에 `주문을 다 받았어요`"
+            "`7번`, `8번`, `접수 끝`",
+            "`접수 끝`, `7번`, `8번`",
+            "`접수 끝`, `8번`, `7번`"
           ],
-          "answer": 1,
-          "explain": "`주문을 다 받았어요`가 먼저 찍히고, 1초 뒤 13번 진동벨, 3초 뒤 12번 진동벨 순서로 울려요.",
+          "answer": 2,
+          "notes": [
+            "두 알림은 `setTimeout`에 맡겼어요. 바로 쓴 `접수 끝`이 먼저예요.",
+            "먼저 부른 7번은 2초, 8번은 1초를 기다려요. 기다린 시간이 짧은 8번이 먼저예요.",
+            ""
+          ],
+          "explain": "바로 쓴 줄이 먼저 끝나요. 맡긴 함수끼리는 기다린 시간이 짧은 순서예요.",
           "page": 37
         }
       ]

@@ -1,5 +1,5 @@
 # Slides of deck 100, cover to part 3. Run through gen.py, which defines the helpers.
-P1, P2, P3, P4, P5, P6 = "1. 왜 필요한가", "2. 가장 작은 예제", "3. 하나씩 보기", "4. 99, 91과 비교", "5. 오류와 함정", "6. 실제 상황"
+P1, P2, P3, P4, P5, P6 = "1. 왜 필요한가", "2. 가장 작은 예제", "3. 하나씩 보기", "4. 6강, React 12강과 비교", "5. 오류와 함정", "6. 실제 상황"
 OV = {"e_life-overlay": (16, 193, 1104, 1060), "e_first-overlay": (16, 193, 1104, 1280), "e_render-overlay": (16, 193, 1104, 1060)}
 MSG_Y = 414   # y (screenshot px) of the red message line in every overlay
 CARD_AM = (80, 464, 1040, 780)   # the 아메리카노 card of /menu (2x px)
@@ -64,8 +64,8 @@ def pyterm(x, y, w, shots, fs=21, title="cafe-server · 파이썬 서버", attrs
 # cover
 # =====================================================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 100</p>',
-       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">캐싱과<br>다시 불러오기</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · Next.js 7강</p>',
+       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">캐싱과<br>재검증</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">자주 안 바뀌는 메뉴는 적어 두고<br>바뀌었을 때만 새로 받아요</p>']
 CX = 1240
 cov.append(nbox(CX, 170, 520, 140, "파이썬 서버", "#B9A6F2", ":8000 · menus.json", 2, fs=36, fill="#252C3A", subc="#C9D2E3"))
@@ -74,7 +74,7 @@ cov.append(nbox(CX, 730, 520, 140, "손님들", "#5BC48A", "0.2초 만에 메뉴
 cov.append(arrow(CX + 260, 430 - 12, CX + 260, 170 + 152, "#E79A2C", 3, 5, 20, dash=True))
 cov.append(p(f"position:absolute;left:{CX + 290}px;top:340px;font-size:24px;font-weight:700;color:#E79A2C", "가끔만 물어요", fade(3)))
 cov.append(arrow(CX + 260, 730 - 12, CX + 260, 430 + 192, "#5BC48A", 4, 5, 20))
-W("cover", cov, "오늘은 Next.js의 캐싱을 배워요. 99에서는 메뉴 페이지를 열 때마다 Next 서버가 파이썬 서버에 메뉴를 물었어요. 메뉴는 하루에 몇 번 안 바뀌는데도 손님마다 같은 질문을 되풀이했어요. 오늘은 받은 메뉴를 Next 서버에 적어 두고, 손님들에게 적어 둔 메뉴를 바로 보여 줘요. 메뉴가 바뀌었을 때만 새로 받는 방법도 같이 봐요. 이 덱은 Next.js 16.5.1 공식 문서를 기준으로 수업 내용을 정리했어요.")
+W("cover", cov, "오늘은 Next.js의 캐싱을 배워요. 6강에서는 메뉴 페이지를 열 때마다 Next 서버가 파이썬 서버에 메뉴를 물었어요. 메뉴는 하루에 몇 번 안 바뀌는데도 손님마다 같은 질문을 되풀이했어요. 오늘은 받은 메뉴를 Next 서버에 적어 두고, 손님들에게 적어 둔 메뉴를 바로 보여 줘요. 메뉴가 바뀌었을 때만 새로 받는 방법도 같이 봐요. 이 덱은 Next.js 16.5.1 공식 문서를 기준으로 수업 내용을 정리했어요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
@@ -105,7 +105,7 @@ o.append(pt)
 o.append(box(3, 112, ptl(0) - 20, 1080, 3 * 23 * 1.5 + 6, PYC, 4, 8))
 o.append(tag(1220, ptl(1), "손님 셋, 같은 질문 셋", PYC, 3, 28))
 o.append(caption(660 + pth + 40, "메뉴는 하루에 몇 번 안 바뀌는데, 손님마다 처음부터 다시 받아요", 4, INK, 32))
-W("why", o, "99에서 만든 메뉴 페이지예요. 무엇이 문제인지 잘 보이게 파이썬 서버가 3초 늦게 답하도록 해 두고, 손님 세 명이 차례로 메뉴 페이지를 열었어요. 화면은 모두 0.6초에 찍었고, 세 명 다 메뉴를 불러오는 중이에요만 보고 있어요. 메뉴가 나오기까지 세 명 모두 3초 넘게 기다렸어요. 파이썬 서버 터미널에는 같은 요청이 세 줄 찍혀요. Next 16의 fetch는 결과를 저장하지 않아서 페이지를 열 때마다 처음부터 다시 물어요. 메뉴는 하루에 몇 번 안 바뀌는데 손님이 백 명이면 같은 질문을 백 번 해요. 느린 서버는 이 덱을 만들 때 쓴 연습용 서버로, 요청마다 3초씩 늦게 답해요." + SHOT + TERM)
+W("why", o, "6강에서 만든 메뉴 페이지예요. 무엇이 문제인지 잘 보이게 파이썬 서버가 3초 늦게 답하도록 해 두고, 손님 세 명이 차례로 메뉴 페이지를 열었어요. 화면은 모두 0.6초에 찍었고, 세 명 다 메뉴를 불러오는 중이에요만 보고 있어요. 메뉴가 나오기까지 세 명 모두 3초 넘게 기다렸어요. 파이썬 서버 터미널에는 같은 요청이 세 줄 찍혀요. Next 16의 fetch는 결과를 저장하지 않아서 페이지를 열 때마다 처음부터 다시 물어요. 메뉴는 하루에 몇 번 안 바뀌는데 손님이 백 명이면 같은 질문을 백 번 해요. 느린 서버는 이 덱을 만들 때 쓴 연습용 서버로, 요청마다 3초씩 늦게 답해요." + SHOT + TERM)
 
 # big picture
 o = [sec("big")] + head(P1, "처음 받은 메뉴를 Next 서버에 적어 두면, 다음 손님은 바로 받아요")
@@ -138,7 +138,7 @@ o.append(label(GX + GW + 150, GY[2] + 22, "0.1초", BRW, 3, 22))
 o.append(chip(96, 800, "빨라요: 3.2초 → 0.2초", BRW, fade(4), 30, False))
 o.append(chip(560, 800, "파이썬 서버는 한 번만 물어요", PYC, fade(4), 30, False))
 o.append(caption(890, "대신 메모가 옛 값일 수 있어요. 언제 버리고 새로 받을지도 정해야 해요(3파트)", 5, OLDC, 30))
-W("big", o, "오늘의 큰 그림이에요. 손님 1이 메뉴 페이지를 열면 Next 서버가 파이썬 서버에 메뉴를 물어요. 여기까지는 99와 같아요. 다른 점은 받은 메뉴를 Next 서버에 적어 둔다는 거예요. 이렇게 적어 둔 결과를 캐시라고 불러요. 손님 2와 손님 3이 오면 Next 서버는 파이썬 서버에 묻지 않고 적어 둔 메뉴로 바로 화면을 만들어요. 그래서 빨라지고, 파이썬 서버는 한 번만 일해요. 그 대신 메뉴가 바뀌어도 메모는 옛 값 그대로일 수 있어요. 그래서 언제 메모를 버리고 새로 받을지 정하는 법을 3파트에서 같이 봐요. 0.2초와 0.1초는 2파트에서 실제로 잰 값이에요.")
+W("big", o, "오늘의 큰 그림이에요. 손님 1이 메뉴 페이지를 열면 Next 서버가 파이썬 서버에 메뉴를 물어요. 여기까지는 6강과 같아요. 다른 점은 받은 메뉴를 Next 서버에 적어 둔다는 거예요. 이렇게 적어 둔 결과를 캐시라고 불러요. 손님 2와 손님 3이 오면 Next 서버는 파이썬 서버에 묻지 않고 적어 둔 메뉴로 바로 화면을 만들어요. 그래서 빨라지고, 파이썬 서버는 한 번만 일해요. 그 대신 메뉴가 바뀌어도 메모는 옛 값 그대로일 수 있어요. 그래서 언제 메모를 버리고 새로 받을지 정하는 법을 3파트에서 같이 봐요. 0.2초와 0.1초는 2파트에서 실제로 잰 값이에요.")
 
 # =====================================================================================================================
 # Part 2: smallest example
@@ -154,7 +154,7 @@ def ind(s):
 
 A = [" " * ind(l) + tok(f"l{k}", h.lstrip()) if False else tok(f"l{k}", h) for k, (l, h) in enumerate(zip(L99, H99))]
 B = A[:1] + ["  " + tok("new", f'<span{MARK(2)} style="background:rgba(15,124,134,.40);border-radius:6px">' + S("str", '"use cache"') + "</span>;")] + A[1:]
-o.append(p(f"position:absolute;left:96px;top:196px;font-size:30px;font-weight:900;color:{GRAY}", "99 끝 모양: data/menus.ts의 getMenus", ' data-pdf="hide"'))
+o.append(p(f"position:absolute;left:96px;top:196px;font-size:30px;font-weight:900;color:{GRAY}", "6강 끝 모양: data/menus.ts의 getMenus", ' data-pdf="hide"'))
 ca, ha, cya = code_card(96, 250, 1180, A, 25, ' id="m99"' + MORPH_FROM(), title="menus.ts", lang="TS", path="next-cafe › data › menus.ts")
 o.append(ca)
 cb, hb, cyb = code_card(96, 250, 1180, B, 25, MORPH(1, "m99"), title="menus.ts", lang="TS", path="next-cafe › data › menus.ts")
@@ -163,9 +163,9 @@ o.append(p(f"position:absolute;left:96px;top:196px;font-size:30px;font-weight:90
 o.append(tag(1310, cyb(1), "이 함수가 돌려준 값을 적어 둬요", CACHEC, 2, 28))
 o.append(tag(1310, cyb(0), "async 함수에만 붙여요", NXS, 3, 26))
 o.append(caption(250 + hb + 40, "page.tsx도 MenuCard도 그대로예요. getMenus 한 곳만 고쳐요", 3, INK, 30))
-o.append(note(96, 250 + hb + 96, 1728, "따옴표 안의 글자는 Next에게 주는 지시예요(98의 \"use client\"와 같은 모양). 함수 이름이나 변수가 아니에요.", SUB, 26, fade(4)))
+o.append(note(96, 250 + hb + 96, 1728, "따옴표 안의 글자는 Next에게 주는 지시예요(5강의 \"use client\"와 같은 모양). 함수 이름이나 변수가 아니에요.", SUB, 26, fade(4)))
 o.append(why("안 쓰면 손님마다 파이썬 서버에 다시 묻고, 모두 3초씩 기다려요", 4))
-W("min1", o, "99에서 만든 data/menus.ts의 getMenus예요. 함수 몸통 맨 첫 줄에 따옴표로 감싼 use cache 한 줄을 더하고 세미콜론을 붙여요. 98에서 본 use client처럼 Next에게 주는 지시예요. 이 함수가 돌려준 값을 적어 두었다가, 다음에 불리면 함수를 다시 실행하지 않고 적어 둔 값을 돌려줘요. use cache는 async 함수에만 붙일 수 있어요. getMenus는 99에서 이미 async 함수였어요. page.tsx와 MenuCard는 한 줄도 바꾸지 않아요. create-next-app의 권장 설정에 Cache Components가 켜져 있어서 next.config.ts는 고칠 것이 없어요." + PRET)
+W("min1", o, "6강에서 만든 data/menus.ts의 getMenus예요. 함수 몸통 맨 첫 줄에 따옴표로 감싼 use cache 한 줄을 더하고 세미콜론을 붙여요. 5강에서 본 use client처럼 Next에게 주는 지시예요. 이 함수가 돌려준 값을 적어 두었다가, 다음에 불리면 함수를 다시 실행하지 않고 적어 둔 값을 돌려줘요. use cache는 async 함수에만 붙일 수 있어요. getMenus는 6강에서 이미 async 함수였어요. page.tsx와 MenuCard는 한 줄도 바꾸지 않아요. create-next-app의 권장 설정에 Cache Components가 켜져 있어서 next.config.ts는 고칠 것이 없어요." + PRET)
 
 o = [sec("min2")] + head(P2, "첫 손님만 기다리고, 다음 손님은 0.2초 만에 메뉴를 받아요")
 o += three_visits("min", BRW)
@@ -175,7 +175,7 @@ o.append(tag(1220, ptl2(0), "손님 1 때 한 번뿐이에요", PYC, 3, 28))
 for _k in (1, 2):
     o.append(ring(4, COLX[_k] - 16, 244 + 56 + int(260 * 540 / 560) + 10, 400, 72, BRW))
 o.append(caption(660 + pth2 + 40, "손님 2, 3은 Next 서버가 적어 둔 메뉴를 받았어요", 5, CACHEC, 32))
-W("min2", o, "use cache를 더하고 개발 서버를 새로 켠 뒤 같은 실험을 했어요. 파이썬 서버는 여전히 3초 늦게 답해요. 손님 1은 99처럼 3초 넘게 기다렸어요. 손님 2와 3은 0.6초에 찍은 화면에 이미 메뉴가 다 나와 있어요. 메뉴가 나오기까지 0.2초와 0.1초 걸렸어요. 파이썬 서버 터미널에는 손님 1 때 찍힌 한 줄만 있어요. 손님 2와 3 때는 Next 서버가 파이썬 서버에 묻지 않고 적어 둔 메뉴로 화면을 만들었다는 뜻이에요. 시간은 페이지를 연 때부터 첫 메뉴 카드가 보일 때까지를 Chromium에서 잰 값이에요." + SHOT + TERM)
+W("min2", o, "use cache를 더하고 개발 서버를 새로 켠 뒤 같은 실험을 했어요. 파이썬 서버는 여전히 3초 늦게 답해요. 손님 1은 6강처럼 3초 넘게 기다렸어요. 손님 2와 3은 0.6초에 찍은 화면에 이미 메뉴가 다 나와 있어요. 메뉴가 나오기까지 0.2초와 0.1초 걸렸어요. 파이썬 서버 터미널에는 손님 1 때 찍힌 한 줄만 있어요. 손님 2와 3 때는 Next 서버가 파이썬 서버에 묻지 않고 적어 둔 메뉴로 화면을 만들었다는 뜻이에요. 시간은 페이지를 연 때부터 첫 메뉴 카드가 보일 때까지를 Chromium에서 잰 값이에요." + SHOT + TERM)
 
 o = [sec("min3")] + head(P2, "터미널의 Cache 표시는 적어 둔 값을 썼다는 뜻이에요")
 v1 = dlines("min_v1")
@@ -210,7 +210,7 @@ _r = bo.rect(pr("min_old", "4500원"), 0)
 o.append(ring(2, _r[0] - 14, _r[1] - 8, 150, _r[3] + 16, OLDC))
 o.append(caption(820, "적어 둔 메모를 계속 보여 줘요. 언제 버리고 새로 받을지 정해야 해요", 4, OLDC, 32))
 o.append(note(96, 890, 1728, "이 메모는 손님이 아니라 Next 서버가 들고 있어서, 손님이 F5를 눌러도 그대로예요. 3파트에서 버리는 방법을 봐요.", SUB, 26, fade(5)))
-W("min4", o, "빨라졌지만 새 문제가 생겨요. 사장님이 파이썬 서버의 menus.json에서 아메리카노를 4300원으로 바꿨어요. 99에서는 새로고침만 하면 4300원이 나왔어요. 이번에는 새로고침해도 4500원 그대로예요. 파이썬 서버 터미널에도 새 줄이 없어요. Next 서버가 적어 둔 메모를 계속 보여 주고 있어서예요. 메모는 Next 서버가 들고 있으니 손님이 F5를 눌러도 소용없어요. 그래서 메모를 언제 버리고 새로 받을지 정해야 해요. 3파트에서 기간으로 정하는 방법과, 바뀌었을 때 바로 알리는 방법을 차례로 봐요." + SHOT + TERM)
+W("min4", o, "빨라졌지만 새 문제가 생겨요. 사장님이 파이썬 서버의 menus.json에서 아메리카노를 4300원으로 바꿨어요. 6강에서는 새로고침만 하면 4300원이 나왔어요. 이번에는 새로고침해도 4500원 그대로예요. 파이썬 서버 터미널에도 새 줄이 없어요. Next 서버가 적어 둔 메모를 계속 보여 주고 있어서예요. 메모는 Next 서버가 들고 있으니 손님이 F5를 눌러도 소용없어요. 그래서 메모를 언제 버리고 새로 받을지 정해야 해요. 3파트에서 기간으로 정하는 방법과, 바뀌었을 때 바로 알리는 방법을 차례로 봐요." + SHOT + TERM)
 
 # =====================================================================================================================
 # Part 3: piece by piece
@@ -257,7 +257,7 @@ o.append(f'<div{rise(1)} style="position:absolute;left:980px;top:196px;width:844
 o.append(card(96, 196 + ei.h + 20 + el.h + 40, 820, 190, p(f"font-size:26px;line-height:1.55;color:{INK}", f'<b style="color:{CACHEC}">새로 받기 시작</b>이 지나면 옛 값을 주며 뒤에서 새로 받아요<br><b style="color:{OLDC}">다 버리기</b>까지 아무도 안 오면 버리고, 다음 손님은 기다려요'), 3))
 o.append(note(980, 830, 844, "공지와 메뉴처럼 하루에 몇 번 바뀌는 데이터는 hours나 days가 맞아요.", SUB, 26, fade(4)))
 o.append(why("안 적으면 15분짜리 기본값이 쓰여요. 바뀌는 빠르기에 맞춰 직접 골라요", 5))
-W("p3life", o, "use cache 아래에 cacheLife를 적으면 메모를 얼마 동안 쓸지 정해요. cacheLife는 next/cache에서 import해요. 괄호 안에는 미리 정해진 이름을 넣어요. 표의 가운데 칸은 새로 받기 시작하는 시간이에요. 이 시간이 지나면 다음 손님에게는 옛 값을 바로 주고, 그사이 Next가 뒤에서 새로 받아 메모를 바꿔요. 오른쪽 칸은 다 버리는 시간이에요. 그동안 아무도 오지 않으면 메모를 버리고, 다음 손님은 새로 받을 때까지 기다려요. 다음 장에서 minutes로 실제로 1분을 기다려 봐요. cacheLife를 안 적으면 15분짜리 기본값이 쓰여요. 공식 문서는 use cache를 쓸 때마다 cacheLife를 직접 적으라고 권해요. 표에서 뺀 stale 값은 브라우저 쪽 시간이라 오늘은 다루지 않아요. 값은 Next.js 16.5.1 공식 문서의 cacheLife 표예요." + PRET)
+W("p3life", o, "use cache 아래에 cacheLife를 적으면 메모를 얼마 동안 쓸지 정해요. cacheLife는 next/cache에서 import해요. 괄호 안에는 미리 정해진 이름을 넣어요. 표의 가운데 칸은 새로 받기 시작하는 시간이에요. 이 시간이 지나면 다음 손님에게는 옛 값을 바로 주고, 그사이 Next가 뒤에서 새로 받아 메모를 바꿔요. 오른쪽 칸은 다 버리는 시간이에요. 그동안 아무도 오지 않으면 메모를 버리고, 다음 손님은 새로 받을 때까지 기다려요. 다음 장에서 minutes로 실제로 1분을 기다려 봐요. cacheLife를 안 적으면 15분짜리 기본값이 쓰여요. 공식 문서는 use cache를 쓸 때마다 cacheLife를 직접 적으라고 권해요. 표에서 뺀 stale 값은 손님 브라우저가 받은 화면을 들고 있는 시간이에요. hours는 5분이고, 교안의 실습에서 확인해요. 값은 Next.js 16.5.1 공식 문서의 cacheLife 표예요." + PRET)
 
 # timeline of the real minutes run
 o = [sec("p3timeline")] + head(P3, "minutes로 1분을 기다려 봤어요: 1분 뒤 첫 손님이 새로 받기를 부탁해요")
@@ -315,11 +315,11 @@ o.append(arrow(et.left + et.w + 6, et.cy(et.find("cacheTag")), 1012, er_.cy(er_.
 o.append(p(f"position:absolute;left:96px;top:{et.top + et.h + 90}px;font-size:30px;font-weight:900;color:{BRW}", "③ 사장님이 메뉴를 고친 뒤 이 주소를 열어요", rise(4)))
 bh = Browser(96, et.top + et.h + 140, 860, "tagmax_hit", url="localhost:3000/api/revalidate/menus", h_css=60)
 o.append(at(bh.html(), rise(4)))
-o.append(note(1020, er_.top + er_.h + 40, 804, "app/api/revalidate/menus 폴더의 route.ts예요. 99에서 맛본 Route Handler라서 브라우저로 열 수 있어요.", SUB, 25, fade(2)))
+o.append(note(1020, er_.top + er_.h + 40, 804, "app/api/revalidate/menus 폴더의 route.ts예요. 6강에서 맛본 Route Handler라서 브라우저로 열 수 있어요.", SUB, 25, fade(2)))
 o.append(card(1020, 700, 804, 150, p(f"font-size:27px;font-weight:700;line-height:1.5;color:{INK}", '"menus" 태그가 달린 메모를 모두 버려요')
          + p(f"margin-top:10px;font-size:24px;line-height:1.5;color:{SUB}", "/menu, /menu/3, /kiosk가 같은 getMenus를 쓰니 한 번에 새로 받아요"), 5, REVC))
 o.append(why("기간만 정하면 바뀐 순간을 몰라요. 바꾼 쪽이 주소를 열어 바로 알려요", 5))
-W("p3tag", o, "기간만으로는 메뉴가 바뀐 순간을 알 수 없어요. 그래서 메모에 태그를 달아 두고, 바뀌었을 때 그 태그의 메모를 버리게 해요. getMenus에 cacheTag를 적고 이름 menus를 붙여요. 이름은 내가 정하는 글자예요. 버리는 쪽은 99에서 맛본 Route Handler로 만들어요. app/api/revalidate/menus 폴더에 route.ts를 두고, GET 함수에서 revalidateTag에 같은 이름 menus를 넣어요. 사장님이 menus.json을 고친 뒤 브라우저로 이 주소를 열면 revalidated true가 나오고, menus 태그를 단 메모가 버려져요. 메뉴 목록, 메뉴 상세, 키오스크가 모두 getMenus를 쓰니 한 번에 새로 받아요. revalidateTag는 Route Handler나 Server Action에서만 부를 수 있어요. 누구나 열 수 있는 주소라서 실제 서비스에서는 비밀 값을 확인하는 식으로 막아야 하는데, 그건 백엔드 수업에서 배워요." + PRET + SHOT)
+W("p3tag", o, "기간만으로는 메뉴가 바뀐 순간을 알 수 없어요. 그래서 메모에 태그를 달아 두고, 바뀌었을 때 그 태그의 메모를 버리게 해요. getMenus에 cacheTag를 적고 이름 menus를 붙여요. 이름은 내가 정하는 글자예요. 버리는 쪽은 6강에서 맛본 Route Handler로 만들어요. app/api/revalidate/menus 폴더에 route.ts를 두고, GET 함수에서 revalidateTag에 같은 이름 menus를 넣어요. 사장님이 menus.json을 고친 뒤 브라우저로 이 주소를 열면 revalidated true가 나오고, menus 태그를 단 메모가 버려져요. 메뉴 목록, 메뉴 상세, 키오스크가 모두 getMenus를 쓰니 한 번에 새로 받아요. revalidateTag는 Route Handler나 Server Action에서만 부를 수 있어요. 이 주소는 로그인도 비밀 값도 확인하지 않아서 누구나 부를 수 있어요. 연습할 때는 괜찮지만, 손님을 받는 사이트로 올리기 전에는 주소를 지우거나 비밀 값을 확인한 요청만 받게 고쳐야 해요." + PRET + SHOT)
 
 o = [sec("p3maxnow")] + head(P3, "두 번째 칸: \"max\"는 한 번 옛 값을 주고, { expire: 0 }은 바로 새로 받아요")
 
@@ -350,7 +350,7 @@ o += flow_row(566, 'revalidateTag("menus", { expire: 0 });', REVC,
 o.append(card(1460, 580, 334, 330, p(f"font-size:24px;font-weight:900;color:{REVC}", "언제 무엇을")
          + p(f"margin-top:10px;font-size:23px;line-height:1.55;color:{INK}", '<b>"max"</b><br>공지, 소개처럼<br>조금 늦어도 될 때<br><b>{ expire: 0 }</b><br>품절, 가격처럼<br>바로 보여야 할 때'), 3, REVC))
 o.append(caption(930, "\"max\"는 공식 문서가 권하는 기본이에요. 바로 보여야 할 때만 { expire: 0 }을 써요", 4, INK, 28))
-W("p3maxnow", o, "revalidateTag의 두 번째 칸은 버리는 방법이에요. 위는 max예요. 주소를 열면 메모에 옛 값이라는 표시만 해요. 다음 손님은 옛 값 4500원을 바로 받고, 그 뒤에 Next가 파이썬 서버에 물어요. 그다음 손님부터 4300원이에요. 앞 장의 minutes에서 1분이 지났을 때와 같은 방식이에요. 아래는 expire 0이에요. 메모를 바로 버려서 다음 손님 때 파이썬 서버에 물어 4300원을 줘요. 그 손님은 파이썬 서버가 답할 때까지 기다려요. 공식 문서는 max를 권해요. 품절이나 가격처럼 한 명이라도 옛 값을 보면 곤란할 때만 expire 0을 써요. 카드 그림은 실제 메뉴 페이지에서 아메리카노 카드만 잘라 낸 거예요." + SHOT)
+W("p3maxnow", o, "revalidateTag의 두 번째 칸은 버리는 방법이에요. 위는 max예요. 주소를 열면 메모에 옛 값이라는 표시만 해요. 다음 손님은 옛 값 4500원을 바로 받고, 그 뒤에 Next가 파이썬 서버에 물어요. 그다음 손님부터 4300원이에요. 앞 장의 minutes에서 1분이 지났을 때와 같은 방식이에요. 아래는 expire 0이에요. 메모를 바로 버려서 다음 손님 때 파이썬 서버에 물어 4300원을 줘요. 그 손님은 파이썬 서버가 답할 때까지 기다려요. 공식 문서는 max를 권해요. 품절이나 가격처럼 다음 손님부터 바로 새 값이어야 할 때만 expire 0을 써요. 카드 그림은 실제 메뉴 페이지에서 아메리카노 카드만 잘라 낸 거예요." + SHOT)
 
 o = [sec("p3path")] + head(P3, "revalidatePath는 그 주소의 메모를 모두, revalidateTag는 그 태그만 버려요")
 for k, (st, f, shot, ttl, sub, od) in enumerate([("notice", "app/api/revalidate/path/route.ts", "path_v", "주소로 버리기", "/menu에서 쓴 메모를 모두: 메뉴와 공지", None),
@@ -372,8 +372,8 @@ W("p3path", o, "태그 대신 주소로 버리는 revalidatePath도 있어요. 6
 o = [sec("p3none")] + head(P3, "모든 데이터를 적어 두지는 않아요")
 TN = [("데이터", "바뀌는 빠르기", "손님마다 다른가", "이렇게 해요"),
       ("메뉴, 공지", "하루에 몇 번", "모두 같아요", "\"use cache\" + 태그로 버리기"),
-      ("주문 대기 번호", "몇 초마다", "모두 같아요", "적지 않고 99처럼 매번 fetch"),
-      ("장바구니", "누를 때마다", "손님마다 달라요", "브라우저에 (88 state, 91 localStorage)")]
+      ("주문 대기 번호", "몇 초마다", "모두 같아요", "적지 않고 6강처럼 매번 fetch"),
+      ("장바구니", "누를 때마다", "손님마다 달라요", "브라우저에 (React 9강 state, React 12강 localStorage)")]
 rows_ = []
 for k, row in enumerate(TN):
     hd = k == 0
@@ -385,5 +385,5 @@ for k, row in enumerate(TN):
                  + p(f"flex:1;font-size:28px;font-weight:{900 if hd else 700};color:{col}", e(row[3])) + '</div>')
 o.append(f'<div{STAGGER(1, 90)} style="position:absolute;left:96px;top:210px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
 o.append(caption(720, "\"use cache\"는 모든 손님이 같은 값을 받아도 되는 데이터에 붙여요", 2, CACHEC, 32))
-o.append(note(96, 790, 1728, "Next 서버의 메모는 모든 손님이 같이 봐요. 손님마다 다른 값을 적어 두면 다른 손님에게 보일 수 있어요.<br>안 붙인 fetch는 99처럼 매번 새로 물어요. 그게 Next 16의 기본이에요.", SUB, 26, fade(3)))
-W("p3none", o, "모든 데이터를 적어 두지는 않아요. 메뉴와 공지는 하루에 몇 번 바뀌고 모든 손님에게 같아서 use cache와 태그가 잘 맞아요. 주문 대기 번호처럼 몇 초마다 바뀌는 값은 적어 둘 이유가 없어요. 99처럼 매번 받아요. 장바구니처럼 손님마다 다른 값은 Next 서버의 메모에 두면 안 돼요. 메모는 모든 손님이 같이 보기 때문이에요. 88의 state나 91의 localStorage처럼 브라우저에 둬요. use cache를 안 붙인 fetch는 99처럼 매번 새로 물어요. Next 16은 그게 기본이고, 적어 둘 곳만 골라서 붙여요.")
+o.append(note(96, 790, 1728, "Next 서버의 메모는 모든 손님이 같이 봐요. 손님마다 다른 값을 적어 두면 다른 손님에게 보일 수 있어요.<br>안 붙인 fetch는 6강처럼 매번 새로 물어요. 그게 Next 16의 기본이에요.", SUB, 26, fade(3)))
+W("p3none", o, "모든 데이터를 적어 두지는 않아요. 메뉴와 공지는 하루에 몇 번 바뀌고 모든 손님에게 같아서 use cache와 태그가 잘 맞아요. 주문 대기 번호처럼 몇 초마다 바뀌는 값은 적어 둘 이유가 없어요. 6강처럼 매번 받아요. 장바구니처럼 손님마다 다른 값은 Next 서버의 메모에 두면 안 돼요. 메모는 모든 손님이 같이 보기 때문이에요. React 9강의 state나 React 12강의 localStorage처럼 브라우저에 둬요. use cache를 안 붙인 fetch는 6강처럼 매번 새로 물어요. Next 16은 그게 기본이고, 적어 둘 곳만 골라서 붙여요.")

@@ -1,0 +1,86 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-21T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "LLM은 어떻게 답을 만드나요",
+  "order": [
+    "cover",
+    "toc",
+    "twice",
+    "hours",
+    "big",
+    "install",
+    "first",
+    "list_ps",
+    "verbose",
+    "ko_en",
+    "pieces",
+    "loop",
+    "candidates",
+    "temp_json",
+    "temp_runs",
+    "sure",
+    "context",
+    "dontknow",
+    "compare",
+    "e_server",
+    "e_model",
+    "x_copy",
+    "x_exact",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "들어가기",
+      "start": "twice"
+    },
+    "p2": {
+      "description": "내 컴퓨터에서 묻기",
+      "start": "install"
+    },
+    "p3": {
+      "description": "토큰",
+      "start": "verbose"
+    },
+    "p4": {
+      "description": "다음 토큰 고르기",
+      "start": "loop"
+    },
+    "p5": {
+      "description": "컨텍스트 창과 환각",
+      "start": "context"
+    },
+    "p6": {
+      "description": "비교와 오류",
+      "start": "compare"
+    },
+    "p7": {
+      "description": "실제 상황",
+      "start": "x_copy"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

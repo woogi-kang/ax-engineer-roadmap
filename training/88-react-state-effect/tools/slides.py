@@ -37,7 +37,7 @@ def node_box(x, y, w, h, title, sub, color, attrs="", fs=28, mono=False):
 # cover
 # =====================================================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 88</p>',
+       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · React 9강</p>',
        f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">useState와<br>useEffect</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">눌러서 바뀌는 값을 기억하고<br>그린 다음에 할 일을 맡겨요</p>']
 CX, CY = 1180, 250
@@ -53,7 +53,7 @@ cov.append(text(3, "cov-n", "1잔"))
 cov.append(text(4, "cov-n", "2잔"))
 cov.append(code_chip(CX, CY + 340, col("const ", SY["kw"], False) + "[" + col("qty", "#7FB2FF") + ", " + col("setQty", "#F2B25C") + "] = " + col("useState", SY["fn"], False) + "(" + col("0", "#5FD3C8") + ");", 27, rise(2)))
 cov.append(code_chip(CX, CY + 450, col("useEffect", SY["fn"], False) + "(() =&gt; { " + col("…", "#7EE0A1") + " }, " + col("[qty]", "#F28DC0") + ");", 27, rise(2)))
-W("cover", cov, "오늘은 버튼을 누르면 바뀌는 화면을 만들어요. 87에서 메뉴 배열을 map으로 그려 카드 네 장을 만들었어요. 오늘은 카드마다 + 버튼을 달아 몇 잔인지 세요. 그냥 변수로는 화면이 안 바뀌어서 useState를 써요. 그리고 화면을 그린 다음에 할 일, 예를 들어 탭 제목 바꾸기나 타이머는 useEffect에 맡겨요. 이 덱은 수업 내용을 복습하도록 정리했어요.")
+W("cover", cov, "오늘은 버튼을 누르면 바뀌는 화면을 만들어요. 8강에서 메뉴 배열을 map으로 그려 카드 네 장을 만들었어요. 오늘은 카드마다 + 버튼을 달아 몇 잔인지 세어 봐요. 그냥 변수로는 화면이 안 바뀌어서 useState를 써요. 그리고 화면을 그린 다음에 할 일, 예를 들어 탭 제목 바꾸기나 타이머는 useEffect에 맡겨요. 이 덱은 수업 내용을 복습하도록 정리했어요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
@@ -77,7 +77,7 @@ o.append(console(BX, 190 + bv.h + 30, BW, cv, 21, rise(2)))
 o.append(sat_label(BX, 190 + bv.h + 30 + 48 + len(cv) * 52 + 14, "+를 세 번 누른 뒤의 Console", GRAY, rise(2)))
 o.append(box(3, *bv.rect(qty_span("var", "var3"), 4), RED, 4, 8))
 o.append(tag(BX, 960, "Console은 1, 2, 3인데 화면은 0잔", RED, 3, 30, lead=False))
-W("why", o, "변수 값을 바꿔도 화면은 그대로예요. 87에서 만든 카드의 담기 버튼 자리에 + 버튼을 달았어요. 품절 안내를 고르는 삼항은 잠깐 빼 두고 6파트에서 다시 합쳐요. 그리고 몇 잔인지 담을 변수 qty를 let으로 만들었어요. 버튼을 누르면 qty에 1을 더하고 Console에 찍어요. 세 번 눌렀어요. Console에는 1, 2, 3이 찍혀서 값은 잘 올라가요. 그런데 카드에는 여전히 0잔이에요. 74, 75에서는 textContent를 직접 바꿔서 화면을 고쳤어요. React에서는 화면을 React가 그려요. 그래서 값이 바뀌었다는 걸 React에게 알려야 해요." + SHOT + PRET + CONS, ("p1", "왜 state가 필요할까요"))
+W("why", o, "변수 값을 바꿔도 화면은 그대로예요. 8강에서 만든 카드의 담기 버튼 자리에 + 버튼을 달았어요. 품절 안내를 고르는 삼항은 잠깐 빼 두고 6파트에서 다시 합쳐요. 그리고 몇 잔인지 담을 변수 qty를 let으로 만들었어요. 버튼을 누르면 qty에 1을 더하고 Console에 찍어요. 세 번 눌렀어요. Console에는 1, 2, 3이 찍혀서 값은 잘 올라가요. 그런데 카드에는 여전히 0잔이에요. 자바스크립트 8강, 9강에서는 textContent를 직접 바꿔서 화면을 고쳤어요. React에서는 화면을 React가 그려요. 그래서 값이 바뀌었다는 걸 React에게 알려야 해요." + SHOT + PRET + CONS, ("p1", "왜 state가 필요할까요"))
 
 # big picture
 o = [sec("big")] + head(P1, "React는 컴포넌트 함수를 다시 불러서 화면을 새로 그려요")
@@ -120,7 +120,7 @@ o.append(cursor_off(5))
 o.append(box(5, *bs.rect(qty_span("state", "state3"), 4), GR, 4, 8))
 o.append(tag(BX, 190 + bs.h + 50, "+를 세 번 누르면 3잔", GR, 5, 30, lead=False))
 o.append(why("let은 함수가 다시 불릴 때 0으로 돌아가요. useState는 값을 React가 맡아 둬서 다음에도 남아요", 6))
-W("smallest", o, "useState를 쓰면 화면이 따라 바뀌어요. 맨 위에서 react 패키지의 useState를 가져와요. 함수 안 첫 줄에서 useState(0)을 부르면 처음 값이 0인 칸이 생기고, 지금 값 qty와 값을 바꾸는 함수 setQty를 돌려줘요. 버튼의 onClick에서 setQty(qty + 1)을 부르면 React가 값을 1로 바꾸고 MenuCard를 다시 불러요. 세 번 누르니 3잔이에요. 변수 대신 이렇게 React가 기억하는 값을 state, 우리말로 상태라고 불러요. onClick에 함수를 넘기는 모양은 89에서 자세히 봐요. 3번에서 8번 줄의 타입과 13번 줄의 이름 묶음은 접어서 ⋯로 보여 줘요." + SHOT + PRET)
+W("smallest", o, "useState를 쓰면 화면이 따라 바뀌어요. 맨 위에서 react 패키지의 useState를 가져와요. 함수 안 첫 줄에서 useState(0)을 부르면 처음 값이 0인 칸이 생기고, 지금 값 qty와 값을 바꾸는 함수 setQty를 돌려줘요. 버튼의 onClick에서 setQty(qty + 1)을 부르면 React가 값을 1로 바꾸고 MenuCard를 다시 불러요. 세 번 누르니 3잔이에요. 변수 대신 이렇게 React가 기억하는 값을 state, 우리말로 상태라고 불러요. onClick에 함수를 넘기는 모양은 10강에서 자세히 봐요. 3번에서 8번 줄의 타입과 14번 줄의 이름 묶음은 접어서 ⋯로 보여 줘요." + SHOT + PRET)
 
 # hook
 o = [sec("hook")] + head(P1, "use로 시작하는 React 함수를 hook이라고 불러요")
@@ -163,13 +163,13 @@ for x_, w_, c_, t1, t2, od, lx in ((xs_val, 3, VAL, "지금 값", "화면에 보
     o.append(p(f"position:absolute;left:{lx}px;top:{yb + 138}px;width:480px;font-size:26px;line-height:1.4;color:{SUB};white-space:nowrap", t2, fade(od)))
 # 71 and 83 links
 o.append(f'<div{rise(4)} style="position:absolute;left:96px;top:700px;width:820px;height:170px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};padding:24px 30px">'
-         + p(f"font-size:24px;font-weight:700;color:{GRAY}", "71에서 본 배열 구조 분해")
+         + p(f"font-size:24px;font-weight:700;color:{GRAY}", "자바스크립트 6강에서 본 배열 구조 분해")
          + p(f"margin-top:14px;font-family:{MONO};font-size:28px;color:{INK}", light('const [a, b] = ["라떼", "모카"];')) + '</div>')
 o.append(f'<div{rise(5)} style="position:absolute;left:960px;top:700px;width:864px;height:170px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};padding:24px 30px">'
          + p(f"font-size:24px;font-weight:700;color:{GRAY}", "이름 짓는 약속")
          + p(f"margin-top:14px;font-size:28px;line-height:1.45;color:{INK}", "값이 <b style='color:" + VAL + "'>qty</b>면 함수는 <b style='color:" + SET + "'>setQty</b>. 처음 값이 0이라 TypeScript가 qty를 number로 알아요") + '</div>')
-o.append(why("두 칸을 한 줄에 이름 붙여 받으려고 71의 배열 구조 분해를 써요", 6))
-W("read", o, "useState를 부르는 줄을 하나씩 읽어 봐요. useState(0)의 0은 처음 값이에요. 맨 처음 그릴 때 한 번만 쓰여요. useState는 두 칸짜리 배열을 돌려줘요. 첫 칸은 지금 값이고, 둘째 칸은 값을 바꾸는 함수예요. 71에서 배운 배열 구조 분해로 두 칸에 qty와 setQty라는 이름을 붙여 받아요. 이름은 마음대로 지어도 되지만 값 이름 앞에 set을 붙이는 것이 약속이에요. 처음 값이 숫자 0이라서 TypeScript는 qty를 number로 알아서 타입을 따로 안 적어도 돼요. qty는 const라서 qty = 1처럼 직접 바꾸지 않고 늘 setQty로 바꿔요.")
+o.append(why("두 칸을 한 줄에 이름 붙여 받으려고 자바스크립트 6강의 배열 구조 분해를 써요", 6))
+W("read", o, "useState를 부르는 줄을 하나씩 읽어 봐요. useState(0)의 0은 처음 값이에요. 맨 처음 그릴 때 한 번만 쓰여요. useState는 두 칸짜리 배열을 돌려줘요. 첫 칸은 지금 값이고, 둘째 칸은 값을 바꾸는 함수예요. 자바스크립트 6강에서 배운 배열 구조 분해로 두 칸에 qty와 setQty라는 이름을 붙여 받아요. 이름은 마음대로 지어도 되지만 값 이름 앞에 set을 붙이는 것이 약속이에요. 처음 값이 숫자 0이라서 TypeScript는 qty를 number로 알아서 타입을 따로 안 적어도 돼요. qty는 const라서 qty = 1처럼 직접 바꾸지 않고 늘 setQty로 바꿔요.")
 
 # which card draws again
 o = [sec("render")] + head(P2, "누른 카드의 함수만 다시 불려요")
@@ -192,7 +192,7 @@ o.append(f'<div{rise(3)}>' + brd.html() + '</div>')
 o.append(box(3, *brd.rect(qty_span("render", "render1"), 4), GR, 4, 8))
 o.append(tag(660, 700, "라떼, 모카, 녹차는 다시 불리지 않아요", GR, 4, 28, lead=False, w=420))
 o.append(tag(660, 830, "같은 줄이 두 번씩 찍히는 까닭은 4파트에서 봐요", GRAY, 5, 24, lead=False, w=420))
-W("render", o, "setQty를 부르면 어느 함수가 다시 불리는지 Console로 확인해 봐요. MenuCard 맨 위에 console.log를 넣어 함수가 불릴 때마다 메뉴 이름과 qty를 찍어요. 처음 열면 카드 네 장을 그리느라 네 메뉴가 모두 찍혀요. 아메리카노 카드의 +를 한 번 누르면 아메리카노 1만 찍혀요. state가 바뀐 컴포넌트만 다시 불린다는 뜻이에요. 같은 줄이 두 번씩 찍히는 건 개발할 때만 React가 일부러 두 번 불러 보기 때문이에요. 4파트에서 자세히 봐요." + PRET + CONS)
+W("render", o, "setQty를 부르면 어느 함수가 다시 불리는지 Console로 확인해 봐요. MenuCard 맨 위에 console.log를 넣어 함수가 불릴 때마다 메뉴 이름과 qty를 찍어요. 처음 열면 카드 네 장을 그리느라 네 메뉴가 모두 찍혀요. 아메리카노 카드의 +를 한 번 누르면 아메리카노 1만 찍혀요. qty는 그 카드의 state라서 그 카드의 함수만 다시 불렸어요. state를 가진 컴포넌트가 다시 불리면 그 안에서 그리는 자식도 따라 불려요. 여기서는 카드 안에 자식이 없어서 카드 하나로 끝났어요. 19쪽의 검색어는 MenuList의 state라서, 검색어가 바뀌면 MenuList와 그 안의 카드가 같이 불려요. 같은 줄이 두 번씩 찍히는 건 개발할 때만 React가 일부러 두 번 불러 보기 때문이에요. 4파트에서 자세히 봐요." + PRET + CONS)
 
 # every card keeps its own
 o = [sec("each")] + head(P2, "카드마다 자기 qty를 따로 가져요")
@@ -263,7 +263,7 @@ for k, (t_, c_) in enumerate(chain):
     xx += w_ + 30
 o.append(tag(96, CY_ + 130, "앞 부탁의 결과가 다음 prev로 들어가요", INK, 2, 26, lead=False))
 o.append(why("앞에서 바꾼 값에 이어서 계산해야 할 때 지금 값 대신 prev를 받아요", 4))
-W("prev", o, "setQty에 값 대신 함수를 넘기면 앞에서 부탁한 결과에 이어서 계산해요. (prev) => prev + 1은 69의 화살표 함수예요. React가 이 함수를 부를 때 그때까지의 가장 새로운 값을 prev로 넣어 줘요. 첫 번째 부탁은 0을 받아 1을 돌려주고, 두 번째 부탁은 그 1을 받아 2를 돌려줘요. 그래서 +2를 한 번 누르면 2잔이 돼요. prev라는 이름은 이전 값이라는 뜻의 약속이에요. 지금 값으로 다음 값을 계산할 때는 이 모양을 쓰면 안전해요." + SHOT + PRET)
+W("prev", o, "setQty에 값 대신 함수를 넘기면 앞에서 부탁한 결과에 이어서 계산해요. (prev) => prev + 1은 자바스크립트 4강의 화살표 함수예요. React가 이 함수를 부를 때 그때까지의 가장 새로운 값을 prev로 넣어 줘요. 첫 번째 부탁은 0을 받아 1을 돌려주고, 두 번째 부탁은 그 1을 받아 2를 돌려줘요. 그래서 +2를 한 번 누르면 2잔이 돼요. prev라는 이름은 이전 값이라는 뜻의 약속이에요. 지금 값으로 다음 값을 계산할 때는 이 모양을 쓰면 안전해요." + SHOT + PRET)
 
 # array: push
 o = [sec("push")] + head(P2, "push로 배열을 고치면 화면이 그대로예요")
@@ -279,7 +279,7 @@ o.append(console(BX, 190 + bh.h + 30, BW, ch_, 21, rise(2)))
 o.append(sat_label(BX, 190 + bh.h + 30 + 48 + len(ch_) * 52 + 14, "라떼 담기를 두 번 누른 뒤", GRAY, rise(2)))
 o.append(box(3, *bh.rect([x for x in dom("push", "push")["p"] if x["text"].startswith("주문")][0]["rect"], 6), RED, 4, 8))
 o.append(tag(BX, 960, "배열에는 라떼 두 잔, 화면은 비어 있어요", RED, 3, 28, lead=False))
-W("push", o, "배열도 state에 담을 수 있어요. 주문한 메뉴를 쌓는 OrderLog를 만들어요. useState<string[]>([])로 글자 배열 칸을 만들고, 라떼 담기를 누르면 70에서 배운 push로 라떼를 넣은 뒤 setOrders에 넘겼어요. 두 번 누르니 Console의 배열에는 라떼가 두 개 들어 있어요. 그런데 화면은 주문 칸이 비어 있고 모두 0잔이에요. push는 원래 배열을 고쳐요. setOrders에 넘긴 것이 처음 받은 배열과 같은 배열이라서 React는 바뀐 게 없다고 보고 다시 그리지 않아요." + SHOT + PRET + CONS)
+W("push", o, "배열도 state에 담을 수 있어요. 주문한 메뉴를 쌓는 OrderLog를 만들어요. useState<string[]>([])로 글자 배열 칸을 만들고, 라떼 담기를 누르면 자바스크립트 5강에서 배운 push로 라떼를 넣은 뒤 setOrders에 넘겼어요. 두 번 누르니 Console의 배열에는 라떼가 두 개 들어 있어요. 그런데 화면은 주문 칸이 비어 있고 모두 0잔이에요. push는 원래 배열을 고쳐요. setOrders에 넘긴 것이 처음 받은 배열과 같은 배열이라서 React는 바뀐 게 없다고 보고 다시 그리지 않아요." + SHOT + PRET + CONS)
 
 # array: spread
 o = [sec("spread")] + head(P2, "펼치기로 새 배열을 만들어 넘기면 화면이 바뀌어요")
@@ -288,7 +288,7 @@ o.append(ed_.html())
 i_sp2 = ed_.find("setOrders([...orders")
 o.append(ed_.tint(1, i_sp2, 1, GR, 0.24))
 o.append(ed_.under(2, i_sp2, "...orders", GR, 5))
-o.append(tag(ed_.end(i_sp2) + 30, ed_.cy(i_sp2), "77의 펼치기", GR, 2, 26))
+o.append(tag(ed_.end(i_sp2) + 30, ed_.cy(i_sp2), "자바스크립트 11강의 펼치기", GR, 2, 26))
 bsd = Browser(BX, 190, BW, "spread", h_css=300)
 o.append(bsd.html())
 o.append(box(3, *bsd.rect([x for x in dom("spread", "spread")["p"] if x["text"].startswith("주문")][0]["rect"], 6), GR, 4, 8))
@@ -299,7 +299,7 @@ o.append(arrow(BX + 170, AY + 30, BX + 250, AY + 30, GR, 4, 4, 14))
 o.append(p(f"position:absolute;left:{BX + 262}px;top:{AY}px;padding:12px 20px;border-radius:12px;border:3px solid {GR};font-family:{MONO};font-size:24px;font-weight:700;color:{GR};white-space:nowrap", '["라떼", "라떼"]', rise(4)))
 o.append(tag(BX, AY + 110, "새 배열이라 React가 바뀐 걸 알아요", GR, 4, 24, lead=False))
 o.append(why("원래 배열을 고치면 React가 바뀐 줄 몰라요. 새 배열을 넘겨야 다시 그려요", 5))
-W("spread", o, "원래 배열은 그대로 두고 새 배열을 만들어 넘겨요. [...orders, \"라떼\"]는 77에서 배운 펼치기예요. 지금 orders의 칸을 모두 펼쳐 담고 맨 끝에 라떼를 더한 새 배열이에요. setOrders에 새 배열을 넘기면 React는 전과 다른 배열이 왔으니 다시 그려요. 라떼 담기를 두 번 누르니 주문: 라떼, 라떼, 모두 2잔이 보여요. state에 담은 배열과 객체는 직접 고치지 않고 늘 새로 만들어 넘겨요." + SHOT + PRET)
+W("spread", o, "원래 배열은 그대로 두고 새 배열을 만들어 넘겨요. [...orders, \"라떼\"]는 자바스크립트 11강에서 배운 펼치기예요. 지금 orders의 칸을 모두 펼쳐 담고 맨 끝에 라떼를 더한 새 배열이에요. setOrders에 새 배열을 넘기면 React는 전과 다른 배열이 왔으니 다시 그려요. 라떼 담기를 두 번 누르니 주문: 라떼, 라떼, 모두 2잔이 보여요. state에 담은 배열과 객체는 직접 고치지 않고 늘 새로 만들어 넘겨요." + SHOT + PRET)
 
 # angle brackets
 o = [sec("angle")] + head(P2, "빈 배열로 시작할 때는 꺾쇠 안에 타입을 적어요")
@@ -315,7 +315,7 @@ o.append(hover(en_.left + 300, en_.ly(i_sq) + en_.fs * 1.6, 760, msg, code, 2))
 o.append(tag(96, 730, "빈 배열 [ ]만 보고는 무엇을 담을지 몰라서 never(아무것도 못 담음)로 정해요", INK, 3, 26, lead=False))
 o.append(code_chip(96, 800, col("const ", SY["kw"], False) + "[orders, setOrders] = " + col("useState", SY["fn"], False) + f'<span style="color:{"#7EE0A1"};font-weight:700">&lt;string[]&gt;</span>' + "([]);", 34, rise(4)))
 o.append(tag(96, 930, "글자를 담는 배열이라고 알려 줘요", GR, 4, 26, lead=False))
-W("angle", o, "빈 배열로 시작하는 state는 꺾쇠 안에 무엇을 담을지 적어요. 꺾쇠를 빼고 useState([])로 적으면 VS Code가 setOrders 줄의 \"라떼\"에 빨간 밑줄을 그어요. TypeScript는 빈 배열만 보고는 무엇을 담을 배열인지 몰라서 아무것도 담을 수 없는 never 배열로 정해요. 그래서 글자를 넣으려고 하면 오류예요. useState<string[]>([])처럼 꺾쇠 안에 string[], 곧 83에서 본 글자 배열 타입을 적으면 돼요. 처음 값이 0이나 \"\"처럼 내용이 있으면 TypeScript가 알아서 정하니 꺾쇠가 필요 없어요." + TSC + PRET)
+W("angle", o, "빈 배열로 시작하는 state는 꺾쇠 안에 무엇을 담을지 적어요. 꺾쇠를 빼고 useState([])로 적으면 VS Code가 setOrders 줄의 \"라떼\"에 빨간 밑줄을 그어요. TypeScript는 빈 배열만 보고는 무엇을 담을 배열인지 몰라서 아무것도 담을 수 없는 never 배열로 정해요. 그래서 글자를 넣으려고 하면 오류예요. useState<string[]>([])처럼 꺾쇠 안에 string[], 곧 4강에서 본 글자 배열 타입을 적으면 돼요. 처음 값이 0이나 \"\"처럼 내용이 있으면 TypeScript가 알아서 정하니 꺾쇠가 필요 없어요." + TSC + PRET)
 
 # object state
 o = [sec("object")] + head(P2, "객체도 펼치기로 새 객체를 만들어 바꿔요")
@@ -329,13 +329,13 @@ for k, (stt, codeline, c_, lab, shot) in enumerate(LB):
     pr = [y for y in dom(stt, shot)["p"] if y["text"].startswith("라떼")][0]["rect"]
     o.append(box(2 + k * 2, *bo.rect(pr, 4), c_, 4, 8))
     o.append(tag(x, 420 + bo.h + 50, "L로 바꾸기를 누른 뒤 " + ("M 그대로" if k == 0 else "L로 바뀜"), c_, 2 + k * 2, 26, lead=False))
-o.append(tag(96, 960, "같은 객체를 넘기면 바뀐 줄 몰라요. 같은 키는 뒤에 적은 값이 이겨요(77)", INK, 5, 28, lead=False))
-W("object", o, "객체 state도 배열과 같아요. 라떼의 크기와 샷을 option 객체 하나에 담았어요. 왼쪽처럼 option.size에 L을 넣고 그 객체를 setOption에 넘기면 화면은 M 그대로예요. Console에 찍어 보면 객체 안은 L로 바뀌었지만, 넘긴 객체가 처음 받은 그 객체라서 React는 다시 그리지 않아요. 오른쪽처럼 77의 객체 펼치기로 { ...option, size: \"L\" }을 넘기면 샷은 그대로 두고 크기만 L인 새 객체가 돼요. 같은 키를 두 번 적으면 뒤에 적은 값이 이긴다는 것도 77에서 봤어요." + SHOT + PRET)
+o.append(tag(96, 960, "같은 객체를 넘기면 바뀐 줄 몰라요. 같은 키는 뒤에 적은 값이 이겨요(자바스크립트 11강)", INK, 5, 28, lead=False))
+W("object", o, "객체 state도 배열과 같아요. 라떼의 크기와 샷을 option 객체 하나에 담았어요. 왼쪽처럼 option.size에 L을 넣고 그 객체를 setOption에 넘기면 화면은 M 그대로예요. Console에 찍어 보면 객체 안은 L로 바뀌었지만, 넘긴 객체가 처음 받은 그 객체라서 React는 다시 그리지 않아요. 오른쪽처럼 자바스크립트 11강의 객체 펼치기로 { ...option, size: \"L\" }을 넘기면 샷은 그대로 두고 크기만 L인 새 객체가 돼요. 같은 키를 두 번 적으면 뒤에 적은 값이 이긴다는 것도 자바스크립트 11강에서 봤어요." + SHOT + PRET)
 
 # compare with 75 and variables
-o = [sec("vs75")] + head(P2, "75에서는 화면을 직접 고쳤고, React에서는 state만 바꿔요")
-VX = [("75 · DOM", "count = count + 1;\ncountEl.textContent = `${count}잔`;", "값을 바꾸고 화면도 내가 직접 고쳐요", GRAY),
-      ("88 · React", "setQty(qty + 1);", "값만 바꾸면 화면은 React가 다시 그려요", RC)]
+o = [sec("vs75")] + head(P2, "자바스크립트 9강에서는 화면을 직접 고쳤고, React에서는 state만 바꿔요")
+VX = [("자바스크립트 9강", "count = count + 1;\ncountEl.textContent = `${count}잔`;", "값을 바꾸고 화면도 내가 직접 고쳐요", GRAY),
+      ("React 9강", "setQty(qty + 1);", "값만 바꾸면 화면은 React가 다시 그려요", RC)]
 for k, (h_, c_, s_, cc) in enumerate(VX):
     y = 210 + k * 250
     o.append(p(f"position:absolute;left:96px;top:{y + 40}px;width:260px;font-size:32px;font-weight:700;color:{cc}", e(h_), rise(1 + k)))
@@ -350,7 +350,7 @@ for k, (a_, b_, c_) in enumerate(TB):
                  + p(f"width:690px;font-size:{26}px;font-weight:{700 if hd else 400};color:{GRAY if hd else INK};font-family:{MONO if b_[0].isascii() and not hd else SANS}", e(b_))
                  + p(f"flex:1;font-size:26px;font-weight:{700 if hd else 400};color:{RC if hd else INK};font-family:{MONO if c_[0].isascii() and not hd else SANS}", e(c_)) + '</div>')
 o.append(f'<div{STAGGER(3, 70)} style="position:absolute;left:96px;top:690px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-W("vs75", o, "75에서 버튼 카운터를 만들 때는 count를 올리고 textContent로 화면 글자를 직접 고쳤어요. 값과 화면을 둘 다 내가 챙겨야 해서 한 곳을 빠뜨리면 숫자가 어긋나요. React에서는 setQty로 값만 바꿔요. 화면을 어떻게 고칠지는 React가 컴포넌트 함수를 다시 불러서 알아서 해요. 아래 표는 그냥 변수와 state를 나란히 놓은 거예요. 화면에 보이는 값, 바뀌면 화면이 따라 바뀌어야 하는 값은 state에 담아요.")
+W("vs75", o, "자바스크립트 9강에서 버튼 카운터를 만들 때는 count를 올리고 textContent로 화면 글자를 직접 고쳤어요. 값과 화면을 둘 다 내가 챙겨야 해서 한 곳을 빠뜨리면 숫자가 어긋나요. React에서는 setQty로 값만 바꿔요. 화면을 어떻게 고칠지는 React가 컴포넌트 함수를 다시 불러서 알아서 해요. 아래 표는 그냥 변수와 state를 나란히 놓은 거예요. 화면에 보이는 값, 바뀌면 화면이 따라 바뀌어야 하는 값은 state에 담아요.")
 
 # =====================================================================================================================
 # Part 3: input
@@ -376,7 +376,7 @@ o.append(box(4, *bi.rect(dom("input", "input1")["input"][0]["rect"], 6), VAL, 4,
 o.append(box(4, *bi.rect([x for x in dom("input", "input1")["p"] if x["text"].startswith("찾는 말")][0]["rect"], 4), GR, 4, 8))
 o.append(tag(BX, 190 + bi.h + 50, "라떼를 치면 아래 글자도 따라 바뀌어요", GR, 4, 26, lead=False))
 o.append(why("칸의 글자를 state에 두면 그 글자로 목록을 거르고, 비우는 일도 setKeyword 한 줄이에요", 5))
-W("input", o, "입력창에 친 글자도 state에 담아요. 87에서 만든 MenuList에 keyword state를 만들고 처음 값은 빈 글자예요. input의 value에 keyword를 넣으면 칸에는 늘 keyword가 보여요. onChange는 칸의 글자가 바뀔 때마다 불리는 함수예요. 75에서 배운 input 이벤트와 같아요. e는 75의 이벤트 객체이고, e.target은 그 입력창, e.target.value는 지금 칸에 든 글자예요. 글자를 칠 때마다 setKeyword로 state를 바꾸니 MenuList가 다시 그려지고 아래 찾는 말: 줄도 같이 바뀌어요. 이렇게 칸의 글자를 state가 쥐고 있는 입력창을 제어 컴포넌트라고 불러요." + SHOT + PRET)
+W("input", o, "입력창에 친 글자도 state에 담아요. 8강에서 만든 MenuList에 keyword state를 만들고 처음 값은 빈 글자예요. input의 value에 keyword를 넣으면 칸에는 늘 keyword가 보여요. onChange는 칸의 글자가 바뀔 때마다 불리는 함수예요. 자바스크립트 9강에서 배운 input 이벤트와 같아요. e는 자바스크립트 9강의 이벤트 객체이고, e.target은 그 입력창, e.target.value는 지금 칸에 든 글자예요. 글자를 칠 때마다 setKeyword로 state를 바꾸니 MenuList가 다시 그려지고 아래 찾는 말: 줄도 같이 바뀌어요. 이렇게 칸의 글자를 state가 쥐고 있는 입력창을 제어 컴포넌트라고 불러요." + SHOT + PRET)
 
 # search
 o = [sec("search")] + head(P3, "친 글자로 메뉴를 걸러 map으로 그려요")
@@ -386,17 +386,17 @@ o.append(eq.html())
 i_f = eq.find("menus.filter")
 i_m = eq.find("shown.map")
 o.append(eq.tint(1, i_f, 1, GR, 0.22))
-o.append(tag(eq.end(i_f) + 24, eq.cy(i_f), "70의 filter", GR, 1, 24))
+o.append(tag(eq.end(i_f) + 24, eq.cy(i_f), "자바스크립트 5강", GR, 1, 21))
 o.append(eq.tint(2, i_m, 1, GR, 0.22))
-o.append(tag(eq.end(i_m) + 24, eq.cy(i_m), "87의 map", GR, 2, 24))
+o.append(tag(eq.end(i_m) + 24, eq.cy(i_m), "8강의 map", GR, 2, 24))
 bq = Browser(0, 0, 520, "search1", h_css=330)
 bq2 = Browser(0, 0, 520, "search2", h_css=330)
 o.append(compare("cmp-search", BX, 190, 520, bq.h, bq.html(), bq2.html(), 50))
-o.append(sat_label(BX, 190 + bq.h + 14, "← 라를 쳤을 때 | 카를 쳤을 때 →", GRAY, rise(3)))
+o.append(sat_label(BX, 190 + bq.h + 14, "← 라를 쳤을 때 | 카를 쳤을 때(아래에 모카도 있어요) →", GRAY, rise(3)))
 FL = ["글자를 쳐요", "setKeyword", "MenuList 다시 불러요", "filter로 걸러요", "map으로 그려요"]
 for k, t_ in enumerate(FL):
     x = 96 + k * 352
     o.append(p(f"position:absolute;left:{x}px;top:860px;width:300px;height:70px;box-sizing:border-box;border-radius:12px;background:#FFFFFF;border:2px solid {RC};font-family:{MONO if t_.isascii() else SANS};font-size:24px;font-weight:700;color:{RC};text-align:center;line-height:66px;white-space:nowrap", e(t_), rise(4) + DELAY(k * 90)))
     if k:
         o.append(arrow(x - 48, 895, x - 6, 895, RC, 4, 4, 12))
-W("search", o, "검색창을 완성해요. MenuList가 다시 그려질 때마다 menus.filter로 이름에 keyword가 들어 있는 메뉴만 골라 shown에 담아요. 70의 filter와 66의 includes예요. 그리고 87에서 menus.map으로 그리던 자리를 shown.map으로 바꿔요. 라를 치면 라떼만, 카를 치면 아메리카노만 남아요. 오른쪽 막대를 끌어 두 화면을 비교해 봐요. 걸러 낸 목록은 따로 state에 담지 않아요. keyword만 있으면 언제든 계산할 수 있으니까요. 칸을 비우면 빈 글자는 모든 이름에 들어 있어서 네 메뉴가 다 보여요." + SHOT + PRET)
+W("search", o, "검색창을 완성해요. MenuList가 다시 그려질 때마다 menus.filter로 이름에 keyword가 들어 있는 메뉴만 골라 shown에 담아요. 자바스크립트 5강의 filter와 자바스크립트 1강의 includes예요. 그리고 8강에서 menus.map으로 그리던 자리를 shown.map으로 바꿔요. 라를 치면 라떼만 남아요. 카를 치면 이름에 카가 든 아메리카노와 모카가 남아요. 오른쪽 막대를 끌어 두 화면을 비교해 봐요. 그림에는 맨 위 카드까지만 보여요. 걸러 낸 목록은 따로 state에 담지 않아요. keyword만 있으면 언제든 계산할 수 있으니까요. 칸을 비우면 빈 글자는 모든 이름에 들어 있어서 네 메뉴가 다 보여요." + SHOT + PRET)

@@ -1,0 +1,125 @@
+/* 1. 기본: 모든 태그와 body */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0 auto;
+  max-width: 1080px;
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  color: #1d2330;
+  line-height: 1.7;
+  background-color: #f6f5f1;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "header"
+    "main"
+    "aside"
+    "footer";
+  gap: 24px;
+}
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 50%;
+}
+h2 {
+  font-size: 1.75rem;
+}
+
+/* 2. 머리와 메뉴 */
+header {
+  grid-area: header;
+  padding: 24px;
+  background-color: #e5ecfa;
+  border-radius: 0 0 16px 16px;
+}
+h1 {
+  color: #2459c9;
+  font-size: 2.5rem;
+}
+.hello {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #4a5262;
+}
+nav ul {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+nav a {
+  color: #2459c9;
+  text-decoration: none;
+}
+
+/* 3. 본문 */
+main {
+  grid-area: main;
+  padding: 24px;
+}
+section {
+  margin-bottom: 32px;
+}
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+article {
+  border: 2px solid #c9ced8;
+  border-radius: 12px;
+  background-color: #ffffff;
+  padding: 16px 20px;
+}
+#contact {
+  color: #b26a00;
+}
+
+/* 4. 옆 칸과 바닥 */
+aside {
+  grid-area: aside;
+  align-self: start;
+  border-left: 6px solid #a23b72;
+  background-color: #f6e7ef;
+  padding: 8px 20px;
+}
+footer {
+  grid-area: footer;
+  padding: 24px;
+  text-align: center;
+  background-color: #3f5873;
+  color: #ffffff;
+  border-radius: 16px 16px 0 0;
+}
+
+/* 5. 화면 폭 (11강): 항상 맨 아래 */
+@media (width >= 600px) {
+  .intro {
+    flex-direction: row;
+    align-items: center;
+  }
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (width >= 900px) {
+  body {
+    grid-template-columns: 1fr 260px;
+    grid-template-areas:
+      "header header"
+      "main aside"
+      "footer footer";
+  }
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

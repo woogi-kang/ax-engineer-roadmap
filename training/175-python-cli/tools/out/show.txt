@@ -1,0 +1,4 @@
+$ uv run show.py mon.txt 10000
+['show.py', 'mon.txt', '10000']
+$ uv run show.py
+['show.py']

@@ -8,7 +8,7 @@
       "page": 6,
       "part": "1. 링크",
       "title": "a 한 줄이면 링크가 돼요",
-      "goal": "글자를 바꿔 보세요. 이 칸에서는 안전을 위해 눌러도 이동하지 않아요. 내 컴퓨터에서는 소개 페이지로 가요.",
+      "goal": "</a>와 여는 태그 사이의 글자를 바꿔 보세요. 밑줄 그은 글자가 바뀌어요. 이 칸에서는 눌러도 이동하지 않아요. 내 컴퓨터에서는 소개 페이지로 가요.",
       "code": "<p><a href=\"about.html\">더 자세한 소개 보기</a></p>\n"
     },
     {
@@ -16,7 +16,7 @@
       "page": 8,
       "part": "1. 링크",
       "title": "주소 전체와 파일 이름만",
-      "goal": "href 값을 바꿔 보세요. 주소 전체는 다른 사이트로, 파일 이름만 적으면 같은 폴더 안으로 가요.",
+      "goal": "이 칸에서는 눌러도 이동하지 않아요. 세 줄을 내 컴퓨터의 index.html에 붙여 넣고 저장한 뒤 하나씩 눌러 주소창을 봐요. 아직 만들지 않은 파일로 가면 File not found가 떠요. 다 봤으면 지워요.",
       "code": "<p><a href=\"https://www.example.com\">다른 사이트로 가요</a></p>\n<p><a href=\"about.html\">같은 폴더의 about.html로 가요</a></p>\n<p><a href=\"blog/first.html\">blog 폴더 안 first.html로 가요</a></p>\n"
     },
     {
@@ -24,7 +24,7 @@
       "page": 11,
       "part": "1. 링크",
       "title": "새 탭과 메일, 전화",
-      "goal": "target=\"_blank\"는 다른 사이트에만 붙여요. mailto:와 tel:도 봐요.",
+      "goal": "이 칸에서는 눌러도 열리지 않아요. 내 컴퓨터의 index.html에 붙여 넣고 눌러 보세요. target=\"_blank\"를 지우고 다시 누르면 새 탭 대신 보던 탭이 바뀌어요.",
       "code": "<p><a href=\"https://www.example.com\" target=\"_blank\">새 탭에서 열려요</a></p>\n<p><a href=\"mailto:haneul@example.com\">메일 쓰기</a></p>\n<p><a href=\"tel:010-0000-0000\">전화 걸기</a></p>\n"
     },
     {
@@ -32,7 +32,7 @@
       "page": 13,
       "part": "2. 이미지",
       "title": "img의 src와 alt",
-      "goal": "alt를 지워 보세요. 그림은 같지만 그림이 안 보일 때 알려 줄 글이 사라져요. (이 칸의 그림 주소는 작은 그림을 글자로 담은 data: 주소예요)",
+      "goal": "src의 맨 앞 data를 date로 바꿔 보세요. 그림을 못 찾아서 그 자리에 alt 글이 나와요. 그대로 두고 alt까지 지우면 무엇이 있던 자리인지 알 수 없어요. (이 칸은 그림 파일을 못 읽어서 작은 그림을 글자로 담은 data: 주소를 썼어요)",
       "code": "<img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Crect width='120' height='120' fill='%23dbe7ff'/%3E%3Ccircle cx='60' cy='52' r='28' fill='%23ffd9b8'/%3E%3Ccircle cx='50' cy='48' r='4'/%3E%3Ccircle cx='70' cy='48' r='4'/%3E%3Cpath d='M48 62q12 12 24 0' stroke='black' fill='none' stroke-width='3'/%3E%3Crect x='30' y='86' width='60' height='34' rx='14' fill='%232459c9'/%3E%3C/svg%3E\" alt=\"김하늘 얼굴 그림\" width=\"200\" />\n"
     },
     {
@@ -40,7 +40,7 @@
       "page": 15,
       "part": "2. 이미지",
       "title": "width만 적으면 비율을 지켜요",
-      "goal": "height까지 적어 보세요. 비율이 안 맞으면 찌그러져요.",
+      "goal": "둘째 그림은 height까지 적어서 납작해요. height=\"40\"을 지워 보세요. 첫 그림처럼 비율이 돌아와요.",
       "code": "<img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Crect width='120' height='120' fill='%23dbe7ff'/%3E%3Ccircle cx='60' cy='52' r='28' fill='%23ffd9b8'/%3E%3Ccircle cx='50' cy='48' r='4'/%3E%3Ccircle cx='70' cy='48' r='4'/%3E%3Cpath d='M48 62q12 12 24 0' stroke='black' fill='none' stroke-width='3'/%3E%3Crect x='30' y='86' width='60' height='34' rx='14' fill='%232459c9'/%3E%3C/svg%3E\" alt=\"김하늘 얼굴 그림\" width=\"100\" />\n<img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Crect width='120' height='120' fill='%23dbe7ff'/%3E%3Ccircle cx='60' cy='52' r='28' fill='%23ffd9b8'/%3E%3Ccircle cx='50' cy='48' r='4'/%3E%3Ccircle cx='70' cy='48' r='4'/%3E%3Cpath d='M48 62q12 12 24 0' stroke='black' fill='none' stroke-width='3'/%3E%3Crect x='30' y='86' width='60' height='34' rx='14' fill='%232459c9'/%3E%3C/svg%3E\" alt=\"찌그러진 그림\" width=\"100\" height=\"40\" />\n"
     },
     {
@@ -48,7 +48,7 @@
       "page": 16,
       "part": "2. 이미지",
       "title": "figure와 figcaption",
-      "goal": "설명 글을 바꿔 보세요.",
+      "goal": "figcaption의 글을 바꾸고, </figure> 아래에 p를 한 줄 적어 보세요. 그림과 설명만 양옆이 들어가고 p는 왼쪽 끝에서 시작해요.",
       "code": "<figure>\n  <img src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Crect width='120' height='120' fill='%23dbe7ff'/%3E%3Ccircle cx='60' cy='52' r='28' fill='%23ffd9b8'/%3E%3Ccircle cx='50' cy='48' r='4'/%3E%3Ccircle cx='70' cy='48' r='4'/%3E%3Cpath d='M48 62q12 12 24 0' stroke='black' fill='none' stroke-width='3'/%3E%3Crect x='30' y='86' width='60' height='34' rx='14' fill='%232459c9'/%3E%3C/svg%3E\" alt=\"김하늘 얼굴 그림\" width=\"160\" />\n  <figcaption>김하늘의 얼굴 그림</figcaption>\n</figure>\n"
     },
     {
@@ -56,7 +56,7 @@
       "page": 17,
       "part": "3. 페이지 안 이동",
       "title": "id와 href=\"#이름\"",
-      "goal": "맨 위의 링크를 눌러 보세요. 같은 페이지의 연락처 자리로 내려가요.",
+      "goal": "맨 위의 링크를 눌러 보세요. 연락처 자리로 내려가요. 이번에는 id를 phone으로 바꾸고 다시 눌러 보세요. 안 움직이면 링크도 #phone으로 맞춰요.",
       "code": "<p><a href=\"#contact\">연락처로 가기</a></p>\n<div style=\"height: 500px\">긴 내용이 있다고 생각해 봐요</div>\n<h2 id=\"contact\">연락처</h2>\n<p>haneul@example.com</p>\n"
     },
     {
@@ -64,8 +64,16 @@
       "page": 18,
       "part": "3. 페이지 안 이동",
       "title": "같은 메뉴를 페이지마다",
-      "goal": "메뉴 줄을 두 페이지 맨 위에 복사해 두면 서로 오갈 수 있어요.",
+      "goal": "메뉴 끝에 | 와 첫 글 링크(blog/first.html)를 하나 더해 보세요. 내 컴퓨터에서는 index.html과 about.html 두 파일의 메뉴를 똑같이 고쳐요.",
       "code": "<p><a href=\"index.html\">홈</a> | <a href=\"about.html\">소개</a> | <a href=\"index.html#contact\">연락처</a></p>\n<h1>소개</h1>\n"
+    },
+    {
+      "id": "h56i",
+      "page": 26,
+      "part": "4. 오류와 함정",
+      "title": "닫히지 않은 링크",
+      "goal": "아래 글이 모두 파란 밑줄이에요. 빠진 닫는 태그를 찾아 넣어 보세요. 소개 보기만 밑줄이면 맞아요.",
+      "code": "<h1>김하늘</h1>\n<p><a href=\"about.html\">소개 보기</p>\n<p>안녕하세요. AI 엔지니어를 꿈꾸는 김하늘이에요.</p>\n<h2>연락처</h2>\n<p>메일: haneul@example.com</p>\n"
     }
   ]
 }

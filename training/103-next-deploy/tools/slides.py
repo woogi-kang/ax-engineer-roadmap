@@ -117,7 +117,7 @@ def vtop(project=None):
 # cover
 # =====================================================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 103</p>',
+       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · Next.js 10강</p>',
        f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">빌드와 배포</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">내 컴퓨터에서만 열리던 카페를<br>누구나 여는 주소로 올려요</p>']
 CX = 1240
@@ -125,7 +125,7 @@ for k, (t, c, sub) in enumerate([("npm run build", "#7FA6F2", "손님용으로 �
     cov.append(nbox(CX, 170 + k * 260, 520, 140, t, c, sub, 2 + k, fs=36, fill="#252C3A", subc="#C9D2E3"))
 for k in range(2):
     cov.append(arrow(CX + 260, 170 + k * 260 + 150, CX + 260, 170 + (k + 1) * 260 - 10, "#E79A2C", 3 + k, 5, 20))
-W("cover", cov, "오늘은 99까지 만든 next-cafe를 인터넷에 올려요. 지금까지는 npm run dev로 띄워서 내 컴퓨터에서만 봤어요. npm run build로 손님용 결과물을 만들고, npm start로 그 결과물을 실행해 봐요. 그다음 GitHub 레포를 Vercel에 연결해 누구나 여는 https 주소를 받고, 환경 변수를 등록해요. 끝으로 push만 하면 다시 배포되는 장면을 봐요. 이 덱은 수업 내용을 복습하도록 정리했어요. 사용한 버전은 Next.js 16.5.1, React 19.3.1, Node.js 26.14.0이에요.")
+W("cover", cov, "오늘은 9강까지 만든 next-cafe를 인터넷에 올려요. 지금까지는 npm run dev로 띄워서 내 컴퓨터에서만 봤어요. npm run build로 손님용 결과물을 만들고, npm start로 그 결과물을 실행해 봐요. 그다음 GitHub 레포를 Vercel에 연결해 누구나 여는 https 주소를 받고, 환경 변수를 등록해요. 끝으로 push만 하면 다시 배포되는 장면을 봐요. 이 덱은 수업 내용을 복습하도록 정리했어요. 사용한 버전은 Next.js 16.5.1, React 19.3.1, Node.js 26.14.0이에요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
@@ -145,7 +145,7 @@ o.append(PH)
 o.append(ring(3, 1290, 430, 390, 120, ERRC, 6))
 o.append(card(770, 640, 420, 250, p(f"font-size:27px;font-weight:700;line-height:1.5;color:{INK};word-break:keep-all", "localhost는 '지금 이 기기'라는 뜻이에요")
          + p(f"margin-top:12px;font-size:24px;line-height:1.5;color:{SUB};word-break:keep-all", "친구 휴대폰은 자기 휴대폰의 3000번에 물어요. 거기에는 아무것도 없어요"), 4, ERRC))
-W("why", o, "99까지 만든 메뉴판을 친구에게 보여 주고 싶어요. 주소창의 localhost:3000/menu를 복사해서 메시지로 보냈어요. 친구가 누르면 사이트에 연결할 수 없음이 떠요. localhost는 어떤 서버 이름이 아니라 지금 이 기기 자신을 가리키는 이름이에요. 그래서 친구 휴대폰은 자기 휴대폰의 3000번 문을 두드리고, 거기에는 켜 둔 서버가 없어요. 내 노트북을 계속 켜 두고 주소를 알려 줘도 같은 와이파이가 아니면 닿지 않고, 노트북을 덮으면 가게 문도 닫혀요." + SHOT + " 휴대폰의 Chrome 오류 화면은 그림이에요.")
+W("why", o, "9강까지 만든 메뉴판을 친구에게 보여 주고 싶어요. 주소창의 localhost:3000/menu를 복사해서 메시지로 보냈어요. 친구가 누르면 사이트에 연결할 수 없음이 떠요. localhost는 어떤 서버 이름이 아니라 지금 이 기기 자신을 가리키는 이름이에요. 그래서 친구 휴대폰은 자기 휴대폰의 3000번 문을 두드리고, 거기에는 켜 둔 서버가 없어요. 내 노트북을 계속 켜 두고 주소를 알려 줘도 같은 와이파이가 아니면 닿지 않고, 노트북을 덮으면 가게 문도 닫혀요." + SHOT + " 휴대폰의 Chrome 오류 화면은 그림이에요.")
 
 o = [sec("why2")] + head(P1, "npm run dev는 만드는 사람용이라 손님 앞에 두기 어려워요")
 bd = Browser(96, 236, 420, "dev_off", h_css=900)
@@ -198,15 +198,15 @@ rows = rows_of(B1, "npm run build")
 tb, tbh, tbl = term(96, 196, 1040, rows, 21, "next-cafe · npm run build")
 o.append(tb)
 idx = lambda s: next(i for i, (k, l) in enumerate(rows) if s in l)
-for k, (s_, t, c, n) in enumerate([("Compiled successfully", "코드를 손님용으로 묶어요", BLD, 1), ("Finished TypeScript", "타입 검사도 해요 (83)", BLD, 1),
-                                   ("메뉴를 물어요", "100의 use cache: 메뉴와 공지를 지금 받아 둬요", PUR, 2), ("Generating static pages", "미리 만들 수 있는 페이지는 HTML로", BLD, 1)]):
+for k, (s_, t, c, n) in enumerate([("Compiled successfully", "코드를 손님용으로 묶어요", BLD, 1), ("Finished TypeScript", "타입 검사도 해요 (React 4강)", BLD, 1),
+                                   ("메뉴를 물어요", "7강의 use cache: 메뉴와 공지를 지금 받아 둬요", PUR, 2), ("Generating static pages", "미리 만들 수 있는 페이지는 HTML로", BLD, 1)]):
     o.append(tint(k + 1, 112, tbl(idx(s_)) - 16, 1008, 31.5 * n + 1, "#7EE787" if c == BLD else "#B9A6F2", 0.18))
     o.append(tag(1170, tbl(idx(s_)) + (16 if n == 2 else 0), t, c, k + 1, 27))
 NY = 196 + tbh + 36
 o.append(chip(96, NY, ".next/", BLD, rise(5), 30))
 o.append(p(f"position:absolute;left:260px;top:{NY + 4}px;font-size:28px;line-height:1.5;color:{INK}", f'결과는 <b style="color:{BLD}">.next</b> 폴더에 ({RES["nextSize"].split()[0]}B) · BUILD_ID, server/, static/ …', fade(5)))
 o.append(why("build는 개발용 도구를 빼고 미리 만들어 둬요. 손님이 열 때 할 일이 줄어요", 6))
-W("min1", o, "npm run dev는 끄고 npm run build를 쳐요. package.json의 build 스크립트라서 next build가 실행돼요. 출력을 위에서부터 읽으면, 먼저 코드를 손님용으로 묶어요(Compiled successfully). 그다음 TypeScript로 타입 검사를 해요. 83에서 본 그 검사예요. 이어서 미리 만들 수 있는 페이지는 HTML로 만들어 둬요. 이때 100에서 use cache를 붙인 getMenus와 Notice가 파이썬 서버에 메뉴와 공지를 한 번씩 물어요. 그래서 build할 때는 파이썬 서버가 켜져 있어야 해요. 끝나면 .next 폴더에 결과물이 생겨요. 이 노트북에서는 " + RES["nextSize"].split()[0] + "B였어요. build는 코드를 고칠 때마다 치는 명령이 아니라, 손님에게 내보낼 때 한 번 치는 명령이에요." + TERM + " 진행 숫자만 바뀌는 Generating 줄과 > 줄 둘은 줄였어요.")
+W("min1", o, "npm run dev는 끄고 npm run build를 쳐요. package.json의 build 스크립트라서 next build가 실행돼요. 출력을 위에서부터 읽으면, 먼저 코드를 손님용으로 묶어요(Compiled successfully). 그다음 TypeScript로 타입 검사를 해요. React 4강에서 본 그 검사예요. 이어서 미리 만들 수 있는 페이지는 HTML로 만들어 둬요. 이때 7강에서 use cache를 붙인 getMenus와 Notice가 파이썬 서버에 메뉴와 공지를 한 번씩 물어요. 그래서 build할 때는 파이썬 서버가 켜져 있어야 해요. 끝나면 .next 폴더에 결과물이 생겨요. 이 노트북에서는 " + RES["nextSize"].split()[0] + "B였어요. build는 코드를 고칠 때마다 치는 명령이 아니라, 손님에게 내보낼 때 한 번 치는 명령이에요." + TERM + " 진행 숫자만 바뀌는 Generating 줄과 > 줄 둘은 줄였어요.")
 
 o = [sec("min2")] + head(P2, "npm start로 그 결과물을 실행해요")
 S1 = tlines(RES["startLog"], "▲", "Running next.config")
@@ -240,14 +240,14 @@ for order, test, col in ((1, lambda l: has(l, "○") and "1h" not in l, BLD), (2
 o.append(underline(2, 96 + 24 + tw("Route (app)                 ", 19), 96 + 24 + tw("Route (app)                 Revalidate  Expire", 19), trl(0) + 14, TEAL, 4))
 CX3 = 1210
 for k, (sym, name, what, ex, c) in enumerate([("○", "Static", "build 때 HTML을 다 만들어 둬요", "/ · /about · /kiosk", BLD),
-                                               ("○ 1h", "Static + 다시 만들기", "build 때 메뉴까지 넣고, 1시간 지나면 다시 물어요 (100)", "/menu · /api/menus", TEAL),
+                                               ("○ 1h", "Static + 다시 만들기", "build 때 메뉴까지 넣고, 1시간 지나면 다시 물어요 (7강)", "/menu · /api/menus", TEAL),
                                                ("◐", "Partial Prerender", "틀은 build 때, 내용은 손님이 열 때", "/menu/[id]", OR),
                                                ("ƒ", "Dynamic", "부를 때마다 그때 실행해요", "/api/revalidate/…", VER)]):
     y = 196 + k * 192
     o.append(card(CX3, y, 614, 172, p(f"font-size:27px;font-weight:900;color:{c}", f'<span style="font-family:{MONO};font-size:32px">{sym}</span>&#160; {name}')
                   + p(f"margin-top:6px;font-size:23px;line-height:1.4;color:{INK};word-break:keep-all", what)
                   + p(f"margin-top:6px;font-family:{MONO};font-size:20px;color:{SUB}", e(ex)), k + 1, c).replace("padding:24px 30px", "padding:18px 26px"))
-W("route", o, "build 출력 끝에는 Route 표가 나와요. 주소마다 앞에 기호가 붙어요. 동그라미는 Static이에요. 홈, 소개, 키오스크처럼 받을 데이터가 없는 페이지는 build 때 HTML을 다 만들어 둬요. /menu와 /api/menus도 동그라미인데 오른쪽에 1h, 1d가 붙어 있어요. 100에서 getMenus에 use cache와 cacheLife hours를 붙였죠. 그래서 build 때 메뉴까지 넣어 만들고, 1시간(Revalidate)이 지나면 다시 물어서 새로 만들어요. 하루(Expire) 넘게 아무도 안 열면 옛 값은 버려요. 반쯤 찬 동그라미 /menu/[id]는 틀만 build 때 만들고 내용은 손님이 열 때 채워요. f처럼 생긴 기호는 Dynamic이에요. 100에서 만든 revalidate 주소처럼 부를 때마다 실행해요. 기호는 create-next-app 권장 설정(Cache Components)일 때 모양이에요." + TERM)
+W("route", o, "build 출력 끝에는 Route 표가 나와요. 주소마다 앞에 기호가 붙어요. 동그라미는 Static이에요. 홈, 소개, 키오스크처럼 받을 데이터가 없는 페이지는 build 때 HTML을 다 만들어 둬요. /menu와 /api/menus도 동그라미인데 오른쪽에 1h, 1d가 붙어 있어요. 7강에서 getMenus에 use cache와 cacheLife hours를 붙였죠. 그래서 build 때 메뉴까지 넣어 만들고, 1시간(Revalidate)이 지나면 다시 물어서 새로 만들어요. 하루(Expire) 넘게 아무도 안 열면 옛 값은 버려요. 반쯤 찬 동그라미 /menu/[id]는 틀만 build 때 만들고 내용은 손님이 열 때 채워요. f처럼 생긴 기호는 Dynamic이에요. 7강에서 만든 revalidate 주소처럼 부를 때마다 실행해요. 기호는 create-next-app 권장 설정(Cache Components)일 때 모양이에요." + TERM)
 
 o = [sec("shell")] + head(P3, "○ /menu는 메뉴까지 든 HTML을 build 때 만들어 둬요")
 SH_SRC = ['<nav class="…">…</nav>', '<main class="p-10">', '  <h1 class="…">메뉴</h1>', '  <p class="…">이번 주는 모카 원두를 바꿨어요.</p>', '  <h2 class="…"><a href="/menu/1">아메리카노</a></h2>', '  <p class="…">4500<!-- -->원</p>', '  …']
@@ -262,7 +262,7 @@ tq, tqh, _ = term(1160, 236 + tph + 24, 664, [("cmd", "uv run python -m http.ser
 o.append(tq)
 o.append(tag(1160, 236 + tph + 24 + tqh + 36, "손님이 열 때는 파이썬 서버에 묻지 않아요", PUR, 3, 26, lead=False))
 o.append(card(96, 236 + sh1 + 90, 1000, 150, p(f"font-size:26px;line-height:1.5;color:{INK};word-break:keep-all", "그래서 build할 때 파이썬 서버(MENU_API_URL)에 닿아야 해요. 4파트에서 이 점 때문에 한 번 막혀요"), 4, PUR))
-W("shell", o, "/menu를 조금 더 봐요. build가 만든 .next/server/app/menu.html을 열면 아메리카노와 4500원까지 들어 있어요. build 때 getMenus가 파이썬 서버에서 받아 둔 메뉴로 HTML을 다 만든 거예요. npm start로 띄우고 /menu를 두 번 열어도 파이썬 서버 터미널에는 새 줄이 없어요. 1시간이 지나거나 100에서 만든 revalidate 주소를 불러야 다시 물어요. 거꾸로 말하면 build할 때 파이썬 서버에 닿아야 해요. 4파트에서 이 점 때문에 한 번 막혀요." + " 소스는 실제 파일에서 class 값과 script 줄을 …로 줄였어요." + TERM)
+W("shell", o, "/menu를 조금 더 봐요. build가 만든 .next/server/app/menu.html을 열면 아메리카노와 4500원까지 들어 있어요. build 때 getMenus가 파이썬 서버에서 받아 둔 메뉴로 HTML을 다 만든 거예요. npm start로 띄우고 /menu를 두 번 열어도 파이썬 서버 터미널에는 새 줄이 없어요. 1시간이 지나거나 7강에서 만든 revalidate 주소를 불러야 다시 물어요. 거꾸로 말하면 build할 때 파이썬 서버에 닿아야 해요. 4파트에서 이 점 때문에 한 번 막혀요." + " 소스는 실제 파일에서 class 값과 script 줄을 …로 줄였어요." + TERM)
 
 o = [sec("stale")] + head(P3, "npm start는 코드를 고쳐도 다시 build해야 바뀌어요")
 HL = RES["homeEdited"].rstrip("\n").split("\n")
@@ -330,11 +330,11 @@ for k, (t, why_) in enumerate([(".env.local", "비밀 값 (.env*)"), (".next/", 
     o.append(chip(CX4, 590 + k * 80, t, MYC, fade(1), 22))
     o.append(p(f"position:absolute;left:{CX4 + 250}px;top:{598 + k * 80}px;font-size:24px;color:{SUB}", why_, fade(1)))
 o.append(why("GitHub에 올라간 코드가 배포의 출발점이에요. Vercel은 내 컴퓨터가 아니라 레포를 봐요", 3))
-W("push", o, "Vercel은 내 컴퓨터가 아니라 GitHub 레포에서 코드를 가져가요. 그래서 먼저 next-cafe를 GitHub에 올려요. git status로 보면 102까지 만든 파일이 바뀌었거나 새로 생겼어요. 102의 .env.example은 목록에 있고 .env.local, .next, node_modules는 없어요. git check-ignore -v로 물어보면 create-next-app이 만든 .gitignore의 .env*, /.next/, /node_modules 줄 때문이라고 알려 줘요. 비밀 값과 build 결과물, 설치한 패키지는 올리지 않아요. 102에서 .gitignore에 더한 !.env.example 줄 덕분에 변수 이름만 적힌 .env.example은 올라가요. 그다음은 02와 11에서 배운 순서예요. git add로 파일과 폴더를 담고 commit한 뒤, gh repo create로 레포를 만들고 git push origin main으로 올려요. 레포는 수업처럼 public으로 만들었어요. Vercel 무료 요금제(Hobby)는 개인 계정의 레포를 연결할 수 있어요." + " git status와 git check-ignore 줄은 실제 출력이에요. 아래 네 명령은 11에서 본 출력이라 줄였어요. git status의 새 파일 줄(??)은 .env.example만 남기고 한 줄로 줄였어요.")
+W("push", o, "Vercel은 내 컴퓨터가 아니라 GitHub 레포에서 코드를 가져가요. 그래서 먼저 next-cafe를 GitHub에 올려요. git status로 보면 9강까지 만든 파일이 바뀌었거나 새로 생겼어요. 9강의 .env.example은 목록에 있고 .env.local, .next, node_modules는 없어요. git check-ignore -v로 물어보면 create-next-app이 만든 .gitignore의 .env*, /.next/, /node_modules 줄 때문이라고 알려 줘요. 비밀 값과 build 결과물, 설치한 패키지는 올리지 않아요. 9강에서 .gitignore에 더한 !.env.example 줄 덕분에 변수 이름만 적힌 .env.example은 올라가요. 그다음은 터미널과 Git 2강과 12강에서 배운 순서예요. git add로 파일과 폴더를 담고 commit한 뒤, gh repo create로 레포를 만들고 git push origin main으로 올려요. 레포는 수업처럼 public으로 만들었어요. Vercel 무료 요금제(Hobby)는 개인 계정의 레포를 연결할 수 있어요." + " git status와 git check-ignore 줄은 실제 출력이에요. 아래 네 명령은 터미널과 Git 12강에서 본 출력이라 줄였어요. git status의 새 파일 줄(??)은 .env.example만 남기고 한 줄로 줄였어요.")
 
 # Import
 o = [sec("import")] + head(P4, "Vercel에서 GitHub 레포를 골라 Import해요")
-ST = [("1", "vercel.com에 GitHub 계정으로 가입해요", "Hobby 요금제, 무료"), ("2", "Add New… → Project", "새 프로젝트 만들기"), ("3", "next-cafe 옆 Import", "레포 목록에서 고르기")]
+ST = [("1", "vercel.com에 GitHub 계정으로 가입해요", "Hobby 요금제, 개인 연습용 무료"), ("2", "Add New… → Project", "새 프로젝트 만들기"), ("3", "next-cafe 옆 Import", "레포 목록에서 고르기")]
 for k, (n, t, s) in enumerate(ST):
     y = 210 + k * 180
     o.append(badge(96, y, n, VER, k + 1))
@@ -351,7 +351,7 @@ for k, (rn, ago) in enumerate([("next-cafe", "1m ago"), ("my-cafe", "6d ago"), (
 inner += '</div></div>'
 o.append(vwin(VX, VY, VW, VH, "vercel.com/new", inner, rise(1)))
 o.append(cursor(3, VX + VW - 50 - 28 - 75 + 46, VY + BAR + 64 + 40 + 60 + 34 + 64 + 66))
-W("import", o, "vercel.com에 들어가 GitHub 계정으로 가입해요. 개인 공부용은 무료인 Hobby 요금제로 충분해요. 처음 연결할 때 GitHub이 Vercel에 레포를 읽어도 되는지 물어요. 허락하면 Add New에서 Project를 고르고, 레포 목록에서 방금 올린 next-cafe 옆의 Import를 눌러요." + VDRAW + " 가입과 권한 화면은 계정마다 조금 달라서 넣지 않았어요.")
+W("import", o, "vercel.com에 들어가 GitHub 계정으로 가입해요. 개인 공부용은 무료인 Hobby 요금제로 충분해요. Hobby는 개인 용도로만 쓸 수 있으니, 실제 가게 사이트라면 유료 요금제를 확인해요. 처음 연결할 때 GitHub이 Vercel에 레포를 읽어도 되는지 물어요. 허락하면 Add New에서 Project를 고르고, 레포 목록에서 방금 올린 next-cafe 옆의 Import를 눌러요." + VDRAW + " 가입과 권한 화면은 계정마다 조금 달라서 넣지 않았어요.")
 
 # Configure
 o = [sec("configure")] + head(P4, "설정 화면은 대부분 알아서 채워져 있어요. Deploy를 눌러요")
@@ -409,9 +409,9 @@ o.append(card(1340, 196, 484, 220, dep, 1, ERRC).replace("padding:24px 30px", "p
 em = ed("data/menus.ts", left=96, top=196 + tfh + 30, w=1200, fs=22, lines=[l for l in F("data/menus.ts") if "fetch(" in l], a=next(i for i, l in enumerate(F("data/menus.ts")) if "fetch(" in l))
 o.append(em.html().replace('<div style="position:absolute', '<div' + rise(3) + ' style="position:absolute', 1))
 o.append(em.boxw(3, 0, "process.env.MENU_API_URL", ERRC))
-o.append(card(1340, 450, 484, 360, p(f"font-size:26px;font-weight:700;line-height:1.5;color:{INK};word-break:keep-all", "MENU_API_URL은 .env.local에 있었어요(102)")
+o.append(card(1340, 450, 484, 360, p(f"font-size:26px;font-weight:700;line-height:1.5;color:{INK};word-break:keep-all", "MENU_API_URL은 .env.local에 있었어요(9강)")
               + p(f"margin-top:12px;font-size:23px;line-height:1.5;color:{SUB};word-break:keep-all", ".env.local은 GitHub에 안 올라가서 Vercel에서는 undefined예요. build 때 메뉴를 받다가 멈췄어요"), 4, ERRC))
-W("fail", o, "Deploy를 누르면 Vercel이 레포를 받아 npm install과 npm run build를 시작해요. 그런데 이번에는 상태가 Error로 끝나요. Build Logs를 열면 파이썬 서버에 메뉴를 물어요 바로 뒤에 Failed to parse URL from undefined/api/menus.json이 찍혀 있어요. 3파트에서 본 것처럼 /menu와 /api/menus는 build 때 메뉴를 받아 둬요. data/menus.ts는 102에서 서버 주소를 process.env.MENU_API_URL로 읽게 바꿨고, 그 값은 .env.local에 적어 뒀어요. .env.local은 .gitignore 때문에 GitHub에 올라가지 않았으니 Vercel에서는 undefined예요. 그래서 /api/menus를 미리 만들다가 build가 멈췄어요. build가 실패한 배포는 주소에 나가지 않아요." + " 로그는 같은 프로젝트를 .env.local 없이 Vercel CLI 69.1.0의 vercel build로 실제로 돌린 출력이에요. Vercel이 배포할 때 하는 단계와 같아요. npm 경고 줄, 진행 줄, 겹친 오류 줄과 at 줄은 줄였어요." + VDRAW)
+W("fail", o, "Deploy를 누르면 Vercel이 레포를 받아 npm install과 npm run build를 시작해요. 그런데 이번에는 상태가 Error로 끝나요. Build Logs를 열면 파이썬 서버에 메뉴를 물어요 바로 뒤에 Failed to parse URL from undefined/api/menus.json이 찍혀 있어요. 3파트에서 본 것처럼 /menu와 /api/menus는 build 때 메뉴를 받아 둬요. data/menus.ts는 9강에서 서버 주소를 process.env.MENU_API_URL로 읽게 바꿨고, 그 값은 .env.local에 적어 뒀어요. .env.local은 .gitignore 때문에 GitHub에 올라가지 않았으니 Vercel에서는 undefined예요. 그래서 /api/menus를 미리 만들다가 build가 멈췄어요. build가 실패한 배포는 주소에 나가지 않아요." + " 로그는 같은 프로젝트를 .env.local 없이 Vercel CLI 69.1.0의 vercel build로 실제로 돌린 출력이에요. Vercel이 배포할 때 하는 단계와 같아요. npm 경고 줄, 진행 줄, 겹친 오류 줄과 at 줄은 줄였어요." + VDRAW)
 
 # localhost on Vercel
 o = [sec("local")] + head(P4, "Vercel에 localhost:8000을 적으면 Vercel 서버가 자기 자신에게 물어요")
@@ -429,7 +429,7 @@ o.append(chip(96, 700, "cafe-server 레포 (GitHub)", GHC, rise(3), 24))
 o.append(arrow(560, 724, 660, 724, GHC, 3, 4, 16))
 o.append(chip(680, 700, RAW + "/api/menus.json", BRW, rise(3), 22))
 o.append(note(96, 790, 1728, "GitHub에 올린 파일은 raw.githubusercontent.com 주소로 내용을 그대로 받을 수 있어요. 연습용 메뉴 파일을 둘 곳으로 충분해요. 실제 가게라면 백엔드 수업에서 만들 API 서버 주소를 넣어요.", SUB, 26, fade(4)))
-W("local", o, "그럼 Vercel에 MENU_API_URL=http://localhost:8000을 넣으면 될까요? 안 돼요. localhost는 지금 이 기기라는 뜻이라서, Vercel 서버에서는 Vercel 서버 자신을 가리켜요. 거기에는 파이썬 서버가 없어서, 내 컴퓨터에서 파이썬 서버를 끄고 build했을 때와 같은 ECONNREFUSED로 build가 멈춰요. 내 노트북의 파이썬 서버는 노트북을 덮으면 꺼지고, 인터넷에서 바로 닿는 주소도 없어요. 그래서 메뉴와 공지 파일을 누구나 닿는 주소에 둬요. 92의 cafe-server 폴더를 GitHub 레포로 올리면 raw.githubusercontent.com 주소로 menus.json과 notice.json을 그대로 받을 수 있어요. 주소의 haneul은 예시 계정 이름이에요. 실제 서비스라면 백엔드 수업에서 만드는 API 서버 주소가 들어갈 자리예요." + " 빨간 오류 줄은 내 컴퓨터에서 파이썬 서버를 끄고 npm run build를 쳤을 때 실제로 찍힌 줄이에요.")
+W("local", o, "그럼 Vercel에 MENU_API_URL=http://localhost:8000을 넣으면 될까요? 안 돼요. localhost는 지금 이 기기라는 뜻이라서, Vercel 서버에서는 Vercel 서버 자신을 가리켜요. 거기에는 파이썬 서버가 없어서, 내 컴퓨터에서 파이썬 서버를 끄고 build했을 때와 같은 ECONNREFUSED로 build가 멈춰요. 내 노트북의 파이썬 서버는 노트북을 덮으면 꺼지고, 인터넷에서 바로 닿는 주소도 없어요. 그래서 메뉴와 공지 파일을 누구나 닿는 주소에 둬요. React 13강의 cafe-server 폴더를 GitHub 레포로 올리면 raw.githubusercontent.com 주소로 menus.json과 notice.json을 그대로 받을 수 있어요. 주소의 haneul은 예시 계정 이름이에요. 실제 서비스라면 백엔드 수업에서 만드는 API 서버 주소가 들어갈 자리예요." + " 빨간 오류 줄은 내 컴퓨터에서 파이썬 서버를 끄고 npm run build를 쳤을 때 실제로 찍힌 줄이에요.")
 
 # env var
 o = [sec("envvar")] + head(P4, "Settings의 Environment Variables에 등록하고 다시 배포해요")
@@ -438,7 +438,7 @@ side = "".join(p(f"height:52px;padding-left:20px;border-radius:8px;font-family:{
                for t in ("General", "Domains", "Environment Variables", "Git", "Deployment Protection"))
 form = p(f"font-family:{SANS};font-size:34px;font-weight:900;color:{VBLK}", "Environment Variables")
 for k, (key, val) in enumerate(ENVV):
-    form += f'<div style="display:flex;flex-direction:row;gap:16px;margin-top:{30 if k == 0 else 14}px">' + vfield("Key" if k == 0 else "", key, 300, tid=f"ek{k}", fs=19) + vfield("Value" if k == 0 else "", val, 560, tid=f"ev{k}", fs=15) + '</div>'
+    form += f'<div style="display:flex;flex-direction:row;gap:16px;margin-top:{30 if k == 0 else 14}px">' + vfield("Name" if k == 0 else "", key, 300, tid=f"ek{k}", fs=19) + vfield("Value" if k == 0 else "", val, 560, tid=f"ev{k}", fs=15) + '</div>'
 form += (p(f"margin-top:26px;font-family:{SANS};font-size:20px;font-weight:700;color:#666666", "Environments")
          + '<div style="display:flex;flex-direction:row;gap:30px;margin-top:10px">' + "".join(p(f"font-family:{SANS};font-size:22px;color:{VBLK}", f'<span style="display:inline-block;width:24px;height:24px;border-radius:5px;background:{VBLK};color:#FFFFFF;font-size:18px;line-height:24px;text-align:center;margin-right:10px">✓</span>{t}') for t in ("Production", "Preview", "Development")) + '</div>'
          + '<div style="margin-top:34px;width:160px">' + vbtn("Save", ' id="sv"', True, 160) + '</div>')
@@ -456,7 +456,7 @@ o.append(f'<div{rise(4)} style="position:absolute;left:{RX}px;top:250px;width:41
 o.append(cursor(5, RX + 200, 250 + 56 + 28))
 o.append(card(RX, 500, 414, 300, p(f"font-size:26px;font-weight:700;line-height:1.5;color:{INK};word-break:keep-all", "환경 변수는 새 배포부터 적용돼요")
               + p(f"margin-top:12px;font-size:24px;line-height:1.5;color:{SUB};word-break:keep-all", "저장만 하면 실패한 배포는 그대로예요. 한 번 다시 배포해요"), 6, VER))
-W("envvar", o, "프로젝트의 Settings에서 Environment Variables를 열어요. Key에는 코드에 적은 이름 그대로 MENU_API_URL, Value에는 menus.json이 있는 주소의 앞부분을 넣어요. 코드가 뒤에 /api/menus.json을 붙이니 끝에 /를 붙이지 않아요. " + ("102에서 만든 NEXT_PUBLIC_SHOP_PHONE도 같이 넣어요. " if len(ENVV) > 1 else "") + "환경은 Production, Preview, Development 셋 다 골라 두고 Save를 눌러요. 공식 문서는 환경 변수를 바꾸면 새 배포부터 적용된다고 해요. 그래서 Deployments에서 실패한 배포 옆의 점 세 개를 눌러 Redeploy해요." + VDRAW)
+W("envvar", o, "프로젝트의 Settings에서 Environment Variables를 열어요. Name에는 코드에 적은 이름 그대로 MENU_API_URL, Value에는 menus.json이 있는 주소의 앞부분을 넣어요. 코드가 뒤에 /api/menus.json을 붙이니 끝에 /를 붙이지 않아요. " + ("9강에서 만든 NEXT_PUBLIC_SHOP_PHONE도 같이 넣어요. " if len(ENVV) > 1 else "") + "환경은 Production, Preview, Development 셋 다 골라 두고 Save를 눌러요. 공식 문서는 환경 변수를 바꾸면 새 배포부터 적용된다고 해요. 그래서 Deployments에서 실패한 배포 옆의 점 세 개를 눌러 Redeploy해요." + VDRAW)
 
 # build log, success
 o = [sec("vlog")] + head(P4, "다시 배포하면 Vercel이 npm install과 npm run build를 끝까지 쳐요")

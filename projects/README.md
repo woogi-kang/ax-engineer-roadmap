@@ -62,14 +62,14 @@ Beauty/D2C VOC의 합성 입력 16건은 공개 데모의 재현 범위다. P1�
 
 ## 실행 가능한 레퍼런스 코드베이스 (`labs/`, `skills/`, `capstone/`)
 
-이 저장소에는 P1~P5의 핵심 기술 통제를 로컬에서 직접 실행하고 테스트할 수 있는 레퍼런스 코드가 포함돼 있다. 레퍼런스 테스트 통과는 기술 메커니즘 연습이며, 개발에 쓰지 않은 입력의 독립 검수와 환경별 승인 같은 P1~P5 통과 기준을 대신하지 않는다.
+이 저장소에는 P1부터 P5까지의 핵심 기술 통제를 로컬에서 직접 실행하고 테스트할 수 있는 레퍼런스 코드가 포함돼 있다. 레퍼런스 테스트 통과는 기술 메커니즘 연습이며, 개발에 쓰지 않은 입력의 독립 검수와 환경별 승인 같은 P1~P5 통과 기준을 대신하지 않는다.
 
 | 프로젝트 단계 | 참고할 실행 코드 랩 (`labs/`) | 재사용 스킬·캡스톤 레퍼런스 |
 |---|---|---|
 | P1. 안전한 보조 도구 | [`01-discovery`](../labs/01-discovery/README.md), [`04-llm-engineering-eval`](../labs/04-llm-engineering-eval/README.md), [`06-enterprise-rag`](../labs/06-enterprise-rag/README.md) | [`capstone/`](../capstone/README.md) (최신본 인덱싱·출처 표시) |
 | P2. 담당자 승인 워크플로우 | [`02-process-redesign`](../labs/02-process-redesign/README.md), [`08-hitl-workflows`](../labs/08-hitl-workflows/README.md) | [`capstone/`](../capstone/README.md) (`legal`/`exec` 승인·반려 큐) |
 | P3. 샌드박스 통합 | [`03-reliable-automation`](../labs/03-reliable-automation/README.md), [`07-agents-and-mcp`](../labs/07-agents-and-mcp/README.md), [`09-enterprise-security`](../labs/09-enterprise-security/README.md) | [`skills/kr-public-api`](../skills/kr-public-api/SKILL.md) (Replay/Live 이중 모드) |
-| P4. 운영 파일럿 / 시뮬레이션 | [`05-local-llm-serving`](../labs/05-local-llm-serving/README.md), [`10-llmops-operations`](../labs/10-llmops-operations/README.md) | [`labs/README.ko.md`](../labs/README.ko.md) (`pytest` 80 tests) |
+| P4. 운영 파일럿 / 시뮬레이션 | [`05-local-llm-serving`](../labs/05-local-llm-serving/README.md), [`10-llmops-operations`](../labs/10-llmops-operations/README.md) | [`labs/README.ko.md`](../labs/README.ko.md) (`pytest`로 랩 10개를 한 번에 확인) |
 | P5. 두 번째 업무 재사용 | [`labs/shared/eval_runner.py`](../labs/shared/eval_runner.py) | [`skills/hwpx-kit`](../skills/hwpx-kit/SKILL.md), [`skills/kr-public-api`](../skills/kr-public-api/SKILL.md), [`capstone/`](../capstone/README.md) |
 
 ## 모든 프로젝트의 공통 제출물

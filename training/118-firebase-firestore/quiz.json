@@ -1,0 +1,330 @@
+{
+  "parts": [
+    {
+      "part": "왜 필요한가",
+      "questions": [
+        {
+          "id": "w1",
+          "q": "1강 상태에서 `/admin`으로 메뉴를 하나 더했더니 `git status --short -- data`에 ` M data/menus.json`이 보여요. 배포했을 때 이 방식의 문제는 무엇인가요?",
+          "choices": [
+            "서버마다 파일이 따로라 다른 서버 손님은 못 봐요",
+            "메뉴를 더할 때마다 Git 커밋이 저절로 생겨요",
+            "`menus.json`은 메뉴를 500개까지만 담을 수 있어요"
+          ],
+          "answer": 0,
+          "notes": [
+            "",
+            "커밋은 `git commit`을 칠 때만 생겨요. `git status`에는 바뀐 파일만 보여요.",
+            "파일에 정해진 개수 제한은 없어요. 서버마다 파일이 다르다는 점이 문제예요."
+          ],
+          "explain": "메뉴가 서버 폴더 안의 파일에 들어가요. 서버가 여러 대면 파일도 따로라서 같은 메뉴를 볼 수 없어요. 그래서 Firestore의 `menus` 컬렉션으로 옮겨요.",
+          "page": 3
+        },
+        {
+          "id": "w2",
+          "q": "가게 영업시간을 Firestore 문서에 두려고 해요. 손님은 보기만 하고, 바꾸는 일은 가게만 해요. 영업시간을 바꾸는 코드는 어디에 두나요?",
+          "choices": [
+            "Server Action에 두고 Admin SDK로 써요",
+            "브라우저에서 웹 SDK로 쓰고, 손님에게는 버튼을 숨겨요",
+            "브라우저에서 웹 SDK로 쓰고, 규칙은 `allow write: if true;`로 둬요"
+          ],
+          "answer": 0,
+          "notes": [
+            "",
+            "버튼이 안 보여도 손님은 개발자 도구에서 같은 요청을 보낼 수 있어요.",
+            "누구나 영업시간을 바꿀 수 있게 돼요. 메뉴와 같은 문제예요."
+          ],
+          "explain": "가게만 바꿔야 하는 값은 메뉴처럼 서버에 맡겨요. 브라우저에는 읽기만 열어요. 누가 가게 사람인지 확인하는 일은 4강에서 넣어요.",
+          "page": 4
+        },
+        {
+          "id": "w3",
+          "q": "2강의 두 길을 바르게 짝지은 것은 무엇인가요?",
+          "choices": [
+            "브라우저는 Admin SDK, 서버는 웹 SDK를 써요",
+            "둘 다 보안 규칙을 지나야 Firestore에 닿아요",
+            "웹 SDK는 규칙을 지나고, Admin SDK는 건너뛰어요"
+          ],
+          "answer": 2,
+          "notes": [
+            "거꾸로예요. Admin SDK에는 비밀 키가 필요해서 서버에서만 써요.",
+            "규칙은 웹 SDK로 온 요청에만 걸려요. 그래서 `write: false`인데도 서버의 메뉴 추가가 돼요.",
+            ""
+          ],
+          "explain": "브라우저는 웹 SDK로 손님 한마디를 쓰고 메뉴를 읽으며 `firestore.rules`를 지나요. Next 서버는 서비스 계정 키를 든 Admin SDK로 규칙을 건너뛰어요.",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "part": "가장 작은 예제",
+      "questions": [
+        {
+          "id": "m1",
+          "q": "`npm install firebase-admin server-only`에서 `server-only`는 무슨 일을 하나요?",
+          "choices": [
+            "Firestore를 서버에서만 켜지게 해요",
+            "서버 파일이 브라우저 쪽에 섞이면 빌드를 멈춰요",
+            "서비스 계정 키를 암호화해서 저장해요"
+          ],
+          "answer": 1,
+          "notes": [
+            "Firestore는 어디서 켜지든 상관하지 않아요. 이 패키지는 불러온 자리만 봐요.",
+            "",
+            "암호화는 하지 않아요. 키를 숨기는 일은 `.env.local`과 `NEXT_PUBLIC_`을 붙이지 않는 이름이 맡아요."
+          ],
+          "explain": "`server-only`는 서버 전용 파일이 클라이언트 컴포넌트에 불려 오면 빌드를 멈추는 표시예요. Firestore를 부르는 도구는 `firebase-admin`이에요.",
+          "page": 6
+        },
+        {
+          "id": "m2",
+          "q": "`node --env-file=.env.local scripts/seed-menus.mjs`를 실수로 두 번 돌렸어요. `menus` 컬렉션에는 문서가 몇 개 있나요?",
+          "code": "for (const menu of menus) {\n  batch.set(db.collection(\"menus\").doc(String(menu.id)), menu);\n}",
+          "choices": [
+            "네 개 그대로예요",
+            "여덟 개로 늘어요",
+            "두 번째 실행이 `ALREADY_EXISTS`로 실패해요"
+          ],
+          "answer": 0,
+          "notes": [
+            "",
+            "ID를 새로 만드는 `addDoc`이라면 늘어나요. 여기서는 `doc(\"1\")`처럼 ID를 정해 줬어요.",
+            "`create`를 썼다면 그래요. `set`은 있는 문서를 덮어써요."
+          ],
+          "explain": "`set`은 같은 ID의 문서가 있으면 덮어써요. 문서 ID가 메뉴 번호라서 몇 번을 돌려도 네 개예요. 다만 그사이 바꾼 품절 값은 `menus.json`의 값으로 돌아가요.",
+          "page": 10
+        },
+        {
+          "id": "m3",
+          "q": "`lib/firebase/admin.ts`에서 앱을 아래처럼 만드는 까닭은 무엇인가요?",
+          "code": "const app =\n  getApps()[0] ??\n  initializeApp({\n    credential: cert({ projectId, clientEmail, privateKey }),\n  });",
+          "choices": [
+            "앱을 둘 만들어 에뮬레이터와 클라우드에 따로 붙이려고요",
+            "`getApps()`가 비면 보안 규칙을 건너뛰게 하려고요",
+            "파일을 다시 읽어도 이미 만든 앱을 다시 쓰려고요"
+          ],
+          "answer": 2,
+          "notes": [
+            "앱은 하나만 만들어요. 에뮬레이터로 갈지는 `FIRESTORE_EMULATOR_HOST`가 정해요.",
+            "규칙을 건너뛰는 까닭은 `cert`에 넣은 서비스 계정 키예요. `getApps()`는 이미 만든 앱의 목록이에요.",
+            ""
+          ],
+          "explain": "`next dev`는 파일을 고칠 때마다 모듈을 다시 읽어요. `getApps()[0] ??`로 이미 만든 앱이 있으면 그 앱을 써요.",
+          "page": 9
+        }
+      ]
+    },
+    {
+      "part": "하나씩 보기",
+      "questions": [
+        {
+          "id": "s1",
+          "q": "3번 메뉴를 지워서 1, 2, 4번만 남았어요. `/admin`에서 메뉴를 하나 더하면 몇 번이 되나요?",
+          "code": "const last = await tx.get(menusRef.orderBy(\"id\", \"desc\").limit(1));\nconst id = (last.docs[0]?.get(\"id\") ?? 0) + 1;",
+          "choices": [
+            "3번",
+            "4번",
+            "5번"
+          ],
+          "answer": 2,
+          "notes": [
+            "빈 번호를 찾아 채우지 않아요. 가장 큰 번호만 봐요.",
+            "남은 개수에 1을 더하면 4지만, 이 코드는 개수를 세지 않아요. 4번은 이미 있어요.",
+            ""
+          ],
+          "explain": "`orderBy(\"id\", \"desc\").limit(1)`은 번호가 가장 큰 문서 하나를 읽어요. 4번이 나오니 새 메뉴는 5번이에요.",
+          "page": 14
+        },
+        {
+          "id": "s2",
+          "q": "`race.mjs`로 두 메뉴를 동시에 더했더니 아래처럼 나왔어요. `[트랜잭션 없이]`에서 하나가 실패한 까닭은 무엇인가요?",
+          "code": "[트랜잭션 없이]\n  실패: 6 ALREADY_EXISTS: entity already exists: En…\n  콜드브루 5번으로 더했어요\n[트랜잭션으로]\n  바닐라라떼 6번으로 더했어요\n  콜드브루 5번으로 더했어요",
+          "choices": [
+            "둘 다 4를 읽고 5번을 만들려 해서 늦은 쪽이 실패했어요",
+            "콜드브루와 같은 이름의 메뉴가 이미 있어서 실패했어요",
+            "에뮬레이터가 요청을 한 번에 하나만 받아서 실패했어요"
+          ],
+          "answer": 0,
+          "notes": [
+            "",
+            "이름은 겹쳐도 돼요. 겹치면 안 되는 것은 문서 ID `5`예요.",
+            "에뮬레이터는 두 요청을 모두 받았어요. 그래서 둘 다 4를 읽었어요."
+          ],
+          "explain": "트랜잭션 없이는 둘 다 4를 읽고 5번 문서를 만들려 해요. `create`는 같은 ID가 있으면 실패해서 `ALREADY_EXISTS`가 나요. 트랜잭션으로 하면 늦은 쪽이 다시 읽고 6번으로 들어가요.",
+          "page": 15
+        },
+        {
+          "id": "s3",
+          "q": "없는 99번 메뉴를 `menusRef.doc(\"99\").delete()`로 지우면 어떻게 되나요?",
+          "choices": [
+            "`NOT_FOUND` 오류가 나요",
+            "`rowCount: 0`을 돌려줘요",
+            "오류 없이 성공해요"
+          ],
+          "answer": 2,
+          "notes": [
+            "없는 문서를 지워도 오류로 보지 않아요. 오류가 나는 쪽은 `update`예요.",
+            "`rowCount`는 `pg`가 돌려주는 값이에요. Firestore는 지운 개수를 알려 주지 않아요.",
+            ""
+          ],
+          "explain": "`delete()`는 없는 문서를 지워도 오류가 나지 않아요. Supabase 2강의 `rowCount`처럼 지운 개수도 알려 주지 않아서, 꼭 있어야 하면 먼저 `get`으로 확인해요.",
+          "page": 17
+        }
+      ]
+    },
+    {
+      "part": "비교",
+      "questions": [
+        {
+          "id": "c1",
+          "q": "메뉴가 30개로 늘었어요. `/admin`에서 품절 버튼을 한 번 누르면 저장하는 양은 1강과 2강이 어떻게 다른가요?",
+          "choices": [
+            "1강은 메뉴 30개를 다시 쓰고, 2강은 문서 하나만 고쳐요",
+            "둘 다 메뉴 30개를 다시 써요",
+            "1강은 메뉴 하나만 고치고, 2강은 문서 30개를 다시 써요"
+          ],
+          "answer": 0,
+          "notes": [
+            "",
+            "2강의 `tx.update`는 문서 하나를 가리켜요. 나머지 29개는 그대로예요.",
+            "거꾸로예요. 1강은 `writeFile`로 배열 전체를 다시 써요."
+          ],
+          "explain": "1강은 파일 하나에 배열이 통째로 있어서 전체를 다시 써요. 2강은 메뉴마다 문서가 있어서 그 문서의 `soldOut` 필드만 바꿔요.",
+          "page": 21
+        },
+        {
+          "id": "c2",
+          "q": "Admin SDK의 서비스 계정 키와 Supabase 2강의 `DATABASE_URL`이 같은 자리에 놓이는 까닭은 무엇인가요?",
+          "choices": [
+            "둘 다 브라우저에서 쓰는 공개 값이라서요",
+            "둘 다 로그인할 때만 잠깐 쓰는 값이라서요",
+            "둘 다 서버에 두고 규칙을 건너뛰는 열쇠라서요"
+          ],
+          "answer": 2,
+          "notes": [
+            "`NEXT_PUBLIC_`을 붙인 웹 앱 설정과 publishable 키가 공개 값이에요. 이 둘은 비밀이에요.",
+            "로그인과 상관없이 서버가 데이터를 읽고 쓸 때마다 써요.",
+            ""
+          ],
+          "explain": "열쇠가 비밀인 쪽은 규칙을 건너뛰어요. 값이 새면 모든 데이터를 읽고 쓸 수 있어서 서버에만 둬요. 공개 값으로 들어오는 웹 SDK와 `supabase-js`는 규칙이나 RLS가 지켜요.",
+          "page": 22
+        }
+      ]
+    },
+    {
+      "part": "오류와 함정",
+      "questions": [
+        {
+          "id": "e1",
+          "q": "`\"use client\"` 컴포넌트에서 `adminDb`를 불러왔더니 `npm run build`가 아래처럼 멈췄어요. 어떻게 고치나요?",
+          "code": "You're importing a module that depends on \"server-only\" into a React Client Component module.",
+          "choices": [
+            "`admin.ts`에서 `import \"server-only\";` 줄을 지워요",
+            "서버 컴포넌트나 `/api/menus`에서 읽어 넘겨요",
+            "`adminDb`를 `NEXT_PUBLIC_` 이름으로 바꿔요"
+          ],
+          "answer": 1,
+          "notes": [
+            "그래도 빌드가 안 돼요. Admin SDK가 쓰는 `fs`, `net` 같은 Node 모듈이 브라우저에는 없어서 `Module not found`가 줄줄이 나와요.",
+            "",
+            "이름을 바꿔도 서버 전용 파일을 불러오는 것은 같아요. `NEXT_PUBLIC_`은 환경 변수에만 뜻이 있어요."
+          ],
+          "explain": "`server-only`가 서버 전용 파일을 브라우저 코드에서 불러왔다고 알려 준 거예요. 까닭을 알려 주는 줄이라 지우지 않아요. 서버 쪽에서 읽어 props로 넘기거나 `/api/menus`를 불러요.",
+          "page": 24
+        },
+        {
+          "id": "e2",
+          "q": "키 이름에 `NEXT_PUBLIC_`을 붙여 `NEXT_PUBLIC_FIREBASE_PRIVATE_KEY`로 넣고 클라이언트 컴포넌트에서 읽었어요. 어떻게 되나요?",
+          "choices": [
+            "빌드가 `server-only` 오류로 멈춰요",
+            "빌드는 되지만 `.next/static`에 키가 들어가요",
+            "Next가 알아서 키를 가려서 보내요"
+          ],
+          "answer": 1,
+          "notes": [
+            "`server-only`는 `admin.ts`를 불러올 때만 멈춰요. 환경 변수만 읽으면 걸리지 않아요.",
+            "",
+            "Next는 `NEXT_PUBLIC_`이 붙은 값을 브라우저 파일에 그대로 적어 넣어요."
+          ],
+          "explain": "빌드는 오류 없이 끝나요. 그런데 손님에게 보내는 `.next/static`에 키가 들어가요. 이미 배포했다면 콘솔에서 그 키를 지우고 새로 만들어요.",
+          "page": 25
+        },
+        {
+          "id": "e3",
+          "q": "규칙의 `menus`는 `allow read: if true;`와 `allow write: if false;`예요. 브라우저에서 웹 SDK의 `deleteDoc`으로 2번 메뉴를 지우면 어떻게 되나요?",
+          "choices": [
+            "지워져요. `write`는 새로 쓰기와 고치기만 뜻해요",
+            "`permission-denied`로 막혀요. `write`에는 지우기도 들어가요",
+            "오류 없이 끝나지만 메뉴는 그대로 남아요"
+          ],
+          "answer": 1,
+          "notes": [
+            "`write`는 `create`, `update`, `delete`를 모두 묶은 말이에요.",
+            "",
+            "막힌 요청은 조용히 넘어가지 않아요. `deleteDoc`이 오류를 던져요."
+          ],
+          "explain": "에뮬레이터에서 해 보면 `false for 'delete' @ L14`로 막혀요. 메뉴를 지우는 일은 서버의 `removeMenu`가 해요.",
+          "page": 23
+        }
+      ]
+    },
+    {
+      "part": "실제 상황",
+      "questions": [
+        {
+          "id": "r1",
+          "q": "Vercel 환경 변수에 넣지 않아야 하는 값은 무엇인가요?",
+          "choices": [
+            "`FIRESTORE_EMULATOR_HOST`",
+            "`FIREBASE_CLIENT_EMAIL`",
+            "`FIREBASE_PRIVATE_KEY`",
+            "`FIREBASE_PROJECT_ID`"
+          ],
+          "answer": 0,
+          "notes": [
+            "",
+            "서버가 Firestore에 들어갈 때 쓰는 값이라 있어야 해요.",
+            "없으면 `cert`가 키를 읽지 못해서 빌드가 멈춰요.",
+            "없으면 `project_id`가 없다는 오류로 빌드가 멈춰요."
+          ],
+          "explain": "에뮬레이터 값이 남아 있으면 배포한 서버도 `127.0.0.1`을 찾아가요. Vercel에는 서비스 계정 키의 세 값만 넣어요.",
+          "page": 29
+        },
+        {
+          "id": "r2",
+          "q": "세 값을 빼먹고 `npm run build`를 했더니 `/api/menus`에서 `Service account object must contain a string \"project_id\"`로 멈췄어요. 빌드인데 왜 이 오류가 나나요?",
+          "choices": [
+            "빌드는 Firestore와 상관없고, Next가 잘못 알려 준 거예요",
+            "빌드할 때 미리 그리면서 `admin.ts`의 `cert`가 값을 찾아서요",
+            "Vercel에서만 나는 오류라 로컬에서는 무시해도 돼요"
+          ],
+          "answer": 1,
+          "notes": [
+            "Next는 미리 그릴 화면의 코드를 빌드 중에 실제로 돌려요. 그래서 Firestore까지 가요.",
+            "",
+            "내 컴퓨터에서도 세 값을 지우고 빌드하면 같은 오류가 나요."
+          ],
+          "explain": "빌드할 때 `getMenus`가 Firestore에 가요. `admin.ts`를 불러오는 순간 `cert`가 값을 찾다가 멈춰요. 세 값을 넣고 Redeploy해요.",
+          "page": 30
+        },
+        {
+          "id": "r3",
+          "q": "메뉴가 10개로 늘었고 `\"use cache\"`를 뺐어요. 하루 무료 읽기 50,000번이면 `/menu`를 몇 번까지 열 수 있나요?",
+          "choices": [
+            "50,000번",
+            "12,500번",
+            "5,000번"
+          ],
+          "answer": 2,
+          "notes": [
+            "화면을 연 횟수가 아니라 읽은 문서 수를 세요.",
+            "메뉴가 4개일 때의 숫자예요.",
+            ""
+          ],
+          "explain": "한 번 열 때 문서 10개를 읽으니 50,000 ÷ 10 = 5,000번이에요. `\"use cache\"`가 있으면 캐시가 비었을 때만 읽어서 훨씬 오래 버텨요.",
+          "page": 31
+        }
+      ]
+    }
+  ]
+}

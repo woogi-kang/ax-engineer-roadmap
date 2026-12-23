@@ -274,20 +274,20 @@ NEWK = " 이 파트는 새 커널이라 셀 번호가 [1]부터예요."
 # ---------- cover ----------
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
        '<p style="font-size:28px;font-weight:700;color:#F2B27A">풀스택 AI/AX 엔지니어 · 보충 학습 자료</p>',
-       f'<h1{SLAM(1)} style="font-size:92px;font-weight:900;line-height:1.1;color:#F6F5F1">제어문 1<br>조건문 if</h1>',
+       f'<h1{SLAM(1)} style="font-size:92px;font-weight:900;line-height:1.1;color:#F6F5F1">조건문 (if)</h1>',
        '<p style="font-size:40px;line-height:1.4;color:#BFC6D4">조건에 따라<br>다른 줄을 실행하기</p>']
 cov.append('<div id="cov-code" style="position:absolute;left:940px;top:300px;width:860px;height:480px;background:#252B36;border-radius:24px;padding:44px 48px;display:flex;flex-direction:column;justify-content:center;gap:16px">')
 for line, c in [("if total >= 20000:", "#9DBDEB"), ('    print("10% 할인")', "#E6E9EF"), ("elif total >= 10000:", "#E3B877"), ('    print("5% 할인")', "#E6E9EF"), ("else:", "#E3B877"), ('    print("할인 없음")', "#E6E9EF")]:
     cov.append(p(f"font-family:{MONO};font-size:36px;font-weight:700;line-height:1.45;color:{c};white-space:pre", e(line)))
 cov.append('</div>')
 cov.append(shine(2, "cov-code"))
-W("cover", cov, "이번 챕터에서는 조건이 True일 때만 실행하는 if를 직접 써요. 15와 16에서 참고 칸에 두고 읽기만 했던 if 코드를 이번에 직접 쳐요. 12의 비교와 and, or, not, 13의 for를 그대로 가져와요. 같은 카페 예제로 이어 가고, 18에서는 while과 break로 반복을 다뤄요.", ("intro", "들어가기"))
+W("cover", cov, "이번 챕터에서는 조건이 True일 때만 실행하는 if를 직접 써요. 4강과 5강에서 참고 칸에 두고 읽기만 했던 if 코드를 이번에 직접 쳐요. 1강의 비교와 and, or, not, 2강의 for를 그대로 가져와요. 같은 카페 예제로 이어 가고, 7강에서는 while과 break로 반복을 다뤄요.", ("intro", "들어가기"))
 
 ORDER.append("toc")   # written last, after page numbers are known
 
 # ---------- ready: what we carry over, and the notebook to open ----------
-o = [sec("ready")] + head("들어가기", "16에서 쓰던 노트북에 이어서 적어요", JP)
-o += rows(96, 210, [520, 220], [["hello-uv 노트북, 커널 .venv", "09 · 25–27쪽"], ["비교 ==, >=, and, or, not", "12 · 3파트"], ["리스트, for, f-string", "13"], ["in과 not in", "14"], ["딕셔너리 menu와 get", "15"], ["집합과 discard", "16"]],
+o = [sec("ready")] + head("들어가기", "5강에서 쓰던 노트북에 이어서 적어요", JP)
+o += rows(96, 210, [370, 370], [["hello-uv 노트북, 커널 .venv", "터미널과 Git 10강 · 25–27쪽"], ["비교 ==, >=, and, or, not", "1강 · 4파트"], ["리스트, for, f-string", "2강"], ["in과 not in", "3강"], ["딕셔너리 menu와 get", "4강"], ["집합과 discard", "5강"]],
           ["가져오는 것", "다시 볼 곳"], 1, 92, 28, 2, ["sans", GRAY])
 # a VS Code notebook header as the hero: file name, toolbar, kernel chip
 NBX, NBY, NBW = 960, 230, 864
@@ -308,7 +308,7 @@ o.append(cursor(4, NBX + NBW - 34, NBY + 58 + 42))
 o.append(tag(NBX, NBY + 520, "커널이 .venv인지 보고, 새 셀에서 Shift+Enter로 실행해요", JP, 4, 26, False))
 o.append(cursor_off(5))
 o.append(keys(5, NBX, NBY + 580, "Shift+Enter"))
-W("ready", o, "09에서 만든 hello-uv 폴더를 VS Code로 열고 12부터 쓰던 basics.ipynb에 이어서 적어요. 왼쪽은 이번 챕터에서 다시 쓰는 내용과 기억이 안 날 때 볼 곳이에요. 오른쪽 위 커널이 .venv인지 먼저 보고, 새 셀에 적은 뒤 Shift+Enter로 실행해요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 셀 번호는 파트마다 [1]부터 다시 셌어요.")
+W("ready", o, "터미널과 Git 10강에서 만든 hello-uv 폴더를 VS Code로 열고 1강부터 쓰던 basics.ipynb에 이어서 적어요. 왼쪽은 이번 챕터에서 다시 쓰는 내용과 기억이 안 날 때 볼 곳이에요. 오른쪽 위 커널이 .venv인지 먼저 보고, 새 셀에 적은 뒤 Shift+Enter로 실행해요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 셀 번호는 파트마다 [1]부터 다시 셌어요.")
 
 # ---------- part 1 ----------
 CFS[0] = 32
@@ -324,7 +324,7 @@ o.append(p(f"position:absolute;left:96px;top:620px;width:1150px;font-size:30px;f
 o.append(p(f"position:absolute;left:96px;top:676px;width:1150px;font-size:48px;font-weight:700;line-height:1.5;color:{INK}", "<b style=\"color:" + GR + "\">메뉴판에 있으면</b> 가격을 찍고,<br><b style=\"color:" + RED + "\">없으면</b> 없다고 말해요.", at(3)))
 # 15, 16 read-only code: quiet satellite column, no boxes
 RX = 1340
-o.append(p(f"position:absolute;left:{RX}px;top:{T}px;width:484px;font-size:24px;font-weight:700;color:{GRAY}", "15, 16에서 읽기만 한 코드", at(4)))
+o.append(p(f"position:absolute;left:{RX}px;top:{T}px;width:484px;font-size:24px;font-weight:700;color:{GRAY}", "4, 5강에서 읽기만 한 코드", at(4)))
 refs = [('menu["cakee"] if "cakee" in menu', '    else 5000'), ('if "juice" in menus:', '    menus.remove("juice")'), ("for o in orders:", "    if o not in kinds:", "        kinds.append(o)")]
 y = T + 56
 for r in refs:
@@ -333,7 +333,7 @@ for r in refs:
     y += 30 + 33 * len(r) + 18
 o.append(caption("조건에 따라 실행할 줄을 고르는 문법이 if예요.", 960, 5))
 CFS[0] = 30
-W("i-why", o, "지금까지 셀은 적은 줄을 위에서 아래로 모두 실행했어요. 주문이 메뉴판에 없는 tea여도 print(menu[order])를 그대로 실행해서 KeyError가 나요. 원하는 건 메뉴판에 있을 때만 가격을 찍고, 없으면 없다고 말하는 거예요. 조건에 따라 실행할 줄을 고르는 문법이 if예요. 오른쪽은 15와 16에서 참고 칸에 두고 읽기만 했던 코드예요. 모두 if를 썼고, 이번 챕터를 마치면 직접 쓸 수 있어요." + NEWK + REAL, ("p1", "참과 거짓으로 길 고르기"))
+W("i-why", o, "지금까지 셀은 적은 줄을 위에서 아래로 모두 실행했어요. 주문이 메뉴판에 없는 tea여도 print(menu[order])를 그대로 실행해서 KeyError가 나요. 원하는 건 메뉴판에 있을 때만 가격을 찍고, 없으면 없다고 말하는 거예요. 조건에 따라 실행할 줄을 고르는 문법이 if예요. 오른쪽은 4강과 5강에서 참고 칸에 두고 읽기만 했던 코드예요. 모두 if를 썼고, 이번 챕터를 마치면 직접 쓸 수 있어요." + NEWK + REAL, ("p1", "참과 거짓으로 길 고르기"))
 
 # big picture: straight road vs fork
 o = [sec("i-big")] + head(EB1, "if는 코드에 갈림길을 만들어요", K1)
@@ -373,7 +373,7 @@ o.append(tag(TXM, ly(T, 3) + 10, "4칸 들여쓰면 True일 때만 실행", GR, 
 o.append(hl(96, T, MW, 4, 1, "skip", 4))
 o.append(tag(TXM, ly(T, 4) + 10, "if 밖이라 늘 실행", GRAY, 4, 30))
 o.append(caption("콜론 뒤에서 Enter를 치면 VS Code가 4칸을 넣어 줘요.", 960, 5))
-W("i-min", o, "if 뒤에 조건을 적고 콜론으로 끝낸 다음, 다음 줄을 4칸 들여쓰면 가장 짧은 if예요. 13의 for와 같은 모양이에요. money 5000은 price 4500보다 크거나 같아서 조건이 True예요. 그래서 들여쓴 print를 실행해요. 들여쓰지 않은 마지막 print는 if 밖이라 조건과 상관없이 실행해요. VS Code에서 콜론 뒤에 Enter를 치면 4칸이 저절로 들어가요. 직접 넣을 땐 Tab을 한 번 눌러요." + REAL)
+W("i-min", o, "if 뒤에 조건을 적고 콜론으로 끝낸 다음, 다음 줄을 4칸 들여쓰면 가장 짧은 if예요. 2강의 for와 같은 모양이에요. money 5000은 price 4500보다 크거나 같아서 조건이 True예요. 그래서 들여쓴 print를 실행해요. 들여쓰지 않은 마지막 print는 if 밖이라 조건과 상관없이 실행해요. VS Code에서 콜론 뒤에 Enter를 치면 4칸이 저절로 들어가요. 직접 넣을 땐 Tab을 한 번 눌러요." + REAL)
 CFS[0] = 30
 
 # conditions are bools
@@ -383,10 +383,10 @@ LB = ["print(money >= price)", "print(money == price)", 'print("tea" in menu)', 
 o += cell({"id": "c-bool", "lines": LB, "n": 3, "out": ["True", "False", "False", "True", "<class 'bool'>"]}, 96, T, 860, sel="c-bool")
 o.append(under_tok(1, 96, T, 4, "", "<class 'bool'>", BL, out_n=5))
 o.append(tag(cx(96, "<class 'bool'>") + 30, oy(T, 5, 4), "True, False의 종류 이름", BL, 1))
-o += rows(1060, T, [200, 360, 140], [["==", "같아요", "12"], ["!=", "달라요", "12"], ["<  >", "작아요, 커요", "12"], ["<=  >=", "작거나 같아요, 크거나 같아요", "12"], ["in", "들어 있어요", "14"], ["not in", "안 들어 있어요", "14"]],
+o += rows(1060, T, [200, 360, 140], [["==", "같아요", "1강"], ["!=", "달라요", "1강"], ["<  >", "작아요, 커요", "1강"], ["<=  >=", "작거나 같아요, 크거나 같아요", "1강"], ["in", "들어 있어요", "3강"], ["not in", "안 들어 있어요", "3강"]],
           ["기호", "뜻", "배운 곳"], 2, 92, 28, 6, ["code", "sans", GRAY])
 o.append(caption("if는 조건이 True인지 False인지 보고 길을 골라요.", 960, 3))
-W("i-bool", o, "if 뒤에 오는 조건은 True나 False가 나오는 식이에요. 12에서 비교하면 답이 True 아니면 False였어요. 14의 in과 not in도 True, False로 답했어요. 이 두 값을 묶어서 bool이라고 부르고, type으로 보면 class bool이라고 나와요. 오른쪽은 조건에 쓰는 기호와 처음 배운 챕터예요. 셀 [3]은 앞 셀의 money와 price, menu를 그대로 썼어요." + REAL)
+W("i-bool", o, "if 뒤에 오는 조건은 True나 False가 나오는 식이에요. 1강에서 비교하면 답이 True 아니면 False였어요. 3강의 in과 not in도 True, False로 답했어요. 이 두 값을 묶어서 bool이라고 부르고, type으로 보면 class bool이라고 나와요. 오른쪽은 조건에 쓰는 기호와 처음 배운 챕터예요. 셀 [3]은 앞 셀의 money와 price, menu를 그대로 썼어요." + REAL)
 
 # ---------- part 2 ----------
 CFS[0] = 34
@@ -448,7 +448,7 @@ o.append(flow(1150, 230, 674, 640,
                dict(pts=[(524, 85), (524, 286)], color=RED, order=2, label="False · else", lx=372, ly=196, fs=24),
                dict(pts=[(150, 402), (150, 460), (290, 460), (290, 516)], order=2), dict(pts=[(524, 402), (524, 460), (384, 460), (384, 516)], order=2)]))
 o.append(caption("if와 else 중 하나만, 그리고 반드시 하나는 실행해요.", 960, 4))
-W("i-else", o, "else는 조건이 False일 때 갈 길을 따로 정해요. 앞 장에서는 돈이 모자라면 아무 말도 하지 않았어요. else는 if와 같은 칸에 맞춰 적고, 조건 없이 콜론만 붙여요. 그 안은 다시 4칸 들여써요. money가 3000이라 조건이 False고, else 안의 print를 실행해요. 1500원은 price - money를 13의 f-string에 넣어 계산했어요." + REAL)
+W("i-else", o, "else는 조건이 False일 때 갈 길을 따로 정해요. 앞 장에서는 돈이 모자라면 아무 말도 하지 않았어요. else는 if와 같은 칸에 맞춰 적고, 조건 없이 콜론만 붙여요. 그 안은 다시 4칸 들여써요. money가 3000이라 조건이 False고, else 안의 print를 실행해요. 1500원은 price - money를 2강의 f-string에 넣어 계산했어요." + REAL)
 
 SALEL = ["if total >= 20000:", '    print("10% 할인")', "elif total >= 10000:", '    print("5% 할인")', "else:", '    print("할인 없음")']
 o = [sec("i-elif")] + head(EB2, "elif로 갈림길을 셋 이상 만들어요", K2)
@@ -512,8 +512,8 @@ o += cell({"id": "c-a1", "lines": ["height = 130", "age = 9"] + RIDE, "n": 1, "o
 o += cell({"id": "c-a2", "lines": ["height = 110"] + RIDE, "n": 2, "out": ["다음에 타요"]}, 96, T2, 960, attrs=at(4, "rise"))
 o += chain([("130 >= 120", "True", "키"), ("9 >= 7", "True", "나이"), ("True and True", "True", "and")], 1130, T1 + 20, 1, K3, 80)
 o += chain([("110 >= 120", "False", "키"), ("9 >= 7", "True", "나이"), ("False and True", "False", "and")], 1130, T2 + 10, 4, K3, 80)
-o.append(caption("12의 놀이기구 조건을 if에 넣어 실행할 줄을 골라요.", 960, 7))
-W("i-and", o, "and로 이은 조건은 둘 다 True일 때만 True예요. 12에서 놀이기구 탑승 조건을 키 120 이상 그리고 7살 이상으로 적었어요. 그때는 True, False를 보기만 했는데, 이제 if에 넣어서 실행할 줄을 골라요. 위 셀은 두 비교가 모두 True라서 탈 수 있어요. 아래 셀은 키만 110으로 바꿨고, age는 앞 셀의 9가 그대로예요. 키가 False라 and 전체가 False고 else로 가요. 비교를 먼저 계산하고 and를 나중에 해서 괄호가 없어도 돼요." + NEWK + REAL, ("p3", "조건 합치기"))
+o.append(caption("1강의 놀이기구 조건을 if에 넣어 실행할 줄을 골라요.", 960, 7))
+W("i-and", o, "and로 이은 조건은 둘 다 True일 때만 True예요. 1강에서 놀이기구 탑승 조건을 키 120 이상 그리고 7살 이상으로 적었어요. 그때는 True, False를 보기만 했는데, 이제 if에 넣어서 실행할 줄을 골라요. 위 셀은 두 비교가 모두 True라서 탈 수 있어요. 아래 셀은 키만 110으로 바꿨고, age는 앞 셀의 9가 그대로예요. 키가 False라 and 전체가 False고 else로 가요. 비교를 먼저 계산하고 and를 나중에 해서 괄호가 없어도 돼요." + NEWK + REAL, ("p3", "조건 합치기"))
 
 CFS[0] = 34
 o = [sec("i-nested")] + head(EB3, "if 안의 if는 and 한 줄로 줄일 수 있어요", K3)
@@ -546,7 +546,7 @@ o.append(box(5, 1170 + 3 * 174 - 12, T + 58 + 3 * 84 + 42 - 28, 118, 56, RED))
 o.append(tag(1170, T + 58 + 4 * 84 + 60, "or가 False인 건 둘 다 False일 때뿐이에요", RED, 5, 26, False))
 o.append(caption("말로 '그리고'면 and, '또는'이면 or를 써요.", 960, 6))
 CFS[0] = 30
-W("i-or", o, "or로 이은 조건은 둘 중 하나만 True여도 True예요. 12의 할인 조건을 if에 넣었어요. 회원이거나 5만 원 이상 사면 할인해요. 회원은 아니라 False지만 금액이 True라서 전체가 True예요. 오른쪽 표는 and와 or를 나란히 놓았어요. and는 둘 다 True여야 True고, or는 둘 다 False여야 False예요. 조건을 말로 먼저 적어 보고 그리고로 이어지면 and, 또는으로 이어지면 or를 써요." + REAL)
+W("i-or", o, "or로 이은 조건은 둘 중 하나만 True여도 True예요. 1강의 할인 조건을 if에 넣었어요. 회원이거나 5만 원 이상 사면 할인해요. 회원은 아니라 False지만 금액이 True라서 전체가 True예요. 오른쪽 표는 and와 or를 나란히 놓았어요. and는 둘 다 True여야 True고, or는 둘 다 False여야 False예요. 조건을 말로 먼저 적어 보고 그리고로 이어지면 and, 또는으로 이어지면 or를 써요." + REAL)
 
 CFS[0] = 32
 o = [sec("i-not")] + head(EB3, "not과 not in으로 반대를 물어요", K3)
@@ -560,7 +560,7 @@ o.append(p(f"position:absolute;left:1300px;top:{T + 210}px;width:524px;font-size
 o.append(tag(96 + 105, oy(T, 6, 1) + 100, "없을 때만 할 일이 있으면 else 대신 조건을 뒤집어요. 1파트 처음의 KeyError를 막는 첫 방법이에요.", SUB, 3, 28, False, w=1600))
 o.append(caption("\"없으면\"은 not in, \"아니면\"은 !=로 적어요.", 960, 4))
 CFS[0] = 30
-W("i-not", o, "not은 True와 False를 뒤집고, not in은 들어 있지 않은지 물어요. tea in menu는 False라서 not을 붙이면 True가 되고, 메뉴판에 없어요를 찍어요. 14의 not in으로 적어도 결과는 같은데, 영어 문장처럼 읽혀서 실제로는 not in을 많이 써요. 메뉴판에 없을 때만 할 일이 있으면 else를 쓰지 않고 조건을 뒤집어요. 1파트 처음의 KeyError는 이렇게 먼저 물어서 막을 수 있어요." + REAL)
+W("i-not", o, "not은 True와 False를 뒤집고, not in은 들어 있지 않은지 물어요. tea in menu는 False라서 not을 붙이면 True가 되고, 메뉴판에 없어요를 찍어요. 3강의 not in으로 적어도 결과는 같은데, 영어 문장처럼 읽혀서 실제로는 not in을 많이 써요. 메뉴판에 없을 때만 할 일이 있으면 else를 쓰지 않고 조건을 뒤집어요. 1파트 처음의 KeyError는 이렇게 먼저 물어서 막을 수 있어요." + REAL)
 
 o = [sec("i-range")] + head(EB3, "범위는 9 <= hour < 18처럼 이어 적어요", K3)
 # the opening hours as a number line: the hero of the slide
@@ -589,13 +589,13 @@ o = [sec("i-truthy")] + head(EB3, "비어 있는 값은 False로 봐요", K3)
 T = 220
 o += cell({"id": "c-t", "lines": ["print(bool(0), bool(4500))", 'print(bool(""), bool("tea"))', 'print(bool([]), bool(["tea"]))', "print(bool({}), bool(set()))", "print(bool(None))"], "n": 8,
            "out": ["False True", "False True", "False True", "False False", "False"]}, 96, T, 860, sel="c-t")
-o += rows(1040, T, [240, 230, 270], [["숫자", "0", "4500"], ["문자열", '""', '"tea"'], ["리스트", "[]", '["tea"]'], ["딕셔너리, 집합", "{}  set()", '{"tea"}'], ["15의 None", "None", ""]],
+o += rows(1040, T, [240, 230, 270], [["숫자", "0", "4500"], ["문자열", '""', '"tea"'], ["리스트", "[]", '["tea"]'], ["딕셔너리, 집합", "{}  set()", '{"tea"}'], ["4강의 None", "None", ""]],
           ["종류", "False로 봐요", "True로 봐요"], 1, 110, 30, 5, ["sans", "code", "code"])
 o.append(box(2, 1040 + 264 - 14, T + 58 + 8, 230 + 20, 5 * 110 - 16, RED))
 o.append(tag(1040 + 264 - 14, T + 58 + 5 * 110 + 40, "0과 빈 것, None만 False예요", RED, 2, 28, False))
 o.append(caption("bool(값)은 그 값을 if에 넣었을 때 True로 볼지 False로 볼지 알려 줘요.", 960, 3))
 CFS[0] = 30
-W("i-truthy", o, "0, 빈 문자열, 빈 리스트, 빈 딕셔너리, 빈 집합, None은 if에서 False로 보고 나머지는 모두 True로 봐요. if 뒤에 비교식이 아니라 값을 그냥 적어도 돼요. bool()에 넣어 보면 파이썬이 그 값을 어떻게 보는지 알 수 있어요. 숫자는 0만, 문자열은 빈 문자열만 False예요. 리스트, 딕셔너리, 집합은 비어 있으면 False예요. 15의 get에서 본 None도 False예요. 12의 int(), str()처럼 bool()도 값을 bool로 바꿔 주는 함수예요." + REAL)
+W("i-truthy", o, "0, 빈 문자열, 빈 리스트, 빈 딕셔너리, 빈 집합, None은 if에서 False로 보고 나머지는 모두 True로 봐요. if 뒤에 비교식이 아니라 값을 그냥 적어도 돼요. bool()에 넣어 보면 파이썬이 그 값을 어떻게 보는지 알 수 있어요. 숫자는 0만, 문자열은 빈 문자열만 False예요. 리스트, 딕셔너리, 집합은 비어 있으면 False예요. 4강의 get에서 본 None도 False예요. 1강의 int(), str()처럼 bool()도 값을 bool로 바꿔 주는 함수예요." + REAL)
 
 CFS[0] = 32
 o = [sec("i-empty")] + head(EB3, "if orders:는 하나라도 있는지 묻는 거예요", K3)
@@ -648,7 +648,7 @@ for k, i in enumerate([0, 2, 5]):
 o.append(spot_off(6))
 o.append(tag(tx(96, ['print(orders.count("coffee"))']), oy(T, 7, 1), "같은 값 하나는 count로 바로 세요", K4, 6))
 o.append(caption("세기는 n = 0에서 시작해서, 조건이 True일 때 n += 1이에요.", 960, 7))
-W("f-count", o, "n을 0으로 두고 조건이 True일 때만 1을 더하면 조건에 맞는 개수를 셀 수 있어요. 주문 중 coffee가 몇 잔인지 세요. 오른쪽 표처럼 coffee를 만날 때마다 n이 1, 2, 3으로 늘어요. 같은 값 하나를 셀 때는 13의 count로 한 줄이면 되고 결과도 3으로 같아요. 그래도 for와 if를 알아야 하는 이유는 가격이 5000원 이상인 주문처럼 조건이 붙은 개수는 count로 못 세기 때문이에요." + REAL)
+W("f-count", o, "n을 0으로 두고 조건이 True일 때만 1을 더하면 조건에 맞는 개수를 셀 수 있어요. 주문 중 coffee가 몇 잔인지 세요. 오른쪽 표처럼 coffee를 만날 때마다 n이 1, 2, 3으로 늘어요. 같은 값 하나를 셀 때는 2강의 count로 한 줄이면 되고 결과도 3으로 같아요. 그래도 for와 if를 알아야 하는 이유는 가격이 5000원 이상인 주문처럼 조건이 붙은 개수는 count로 못 세기 때문이에요." + REAL)
 
 o = [sec("f-dict")] + head(EB4, "딕셔너리에서 조건에 맞는 메뉴를 찾아요", K4)
 CFS[0] = 34
@@ -670,7 +670,7 @@ o.append(tag(LKX + 3 * (LKW + 40) + 10, LKY + 75, "키로 물을 땐", K4, 4, 26
 o.append(tag(LKX + 3 * (LKW + 40) + 10, LKY + 117, 'if name == "cake":', K4, 4, 26, False))
 o.append(caption("for k, v in d.items(): 안에서 if로 키나 값을 물어요.", 960, 5))
 CFS[0] = 30
-W("f-dict", o, "15의 items()로 키와 값을 한 쌍씩 꺼내고, if로 조건에 맞는 쌍만 골라요. 꺼낼 때마다 가격이 5000 이하인지 물어요. coffee와 latte는 True라서 찍고, cake는 6500이라 건너뛰어요. 조건에는 키도 값도 쓸 수 있어요. 품절 메뉴 찾기나 5000원 이하 메뉴 추천에 이 모양을 써요. 이름에 te가 들어간 메뉴를 찾으려면 14의 in을 문자열에 써서 te in name으로 물어요. 앞 셀의 menu를 그대로 썼어요." + REAL)
+W("f-dict", o, "4강의 items()로 키와 값을 한 쌍씩 꺼내고, if로 조건에 맞는 쌍만 골라요. 꺼낼 때마다 가격이 5000 이하인지 물어요. coffee와 latte는 True라서 찍고, cake는 6500이라 건너뛰어요. 조건에는 키도 값도 쓸 수 있어요. 품절 메뉴 찾기나 5000원 이하 메뉴 추천에 이 모양을 써요. 이름에 te가 들어간 메뉴를 찾으려면 3강의 in을 문자열에 써서 te in name으로 물어요. 앞 셀의 menu를 그대로 썼어요." + REAL)
 
 o = [sec("f-oneline")] + head(EB4, "if와 else를 한 줄로 줄여 쓸 수 있어요", K4)
 T = 200
@@ -694,7 +694,7 @@ o.append(caption("변수에 둘 중 하나를 넣을 때만 줄여요.", 960, 7)
 W("f-oneline", o, "값1 if 조건 else 값2는 조건이 True면 값1, 아니면 값2라는 뜻이에요. if와 else로 변수에 둘 중 하나를 넣는 모양은 아주 자주 나와서 한 줄로 줄이는 방법이 있어요. True일 때 값을 먼저 쓰고, if 조건, else False일 때 값 순서로 적어요. 결과는 4줄짜리와 같아요. 실행할 줄이 여러 개이거나 갈림길이 셋 이상이면 원래 모양이 읽기 쉬워요. 처음엔 4줄로 적고, 남의 코드에서 한 줄 모양을 만나면 읽을 수 있으면 돼요." + REAL)
 
 CFS[0] = 34
-o = [sec("f-get")] + head(EB4, "15의 get을 이제 if로 풀어서 읽어요", K4)
+o = [sec("f-get")] + head(EB4, "4강의 get을 이제 if로 풀어서 읽어요", K4)
 T = 210
 LG = ['if "cakee" in menu:', '    price = menu["cakee"]', "else:", "    price = 5000", "print(price)", 'print(menu["cakee"] if "cakee" in menu else 5000)', 'print(menu.get("cakee", 5000))']
 o += cell({"id": "c-g", "lines": LG, "n": 5, "out": ["5000", "5000", "5000"]}, 96, T, 1180, sel="c-g")
@@ -702,16 +702,16 @@ TXG = 1330
 o.append(hl(96, T, 1180, 0, 4, "skip", 1))
 o.append(tag(TXG, ly(T, 1.5), "1 · if, else 4줄 · 이번 챕터", INK, 1))
 o.append(hl(96, T, 1180, 5, 1, "skip", 2))
-o.append(tag(TXG, ly(T, 5), "2 · 한 줄 if else · 15 참고 칸", INK, 2))
+o.append(tag(TXG, ly(T, 5), "2 · 한 줄 if else · 4강 참고 칸", INK, 2))
 o.append(hl(96, T, 1180, 6, 1, "run", 3))
-o.append(tag(TXG, ly(T, 6), "3 · get · 15", K4, 3))
+o.append(tag(TXG, ly(T, 6), "3 · get · 4강", K4, 3))
 o.append(box(4, 96 + 95, oy(T, 7, 0) - LH() / 2 - 4, 124, 3 * LH() + 28, GR))
 o.append(tag(96 + 260, oy(T, 7, 1), "세 방법 모두 5000", GR, 4))
 o.append(caption("get은 위의 if, else를 대신해 주는 메서드예요. 실제로는 get을 써요.", 960, 5))
 CFS[0] = 30
-W("f-get", o, "15에서 배운 get은 if와 else 4줄을 대신해 주는 메서드예요. 15에서 get을 배울 때 같은 뜻의 한 줄 if else 코드를 참고 칸에 두고 읽기만 했어요. 이제 그 코드를 풀어서 if와 else 4줄로 쓸 수 있어요. cakee가 메뉴판에 있으면 그 가격, 없으면 5000이에요. 세 방법 모두 5000을 찍어요. 짧을수록 실수할 곳이 줄어서 실제로는 get을 쓰고, 4줄짜리는 get이 무슨 일을 하는지 이해하는 데 써요." + REAL)
+W("f-get", o, "4강에서 배운 get은 if와 else 4줄을 대신해 주는 메서드예요. 4강에서 get을 배울 때 같은 뜻의 한 줄 if else 코드를 참고 칸에 두고 읽기만 했어요. 이제 그 코드를 풀어서 if와 else 4줄로 쓸 수 있어요. cakee가 메뉴판에 있으면 그 가격, 없으면 5000이에요. 세 방법 모두 5000을 찍어요. 짧을수록 실수할 곳이 줄어서 실제로는 get을 쓰고, 4줄짜리는 get이 무슨 일을 하는지 이해하는 데 써요." + REAL)
 
-o = [sec("f-set")] + head(EB4, "16에서 읽기만 한 코드를 직접 쳐 봐요", K4)
+o = [sec("f-set")] + head(EB4, "5강에서 읽기만 한 코드를 직접 쳐 봐요", K4)
 CFS[0] = 34
 T = 280
 o.append(p(f"position:absolute;left:96px;top:{T - 64}px;font-size:30px;font-weight:700;color:{K4}", "discard = 있으면 remove"))
@@ -723,9 +723,9 @@ o.append(hl(96, T, 840, 4, 1, "mark", 2, "줄인 방법"))
 o.append(hl(984, T, 840, 0, 4, "run", 4, "원래 방법"))
 o.append(hl(984, T, 840, 5, 1, "mark", 5, "줄인 방법"))
 o.append(tag(984 + 105, oy(T, 6, 1) + 64, "리스트는 처음 나온 순서, 집합은 sorted() 순서예요", SUB, 6, 26, False))
-o.append(caption("16의 \"참고, 읽기만\" 칸은 이제 모두 직접 칠 수 있어요.", 960, 7))
+o.append(caption("5강의 \"참고, 읽기만\" 칸은 이제 모두 직접 칠 수 있어요.", 960, 7))
 CFS[0] = 30
-W("f-set", o, "16에서 읽기만 한 discard와 중복 없애기의 원래 코드를 이제 if로 직접 쳐요. 왼쪽은 discard예요. juice가 들어 있는지 먼저 묻고 있을 때만 remove해요. juice는 없어서 아무 일도 없고, discard 한 줄과 결과가 같아요. 오른쪽은 set(orders)로 중복을 없앤 일을 리스트로 직접 한 거예요. 아직 kinds에 없을 때만 append해요. 리스트는 처음 나온 순서를 지키고 집합은 sorted로 줄 세워서 순서가 다르지만, 담긴 값은 같아요. orders는 셀 [2]의 주문 리스트예요. 16의 교집합, 차집합 긴 코드도 같은 방법으로 직접 쳐 볼 수 있어요." + REAL)
+W("f-set", o, "5강에서 읽기만 한 discard와 중복 없애기의 원래 코드를 이제 if로 직접 쳐요. 왼쪽은 discard예요. juice가 들어 있는지 먼저 묻고 있을 때만 remove해요. juice는 없어서 아무 일도 없고, discard 한 줄과 결과가 같아요. 오른쪽은 set(orders)로 중복을 없앤 일을 리스트로 직접 한 거예요. 아직 kinds에 없을 때만 append해요. 리스트는 처음 나온 순서를 지키고 집합은 sorted로 줄 세워서 순서가 다르지만, 담긴 값은 같아요. orders는 셀 [2]의 주문 리스트예요. 5강의 교집합, 차집합 긴 코드도 같은 방법으로 직접 쳐 볼 수 있어요." + REAL)
 
 # ---------- part 5 ----------
 CFS[0] = 32
@@ -740,16 +740,16 @@ o.append(under_tok(2, 96, T, 1, "SyntaxError: invalid syntax. ", "Maybe you mean
 o.append(tag(cx(96, "SyntaxError: invalid syntax. "), oy(T, 3, 1) + 56, "\"== 를 쓰려던 거 아니에요?\" · := 는 배우지 않은 기호예요", GR, 2, 26, False))
 o.append(fix(96, 650, 'if order = "coffee":', 'if order == "coffee":', 3, 34,
              good_html='if order =<span' + MARK(4) + f' style="color:{GR};background:#BFE5CC;border-radius:4px">=</span> "coffee":'))
-o.append(p(f"position:absolute;left:96px;top:756px;width:1728px;font-size:30px;font-weight:700;color:{INK}", "= 하나는 넣기, == 두 개는 묻기 (12)", at(4)))
+o.append(p(f"position:absolute;left:96px;top:756px;width:1728px;font-size:30px;font-weight:700;color:{INK}", "= 하나는 넣기, == 두 개는 묻기 (1강)", at(4)))
 o.append(p(f"position:absolute;left:96px;top:816px;width:1728px;font-size:28px;color:{SUB}", "SyntaxError는 실행 전에 문법을 검사하다 나서, 셀의 어느 줄도 실행되지 않아요.", at(4)))
 o.append(caption("SyntaxError가 나면 line 숫자의 줄부터 봐요.", 960, 5))
 CFS[0] = 30
-W("e-eq", o, "if 뒤에 = 하나를 쓰면 SyntaxError가 나고, == 두 개로 고쳐요. 12에서 = 하나는 넣기, == 두 개는 묻기라고 배웠어요. 오류 위쪽의 line 2는 둘째 줄이 문제라는 뜻이에요. 마지막 줄은 ==를 쓰려던 거 아니냐고 고칠 곳까지 알려 줘요. :=는 배우지 않은 기호라 신경 쓰지 않아요. SyntaxError는 실행 전에 문법을 검사하다 나서 첫 줄의 order도 만들어지지 않아요." + NEWK + REAL, ("p5", "자주 나는 오류"))
+W("e-eq", o, "if 뒤에 = 하나를 쓰면 SyntaxError가 나고, == 두 개로 고쳐요. 1강에서 = 하나는 넣기, == 두 개는 묻기라고 배웠어요. 오류 위쪽의 line 2는 둘째 줄이 문제라는 뜻이에요. 마지막 줄은 ==를 쓰려던 거 아니냐고 고칠 곳까지 알려 줘요. :=는 배우지 않은 기호라 신경 쓰지 않아요. SyntaxError는 실행 전에 문법을 검사하다 나서 첫 줄의 order도 만들어지지 않아요." + NEWK + REAL, ("p5", "자주 나는 오류"))
 
 o = [sec("e-colon")] + head(EB5, "콜론과 들여쓰기를 빠뜨리면 실행 전에 멈춰요", K5)
 CFS[0] = 28
 errs = [("c-x2", ['if order == "coffee"', '    print("커피예요")'], 2, ["SyntaxError: expected ':'"], "콜론이 없어요", "if 줄 끝에 :"),
-        ("c-x3", ['if order == "coffee":', 'print("커피예요")'], 3, ["IndentationError: expected an indented block after 'if' statement on line 1"], "if 안에 들여쓴 줄이 없어요", "print 앞에 4칸"),
+        ("c-x3", ['if order == "coffee":', 'print("커피예요")'], 3, ["IndentationError: expected an indented block after 'if' statement on line 1"], "들여쓴 줄이 없어요", "print 앞에 4칸"),
         ("c-x4", ['if order == "coffee":', '    print("커피예요")', '      print("나왔어요")'], 4, ["IndentationError: unexpected indent"], "들여쓰기 칸 수가 달라요", "같은 칸(4칸)에 맞추기")]
 y = 206
 for i, (cid, lines, n_, out, why, fx) in enumerate(errs):
@@ -761,7 +761,7 @@ for i, (cid, lines, n_, out, why, fx) in enumerate(errs):
 o.append(ring(4, 96 + 105 + tw('if order == "coffee"') + 26, 206 + 10 + 4, 22, LH() - 8, RED))
 CFS[0] = 30
 o.append(caption("IndentationError는 들여쓰기 오류예요. 칸 수를 4칸에 맞춰요.", 960, 5))
-W("e-colon", o, "콜론을 빠뜨리면 SyntaxError, 들여쓰기가 틀리면 IndentationError가 나고 둘 다 실행 전에 멈춰요. 1번은 if 줄 끝의 콜론이 없어서 expected 콜론이라고 정확히 알려 줘요. 2번은 if 다음 줄을 들여쓰지 않았어요. if 안에 들여쓴 줄이 하나는 있어야 해요. 3번은 같은 if 안에서 칸 수가 4칸, 6칸으로 달라요. unexpected indent는 생각지 못한 들여쓰기라는 뜻이에요. 오류 위쪽의 Cell In 줄은 빼고 마지막 줄만 옮겼어요." + REAL)
+W("e-colon", o, "콜론을 빠뜨리면 SyntaxError, 들여쓰기가 틀리면 IndentationError가 나고 둘 다 실행 전에 멈춰요. 1번은 if 줄 끝의 콜론이 없어서 expected 콜론이라고 정확히 알려 줘요. 2번은 if 다음 줄을 들여쓰지 않았어요. if 안에 들여쓴 줄이 하나는 있어야 해요. 3번은 같은 if 안에서 칸 수가 4칸, 6칸으로 달라요. unexpected indent는 생각지 못한 들여쓰기라는 뜻이에요. 반대로 4칸보다 덜 들여쓰면 unindent does not match any outer indentation level이라고 나와요. 이때도 4칸에 맞춰요. 오류 위쪽의 Cell In 줄은 빼고 마지막 줄만 옮겼어요." + REAL)
 
 o = [sec("e-or")] + head(EB5, "or 뒤에도 비교를 다시 적어요", K5)
 T1, T2 = 210, 560
@@ -777,7 +777,7 @@ o.append(tag(TXF, ly(T2, 0), "비교를 둘 다 적거나", GR, 5))
 o.append(hl(96, T2, 1000, 4, 1, "run", 6))
 o.append(tag(TXF, ly(T2, 4), "in과 리스트로 물어요", GR, 6))
 o.append(caption("말로는 \"coffee 또는 latte\"지만 코드는 order == 를 두 번 적어요.", 960, 7))
-W("e-or", o, "or 뒤에 비교 없이 값만 적으면 조건이 늘 True가 돼요. 말로는 주문이 coffee 또는 latte면이라고 하니 그대로 적기 쉬워요. 그런데 cake인데도 커피 종류예요가 찍히고, 오류가 나지 않아서 찾기 어려워요. 파이썬은 order == coffee와 latte를 or로 이은 걸로 읽어요. 앞은 False지만 뒤의 latte는 빈 문자열이 아니라 True로 봐요. print로 찍어 보면 latte가 그대로 나와요. 비교를 둘 다 적거나, 14의 in으로 리스트 안에 있는지 물으면 돼요." + REAL)
+W("e-or", o, "or 뒤에 비교 없이 값만 적으면 조건이 늘 True가 돼요. 말로는 주문이 coffee 또는 latte면이라고 하니 그대로 적기 쉬워요. 그런데 cake인데도 커피 종류예요가 찍히고, 오류가 나지 않아서 찾기 어려워요. 파이썬은 order == coffee와 latte를 or로 이은 걸로 읽어요. 앞은 False지만 뒤의 latte는 빈 문자열이 아니라 True로 봐요. print로 찍어 보면 latte가 그대로 나와요. 비교를 둘 다 적거나, 3강의 in으로 리스트 안에 있는지 물으면 돼요." + REAL)
 
 o = [sec("e-type")] + head(EB5, "글자와 숫자는 크기를 비교할 수 없어요", K5)
 T1, T2 = 220, 520
@@ -789,10 +789,10 @@ o.append(under_tok(2, 96, T1, 0, "TypeError: '>=' not supported between instance
 o.append(tag(cx(96, "TypeError: '>=' not supported between instances of "), oy(T1, 3, 0) + 58, "비교한 두 값의 종류", RED, 2, 26, False))
 o += cell({"id": "c-x8", "lines": ["if int(price) >= 4000:", '    print("4000원 넘어요")'], "n": 8, "out": ["4000원 넘어요"]}, 96, T2, 1440, attrs=at(3, "rise"))
 o.append(under_tok(3, 96, T2, 0, "if ", "int(price)", GR))
-o.append(tag(tx(96, ["if int(price) >= 4000:"]) + 30, ly(T2, 0), "12의 int()로 숫자로 바꿔요", GR, 3))
+o.append(tag(tx(96, ["if int(price) >= 4000:"]) + 30, ly(T2, 0), "1강의 int()로 숫자로 바꿔요", GR, 3))
 o.append(p(f"position:absolute;left:96px;top:780px;width:1728px;font-size:28px;color:{SUB}", "== 로 비교하면 오류 없이 False가 나와서 if가 조용히 건너뛰어요. 더 찾기 어려워요.", at(4)))
 o.append(caption("비교 오류가 나면 type()으로 두 값의 종류부터 봐요.", 960, 5))
-W("e-type", o, "따옴표로 감싼 4500은 글자라서 숫자와 크기를 비교하면 TypeError가 나요. 오류 끝의 str and int는 비교한 두 값의 종류예요. 12에서 배운 int()로 숫자로 바꾸면 돼요. 조심할 건 ==예요. 글자 4500과 숫자 4500을 ==로 비교하면 오류 없이 False가 나와서 if가 조용히 건너뛰어요. 이상하면 type()으로 두 값의 종류부터 봐요." + REAL)
+W("e-type", o, "따옴표로 감싼 4500은 글자라서 숫자와 크기를 비교하면 TypeError가 나요. 오류 끝의 str and int는 비교한 두 값의 종류예요. 1강에서 배운 int()로 숫자로 바꾸면 돼요. 조심할 건 ==예요. 글자 4500과 숫자 4500을 ==로 비교하면 오류 없이 False가 나와서 if가 조용히 건너뛰어요. 이상하면 type()으로 두 값의 종류부터 봐요." + REAL)
 
 # ---------- part 6 (long cells: 26px) ----------
 CFS[0] = 26
@@ -801,9 +801,9 @@ T = 190
 LS = [MENU, 'cart = {"coffee": 2, "cake": 1}', "total = 0", "for name, qty in cart.items():", "    total += menu[name] * qty", "if total >= 20000:", "    rate = 10", "elif total >= 10000:", "    rate = 5", "else:", "    rate = 0", "sale = total * rate // 100",
       'print(f"합계 {total:>7,}원")', 'print(f"할인 {sale:>7,}원 ({rate}%)")', 'print(f"결제 {total - sale:>7,}원")']
 o += cell({"id": "c-p1", "lines": LS, "n": 1, "out": ["합계  15,500원", "할인     775원 (5%)", "결제  14,725원"], "wide": True}, 96, T, 1100, sel="c-p1")
-o.append(hl(96, T, 1100, 3, 2, "mark", 1, "15 · 합계"))
+o.append(hl(96, T, 1100, 3, 2, "mark", 1, "4강 · 합계"))
 o.append(hl(96, T, 1100, 5, 6, "run", 2, "elif · 할인율"))
-o.append(hl(96, T, 1100, 11, 1, "mark", 3, "12 · 몫 //"))
+o.append(hl(96, T, 1100, 11, 1, "mark", 3, "1강 · 몫 //"))
 CB = (96 + 85, T, 1100 - 85, cell_h({"lines": LS}))
 for k_, (i_, n_, c_) in enumerate([(3, 2, BL), (5, 6, GR), (11, 1, BL)]):
     o.append(lspot(k_ + 1, *CB, T + 10 + i_ * LH(), n_ * LH(), bar=c_))
@@ -811,7 +811,7 @@ o.append(lspot_off(4))
 o += rows(1270, T, [554], [["coffee 2잔  4,500 × 2 = 9,000"], ["cake 1개  6,500 × 1 = 6,500"], ["합계 15,500 · 10000 이상이라 5%"], ["할인  15500 × 5 // 100 = 775"]], ["계산 따라가기"], 1, 92, 26, 2, ["sans"])
 o = [re.sub(r'<p( style="[^"]*">(?:(?!</p>|<p ).)*?15,500)', lambda m: "<p" + COUNT(1) + m.group(1), x) for x in o]
 o.append(caption("for로 합계를 내고, elif로 할인율 하나를 골라요.", 960, 4))
-W("x-sale", o, "for로 장바구니 합계를 내고 elif로 할인율 하나를 고르면 할인 영수증이 나와요. 15의 메뉴판과 장바구니 딕셔너리를 써요. items()로 장바구니를 돌며 가격 곱하기 수량을 total에 쌓으면 15500원이에요. 2만 원 이상 10, 1만 원 이상 5, 나머지 0이라 15500은 5퍼센트예요. 할인 금액은 total 곱하기 rate를 100으로 나눈 몫이에요. 12의 // 라서 소수점 없이 775원이 돼요. 출력은 13의 칸 맞추기와 천 단위 콤마예요. cart를 바꿔 2만 원이 넘게 담아 보고 10% 할인이 나오는지 확인해요." + NEWK + REAL, ("p6", "실습"))
+W("x-sale", o, "for로 장바구니 합계를 내고 elif로 할인율 하나를 고르면 할인 영수증이 나와요. 4강의 메뉴판과 장바구니 딕셔너리를 써요. items()로 장바구니를 돌며 가격 곱하기 수량을 total에 쌓으면 15500원이에요. 2만 원 이상 10, 1만 원 이상 5, 나머지 0이라 15500은 5퍼센트예요. 할인 금액은 total 곱하기 rate를 100으로 나눈 몫이에요. 1강의 // 라서 소수점 없이 775원이 돼요. 출력은 2강의 칸 맞추기와 천 단위 콤마예요. cart를 바꿔 2만 원이 넘게 담아 보고 10% 할인이 나오는지 확인해요." + NEWK + REAL, ("p6", "실습"))
 
 o = [sec("x-grade")] + head(EB6, "점수로 등급을 매겨요", K6)
 T = 200
@@ -828,7 +828,7 @@ OY = oy(T, 11, 0) - LH() / 2
 o.append(zoom(4, 96 + 95, OY - 10, 360, 4 * (LH() + 10) + 10, 20))
 o.append(zoom_off(5))
 o.append(caption("for 안에 elif 계단을 넣으면 한 명씩 등급이 나와요.", 960, 5))
-W("x-grade", o, "for 안에 elif 계단을 넣으면 한 명씩 등급을 매길 수 있어요. 14에서 이름과 점수를 같이 담은 2차원 리스트를 썼어요. 13의 for a, b in 모양으로 이름과 점수를 한 쌍씩 꺼내고, 점수가 높은 조건부터 elif로 계단을 내려가요. 92는 첫 계단에서 A, 78은 셋째 계단에서 C예요. 조건 순서를 바꾸면 2파트에서 본 것처럼 choi를 뺀 모두가 C가 돼요. if 계단은 for 안이라 4칸, 그 안의 grade는 8칸 들여써요. print는 for 안, if 밖이라 4칸이고 한 명마다 한 줄씩 찍혀요." + REAL)
+W("x-grade", o, "for 안에 elif 계단을 넣으면 한 명씩 등급을 매길 수 있어요. 3강에서 이름과 점수를 같이 담은 2차원 리스트를 썼어요. 2강의 for a, b in 모양으로 이름과 점수를 한 쌍씩 꺼내고, 점수가 높은 조건부터 elif로 계단을 내려가요. 92는 첫 계단에서 A, 78은 셋째 계단에서 C예요. 조건 순서를 바꾸면 2파트에서 본 것처럼 choi를 뺀 모두가 C가 돼요. if 계단은 for 안이라 4칸, 그 안의 grade는 8칸 들여써요. print는 for 안, if 밖이라 4칸이고 한 명마다 한 줄씩 찍혀요." + REAL)
 
 o = [sec("x-receipt")] + head(EB6, "메뉴판에 없는 주문은 빼고 계산해요", K6)
 T = 190
@@ -845,7 +845,7 @@ o.append(tag(TXR, ly(T, 10), "하나라도 있을 때만 알려 줘요", BL, 3))
 o.append(ring(4, 96 + 105, oy(T, 12, 4) - LH() / 2 + 2, 452, LH() - 4, BL))
 o.append(tag(TXR, oy(T, 12, 4), "1파트 처음에 멈췄던 tea예요", BL, 4))
 o.append(caption("if는 KeyError가 날 줄 앞에서 먼저 물어 막아 줘요.", 960, 5))
-W("x-receipt", o, "for로 주문을 꺼내면서 메뉴판에 있는지 if로 먼저 물으면 KeyError 없이 계산할 수 있어요. 1파트 처음에 tea 주문에서 KeyError가 났어요. 이번에는 있으면 가격을 찍고 합계에 더하고, 없으면 else에서 skipped 리스트에 모아요. for가 끝나면 합계를 찍고, skipped가 비어 있지 않을 때만 준비 중인 메뉴를 알려 줘요. 3파트의 if 리스트: 모양이에요. 16에서는 집합의 교집합으로 미리 걸렀는데, 이번에는 하나씩 물어서 걸렀어요. 둘 다 맞는 방법이에요. 출력의 한글은 영어 두 칸 너비로 그렸어요." + REAL)
+W("x-receipt", o, "for로 주문을 꺼내면서 메뉴판에 있는지 if로 먼저 물으면 KeyError 없이 계산할 수 있어요. 1파트 처음에 tea 주문에서 KeyError가 났어요. 이번에는 있으면 가격을 찍고 합계에 더하고, 없으면 else에서 skipped 리스트에 모아요. for가 끝나면 합계를 찍고, skipped가 비어 있지 않을 때만 준비 중인 메뉴를 알려 줘요. 3파트의 if 리스트: 모양이에요. 5강에서는 집합의 교집합으로 미리 걸렀는데, 이번에는 하나씩 물어서 걸렀어요. 둘 다 맞는 방법이에요. 출력의 한글은 영어 두 칸 너비로 그렸어요." + REAL)
 CFS[0] = 30
 
 o = [sec("x-choose")] + head(EB6, "어떤 모양을 쓸지 이렇게 골라요", K6)
@@ -862,7 +862,7 @@ W("x-choose", o, "조건이 몇 개이고 몇 개를 실행할지에 따라 if �
 # ---------- summary ----------
 o = [sec("trouble")] + head("정리", "막히면 오류의 마지막 줄을 봐요", RED)
 tr = [["1", "SyntaxError: ... Maybe you meant '=='", "if 뒤에 = 하나를 썼어요", "=="],
-      ["2", "SyntaxError: expected ':'", "if, elif, else 줄 끝에 콜론이 없어요", "끝에 :"],
+      ["2", "SyntaxError: expected ':'", "줄 끝에 콜론이 없거나, else 뒤에 조건을 적었어요", "끝에 :  또는 elif"],
       ["3", "IndentationError: expected an indented block", "if 다음 줄을 들여쓰지 않았어요", "4칸 들여쓰기"],
       ["4", "IndentationError: unexpected indent", "들여쓰기 칸 수가 서로 달라요", "같은 칸에 맞추기"],
       ["5", "TypeError: '>=' not supported ... 'str' and 'int'", "글자와 숫자를 비교했어요", "int(price)"],
@@ -870,7 +870,7 @@ tr = [["1", "SyntaxError: ... Maybe you meant '=='", "if 뒤에 = 하나를 썼�
       ["7", "오류는 없는데 결과가 이상함", "elif 순서, 들여쓰기 범위를 봐요", "좁은 조건부터"]]
 o += rows(96, 200, [40, 740, 520, 340], tr, None, 1, 104, 24, 7, [RED, "code", "sans", "code"], delay=90)
 o.append(caption("오류가 안 나도 결과가 이상하면 if 안에 print를 넣어 어느 줄이 실행됐는지 봐요.", 960, 2))
-W("trouble", o, "SyntaxError와 IndentationError는 실행 전에 나서 셀의 어느 줄도 실행되지 않으니, line 숫자로 어느 줄인지 먼저 찾아요. 5번은 글자와 숫자를 비교해서 나요. 6번과 7번은 오류가 없는데 결과가 이상한 경우예요. or 뒤에 비교를 빼먹었거나, elif 순서나 들여쓰기 범위가 틀렸어요. 어느 줄이 실행됐는지 궁금하면 if 안에 print를 하나 넣어 확인해요.", ("trouble", "정리"))
+W("trouble", o, "SyntaxError와 IndentationError는 실행 전에 나서 셀의 어느 줄도 실행되지 않으니, line 숫자로 어느 줄인지 먼저 찾아요. 2번에서 콜론을 적었는데도 멈추면 else if로 적지 않았는지 봐요. 조건이 더 있으면 elif예요. 5번은 글자와 숫자를 비교해서 나요. 6번과 7번은 오류가 없는데 결과가 이상한 경우예요. or 뒤에 비교를 빼먹었거나, elif 순서나 들여쓰기 범위가 틀렸어요. 어느 줄이 실행됐는지 궁금하면 if 안에 print를 하나 넣어 확인해요.", ("trouble", "정리"))
 
 o = [f'<section id="cheatsheet" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">한 장 요약</h2>']
@@ -883,18 +883,18 @@ for i, (k, d, c_) in enumerate(cheat):
     o.append(f'<div style="position:absolute;left:{x}px;top:{y}px;width:840px;height:116px;display:flex;flex-direction:row;align-items:center;gap:24px;border-bottom:2px solid {LINE}">'
              + p(f"width:400px;flex:none;font-family:{MONO};font-size:32px;font-weight:700;color:{c_};white-space:pre", e(k)) + p(f"font-size:30px;font-weight:700;color:{INK}", e(d)) + '</div>')
 o.append(p(f"position:absolute;left:96px;top:840px;width:1728px;font-size:32px;font-weight:700;color:{INK}", "조건 뒤에 콜론, 다음 줄은 4칸. 묻기는 ==, 넣기는 ="))
-o.append(p(f"position:absolute;left:96px;top:910px;width:1728px;font-size:30px;color:{SUB}", "다음 18에서는 while로 조건이 True인 동안 반복하고, break로 멈춰요."))
-W("cheatsheet", o, "if 조건 콜론, 다음 줄 4칸 들여쓰기가 기본이에요. else는 False일 때, elif는 위에서부터 처음 True 하나예요. and, or, not으로 조건을 묶고, 범위는 이어서 적어요. 빈 값은 False로 봐요. 18에서는 같은 조건으로 반복을 멈추는 while과 break, continue를 배워요. 이 장을 노트북 마크다운 셀에 정리해 두면 복습할 때 같이 봐요.")
+o.append(p(f"position:absolute;left:96px;top:910px;width:1728px;font-size:30px;color:{SUB}", "다음 7강에서는 while로 조건이 True인 동안 반복하고, break로 멈춰요."))
+W("cheatsheet", o, "if 조건 콜론, 다음 줄 4칸 들여쓰기가 기본이에요. else는 False일 때, elif는 위에서부터 처음 True 하나예요. and, or, not으로 조건을 묶고, 범위는 이어서 적어요. 빈 값은 False로 봐요. 7강에서는 같은 조건으로 반복을 멈추는 while과 break, continue를 배워요. 이 장을 노트북 마크다운 셀에 정리해 두면 복습할 때 같이 봐요.")
 
 # ---------- toc: number, title, pages; one line under each ----------
 page = {sid: i + 1 for i, sid in enumerate(ORDER)}
 parts = [(K1, "참과 거짓으로 길 고르기", "왜 필요한가, 갈림길 그림, 가장 짧은 if, 조건은 True와 False", "i-why", "i-bool"),
          (K2, "if, else, elif", "False면 건너뛰기, 들여쓰기 범위, else, elif, 순서, if 여러 개", "i-false", "i-ifif"),
          (K3, "조건 합치기", "and, if 안의 if, or, not in, 범위, 빈 값은 False", "i-and", "i-empty"),
-         (K4, "for와 함께, 줄여 쓰기", "골라 담기, 세기, items(), 한 줄 if else, get과 16 코드 다시 읽기", "f-pick", "f-set"),
+         (K4, "for와 함께, 줄여 쓰기", "골라 담기, 세기, items(), 한 줄 if else, get과 5강 코드 다시 읽기", "f-pick", "f-set"),
          (K5, "자주 나는 오류", "= 와 ==, 콜론과 들여쓰기, or 함정, 글자와 숫자 비교", "e-eq", "e-type"),
          (K6, "실습", "장바구니 할인, 성적 등급, 메뉴판 없는 주문 빼기, 모양 고르기", "x-sale", "x-choose")]
-TOC_NOTE = "여섯 파트로 나눴고, 파트마다 새 커널에서 위에서부터 차례로 실행해요. 1파트는 왜 if가 필요한지와 갈림길 그림, 2파트는 if, else, elif 모양이에요. 3파트는 and, or, not으로 조건을 합치고, 4파트는 for와 같이 쓰고 15, 16의 줄인 기능을 원래 모양과 비교해요. 5파트는 자주 나는 오류, 6파트는 카페 실습이에요."
+TOC_NOTE = "여섯 파트로 나눴고, 파트마다 새 커널에서 위에서부터 차례로 실행해요. 1파트는 왜 if가 필요한지와 갈림길 그림, 2파트는 if, else, elif 모양이에요. 3파트는 and, or, not으로 조건을 합치고, 4파트는 for와 같이 쓰고 4, 5강의 줄인 기능을 원래 모양과 비교해요. 5파트는 자주 나는 오류, 6파트는 카페 실습이에요."
 t = [f'<section id="toc" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">오늘의 순서</h2>']
 for i, (c_, h, s, a, b) in enumerate(parts):
@@ -908,7 +908,7 @@ t.append(p(f"position:absolute;left:96px;top:954px;font-size:26px;color:{SUB}", 
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + f"\n<aside>{e(TOC_NOTE)}</aside>\n</section>\n")
 
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-03T03:00:00Z"}, "lists": "css", "title": "제어문 1 (조건문 if)", "order": ORDER,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-03T03:00:00Z"}, "lists": "css", "title": "조건문 (if)", "order": ORDER,
         "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

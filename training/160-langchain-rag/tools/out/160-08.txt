@@ -1,0 +1,6 @@
+>>> type(retriever).__name__
+'VectorStoreRetriever'
+>>> retriever.invoke("주차할 곳 있어요?")
+Document seats.md#3  반려동물은 1층 테라스 자리에서만 함께하실 
+Document points.md#1  음료 한 잔에 도장 하나를 찍어 드려요. 도
+Document seats.md#1  2층 창가 자리에는 콘센트가 있어요. 와이파

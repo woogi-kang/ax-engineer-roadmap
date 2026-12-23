@@ -1,0 +1,9 @@
+$ uv run send_order.py
+키: c572708a-3d2e-4b44-83ba-14208180a8cc
+  1번째: None 답을 못 받았어요: <urlopen error [Errno 61] Connection refused>
+  0.0초 기다려요 (길어야 1초)
+  2번째: None 답을 못 받았어요: <urlopen error [Errno 61] Connection refused>
+  1.2초 기다려요 (길어야 2초)
+  3번째: None 답을 못 받았어요: <urlopen error [Errno 61] Connection refused>
+  2.2초 기다려요 (길어야 4초)
+  4번째: None 답을 못 받았어요: <urlopen error [Errno 61] Connection refused>

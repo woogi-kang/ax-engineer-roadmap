@@ -78,7 +78,7 @@ export default function Prediction({ data }: { data: Scenario }) {
                 aria-pressed={i === step}
                 onClick={() => go(i)}
               >
-                {i + 1}단계
+                {i + 1}<span className="exp-step-word">단계</span>
               </button>
             ))}
           </div>

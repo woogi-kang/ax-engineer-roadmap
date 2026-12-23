@@ -1,5 +1,6 @@
 // 실습 칸 엔진과 데이터를 public/에 복사해요(빌드와 dev 전에 실행).
 //  - engines/*.mjs              → public/engines/
+//  - engines/practice-tailwind.css → public/engines/ (줄여서)
 //  - Pyodide 코어(npm pyodide)   → public/engines/pyodide/
 //  - PGlite(npm @electric-sql/pglite) → public/engines/pglite/
 //  - 챕터 폴더의 practice.json   → public/practice/<폴더>.json
@@ -7,7 +8,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
-import { build as esbuild } from "esbuild";
+import { build as esbuild, transform } from "esbuild";
 
 const SITE = path.resolve(import.meta.dirname, "..");
 const ROOT = path.resolve(SITE, "..");
@@ -38,6 +39,9 @@ await esbuild({
   define: { "process.env.NODE_ENV": '"production"' },
   outfile: path.join(PUB, "engines/react-runtime.js"),
 });
+// React 실습 칸의 Tailwind예요. 만드는 법은 scripts/practice/tailwind.mjs에 있어요.
+const tailwind = await transform(fs.readFileSync(path.join(SITE, "engines/practice-tailwind.css"), "utf8"), { loader: "css", minify: true });
+fs.writeFileSync(path.join(PUB, "engines/practice-tailwind.css"), tailwind.code);
 
 const PY = ["pyodide.mjs", "pyodide.asm.mjs", "pyodide.asm.wasm", "python_stdlib.zip", "pyodide-lock.json"];
 for (const f of PY) copy(nm(`pyodide/${f}`), path.join(PUB, "engines/pyodide", f));
@@ -49,7 +53,7 @@ const want = new Set();
 for (const { packages } of practice.values()) {
   const stack = [...(packages ?? [])];
   while (stack.length) {
-    const n = stack.pop();
+    const n = stack.pop().replaceAll("_", "-"); // pydantic은 pydantic_core에 기댄다고 적혀 있는데 표에는 pydantic-core로 있어요.
     if (want.has(n)) continue;
     if (!lock.packages[n]) throw new Error(`Pyodide에 없는 패키지예요: ${n}`);
     want.add(n);
@@ -104,7 +108,7 @@ copy(nm("@electric-sql/pglite/LICENSE"), path.join(PUB, "engines/pglite/LICENSE.
 for (const [dir, data] of practice) {
   // 수업 출력은 이미 화면에 있어요. 실행기에 전달할 코드만 복사해요.
   const { kind, setup, packages, prompt } = data;
-  const cells = data.cells.map(({ id, chain, code, noseed }) => ({ id, chain, code, noseed }));
+  const cells = data.cells.map(({ id, kind, chain, code, noseed }) => ({ id, kind, chain, code, noseed }));
   const dest = path.join(PUB, "practice", dir + ".json");
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.writeFileSync(dest, JSON.stringify({ kind, setup, packages, prompt, cells }));

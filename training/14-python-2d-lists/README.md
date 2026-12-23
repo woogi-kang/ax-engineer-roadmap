@@ -1,12 +1,12 @@
-# 14 · 파이썬 기초 3 (in, 2차원 리스트)
+# 파이썬 프로그래밍 3강 · 2차원 리스트와 in 연산자
 
-> 13에서 리스트와 튜플에 값을 담고 `for`로 하나씩 꺼냈어요. 이번에는 `in`과 `not in`으로 값이 들어 있는지 True, False로 물어요. 그다음 리스트 안에 리스트를 넣은 2차원 리스트로 성적표와 좌석표 같은 표 모양 데이터를 다뤄요. 마지막 파트에서 둘을 섞어 성적표, 좌석표, 카페 판매표를 만들어요. 모든 예제는 12, 13에서 쓰던 노트북에 이어서 적고 실행해요.
+> 2강에서 리스트와 튜플에 값을 담고 `for`로 하나씩 꺼냈어요. 이번에는 `in`과 `not in`으로 값이 들어 있는지 True, False로 물어요. 그다음 리스트 안에 리스트를 넣은 2차원 리스트로 성적표와 좌석표 같은 표 모양 데이터를 다뤄요. 마지막 파트에서 둘을 섞어 성적표, 좌석표, 카페 판매표를 만들어요. 모든 예제는 1, 2강에서 쓰던 노트북에 이어서 적고 실행해요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/14-python-2d-lists/python-2d-lists-slides.html) · [PDF 받기](https://axroadmap.com/decks/14-python-2d-lists/python-2d-lists-slides.pdf) | [13 · 파이썬 기초 2 (문자열, 리스트, for)](../13-python-strings-lists) | [15 · 파이썬 기초 4 (딕셔너리)](../15-python-dict) |
+| [브라우저로 열기](https://axroadmap.com/decks/14-python-2d-lists/python-2d-lists-slides.html) · [PDF 받기](https://axroadmap.com/decks/14-python-2d-lists/python-2d-lists-slides.pdf) | [파이썬 프로그래밍 2강 · 문자열과 리스트, for 반복문](../13-python-strings-lists) | [파이썬 프로그래밍 4강 · 딕셔너리](../15-python-dict) |
 
 <!-- /curriculum:top -->
 
@@ -27,14 +27,14 @@
 
 ## 시작하기 전에
 
-12, 13에서 쓰던 `hello-uv`의 `basics.ipynb`와 그때 배운 내용을 그대로 써요.
+1, 2강에서 쓰던 `hello-uv`의 `basics.ipynb`와 그때 배운 내용을 그대로 써요.
 
 | 할 일 | 슬라이드 |
 | --- | :---: |
-| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 09 · 25–27쪽 |
-| 비교와 `True`·`False`, `and` `or` `not` | 12 · 4파트 |
-| f-string과 칸 수, 소수점 맞추기 | 13 · 1파트 |
-| 리스트와 튜플, `orders[1][0]`, `append` `join` `count`, `for`와 `+=` | 13 · 2파트 |
+| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 터미널과 Git 10강 · 25–27쪽 |
+| 비교와 `True`·`False`, `and` `or` `not` | 1강 · 4파트 |
+| f-string과 칸 수, 소수점 맞추기 | 2강 · 1파트 |
+| 리스트와 튜플, `orders[1][0]`, `append` `join` `count`, `for`와 `+=` | 2강 · 2파트 |
 
 ## 구성
 
@@ -42,7 +42,7 @@
 | --- | :---: | --- |
 | 들어가기 | 1–3 | 표지, 오늘의 순서, `basics.ipynb` 다시 열기 |
 | 1. in과 not in | 4–8 | `count`, `index`로 물을 때의 불편, 리스트에서 `in`과 `not in`, 튜플과 문자열의 `in`(숫자와 글자, 붙어 있는 글자 조각, 대소문자), `and` `or` `not`과 섞기, 한 겹만 보는 `in` |
-| 2. 2차원 리스트 | 9–21 | 왜 필요한가, 리스트 안의 리스트와 `len`, `[행][열]`로 꺼내기, 칸과 행 바꾸기, `for`로 행마다 `sum` `max`, 열 하나 모으기, 전체 합계와 평균, 행과 칸 자르기, 2차원 리스트의 `in`, 행과 열 더하기, 13의 리스트와 비교, `[[0] * 3] * 3` 함정, 자주 나는 오류 |
+| 2. 2차원 리스트 | 9–21 | 왜 필요한가, 리스트 안의 리스트와 `len`, `[행][열]`로 꺼내기, 칸과 행 바꾸기, `for`로 행마다 `sum` `max`, 열 하나 모으기, 전체 합계와 평균, 행과 칸 자르기, 2차원 리스트의 `in`, 행과 열 더하기, 2강의 리스트와 비교, `[[0] * 3] * 3` 함정, 자주 나는 오류 |
 | 3. 실제로 써 보기 | 22–24 | 이름이 들어간 성적표, 좌석표, 카페 판매표 |
 | 정리 | 25–26 | 막힐 때, 한 장 요약 |
 
@@ -121,7 +121,7 @@ print("cake" in orders[2])           # True
 
 ```python
 print(menu.count("juice"))   # 0
-menu.index("juice")          # ValueError: 'juice' is not in list
+menu.index("juice")          # ValueError: list.index(x): x not in list
 ```
 
 ### 2. 2차원 리스트
@@ -211,13 +211,30 @@ print("latte:", latte, "합계:", sum(latte))   # latte: [8, 9, 11] 합계: 28
 
 다 했으면 `Ctrl+S`(Mac `Cmd+S`)로 저장해요.
 
+## 명령어 요약
+
+| 코드 | 하는 일 |
+| --- | --- |
+| `"latte" in menu` | 들어 있으면 `True` |
+| `"juice" not in menu` | 없으면 `True` |
+| `"cake" in orders[2]` | 한 겹 꺼낸 뒤 안쪽에서 찾아요 |
+| `scores[1]` | 1행을 통째로 꺼내요 |
+| `scores[1][2]` | 1행 2열 칸을 꺼내요 |
+| `len(scores)` | 행 수를 세요 |
+| `len(scores[0])` | 열 수를 세요 |
+| `scores.append([80, 70, 60])` | 맨 아래에 행 하나를 더해요 |
+| `for row in scores:` | 한 행씩 꺼내 아래 줄을 되풀이해요 |
+| `eng.append(row[1])` | `for` 안에서 1열을 모아요 |
+| `menu.index("latte")` | latte가 몇 번째 열인지 찾아요 |
+
 ## 문제 해결
 
 | 증상 | 원인과 해결 |
 | --- | --- |
 | `TypeError: 'in <string>' requires string as left operand, not int` | 문자열 안에 숫자가 있는지 물었어요. `"3" in word`처럼 글자로 물어요 |
 | `IndexError: list index out of range` | 행이나 열 번호가 넘쳤어요. 행 수는 `len(scores)`, 열 수는 `len(scores[0])`로 확인해요 |
-| `ValueError: too many values to unpack (expected 3)` | 행의 값 개수보다 변수가 적어요. 변수 개수를 값 개수에 맞춰요 |
+| `ValueError: too many values to unpack (expected 3, got 4)` | 변수는 세 개인데 행의 값은 네 개예요. 변수 개수를 값 개수에 맞춰요. 파이썬 3.13까지는 `got 4`가 안 보여요 |
+| `ValueError: list.index(x): x not in list` | 리스트에 없는 값의 번호를 물었어요. `"juice" in menu`로 먼저 확인해요. 파이썬 3.13까지는 `'juice' is not in list`로 나와요 |
 | 한 칸만 바꿨는데 모든 행이 바뀌어요 | `[[0] * 3] * 3`으로 만들었어요. 행을 하나씩 직접 적어요 |
 | `90 in students`가 `False`예요 | `in`은 바깥 한 겹만 봐요. `90 in students[0]`처럼 행을 꺼낸 뒤 물어요 |
 | `"P" in word`가 `False`예요 | 대문자와 소문자가 달라요 |
@@ -251,7 +268,7 @@ node ../tools/build_player.js slides python-2d-lists-slides.html
 node ../tools/export.js slides python-2d-lists-slides.pdf
 ```
 
-셀 출력은 `tools/demo.sh`가 hello-uv를 만들고 `tools/run_nb.py`로 그 커널에서 실제로 실행한 결과예요. 파트마다 새 커널에서 위에서부터 차례로 실행해서, 셀 번호가 파트마다 [1]부터 시작해요. 2파트는 앞 셀에서 바꾼 `scores`를 계속 써요. 오류는 Traceback 위쪽 줄을 빼고 마지막 줄만 옮겼어요. `if`는 아직 배우지 않아서 쓰지 않았고, `zip`과 `range`도 쓰지 않았어요. 13의 2파트 찾기 장에 나온 `in`을 이 챕터 1파트에서 `not in`과 함께 정리해요.
+셀 출력은 `tools/demo.sh`가 hello-uv를 만들고 `tools/run_nb.py`로 그 커널에서 실제로 실행한 결과예요. 파트마다 새 커널에서 위에서부터 차례로 실행해서, 셀 번호가 파트마다 [1]부터 시작해요. 2파트는 앞 셀에서 바꾼 `scores`를 계속 써요. 오류는 Traceback 위쪽 줄을 빼고 마지막 줄만 옮겼어요. `if`는 아직 배우지 않아서 쓰지 않았고, `zip`과 `range`도 쓰지 않았어요. 2강의 2파트 찾기 장에 나온 `in`을 이 챕터 1파트에서 `not in`과 함께 정리해요.
 
 </details>
 
@@ -259,6 +276,6 @@ node ../tools/export.js slides python-2d-lists-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 13 · 파이썬 기초 2 (문자열, 리스트, for)](../13-python-strings-lists) · [커리큘럼](../README.md) · [다음: 15 · 파이썬 기초 4 (딕셔너리) →](../15-python-dict)
+[← 이전: 파이썬 프로그래밍 2강 · 문자열과 리스트, for 반복문](../13-python-strings-lists) · [커리큘럼](../README.md) · [다음: 파이썬 프로그래밍 4강 · 딕셔너리 →](../15-python-dict)
 
 <!-- /curriculum:nav -->

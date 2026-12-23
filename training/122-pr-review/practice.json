@@ -1,0 +1,434 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "122-pr-review 덱의 터미널 화면(챕터 도구로 실제 실행한 출력)",
+ "cells": [
+  {
+   "id": "why-1",
+   "page": 3,
+   "title": "아무도 안 보고 합쳤더니 main에 고장 난 링크가 들어갔어요",
+   "part": "들어가기",
+   "steps": [
+    {
+     "cmd": "gh pr merge 3 --merge",
+     "out": [
+      "✓ Merged pull request kim/team-intro#3 (docs: park 소개와 팀원 링크 추가)"
+     ],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "git pull origin main",
+     "out": [
+      "…"
+     ],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "grep -n \"park\" README.md",
+     "out": [
+      "9:- [park](prak.md)"
+     ],
+     "cwd": "~/practice/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "why-2",
+   "page": 3,
+   "title": "아무도 안 보고 합쳤더니 main에 고장 난 링크가 들어갔어요",
+   "part": "들어가기",
+   "steps": [
+    {
+     "cmd": "git log --oneline -3",
+     "out": [
+      "e59512e (HEAD -> main, origin/main) fix: park 링크 주소 고치기",
+      "e67a8e0 Merge pull request #3 from kim/feature/park-intro",
+      "1231620 docs: park 소개와 팀원 링크 추가"
+     ],
+     "cwd": "~/practice/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "pr-open-1",
+   "page": 5,
+   "title": "PR을 열 때 리뷰어를 같이 적어요",
+   "part": "1. 리뷰 요청하기",
+   "steps": [
+    {
+     "cmd": "git push origin feature/meeting-rules",
+     "out": [
+      "…",
+      " * [new branch]      feature/meeting-rules -> feature/meeting-rules"
+     ],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "gh pr create --title \"docs: 모임 규칙 추가\" \\\n    --body \"README에 모임 규칙 세 줄을 적었어요\" \\\n    --reviewer lee",
+     "out": [
+      "https://github.com/kim/team-intro/pull/4"
+     ],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "gh pr view 4",
+     "out": [
+      "docs: 모임 규칙 추가 kim/team-intro#4",
+      "…",
+      "Reviewers: lee (lee) (Requested)"
+     ],
+     "cwd": "~/practice/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "reviewers-1",
+   "page": 6,
+   "title": "웹에서는 오른쪽 Reviewers 칸에서 골라요",
+   "part": "1. 리뷰 요청하기",
+   "steps": [
+    {
+     "cmd": "gh pr status",
+     "out": [
+      "Relevant pull requests in kim/team-intro",
+      "…",
+      "Requesting a code review from you",
+      "  #4  docs: 모임 규칙 추가 [feature/meeting-rules] …"
+     ],
+     "cwd": "~/practice/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "gh-review-1",
+   "page": 11,
+   "title": "터미널에서는 gh pr checkout으로 받아 보고 gh pr review로 보내요",
+   "part": "2. 리뷰 남기기",
+   "steps": [
+    {
+     "cmd": "gh pr checkout 4",
+     "out": [
+      "…",
+      "Switched to a new branch 'feature/meeting-rules'"
+     ],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "git branch",
+     "out": [
+      "* feature/meeting-rules",
+      "  main"
+     ],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "tail -3 README.md",
+     "out": [
+      "- 모임은 매주 화요일 저녁 8시예요.",
+      "- 늦으면 단톡방에 먼져 알려요.",
+      "- 회의록은 돌아가며 써요."
+     ],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "gh pr review 4 --request-changes \\\n    -b \"오타 하나와 장소 한 줄을 댓글로 남겼어요\"",
+     "out": [
+      "+ Requested changes to pull request kim/team-intro#4"
+     ],
+     "cwd": "~/practice/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "kim-read-1",
+   "page": 12,
+   "title": "kim은 gh pr view로 리뷰 결과부터 읽어요",
+   "part": "3. 반영하고 합치기",
+   "steps": [
+    {
+     "cmd": "gh pr view 4",
+     "out": [
+      "docs: 모임 규칙 추가 kim/team-intro#4",
+      "Open • kim (kim) wants to merge 1 commit into main from feature/meeting-rules • about 1 minute ago",
+      "+6 -0 • No checks",
+      "Reviewers: lee (Changes requested)",
+      "  README에 모임 규칙 세 줄을 적었어요",
+      "lee requested changes (Collaborator) • 1m • Newest comment",
+      "  오타 하나와 장소 한 줄을 댓글로 남겼어요",
+      "View this pull request on GitHub: https://github.com/kim/team-intro/pull/4"
+     ],
+     "cwd": "~/practice/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "commit-suggestion-1",
+   "page": 13,
+   "title": "제안은 Commit suggestion을 누르면 그대로 커밋돼요",
+   "part": "3. 반영하고 합치기",
+   "steps": [
+    {
+     "cmd": "git pull origin feature/meeting-rules",
+     "out": [
+      "…"
+     ],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "git log --oneline -3",
+     "out": [
+      "3235215 (HEAD -> feature/meeting-rules, origin/feature/meeting-rules) fix: 먼져를 먼저로 고치기",
+      "0082bbb docs: 모임 규칙 추가",
+      "e59512e (origin/main, main) fix: park 링크 주소 고치기"
+     ],
+     "cwd": "~/practice/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "push-update-1",
+   "page": 14,
+   "title": "같은 이름표에 커밋을 더 push하면 PR이 따라 바뀌어요",
+   "part": "3. 반영하고 합치기",
+   "steps": [
+    {
+     "cmd": "echo '- 장소는 온라인 회의방이에요.' >> README.md",
+     "out": [],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "git add README.md",
+     "out": [],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "git commit -m 'docs: 모임 장소 추가'",
+     "out": [
+      "[feature/meeting-rules ef69508] docs: 모임 장소 추가"
+     ],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "git push origin feature/meeting-rules",
+     "out": [
+      "…",
+      "To https://github.com/kim/team-intro.git",
+      "   3235215..ef69508  feature/meeting-rules -> feature/meeting-rules"
+     ],
+     "cwd": "~/practice/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "approve-1",
+   "page": 16,
+   "title": "lee가 다시 보고 승인하면 Reviewers가 Approved로 바뀌어요",
+   "part": "3. 반영하고 합치기",
+   "steps": [
+    {
+     "cmd": "git pull origin feature/meeting-rules",
+     "out": [
+      "…",
+      " README.md | 3 ++-"
+     ],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "gh pr review 4 --approve",
+     "out": [
+      "✓ Approved pull request kim/team-intro#4"
+     ],
+     "cwd": "~/practice/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "approve-2",
+   "page": 16,
+   "title": "lee가 다시 보고 승인하면 Reviewers가 Approved로 바뀌어요",
+   "part": "3. 반영하고 합치기",
+   "steps": [
+    {
+     "cmd": "gh pr view 4",
+     "out": [
+      "docs: 모임 규칙 추가 kim/team-intro#4",
+      "Open • kim (kim) wants to merge 3 commits into main from feature/meeting-rules • about 1 minute ago",
+      "Reviewers: lee (Approved)"
+     ],
+     "cwd": "~/practice/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "merge-1",
+   "page": 17,
+   "title": "승인을 받으면 12강처럼 gh pr merge로 합쳐요",
+   "part": "3. 반영하고 합치기",
+   "steps": [
+    {
+     "cmd": "gh pr merge 4 --merge",
+     "out": [
+      "✓ Merged pull request kim/team-intro#4 (docs: 모임 규칙 추가)"
+     ],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "git checkout main",
+     "out": [
+      "Switched to branch 'main'",
+      "Your branch is up to date with 'origin/main'."
+     ],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "git pull origin main",
+     "out": [
+      "…"
+     ],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "git log --oneline -5",
+     "out": [
+      "85b6d41 (HEAD -> main, origin/main) Merge pull request #4 from kim/feature/meeting-rules",
+      "ef69508 (origin/feature/meeting-rules, feature/meeting-rules) docs: 모임 장소 추가",
+      "3235215 fix: 먼져를 먼저로 고치기",
+      "0082bbb docs: 모임 규칙 추가",
+      "e59512e fix: park 링크 주소 고치기"
+     ],
+     "cwd": "~/practice/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "trap-push-1",
+   "page": 18,
+   "title": "Commit suggestion 뒤에 pull 없이 push하면 거절돼요",
+   "part": "4. 함정과 규칙",
+   "steps": [
+    {
+     "cmd": "git commit -m 'docs: 모임 장소 추가'",
+     "out": [
+      "[feature/meeting-rules abc2941] docs: 모임 장소 추가"
+     ],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "git push origin feature/meeting-rules",
+     "out": [
+      "To https://github.com/kim/team-intro.git",
+      " ! [rejected]        feature/meeting-rules -> feature/meeting-rules (fetch first)",
+      "error: failed to push some refs to 'https://github.com/kim/team-intro.git'",
+      "…"
+     ],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "git pull origin feature/meeting-rules",
+     "out": [
+      "…",
+      "Merge made by the 'ort' strategy."
+     ],
+     "cwd": "~/practice/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "protect-1",
+   "page": 19,
+   "title": "main에 승인 1개 규칙이 켜져 있으면 승인 전엔 합칠 수 없어요",
+   "part": "4. 함정과 규칙",
+   "steps": [
+    {
+     "cmd": "gh pr merge 5 --merge",
+     "out": [
+      "X Pull request kim/team-intro#5 is not mergeable:",
+      "  the base branch policy prohibits the merge.",
+      "…",
+      "To use administrator privileges to immediately merge",
+      "  the pull request, add the `--admin` flag."
+     ],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "gh pr status",
+     "out": [
+      "…",
+      "Current branch",
+      "  #5  docs: kim 사진 자리 추가 [feature/kim-photo]",
+      "  - Review required ✓ No merge conflicts"
+     ],
+     "cwd": "~/practice/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "protect-2",
+   "page": 19,
+   "title": "main에 승인 1개 규칙이 켜져 있으면 승인 전엔 합칠 수 없어요",
+   "part": "4. 함정과 규칙",
+   "steps": [
+    {
+     "cmd": "gh pr review 5 --approve",
+     "out": [
+      "✓ Approved pull request kim/team-intro#5"
+     ],
+     "cwd": "~/practice/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "protect-3",
+   "page": 19,
+   "title": "main에 승인 1개 규칙이 켜져 있으면 승인 전엔 합칠 수 없어요",
+   "part": "4. 함정과 규칙",
+   "steps": [
+    {
+     "cmd": "gh pr merge 5 --merge",
+     "out": [
+      "✓ Merged pull request kim/team-intro#5 (docs: kim 사진 자리 추가)"
+     ],
+     "cwd": "~/practice/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "draft-1",
+   "page": 20,
+   "title": "아직 덜 됐으면 초안(Draft) PR로 열어 둬요",
+   "part": "4. 함정과 규칙",
+   "steps": [
+    {
+     "cmd": "gh pr create --draft --title \"docs: kim 사진 자리 추가\" \\\n    --body \"사진은 다음 주에 넣을게요\"",
+     "out": [
+      "https://github.com/kim/team-intro/pull/5"
+     ],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "gh pr view 5",
+     "out": [
+      "docs: kim 사진 자리 추가 kim/team-intro#5",
+      "Draft • kim (kim) wants to merge 1 commit into main …",
+      "…"
+     ],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "gh pr ready 5",
+     "out": [
+      "✓ Pull request kim/team-intro#5 is marked as \"ready for review\""
+     ],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "gh pr edit 5 --add-reviewer lee",
+     "out": [
+      "https://github.com/kim/team-intro/pull/5"
+     ],
+     "cwd": "~/practice/team-intro"
+    }
+   ]
+  }
+ ]
+}

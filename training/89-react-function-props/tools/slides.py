@@ -4,8 +4,8 @@
 # cover
 # =====================================================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 89</p>',
-       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">부모 함수를<br>자식에서 부르기</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · React 10강</p>',
+       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">함수를 props로<br>전달하기</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">장바구니 숫자는 App이 갖고<br>카드는 담기를 눌렀다고 알리기만 해요</p>']
 AX, AY = 1180, 210
 cov.append(nbox(AX + 60, AY, 460, 130, "&lt;App /&gt;", "#7FA6F2", "cart · handleAdd", 2, fill="#252C3A", subc="#C9D2E3"))
@@ -18,7 +18,7 @@ cov.append(label(AX + 407, AY + 300, "onAdd", "#E79A2C", 3, 28, bg=INK))
 cov.append(f'<svg viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible"><path id="cov-up" d="M{AX + 290},{AY + 420} L{AX + 290},{AY + 150}" fill="none" stroke="none"/></svg>')
 cov.append(p(f"position:absolute;left:{AX + 290 - 70}px;top:{AY + 150}px;width:140px;padding:6px 0;border-radius:999px;background:#E79A2C;text-align:center;font-size:24px;font-weight:700;color:{INK}", "담기!", PATH(4, "cov-up", 1300)))
 cov.append(p(f"position:absolute;left:{AX}px;top:{AY + 600}px;width:580px;text-align:center;font-family:{MONO};font-size:26px;color:#8D97AA", "onAdd={handleAdd}", fade(3)))
-W("cover", cov, "오늘은 자식 컴포넌트의 버튼으로 부모의 값을 바꾸는 방법을 배워요. 88에서는 카드마다 잔 수를 따로 셌어요. 이번에는 장바구니 숫자를 App 한 곳에 두고, App이 카드에 함수를 넘겨요. 카드는 담기를 누르면 그 함수를 불러서 알리기만 해요. 86의 props, 87의 map, 88의 useState를 모두 이어서 마지막에 작은 카페 앱 하나를 완성해요. 이 덱은 수업 내용을 복습하도록 정리했어요.")
+W("cover", cov, "오늘은 자식 컴포넌트의 버튼으로 부모의 값을 바꾸는 방법을 배워요. 9강에서는 카드마다 잔 수를 따로 셌어요. 이번에는 장바구니 숫자를 App 한 곳에 두고, App이 카드에 함수를 넘겨요. 카드는 담기를 누르면 그 함수를 불러서 알리기만 해요. 7강의 props, 8강의 map, 9강의 useState를 모두 이어서 마지막에 작은 카페 앱 하나를 완성해요. 이 덱은 수업 내용을 복습하도록 정리했어요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
@@ -37,7 +37,7 @@ cards = dom("base88_c")["card"]
 for k in (0, 2):
     o.append(box(2, *b88.rect(cards[k]["rect"], 6), CARDC, 4, 18))
 o.append(tag(BX, 196 + b88.h + 30, "2잔 + 1잔 = 3잔인데, 아무도 몰라요", INK, 3, 30, lead=False))
-W("why", o, "88에서 만든 우리 카페예요. App은 Header, MenuList, Footer를 놓고, MenuList가 검색칸과 카드 목록을 그려요. MenuCard 안에는 useState로 qty를 두고, 더하기와 빼기 버튼으로 잔 수를 세요. 빼기는 0에서 멈춰요. 아메리카노는 2잔, 모카는 1잔을 골랐어요. 이제 머리말에 장바구니 3잔이라고 모두 합친 숫자를 띄우고 싶어요. 그런데 qty는 카드 네 장이 저마다 따로 갖고 있어서, 모두 몇 잔인지 아는 컴포넌트가 하나도 없어요." + SHOT + PRET + CLIP, ("p1", "왜 부모가 갖나요"))
+W("why", o, "9강에서 만든 우리 카페예요. App은 Header, MenuList, Footer를 놓고, MenuList가 검색칸과 카드 목록을 그려요. MenuCard 안에는 useState로 qty를 두고, 더하기와 빼기 버튼으로 잔 수를 세요. 빼기는 0에서 멈춰요. 아메리카노는 2잔, 모카는 1잔을 골랐어요. 이제 머리말에 장바구니 3잔이라고 모두 합친 숫자를 띄우고 싶어요. 그런데 qty는 카드 네 장이 저마다 따로 갖고 있어서, 모두 몇 잔인지 아는 컴포넌트가 하나도 없어요." + SHOT + PRET + CLIP, ("p1", "왜 부모가 갖나요"))
 
 o = [sec("why2")] + head(P1, "Header에서 qty를 쓰니 화면이 하얗게 비었어요")
 msg, code, _, ln, col = tsc_msg("why")
@@ -50,7 +50,7 @@ o.append(sat_label(BX + 170, 196 + 56 + 110, "빈 화면", GRAY, fade(2)))
 rows = con_rows("why", "why", "components/Header.tsx")
 o.append(console(BX, 196 + bw2.h + 28, BW, rows, 20, rise(2)))
 o.append(tag(96, ewa.top + ewa.h + 50, "qty는 카드 안에서 만든 값이라 Header에서는 보이지 않아요", INK, 3, 30, lead=False))
-W("why2", o, "Header.tsx에 장바구니 문장을 넣고 qty를 적어 봤어요. VS Code가 qty에 빨간 밑줄을 긋고 Cannot find name 'qty', 그런 이름을 찾을 수 없다고 해요. 저장하면 브라우저는 하얗게 비고, Console에는 qty is not defined 오류가 떠요. 69에서 함수 안에서 만든 변수는 밖에서 못 쓴다고 했어요. 컴포넌트도 함수라서 MenuCard 안의 qty는 Header에서 보이지 않아요. Header와 카드가 같이 보는 숫자는 둘을 모두 그리는 App이 가져야 해요." + TSC + CONS + SHOT + CLIP)
+W("why2", o, "Header.tsx에 장바구니 문장을 넣고 qty를 적어 봤어요. VS Code가 qty에 빨간 밑줄을 긋고 Cannot find name 'qty', 그런 이름을 찾을 수 없다고 해요. 저장하면 브라우저는 하얗게 비고, Console에는 qty is not defined 오류가 떠요. 자바스크립트 4강에서 함수 안에서 만든 변수는 밖에서 못 쓴다고 했어요. 컴포넌트도 함수라서 MenuCard 안의 qty는 Header에서 보이지 않아요. Header와 카드가 같이 보는 숫자는 둘을 모두 그리는 App이 가져야 해요." + TSC + CONS + SHOT + CLIP)
 
 # big picture: App -> Header (count), App -> MenuList -> MenuCard (onAdd), the call goes back up
 o = [sec("big")] + head(P1, "숫자는 App이 갖고, 카드는 눌렸다고 알리기만 해요")
@@ -96,7 +96,7 @@ o.append(bm0.html())
 o.append(box(5, *bm0.rect(bar("min0"), 6), APPC, 4, 14))
 o.append(tag(BX, 196 + bm0.h + 36, "장바구니 0잔", APPC, 5, 28, lead=False))
 o.append(why("숫자를 바꾸는 코드를 App 한 곳에 두면 카드가 몇 장이든 고칠 곳은 하나예요.", 6))
-W("smallest", o, "가장 작은 예제부터 만들어요. App에 useState로 count를 만들어요. 88에서 배운 그대로예요. 그 아래에 handleAdd 함수를 만들어요. handleAdd는 count를 1 늘려요. Header에는 count={count}로 숫자를 넘겨요. 86에서 배운 props예요. MenuList에는 onAdd={handleAdd}로 함수를 넘겨요. 함수도 값이라서 숫자처럼 props로 넘길 수 있어요. Header는 count를 받도록 타입에 count: number를 적고 장바구니 문장에 써요. 화면 위쪽에 장바구니 0잔이 보여요." + SHOT + PRET + CLIP)
+W("smallest", o, "가장 작은 예제부터 만들어요. App에 useState로 count를 만들어요. 9강에서 배운 그대로예요. 그 아래에 handleAdd 함수를 만들어요. handleAdd는 count를 1 늘려요. Header에는 count={count}로 숫자를 넘겨요. 7강에서 배운 props예요. MenuList에는 onAdd={handleAdd}로 함수를 넘겨요. 함수도 값이라서 숫자처럼 props로 넘길 수 있어요. Header는 count를 받도록 타입에 count: number를 적고 장바구니 문장에 써요. 화면 위쪽에 장바구니 0잔이 보여요." + SHOT + PRET + CLIP)
 
 # MenuList passes it on
 o = [sec("relay")] + head(P1, "MenuList는 받은 onAdd를 카드에 그대로 넘겨요")
@@ -120,7 +120,7 @@ o.append(label(RX + 260, 398, "onAdd={handleAdd}", FN, 4, 22))
 o.append(arrow(RX + 260, 580, RX + 260, 716, FN, 5, 5, 18))
 o.append(label(RX + 260, 648, "onAdd={onAdd}", FN, 5, 22))
 o.append(why("카드는 MenuList 안에서 그려져서, App이 준 함수를 MenuList가 한 번 더 넘겨야 카드까지 가요.", 6))
-W("relay", o, "App이 넘긴 onAdd는 MenuList가 받아요. MenuList 타입에 onAdd: () => void를 적고, 함수 괄호 안에서 { onAdd }로 꺼내요. 86에서 props를 꺼내던 모양과 같아요. MenuList는 이 함수를 쓰지 않고, 카드를 그리는 map에서 onAdd={onAdd}로 카드마다 그대로 넘겨요. 왼쪽 onAdd는 카드가 받을 이름이고, 오른쪽 onAdd는 MenuList가 받은 값이에요. 검색어 keyword는 88처럼 MenuList 안에 그대로 둬요. 검색어는 검색칸과 카드 목록만 보니 MenuList면 충분해요." + PRET)
+W("relay", o, "App이 넘긴 onAdd는 MenuList가 받아요. MenuList 타입에 onAdd: () => void를 적고, 함수 괄호 안에서 { onAdd }로 꺼내요. 7강에서 props를 꺼내던 모양과 같아요. MenuList는 이 함수를 쓰지 않고, 카드를 그리는 map에서 onAdd={onAdd}로 카드마다 그대로 넘겨요. 왼쪽 onAdd는 카드가 받을 이름이고, 오른쪽 onAdd는 MenuList가 받은 값이에요. 검색어 keyword는 9강처럼 MenuList 안에 그대로 둬요. 검색어는 검색칸과 카드 목록만 보니 MenuList면 충분해요." + PRET)
 
 # smallest: card side
 o = [sec("smallest2")] + head(P1, "카드는 받은 onAdd를 버튼에 그대로 붙여요")
@@ -145,7 +145,7 @@ o.append(cursor(4, *mid(btns[1])))
 o.append(cursor_off(5))
 o.append(box(5, *bm.rect(bar("min"), 6), APPC, 4, 14))
 o.append(tag(BX, 196 + bm.h + 30, "아메리카노 두 번, 모카 한 번: 3잔", APPC, 5, 28, lead=False))
-W("smallest2", o, "이번에는 MenuCard 쪽이에요. 86에서 props 타입에 name: string처럼 받을 값을 적었어요. 여기에 onAdd: () => void를 더해요. 함수 하나를 받는다는 뜻이에요. 읽는 법은 다음 장에서 봐요. 88에서 빼기와 더하기가 있던 자리에는 담기 버튼을 두고 onClick={onAdd}를 붙여요. 버튼을 누르면 받은 onAdd를 부르고, onAdd는 MenuList를 거쳐 온 App의 handleAdd라서 App의 count가 1 늘어요. 아메리카노 담기를 두 번, 모카 담기를 한 번 누르니 위쪽 숫자가 3잔이 됐어요. 카드 코드에는 count도 setCount도 없어요." + SHOT + PRET + CLIP)
+W("smallest2", o, "이번에는 MenuCard 쪽이에요. 7강에서 props 타입에 name: string처럼 받을 값을 적었어요. 여기에 onAdd: () => void를 더해요. 함수 하나를 받는다는 뜻이에요. 읽는 법은 다음 장에서 봐요. 9강에서 빼기와 더하기가 있던 자리에는 담기 버튼을 두고 onClick={onAdd}를 붙여요. 버튼을 누르면 받은 onAdd를 부르고, onAdd는 MenuList를 거쳐 온 App의 handleAdd라서 App의 count가 1 늘어요. 아메리카노 담기를 두 번, 모카 담기를 한 번 누르니 위쪽 숫자가 3잔이 됐어요. 카드 코드에는 count도 setCount도 없어요." + SHOT + PRET + CLIP)
 
 # =====================================================================================================================
 # Part 2: passing a function as a prop
@@ -163,24 +163,24 @@ o.append(underline(3, FX, FX + tw("()", 60), 260 + 2 * 130 + 86, FN, 6))
 o.append(tag(FX - 40, 720, "( ) 안이 비었어요: 부를 때 넘기는 값이 없어요", FN, 3, 30, lead=False))
 o.append(underline(4, FX + tw("() => ", 60), FX + tw("() => void", 60), 260 + 2 * 130 + 86, FN, 6))
 o.append(tag(FX - 40, 790, "void: 돌려주는 값이 없어요", FN, 4, 30, lead=False))
-o.append(note(220, 860, 1500, "83에서 배운 타입 적기와 같은 자리예요. 값 대신 함수 모양을 적어요.", SUB, 28, rise(4)))
+o.append(note(220, 860, 1500, "4강에서 배운 타입 적기와 같은 자리예요. 값 대신 함수 모양을 적어요.", SUB, 28, rise(4)))
 o.append(why("함수 모양을 적어 두면 잘못 넘기거나 잘못 부를 때 VS Code가 빨간 밑줄로 알려 줘요.", 5))
-W("ptype", o, "props 타입에 적은 onAdd: () => void를 읽어 봐요. name 옆에 string을 적으면 글자를 받는다는 뜻이었어요. onAdd 옆에는 함수의 모양을 적어요. 앞의 빈 괄호는 이 함수를 부를 때 아무 값도 넘기지 않는다는 뜻이에요. 화살표 뒤의 void는 이 함수가 돌려주는 값이 없다는 뜻이에요. 69의 화살표 함수와 모양이 닮았지만, 여기서는 함수를 만드는 게 아니라 함수의 모양을 적은 타입이에요. 이렇게 적어 두면 5파트에서 볼 실수를 VS Code가 미리 잡아 줘요.")
+W("ptype", o, "props 타입에 적은 onAdd: () => void를 읽어 봐요. name 옆에 string을 적으면 글자를 받는다는 뜻이었어요. onAdd 옆에는 함수의 모양을 적어요. 앞의 빈 괄호는 이 함수를 부를 때 아무 값도 넘기지 않는다는 뜻이에요. 화살표 뒤의 void는 이 함수가 돌려주는 값이 없다는 뜻이에요. 자바스크립트 4강의 화살표 함수와 모양이 닮았지만, 여기서는 함수를 만드는 게 아니라 함수의 모양을 적은 타입이에요. 이렇게 적어 두면 5파트에서 볼 실수를 VS Code가 미리 잡아 줘요.")
 
 # pass by name, like 69 and 75
-o = [sec("pass")] + head(P2, "함수는 괄호 없이 이름만 넘겨요. 69, 75에서 본 모양이에요")
-PS = [("69", "setTimeout(sayDone, 2000);", "sayDone", "2초 뒤에 불러 줘"),
-      ("75", 'button.addEventListener("click", addOne);', "addOne", "누르면 불러 줘"),
-      ("89", "<MenuList onAdd={handleAdd} />", "handleAdd", "필요할 때 불러 줘")]
+o = [sec("pass")] + head(P2, "함수는 괄호 없이 이름만 넘겨요. 자바스크립트 4강, 9강에서 본 모양이에요")
+PS = [("자바스크립트 4강", "setTimeout(sayDone, 2000);", "sayDone", "2초 뒤에 불러 줘"),
+      ("자바스크립트 9강", 'button.addEventListener("click", addOne);', "addOne", "누르면 불러 줘"),
+      ("React 10강", "<MenuList onAdd={handleAdd} />", "handleAdd", "필요할 때 불러 줘")]
 for k, (ch, code_, fn, mean) in enumerate(PS):
     y = 240 + k * 200
-    c = FN if ch == "89" else GRAY
+    c = FN if ch == "React 10강" else GRAY
     o.append(f'<div{rise(k + 1)} style="position:absolute;left:96px;top:{y}px;width:1728px;height:160px;border-bottom:2px solid {LINE}">'
-             + p(f"position:absolute;left:0;top:40px;font-size:40px;font-weight:900;color:{c}", ch)
-             + p(f"position:absolute;left:120px;top:44px;font-family:{MONO};font-size:{38 if ch != '75' else 34}px;color:{INK};white-space:pre", light(code_).replace(e(fn), f'<span style="background:rgba(178,106,0,0.18);border-radius:6px;padding:0 4px">{e(fn)}</span>', 1))
+             + p(f"position:absolute;left:0;top:52px;font-size:28px;font-weight:900;color:{c}", ch)
+             + p(f"position:absolute;left:270px;top:46px;font-family:{MONO};font-size:34px;color:{INK};white-space:pre", light(code_).replace(e(fn), f'<span style="background:rgba(178,106,0,0.18);border-radius:6px;padding:0 4px">{e(fn)}</span>', 1))
              + p(f"position:absolute;left:1350px;top:48px;font-size:32px;font-weight:700;color:{c}", e(mean)) + '</div>')
 o.append(tag(96, 900, "넘길 때는 이름만, 부르는 건 받은 쪽이 나중에 해요", INK, 4, 30, lead=False))
-W("pass", o, "함수를 넘기는 모양은 이미 두 번 봤어요. 69에서 setTimeout에 sayDone을 괄호 없이 넘기면 2초 뒤에 불러 줬어요. 75에서 addEventListener에 addOne을 넘기면 버튼을 누를 때 불러 줬어요. 오늘도 같아요. MenuList에 handleAdd를 괄호 없이 넘기면 MenuList가 카드에 건네고, 카드가 담기를 누를 때 불러 줘요. 이름만 넘기는 건 함수 자체를 건네는 것이고, 괄호를 붙이면 그 자리에서 바로 실행해요. 다음 장에서 괄호를 붙이면 어떻게 되는지 봐요. 코드 칸은 69, 75 덱의 코드를 그대로 옮겼어요.")
+W("pass", o, "함수를 넘기는 모양은 이미 두 번 봤어요. 자바스크립트 4강에서 setTimeout에 sayDone을 괄호 없이 넘기면 2초 뒤에 불러 줬어요. 자바스크립트 9강에서 addEventListener에 addOne을 넘기면 버튼을 누를 때 불러 줬어요. 오늘도 같아요. MenuList에 handleAdd를 괄호 없이 넘기면 MenuList가 카드에 건네고, 카드가 담기를 누를 때 불러 줘요. 이름만 넘기는 건 함수 자체를 건네는 것이고, 괄호를 붙이면 그 자리에서 바로 실행해요. 다음 장에서 괄호를 붙이면 어떻게 되는지 봐요. 코드 칸은 자바스크립트 4강, 9강 덱의 코드를 그대로 옮겼어요.")
 
 # handleAdd vs handleAdd()
 o = [sec("callvs")] + head(P2, "handleAdd()처럼 괄호를 붙이면 그리는 동안 바로 실행돼요")
@@ -276,7 +276,7 @@ o.append(eaa.tint(3, 0, 1, APPC, 0.26))
 rows = con_rows("id", "id")
 o.append(console(1200, eaa.top + eaa.h + 20, 624, rows, 20, rise(4)))
 o.append(why("onClick={onAdd(id)}처럼 바로 쓰면 그리는 순간 실행돼서, 누를 때 부를 함수를 새로 만들어 감싸요.", 5))
-W("arrow", o, "카드가 자기 메뉴 번호를 알아야 넘길 수 있어요. 그래서 MenuList의 map에서 id={m.id}를 하나 더 넘기고, 카드 타입에 id: number를 더해요. 87에서 본 key는 React가 쓰는 값이라 카드 안에서는 꺼낼 수 없어서 따로 넘겨요. onAdd의 타입은 (id: number) => void로 바꿔요. 숫자 하나를 받는 함수라는 뜻이에요. MenuList 타입의 onAdd도 똑같이 바꿔요. 버튼에는 onClick={() => onAdd(id)}를 붙여요. 누르면 이 화살표 함수가 실행되고, 그 안에서 onAdd에 번호를 넣어 불러요. App의 handleAdd도 id를 받도록 고쳤어요. 이제 Console에 1, 3, 4가 찍혀요." + CONS + PRET + CLIP)
+W("arrow", o, "카드가 자기 메뉴 번호를 알아야 넘길 수 있어요. 그래서 MenuList의 map에서 id={m.id}를 하나 더 넘기고, 카드 타입에 id: number를 더해요. 8강에서 본 key는 React가 쓰는 값이라 카드 안에서는 꺼낼 수 없어서 따로 넘겨요. onAdd의 타입은 (id: number) => void로 바꿔요. 숫자 하나를 받는 함수라는 뜻이에요. MenuList 타입의 onAdd도 똑같이 바꿔요. 버튼에는 onClick={() => onAdd(id)}를 붙여요. 누르면 이 화살표 함수가 실행되고, 그 안에서 onAdd에 번호를 넣어 불러요. App의 handleAdd도 id를 받도록 고쳤어요. 이제 Console에 1, 3, 4가 찍혀요." + CONS + PRET + CLIP)
 
 # when it runs: three ways
 o = [sec("when")] + head(P3, "그릴 때 실행되나, 누를 때 실행되나")
@@ -296,17 +296,26 @@ W("when", o, "버튼에 함수를 붙이는 세 가지 모양을 그릴 때와 �
 
 # the order of one click
 o = [sec("order")] + head(P3, "모카 담기를 한 번 누르면 이 순서로 움직여요")
-o.append(nbox(120, 220, 620, 130, "App", APPC, "count 0 → 1", 1, fs=36, tid="ord-app"))
-o.append(nbox(120, 450, 620, 110, "MenuList", SLATE, "받은 onAdd를 넘겼을 뿐", 1, fs=30))
-o.append(nbox(120, 660, 620, 130, "MenuCard (모카)", CARDC, "id 3", 1, fs=32))
-o.append(arrow(330, 656, 330, 566, FN, 3, 5, 18, dash=True))
-o.append(arrow(330, 446, 330, 356, FN, 3, 5, 18, dash=True))
-o.append(label(330, 401, "onAdd(3)", FN, 3, 24))
-o.append(arrow(560, 354, 560, 444, APPC, 5, 5, 18))
-o.append(arrow(560, 564, 560, 654, APPC, 5, 5, 18))
-o.append(label(560, 609, "새 props", APPC, 5, 24, mono=False))
+o.append(nbox(120, 210, 640, 120, "App", APPC, "count 0 → 1", 1, fs=36, tid="ord-app"))
+o.append(nbox(120, 440, 240, 120, "Header", MAG, "0잔 → 1잔", 1, fs=30))
+o.append(nbox(400, 440, 360, 120, "MenuList", SLATE, "받은 onAdd를 넘겼을 뿐", 1, fs=30))
+for k, nm in enumerate(["아메리카노", "라떼", "모카", "녹차"]):
+    moca = nm == "모카"
+    o.append(nbox(120 + k * 164, 690, 148, 120, nm, CARDC if moca else GRAY, f"id {k + 1}", 1, fs=25 if k == 0 else 28))
+o.append(tag(120, 850, "MenuCard 네 장", GRAY, 1, 24, lead=False))
+# the call goes up from the mocha card
+o.append(arrow(500, 684, 500, 566, FN, 3, 5, 18, dash=True))
+o.append(arrow(500, 434, 500, 336, FN, 3, 5, 18, dash=True))
+o.append(label(500, 388, "onAdd(3)", FN, 3, 24))
+# the functions are called again from App down
+o.append(arrow(240, 334, 240, 434, APPC, 6, 5, 18))
+o.append(arrow(690, 334, 690, 434, APPC, 6, 5, 18))
+for x in (194, 358, 560, 686):
+    o.append(arrow(x if x != 560 else 548, 564, x if x != 560 else 548, 684, APPC, 6, 5, 18) if x > 380 else arrow(430 if x == 358 else 415, 564, x, 684, APPC, 6, 5, 18))
+o.append(label(690, 388, "새 props", APPC, 6, 24, mono=False))
 STEPS = [("1", "담기 버튼을 눌러요", "MenuCard", CARDC), ("2", "() => onAdd(3)이 실행돼요", "MenuCard", CARDC), ("3", "MenuList를 거쳐 온 onAdd라서 handleAdd(3)이 실행돼요", "App", FN),
-         ("4", "setCount(count + 1)로 숫자를 바꿔요", "App", APPC), ("5", "React가 App을 다시 그리고, 카드도 새 props로 다시 그려요", "App", APPC)]
+         ("4", "setCount(count + 1)로 숫자를 바꿔 달라고 해요", "App", APPC), ("5", "React가 App 함수를 다시 불러요", "App", APPC),
+         ("6", "Header, MenuList, 카드 네 장의 함수도 새 props로 다시 불려요", "App", APPC), ("7", "화면에서 바뀌는 곳은 Header의 숫자예요", "Header", MAG)]
 def step_html(t):
     """Code words in a step line in mono; each piece of the line is colored once."""
     parts = re.split(r"(\(\) => onAdd\(3\)|handleAdd\(3\)|setCount\(count \+ 1\)|\bonAdd(?=[가-힣]))", t)
@@ -315,32 +324,32 @@ def step_html(t):
 
 
 for k, (n, t, who, c) in enumerate(STEPS):
-    y = 220 + k * 120
-    od = [2, 2, 3, 4, 5][k]
-    o.append(f'<div{rise(od)}{DIM("ord")} style="position:absolute;left:840px;top:{y}px;width:984px;height:100px;display:flex;flex-direction:row;align-items:center;gap:24px;border-bottom:2px solid {LINE}">'
+    y = 200 + k * 98
+    od = [2, 2, 3, 4, 5, 6, 7][k]
+    o.append(f'<div{rise(od)}{DIM("ord")} style="position:absolute;left:840px;top:{y}px;width:984px;height:90px;display:flex;flex-direction:row;align-items:center;gap:24px;border-bottom:2px solid {LINE}">'
              + p(f"width:56px;height:56px;flex:none;border-radius:50%;background:{c};color:#FFFFFF;font-size:28px;font-weight:900;line-height:56px;text-align:center", n)
              + p(f"font-size:29px;line-height:1.35;color:{INK}", step_html(t)) + '</div>')
-o.append(tag(96, 900, "카드는 2번까지만 하고, 숫자를 바꾸는 3~5번은 App에서 일어나요", INK, 6, 30, lead=False))
-W("order", o, "모카의 담기를 한 번 눌렀을 때 일어나는 일을 순서대로 따라가요. 1번, 버튼을 눌러요. 2번, 버튼에 붙인 화살표 함수가 실행되고 onAdd(3)을 불러요. 3번, 카드가 받은 onAdd는 MenuList가 그대로 넘겨준 App의 handleAdd라서 handleAdd(3)이 실행돼요. MenuList는 중간에서 아무것도 하지 않아요. 4번, handleAdd 안의 setCount로 count가 0에서 1이 돼요. 5번, state가 바뀌었으니 React가 App을 다시 그려요. App이 다시 그려지면 그 안의 Header와 MenuList, 카드들도 새 props로 다시 그려져요. 카드가 한 일은 1번과 2번뿐이에요.")
+o.append(tag(96, 940, "함수는 여럿이 다시 불리지만 화면은 달라진 곳만 고쳐요", INK, 7, 30, lead=False))
+W("order", o, "모카의 담기를 한 번 눌렀을 때 일어나는 일을 순서대로 따라가요. 1번, 버튼을 눌러요. 2번, 버튼에 붙인 화살표 함수가 실행되고 onAdd(3)을 불러요. 3번, 카드가 받은 onAdd는 MenuList가 그대로 넘겨준 App의 handleAdd라서 handleAdd(3)이 실행돼요. MenuList는 중간에서 아무것도 하지 않아요. 4번, handleAdd 안의 setCount로 count를 1로 바꿔 달라고 해요. 5번, state가 바뀌었으니 React가 App 함수를 다시 불러요. 이때 count는 1이에요. 6번, App이 그리는 Header와 MenuList도 새 props로 다시 불리고, MenuList가 그리는 카드 네 장도 다시 불려요. 누르지 않은 카드도, 그림에 없는 Footer도 마찬가지예요. 7번, React는 새로 그린 결과를 앞의 것과 견줘서 달라진 곳만 고쳐요. 여기서는 Header의 장바구니 0잔이 1잔으로 바뀐 것뿐이에요. 카드가 한 일은 1번과 2번뿐이에요. 9강의 직접 해 보기에서 함수마다 다시 불린 횟수를 봤어요. 이번 강의의 직접 해 보기에서도 같은 방법으로 볼 수 있어요.")
 
 # cart of menus and the total
 o = [sec("cart")] + head(P3, "번호로 메뉴를 찾아 장바구니 배열에 담고, 합계를 내요")
 ect = ed("cart", a=6, b=25, top=196, w=1150, fs=22)
 o.append(ect.html())
 o.append(ect.tint(1, 1, 1, APPC, 0.28))
-o.append(tag(ect.end(1) + 26, ect.cy(1), "88에서 본 꺾쇠", APPC, 1, 22))
+o.append(tag(ect.end(1) + 26, ect.cy(1), "9강에서 본 꺾쇠", APPC, 1, 22))
 i_f = ect.find("menus.find")
 o.append(ect.tint(2, i_f, 1, FN, 0.26))
-o.append(tag(ect.end(i_f) + 26, ect.cy(i_f), "71 find", FN, 2, 22))
+o.append(tag(ect.end(i_f) + 26, ect.cy(i_f), "자바스크립트 6강의 find", FN, 2, 22))
 i_s = ect.find("[...cart, menu]")
 o.append(ect.tint(2, i_s, 1, FN, 0.26))
-o.append(tag(ect.end(i_s) + 26, ect.cy(i_s), "77 펼치기로 새 배열", FN, 2, 22))
+o.append(tag(ect.end(i_s) + 26, ect.cy(i_s), "자바스크립트 11강의 펼치기로 새 배열", FN, 2, 22))
 i_r = ect.find("cart.reduce")
 o.append(ect.tint(3, i_r, 1, APPC, 0.26))
-o.append(tag(ect.end(i_r) + 26, ect.cy(i_r), "71 reduce", APPC, 3, 22))
+o.append(tag(ect.end(i_r) + 26, ect.cy(i_r), "자바스크립트 6강의 reduce", APPC, 3, 20))
 bc = Browser(BX, 196, BW, "cart", h_css=524)
 o.append(bc.html())
 o.append(box(4, *bc.rect(bar("cart"), 6), APPC, 4, 14))
 o.append(box(4, *bc.rect(bar("cart", "합계"), 6), APPC, 4, 14))
 o.append(tag(BX, 196 + bc.h + 36, "4500 + 5500 + 4800 = 14800원", APPC, 4, 28, lead=False))
-W("cart", o, "번호를 받았으니 무엇을 담았는지 기억할 수 있어요. count 대신 cart라는 배열 state를 만들어요. 빈 배열로 시작하니 88에서처럼 꺾쇠로 Menu 배열이라고 적어요. handleAdd는 71의 find로 번호가 같은 메뉴를 찾고, 찾았으면 77의 펼치기로 원래 담긴 것 뒤에 그 메뉴를 붙인 새 배열을 setCart에 넣어요. 88에서 배운 대로 배열 state는 push로 고치지 않고 새로 만들어요. 합계는 71의 reduce로 가격을 더해요. 잔 수는 cart.length로 Header에 넘기고, 합계는 머리말 아래에 한 줄로 보여 줘요. 아메리카노, 모카, 녹차를 하나씩 담으니 3잔, 14800원이에요. MenuList와 카드 코드는 앞 장과 똑같아요." + SHOT + PRET + CLIP)
+W("cart", o, "번호를 받았으니 무엇을 담았는지 기억할 수 있어요. count 대신 cart라는 배열 state를 만들어요. 빈 배열로 시작하니 9강에서처럼 꺾쇠로 Menu 배열이라고 적어요. handleAdd는 자바스크립트 6강의 find로 번호가 같은 메뉴를 찾고, 찾았으면 자바스크립트 11강의 펼치기로 원래 담긴 것 뒤에 그 메뉴를 붙인 새 배열을 setCart에 넣어요. 9강에서 배운 대로 배열 state는 push로 고치지 않고 새로 만들어요. 합계는 자바스크립트 6강의 reduce로 가격을 더해요. 잔 수는 cart.length로 Header에 넘기고, 합계는 머리말 아래에 한 줄로 보여 줘요. 아메리카노, 모카, 녹차를 하나씩 담으니 3잔, 14800원이에요. MenuList와 카드 코드는 앞 장과 똑같아요. 화면은 7줄부터예요. 그 위 import에는 { menus, type Menu }를 ./data/menu에서 가져오는 줄을 더해요. 전체 코드는 README 실습 3번에 있어요." + SHOT + PRET + CLIP)

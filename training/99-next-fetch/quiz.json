@@ -5,26 +5,36 @@
       "questions": [
         {
           "id": "w1",
-          "q": "93의 `MenuList`(`'use client'` + `useEffect` + `fetch(\"http://localhost:8000/api/menus.json\")`)를 Next.js에 그대로 옮겼을 때 막히는 원인은 무엇인가요?",
+          "q": "`MenuList`가 CORS에 막혀 메뉴가 안 나와요. 브라우저 주소창에 `http://localhost:8000/api/menus.json`을 바로 치면 어떻게 될까요?",
           "choices": [
-            "Next.js에서는 `fetch` 함수를 쓸 수 없어요",
-            "파이썬 서버가 JSON을 보내지 못해요",
-            "페이지(`localhost:3000`)와 파이썬 서버(`localhost:8000`)의 출처가 달라 브라우저가 CORS로 막고, Next 개발 서버에는 Vite proxy 설정이 없어요"
+            "똑같이 CORS에 막혀요",
+            "메뉴 JSON이 그대로 보여요",
+            "Next.js의 404 화면이 나와요"
           ],
-          "answer": 2,
-          "explain": "브라우저에서 다른 포트(`8000`)로 직접 요청하면 CORS에 막혀요. 또 CORS를 풀더라도 처음 받은 HTML에는 메뉴가 비어 있어요.",
+          "answer": 1,
+          "notes": [
+            "CORS는 어떤 페이지의 자바스크립트가 다른 출처에 물을 때 하는 검사예요. 주소창에 친 것은 그 페이지로 옮겨 가는 일이에요.",
+            "",
+            "주소의 번호가 `8000`이에요. 3000번의 Next 서버가 아니라 파이썬 서버가 답해요."
+          ],
+          "explain": "서버는 멀쩡히 답하고 있어요. 막는 쪽은 `localhost:3000` 페이지 안에서 `8000`에 물은 브라우저예요.",
           "page": 3
         },
         {
           "id": "w2",
-          "q": "Next.js 서버 컴포넌트(`app/menu/page.tsx`)에서 파이썬 서버(`localhost:8000`)로 `fetch`할 때 CORS 오류가 나지 않는 까닭은 무엇인가요?",
+          "q": "내 컴퓨터에서 파이썬 서버와 `next-cafe`를 켰어요. 같은 와이파이의 휴대폰으로 `http://192.0.2.2:3000/menu`를 열면 메뉴가 나올까요? `page.tsx`는 `http://localhost:8000`에 물어요.",
           "choices": [
-            "브라우저는 `localhost:3000` 하나에만 묻고, `8000`번에는 Next 서버가 서버끼리 묻기 때문이에요",
-            "Next.js가 브라우저의 CORS 보안을 꺼 버리기 때문이에요",
-            "파이썬 서버가 Next.js 요청만 특별히 허용해서예요"
+            "안 나와요. 휴대폰에는 8000번 서버가 없어요",
+            "안 나와요. 주소가 달라 CORS에 막혀요",
+            "나와요. 8000번에는 내 컴퓨터가 물어요"
           ],
-          "answer": 0,
-          "explain": "CORS는 브라우저의 검사예요. 서버끼리 묻는 요청에는 CORS 검사가 없고, 브라우저는 다 그린 HTML만 받아요.",
+          "answer": 2,
+          "notes": [
+            "휴대폰이 `fetch`를 한다면 그래요. 이 `fetch`는 Next 서버가 도는 내 컴퓨터에서 실행돼요.",
+            "휴대폰은 `192.0.2.2:3000` 한 곳에만 물어요. 서버끼리 묻는 데에는 CORS 검사가 없어요.",
+            ""
+          ],
+          "explain": "`page.tsx`의 `localhost`는 Next 서버가 도는 컴퓨터예요. 휴대폰은 다 그린 HTML만 받아요.",
           "page": 5
         }
       ]
@@ -34,40 +44,54 @@
       "questions": [
         {
           "id": "m1",
-          "q": "서버 컴포넌트 `app/menu/page.tsx`에서 파이썬 서버의 메뉴를 받아 오는 코드로 맞는 것은 무엇인가요?",
-          "code": "export default async function MenuPage() {\n  const res = await fetch(\"http://localhost:8000/api/menus.json\");\n  const menus: Menu[] = await res.json();\n  return (...);\n}",
+          "q": "`page.tsx`에서 `await fetch`로 메뉴를 받아요. 브라우저에서 `/menu`를 세 번 새로고침하면 파이썬 서버 터미널에는 `GET /api/menus.json`이 몇 줄 늘어날까요?",
           "choices": [
-            "`useEffect` 안에서 `setMenus`를 불러야만 그려져요",
-            "`useEffect`와 `useState` 없이 `async` 함수 안에서 `await fetch`와 `await res.json()`으로 바로 받아요",
-            "Vite proxy 설정을 먼저 적어야 돌아가요"
+            "세 줄",
+            "한 줄",
+            "0줄"
           ],
-          "answer": 1,
-          "explain": "`page.tsx`는 서버에서 실행되는 `async` 함수라서 `await fetch` 두 줄로 받아 바로 그릴 수 있어요.",
-          "page": 6
-        },
-        {
-          "id": "m2",
-          "q": "`app/menu/page.tsx`에서 `fetch`로 메뉴를 받은 뒤 브라우저 개발자 도구 Network 탭을 보면 `localhost:8000` 요청은 어떻게 보이나요?",
-          "choices": [
-            "브라우저 Network 탭에 `localhost:8000/api/menus.json`이 찍혀요",
-            "Network 탭이 아예 비어 있어요",
-            "브라우저는 `/menu`만 요청하고 `8000`번에는 묻지 않아요. `8000`번 요청은 파이썬 서버 터미널에만 찍혀요"
+          "answer": 0,
+          "notes": [
+            "",
+            "처음 결과를 저장해 두고 쓸 때의 답이에요. Next.js 16의 `fetch`는 따로 정하지 않으면 저장하지 않아요.",
+            "브라우저의 Network 탭에는 8000번 요청이 없어요. 그래도 Next 서버가 물어서 파이썬 서버에는 줄이 남아요."
           ],
-          "answer": 2,
-          "explain": "파이썬 서버에 물은 쪽은 브라우저가 아니라 Next 서버예요.",
+          "explain": "새로고침할 때마다 Next 서버가 `page.tsx`를 실행하고 파이썬 서버에 다시 물어요.",
           "page": 7
         },
         {
-          "id": "m3",
-          "q": "`loading.tsx` 없이 `page.tsx`에서 `fetch`를 실행했을 때 왼쪽 아래에 뜨는 `1 Issue` 안내를 없애는 두 가지 길 중 99에서 바로 쓰는 방법은 무엇인가요?",
+          "id": "m2",
+          "q": "`app`과 `app/menu` 어디에도 `loading.tsx`가 없고 `page.tsx`는 `await fetch`를 해요. 개발 서버에서는 메뉴가 잘 보여요. `npm run build`를 치면 어떻게 될까요?",
           "choices": [
-            "`app/menu/loading.tsx`를 두어 기다리는 동안 보여 줄 화면을 줘요",
-            "`page.tsx`에 `\"use client\"`를 붙여요",
-            "`fetch`를 지우고 `localStorage`를 써요"
+            "끝까지 돼요. 화면이 맞게 나왔으니까요",
+            "오류를 내며 멈춰요",
+            "끝까지 되고 `/menu`만 404가 돼요"
           ],
-          "answer": 0,
-          "explain": "`loading.tsx`를 두면 Next가 `page`를 `Suspense`로 감싸서 기다리는 동안 안내를 보여 주고 `1 Issue`도 사라져요.",
+          "answer": 1,
+          "notes": [
+            "개발 서버는 `1 Issue`만 띄우고 화면을 보여 줘요. 완성본을 만들 때는 같은 문제에서 멈춰요.",
+            "",
+            "주소를 빼고 넘어가지 않아요. build가 실패로 끝나서 완성본이 안 만들어져요."
+          ],
+          "explain": "기다리는 동안 보여 줄 화면이 없다는 안내가 `1 Issue`예요. `loading.tsx`를 두면 안내도 사라지고 build도 돼요.",
           "page": 8
+        },
+        {
+          "id": "m3",
+          "q": "파이썬 서버가 3초 뒤에 답하고 `loading.tsx`가 있어요. 소스 보기를 열고 끝까지 받은 다음 `아메리카노`를 찾으면 어떻게 될까요?",
+          "choices": [
+            "안 나와요. 안내 글만 들어 있어요",
+            "안 나와요. 메뉴는 JS가 따로 받아요",
+            "나와요. 안내 글 뒤에 이어서 와요"
+          ],
+          "answer": 2,
+          "notes": [
+            "안내 글이 먼저 와요. 연결을 끊지 않고 기다렸다가 메뉴 HTML도 이어서 보내요.",
+            "React 14강의 방식이에요. 여기서는 메뉴도 서버가 그려서 보내요.",
+            ""
+          ],
+          "explain": "Next 서버는 한 번의 응답에 안내 화면을 먼저 싣고, 답을 받으면 메뉴 HTML을 뒤에 붙여 보내요.",
+          "page": 9
         }
       ]
     },
@@ -75,68 +99,93 @@
       "part": "하나씩 보기",
       "questions": [
         {
-          "id": "d1",
-          "q": "Next.js 16에서 파이썬 서버의 `menus.json` 가격을 고치고 저장한 뒤 브라우저를 새로고침하면 어떻게 되나요?",
+          "id": "o1",
+          "q": "`/menu`를 열어 둔 채 `menus.json`의 녹차를 `4800`에서 `5000`으로 고쳐 저장했어요. 브라우저는 건드리지 않았어요. 화면의 녹차 가격은 얼마일까요?",
           "choices": [
-            "기본으로 캐시돼서 옛 가격이 그대로 나와요",
-            "Next 16의 `fetch`는 결과를 저장해 두지 않아서 페이지를 열 때마다 다시 물어 바로 새 값이 나와요",
-            "서버를 껐다 켜야만 새 값이 나와요"
+            "5000원",
+            "4800원",
+            "0원"
           ],
           "answer": 1,
-          "explain": "Next 14까지는 기본으로 저장했지만 Next 16의 `fetch`는 저장하지 않고 매번 새로 물어요.",
+          "notes": [
+            "파일을 저장해도 이미 받은 화면은 바뀌지 않아요. 새로고침해야 서버가 다시 물어요.",
+            "",
+            "값이 비는 순간은 없어요. 처음 받은 HTML이 그대로 보여요."
+          ],
+          "explain": "`fetch`는 페이지를 만들 때 한 번 실행돼요. 새 값은 새로고침해서 페이지를 다시 받아야 나와요.",
           "page": 11
         },
         {
-          "id": "d2",
-          "q": "`loading.tsx`와 `<Suspense fallback={...}>`를 직접 쓰는 방식의 차이는 무엇인가요?",
+          "id": "o2",
+          "q": "제목, 공지, 목록 가운데 목록만 `<Suspense>`로 감쌌어요. 메뉴를 받는 데 3초가 걸리면 1초일 때 화면에는 무엇이 있을까요?",
           "choices": [
-            "`<Suspense>`는 클라이언트 컴포넌트에서만 쓸 수 있어요",
-            "`loading.tsx`는 `error.tsx`와 함께 쓸 수 없어요",
-            "`loading.tsx`는 페이지 전체를 바꾸고, `<Suspense>`는 감싼 컴포넌트(`MenuList`) 자리만 기다리게 해서 제목과 공지는 바로 보여요"
+            "제목과 공지, 그리고 안내 글",
+            "안내 글 하나만",
+            "하얀 화면"
           ],
-          "answer": 2,
-          "explain": "처음에는 `loading.tsx`로 충분하고, 제목과 공지를 먼저 보여 주며 목록 자리만 기다리게 하고 싶을 때 `<Suspense>`를 직접 써요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "`loading.tsx`가 page를 통째로 대신할 때의 모습이에요. `<Suspense>`는 감싼 자리만 바꿔요.",
+            "감싼 자리에 `fallback`이 먼저 나와요. 나머지는 기다릴 것이 없어서 바로 보여요."
+          ],
+          "explain": "`<Suspense>`는 감싼 부분만 기다리게 해요. 제목과 공지는 먼저 가고 목록 자리에는 `fallback`이 보여요.",
           "page": 12
         },
         {
-          "id": "d3",
-          "q": "`fetch` 뒤에 `if (!res.ok) { throw new Error(...) }`를 꼭 적는 까닭은 무엇인가요?",
+          "id": "o3",
+          "q": "파이썬 서버가 고장 나서 상태 번호 500과 빈 배열 `[]`을 보냈어요. `page.tsx`에 `res.ok`를 확인하는 줄이 없으면 무엇이 보일까요?",
           "choices": [
-            "`fetch`는 404나 500 응답도 실패로 치지 않아서, 확인하지 않으면 404 HTML을 JSON으로 읽다 원인 파악이 어려운 오류가 나요",
-            "`if (!res.ok)`를 적지 않으면 `res.json()`이 실행되지 않아요",
-            "CORS 오류를 막아 주기 때문이에요"
+            "`error.tsx`의 안내",
+            "`loading.tsx`의 안내가 계속",
+            "메뉴가 하나도 없는 메뉴 페이지"
           ],
-          "answer": 0,
-          "explain": "`res.ok`를 확인하고 상태 코드와 함께 `throw`하면 `error.tsx`가 뜨면서 터미널에 원인이 한눈에 찍혀요.",
+          "answer": 2,
+          "notes": [
+            "`fetch`는 500이 와도 오류를 던지지 않아요. `res.ok`를 보고 직접 `throw`해야 `error.tsx`로 가요.",
+            "답은 이미 왔어요. 기다리는 일이 끝나서 안내도 사라져요.",
+            ""
+          ],
+          "explain": "`[]`도 바르게 읽히는 JSON이라 오류 없이 빈 목록을 그려요. 손님은 고장인 줄 모르니 `res.ok`를 꼭 확인해요.",
           "page": 14
         }
       ]
     },
     {
-      "part": "92, 93과 비교",
+      "part": "React 13강, 14강과 비교",
       "questions": [
         {
-          "id": "c1",
-          "q": "93에서 한 파일에 몰아 적던 `loading` state, `useEffect` 안 `fetch`, `try/catch`와 `error` state는 Next.js에서 어느 세 파일로 나뉘나요?",
+          "id": "v1",
+          "q": "기다리는 동안의 글을 `잠시만 기다려 주세요`로 바꿔 달라는 부탁을 받았어요. `next-cafe`에서는 어느 파일을 고칠까요?",
           "choices": [
-            "`layout.tsx`, `globals.css`, `not-found.tsx`",
-            "`loading.tsx`, `page.tsx`, `error.tsx`",
-            "`route.ts`, `next.config.ts`, `package.json`"
+            "`app/menu/page.tsx`",
+            "`app/menu/loading.tsx`",
+            "`components/MenuList.tsx`"
           ],
           "answer": 1,
-          "explain": "기다리는 화면은 `loading.tsx`, 데이터 받기는 `page.tsx`, 실패 화면은 `error.tsx`가 나눠 맡아요.",
+          "notes": [
+            "메뉴를 받아 그리는 파일이에요. 받는 동안에는 이 파일의 화면이 아직 없어요.",
+            "",
+            "React 14강에서는 여기에 `loading` state와 글이 있었어요. Next.js에서는 파일로 나눠 맡아요."
+          ],
+          "explain": "React 14강에서 한 파일에 있던 일을 셋으로 나눠요. 기다리는 화면은 `loading.tsx`, 받기는 `page.tsx`, 실패 화면은 `error.tsx`예요.",
           "page": 15
         },
         {
-          "id": "c2",
-          "q": "92·93(Vite + React)과 99(Next.js)를 비교했을 때 바르게 짝지어진 것은 무엇인가요?",
+          "id": "v2",
+          "q": "`my-cafe`와 `next-cafe`에서 메뉴 페이지를 열고 브라우저의 Network 탭을 봐요. `menus.json` 요청이 보이는 쪽은 어디일까요?",
           "choices": [
-            "Vite는 서버에서 `fetch`, Next.js는 브라우저에서 `fetch`",
-            "둘 다 처음 받은 HTML에 메뉴가 비어 있어요",
-            "Vite는 짧은 주소 `\"/api/menus.json\"` + proxy, Next.js 서버는 전체 주소 `\"http://localhost:8000/api/menus.json\"`"
+            "`my-cafe`만",
+            "`next-cafe`만",
+            "두 쪽 모두"
           ],
-          "answer": 2,
-          "explain": "Next.js는 서버에서 `fetch`하므로 proxy가 필요 없고 대신 `http://`부터 끝까지 적어요. 처음 받은 HTML에도 메뉴가 들어 있어요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "`next-cafe`의 요청은 Next 서버가 보내요. 브라우저의 Network 탭에는 남지 않아요.",
+            "메뉴를 묻는 쪽이 서로 달라요. 브라우저가 직접 묻는 앱에서만 보여요."
+          ],
+          "explain": "Network 탭은 브라우저가 보낸 요청만 보여 줘요. `my-cafe`는 브라우저가, `next-cafe`는 Next 서버가 물어요.",
           "page": 16
         }
       ]
@@ -146,38 +195,54 @@
       "questions": [
         {
           "id": "e1",
-          "q": "서버 컴포넌트 `page.tsx`에서 `await fetch(\"/api/menus.json\")`처럼 짧은 주소를 쓰면 어떤 오류가 나나요?",
+          "q": "`\"use client\"` 컴포넌트에서 잘 되던 `fetch(\"/api/menus\")` 줄을 서버 컴포넌트인 `page.tsx`로 옮겼어요. 어떻게 될까요?",
           "choices": [
-            "`Failed to parse URL from /api/menus.json`",
-            "`CORS policy blocked`",
-            "`menus.map is not a function`"
+            "그대로 돼요. 같은 3000번이니까요",
+            "404가 와요",
+            "주소를 읽지 못한다는 오류가 나요"
           ],
-          "answer": 0,
-          "explain": "서버의 `fetch`에는 붙일 현재 페이지 주소가 없어서 짧은 주소를 읽지 못해요. `http://localhost:8000`부터 끝까지 적어요.",
+          "answer": 2,
+          "notes": [
+            "브라우저는 열려 있는 페이지 주소를 앞에 붙여 읽어요. 서버에는 붙일 주소가 없어요.",
+            "요청을 보내지도 못해요. 주소로 읽을 수 없다는 오류가 먼저 나요.",
+            ""
+          ],
+          "explain": "서버의 `fetch`는 `Failed to parse URL`로 멈춰요. `http://`부터 끝까지 적은 주소가 필요해요.",
           "page": 17
         },
         {
           "id": "e2",
-          "q": "`const menus: Menu[] = res.json();`처럼 `res.json()` 앞의 `await`를 빠뜨리면 실행 시 어떤 오류가 나나요?",
+          "q": "`fetch` 앞의 `await`를 빠뜨리고 아래처럼 적었어요. `/menu`를 열면 어떻게 될까요?",
+          "code": "const res = fetch(\"http://localhost:8000/api/menus.json\");\nconst menus: Menu[] = await res.json();",
           "choices": [
-            "`Failed to parse URL` 오류가 나요",
-            "`menus`에 배열 대신 `Promise`가 담겨 `menus.map is not a function` 오류가 나요",
-            "빈 배열 `[]`이 들어가 화면이 비어요"
+            "`res.json is not a function` 오류가 나요",
+            "메뉴가 비어 있는 화면이 나와요",
+            "둘째 줄이 기다려 주니 잘 나와요"
           ],
-          "answer": 1,
-          "explain": "`res.json()`도 비동기라 `await`를 붙여야 해요. `Menu[]` 타입을 적어 두면 실행 전에 VS Code가 먼저 잡아 줘요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "둘째 줄에서 바로 멈춰요. 화면을 그리는 데까지 가지 못해요.",
+            "둘째 줄은 `res.json()`의 결과를 기다려요. `res`에 답이 들어오기를 기다리지는 않아요."
+          ],
+          "explain": "`fetch`는 나중에 올 값인 Promise를 돌려줘요. Promise에는 `json`이 없어서 부르는 순간 오류가 나요.",
           "page": 18
         },
         {
           "id": "e3",
-          "q": "`async`로 `fetch`하는 `page.tsx` 맨 위에 `\"use client\"`를 붙인 채로 두면 어떤 일이 생기나요?",
+          "q": "검색칸 `MenuSearch.tsx`는 `\"use client\"` 파일이에요. 이 함수에 `async`를 붙이고 안에서 `await fetch`를 하면 어떻게 될까요?",
           "choices": [
-            "서버에서 한 번만 `fetch`하고 끝나요",
-            "`loading.tsx`가 두 번 보여요",
-            "그릴 때마다 `fetch`를 다시 불러 몇 초 만에 수천 번 끝없이 요청해요"
+            "검색칸이 메뉴를 직접 받아 와요",
+            "`async Client Component` 오류가 나요",
+            "`loading.tsx`가 나온 뒤 검색칸이 떠요"
           ],
-          "answer": 2,
-          "explain": "`async` 컴포넌트는 서버 컴포넌트만 돼요. `page`에서 `'use client'`를 지우고 버튼만 따로 떼어 내요.",
+          "answer": 1,
+          "notes": [
+            "`\"use client\"` 컴포넌트에는 `async`를 붙일 수 없어요. 받는 일은 서버 컴포넌트가 맡아요.",
+            "",
+            "기다리는 화면으로 넘어가지 않아요. 서버 컴포넌트만 `async`로 기다릴 수 있어요."
+          ],
+          "explain": "`async` 컴포넌트는 서버 컴포넌트만 될 수 있어요. `page.tsx`에서 받아 `menus`로 넘겨요.",
           "page": 19
         }
       ]
@@ -186,39 +251,54 @@
       "part": "실제 상황",
       "questions": [
         {
-          "id": "s1",
-          "q": "`fetch` 코드를 `data/menus.ts`의 `getMenus()` 함수로 모아 두면 좋은 점은 무엇인가요?",
+          "id": "r1",
+          "q": "파이썬 서버의 번호가 8000에서 9000으로 바뀌었어요. 목록, 상세, `/api/menus`가 모두 `getMenus()`를 쓴다면 고칠 파일은 몇 개일까요?",
           "choices": [
-            "`/menu` 목록과 `/menu/[id]` 상세 페이지가 같은 함수를 쓰고, 서버 주소가 바뀌어도 한 곳만 고치면 돼요",
-            "클라이언트 컴포넌트에서도 CORS 없이 `8000`번에 직접 물을 수 있어요",
-            "`res.ok` 검사를 안 해도 돼요"
+            "3개",
+            "0개",
+            "1개"
           ],
-          "answer": 0,
-          "explain": "공통 `getMenus()` 함수로 모아 두면 여러 페이지에서 재사용하고 주소 변경도 한 곳에서 끝나요.",
+          "answer": 2,
+          "notes": [
+            "세 곳은 `getMenus()`를 부르기만 해요. 서버 주소는 적혀 있지 않아요.",
+            "주소는 저절로 바뀌지 않아요. `fetch`에 `8000`이 그대로 적혀 있어요.",
+            ""
+          ],
+          "explain": "주소는 `data/menus.ts`의 `getMenus()` 안에만 있어요. 한 곳을 고치면 부르는 곳이 모두 새 주소로 물어요.",
           "page": 20
         },
         {
-          "id": "s2",
-          "q": "검색 기능이 있는 `/menu` 페이지에서 `page.tsx`와 `MenuSearch.tsx`의 역할 나누기로 맞는 것은 무엇인가요?",
+          "id": "r2",
+          "q": "`/menu`를 열어 둔 채 `menus.json`에 `유자차`를 더해 저장했어요. 새로고침하지 않고 검색칸에 `차`를 치면 유자차가 나올까요?",
           "choices": [
-            "`MenuSearch`가 `useEffect`로 파이썬 서버에서 직접 메뉴를 받아요",
-            "`page.tsx`(서버)가 `getMenus()`로 메뉴를 받아 `props`로 넘기고, `MenuSearch`(브라우저)가 검색어로 걸러요",
-            "`page.tsx`가 검색어를 `useState`로 들고 있어요"
+            "안 나와요. 처음 받은 메뉴에서만 걸러요",
+            "나와요. 칠 때마다 서버에 물어요",
+            "나와요. 파일을 저장하면 배열도 바뀌어요"
           ],
-          "answer": 1,
-          "explain": "받아 오기는 서버, 치고 거르기는 브라우저로 나누면 `MenuSearch`에는 `useEffect` 없이 검색어 `useState` 하나만 남아요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "`MenuSearch`에는 `fetch`가 없어요. 받은 `menus`를 `filter`로 거르기만 해요.",
+            "배열은 페이지를 열 때 받은 값이에요. 파일이 바뀌어도 브라우저에 있는 값은 그대로예요."
+          ],
+          "explain": "받아 오기는 페이지를 열 때 서버가 해요. 새 메뉴를 보려면 새로고침해야 해요.",
           "page": 21
         },
         {
-          "id": "s3",
-          "q": "`app/api/menus/route.ts`에서 `GET` 함수를 내보내면 브라우저 코드(`KioskBoard`)는 어떤 주소로 데이터를 받을 수 있나요?",
+          "id": "r3",
+          "q": "`menus.json`에서 녹차를 `\"soldOut\": true`로 바꿨어요. `/api/menus`를 열면 메뉴가 몇 개 나올까요?",
           "choices": [
-            "`fetch(\"http://localhost:8000/api/menus\")`로만 받아야 해요",
-            "`route.ts`는 `page.tsx`와 같은 폴더에 꼭 함께 둬야 해요",
-            "`fetch(\"/api/menus\")`처럼 같은 `3000`번 출처의 짧은 주소로 CORS·proxy 없이 받아요"
+            "4개",
+            "2개",
+            "3개"
           ],
-          "answer": 2,
-          "explain": "Route Handler(`route.ts`)는 같은 `3000`번에서 JSON을 내줘서 브라우저가 짧은 주소로 받을 수 있어요. `page.tsx`와 같은 폴더에는 둘 수 없어요.",
+          "answer": 1,
+          "notes": [
+            "`route.ts`가 품절인 메뉴를 `filter`로 빼고 돌려줘요.",
+            "",
+            "라떼만 뺐을 때의 수예요. 이제 라떼와 녹차가 함께 빠져요."
+          ],
+          "explain": "`GET` 함수는 부를 때마다 `getMenus()`로 새로 받아 품절을 빼요. 아메리카노와 모카만 남아요.",
           "page": 22
         }
       ]

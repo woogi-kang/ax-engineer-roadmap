@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "Next.js 7: 캐싱과 다시 불러오기" (100) and slides/deck.json.
+"""Generates every slide of the deck "캐싱과 재검증" (Next.js 7강) and slides/deck.json.
 
 Story: 99 ended with getMenus() (data/menus.ts) fetching ~/cafe-server/api/menus.json on every call, shared by /menu,
 /menu/[id] and the Route Handler /api/menus. Part 1 slows the Python server to three seconds (tools/slow_server.py):

@@ -6,11 +6,11 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 관련 챕터 | 번외 목록 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/extras/terminal-path-help/terminal-path-help-slides.html) · [PDF 받기](https://axroadmap.com/decks/extras/terminal-path-help/terminal-path-help-slides.pdf) | [01 · 터미널 기초](../../01-linux-terminal), [02 · Git 기본 흐름](../../02-git-basics), [09 · uv로 파이썬 시작하기](../../09-python-uv) | [번외 목록](../README.md) |
+| [브라우저로 열기](https://axroadmap.com/decks/extras/terminal-path-help/terminal-path-help-slides.html) · [PDF 받기](https://axroadmap.com/decks/extras/terminal-path-help/terminal-path-help-slides.pdf) | [터미널과 Git 1강 · 터미널 기본 명령어](../../01-linux-terminal), [터미널과 Git 2강 · Git 시작하기](../../02-git-basics), [터미널과 Git 10강 · 파이썬 개발 환경 만들기 (uv)](../../09-python-uv) | [번외 목록](../README.md) |
 
 <!-- /curriculum:top -->
 
-01을 본 뒤라면 언제 봐도 돼요. git 장면은 02와 06에서 만든 `team-intro`, uv 장면은 09에서 만든 `hello-uv`를 그대로 써요.
+터미널과 Git 1강을 본 뒤라면 슬라이드는 언제 봐도 돼요. git 장면은 7강의 `team-intro`, uv 장면은 10강의 `hello-uv` 폴더로 보여 줘요. 실습은 git과 uv 명령을 직접 치니 10강까지 마친 뒤에 해요.
 
 ## 이런 분께 맞아요
 
@@ -70,42 +70,102 @@
 
 ## 실습
 
-터미널을 열고 한 줄씩 쳐요. `#` 뒤는 설명이라 치지 않아도 돼요. 09의 `~/practice/hello-uv`, 06의 `~/practice/team-intro`가 있다고 생각하고 적었어요. 폴더가 없으면 1번만 따라 하고 2번부터는 내 프로젝트 폴더로 바꿔 쳐요.
+터미널을 열고 한 줄씩 쳐요. 실습에 쓰는 폴더는 준비에서 먼저 만들어요.
+
+### 준비. 연습 폴더 만들기
+
+1번부터 3번까지 `~/practice` 안의 `hello-uv`와 `team-intro` 두 폴더에서 해요. 10강에서 만든 `hello-uv`는 홈 폴더에 있어서, `~/practice` 안에 하나를 새로 만들어요. 10강 폴더는 그대로 둬요.
+
+```bash
+mkdir -p ~/practice
+cd ~/practice
+uv init --no-package hello-uv
+```
+
+7강의 팀 레포를 `~/practice` 안에 받아요. `kim` 자리에 팀장의 GitHub 아이디를 넣어요.
+
+```bash
+git clone https://github.com/kim/team-intro.git
+```
+
+팀 레포가 없으면 clone 대신 빈 저장소를 만들어요.
+
+```bash
+mkdir team-intro
+cd team-intro
+git init
+```
+
+`~/practice` 안에 같은 이름의 폴더가 이미 있으면 그 폴더를 만드는 줄은 건너뛰어요.
 
 ### 1. 탐색기와 같이 움직이기
 
+먼저 `~/practice`를 탐색기로 열어요. Windows Git Bash는 `open .` 대신 `explorer .`를 쳐요.
+
 ```bash
 cd ~/practice
-open .                    # Mac. Windows Git Bash는 explorer .
-cd hello-uv               # 탐색기에서도 hello-uv를 더블클릭
-cd ..                     # 위로
-cd -                      # 뒤로. 간 곳을 한 줄 출력해요
-cd -                      # 한 번 더 치면 다시 practice
-cd ~                      # 홈
+open .
 ```
+
+터미널에서 한 줄 칠 때마다 탐색기에서도 같은 곳으로 가 봐요.
+
+```bash
+cd hello-uv
+cd ..
+cd -
+cd -
+cd ~
+```
+
+| 순서 | 명령 | 탐색기에서 |
+| :---: | --- | --- |
+| 1 | `cd hello-uv` | `hello-uv` 더블클릭 |
+| 2 | `cd ..` | 위로 |
+| 3 | `cd -` | 뒤로. 돌아간 곳의 경로를 한 줄 출력해요 |
+| 4 | `cd -` | 한 번 더 치면 다시 `practice` |
+| 5 | `cd ~` | 홈 |
 
 ### 2. 같은 명령, 다른 폴더
 
+`~/practice`에서는 두 명령이 모두 멈춰요. `uv run main.py`는 `error: Failed to spawn: main.py`, `git status`는 `fatal: not a git repository`로 시작하는 줄이 나와요.
+
 ```bash
 cd ~/practice
-uv run main.py            # error: Failed to spawn: `main.py`
-git status                # fatal: not a git repository
+uv run main.py
+git status
+```
+
+맞는 폴더로 들어가서 다시 쳐요. `hello-uv`에서는 `Hello from hello-uv!`, `team-intro`에서는 `On branch main`이 나와요.
+
+```bash
 cd hello-uv
-uv run main.py            # Hello from hello-uv!
+uv run main.py
 cd ../team-intro
-git status                # On branch main
+git status
 ```
 
 ### 3. 도움말 찾아가기
 
+`ls`의 도움말은 Windows Git Bash에서 `ls --help`, Mac에서 `man ls`로 봐요. `man`에서 나올 땐 `q`를 눌러요.
+
+git 도움말을 넓은 것부터 봐요.
+
 ```bash
-ls --help                 # Mac은 man ls, 나올 땐 q
-git --help                # 자주 쓰는 git 명령 목록
-git commit -h             # commit 옵션표. -m을 찾아봐요
-git push -h               # 첫 줄의 <repository>, <refspec> 보기
+git --help
+git commit -h
+git push -h
+```
+
+- `git --help`는 자주 쓰는 git 명령 목록이에요.
+- `git commit -h`는 commit 옵션표예요. `-m`을 찾아봐요.
+- `git push -h`는 첫 줄의 `<repository>`와 `<refspec>`을 봐요.
+
+uv도 같은 순서로 찾아가요. 명령 목록에서 `tree`를 찾고, 사용법을 보고, 직접 쳐요.
+
+```bash
 cd ~/practice/hello-uv
-uv --help                 # uv 명령 목록
-uv tree -h                # tree 사용법
+uv --help
+uv tree -h
 uv tree
 ```
 
@@ -163,6 +223,8 @@ node ../../tools/export.js slides terminal-path-help-slides.pdf
 ```
 
 터미널 출력은 bash 5.2, GNU coreutils 9.4, git 2.43, uv 0.11.32에서 실제로 실행했어요. 터미널 창에서 보이는 모양대로 `ls`는 가로로 옮겼어요. Mac의 `ls --help`, 설명서 화면, `open .`, `explorer .`는 이 환경에서 실행할 수 없어서 출력을 옮기지 않았어요.
+
+`practice.json`의 출력은 실습 준비 칸의 폴더에서 2026-12-22에 git 2.54.0과 uv 0.14.0으로 실행했어요. 홈 폴더 경로만 `/home/kim`으로 바꿨어요. uv 버전이 달라서 오류 둘째 줄이 슬라이드(`Caused by:`)와 조금 달라요(`cause:`).
 
 </details>
 

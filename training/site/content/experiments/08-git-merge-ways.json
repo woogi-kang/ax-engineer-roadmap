@@ -1,0 +1,40 @@
+{
+  "scene": "git",
+  "slide": 12,
+  "title": "같은 수정을 옮겨도 커밋 번호가 바뀔까?",
+  "why": "커밋 번호(해시)는 내용과 부모로 정해져요. rebase는 수정을 새 부모 위에 다시 만들어서 번호가 새로 나와요.",
+  "start": {
+    "commits": [
+      { "id": "A", "msg": "A 메뉴판", "files": { "menu.txt": "아메리카노", "notice.txt": "영업 9시" } },
+      { "id": "B", "msg": "B 라테 추가", "parents": ["A"], "files": { "menu.txt": "아메리카노\n라테", "notice.txt": "영업 9시" } },
+      { "id": "C", "msg": "C 영업시간", "parents": ["B"], "files": { "menu.txt": "아메리카노\n라테", "notice.txt": "영업 8시" } },
+      { "id": "D", "msg": "D 모카 추가", "parents": ["B"], "files": { "menu.txt": "아메리카노\n라테\n모카", "notice.txt": "영업 9시" } },
+      { "id": "E", "msg": "E 차 추가", "parents": ["D"], "files": { "menu.txt": "아메리카노\n라테\n모카\n차", "notice.txt": "영업 9시" } }
+    ],
+    "branches": { "main": "C", "feature": "E" },
+    "head": "feature"
+  },
+  "view": ["graph"],
+  "intro": "B에서 main은 C로, feature는 D와 E로 갈라졌어요. 서로 다른 파일을 고쳤어요. 지금 feature에 있어요.",
+  "steps": [
+    { "run": "git rebase main", "note": "D와 E의 수정을 C 위에 다시 만들었어요. 메시지는 같지만 부모가 달라져서 해시가 새로 나왔어요. 옛 D와 E는 기록에서 빠져요." },
+    { "run": "git switch main", "note": "main으로 옮겨 갔어요." },
+    { "run": "git merge feature", "note": "C에서 새 E까지 한 줄로 이어져서 main이 앞으로만 옮겨 갔어요(fast-forward). merge 커밋이 없어요." }
+  ],
+  "predict": {
+    "after": 1,
+    "ask": "feature에서 git rebase main을 하면 'E 차 추가' 커밋의 해시는 어떻게 될까요?",
+    "options": ["그대로예요", "새 해시가 돼요"],
+    "answer": "새 해시가 돼요",
+    "expect": { "hash": "E 차 추가", "map": { "same": "그대로예요", "new": "새 해시가 돼요" } },
+    "why": "E의 부모가 D에서 새 D로 바뀌었어요. 부모가 다르면 같은 수정이어도 다른 커밋이에요. 그래서 이미 push한 브랜치는 rebase하지 않아요."
+  },
+  "again": {
+    "run": "git log --oneline",
+    "ask": "마지막 화면에서 main 기록에 남은 커밋은 모두 몇 개일까요?",
+    "options": ["4개", "5개", "6개"],
+    "answer": "5개",
+    "expect": { "count": "main", "map": { "4": "4개", "5": "5개", "6": "6개" } },
+    "why": "A, B, C 뒤에 새 D와 새 E가 한 줄로 붙어 다섯 개예요. 일반 merge였다면 옛 D, E와 merge 커밋까지 여섯 개였을 거예요."
+  }
+}

@@ -5,38 +5,53 @@
       "questions": [
         {
           "id": "w1",
-          "q": "Vite + React 프로젝트(`my-cafe`)에 Tailwind CSS를 넣기 위해 필요한 세 단계는 무엇인가요?",
+          "q": "친구가 `npm install tailwindcss @tailwindcss/vite`를 하고 `className=\"text-3xl\"`을 적었는데 글자가 그대로예요. 남은 일은 무엇인가요?",
           "choices": [
-            "`index.html`에 `<link>` 태그만 넣기",
-            "`npm install tailwindcss @tailwindcss/vite`, `vite.config.ts`에 `tailwindcss()` 추가, `index.css`에 `@import \"tailwindcss\";` 적기",
-            "`App.css`에 모든 Tailwind 클래스를 직접 복사해 넣기"
+            "`main.tsx`에서 `tailwindcss`를 불러와요",
+            "`vite.config.ts`와 `index.css`를 고쳐요",
+            "`App.css`에 `.text-3xl` 규칙을 적어요"
+          ],
+          "notes": [
+            "Tailwind는 `main.tsx`가 아니라 Vite 설정과 CSS 파일에 넣어요.",
+            "",
+            "규칙은 Tailwind가 만들어 줘요. 손으로 적으면 Tailwind를 쓰는 까닭이 없어져요."
           ],
           "answer": 1,
-          "explain": "패키지 두 개를 설치하고, Vite 플러그인에 `tailwindcss()`를 끼운 뒤, `index.css`를 `@import \"tailwindcss\";` 한 줄로 바꾸면 바로 쓸 수 있어요.",
+          "explain": "`vite.config.ts`의 `plugins`에 `tailwindcss()`를 끼우고, `index.css`를 `@import \"tailwindcss\";` 한 줄로 바꿔요. 둘 중 하나라도 빠지면 오류 없이 모양만 안 나와요.",
           "page": 8
         },
         {
           "id": "w2",
-          "q": "완성한 메뉴판을 빌드했을 때 CSS 파일에 `.p-6`은 들어 있고 `.p-7`은 없는 까닭은 무엇인가요?",
+          "q": "`p-6`만 쓰던 메뉴판에서 카드 하나를 `p-5`로 바꾸고 다시 빌드했어요. CSS 파일은 어떻게 달라지나요?",
           "choices": [
-            "Tailwind에는 `.p-7`이라는 이름이 없기 때문이에요",
-            "홀수 숫자는 빌드할 때 자동으로 빠지기 때문이에요",
-            "Tailwind Vite 플러그인이 코드 파일에 실제로 적힌 클래스 이름만 찾아 CSS 규칙을 만들기 때문이에요"
+            "달라지지 않아요. 모든 이름이 이미 있어요",
+            "`.p-1`부터 `.p-5`까지 규칙이 생겨요",
+            "`.p-5` 규칙이 새로 들어가요"
+          ],
+          "notes": [
+            "빌드한 CSS에는 코드에 적힌 이름만 들어가요. 안 쓴 이름은 처음부터 없었어요.",
+            "코드에서 찾은 이름마다 규칙을 하나씩 만들어요. 사이 숫자는 만들지 않아요.",
+            ""
           ],
           "answer": 2,
-          "explain": "Tailwind는 파일 글자를 훑어서 실제로 사용한 클래스 이름의 CSS 규칙만 만들어 줘서 최종 CSS 파일이 가벼워요.",
+          "explain": "Tailwind는 파일 글자를 훑어 찾은 이름만 규칙으로 만들어요. 다른 카드가 `p-6`을 계속 쓰면 `.p-6`도 남아 있어요.",
           "page": 5
         },
         {
           "id": "w3",
-          "q": "Tailwind를 넣은 뒤 클래스 없이 `<h1>우리 카페</h1>`만 적으면 화면이 어떻게 변하나요?",
+          "q": "Tailwind를 넣은 페이지에 클래스 없이 `<ul>`로 메뉴 세 개를 적었어요. 화면에 무엇이 보이나요?",
           "choices": [
-            "브라우저가 주던 `h1`, `p`, `ul`의 기본 크기와 여백 모양이 사라져요",
-            "자동으로 큰 호박색 제목이 돼요",
-            "글자가 화면에 보이지 않아요"
+            "점 없는 글자 세 줄",
+            "점이 찍힌 글자 세 줄",
+            "글자 없는 빈 화면"
+          ],
+          "notes": [
+            "",
+            "점은 브라우저가 주던 기본 모양이에요. Tailwind를 넣으면 먼저 지워져요.",
+            "지워지는 것은 모양뿐이에요. 태그 안의 글자는 그대로 나와요."
           ],
           "answer": 0,
-          "explain": "Tailwind를 넣으면 태그의 기본 모양이 초기화돼요. 그래서 제목 크기나 굵기, 여백도 `className`으로 직접 붙여 줘요.",
+          "explain": "Tailwind는 브라우저마다 다른 기본 모양을 먼저 지우고 시작해요. 제목 크기나 여백도 클래스로 붙여야 나와요.",
           "page": 10
         }
       ]
@@ -45,40 +60,55 @@
       "part": "클래스 이름 읽기",
       "questions": [
         {
-          "id": "r1",
-          "q": "Tailwind에서 여백 숫자 한 칸은 4px이에요. `p-6`과 `mt-2`는 각각 어떤 뜻인가요?",
+          "id": "a1",
+          "q": "처음 보는 이름 `mb-3`을 만났어요. 무슨 뜻인가요?",
           "choices": [
-            "`p-6`은 `padding: 6px`, `mt-2`는 `margin-top: 2px`이에요",
-            "`p-6`은 `padding: 24px`, `mt-2`는 `margin-top: 8px`이에요",
-            "`p-6`은 `margin: 24px`, `mt-2`는 `padding-top: 8px`이에요"
+            "아래쪽 안쪽 여백 12px",
+            "아래쪽 바깥 여백 12px",
+            "아래쪽 바깥 여백 3px"
+          ],
+          "notes": [
+            "안쪽 여백은 `p`로 시작해요. `m`은 바깥 여백이에요.",
+            "",
+            "숫자는 px이 아니라 칸 수예요. 한 칸이 4px이라 4를 곱해요."
           ],
           "answer": 1,
-          "explain": "`p`는 안쪽 여백(`padding`), `m`은 바깥 여백(`margin`), `t`는 위쪽(`top`)이에요. 숫자에 4를 곱해 `6 × 4 = 24px`, `2 × 4 = 8px`이 돼요.",
+          "explain": "`m`은 margin, `b`는 bottom, `3`은 세 칸이에요. 그래서 `margin-bottom: 12px`과 같아요.",
           "page": 11
         },
         {
-          "id": "r2",
-          "q": "카드의 최대 너비를 정하고 화면 가운데로 옮기기 위해 붙이는 클래스 짝은 무엇인가요?",
+          "id": "a2",
+          "q": "영업시간 안내 상자를 초록으로 꾸며요. 배경은 아주 연하게, 글자는 아주 진하게 하려면 어떻게 적나요?",
           "choices": [
-            "`text-center`와 `p-6`",
-            "`rounded-2xl`과 `shadow-md`",
-            "`max-w-sm`과 `mx-auto`"
+            "`bg-green text-green`",
+            "`bg-green-900 text-green-50`",
+            "`bg-green-50 text-green-900`"
+          ],
+          "notes": [
+            "진하기 숫자가 빠진 색 이름은 없어요. 오류 없이 무시돼서 색이 안 나와요.",
+            "숫자가 클수록 진해요. 진한 배경에 연한 글자가 돼요.",
+            ""
           ],
           "answer": 2,
-          "explain": "`max-w-sm`은 최대 너비(384px)를 정하고, `mx-auto`는 왼쪽과 오른쪽 바깥 여백을 똑같이 나눠 카드를 가운데에 놓아요.",
-          "page": 13
+          "explain": "앞의 `bg-`와 `text-`가 어디에 칠할지, 뒤의 숫자가 진하기예요. 50이 가장 연하고 950이 가장 진해요.",
+          "page": 14
         },
         {
-          "id": "r3",
-          "q": "카드에 마우스를 올렸을 때만 배경색을 연한 호박색(`amber-100`)으로 바꾸려면 어떻게 적나요?",
+          "id": "a3",
+          "q": "카드에 `mx-auto bg-white p-6`을 붙였는데 가운데로 모이지 않고 넓은 창을 꽉 채워요. 무엇을 더하나요?",
           "choices": [
-            "`hover:bg-amber-100`",
-            "`onHover:bg-amber-100`",
-            "`bg-amber-100-hover`"
+            "`max-w-sm`",
+            "`text-center`",
+            "`mt-6`"
+          ],
+          "notes": [
+            "",
+            "카드 안의 글자만 가운데로 가요. 카드 너비는 그대로예요.",
+            "위쪽 바깥 여백이에요. 카드가 아래로 내려갈 뿐이에요."
           ],
           "answer": 0,
-          "explain": "앞에 `hover:`를 붙이면 마우스를 올렸을 때만 그 클래스 규칙이 적용돼요.",
-          "page": 17
+          "explain": "`mx-auto`는 남는 자리를 왼쪽과 오른쪽에 똑같이 나눠요. 너비가 창과 같으면 남는 자리가 없어서 `max-w-sm`으로 너비를 먼저 막아요.",
+          "page": 13
         }
       ]
     },
@@ -86,27 +116,55 @@
       "part": "찾아 쓰는 습관",
       "questions": [
         {
-          "id": "f1",
-          "q": "가격 글자를 굵게 하고 싶은데 Tailwind 클래스 이름이 기억나지 않아요. 공식 문서에서 어떻게 찾는 것이 가장 빠른가요?",
+          "id": "k1",
+          "q": "공식 문서의 margin 표에 이렇게 적혀 있어요. 위쪽을 40px 띄우려면 `className`에 무엇을 적나요?",
+          "code": "mt-<number>    margin-top: calc(var(--spacing) * <number>);",
           "choices": [
-            "모든 클래스 이름을 처음부터 끝까지 외워요",
-            "하고 싶은 일을 CSS 속성 이름(`font-weight`)으로 바꿔 검색창에 치고 표에서 `font-bold`를 골라요",
-            "`node_modules` 폴더를 열어 찾아봐요"
+            "`mt-40`",
+            "`mt-10`",
+            "`mt-<10>`"
+          ],
+          "notes": [
+            "`--spacing` 한 칸이 4px이라 40칸은 160px이에요.",
+            "",
+            "`<number>`는 숫자를 넣을 자리라는 표시예요. 꺾쇠는 적지 않아요."
           ],
           "answer": 1,
-          "explain": "Tailwind 이름은 외우지 않고, 60~61에서 배운 CSS 속성 이름(`font-weight`, `padding`, `border-radius` 등)으로 공식 문서에서 찾아 써요.",
+          "explain": "`<number>` 자리에 칸 수를 넣어요. 한 칸이 4px이니 40px은 10칸이에요.",
+          "page": 18
+        },
+        {
+          "id": "k2",
+          "q": "가격을 카드 오른쪽 끝에 붙이고 싶은데 이름을 몰라요. 공식 문서 검색창에 무엇을 치나요?",
+          "choices": [
+            "`className`",
+            "`오른쪽 정렬`",
+            "`text-align`"
+          ],
+          "notes": [
+            "모양과 상관없이 클래스를 적는 자리의 이름이에요. 찾는 이름은 나오지 않아요.",
+            "문서가 영어라서 우리말로는 찾기 어려워요. CSS 속성 이름으로 바꿔서 쳐요.",
+            ""
+          ],
+          "answer": 2,
+          "explain": "하고 싶은 일을 CSS 속성 이름으로 바꾸면 검색할 낱말이 돼요. `text-align` 표에서 `text-right`를 골라요.",
           "page": 19
         },
         {
-          "id": "f2",
-          "q": "Tailwind Play에서 만든 HTML 조각을 React의 `App.tsx`로 옮길 때 꼭 바꿔야 하는 것은 무엇인가요?",
+          "id": "k3",
+          "q": "Tailwind Play에서 `<p class=\"mt-2 text-lg\">4500원</p>`을 만들었어요. `App.tsx`에는 어떻게 옮기나요?",
           "choices": [
-            "`div`를 모두 `span`으로 바꿔요",
-            "모든 숫자를 `px`로 바꿔요",
-            "`class`를 `className`으로 바꿔요"
+            "`<p class=\"mt-2 text-lg\">`",
+            "`<p className=\"mt-2 text-lg\">`",
+            "`<p className=\"margin-top: 8px\">`"
           ],
-          "answer": 2,
-          "explain": "Tailwind Play는 순수 HTML이라 `class`를 쓰지만, React의 JSX에서는 `className`으로 바꿔 적어야 해요.",
+          "notes": [
+            "화면은 나오지만 Console에 경고가 뜨고 `npm run build`는 타입 오류로 멈춰요.",
+            "",
+            "`className`에는 CSS 규칙이 아니라 클래스 이름을 적어요."
+          ],
+          "answer": 1,
+          "explain": "Play와 문서의 예제는 HTML이라 `class`예요. JSX로 옮길 때는 따옴표 안의 이름만 복사해서 `className`에 넣어요.",
           "page": 20
         }
       ]
@@ -116,26 +174,37 @@
       "questions": [
         {
           "id": "c1",
-          "q": "`App.css`의 `.card { max-width: 384px; padding: 24px; border-radius: 16px; }`를 Tailwind 클래스로 바르게 짝지은 것은 무엇인가요?",
+          "q": "안내 상자의 CSS가 아래와 같아요. Tailwind로 옮기면 어느 것인가요?",
+          "code": ".notice {\n  padding: 16px;\n  border-radius: 16px;\n  background-color: white;\n}",
           "choices": [
-            "`max-w-sm p-6 rounded-2xl`",
-            "`w-full p-24 rounded-16`",
-            "`mx-auto mt-6 shadow-md`"
+            "`p-4 rounded-2xl bg-white`",
+            "`p-16 rounded-2xl bg-white`",
+            "`m-4 rounded-2xl bg-white`"
+          ],
+          "notes": [
+            "",
+            "`p-16`은 16칸이라 64px이에요. 16px은 네 칸이에요.",
+            "`m`은 바깥 여백이에요. 글자가 상자 가장자리에 붙어요."
           ],
           "answer": 0,
-          "explain": "`max-width: 384px`은 `max-w-sm`, `padding: 24px`은 `p-6`, `border-radius: 16px`은 `rounded-2xl`과 짝이 맞아요.",
+          "explain": "`padding: 16px`은 네 칸이라 `p-4`, `border-radius: 16px`은 `rounded-2xl`, 흰 배경은 `bg-white`예요.",
           "page": 21
         },
         {
           "id": "c2",
-          "q": "Tailwind로 메뉴 카드 세 장을 `App.tsx` 한 파일에 만들 때 나타나는 불편한 점은 무엇인가요?",
+          "q": "이번에 만든 메뉴판에서 카드 세 장의 모서리를 모두 덜 둥글게 바꾸려고 해요. 어디를 고치나요?",
           "choices": [
-            "클래스 이름을 새로 지어야 해요",
-            "긴 `className` 문자열을 카드마다 세 번 복사해 적어야 해요",
-            "`App.css`를 세 개 만들어야 해요"
+            "`index.css` 한 곳",
+            "`.card` 규칙 한 곳",
+            "`className` 세 곳"
           ],
-          "answer": 1,
-          "explain": "Tailwind는 파일 하나에서 바로 꾸미는 장점이 있지만, 같은 카드가 여러 장이면 긴 `className`이 반복돼요. 이 문제는 85에서 컴포넌트로 풀어요.",
+          "notes": [
+            "`index.css`에는 `@import` 한 줄뿐이에요. 카드 모양은 적혀 있지 않아요.",
+            "CSS 파일로 꾸몄다면 그래요. 이번에는 `.card`라는 이름을 짓지 않았어요.",
+            ""
+          ],
+          "answer": 2,
+          "explain": "Tailwind는 이름을 짓지 않는 대신 같은 모양을 카드마다 적어요. 6강과 7강에서 컴포넌트로 나누면 다시 한 곳만 고쳐요.",
           "page": 22
         }
       ]
@@ -145,39 +214,54 @@
       "questions": [
         {
           "id": "e1",
-          "q": "Tailwind 클래스가 하나도 안 먹고 모든 글자가 기본 모양으로 나오는데 터미널과 Console은 조용해요. 가장 먼저 확인할 두 곳은 어디인가요?",
+          "q": "`className=\"rounded-ful p-6 font-bold\"`를 붙였더니 여백과 굵기는 맞는데 모서리만 각져 있어요. 무엇부터 보나요?",
           "choices": [
-            "`index.html`의 `<title>`과 `lang`",
-            "`package-lock.json`과 `.gitignore`",
-            "`index.css`의 `@import \"tailwindcss\";`와 `vite.config.ts`의 `tailwindcss()` 플러그인"
+            "`index.css`의 `@import` 줄",
+            "모서리 이름의 철자",
+            "개발 서버가 켜져 있는지"
           ],
-          "answer": 2,
-          "explain": "`@import \"tailwindcss\";`나 `vite.config.ts`의 `tailwindcss()`가 빠지면 오류 메시지 없이 모양만 적용되지 않아요.",
-          "page": 24
+          "notes": [
+            "그 줄이 빠졌다면 여백과 굵기도 함께 안 나와요. 둘은 나왔으니 Tailwind는 잘 들어 있어요.",
+            "",
+            "여백과 굵기가 화면에 나왔으니 서버는 잘 돌고 있어요."
+          ],
+          "answer": 1,
+          "explain": "`rounded-full`에서 `l`이 하나 빠졌어요. 모르는 이름은 오류 없이 건너뛰니, 모양 하나만 안 나오면 철자부터 문서와 맞춰요.",
+          "page": 25
         },
         {
           "id": "e2",
-          "q": "아래처럼 `p-10 p-2`와 `p-2 p-10`을 같은 태그에 둘 다 적었을 때 주의해야 할 점은 무엇인가요?",
-          "code": "<p className=\"bg-amber-200 p-10 p-2\">p-10 p-2</p>\n<p className=\"mt-4 bg-amber-200 p-2 p-10\">p-2 p-10</p>",
+          "q": "흰 카드를 회색으로 바꾸려고 `bg-white` 뒤에 `bg-gray-100`을 더했는데 그대로 흰색이에요. 어떻게 고치나요?",
           "choices": [
-            "`className`에 적은 순서가 아니라 생성된 CSS 순서로 정해져서 둘 다 40px이 되므로, 같은 속성 이름은 하나만 남겨야 해요",
-            "항상 뒤에 적은 값이 이겨요",
-            "두 값이 더해져서 48px이 돼요"
+            "`bg-white`를 지워요",
+            "`bg-gray-100`을 앞으로 옮겨요",
+            "`bg-gray-100`을 두 번 적어요"
+          ],
+          "notes": [
+            "",
+            "`className` 안의 순서는 결과에 영향을 주지 않아요. 앞에 적어도 흰색이에요.",
+            "같은 규칙을 두 번 부르는 것뿐이에요. 이기는 쪽은 바뀌지 않아요."
           ],
           "answer": 0,
-          "explain": "같은 속성의 클래스를 둘 붙이면 `className` 순서대로 덮어쓰지 않아요. 헷갈리지 않게 하나만 남겨 둬요.",
+          "explain": "두 이름 모두 배경색을 바꿔요. 어느 쪽이 이길지는 Tailwind가 만든 CSS 파일 안의 순서가 정하니, 같은 속성의 이름은 하나만 남겨요.",
           "page": 26
         },
         {
           "id": "e3",
-          "q": "`className={`bg-${color}-500`}`처럼 클래스 이름을 변수로 조각내 만들면 왜 배경색이 안 나오나요?",
+          "q": "품절이면 회색, 아니면 호박색으로 보이게 했는데 색이 안 나와요. 두 색 이름은 다른 곳에 적은 적이 없어요. 어떻게 고치나요?",
+          "code": "const tone = soldOut ? \"gray\" : \"amber\";\n\n<h2 className={`text-${tone}-900`}>라떼</h2>",
           "choices": [
-            "JSX에서는 백틱(`` ` ``)을 쓸 수 없기 때문이에요",
-            "Tailwind는 실행 중 변수 값이 아니라 파일 글자를 그대로 훑어 클래스 이름을 찾기 때문이에요",
-            "`bg-red-500`이라는 색이 없기 때문이에요"
+            "`tone`을 `let`으로 바꿔요",
+            "백틱을 큰따옴표로 바꿔요",
+            "`tone`에 이름을 통째로 담아요"
           ],
-          "answer": 1,
-          "explain": "Tailwind는 빌드·개발 시 소스 파일의 글자를 스캔해 CSS를 만들어요. `\"bg-red-500\"`처럼 클래스 이름을 통째로 적어야 CSS가 만들어져요.",
+          "notes": [
+            "값은 이미 잘 들어 있어요. 화면의 class도 `text-gray-900`이에요. 규칙이 안 만들어진 거예요.",
+            "그러면 `${tone}`이 값으로 바뀌지 않고 글자 그대로 들어가요.",
+            ""
+          ],
+          "answer": 2,
+          "explain": "Tailwind는 코드를 실행하지 않고 글자만 훑어요. `soldOut ? \"text-gray-900\" : \"text-amber-900\"`처럼 끝까지 적어 두면 두 규칙이 모두 만들어져요.",
           "page": 27
         }
       ]
@@ -187,27 +271,37 @@
       "questions": [
         {
           "id": "m1",
-          "q": "품절 카드의 메뉴 이름에 가운데 취소선을 긋고 연한 회색으로 바꾸기 위해 붙인 클래스 짝은 무엇인가요?",
+          "q": "카드가 한 장뿐인 페이지에서 `main`의 `min-h-screen`을 지웠어요. 화면이 어떻게 달라지나요?",
           "choices": [
-            "`bg-red-600 rounded-full`",
-            "`text-amber-900 underline`",
-            "`text-gray-400 line-through`"
+            "카드가 왼쪽 끝으로 붙어요",
+            "바탕색이 카드 아래에서 끊겨요",
+            "카드의 흰 배경이 사라져요"
           ],
-          "answer": 2,
-          "explain": "품절 카드의 `h2`에는 `text-gray-400 line-through`를 붙이고, 위쪽 품절 배지 `span`에는 `rounded-full bg-red-600 px-3 py-1 text-sm font-bold text-white`를 붙여요.",
-          "page": 29
+          "notes": [
+            "카드를 가운데 놓는 것은 `mx-auto`와 `max-w-sm`이에요.",
+            "",
+            "흰 배경은 카드에 붙인 `bg-white`가 칠해요. `main`과는 따로예요."
+          ],
+          "answer": 1,
+          "explain": "`min-h-screen`은 높이를 적어도 화면만큼으로 잡아요. 지우면 `main`이 내용만큼만 높아져서 그 아래는 하얗게 남아요.",
+          "page": 30
         },
         {
           "id": "m2",
-          "q": "84에서 메뉴 카드 세 장을 `App.tsx`에 완성한 뒤 다음 85에서 해결할 과제는 무엇인가요?",
+          "q": "품절이던 모카가 다시 들어왔어요. 품절 표시 `span`만 지웠더니 카드가 아직 흐리고 이름에 줄이 그어져 있어요. 무엇을 더 하나요?",
           "choices": [
-            "카드마다 세 번 반복되는 긴 `className`과 화면 조각을 컴포넌트로 나누기",
-            "CSS 파일을 다시 만들기",
-            "Node.js 버전을 18로 내리기"
+            "회색 이름과 `line-through`를 바꿔요",
+            "`hover:bg-amber-100`을 붙여요",
+            "`h2`의 `mt-3`을 지워요"
+          ],
+          "notes": [
+            "",
+            "마우스를 올렸을 때만 바뀌어요. 평소 카드는 그대로 흐려요.",
+            "이름 위의 여백만 줄어요. 색과 가운데 줄은 그대로예요."
           ],
           "answer": 0,
-          "explain": "메뉴판이 완성되었지만 카드 세 장에 같은 `className`이 세 번 반복돼요. 85에서 이를 컴포넌트로 나눠 정리해요.",
-          "page": 30
+          "explain": "`border-gray-200 bg-gray-100`을 `border-amber-200 bg-white shadow-md`로, `text-gray-400`을 호박색으로 바꾸고 `line-through`를 지워요.",
+          "page": 29
         }
       ]
     }

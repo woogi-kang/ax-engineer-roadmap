@@ -7,6 +7,8 @@ import { PageHead, SecHead } from "@/components/ui";
 import AxReportLab from "@/components/AxReportLab";
 import AxSupportLab from "@/components/AxSupportLab";
 import AxIntranetLab from "@/components/AxIntranetLab";
+import AxAgentLab from "@/components/AxAgentLab";
+import AxWorkflowLab from "@/components/AxWorkflowLab";
 import JsonLd from "@/components/JsonLd";
 import { projects, lessons, axNumber } from "@/lib/ax";
 import { getChapter } from "@/lib/content";
@@ -33,6 +35,8 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
 async function experiment(slug: string) {
   if (slug === "support") return <AxSupportLab />;
   if (slug === "intranet") return <AxIntranetLab />;
+  if (slug === "tools") return <AxAgentLab />;
+  if (slug === "approval") return <AxWorkflowLab />;
   const rows = (await readFile("public/ax/report/orders.csv", "utf8")).trim().split(/\r?\n/).slice(1).map(row => {
     const [date, order, status, amount] = row.split(",");
     return {date, order, status, amount: Number(amount)};
@@ -99,7 +103,7 @@ export default async function Project({params}: Props) {
             const c = getChapter(dir);
             return (
               <Link className="row" key={dir} href={`/chapters/${dir}/`}>
-                <span className="tx"><strong>{c.title}</strong><span>개발 기초 {c.no}강</span></span>
+                <span className="tx"><strong>{c.title}</strong><span>{c.label}</span></span>
                 <ChevronRight className="go" aria-hidden />
               </Link>
             );

@@ -1,12 +1,12 @@
-# 50 · 다중 선형 회귀와 ML 기초 정리
+# 머신러닝 기초 3강 · 다중 선형 회귀
 
-> 머신러닝 기초 수업 노트북(`03_ml.ipynb`)의 다중 회귀 부분을 한 챕터로 정리했어요. 학생 10명의 공부 시간, 수면 시간, 푼 문제 수로 점수를 예측해요. 수업에서는 seaborn 산점도와 상관계수 히트맵까지 그렸고, 이 챕터는 그 뒤 단계(세 열로 학습, 기울기 읽기, 예측, 채점)를 이어서 보여 줘요. 마지막 장에서 45부터 50까지 배운 머신러닝 기초를 한 장으로 묶어요.
+> 머신러닝 기초 수업 노트북(`03_ml.ipynb`)의 다중 회귀 부분을 한 챕터로 정리했어요. 학생 10명의 공부 시간, 수면 시간, 푼 문제 수로 점수를 예측해요. 수업에서는 seaborn 산점도와 상관계수 히트맵까지 그렸고, 이 챕터는 그 뒤 단계(세 열로 학습, 기울기 읽기, 예측, 채점)를 이어서 보여 줘요. 마지막 장에서 데이터 분석 1강부터 머신러닝 기초 3강까지 배운 내용을 한 장으로 묶어요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/50-multiple-regression/multiple-regression-slides.html) · [PDF 받기](https://axroadmap.com/decks/50-multiple-regression/multiple-regression-slides.pdf) | [49 · 경사 하강법 (조금씩 고쳐 가며 직선 찾기)](../49-gradient-descent) | [51 · 처음 보는 데이터로 채점하기 (나누기와 스케일링)](../51-train-test-split) |
+| [브라우저로 열기](https://axroadmap.com/decks/50-multiple-regression/multiple-regression-slides.html) · [PDF 받기](https://axroadmap.com/decks/50-multiple-regression/multiple-regression-slides.pdf) | [머신러닝 기초 2강 · 경사 하강법](../49-gradient-descent) | [머신러닝 기초 4강 · 학습·테스트 데이터 나누기와 스케일링](../51-train-test-split) |
 
 <!-- /curriculum:top -->
 
@@ -24,28 +24,28 @@
 
 | 할 일 | 챕터 |
 | --- | :---: |
-| VS Code 노트북과 커널 고르기 | 10 |
-| f-string 소수점 `:.2f`, `for` | 13 |
-| `if` `elif`로 고르기 | 17 |
-| `import 모듈 as 별명`, `from 모듈 import 이름` | 28 |
-| `ml-basics` 프로젝트, DataFrame, `sort_values`, `head` | 45 |
-| seaborn 설치, 한글 글꼴 셀 | 46 |
-| `fig, ax = plt.subplots()`, 산점도, 상관계수 | 47 |
-| `LinearRegression`, `fit`, `predict`, `coef_`, MAE, R² | 48 |
-| 경사 하강법으로 기울기 찾기 | 49 |
+| VS Code 노트북과 커널 고르기 | 터미널과 Git 11강 |
+| f-string 소수점 `:.2f`, `for` | 파이썬 프로그래밍 2강 |
+| `if` `elif`로 고르기 | 파이썬 프로그래밍 6강 |
+| `import 모듈 as 별명`, `from 모듈 import 이름` | 파이썬 프로그래밍 17강 |
+| `ml-basics` 프로젝트, DataFrame, `sort_values`, `head` | 데이터 분석 1강 |
+| seaborn 설치, 한글 글꼴 셀 | 데이터 분석 2강 |
+| `fig, ax = plt.subplots()`, 산점도, 상관계수 | 데이터 분석 3강 |
+| `LinearRegression`, `fit`, `predict`, `coef_`, MAE, R² | 1강 |
+| 경사 하강법으로 기울기 찾기 | 2강 |
 
 ## 구성
 
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
-| 들어가기 | 3~4 | 새 노트북 `multi.ipynb`, 불러오기와 글꼴 셀(마이너스 한 줄 더하기) |
-| 1 · 왜 필요한가 | 5~8 | 공부 열 하나로는 같은 점수, 입력 열 셋 그림, 열마다 붙는 기울기, 수업 주석의 낯선 말 |
-| 2 · 그래프로 먼저 보기 | 9~17 | 데이터, seaborn, `plt.subplots(1, 3)`, scatterplot 네 칸, 산점도 읽기, `df.corr()`, 히트맵, `vmin` `vmax`, 마이너스 깨짐 |
+| 들어가기 | 3~5 | 새 노트북 `multi.ipynb`, 불러오기와 글꼴 셀(마이너스 한 줄 더하기), 학생 10명 데이터 |
+| 1 · 왜 필요한가 | 6~9 | 공부 열 하나로는 같은 점수, 입력 열 셋 그림, 열마다 붙는 기울기, 수업 주석의 낯선 말 |
+| 2 · 그래프로 먼저 보기 | 10~17 | seaborn, `plt.subplots(1, 3)`, scatterplot 네 칸, 산점도 읽기, `df.corr()`, 히트맵, `vmin` `vmax`, 마이너스 깨짐 |
 | 3 · 세 열로 학습하기 | 18~23 | 대괄호 두 겹 X, `fit`과 `coef_`, 기울기 읽기, `predict` 계산, MAE와 R², 정답과 예측 점 그림 |
-| 4 · 한 열 모델과 비교 | 24~26 | 혼자 배운 기울기와 같이 배운 기울기, 수면 열을 넣었을 때, 48과 비교표 |
+| 4 · 한 열 모델과 비교 | 24~26 | 혼자 배운 기울기와 같이 배운 기울기, 수면 열과 난수 열을 더했을 때, 1강과 비교표 |
 | 5 · 오류와 함정 | 27~30 | `predict` 표의 열 순서와 빠진 열, 대괄호 한 겹 `KeyError`, `ax=`를 뺀 그래프, AppleGothic만 적은 글꼴 |
 | 6 · 실제 상황 | 31~32 | 다음 시험 계획 비교, 가장 크게 틀린 학생 찾기 |
-| 정리 | 33~35 | 막힐 때 보는 표, 머신러닝 기초 한 장 정리(45~50), 한 장으로 보는 코드 |
+| 정리 | 33~35 | 막힐 때 보는 표, 데이터 분석부터 머신러닝 기초까지 한 장 정리, 한 장으로 보는 코드 |
 
 3파트부터는 수업 노트북 다음 단계예요. 덱의 해당 장 오른쪽 위에 "수업 노트북 다음 단계" 표시가 있어요.
 
@@ -63,18 +63,19 @@ df (학생 10명)
                     점수 = 5.80 × 공부 + 2.68 × 수면 + 0.63 × 문제 + 17.66
 ```
 
-- 다중 선형 회귀는 48의 선형 회귀에서 입력 열만 늘린 거예요. `LinearRegression()`, `fit(X, y)`, `predict(표)` 세 줄은 그대로예요.
+- 다중 선형 회귀는 1강의 선형 회귀에서 입력 열만 늘린 거예요. `LinearRegression()`, `fit(X, y)`, `predict(표)` 세 줄은 그대로예요.
 - 기울기는 열마다 하나, 절편은 하나예요. `coef_`의 칸 순서는 X에 적은 열 순서예요.
 - 기울기 하나는 "나머지 열은 그대로 두고 그 열만 1 늘리면 오르는 점수"로 읽어요. 같이 넣은 열이 바뀌면 기울기도 바뀌어요(공부 혼자 8.90, 세 열에서는 5.80).
 - 상관계수는 두 열이 같이 오르내리는 정도예요(-1~1). 히트맵은 그 표를 색으로 칠한 그림이고, `vmin=-1, vmax=1`로 범위를 고정해야 0이 가운데 색이 돼요.
 - 열이 셋이면 직선 그림을 그릴 수 없어서 가로 정답, 세로 예측으로 점을 찍어 비교해요.
-- 학습에 쓴 10명으로 채점해서 점수(R² 0.99)가 실제보다 좋게 나와요. 처음 보는 학생으로 채점하는 방법은 다음에 배워요.
+- 학습에 쓴 10명으로 채점해서 점수(R² 0.99)가 실제보다 좋게 나와요. 처음 보는 학생으로 채점하는 방법은 4강에서 배워요.
+- 학습한 데이터의 R²는 열을 더하면 줄지 않아요. 뜻 없는 난수 열을 더해도 0.9383이 0.9449로 올라요(25쪽). 열이 쓸모 있는지는 4강처럼 처음 보는 데이터로 채점해야 알아요.
 
 ## 실습
 
 ### 1. 노트북 열기
 
-48의 `ml-basics` 폴더를 그대로 써요. seaborn(46)과 scikit-learn(48)이 이미 들어 있어서 새로 넣을 패키지는 없어요.
+1강의 `ml-basics` 폴더를 그대로 써요. seaborn(데이터 분석 2강)과 scikit-learn(1강)이 이미 들어 있어서 새로 넣을 패키지는 없어요.
 
 ```bash
 cd ml-basics
@@ -91,7 +92,7 @@ dependencies = [
 ]
 ```
 
-`dependencies`만 옮겼어요. 버전 숫자는 받은 날에 따라 달라요. seaborn이나 scikit-learn이 없으면 `uv add seaborn matplotlib`, `uv add scikit-learn`을 쳐요. VS Code에서 `multi.ipynb`를 만들고 커널은 `.venv`를 골라요(10).
+`dependencies`만 옮겼어요. 버전 숫자는 받은 날에 따라 달라요. seaborn이나 scikit-learn이 없으면 `uv add seaborn matplotlib`, `uv add scikit-learn`을 쳐요. VS Code에서 `multi.ipynb`를 만들고 커널은 `.venv`를 골라요(터미널과 Git 11강).
 
 ### 2. 불러오기와 글꼴
 
@@ -187,7 +188,7 @@ print("절편 b:", model.intercept_)
 
 ```
 기울기 w: [5.80222725 2.68100001 0.63219852]
-절편 b: 17.660208080206637
+절편 b: 17.660208080206644
 ```
 
 ### 5. 예측하고 채점하기
@@ -212,7 +213,19 @@ print(f"세 열 MAE {mean_absolute_error(y, y_pred):.2f} | R2 {r2_score(y, y_pre
 세 열 MAE 1.17 | R2 0.99
 ```
 
-같은 데이터로 공부 열 하나만 학습하면 MAE 4.26, R² 0.87이에요(슬라이드 22쪽).
+같은 데이터로 공부 열 하나만 학습한 모델과 견줘 봐요(슬라이드 22쪽).
+
+```python
+one = LinearRegression()
+one.fit(df[["study_hours"]], y)
+
+p1 = one.predict(df[["study_hours"]])
+print(f"공부 열 MAE {mean_absolute_error(y, p1):.2f} | R2 {r2_score(y, p1):.2f}")
+```
+
+```
+공부 열 MAE 4.26 | R2 0.87
+```
 
 ## 명령어 요약
 
@@ -238,7 +251,7 @@ print(f"세 열 MAE {mean_absolute_error(y, y_pred):.2f} | R2 {r2_score(y, y_pre
 | `KeyError: ('study_hours', 'sleep_hours')` | 열 둘을 대괄호 한 겹으로 골랐어요 | `df[["study_hours", "sleep_hours"]]` |
 | 그래프 셋이 오른쪽 칸 하나에 겹쳐요 | `scatterplot`에 `ax=`를 안 적었어요 | `ax=axes[0]`, `ax=axes[1]`, `ax=axes[2]` |
 | `UserWarning: Glyph 8722 (\N{MINUS SIGN}) missing from font(s) ...` | 한글 글꼴에 마이너스 기호가 없어요 | `plt.rcParams["axes.unicode_minus"] = False` |
-| `findfont: Font family 'AppleGothic' not found.` | Windows에서 Mac 글꼴을 골랐어요 | 46의 글꼴 셀(`platform.system()`)로 고르기 |
+| `findfont: Font family 'AppleGothic' not found.` | Windows에서 Mac 글꼴을 골랐어요 | 데이터 분석 2강의 글꼴 셀(`platform.system()`)로 고르기 |
 | 히트맵에서 0.00이 가장 어두운 색이에요 | `vmin`, `vmax`를 빼서 범위가 표 안의 값으로 정해졌어요 | `vmin=-1, vmax=1` |
 
 ## 강사용
@@ -246,12 +259,13 @@ print(f"세 열 MAE {mean_absolute_error(y, y_pred):.2f} | R2 {r2_score(y, y_pre
 <details>
 <summary>수업 코드와 다르게 보여 준 곳</summary>
 
-- 수업 노트북의 글꼴 셀은 AppleGothic 한 줄만 적고 Windows 줄을 주석으로 막아 뒀어요. Windows에서는 한글이 깨져서 46의 `platform.system()` 셀로 바꾸고, 원래 셀은 5파트 함정 장에 보여 줘요.
+- 수업 노트북의 글꼴 셀은 AppleGothic 한 줄만 적고 Windows 줄을 주석으로 막아 뒀어요. Windows에서는 한글이 깨져서 데이터 분석 2강의 `platform.system()` 셀로 바꾸고, 원래 셀은 5파트 함정 장에 보여 줘요.
 - 수업 노트북에 마이너스 경고(`Glyph 8722`)가 나와서 글꼴 셀에 `axes.unicode_minus` 줄을 더했어요.
 - 수업 셀은 `corr`만 만들었고, 표를 찍는 `corr.round(2)`는 보기 좋게 더했어요.
+- 1파트의 공부 열 모델이 `df`를 쓰기 때문에 데이터 셀을 1파트 앞(5쪽)에 뒀어요.
 - 수업은 히트맵까지였어요. 1파트의 공부 열 모델, 3파트부터의 학습, 기울기 읽기, 예측, 채점, 정답과 예측 그림, 4파트 비교, 6파트 실제 상황은 이해를 도우려고 더한 셀이에요. 덱에 "수업 노트북 다음 단계"로 표시했어요.
-- 모든 출력은 같은 커널에서 실제로 실행했어요. 그래프는 리눅스에서 만들어서 맑은 고딕 대신 나눔고딕으로 그렸어요.
-- 수업 주석의 독립변수, 종속변수, 가중치, 편향은 48에서 쓴 말(문제, 정답, 기울기, 절편)로 바꿔 읽게 했어요(8쪽).
+- 본문 셀은 쪽 순서대로 한 커널에서 실행하고 출력을 옮겼어요. 16~17쪽의 비교 그림과 5파트의 오류 화면은 새 커널에서 따로 실행했어요. 그래프는 리눅스에서 만들어서 맑은 고딕 대신 나눔고딕으로 그렸어요.
+- 수업 주석의 독립변수, 종속변수, 가중치, 편향은 1강에서 쓴 말(문제, 정답, 기울기, 절편)로 바꿔 읽게 했어요(9쪽).
 
 </details>
 
@@ -288,6 +302,6 @@ node ../tools/export.js slides multiple-regression-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 49 · 경사 하강법 (조금씩 고쳐 가며 직선 찾기)](../49-gradient-descent) · [커리큘럼](../README.md) · [다음: 51 · 처음 보는 데이터로 채점하기 (나누기와 스케일링) →](../51-train-test-split)
+[← 이전: 머신러닝 기초 2강 · 경사 하강법](../49-gradient-descent) · [커리큘럼](../README.md) · [다음: 머신러닝 기초 4강 · 학습·테스트 데이터 나누기와 스케일링 →](../51-train-test-split)
 
 <!-- /curriculum:nav -->

@@ -25,26 +25,27 @@ o = [sec("rule")] + head(P4, "어디에 둘지 두 가지만 물어봐요")
 QS = [("1", "이 값을 보는 컴포넌트가 어디어디인가요?", "그 컴포넌트들을 모두 그리는 가장 가까운 부모에 state를 둬요", APPC),
       ("2", "자식이 이 값을 바꾸고 싶나요?", "부모가 바꾸는 함수를 만들어 넘기고, 자식은 불러서 알리기만 해요", FN)]
 for k, (n, q, a_, c) in enumerate(QS):
-    y = 210 + k * 190
-    o.append(f'<div{rise(k + 1)} style="position:absolute;left:96px;top:{y}px;width:1728px;height:170px;display:flex;flex-direction:row;align-items:center;gap:36px;border-bottom:2px solid {LINE}">'
+    y = 200 + k * 170
+    o.append(f'<div{rise(k + 1)} style="position:absolute;left:96px;top:{y}px;width:1728px;height:150px;display:flex;flex-direction:row;align-items:center;gap:36px;border-bottom:2px solid {LINE}">'
              + p(f"width:84px;height:84px;flex:none;border-radius:50%;background:{c};color:#FFFFFF;font-size:44px;font-weight:900;line-height:84px;text-align:center", n)
              + '<div style="display:flex;flex-direction:column;gap:14px">' + p(f"font-size:38px;font-weight:700;color:{INK}", e(q)) + p(f"font-size:32px;color:{c};font-weight:700", e(a_)) + '</div></div>')
-# 88 vs 89
-TB = [("", "88", "89"), ("잔 수를 가진 곳", "MenuCard 네 장이 따로 (qty)", "App 한 곳 (cart)"),
+# 9강과 10강
+TB = [("", "9강", "10강"), ("잔 수를 가진 곳", "MenuCard 네 장이 따로 (qty)", "App 한 곳 (cart)"),
       ("모두 몇 잔인지", "아무도 몰라요", "cart.length로 바로 알아요"), ("카드가 하는 일", "setQty로 직접 바꿔요", "onAdd(id)로 알려요"),
+      ("검색해서 카드가 빠지면", "그 카드의 잔 수가 0으로 돌아가요", "잔 수가 그대로예요"),
       ("검색어를 가진 곳", "MenuList (keyword)", "MenuList 그대로")]
 rows_ = []
 for k, (a_, b_, c_) in enumerate(TB):
     hd = k == 0
-    rows_.append(f'<div style="height:{62 if hd else 70}px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
+    rows_.append(f'<div style="height:{62 if hd else 68}px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
                  + p(f"width:420px;font-size:26px;font-weight:700;color:{SUB}", e(a_))
                  + p(f"width:620px;font-size:28px;{'font-weight:700;' if hd else ''}color:{CARDC if hd else INK}", e(b_))
                  + p(f"flex:1;font-size:28px;{'font-weight:700;' if hd else ''}color:{APPC if hd else INK}", e(c_)) + '</div>')
-o.append(f'<div{STAGGER(3, 80)} style="position:absolute;left:96px;top:620px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-W("rule", o, "state를 어디에 둘지 헷갈리면 두 가지를 물어봐요. 첫째, 이 값을 보는 컴포넌트가 어디어디인가요? 하나뿐이면 88처럼 그 컴포넌트 안에 둬도 돼요. 여럿이면 그 컴포넌트들을 모두 그리는 가장 가까운 부모에 둬요. 둘째, 자식이 그 값을 바꾸고 싶나요? 그러면 부모가 바꾸는 함수를 만들어 props로 넘기고, 자식은 그 함수를 불러서 알리기만 해요. 아래 표는 88과 89를 나란히 놓은 거예요. 장바구니는 Header, 카드, Cart가 같이 보니 App으로 올려요. 검색어는 검색칸과 카드 목록만 보니 88처럼 MenuList에 그대로 둬요. 무조건 App에 올리는 게 아니라, 보는 컴포넌트들의 가장 가까운 부모에 둬요.")
+o.append(f'<div{STAGGER(3, 80)} style="position:absolute;left:96px;top:560px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
+W("rule", o, "state를 어디에 둘지 헷갈리면 두 가지를 물어봐요. 첫째, 이 값을 보는 컴포넌트가 어디어디인가요? 하나뿐이면 9강처럼 그 컴포넌트 안에 둬도 돼요. 여럿이면 그 컴포넌트들을 모두 그리는 가장 가까운 부모에 둬요. 둘째, 자식이 그 값을 바꾸고 싶나요? 그러면 부모가 바꾸는 함수를 만들어 props로 넘기고, 자식은 그 함수를 불러서 알리기만 해요. 아래 표는 9강과 10강을 나란히 놓은 거예요. 장바구니는 Header, 카드, Cart가 같이 보니 App으로 올려요. 9강에서는 검색해서 카드가 화면에서 빠지면 그 카드의 잔 수도 버려졌어요. 잔 수를 App으로 올리면 카드가 빠져도 남아요. 검색어는 검색칸과 카드 목록만 보니 9강처럼 MenuList에 그대로 둬요. 무조건 App에 올리는 게 아니라, 보는 컴포넌트들의 가장 가까운 부모에 둬요.")
 
-o = [sec("vs")] + head(P4, "75의 이벤트, 69의 콜백과 나란히 보면")
-VS = [("", "69 콜백", "75 이벤트 (DOM)", "89 함수 props"),
+o = [sec("vs")] + head(P4, "자바스크립트 9강의 이벤트, 자바스크립트 4강의 콜백과 나란히 보면")
+VS = [("", "자바스크립트 4강 콜백", "자바스크립트 9강 이벤트 (DOM)", "10강 함수 props"),
       ("함수를 넘기는 곳", "setTimeout(sayDone, 2000)", 'btn.addEventListener("click", addOne)', "<MenuList onAdd={handleAdd} />"),
       ("부르는 쪽", "2초가 지나면 Node가", "버튼을 누르면 브라우저가", "담기를 누르면 카드가"),
       ("넘길 때 괄호", "없어요", "없어요", "없어요"),
@@ -56,8 +57,8 @@ for k, r_ in enumerate(VS):
                       light(t) if ('(' in t or '<' in t) and not hd else e(t)) for j, (t, w_) in enumerate(zip(r_, (330, 380, 520, 498))))
     rows_.append(f'<div style="height:{70 if hd else 120}px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">' + cells + '</div>')
 o.append(f'<div{STAGGER(1, 80)} style="position:absolute;left:96px;top:210px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-o.append(tag(96, 900, "셋 다 '나중에 불러 줘'라며 함수를 건네요. 89는 부르는 쪽이 내가 만든 컴포넌트예요", INK, 2, 30, lead=False))
-W("vs", o, "오늘 배운 모양을 앞 챕터와 나란히 놓아 봐요. 69의 setTimeout은 2초 뒤에 부를 함수를 받았어요. 75의 addEventListener는 버튼을 누르면 부를 함수를 받았어요. 89의 MenuList와 MenuCard는 담기를 누르면 부를 함수를 onAdd로 받아요. 셋 모두 넘길 때는 괄호 없이 이름만 적어요. 다른 점은 부르는 쪽이에요. 69는 Node, 75는 브라우저가 불렀고, 89는 우리가 만든 MenuCard가 불러요. 75에서는 브라우저가 event 객체를 넣어 줬고, 89에서는 카드가 직접 메뉴 번호를 넣어 불러요.")
+o.append(tag(96, 900, "셋 다 '나중에 불러 줘'라며 함수를 건네요. 10강은 부르는 쪽이 내가 만든 컴포넌트예요", INK, 2, 30, lead=False))
+W("vs", o, "오늘 배운 모양을 앞 챕터와 나란히 놓아 봐요. 자바스크립트 4강의 setTimeout은 2초 뒤에 부를 함수를 받았어요. 자바스크립트 9강의 addEventListener는 버튼을 누르면 부를 함수를 받았어요. 10강의 MenuList와 MenuCard는 담기를 누르면 부를 함수를 onAdd로 받아요. 셋 모두 넘길 때는 괄호 없이 이름만 적어요. 다른 점은 부르는 쪽이에요. 자바스크립트 4강은 Node, 자바스크립트 9강은 브라우저가 불렀고, React 10강은 우리가 만든 MenuCard가 불러요. 자바스크립트 9강에서는 브라우저가 event 객체를 넣어 줬고, React 10강에서는 카드가 직접 메뉴 번호를 넣어 불러요.")
 
 # =====================================================================================================================
 # Part 5: errors
@@ -142,7 +143,7 @@ o.append(bx.html())
 for li in [l for l in dom("x_cart")["li"] if bx.vis(l["rect"])]:
     o.append(box(4, *bx.rect(li["rect"], 4), CARTC, 4, 10))
 o.append(sat_label(BX, 196 + bx.h + 12, "아메리카노 두 번, 모카, 녹차를 담은 뒤 (화면 아래쪽)", GRAY))
-W("xcart", o, "실제 가게처럼 무엇을 몇 잔 담았는지 목록으로 보여 줘요. Cart.tsx를 만들고 props로 items, onRemove, onClear를 받아요. items는 보여 줄 장바구니 배열이고, onRemove와 onClear는 빼기와 비우기를 눌렀을 때 App에 알릴 함수예요. App의 handleAdd도 조금 바꿨어요. 같은 메뉴가 이미 있으면 88에서 배운 map과 펼치기로 그 줄의 qty만 1 늘리고, 없으면 qty 1로 새 줄을 붙여요. 아메리카노를 두 번 담으니 아메리카노 곱하기 2 한 줄로 묶여요. 오른쪽은 화면을 아래로 내린 모습이에요." + SHOT + PRET + CLIP)
+W("xcart", o, "실제 가게처럼 무엇을 몇 잔 담았는지 목록으로 보여 줘요. Cart.tsx를 만들고 props로 items, onRemove, onClear를 받아요. items는 보여 줄 장바구니 배열이고, onRemove와 onClear는 빼기와 비우기를 눌렀을 때 App에 알릴 함수예요. App의 handleAdd도 조금 바꿨어요. 같은 메뉴가 이미 있으면 9강에서 배운 map과 펼치기로 그 줄의 qty만 1 늘리고, 없으면 qty 1로 새 줄을 붙여요. 아메리카노를 두 번 담으니 아메리카노 곱하기 2 한 줄로 묶여요. 오른쪽은 화면을 아래로 내린 모습이에요." + SHOT + PRET + CLIP)
 
 o = [sec("xremove")] + head(P6, "빼기와 비우기도 Cart는 알리기만 하고 App이 바꿔요")
 erm = ed("x_cart", a=25, b=32, top=196, w=1060, fs=24)
@@ -162,10 +163,10 @@ bB = Browser(0, 0, CW, "x_cart_rm", h_css=HC, y0=1052)
 o.append(compare("cmp-rm", 1224, 196, CW, bA.h, bA.html(), bB.html(), 50))
 o.append(sat_label(1224, 196 + bA.h + 14, "← 모카 빼기 전 | 뺀 뒤 →", GRAY, rise(4)))
 o.append(tag(96, 950, "Cart에는 setCart가 없어요. 바꾸는 코드는 모두 App에 있어요", INK, 5, 30, lead=False))
-W("xremove", o, "빼기와 비우기도 같은 방법이에요. App에 handleRemove와 handleClear를 만들어요. handleRemove는 70의 filter로 그 번호가 아닌 줄만 남긴 새 배열을 만들고, handleClear는 빈 배열을 넣어요. Cart의 빼기 버튼은 () => onRemove(c.id)로 자기 줄의 번호를 들고 불러요. 카드의 담기와 똑같은 모양이에요. 오른쪽 막대를 끌어 모카를 빼기 전과 뺀 뒤를 비교해 봐요. 모카 줄이 사라지고 합계도 함께 줄었어요. 합계는 Cart가 받은 items로 계산하니 따로 고칠 곳이 없어요." + SHOT + PRET + CLIP)
+W("xremove", o, "빼기와 비우기도 같은 방법이에요. App에 handleRemove와 handleClear를 만들어요. handleRemove는 자바스크립트 5강의 filter로 그 번호가 아닌 줄만 남긴 새 배열을 만들고, handleClear는 빈 배열을 넣어요. Cart의 빼기 버튼은 () => onRemove(c.id)로 자기 줄의 번호를 들고 불러요. 카드의 담기와 똑같은 모양이에요. 오른쪽 막대를 끌어 모카를 빼기 전과 뺀 뒤를 비교해 봐요. 모카 줄이 사라지고 합계도 함께 줄었어요. 합계는 Cart가 받은 items로 계산하니 따로 고칠 곳이 없어요." + SHOT + PRET + CLIP)
 
 # the whole mini cafe
-o = [sec("xapp")] + head(P6, "86~89를 모아 작은 카페 앱을 완성해요")
+o = [sec("xapp")] + head(P6, "7~10강을 모아 작은 카페 앱을 완성해요")
 o.append(nbox(400, 190, 600, 120, "App", APPC, "cart", 1, fs=36))
 def kid(x, y, w, h, nm, vals, fns, c, od, dl=0):
     return (f'<div{rise(od)}{DELAY(dl)} style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:4px solid {c};padding:14px 18px;display:flex;flex-direction:column;gap:8px">'
@@ -181,12 +182,14 @@ for k, (nm, vals, fns, x, w_, c) in enumerate(ROW2):
 for k, (nm, vals, fns, x, w_, c) in enumerate([("SearchBox", "keyword", "onSearch", 230, 320, TEAL), ("MenuCard", "id · name · price", "onAdd", 590, 340, CARDC)]):
     o.append(SVX.format(a=fade(3) + DELAY(k * 90), d=f"M566,{R2 + 140} L{x + w_ / 2},{R3}"))
     o.append(kid(x, R3, w_, 140, nm, vals, fns, c, 3, k * 90))
-o.append(p(f"position:absolute;left:96px;top:740px;width:1226px;font-size:26px;line-height:1.5;color:{SUB}", '<span style="color:#0F7C86;font-weight:700">↓ 값</span>은 86의 props로 내려가고, <span style="color:#B26A00;font-weight:700">↑ 함수</span>는 불려서 부모의 state를 바꿔요. 메뉴는 87의 map과 filter로, state는 88의 useState로 만들었어요.', fade(4)))
+o.append(p(f"position:absolute;left:96px;top:740px;width:1226px;font-size:26px;line-height:1.5;color:{SUB}", '<span style="color:#0F7C86;font-weight:700">↓ 값</span>은 7강의 props로 내려가고, <span style="color:#B26A00;font-weight:700">↑ 함수</span>는 불려서 부모의 state를 바꿔요. 메뉴는 8강의 map과 filter로, state는 9강의 useState로 만들었어요.', fade(4)))
 ex_ = ed("x_app", "components/MenuList.tsx", a=19, b=20, top=840, w=1226, fs=22)
 ex_.attrs = rise(5)
 o.append(ex_.html())
 o.append(tag(96, ex_.top + ex_.h + 20, "onSearch={setKeyword}: setKeyword도 함수라 그대로 넘겨요", FN, 5, 26, lead=False))
-W("xapp", o, "86부터 오늘까지 배운 것을 모아 작은 카페 앱을 만들었어요. App은 장바구니 cart를 갖고, Header에는 모두 몇 잔인지 count를, MenuList에는 onAdd를, Cart에는 items와 onRemove, onClear를 넘겨요. 검색어 keyword는 88처럼 MenuList가 가져요. 이번에는 검색칸을 SearchBox 컴포넌트로 떼어 냈어요. SearchBox는 검색어를 받고, 글자를 칠 때마다 onSearch를 불러요. 여기에는 setKeyword를 그대로 넘겼어요. set 함수도 함수라서 handle 함수를 따로 만들지 않아도 돼요. 같은 방법이 App과 MenuList 두 곳에서 쓰였어요. 부모는 달라도 모양은 같아요. 값은 아래로 내려가고, 바꾸고 싶은 일은 함수를 불러 위로 올려요. 오른쪽은 담기를 세 번 누르고 '라'를 검색한 화면이에요. 장바구니는 그대로 남아 있어요. 전체 코드는 챕터 README에 있어요." + SHOT + PRET)
+bxa = Browser(1370, 190, 454, "x_app", h_css=800, attrs=rise(4))
+o.append(bxa.html())
+W("xapp", o, "7강부터 오늘까지 배운 것을 모아 작은 카페 앱을 만들었어요. App은 장바구니 cart를 갖고, Header에는 모두 몇 잔인지 count를, MenuList에는 onAdd를, Cart에는 items와 onRemove, onClear를 넘겨요. 검색어 keyword는 9강처럼 MenuList가 가져요. 이번에는 검색칸을 SearchBox 컴포넌트로 떼어 냈어요. SearchBox는 검색어를 받고, 글자를 칠 때마다 onSearch를 불러요. 여기에는 setKeyword를 그대로 넘겼어요. set 함수도 함수라서 handle 함수를 따로 만들지 않아도 돼요. 같은 방법이 App과 MenuList 두 곳에서 쓰였어요. 부모는 달라도 모양은 같아요. 값은 아래로 내려가고, 바꾸고 싶은 일은 함수를 불러 위로 올려요. 오른쪽은 담기를 세 번 누르고 '라'를 검색한 화면이에요. 장바구니는 그대로 남아 있어요. 전체 코드는 챕터 README에 있어요." + SHOT + PRET)
 
 # =====================================================================================================================
 # wrap-up
@@ -223,9 +226,9 @@ for k, (when, what, code_, c) in enumerate(RCP):
                  + p(f"flex:1;font-family:{MONO};font-size:24px;color:{SUB};white-space:pre", light(code_)) + '</div>')
 o.append(f'<div{STAGGER(1, 70)} style="position:absolute;left:96px;top:200px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
 o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:760px;width:1728px;height:160px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:28px;padding:0 36px">'
-         + p(f"font-size:28px;font-weight:700;color:{RC};white-space:nowrap", "86~89 한 줄로")
-         + p(f"font-size:28px;line-height:1.45;color:{INK}", "props로 값을 넘기고(86), map으로 여러 장 그리고(87), useState로 바뀌는 값을 두고(88), 함수를 넘겨 자식이 부모의 값을 바꾸게 해요(89).") + '</div>')
-W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 여러 컴포넌트가 같은 값을 보면 가장 가까운 부모에 state를 둬요. 자식이 그 값을 바꾸고 싶으면 부모가 바꾸는 함수를 props로 넘겨요. 사이에 MenuList 같은 컴포넌트가 있으면 받은 함수를 그대로 한 번 더 넘겨요. 자식은 타입에 함수 모양을 적고, 버튼에 붙여서 불러요. 값 없이 알릴 때는 이름만 붙이고, 번호를 들고 알릴 때는 화살표 함수로 감싸요. 86부터 89까지를 한 줄로 이으면 아래 칸과 같아요. 서버에서 메뉴를 받아 오는 일은 아직 배우지 않았어요. 수업에서 배우면 이 카페 앱에 이어서 붙여요.")
+         + p(f"font-size:28px;font-weight:700;color:{RC};white-space:nowrap", "7~10강 한 줄로")
+         + p(f"font-size:28px;line-height:1.45;color:{INK}", "props로 값을 넘기고(7강), map으로 여러 장 그리고(8강), useState로 바뀌는 값을 두고(9강), 함수를 넘겨 자식이 부모의 값을 바꾸게 해요(10강).") + '</div>')
+W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 여러 컴포넌트가 같은 값을 보면 가장 가까운 부모에 state를 둬요. 자식이 그 값을 바꾸고 싶으면 부모가 바꾸는 함수를 props로 넘겨요. 사이에 MenuList 같은 컴포넌트가 있으면 받은 함수를 그대로 한 번 더 넘겨요. 자식은 타입에 함수 모양을 적고, 버튼에 붙여서 불러요. 값 없이 알릴 때는 이름만 붙이고, 번호를 들고 알릴 때는 화살표 함수로 감싸요. 7강부터 10강까지를 한 줄로 이으면 아래 칸과 같아요. 서버에서 메뉴를 받아 오는 일은 13강에서 이 카페 앱에 이어서 붙여요.")
 
 o = [sec("cheatsheet", bg="#FFFFFF")] + head("한 장 요약", "부모 함수를 자식에서 부를 때 쓰는 줄")
 CA = [("부모: state", "const [cart, setCart] = useState<Menu[]>([]);"), ("부모: 바꾸는 함수", "function handleAdd(id: number) {\n  setCart([...cart, menu]);\n}"),
@@ -281,7 +284,7 @@ for i, (ic, c, h, a_, b_) in enumerate(PARTS):
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page.get("trouble", 0)}–{page.get("cheatsheet", 0)}쪽은 막힐 때, 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + "\n<aside>" + e("1파트는 카드마다 따로 센 잔 수를 머리말에서 합치려다 막히는 장면에서 시작해서, 숫자를 App으로 올리고 MenuList를 거쳐 카드까지 함수를 넘기는 가장 작은 예제를 만들어요. 2파트는 함수 타입 읽기, 괄호 없이 넘기기, 괄호를 붙이면 생기는 일, 이름 약속이에요. 3파트는 메뉴 번호를 들고 부르는 법과 한 번 누를 때의 순서, 장바구니 배열이에요. 4파트는 state를 어디에 둘지 정하는 기준과 앞 챕터 비교, 5파트는 자주 나는 오류, 6파트는 장바구니 목록과 작은 카페 앱 완성이에요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-08T04:00:00Z"}, "lists": "js", "title": "React 10: 부모 함수를 자식에서 부르기", "order": ORDER, "sections": SECTIONS,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-08T04:00:00Z"}, "lists": "js", "title": "함수를 props로 전달하기", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

@@ -1,7 +1,9 @@
 """Runs every command the 80 deck shows, in a real terminal, and saves what it printed to out/NAME.txt.
-nvm v0.41.0 lives in /Users/haneul/.nvm (a clone of github.com/nvm-sh/nvm at that tag, the same files the
+nvm lives in /Users/haneul/.nvm (a clone of github.com/nvm-sh/nvm at a release tag, the same files the
 install script puts there). Each step is a fresh `bash` with nvm loaded, the way a new terminal tab is after
 the install script added its lines to ~/.zshrc. Practice folder: /Users/haneul/npm-practice.
+The deck was captured with nvm v0.41.0; the `nvmv` step was rerun with v0.42.0 (2026-12-19, `python3 tools/demo.py nvmv`)
+after checking that every other nvm command in the deck prints the same lines on both versions.
 Usage (chapter folder): python3 tools/demo.py [name]"""
 import json, os, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -77,9 +79,10 @@ MAIN = ('const dayjs = require("dayjs");\n\nconst today = dayjs("2026-12-07");\n
 for f in (P + "/main.js", OUT + "/main.js"):
     open(f, "w").write(MAIN)
 step("run-main", "node main.js", P, node="26")
-pk = json.load(open(P + "/package.json"))
-pk["scripts"] = {"start": "node main.js", "test": pk["scripts"]["test"]}
-open(P + "/package.json", "w").write(json.dumps(pk, indent=2, ensure_ascii=False) + "\n")
+if not only:  # a single-step rerun skips the file edits between steps
+    pk = json.load(open(P + "/package.json"))
+    pk["scripts"] = {"start": "node main.js", "test": pk["scripts"]["test"]}
+    open(P + "/package.json", "w").write(json.dumps(pk, indent=2, ensure_ascii=False) + "\n")
 step("cat-pkg2", "cat package.json", P, nvm=False)
 step("npm-start", "npm start", P, node="26")
 step("npm-run-start", "npm run start", P, node="26")
@@ -95,12 +98,13 @@ step("nodev", "npm run dev", P, node="26")
 step("typo", "npm install dayjss", P, node="26")
 # real cases: a friend's project, then Vite on 26
 F = H + "/friend-cafe"
-os.makedirs(F, exist_ok=True)
-for f in ("package.json", "package-lock.json", "main.js"):
-    shutil.copy(P + "/" + f, F + "/" + f)
-open(F + "/.nvmrc", "w").write("26\n")
-pf = json.load(open(F + "/package.json")); pf["name"] = "friend-cafe"; open(F + "/package.json", "w").write(json.dumps(pf, indent=2, ensure_ascii=False) + "\n")
-open(F + "/.gitignore", "w").write("node_modules\n")
+if not only:
+    os.makedirs(F, exist_ok=True)
+    for f in ("package.json", "package-lock.json", "main.js"):
+        shutil.copy(P + "/" + f, F + "/" + f)
+    open(F + "/.nvmrc", "w").write("26\n")
+    pf = json.load(open(F + "/package.json")); pf["name"] = "friend-cafe"; open(F + "/package.json", "w").write(json.dumps(pf, indent=2, ensure_ascii=False) + "\n")
+    open(F + "/.gitignore", "w").write("node_modules\n")
 step("friend-ls", "ls -a", F, nvm=False)
 step("friend-use", "nvm use", F, node="22")
 step("friend-install", "npm install", F, node="26")

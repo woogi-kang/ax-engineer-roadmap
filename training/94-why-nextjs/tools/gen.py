@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "Next.js 1: 왜 Next.js인가" (94) and slides/deck.json.
+"""Generates every slide of the deck "Next.js 소개" (Next.js 1강) and slides/deck.json.
 
 Story: 80-93 built the cafe menu app with Vite + React (~/my-cafe). Part 1 opens that app the way 54 and 82 taught:
 Ctrl+U shows an empty <div id="root"></div>; with JavaScript off the page is white; on a slow phone the menu waits for the

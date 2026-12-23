@@ -4,32 +4,6 @@
  "source": "07-git-restore-stash 덱의 터미널 화면(챕터 도구로 실제 실행한 출력)",
  "cells": [
   {
-   "id": "cover-1",
-   "page": 1,
-   "title": "커밋 전 변경 취소하기와 잠깐 보관하기",
-   "part": "들어가기",
-   "steps": [
-    {
-     "cmd": "git restore login.md",
-     "out": [
-      "  고친 걸 버려요"
-     ]
-    },
-    {
-     "cmd": "git stash",
-     "out": [
-      "  서랍에 넣어요"
-     ]
-    },
-    {
-     "cmd": "git stash pop",
-     "out": [
-      "  서랍에서 꺼내요"
-     ]
-    }
-   ]
-  },
-  {
    "id": "r1-1",
    "page": 5,
    "title": "실수로 login.md를 덮어썼어요",
@@ -78,7 +52,7 @@
   {
    "id": "r3-1",
    "page": 7,
-   "title": "git restore로 마지막 커밋 모습으로 돌려요",
+   "title": "git restore로 ② 대기실 모습으로 돌려요",
    "part": "1. git restore",
    "steps": [
     {
@@ -192,6 +166,49 @@
    ]
   },
   {
+   "id": "s3-2",
+   "page": 11,
+   "title": "add까지 한 줄은 --staged부터 쳐요",
+   "part": "2. git restore --staged",
+   "steps": [
+    {
+     "cmd": "git add login.md",
+     "out": []
+    },
+    {
+     "cmd": "git restore login.md",
+     "out": []
+    },
+    {
+     "cmd": "cat login.md",
+     "out": [
+      "# 로그인",
+      "아이디",
+      "비밀번호",
+      "로그인 버튼",
+      "아이디 저장"
+     ]
+    },
+    {
+     "cmd": "git restore --staged login.md",
+     "out": []
+    },
+    {
+     "cmd": "git restore login.md",
+     "out": []
+    },
+    {
+     "cmd": "cat login.md",
+     "out": [
+      "# 로그인",
+      "아이디",
+      "비밀번호",
+      "로그인 버튼"
+     ]
+    }
+   ]
+  },
+  {
    "id": "st0-1",
    "page": 12,
    "title": "고치던 중에 pull하면 Git이 멈춰요",
@@ -251,7 +268,9 @@
    "steps": [
     {
      "cmd": "git stash",
-     "out": []
+     "out": [
+      "Saved working directory and index state WIP on main: dd746b3 feat: 비밀번호 재설정에 이메일 안내 추가"
+     ]
     },
     {
      "cmd": "git stash list",
@@ -325,7 +344,7 @@
   {
    "id": "pop-r-1",
    "page": 20,
-   "title": "03처럼 풀고, 서랍을 비워요",
+   "title": "4강처럼 풀고, 서랍을 비워요",
    "part": "5. 막힐 때",
    "steps": [
     {

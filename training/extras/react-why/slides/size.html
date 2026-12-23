@@ -1,0 +1,17 @@
+<section id="size" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#087EA4">6. 대신 치르는 비용</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">비용 1 · 내려받을 코드가 늘고, 빌드 도구가 필요해요</h2>
+<p style="position:absolute;left:96px;top:254px;width:400px;font-size:30px;font-weight:700;color:#B26A00">직접 고친 장바구니</p>
+<p style="position:absolute;left:96px;top:302px;width:400px;font-size:22px;color:#4A5262">main.js 한 파일</p>
+<div data-build-in="rise order 1" style="position:absolute;left:520px;top:250px;width:6px;height:64px;border-radius:0 10px 10px 0;background:#B26A00"></div>
+<p data-build-in="rise order 1" style="position:absolute;left:546px;top:260px;font-size:30px;font-weight:700;color:#B26A00;white-space:nowrap">887 바이트</p>
+<p data-build-in="rise order 1" style="position:absolute;left:520px;top:330px;font-size:24px;color:#4A5262;white-space:nowrap">압축해서 보내면 454 바이트</p>
+<p style="position:absolute;left:96px;top:484px;width:400px;font-size:30px;font-weight:700;color:#2459C9">React 장바구니</p>
+<p style="position:absolute;left:96px;top:532px;width:400px;font-size:22px;color:#4A5262">빌드한 JS 한 파일 (React 포함)</p>
+<div data-build-in="rise order 2" style="position:absolute;left:520px;top:480px;width:1200px;height:64px;border-radius:0 10px 10px 0;background:#2459C9"></div>
+<p data-build-in="rise order 2" style="position:absolute;left:544px;top:490px;font-size:30px;font-weight:700;color:#FFFFFF;white-space:nowrap">219,832 바이트</p>
+<p data-build-in="rise order 2" style="position:absolute;left:520px;top:560px;font-size:24px;color:#4A5262;white-space:nowrap">압축해서 보내면 68,036 바이트</p>
+<p data-build-in="rise order 3" style="position:absolute;left:96px;top:740px;width:1728px;font-size:32px;font-weight:700;line-height:1.45;color:#1D2330">같은 장바구니인데 React 쪽은 약 <span style="color:#5A3BB8">247배</span>예요. 버튼이 몇 개뿐이어도 React 자체가 같이 실려 가요</p>
+<p data-build-in="rise order 4" style="position:absolute;left:96px;top:830px;width:1728px;font-size:26px;line-height:1.5;color:#4A5262">.tsx와 JSX는 브라우저가 못 읽어서 Vite 같은 빌드 도구로 바꿔야 해요 (React 2강, 3강)</p>
+<aside>React가 공짜는 아니에요. 첫째 비용은 내려받을 코드예요. 1파트의 직접 고친 장바구니는 main.js 한 파일이 887바이트예요. 똑같이 동작하는 React 장바구니를 Vite로 빌드하면 JS 파일이 21만 바이트가 넘어요. React와 ReactDOM이 같이 실려 가기 때문이에요. 서버가 압축해서 보내면 6만 8천 바이트쯤이지만, 그래도 직접 고친 쪽의 백 배가 넘어요. 그리고 tsx와 JSX는 브라우저가 바로 못 읽어서 React 2강과 3강에서 본 Vite 같은 빌드 도구가 꼭 있어야 해요. 숫자는 이 덱을 만들 때 두 파일을 실제로 재서 옮겼어요(React 19.3.1, Vite 8.4, gzip 9단계).</aside>
+</section>

@@ -1,0 +1,17 @@
+{
+  "name": "cancel_order",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "order_id": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "order_id"
+    ]
+  },
+  "annotations": {
+    "destructiveHint": true
+  }
+}

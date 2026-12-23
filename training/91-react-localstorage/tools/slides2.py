@@ -13,13 +13,13 @@ es = ed("save_only", "App.tsx", a=7, b=13, top=200, w=1080, fs=30)
 o.append(es.html())
 i_e = es.find("useEffect(() => {")
 o.append(es.tint(1, i_e, 3, EFF, 0.24))
-o.append(dtag(es, i_e, "88의 effect를 하나 더해요", EFF, 1, 24))
+o.append(dtag(es, i_e, "9강의 effect를 하나 더해요", EFF, 1, 24))
 i_s = es.find("localStorage.setItem")
 o.append(es.boxw(2, i_s, "JSON.stringify(cart)", DRAWER))
 i_d = es.find("[cart]")
 o.append(es.boxw(3, i_d, "[cart]", MEM))
 o.append(dtag(es, i_d, "cart가 바뀔 때만", MEM, 3, 24))
-o.append(tag(96, es.top + es.h + 40, "JSON.stringify(cart): 배열을 글자로 바꿔서 넣어요 (72)", DRAWER, 2, 28, lead=False))
+o.append(tag(96, es.top + es.h + 40, "JSON.stringify(cart): 배열을 글자로 바꿔서 넣어요 (자바스크립트 7강)", DRAWER, 2, 28, lead=False))
 SY0 = 300
 bsv = Browser(1264, 200, 560, "save_added", h_css=700, y0=SY0)
 o.append(bsv.html())
@@ -81,7 +81,7 @@ o.append(keycap(1250, 200 + bl.h + 36, "F5", 4, 28))
 o.append(sat_label(1350, 200 + bl.h + 50, "3잔을 담고 새로고침", GRAY, fade(4), 24))
 o.append(drawer(1250, 200 + bl.h + 130, 574, [("cart", "[]")], 5, 28))
 o.append(tag(1250, 200 + bl.h + 340, "또 0잔, 서랍도 [] 예요", RED, 5, 32, lead=False))
-o.append(why("처음 한 번 꺼내려고 대괄호를 비웠는데(88)도 비었어요. 다음 장에서 한 줄씩 따라가요.", 6))
+o.append(why("처음 한 번 꺼내려고 대괄호를 비웠는데(9강)도 비었어요. 다음 장에서 한 줄씩 따라가요.", 6))
 W("loadfx", o, "수업에서 한 방식대로 불러오기를 effect로 만들어 봐요. 대괄호가 빈 effect 안에서 getItem으로 꺼내고, 값이 있으면 JSON.parse로 되돌려 setCart에 넣어요. 저장 effect는 그 아래에 그대로 둬요. 코드는 맞아 보여요. 그런데 3잔을 담고 새로고침하면 또 0잔이고, 서랍의 값도 빈 배열이에요. 개발 서버에서 실제로 일어난 결과예요. 왜 그런지 다음 장에서 한 줄씩 따라가요." + PRET + SHOT + APPT)
 
 # ---------- why it fails: run the two effects line by line ----------
@@ -110,14 +110,14 @@ LOGS = [c for c in SH["le_log"]["console"]]
 k_r = max(i for i, c in enumerate(LOGS) if c["type"] == "reload")
 after_ = [c["text"] for c in LOGS[k_r + 1:] if c["type"] == "log"][:4]
 cy0 = 200 + eo.h + 40
-o.append(sat_label(96, cy0 - 4, "같은 코드에 console.log를 넣고 새로고침했을 때 실제로 찍힌 줄", GRAY, fade(1), 22))
+o.append(sat_label(96, cy0 - 4, "같은 코드에 console.log를 넣고 새로고침했을 때 찍힌 앞의 네 줄", GRAY, fade(1), 22))
 for j, (t_, k_) in enumerate(zip(after_, [1, 3, 5, 7])):
     c_ = RED if j else EFF
     o.append(f'<div{rise(k_)} style="position:absolute;left:96px;top:{cy0 + 36 + j * 48}px;width:980px;height:42px;box-sizing:border-box;border-left:6px solid {c_};background:#FFFFFF;padding:0 16px;display:flex;align-items:center">'
              + p(f"font-family:{MONO};font-size:21px;color:{INK};white-space:nowrap;overflow:hidden", e(t_)) + '</div>')
 o.append(tag(RX, 660, "두 번째로 꺼낼 때는 이미 [] 예요", RED, 7, 30, lead=False))
 o.append(p(f"position:absolute;left:{RX}px;top:716px;width:694px;font-size:28px;line-height:1.5;color:{INK};word-break:keep-all", "setCart는 다음 그림을 예약할 뿐이라, 같은 순간의 저장 effect는 아직 [] 를 봐요.", fade(8)))
-W("order", o, "개발 서버에서 일어난 일을 한 줄씩 따라가요. 첫 번째 실행에서 불러오기 effect가 서랍에서 3잔이 든 글자를 꺼내요. setCart로 3잔을 넣지만, 이건 다음 그림을 예약하는 것이라 지금 cart는 아직 빈 배열이에요. 이어서 같은 순간에 저장 effect가 실행되고, 지금 cart인 빈 배열을 서랍에 넣어요. 3잔이 덮어써졌어요. 그다음 StrictMode가 effect를 한 번 더 실행해요. 이번에 꺼낸 값은 방금 덮어쓴 빈 배열이에요. 그래서 3잔이 돌아오지 않아요. 왼쪽 아래는 같은 코드에 console.log를 넣고 새로고침했을 때 실제로 찍힌 줄이에요. 첫 줄은 3잔 글자를 읽었고, 그 뒤로는 모두 빈 배열이에요." + PRET + CONS)
+W("order", o, "개발 서버에서 일어난 일을 한 줄씩 따라가요. 첫 번째 실행에서 불러오기 effect가 서랍에서 3잔이 든 글자를 꺼내요. setCart로 3잔을 넣지만, 이건 다음 그림을 예약하는 것이라 지금 cart는 아직 빈 배열이에요. 이어서 같은 순간에 저장 effect가 실행되고, 지금 cart인 빈 배열을 서랍에 넣어요. 3잔이 덮어써졌어요. 그다음 StrictMode가 effect를 한 번 더 실행해요. 이번에 꺼낸 값은 방금 덮어쓴 빈 배열이에요. 그래서 3잔이 돌아오지 않아요. 왼쪽 아래는 같은 코드에 console.log를 넣고 새로고침했을 때 실제로 찍힌 줄 가운데 앞의 네 줄이에요. 첫 줄은 3잔 글자를 읽었고, 그 뒤로는 모두 빈 배열이에요." + PRET + CONS)
 
 # ---------- lazy initial ----------
 o = [sec("lazy")] + head(P4, "처음 값 자리에서 서랍을 읽어요")
@@ -151,7 +151,7 @@ for k, (t_, c_) in enumerate(fl3):
         o.append(arrow(fx + w_ + 8, FY3 + 28, fx + w_ + 44, FY3 + 28, GRAY, 6, 4, 12))
     fx += w_ + 56
 o.append(why("처음 값을 서랍에서 바로 정하면, 저장 effect보다 먼저 읽게 돼서 순서 문제가 없어요.", 7))
-W("lazy", o, "고치는 방법은 처음 값 자리에서 서랍을 읽는 거예요. useState에 값 대신 함수를 줄 수 있어요. 그러면 처음 그릴 때 그 함수를 한 번만 불러서, 돌려준 값을 처음 값으로 써요. 함수 안에서 getItem으로 꺼내고, 있으면 JSON.parse로 되돌리고, 없으면 빈 배열을 돌려줘요. 이러면 첫 그림부터 cart가 3잔이에요. 저장 effect가 처음 실행될 때도 3잔을 넣으니까 덮어써도 같은 값이에요. 69와 71에서 본 것처럼 함수를 값으로 넘기는 모양이에요." + PRET)
+W("lazy", o, "고치는 방법은 처음 값 자리에서 서랍을 읽는 거예요. useState에 값 대신 함수를 줄 수 있어요. 그러면 처음 그릴 때 그 함수를 한 번만 불러서, 돌려준 값을 처음 값으로 써요. 함수 안에서 getItem으로 꺼내고, 있으면 JSON.parse로 되돌리고, 없으면 빈 배열을 돌려줘요. 이러면 첫 그림부터 cart가 3잔이에요. 저장 effect가 처음 실행될 때도 3잔을 넣으니까 덮어써도 같은 값이에요. 자바스크립트 4강과 6강에서 본 것처럼 함수를 값으로 넘기는 모양이에요." + PRET)
 
 # ---------- lazy result: compare ----------
 o = [sec("lazyok")] + head(P4, "F5를 눌러도 3잔이 그대로예요")
@@ -246,7 +246,7 @@ o.append(p(f"position:absolute;left:820px;top:{FXY + 124}px;width:1000px;font-si
 W("ebroken", o, "앞에서 stringify 없이 저장했던 값이 서랍에 남아 있다고 해 볼게요. 이 값을 불러오는 코드가 JSON.parse를 부르면 object Object는 올바른 JSON이 아니라는 SyntaxError가 나요. 화면은 하얗게 비어요. 무서운 건 코드를 고쳐도 서랍에 옛 값이 그대로 남아서 계속 멈춘다는 거예요. 이럴 때는 F12 Application 탭에서 값을 지우거나, 값이 깨져 있어도 앱이 멈추지 않게 try catch로 막아 줘요. 바로 다음 장이에요." + CONS + APPT + SHOT)
 
 # e_try
-o = [sec("etry")] + head(P5, "깨진 값은 try / catch로 막아요 (76)")
+o = [sec("etry")] + head(P5, "깨진 값은 try / catch로 막아요 (자바스크립트 10강)")
 a_, b_ = rng("e_try", "App.tsx", "const [cart, setCart]", "});")
 et = ed("e_try", "App.tsx", a=a_, b=b_, top=200, w=1130, fs=26)
 o.append(et.html())
@@ -265,7 +265,7 @@ o.append(tag(96, et.top + et.h + 50, "서랍이 깨져 있어도 앱이 열리�
 o.append(drawer(96, et.top + et.h + 110, 1130, [("cart", "[]")], 4, 26, tid="et-dr", ids={0: "et-val"}, starts={0: "[object Object]"}))
 o.append(text(5, "et-val", "[]"))
 o.append(why("서랍은 브라우저 안이라 손님이 직접 고칠 수도 있어요. 읽는 쪽이 늘 깨졌을 때를 대비해요.", 6))
-W("etry", o, "76에서 배운 try catch를 그대로 가져와요. 서랍에서 읽고 parse하는 줄을 try로 감싸요. 값이 깨져서 오류가 나면 catch로 가서 빈 배열을 돌려줘요. 그러면 깨진 값이 있어도 앱이 열려요. 열린 뒤에는 저장 effect가 빈 배열을 새로 저장하면서 깨진 값이 저절로 고쳐져요. 서랍은 브라우저 안에 있어서 손님이 개발자 도구로 직접 고칠 수도 있어요. 그래서 읽는 쪽은 값이 깨져 있을 때를 늘 생각해 둬요." + PRET + SHOT + APPT)
+W("etry", o, "자바스크립트 10강에서 배운 try catch를 그대로 가져와요. 서랍에서 읽고 parse하는 줄을 try로 감싸요. 값이 깨져서 오류가 나면 catch로 가서 빈 배열을 돌려줘요. 그러면 깨진 값이 있어도 앱이 열려요. 열린 뒤에는 저장 effect가 빈 배열을 새로 저장하면서 깨진 값이 저절로 고쳐져요. 서랍은 브라우저 안에 있어서 손님이 개발자 도구로 직접 고칠 수도 있어요. 그래서 읽는 쪽은 값이 깨져 있을 때를 늘 생각해 둬요." + PRET + SHOT + APPT)
 
 # e_key
 o = [sec("ekey")] + head(P5, "이름 한 글자 오타는 오류 없이 값을 잃어요")
@@ -303,7 +303,7 @@ o.append(bx.html())
 o.append(box(3, *bx.rect(bar("lazy_clear"), 6), EFF, 5, 14))
 o.append(tag(1100, 200 + bx.h + 36, "비우기 → 새로고침해도 0잔", EFF, 3, 28, lead=False))
 o.append(apptab(1100, 200 + bx.h + 86, 720, SH["lazy_clear"]["ls"], 22, rise(4)))
-o.append(p(f"position:absolute;left:96px;top:{xc.top + xc.h + 190}px;width:1000px;font-size:28px;line-height:1.6;color:{SUB};word-break:keep-all", "아예 서랍에서 이름을 빼고 싶을 때는 <b>localStorage.removeItem(\"cart\")</b>를 써요.", fade(5)))
+o.append(p(f"position:absolute;left:96px;top:{xc.top + xc.h + 190}px;width:1000px;font-size:28px;line-height:1.6;color:{SUB};word-break:keep-all", "비우기 함수에서 <b>removeItem(\"cart\")</b>를 불러도 저장 effect가 다시 []를 넣어요. 이름까지 빼려면 저장 effect에서 장바구니가 비었을 때 removeItem을 불러요.", fade(5)))
 FY4 = xc.top + xc.h + 300
 fl4 = [("비우기 클릭", INK), ("setCart([])", MEM), ("저장 effect", EFF), ('"[]" 저장', DRAWER)]
 fx = 96
@@ -313,7 +313,7 @@ for k, (t_, c_) in enumerate(fl4):
     if k < len(fl4) - 1:
         o.append(arrow(fx + w_ + 8, FY4 + 28, fx + w_ + 50, FY4 + 28, GRAY, 6, 4, 12))
     fx += w_ + 62
-W("xclear", o, "비우기 버튼은 setCart를 빈 배열로 바꿔요. 그러면 cart가 바뀌었으니 저장 effect가 알아서 서랍에도 빈 배열 글자를 저장해요. 그래서 비우기 함수 안에 저장하는 줄을 또 쓰지 않아도 돼요. 오른쪽은 3잔을 담고 비우기를 누른 뒤 새로고침한 화면이에요. 장바구니는 0잔이고 서랍에는 빈 배열이 있어요. 서랍에서 cart 이름 자체를 빼고 싶으면 removeItem을 쓰면 돼요." + PRET + SHOT + APPT)
+W("xclear", o, "비우기 버튼은 setCart를 빈 배열로 바꿔요. 그러면 cart가 바뀌었으니 저장 effect가 알아서 서랍에도 빈 배열 글자를 저장해요. 그래서 비우기 함수 안에 저장하는 줄을 또 쓰지 않아도 돼요. 오른쪽은 3잔을 담고 비우기를 누른 뒤 새로고침한 화면이에요. 장바구니는 0잔이고 서랍에는 빈 배열이 있어요. 비우기 함수에 removeItem을 적어도 cart 이름은 남아요. 저장 effect가 바로 이어서 빈 배열을 다시 넣기 때문이에요. 이름까지 빼고 싶으면 저장 effect에서 장바구니가 비었는지 보고, 비었으면 setItem 대신 removeItem을 불러요." + PRET + SHOT + APPT)
 
 o = [sec("xsearch")] + head(P6, "검색어도 같은 방법으로 기억해요")
 a_, b_ = rng("ex_search", "components/MenuList.tsx", "const [keyword", "[keyword]);")
@@ -330,10 +330,10 @@ o.append(bs.html())
 inp = dom("ex_search_full")["input"][0]["rect"]
 o.append(box(3, *bs.rect(inp, 6), DRAWER, 5, 12))
 o.append(tag(BX - 40, 200 + bs.h + 36, "새로고침 뒤: 검색칸과 3잔이 그대로", EFF, 3, 26, lead=False))
-o.append(p(f"position:absolute;left:96px;top:{xs.top + xs.h + 40}px;width:1130px;font-size:28px;line-height:1.6;color:{SUB};word-break:keep-all", "글자는 이미 글자라서 JSON을 거치지 않아요. 비었을 때를 위한 <b>??</b>는 77에서 배운 그대로예요.", fade(4)))
+o.append(p(f"position:absolute;left:96px;top:{xs.top + xs.h + 40}px;width:1130px;font-size:28px;line-height:1.6;color:{SUB};word-break:keep-all", "<b>shown</b> 줄은 11강에서 만든 그대로 두고 나머지만 옮겨요. 글자는 이미 글자라서 JSON을 거치지 않아요. 비었을 때를 위한 <b>??</b>는 자바스크립트 11강에서 배운 그대로예요.", fade(4)))
 o.append(sat_label(96, xs.top + xs.h + 150, "서랍에 이름이 둘이에요", DRAWER, fade(5), 24))
 o.append(drawer(96, xs.top + xs.h + 190, 1130, [("keyword", "모"), ("cart", short(FULL, 44))], 5, 24))
-W("xsearch", o, "검색어도 새로고침하면 사라지니까 같은 방법으로 기억할 수 있어요. 처음 값은 getItem으로 읽고, 없으면 77에서 배운 ??로 빈 글자를 써요. 검색어는 이미 글자라서 JSON을 거칠 필요가 없어요. 저장은 keyword가 바뀔 때 실행되는 effect에서 setItem으로 해요. 오른쪽은 모카 검색어 모를 입력하고 새로고침한 화면이에요. 검색칸에 글자가 남아 있고 장바구니도 3잔이에요. 서랍에 이름만 다르게 붙이면 여러 값을 따로 기억할 수 있어요." + PRET + SHOT + CLIP)
+W("xsearch", o, "검색어도 새로고침하면 사라지니까 같은 방법으로 기억할 수 있어요. 처음 값은 getItem으로 읽고, 없으면 자바스크립트 11강에서 배운 ??로 빈 글자를 써요. 검색어는 이미 글자라서 JSON을 거칠 필요가 없어요. 저장은 keyword가 바뀔 때 실행되는 effect에서 setItem으로 해요. 화면의 shown 줄은 이름만 거르는 짧은 모양이라, 그대로 옮기면 11강에서 만든 분류와 품절, 가격 조건이 사라져요. 오른쪽은 모카 검색어 모를 입력하고 새로고침한 화면이에요. 검색칸에 글자가 남아 있고 장바구니도 3잔이에요. 서랍에 이름만 다르게 붙이면 여러 값을 따로 기억할 수 있어요." + PRET + SHOT + CLIP)
 
 # what localStorage is not
 o = [sec("where")] + head(P6, "어디에 둘까요: state, localStorage, 서버")
@@ -350,16 +350,16 @@ for i, r in enumerate(rows_):
     for j, t in enumerate(r):
         o.append(p(f"position:absolute;left:{cx[j]}px;top:{y + 34}px;width:{cw[j] - 20}px;font-size:{30 if j else 28}px;font-weight:{700 if j == 0 else 400};color:{INK if j == 0 else cc[j]};word-break:keep-all", t, rise(2 + i)))
 o.insert(3, f'<div{fade(6)} style="position:absolute;left:{cx[2] - 24}px;top:196px;width:{cw[2] + 8}px;height:620px;border-radius:16px;background:#FFF1DC;border:3px solid {DRAWER}"></div>')
-o.append(tag(96, 870, "서버에서 받는 방법은 다음 챕터에서 배워요(92)", INK, 7, 30, lead=False))
+o.append(tag(96, 870, "서버에서 받는 방법은 다음 챕터에서 배워요(13강)", INK, 7, 30, lead=False))
 W("where", o, "값을 어디에 둘지 한 장으로 비교해요. state는 메모리라서 새로고침하면 사라지지만 무엇이든 넣을 수 있어요. localStorage는 새로고침해도 남지만 글자만 넣을 수 있고, 내 브라우저에만 있어요. 장바구니, 검색어, 설정 같은 내 화면의 값에 어울려요. 서버는 다른 기기에서도 보이고, 주문이나 회원 정보처럼 여러 사람이 같이 보는 값에 어울려요. 서버에서 데이터를 받아 오는 방법은 다음 챕터에서 배워요.")
 
 # trouble
 o = [sec("trouble")] + head("막힐 때", "이런 모습이면 이렇게 봐요")
-tr = [("새로고침하면 비어요", "읽는 코드가 있나요? 처음 값 자리에서 읽어요", "loadfx"),
+tr = [("새로고침하면 비어요", "읽는 코드가 있나요? 처음 값 자리에서 읽어요", "lazy"),
       ("서랍 값까지 [] 가 돼요", "저장 effect가 처음 값을 덮어썼어요. 처음 값 함수를 써요", "erased"),
       ("[object Object]가 보여요", "setItem에 JSON.stringify(cart)로 넣어요", "eobj"),
       ("첫 방문에서 화면이 멈춰요", "getItem이 null일 수 있어요. saved ? ... : []", "enull"),
-      ("SyntaxError ... is not valid JSON", "서랍에 깨진 값이 있어요. try / catch와 Application 탭", "ebroken"),
+      ("SyntaxError ... is not valid JSON", "서랍에 깨진 값이 있어요. try / catch와 Application 탭", "etry"),
       ("오류는 없는데 값이 안 남아요", "저장과 불러오기의 이름이 같은지 봐요", "ekey")]
 for i, (a1, b1, ref) in enumerate(tr):
     y = 210 + i * 125
@@ -372,7 +372,7 @@ W("trouble", o, "막힐 때 이 표를 봐요. 새로고침하면 비어요: 읽
 o = [sec("recap")] + head("정리", "저장은 effect, 불러오기는 처음 값, 서랍은 글자만")
 rc = [(DRAWER, "setItem / getItem / removeItem", "이름과 글자 한 짝을 넣고, 꺼내고, 빼요"), (DRAWER, "JSON.stringify / JSON.parse", "배열과 객체는 글자로 바꿔 넣고 되돌려 꺼내요"),
       (EFF, "useEffect(저장, [cart])", "cart가 바뀔 때마다 서랍에 저장해요"), (EFF, "useState(() => 읽기)", "처음 값은 처음 그리기 전에 서랍에서 꺼내요"),
-      (RED, "null과 깨진 값", "saved ? parse : [] 와 try / catch로 막아요"), (TEAL, "다음은 서버", "92에서 서버의 메뉴를 fetch로 받아 와요")]
+      (RED, "null과 깨진 값", "saved ? parse : [] 와 try / catch로 막아요"), (TEAL, "다음은 서버", "13강에서 서버의 메뉴를 fetch로 받아 와요")]
 for i, (c, a1, b1) in enumerate(rc):
     y = 210 + i * 125
     o.append(f'<div{rise(i + 1)} style="position:absolute;left:96px;top:{y}px;width:1728px;height:104px;box-sizing:border-box;border-radius:14px;background:#FFFFFF;border-left:10px solid {c};display:flex;flex-direction:row;align-items:center;padding:0 32px;gap:40px">'
@@ -426,8 +426,8 @@ for i, (ic, c, h, a_, b_) in enumerate(PARTS):
              f'<p style="flex:1;font-size:40px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:28px;color:{GRAY}">{rng_}</p></div>')
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page.get("trouble", 0)}–{page.get("cheatsheet", 0)}쪽은 막힐 때, 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("1파트는 새로고침하면 장바구니가 비는 장면에서 시작해서, state와 브라우저 서랍의 차이를 봐요. 2파트는 Console에서 setItem, getItem, removeItem을 쳐 보고, 글자만 들어가는 서랍에 JSON.stringify와 parse로 배열을 넣는 법을 봐요. 3파트는 88의 useEffect를 다시 보고, 개발 서버가 effect를 두 번 실행한다는 것을 확인해요. 4파트는 장바구니 저장과 불러오기를 붙이고, effect로 불러올 때의 함정과 처음 값 함수를 봐요. 5파트는 자주 나는 오류, 6파트는 비우기와 검색어 저장, 어디에 둘지 비교예요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-09T05:00:00Z"}, "lists": "js", "title": "React 12: 새로고침해도 장바구니 남기기", "order": ORDER, "sections": SECTIONS,
+    f.write("\n".join(t) + "\n<aside>" + e("1파트는 새로고침하면 장바구니가 비는 장면에서 시작해서, state와 브라우저 서랍의 차이를 봐요. 2파트는 Console에서 setItem, getItem, removeItem을 쳐 보고, 글자만 들어가는 서랍에 JSON.stringify와 parse로 배열을 넣는 법을 봐요. 3파트는 9강의 useEffect를 다시 보고, 개발 서버가 effect를 두 번 실행한다는 것을 확인해요. 4파트는 장바구니 저장과 불러오기를 붙이고, effect로 불러올 때의 함정과 처음 값 함수를 봐요. 5파트는 자주 나는 오류, 6파트는 비우기와 검색어 저장, 어디에 둘지 비교예요.") + "</aside>\n</section>\n")
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-09T05:00:00Z"}, "lists": "js", "title": "localStorage에 데이터 저장하기", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

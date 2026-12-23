@@ -5,7 +5,7 @@
     "at": "2026-12-15T09:00:00Z"
   },
   "lists": "js",
-  "title": "Next.js 18: TanStack Query 2, 쓰기와 서버에서 미리 받기",
+  "title": "TanStack Query: 변경과 미리 불러오기",
   "order": [
     "cover",
     "toc",

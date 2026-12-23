@@ -22,8 +22,6 @@
 .outcome strong { flex-shrink: 0; color: var(--ac); }
 @media (prefers-reduced-motion: no-preference) {
   .ends span,.options button { transition: background-color var(--t-ui),color var(--t-ui); }
-  .fork [data-active=true] { stroke-dasharray: 1; animation: trace .38s cubic-bezier(.25,.8,.25,1) both; }
-  @keyframes trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 }
 @container (max-width: 510px) {
   .options { grid-template-columns: 1fr; gap: 8px; margin-top: 10px; }

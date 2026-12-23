@@ -1,0 +1,5 @@
+설정: qwen3:4b-instruct-2507-q4_K_M 7d17a4cf14ec
+설치: qwen3:4b-instruct-2507-q4_K_M 7d17a4cf14ec
+확인: 평가했던 그 모델 파일이에요.
+$ echo $?
+0

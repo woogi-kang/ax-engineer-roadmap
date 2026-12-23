@@ -2,7 +2,7 @@
 $ uv --version
 uv 0.11.32 (x86_64-unknown-linux-gnu)
 
-$ uv init ml-basics
+$ uv init --no-package ml-basics
 Initialized project `ml-basics` at `/tmp/numpy-pandas-demo/ml-basics`
 
 $ cd ml-basics
@@ -10,32 +10,32 @@ $ cd ml-basics
 $ uv add numpy pandas
 Using CPython 3.13.18 interpreter at: /usr/local/bin/python3.13
 Creating virtual environment at: .venv
-Resolved 5 packages in 7ms
-Installed 4 packages in 16ms
+Resolved 5 packages in 16ms
+Installed 4 packages in 21ms
  + numpy==2.5.5
- + pandas==3.1.1
+ + pandas==3.1.2
  + python-dateutil==4.0.0
  + tzdata==2026.6
 
 $ uv add --dev ipykernel
 Resolved 36 packages in 16ms
-Installed 27 packages in 65ms
+Installed 27 packages in 104ms
  + asttokens==3.0.2
  + comm==0.2.3
- + debugpy==1.8.22
+ + debugpy==1.8.23
  + executing==2.3.0
  + ipykernel==7.4.0
- + ipython==9.18.1
- + ipython-pygments-lexers==1.1.1
- + jedi==0.20.1
+ + ipython==9.19.1
+ + ipython-pygments-lexers==1.2.0
+ + jedi==0.20.2
  + jupyter-client==8.10.0
  + jupyter-core==5.9.1
  + matplotlib-inline==0.2.2
  + nest-asyncio2==1.7.4
- + packaging==26.3
- + parso==0.8.7
+ + packaging==26.4
+ + parso==0.8.8
  + pexpect==4.9.0
- + platformdirs==4.14.7
+ + platformdirs==4.16.0
  + prompt-toolkit==3.0.53
  + psutil==7.2.2
  + ptyprocess==0.7.0
@@ -43,10 +43,10 @@ Installed 27 packages in 65ms
  + pygments==2.21.0
  + pyzmq==27.3.0
  + stack-data==0.6.3
- + tornado==6.6.1
+ + tornado==6.6.2
  + traitlets==5.16.1
  + typing-extensions==4.16.0
- + wcwidth==0.9.4
+ + wcwidth==0.9.6
 
 $ cat pyproject.toml
 [project]
@@ -57,7 +57,7 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "numpy>=2.5.5",
-    "pandas>=3.1.1",
+    "pandas>=3.1.2",
 ]
 
 [dependency-groups]
@@ -317,8 +317,8 @@ KeyError: ('shop', 'amount')
 --- [4] 'food = spend[spend["category"] == "식비"]["amount"].sum()\nprint(f"식비 {food}원, 예산 20000원보다 {food - 20000}원 더 썼어요")'
 식비 24200원, 예산 20000원보다 4200원 더 썼어요
 
---- [5] 'big = spend[spend["amount"] >= 10000]\ntotal = big["amount"].sum()\nprint(f"1만 원 넘는 지출 {len(big)}번, 합계 {total}원")\nbig["category"].value_counts()'
-1만 원 넘는 지출 4번, 합계 76400원
+--- [5] 'big = spend[spend["amount"] >= 10000]\ntotal = big["amount"].sum()\nprint(f"1만 원 이상 지출 {len(big)}번, 합계 {total}원")\nbig["category"].value_counts()'
+1만 원 이상 지출 4번, 합계 76400원
 
 category
 문화    2

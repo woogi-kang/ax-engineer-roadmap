@@ -53,7 +53,7 @@ for k, (a_, b_, c, order) in enumerate(rows_):
     o.append(f'<div{fade(order)} style="position:absolute;left:1030px;top:{236 + k * 150}px;width:794px;height:150px;display:flex;flex-direction:column;justify-content:center;gap:8px;border-top:2px solid {LINE}">'
              + p(f"font-size:26px;color:{INK}", e(a_)) + p(f"font-family:{MONO};font-size:{17 if k == 0 else 24}px;font-weight:700;color:{c};white-space:nowrap", e(b_)) + '</div>')
 o.append(why("개발할 때만 필요한 도구라, 손님이 받는 코드에는 빠져서 가벼워요", 4))
-W("nodevtools", o, "Devtools는 개발할 때만 쓰는 도구예요. ReactQueryDevtools는 NODE_ENV가 production이면 아무것도 그리지 않도록 만들어져 있어요. 그래서 npm run build로 만든 앱을 npm start로 띄우면 오른쪽 아래 로고가 없어요. 103에서 본 N 표시가 start에서 사라진 것과 같은 모양이에요. 표의 값은 이 프로젝트에서 실제로 잰 값이에요. dev의 /orders HTML에는 query-devtools 조각 파일 이름이 들어 있고, start의 HTML과 build한 .next/static에는 Devtools 코드가 없었어요. 그래서 providers.tsx에 넣어 둔 채로 배포해도 괜찮아요." + SHOT + " 표의 값은 실험 스크립트(tools/demo.js)가 curl로 받은 HTML과 .next/static 파일을 검사해 센 값이에요.")
+W("nodevtools", o, "Devtools는 개발할 때만 쓰는 도구예요. ReactQueryDevtools는 NODE_ENV가 production이면 아무것도 그리지 않도록 만들어져 있어요. 그래서 npm run build로 만든 앱을 npm start로 띄우면 오른쪽 아래 로고가 없어요. 10강에서 본 N 표시가 start에서 사라진 것과 같은 모양이에요. 표의 값은 이 프로젝트에서 실제로 잰 값이에요. dev의 /orders HTML에는 query-devtools 조각 파일 이름이 들어 있고, start의 HTML과 build한 .next/static에는 Devtools 코드가 없었어요. 그래서 providers.tsx에 넣어 둔 채로 배포해도 괜찮아요." + SHOT + " 표의 값은 실험 스크립트(tools/demo.js)가 curl로 받은 HTML과 .next/static 파일을 검사해 센 값이에요.")
 
 # =====================================================================================================================
 # Part 6: compare
@@ -61,12 +61,12 @@ W("nodevtools", o, "Devtools는 개발할 때만 쓰는 도구예요. ReactQuery
 o = [sec("cmpcode")] + head(P6, "같은 일을 하는 코드: useEffect로는 길고, useQuery로는 짧아요")
 EV = V("effect", "components/OrderBoard.tsx")
 e_end = next(i for i, l in enumerate(EV) if l.startswith("  }, []);")) + 1
-ce = Ed(96, 236, 900, EV[6:e_end], fname="OrderBoard.tsx", fs=19, start=7, path="useEffect + fetch (92, 93)", min_fs=14, clip=True)
+ce = Ed(96, 236, 900, EV[6:e_end], fname="OrderBoard.tsx", fs=19, start=7, path="useEffect + fetch (React 13강, 14강)", min_fs=14, clip=True)
 o.append(head_label(96, 190, f"useEffect · state와 effect {e_end - 6}줄", EFF, None, 26))
 o.append(ce.html())
 LQ = F("components/OrderBoard.tsx")
 q_end = next(i for i, l in enumerate(LQ) if l.startswith("  });")) + 1
-cq = Ed(1040, 236, 784, LQ[6:q_end], fname="OrderBoard.tsx", fs=20, start=7, path="useQuery (110)", min_fs=14, clip=True, attrs=rise(1))
+cq = Ed(1040, 236, 784, LQ[6:q_end], fname="OrderBoard.tsx", fs=20, start=7, path="useQuery (17강)", min_fs=14, clip=True, attrs=rise(1))
 o.append(head_label(1040, 190, f"useQuery · {q_end - 6}줄", QRY, 1, 26))
 o.append(cq.html())
 o.append(ce.tint(2, 0, 4, EFF, 0.25))
@@ -79,7 +79,7 @@ W("cmpcode", o, "1파트에서 본 useEffect 버전과 오늘의 useQuery 버전
 
 # server component vs useQuery
 o = [sec("cmpserver")] + head(P6, "모든 서버 데이터에 useQuery가 필요하지는 않아요")
-CT = [("", "서버 컴포넌트에서 받기 (99)", "useQuery (110)"),
+CT = [("", "서버 컴포넌트에서 받기 (6강)", "useQuery (17강)"),
       ("어디서 받나요", "Next 서버에서, HTML을 만들 때", "브라우저에서, JS가 돈 뒤"),
       ("처음 HTML에", "내용이 들어 있어요", "\"불러오는 중\"만 (15쪽)"),
       ("열어 둔 채 바뀌면", "새로 고침해야 보여요", "5초마다 따라와요"),
@@ -91,19 +91,19 @@ for k, (a_, b_, c_) in enumerate(CT):
              + p(f"width:660px;font-size:{30 if head_ else 28}px;font-weight:{900 if head_ else 400};color:{SRV if head_ else INK}", e(b_))
              + p(f"flex:1;font-size:{30 if head_ else 28}px;font-weight:{900 if head_ else 400};color:{QRY if head_ else INK}", e(c_)) + '</div>')
 o.append(caption(830, "검색에 나와야 하고 열 때 한 번 보면 되는 화면은 서버 컴포넌트, 열어 둔 채 바뀌는 화면은 useQuery", 5, INK, 28))
-W("cmpserver", o, "99에서 메뉴판은 서버 컴포넌트에서 받았어요. 서버가 HTML을 만들 때 데이터를 넣으니 처음 받은 HTML에 메뉴가 있고 검색에도 나와요. 대신 화면을 열어 둔 채 서버가 바뀌면 새로 고침해야 보여요. useQuery는 반대예요. 브라우저에서 JS가 돈 뒤에 받으니 처음 HTML에는 불러오는 중만 있지만, 열어 둔 동안 계속 따라와요. 그래서 메뉴판과 소개 페이지는 서버 컴포넌트가, 주문 현황과 카운터 화면은 useQuery가 맞아요. 서버 컴포넌트에서 먼저 받아 useQuery에 넘기는 방법도 있는데 다음 강의에서 다뤄요.")
+W("cmpserver", o, "6강에서 메뉴판은 서버 컴포넌트에서 받았어요. 서버가 HTML을 만들 때 데이터를 넣으니 처음 받은 HTML에 메뉴가 있고 검색에도 나와요. 대신 화면을 열어 둔 채 서버가 바뀌면 새로 고침해야 보여요. useQuery는 반대예요. 브라우저에서 JS가 돈 뒤에 받으니 처음 HTML에는 불러오는 중만 있지만, 열어 둔 동안 계속 따라와요. 그래서 메뉴판과 소개 페이지는 서버 컴포넌트가, 주문 현황과 카운터 화면은 useQuery가 맞아요. 서버 컴포넌트에서 먼저 받아 useQuery에 넘기는 방법도 있는데 다음 강의에서 다뤄요.")
 
 # zustand vs tanstack
 o = [sec("cmpstate")] + head(P6, "Zustand는 내 브라우저의 값, TanStack Query는 서버 값의 사본")
-for k, (x, title, c, rows) in enumerate([(96, "Zustand (109)", ZUS, [("담는 것", "장바구니, 열린 메뉴"), ("주인", "내 브라우저"), ("바뀌는 때", "내가 담을 때"), ("챙길 일", "저장 (persist)")]),
-                                          (984, "TanStack Query (110)", QRY, [("담는 것", "주문 목록 사본"), ("주인", "서버 data/orders.json"), ("바뀌는 때", "다른 손님, 바리스타"), ("챙길 일", "받는 중, 실패, 낡음, 다시 받기")])]):
+for k, (x, title, c, rows) in enumerate([(96, "Zustand (16강)", ZUS, [("담는 것", "장바구니, 열린 메뉴"), ("주인", "내 브라우저"), ("바뀌는 때", "내가 담을 때"), ("챙길 일", "저장 (persist)")]),
+                                          (984, "TanStack Query (17강)", QRY, [("담는 것", "주문 목록 사본"), ("주인", "서버 data/orders.json"), ("바뀌는 때", "다른 손님, 바리스타"), ("챙길 일", "받는 중, 실패, 낡음, 다시 받기")])]):
     at = rise(1) if k else ""
     o.append(p(f"position:absolute;left:{x}px;top:200px;font-size:36px;font-weight:900;color:{c}", e(title), at))
     for j, (a_, b_) in enumerate(rows):
         o.append(f'<div{at} style="position:absolute;left:{x}px;top:{270 + j * 110}px;width:840px;height:110px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
                  + p(f"width:200px;font-size:26px;color:{SUB}", e(a_)) + p(f"flex:1;font-size:30px;font-weight:700;color:{INK}", e(b_)) + '</div>')
 o.append(card(96, 770, 1728, 150, p(f"font-size:27px;line-height:1.55;color:{INK};word-break:keep-all", f'한 앱에서 둘을 같이 써요. providers.tsx 안에 <b style="color:{QRY}">QueryClientProvider</b>와 <b style="color:{ZUS}">CartStoreProvider</b>가 함께 있어요(7쪽). 서버 값을 Zustand에 옮겨 담으면 낡는 것을 직접 챙겨야 해요.'), 2))
-W("cmpstate", o, "109의 Zustand와 오늘의 TanStack Query는 둘 다 여러 컴포넌트가 같은 값을 보게 해 줘서 헷갈리기 쉬워요. 차이는 주인이에요. 장바구니는 내 브라우저가 주인이고 내가 담을 때만 바뀌니 Zustand에 두고 persist로 저장하면 돼요. 주문 목록은 서버가 주인이라 언제든 낡을 수 있어요. 그래서 받는 중, 실패, 낡음, 다시 받기를 챙기는 TanStack Query에 맡겨요. 한 앱에서 둘을 같이 쓰고, 실제로 providers.tsx 안에 두 Provider가 함께 있어요. 받은 주문을 Zustand에 다시 옮겨 담으면 언제 낡았는지 직접 챙겨야 해서 같은 일을 두 번 하게 돼요.")
+W("cmpstate", o, "16강의 Zustand와 오늘의 TanStack Query는 둘 다 여러 컴포넌트가 같은 값을 보게 해 줘서 헷갈리기 쉬워요. 차이는 주인이에요. 장바구니는 내 브라우저가 주인이고 내가 담을 때만 바뀌니 Zustand에 두고 persist로 저장하면 돼요. 주문 목록은 서버가 주인이라 언제든 낡을 수 있어요. 그래서 받는 중, 실패, 낡음, 다시 받기를 챙기는 TanStack Query에 맡겨요. 한 앱에서 둘을 같이 쓰고, 실제로 providers.tsx 안에 두 Provider가 함께 있어요. 받은 주문을 Zustand에 다시 옮겨 담으면 언제 낡았는지 직접 챙겨야 해서 같은 일을 두 번 하게 돼요.")
 
 # =====================================================================================================================
 # Part 7: traps
@@ -161,7 +161,7 @@ la2 = next(i for i, l in enumerate(LYV) if "<CartStoreProvider>" in l)
 trap("trap1", "Provider로 감싸지 않으면: No QueryClient set", "no-provider", "app/layout.tsx",
      [l[4:] for l in LYV[la2 - 1:la2 + 4]], la2 - 1, 1, "<CartStoreProvider>",
      "layout.tsx에서 CartStoreProvider 자리를 Providers로 바꿔요. useQuery는 위쪽 어딘가에 QueryClientProvider가 있어야 해요.",
-     "useQuery는 캐시 보관함을 위쪽의 QueryClientProvider에서 찾아요. 109 그대로 layout.tsx가 CartStoreProvider만 쓰고 Providers로 감싸지 않으면, 보관함을 찾지 못해 No QueryClient set 오류가 나요. Next.js 개발 서버가 브라우저에 오류 창을 띄우고, 어느 줄의 useQuery인지도 보여 줘요. 같은 메시지가 npm run dev 터미널에도 찍혀요. layout.tsx에서 CartStoreProvider 자리를 Providers로 바꾸면 돼요.",
+     "useQuery는 캐시 보관함을 위쪽의 QueryClientProvider에서 찾아요. 16강 그대로 layout.tsx가 CartStoreProvider만 쓰고 Providers로 감싸지 않으면, 보관함을 찾지 못해 No QueryClient set 오류가 나요. Next.js 개발 서버가 브라우저에 오류 창을 띄우고, 어느 줄의 useQuery인지도 보여 줘요. 같은 메시지가 npm run dev 터미널에도 찍혀요. layout.tsx에서 CartStoreProvider 자리를 Providers로 바꾸면 돼요.",
      "No QueryClient set")
 
 NUV = V("no-use-client", "components/OrderBoard.tsx")
@@ -176,7 +176,7 @@ sfi = next(i for i, l in enumerate(SFV) if "await fetchOrders" in l)
 trap("trap3", "서버 컴포넌트에서 fetchOrders를 부르면: Failed to parse URL", "server-fetch", "app/orders/page.tsx",
      SFV[sfi - 1:sfi + 2], sfi - 1, 1, "fetchOrders()",
      "주문을 따라 받을 화면이면 브라우저 컴포넌트의 useQuery에서 불러요. 서버에서 한 번 받을 거라면 주소 없이 서버 함수를 바로 불러요.",
-     "fetchOrders는 fetch(\"/api/orders\")처럼 앞부분 없는 주소를 써요. 브라우저에서는 지금 보고 있는 주소를 기준으로 localhost:3000/api/orders로 채워 주지만, Next 서버에는 지금 주소라는 게 없어요. 그래서 async 서버 컴포넌트에서 await fetchOrders()를 부르면 Failed to parse URL from /api/orders 오류가 나요. 주문을 계속 따라 받을 화면이면 브라우저 컴포넌트의 useQuery에서 부르고, 서버에서 한 번 받을 거라면 99처럼 주소 없이 서버 쪽 함수를 바로 불러요.",
+     "fetchOrders는 fetch(\"/api/orders\")처럼 앞부분 없는 주소를 써요. 브라우저에서는 지금 보고 있는 주소를 기준으로 localhost:3000/api/orders로 채워 주지만, Next 서버에는 지금 주소라는 게 없어요. 그래서 async 서버 컴포넌트에서 await fetchOrders()를 부르면 Failed to parse URL from /api/orders 오류가 나요. 주문을 계속 따라 받을 화면이면 브라우저 컴포넌트의 useQuery에서 부르고, 서버에서 한 번 받을 거라면 6강처럼 주소 없이 서버 쪽 함수를 바로 불러요.",
      "Failed to parse URL")
 
 # tsc traps
@@ -326,7 +326,7 @@ for i, (ic, c, h, a_, b_) in enumerate(PARTS):
 t.append(f'<p style="position:absolute;left:96px;top:900px;font-size:30px;color:{SUB}">{page.get("trouble", 0)}~{page.get("cheatsheet", 0)}쪽은 막힐 때, 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + "\n<aside>" + e("1파트는 F5를 눌러야 새 주문이 보이는 장면과, 서버 데이터를 직접 챙기면 생기는 일이에요. 2파트는 설치하고 useQuery로 주문 현황을 만들어요. 3파트는 QueryClient, queryKey, queryFn, 세 갈래, 받은 시각, 처음 HTML을 하나씩 봐요. 4파트는 신선함과 낡음, staleTime, refetchInterval, 같은 칸의 요청 하나, 다시 시도예요. 5파트는 Devtools, 6파트는 useEffect, 서버 컴포넌트, Zustand와 비교, 7파트는 자주 나는 오류 넷, 8파트는 카운터 태블릿과 간격 고르기예요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-15T14:00:00Z"}, "lists": "js", "title": "Next.js 17: TanStack Query 1, 읽기와 캐시", "order": ORDER, "sections": SECTIONS,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-15T14:00:00Z"}, "lists": "js", "title": "TanStack Query: 조회와 캐시", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

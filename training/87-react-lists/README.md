@@ -1,12 +1,12 @@
-# 87 · React 8: map으로 컴포넌트 여러 개 그리기
+# React 8강 · 리스트 렌더링 (map)
 
-> 86에서 메뉴 카드를 `<MenuCard name="라떼" price={5000} />`처럼 props로 받게 만들었어요. 그런데 메뉴가 20개면 이 줄도 20번 적어야 하고, 메뉴를 바꿀 때마다 화면 코드를 열어야 해요. 이번에는 메뉴 데이터를 `src/data/menu.ts`의 배열로 떼어 내고, 70에서 배운 `map`으로 카드를 한 번에 그려요. 목록에 붙이는 `key`가 왜 필요한지, 품절 메뉴를 빼거나 표시하는 법도 같이 봐요. 실습은 81에서 만든 `~/my-cafe`를 이어서 고쳐요.
+> 7강에서 메뉴 카드를 `<MenuCard name="라떼" price={5000} />`처럼 props로 받게 만들었어요. 그런데 메뉴가 20개면 이 줄도 20번 적어야 하고, 메뉴를 바꿀 때마다 화면 코드를 열어야 해요. 이번에는 메뉴 데이터를 `src/data/menu.ts`의 배열로 떼어 내고, 자바스크립트 5강에서 배운 `map`으로 카드를 한 번에 그려요. 목록에 붙이는 `key`가 왜 필요한지, 품절 메뉴를 빼거나 표시하는 법도 같이 봐요. 실습은 2강에서 만든 `~/my-cafe`를 이어서 고쳐요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/87-react-lists/react-lists-slides.html) · [PDF 받기](https://axroadmap.com/decks/87-react-lists/react-lists-slides.pdf) | [86 · React 7: props로 값 넘기기](../86-react-props) | [88 · React 9: useState와 useEffect](../88-react-state-effect) |
+| [브라우저로 열기](https://axroadmap.com/decks/87-react-lists/react-lists-slides.html) · [PDF 받기](https://axroadmap.com/decks/87-react-lists/react-lists-slides.pdf) | [React 7강 · props로 데이터 전달하기](../86-react-props) | [React 9강 · useState와 useEffect](../88-react-state-effect) |
 
 <!-- /curriculum:top -->
 
@@ -22,10 +22,11 @@
 
 ## 시작하기 전에
 
-- 81에서 만든 `~/my-cafe`(Vite, React, TypeScript)와 84의 Tailwind 설정, 85의 `components` 폴더(`Header`, `MenuList`, `Footer`, `OrderButton`), 86의 `MenuCard`(props `name`, `price`)를 그대로 써요.
+- 2강에서 만든 `~/my-cafe`(Vite, React, TypeScript)와 5강의 Tailwind 설정, 6강의 `components` 폴더(`Header`, `MenuList`, `Footer`, `OrderButton`), 7강의 `MenuCard`(props `name`, `price`)를 그대로 써요. 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `my-cafe` 폴더에 덮어써요. `my-cafe`부터 새로 만든다면 [2강 실습 1~2번](../81-vite-react)을 하고 `npm install tailwindcss @tailwindcss/vite`를 친 다음에 덮어써요.
+- 7강에서 더한 사이즈와 커피 구역은 이번에 빼요. 3번과 4번 코드로 바꾸면 화면에서 사라져요. `MenuSection.tsx`는 쓰지 않지만 그대로 둬도 돼요.
 - VS Code에서 `my-cafe` 폴더를 열고 터미널에서 `npm run dev`를 켜 둔 채 `http://localhost:5173`을 브라우저로 봐요. Console은 F12(Mac `Cmd+Option+I`)로 열어요.
 - 파일은 저장할 때 Prettier가 정리해요(큰따옴표, 세미콜론, 긴 줄 나누기).
-- 70의 `map` `filter`와 객체 배열, 69의 화살표 함수, 71의 `reduce`, 67의 `&&`와 삼항 연산자, 83의 `type`을 이어서 써요.
+- 자바스크립트 5강의 `map` `filter`와 객체 배열, 자바스크립트 4강의 화살표 함수, 자바스크립트 6강의 `reduce`, 자바스크립트 2강의 `&&`와 삼항 연산자, 4강의 `type`을 이어서 써요.
 - 버튼을 눌러 화면을 바꾸는 state(`useState`)는 다음 챕터에서 배워요. 이 챕터는 데이터 파일을 고치고 저장해서 화면을 바꿔요.
 
 ## 구성
@@ -34,7 +35,7 @@
 | --- | --- | --- |
 | 들어가기 | 1~2 | 표지, 순서 |
 | 1 · 왜 map인가요 | 3~5 | `MenuCard` 20줄, 줄마다 같은 모양과 다른 값, 데이터 배열이 map을 지나 카드 배열이 되는 큰 그림 |
-| 2 · 배열을 map으로 그려요 | 6~16 | 70의 map 다시 보기, 이름 세 개로 `<p>` 그리기와 key 경고, `key` 붙이기, 객체 배열과 `m.name`, map이 칸마다 도는 순서, 화살표 함수 몸통 두 가지, `({ })`, reduce와 언제 어느 쪽을 쓰는지, `src/data/menu.ts`로 떼어 내기, 한 줄 더해 카드 넷, 74의 반복문과 비교 |
+| 2 · 배열을 map으로 그려요 | 6~16 | 자바스크립트 5강의 map 다시 보기, 이름 세 개로 `<p>` 그리기와 key 경고, `key` 붙이기, 객체 배열과 `m.name`, map이 칸마다 도는 순서, 화살표 함수 몸통 두 가지, `({ })`, reduce와 언제 어느 쪽을 쓰는지, `src/data/menu.ts`로 떼어 내기, 한 줄 더해 카드 넷, 자바스크립트 8강의 반복문과 비교 |
 | 3 · key 제대로 쓰기 | 17~20 | key로 짝을 짓는 그림, index를 key로 쓰면 글자가 엉뚱한 카드로 가는 실제 화면, id를 key로 쓰면 따라가는 화면, key로 쓸 값 고르기 |
 | 4 · 골라서 그려요 | 21~25 | `soldOut` 칸 더하기와 TypeScript 알림, `filter`로 빼고 그리기, `&&`로 품절 배지, 삼항으로 버튼 대신 안내 글, 세 가지 비교 |
 | 5 · 오류와 함정 | 26~30 | `{ }` 몸통에 빠진 `return`, `{ }` 없이 적은 map, 겹친 key, 엉뚱한 자리의 key, `&&` 앞의 숫자 0 |
@@ -93,7 +94,7 @@ export const menus: Menu[] = [
 
 ### 3. map으로 카드 그리기
 
-`src/components/MenuList.tsx`를 아래처럼 바꿔요. `menus`는 이름 붙여 내보냈으니 중괄호로 가져와요(85).
+`src/components/MenuList.tsx`를 아래처럼 바꿔요. `menus`는 이름 붙여 내보냈으니 중괄호로 가져와요(6강).
 
 ```tsx
 import MenuCard from "./MenuCard";
@@ -116,6 +117,8 @@ function MenuList() {
 
 export default MenuList;
 ```
+
+저장하면 카드가 네 장 나와요. `soldOut` 아래에 생기는 빨간 밑줄은 4번에서 `MenuCard`가 `soldOut`을 받으면 없어져요.
 
 ### 4. 품절 배지와 안내 글
 
@@ -170,7 +173,7 @@ export default MenuCard;
 
 ### 6. 화살표 함수 몸통 비교 (Node로 확인)
 
-66의 `~/js-basics/main.js`에 아래를 적고 `node main.js`로 실행해요.
+자바스크립트 1강의 `~/js-basics/main.js`에 아래를 적고 `node main.js`로 실행해요.
 
 ```javascript
 const menus = [
@@ -198,6 +201,48 @@ console.log(c);
 ```
 
 `c`는 `{ }`로 열고 `return`을 빼서 돌려준 값이 없어요.
+
+### 7. 더 해 보기: 디저트 목록
+
+31쪽의 디저트 목록이에요. `src/data/menu.ts` 맨 아래에 배열을 하나 더해요.
+
+```tsx
+export const desserts: Menu[] = [
+  { id: 101, name: "치즈케이크", price: 6000, soldOut: false },
+  { id: 102, name: "쿠키", price: 3000, soldOut: false },
+];
+```
+
+`src/components/DessertList.tsx`
+
+```tsx
+import MenuCard from "./MenuCard";
+import { desserts } from "../data/menu";
+
+function DessertList() {
+  return (
+    <section>
+      <h2 className="mt-10 text-center text-3xl font-bold text-amber-900">
+        디저트
+      </h2>
+      {desserts.map((m) => (
+        <MenuCard
+          key={m.id}
+          name={m.name}
+          price={m.price}
+          soldOut={m.soldOut}
+        />
+      ))}
+    </section>
+  );
+}
+
+export default DessertList;
+```
+
+`App.tsx`에 `import DessertList from "./components/DessertList";`를 더하고 `<MenuList />` 바로 아래에 `<DessertList />`를 놓아요. 메뉴 아래에 치즈케이크와 쿠키 카드가 나와요.
+
+9강은 4번까지 한 모양에서 시작해요. 해 봤으면 `App.tsx`에 더한 두 줄을 빼고 `DessertList.tsx`를 지워요. 남겨 두면 10강에서 카드에 새 props를 더한 뒤 `npm run build`가 이 파일 때문에 멈춰요. `desserts` 배열은 남겨도 돼요.
 
 ## 명령어 요약
 
@@ -242,11 +287,12 @@ tools/
   gen.py           장 생성 (slides.py, slides2.py, slides_arrow.py, slides3.py를 차례로 실행)
 react-lists-slides.html   배포용 HTML
 react-lists-slides.pdf    슬라이드 PDF
+start/                    실습을 시작할 때의 my-cafe 파일 (7강 끝)
 ```
 
 - 화면 캡처, Console, Vite 빨간 화면, VS Code 빨간 밑줄 메시지는 모두 `demo.js`가 실제로 실행한 값이에요. Node.js v22.23.5, create-vite 9.4.0(Vite 8.4.1), React 19.3.1, TypeScript 7.0.2, Tailwind CSS 4.3.5, Prettier 3.8.1, Chromium 158을 썼어요. 수업은 Node.js 26을 쓰지만 화면에 나오는 결과는 같아요.
 - index와 id를 key로 쓸 때의 차이는 state 없이 보여 주려고 카드마다 입력칸을 붙이고, 라떼 카드에 글자를 친 뒤 `menu.ts` 맨 앞에 콜드브루를 넣어 저장(Vite HMR)한 화면을 찍었어요.
-- 화살표 함수 몸통 비교 3장(11~13쪽)은 강사 요청으로 넣었어요. 69, 70, 71에서 배운 내용을 map과 reduce로 다시 봐요.
+- 화살표 함수 몸통 비교 3장(11~13쪽)은 강사 요청으로 넣었어요. 자바스크립트 4강, 5강, 6강에서 배운 내용을 map과 reduce로 다시 봐요.
 - useState, useEffect, 이벤트, 서버에서 데이터 받기(fetch)는 넣지 않았어요.
 
 ```bash
@@ -265,6 +311,6 @@ node ../tools/export.js slides react-lists-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 86 · React 7: props로 값 넘기기](../86-react-props) · [커리큘럼](../README.md) · [다음: 88 · React 9: useState와 useEffect →](../88-react-state-effect)
+[← 이전: React 7강 · props로 데이터 전달하기](../86-react-props) · [커리큘럼](../README.md) · [다음: React 9강 · useState와 useEffect →](../88-react-state-effect)
 
 <!-- /curriculum:nav -->

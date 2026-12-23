@@ -270,6 +270,28 @@ def test_newer_valid_revision_updates_published_report(tmp_path: Path) -> None:
     assert latest.revision == 2
     assert latest.total_amount == 100_000
 
+    # An older revision that arrives late must not claim to be published
+    late_db = SettlementPipeline(tmp_path / "late.db")
+
+    def _batch(revision: int, amount: int) -> SettlementBatch:
+        return SettlementBatch(
+            report_date="2026-12-01",
+            revision=revision,
+            cutoff_closed=True,
+            expected_row_count=1,
+            orders=[OrderRecord("O-1001", "2026-12-01", amount, "paid")],
+            expected_ledger_total=amount,
+        )
+
+    assert late_db.process_batch(_batch(2, 28_000)).published is True
+    late = late_db.process_batch(_batch(1, 25_000))
+    assert late.status == "SUPERSEDED"
+    assert late.published is False
+    assert late.reason == "newer_revision_published"
+    assert late.report is None
+    assert late_db.get_published_report("2026-12-01").total_amount == 28_000
+    assert late_db.list_dlq_events("2026-12-01") == []
+
 
 def test_concurrent_duplicate_triggers_serialize_without_toctou_race(tmp_path: Path) -> None:
     from concurrent.futures import ThreadPoolExecutor

@@ -474,7 +474,7 @@ CORRT = [("1.00", "0.00", "0.85", "0.93"), ("0.00", "1.00", "0.14", "0.29"), ("0
 CN = ["study_hours", "sleep_hours", "practice_count", "score"]
 XYC = ['X = df[["study_hours", "sleep_hours", "practice_count"]]', 'y = df["score"]', "print(X.shape, y.shape)"]
 FITC = ["model = LinearRegression()", "model.fit(X, y)", "", 'print("기울기 w:", model.coef_)', 'print("절편 b:", model.intercept_)']
-FITO = ["기울기 w: [5.80222725 2.68100001 0.63219852]", "절편 b: 17.660208080206637"]
+FITO = ["기울기 w: [5.80222725 2.68100001 0.63219852]", "절편 b: 17.660208080206644"]
 W3 = ["5.80", "2.68", "0.63"]
 
 
@@ -537,15 +537,15 @@ def colchip(name, color, bg, fs=26):
 
 # ---------- cover ----------
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 50</p>',
-       f'<h1{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">다중 선형 회귀와<br>ML 기초 정리</h1>',
-       '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">입력 열 셋으로 점수를 예측하고,<br>45~50을 한 장으로 묶어요</p>']
+       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 머신러닝 기초 3강</p>',
+       f'<h1{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">다중 선형 회귀</h1>',
+       '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">입력 열 셋으로 점수를 예측하고,<br>지금까지 배운 것을 한 장으로 묶어요</p>']
 cov.append(f'<div id="cov-card" style="position:absolute;left:1080px;top:200px;width:720px;height:560px;background:#FFFFFF;border-radius:24px;overflow:hidden">'
            + f'<img id="cov-img" src="data:image/png;base64,{png_b64("main-2.png")}" style="position:absolute;left:44px;top:34px;width:632px">'
            + '</div>')
-cov.append(p(f"position:absolute;left:1080px;top:790px;width:720px;font-size:26px;line-height:1.5;color:#BFC6D4", "학생 10명의 공부, 수면, 문제 풀이와 점수 사이의 상관계수를 색으로 칠한 그림이에요."))
+cov.append(p(f"position:absolute;left:1080px;top:790px;width:720px;font-size:26px;line-height:1.5;color:#BFC6D4", "학생 10명의 공부 시간, 수면 시간, 푼 문제 수와 점수 사이의 상관계수를 색으로 칠한 그림이에요."))
 cov.append(kenburns(2, "cov-img", 1.08, 6000, "40% 40%"))
-W("cover", cov, "머신러닝 기초의 마지막 챕터예요. 48에서는 면적 한 열로 가격을 예측했어요. 오늘은 공부 시간, 수면 시간, 푼 문제 수 세 열로 시험 점수를 예측해요. 입력 열이 여러 개인 선형 회귀를 다중 선형 회귀라고 해요. 먼저 seaborn으로 열마다 점수와 어떤 관계인지 그래프로 보고, 수업에서 그린 히트맵까지 따라가요. 수업은 히트맵에서 끝났는데, 같은 데이터로 세 열을 학습하는 단계까지 이어서 해 봐요. 마지막에는 45부터 50까지 배운 머신러닝 기초를 한 장으로 정리해요." + IMGN, ("intro", "들어가기"))
+W("cover", cov, "머신러닝 기초의 세 번째 시간이에요. 1강에서는 면적 한 열로 가격을 예측했어요. 오늘은 공부 시간, 수면 시간, 푼 문제 수 세 열로 시험 점수를 예측해요. 입력 열이 여러 개인 선형 회귀를 다중 선형 회귀라고 해요. 먼저 seaborn으로 열마다 점수와 어떤 관계인지 그래프로 보고, 수업에서 그린 히트맵까지 따라가요. 수업은 히트맵에서 끝났는데, 같은 데이터로 세 열을 학습하는 단계까지 이어서 해 봐요. 마지막에는 데이터 분석 1강부터 머신러닝 기초 3강까지 배운 내용을 한 장으로 정리해요." + IMGN, ("intro", "들어가기"))
 ORDER.append("toc")
 
 # ---------- setup ----------
@@ -556,8 +556,8 @@ o.append(term(96, 214, 900, TL, 28, tid="t-setup"))
 LHt = 28 * 1.55
 o.append(box(1, 96 + 34 - 10, 214 + 26 + 6 * LHt - 4, 28 * 0.6 * 25 + 20, LHt + 8, "#F2C46D", 4, 10))
 o.append(box(2, 96 + 34 - 10, 214 + 26 + 7 * LHt - 4, 28 * 0.6 * 25 + 20, LHt + 8, "#8FD8DE", 4, 10))
-o.append(tag(96 + 34 + 28 * 0.6 * 25 + 30, 214 + 26 + 6.5 * LHt, "48에서 넣었어요", "#B26A00", 1, 26))
-o.append(tag(96 + 34 + 28 * 0.6 * 25 + 30, 214 + 26 + 7.5 * LHt, "46에서 넣었어요", TEAL, 2, 26))
+o.append(tag(96 + 34 + 28 * 0.6 * 25 + 30, 214 + 26 + 6.5 * LHt, "머신러닝 기초 1강에서 넣었어요", "#B26A00", 1, 26))
+o.append(tag(96 + 34 + 28 * 0.6 * 25 + 30, 214 + 26 + 7.5 * LHt, "데이터 분석 2강에서 넣었어요", TEAL, 2, 26))
 o.append(note(96, 214 + 52 + len(TL) * LHt + 30, 900, "dependencies 위아래 줄은 줄여 적었어요. 버전 숫자는 받는 날에 따라 달라요.", SUB, 26, fade(2)))
 TX = 1240
 tree = [("ml-basics/", INK, 0, True), (".venv/", GRAY, 1, True), ("datasets/", GRAY, 1, True), ("model.ipynb", GRAY, 1, False), (NB, JP, 1, False), ("pyproject.toml", GRAY, 1, False)]
@@ -566,10 +566,10 @@ for i, (n_, c_, d, folder) in enumerate(tree):
     y = 290 + i * 80
     at = rise(3) + DELAY(i * 60) if i else ""
     o.append(p(f"position:absolute;left:{TX + d * 56}px;top:{y}px;font-family:{MONO};font-size:32px;font-weight:700;line-height:64px;color:{c_};white-space:nowrap", ("▸ " if folder else "") + e(n_), at))
-o.append(tag(TX + 56 + 32 * 0.6 * 11 + 40, 290 + 3 * 80 + 32, "48 노트북", GRAY, 3, 26))
+o.append(tag(TX + 56 + 32 * 0.6 * 11 + 40, 290 + 3 * 80 + 32, "1강 노트북", GRAY, 3, 26))
 o.append(tag(TX + 56 + 32 * 0.6 * 11 + 40, 290 + 4 * 80 + 32, "오늘 노트북", JP, 3, 26))
-o.append(caption("seaborn과 scikit-learn이 dependencies에 있으면 준비 끝이에요. 커널은 .venv를 골라요(10).", 930, 4))
-W("setup", o, "45부터 쓰는 ml-basics 프로젝트를 그대로 써요. 오늘 쓰는 seaborn은 46에서, scikit-learn은 48에서 이미 넣었어요. pyproject.toml의 dependencies에 둘이 보이면 새로 설치할 건 없어요. 없으면 uv add seaborn matplotlib, uv add scikit-learn으로 넣어요. VS Code에서 multi.ipynb를 새로 만들고 커널은 .venv로 골라요." + REAL)
+o.append(caption("seaborn과 scikit-learn이 dependencies에 있으면 준비 끝이에요. 커널은 .venv를 골라요(터미널과 Git 11강).", 930, 4))
+W("setup", o, "데이터 분석 1강부터 쓰는 ml-basics 프로젝트를 그대로 써요. 오늘 쓰는 seaborn은 데이터 분석 2강에서, scikit-learn은 머신러닝 기초 1강에서 이미 넣었어요. pyproject.toml의 dependencies에 둘이 보이면 새로 설치할 건 없어요. 없으면 uv add seaborn matplotlib, uv add scikit-learn으로 넣어요. VS Code에서 multi.ipynb를 새로 만들고 커널은 .venv로 골라요." + REAL)
 
 # ---------- font ----------
 o = [sec("font")] + head("들어가기", "맨 위 두 셀: 불러오기와 글꼴, 마이너스 한 줄을 더해요", JP)
@@ -579,19 +579,19 @@ FT = 200 + chight(3) + 30
 o += cell({"id": "c-font", "lines": FONTC, "n": 2}, 96, FT, 1080, sel="c-font")
 o.append(tag(cx(96, IMPORTS[2]) + 30, ly(200, 2), "그래프 도구 seaborn, 줄여서 sns", CS, 1, 26))
 o.append(hl(96, FT, 1080, 2, 5, "mark", 2))
-o.append(tag(1210, ly(FT, 4.5), "46의 글꼴 셀: 운영체제를 보고 고르기", BL, 2, 26))
+o.append(tag(1210, ly(FT, 4.5), "데이터 분석 2강의 글꼴 셀: 운영체제를 보고 고르기", BL, 2, 26))
 o.append(hl(96, FT, 1080, 7, 1, "run", 3))
 o.append(tag(1210, ly(FT, 7), "새 줄: 마이너스 기호 깨짐 막기", GR, 3, 26))
 o.append(note(1210, ly(FT, 7) + 40, 610, "왜 필요한지는 2파트 히트맵에서 봐요.", SUB, 24, fade(3)))
 o.append(caption("수업 셀은 AppleGothic 한 줄만 적어서 Windows에서는 한글이 깨져요. 5파트에서 봐요.", 950, 4))
-W("font", o, "새 노트북 맨 위에 셀 두 개를 먼저 둬요. 첫 셀은 pandas, matplotlib, seaborn을 불러와요. seaborn은 줄여서 sns라고 부르는 게 약속이에요. 둘째 셀은 46에서 쓴 글꼴 셀이에요. 운영체제가 Windows면 맑은 고딕, Mac이면 AppleGothic을 골라요. 오늘은 맨 아래에 axes.unicode_minus를 False로 두는 줄을 하나 더해요. 그래프의 마이너스 기호가 네모로 깨지는 걸 막는 줄이에요. 수업 노트북은 AppleGothic 한 줄만 적었는데, 그러면 Windows에서 한글이 깨져서 46의 셀로 바꿨어요.")
+W("font", o, "새 노트북 맨 위에 셀 두 개를 먼저 둬요. 첫 셀은 pandas, matplotlib, seaborn을 불러와요. seaborn은 줄여서 sns라고 부르는 게 약속이에요. 둘째 셀은 데이터 분석 2강에서 쓴 글꼴 셀이에요. 운영체제가 Windows면 맑은 고딕, Mac이면 AppleGothic을 골라요. 오늘은 맨 아래에 axes.unicode_minus를 False로 두는 줄을 하나 더해요. 그래프의 마이너스 기호가 네모로 깨지는 걸 막는 줄이에요. 수업 노트북은 AppleGothic 한 줄만 적었는데, 그러면 Windows에서 한글이 깨져서 데이터 분석 2강의 셀로 바꿨어요.")
 
 # ---------- part 1 ----------
 o = [sec("why")] + head(EB1, "공부 시간만 보면, 2시간 공부한 두 학생이 둘 다 56.9점이에요", K1)
 CFS[0] = 24
 ONEC = ["from sklearn.linear_model import LinearRegression", "", "one = LinearRegression()", 'one.fit(df[["study_hours"]], df["score"])', 'print("기울기:", one.coef_[0], "절편:", one.intercept_)',
         "two = df.loc[[1, 5]]", "print(two)", 'print("예측:", one.predict(two[["study_hours"]]))']
-ONEO = ["기울기: 8.899999999999997 절편: 39.10000000000001", "   study_hours  sleep_hours  practice_count  score", "1            2            8              15     58", "5            2            5              12     49", "예측: [56.9 56.9]"]
+ONEO = ["기울기: 8.899999999999999 절편: 39.1", "   study_hours  sleep_hours  practice_count  score", "1            2            8              15     58", "5            2            5              12     49", "예측: [56.9 56.9]"]
 o += cell({"id": "c-one", "lines": ONEC, "n": 4, "out": ONEO}, 96, 196, 1010, sel="c-one")
 o.append(hl(96, 196, 1010, 3, 1, "mark", 1, "공부 열 하나로 학습"))
 o.append(underline(2, cx(96, "예측: ", True), cx(96, "예측: [56.9 56.9]", True), oyy(196, 8, 4) + LH() / 2, RED, 5))
@@ -604,21 +604,21 @@ for k, (nm, s_, l_, pc, sc) in enumerate(STU):
              + '<div style="display:flex;flex-direction:row;align-items:baseline;gap:40px;margin-top:10px">'
              + p(f"font-size:28px;color:{SUB}", f'실제 <b style="font-size:44px;color:{CY}">{sc}</b>')
              + p(f"font-size:28px;color:{SUB}", f'공부 열 모델 <b style="font-size:44px;color:{RED}">56.9</b>') + '</div></div>')
-o.append(caption("두 학생을 가른 건 수면과 문제 풀이예요. 그 열도 같이 넣어야 모델이 차이를 봐요.", 940, 4))
-W("why", o, "48처럼 열 하나로 학습하면 어떤 일이 생기는지 먼저 봐요. 공부 시간 한 열로 점수를 예측하는 모델을 만들었어요. 1번 학생과 5번 학생은 둘 다 2시간 공부했어요. 실제 점수는 58점과 49점으로 9점이나 차이가 나요. 그런데 모델은 공부 시간만 보니까 둘 다 56.9점이라고 예측해요. 두 학생은 수면 시간과 푼 문제 수가 달라요. 모델이 그 차이를 보려면 그 열도 입력으로 넣어야 해요. 이 셀은 수업 노트북에 없는 셀이에요. 이해를 도우려고 더했어요." + REAL, ("p1", "왜 필요한가"))
+o.append(caption("두 학생을 가른 건 수면 시간과 푼 문제 수예요. 그 열도 같이 넣어야 모델이 차이를 봐요.", 940, 4))
+W("why", o, "1강처럼 열 하나로 학습하면 어떤 일이 생기는지 먼저 봐요. 공부 시간 한 열로 점수를 예측하는 모델을 만들었어요. 1번 학생과 5번 학생은 둘 다 2시간 공부했어요. 실제 점수는 58점과 49점으로 9점이나 차이가 나요. 그런데 모델은 공부 시간만 보니까 둘 다 56.9점이라고 예측해요. 두 학생은 수면 시간과 푼 문제 수가 달라요. 모델이 그 차이를 보려면 그 열도 입력으로 넣어야 해요. 이 셀은 수업 노트북에 없는 셀이에요. 이해를 도우려고 더했어요." + REAL, ("p1", "왜 필요한가"))
 
-o = [sec("big")] + head(EB1, "48은 입력 열 하나, 오늘은 입력 열 셋이에요", K1)
+o = [sec("big")] + head(EB1, "1강은 입력 열 하나, 오늘은 입력 열 셋이에요", K1)
 def flowbox(x, y, w, h, text, color, bg, fs=30, attrs="", mono_=True):
     return p(f"position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;border-radius:14px;border:3px solid {color};background:{bg};font-family:{MONO if mono_ else SANS};font-size:{fs}px;font-weight:700;line-height:{h - 6}px;text-align:center;color:{INK};white-space:nowrap", e(text), attrs)
 # 48, quiet
-o.append(label(96, 220, "48 단순 선형 회귀", GRAY, 30))
+o.append(label(96, 220, "단순 선형 회귀 (1강)", GRAY, 30))
 o.append(flowbox(96, 300, 250, 80, "area", GRAY, "#F1F0EC", 30))
 o.append(arrow(70, "#C9CED8", "", "position:absolute;left:366px;top:325px"))
 o.append(flowbox(456, 300, 300, 80, "LinearRegression", GRAY, "#F1F0EC", 26))
 o.append(arrow(70, "#C9CED8", "", "position:absolute;left:776px;top:325px"))
 o.append(flowbox(866, 300, 200, 80, "price", GRAY, "#F1F0EC", 30))
 # 50, the subject
-o.append(label(96, 470, "50 다중 선형 회귀", K1, 34, fade(1)))
+o.append(label(96, 470, "다중 선형 회귀 (오늘)", K1, 34, fade(1)))
 for i, (cn, kn, c_, bg) in enumerate(COLS):
     o.append(flowbox(96, 550 + i * 120, 340, 90, cn, c_, bg, 30, rise(1) + DELAY(i * 90)))
 o.append(f'<svg{WIPE(2)} style="position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible" viewBox="0 0 1920 1080">'
@@ -627,11 +627,11 @@ o.append(flowbox(670, 670, 360, 90, "LinearRegression", INK, "#FFFFFF", 28, rise
 o.append(arrow(80, "#9AA0AB", WIPE(3), "position:absolute;left:1050px;top:700px"))
 o.append(flowbox(1150, 670, 220, 90, "score", CY, CYB, 30, rise(3)))
 o.append(note(1420, 560, 400, "식이 w × x + b 하나에서 열마다 w가 붙는 모양으로 바뀌어요.", INK, 30, fade(4)))
-o.append(caption("만들기, fit, predict 세 줄은 48과 똑같아요. X에 넣는 열만 늘어요.", 950, 4))
-W("big", o, "48과 오늘을 한 그림에 놓아 봐요. 위쪽 회색이 48이에요. 면적 한 열이 모델에 들어가서 가격 하나가 나왔어요. 입력 열이 하나인 선형 회귀를 단순 선형 회귀라고 해요. 아래쪽이 오늘이에요. 공부 시간, 수면 시간, 푼 문제 수 세 열이 같은 LinearRegression에 들어가서 점수 하나가 나와요. 입력 열이 여러 개면 다중 선형 회귀예요. 모델 이름도, fit과 predict를 쓰는 방법도 48과 같아요. 바뀌는 건 X에 넣는 열의 개수뿐이에요.")
+o.append(caption("만들기, fit, predict 세 줄은 1강과 똑같아요. X에 넣는 열만 늘어요.", 950, 4))
+W("big", o, "1강과 오늘을 한 그림에 놓아 봐요. 위쪽 회색이 1강이에요. 면적 한 열이 모델에 들어가서 가격 하나가 나왔어요. 입력 열이 하나인 선형 회귀를 단순 선형 회귀라고 해요. 아래쪽이 오늘이에요. 공부 시간, 수면 시간, 푼 문제 수 세 열이 같은 LinearRegression에 들어가서 점수 하나가 나와요. 입력 열이 여러 개면 다중 선형 회귀예요. 모델 이름도, fit과 predict를 쓰는 방법도 1강과 같아요. 바뀌는 건 X에 넣는 열의 개수뿐이에요.")
 
 o = [sec("formula")] + head(EB1, "열마다 기울기가 하나씩 붙어요", K1)
-o.append(strip_parts(96, 200, 1728, 100, [("48   가격 = ", "#9AA0AB"), ("w", "#C9CED8"), (" × 면적 + ", "#9AA0AB"), ("b", "#C9CED8")], 36))
+o.append(strip_parts(96, 200, 1728, 100, [("1강  가격 = ", "#9AA0AB"), ("w", "#C9CED8"), (" × 면적 + ", "#9AA0AB"), ("b", "#C9CED8")], 36))
 FP = [("점수 = ", W_), ("w1", "#9CC2F5"), (" × 공부 + ", W_), ("w2", "#C7B5F5"), (" × 수면 + ", W_), ("w3", "#F2C46D"), (" × 문제 + ", W_), ("b", "#8FD8DE")]
 o.append(strip_parts(96, 340, 1728, 150, FP, 50, rise(1)))
 xs, _ = sline(96, 340, FP, 50)
@@ -641,17 +641,17 @@ for k, (i, t_, c_) in enumerate(LBL):
     o.append(lead_down(2 + (k == 3), xx, 470, 560 + (k % 2) * 70, c_, t_, 26))
 o.append(strip_parts(96, 760, 1728, 110, [("model.coef_", "#9CC2F5"), ("      = [w1, w2, w3]   ", W_), ("model.intercept_", "#8FD8DE"), (" = b", W_)], 38, fade(4)))
 o.append(caption("열이 몇 개든 기울기는 열 수만큼, 절편은 하나예요.", 950, 4))
-W("formula", o, "48의 직선은 가격 = w 곱하기 면적 더하기 b였어요. 오늘은 열이 셋이라 열마다 기울기가 하나씩 붙어요. w1은 공부 시간이 1시간 늘 때 점수가 얼마나 오르는지, w2는 수면 시간, w3는 푼 문제 1개에 대한 값이에요. 절편 b는 세 열이 모두 0일 때의 점수로 하나뿐이에요. fit을 하면 모델이 w1, w2, w3, b 네 숫자를 찾아요. 48에서 coef_가 배열이었던 이유가 여기 있어요. 열이 셋이면 coef_에 숫자 셋이 들어가요. 수업 주석의 Weight가 기울기, Bias가 절편이에요.")
+W("formula", o, "1강의 직선은 가격 = w 곱하기 면적 더하기 b였어요. 오늘은 열이 셋이라 열마다 기울기가 하나씩 붙어요. w1은 공부 시간이 1시간 늘 때 점수가 얼마나 오르는지, w2는 수면 시간, w3는 푼 문제 1개에 대한 값이에요. 절편 b는 세 열이 모두 0일 때의 점수로 하나뿐이에요. fit을 하면 모델이 w1, w2, w3, b 네 숫자를 찾아요. 1강에서 coef_가 배열이었던 이유가 여기 있어요. 열이 셋이면 coef_에 숫자 셋이 들어가요. 수업 주석의 Weight가 기울기, Bias가 절편이에요.")
 
-o = [sec("terms")] + head(EB1, "수업 주석의 낯선 말은 48에서 쓴 말로 바꿔 읽어요", K1)
+o = [sec("terms")] + head(EB1, "수업 주석의 낯선 말은 1강에서 쓴 말로 바꿔 읽어요", K1)
 TRW = [("피처(Feature), 독립변수, 입력", "문제", "X"), ("타깃(Target), 종속변수", "정답", "y"), ("가중치(Weight), 계수", "기울기 w", "model.coef_"),
        ("편향(Bias)", "절편 b", "model.intercept_"), ("상관계수", "두 열이 같이 오르내리는 정도", "df.corr()"), ("다중 선형 회귀", "입력 열이 여러 개인 선형 회귀", "X에 열 셋")]
 o += plain_rows(96, 210, 1728, TRW, [620, 600, 468], 1, 100, ("수업 주석에 나온 말", "이 덱에서 부르는 말", "코드"), 32, mono_cols=(2,))
 o.append(caption("독립변수는 내가 정해 넣는 값, 종속변수는 그 값에 따라 정해지는 값이라는 뜻이에요.", 950, 7))
-W("terms", o, "수업 노트북 주석에는 같은 것을 부르는 말이 여러 개 섞여 있어요. 피처, 독립변수, 입력은 모두 모델에 넣는 문제 쪽 열이에요. 코드에서는 X예요. 타깃과 종속변수는 맞혀야 하는 정답 열로 y예요. 가중치와 계수는 기울기, 편향은 절편이에요. 이 덱에서는 48처럼 문제, 정답, 기울기, 절편이라고 불러요. 처음 보는 말이 나오면 이 표에서 어느 칸인지 찾아보면 돼요. 독립변수는 내가 정해서 넣는 값이라 독립, 종속변수는 그 값에 따라 정해지는 값이라 종속이에요.")
+W("terms", o, "수업 노트북 주석에는 같은 것을 부르는 말이 여러 개 섞여 있어요. 피처, 독립변수, 입력은 모두 모델에 넣는 문제 쪽 열이에요. 코드에서는 X예요. 타깃과 종속변수는 맞혀야 하는 정답 열로 y예요. 가중치와 계수는 기울기, 편향은 절편이에요. 이 덱에서는 1강처럼 문제, 정답, 기울기, 절편이라고 불러요. 처음 보는 말이 나오면 이 표에서 어느 칸인지 찾아보면 돼요. 독립변수는 내가 정해서 넣는 값이라 독립, 종속변수는 그 값에 따라 정해지는 값이라 종속이에요.")
 
 # ---------- part 2 ----------
-o = [sec("data")] + head(EB2, "학생 10명의 공부, 수면, 문제 풀이 수와 점수예요", K2)
+o = [sec("data")] + head("들어가기", "학생 10명의 공부 시간, 수면 시간, 푼 문제 수와 점수예요", JP)
 CFS[0] = 24
 o += cell({"id": "c-data", "lines": DATAC, "n": 3}, 96, 196, 1000, sel="c-data")
 for i, (cn, kn, c_, bg) in enumerate(COLS):
@@ -667,28 +667,25 @@ o.append(bar(bx0 + 6, TY0 - 26, bx3 - bx0 - 12, 8, CS, fade(3)))
 o.append(label(bx0 + 6, TY0 - 70, "문제 X: 세 열", CS, 26, fade(3)))
 o.append(bar(bx3 + 6, TY0 - 26, WD[3] - 12, 8, CY, fade(3)))
 o.append(label(bx3 + 6, TY0 - 70, "정답 y", CY, 26, fade(3)))
-W("data", o, "수업 노트북의 다중 회귀 데이터예요. 딕셔너리로 DataFrame을 만들었어요. 키가 열 이름이 된다는 건 45에서 배웠어요. 열은 넷이에요. study_hours는 공부 시간, sleep_hours는 잠잔 시간, practice_count는 푼 문제 수, score는 시험 점수예요. 앞의 세 열이 문제 X, score가 정답 y가 돼요. 학생은 10명뿐이라 표 전체가 화면에 들어와요. 리스트 안 숫자 앞의 띄어쓰기는 줄을 맞추려고 넣은 거라 빼도 결과가 같아요." + REAL)
+W("data", o, "수업 노트북의 다중 회귀 데이터예요. 뒤 셀이 모두 이 df를 쓰니까 먼저 실행해 둬요. 딕셔너리로 DataFrame을 만들었어요. 키가 열 이름이 된다는 건 데이터 분석 1강에서 배웠어요. 열은 넷이에요. study_hours는 공부 시간, sleep_hours는 잠잔 시간, practice_count는 푼 문제 수, score는 시험 점수예요. 앞의 세 열이 문제 X, score가 정답 y가 돼요. 학생은 10명뿐이라 표 전체가 화면에 들어와요. 리스트 안 숫자 앞의 띄어쓰기는 줄을 맞추려고 넣은 거라 빼도 결과가 같아요." + REAL)
 
 o = [sec("seaborn")] + head(EB2, "seaborn은 표와 열 이름만 주면 matplotlib으로 그려 줘요", K2)
-SA = [tok("f1", "plt.scatter(", f"color:#F2C46D"), tok("da", "df[", f"color:{W_}"), tok("sx", '"study_hours"', f"color:#9CC2F5"), tok("ba", "]", f"color:{W_}"), tok("cm", ",&#160;", f"color:{W_}"),
-      tok("db", "df[", f"color:{W_}"), tok("sy", '"score"', f"color:#B8E8BE"), tok("bb", "]", f"color:{W_}"), tok("cl", ")", f"color:#F2C46D")]
-SB = [tok("f2", "sns.scatterplot(", f"color:#8FD8DE"), tok("dd", "data=df,&#160;", f"color:{W_}"), tok("xk", "x=", f"color:{W_}"), tok("sx", '"study_hours"', f"color:#9CC2F5"),
-      tok("yk", ",&#160;y=", f"color:{W_}"), tok("sy", '"score"', f"color:#B8E8BE"), tok("cl", ")", f"color:#8FD8DE")]
-STY = f"position:absolute;left:96px;top:210px;width:1728px;height:130px;background:{DARK};border-radius:22px;padding:0 48px;display:flex;align-items:center;font-family:{MONO};font-size:40px;font-weight:700;line-height:1.5;white-space:pre"
-o.append(f'<div id="sb-a"{MORPH_FROM()} style="{STY}">' + "".join(SA) + '</div>')
-o.append(f'<div id="sb-b"{MORPH(1, "sb-a")} style="{STY}">' + "".join(SB) + '</div>')
+SA = [("plt.scatter(", "#F2C46D"), ("df[", W_), ('"study_hours"', "#9CC2F5"), ("], df[", W_), ('"score"', "#B8E8BE"), ("]", W_), (")", "#F2C46D")]
+SB = [("sns.scatterplot(", "#8FD8DE"), ("data=df, x=", W_), ('"study_hours"', "#9CC2F5"), (", y=", W_), ('"score"', "#B8E8BE"), (")", "#8FD8DE")]
+o.append(strip_parts(96, 196, 1728, 100, SA, 38))
+o.append(strip_parts(96, 312, 1728, 100, SB, 38, rise(1)))
 c1 = crop("main-1.png", "crop-scatter1.png", (0, 0, 0.335, 1))
-o.append(img(96, 400, 440, c1, rise(2)))
-o.append(label(96, 400 + imh(c1, 440) + 12, "두 줄 모두 이 그림이 나와요", SUB, 24, rise(2)))
-LAY = [("df", "pandas 표", "45", INK), ("seaborn", "표에서 열 이름으로 값을 골라요", "오늘", CS), ("matplotlib", "그림판과 칸에 점을 찍어요", "47", GRAY)]
+o.append(img(96, 448, 430, c1, rise(2)))
+o.append(label(96, 448 + imh(c1, 430) + 10, "위아래 두 줄 모두 이 그림이 나와요", SUB, 24, rise(2)))
+LAY = [("df", "pandas 표", "데이터 분석 1강", INK), ("seaborn", "표에서 열 이름으로 값을 골라요", "오늘", CS), ("matplotlib", "그림판과 칸에 점을 찍어요", "데이터 분석 3강", GRAY)]
 for i, (nm, d_, ch, c_) in enumerate(LAY):
-    y = 420 + i * 170
+    y = 448 + i * 160
     o.append(f'<div{rise(3) + DELAY(i * 120)} style="position:absolute;left:760px;top:{y}px;width:1060px;height:120px;border-radius:18px;border:3px solid {c_ if i == 1 else LINE};background:{"#FFFFFF" if i == 1 else "#F1F0EC"};display:flex;flex-direction:row;align-items:center;gap:28px;padding:0 30px">'
              + p(f"width:240px;font-family:{MONO};font-size:34px;font-weight:700;color:{c_}", e(nm)) + p(f"flex:1;font-size:30px;font-weight:700;color:{INK}", e(d_)) + p(f"font-size:24px;color:{GRAY}", e(ch)) + '</div>')
     if i < 2:
-        o.append(f'<x-shape{fade(3)} kind="arrow-down" style="position:absolute;left:1270px;top:{y + 124}px;width:40px;height:42px;background:#C9CED8"></x-shape>')
-o.append(caption("sns는 seaborn을 줄여 부르는 이름이에요. 28의 import 모듈 as 별명이에요.", 950, 4))
-W("seaborn", o, "seaborn은 matplotlib 위에서 돌아가는 그래프 패키지예요. 47에서는 plt.scatter 괄호 안에 df 대괄호로 꺼낸 열 두 개를 넣었어요. seaborn은 data에 표를 통째로 주고, x와 y에는 열 이름을 글자로 적어요. 그러면 seaborn이 표에서 열을 꺼내서 matplotlib에게 그리라고 넘겨요. 두 줄 다 같은 산점도가 나와요. 열 이름만 적으면 되니 그래프 여러 개를 그릴 때 코드가 짧아지고, 축 이름도 열 이름으로 자동으로 붙어요. seaborn은 46에서 데이터를 불러올 때 이미 썼고, 그래프 함수는 오늘 처음 써요." + IMGN)
+        o.append(f'<x-shape{fade(3)} kind="arrow-down" style="position:absolute;left:1270px;top:{y + 122}px;width:40px;height:36px;background:#C9CED8"></x-shape>')
+o.append(caption("sns는 seaborn을 줄여 부르는 이름이에요. 파이썬 프로그래밍 17강의 import 모듈 as 별명이에요.", 950, 4))
+W("seaborn", o, "seaborn은 matplotlib 위에서 돌아가는 그래프 패키지예요. 데이터 분석 3강에서는 plt.scatter 괄호 안에 df 대괄호로 꺼낸 열 두 개를 넣었어요. seaborn은 data에 표를 통째로 주고, x와 y에는 열 이름을 글자로 적어요. 그러면 seaborn이 표에서 열을 꺼내서 matplotlib에게 그리라고 넘겨요. 두 줄 다 같은 산점도가 나와요. 열 이름만 적으면 되니 그래프 여러 개를 그릴 때 코드가 짧아지고, 축 이름도 열 이름으로 자동으로 붙어요. seaborn은 데이터 분석 2강에서 데이터를 불러올 때 이미 썼고, 그래프 함수는 오늘 처음 써요." + IMGN)
 
 o = [sec("subplots")] + head(EB2, "plt.subplots(1, 3): 그림판 하나를 그래프 칸 셋으로 나눠요", K2)
 SP = [("fig, ", W_), ("axes", "#9CC2F5"), (" = plt.subplots(", W_), ("1", "#F2C46D"), (", ", W_), ("3", "#B8E8BE"), (", ", W_), ("figsize=(16, 5)", "#C9CED8"), (")", W_)]
@@ -698,15 +695,16 @@ LBS = [(1, "칸 셋을 담은 배열", CS, 0), (3, "행 1개", OR, 1), (5, "열 
 for k, (i, t_, c_, lv) in enumerate(LBS):
     o.append(lead_down(1, xs[i] + tw(SP[i][0], 44) / 2, 300, 360 + lv * 56, c_, t_, 26))
 FY = 520
-o.append(f'<div id="fig" style="position:absolute;left:96px;top:{FY}px;width:1200px;height:340px;border-radius:16px;border:3px dashed #9AA0AB;background:#FFFFFF"></div>')
+o.append(f'<div id="fig" style="position:absolute;left:96px;top:{FY}px;width:900px;height:340px;border-radius:16px;border:3px dashed #9AA0AB;background:#FFFFFF"></div>')
 o.append(label(110, FY - 44, "fig (그림판)", GRAY, 26))
 for i in range(3):
-    o.append(f'<div{rise(2) + DELAY(i * 120)} style="position:absolute;left:{130 + i * 384}px;top:{FY + 34}px;width:350px;height:272px;border-radius:12px;border:3px solid {COLS[i][2]};background:{COLS[i][3]};display:flex;align-items:center;justify-content:center">'
+    o.append(f'<div{rise(2) + DELAY(i * 120)} style="position:absolute;left:{126 + i * 286}px;top:{FY + 34}px;width:268px;height:272px;border-radius:12px;border:3px solid {COLS[i][2]};background:{COLS[i][3]};display:flex;align-items:center;justify-content:center">'
              + p(f"font-family:{MONO};font-size:38px;font-weight:700;color:{COLS[i][2]}", f"axes[{i}]") + '</div>')
-CFS[0] = 26
-o += cell({"id": "c-ax", "lines": ["print(type(axes))", "print(axes.shape)"], "n": 19, "out": ["<class 'numpy.ndarray'>", "(3,)"]}, 1340, FY, 480, attrs=rise(3))
-o.append(caption("47은 칸이 하나라 ax 하나였어요. 칸이 셋이면 axes에서 번호로 꺼내요.", 950, 4))
-W("subplots", o, "점 그래프 셋을 한 줄로 나란히 그리려고 그림판을 칸으로 나눠요. 47에서는 plt.subplots에 figsize만 넣어서 칸이 하나인 그림판을 만들었어요. 오늘은 앞에 숫자 둘을 넣어요. 첫째는 행, 곧 줄의 개수이고 둘째는 열, 곧 한 줄에 놓을 칸의 개수예요. 1, 3이면 한 줄에 칸 셋이에요. figsize는 47처럼 가로, 세로 인치이고, 칸이 셋이라 가로를 16으로 넓혔어요. 칸이 여럿이면 axes에 칸들이 배열로 담겨요. 13의 리스트처럼 axes[0], axes[1], axes[2]로 꺼내고, 0번이 왼쪽 칸이에요. type과 shape를 찍는 셀은 이해를 도우려고 더했어요." + REAL)
+CFS[0] = 22
+o += cell({"id": "c-ax", "lines": ["fig, axes = plt.subplots(1, 3, figsize=(16, 5))", "print(type(axes))", "print(axes.shape)"], "n": 5, "out": ["<class 'numpy.ndarray'>", "(3,)"]}, 1036, FY, 788, attrs=rise(3))
+o.append(note(1036 + 105, FY + chight(3, 2) + 24, 660, "실행하면 이 아래에 빈 그래프 칸 셋도 그려져요.", SUB, 26, fade(3)))
+o.append(caption("데이터 분석 3강은 칸이 하나라 ax 하나였어요. 칸이 셋이면 axes에서 번호로 꺼내요.", 950, 4))
+W("subplots", o, "점 그래프 셋을 한 줄로 나란히 그리려고 그림판을 칸으로 나눠요. 데이터 분석 3강에서는 plt.subplots에 figsize만 넣어서 칸이 하나인 그림판을 만들었어요. 오늘은 앞에 숫자 둘을 넣어요. 첫째는 행, 곧 줄의 개수이고 둘째는 열, 곧 한 줄에 놓을 칸의 개수예요. 1, 3이면 한 줄에 칸 셋이에요. figsize는 데이터 분석 3강처럼 가로, 세로 인치이고, 칸이 셋이라 가로를 16으로 넓혔어요. 칸이 여럿이면 axes에 칸들이 배열로 담겨요. 파이썬 프로그래밍 2강의 리스트처럼 axes[0], axes[1], axes[2]로 꺼내고, 0번이 왼쪽 칸이에요. 셀을 실행하면 배열의 종류와 칸 수가 찍히고, 그 아래에 아직 비어 있는 칸 셋이 그려져요. 이 셀은 이해를 도우려고 더했어요." + REAL)
 
 o = [sec("sargs")] + head(EB2, "scatterplot 괄호 네 칸: 어느 표, 가로 열, 세로 열, 몇 번째 칸", K2)
 SG = [("sns.scatterplot(", "#8FD8DE"), ("data=df", "#E3B877"), (", ", W_), ('x="study_hours"', "#9CC2F5"), (", ", W_), ('y="score"', "#B8E8BE"), (", ", W_), ("ax=axes[0]", "#F2A0A0"), (")", "#8FD8DE")]
@@ -717,7 +715,7 @@ for k, (i, t_, c_, lv) in enumerate(ARG):
     o.append(lead_down(k + 1, xs[i] + 30, 320, 390 + lv * 60, c_, t_, 26))
 CFS[0] = 28
 TOP = 580
-o += cell({"id": "c-scat", "lines": SCAT, "n": 5}, 96, TOP, 1728, sel="c-scat")
+o += cell({"id": "c-scat", "lines": SCAT, "n": 6}, 96, TOP, 1728, sel="c-scat")
 for j, cn in enumerate(["study_hours", "sleep_hours", "practice_count"]):
     pre = 'sns.scatterplot(data=df, x="'
     o.append(tint(5, cx(96, pre) - 2, ly(TOP, 2 + j) - LH() / 2, tw(cn) + 4, LH(), COLS[j][2]))
@@ -726,7 +724,7 @@ for j, cn in enumerate(["study_hours", "sleep_hours", "practice_count"]):
 o.append(tag(cx(96, SCAT[4]) + 30, ly(TOP, 3), "세 줄은 x와 칸 번호만 달라요", INK, 5, 26))
 W("sargs", o, "scatterplot 괄호 안을 한 칸씩 봐요. data에는 그릴 표 df를 줘요. x에는 가로축에 놓을 열 이름을 적어요. 열 이름은 글자라서 따옴표로 감싸요. y에는 세로축 열 이름 score를 적어요. ax에는 앞 장에서 만든 칸 중 어디에 그릴지 적어요. axes[0]이 왼쪽 칸이에요. 모두 이름을 붙여 넣는 키워드 인자라서 순서를 바꿔 적어도 돼요. 수업 셀을 보면 세 줄이 거의 같고 x의 열 이름과 칸 번호만 달라요. ax를 빼먹으면 어떻게 되는지는 5파트에서 봐요.")
 
-o = [sec("sread")] + head(EB2, "공부와 문제 풀이는 오른쪽 위로 올라가고, 수면은 흩어져 있어요", K2)
+o = [sec("sread")] + head(EB2, "공부 시간과 푼 문제 수는 오른쪽 위로 올라가고, 수면은 흩어져 있어요", K2)
 IW = 1728
 o.append(img(96, 196, IW, "main-1.png", tid="i-sc"))
 IH = imh("main-1.png", IW)
@@ -735,11 +733,11 @@ for i, (cn, t_, c_) in enumerate([("study_hours", "점수와 같이 올라가요
 o.append(spot(2, 96 + IW / 3 + 4, 200, IW / 3 - 8, IH - 8))
 o.append(spot_off(3))
 o.append(caption("눈으로 본 정도를 숫자 하나로 재는 게 다음 장의 상관계수예요.", 950, 3))
-W("sread", o, "수업 셀을 실행하면 그래프 셋이 나란히 나와요. 왼쪽 공부 시간과 오른쪽 푼 문제 수는 점이 왼쪽 아래에서 오른쪽 위로 올라가요. 많이 할수록 점수가 높다는 뜻이에요. 가운데 수면 시간은 같은 8시간에서도 52점부터 87점까지 흩어져 있어서 한눈에 관계가 안 보여요. 축 이름 study_hours와 score는 seaborn이 열 이름으로 붙였어요. 이렇게 눈으로 본 관계를 숫자로 재는 게 47에서 배운 상관계수예요." + REAL + IMGN)
+W("sread", o, "수업 셀을 실행하면 그래프 셋이 나란히 나와요. 왼쪽 공부 시간과 오른쪽 푼 문제 수는 점이 왼쪽 아래에서 오른쪽 위로 올라가요. 많이 할수록 점수가 높다는 뜻이에요. 가운데 수면 시간은 같은 8시간에서도 52점부터 87점까지 흩어져 있어서 한눈에 관계가 안 보여요. 축 이름 study_hours와 score는 seaborn이 열 이름으로 붙였어요. 이렇게 눈으로 본 관계를 숫자로 재는 게 데이터 분석 3강에서 배운 상관계수예요." + REAL + IMGN)
 
 o = [sec("corr")] + head(EB2, "df.corr(): 모든 열 짝의 상관계수를 표 하나로 만들어요", K2)
 CFS[0] = 28
-o += cell({"id": "c-corr", "lines": ["corr = df.corr()", "corr.round(2)"], "n": 6}, 96, 196, 1100, sel="c-corr")
+o += cell({"id": "c-corr", "lines": ["corr = df.corr()", "corr.round(2)"], "n": 7}, 96, 196, 1100, sel="c-corr")
 CT, CW, RH = 196 + chight(2) + 30, [200, 200, 240, 120], 64
 o.append(df("t-corr", 96, CT, CN, CORRT, CW, fs=28, rh=RH, idx=CN, iw=250))
 o.append(box(1, 96 - 4, dfy(CT, RH, 3) - 4, 250 + sum(CW) + 32, RH + 4, CY, 4, 10))
@@ -747,20 +745,20 @@ o.append(tag(96 + 250 + sum(CW) + 60, dfy(CT, RH, 3) + RH / 2, "score 줄: 점�
 for i in range(4):
     o.append(ring(2, dfx(96, 250, CW, i) + CW[i] - 80, dfy(CT, RH, i) + 8, 60, RH - 20, GRAY, 4))
 o.append(tag(96 + 250 + sum(CW) + 60, dfy(CT, RH, 0) + RH / 2, "대각선 1.00: 자기 자신과는 늘 1", GRAY, 2, 28))
-o.append(tag(96 + 250 + sum(CW) + 60, dfy(CT, RH, 2) + RH / 2, "0.85: 공부와 문제 풀이도 같이 올라가요", CP, 3, 28))
-o.append(caption('47은 df["a"].corr(df["b"])로 두 열만, 오늘은 df.corr()로 모든 짝을 재요.', 950, 4))
-W("corr", o, "47에서 열 두 개의 상관계수를 corr로 구했어요. 괄호를 비우고 표에 바로 corr를 부르면 모든 열 짝의 상관계수를 표로 만들어요. 열이 넷이라 4행 4열이에요. 맨 아래 score 줄을 보면 공부 0.93, 수면 0.29, 문제 풀이 0.93이에요. 앞 장 그래프에서 본 그대로예요. 대각선은 자기 자신과의 상관계수라 늘 1이에요. 대각선을 사이에 두고 위와 아래가 같아요. 공부와 문제 풀이 사이도 0.85로 높아요. 이 숫자는 4파트에서 다시 봐요. 수업 셀은 corr만 만들었고, 표를 찍는 round(2) 줄은 보기 좋게 더했어요." + REAL)
+o.append(tag(96 + 250 + sum(CW) + 60, dfy(CT, RH, 2) + RH / 2, "0.85: 공부와 푼 문제 수도 같이 올라가요", CP, 3, 28))
+o.append(caption('데이터 분석 3강은 df["a"].corr(df["b"])로 두 열만, 오늘은 df.corr()로 모든 짝을 재요.', 950, 4))
+W("corr", o, "데이터 분석 3강에서 열 두 개의 상관계수를 corr로 구했어요. 괄호를 비우고 표에 바로 corr를 부르면 모든 열 짝의 상관계수를 표로 만들어요. 열이 넷이라 4행 4열이에요. 맨 아래 score 줄을 보면 공부 0.93, 수면 0.29, 푼 문제 수 0.93이에요. 앞 장 그래프에서 본 그대로예요. 대각선은 자기 자신과의 상관계수라 늘 1이에요. 대각선을 사이에 두고 위와 아래가 같아요. 공부와 푼 문제 수 사이도 0.85로 높아요. 이 숫자는 4파트에서 다시 봐요. 수업 셀은 corr만 만들었고, 표를 찍는 round(2) 줄은 보기 좋게 더했어요." + REAL)
 
 o = [sec("heat")] + head(EB2, "sns.heatmap: 상관계수 표를 색 칸으로 칠해요", K2)
 CFS[0] = 28
-o += cell({"id": "c-heat", "lines": HEATC, "n": 7}, 96, 196, 560, sel="c-heat")
+o += cell({"id": "c-heat", "lines": HEATC, "n": 8}, 96, 196, 560, sel="c-heat")
 HT = [(3, "칠할 표", INK), (4, "칸에 숫자 쓰기", OR), (5, "색의 가장 낮은 끝", BL), (6, "색의 가장 높은 끝", BL), (7, "소수 둘째 자리까지", GR)]
 for k, (i, t_, c_) in enumerate(HT):
     o.append(tag(690, ly(196, i), t_, c_, [1, 1, 2, 2, 3][k], 26))
 o.append(img(1060, 196, 760, "main-2.png", rise(1)))
-o.append(note(96, 196 + chight(11) + 30, 900, 'fmt의 ".2f"는 13의 f-string에서 쓴 :.2f와 같은 뜻이에요. 빼면 0.849…처럼 길게 나와요.', SUB, 26, fade(3)))
+o.append(note(96, 196 + chight(11) + 30, 900, 'fmt의 ".2f"는 파이썬 프로그래밍 2강의 f-string에서 쓴 :.2f와 같은 뜻이에요. 빼면 0.00 자리에 9.2e-17 같은 글자가 나와요.', SUB, 26, fade(3)))
 o.append(caption("밝을수록 같이 올라가는 사이, 어두울수록 반대로 움직이는 사이예요.", 950, 4))
-W("heat", o, "수업의 마지막 셀이에요. heatmap은 표의 숫자를 색으로 칠해서 한눈에 보게 해 주는 그래프예요. 첫째 자리에 앞 장의 corr 표를 넣어요. annot을 True로 하면 칸마다 숫자를 써 줘요. vmin과 vmax는 색 막대의 아래 끝과 위 끝이에요. 상관계수는 -1부터 1까지라 그 범위로 정했어요. fmt는 숫자 모양이에요. 점 2 f는 13의 f-string에서 쓴 소수 둘째 자리와 같은 뜻이에요. 그림에서 밝은 칸이 같이 올라가는 사이예요. 수면 줄은 붉은 색이라 다른 열과 관계가 약해요. 수업 셀처럼 인자마다 줄을 바꿔 적어도 한 줄로 적은 것과 같아요." + REAL + IMGN)
+W("heat", o, "수업의 마지막 셀이에요. heatmap은 표의 숫자를 색으로 칠해서 한눈에 보게 해 주는 그래프예요. 첫째 자리에 앞 장의 corr 표를 넣어요. annot을 True로 하면 칸마다 숫자를 써 줘요. vmin과 vmax는 색 막대의 아래 끝과 위 끝이에요. 상관계수는 -1부터 1까지라 그 범위로 정했어요. fmt는 숫자 모양이에요. 점 2 f는 파이썬 프로그래밍 2강의 f-string에서 쓴 소수 둘째 자리와 같은 뜻이에요. 빼면 0.85처럼 짧게 나오는 칸도 있지만, 공부와 수면 칸은 9.2e-17로 나와요. 0에 아주 가까운 수를 줄여 적은 글자예요. 그림에서 밝은 칸이 같이 올라가는 사이예요. 수면 줄은 붉은 색이라 다른 열과 관계가 약해요. 수업 셀처럼 인자마다 줄을 바꿔 적어도 한 줄로 적은 것과 같아요." + REAL + IMGN)
 
 o = [sec("vmin")] + head(EB2, "vmin, vmax를 빼면 0.00이 가장 어두운 색이 돼요", K2)
 o.append(img(96, 230, 820, "main-2.png", tid="i-v1"))
@@ -792,24 +790,24 @@ W("minus", o, "수업 노트북의 히트맵 셀 아래에 경고가 두 줄 나
 # ---------- part 3 ----------
 o = [sec("xy"), NEXT()] + head(EB3, "X에 열 셋: 대괄호 두 겹 안에 열 이름 리스트를 넣어요", K3)
 CFS[0] = 28
-o += cell({"id": "c-xy", "lines": XYC, "n": 8, "out": ["(10, 3) (10,)"]}, 96, 196, 1300, sel="c-xy")
+o += cell({"id": "c-xy", "lines": XYC, "n": 9, "out": ["(10, 3) (10,)"]}, 96, 196, 1300, sel="c-xy")
 for j, (cn, kn, c_, bg) in enumerate(COLS):
     pre = 'X = df[[' + ", ".join(f'"{c}"' for c in CN[:j]) + (", " if j else "")
     o.append(tint(1, cx(96, pre) - 2, ly(196, 0) - LH() / 2, tw(f'"{cn}"') + 4, LH(), c_))
 o.append(tint(2, cx(96, "X = df[") - 2, ly(196, 0) - LH() / 2, tw("[") + 4, LH(), RED))
 o.append(tint(2, cx(96, XYC[0][:-1]) - 2, ly(196, 0) - LH() / 2, tw("]") + 4, LH(), RED))
-o.append(tag(cx(96, XYC[1]) + 40, ly(196, 1), "정답은 48처럼 한 겹, 한 줄", CY, 3, 26))
+o.append(tag(cx(96, XYC[1]) + 40, ly(196, 1), "정답은 1강처럼 한 겹, 한 줄", CY, 3, 26))
 TY = 196 + chight(3, 1) + 50
 o.append(df("t-x", 96, TY, CN[:3], [r[:3] for r in ROWS[:3]], [200, 200, 240], fs=28, rh=56, iw=40, attrs=rise(3)))
 o.append(label(96, TY + 56 * 4 + 16, "X.head(3)  →  (10, 3)  10행 3열 표", CS, 28, rise(3), True))
-o.append(note(1000, TY, 820, '48은 X = office[["area"]]로 (200, 1)이었어요. 리스트에 열 이름을 더 적으면 열이 늘어요.', INK, 30, fade(4)))
+o.append(note(1000, TY, 820, '1강은 X = office[["area"]]로 (200, 1)이었어요. 리스트에 열 이름을 더 적으면 열이 늘어요.', INK, 30, fade(4)))
 o.append(caption("fit에 넣을 문제는 언제나 표예요. 열이 하나든 셋이든 대괄호는 두 겹이에요.", 950, 4))
-W("xy", o, "수업 노트북은 히트맵에서 끝났어요. 여기서부터는 같은 데이터로 학습까지 이어 가요. 먼저 문제 X와 정답 y를 나눠요. X는 df 대괄호 안에 열 이름 셋을 담은 리스트를 넣어요. 바깥 대괄호는 열을 고르는 괄호이고 안쪽은 리스트 괄호라 두 겹이에요. 45에서 열 두 개를 고를 때와 같은 모양이에요. shape를 찍으면 10행 3열이에요. 정답 y는 48처럼 열 이름 하나라 한 겹이고 값 10개짜리 한 줄이에요. X.head(3)은 이해를 도우려고 따로 실행한 셀이에요." + REAL, ("p3", "세 열로 학습하기"))
+W("xy", o, "수업 노트북은 히트맵에서 끝났어요. 여기서부터는 같은 데이터로 학습까지 이어 가요. 먼저 문제 X와 정답 y를 나눠요. X는 df 대괄호 안에 열 이름 셋을 담은 리스트를 넣어요. 바깥 대괄호는 열을 고르는 괄호이고 안쪽은 리스트 괄호라 두 겹이에요. 데이터 분석 1강에서 열 두 개를 고를 때와 같은 모양이에요. shape를 찍으면 10행 3열이에요. 정답 y는 1강처럼 열 이름 하나라 한 겹이고 값 10개짜리 한 줄이에요. X.head(3)은 이해를 도우려고 따로 실행한 셀이에요." + REAL, ("p3", "세 열로 학습하기"))
 
-o = [sec("fit"), NEXT()] + head(EB3, "fit은 48과 똑같아요. coef_에 기울기 셋이 X 열 순서대로 들어가요", K3)
+o = [sec("fit"), NEXT()] + head(EB3, "fit은 1강과 똑같아요. coef_에 기울기 셋이 X 열 순서대로 들어가요", K3)
 CFS[0] = 28
-o += cell({"id": "c-fit", "lines": FITC, "n": 9, "out": FITO}, 96, 196, 1300, sel="c-fit")
-o.append(hl(96, 196, 1300, 1, 1, "run", 1, "48과 같은 줄"))
+o += cell({"id": "c-fit", "lines": FITC, "n": 10, "out": FITO}, 96, 196, 1300, sel="c-fit")
+o.append(hl(96, 196, 1300, 1, 1, "run", 1, "1강과 같은 줄"))
 o.append(underline(2, cx(96, "기울기 w: [", True), cx(96, "기울기 w: [5.80222725 2.68100001 0.63219852", True), oyy(196, 5, 0) + LH() / 2, CS, 5))
 BY = 640
 for i, (cn, kn, c_, bg) in enumerate(COLS):
@@ -820,12 +818,12 @@ for i, (cn, kn, c_, bg) in enumerate(COLS):
 o.append(vbox(1416, BY + 110, 400, 110, "b = 17.66", TEAL, K3BG, 40, rise(4)))
 o.append(label(1416, BY + 30, "intercept_", TEAL, 28, rise(4), True))
 o.append(caption("coef_의 첫째 칸은 X의 첫째 열 study_hours의 기울기예요.", 950, 5))
-W("fit", o, "모델을 만들고 fit하는 두 줄은 48과 글자 하나 다르지 않아요. X에 열이 셋이라는 것만 달라요. coef_를 찍으면 숫자 셋이 든 배열이 나와요. 48에서는 하나라 [0]으로 꺼냈죠. 순서는 X를 만들 때 적은 열 순서와 같아요. 첫째 5.80은 study_hours, 둘째 2.68은 sleep_hours, 셋째 0.63은 practice_count의 기울기예요. intercept_는 숫자 하나로 17.66이에요. 아래 상자는 소수 둘째 자리로 줄여 적었어요." + REAL)
+W("fit", o, "모델을 만들고 fit하는 두 줄은 1강과 글자 하나 다르지 않아요. X에 열이 셋이라는 것만 달라요. coef_를 찍으면 숫자 셋이 든 배열이 나와요. 1강에서는 하나라 [0]으로 꺼냈죠. 순서는 X를 만들 때 적은 열 순서와 같아요. 첫째 5.80은 study_hours, 둘째 2.68은 sleep_hours, 셋째 0.63은 practice_count의 기울기예요. intercept_는 숫자 하나로 17.66이에요. 아래 상자는 소수 둘째 자리로 줄여 적었어요." + REAL)
 
 o = [sec("coefread"), NEXT()] + head(EB3, "기울기 읽기: 나머지 두 열은 그대로 두고, 그 열만 1 늘리면", K3)
 CFS[0] = 24
 MOREC = ["more = pd.DataFrame({", '    "study_hours":    [3, 4, 3, 3],', '    "sleep_hours":    [7, 7, 8, 7],', '    "practice_count": [20, 20, 20, 21]', "})", "model.predict(more).round(2)"]
-o += cell({"id": "c-more", "lines": MOREC, "n": 23, "out": ["array([66.48, 72.28, 69.16, 67.11])"]}, 96, 196, 820, sel="c-more")
+o += cell({"id": "c-more", "lines": MOREC, "n": 11, "out": ["array([66.48, 72.28, 69.16, 67.11])"]}, 96, 196, 820, sel="c-more")
 for j in range(3):
     pre = MOREC[1 + j].split("[")[0] + "[3, " if j == 0 else MOREC[1 + j].split("[")[0] + "[7, 7, " if j == 1 else MOREC[3].split("[")[0] + "[20, 20, 20, "
     o.append(tint(1, cx(96, pre) - 2, ly(196, 1 + j) - LH() / 2, tw("4" if j == 0 else "8" if j == 1 else "21") + 4, LH(), COLS[j][2]))
@@ -839,15 +837,15 @@ for i, (t_, v, d_, c_, bg) in enumerate(BARS):
         o.append(bar(X0 + (66.48 - 60) * SC, y + 64, (v - 66.48) * SC, 46, c_, WIPE(3) + DELAY(i * 120 + 200)))
     o.append(label(X0 + (v - 60) * SC + 16, y + 66, f"{v:.2f}" + (f"  {d_}" if d_ else ""), c_ if d_ else GRAY, 30, rise(2 + (i > 0)) + DELAY(i * 120 + 300)))
 o.append(note(96, 196 + chight(6, 1) + 40, 820, "기준보다 오른 만큼이 그 열의 기울기예요. 문제 1개가 0.63점으로 작은 건 단위가 작아서예요. 10개면 6.3점이에요.", INK, 28, fade(4)))
-W("coefread", o, "기울기 하나를 읽는 법이에요. 공부 3시간, 수면 7시간, 문제 20개인 학생을 기준으로 66.48점이에요. 다른 두 열은 그대로 두고 공부만 1시간 늘리면 72.28점으로 5.80점 올라요. 바로 공부의 기울기예요. 수면만 1시간 늘리면 2.68점, 문제만 1개 늘리면 0.63점 올라요. 그래서 기울기는 나머지 열은 그대로 두고 그 열만 1 늘렸을 때 바뀌는 점수라고 읽어요. 문제 풀이 기울기가 작아 보이는 건 1개라는 단위가 작아서예요. 10개를 더 풀면 6.3점이라 기울기 크기만 보고 어느 열이 더 중요하다고 말하면 안 돼요. 이 셀은 이해를 도우려고 더했고, 막대는 그 출력으로 그렸어요." + REAL)
+W("coefread", o, "기울기 하나를 읽는 법이에요. 공부 3시간, 수면 7시간, 문제 20개인 학생을 기준으로 66.48점이에요. 다른 두 열은 그대로 두고 공부만 1시간 늘리면 72.28점으로 5.80점 올라요. 바로 공부의 기울기예요. 수면만 1시간 늘리면 2.68점, 문제만 1개 늘리면 0.63점 올라요. 그래서 기울기는 나머지 열은 그대로 두고 그 열만 1 늘렸을 때 바뀌는 점수라고 읽어요. 푼 문제 수의 기울기가 작아 보이는 건 1개라는 단위가 작아서예요. 10개를 더 풀면 6.3점이라 기울기 크기만 보고 어느 열이 더 중요하다고 말하면 안 돼요. 이 셀은 이해를 도우려고 더했고, 막대는 그 출력으로 그렸어요." + REAL)
 
 o = [sec("predict"), NEXT()] + head(EB3, "predict는 열마다 기울기를 곱해서 더하고 b를 더해요", K3)
 CFS[0] = 26
 PREDC = ['new = pd.DataFrame({"study_hours": [3], "sleep_hours": [7], "practice_count": [20]})', "model.predict(new)"]
-o += cell({"id": "c-pred", "lines": PREDC, "n": 11, "out": ["array([66.4778603])"]}, 96, 196, 1728, sel="c-pred")
+o += cell({"id": "c-pred", "lines": PREDC, "n": 12, "out": ["array([66.4778603])"]}, 96, 196, 1728, sel="c-pred")
 HANDC = ["w = model.coef_", "b = model.intercept_", "print(3 * w[0] + 7 * w[1] + 20 * w[2] + b)"]
 H2 = 196 + chight(2, 1) + 30
-o += cell({"id": "c-hand", "lines": HANDC, "n": 12, "out": ["66.47786029820003"]}, 96, H2, 1100, attrs=rise(1))
+o += cell({"id": "c-hand", "lines": HANDC, "n": 13, "out": ["66.47786029820001"]}, 96, H2, 1100, attrs=rise(1))
 EQ = [("3", "×", "5.80", CS, CSB), ("7", "×", "2.68", CL, CLB), ("20", "×", "0.63", CP, CPB)]
 EY = 700
 x = 96
@@ -859,14 +857,14 @@ o.append(vbox(x, EY, 220, 110, "17.66", TEAL, K3BG, 36, rise(2) + DELAY(360)))
 o.append(p(f"position:absolute;left:{x + 236}px;top:{EY + 28}px;font-size:44px;font-weight:700;color:{GRAY}", "=", rise(3)))
 o.append(vbox(x + 300, EY, 240, 110, "66.48", INK, "#FFFFFF", 44, rise(3)))
 o.append(caption("predict는 행마다 이 덧셈을 해요. 상자의 기울기는 소수 둘째 자리로 줄였어요.", 950, 4))
-W("predict", o, "처음 보는 학생의 점수를 예측해요. 공부 3시간, 수면 7시간, 문제 20개예요. 48처럼 predict에는 학습 때와 같은 열 이름의 표를 넣어요. 열이 셋이니 딕셔너리 키도 셋이에요. 66.48점이 나왔어요. predict가 안에서 하는 계산을 직접 해 보면 3 곱하기 w1, 7 곱하기 w2, 20 곱하기 w3에 b를 더한 값과 똑같아요. 열 이름과 값의 짝을 같은 색으로 칠했어요. 손으로 계산하는 셀은 이해를 도우려고 더했어요." + REAL)
+W("predict", o, "처음 보는 학생의 점수를 예측해요. 공부 3시간, 수면 7시간, 문제 20개예요. 1강처럼 predict에는 학습 때와 같은 열 이름의 표를 넣어요. 열이 셋이니 딕셔너리 키도 셋이에요. 66.48점이 나왔어요. predict가 안에서 하는 계산을 직접 해 보면 3 곱하기 w1, 7 곱하기 w2, 20 곱하기 w3에 b를 더한 값과 똑같아요. 열 이름과 값의 짝을 같은 색으로 칠했어요. 손으로 계산하는 셀은 이해를 도우려고 더했어요." + REAL)
 
 o = [sec("score"), NEXT()] + head(EB3, "세 열 모델은 R²가 0.87에서 0.99로, 평균 오차는 4.26점에서 1.17점으로", K3)
 CFS[0] = 24
 SCOREC = ["from sklearn.metrics import mean_absolute_error, r2_score", "", "y_pred = model.predict(X)", 'print(f"세 열 MAE {mean_absolute_error(y, y_pred):.2f} | R2 {r2_score(y, y_pred):.2f}")', "",
           'p1 = one.predict(df[["study_hours"]])', 'print(f"공부 열 MAE {mean_absolute_error(y, p1):.2f} | R2 {r2_score(y, p1):.2f}")']
-o += cell({"id": "c-score", "lines": SCOREC, "n": 13, "out": ["세 열 MAE 1.17 | R2 0.99", "공부 열 MAE 4.26 | R2 0.87"]}, 96, 196, 1728, sel="c-score")
-o.append(hl(96, 196, 1728, 5, 1, "mark", 1, "5쪽의 공부 열 모델"))
+o += cell({"id": "c-score", "lines": SCOREC, "n": 14, "out": ["세 열 MAE 1.17 | R2 0.99", "공부 열 MAE 4.26 | R2 0.87"]}, 96, 196, 1728, sel="c-score")
+o.append(hl(96, 196, 1728, 5, 1, "mark", 1, "6쪽의 공부 열 모델"))
 SY = 196 + chight(7, 2) + 60
 o.append(p(f"position:absolute;left:96px;top:{SY}px;font-size:30px;font-weight:700;color:{SUB}", "R²", rise(2)))
 o.append(p(f"position:absolute;left:96px;top:{SY + 40}px;font-size:120px;font-weight:900;line-height:1.1;color:#9AA0AB", "0.87", rise(2)))
@@ -874,18 +872,18 @@ o.append(arrow(110, "#C9CED8", WIPE(3), f"position:absolute;left:400px;top:{SY +
 o.append(p(f"position:absolute;left:560px;top:{SY + 40}px;font-size:120px;font-weight:900;line-height:1.1;color:{CY}", "0.99", rise(3)))
 o.append(note(1000, SY + 30, 820, "MAE 4.26 → 1.17점. 점수 단위라 '평균 1점쯤 틀린다'로 읽어요.", INK, 32, fade(4)))
 o.append(note(1000, SY + 170, 820, "학습에 쓴 10명으로 채점한 점수라 실제보다 좋게 나와요.", SUB, 28, fade(4)))
-W("score", o, "48에서 배운 채점 함수로 두 모델을 비교해요. 괄호 안 순서는 늘 정답, 예측이에요. 세 열 모델은 평균 1.17점쯤 틀리고 R제곱은 0.99예요. 5쪽의 공부 열 모델은 평균 4.26점 틀리고 R제곱이 0.87이에요. 열을 같이 넣으니 오차가 4분의 1 정도로 줄었어요. 다만 학생이 10명뿐이고, 학습에 쓴 그 10명으로 채점했어요. 처음 보는 학생에게도 이렇게 잘 맞을지는 알 수 없어요. 학습용과 채점용을 나누는 방법은 머신러닝 기초 다음에 배워요." + REAL)
+W("score", o, "1강에서 배운 채점 함수로 두 모델을 비교해요. 괄호 안 순서는 늘 정답, 예측이에요. 세 열 모델은 평균 1.17점쯤 틀리고 R제곱은 0.99예요. 6쪽의 공부 열 모델은 평균 4.26점 틀리고 R제곱이 0.87이에요. 열을 같이 넣으니 오차가 4분의 1 정도로 줄었어요. 다만 학생이 10명뿐이고, 학습에 쓴 그 10명으로 채점했어요. 처음 보는 학생에게도 이렇게 잘 맞을지는 알 수 없어요. 다음 4강에서 학습에 쓰지 않은 학생으로 채점해요." + REAL)
 
 o = [sec("truepred"), NEXT()] + head(EB3, "열이 셋이면 직선을 못 그려요. 정답과 예측을 점으로 비교해요", K3)
 CFS[0] = 24
 TPC = ["plt.figure(figsize=(6, 5))", 'plt.scatter(y, y_pred, s=60, label="학생 10명")', 'plt.plot([40, 90], [40, 90], color="red", label="정답 = 예측")',
        'plt.xlabel("정답 점수")', 'plt.ylabel("예측 점수")', "plt.legend()", "plt.show()"]
-o += cell({"id": "c-tp", "lines": TPC, "n": 14}, 96, 196, 1000, sel="c-tp")
+o += cell({"id": "c-tp", "lines": TPC, "n": 15}, 96, 196, 1000, sel="c-tp")
 o.append(hl(96, 196, 1000, 2, 1, "mark", 2))
 o.append(img(1150, 196, 670, "main-3.png", rise(1)))
 o.append(note(96, 196 + chight(7) + 40, 1000, "빨간 선은 (40, 40)과 (90, 90)을 이은 선이에요. 가로가 정답, 세로가 예측이라 점이 선에 붙을수록 잘 맞힌 거예요.", INK, 30, fade(3)))
-o.append(caption("입력 열이 셋이면 축이 넷 필요해서 48처럼 직선 그림을 못 그려요.", 950, 4))
-W("truepred", o, "48에서는 산점도 위에 모델의 직선을 그렸어요. 오늘은 입력 열이 셋이라 점수까지 축이 네 개 필요해서 종이에 그릴 수 없어요. 그래서 가로에 정답, 세로에 예측을 놓고 학생마다 점을 찍어요. 빨간 선은 정답과 예측이 같은 자리예요. 40에서 90까지 두 점을 이은 선이에요. 점이 선에 붙어 있을수록 잘 맞힌 거예요. 거의 모든 점이 선 가까이 있어서 R제곱 0.99와 맞아요. 이 그래프 셀은 이해를 도우려고 더했어요." + REAL + IMGN)
+o.append(caption("입력 열이 셋이면 축이 넷 필요해서 1강처럼 직선 그림을 못 그려요.", 950, 4))
+W("truepred", o, "1강에서는 산점도 위에 모델의 직선을 그렸어요. 오늘은 입력 열이 셋이라 점수까지 축이 네 개 필요해서 종이에 그릴 수 없어요. 그래서 가로에 정답, 세로에 예측을 놓고 학생마다 점을 찍어요. 빨간 선은 정답과 예측이 같은 자리예요. 40에서 90까지 두 점을 이은 선이에요. 점이 선에 붙어 있을수록 잘 맞힌 거예요. 거의 모든 점이 선 가까이 있어서 R제곱 0.99와 맞아요. 이 그래프 셀은 이해를 도우려고 더했어요." + REAL + IMGN)
 
 # ---------- part 4 ----------
 o = [sec("each")] + head(EB4, "혼자 배운 기울기와 같이 배운 기울기는 달라요", K4)
@@ -893,36 +891,40 @@ CFS[0] = 24
 EACHC = ['cols = ["study_hours", "sleep_hours", "practice_count"]', "for col in cols:", "    m = LinearRegression()", "    m.fit(df[[col]], y)", "    r2 = r2_score(y, m.predict(df[[col]]))",
          '    print(f"{col:15} 혼자 기울기 {m.coef_[0]:5.2f} | R2 {r2:.2f}")']
 EACHO = ["study_hours     혼자 기울기  8.90 | R2 0.87", "sleep_hours     혼자 기울기  3.29 | R2 0.08", "practice_count  혼자 기울기  1.54 | R2 0.87"]
-o += cell({"id": "c-each", "lines": EACHC, "n": 15, "out": EACHO}, 96, 196, 1100, sel="c-each")
+o += cell({"id": "c-each", "lines": EACHC, "n": 16, "out": EACHO}, 96, 196, 1100, sel="c-each")
 TRE = [("study_hours", "8.90", "5.80"), ("sleep_hours", "3.29", "2.68"), ("practice_count", "1.54", "0.63")]
 o += plain_rows(1240, 220, 570, TRE, [290, 140, 140], 1, 80, ("열", "혼자", "같이"), 30, mono_cols=(0, 1, 2), ids=["re0", "re1", "re2"])
 o.append(box(2, 1226, 220 + 58 - 6, 594, 80 + 12, CS, 4, 10))
-o.append(note(1250, 560, 570, "공부와 문제 풀이는 같이 오르내려요(상관계수 0.85). 같이 넣으면 둘이 점수 몫을 나눠 가져요.", INK, 28, fade(3)))
+o.append(note(1250, 560, 570, "공부와 푼 문제 수는 같이 오르내려요(상관계수 0.85). 같이 넣으면 둘이 점수 몫을 나눠 가져요.", INK, 28, fade(3)))
 o.append(caption("기울기는 같이 넣은 열에 따라 달라져요. 열을 바꾸면 기울기 읽기도 다시 해요.", 950, 4))
-W("each", o, "열마다 따로 학습한 기울기와 세 열을 같이 학습한 기울기를 비교해요. for 문으로 열 하나씩 모델을 만들었어요. 공부 열만 넣으면 기울기가 8.90인데, 세 열을 같이 넣으면 5.80으로 줄어요. 문제 풀이도 1.54에서 0.63으로 줄어요. 공부를 많이 한 학생이 문제도 많이 풀어서 두 열이 같이 오르내리기 때문이에요. 혼자일 때는 공부 열이 문제 풀이 몫까지 가져갔어요. 같이 넣으면 모델이 몫을 나눠요. 그래서 기울기 하나는 함께 넣은 열이 무엇인지와 같이 읽어요. 이 셀은 이해를 도우려고 더했어요." + REAL, ("p4", "한 열 모델과 비교"))
+W("each", o, "열마다 따로 학습한 기울기와 세 열을 같이 학습한 기울기를 비교해요. for 문으로 열 하나씩 모델을 만들었어요. 공부 열만 넣으면 기울기가 8.90인데, 세 열을 같이 넣으면 5.80으로 줄어요. 푼 문제 수도 1.54에서 0.63으로 줄어요. 공부를 많이 한 학생이 문제도 많이 풀어서 두 열이 같이 오르내리기 때문이에요. 혼자일 때는 공부 열이 푼 문제 수의 몫까지 가져갔어요. 같이 넣으면 모델이 몫을 나눠요. 그래서 기울기 하나는 함께 넣은 열이 무엇인지와 같이 읽어요. 이 셀은 이해를 도우려고 더했어요." + REAL, ("p4", "한 열 모델과 비교"))
 
-o = [sec("sleep")] + head(EB4, "수면은 혼자 R² 0.08이지만, 세 열에 넣으면 0.94가 0.99로 올라요", K4)
-CFS[0] = 24
-NSC = ['two_cols = ["study_hours", "practice_count"]', "m2 = LinearRegression()", "m2.fit(df[two_cols], y)", 'print(f"수면 뺀 두 열 R2 {r2_score(y, m2.predict(df[two_cols])):.2f}")', 'print(f"세 열 R2 {r2_score(y, y_pred):.2f}")']
-o += cell({"id": "c-ns", "lines": NSC, "n": 16, "out": ["수면 뺀 두 열 R2 0.94", "세 열 R2 0.99"]}, 96, 196, 1200, sel="c-ns")
-RB = [("수면 혼자", 0.08, CL), ("공부 + 문제", 0.94, CP), ("공부 + 수면 + 문제", 0.99, CY)]
-BY0 = 196 + chight(5, 2) + 70
-for i, (t_, v, c_) in enumerate(RB):
-    y = BY0 + i * 110
-    o.append(label(96, y + 12, t_, INK, 30, rise(1 + i)))
-    o.append(bar(520, y, v * 1100, 64, c_, WIPE(1 + i)))
-    o.append(label(520 + v * 1100 + 18, y + 12, f"R² {v:.2f}", c_, 32, rise(1 + i)))
-o.append(note(1340, 196, 480, "5쪽의 1번과 5번 학생은 공부가 같은데 점수가 9점 달랐어요. 그 차이를 수면이 설명해요.", INK, 28, fade(4)))
-o.append(caption("상관계수가 낮은 열도 다른 열과 같이 넣으면 쓸모가 있을 수 있어요.", 950, 4))
-W("sleep", o, "수면 열은 쓸모가 없을까요? 앞 장에서 수면 혼자로 학습한 R제곱은 0.08이었어요. 상관계수도 0.29로 낮았죠. 그런데 공부와 문제 풀이 두 열 모델에 수면을 더하면 R제곱이 0.94에서 0.99로 올라요. 공부와 문제 풀이로 설명하고 남은 차이를 수면이 설명하기 때문이에요. 5쪽의 1번과 5번 학생이 그 예예요. 공부 시간은 같은데 8시간 잔 학생이 9점 높았어요. 그러니 상관계수만 보고 열을 바로 빼지 말고 넣었을 때와 뺐을 때 점수를 비교해 봐요. 다만 10명 데이터라 우연일 수도 있어요. 이 셀은 이해를 도우려고 더했어요." + REAL)
+o = [sec("sleep")] + head(EB4, "수면을 더하면 R²가 올라요. 그런데 뜻 없는 난수를 더해도 올라요", K4)
+CFS[0] = 22
+NSC = ['two_cols = ["study_hours", "practice_count"]', "m2 = LinearRegression()", "m2.fit(df[two_cols], y)", 'print(f"수면 뺀 두 열 R2 {r2_score(y, m2.predict(df[two_cols])):.4f}")', 'print(f"세 열 R2 {r2_score(y, y_pred):.4f}")']
+o += cell({"id": "c-ns", "lines": NSC, "n": 17, "out": ["수면 뺀 두 열 R2 0.9383", "세 열 R2 0.9900"]}, 96, 190, 1060, sel="c-ns")
+RNC = ["import numpy as np", "", "rng = np.random.default_rng(42)", "junk = df[two_cols].copy()", 'junk["random"] = rng.normal(0, 1, 10)', "m3 = LinearRegression()", "m3.fit(junk, y)", 'print(f"난수 더한 세 열 R2 {r2_score(y, m3.predict(junk)):.4f}")']
+RNT = 190 + chight(5, 2) + 28
+o += cell({"id": "c-rn", "lines": RNC, "n": 18, "out": ["난수 더한 세 열 R2 0.9449"]}, 96, RNT, 1060, attrs=rise(2))
+o.append(tag(tx(96, RNC[4:5]), ly(RNT, 4), "학생과 상관없는 숫자 10개", RED, 2, 24))
+RB = [("수면 혼자", 0.08, CL, 1), ("공부 + 문제", 0.9383, CP, 1), ("공부 + 문제 + 수면", 0.9900, CY, 1), ("공부 + 문제 + 난수", 0.9449, RED, 3)]
+for i, (t_, v, c_, k_) in enumerate(RB):
+    y = 190 + i * 106
+    o.append(label(1220, y, t_, INK, 26, rise(k_) + DELAY(i * 100 if k_ == 1 else 0)))
+    o.append(bar(1220, y + 38, v * 430, 44, c_, WIPE(k_) + DELAY(i * 100 if k_ == 1 else 0)))
+    o.append(label(1220 + v * 430 + 14, y + 42, f"R² {v:.4f}" if i else "R² 0.08", c_, 26, rise(k_) + DELAY(i * 100 if k_ == 1 else 0)))
+o.append(note(1220, 640, 604, "학습한 데이터의 R²는 열을 더하면 줄지 않아요. 올랐다는 것만으로는 좋은 열인지 몰라요.", INK, 28, fade(4)))
+o.append(note(1220, 750, 604, "6쪽의 1번과 5번 학생은 공부가 같은데 점수가 9점 달랐어요. 한 명은 8시간, 한 명은 5시간 잤어요.", SUB, 24, fade(4)))
+o.append(caption("열이 쓸모 있는지는 4강처럼 처음 보는 데이터로 채점해야 알아요.", 950, 5))
+W("sleep", o, "수면 열은 쓸모가 없을까요? 앞 장에서 수면 혼자로 학습한 R제곱은 0.08이었어요. 상관계수도 0.29로 낮았죠. 그런데 공부와 푼 문제 수 두 열 모델에 수면을 더하면 R제곱이 0.9383에서 0.9900으로 올라요. 그러면 수면은 좋은 열일까요. 아래 셀에서는 수면 대신 학생과 아무 상관 없는 난수 10개를 열로 넣었어요. 그래도 0.9449로 올라요. 난수를 바꿔 1,000번 해 봐도 0.9383보다 내려간 적이 한 번도 없었고, 0.97을 넘은 적이 40번이었어요. 학습한 데이터로 재면 열을 더할수록 R제곱은 그대로이거나 올라요. 모델이 새 열의 기울기를 0으로 두면 전과 같은 점수가 나오니까 더 나빠질 수가 없어요. 그래서 열이 쓸모 있는지는 학습에 쓰지 않은 학생으로 채점해 봐야 알아요. 한 명씩 빼고 나머지 9명으로 배워서 뺀 학생을 맞혀 보면, 두 열은 R제곱 0.89, 난수를 더하면 0.87로 내려가고, 수면을 더하면 0.97로 올라요. 수면은 정말 도움이 되는 열이었어요. 나눠서 채점하는 방법은 4강에서 배워요. 이 셀들은 이해를 도우려고 더했어요." + REAL)
 
-o = [sec("vs48")] + head(EB4, "48과 50을 한 표로: 바뀐 건 X의 열 개수와 그 결과뿐이에요", K4)
+o = [sec("vs48")] + head(EB4, "1강과 오늘을 한 표로: 바뀐 건 X의 열 개수와 그 결과뿐이에요", K4)
 TV = [("입력 열", "area 하나", "study_hours, sleep_hours, practice_count"), ("X 모양", "(200, 1)", "(10, 3)"), ("coef_", "숫자 하나, [0]으로 꺼내기", "숫자 셋, X 열 순서대로"),
       ("식", "w × 면적 + b", "w1×공부 + w2×수면 + w3×문제 + b"), ("그림", "산점도 위 직선", "정답과 예측 점 그림"), ("predict 표", 'pd.DataFrame({"area": [33]})', "세 열 모두, 같은 이름과 순서"),
       ("채점", "mean_absolute_error, r2_score (정답, 예측)", "똑같아요")]
-o += plain_rows(96, 200, 1728, TV, [260, 640, 788], 1, 92, ("", "48 단순 선형 회귀", "50 다중 선형 회귀"), 28)
+o += plain_rows(96, 200, 1728, TV, [260, 640, 788], 1, 92, ("", "단순 선형 회귀 (1강)", "다중 선형 회귀 (오늘)"), 28)
 o.append(caption("LinearRegression(), fit(X, y), predict(표) 세 줄은 그대로예요.", 950, 6))
-W("vs48", o, "48과 오늘을 표로 비교해요. 바뀐 건 입력 열의 개수와 거기서 따라오는 것들이에요. X가 1열에서 3열이 됐고, coef_에 숫자가 셋 들어가요. 식에는 열마다 기울기가 붙어요. 직선 그림 대신 정답과 예측을 비교하는 점 그림을 그려요. predict에 넣는 표에도 세 열이 모두 같은 이름과 순서로 있어야 해요. 모델을 만들고, fit하고, predict하고, 정답과 예측으로 채점하는 흐름은 똑같아요.")
+W("vs48", o, "1강과 오늘을 표로 비교해요. 바뀐 건 입력 열의 개수와 거기서 따라오는 것들이에요. X가 1열에서 3열이 됐고, coef_에 숫자가 셋 들어가요. 식에는 열마다 기울기가 붙어요. 직선 그림 대신 정답과 예측을 비교하는 점 그림을 그려요. predict에 넣는 표에도 세 열이 모두 같은 이름과 순서로 있어야 해요. 모델을 만들고, fit하고, predict하고, 정답과 예측으로 채점하는 흐름은 똑같아요.")
 
 # ---------- part 5 ----------
 o = [sec("e-order")] + head(EB5, "predict 표의 열 순서가 다르거나 빠지면 ValueError가 나요", K5)
@@ -936,7 +938,7 @@ o += cell({"id": "c-eo2", "lines": EO2, "n": 8, "out": ["ValueError: The feature
 o.append(underline(3, cx(96, "Feature names seen at fit time, ", True), cx(96, "Feature names seen at fit time, yet now missing:", True), oyy(E2, 1, 1) + LH() / 2, RED, 5))
 o.append(reading(96, E2 + chight(1, 3) + 40, "위는 순서가 다르고, 아래는 sleep_hours가 빠졌다는 뜻이에요. 학습 때 X와 같은 열을 같은 순서로 넣어요.", INK, 4))
 o.append(fix(96, 700, '{"sleep_hours": [7], "study_hours": [3], ...}', '{"study_hours": [3], "sleep_hours": [7], ...}', 5, 26))
-W("e-order", o, "열이 여러 개면 predict에서 오류가 자주 나요. 위 셀은 열 세 개를 다 적었지만 수면을 먼저 적었어요. 메시지 둘째 줄에 열 이름이 fit 때와 같은 순서여야 한다고 나와요. 아래 셀은 sleep_hours를 빼먹었어요. fit 때 본 열 이름 중 sleep_hours가 없다고 알려 줘요. 모델은 열 이름으로 어느 값이 어느 열인지 알아보고, 순서까지 맞춰야 해요. 학습 때 X와 같은 열을 같은 순서로 적으면 둘 다 풀려요. 48의 e-name 장에서 본 메시지와 첫 줄이 같아요." + REAL, ("p5", "오류와 함정"))
+W("e-order", o, "열이 여러 개면 predict에서 오류가 자주 나요. 위 셀은 열 세 개를 다 적었지만 수면을 먼저 적었어요. 메시지 둘째 줄에 열 이름이 fit 때와 같은 순서여야 한다고 나와요. 아래 셀은 sleep_hours를 빼먹었어요. fit 때 본 열 이름 중 sleep_hours가 없다고 알려 줘요. 모델은 열 이름으로 어느 값이 어느 열인지 알아보고, 순서까지 맞춰야 해요. 학습 때 X와 같은 열을 같은 순서로 적으면 둘 다 풀려요. 1강의 e-name 장에서 본 메시지와 첫 줄이 같아요." + REAL, ("p5", "오류와 함정"))
 
 o = [sec("e-key")] + head(EB5, "열 둘을 대괄호 한 겹으로 고르면: KeyError", K5)
 CFS[0] = 28
@@ -944,8 +946,8 @@ o += cell({"id": "c-ek", "lines": ['df["study_hours", "sleep_hours"]'], "n": 7, 
 o.append(underline(1, cx(96, "KeyError: ", True), cx(96, "KeyError: ('study_hours', 'sleep_hours')", True), oyy(220, 1, 0) + LH() / 2, RED, 5))
 o.append(reading(96, 440, "쉼표로 이은 두 이름을 열 이름 하나로 읽어서, 그런 열이 없다는 뜻이에요.", INK, 2))
 o.append(fix(96, 560, 'df["study_hours", "sleep_hours"]', 'df[["study_hours", "sleep_hours"]]', 3, 32))
-o.append(note(96, 700, 1728, '열 하나를 한 겹으로 fit에 넣으면 48의 Expected a 2-dimensional container 오류예요. X는 열 수와 상관없이 두 겹이에요.', SUB, 28, fade(4)))
-W("e-key", o, "열 여러 개를 고를 때 대괄호를 한 겹만 쓰면 KeyError가 나요. 파이썬은 쉼표로 이은 두 이름을 튜플 하나로 묶어서 열 이름 하나로 찾아요. 그런 이름의 열은 없으니 키 오류예요. 안쪽에 리스트 대괄호를 하나 더 넣어야 해요. 열 하나를 한 겹으로 꺼내서 fit에 넣으면 48에서 본 2차원 컨테이너 오류가 나요. X는 열이 하나든 셋이든 두 겹이라고 기억해요." + REAL)
+o.append(note(96, 700, 1728, '열 하나를 한 겹으로 fit에 넣으면 1강의 Expected a 2-dimensional container 오류예요. X는 열 수와 상관없이 두 겹이에요.', SUB, 28, fade(4)))
+W("e-key", o, "열 여러 개를 고를 때 대괄호를 한 겹만 쓰면 KeyError가 나요. 파이썬은 쉼표로 이은 두 이름을 튜플 하나로 묶어서 열 이름 하나로 찾아요. 그런 이름의 열은 없으니 키 오류예요. 안쪽에 리스트 대괄호를 하나 더 넣어야 해요. 열 하나를 한 겹으로 꺼내서 fit에 넣으면 1강에서 본 2차원 컨테이너 오류가 나요. X는 열이 하나든 셋이든 두 겹이라고 기억해요." + REAL)
 
 o = [sec("e-ax")] + head(EB5, "ax=를 빼면 세 그래프가 마지막 칸 하나에 겹쳐요", K5)
 CFS[0] = 22
@@ -962,15 +964,15 @@ CFS[0] = 26
 o += cell({"id": "c-ef", "lines": ['plt.rcParams["font.family"] = "AppleGothic"'], "n": 2, "out": ["findfont: Font family 'AppleGothic' not found."], "err": True}, 96, 196, 1000, sel="c-ef")
 o.append(img(96, 196 + chight(1, 1) + 30, 760, "efont-1.png", rise(1)))
 o.append(note(1000, 420, 820, "AppleGothic은 Mac에만 있는 글꼴이에요. 없으면 matplotlib 기본 글꼴로 그리는데, 기본 글꼴에는 한글이 없어요.", INK, 30, fade(2)))
-o.append(note(1000, 640, 820, "46의 글꼴 셀처럼 platform.system()으로 운영체제를 보고 고르면 Windows, Mac 모두 돼요.", GR, 30, fade(3)))
-W("e-font", o, "수업 노트북의 첫 셀은 AppleGothic을 바로 적고 Windows 줄은 주석으로 막아 뒀어요. Mac에서는 잘 되지만 Windows에서 그대로 실행하면 그런 글꼴이 없다는 메시지가 여러 번 나와요. 그러면 matplotlib이 기본 글꼴로 그리는데 기본 글꼴에는 한글이 없어서 제목과 축 이름이 네모로 나와요. 46에서 배운 글꼴 셀을 쓰면 운영체제를 보고 알맞은 글꼴을 골라요. 이 장의 그림은 리눅스에서 같은 셀을 실행한 결과예요. 메시지는 같은 줄이 여러 번 나와서 한 줄만 적었어요." + REAL)
+o.append(note(1000, 640, 820, "데이터 분석 2강의 글꼴 셀처럼 platform.system()으로 운영체제를 보고 고르면 Windows, Mac 모두 돼요.", GR, 30, fade(3)))
+W("e-font", o, "수업 노트북의 첫 셀은 AppleGothic을 바로 적고 Windows 줄은 주석으로 막아 뒀어요. Mac에서는 잘 되지만 Windows에서 그대로 실행하면 그런 글꼴이 없다는 메시지가 여러 번 나와요. 그러면 matplotlib이 기본 글꼴로 그리는데 기본 글꼴에는 한글이 없어서 제목과 축 이름이 네모로 나와요. 데이터 분석 2강에서 배운 글꼴 셀을 쓰면 운영체제를 보고 알맞은 글꼴을 골라요. 이 장의 그림은 리눅스에서 같은 셀을 실행한 결과예요. 메시지는 같은 줄이 여러 번 나와서 한 줄만 적었어요." + REAL)
 
 # ---------- part 6 ----------
 o = [sec("x-plan")] + head(EB6, "다음 시험 계획: 공부, 수면, 문제 중 무엇을 늘리면 좋을까요", K6)
 CFS[0] = 24
 PLANC = ["plan = pd.DataFrame({", '    "study_hours":    [2, 3, 2, 2],', '    "sleep_hours":    [6, 6, 7, 6],', '    "practice_count": [15, 15, 15, 25]', "})",
          "pred = model.predict(plan)", 'plan["예상 점수"] = pred.round(1)', "plan"]
-o += cell({"id": "c-plan", "lines": PLANC, "n": 17}, 96, 196, 940, sel="c-plan")
+o += cell({"id": "c-plan", "lines": PLANC, "n": 19}, 96, 196, 940, sel="c-plan")
 o.append(hl(96, 196, 940, 5, 1, "mark", 1, "계획 넷을 한 번에 예측"))
 PT = 196 + chight(8) + 20
 o.append(df("t-plan", 96 + 85, PT, CN[:3] + ["예상 점수"], [(2, 6, 15, 54.8), (3, 6, 15, 60.6), (2, 7, 15, 57.5), (2, 6, 25, 61.2)], [170, 170, 200, 150], fs=24, rh=48, iw=40, attrs=fade(2)))
@@ -987,13 +989,13 @@ o = [sec("x-err")] + head(EB6, "가장 크게 틀린 학생 셋: 최대 2.2점�
 CFS[0] = 24
 ERRC = ["table = df.copy()", 'table["예측"] = y_pred.round(1)', 'table["오차"] = (table["score"] - table["예측"]).round(1)', 'table["오차 크기"] = table["오차"].abs()',
         'table.sort_values(by="오차 크기", ascending=False).head(3)']
-o += cell({"id": "c-err", "lines": ERRC, "n": 18}, 96, 196, 1300, sel="c-err")
+o += cell({"id": "c-err", "lines": ERRC, "n": 20}, 96, 196, 1300, sel="c-err")
 ET = 196 + chight(5) + 20
 o.append(df("t-err", 96 + 85, ET, CN + ["예측", "오차", "오차 크기"], [(2, 8, 15, 58, 60.2, -2.2, 2.2), (1, 8, 8, 52, 50.0, 2.0, 2.0), (4, 6, 32, 79, 77.2, 1.8, 1.8)],
               [160, 160, 200, 90, 100, 100, 140], fs=24, rh=50, idx=[1, 9, 8], iw=40, attrs=fade(1)))
 o.append(box(2, 96 + 85 - 6, dfy(ET, 50, 0) - 4, 40 + 950 + 36, 58, RED, 4, 10))
 o.append(tag(96 + 85 + 40 + 950 + 60, dfy(ET, 50, 0) + 25, "1번 학생: 실제보다 2.2점 높게", RED, 2, 26))
-o.append(note(96, ET + 50 * 4 + 40, 1728, "오차 크기 열은 abs()로 부호를 뗀 값이에요(48). 마이너스는 모델이 실제보다 높게 예측했다는 뜻이에요.", SUB, 26, fade(3)))
+o.append(note(96, ET + 50 * 4 + 40, 1728, "오차 크기 열은 abs()로 부호를 뗀 값이에요(1강). 마이너스는 모델이 실제보다 높게 예측했다는 뜻이에요.", SUB, 26, fade(3)))
 o.append(caption("학습한 10명 안에서 본 오차예요. 새 학생이면 더 커질 수 있어요.", 950, 4))
 W("x-err", o, "모델이 누구를 가장 크게 틀렸는지 찾아봐요. 표를 복사해서 예측과 오차 열을 더하고, 오차의 절댓값으로 줄을 세웠어요. 가장 크게 틀린 학생도 2.2점이에요. 1번 학생은 58점인데 60.2점으로 예측했어요. 8시간 잔 학생이라 수면 기울기만큼 점수를 더 받았는데, 실제로는 그만큼 오르지 않았어요. 오차가 마이너스면 모델이 실제보다 높게 예측한 거예요. 이 오차들은 학습에 쓴 학생으로 잰 거라서 처음 보는 학생이면 더 커질 수 있어요. copy는 원래 df를 건드리지 않으려고 썼어요." + REAL)
 
@@ -1004,29 +1006,29 @@ TR = [("ValueError: Feature names must be in the same order", "predict 표의 �
       ("KeyError: ('study_hours', 'sleep_hours')", "열 여러 개를 대괄호 한 겹으로 골랐어요", 'df[["a", "b"]]'),
       ("그래프가 마지막 칸 하나에 겹쳐요", "scatterplot에 ax=를 안 적었어요", "ax=axes[0]"),
       ("UserWarning: Glyph 8722 (\\N{MINUS SIGN}) missing", "마이너스 기호가 한글 글꼴에 없어요", "unicode_minus = False"),
-      ("findfont: Font family 'AppleGothic' not found.", "Windows에서 Mac 글꼴을 골랐어요", "46의 글꼴 셀")]
+      ("findfont: Font family 'AppleGothic' not found.", "Windows에서 Mac 글꼴을 골랐어요", "데이터 분석 2강의 글꼴 셀")]
 for i, (q, a_, cmd) in enumerate(TR):
     o.append(f'<div data-build-in="rise order {min(i + 1, 5)}" style="position:absolute;left:96px;top:{196 + i * 112}px;width:1728px;height:112px;display:flex;flex-direction:row;align-items:center;gap:26px;border-bottom:2px solid {LINE}">'
              + '<div style="flex:1;display:flex;flex-direction:column;gap:4px">' + p(f"{'font-family:' + MONO + ';' if q.isascii() else ''}font-size:25px;font-weight:700;color:{RED};white-space:nowrap", e(q)) + p(f"font-size:25px;color:{INK}", e(a_)) + '</div>'
              + p(f"width:500px;flex:none;font-size:27px;font-weight:700;color:{GR};white-space:pre", '✓ ' + e(cmd)) + '</div>')
 o.append(caption("열 이름과 순서, 대괄호 두 겹, ax 번호 세 가지를 먼저 확인해요.", 900))
-W("trouble", o, "막히면 셀 출력의 마지막 줄부터 읽어요. 위 셋은 열과 관련된 오류예요. predict에 넣는 표는 학습 때 X와 같은 열을 같은 순서로, 여러 열을 고를 때는 대괄호 두 겹이에요. 넷째는 오류 없이 그림만 이상한 경우예요. 아래 둘은 글꼴 메시지예요. 46의 글꼴 셀에 unicode_minus 줄을 더해 두면 두 가지 다 막혀요.", ("trouble", "정리"))
+W("trouble", o, "막히면 셀 출력의 마지막 줄부터 읽어요. 위 셋은 열과 관련된 오류예요. predict에 넣는 표는 학습 때 X와 같은 열을 같은 순서로, 여러 열을 고를 때는 대괄호 두 겹이에요. 넷째는 오류 없이 그림만 이상한 경우예요. 아래 둘은 글꼴 메시지예요. 데이터 분석 2강의 글꼴 셀에 unicode_minus 줄을 더해 두면 두 가지 다 막혀요.", ("trouble", "정리"))
 
-o = [sec("recap")] + head("정리", "머신러닝 기초 한 장 정리 (45~50)", K1)
-RC = [("45", "표 만들기", "pd.DataFrame(딕셔너리)   df[조건]", GRAY), ("46", "데이터 정리", "fillna()   mode()[0]   duplicated()", GRAY), ("47", "그래프와 연습 데이터", "plt.scatter()   rng.normal()", GRAY),
-      ("48", "학습, 예측, 채점", "fit(X, y)   predict(표)   r2_score()", K2), ("49", "경사 하강법", "SGDRegressor   partial_fit()", K2), ("50", "입력 열 여러 개", 'df[["a", "b", "c"]]   sns.heatmap()', K1)]
+o = [sec("recap")] + head("정리", "데이터 분석부터 머신러닝 기초까지 한 장 정리", K1)
+RC = [("데이터 분석 1강", "표 만들기", "pd.DataFrame(딕셔너리)   df[조건]", GRAY), ("데이터 분석 2강", "데이터 정리", "fillna()   mode()[0]   duplicated()", GRAY), ("데이터 분석 3강", "그래프와 연습 데이터", "plt.scatter()   rng.normal()", GRAY),
+      ("머신러닝 기초 1강", "학습, 예측, 채점", "fit(X, y)   predict(표)   r2_score()", K2), ("머신러닝 기초 2강", "경사 하강법", "SGDRegressor   partial_fit()", K2), ("머신러닝 기초 3강 (오늘)", "입력 열 여러 개", 'df[["a", "b", "c"]]   sns.heatmap()', K1)]
 for i, (ch, h_, code, c_) in enumerate(RC):
     x, y = 96 + (i % 3) * 584, 210 + (i // 3) * 290
     o.append(f'<div{rise(1 + i // 3)}{DELAY((i % 3) * 120)} style="position:absolute;left:{x}px;top:{y}px;width:560px;height:250px;border-radius:18px;border:3px solid {c_ if c_ != GRAY else LINE};background:#FFFFFF;padding:24px 28px;display:flex;flex-direction:column;gap:14px">'
-             + '<div style="display:flex;flex-direction:row;align-items:baseline;gap:18px">' + p(f"font-size:56px;font-weight:900;color:{c_}", ch) + p(f"font-size:34px;font-weight:700;color:{INK}", e(h_)) + '</div>'
+             + p(f"font-size:26px;font-weight:800;color:{c_}", e(ch)) + p(f"font-size:38px;font-weight:700;color:{INK}", e(h_))
              + p(f"font-family:{MONO};font-size:24px;font-weight:700;line-height:1.5;color:{SUB};white-space:pre-wrap", e(code)) + '</div>')
-STEP = [("준비", "45, 46"), ("보기", "47, 50"), ("학습", "48, 49, 50"), ("채점", "48")]
+STEP = [("준비", ["데이터 분석 1·2강"]), ("보기", ["데이터 분석 3강", "머신러닝 기초 3강"]), ("학습", ["머신러닝 기초 1·2·3강"]), ("채점", ["머신러닝 기초 1강"])]
 for i, (a_, b_) in enumerate(STEP):
     x = 96 + i * 440
-    o.append(f'<div{rise(3) + DELAY(i * 100)} style="position:absolute;left:{x}px;top:830px">' + num(i + 1, K1, 30) + '</div>')
-    o.append(p(f"position:absolute;left:{x + 66}px;top:836px;font-size:34px;font-weight:700;color:{INK}", f'{e(a_)} <span style="font-size:26px;color:{GRAY}">{e(b_)}</span>', rise(3) + DELAY(i * 100)))
-o.append(caption("다음에 더 배울 것: 학습용과 채점용 데이터 나누기, 다른 모델", 960, 4))
-W("recap", o, "45부터 오늘까지 배운 머신러닝 기초를 한 장에 모았어요. 45에서 pandas로 표를 만들고 조건으로 골랐어요. 46에서 빈칸을 채우고 튀는 값과 겹친 행을 찾았어요. 47에서 그래프를 그리고 정답을 아는 연습 데이터를 만들었어요. 48에서 선형 회귀로 학습하고, 예측하고, 채점했어요. 49에서는 모델이 손실을 조금씩 줄여 가며 기울기와 절편을 찾는 경사 하강법을 봤어요. 오늘 50에서 입력 열을 셋으로 늘렸어요. 순서로 보면 데이터를 준비하고, 그래프로 보고, 학습하고, 채점하는 네 박자예요. 다음에는 학습에 쓰지 않은 데이터로 채점하는 방법과 다른 모델을 배워요.")
+    o.append(f'<div{rise(3) + DELAY(i * 100)} style="position:absolute;left:{x}px;top:790px">' + num(i + 1, K1, 30) + '</div>')
+    o.append(p(f"position:absolute;left:{x + 66}px;top:796px;font-size:34px;font-weight:700;line-height:1.3;color:{INK}", f'{e(a_)}<br><span style="font-size:26px;color:{GRAY}">{"<br>".join(e(t) for t in b_)}</span>', rise(3) + DELAY(i * 100)))
+o.append(caption("다음 4강에서는 학습용과 채점용으로 데이터를 나누고, 처음 보는 학생으로 채점해요.", 960, 4))
+W("recap", o, "데이터 분석 1강부터 오늘까지 배운 내용을 한 장에 모았어요. 데이터 분석 1강에서 pandas로 표를 만들고 조건으로 골랐어요. 2강에서 빈칸을 채우고 튀는 값과 겹친 행을 찾았어요. 3강에서 그래프를 그리고 정답을 아는 연습 데이터를 만들었어요. 머신러닝 기초 1강에서 선형 회귀로 학습하고, 예측하고, 채점했어요. 2강에서는 모델이 손실을 조금씩 줄여 가며 기울기와 절편을 찾는 경사 하강법을 봤어요. 오늘은 입력 열을 셋으로 늘렸어요. 순서로 보면 데이터를 준비하고, 그래프로 보고, 학습하고, 채점하는 네 박자예요. 다음 4강에서는 학습에 쓰지 않은 데이터로 채점하는 방법을 배워요.")
 
 o = [f'<section id="cheatsheet" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">한 장으로 보는 오늘의 코드</h2>']
@@ -1039,16 +1041,16 @@ for i, (k, d, c) in enumerate(CH):
     o.append(f'<div style="position:absolute;left:{x}px;top:{y}px;width:844px;height:110px;display:flex;flex-direction:column;justify-content:center;gap:4px;border-bottom:2px solid {LINE}">'
              + p(f"font-size:26px;font-weight:700;color:{c}", e(k)) + p(f"font-family:{MONO};font-size:{22 if len(d) > 50 else 24 if len(d) > 42 else 28}px;font-weight:700;color:{INK};white-space:pre", e(d)) + '</div>')
 o.append(p(f"position:absolute;left:96px;top:850px;width:1728px;font-size:32px;font-weight:700;line-height:1.5;color:{INK}", "그래프로 열마다 보고, 세 열을 X에 넣고, 기울기는 '나머지는 그대로, 이 열만 1'로 읽어요.<br>" + f'<span style="color:{GRAY}">predict 표는 학습 때와 같은 열, 같은 순서예요.</span>'))
-W("cheatsheet", o, "오늘 쓴 코드를 한 장에 모았어요. 왼쪽은 그래프, 오른쪽은 학습과 예측이에요. 열이 여러 개면 먼저 산점도와 히트맵으로 열마다 점수와 어떤 사이인지 봐요. 그다음 문제 열을 모두 X에 넣고 48과 같은 세 줄로 학습하고 예측해요. 기울기는 나머지 열은 그대로 두고 그 열만 1 늘렸을 때 바뀌는 점수로 읽어요.")
+W("cheatsheet", o, "오늘 쓴 코드를 한 장에 모았어요. 왼쪽은 그래프, 오른쪽은 학습과 예측이에요. 열이 여러 개면 먼저 산점도와 히트맵으로 열마다 점수와 어떤 사이인지 봐요. 그다음 문제 열을 모두 X에 넣고 1강과 같은 세 줄로 학습하고 예측해요. 기울기는 나머지 열은 그대로 두고 그 열만 1 늘렸을 때 바뀌는 점수로 읽어요.")
 
 # ---------- order and toc ----------
-want = ["cover", "toc", "setup", "font", "why", "big", "formula", "terms", "data", "seaborn", "subplots", "sargs", "sread", "corr", "heat", "vmin", "minus",
+want = ["cover", "toc", "setup", "font", "data", "why", "big", "formula", "terms", "seaborn", "subplots", "sargs", "sread", "corr", "heat", "vmin", "minus",
         "xy", "fit", "coefread", "predict", "score", "truepred", "each", "sleep", "vs48", "e-order", "e-key", "e-ax", "e-font", "x-plan", "x-err", "trouble", "recap", "cheatsheet"]
 assert sorted(want) == sorted(ORDER), (set(want) ^ set(ORDER))
 ORDER[:] = want
-SECTIONS.update({"p2": {"description": "그래프로 먼저 보기", "start": "data"}})
+SECTIONS.update({"p2": {"description": "그래프로 먼저 보기", "start": "seaborn"}})
 page = {sid: i + 1 for i, sid in enumerate(ORDER)}
-parts_ = [("Lightbulb", K1, "왜 필요한가", "why", "terms"), ("Activity", K2, "그래프로 먼저 보기", "data", "minus"), ("Tool", K3, "세 열로 학습하기", "xy", "truepred"),
+parts_ = [("Lightbulb", K1, "왜 필요한가", "why", "terms"), ("Activity", K2, "그래프로 먼저 보기", "seaborn", "minus"), ("Tool", K3, "세 열로 학습하기", "xy", "truepred"),
           ("Settings", K4, "한 열 모델과 비교", "each", "vs48"), ("Warning", K5, "오류와 함정", "e-order", "e-font"), ("Star", K6, "실제 상황", "x-plan", "x-err")]
 t = [f'<section id="toc" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">오늘의 순서</h2>']
@@ -1057,10 +1059,10 @@ for i, (ic, c, h, a, b) in enumerate(parts_):
     t.append(f'<div style="position:absolute;left:{x}px;top:{y}px;width:844px;height:160px;display:flex;flex-direction:row;align-items:center;gap:28px;border-bottom:2px solid {LINE}">'
              f'<p style="width:70px;font-size:72px;font-weight:900;color:{c}">{i + 1}</p><x-icon name="{ic}" style="width:52px;height:52px;color:{c}"></x-icon>'
              f'<p style="flex:1;font-size:44px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:28px;color:{GRAY}">{page[a]}–{page[b]}쪽</p></div>')
-t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page["setup"]}–{page["font"]}쪽은 노트북 준비, {page["trouble"]}–{page["cheatsheet"]}쪽은 막힐 때와 ML 기초 정리, 한 장 요약이에요. 3파트부터는 수업 노트북 다음 단계예요.</p>')
+t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page["setup"]}–{page["data"]}쪽은 노트북 준비와 학생 데이터, {page["trouble"]}–{page["cheatsheet"]}쪽은 막힐 때와 ML 기초 정리, 한 장 요약이에요. 3파트부터는 수업 노트북 다음 단계예요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("1파트에서 열이 하나일 때 무엇이 부족한지와 다중 선형 회귀의 식, 수업 주석의 용어를 봐요. 2파트는 수업 노트북 그대로 seaborn 산점도와 상관계수 히트맵을 그려요. 3파트는 같은 데이터로 세 열을 학습하고 예측하고 채점해요. 수업 노트북은 히트맵에서 끝나서 3파트부터는 이어 가는 단계예요. 4파트는 한 열 모델과 비교, 5파트는 자주 나는 오류, 6파트는 배운 것을 섞은 실제 상황이에요. 마지막에 45부터 50까지 머신러닝 기초를 한 장으로 정리해요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-25T13:00:00Z"}, "lists": "css", "title": "다중 선형 회귀와 ML 기초 정리", "order": ORDER, "sections": SECTIONS,
+    f.write("\n".join(t) + "\n<aside>" + e("1파트에서 열이 하나일 때 무엇이 부족한지와 다중 선형 회귀의 식, 수업 주석의 용어를 봐요. 2파트는 수업 노트북 그대로 seaborn 산점도와 상관계수 히트맵을 그려요. 3파트는 같은 데이터로 세 열을 학습하고 예측하고 채점해요. 수업 노트북은 히트맵에서 끝나서 3파트부터는 이어 가는 단계예요. 4파트는 한 열 모델과 비교, 5파트는 자주 나는 오류, 6파트는 배운 것을 섞은 실제 상황이에요. 마지막에 데이터 분석 1강부터 오늘까지 배운 내용을 한 장으로 정리해요.") + "</aside>\n</section>\n")
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-25T13:00:00Z"}, "lists": "css", "title": "다중 선형 회귀", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

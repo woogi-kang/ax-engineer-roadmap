@@ -1,0 +1,88 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-21T07:00:00Z"
+  },
+  "lists": "js",
+  "title": "응답 모델과 상태 코드",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "why_app",
+    "big",
+    "find",
+    "raise",
+    "after",
+    "ret_raise",
+    "body400",
+    "why400",
+    "v422",
+    "s201",
+    "models",
+    "in_out",
+    "jobs",
+    "docs",
+    "filter",
+    "check500",
+    "codes",
+    "detail",
+    "throw",
+    "e_return",
+    "e_str",
+    "e_import",
+    "e_404",
+    "x_sold",
+    "x_menu",
+    "x_fetch",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "왜 번호를 직접 정하나요",
+      "start": "why"
+    },
+    "p2": {
+      "description": "HTTPException으로 실패 알리기",
+      "start": "find"
+    },
+    "p3": {
+      "description": "응답 모델로 나가는 모양 정하기",
+      "start": "models"
+    },
+    "p4": {
+      "description": "앞 강의와 비교",
+      "start": "codes"
+    },
+    "p5": {
+      "description": "자주 나는 오류",
+      "start": "e_return"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "x_sold"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

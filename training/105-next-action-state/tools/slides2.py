@@ -18,8 +18,8 @@ o.append(tint(1, 936, tdl(0) - 15, 872, 30, "#E3B341", 0.22))
 o.append(tint(1, 936, tdl(2) - 15, 872, 30, "#E3B341", 0.22))
 o.append(tag(920, 196 + tdh + 44, "2초 걸리는 액션이 두 번 돌았어요", AC, 1, 27, lead=False))
 o.append(light_card(920, 196 + tdh + 100, 904, WAIT, 21, fade(1), "actions.ts 맨 앞에 잠깐 넣은 줄"))
-o.append(tag(96, 196 + bd.h + 46, "104의 버튼은 보내는 중에도 그대로 눌려요", ERRC, 2, 28, lead=False))
-W("double", o, "보내는 데 시간이 걸리면 어떻게 될까요? 104 액션 맨 앞에 2초 기다리는 줄을 잠깐 넣고, 메뉴 추가를 빠르게 두 번 눌러요. 104의 버튼은 보내는 동안에도 그대로 눌리니 POST가 두 번 가고, 액션도 두 번 돌아요. 목록에 바닐라라떼가 두 줄 생겨요. 손님이 많은 가게에서 느린 와이파이로 누르면 실제로 생기는 일이에요. 그래서 보내는 동안은 버튼을 막아요. 다음 장에서 막는 버튼을 만들어요. 확인했으면 두 번째 바닐라라떼는 menus.json에서 지워요." + TERM + " 샌드박스에서만 나는 글꼴 경고 줄은 뺐어요." + SHOT + PORTN)
+o.append(tag(96, 196 + bd.h + 46, "11강의 버튼은 보내는 중에도 그대로 눌려요", ERRC, 2, 28, lead=False))
+W("double", o, "보내는 데 시간이 걸리면 어떻게 될까요? 11강 액션 맨 앞에 2초 기다리는 줄을 잠깐 넣고, 메뉴 추가를 빠르게 두 번 눌러요. 11강의 버튼은 보내는 동안에도 그대로 눌리니 POST가 두 번 가고, 액션도 두 번 돌아요. 목록에 바닐라라떼가 두 줄 생겨요. 손님이 많은 가게에서 느린 와이파이로 누르면 실제로 생기는 일이에요. 그래서 보내는 동안은 버튼을 막아요. 다음 장에서 막는 버튼을 만들어요. 확인했으면 두 번째 바닐라라떼는 menus.json에서 지워요." + TERM + " 샌드박스에서만 나는 글꼴 경고 줄은 뺐어요." + SHOT + PORTN)
 
 o = [sec("submit")] + head(P5, "useFormStatus로 보내는 동안 버튼을 막는 SubmitButton을 만들어요")
 es_ = ed("final", SB, left=96, top=196, w=1000, fs=24)
@@ -73,7 +73,7 @@ W("child", o, "왜 버튼을 따로 떼어야 할까요? useFormStatus는 자기
 # =====================================================================================================================
 # Part 6: compare
 # =====================================================================================================================
-o = [sec("cmp1")] + head(P6, "104 폼과 105 폼을 나란히 놓아 봐요")
+o = [sec("cmp1")] + head(P6, "11강 폼과 12강 폼을 나란히 놓아 봐요")
 CMP = [("폼이 있는 곳", "app/admin/page.tsx (서버)", "MenuForm.tsx ('use client')"),
        ("액션 모양", "createMenu(formData)", "createMenu(prevState, formData)"),
        ("돌려주는 값", "없음", "{ message, errors?, values? }"),
@@ -83,7 +83,7 @@ CMP = [("폼이 있는 곳", "app/admin/page.tsx (서버)", "MenuForm.tsx ('use 
        ("JS 없을 때 숨은 칸", "$ACTION_ID_… 한 칸", "$ACTION_REF_1 등 네 칸")]
 rows_ = [f'<div style="height:72px;display:flex;flex-direction:row;align-items:center;background:#EFECE4">'
          + p(f"width:400px;padding-left:24px;font-size:26px;font-weight:700;color:{SUB}", "")
-         + p(f"width:620px;font-size:30px;font-weight:900;color:{GRAY}", "104") + p(f"flex:1;font-size:30px;font-weight:900;color:{FC}", "105") + '</div>']
+         + p(f"width:620px;font-size:30px;font-weight:900;color:{GRAY}", "11강") + p(f"flex:1;font-size:30px;font-weight:900;color:{FC}", "12강") + '</div>']
 for k, (a_, b_, c_) in enumerate(CMP):
     rows_.append(f'<div style="height:94px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
                  + p(f"width:400px;padding-left:24px;font-size:27px;font-weight:700;color:{INK}", e(a_))
@@ -92,7 +92,7 @@ for k, (a_, b_, c_) in enumerate(CMP):
 o.append(f'<div{STAGGER(1, 70)} style="position:absolute;left:96px;top:196px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
 o.append(tint(2, 1104, 196 + 72 + 3 * 96 + 2, 720, 94, ZC, 0.14))
 o.append(tag(96, 196 + 72 + 7 * 96 + 50, "가장 큰 차이는 값 검사가 서버로 옮겨 간 거예요", ZC, 2, 28, lead=False))
-W("cmp1", o, "104와 105를 나란히 놓았어요. 폼은 서버 컴포넌트인 page.tsx에서 'use client'의 MenuForm으로 옮겼어요. 액션은 prevState를 하나 더 받고, 결과를 돌려줘요. 검사는 브라우저의 required에서 서버의 Zod로 옮겼고, 결과는 메시지와 칸 아래 오류로 보여요. 버튼은 보내는 동안 막혀요. JS 없이 보낼 때 실리는 숨은 칸도 useActionState 모양의 네 칸으로 바뀌었어요. 이 가운데 가장 중요한 줄은 값 검사예요. 서버에서 검사해야 curl 같은 요청도 막을 수 있어요.")
+W("cmp1", o, "11강과 12강을 나란히 놓았어요. 폼은 서버 컴포넌트인 page.tsx에서 'use client'의 MenuForm으로 옮겼어요. 액션은 prevState를 하나 더 받고, 결과를 돌려줘요. 검사는 브라우저의 required에서 서버의 Zod로 옮겼고, 결과는 메시지와 칸 아래 오류로 보여요. 버튼은 보내는 동안 막혀요. JS 없이 보낼 때 실리는 숨은 칸도 useActionState 모양의 네 칸으로 바뀌었어요. 이 가운데 가장 중요한 줄은 값 검사예요. 서버에서 검사해야 curl 같은 요청도 막을 수 있어요.")
 
 o = [sec("cmp2")] + head(P6, "검사는 두 곳, pending은 두 가지예요")
 HX = [96, 980]
@@ -128,7 +128,7 @@ to_, toh_, tol_ = term(96, TY1, 1728, trunc(orow, 1728, 21), 21, "npm run dev", 
 o.append(to_)
 o.append(tag(96, TY1 + toh_ + 40, "첫째 칸에 지난번 state가 들어와서 get이 없어요", ERRC, 3, 26, lead=False))
 o.append(tag(96, TY1 + toh_ + 88, "createMenu(prevState, formData)로 바꿔요", OKC, 4, 26, lead=False))
-W("er1", o, "useActionState에 104 모양의 createMenu(formData)를 그대로 넘기면 어떻게 될까요? VS Code와 npm run build는 TS2769로 알려 줘요. useActionState는 첫째 칸에 state를 넣어 부르는데, 액션의 첫째 칸은 FormData라서 모양이 안 맞는다는 뜻이에요. 타입 오류를 무시하고 dev에서 눌러 보면 서버 터미널에 TypeError: formData.get is not a function이 찍히고 POST가 500이 돼요. 첫째 칸 formData에 실제로는 지난번 state 객체가 들어왔기 때문이에요. 브라우저에는 Next.js 오류 화면이 떠요. 액션을 (prevState, formData) 두 칸으로 바꾸면 둘 다 사라져요." + " 말풍선의 메시지는 npm run build가 찍은 실제 TS2769 메시지에서 첫 줄과 마지막 원인 두 줄을 옮겼고, 편집기 모양은 VS Code를 따라 그린 그림이에요." + TERM + " 같은 오류의 코드 조각 줄과 글꼴 경고 줄은 뺐어요.")
+W("er1", o, "useActionState에 11강 모양의 createMenu(formData)를 그대로 넘기면 어떻게 될까요? VS Code와 npm run build는 TS2769로 알려 줘요. useActionState는 첫째 칸에 state를 넣어 부르는데, 액션의 첫째 칸은 FormData라서 모양이 안 맞는다는 뜻이에요. 타입 오류를 무시하고 dev에서 눌러 보면 서버 터미널에 TypeError: formData.get is not a function이 찍히고 POST가 500이 돼요. 첫째 칸 formData에 실제로는 지난번 state 객체가 들어왔기 때문이에요. 브라우저에는 Next.js 오류 화면이 떠요. 액션을 (prevState, formData) 두 칸으로 바꾸면 둘 다 사라져요." + " 말풍선의 메시지는 npm run build가 찍은 실제 TS2769 메시지에서 첫 줄과 마지막 원인 두 줄을 옮겼고, 편집기 모양은 VS Code를 따라 그린 그림이에요." + TERM + " 같은 오류의 코드 조각 줄과 글꼴 경고 줄은 뺐어요.")
 
 o = [sec("er2")] + head(P7, "'use client'를 빠뜨리면 build가 useActionState를 쓸 수 없다고 멈춰요")
 en = ed("nouse", MF, left=96, top=196, w=1728, fs=24, a=0, b=4)
@@ -278,7 +278,7 @@ o = [sec("recap")] + head("정리", "이럴 때 이렇게 해요")
 RCP = [("액션의 결과를 화면에 보여 줘요", "useActionState(액션, 처음 state)", "[state, formAction, pending]", STC),
        ("useActionState에 액션을 넘겨요", "createMenu(prevState, formData)", "return한 값이 다음 state", AC),
        ("서버에서 값을 검사해요", "MenuSchema.safeParse(values)", "trim · min · coerce · int · positive", ZC),
-       ("칸마다 오류를 보여 줘요", "z.flattenError(error).fieldErrors", "state.errors?.name[0]", ERRC),
+       ("칸마다 오류를 보여 줘요", "z.flattenError(error).fieldErrors", "state.errors?.name?.[0]", ERRC),
        ("보내는 동안 버튼을 막아요", "useFormStatus() in SubmitButton", "form 안의 자식에서", FC),
        ("오류 뒤에도 적은 값을 남겨요", "values + defaultValue", "React 19는 칸을 되돌려요", STC)]
 rows_ = []
@@ -288,7 +288,7 @@ for k, (when, what, code_, c) in enumerate(RCP):
                  + p(f"width:640px;font-family:{MONO};font-size:25px;font-weight:700;color:{c}", e(what))
                  + p(f"flex:1;font-size:24px;color:{SUB}", e(code_)) + '</div>')
 o.append(f'<div{STAGGER(1, 70)} style="position:absolute;left:96px;top:196px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 액션이 돌려준 결과를 화면에 그리려면 'use client' 컴포넌트에서 useActionState를 써요. 그러려면 액션은 prevState와 formData 두 칸을 받고 결과를 return해요. 값 검사는 서버에서 Zod 스키마의 safeParse로 하고, 칸별 오류는 z.flattenError로 꺼내 칸 아래에 그려요. 보내는 동안은 form 안의 SubmitButton에서 useFormStatus로 버튼을 막아요. 오류 뒤에도 적은 값을 남기려면 values를 돌려주고 defaultValue에 넣어요. 저장하기 전에 화면에 먼저 보여 주는 useOptimistic은 106에서 배워요.")
+W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 액션이 돌려준 결과를 화면에 그리려면 'use client' 컴포넌트에서 useActionState를 써요. 그러려면 액션은 prevState와 formData 두 칸을 받고 결과를 return해요. 값 검사는 서버에서 Zod 스키마의 safeParse로 하고, 칸별 오류는 z.flattenError로 꺼내 칸 아래에 그려요. 보내는 동안은 form 안의 SubmitButton에서 useFormStatus로 버튼을 막아요. 오류 뒤에도 적은 값을 남기려면 values를 돌려주고 defaultValue에 넣어요. 저장하기 전에 화면에 먼저 보여 주는 useOptimistic은 13강에서 배워요.")
 
 o = [sec("cheatsheet", bg="#FFFFFF")] + head("한 장 요약", "결과와 오류를 보여 주는 폼의 줄들")
 CA = [("액션", "export async function createMenu(\n  prevState: MenuFormState,\n  formData: FormData,\n): Promise<MenuFormState>"),
@@ -340,8 +340,8 @@ for i, (ic, c, h, a_, b_) in enumerate(PARTS):
              f'<p style="flex:1;font-size:38px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:28px;color:{GRAY}">{rng}</p></div>')
 t.append(f'<p style="position:absolute;left:96px;top:900px;font-size:30px;color:{SUB}">{page.get("trouble", 0)}~{page.get("cheatsheet", 0)}쪽은 막힐 때, 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("1파트는 말이 없는 104 폼과 curl로 저장되는 틀린 값, 그리고 큰 그림이에요. 2파트는 액션이 메시지를 돌려주고 MenuForm이 useActionState로 그리는 가장 작은 예제예요. 3파트는 세 값, 처음 state와 타입, prevState, 숨은 칸을 하나씩 봐요. 4파트는 Zod를 넣어 서버에서 검사하고 칸마다 오류를 보여 줘요. 5파트는 보내는 동안 버튼을 막아요. 6파트는 104와 비교하고, 7파트는 자주 나는 오류와 함정 다섯, 8파트는 틀린 값 넣어 보기, curl 막기, 빈칸 잘라 저장하기예요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-15T05:00:00Z"}, "lists": "js", "title": "Next.js 12: useActionState로 결과와 오류 보여 주기", "order": ORDER, "sections": SECTIONS,
+    f.write("\n".join(t) + "\n<aside>" + e("1파트는 말이 없는 11강 폼과 curl로 저장되는 틀린 값, 그리고 큰 그림이에요. 2파트는 액션이 메시지를 돌려주고 MenuForm이 useActionState로 그리는 가장 작은 예제예요. 3파트는 세 값, 처음 state와 타입, prevState, 숨은 칸을 하나씩 봐요. 4파트는 Zod를 넣어 서버에서 검사하고 칸마다 오류를 보여 줘요. 5파트는 보내는 동안 버튼을 막아요. 6파트는 11강과 비교하고, 7파트는 자주 나는 오류와 함정 다섯, 8파트는 틀린 값 넣어 보기, curl 막기, 빈칸 잘라 저장하기예요.") + "</aside>\n</section>\n")
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-15T05:00:00Z"}, "lists": "js", "title": "폼 결과와 오류 표시 (useActionState)", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

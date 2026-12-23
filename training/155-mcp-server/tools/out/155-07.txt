@@ -1,0 +1,31 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"order_id\":\"A1\",\"menu\":\"라떼\",\"qty\":2,\"total\":9000}"
+    }
+  ],
+  "structuredContent": {
+    "order_id": "A1",
+    "menu": "라떼",
+    "qty": 2,
+    "total": 9000
+  },
+  "isError": false
+}
+
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"order_id\":\"A2\",\"menu\":\"아메리카노\",\"qty\":1,\"total\":4000}"
+    }
+  ],
+  "structuredContent": {
+    "order_id": "A2",
+    "menu": "아메리카노",
+    "qty": 1,
+    "total": 4000
+  },
+  "isError": false
+}

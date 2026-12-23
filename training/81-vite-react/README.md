@@ -1,12 +1,12 @@
-# 81 · React 2: Vite로 React 프로젝트 만들기
+# React 2강 · Vite로 프로젝트 만들기
 
-> 80에서 nvm으로 Node.js 26을 맞추고 `npm init`으로 `package.json`을 만들어 봤어요. 그런데 React 코드(TypeScript와 JSX로 쓴 `App.tsx`)는 74처럼 `script` 태그로 불러오면 브라우저가 첫 줄에서 멈춰요. 이번에는 `npm create vite@latest` 명령 한 줄로 React 프로젝트를 만들고, 만들 때 나오는 질문 세 개의 뜻을 하나씩 읽어요. `npm install`로 부품을 받고 `npm run dev`로 내 컴퓨터에서 켜 본 뒤, 기본 검사기 Oxlint와 ESLint를 같은 실수에 대 보고 차이를 봐요.
+> 1강에서 nvm으로 Node.js 26을 맞추고 `npm init`으로 `package.json`을 만들어 봤어요. 그런데 React 코드(TypeScript와 JSX로 쓴 `App.tsx`)는 자바스크립트 8강처럼 `script` 태그로 불러오면 브라우저가 첫 줄에서 멈춰요. 이번에는 `npm create vite@latest` 명령 한 줄로 React 프로젝트를 만들고, 만들 때 나오는 질문 세 개의 뜻을 하나씩 읽어요. `npm install`로 부품을 받고 `npm run dev`로 내 컴퓨터에서 켜 본 뒤, 기본 검사기 Oxlint와 ESLint를 같은 실수에 대 보고 차이를 봐요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/81-vite-react/vite-react-slides.html) · [PDF 받기](https://axroadmap.com/decks/81-vite-react/vite-react-slides.pdf) | [80 · React 1: nvm과 npm, Node 버전 고르고 패키지 받기](../80-nvm-npm) | [82 · React 3: 프로젝트 구조 읽기](../82-react-structure) |
+| [브라우저로 열기](https://axroadmap.com/decks/81-vite-react/vite-react-slides.html) · [PDF 받기](https://axroadmap.com/decks/81-vite-react/vite-react-slides.pdf) | [React 1강 · Node.js와 npm 설치](../80-nvm-npm) | [React 3강 · 프로젝트 구조 이해하기](../82-react-structure) |
 
 <!-- /curriculum:top -->
 
@@ -22,10 +22,10 @@
 
 ## 시작하기 전에
 
-- 80에서 맞춘 Node.js 26을 써요. VS Code에서 Terminal 메뉴의 New Terminal로 터미널을 열고 `node -v`가 `v26`으로 시작하는지 봐요. 다르면 80처럼 `nvm use 26`을 쳐요.
+- 1강에서 맞춘 Node.js 26을 써요. VS Code에서 Terminal 메뉴의 New Terminal로 터미널을 열고 `node -v`가 `v26`으로 시작하는지 봐요. 다르면 1강처럼 `nvm use 26`을 쳐요.
 - 터미널은 홈 폴더(`~`)에서 시작해요. 프로젝트 폴더는 미리 만들지 않아요. 명령이 `my-cafe` 폴더를 직접 만들어요.
 - 처음 한 번은 인터넷으로 create-vite와 부품을 받아요. 인터넷이 연결된 곳에서 해요.
-- 만들어진 파일 하나하나(`index.html`, `main.tsx`, `App.tsx`, 설정 파일)는 82에서 읽어요. 이 챕터는 `package.json`만 봐요.
+- 만들어진 파일 하나하나(`index.html`, `main.tsx`, `App.tsx`, 설정 파일)는 3강에서 읽어요. 이 챕터는 `package.json`만 봐요.
 
 ## 구성
 
@@ -34,7 +34,7 @@
 | 들어가기 | 1~3 | 표지, 순서, Node 26과 홈 폴더에서 시작하기 |
 | 1 · 왜 필요한가 | 4~5 | `script`로 부른 `App.tsx`가 첫 줄에서 멈추는 장면, Vite가 번역해서 보내는 큰 그림 |
 | 2 · 만들기 명령과 선택 화면 | 6~15 | 명령 네 줄, 다섯 조각 읽기, `--`를 빼면 생기는 일, `react-ts`의 뜻, 처음 한 번 묻는 `Ok to proceed?`, 선택 화면 읽기, 질문 세 개, `Done. Now run:`과 만들어진 폴더 |
-| 3 · 설치하고 켜기 | 16~21 | `package.json`, `npm install`과 `node_modules`, `npm run dev`와 localhost:5173, 저장하면 바로 바뀌는 HMR, `Ctrl+C`로 끄기, 09의 uv와 비교 |
+| 3 · 설치하고 켜기 | 16~21 | `package.json`, `npm install`과 `node_modules`, `npm run dev`와 localhost:5173, 저장하면 바로 바뀌는 HMR, `Ctrl+C`로 끄기, 터미널과 Git 10강의 uv와 비교 |
 | 4 · Oxlint와 ESLint | 22~25 | 린터가 하는 일, 같은 실수를 두 검사기로, 비교표, 설정 파일 |
 | 5 · 오류와 함정 | 26~29 | 홈 폴더에서 `npm run dev`, `npm install` 전에 켜기, 같은 이름으로 또 만들기, 서버 두 개 |
 | 6 · 실제 상황 | 30~32 | 친구 프로젝트 받기, 질문 없이 한 번에 만들기, 다음 날 다시 켜기 |
@@ -106,10 +106,11 @@ create-vite v9.4.0
   npm run dev
 ```
 
-### 2. 부품 받기
+### 2. 폴더를 열고 부품 받기
+
+VS Code에서 File > Open Folder로 홈 폴더 안의 `my-cafe`를 열어요. 창이 바뀌면 Terminal > New Terminal로 터미널을 새로 열어요. 이 터미널은 `my-cafe` 폴더에서 시작해요. 폴더를 열지 않고 홈 폴더에 있던 터미널을 이어 쓴다면 `cd my-cafe`를 먼저 쳐요.
 
 ```bash
-cd my-cafe
 npm install
 ```
 
@@ -169,7 +170,7 @@ Found 1 warning and 0 errors.
 | 명령 | 하는 일 |
 | --- | --- |
 | `npm create vite@latest my-cafe -- --template react-ts` | React와 TypeScript 틀로 `my-cafe` 프로젝트 만들기 |
-| `npm create vite@latest admin-page -- --template react-ts --no-interactive` | 질문 없이 기본값으로 한 번에 만들기 |
+| `npm create vite@latest admin-page -- --template react-ts --no-interactive` | 질문 없이 한 번에 만들기 (Oxlint, No, No로 답한 것과 같아요) |
 | `cd my-cafe` | 만든 프로젝트 폴더로 들어가기 |
 | `npm install` | `package.json` 목록대로 부품을 `node_modules`에 받기 |
 | `npm run dev` | 개발 서버 켜기 (`http://localhost:5173/`) |
@@ -182,7 +183,7 @@ Found 1 warning and 0 errors.
 | --- | --- | --- |
 | `Select a framework:`부터 물어요 | `--`를 빼서 `--template`을 npm이 가져갔어요 | `Ctrl+C`로 멈추고 `--`를 넣어 다시 쳐요 |
 | `npm error enoent Could not read package.json` | 프로젝트 폴더 밖(홈 폴더 등)에서 쳤어요 | `cd my-cafe` 뒤 다시 쳐요 |
-| `sh: vite: command not found` (리눅스는 `sh: 1: vite: not found`) | `npm install`을 하지 않아 `node_modules`가 없어요 | `npm install` 뒤 `npm run dev` |
+| `sh: vite: command not found` (리눅스는 `sh: 1: vite: not found`, Windows는 `'vite' is not recognized as an internal or external command`) | `npm install`을 하지 않아 `node_modules`가 없어요 | `npm install` 뒤 `npm run dev` |
 | `Target directory "my-cafe" is not empty.` | 같은 이름의 폴더가 이미 있어요 | Cancel operation을 고르고 다른 이름으로 만들어요 |
 | `Port 5173 is in use, trying another one...` | 다른 프로젝트의 서버가 5173번을 쓰고 있어요 | 터미널에 나온 새 주소(5174)로 열거나 안 쓰는 서버를 꺼요 |
 | `Found another Vite dev process for this project` | 같은 프로젝트에서 서버를 또 켰어요 | 먼저 켠 터미널을 찾아 써요 |
@@ -209,9 +210,9 @@ vite-react-slides.pdf    슬라이드 PDF
 
 - 터미널 줄은 `HOME=/Users/haneul`로 실제로 친 명령의 출력(색 포함)이고, 터미널 창과 VS Code 편집기는 그 출력으로 그린 그림이에요. npm 캐시는 `/tmp`에 두고 돌려서, 26쪽 로그 경로만 npm 기본값(`~/.npm`)으로 바꿔 적었어요.
 - `npm install` 전 오류는 리눅스에서 실행해서 `sh: 1: vite: not found`로 나와요. Mac 문구는 노트와 문제 해결 표에 적었어요.
-- - Oxlint는 AI 에이전트 환경 변수가 있으면 짧은 출력으로 바뀌어서, `demo.py`가 그런 변수를 지우고 실행해요.
+- Oxlint는 AI 에이전트 환경 변수가 있으면 짧은 출력으로 바뀌어서, `demo.py`가 그런 변수를 지우고 실행해요.
 - Oxlint 규칙 수(885개 넘게)와 "50~100배 빠름"은 oxc.rs의 Oxlint 문서(2026-12 확인)에서 옮겼어요. 검사 시간은 `node_modules/.bin`의 oxlint와 eslint를 다섯 번씩 돌려 가장 짧은 값이에요.
-- 81은 `index.html`에서 `main.tsx`, `App.tsx`로 이어지는 흐름과 파일마다의 역할, `npm run build`와 `dist`를 다루지 않아요(82). nvm, `npm init`, `package.json` 기초, `.gitignore`의 `node_modules`는 80에서 다뤄요.
+- 이 챕터는 `index.html`에서 `main.tsx`, `App.tsx`로 이어지는 흐름과 파일마다의 역할, `npm run build`와 `dist`를 다루지 않아요(3강). nvm, `npm init`, `package.json` 기초, `.gitignore`의 `node_modules`는 1강에서 다뤄요.
 
 검사, HTML, PDF를 만드는 공용 도구(`check.js`, `build_player.js`, `export.js`)는 맨 위 [tools/](../tools)에 한 벌만 있어요. 명령은 이 폴더에서 쳐요.
 
@@ -230,6 +231,6 @@ node ../tools/export.js slides vite-react-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 80 · React 1: nvm과 npm, Node 버전 고르고 패키지 받기](../80-nvm-npm) · [커리큘럼](../README.md) · [다음: 82 · React 3: 프로젝트 구조 읽기 →](../82-react-structure)
+[← 이전: React 1강 · Node.js와 npm 설치](../80-nvm-npm) · [커리큘럼](../README.md) · [다음: React 3강 · 프로젝트 구조 이해하기 →](../82-react-structure)
 
 <!-- /curriculum:nav -->

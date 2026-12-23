@@ -1,12 +1,12 @@
-# 38 · SQL 3 (조건 조합과 CASE)
+# SQL 3강 · 조건식과 CASE
 
-> 36에서 `WHERE`로 줄을 고르고 `ORDER BY`로 세웠어요. 이번에는 조건 여러 개를 섞을 때 괄호가 왜 필요한지 보고, `CASE`로 줄마다 할인이나 청소년 같은 값을 붙이고, 기준 여러 개와 빈칸(`NULL`)의 자리까지 정해서 줄을 세워요. 예제는 수업에서 쓴 체육 센터 데이터베이스(강좌, 회원, 수강 신청)예요. 39~41도 같은 표를 써요.
+> 1강에서 `WHERE`로 줄을 고르고 `ORDER BY`로 세웠어요. 이번에는 조건 여러 개를 섞을 때 괄호가 왜 필요한지 보고, `CASE`로 줄마다 할인이나 청소년 같은 값을 붙이고, 기준 여러 개와 빈칸(`NULL`)의 자리까지 정해서 줄을 세워요. 예제는 수업에서 쓴 체육 센터 데이터베이스(강좌, 회원, 수강 신청)예요. 4강~6강도 같은 표를 써요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/38-sql-case/sql-case-slides.html) · [PDF 받기](https://axroadmap.com/decks/38-sql-case/sql-case-slides.pdf) | [37 · SQL 2 (제약 조건으로 표 설계하기)](../37-sql-constraints) | [39 · SQL 4 (집계 함수와 GROUP BY)](../39-sql-aggregate) |
+| [브라우저로 열기](https://axroadmap.com/decks/38-sql-case/sql-case-slides.html) · [PDF 받기](https://axroadmap.com/decks/38-sql-case/sql-case-slides.pdf) | [SQL 2강 · 제약 조건으로 테이블 설계하기](../37-sql-constraints) | [SQL 4강 · 집계 함수와 GROUP BY](../39-sql-aggregate) |
 
 <!-- /curriculum:top -->
 
@@ -21,14 +21,14 @@
 
 ## 시작하기 전에
 
-| 할 일 | 챕터 |
+| 할 일 | 강의 |
 | --- | :---: |
-| `postgres:18` 컨테이너 켜기, `psql`로 들어가기, `\dt` `\q` | 34 |
-| 컨테이너 `my-pg`, 데이터베이스 `shop_demo`, `docker cp`, `psql -f` | 35 |
-| `WHERE`(`AND` `OR` `IN` `LIKE` `IS NULL`), `AS`, `ORDER BY`, `TIME` 자료형 | 36 |
-| 파이썬 `if`, `elif`, `else`와 한 줄 `if else` | 17 |
+| `postgres:18` 컨테이너 켜기, `psql`로 들어가기, `\dt` `\q` | Docker와 데이터베이스 6강 |
+| 컨테이너 `my-pg`, 데이터베이스 `shop_demo`, `docker cp`, `psql -f` | Docker와 데이터베이스 7강 |
+| `WHERE`(`AND` `OR` `IN` `LIKE` `IS NULL`), `AS`, `ORDER BY`, `TIME` 자료형 | 1강 |
+| 파이썬 `if`, `elif`, `else`와 한 줄 `if else` | 파이썬 프로그래밍 6강 |
 
-35에서 켠 `my-pg` 컨테이너를 그대로 써요. 컨테이너가 없으면 먼저 켜요.
+Docker와 데이터베이스 7강에서 켠 `my-pg` 컨테이너를 그대로 써요. Windows Git Bash에서는 Docker와 데이터베이스 2강처럼 새 창마다 `export MSYS_NO_PATHCONV=1`을 먼저 쳐요. 이 줄이 없으면 아래 `/tmp/sports.sql` 같은 컨테이너 안 경로가 Windows 경로로 바뀌어서 파일을 못 찾아요. 컨테이너가 없으면 먼저 켜고, `docker logs --tail 3 my-pg`에 `ready to accept connections`가 보일 때 다음 줄을 쳐요. `shop_demo`가 이미 있어서 `already exists`가 나오면 그대로 다음으로 가요.
 
 ```bash
 docker run -d --name my-pg -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 -v pgdata:/var/lib/postgresql postgres:18
@@ -41,11 +41,11 @@ docker exec -it my-pg psql -U postgres -c "CREATE DATABASE shop_demo;"
 | --- | :---: | --- |
 | 들어가기 | 1–6 | 표지, 오늘의 순서, 수영만 물었는데 다른 종목이 섞인 결과, SELECT 안에서 오늘 배울 곳과 처리 순서, 예제 표 넣기, `courses` 표 |
 | 1. 조건 섞기 | 7–11 | 줄마다 참과 거짓, `AND`가 `OR`보다 먼저, 괄호로 `OR` 묶기, 괄호 안을 `AND`로, `NOT` |
-| 2. CASE로 값 붙이기 | 12–19 | `CASE` 한 줄, 부분 이름, `WHEN` 여러 개, 순서가 틀린 `WHEN`, `ELSE`가 없으면 `NULL`, `IS NULL`을 조건으로, 계산한 값, 17의 `if`와 비교 |
+| 2. CASE로 값 붙이기 | 12–19 | `CASE` 한 줄, 부분 이름, `WHEN` 여러 개, 순서가 틀린 `WHEN`, `ELSE`가 없으면 `NULL`, `IS NULL`을 조건으로, 계산한 값, 파이썬 프로그래밍 6강의 `if`와 비교 |
 | 3. 여러 기준으로 줄 세우기 | 20–24 | 앞 기준이 같을 때만 뒤 기준, 기준마다 방향, `ORDER BY CASE`로 난이도 순서, `NULL`의 자리, `NULLS LAST` `NULLS FIRST` |
 | 4. 자주 나는 오류와 함정 | 25–28 | 빠진 `END`, `THEN`과 `ELSE`의 자료형, `WHERE`에서 `AS` 이름, 한글 정렬과 `COLLATE "C"` |
 | 5. 실제 상황 예제 | 29–31 | 회원 요금 안내, 강좌 시간표, 문자 보낼 명단 |
-| 정리 | 32–34 | 39에서 배울 것, 막히면 이렇게 풀어요, 한 장 요약 |
+| 정리 | 32–34 | 4강에서 배울 것, 막히면 이렇게 풀어요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -205,6 +205,7 @@ SELECT name, email FROM members WHERE region = '구로구' ORDER BY email DESC N
 - 첫 `WHEN`을 `birth_year < 2000 THEN '일반'`으로 바꿔서 1958년생 전소율이 무엇을 받는지 봐요.
 - 강좌를 난이도(초급, 중급, 고급) 순서로 세워요. `ORDER BY level`과 `ORDER BY CASE WHEN level = '초급' THEN 1 WHEN level = '중급' THEN 2 ELSE 3 END`를 비교해요.
 - 시작 시각으로 새벽(7시 전), 오전(12시 전), 오후(18시 전), 저녁을 붙인 시간표를 만들어요.
+- 슬라이드 31쪽의 문자 명단에서 괄호를 빼고 다시 쳐요. 3줄이 7줄로 늘고, 마포구가 아닌 회원이 섞이는지 `region` 열로 확인해요.
 
 ## 명령어 요약
 
@@ -224,6 +225,7 @@ SELECT name, email FROM members WHERE region = '구로구' ORDER BY email DESC N
 
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
+| Git Bash에서 `C:/`로 시작하는 경로와 `No such file or directory`가 나와요 | Git Bash가 `/tmp/sports.sql`을 Windows 경로로 바꿨어요 | `export MSYS_NO_PATHCONV=1` |
 | 결과에 다른 종목이 섞여 나와요 | `AND`와 `OR`를 괄호 없이 섞었어요 | `OR` 쪽을 괄호로 묶어요 |
 | `ERROR:  syntax error at or near "AS"` | `CASE`를 `END`로 닫지 않았어요 | `AS` 앞에 `END`를 넣어요 |
 | `ERROR:  invalid input syntax for type integer: "고가"` | `THEN`과 `ELSE` 값의 자료형이 달라요 | 둘 다 글자(`'-'`)나 둘 다 숫자로 맞춰요 |
@@ -242,7 +244,7 @@ SELECT name, email FROM members WHERE region = '구로구' ORDER BY email DESC N
 slides/
   deck.json             슬라이드 순서와 파트 구분
   *.html                한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
-sports.sql              38~41이 같이 쓰는 예제 데이터베이스 (표 다섯 개)
+sports.sql              3강~6강이 같이 쓰는 예제 데이터베이스 (표 다섯 개)
 tools/
   make_sports.py        sports.sql을 만드는 스크립트 (seed 38)
   demo.py               슬라이드의 SQL을 실제 postgres:18에서 실행해 out.json에 저장
@@ -271,6 +273,6 @@ node ../tools/export.js slides sql-case-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 37 · SQL 2 (제약 조건으로 표 설계하기)](../37-sql-constraints) · [커리큘럼](../README.md) · [다음: 39 · SQL 4 (집계 함수와 GROUP BY) →](../39-sql-aggregate)
+[← 이전: SQL 2강 · 제약 조건으로 테이블 설계하기](../37-sql-constraints) · [커리큘럼](../README.md) · [다음: SQL 4강 · 집계 함수와 GROUP BY →](../39-sql-aggregate)
 
 <!-- /curriculum:nav -->

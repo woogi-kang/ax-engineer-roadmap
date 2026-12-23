@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>팀 레포에서 같이 작업하고 충돌 풀기</title>
+<title>함께 작업하고 충돌 해결하기</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap">
 <style>section{position:relative;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
 [data-pdf="hide"]{visibility:hidden}
@@ -136,8 +136,8 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <body>
 <div id="pl-stage">
 <section id="cover" data-transition="fade" style="background:#1D2330;color:#F6F5F1;font-family:'Noto Sans KR', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">
-<p style="font-size:28px;font-weight:700;color:#8FB3FF">풀스택 AI/AX 엔지니어 · 06</p>
-<h1 style="font-size:92px;font-weight:900;line-height:1.2;color:#F6F5F1">팀 레포에서<br>같이 작업하고<br><span data-build-in="slam order 1" style="display:inline-block">충돌 풀기</span></h1>
+<p style="font-size:28px;font-weight:700;color:#8FB3FF">풀스택 AI/AX 엔지니어 · 터미널과 Git 7강</p>
+<h1 style="font-size:92px;font-weight:900;line-height:1.2;color:#F6F5F1">함께 작업하고<br><span data-build-in="slam order 1" style="display:inline-block">충돌 해결하기</span></h1>
 <p style="font-size:36px;line-height:1.45;color:#BFC6D4">셋이 한 저장소에 push하고 pull하다<br>엉키는 순간을 일부러 만들고 풀어 봐요</p>
 <div style="position:absolute;left:1220px;top:270px;width:520px;height:140px;border-radius:24px;background:#2A3242;display:flex;flex-direction:row;gap:18px;align-items:center;justify-content:center"><x-icon name="Cloud" style="width:56px;height:56px;color:#B9A5F5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
@@ -232,7 +232,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div data-build-in="zoom-off order 4" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
 <div data-build-in="click order 4" style="position:absolute;left:405px;top:883px;width:2px;height:2px"></div>
 <div data-build-in="cursor-off order 5" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
-<aside>오른쪽 위 + 버튼에서 New repository를 눌러요. 02에서는 README 없이 빈 저장소를 만들었어요. 팀 레포는 README를 켜서 만들어요. Initial commit이 하나 생겨서 셋이 바로 clone할 수 있어요. GitHub 화면은 자주 바뀌어요. 체크 상자로 보이면 Add a README file을 체크해요.</aside>
+<aside>오른쪽 위 + 버튼에서 New repository를 눌러요. 2강에서는 README 없이 빈 저장소를 만들었어요. 팀 레포는 README를 켜서 만들어요. Initial commit이 하나 생겨서 셋이 바로 clone할 수 있어요. GitHub 화면은 자주 바뀌어요. 체크 상자로 보이면 Add a README file을 체크해요.</aside>
 </section>
 <section id="invite" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;padding:96px;display:flex;flex-direction:column;word-break:keep-all">
 <p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:24px;font-weight:700;color:#2459C9">1부 · 팀 레포 준비</p>
@@ -324,7 +324,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
   <path d="M12 9v4"></path>
   <path d="M12 17h.01"></path>
 </svg></x-icon><div style="display:flex;flex-direction:column;gap:10px"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;line-height:1.3;color:#A33131">fatal: Need to specify how to reconcile divergent branches.</p><p style="font-size:28px;line-height:1.45;color:#1D2330">설정을 안 하면 오늘 실습 중간에 pull이 이 메시지로 멈춰요. 13쪽에서 다시 봐요.</p></div></div>
-<aside>03에서 본 설정이에요. 아직 안 했다면 셋 다 지금 쳐요. 출력은 없어요. --global이라 내 컴퓨터의 모든 저장소에 적용돼서 한 번만 하면 돼요. 이 설정이 없으면 내 main과 GitHub main이 갈라졌을 때 pull이 어떻게 합칠지 물으면서 fatal로 멈춰요. 오늘 실습은 그 상황이 반드시 생겨요. git config --global pull.rebase로 값을 확인할 수 있어요. false가 나오면 된 거예요. rebase는 08에서 다른 합치는 방법과 비교해 봐요.</aside>
+<aside>4강에서 본 설정이에요. 아직 안 했다면 셋 다 지금 쳐요. 출력은 없어요. --global이라 내 컴퓨터의 모든 저장소에 적용돼서 한 번만 하면 돼요. 이 설정이 없으면 내 main과 GitHub main이 갈라졌을 때 pull이 어떻게 합칠지 물으면서 fatal로 멈춰요. 오늘 실습은 그 상황이 반드시 생겨요. git config --global pull.rebase로 값을 확인할 수 있어요. false가 나오면 된 거예요. rebase는 9강에서 다른 합치는 방법과 비교해 봐요.</aside>
 </section>
 <section id="a1" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;padding:96px;display:flex;flex-direction:column;word-break:keep-all">
 <p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:24px;font-weight:700;color:#2459C9">2부 · 다른 파일은 저절로 · kim</p>
@@ -518,7 +518,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p style="font-size:21px;line-height:1.36;white-space:pre;color:#D8DEE9">11f6ff4 (origin/main, origin/HEAD) docs: kim 자기소개 추가</p>
 <p style="font-size:21px;line-height:1.36;white-space:pre;color:#D8DEE9">7f7794e Initial commit</p>
 </div>
-<aside>pull은 kim의 커밋을 받아 와서 lee의 커밋과 합쳐요. kim은 kim.md, lee는 lee.md만 건드렸으니 Git이 알아서 합쳐요. 03에서 본 merge 커밋과 같은 흰 점이 생겨요. 이 merge 커밋은 아직 lee 컴퓨터에만 있어요. 그래서 다음에 push해야 해요. 중간에 vim이 열리는데 다음 장에서 봐요. pull 출력의 create mode 줄은 뺐어요.</aside>
+<aside>pull은 kim의 커밋을 받아 와서 lee의 커밋과 합쳐요. kim은 kim.md, lee는 lee.md만 건드렸으니 Git이 알아서 합쳐요. 3강에서 본 merge 커밋과 같은 흰 점이 생겨요. 이 merge 커밋은 아직 lee 컴퓨터에만 있어요. 그래서 다음에 push해야 해요. 중간에 vim이 열리는데 다음 장에서 봐요. pull 출력의 create mode 줄은 뺐어요.</aside>
 </section>
 <section id="vim" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;padding:96px;display:flex;flex-direction:column;word-break:keep-all">
 <p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:24px;font-weight:700;color:#1F8A4C">2부 · 다른 파일은 저절로 · lee</p>
@@ -543,7 +543,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <x-shape kind="arrow-right" data-build-in="fade order 2" data-delay="390" style="position: absolute; left: 662px; top: 778px; width: 28px; height: 28px; background: none;"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="0,30 60,30 60,0 100,50 60,100 60,70 0,70" fill="rgb(185, 181, 170)"></polygon></svg></x-shape>
 <div data-build-in="pop order 2" data-delay="520" style="position:absolute;left:696px;top:740px;width:260px;display:flex;flex-direction:column;align-items:center;gap:16px"><p style="min-width:200px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:52px;font-weight:700;line-height:104px;text-align:center;padding:0 28px;border-radius:16px;background:#FFFFFF;box-shadow:inset 0 -6px 0 #DAD6CC,0 0 0 2px #DAD6CC;color:#1D2330">Enter</p><p style="font-size:26px;line-height:1.3;color:#4A5262">실행</p></div>
 <p data-build-in="fade order 3" style="position:absolute;left:1020px;top:754px;width:800px;font-size:30px;font-weight:700;line-height:1.5;color:#1D2330">메시지를 그대로 두고 저장하고 닫으면 pull이 끝나요.</p>
-<aside>pull이 merge 커밋을 만들 때 메시지 편집기가 열려요. 03에서 merge할 때 본 화면과 같아요. 첫 줄이 메시지이고 #으로 시작하는 줄은 무시돼요. 그대로 두고 Esc, :wq, Enter를 치면 닫히면서 pull이 끝나요. VS Code가 편집기로 설정된 사람은 탭이 열려요. 그 탭을 닫으면 돼요. 화면 아래 상태 줄은 사람마다 조금 달라요.</aside>
+<aside>pull이 merge 커밋을 만들 때 메시지 편집기가 열려요. 3강에서 merge할 때 본 화면과 같아요. 첫 줄이 메시지이고 #으로 시작하는 줄은 무시돼요. 그대로 두고 Esc, :wq, Enter를 치면 닫히면서 pull이 끝나요. VS Code가 편집기로 설정된 사람은 탭이 열려요. 그 탭을 닫으면 돼요. 화면 아래 상태 줄은 사람마다 조금 달라요.</aside>
 </section>
 <section id="nocfg" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;padding:96px;display:flex;flex-direction:column;word-break:keep-all">
 <p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:24px;font-weight:700;color:#A33131">2부 · 다른 파일은 저절로 · lee</p>
@@ -705,7 +705,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p style="font-size:29px;line-height:1.36;white-space:pre;color:#D8DEE9">&nbsp;1 file changed, 1 insertion(+)</p>
 <p style="font-size:29px;line-height:1.36;white-space:pre;color:#D8DEE9">&nbsp;create mode 100644 lee.md</p>
 </div>
-<aside>kim은 push한 뒤로 커밋한 게 없어요. 받아 온 커밋을 그대로 이어 붙이면 되니까 03에서 본 fast-forward예요. merge 커밋이 새로 생기지 않고 vim도 안 열려요. main 이름표만 앞으로 옮겨요. 이제 kim 폴더에도 lee.md가 생겼어요.</aside>
+<aside>kim은 push한 뒤로 커밋한 게 없어요. 받아 온 커밋을 그대로 이어 붙이면 되니까 3강에서 본 fast-forward예요. merge 커밋이 새로 생기지 않고 vim도 안 열려요. main 이름표만 앞으로 옮겨요. 이제 kim 폴더에도 lee.md가 생겼어요.</aside>
 </section>
 <section id="a6" data-transition="magic" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;padding:96px;display:flex;flex-direction:column;word-break:keep-all">
 <p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:24px;font-weight:700;color:#B26A00">2부 · 다른 파일은 저절로 · park</p>
@@ -791,7 +791,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p style="font-size:26px;line-height:1.36;white-space:pre;color:#D8DEE9">7f7794e (HEAD -&gt; main) Initial commit</p>
 </div>
 <div data-build-in="pulse order 2" data-target="park-om" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
-<aside>park은 그동안 쉬고 있었어요. 작업을 시작하기 전에 팀원이 무엇을 올렸는지 먼저 봐요. 02에서 배운 대로 git fetch origin 뒤에 두 log를 비교해요. origin/main 쪽에만 커밋 세 개가 더 있어요. 그림의 점선 점이 그 세 개예요. fetch는 받아만 와서 폴더의 파일은 아직 README.md 하나예요.</aside>
+<aside>park은 그동안 쉬고 있었어요. 작업을 시작하기 전에 팀원이 무엇을 올렸는지 먼저 봐요. 2강에서 배운 대로 git fetch origin 뒤에 두 log를 비교해요. origin/main 쪽에만 커밋 세 개가 더 있어요. 그림의 점선 점이 그 세 개예요. fetch는 받아만 와서 폴더의 파일은 아직 README.md 하나예요.</aside>
 </section>
 <section id="a7" data-transition="magic" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;padding:96px;display:flex;flex-direction:column;word-break:keep-all">
 <p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:24px;font-weight:700;color:#B26A00">2부 · 다른 파일은 저절로 · park</p>
@@ -965,7 +965,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p style="font-size:23px;line-height:1.36;white-space:pre;font-weight:700;color:#F2C46D">$ git push origin main</p>
 <p style="font-size:23px;line-height:1.36;white-space:pre;color:#7FD18B">&nbsp;&nbsp;&nbsp;3c66163..0586354  main -&gt; main</p>
 </div>
-<aside>이번엔 팀 이름을 정해요. kim이 README.md 첫 줄을 # 깃벗 팀으로 바꾸고 push했어요. 04에서 배운 git diff로 바뀐 줄을 확인했어요. 이번에도 kim이 먼저 올려서 그냥 올라가요. diff의 diff --git, index 줄과 push의 To 줄은 뺐어요.</aside>
+<aside>이번엔 팀 이름을 정해요. kim이 README.md 첫 줄을 # 깃벗 팀으로 바꾸고 push했어요. 5강에서 배운 git diff로 바뀐 줄을 확인했어요. 이번에도 kim이 먼저 올려서 그냥 올라가요. diff의 diff --git, index 줄과 push의 To 줄은 뺐어요.</aside>
 </section>
 <section id="b2" data-transition="magic" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;padding:96px;display:flex;flex-direction:column;word-break:keep-all">
 <p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:24px;font-weight:700;color:#1F8A4C">3부 · 같은 줄은 충돌 · lee</p>
@@ -1151,7 +1151,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p style="font-size:23px;line-height:1.36;white-space:pre;color:#F28B82">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;both modified:   README.md</p>
 </div>
 <svg data-build-in="draw order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#A33131" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="118" y="771" width="669" height="31" rx="8"></rect></g></svg>
-<aside>pull이 kim의 커밋을 받아 합치려다 README.md에서 멈췄어요. 두 사람이 같은 줄을 고쳐서예요. 고를 때까지 merge 커밋이 안 생겨요. lee 칸을 보면 두 갈래가 아직 안 이어졌어요. git status가 알려 주듯 파일을 고치고 commit 하면 이어져요. 겁나면 03에서 배운 git merge --abort로 pull 전으로 돌아갈 수 있어요. pull의 * branch 줄은 빼고 status 출력은 일부만 옮겼어요.</aside>
+<aside>pull이 kim의 커밋을 받아 합치려다 README.md에서 멈췄어요. 두 사람이 같은 줄을 고쳐서예요. 고를 때까지 merge 커밋이 안 생겨요. lee 칸을 보면 두 갈래가 아직 안 이어졌어요. git status가 알려 주듯 파일을 고치고 commit 하면 이어져요. 겁나면 4강에서 배운 git merge --abort로 pull 전으로 돌아갈 수 있어요. pull의 * branch 줄은 빼고 status 출력은 일부만 옮겼어요.</aside>
 </section>
 <section id="b4" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;padding:96px;display:flex;flex-direction:column;word-break:keep-all">
 <p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:24px;font-weight:700;color:#A33131">3부 · 같은 줄은 충돌 · lee</p>
@@ -1174,7 +1174,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div data-build-in="rise order 3" style="position:absolute;left:96px;top:826px;width:1728px;display:flex;flex-direction:row;gap:32px;align-items:flex-start"><x-icon name="Chat" style="width:64px;height:64px;color:#A33131"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
 </svg></x-icon><div style="display:flex;flex-direction:column;gap:14px"><p style="font-size:40px;font-weight:700;line-height:1.3;color:#1D2330">어느 쪽을 남길지 팀이 말로 정해요</p><p style="font-size:30px;line-height:1.5;color:#4A5262">둘 중 하나, 둘 다, 새 이름 모두 돼요. 정한 내용만 남기고 표시 세 줄(&lt;&lt;&lt;, ===, &gt;&gt;&gt;)은 지워요.</p></div></div>
-<aside>03 충돌 시나리오 5와 같은 모양이에요. 위쪽 HEAD 아래가 lee 자기 것, 아래쪽이 GitHub에서 받아 온 kim의 것이에요. pull로 생긴 충돌은 아래 이름이 브랜치 대신 커밋 해시예요. 해시는 kim의 커밋 0586354예요. 화면에서는 뒤를 줄였어요. 여기서 Git이 대신 정해 줄 수 없으니 팀원과 이야기해서 정해요. 오늘은 깃벗 팀으로 정했다고 해요. VS Code로 열면 Accept Current Change 같은 버튼이 보여요. 눌러도 되고 직접 지워도 돼요.</aside>
+<aside>4강 충돌 시나리오 5와 같은 모양이에요. 위쪽 HEAD 아래가 lee 자기 것, 아래쪽이 GitHub에서 받아 온 kim의 것이에요. pull로 생긴 충돌은 아래 이름이 브랜치 대신 커밋 해시예요. 해시는 kim의 커밋 0586354예요. 화면에서는 뒤를 줄였어요. 여기서 Git이 대신 정해 줄 수 없으니 팀원과 이야기해서 정해요. 오늘은 깃벗 팀으로 정했다고 해요. VS Code로 열면 Accept Current Change 같은 버튼이 보여요. 눌러도 되고 직접 지워도 돼요.</aside>
 </section>
 <section id="b5" data-transition="magic" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;padding:96px;display:flex;flex-direction:column;word-break:keep-all">
 <p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:24px;font-weight:700;color:#1F8A4C">3부 · 같은 줄은 충돌 · lee</p>
@@ -1446,7 +1446,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div style="position:absolute;left:984px;top:534px;width:840px;height:2px;background:#D9D5CB"></div>
 <div data-build-in="rise order 2" style="position:absolute;left:984px;top:552px;width:840px;height:80px;display:flex;flex-direction:row;gap:24px;align-items:center"><p style="width:52px;height:52px;flex:none;font-size:26px;font-weight:900;line-height:52px;text-align:center;border-radius:26px;color:#FFFFFF;background:#B26A00">8</p><div style="flex:1;display:flex;flex-direction:column;gap:6px"><p style="font-size:32px;font-weight:700;line-height:1.2;color:#1D2330">main에 커밋해 버림</p><p style="font-size:23px;line-height:1.3;color:#4A5262">push 전이면 브랜치로 옮기기</p></div><p style="width:90px;flex:none;font-size:26px;font-weight:700;line-height:1;text-align:right;color:#1E3F8F">39쪽</p></div>
 <p data-build-in="fade order 2" style="position:absolute;left:984px;top:690px;width:840px;font-size:26px;line-height:1.5;color:#4A5262">처음부터 다 보지 않아도 돼요.<br>막혔을 때 다음 장에서 메시지로 찾아요.</p>
-<aside>실제 팀은 main에 바로 push하지 않고 각자 브랜치에서 일하고 Pull Request로 합쳐요. 그 흐름의 자세한 설명은 03 브랜치 덱의 7부에 있어요. 그때 자주 만나는 경우를 여덟 가지로 나눴어요. 1~3은 매번 하는 순서, 4~5는 합칠 때, 6~8은 실수했을 때예요. 처음부터 다 보지 않아도 돼요. 막혔을 때 다음 장에서 메시지로 찾아 해당 케이스만 봐요. 출력은 kim과 lee 두 사람으로 tools/cases.sh에서 실제로 실행했어요.</aside>
+<aside>실제 팀은 main에 바로 push하지 않고 각자 브랜치에서 일하고 Pull Request로 합쳐요. 그 흐름의 자세한 설명은 4강(충돌 풀고 Pull Request로 합치기)의 2부에 있어요. 그때 자주 만나는 경우를 여덟 가지로 나눴어요. 1~3은 매번 하는 순서, 4~5는 합칠 때, 6~8은 실수했을 때예요. 처음부터 다 보지 않아도 돼요. 막혔을 때 다음 장에서 메시지로 찾아 해당 케이스만 봐요. 출력은 kim과 lee 두 사람으로 tools/cases.sh에서 실제로 실행했어요.</aside>
 </section>
 <section id="finder" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;padding:96px;display:flex;flex-direction:column;word-break:keep-all">
 <p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:24px;font-weight:700;color:#1E3F8F">5부 · 브랜치로 일할 때</p>
@@ -1479,7 +1479,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <section id="c1" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;padding:96px;display:flex;flex-direction:column;word-break:keep-all">
 <p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:24px;font-weight:700;color:#1F8A4C">5부 · 브랜치로 일할 때 · 케이스 1 · lee</p>
 <h2 id="title" style="position:absolute;left:96px;top:86px;width:1728px;font-size:50px;font-weight:700;line-height:1.2;color:#1D2330">일을 시작할 땐 main을 받고 새 브랜치를 만들어요</h2>
-<p id="situ" style="position:absolute;left:96px;top:193px;width:1728px;font-size:28px;line-height:1.4;color:#4A5262">06 실습을 마친 팀이 이제 각자 브랜치에서 일해요. lee가 자기소개를 쓰려고 해요.</p>
+<p id="situ" style="position:absolute;left:96px;top:193px;width:1728px;font-size:28px;line-height:1.4;color:#4A5262">교안의 5부 준비 칸으로 레포를 맞춘 뒤 시작해요. lee가 새 브랜치에서 자기소개를 쓰려고 해요.</p>
 <div id="term" style="position:absolute;left:96px;top:259px;width:1728px;height:635px;background:#1B2029;border-radius:20px;padding:22px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-variant-ligatures:none">
 <div style="height:40px;margin-bottom:12px;display:flex;flex-direction:row;gap:12px;align-items:center;border-bottom:1px solid #343B48"><div style="width:16px;height:16px;border-radius:8px;background:#1F8A4C"></div><p style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:22px;font-weight:700;line-height:1;color:#FFFFFF">lee의 터미널</p><p style="font-size:20px;line-height:1;color:#8C95A6">~/team-intro</p></div>
 <p style="font-size:44px;line-height:1.36;white-space:pre;font-weight:700;color:#F2C46D">$ git checkout main</p>
@@ -1500,7 +1500,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
   <circle cx="12" cy="12" r="10"></circle>
   <path d="m9 12 2 2 4-4"></path>
 </svg></x-icon><p style="font-size:32px;font-weight:700;line-height:1.5;color:#1D2330">순서는 늘 같아요. main으로 가서 pull, 그다음 새 브랜치.</p></div>
-<aside>브랜치를 만들기 전에 main을 최신으로 맞추는 게 첫 단계예요. 오래된 main에서 브랜치를 만들면 팀원이 이미 합친 내용 없이 시작해서 나중에 충돌이 나기 쉬워요. 03 7부의 순서와 같아요. 이 파트의 출력은 tools/cases.sh로 새 저장소에서 실제로 실행했어요. README.md는 # 깃벗 팀, 소개: 준비 중, ## 멤버 세 부분으로 시작해요. 해시는 06 앞 파트와 달라요.</aside>
+<aside>브랜치를 만들기 전에 main을 최신으로 맞추는 게 첫 단계예요. 오래된 main에서 브랜치를 만들면 팀원이 이미 합친 내용 없이 시작해서 나중에 충돌이 나기 쉬워요. 4강 2부의 순서와 같아요. 이 파트는 README.md 하나만 있는 레포에서 시작해요. README.md는 # 깃벗 팀, 소개: 준비 중, ## 멤버 세 부분이에요. 3부까지 마친 레포에는 kim.md와 lee.md가 이미 있어서 다음 장의 commit이 nothing to commit으로 끝나요. 따라 치려면 교안의 5부 준비 칸부터 쳐요. 출력은 tools/cases.sh로 새 저장소에서 실제로 실행해서 해시가 내 화면과 달라요.</aside>
 </section>
 <section id="c2" data-transition="magic" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;padding:96px;display:flex;flex-direction:column;word-break:keep-all">
 <p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:24px;font-weight:700;color:#1F8A4C">5부 · 브랜치로 일할 때 · 케이스 2 · lee</p>
@@ -1511,7 +1511,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p style="font-size:44px;line-height:1.36;white-space:pre;font-weight:700;color:#F2C46D">$ echo "안녕하세요, lee예요" &gt; lee.md</p>
 <p style="font-size:44px;line-height:1.36;white-space:pre;font-weight:700;color:#F2C46D">$ git add lee.md</p>
 <p style="font-size:44px;line-height:1.36;white-space:pre;font-weight:700;color:#F2C46D">$ git commit -m "docs: lee 자기소개 추가"</p>
-<p style="font-size:44px;line-height:1.36;white-space:pre;color:#D8DEE9">[feature/lee-intro 6fb7cc2] docs: lee 자기소개 추가</p>
+<p style="font-size:44px;line-height:1.36;white-space:pre;color:#D8DEE9">[feature/lee-intro 60a70ff] docs: lee 자기소개 추가</p>
 <p style="font-size:44px;line-height:1.36;white-space:pre;color:#D8DEE9">&nbsp;1 file changed, 1 insertion(+)</p>
 <p style="font-size:44px;line-height:1.36;white-space:pre;color:#D8DEE9">&nbsp;create mode 100644 lee.md</p>
 <p style="font-size:44px;line-height:1.36;white-space:pre;font-weight:700;color:#F2C46D">$ git push origin feature/lee-intro</p>
@@ -1555,16 +1555,16 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p style="font-size:29px;line-height:1.36;white-space:pre;font-weight:700;color:#F2C46D">$ git checkout main</p>
 <p style="font-size:29px;line-height:1.36;white-space:pre;color:#D8DEE9">Switched to branch 'main'</p>
 <p style="font-size:29px;line-height:1.36;white-space:pre;font-weight:700;color:#F2C46D">$ git pull origin main</p>
-<p style="font-size:29px;line-height:1.36;white-space:pre;color:#D8DEE9">&nbsp;&nbsp;&nbsp;93715e4..ec7283e  main       -&gt; origin/main</p>
-<p style="font-size:29px;line-height:1.36;white-space:pre;color:#D8DEE9">Updating 93715e4..ec7283e</p>
+<p style="font-size:29px;line-height:1.36;white-space:pre;color:#D8DEE9">&nbsp;&nbsp;&nbsp;b3c10b9..baaf87d  main       -&gt; origin/main</p>
+<p style="font-size:29px;line-height:1.36;white-space:pre;color:#D8DEE9">Updating b3c10b9..baaf87d</p>
 <p style="font-size:29px;line-height:1.36;white-space:pre;color:#7FD18B">Fast-forward</p>
 <p style="font-size:29px;line-height:1.36;white-space:pre;color:#D8DEE9">&nbsp;lee.md | 1 +</p>
 <p style="font-size:29px;line-height:1.36;white-space:pre;font-weight:700;color:#F2C46D">$ git branch -d feature/lee-intro</p>
-<p style="font-size:29px;line-height:1.36;white-space:pre;color:#D8DEE9">Deleted branch feature/lee-intro (was 6fb7cc2).</p>
+<p style="font-size:29px;line-height:1.36;white-space:pre;color:#D8DEE9">Deleted branch feature/lee-intro (was 60a70ff).</p>
 <p style="font-size:29px;line-height:1.36;white-space:pre;font-weight:700;color:#F2C46D">$ git checkout -b feature/lee-hobby</p>
 <p style="font-size:29px;line-height:1.36;white-space:pre;color:#7FD18B">Switched to a new branch 'feature/lee-hobby'</p>
 <p style="font-size:29px;line-height:1.36;white-space:pre;font-weight:700;color:#F2C46D">$ git log --oneline</p>
-<p style="font-size:29px;line-height:1.36;white-space:pre;color:#D8DEE9">ec7283e (HEAD -&gt; feature/lee-hobby, ..., main) Merge pull request #1 from lee/feature/lee-intro</p>
+<p style="font-size:29px;line-height:1.36;white-space:pre;color:#D8DEE9">baaf87d (HEAD -&gt; feature/lee-hobby, ..., main) Merge pull request #1 from kim/feature/lee-intro</p>
 </div>
 <div data-build-in="spot order 1" data-pad="6" data-r="12px" data-dim="0.5" style="position:absolute;left:116px;top:618px;width:854px;height:86px"></div>
 <div data-build-in="spot-off order 2" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
@@ -1572,7 +1572,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
   <circle cx="12" cy="12" r="10"></circle>
   <path d="m9 12 2 2 4-4"></path>
 </svg></x-icon><p style="font-size:32px;font-weight:700;line-height:1.5;color:#1D2330">합쳐진 브랜치는 지우고, 다음 일은 최신 main에서 새 브랜치로 시작해요.</p></div>
-<aside>PR은 GitHub에서 합쳐져서 내 컴퓨터 main은 모르는 상태예요. main으로 가서 pull 하면 Merge pull request #1 커밋까지 받아요. 다 쓴 브랜치는 git branch -d로 지워요. 이미 합쳐져서 지워도 내용은 main에 남아요. pull의 From 줄과 log의 이름표 일부는 줄였어요. 03 7부와 같은 순서예요.</aside>
+<aside>PR은 GitHub에서 합쳐져서 내 컴퓨터 main은 모르는 상태예요. main으로 가서 pull 하면 Merge pull request #1 커밋까지 받아요. from kim/feature/lee-intro의 kim은 레포 주인 이름이에요. lee가 올린 PR이어도 같은 레포의 브랜치면 주인 이름이 붙어요. 다 쓴 브랜치는 git branch -d로 지워요. 이미 합쳐져서 지워도 내용은 main에 남아요. pull의 From 줄과 log의 이름표 일부는 줄였어요. 4강 2부와 같은 순서예요.</aside>
 </section>
 <section id="c4" data-transition="magic" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;padding:96px;display:flex;flex-direction:column;word-break:keep-all">
 <p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:24px;font-weight:700;color:#2459C9">5부 · 브랜치로 일할 때 · 케이스 4 · kim</p>
@@ -1583,14 +1583,14 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p style="font-size:28px;line-height:1.36;white-space:pre;color:#9AA3B5"># GitHub에서 PR #2, #3을 차례로 Merge</p>
 <p style="font-size:28px;line-height:1.36;white-space:pre;font-weight:700;color:#F2C46D">$ git checkout main</p>
 <p style="font-size:28px;line-height:1.36;white-space:pre;font-weight:700;color:#F2C46D">$ git pull origin main</p>
-<p style="font-size:28px;line-height:1.36;white-space:pre;color:#D8DEE9">Updating ec7283e..09e7497</p>
+<p style="font-size:28px;line-height:1.36;white-space:pre;color:#D8DEE9">Updating baaf87d..fe01e60</p>
 <p style="font-size:28px;line-height:1.36;white-space:pre;color:#7FD18B">Fast-forward</p>
 <p style="font-size:28px;line-height:1.36;white-space:pre;color:#D8DEE9">&nbsp;kim.md | 1 +</p>
 <p style="font-size:28px;line-height:1.36;white-space:pre;color:#D8DEE9">&nbsp;lee.md | 1 +</p>
 <p style="font-size:28px;line-height:1.36;white-space:pre;color:#D8DEE9">&nbsp;2 files changed, 2 insertions(+)</p>
 <p style="font-size:28px;line-height:1.36;white-space:pre;font-weight:700;color:#F2C46D">$ git log --oneline</p>
-<p style="font-size:28px;line-height:1.36;white-space:pre;color:#D8DEE9">09e7497 (HEAD -&gt; main, origin/main, origin/HEAD) Merge pull request #3 from lee/feature/lee-hobby</p>
-<p style="font-size:28px;line-height:1.36;white-space:pre;color:#D8DEE9">4da19b6 Merge pull request #2 from kim/feature/kim-intro</p>
+<p style="font-size:28px;line-height:1.36;white-space:pre;color:#D8DEE9">fe01e60 (HEAD -&gt; main, origin/main, origin/HEAD) Merge pull request #3 from kim/feature/lee-hobby</p>
+<p style="font-size:28px;line-height:1.36;white-space:pre;color:#D8DEE9">d3c72b9 Merge pull request #2 from kim/feature/kim-intro</p>
 </div>
 <div data-build-in="spot order 1" data-pad="6" data-r="12px" data-dim="0.5" style="position:absolute;left:116px;top:732px;width:1666px;height:84px"></div>
 <div data-build-in="spot-off order 2" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
@@ -1598,7 +1598,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
   <circle cx="12" cy="12" r="10"></circle>
   <path d="m9 12 2 2 4-4"></path>
 </svg></x-icon><p style="font-size:32px;font-weight:700;line-height:1.5;color:#1D2330">PR 순서와 상관없이 둘 다 Merge돼요. 끝나면 각자 main에서 pull 해요.</p></div>
-<aside>2부의 다른 파일 장면을 브랜치로 한 거예요. GitHub이 #2를 합친 뒤에도 #3은 다른 파일만 고쳐서 바로 합칠 수 있어요. 둘 다 합친 뒤 kim과 lee 모두 main으로 가서 pull 해요. lee 쪽 출력도 같아요. pull의 From 줄과 log 아래 세 줄은 뺐어요.</aside>
+<aside>2부의 다른 파일 장면을 브랜치로 한 거예요. GitHub이 #2를 합친 뒤에도 #3은 다른 파일만 고쳐서 바로 합칠 수 있어요. 둘 다 합친 뒤 kim과 lee 모두 main으로 가서 pull 해요. lee 쪽 출력도 같아요. checkout 출력, pull의 From 줄, log의 아래 줄들은 뺐어요.</aside>
 </section>
 <section id="c5-pr" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;padding:96px;display:flex;flex-direction:column;word-break:keep-all">
 <p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:24px;font-weight:700;color:#1F8A4C">5부 · 브랜치로 일할 때 · 케이스 5 · GitHub</p>
@@ -1629,7 +1629,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div id="term" style="position:absolute;left:96px;top:234px;width:1728px;height:686px;background:#1B2029;border-radius:20px;padding:22px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-variant-ligatures:none">
 <div style="height:40px;margin-bottom:12px;display:flex;flex-direction:row;gap:12px;align-items:center;border-bottom:1px solid #343B48"><div style="width:16px;height:16px;border-radius:8px;background:#1F8A4C"></div><p style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:22px;font-weight:700;line-height:1;color:#FFFFFF">lee의 터미널</p><p style="font-size:20px;line-height:1;color:#8C95A6">~/team-intro</p></div>
 <p style="font-size:31px;line-height:1.36;white-space:pre;font-weight:700;color:#F2C46D">$ git pull origin main</p>
-<p style="font-size:31px;line-height:1.36;white-space:pre;color:#D8DEE9">&nbsp;&nbsp;&nbsp;09e7497..66421a6  main       -&gt; origin/main</p>
+<p style="font-size:31px;line-height:1.36;white-space:pre;color:#D8DEE9">&nbsp;&nbsp;&nbsp;fe01e60..3d5f808  main       -&gt; origin/main</p>
 <p style="font-size:31px;line-height:1.36;white-space:pre;color:#D8DEE9">Auto-merging README.md</p>
 <p style="font-size:31px;line-height:1.36;white-space:pre;color:#F28B82">CONFLICT (content): Merge conflict in README.md</p>
 <p style="font-size:31px;line-height:1.36;white-space:pre;font-weight:700;color:#F2C46D">$ cat README.md</p>
@@ -1639,7 +1639,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p style="font-size:31px;line-height:1.36;white-space:pre;color:#7FD18B">소개: 매주 화요일 스터디</p>
 <p style="font-size:31px;line-height:1.36;white-space:pre;color:#D8DEE9">=======</p>
 <p style="font-size:31px;line-height:1.36;white-space:pre;color:#D8DEE9">소개: 깃 공부 모임</p>
-<p style="font-size:31px;line-height:1.36;white-space:pre;color:#D8DEE9">&gt;&gt;&gt;&gt;&gt;&gt;&gt; 66421a6213c2e39598e99a657405f57421cbd26d</p>
+<p style="font-size:31px;line-height:1.36;white-space:pre;color:#D8DEE9">&gt;&gt;&gt;&gt;&gt;&gt;&gt; 3d5f808dda836f7ec7500375d92dee60b1d8033f</p>
 <p style="font-size:31px;line-height:1.36;white-space:pre;color:#D8DEE9">&nbsp;</p>
 <p style="font-size:31px;line-height:1.36;white-space:pre;color:#D8DEE9">## 멤버</p>
 </div>
@@ -1660,10 +1660,10 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p style="font-size:40px;line-height:1.36;white-space:pre;color:#9AA3B5"># README.md를 고쳐 저장</p>
 <p style="font-size:40px;line-height:1.36;white-space:pre;font-weight:700;color:#F2C46D">$ git add README.md</p>
 <p style="font-size:40px;line-height:1.36;white-space:pre;font-weight:700;color:#F2C46D">$ git commit -m "fix: 팀 소개 충돌 해결"</p>
-<p style="font-size:40px;line-height:1.36;white-space:pre;color:#D8DEE9">[feature/team-about-lee da0214b] fix: 팀 소개 충돌 해결</p>
+<p style="font-size:40px;line-height:1.36;white-space:pre;color:#D8DEE9">[feature/team-about-lee 57ee1d9] fix: 팀 소개 충돌 해결</p>
 <p style="font-size:40px;line-height:1.36;white-space:pre;font-weight:700;color:#F2C46D">$ git push origin feature/team-about-lee</p>
 <p style="font-size:40px;line-height:1.36;white-space:pre;color:#D8DEE9">To https://github.com/kim/team-intro.git</p>
-<p style="font-size:40px;line-height:1.36;white-space:pre;color:#7FD18B">&nbsp;&nbsp;&nbsp;af3284d..da0214b  feature/team-about-lee -&gt; feature/team-about-lee</p>
+<p style="font-size:40px;line-height:1.36;white-space:pre;color:#7FD18B">&nbsp;&nbsp;&nbsp;7d2d977..57ee1d9  feature/team-about-lee -&gt; feature/team-about-lee</p>
 <p style="font-size:40px;line-height:1.36;white-space:pre;color:#9AA3B5"># PR #5가 다시 초록색이 되면 Merge, 그다음 모두 main에서 pull</p>
 </div>
 <svg data-build-in="draw order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#1F8A4C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M200,763 L261,766 322,761 383,766 444,761 505,766 566,761 626,766 687,761 748,766 809,761 870,766 931,761 992,766 1053,761 1114,766 1175,761 1236,766 1297,761 1358,766 1418,761 1479,766 1540,761 1601,766 1662,761 1723,766 1784,761"></path></g></svg>
@@ -1681,7 +1681,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div style="height:40px;margin-bottom:12px;display:flex;flex-direction:row;gap:12px;align-items:center;border-bottom:1px solid #343B48"><div style="width:16px;height:16px;border-radius:8px;background:#1F8A4C"></div><p style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:22px;font-weight:700;line-height:1;color:#FFFFFF">lee의 터미널</p><p style="font-size:20px;line-height:1;color:#8C95A6">~/team-intro</p></div>
 <p style="font-size:35px;line-height:1.36;white-space:pre;font-weight:700;color:#F2C46D">$ echo "- lee" &gt;&gt; README.md</p>
 <p style="font-size:35px;line-height:1.36;white-space:pre;font-weight:700;color:#F2C46D">$ git pull origin main</p>
-<p style="font-size:35px;line-height:1.36;white-space:pre;color:#D8DEE9">&nbsp;&nbsp;&nbsp;2647d0e..1ef2620  main       -&gt; origin/main</p>
+<p style="font-size:35px;line-height:1.36;white-space:pre;color:#D8DEE9">&nbsp;&nbsp;&nbsp;65aa394..e5b4340  main       -&gt; origin/main</p>
 <p style="font-size:35px;line-height:1.36;white-space:pre;color:#F28B82">error: Your local changes to the following files would be overwritten by merge:</p>
 <p style="font-size:35px;line-height:1.36;white-space:pre;color:#F28B82">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;README.md</p>
 <p style="font-size:35px;line-height:1.36;white-space:pre;color:#D8DEE9">Please commit your changes or stash them before you merge.</p>
@@ -1693,7 +1693,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
   <path d="M12 9v4"></path>
   <path d="M12 17h.01"></path>
 </svg></x-icon><p style="font-size:32px;font-weight:700;line-height:1.5;color:#1D2330">pull이 내 고친 내용을 덮을까 봐 멈췄어요. 아무것도 바뀌지 않았으니 먼저 커밋해요.</p></div>
-<aside>커밋하지 않은 README.md를 GitHub 쪽에서도 바꿔서 pull이 시작도 안 하고 멈춰요. Aborting은 pull을 취소했다는 뜻이라 내 고친 내용은 그대로 있어요. 메시지의 stash는 커밋하지 않고 잠깐 치워 두는 방법이에요. 07에서 배워요. 여기서는 브랜치를 만들어 커밋하는 길로 가요. From 줄은 뺐어요.</aside>
+<aside>커밋하지 않은 README.md를 GitHub 쪽에서도 바꿔서 pull이 시작도 안 하고 멈춰요. Aborting은 pull을 취소했다는 뜻이라 내 고친 내용은 그대로 있어요. 메시지의 stash는 커밋하지 않고 잠깐 치워 두는 방법이에요. 8강에서 배워요. 여기서는 브랜치를 만들어 커밋하는 길로 가요. From 줄은 뺐어요.</aside>
 </section>
 <section id="c6b" data-transition="magic" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;padding:96px;display:flex;flex-direction:column;word-break:keep-all">
 <p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:24px;font-weight:700;color:#1F8A4C">5부 · 브랜치로 일할 때 · 케이스 6 · lee</p>
@@ -1705,7 +1705,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p style="font-size:42px;line-height:1.36;white-space:pre;color:#D8DEE9">Switched to a new branch 'feature/lee-member'</p>
 <p style="font-size:42px;line-height:1.36;white-space:pre;font-weight:700;color:#F2C46D">$ git add README.md</p>
 <p style="font-size:42px;line-height:1.36;white-space:pre;font-weight:700;color:#F2C46D">$ git commit -m "docs: 멤버에 lee 추가"</p>
-<p style="font-size:42px;line-height:1.36;white-space:pre;color:#D8DEE9">[feature/lee-member 2e4ddbd] docs: 멤버에 lee 추가</p>
+<p style="font-size:42px;line-height:1.36;white-space:pre;color:#D8DEE9">[feature/lee-member f0e2c0f] docs: 멤버에 lee 추가</p>
 <p style="font-size:42px;line-height:1.36;white-space:pre;font-weight:700;color:#F2C46D">$ git pull origin main</p>
 <p style="font-size:42px;line-height:1.36;white-space:pre;color:#D8DEE9">Auto-merging README.md</p>
 <p style="font-size:42px;line-height:1.36;white-space:pre;color:#F28B82">CONFLICT (content): Merge conflict in README.md</p>
@@ -1733,7 +1733,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <p style="font-size:33px;line-height:1.36;white-space:pre;color:#D8DEE9">Aborting</p>
 <p style="font-size:33px;line-height:1.36;white-space:pre;font-weight:700;color:#F2C46D">$ git add kim.md</p>
 <p style="font-size:33px;line-height:1.36;white-space:pre;font-weight:700;color:#F2C46D">$ git commit -m "docs: kim 좋아하는 음식 추가"</p>
-<p style="font-size:33px;line-height:1.36;white-space:pre;color:#D8DEE9">[feature/kim-hobby 1cd6246] docs: kim 좋아하는 음식 추가</p>
+<p style="font-size:33px;line-height:1.36;white-space:pre;color:#D8DEE9">[feature/kim-hobby c905071] docs: kim 좋아하는 음식 추가</p>
 <p style="font-size:33px;line-height:1.36;white-space:pre;font-weight:700;color:#F2C46D">$ git checkout main</p>
 <p style="font-size:33px;line-height:1.36;white-space:pre;color:#7FD18B">Switched to branch 'main'</p>
 </div>
@@ -1742,8 +1742,8 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
   <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path>
   <path d="M12 9v4"></path>
   <path d="M12 17h.01"></path>
-</svg></x-icon><p style="font-size:32px;font-weight:700;line-height:1.5;color:#1D2330">옮기기 전에 지금 브랜치에서 커밋해요. stash로 치워 두는 법은 07에서 배워요.</p></div>
-<aside>옮겨 갈 main의 kim.md와 지금 고친 kim.md가 달라서 checkout이 멈췄어요. 03 문제 해결 표의 would be overwritten by checkout과 같아요. 지금 브랜치에서 커밋하면 옮길 수 있어요. 아직 덜 된 작업이면 07의 stash가 맞아요.</aside>
+</svg></x-icon><p style="font-size:32px;font-weight:700;line-height:1.5;color:#1D2330">옮기기 전에 지금 브랜치에서 커밋해요. stash로 치워 두는 법은 8강에서 배워요.</p></div>
+<aside>옮겨 갈 main의 kim.md와 지금 고친 kim.md가 달라서 checkout이 멈췄어요. 3강 문제 해결 표의 would be overwritten by checkout과 같아요. 지금 브랜치에서 커밋하면 옮길 수 있어요. 아직 덜 된 작업이면 8강의 stash가 맞아요.</aside>
 </section>
 <section id="c8" data-transition="magic" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;padding:96px;display:flex;flex-direction:column;word-break:keep-all">
 <p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:24px;font-weight:700;color:#2459C9">5부 · 브랜치로 일할 때 · 케이스 8 · kim</p>
@@ -1752,18 +1752,18 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
 <div id="term" style="position:absolute;left:96px;top:228px;width:1728px;height:697px;background:#1B2029;border-radius:20px;padding:22px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-variant-ligatures:none">
 <div style="height:40px;margin-bottom:12px;display:flex;flex-direction:row;gap:12px;align-items:center;border-bottom:1px solid #343B48"><div style="width:16px;height:16px;border-radius:8px;background:#2459C9"></div><p style="font-family:'Noto Sans KR', Arial, sans-serif;font-size:22px;font-weight:700;line-height:1;color:#FFFFFF">kim의 터미널</p><p style="font-size:20px;line-height:1;color:#8C95A6">~/team-intro</p></div>
 <p style="font-size:34px;line-height:1.36;white-space:pre;font-weight:700;color:#F2C46D">$ git commit -m "docs: 다음 모임 날짜 추가"</p>
-<p style="font-size:34px;line-height:1.36;white-space:pre;color:#D8DEE9">[main 0af5f5a] docs: 다음 모임 날짜 추가</p>
+<p style="font-size:34px;line-height:1.36;white-space:pre;color:#D8DEE9">[main 308f513] docs: 다음 모임 날짜 추가</p>
 <p style="font-size:34px;line-height:1.36;white-space:pre;font-weight:700;color:#F2C46D">$ git branch feature/next-meeting</p>
 <p style="font-size:34px;line-height:1.36;white-space:pre;color:#9AA3B5"># 지금 커밋에 브랜치 이름표를 하나 더 붙여요</p>
 <p style="font-size:34px;line-height:1.36;white-space:pre;font-weight:700;color:#F2C46D">$ git status</p>
 <p style="font-size:34px;line-height:1.36;white-space:pre;color:#D8DEE9">Your branch is ahead of 'origin/main' by 1 commit.</p>
 <p style="font-size:34px;line-height:1.36;white-space:pre;color:#D8DEE9">nothing to commit, working tree clean</p>
 <p style="font-size:34px;line-height:1.36;white-space:pre;font-weight:700;color:#F2C46D">$ git reset --hard HEAD~1</p>
-<p style="font-size:34px;line-height:1.36;white-space:pre;color:#D8DEE9">HEAD is now at 1ef2620 Merge pull request #6 from kim/feature/kim-member</p>
+<p style="font-size:34px;line-height:1.36;white-space:pre;color:#D8DEE9">HEAD is now at e5b4340 Merge pull request #6 from kim/feature/kim-member</p>
 <p style="font-size:34px;line-height:1.36;white-space:pre;font-weight:700;color:#F2C46D">$ git checkout feature/next-meeting</p>
 <p style="font-size:34px;line-height:1.36;white-space:pre;font-weight:700;color:#F2C46D">$ git log --oneline</p>
-<p style="font-size:34px;line-height:1.36;white-space:pre;color:#D8DEE9">0af5f5a (HEAD -&gt; feature/next-meeting) docs: 다음 모임 날짜 추가</p>
-<p style="font-size:34px;line-height:1.36;white-space:pre;color:#D8DEE9">1ef2620 (origin/main, origin/HEAD, main) Merge pull request #6 ...</p>
+<p style="font-size:34px;line-height:1.36;white-space:pre;color:#D8DEE9">308f513 (HEAD -&gt; feature/next-meeting) docs: 다음 모임 날짜 추가</p>
+<p style="font-size:34px;line-height:1.36;white-space:pre;color:#D8DEE9">e5b4340 (origin/main, origin/HEAD, main) Merge pull request #6 ...</p>
 </div>
 <div data-build-in="lspot order 1" data-ly="392" data-lh="96" data-bg="#1B2029" data-bar="#2459C9" style="position:absolute;left:96px;top:296px;width:1728px;height:623px"></div>
 <div data-build-in="lspot order 2" data-ly="624" data-lh="96" data-bg="#1B2029" data-bar="#2459C9" style="position:absolute;left:96px;top:296px;width:1728px;height:623px"></div>
@@ -1774,7 +1774,7 @@ body.ui #pl-bar,#pl-bar:focus-within,#pl-bar.keep{opacity:1}
   <path d="M9 18h6"></path>
   <path d="M10 22h4"></path>
 </svg></x-icon><p style="font-size:32px;font-weight:700;line-height:1.5;color:#1D2330">branch로 이름표를 붙이고, main만 한 칸 되돌리고, 그 브랜치로 옮겨요. push한 뒤라면 팀에 먼저 알려요.</p></div>
-<aside>커밋은 그대로 두고 이름표만 옮기는 방법이에요. git branch 이름은 지금 커밋에 새 이름표만 붙여요. 그다음 main을 03에서 배운 reset --hard로 한 칸 되돌려요. --hard는 커밋 안 한 변경을 지우니 git status가 깨끗한지 먼저 봐요. 마지막으로 새 브랜치로 옮기면 커밋이 거기 있어요. 이미 push했다면 되돌리지 말고 팀에 말한 뒤 revert를 써요. echo, add 줄과 status의 On branch main 줄, 안내 줄, 마지막 log의 아래 줄들은 뺐어요.</aside>
+<aside>커밋은 그대로 두고 이름표만 옮기는 방법이에요. git branch 이름은 지금 커밋에 새 이름표만 붙여요. 그다음 main을 3강에서 배운 reset --hard로 한 칸 되돌려요. --hard는 커밋 안 한 변경을 지우니 git status가 깨끗한지 먼저 봐요. 마지막으로 새 브랜치로 옮기면 커밋이 거기 있어요. 이미 push했다면 되돌리지 말고 팀에 말한 뒤 revert를 써요. echo, add 줄과 checkout 출력, status의 On branch main 줄, 안내 줄, 마지막 log의 아래 줄들은 뺐어요.</aside>
 </section>
 <section id="cheatsheet" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;padding:96px;display:flex;flex-direction:column;word-break:keep-all">
 <h2 style="position:absolute;left:96px;top:72px;width:1728px;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">한 장 요약</h2>

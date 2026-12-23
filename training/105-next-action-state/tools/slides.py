@@ -91,8 +91,8 @@ ADMIN = "localhost:3000/admin"
 # cover
 # =====================================================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 105</p>',
-       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:84px;font-weight:900;line-height:1.14;color:#F6F5F1">useActionState로<br>결과와 오류 보여 주기</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · Next.js 12강</p>',
+       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:84px;font-weight:900;line-height:1.14;color:#F6F5F1">폼 결과와 오류 표시<br>(useActionState)</h1>',
        '<p style="font-size:36px;line-height:1.45;color:#BFC6D4">말이 없던 메뉴 추가 폼이<br>서버에서 검사하고 칸마다 알려 줘요</p>']
 CX = 1260
 FAKE = [("메뉴 이름", "바닐라라떼", None), ("가격", "-500", "가격은 0원보다 커야 해요")]
@@ -102,7 +102,7 @@ cov.append(f'<div{rise(2)} style="position:absolute;left:{CX}px;top:250px;width:
                      + (p("margin-top:8px;font-size:22px;font-weight:700;color:#FF8A8A", er) if er else "") for lab, val, er in FAKE)
            + p("margin-top:30px;width:200px;height:58px;border-radius:12px;background:#E79A2C;font-size:24px;font-weight:900;line-height:58px;text-align:center;color:#1D2330", "메뉴 추가")
            + '</div>')
-W("cover", cov, "104에서 만든 가게 관리 폼은 메뉴를 넣기는 하지만 아무 말이 없어요. 오늘은 액션이 돌려준 값을 화면에 그리는 useActionState를 배워요. Zod로 서버에서 이름과 가격을 검사하고, 틀린 칸 아래에 오류를 보여 줘요. 보내는 동안은 버튼을 막고, 오류가 나도 적은 값이 남게 해요. 이 덱은 수업 내용을 복습하도록 정리했어요. 사용한 버전은 Next.js 16.5.1, React 19.3.1, Zod 4.6.7, Node.js 26.14.0이에요. 오른쪽 폼 그림은 오늘 만들 화면을 줄여 그린 그림이에요.")
+W("cover", cov, "11강에서 만든 가게 관리 폼은 메뉴를 넣기는 하지만 아무 말이 없어요. 오늘은 액션이 돌려준 값을 화면에 그리는 useActionState를 배워요. Zod로 서버에서 이름과 가격을 검사하고, 틀린 칸 아래에 오류를 보여 줘요. 보내는 동안은 버튼을 막고, 오류가 나도 적은 값이 남게 해요. 이 덱은 수업 내용을 복습하도록 정리했어요. 사용한 버전은 Next.js 16.5.1, React 19.3.1, Zod 4.6.7, Node.js 26.14.0이에요. 오른쪽 폼 그림은 오늘 만들 화면을 줄여 그린 그림이에요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
@@ -123,7 +123,7 @@ o.append(cursor_off(2))
 o.append(box(3, *b2.rect(el("s104_after", "li", "바닐라라떼"), 6), OKC, 5, 10))
 o.append(ring(3, *b2.rect(el("s104_after", "button"), 26), ERRC, 5))
 o.append(caption(250 + b1.h + 34, "칸은 비었고 버튼 아래도 그대로예요. 맨 아래 새 줄을 찾아야 들어간 줄 알아요", 3, INK, 30))
-W("why", o, "104에서 만든 /admin 폼에 바닐라라떼, 5200을 넣고 메뉴 추가를 눌렀어요. 칸이 비고 목록 맨 아래에 한 줄이 생겼어요. 그런데 폼은 잘 들어갔다는 말도, 무엇이 틀렸다는 말도 하지 않아요. 목록이 길면 새 줄을 찾기도 어려워요. 오늘은 액션이 결과를 돌려주고, 폼이 그 결과를 버튼 아래에 그리게 바꿔요." + SHOT + PORTN)
+W("why", o, "11강에서 만든 /admin 폼에 바닐라라떼, 5200을 넣고 메뉴 추가를 눌렀어요. 칸이 비고 목록 맨 아래에 한 줄이 생겼어요. 그런데 폼은 잘 들어갔다는 말도, 무엇이 틀렸다는 말도 하지 않아요. 목록이 길면 새 줄을 찾기도 어려워요. 오늘은 액션이 결과를 돌려주고, 폼이 그 결과를 버튼 아래에 그리게 바꿔요." + SHOT + PORTN)
 
 o = [sec("why2")] + head(P1, "curl로 보내면 빈 이름도, -500도, abc도 그대로 저장돼요")
 aid = RES["s104Hidden"][0][0]
@@ -143,7 +143,7 @@ o.append(box(3, *bb.rect([r5[0], r5[1], 300, r5[3] * 2], 4), ERRC, 5, 10))
 o.append(tag(1150, 196 + bb.h + 44, "이름 없는 -500원, 가격 없는 수상한메뉴", ERRC, 3, 26, lead=False))
 o.append(tag(96, 196 + t1h + 44, "브라우저의 required와 type=\"number\"를 거치지 않은 요청이에요", SUB, 4, 26, lead=False))
 o.append(tag(96, 196 + t1h + 92, "Server Action은 POST 한 번이면 누구나 부를 수 있어요. 검사는 서버에서 해야 해요", ERRC, 4, 28, lead=False))
-W("why2", o, "104의 폼에는 required와 type=number가 있어서 브라우저에서 누를 때는 빈칸을 막아 줘요. 하지만 그건 브라우저가 화면에서 지키는 약속이에요. 104에서 본 것처럼 Server Action은 숨은 칸 하나와 POST 요청이면 불려요. curl로 이름은 비우고 가격은 -500을, 또 가격에 abc를 보내면 둘 다 200으로 끝나요. menus.json을 열면 이름이 빈 메뉴와 가격이 null인 메뉴가 저장돼 있어요. Number(\"abc\")는 NaN이고 JSON에는 null로 적혀요. 그래서 값 검사는 서버의 액션 안에서 해야 해요. 확인했으면 두 메뉴는 menus.json에서 지워요." + f" curl 줄은 앞부분(-s -o /dev/null -w, Origin 머리글, 주소, 숨은 칸 {aid}=)을 …로 줄였어요. 숨은 칸 이름의 숫자는 컴퓨터마다 달라요." + TERM + SHOT + PORTN)
+W("why2", o, "11강의 폼에는 required와 type=number가 있어서 브라우저에서 누를 때는 빈칸을 막아 줘요. 하지만 그건 브라우저가 화면에서 지키는 약속이에요. 11강에서 본 것처럼 Server Action은 숨은 칸 하나와 POST 요청이면 불려요. curl로 이름은 비우고 가격은 -500을, 또 가격에 abc를 보내면 둘 다 200으로 끝나요. menus.json을 열면 이름이 빈 메뉴와 가격이 null인 메뉴가 저장돼 있어요. Number(\"abc\")는 NaN이고 JSON에는 null로 적혀요. 그래서 값 검사는 서버의 액션 안에서 해야 해요. 확인했으면 두 메뉴는 menus.json에서 지워요." + f" curl 줄은 앞부분(-s -o /dev/null -w, Origin 머리글, 주소, 숨은 칸 {aid}=)을 …로 줄였어요. 숨은 칸 이름의 숫자는 컴퓨터마다 달라요." + TERM + SHOT + PORTN)
 
 # big picture
 o = [sec("big")] + head(P1, "폼이 보내면 서버가 검사하고, 돌려준 값(state)이 화면에 그려져요")
@@ -194,9 +194,9 @@ o.append(tag(1250, ea.cy(L_SIG + 2), "둘째 칸: 폼 내용", AC, 2, 24))
 o.append(ea.lsp(3, L_RET, 1, STC))
 o.append(tag(1250, ea.cy(L_RET), "이 객체가 화면의 state가 돼요", STC, 3, 28))
 o.append(lspot_off(4))
-o.append(sat_label(1250, 210, "104의 모양: createMenu(formData)", GRAY, "", 24))
+o.append(sat_label(1250, 210, "11강의 모양: createMenu(formData)", GRAY, "", 24))
 o.append(why("return이 없으면 폼은 잘 들어갔는지, 무엇이 틀렸는지 알 길이 없어요"))
-W("min1", o, "먼저 app/admin/actions.ts를 고쳐요. 104의 createMenu는 formData 하나만 받고 아무것도 돌려주지 않았어요. 이제 맨 위에 돌려줄 값의 모양을 MenuFormState 타입으로 정해요. 지금은 message 한 칸이에요. 함수는 두 칸을 받아요. 첫째 칸 prevState에는 지난번에 돌려준 값이, 둘째 칸 formData에는 폼 내용이 들어와요. 끝에서 메시지를 담은 객체를 return해요. addMenu가 돌려준 메뉴의 이름을 써서 바닐라라떼 메뉴를 추가했어요처럼 만들어요. 이 return 값이 다음 장의 폼에서 state가 돼요." + PRET)
+W("min1", o, "먼저 app/admin/actions.ts를 고쳐요. 11강의 createMenu는 formData 하나만 받고 아무것도 돌려주지 않았어요. 이제 맨 위에 돌려줄 값의 모양을 MenuFormState 타입으로 정해요. 지금은 message 한 칸이에요. 함수는 두 칸을 받아요. 첫째 칸 prevState에는 지난번에 돌려준 값이, 둘째 칸 formData에는 폼 내용이 들어와요. 끝에서 메시지를 담은 객체를 return해요. addMenu가 돌려준 메뉴의 이름을 써서 바닐라라떼 메뉴를 추가했어요처럼 만들어요. 이 return 값이 다음 장의 폼에서 state가 돼요." + PRET)
 
 o = [sec("min2")] + head(P2, "폼을 'use client'의 MenuForm으로 옮기고 useActionState를 불러요")
 FL = F("step2", MF)
@@ -206,7 +206,7 @@ o.append(m1.html())
 m2 = ed("step2", MF, left=96, top=196 + m1.h + 22, w=1150, fs=21, a=i_ret, b=i_ret + 5)
 o.append(m2.html())
 o.append(m1.boxw(1, 0, '"use client"', FC))
-o.append(tag(1290, m1.cy(0), "훅은 브라우저 컴포넌트에서만 (98)", FC, 1, 26))
+o.append(tag(1290, m1.cy(0), "훅은 브라우저 컴포넌트에서만 (5강)", FC, 1, 26))
 L_H = next(i for i, l in enumerate(m1.lines) if "useActionState(" in l and "const" in l)
 o.append(m1.under(2, L_H, "useActionState(createMenu, initialState)", STC))
 o.append(tag(1290, m1.cy(L_H), "useActionState(액션, 처음 state)", STC, 2, 26))
@@ -215,10 +215,10 @@ o.append(m1.boxw(3, L_F, "action={formAction}", FC, pad=7))
 o.append(tag(1290, m1.cy(L_F), "form에는 formAction을 넣어요", FC, 3, 26))
 o.append(m2.boxw(4, 2, "{state.message}", STC))
 o.append(tag(1290, m2.cy(2), "돌려받은 message를 그려요", STC, 4, 26))
-o.append(sat_label(1290, m2.top + 4, "13~33줄의 이름 칸과 가격 칸은 104 그대로", GRAY, "", 22))
+o.append(sat_label(1290, m2.top + 4, "13~33줄의 이름 칸과 가격 칸은 11강 그대로", GRAY, "", 22))
 o.append(light_card(1290, 340, 534, "<MenuForm />", 24, fade(4), "app/admin/page.tsx는 이 한 줄만"))
 o.append(why("useActionState는 화면에서 쓰는 훅이라 폼을 'use client' 컴포넌트로 옮겨요", 5))
-W("min2", o, "폼은 components/MenuForm.tsx로 옮겨요. useActionState는 상태를 들고 있는 훅이라 98에서 배운 'use client' 컴포넌트에서만 쓸 수 있어요. react에서 useActionState를, actions.ts에서 createMenu와 MenuFormState 타입을 가져와요. useActionState에 액션과 처음 state를 넘기면 세 값을 돌려줘요. form의 action에는 createMenu 대신 formAction을 넣어요. 아래에서는 state.message가 있을 때만 p 태그로 그려요. aria-live는 화면 읽기 프로그램이 바뀐 문장을 읽어 주게 하는 속성이에요. 이름 칸과 가격 칸은 104 그대로예요. 버튼의 disabled={pending}은 3파트에서 봐요. app/admin/page.tsx는 form 대신 MenuForm 한 줄을 그려요." + PRET + " 가운데 줄(13~33줄, 이름 칸, 가격 칸, 버튼)은 생략했어요.")
+W("min2", o, "폼은 components/MenuForm.tsx로 옮겨요. useActionState는 상태를 들고 있는 훅이라 5강에서 배운 'use client' 컴포넌트에서만 쓸 수 있어요. react에서 useActionState를, actions.ts에서 createMenu와 MenuFormState 타입을 가져와요. useActionState에 액션과 처음 state를 넘기면 세 값을 돌려줘요. form의 action에는 createMenu 대신 formAction을 넣어요. 아래에서는 state.message가 있을 때만 p 태그로 그려요. aria-live는 화면 읽기 프로그램이 바뀐 문장을 읽어 주게 하는 속성이에요. 이름 칸과 가격 칸은 11강 그대로예요. 버튼의 disabled={pending}은 3파트에서 봐요. app/admin/page.tsx는 form 대신 MenuForm 한 줄을 그려요." + PRET + " 가운데 줄(13~33줄, 이름 칸, 가격 칸, 버튼)은 생략했어요.")
 
 o = [sec("min3")] + head(P2, "보내면 액션이 돌려준 문장이 버튼 아래에 떠요")
 bo = Browser(96, 196, 1100, "step2_ok", ADMIN, h_css=180, y0=80)
@@ -231,7 +231,7 @@ sv_lines = [NJ[nj_i - 2], NJ[nj_i - 1], NJ[nj_i]]
 sv, svh = srcview(96, 196 + bo.h + 44, 1728, sv_lines, "JS 없이 보낸 요청의 응답 HTML", "", 21, [(2, "바닐라라떼 메뉴를 추가했어요", STC, 3)])
 o.append(f'<div{rise(2)}>' + sv + '</div>')
 o.append(tag(96, 196 + bo.h + 44 + svh + 40, "JS가 꺼져 있어도 서버가 state를 넣어 다시 그린 HTML을 보내요", SUB, 2, 26, lead=False))
-W("min3", o, "바닐라라떼, 5200을 넣고 메뉴 추가를 눌러요. 칸이 비고 버튼 아래에 바닐라라떼 메뉴를 추가했어요가 떠요. 액션이 return한 객체의 message가 그대로 그려진 거예요. 104에서 JS 없이도 폼이 보내지는 것을 봤죠. 그때도 결과가 보여요. 숨은 칸을 그대로 옮겨 curl로 보내면, 응답 HTML 안에 같은 문장이 든 p 태그가 들어 있어요. 서버가 돌려준 state로 페이지를 다시 그려서 보낸 거예요." + SHOT + " 응답 HTML은 숨은 칸을 복사해 curl로 보낸 실제 응답에서 form 안의 줄을 옮겼어요. 긴 class 줄은 …로 줄였어요." + PORTN)
+W("min3", o, "바닐라라떼, 5200을 넣고 메뉴 추가를 눌러요. 칸이 비고 버튼 아래에 바닐라라떼 메뉴를 추가했어요가 떠요. 액션이 return한 객체의 message가 그대로 그려진 거예요. 11강에서 JS 없이도 폼이 보내지는 것을 봤죠. 그때도 결과가 보여요. 숨은 칸을 그대로 옮겨 curl로 보내면, 응답 HTML 안에 같은 문장이 든 p 태그가 들어 있어요. 서버가 돌려준 state로 페이지를 다시 그려서 보낸 거예요." + SHOT + " 응답 HTML은 숨은 칸을 복사해 curl로 보낸 실제 응답에서 form 안의 줄을 옮겼어요. 긴 class 줄은 …로 줄였어요." + PORTN)
 
 # =====================================================================================================================
 # Part 3: one by one
@@ -260,7 +260,7 @@ for k, (code_, w_, c) in enumerate(USE):
     o.append(p(f"position:absolute;left:{COLX[k]}px;top:720px;width:540px;box-sizing:border-box;padding:18px 22px;border-radius:12px;background:#FFFFFF;border:2px solid {LINE};font-family:{MONO};font-size:25px;color:{INK};white-space:nowrap", html_))
 o.append(sat_label(96, 680, "MenuForm 안에서 쓰는 자리", GRAY, fade(4), 22))
 o.append(caption(850, "배열이라 이름은 마음대로 지어도 돼요. 순서가 뜻을 정해요", 5, SUB, 28))
-W("three", o, "useActionState가 돌려주는 배열을 하나씩 봐요. 첫째 state는 액션이 마지막에 돌려준 값이에요. 아직 한 번도 안 보냈으면 둘째 인자로 넘긴 initialState예요. 둘째 formAction은 form의 action에 넣을 액션이에요. createMenu를 감싼 것이라서, 이걸로 보내야 돌려준 값이 state에 들어와요. 셋째 pending은 액션이 도는 동안 true예요. 버튼의 disabled에 넣으면 보내는 동안 버튼을 막을 수 있어요. 88의 useState처럼 배열을 꺼내 담는 모양이라 이름은 바꿔도 되지만, 순서가 뜻을 정해요.")
+W("three", o, "useActionState가 돌려주는 배열을 하나씩 봐요. 첫째 state는 액션이 마지막에 돌려준 값이에요. 아직 한 번도 안 보냈으면 둘째 인자로 넘긴 initialState예요. 둘째 formAction은 form의 action에 넣을 액션이에요. createMenu를 감싼 것이라서, 이걸로 보내야 돌려준 값이 state에 들어와요. 셋째 pending은 액션이 도는 동안 true예요. 버튼의 disabled에 넣으면 보내는 동안 버튼을 막을 수 있어요. React 9강의 useState처럼 배열을 꺼내 담는 모양이라 이름은 바꿔도 되지만, 순서가 뜻을 정해요.")
 
 o = [sec("init")] + head(P3, "처음 state는 initialState, 모양은 MenuFormState 타입이 정해요")
 e1 = ed("step2", A2, left=96, top=196, w=1060, fs=23, a=5, b=14)
@@ -278,9 +278,9 @@ o.append(f'<div style="position:absolute;left:{SX}px;top:250px;width:614px;heigh
 o.append(p(f"position:absolute;left:{SX}px;top:420px;width:614px;font-size:25px;line-height:1.5;color:{SUB};word-break:keep-all", "처음 그릴 때는 initialState예요", ' id="st1"'))
 o.append(text(4, "stv", "{ message: &quot;바닐라라떼 메뉴를 추가했어요&quot; }"))
 o.append(p(f"position:absolute;left:{SX}px;top:470px;width:614px;font-size:25px;font-weight:700;line-height:1.5;color:{STC};word-break:keep-all", "한 번 보낸 뒤에는 액션이 return한 값으로 바뀌어요", fade(4)))
-o.append(card(SX, 600, 614, 230, p(f"font-size:25px;line-height:1.5;color:{INK};word-break:keep-all", "타입 하나를 액션의 두 칸, 돌려주는 값, initialState가 같이 써요") + p(f"margin-top:10px;font-size:23px;line-height:1.5;color:{SUB};word-break:keep-all", "모양이 어긋나면 TypeScript가 build 전에 알려 줘요 (83)"), 5, STC))
+o.append(card(SX, 600, 614, 230, p(f"font-size:25px;line-height:1.5;color:{INK};word-break:keep-all", "타입 하나를 액션의 두 칸, 돌려주는 값, initialState가 같이 써요") + p(f"margin-top:10px;font-size:23px;line-height:1.5;color:{SUB};word-break:keep-all", "모양이 어긋나면 TypeScript가 build 전에 알려 줘요 (React 4강)"), 5, STC))
 o.append(why("state 모양을 타입 하나로 정해 두면 폼과 액션이 같은 칸 이름을 쓰는지 TypeScript가 봐 줘요", 5))
-W("init", o, "state의 모양은 actions.ts의 MenuFormState 타입이 정해요. 83에서 배운 type이에요. 이 타입을 세 군데가 같이 써요. 액션의 첫째 칸 prevState, 액션이 돌려주는 Promise, MenuForm의 initialState예요. 액션은 async라서 돌려주는 값이 Promise로 감싸져요. 처음 화면을 그릴 때 state는 initialState, 곧 message가 빈 글자예요. 빈 글자는 거짓으로 보니 메시지 줄이 안 그려져요. 한 번 보내면 액션이 return한 객체로 바뀌고 화면이 다시 그려져요. 나중에 errors와 values 칸을 더할 때도 이 타입 한 곳만 고치면 돼요." + PRET)
+W("init", o, "state의 모양은 actions.ts의 MenuFormState 타입이 정해요. React 4강에서 배운 type이에요. 이 타입을 세 군데가 같이 써요. 액션의 첫째 칸 prevState, 액션이 돌려주는 Promise, MenuForm의 initialState예요. 액션은 async라서 돌려주는 값이 Promise로 감싸져요. 처음 화면을 그릴 때 state는 initialState, 곧 message가 빈 글자예요. 빈 글자는 거짓으로 보니 메시지 줄이 안 그려져요. 한 번 보내면 액션이 return한 객체로 바뀌고 화면이 다시 그려져요. 나중에 errors와 values 칸을 더할 때도 이 타입 한 곳만 고치면 돼요." + PRET)
 
 o = [sec("prev")] + head(P3, "prevState에는 지난번에 돌려준 값이 들어와요")
 LA = F("step2log", A2)
@@ -311,8 +311,8 @@ o.append(head_lab(96, yb - 42, "바닐라라떼를 보낸 뒤 받은 HTML", STC,
 s2, s2h = srcview(96, yb, 1728, [OKH[2]], "응답 HTML · 같은 숨은 칸", rise(2), 23, [(0, "[{&quot;message&quot;:&quot;바닐라라떼 메뉴를 추가했어요&quot;}]", STC, 3)])
 o.append(s2)
 o.append(tag(96, yb + s2h + 60, "$ACTION_1:1 칸에 prevState가 실려 가고, 응답에는 새 state가 실려 와요", STC, 3, 28, lead=False))
-o.append(tag(96, yb + s2h + 112, "104의 $ACTION_ID_ 한 칸이 useActionState 모양의 네 칸으로 바뀌었어요", SUB, 3, 25, lead=False))
-W("hidden", o, "JS가 없으면 브라우저는 state를 들고 있을 수 없어요. 그래서 Next.js는 form 안에 숨은 칸 네 개를 넣어 둬요. $ACTION_1:0은 어느 액션을 부를지, $ACTION_1:1은 지난번 state예요. 처음에는 message가 빈 글자인 initialState가 들어 있어요. JS 없이 보내면 이 칸이 prevState로 액션에 들어가요. 응답으로 온 HTML을 보면 같은 칸에 새 state, 곧 바닐라라떼 메뉴를 추가했어요가 들어 있어요. 다음에 또 보내면 이 값이 prevState가 돼요. 104에서 본 $ACTION_ID_ 한 칸짜리와 모양이 달라요. id 값과 $ACTION_KEY는 컴퓨터마다 달라요." + " 화면은 curl로 받은 실제 HTML을 view-source처럼 그렸어요. 긴 줄은 …로 줄였어요." + PORTN)
+o.append(tag(96, yb + s2h + 112, "11강의 $ACTION_ID_ 한 칸이 useActionState 모양의 네 칸으로 바뀌었어요", SUB, 3, 25, lead=False))
+W("hidden", o, "JS가 없으면 브라우저는 state를 들고 있을 수 없어요. 그래서 Next.js는 form 안에 숨은 칸 네 개를 넣어 둬요. $ACTION_1:0은 어느 액션을 부를지, $ACTION_1:1은 지난번 state예요. 처음에는 message가 빈 글자인 initialState가 들어 있어요. JS 없이 보내면 이 칸이 prevState로 액션에 들어가요. 응답으로 온 HTML을 보면 같은 칸에 새 state, 곧 바닐라라떼 메뉴를 추가했어요가 들어 있어요. 다음에 또 보내면 이 값이 prevState가 돼요. 11강에서 본 $ACTION_ID_ 한 칸짜리와 모양이 달라요. id 값과 $ACTION_KEY는 컴퓨터마다 달라요." + " 화면은 curl로 받은 실제 HTML을 view-source처럼 그렸어요. 긴 줄은 …로 줄였어요." + PORTN)
 
 # =====================================================================================================================
 # Part 4: Zod
@@ -333,7 +333,7 @@ o.append(f'<div{rise(2)} style="position:absolute;left:1210px;top:196px;width:61
 o.append(tag(96, 196 + tzh + 60, "앞에 npm warn ERESOLVE 줄이 길게 나와도 마지막이 found 0 vulnerabilities면 괜찮아요", SUB, 3, 25, lead=False))
 o.append(tag(96, 196 + tzh + 116, "Zod는 값이 정한 모양인지 검사하고, 틀리면 칸마다 문구를 모아 줘요", ZC, 3, 28, lead=False))
 o.append(why("검사 규칙을 if 여러 줄 대신 스키마 한 곳에 적고, 칸마다 오류 문구를 돌려받아요", 4))
-W("zod", o, "서버에서 값을 검사할 도구로 Zod를 써요. Zod는 값이 정한 모양인지 검사하는 라이브러리예요. next-cafe 폴더에서 npm install zod를 쳐요. 이 프로젝트는 eslint 도구가 Zod를 이미 받아 두어서 up to date로 빨리 끝나고, package.json의 dependencies에 zod 한 줄이 생겨요. 앞에 npm warn ERESOLVE 줄이 길게 나오는데 eslint 쪽 경고라서 마지막 줄이 found 0 vulnerabilities면 괜찮아요. 숫자는 컴퓨터마다 달라요. Zod 4.6.7을 썼어요." + " 터미널 줄은 npm 10.9.9에서 실제로 찍힌 줄이고, npm warn 줄은 뺐어요. package.json 칸은 104 프로젝트의 dependencies에 zod 한 줄이 더해진 모양을 옮겼어요.")
+W("zod", o, "서버에서 값을 검사할 도구로 Zod를 써요. Zod는 값이 정한 모양인지 검사하는 라이브러리예요. next-cafe 폴더에서 npm install zod를 쳐요. 이 프로젝트는 eslint 도구가 Zod를 이미 받아 두어서 up to date로 빨리 끝나고, package.json의 dependencies에 zod 한 줄이 생겨요. 앞에 npm warn ERESOLVE 줄이 길게 나오는데 eslint 쪽 경고라서 마지막 줄이 found 0 vulnerabilities면 괜찮아요. 숫자는 컴퓨터마다 달라요. Zod 4.6.7을 썼어요." + " 터미널 줄은 npm 10.9.9에서 실제로 찍힌 줄이고, npm warn 줄은 뺐어요. package.json 칸은 11강 프로젝트의 dependencies에 zod 한 줄이 더해진 모양을 옮겼어요.")
 
 o = [sec("schema")] + head(P4, "z.object로 칸마다 규칙과 오류 문구를 적은 스키마를 만들어요")
 FA = F("final", A2)
@@ -417,8 +417,8 @@ o.append(link(1, 816, 290, 876, tal_(0), OKC))
 o.append(link(2, 816, 830, 876, tbl2(1), ERRC))
 o.append(tag(860, 196 + tah_ + 40, "success: true · data에 다듬은 값 (5200은 숫자)", OKC, 1, 26, lead=False))
 o.append(tag(860, 540 + tbh2 + 40, "success: false · error에 칸별 문구", ERRC, 3, 26, lead=False))
-o.append(tag(860, 540 + tbh2 + 86, "parse()는 틀리면 ZodError를 던져서 try가 필요해요 (76)", SUB, 3, 24, lead=False))
-W("safe", o, "스키마로 검사하는 방법은 둘이에요. parse는 틀리면 ZodError를 던져서 76에서 배운 try catch가 필요해요. safeParse는 던지지 않고 결과 객체를 돌려줘요. 통과하면 success가 true이고 data에 다듬은 값이 들어 있어요. 이름의 빈칸이 잘렸고 가격은 글자 5200이 아니라 숫자 5200이에요. 틀리면 success가 false이고 error에 무엇이 틀렸는지 들어 있어요. 그 error를 z.flattenError에 넣으면 formErrors와 fieldErrors로 나눠 줘요. fieldErrors에 칸 이름별 문구 배열이 있어요. 액션에서는 if (!result.success)로 나눠서 써요." + TERM + " 결과는 zod-demo.cjs의 ok, bad를 실제로 돌린 출력이에요. bad의 가운데 z.flattenError 전체 출력(formErrors와 fieldErrors) 줄은 빼고 첫 줄과 마지막 줄만 옮겼어요. 코드 칸은 그 스크립트가 하는 일을 줄여 보여 줘요.")
+o.append(tag(860, 540 + tbh2 + 86, "parse()는 틀리면 ZodError를 던져서 try가 필요해요 (자바스크립트 10강)", SUB, 3, 24, lead=False))
+W("safe", o, "스키마로 검사하는 방법은 둘이에요. parse는 틀리면 ZodError를 던져서 자바스크립트 10강에서 배운 try catch가 필요해요. safeParse는 던지지 않고 결과 객체를 돌려줘요. 통과하면 success가 true이고 data에 다듬은 값이 들어 있어요. 이름의 빈칸이 잘렸고 가격은 글자 5200이 아니라 숫자 5200이에요. 틀리면 success가 false이고 error에 무엇이 틀렸는지 들어 있어요. 그 error를 z.flattenError에 넣으면 formErrors와 fieldErrors로 나눠 줘요. fieldErrors에 칸 이름별 문구 배열이 있어요. 액션에서는 if (!result.success)로 나눠서 써요." + TERM + " 결과는 zod-demo.cjs의 ok, bad를 실제로 돌린 출력이에요. bad의 가운데 z.flattenError 전체 출력(formErrors와 fieldErrors) 줄은 빼고 첫 줄과 마지막 줄만 옮겼어요. 코드 칸은 그 스크립트가 하는 일을 줄여 보여 줘요.")
 
 o = [sec("flat")] + head(P4, "z.flattenError(...).fieldErrors로 칸마다 오류를 돌려주고 칸 아래에 그려요")
 i_cm = next(i for i, l in enumerate(FA) if "export async function createMenu" in l)
@@ -439,4 +439,4 @@ for t_ in ("메뉴 이름을", "가격은 0원"):
 o.append(link(5, 96 + ef.w - 20, ef.cy(L_ER), 1180 + 20, bf.pt(150, el("final_case4", "p", "메뉴 이름을")[1] + 10)[1], ERRC))
 o.append(light_card(1180, 196 + bf.h + 30, 644, "{state.errors?.name && (\n  <p className=\"… text-red-700\">\n    {state.errors.name[0]}\n  </p>\n)}", 21, fade(4), "MenuForm.tsx · 이름 칸 아래"))
 o.append(tag(1180, ef.cy(L_OK), "성공: 다듬은 result.data로 저장", OKC, 3, 24))
-W("flat", o, "액션 안에서 스키마를 써요. 폼 값을 글자로 꺼내 values에 담고 safeParse해요. 실패하면 일찍 return해요. message에는 입력한 내용을 확인해 주세요를, errors에는 z.flattenError로 꺼낸 fieldErrors를, values에는 적은 값을 담아요. values는 7파트에서 쓰는 칸이에요. 성공하면 values가 아니라 검사를 마친 result.data로 저장해요. 그래야 잘린 이름과 숫자 가격이 저장돼요. MenuFormState 타입에는 errors와 values 칸을 물음표로 더해요. MenuForm은 칸 아래에 state.errors?.name[0]처럼 첫 문구를 빨간 글씨로 그려요. 이름에 빈칸 하나, 가격을 비우고 보내면 두 칸 아래에 문구가 하나씩 떠요. 서버 검사를 눈으로 보려고 MenuForm에서 required와 type=number는 뺐어요." + SHOT + PRET + " 오른쪽 아래 코드는 className을 …로 줄였어요.")
+W("flat", o, "액션 안에서 스키마를 써요. 폼 값을 글자로 꺼내 values에 담고 safeParse해요. 실패하면 일찍 return해요. message에는 입력한 내용을 확인해 주세요를, errors에는 z.flattenError로 꺼낸 fieldErrors를, values에는 적은 값을 담아요. values는 7파트에서 쓰는 칸이에요. 성공하면 values가 아니라 검사를 마친 result.data로 저장해요. 그래야 잘린 이름과 숫자 가격이 저장돼요. MenuFormState 타입에는 errors와 values 칸을 물음표로 더해요. MenuForm은 state.errors?.name &&로 그 칸이 틀렸는지 먼저 보고, 첫 문구를 빨간 글씨로 그려요. 가격만 틀리면 errors에 name이 없어요. 그때 state.errors?.name[0]으로 읽으면 화면이 멈추니, 한 줄로 적을 때는 물음표를 두 번 써서 state.errors?.name?.[0]으로 적어요. 이름에 빈칸 하나, 가격을 비우고 보내면 두 칸 아래에 문구가 하나씩 떠요. 서버 검사를 눈으로 보려고 MenuForm에서 required와 type=number는 뺐어요." + SHOT + PRET + " 오른쪽 아래 코드는 className을 …로 줄였어요.")

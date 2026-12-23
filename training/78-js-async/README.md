@@ -1,12 +1,12 @@
-# 78 · JS 13: 동기와 비동기, 기다리는 일을 순서대로
+# 자바스크립트 12강 · 동기와 비동기
 
-> 69에서 `setTimeout`에 함수를 넘기면 기다리는 동안 아래 줄이 먼저 실행된다는 것을 봤어요. 그런데 커피가 나오기도 전에 "받아 가세요"가 찍히거나, 순서를 맞추려고 콜백을 겹겹이 넣으면 코드가 오른쪽으로 깊어져요. 이번에는 기다리는 일을 진동벨처럼 돌려주는 `Promise`, 결과를 받는 `then` `catch` `finally`, 그리고 위에서 아래로 읽히게 쓰는 `async`와 `await`를 배워요. 실습은 66에서 만든 `~/js-basics` 폴더의 `main.js`를 이어서 고쳐요.
+> 4강에서 `setTimeout`에 함수를 넘기면 기다리는 동안 아래 줄이 먼저 실행된다는 것을 봤어요. 그런데 커피가 나오기도 전에 "받아 가세요"가 찍히거나, 순서를 맞추려고 콜백을 겹겹이 넣으면 코드가 오른쪽으로 깊어져요. 이번에는 기다리는 일을 진동벨처럼 돌려주는 `Promise`, 결과를 받는 `then` `catch` `finally`, 그리고 위에서 아래로 읽히게 쓰는 `async`와 `await`를 배워요. 실습은 1강에서 만든 `~/js-basics` 폴더의 `main.js`를 이어서 고쳐요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/78-js-async/js-async-slides.html) · [PDF 받기](https://axroadmap.com/decks/78-js-async/js-async-slides.pdf) | [77 · JS 12: 펼치기 2와 값이 없을 때 (?., ??)](../77-js-spread-nullish) | [80 · React 1: nvm과 npm, Node 버전 고르고 패키지 받기](../80-nvm-npm) |
+| [브라우저로 열기](https://axroadmap.com/decks/78-js-async/js-async-slides.html) · [PDF 받기](https://axroadmap.com/decks/78-js-async/js-async-slides.pdf) | [자바스크립트 11강 · 전개 구문과 옵셔널 체이닝](../77-js-spread-nullish) | [React 1강 · Node.js와 npm 설치](../80-nvm-npm) |
 
 <!-- /curriculum:top -->
 
@@ -22,10 +22,10 @@
 
 ## 시작하기 전에
 
-- 66의 `~/js-basics` 폴더와 Node.js를 그대로 써요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 터미널을 연 뒤, `main.js`를 고쳐 저장하고 `node main.js`를 쳐요.
+- 1강의 `~/js-basics` 폴더와 Node.js를 그대로 써요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 터미널을 연 뒤, `main.js`를 고쳐 저장하고 `node main.js`를 쳐요.
 - 이번 예제는 몇 초씩 기다려요. 출력이 바로 다 나오지 않고 한 줄씩 늦게 찍히니, `$`가 다시 나올 때까지 기다려요.
-- 69의 화살표 함수, 콜백, `setTimeout`, 70의 객체 배열과 `for...of`, 71의 구조 분해 `const [a, b] = ...`, 72의 템플릿 문자열을 이어서 써요.
-- `try` `catch` `finally`와 `throw new Error()`는 76(예외 처리)에서 자세히 다뤄요. 이 챕터는 그 모양을 `await`와 같이 써요.
+- 4강의 화살표 함수, 콜백, `setTimeout`, 5강의 객체 배열과 `for...of`, 6강의 구조 분해 `const [a, b] = ...`, 1강의 템플릿 문자열을 이어서 써요.
+- `try` `catch` `finally`와 `throw new Error()`는 10강(예외 처리)에서 배운 그대로예요. 이 챕터는 그 모양을 `await`와 같이 써요.
 
 ## 구성
 
@@ -42,22 +42,12 @@
 
 ## 핵심 개념
 
-```
-동기     주문 받기 ── 라떼 만들기(3초, 그동안 아무것도 못 해요) ── 다음 손님
-비동기   주문 받기 ── 진동벨 건네기 ── 다음 손님 ── … ── 벨이 울리면 커피 받기
-
-new Promise  ─▶ 기다리는 중(pending)
-                 ├─ resolve(값)  ─▶ 성공 ─▶ .then(값 => ...)     / await가 값을 돌려줘요
-                 └─ reject(오류) ─▶ 실패 ─▶ .catch(오류 => ...)  / try 안의 await가 catch로 보내요
-                 어느 쪽이든   ─▶ .finally(() => ...)             / finally
-```
-
 - 동기는 한 줄이 끝나야 다음 줄로 가요. 비동기는 오래 걸리는 일을 맡겨 두고 다음 줄로 가요. 맡겨 둔 일은 지금 줄이 다 끝난 뒤, 끝나는 순서대로 돌아와요.
-- `Promise`는 진동벨이에요. 지금은 값이 없지만 나중에 성공(값)이나 실패(오류)를 알려 줘요. Node는 기다리는 중인 Promise를 `Promise { <pending> }`로 보여 줘요.
+- `Promise`는 진동벨이에요. 지금은 값이 없지만 나중에 `resolve(값)`으로 성공을, `reject(오류)`로 실패를 알려 줘요. Node는 기다리는 중인 Promise를 `Promise { <pending> }`로 보여 줘요.
 - `then`은 성공한 값을, `catch`는 실패를, `finally`는 어느 쪽이든 마지막에 할 일을 받아요. `then`을 이어 쓰면 앞 일이 끝난 뒤 다음 일이 시작해요.
 - `await`는 Promise가 끝날 때까지 그 `async` 함수 안에서만 기다리고 값을 꺼내 줘요. 함수 밖의 아래 줄은 먼저 실행돼요.
 - `async` 함수는 늘 Promise를 돌려줘요. `return "라떼"`도 `Promise { '라떼' }`가 돼요.
-- 서로 기다릴 필요 없는 일은 `await Promise.all([...])`로 같이 시작하면 가장 오래 걸리는 일만큼만 기다려요.
+- 일은 함수를 부르는 순간 시작돼요. 서로 기다릴 필요 없는 일은 `await` 없이 모두 부르고 `await Promise.all([...])`로 같이 기다리면, 가장 오래 걸리는 일만큼만 기다려요.
 
 ## 실습
 
@@ -101,11 +91,7 @@ const coffee = brew("라떼");
 console.log("받은 커피:", coffee);
 ```
 
-```
-[0.0] 받은 커피: undefined
-```
-
-`return`은 `setTimeout`에 넘긴 화살표 함수에서 돌려준 값이라 `brew`는 아무것도 돌려주지 않아요. 나중에 나올 값을 돌려주려면 Promise를 돌려줘요.
+0초에 `받은 커피: undefined`가 찍혀요. `return`은 `setTimeout`에 넘긴 화살표 함수에서 돌려준 값이라 `brew`는 아무것도 돌려주지 않아요. 나중에 나올 값을 돌려주려면 Promise를 돌려줘요.
 
 ### 3. Promise로 진동벨 만들기
 
@@ -142,10 +128,7 @@ makeCoffee("라떼").then((coffee) => {
 console.log("다음 손님 받을게요");
 ```
 
-```
-[0.0] 다음 손님 받을게요
-[2.0] 라떼 완성 받아 가세요
-```
+0초에 `다음 손님 받을게요`, 2초에 `라떼 완성 받아 가세요`가 찍혀요.
 
 ### 5. reject와 catch, finally
 
@@ -249,10 +232,7 @@ async function order(menu) {
 order("딸기라떼");
 ```
 
-```
-[2.0] 실패: 딸기라떼 재료가 떨어졌어요
-[2.0] 진동벨 반납
-```
+2초 뒤에 `실패: 딸기라떼 재료가 떨어졌어요`와 `진동벨 반납`이 차례로 찍혀요.
 
 ### 9. 한 잔씩과 동시에 (Promise.all)
 
@@ -279,7 +259,7 @@ main();
 [6.0] 동시에: 라떼 완성 아메리카노 완성
 ```
 
-한 잔씩은 2초 + 2초로 4초, 동시에는 그 뒤 2초만 더 걸려서 6초에 찍혀요.
+한 잔씩은 2초 + 2초로 4초, 동시에는 그 뒤 2초만 더 걸려서 6초에 찍혀요. 커피는 `makeCoffee`를 부르는 순간 만들기 시작해요. 배열 안에 `await makeCoffee("라떼")`라고 적으면 첫 잔이 끝나야 둘째 잔을 불러서 다시 4초가 걸려요.
 
 ### 10. 실패한 주문만 빼고 계속 받기
 
@@ -319,6 +299,43 @@ run();
 [6.0] 오늘 주문 끝
 ```
 
+### 11. 단체 주문 한 번에 내보내기
+
+이번 `makeCoffee`는 걸리는 시간도 받고, 다 되면 그 자리에서 한 줄을 찍어요. 앞의 함수를 지우고 아래로 바꿔요.
+
+```javascript
+function makeCoffee(menu, seconds) {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      console.log(`  ${menu} 완성 (${seconds}초)`);
+      resolve(menu);
+    }, seconds * 1000);
+  });
+}
+
+async function groupOrder() {
+  console.log("단체 주문 세 잔 시작");
+  const cups = await Promise.all([
+    makeCoffee("라떼", 3),
+    makeCoffee("아메리카노", 1),
+    makeCoffee("바닐라라떼", 2),
+  ]);
+  console.log("한 번에 내보내요:", cups.join(", "));
+}
+
+groupOrder();
+```
+
+```
+[0.0] 단체 주문 세 잔 시작
+[1.0]   아메리카노 완성 (1초)
+[2.0]   바닐라라떼 완성 (2초)
+[3.0]   라떼 완성 (3초)
+[3.0] 한 번에 내보내요: 라떼, 아메리카노, 바닐라라떼
+```
+
+끝난 순서는 아메리카노가 먼저지만, `cups` 배열은 넘긴 순서 그대로예요.
+
 ## 명령어 요약
 
 | 명령 | 하는 일 |
@@ -345,7 +362,7 @@ run();
 | `try`가 있는데도 꺼져요 | `try` 안에서 `await` 없이 불렀어요 | `await makeCoffee(...)`로 고쳐요 |
 | 받은 값이 `undefined`예요 | `setTimeout` 안에서 `return`했어요 | `new Promise`로 감싸고 `resolve(값)`해요 |
 | 찍히는 순서가 코드 순서와 달라요 | 맡겨 둔 일은 끝나는 순서로 와요 | 순서가 필요하면 `await`나 `then`으로 이어요 |
-| 너무 오래 걸려요 | 서로 기다릴 필요 없는 일을 한 잔씩 `await`했어요 | `await Promise.all([...])`로 같이 기다려요 |
+| 너무 오래 걸려요 | 서로 기다릴 필요 없는 일을 한 잔씩 `await`했어요 | `await Promise.all([...])`로 같이 기다려요. 배열 안에는 `await`를 넣지 않아요 |
 | `Error: Cannot find module '/Users/haneul/main.js'` | 터미널이 `js-basics`가 아닌 폴더에 있어요 | `cd ~/js-basics` 뒤 다시 `node main.js` |
 
 ## 강사용
@@ -353,26 +370,13 @@ run();
 <details>
 <summary>파일 구조와 다시 만드는 방법</summary>
 
-```
-slides/
-  deck.json        슬라이드 순서와 파트 구분
-  *.html           한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
-tools/
-  snippets/        장마다 넣은 main.js 원본 (저장 전 모양)
-  demo.js          snippets를 Prettier로 저장하고 ~/js-basics에서 node main.js로 실행해요
-  capture.cjs      demo.js가 불러요. console 호출마다 찍힌 시각과 출력을 나눠 적어요
-  out/             Prettier가 정리한 코드와 node.json(터미널 출력, 찍힌 시각)
-  gen.py           이 챕터의 장 생성
-js-async-slides.html   배포용 HTML
-js-async-slides.pdf    슬라이드 PDF
-```
-
+- `slides/`는 한 장에 한 파일(1920×1080, 발표자 노트는 `<aside>`), `tools/snippets/`는 장마다 넣은 `main.js` 원본, `tools/out/`은 Prettier가 정리한 코드와 `node.json`(터미널 출력, 찍힌 시각), `tools/gen.py`는 장 생성이에요.
+- `tools/demo.js`가 원본을 Prettier로 저장하고 `~/js-basics`에서 `node main.js`로 실행해요. `tools/capture.cjs`는 `console` 호출마다 찍힌 시각과 출력을 적어요.
 - 터미널 줄은 Node.js v22.23.5에서 `FORCE_COLOR=1`로 `node main.js`를 실제로 실행한 출력(색 포함)이고, 줄마다 붙은 초 표시는 `capture.cjs`가 잰 실제 시각이에요. 터미널 창과 VS Code 편집기는 그 결과로 그린 그림이에요. 덱의 경로 `/Users/haneul/js-basics`는 오류 줄의 경로를 수강생 화면과 비슷하게 보이려고 만든 폴더예요.
 - 오류 아래 Node 안쪽 `at` 줄은 한 줄로 줄였어요. 24쪽 Prettier 메시지의 파일 경로는 `main.js`로 바꿔 적었어요.
-- 앞 장에서 본 `makeCoffee` 함수는 VS Code처럼 접어 둔 모양(`function makeCoffee(menu) {⋯}`)으로 보여 주고, 긴 터미널 줄은 창 폭에서 접어 보여 줘요.
-- 서버에서 데이터 받기(`fetch`)는 백엔드 수업에서 다뤄요. 이 챕터는 `setTimeout`으로 기다리는 일을 흉내 내요.
-- `try` `catch` `finally`의 자세한 설명은 76(예외 처리)에 있어요. 이 챕터는 `await`와 같이 쓰는 모양만 보여 줘요.
-- 66~72의 약속을 따라요. 큰따옴표와 세미콜론(Prettier), `let`과 `const`만, `alert` `prompt`는 쓰지 않아요.
+- 앞 장에서 본 `makeCoffee` 함수는 VS Code처럼 접어 둔 모양(`function makeCoffee(menu) {⋯}`)으로 보여 주고, 긴 터미널 줄은 창 폭에서 접어 보여 줘요. 29쪽의 `makeCoffee(menu, seconds)`는 다른 함수라서 펼쳐 보여 줘요.
+- 서버에서 데이터 받기(`fetch`)는 React 13강에서 다뤄요. 이 챕터는 `setTimeout`으로 기다리는 일을 흉내 내고, `try` `catch` `finally`는 10강(예외 처리)에서 배운 것을 `await`와 같이 쓰는 모양만 보여 줘요.
+- 1강~7강의 약속을 따라요. 큰따옴표와 세미콜론(Prettier), `let`과 `const`만, `alert` `prompt`는 쓰지 않아요.
 
 검사, HTML, PDF를 만드는 공용 도구(`check.js`, `build_player.js`, `export.js`)는 맨 위 [tools/](../tools)에 한 벌만 있어요. 명령은 이 폴더에서 쳐요.
 
@@ -390,6 +394,6 @@ node ../tools/export.js slides js-async-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 77 · JS 12: 펼치기 2와 값이 없을 때 (?., ??)](../77-js-spread-nullish) · [커리큘럼](../README.md) · [다음: 80 · React 1: nvm과 npm, Node 버전 고르고 패키지 받기 →](../80-nvm-npm)
+[← 이전: 자바스크립트 11강 · 전개 구문과 옵셔널 체이닝](../77-js-spread-nullish) · [커리큘럼](../README.md) · [다음: React 1강 · Node.js와 npm 설치 →](../80-nvm-npm)
 
 <!-- /curriculum:nav -->

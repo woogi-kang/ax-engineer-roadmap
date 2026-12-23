@@ -1,0 +1,21 @@
+{
+ "name": "dnsfail",
+ "url": "http://my-cafe.invalid/",
+ "console": [],
+ "requests": [
+  {
+   "url": "http://my-cafe.invalid/",
+   "status": null,
+   "failed": "net::ERR_NAME_NOT_RESOLVED",
+   "type": "document"
+  },
+  {
+   "url": "http://my-cafe.invalid/",
+   "status": null,
+   "failed": "net::ERR_NAME_NOT_RESOLVED",
+   "type": "document"
+  }
+ ],
+ "error": "page.goto: net::ERR_NAME_NOT_RESOLVED at http://my-cafe.invalid/",
+ "title": "my-cafe.invalid"
+}

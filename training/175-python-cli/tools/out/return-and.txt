@@ -1,0 +1,4 @@
+$ uv run report.py sun.txt > sun-report.txt && echo "보고서를 보냈어요"
+파일이 없어요: sun.txt
+보고서를 보냈어요
+$ cat sun-report.txt

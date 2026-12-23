@@ -1,6 +1,6 @@
-"""Generates every slide of the HTML text tags deck (55) and slides/deck.json.
+"""Generates every slide of the HTML text tags deck (HTML과 CSS 2강) and slides/deck.json.
 
-Story: 54 left ~/profile/index.html with a comment, <h1>김하늘</h1> and one <p>. Part 1 types plain text into body
+Story: HTML과 CSS 1강 left ~/profile/index.html with a comment, <h1>김하늘</h1> and one <p>. Part 1 types plain text into body
 and sees it run into one line, then the big picture (tags tell the browser, a screen reader and a search engine
 what each piece of text is) and the smallest page. Part 2 is headings and paragraphs: h1 to h6, the outline the
 headings make, p, white space collapsing to one space, Prettier rewriting the lines on save while the page stays
@@ -11,7 +11,7 @@ choosing a heading by its size). Part 6 finishes the homework profile page, a ca
 
 Every editor shows tools/out.json (the file as typed, or as Prettier 3.8.1 saved it), every browser shows the page
 tools/demo.js opened in Chromium (tools/img). Element positions on the pictures come from Chromium too (boxes).
-Names follow /mnt/project-files/html-chapters/shared-names.md (54): ~/profile, 김하늘, 카페 하루 in ~/cafe-site.
+Names follow /mnt/project-files/html-chapters/shared-names.md (HTML과 CSS 1강): ~/profile, 김하늘, 카페 하루 in ~/cafe-site.
 
 Layout rules (Stageshow skill, github.com/benjitaylor/skills, SKILL.md and references/ read for this deck):
 1. one hero per slide: the editor with the code; the browser is the one satellite that shows the result (framing.md 1)
@@ -50,6 +50,7 @@ PRT = "#7B3FB0"   # Prettier
 E_BG, E_TAB, E_LN, E_TXT, E_PUN, E_TAG, E_ATT, E_VAL, E_COM, E_ENT = "#1F1F1F", "#181818", "#6E7681", "#CCCCCC", "#808080", "#569CD6", "#9CDCFE", "#CE9178", "#6A9955", "#569CD6"
 SHADOW = "0 18px 40px rgba(29,35,48,.16), 0 2px 6px rgba(29,35,48,.08)"
 REAL = " 브라우저 화면은 tools/demo.js가 같은 파일을 실제 Chromium으로 열어 찍은 그림이에요. 리눅스에서 찍어서 글꼴이 수강생 화면과 조금 달라요."
+MAC = " 브라우저 화면은 tools/demo.js가 같은 파일을 실제 Chromium으로 열어 찍은 그림이에요. macOS에서 찍어서 Windows에서는 글꼴이 조금 달라요."
 SAVED = " 코드는 Prettier 3.8.1로 실제 저장한 모양이에요."
 
 
@@ -342,21 +343,22 @@ def pair(eid, saved=True, path="index.html", fname=None, fs=26, ew=EW, bw=BW, bx
 # ======================================================================
 # cover
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;word-break:keep-all;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 55</p>',
-       f'<p style="font-size:34px;font-weight:700;color:#9DB8E8">HTML 2</p>',
-       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:92px;font-weight:900;line-height:1.14;color:#F6F5F1">글자 태그</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · HTML과 CSS 2강</p>',
+       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:92px;font-weight:900;line-height:1.14;color:#F6F5F1">텍스트 태그</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">제목, 문단, 강조, 인용, 코드.<br>글자마다 무엇인지 알려 줘요</p>']
 cb, cg = browser(1100, 150, 640, "x-profile", "index.html", tid="cov-br")
 cov.append(cb)
 cov.append(p(f"position:absolute;left:1100px;top:{150 + cg.h + 26:.0f}px;width:640px;font-size:26px;line-height:1.5;color:#BFC6D4", "오늘 끝에서 완성하는 김하늘의 프로필 페이지예요."))
 cov[-2] = cov[-2].replace("<div id=\"cov-br\"", "<div id=\"cov-br\"" + rise(1), 1)
-W("cover", cov, "54에서 만든 프로필 페이지에 글을 채워요. 오늘은 글자에 붙이는 태그를 배워요. 큰 제목, 작은 제목, 문단, 강조, 인용, 코드를 HTML로 어떻게 적는지 봐요. 오른쪽은 오늘 마지막에 완성하는 김하늘의 프로필 페이지예요. 수업 과제인 HTML 태그만 쓴 프로필 페이지와 같은 모양이에요." + REAL, ("intro", "들어가기"))
+W("cover", cov, "1강에서 만든 프로필 페이지에 글을 채워요. 오늘은 글자에 붙이는 태그를 배워요. 큰 제목, 작은 제목, 문단, 강조, 인용, 코드를 HTML로 어떻게 적는지 봐요. 오른쪽은 오늘 마지막에 완성하는 김하늘의 프로필 페이지예요. 수업 과제인 HTML 태그만 쓴 프로필 페이지와 같은 모양이에요." + REAL, ("intro", "들어가기"))
 ORDER.append("toc")
 
 # setup
-o = [sec("setup")] + head("들어가기", "54의 ~/profile 폴더를 그대로 열고, Live Preview를 켜 둬요", K1)
-lines, start = body_of(src("min"))
-TREE = [("profile/", INK, 0, True, None), (".vscode/", GRAY, 1, True, "54의 launch.json"), ("index.html", BL, 1, False, "오늘 채울 프로필"), ("practice.html", BL, 1, False, "오늘 새로 만드는 연습 파일")]
+o = [sec("setup")] + head("들어가기", "1강의 ~/profile 폴더를 그대로 열고, Live Preview를 켜 둬요", K1)
+# the file as lesson 1 leaves it: start/index.html (one p; the min slide adds the second p)
+with open(os.path.join(HERE, "..", "start", "index.html")) as f:
+    lines, start = body_of(f.read())
+TREE = [("profile/", INK, 0, True, None), (".vscode/", GRAY, 1, True, "1강의 launch.json"), ("index.html", BL, 1, False, "오늘 채울 프로필"), ("practice.html", BL, 1, False, "오늘 새로 만드는 연습 파일")]
 o.append(label(96, 220, "폴더 모양", INK, 30))
 for i, (n_, c_, d, folder, t_) in enumerate(TREE):
     y = 290 + i * 80
@@ -364,16 +366,16 @@ for i, (n_, c_, d, folder, t_) in enumerate(TREE):
     o.append(p(f"position:absolute;left:{96 + d * 56}px;top:{y}px;font-family:{MONO};font-size:34px;font-weight:700;line-height:64px;color:{c_};white-space:nowrap", e(s_), rise(1) if i == 3 else ""))
     if t_:
         o.append(tag(96 + d * 56 + tw(s_, 34) + 30, y + 32, t_, BL if c_ == BL else GRAY, 1 if i == 3 else None, 26))
-STEPS = [("VS Code에서 폴더 열기로 ~/profile을 열어요", "54"), ("index.html을 열고 Live Preview를 켜요", "54"), ("저장하면 Prettier가 줄을 정리해요", "54")]
+STEPS = [("VS Code에서 폴더 열기로 ~/profile을 열어요", "1강"), ("index.html을 열고 Live Preview를 켜요", "1강"), ("저장하면 Prettier가 줄을 정리해요", "1강")]
 for i, (t_, c_) in enumerate(STEPS):
     y = 660 + i * 84
     o.append(f'<div{rise(2)}{DELAY(i * 80)} style="position:absolute;left:96px;top:{y}px;width:900px;height:70px;display:flex;flex-direction:row;align-items:center;gap:22px">'
              + num(i + 1, K1, 34) + p(f"font-size:30px;font-weight:700;color:{INK}", e(t_)) + '</div>')
 ed, g = editor(1000, 214, 824, "index.html", lines, start, 22, tid="ed-setup")
 o.append(ed)
-o.append(tag(1000 + 96 + g.sw(lines[2]) + 30, g.ly(2), "54에서 쓴 큰 제목", "#9DB8E8", None, 24))
-o.append(note(1000, 214 + g.h + 30, 824, "54가 끝난 모양이에요. 새로 설치할 확장은 없어요. Live Preview 주소는 127.0.0.1:3000이에요.", SUB, 26))
-W("setup", o, "54에서 만든 profile 폴더를 VS Code의 폴더 열기로 그대로 열어요. index.html에는 54에서 쓴 주석, 큰 제목 h1, 글 한 줄 p가 들어 있어요. 오늘은 이 파일에 글을 채우고, 태그를 따로 시험해 볼 practice.html을 하나 더 만들어요. Live Preview는 54처럼 켜 두면 고칠 때마다 오른쪽 화면이 바뀌어요. 저장할 때 Prettier가 줄을 정리하는 설정도 54에서 켰어요." + SAVED)
+o.append(tag(1000 + 96 + g.sw(lines[2]) + 30, g.ly(2), "1강에서 쓴 큰 제목", "#9DB8E8", None, 24))
+o.append(note(1000, 214 + g.h + 30, 824, "1강을 마친 모양이에요. 새로 설치할 확장은 없어요. Live Preview 주소는 127.0.0.1:3000이에요.", SUB, 26))
+W("setup", o, "1강에서 만든 profile 폴더를 VS Code의 폴더 열기로 그대로 열어요. index.html에는 1강에서 쓴 주석, 큰 제목 h1, 글 한 줄 p가 들어 있어요. 오늘은 이 파일에 글을 채우고, 태그를 따로 시험해 볼 practice.html을 하나 더 만들어요. Live Preview는 1강처럼 켜 두면 고칠 때마다 오른쪽 화면이 바뀌어요. 저장할 때 Prettier가 줄을 정리하는 설정도 1강에서 켰어요." + SAVED)
 
 # ======================================================================
 # part 1
@@ -389,8 +391,9 @@ bx_, by_, bw_, bh_ = b.box(0) if EXD["why"]["boxes"] else (b.X(8), b.Y(8), 540 *
 o.append(box(2, BX + 4, b.Y(4), BW - 8, 64, RED, 5, 10))
 o.append(label(BX, b.y + b.h + 30, "화면에는 한 줄로 이어져요", RED, 30, fade(2)))
 o.append(note(BX, b.y + b.h + 86, BW, "이름도 인사도 같은 크기예요. 어디가 제목인지 브라우저는 몰라요.", SUB, 26, fade(3)))
+o.append(note(BX, b.y + b.h + 176, BW, "두 줄로 보이는 건 창이 좁아서 접힌 거예요. 엔터가 있던 자리는 모두 한 칸이에요.", SUB, 26, fade(3)))
 o.append(caption("브라우저는 엔터가 아니라 태그를 보고 줄을 나눠요.", 950, 4))
-W("why", o, "태그 없이 글만 쓰면 브라우저는 엔터를 무시하고 한 줄로 이어 붙여요. 54에서 쓴 h1과 p를 지우고 이름, 인사, 배우는 것을 엔터로 나눠 세 줄로 적어 봤어요. 오른쪽 Live Preview에는 세 줄이 한 줄로 이어져 나와요. 이름도 인사도 같은 크기라 어디가 제목인지도 알 수 없어요. 브라우저는 엔터를 줄바꿈으로 보지 않고 태그를 보고 줄을 나눠요. 그래서 글마다 무엇인지 알려 주는 태그가 필요해요. 탭의 흰 점은 아직 저장하지 않았다는 표시예요. Live Preview는 저장하기 전에도 고친 내용을 바로 보여 줘요." + REAL, ("p1", "왜 필요한가"))
+W("why", o, "태그 없이 글만 쓰면 브라우저는 엔터를 무시하고 한 줄로 이어 붙여요. 1강에서 쓴 h1과 p를 지우고 이름, 인사, 배우는 것을 엔터로 나눠 세 줄로 적어 봤어요. 오른쪽 Live Preview에는 세 줄이 한 줄로 이어져 나와요. 그림에서 두 줄로 보이는 건 창이 좁아서 접힌 거예요. 창을 넓히면 한 줄이 돼요. 엔터를 친 자리와 접힌 자리가 다른 걸 봐요. 이름도 인사도 같은 크기라 어디가 제목인지도 알 수 없어요. 브라우저는 엔터를 줄바꿈으로 보지 않고 태그를 보고 줄을 나눠요. 그래서 글마다 무엇인지 알려 주는 태그가 필요해요. 탭의 흰 점은 아직 저장하지 않았다는 표시예요. Live Preview는 저장하기 전에도 고친 내용을 바로 보여 줘요." + REAL, ("p1", "왜 필요한가"))
 
 o = [sec("big")] + head(EB1, "태그는 글마다 붙이는 이름표예요. 브라우저와 다른 프로그램이 읽어요", K1)
 CODEX = 96
@@ -431,7 +434,7 @@ for i, k, c_, t_ in [(2, 0, K1, "h1: 제목"), (3, 1, K2, "p: 문단"), (4, 2, K
 for i, t_, c_, oo in [(2, "여는 태그, 글, 닫는 태그", K1, 1), (3, "p를 두 번 쓰면 문단 두 개", K2, 2)]:
     o.append(tag(EX + 30, EY + g.h + 40 + (oo - 1) * 50, t_, c_, oo, 28, lead=False))
 o.append(caption("닫는 태그에는 / 가 붙어요. 여는 태그와 닫는 태그 사이의 글이 그 태그의 내용이에요.", 950, 3))
-W("min", o, "가장 작은 예부터 봐요. 54에서 쓴 h1과 p 아래에 p를 하나 더 넣었어요. h1 안의 김하늘은 큰 제목이 되고, p 두 개는 문단 두 개가 돼요. 문단과 문단 사이는 저절로 조금 띄어져요. 여는 태그와 닫는 태그 사이에 글을 넣는 모양은 앞으로 배울 모든 글자 태그가 같아요. 닫는 태그는 슬래시가 붙은 모양이에요. 연결선은 코드 한 줄이 화면의 어디가 됐는지 이어 준 거예요." + SAVED + REAL)
+W("min", o, "가장 작은 예부터 봐요. 1강에서 쓴 h1과 p 아래에 p를 하나 더 넣었어요. h1 안의 김하늘은 큰 제목이 되고, p 두 개는 문단 두 개가 돼요. 문단과 문단 사이는 저절로 조금 띄어져요. 여는 태그와 닫는 태그 사이에 글을 넣는 모양은 앞으로 배울 모든 글자 태그가 같아요. 닫는 태그는 슬래시가 붙은 모양이에요. 연결선은 코드 한 줄이 화면의 어디가 됐는지 이어 준 거예요." + SAVED + REAL)
 
 # ======================================================================
 # part 2
@@ -521,7 +524,7 @@ o.append(br)
 o.append(label(BX, b.y + b.h + 40, "저장 전에도, 저장 뒤에도 같은 화면", K2, 30, fade(3)))
 o.append(note(BX, b.y + b.h + 96, BW, "Prettier는 사람이 읽기 좋게 줄과 칸을 맞출 뿐이에요. 한 칸으로 줄어드는 띄어쓰기라 화면은 안 바뀌어요.", SUB, 26, fade(3)))
 o.append(caption("한 줄에 몰아 써도 저장하면 태그마다 한 줄로 정리돼요.", 950, 4))
-W("fmt", o, "54에서 저장할 때 Prettier가 정리하도록 켜 뒀어요. h1과 p를 한 줄에 붙여 쓰고, 띄어쓰기를 여러 번 넣고, 문장 중간에서 엔터를 쳤어요. Ctrl+S로 저장하면 Prettier가 태그마다 한 줄로 나누고 여러 칸을 한 칸으로 줄이고 문장도 한 줄로 이어 줘요. 화면은 저장하기 전과 똑같아요. 앞 장에서 본 것처럼 띄어쓰기와 엔터는 어차피 한 칸이라서, Prettier가 바꿔도 화면이 달라지지 않아요. 저장했는데 줄이 정리되지 않으면 코드 어딘가가 고장 났다는 신호예요. 5파트에서 봐요." + SAVED + REAL)
+W("fmt", o, "1강에서 저장할 때 Prettier가 정리하도록 켜 뒀어요. h1과 p를 한 줄에 붙여 쓰고, 띄어쓰기를 여러 번 넣고, 문장 중간에서 엔터를 쳤어요. Ctrl+S로 저장하면 Prettier가 태그마다 한 줄로 나누고 여러 칸을 한 칸으로 줄이고 문장도 한 줄로 이어 줘요. 화면은 저장하기 전과 똑같아요. 앞 장에서 본 것처럼 띄어쓰기와 엔터는 어차피 한 칸이라서, Prettier가 바꿔도 화면이 달라지지 않아요. 저장했는데 줄이 정리되지 않으면 코드 어딘가가 고장 났다는 신호예요. 5파트에서 봐요." + SAVED + REAL)
 
 o = [sec("br")] + head(EB2, "br은 문단은 그대로 두고 줄만 바꿔요", K2)
 ed, g, br, b = pair("br", fs=22, crop=170)
@@ -539,7 +542,7 @@ ci = g.lines[3].index("<br />")
 o.append(tint(3, g.cx0 + g.sw(g.lines[3][:ci]) - 3, g.lt(3) + 2, g.sw("<br />") + 6, g.lh - 4, K2))
 o.append(note(EX, EY + g.h + 30, EW, "br은 닫는 태그가 없어요. 넣을 글이 없으니까요. Prettier는 &lt;br&gt;을 &lt;br /&gt;로 적어요. 둘은 같아요.", SUB, 26, fade(3)))
 o.append(caption("주소, 연락처처럼 한 덩어리 안에서 줄만 바꿀 때 br을 써요.", 950, 4))
-W("br", o, "br은 줄만 바꿔요. break의 앞 글자예요. 연락처 두 줄을 p 하나에 이어 쓰면 한 줄로 붙어요. 중간에 br을 넣으면 같은 문단 안에서 줄이 바뀌어요. 문단 사이처럼 띄어지지 않고 바로 다음 줄이에요. 주소나 연락처처럼 한 덩어리지만 줄을 나눠야 할 때 써요. br에는 넣을 글이 없어서 닫는 태그가 없어요. 이런 태그를 빈 태그라고 해요. 54의 meta도 빈 태그예요. 저장하면 Prettier가 br 뒤에 공백과 슬래시를 붙여 br 슬래시 모양으로 바꾸는데, 브라우저에서는 똑같아요." + SAVED + REAL)
+W("br", o, "br은 줄만 바꿔요. break의 앞 글자예요. 연락처 두 줄을 p 하나에 이어 쓰면 한 줄로 붙어요. 중간에 br을 넣으면 같은 문단 안에서 줄이 바뀌어요. 문단 사이처럼 띄어지지 않고 바로 다음 줄이에요. 주소나 연락처처럼 한 덩어리지만 줄을 나눠야 할 때 써요. br에는 넣을 글이 없어서 닫는 태그가 없어요. 이런 태그를 빈 태그라고 해요. 1강의 meta도 빈 태그예요. 저장하면 Prettier가 br 뒤에 공백과 슬래시를 붙여 br 슬래시 모양으로 바꾸는데, 브라우저에서는 똑같아요." + SAVED + REAL)
 
 o = [sec("hr")] + head(EB2, "hr은 이야기가 바뀌는 곳에 가로줄을 그어요", K2)
 ed, g, br, b = pair("hr", fs=26, crop=240)
@@ -573,18 +576,18 @@ for k, (t_, m_, u_, c_) in enumerate(rows):
 o.append(caption("고를 땐 뜻부터 생각해요. 중요하면 strong이에요.", 950, 4))
 W("strong", o, "strong과 b는 화면에서 똑같이 굵게 보여요. 오른쪽 위아래 줄이 같은 모양이에요. Chromium에 물어봐도 둘 다 굵기 700이에요. 다른 점은 뜻이에요. strong은 '이건 중요해요'라는 뜻이라 화면 낭독기가 힘을 줘서 읽을 수 있어요. b는 bold, 뜻 없이 굵게만 보여요. 꼭 지켜야 할 날짜나 경고처럼 중요한 낱말에는 strong을 써요. 그냥 눈에 띄게만 하고 싶을 때 b를 써요. 헷갈리면 strong을 고르면 돼요." + SAVED + REAL + " 굵기 700은 Chromium의 getComputedStyle 값이에요.", ("p3", "글자에 뜻 더하기"))
 
-o = [sec("em")] + head(EB3, "em은 힘줘서 읽는 말, i는 책 제목처럼 다른 말이에요. 둘 다 기울어요", K3)
+o = [sec("em")] + head(EB3, "em은 힘줘서 읽는 말, i는 외국어처럼 다른 말이에요. 둘 다 기울어요", K3)
 ed, g, br, b = pair("em", path="practice.html", fs=28, crop=110)
 o += [ed, br]
 for k in range(2):
     bx1, by1, bw1, bh1 = b.box(2 * k + 1)
     o.append(underline(1 + k, bx1, bx1 + bw1, by1 + bh1 + 4, K3 if k == 0 else GRAY, 5))
 o.append(tag(BX + 430, b.box(1)[1] + b.box(1)[3] / 2, "em: 힘줘서", K3, 1, 24))
-o.append(tag(BX + 430, b.box(3)[1] + b.box(3)[3] / 2, "i: 책 제목, 외국어", GRAY, 2, 24))
+o.append(tag(BX + 430, b.box(3)[1] + b.box(3)[3] / 2, "i: 외국어, 전문 용어", GRAY, 2, 24))
 o.append(note(EX, EY + g.h + 50, 1728, "저는 <strong style=\"color:#0F7C86\">파이썬</strong>이 제일 좋아요. (다른 언어 말고 파이썬이요)", INK, 32, fade(3)))
 o.append(note(EX, EY + g.h + 110, 1728, "한글은 기울이면 읽기 어려워서 em을 쓸 일이 영어보다 적어요. 중요한 말은 strong이 더 잘 보여요.", SUB, 26, fade(3)))
 o.append(caption("em은 emphasis(강조), i는 italic(기울임)의 앞 글자예요.", 950, 4))
-W("em", o, "em과 i는 둘 다 글자를 기울여요. em은 emphasis, 말로 할 때 힘줘서 읽는 낱말이에요. 저는 파이썬이 제일 좋아요에서 다른 언어 말고 파이썬이라고 힘주는 느낌이에요. i는 italic, 책 제목이나 외국어처럼 둘레의 글과 종류가 다른 말에 써요. Chromium에서는 둘 다 italic으로 기울어요. 한글은 기울이면 읽기 어려워서 em을 쓸 일이 영어보다 적어요. 정말 중요하면 strong이 더 잘 보여요." + SAVED + REAL)
+W("em", o, "em과 i는 둘 다 글자를 기울여요. em은 emphasis, 말로 할 때 힘줘서 읽는 낱말이에요. 저는 파이썬이 제일 좋아요에서 다른 언어 말고 파이썬이라고 힘주는 느낌이에요. i는 italic, 외국어나 전문 용어처럼 둘레의 글과 종류가 다른 말에 써요. 그림의 Bonjour는 프랑스어예요. Chromium에서는 둘 다 italic으로 기울어요. 한글은 기울이면 읽기 어려워서 em을 쓸 일이 영어보다 적어요. 정말 중요하면 strong이 더 잘 보여요." + SAVED + MAC)
 
 o = [sec("span")] + head(EB3, "span은 모양도 뜻도 없는 상자예요. 글 일부에 이름만 붙여 둬요", K3)
 ed, g, br, b = pair("span", path="practice.html", fs=28, crop=110)
@@ -595,17 +598,17 @@ bx1, by1, bw1, bh1 = b.box(0)
 bx2, by2, bw2, bh2 = b.box(1)
 o.append(box(2, BX + 4, by1 - 6, BW - 8, by2 + bh2 - by1 + 12, K3, 4, 10))
 o.append(label(BX, b.y + b.h + 40, "두 줄이 똑같아요", K3, 30, fade(2)))
-o.append(note(BX, b.y + b.h + 96, BW, "span만으로는 아무것도 안 바뀌어요. 59에서 이름(class)을 붙이고, CSS에서 색을 칠할 때 써요.", SUB, 26, fade(3)))
+o.append(note(BX, b.y + b.h + 96, BW, "span만으로는 아무것도 안 바뀌어요. 6강에서 이름(class)을 붙이고, CSS에서 색을 칠할 때 써요.", SUB, 26, fade(3)))
 o.append(note(EX, EY + g.h + 40, EW, "strong, em은 뜻이 있어서 모양이 바뀌어요. span은 뜻이 없어서 아무 모양도 없어요.", SUB, 26, fade(3)))
 o.append(caption("지금은 '아무 일도 안 하는 태그도 있다'만 알아 둬요.", 950, 4))
-W("span", o, "span은 모양도 뜻도 없는 태그예요. 오늘의 기분 맑음을 span으로 감싸도 화면은 감싸지 않은 줄과 똑같아요. strong과 em은 뜻이 있어서 굵거나 기울어지지만, span은 뜻이 없어서 아무 모양도 없어요. 그럼 왜 쓸까요. 글 한 부분에만 따로 이름을 붙여 두려고 써요. 59에서 class라는 이름을 붙이는 법을 배우고, HTML 다음에 배울 CSS에서 그 이름으로 색을 칠해요. 지금은 아무 일도 안 하는 태그도 있다는 것만 알아 두면 돼요." + SAVED + REAL)
+W("span", o, "span은 모양도 뜻도 없는 태그예요. 오늘의 기분 맑음을 span으로 감싸도 화면은 감싸지 않은 줄과 똑같아요. strong과 em은 뜻이 있어서 굵거나 기울어지지만, span은 뜻이 없어서 아무 모양도 없어요. 그럼 왜 쓸까요. 글 한 부분에만 따로 이름을 붙여 두려고 써요. 6강에서 class라는 이름을 붙이는 법을 배우고, HTML 다음에 배울 CSS에서 그 이름으로 색을 칠해요. 지금은 아무 일도 안 하는 태그도 있다는 것만 알아 두면 돼요." + SAVED + REAL)
 
 o = [sec("nest")] + head(EB3, "태그 안에 태그를 넣을 땐 안쪽부터 닫아요", K3)
 ed, g, br, b = pair("nest", path="practice.html", fs=24, crop=60)
 o += [ed, br]
 NY = int(EY + g.h + 90)
 L_ = '<p>과제는 <strong>꼭 <em>금요일</em>까지</strong> 내요.</p>'
-o.append(label(EX, NY - 50, "상자 안의 상자로 읽어요 (28의 들여쓰기 그림과 같아요)", SUB, 26))
+o.append(label(EX, NY - 50, "상자 안의 상자로 읽어요 (파이썬 프로그래밍 17강의 들여쓰기 그림과 같아요)", SUB, 26))
 o.append(f'<div id="nb-p"{rise(1)} style="position:absolute;left:{EX}px;top:{NY}px;width:1728px;height:280px;border:4px solid {K2};border-radius:22px;background:{K2BG}"></div>')
 o.append(label(EX + 20, NY + 12, "p", K2, 28, rise(1), mono=True))
 o.append(f'<div id="nb-s"{rise(2)} style="position:absolute;left:{EX + 360}px;top:{NY + 60}px;width:1000px;height:180px;border:4px solid {K3};border-radius:18px;background:{K3BG}"></div>')
@@ -615,7 +618,7 @@ o.append(label(EX + 580, NY + 124, "em", K1, 24, rise(3), mono=True))
 for x, t_, o_ in [(EX + 60, "과제는", 1), (EX + 400, "꼭", 2), (EX + 640, "금요일", 3), (EX + 940, "까지", 2), (EX + 1420, "내요.", 1)]:
     o.append(label(x, NY + 150 if o_ == 3 else (NY + 150 if o_ == 2 else NY + 150), t_, INK, 40, rise(o_)))
 o.append(caption("열 때와 거꾸로 닫아요. em을 먼저 닫고, strong, p 순서예요.", 950, 4))
-W("nest", o, "태그 안에 태그를 넣을 수 있어요. 문단 p 안에 중요한 말 strong이 있고, 그 안에 힘줘서 읽는 금요일 em이 있어요. 화면에서 꼭 금요일까지는 굵고, 금요일은 굵으면서 기울어요. 28에서 들여쓰기를 상자 안의 상자로 읽은 것처럼 태그도 상자 안의 상자예요. 상자는 안쪽부터 닫아요. em을 먼저 닫고, 다음에 strong, 마지막에 p를 닫아요. 닫는 순서가 엇갈리면 어떻게 되는지는 5파트에서 봐요." + SAVED + REAL)
+W("nest", o, "태그 안에 태그를 넣을 수 있어요. 문단 p 안에 중요한 말 strong이 있고, 그 안에 힘줘서 읽는 금요일 em이 있어요. 화면에서 꼭 금요일까지는 굵고, 금요일은 굵으면서 기울어요. 파이썬 프로그래밍 17강에서 들여쓰기를 상자 안의 상자로 읽은 것처럼 태그도 상자 안의 상자예요. 상자는 안쪽부터 닫아요. em을 먼저 닫고, 다음에 strong, 마지막에 p를 닫아요. 닫는 순서가 엇갈리면 어떻게 되는지는 5파트에서 봐요." + SAVED + REAL)
 
 # ======================================================================
 # part 4
@@ -713,19 +716,19 @@ o.append(caption("칸 맞추기는 &amp;nbsp;로 조금만 해요. 간격을 크
 W("nbsp", o, "띄어쓰기를 여러 번 쳐도 한 칸이었어요. 칸을 정말 여러 개 띄우고 싶으면 앰퍼샌드 nbsp 세미콜론을 그 수만큼 써요. 위 줄은 띄어쓰기 여섯 번이라 한 칸, 아래 줄은 nbsp 여섯 개라 여섯 칸이에요. 저장하면 Prettier도 위 줄의 여섯 칸을 한 칸으로 줄여 버려요. 어차피 화면에서 한 칸이니까요. nbsp는 non-breaking space, 그 자리에서 줄이 바뀌지 않는 칸이라 숫자와 단위처럼 붙어 있어야 할 말 사이에도 써요. 간격을 크게 맞추는 일은 나중에 CSS로 해요." + REAL)
 
 o = [sec("cmp")] + head(EB4, "파이썬 글자와 비교해요. HTML은 줄과 칸을 태그로 정해요", K4)
-CMP = [("줄 바꾸기", 'print("a\\nb")의 \\n (13)', "<br> 또는 새 <p>"),
+CMP = [("줄 바꾸기", 'print("a\\nb")의 \\n', "<br> 또는 새 <p>"),
        ("여러 칸", '"a     b" 그대로 나와요', "&nbsp; 를 칸 수만큼"),
-       ("들여쓰기", "뜻이 있어요 (28, 틀리면 IndentationError)", "읽기 좋게만, 화면엔 안 나와요"),
-       ("특별한 글자", '\\" 처럼 역슬래시로 (13)', "&lt; &amp; 처럼 이름으로"),
+       ("들여쓰기", "뜻이 있어요 (틀리면 IndentationError)", "읽기 좋게만, 화면엔 안 나와요"),
+       ("특별한 글자", '\\" 처럼 역슬래시로', "&lt; &amp; 처럼 이름으로"),
        ("친 그대로 보이기", "print는 늘 그대로", "<pre> 안에서만"),
        ("틀렸을 때", "오류 메시지가 나와요", "오류 없이 화면이 이상해져요 (5파트)")]
 o.append(f'<div{fade(1)} style="position:absolute;left:96px;top:210px;width:1728px;height:56px;display:flex;flex-direction:row;gap:30px;border-bottom:3px solid {INK}">'
-         + p(f"width:300px;font-size:26px;font-weight:700;color:{GRAY}", "") + p(f"width:640px;font-size:26px;font-weight:700;color:{GR}", "파이썬 문자열 (12~28)") + p(f"font-size:26px;font-weight:700;color:{BL}", "HTML (오늘)") + '</div>')
+         + p(f"width:300px;font-size:26px;font-weight:700;color:{GRAY}", "") + p(f"width:640px;font-size:26px;font-weight:700;color:{GR}", "파이썬 문자열 (파이썬 프로그래밍 2·17강)") + p(f"font-size:26px;font-weight:700;color:{BL}", "HTML (오늘)") + '</div>')
 for k, (a, py_, h_) in enumerate(CMP):
     o.append(f'<div{rise(1 + k)} style="position:absolute;left:96px;top:{274 + k * 104}px;width:1728px;height:104px;display:flex;flex-direction:row;align-items:center;gap:30px;border-bottom:2px solid {LINE}">'
              + p(f"width:300px;font-size:32px;font-weight:700;color:{INK}", e(a)) + p(f"width:640px;font-size:28px;color:{SUB};font-family:{SANS};white-space:pre", e(py_)) + p(f"font-size:28px;font-weight:700;color:{INK}", e(h_)) + '</div>')
 o.append(caption("파이썬은 쓴 글자를 그대로 찍고, HTML은 태그를 보고 화면을 그려요.", 950, 7))
-W("cmp", o, "13에서 배운 파이썬 문자열과 비교해 봐요. 파이썬은 따옴표 안에 쓴 글자를 그대로 찍어요. 칸을 다섯 개 띄우면 다섯 칸이 나오고 줄바꿈은 역슬래시 n으로 넣어요. HTML은 엔터와 칸을 한 칸으로 줄이고, 줄은 br이나 p로 나눠요. 들여쓰기도 달라요. 파이썬에서는 28에서 본 것처럼 들여쓰기가 틀리면 오류가 나지만, HTML의 들여쓰기는 사람이 읽기 좋으라고 하는 거예요. 가장 큰 차이는 틀렸을 때예요. 파이썬은 오류 메시지를 보여 주지만 HTML은 오류 없이 화면이 이상해져요. 다음 파트에서 그런 경우를 모아 봐요.")
+W("cmp", o, "파이썬 프로그래밍 2강에서 배운 파이썬 문자열과 비교해 봐요. 파이썬은 따옴표 안에 쓴 글자를 그대로 찍어요. 칸을 다섯 개 띄우면 다섯 칸이 나오고 줄바꿈은 역슬래시 n으로 넣어요. HTML은 엔터와 칸을 한 칸으로 줄이고, 줄은 br이나 p로 나눠요. 들여쓰기도 달라요. 파이썬에서는 파이썬 프로그래밍 17강에서 본 것처럼 들여쓰기가 틀리면 오류가 나지만, HTML의 들여쓰기는 사람이 읽기 좋으라고 하는 거예요. 가장 큰 차이는 틀렸을 때예요. 파이썬은 오류 메시지를 보여 주지만 HTML은 오류 없이 화면이 이상해져요. 다음 파트에서 그런 경우를 모아 봐요.")
 
 # ======================================================================
 # part 5
@@ -834,7 +837,7 @@ for i, l in enumerate(lines):
             o.append(tint(min(oo, 4), g.cx0 + g.sw(l[:ci]) - 3, g.lt(i) + 2, g.sw(key + (">" if not t_.startswith("&") and t_ not in ("hr", "br") else "")) + 6, g.lh - 4, c_))
             oo += 1 if oo < 4 and len(seen) % 2 == 0 else 0
 o.append(note(EX, 196 + g.h + 24, 1000, "제목 h1, h2 · 문단 p · 강조 strong, em · 줄 br · 가로줄 hr · 인용 blockquote · 저작권 &amp;copy;", SUB, 24, fade(4)))
-W("x-profile", o, "오늘 배운 태그로 수업 과제인 프로필 페이지를 채워요. 이름은 h1, 배우고 있는 것과 좋아하는 말과 연락처는 h2로 나눴어요. 인사말에서 AI 엔지니어는 strong으로, 오늘은 em으로 힘줬어요. 좋아하는 말은 blockquote, 연락처 두 줄은 br로 나눴고, 맨 아래 저작권 표시는 앰퍼샌드 copy예요. 자기소개와 본문 사이, 본문과 맨 아래 사이에는 hr을 그었어요. CSS 없이 HTML 태그만 썼어요. 56에서 링크와 사진을 더해요." + SAVED + REAL, ("p6", "실제 상황"))
+W("x-profile", o, "오늘 배운 태그로 수업 과제인 프로필 페이지를 채워요. 이름은 h1, 배우고 있는 것과 좋아하는 말과 연락처는 h2로 나눴어요. 인사말에서 AI 엔지니어는 strong으로, 오늘은 em으로 힘줬어요. 좋아하는 말은 blockquote, 연락처 두 줄은 br로 나눴고, 맨 아래 저작권 표시는 앰퍼샌드 copy예요. 자기소개와 본문 사이, 본문과 맨 아래 사이에는 hr을 그었어요. CSS 없이 HTML 태그만 썼어요. 3강에서 링크와 사진을 더해요." + SAVED + REAL, ("p6", "실제 상황"))
 
 o = [sec("x-cafe")] + head(EB6, "카페 하루 공지: 쉬는 날은 strong, 영업 시간은 br로 나눠요", K6)
 lines, start = body_of(src("x-cafe"))
@@ -855,8 +858,8 @@ for i, l in enumerate(lines):
         o.append(tag(g.right(i) + 20, g.ly(i), "&lt; &gt;로 꺾쇠를 글자로", K4, 2, 22))
     if "<strong>" in l:
         o.append(tag(g.right(i) + 20, g.ly(i), "쉬는 날", K3, 1, 22))
-o.append(note(EX, 196 + g.h + 24, 1000, "카페 폴더는 ~/cafe-site예요. 31의 ~/cafe(nginx)와는 다른 폴더예요.", SUB, 24, fade(3)))
-W("x-cafe", o, "두 번째 예제는 카페 하루의 12월 공지예요. 카페 폴더 cafe-site의 index.html이에요. 크리스마스에 쉬는 날은 strong으로 힘줬고, 평일과 주말 영업 시간은 한 문단 안에서 br로 줄을 나눴어요. 메뉴 두 줄도 br이에요. 겨울 한정은 꺾쇠로 감싸 보이고 싶어서 앰퍼샌드 lt와 gt로 적었어요. 그냥 꺾쇠를 쓰면 4파트에서 본 것처럼 태그로 읽혀서 사라져요. 맨 아래는 hr과 저작권 표시예요." + SAVED + REAL)
+o.append(note(EX, 196 + g.h + 24, 1000, "카페 폴더는 ~/cafe-site예요. Docker와 데이터베이스 3강의 ~/cafe(nginx)와는 다른 폴더예요.", SUB, 24, fade(3)))
+W("x-cafe", o, "두 번째 예제는 카페 하루의 12월 공지예요. 카페 폴더 cafe-site의 index.html이에요. 크리스마스에 쉬는 날은 strong으로 힘줬고, 앞뒤 날인 24일과 26일의 영업 시간은 한 문단 안에서 br로 줄을 나눴어요. 메뉴 두 줄도 br이에요. 겨울 한정은 꺾쇠로 감싸 보이고 싶어서 앰퍼샌드 lt와 gt로 적었어요. 꺾쇠 바로 뒤가 한글이면 브라우저가 태그로 읽지 않고 글자로 보여 주지만, 영어로 시작하면 4파트에서 본 것처럼 태그로 읽혀서 사라져요. 그래서 꺾쇠는 늘 이렇게 바꿔 적어요. 맨 아래는 hr과 저작권 표시예요." + SAVED + MAC)
 
 o = [sec("x-memo")] + head(EB6, "HTML 메모 페이지: 태그를 설명하는 글은 &amp;lt;로 적어요", K6)
 lines, start = body_of(src("x-memo"))
@@ -882,14 +885,14 @@ o = [sec("trouble")] + head("정리", "막히면 화면, 저장한 뒤의 줄, P
 TBL = [("엔터를 쳤는데 줄이 안 바뀌어요", "HTML은 엔터를 한 칸으로 봐요", "<p> 또는 <br>"),
        ("뒤의 글까지 전부 굵어졌어요", "닫는 태그가 빠졌어요", "</strong> 넣기"),
        ("저장해도 줄이 정리되지 않아요", "Prettier가 오류를 찾았어요", "상태 표시줄 Prettier 누르기"),
-       ("Unexpected closing tag ...", "닫는 순서가 엇갈렸어요", "안쪽 태그부터 닫기"),
+       ("Unexpected closing tag ...", "닫는 태그가 빠졌거나 순서가 엇갈렸어요", "안쪽 태그부터 닫기"),
        ("<h1> 이라고 쓴 글이 사라졌어요", "꺾쇠를 태그로 읽었어요", "&lt;h1&gt;"),
        ("&nsbp; 가 그대로 보여요", "엔티티 이름 오타", "&nbsp;")]
 for i, (q, a_, cmd) in enumerate(TBL):
     o.append(f'<div{rise(i + 1)} style="position:absolute;left:96px;top:{200 + i * 118}px;width:1728px;height:118px;display:flex;flex-direction:row;align-items:center;gap:26px;border-bottom:2px solid {LINE}">'
              + '<div style="flex:1;display:flex;flex-direction:column;gap:4px">' + p(f"{'font-family:' + MONO + ';' if q.isascii() else ''}font-size:26px;font-weight:700;color:{RED}", e(q)) + p(f"font-size:26px;color:{INK}", e(a_)) + '</div>'
              + p(f"width:520px;flex:none;font-family:{MONO};font-size:26px;font-weight:700;color:{GR};white-space:pre", '✓ ' + e(cmd)) + '</div>')
-W("trouble", o, "막히면 먼저 화면에서 이상한 곳을 찾고, 저장한 뒤 줄이 정리됐는지 봐요. 줄이 그대로면 Prettier가 이유를 남겼어요. 엔터가 안 먹히면 p나 br을 써요. 뒤의 글까지 바뀌었으면 닫는 태그가 빠졌어요. Unexpected closing tag는 닫는 순서가 엇갈린 거예요. 꺾쇠를 쓴 글이 사라졌으면 앰퍼샌드 lt로 바꿔 적어요. 엔티티가 글자 그대로 보이면 이름 오타예요.", ("trouble", "정리"))
+W("trouble", o, "막히면 먼저 화면에서 이상한 곳을 찾고, 저장한 뒤 줄이 정리됐는지 봐요. 줄이 그대로면 Prettier가 이유를 남겼어요. 엔터가 안 먹히면 p나 br을 써요. 뒤의 글까지 바뀌었으면 닫는 태그가 빠졌어요. Unexpected closing tag는 안쪽 태그를 안 닫았거나 닫는 순서가 엇갈린 거예요. 꺾쇠를 쓴 글이 사라졌으면 앰퍼샌드 lt로 바꿔 적어요. 엔티티가 글자 그대로 보이면 이름 오타예요.", ("trouble", "정리"))
 
 o = [sec("recap")] + head("정리", "글자 태그는 뜻을 보고 골라요", K1)
 REC = [("제목", "<h1> ~ <h6>", "페이지 이름은 h1 하나, 덩어리마다 h2, h3", K2),
@@ -903,8 +906,8 @@ for i, (h_, code, d, c_) in enumerate(REC):
              + num(i + 1, c_, 40) + p(f"width:230px;flex:none;font-size:34px;font-weight:700;color:{INK}", e(h_))
              + p(f"width:620px;flex:none;font-family:{MONO};font-size:28px;font-weight:700;color:{c_};white-space:pre", e(code))
              + p(f"flex:1;font-size:27px;color:{SUB}", e(d)) + '</div>')
-o.append(caption("다음 56: 링크(a href)로 페이지를 잇고 프로필 사진(img)을 넣어요.", 950, 6))
-W("recap", o, "오늘 배운 태그를 다섯 묶음으로 정리해요. 제목은 h1부터 h6까지 차례대로, 문단은 p, 줄만 바꿀 땐 br, 주제가 바뀌면 hr이에요. 중요한 말은 strong, 힘줘 읽는 말은 em이고, span은 이름만 붙이는 상자예요. 남의 말은 blockquote, 친 그대로 보일 글은 pre, 코드 조각은 code예요. 꺾쇠와 앰퍼샌드처럼 태그로 읽히는 글자는 엔티티로 적어요. 다음 56에서는 링크로 페이지를 잇고 프로필 사진을 넣어요.", ("recap", "정리"))
+o.append(caption("다음 3강: 링크(a href)로 페이지를 잇고 프로필 사진(img)을 넣어요.", 950, 6))
+W("recap", o, "오늘 배운 태그를 다섯 묶음으로 정리해요. 제목은 h1부터 h6까지 차례대로, 문단은 p, 줄만 바꿀 땐 br, 주제가 바뀌면 hr이에요. 중요한 말은 strong, 힘줘 읽는 말은 em이고, span은 이름만 붙이는 상자예요. 남의 말은 blockquote, 친 그대로 보일 글은 pre, 코드 조각은 code예요. 꺾쇠와 앰퍼샌드처럼 태그로 읽히는 글자는 엔티티로 적어요. 다음 3강에서는 링크로 페이지를 잇고 프로필 사진을 넣어요.", ("recap", "정리"))
 
 o = [f'<section id="cheatsheet" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">한 장으로 보는 오늘의 태그</h2>']
@@ -946,7 +949,7 @@ for i, (ic, c, h, a, b_) in enumerate(parts_):
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page["setup"]}쪽은 폴더 준비, {page["trouble"]}–{page["cheatsheet"]}쪽은 막힐 때와 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + "\n<aside>" + e("1파트에서 태그 없이 쓴 글이 한 줄로 붙는 걸 보고 태그가 하는 일을 봐요. 2파트는 제목과 문단, 띄어쓰기 규칙과 Prettier, br과 hr이에요. 3파트는 strong, em, span으로 글자에 뜻을 더해요. 4파트는 인용, pre와 code, 꺾쇠와 엔티티예요. 5파트는 자주 하는 실수, 6파트는 프로필 과제와 카페 공지, 메모 페이지예요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-30T10:00:00Z"}, "lists": "css", "title": "HTML 2: 글자 태그", "order": ORDER, "sections": SECTIONS,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-30T10:00:00Z"}, "lists": "css", "title": "텍스트 태그", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

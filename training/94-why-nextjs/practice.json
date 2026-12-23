@@ -32,8 +32,11 @@
     {
      "cmd": "ls ~/my-cafe/src",
      "out": [
+      "App.css",
       "App.tsx",
+      "assets",
       "components",
+      "data",
       "index.css",
       "main.tsx"
      ]
@@ -42,6 +45,7 @@
      "cmd": "ls ~/next-cafe/app",
      "out": [
       "about",
+      "favicon.ico",
       "globals.css",
       "layout.tsx",
       "page.tsx"
@@ -60,13 +64,13 @@
      "out": []
     },
     {
-     "cmd": "curl -s http://localhost:3000 | grep -oE \"아메리카노|라떼|모카|녹차\"",
+     "cmd": "curl -s http://localhost:3000 | grep -oE \"아메리카노|라떼|모카|녹차\" | sort -u",
      "cwd": "~/next-cafe",
      "out": [
-      "아메리카노",
+      "녹차",
       "라떼",
       "모카",
-      "녹차"
+      "아메리카노"
      ]
     }
    ]
@@ -96,7 +100,7 @@
     {
      "cmd": "nvm use 26 && node -v",
      "out": [
-      "Now using node v26.14.0 (npm v11.7.0)",
+      "Now using node v26.14.0 (npm v11.21.3)",
       "v26.14.0"
      ]
     }
@@ -112,15 +116,27 @@
      "cmd": "npm run build",
      "cwd": "~/next-cafe",
      "out": [
+      "> next-cafe@0.1.0 build",
+      "> next build",
+      "",
       "▲ Next.js 16.5.1 (Turbopack)",
-      "✓ Compiled successfully in 2.4s",
-      "✓ Generating static pages using 3 workers (4/4) in 310ms",
+      "- Cache Components enabled",
+      "- Partial Prefetching enabled",
+      "",
+      "  Creating an optimized production build ...",
+      "✓ Compiled successfully in 1307ms",
+      "  Finished TypeScript in 1007ms ...",
+      "✓ Generating static pages using 6 workers (5/5) in 126ms",
       "",
       "Route (app)",
       "┌ ○ /",
       "├ ○ /_not-found",
-      "└ ○ /about"
-     ]
+      "└ ○ /about",
+      "",
+      "",
+      "○  (Static)  prerendered as static content"
+     ],
+     "note": "중간에 지나가는 줄 몇 개는 뺐어요. 초와 workers 숫자는 컴퓨터마다 달라요"
     },
     {
      "cmd": "ls -d .next",
@@ -133,10 +149,14 @@
      "cmd": "npm start",
      "cwd": "~/next-cafe",
      "out": [
+      "> next-cafe@0.1.0 start",
+      "> next start",
+      "",
       "▲ Next.js 16.5.1",
       "- Local:         http://localhost:3000",
-      "✓ Ready in 84ms"
-     ]
+      "✓ Ready in 82ms"
+     ],
+     "note": "Network 줄은 뺐어요. 끄려면 Ctrl+C를 눌러요"
     }
    ]
   }

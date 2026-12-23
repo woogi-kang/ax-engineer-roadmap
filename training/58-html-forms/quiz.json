@@ -5,27 +5,37 @@
       "questions": [
         {
           "id": "w1",
-          "q": "`form`이 필요한 까닭은 무엇인가요?",
+          "q": "프로필 페이지에 폼을 넣으면 무엇을 할 수 있게 되나요?",
           "choices": [
-            "방문자가 적은 값을 다음 페이지로 보내려고요",
-            "글자를 굵게 하려고요",
-            "그림을 넣으려고요"
+            "방문자가 적은 값을 다음 페이지로 보내요",
+            "방문자가 내 HTML 파일을 고쳐요",
+            "방문자가 적은 값이 데이터베이스에 저장돼요"
           ],
           "answer": 0,
-          "explain": "지금까지 만든 페이지는 읽기만 해요. 폼은 방문자가 적은 값을 주소에 붙여 다음 페이지로 보내요.",
-          "page": 5
+          "notes": [
+            "",
+            "내 파일은 그대로예요. 방문자가 적은 값만 따로 보내져요.",
+            "저장은 받는 쪽 서버 프로그램이 해요. 폼은 보내는 일까지만 해요."
+          ],
+          "explain": "폼은 칸에 적은 값을 모아 `action`에 적은 페이지로 보내요. 받은 값을 쓰는 건 서버 프로그램의 일이에요.",
+          "page": 6
         },
         {
           "id": "w2",
-          "q": "칸에 `haneul`을 적고 보내기를 누르면 주소는 어떻게 되나요?",
-          "code": "<form action=\"thanks.html\">\n  <input type=\"text\" name=\"nickname\" />\n  <button>보내기</button>\n</form>",
+          "q": "칸에 `busan`을 적고 보내기를 누르면 주소의 끝부분은 어떻게 되나요?",
+          "code": "<form action=\"result.html\">\n  <input type=\"text\" name=\"city\" />\n  <button>보내기</button>\n</form>",
           "choices": [
-            "`http://127.0.0.1:3000/contact.html?haneul`",
-            "`http://127.0.0.1:3000/thanks.html?nickname=haneul`",
-            "`http://127.0.0.1:3000/thanks.html#nickname`"
+            "`result.html?busan`",
+            "`city.html?result=busan`",
+            "`result.html?city=busan`"
           ],
-          "answer": 1,
-          "explain": "`action`의 페이지로 가고, 뒤에 `?이름=값`이 붙어요. 이름은 칸의 `name`이에요.",
+          "answer": 2,
+          "notes": [
+            "값만 실리지 않아요. 앞에 칸의 `name`이 붙어요.",
+            "가는 곳은 `action`에 적은 페이지예요. `name`은 물음표 뒤에 와요.",
+            ""
+          ],
+          "explain": "`action`의 페이지로 가고, 뒤에 `?이름=값`이 붙어요. 이름은 칸의 `name`인 `city`예요.",
           "page": 7
         }
       ]
@@ -35,38 +45,54 @@
       "questions": [
         {
           "id": "t1",
-          "q": "`name=\"nickname\"` 칸에 `haneul`, `name=\"city\"` 칸에 `seoul`을 적고 보내면 주소 뒤는 어떻게 되나요?",
+          "q": "`name=\"color\"` 칸에 `blue`, `name=\"size\"` 칸에 `95`를 적고 보냈어요. 주소의 물음표 뒤는 무엇인가요?",
           "choices": [
-            "`?nickname=haneul,city=seoul`",
-            "`?nickname=haneul?city=seoul`",
-            "`?nickname=haneul&city=seoul`"
+            "`color=blue,size=95`",
+            "`color=blue&size=95`",
+            "`color=blue?size=95`"
           ],
-          "answer": 2,
-          "explain": "칸이 여럿이면 `&`로 이어요. 15의 딕셔너리처럼 이름과 값의 짝이에요.",
+          "answer": 1,
+          "notes": [
+            "쉼표는 짝을 나누는 글자가 아니에요.",
+            "",
+            "물음표는 맨 앞에 한 번만 나와요."
+          ],
+          "explain": "칸이 여럿이면 이름과 값의 짝을 `&`로 이어요.",
           "page": 9
         },
         {
           "id": "t2",
-          "q": "`password` 칸에 `abc123`을 적고 보내면 주소에는 어떻게 보이나요?",
+          "q": "이 폼으로 비밀번호를 보낸 뒤 옆 사람이 방문 기록을 열었어요. 무엇이 보이나요?",
+          "code": "<form action=\"thanks.html\">\n  <input type=\"password\" name=\"pw\" />\n  <button>보내기</button>\n</form>",
           "choices": [
-            "점으로 가려져요",
-            "`pw=abc123`처럼 그대로 보여요",
-            "아무것도 안 실려요"
+            "비밀번호 자리가 점으로 보여요",
+            "비밀번호 자리가 비어 있어요",
+            "적은 비밀번호가 그대로 보여요"
           ],
-          "answer": 1,
-          "explain": "화면에서만 점으로 가려요. `method`를 안 적으면 get이라 값이 주소에 그대로 실려요.",
+          "answer": 2,
+          "notes": [
+            "점은 칸에 적는 동안 화면에서만 가려 줘요. 주소에는 적은 글자가 실려요.",
+            "`name`이 있는 칸은 값까지 함께 실려요.",
+            ""
+          ],
+          "explain": "`password` 칸도 값은 그대로 보내요. `method`를 안 적으면 get이라 주소와 방문 기록에 남아요.",
           "page": 11
         },
         {
           "id": "t3",
-          "q": "`<input type=\"number\" name=\"qty\" min=\"1\" max=\"10\" />`에 15를 적고 보내면 어떻게 되나요?",
+          "q": "예약 인원 칸이 `<input type=\"number\" name=\"people\" min=\"2\" max=\"6\" />`이에요. 8을 적고 보내면 어떻게 되나요?",
           "choices": [
-            "보내기 전에 막고 말풍선을 띄워요",
-            "`qty=15`로 그냥 보내져요",
-            "`qty=10`으로 바뀌어요"
+            "말풍선이 뜨고 보내지지 않아요",
+            "가장 큰 값인 6으로 바뀌어 보내져요",
+            "8이 그대로 보내져요"
           ],
           "answer": 0,
-          "explain": "`min`, `max`는 고를 수 있는 범위를 정해요. 벗어나면 `값은 10 이하여야 합니다.`처럼 막아요.",
+          "notes": [
+            "",
+            "Chrome이 값을 대신 고치지 않아요. 방문자가 고쳐 적어야 해요.",
+            "보내기 전에 검사해서 막아요."
+          ],
+          "explain": "`min`과 `max`를 벗어나면 `값은 6 이하여야 합니다.`가 뜨고 멈춰요.",
           "page": 13
         }
       ]
@@ -76,39 +102,54 @@
       "questions": [
         {
           "id": "c1",
-          "q": "checkbox 둘의 `name`은 `like`이고 `value`는 `ai`, `web`이에요. 둘 다 골라 보내면 주소는 어떻게 되나요?",
+          "q": "`name`이 `like`인 checkbox 셋의 `value`가 `ai`, `web`, `data`예요. AI와 데이터를 골라 보내면 주소의 물음표 뒤는 무엇인가요?",
           "choices": [
-            "`?like=ai&like=web`",
-            "`?like=ai,web`",
-            "`?like=on`"
+            "`like=ai,data`",
+            "`like=ai&like=data`",
+            "`like=ai&web=&like=data`"
           ],
-          "answer": 0,
-          "explain": "고른 것마다 `value` 한 짝씩 실려요.",
+          "answer": 1,
+          "notes": [
+            "한 짝에 모으지 않아요. 고른 것마다 짝이 하나씩 생겨요.",
+            "",
+            "고르지 않은 칸은 빈 값으로도 실리지 않아요."
+          ],
+          "explain": "고른 checkbox마다 `이름=값` 한 짝이 실려요. 고르지 않은 웹은 주소에 없어요.",
           "page": 17
         },
         {
           "id": "c2",
-          "q": "radio 여러 개 중 하나만 고르게 하려면 무엇을 같게 하나요?",
+          "q": "크기(보통, 크게)와 온도(따뜻하게, 차갑게)를 radio 네 개로 물어요. 네 개의 `name`을 모두 `choice`로 적으면 어떻게 되나요?",
           "choices": [
-            "`id`",
-            "`value`",
-            "`name`"
+            "크기와 온도를 하나씩 고를 수 있어요",
+            "네 개를 모두 고를 수 있어요",
+            "네 개 가운데 하나만 고를 수 있어요"
           ],
           "answer": 2,
-          "explain": "`name`이 같은 radio끼리 하나만 골라져요. `value`는 서로 달라야 어느 것을 골랐는지 알아요.",
+          "notes": [
+            "따로 고르려면 질문마다 `name`이 달라야 해요.",
+            "모두 고르게 되는 건 `name`이 서로 다를 때예요.",
+            ""
+          ],
+          "explain": "`name`이 같은 radio끼리 한 묶음이에요. 크기는 `size`, 온도는 `temp`처럼 질문마다 이름을 나눠요.",
           "page": 18
         },
         {
           "id": "c3",
-          "q": "아래에서 카페라테를 고르고 보내면 주소 뒤는 어떻게 되나요?",
-          "code": "<select name=\"menu\">\n  <option value=\"americano\">아메리카노</option>\n  <option value=\"latte\">카페라테</option>\n</select>",
+          "q": "아래 목록에서 유자차를 골라 보내면 주소의 물음표 뒤는 무엇인가요?",
+          "code": "<select name=\"menu\">\n  <option value=\"americano\">아메리카노</option>\n  <option value=\"tea\">유자차</option>\n</select>",
           "choices": [
-            "`?menu=카페라테`",
-            "`?menu=latte`",
-            "`?menu=option`"
+            "`menu=tea`",
+            "`menu=유자차`",
+            "`유자차=tea`"
           ],
-          "answer": 1,
-          "explain": "`select`는 보이는 글자와 보내는 `value`가 달라요. 고른 `option`의 `value`가 실려요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "유자차는 화면에 보이는 글자예요. `value`를 적어 두면 그 값이 실려요.",
+            "이름 자리에는 `select`의 `name`이 와요."
+          ],
+          "explain": "이름은 `select`의 `name`, 값은 고른 `option`의 `value`예요.",
           "page": 19
         }
       ]
@@ -118,39 +159,55 @@
       "questions": [
         {
           "id": "s1",
-          "q": "보내기를 누르면 브라우저가 하는 일의 순서는 무엇인가요?",
+          "q": "`type=\"email\"` 칸에 `haneul`만 적고 보내기를 눌렀어요. 주소는 어떻게 되나요?",
           "choices": [
-            "검사하고, `name`이 있는 칸을 모으고, `&`로 잇고, `action` 주소로 가요",
-            "`action` 주소로 가고, 값을 모으고, 검사해요",
-            "값을 모으고, 이동하고, 검사해요"
+            "`thanks.html`로 가고 값은 비어요",
+            "`thanks.html?email=haneul`이 돼요",
+            "보내기 전 주소 그대로예요"
           ],
-          "answer": 0,
-          "explain": "검사, 모으기, 잇기, 이동 네 단계예요.",
+          "answer": 2,
+          "notes": [
+            "값을 지우고 보내지 않아요. 검사에 걸리면 이동 자체를 하지 않아요.",
+            "`@`가 없는 값은 검사에서 걸려요.",
+            ""
+          ],
+          "explain": "첫 단계가 검사예요. 걸리면 모으기, 잇기, 이동을 하지 않아서 주소가 그대로예요.",
           "page": 21
         },
         {
           "id": "s2",
-          "q": "`required` 칸을 비워 두고 보내기를 누르면 어떻게 되나요?",
+          "q": "별명 칸에만 `required`가 있어요. 별명은 적고 하고 싶은 말은 비운 채 보내면 어떻게 되나요?",
+          "code": "<form action=\"thanks.html\">\n  <input type=\"text\" name=\"nickname\" required />\n  <textarea name=\"msg\"></textarea>\n  <button>보내기</button>\n</form>",
           "choices": [
-            "빈 값으로 보내져요",
-            "말풍선이 뜨고 보내지지 않아요",
-            "다음 페이지에서 오류가 나요"
+            "하고 싶은 말 칸에 말풍선이 떠요",
+            "`msg=`처럼 빈 값으로 함께 실려요",
+            "주소에 `msg`가 아예 안 실려요"
           ],
           "answer": 1,
-          "explain": "Chrome이 `이 입력란을 작성하세요.` 말풍선을 띄워요. 채워야 보내져요.",
+          "notes": [
+            "말풍선은 `required`가 붙은 칸에만 떠요.",
+            "",
+            "고르지 않은 checkbox는 빠지지만, 글자 칸은 비어 있어도 이름이 실려요."
+          ],
+          "explain": "`required`가 없는 칸은 비워 둬도 보내져요. 주소는 `?nickname=haneul&msg=`가 돼요.",
           "page": 22
         },
         {
           "id": "s3",
-          "q": "`form`에 `method`를 안 적으면 무엇인가요?",
+          "q": "로그인 폼의 비밀번호가 주소창과 방문 기록에 남지 않게 하려면 `form`이나 칸에 무엇을 적나요?",
           "choices": [
-            "post라서 값을 요청 안쪽에 담아요",
-            "get이라서 값이 주소에 실려요",
-            "보내지지 않아요"
+            "`method=\"post\"`",
+            "`method=\"get\"`",
+            "`type=\"password\"`"
           ],
-          "answer": 1,
-          "explain": "안 적으면 get이에요. post는 값을 주소가 아닌 요청 안쪽에 담아 보내요.",
-          "page": 23
+          "answer": 0,
+          "notes": [
+            "",
+            "get은 값을 주소에 실어요. `method`를 안 적었을 때와 같아요.",
+            "화면에서 점으로 가려 줄 뿐이에요. get이면 주소에 그대로 실려요."
+          ],
+          "explain": "post는 값을 주소가 아닌 요청 안쪽에 담아요. 받는 쪽에는 값을 꺼낼 서버 프로그램이 있어야 해요.",
+          "page": 24
         }
       ]
     },
@@ -159,41 +216,57 @@
       "questions": [
         {
           "id": "e1",
-          "q": "radio 두 개를 만들었는데 둘 다 골라져요. 원인은 무엇인가요?",
+          "q": "`이메일` 글자를 눌러도 칸이 골라지지 않아요. 어디를 고치나요?",
+          "code": "<label for=\"mail\">이메일</label>\n<input type=\"email\" id=\"email\" name=\"mail\" />",
           "choices": [
-            "`value`가 같아요",
-            "같은 질문의 radio인데 `name`이 서로 달라요",
-            "`label`이 없어요"
+            "`name`을 `mail`에서 `email`로",
+            "`type`을 `email`에서 `mail`로",
+            "`for`를 `mail`에서 `email`로"
           ],
-          "answer": 1,
-          "explain": "`name`이 같아야 하나만 골라져요.",
-          "page": 26
+          "answer": 2,
+          "notes": [
+            "`name`은 주소에 실리는 이름이에요. 글자와 칸을 잇지 않아요.",
+            "`mail`이라는 `type`은 없어요. 칸 종류만 달라지고 글자는 여전히 이어지지 않아요.",
+            ""
+          ],
+          "explain": "`for`에는 칸의 `id`를 그대로 적어요. 지금은 `mail`을 찾는데 칸의 `id`는 `email`이에요.",
+          "page": 27
         },
         {
           "id": "e2",
-          "q": "칸에 글자를 적고 보냈는데 그 값이 주소에 없어요. 아래 칸에서 빠진 것은 무엇인가요?",
-          "code": "<input type=\"text\" id=\"nickname\" />",
+          "q": "두 칸을 모두 채워 보냈는데 주소가 `thanks.html?city=seoul`이에요. 별명은 왜 없나요?",
+          "code": "<p>별명 <input type=\"text\" id=\"nickname\" /></p>\n<p>사는 곳 <input type=\"text\" name=\"city\" /></p>",
           "choices": [
-            "`name`",
-            "`type`",
-            "`value`"
+            "칸에 `value`를 안 적었어요",
+            "칸에 `name`을 안 적었어요",
+            "칸을 `label`로 안 감쌌어요"
           ],
-          "answer": 0,
-          "explain": "`name`이 있는 칸만 주소에 실려요. 오류 메시지가 없어서 주소를 보고 찾아요.",
+          "answer": 1,
+          "notes": [
+            "글자 칸은 방문자가 적은 글자가 값이 돼요. `value`는 처음에 넣어 둘 글자예요.",
+            "",
+            "`label`은 글자와 칸을 이을 뿐, 보내는 값과는 관계없어요."
+          ],
+          "explain": "브라우저는 `name`이 있는 칸만 모아요. 화면에는 표시가 없어서 보낸 뒤 주소를 보고 찾아요.",
           "page": 28
         },
         {
           "id": "e3",
-          "q": "`button`을 아래처럼 `</form>` 뒤에 썼어요. 누르면 어떻게 되나요?",
-          "code": "<form action=\"thanks.html\">\n  <input type=\"text\" name=\"nickname\" />\n</form>\n<button>보내기</button>",
+          "q": "관심사 checkbox를 고르고 보냈더니 주소에 `like=on`이 실렸어요. 무엇을 더 적나요?",
+          "code": "<label><input type=\"checkbox\" name=\"like\" /> AI</label>",
           "choices": [
-            "아무 일도 없고 주소가 그대로예요",
-            "값이 보내져요",
-            "오류 메시지가 떠요"
+            "`value=\"ai\"`",
+            "`checked`",
+            "`id=\"like-ai\"`"
           ],
           "answer": 0,
-          "explain": "`form` 안에 있는 `button`만 보내기가 돼요. `</form>` 앞으로 옮겨요.",
-          "page": 30
+          "notes": [
+            "",
+            "`checked`는 처음부터 골라 둘 뿐이에요. 값은 그대로 `on`이에요.",
+            "`id`는 `label`과 짝을 지을 때 써요. 주소에는 실리지 않아요."
+          ],
+          "explain": "`value`가 없으면 골랐다는 뜻의 `on`만 실려요. 무엇을 골랐는지 알려면 칸마다 `value`를 적어요.",
+          "page": 29
         }
       ]
     },
@@ -202,40 +275,56 @@
       "questions": [
         {
           "id": "x1",
-          "q": "`textarea`에 적은 글의 띄어쓰기는 주소에서 무엇으로 바뀌나요?",
+          "q": "보낸 주소에 `msg=tea+please`가 보여요. 방문자가 적은 글은 무엇인가요?",
           "choices": [
-            "`+`",
-            "`&`",
-            "그대로 띄어 써요"
+            "`tea please`",
+            "`tea+please`",
+            "`teaplease`"
           ],
           "answer": 0,
-          "explain": "띄어쓰기는 `+`, 줄바꿈은 `%0D%0A`, 한글은 `%`로 바뀌어 실려요. 주소창은 읽기 좋게 한글로 보여 줘요.",
+          "notes": [
+            "",
+            "더하기를 적었다면 주소에는 `%2B`로 실려요.",
+            "붙여 적었다면 사이에 아무 글자도 없어요."
+          ],
+          "explain": "주소에서는 띄어쓰기가 `+`로 바뀌어 실려요.",
           "page": 31
         },
         {
           "id": "x2",
-          "q": "카페 주문서 `day` 칸에 `required`가 있어요. 날짜를 비우고 주문하면 어떻게 되나요?",
+          "q": "주문서에서 추가 칸의 샷과 시럽을 하나도 고르지 않고 주문했어요. 주소에서 `add`는 어떻게 되나요?",
           "choices": [
-            "오늘 날짜가 들어가요",
-            "`day=`로 보내져요",
-            "말풍선이 뜨고 막혀요"
+            "`add=`로 실려요",
+            "아예 실리지 않아요",
+            "`add=off`로 실려요"
           ],
-          "answer": 2,
-          "explain": "`required`가 있으면 비어 있을 때 보내지 않아요.",
-          "page": 32
+          "answer": 1,
+          "notes": [
+            "빈 값으로 실리는 건 비워 둔 글자 칸이에요.",
+            "",
+            "고르지 않았다는 표시를 따로 보내지 않아요."
+          ],
+          "explain": "checkbox는 고른 것만 실려요. 받는 쪽에서는 `add`가 없으면 추가가 없는 주문으로 읽어요.",
+          "page": 33
         },
         {
           "id": "x3",
-          "q": "주문 주소가 아래와 같아요. `size`의 값은 무엇인가요?",
-          "code": "thanks.html?menu=latte&size=large&add=shot&qty=2&day=2026-12-05",
+          "q": "주문 주소의 `qty=2`를 서버 프로그램이 딕셔너리로 읽었어요. 이 코드는 무엇을 찍나요?",
+          "code": "order = {\"menu\": \"latte\", \"qty\": \"2\"}\nprint(order[\"qty\"] * 2)",
           "choices": [
-            "`latte`",
-            "`large`",
-            "`shot`"
+            "`4`",
+            "`2`",
+            "`22`"
           ],
-          "answer": 1,
-          "explain": "서버 프로그램은 주소를 이름과 값 두 칸으로 읽어요. `size=large`니까 값은 `large`예요.",
-          "page": 33
+          "answer": 2,
+          "notes": [
+            "숫자 2였다면 4가 나와요. 주소에서 온 값은 모두 글자예요.",
+            "글자에 `* 2`를 하면 한 번이 아니라 두 번 이어져요.",
+            ""
+          ],
+          "explain": "글자 `\"2\"`를 두 번 이어 붙여 `22`가 돼요. 계산하려면 먼저 `int()`로 숫자로 바꿔요.",
+          "page": 33,
+          "verify": "py"
         }
       ]
     }

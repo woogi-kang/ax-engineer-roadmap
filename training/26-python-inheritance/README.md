@@ -1,12 +1,12 @@
-# 26 · 클래스 3 (상속과 클래스 변수)
+# 파이썬 프로그래밍 15강 · 상속과 클래스 변수
 
-> 클래스 세 번째 챕터예요. 붕어빵마다 따로 들지 않고 틀에 새겨서 모두 같이 쓰는 값(클래스 변수)과, 동물(`Animal`) 클래스를 물려받아 개(`Dog`)와 고양이(`Cat`) 클래스를 만드는 상속을 배워요. 같은 코드를 복사하지 않고 다른 점만 적는 방법이에요. 클래스 변수는 24의 `Bread` 틀로, 상속은 `Animal`, `Dog`, `Cat`으로 봐요.
+> 클래스 세 번째 챕터예요. 붕어빵마다 따로 들지 않고 틀에 새겨서 모두 같이 쓰는 값(클래스 변수)과, 동물(`Animal`) 클래스를 물려받아 개(`Dog`)와 고양이(`Cat`) 클래스를 만드는 상속을 배워요. 같은 코드를 복사하지 않고 다른 점만 적는 방법이에요. 클래스 변수는 13강의 `Bread` 틀로, 상속은 `Animal`, `Dog`, `Cat`으로 봐요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/26-python-inheritance/python-inheritance-slides.html) · [PDF 받기](https://axroadmap.com/decks/26-python-inheritance/python-inheritance-slides.pdf) | [25 · 클래스 2 (`__str__`과 `__repr__`)](../25-python-str-repr) | [27 · 클래스 4 (캡슐화)](../27-python-encapsulation) |
+| [브라우저로 열기](https://axroadmap.com/decks/26-python-inheritance/python-inheritance-slides.html) · [PDF 받기](https://axroadmap.com/decks/26-python-inheritance/python-inheritance-slides.pdf) | [파이썬 프로그래밍 14강 · 객체를 글자로 보여 주기 (__str__, __repr__)](../25-python-str-repr) | [파이썬 프로그래밍 16강 · 캡슐화와 property](../27-python-encapsulation) |
 
 <!-- /curriculum:top -->
 
@@ -25,10 +25,10 @@
 
 | 할 일 | 챕터 |
 | --- | :---: |
-| `class`, `__init__`, `self`, 메서드 | 24 |
-| `__str__`, `__repr__` | 25 |
-| 기본값, 지역 변수와 전역 변수 | 20 |
-| `for`, 컴프리헨션 | 13, 23 |
+| `class`, `__init__`, `self`, 메서드 | 13강 |
+| `__str__`, `__repr__` | 14강 |
+| 기본값, 지역 변수와 전역 변수 | 9강 |
+| `for`, 컴프리헨션 | 2, 12강 |
 
 ## 구성
 
@@ -148,7 +148,43 @@ print(isinstance(a, Dog))
 # False
 ```
 
-### 4. 실습: 도장 카드와 VIP 카드
+### 4. 부모만 고치고 다시 실행하기
+
+`eat`는 `Animal`에만 적었으니 고칠 곳도 한 곳이에요. 노트북에서 정말 그런지 셀 세 개로 나눠 적고 차례로 실행해 봐요.
+
+```python
+class Animal:
+    def __init__(self, name):
+        self.name = name
+
+    def eat(self):
+        print(f"{self.name}가 밥을 먹어요")
+```
+
+```python
+class Dog(Animal):
+    pass
+
+d = Dog("초코")
+```
+
+```python
+d.eat()
+# 초코가 밥을 먹어요
+```
+
+첫 셀의 `밥을`을 `사료를`로 고쳐요. 첫 셀과 셋째 셀만 다시 실행하면 무엇이 찍힐지 먼저 적어 보고 실행해요.
+
+<details>
+<summary>결과와 까닭 보기</summary>
+
+`초코가 밥을 먹어요`가 그대로 나와요. 첫 셀을 다시 실행하면 새 `Animal`이 만들어져요. 하지만 `Dog`는 고치기 전의 `Animal`을 물려받은 채로 남아 있어요. 둘째 셀과 셋째 셀까지 차례로 다시 실행하면 `초코가 사료를 먹어요`로 바뀌어요.
+
+</details>
+
+부모를 고쳤으면 고친 셀부터 아래로 차례로 실행해요.
+
+### 5. 실습: 도장 카드와 VIP 카드
 
 ```python
 class Card:
@@ -182,7 +218,7 @@ print(lee)
 # [우리 카페] lee: 도장 4개, 6개 남음
 ```
 
-### 5. 실습: 붕어빵과 미니 붕어빵 메뉴판
+### 6. 실습: 붕어빵과 미니 붕어빵 메뉴판
 
 ```python
 class Bread:
@@ -241,7 +277,9 @@ print([m.flavor for m in menu if isinstance(m, MiniBread)])
 | `NameError: name 'Anmal' is not defined` | 괄호 안 부모 이름 오타이거나 부모 셀을 아직 안 실행했어요 | 이름을 고치고 부모 셀을 먼저 실행해요 |
 | 한 붕어빵만 값이 달라요 | `a.shop =`으로 바꿔서 `a`에만 새 칸이 생겼어요 | `Bread.shop =` |
 | 개수가 0에서 안 늘어요 | `self.count = self.count + 1`로 셌어요 | `Bread.count = Bread.count + 1` |
+| 개수가 실행할 때마다 4, 8, 12로 늘어요 | 메뉴판 셀만 다시 실행해서 틀에 남은 `count`에 이어서 더했어요 | 클래스 셀부터 다시 실행해요 |
 | 부모를 고쳤는데 자식은 그대로예요 | 자식이 같은 이름으로 덮어썼어요 | 자식에서 `super().메서드()`로 불러요 |
+| 부모 셀을 고쳐 실행했는데 그대로예요 | 부모 셀만 다시 실행해서 자식은 고치기 전 부모를 물려받고 있어요 | 자식 셀과 객체를 만드는 셀도 차례로 다시 실행해요 |
 
 헷갈리면 "자식 클래스에서 먼저 찾고, 없으면 부모 클래스" 순서로 따라가 봐요.
 
@@ -279,7 +317,7 @@ node ../tools/export.js slides python-inheritance-slides.pdf
 
 눌러 보기 장은 장 안의 `<script type="text/slide-js">`를 `build_player.js`가 실행해서 움직여요. 그래서 버튼은 배포용 HTML에서만 눌러지고, PDF에는 처음 화면이 들어가요. 눌러 보기에 나오는 출력도 `tools/run_nb.py`로 실제로 실행한 결과예요.
 
-범위: 클래스 변수, 상속, `super()`, 덮어쓰기, `isinstance`를 처음 다뤄요. 다중 상속, `classmethod`, `staticmethod`, 추상 클래스는 다루지 않아요. `_`로 숨기기와 `@property`는 27에서 다뤄요.
+범위: 클래스 변수, 상속, `super()`, 덮어쓰기, `isinstance`를 처음 다뤄요. 다중 상속, `classmethod`, `staticmethod`, 추상 클래스는 다루지 않아요. `_`로 숨기기와 `@property`는 16강에서 다뤄요.
 
 </details>
 
@@ -287,6 +325,6 @@ node ../tools/export.js slides python-inheritance-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 25 · 클래스 2 (`__str__`과 `__repr__`)](../25-python-str-repr) · [커리큘럼](../README.md) · [다음: 27 · 클래스 4 (캡슐화) →](../27-python-encapsulation)
+[← 이전: 파이썬 프로그래밍 14강 · 객체를 글자로 보여 주기 (__str__, __repr__)](../25-python-str-repr) · [커리큘럼](../README.md) · [다음: 파이썬 프로그래밍 16강 · 캡슐화와 property →](../27-python-encapsulation)
 
 <!-- /curriculum:nav -->

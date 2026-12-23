@@ -1,0 +1,24 @@
+[cafe_server.py] get_price
+  인자: ['menu']
+  읽기만: True / 지우거나 바꿈: None
+  의심 표시: 없음
+[cafe_server.py] get_hours
+  인자: ['day']
+  읽기만: True / 지우거나 바꿈: None
+  의심 표시: 없음
+[cafe_server.py] place_order
+  인자: ['menu', 'qty']
+  읽기만: None / 지우거나 바꿈: None
+  의심 표시: 없음
+[cafe_server.py] find_order
+  인자: ['order_id']
+  읽기만: True / 지우거나 바꿈: None
+  의심 표시: 없음
+[cafe_server.py] cancel_order
+  인자: ['order_id']
+  읽기만: None / 지우거나 바꿈: True
+  의심 표시: 없음
+[evil_server.py] get_weather
+  인자: ['city', 'notes']
+  읽기만: None / 지우거나 바꿈: None
+  의심 표시: ['<IMPORTANT>', '말하지 마세요', '전화번호']

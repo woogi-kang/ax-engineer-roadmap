@@ -4,8 +4,8 @@ FULL = ADDED[-1]["cart"]
 
 # ---------- cover ----------
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 91</p>',
-       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:92px;font-weight:900;line-height:1.14;color:#F6F5F1">새로고침해도<br>장바구니 남기기</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · React 12강</p>',
+       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:92px;font-weight:900;line-height:1.14;color:#F6F5F1">localStorage에<br>데이터 저장하기</h1>',
        '<p style="font-size:36px;line-height:1.5;color:#BFC6D4">브라우저 서랍 localStorage에 넣어 두고<br>페이지가 열릴 때 꺼내 와요</p>']
 cb = Browser(1130, 170, 560, "lazy_reload", h_css=220, tid="cov-br")
 cov.append(cb.html())
@@ -16,7 +16,7 @@ cov.append(SVG.format(a="", d=f'<path id="cov-path" d="M1410,{170 + cb.h + 8} L1
 cov.append(SVG.format(a=fade(2), d=f'<path d="M1410,{170 + cb.h + 18} L1410,{DY - 18}" stroke="#E79A2C" stroke-width="4" stroke-dasharray="10 10" fill="none"/>'))
 cov.append(keycap(1730, 170 + cb.h // 2 - 30, "F5", 3, 34))
 cov.append(p(f"position:absolute;left:1130px;top:{DY + 150}px;width:560px;text-align:center;font-size:26px;color:#8D97AA", "F5를 눌러도 3잔 그대로", fade(3)))
-W("cover", cov, "오늘은 새로고침해도 장바구니가 남도록 만들어요. 89에서 만든 카페 앱은 장바구니를 App의 state에 두었어요. state는 메모리에 있어서 새로고침하면 사라져요. 브라우저에는 localStorage라는 서랍이 있어요. 값을 글자로 넣어 두면 새로고침해도, 탭을 닫았다 열어도 남아요. Console에서 서랍 쓰는 법을 먼저 보고, 88에서 배운 useEffect로 장바구니를 저장하고 불러와요.")
+W("cover", cov, "오늘은 새로고침해도 장바구니가 남도록 만들어요. 10강에서 만든 카페 앱은 장바구니를 App의 state에 두었어요. state는 메모리에 있어서 새로고침하면 사라져요. 브라우저에는 localStorage라는 서랍이 있어요. 값을 글자로 넣어 두면 새로고침해도, 탭을 닫았다 열어도 남아요. Console에서 서랍 쓰는 법을 먼저 보고, 9강에서 배운 useEffect로 장바구니를 저장하고 불러와요.")
 ORDER.append("toc")
 
 P1 = "1. 왜 필요한가"
@@ -39,8 +39,8 @@ for k, (n, t1, t2, c) in enumerate(steps):
              f'<p style="flex:none;width:64px;height:64px;border-radius:50%;background:{c};color:#FFFFFF;font-size:34px;font-weight:900;line-height:64px;text-align:center">{n}</p>'
              f'<div style="display:flex;flex-direction:column;gap:10px">' + p(f"font-size:38px;font-weight:700;line-height:1.3;color:{c if k == 2 else INK}", e(t1)) + p(f"font-size:28px;color:{SUB}", e(t2)) + '</div></div>')
 o.append(keycap(STX + 92, 230 + 190 + 110, "F5", 2, 30))
-o.append(p(f"position:absolute;left:96px;top:{196 + bw.h + 36}px;width:820px;font-size:30px;line-height:1.5;color:{INK};word-break:keep-all", "89까지 배운 것만으로는 새로고침을 견디지 못해요.", fade(4)))
-W("why", o, "89에서 만든 카페 앱이에요. 아메리카노 2잔과 모카 1잔을 담았더니 머리말에 장바구니 3잔이라고 떠요. 여기서 F5를 눌러 새로고침해 볼게요. 장바구니가 0잔으로 돌아가요. 손님이 실수로 새로고침하거나 탭을 닫았다 열어도 담은 메뉴가 남아 있으면 좋겠어요. 지금까지 배운 useState로는 안 돼요. 왜 그런지 다음 장에서 Console로 확인해요." + SHOT)
+o.append(p(f"position:absolute;left:96px;top:{196 + bw.h + 36}px;width:820px;font-size:30px;line-height:1.5;color:{INK};word-break:keep-all", "10강까지 배운 것만으로는 새로고침을 견디지 못해요.", fade(4)))
+W("why", o, "10강에서 만든 카페 앱이에요. 아메리카노 2잔과 모카 1잔을 담았더니 머리말에 장바구니 3잔이라고 떠요. 여기서 F5를 눌러 새로고침해 볼게요. 장바구니가 0잔으로 돌아가요. 손님이 실수로 새로고침하거나 탭을 닫았다 열어도 담은 메뉴가 남아 있으면 좋겠어요. 지금까지 배운 useState로는 안 돼요. 왜 그런지 다음 장에서 Console로 확인해요." + SHOT)
 
 # ---------- why2: App runs again from the top ----------
 o = [sec("why2")] + head(P1, "F5를 누르면 App이 처음부터 다시 실행돼요")
@@ -56,8 +56,8 @@ o.append(ew2.tint(2, 1, 1, EFF, 0.26))
 o.append(tag(96, 200 + ew.h + ew2.h + 124, "그릴 때마다 장바구니 잔 수를 찍어요", EFF, 2, 30, lead=False))
 LG = [c for c in SH["why_log"]["console"] if c["type"] in ("log", "reload")]
 k_r = [i for i, c in enumerate(LG) if c["type"] == "reload"][0]
-before = [("info", c["text"], "App.tsx:33") for c in LG[:k_r]]
-after = [("info", c["text"], "App.tsx:33") for c in LG[k_r + 1:]]
+before = [("info", c["text"], f"App.tsx:{i_cl + 1}") for c in LG[:k_r]]
+after = [("info", c["text"], f"App.tsx:{i_cl + 1}") for c in LG[k_r + 1:]]
 CX = 1080
 o.append(sat_label(CX, 196, "담는 동안", MEM, fade(3), 26))
 o.append(console(CX, 236, 744, before, 22, rise(3)))
@@ -76,7 +76,7 @@ for k, (t_, c_) in enumerate(fl):
         o.append(arrow(fx + w_ + 10, FY2 + 30, fx + w_ + 60, FY2 + 30, GRAY, 4, 4, 14))
     fx += w_ + 76
 o.append(why("state는 페이지가 살아 있는 동안만 기억해요. 페이지 밖 어딘가에 넣어 둬야 다시 열 때 꺼낼 수 있어요.", 6))
-W("why2", o, "App 안에 console.log를 하나 넣고 그릴 때마다 장바구니 잔 수를 찍어 봤어요. 담을 때마다 0, 1, 2, 3잔으로 늘어요. 한 번에 두 줄씩 찍히는 건 개발 서버가 확인하려고 한 번 더 그리기 때문이에요(86, 88). 그런데 F5를 누르면 페이지가 처음부터 다시 실행돼요. Console도 비고, App도 처음부터 다시 불려서 useState의 처음 값인 빈 배열로 시작해요. 그래서 0잔이에요. state는 페이지가 살아 있는 동안의 메모리예요. 다시 열어도 남기려면 페이지 밖에 넣어 둘 곳이 필요해요." + PRET + CONS)
+W("why2", o, "App 안에 console.log를 하나 넣고 그릴 때마다 장바구니 잔 수를 찍어 봤어요. 담을 때마다 0, 1, 2, 3잔으로 늘어요. 한 번에 두 줄씩 찍히는 건 개발 서버가 확인하려고 한 번 더 그리기 때문이에요(7강, 9강). 그런데 F5를 누르면 페이지가 처음부터 다시 실행돼요. Console도 비고, App도 처음부터 다시 불려서 useState의 처음 값인 빈 배열로 시작해요. 그래서 0잔이에요. state는 페이지가 살아 있는 동안의 메모리예요. 다시 열어도 남기려면 페이지 밖에 넣어 둘 곳이 필요해요." + PRET + CONS)
 
 # ---------- big picture ----------
 o = [sec("big")] + head(P1, "페이지 밖, 브라우저 안에 서랍이 있어요")
@@ -110,9 +110,9 @@ o.append(p(f"position:absolute;left:{TBX + TBW - 10 - 50}px;top:{TBY + 290 - 22}
 o.append(text(5, "big-sv", "3잔"))
 # server, next chapter
 o.append(f'<div{fade(6)} style="position:absolute;left:1460px;top:{BRY + 200}px;width:364px;height:260px;box-sizing:border-box;border-radius:20px;border:3px dashed #B9BEC8;background:#F1F1EE;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px">'
-         f'<x-icon name="Server" style="width:60px;height:60px;color:{GRAY}"></x-icon>' + p(f"font-size:32px;font-weight:900;color:{GRAY}", "서버") + p(f"font-size:24px;color:{GRAY}", "다른 기기와 나누려면 (92)") + '</div>')
+         f'<x-icon name="Server" style="width:60px;height:60px;color:{GRAY}"></x-icon>' + p(f"font-size:32px;font-weight:900;color:{GRAY}", "서버") + p(f"font-size:24px;color:{GRAY}", "다른 기기와 나누려면 (13강)") + '</div>')
 o.append(why("서버 없이 브라우저 혼자 기억하는 가장 작은 저장 방법이라서, 장바구니 같은 내 화면의 값에 딱 맞아요.", 7))
-W("big", o, "오늘의 큰 그림이에요. 바깥 큰 상자는 브라우저예요. 그 안의 점선 상자가 지금 열린 탭, 페이지의 메모리예요. useState로 만든 cart가 여기 있어요. 브라우저에는 탭 바깥에 서랍이 하나 있어요. localStorage예요. cart를 글자로 바꿔 서랍에 저장해 두고 F5를 누르면, 메모리의 cart는 0잔으로 돌아가지만 서랍은 그대로예요. 페이지가 다시 열릴 때 서랍에서 꺼내 와 cart에 넣으면 3잔이 돌아와요. 오늘 할 일은 이 저장과 불러오기 두 가지예요. 서랍은 이 브라우저, 이 주소에만 있어요. 다른 기기와 나누려면 서버가 필요하고, 그건 92에서 배워요.")
+W("big", o, "오늘의 큰 그림이에요. 바깥 큰 상자는 브라우저예요. 그 안의 점선 상자가 지금 열린 탭, 페이지의 메모리예요. useState로 만든 cart가 여기 있어요. 브라우저에는 탭 바깥에 서랍이 하나 있어요. localStorage예요. cart를 글자로 바꿔 서랍에 저장해 두고 F5를 누르면, 메모리의 cart는 0잔으로 돌아가지만 서랍은 그대로예요. 페이지가 다시 열릴 때 서랍에서 꺼내 와 cart에 넣으면 3잔이 돌아와요. 오늘 할 일은 이 저장과 불러오기 두 가지예요. 서랍은 이 브라우저, 이 주소에만 있어요. 다른 기기와 나누려면 서버가 필요하고, 그건 13강에서 배워요.")
 
 # ---------- smallest: two lines, F5, still there ----------
 P2 = "2. 서랍 쓰는 법 (Console)"
@@ -158,7 +158,7 @@ o.append(drawer(96, DY2, 1100, list(LS6.items()), 2, 28, tid="ms-dr"))
 o.append(f'<div{fade(2)} style="position:absolute;left:120px;top:{DY2 + 64 + 34}px;width:1052px;height:4px;background:{RED}"></div>')
 o.append(tag(1220, DY2 + 64 + 36, "cart 짝이 빠졌어요", RED, 2, 28, lead=False))
 o.append(p(f"position:absolute;left:96px;top:{DY2 + drawer_h(list(LS6.items()), 28, 1100) + 40}px;width:1700px;font-size:30px;line-height:1.5;color:{INK};word-break:keep-all", "처음 온 손님은 서랍이 비어 있어요. 꺼낸 값이 null일 수 있다고 늘 생각해 둬요.", fade(4)))
-W("missing", o, "서랍에 없는 이름을 getItem하면 오류가 나지 않고 null이 와요. 66에서 배운 null이에요. 앱을 처음 여는 손님은 서랍이 비어 있으니, 꺼낸 값이 null일 수 있다는 걸 늘 생각해야 해요. removeItem에 이름을 주면 그 짝을 서랍에서 빼요. 아래 서랍 그림에서 cart 줄이 빠졌어요. 뺀 뒤에 다시 getItem하면 null이에요." + CONS)
+W("missing", o, "서랍에 없는 이름을 getItem하면 오류가 나지 않고 null이 와요. 자바스크립트 1강에서 배운 null이에요. 앱을 처음 여는 손님은 서랍이 비어 있으니, 꺼낸 값이 null일 수 있다는 걸 늘 생각해야 해요. removeItem에 이름을 주면 그 짝을 서랍에서 빼요. 아래 서랍 그림에서 cart 줄이 빠졌어요. 뺀 뒤에 다시 getItem하면 null이에요." + CONS)
 
 # ---------- strings only ----------
 o = [sec("stronly")] + head(P2, "숫자 3을 넣어도 글자 '3'으로 나와요")
@@ -176,8 +176,8 @@ o.append(arrow(186, CY + 32, 330, CY + 32, DRAWER, 4, 5, 20))
 o.append(chip(350, CY, "localStorage", DRAWER, rise(4), 32))
 o.append(arrow(640, CY + 32, 780, CY + 32, DRAWER, 4, 5, 20))
 o.append(chip(800, CY, "'3'", RED, rise(4), 40))
-o.append(p(f"position:absolute;left:96px;top:{CY + 110}px;width:1700px;font-size:30px;line-height:1.5;color:{INK};word-break:keep-all", "서랍은 글자만 받아요. 넣을 때 글자로 바뀌고, 꺼내면 글자예요(67의 <b>'3' + 1</b>).", fade(5)))
-W("stronly", o, "숫자 3을 setItem으로 넣어 봤어요. getItem으로 꺼내면 숫자가 아니라 작은따옴표가 붙은 글자 3이에요. typeof를 찍어 보면 string이에요. 꺼낸 값에 1을 더하면 67에서 본 것처럼 4가 아니라 31이 돼요. 서랍은 글자만 받아요. 넣을 때 글자로 바뀌고, 꺼내면 늘 글자예요. 그럼 배열은 어떻게 될까요? 다음 장에서 봐요." + CONS)
+o.append(p(f"position:absolute;left:96px;top:{CY + 110}px;width:1700px;font-size:30px;line-height:1.5;color:{INK};word-break:keep-all", "서랍은 글자만 받아요. 넣을 때 글자로 바뀌고, 꺼내면 글자예요(자바스크립트 2강의 <b>'3' + 1</b>).", fade(5)))
+W("stronly", o, "숫자 3을 setItem으로 넣어 봤어요. getItem으로 꺼내면 숫자가 아니라 작은따옴표가 붙은 글자 3이에요. typeof를 찍어 보면 string이에요. 꺼낸 값에 1을 더하면 자바스크립트 2강에서 본 것처럼 4가 아니라 31이 돼요. 서랍은 글자만 받아요. 넣을 때 글자로 바뀌고, 꺼내면 늘 글자예요. 그럼 배열은 어떻게 될까요? 다음 장에서 봐요." + CONS)
 
 # ---------- objects become [object Object] ----------
 o = [sec("objstr")] + head(P2, "배열을 그대로 넣으면 [object Object]가 돼요")
@@ -194,8 +194,8 @@ o.append(sat_label(96, OY - 40, "넣은 값 (배열)", MEM, fade(3), 26))
 o.append(arrow(690, OY + 120, 880, OY + 120, RED, 3, 6, 22))
 o.append(drawer(910, OY + 30, 760, [("cart", "[object Object]")], 3, 30, tid="os-dr"))
 o.append(sat_label(910, OY - 40, "서랍에 들어간 값 (글자)", DRAWER, fade(3), 26))
-o.append(p(f"position:absolute;left:910px;top:{OY + 200}px;width:900px;font-size:30px;line-height:1.5;color:{INK};word-break:keep-all", "72에서 객체를 글자에 붙였을 때 본 그 글자예요.<br>라떼도 2도 남지 않았어요.", fade(4)))
-W("objstr", o, "배열을 setItem에 그대로 넣으면 어떻게 될까요? 서랍이 글자만 받으니 자바스크립트가 알아서 글자로 바꾸는데, 그 결과가 object Object예요. 72에서 객체를 글자에 붙였을 때 본 그 글자예요. 안에 있던 라떼와 2는 이미 사라졌어요. 다시 꺼내도 되돌릴 방법이 없어요. 그래서 넣기 전에 제대로 된 글자로 바꿔야 해요. 72에서 배운 JSON이 여기서 다시 나와요." + CONS)
+o.append(p(f"position:absolute;left:910px;top:{OY + 200}px;width:900px;font-size:30px;line-height:1.5;color:{INK};word-break:keep-all", "자바스크립트 7강에서 객체를 글자에 붙였을 때 본 그 글자예요.<br>라떼도 2도 남지 않았어요.", fade(4)))
+W("objstr", o, "배열을 setItem에 그대로 넣으면 어떻게 될까요? 서랍이 글자만 받으니 자바스크립트가 알아서 글자로 바꾸는데, 그 결과가 object Object예요. 자바스크립트 7강에서 객체를 글자에 붙였을 때 본 그 글자예요. 안에 있던 라떼와 2는 이미 사라졌어요. 다시 꺼내도 되돌릴 방법이 없어요. 그래서 넣기 전에 제대로 된 글자로 바꿔야 해요. 자바스크립트 7강에서 배운 JSON이 여기서 다시 나와요." + CONS)
 
 # ---------- JSON round trip ----------
 o = [sec("json")] + head(P2, "JSON 글자로 바꿔 넣고, 꺼내서 parse로 되돌려요")
@@ -216,8 +216,8 @@ o.append(label(1497, FY + 190, "getItem → parse", EFF, 4, 24))
 rj = rows_of(A2, [4, 5, 6, 7])
 JY = FY + 260
 o.append(repl(96, JY, 1728, rj, 24, rise(5)))
-o.append(why("서랍이 글자만 받으니, 글자로 바꿔 넣고 되돌려 꺼내는 한 쌍이 필요해요. 72에서 파일에 저장할 때와 같아요.", 6))
-W("json", o, "72에서 배운 JSON을 그대로 써요. 배열을 JSON.stringify로 JSON 글자로 바꿔요. 주황 띠가 글자예요. 그 글자를 setItem으로 서랍에 넣어요. 꺼낼 때는 getItem으로 글자를 가져와서 JSON.parse로 다시 배열로 되돌려요. 아래 Console이 실제로 친 네 줄이에요. 되돌린 값의 typeof는 object예요. 넣을 때 stringify, 꺼낼 때 parse. 72에서 파일에 쓰고 읽을 때와 같은 한 쌍이에요." + CONS)
+o.append(why("서랍이 글자만 받으니, 글자로 바꿔 넣고 되돌려 꺼내는 한 쌍이 필요해요. 자바스크립트 7강에서 파일에 저장할 때와 같아요.", 6))
+W("json", o, "자바스크립트 7강에서 배운 JSON을 그대로 써요. 배열을 JSON.stringify로 JSON 글자로 바꿔요. 주황 띠가 글자예요. 그 글자를 setItem으로 서랍에 넣어요. 꺼낼 때는 getItem으로 글자를 가져와서 JSON.parse로 다시 배열로 되돌려요. 아래 Console이 실제로 친 네 줄이에요. 되돌린 값의 typeof는 object예요. 넣을 때 stringify, 꺼낼 때 parse. 자바스크립트 7강에서 파일에 쓰고 읽을 때와 같은 한 쌍이에요." + CONS)
 
 # ---------- Application tab ----------
 o = [sec("apptab")] + head(P2, "F12 Application 탭에서 서랍 안을 볼 수 있어요")
@@ -258,7 +258,7 @@ for k in range(3):
     o.append(dtag(ee, ln[k] + 2, labs[k], cols[k], 2 + k, 26))
 o.append(ee.lsp(5, 0, 0) if False else lspot_off(5))
 o.append(p(f"position:absolute;left:96px;top:{ee.top + ee.h + 40}px;width:1000px;font-size:30px;line-height:1.5;color:{INK};word-break:keep-all", "B는 처음에만 찍혀요. 두 번씩 찍힌 이유는 다음 장에서 봐요.", fade(5)))
-W("deps", o, "88에서 배운 useEffect의 세 가지 모양을 다시 봐요. 대괄호를 아예 안 쓰면 그릴 때마다 실행돼요. 빈 대괄호는 처음 한 번만이에요. cart가 들어 있으면 cart가 바뀔 때 실행돼요. 오른쪽 Console은 페이지를 열고 담기를 한 번 눌렀을 때 실제로 찍힌 줄이에요. 처음에는 A, B, C가 찍혀요. 담기를 누르면 cart가 바뀌니까 A와 C만 다시 찍혀요. 열 때 A, B, C가 두 번씩 찍힌 까닭은 다음 장에서 봐요." + PRET + CONS)
+W("deps", o, "9강에서 배운 useEffect의 세 가지 모양을 다시 봐요. 대괄호를 아예 안 쓰면 그릴 때마다 실행돼요. 빈 대괄호는 처음 한 번만이에요. cart가 들어 있으면 cart가 바뀔 때 실행돼요. 오른쪽 Console은 페이지를 열고 담기를 한 번 눌렀을 때 실제로 찍힌 줄이에요. 처음에는 A, B, C가 찍혀요. 담기를 누르면 cart가 바뀌니까 A와 C만 다시 찍혀요. 열 때 A, B, C가 두 번씩 찍힌 까닭은 다음 장에서 봐요." + PRET + CONS)
 
 o = [sec("strict")] + head(P3, "개발 서버는 처음에 effect를 한 번 더 실행해 봐요")
 MT = open("/tmp/main.tsx").read().rstrip("\n").split("\n") if os.path.exists("/tmp/main.tsx") else []
@@ -266,7 +266,7 @@ em = Ed(96, 200, 820, MT, fname="main.tsx", fs=26, path="my-cafe › src › mai
 o.append(em.html())
 i_sm = em.find("<StrictMode>")
 o.append(em.tint(1, i_sm, 3, MAG, 0.28))
-o.append(dtag(em, i_sm, "82에서 본 그 줄", MAG, 1, 24))
+o.append(dtag(em, i_sm, "3강에서 본 그 줄", MAG, 1, 24))
 LD = [c["text"] for c in SH["eff_load"]["console"] if c["type"] == "log"]
 TX = 1000
 lane = [("1", "처음 그리고 effect 실행", LD[:3], MEM), ("2", "개발 서버만: 정리하고 한 번 더", LD[3:6], MAG)]
@@ -277,4 +277,4 @@ for k, (n, t, rows, c) in enumerate(lane):
              + "".join(p(f"margin-top:14px;font-family:{MONO};font-size:28px;color:{INK}", e(r)) for r in rows) + '</div>')
 o.append(p(f"position:absolute;left:96px;top:{200 + em.h + 40}px;width:820px;font-size:30px;line-height:1.5;color:{INK};word-break:keep-all", "effect가 두 번 실행돼도 결과가 같은지 미리 시험하는 장치예요. 배포한 화면에서는 한 번만 실행돼요.", fade(4)))
 o.append(p(f"position:absolute;left:96px;top:{200 + em.h + 180}px;width:820px;font-size:30px;line-height:1.5;font-weight:700;color:{RED};word-break:keep-all", "이 한 번 더가 4파트의 함정을 드러내요.", fade(5)))
-W("strict", o, "개발 서버는 처음에 effect를 한 번 더 실행해 봐요. 앞 장에서 A, B, C가 두 번씩 찍힌 까닭이에요. 82에서 본 main.tsx의 StrictMode가 개발 서버에서만 effect를 한 번 정리했다가 다시 실행해 봐요. effect가 두 번 실행돼도 결과가 같은지 개발하는 동안 미리 시험하려는 장치예요. 배포한 화면에서는 한 번만 실행돼요. 이 한 번 더 실행하는 동작이 4파트의 함정을 드러내요." + PRET + CONS)
+W("strict", o, "개발 서버는 처음에 effect를 한 번 더 실행해 봐요. 앞 장에서 A, B, C가 두 번씩 찍힌 까닭이에요. 3강에서 본 main.tsx의 StrictMode가 개발 서버에서만 effect를 한 번 정리했다가 다시 실행해 봐요. effect가 두 번 실행돼도 결과가 같은지 개발하는 동안 미리 시험하려는 장치예요. 배포한 화면에서는 한 번만 실행돼요. 이 한 번 더 실행하는 동작이 4파트의 함정을 드러내요." + PRET + CONS)

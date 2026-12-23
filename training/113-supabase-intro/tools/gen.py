@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "Supabase 1: 왜 Supabase인가" (113) and slides/deck.json.
+"""Generates every slide of the deck "Supabase 소개" (Supabase 1강) and slides/deck.json.
 Story: 112 ended with next-cafe (Next.js 16.5.1) keeping menus and orders in data/menus.json and data/orders.json,
 with /admin open to anyone and every new menu getting the same photo path. Part 1 shows that for real (an order
 placed in the browser turns up in git status as a change to data/orders.json) and names what is missing: storage
@@ -50,12 +50,12 @@ INK, SUB, LINE, CARD = "#1D2330", "#4A5262", "#E1DED6", "#FFFFFF"
 BL, GR, OR, PUR, RED, TEAL, GRAY = "#2459C9", "#1F8A4C", "#B26A00", "#5A3BB8", "#A33131", "#0F7C86", "#6A7180"
 RC = "#2F5D50"     # Supabase chapters' eyebrow color (a dark take on the Supabase green)
 BRW, NXS, SUPA, DATA, AUTHC, ERRC = GR, BL, PUR, OR, TEAL, RED   # one color per role on every slide
-TERM = " 터미널 줄은 tools/terminal.py가 112 끝 모양의 next-cafe(태그 s112, Node.js 26.14.0)에서 명령을 실행해 받은 출력을 옮겼고, 터미널 창은 그림이에요."
+TERM = " 터미널 줄은 tools/terminal.py가 Next.js 19강 끝 모양의 next-cafe(태그 s112, Node.js 26.14.0)에서 명령을 실행해 받은 출력을 옮겼고, 터미널 창은 그림이에요."
 LOCAL = " Supabase에 보낸 요청은 수강생의 클라우드 프로젝트 대신 내 컴퓨터에 띄운 로컬 Supabase(CLI 3.6.0)로 보냈어요. URL과 KEY에는 그 프로젝트 주소와 publishable 키를 넣어 두었어요."
-PRICE = " 요금과 한도는 supabase.com/pricing을 2026-12-14에 읽은 값이에요. 바뀔 수 있으니 수업 전에 한 번 더 확인해요."
+PRICE = " 요금과 한도는 supabase.com/pricing을 2026-12-23에 확인한 값이에요. 바뀔 수 있으니 수업 전에 한 번 더 확인해요."
 PEND = " 회색 점선 칸은 아직 넣지 못한 화면 캡처 자리예요."
 STUDIO = " 화면은 로컬 Supabase의 Studio를 찍었어요. 클라우드 대시보드와 메뉴는 같고, 프로젝트 이름 자리에 Supabase Studio (CLI)가 보여요. 키는 앞부분만 남기고 가렸어요."
-APP = " 앱 화면은 112 끝 모양의 next-cafe를 실제로 띄워 찍었어요."
+APP = " 앱 화면은 Next.js 19강 끝 모양의 next-cafe를 실제로 띄워 찍었어요."
 exec(open(os.path.join(HERE, "base.py")).read())
 
 

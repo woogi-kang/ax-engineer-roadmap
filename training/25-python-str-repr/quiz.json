@@ -5,43 +5,56 @@
       "questions": [
         {
           "id": "w1",
-          "q": "`__str__`도 `__repr__`도 없는 `Bread` 틀로 찍은 붕어빵 `a`를 `print(a)`하면 무엇이 보이나요?",
-          "code": "class Bread:\n    def __init__(self, flavor, price):\n        self.flavor = flavor\n        self.price = price\na = Bread(\"팥\", 1000)\nprint(a)",
+          "q": "`__init__`만 있는 영수증 틀이에요. 두 줄은 차례로 무엇을 찍나요?",
+          "code": "class Receipt:\n    def __init__(self, total):\n        self.total = total\nr = Receipt(4500)\nprint(r)\nprint(r.total)",
           "choices": [
-            "`팥 1000`",
-            "`<__main__.Bread object at 0x...>`처럼 낯선 글자",
-            "`Bread('팥', 1000)`",
-            "`AttributeError`가 나요"
+            "`4500`, `4500`",
+            "`<... object at 0x...>`, `4500`",
+            "`Receipt(4500)`, `4500`"
           ],
           "answer": 1,
-          "explain": "`Bread`는 우리가 만든 틀이라 파이썬이 보여 주는 법을 몰라요. 그래서 기본 모양인 꺾쇠괄호와 주소가 나와요. 주소는 실행할 때마다 달라요.",
+          "notes": [
+            "객체를 통째로 `print`해도 칸의 값을 알아서 골라 주지 않아요. 무엇을 보여 줄지 틀에 적혀 있지 않아요.",
+            "",
+            "코드 모양은 `__repr__`을 만들어서 적어 줘야 나와요."
+          ],
+          "explain": "`Receipt`는 우리가 만든 틀이라 파이썬이 보여 주는 법을 몰라요. 그래서 기본 모양이 나와요. `r.total`은 칸에 든 숫자라서 그대로 찍혀요.",
           "page": 4
         },
         {
           "id": "w2",
-          "q": "`__str__`, `__repr__`처럼 앞뒤에 밑줄이 두 개씩 붙은 메서드는 누가 부르나요?",
+          "q": "`Bread` 틀에 `__init__`, `__str__`, `intro`가 있어요. 아래 세 줄에서 우리가 이름을 적어 직접 부른 메서드는 무엇인가요?",
+          "code": "a = Bread(\"팥\", 1000)\nprint(a)\na.intro()",
           "choices": [
-            "`a.__str__()`처럼 우리가 직접 불러야 해요",
-            "만들자마자 한 번만 저절로 불려요",
-            "`intro`처럼 이름을 지은 사람이 불러요",
-            "`print`할 때처럼 정해진 순간에 파이썬이 틀에서 찾아 불러요"
+            "`__init__`",
+            "`__str__`",
+            "`intro`"
           ],
-          "answer": 3,
-          "explain": "앞뒤 밑줄 두 개는 파이썬과 약속한 이름이에요. 우리는 이름만 맞게 적어 두고, `print`나 셀 마지막 줄 같은 순간에 파이썬이 찾아 불러요. `intro`처럼 우리가 이름 지은 메서드만 직접 불러요.",
+          "answer": 2,
+          "notes": [
+            "`Bread(\"팥\", 1000)`으로 찍는 순간 파이썬이 틀에서 찾아 불러요.",
+            "`print(a)`를 할 때 파이썬이 틀에서 찾아 불러요.",
+            ""
+          ],
+          "explain": "앞뒤에 밑줄이 두 개씩 붙은 이름은 정해진 순간에 파이썬이 찾아 불러요. 우리가 이름을 지은 `intro`는 `a.intro()`로 직접 불러야 해요.",
           "page": 5
         },
         {
           "id": "w3",
           "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "class Bread:\n    def __init__(self, flavor, price):\n        self.flavor = flavor\n        self.price = price\n    def __str__(self):\n        return \"붕어빵이에요\"\na = Bread(\"팥\", 1000)\nprint(a)",
+          "code": "class Bread:\n    def __init__(self, flavor):\n        self.flavor = flavor\n    def __str__(self):\n        return \"오늘의 빵\"\na = Bread(\"크림치즈\")\nb = Bread(\"고구마\")\nprint(a, b)",
           "choices": [
-            "`붕어빵이에요`",
-            "`팥`",
-            "`팥 붕어빵이에요`",
-            "`None`"
+            "`오늘의 빵 오늘의 빵`",
+            "`크림치즈 고구마`",
+            "`오늘의 빵 크림치즈 오늘의 빵 고구마`"
           ],
           "answer": 0,
-          "explain": "`print(a)`는 `a`의 틀에서 `__str__`을 찾아 부르고, 돌려받은 글자를 찍어요. 지금 `__str__`은 맛과 상관없이 늘 같은 글자를 돌려줘요.",
+          "notes": [
+            "",
+            "맛은 칸에 들어 있어요. 하지만 `__str__`이 `self.flavor`를 쓰지 않아서 글자에 나오지 않아요.",
+            "`__str__`이 돌려준 글자만 찍혀요. 칸의 값이 뒤에 저절로 붙지는 않아요."
+          ],
+          "explain": "`print`는 붕어빵마다 `__str__`을 부르고 돌려받은 글자를 찍어요. 이 `__str__`은 맛과 상관없이 늘 같은 글자를 돌려줘요.",
           "page": 6,
           "verify": "py"
         }
@@ -53,42 +66,55 @@
         {
           "id": "s1",
           "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "class Bread:\n    def __init__(self, flavor, price):\n        self.flavor = flavor\n        self.price = price\n    def __str__(self):\n        return f\"{self.flavor} 붕어빵 {self.price:,}원\"\nb = Bread(\"슈크림\", 1200)\nprint(f\"주문: {b}\")",
+          "code": "class Ticket:\n    def __init__(self, title, seat):\n        self.title = title\n        self.seat = seat\n    def __str__(self):\n        return f\"{self.title} {self.seat}번\"\nt = Ticket(\"봄날\", 7)\nprint(f\"[{t}]\")",
           "choices": [
-            "`주문: b`",
-            "`주문: 슈크림 붕어빵 1200원`",
-            "`주문: 슈크림 붕어빵 1,200원`",
-            "`주문: Bread('슈크림', 1200)`"
+            "`[t]`",
+            "`['봄날', 7]`",
+            "`[봄날 7번]`"
           ],
           "answer": 2,
-          "explain": "f-string 중괄호에 붕어빵을 넣으면 `__str__`이 불려요. `self`가 `b`라서 슈크림과 1200이 들어가고, `:,`로 천 단위 콤마가 붙어요.",
+          "notes": [
+            "f-string의 중괄호 안에 적은 이름은 글자가 아니라 변수예요. 중괄호 밖의 `[`와 `]`만 그대로 찍혀요.",
+            "`t`는 리스트가 아니에요. 앞뒤 대괄호는 f-string에 적은 글자예요.",
+            ""
+          ],
+          "explain": "f-string 중괄호에 객체를 넣으면 `__str__`이 불려요. 돌려받은 `봄날 7번`이 대괄호 글자 사이에 들어가요.",
           "page": 8,
           "verify": "py"
         },
         {
           "id": "s2",
-          "q": "`__str__`을 만든 틀에서 붕어빵 `a`를 다른 글자와 더하기로 이으려면 어떻게 적나요?",
+          "q": "`r`은 `print(r)`을 하면 `예약 2명`이 찍히는 객체예요. `예약 2명 확인`을 찍으려면 어떻게 적나요?",
           "choices": [
-            "`\"포장할게요: \" + a.intro()`",
-            "`\"포장할게요: \" + str(a)`",
-            "`\"포장할게요: \" + a`",
-            "`\"포장할게요: \" + a.flavor()`"
+            "`print(str(r) + \" 확인\")`",
+            "`print(r + \" 확인\")`",
+            "`print(r.str() + \" 확인\")`"
           ],
-          "answer": 1,
-          "explain": "`str(a)`가 `__str__`을 불러 붕어빵을 글자로 바꿔요. 바꾼 글자는 더하기로 이을 수 있어요. `a`를 바로 더하면 `TypeError`가 나요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "더하기는 객체를 글자로 바꿔 주지 않아서 `TypeError`가 나요.",
+            "`str`은 메서드가 아니라 함수예요. 이렇게 적으면 `AttributeError`가 나요."
+          ],
+          "explain": "`str(r)`이 `__str__`을 불러 글자로 바꿔요. 바꾼 글자는 더하기로 이을 수 있어요.",
           "page": 8
         },
         {
           "id": "s3",
-          "q": "24의 `intro`와 비교했을 때 `__str__`이 다른 점은 무엇인가요?",
+          "q": "아래 코드를 실행한 뒤 `x`와 `y`에는 무엇이 들어 있나요?",
+          "code": "class Bread:\n    def __init__(self, flavor):\n        self.flavor = flavor\n    def intro(self):\n        print(self.flavor, \"붕어빵\")\n    def __str__(self):\n        return f\"{self.flavor} 붕어빵\"\na = Bread(\"팥\")\nx = a.intro()\ny = str(a)",
           "choices": [
-            "`intro`는 글자를 return하고 `__str__`은 안에서 바로 print해요",
-            "둘 다 우리가 직접 불러야 해요",
-            "`__str__`은 `print`, `str()`, f-string이 알아서 부르고 글자를 return해요",
-            "`__str__`을 만들면 `intro`는 지워져요"
+            "`x`도 `y`도 `팥 붕어빵`",
+            "`x`는 `None`, `y`는 `팥 붕어빵`",
+            "`x`는 `팥 붕어빵`, `y`는 `None`"
           ],
-          "answer": 2,
-          "explain": "`intro`는 우리가 `a.intro()`로 부르고 안에서 바로 print해요. `__str__`은 파이썬이 알아서 부르고 글자를 돌려줘서, 그 글자를 f-string이나 더하기로 다시 쓸 수 있어요.",
+          "answer": 1,
+          "notes": [
+            "`intro`는 화면에 찍기만 하고 돌려주는 값이 없어요.",
+            "",
+            "거꾸로예요. 글자를 `return`하는 쪽은 `__str__`이에요."
+          ],
+          "explain": "`intro`는 안에서 바로 print하고 `return`이 없어서 `None`을 돌려줘요. `__str__`은 글자를 돌려줘서 변수에 담아 다시 쓸 수 있어요.",
           "page": 9
         }
       ]
@@ -98,45 +124,57 @@
       "questions": [
         {
           "id": "r1",
-          "q": "`__str__`만 만든 틀이에요. 아래 코드는 무엇을 찍나요?",
-          "code": "class Bread:\n    def __init__(self, flavor, price):\n        self.flavor = flavor\n        self.price = price\n    def __str__(self):\n        return f\"{self.flavor} 붕어빵 {self.price:,}원\"\na = Bread(\"팥\", 1000)\nb = Bread(\"슈크림\", 1200)\nprint([a, b])",
+          "q": "`__str__`만 있는 노래 틀이에요. 마지막 두 줄은 차례로 무엇을 찍나요?",
+          "code": "class Song:\n    def __init__(self, title):\n        self.title = title\n    def __str__(self):\n        return self.title\ntop = [Song(\"봄비\")]\nprint(top[0])\nprint(top)",
           "choices": [
-            "`[팥 붕어빵 1,000원, 슈크림 붕어빵 1,200원]`",
-            "`['팥 붕어빵 1,000원', '슈크림 붕어빵 1,200원']`",
-            "`[Bread('팥', 1000), Bread('슈크림', 1200)]`",
-            "`[<__main__.Bread object at 0x...>, <__main__.Bread object at 0x...>]`처럼 낯선 글자"
+            "`봄비`, 그다음 `[봄비]`",
+            "`봄비`, 그다음 `[<__main__.Song object at 0x...>]`",
+            "`<__main__.Song object at 0x...>`, 그다음 `[봄비]`"
           ],
-          "answer": 3,
-          "explain": "리스트 안의 값은 `__str__`이 아니라 `__repr__`로 보여 줘요. `__repr__`이 없으니 기본 모양이 나와요.",
+          "answer": 1,
+          "notes": [
+            "리스트를 찍을 때 안에 든 객체는 `__str__`로 보여 주지 않아요.",
+            "",
+            "거꾸로예요. 리스트에서 꺼낸 노래 하나를 찍을 때 `__str__`이 불려요."
+          ],
+          "explain": "`top[0]`은 노래 하나라서 `__str__`이 불려요. `top`은 리스트라서 안의 노래를 `__repr__`로 보여 주는데, 틀에 `__repr__`이 없어서 기본 모양이 나와요.",
           "page": 10
         },
         {
           "id": "r2",
           "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "print([\"팥\", \"슈크림\"])",
+          "code": "print([7, \"7\"])",
           "choices": [
-            "`[팥, 슈크림]`",
-            "`['팥', '슈크림']`",
-            "`팥 슈크림`",
-            "`\"팥\", \"슈크림\"`"
+            "`[7, 7]`",
+            "`['7', '7']`",
+            "`[7, '7']`"
           ],
-          "answer": 1,
-          "explain": "리스트 안의 글자는 repr 방식으로 보여서 글자라는 게 보이게 따옴표가 붙어요. `print(\"팥\")`처럼 글자 하나만 찍으면 따옴표 없이 `팥`이 나와요.",
+          "answer": 2,
+          "notes": [
+            "리스트 안의 글자는 repr 방식으로 보여서 따옴표가 붙어요.",
+            "앞의 7은 숫자예요. 숫자에는 따옴표가 붙지 않아요.",
+            ""
+          ],
+          "explain": "리스트 안의 값은 repr 방식으로 보여요. 숫자 7은 `7`, 글자 7은 따옴표가 붙은 `'7'`이라서 둘을 구분할 수 있어요.",
           "page": 11,
           "verify": "py"
         },
         {
           "id": "r3",
-          "q": "`__str__` 없이 `__repr__`만 만든 틀이에요. 아래 코드는 무엇을 찍나요?",
-          "code": "class Bread:\n    def __init__(self, flavor, price):\n        self.flavor = flavor\n        self.price = price\n    def __repr__(self):\n        return f\"Bread('{self.flavor}', {self.price})\"\na = Bread(\"팥\", 1000)\nprint(a)",
+          "q": "`__repr__`만 있는 자리 틀이에요. 아래 코드는 무엇을 찍나요?",
+          "code": "class Seat:\n    def __init__(self, no):\n        self.no = no\n    def __repr__(self):\n        return f\"Seat({self.no})\"\ns = Seat(12)\nprint(s, [s])",
           "choices": [
-            "`Bread('팥', 1000)`",
-            "`팥 붕어빵 1,000원`",
-            "`<__main__.Bread object at 0x...>`",
-            "`TypeError`가 나요"
+            "`Seat(12) [Seat(12)]`",
+            "`12 [Seat(12)]`",
+            "`<__main__.Seat object at 0x...> [Seat(12)]`"
           ],
           "answer": 0,
-          "explain": "`__str__`이 없으면 `print`는 `__repr__`을 빌려 써요. 반대로 `__str__`만 있으면 리스트 안과 셀 마지막 줄은 빌려 쓰지 않아요. 그래서 하나만 만든다면 `__repr__`이에요.",
+          "notes": [
+            "",
+            "`print(s)`가 칸의 값을 꺼내 찍지는 않아요. `__repr__`이 돌려준 글자를 써요.",
+            "`__str__`이 없으면 `print`는 기본 모양보다 `__repr__`을 먼저 찾아요."
+          ],
+          "explain": "`__str__`이 없으면 `print`는 `__repr__`을 빌려 써요. 리스트 안은 처음부터 `__repr__`이라서 두 곳이 똑같이 보여요.",
           "page": 15,
           "verify": "py"
         }
@@ -147,44 +185,56 @@
       "questions": [
         {
           "id": "m1",
-          "q": "`__str__`과 `__repr__`이 모두 있는 틀이에요. 아래 코드는 무엇을 찍나요?",
-          "code": "class Bread:\n    def __init__(self, flavor, price):\n        self.flavor = flavor\n        self.price = price\n    def __str__(self):\n        return f\"{self.flavor} 붕어빵 {self.price:,}원\"\n    def __repr__(self):\n        return f\"Bread('{self.flavor}', {self.price})\"\nbreads = [Bread(\"팥\", 1000), Bread(\"슈크림\", 1200), Bread(\"피자\", 1500)]\nprint([b for b in breads if b.price >= 1200])",
+          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
+          "code": "class Bread:\n    def __init__(self, flavor, price):\n        self.flavor = flavor\n        self.price = price\n    def __str__(self):\n        return f\"{self.flavor} 붕어빵 {self.price:,}원\"\n    def __repr__(self):\n        return f\"Bread('{self.flavor}', {self.price})\"\nbreads = [Bread(\"녹차\", 1300), Bread(\"고구마\", 900), Bread(\"치즈\", 1600)]\nprint([b for b in breads if b.price < 1000])",
           "choices": [
-            "`[슈크림 붕어빵 1,200원, 피자 붕어빵 1,500원]`",
-            "`['슈크림', '피자']`",
-            "`[Bread('슈크림', 1200), Bread('피자', 1500)]`",
-            "`[Bread('팥', 1000), Bread('슈크림', 1200), Bread('피자', 1500)]`"
+            "`[Bread('고구마', 900)]`",
+            "`['고구마']`",
+            "`[고구마 붕어빵 900원]`"
           ],
-          "answer": 2,
-          "explain": "1200원 이상인 붕어빵을 통째로 골라 담았어요. 리스트를 print하면 안의 붕어빵은 `__repr__`로 보여요. 팥은 1000원이라 빠져요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "맛만 모으려면 앞쪽에 `b.flavor`라고 적어야 해요. 지금은 붕어빵을 통째로 담았어요.",
+            "리스트 안이라서 `__str__`이 아니라 `__repr__`로 보여요."
+          ],
+          "explain": "1000원보다 싼 붕어빵을 통째로 골라 담았어요. 리스트를 print하면 안의 붕어빵은 `__repr__`로 보여요.",
           "page": 18,
           "verify": "py"
         },
         {
           "id": "m2",
-          "q": "붕어빵 리스트 `breads`에 `sorted(breads)`를 쳤더니 `TypeError: '<' not supported between instances of 'Bread' and 'Bread'`가 났어요. 어떻게 고치나요?",
+          "q": "`stalls`는 노점 객체가 든 리스트이고, 노점마다 `stock` 칸이 있어요. 재고가 적은 노점부터 줄 세우려면 어떻게 적나요?",
           "choices": [
-            "`sorted(breads, reverse=True)`",
-            "`sorted(breads, key=lambda b: b.price)`",
-            "`breads.sort()`",
-            "`sorted(str(breads))`"
+            "`sorted(stalls)`",
+            "`sorted(stalls, key=lambda s: s.stock)`",
+            "`sorted(stalls, key=lambda s: s.stock, reverse=True)`"
           ],
           "answer": 1,
-          "explain": "붕어빵끼리는 맛으로 비교할지 가격으로 비교할지 몰라요. `key=lambda b: b.price`로 가격 칸으로 비교하라고 알려 주면 돼요. `reverse=True`만 붙이면 같은 오류가 나요.",
+          "notes": [
+            "노점끼리 무엇으로 비교할지 몰라서 `TypeError`가 나요.",
+            "",
+            "`reverse=True`를 붙이면 재고가 많은 노점부터 나와요."
+          ],
+          "explain": "`key`에 재고 칸을 꺼내는 함수를 넘기면 재고 숫자로 비교해요. `sorted`는 작은 값부터 줄 세워요.",
           "page": 19
         },
         {
           "id": "m3",
-          "q": "아래 코드를 실행하면 마지막 줄에 무엇이 찍히나요?",
-          "code": "class Stall:\n    def __init__(self, name, stock):\n        self.name = name\n        self.stock = stock\n        self.sold = 0\n    def sell(self, qty):\n        if qty > self.stock:\n            return \"재고가 모자라요\"\n        self.stock = self.stock - qty\n        self.sold = self.sold + qty\n        return \"판매 완료\"\ns = Stall(\"팥\", 5)\ns.sell(3)\ns.sell(4)\nprint(s.stock, s.sold)",
+          "q": "재고 8개를 모두 판 뒤 1개를 더 팔려고 해요. 마지막 줄은 무엇을 찍나요?",
+          "code": "class Stall:\n    def __init__(self, name, stock):\n        self.name = name\n        self.stock = stock\n        self.sold = 0\n    def sell(self, qty):\n        if qty > self.stock:\n            return \"재고가 모자라요\"\n        self.stock = self.stock - qty\n        self.sold = self.sold + qty\n        return \"판매 완료\"\ns = Stall(\"팥\", 8)\ns.sell(8)\ns.sell(1)\nprint(s.stock, s.sold)",
           "choices": [
-            "`-2 7`",
-            "`5 0`",
-            "`1 4`",
-            "`2 3`"
+            "`-1 9`",
+            "`8 0`",
+            "`0 8`"
           ],
-          "answer": 3,
-          "explain": "3개는 팔려서 재고 2, 판매 3이 돼요. 4개는 재고 2보다 많아서 `if`에서 return하고 바로 끝나요. 그래서 재고와 판매 개수가 그대로 남아요.",
+          "answer": 2,
+          "notes": [
+            "남은 0개보다 1개가 많아서 `if`에서 return해요. 재고는 0 아래로 내려가지 않아요.",
+            "8개는 재고 8개보다 많지 않아서 팔려요. `if`는 재고를 넘을 때만 막아요.",
+            ""
+          ],
+          "explain": "`8 > 8`은 False라서 8개가 모두 팔려요. 그다음 `1 > 0`은 True라서 return으로 끝나고 재고와 판매 개수가 그대로 남아요.",
           "page": 21,
           "verify": "py"
         }
@@ -195,42 +245,55 @@
       "questions": [
         {
           "id": "e1",
-          "q": "`__str__` 안에 `print(self.flavor, \"붕어빵\")`만 적고 `print(a)`를 쳤어요. 무엇이 나오나요?",
+          "q": "메뉴 틀의 `__str__`을 아래처럼 적었어요. 이 틀로 찍은 `m`을 `print(m)`하면 어떻게 되나요?",
+          "code": "    def __str__(self):\n        text = f\"{self.name} {self.price}원\"",
           "choices": [
-            "`팥 붕어빵`만 한 번 찍혀요",
-            "`팥 붕어빵`이 두 번 찍혀요",
-            "`팥 붕어빵`이 찍히고 `TypeError: __str__ returned non-string (type NoneType)`가 나요",
-            "`<__main__.Bread object at 0x...>`가 찍혀요"
+            "빈 줄만 하나 찍혀요",
+            "`None`이 찍혀요",
+            "`TypeError`가 나요"
           ],
           "answer": 2,
-          "explain": "`__str__`이 불려서 안의 print가 먼저 실행돼요. 그런데 return이 없어서 `None`을 돌려주니 오류가 나요. `__str__`은 꼭 글자를 return해요.",
+          "notes": [
+            "돌려준 글자가 없다고 빈 줄로 넘어가지 않아요. 글자가 아닌 값을 받으면 멈춰요.",
+            "`__str__`이 `None`을 돌려주는 것은 맞아요. 하지만 `print`는 그 `None`을 찍지 않고 오류를 내요.",
+            ""
+          ],
+          "explain": "`text`를 만들기만 하고 `return`하지 않아서 `None`을 돌려줘요. `__str__`은 꼭 글자를 돌려줘야 해서 `TypeError`가 나요. 마지막에 `return text`를 적으면 돼요.",
           "page": 22
         },
         {
           "id": "e2",
-          "q": "`def _str_(self):`처럼 밑줄을 하나씩만 적고 `print(a)`를 쳤어요. 어떻게 되나요?",
+          "q": "메서드 이름을 `def __string__(self):`로 적고 글자를 return했어요. 이 틀로 찍은 `a`를 `print(a)`하면 무엇이 나오나요?",
           "choices": [
-            "`AttributeError`가 나요",
-            "오류 없이 `<__main__.Bread object at 0x...>`처럼 기본 모양이 나와요",
-            "`TypeError`가 나요",
-            "`_str_`이 돌려준 글자가 나와요"
+            "`<... object at 0x...>` 모양이 나와요",
+            "`__string__`이 돌려준 글자가 나와요",
+            "`AttributeError`가 나고 멈춰요"
           ],
-          "answer": 1,
-          "explain": "파이썬은 `__str__`을 찾는데 없으니 기본 모양을 써요. `_str_`은 이름이 비슷한 평범한 메서드일 뿐이에요. 오류가 없어서 찾기 어려우니 밑줄 개수부터 봐요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "밑줄이 두 개씩이어도 이름이 달라요. 파이썬은 `__str__`만 찾아요.",
+            "`__str__`을 못 찾아도 오류가 나지 않아요. 기본 모양을 써요."
+          ],
+          "explain": "파이썬이 찾는 이름은 `__str__` 하나예요. 이름이 한 글자라도 다르면 평범한 메서드가 되고, `print`는 기본 모양을 찍어요.",
           "page": 24
         },
         {
           "id": "e3",
-          "q": "`__str__`을 만든 틀인데 `print(\"주문: \" + a)`에서 `TypeError: can only concatenate str (not \"Bread\") to str`가 났어요. 고친 줄로 맞는 것은 무엇인가요?",
+          "q": "노점 틀의 `__str__`에서 매출 숫자를 보여 주려고 해요. 오류가 나지 않는 줄은 무엇인가요?",
           "choices": [
-            "`print(\"주문: \" + a.__str__)`",
-            "`print(\"주문: \" + str(a))`",
-            "`print(\"주문: \" + repr)`",
-            "`print(\"주문: \" + int(a))`"
+            "`return self.sold * self.price`",
+            "`return str(self.sold * self.price)`",
+            "`return print(self.sold * self.price)`"
           ],
           "answer": 1,
-          "explain": "더하기는 붕어빵을 글자로 바꿔 주지 않아요. `str(a)`로 먼저 바꾸면 `__str__`이 불려요. `f\"주문: {a}\"`나 `print(\"주문:\", a)`도 돼요.",
-          "page": 25
+          "notes": [
+            "곱한 값은 숫자라서 `TypeError`가 나요.",
+            "",
+            "숫자가 화면에 찍히기는 해요. 하지만 `print`가 돌려주는 값은 `None`이라서 `TypeError`가 나요."
+          ],
+          "explain": "`__str__`은 글자를 돌려줘야 해요. 숫자는 `str()`로 바꾸거나 f-string에 넣어서 돌려줘요.",
+          "page": 23
         }
       ]
     },
@@ -239,30 +302,39 @@
       "questions": [
         {
           "id": "p1",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "class Stall:\n    def __init__(self, flavor, price, stock):\n        self.flavor = flavor\n        self.price = price\n        self.stock = stock\n        self.sold = 0\n    def sell(self, qty):\n        if qty > self.stock:\n            return f\"{self.flavor} 재고가 모자라요\"\n        self.stock = self.stock - qty\n        self.sold = self.sold + qty\n        return f\"{self.flavor} {qty}개 판매\"\n    def __str__(self):\n        return f\"{self.flavor}: 판매 {self.sold}개, 매출 {self.sold * self.price:,}원\"\ncream = Stall(\"슈크림\", 1200, 10)\ncream.sell(12)\ncream.sell(4)\nprint(cream)",
+          "q": "재고 6개인 팥 노점에서 4개, 3개, 2개를 차례로 팔아요. 무엇이 찍히나요?",
+          "code": "class Stall:\n    def __init__(self, flavor, price, stock):\n        self.flavor = flavor\n        self.price = price\n        self.stock = stock\n        self.sold = 0\n    def sell(self, qty):\n        if qty > self.stock:\n            return f\"{self.flavor} 재고가 모자라요\"\n        self.stock = self.stock - qty\n        self.sold = self.sold + qty\n        return f\"{self.flavor} {qty}개 판매\"\n    def __str__(self):\n        return f\"{self.flavor}: 판매 {self.sold}개, 매출 {self.sold * self.price:,}원\"\npat = Stall(\"팥\", 1000, 6)\npat.sell(4)\npat.sell(3)\npat.sell(2)\nprint(pat)",
           "choices": [
-            "`슈크림: 판매 16개, 매출 19,200원`",
-            "`슈크림: 판매 4개, 매출 4,800원`",
-            "`슈크림: 판매 12개, 매출 14,400원`",
-            "`슈크림 4개 판매`"
+            "`팥: 판매 9개, 매출 9,000원`",
+            "`팥: 판매 4개, 매출 4,000원`",
+            "`팥: 판매 6개, 매출 6,000원`"
           ],
-          "answer": 1,
-          "explain": "12개는 재고 10개보다 많아서 막히고, 4개만 팔려요. `print(cream)`은 `__str__`을 불러 판매 4개와 4개 곱하기 1200원인 매출을 찍어요.",
+          "answer": 2,
+          "notes": [
+            "4개를 팔면 2개가 남아요. 다음 3개는 재고보다 많아서 막혀요.",
+            "3개가 막혀도 재고 2개는 남아 있어요. 다음 `sell(2)`에서 팔려요.",
+            ""
+          ],
+          "explain": "4개를 팔아 2개가 남고, 3개는 막히고, 마지막 2개는 팔려요. 판매 6개에 1000원을 곱해 매출이 6,000원이에요.",
           "page": 27,
           "verify": "py"
         },
         {
           "id": "p2",
-          "q": "카페 메뉴판에서 `for d in sorted(menu, key=lambda d: d.price): print(d)`는 손님용 줄을, `print([d for d in menu if d.price < 5000])`는 `[Drink('tea', 4000), ...]`를 찍었어요. 각각 어느 메서드를 썼나요?",
+          "q": "`Drink` 틀에 `__str__`과 `__repr__`이 모두 있어요. 마지막 두 줄은 차례로 어느 메서드를 쓰나요?",
+          "code": "menu = [Drink(\"tea\", 4000), Drink(\"coffee\", 4500)]\nprint(menu[0])\nprint(menu[:1])",
           "choices": [
-            "앞은 `__repr__`, 뒤는 `__str__`",
             "둘 다 `__str__`",
-            "앞은 `__str__`, 뒤는 `__repr__`",
-            "둘 다 `__repr__`"
+            "`__str__`, 그다음 `__repr__`",
+            "`__repr__`, 그다음 `__str__`"
           ],
-          "answer": 2,
-          "explain": "`print(d)`는 음료 하나를 찍으니 `__str__`의 메뉴판 줄이 나와요. 리스트를 print하면 안의 값은 `__repr__`의 코드 모양으로 보여요.",
+          "answer": 1,
+          "notes": [
+            "`menu[:1]`은 음료 하나가 아니라 음료가 하나 든 리스트예요.",
+            "",
+            "거꾸로예요. 번호로 꺼낸 `menu[0]`은 음료 하나라서 `__str__`이 불려요."
+          ],
+          "explain": "번호로 꺼내면 음료 하나, 잘라 내면 리스트예요. 리스트를 찍으면 안의 음료는 `__repr__`로 보여요.",
           "page": 28
         }
       ]

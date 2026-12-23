@@ -1,0 +1,682 @@
+{
+ "w-lost": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "오늘 주문: 1 건",
+     "['아메리카노 2']"
+    ]
+   },
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "오늘 주문: 1 건",
+     "['아메리카노 2']"
+    ]
+   }
+  ],
+  "files": {}
+ },
+ "w-crash": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "2 잔 접수",
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/cafe-orders/main.py\", line 3, in <module>",
+     "    print(int(q), \"잔 접수\")",
+     "          ~~~^^^",
+     "ValueError: invalid literal for int() with base 10: '두 잔'"
+    ]
+   }
+  ],
+  "files": {}
+ },
+ "w-type": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "9000",
+     "45004500"
+    ]
+   }
+  ],
+  "files": {}
+ },
+ "t-min": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "2 잔 접수",
+     "숫자가 아니에요: 두 잔",
+     "1 잔 접수",
+     "오늘 주문 끝"
+    ]
+   }
+  ],
+  "files": {}
+ },
+ "t-flow-bad": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "1. 바꾸기 전",
+     "3. except 안",
+     "4. 다음 줄"
+    ]
+   }
+  ],
+  "files": {}
+ },
+ "t-flow-ok": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "1. 바꾸기 전",
+     "2. 바꾼 뒤",
+     "4. 다음 줄"
+    ]
+   }
+  ],
+  "files": {}
+ },
+ "t-kind": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/cafe-orders/main.py\", line 4, in <module>",
+     "    price = menu[\"모카\"]",
+     "            ~~~~^^^^^^^^",
+     "KeyError: '모카'"
+    ]
+   }
+  ],
+  "files": {}
+ },
+ "t-many": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "라떼 10000 원",
+     "수량 오류: invalid literal for int() with base 10: '두 잔'",
+     "없는 메뉴: '모카'"
+    ]
+   }
+  ],
+  "files": {}
+ },
+ "t-finally": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "10000 원",
+     "진동벨을 드려요",
+     "다시 적어 주세요: 두 잔",
+     "진동벨을 드려요",
+     "진동벨을 드려요",
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/cafe-orders/main.py\", line 15, in <module>",
+     "    take(\"모카\", \"1\")",
+     "    ~~~~^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-orders/main.py\", line 6, in take",
+     "    print(menu[name] * int(q), \"원\")",
+     "          ~~~~^^^^^^",
+     "KeyError: '모카'"
+    ]
+   }
+  ],
+  "files": {}
+ },
+ "t-finally-off": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "10000 원",
+     "진동벨을 드려요",
+     "다시 적어 주세요: 두 잔",
+     "진동벨을 드려요",
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/cafe-orders/main.py\", line 14, in <module>",
+     "    take(\"모카\", \"1\")",
+     "    ~~~~^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-orders/main.py\", line 6, in take",
+     "    print(menu[name] * int(q), \"원\")",
+     "          ~~~~^^^^^^",
+     "KeyError: '모카'"
+    ]
+   }
+  ],
+  "files": {}
+ },
+ "t-raise": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "2 잔 접수",
+     "접수 안 함: 수량은 1잔 이상이에요",
+     "접수 안 함: 수량은 1잔 이상이에요"
+    ]
+   }
+  ],
+  "files": {}
+ },
+ "t-raise-bare": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/cafe-orders/main.py\", line 7, in <module>",
+     "    print(check_qty(0))",
+     "          ~~~~~~~~~^^^",
+     "  File \"/Users/haneul/cafe-orders/main.py\", line 3, in check_qty",
+     "    raise ValueError(\"수량은 1잔 이상이에요\")",
+     "ValueError: 수량은 1잔 이상이에요"
+    ]
+   }
+  ],
+  "files": {}
+ },
+ "f-write": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "저장했어요"
+    ]
+   },
+   {
+    "cmd": "cat orders.txt",
+    "out": [
+     "아메리카노 2",
+     "라떼 1"
+    ]
+   }
+  ],
+  "files": {
+   "orders.txt": "아메리카노 2\n라떼 1\n"
+  }
+ },
+ "f-append": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "한 줄 더했어요"
+    ]
+   },
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "한 줄 더했어요"
+    ]
+   },
+   {
+    "cmd": "cat orders.txt",
+    "out": [
+     "아메리카노 2",
+     "아메리카노 2"
+    ]
+   }
+  ],
+  "files": {
+   "orders.txt": "아메리카노 2\n아메리카노 2\n"
+  }
+ },
+ "f-w2": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "한 줄 적었어요"
+    ]
+   },
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "한 줄 적었어요"
+    ]
+   },
+   {
+    "cmd": "cat orders.txt",
+    "out": [
+     "아메리카노 2"
+    ]
+   }
+  ],
+  "files": {
+   "orders.txt": "아메리카노 2\n"
+  }
+ },
+ "f-read": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "아메리카노 2",
+     "라떼 1",
+     "모카 3"
+    ]
+   }
+  ],
+  "files": {}
+ },
+ "f-lines-raw": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "아메리카노 2",
+     "",
+     "라떼 1",
+     "",
+     "모카 3"
+    ]
+   }
+  ],
+  "files": {}
+ },
+ "f-lines": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "아메리카노: 2잔",
+     "라떼: 1잔",
+     "모카: 3잔"
+    ]
+   }
+  ],
+  "files": {}
+ },
+ "f-notfound": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "아직 주문이 없어요",
+     "읽은 글자 수: 0"
+    ]
+   }
+  ],
+  "files": {}
+ },
+ "f-notfound-bare": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/cafe-orders/main.py\", line 1, in <module>",
+     "    with open(\"orders.txt\", encoding=\"utf-8\") as f:",
+     "         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "FileNotFoundError: [Errno 2] No such file or directory: 'orders.txt'"
+    ]
+   }
+  ],
+  "files": {}
+ },
+ "j-why": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "{'menu': '라떼', 'qty': 2}",
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/cafe-orders/main.py\", line 8, in <module>",
+     "    print(back[\"menu\"])",
+     "          ~~~~^^^^^^^^",
+     "TypeError: string indices must be integers, not 'str'"
+    ]
+   }
+  ],
+  "files": {}
+ },
+ "j-dump": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "저장했어요"
+    ]
+   }
+  ],
+  "files": {
+   "orders.json": "[\n  {\n    \"menu\": \"아메리카노\",\n    \"qty\": 2\n  },\n  {\n    \"menu\": \"라떼\",\n    \"qty\": 1\n  }\n]"
+  }
+ },
+ "j-dump-plain": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "저장했어요"
+    ]
+   }
+  ],
+  "files": {
+   "orders.json": "[{\"menu\": \"\\uc544\\uba54\\ub9ac\\uce74\\ub178\", \"qty\": 2}, {\"menu\": \"\\ub77c\\ub5bc\", \"qty\": 1}]"
+  }
+ },
+ "j-load": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "<class 'list'>",
+     "라떼 1 잔",
+     "모두 3 잔"
+    ]
+   }
+  ],
+  "files": {}
+ },
+ "j-dumps": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "{\"menu\": \"라떼\", \"qty\": 2} <class 'str'>",
+     "라떼 <class 'dict'>"
+    ]
+   }
+  ],
+  "files": {}
+ },
+ "j-cycle": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "지금까지 1 건"
+    ]
+   },
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "지금까지 2 건"
+    ]
+   },
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "지금까지 3 건"
+    ]
+   }
+  ],
+  "files": {}
+ },
+ "h-min": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "9000",
+     "45004500"
+    ]
+   }
+  ],
+  "files": {}
+ },
+ "h-types": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "라떼 5000 True",
+     "['아메리카노', '라떼'] {'아메리카노': 30, '라떼': 12}"
+    ]
+   }
+  ],
+  "files": {}
+ },
+ "h-none": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "5000 None",
+     "라떼 1잔",
+     "라떼 2잔 (얼음 적게)"
+    ]
+   }
+  ],
+  "files": {}
+ },
+ "h-class": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "라떼 10000"
+    ]
+   }
+  ],
+  "files": {}
+ },
+ "e-over": {
+  "runs": [
+   {
+    "cmd": "cat orders.txt",
+    "out": [
+     "아메리카노 2",
+     "라떼 1"
+    ]
+   },
+   {
+    "cmd": "uv run main.py",
+    "out": []
+   },
+   {
+    "cmd": "cat orders.txt",
+    "out": [
+     "모카 1"
+    ]
+   }
+  ],
+  "files": {}
+ },
+ "e-notw": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/cafe-orders/main.py\", line 2, in <module>",
+     "    f.write(\"모카 1\\n\")",
+     "    ~~~~~~~^^^^^^^^^^^^",
+     "io.UnsupportedOperation: not writable"
+    ]
+   }
+  ],
+  "files": {}
+ },
+ "e-closed": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/cafe-orders/main.py\", line 3, in <module>",
+     "    f.write(\"라떼 1\\n\")",
+     "    ~~~~~~~^^^^^^^^^^^^",
+     "ValueError: I/O operation on closed file."
+    ]
+   }
+  ],
+  "files": {}
+ },
+ "e-int": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/cafe-orders/main.py\", line 3, in <module>",
+     "    f.write(qty)",
+     "    ~~~~~~~^^^^^",
+     "TypeError: write() argument must be str, not int"
+    ]
+   }
+  ],
+  "files": {}
+ },
+ "e-int-fix": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": []
+   },
+   {
+    "cmd": "cat orders.txt",
+    "out": [
+     "2"
+    ]
+   }
+  ],
+  "files": {}
+ },
+ "e-comma": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/cafe-orders/main.py\", line 4, in <module>",
+     "    orders = json.load(f)",
+     "  File \"/root/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/json/__init__.py\", line 306, in load",
+     "    return loads(fp.read(),",
+     "        cls=cls, object_hook=object_hook,",
+     "        parse_float=parse_float, parse_int=parse_int,",
+     "        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook,",
+     "        array_hook=array_hook, **kw)",
+     "  File \"/root/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/json/__init__.py\", line 371, in loads",
+     "    return _default_decoder.decode(s)",
+     "           ~~~~~~~~~~~~~~~~~~~~~~~^^^",
+     "  File \"/root/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/json/decoder.py\", line 358, in decode",
+     "    obj, end = self.raw_decode(s, idx=_w(s, 0).end())",
+     "               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/root/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/json/decoder.py\", line 374, in raw_decode",
+     "    obj, end = self.scan_once(s, idx)",
+     "               ~~~~~~~~~~~~~~^^^^^^^^",
+     "json.decoder.JSONDecodeError: Illegal trailing comma before end of array: line 1 column 26 (char 25)"
+    ]
+   }
+  ],
+  "files": {}
+ },
+ "e-quote": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/cafe-orders/main.py\", line 4, in <module>",
+     "    orders = json.load(f)",
+     "  File \"/root/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/json/__init__.py\", line 306, in load",
+     "    return loads(fp.read(),",
+     "        cls=cls, object_hook=object_hook,",
+     "        parse_float=parse_float, parse_int=parse_int,",
+     "        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook,",
+     "        array_hook=array_hook, **kw)",
+     "  File \"/root/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/json/__init__.py\", line 371, in loads",
+     "    return _default_decoder.decode(s)",
+     "           ~~~~~~~~~~~~~~~~~~~~~~~^^^",
+     "  File \"/root/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/json/decoder.py\", line 358, in decode",
+     "    obj, end = self.raw_decode(s, idx=_w(s, 0).end())",
+     "               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/root/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/json/decoder.py\", line 374, in raw_decode",
+     "    obj, end = self.scan_once(s, idx)",
+     "               ~~~~~~~~~~~~~~^^^^^^^^",
+     "json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 3 (char 2)"
+    ]
+   }
+  ],
+  "files": {}
+ },
+ "e-broad": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "orders.json이 깨졌어요"
+    ]
+   }
+  ],
+  "files": {}
+ },
+ "e-narrow": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/cafe-orders/main.py\", line 5, in <module>",
+     "    orders = json.laod(f)",
+     "             ^^^^^^^^^",
+     "  File \"/root/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/json/__init__.py\", line 395, in __getattr__",
+     "    raise AttributeError(f\"module {__name__!r} has no attribute {name!r}\")",
+     "AttributeError: module 'json' has no attribute 'laod'"
+    ]
+   }
+  ],
+  "files": {}
+ },
+ "x-orders": {
+  "runs": [
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "아메리카노 접수, 지금까지 1건",
+     "라떼 접수 안 함: 수량은 1잔 이상이에요",
+     "모카 접수, 지금까지 2건"
+    ]
+   },
+   {
+    "cmd": "uv run main.py",
+    "out": [
+     "아메리카노 접수, 지금까지 3건",
+     "라떼 접수 안 함: 수량은 1잔 이상이에요",
+     "모카 접수, 지금까지 4건"
+    ]
+   }
+  ],
+  "files": {
+   "orders.json": "[\n  {\n    \"menu\": \"아메리카노\",\n    \"qty\": 2\n  },\n  {\n    \"menu\": \"모카\",\n    \"qty\": 1\n  },\n  {\n    \"menu\": \"아메리카노\",\n    \"qty\": 2\n  },\n  {\n    \"menu\": \"모카\",\n    \"qty\": 1\n  }\n]"
+  }
+ },
+ "x-sum": {
+  "runs": [
+   {
+    "cmd": "uv run summary.py",
+    "out": [
+     "{'아메리카노': 4, '모카': 2}"
+    ]
+   }
+  ],
+  "files": {}
+ },
+ "x-sum-bad": {
+  "runs": [
+   {
+    "cmd": "uv run summary.py",
+    "out": [
+     "orders.json이 깨졌어요: Illegal trailing comma before end of array: line 5 column 27 (char 118)"
+    ]
+   }
+  ],
+  "files": {}
+ }
+}

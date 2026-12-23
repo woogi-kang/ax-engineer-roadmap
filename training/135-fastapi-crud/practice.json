@@ -1,0 +1,150 @@
+{
+ "v": 1,
+ "kind": "python",
+ "source": "터미널 칸은 tools/demo.py가 실제 서버에 curl로 보내 tools/out/res.json에 모은 출력이에요(date와 server 줄은 뺐어요). 파이썬 칸은 맞는 답을 파이썬 3.14로 실행한 출력이에요.",
+ "cells": [
+  {
+   "id": "post",
+   "kind": "replay",
+   "page": 8,
+   "part": "2 · POST로 메뉴 더하기",
+   "title": "유자차를 등록하고 목록에서 확인하기",
+   "steps": [
+    {
+     "cmd": "curl -i -X POST localhost:8000/menus -H \"Content-Type: application/json\" -d '{\"name\": \"유자차\", \"price\": 5200}'",
+     "out": [
+      "HTTP/1.1 201 Created",
+      "content-length: 56",
+      "content-type: application/json",
+      "",
+      "{\"id\":5,\"name\":\"유자차\",\"price\":5200,\"soldOut\":false}"
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "curl localhost:8000/menus",
+     "out": [
+      "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false},{\"id\":5,\"name\":\"유자차\",\"price\":5200,\"soldOut\":false}]"
+     ],
+     "cwd": "~",
+     "note": "맨 끝에 5번 유자차가 있어요. 서버가 다시 켜지기 전까지만 남아요."
+    }
+   ]
+  },
+  {
+   "id": "put",
+   "chain": "put",
+   "page": 12,
+   "title": "바꿨는데 메뉴판이 그대로인 PUT 고치기",
+   "part": "3 · PUT으로 통째로 바꾸기",
+   "code": "menus = [\n    {\"id\": 1, \"name\": \"아메리카노\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"라떼\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"모카\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"녹차\", \"price\": 4800, \"soldOut\": False},\n]\n\n\ndef find_menu(menu_id):\n    for m in menus:\n        if m[\"id\"] == menu_id:\n            return m\n    return None\n\n\ndef replace_menu(menu_id, body):\n    menu = find_menu(menu_id)\n    menu = body\n    return menu\n\n\nprint(replace_menu(2, {\"name\": \"라떼\", \"price\": 5000, \"soldOut\": False}))\nprint(menus[1])",
+   "expect": [
+    "{'id': 2, 'name': '라떼', 'price': 5000, 'soldOut': False}",
+    "{'id': 2, 'name': '라떼', 'price': 5000, 'soldOut': False}"
+   ],
+   "diff": "고쳐 보는 칸이에요. 손님은 품절이 풀렸다는 답을 받았는데 메뉴판의 라떼는 품절 그대로예요. `menu = body` 한 줄을 고쳐서 두 줄 모두 `soldOut`이 False가 되게 해요. id 2도 그대로 남아야 해요."
+  },
+  {
+   "id": "missing",
+   "kind": "replay",
+   "page": 14,
+   "part": "3 · PUT으로 통째로 바꾸기",
+   "title": "PUT에 soldOut만 보내 보기",
+   "steps": [
+    {
+     "cmd": "curl -i -X PUT localhost:8000/menus/2 -H \"Content-Type: application/json\" -d '{\"soldOut\": false}'",
+     "out": [
+      "HTTP/1.1 422 Unprocessable Content",
+      "content-length: 193",
+      "content-type: application/json",
+      "",
+      "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"name\"],\"msg\":\"Field required\",\"input\":{\"soldOut\":false}},{\"type\":\"missing\",\"loc\":[\"body\",\"price\"],\"msg\":\"Field required\",\"input\":{\"soldOut\":false}}]}"
+     ],
+     "cwd": "~",
+     "note": "빠진 칸이 name과 price 둘이라 detail에도 두 개가 와요."
+    }
+   ]
+  },
+  {
+   "id": "delete",
+   "kind": "replay",
+   "page": 17,
+   "part": "4 · DELETE로 내리기",
+   "title": "녹차를 지우고 한 번 더 지우기",
+   "steps": [
+    {
+     "cmd": "curl -i -X DELETE localhost:8000/menus/4",
+     "out": [
+      "HTTP/1.1 204 No Content",
+      "content-type: application/json"
+     ],
+     "cwd": "~",
+     "note": "204는 본문이 없어요. HTTP/1.1 줄과 헤더만 와요."
+    },
+    {
+     "cmd": "curl -i -X DELETE localhost:8000/menus/4",
+     "out": [
+      "HTTP/1.1 404 Not Found",
+      "content-length: 37",
+      "content-type: application/json",
+      "",
+      "{\"detail\":\"4번 메뉴는 없어요\"}"
+     ],
+     "cwd": "~",
+     "note": "이미 없어서 404예요. 메뉴가 없는 상태는 한 번 지웠을 때와 같아요."
+    }
+   ]
+  },
+  {
+   "id": "dup",
+   "chain": "dup",
+   "page": 19,
+   "title": "지운 뒤에 번호가 겹치는 코드 고치기",
+   "part": "4 · DELETE로 내리기",
+   "code": "menus = [\n    {\"id\": 1, \"name\": \"아메리카노\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"라떼\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"모카\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"녹차\", \"price\": 4800, \"soldOut\": False},\n]\n\n\ndef next_menu_id():\n    return len(menus) + 1\n\n\ndef create_menu(name, price):\n    new = {\"name\": name, \"price\": price, \"soldOut\": False}\n    new[\"id\"] = next_menu_id()\n    menus.append(new)\n\n\ncreate_menu(\"유자차\", 5200)\ndel menus[3]  # 녹차 4번을 내려요\ncreate_menu(\"자몽에이드\", 5500)\nprint([m[\"id\"] for m in menus])",
+   "expect": [
+    "[1, 2, 3, 5, 6]"
+   ],
+   "diff": "고쳐 보는 칸이에요. 지금은 5번이 둘이에요. `next_menu_id()`가 가장 큰 id에 1을 더해 돌려주게 고쳐서 `[1, 2, 3, 5, 6]`이 나오게 해요."
+  },
+  {
+   "id": "none",
+   "chain": "none",
+   "page": 24,
+   "title": "없는 번호를 지우면 멈추는 코드 고치기",
+   "part": "6 · 자주 나는 오류",
+   "code": "menus = [\n    {\"id\": 1, \"name\": \"아메리카노\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"라떼\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"모카\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"녹차\", \"price\": 4800, \"soldOut\": False},\n]\n\n\ndef find_menu(menu_id):\n    for m in menus:\n        if m[\"id\"] == menu_id:\n            return m\n    return None\n\n\ndef delete_menu(menu_id):\n    menu = find_menu(menu_id)\n    menus.remove(menu)\n    return 204, None\n\n\nprint(delete_menu(4))\nprint(delete_menu(4))\nprint(len(menus))",
+   "expect": [
+    "(204, None)",
+    "(404, '4번 메뉴는 없어요')",
+    "3"
+   ],
+   "diff": "고쳐 보는 칸이에요. 같은 녹차를 두 번 지우면 `ValueError`가 나요. 실제 서버라면 500이에요. `remove` 앞에 두 줄을 넣어 두 번째에는 `(404, '4번 메뉴는 없어요')`가 나오게 해요. 여기서는 서버 대신 상태 코드와 본문을 짝으로 돌려줘요."
+  },
+  {
+   "id": "order",
+   "kind": "replay",
+   "page": 28,
+   "part": "7 · 실제 상황",
+   "title": "품절을 푼 라떼와 내린 녹차를 주문하기",
+   "steps": [
+    {
+     "cmd": "curl -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 2, \"qty\": 1}'",
+     "out": [
+      "{\"id\":1,\"menuId\":2,\"qty\":1,\"status\":\"접수\"}"
+     ],
+     "cwd": "~",
+     "note": "PUT으로 품절을 풀었으니 주문이 들어가요."
+    },
+    {
+     "cmd": "curl -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 4, \"qty\": 1}'",
+     "out": [
+      "{\"detail\":\"4번 메뉴는 없어요\"}"
+     ],
+     "cwd": "~",
+     "note": "6강의 create_order는 그대로인데 리스트에 녹차가 없어요. -i를 붙이면 상태 코드 400도 보여요."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+ImportError: Initializing ChatOpenAI requires the langchain-openai package. Please install it with `pip install langchain-openai`

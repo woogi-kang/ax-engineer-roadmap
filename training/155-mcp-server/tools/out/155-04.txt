@@ -1,0 +1,11 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Error executing tool get_price: '녹차 라떼'은(는) 메뉴에 없어요."
+    }
+  ],
+  "isError": true
+}
+Tool 'get_price' failed: "Error executing tool get_price: '녹차 라떼'은(는) 메뉴에 없어요."
+{"error":{"code":"tool_is_error","message":"Tool 'get_price' returned isError:true."}}

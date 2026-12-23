@@ -5,41 +5,58 @@
       "questions": [
         {
           "id": "c1",
-          "q": "`git add`를 치면 파일은 네 공간 중 어디로 가나요?",
+          "q": "파일을 고쳐서 `git add`와 `git commit`까지 하고 push는 하지 않았어요. 새 커밋은 지금 어디에 있나요?",
           "choices": [
-            "① 작업 폴더",
             "② 대기실",
             "③ 내 저장소",
-            "④ 원격 저장소(GitHub)"
+            "④ GitHub",
+            "③과 ④ 둘 다"
           ],
           "answer": 1,
-          "explain": "`add`는 커밋할 것을 대기실에 올려요. 대기실에 있는 것을 `commit`이 내 저장소에 기록하고, `push origin main`이 GitHub으로 보내요.",
+          "notes": [
+            "대기실은 커밋하기 전에 거치는 칸이에요. `commit`을 하면 다음 칸으로 넘어가요.",
+            "",
+            "GitHub에는 `git push origin main`을 쳐야 올라가요.",
+            "커밋은 내 컴퓨터에서 끝나는 일이에요. GitHub은 아직 이 커밋을 몰라요."
+          ],
+          "explain": "`commit`은 대기실에 있던 것을 내 컴퓨터의 `.git` 폴더에 기록해요. GitHub에 보내는 명령은 `push`예요.",
           "page": 4
         },
         {
           "id": "c2",
-          "q": "`origin`은 무엇인가요?",
+          "q": "`git push origin main`에서 `origin`은 무엇인가요?",
           "choices": [
-            "GitHub에 보내는 명령어",
-            "기본 브랜치 이름",
+            "GitHub에 보내라는 명령",
+            "기본 브랜치의 이름",
             "GitHub 주소의 별명",
-            "내가 지금 서 있는 커밋"
+            "내 GitHub 계정 이름"
           ],
           "answer": 2,
-          "explain": "`origin`은 명령어가 아니라 GitHub 주소에 붙인 별명이에요. 기본 브랜치 이름은 `main`, 지금 서 있는 곳은 `HEAD`예요.",
-          "page": 7
+          "notes": [
+            "보내라는 명령은 `push`예요. `origin`은 어디로 보낼지 알려 줘요.",
+            "기본 브랜치는 뒤에 적은 `main`이에요.",
+            "",
+            "계정 이름은 주소 안에 들어 있어요. `origin`은 그 주소 전체를 줄여 부르는 이름이에요."
+          ],
+          "explain": "`origin`은 명령어가 아니라 GitHub 주소에 붙인 별명이에요. 긴 주소를 매번 치지 않으려고 써요.",
+          "page": 6
         },
         {
           "id": "c3",
-          "q": "`git status`에 `Changes not staged for commit:` 아래로 파일이 보여요. 이 파일은 어떤 상태인가요?",
+          "q": "`git status`가 아래처럼 나왔어요. 지금 `git commit`을 하면 기록되는 파일은 무엇인가요?",
+          "code": "Changes to be committed:\n        new file:   menu.md\n\nUntracked files:\n        memo.md",
           "choices": [
-            "처음 보는 새 파일(Untracked)",
-            "대기실에 올라감(Staged)",
-            "고쳤지만 add 전(Modified)",
-            "마지막 커밋과 같음(Committed)"
+            "`menu.md`만",
+            "`memo.md`만",
+            "`menu.md`와 `memo.md`"
           ],
-          "answer": 2,
-          "explain": "`Changes not staged for commit:`은 고쳤지만 아직 `add`하지 않은 상태예요. 대기실에 올라간 파일은 `Changes to be committed:` 아래에 보여요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "`Untracked files:` 아래에 있는 파일은 Git이 처음 보는 파일이에요. add하지 않아서 빠져요.",
+            "`memo.md`는 아직 대기실 밖이에요. 같이 넣으려면 `git add memo.md`를 먼저 쳐요."
+          ],
+          "explain": "커밋에는 `Changes to be committed:` 아래, 곧 대기실에 있는 파일만 들어가요.",
           "page": 6
         }
       ]
@@ -48,43 +65,62 @@
       "part": "혼자 기록하기",
       "questions": [
         {
-          "id": "s1",
-          "q": "`hello.md`를 `git add`한 뒤에 `echo \"more\" >> hello.md`로 한 줄을 더 고쳤어요. 지금 바로 `git commit`하면 어떻게 되나요?",
+          "id": "s3",
+          "q": "`git config --global user.name \"홍길동\"`을 치면 이 이름은 어디에 쓰이나요?",
           "choices": [
-            "more까지 모두 커밋돼요",
-            "오류가 나서 커밋이 안 돼요",
-            "add할 때의 모습만 커밋되고 more는 빠져요",
-            "hello.md가 대기실에서 빠져요"
+            "지금 있는 저장소에서만",
+            "바로 다음 커밋 하나에만",
+            "GitHub 프로필 화면에",
+            "이 컴퓨터의 모든 저장소에"
           ],
-          "answer": 2,
-          "explain": "`add`는 그 순간의 사진을 대기실에 올려요. 그 뒤에 고친 more는 작업 폴더에만 있어서 커밋에 들어가지 않아요. 다시 `git add hello.md`를 해야 해요.",
-          "page": 15
+          "answer": 3,
+          "notes": [
+            "`--global`을 빼면 그렇게 돼요. `--global`은 저장소를 가리지 않아요.",
+            "설정은 바꿀 때까지 남아 있어요. 커밋마다 다시 치지 않아요.",
+            "내 컴퓨터의 Git에만 적어 두는 이름이에요. GitHub 계정은 바뀌지 않아요.",
+            ""
+          ],
+          "explain": "`--global`은 이 컴퓨터 전체에 적용돼요. 처음 한 번만 하면 되고, 이름은 커밋마다 작성자로 붙어요.",
+          "page": 8
+        },
+        {
+          "id": "s1",
+          "q": "아래처럼 쳤어요. 이 커밋에 기록된 `trip.md`의 내용은 무엇인가요?",
+          "code": "echo \"1일차\" > trip.md\ngit add trip.md\necho \"2일차\" >> trip.md\ngit commit -m \"docs: 여행 일정 추가\"",
+          "choices": [
+            "`1일차` 한 줄",
+            "`2일차` 한 줄",
+            "`1일차`와 `2일차` 두 줄",
+            "아무것도 기록되지 않아요"
+          ],
+          "answer": 0,
+          "notes": [
+            "",
+            "`>>`는 끝에 더하는 기호라 `1일차`가 지워지지 않아요. 그리고 `2일차`는 add하지 않았어요.",
+            "작업 폴더의 파일은 두 줄이에요. 커밋에는 add한 순간의 모습만 들어가요.",
+            "add한 뒤에 고쳐도 대기실의 내용은 그대로 남아서 커밋돼요."
+          ],
+          "explain": "`add`는 그 순간의 모습을 대기실에 올려요. 뒤에 더한 `2일차`까지 넣으려면 `git add trip.md`를 한 번 더 쳐야 해요.",
+          "page": 14
         },
         {
           "id": "s2",
-          "q": "커밋 메시지 규칙에 맞는 것은 무엇인가요?",
+          "q": "로그인 버튼에 잘못 적힌 글자를 고쳤어요. 규칙에 맞는 커밋 메시지는 무엇인가요?",
           "choices": [
-            "`수정`",
-            "`feat 회원가입 이메일 인증 추가`",
-            "`feat: 회원가입 이메일 인증 추가`",
-            "`진짜최종`"
-          ],
-          "answer": 2,
-          "explain": "타입, 콜론과 공백, 무엇을 했는지 순서로 써요. 새 기능은 `feat`, 버그 수정은 `fix`, 문서는 `docs`예요.",
-          "page": 18
-        },
-        {
-          "id": "s3",
-          "q": "`git config --global user.name \"홍길동\"`의 `--global`은 무슨 뜻인가요?",
-          "choices": [
-            "GitHub에도 이름을 등록해요",
-            "이 폴더에만 적용돼요",
-            "다음 커밋 하나에만 적용돼요",
-            "이 컴퓨터 전체에 적용돼서 한 번만 하면 돼요"
+            "`feat: 로그인 버튼 오타 수정`",
+            "`fix 로그인 버튼 오타 수정`",
+            "`로그인 버튼 오타 수정: fix`",
+            "`fix: 로그인 버튼 오타 수정`"
           ],
           "answer": 3,
-          "explain": "`--global`은 이 컴퓨터 전체에 적용돼요. 그래서 컴퓨터마다 처음 한 번만 하면 되고, 이름은 커밋마다 작성자로 붙어요.",
-          "page": 9
+          "notes": [
+            "`feat`은 새 기능을 넣었을 때 써요. 잘못된 것을 고쳤으니 `fix`예요.",
+            "타입 뒤에 콜론이 빠졌어요.",
+            "타입은 맨 앞에 적어요. 그래야 기록에서 `fix`만 훑어볼 수 있어요.",
+            ""
+          ],
+          "explain": "타입, 콜론과 공백, 무엇을 했는지 순서로 써요. 버그나 잘못된 글자를 고치면 `fix`예요.",
+          "page": 17
         }
       ]
     },
@@ -95,27 +131,40 @@
           "id": "g1",
           "q": "`git remote add origin https://github.com/kim/hello-git.git`을 쳤어요. 무엇이 바뀌었나요?",
           "choices": [
-            "주소에 별명 origin을 붙였고, 아직 보낸 것은 없어요",
-            "커밋이 GitHub으로 올라갔어요",
+            "내 커밋이 GitHub으로 올라갔어요",
             "GitHub에 빈 저장소가 생겼어요",
+            "GitHub 주소에 별명이 붙었어요",
             "GitHub의 파일을 받아 왔어요"
           ],
-          "answer": 0,
-          "explain": "`remote add`는 주소를 origin이라는 이름으로 등록만 해요. 출력이 없으면 성공이고, 커밋을 보내는 건 `git push origin main`이에요.",
-          "page": 20
+          "answer": 2,
+          "notes": [
+            "보내는 명령은 `git push origin main`이에요. 아직 아무것도 보내지 않았어요.",
+            "저장소는 GitHub 화면에서 먼저 만들어요. 이 명령은 내 컴퓨터에만 적어 둬요.",
+            "",
+            "받아 오는 명령은 `clone`, `fetch`, `pull`이에요."
+          ],
+          "explain": "`remote add`는 주소를 `origin`이라는 이름으로 등록만 해요. 출력이 없으면 성공이에요.",
+          "page": 19
         },
         {
           "id": "g2",
-          "q": "커밋을 하고 `git status`가 `working tree clean`이에요. 그런데 `git log --oneline`에서 `main`이 `origin/main`보다 한 칸 위에 있어요. 무슨 뜻인가요?",
+          "q": "`git status`는 `working tree clean`인데 `git log --oneline`은 아래와 같아요. GitHub에 아직 없는 커밋은 몇 개인가요?",
+          "code": "bcc1d5a (HEAD -> main) docs: 사용법 추가\n7279caf fix: 메뉴 오타 수정\n3948a69 (origin/main) docs: 여행 일정 보충",
           "choices": [
-            "GitHub에 내가 모르는 커밋이 있어요",
-            "커밋이 지워졌어요",
-            "GitHub에 아직 안 보낸 커밋이 하나 있어요",
-            "모두 GitHub과 같아요"
+            "없어요",
+            "1개",
+            "2개",
+            "3개"
           ],
           "answer": 2,
-          "explain": "`status`는 작업 폴더와 대기실만 봐요. `main`이 `origin/main`보다 위면 아직 push하지 않은 커밋이 있는 거예요. `git push origin main`으로 맞춰요.",
-          "page": 22
+          "notes": [
+            "`status`는 작업 폴더와 대기실만 봐요. clean이어도 push하지 않은 커밋이 있을 수 있어요.",
+            "맨 위 커밋만 센 거예요. `origin/main`보다 위에 있는 커밋을 모두 세요.",
+            "",
+            "`origin/main`이 붙은 `3948a69`는 GitHub에 이미 있어요."
+          ],
+          "explain": "`origin/main`은 내 컴퓨터가 기억하는 GitHub의 main 위치예요. 그보다 위에 있는 `bcc1d5a`와 `7279caf`는 `git push origin main`으로 보내요.",
+          "page": 21
         }
       ]
     },
@@ -124,42 +173,58 @@
       "questions": [
         {
           "id": "t1",
-          "q": "`git fetch origin`을 치면 어떻게 되나요?",
+          "q": "팀원이 `notice.md`를 GitHub에 올렸어요. 나는 `git fetch origin`만 치고 `ls`를 쳤어요. 어떻게 보이나요?",
           "choices": [
-            "받아서 내 main에 합쳐요",
-            "내 커밋을 GitHub으로 보내요",
-            "저장소를 통째로 새 폴더에 받아요",
-            "GitHub 소식을 받아만 오고 작업 폴더는 그대로예요"
+            "`notice.md`가 보여요",
+            "`notice.md`가 안 보여요",
+            "폴더가 비어 보여요"
           ],
-          "answer": 3,
-          "explain": "`fetch`는 받아만 와서 `origin/main`만 올라가요. 내 `main`과 작업 폴더는 그대로예요. 받아서 합치기까지 하는 건 `git pull origin main`이에요.",
-          "page": 25
+          "answer": 1,
+          "notes": [
+            "`fetch`는 작업 폴더를 건드리지 않아요. 파일이 나타나는 건 합친 뒤예요.",
+            "",
+            "원래 있던 내 파일은 그대로 있어요."
+          ],
+          "explain": "`fetch`는 소식을 받아 `origin/main` 이름표만 옮겨요. `git pull origin main`으로 합쳐야 `notice.md`가 내 폴더에 나타나요.",
+          "page": 24
         },
         {
           "id": "t2",
           "q": "`git pull origin main`은 어떤 두 일을 한 번에 하나요?",
           "choices": [
-            "`add`와 `commit`",
             "`fetch`와 `merge`",
-            "`clone`과 `cd`",
-            "`commit`과 `push`"
+            "`clone`과 `merge`",
+            "`fetch`와 `commit`",
+            "`add`와 `commit`"
           ],
-          "answer": 1,
-          "explain": "`pull`은 `git fetch origin`으로 받아 오고 `git merge origin/main`으로 내 것과 합치는 일을 한 번에 해요.",
-          "page": 27
+          "answer": 0,
+          "notes": [
+            "",
+            "`clone`은 저장소를 처음 받을 때 한 번만 써요.",
+            "받아 온 뒤에는 새로 기록하는 게 아니라 내 것에 합쳐요.",
+            "내가 고친 파일을 기록할 때 하는 일이에요. GitHub에서 받지 않아요."
+          ],
+          "explain": "`pull`은 `git fetch origin`으로 받고 `git merge origin/main`으로 합치는 일을 이어서 해요.",
+          "page": 26
         },
         {
           "id": "t3",
-          "q": "GitHub에 이미 있는 저장소로 작업을 시작할 때 쓰는 명령은 무엇인가요?",
+          "q": "팀원이 GitHub 저장소 주소를 보내 줬어요. 내 컴퓨터에는 아직 아무것도 없어요. 처음 칠 명령은 무엇인가요?",
           "choices": [
             "`git init`",
-            "`git clone 주소`",
+            "`git pull origin main`",
             "`git remote add origin 주소`",
-            "`git fetch origin`"
+            "`git clone 주소`"
           ],
-          "answer": 1,
-          "explain": "GitHub에 있으면 `git clone 주소`로 받고 새로 생긴 폴더로 `cd`해요. origin 등록도 저절로 돼요. GitHub에 아직 없을 때 `git init`과 `remote add`를 써요.",
-          "page": 28
+          "answer": 3,
+          "notes": [
+            "빈 저장소가 새로 생길 뿐이에요. 팀원이 쌓은 기록은 들어 있지 않아요.",
+            "아직 저장소가 없는 폴더라 `not a git repository` 오류가 나요.",
+            "저장소 안에서만 쓸 수 있는 명령이에요. 여기서는 `not a git repository` 오류가 나요.",
+            ""
+          ],
+          "explain": "GitHub에 이미 있는 저장소는 `clone`으로 받아요. 폴더 만들기와 origin 등록까지 한 번에 돼요.",
+          "page": 27
         }
       ]
     },
@@ -168,42 +233,57 @@
       "questions": [
         {
           "id": "r1",
-          "q": "잘못한 커밋을 이미 GitHub에 push했어요. 어떻게 되돌리나요?",
+          "q": "잘못한 커밋을 이미 push했고 팀원도 받아 갔어요. 무엇으로 되돌리나요?",
           "choices": [
             "`git reset HEAD~1`",
-            "`git reflog`",
-            "`.git` 폴더를 지워요",
-            "`git revert HEAD`"
+            "`git revert HEAD`",
+            "`git reset --hard HEAD~1`",
+            "`git reflog`"
           ],
-          "answer": 3,
-          "explain": "push한 커밋은 `revert`로 반대로 고친 커밋을 더해요. 팀원 기록은 그대로 둬요. `reset`은 push 전, 나만 가진 커밋에 써요.",
-          "page": 29
+          "answer": 1,
+          "notes": [
+            "내 기록에서만 커밋이 사라져요. 팀원의 기록과 어긋나서 다음 push가 거절돼요.",
+            "",
+            "push한 커밋을 지우는 건 `reset`과 같고, 고친 내용까지 사라져요.",
+            "지나간 기록을 보여 주기만 해요. 되돌리지는 않아요."
+          ],
+          "explain": "`revert`는 반대로 고친 커밋을 하나 더 쌓아요. 이미 나눈 기록은 그대로라 팀원과 어긋나지 않아요.",
+          "page": 28
         },
         {
           "id": "r2",
-          "q": "`git reset HEAD~1`처럼 옵션 없이 reset하면 커밋했던 변경은 어디에 남나요?",
+          "q": "push하지 않은 커밋이 두 개 있어요. `git reset HEAD~2`를 치면 어떻게 되나요?",
           "choices": [
-            "어디에도 남지 않고 사라져요",
-            "② 대기실",
-            "① 작업 폴더",
-            "④ GitHub"
+            "커밋 두 개가 취소되고 고친 내용은 남아요",
+            "커밋 두 개와 고친 내용이 모두 지워져요",
+            "두 번째로 오래된 커밋 하나만 취소돼요"
           ],
-          "answer": 2,
-          "explain": "옵션이 없으면 `--mixed`예요. 커밋을 취소하고 대기실은 비우고, 변경은 작업 폴더에 남아요. 그래서 `hello.md`가 Modified로 보여요. `--hard`만 변경까지 지워요.",
-          "page": 32
+          "answer": 0,
+          "notes": [
+            "",
+            "고친 내용까지 지우는 건 `--hard`를 붙였을 때예요.",
+            "`HEAD~2`는 두 칸 앞이라는 뜻이에요. 그 뒤에 쌓인 커밋이 모두 취소돼요."
+          ],
+          "explain": "옵션이 없으면 이름표만 두 칸 뒤로 가고, 커밋에 들어 있던 변경은 작업 폴더에 남아요. 고쳐서 다시 커밋하면 돼요.",
+          "page": 31
         },
         {
           "id": "r3",
-          "q": "`reset`으로 지운 커밋을 다시 찾을 때 보는 명령은 무엇인가요?",
+          "q": "장바구니 커밋을 `reset`으로 지웠다가 다시 찾고 싶어요. `git reset --hard` 뒤에 무엇을 적나요?",
+          "code": "3948a69 HEAD@{0}: reset: moving to HEAD~1\n039162b HEAD@{1}: commit: feat: 장바구니 추가\n3948a69 HEAD@{2}: reset: moving to HEAD~2\nbcc1d5a HEAD@{3}: commit: docs: 사용법 추가",
           "choices": [
-            "`git log --oneline`",
-            "`git status`",
-            "`git fetch origin`",
-            "`git reflog`"
+            "`3948a69`",
+            "`bcc1d5a`",
+            "`039162b`"
           ],
-          "answer": 3,
-          "explain": "지운 커밋은 `log`에 안 보여요. `git reflog`에는 HEAD가 움직인 기록이 최신순으로 남아서 해시를 찾을 수 있어요. reflog는 내 컴퓨터에만 있어요.",
-          "page": 33
+          "answer": 2,
+          "notes": [
+            "지금 서 있는 자리예요. 여기로 가면 아무것도 바뀌지 않아요.",
+            "사용법을 추가한 다른 커밋이에요.",
+            ""
+          ],
+          "explain": "`git reflog`는 HEAD가 움직인 기록을 최신순으로 보여 줘요. 메시지에서 `장바구니 추가`를 찾고 그 줄 맨 앞의 해시를 써요.",
+          "page": 32
         }
       ]
     },
@@ -211,43 +291,61 @@
       "part": "문제 해결",
       "questions": [
         {
-          "id": "p1",
-          "q": "`git push`만 쳤더니 `fatal: The current branch main has no upstream branch.`가 나요. 수업에서는 어떻게 치나요?",
+          "id": "p2",
+          "q": "`git add`를 쳤더니 `index.lock': File exists.`가 나왔어요. VS Code에서는 커밋이 아직 돌고 있어요. 먼저 무엇을 하나요?",
           "choices": [
-            "`git push -u origin main`",
-            "`git push --force`",
-            "`git push origin main`",
-            "`git push --set-upstream origin main`"
+            "`rm .git/index.lock`을 쳐요",
+            "`rm -rf .git`을 쳐요",
+            "VS Code의 커밋이 끝나기를 기다려요",
+            "`git push origin main`을 쳐요"
           ],
           "answer": 2,
-          "explain": "어디로(`origin`), 무엇을(`main`) 항상 끝까지 적어요. 에러가 `--set-upstream`(`-u`)을 권해도 쓰지 않아요.",
-          "page": 41
+          "notes": [
+            "지금은 진짜로 쓰는 중인 팻말이에요. 도는 작업이 없을 때만 지워요.",
+            "`.git`에는 지금까지의 커밋이 모두 들어 있어요. 지우면 기록이 사라져요.",
+            "",
+            "대기실이 잠긴 것과 GitHub에 보내는 일은 관계가 없어요."
+          ],
+          "explain": "`index.lock`은 Git의 사용 중 팻말이라 작업이 끝나면 저절로 사라져요. 도는 작업이 없는데도 남아 있으면 그때 `rm .git/index.lock`으로 그 파일 하나만 지워요.",
+          "page": 35
         },
         {
-          "id": "p2",
-          "q": "`git add hello.md`에서 `index.lock': File exists.`가 났어요. 다른 git 작업이 끝난 것을 확인한 뒤 무엇을 지우나요?",
+          "id": "p1",
+          "q": "`git push`만 쳤더니 아래 오류가 나와요. 이 수업에서는 어떻게 치나요?",
+          "code": "fatal: The current branch main has no upstream branch.",
           "choices": [
-            "`.git` 폴더 전체",
-            "`.git/index`",
-            "`.git/index.lock` 하나",
-            "`hello.md`"
+            "`git push -u origin main`",
+            "`git push origin main`",
+            "`git push --force`",
+            "`git pull origin main`"
           ],
-          "answer": 2,
-          "explain": "index.lock은 Git의 사용 중 팻말이에요. `rm .git/index.lock`으로 팻말만 떼고 아까 명령을 다시 쳐요. index나 .git 폴더는 지우지 않아요.",
+          "answer": 1,
+          "notes": [
+            "`-u`로 짝을 지어 두는 방법이에요. 이 수업에서는 쓰지 않아요.",
+            "",
+            "어디로 보낼지 적지 않은 건 그대로라 같은 오류가 나요. 팀원 커밋을 지울 수도 있는 옵션이에요.",
+            "받아 오는 명령이에요. 보내는 문제는 풀리지 않아요."
+          ],
+          "explain": "어디로(`origin`), 무엇을(`main`) 보낼지 항상 끝까지 적어요.",
           "page": 38
         },
         {
           "id": "p3",
-          "q": "push가 거절돼서 `git pull origin main`을 쳤더니 `fatal: Need to specify how to reconcile divergent branches.`가 나요. 처음 한 번 쳐 둘 설정은 무엇인가요?",
+          "q": "push가 거절돼서 `git pull origin main`을 쳤더니 아래 오류로 멈췄어요. 처음 한 번 쳐 둘 설정은 무엇인가요?",
+          "code": "fatal: Need to specify how to reconcile divergent branches.",
           "choices": [
             "`git config --global pull.rebase false`",
             "`git config --global pull.rebase true`",
-            "`git config --global pull.ff only`",
-            "`git push --force`"
+            "`git config --global pull.ff only`"
           ],
           "answer": 0,
-          "explain": "`pull.rebase false`는 받아서 merge로 합치라는 설정이에요. 처음 한 번만 치고 다시 `git pull origin main`, `git push origin main`을 해요. `--force`는 쓰지 않아요.",
-          "page": 43
+          "notes": [
+            "",
+            "`true`는 rebase라는 다른 방법으로 합쳐요. 이 수업에서는 merge로 합쳐요.",
+            "갈라지지 않았을 때만 받겠다는 설정이라 지금처럼 갈라지면 계속 멈춰요."
+          ],
+          "explain": "`pull.rebase false`는 받아서 merge로 합치라는 설정이에요. 그다음 `git pull origin main`, `git push origin main`을 다시 쳐요.",
+          "page": 39
         }
       ]
     }

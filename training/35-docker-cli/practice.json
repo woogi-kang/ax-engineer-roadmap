@@ -4,11 +4,51 @@
  "source": "35-docker-cli/tools/out.json(tools/demo.py)로 실제 실행한 출력",
  "cells": [
   {
-   "id": "c-load",
-   "page": 1,
-   "title": "Docker 5",
-   "part": "들어가기",
+   "id": "c-up",
+   "page": 27,
+   "title": "up -d로 켜고 ps로 보고 exec로 들어가요",
+   "part": "5. YAML과 compose",
    "steps": [
+    {
+     "cmd": "docker compose up -d",
+     "out": [
+      "[+] up 3/3",
+      " ✔ Network shop-demo_default Created                                        0.0s",
+      " ✔ Volume shop-demo_pgdata   Created                                        0.0s",
+      " ✔ Container my-pg           Started                                        0.2s"
+     ],
+     "cwd": "~/shop-demo"
+    }
+   ]
+  },
+  {
+   "id": "c-ps",
+   "page": 27,
+   "title": "up -d로 켜고 ps로 보고 exec로 들어가요",
+   "part": "5. YAML과 compose",
+   "steps": [
+    {
+     "cmd": "docker compose ps",
+     "out": [
+      "NAME      IMAGE         COMMAND                  SERVICE   CREATED         STATUS         PORTS",
+      "my-pg     postgres:18   \"docker-entrypoint.s…\"   db        3 seconds ago   Up 2 seconds   0.0.0.0:5432->5432/tcp"
+     ],
+     "cwd": "~/shop-demo"
+    }
+   ]
+  },
+  {
+   "id": "c-load",
+   "page": 27,
+   "title": "compose로 켠 my-pg에 상품 파일을 넣어요",
+   "part": "5. YAML과 compose",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# 컨테이너를 막 켜고 ready 줄을 확인했어요. 폴더에 shop_demo.sql이 있어요."
+     ]
+    },
     {
      "cmd": "docker exec -i my-pg psql -U postgres < shop_demo.sql",
      "out": [
@@ -19,7 +59,8 @@
       "CREATE TABLE",
       "INSERT 0 5"
      ],
-     "cwd": "~/shop-demo"
+     "cwd": "~/shop-demo",
+     "note": "-i로 내 폴더의 파일을 컨테이너 안 psql에 넘겨요."
     }
    ]
   },
@@ -30,9 +71,9 @@
    "part": "1. 명령 읽는 법",
    "steps": [
     {
-     "cmd": "docker run -d --name my-pg -e POSTGRES_PASSWORD=admin1234 -p 5432:5432 postgres:18",
+     "cmd": "docker run -d --name my-pg -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 postgres:18",
      "out": [
-      "b64cc6816076fd241aa3b34121f80f477313a530b3931baf5b0b2e622c154793"
+      "0a7a8cc0c2670e72a8b8ed02204aa4a27b5672a179be8bb0e8fbe4abf424cde6"
      ],
      "cwd": "~/shop-demo"
     }
@@ -40,33 +81,25 @@
   },
   {
    "id": "conflict",
-   "page": 5,
-   "title": "docker 다음은 할 일, 그 뒤에 옵션과 이름이 와요",
-   "part": "1. 명령 읽는 법",
+   "page": 31,
+   "title": "같은 이름으로 또 켜면 Conflict가 나와요",
+   "part": "6. 오류와 실제 상황",
    "steps": [
     {
-     "cmd": "docker run -d --name my-pg -e POSTGRES_PASSWORD=admin1234 -p 5432:5432 postgres:18",
+     "cmd": "",
      "out": [
-      "docker: Error response from daemon: Conflict. The container name \"/my-pg\" is already in use by container \"b64cc6816076fd241aa3b34121f80f477313a530b3931baf5b0b2e622c154793\". You have to remove (or rename) that container to be able to reuse that name.",
+      "# my-pg가 켜져 있는데 같은 명령을 한 번 더 쳐 봐요."
+     ]
+    },
+    {
+     "cmd": "docker run -d --name my-pg -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 postgres:18",
+     "out": [
+      "docker: Error response from daemon: Conflict. The container name \"/my-pg\" is already in use by container \"0a7a8cc0c2670e72a8b8ed02204aa4a27b5672a179be8bb0e8fbe4abf424cde6\". You have to remove (or rename) that container to be able to reuse that name.",
       "",
       "Run 'docker run --help' for more information"
      ],
-     "cwd": "~/shop-demo"
-    }
-   ]
-  },
-  {
-   "id": "run-again",
-   "page": 5,
-   "title": "docker 다음은 할 일, 그 뒤에 옵션과 이름이 와요",
-   "part": "1. 명령 읽는 법",
-   "steps": [
-    {
-     "cmd": "docker run -d --name my-pg -e POSTGRES_PASSWORD=admin1234 -p 5432:5432 postgres:18",
-     "out": [
-      "0f29903380a9023e9b3b3d56997b80edc59464e073b6c482741e268a7f96f5c6"
-     ],
-     "cwd": "~/shop-demo"
+     "cwd": "~/shop-demo",
+     "note": "같은 이름은 두 번 못 써요. docker rm my-pg로 지우거나 다른 이름을 써요."
     }
    ]
   },
@@ -80,22 +113,21 @@
      "cmd": "docker pull postgres:18",
      "out": [
       "18: Pulling from library/postgres",
-      "c522c10deb9e: Pull complete",
-      "0f4e9e89c4f1: Pull complete",
-      "a0801e4a92e2: Pull complete",
-      "c7260c2ff2f1: Pull complete",
-      "37fb86c2a767: Pull complete",
-      "40460eaf9c40: Pull complete",
-      "da492ba3da26: Pull complete",
-      "203041b645ed: Pull complete",
-      "54d27a158f33: Pull complete",
-      "dc561e7040ab: Pull complete",
-      "886ba731412b: Pull complete",
-      "a2377f1d223b: Pull complete",
-      "d7059c4e68bc: Pull complete",
-      "74d8c6acba64: Download complete",
-      "734401bb022b: Download complete",
-      "Digest: sha256:b9f6b8ff03b62f3cfd9d9ba3fe56226a9991c79d3fb46fd46536263bf02be553",
+      "7cb67b3b537a: Pull complete",
+      "84a852dae169: Pull complete",
+      "40748add9f4f: Pull complete",
+      "edf2405c6afe: Pull complete",
+      "8e4857f35fce: Pull complete",
+      "0f12a37b90bb: Pull complete",
+      "a1361b767ece: Pull complete",
+      "c1436cf65049: Pull complete",
+      "7fe3468bf416: Pull complete",
+      "1c59edd7eb40: Pull complete",
+      "0afa8bd0fe3a: Pull complete",
+      "61061a425fb0: Pull complete",
+      "59e8b6ceb028: Download complete",
+      "3c65b9afb00e: Download complete",
+      "Digest: sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328",
       "Status: Downloaded newer image for postgres:18",
       "docker.io/library/postgres:18"
      ],
@@ -113,7 +145,7 @@
      "cmd": "docker images",
      "out": [
       "IMAGE         ID             DISK USAGE   CONTENT SIZE   EXTRA",
-      "postgres:18   b9f6b8ff03b6        676MB          175MB        "
+      "postgres:18   64c8b0d31e4a        676MB          175MB        "
      ],
      "cwd": "~/shop-demo"
     }
@@ -126,10 +158,16 @@
    "part": "2. 이미지와 컨테이너",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# 5쪽의 명령으로 my-pg를 켠 다음이에요."
+     ]
+    },
+    {
      "cmd": "docker ps",
      "out": [
       "CONTAINER ID   IMAGE         COMMAND                  CREATED         STATUS         PORTS                    NAMES",
-      "b64cc6816076   postgres:18   \"docker-entrypoint.s…\"   2 seconds ago   Up 2 seconds   0.0.0.0:5432->5432/tcp   my-pg"
+      "0a7a8cc0c267   postgres:18   \"docker-entrypoint.s…\"   3 seconds ago   Up 2 seconds   0.0.0.0:5432->5432/tcp   my-pg"
      ],
      "cwd": "~/shop-demo"
     }
@@ -142,13 +180,31 @@
    "part": "2. 이미지와 컨테이너",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# my-pg가 5432번을 쓰고 있어요. 이름만 my-pg2로 바꿔 켜 봐요."
+     ]
+    },
+    {
+     "cmd": "docker run -d --name my-pg2 -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 postgres:18",
+     "out": [
+      "bcad2776b7d953d1c2deaa1c9d90beb205d8eb804c780cf2d3c6794d2932c637",
+      "docker: Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint my-pg2 (11cf95f53f6bc2cfadabd42028ae8ec38be808d4a348855fc17a863bf18dfb93): Bind for 0.0.0.0:5432 failed: port is already allocated",
+      "",
+      "Run 'docker run --help' for more information"
+     ],
+     "cwd": "~/shop-demo",
+     "note": "이름은 달라도 5432번이 겹쳐서 못 켜요."
+    },
+    {
      "cmd": "docker ps -a",
      "out": [
-      "CONTAINER ID   IMAGE         COMMAND                  CREATED                  STATUS         PORTS                    NAMES",
-      "95d0c81b1e27   postgres:18   \"docker-entrypoint.s…\"   Less than a second ago   Created                                 my-pg2",
-      "b64cc6816076   postgres:18   \"docker-entrypoint.s…\"   3 seconds ago            Up 2 seconds   0.0.0.0:5432->5432/tcp   my-pg"
+      "CONTAINER ID   IMAGE         COMMAND                  CREATED         STATUS         PORTS                    NAMES",
+      "bcad2776b7d9   postgres:18   \"docker-entrypoint.s…\"   1 second ago    Created                                 my-pg2",
+      "0a7a8cc0c267   postgres:18   \"docker-entrypoint.s…\"   4 seconds ago   Up 2 seconds   0.0.0.0:5432->5432/tcp   my-pg"
      ],
-     "cwd": "~/shop-demo"
+     "cwd": "~/shop-demo",
+     "note": "my-pg2는 Created에서 멈췄어요. docker rm my-pg2로 지워요."
     }
    ]
   },
@@ -174,12 +230,19 @@
    "part": "2. 이미지와 컨테이너",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# docker stop my-pg로 끈 다음이에요."
+     ]
+    },
+    {
      "cmd": "docker ps -a",
      "out": [
       "CONTAINER ID   IMAGE         COMMAND                  CREATED         STATUS                              PORTS     NAMES",
-      "b64cc6816076   postgres:18   \"docker-entrypoint.s…\"   3 seconds ago   Exited (0) Less than a second ago             my-pg"
+      "0a7a8cc0c267   postgres:18   \"docker-entrypoint.s…\"   4 seconds ago   Exited (0) Less than a second ago             my-pg"
      ],
-     "cwd": "~/shop-demo"
+     "cwd": "~/shop-demo",
+     "note": "STATUS가 Exited예요. 꺼져도 남아 있어요."
     }
    ]
   },
@@ -199,6 +262,23 @@
    ]
   },
   {
+   "id": "logs-tail",
+   "page": 11,
+   "title": "logs --tail 3은 마지막 세 줄만 보여 줘요",
+   "part": "2. 이미지와 컨테이너",
+   "steps": [
+    {
+     "cmd": "docker logs --tail 3 my-pg",
+     "out": [
+      "2026-11-30 14:38:06.114 UTC [1] LOG:  listening on Unix socket \"/var/run/postgresql/.s.PGSQL.5432\"",
+      "2026-11-30 14:38:06.118 UTC [32] LOG:  database system was shut down at 2026-11-30 14:38:05 UTC",
+      "2026-11-30 14:38:06.121 UTC [1] LOG:  database system is ready to accept connections"
+     ],
+     "cwd": "~/shop-demo"
+    }
+   ]
+  },
+  {
    "id": "logs-f",
    "page": 11,
    "title": "logs --tail은 마지막 몇 줄만, -f는 새 기록을 계속 보여 줘요",
@@ -207,10 +287,11 @@
     {
      "cmd": "docker logs -f --tail 1 my-pg",
      "out": [
-      "2026-11-13 04:44:40.139 UTC [1] LOG:  database system is ready to accept connections",
+      "2026-11-30 14:38:06.121 UTC [1] LOG:  database system is ready to accept connections",
       "^C"
      ],
-     "cwd": "~/shop-demo"
+     "cwd": "~/shop-demo",
+     "note": "Ctrl+C를 눌러 멈췄어요. 컨테이너는 계속 켜져 있어요."
     }
    ]
   },
@@ -221,11 +302,18 @@
    "part": "2. 이미지와 컨테이너",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# my-pg가 켜져 있어요."
+     ]
+    },
+    {
      "cmd": "docker rm my-pg",
      "out": [
       "Error response from daemon: cannot remove container \"my-pg\": container is running: stop the container before removing or force remove"
      ],
-     "cwd": "~/shop-demo"
+     "cwd": "~/shop-demo",
+     "note": "먼저 docker stop my-pg로 꺼요."
     }
    ]
   },
@@ -236,11 +324,18 @@
    "part": "2. 이미지와 컨테이너",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# my-pg 컨테이너가 아직 있어요."
+     ]
+    },
+    {
      "cmd": "docker rmi postgres:18",
      "out": [
-      "Error response from daemon: conflict: unable to delete postgres:18 (must be forced) - container b64cc6816076 is using its referenced image b9f6b8ff03b6"
+      "Error response from daemon: conflict: unable to delete postgres:18 (must be forced) - container 0a7a8cc0c267 is using its referenced image 64c8b0d31e4a"
      ],
-     "cwd": "~/shop-demo"
+     "cwd": "~/shop-demo",
+     "note": "이 이미지를 쓰는 컨테이너를 먼저 지워요."
     }
    ]
   },
@@ -266,9 +361,36 @@
    "part": "2. 이미지와 컨테이너",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# my-pg를 끈 다음이에요."
+     ]
+    },
+    {
      "cmd": "docker rm my-pg",
      "out": [
       "my-pg"
+     ],
+     "cwd": "~/shop-demo"
+    }
+   ]
+  },
+  {
+   "id": "run-again",
+   "page": 14,
+   "title": "파일을 넣어 볼 my-pg를 새로 켜요",
+   "part": "3. 컨테이너 안에서 작업하기",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# 12쪽에서 my-pg를 지웠어요. 같은 이름으로 새로 켜요."
+     ]
+    },
+    {
+     "cmd": "docker run -d --name my-pg -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 postgres:18",
+     "out": [
+      "ccefb8d7335b728d8d7b33a93f3e12c3e8e697074cc0ee7f2a8ab6ff569ebec5"
      ],
      "cwd": "~/shop-demo"
     }
@@ -281,9 +403,16 @@
    "part": "3. 컨테이너 안에서 작업하기",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# 방금 켠 my-pg예요. 파일은 아직 넣지 않았어요."
+     ]
+    },
+    {
      "cmd": "docker exec my-pg ls /tmp",
      "out": [],
-     "cwd": "~/shop-demo"
+     "cwd": "~/shop-demo",
+     "note": "/tmp가 비어 있어서 아무것도 안 나와요."
     }
    ]
   },
@@ -309,6 +438,12 @@
    "part": "3. 컨테이너 안에서 작업하기",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# docker cp로 파일을 넣은 다음이에요."
+     ]
+    },
+    {
      "cmd": "docker exec my-pg ls /tmp",
      "out": [
       "shop_demo.sql"
@@ -328,7 +463,8 @@
      "out": [
       "Successfully copied 610B (transferred 2.56kB) to /home/kim/shop-demo/copy.sql"
      ],
-     "cwd": "~/shop-demo"
+     "cwd": "~/shop-demo",
+     "note": "컨테이너의 파일을 copy.sql이라는 이름으로 꺼냈어요."
     }
    ]
   },
@@ -338,6 +474,12 @@
    "title": "docker cp는 내 폴더와 컨테이너 사이에서 파일을 복사해요",
    "part": "3. 컨테이너 안에서 작업하기",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# docker cp로 copy.sql을 꺼낸 다음이에요."
+     ]
+    },
     {
      "cmd": "ls",
      "out": [
@@ -354,6 +496,12 @@
    "part": "3. 컨테이너 안에서 작업하기",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# docker cp로 /tmp에 넣은 파일을 실행해요."
+     ]
+    },
+    {
      "cmd": "docker exec -it my-pg psql -U postgres -f /tmp/shop_demo.sql",
      "out": [
       "psql:/tmp/shop_demo.sql:2: NOTICE:  database \"shop_demo\" does not exist, skipping",
@@ -363,49 +511,16 @@
       "CREATE TABLE",
       "INSERT 0 5"
      ],
-     "cwd": "~/shop-demo"
-    }
-   ]
-  },
-  {
-   "id": "it-redirect",
-   "page": 18,
-   "title": "< 로 넘길 때 -it를 쓰면 거절돼요",
-   "part": "3. 컨테이너 안에서 작업하기",
-   "steps": [
-    {
-     "cmd": "docker exec -it my-pg psql -U postgres < shop_demo.sql",
-     "out": [
-      "cannot attach stdin to a TTY-enabled container because stdin is not a terminal"
-     ],
-     "cwd": "~/shop-demo"
-    }
-   ]
-  },
-  {
-   "id": "i-redirect",
-   "page": 18,
-   "title": "< 로 넘길 때 -it를 쓰면 거절돼요",
-   "part": "3. 컨테이너 안에서 작업하기",
-   "steps": [
-    {
-     "cmd": "docker exec -i my-pg psql -U postgres < shop_demo.sql",
-     "out": [
-      "DROP DATABASE",
-      "CREATE DATABASE",
-      "You are now connected to database \"shop_demo\" as user \"postgres\".",
-      "CREATE TABLE",
-      "INSERT 0 5"
-     ],
-     "cwd": "~/shop-demo"
+     "cwd": "~/shop-demo",
+     "note": "NOTICE는 오류가 아니에요. 아직 없어서 지울 것이 없다는 말이에요."
     }
    ]
   },
   {
    "id": "sel",
-   "page": 20,
-   "title": "볼륨을 붙이면 컨테이너를 지워도 상품이 남아요",
-   "part": "4. 볼륨",
+   "page": 16,
+   "title": "넣은 상품 다섯 개를 SELECT로 확인해요",
+   "part": "3. 컨테이너 안에서 작업하기",
    "steps": [
     {
      "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo -c \"SELECT * FROM product\"",
@@ -424,25 +539,108 @@
    ]
   },
   {
-   "id": "enter",
-   "page": 20,
-   "title": "볼륨을 붙이면 컨테이너를 지워도 상품이 남아요",
-   "part": "4. 볼륨",
+   "id": "it-redirect",
+   "page": 18,
+   "title": "< 로 넘길 때 -it를 쓰면 거절돼요",
+   "part": "3. 컨테이너 안에서 작업하기",
    "steps": [
+    {
+     "cmd": "docker exec -it my-pg psql -U postgres < shop_demo.sql",
+     "out": [
+      "cannot attach stdin to a TTY-enabled container because stdin is not a terminal"
+     ],
+     "cwd": "~/shop-demo",
+     "note": "파일을 넘길 때는 -t를 못 써요. -i만 써요."
+    }
+   ]
+  },
+  {
+   "id": "i-redirect",
+   "page": 17,
+   "title": "-i만 붙이면 <로 넘긴 파일이 들어가요",
+   "part": "3. 컨테이너 안에서 작업하기",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# shop_demo가 이미 있어요. 지우고 다시 만들어요."
+     ]
+    },
+    {
+     "cmd": "docker exec -i my-pg psql -U postgres < shop_demo.sql",
+     "out": [
+      "DROP DATABASE",
+      "CREATE DATABASE",
+      "You are now connected to database \"shop_demo\" as user \"postgres\".",
+      "CREATE TABLE",
+      "INSERT 0 5"
+     ],
+     "cwd": "~/shop-demo"
+    }
+   ]
+  },
+  {
+   "id": "bash",
+   "page": 15,
+   "title": "bash로 들어가서 파일을 봐요",
+   "part": "3. 컨테이너 안에서 작업하기",
+   "steps": [
+    {
+     "cmd": "docker exec -it my-pg bash",
+     "out": [],
+     "cwd": "~/shop-demo"
+    },
+    {
+     "cmd": "ls /tmp",
+     "out": [
+      "shop_demo.sql"
+     ],
+     "ps": "root@ccefb8d7335b:/#"
+    },
+    {
+     "cmd": "exit",
+     "out": [
+      "exit"
+     ],
+     "ps": "root@ccefb8d7335b:/#",
+     "note": "내 터미널로 돌아왔어요."
+    }
+   ]
+  },
+  {
+   "id": "enter",
+   "page": 15,
+   "title": "psql로 바로 들어가요",
+   "part": "3. 컨테이너 안에서 작업하기",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# 16쪽의 shop_demo.sql을 실행한 my-pg예요."
+     ]
+    },
     {
      "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo",
      "out": [
-      "psql (18.7 (Debian 18.7-1.pgdg13+2))",
-      "Type \"help\" for help.",
-      "",
-      "shop_demo=# \\dt",
+      "psql (18.7 (Debian 18.7-1.pgdg13+5))",
+      "Type \"help\" for help."
+     ],
+     "cwd": "~/shop-demo"
+    },
+    {
+     "cmd": "\\dt",
+     "out": [
       "           List of tables",
       " Schema |  Name   | Type  |  Owner",
       "--------+---------+-------+----------",
       " public | product | table | postgres",
-      "(1 row)",
-      "",
-      "shop_demo=# \\d product",
+      "(1 row)"
+     ],
+     "ps": "shop_demo=#"
+    },
+    {
+     "cmd": "\\d product",
+     "out": [
       "                                    Table \"public.product\"",
       " Column |          Type          | Collation | Nullable |               Default",
       "--------+------------------------+-----------+----------+-------------------------------------",
@@ -451,11 +649,16 @@
       " price  | integer                |           | not null |",
       " stock  | integer                |           | not null |",
       "Indexes:",
-      "    \"product_pkey\" PRIMARY KEY, btree (id)",
-      "",
-      "shop_demo=# \\q"
+      "    \"product_pkey\" PRIMARY KEY, btree (id)"
      ],
-     "cwd": "~/shop-demo"
+     "ps": "shop_demo=#",
+     "note": "이름, 타입, 빈칸을 허락하는지(Nullable)가 나와요."
+    },
+    {
+     "cmd": "\\q",
+     "out": [],
+     "ps": "shop_demo=#",
+     "note": "내 터미널로 돌아왔어요."
     }
    ]
   },
@@ -466,9 +669,15 @@
    "part": "4. 볼륨",
    "steps": [
     {
-     "cmd": "docker run -d --name my-pg -e POSTGRES_PASSWORD=admin1234 -p 5432:5432 -v pgdata:/var/lib/postgresql postgres:18",
+     "cmd": "",
      "out": [
-      "1bb2985a53570708f7efc19cf0f1bd50e022dc9153fc14ce194908bf1cde8b62"
+      "# 앞의 my-pg는 지웠고, docker volume create pgdata로 볼륨을 만들어 뒀어요."
+     ]
+    },
+    {
+     "cmd": "docker run -d --name my-pg -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 -v pgdata:/var/lib/postgresql postgres:18",
+     "out": [
+      "7b9b79d3687d27d3e80deaccef89728fc2f13cdadb93ec9fed00a06d8b8fb75b"
      ],
      "cwd": "~/shop-demo"
     }
@@ -480,6 +689,12 @@
    "title": "볼륨을 붙이면 컨테이너를 지워도 상품이 남아요",
    "part": "4. 볼륨",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# pgdata를 붙여 켠 my-pg예요. ready 줄이 두 번 나온 뒤에 쳐요."
+     ]
+    },
     {
      "cmd": "docker exec -i my-pg psql -U postgres < shop_demo.sql",
      "out": [
@@ -501,9 +716,15 @@
    "part": "4. 볼륨",
    "steps": [
     {
-     "cmd": "docker run -d --name my-pg -e POSTGRES_PASSWORD=admin1234 -p 5432:5432 -v pgdata:/var/lib/postgresql postgres:18",
+     "cmd": "",
      "out": [
-      "715280d2bf1fb5ddcdd27f164e05901cabe17fc40b4f325114d1f335767480ec"
+      "# 앞의 my-pg를 stop, rm으로 지운 다음이에요. 같은 pgdata를 붙여 새로 켜요."
+     ]
+    },
+    {
+     "cmd": "docker run -d --name my-pg -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 -v pgdata:/var/lib/postgresql postgres:18",
+     "out": [
+      "50a3d5d146f0334591bbd13a5c10ea94a878762919a53545e61f4cc83d95ba80"
      ],
      "cwd": "~/shop-demo"
     }
@@ -516,6 +737,12 @@
    "part": "4. 볼륨",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# 같은 pgdata를 붙여 새로 켠 my-pg예요. 파일은 다시 넣지 않았어요."
+     ]
+    },
+    {
      "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo -c \"SELECT * FROM product\"",
      "out": [
       " id |     name      | price  | stock",
@@ -527,7 +754,8 @@
       "  5 | 노트북 거치대 |  24000 |     7",
       "(5 rows)"
      ],
-     "cwd": "~/shop-demo"
+     "cwd": "~/shop-demo",
+     "note": "지우기 전에 넣은 상품이 그대로 있어요."
     }
    ]
   },
@@ -538,11 +766,18 @@
    "part": "4. 볼륨",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# my-pg가 pgdata를 붙인 채 켜져 있어요."
+     ]
+    },
+    {
      "cmd": "docker volume rm pgdata",
      "out": [
-      "Error response from daemon: remove pgdata: volume is in use - [1bb2985a53570708f7efc19cf0f1bd50e022dc9153fc14ce194908bf1cde8b62]"
+      "Error response from daemon: remove pgdata: volume is in use - [7b9b79d3687d27d3e80deaccef89728fc2f13cdadb93ec9fed00a06d8b8fb75b]"
      ],
-     "cwd": "~/shop-demo"
+     "cwd": "~/shop-demo",
+     "note": "대괄호 안은 이 볼륨을 쓰는 컨테이너 ID예요."
     }
    ]
   },
@@ -575,6 +810,12 @@
    "part": "4. 볼륨",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# my-pg를 stop, rm으로 지운 다음이에요."
+     ]
+    },
+    {
      "cmd": "docker volume rm pgdata",
      "out": [
       "pgdata"
@@ -590,11 +831,18 @@
    "part": "4. 볼륨",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# pgdata를 지운 다음이에요."
+     ]
+    },
+    {
      "cmd": "docker volume ls",
      "out": [
       "DRIVER    VOLUME NAME"
      ],
-     "cwd": "~/shop-demo"
+     "cwd": "~/shop-demo",
+     "note": "내 화면에 긴 이름이 남아 있으면 -v 없이 켰던 컨테이너의 볼륨이에요."
     }
    ]
   },
@@ -612,7 +860,7 @@
       "  db:",
       "    container_name: my-pg",
       "    environment:",
-      "      POSTGRES_PASSWORD: admin1234",
+      "      POSTGRES_PASSWORD: cafe1234",
       "    image: postgres:18",
       "    networks:",
       "      default: null",
@@ -633,41 +881,8 @@
       "  pgdata:",
       "    name: shop-demo_pgdata"
      ],
-     "cwd": "~/shop-demo"
-    }
-   ]
-  },
-  {
-   "id": "c-up",
-   "page": 27,
-   "title": "up -d로 켜고 ps로 보고 exec로 들어가요",
-   "part": "5. YAML과 compose",
-   "steps": [
-    {
-     "cmd": "docker compose up -d",
-     "out": [
-      "[+] up 3/3",
-      " ✔ Volume shop-demo_pgdata   Created                                        0.0s",
-      " ✔ Network shop-demo_default Created                                        0.0s",
-      " ✔ Container my-pg           Started                                        0.2s"
-     ],
-     "cwd": "~/shop-demo"
-    }
-   ]
-  },
-  {
-   "id": "c-ps",
-   "page": 27,
-   "title": "up -d로 켜고 ps로 보고 exec로 들어가요",
-   "part": "5. YAML과 compose",
-   "steps": [
-    {
-     "cmd": "docker compose ps",
-     "out": [
-      "NAME      IMAGE         COMMAND                  SERVICE   CREATED         STATUS         PORTS",
-      "my-pg     postgres:18   \"docker-entrypoint.s…\"   db        3 seconds ago   Up 2 seconds   0.0.0.0:5432->5432/tcp"
-     ],
-     "cwd": "~/shop-demo"
+     "cwd": "~/shop-demo",
+     "note": "짧게 적은 ports와 volumes를 펼쳐서 보여 줘요."
     }
    ]
   },
@@ -678,27 +893,11 @@
    "part": "5. YAML과 compose",
    "steps": [
     {
-     "cmd": "docker compose exec db psql -U postgres -d shop_demo -c \"SELECT * FROM product\"",
+     "cmd": "",
      "out": [
-      " id |     name      | price  | stock ",
-      "----+---------------+--------+-------",
-      "  1 | 무선 이어폰   |  35000 |   100",
-      "  2 | 게이밍 마우스 |  28000 |    85",
-      "  3 | 27인치 모니터 | 259000 |    15",
-      "  4 | USB-C 허브    |  19900 |   200",
-      "  5 | 노트북 거치대 |  24000 |     7",
-      "(5 rows)"
-     ],
-     "cwd": "~/shop-demo"
-    }
-   ]
-  },
-  {
-   "id": "c-kept",
-   "page": 27,
-   "title": "up -d로 켜고 ps로 보고 exec로 들어가요",
-   "part": "5. YAML과 compose",
-   "steps": [
+      "# shop_demo.sql을 넣은 다음이에요."
+     ]
+    },
     {
      "cmd": "docker compose exec db psql -U postgres -d shop_demo -c \"SELECT * FROM product\"",
      "out": [
@@ -724,9 +923,9 @@
     {
      "cmd": "docker compose logs --tail 3",
      "out": [
-      "my-pg  | 2026-11-13 04:45:01.081 UTC [1] LOG:  listening on Unix socket \"/var/run/postgresql/.s.PGSQL.5432\"",
-      "my-pg  | 2026-11-13 04:45:01.084 UTC [73] LOG:  database system was shut down at 2026-11-13 04:45:00 UTC",
-      "my-pg  | 2026-11-13 04:45:01.086 UTC [1] LOG:  database system is ready to accept connections"
+      "my-pg  | 2026-11-30 14:38:29.901 UTC [1] LOG:  listening on Unix socket \"/var/run/postgresql/.s.PGSQL.5432\"",
+      "my-pg  | 2026-11-30 14:38:29.905 UTC [73] LOG:  database system was shut down at 2026-11-30 14:38:29 UTC",
+      "my-pg  | 2026-11-30 14:38:29.909 UTC [1] LOG:  database system is ready to accept connections"
      ],
      "cwd": "~/shop-demo"
     }
@@ -741,11 +940,12 @@
     {
      "cmd": "docker compose logs -f --tail 2",
      "out": [
-      "my-pg  | 2026-11-13 04:45:01.084 UTC [73] LOG:  database system was shut down at 2026-11-13 04:45:00 UTC",
-      "my-pg  | 2026-11-13 04:45:01.086 UTC [1] LOG:  database system is ready to accept connections",
+      "my-pg  | 2026-11-30 14:38:29.905 UTC [73] LOG:  database system was shut down at 2026-11-30 14:38:29 UTC",
+      "my-pg  | 2026-11-30 14:38:29.909 UTC [1] LOG:  database system is ready to accept connections",
       "^C"
      ],
-     "cwd": "~/shop-demo"
+     "cwd": "~/shop-demo",
+     "note": "Ctrl+C를 눌러 멈췄어요."
     }
    ]
   },
@@ -772,12 +972,19 @@
    "part": "5. YAML과 compose",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# docker compose stop으로 끈 다음이에요."
+     ]
+    },
+    {
      "cmd": "docker compose ps -a",
      "out": [
       "NAME      IMAGE         COMMAND                  SERVICE   CREATED         STATUS                              PORTS",
       "my-pg     postgres:18   \"docker-entrypoint.s…\"   db        5 seconds ago   Exited (0) Less than a second ago   "
      ],
-     "cwd": "~/shop-demo"
+     "cwd": "~/shop-demo",
+     "note": "-a를 빼면 꺼진 컨테이너는 안 보여요."
     }
    ]
   },
@@ -791,7 +998,7 @@
      "cmd": "docker compose start",
      "out": [
       "[+] start 1/1",
-      " ✔ Container my-pg Started                                                  0.1s"
+      " ✔ Container my-pg Started                                                  0.2s"
      ],
      "cwd": "~/shop-demo"
     }
@@ -809,7 +1016,101 @@
       " Container my-pg Restarting ",
       " Container my-pg Started "
      ],
+     "cwd": "~/shop-demo",
+     "note": "고친 compose.yaml은 읽지 않아요. 그때는 docker compose up -d를 쳐요."
+    }
+   ]
+  },
+  {
+   "id": "c-down",
+   "page": 29,
+   "title": "docker compose down으로 컨테이너와 네트워크를 지워요",
+   "part": "5. YAML과 compose",
+   "steps": [
+    {
+     "cmd": "docker compose down",
+     "out": [
+      "[+] down 2/2",
+      " ✔ Container my-pg           Removed                                        0.2s",
+      " ✔ Network shop-demo_default Removed                                        0.2s"
+     ],
      "cwd": "~/shop-demo"
+    }
+   ]
+  },
+  {
+   "id": "c-vol",
+   "page": 29,
+   "title": "down 뒤에도 볼륨은 남아 있어요",
+   "part": "5. YAML과 compose",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# docker compose down을 친 다음이에요."
+     ]
+    },
+    {
+     "cmd": "docker volume ls",
+     "out": [
+      "DRIVER    VOLUME NAME",
+      "local     shop-demo_pgdata"
+     ],
+     "cwd": "~/shop-demo",
+     "note": "볼륨은 남아 있어요."
+    }
+   ]
+  },
+  {
+   "id": "c-up2",
+   "page": 29,
+   "title": "다시 up 하면 볼륨은 새로 만들지 않아요",
+   "part": "5. YAML과 compose",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# docker compose down으로 지웠다가 다시 켜요."
+     ]
+    },
+    {
+     "cmd": "docker compose up -d",
+     "out": [
+      "[+] up 2/2",
+      " ✔ Network shop-demo_default Created                                        0.0s",
+      " ✔ Container my-pg           Started                                        0.2s"
+     ],
+     "cwd": "~/shop-demo",
+     "note": "볼륨은 남아 있어서 Created 줄에 안 나와요."
+    }
+   ]
+  },
+  {
+   "id": "c-kept",
+   "page": 29,
+   "title": "다시 켠 my-pg에 상품이 그대로 있어요",
+   "part": "5. YAML과 compose",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# down으로 지웠다가 up -d로 다시 켰어요. 볼륨은 지우지 않았어요."
+     ]
+    },
+    {
+     "cmd": "docker compose exec db psql -U postgres -d shop_demo -c \"SELECT * FROM product\"",
+     "out": [
+      " id |     name      | price  | stock ",
+      "----+---------------+--------+-------",
+      "  1 | 무선 이어폰   |  35000 |   100",
+      "  2 | 게이밍 마우스 |  28000 |    85",
+      "  3 | 27인치 모니터 | 259000 |    15",
+      "  4 | USB-C 허브    |  19900 |   200",
+      "  5 | 노트북 거치대 |  24000 |     7",
+      "(5 rows)"
+     ],
+     "cwd": "~/shop-demo",
+     "note": "볼륨이 남아 있어서 상품도 그대로예요."
     }
    ]
   },
@@ -824,10 +1125,11 @@
      "out": [
       "[+] down 3/3",
       " ✔ Container my-pg           Removed                                        0.2s",
-      " ✔ Network shop-demo_default Removed                                        0.2s",
-      " ✔ Volume shop-demo_pgdata   Removed                                        0.1s"
+      " ✔ Volume shop-demo_pgdata   Removed                                        0.4s",
+      " ✔ Network shop-demo_default Removed                                        0.1s"
      ],
-     "cwd": "~/shop-demo"
+     "cwd": "~/shop-demo",
+     "note": "볼륨도 지워져서 상품이 없어졌어요."
     }
    ]
   },
@@ -837,6 +1139,12 @@
    "title": "down은 컨테이너를 지우고 볼륨은 남겨요. down -v는 볼륨까지 지워요",
    "part": "5. YAML과 compose",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# docker compose down -v를 친 다음이에요."
+     ]
+    },
     {
      "cmd": "docker volume ls",
      "out": [
@@ -848,19 +1156,70 @@
   },
   {
    "id": "n-up",
-   "page": 29,
-   "title": "down은 컨테이너를 지우고 볼륨은 남겨요. down -v는 볼륨까지 지워요",
+   "page": 30,
+   "title": "container_name 없이 켜면 이름이 shop-demo-db-1이에요",
    "part": "5. YAML과 compose",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# compose.yaml에서 container_name 줄을 뺐어요."
+     ]
+    },
     {
      "cmd": "docker compose up -d",
      "out": [
       "[+] up 3/3",
-      " ✔ Network shop-demo_default Created                                        0.0s",
       " ✔ Volume shop-demo_pgdata   Created                                        0.0s",
+      " ✔ Network shop-demo_default Created                                        0.0s",
       " ✔ Container shop-demo-db-1  Started                                        0.2s"
      ],
+     "cwd": "~/shop-demo",
+     "note": "컨테이너 이름이 shop-demo-db-1이에요."
+    }
+   ]
+  },
+  {
+   "id": "n-ps",
+   "page": 30,
+   "title": "container_name을 빼면 이름이 \"폴더-서비스-1\"로 붙어요",
+   "part": "5. YAML과 compose",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# container_name 줄을 빼고 켠 다음이에요."
+     ]
+    },
+    {
+     "cmd": "docker compose ps",
+     "out": [
+      "NAME             IMAGE         COMMAND                  SERVICE   CREATED                  STATUS                  PORTS",
+      "shop-demo-db-1   postgres:18   \"docker-entrypoint.s…\"   db        Less than a second ago   Up Less than a second   0.0.0.0:5432->5432/tcp"
+     ],
      "cwd": "~/shop-demo"
+    }
+   ]
+  },
+  {
+   "id": "n-exec",
+   "page": 30,
+   "title": "container_name을 빼면 이름이 \"폴더-서비스-1\"로 붙어요",
+   "part": "5. YAML과 compose",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# container_name 줄을 빼고 켜서 my-pg라는 이름이 없어요."
+     ]
+    },
+    {
+     "cmd": "docker exec my-pg ls /tmp",
+     "out": [
+      "Error response from daemon: No such container: my-pg"
+     ],
+     "cwd": "~/shop-demo",
+     "note": "docker compose exec db처럼 서비스 이름으로 들어가면 돼요."
     }
    ]
   },
@@ -890,38 +1249,7 @@
      "cmd": "docker compose pull",
      "out": [
       "[+] pull 1/1",
-      " ✔ Image postgres:18 Pulled                                                 0.5s"
-     ],
-     "cwd": "~/shop-demo"
-    }
-   ]
-  },
-  {
-   "id": "n-ps",
-   "page": 30,
-   "title": "container_name을 빼면 이름이 \"폴더-서비스-1\"로 붙어요",
-   "part": "5. YAML과 compose",
-   "steps": [
-    {
-     "cmd": "docker compose ps",
-     "out": [
-      "NAME             IMAGE         COMMAND                  SERVICE   CREATED                  STATUS                  PORTS",
-      "shop-demo-db-1   postgres:18   \"docker-entrypoint.s…\"   db        Less than a second ago   Up Less than a second   0.0.0.0:5432->5432/tcp"
-     ],
-     "cwd": "~/shop-demo"
-    }
-   ]
-  },
-  {
-   "id": "n-exec",
-   "page": 30,
-   "title": "container_name을 빼면 이름이 \"폴더-서비스-1\"로 붙어요",
-   "part": "5. YAML과 compose",
-   "steps": [
-    {
-     "cmd": "docker exec my-pg ls /tmp",
-     "out": [
-      "Error response from daemon: No such container: my-pg"
+      " ✔ Image postgres:18 Pulled                                                 0.6s"
      ],
      "cwd": "~/shop-demo"
     }
@@ -929,10 +1257,16 @@
   },
   {
    "id": "four-config",
-   "page": 31,
-   "title": "오늘 만난 오류 여덟 가지를 한 장에 모았어요",
-   "part": "6. 오류와 실제 상황",
+   "page": 26,
+   "title": "네 칸씩 들여 써도 결과는 같아요",
+   "part": "5. YAML과 compose",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# 켜기 전에 compose.yaml을 제대로 읽는지 봐요."
+     ]
+    },
     {
      "cmd": "docker compose config",
      "out": [
@@ -941,7 +1275,7 @@
       "  db:",
       "    container_name: my-pg",
       "    environment:",
-      "      POSTGRES_PASSWORD: admin1234",
+      "      POSTGRES_PASSWORD: cafe1234",
       "    image: postgres:18",
       "    networks:",
       "      default: null",
@@ -962,70 +1296,80 @@
       "  pgdata:",
       "    name: shop-demo_pgdata"
      ],
-     "cwd": "~/shop-demo"
-    }
-   ]
-  },
-  {
-   "id": "four-up",
-   "page": 33,
-   "title": "예제 2. compose로 같은 일을 해요: 파일 두 개, 명령 세 줄",
-   "part": "6. 오류와 실제 상황",
-   "steps": [
-    {
-     "cmd": "docker compose up -d",
-     "out": [
-      "[+] up 3/3",
-      " ✔ Network shop-demo_default Created                                        0.0s",
-      " ✔ Volume shop-demo_pgdata   Created                                        0.0s",
-      " ✔ Container my-pg           Started                                        0.2s"
-     ],
-     "cwd": "~/shop-demo"
+     "cwd": "~/shop-demo",
+     "note": "오류가 없으면 켜도 돼요."
     }
    ]
   },
   {
    "id": "y-tab",
-   "page": 33,
-   "title": "예제 2. compose로 같은 일을 해요: 파일 두 개, 명령 세 줄",
-   "part": "6. 오류와 실제 상황",
+   "page": 24,
+   "title": "탭으로 들여 쓰면 읽지 못해요",
+   "part": "5. YAML과 compose",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# image 줄을 띄어쓰기 4칸 대신 탭으로 들여 쓴 파일이에요.",
+      "#   db:",
+      "# [탭]image: postgres:18"
+     ]
+    },
     {
      "cmd": "docker compose up -d",
      "out": [
       "go-yaml load error in scanner (while scanning for the next token) at L3.C1: found character that cannot start any token"
      ],
-     "cwd": "~/shop-demo"
+     "cwd": "~/shop-demo",
+     "note": "L3.C1은 3번째 줄 1번째 칸이에요. 탭을 띄어쓰기 4칸으로 바꿔요."
     }
    ]
   },
   {
    "id": "y-mix",
-   "page": 33,
-   "title": "예제 2. compose로 같은 일을 해요: 파일 두 개, 명령 세 줄",
-   "part": "6. 오류와 실제 상황",
+   "page": 24,
+   "title": "들여쓰기 칸이 어긋나면 읽지 못해요",
+   "part": "5. YAML과 compose",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# container_name 줄만 2칸을 들여 쓴 파일이에요.",
+      "#     image: postgres:18",
+      "#   container_name: my-pg"
+     ]
+    },
     {
      "cmd": "docker compose up -d",
      "out": [
       "go-yaml load error in scanner at L5.C16: mapping values are not allowed in this context"
      ],
-     "cwd": "~/shop-demo"
+     "cwd": "~/shop-demo",
+     "note": "4번째 줄이 틀렸는데 오류는 5번째 줄로 나와요. 바로 위 줄도 같이 봐요."
     }
    ]
   },
   {
    "id": "y-colon",
-   "page": 33,
-   "title": "예제 2. compose로 같은 일을 해요: 파일 두 개, 명령 세 줄",
-   "part": "6. 오류와 실제 상황",
+   "page": 24,
+   "title": "쌍점 뒤를 띄우지 않으면 읽지 못해요",
+   "part": "5. YAML과 compose",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# image: 뒤에 띄어쓰기를 빠뜨린 파일이에요.",
+      "#     image:postgres:18",
+      "#     container_name: my-pg"
+     ]
+    },
     {
      "cmd": "docker compose up -d",
      "out": [
       "go-yaml load error in scanner at L4.C19: mapping values are not allowed in this context"
      ],
-     "cwd": "~/shop-demo"
+     "cwd": "~/shop-demo",
+     "note": "3번째 줄이 틀렸는데 오류는 4번째 줄로 나와요."
     }
    ]
   },
@@ -1035,6 +1379,12 @@
    "title": "예제 2. compose로 같은 일을 해요: 파일 두 개, 명령 세 줄",
    "part": "6. 오류와 실제 상황",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# 앞에서 켠 컨테이너와 볼륨은 모두 지웠어요. compose.yaml에 container_name: my-pg가 있어요."
+     ]
+    },
     {
      "cmd": "docker compose up -d",
      "out": [
@@ -1053,6 +1403,12 @@
    "title": "예제 2. compose로 같은 일을 해요: 파일 두 개, 명령 세 줄",
    "part": "6. 오류와 실제 상황",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# docker compose up -d로 켜고, ready 줄이 두 번 나온 다음이에요."
+     ]
+    },
     {
      "cmd": "docker exec -i my-pg psql -U postgres < shop_demo.sql",
      "out": [
@@ -1096,45 +1452,19 @@
    "part": "6. 오류와 실제 상황",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# docker compose up -d로 켠 다음이에요."
+     ]
+    },
+    {
      "cmd": "docker ps",
      "out": [
       "CONTAINER ID   IMAGE         COMMAND                  CREATED         STATUS         PORTS                    NAMES",
-      "4bfbe86d72b7   postgres:18   \"docker-entrypoint.s…\"   3 seconds ago   Up 2 seconds   0.0.0.0:5432->5432/tcp   my-pg"
+      "33269292919d   postgres:18   \"docker-entrypoint.s…\"   3 seconds ago   Up 2 seconds   0.0.0.0:5432->5432/tcp   my-pg"
      ],
-     "cwd": "~/shop-demo"
-    }
-   ]
-  },
-  {
-   "id": "c-down",
-   "page": 34,
-   "title": "예제 3. 다 쓴 것은 컨테이너, 볼륨, 이미지 순서로 지워요",
-   "part": "6. 오류와 실제 상황",
-   "steps": [
-    {
-     "cmd": "docker compose down",
-     "out": [
-      "[+] down 2/2",
-      " ✔ Container my-pg           Removed                                        0.2s",
-      " ✔ Network shop-demo_default Removed                                        0.1s"
-     ],
-     "cwd": "~/shop-demo"
-    }
-   ]
-  },
-  {
-   "id": "c-vol",
-   "page": 34,
-   "title": "예제 3. 다 쓴 것은 컨테이너, 볼륨, 이미지 순서로 지워요",
-   "part": "6. 오류와 실제 상황",
-   "steps": [
-    {
-     "cmd": "docker volume ls",
-     "out": [
-      "DRIVER    VOLUME NAME",
-      "local     shop-demo_pgdata"
-     ],
-     "cwd": "~/shop-demo"
+     "cwd": "~/shop-demo",
+     "note": "compose로 켠 컨테이너도 docker ps에 나와요."
     }
    ]
   },
@@ -1148,11 +1478,12 @@
      "cmd": "docker compose down -v",
      "out": [
       "[+] down 3/3",
-      " ✔ Container my-pg           Removed                                        0.2s",
-      " ✔ Volume shop-demo_pgdata   Removed                                        0.1s",
+      " ✔ Container my-pg           Removed                                        0.3s",
+      " ✔ Volume shop-demo_pgdata   Removed                                        0.4s",
       " ✔ Network shop-demo_default Removed                                        0.2s"
      ],
-     "cwd": "~/shop-demo"
+     "cwd": "~/shop-demo",
+     "note": "컨테이너, 볼륨, 네트워크를 한 번에 지웠어요."
     }
    ]
   },
@@ -1162,6 +1493,12 @@
    "title": "예제 3. 다 쓴 것은 컨테이너, 볼륨, 이미지 순서로 지워요",
    "part": "6. 오류와 실제 상황",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# docker compose down -v를 친 다음이에요."
+     ]
+    },
     {
      "cmd": "docker ps -a",
      "out": [
@@ -1178,11 +1515,18 @@
    "part": "6. 오류와 실제 상황",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# docker compose down -v를 친 다음이에요."
+     ]
+    },
+    {
      "cmd": "docker volume ls",
      "out": [
       "DRIVER    VOLUME NAME"
      ],
-     "cwd": "~/shop-demo"
+     "cwd": "~/shop-demo",
+     "note": "긴 이름이 남아 있으면 -v 없이 켰던 컨테이너의 볼륨이에요. docker volume rm 뒤에 그 이름을 적어 지워요."
     }
    ]
   },
@@ -1193,10 +1537,16 @@
    "part": "6. 오류와 실제 상황",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# 이 이미지를 쓰는 컨테이너를 모두 지운 다음이에요."
+     ]
+    },
+    {
      "cmd": "docker rmi postgres:18",
      "out": [
       "Untagged: postgres:18",
-      "Deleted: sha256:b9f6b8ff03b62f3cfd9d9ba3fe56226a9991c79d3fb46fd46536263bf02be553"
+      "Deleted: sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
      ],
      "cwd": "~/shop-demo"
     }
@@ -1208,6 +1558,12 @@
    "title": "예제 3. 다 쓴 것은 컨테이너, 볼륨, 이미지 순서로 지워요",
    "part": "6. 오류와 실제 상황",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# docker rmi postgres:18을 친 다음이에요."
+     ]
+    },
     {
      "cmd": "docker images",
      "out": [
@@ -1224,12 +1580,19 @@
    "part": "정리",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# postgres:18 이미지를 받아 둔 컴퓨터예요."
+     ]
+    },
+    {
      "cmd": "docker image ls",
      "out": [
       "IMAGE         ID             DISK USAGE   CONTENT SIZE   EXTRA",
-      "postgres:18   b9f6b8ff03b6        676MB          175MB        "
+      "postgres:18   64c8b0d31e4a        676MB          175MB        "
      ],
-     "cwd": "~/shop-demo"
+     "cwd": "~/shop-demo",
+     "note": "docker images와 같은 명령이에요."
     }
    ]
   },
@@ -1240,30 +1603,19 @@
    "part": "정리",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# my-pg를 켜 둔 상태예요."
+     ]
+    },
+    {
      "cmd": "docker container ls",
      "out": [
       "CONTAINER ID   IMAGE         COMMAND                  CREATED         STATUS         PORTS                    NAMES",
-      "b64cc6816076   postgres:18   \"docker-entrypoint.s…\"   2 seconds ago   Up 2 seconds   0.0.0.0:5432->5432/tcp   my-pg"
+      "0a7a8cc0c267   postgres:18   \"docker-entrypoint.s…\"   3 seconds ago   Up 2 seconds   0.0.0.0:5432->5432/tcp   my-pg"
      ],
-     "cwd": "~/shop-demo"
-    }
-   ]
-  },
-  {
-   "id": "bash",
-   "page": 35,
-   "title": "인터넷 자료에는 같은 명령의 긴 이름도 나와요",
-   "part": "정리",
-   "steps": [
-    {
-     "cmd": "docker exec -it my-pg bash",
-     "out": [
-      "root@0f29903380a9:/# ls /tmp",
-      "shop_demo.sql",
-      "root@0f29903380a9:/# exit",
-      "exit"
-     ],
-     "cwd": "~/shop-demo"
+     "cwd": "~/shop-demo",
+     "note": "docker ps와 같은 명령이에요."
     }
    ]
   },
@@ -1302,9 +1654,9 @@
   },
   {
    "id": "restart",
-   "page": 37,
-   "title": "docker 명령 한 장",
-   "part": "정리",
+   "page": 10,
+   "title": "restart는 끄고 켜기를 한 번에 해요",
+   "part": "2. 이미지와 컨테이너",
    "steps": [
     {
      "cmd": "docker restart my-pg",
@@ -1317,75 +1669,79 @@
   },
   {
    "id": "psa-up",
-   "page": 37,
-   "title": "docker 명령 한 장",
-   "part": "정리",
+   "page": 10,
+   "title": "다시 켠 컨테이너는 Up으로 보여요",
+   "part": "2. 이미지와 컨테이너",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# docker restart my-pg를 친 다음이에요."
+     ]
+    },
     {
      "cmd": "docker ps -a",
      "out": [
-      "CONTAINER ID   IMAGE         COMMAND                  CREATED          STATUS                  PORTS                    NAMES",
-      "b64cc6816076   postgres:18   \"docker-entrypoint.s…\"   14 seconds ago   Up Less than a second   0.0.0.0:5432->5432/tcp   my-pg"
+      "CONTAINER ID   IMAGE         COMMAND                  CREATED         STATUS                  PORTS                    NAMES",
+      "0a7a8cc0c267   postgres:18   \"docker-entrypoint.s…\"   5 seconds ago   Up Less than a second   0.0.0.0:5432->5432/tcp   my-pg"
      ],
-     "cwd": "~/shop-demo"
-    }
-   ]
-  },
-  {
-   "id": "logs-tail",
-   "page": 37,
-   "title": "docker 명령 한 장",
-   "part": "정리",
-   "steps": [
-    {
-     "cmd": "docker logs --tail 3 my-pg",
-     "out": [
-      "2026-11-13 04:44:40.135 UTC [30] LOG:  checkpoint starting: end-of-recovery immediate wait",
-      "2026-11-13 04:44:40.137 UTC [30] LOG:  checkpoint complete: wrote 0 buffers (0.0%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.003 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/1774018, redo lsn=0/1774018",
-      "2026-11-13 04:44:40.139 UTC [1] LOG:  database system is ready to accept connections"
-     ],
-     "cwd": "~/shop-demo"
+     "cwd": "~/shop-demo",
+     "note": "방금 다시 켜져서 Up Less than a second예요."
     }
    ]
   },
   {
    "id": "run3",
-   "page": 37,
-   "title": "docker 명령 한 장",
-   "part": "정리",
+   "page": 7,
+   "title": "\\로 나눈 세 줄을 한 명령으로 켜요",
+   "part": "1. 명령 읽는 법",
    "steps": [
     {
-     "cmd": "docker run -d --name my-pg \\\n-e POSTGRES_PASSWORD=admin1234 \\\n-p 5432:5432 postgres:18",
+     "cmd": "",
      "out": [
-      "48d1c194469c97d81d48c27d4b50f3a34ea926ed98d99eb8c4245d057a0dc59f"
+      "# 5쪽에서 켠 my-pg는 지운 다음이에요. 세 줄로 나눠 쳐요. 앞의 두 줄은 \\로 끝나요."
+     ]
+    },
+    {
+     "cmd": "docker run -d --name my-pg \\\n-e POSTGRES_PASSWORD=cafe1234 \\\n-p 5432:5432 postgres:18",
+     "out": [
+      "699ec74caf0d87e764a1d3fdcc0ac71e1bbfcbc0ebd100640a1b66b215114ca6"
      ],
-     "cwd": "~/shop-demo"
+     "cwd": "~/shop-demo",
+     "note": "\\ 뒤에서 Enter를 치면 > 가 나오고 다음 줄을 기다려요."
     }
    ]
   },
   {
    "id": "runsp",
-   "page": 37,
-   "title": "docker 명령 한 장",
-   "part": "정리",
+   "page": 7,
+   "title": "\\ 뒤에 빈칸이 있으면 명령이 끊겨요",
+   "part": "1. 명령 읽는 법",
    "steps": [
     {
-     "cmd": "docker run -d --name my-pg \\ \n-e POSTGRES_PASSWORD=admin1234 \\\n-p 5432:5432 postgres:18",
+     "cmd": "",
+     "out": [
+      "# 첫 줄의 \\ 뒤에 띄어쓰기를 하나 넣은 화면이에요."
+     ]
+    },
+    {
+     "cmd": "docker run -d --name my-pg \\ \n-e POSTGRES_PASSWORD=cafe1234 \\\n-p 5432:5432 postgres:18",
      "out": [
       "docker: invalid reference format",
       "",
       "Run 'docker run --help' for more information",
       "bash: line 2: -e: command not found"
      ],
-     "cwd": "~/shop-demo"
+     "cwd": "~/shop-demo",
+     "note": "첫 줄에서 명령이 끝나서 둘째 줄의 -e를 명령으로 읽었어요. \\ 바로 뒤에서 Enter를 쳐요."
     }
    ]
   },
   {
    "id": "v-create",
-   "page": 37,
-   "title": "docker 명령 한 장",
-   "part": "정리",
+   "page": 19,
+   "title": "docker volume create로 볼륨을 만들어요",
+   "part": "4. 볼륨",
    "steps": [
     {
      "cmd": "docker volume create pgdata",
@@ -1398,10 +1754,16 @@
   },
   {
    "id": "v-ls",
-   "page": 37,
-   "title": "docker 명령 한 장",
-   "part": "정리",
+   "page": 19,
+   "title": "docker volume ls로 목록을 봐요",
+   "part": "4. 볼륨",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# docker volume create pgdata를 친 다음이에요."
+     ]
+    },
     {
      "cmd": "docker volume ls",
      "out": [
@@ -1414,16 +1776,16 @@
   },
   {
    "id": "v-inspect",
-   "page": 37,
-   "title": "docker 명령 한 장",
-   "part": "정리",
+   "page": 19,
+   "title": "docker volume inspect로 자세히 봐요",
+   "part": "4. 볼륨",
    "steps": [
     {
      "cmd": "docker volume inspect pgdata",
      "out": [
       "[",
       "    {",
-      "        \"CreatedAt\": \"2026-11-13T04:44:54Z\",",
+      "        \"CreatedAt\": \"2026-11-30T14:38:22Z\",",
       "        \"Driver\": \"local\",",
       "        \"Labels\": null,",
       "        \"Mountpoint\": \"/var/lib/docker/volumes/pgdata/_data\",",
@@ -1438,19 +1800,28 @@
    ]
   },
   {
-   "id": "c-up2",
-   "page": 38,
-   "title": "docker compose 명령 한 장",
-   "part": "정리",
+   "id": "v-anon",
+   "page": 19,
+   "title": "볼륨은 create로 만들고 ls로 보고 inspect로 자세히 봐요",
+   "part": "4. 볼륨",
    "steps": [
     {
-     "cmd": "docker compose up -d",
+     "cmd": "",
      "out": [
-      "[+] up 2/2",
-      " ✔ Network shop-demo_default Created                                        0.0s",
-      " ✔ Container my-pg           Started                                        0.2s"
+      "# 6강에서 -v 없이 연습한 뒤예요."
+     ]
+    },
+    {
+     "cmd": "docker volume ls",
+     "out": [
+      "DRIVER    VOLUME NAME",
+      "local     42de0b89b0e320580f4387ca7dc5ba483ac1a96c2e0675781975ac4527949d4d",
+      "local     44c84e23a79b5f1ac385335ef62982d2fb257a6f2c5e0db344e9f1b8454338a2",
+      "local     a12db8fe090a303d0abe13150445236f54ec01fb4fe9481b5bfc98fe350f51ba",
+      "local     eff158e6f02c4f097e64c221486149974c9612e1b1981a00ae355d5cdcd93ddc"
      ],
-     "cwd": "~/shop-demo"
+     "cwd": "~",
+     "note": "긴 이름은 -v 없이 켰던 컨테이너 네 개가 남긴 볼륨이에요. 안 쓸 거면 docker volume rm 뒤에 그 이름을 적어 지워요."
     }
    ]
   }

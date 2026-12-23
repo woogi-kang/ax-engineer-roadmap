@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 
-/** 넓은 화면에서 왼쪽 목차를 접고 펼쳐요. 고른 상태는 이 브라우저에 남겨 둬요(좁은 화면은 NavToggle). */
+/** 넓은 화면의 교안 읽기 화면에서 왼쪽 목차를 접고 펼쳐요. 고른 상태는 이 브라우저에 남겨 둬요. */
 export default function SideToggle() {
   const [closed, setClosed] = useState(false);
   useEffect(() => setClosed(document.documentElement.dataset.side === "closed"), []);

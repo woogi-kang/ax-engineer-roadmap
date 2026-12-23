@@ -1,7 +1,7 @@
 """Generates every slide of the extra deck "터미널 환경에 적응하기" and slides/deck.json.
 
 Story: the explorer window (Finder, Windows Explorer) and the terminal move in sync through
-~/practice (hello-uv from 09, team-intro from 06). Then the same command run in the right and the
+~/practice (hello-uv from 10강, team-intro from 06). Then the same command run in the right and the
 wrong folder, the check habit (pwd, ls, git status), the naming conventions behind -h, --help,
 origin and main, and how to read help for ls, git and uv.
 Terminal output comes from tools/demo.sh (real bash, git 2.43, uv 0.11.32).
@@ -240,7 +240,7 @@ cov = [f'<section id="cover" data-transition="fade" style="background:{INK};colo
 cov.append(term([("$", "~/practice", "pwd"), ("o", "/home/kim/practice"), ("$", "~/practice", "ls"), ("o", OUT_LS["practice"]), ("$", "~/practice", "uv --help"), ("o", "An extremely fast Python package manager."), ("d", "")],
                 1080, 300, 1000, size=30, tid="cov-term", extra="background:#262D3A"))
 cov.append(shine(2, "cov-term"))
-W("cover", cov, "터미널이 낯선 분을 위한 번외 자료예요. 수업에서 자주 나온 두 가지를 모았어요. 첫째, 터미널에서 지금 위치를 왜 계속 확인해야 하는지예요. 둘째, 명령을 잊었을 때 -h와 --help로 스스로 찾는 법이에요. 01 터미널 기초를 본 뒤라면 언제 봐도 돼요. git 장면은 02와 06, uv 장면은 09에서 만든 폴더를 그대로 써요.", ("intro", "들어가기"))
+W("cover", cov, "터미널이 낯선 분을 위한 번외 자료예요. 수업에서 자주 나온 두 가지를 모았어요. 첫째, 터미널에서 지금 위치를 왜 계속 확인해야 하는지예요. 둘째, 명령을 잊었을 때 -h와 --help로 스스로 찾는 법이에요. 터미널과 Git 1강을 본 뒤라면 언제 봐도 돼요. git 장면은 7강, uv 장면은 10강의 폴더로 보여 줘요.", ("intro", "들어가기"))
 
 ORDER.append("toc")   # written last, after page numbers are known
 
@@ -258,7 +258,7 @@ o.append(lab(1512, ty(WT_Y, 1, WT_S) + 2, "pwd = 주소 줄", BL, 30, order=2, a
 o.append(lead(1500, ty(WT_Y, 3, WT_S) + lh(WT_S) // 2, int(tx(WT_X, 20, WT_S)) + 16, ty(WT_Y, 3, WT_S) + lh(WT_S) // 2, BL, order=3))
 o.append(lab(1512, ty(WT_Y, 3, WT_S) + 2, "ls = 창 안", BL, 30, order=3, at=DELAY(250)))
 o.append(lab(L, EX_Y + EX_H + 60, "둘 다 practice 폴더 안이에요.<br>터미널은 물어봐야 알려 줘요.", INK, 34, w=820, lid="caption"))
-W("why", o, "탐색기와 터미널은 같은 practice 폴더 안에 있어요. 왼쪽 탐색기(Mac은 Finder, Windows는 파일 탐색기)는 열린 폴더와 안에 든 것을 그림으로 보여 줘요. 터미널은 그림이 없어서 프롬프트, pwd, ls로 물어봐야 해요. 첫 클릭에 프롬프트의 ~/practice, 둘째 클릭에 pwd 결과를 짚어요. 이번 자료의 첫 부분은 탐색기에서 하던 일을 터미널 명령과 하나씩 맞춰 보는 거예요. 탐색기 그림은 Mac과 Windows를 단순하게 섞어 그렸어요.")
+W("why", o, "탐색기와 터미널은 같은 practice 폴더 안에 있어요. 왼쪽 탐색기(Mac은 Finder, Windows는 파일 탐색기)는 열린 폴더와 안에 든 것을 그림으로 보여 줘요. 터미널은 그림이 없어서 프롬프트, pwd, ls로 물어봐야 해요. 화면을 누를 때마다 프롬프트의 ~/practice, pwd 결과, ls 결과에 차례로 표시가 생겨요. 이번 자료의 첫 부분은 탐색기에서 하던 일을 터미널 명령과 하나씩 맞춰 보는 거예요. 탐색기 그림은 Mac과 Windows를 단순하게 섞어 그렸어요.")
 
 # ---------- part 1: explorer and terminal in sync ----------
 EB1 = "1. 탐색기와 터미널 맞춰 보기"
@@ -270,19 +270,19 @@ SYNC = [
     ("sync1", "폴더 더블클릭은 cd practice예요", ["kim", "practice"], "practice", None,
      [("$", "~", "pwd"), ("o", "/home/kim"), ("$", "~", "cd practice"), ("$", "~/practice", "ls"), ("o", OUT_LS["practice"])], 2, "더블클릭",
      "프롬프트가 ~에서 ~/practice로 바뀌었어요. 주소 줄도 같이 바뀌었어요.",
-     "탐색기에서 practice 폴더를 더블클릭하면 창이 practice 안으로 바뀌어요. 터미널에서는 cd practice가 같은 일을 해요. 프롬프트 앞부분이 ~에서 ~/practice로 바뀐 것을 짚어 주세요. ls 결과 hello-uv, team-intro는 탐색기 창에 보이는 두 폴더와 같아요."),
+     "탐색기에서 practice 폴더를 더블클릭하면 창이 practice 안으로 바뀌어요. 터미널에서는 cd practice가 같은 일을 해요. 프롬프트 앞부분이 ~에서 ~/practice로 바뀌었는지 봐요. ls 결과 hello-uv, team-intro는 탐색기 창에 보이는 두 폴더와 같아요."),
     ("sync2", "한 칸 더 들어가기도 cd예요", ["kim", "practice", "hello-uv"], "hello", None,
      [("$", "~", "cd practice"), ("$", "~/practice", "ls"), ("o", OUT_LS["practice"]), ("$", "~/practice", "cd hello-uv"), ("$", "~/practice/hello-uv", "ls"), ("o", OUT_LS["hello"])], 3, "더블클릭",
      "주소 줄 kim › practice › hello-uv는 /home/kim/practice/hello-uv와 같은 길이에요.",
-     "hello-uv는 09에서 uv init으로 만든 폴더예요. 탐색기 주소 줄의 kim › practice › hello-uv와 터미널의 ~/practice/hello-uv는 같은 길을 다르게 적었을 뿐이에요. 점으로 시작하는 .venv, .gitignore는 탐색기도 ls도 기본으로 숨겨요. 01에서 본 ls -a로 보여요."),
+     "hello-uv는 10강에서 uv init으로 만든 폴더예요. 탐색기 주소 줄의 kim › practice › hello-uv와 터미널의 ~/practice/hello-uv는 같은 길을 다르게 적었을 뿐이에요. 점으로 시작하는 .venv, .gitignore는 탐색기도 ls도 기본으로 숨겨요. 1강에서 본 ls -a로 보여요."),
     ("sync3", "위 폴더(↑)는 cd ..이에요", ["kim", "practice"], "practice", "up",
      [("$", "~/practice", "cd hello-uv"), ("$", "~/practice/hello-uv", "ls"), ("o", OUT_LS["hello"]), ("$", "~/practice/hello-uv", "cd .."), ("$", "~/practice", "pwd"), ("o", "/home/kim/practice")], 3, None,
-     "..은 한 칸 위 폴더예요. 01에서 본 기호예요.",
-     "Windows 탐색기의 위쪽 화살표, Mac Finder의 Cmd+↑가 cd ..과 같아요. hello-uv에서 한 칸 위 폴더인 practice로 올라갔어요. 주소 줄에서 hello-uv가 빠진 것을 보여 주세요."),
+     "..은 한 칸 위 폴더예요. 1강에서 본 기호예요.",
+     "Windows 탐색기의 위쪽 화살표, Mac Finder의 Cmd+↑가 cd ..과 같아요. hello-uv에서 한 칸 위 폴더인 practice로 올라갔어요. 탐색기 주소 줄에서도 hello-uv가 빠졌어요."),
     ("sync4", "뒤로(←)는 cd -예요", ["kim", "practice", "hello-uv"], "hello", "back",
      [("$", "~/practice/hello-uv", "cd .."), ("$", "~/practice", "pwd"), ("o", "/home/kim/practice"), ("$", "~/practice", "cd -"), ("o", "/home/kim/practice/hello-uv")], 3, None,
      "cd -는 바로 전 폴더로 돌아가고, 간 곳을 한 줄 알려 줘요.",
-     "cd -는 바로 전에 있던 폴더로 돌아가요. 탐색기의 뒤로 버튼과 같아요. cd 뒤에 빼기 기호 하나를 쳐요. cd -는 돌아간 곳의 전체 경로를 한 줄 출력해요. 위로(..)와 뒤로(-)는 달라요. 위로는 폴더 지도에서 한 칸 위, 뒤로는 내가 방금 있던 곳이에요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요."),
+     "cd -는 바로 전에 있던 폴더로 돌아가요. 탐색기의 뒤로 버튼과 같아요. cd 뒤에 빼기 기호 하나를 쳐요. cd -는 돌아간 곳의 경로를 한 줄 출력해요. Mac은 홈을 ~로 줄여 ~/practice/hello-uv처럼 보여 줘요. 위로(..)와 뒤로(-)는 달라요. 위로는 폴더 지도에서 한 칸 위, 뒤로는 내가 방금 있던 곳이에요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요."),
     ("sync5", "앞으로(→)는 cd -를 한 번 더 쳐요", ["kim", "practice"], "practice", "fwd",
      [("$", "~/practice", "cd -"), ("o", "/home/kim/practice/hello-uv"), ("$", "~/practice/hello-uv", "cd -"), ("o", "/home/kim/practice")], 2, None,
      "cd -는 바로 전 한 곳만 기억해요. 다시 치면 두 폴더를 오가요.",
@@ -290,7 +290,7 @@ SYNC = [
     ("sync6", "홈(⌂)은 cd ~예요", ["kim"], "kim", "home",
      [("$", "~/practice", "cd -"), ("o", "/home/kim/practice"), ("$", "~/practice", "cd ~"), ("$", "~", "pwd"), ("o", "/home/kim")], 2, None,
      "어디에 있든 cd ~ 한 번이면 홈 폴더로 돌아와요.",
-     "어디에 있든 cd ~ 한 번이면 홈 폴더로 돌아와요. Mac Finder 사이드바의 홈, Windows 탐색기 주소 줄의 사용자 이름 폴더가 cd ~와 같아요. 01에서 배운 명령이에요. 길을 잃으면 cd ~로 홈에 돌아온 뒤 다시 cd로 들어가요."),
+     "어디에 있든 cd ~ 한 번이면 홈 폴더로 돌아와요. Mac Finder 사이드바의 홈, Windows 탐색기 주소 줄의 사용자 이름 폴더가 cd ~와 같아요. 1강에서 배운 명령이에요. 길을 잃으면 cd ~로 홈에 돌아온 뒤 다시 cd로 들어가요."),
 ]
 ST_X, ST_S = 960, 32
 for i, (sid, title, path, here, press, lines, row, pick, cap, notes) in enumerate(SYNC):
@@ -401,7 +401,7 @@ for i, (a_, b_, c_) in enumerate(rows):
     o.append(lab(820, y + 26, e(c_), INK, 28, order=2, at=DELAY(i * 140)))
 o.append(hair(L, ry + 3 * 96, 1728))
 o.append(caption("둘을 나란히 띄우고, 터미널에서 만든 파일이 탐색기에 생기는지 봐요.", 880))
-W("open", o, "탐색기와 터미널을 같은 폴더에 띄워 두면 위치를 덜 헷갈려요. open .은 Mac에서, explorer .은 Windows Git Bash에서 지금 폴더를 탐색기 창으로 열어요. 점은 01에서 배운 지금 폴더예요. 반대로 탐색기에서 보던 폴더에서 터미널을 바로 열 수도 있어요. Mac은 Finder에서 폴더를 오른쪽 클릭하고 서비스 메뉴를 봐요. 메뉴가 없으면 시스템 설정의 키보드 단축키에서 켜요. Windows는 Git을 설치할 때 Open Git Bash here 메뉴가 같이 생겨요. Windows 11은 추가 옵션 표시를 먼저 눌러요. VS Code의 백틱(`)은 숫자 1 왼쪽 키예요. 이 명령들은 출력이 없고 창만 열려요.")
+W("open", o, "탐색기와 터미널을 같은 폴더에 띄워 두면 위치를 덜 헷갈려요. open .은 Mac에서, explorer .은 Windows Git Bash에서 지금 폴더를 탐색기 창으로 열어요. 점은 1강에서 배운 지금 폴더예요. 반대로 탐색기에서 보던 폴더에서 터미널을 바로 열 수도 있어요. Mac은 Finder에서 폴더를 오른쪽 클릭하고 서비스 메뉴를 봐요. 메뉴가 없으면 시스템 설정의 키보드 단축키에서 켜요. Windows는 Git을 설치할 때 Open Git Bash here 메뉴가 같이 생겨요. Windows 11은 추가 옵션 표시를 먼저 눌러요. VS Code의 백틱(`)은 숫자 1 왼쪽 키예요. 이 명령들은 출력이 없고 창만 열려요.")
 
 # ---------- part 2: the folder decides what a command does ----------
 EB2 = "2. 위치가 맞아야 명령이 동작해요"
@@ -427,7 +427,7 @@ o.append(ring(4, int(tx(984, 0, 30)), ty(260, 1, 30) + 4, int(18 * 30 * CW), lh(
 o.append(lab(L, 260 + h + 40, "명령 뒤의 파일 이름은 지금 폴더에서 찾아요.", INK, 34, order=3, w=1728))
 o.append(lab(L, 260 + h + 96, "No such file or directory가 보이면 명령을 고치기 전에 pwd와 ls부터 쳐요.", SUB, 30, order=4, w=1728))
 o.append(progress(2))
-W("same-uv", o, "같은 명령인데, 서 있는 폴더가 달라서 결과가 달라요. practice에는 main.py가 없어서 uv가 Failed to spawn, No such file or directory를 보여 줘요. hello-uv로 들어가서 치면 09에서 본 Hello from hello-uv!가 나와요. 두 터미널의 ls 결과에서 main.py가 있는지부터 비교해 보여 주세요. 화면 폭 때문에 긴 줄은 나눠 적었어요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.", ("cwd", "위치가 맞아야 명령이 동작해요"))
+W("same-uv", o, "같은 명령인데, 서 있는 폴더가 달라서 결과가 달라요. practice에는 main.py가 없어서 uv가 Failed to spawn, No such file or directory를 보여 줘요. hello-uv로 들어가서 치면 10강에서 본 Hello from hello-uv!가 나와요. 두 터미널의 ls 결과에 main.py가 있는지부터 비교해 봐요. 화면 폭 때문에 긴 줄은 나눠 적었어요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.", ("cwd", "위치가 맞아야 명령이 동작해요"))
 
 o = [sec("same-git")] + head(EB2, "git status도 저장소 폴더 안에서만 동작해요", GR)
 GL = [("$", "~/practice", "git status"), ("e", "fatal: not a git repository"), ("e", "(or any of the parent directories): .git")]
@@ -450,9 +450,9 @@ o.append("".join(cl))
 o.append(lab(L, gy + 236, "parent directories는 이 위 폴더들이에요. 끝까지 없으면 fatal이 나요.", SUB, 28, order=3, w=1000))
 RG = [("$", "~/practice/team-intro", "ls -a"), ("o", ".  ..  .git  README.md"), ("$", "~/practice/team-intro", "git status")] + [("o", l) for l in STATUS_CLEAN[:1]]
 o.append(lab(1150, 210 - 6, "team-intro에서", GR, 30, order=4, at=DELAY(300)))
-o.append(term([("$", "~/practice/team-intro", "git status"), ("o", "On branch main"), ("o", "nothing to commit,"), ("o", "working tree clean")], 1150, 260, 674, size=28, tid="t-right", attrs=SLIDE(4, 420, 260), shadow=SH_SAT))
-o.append(lab(1150, 260 + theight(4, 28) + 30, "06에서 clone한 폴더 안에는<br>숨김 폴더 .git이 있어요.", INK, 30, order=4, w=674, at=DELAY(300)))
-W("same-git", o, "git은 지금 폴더에서 .git이라는 숨김 폴더를 찾고, 없으면 한 칸씩 위로 올라가며 찾아요. 맨 위 / 까지 가도 없으면 not a git repository (or any of the parent directories)라고 말해요. 화면 폭 때문에 에러를 두 줄로, team-intro의 마지막 줄도 두 줄로 나눠 적었어요. team-intro는 06에서 clone해서 .git이 있어요. 그래서 team-intro 안이나 그 아래 폴더에서 git status가 동작해요. 에러가 나면 cd로 저장소 폴더에 들어가요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
+o.append(term([("$", "~/practice/team-intro", "git status"), ("o", "On branch main"), ("o", "Your branch is up to date"), ("o", "with 'origin/main'."), ("o", ""), ("o", "nothing to commit,"), ("o", "working tree clean")], 1150, 260, 674, size=28, tid="t-right", attrs=SLIDE(4, 420, 260), shadow=SH_SAT))
+o.append(lab(1150, 260 + theight(7, 28) + 30, "7강에서 clone한 폴더 안에는<br>숨김 폴더 .git이 있어요.", INK, 30, order=4, w=674, at=DELAY(300)))
+W("same-git", o, "git은 지금 폴더에서 .git이라는 숨김 폴더를 찾고, 없으면 한 칸씩 위로 올라가며 찾아요. 맨 위 / 까지 가도 없으면 not a git repository (or any of the parent directories)라고 말해요. 화면 폭 때문에 에러와 team-intro의 긴 줄 두 개를 각각 두 줄로 나눠 적었어요. team-intro는 7강에서 clone해서 .git이 있어요. 그래서 team-intro 안이나 그 아래 폴더에서 git status가 동작해요. 에러가 나면 cd로 저장소 폴더에 들어가요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
 
 o = [sec("wrong-init")] + head(EB2, "홈 폴더에서 git init을 치면 홈 전체가 저장소가 돼요", RED)
 IL = [("$", "~", "pwd"), ("o", "/home/kim"), ("$", "~", "git init"), ("o", "Initialized empty Git repository in /home/kim/.git/"),
@@ -469,7 +469,7 @@ o.append(lead(1340, ty(200, 12, IS) + 20, int(tx(L, 0, IS)) + 300, ty(200, 12, I
 o.append(lab(1352, ty(200, 11, IS) - 6, "Desktop, Documents까지<br>모두 git이 지켜봐요", RED, 32, order=2, w=480, at=DELAY(250)))
 o.append(lspot_off(3))
 o.append(caption("홈 폴더 프롬프트에 (main)이 보이거나 VS Code에 바뀐 파일이 수천 개 뜨면 의심해요.", 920, order=3))
-W("wrong-init", o, "실수로 홈 폴더에서 git init을 치면 홈 폴더 전체가 저장소가 돼요. 02에서 git init은 프로젝트 폴더 안에서 쳤어요. git status를 치면 Desktop, Documents까지 모두 Untracked로 나와요. 그 아래 모든 폴더에서 git status가 동작해서, 저장소가 아닌 폴더인데도 에러가 안 나요. Windows Git Bash는 저장소 안이면 프롬프트에 (main)을 붙여서 홈 폴더에 (main)이 보이면 이 경우예요. 다음 장에서 되돌려요. 출력은 tools/demo.sh가 만든 연습용 홈 폴더에서 실제로 실행한 결과라 목록이 짧아요. 실제 컴퓨터에서는 훨씬 길어요.")
+W("wrong-init", o, "실수로 홈 폴더에서 git init을 치면 홈 폴더 전체가 저장소가 돼요. 2강에서 git init은 프로젝트 폴더 안에서 쳤어요. git status를 치면 Desktop, Documents까지 모두 Untracked로 나와요. 그 아래 모든 폴더에서 git status가 동작해서, 저장소가 아닌 폴더인데도 에러가 안 나요. Windows Git Bash는 저장소 안이면 프롬프트에 (main)을 붙여서 홈 폴더에 (main)이 보이면 이 경우예요. 다음 장에서 되돌려요. 출력은 tools/demo.sh가 만든 연습용 홈 폴더에서 실제로 실행한 결과라 목록이 짧아요. 실제 컴퓨터에서는 훨씬 길어요.")
 
 o = [sec("init-fix")] + head(EB2, "홈 폴더의 .git만 지우면 돌아와요", RED)
 FS = 34
@@ -485,7 +485,7 @@ for i, (r0, n, d) in enumerate(steps):
     o.append(run(i + 1, FX0 + 12, yc, 1140 - 24, lh(FS) * n))
 o.append(run_off(5))
 o.append(caption("rm -rf 뒤에는 꼭 .git만 적어요. 점 하나라도 빠지면 다른 것이 지워져요.", 880, order=5))
-W("init-fix", o, "홈 폴더를 저장소로 만든 것은 .git 폴더 하나라서, 그 폴더만 지우면 원래대로 돌아와요. 1번 pwd로 홈 폴더인지 꼭 확인해요. 프로젝트 폴더에서 치면 그 프로젝트의 기록이 지워져요. 2번 ls -a는 화면 폭에 맞춰 한 줄로 옮겼어요. 3번 rm -rf .git은 출력이 없어요. 01에서 본 대로 rm -rf는 묻지 않고 지우니 .git을 정확히 적어요. 4번처럼 not a git repository가 나오면 정상이에요. 그 아래의 practice/team-intro는 자기 .git이 있어서 그대로 저장소예요. 혼자 하기 불안하면 강사에게 화면을 보여 주고 같이 해요.")
+W("init-fix", o, "홈 폴더를 저장소로 만든 것은 .git 폴더 하나라서, 그 폴더만 지우면 원래대로 돌아와요. 1번 pwd로 홈 폴더인지 꼭 확인해요. 프로젝트 폴더에서 치면 그 프로젝트의 기록이 지워져요. 2번 ls -a는 화면 폭에 맞춰 한 줄로 옮겼어요. 3번 rm -rf .git은 출력이 없어요. 1강에서 본 대로 rm -rf는 묻지 않고 지우니 .git을 정확히 적어요. 4번처럼 not a git repository가 나오면 정상이에요. 그 아래의 practice/team-intro는 자기 .git이 있어서 그대로 저장소예요. 지우기 불안하면 3번 대신 mv .git git-backup을 쳐서 이름만 바꿔요. 폴더를 잘못 골랐으면 mv git-backup .git으로 되돌려요. 며칠 써 보고 이상이 없으면 홈 폴더에서 rm -rf git-backup으로 지워요.")
 
 o = [sec("habit")] + head(EB2, "치기 전에 보고, 친 뒤에 다시 봐요", GR)
 CX, CY, R = 700, 600, 270
@@ -521,7 +521,7 @@ for i, (row, a_, ncol) in enumerate(labels):
     o.append(f'<p{bi("fade", i + 1)}{DIM("st")} style="position:absolute;left:1300px;top:{yc - 19}px;width:38px;height:38px;border-radius:50%;background:{GR};color:#FFFFFF;font-size:22px;font-weight:900;line-height:38px;text-align:center">{i + 1}</p>')
     o.append(lab(1352, yc - 19, e(a_), INK, 26, order=i + 1, at=DIM("st")))
 o.append(caption("모르겠으면 git status. 지금 상태와 다음에 칠 명령을 같이 알려 줘요.", 880))
-W("status-read", o, "git status는 지금 상태와 다음에 칠 명령을 같이 알려 줘요. 06에서 clone한 team-intro에 kim.md를 하나 만들고 git status를 쳤어요. 1번 On branch main은 지금 main 이름표에 있다는 뜻이에요. 2번은 내 컴퓨터가 기억하는 origin/main과 비교한 결과예요. GitHub의 최신 상태는 git fetch origin을 해야 반영돼요. 3번 Untracked는 02에서 본 새 파일 상태예요. 4번 괄호 안은 다음에 칠 명령 힌트예요. 마지막 줄은 화면 폭 때문에 두 줄로 나눠 적었어요. git status는 아무것도 바꾸지 않으니 몇 번을 쳐도 괜찮아요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
+W("status-read", o, "git status는 지금 상태와 다음에 칠 명령을 같이 알려 줘요. 7강에서 clone한 team-intro에 kim.md를 하나 만들고 git status를 쳤어요. 1번 On branch main은 지금 main 이름표에 있다는 뜻이에요. 2번은 내 컴퓨터가 기억하는 origin/main과 비교한 결과예요. GitHub의 최신 상태는 git fetch origin을 해야 반영돼요. 3번 Untracked는 2강에서 본 새 파일 상태예요. 4번 괄호 안은 다음에 칠 명령 힌트예요. 마지막 줄은 화면 폭 때문에 두 줄로 나눠 적었어요. git status는 아무것도 바꾸지 않으니 몇 번을 쳐도 괜찮아요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
 
 o = [sec("prompt")] + head(EB2, "프롬프트에서 위치를 읽어요", GR)
 PS = 40
@@ -543,7 +543,7 @@ for i, (t, lines, parts_, foot) in enumerate(pr):
         x1 = int(L + 36 + c0 * PS * CW)
         o.append(lab(x1, y + 52 + bh + 16, e(txt), col, 28, order=i + 1, at=DELAY(j * 260 + 120)))
     o.append(lab(L, y + 52 + bh + 70, e(foot), INK, 30, order=i + 1, at=DELAY(len(parts_) * 260 + 200)))
-W("prompt", o, "프롬프트는 운영체제와 설정마다 모양이 달라요. 위는 Mac 기본 터미널(zsh)의 모양 예시예요. 지금 폴더 이름 하나만 보여서 같은 이름의 폴더가 여러 개면 헷갈려요. 그럴 땐 pwd를 쳐요. 아래는 Windows Git Bash 예시예요. 두 줄로 나오고 첫 줄에 홈에서부터 경로가 보여요. 저장소 안이면 괄호 안에 지금 이름표가 붙어요. 컴퓨터 이름은 사람마다 달라요. 이 자료의 다른 장은 01처럼 ~/practice $ 모양으로 줄여서 보여 줘요.")
+W("prompt", o, "프롬프트는 운영체제와 설정마다 모양이 달라요. 위는 Mac 기본 터미널(zsh)의 모양 예시예요. 지금 폴더 이름 하나만 보여서 같은 이름의 폴더가 여러 개면 헷갈려요. 그럴 땐 pwd를 쳐요. 아래는 Windows Git Bash 예시예요. 두 줄로 나오고 첫 줄에 홈에서부터 경로가 보여요. 저장소 안이면 괄호 안에 지금 이름표가 붙어요. 컴퓨터 이름은 사람마다 달라요. 이 자료의 다른 장은 1강처럼 ~/practice $ 모양으로 줄여서 보여 줘요.")
 
 # ---------- part 3: why these names ----------
 EB3 = "3. 이름에 담긴 관례"
@@ -586,7 +586,7 @@ for i, (c, en, ab, ko) in enumerate(nm):
     o.append(lab(x + 230, 210 + (i % 4) * 160 + 92, e(ko), GRAY, 28, order=1 if i < 4 else 2, at=DELAY((i % 4) * 110)))
 o.append(caption("보라색 글자를 이으면 명령 이름이에요. 뜻을 알면 외우지 않아도 떠올라요.", 900, order=3))
 o.append(progress(3))
-W("names", o, "01에서 쓴 명령 이름은 모두 영어 단어의 앞 글자나 줄임말이에요. 보라색 글자를 이어 읽으면 명령 이름이 돼요. pwd는 print working directory, 지금 작업 중인 폴더를 출력한다는 뜻이에요. 디렉터리(directory)는 폴더를 부르는 다른 이름이에요. cat은 원래 여러 파일을 이어 붙여 보여 주는 명령이라 이런 이름이 붙었어요. git과 uv도 git add, uv add처럼 영어 동사를 명령 이름으로 써요.", ("names", "이름에 담긴 관례"))
+W("names", o, "1강에서 쓴 명령 이름은 모두 영어 단어의 앞 글자나 줄임말이에요. 보라색 글자를 이어 읽으면 명령 이름이 돼요. pwd는 print working directory, 지금 작업 중인 폴더를 출력한다는 뜻이에요. 디렉터리(directory)는 폴더를 부르는 다른 이름이에요. cat은 원래 여러 파일을 이어 붙여 보여 주는 명령이라 이런 이름이 붙었어요. git과 uv도 git add, uv add처럼 영어 동사를 명령 이름으로 써요.", ("names", "이름에 담긴 관례"))
 
 o = [sec("dash")] + head(EB3, "대시 하나는 한 글자, 대시 둘은 단어예요", PUR)
 o.append(lab(L, 216, "짧은 이름", GRAY, 26))
@@ -600,7 +600,7 @@ o.append(lab(L, 780, "한 글자 옵션은 붙여 써요", INK, 34, order=2))
 o.append(lab(L, 850, "ls -a -l", PUR, 52, order=2, mono=True, lid="sep"))
 o.append(lab(420, 850, "=", GRAY, 52, order=3))
 o.append(p(f"position:absolute;left:510px;top:850px;font-family:{MONO};font-size:52px;font-weight:700;line-height:1.35;color:{PUR};white-space:nowrap", "ls -al", ' data-build-in="fly order 3" data-from="sep"'))
-o.append(lab(820, 866, "01에서 쓴 ls -al이 이 모양이에요. 긴 이름은 붙일 수 없어요.", SUB, 30, order=3, at=DELAY(400)))
+o.append(lab(820, 866, "1강에서 쓴 ls -al이 이 모양이에요. 긴 이름은 붙일 수 없어요.", SUB, 30, order=3, at=DELAY(400)))
 W("dash", o, "옵션 이름에는 대시 하나 뒤에 한 글자, 대시 둘 뒤에 단어를 적는 오래된 약속이 있어요. 옵션은 명령 뒤에 붙어서 동작을 조금 바꾸는 말이에요. 오른쪽은 각 도구의 도움말에 실제로 적힌 줄이에요. 짧은 이름과 긴 이름을 쉼표로 나란히 적어 둬요. git의 --[no-]message는 --message와 --no-message를 같이 적은 표기예요. 한 글자 옵션은 ls -al처럼 대시 하나 뒤에 여러 개를 붙일 수 있어요. 짧은 이름은 치기 편하고, 긴 이름은 읽기 쉬워요. 뜻은 같아요.")
 
 o = [sec("common")] + head(EB3, "여러 도구에서 자주 만나는 옵션이 있어요", PUR)
@@ -642,13 +642,13 @@ OL = [("$", "~/practice/team-intro", "git remote -v"), ("r", OMK(1, "origin", PU
 o.append(term(OL, L, 210, 1180, size=OS_, tid="t-om"))
 o.append(lab(1340, 220, "origin", PUR, 48, order=1, mono=True))
 o.append(lab(1340, 290, "원래(origin) 가져온 곳", INK, 30, order=1, at=DELAY(150)))
-o.append(lab(1340, 340, "02 · git remote add origin으로 직접<br>06 · clone하면 git이 붙여 줘요", SUB, 26, order=1, w=480, at=DELAY(150)))
+o.append(lab(1340, 340, "2강 · git remote add origin으로 직접<br>7강 · clone하면 git이 붙여 줘요", SUB, 26, order=1, w=480, at=DELAY(150)))
 o.append(lab(1340, 470, "main", BL, 48, order=2, mono=True))
 o.append(lab(1340, 540, "주된 줄기, 첫 브랜치 이름", INK, 30, order=2, at=DELAY(150)))
-o.append(lab(1340, 590, "02 · init.defaultBranch main<br>예전 기본 이름은 master", SUB, 26, order=2, w=480, at=DELAY(150)))
+o.append(lab(1340, 590, "2강 · init.defaultBranch main<br>예전 기본 이름은 master", SUB, 26, order=2, w=480, at=DELAY(150)))
 o.append(lab(L, 210 + theight(5, OS_) + 60, "바꿀 수 있는 이름이지만 모두 같은 이름을 써요.", INK, 34, order=3))
 o.append(lab(L, 210 + theight(5, OS_) + 116, "그래서 검색한 글, 에러 메시지, 팀원의 명령을 그대로 따라 칠 수 있어요.", SUB, 30, order=3))
-W("origin-main", o, "origin과 main은 git이 정한 명령이 아니라 사람들이 맞춘 이름이에요. origin은 영어로 출처, 원래 온 곳이라는 뜻이에요. 02에서는 git remote add origin 주소로 이 이름을 직접 붙였고, 06에서 clone할 때는 git이 자동으로 origin이라고 붙였어요. main은 첫 브랜치의 이름이에요. git의 예전 기본 이름은 master였고, GitHub은 2020년부터 새 저장소의 기본 이름을 main으로 바꿨어요. 02에서 init.defaultBranch main을 설정한 이유예요. 출력은 tools/demo.sh의 team-intro에서 실제로 실행한 결과예요.")
+W("origin-main", o, "origin과 main은 git이 정한 명령이 아니라 사람들이 맞춘 이름이에요. origin은 영어로 출처, 원래 온 곳이라는 뜻이에요. 2강에서는 git remote add origin 주소로 이 이름을 직접 붙였고, 7강에서 clone할 때는 git이 자동으로 origin이라고 붙였어요. main은 첫 브랜치의 이름이에요. git의 예전 기본 이름은 master였고, GitHub은 2020년부터 새 저장소의 기본 이름을 main으로 바꿨어요. 2강에서 init.defaultBranch main을 설정한 이유예요. 출력은 tools/demo.sh의 team-intro에서 실제로 실행한 결과예요.")
 
 o = [sec("push-read")] + head(EB3, "git push origin main을 도움말로 읽어 봐요", PUR)
 US = 40
@@ -718,8 +718,8 @@ for i, (c0, c1, t, col) in enumerate(segs):
     lx = LXS[i]
     o.append(path_svg(f"M{sx},{yb + 12} L{sx},{ly - 26} L{lx + 40},{ly - 26} L{lx + 40},{ly - 2}", col, order=2 + i, width=3, arrow=False))
     o.append(lab(lx, ly + 6, e(t), col, 30, order=2 + i, at=DELAY(250)))
-o.append(caption("01에서 쓴 ls -a가 목록 맨 위에 있어요.", 930, order=4))
-W("options", o, "옵션 목록은 한 줄에 짧은 이름, 긴 이름, 설명이 차례로 있어요. ls --help의 앞부분이고 뒤는 길어서 줄였어요. Usage 아래에 한두 줄 설명이 나오고, 그 아래부터 옵션 목록이에요. -a, --all 줄은 점으로 시작하는 파일을 숨기지 않는다는 뜻이에요. 01에서 ls -a로 .git, .venv 같은 숨김 파일을 본 게 이 옵션이에요. 설명은 영어지만 짧아서 번역기에 넣어도 돼요. 출력이 길어서 위가 잘리면 터미널을 위로 스크롤해요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
+o.append(caption("1강에서 쓴 ls -a가 목록 맨 위에 있어요.", 930, order=4))
+W("options", o, "옵션 목록은 한 줄에 짧은 이름, 긴 이름, 설명이 차례로 있어요. ls --help의 앞부분이고 뒤는 길어서 줄였어요. Usage 아래에 한두 줄 설명이 나오고, 그 아래부터 옵션 목록이에요. -a, --all 줄은 점으로 시작하는 파일을 숨기지 않는다는 뜻이에요. 1강에서 ls -a로 .git, .venv 같은 숨김 파일을 본 게 이 옵션이에요. 설명은 영어지만 짧아서 번역기에 넣어도 돼요. 출력이 길어서 위가 잘리면 터미널을 위로 스크롤해요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
 
 o = [sec("git-help")] + head(EB4, "git은 도움말을 세 가지로 보여 줘요", OR)
 gh = [("git --help", "자주 쓰는 명령 목록", "명령 이름이 기억나지 않을 때", "터미널에 바로"),
@@ -753,7 +753,7 @@ o.append(pen_box(2, int(tx(L, 3, GS)) - 6, ty(196, r_cmd, GS), int(5 * GS * CW) 
 o.append(lead(1440, ty(196, r_cmd, GS) + lh(GS), int(tx(L, 8, GS)) + 10, ty(196, r_cmd, GS) + lh(GS), BL, order=2))
 o.append(lab(1452, ty(196, r_cmd, GS) + lh(GS) - 22, "왼쪽 칸 · 명령 이름", BL, 28, order=2, at=DELAY(250)))
 o.append(lab(1452, ty(196, r_cmd, GS) + lh(GS) + 20, "오른쪽 칸 · 한 줄 설명", SUB, 26, order=2, at=DELAY(350)))
-o.append(lab(1440, 860, "02, 06에서 쓴 clone, init,<br>fetch, pull, push가 다 있어요.", INK, 30, order=3, w=400))
+o.append(lab(1440, 860, "2강, 7강에서 쓴 clone, init,<br>fetch, pull, push가 다 있어요.", INK, 30, order=3, w=400))
 W("git-list", o, "git --help를 치면 자주 쓰는 명령을 하는 일별로 묶어서 보여 줘요. 화면 폭 때문에 가운데 묶음 세 개를 …로 줄였어요. 줄인 곳에는 add, status, log, commit, branch, merge처럼 02부터 배운 명령이 들어 있어요. 왼쪽이 명령 이름, 오른쪽이 한 줄 설명이에요. 맨 아래에는 git help -a로 전체 명령을 볼 수 있다는 안내가 나와요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
 
 GITC = ["usage: git commit [-a | --interactive | --patch] [-s] [-v] [-u<mode>] [--amend]", "                  …", "", "    -q, --[no-]quiet      suppress summary after successful commit",
@@ -798,7 +798,7 @@ for i, (k, d) in enumerate([("Space", "다음 쪽"), ("b", "앞 쪽"), ("/단어
 kc.append('</div>')
 o.append("".join(kc))
 o.append(lab(1340, 720, "git log가 길 때도 이 화면이 나와요.<br>맨 아래에 : 이나 (END)가 보이면 q예요.", SUB, 26, order=4, w=484))
-W("pager", o, "Mac과 Linux에서 git commit --help나 man ls를 치면 터미널 전체가 설명서 화면으로 바뀌고, q로 나와요. 명령을 쳐도 반응이 없어서 멈춘 것처럼 보여요. 이 화면에서는 Space로 다음 쪽, b로 앞 쪽, 슬래시 뒤에 단어를 치고 Enter로 찾아요. 왼쪽 그림은 설명서 화면을 줄여 그린 거예요. 설명서 화면은 이 자료를 만든 환경에서 열 수 없어서 실제 출력을 옮기지 않았어요. Windows Git Bash는 --help가 브라우저로 열려서 이 화면이 나오지 않아요. 02에서 git log 기록이 길 때도 같은 화면이 나와요. 그때도 q예요.")
+W("pager", o, "Mac과 Linux에서 git commit --help나 man ls를 치면 터미널 전체가 설명서 화면으로 바뀌고, q로 나와요. 명령을 쳐도 반응이 없어서 멈춘 것처럼 보여요. 이 화면에서는 Space로 다음 쪽, b로 앞 쪽, 슬래시 뒤에 단어를 치고 Enter로 찾아요. 왼쪽 그림은 설명서 화면을 줄여 그린 거예요. 설명서 화면은 이 자료를 만든 환경에서 열 수 없어서 실제 출력을 옮기지 않았어요. Windows Git Bash는 --help가 브라우저로 열려서 이 화면이 나오지 않아요. 2강에서 git log 기록이 길 때도 같은 화면이 나와요. 그때도 q예요.")
 
 UVH = ["An extremely fast Python package manager.", "", "Usage: uv [OPTIONS] <COMMAND>", "", "Commands:", "  auth       Manage authentication", "  run        Run a command or script",
        "  init       Create a new project", "  add        Add dependencies to the project", "  remove     Remove dependencies from the project",
@@ -812,13 +812,13 @@ for l in UVH:
     UL.append(("d", l) if l.strip() == "…" else ("m", l, MARK(1)) if w0 in USED and l.startswith("  ") else ("o", l))
 o.append(term([("$", "~/practice/hello-uv", "uv --help")] + UL, L, 196, 1240, size=GS, tid="t-uvhelp"))
 o.append(lab(1400, 230, "노란 줄", GRAY, 26, order=1))
-o.append(lab(1400, 270, "09에서 쓴 명령", INK, 34, order=1))
+o.append(lab(1400, 270, "10강에서 쓴 명령", INK, 34, order=1))
 o.append(lab(1400, 324, "run init add<br>remove sync tree", OR, 32, mono=True, w=440, order=1))
 o.append(hair(1400, 470, 424))
 o.append(lab(1400, 500, "uv는 -h와 --help가 같아요", INK, 30, order=2))
 o.append(lab(1400, 548, "더 긴 설명은 help 뒤에 명령 이름", SUB, 26, order=2, w=430))
 o.append(lab(1400, 590, "uv help add", BL, 30, order=2, mono=True))
-W("uv-help", o, "uv --help는 uv에서 쓸 수 있는 명령을 한 줄 설명과 함께 보여 줘요. 아래쪽 명령과 옵션은 …로 줄였어요. 노랗게 칠한 줄은 09에서 쓴 명령이에요. uv는 git과 달리 -h와 --help가 같은 짧은 도움말을 보여 줘요. 더 자세한 설명은 uv help add처럼 help 뒤에 명령 이름을 적어요. 이때는 앞에서 본 설명서 화면처럼 열릴 수 있어서 q로 나와요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
+W("uv-help", o, "uv --help는 uv에서 쓸 수 있는 명령을 한 줄 설명과 함께 보여 줘요. 아래쪽 명령과 옵션은 …로 줄였어요. 노랗게 칠한 줄은 10강에서 쓴 명령이에요. uv는 git과 달리 -h와 --help가 같은 짧은 도움말을 보여 줘요. 더 자세한 설명은 uv help add처럼 help 뒤에 명령 이름을 적어요. 이때는 앞에서 본 설명서 화면처럼 열릴 수 있어서 q로 나와요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
 
 o = [sec("typo")] + head(EB4, "오타를 내면 도구가 먼저 알려 줘요", OR)
 BAD = lambda n, t: f'<span{MARK(n)} style="background:{tint(RED, .75)};color:#FFFFFF;border-radius:6px">{t}</span>'
@@ -848,7 +848,7 @@ for i, (r0, n, d) in enumerate(fsteps):
     o.append(lab(1340, yc + 4, d, INK, 30, order=i + 1, w=484, at=DIM("find")))
 o.append(lspot_off(4))
 o.append(caption("목록에서 이름 찾기, -h로 쓰는 법 보기, 쳐 보기. 이 세 단계면 돼요.", 930, order=4))
-W("find", o, "목록에서 이름 찾기, -h로 쓰는 법 보기, 쳐 보기. 이 세 단계면 모르는 기능도 찾아가요. 09에서 uv tree를 배웠지만 이름을 잊었다고 해 볼게요. 1번 uv --help 목록에서 dependency tree라는 설명을 보고 tree를 찾아요. 2번 uv tree -h로 사용법을 보면 [OPTIONS]만 있어서 옵션 없이 쳐도 돼요. 3번 실제로 쳐요. 아직 패키지가 없어서 한 줄이에요. 09처럼 fastapi를 넣었다면 그 아래로 패키지가 줄줄이 나와요. git도 같은 순서로 git --help, git 명령 -h를 보면 돼요. 1번 출력은 앞뒤를 …로 줄였어요. 출력은 tools/demo.sh의 hello-uv에서 실제로 실행한 결과예요.")
+W("find", o, "목록에서 이름 찾기, -h로 쓰는 법 보기, 쳐 보기. 이 세 단계면 모르는 기능도 찾아가요. 10강에서 uv tree를 배웠지만 이름을 잊었다고 해 볼게요. 1번 uv --help 목록에서 dependency tree라는 설명을 보고 tree를 찾아요. 2번 uv tree -h로 사용법을 보면 [OPTIONS]만 있어서 옵션 없이 쳐도 돼요. 3번 실제로 쳐요. 아직 패키지가 없어서 한 줄이에요. 10강처럼 fastapi를 넣었다면 그 아래로 패키지가 줄줄이 나와요. git도 같은 순서로 git --help, git 명령 -h를 보면 돼요. 1번 출력은 앞뒤를 …로 줄였어요. 출력은 tools/demo.sh의 hello-uv에서 실제로 실행한 결과예요.")
 
 # ---------- summary ----------
 EB5 = "정리"
@@ -862,7 +862,7 @@ o.append(lab(L + 1320, 216, "칠 것", GRAY, 26))
 cols = [(0, 790, ""), (800, 510, f"font-size:30px;color:{SUB}"), (1320, 408, f"font-family:{MONO};font-size:30px;font-weight:700;color:{INK};white-space:nowrap")]
 data = [[(f'<span style="font-family:{MONO};font-size:28px;font-weight:700;color:{RED}">{e(q)}</span>' if q.isascii() else f'<span style="font-size:30px;font-weight:700;color:{INK}">{e(q)}</span>'), e(a_), e(c_)] for q, a_, c_ in tr]
 o += rows(L, 266, 1728, data, cols, 108, order_of=lambda i: 1, at_of=lambda i: DELAY(i * 120), kind="rise")
-W("trouble", o, "막혔을 때 위에서부터 맞는 줄을 찾아요. 1번과 2번은 2파트에서 본 에러예요. 명령을 고치기 전에 서 있는 폴더부터 봐요. 1번은 실제로 (or any of the parent directories): .git이 뒤에 더 붙어요. 3번은 01에서 본 에러예요. 이름은 Tab으로 자동 완성하면 오타가 줄어요. 4번은 --help나 man, 긴 git log에서 열리는 설명서 화면이에요. 5번은 2파트의 순서대로 홈 폴더의 .git만 지워요. 6번은 4파트에서 본 순서대로 찾아요.", ("trouble", "정리"))
+W("trouble", o, "막혔을 때 위에서부터 맞는 줄을 찾아요. 1번과 2번은 2파트에서 본 에러예요. 명령을 고치기 전에 서 있는 폴더부터 봐요. 1번은 실제로 (or any of the parent directories): .git이 뒤에 더 붙어요. 3번은 1강에서 본 에러예요. 이름은 Tab으로 자동 완성하면 오타가 줄어요. 4번은 --help나 man, 긴 git log에서 열리는 설명서 화면이에요. 5번은 2파트의 순서대로 홈 폴더의 .git만 지워요. 6번은 4파트에서 본 순서대로 찾아요.", ("trouble", "정리"))
 
 o = [f'<section id="cheatsheet" data-transition="fade" style="background:{BG};color:{INK};font-family:{SANS};font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:{L}px;top:80px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">한 장 요약</h2>']
@@ -880,7 +880,7 @@ for i, (t, c, rr) in enumerate(groups):
 o.append(hair(L, 820, 1728))
 o.append(lab(L, 850, "치기 전에 어디인지 보고, 친 뒤에 잘 됐는지 봐요.", INK, 36))
 o.append(lab(L, 912, "대시 하나는 한 글자(-h), 대시 둘은 단어(--help). 헷갈리면 --help.", SUB, 30))
-W("cheatsheet", o, "오늘 본 내용을 세 묶음으로 모았어요. 어디에 있는지는 pwd, ls, git status로 보고, cd 네 가지로 옮겨 다녀요. 막히면 --help나 -h로 도움말을 봐요. 설명서 화면이 열리면 q로 나와요. 수업 중에 터미널이 이상하면 이 장을 띄워 두고 위에서부터 하나씩 쳐 봐요.")
+W("cheatsheet", o, "오늘 본 내용을 세 묶음으로 모았어요. 어디에 있는지는 pwd, ls, git status로 보고, cd 네 가지로 옮겨 다녀요. 막히면 --help나 -h로 도움말을 봐요. 설명서 화면이 열리면 q로 나와요. 터미널이 이상하면 이 장을 띄워 두고 위에서부터 하나씩 쳐 봐요.")
 
 # ---------- toc (page numbers from ORDER) ----------
 page = {sid: i + 1 for i, sid in enumerate(ORDER)}
@@ -905,7 +905,7 @@ for i, (c, h_, s_, a, b) in enumerate(parts, 1):
 t.append(hair(L, 230 + 4 * 160, 1728))
 t.append(lab(L, 920, f"{page['why']}쪽은 들어가기, {page['trouble']}–{page['cheatsheet']}쪽은 막힐 때 보는 표와 한 장 요약이에요.", SUB, 28))
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + f"\n<aside>{e('번외 자료라서 정해진 진도는 없어요. 터미널에서 자주 길을 잃으면 1, 2파트를, 명령을 자꾸 잊으면 3, 4파트를 봐요. 1파트는 01의 폴더 이동을 탐색기와 나란히 다시 보는 거예요.')}</aside>\n</section>\n")
+    f.write("\n".join(t) + f"\n<aside>{e('번외 자료라서 정해진 진도는 없어요. 터미널에서 자주 길을 잃으면 1, 2파트를, 명령을 자꾸 잊으면 3, 4파트를 봐요. 1파트는 터미널과 Git 1강의 폴더 이동을 탐색기와 나란히 다시 보는 거예요.')}</aside>\n</section>\n")
 
 deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-10-31T09:00:00Z"}, "lists": "css", "title": "터미널 환경에 적응하기", "order": ORDER,
         "sections": SECTIONS,

@@ -51,3 +51,9 @@ run(['americano = 4500\nlatte = 5000\ntotal = americano * 2 + latte\npaid = 2000
      'qty = "3"\ntotal = 4500 * int(qty) + 5000\npeople = 3\nprint("합계:", total)\nprint("한 사람:", total // people)\nprint("남는 돈:", total % people)',
      'qty = "3"\nprint(5000 + qty)',
      'is_member = False\nhas_coupon = True\ntotal = 18500\nsize_up = total >= 15000 and has_coupon\ndiscount = is_member or total >= 50000\nprint("사이즈 업:", size_up)\nprint("할인:", discount)\nprint("비회원:", not is_member)'])
+print("=== 6. 실습 칸에만 있는 셀")
+run(['print(7 // 2)\nprint(-7 // 2)\nprint(7.0 // 2)'])
+run(['age = 25\nprint(age = 30)'])
+# 고쳐 보는 칸: 첫 셀이 처음 코드, 둘째 셀이 고친 답. practice.json의 expect는 고친 답의 출력이에요.
+run(['americano = 4500\nlatte = 5000\ntotal = americano * 2 + latte\n\n# 가격이 올랐어요\namericano = 4800\nprint("합계:", total)',
+     'americano = 4500\nlatte = 5000\ntotal = americano * 2 + latte\n\n# 가격이 올랐어요\namericano = 4800\ntotal = americano * 2 + latte\nprint("합계:", total)'])

@@ -1,12 +1,12 @@
-# 76 · JS 11: 예외 처리 (try, catch, finally, throw)
+# 자바스크립트 10강 · 예외 처리
 
-> 72에서 만든 장바구니와 설정 파일은 파일이 깨지거나 없으면 오류 한 번에 프로그램이 통째로 멈춰요. 이번에는 실패할 수 있는 줄을 `try`로 감싸고, 실패하면 `catch`에서 다른 길로 가게 해요. `finally`로 꼭 할 마무리를 한 곳에 적고, 잘못된 값이 들어오면 `throw new Error()`로 직접 오류를 내요. 실습은 66에서 만든 `~/js-basics` 폴더의 `main.js`를 이어서 고쳐요.
+> 7강에서 만든 장바구니와 설정 파일은 파일이 깨지거나 없으면 오류 한 번에 프로그램이 통째로 멈춰요. 이번에는 실패할 수 있는 줄을 `try`로 감싸고, 실패하면 `catch`에서 다른 길로 가게 해요. `finally`로 꼭 할 마무리를 한 곳에 적고, 잘못된 값이 들어오면 `throw new Error()`로 직접 오류를 내요. 실습은 1강에서 만든 `~/js-basics` 폴더의 `main.js`를 이어서 고쳐요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/76-js-try-catch/js-try-catch-slides.html) · [PDF 받기](https://axroadmap.com/decks/76-js-try-catch/js-try-catch-slides.pdf) | [75 · JS 10: 이벤트로 버튼에 반응하기](../75-js-events) | [77 · JS 12: 펼치기 2와 값이 없을 때 (?., ??)](../77-js-spread-nullish) |
+| [브라우저로 열기](https://axroadmap.com/decks/76-js-try-catch/js-try-catch-slides.html) · [PDF 받기](https://axroadmap.com/decks/76-js-try-catch/js-try-catch-slides.pdf) | [자바스크립트 9강 · 이벤트 처리](../75-js-events) | [자바스크립트 11강 · 전개 구문과 옵셔널 체이닝](../77-js-spread-nullish) |
 
 <!-- /curriculum:top -->
 
@@ -22,9 +22,10 @@
 
 ## 시작하기 전에
 
-- 66의 `~/js-basics` 폴더와 Node.js를 그대로 써요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 터미널을 연 뒤, `main.js`를 고쳐 저장하고 `node main.js`를 쳐요.
-- 72의 `JSON.parse`, `require("fs")`, `fs.readFileSync`, `fs.writeFileSync`, `fs.existsSync`와 `config.json`, `cart.json`을 이어서 써요.
-- 66의 오류 읽는 순서(맨 위 `파일:줄 번호`, `^` 위치, 오류 종류 줄), 67의 `if`, 69의 함수와 `return`, 블록 범위, 70의 객체와 `in`, 71의 구조 분해를 이어서 써요.
+- 1강의 `~/js-basics` 폴더와 Node.js를 그대로 써요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 터미널을 연 뒤, `main.js`를 고쳐 저장하고 `node main.js`를 쳐요.
+- 7강의 `JSON.parse`, `require("fs")`, `fs.readFileSync`, `fs.writeFileSync`, `fs.existsSync`와 `config.json`, `cart.json`을 이어서 써요.
+- 1강의 오류 읽는 순서(맨 위 `파일:줄 번호`, `^` 위치, 오류 종류 줄), 2강의 `if`, 4강의 함수와 `return`, 블록 범위, 5강의 객체와 `in`, 6강의 구조 분해를 이어서 써요.
+- HTML과 CSS 1강에서 켠 Format On Save 때문에, 깨진 `config.json`을 그냥 저장하면 Prettier가 끝 쉼표를 지워요. 이 파일만 정리 없이 저장해요(실습 1).
 - 일부러 깨진 `config.json`이 필요해요. 1파트 첫 장에서 직접 만들어요(아래 실습 1).
 
 ## 구성
@@ -36,26 +37,26 @@
 | 2 · try와 catch 하나씩 | 8~13 | 실행되는 줄과 건너뛰는 줄, `error.name`과 `error.message`, 오류 세 가지, `finally`, `return` 뒤의 `finally`, 반복 안과 밖의 `try` |
 | 3 · throw로 직접 오류 내기 | 14~19 | 수량 0도 계산되는 함수, `new Error("설명")`, `throw`, 부른 곳의 `catch`, `return -1`과 비교, `if`와 `try` 고르기 |
 | 4 · 오류와 함정 | 20~23 | `try` 안의 `const`, 오류 내용을 안 찍는 `catch`, 글자만 던진 `throw`, `try`가 못 잡는 문법 오류 |
-| 5 · 실제 상황 | 24~26 | 깨진 설정 파일과 기본 설정, 장바구니 파일이 없을 때(`ENOENT`), 잘못된 주문만 빼고 받기 |
+| 5 · 실제 상황 | 24~26 | 깨진 설정 파일과 기본 설정, 장바구니 파일이 없을 때(`ENOENT`)와 깨졌을 때, 잘못된 주문만 빼고 받기 |
 | 정리 | 27~29 | 막힐 때, 언제 무엇을 쓰는지, 한 장 요약 |
 
 ## 핵심 개념
 
 ```
 try {
-  해 볼 줄          ← 오류가 나면 그 아래 줄은 건너뛰고 catch로 가요
+  해 볼 줄          (오류가 나면 그 아래 줄은 건너뛰고 catch로 가요)
 } catch (error) {
-  실패하면 할 줄    ← 오류가 없으면 통째로 건너뛰어요
+  실패하면 할 줄    (오류가 없으면 통째로 건너뛰어요)
 } finally {
-  꼭 할 마무리      ← 성공해도 실패해도 마지막에 실행돼요 (필요할 때만)
+  꼭 할 마무리      (성공해도 실패해도 마지막에 실행돼요. 필요할 때만 써요)
 }
-다음 줄             ← 프로그램은 멈추지 않고 이어서 돌아요
+다음 줄             (프로그램은 멈추지 않고 이어서 돌아요)
 ```
 
 - 오류가 `try` 밖에서 나면 그 줄에서 프로그램이 끝나요. 아래 줄은 하나도 실행되지 않아요.
 - `catch (error)`의 `error`는 객체예요. `error.name`에는 오류 종류(`SyntaxError`, `TypeError`, `ReferenceError` 등), `error.message`에는 설명이 들어 있어요.
-- `catch`는 오류 종류를 가리지 않고 잡아요. 그래서 안내만 찍지 말고 `error.message`를 같이 찍어 진짜 까닭을 봐요.
-- `throw new Error("설명")`은 직접 오류를 내요. `return`처럼 함수가 바로 끝나고, 잡는 `catch`가 없으면 프로그램이 멈춰요.
+- `catch`는 `try` 안을 실행하다 난 오류를 종류를 가리지 않고 잡아요. 그래서 안내만 찍지 말고 `error.message`를 같이 찍어 진짜 까닭을 봐요. 예상한 오류가 아니면 `throw error;`로 받은 오류를 그대로 다시 던질 수도 있어요.
+- `throw new Error("설명")`은 직접 오류를 내요. 감싸는 `try`가 같은 함수 안에 있으면 그 `catch`로 가고, 없으면 `return`처럼 함수가 바로 끝나서 부른 곳으로 오류가 넘어가요. 어디서도 잡지 않으면 프로그램이 멈춰요.
 - 미리 물을 수 있으면 `if`(수량이 1보다 작나요?), 해 봐야 알면 `try`(이 글자가 JSON 규칙에 맞나요?)예요.
 - 코드 자체의 문법 오류(`}`를 빠뜨린 것 등)는 `try`가 잡지 못해요. 파일이 아예 실행되지 않아요.
 
@@ -72,6 +73,8 @@ try {
   "closeHour": 21,
 }
 ```
+
+저장은 명령 팔레트(`Ctrl+Shift+P`, Mac은 `Cmd+Shift+P`)에서 `File: Save without Formatting`을 골라서 해요. 평소처럼 저장하면 Prettier가 끝 쉼표를 지워서 멀쩡한 파일이 되고, 아래 오류가 나지 않아요. 저장한 뒤 `21` 뒤에 쉼표가 남아 있는지 봐요.
 
 `main.js`를 이렇게 적고 저장해요.
 
@@ -174,7 +177,7 @@ console.log("다음 주문");
 
 ### 5. 깨진 설정 파일은 기본 설정으로
 
-실습 1의 깨진 `config.json`을 그대로 두고 실행해요.
+실습 1의 깨진 `config.json`을 그대로 두고 실행해요. 안내 없이 가게만 열리면 저장하다 끝 쉼표가 지워진 거예요. 쉼표를 다시 넣고 `File: Save without Formatting`으로 저장해요.
 
 ```javascript
 const fs = require("fs");
@@ -208,6 +211,9 @@ try {
   cart = JSON.parse(fs.readFileSync("cart.json", "utf8"));
   console.log("장바구니를 이어서 써요");
 } catch (error) {
+  if (error.code !== "ENOENT") {
+    throw error;
+  }
   console.log("새 장바구니로 시작해요");
   console.log(error.message);
 }
@@ -231,6 +237,16 @@ ENOENT: no such file or directory, open 'cart.json'
 장바구니를 이어서 써요
 담은 메뉴 2개
 ```
+
+파일을 다루다 난 오류에는 `error.code`도 들어 있어요. 파일이 없을 때는 `ENOENT`예요. 그때만 새로 시작하고, 다른 까닭이면 `throw error;`로 다시 던져요.
+
+깨진 파일로 한 번 더 해 봐요. `cart.json`의 맨 끝 `]`를 지우고 저장한 뒤 실행하면, 담은 메뉴를 찍지 않고 멈춰요.
+
+```
+SyntaxError: Expected ',' or ']' after array element in JSON at position 81 (line 10 column 1)
+```
+
+`cart.json`을 열어 보면 라떼 두 개가 그대로 있어요. `]`를 다시 붙이고 실행하면 `담은 메뉴 3개`가 나와요. `if`로 묻는 세 줄이 없었다면 빈 장바구니로 넘어가 라떼 하나만 저장하면서 앞의 두 개를 덮어썼을 거예요.
 
 ### 7. 잘못된 주문만 빼고 받기
 
@@ -281,6 +297,8 @@ console.log("합계:", total);
 | `finally { }` | 성공해도 실패해도 마지막에 꼭 실행해요 |
 | `new Error("설명")` | 설명을 담은 오류 객체를 만들어요 |
 | `throw new Error("설명")` | 오류를 던져요. 잡지 않으면 프로그램이 멈춰요 |
+| `error.code` | 파일 오류의 까닭을 짧은 이름으로 꺼내요. 파일이 없으면 `"ENOENT"` |
+| `throw error;` | `catch`에서 받은 오류를 그대로 다시 던져요 |
 
 ## 문제 해결
 
@@ -292,7 +310,9 @@ console.log("합계:", total);
 | `주문 실패: undefined` | `throw "글자"`처럼 글자만 던졌어요 | `throw new Error("설명")`으로 던져요 |
 | `SyntaxError: Unexpected token 'catch'` | `try`의 `}`를 안 닫았어요. 문법 오류라 `try`가 못 잡아요 | `} catch (error) {`로 고쳐요 |
 | 반복이 중간에 통째로 끝나요 | `try`가 반복 전체를 감쌌어요 | `try`를 반복 안으로 옮겨요 |
-| `ENOENT: no such file or directory` | 파일이 아직 없어요 | `catch`에서 빈 값으로 시작해요 |
+| `ENOENT: no such file or directory` | 파일이 아직 없거나, 이름을 잘못 적었거나, 다른 폴더에서 실행했어요 | 오류 줄의 파일 이름과 터미널의 폴더를 먼저 봐요. 아직 만들지 않은 파일이 맞으면 `catch`에서 빈 값으로 시작해요 |
+| 깨진 `config.json`인데 오류가 안 나요 | 저장할 때 Prettier가 끝 쉼표를 지웠어요 | 쉼표를 다시 넣고 `File: Save without Formatting`으로 저장해요 |
+| 담아 둔 장바구니가 라떼 하나로 바뀌었어요 | 깨진 파일도 빈 장바구니로 넘긴 뒤 그 위에 저장했어요 | `error.code`가 `"ENOENT"`일 때만 새로 시작하고, 아니면 `throw error;` |
 
 ## 강사용
 
@@ -337,6 +357,6 @@ node ../tools/export.js slides js-try-catch-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 75 · JS 10: 이벤트로 버튼에 반응하기](../75-js-events) · [커리큘럼](../README.md) · [다음: 77 · JS 12: 펼치기 2와 값이 없을 때 (?., ??) →](../77-js-spread-nullish)
+[← 이전: 자바스크립트 9강 · 이벤트 처리](../75-js-events) · [커리큘럼](../README.md) · [다음: 자바스크립트 11강 · 전개 구문과 옵셔널 체이닝 →](../77-js-spread-nullish)
 
 <!-- /curriculum:nav -->

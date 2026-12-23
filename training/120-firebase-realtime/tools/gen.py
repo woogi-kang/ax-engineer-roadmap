@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "Firebase 4: 실시간 주문 현황" (120) and slides/deck.json.
+"""Generates every slide of the deck "실시간 주문 현황 만들기" (Firebase 4강) and slides/deck.json.
 
 Story: 119 left next-cafe (tag f119) with Firebase Auth, the __session cookie, orders in Firestore and /my-orders read
 once with getDocs. Part 1 starts from what that leaves: the owner presses 완료 and the customer's screen still says
@@ -16,8 +16,8 @@ Real outputs only. Every string comes from tools/out/res.json and tools/out/shot
 capture run (tools/capture/run.sh): next-cafe at tags f119 and f120 (and the overlays in tools/variants) with
 `npm run dev` (Next.js 16.5.1, firebase 13.5.1, firebase-admin 14.7.0) against the Firebase Emulator Suite
 (firebase-tools 16.0.0, project demo-next-cafe). The run used other ports; collect.py writes the class ports back.
-Screens are Chromium screenshots (1000 css px, 2x). Console screens that need a real Google account are dashed
-placeholders listed in tools/out/pending_shots.json.
+Screens are Chromium screenshots (1000 css px, 2x). Console screens need a real Google account, so those
+two slides list the steps as text read from the Firebase docs (2026-12-23), never a drawing of the screen.
 
 Layout rules (Stageshow skill, github.com/benjitaylor/skills, as summarised in ../tools/DESIGN.md):
 1. one focal object per slide (the code, the diagram, the terminal or the screen); satellites sit at an edge
@@ -48,7 +48,6 @@ RC = "#3F5873"     # eyebrow color
 BRW, NXS, FIRE, DATA, AUTH, ERRC = GR, BL, PUR, OR, TEAL, RED   # one color per role on every slide
 PRET = " 코드는 저장할 때 Prettier가 정리한 모양 그대로예요."
 LOCAL = " 출력은 클라우드 프로젝트 대신 Firebase 에뮬레이터에서 실제로 받은 값이에요. 포트는 수업 기본값(3000, 8080, 9099, 4000)으로 적었어요."
-PEND = " 점선 칸은 콘솔 화면 자리예요. 실제 Google 계정의 Firebase 콘솔에서 칸 안에 적힌 파일 이름으로 찍어서 바꿔 넣어요."
 
 exec(open(os.path.join(HERE, "base.py")).read())
 
@@ -100,21 +99,26 @@ def rules_box(x, y, w, lines, fs=24, title="firestore.rules", attrs="", tid=None
             + '<div style="padding:20px 28px 0 20px">' + "".join(rows) + '</div></div>'), h, (lambda i: y + 56 + 20 + i * lh + lh / 2)
 
 
-def pending(x, y, w, h, fname, url, what, attrs="", tid=None, cloud=False):
-    """A browser frame whose console screenshot is not taken yet. Never a drawing of the screen: only the file name and what it
-    will show, so nobody mistakes it for a capture."""
-    idt = f' id="{tid}"' if tid else ""
-    who = "콘솔 화면 자리: Firebase 콘솔에서 찍어요"
-    return (f'<div{idt}{attrs} style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;border-radius:14px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 0 #D9D6CE, 0 18px 40px rgba(29,35,48,0.10)">'
-            f'<div style="height:{BAR}px;background:#DEE1E6;display:flex;flex-direction:row;align-items:center;gap:10px;padding:0 20px">'
-            + "".join(f'<div style="width:16px;height:16px;flex:none;border-radius:50%;background:{c}"></div>' for c in ("#FF5F57", "#FEBC2E", "#28C840"))
-            + p(f"margin-left:14px;flex:1;height:36px;border-radius:18px;background:#FFFFFF;font-family:{SANS};font-size:20px;line-height:36px;padding-left:20px;color:#3C4043;white-space:nowrap;overflow:hidden", e(url))
-            + '</div>'
-            f'<div style="position:absolute;left:24px;top:{BAR + 24}px;right:24px;bottom:24px;border:4px dashed #B8B2A6;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#FAF9F6">'
-            + p(f"font-size:26px;font-weight:900;color:{GRAY}", "캡처 대기")
-            + p(f"font-family:{MONO};font-size:24px;font-weight:700;color:{INK}", e(fname))
-            + p(f"max-width:{w - 120}px;font-size:23px;line-height:1.45;color:{SUB};text-align:center;word-break:keep-all", e(what))
-            + p(f"font-size:20px;color:{GRAY}", who) + '</div></div>')
+def ui(text):
+    """The name of a menu, tab or button, as the docs write it."""
+    return f'<b style="font-weight:900;white-space:nowrap">{e(text)}</b>'
+
+
+def steps_card(x, y, w, h, title, items, foot, color, fs=28):
+    """What to press in a cloud console, in order, as text. Never a drawing of the screen: the steps and the names come from
+    the official docs. items: (html, smaller html or None). foot: (html, address or None)."""
+    rows = "".join('<div style="display:flex;flex-direction:row;align-items:flex-start;gap:20px">'
+                   + p(f"flex:none;width:44px;height:44px;border-radius:50%;background:{color};color:#FFFFFF;font-size:24px;font-weight:900;line-height:44px;text-align:center", str(k + 1))
+                   + '<div style="flex:1;min-width:0">' + p(f"font-size:{fs}px;line-height:44px;color:{INK};word-break:keep-all", t)
+                   + (p(f"font-size:24px;line-height:1.45;color:{SUB};word-break:keep-all", s) if s else "") + '</div></div>'
+                   for k, (t, s) in enumerate(items))
+    last = p(f"font-size:24px;line-height:1.45;color:{SUB};word-break:keep-all", foot[0])
+    if foot[1]:
+        last += p(f"font-size:24px;line-height:1.45;font-weight:700;color:{color};white-space:nowrap", e(foot[1]))
+    return (f'<div style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:3px solid {color};padding:28px 34px;display:flex;flex-direction:column">'
+            + p(f"font-size:26px;font-weight:900;color:{color}", title)
+            + f'<div style="flex:1;display:flex;flex-direction:column;justify-content:space-evenly">{rows}</div>'
+            + f'<div style="border-top:2px solid {LINE};padding-top:16px">{last}</div></div>')
 
 
 def caption(y, text, order=None, color=None, size=30, x=96, w=1728):

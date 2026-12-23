@@ -16,7 +16,8 @@
       "Digest: sha256:a81d043930e51745522bd5c430961cf8286f0a23f0a9a2a6e0108f7ea71b0902",
       "Status: Image is up to date for mysql:8.4",
       "docker.io/library/mysql:8.4"
-     ]
+     ],
+     "cwd": "~"
     }
    ]
   },
@@ -31,7 +32,8 @@
      "out": [
       "IMAGE       ID             DISK USAGE   CONTENT SIZE   EXTRA",
       "mysql:8.4   a81d043930e5       1.12GB          254MB        "
-     ]
+     ],
+     "cwd": "~"
     }
    ]
   },
@@ -45,23 +47,47 @@
      "cmd": "docker run -d --name db -e MYSQL_ROOT_PASSWORD=cafe1234 -e MYSQL_DATABASE=cafe -p 3306:3306 mysql:8.4",
      "out": [
       "f761cbba159d1df5c6e0c13464ab95cc921d9df21a59c3756b5b7aa86d2d60e1"
-     ]
+     ],
+     "cwd": "~"
+    }
+   ]
+  },
+  {
+   "id": "ps",
+   "page": 6,
+   "title": "docker ps로 db가 켜졌는지 봐요",
+   "part": "1. MySQL 컨테이너 켜기",
+   "steps": [
+    {
+     "cmd": "docker ps",
+     "out": [
+      "CONTAINER ID   IMAGE       COMMAND                  CREATED         STATUS         PORTS                               NAMES",
+      "f761cbba159d   mysql:8.4   \"docker-entrypoint.s…\"   3 seconds ago   Up 2 seconds   0.0.0.0:3306->3306/tcp, 33060/tcp   db"
+     ],
+     "cwd": "~"
     }
    ]
   },
   {
    "id": "early",
-   "page": 9,
-   "title": "docker exec -it로 컨테이너 안의 mysql 프로그램에 들어가요",
-   "part": "1. MySQL 컨테이너 켜기",
+   "page": 27,
+   "title": "켜지자마자 들어가면 아직 준비 중이라 접속이 안 돼요",
+   "part": "5. 자주 나는 오류",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# docker run을 치고 바로 들어가 봐요. 비밀번호는 맞게 쳤어요."
+     ]
+    },
     {
      "cmd": "docker exec -it db mysql -u root -p",
      "out": [
       "Enter password:",
-      "ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/var/run",
-      "/mysqld/mysqld.sock' (2)"
-     ]
+      "ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/var/run/mysqld/mysqld.sock' (2)"
+     ],
+     "cwd": "~",
+     "note": "서버가 아직 준비 중이에요. docker logs db에 port: 3306이 보이면 다시 들어가요."
     }
    ]
   },
@@ -72,42 +98,65 @@
    "part": "2. 데이터베이스와 표 만들기",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# 지워도 되는 shop에서만 쳐요."
+     ]
+    },
+    {
      "cmd": "docker exec -it db mysql -u root -p shop",
      "out": [
       "Enter password:",
       "Welcome to the MySQL monitor.  Commands end with ; or \\g.",
-      "Your MySQL connection id is 10",
       "Server version: 8.4.13 MySQL Community Server - GPL",
-      "",
-      "Copyright (c) 2000, 2026, Oracle and/or its affiliates.",
-      "",
-      "Oracle is a registered trademark of Oracle Corporation and/or its",
-      "affiliates. Other names may be trademarks of their respective",
-      "owners.",
-      "",
-      "Type 'help;' or '\\h' for help. Type '\\c' to clear the current input statement.",
-      "",
-      "mysql> CREATE TABLE test (id INT);",
-      "Query OK, 0 rows affected (0.00 sec)",
-      "",
-      "mysql> SHOW TABLES;",
+      "…"
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "CREATE TABLE test (id INT);",
+     "out": [
+      "Query OK, 0 rows affected (0.00 sec)"
+     ],
+     "ps": "mysql>"
+    },
+    {
+     "cmd": "SHOW TABLES;",
+     "out": [
       "+----------------+",
       "| Tables_in_shop |",
       "+----------------+",
       "| test           |",
       "+----------------+",
-      "1 row in set (0.01 sec)",
-      "",
-      "mysql> DROP TABLE test;",
-      "Query OK, 0 rows affected (0.01 sec)",
-      "",
-      "mysql> SHOW TABLES;",
-      "Empty set (0.00 sec)",
-      "",
-      "mysql> DROP DATABASE shop;",
-      "Query OK, 0 rows affected (0.00 sec)",
-      "",
-      "mysql> SHOW DATABASES;",
+      "1 row in set (0.01 sec)"
+     ],
+     "ps": "mysql>"
+    },
+    {
+     "cmd": "DROP TABLE test;",
+     "out": [
+      "Query OK, 0 rows affected (0.01 sec)"
+     ],
+     "ps": "mysql>",
+     "note": "묻지 않고 바로 지워요."
+    },
+    {
+     "cmd": "SHOW TABLES;",
+     "out": [
+      "Empty set (0.00 sec)"
+     ],
+     "ps": "mysql>"
+    },
+    {
+     "cmd": "DROP DATABASE shop;",
+     "out": [
+      "Query OK, 0 rows affected (0.00 sec)"
+     ],
+     "ps": "mysql>"
+    },
+    {
+     "cmd": "SHOW DATABASES;",
+     "out": [
       "+--------------------+",
       "| Database           |",
       "+--------------------+",
@@ -117,11 +166,16 @@
       "| performance_schema |",
       "| sys                |",
       "+--------------------+",
-      "5 rows in set (0.00 sec)",
-      "",
-      "mysql> exit",
+      "5 rows in set (0.00 sec)"
+     ],
+     "ps": "mysql>"
+    },
+    {
+     "cmd": "exit",
+     "out": [
       "Bye"
-     ]
+     ],
+     "ps": "mysql>"
     }
    ]
   },
@@ -132,22 +186,24 @@
    "part": "3. 계정과 접속 방법",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# -e MYSQL_USER=cafe -e MYSQL_PASSWORD=cafe5678을 더해 켠 db예요. 비밀번호는 cafe5678이에요."
+     ]
+    },
+    {
      "cmd": "docker exec -it db mysql -u cafe -p cafe",
      "out": [
       "Enter password:",
       "Welcome to the MySQL monitor.  Commands end with ; or \\g.",
-      "Your MySQL connection id is 8",
       "Server version: 8.4.13 MySQL Community Server - GPL",
-      "",
-      "Copyright (c) 2000, 2026, Oracle and/or its affiliates.",
-      "",
-      "Oracle is a registered trademark of Oracle Corporation and/or its",
-      "affiliates. Other names may be trademarks of their respective",
-      "owners.",
-      "",
-      "Type 'help;' or '\\h' for help. Type '\\c' to clear the current input statement.",
-      "",
-      "mysql> SHOW DATABASES;",
+      "…"
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "SHOW DATABASES;",
+     "out": [
       "+--------------------+",
       "| Database           |",
       "+--------------------+",
@@ -155,89 +211,120 @@
       "| information_schema |",
       "| performance_schema |",
       "+--------------------+",
-      "3 rows in set (0.00 sec)",
-      "",
-      "mysql> CREATE TABLE orders (id INT PRIMARY KEY, menu VARCHAR(20), qty INT);",
-      "Query OK, 0 rows affected (0.01 sec)",
-      "",
-      "mysql> CREATE DATABASE shop;",
-      "ERROR 1044 (42000): Access denied for user 'cafe'@'%' to database 'shop'",
-      "mysql> exit",
+      "3 rows in set (0.00 sec)"
+     ],
+     "ps": "mysql>",
+     "note": "root로 봤을 때와 달리 mysql과 sys가 안 보여요."
+    },
+    {
+     "cmd": "CREATE TABLE orders (id INT PRIMARY KEY, menu VARCHAR(20), qty INT);",
+     "out": [
+      "Query OK, 0 rows affected (0.01 sec)"
+     ],
+     "ps": "mysql>"
+    },
+    {
+     "cmd": "CREATE DATABASE shop;",
+     "out": [
+      "ERROR 1044 (42000): Access denied for user 'cafe'@'%' to database 'shop'"
+     ],
+     "ps": "mysql>",
+     "note": "앱 계정은 cafe만 쓸 수 있어요."
+    },
+    {
+     "cmd": "exit",
+     "out": [
       "Bye"
-     ]
+     ],
+     "ps": "mysql>"
     }
    ]
   },
   {
    "id": "u-root",
-   "page": 19,
-   "title": "-e로 SQL 한 문장만 실행하고 바로 나와요",
+   "page": 17,
+   "title": "root는 새 데이터베이스를 만들 수 있어요",
    "part": "3. 계정과 접속 방법",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# 같은 db에 이번에는 root로 들어가요. 비밀번호는 cafe1234예요."
+     ]
+    },
     {
      "cmd": "docker exec -it db mysql -u root -p",
      "out": [
       "Enter password:",
       "Welcome to the MySQL monitor.  Commands end with ; or \\g.",
-      "Your MySQL connection id is 9",
       "Server version: 8.4.13 MySQL Community Server - GPL",
-      "",
-      "Copyright (c) 2000, 2026, Oracle and/or its affiliates.",
-      "",
-      "Oracle is a registered trademark of Oracle Corporation and/or its",
-      "affiliates. Other names may be trademarks of their respective",
-      "owners.",
-      "",
-      "Type 'help;' or '\\h' for help. Type '\\c' to clear the current input statement.",
-      "",
-      "mysql> CREATE DATABASE shop;",
-      "Query OK, 1 row affected (0.00 sec)",
-      "",
-      "mysql> exit",
+      "…"
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "CREATE DATABASE shop;",
+     "out": [
+      "Query OK, 1 row affected (0.00 sec)"
+     ],
+     "ps": "mysql>",
+     "note": "root는 새 데이터베이스도 만들 수 있어요."
+    },
+    {
+     "cmd": "exit",
+     "out": [
       "Bye"
-     ]
+     ],
+     "ps": "mysql>"
     }
    ]
   },
   {
    "id": "u-bash",
-   "page": 19,
-   "title": "-e로 SQL 한 문장만 실행하고 바로 나와요",
+   "page": 18,
+   "title": "bash로 먼저 들어가서 mysql을 열어도 돼요",
    "part": "3. 계정과 접속 방법",
    "steps": [
     {
      "cmd": "docker exec -it db bash",
+     "out": [],
+     "cwd": "~"
+    },
+    {
+     "cmd": "mysql -u root -p cafe",
      "out": [
-      "bash-5.1# mysql -u root -p cafe",
       "Enter password:",
-      "Reading table information for completion of table and column names",
-      "You can turn off this feature to get a quicker startup with -A",
-      "",
       "Welcome to the MySQL monitor.  Commands end with ; or \\g.",
-      "Your MySQL connection id is 10",
       "Server version: 8.4.13 MySQL Community Server - GPL",
-      "",
-      "Copyright (c) 2000, 2026, Oracle and/or its affiliates.",
-      "",
-      "Oracle is a registered trademark of Oracle Corporation and/or its",
-      "affiliates. Other names may be trademarks of their respective",
-      "owners.",
-      "",
-      "Type 'help;' or '\\h' for help. Type '\\c' to clear the current input statement.",
-      "",
-      "mysql> SHOW TABLES;",
+      "…"
+     ],
+     "ps": "bash-5.1#"
+    },
+    {
+     "cmd": "SHOW TABLES;",
+     "out": [
       "+----------------+",
       "| Tables_in_cafe |",
       "+----------------+",
       "| orders         |",
       "+----------------+",
-      "1 row in set (0.01 sec)",
-      "",
-      "mysql> exit",
-      "Bye",
-      "bash-5.1# exit",
+      "1 row in set (0.01 sec)"
+     ],
+     "ps": "mysql>"
+    },
+    {
+     "cmd": "exit",
+     "out": [
+      "Bye"
+     ],
+     "ps": "mysql>"
+    },
+    {
+     "cmd": "exit",
+     "out": [
       "exit"
-     ]
+     ],
+     "ps": "bash-5.1#"
     }
    ]
   },
@@ -253,7 +340,8 @@
       "Tables_in_cafe",
       "orders",
       "mysql: [Warning] Using a password on the command line interface can be insecure."
-     ]
+     ],
+     "cwd": "~"
     }
    ]
   },
@@ -264,56 +352,57 @@
    "part": "3. 계정과 접속 방법",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# -p 바로 뒤에 비밀번호를 붙여서 묻지 않고 들어가요."
+     ]
+    },
+    {
      "cmd": "docker exec -it db mysql -u root -pcafe1234 cafe",
      "out": [
       "mysql: [Warning] Using a password on the command line interface can be insecure.",
       "Reading table information for completion of table and column names",
-      "You can turn off this feature to get a quicker startup with -A",
-      "",
       "Welcome to the MySQL monitor.  Commands end with ; or \\g.",
-      "Your MySQL connection id is 12",
       "Server version: 8.4.13 MySQL Community Server - GPL",
-      "",
-      "Copyright (c) 2000, 2026, Oracle and/or its affiliates.",
-      "",
-      "Oracle is a registered trademark of Oracle Corporation and/or its",
-      "affiliates. Other names may be trademarks of their respective",
-      "owners.",
-      "",
-      "Type 'help;' or '\\h' for help. Type '\\c' to clear the current input statement.",
-      "",
-      "mysql> exit",
+      "…"
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "exit",
+     "out": [
       "Bye"
-     ]
+     ],
+     "ps": "mysql>"
     }
    ]
   },
   {
    "id": "q-db",
-   "page": 19,
-   "title": "-e로 SQL 한 문장만 실행하고 바로 나와요",
-   "part": "3. 계정과 접속 방법",
+   "page": 11,
+   "title": "만든 shop으로 옮겨 가면 아직 표가 없어요",
+   "part": "2. 데이터베이스와 표 만들기",
    "steps": [
     {
      "cmd": "docker exec -it db mysql -u root -p",
      "out": [
       "Enter password:",
       "Welcome to the MySQL monitor.  Commands end with ; or \\g.",
-      "Your MySQL connection id is 8",
       "Server version: 8.4.13 MySQL Community Server - GPL",
-      "",
-      "Copyright (c) 2000, 2026, Oracle and/or its affiliates.",
-      "",
-      "Oracle is a registered trademark of Oracle Corporation and/or its",
-      "affiliates. Other names may be trademarks of their respective",
-      "owners.",
-      "",
-      "Type 'help;' or '\\h' for help. Type '\\c' to clear the current input statement.",
-      "",
-      "mysql> CREATE DATABASE shop;",
-      "Query OK, 1 row affected (0.00 sec)",
-      "",
-      "mysql> SHOW DATABASES;",
+      "…"
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "CREATE DATABASE shop;",
+     "out": [
+      "Query OK, 1 row affected (0.00 sec)"
+     ],
+     "ps": "mysql>"
+    },
+    {
+     "cmd": "SHOW DATABASES;",
+     "out": [
       "+--------------------+",
       "| Database           |",
       "+--------------------+",
@@ -324,56 +413,85 @@
       "| shop               |",
       "| sys                |",
       "+--------------------+",
-      "6 rows in set (0.00 sec)",
-      "",
-      "mysql> USE shop;",
-      "Database changed",
-      "mysql> SHOW TABLES;",
-      "Empty set (0.00 sec)",
-      "",
-      "mysql> exit",
+      "6 rows in set (0.00 sec)"
+     ],
+     "ps": "mysql>"
+    },
+    {
+     "cmd": "USE shop;",
+     "out": [
+      "Database changed"
+     ],
+     "ps": "mysql>"
+    },
+    {
+     "cmd": "SHOW TABLES;",
+     "out": [
+      "Empty set (0.00 sec)"
+     ],
+     "ps": "mysql>",
+     "note": "방금 만든 shop이라 아직 표가 없어요."
+    },
+    {
+     "cmd": "exit",
+     "out": [
       "Bye"
-     ]
+     ],
+     "ps": "mysql>"
     }
    ]
   },
   {
    "id": "q-tables",
-   "page": 19,
-   "title": "-e로 SQL 한 문장만 실행하고 바로 나와요",
-   "part": "3. 계정과 접속 방법",
+   "page": 13,
+   "title": "SHOW TABLES로 표 목록을, DESCRIBE로 열을 봐요",
+   "part": "2. 데이터베이스와 표 만들기",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# 끝에 cafe를 적어서 cafe에 바로 들어가요."
+     ]
+    },
     {
      "cmd": "docker exec -it db mysql -u root -p cafe",
      "out": [
       "Enter password:",
       "Welcome to the MySQL monitor.  Commands end with ; or \\g.",
-      "Your MySQL connection id is 9",
       "Server version: 8.4.13 MySQL Community Server - GPL",
-      "",
-      "Copyright (c) 2000, 2026, Oracle and/or its affiliates.",
-      "",
-      "Oracle is a registered trademark of Oracle Corporation and/or its",
-      "affiliates. Other names may be trademarks of their respective",
-      "owners.",
-      "",
-      "Type 'help;' or '\\h' for help. Type '\\c' to clear the current input statement.",
-      "",
-      "mysql> SHOW TABLES;",
-      "Empty set (0.00 sec)",
-      "",
-      "mysql> CREATE TABLE orders (id INT PRIMARY KEY, menu VARCHAR(20), qty INT);",
-      "Query OK, 0 rows affected (0.01 sec)",
-      "",
-      "mysql> SHOW TABLES;",
+      "…"
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "SHOW TABLES;",
+     "out": [
+      "Empty set (0.00 sec)"
+     ],
+     "ps": "mysql>"
+    },
+    {
+     "cmd": "CREATE TABLE orders (id INT PRIMARY KEY, menu VARCHAR(20), qty INT);",
+     "out": [
+      "Query OK, 0 rows affected (0.01 sec)"
+     ],
+     "ps": "mysql>"
+    },
+    {
+     "cmd": "SHOW TABLES;",
+     "out": [
       "+----------------+",
       "| Tables_in_cafe |",
       "+----------------+",
       "| orders         |",
       "+----------------+",
-      "1 row in set (0.00 sec)",
-      "",
-      "mysql> DESCRIBE orders;",
+      "1 row in set (0.00 sec)"
+     ],
+     "ps": "mysql>"
+    },
+    {
+     "cmd": "DESCRIBE orders;",
+     "out": [
       "+-------+-------------+------+-----+---------+-------+",
       "| Field | Type        | Null | Key | Default | Extra |",
       "+-------+-------------+------+-----+---------+-------+",
@@ -381,151 +499,200 @@
       "| menu  | varchar(20) | YES  |     | NULL    |       |",
       "| qty   | int         | YES  |     | NULL    |       |",
       "+-------+-------------+------+-----+---------+-------+",
-      "3 rows in set (0.01 sec)",
-      "",
-      "mysql> INSERT INTO orders VALUES (1, 'latte', 2);",
-      "Query OK, 1 row affected (0.00 sec)",
-      "",
-      "mysql> INSERT INTO orders VALUES (2, 'americano', 1);",
-      "Query OK, 1 row affected (0.00 sec)",
-      "",
-      "mysql> SELECT menu, qty FROM orders;",
+      "3 rows in set (0.01 sec)"
+     ],
+     "ps": "mysql>",
+     "note": "Key 칸의 PRI가 기본 키예요."
+    },
+    {
+     "cmd": "INSERT INTO orders VALUES (1, 'latte', 2);",
+     "out": [
+      "Query OK, 1 row affected (0.00 sec)"
+     ],
+     "ps": "mysql>"
+    },
+    {
+     "cmd": "INSERT INTO orders VALUES (2, 'americano', 1);",
+     "out": [
+      "Query OK, 1 row affected (0.00 sec)"
+     ],
+     "ps": "mysql>"
+    },
+    {
+     "cmd": "SELECT menu, qty FROM orders;",
+     "out": [
       "+-----------+------+",
       "| menu      | qty  |",
       "+-----------+------+",
       "| latte     |    2 |",
       "| americano |    1 |",
       "+-----------+------+",
-      "2 rows in set (0.00 sec)",
-      "",
-      "mysql> exit",
+      "2 rows in set (0.00 sec)"
+     ],
+     "ps": "mysql>"
+    },
+    {
+     "cmd": "exit",
+     "out": [
       "Bye"
-     ]
+     ],
+     "ps": "mysql>"
     }
    ]
   },
   {
    "id": "rm",
    "page": 20,
-   "title": "볼륨 없이 켠 컨테이너를 지우면 표도 같이 사라져요",
+   "title": "-v 없이 켠 db를 지웠다 켜면 예전 표가 안 보여요",
    "part": "4. 볼륨과 compose",
    "steps": [
     {
      "cmd": "docker stop db",
      "out": [
       "db"
-     ]
+     ],
+     "cwd": "~"
     },
     {
      "cmd": "docker rm db",
      "out": [
       "db"
-     ]
+     ],
+     "cwd": "~"
     }
    ]
   },
   {
    "id": "rerun",
    "page": 20,
-   "title": "볼륨 없이 켠 컨테이너를 지우면 표도 같이 사라져요",
+   "title": "-v 없이 켠 db를 지웠다 켜면 예전 표가 안 보여요",
    "part": "4. 볼륨과 compose",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# 앞의 db에는 orders 표가 있었어요. stop, rm으로 지우고 -v 없이 다시 켜요."
+     ]
+    },
     {
      "cmd": "docker run -d --name db -e MYSQL_ROOT_PASSWORD=cafe1234 -e MYSQL_DATABASE=cafe -p 3306:3306 mysql:8.4",
      "out": [
       "c7cd14188b949a1f3f397d1b57f81197a88a0d19f4efa9a881ebe80310deba93"
-     ]
+     ],
+     "cwd": "~"
     }
    ]
   },
   {
    "id": "gone",
    "page": 20,
-   "title": "볼륨 없이 켠 컨테이너를 지우면 표도 같이 사라져요",
+   "title": "-v 없이 켠 db를 지웠다 켜면 예전 표가 안 보여요",
    "part": "4. 볼륨과 compose",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# -v 없이 켰던 db를 지우고 같은 명령으로 다시 켰어요."
+     ]
+    },
     {
      "cmd": "docker exec -it db mysql -u root -p cafe",
      "out": [
       "Enter password:",
       "Welcome to the MySQL monitor.  Commands end with ; or \\g.",
-      "Your MySQL connection id is 8",
       "Server version: 8.4.13 MySQL Community Server - GPL",
-      "",
-      "Copyright (c) 2000, 2026, Oracle and/or its affiliates.",
-      "",
-      "Oracle is a registered trademark of Oracle Corporation and/or its",
-      "affiliates. Other names may be trademarks of their respective",
-      "owners.",
-      "",
-      "Type 'help;' or '\\h' for help. Type '\\c' to clear the current input statement.",
-      "",
-      "mysql> SELECT * FROM orders;",
-      "ERROR 1146 (42S02): Table 'cafe.orders' doesn't exist",
-      "mysql> exit",
+      "…"
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "SELECT * FROM orders;",
+     "out": [
+      "ERROR 1146 (42S02): Table 'cafe.orders' doesn't exist"
+     ],
+     "ps": "mysql>",
+     "note": "새 db는 새 볼륨을 받아서 예전 표를 못 찾아요."
+    },
+    {
+     "cmd": "exit",
+     "out": [
       "Bye"
-     ]
+     ],
+     "ps": "mysql>"
     }
    ]
   },
   {
    "id": "vsql",
-   "page": 20,
-   "title": "볼륨 없이 켠 컨테이너를 지우면 표도 같이 사라져요",
+   "page": 22,
+   "title": "볼륨을 붙인 db에 표와 주문 한 줄을 넣어요",
    "part": "4. 볼륨과 compose",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# -v cafe-data:/var/lib/mysql을 붙여 켠 db예요."
+     ]
+    },
     {
      "cmd": "docker exec -it db mysql -u root -p cafe",
      "out": [
       "Enter password:",
       "Welcome to the MySQL monitor.  Commands end with ; or \\g.",
-      "Your MySQL connection id is 8",
       "Server version: 8.4.13 MySQL Community Server - GPL",
-      "",
-      "Copyright (c) 2000, 2026, Oracle and/or its affiliates.",
-      "",
-      "Oracle is a registered trademark of Oracle Corporation and/or its",
-      "affiliates. Other names may be trademarks of their respective",
-      "owners.",
-      "",
-      "Type 'help;' or '\\h' for help. Type '\\c' to clear the current input statement.",
-      "",
-      "mysql> CREATE TABLE orders (id INT PRIMARY KEY, menu VARCHAR(20), qty INT);",
-      "Query OK, 0 rows affected (0.01 sec)",
-      "",
-      "mysql> INSERT INTO orders VALUES (1, 'latte', 2);",
-      "Query OK, 1 row affected (0.01 sec)",
-      "",
-      "mysql> exit",
+      "…"
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "CREATE TABLE orders (id INT PRIMARY KEY, menu VARCHAR(20), qty INT);",
+     "out": [
+      "Query OK, 0 rows affected (0.01 sec)"
+     ],
+     "ps": "mysql>"
+    },
+    {
+     "cmd": "INSERT INTO orders VALUES (1, 'latte', 2);",
+     "out": [
+      "Query OK, 1 row affected (0.01 sec)"
+     ],
+     "ps": "mysql>"
+    },
+    {
+     "cmd": "exit",
+     "out": [
       "Bye"
-     ]
+     ],
+     "ps": "mysql>"
     }
    ]
   },
   {
    "id": "vrm",
-   "page": 20,
-   "title": "볼륨 없이 켠 컨테이너를 지우면 표도 같이 사라져요",
+   "page": 22,
+   "title": "주문을 넣은 db를 지워요. cafe-data 볼륨은 남아요",
    "part": "4. 볼륨과 compose",
    "steps": [
     {
      "cmd": "docker stop db",
      "out": [
       "db"
-     ]
+     ],
+     "cwd": "~"
     },
     {
      "cmd": "docker rm db",
      "out": [
       "db"
-     ]
+     ],
+     "cwd": "~"
     }
    ]
   },
   {
    "id": "vls",
-   "page": 21,
-   "title": "표는 컨테이너 안 /var/lib/mysql 폴더에 저장돼요",
+   "page": 22,
+   "title": "db를 지워도 cafe-data 볼륨은 목록에 남아 있어요",
    "part": "4. 볼륨과 compose",
    "steps": [
     {
@@ -535,60 +702,107 @@
       "local     92628abe6013a6625188bddb8a2fc5912a8d5b14d0e818eea83a71d84142cecb",
       "local     332072dcbc8da0c324da55f8d40acdae2b5fc620b481a400e4fc13ce17b79fa6",
       "local     cafe-data"
+     ],
+     "cwd": "~",
+     "note": "긴 이름 두 개가 -v 없이 켰던 컨테이너가 남긴 볼륨이에요. 예전 표는 이 안에 남아 있어요."
+    }
+   ]
+  },
+  {
+   "id": "vlogs",
+   "page": 22,
+   "title": "볼륨을 붙여 켠 뒤에도 logs로 준비됐는지 봐요",
+   "part": "4. 볼륨과 compose",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# cafe-data 볼륨을 붙여 다시 켰어요."
      ]
+    },
+    {
+     "cmd": "docker logs db",
+     "out": [
+      "2026-11-12 04:38:58+00:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.4.13-1.el9 started.",
+      "2026-11-12 04:38:58+00:00 [Note] [Entrypoint]: Switching to dedicated user 'mysql'",
+      "2026-11-12 04:38:58+00:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.4.13-1.el9 started.",
+      "'/var/lib/mysql/mysql.sock' -> '/var/run/mysqld/mysqld.sock'",
+      "2026-11-12T04:38:58.868442Z 0 [System] [MY-015015] [Server] MySQL Server - start.",
+      "2026-11-12T04:38:59.119386Z 0 [System] [MY-010116] [Server] /usr/sbin/mysqld (mysqld 8.4.13) starting as process 1",
+      "2026-11-12T04:38:59.119394Z 0 [System] [MY-015150] [Server] Server version with update: '8.4.13.0'",
+      "2026-11-12T04:38:59.124793Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.",
+      "2026-11-12T04:38:59.305671Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.",
+      "2026-11-12T04:38:59.455794Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.",
+      "2026-11-12T04:38:59.455837Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.",
+      "2026-11-12T04:38:59.457089Z 0 [Warning] [MY-011810] [Server] Insecure configuration for --pid-file: Location '/var/run/mysqld' in the path is accessible to all OS users. Consider choosing a different directory.",
+      "2026-11-12T04:38:59.472760Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Bind-address: '0.0.0.0' port: 33060, socket: /var/run/mysqld/mysqlx.sock",
+      "2026-11-12T04:38:59.472793Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '8.4.13'  socket: '/var/run/mysqld/mysqld.sock'  port: 3306  MySQL Community Server - GPL."
+     ],
+     "cwd": "~",
+     "note": "볼륨에 데이터가 있어서 Initializing database files 줄이 없어요."
+    }
+   ]
+  },
+  {
+   "id": "kept",
+   "page": 22,
+   "title": "지웠다 다시 켜도 주문 한 줄이 남아 있어요",
+   "part": "4. 볼륨과 compose",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# 컨테이너를 지우고 -v cafe-data:/var/lib/mysql을 붙여 다시 켰어요."
+     ]
+    },
+    {
+     "cmd": "docker exec -it db mysql -u root -p cafe",
+     "out": [
+      "Enter password:",
+      "Welcome to the MySQL monitor.  Commands end with ; or \\g.",
+      "Server version: 8.4.13 MySQL Community Server - GPL",
+      "…"
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "SELECT * FROM orders;",
+     "out": [
+      "+----+-------+------+",
+      "| id | menu  | qty  |",
+      "+----+-------+------+",
+      "|  1 | latte |    2 |",
+      "+----+-------+------+",
+      "1 row in set (0.00 sec)"
+     ],
+     "ps": "mysql>",
+     "note": "지우기 전에 넣은 주문이 그대로 있어요."
+    },
+    {
+     "cmd": "exit",
+     "out": [
+      "Bye"
+     ],
+     "ps": "mysql>"
     }
    ]
   },
   {
    "id": "c-ls",
-   "page": 21,
-   "title": "표는 컨테이너 안 /var/lib/mysql 폴더에 저장돼요",
+   "page": 23,
+   "title": "compose.yaml을 저장한 폴더인지 ls로 봐요",
    "part": "4. 볼륨과 compose",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# 앞에서 켠 db는 지웠어요. 새 폴더 ~/cafe-db에 compose.yaml을 저장한 다음이에요."
+     ]
+    },
     {
      "cmd": "ls",
      "out": [
       "compose.yaml"
-     ],
-     "cwd": "~/cafe-db"
-    }
-   ]
-  },
-  {
-   "id": "c-vls",
-   "page": 21,
-   "title": "표는 컨테이너 안 /var/lib/mysql 폴더에 저장돼요",
-   "part": "4. 볼륨과 compose",
-   "steps": [
-    {
-     "cmd": "docker volume ls",
-     "out": [
-      "DRIVER    VOLUME NAME",
-      "local     6f905fce70f28f0e0dfef399f47c89cc13d3bf8b8cf8e54412862b62c4bb98e9",
-      "local     92628abe6013a6625188bddb8a2fc5912a8d5b14d0e818eea83a71d84142cecb",
-      "local     332072dcbc8da0c324da55f8d40acdae2b5fc620b481a400e4fc13ce17b79fa6",
-      "local     ace0f11ddc32746a9d435f83aa69c7221090384c5256ee9f1b79f0e4f67f2886",
-      "local     cafe-db_cafe-data"
-     ],
-     "cwd": "~/cafe-db"
-    }
-   ]
-  },
-  {
-   "id": "c-vls2",
-   "page": 21,
-   "title": "표는 컨테이너 안 /var/lib/mysql 폴더에 저장돼요",
-   "part": "4. 볼륨과 compose",
-   "steps": [
-    {
-     "cmd": "docker volume ls",
-     "out": [
-      "DRIVER    VOLUME NAME",
-      "local     6f905fce70f28f0e0dfef399f47c89cc13d3bf8b8cf8e54412862b62c4bb98e9",
-      "local     92628abe6013a6625188bddb8a2fc5912a8d5b14d0e818eea83a71d84142cecb",
-      "local     332072dcbc8da0c324da55f8d40acdae2b5fc620b481a400e4fc13ce17b79fa6",
-      "local     ace0f11ddc32746a9d435f83aa69c7221090384c5256ee9f1b79f0e4f67f2886",
-      "local     cafe-db_cafe-data"
      ],
      "cwd": "~/cafe-db"
     }
@@ -629,6 +843,27 @@
    ]
   },
   {
+   "id": "c-vls",
+   "page": 24,
+   "title": "폴더 이름이 앞에 붙은 볼륨이 생겼어요",
+   "part": "4. 볼륨과 compose",
+   "steps": [
+    {
+     "cmd": "docker volume ls",
+     "out": [
+      "DRIVER    VOLUME NAME",
+      "local     6f905fce70f28f0e0dfef399f47c89cc13d3bf8b8cf8e54412862b62c4bb98e9",
+      "local     92628abe6013a6625188bddb8a2fc5912a8d5b14d0e818eea83a71d84142cecb",
+      "local     332072dcbc8da0c324da55f8d40acdae2b5fc620b481a400e4fc13ce17b79fa6",
+      "local     ace0f11ddc32746a9d435f83aa69c7221090384c5256ee9f1b79f0e4f67f2886",
+      "local     cafe-db_cafe-data"
+     ],
+     "cwd": "~/cafe-db",
+     "note": "폴더 이름이 앞에 붙은 cafe-db_cafe-data가 생겼어요. 긴 이름은 -v 없이 켰던 것들이에요."
+    }
+   ]
+  },
+  {
    "id": "c-sql",
    "page": 24,
    "title": "docker compose up -d로 켜고, 서비스 이름 db로 들어가요",
@@ -639,124 +874,59 @@
      "out": [
       "Enter password:",
       "Welcome to the MySQL monitor.  Commands end with ; or \\g.",
-      "Your MySQL connection id is 8",
       "Server version: 8.4.13 MySQL Community Server - GPL",
-      "",
-      "Copyright (c) 2000, 2026, Oracle and/or its affiliates.",
-      "",
-      "Oracle is a registered trademark of Oracle Corporation and/or its",
-      "affiliates. Other names may be trademarks of their respective",
-      "owners.",
-      "",
-      "Type 'help;' or '\\h' for help. Type '\\c' to clear the current input statement.",
-      "",
-      "mysql> CREATE TABLE orders (id INT PRIMARY KEY, menu VARCHAR(20), qty INT);",
-      "Query OK, 0 rows affected (0.01 sec)",
-      "",
-      "mysql> INSERT INTO orders VALUES (1, 'latte', 2);",
-      "Query OK, 1 row affected (0.01 sec)",
-      "",
-      "mysql> INSERT INTO orders VALUES (2, 'cake', 1);",
-      "Query OK, 1 row affected (0.00 sec)",
-      "",
-      "mysql> SELECT * FROM orders;",
+      "…"
+     ],
+     "cwd": "~/cafe-db"
+    },
+    {
+     "cmd": "CREATE TABLE orders (id INT PRIMARY KEY, menu VARCHAR(20), qty INT);",
+     "out": [
+      "Query OK, 0 rows affected (0.01 sec)"
+     ],
+     "ps": "mysql>"
+    },
+    {
+     "cmd": "INSERT INTO orders VALUES (1, 'latte', 2);",
+     "out": [
+      "Query OK, 1 row affected (0.01 sec)"
+     ],
+     "ps": "mysql>"
+    },
+    {
+     "cmd": "INSERT INTO orders VALUES (2, 'cake', 1);",
+     "out": [
+      "Query OK, 1 row affected (0.00 sec)"
+     ],
+     "ps": "mysql>"
+    },
+    {
+     "cmd": "SELECT * FROM orders;",
+     "out": [
       "+----+-------+------+",
       "| id | menu  | qty  |",
       "+----+-------+------+",
       "|  1 | latte |    2 |",
       "|  2 | cake  |    1 |",
       "+----+-------+------+",
-      "2 rows in set (0.00 sec)",
-      "",
-      "mysql> exit",
+      "2 rows in set (0.00 sec)"
+     ],
+     "ps": "mysql>"
+    },
+    {
+     "cmd": "exit",
+     "out": [
       "Bye"
      ],
-     "cwd": "~/cafe-db"
-    }
-   ]
-  },
-  {
-   "id": "c-up2",
-   "page": 24,
-   "title": "docker compose up -d로 켜고, 서비스 이름 db로 들어가요",
-   "part": "4. 볼륨과 compose",
-   "steps": [
-    {
-     "cmd": "docker compose up -d",
-     "out": [
-      "[+] up 2/2",
-      " ✔ Network cafe-db_default Created                                          0.0s",
-      " ✔ Container cafe-db-db-1  Started                                          0.2s"
-     ],
-     "cwd": "~/cafe-db"
-    }
-   ]
-  },
-  {
-   "id": "c-kept",
-   "page": 24,
-   "title": "docker compose up -d로 켜고, 서비스 이름 db로 들어가요",
-   "part": "4. 볼륨과 compose",
-   "steps": [
-    {
-     "cmd": "docker compose exec db mysql -u root -p cafe",
-     "out": [
-      "Enter password:",
-      "Reading table information for completion of table and column names",
-      "You can turn off this feature to get a quicker startup with -A",
-      "",
-      "Welcome to the MySQL monitor.  Commands end with ; or \\g.",
-      "Your MySQL connection id is 8",
-      "Server version: 8.4.13 MySQL Community Server - GPL",
-      "",
-      "Copyright (c) 2000, 2026, Oracle and/or its affiliates.",
-      "",
-      "Oracle is a registered trademark of Oracle Corporation and/or its",
-      "affiliates. Other names may be trademarks of their respective",
-      "owners.",
-      "",
-      "Type 'help;' or '\\h' for help. Type '\\c' to clear the current input statement.",
-      "",
-      "mysql> INSERT INTO orders VALUES (3, 'americano', 3);",
-      "Query OK, 1 row affected (0.00 sec)",
-      "",
-      "mysql> SELECT * FROM orders;",
-      "+----+-----------+------+",
-      "| id | menu      | qty  |",
-      "+----+-----------+------+",
-      "|  1 | latte     |    2 |",
-      "|  2 | cake      |    1 |",
-      "|  3 | americano |    3 |",
-      "+----+-----------+------+",
-      "3 rows in set (0.00 sec)",
-      "",
-      "mysql> exit",
-      "Bye"
-     ],
-     "cwd": "~/cafe-db"
-    }
-   ]
-  },
-  {
-   "id": "ps",
-   "page": 26,
-   "title": "비밀번호 -e를 빠뜨리면 켜지자마자 꺼져요",
-   "part": "5. 자주 나는 오류",
-   "steps": [
-    {
-     "cmd": "docker ps",
-     "out": [
-      "CONTAINER ID   IMAGE       COMMAND                  CREATED         STATUS         PORTS                               NAMES",
-      "f761cbba159d   mysql:8.4   \"docker-entrypoint.s…\"   3 seconds ago   Up 2 seconds   0.0.0.0:3306->3306/tcp, 33060/tcp   db"
-     ]
+     "ps": "mysql>"
     }
    ]
   },
   {
    "id": "logs",
-   "page": 26,
-   "title": "비밀번호 -e를 빠뜨리면 켜지자마자 꺼져요",
-   "part": "5. 자주 나는 오류",
+   "page": 8,
+   "title": "logs에 port: 3306이 찍히면 다 켜진 거예요",
+   "part": "1. MySQL 컨테이너 켜기",
    "steps": [
     {
      "cmd": "docker logs db",
@@ -806,34 +976,9 @@
       "2026-11-12T04:38:09.853337Z 0 [Warning] [MY-011810] [Server] Insecure configuration for --pid-file: Location '/var/run/mysqld' in the path is accessible to all OS users. Consider choosing a different directory.",
       "2026-11-12T04:38:09.878399Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Bind-address: '0.0.0.0' port: 33060, socket: /var/run/mysqld/mysqlx.sock",
       "2026-11-12T04:38:09.878529Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '8.4.13'  socket: '/var/run/mysqld/mysqld.sock'  port: 3306  MySQL Community Server - GPL."
-     ]
-    }
-   ]
-  },
-  {
-   "id": "vlogs",
-   "page": 26,
-   "title": "비밀번호 -e를 빠뜨리면 켜지자마자 꺼져요",
-   "part": "5. 자주 나는 오류",
-   "steps": [
-    {
-     "cmd": "docker logs db",
-     "out": [
-      "2026-11-12 04:38:58+00:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.4.13-1.el9 started.",
-      "2026-11-12 04:38:58+00:00 [Note] [Entrypoint]: Switching to dedicated user 'mysql'",
-      "2026-11-12 04:38:58+00:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.4.13-1.el9 started.",
-      "'/var/lib/mysql/mysql.sock' -> '/var/run/mysqld/mysqld.sock'",
-      "2026-11-12T04:38:58.868442Z 0 [System] [MY-015015] [Server] MySQL Server - start.",
-      "2026-11-12T04:38:59.119386Z 0 [System] [MY-010116] [Server] /usr/sbin/mysqld (mysqld 8.4.13) starting as process 1",
-      "2026-11-12T04:38:59.119394Z 0 [System] [MY-015150] [Server] Server version with update: '8.4.13.0'",
-      "2026-11-12T04:38:59.124793Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.",
-      "2026-11-12T04:38:59.305671Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.",
-      "2026-11-12T04:38:59.455794Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.",
-      "2026-11-12T04:38:59.455837Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.",
-      "2026-11-12T04:38:59.457089Z 0 [Warning] [MY-011810] [Server] Insecure configuration for --pid-file: Location '/var/run/mysqld' in the path is accessible to all OS users. Consider choosing a different directory.",
-      "2026-11-12T04:38:59.472760Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Bind-address: '0.0.0.0' port: 33060, socket: /var/run/mysqld/mysqlx.sock",
-      "2026-11-12T04:38:59.472793Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '8.4.13'  socket: '/var/run/mysqld/mysqld.sock'  port: 3306  MySQL Community Server - GPL."
-     ]
+     ],
+     "cwd": "~",
+     "note": "마지막 줄의 port: 3306이 진짜 서버예요. 중간의 ready for connections는 잠깐 켠 임시 서버예요."
     }
    ]
   },
@@ -844,10 +989,17 @@
    "part": "5. 자주 나는 오류",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# 앞의 db는 지운 다음이에요. 이번에는 -e 없이 켜 봐요."
+     ]
+    },
+    {
      "cmd": "docker run -d --name db mysql:8.4",
      "out": [
       "f0cee30f63a84855c9c5660390b5e786f5baf5a82b54b2411182a5d40b0194f2"
-     ]
+     ],
+     "cwd": "~"
     }
    ]
   },
@@ -862,7 +1014,8 @@
      "out": [
       "CONTAINER ID   IMAGE       COMMAND                  CREATED         STATUS                     PORTS     NAMES",
       "f0cee30f63a8   mysql:8.4   \"docker-entrypoint.s…\"   4 seconds ago   Exited (1) 3 seconds ago             db"
-     ]
+     ],
+     "cwd": "~"
     }
    ]
   },
@@ -883,7 +1036,8 @@
       "    - MYSQL_ROOT_PASSWORD",
       "    - MYSQL_ALLOW_EMPTY_PASSWORD",
       "    - MYSQL_RANDOM_ROOT_PASSWORD"
-     ]
+     ],
+     "cwd": "~"
     }
    ]
   },
@@ -897,16 +1051,23 @@
      "cmd": "docker rm db",
      "out": [
       "db"
-     ]
+     ],
+     "cwd": "~"
     }
    ]
   },
   {
    "id": "enter",
-   "page": 27,
-   "title": "켜지자마자 들어가면 아직 준비 중이라 접속이 안 돼요",
-   "part": "5. 자주 나는 오류",
+   "page": 9,
+   "title": "docker exec -it로 컨테이너 안의 mysql 프로그램에 들어가요",
+   "part": "1. MySQL 컨테이너 켜기",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# port: 3306을 확인하고 들어가요. Enter password:에는 cafe1234를 쳤어요."
+     ]
+    },
     {
      "cmd": "docker exec -it db mysql -u root -p",
      "out": [
@@ -922,34 +1083,47 @@
       "owners.",
       "",
       "Type 'help;' or '\\h' for help. Type '\\c' to clear the current input statement.",
-      "",
-      "mysql> exit",
+      ""
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "exit",
+     "out": [
       "Bye"
-     ]
+     ],
+     "ps": "mysql>",
+     "note": "내 터미널로 돌아왔어요."
     }
    ]
   },
   {
    "id": "wrongpw",
-   "page": 27,
-   "title": "켜지자마자 들어가면 아직 준비 중이라 접속이 안 돼요",
+   "page": 28,
+   "title": "비밀번호를 잘못 치면 Access denied가 나와요",
    "part": "5. 자주 나는 오류",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# 비밀번호는 cafe1234인데 cafe123을 쳐요."
+     ]
+    },
     {
      "cmd": "docker exec -it db mysql -u root -p",
      "out": [
       "Enter password:",
-      "ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: Y",
-      "ES)"
-     ]
+      "ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)"
+     ],
+     "cwd": "~"
     }
    ]
   },
   {
    "id": "env",
-   "page": 28,
-   "title": "비밀번호를 잘못 치면 Access denied가 나와요",
-   "part": "5. 자주 나는 오류",
+   "page": 7,
+   "title": "-e로 컨테이너에 설정값(환경 변수)을 건네요",
+   "part": "1. MySQL 컨테이너 켜기",
    "steps": [
     {
      "cmd": "docker exec db env",
@@ -963,33 +1137,30 @@
       "MYSQL_VERSION=8.4.13-1.el9",
       "MYSQL_SHELL_VERSION=8.4.10-1.el9",
       "HOME=/root"
-     ]
+     ],
+     "cwd": "~"
     }
    ]
   },
   {
    "id": "show",
-   "page": 28,
-   "title": "비밀번호를 잘못 치면 Access denied가 나와요",
-   "part": "5. 자주 나는 오류",
+   "page": 10,
+   "title": "SHOW DATABASES;로 서버 안의 데이터베이스를 봐요",
+   "part": "2. 데이터베이스와 표 만들기",
    "steps": [
     {
      "cmd": "docker exec -it db mysql -u root -p",
      "out": [
       "Enter password:",
       "Welcome to the MySQL monitor.  Commands end with ; or \\g.",
-      "Your MySQL connection id is 9",
       "Server version: 8.4.13 MySQL Community Server - GPL",
-      "",
-      "Copyright (c) 2000, 2026, Oracle and/or its affiliates.",
-      "",
-      "Oracle is a registered trademark of Oracle Corporation and/or its",
-      "affiliates. Other names may be trademarks of their respective",
-      "owners.",
-      "",
-      "Type 'help;' or '\\h' for help. Type '\\c' to clear the current input statement.",
-      "",
-      "mysql> SHOW DATABASES;",
+      "…"
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "SHOW DATABASES;",
+     "out": [
       "+--------------------+",
       "| Database           |",
       "+--------------------+",
@@ -999,11 +1170,17 @@
       "| performance_schema |",
       "| sys                |",
       "+--------------------+",
-      "5 rows in set (0.01 sec)",
-      "",
-      "mysql> exit",
+      "5 rows in set (0.01 sec)"
+     ],
+     "ps": "mysql>",
+     "note": "cafe는 -e MYSQL_DATABASE로 만든 거예요. 나머지는 MySQL이 스스로 써요."
+    },
+    {
+     "cmd": "exit",
+     "out": [
       "Bye"
-     ]
+     ],
+     "ps": "mysql>"
     }
    ]
   },
@@ -1014,13 +1191,20 @@
    "part": "5. 자주 나는 오류",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# db가 3306번을 쓰고 있어요."
+     ]
+    },
+    {
      "cmd": "docker run -d --name db2 -e MYSQL_ROOT_PASSWORD=x -p 3306:3306 mysql:8.4",
      "out": [
       "dd81d7a75daafa42dd5a3510f000873f04ce51e574ba75bb7220f54edaf0f3f0",
       "docker: Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint db2 (f15e51cca32ad170b0b5c5b5d23b9d21891b4817dc2933f0308ddc8af4289260): Bind for 0.0.0.0:3306 failed: port is already allocated",
       "",
       "Run 'docker run --help' for more information"
-     ]
+     ],
+     "cwd": "~"
     }
    ]
   },
@@ -1031,10 +1215,17 @@
    "part": "5. 자주 나는 오류",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# 앞의 db는 지웠어요. cafe1234로 켰던 cafe-data 볼륨을 그대로 붙이고 비밀번호만 new5678로 바꿔요."
+     ]
+    },
+    {
      "cmd": "docker run -d --name db -e MYSQL_ROOT_PASSWORD=new5678 -e MYSQL_DATABASE=cafe -p 3306:3306 -v cafe-data:/var/lib/mysql mysql:8.4",
      "out": [
       "c28ab4e5f1d5baa172e37d705a3e8ff12433156e63a4534205f48160664d324d"
-     ]
+     ],
+     "cwd": "~"
     }
    ]
   },
@@ -1045,12 +1236,19 @@
    "part": "5. 자주 나는 오류",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# Enter password:에 new5678을 쳤어요."
+     ]
+    },
+    {
      "cmd": "docker exec -it db mysql -u root -p",
      "out": [
       "Enter password:",
-      "ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: Y",
-      "ES)"
-     ]
+      "ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)"
+     ],
+     "cwd": "~",
+     "note": "볼륨에 데이터가 있어서 예전 비밀번호 cafe1234를 그대로 써요."
     }
    ]
   },
@@ -1079,7 +1277,9 @@
       "2026-11-12T04:39:13.218386Z 0 [Warning] [MY-011810] [Server] Insecure configuration for --pid-file: Location '/var/run/mysqld' in the path is accessible to all OS users. Consider choosing a different directory.",
       "2026-11-12T04:39:13.241564Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Bind-address: '0.0.0.0' port: 33060, socket: /var/run/mysqld/mysqlx.sock",
       "2026-11-12T04:39:13.241689Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '8.4.13'  socket: '/var/run/mysqld/mysqld.sock'  port: 3306  MySQL Community Server - GPL."
-     ]
+     ],
+     "cwd": "~",
+     "note": "Initializing이나 Creating database 줄이 없어요. 처음 준비를 건너뛰었어요."
     }
    ]
   },
@@ -1090,10 +1290,17 @@
    "part": "5. 자주 나는 오류",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# db를 지운 다음이에요. 볼륨을 지우면 그 안의 표도 같이 지워져요."
+     ]
+    },
+    {
      "cmd": "docker volume rm cafe-data",
      "out": [
       "cafe-data"
-     ]
+     ],
+     "cwd": "~"
     }
    ]
   },
@@ -1103,6 +1310,12 @@
    "title": "예제 1 · 오늘 문을 닫고 내일 열어도 어제 주문이 남아요",
    "part": "6. 실제 상황 예제",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# 24쪽에서 켜고 주문 두 개를 넣은 ~/cafe-db예요."
+     ]
+    },
     {
      "cmd": "docker compose down",
      "out": [
@@ -1115,9 +1328,107 @@
    ]
   },
   {
+   "id": "c-vls2",
+   "page": 32,
+   "title": "down 뒤에도 볼륨은 남아 있어요",
+   "part": "6. 실제 상황 예제",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# docker compose down을 친 다음이에요."
+     ]
+    },
+    {
+     "cmd": "docker volume ls",
+     "out": [
+      "DRIVER    VOLUME NAME",
+      "local     6f905fce70f28f0e0dfef399f47c89cc13d3bf8b8cf8e54412862b62c4bb98e9",
+      "local     92628abe6013a6625188bddb8a2fc5912a8d5b14d0e818eea83a71d84142cecb",
+      "local     332072dcbc8da0c324da55f8d40acdae2b5fc620b481a400e4fc13ce17b79fa6",
+      "local     ace0f11ddc32746a9d435f83aa69c7221090384c5256ee9f1b79f0e4f67f2886",
+      "local     cafe-db_cafe-data"
+     ],
+     "cwd": "~/cafe-db",
+     "note": "down은 볼륨을 남겨요. cafe-db_cafe-data가 그대로 있어요."
+    }
+   ]
+  },
+  {
+   "id": "c-up2",
+   "page": 32,
+   "title": "다음 날 docker compose up -d로 다시 켜요",
+   "part": "6. 실제 상황 예제",
+   "steps": [
+    {
+     "cmd": "docker compose up -d",
+     "out": [
+      "[+] up 2/2",
+      " ✔ Network cafe-db_default Created                                          0.0s",
+      " ✔ Container cafe-db-db-1  Started                                          0.2s"
+     ],
+     "cwd": "~/cafe-db",
+     "note": "볼륨은 이미 있어서 Created 줄에 안 나와요."
+    }
+   ]
+  },
+  {
+   "id": "c-kept",
+   "page": 32,
+   "title": "어제 주문 아래에 오늘 주문을 더해요",
+   "part": "6. 실제 상황 예제",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# down으로 껐다가 up -d로 다시 켰어요."
+     ]
+    },
+    {
+     "cmd": "docker compose exec db mysql -u root -p cafe",
+     "out": [
+      "Enter password:",
+      "Welcome to the MySQL monitor.  Commands end with ; or \\g.",
+      "Server version: 8.4.13 MySQL Community Server - GPL",
+      "…"
+     ],
+     "cwd": "~/cafe-db"
+    },
+    {
+     "cmd": "INSERT INTO orders VALUES (3, 'americano', 3);",
+     "out": [
+      "Query OK, 1 row affected (0.00 sec)"
+     ],
+     "ps": "mysql>"
+    },
+    {
+     "cmd": "SELECT * FROM orders;",
+     "out": [
+      "+----+-----------+------+",
+      "| id | menu      | qty  |",
+      "+----+-----------+------+",
+      "|  1 | latte     |    2 |",
+      "|  2 | cake      |    1 |",
+      "|  3 | americano |    3 |",
+      "+----+-----------+------+",
+      "3 rows in set (0.00 sec)"
+     ],
+     "ps": "mysql>",
+     "note": "어제 넣은 1번, 2번도 그대로예요."
+    },
+    {
+     "cmd": "exit",
+     "out": [
+      "Bye"
+     ],
+     "ps": "mysql>"
+    }
+   ]
+  },
+  {
    "id": "c-down2",
    "page": 32,
-   "title": "예제 1 · 오늘 문을 닫고 내일 열어도 어제 주문이 남아요",
+   "title": "다 봤으면 docker compose down으로 꺼요",
    "part": "6. 실제 상황 예제",
    "steps": [
     {
@@ -1133,10 +1444,16 @@
   },
   {
    "id": "i-skip",
-   "page": 32,
-   "title": "예제 1 · 오늘 문을 닫고 내일 열어도 어제 주문이 남아요",
+   "page": 33,
+   "title": "볼륨이 남은 채로 켜면 menu.sql을 건너뛰어요",
    "part": "6. 실제 상황 예제",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# init/menu.sql을 만들고 compose.yaml에 ./init 줄을 더했어요. 볼륨은 지우지 않았어요."
+     ]
+    },
     {
      "cmd": "docker compose up -d",
      "out": [
@@ -1150,41 +1467,39 @@
   },
   {
    "id": "i-skip-sql",
-   "page": 32,
-   "title": "예제 1 · 오늘 문을 닫고 내일 열어도 어제 주문이 남아요",
+   "page": 33,
+   "title": "표가 orders뿐이고 menu는 없어요",
    "part": "6. 실제 상황 예제",
    "steps": [
     {
      "cmd": "docker compose exec db mysql -u root -p cafe",
      "out": [
       "Enter password:",
-      "Reading table information for completion of table and column names",
-      "You can turn off this feature to get a quicker startup with -A",
-      "",
       "Welcome to the MySQL monitor.  Commands end with ; or \\g.",
-      "Your MySQL connection id is 8",
       "Server version: 8.4.13 MySQL Community Server - GPL",
-      "",
-      "Copyright (c) 2000, 2026, Oracle and/or its affiliates.",
-      "",
-      "Oracle is a registered trademark of Oracle Corporation and/or its",
-      "affiliates. Other names may be trademarks of their respective",
-      "owners.",
-      "",
-      "Type 'help;' or '\\h' for help. Type '\\c' to clear the current input statement.",
-      "",
-      "mysql> SHOW TABLES;",
+      "…"
+     ],
+     "cwd": "~/cafe-db"
+    },
+    {
+     "cmd": "SHOW TABLES;",
+     "out": [
       "+----------------+",
       "| Tables_in_cafe |",
       "+----------------+",
       "| orders         |",
       "+----------------+",
-      "1 row in set (0.00 sec)",
-      "",
-      "mysql> exit",
+      "1 row in set (0.00 sec)"
+     ],
+     "ps": "mysql>",
+     "note": "menu 표가 없어요. 볼륨에 데이터가 있어서 menu.sql을 건너뛰었어요."
+    },
+    {
+     "cmd": "exit",
+     "out": [
       "Bye"
      ],
-     "cwd": "~/cafe-db"
+     "ps": "mysql>"
     }
    ]
   },
@@ -1202,7 +1517,8 @@
       " ✔ Volume cafe-db_cafe-data Removed                                         0.1s",
       " ✔ Network cafe-db_default  Removed                                         0.2s"
      ],
-     "cwd": "~/cafe-db"
+     "cwd": "~/cafe-db",
+     "note": "-v를 붙여서 볼륨도 지웠어요. 쌓인 주문도 같이 지워졌어요."
     }
    ]
   },
@@ -1282,7 +1598,8 @@
       "db-1  | 2026-11-12T04:39:53.727072Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Bind-address: '0.0.0.0' port: 33060, socket: /var/run/mysqld/mysqlx.sock",
       "db-1  | 2026-11-12T04:39:53.727170Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '8.4.13'  socket: '/var/run/mysqld/mysqld.sock'  port: 3306  MySQL Community Server - GPL."
      ],
-     "cwd": "~/cafe-db"
+     "cwd": "~/cafe-db",
+     "note": "중간에 running /docker-entrypoint-initdb.d/menu.sql 줄이 있어요."
     }
    ]
   },
@@ -1296,22 +1613,15 @@
      "cmd": "docker compose exec db mysql -u root -p cafe",
      "out": [
       "Enter password:",
-      "Reading table information for completion of table and column names",
-      "You can turn off this feature to get a quicker startup with -A",
-      "",
       "Welcome to the MySQL monitor.  Commands end with ; or \\g.",
-      "Your MySQL connection id is 8",
       "Server version: 8.4.13 MySQL Community Server - GPL",
-      "",
-      "Copyright (c) 2000, 2026, Oracle and/or its affiliates.",
-      "",
-      "Oracle is a registered trademark of Oracle Corporation and/or its",
-      "affiliates. Other names may be trademarks of their respective",
-      "owners.",
-      "",
-      "Type 'help;' or '\\h' for help. Type '\\c' to clear the current input statement.",
-      "",
-      "mysql> SELECT * FROM menu;",
+      "…"
+     ],
+     "cwd": "~/cafe-db"
+    },
+    {
+     "cmd": "SELECT * FROM menu;",
+     "out": [
       "+----+-----------+-------+",
       "| id | name      | price |",
       "+----+-----------+-------+",
@@ -1319,12 +1629,16 @@
       "|  2 | latte     |  4500 |",
       "|  3 | cake      |  5000 |",
       "+----+-----------+-------+",
-      "3 rows in set (0.00 sec)",
-      "",
-      "mysql> exit",
+      "3 rows in set (0.00 sec)"
+     ],
+     "ps": "mysql>"
+    },
+    {
+     "cmd": "exit",
+     "out": [
       "Bye"
      ],
-     "cwd": "~/cafe-db"
+     "ps": "mysql>"
     }
    ]
   },
@@ -1347,228 +1661,204 @@
   },
   {
    "id": "sql",
-   "page": 35,
-   "title": "한 장 요약",
-   "part": "정리",
+   "page": 15,
+   "title": "SELECT * FROM orders;로 넣은 주문을 모두 봐요",
+   "part": "2. 데이터베이스와 표 만들기",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# 13쪽에서 orders에 주문 두 개를 넣어 뒀어요."
+     ]
+    },
     {
      "cmd": "docker exec -it db mysql -u root -p cafe",
      "out": [
       "Enter password:",
       "Welcome to the MySQL monitor.  Commands end with ; or \\g.",
-      "Your MySQL connection id is 10",
       "Server version: 8.4.13 MySQL Community Server - GPL",
-      "",
-      "Copyright (c) 2000, 2026, Oracle and/or its affiliates.",
-      "",
-      "Oracle is a registered trademark of Oracle Corporation and/or its",
-      "affiliates. Other names may be trademarks of their respective",
-      "owners.",
-      "",
-      "Type 'help;' or '\\h' for help. Type '\\c' to clear the current input statement.",
-      "",
-      "mysql> CREATE TABLE orders (id INT PRIMARY KEY, menu VARCHAR(20), qty INT);",
-      "Query OK, 0 rows affected (0.01 sec)",
-      "",
-      "mysql> INSERT INTO orders VALUES (1, 'latte', 2);",
-      "Query OK, 1 row affected (0.01 sec)",
-      "",
-      "mysql> INSERT INTO orders VALUES (2, 'americano', 1);",
-      "Query OK, 1 row affected (0.00 sec)",
-      "",
-      "mysql> SELECT * FROM orders;",
+      "…"
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "SELECT * FROM orders;",
+     "out": [
       "+----+-----------+------+",
       "| id | menu      | qty  |",
       "+----+-----------+------+",
       "|  1 | latte     |    2 |",
       "|  2 | americano |    1 |",
       "+----+-----------+------+",
-      "2 rows in set (0.00 sec)",
-      "",
-      "mysql> exit",
+      "2 rows in set (0.00 sec)"
+     ],
+     "ps": "mysql>"
+    },
+    {
+     "cmd": "exit",
+     "out": [
       "Bye"
-     ]
+     ],
+     "ps": "mysql>"
     }
    ]
   },
   {
    "id": "semi",
-   "page": 35,
-   "title": "한 장 요약",
-   "part": "정리",
+   "page": 30,
+   "title": ";를 빠뜨리면 다음 줄에서 기다려요",
+   "part": "5. 자주 나는 오류",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# orders에 주문 두 개가 있는 db예요. 첫 줄 끝에 ;를 빠뜨려 봐요. ->가 나오면 ;만 쳐요."
+     ]
+    },
     {
      "cmd": "docker exec -it db mysql -u root -p cafe",
      "out": [
       "Enter password:",
-      "Reading table information for completion of table and column names",
-      "You can turn off this feature to get a quicker startup with -A",
-      "",
       "Welcome to the MySQL monitor.  Commands end with ; or \\g.",
-      "Your MySQL connection id is 11",
       "Server version: 8.4.13 MySQL Community Server - GPL",
-      "",
-      "Copyright (c) 2000, 2026, Oracle and/or its affiliates.",
-      "",
-      "Oracle is a registered trademark of Oracle Corporation and/or its",
-      "affiliates. Other names may be trademarks of their respective",
-      "owners.",
-      "",
-      "Type 'help;' or '\\h' for help. Type '\\c' to clear the current input statement.",
-      "",
-      "mysql> SELECT * FROM orders",
-      "    -> ;",
+      "…"
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "SELECT * FROM orders\n;",
+     "out": [
       "+----+-----------+------+",
       "| id | menu      | qty  |",
       "+----+-----------+------+",
       "|  1 | latte     |    2 |",
       "|  2 | americano |    1 |",
       "+----+-----------+------+",
-      "2 rows in set (0.00 sec)",
-      "",
-      "mysql> exit",
+      "2 rows in set (0.00 sec)"
+     ],
+     "ps": "mysql>"
+    },
+    {
+     "cmd": "exit",
+     "out": [
       "Bye"
-     ]
+     ],
+     "ps": "mysql>"
     }
    ]
   },
   {
    "id": "typo",
-   "page": 35,
-   "title": "한 장 요약",
-   "part": "정리",
+   "page": 30,
+   "title": "표 이름을 틀리면 ERROR 1064가 나와요",
+   "part": "5. 자주 나는 오류",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# 표 이름 orders를 order로 잘못 쳐 봐요."
+     ]
+    },
     {
      "cmd": "docker exec -it db mysql -u root -p cafe",
      "out": [
       "Enter password:",
-      "Reading table information for completion of table and column names",
-      "You can turn off this feature to get a quicker startup with -A",
-      "",
       "Welcome to the MySQL monitor.  Commands end with ; or \\g.",
-      "Your MySQL connection id is 12",
       "Server version: 8.4.13 MySQL Community Server - GPL",
-      "",
-      "Copyright (c) 2000, 2026, Oracle and/or its affiliates.",
-      "",
-      "Oracle is a registered trademark of Oracle Corporation and/or its",
-      "affiliates. Other names may be trademarks of their respective",
-      "owners.",
-      "",
-      "Type 'help;' or '\\h' for help. Type '\\c' to clear the current input statement.",
-      "",
-      "mysql> SELECT * FROM order;",
+      "…"
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "SELECT * FROM order;",
+     "out": [
       "ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that",
-      "corresponds to your MySQL server version for the right syntax to use near 'order",
-      "' at line 1",
-      "mysql> exit",
+      "corresponds to your MySQL server version for the right syntax to use near 'order' at line 1"
+     ],
+     "ps": "mysql>"
+    },
+    {
+     "cmd": "exit",
+     "out": [
       "Bye"
-     ]
+     ],
+     "ps": "mysql>"
     }
    ]
   },
   {
    "id": "dup",
-   "page": 35,
-   "title": "한 장 요약",
-   "part": "정리",
+   "page": 14,
+   "title": "같은 id를 또 넣으면 Duplicate entry가 나와요",
+   "part": "2. 데이터베이스와 표 만들기",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# orders에는 1번 latte와 2번 americano가 있어요."
+     ]
+    },
     {
      "cmd": "docker exec -it db mysql -u root -p cafe",
      "out": [
       "Enter password:",
-      "Reading table information for completion of table and column names",
-      "You can turn off this feature to get a quicker startup with -A",
-      "",
       "Welcome to the MySQL monitor.  Commands end with ; or \\g.",
-      "Your MySQL connection id is 13",
       "Server version: 8.4.13 MySQL Community Server - GPL",
-      "",
-      "Copyright (c) 2000, 2026, Oracle and/or its affiliates.",
-      "",
-      "Oracle is a registered trademark of Oracle Corporation and/or its",
-      "affiliates. Other names may be trademarks of their respective",
-      "owners.",
-      "",
-      "Type 'help;' or '\\h' for help. Type '\\c' to clear the current input statement.",
-      "",
-      "mysql> INSERT INTO orders VALUES (2, 'cake', 1);",
-      "ERROR 1062 (23000): Duplicate entry '2' for key 'orders.PRIMARY'",
-      "mysql> exit",
+      "…"
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "INSERT INTO orders VALUES (2, 'cake', 1);",
+     "out": [
+      "ERROR 1062 (23000): Duplicate entry '2' for key 'orders.PRIMARY'"
+     ],
+     "ps": "mysql>"
+    },
+    {
+     "cmd": "exit",
+     "out": [
       "Bye"
-     ]
+     ],
+     "ps": "mysql>"
     }
    ]
   },
   {
    "id": "type",
-   "page": 35,
-   "title": "한 장 요약",
-   "part": "정리",
+   "page": 14,
+   "title": "숫자 칸에 'many'를 넣으면 막혀요",
+   "part": "2. 데이터베이스와 표 만들기",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# qty는 INT 열이에요. 글자를 넣어 봐요."
+     ]
+    },
     {
      "cmd": "docker exec -it db mysql -u root -p cafe",
      "out": [
       "Enter password:",
-      "Reading table information for completion of table and column names",
-      "You can turn off this feature to get a quicker startup with -A",
-      "",
       "Welcome to the MySQL monitor.  Commands end with ; or \\g.",
-      "Your MySQL connection id is 14",
       "Server version: 8.4.13 MySQL Community Server - GPL",
-      "",
-      "Copyright (c) 2000, 2026, Oracle and/or its affiliates.",
-      "",
-      "Oracle is a registered trademark of Oracle Corporation and/or its",
-      "affiliates. Other names may be trademarks of their respective",
-      "owners.",
-      "",
-      "Type 'help;' or '\\h' for help. Type '\\c' to clear the current input statement.",
-      "",
-      "mysql> INSERT INTO orders VALUES (3, 'cake', 'many');",
-      "ERROR 1366 (HY000): Incorrect integer value: 'many' for column 'qty' at row 1",
-      "mysql> exit",
-      "Bye"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "kept",
-   "page": 35,
-   "title": "한 장 요약",
-   "part": "정리",
-   "steps": [
+      "…"
+     ],
+     "cwd": "~"
+    },
     {
-     "cmd": "docker exec -it db mysql -u root -p cafe",
+     "cmd": "INSERT INTO orders VALUES (3, 'cake', 'many');",
      "out": [
-      "Enter password:",
-      "Reading table information for completion of table and column names",
-      "You can turn off this feature to get a quicker startup with -A",
-      "",
-      "Welcome to the MySQL monitor.  Commands end with ; or \\g.",
-      "Your MySQL connection id is 8",
-      "Server version: 8.4.13 MySQL Community Server - GPL",
-      "",
-      "Copyright (c) 2000, 2026, Oracle and/or its affiliates.",
-      "",
-      "Oracle is a registered trademark of Oracle Corporation and/or its",
-      "affiliates. Other names may be trademarks of their respective",
-      "owners.",
-      "",
-      "Type 'help;' or '\\h' for help. Type '\\c' to clear the current input statement.",
-      "",
-      "mysql> SELECT * FROM orders;",
-      "+----+-------+------+",
-      "| id | menu  | qty  |",
-      "+----+-------+------+",
-      "|  1 | latte |    2 |",
-      "+----+-------+------+",
-      "1 row in set (0.00 sec)",
-      "",
-      "mysql> exit",
+      "ERROR 1366 (HY000): Incorrect integer value: 'many' for column 'qty' at row 1"
+     ],
+     "ps": "mysql>"
+    },
+    {
+     "cmd": "exit",
+     "out": [
       "Bye"
-     ]
+     ],
+     "ps": "mysql>"
     }
    ]
   }

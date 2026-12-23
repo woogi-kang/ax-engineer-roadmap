@@ -361,22 +361,22 @@ SW = [70, 170, 130, 120]   # day, shop, category, amount at fs 24
 
 # ---------- cover ----------
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 45</p>',
-       f'<h1{SLAM(1)} style="font-size:92px;font-weight:900;line-height:1.1;color:#F6F5F1">NumPy와<br>pandas 맛보기</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 데이터 분석 1강</p>',
+       f'<h1{SLAM(1)} style="font-size:92px;font-weight:900;line-height:1.1;color:#F6F5F1">NumPy와 pandas<br>시작하기</h1>',
        '<p style="font-size:40px;line-height:1.4;color:#BFC6D4">숫자는 배열로,<br>가계부는 표로 한 번에 계산하기</p>']
 cw_ = [80, 190, 150, 140]
 cov.append(f'<div id="cov-card" style="position:absolute;left:1000px;top:250px;width:780px;height:580px;background:#FFFFFF;border-radius:24px;padding:40px 44px;display:flex;flex-direction:column;gap:22px">'
            + p(f"font-family:{MONO};font-size:28px;font-weight:700;color:{INK};white-space:pre", 'spend[spend["amount"] >= 10000]') + '</div>')
 cov.append(df("cov-df", 1044, 340, ["day", "shop", "category", "amount"], [SPEND_ROWS[i] for i in (2, 4, 6, 10)], cw_, fs=28, rh=58, idx=[2, 4, 6, 10], iw=70))
-cov.append(p(f"position:absolute;left:1044px;top:680px;width:700px;font-size:26px;line-height:1.5;color:{SUB}", "1만 원 넘게 쓴 날만 골라낸 표예요.<br>다섯 줄 for 문이 한 줄이 돼요."))
+cov.append(p(f"position:absolute;left:1044px;top:680px;width:700px;font-size:26px;line-height:1.5;color:{SUB}", "1만 원 이상 쓴 날만 골라낸 표예요.<br>다섯 줄 for 문이 한 줄이 돼요."))
 cov.append(shine(2, "cov-card"))
-W("cover", cov, "오늘은 머신러닝 기초를 배우기 전에 데이터를 다루는 두 도구를 맛봐요. NumPy는 숫자 묶음을 칸마다 한 번에 계산하고, pandas는 엑셀처럼 열 이름이 붙은 표를 만들어 고르고 묶어요. 한 달 지출 기록 12줄로 합계, 평균, 1만 원 넘는 지출, 분류별 합계를 구해요. 오른쪽 표처럼 for 문 다섯 줄이 한 줄로 바뀌는 장면을 계속 봐요.", ("intro", "들어가기"))
+W("cover", cov, "오늘은 머신러닝 기초를 배우기 전에 데이터를 다루는 두 도구를 맛봐요. NumPy는 숫자 묶음을 칸마다 한 번에 계산하고, pandas는 엑셀처럼 열 이름이 붙은 표를 만들어 고르고 묶어요. 한 달 지출 기록 12줄로 합계, 평균, 1만 원 이상 쓴 지출, 분류별 합계를 구해요. 오른쪽 표처럼 for 문 다섯 줄이 한 줄로 바뀌는 장면을 계속 봐요.", ("intro", "들어가기"))
 ORDER.append("toc")
 
 # ---------- setup ----------
 o = [sec("setup")] + head("들어가기", "ml-basics 프로젝트에 numpy와 pandas를 넣어요", JP)
-TL = [("$", "uv init ml-basics"), ("o", "Initialized project `ml-basics` at `…/ml-basics`"), ("$", "cd ml-basics"), ("$", "uv add numpy pandas"),
-      ("o", "…"), ("o", " + numpy==2.5.5"), ("o", " + pandas==3.1.1"), ("o", " + python-dateutil==4.0.0"), ("o", " + tzdata==2026.6"),
+TL = [("$", "uv init --no-package ml-basics"), ("o", "Initialized project `ml-basics` at `…/ml-basics`"), ("$", "cd ml-basics"), ("$", "uv add numpy pandas"),
+      ("o", "…"), ("o", " + numpy==2.5.5"), ("o", " + pandas==3.1.2"), ("o", " + python-dateutil==4.0.0"), ("o", " + tzdata==2026.6"),
       ("$", "uv add --dev ipykernel"), ("o", "…"), ("o", " + ipykernel==7.4.0")]
 TT_, TW_ = 214, 1040
 FT = 29
@@ -385,16 +385,16 @@ LHt = FT * 1.55
 o.append(box(1, 96 + 34 - 10, TT_ + 26 + 5 * LHt - 4, FT * 0.6 * 17 + 20, 2 * LHt + 8, "#F2C46D", 4, 10))
 o.append(tag(96 + 34 + FT * 0.6 * 17 + 40, TT_ + 26 + 6 * LHt, "pandas 안에서 숫자 계산은 numpy가 맡아요", "#B26A00", 1, 26))
 o.append(box(2, 96 + 34 - 10, TT_ + 26 + 11 * LHt - 4, FT * 0.6 * 20 + 20, LHt + 8, "#9FD6F2", 4, 10))
-o.append(tag(96 + 34 + FT * 0.6 * 20 + 40, TT_ + 26 + 11.5 * LHt, "노트북 커널 (10)", BL, 2, 26))
+o.append(tag(96 + 34 + FT * 0.6 * 20 + 40, TT_ + 26 + 11.5 * LHt, "노트북 커널 (터미널과 Git 11강)", BL, 2, 26))
 steps_ = [p(f"font-size:30px;color:{INK}", "VS Code로 ml-basics 폴더 열기"),
           p(f"font-size:30px;color:{INK}", "새 파일") + p(f"font-family:{MONO};font-size:28px;font-weight:700;color:{JP}", NB) + p(f"font-size:30px;color:{INK}", "만들기"),
           p(f"font-size:30px;color:{INK}", "오른쪽 위 커널에서 .venv 고르기"),
           p(f"font-size:30px;color:{INK}", "셀에 적고") + kbd("Shift+Enter", 24) + p(f"font-size:30px;color:{INK}", "로 실행")]
-o.append(p(f"position:absolute;left:1180px;top:226px;font-size:32px;font-weight:700;color:{JP}", "노트북 열기 (10)", rise(3)))
+o.append(p(f"position:absolute;left:1180px;top:226px;font-size:32px;font-weight:700;color:{JP}", "노트북 열기 (터미널과 Git 11강)", rise(3)))
 for i, inner in enumerate(steps_):
     o.append(f'<div data-build-in="rise order 3"{DELAY(90 + i * 90)} style="position:absolute;left:1180px;top:{300 + i * 128}px;width:660px;height:110px;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:14px;border-bottom:2px solid {LINE}">' + num(i + 1, JP, 34) + inner + '</div>')
-o.append(caption("pip install은 쓰지 않아요. 09처럼 uv add로 넣어요.", 880, 4))
-W("setup", o, "09에서 배운 uv로 새 프로젝트 ml-basics를 만들고 numpy와 pandas를 넣어요. uv add 한 줄에 패키지 두 개를 띄어 적으면 같이 들어가요. pandas는 안에서 numpy로 숫자를 계산해서, pandas만 적어도 numpy가 따라 들어와요. 오늘은 numpy도 직접 쓰니까 이름을 같이 적었어요. 노트북을 쓰려고 10처럼 ipykernel을 dev로 넣고, VS Code에서 pandas.ipynb를 만든 뒤 커널을 .venv로 골라요. 출력 가운데 줄은 줄였어요. 버전 숫자는 실행한 날에 따라 달라요." + REAL)
+o.append(caption("pip install은 쓰지 않아요. 터미널과 Git 10강처럼 uv add로 넣어요.", 880, 4))
+W("setup", o, "터미널과 Git 10강에서 배운 uv로 새 프로젝트 ml-basics를 만들고 numpy와 pandas를 넣어요. uv init 뒤의 --no-package는 노트북만 쓰는 이 프로젝트를 main.py 하나짜리 기본 모양으로 만들어요. uv 0.12부터는 이 옵션 없이 치면 main.py 대신 src 폴더가 생겨요. uv add 한 줄에 패키지 두 개를 띄어 적으면 같이 들어가요. pandas는 안에서 numpy로 숫자를 계산해서, pandas만 적어도 numpy가 따라 들어와요. 오늘은 numpy도 직접 쓰니까 이름을 같이 적었어요. 노트북을 쓰려고 터미널과 Git 11강처럼 ipykernel을 dev로 넣고, VS Code에서 pandas.ipynb를 만든 뒤 커널을 .venv로 골라요. 출력 가운데 줄은 줄였어요. 버전 숫자는 실행한 날에 따라 달라요." + REAL)
 
 # ---------- part 1 ----------
 o = [sec("why")] + head(EB1, "리스트로는 식비 합계 하나에 다섯 줄을 써요", K1)
@@ -410,7 +410,7 @@ CFS[0] = 30
 LOOP = ["food = 0", "for i in range(len(amounts)):", '    if categories[i] == "식비":', "        food = food + amounts[i]", "print(food)"]
 o += cell({"id": "c-w2", "lines": LOOP, "n": 2, "out": ["24200"]}, 96, T2, 1000, sel="c-w2")
 o.append(hl(96, T2, 1000, 1, 3, "mark", 1))
-o.append(tag(1126, ly(T2, 2), "i번째 분류와 i번째 금액을 맞춰 읽어요 (18)", BL, 1, 28))
+o.append(tag(1126, ly(T2, 2), "i번째 분류와 금액을 맞춰 읽어요 (파이썬 프로그래밍 7강)", BL, 1, 28))
 o.append(p(f"position:absolute;left:1126px;top:{ly(T2, 3) + 34:.0f}px;width:700px;font-size:24px;line-height:1.5;color:{GRAY}", "수업 코드의 zip(categories, amounts)도<br>같은 일을 해요. zip은 안 배워서 읽기만 해요.", fade(2)))
 SY = 830
 o.append(label(96, SY - 52, "4파트에서 배울 pandas 한 줄", GRAY, 28, rise(3)))
@@ -418,13 +418,13 @@ o.append(strip(96, SY, 1728, 150, [seg([("spend.groupby(", W_), ('"category"', C
 for k, (c, v) in enumerate([("교통", "3000"), ("문화", "28900"), ("쇼핑", "50500"), ("식비", "24200")]):
     o.append(p(f"position:absolute;left:{1130 + k * 172}px;top:{SY + 30}px;width:160px;height:90px;border-radius:12px;background:#323946;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:#BFC6D4;line-height:1.25;text-align:center",
                f'{e(c)}<br><span style="font-family:{MONO};font-size:28px;color:{"#B8E8BE" if c == "식비" else "#F2F4F8"}">{v}</span>', rise(4)))
-W("why", o, "리스트로 식비만 더하려면 for, if, 번호까지 다섯 줄이 필요해요. 지출 12번을 가게, 분류, 금액 리스트 세 개에 나눠 담았어요. 같은 번호끼리 한 번의 지출이에요. 18의 range(len())로 번호 i를 돌면서 i번째 분류가 식비일 때만 i번째 금액을 더해요. 수업 코드는 zip으로 두 리스트를 짝지어 꺼냈는데, zip은 아직 배우지 않아서 참고로만 봐요. 아래 줄은 4파트에서 배울 pandas 한 줄이에요. 분류 네 개의 합계가 한 번에 나와요. 숫자 묶음은 NumPy, 표는 pandas로 이렇게 짧게 써요." + REAL, ("p1", "왜 필요한가"))
+W("why", o, "리스트로 식비만 더하려면 for, if, 번호까지 다섯 줄이 필요해요. 지출 12번을 가게, 분류, 금액 리스트 세 개에 나눠 담았어요. 같은 번호끼리 한 번의 지출이에요. 파이썬 프로그래밍 7강의 range(len())로 번호 i를 돌면서 i번째 분류가 식비일 때만 i번째 금액을 더해요. 수업 코드는 zip으로 두 리스트를 짝지어 꺼냈는데, zip은 아직 배우지 않아서 참고로만 봐요. 아래 줄은 4파트에서 배울 pandas 한 줄이에요. 분류 네 개의 합계가 한 번에 나와요. 숫자 묶음은 NumPy, 표는 pandas로 이렇게 짧게 써요." + REAL, ("p1", "왜 필요한가"))
 
 o = [sec("big")] + head(EB1, "리스트에서 배열로, 배열에서 표로 가요", K1)
 SX = [96, 556, 1016, 1476]
 YT = 300
 o.append(label(SX[0], YT, "파이썬 리스트", INK, 34, rise(1)))
-o.append(label(SX[0], YT + 50, "13에서 배운 그 리스트", GRAY, 26, rise(1)))
+o.append(label(SX[0], YT + 50, "파이썬 프로그래밍 2강의 그 리스트", GRAY, 26, rise(1)))
 for k, v in enumerate(["3200", "1500", "15000"]):
     o.append(vbox(SX[0], YT + 120 + k * 100, 300, 84, v, GRAY, "#F1F0EC", 34, rise(1) + DELAY(k * 80)))
 o.append(arrow(70, "#C9CED8", WIPE(2), f"position:absolute;left:{SX[0] + 360}px;top:{YT + 250}px"))
@@ -439,18 +439,18 @@ o.append(label(SX[2], YT + 50, "열 이름이 붙은 표", GRAY, 26, rise(3)))
 o.append(df("big-df", SX[2] - 10, YT + 120, ["shop", "amount"], [(SH[i], AM[i]) for i in range(3)], [150, 120], fs=26, rh=64, iw=40, attrs=rise(3)))
 o.append(p(f"position:absolute;left:{SX[2]}px;top:{YT + 420}px;width:340px;font-size:26px;line-height:1.45;color:{K4}", "숫자 열 하나하나는<br>NumPy 배열이에요", fade(3)))
 o.append(arrow(70, "#C9CED8", WIPE(4), f"position:absolute;left:{SX[2] + 360}px;top:{YT + 250}px"))
-o.append(label(SX[3], YT, "머신러닝", GRAY, 34, rise(4)))
-o.append(label(SX[3], YT + 50, "다음 강의", GRAY, 26, rise(4)))
-o.append(p(f"position:absolute;left:{SX[3]}px;top:{YT + 120}px;width:330px;height:284px;border-radius:14px;border:3px dashed #C9CED8;display:flex;align-items:center;justify-content:center;text-align:center;font-size:28px;line-height:1.5;color:{SUB}", "표를 넣으면<br>규칙을 배워서<br>값을 맞히는 모델", rise(4)))
-o.append(caption("32~43의 SQL 표와 같은 모양이라, 고르고 묶는 생각도 같아요.", 900, 5))
-W("big", o, "오늘 쓰는 세 가지는 한 줄로 이어져요. 13의 리스트는 아무 값이나 담는 상자예요. NumPy 배열은 숫자만 담는 대신 곱하기와 합계를 모든 칸에 한 번에 해요. pandas DataFrame은 배열 여러 개에 열 이름을 붙여 옆으로 세운 표예요. 숫자 열 하나하나가 NumPy 배열이라 pandas도 같은 계산을 해요. 머신러닝 수업에서는 이 표를 모델에 넣어요. 표 모양은 32부터 본 SQL 표와 같아서, WHERE로 고르고 GROUP BY로 묶던 생각을 그대로 써요.")
+o.append(label(SX[3], YT, "데이터 정리", GRAY, 34, rise(4)))
+o.append(label(SX[3], YT + 50, "데이터 분석 2강", GRAY, 26, rise(4)))
+o.append(p(f"position:absolute;left:{SX[3]}px;top:{YT + 120}px;width:330px;height:284px;border-radius:14px;border:3px dashed #C9CED8;display:flex;align-items:center;justify-content:center;text-align:center;font-size:28px;line-height:1.5;color:{SUB}", "빈칸을 채우고<br>튀는 값을 찾아서<br>쓸 수 있는 표로", rise(4)))
+o.append(caption("SQL 강의에서 본 표와 같은 모양이라, 고르고 묶는 생각도 같아요.", 900, 5))
+W("big", o, "오늘 쓰는 세 가지는 한 줄로 이어져요. 파이썬 프로그래밍 2강의 리스트는 아무 값이나 담는 상자예요. NumPy 배열은 숫자만 담는 대신 곱하기와 합계를 모든 칸에 한 번에 해요. pandas DataFrame은 배열 여러 개에 열 이름을 붙여 옆으로 세운 표예요. 숫자 열 하나하나가 NumPy 배열이라 pandas도 같은 계산을 해요. 다음 강의에서는 빈칸과 튀는 값이 섞인 승객 표를 정리해요. 표 모양은 Docker와 데이터베이스 4강부터 본 SQL 표와 같아서, WHERE로 고르고 GROUP BY로 묶던 생각을 그대로 써요.")
 
 o = [sec("min")] + head(EB1, "가장 짧은 NumPy: 배열에 2를 곱하기", K1)
 T = 210
 CFS[0] = 34
 MN = ["import numpy as np", "", "print(np.array([3200, 1500, 15000]) * 2)"]
 o += cell({"id": "c-min", "lines": MN, "n": 4, "out": ["[ 6400  3000 30000]"]}, 96, T, 1728, sel="c-min")
-o.append(tag(cx(96, MN[0]) + 40, ly(T, 0), "import 모듈 as 별명 (28). 다들 np로 불러요", GRAY, 1, 28))
+o.append(tag(cx(96, MN[0]) + 40, ly(T, 0), "import 모듈 as 별명 (파이썬 프로그래밍 17강). 다들 np로 불러요", GRAY, 1, 28))
 o.append(underline(2, cx(96, "print("), cx(96, "print(np.array([3200, 1500, 15000])"), ly(T, 2) + LH() / 2 - 4, BL, 5))
 o.append(tag(cx(96, MN[2]) + 40, ly(T, 2), "리스트를 배열로 바꿔요", BL, 2, 28))
 BY = 540
@@ -459,7 +459,7 @@ o.append(p(f"position:absolute;left:836px;top:{BY + 30}px;width:248px;text-align
 o.append(arrow(200, BL, fade(3), f"position:absolute;left:860px;top:{BY + 90}px"))
 o += boxes(["6400", "3000", "30000"], 1124, BY, 220, 150, BL, K1BG, True, 52, 20, attrs=[fly(3, "mn-a"), fly(3, "mn-b", DELAY(120)), fly(3, "mn-c", DELAY(240))])
 o.append(caption("for 없이 칸마다 2를 곱했어요. 출력에는 쉼표가 없어요.", 800, 4))
-W("min", o, "np.array로 리스트를 배열로 바꾸면 곱하기 한 번이 모든 칸에 들어가요. 28에서 배운 import 모듈 as 별명으로 numpy를 np라고 불러요. np는 거의 모든 코드가 쓰는 별명이라 그대로 따라 써요. 3200, 1500, 15000이 6400, 3000, 30000이 됐어요. 배열을 print하면 쉼표 없이 띄어쓰기로 칸을 나눠요. 리스트와 구별하는 표시예요." + REAL)
+W("min", o, "np.array로 리스트를 배열로 바꾸면 곱하기 한 번이 모든 칸에 들어가요. 파이썬 프로그래밍 17강에서 배운 import 모듈 as 별명으로 numpy를 np라고 불러요. np는 거의 모든 코드가 쓰는 별명이라 그대로 따라 써요. 3200, 1500, 15000이 6400, 3000, 30000이 됐어요. 배열을 print하면 쉼표 없이 띄어쓰기로 칸을 나눠요. 리스트와 구별하는 표시예요." + REAL)
 
 # ---------- part 2 ----------
 o = [sec("n-list")] + head(EB2, "리스트 * 2는 이어 붙이고, 배열 * 2는 칸마다 곱해요", K2)
@@ -476,11 +476,11 @@ o.append(lspot_off(3))
 RY = 640
 o.append(label(96, RY - 50, "리스트 * 2", GRAY, 30, rise(1)))
 o += boxes(["3200", "1500", "15000", "3200", "1500", "15000"], 96, RY, 150, 90, GRAY, "#F1F0EC", True, 30, 10, attrs=[rise(1)] * 3 + [rise(1) + DELAY(200)] * 3)
-o.append(tag(96 + 6 * 160 + 10, RY + 45, "개수가 두 배 (13)", GRAY, 1, 28))
+o.append(tag(96 + 6 * 160 + 10, RY + 45, "개수가 두 배 (파이썬 프로그래밍 2강)", GRAY, 1, 28))
 o.append(label(96, RY + 140, "배열 * 2", BL, 30, rise(2)))
 o += boxes(["6400", "3000", "30000"], 96, RY + 190, 150, 90, BL, K1BG, True, 30, 10, attrs=[rise(2)] * 3)
 o.append(tag(96 + 3 * 160 + 10, RY + 235, "개수는 그대로, 값이 두 배", BL, 2, 28))
-W("n-list", o, "같은 * 2인데 리스트는 이어 붙이고 배열은 칸마다 곱해요. 13에서 리스트에 * 2를 하면 같은 리스트를 두 번 이어 붙인다고 배웠어요. 그래서 값이 여섯 개가 돼요. 배열에 * 2를 하면 개수는 세 개 그대로이고 값마다 2를 곱해요. 금액을 한꺼번에 바꿀 때는 배열이 맞아요. 수업 코드 첫 셀의 amounts * 2가 바로 이 리스트 쪽 결과였어요." + REAL, ("p2", "NumPy 배열"))
+W("n-list", o, "같은 * 2인데 리스트는 이어 붙이고 배열은 칸마다 곱해요. 파이썬 프로그래밍 2강에서 리스트에 * 2를 하면 같은 리스트를 두 번 이어 붙인다고 배웠어요. 그래서 값이 여섯 개가 돼요. 배열에 * 2를 하면 개수는 세 개 그대로이고 값마다 2를 곱해요. 금액을 한꺼번에 바꿀 때는 배열이 맞아요. 수업 코드 첫 셀의 amounts * 2가 바로 이 리스트 쪽 결과였어요." + REAL, ("p2", "NumPy 배열"))
 
 o = [sec("n-plus")] + head(EB2, "리스트에 숫자를 더하면 오류, 배열은 칸마다 더해요", K2)
 T = 206
@@ -496,7 +496,7 @@ for k in range(3):
 o.append(arrow(160, GR, fade(3), f"position:absolute;left:{96 + 3 * 240 + 40}px;top:{BY + 50}px"))
 o += boxes(["3700", "2000", "15500"], 1124, BY, 220, 130, GR, GRBG, True, 46, 20, attrs=[fly(4, "np-a"), fly(4, "np-b", DELAY(120)), fly(4, "np-c", DELAY(240))])
 o.append(caption("배열은 +, -, *, /, //를 모두 칸마다 계산해요.", 900, 5))
-W("n-plus", o, "리스트에 숫자를 더하면 TypeError, 배열에 더하면 칸마다 더해져요. 13에서 리스트의 +는 리스트끼리 이어 붙이는 기호라고 했어요. 그래서 리스트와 숫자 500은 이어 붙일 수 없다는 오류가 나요. 배열은 + 500을 모든 칸에 해서 3700, 2000, 15500이 나와요. 빼기, 나누기, 몫 나누기도 같아요. 리스트로 하려면 23의 컴프리헨션을 써야 했던 일이에요." + REAL)
+W("n-plus", o, "리스트에 숫자를 더하면 TypeError, 배열에 더하면 칸마다 더해져요. 파이썬 프로그래밍 2강에서 리스트의 +는 리스트끼리 이어 붙이는 기호라고 했어요. 그래서 리스트와 숫자 500은 이어 붙일 수 없다는 오류가 나요. 배열은 + 500을 모든 칸에 해서 3700, 2000, 15500이 나와요. 빼기, 나누기, 몫 나누기도 같아요. 리스트로 하려면 파이썬 프로그래밍 12강의 컴프리헨션을 써야 했던 일이에요." + REAL)
 
 o = [sec("n-stats")] + head(EB2, "합계, 평균, 최소, 최대를 배열에 바로 물어요", K2)
 T = 200
@@ -511,8 +511,8 @@ o = [re.sub(r'<p( style="[^"]*">합계: 106600</p>)', lambda m: "<p" + COUNT(1) 
 o.append(tag(cx(96, ST[1]) + 40, ly(T2, 1), "round()로 반올림했어요", BL, 2, 28))
 o.append(tag(cx(96, SO[0], True) + 40, oy(T2, 4, 0), "sum(amounts)와 같은 값", GR, 1, 28))
 o.append(tag(cx(96, SO[1], True) + 40, oy(T2, 4, 1), "8883.33…을 반올림", BL, 2, 28))
-o.append(tag(cx(96, SO[3], True) + 40, oy(T2, 4, 3), "13의 min(), max()처럼 물어요", K4, 3, 28))
-W("n-stats", o, "배열 뒤에 점을 찍고 sum, mean, min, max를 부르면 합계, 평균, 최소, 최대가 나와요. 지출 12개를 배열 arr로 만들었어요. 13에서 리스트는 sum(amounts)처럼 함수에 넣었는데, 배열은 arr.sum()처럼 배열에게 물어요. 평균은 8883.33…이라 round로 반올림해서 8883이에요. 수업 코드에서는 평균 줄의 이름표가 합계로 적혀 있어서 평균으로 고쳤어요. 리스트에는 mean이 없어서 오류가 나요. 5파트에서 봐요." + REAL)
+o.append(tag(cx(96, SO[3], True) + 40, oy(T2, 4, 3), "파이썬 프로그래밍 2강의 min(), max()처럼 물어요", K4, 3, 28))
+W("n-stats", o, "배열 뒤에 점을 찍고 sum, mean, min, max를 부르면 합계, 평균, 최소, 최대가 나와요. 지출 12개를 배열 arr로 만들었어요. 파이썬 프로그래밍 2강에서 리스트는 sum(amounts)처럼 함수에 넣었는데, 배열은 arr.sum()처럼 배열에게 물어요. 평균은 8883.33…이라 round로 반올림해서 8883이에요. 수업 코드에서는 평균 줄의 이름표가 합계로 적혀 있어서 평균으로 고쳤어요. 리스트에는 mean이 없어서 오류가 나요. 5파트에서 봐요." + REAL)
 
 o = [sec("n-shape")] + head(EB2, "shape는 칸 수, dtype은 칸에 든 값의 종류예요", K2)
 T = 206
@@ -540,7 +540,7 @@ for k, v in enumerate(AM):
 o.append(label(96, BY - 50, "arr", GRAY, 28, fade(1), True))
 o.append(label(96, BY + 190, ">= 10000 ?", GRAY, 28, fade(2), True))
 o.append(caption("이 True, False 배열을 대괄호에 넣으면 고르기가 돼요.", 780, 3))
-W("n-mask", o, "배열에 >= 10000 같은 비교를 하면 칸마다 True나 False가 담긴 배열이 나와요. 12의 비교 연산이 값 하나에 True, False를 냈다면, 배열은 12칸에 한 번씩 물어요. 15000, 32000, 10900, 18500 네 칸만 True예요. 출력의 True 앞 띄어쓰기는 False와 자리를 맞추려고 넣은 거예요. 다음 장에서 이 배열로 값을 골라요." + REAL)
+W("n-mask", o, "배열에 >= 10000 같은 비교를 하면 칸마다 True나 False가 담긴 배열이 나와요. 파이썬 프로그래밍 1강의 비교 연산이 값 하나에 True, False를 냈다면, 배열은 12칸에 한 번씩 물어요. 15000, 32000, 10900, 18500 네 칸만 True예요. 출력의 True 앞 띄어쓰기는 False와 자리를 맞추려고 넣은 거예요. 다음 장에서 이 배열로 값을 골라요." + REAL)
 
 o = [sec("n-filter")] + head(EB2, "배열[조건]은 True 자리의 값만 남겨요", K2)
 T = 206
@@ -560,8 +560,8 @@ picked = [v for v in AM if v >= 10000]
 for k, v in enumerate(picked):
     o.append(vbox(96 + k * 220, BY + 260, 200, 110, str(v), GR, GRBG, 38, fly(2, src[v], DELAY(k * 120))))
 o.append(tag(96 + 4 * 220 + 20, BY + 315, "False 자리는 빠져요", GR, 3, 30))
-o.append(caption("23의 [a for a in amounts if a >= 10000]와 같은 값이에요.", 920, 3))
-W("n-filter", o, "배열 대괄호 안에 조건을 넣으면 True 자리의 값만 남은 새 배열이 나와요. 안쪽 arr >= 10000이 먼저 True, False 배열이 되고, 바깥 arr가 그 배열로 칸을 골라요. 그래서 네 값만 아래로 내려왔어요. 23의 컴프리헨션에서 뒤에 if를 붙여 고르던 일과 결과가 같아요. 3파트의 pandas 표에서도 똑같이 표[조건]으로 행을 골라요." + REAL)
+o.append(caption("파이썬 프로그래밍 12강의 [a for a in amounts if a >= 10000]와 같은 값이에요.", 920, 3))
+W("n-filter", o, "배열 대괄호 안에 조건을 넣으면 True 자리의 값만 남은 새 배열이 나와요. 안쪽 arr >= 10000이 먼저 True, False 배열이 되고, 바깥 arr가 그 배열로 칸을 골라요. 그래서 네 값만 아래로 내려왔어요. 파이썬 프로그래밍 12강의 컴프리헨션에서 뒤에 if를 붙여 고르던 일과 결과가 같아요. 3파트의 pandas 표에서도 똑같이 표[조건]으로 행을 골라요." + REAL)
 
 # ---------- part 3 ----------
 o = [sec("d-make")] + head(EB3, "딕셔너리로 DataFrame을 만들면 키가 열 이름이 돼요", K3)
@@ -575,8 +575,8 @@ o.append(box(2, dfx(TX0, 50, SW, 0), TY0 - 2, sum(SW) + 24, RH + 2, K3, 4, 8))
 o.append(tag(96 + 87 + 20, cbot(T, 9) + 50, "키 → 열 이름, 값 리스트 → 그 열의 12칸", K3, 2, 28, lead=False))
 o.append(box(3, TX0 - 6, dfy(TY0, RH, 0), 64, 12 * RH, OR, 4, 8))
 o.append(tag(96 + 87 + 20, cbot(T, 9) + 110, "왼쪽 0~11은 pandas가 붙인 행 번호(index)", OR, 3, 28, lead=False))
-o.append(tag(cx(96, "spend") + 30, ly(T, 8), "마지막 줄 이름은 표로 보여 줘요 (10)", GRAY, 4, 26))
-W("d-make", o, "pd.DataFrame에 딕셔너리를 넣으면 키가 열 이름, 값 리스트가 그 열의 칸이 돼요. 15에서 배운 딕셔너리 모양 그대로예요. day, shop, category, amount 네 키가 위쪽 머리글이 됐어요. 리스트 길이가 모두 12라서 행도 12개예요. 길이가 다르면 오류가 나요. 왼쪽 0부터 11은 pandas가 붙인 행 번호이고 index라고 불러요. 셀 마지막 줄에 spend만 적으면 VS Code가 표로 그려 줘요. 수업 코드는 shops와 categories를 두 번 적었는데 한 번만 적어도 돼요." + REAL, ("p3", "pandas 표 고르기"))
+o.append(tag(cx(96, "spend") + 30, ly(T, 8), "마지막 줄 이름은 표로 보여 줘요 (터미널과 Git 11강)", GRAY, 4, 26))
+W("d-make", o, "pd.DataFrame에 딕셔너리를 넣으면 키가 열 이름, 값 리스트가 그 열의 칸이 돼요. 파이썬 프로그래밍 4강에서 배운 딕셔너리 모양 그대로예요. day, shop, category, amount 네 키가 위쪽 머리글이 됐어요. 리스트 길이가 모두 12라서 행도 12개예요. 길이가 다르면 오류가 나요. 왼쪽 0부터 11은 pandas가 붙인 행 번호이고 index라고 불러요. 셀 마지막 줄에 spend만 적으면 VS Code가 표로 그려 줘요. 수업 코드는 shops와 categories를 두 번 적었는데 한 번만 적어도 돼요." + REAL, ("p3", "pandas 표 고르기"))
 
 o = [sec("d-look")] + head(EB3, "shape로 크기를, head로 앞 몇 줄만 봐요", K3)
 T = 210
@@ -589,8 +589,8 @@ o.append(df("dl-df", 96 + 85, cbot(T2, 1) + 16, ["day", "shop", "category", "amo
 o.append(tag(cx(96, "spend.head(3)") + 40, ly(T2, 0), "괄호를 비우면 다섯 줄", GRAY, 2, 28))
 o.append(p(f"position:absolute;left:1100px;top:226px;width:724px;font-size:30px;font-weight:700;color:{K3}", "수업 코드의 주석", fade(3)))
 o.append(strip(1100, 290, 724, 300, [seg([("# spend.shape", "#9AA1AE")], 34), seg([("# spend.head(5)", "#9AA1AE")], 34), seg([("# spend.info()", "#9AA1AE")], 34)], fade(3), 48))
-o.append(p(f"position:absolute;left:1100px;top:620px;width:724px;font-size:28px;line-height:1.55;color:{SUB}", "#를 지우고 한 줄씩 실행해 봐요.<br>info()는 열마다 이름, 빈칸 수, 타입을 보여 줘요.", fade(3)))
-W("d-look", o, "표를 받으면 shape로 크기부터, head로 앞 몇 줄부터 봐요. shape는 괄호 없이 적고 (행, 열)이 나와요. 2파트 배열의 shape와 같은 이름이에요. head(3)는 위에서 세 줄만 보여 줘요. 데이터가 수천 줄이어도 앞만 보고 모양을 알 수 있어요. 수업 코드에 주석으로 남긴 info()는 열마다 타입을 줄글로 알려 줘요. 직접 지워 가며 실행해 봐요." + REAL)
+o.append(p(f"position:absolute;left:1100px;top:620px;width:724px;font-size:28px;line-height:1.55;color:{SUB}", "#를 지우고 한 줄씩 실행해 봐요.<br>info()는 열마다 이름, 빈칸이 아닌 칸 수,<br>타입을 보여 줘요.", fade(3)))
+W("d-look", o, "표를 받으면 shape로 크기부터, head로 앞 몇 줄부터 봐요. shape는 괄호 없이 적고 (행, 열)이 나와요. 2파트 배열의 shape와 같은 이름이에요. head(3)는 위에서 세 줄만 보여 줘요. 데이터가 수천 줄이어도 앞만 보고 모양을 알 수 있어요. 수업 코드에 주석으로 남긴 info()는 열마다 빈칸이 아닌 칸 수(Non-Null Count)와 타입을 알려 줘요. 이 표는 네 열 모두 12 non-null이에요. 12행이 다 차 있고 빈칸은 없다는 뜻이에요. 직접 지워 가며 실행해 봐요." + REAL)
 
 o = [sec("d-col")] + head(EB3, "열 이름 하나를 대괄호에 넣으면 그 열만 나와요", K3)
 T = 200
@@ -606,7 +606,7 @@ CFS[0] = 22
 o += cell({"id": "c-dc2", "lines": ['print("합계:", spend["amount"].sum())', 'print("평균:", round(spend["amount"].mean(), 2))'], "n": 18, "out": ["합계: 106600", "평균: 8883.33"]}, 950, T2, 874)
 o.append(tag(950 + 105, cbot(T2, 2) + 150, "2파트 배열과 같은 sum, mean", BL, 3, 28, lead=False))
 o.append(tag(950 + 105, cbot(T2, 2) + 200, "round(값, 2)는 소수 둘째 자리까지", GRAY, 3, 26, lead=False))
-W("d-col", o, "spend 뒤 대괄호에 열 이름을 넣으면 그 열 하나만 꺼내요. 15에서 딕셔너리[키]로 값을 꺼내던 모양과 같아요. 나온 것은 왼쪽 행 번호와 오른쪽 값이 짝지어진 한 줄짜리이고, pandas는 이것을 Series라고 불러요. 맨 아래 Name과 dtype은 열 이름과 타입이에요. 열 안의 값은 NumPy 배열이라 sum과 mean을 그대로 써요. 평균은 round의 두 번째 칸에 2를 넣어 소수 둘째 자리까지 남겼어요. 수업 코드는 여기서도 평균 줄에 합계라고 적혀 있어서 고쳤어요." + REAL)
+W("d-col", o, "spend 뒤 대괄호에 열 이름을 넣으면 그 열 하나만 꺼내요. 파이썬 프로그래밍 4강에서 딕셔너리[키]로 값을 꺼내던 모양과 같아요. 나온 것은 왼쪽 행 번호와 오른쪽 값이 짝지어진 한 줄짜리이고, pandas는 이것을 Series라고 불러요. 맨 아래 Name과 dtype은 열 이름과 타입이에요. 열 안의 값은 NumPy 배열이라 sum과 mean을 그대로 써요. 평균은 round의 두 번째 칸에 2를 넣어 소수 둘째 자리까지 남겼어요. 수업 코드는 여기서도 평균 줄에 합계라고 적혀 있어서 고쳤어요." + REAL)
 
 o = [sec("d-cols")] + head(EB3, "열 여러 개는 이름 리스트를 넣어서 대괄호가 두 겹이에요", K3)
 T = 200
@@ -617,10 +617,10 @@ FS, X0 = 40, 1080 + 48
 cw = FS * 0.6
 o.append(strip(1080, 260, 744, 150, [seg([("spend", W_), ("[", "#F2C46D"), ('["shop", "amount"]', CF), ("]", "#F2C46D")], FS)], "", 48))
 o.append(label(1080, 440, "바깥 [ ] : 열 고르기", OR, 30, fade(2)))
-o.append(label(1080, 500, "안쪽 [ ] : 열 이름 리스트 (13)", TEAL, 30, fade(2)))
+o.append(label(1080, 500, "안쪽 [ ] : 열 이름 리스트 (파이썬 프로그래밍 2강)", TEAL, 30, fade(2)))
 o.append(p(f"position:absolute;left:1080px;top:600px;width:744px;font-size:28px;line-height:1.6;color:{SUB}", f'한 겹 <span style="font-family:{MONO};font-weight:700;color:{INK}">spend["shop"]</span>은 Series,<br>두 겹 <span style="font-family:{MONO};font-weight:700;color:{INK}">spend[["shop"]]</span>은 열 하나짜리 표예요.', fade(3)))
 o.append(p(f"position:absolute;left:1080px;top:760px;width:744px;font-size:28px;line-height:1.6;color:{RED}", "한 겹에 이름 두 개를 적으면 KeyError가 나요. 5파트에서 봐요.", fade(4)))
-W("d-cols", o, "열을 여러 개 고르려면 열 이름 리스트를 대괄호에 넣어요. 안쪽 대괄호는 13의 리스트이고, 바깥 대괄호는 앞 장의 열 고르기예요. 그래서 대괄호가 두 겹이 돼요. 결과는 고른 열만 남은 표예요. 열 이름 하나라도 리스트로 넣으면 Series가 아니라 열 하나짜리 표가 나와요. 한 겹 안에 이름 두 개를 쉼표로 적으면 KeyError가 나요." + REAL)
+W("d-cols", o, "열을 여러 개 고르려면 열 이름 리스트를 대괄호에 넣어요. 안쪽 대괄호는 파이썬 프로그래밍 2강의 리스트이고, 바깥 대괄호는 앞 장의 열 고르기예요. 그래서 대괄호가 두 겹이 돼요. 결과는 고른 열만 남은 표예요. 열 이름 하나라도 리스트로 넣으면 Series가 아니라 열 하나짜리 표가 나와요. 한 겹 안에 이름 두 개를 쉼표로 적으면 KeyError가 나요." + REAL)
 
 o = [sec("d-cond")] + head(EB3, "열에 비교를 하면 행마다 True, False가 나와요", K3)
 T = 200
@@ -658,7 +658,7 @@ o += cell({"id": "c-df2", "lines": [FL2], "n": 22}, 96, T2, 1728, sel="c-df2")
 o.append(df("df2-df", 96 + 85, cbot(T2, 1) + 12, ["day", "shop", "category", "amount"], [SPEND_ROWS[i] for i in (2, 4, 6, 10)], DW, fs=28, rh=54, idx=[2, 4, 6, 10], iw=60, attrs=rise(2)))
 o.append(box(3, 96 + 85 - 6, cbot(T2, 1) + 12 + 54, 72, 4 * 54 + 4, OR, 4, 8))
 o.append(tag(96 + 85 + sum(DW) + 120, cbot(T2, 1) + 12 + 54 * 2.5, "행 번호는 원래 번호 그대로예요", OR, 3, 28))
-W("d-filter", o, "표 대괄호 안에 True, False Series를 넣으면 True인 행만 남은 표가 나와요. 2파트 배열[조건]과 같은 모양이에요. 안쪽 비교가 먼저 행마다 True, False가 되고, 바깥 spend가 그 행만 골라요. 문화는 세 줄, 1만 원 이상은 네 줄이에요. 왼쪽 행 번호는 새로 매기지 않고 원래 번호를 그대로 들고 와요. 36의 WHERE와 같은 일이에요." + REAL)
+W("d-filter", o, "표 대괄호 안에 True, False Series를 넣으면 True인 행만 남은 표가 나와요. 2파트 배열[조건]과 같은 모양이에요. 안쪽 비교가 먼저 행마다 True, False가 되고, 바깥 spend가 그 행만 골라요. 문화는 세 줄, 1만 원 이상은 네 줄이에요. 왼쪽 행 번호는 새로 매기지 않고 원래 번호를 그대로 들고 와요. SQL 1강의 WHERE와 같은 일이에요." + REAL)
 
 o = [sec("d-and")] + head(EB3, "조건 두 개는 &로 잇고, 조건마다 괄호로 감싸요", K3)
 T = 200
@@ -686,7 +686,7 @@ for i in range(12):
 o.append(box(4, 96 + LBW + 3 * 122 - 6, GY + 192 - 30, 122, 60, GR, 4, 10))
 o.append(box(4, 96 + LBW + 11 * 122 - 6, GY + 192 - 30, 122, 60, GR, 4, 10))
 o.append(caption("and를 쓰거나 괄호를 빼면 오류가 나요. 5파트에서 봐요.", 900, 5))
-W("d-and", o, "조건이 두 개면 &로 잇고, 조건마다 괄호로 감싸요. 식비이면서 5000원 이상인 행을 골라요. 12의 and는 값 하나끼리만 비교해서 Series에는 쓸 수 없어요. 그래서 pandas는 행마다 둘 다 True인지 보는 &를 써요. 아래 그림처럼 같은 번호끼리 짝지어 둘 다 True인 3번, 11번만 남았어요. 괄호를 빼면 &가 먼저 계산돼서 오류가 나요. 또는은 |를 써요." + REAL)
+W("d-and", o, "조건이 두 개면 &로 잇고, 조건마다 괄호로 감싸요. 식비이면서 5000원 이상인 행을 골라요. 파이썬 프로그래밍 1강의 and는 값 하나끼리만 비교해서 Series에는 쓸 수 없어요. 그래서 pandas는 행마다 둘 다 True인지 보는 &를 써요. 아래 그림처럼 같은 번호끼리 짝지어 둘 다 True인 3번, 11번만 남았어요. 괄호를 빼면 &가 먼저 계산돼서 오류가 나요. 또는은 |를 써요." + REAL)
 
 o = [sec("d-sort")] + head(EB3, "sort_values로 금액이 큰 순서로 세워요", K3)
 SO_ = 'spend.sort_values(by="amount", ascending=False).head(3)'
@@ -702,9 +702,9 @@ for k, (sg, t, col, lc) in enumerate([('by="amount"', "기준 열", CF, LF), ("a
     pre += sg + (", " if k == 0 else ")")
 DT = cbot(T, 1) + 100
 o.append(df("ds-df", 96 + 85, DT, ["day", "shop", "category", "amount"], [SPEND_ROWS[i] for i in (4, 10, 2)], [100, 260, 200, 200], fs=40, rh=92, idx=[4, 10, 2], iw=80, attrs=rise(4)))
-o.append(p(f"position:absolute;left:1120px;top:{DT + 130}px;width:700px;font-size:30px;line-height:1.6;color:{SUB}", "22의 sorted(..., reverse=True)처럼<br>ascending=False가 큰 것부터 세워요.", fade(2)))
+o.append(p(f"position:absolute;left:1120px;top:{DT + 130}px;width:700px;font-size:30px;line-height:1.6;color:{SUB}", "파이썬 프로그래밍 11강의 sorted(..., reverse=True)처럼<br>ascending=False가 큰 것부터 세워요.", fade(2)))
 o.append(p(f"position:absolute;left:1120px;top:{DT + 270}px;width:700px;font-size:30px;font-weight:700;line-height:1.6;color:{GRAY}", "행 번호도 행을 따라 4, 10, 2 순서가 됐어요.", fade(4)))
-W("d-sort", o, "sort_values의 by에 기준 열을 적으면 그 열 순서로 행을 세워요. ascending은 오름차순이라는 뜻이고, False를 넣으면 큰 것부터예요. 22에서 sorted에 reverse=True를 넣던 것과 같은 생각이에요. 뒤에 head(3)를 이어 붙여서 위에서 세 줄만 봤어요. 점으로 이어 쓰면 왼쪽부터 차례로 실행돼요. 행 번호가 행을 따라 움직여서 4, 10, 2 순서가 됐어요. 36의 ORDER BY amount DESC LIMIT 3과 같아요." + REAL)
+W("d-sort", o, "sort_values의 by에 기준 열을 적으면 그 열 순서로 행을 세워요. ascending은 오름차순이라는 뜻이고, False를 넣으면 큰 것부터예요. 파이썬 프로그래밍 11강에서 sorted에 reverse=True를 넣던 것과 같은 생각이에요. 뒤에 head(3)를 이어 붙여서 위에서 세 줄만 봤어요. 점으로 이어 쓰면 왼쪽부터 차례로 실행돼요. 행 번호가 행을 따라 움직여서 4, 10, 2 순서가 됐어요. SQL 1강의 ORDER BY amount DESC LIMIT 3과 같아요." + REAL)
 
 # ---------- part 4 ----------
 o = [sec("a-div")] + head(EB4, "/는 소수까지, //는 몫만 남겨요", K4)
@@ -717,9 +717,9 @@ o += cell({"id": "c-dv2", "lines": ['spend["amount"] // 100'], "n": 26, "out": D
 o.append(tint(1, cx(96, "Name: amount, dtype: ", True) - 3, oy(T, 1, 12) - 20, tw("float64") + 6, 40, GRAY))
 o.append(tint(2, cx(1004, "Name: amount, dtype: ", True) - 3, oy(T, 1, 12) - 20, tw("int64") + 6, 40, K4))
 o.append(tag(cx(96, "11     70.0", True) + 50, oy(T, 1, 1), "32.0처럼 소수점이 붙어요", GRAY, 1, 26))
-o.append(tag(cx(1004, "11     70", True) + 50, oy(T, 1, 1), "정수 몫 (12)", K4, 2, 26))
+o.append(tag(cx(1004, "11     70", True) + 50, oy(T, 1, 1), "정수 몫 (파이썬 프로그래밍 1강)", K4, 2, 26))
 o.append(caption("포인트는 정수라서 //로 100원마다 1점을 매겨요.", 950, 3))
-W("a-div", o, "100원마다 1포인트를 주려고 금액을 100으로 나눠요. 12에서 배운 것처럼 /는 소수까지 계산해서 32.0처럼 점이 붙고 타입이 float64가 돼요. //는 몫만 남겨서 32이고 타입은 정수 int64예요. 3250원이었다면 /는 32.5, //는 32라서 차이가 더 잘 보여요. 포인트는 정수여야 하니 //를 써요. 열 전체에 나누기 한 번이 들어가는 건 2파트 배열과 같아요." + REAL, ("p4", "열 더하고 묶기"))
+W("a-div", o, "100원마다 1포인트를 주려고 금액을 100으로 나눠요. 파이썬 프로그래밍 1강에서 배운 것처럼 /는 소수까지 계산해서 32.0처럼 점이 붙고 타입이 float64가 돼요. //는 몫만 남겨서 32이고 타입은 정수 int64예요. 3250원이었다면 /는 32.5, //는 32라서 차이가 더 잘 보여요. 포인트는 정수여야 하니 //를 써요. 열 전체에 나누기 한 번이 들어가는 건 2파트 배열과 같아요." + REAL, ("p4", "열 더하고 묶기"))
 
 o = [sec("a-col")] + head(EB4, "없는 열 이름에 값을 넣으면 새 열이 생겨요", K4)
 T = 200
@@ -728,7 +728,7 @@ AC = ['spend["point"] = spend["amount"] // 100', 'print(spend["point"].sum())', 
 o += cell({"id": "c-ac", "lines": AC, "n": 27, "out": ["1066"]}, 96, T, 1728, sel="c-ac")
 o = [re.sub(r'<p( style="[^"]*">1066</p>)', lambda m: "<p" + COUNT(2) + m.group(1), x) for x in o]
 o.append(hl(96, T, 1728, 0, 1, "mark", 1))
-o.append(tag(cx(96, AC[0]) + 40, ly(T, 0), "15의 딕셔너리[새 키] = 값과 같은 모양", BL, 1, 28))
+o.append(tag(cx(96, AC[0]) + 40, ly(T, 0), "파이썬 프로그래밍 4강의 딕셔너리[새 키] = 값과 같은 모양", BL, 1, 28))
 o.append(tag(cx(96, "1066", True) + 40, oy(T, 3, 0), "포인트 합계", GR, 2, 28))
 AW = [100, 210, 180, 170, 150]
 TY = oy(T, 3, 0) + 50
@@ -737,7 +737,7 @@ o.append(df("ac-df", 96 + 85, TY, ["day", "shop", "category", "amount", "point"]
 o.append(box(3, dfx(96 + 85, 60, AW, 4) - 4, TY - 2, AW[4] + 20, 4 * 68 + 6, K4, 4, 10))
 o.append(tag(dfx(96 + 85, 60, AW, 5) + 70, TY + 68 * 2.5, "맨 오른쪽에 point 열이 붙었어요", K4, 3, 28))
 o.append(caption("이미 있는 열 이름에 넣으면 새로 만들지 않고 덮어써요.", 840, 4))
-W("a-col", o, "spend[\"point\"]처럼 아직 없는 열 이름에 값을 넣으면 맨 오른쪽에 새 열이 생겨요. 15에서 딕셔너리[새 키] = 값으로 키를 더하던 모양과 같아요. 오른쪽 금액 // 100이 열 전체에 계산돼서 행마다 포인트가 들어가요. 새 열도 다른 열처럼 sum으로 합계를 내요. 이번 달 포인트는 1066점이에요. 이미 있는 이름에 넣으면 새로 만들지 않고 덮어써요." + REAL)
+W("a-col", o, "spend[\"point\"]처럼 아직 없는 열 이름에 값을 넣으면 맨 오른쪽에 새 열이 생겨요. 파이썬 프로그래밍 4강에서 딕셔너리[새 키] = 값으로 키를 더하던 모양과 같아요. 오른쪽 금액 // 100이 열 전체에 계산돼서 행마다 포인트가 들어가요. 새 열도 다른 열처럼 sum으로 합계를 내요. 이번 달 포인트는 1066점이에요. 이미 있는 이름에 넣으면 새로 만들지 않고 덮어써요." + REAL)
 
 o = [sec("a-loc")] + head(EB4, "loc[행 번호, 열 이름]으로 칸 하나를 고쳐요", K4)
 T = 200
@@ -785,8 +785,8 @@ for k, (c, vals) in enumerate(groups):
     o.append(f'<div data-build-in="rise order 1"{DELAY(k * 90)} style="position:absolute;left:{x}px;top:{GBY}px;width:262px;height:300px;border-radius:16px;border:3px solid {col};background:{bg};display:flex;flex-direction:column;padding:14px 16px;gap:12px">'
              + p(f"font-size:28px;font-weight:700;color:{col}", e(c)) + f'<div style="display:flex;flex-direction:row;flex-wrap:wrap;gap:8px">{chips_}</div></div>')
     o.append(p(f"position:absolute;left:{x}px;top:{GBY + 236}px;width:262px;text-align:center;font-family:{MONO};font-size:34px;font-weight:700;color:{col}", f"{sum(vals)}", fade(3)))
-o.append(caption("39의 GROUP BY category와 SUM(amount)를 한 줄로 쓴 거예요.", 900, 5))
-W("a-group", o, "groupby에 열 이름을 넣으면 그 열 값이 같은 행끼리 바구니에 담아요. 39에서 GROUP BY로 묶던 것과 같아요. 바구니마다 amount 열을 고르고 sum으로 더하면 분류마다 합계가 하나씩 나와요. 그림의 문화 바구니에는 앞 장에서 고친 14000이 들어 있어서 27900이에요. groupby 결과는 분류 이름 순서라서, 마지막에 sort_values로 큰 순서로 세웠어요. 쇼핑에 가장 많이 썼어요." + REAL)
+o.append(caption("SQL 4강의 GROUP BY category와 SUM(amount)를 한 줄로 쓴 거예요.", 900, 5))
+W("a-group", o, "groupby에 열 이름을 넣으면 그 열 값이 같은 행끼리 바구니에 담아요. SQL 4강에서 GROUP BY로 묶던 것과 같아요. 바구니마다 amount 열을 고르고 sum으로 더하면 분류마다 합계가 하나씩 나와요. 그림의 문화 바구니에는 앞 장에서 고친 14000이 들어 있어서 27900이에요. groupby 결과는 분류 이름 순서라서, 마지막에 sort_values로 큰 순서로 세웠어요. 쇼핑에 가장 많이 썼어요." + REAL)
 
 o = [sec("a-count")] + head(EB4, "value_counts는 값마다 몇 번 나왔는지 세요", K4)
 T = 200
@@ -803,7 +803,7 @@ for k, (c, n) in enumerate([("식비", 5), ("문화", 3), ("교통", 2), ("쇼�
     o.append(p(f"position:absolute;left:{BX0 + 100 + n * 100 + 16}px;top:{y}px;font-family:{MONO};font-size:32px;font-weight:700;line-height:70px;color:{col}", str(n), fade(1)))
 o.append(fix(96, 760, ".value_counts().sort_values(ascending=False)", ".value_counts()", 2, 30))
 o.append(caption("이미 많은 순서로 나와서 sort_values를 붙이지 않아도 돼요.", 900, 3))
-W("a-count", o, "value_counts는 열 안의 값마다 몇 번 나왔는지 세요. 15에서 딕셔너리에 하나씩 더해 가며 세던 일을 한 줄로 해요. 식비가 다섯 번으로 가장 많아요. 결과는 처음부터 많은 순서로 세워져 나와요. 수업 코드는 뒤에 sort_values(ascending=False)를 붙였는데 결과가 같아서 빼도 돼요. 횟수가 같은 교통과 쇼핑은 순서가 바뀔 수 있어요. 39의 COUNT(*)와 GROUP BY로 세던 것과 같아요." + REAL)
+W("a-count", o, "value_counts는 열 안의 값마다 몇 번 나왔는지 세요. 파이썬 프로그래밍 4강에서 딕셔너리에 하나씩 더해 가며 세던 일을 한 줄로 해요. 식비가 다섯 번으로 가장 많아요. 결과는 처음부터 많은 순서로 세워져 나와요. 수업 코드는 뒤에 sort_values(ascending=False)를 붙였는데 결과가 같아서 빼도 돼요. 횟수가 같은 교통과 쇼핑은 순서가 바뀔 수 있어요. SQL 4강의 COUNT(*)와 GROUP BY로 세던 것과 같아요." + REAL)
 
 # ---------- part 5 ----------
 o = [sec("c-cmp")] + head(EB5, "리스트, 배열, 표에서 같은 일을 이렇게 써요", K5)
@@ -812,21 +812,21 @@ CMP = [("모두 2배", "[a * 2 for a in amounts]", "arr * 2", 'spend["amount"] *
        ("평균", "sum(amounts) / len(amounts)", "arr.mean()", 'spend["amount"].mean()'),
        ("1만 원 이상", "[a for a in amounts if a >= 10000]", "arr[arr >= 10000]", 'spend[spend["amount"] >= 10000]'),
        ("큰 순서", "sorted(amounts, reverse=True)", "", 'spend.sort_values(by="amount", ascending=False)')]
-o += plain_rows(96, 220, 1728, CMP, [170, 500, 290, 708], 1, 116, ("할 일", "리스트 (13, 22, 23)", "NumPy 배열", "pandas DataFrame"), 24, (1, 2, 3))
-o.append(caption("배열과 표는 for 없이 열 전체에 한 번에 해요. 리스트 쪽이 가장 길어요.", 900, 7))
-W("c-cmp", o, "같은 일을 리스트, 배열, 표로 나란히 적었어요. 리스트는 13의 sum, 22의 sorted, 23의 컴프리헨션으로 했어요. 배열은 for 없이 연산과 점 메서드로 해요. 표는 열 이름을 대괄호로 꺼낸 뒤 배열처럼 쓰고, 고르기와 정렬은 행 전체를 같이 움직여요. 배열은 정렬도 되지만 오늘은 다루지 않았어요. 데이터가 표 모양이면 pandas가 가장 짧아요.")
+o += plain_rows(96, 220, 1728, CMP, [170, 500, 290, 708], 1, 116, ("할 일", "리스트 (파이썬 2·11·12강)", "NumPy 배열", "pandas DataFrame"), 24, (1, 2, 3))
+o.append(caption("배열과 표는 for 없이 열 전체를 한 번에 계산해요.", 900, 7))
+W("c-cmp", o, "같은 일을 리스트, 배열, 표로 나란히 적었어요. 리스트는 파이썬 프로그래밍 2강의 sum, 11강의 sorted, 12강의 컴프리헨션으로 했어요. 배열은 for 없이 연산과 점 메서드로 해요. 표는 열 이름을 대괄호로 꺼낸 뒤 배열처럼 쓰고, 고르기와 정렬은 행 전체를 같이 움직여요. 배열은 정렬도 되지만 오늘은 다루지 않았어요. 행 전체가 같이 움직여야 하는 표 데이터라면 pandas를 써요.")
 
 o = [sec("c-sql")] + head(EB5, "pandas 한 줄과 SQL 한 문장을 맞춰 봐요", K5)
-SQ = [('spend[["shop", "amount"]]', "SELECT shop, amount FROM spend;", "36"),
-      ('spend[spend["amount"] >= 10000]', "SELECT * FROM spend WHERE amount >= 10000;", "36"),
-      ("(조건1) & (조건2)", "WHERE 조건1 AND 조건2", "38"),
-      ('.sort_values(by="amount", ascending=False).head(3)', "ORDER BY amount DESC LIMIT 3", "36"),
-      ('.groupby("category")["amount"].sum()', "SELECT category, SUM(amount) ... GROUP BY category", "39"),
-      ('["category"].value_counts()', "SELECT category, COUNT(*) ... GROUP BY category", "39"),
-      ('spend.loc[2, "amount"] = 14000', "UPDATE spend SET amount = 14000 WHERE id = 2;", "36")]
-o += plain_rows(96, 210, 1728, SQ, [770, 780, 98], 1, 84, ("pandas", "SQL (psql)", "챕터"), 24, (0, 1))
-o.append(caption("SQL은 데이터베이스에 묻고, pandas는 노트북 안의 표에 바로 물어요.", 900, 8))
-W("c-sql", o, "32부터 배운 SQL과 오늘의 pandas는 같은 일을 다른 말로 해요. 열 고르기는 SELECT, 표[조건]은 WHERE, &는 AND예요. sort_values와 head는 ORDER BY와 LIMIT, groupby와 sum은 GROUP BY와 SUM, value_counts는 GROUP BY와 COUNT예요. loc로 칸 고치기는 UPDATE예요. 차이는 데이터가 있는 곳이에요. SQL은 서버의 데이터베이스에 묻고, pandas는 파이썬 메모리에 올린 표를 바로 다뤄요. 44의 psycopg로 꺼낸 결과도 pandas 표로 옮길 수 있어요.")
+SQ = [('spend[["shop", "amount"]]', "SELECT shop, amount FROM spend;", "1강"),
+      ('spend[spend["amount"] >= 10000]', "SELECT * FROM spend WHERE amount >= 10000;", "1강"),
+      ("(조건1) & (조건2)", "WHERE 조건1 AND 조건2", "3강"),
+      ('.sort_values(by="amount", ascending=False).head(3)', "ORDER BY amount DESC LIMIT 3", "1강"),
+      ('.groupby("category")["amount"].sum()', "SELECT category, SUM(amount) ... GROUP BY category", "4강"),
+      ('["category"].value_counts()', "SELECT category, COUNT(*) ... GROUP BY category", "4강"),
+      ('spend.loc[2, "amount"] = 14000', "UPDATE spend SET amount = 14000 WHERE id = 3;", "1강")]
+o += plain_rows(96, 210, 1728, SQ, [770, 780, 98], 1, 84, ("pandas", "SQL (psql)", "SQL"), 24, (0, 1))
+o.append(caption("행 번호 2는 세 번째 행이에요. id가 1부터면 WHERE id = 3이 같은 행이에요.", 900, 8))
+W("c-sql", o, "Docker와 데이터베이스 4강부터 배운 SQL과 오늘의 pandas는 같은 일을 다른 말로 해요. 열 고르기는 SELECT, 표[조건]은 WHERE, &는 AND예요. sort_values와 head는 ORDER BY와 LIMIT, groupby와 sum은 GROUP BY와 SUM, value_counts는 GROUP BY와 COUNT예요. loc로 칸 고치기는 UPDATE예요. pandas의 행 번호는 0부터라서 2가 세 번째 행이고, id 열이 1부터인 SQL 표에서는 같은 행이 id 3이에요. 차이는 데이터가 있는 곳이에요. SQL은 서버의 데이터베이스에 묻고, pandas는 파이썬 메모리에 올린 표를 바로 다뤄요. SQL 9강의 psycopg로 꺼낸 결과도 pandas 표로 옮길 수 있어요.")
 
 o = [sec("e-and")] + head(EB5, "and를 쓰거나 괄호를 빼면 오류가 나요", K5)
 T = 200
@@ -841,7 +841,8 @@ o += cell({"id": "c-ea2", "lines": [E2], "n": 34, "out": ["TypeError: Cannot per
 o.append(tint(2, cx(96, 'spend[spend["category"] == "식비" ') - 4, ly(T2, 0) - LH() / 2, tw("&") + 8, LH(), RED))
 o.append(reading(96 + 105, oy(T2, 1, 0) + 36, '&가 ==보다 먼저 묶여서 "식비" & spend["amount"]부터 계산해요.', RED, 2, 28))
 o.append(fix(96, 720, "조건1 and 조건2", "(조건1) & (조건2)", 3, 34))
-W("e-and", o, "조건 두 개를 and로 잇거나 괄호 없이 &로 이으면 오류가 나요. and는 왼쪽이 True인지 하나로 정해야 하는데, Series에는 True와 False가 12개라 정할 수 없다는 ValueError예요. 괄호를 빼면 파이썬은 &를 ==보다 먼저 계산해요. 그래서 \"식비\" & spend[\"amount\"]라는 엉뚱한 계산을 하다가 TypeError가 나요. 조건마다 괄호로 감싸고 &로 이어요. 괄호를 빠뜨리기 쉬운 곳이라 오류 메시지를 같이 기억해 둬요." + REAL)
+o.append(caption("두 조건이 모두 숫자 비교면 괄호를 뺐을 때도 위쪽 ValueError가 나요.", 860, 4))
+W("e-and", o, "조건 두 개를 and로 잇거나 괄호 없이 &로 이으면 오류가 나요. and는 왼쪽이 True인지 하나로 정해야 하는데, Series에는 True와 False가 12개라 정할 수 없다는 ValueError예요. 괄호를 빼면 파이썬은 &를 ==보다 먼저 계산해요. 그래서 \"식비\" & spend[\"amount\"]라는 엉뚱한 계산을 하다가 TypeError가 나요. 5000원 이상이면서 10000원 미만처럼 두 조건이 다 숫자 비교면 괄호를 뺐을 때도 위와 같은 ValueError가 나와요. 조건마다 괄호로 감싸고 &로 이어요. 괄호를 빠뜨리기 쉬운 곳이라 오류 메시지를 같이 기억해 둬요." + REAL)
 
 o = [sec("e-key")] + head(EB5, "열 이름이 틀리거나 대괄호가 한 겹이면 KeyError", K5)
 T = 200
@@ -855,7 +856,7 @@ o.append(reading(96, 530, "오른쪽: 이름 두 개를 한 열 이름으로 찾
 o.append(fix(96, 650, 'spend["amout"]', 'spend["amount"]', 3, 34))
 o.append(fix(96, 770, 'spend["shop", "amount"]', 'spend[["shop", "amount"]]', 4, 34))
 o.append(caption("열 이름이 헷갈리면 spend.head()로 머리글부터 봐요.", 900, 5))
-W("e-key", o, "없는 열 이름을 찾으면 KeyError가 나요. 15에서 딕셔너리에 없는 키를 찾을 때와 같은 오류예요. 왼쪽은 amount를 amout으로 잘못 적었어요. 오른쪽은 대괄호를 한 겹만 써서, pandas가 shop과 amount 둘을 묶은 이름 하나를 찾았어요. 열 두 개를 고르려면 3파트처럼 이름 리스트를 넣어 대괄호를 두 겹으로 써요. 머리글은 spend.head()로 확인해요." + REAL)
+W("e-key", o, "없는 열 이름을 찾으면 KeyError가 나요. 파이썬 프로그래밍 4강에서 딕셔너리에 없는 키를 찾을 때와 같은 오류예요. 왼쪽은 amount를 amout으로 잘못 적었어요. 오른쪽은 대괄호를 한 겹만 써서, pandas가 shop과 amount 둘을 묶은 이름 하나를 찾았어요. 열 두 개를 고르려면 3파트처럼 이름 리스트를 넣어 대괄호를 두 겹으로 써요. 머리글은 spend.head()로 확인해요." + REAL)
 
 o = [sec("e-mod")] + head(EB5, "패키지를 안 넣었거나 리스트에 mean을 부르면", K5)
 T = 250
@@ -886,7 +887,8 @@ BX = 880
 for k, (s_, v) in enumerate([("온라인쇼핑", 32000), ("온라인쇼핑", 18500), ("영화관", 15000)]):
     y = TY + XR * (k + 1) + 14
     o.append(f'<div{WIPE(3)}{DELAY(k * 150)} style="position:absolute;left:{BX}px;top:{y}px;width:{int(v / 32000 * 900)}px;height:{XR - 26}px;border-radius:10px;background:{[TEAL, TEAL, K4][k]}"></div>')
-o.append(caption("세 곳 중 두 곳이 온라인쇼핑이에요.", 880, 4))
+o.append(p(f"position:absolute;left:96px;top:830px;width:1728px;font-size:28px;line-height:1.5;color:{SUB}", "새 노트북을 열고 리스트 셀과 표 셀부터 실행해요. 앞 노트북에 이어서 치면 영화관이 14000이에요."))
+o.append(caption("세 곳 중 두 곳이 온라인쇼핑이에요.", 900, 4))
 W("x-top", o, "새 노트북에서 1파트의 리스트 셀과 3파트의 DataFrame 셀을 먼저 실행해요. 지출이 큰 순서로 세운 뒤 위에서 세 줄을 top에 담고, 가게와 금액 열만 골라 봤어요. 3파트에서 배운 sort_values, head, 열 두 개 고르기를 이어 쓴 거예요. 막대는 32000원을 기준으로 길이를 맞춘 그림이에요. 온라인쇼핑이 두 번이나 들어 있어요." + NEWK + REAL, ("p6", "실제 상황"))
 
 o = [sec("x-food")] + head(EB6, "식비가 예산 2만 원을 넘었는지 계산해요", K6)
@@ -906,14 +908,14 @@ o.append(f'<div{WIPE(4)} style="position:absolute;left:96px;top:{GY}px;width:{24
 o.append(f'<div style="position:absolute;left:{96 + 20000 * SC:.0f}px;top:{GY - 30}px;width:4px;height:150px;background:{INK}"></div>')
 o.append(label(96 + 20000 * SC - 120, GY - 76, "예산 20000", INK, 28))
 o.append(label(96 + 24200 * SC + 20, GY + 22, "24200 (+4200)", RED, 32, fade(4)))
-o.append(caption("13의 f-string으로 계산한 값을 문장 안에 넣었어요.", 840, 5))
-W("x-food", o, "식비 행만 골라 금액 열을 더하고, 예산과 비교한 문장을 찍어요. 첫 줄은 왼쪽부터 읽어요. 식비인 행만 남긴 표에서 amount 열을 꺼내 sum으로 더해요. 둘째 줄은 13의 f-string으로 합계와 넘은 금액을 문장 안에 넣었어요. 1파트에서 for와 if로 다섯 줄을 쓴 24200을 한 줄로 구했어요." + REAL)
+o.append(caption("파이썬 프로그래밍 2강의 f-string으로 계산한 값을 문장 안에 넣었어요.", 840, 5))
+W("x-food", o, "식비 행만 골라 금액 열을 더하고, 예산과 비교한 문장을 찍어요. 첫 줄은 왼쪽부터 읽어요. 식비인 행만 남긴 표에서 amount 열을 꺼내 sum으로 더해요. 둘째 줄은 파이썬 프로그래밍 2강의 f-string으로 합계와 넘은 금액을 문장 안에 넣었어요. 1파트에서 for와 if로 다섯 줄을 쓴 24200을 한 줄로 구했어요." + REAL)
 
-o = [sec("x-big")] + head(EB6, "1만 원 넘는 지출이 몇 번, 얼마인지 세요", K6)
+o = [sec("x-big")] + head(EB6, "1만 원 이상 쓴 지출이 몇 번, 얼마인지 세요", K6)
 T = 200
 CFS[0] = 30
-XB = ['big = spend[spend["amount"] >= 10000]', 'total = big["amount"].sum()', 'print(f"1만 원 넘는 지출 {len(big)}번, 합계 {total}원")', 'big["category"].value_counts()']
-XBO = ["1만 원 넘는 지출 4번, 합계 76400원", "", "category", "문화    2", "쇼핑    2", "Name: count, dtype: int64"]
+XB = ['big = spend[spend["amount"] >= 10000]', 'total = big["amount"].sum()', 'print(f"1만 원 이상 지출 {len(big)}번, 합계 {total}원")', 'big["category"].value_counts()']
+XBO = ["1만 원 이상 지출 4번, 합계 76400원", "", "category", "문화    2", "쇼핑    2", "Name: count, dtype: int64"]
 FW = 1240
 o += cell({"id": "c-xb", "lines": XB, "n": 5, "out": XBO}, 96, T, FW, sel="c-xb")
 TX = 96 + FW + 30
@@ -922,13 +924,13 @@ for k, t in enumerate(["3파트 표[조건]", "4파트의 합계", "len(표)는 
     o.append(tag(TX, ly(T, k), t, GR, k + 1, 28))
 o.append(run_off(5))
 o.append(caption("큰 지출 네 번이 문화와 쇼핑에 반씩 있어요.", 900, 5))
-W("x-big", o, "1만 원 넘는 지출만 골라 횟수, 합계, 분류를 한 셀에서 봐요. 첫 줄은 3파트의 표[조건]으로 큰 지출 행만 big에 담아요. 둘째 줄은 그 표의 금액 합계예요. len에 표를 넣으면 행 수가 나와서 4번이에요. 마지막 줄은 4파트의 value_counts로 분류를 세요. print 뒤에 마지막 줄의 결과가 이어서 나와요." + REAL)
+W("x-big", o, "1만 원 이상 쓴 지출만 골라 횟수, 합계, 분류를 한 셀에서 봐요. 첫 줄은 3파트의 표[조건]으로 큰 지출 행만 big에 담아요. 둘째 줄은 그 표의 금액 합계예요. len에 표를 넣으면 행 수가 나와서 4번이에요. 마지막 줄은 4파트의 value_counts로 분류를 세요. print 뒤에 마지막 줄의 결과가 이어서 나와요." + REAL)
 
 # ---------- wrap up ----------
 o = [sec("trouble")] + head("정리", "막히면 오류의 마지막 줄을 봐요", RED)
 TR = [("ModuleNotFoundError: No module named 'pandas'", "프로젝트에 안 넣었어요", "uv add numpy pandas 뒤 Restart"),
       ("AttributeError: 'list' object has no attribute 'mean'", "리스트에 배열 메서드를 불렀어요", "np.array()로 바꾸기"),
-      ("ValueError: The truth value of a Series is ambiguous", "조건을 and로 이었어요", "(조건1) & (조건2)"),
+      ("ValueError: The truth value of a Series is ambiguous", "조건을 and로 이었거나, 숫자 조건 두 개에 괄호가 없어요", "(조건1) & (조건2)"),
       ("TypeError: Cannot perform 'rand_' ...", "조건에 괄호가 없어요", "조건마다 ( )"),
       ("KeyError: 'amout'", "열 이름이 틀렸어요", "spend.head()로 확인"),
       ("KeyError: ('shop', 'amount')", "대괄호가 한 겹이에요", "spend[[...]] 두 겹"),
@@ -950,8 +952,8 @@ for i, (k, d, c) in enumerate(CH):
     x, y = 96 + (i // 5) * 884, 190 + (i % 5) * 124
     o.append(f'<div style="position:absolute;left:{x}px;top:{y}px;width:844px;height:110px;display:flex;flex-direction:column;justify-content:center;gap:4px;border-bottom:2px solid {LINE}">'
              + p(f"font-family:{MONO};font-size:{28 if len(k) > 34 else 32}px;font-weight:700;color:{c};white-space:pre", e(k)) + p(f"font-size:26px;color:{SUB}", e(d)) + '</div>')
-o.append(p(f"position:absolute;left:96px;top:850px;width:1728px;font-size:32px;font-weight:700;line-height:1.5;color:{INK}", "숫자 묶음은 배열로, 열 이름이 있는 데이터는 표로 다뤄요.<br>" + f'<span style="color:{GRAY}">다음: 머신러닝 기초에서 이 표를 모델에 넣어요.</span>'))
-W("cheatsheet", o, "숫자 묶음은 np.array로 배열을 만들어 칸마다 계산하고, 열 이름이 있는 데이터는 DataFrame으로 다뤄요. 표는 대괄호로 열과 행을 고르고, 조건 두 개는 괄호와 &로 이어요. sort_values로 세우고, 새 열은 대괄호에 넣어 만들고, loc로 칸을 고쳐요. groupby와 value_counts로 분류마다 합계와 횟수를 구해요. 다음 머신러닝 수업에서는 이렇게 다듬은 표를 모델에 넣어요.")
+o.append(p(f"position:absolute;left:96px;top:850px;width:1728px;font-size:32px;font-weight:700;line-height:1.5;color:{INK}", "숫자 묶음은 배열로, 열 이름이 있는 데이터는 표로 다뤄요.<br>" + f'<span style="color:{GRAY}">다음: 데이터 분석 2강에서 빈칸과 튀는 값이 섞인 표를 정리해요.</span>'))
+W("cheatsheet", o, "숫자 묶음은 np.array로 배열을 만들어 칸마다 계산하고, 열 이름이 있는 데이터는 DataFrame으로 다뤄요. 표는 대괄호로 열과 행을 고르고, 조건 두 개는 괄호와 &로 이어요. sort_values로 세우고, 새 열은 대괄호에 넣어 만들고, loc로 칸을 고쳐요. groupby와 value_counts로 분류마다 합계와 횟수를 구해요. 다음 데이터 분석 2강에서는 빈칸과 튀는 값이 섞인 승객 표를 정리해요.")
 
 # ---------- toc ----------
 page = {sid: i + 1 for i, sid in enumerate(ORDER)}
@@ -967,7 +969,7 @@ for i, (ic, c, h, a, b) in enumerate(parts_):
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page["setup"]}쪽은 프로젝트 준비, {page["trouble"]}–{page["cheatsheet"]}쪽은 막힐 때와 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + "\n<aside>" + e("2파트 NumPy와 3, 4파트 pandas가 중심이에요. 1파트는 for 문의 불편함과 리스트, 배열, 표의 관계예요. 2파트는 배열을 칸마다 계산하고 조건으로 골라요. 3파트는 표를 만들고 열과 행을 골라 세워요. 4파트는 열을 더하고 고치고 분류마다 묶어요. 5파트는 리스트와 SQL과 비교하고 오류를 모았어요. 6파트는 이번 달 지출에 질문 세 개를 던져요. 노트북 셀은 위에서부터 차례로 실행해요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-20T03:00:00Z"}, "lists": "css", "title": "NumPy와 pandas 맛보기", "order": ORDER, "sections": SECTIONS,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-20T03:00:00Z"}, "lists": "css", "title": "NumPy와 pandas 시작하기", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

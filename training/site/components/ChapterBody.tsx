@@ -4,7 +4,7 @@ import { projects } from "@/lib/ax";
 import { chapterInfo } from "@/lib/chapter";
 import { deckUrl, pdfUrl, slidesOf, type ChapterRef } from "@/lib/content";
 import { rehypeLesson } from "@/lib/lesson";
-import { lessonFiles, rehypeSlideLinks, renderReadme } from "@/lib/markdown";
+import { lessonFiles, rehypeSlideLinks, renderReadme, zipName } from "@/lib/markdown";
 import { chapterTopics } from "@/lib/links";
 import { topicBySlug } from "@/lib/roadmap";
 import ChapterExperiment, { hasExperiment } from "./ChapterExperiment";
@@ -25,7 +25,7 @@ function Materials({ dir, files }: { dir: string; files: string[] }) {
       const name = file.replace(/^(examples?|datasets|tools)\//, "").replace(/^(samples|stages)\//, "");
       const loop = dir === "68-js-loops" && ["infinite.js", "e-wrong.js"].includes(name);
       return <li key={file}>
-        <a href={`/decks/${dir}/${encodeURI(file)}`} {...(page ? { target: "_blank", rel: "noopener" } : { download: true })}>
+        <a href={`/decks/${dir}/${encodeURI(file)}`} {...(page ? { target: "_blank", rel: "noopener" } : { download: file.endsWith(".zip") ? zipName(`/decks/${dir}/${file}`) : true })}>
           {page ? <ArrowUpRight aria-hidden size={16} /> : <Download aria-hidden size={15} />}
           <span className="sr-only">{page ? "예제 열기 " : "파일 받기 "}</span>
           {name}{loop && " (무한 반복 예제)"}
@@ -93,10 +93,10 @@ export default async function ChapterBody({
   const applied = projects.filter(project => project.basics.some(id => id === dir));
   const withNotes = slides.filter((s) => s.note);
   const files = lessonFiles(dir);
-  const practiceData = no ? practiceOf(dir) : null;
+  const practiceData = practiceOf(dir);
   const practiceCount = practiceData?.cells.filter((cell) => !cell.hidden).length ?? 0;
   const practice = practiceCount > 0;
-  const quizData = no ? loadQuiz(dir) : null;
+  const quizData = loadQuiz(dir);
   const quizCount = quizData?.parts.reduce((sum, part) => sum + part.questions.length, 0) ?? 0;
   const quiz = quizCount > 0;
   const interactive = hasExperiment(dir);
@@ -130,8 +130,8 @@ export default async function ChapterBody({
           </section>
         </div>
       )}
-      {no && practice && <div id="panel-practice" role="tabpanel" aria-labelledby="tab-practice" hidden><ChapterPractice dir={dir} no={no} /></div>}
-      {no && quiz && <div id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden><ChapterQuiz dir={dir} no={no} parts={chapterInfo(dir).parts} /></div>}
+      {practice && <div id="panel-practice" role="tabpanel" aria-labelledby="tab-practice" hidden><ChapterPractice dir={dir} no={no} /></div>}
+      {quiz && <div id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden><ChapterQuiz dir={dir} no={no} parts={chapterInfo(dir).parts} /></div>}
       {ref && (
         <div id="panel-ref" role="tabpanel" aria-labelledby="tab-ref" hidden>
           <section aria-label="찾아보기" className="lesson lesson-ref">
@@ -163,7 +163,7 @@ export default async function ChapterBody({
         <nav className="sec lesson-related" aria-labelledby="related-h">
           <h2 id="related-h">이어서 볼 것</h2>
           <ul className="rows">
-            {related?.map(r => <Row key={r.dir} href={`/chapters/${r.dir}/`} kind="관련 강의" title={`${r.no} · ${r.title}`} />)}
+            {related?.map(r => <Row key={r.dir} href={`/chapters/${r.dir}/`} kind="관련 강의" title={`${r.label} · ${r.title}`} />)}
             {dir === "extras/agent-harness" && <Row href="/tips/#harness" kind="실전 심화" title="에이전트 심화" />}
             {topics.map(t => <Row key={t.slug} href={`/roadmap/${t.slug}/`} kind={`로드맵 ${t.stage}단계`} title={t.t} />)}
             {applied.map(p => <Row key={p.slug} href={`/ax/projects/${p.slug}/`} kind="AX 실습" title={p.title} />)}

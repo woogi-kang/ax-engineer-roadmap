@@ -1,0 +1,4 @@
+$ curl -d "user=a&password=1234" http://localhost:4100/login
+{"error":"아이디나 비밀번호가 맞지 않아요"}
+$ curl -d "user=zz&password=1234" http://localhost:4100/login
+{"error":"아이디나 비밀번호가 맞지 않아요"}

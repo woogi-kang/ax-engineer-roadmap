@@ -1,0 +1,4 @@
+KeyError: Input to ChatPromptTemplate is missing variables {'"분류"'}.  Expected: ['"분류"', 'review'] Received: ['review']
+---
+리뷰를 나눠요. 예: {"분류": "좋음"}
+<review>직원분이 친절해요!</review>

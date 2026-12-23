@@ -1,6 +1,6 @@
 <section id="cmp" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;padding:96px;display:flex;flex-direction:column">
 <p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#4A5262">3. 한눈에 비교</p>
-<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">합치기 커밋과 해시에서 갈려요</h2>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">merge 커밋과 해시에서 갈려요</h2>
 <div style="position:absolute;left:96px;top:600px;width:1728px;height:2px;background:#E1DED6"></div>
 <div style="position:absolute;left:959px;top:236px;width:2px;height:740px;background:#E1DED6"></div>
 <p data-build-in="rise order 1" style="position:absolute;left:96px;top:236px;width:830px;font-size:38px;font-weight:700;color:#2459C9">fast-forward <span style="font-size:26px;font-weight:500;color:#6A7180">갈라지지 않았을 때</span></p>
@@ -25,7 +25,7 @@
 <div id="c1n-E" data-build-in="rise order 2" style="position:absolute;left:1432px;top:326px;width:60px;height:60px;border-radius:50%;background:#1F8A4C;border:4px solid #1F8A4C;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;line-height:1;color:inherit">E</p></div>
 <div id="c1n-C" data-build-in="rise order 2" style="position:absolute;left:1292px;top:436px;width:60px;height:60px;border-radius:50%;background:#2459C9;border:4px solid #2459C9;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;line-height:1;color:inherit">C</p></div>
 <div id="c1n-M" data-build-in="rise order 2" style="position:absolute;left:1572px;top:436px;width:60px;height:60px;border-radius:50%;background:#FFFFFF;border:9px solid #2459C9;color:#2459C9;display:flex;align-items:center;justify-content:center"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;line-height:1;color:inherit">M</p></div>
-<p data-build-in="rise order 2" style="position:absolute;left:992px;top:528px;width:830px;font-size:30px;font-weight:700;color:#1D2330">합치기 커밋 M, D와 E는 그대로</p>
+<p data-build-in="rise order 2" style="position:absolute;left:992px;top:528px;width:830px;font-size:30px;font-weight:700;color:#1D2330">merge 커밋 M, D와 E는 그대로</p>
 <p data-build-in="rise order 3" style="position:absolute;left:96px;top:620px;width:830px;font-size:38px;font-weight:700;color:#B26A00">rebase <span style="font-size:26px;font-weight:500;color:#6A7180">옮겨 붙인 뒤 fast-forward</span></p>
 <div id="c2e-A-B" data-build-in="rise order 3" style="position:absolute;left:176px;top:848px;width:80px;height:5px;background:#9DB8F2"></div>
 <div id="c2e-B-C" data-build-in="rise order 3" style="position:absolute;left:316px;top:848px;width:80px;height:5px;background:#9DB8F2"></div>
@@ -50,5 +50,5 @@
 <div id="c3n-C" data-build-in="rise order 4" style="position:absolute;left:1292px;top:820px;width:60px;height:60px;border-radius:50%;background:#2459C9;border:4px solid #2459C9;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;line-height:1;color:inherit">C</p></div>
 <div id="c3n-S" data-build-in="rise order 4" style="position:absolute;left:1432px;top:820px;width:60px;height:60px;border-radius:50%;background:#0F7C86;border:4px solid #0F7C86;color:#FFFFFF;display:flex;align-items:center;justify-content:center"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:26px;font-weight:700;line-height:1;color:inherit">S</p></div>
 <p data-build-in="rise order 4" style="position:absolute;left:992px;top:912px;width:830px;font-size:30px;font-weight:700;color:#1D2330">한 줄, main에는 S 하나만</p>
-<aside>네 방법은 합치기 커밋이 생기는지, 커밋 해시가 바뀌는지로 갈려요. fast-forward는 C가 생기기 전 모습에서, 나머지 셋은 C가 생긴 뒤 모습에서 출발했어요. 출발점이 같으면 어느 방법으로 합쳐도 파일 내용은 같아요. 다른 건 기록 모양이에요. VS Code Git Graph(05)로 열어 보면 이 그림과 같은 모양으로 보여요.</aside>
+<aside>네 방법은 merge 커밋이 생기는지, 커밋 해시가 바뀌는지로 갈려요. fast-forward는 C가 생기기 전 모습에서, 나머지 셋은 C가 생긴 뒤 모습에서 출발했어요. 출발점이 같으면 어느 방법으로 합쳐도 파일 내용은 같아요. 다른 건 기록 모양이에요. VS Code Git Graph(6강)로 열어 보면 이 그림과 같은 모양으로 보여요.</aside>
 </section>

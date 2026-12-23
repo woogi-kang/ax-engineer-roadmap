@@ -10,7 +10,7 @@ TR = [("오류 한 번에 프로그램이 끝나요", "실패할 수 있는 줄�
       ("SyntaxError: Unexpected token 'catch'", "try의 }를 안 닫았어요 (try가 못 잡아요)", "} catch (error) {로 고쳐요"),
       ("반복이 중간에 통째로 끝나요", "try가 반복 밖에 있어요", "try를 반복 안으로 옮겨요"),
       ("합계: 9999처럼 금액이 틀려요", "잘못된 값을 return -1로 알렸어요", "throw로 막고 catch로 받아요"),
-      ("ENOENT: no such file or directory", "파일이 아직 없어요", "catch에서 빈 값으로 시작해요")]
+      ("ENOENT: no such file or directory", "파일이 없거나 이름, 폴더가 달라요", "이름과 폴더부터 보고, 맞으면 새로 시작")]
 o.append(p(f"position:absolute;left:96px;top:196px;font-size:26px;font-weight:700;color:{GRAY}", "보이는 것"))
 o.append(p(f"position:absolute;left:800px;top:196px;font-size:26px;font-weight:700;color:{GRAY}", "까닭"))
 o.append(p(f"position:absolute;left:1380px;top:196px;font-size:26px;font-weight:700;color:{GR}", "고치기"))
@@ -22,7 +22,7 @@ for k, (a, b, c) in enumerate(TR):
                  + p(f"width:580px;box-sizing:border-box;padding-right:24px;font-size:26px;line-height:1.4;color:{SUB};word-break:keep-all", e(b))
                  + p(f"flex:1;font-size:26px;line-height:1.4;font-weight:700;color:{GR};word-break:keep-all", e(c)) + '</div>')
 o.append(f'<div{STAGGER(1, 60)} style="position:absolute;left:96px;top:244px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-W("trouble", o, "막혔을 때 보는 표예요. 오류 한 번에 프로그램이 끝나면 그 줄을 try로 감쌌는지 봐요. try 밖에서 cart is not defined가 나오면 try 앞에 let으로 만들어 둬요. catch가 엉뚱한 까닭을 찍으면 error.message를 같이 찍어서 진짜 오류를 봐요. message가 undefined면 throw에 new Error를 붙였는지 봐요. Unexpected token catch는 try의 중괄호를 안 닫은 문법 오류라 try가 잡지 못해요. 반복이 통째로 끝나면 try를 반복 안으로 옮겨요. ENOENT는 파일이 없다는 뜻이라 catch에서 빈 값으로 시작하면 돼요.", ("end", "정리"))
+W("trouble", o, "막혔을 때 보는 표예요. 오류 한 번에 프로그램이 끝나면 그 줄을 try로 감쌌는지 봐요. try 밖에서 cart is not defined가 나오면 try 앞에 let으로 만들어 둬요. catch가 엉뚱한 까닭을 찍으면 error.message를 같이 찍어서 진짜 오류를 봐요. message가 undefined면 throw에 new Error를 붙였는지 봐요. Unexpected token catch는 try의 중괄호를 안 닫은 문법 오류라 try가 잡지 못해요. 반복이 통째로 끝나면 try를 반복 안으로 옮겨요. ENOENT는 그 자리에 그 이름의 파일이 없다는 뜻이에요. 이름을 잘못 적었거나 다른 폴더에서 실행했을 때도 나오니 그것부터 봐요. 아직 만들지 않은 파일이 맞으면 catch에서 빈 값으로 시작해요.", ("end", "정리"))
 
 o = [sec("recap")] + head("정리", "이럴 때 이걸 써요")
 RC = [("실패할 수 있는 줄을 해 볼 때", "try { … }", TRY),
@@ -39,8 +39,8 @@ for k, (when, code, c) in enumerate(RC):
 o.append(f'<div{STAGGER(1, 70)} style="position:absolute;left:96px;top:200px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
 o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:830px;width:1728px;height:130px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:28px;padding:0 36px">'
          + p(f"font-size:28px;font-weight:700;color:{WEB};white-space:nowrap", "이어서")
-         + p(f"font-size:28px;line-height:1.45;color:{INK};word-break:keep-all", "throw는 오류를 내는 쪽, try와 catch는 받는 쪽이에요. 78 동기와 비동기에서도 try와 catch를 그대로 써요.") + '</div>')
-W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 실패할 수 있는 줄은 try로 감싸고, 실패하면 갈 길을 catch에 적어요. 무슨 오류인지는 error.name과 error.message로 봐요. 성공해도 실패해도 꼭 할 마무리는 finally에 적어요. 잘못된 값은 throw new Error로 그 자리에서 막아요. 미리 물어볼 수 있는 것은 if로 먼저 물어요. 78 동기와 비동기에서 기다리는 일이 실패할 때도 try와 catch를 그대로 써요.")
+         + p(f"font-size:28px;line-height:1.45;color:{INK};word-break:keep-all", "throw는 오류를 내는 쪽, try와 catch는 받는 쪽이에요. 12강 동기와 비동기에서도 try와 catch를 그대로 써요.") + '</div>')
+W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 실패할 수 있는 줄은 try로 감싸고, 실패하면 갈 길을 catch에 적어요. 무슨 오류인지는 error.name과 error.message로 봐요. 성공해도 실패해도 꼭 할 마무리는 finally에 적어요. 잘못된 값은 throw new Error로 그 자리에서 막아요. 미리 물어볼 수 있는 것은 if로 먼저 물어요. 12강 동기와 비동기에서 기다리는 일이 실패할 때도 try와 catch를 그대로 써요.")
 
 o = [sec("cheatsheet", bg="#FFFFFF")] + head("한 장 요약", "예외 처리에서 자주 쓰는 모양")
 CA = [("해 보기", "try {"), ("실패하면", "} catch (error) {"), ("마무리", "} finally {"), ("닫기", "}"),
@@ -97,7 +97,7 @@ for i, (ic, c, h, a, b) in enumerate(PARTS):
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page.get("setup", 0)}쪽은 준비, {page.get("trouble", 0)}–{page.get("cheatsheet", 0)}쪽은 막힐 때와 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + "\n<aside>" + e("1파트는 오류 한 번에 프로그램이 멈추는 장면과 try, catch의 큰 그림이에요. 2파트는 어느 줄이 실행되고 건너뛰는지, error에 든 이름과 설명, finally, 반복 안의 try를 하나씩 봐요. 3파트는 수량 0 같은 잘못된 값을 throw new Error로 직접 막고, return -1이나 if와 비교해요. 4파트는 try 안의 const, 오류를 숨기는 catch, 글자만 던지는 throw, try가 못 잡는 문법 오류예요. 5파트는 깨진 설정 파일, 없는 장바구니 파일, 잘못된 주문을 실제로 처리해요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-04T05:00:00Z"}, "lists": "js", "title": "JS 11: 예외 처리 (try, catch, finally, throw)", "order": ORDER, "sections": SECTIONS,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-04T05:00:00Z"}, "lists": "js", "title": "예외 처리", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

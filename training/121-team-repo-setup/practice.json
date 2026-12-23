@@ -1,0 +1,545 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "121-team-repo-setup 덱의 터미널 화면(챕터 도구로 실제 실행한 출력)",
+ "cells": [
+  {
+   "id": "cover-1",
+   "page": 1,
+   "title": "팀 저장소 처음 설정하기",
+   "part": "들어가기",
+   "steps": [
+    {
+     "cmd": "git status --short",
+     "out": [
+      "?? .env.example",
+      "?? .gitignore",
+      "?? app/",
+      "?? next.config.ts",
+      "?? package-lock.json",
+      "?? package.json"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "why-env-1",
+   "page": 3,
+   "title": "레포를 받았더니 DB 비밀번호가 같이 왔어요",
+   "part": "들어가기",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "lee의 터미널"
+     ]
+    },
+    {
+     "cmd": "git clone https://github.com/kim/cafe-app.git",
+     "out": [
+      "Cloning into 'cafe-app'..."
+     ],
+     "cwd": "~/practice"
+    },
+    {
+     "cmd": "cd cafe-app",
+     "out": [],
+     "cwd": "~/practice"
+    },
+    {
+     "cmd": "ls -a",
+     "out": [
+      ".           .git   certs           package-lock.json",
+      "..          .next  next.config.ts  package.json",
+      ".env.local  app    node_modules"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "cat .env.local",
+     "out": [
+      "DATABASE_URL=postgresql://cafe_user:cafe1234@db.example.com:5432/cafe",
+      "DATABASE_SSL_CERT_PATH=certs/x.cert"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "why-main-1",
+   "page": 4,
+   "title": "누구나 main에 올리면 기록이 이렇게 섞여요",
+   "part": "들어가기",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "kim의 터미널"
+     ]
+    },
+    {
+     "cmd": "git fetch origin",
+     "out": [
+      "From https://github.com/kim/cafe-app",
+      "   c0cd047..60fca72  main       -> origin/main"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git log --oneline origin/main",
+     "out": [
+      "60fca72 Merge branch 'main' of https://github.com/kim/cafe-app",
+      "fd01192 메뉴 페이지",
+      "6ee52a4 wip",
+      "c0cd047 feat: 카페 앱 시작"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "why-main-2",
+   "page": 4,
+   "title": "누구나 main에 올리면 기록이 이렇게 섞여요",
+   "part": "들어가기",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "park의 터미널"
+     ]
+    },
+    {
+     "cmd": "git push origin main",
+     "out": [
+      "To https://github.com/kim/cafe-app.git",
+      " ! [rejected]        main -> main (fetch first)",
+      "error: failed to push some refs to 'https://github.com/kim/cafe-app.git'"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "status-before-1",
+   "page": 8,
+   "title": "커밋하기 전에 git status로 먼저 봐요",
+   "part": "2. 올리지 않을 파일 고르기",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "kim의 터미널"
+     ]
+    },
+    {
+     "cmd": "ls -a",
+     "out": [
+      ".           .git   certs           package-lock.json",
+      "..          .next  next.config.ts  package.json",
+      ".env.local  app    node_modules"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git status --short",
+     "out": [
+      "?? .env.local",
+      "?? .next/",
+      "?? app/",
+      "?? certs/",
+      "?? next.config.ts",
+      "?? node_modules/",
+      "?? package-lock.json",
+      "?? package.json"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "next-default-1",
+   "page": 9,
+   "title": "create-next-app의 .gitignore로는 두 군데가 모자라요",
+   "part": "2. 올리지 않을 파일 고르기",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "kim의 터미널 · create-next-app이 만든 .gitignore 그대로"
+     ]
+    },
+    {
+     "cmd": "git status --short",
+     "out": [
+      "?? .gitignore",
+      "?? app/",
+      "?? certs/",
+      "?? next.config.ts",
+      "?? package-lock.json",
+      "?? package.json"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git check-ignore -v .env.local .env.example certs/x.cert",
+     "out": [
+      ".gitignore:34:.env*     .env.local",
+      ".gitignore:34:.env*     .env.example"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "negate-1",
+   "page": 11,
+   "title": "느낌표 한 줄로 .env.example만 다시 올려요",
+   "part": "2. 올리지 않을 파일 고르기",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "kim의 터미널"
+     ]
+    },
+    {
+     "cmd": "git check-ignore -v .env.local .env.example",
+     "out": [
+      ".gitignore:2:.env*      .env.local",
+      ".gitignore:3:!.env.example      .env.example"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git status --short",
+     "out": [
+      "?? .env.example",
+      "?? .gitignore",
+      "?? app/",
+      "?? next.config.ts",
+      "?? package-lock.json",
+      "?? package.json"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "status-after-1",
+   "page": 12,
+   "title": "이제 올라갈 파일만 ??로 남아요",
+   "part": "2. 올리지 않을 파일 고르기",
+   "steps": [
+    {
+     "cmd": "git status --short",
+     "out": [
+      "?? .env.example",
+      "?? .gitignore",
+      "?? app/",
+      "?? next.config.ts",
+      "?? package-lock.json",
+      "?? package.json"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "first-push-1",
+   "page": 18,
+   "title": "첫 커밋을 만들고 git push origin main으로 올려요",
+   "part": "4. GitHub 설정",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "kim의 터미널"
+     ]
+    },
+    {
+     "cmd": "git add .",
+     "out": [],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git commit -m \"chore: 팀 프로젝트 첫 세팅\"",
+     "out": [
+      "[main (root-commit) 050759e] chore: 팀 프로젝트 첫 세팅",
+      " 8 files changed, 56 insertions(+)",
+      " create mode 100644 .env.example",
+      " create mode 100644 .github/pull_request_template.md",
+      " create mode 100644 .gitignore",
+      " create mode 100644 README.md",
+      " create mode 100644 app/page.tsx",
+      " create mode 100644 next.config.ts",
+      " create mode 100644 package-lock.json",
+      " create mode 100644 package.json"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git remote add origin https://github.com/kim/cafe-app.git",
+     "out": [],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git push origin main",
+     "out": [
+      "To https://github.com/kim/cafe-app.git",
+      " * [new branch]      main -> main"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "reject-1",
+   "page": 21,
+   "title": "막힌 main에 push하면 GH006으로 거절돼요",
+   "part": "4. GitHub 설정",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "lee의 터미널"
+     ]
+    },
+    {
+     "cmd": "git add app/menu.tsx",
+     "out": [],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git commit -m \"feat: 메뉴 페이지 추가\"",
+     "out": [
+      "[main 8055413] feat: 메뉴 페이지 추가",
+      " 1 file changed, 1 insertion(+)",
+      " create mode 100644 app/menu.tsx"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git push origin main",
+     "out": [
+      "remote: error: GH006: Protected branch update failed for refs/heads/main.",
+      "remote: error: At least 1 approving review is required by reviewers with write access.",
+      "To https://github.com/kim/cafe-app.git",
+      " ! [remote rejected] main -> main (protected branch hook declined)",
+      "error: failed to push some refs to 'https://github.com/kim/cafe-app.git'"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "via-branch-1",
+   "page": 22,
+   "title": "커밋을 이름표로 옮겨 올리고 PR을 열어요",
+   "part": "4. GitHub 설정",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "lee의 터미널"
+     ]
+    },
+    {
+     "cmd": "git branch feature/lee-menu",
+     "out": [],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git reset --hard HEAD~1",
+     "out": [
+      "HEAD is now at 050759e chore: 팀 프로젝트 첫 세팅"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git checkout feature/lee-menu",
+     "out": [
+      "Switched to branch 'feature/lee-menu'"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git push origin feature/lee-menu",
+     "out": [
+      "To https://github.com/kim/cafe-app.git",
+      " * [new branch]      feature/lee-menu -> feature/lee-menu"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "clone-check-1",
+   "page": 24,
+   "title": "팀원 컴퓨터에서 clone부터 실행까지 해 봐요",
+   "part": "5. 팀원 컴퓨터에서 확인하고 정리하기",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "lee의 터미널"
+     ]
+    },
+    {
+     "cmd": "git clone https://github.com/kim/cafe-app.git",
+     "out": [
+      "Cloning into 'cafe-app'..."
+     ],
+     "cwd": "~/practice"
+    },
+    {
+     "cmd": "cd cafe-app",
+     "out": [],
+     "cwd": "~/practice"
+    },
+    {
+     "cmd": "ls -a",
+     "out": [
+      ".             .git        README.md       package-lock.json",
+      "..            .github     app             package.json",
+      ".env.example  .gitignore  next.config.ts"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "cp .env.example .env.local",
+     "out": [],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git status",
+     "out": [
+      "On branch main",
+      "Your branch is up to date with 'origin/main'.",
+      "",
+      "nothing to commit, working tree clean"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "clone-check-2",
+   "page": 24,
+   "title": "팀원 컴퓨터에서 clone부터 실행까지 해 봐요",
+   "part": "5. 팀원 컴퓨터에서 확인하고 정리하기",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "npm install 뒤"
+     ]
+    },
+    {
+     "cmd": "npm run dev",
+     "out": [
+      "▲ Next.js 16.5.1 (Turbopack)",
+      "- Local:         http://localhost:3000",
+      "- Environments: .env.local",
+      "✓ Ready in 223ms"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "trap-tracked-1",
+   "page": 25,
+   "title": "이미 올린 .env.local은 .gitignore에 적어도 계속 따라와요",
+   "part": "5. 팀원 컴퓨터에서 확인하고 정리하기",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "kim의 터미널"
+     ]
+    },
+    {
+     "cmd": "git status --short",
+     "out": [
+      " M .env.local",
+      "?? .gitignore"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git check-ignore -v .env.local",
+     "out": [],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git rm --cached .env.local",
+     "out": [
+      "rm '.env.local'"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git status --short",
+     "out": [
+      "D  .env.local",
+      "?? .gitignore"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git check-ignore -v .env.local",
+     "out": [
+      ".gitignore:2:.env*      .env.local"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "new-env-1",
+   "page": 27,
+   "title": "새 환경 변수가 생기면 .env.example도 같은 PR에 넣어요",
+   "part": "5. 팀원 컴퓨터에서 확인하고 정리하기",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "park의 터미널"
+     ]
+    },
+    {
+     "cmd": "git diff",
+     "out": [
+      "diff --git a/.env.example b/.env.example",
+      "index 6dbfc5d..46ac29f 100644",
+      "--- a/.env.example",
+      "+++ b/.env.example",
+      "@@ -5,3 +5,6 @@ DATABASE_URL=",
+      "",
+      " # 데이터베이스 인증서 경로 (프로젝트 맨 위 폴더 기준)",
+      " DATABASE_SSL_CERT_PATH=certs/x.cert",
+      "+",
+      "+# 메뉴 서버 주소",
+      "+MENU_API_URL="
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git add .env.example",
+     "out": [],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git commit -m \"chore: .env.example에 MENU_API_URL 추가\"",
+     "out": [
+      "[feature/park-menu-api 21a174d] chore: .env.example에 MENU_API_URL 추가",
+      " 1 file changed, 3 insertions(+)"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  }
+ ]
+}

@@ -1,9 +1,9 @@
-import type { Order, OrderStatus } from "@/data/orders";
+import type { OrderStatus, OrderSummary } from "@/data/orders";
 
 export async function patchOrderStatus(
   id: number,
   status: OrderStatus,
-): Promise<Order> {
+): Promise<OrderSummary> {
   const res = await fetch(`/api/orders/${id}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },

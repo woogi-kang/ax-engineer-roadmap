@@ -1,0 +1,15 @@
+$ node add-user.mjs c pw-a
+c 저장했어요
+$ node -p "JSON.parse(fs.readFileSync('users.json')).filter((u) => 'ac'.includes(u.id))"
+[
+  {
+    id: 'a',
+    salt: '369b879f8625320bf1279044d1df6a72',
+    hash: 'be6c1167543ca33f066555097fe3594f8b8981a2c8020d0fc14c73e6fc91bd7a'
+  },
+  {
+    id: 'c',
+    salt: '015f378df7628a2941d6c0ac19980897',
+    hash: 'b832b3b2e8fd1540f7efe55e3231c232d8f356b42143c1efd20b1612a7a09e41'
+  }
+]

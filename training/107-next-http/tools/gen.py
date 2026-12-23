@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "Next.js 14: HTTP 요청 다시 보기와 쓰기 API" (107) and slides/deck.json.
+"""Generates every slide of the deck "HTTP 요청과 API 만들기" (Next.js 14강) and slides/deck.json.
 
 Story: up to 106 next-cafe changed data only through Server Actions, which only our own forms and buttons call. Part 1
 sends an order to the 106 app (405 at /api/menus, 404 and an HTML page at /api/orders), shows that a Server Action has

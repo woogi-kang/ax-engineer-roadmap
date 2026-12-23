@@ -1,0 +1,22 @@
+$ uv run pytest -q
+.....F                                                                   [100%]
+=================================== FAILURES ===================================
+____________________________ test_minus_is_an_error ____________________________
+
+    def test_minus_is_an_error():
+>       pay(-500)
+
+test_price.py:18: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+total = -500
+
+    def pay(total):
+        if total < 0:
+>           raise ValueError("금액은 0 이상이어야 해요")
+E           ValueError: 금액은 0 이상이어야 해요
+
+price.py:3: ValueError
+=========================== short test summary info ============================
+FAILED test_price.py::test_minus_is_an_error - ValueError: 금액은 0 이상이어야 해요
+1 failed, 5 passed in 0.01s

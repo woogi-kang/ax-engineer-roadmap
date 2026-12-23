@@ -1,0 +1,312 @@
+{
+  "parts": [
+    {
+      "part": "왜 필요한가",
+      "questions": [
+        {
+          "id": "w1",
+          "q": "next-cafe를 서버 A, B, C 세 대에 배포했고, 메뉴는 Next.js 19강처럼 `data/menus.json`에 저장해요. 사장님이 A에서 바닐라라떼를, 잠시 뒤 B에서 유자차를 추가했어요. C로 간 손님에게 보이는 새 메뉴는 무엇인가요?",
+          "choices": [
+            "바닐라라떼와 유자차",
+            "유자차만",
+            "하나도 안 보여요"
+          ],
+          "answer": 2,
+          "notes": [
+            "서버마다 파일이 따로 있고 저절로 맞춰지지 않아요. C의 파일은 배포한 그대로예요.",
+            "유자차는 B의 파일에만 들어갔어요. 나중에 추가했다고 다른 서버로 옮겨 가지는 않아요.",
+            ""
+          ],
+          "explain": "파일에 저장하면 서버마다 자기 파일을 따로 가져요. 한곳의 데이터베이스 표에 두면 어느 서버로 가도 같은 줄을 읽어요.",
+          "page": 4
+        },
+        {
+          "id": "w2",
+          "q": "오늘 만드는 길에서 `menus` 표를 읽고 쓰는 방법은 무엇인가요?",
+          "choices": [
+            "브라우저가 publishable 키로 Data API에 물어요",
+            "Next 서버가 `DATABASE_URL`로 Postgres에 물어요",
+            "브라우저가 `DATABASE_URL`로 Postgres에 물어요"
+          ],
+          "answer": 1,
+          "notes": [
+            "Supabase에 있는 길이지만 이 과정은 쓰지 않아요. 표 권한과 RLS로 막아 둬요.",
+            "",
+            "`DATABASE_URL`에는 데이터베이스 비밀번호가 들어 있어요. 브라우저에 보내면 누구나 읽어요."
+          ],
+          "explain": "서버의 `lib/db.ts`가 `pg`로 Postgres에 붙어요. 표를 읽고 쓰는 일은 모두 이 길로 해요.",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "part": "가장 작은 예제",
+      "questions": [
+        {
+          "id": "m1",
+          "q": "메뉴 네 줄이 들어 있는데 실수로 `db/menus.sql`을 SQL Editor에서 한 번 더 Run 했어요. 어떻게 되나요?",
+          "choices": [
+            "같은 메뉴가 더해져서 여덟 줄이 돼요",
+            "표가 이미 있다는 오류가 나고 멈춰요",
+            "표가 비워지고 네 줄이 새로 들어가요"
+          ],
+          "answer": 1,
+          "notes": [
+            "`insert`까지 가지 못해요. 맨 위의 `create table menus`에서 먼저 멈춰요.",
+            "",
+            "`create table`은 이미 있는 표를 지우지 않아요. 비우려면 `drop table`이나 `delete`를 따로 써야 해요."
+          ],
+          "explain": "`create table`은 같은 이름의 표가 있으면 `relation \"menus\" already exists` 오류를 내요. 메뉴는 네 줄 그대로예요. 처음 실행했을 때 뜨는 `Success. No rows returned`는 실패가 아니라 돌려줄 줄이 없다는 뜻이에요.",
+          "page": 6
+        },
+        {
+          "id": "m2",
+          "q": "메뉴를 등록한 날짜도 보이려고 `Menu` 타입에 `createdAt: string`을 더하고 아래처럼 돌려줬어요. 화면의 `menu.createdAt`에는 무엇이 들어 있나요?",
+          "code": "const { rows } = await pool.query<Menu>(\n  \"select id, name, price, created_at from menus order by id\",\n);\nreturn rows;",
+          "choices": [
+            "메뉴를 등록한 날짜",
+            "빈 글자 `\"\"`",
+            "`undefined`"
+          ],
+          "answer": 2,
+          "notes": [
+            "날짜는 `menu.created_at`에 들어 있어요. `createdAt`이라는 이름으로 옮겨 담은 곳이 없어요.",
+            "없는 이름을 읽으면 빈 글자가 아니라 `undefined`가 나와요.",
+            ""
+          ],
+          "explain": "`pool.query<Menu>`는 타입만 붙여 줄 뿐 열 이름을 바꾸거나 확인하지 않아요. `toMenu`에서 `createdAt: row.created_at`처럼 옮겨 담아요.",
+          "page": 12
+        },
+        {
+          "id": "m3",
+          "q": "`lib/db.ts` 맨 위에 적은 `import \"server-only\";`는 무슨 일을 하나요?",
+          "choices": [
+            "클라이언트 컴포넌트가 부르면 빌드를 멈춰요",
+            "연결 묶음(Pool)을 하나만 만들게 해요",
+            "`DATABASE_URL`이 비면 오류를 내요"
+          ],
+          "answer": 0,
+          "notes": [
+            "",
+            "Pool을 하나만 두는 일은 `globalThis`에 걸어 둔 코드가 맡아요.",
+            "값이 비었을 때 알려 주는 일은 `throw new Error`가 맡아요."
+          ],
+          "explain": "서버에서만 쓰는 파일이라는 표시예요. 비밀번호를 쓰는 코드가 브라우저로 가는 묶음에 섞이면 빌드에서 바로 알려 줘요.",
+          "page": 11
+        }
+      ]
+    },
+    {
+      "part": "하나씩 보기",
+      "questions": [
+        {
+          "id": "d1",
+          "q": "메뉴 이름으로 `사장님's 모카`를 추가했어요. `addMenu`는 이름을 `$1` 자리로 보내요. 표에는 무엇이 들어가나요?",
+          "choices": [
+            "`사장님's 모카` 그대로",
+            "따옴표가 빠진 `사장님s 모카`",
+            "아무것도 안 들어가고 `42601` 오류가 나요"
+          ],
+          "answer": 0,
+          "notes": [
+            "",
+            "`$1`로 보낸 값은 글자를 바꾸지 않아요. 따옴표도 이름의 일부로 들어가요.",
+            "값을 SQL 글자에 이어 붙였을 때 나는 오류예요. 따옴표가 문장을 중간에 닫아서 그래요."
+          ],
+          "explain": "값을 SQL 글자와 따로 보내면 따옴표가 섞여도 SQL이 바뀌지 않아요.",
+          "page": 14
+        },
+        {
+          "id": "d2",
+          "q": "`getMenus`를 SQL로 바꾸면서 이름도 `loadMenus`로 바꿨어요. 이제 무엇을 더 고쳐야 하나요?",
+          "choices": [
+            "`getMenus`를 불러 쓰는 페이지와 API 파일",
+            "`.env.local`의 `DATABASE_URL` 줄",
+            "고칠 것이 없어요"
+          ],
+          "answer": 0,
+          "notes": [
+            "",
+            "연결 문자열은 어느 데이터베이스에 붙을지만 정해요. 함수 이름과는 상관없어요.",
+            "`/menu`, `/admin`, `/api/menus`가 모두 `getMenus`라는 이름으로 불러요. 이름이 없어지면 빌드가 멈춰요."
+          ],
+          "explain": "그래서 이 강의는 함수 이름과 돌려주는 `Menu` 모양을 그대로 뒀어요. 덕분에 페이지 파일은 하나도 고치지 않았어요.",
+          "page": 16
+        },
+        {
+          "id": "d3",
+          "q": "두 수강생이 RLS만 켠 `menus` 표에 publishable 키로 물었어요. 한 명은 `[]`를, 다른 한 명은 `42501 permission denied for table menus`를 받았어요. 무엇이 다른가요?",
+          "choices": [
+            "`42501`을 받은 쪽은 키를 잘못 넣었어요",
+            "`42501`을 받은 쪽은 표 권한이 없어요",
+            "`42501`을 받은 쪽은 표를 안 만들었어요"
+          ],
+          "answer": 1,
+          "notes": [
+            "오류가 표 이름과 권한을 말하고 있어요. 요청은 데이터베이스까지 갔어요.",
+            "",
+            "표가 없으면 1강에서 본 `PGRST205`가 와요."
+          ],
+          "explain": "표 권한이 없으면 `42501`, 권한은 있고 정책이 없으면 `[]`이 와요. 둘 다 표는 서버의 `pg`로 읽으면 돼요.",
+          "page": 19
+        }
+      ]
+    },
+    {
+      "part": "비교",
+      "questions": [
+        {
+          "id": "c1",
+          "q": "메뉴가 네 개일 때 사장님과 직원이 거의 같은 순간에 하나씩 추가했어요. 파일 저장에서는 늦게 쓴 쪽이 앞의 추가를 덮었어요. 파일과 Postgres 표에는 각각 메뉴가 몇 개 있나요?",
+          "choices": [
+            "파일 5개, 표 6개",
+            "파일 6개, 표 5개",
+            "파일 5개, 표 5개"
+          ],
+          "answer": 0,
+          "notes": [
+            "",
+            "파일은 전체를 읽고 다시 써요. 늦게 쓴 쪽이 앞의 추가가 없는 목록으로 덮어서 하나가 사라져요.",
+            "표에서는 `insert`가 줄을 하나씩 넣어요. 다른 사람이 넣은 줄을 덮지 않아요."
+          ],
+          "explain": "표에 `insert`하면 DB가 두 줄을 모두 넣고 id도 서로 다르게 매겨요.",
+          "page": 20
+        },
+        {
+          "id": "c2",
+          "q": "3강에서 로그인을 붙일 때 쓰는 `supabase-js`는 어떤 값으로 Supabase에 붙나요?",
+          "choices": [
+            "`DATABASE_URL`에 든 연결 문자열",
+            "데이터베이스 비밀번호와 6543번 포트",
+            "프로젝트 URL과 publishable 키"
+          ],
+          "answer": 2,
+          "notes": [
+            "`DATABASE_URL`은 서버의 `pg`가 Postgres에 바로 붙을 때 써요.",
+            "둘 다 연결 문자열에 들어 있는 값이에요. `pg`가 써요.",
+            ""
+          ],
+          "explain": "`supabase-js`는 HTTP로 요청을 보내요. 이 과정은 3강 로그인과 4강 파일 올리기에만 써요.",
+          "page": 21
+        }
+      ]
+    },
+    {
+      "part": "오류와 함정",
+      "questions": [
+        {
+          "id": "e1",
+          "q": "dev 서버를 켠 채 `.env.local`의 틀린 비밀번호를 고쳐 저장했어요. `Reload env: .env.local`은 떴는데 여전히 `28P01`이 나요. 어떻게 하나요?",
+          "code": "⨯ error: password authentication failed for user \"postgres\"\n    at getMenus (data/menus.ts:37:20)\n  severity: 'FATAL',\n  code: '28P01',",
+          "choices": [
+            "`.env.local`을 한 번 더 저장해요",
+            "dev 서버를 껐다가 다시 켜요",
+            "이름을 `NEXT_PUBLIC_DATABASE_URL`로 바꿔요"
+          ],
+          "answer": 1,
+          "notes": [
+            "`Reload env`는 이미 떴어요. 다시 저장해도 먼저 만들어 둔 Pool은 옛 비밀번호를 들고 있어요.",
+            "",
+            "이름을 바꾸면 `lib/db.ts`가 값을 못 찾고, 비밀번호가 브라우저로 갈 수도 있어요."
+          ],
+          "explain": "이미 만든 Pool이 옛 비밀번호를 계속 써요. 값을 바꿨다면 `Ctrl+C`로 끄고 `npm run dev`로 다시 켜요.",
+          "page": 23
+        },
+        {
+          "id": "e2",
+          "q": "`.env.local`에 `NEXT_PUBLIC_DATABASE_URL`을 쓰고 클라이언트 컴포넌트에서 읽었어요. `npm run build`는 문제없이 끝났어요. 무엇이 문제인가요?",
+          "choices": [
+            "빌드가 통과했으니 문제없어요",
+            "배포하면 값이 비어서 연결이 끊겨요",
+            "브라우저가 받는 파일에 비밀번호가 들어가요"
+          ],
+          "answer": 2,
+          "notes": [
+            "빌드는 비밀번호가 새는지 살펴보지 않아요. 문자열은 `.next/static` 파일에 그대로 들어 있어요.",
+            "값은 빌드할 때 글자로 박혀서 비지 않아요. 그래서 더 위험해요.",
+            ""
+          ],
+          "explain": "`.next/static`은 브라우저가 내려받는 코드예요. 이름은 `DATABASE_URL` 하나만 쓰고, 이미 올렸다면 데이터베이스 비밀번호를 바꿔요.",
+          "page": 25
+        },
+        {
+          "id": "e3",
+          "q": "`node try.mjs`로 실행했더니 아래 오류가 났어요. 무엇을 빠뜨렸나요?",
+          "code": "Error: connect ECONNREFUSED 127.0.0.1:5432\n  code: 'ECONNREFUSED',\n  address: '127.0.0.1',\n  port: 5432",
+          "choices": [
+            "`--env-file=.env.local`",
+            "`npm install pg`",
+            "`import \"server-only\"`",
+            "`await pool.end()`"
+          ],
+          "answer": 0,
+          "notes": [
+            "",
+            "`pg`가 없으면 연결해 보기 전에 `Cannot find package 'pg'`로 멈춰요. 여기서는 `pg`가 붙으려다 실패했어요.",
+            "`server-only`는 Next의 빌드가 보는 표시예요. 연결할 주소와는 상관없어요.",
+            "연결을 닫는 줄이에요. 이 오류는 붙기 전에 났어요."
+          ],
+          "explain": "`DATABASE_URL`이 비면 `pg`는 기본값인 이 컴퓨터의 5432번으로 붙어요. `next dev`는 `.env.local`을 저절로 읽지만 `node`는 `--env-file`을 줘야 읽어요.",
+          "page": 27
+        }
+      ]
+    },
+    {
+      "part": "실제 상황",
+      "questions": [
+        {
+          "id": "r1",
+          "q": "Vercel에 `DATABASE_URL`을 넣지 않고 배포했더니 빌드가 `Failed to collect page data for /api/menus`로 멈췄어요. 왜 빌드 때도 값이 필요한가요?",
+          "choices": [
+            "Vercel이 `.env.example`의 이름을 검사하기 때문이에요",
+            "빌드가 페이지를 미리 만들며 표를 읽기 때문이에요",
+            "`pg`가 설치될 때 DB에 붙어 보기 때문이에요"
+          ],
+          "answer": 1,
+          "notes": [
+            "`.env.example`은 사람이 읽는 파일이에요. 빌드는 이 파일을 보지 않아요.",
+            "",
+            "`pg`는 `pool.query`를 부를 때 처음 붙어요. 설치할 때는 붙지 않아요."
+          ],
+          "explain": "빌드가 페이지를 미리 만들며 표를 읽어서 빌드 환경에도 값이 있어야 해요. 다만 지금은 `/admin`을 누구나 열 수 있으니, 3강에서 사장님 확인을 넣은 뒤에 Vercel 환경 변수에 넣고 배포해요.",
+          "page": 31
+        },
+        {
+          "id": "r2",
+          "q": "팀원과 나눌 `.env.example`의 `DATABASE_URL` 줄로 알맞은 것은 무엇인가요?",
+          "choices": [
+            "진짜 비밀번호까지 채운 Transaction pooler 문자열",
+            "`NEXT_PUBLIC_DATABASE_URL=`로 시작하고 값은 비운 줄",
+            "`[YOUR-PASSWORD]`처럼 자리만 적은 연결 문자열"
+          ],
+          "answer": 2,
+          "notes": [
+            "`.env.example`은 GitHub에 올라가요. 진짜 비밀번호를 적으면 저장소를 보는 사람이 모두 읽어요.",
+            "팀원이 이 이름을 그대로 쓰면 비밀번호가 브라우저 파일에 들어가요.",
+            ""
+          ],
+          "explain": "`.env.example`에는 이름과 모양만 적어요. `.env.local`은 올리지 않고, 팀원은 복사해서 자리만 Connect 창 값으로 채워요.",
+          "page": 30
+        },
+        {
+          "id": "r3",
+          "q": "Transaction pooler(6543)에서 아래처럼 `name`을 붙인 쿼리를 피하라고 하는 까닭은 무엇인가요?",
+          "code": "await pool.query({\n  name: \"menu-by-id\",\n  text: \"select * from menus where id = $1\",\n  values: [id],\n});",
+          "choices": [
+            "다음 요청이 다른 연결을 빌리면 저장한 문장이 없어요",
+            "`name`을 붙인 쿼리에는 `$1` 자리를 쓸 수 없어요",
+            "`name`을 붙인 쿼리는 RLS를 건너뛰어요"
+          ],
+          "answer": 0,
+          "notes": [
+            "",
+            "`name`을 붙여도 `values`는 그대로 써요. 문제는 문장을 저장해 둔 연결이 바뀌는 거예요.",
+            "RLS를 건너뛰는지는 접속한 역할이 정해요. 쿼리에 이름을 붙이는 것과 상관없어요."
+          ],
+          "explain": "공유 풀러는 prepared statement를 지원하지 않아요. `pg`는 `name`을 줄 때만 이름 붙인 문장을 만들어서, 이 과정 코드처럼 `name` 없이 보내면 돼요.",
+          "page": 32
+        }
+      ]
+    }
+  ]
+}

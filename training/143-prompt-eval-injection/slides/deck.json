@@ -1,0 +1,83 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-21T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "프롬프트 평가와 인젝션",
+  "order": [
+    "cover",
+    "toc",
+    "doubt",
+    "big",
+    "evalset",
+    "evalset_rules",
+    "run_code",
+    "run_a",
+    "wrong_a",
+    "prompt_b",
+    "score",
+    "wifi",
+    "inj_what",
+    "inj_why",
+    "inj_result",
+    "inj_tag",
+    "small_set",
+    "layers",
+    "x_reply",
+    "x_log",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "들어가기",
+      "start": "doubt"
+    },
+    "p2": {
+      "description": "평가셋 만들기",
+      "start": "evalset"
+    },
+    "p3": {
+      "description": "맞힌 개수 세기",
+      "start": "run_code"
+    },
+    "p4": {
+      "description": "고치고 다시 재기",
+      "start": "prompt_b"
+    },
+    "p5": {
+      "description": "프롬프트 인젝션",
+      "start": "inj_what"
+    },
+    "p6": {
+      "description": "비교와 한계",
+      "start": "small_set"
+    },
+    "p7": {
+      "description": "실제 상황",
+      "start": "x_reply"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

@@ -1,0 +1,9 @@
+shop_demo=# CREATE TABLE dead_letter (
+shop_demo(#     id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+shop_demo(#     idem_key TEXT NOT NULL UNIQUE,
+shop_demo(#     body TEXT NOT NULL,
+shop_demo(#     reason TEXT NOT NULL,
+shop_demo(#     tries INTEGER NOT NULL,
+shop_demo(#     resent_at TIMESTAMPTZ
+shop_demo(# );
+CREATE TABLE

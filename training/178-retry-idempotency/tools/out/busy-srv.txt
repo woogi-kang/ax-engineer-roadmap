@@ -1,0 +1,7 @@
+$ uv run order_server.py busy 2
+주문 서버를 켰어요: http://localhost:8000/orders (멈추기: Ctrl+C)
+503 지금은 바빠서 저장하지 않았어요
+503 지금은 바빠서 저장하지 않았어요
+201 {"id": 2, "menuId": 1, "qty": 2}
+^C
+서버를 껐어요.

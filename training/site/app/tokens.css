@@ -1,140 +1,171 @@
-/* 디자인 토큰: 핸드북 스타일의 값이에요. 처음에는 밝은 화면이고, 오른쪽 위 버튼으로 어둡게 바꿔요. */
+/* 디자인 토큰: Concept 04 v2 (Luminous Craft · Calm Single-Key).
+   기본은 밝은 화면(#F7F8FA 캔버스 + #FFFFFF 카드 + 단일 키컬러 Royal Blue #2563EB)이고,
+   오른쪽 위 버튼으로 어두운 화면(data-theme="dark")으로 바꿔요. */
 :root {
-  --bg: #f6f5f1;
+  --bg: #f7f8fa;
   --side: #ffffff;
   --card: #ffffff;
-  --hover: #f0efeb;
-  --code: #efeee9;
-  --inline-code-bg: #e7edf8;
-  --inline-code-ink: #1b439b;
-  --inline-code-line: #c7d5f0;
-  --tbl-head: #dfe5f0;
-  --tbl-row: #f2f4f8;
-  --tbl-line: #cfd6e3;
-  --ink: #1d2330;
-  --sub: #4a5262;
-  --mute: #666d7c;
-  --line: #e1ded6;
-  --line2: #c9c5ba;
-  --ac: #2459c9;
+  --surface-subtle: #f1f5f9;
+  --hover: #f8fafc;
+  --nav-bg: rgba(255, 255, 255, 0.88);
+  --code: #f1f5f9;
+  --inline-code-bg: #eff6ff;
+  --inline-code-ink: #1d4ed8;
+  --inline-code-line: #dbeafe;
+  --tbl-head: #f8fafc;
+  --tbl-row: #fafbfc;
+  --tbl-line: rgba(15, 23, 42, 0.08);
+  --ink: #0f172a;
+  --sub: #334155;
+  --mute: #64748b;
+  --subtle-ink: #94a3b8;
+  --line: rgba(15, 23, 42, 0.09);
+  --line2: rgba(15, 23, 42, 0.15);
+  /* 단일 주 키컬러 (Royal Blue) */
+  --ac: #2563eb;
+  --ac-hover: #1d4ed8;
   --ac-ink: #ffffff;
-  --ac-s: #e5ecfa;
-  --ac-line: #c9d7f5;
-  --ok: #1f7a4d;
-  --ok-s: #e8f4ee;
-  --warn: #9a5b00;
-  --warn-s: #f8efdf;
-  --err: #a33131;
-  --err-s: #f8e6e6;
-  --cover-bg: #1d2330;
+  --ac-s: #eff6ff;
+  --ac-line: #dbeafe;
+  /* 의미 상태 색 (장식 금지, 상태 표시에만 사용) */
+  --ok: #047857;
+  --ok-s: #ecfdf5;
+  --ok-line: #a7f3d0;
+  --warn: #b45309;
+  --warn-s: #fffbeb;
+  --warn-line: #fde68a;
+  --err: #dc2626;
+  --err-s: #fef2f2;
+  --err-line: #fecaca;
+  --cover-bg: #0f172a;
   --logo-bg: #ffffff;
-  --scrim: rgba(29, 35, 48, 0.4);
-  --shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+  --scrim: rgba(15, 23, 42, 0.42);
+  --shadow: 0 20px 50px rgba(15, 23, 42, 0.16);
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-card: 0 2px 12px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --shadow-card-hover: 0 10px 26px -6px rgba(15, 23, 42, 0.08), 0 3px 8px -2px rgba(15, 23, 42, 0.04);
+  --shadow-elevated: 0 18px 42px -12px rgba(15, 23, 42, 0.12), 0 4px 12px -4px rgba(15, 23, 42, 0.06);
+  --shadow-pill: 0 8px 24px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-cta: 0 6px 16px -4px rgba(37, 99, 235, 0.34);
   --font-sans: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --font-mono: "D2Coding", ui-monospace, Menlo, Consolas, monospace;
-  --top-h: 56px;
-  --side-w: 260px;
+  --top-h: 64px;
+  --side-w: 264px;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --bg: #15181e;
-  --side: #1a1e25;
-  --card: #1f242c;
-  --hover: #262c35;
-  --code: #262c35;
-  --inline-code-bg: #22304a;
-  --inline-code-ink: #a8c7ff;
-  --inline-code-line: #364e78;
-  --tbl-head: #2a3446;
-  --tbl-row: #232a36;
-  --tbl-line: #394354;
-  --ink: #eceae4;
-  --sub: #b9bec8;
-  --mute: #8f96a3;
-  --line: #2c323c;
-  --line2: #434a57;
-  --ac: #7aa4f2;
-  --ac-ink: #0e1420;
-  --ac-s: #1e2a42;
-  --ac-line: #34507f;
-  --ok: #6fcf98;
-  --ok-s: #173325;
-  --warn: #e2a64b;
-  --warn-s: #36291a;
-  --err: #ee8a8a;
-  --err-s: #3a1e20;
-  --cover-bg: #0f1217;
-  --logo-bg: #f4f2ed;
-  --scrim: rgba(0, 0, 0, 0.55);
-  --shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  --bg: #0b0f19;
+  --side: #0f1523;
+  --card: #131a29;
+  --surface-subtle: #1a2336;
+  --hover: #1b2438;
+  --nav-bg: rgba(15, 21, 35, 0.88);
+  --code: #1a2336;
+  --inline-code-bg: rgba(59, 130, 246, 0.16);
+  --inline-code-ink: #93c5fd;
+  --inline-code-line: rgba(96, 165, 250, 0.32);
+  --tbl-head: #182133;
+  --tbl-row: #101725;
+  --tbl-line: rgba(148, 163, 184, 0.14);
+  --ink: #f1f5f9;
+  --sub: #cbd5e1;
+  --mute: #94a3b8;
+  --subtle-ink: #64748b;
+  --line: rgba(148, 163, 184, 0.14);
+  --line2: rgba(148, 163, 184, 0.24);
+  --ac: #60a5fa;
+  --ac-hover: #93c5fd;
+  --ac-ink: #09111f;
+  --ac-s: rgba(59, 130, 246, 0.16);
+  --ac-line: rgba(96, 165, 250, 0.36);
+  --ok: #34d399;
+  --ok-s: rgba(16, 185, 129, 0.15);
+  --ok-line: rgba(52, 211, 153, 0.32);
+  --warn: #fbbf24;
+  --warn-s: rgba(245, 158, 11, 0.16);
+  --warn-line: rgba(251, 191, 36, 0.32);
+  --err: #f87171;
+  --err-s: rgba(239, 68, 68, 0.16);
+  --err-line: rgba(248, 113, 113, 0.34);
+  --cover-bg: #070a12;
+  --logo-bg: #f1f5f9;
+  --scrim: rgba(0, 0, 0, 0.6);
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.32), 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-card-hover: 0 14px 32px -6px rgba(0, 0, 0, 0.45);
+  --shadow-elevated: 0 22px 48px -12px rgba(0, 0, 0, 0.58), 0 4px 14px -4px rgba(0, 0, 0, 0.35);
+  --shadow-pill: 0 10px 28px rgba(0, 0, 0, 0.42), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-cta: 0 6px 18px -4px rgba(59, 130, 246, 0.38);
   color-scheme: dark;
 }
 
-/* 코드 칸(IDE): 밝은 화면에서도 VS Code Dark+ 판을 그대로 써요. 글과 코드가 한눈에 갈려요.
+/* 코드 칸(IDE): 밝은 화면에서도 어두운 IDE 판을 그대로 써요. 글과 코드가 한눈에 갈려요.
    교안 코드 칸(lib/highlight.ts가 shiki dark-plus 색을 칸마다 적어요), 실습 편집기(practice.css), 문제 코드, 터미널이 같이 써요. */
 :root {
-  --ide-bg: #1e1e1e;
-  --ide-head: #252526;
-  --ide-line: #3c3c3c;
-  --ide-code: #2b2d30;
-  --ide-mute: #9d9d9d;
-  --ide-gutter: #6e7681;
+  --ide-bg: #161a23;
+  --ide-head: #1e2430;
+  --ide-line: #2d3548;
+  --ide-code: #232a38;
+  --ide-mute: #94a3b8;
+  --ide-gutter: #64748b;
   --ide-sel: #264f78;
-  --ide-now: #2a2d2e;
+  --ide-now: rgba(37, 99, 235, 0.22);
   --ide-prompt: #4ec9b0;
-  --ide-warn: #e2a64b;
+  --ide-warn: #fbbf24;
   --ide-err: #f48771;
   --ide-dot-r: #ff5f56;
   --ide-dot-y: #ffbd2e;
   --ide-dot-g: #27c93f;
-  --syn-fg: #d4d4d4;
-  --syn-kw: #569cd6;
+  --syn-fg: #e2e8f0;
+  --syn-kw: #93c5fd;
   --syn-ctl: #c586c0;
-  --syn-str: #ce9178;
-  --syn-num: #b5cea8;
-  --syn-fn: #dcdcaa;
-  --syn-var: #9cdcfe;
+  --syn-str: #86efac;
+  --syn-num: #fcd34d;
+  --syn-fn: #7dd3fc;
+  --syn-var: #e2e8f0;
   --syn-type: #4ec9b0;
-  --syn-cm: #6a9955;
-  --syn-pn: #d4d4d4;
-  --syn-tag: #808080;
+  --syn-cm: #64748b;
+  --syn-pn: #cbd5e1;
+  --syn-tag: #94a3b8;
   /* 슬라이드 재생 버튼과 직접 해 보기 그림 색 */
   --play-bg: #ffffff;
-  --play-ink: #1d2330;
-  --play-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-  --play-scrim: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.3) 60%, rgba(0, 0, 0, 0.38) 100%);
+  --play-ink: #0f172a;
+  --play-shadow: 0 8px 24px rgba(15, 23, 42, 0.3);
+  --play-scrim: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.42) 0%, rgba(15, 23, 42, 0.3) 60%, rgba(15, 23, 42, 0.38) 100%);
   --lab-pt: #d66b37;
-  --lab-ink: #1d2330;
+  --lab-ink: #0f172a;
   --lab-margin: #31596a;
   --lab-pad: #f3c387;
   --lab-core-fg: #064f42;
   --lab-core-bg: #c9eee1;
 }
 
-/* ===== 디자인 시스템 v1 (DESIGN.md) =====
+/* ===== 디자인 시스템 v2 (DESIGN.md) =====
    색 말고도 글자 크기, 굵기, 간격, 모서리, 폭을 여기서만 정해요.
    화면 CSS에는 숫자 대신 이 이름을 써요. 도해(components/visuals)와 실습 칸 안쪽 그림은 예외예요. */
 :root {
-  /* 글자 크기: 8단계만 써요 */
+  /* 글자 크기 */
   --fs-xs: 12px;   /* 표시, 번호 옆 작은 글 */
   --fs-sm: 13px;   /* 날짜, 개수, 보조 정보 */
   --fs-ui: 14px;   /* 버튼, 거르기, 표, 목차 */
   --fs-body: 16px; /* 본문 */
-  --fs-lede: 18px; /* 화면 머리 한 줄 설명 */
+  --fs-lede: 17px; /* 화면 머리 한 줄 설명 */
   --fs-h3: 18px;   /* 항목 제목 */
-  --fs-h2: 22px;   /* 절 제목 */
-  --fs-h1: clamp(28px, 3vw, 34px);
+  --fs-h2: clamp(21px, 2.1vw, 24px); /* 절 제목 */
+  --fs-h1: clamp(28px, 3.2vw, 36px);
   --fs-display: clamp(32px, 4.2vw, 48px); /* 첫 화면 머리에만 */
   --fs-mono: 0.9em;
-  /* 굵기: 네 가지만 써요 */
+  /* 굵기 */
   --fw-regular: 400;
   --fw-medium: 500;
   --fw-semibold: 600;
   --fw-bold: 700;
+  --fw-extra: 800;
   /* 줄 간격 */
-  --lh-tight: 1.3;
-  --lh-snug: 1.45;
-  --lh-body: 1.65;
+  --lh-tight: 1.26;
+  --lh-snug: 1.48;
+  --lh-body: 1.66;
   /* 간격: 4의 배수 */
   --sp-1: 4px;
   --sp-2: 8px;
@@ -146,16 +177,18 @@
   --sp-10: 40px;
   --sp-14: 56px;
   --sp-20: 80px;
-  /* 모서리: 세 가지와 동그라미 */
-  --r-s: 6px;   /* 표시, 칩, 코드 */
-  --r-m: 10px;  /* 카드, 버튼, 입력 칸, 표 */
-  --r-l: 14px;  /* 슬라이드, 큰 그림 */
+  /* 모서리 */
+  --r-s: 8px;    /* 표시, 칩, 코드 */
+  --r-m: 12px;   /* 버튼, 입력 칸, 작은 카드 */
+  --r-l: 18px;   /* 카드, 목록 패널, 슬라이드 */
+  --r-xl: 22px;  /* 주요 워크스페이스 카드 */
   --r-full: 999px;
   /* 폭: 화면 틀은 하나, 글 줄 길이는 하나 */
-  --w-page: 1040px;   /* 강의 본문을 뺀 모든 화면의 틀 */
+  --w-page: 1140px;   /* 강의 본문을 뺀 모든 화면의 틀 */
+  --w-narrow: 1040px; /* AX 허브 등 집중형 1열 레이아웃 */
   --w-text: 720px;    /* 설명 문단, 머리 설명, 마크다운 본문 */
   --w-lesson: 1084px; /* 목차가 옆에 붙는 강의 화면 */
   /* 움직임 */
-  --t-fast: 120ms;
-  --t-ui: 180ms;
+  --t-fast: 140ms;
+  --t-ui: 200ms;
 }

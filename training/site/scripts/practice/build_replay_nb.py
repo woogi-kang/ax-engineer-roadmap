@@ -56,6 +56,8 @@ def parse(path):
         if m:
             cur = {"cmd": ast.literal_eval(m.group(2)), "out": []}
             scenes[-1]["cells"].append(cur)
+        elif raw.startswith("$ "):  # 노트북 뒤에 친 셸 명령(ls 등)의 출력은 마지막 셀에 붙이지 않아요
+            cur = None
         elif cur is not None:
             cur["out"].append(raw)
     return setup, scenes
@@ -114,7 +116,7 @@ def main():
         if title and not re.search("[가-힣]", title):
             title = None
         cid = re.sub(r"[^\w-]+", "-", cid).strip("-")
-        cells.append({"id": cid, "page": p["no"], "title": title or p["title"], "part": deck.part(p["no"]), "steps": steps})
+        cells.append({"id": cid, "page": p["no"], "title": title or p["title"], "part": deck.part(p["no"]), **({} if cid == "setup" else {"nb": True}), "steps": steps})
         return True
 
     # 설치 명령: 덱에 나오는 명령만

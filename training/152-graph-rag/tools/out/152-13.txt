@@ -1,0 +1,2 @@
+NAMES     IMAGE           PORTS
+graph     neo4j:2026.11   0.0.0.0:7474->7474/tcp, 7473/tcp, 0.0.0.0:7687->7687/tcp

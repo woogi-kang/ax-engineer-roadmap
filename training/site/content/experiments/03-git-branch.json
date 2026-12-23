@@ -1,0 +1,37 @@
+{
+  "scene": "git",
+  "slide": 15,
+  "title": "합친 결과는 어느 브랜치가 받을까?",
+  "why": "merge는 지금 서 있는 브랜치가 다른 브랜치의 커밋을 받아 오는 명령이에요. 받을 쪽으로 먼저 옮겨 가야 해요.",
+  "start": {
+    "commits": [
+      { "id": "A", "msg": "첫 화면", "files": { "index.html": "첫 화면" } },
+      { "id": "B", "msg": "로그인 화면", "parents": ["A"], "files": { "index.html": "첫 화면", "login.html": "로그인 화면" } }
+    ],
+    "branches": { "main": "A", "login": "B" },
+    "head": "login"
+  },
+  "view": ["areas", "graph"],
+  "intro": "main의 '첫 화면' 커밋에서 login 브랜치를 만들고 '로그인 화면' 커밋을 하나 더 했어요. 지금 login에 있어요.",
+  "steps": [
+    { "run": "git switch main", "note": "HEAD가 main으로 옮겨 갔어요. 작업 폴더에서 login.html이 빠졌지만 커밋과 이름표는 그대로예요." },
+    { "run": "git merge login", "note": "main이 같은 길 위의 '로그인 화면'까지 따라왔어요(fast-forward). 새 merge 커밋은 생기지 않아요." },
+    { "run": "git branch", "note": "두 이름표가 같은 커밋을 가리켜요. 다 쓴 login은 git branch -d login으로 지워도 돼요." }
+  ],
+  "predict": {
+    "after": 2,
+    "ask": "main에서 git merge login을 치면 main 이름표는 어느 커밋을 가리킬까요?",
+    "options": ["첫 화면", "로그인 화면", "새로 생긴 merge 커밋"],
+    "answer": "로그인 화면",
+    "expect": { "tip": "main", "map": { "Merge branch 'login'": "새로 생긴 merge 커밋" } },
+    "why": "main에는 login과 갈라진 새 커밋이 없어서, 이름표만 앞으로 옮기면 돼요. 이걸 fast-forward라고 해요."
+  },
+  "again": {
+    "run": "git merge login",
+    "ask": "마지막 화면에서 git merge login을 한 번 더 치면 새 커밋이 생길까요?",
+    "options": ["안 생겨요", "생겨요"],
+    "answer": "안 생겨요",
+    "expect": { "result": true, "map": { "noop": "안 생겨요", "ok": "생겨요" } },
+    "why": "main이 이미 login의 커밋을 모두 갖고 있어서 Already up to date.만 나와요."
+  }
+}

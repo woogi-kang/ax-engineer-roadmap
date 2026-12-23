@@ -87,7 +87,7 @@ if (links.length !== routes.length || routes.some(route => !links.includes(route
 }
 // 로드맵의 접힌 절도 원문에서 연결한 제목 주소로 열려야 해요.
 for (const name of fs.readdirSync(OUT, { recursive: true })) {
-  if (!name.endsWith("index.html") || name.startsWith("decks/")) continue;
+  if (!name.endsWith("index.html") || name.startsWith("decks/") || name.startsWith("projects/")) continue;
   const html = fs.readFileSync(path.join(OUT, name), "utf8").split("<script>self.__next_f")[0];
   if (name.startsWith("roadmap/")) {
     const ids = Array.from(html.matchAll(/\sid="([^"]+)"/g), m => m[1]);
@@ -110,10 +110,10 @@ for (const { dir } of cur.chapters) {
 const experiments = JSON.parse(fs.readFileSync(path.join(SITE, "content/experiments.json"), "utf8"));
 // 새 장면으로 옮긴 수업은 content/experiments/<폴더>.json에 따로 있어요. 슬라이드 쪽 번호는 slide에 적어요.
 const tryDir = path.join(SITE, "content/experiments");
-for (const file of fs.existsSync(tryDir) ? fs.readdirSync(tryDir) : []) {
-  if (!file.endsWith(".json")) continue;
+for (const file of fs.existsSync(tryDir) ? fs.readdirSync(tryDir, { recursive: true }) : []) { // 번외는 extras/주제.json이에요.
+  if (!file.endsWith(".json") || file.startsWith("recorded" + path.sep)) continue;
   const data = JSON.parse(fs.readFileSync(path.join(tryDir, file), "utf8"));
-  experiments[file.replace(/\.json$/, "")] = { page: data.slide };
+  experiments[file.replace(/\.json$/, "")] = { page: (data.scenes?.[0] ?? data).slide };
 }
 const folders = new Set(routes.map(route => route.replace(/^chapters\//, "")));
 for (const dir of Object.keys(experiments)) {

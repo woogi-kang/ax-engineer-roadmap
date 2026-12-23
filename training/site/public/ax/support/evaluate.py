@@ -63,12 +63,15 @@ def evaluate(tickets, answers, mode, threshold):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--threshold", type=int, default=90, help="자동 안내 기준점 (0~100)")
-    threshold = parser.parse_args().threshold
+    parser.add_argument("--tickets", default="tickets.csv", help="문의 파일 이름")
+    parser.add_argument("--answers", default="answers.csv", help="정답 파일 이름")
+    args = parser.parse_args()
+    threshold = args.threshold
     if not 0 <= threshold <= 100:
         parser.error("기준점은 0부터 100까지의 정수로 넣어 주세요.")
 
-    tickets = read_rows("tickets.csv")
-    answers = read_rows("answers.csv")
+    tickets = read_rows(args.tickets)
+    answers = read_rows(args.answers)
     if not tickets or tickets.keys() != answers.keys():
         raise ValueError("문의와 정답 파일의 번호가 같은지 확인해 주세요.")
     if any(row["expected"] not in {"안내", "검토"} for row in answers.values()):

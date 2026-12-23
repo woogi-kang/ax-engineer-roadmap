@@ -5,14 +5,20 @@
       "questions": [
         {
           "id": "a1",
-          "q": "`const menus = [\"아메리카노\", \"라떼\", \"모카\"];`에서 마지막 칸 `\"모카\"`를 꺼내는 방법으로 맞는 것은 무엇인가요?",
+          "q": "마지막 칸 `\"테라스\"`를 꺼내는 코드는 무엇인가요?",
+          "code": "const seats = [\"창가\", \"가운데\", \"문 앞\", \"테라스\"];",
           "choices": [
-            "`menus[menus.length - 1]`",
-            "`menus[menus.length]`",
-            "`menus[-1]`"
+            "`seats[seats.length - 1]`",
+            "`seats[4]`",
+            "`seats[-1]`"
           ],
           "answer": 0,
-          "explain": "배열 번호는 0부터 시작해서 마지막 번호는 `menus.length - 1`이에요. `menus[3]`이나 `menus[-1]`은 `undefined`가 나와요.",
+          "notes": [
+            "",
+            "칸은 4개지만 번호는 0부터 3까지예요. 4번 칸은 없어서 `undefined`가 나와요.",
+            "파이썬은 `-1`이 마지막 칸이지만 JS 배열에는 `-1`번 칸이 없어요. `undefined`가 나와요."
+          ],
+          "explain": "번호는 0부터 세서 마지막 번호가 칸 수보다 하나 작아요. `seats.length`가 4라서 `seats[3]`을 꺼내요.",
           "page": 7
         },
         {
@@ -20,10 +26,15 @@
           "q": "`const menus = [\"아메리카노\", \"라떼\", \"모카\"];` 뒤에 `menus[1] = \"바닐라라떼\";`와 `menus = [\"녹차\"];`를 각각 실행하면 어떻게 되나요?",
           "choices": [
             "둘 다 `TypeError`가 나요",
-            "`menus[1]`을 바꾸는 건 되고, `menus = [\"녹차\"]`로 배열 자체를 바꾸면 `TypeError`가 나요",
+            "`menus[1]`은 바뀌고, `menus = [\"녹차\"];`에서 `TypeError`가 나요",
             "둘 다 오류 없이 바뀌어요"
           ],
           "answer": 1,
+          "notes": [
+            "`const`가 막는 것은 변수에 다른 배열을 다시 담는 일이에요. 배열 안의 칸은 고칠 수 있어요.",
+            "",
+            "`menus`를 `let`으로 만들었다면 둘 다 돼요. `const`라서 새 배열을 담는 줄이 막혀요."
+          ],
           "explain": "`const`로 만든 배열도 칸 안의 값은 바꿀 수 있지만, 변수 `menus`에 새 배열을 다시 넣는 건 막혀요.",
           "page": 8
         },
@@ -36,6 +47,11 @@
             "`false`와 `-1`"
           ],
           "answer": 2,
+          "notes": [
+            "`includes`는 맞았어요. `indexOf`는 없을 때 `undefined`가 아니라 숫자 `-1`을 돌려줘요.",
+            "둘이 바뀌었어요. `true`나 `false`로 답하는 쪽이 `includes`예요.",
+            ""
+          ],
           "explain": "`includes()`는 있는지 없는지 `true`/`false`로, `indexOf()`는 위치를 숫자로 알려 주며 없으면 `-1`을 돌려줘요.",
           "page": 10
         }
@@ -53,19 +69,30 @@
             "`prices.forEach((p) => p + 500)`"
           ],
           "answer": 0,
+          "notes": [
+            "",
+            "`filter`는 함수가 돌려준 값이 참이면 원래 칸을 남겨요. `p + 500`은 모두 참이라 가격이 그대로 든 배열이 나와요.",
+            "`forEach`는 칸마다 함수를 부르기만 해요. 새 배열은 만들지 않아요."
+          ],
           "explain": "`map`은 칸마다 함수를 실행해 바꾼 값으로 새 배열을 만들어요.",
           "page": 13
         },
         {
           "id": "m2",
-          "q": "`prices.filter((p) => p >= 5000).map((p) => p + 500)`을 `[4500, 5000, 6500, 3000]`에 실행하면 결과는 무엇인가요?",
+          "q": "무엇이 찍히나요?",
+          "code": "const stocks = [3, 0, 12, 7];\nconst result = stocks.map((n) => n * 2).filter((n) => n > 10);\nconsole.log(result);",
           "choices": [
-            "`[5000, 6500]`",
-            "`[5500, 7000]`",
-            "`[5000, 5500, 7000, 3500]`"
+            "`[ 24 ]`",
+            "`[ 24, 14 ]`",
+            "`[ 12, 7 ]`"
           ],
           "answer": 1,
-          "explain": "`filter`로 5000 이상인 `[5000, 6500]`만 먼저 고른 뒤, `map`으로 각 값에 500을 더해 `[5500, 7000]`이 돼요.",
+          "notes": [
+            "`filter`를 먼저 하면 12만 남아서 이렇게 돼요. 이 코드는 `map`으로 두 배를 만든 뒤에 골라요.",
+            "",
+            "고르는 대상은 두 배로 바뀐 배열이에요. 바뀐 숫자가 그대로 남아요."
+          ],
+          "explain": "왼쪽부터 차례로 해요. `map`이 `[6, 0, 24, 14]`를 만들고, `filter`가 그중 10보다 큰 24와 14를 남겨요.",
           "page": 15
         }
       ]
@@ -75,14 +102,20 @@
       "questions": [
         {
           "id": "o1",
-          "q": "`const latte = { name: \"라떼\", price: 5000 };`과 `const key = \"price\";`가 있을 때 `latte[key]`와 `latte.key`의 결과는 각각 무엇인가요?",
+          "q": "무엇이 찍히나요?",
+          "code": "const guest = { name: \"하늘\", seats: 2 };\nconst key = \"seats\";\nconsole.log(guest[key], guest.key);",
           "choices": [
-            "`5000`과 `5000`",
-            "`undefined`와 `5000`",
-            "`5000`과 `undefined`"
+            "`2 2`",
+            "`undefined 2`",
+            "`2 undefined`"
           ],
           "answer": 2,
-          "explain": "키 이름이 변수에 들어 있을 때는 대괄호 `latte[key]`를 써야 해요. `latte.key`는 문자 그대로 `\"key\"`라는 이름의 키를 찾아 `undefined`가 나와요.",
+          "notes": [
+            "`guest.key`는 변수 `key`를 보지 않아요. 이름이 `key`인 칸을 찾아요.",
+            "둘이 바뀌었어요. 변수에 든 이름으로 꺼내는 쪽이 대괄호예요.",
+            ""
+          ],
+          "explain": "`guest[key]`는 변수 `key`에 든 `\"seats\"`로 꺼내서 2예요. `guest.key`는 `key`라는 칸이 없어서 `undefined`예요.",
           "page": 19
         },
         {
@@ -94,6 +127,11 @@
             "`latte.pop(\"name\");`"
           ],
           "answer": 0,
+          "notes": [
+            "",
+            "`del`은 파이썬 문법이에요. JS에서 쓰면 `SyntaxError`가 나요.",
+            "`pop`은 배열의 맨 뒤 칸을 꺼내는 메서드예요. 객체에는 없어서 `TypeError`가 나요."
+          ],
           "explain": "파이썬은 `del d[\"name\"]`이지만 자바스크립트는 `delete latte.name;`을 써요.",
           "page": 20
         },
@@ -106,6 +144,11 @@
             "`Object.values(menu)`"
           ],
           "answer": 1,
+          "notes": [
+            "키만 든 배열이라 값이 없어요. 값까지 짝으로 주는 것은 `entries`예요.",
+            "",
+            "값만 든 배열이라 어느 메뉴의 값인지 알 수 없어요."
+          ],
           "explain": "`Object.entries(menu)`는 `[키, 값]` 짝의 배열을 돌려주므로 `for...of`로 키와 값을 같이 꺼내 쓸 수 있어요.",
           "page": 22
         }
@@ -123,19 +166,30 @@
             "`console.table(cart)`"
           ],
           "answer": 2,
+          "notes": [
+            "객체가 담긴 배열이 대괄호와 중괄호 모양 그대로 찍혀요. 표로 그려 주지는 않아요.",
+            "`console.grid`라는 메서드는 없어요. 부르면 `TypeError`가 나요.",
+            ""
+          ],
           "explain": "`console.table(cart)`를 쓰면 객체 배열의 각 키를 열 이름으로 해서 표로 그려 줘요.",
           "page": 25
         },
         {
           "id": "c2",
-          "q": "`cart` 배열에서 메뉴 이름만 뽑은 배열을 만드는 코드는 무엇인가요?",
+          "q": "무엇이 찍히나요?",
+          "code": "const guests = [\n  { name: \"하늘\", seats: 2 },\n  { name: \"바다\", seats: 5 },\n  { name: \"별\", seats: 4 },\n];\nconsole.log(guests.filter((g) => g.seats >= 4).map((g) => g.name));",
           "choices": [
-            "`cart.map((item) => item.name)`",
-            "`cart.filter((item) => item.name)`",
-            "`cart.name`"
+            "`[ '바다', '별' ]`",
+            "`[ '바다' ]`",
+            "`[ { name: '바다', seats: 5 }, { name: '별', seats: 4 } ]`"
           ],
           "answer": 0,
-          "explain": "`cart`의 각 칸이 객체이므로 `map`으로 각 `item`에서 `item.name`을 꺼내 새 배열을 만들어요.",
+          "notes": [
+            "",
+            "`>=`는 4도 들어가요. 4명인 별도 남아요.",
+            "`filter`까지만 한 모양이에요. 뒤의 `map`이 이름만 뽑아요."
+          ],
+          "explain": "`filter`가 4명 이상인 객체 두 개를 남기고, `map`이 그 객체에서 `name`만 꺼내 새 배열을 만들어요.",
           "page": 26
         }
       ]
@@ -145,14 +199,20 @@
       "questions": [
         {
           "id": "e1",
-          "q": "`const latte = { name: \"라떼\", price: 5000 };`에서 `latte.nmae`처럼 키 오타를 낸 뒤 `latte.nmae.length`를 읽으면 어떻게 되나요?",
+          "q": "키 이름 `menu`를 `mneu`로 잘못 쳤어요. 실행하면 어떻게 되나요?",
+          "code": "const order = { menu: \"모카\", qty: 2 };\nconsole.log(order.mneu);\nconsole.log(order.mneu.length);",
           "choices": [
-            "`0`이 나와요",
-            "`latte.nmae`가 `undefined`라서 `.length`를 읽는 줄에서 `TypeError`가 나요",
-            "`\"라떼\"`의 길이 `2`가 나와요"
+            "둘째 줄에서 바로 `TypeError`가 나요",
+            "`undefined`가 찍히고, 셋째 줄에서 `TypeError`가 나요",
+            "`undefined`가 두 번 찍혀요"
           ],
           "answer": 1,
-          "explain": "없는 키는 오류 대신 `undefined`를 돌려주고, 그 `undefined`에 점(`.length`)을 찍는 다음 줄에서 `Cannot read properties of undefined` 오류가 나요.",
+          "notes": [
+            "없는 키를 꺼내는 것만으로는 오류가 나지 않아요. 둘째 줄은 `undefined`를 찍고 지나가요.",
+            "",
+            "`undefined`에 점을 한 번 더 찍으면 꺼낼 것이 없어서 오류가 나요."
+          ],
+          "explain": "없는 키는 `undefined`예요. 셋째 줄은 그 `undefined`에서 `length`를 꺼내려다 `Cannot read properties of undefined (reading 'length')`가 나요.",
           "page": 28
         },
         {
@@ -164,6 +224,11 @@
             "모든 칸이 `undefined`예요"
           ],
           "answer": 2,
+          "notes": [
+            "더하기는 했지만 `return`이 없어서 결과가 새 배열에 담기지 않아요.",
+            "`map`은 함수가 돌려준 값만 담아요. 돌려준 것이 없다고 원래 값을 대신 넣지 않아요.",
+            ""
+          ],
           "explain": "`map`의 화살표 함수에 중괄호 `{ }`를 썼으면 `return`을 꼭 적어야 해요. 빼먹으면 칸마다 `undefined`가 돌아와요.",
           "page": 29
         },
@@ -176,6 +241,11 @@
             "`(p) => [{ price: p }]`처럼 대괄호로 감싸요"
           ],
           "answer": 0,
+          "notes": [
+            "",
+            "중괄호를 함수 몸통으로 읽어요. `return`이 없으니 칸마다 `undefined`가 담겨요.",
+            "오류는 안 나지만 객체가 배열에 한 번 더 싸여요. 칸마다 객체 하나가 든 배열이 담겨요."
+          ],
           "explain": "소괄호 없이 `{ price: p }`라고 쓰면 자바스크립트가 중괄호를 함수 본문으로 읽어요. 객체를 돌려줄 때는 `({ ... })`로 감싸야 해요.",
           "page": 30
         }
@@ -193,19 +263,30 @@
             "`menus.filter((m) => m.soldOut = false)`"
           ],
           "answer": 1,
+          "notes": [
+            "`soldOut`이 `true`인 칸, 그러니까 품절 메뉴만 남아요.",
+            "",
+            "`=`는 비교가 아니라 값을 담는 기호예요. 모든 메뉴의 `soldOut`이 `false`로 바뀌고 빈 배열이 나와요."
+          ],
           "explain": "`soldOut`이 `false`일 때 `!m.soldOut`이 `true`가 되어 품절되지 않은 메뉴만 남아요.",
           "page": 32
         },
         {
           "id": "s2",
-          "q": "주문 목록 배열을 돌며 메뉴별 주문 수를 객체 `counts`에 셀 때 `if (name in counts)`는 무엇을 확인하나요?",
+          "q": "메뉴별로 세는 코드에서 `if`를 빼고 이렇게 적었어요. 무엇이 찍히나요?",
+          "code": "const votes = [\"A\", \"B\", \"A\"];\nconst counts = {};\nfor (const v of votes) {\n  counts[v] = counts[v] + 1;\n}\nconsole.log(counts);",
           "choices": [
-            "그 메뉴 이름이 `counts` 객체에 이미 키로 있는지 확인해요",
-            "주문 수가 10개를 넘었는지 확인해요",
-            "`orders` 배열이 비어 있는지 확인해요"
+            "`{ A: NaN, B: NaN }`",
+            "`{ A: 2, B: 1 }`",
+            "`{ A: 1, B: 1 }`"
           ],
           "answer": 0,
-          "explain": "이미 있는 키면 `counts[name] + 1`로 늘리고, 처음 나온 키면 `counts[name] = 1`로 새로 넣어요.",
+          "notes": [
+            "",
+            "처음 나온 이름을 1로 넣어 주는 `else`가 있어야 이렇게 나와요.",
+            "없는 칸을 0으로 쳐 주지 않아요. `undefined + 1`은 `NaN`이에요."
+          ],
+          "explain": "처음 나온 이름은 `counts`에 없어서 `undefined + 1`을 계산하고 `NaN`을 담아요. `if (v in counts)`로 있는지 먼저 물어야 해요.",
           "page": 33
         }
       ]

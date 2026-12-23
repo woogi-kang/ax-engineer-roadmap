@@ -23,8 +23,8 @@ def rowy(top, k, h=52):
 # cover
 # =====================================================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 93</p>',
-       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">서버를 기다리고<br>실패해도 안내해요</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · React 14강</p>',
+       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">로딩과 오류<br>상태 처리</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">loading과 error state,<br>try / catch / finally로 이어 붙여요</p>']
 CX = 1180
 for k, (t, c, sub) in enumerate([("불러오는 중…", "#E79A2C", "loading"), ("메뉴 카드 4장", "#5BC48A", "menus"), ("불러오지 못했어요", "#F08A8A", "error")]):
@@ -32,7 +32,7 @@ for k, (t, c, sub) in enumerate([("불러오는 중…", "#E79A2C", "loading"), 
     cov.append(nbox(CX, y, 560, 150, t, c, sub, 2 + k, fs=36, fill="#252C3A", subc="#C9D2E3"))
 cov.append(f'<svg{fade(2)} viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible"><path d="M{CX - 50},190 L{CX - 50},820" stroke="#8D97AA" stroke-width="4" fill="none" stroke-dasharray="10 10"/></svg>')
 cov.append(p(f"position:absolute;left:{CX - 40}px;top:870px;font-family:{MONO};font-size:26px;color:#8D97AA", "서버 요청 하나, 화면 세 갈래", fade(2)))
-W("cover", cov, "오늘은 서버에서 데이터를 받아 올 때 기다리는 동안과 실패했을 때의 화면을 만들어요. 92에서 파이썬 서버의 menus.json을 fetch로 받아 왔어요. 서버가 빠르게 답할 때는 잘 돌아가요. 서버가 느리거나 꺼져 있으면 손님은 빈 화면만 봐요. 그래서 loading과 error state를 하나씩 더하고, 76에서 배운 try, catch, finally를 fetch에 붙여요. 수업에서 try와 catch를 async 함수 밖에 두었더니 오류가 잡히지 않았던 일도 시간 순서로 풀어 봐요. 이 덱은 수업 내용을 복습하도록 정리했어요.")
+W("cover", cov, "오늘은 서버에서 데이터를 받아 올 때 기다리는 동안과 실패했을 때의 화면을 만들어요. 13강에서 파이썬 서버의 menus.json을 fetch로 받아 왔어요. 서버가 빠르게 답할 때는 잘 돌아가요. 서버가 느리거나 꺼져 있으면 손님은 빈 화면만 봐요. 그래서 loading과 error state를 하나씩 더하고, 자바스크립트 10강에서 배운 try, catch, finally를 fetch에 붙여요. 수업에서 try와 catch를 async 함수 밖에 두었더니 오류가 잡히지 않았던 일도 시간 순서로 풀어 봐요. 이 덱은 수업 내용을 복습하도록 정리했어요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
@@ -67,7 +67,7 @@ o.append(tag(ew.left + 40, ew.top + ew.h + 86, "② 답이 와야 메뉴가 채�
 o.append(lspot_off(4))
 o.append(f'<div{rise(4)} style="position:absolute;left:960px;top:{ew.top + ew.h + 170}px;width:864px;box-sizing:border-box;padding:26px 30px;border-radius:16px;background:#FFFFFF;border:2px solid {LINE}">'
          + p(f"font-size:30px;font-weight:700;line-height:1.45;color:{INK}", "그 3초 동안 menus는 빈 배열이에요.<br>'메뉴가 없다'와 '아직 안 왔다'가 똑같이 보여요") + '</div>')
-W("why", o, "92에서 만든 MenuList예요. 서버가 일부러 3초 늦게 답하게 해 놓고 페이지를 열었어요. 먼저 화면을 봐요. 찾는 메뉴가 없어요라는 글이 떠요. 아래 시간 막대처럼 서버를 기다리는 3초 내내 이 글이 떠 있어요. 오른쪽 코드에서 await fetch 줄이 그 3초를 기다리는 줄이에요. 3초가 지나 답이 오면 setMenus가 메뉴를 채우고, 그때서야 카드가 나와요. 기다리는 동안 menus는 빈 배열이라서 88에서 검색 결과가 0개일 때 쓰려고 만든 안내가 뜬 거예요. 손님은 메뉴가 정말 없는 건지, 아직 오는 중인 건지 알 수 없어요." + SHOT + PRET)
+W("why", o, "13강에서 만든 MenuList예요. 서버가 일부러 3초 늦게 답하게 해 놓고 페이지를 열었어요. 먼저 화면을 봐요. 찾는 메뉴가 없어요라는 글이 떠요. 아래 시간 막대처럼 서버를 기다리는 3초 내내 이 글이 떠 있어요. 오른쪽 코드에서 await fetch 줄이 그 3초를 기다리는 줄이에요. 3초가 지나 답이 오면 setMenus가 메뉴를 채우고, 그때서야 카드가 나와요. 기다리는 동안 menus는 빈 배열이라서 9강에서 검색 결과가 0개일 때 쓰려고 만든 안내가 뜬 거예요. 손님은 메뉴가 정말 없는 건지, 아직 오는 중인 건지 알 수 없어요." + SHOT + PRET)
 
 o = [sec("why2")] + head(P1, "서버가 꺼져 있으면 같은 글이 끝까지 남아요")
 bd = Browser(96, 196, 760, "base92_down", h_css=372)
@@ -128,7 +128,7 @@ o.append(spot(4, *bl.rect(pr("lo_slow", "메뉴를"), 14), pad=8))
 o.append(spot_off(5))
 o.append(sat_label(BX, 196 + bl.h + 18, "서버가 늦게 답하는 동안", GRAY, fade(4), 22))
 o.append(why("state가 menus 하나뿐이면 '아직 안 왔다'를 적을 자리가 없어서, true와 false를 가진 loading을 따로 둬요.", 6))
-W("lo1", o, "loading이라는 state를 하나 더 만들어요. true와 false 중 하나를 담는 값이라서 useState에 true를 넣어요. 페이지가 열리면 곧바로 요청을 보내니까 처음부터 기다리는 중이에요. 화면에는 두 줄을 더해요. loading이 true일 때만 메뉴를 불러오는 중이에요를 보여 줘요. 그리고 88에서 만든 찾는 메뉴가 없어요에는 loading이 아닐 때만이라는 조건을 붙여요. 그러지 않으면 기다리는 동안에도 메뉴가 없다고 말해요. 이제 서버가 늦게 답하는 3초 동안 불러오는 중이에요가 떠요." + SHOT + PRET + CLIP)
+W("lo1", o, "loading이라는 state를 하나 더 만들어요. true와 false 중 하나를 담는 값이라서 useState에 true를 넣어요. 페이지가 열리면 곧바로 요청을 보내니까 처음부터 기다리는 중이에요. 화면에는 두 줄을 더해요. loading이 true일 때만 메뉴를 불러오는 중이에요를 보여 줘요. 그리고 9강에서 만든 찾는 메뉴가 없어요에는 loading이 아닐 때만이라는 조건을 붙여요. 그러지 않으면 기다리는 동안에도 메뉴가 없다고 말해요. 이제 서버가 늦게 답하는 3초 동안 불러오는 중이에요가 떠요." + SHOT + PRET + CLIP)
 
 o = [sec("lo2")] + head(P2, "답을 받은 다음 줄에서 loading을 꺼요")
 e3 = ed("lo", a=14, b=23, top=196, w=1110, fs=28)
@@ -161,12 +161,12 @@ o.append(spot_off(4))
 rows = con_rows("lo_down", "lo")
 o.append(console(BX, 196 + bk.h + 28, BW, rows, 20, rise(3)))
 o.append(tag(96, e4.top + e4.h + 50, "오류가 난 줄 아래는 실행되지 않아서, loading을 끄는 줄까지 못 가요", INK, 4, 30, lead=False))
-W("lo3", o, "이번에는 서버를 껐어요. 서버가 안 받으니 502가 오고, res.json()이 빈 답을 읽다가 오류를 내요. 오류가 난 줄 아래는 실행되지 않아요. setMenus도, 맨 아래 setLoading(false)도 못 가요. loading은 처음 값 true 그대로라서 화면에는 영원히 불러오는 중이에요가 떠요. 기다림이 끝나지 않은 것처럼 보이는 것은 앞 장의 빈 화면보다 더 나쁠 수도 있어요. 실패해도 loading을 끄고 실패를 알려 주려면 오류를 붙잡아야 해요. 76에서 배운 try, catch, finally가 그 일을 해요." + SHOT + CONS + PRET)
+W("lo3", o, "이번에는 서버를 껐어요. 서버가 안 받으니 502가 오고, res.json()이 빈 답을 읽다가 오류를 내요. 오류가 난 줄 아래는 실행되지 않아요. setMenus도, 맨 아래 setLoading(false)도 못 가요. loading은 처음 값 true 그대로라서 화면에는 영원히 불러오는 중이에요가 떠요. 기다림이 끝나지 않은 것처럼 보이는 것은 앞 장의 빈 화면보다 더 나쁠 수도 있어요. 실패해도 loading을 끄고 실패를 알려 주려면 오류를 붙잡아야 해요. 자바스크립트 10강에서 배운 try, catch, finally가 그 일을 해요." + SHOT + CONS + PRET)
 
 # =====================================================================================================================
 # Part 3: try / catch / finally
 # =====================================================================================================================
-o = [sec("tc1")] + head(P3, "76에서 배운 try, catch, finally를 fetch에 붙여요")
+o = [sec("tc1")] + head(P3, "자바스크립트 10강에서 배운 try, catch, finally를 fetch에 붙여요")
 TCL = ["try {", "  // 해 볼 일: 서버에 물어보기", "} catch (err) {", "  // 실패하면: 안내 글 남기기", "} finally {", "  // 마지막에: loading 끄기", "}"]
 et = Ed(96, 200, 940, TCL, fname="모양만 보기", fs=40, lh=1.6, folder="try / catch / finally", path="loadMenus 안에 이 모양으로 넣어요")
 o.append(et.html())
@@ -178,8 +178,8 @@ for k, (nm, a_, b_, c, od) in enumerate(RLS):
     y = 220 + k * 250
     o.append(f'<div{rise(od)} style="position:absolute;left:1100px;top:{y}px;width:724px;height:220px;border-left:6px solid {c};padding-left:28px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:8px">'
              + p(f"font-family:{MONO};font-size:40px;font-weight:700;color:{c}", nm) + p(f"font-size:30px;font-weight:700;color:{INK}", a_) + p(f"font-size:26px;color:{SUB}", b_) + '</div>')
-o.append(tag(96, et.top + et.h + 50, "76에서는 JSON.parse를 감쌌고, 오늘은 서버 요청을 감싸요", INK, 4, 30, lead=False))
-W("tc1", o, "76에서 배운 모양을 다시 봐요. try 안에는 실패할 수도 있는 일을 적어요. 오류가 나면 그 줄 아래는 건너뛰고 catch로 가요. catch는 실패했을 때만 실행돼요. finally는 성공해도 실패해도 마지막에 한 번 실행돼요. 76에서는 깨진 설정 파일을 JSON.parse로 읽을 때 이 모양을 썼어요. 오늘은 서버에 물어보는 fetch와 res.json을 try에 넣어요. 서버가 꺼지거나 답이 이상한 것이 바로 실패할 수도 있는 일이에요.")
+o.append(tag(96, et.top + et.h + 50, "자바스크립트 10강에서는 JSON.parse를 감쌌고, 오늘은 서버 요청을 감싸요", INK, 4, 30, lead=False))
+W("tc1", o, "자바스크립트 10강에서 배운 모양을 다시 봐요. try 안에는 실패할 수도 있는 일을 적어요. 오류가 나면 그 줄 아래는 건너뛰고 catch로 가요. catch는 실패했을 때만 실행돼요. finally는 성공해도 실패해도 마지막에 한 번 실행돼요. 자바스크립트 10강에서는 깨진 설정 파일을 JSON.parse로 읽을 때 이 모양을 썼어요. 오늘은 서버에 물어보는 fetch와 res.json을 try에 넣어요. 서버가 꺼지거나 답이 이상한 것이 바로 실패할 수도 있는 일이에요.")
 
 o = [sec("tc2")] + head(P3, "loadMenus 안에 세 블록을 한 번에 넣어요")
 e5 = ed("full", a=15, b=34, top=190, w=1250, fs=24)
@@ -190,8 +190,9 @@ i_end = e5.find("    loadMenus();") - 1
 for (a_, b_, od, c, t) in [(i_try, i_cat, 1, TRYC, "try: 서버에 물어봐요"), (i_cat, i_fin, 2, BADC, "catch: 안내 글을 남겨요"), (i_fin, i_end, 3, FINC, "finally: loading을 꺼요")]:
     o.append(e5.tint(od, a_, b_ - a_, c, 0.20 if c != BADC else 0.22))
     o.append(tag(1400, e5.cy(a_) + 6, t, c, od, 26, lead=False))
+o.append(note(1400, 412, 424, 'fetch의 { cache: "no-cache" }는<br>13강에서 붙인 그대로 둬요', size=24, attrs=fade(1)))
 o.append(why("실패해도 loading을 꺼야 해서, 그 줄을 try와 catch에 따로 적지 않고 finally에 한 번만 적어요.", 4))
-W("tc2", o, "loadMenus 함수 안에 세 블록을 넣었어요. try 안에는 서버에 물어보고 답을 꺼내 담는 줄을 그대로 옮겨요. catch에는 console.error로 오류를 개발자용으로 남기고, setError로 손님에게 보일 안내 글을 담아요. finally에는 setLoading(false)를 한 번만 적어요. 성공하면 try를 끝까지 달리고 finally로 가요. 실패하면 오류 난 줄에서 catch로 가고 finally로 가요. 어느 쪽이든 마지막에 loading이 꺼져요. error는 문자열이거나 없는 값이라서 꺾쇠로 string | null이라고 적었어요." + PRET)
+W("tc2", o, "loadMenus 함수 안에 세 블록을 넣었어요. 화면의 fetch에는 13강에서 붙인 no-cache 옵션이 안 보이지만 여러분 코드에서는 지우지 말고 그대로 둬요. try 안에는 서버에 물어보고 답을 꺼내 담는 줄을 그대로 옮겨요. catch에는 console.error로 오류를 개발자용으로 남기고, setError로 손님에게 보일 안내 글을 담아요. finally에는 setLoading(false)를 한 번만 적어요. 성공하면 try를 끝까지 달리고 finally로 가요. 실패하면 오류 난 줄에서 catch로 가고 finally로 가요. 어느 쪽이든 마지막에 loading이 꺼져요. error는 문자열이거나 없는 값이라서 꺾쇠로 string | null이라고 적었어요." + PRET)
 
 # two paths
 o = [sec("tc3")] + head(P3, "성공한 길과 실패한 길은 이렇게 갈라져요")

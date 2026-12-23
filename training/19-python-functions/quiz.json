@@ -13,21 +13,33 @@
             "변수 `total`을 한 번만 쓸 수 있어요"
           ],
           "answer": 1,
+          "notes": [
+            "복사한 코드도 그대로 잘 실행돼요. 고칠 때 불편해져요.",
+            "",
+            "같은 코드를 여러 번 적어도 문법에는 맞아요.",
+            "`total`에는 몇 번이든 새 값을 넣을 수 있어요."
+          ],
           "explain": "복사한 코드도 잘 돌지만 고칠 곳이 여러 군데가 돼요. 4줄에 이름을 붙여 함수로 만들고 이름으로 부르면 고칠 곳이 한 곳이 돼요.",
           "page": 4
         },
         {
           "id": "n2",
-          "q": "아래 코드를 실행하면 `어서 오세요`가 몇 번 찍히나요?",
-          "code": "def hello():\n    print(\"어서 오세요\")\nhello()\nhello()",
+          "q": "아래 코드를 실행하면 `띵동`이 몇 번 찍히나요?",
+          "code": "def ring():\n    print(\"띵동\")\n\nfor i in range(3):\n    ring()\nring()",
           "choices": [
             "1번",
             "3번",
-            "2번",
-            "0번"
+            "4번",
+            "5번"
           ],
           "answer": 2,
-          "explain": "def 줄과 몸통은 정의라서 그 자체로는 찍지 않아요. 아래 `hello()`로 두 번 불러서 두 번 찍혀요. 몸통은 한 번만 적고 부른 만큼 실행돼요.",
+          "notes": [
+            "몸통은 한 번만 적었지만 부를 때마다 다시 실행해요.",
+            "`for` 안에서 부른 횟수만 셌어요. 마지막 줄은 `for` 밖에서 한 번 더 불러요.",
+            "",
+            "`def`까지 한 번으로 셌어요. 정의할 때는 몸통을 실행하지 않아요."
+          ],
+          "explain": "부른 만큼 실행돼요. `for` 안에서 세 번, 밖에서 한 번 불렀어요.",
           "page": 6
         }
       ]
@@ -46,21 +58,33 @@
             "아무것도 찍히지 않아요"
           ],
           "answer": 3,
+          "notes": [
+            "`print`는 몸통 안에 있어요. 부르지 않으면 첫 줄도 실행하지 않아요.",
+            "`hello()`로 불렀을 때의 결과예요. 이 셀에는 부르는 줄이 없어요.",
+            "없는 이름을 쓰지 않아서 오류도 없어요. 조용히 끝나요.",
+            ""
+          ],
           "explain": "def는 hello라는 이름에 몸통을 기억해 두기만 해요. `hello()`로 불러야 그제야 몸통이 실행돼요.",
           "page": 8
         },
         {
           "id": "d2",
           "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "def hello():\n    print(\"B\", end=\" \")\nprint(\"A\", end=\" \")\nhello()\nprint(\"C\", end=\" \")\nhello()",
+          "code": "def bye():\n    print(\"C\", end=\" \")\n\ndef hello():\n    print(\"A\", end=\" \")\n\nhello()\nprint(\"B\", end=\" \")\nbye()\nhello()",
           "choices": [
-            "`A B C B`",
-            "`B A C B`",
-            "`A C B B`",
-            "`A B C`"
+            "`A B C A`",
+            "`C A B`",
+            "`A B C`",
+            "`C A A B C A`"
           ],
           "answer": 0,
-          "explain": "위에서부터 실행하다 `hello()`를 만나면 몸통으로 가서 실행하고, 부른 줄의 다음 줄로 돌아와요. 두 번 불러서 B가 두 번 찍혀요.",
+          "notes": [
+            "",
+            "찍히는 순서는 `def`를 적은 순서가 아니라 부른 순서예요.",
+            "마지막 줄에서 `hello()`를 한 번 더 불러요. 같은 함수도 부를 때마다 다시 실행해요.",
+            "`def`를 만났을 때는 몸통을 기억만 해요. 그때는 C와 A가 찍히지 않아요."
+          ],
+          "explain": "부르는 줄만 위에서부터 따라가요. `hello()`, `print`, `bye()`, `hello()` 순서예요.",
           "page": 9,
           "verify": "py"
         }
@@ -79,21 +103,31 @@
             "둘 다 함수 이름"
           ],
           "answer": 1,
+          "notes": [
+            "둘이 서로 바뀌었어요. `def` 줄에 있으면 매개변수, 부르는 줄에 있으면 인자예요.",
+            "",
+            "`\"kim\"`은 칸 이름이 아니라 칸에 넣는 값이에요.",
+            "함수 이름은 `greet`이에요. 둘은 괄호 안에 있어요."
+          ],
           "explain": "def 괄호 안의 칸 이름이 매개변수, 부를 때 괄호에 넣는 값이 인자예요. 부르면 `\"kim\"`이 name 칸에 담겨요.",
           "page": 10
         },
         {
           "id": "m2",
           "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "def order(menu_name, qty):\n    print(f\"{menu_name} {qty}잔\")\norder(2, \"latte\")",
+          "code": "def minus(a, b):\n    print(a - b)\n\nx = 3\ny = 10\nminus(y, x)",
           "choices": [
-            "`latte 2잔`",
+            "`-7`",
             "`TypeError`가 나요",
-            "`2 latte잔`",
-            "`2잔 latte`"
+            "`7`"
           ],
           "answer": 2,
-          "explain": "인자는 뜻이 아니라 적은 순서대로 칸에 들어가요. menu_name에 2, qty에 `\"latte\"`가 담겨서 오류 없이 이상하게 찍혀요.",
+          "notes": [
+            "`x`가 먼저 들어간다고 봤어요. 부르는 줄에는 `y`가 앞에 있어서 `a`에 10이 담겨요.",
+            "변수 이름이 `a`, `b`와 달라도 돼요. 변수에 든 값이 칸에 담겨요.",
+            ""
+          ],
+          "explain": "인자는 부르는 줄에 적은 순서대로 칸에 들어가요. `a`는 10, `b`는 3이에요.",
           "page": 12,
           "verify": "py"
         }
@@ -105,15 +139,19 @@
         {
           "id": "v1",
           "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "def price_of(qty):\n    return 4500 * qty\nprint(price_of(3) + 1000)",
+          "code": "def double(n):\n    return n * 2\n\nprint(double(double(3)) + 1)",
           "choices": [
-            "`14500`",
-            "`13500`",
-            "`4500`",
-            "`TypeError`가 나요"
+            "`13`",
+            "`14`",
+            "`7`"
           ],
           "answer": 0,
-          "explain": "return 뒤의 값이 함수를 부른 자리에 들어가요. `price_of(3)`이 13500으로 바뀐 뒤 1000을 더해 14500이에요.",
+          "notes": [
+            "",
+            "1을 먼저 더하고 두 배로 만들었어요. `+ 1`은 괄호 밖이라 마지막에 더해요.",
+            "한 번만 두 배로 만들었어요. 안쪽이 돌려준 6이 바깥 `double`의 인자로 다시 들어가요."
+          ],
+          "explain": "부른 자리가 돌려준 값으로 바뀌어요. `double(3)`이 6, `double(6)`이 12가 되고 1을 더해요.",
           "page": 13,
           "verify": "py"
         },
@@ -128,21 +166,33 @@
             "`a: None`"
           ],
           "answer": 3,
+          "notes": [
+            "9000은 `show(2)`를 부를 때 이미 화면에 찍혔어요. `a`에 담기지는 않아요.",
+            "괄호를 붙여 불러서 함수 이름이 아니라 돌려준 값이 담겨요.",
+            "돌려준 값이 없을 때는 0이 아니라 `None`이에요.",
+            ""
+          ],
           "explain": "show는 9000을 화면에 찍기만 하고 return이 없어요. return이 없으면 None을 돌려줘서 a에는 None이 담겨요. 다음 계산에 쓸 값은 return으로 돌려줘요.",
           "page": 14
         },
         {
           "id": "v3",
           "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "def summary(prices):\n    return sum(prices), len(prices)\ntotal, n = summary([4500, 5000, 6500])\nprint(total, n)",
+          "code": "def low_high(xs):\n    return min(xs), max(xs)\n\nbig, small = low_high([30, 10, 20])\nprint(big, small)",
           "choices": [
-            "`(16000, 3)`",
-            "`16000 3`",
-            "`16000`",
-            "`3 16000`"
+            "`30 10`",
+            "`10 30`",
+            "`(10, 30)`",
+            "`30 20`"
           ],
           "answer": 1,
-          "explain": "`return a, b`는 튜플 하나로 돌려주고, `total, n =`으로 꺼내 담으면 두 변수에 하나씩 담겨요. 꺼내 담지 않고 그대로 찍으면 `(16000, 3)`이 나와요.",
+          "notes": [
+            "이름이 `big`이라고 큰 값이 담기지 않아요. 왼쪽 이름의 순서대로 담겨요.",
+            "",
+            "나누어 담지 않고 그대로 찍을 때의 모양이에요. 여기서는 두 변수에 하나씩 담았어요.",
+            "리스트의 값이 아니라 `return` 뒤의 두 값이 와요."
+          ],
+          "explain": "`return`에 적은 순서대로 작은 값이 `big`에, 큰 값이 `small`에 담겨요. 받을 때는 함수가 돌려주는 순서에 맞춰 이름을 적어요.",
           "page": 17,
           "verify": "py"
         }
@@ -161,21 +211,33 @@
             "오류 없이 `latte None잔`이 찍혀요"
           ],
           "answer": 2,
-          "explain": "qty 칸에 들어갈 값이 없어서 missing 오류가 나요. 세 개를 넣으면 반대로 `takes 2 positional arguments but 3 were given`이 나요. def 줄의 칸 수만큼 인자를 넣어요.",
+          "notes": [
+            "인자를 세 개 넣었을 때 나는 오류예요. 여기서는 하나만 넣었어요.",
+            "몸통을 실행하기 전에 칸 수부터 맞춰 봐요. 그래서 `TypeError`가 먼저 나요.",
+            "",
+            "빈 칸을 `None`으로 채워 주지 않아요. 칸이 비면 실행하지 않고 멈춰요."
+          ],
+          "explain": "qty 칸에 들어갈 값이 없어서 missing 오류가 나요. def 줄의 칸 수만큼 인자를 넣어요.",
           "page": 19
         },
         {
           "id": "o2",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "def calc(qty):\n    total = 4500 * qty\n    return total\n    print(\"계산 끝\")\nprint(calc(2))",
+          "q": "세 가격의 합계를 돌려주려던 함수예요. 무엇이 찍히나요?",
+          "code": "def total_of(prices):\n    total = 0\n    for p in prices:\n        total += p\n        return total\n\nprint(total_of([3000, 4000, 5000]))",
           "choices": [
-            "`9000`",
-            "`계산 끝 9000`",
-            "`계산 끝`",
-            "`None`"
+            "`3000`",
+            "`12000`",
+            "`None`",
+            "`5000`"
           ],
           "answer": 0,
-          "explain": "return을 만나면 함수가 바로 끝나서 그 아래 `print(\"계산 끝\")`은 실행되지 않아요. 오류도 나지 않아요. 할 일을 다 적은 뒤 return을 마지막에 둬요.",
+          "notes": [
+            "",
+            "`return total`이 `for` 안에 있어요. 첫 가격만 더하고 함수가 끝나요.",
+            "`return`을 만났으니 값이 돌아와요. 리스트가 비어서 `for`가 한 번도 안 돌 때 `None`이에요.",
+            "마지막 가격까지 가지 못해요. 첫 바퀴에서 `return`을 만나요."
+          ],
+          "explain": "`return`을 만나면 `for`가 남아 있어도 함수가 바로 끝나요. `return total`을 `for`와 같은 칸으로 내어 쓰면 12000이 나와요.",
           "page": 20,
           "verify": "py"
         },
@@ -190,6 +252,12 @@
             "def 줄을 부르는 줄 아래로 옮겨요"
           ],
           "answer": 1,
+          "notes": [
+            "함수 자체에 1000을 더하게 돼요. 이번에는 `'function' and 'int'`라는 `TypeError`가 나요.",
+            "",
+            "`None`과 글자도 더할 수 없어서 또 `TypeError`가 나요.",
+            "정의하기 전에 부르게 돼요. 새 커널이라면 `NameError`가 나요."
+          ],
           "explain": "찍기만 하는 함수는 None을 돌려줘서 `None + 1000`이 돼요. 계산에 쓸 값은 print 대신 return으로 돌려줘요.",
           "page": 21
         }
@@ -209,6 +277,12 @@
             "`True False`"
           ],
           "answer": 3,
+          "notes": [
+            "latte의 재고는 0이에요. `0 > 0`은 False예요.",
+            "앞뒤가 바뀌었어요. coffee는 재고가 3이라 True예요.",
+            "재고 숫자는 조건에서 비교만 해요. 돌려주는 값은 `return` 뒤의 True나 False예요.",
+            ""
+          ],
           "explain": "재고가 0보다 크면 `return True`에서 끝나요. latte는 0이라 if가 False고 아래 `return False`까지 가요.",
           "page": 24,
           "verify": "py"
@@ -216,16 +290,22 @@
         {
           "id": "p2",
           "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "def discount_rate(total):\n    if total >= 20000:\n        return 10\n    elif total >= 10000:\n        return 5\n    return 0\ndef pay(total):\n    rate = discount_rate(total)\n    sale = total * rate // 100\n    return total - sale\nprint(pay(15500))",
+          "code": "def fee(age):\n    if age < 7:\n        return 0\n    if age >= 65:\n        return 1000\n\nprint(fee(5), fee(70), fee(30))",
           "choices": [
-            "`15500`",
-            "`775`",
-            "`14725`",
-            "`13950`"
+            "`0 1000 0`",
+            "`0 1000 1000`",
+            "`0 1000 None`",
+            "`0 1000`"
           ],
           "answer": 2,
-          "explain": "pay가 discount_rate를 불러 할인율 5를 받아요. 할인 금액은 `15500 * 5 // 100`으로 775원이고, 뺀 결제 금액 14725를 돌려줘요.",
-          "page": 26,
+          "notes": [
+            "앞에서 부른 결과가 남지 않아요. 함수는 부를 때마다 처음부터 실행해요.",
+            "30은 65보다 작아서 `return 1000`까지 가지 못해요.",
+            "",
+            "돌려줄 값이 없어도 자리는 비지 않아요. 파이썬이 `None`을 넣어요."
+          ],
+          "explain": "30은 두 조건이 모두 False라 `return`을 한 번도 만나지 않아요. 맨 아래에 나머지 나이의 `return`을 하나 더 적어요.",
+          "page": 25,
           "verify": "py"
         }
       ]

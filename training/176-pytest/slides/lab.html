@@ -1,0 +1,51 @@
+<section id="lab" data-transition="none" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:44px;width:1728px;font-size:26px;font-weight:700;color:#B26A00">2. 실패 화면 읽기</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">눌러 보기: 어떤 값이 버그를 잡을까요?</h2>
+<style>.pl button{font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;height:64px;padding:0 26px;border-radius:14px;border:2px solid #CFCABF;background:#FFFFFF;color:#4A5262;cursor:pointer}.pl button.on{background:#B26A00;border-color:#B26A00;color:#FFFFFF}.pl button:focus-visible{outline:4px solid #2459C9;outline-offset:3px}</style>
+<p style="position:absolute;left:96px;top:196px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">price.py에 숨은 버그</p>
+<div id="pl-bug" class="pl" style="position:absolute;left:96px;top:240px;display:flex;flex-direction:row;gap:14px"><button data-v="gt" class=on>total &gt; 10000</button><button data-v="amt">return total - 100</button><button data-v="ok">틀린 곳 없음</button></div>
+<p style="position:absolute;left:96px;top:336px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">테스트에 넣을 값 (여러 개 고를 수 있어요)</p>
+<div id="pl-val" class="pl" style="position:absolute;left:96px;top:380px;display:flex;flex-direction:row;gap:14px"><button data-v="0" class=on>4500</button><button data-v="1">9999</button><button data-v="2">10000</button><button data-v="3">10001</button><button data-v="4" class=on>15000</button></div>
+<div id="pl-tab" style="position:absolute;left:96px;top:500px;width:900px;height:420px"></div>
+<div id="pl-term" style="position:absolute;left:1050px;top:500px;width:774px;height:230px;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div><p style="margin:-4px 0 0 14px;font-family:'Noto Sans KR', Arial, sans-serif;font-size:20px;font-weight:700;line-height:1.2;color:#8A93A3">테스트 결과</p></div><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#8A93A3">&#160;</p></div>
+<p id="pl-say" style="position:absolute;left:1050px;top:764px;width:774px;font-size:36px;font-weight:700;line-height:1.4;color:#1D2330"></p>
+<script type="text/slide-js">
+const VALS = [4500, 9999, 10000, 10001, 15000], WANT = [4500, 9999, 9000, 9001, 14000], GOT = {"gt": [4500, 9999, 10000, 9001, 14000], "amt": [4500, 9999, 9900, 9901, 14900], "ok": [4500, 9999, 9000, 9001, 14000]};
+// 눌러 보기 (176): which test values reveal which bug. Runs inside the slide player as function(sec, api).
+// gen.py puts VALS, WANT and GOT above this file. GOT comes from running the three functions, so nothing is computed here.
+const $ = id => sec.querySelector('#' + id);
+const SAY = {
+  miss: ['버그가 있는데 모두 통과해요', '이 버그를 지나는 값이 아직 없어요.', '#A33131'],
+  hit: ['버그를 잡았어요', '빨간 줄의 나온 값과 적은 값을 견줘요.', '#1F8A4C'],
+  ok: ['고른 값은 모두 맞아요', '고르지 않은 값은 아직 몰라요.', '#1D2330'],
+  none: ['고른 값이 없어요', '값이 없으면 확인한 것도 없어요.', '#6A7180']
+};
+let bug = 'gt', on = new Set([0, 4]);
+function draw() {
+  for (const b of $('pl-bug').querySelectorAll('button')) { b.classList.toggle('on', b.dataset.v === bug); b.setAttribute('aria-pressed', b.dataset.v === bug); }
+  for (const b of $('pl-val').querySelectorAll('button')) { b.classList.toggle('on', on.has(+b.dataset.v)); b.setAttribute('aria-pressed', on.has(+b.dataset.v)); }
+  const pick = VALS.map((v, i) => i).filter(i => on.has(i));
+  const bad = pick.filter(i => GOT[bug][i] !== WANT[i]);
+  const cell = (x, w, t, c, s = 30) => `<p style="position:absolute;left:${x}px;top:0;width:${w}px;font-family:'JetBrains Mono','Noto Sans KR',monospace;font-size:${s}px;font-weight:700;line-height:64px;color:${c}">${t}</p>`;
+  const row = (y, html, bg = 'transparent') => `<div style="position:absolute;left:0;top:${y}px;width:900px;height:64px;border-top:2px solid #DCD8CE;background:${bg}">${html}</div>`;
+  $('pl-tab').innerHTML = row(0, cell(16, 220, '넣은 값', '#6A7180', 24) + cell(250, 220, '나온 값', '#6A7180', 24) + cell(490, 220, '적은 값', '#6A7180', 24) + cell(730, 160, '결과', '#6A7180', 24))
+    + pick.map((i, k) => {
+      const f = bad.includes(i);
+      return row(64 * (k + 1), cell(16, 220, VALS[i], '#1D2330') + cell(250, 220, GOT[bug][i], f ? '#A33131' : '#1D2330') + cell(490, 220, WANT[i], '#1D2330') + cell(730, 160, f ? 'F 실패' : '. 통과', f ? '#A33131' : '#1F8A4C'), f ? 'rgba(163,49,49,.08)' : 'transparent');
+    }).join('');
+  const box = $('pl-term');
+  while (box.children.length > 1) box.lastChild.remove();
+  const line = (t, c) => box.insertAdjacentHTML('beforeend', `<p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:${c}">${t}</p>`);
+  line('<span style="color:#8FB3FF">~/cafe-report $</span> uv run pytest -q', '#F2C46D');
+  if (pick.length) line(pick.map(i => bad.includes(i) ? '<span style="color:#FF9C94">F</span>' : '<span style="color:#7FD18B">.</span>').join(''), '#D8DEE9');
+  const ok = pick.length - bad.length;
+  line(!pick.length ? 'no tests ran' : bad.length ? `${bad.length} failed${ok ? `, ${ok} passed` : ''}` : `${ok} passed`, !pick.length ? '#F2C46D' : bad.length ? '#FF9C94' : '#7FD18B');
+  const [a, b, c] = SAY[!pick.length ? 'none' : bad.length ? 'hit' : bug === 'ok' ? 'ok' : 'miss'];
+  $('pl-say').innerHTML = `<span style="color:${c}">${a}</span><br><span style="font-size:30px;color:#4A5262">${b}</span>`;
+}
+$('pl-bug').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { bug = b.dataset.v; draw(); } });
+$('pl-val').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { const i = +b.dataset.v; on.has(i) ? on.delete(i) : on.add(i); draw(); } });
+return { enter() { bug = 'gt'; on = new Set([0, 4]); draw(); } };
+</script>
+<aside>윗줄에서 버그를 하나 고르고, 아랫줄에서 테스트에 넣을 값을 켜고 꺼 봐요. 처음에는 크다로 잘못 적은 버그에 4500과 15000만 넣어 뒀어요. 버그가 있는데 2 passed가 나와요. 9999와 10001을 더해도 그대로예요. 10000을 켜는 순간 실패가 나와요. 깎는 금액을 100원으로 잘못 적은 버그로 바꾸면 이번에는 할인을 받는 값이라면 무엇이든 잡아요. 버그마다 잡는 값이 달라요. 조건을 의심하면 경계를, 계산을 의심하면 그 계산을 지나는 값을 넣어요. 표의 숫자는 세 함수를 파이썬으로 실제로 돌려 얻었어요.</aside>
+</section>

@@ -1,0 +1,107 @@
+.visual {
+  container-type: inline-size;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.tabs, .switch { display: flex; flex-wrap: wrap; gap: 8px; }
+.tabs { margin-bottom: 14px; }
+.tabs button, .switch button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line2);
+  border-radius: var(--r-m);
+  background: var(--card);
+  color: var(--sub);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tabs button:hover, .switch button:hover { border-color: var(--ac); }
+.tabs button[aria-pressed=true], .switch button[aria-pressed=true] {
+  border-color: var(--ac);
+  background: var(--ac-s);
+  color: var(--ac);
+}
+
+.hint, .note, .source { margin: 0; color: var(--sub); font-size: 14px; }
+.switch { margin-top: 12px; }
+.note { margin-top: 8px; }
+.source { margin-top: 14px; font-size: 13px; }
+
+.matrix {
+  width: 100%;
+  border-spacing: 0;
+  margin: 12px 0 14px;
+  font-size: 14px;
+}
+.matrix th, .matrix td {
+  padding: 8px 6px;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+.matrix thead th { font-weight: 500; color: var(--sub); }
+.matrix .textCol { text-align: left; white-space: normal; }
+.matrix .idCol { width: 3.6em; }
+.matrix tbody tr { position: relative; }
+.matrix .differ { background: var(--err-s); }
+.matrix .active { box-shadow: inset 3px 0 var(--ac); }
+.matrix button {
+  border: none;
+  background: transparent;
+  padding: 0;
+  min-height: 32px;
+  color: var(--ac);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+/* 행 전체를 눌러도 같은 기록을 열어요. */
+.matrix button::after { content: ""; position: absolute; inset: 0; }
+
+.bad { color: var(--err); font-weight: 700; }
+.human { color: var(--ac); font-weight: 600; }
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.stats strong { color: var(--ac); }
+.stats .bad { color: var(--err); }
+
+.record {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--line2);
+  border-radius: var(--r-m);
+  background: var(--card);
+}
+.record > strong { color: var(--ac); }
+.record dl { margin: 6px 0 0; display: grid; gap: 4px; }
+.record dl div { display: grid; grid-template-columns: 5.5em 1fr; gap: 8px; }
+.record dt { color: var(--sub); }
+.record dd { margin: 0; }
+
+@container (max-width: 30rem) {
+  .matrix { font-size: 13px; }
+  .matrix th, .matrix td { padding: 6px 3px; }
+  .stats { display: grid; }
+  .record dl div { grid-template-columns: 1fr; gap: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tabs button, .switch button { transition: background-color var(--t-ui), color var(--t-ui); }
+}

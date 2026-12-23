@@ -1,0 +1,11 @@
+$ uv run report.py sun.txt
+Traceback (most recent call last):
+  File "/Users/haneul/cafe-report/report.py", line 53, in <module>
+    main()
+    ~~~~^^
+  File "/Users/haneul/cafe-report/report.py", line 38, in main
+    with open(args.file, encoding="utf-8") as f:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'sun.txt'
+$ echo $?
+1

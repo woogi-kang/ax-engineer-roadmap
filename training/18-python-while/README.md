@@ -1,12 +1,12 @@
-# 18 · 제어문 2 (반복 제어 while, break)
+# 파이썬 프로그래밍 7강 · 반복문 (while, break)
 
-> 13의 `for`는 리스트를 처음부터 끝까지 돌았어요. 이번에는 `range()`로 정한 횟수만큼 돌고, `while`로 조건이 True인 동안 돌아요. `break`와 `continue`로 도중에 멈추거나 한 차례를 건너뛰어요. 합계, 개수, 최댓값을 반복으로 직접 쌓아 `sum()`, `max()`와 비교하고, 반복을 겹쳐 구구단과 14의 성적표를 돌아요. 17과 같은 카페 예제를 이어서 써요.
+> 2강의 `for`는 리스트를 처음부터 끝까지 돌았어요. 이번에는 `range()`로 정한 횟수만큼 돌고, `while`로 조건이 True인 동안 돌아요. `break`와 `continue`로 도중에 멈추거나 한 차례를 건너뛰어요. 합계, 개수, 최댓값을 반복으로 직접 쌓아 `sum()`, `max()`와 비교하고, 반복을 겹쳐 구구단과 3강의 성적표를 돌아요. 6강과 같은 카페 예제를 이어서 써요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/18-python-while/python-while-slides.html) · [PDF 받기](https://axroadmap.com/decks/18-python-while/python-while-slides.pdf) | [17 · 제어문 1 (조건문 if)](../17-python-if) | [19 · 함수 1 (정의, 매개변수, return)](../19-python-functions) |
+| [브라우저로 열기](https://axroadmap.com/decks/18-python-while/python-while-slides.html) · [PDF 받기](https://axroadmap.com/decks/18-python-while/python-while-slides.pdf) | [파이썬 프로그래밍 6강 · 조건문 (if)](../17-python-if) | [파이썬 프로그래밍 8강 · 함수 정의와 반환값](../19-python-functions) |
 
 <!-- /curriculum:top -->
 
@@ -21,20 +21,20 @@
 - `break`로 반복을 끝내고, `continue`로 이번 차례만 넘겨요. `while True`와 `break`를 같이 써요.
 - 합계, 개수 세기, 조건 맞는 값 모으기, 최댓값 찾기를 반복으로 직접 쓰고 `sum()`, `count()`, `max()`와 비교해요.
 - 반복 안에 반복을 넣어 표를 만들고, 안쪽 `break`는 안쪽만 멈춘다는 걸 알아요.
-- 돌면서 리스트 지우기, 들여쓰기 한 단계 차이, `range(len()) + 1` 같은 함정을 피해요.
+- 돌면서 리스트 지우기, 들여쓰기 한 단계 차이, `range(len(xs) + 1)` 같은 함정을 피해요.
 
 ## 시작하기 전에
 
-12~17에서 쓰던 `hello-uv`의 `basics.ipynb`와 그때 배운 내용을 그대로 써요.
+1~6강에서 쓰던 `hello-uv`의 `basics.ipynb`와 그때 배운 내용을 그대로 써요.
 
 | 할 일 | 슬라이드 |
 | --- | :---: |
-| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 09 · 25–27쪽 |
-| `+=`, `-=`, `//` | 12 |
-| 리스트, `for`, f-string 칸 맞추기, `print`의 `end`, `sum` `max` `min` `count` | 13 |
-| 2차원 리스트 `scores[i][j]` | 14 |
-| 딕셔너리 `items()`, `stock[o] -= 1` | 15 |
-| `if`, `elif`, `else`, `and`, `or` | 17 |
+| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 터미널과 Git 10강 · 25–27쪽 |
+| `+=`, `-=` | 1강 |
+| 리스트, `for`, f-string 칸 맞추기, `print`의 `end`, `sum` `max` `min` `count` | 2강 |
+| 2차원 리스트 `scores[i][j]` | 3강 |
+| 딕셔너리 값 바꾸기 `stock[o] -= 1` | 4강 |
+| `if`, `elif`, `else` | 6강 |
 
 ## 구성
 
@@ -45,7 +45,7 @@
 | 2. range와 번호 | 7–11 | `range(5)`와 `list()`, 시작과 끝과 간격, 거꾸로 세기, `for i in range(3):`, `range(len(menus))`와 직접 번호 세기, `enumerate(menus, 1)` |
 | 3. while | 12–15 | 시작값, 묻기, 실행, 값 바꾸기, 재고가 0이 될 때까지와 0번 도는 while, 무한 반복과 멈추는 법(■, Interrupt, `Ctrl+C`), for와 while 고르기 |
 | 4. break와 continue | 16–20 | 같은 주문 리스트에서 품절을 만나면 멈추기(`break`)와 품절만 건너뛰기(`continue`), 결과 나란히 비교, 1부터 5까지 점프 화살표, `continue`를 `if`, `else`로 길게 쓰기, `while True`와 `break` |
-| 5. 쌓기와 겹친 반복 | 21–26 | 합계와 `sum()`, 세기와 모으기, 최댓값과 `max()` `min()`, 구구단 2·3단, 14의 성적표를 행과 열 번호로, 안쪽 `break` |
+| 5. 쌓기와 겹친 반복 | 21–26 | 합계와 `sum()`, 세기와 모으기, 최댓값과 `max()` `min()`, 구구단 2·3단, 3강의 성적표를 행과 열 번호로, 안쪽 `break` |
 | 6. 함정과 실습 | 27–33 | 돌면서 `remove`, 들여쓰기 한 단계 차이 세 가지, `range(len(menus) + 1)`의 `IndexError`, 재고가 모자랄 때까지 주문 받기, 처음 품절에서 주문 멈추기, 구구단 표, 숫자 맞히기 |
 | 정리 | 34–35 | 막힐 때, 한 장 요약 |
 
@@ -70,7 +70,7 @@
 | `range(0, 10, 2)` | 0, 2, 4, 6, 8 |
 | `range(5, 0, -1)` | 5, 4, 3, 2, 1 |
 
-끝 숫자는 늘 빠져요. 13의 자르기 `[시작:끝:간격]`과 같은 규칙이에요.
+끝 숫자는 늘 빠져요. 2강의 자르기 `[시작:끝:간격]`과 같은 규칙이에요.
 
 ### break와 continue
 
@@ -78,6 +78,23 @@
 | --- | --- |
 | `break` | 반복을 바로 끝내요. 가장 가까운 반복 하나만 끝내요 |
 | `continue` | 아래 줄을 건너뛰고 다음 차례로 가요. `if`, `else`로 길게 써도 결과가 같아요 |
+
+`for`는 다음 값을 알아서 꺼내지만 `while`은 번호를 직접 늘려야 해요. `continue` 아래에 `i += 1`이 있으면 그 줄도 건너뛰어서 같은 차례만 되풀이해요. `while`에서는 `continue`를 만나기 전에 값을 바꿔요.
+
+```python
+orders = [2, 9, 1]
+i = 0
+while i < len(orders):
+    if orders[i] > 5:
+        print(f"{i + 1}번 손님은 건너뛰어요")
+        i += 1               # 이 줄이 없으면 2번 손님만 끝없이 나와요
+        continue
+    print(f"{i + 1}번 손님 {orders[i]}잔")
+    i += 1
+# 1번 손님 2잔
+# 2번 손님은 건너뛰어요
+# 3번 손님 1잔
+```
 
 ### 반복으로 쌓기
 
@@ -87,6 +104,25 @@
 | 같은 값 세기 | `n = 0`, `if p == 4500:` 안에서 `n += 1` | `prices.count(4500)` |
 | 조건 맞는 값 세기 | `if p >= 5000:` 안에서 `n += 1` | 없어요 |
 | 가장 큰 값 | `big = prices[0]`, 더 크면 바꾸기 | `max(prices)` |
+
+### 돌면서 지우면 안 되는 까닭
+
+```python
+orders = ["tea", "tea", "coffee", "tea", "cake"]
+for o in orders:
+    if o == "tea":
+        orders.remove(o)
+    print(o, orders)
+# tea ['tea', 'coffee', 'tea', 'cake']
+# coffee ['tea', 'coffee', 'tea', 'cake']
+# tea ['coffee', 'tea', 'cake']
+```
+
+1. 첫 차례에 0번 tea를 지우면 뒤의 값이 한 칸씩 당겨져요. 둘째 tea가 0번 칸으로 와요.
+2. 둘째 차례에는 1번 칸을 봐요. 거기에는 coffee가 있어서 당겨진 tea는 보지 못해요.
+3. 셋째 차례에는 2번 칸의 tea를 만나요. `remove`는 맨 앞의 tea부터 지워서 뒤쪽 tea가 남아요.
+
+돌고 있는 리스트는 그대로 두고, 남길 것만 새 리스트에 `append`해요.
 
 ## 실습
 
@@ -221,10 +257,11 @@ for g in guesses:
 | 증상 | 원인과 해결 |
 | --- | --- |
 | 셀이 끝나지 않고 출력이 계속 나와요 | `while` 조건이 늘 True예요. ■ 버튼이나 Interrupt로 멈추고 값 바꾸기 줄을 넣어요 |
+| 값 바꾸기 줄이 있는데도 끝나지 않아요 | `while` 안에서 `continue`가 아래의 `i += 1`까지 건너뛰었어요. `continue` 위에서 값을 바꿔요 |
 | `KeyboardInterrupt` | 직접 멈췄다는 표시예요. 오류가 아니에요 |
 | `IndexError: list index out of range` | `range(len(menus) + 1)`처럼 칸을 넘었어요. `range(len(menus))`가 딱 맞아요 |
 | 1부터 5까지 도는데 4에서 끝나요 | `range`의 끝 숫자는 빠져요. `range(1, 6)` |
-| 지웠는데 하나가 남아요 | 돌고 있는 리스트를 `remove`했어요. 남길 것만 새 리스트에 `append`해요 |
+| 지웠는데 하나가 남아요 | 돌고 있는 리스트를 `remove`해서 당겨진 값을 놓쳤어요. 남길 것만 새 리스트에 `append`해요 |
 | 합계가 마지막 값만 나와요 | `total = 0`을 `for` 안에 넣었어요. `for` 위로 옮겨요 |
 | 합계가 줄마다 찍혀요 | `print`가 `for` 안에 있어요. 들여쓰기를 빼요 |
 | 바깥 반복이 멈추지 않아요 | `break`는 가장 가까운 반복 하나만 끝내요 |
@@ -270,6 +307,6 @@ node ../tools/export.js slides python-while-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 17 · 제어문 1 (조건문 if)](../17-python-if) · [커리큘럼](../README.md) · [다음: 19 · 함수 1 (정의, 매개변수, return) →](../19-python-functions)
+[← 이전: 파이썬 프로그래밍 6강 · 조건문 (if)](../17-python-if) · [커리큘럼](../README.md) · [다음: 파이썬 프로그래밍 8강 · 함수 정의와 반환값 →](../19-python-functions)
 
 <!-- /curriculum:nav -->

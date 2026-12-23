@@ -235,7 +235,7 @@ NB = "basics.ipynb"
 # ---------- cover ----------
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
        '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 보충 학습 자료</p>',
-       f'<h1{SLAM(1)} style="font-size:92px;font-weight:900;line-height:1.1;color:#F6F5F1">파이썬 기초 1<br>변수, 타입, 연산</h1>',
+       f'<h1{SLAM(1)} style="font-size:92px;font-weight:900;line-height:1.1;color:#F6F5F1">변수와 자료형,<br>연산자</h1>',
        '<p style="font-size:40px;line-height:1.4;color:#BFC6D4">값에 이름을 붙이고,<br>계산하고, 비교하기</p>']
 cov.append('<div id="cov-code" style="position:absolute;left:1080px;top:300px;width:720px;height:480px;background:#252B36;border-radius:24px;padding:44px 52px;display:flex;flex-direction:column;justify-content:center;gap:34px">')
 for code_, out_, c in [('price = 4500', '', '#8FB4FF'), ('type(price)', 'int', '#9FB8E8'), ('price * 2', '9000', '#7FD3DA'), ('price * 2 >= 10000', 'False', '#C4B1FF')]:
@@ -244,7 +244,7 @@ for code_, out_, c in [('price = 4500', '', '#8FB4FF'), ('type(price)', 'int', '
                + (arrow(46, "#5A6172") + p(f"font-family:{MONO};font-size:36px;font-weight:700;color:#E6E9EF", e(out_)) if out_ else "") + '</div>')
 cov.append('</div>')
 cov.append(shine(2, "cov-code"))
-W("cover", cov, "이번 챕터는 파이썬 코드를 직접 적어요. 값에 이름을 붙이는 변수, 값의 종류인 타입, 숫자를 계산하는 사칙연산, True와 False로 답하는 비교와 논리연산을 봐요. 마지막에는 카페 주문 계산을 이 네 가지로 풀어요. 문자열과 리스트는 다음 13 챕터에서 이어서 봐요. 모든 예제는 노트북 셀에 적고 실행해요.", ("intro", "들어가기"))
+W("cover", cov, "이번 챕터는 파이썬 코드를 직접 적어요. 값에 이름을 붙이는 변수, 값의 종류인 타입, 숫자를 계산하는 사칙연산, True와 False로 답하는 비교와 논리연산을 봐요. 마지막에는 카페 주문 계산을 이 네 가지로 풀어요. 문자열과 리스트는 다음 2강에서 이어서 봐요. 모든 예제는 노트북 셀에 적고 실행해요.", ("intro", "들어가기"))
 
 ORDER.append("toc")   # written last, after page numbers are known
 
@@ -306,10 +306,10 @@ o.append(cursor(4, x=400, y=355))
 o.append(keys(4, 760, 770, "Shift+Enter", 26))
 o.append(cursor_off(5))
 o.append(p(f"position:absolute;left:1200px;top:462px;font-size:28px;font-weight:700;color:{GRAY}", "기억이 안 나면", bi("fade", 5)))
-for i, (a_, b_) in enumerate([("커널 .venv 고르기", "09 · 25–27쪽"), ("변수 이름 규칙", "10 · 24–26쪽"), ("자료형과 type()", "10 · 27–28쪽")]):
+for i, (a_, b_) in enumerate([("커널 .venv 고르기", "터미널과 Git 10강 · 25–27쪽"), ("변수 이름 규칙", "터미널과 Git 11강 · 24–26쪽"), ("자료형과 type()", "터미널과 Git 11강 · 27–28쪽")]):
     o.append(f'<div{bi("fade", 5)} style="position:absolute;left:1200px;top:{520 + i * 84}px;width:624px;height:76px;display:flex;flex-direction:row;align-items:center;gap:20px;border-bottom:2px solid {LINE}">'
              + p(f"flex:1;font-size:28px;color:{INK}", e(a_)) + p(f"font-size:26px;font-weight:700;color:{GRAY};white-space:nowrap", e(b_)) + '</div>')
-W("ready", o, "09에서 만든 hello-uv 폴더를 VS Code로 열고, 그 안에 basics.ipynb라는 새 노트북을 만들어요. 커널은 09에서 고른 .venv예요. 셀에 코드를 적고 Shift+Enter를 누르면 실행되고 다음 셀로 내려가요. 10에서 배운 변수 이름 규칙(스네이크 표기법)과 자료형을 그대로 써요. 기억이 안 나면 오른쪽에 적힌 쪽을 먼저 다시 봐요. 슬라이드의 셀 번호는 파트마다 [1]부터 다시 셌어요. 한 노트북에서 이어서 실행하면 번호가 계속 커져요.")
+W("ready", o, "터미널과 Git 10강에서 만든 hello-uv 폴더를 VS Code로 열고, 그 안에 basics.ipynb라는 새 노트북을 만들어요. 커널은 터미널과 Git 10강에서 고른 .venv예요. 셀에 코드를 적고 Shift+Enter를 누르면 실행되고 다음 셀로 내려가요. 터미널과 Git 11강에서 배운 변수 이름 규칙(스네이크 표기법)과 자료형을 그대로 써요. 기억이 안 나면 오른쪽에 적힌 쪽을 먼저 다시 봐요. 슬라이드의 셀 번호는 파트마다 [1]부터 다시 셌어요. 한 노트북에서 이어서 실행하면 번호가 계속 커져요.")
 
 # ---------- part 1: variables ----------
 EB1 = "1. 변수에 값 넣기"
@@ -333,7 +333,7 @@ o.append(var_box("box-age", "age", "", BX, BY, BL, BW, BH))
 o.append(f'<div id="v-age" data-build-in="fly order 2" data-from="tok-25" style="position:absolute;left:{BX + 3}px;top:{BY + 71}px;width:{BW - 6}px;height:{BH - 74}px;display:flex;align-items:center;justify-content:center">'
          + p(f"font-family:{MONO};font-size:{TS}px;font-weight:700;color:{INK}", "25") + '</div>')
 o.append(caption("수학의 '같다'와 뜻이 달라요. 25를 age라는 상자에 넣어요.", 3))
-W("assign", o, "등호 = 는 오른쪽 값을 왼쪽 이름에 넣으라는 명령이에요. 변수는 값에 붙인 이름이에요. age라는 이름의 상자에 25를 넣는다고 생각해요. 수학에서 = 는 양쪽이 같다는 뜻이지만 파이썬에서는 넣기라서 오른쪽에서 왼쪽으로 읽어요. 이름은 10에서 정한 대로 스네이크 표기법으로 적어요. 이 셀은 넣기만 해서 출력이 없고, 실행 번호 [1]만 생겨요.", ("var", "변수에 값 넣기"))
+W("assign", o, "등호 = 는 오른쪽 값을 왼쪽 이름에 넣으라는 명령이에요. 변수는 값에 붙인 이름이에요. age라는 이름의 상자에 25를 넣는다고 생각해요. 수학에서 = 는 양쪽이 같다는 뜻이지만 파이썬에서는 넣기라서 오른쪽에서 왼쪽으로 읽어요. 이름은 터미널과 Git 11강에서 정한 대로 스네이크 표기법으로 적어요. 이 셀은 넣기만 해서 출력이 없고, 실행 번호 [1]만 생겨요.", ("var", "변수에 값 넣기"))
 
 o = [sec("show")] + head(EB1, "넣은 값은 두 가지 방법으로 봐요", BL)
 T = 300
@@ -382,8 +382,8 @@ LBY = UY + 160
 for k1, k2, lab, c, order in [(6, 9, "① 지금 값 26", BL, 1), (10, 13, "② 1을 더해 27", TEAL, 2), (0, 3, "③ 27을 넣어요", OR, 3)]:
     o.append(underline(order, ux(k1), ux(k2), UY + 138, c))
     o.append(p(f"position:absolute;left:{ux(k1):.0f}px;top:{LBY}px;font-size:32px;font-weight:700;color:{c};white-space:nowrap", lab, bi("fade", order)))
-o.append(caption("10에서 실행한 x = x + 1도 같은 순서예요.", 4))
-W("update", o, "age = age + 1은 = 오른쪽을 먼저 계산하고 그 결과를 왼쪽에 넣어요. 수학이라면 말이 안 되는 식이에요. 1단계에서 지금 age에 든 26을 읽고, 2단계에서 1을 더해 27을 만들고, 3단계에서 그 27을 다시 age에 넣어요. 10의 실행 번호 장에서 x = x + 1을 두 번 실행했을 때 11, 12로 바뀐 것도 같은 원리예요. 이 셀도 실행할 때마다 1씩 커져요.")
+o.append(caption("터미널과 Git 11강에서 실행한 x = x + 1도 같은 순서예요.", 4))
+W("update", o, "age = age + 1은 = 오른쪽을 먼저 계산하고 그 결과를 왼쪽에 넣어요. 수학이라면 말이 안 되는 식이에요. 1단계에서 지금 age에 든 26을 읽고, 2단계에서 1을 더해 27을 만들고, 3단계에서 그 27을 다시 age에 넣어요. 터미널과 Git 11강의 실행 번호 장에서 x = x + 1을 두 번 실행했을 때 11, 12로 바뀐 것도 같은 원리예요. 이 셀도 실행할 때마다 1씩 커져요.")
 
 o = [sec("last-line")] + head(EB1, "이름만 적으면 마지막 줄만 보여요", BL)
 T = 250
@@ -413,7 +413,7 @@ o.append(fix(96, 470, "Age", "age", 2, after=p(f"font-size:30px;font-weight:700;
 o.append(p(f"position:absolute;left:96px;top:640px;font-size:30px;font-weight:700;color:{INK}", "이럴 때도 같은 오류가 나요", bi("fade", 3)))
 o += rows(96, 700, 1728, [[txt("철자를 틀렸어요", INK, 30), code("agee", RED)], [txt("넣는 셀을 아직 실행하지 않았어요", INK, 30), txt("넣는 셀부터 실행", SUB, 28)],
                           [txt("Restart 뒤에 아래 셀만 실행했어요", INK, 30), txt("▷ Run All", SUB, 28, 700)]], [900, 780], 3, 76, step=0)
-W("name-err", o, "NameError는 파이썬이 모르는 이름을 썼다는 뜻이에요. 파이썬은 대문자와 소문자를 다른 글자로 봐서, age에 값을 넣었어도 Age는 모르는 이름이에요. 철자를 하나 틀려도 같은 오류가 나요. 10에서 본 것처럼 Restart 뒤에 넣는 셀을 건너뛰고 아래 셀만 실행해도 나요. 그럴 땐 Run All로 위에서부터 다시 실행해요. 출력은 Traceback 위쪽 줄을 빼고 마지막 줄만 옮겼어요.")
+W("name-err", o, "NameError는 파이썬이 모르는 이름을 썼다는 뜻이에요. 파이썬은 대문자와 소문자를 다른 글자로 봐서, age에 값을 넣었어도 Age는 모르는 이름이에요. 철자를 하나 틀려도 같은 오류가 나요. 터미널과 Git 11강에서 본 것처럼 Restart 뒤에 넣는 셀을 건너뛰고 아래 셀만 실행해도 나요. 그럴 땐 Run All로 위에서부터 다시 실행해요. 출력은 Traceback 위쪽 줄을 빼고 마지막 줄만 옮겼어요.")
 
 # ---------- part 2: types ----------
 EBT = "2. 변수 타입"
@@ -427,8 +427,8 @@ for i, (t, d, c) in enumerate(TYPES4):
     o.append(lspot(i + 1, 96 + 85, T, 1100 - 85, 20 + LH * len(LT), T + 10 + i * LH, LH, bar=c))
     o.append(tag(tx(96, LT), ly(T, i), d, c, i + 1))
 o.append(lspot_off(5))
-o.append(caption("타입은 값의 종류예요. 10에서 본 자료형과 같은 말이에요.", 5))
-W("types", o, "변수에 넣는 값에는 종류가 있고, 이 종류를 타입이라고 불러요. 10의 27, 28쪽에서는 자료형이라는 말로 다섯 가지를 type()으로 확인했어요. 이번 챕터에서 계산과 비교에 쓰는 네 가지를 다시 봐요. 정수 int, 실수 float, 문자열 str, 불리언 bool이에요. 리스트는 13에서 따로 배워요. 이 파트도 새 커널이라서 셀 번호가 [1]부터 시작해요. 출력은 hello-uv 커널에서 실제로 실행한 결과예요.", ("types", "변수 타입"))
+o.append(caption("타입은 값의 종류예요. 터미널과 Git 11강에서 본 자료형과 같은 말이에요.", 5))
+W("types", o, "변수에 넣는 값에는 종류가 있고, 이 종류를 타입이라고 불러요. 터미널과 Git 11강의 27, 28쪽에서는 자료형이라는 말로 다섯 가지를 type()으로 확인했어요. 이번 챕터에서 계산과 비교에 쓰는 네 가지를 다시 봐요. 정수 int, 실수 float, 문자열 str, 불리언 bool이에요. 리스트는 2강에서 따로 배워요. 이 파트도 새 커널이라서 셀 번호가 [1]부터 시작해요. 출력은 hello-uv 커널에서 실제로 실행한 결과예요.", ("types", "변수 타입"))
 
 o = [sec("type-follows")] + head(EBT, "타입은 이름이 아니라 값을 따라가요", TT)
 T = 340
@@ -498,7 +498,7 @@ o.append(tag(tx(96, ["2.3333333333333335"], 24), oy(T, 5, 4), "나눠떨어져�
 ops = [("+", "더하기", "", "7 + 3", "10"), ("-", "빼기", "", "7 - 3", "4"), ("*", "곱하기", "", "7 * 3", "21"), ("/", "나누기", "결과는 늘 실수", "7 / 3", "2.333…")]
 o += rows(900, 250, 924, [[code(s, T2C, 64), txt(n_, INK, 32, 700) + (txt(" " + nt, GRAY, 24) if nt else ""), code(ex, INK, 32), code(r, T2C, 34)] for s, n_, nt, ex, r in ops],
           [90, 340, 180, 170], 1, 140, ["기호", "뜻", "예", "결과"], step=0, delay=120)
-W("ops4", o, "사칙연산 기호예요. 더하기와 빼기는 수학과 같아요. 키보드에 ×와 ÷가 없어서 곱하기는 별표 *, 나누기는 빗금 / 를 써요. 셀 하나에 print 네 줄을 적어서 네 결과를 한 번에 봤어요. 7 나누기 3은 끝이 2.3333333333333335로 나와요. 컴퓨터가 소수를 저장하는 방식 때문에 마지막 자리가 조금 어긋나요. 지금은 2.333...으로 읽으면 돼요. 나누기 / 의 결과는 나눠떨어져도 항상 실수(float)라서 6 / 2는 3.0이에요. 값은 3과 같지만 타입이 2파트에서 본 float예요. 소수점 없는 몫만 필요하면 다음 장의 // 를 써요. 기호 양옆에 한 칸씩 띄워 적으면 읽기 쉬워요.", ("calc", "사칙연산"))
+W("ops4", o, "사칙연산 기호예요. 더하기와 빼기는 수학과 같아요. 키보드에 ×와 ÷가 없어서 곱하기는 별표 *, 나누기는 빗금 / 를 써요. 셀 하나에 print 다섯 줄을 적어서 다섯 결과를 한 번에 봤어요. 7 나누기 3은 끝이 2.3333333333333335로 나와요. 컴퓨터가 소수를 저장하는 방식 때문에 마지막 자리가 조금 어긋나요. 지금은 2.333...으로 읽으면 돼요. 나누기 / 의 결과는 나눠떨어져도 항상 실수(float)라서 6 / 2는 3.0이에요. 값은 3과 같지만 타입이 2파트에서 본 float예요. 소수점 없는 몫만 필요하면 다음 장의 // 를 써요. 기호 양옆에 한 칸씩 띄워 적으면 읽기 쉬워요.", ("calc", "사칙연산"))
 
 o = [sec("ops3")] + head(EB2, "몫 //, 나머지 %, 거듭제곱 **", T2C)
 o.append(p(f"position:absolute;left:96px;top:226px;font-size:30px;font-weight:700;color:{INK}", "사탕 7개를 3개씩 나누면"))
@@ -514,9 +514,9 @@ o.append(p(f"position:absolute;left:{96 + 2 * (GW + 30) - 40}px;top:450px;width:
 T = 240
 o += cell({"id": "c-ops3", "lines": ["print(7 // 3)", "print(7 % 3)", "print(2 ** 3)"], "n": 2, "out": ["2", "1", "8"]}, 1180, T, 644, sel="c-ops3", attrs=bi("rise", 4))
 o += rows(96, 580, 1728, [[code(s, c, 56), txt(n_, INK, 34, 700), code(ex, INK, 32), txt(d, SUB, 28)] for s, n_, ex, d, c in
-                          [("//", "몫", "7 // 3  →  2", "나누고 소수점 아래는 버려요", T2C), ("%", "나머지", "7 % 3  →  1", "나누고 남은 수. 퍼센트가 아니에요", OR), ("**", "거듭제곱", "2 ** 3  →  8", "2 × 2 × 2", PUR)]],
+                          [("//", "몫", "7 // 3  →  2", "작은 쪽 정수로 내려요. 양수면 소수점 아래를 버린 값이에요", T2C), ("%", "나머지", "7 % 3  →  1", "나누고 남은 수. 퍼센트가 아니에요", OR), ("**", "거듭제곱", "2 ** 3  →  8", "2 × 2 × 2", PUR)]],
           [120, 220, 420, 800], 5, 110, step=0, delay=120)
-W("ops3", o, "사칙연산 말고 자주 쓰는 연산 세 가지예요. 사탕 7개를 3개씩 묶으면 두 묶음이 되고 하나가 남아요. 묶음 수 2가 몫이고, 남은 1개가 나머지예요. // 는 빗금 두 개로 몫만 구해요. 소수점 아래를 버리니까 결과가 정수예요. % 는 나머지예요. 퍼센트 기호지만 파이썬에서는 나머지를 구해요. 짝수인지 볼 때 숫자 % 2가 0인지 확인하는 식으로 많이 써요. ** 는 별표 두 개로 거듭제곱이에요. 2 ** 3은 2를 세 번 곱한 8이에요.")
+W("ops3", o, "사칙연산 말고 자주 쓰는 연산 세 가지예요. 사탕 7개를 3개씩 묶으면 두 묶음이 되고 하나가 남아요. 묶음 수 2가 몫이고, 남은 1개가 나머지예요. // 는 빗금 두 개로 몫만 구해요. 나눈 값을 작은 쪽 정수로 내려요. 양수에서는 소수점 아래를 버린 것과 같고, 음수에서는 -7 // 2가 -4가 돼요. 정수끼리 나누면 결과도 정수이고, 7.0 // 2처럼 실수가 섞이면 3.0이에요. % 는 나머지예요. 퍼센트 기호지만 파이썬에서는 나머지를 구해요. 짝수인지 볼 때 숫자 % 2가 0인지 확인하는 식으로 많이 써요. ** 는 별표 두 개로 거듭제곱이에요. 2 ** 3은 2를 세 번 곱한 8이에요.")
 
 o = [sec("order")] + head(EB2, "곱하기를 더하기보다 먼저 계산해요", T2C)
 for k, (code_, rs, cid, n_, out_, x) in enumerate([("2 + 3 * 4", [("2 + " + hs("3 * 4", T2C), "곱하기 먼저"), (hs("2 + 12", T2C), "그다음 더하기"), ("14", "")], "c-o1", 3, "14", 96),
@@ -535,8 +535,8 @@ for i, (sym, nm, note, c) in enumerate(LEVELS):
              + '<div style="display:flex;flex-direction:column;gap:4px">' + p(f"font-size:34px;font-weight:700;color:{INK}", nm)
              + (p(f"font-size:26px;color:{SUB}", note) if note else "") + '</div></div>')
 o.append(pulse(5, "lv2"))
-o.append(caption("위 계단부터 풀어요. 같은 계단끼리는 왼쪽부터예요.", 5))
-W("order-ladder", o, "파이썬이 계산하는 순서를 네 계단으로 그렸어요. 1단계 괄호가 가장 먼저예요. 2단계는 거듭제곱 ** 예요. 3단계는 곱하기 *, 나누기 /, 몫 //, 나머지 % 네 가지가 같은 순위예요. 몫과 나머지를 따로 떼어 생각하기 쉬운데 곱하기, 나누기와 한 묶음이에요. 4단계가 더하기와 빼기예요. 같은 단계끼리 만나면 왼쪽부터 차례로 풀어요. 예외가 하나 있는데, 2 ** 3 ** 2처럼 거듭제곱끼리는 오른쪽부터 풀어서 3 ** 2 = 9를 먼저 하고 2 ** 9 = 512가 돼요. 이런 식은 괄호로 묶어 쓰는 게 좋아요. 512는 실제로 실행해 확인한 결과예요.")
+o.append(caption("위 계단부터, 같은 계단끼리는 왼쪽부터 풀어요. **끼리만 오른쪽부터예요 (2 ** 3 ** 2는 512)", 5))
+W("order-ladder", o, "파이썬이 계산하는 순서를 네 계단으로 그렸어요. 1단계 괄호가 가장 먼저예요. 2단계는 거듭제곱 ** 예요. 3단계는 곱하기 *, 나누기 /, 몫 //, 나머지 % 네 가지가 같은 순위예요. 몫과 나머지를 따로 떼어 생각하기 쉬운데 곱하기, 나누기와 한 묶음이에요. 4단계가 더하기와 빼기예요. 같은 단계끼리 만나면 왼쪽부터 차례로 풀어요. 거듭제곱끼리만 오른쪽부터예요. 2 ** 3 ** 2는 3 ** 2 = 9를 먼저 하고 2 ** 9 = 512가 돼요. 이런 식은 괄호로 묶어 쓰는 게 좋아요. 512는 실제로 실행해 확인한 결과예요.")
 
 o = [sec("order-pow")] + head(EB2, "** 는 곱하기와 몫보다 먼저 계산해요", T2C)
 o += cell({"id": "c-op", "lines": ["print(2 ** 3 // 3)", "print(2 * 3 ** 2)", "print(-2 ** 2)", "print((-2) ** 2)"], "n": 5, "out": ["2", "18", "-4", "4"]}, 96, 226, 620, sel="c-op")
@@ -565,7 +565,7 @@ for k, (rs, warn) in enumerate(same):
                  + mono(ex, 34, T2C if last else INK, TINT[T2C] if last else "#ECEAE3", "align-self:flex-start", raw=True) + (p(f"font-size:22px;font-weight:700;color:{SUB}", e(note)) if note else "") + '</div>')
     o.append(p(f"position:absolute;left:800px;top:{y + 120}px;font-size:26px;font-weight:700;color:{OR}", "⚠ " + e(warn), bi("pop", k + 1) + DELAY(1200)))
 o.append(caption("뒤쪽을 먼저 하고 싶으면 그 부분을 괄호로 묶어요.", 4))
-W("order-same", o, "같은 계단에 있는 연산끼리 만나면 왼쪽부터 풀어요. 10 - 4 + 2는 10 - 4 = 6을 먼저 하고 6 + 2 = 8이에요. 뒤의 4 + 2를 먼저 하면 4가 나와서 틀려요. 8 / 2 * 4도 8 / 2 = 4.0을 먼저 하고 4를 곱해 16.0이에요. 나누기가 들어가서 결과가 실수예요. 몫 // 도 곱하기와 같은 계단이라 7 // 2 * 2는 7 // 2 = 3을 먼저 하고 2를 곱해 6이에요. 수학 시간에 8 ÷ 2 × 4를 앞에서부터 계산한 것과 같아요. 출력은 같은 셀을 실제로 실행한 결과예요.")
+W("order-same", o, "같은 계단에 있는 연산끼리 만나면 왼쪽부터 풀어요. 오른쪽부터 푸는 건 20쪽에서 본 거듭제곱끼리뿐이에요. 10 - 4 + 2는 10 - 4 = 6을 먼저 하고 6 + 2 = 8이에요. 뒤의 4 + 2를 먼저 하면 4가 나와서 틀려요. 8 / 2 * 4도 8 / 2 = 4.0을 먼저 하고 4를 곱해 16.0이에요. 나누기가 들어가서 결과가 실수예요. 몫 // 도 곱하기와 같은 계단이라 7 // 2 * 2는 7 // 2 = 3을 먼저 하고 2를 곱해 6이에요. 수학 시간에 8 ÷ 2 × 4를 앞에서부터 계산한 것과 같아요. 출력은 같은 셀을 실제로 실행한 결과예요.")
 
 o = [sec("order-mix")] + head(EB2, "섞여 있으면 한 계단씩 풀어요", T2C)
 o += cell({"id": "c-om", "lines": ["print(10 - 2 * 3 ** 2 // 4)"], "n": 7, "out": ["6"]}, 96, 220, 1000, sel="c-om")
@@ -669,7 +669,7 @@ o.append(tag(tx(1004, ["age = 30"]), ly(290, 0), "30을 넣어요", BL, 2, 26))
 o.append(var_box("box-eq2", "age", "30", 1004, 520, BL, 400, 260, bi("rise", 2), 80))
 o.append(p(f"position:absolute;left:1448px;top:620px;font-size:30px;font-weight:700;color:{RED}", "값이 바뀌었어요", bi("fade", 2)))
 o.append(caption("비교하려고 = 를 하나만 쓰면 오류 없이 값이 바뀌어요.", 3))
-W("eq", o, "= 하나와 == 두 개는 뜻이 완전히 달라서 가장 많이 헷갈려요. = 하나는 1파트에서 본 넣기예요. == 두 개는 같으냐고 묻는 비교예요. 왼쪽 셀은 age가 30인지 물어서 False가 나왔고, age는 25 그대로예요. 오른쪽 셀은 age에 30을 넣어서 값이 바뀌었어요. 비교하려다 = 하나만 적으면 오류 없이 값이 바뀌어서 알아채기 어려워요. 다음 장부터 다시 age를 25로 넣고 시작해요.")
+W("eq", o, "= 하나와 == 두 개는 뜻이 완전히 달라서 가장 많이 헷갈려요. = 하나는 1파트에서 본 넣기예요. == 두 개는 같으냐고 묻는 비교예요. 왼쪽 셀은 age가 30인지 물어서 False가 나왔고, age는 25 그대로예요. 오른쪽 셀은 age에 30을 넣어서 값이 바뀌었어요. 비교하려다 셀에 = 하나만 적으면 오류 없이 값이 바뀌어서 알아채기 어려워요. print(age = 30)처럼 print 괄호 안에 적으면 값은 그대로이고 TypeError가 나요. 다음 장부터 다시 age를 25로 넣고 시작해요.")
 
 o = [sec("bool-var")] + head(EB3, "비교한 결과도 변수에 넣을 수 있어요", T3)
 T = 240
@@ -680,7 +680,7 @@ o.append(f'<div{bi("rise", 1)} style="position:absolute;left:1060px;top:250px;di
          + p(f"font-family:{MONO};font-size:48px;font-weight:700;color:{INK};white-space:pre", "25 >= 20") + arrow(60) + f'<div id="tf-big">{tf("True", 52)}</div></div>')
 o.append(var_box("box-adult", "is_adult", "", 1060, 430, T3, 520, 280))
 o.append(f'<div data-build-in="fly order 2" data-from="tf-big" style="position:absolute;left:1063px;top:501px;width:514px;height:206px;display:flex;align-items:center;justify-content:center">{tf("True", 64)}</div>')
-o.append(p(f"position:absolute;left:96px;top:{T + cell_h({'lines': LBv, 'out': [1, 2]}) + 60:.0f}px;width:860px;font-size:30px;font-weight:700;line-height:1.5;color:{T3}", "True, False를 담는 이름은 is_로 시작하면<br>'~인가요?'로 읽혀요. 10의 is_alive처럼요.", bi("fade", 3)))
+o.append(p(f"position:absolute;left:96px;top:{T + cell_h({'lines': LBv, 'out': [1, 2]}) + 60:.0f}px;width:860px;font-size:30px;font-weight:700;line-height:1.5;color:{T3}", "True, False를 담는 이름은 is_로 시작하면<br>'~인가요?'로 읽혀요. 터미널과 Git 11강의 is_alive처럼요.", bi("fade", 3)))
 o.append(caption("= 오른쪽을 먼저 계산한다는 규칙은 비교에서도 같아요.", 4))
 W("bool-var", o, "비교한 결과 True, False도 값이라서 변수에 넣을 수 있어요. is_adult = age >= 20은 1파트의 규칙대로 = 오른쪽을 먼저 계산해요. 25 >= 20은 True라서 is_adult에 True가 들어가요. type()으로 보면 bool이에요. True와 False를 담는 변수는 is_로 시작하면 '~인가요?'라고 읽혀서 뜻이 잘 보여요. age를 다시 25로 넣은 건 앞 장에서 30으로 바꿨기 때문이에요.")
 
@@ -753,11 +753,12 @@ o.append(hl(96, T1, 1100, 2, 1, "mark", 2))
 o.append(tag(TXX, ly(T1, 2), "이름으로 읽히는 식", CAFE, 2))
 o.append(tag(TXX, oy(T1, 6, 0.5), "앞의 숫자 식과 같은 답", GRAY, 2, 26))
 o.append(hl(96, T2, 1100, 0, 1, "note", 4))
-o.append(tag(TXX, ly(T2, 0), "가격이 오르면 이 줄만", OR, 4))
-o.append(tag(TXX, oy(T2, 4, 0.5), "합계와 잔돈이 같이 바뀌어요", OR, 5))
+o.append(tag(TXX, ly(T2, 0), "가격은 이 줄만 고쳐요", OR, 4))
+o.append(tag(TXX, ly(T2, 1), "식을 다시 실행해야 합계가 바뀌어요", OR, 5))
+o.append(tag(TXX, oy(T2, 4, 0.5), "새 가격으로 계산한 값", GRAY, 5, 26))
 o = [x.replace('>americano = 4800<', f'>americano = <span{MARK(4)} style="color:{OR};background:{TINT[OR]};border-radius:6px">4800</span><', 1) for x in o]
 o = [x.replace('">합계: 14600</p>', '"' + COUNT(3) + '>합계: 14600</p>', 1) for x in o]
-W("ex-order", o, "처음 장에서 숫자로만 적었던 카페 계산을 변수로 다시 적었어요. 아메리카노와 라떼 가격을 맨 위에서 한 번만 넣고, 합계는 americano * 2 + latte처럼 이름으로 계산해요. 3파트의 계산 순서대로 곱하기를 먼저 해서 9000에 5000을 더해 14000이에요. 잔돈은 낸 돈 paid에서 합계를 빼요. 아메리카노가 4800원으로 오르면 2번 셀처럼 가격 줄만 다시 넣고 합계 식을 다시 실행해요. latte와 paid는 1번 셀에서 넣은 값이 그대로 남아 있어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요. 출력은 hello-uv 커널에서 실제로 실행한 결과예요.", ("cafe", "카페 주문으로 풀어 보기"))
+W("ex-order", o, "처음 장에서 숫자로만 적었던 카페 계산을 변수로 다시 적었어요. 아메리카노와 라떼 가격을 맨 위에서 한 번만 넣고, 합계는 americano * 2 + latte처럼 이름으로 계산해요. 3파트의 계산 순서대로 곱하기를 먼저 해서 9000에 5000을 더해 14000이에요. 잔돈은 낸 돈 paid에서 합계를 빼요. 아메리카노가 4800원으로 오르면 고칠 곳은 가격 줄 하나예요. 다만 total에는 앞에서 계산한 14000이 들어 있어요. 가격 줄만 실행하고 total을 보면 14000 그대로예요. 2번 셀처럼 합계 식도 다시 실행해야 14600이 돼요. latte와 paid는 1번 셀에서 넣은 값이 그대로 남아 있어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요. 출력은 hello-uv 커널에서 실제로 실행한 결과예요.", ("cafe", "카페 주문으로 풀어 보기"))
 
 o = [sec("ex-split")] + head(EB5, "글자로 온 수량을 숫자로 바꿔 나눠 내요", CAFE)
 T1 = 214
@@ -818,8 +819,8 @@ for col in range(2):
 o.append(f'<div style="position:absolute;left:96px;top:700px;width:1728px;display:flex;flex-direction:column;gap:18px">'
          + p(f"font-size:32px;font-weight:700;color:{INK}", f'<span style="font-family:\'JetBrains Mono\';color:{PUR}">and</span> 둘 다 True · <span style="font-family:\'JetBrains Mono\';color:{PUR}">or</span> 하나라도 True · <span style="font-family:\'JetBrains Mono\';color:{PUR}">not</span> 뒤집기')
          + p(f"font-size:32px;font-weight:700;color:{INK}", '푸는 순서는 괄호, 계산, 비교, not, and, or <span style="font-weight:500;color:' + SUB + '">· 헷갈리면 괄호로 묶어요</span>') + '</div>')
-o.append(p(f"position:absolute;left:96px;top:900px;width:1728px;font-size:30px;font-weight:700;color:{CAFE}", "다음 13에서는 문자열을 자르고, 주문 여러 개를 리스트에 담아요."))
-W("cheatsheet", o, "이번 챕터에서 쓴 기호와 함수를 한 장에 모았어요. = 는 넣기, == 는 묻기라는 것만은 꼭 기억해요. 노트북에 이 장의 내용을 마크다운 셀로 정리해 두면 복습할 때 같이 봐요. 다음 13 챕터에서는 문자열을 다루고, 주문 여러 개를 리스트에 담아 for로 영수증을 찍어요.")
+o.append(p(f"position:absolute;left:96px;top:900px;width:1728px;font-size:30px;font-weight:700;color:{CAFE}", "다음 2강에서는 문자열을 자르고, 주문 여러 개를 리스트에 담아요."))
+W("cheatsheet", o, "이번 챕터에서 쓴 기호와 함수를 한 장에 모았어요. = 는 넣기, == 는 묻기라는 것만은 꼭 기억해요. 노트북에 이 장의 내용을 마크다운 셀로 정리해 두면 복습할 때 같이 봐요. 다음 2강에서는 문자열을 다루고, 주문 여러 개를 리스트에 담아 for로 영수증을 찍어요.")
 
 # ---------- toc ----------
 page = {sid: i + 1 for i, sid in enumerate(ORDER)}
@@ -831,7 +832,7 @@ parts = [("0", INK, "들어가기", "왜 변수가 필요한지, 큰 그림, 노
          ("5", CAFE, "카페 주문으로 풀어 보기", "합계와 잔돈, 나눠 내기, 할인 조건", "ex-order", "ex-discount"),
          ("", RED, "정리", "막힐 때, 한 장 요약", "trouble", "cheatsheet")]
 TOC_NOTE = "다섯 파트는 앞 파트를 그대로 이어서 써요. 1파트의 = 로 넣는 법과 2파트의 타입을 뒤 파트에서 계속 써요. 3파트는 숫자 계산, 4파트는 True와 False로 답하는 비교와 논리연산이에요. 5파트는 앞의 네 파트를 섞어 카페 주문 계산을 풀어요. 셀은 위에서부터 차례로 실행해요."
-DECK_TITLE = "파이썬 기초 1 (변수, 타입, 연산)"
+DECK_TITLE = "변수와 자료형, 연산자"
 t = [f'<section id="toc" data-transition="fade" style="background:{BG};color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">오늘의 순서</h2>']
 for i, (n_, c, h, s, a, b) in enumerate(parts):

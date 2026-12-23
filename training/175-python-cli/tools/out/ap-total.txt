@@ -1,0 +1,4 @@
+$ uv run report.py tue.txt --total
+30500
+$ uv run report.py tue.txt --min 10000 --total
+26000

@@ -1,0 +1,87 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-21T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "LangGraph 2: 멈추고 이어 가기",
+  "order": [
+    "cover",
+    "toc",
+    "tone",
+    "where",
+    "big",
+    "build",
+    "interrupt",
+    "raw",
+    "next",
+    "resume",
+    "run12",
+    "run3",
+    "forget",
+    "pg_start",
+    "pg_resume",
+    "db_tables",
+    "pit_code",
+    "pit_run",
+    "pit_fix",
+    "hitl",
+    "e_thread",
+    "e_db",
+    "refund_code",
+    "refund_run",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "들어가기",
+      "start": "tone"
+    },
+    "p2": {
+      "description": "멈추기",
+      "start": "build"
+    },
+    "p3": {
+      "description": "이어 가기",
+      "start": "resume"
+    },
+    "p4": {
+      "description": "DB에 저장",
+      "start": "forget"
+    },
+    "p5": {
+      "description": "다시 실행 함정",
+      "start": "pit_code"
+    },
+    "p6": {
+      "description": "비교와 오류",
+      "start": "hitl"
+    },
+    "p7": {
+      "description": "실제 상황",
+      "start": "refund_code"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

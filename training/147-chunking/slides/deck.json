@@ -1,0 +1,83 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-21T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "문서 나누기",
+  "order": [
+    "cover",
+    "toc",
+    "whole",
+    "mixed",
+    "fixed_code",
+    "fixed_out",
+    "fixed_overlap",
+    "overlap_cost",
+    "para_code",
+    "para_out",
+    "para_view",
+    "tags",
+    "tags_use",
+    "tags_filter",
+    "cmp_code",
+    "cmp_out",
+    "cmp_answer",
+    "size_table",
+    "traps",
+    "x_units",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "들어가기",
+      "start": "whole"
+    },
+    "p2": {
+      "description": "글자 수로 자르기",
+      "start": "fixed_code"
+    },
+    "p3": {
+      "description": "문단으로 자르기",
+      "start": "para_code"
+    },
+    "p4": {
+      "description": "꼬리표 붙이기",
+      "start": "tags"
+    },
+    "p5": {
+      "description": "검색 결과 비교",
+      "start": "cmp_code"
+    },
+    "p6": {
+      "description": "크기 정하기와 함정",
+      "start": "size_table"
+    },
+    "p7": {
+      "description": "실제 상황",
+      "start": "x_units"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

@@ -10,7 +10,7 @@ TR = [("고친 적 없는 원래 객체가 바뀌었어요", "= 는 이름만 �
       ("Cannot read properties of undefined", "없는 값에서 또 꺼냈어요", "m.address?.city"),
       ("?.를 썼는데도 TypeError", "?.를 엉뚱한 자리에 붙였어요", "비어 있는 값 바로 뒤에 ?."),
       ("수량 0이 1이 됐어요", "|| 는 0도 기본값으로 바꿔요", "order.qty ?? 1"),
-      ("Unexpected token '??'", "|| 와 ?? 를 괄호 없이 섞었어요", "(a || b) ?? c")]
+      ("Unexpected token '??'", "|| 와 ?? 를 괄호 없이 섞었어요", "모두 ?? 로 이어요. || 는 괄호로")]
 o.append(p(f"position:absolute;left:96px;top:196px;font-size:26px;font-weight:700;color:{GRAY}", "보이는 것"))
 o.append(p(f"position:absolute;left:800px;top:196px;font-size:26px;font-weight:700;color:{GRAY}", "까닭"))
 o.append(p(f"position:absolute;left:1340px;top:196px;font-size:26px;font-weight:700;color:{GR}", "고치기"))
@@ -23,7 +23,7 @@ for k, (a, b, c) in enumerate(TR):
                  + p(f"width:540px;box-sizing:border-box;padding-right:24px;font-size:26px;line-height:1.4;color:{SUB}", e(b))
                  + p(f"flex:1;font-family:{MONO if mono_c else SANS};font-size:{24 if mono_c else 26}px;line-height:1.4;font-weight:700;color:{GR}", e(c)) + '</div>')
 o.append(f'<div{STAGGER(1, 60)} style="position:absolute;left:96px;top:244px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-W("trouble", o, "막혔을 때 보는 표예요. 원래 객체가 같이 바뀌면 = 로 복사했는지 보고 { ...a }로 바꿔요. 덮어쓴 값이 안 바뀌면 바꿀 키를 펼치기 뒤에 적었는지 봐요. Cannot read properties of undefined가 나오면 오류 줄의 reading 뒤 이름 앞이 비어 있으니 그 앞에 ?.를 붙여요. 0이 기본값으로 바뀌면 || 를 ?? 로 바꿔요.", ("end", "정리"))
+W("trouble", o, "막혔을 때 보는 표예요. 원래 객체가 같이 바뀌면 = 로 복사했는지 보고 { ...a }로 바꿔요. 덮어쓴 값이 안 바뀌면 바꿀 키를 펼치기 뒤에 적었는지 봐요. Cannot read properties of undefined가 나오면 오류 줄의 reading 뒤 이름 앞이 비어 있으니 그 앞에 ?.를 붙여요. 0이 기본값으로 바뀌면 || 를 ?? 로 바꿔요. Unexpected token ??가 나오면 먼저 모두 ?? 로 이어 보고, || 가 꼭 필요할 때만 괄호로 묶어요. 오류가 없는데 모두 기본값으로 나오면 키 이름을 잘못 적었는지 봐요. ?.와 ?? 를 같이 쓰면 오타도 조용히 기본값이 돼요.", ("end", "정리"))
 
 o = [sec("recap")] + head("정리", "이럴 때 이걸 써요")
 RC = [("객체를 복사하기", "{ ...a }", "const mine = { ...base };", SPR),
@@ -41,8 +41,8 @@ for k, (when, what, code, c) in enumerate(RC):
 o.append(f'<div{STAGGER(1, 70)} style="position:absolute;left:96px;top:196px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
 o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:830px;width:1728px;height:100px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:28px;padding:0 36px">'
          + p(f"font-size:28px;font-weight:700;color:{JSC};white-space:nowrap", "다음 챕터")
-         + p(f"font-size:28px;line-height:1.45;color:{INK}", "78에서는 기다렸다 실행하는 코드, 동기와 비동기를 배워요.") + '</div>')
-W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 객체를 복사할 때는 { ...a }, 기본값 위에 옵션을 덮어쓸 때는 { ...a, ...b }예요. 인자를 몇 개든 받을 때는 매개변수에 ...를 붙여 배열로 모아요. 없을 수 있는 값에서 꺼낼 때는 ?., 값이 없을 때 기본값을 넣을 때는 ?? 를 써요. 빈 글자나 0까지 기본값으로 바꾸고 싶을 때만 || 를 써요. 다음 78에서는 동기와 비동기를 배워요.")
+         + p(f"font-size:28px;line-height:1.45;color:{INK}", "12강에서는 기다렸다 실행하는 코드, 동기와 비동기를 배워요.") + '</div>')
+W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 객체를 복사할 때는 { ...a }, 기본값 위에 옵션을 덮어쓸 때는 { ...a, ...b }예요. 인자를 몇 개든 받을 때는 매개변수에 ...를 붙여 배열로 모아요. 없을 수 있는 값에서 꺼낼 때는 ?., 값이 없을 때 기본값을 넣을 때는 ?? 를 써요. 빈 글자나 0까지 기본값으로 바꾸고 싶을 때만 || 를 써요. 다음 12강에서는 동기와 비동기를 배워요.")
 
 o = [sec("cheatsheet", bg="#FFFFFF")] + head("한 장 요약", "펼치기와 값이 없을 때 자주 쓰는 줄")
 CA = [("배열 이어 붙이기", "[...a, ...b]"), ("배열 복사", "const copy = [...a];"), ("값 하나씩 넘기기", "Math.max(...prices)"), ("객체 복사", "const b = { ...a };"),

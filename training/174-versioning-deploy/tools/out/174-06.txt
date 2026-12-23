@@ -1,0 +1,13 @@
+{"customer": "C-001", "prompt": "v1", "model": "qwen3:4b-instruct-2507-q4_K_M", "correct": true}
+{"customer": "C-002", "prompt": "v1", "model": "qwen3:4b-instruct-2507-q4_K_M", "correct": true}
+{"customer": "C-003", "prompt": "v1", "model": "qwen3:4b-instruct-2507-q4_K_M", "correct": true}
+{"customer": "C-004", "prompt": "v1", "model": "qwen3:4b-instruct-2507-q4_K_M", "correct": true}
+{"customer": "C-005", "prompt": "v1", "model": "qwen3:4b-instruct-2507-q4_K_M", "correct": true}
+{"customer": "C-006", "prompt": "v1", "model": "qwen3:4b-instruct-2507-q4_K_M", "correct": true}
+{"customer": "C-007", "prompt": "v1", "model": "qwen3:4b-instruct-2507-q4_K_M", "correct": true}
+{"customer": "C-008", "prompt": "v1", "model": "qwen3:4b-instruct-2507-q4_K_M", "correct": false}
+{"customer": "C-009", "prompt": "v1", "model": "qwen3:4b-instruct-2507-q4_K_M", "correct": false}
+{"customer": "C-010", "prompt": "v1", "model": "qwen3:4b-instruct-2507-q4_K_M", "correct": true}
+
+v1: 손님 10명, 맞힘 8
+v2: 손님 0명, 맞힘 0

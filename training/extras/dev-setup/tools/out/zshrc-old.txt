@@ -1,0 +1,4 @@
+~ % touch ~/.zshrc
+~ % echo "echo 안녕하세요" >> ~/.zshrc
+~ % cat ~/.zshrc
+echo 안녕하세요

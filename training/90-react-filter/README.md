@@ -1,12 +1,12 @@
-# 90 · React 11: filter로 메뉴 걸러 보여 주기
+# React 11강 · 목록 필터링 (filter)
 
-> 88에서는 검색어 하나로 `filter`를 썼어요. 이번에는 같은 `filter`에 분류 버튼, 품절 빼기, 가격 조건을 더해 메뉴판을 완성해요. 원본 `menus`는 하나만 두고 고치지 않고, 그릴 때마다 조건에 맞는 것만 `shown`으로 걸러 그려요. 실습은 81에서 만든 `~/my-cafe`를 이어서 고쳐요.
+> 9강에서는 검색어 하나로 `filter`를 썼어요. 이번에는 같은 `filter`에 분류 버튼, 품절 빼기, 가격 조건을 더해 메뉴판을 완성해요. 원본 `menus`는 하나만 두고 고치지 않고, 그릴 때마다 조건에 맞는 것만 `shown`으로 걸러 그려요. 실습은 10강에서 완성한 `~/my-cafe`를 이어서 고쳐요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/90-react-filter/react-filter-slides.html) · [PDF 받기](https://axroadmap.com/decks/90-react-filter/react-filter-slides.pdf) | [89 · React 10: 부모 함수를 자식에서 부르기](../89-react-function-props) | [91 · React 12: useEffect와 localStorage로 장바구니 지키기](../91-react-localstorage) |
+| [브라우저로 열기](https://axroadmap.com/decks/90-react-filter/react-filter-slides.html) · [PDF 받기](https://axroadmap.com/decks/90-react-filter/react-filter-slides.pdf) | [React 10강 · 함수를 props로 전달하기](../89-react-function-props) | [React 12강 · localStorage에 데이터 저장하기](../91-react-localstorage) |
 
 <!-- /curriculum:top -->
 
@@ -24,9 +24,11 @@
 
 ## 시작하기 전에
 
-- 81의 `~/my-cafe`(Vite, React, TypeScript)와 84의 Tailwind 설정을 그대로 써요. VS Code에서 `my-cafe` 폴더를 열고 터미널에서 `npm run dev`를 켜 둔 채 `http://localhost:5173`을 봐요.
-- 87의 `menus.map`, 88의 `useState`와 검색칸(`keyword`, `includes`), 70·71의 `filter`와 `map`, 67의 `&&` `||` `!`를 배운 것으로 써요.
-- 90은 87의 메뉴 데이터에 `category`(커피, 차, 디저트) 칸을 더하고 메뉴를 여덟 개로 늘려서 써요. 카드는 `name`, `price`, `soldOut`만 받는 86의 `MenuCard`예요.
+- 10강에서 완성한 `~/my-cafe`(작은 카페 앱)에서 시작해요. 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `my-cafe` 폴더에 덮어써요. `my-cafe`부터 새로 만든다면 [2강 실습 1~2번](../81-vite-react)을 하고 `npm install tailwindcss @tailwindcss/vite`를 친 다음에 덮어써요.
+- VS Code에서 `my-cafe` 폴더를 열고 터미널에서 `npm run dev`를 켜 둔 채 `http://localhost:5173`을 봐요.
+- 8강의 `menus.map`, 9강의 `useState`와 검색칸(`keyword`, `includes`), 자바스크립트 5강·6강의 `filter`와 `map`, 자바스크립트 2강의 `&&` `||` `!`를 배운 것으로 써요.
+- 이 챕터는 8강의 메뉴 데이터에 `category`(커피, 차, 디저트) 칸을 더하고 메뉴를 여덟 개로 늘려서 써요. 카드는 10강의 `MenuCard`를 고치지 않고 그대로 써요.
+- 카드를 그리는 줄에는 10강에서 넘긴 `id={m.id}`와 `onAdd={onAdd}`를 꼭 남겨요. 하나라도 빠지면 담기를 눌러도 장바구니가 늘지 않아요. 슬라이드 화면은 거르기만 보이도록 담기 버튼을 뺀 카드로 찍었어요.
 - 파일은 저장할 때 Prettier가 정리해요(큰따옴표와 세미콜론).
 - 서버에서 메뉴를 받아 오는 일은 이 챕터에서 다루지 않아요. 메뉴는 `src/data/menu.ts`의 배열을 써요.
 
@@ -36,7 +38,7 @@
 | --- | --- | --- |
 | 들어가기 | 1~2 | 표지, 순서 |
 | 1 · 왜 필요한가 | 3~7 | 복사해 둔 커피 목록에서 라떼만 어긋나는 장면, 조건마다 목록을 만들면 끝이 없는 장면, 원본 하나와 조건이 `filter`를 지나 `shown`이 되는 큰 그림, 분류 state 하나로 걸러 보기, 버튼을 누르면 함수가 다시 불려 `shown`을 새로 거르는 순서(Console) |
-| 2 · filter 하나씩 | 8~11 | 칸마다 `true`와 `false`, 새 배열을 돌려주고 원본은 그대로, `includes`와 `trim`, 88의 검색 다시 보기 |
+| 2 · filter 하나씩 | 8~11 | 칸마다 `true`와 `false`, 새 배열을 돌려주고 원본은 그대로, `includes`와 `trim`, 9강의 검색 다시 보기 |
 | 3 · 조건 넓히기 | 12~17 | 분류 버튼, 품절 빼기, 조건 셋을 `&&`로 모으기, 메뉴마다 세 조건의 답을 모은 표, `filter`를 이어 쓰기 비교, 개수와 안내 글 |
 | 4 · state가 아니라 계산 | 18~21 | `shown`을 state에 담으면 한 글자 늦는 까닭, 화면이 한 번 전의 검색어로 걸러지는 표, state와 계산 나누기, pandas와 SQL 비교 |
 | 5 · 오류와 함정 | 22~25 | `return`이 없는 `filter`, `menus`를 그리기, 원본 덮어쓰기, 끝의 공백 |
@@ -86,13 +88,39 @@ export const menus: Menu[] = [
 ];
 ```
 
-`src/components/MenuList.tsx`에서 분류 state를 만들고 `filter`로 걸러요.
+`src/components/MenuList.tsx`의 import 줄 아래에 분류 이름과 버튼 모양을 적어요.
+
+```tsx
+const categories = ["전체", "커피", "차", "디저트"];
+const activeBtn = "rounded-full bg-amber-700 px-4 py-1 font-bold text-white";
+const idleBtn = "rounded-full bg-amber-200 px-4 py-1 font-bold text-amber-900";
+```
+
+`MenuList` 함수 안에 분류 state를 더하고, 9강에서 만든 `shown` 줄을 분류로 거르게 바꿔요. 검색 조건은 2번에서 다시 넣어요.
 
 ```tsx
 const [category, setCategory] = useState("전체");
 
 const shown = menus.filter((m) => category === "전체" || m.category === category);
 ```
+
+`<SearchBox />` 바로 아래에 분류 버튼을 놓아요. 지금 고른 분류만 진한 색이에요.
+
+```tsx
+<div className="mt-4 flex justify-center gap-2">
+  {categories.map((c) => (
+    <button
+      key={c}
+      className={category === c ? activeBtn : idleBtn}
+      onClick={() => setCategory(c)}
+    >
+      {c}
+    </button>
+  ))}
+</div>
+```
+
+차를 누르면 녹차와 유자차 두 장만 남고, 전체를 누르면 여덟 장이 돌아와요.
 
 ### 2. 조건 넓히기 (3파트)
 
@@ -111,30 +139,58 @@ const shown = menus.filter((m) => {
 });
 ```
 
-분류 버튼은 이름 배열을 `map`으로 돌려 만들고, 품절 빼기는 체크박스 하나로 만들어요. 개수와 안내 글은 `shown`에서 바로 얻어요.
+분류 버튼 아래에 품절 빼기 체크박스와 개수를 놓아요. 개수는 state로 두지 않고 `shown`에서 바로 얻어요.
 
 ```tsx
-const categories = ["전체", "커피", "차", "디저트"];
+<label className="mt-4 flex items-center justify-center gap-2 text-amber-900">
+  <input
+    type="checkbox"
+    checked={hideSold}
+    onChange={(e) => setHideSold(e.target.checked)}
+  />
+  품절 빼기
+</label>
+<p className="mt-4 text-center text-amber-700">{shown.length}개</p>
+```
 
-<p>{shown.length}개</p>
-{shown.length === 0 && <p>찾는 메뉴가 없어요</p>}
+그 아래의 안내 글과 카드는 10강에서 쓰던 그대로예요. 둘 다 `shown`을 보니 조건이 늘어도 고칠 것이 없어요.
+
+```tsx
+{shown.length === 0 && (
+  <p className="mt-4 text-center text-amber-700">찾는 메뉴가 없어요</p>
+)}
 {shown.map((m) => (
-  <MenuCard key={m.id} name={m.name} price={m.price} soldOut={m.soldOut} />
+  <MenuCard
+    key={m.id}
+    id={m.id}
+    name={m.name}
+    price={m.price}
+    soldOut={m.soldOut}
+    onAdd={onAdd}
+  />
 ))}
 ```
 
-커피를 누르고 품절 빼기를 체크하면 아메리카노와 모카 두 장이 남아요.
+커피를 누르고 품절 빼기를 체크하면 아메리카노와 모카 두 장이 남아요. 이 상태에서 모카의 담기를 눌러 위쪽 숫자가 장바구니 1잔이 되는지도 봐요. 0잔 그대로면 카드 줄에 `id`와 `onAdd`가 있는지 확인해요.
 
 ### 3. 메뉴판 완성하기 (6파트)
 
-`maxPrice` state와 가격 조건 한 줄, 조건을 모두 처음으로 돌리는 `reset` 함수를 더해요.
+가격 조건을 담을 state를 더해요.
 
 ```tsx
 const [maxPrice, setMaxPrice] = useState(10000);
+```
 
+`shown`을 만드는 `filter` 안에서는 가격을 묻는 줄을 더하고 `return` 줄을 바꿔요.
+
+```tsx
 const matchPrice = m.price <= maxPrice;
 return matchName && matchCategory && matchSold && matchPrice;
+```
 
+`shown` 아래에 조건을 모두 처음으로 돌리는 `reset` 함수를 만들어요.
+
+```tsx
 function reset() {
   setKeyword("");
   setCategory("전체");
@@ -143,21 +199,51 @@ function reset() {
 }
 ```
 
+분류 버튼과 품절 빼기 사이에 가격 버튼 두 개를 놓아요.
+
+```tsx
+<div className="mt-3 flex justify-center gap-2">
+  <button
+    className={maxPrice === 10000 ? activeBtn : idleBtn}
+    onClick={() => setMaxPrice(10000)}
+  >
+    전체 가격
+  </button>
+  <button
+    className={maxPrice === 5000 ? activeBtn : idleBtn}
+    onClick={() => setMaxPrice(5000)}
+  >
+    5000원 이하
+  </button>
+</div>
+```
+
+개수 아래에는 조건 지우기 버튼을 놓아요. 누르면 방금 만든 `reset`이 불려요.
+
+```tsx
+<button
+  className="mx-auto mt-4 block rounded-lg border border-amber-300 px-4 py-1 text-amber-900"
+  onClick={reset}
+>
+  조건 지우기
+</button>
+```
+
 디저트와 5000원 이하를 고르면 마들렌과 쿠키 두 장이 남고, 조건 지우기를 누르면 여덟 장이 돌아와요.
 
-같은 `menus`에서 다른 조건으로 한 번 더 걸러 오늘의 추천을 만들어요. 원본이 그대로라서 걸러 낸 목록을 여러 개 만들어도 서로 섞이지 않아요.
+같은 `menus`에서 다른 조건으로 한 번 더 걸러 오늘의 추천을 만들어요. 원본이 그대로라서 걸러 낸 목록을 여러 개 만들어도 서로 섞이지 않아요. `picks`는 `shown` 아래에, 추천 글은 `<SearchBox />` 위에 적어요.
 
 ```tsx
 const picks = menus.filter((m) => !m.soldOut && m.price <= 4500);
 ```
 
 ```tsx
-<p className="…">
+<p className="mx-auto mt-4 max-w-sm rounded-xl bg-amber-100 px-4 py-2 text-center font-bold text-amber-900">
   오늘의 추천: {picks.map((m) => m.name).join(", ")}
 </p>
 ```
 
-추천에는 아메리카노와 쿠키가 나오고, 차를 눌러도 추천은 그대로예요.
+추천에는 아메리카노와 쿠키가 나오고, 차를 눌러도 추천은 그대로예요. 다 만든 모양은 [React 12강의 시작 파일](../91-react-localstorage/start)에 있어요. 막히면 견줘 봐요.
 
 ## 명령어 요약
 
@@ -179,7 +265,8 @@ const picks = menus.filter((m) => !m.soldOut && m.price <= 4500);
 | 카드가 하나도 안 나와요(오류 메시지 없음) | `filter` 함수에 `{ }`를 열고 `return`을 안 썼어요 | `return`을 쓰거나 `{ }` 없이 한 줄로 써요 |
 | 걸러도 카드가 그대로예요 | `shown`을 만들고 `menus.map`으로 그렸어요 | `shown.map`으로 바꿔요 |
 | 검색어를 지워도 메뉴가 안 돌아와요 | 걸러 낸 결과를 원본 state에 덮어썼어요 | 원본 `menus`는 두고 조건 state만 바꿔요 |
-| 글자를 치면 한 글자씩 늦게 걸러져요 | `shown`을 state에 담고 `set` 바로 다음 줄에서 `keyword`를 썼어요 | `shown`은 `const shown = menus.filter(...)`로 그릴 때 계산해요 |
+| 글자를 치면 한 번씩 늦게 걸러져요 | `shown`을 state에 담고 `set` 바로 다음 줄에서 `keyword`를 썼어요 | `shown`은 `const shown = menus.filter(...)`로 그릴 때 계산해요 |
+| 담기를 눌러도 장바구니가 0잔이에요. Console에 `onAdd is not a function`이 나올 때도 있어요 | 카드를 그리는 줄에서 `id`나 `onAdd`를 빠뜨렸어요 | `id={m.id}`와 `onAdd={onAdd}`를 다시 적어요 |
 | 검색어 끝에 공백이 있으면 0개예요 | `includes`가 공백도 글자로 찾아요 | `keyword.trim()`을 써요 |
 
 ## 강사용
@@ -188,6 +275,7 @@ const picks = menus.filter((m) => !m.soldOut && m.price <= 4500);
 <summary>파일 구조와 다시 만드는 법</summary>
 
 ```
+start/             이 챕터를 시작할 때의 my-cafe 파일 (앞 챕터를 끝낸 모양)
 slides/
   deck.json        슬라이드 순서와 파트 구분
   *.html           한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
@@ -203,9 +291,9 @@ react-filter-slides.pdf    슬라이드 PDF
 
 - 화면 캡처와 VS Code 밑줄 메시지는 `demo.js`가 실제로 실행한 값이에요. Vite 8.4.2, React 19.3.1, TypeScript 7.0.2, Tailwind CSS 4.3.5, Prettier 3.8.1, Chromium 158을 썼어요. Node.js는 v22.23.5로 돌렸고 수업은 Node.js 26이에요.
 - 프로젝트는 `/Users/haneul/my-cafe`에서 실행했어요. VS Code 창 모양은 그림으로 그렸어요. 코드 칸은 저장할 때 Prettier가 정리한 모양이고, 긴 `className` 문자열은 `"…"`로 줄여 보여 줘요.
-- 88, 89의 끝 코드와 달리 90의 카드는 `qty`, 담기 버튼, `onAdd` 없이 `name`, `price`, `soldOut`만 받는 86의 모양이에요. 89의 `onAdd`와 합칠 때는 `MenuList`에서 `onAdd={onAdd}`를 더하면 돼요.
-- pandas와 SQL 비교 장(21쪽)의 코드는 45, 36에서 배운 모양을 나란히 적은 것이고 실행 결과는 넣지 않았어요.
-- 7쪽 Console 줄이 두 번씩 찍히는 것은 개발 중 `StrictMode` 때문이에요(86에서 설명).
+- 슬라이드의 화면과 `tools/pages`는 담기 버튼이 없는 카드(`name`, `price`, `soldOut`)로 만들었어요. 수강생은 10강의 `MenuCard`를 그대로 쓰고, `MenuList`에서 `id={m.id}`와 `onAdd={onAdd}`를 함께 넘겨요. `onAdd`만 더하고 `id`를 빼면 오류 글 없이 0잔 그대로예요.
+- pandas와 SQL 비교 장(21쪽)의 코드는 데이터 분석 1강, SQL 1강에서 배운 모양을 나란히 적은 것이고 실행 결과는 넣지 않았어요.
+- 7쪽 Console 줄이 두 번씩 찍히는 것은 개발 중 `StrictMode` 때문이에요(7강에서 설명).
 - 15쪽 조건 표는 `node_demo.js`의 `truth` 예제를 Node.js로 실행한 출력이에요.
 - 5파트 `return` 빠진 `filter`는 TypeScript가 오류로 알려 주지 않아요. 화면이 비는 것과 Node 출력 `0 3`으로 보여 줘요.
 
@@ -225,6 +313,6 @@ node ../tools/export.js slides react-filter-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 89 · React 10: 부모 함수를 자식에서 부르기](../89-react-function-props) · [커리큘럼](../README.md) · [다음: 91 · React 12: useEffect와 localStorage로 장바구니 지키기 →](../91-react-localstorage)
+[← 이전: React 10강 · 함수를 props로 전달하기](../89-react-function-props) · [커리큘럼](../README.md) · [다음: React 12강 · localStorage에 데이터 저장하기 →](../91-react-localstorage)
 
 <!-- /curriculum:nav -->

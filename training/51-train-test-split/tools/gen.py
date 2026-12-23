@@ -592,15 +592,15 @@ def bigval(x, y, text, color, size=120, attrs=""):
 
 # ---------- cover ----------
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 51</p>',
-       f'<h1{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">처음 보는 데이터로<br>채점하기</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 머신러닝 기초 4강</p>',
+       f'<h1{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">학습·테스트 데이터<br>나누기와 스케일링</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">학습용과 채점용으로 나누고,<br>열의 크기를 맞춰요</p>']
 cov.append(f'<div id="cov-card" style="position:absolute;left:1060px;top:220px;width:740px;height:520px;background:#FFFFFF;border-radius:24px;overflow:hidden">'
            + f'<img id="cov-img" src="data:image/png;base64,{png_b64("main-2.png")}" style="position:absolute;left:30px;top:70px;width:680px">'
            + '</div>')
 cov.append(p(f"position:absolute;left:1060px;top:770px;width:740px;font-size:26px;line-height:1.5;color:#BFC6D4", "크기를 맞춘 세 열로 기울기 셋을 찾아가는 모습이에요."))
 cov.append(kenburns(2, "cov-img", 1.08, 6000, "30% 40%"))
-W("cover", cov, "50에서는 학생 10명으로 학습하고, 같은 10명으로 채점해서 R제곱 0.99가 나왔어요. 오늘은 그 점수가 너무 후한 이유를 보고, 학생 일부를 떼어 두었다가 채점하는 방법을 배워요. 이어서 열마다 크기가 다른 숫자를 비슷한 크기로 맞추는 스케일링을 배우고, 49의 경사 하강법으로 세 열을 학습해요. 수업 노트북 03의 마지막 부분, 셀 48부터 58까지예요." + IMGN, ("intro", "들어가기"))
+W("cover", cov, "3강에서는 학생 10명으로 학습하고, 같은 10명으로 채점해서 R제곱 0.99가 나왔어요. 오늘은 그 점수가 너무 후한 이유를 보고, 학생 일부를 떼어 두었다가 채점하는 방법을 배워요. 이어서 열마다 크기가 다른 숫자를 비슷한 크기로 맞추는 스케일링을 배우고, 2강의 경사 하강법으로 세 열을 학습해요. 수업 노트북 03의 마지막 부분, 셀 48부터 58까지예요." + IMGN, ("intro", "들어가기"))
 ORDER.append("toc")
 
 # ---------- setup ----------
@@ -610,7 +610,7 @@ TL = [("$", "cd ml-basics"), ("$", "cat pyproject.toml"), ("o", "dependencies = 
 o.append(term(96, 214, 900, TL, 28, tid="t-setup"))
 LHt = 28 * 1.55
 o.append(box(1, 96 + 34 - 10, 214 + 26 + 6 * LHt - 4, 28 * 0.6 * 26 + 24, LHt + 8, "#F2C46D", 4, 10))
-o.append(tag(96 + 34 + 28 * 0.6 * 26 + 40, 214 + 26 + 6.5 * LHt, "48에서 넣었어요", "#B26A00", 1, 26))
+o.append(tag(96 + 34 + 28 * 0.6 * 26 + 40, 214 + 26 + 6.5 * LHt, "1강에서 넣었어요", "#B26A00", 1, 26))
 o.append(note(96, 214 + 52 + len(TL) * LHt + 30, 900, "dependencies 위아래 줄은 줄여 적었어요. 버전 숫자는 받는 날에 따라 달라요.", SUB, 26, fade(1)))
 TX = 1240
 tree = [("ml-basics/", INK, 0, True), (".venv/", GRAY, 1, True), ("datasets/", GRAY, 1, True), ("office.csv", GRAY, 2, False), ("multi.ipynb", GRAY, 1, False), (NB, JP, 1, False), ("pyproject.toml", GRAY, 1, False)]
@@ -619,29 +619,29 @@ for i, (n_, c_, d, folder) in enumerate(tree):
     y = 290 + i * 76
     at = rise(2) + DELAY(i * 60) if i else ""
     o.append(p(f"position:absolute;left:{TX + d * 56}px;top:{y}px;font-family:{MONO};font-size:32px;font-weight:700;line-height:64px;color:{c_};white-space:nowrap", ("▸ " if folder else "") + e(n_), at))
-o.append(tag(TX + 112 + 32 * 0.6 * 10 + 40, 290 + 3 * 76 + 32, "47에서 저장, 6파트", GRAY, 2, 26))
-o.append(tag(TX + 56 + 32 * 0.6 * 11 + 40, 290 + 4 * 76 + 32, "50 노트북", GRAY, 2, 26))
+o.append(tag(TX + 112 + 32 * 0.6 * 10 + 40, 290 + 3 * 76 + 32, "6파트에서 써요", GRAY, 2, 26))
+o.append(tag(TX + 56 + 32 * 0.6 * 11 + 40, 290 + 4 * 76 + 32, "3강 노트북", GRAY, 2, 26))
 o.append(tag(TX + 56 + 32 * 0.6 * 11 + 40, 290 + 5 * 76 + 32, "오늘 노트북", JP, 2, 26))
-o.append(caption("scikit-learn이 dependencies에 있으면 준비 끝이에요. 커널은 .venv를 골라요(10).", 930, 3))
-W("setup", o, "45부터 쓰는 ml-basics 프로젝트를 그대로 써요. 오늘 쓰는 train_test_split과 StandardScaler는 48에서 넣은 scikit-learn 안에 들어 있어요. 그래서 새로 설치할 건 없어요. pyproject.toml에 scikit-learn이 없으면 uv add scikit-learn으로 넣어요. VS Code에서 split.ipynb를 새로 만들고 커널은 .venv로 골라요. datasets 폴더의 office.csv는 47에서 만든 오피스텔 데이터예요. 6파트에서 다시 꺼내 써요." + REAL)
+o.append(caption("scikit-learn이 dependencies에 있으면 준비 끝이에요. 커널은 .venv를 골라요(터미널과 Git 11강).", 930, 3))
+W("setup", o, "데이터 분석 1강부터 쓰는 ml-basics 프로젝트를 그대로 써요. 오늘 쓰는 train_test_split과 StandardScaler는 1강에서 넣은 scikit-learn 안에 들어 있어요. 그래서 새로 설치할 건 없어요. pyproject.toml에 scikit-learn이 없으면 uv add scikit-learn으로 넣어요. VS Code에서 split.ipynb를 새로 만들고 커널은 .venv로 골라요. datasets 폴더의 office.csv는 데이터 분석 3강에서 만든 오피스텔 데이터예요. 6파트에서 다시 꺼내 써요." + REAL)
 
 # ---------- start ----------
-o = [sec("start")] + head("들어가기", "맨 위 셀은 50과 같은 학생 10명, 같은 X와 y예요", JP)
+o = [sec("start")] + head("들어가기", "맨 위 셀은 3강과 같은 학생 10명, 같은 X와 y예요", JP)
 CFS[0] = 24
 o += cell({"id": "c-imp", "lines": IMPORTS, "n": 1}, 96, 196, 1330)
 DT = 196 + chight(4) + 28
-o.append(p(f"position:absolute;left:{96 + 87}px;top:{DT}px;font-family:{MONO};font-size:22px;color:{GRAY}", "[2]  글꼴 셀: 50과 같아요 (46의 셀 + axes.unicode_minus)"))
+o.append(p(f"position:absolute;left:{96 + 87}px;top:{DT}px;font-family:{MONO};font-size:22px;color:{GRAY}", "[2]  글꼴 셀: 3강과 같아요 (데이터 분석 2강의 셀 + axes.unicode_minus)"))
 DT2 = DT + 52
 o += cell({"id": "c-data", "lines": DATAC, "n": 3}, 96, DT2, 1180, sel="c-data")
-o.append(tag(1450, ly(196, 2), "SGDRegressor는 49", OR, 1, 24))
-o.append(tag(1450, ly(196, 3), "채점 함수 셋은 48", GR, 1, 24))
+o.append(tag(1450, ly(196, 2), "SGDRegressor는 2강", OR, 1, 24))
+o.append(tag(1450, ly(196, 3), "채점 함수 셋은 1강", GR, 1, 24))
 o.append(hl(96, DT2, 1180, 6, 3, "mark", 2))
-o.append(tag(1310, ly(DT2, 7), "50과 같은 문제 X(10, 3)와 정답 y(10,)", BL, 2, 26, w=500))
+o.append(tag(1310, ly(DT2, 7), "3강과 같은 문제 X(10, 3)와 정답 y(10,)", BL, 2, 26, w=500))
 o.append(caption("오늘은 이 X와 y를 학습용과 채점용으로 나누는 데서 시작해요.", 950, 3))
-W("start", o, "새 노트북 맨 위 셀이에요. pandas와 matplotlib을 불러오고, 모델 둘과 채점 함수 셋을 불러와요. SGDRegressor는 49의 경사 하강법 모델, 채점 함수는 48에서 쓴 것들이에요. 둘째 셀은 50과 같은 글꼴 셀이라 줄여 적었어요. 셋째 셀은 50의 학생 10명 표예요. features에 열 이름 셋을 담아 두고 X와 y를 만들었어요. 수업 노트북도 features라는 이름을 써요. 뒤에서 열 이름을 다시 붙일 때 이 리스트를 또 써요." + REAL)
+W("start", o, "새 노트북 맨 위 셀이에요. pandas와 matplotlib을 불러오고, 모델 둘과 채점 함수 셋을 불러와요. SGDRegressor는 2강의 경사 하강법 모델, 채점 함수는 1강에서 쓴 것들이에요. 둘째 셀은 3강과 같은 글꼴 셀이라 줄여 적었어요. 셋째 셀은 3강의 학생 10명 표예요. features에 열 이름 셋을 담아 두고 X와 y를 만들었어요. 수업 노트북도 features라는 이름을 써요. 뒤에서 열 이름을 다시 붙일 때 이 리스트를 또 써요." + REAL)
 
 # ---------- part 1 ----------
-o = [sec("why")] + head(EB1, "50의 R² 0.99는 학습한 10명으로 다시 친 시험이에요", K1)
+o = [sec("why")] + head(EB1, "3강의 R² 0.99는 학습한 10명으로 다시 친 시험이에요", K1)
 CFS[0] = 26
 ALLC = ["model = LinearRegression()", "model.fit(X, y)", "y_pred = model.predict(X)", 'print(f"MAE: {mean_absolute_error(y, y_pred):.4f}")', 'print(f"R2: {r2_score(y, y_pred):.4f}")']
 o += cell({"id": "c-all", "lines": ALLC, "n": 4, "out": ["MAE: 1.1739", "R2: 0.9900"]}, 96, 200, 1000, sel="c-all")
@@ -659,7 +659,7 @@ o.append(label(1260, 300, "R²", SUB, 40, fade(3)))
 o.append(bigval(1260, 360, "0.99", INK, 200, fade(3)))
 o.append(note(1260, 600, 560, "답을 본 문제로 시험을 보면 점수가 잘 나와요. 처음 보는 학생에게도 이만큼 맞힐지는 이 숫자로 알 수 없어요.", INK, 30, fade(3)))
 o.append(caption("새 학생에게 얼마나 맞을지 알려면, 학습에 안 쓴 학생으로 채점해야 해요.", 940, 4))
-W("why", o, "50의 마지막 채점을 다시 봐요. fit에 X와 y, 학생 10명을 넣어 배웠어요. 그리고 predict에도 같은 X를 넣어 같은 10명의 점수를 맞혔어요. 그래서 R제곱이 0.99로 거의 만점이에요. 하지만 이건 공부한 문제를 그대로 시험에 낸 것과 같아요. 우리가 모델을 쓰고 싶은 곳은 처음 보는 학생이에요. 처음 보는 학생에게 얼마나 맞을지 알려면 학습에 안 쓴 학생으로 채점해야 해요." + REAL, ("p1", "왜 필요한가"))
+W("why", o, "3강의 마지막 채점을 다시 봐요. fit에 X와 y, 학생 10명을 넣어 배웠어요. 그리고 predict에도 같은 X를 넣어 같은 10명의 점수를 맞혔어요. 그래서 R제곱이 0.99로 거의 만점이에요. 하지만 이건 공부한 문제를 그대로 시험에 낸 것과 같아요. 우리가 모델을 쓰고 싶은 곳은 처음 보는 학생이에요. 처음 보는 학생에게 얼마나 맞을지 알려면 학습에 안 쓴 학생으로 채점해야 해요." + REAL, ("p1", "왜 필요한가"))
 
 o = [sec("exam")] + head(EB1, "기출문제 10개 중 3개는 덮어 두고, 나머지 7개로만 공부해요", K1)
 PW, PH, PG = 130, 160, 22
@@ -708,17 +708,17 @@ o.append(f'<svg{WIPE(4)} style="position:absolute;left:1536px;top:396px;width:60
 o.append(label(1600, 500, "배운 모델로", SUB, 26, fade(4)))
 o.append(label(1416, 790, "예측과 y_test로 r2_score", TE, 26, fade(4)))
 o.append(caption("fit에는 학습용만, 채점에는 채점용만 들어가요.", 950, 5))
-W("big", o, "오늘 할 일을 한 그림으로 봐요. 50처럼 X와 y를 만든 다음, fit 하기 전에 train_test_split으로 둘로 나눠요. 위쪽 학습용 7명은 fit에 들어가서 모델이 배워요. 아래쪽 채점용 3명은 학습하는 동안 모델이 보지 못해요. 다 배운 모델에 채점용 X_test를 넣어 예측하고, 그 예측을 채점용 정답 y_test와 비교해서 점수를 매겨요. 학습에 쓴 학생과 채점에 쓴 학생은 한 명도 겹치지 않아요.")
+W("big", o, "오늘 할 일을 한 그림으로 봐요. 3강처럼 X와 y를 만든 다음, fit 하기 전에 train_test_split으로 둘로 나눠요. 위쪽 학습용 7명은 fit에 들어가서 모델이 배워요. 아래쪽 채점용 3명은 학습하는 동안 모델이 보지 못해요. 다 배운 모델에 채점용 X_test를 넣어 예측하고, 그 예측을 채점용 정답 y_test와 비교해서 점수를 매겨요. 학습에 쓴 학생과 채점에 쓴 학생은 한 명도 겹치지 않아요.")
 
 # ---------- part 2 ----------
 o = [sec("import")] + head(EB2, "train_test_split은 scikit-learn의 model_selection 서랍에 있어요", K2)
 IP = [("from ", "#9AA0AB"), ("sklearn", "#9CC2F5"), (".", W_), ("model_selection", "#F2C46D"), (" import ", "#9AA0AB"), ("train_test_split", "#B8E8BE")]
 o.append(strip_parts(96, 210, 1728, 130, IP, 46))
 xs, _ = sline(96, 210, IP, 46)
-LB = [(1, "패키지 (48에서 설치)", CS, 0), (3, "모듈: 데이터 나누기, 모델 고르기 도구", OR, 1), (5, "함수: 소문자와 밑줄", GR, 0)]
+LB = [(1, "패키지 (1강에서 설치)", CS, 0), (3, "모듈: 데이터 나누기, 모델 고르기 도구", OR, 1), (5, "함수: 소문자와 밑줄", GR, 0)]
 for k, (i, t_, c_, lv) in enumerate(LB):
     o.append(lead_down(1 + k, xs[i] + tw(IP[i][0], 46) / 2, 320, 380 + lv * 60, c_, t_, 26))
-DR = [("linear_model", "LinearRegression, SGDRegressor", "48, 49", GRAY, False), ("metrics", "mean_absolute_error, r2_score", "48", GRAY, False),
+DR = [("linear_model", "LinearRegression, SGDRegressor", "1강, 2강", GRAY, False), ("metrics", "mean_absolute_error, r2_score", "1강", GRAY, False),
       ("model_selection", "train_test_split", "오늘 2파트", OR, True), ("preprocessing", "StandardScaler", "오늘 3파트", TEAL, True)]
 for i, (m, f_, ch, c_, new) in enumerate(DR):
     x = 96 + i * 440
@@ -726,7 +726,7 @@ for i, (m, f_, ch, c_, new) in enumerate(DR):
              + p(f"font-size:24px;font-weight:700;color:{c_}", "sklearn." ) + p(f"font-family:{MONO};font-size:32px;font-weight:700;color:{INK}", e(m))
              + p(f"font-family:{MONO};font-size:22px;line-height:1.5;color:{SUB};white-space:nowrap", e(f_).replace(", ", "<br>")) + p(f"margin-top:auto;font-size:24px;font-weight:700;color:{c_ if new else GRAY}", e(ch)) + '</div>')
 o.append(caption("이름이 대문자로 시작하면 클래스(만들어 쓰기), 소문자면 함수(바로 부르기)예요.", 940, 5))
-W("import", o, "train_test_split은 48에서 설치한 scikit-learn 안에 있어요. 불러오는 이름은 sklearn이에요. scikit-learn은 도구를 서랍처럼 모듈로 나눠 담아요. 48에서는 linear_model 서랍에서 모델을, metrics 서랍에서 채점 함수를 꺼냈어요. 오늘은 model_selection 서랍에서 train_test_split 함수를 꺼내요. 이 서랍에는 데이터를 나누고 모델을 고르는 도구가 들어 있어요. 3파트에서는 preprocessing, 곧 전처리 서랍에서 StandardScaler를 꺼내요. LinearRegression처럼 대문자로 시작하는 이름은 클래스라서 괄호로 객체를 만들어 쓰고, train_test_split처럼 소문자와 밑줄로 된 이름은 함수라서 바로 불러요.")
+W("import", o, "train_test_split은 1강에서 설치한 scikit-learn 안에 있어요. 불러오는 이름은 sklearn이에요. scikit-learn은 도구를 서랍처럼 모듈로 나눠 담아요. 1강에서는 linear_model 서랍에서 모델을, metrics 서랍에서 채점 함수를 꺼냈어요. 오늘은 model_selection 서랍에서 train_test_split 함수를 꺼내요. 이 서랍에는 데이터를 나누고 모델을 고르는 도구가 들어 있어요. 3파트에서는 preprocessing, 곧 전처리 서랍에서 StandardScaler를 꺼내요. LinearRegression처럼 대문자로 시작하는 이름은 클래스라서 괄호로 객체를 만들어 쓰고, train_test_split처럼 소문자와 밑줄로 된 이름은 함수라서 바로 불러요.")
 
 o = [sec("split")] + head(EB2, "train_test_split은 네 가지를 X 두 개, y 두 개 순서로 돌려줘요", K2)
 CFS[0] = 24
@@ -749,7 +749,7 @@ for k, (t_, c_, bg) in enumerate(OUTB):
     o.append(p(f"position:absolute;left:{DX}px;top:{y + 24}px;width:40px;height:40px;border-radius:50%;background:{c_};color:#FFFFFF;font-size:24px;font-weight:900;line-height:40px;text-align:center", str(k + 1), fly(2, f"sn{k}")))
     o.append(flowbox(DX + 64, y, 596, 88, t_, c_, bg, 30, rise(2) + DELAY(k * 120)))
 o.append(caption("받는 이름은 자유지만, 자리 순서는 X 학습, X 채점, y 학습, y 채점으로 정해져 있어요.", 950, 3))
-W("split", o, "수업 셀 48이에요. train_test_split 괄호 안에 문제 X와 정답 y를 넣으면, 결과를 네 개 돌려줘요. 순서는 X의 학습용, X의 채점용, y의 학습용, y의 채점용이에요. 왼쪽에 이름 네 개를 쉼표로 적으면 19에서 배운 return a, b처럼 순서대로 하나씩 담겨요. 이름은 마음대로 지어도 되지만 순서는 바뀌지 않아요. 그래서 다들 X_train, X_test, y_train, y_test라는 이름을 써요. 출력을 보면 X는 10줄에서 7줄과 3줄로, y도 10개에서 7개와 3개로 나뉘었어요. 열 수 3은 그대로예요. 수업 주석의 y_yrain은 오타라서 뺐어요." + REAL)
+W("split", o, "수업 셀 48이에요. train_test_split 괄호 안에 문제 X와 정답 y를 넣으면, 결과를 네 개 돌려줘요. 순서는 X의 학습용, X의 채점용, y의 학습용, y의 채점용이에요. 왼쪽에 이름 네 개를 쉼표로 적으면 파이썬 프로그래밍 8강에서 배운 return a, b처럼 순서대로 하나씩 담겨요. 이름은 마음대로 지어도 되지만 순서는 바뀌지 않아요. 그래서 다들 X_train, X_test, y_train, y_test라는 이름을 써요. 출력을 보면 X는 10줄에서 7줄과 3줄로, y도 10개에서 7개와 3개로 나뉘었어요. 열 수 3은 그대로예요. 수업 주석의 y_yrain은 오타라서 뺐어요." + REAL)
 
 o = [sec("args")] + head(EB2, "test_size는 채점용 비율, random_state는 섞는 순서 번호예요", K2)
 AP = [("train_test_split(", W_), ("X, y", "#9CC2F5"), (", ", W_), ("test_size=0.3", "#F2C46D"), (", ", W_), ("random_state=42", "#C7B5F5"), (")", W_)]
@@ -758,7 +758,7 @@ xs, _ = sline(96, 200, AP, 42)
 for k, (i, t_, c_) in enumerate([(1, "문제와 정답, 이 순서로", CS), (3, "10명 × 0.3 = 3명을 채점용으로", OR), (5, "다음 장에서 봐요", PUR)]):
     o.append(lead_down(1 + k, xs[i] + tw(AP[i][0], 42) / 2, 300, 360 + (k % 2) * 56, c_, t_, 26))
 CFS[0] = 24
-SZC = ["for size in [0.2, 0.3, 0.5]:", "    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=size, random_state=42)", '    print(size, "→ 학습용", len(X_train), "명, 채점용", len(X_test), "명")']
+SZC = ["for size in [0.2, 0.3, 0.5]:", "    X_a, X_b, y_a, y_b = train_test_split(X, y, test_size=size, random_state=42)", '    print(size, "→ 학습용", len(X_a), "명, 채점용", len(X_b), "명")']
 SZO = ["0.2 → 학습용 8 명, 채점용 2 명", "0.3 → 학습용 7 명, 채점용 3 명", "0.5 → 학습용 5 명, 채점용 5 명"]
 o += cell({"id": "c-sz", "lines": SZC, "n": 6, "out": SZO}, 96, 520, 1728, attrs=rise(3))
 for k, (a, b) in enumerate([(8, 2), (7, 3), (5, 5)]):
@@ -767,7 +767,7 @@ for k, (a, b) in enumerate([(8, 2), (7, 3), (5, 5)]):
         c_ = TR if m < a else TE
         o.append(f'<div{rise(4)}{DELAY(k * 120 + m * 20)} style="position:absolute;left:{1200 + m * 40}px;top:{y0:.0f}px;width:30px;height:30px;border-radius:50%;background:{c_}"></div>')
 o.append(note(96, 860, 1728, "보통 0.2~0.3을 써요. 채점용이 너무 적으면 점수가 운에 흔들리고, 너무 많으면 배울 학생이 줄어요. test_size=3처럼 정수로 주면 3명이에요.", SUB, 28, fade(5)))
-W("args", o, "괄호 안을 하나씩 봐요. 첫째와 둘째 칸은 문제 X와 정답 y예요. 이름 없이 순서로 들어가는 위치 인자예요. test_size는 전체 중 몇 비율을 채점용으로 뗄지예요. 0.3이면 10명의 30퍼센트, 3명이에요. 0.2면 2명, 0.5면 5명이 채점용이 돼요. 보통 0.2에서 0.3을 써요. 채점용이 너무 적으면 점수가 우연에 흔들리고, 너무 많으면 배울 학생이 모자라요. 0.3 대신 정수 3을 주면 비율이 아니라 3명이라는 뜻이에요. 실행해 보면 7과 3이 나와요. random_state는 다음 장에서 봐요." + REAL)
+W("args", o, "괄호 안을 하나씩 봐요. 첫째와 둘째 칸은 문제 X와 정답 y예요. 이름 없이 순서로 들어가는 위치 인자예요. test_size는 전체 중 몇 비율을 채점용으로 뗄지예요. 0.3이면 10명의 30퍼센트, 3명이에요. 0.2면 2명, 0.5면 5명이 채점용이 돼요. 보통 0.2에서 0.3을 써요. 채점용이 너무 적으면 점수가 우연에 흔들리고, 너무 많으면 배울 학생이 모자라요. 0.3 대신 정수 3을 주면 비율이 아니라 3명이라는 뜻이에요. 실행해 보면 7과 3이 나와요. 이 반복은 X_a, X_b라는 다른 이름으로 받았어요. X_train으로 받으면 앞 장에서 나눈 표가 마지막 0.5로 바뀌어요. random_state는 다음 장에서 봐요." + REAL)
 
 o = [sec("which")] + head(EB2, "나누기 전에 섞어요. 채점용은 8번, 1번, 5번 학생이에요", K2)
 CFS[0] = 26
@@ -775,7 +775,7 @@ WC = ['print("학습용 학생:", list(X_train.index))', 'print("채점용 학�
 o += cell({"id": "c-which", "lines": WC, "n": 7, "out": ["학습용 학생: [0, 7, 2, 9, 4, 3, 6]", "채점용 학생: [8, 1, 5]"]}, 96, 200, 980, sel="c-which")
 o.append(tint(1, cx(96, "학습용 학생: ", True) - 2, oyy(200, 2, 0) - LH() / 2, tw("[0, 7, 2, 9, 4, 3, 6]") + 4, LH(), TR))
 o.append(tint(1, cx(96, "채점용 학생: ", True) - 2, oyy(200, 2, 1) - LH() / 2, tw("[8, 1, 5]") + 4, LH(), TE))
-o.append(note(96, 480, 980, "index는 표 왼쪽의 행 번호예요(45). 나눈 뒤에도 원래 번호를 그대로 들고 있어서, 누가 어디로 갔는지 알 수 있어요.", INK, 30, fade(2)))
+o.append(note(96, 480, 980, "index는 표 왼쪽의 행 번호예요(데이터 분석 1강). 나눈 뒤에도 원래 번호를 그대로 들고 있어서, 누가 어디로 갔는지 알 수 있어요.", INK, 30, fade(2)))
 o.append(note(96, 680, 980, "번호가 0, 1, 2 순서가 아니에요. train_test_split은 섞은 다음 나눠요(shuffle=True가 기본값).", SUB, 28, fade(3)))
 TX0, TY0, WD = 1150, 210, [150, 150, 190, 90]
 ra = {i: "" for i in range(10)}
@@ -789,7 +789,7 @@ for i in range(10):
     o.append(f'<div{fade(1)} style="position:absolute;left:{TX0 - 20}px;top:{dfy(TY0, 60, i) + 6:.0f}px;width:10px;height:48px;border-radius:5px;background:{c_}"></div>')
 for i in TEST_I:
     o.append(box(2, TX0 - 4, dfy(TY0, 60, i), 44 + sum(WD) + 32, 58, TE, 4, 10))
-W("which", o, "누가 학습용이고 누가 채점용인지 확인해 봐요. X_train과 X_test는 DataFrame이라서 45에서 본 index, 곧 왼쪽 행 번호를 그대로 갖고 있어요. 채점용은 8번, 1번, 5번 학생이에요. 번호가 앞에서부터 차례대로가 아니죠. train_test_split은 기본으로 줄을 한 번 섞은 다음 나눠요. 표가 점수 순서나 날짜 순서로 놓여 있어도 한쪽에 몰리지 않게 하려는 거예요. 오른쪽 표에서 자주색 줄이 채점용, 청록 줄이 학습용이에요. 이 셀은 이해를 도우려고 더했어요." + REAL)
+W("which", o, "누가 학습용이고 누가 채점용인지 확인해 봐요. X_train과 X_test는 DataFrame이라서 데이터 분석 1강에서 본 index, 곧 왼쪽 행 번호를 그대로 갖고 있어요. 채점용은 8번, 1번, 5번 학생이에요. 번호가 앞에서부터 차례대로가 아니죠. train_test_split은 기본으로 줄을 한 번 섞은 다음 나눠요. 표가 점수 순서나 날짜 순서로 놓여 있어도 한쪽에 몰리지 않게 하려는 거예요. 오른쪽 표에서 자주색 줄이 채점용, 청록 줄이 학습용이에요. 이 셀은 이해를 도우려고 더했어요." + REAL)
 
 o = [sec("seed")] + head(EB2, "random_state를 빼면 실행할 때마다 다른 학생이 채점용이 돼요", K2)
 CFS[0] = 22
@@ -797,17 +797,17 @@ SD1 = ["X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3)
 SD2 = ["X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)", 'print("채점용 학생:", list(X_test.index))']
 YS = [196, 196 + chight(2, 1) + 22]
 o.append(label(96, 196, "random_state 없이 두 번", RED, 28))
-for k, out in enumerate(["채점용 학생: [4, 7, 5]", "채점용 학생: [1, 2, 3]"]):
+for k, out in enumerate(["채점용 학생: [1, 9, 2]", "채점용 학생: [2, 0, 4]"]):
     o += cell({"id": f"c-sa{k}", "lines": SD1, "n": 8 + k, "out": [out]}, 96, 246 + k * (chight(2, 1) + 18), 1290, attrs=rise(1 + k) if k else "")
-o.append(underline(2, cx(96, "채점용 학생: ", True), cx(96, "채점용 학생: [1, 2, 3]", True), oyy(246 + chight(2, 1) + 18, 2, 0) + LH() / 2, RED, 5))
+o.append(underline(2, cx(96, "채점용 학생: ", True), cx(96, "채점용 학생: [2, 0, 4]", True), oyy(246 + chight(2, 1) + 18, 2, 0) + LH() / 2, RED, 5))
 Y2 = 246 + 2 * (chight(2, 1) + 18) + 30
 o.append(label(96, Y2, "random_state=42로 두 번", GR, 28, fade(3)))
 for k in range(2):
     o += cell({"id": f"c-sb{k}", "lines": SD2, "n": 10 + k, "out": ["채점용 학생: [8, 1, 5]"]}, 96, Y2 + 50 + k * (chight(2, 1) + 18), 1290, attrs=rise(3))
 o.append(note(1420, 300, 400, "섞는 순서가 매번 달라서 결과가 달라요. 여러분 화면의 위 두 줄은 이것과 다를 수 있어요.", INK, 28, fade(2)))
-o.append(note(1420, Y2 + 60, 400, "번호를 정해 두면 몇 번을 실행해도 같은 3명이에요. 47의 default_rng(42)와 같은 생각이에요.", GR, 28, fade(4)))
+o.append(note(1420, Y2 + 60, 400, "번호를 정해 두면 몇 번을 실행해도 같은 3명이에요. 데이터 분석 3강의 default_rng(42)와 같은 생각이에요.", GR, 28, fade(4)))
 o.append(caption("42는 약속일 뿐이에요. 0이든 7이든 같은 숫자를 쓰면 같은 결과가 나와요.", 960, 5))
-W("seed", o, "random_state를 빼고 같은 셀을 두 번 실행했어요. 처음엔 4번, 7번, 5번이, 두 번째엔 1번, 2번, 3번이 채점용이 됐어요. 섞는 순서가 실행할 때마다 달라서예요. 채점용이 바뀌면 점수도 바뀌니까, 어제와 오늘 결과를 비교할 수가 없어요. random_state에 숫자를 주면 섞는 순서가 고정돼요. 47에서 난수를 만들 때 default_rng(42)로 시드를 정한 것과 같은 생각이에요. 42에 특별한 뜻은 없고 많이 쓰는 약속일 뿐이에요. 다른 숫자를 써도 같은 숫자면 같은 결과가 나와요. random_state가 없는 두 줄은 여러분 화면과 다를 수 있어요." + REAL)
+W("seed", o, "random_state를 빼고 같은 셀을 두 번 실행했어요. 처음엔 1번, 9번, 2번이, 두 번째엔 2번, 0번, 4번이 채점용이 됐어요. 섞는 순서가 실행할 때마다 달라서예요. 채점용이 바뀌면 점수도 바뀌니까, 어제와 오늘 결과를 비교할 수가 없어요. random_state에 숫자를 주면 섞는 순서가 고정돼요. 데이터 분석 3강에서 난수를 만들 때 default_rng(42)로 시드를 정한 것과 같은 생각이에요. 42에 특별한 뜻은 없고 많이 쓰는 약속일 뿐이에요. 다른 숫자를 써도 같은 숫자면 같은 결과가 나와요. random_state가 없는 두 줄은 여러분 화면과 다를 수 있어요." + REAL)
 
 o = [sec("fittest")] + head(EB2, "학습용 7명으로 fit, 채점용 3명으로 채점해요", K2)
 CFS[0] = 25
@@ -829,14 +829,14 @@ for k, (i, t_, pr) in enumerate([(8, 79, 74.9), (1, 58, 61.5), (5, 49, 50.6)]):
     o.append(label(BX + 100 + t_ * 3.6, y + 10, f"정답 {t_}", CY, 26, rise(4) + DELAY(k * 120)))
     o.append(bar(BX + 90, y + 56, pr * 3.6, 34, "#9AA0AB", WIPE(4) + DELAY(k * 120 + 60)))
     o.append(label(BX + 100 + pr * 3.6, y + 56, f"예측 {pr}", SUB, 26, rise(4) + DELAY(k * 120 + 60)))
-o.append(caption("모델 만들기와 채점 함수는 48과 같아요. 넣는 표만 학습용과 채점용으로 갈렸어요.", 950, 5))
-W("fittest", o, "수업 셀 50이에요. 모델을 새로 만들고 fit에는 학습용 X_train과 y_train만 넣었어요. 그다음 처음 보는 X_test 3명을 predict에 넣었어요. 채점할 때 정답도 채점용 y_test를 써요. 학습용 정답과 짝을 지으면 줄 수부터 안 맞아요. 결과는 MAE 3.09, R제곱 0.93이에요. 오른쪽은 세 학생의 정답과 예측이에요. 8번 학생은 79점인데 74.9로, 4점쯤 낮게 예측했어요. 50에서는 가장 크게 틀린 학생도 2.2점이었는데, 처음 보는 학생에게는 더 크게 틀려요. 수업 노트북은 MAE, MSE, R제곱만 찍었고, 정답과 예측 그림은 이해를 도우려고 더했어요." + REAL)
+o.append(caption("모델 만들기와 채점 함수는 1강과 같아요. 넣는 표만 학습용과 채점용으로 갈렸어요.", 950, 5))
+W("fittest", o, "수업 셀 50이에요. 모델을 새로 만들고 fit에는 학습용 X_train과 y_train만 넣었어요. 그다음 처음 보는 X_test 3명을 predict에 넣었어요. 채점할 때 정답도 채점용 y_test를 써요. 학습용 정답과 짝을 지으면 줄 수부터 안 맞아요. 결과는 MAE 3.09, R제곱 0.93이에요. 오른쪽은 세 학생의 정답과 예측이에요. 8번 학생은 79점인데 74.9로, 4점쯤 낮게 예측했어요. 3강에서는 가장 크게 틀린 학생도 2.2점이었는데, 처음 보는 학생에게는 더 크게 틀려요. 수업 노트북은 MAE, MSE, R제곱만 찍었고, 정답과 예측 그림은 이해를 도우려고 더했어요." + REAL)
 
 o = [sec("compare")] + head(EB2, "학습한 7명으로 재면 0.9992, 처음 보는 3명은 0.93이에요", K2)
 CFS[0] = 26
 TSC = ["train_pred = test_model.predict(X_train)", 'print(f"학습용 7명 R2: {r2_score(y_train, train_pred):.4f}")', 'print(f"채점용 3명 R2: {r2_score(y_test, test_pred):.4f}")']
 o += cell({"id": "c-ts", "lines": TSC, "n": 13, "out": ["학습용 7명 R2: 0.9992", "채점용 3명 R2: 0.9327"]}, 96, 196, 1100, sel="c-ts")
-CB = [("50: 10명으로 배우고 같은 10명으로", 0.99, "#9AA0AB"), ("오늘: 학습용 7명으로 다시 재면", 0.9992, TR), ("오늘: 처음 보는 3명", 0.9327, TE)]
+CB = [("3강: 10명으로 배우고 같은 10명으로", 0.99, "#9AA0AB"), ("오늘: 학습용 7명으로 다시 재면", 0.9992, TR), ("오늘: 처음 보는 3명", 0.9327, TE)]
 for k, (t_, v, c_) in enumerate(CB):
     y = 520 + k * 120
     o.append(label(96, y, t_, INK if k == 2 else SUB, 28, rise(1 + k)))
@@ -845,7 +845,7 @@ for k, (t_, v, c_) in enumerate(CB):
 o.append(bigval(1340, 240, "0.93", TE, 180, COUNT(4, 900)))
 o.append(note(1340, 440, 480, "모델이 새 학생에게 낼 점수는 이쪽에 가까워요. 보고서에 적을 점수도 이 숫자예요.", INK, 30, fade(4)))
 o.append(caption("학습용 점수만 높고 채점용 점수가 낮으면, 학습용을 외웠다는 신호예요.", 950, 5))
-W("compare", o, "같은 모델을 학습용 7명과 채점용 3명으로 따로 채점해 봤어요. 학습한 7명으로 재면 R제곱이 0.9992로 거의 1이에요. 50의 0.99처럼 공부한 문제로 본 시험이라서예요. 처음 보는 3명으로 재면 0.93이에요. 새 학생에게 모델을 쓸 때 기대할 수 있는 점수는 0.93 쪽이에요. 두 점수 차이가 크면 모델이 학습용 데이터를 외웠다는 신호예요. 이런 상태를 과대적합이라고 부르는데, 이름만 알아 두면 돼요. 학습용 점수 셀은 이해를 도우려고 더했어요." + REAL)
+W("compare", o, "같은 모델을 학습용 7명과 채점용 3명으로 따로 채점해 봤어요. 학습한 7명으로 재면 R제곱이 0.9992로 거의 1이에요. 3강의 0.99처럼 공부한 문제로 본 시험이라서예요. 처음 보는 3명으로 재면 0.93이에요. 새 학생에게 모델을 쓸 때 기대할 수 있는 점수는 0.93 쪽이에요. 두 점수 차이가 크면 모델이 학습용 데이터를 외웠다는 신호예요. 이런 상태를 과대적합이라고 부르는데, 이름만 알아 두면 돼요. 학습용 점수 셀은 이해를 도우려고 더했어요." + REAL)
 
 # ---------- part 3 ----------
 o = [sec("sgdraw")] + head(EB3, "크기를 안 맞추고 SGD로 배우면 기울기가 수백억으로 터져요", K3)
@@ -864,8 +864,8 @@ o.append(p(f"position:absolute;left:{RX}px;top:290px;width:560px;font-family:{MO
 o.append(p(f"position:absolute;left:{RX}px;top:360px;width:560px;font-size:30px;line-height:1.5;color:{SUB}", "e+10은 10을 열 번 곱한다는 뜻이에요.", fade(3)))
 o.append(bigval(RX, 440, "337억", RED, 120, fade(4)))
 o.append(note(RX, 600, 560, "기울기 w1이 337억이에요. 정답 점수는 49점에서 87점인데, 첫 학생 예측은 2천억이 넘어요.", INK, 30, fade(4)))
-o.append(caption("49의 오피스텔에서 eta0 0.01이 터진 것과 같은 일이에요. 오류 없이 숫자만 터져요.", 950, 5))
-W("sgdraw", o, "3파트를 시작하기 전에, 나눈 학습용 표를 49의 SGDRegressor에 그대로 넣어 봐요. 설정은 수업 셀 55와 같아요. 결과를 보면 기울기가 3.36938078e+10이에요. e+10은 10을 열 번 곱한다는 뜻이라서 약 337억이에요. 예측도 2천억이 넘어요. 점수는 49점에서 87점 사이인데 말이 안 되는 숫자예요. 오류는 나지 않고 숫자만 터져요. 49에서 오피스텔 200건에 eta0 0.01을 썼을 때와 같은 일이에요. 왜 이런 일이 생기는지 다음 장에서 열마다 숫자 크기를 비교해 봐요. 이 셀은 이해를 도우려고 더했어요." + REAL, ("p3", "열의 크기 맞추기"))
+o.append(caption("2강의 오피스텔에서 eta0 0.01이 터진 것과 같은 일이에요. 오류 없이 숫자만 터져요.", 950, 5))
+W("sgdraw", o, "3파트를 시작하기 전에, 나눈 학습용 표를 2강의 SGDRegressor에 그대로 넣어 봐요. 설정은 수업 셀 55와 같아요. 결과를 보면 기울기가 3.36938078e+10이에요. e+10은 10을 열 번 곱한다는 뜻이라서 약 337억이에요. 예측도 2천억이 넘어요. 점수는 49점에서 87점 사이인데 말이 안 되는 숫자예요. 오류는 나지 않고 숫자만 터져요. 2강에서 오피스텔 200건에 eta0 0.01을 썼을 때와 같은 일이에요. 왜 이런 일이 생기는지 다음 장에서 열마다 숫자 크기를 비교해 봐요. 이 셀은 이해를 도우려고 더했어요." + REAL, ("p3", "열의 크기 맞추기"))
 
 o = [sec("describe")] + head(EB3, "describe()로 보면 열마다 숫자가 퍼진 크기가 달라요", K3)
 CFS[0] = 24
@@ -891,7 +891,7 @@ for v in [0, 8, 16, 24, 32]:
     o.append(label(AX0 + v * sc_ - 20, 664, str(v), GRAY, 24, fade(3)))
 o.append(note(RB, 740, 760, "표준편차(std)는 공부 시간 1.49, 푼 문제 수 8.63이에요. 6배쯤 차이가 나요.", INK, 30, fade(4)))
 o.append(caption("큰 숫자 열은 한 걸음만 고쳐도 예측이 크게 흔들려서, 경사 하강법의 걸음이 엉망이 돼요.", 950, 5))
-W("describe", o, "수업 셀 52예요. 46에서 본 describe로 열마다 요약 숫자를 봐요. mean은 평균이에요. 공부 시간은 평균 3시간, 수면은 6.7시간, 푼 문제 수는 20.2개예요. std는 표준편차, 곧 평균에서 얼마나 퍼져 있는지예요. 공부 시간은 1.49, 푼 문제 수는 8.63으로 6배쯤 커요. 오른쪽 막대처럼 공부 시간은 1에서 5 사이에, 푼 문제 수는 8에서 32 사이에 퍼져 있어요. 경사 하강법은 모든 기울기를 같은 학습률로 고쳐요. 숫자가 큰 열은 기울기를 조금만 바꿔도 예측이 크게 바뀌어서, 같은 보폭이 그 열에는 너무 커요. 그래서 앞 장처럼 숫자가 터져요. 열마다 크기를 비슷하게 맞추는 일을 특성 스케일링이라고 불러요." + REAL)
+W("describe", o, "수업 셀 52예요. 데이터 분석 2강에서 본 describe로 열마다 요약 숫자를 봐요. mean은 평균이에요. 공부 시간은 평균 3시간, 수면은 6.7시간, 푼 문제 수는 20.2개예요. std는 표준편차, 곧 평균에서 얼마나 퍼져 있는지예요. 공부 시간은 1.49, 푼 문제 수는 8.63으로 6배쯤 커요. 오른쪽 막대처럼 공부 시간은 1에서 5 사이에, 푼 문제 수는 8에서 32 사이에 퍼져 있어요. 경사 하강법은 모든 기울기를 같은 학습률로 고쳐요. 숫자가 큰 열은 기울기를 조금만 바꿔도 예측이 크게 바뀌어서, 같은 보폭이 그 열에는 너무 커요. 그래서 앞 장처럼 숫자가 터져요. 열마다 크기를 비슷하게 맞추는 일을 특성 스케일링이라고 불러요." + REAL)
 
 o = [sec("standardize")] + head(EB3, "표준화: 평균을 빼고 표준편차로 나눠요. 점 모양은 그대로예요", K3)
 CFS[0] = 20
@@ -947,13 +947,13 @@ STOP = 196 + chight(len(SCALEC)) + 30
 o.append(df("t-scaled", 96, STOP, CN[:3], [tuple(f"{v:.2f}" for v in r) for r in SCALED], [190, 190, 230], fs=24, rh=46, iw=50, attrs=WIPE(5)))
 o.append(note(820, STOP + 20, 1000, "값이 모두 0 근처로 모였어요. 왼쪽 번호는 0~6으로 새로 붙었어요(배열에는 원래 번호가 없어요).", INK, 28, fade(6)))
 o.append(note(820, STOP + 160, 1000, "-1.65도 있어요. 범위가 -1~+1로 정해지는 게 아니라, 평균이 0, 퍼진 정도가 1이 돼요.", SUB, 28, fade(6)))
-W("scaler", o, "수업 셀 53이에요. StandardScaler는 scikit-learn의 preprocessing, 곧 전처리 서랍에 있는 클래스예요. 대문자로 시작하니 괄호로 객체를 만들어요. 24의 붕어빵 틀처럼요. fit_transform은 두 가지를 한 번에 해요. fit으로 학습용 7명의 열마다 평균과 표준편차를 재서 객체 안에 적어 두고, transform으로 앞 장의 계산을 해서 바꾼 표를 돌려줘요. 채점용은 transform만 써요. 학습용에서 잰 평균과 표준편차로 바꾸기만 해요. 결과는 열 이름이 없는 NumPy 배열이라서 pd.DataFrame에 columns=features를 넣어 열 이름을 다시 붙였어요." + SCALE_NOTE + REAL)
+W("scaler", o, "수업 셀 53이에요. StandardScaler는 scikit-learn의 preprocessing, 곧 전처리 서랍에 있는 클래스예요. 대문자로 시작하니 괄호로 객체를 만들어요. 파이썬 프로그래밍 13강의 붕어빵 틀처럼요. fit_transform은 두 가지를 한 번에 해요. fit으로 학습용 7명의 열마다 평균과 표준편차를 재서 객체 안에 적어 두고, transform으로 앞 장의 계산을 해서 바꾼 표를 돌려줘요. 채점용은 transform만 써요. 학습용에서 잰 평균과 표준편차로 바꾸기만 해요. 결과는 열 이름이 없는 NumPy 배열이라서 pd.DataFrame에 columns=features를 넣어 열 이름을 다시 붙였어요." + SCALE_NOTE + REAL)
 
 o = [sec("fitvt")] + head(EB3, "fit은 자를 만들고, transform은 그 자로 재요. 채점용도 같은 자예요", K3)
 CFS[0] = 24
 MC = ['print("평균:", scaler.mean_.round(2))', 'print("표준편차:", scaler.scale_.round(2))']
 o += cell({"id": "c-mean", "lines": MC, "n": 18, "out": ["평균: [ 3.14  6.86 20.43]", "표준편차: [1.55 1.12 7.89]"]}, 96, 196, 780, sel="c-mean")
-o.append(tag(900, ly(196, 0), "끝 밑줄: fit 뒤에 생기는 값 (48의 coef_)", GRAY, None, 24))
+o.append(tag(900, ly(196, 0), "끝 밑줄: fit 뒤에 생기는 값 (1강의 coef_)", GRAY, None, 24))
 FY1, FY2 = 520, 780
 o.append(flowbox(96, FY1, 260, 90, "X_train", TR, TRB, 30))
 o.append(arrow(60, "#9AA0AB", WIPE(1), f"position:absolute;left:372px;top:{FY1 + 30}px"))
@@ -973,7 +973,7 @@ o.append(arrow(60, "#9AA0AB", WIPE(4), f"position:absolute;left:726px;top:{FY2 +
 o.append(mono(806, FY2 - 6, ["   study  sleep  practice", "8   0.55  -0.76   1.47", "1  -0.74   1.02  -0.69", "5  -0.74  -1.65  -1.07"], 24, 1.4, INK, rise(4)))
 o.append(note(1440, FY2, 380, "채점용 3명의 평균은 0이 아니어도 괜찮아요.", SUB, 26, fade(4)))
 o.append(caption("채점용으로 다시 fit 하지 않아요. 새 학생은 학습용 기준으로 재야 해요.", 950, 5))
-W("fitvt", o, "scaler 객체 안에 무엇이 적혔는지 봐요. mean_은 열마다 평균, scale_은 열마다 표준편차예요. 학습용 7명으로 잰 값이라서 describe의 10명 평균과 조금 달라요. 48의 coef_처럼 끝에 밑줄이 붙은 이름은 fit을 한 뒤에 생기는 값이에요. 그림으로 보면 fit은 학습용 표로 자를 만드는 일이고, transform은 그 자로 재는 일이에요. 채점용 3명은 새로 자를 만들지 않고 학습용 자로 재요. 채점용은 새 학생 역할이라서, 모델이 배운 기준과 같은 기준으로 재야 해요. 채점용 3명만 보면 평균이 0이 아닌데 그래도 괜찮아요. 아래 숫자는 X_test_scaled에 원래 번호를 붙여 찍은 결과이고, 열 이름은 짧게 줄였어요. 이 셀들은 이해를 도우려고 더했어요." + REAL)
+W("fitvt", o, "scaler 객체 안에 무엇이 적혔는지 봐요. mean_은 열마다 평균, scale_은 열마다 표준편차예요. 학습용 7명으로 잰 값이라서 describe의 10명 평균과 조금 달라요. 1강의 coef_처럼 끝에 밑줄이 붙은 이름은 fit을 한 뒤에 생기는 값이에요. 그림으로 보면 fit은 학습용 표로 자를 만드는 일이고, transform은 그 자로 재는 일이에요. 채점용 3명은 새로 자를 만들지 않고 학습용 자로 재요. 채점용은 새 학생 역할이라서, 모델이 배운 기준과 같은 기준으로 재야 해요. 채점용 3명만 보면 평균이 0이 아닌데 그래도 괜찮아요. 아래 숫자는 X_test_scaled에 원래 번호를 붙여 찍은 결과이고, 열 이름은 짧게 줄였어요. 이 셀들은 이해를 도우려고 더했어요." + REAL)
 
 o = [sec("check")] + head(EB3, "바꾼 학습용 표는 열마다 평균 0, 표준편차 1이에요", K3)
 CFS[0] = 24
@@ -995,13 +995,13 @@ for u in [-2, -1, 0, 1, 2]:
     o.append(label(AX1 + (u + 2) * s1 - 12, RY + 358, str(u), GRAY, 24, fade(3)))
 o.append(note(1400, RY + 60, 420, "describe()로 보면 std가 1.08로 나와요. 7로 나누지 않고 6(7 - 1)으로 나누는 방법이라서예요. 둘 다 맞아요.", SUB, 26, fade(4)))
 o.append(caption("세 열이 같은 자 위에 올라왔어요. 이제 같은 보폭으로 고쳐도 돼요.", 950, 5))
-W("check", o, "바꾼 학습용 표가 정말 평균 0, 표준편차 1인지 확인해요. X_train_scaled는 NumPy 배열이라서 45에서 본 mean을 쓸 수 있어요. axis=0은 위아래 방향, 곧 열마다 계산하라는 뜻이에요. 빼면 9칸 전체의 평균 하나가 나와요. 세 열 모두 평균 0, 표준편차 1이에요. 아래 막대처럼 세 열이 비슷한 범위에 모였어요. scaled_df에 describe를 쓰면 std가 1.08로 나와요. pandas의 std는 개수에서 1을 뺀 6으로 나누고, StandardScaler는 7로 나눠서 생기는 차이예요. 둘 다 맞는 계산이니 신경 쓰지 않아도 돼요. 이 셀은 이해를 도우려고 더했어요." + REAL)
+W("check", o, "바꾼 학습용 표가 정말 평균 0, 표준편차 1인지 확인해요. X_train_scaled는 NumPy 배열이라서 데이터 분석 1강에서 본 mean을 쓸 수 있어요. axis=0은 위아래 방향, 곧 열마다 계산하라는 뜻이에요. 빼면 21칸 전체의 평균 하나가 나와요. 세 열 모두 평균 0, 표준편차 1이에요. 아래 막대처럼 세 열이 비슷한 범위에 모였어요. scaled_df에 describe를 쓰면 std가 1.08로 나와요. pandas의 std는 개수에서 1을 뺀 6으로 나누고, StandardScaler는 7로 나눠서 생기는 차이예요. 둘 다 맞는 계산이니 신경 쓰지 않아도 돼요. 이 셀은 이해를 도우려고 더했어요." + REAL)
 
 # ---------- part 4 ----------
 o = [sec("sgd")] + head(EB4, "크기를 맞춘 표로 SGD를 학습하면 채점용 R²가 0.95예요", K4)
 CFS[0] = 22
 o += cell({"id": "c-sgd", "lines": SGDC, "n": 20, "out": SGDO}, 96, 196, 980, sel="c-sgd")
-SGT = [(1, "손실은 MSE (49)", 1), (2, "보폭을 바꾸지 않아요 (49)", 1), (3, "보폭(학습률) 0.01", 1), (4, "최대 3000 epoch까지", 2), (5, "섞는 순서 고정", 2)]
+SGT = [(1, "손실은 MSE (2강)", 1), (2, "보폭을 바꾸지 않아요 (2강)", 1), (3, "보폭(학습률) 0.01", 1), (4, "최대 3000 epoch까지", 2), (5, "섞는 순서 고정", 2)]
 TX4 = cx(96, '    learning_rate="constant",') + 40
 for i, t_, od in SGT:
     o.append(tag(TX4, ly(196, i), t_, K4 if od == 1 else SUB, od, 22))
@@ -1014,18 +1014,18 @@ o += cell({"id": "c-nit", "lines": NIC, "n": 21, "out": ["반복한 epoch: 197",
 o.append(underline(5, 1090 + 85 + 20 + tw("반복한 epoch: ") - 4, 1090 + 85 + 20 + tw("반복한 epoch: 197") + 4, oyy(196, 3, 0) + LH() / 2 + 2, OR))
 o.append(note(1090 + 85, 196 + chight(3, 3) + 30, 620, "3000까지 가지 않고 197번째에 멈췄어요. 손실이 거의 줄지 않으면 스스로 멈춰요.", INK, 26, fade(5)))
 o.append(note(1090 + 85, 196 + chight(3, 3) + 170, 620, "절편 67.43은 학습용 7명의 평균 점수와 거의 같아요. 바꾼 값이 모두 0인 학생, 곧 평균 학생의 점수예요.", SUB, 26, fade(5)))
-W("sgd", o, "수업 셀 55예요. 49에서 배운 SGDRegressor를 세 열에 써요. loss는 MSE, learning_rate는 constant로 보폭을 바꾸지 않고, eta0는 보폭 0.01이에요. max_iter는 epoch를 최대 몇 번까지 돌지예요. 이번에는 fit에 바꾼 학습용 표를, predict에 바꾼 채점용 표를 넣었어요. 채점용 R제곱은 0.9456이에요. 오른쪽 셀을 보면 3000번을 다 돌지 않고 197번째 epoch에서 멈췄어요. 손실이 더 줄지 않으면 스스로 멈추는 설정이 기본으로 켜져 있어서예요. 절편 67.43은 바꾼 값이 모두 0인 학생, 곧 세 열 모두 평균인 학생의 예측 점수예요. 수업 셀의 주석은 두 줄이 서로 바뀌어 있어서 빼고 이 장의 설명으로 대신했어요. 오른쪽 셀은 이해를 도우려고 더했어요." + REAL, ("p4", "SGD로 세 열 배우기"))
+W("sgd", o, "수업 셀 55예요. 2강에서 배운 SGDRegressor를 세 열에 써요. loss는 MSE, learning_rate는 constant로 보폭을 바꾸지 않고, eta0는 보폭 0.01이에요. max_iter는 epoch를 최대 몇 번까지 돌지예요. 이번에는 fit에 바꾼 학습용 표를, predict에 바꾼 채점용 표를 넣었어요. 채점용 R제곱은 0.9456이에요. 오른쪽 셀을 보면 3000번을 다 돌지 않고 197번째 epoch에서 멈췄어요. 손실이 더 줄지 않으면 스스로 멈추는 설정이 기본으로 켜져 있어서예요. 절편 67.43은 바꾼 값이 모두 0인 학생, 곧 세 열 모두 평균인 학생의 예측 점수예요. 수업 셀의 주석은 두 줄이 서로 바뀌어 있어서 빼고 이 장의 설명으로 대신했어요. 오른쪽 셀은 이해를 도우려고 더했어요." + REAL, ("p4", "SGD로 세 열 배우기"))
 
 o = [sec("loop")] + head(EB4, "partial_fit 반복으로 epoch마다 기울기 셋과 MSE를 적어 둬요", K4)
 CFS[0] = 20
-LOOPC = ["sgd = SGDRegressor(", '    loss="squared_error",', '    learning_rate="constant",', "    eta0=0.01,", "    random_state=42", ")", "", "epochs = 500", "history = []", "",
-         "for epoch in range(epochs):", "    sgd.partial_fit(X_train_scaled, y_train)", "    pred = sgd.predict(X_train_scaled)", "    history.append({", '        "epoch": epoch + 1,',
-         '        "w1": sgd.coef_[0],', '        "w2": sgd.coef_[1],', '        "w3": sgd.coef_[2],', '        "bias": sgd.intercept_[0],', '        "mse": mean_squared_error(y_train, pred),', "    })", "",
+LOOPC = ["sgd_curve = SGDRegressor(", '    loss="squared_error",', '    learning_rate="constant",', "    eta0=0.01,", "    random_state=42", ")", "", "epochs = 500", "history = []", "",
+         "for epoch in range(epochs):", "    sgd_curve.partial_fit(X_train_scaled, y_train)", "    pred = sgd_curve.predict(X_train_scaled)", "    history.append({", '        "epoch": epoch + 1,',
+         '        "w1": sgd_curve.coef_[0],', '        "w2": sgd_curve.coef_[1],', '        "w3": sgd_curve.coef_[2],', '        "bias": sgd_curve.intercept_[0],', '        "mse": mean_squared_error(y_train, pred),', "    })", "",
          "history_df = pd.DataFrame(history)", "history_df.round(2).tail()"]
 o += cell({"id": "c-loop", "lines": LOOPC, "n": 22}, 96, 196, 900, sel="c-loop")
 LBX, LBW, LBH = 96 + 87, 900 - 87, len(LOOPC) * LH() + 20
 o.append(lspot(1, LBX, 196, LBW, LBH, 196 + 8 + 11 * LH(), LH() + 4, "#FFFFFF", K4))
-o.append(tag(cx(96, LOOPC[11]) + 20, ly(196, 11), "한 epoch씩 (49)", K4, 1, 22))
+o.append(tag(cx(96, LOOPC[11]) + 20, ly(196, 11), "한 epoch씩", K4, 1, 22))
 o.append(lspot(2, LBX, 196, LBW, LBH, 196 + 8 + 15 * LH(), 3 * LH() + 4, "#FFFFFF", K4))
 o.append(tag(cx(96, LOOPC[15]) + 60, ly(196, 16), "기울기 셋: coef_[0], [1], [2]", K4, 2, 22))
 o.append(lspot_off(3))
@@ -1040,7 +1040,7 @@ MX = 1050 + 56 + sum(HW[:5])
 o.append(box(5, MX - 4, 236 + 42 + 2, HW[5] + 20, 42, RED, 4, 8))
 o.append(box(5, MX - 4, 476 + 42 * 5 + 2, HW[5] + 20, 42, GR, 4, 8))
 o.append(note(1050, 760, 770, "MSE가 4084에서 0.14로 줄었어요. 뒤쪽 epoch는 기울기가 거의 안 바뀌어요.", INK, 28, fade(5)))
-W("loop", o, "수업 셀 56이에요. 49에서 본 partial_fit 반복과 같아요. partial_fit은 부를 때마다 학습용 7명을 한 번 훑는 한 epoch만 배워요. 500번 반복하면서 epoch마다 기울기, 절편, MSE를 딕셔너리로 만들어 history 리스트에 쌓았어요. 49와 다른 점은 기울기가 셋이라서 coef_의 0번, 1번, 2번 칸을 w1, w2, w3로 꺼낸 것뿐이에요. 오른쪽은 처음 세 줄과 마지막 다섯 줄이에요. MSE가 4084에서 0.14로 줄었고, 마지막 다섯 epoch에서는 기울기가 거의 바뀌지 않아요. MSE를 학습용으로 쟀으니 0.14는 학습용 점수예요. 처음 세 줄을 찍는 셀은 이해를 도우려고 더했어요." + REAL)
+W("loop", o, "수업 셀 56이에요. 2강에서 본 partial_fit 반복과 같아요. partial_fit은 부를 때마다 학습용 7명을 한 번 훑는 한 epoch만 배워요. 500번 반복하면서 epoch마다 기울기, 절편, MSE를 딕셔너리로 만들어 history 리스트에 쌓았어요. 모델 이름은 수업의 sgd 대신 sgd_curve로 지었어요. 앞 장의 sgd를 5파트에서 다시 쓰기 때문이에요. 2강과 다른 점은 기울기가 셋이라서 coef_의 0번, 1번, 2번 칸을 w1, w2, w3로 꺼낸 거예요. 오른쪽은 처음 세 줄과 마지막 다섯 줄이에요. MSE가 4084에서 0.14로 줄었고, 마지막 다섯 epoch에서는 기울기가 거의 바뀌지 않아요. MSE를 학습용으로 쟀으니 0.14는 학습용 점수예요. 처음 세 줄을 찍는 셀은 이해를 도우려고 더했어요." + REAL)
 
 o = [sec("curve")] + head(EB4, "기울기 셋이 epoch마다 어떻게 바뀌는지 한 그래프에 그려요", K4)
 CFS[0] = 20
@@ -1048,37 +1048,38 @@ WCC = ["fig, ax = plt.subplots(figsize=(10, 5))", "", 'ax.plot(history_df["epoch
        'ax.plot(history_df["epoch"], history_df["w3"], label="count")', "", 'ax.set_title("기울기 w1, w2, w3의 변화")', 'ax.set_xlabel("epoch")', "ax.legend()", "ax.grid(alpha=0.3)", "plt.show()"]
 o += cell({"id": "c-wc", "lines": WCC, "n": 24}, 96, 196, 900, sel="c-wc")
 o.append(tint(1, cx(96, 'ax.plot(history_df["epoch"], history_df["w1"], ') - 2, ly(196, 2) - LH() / 2, tw('label="study"') + 4, LH(), K1))
-o.append(tag(cx(96, WCC[8]) + 24, ly(196, 8), "label을 모아 범례 상자로 (47)", K1, 1, 22))
-o.append(tag(cx(96, WCC[9]) + 24, ly(196, 9), "옅은 눈금선, 0.3은 진하기 (47의 alpha)", SUB, 2, 22))
+o.append(tag(cx(96, WCC[8]) + 24, ly(196, 8), "label을 모아 범례 상자로 (데이터 분석 3강)", K1, 1, 22))
+o.append(tag(cx(96, WCC[9]) + 24, ly(196, 9), "옅은 눈금선, 0.3은 진하기 (데이터 분석 3강의 alpha)", SUB, 2, 22))
 o.append(img(1000, 196, 824, "main-2.png", tid="im-w"))
 o.append(label(96, 196 + chight(11) + 40, "MSE 손실 곡선 (수업 셀 57)", SUB, 24, fade(3)))
 o.append(img(96, 196 + chight(11) + 80, 400, "main-1.png", fade(3)))
-o.append(note(540, 196 + chight(11) + 90, 420, "손실은 처음 몇십 epoch에 크게 줄고, 그 뒤로는 바닥에 붙어요(49).", SUB, 24, fade(3)))
+o.append(note(540, 196 + chight(11) + 90, 420, "손실은 처음 몇십 epoch에 크게 줄고, 그 뒤로는 바닥에 붙어요(2강).", SUB, 24, fade(3)))
 WY = 196 + imh("main-2.png", 824) + 30
-o.append(note(1000, WY, 824, "count(푼 문제 수)는 6 가까이 올랐다가 3.3으로 내려와요. 공부 시간과 같이 오르는 열이라, 점수를 올린 몫을 공부 시간에게 나눠 줬어요(50).", INK, 28, fade(4)))
-W("curve", o, "수업 셀 58이에요. 그래프 칸 하나에 plot을 세 번 그려서 기울기 셋의 변화를 한꺼번에 봐요. label은 선마다 붙이는 이름이고, ax.legend가 그 이름을 모아 범례 상자를 그려요. 47에서 본 것처럼 label만 적으면 범례가 나오지 않아요. grid는 옅은 눈금선이고 alpha 0.3은 진하기예요. 공부 시간의 기울기 study는 10 가까이 올라가요. 푼 문제 수 count는 처음에 6 가까이 올랐다가 3.3으로 내려와요. 공부 시간과 푼 문제 수는 같이 오르는 열이라서, 처음에는 둘 다 점수를 올리다가 나중에 공부 시간이 몫을 더 가져가요. 50에서 본 혼자 배운 기울기와 같이 배운 기울기 이야기예요. 왼쪽 아래는 수업 셀 57의 손실 곡선이에요. 수업 코드의 axe는 ax로, plt.legend는 ax.legend로 바꿨고, 제목과 x축 이름을 더했어요. 셀 57의 둘째 그래프(w1 하나)는 이 그래프에 들어 있어서 뺐어요." + IMGN)
+o.append(note(1000, WY, 824, "count(푼 문제 수)는 6 가까이 올랐다가 3.3으로 내려와요. 공부 시간과 같이 오르는 열이라, 점수를 올린 몫을 공부 시간에게 나눠 줬어요(3강).", INK, 28, fade(4)))
+W("curve", o, "수업 셀 58이에요. 그래프 칸 하나에 plot을 세 번 그려서 기울기 셋의 변화를 한꺼번에 봐요. label은 선마다 붙이는 이름이고, ax.legend가 그 이름을 모아 범례 상자를 그려요. 데이터 분석 3강에서 본 것처럼 label만 적으면 범례가 나오지 않아요. grid는 옅은 눈금선이고 alpha 0.3은 진하기예요. 공부 시간의 기울기 study는 10 가까이 올라가요. 푼 문제 수 count는 처음에 6 가까이 올랐다가 3.3으로 내려와요. 공부 시간과 푼 문제 수는 같이 오르는 열이라서, 처음에는 둘 다 점수를 올리다가 나중에 공부 시간이 몫을 더 가져가요. 3강에서 본 혼자 배운 기울기와 같이 배운 기울기 이야기예요. 왼쪽 아래는 수업 셀 57의 손실 곡선이에요. 수업 코드의 axe는 ax로, plt.legend는 ax.legend로 바꿨고, 제목과 x축 이름을 더했어요. 셀 57의 둘째 그래프(w1 하나)는 이 그래프에 들어 있어서 뺐어요." + IMGN)
 
 o = [sec("barh")] + head(EB4, "가로 막대로 기울기 비교: 크기를 맞춰야 나란히 볼 수 있어요", K4)
 BP = [("plt.barh(", W_), ('coef_df["feature"]', "#9CC2F5"), (", ", W_), ('coef_df["weight"]', "#F2C46D"), (", ", W_), ('color="blue"', "#C7B5F5"), (")", W_)]
-o.append(strip_parts(96, 196, 1728, 100, BP, 36))
-xs, _ = sline(96, 196, BP, 36)
+BP0 = [('coef_df = pd.DataFrame({"feature": ', W_), ("features", "#9CC2F5"), (', "weight": ', W_), ("sgd_curve.coef_", "#F2C46D"), ("})", W_)]
+o.append(strip(96, 186, 1728, 150, [seg(BP0, 36), seg(BP, 36)]))
+xs, _ = sline(96, 186, BP, 36)
 for k, (i, t_, c_) in enumerate([(1, "막대 이름 (세로로 늘어서요)", CS), (3, "막대 길이", OR), (5, "막대 색", PUR)]):
-    o.append(lead_down(1 + k, xs[i] + tw(BP[i][0], 36) / 2, 280, 320, c_, t_, 24))
-IW = 760
-o.append(label(96, 400, "LinearRegression, 원래 단위", SUB, 26, fade(4)))
-o.append(img(96, 444, IW, "main-4.png", fade(4), tid="im-raw"))
-o.append(label(960, 400, "SGD 500 epoch, 크기를 맞춘 열", K4, 26, fade(5)))
-o.append(img(960, 444, IW, "main-3.png", fade(5), tid="im-sc"))
+    o.append(lead_down(1 + k, xs[i] + tw(BP[i][0], 36) / 2, 316, 352, c_, t_, 24))
+IW = 730
+o.append(label(96, 416, "LinearRegression, 원래 단위", SUB, 26, fade(4)))
+o.append(img(96, 460, IW, "main-4.png", fade(4), tid="im-raw"))
+o.append(label(960, 416, "SGD 500 epoch, 크기를 맞춘 열", K4, 26, fade(5)))
+o.append(img(960, 460, IW, "main-3.png", fade(5), tid="im-sc"))
 o.append(grow(6, "im-sc"))
 o.append(caption("푼 문제 수: 0.41(문제 1개에) → 3.29(표준편차 7.89개에). 같은 자로 재야 막대를 비교할 수 있어요.", 950, 6))
-W("barh", o, "기울기를 가로 막대로 비교해 봐요. barh는 가로 막대 그래프를 그려요. 첫째 칸은 막대 이름, 둘째 칸은 막대 길이, color는 색이에요. coef_df는 열 이름과 기울기를 45처럼 딕셔너리로 묶은 표예요. 왼쪽은 크기를 안 맞춘 LinearRegression의 기울기예요. 푼 문제 수는 0.41로 아주 작아 보여요. 문제 1개당 0.41점이라서 그래요. 오른쪽은 크기를 맞춘 SGD의 기울기예요. 이번에는 문제 수가 3.29로 수면 시간과 비슷해요. 표준편차 하나, 곧 문제 7.89개만큼 늘 때 3.29점이라는 뜻이에요. 크기를 맞춰야 같은 자로 잰 기울기가 돼서 막대를 나란히 비교할 수 있어요. 오른쪽 그래프는 셀 56의 500 epoch를 마친 sgd로 그려서, 앞 장의 197 epoch 숫자와 조금 달라요. 이 장의 두 그래프는 이해를 도우려고 더했어요." + IMGN)
+W("barh", o, "기울기를 가로 막대로 비교해 봐요. barh는 가로 막대 그래프를 그려요. 첫째 칸은 막대 이름, 둘째 칸은 막대 길이, color는 색이에요. coef_df는 열 이름과 기울기를 데이터 분석 1강처럼 딕셔너리로 묶은 표예요. 두 줄을 한 셀에 적으면 오른쪽 파란 막대가 나와요. 왼쪽은 크기를 안 맞춘 LinearRegression의 기울기예요. sgd_curve.coef_ 자리에 13쪽에서 만든 test_model.coef_를 넣어 그렸어요. 푼 문제 수는 0.41로 아주 작아 보여요. 문제 1개당 0.41점이라서 그래요. 오른쪽은 크기를 맞춘 SGD의 기울기예요. 이번에는 푼 문제 수가 3.29로 수면 시간과 비슷해요. 표준편차 하나, 곧 문제 7.89개만큼 늘 때 3.29점이라는 뜻이에요. 크기를 맞춰야 같은 자로 잰 기울기가 돼서 막대를 나란히 비교할 수 있어요. 오른쪽 그래프는 500 epoch를 마친 sgd_curve로 그려서, 21쪽의 197 epoch 숫자와 조금 달라요. 이 장의 두 그래프는 이해를 도우려고 더했어요." + IMGN)
 
 o = [sec("vs")] + head(EB4, "LinearRegression과 SGDRegressor 나란히 보기", K4)
 VR = [("찾는 방법", "공식으로 한 번에 계산", "조금씩 고쳐 가며 (경사 하강법)"), ("스케일링", "없어도 돼요", "꼭 해요"), ("fit에 넣는 표", "X_train", "X_train_scaled"),
       ("predict에 넣는 표", "X_test", "X_test_scaled"), ("기울기 읽기", "원래 단위 1만큼", "표준편차 1개만큼"), ("채점용 R²", "0.9327", "0.9456"), ("채점용 MAE", "3.09점", "2.82점")]
-o += plain_rows(96, 210, 1728, VR, [360, 620, 640], 1, 82, ("", "LinearRegression (48)", "SGDRegressor (49, 오늘)"), 30)
+o += plain_rows(96, 210, 1728, VR, [360, 620, 640], 1, 82, ("", "LinearRegression (1강)", "SGDRegressor (2강, 오늘)"), 30)
 o.append(caption("채점용이 3명뿐이라 0.93과 0.95의 차이는 운일 수 있어요. 6파트에서 확인해요.", 950, 8))
-W("vs", o, "두 모델을 나란히 봐요. LinearRegression은 오차 제곱 합이 가장 작은 기울기를 공식으로 한 번에 계산해요. 그래서 열 크기가 달라도 괜찮아요. SGDRegressor는 49처럼 조금씩 고쳐 가며 찾아서, 열 크기를 꼭 맞춰야 해요. 그래서 fit과 predict에 넣는 표도 바꾼 표예요. 기울기도 SGD 쪽은 표준편차 1개만큼으로 읽어요. 채점 점수는 SGD가 조금 높은데, 채점용이 3명뿐이라 이 차이로 어느 쪽이 낫다고 말하기는 어려워요. 6파트에서 random_state만 바꿔도 점수가 크게 바뀌는 것을 봐요." + REAL)
+W("vs", o, "두 모델을 나란히 봐요. LinearRegression은 오차 제곱 합이 가장 작은 기울기를 공식으로 한 번에 계산해요. 그래서 열 크기가 달라도 괜찮아요. SGDRegressor는 2강처럼 조금씩 고쳐 가며 찾아서, 열 크기를 꼭 맞춰야 해요. 그래서 fit과 predict에 넣는 표도 바꾼 표예요. 기울기도 SGD 쪽은 표준편차 1개만큼으로 읽어요. 채점 점수는 SGD가 조금 높은데, 채점용이 3명뿐이라 이 차이로 어느 쪽이 낫다고 말하기는 어려워요. 6파트에서 random_state만 바꿔도 점수가 크게 바뀌는 것을 봐요." + REAL)
 
 # ---------- part 5 ----------
 o = [sec("e-order")] + head(EB5, "네 칸 순서를 바꿔 적으면 y_train에 X_test가 들어가요", K5)
@@ -1092,18 +1093,22 @@ o.append(tag(cx(96, "y_train: (3, 3)", True) + 30, oyy(196, 4, 0), "정답이 �
 EY = 196 + chight(4, 1) + 30
 o += cell({"id": "c-eo2", "lines": ["m = LinearRegression()", "m.fit(X_train, y_train)"], "n": 26, "out": ["ValueError: Found input variables with inconsistent numbers of samples: [7, 3]"], "err": True}, 96, EY, 1728, attrs=rise(3))
 o.append(reading(96, EY + chight(2, 1) + 30, "문제는 7줄인데 정답은 3줄이라서 짝이 안 맞는다는 뜻이에요.", INK, 4, 30))
-o.append(fix(96, EY + chight(2, 1) + 120, "X_train, y_train, X_test, y_test", "X_train, X_test, y_train, y_test", 5, 28))
-W("e-order", o, "자주 하는 실수예요. 받는 이름을 X_train, y_train, X_test, y_test 순서로 적었어요. train_test_split은 이름을 보지 않고 자리 순서대로 담아요. 그래서 둘째 자리의 y_train에는 X_test가, 셋째 자리의 X_test에는 y_train이 들어가요. y_train의 모양이 3줄 3열로 찍혀요. 이 상태로 fit을 하면 문제는 7줄인데 정답은 3줄이라 짝이 안 맞는다는 ValueError가 나요. 순서는 X 학습, X 채점, y 학습, y 채점이에요. 나눈 뒤에 shape부터 찍어 보면 바로 알 수 있어요." + REAL, ("p5", "오류와 함정"))
+FY = EY + chight(2, 1) + 100
+o.append(label(96, FY, "순서를 고쳐 다시 나눠요. 다음 장부터 이 네 표를 써요.", GR, 30, fade(5)))
+EFC = ["X_train, X_test, y_train, y_test = train_test_split("] + EOC[1:3] + ['print("X_test:", X_test.shape, "y_train:", y_train.shape)']
+o += cell({"id": "c-eo3", "lines": EFC, "n": 27, "out": ["X_test: (3, 3) y_train: (7,)"]}, 96, FY + 54, 1728, attrs=rise(5))
+o.append(tint(5, cx(96, "X_train, ") - 2, ly(FY + 54, 0) - LH() / 2, tw("X_test, y_train") + 4, LH(), GR))
+W("e-order", o, "자주 하는 실수예요. 받는 이름을 X_train, y_train, X_test, y_test 순서로 적었어요. train_test_split은 이름을 보지 않고 자리 순서대로 담아요. 그래서 둘째 자리의 y_train에는 X_test가, 셋째 자리의 X_test에는 y_train이 들어가요. y_train의 모양이 3줄 3열로 찍혀요. 이 상태로 fit을 하면 문제는 7줄인데 정답은 3줄이라 짝이 안 맞는다는 ValueError가 나요. 순서는 X 학습, X 채점, y 학습, y 채점이에요. 나눈 뒤에 shape부터 찍어 보면 바로 알 수 있어요. 마지막 셀에서 순서를 고쳐 다시 나눠요. 이 셀을 빼먹으면 X_test에 정답이 들어 있어서 다음 장 셀이 오류로 멈춰요." + REAL, ("p5", "오류와 함정"))
 
 o = [sec("e-refit")] + head(EB5, "채점용에 fit_transform을 쓰면 오류 없이 점수가 떨어져요", K5)
 CFS[0] = 22
 ER1 = ["wrong = StandardScaler().fit_transform(X_test)", "print(pd.DataFrame(X_test_scaled, columns=features).round(2))", "print(pd.DataFrame(wrong, columns=features).round(2))"]
-o += cell({"id": "c-er1", "lines": ER1, "n": 27}, 96, 196, 1000)
+o += cell({"id": "c-er1", "lines": ER1, "n": 28}, 96, 196, 1000)
 o.append(tint(1, cx(96, "wrong = StandardScaler().") - 2, ly(196, 0) - LH() / 2, tw("fit_transform(X_test)") + 4, LH(), RED))
 o.append(tag(cx(96, ER1[0]) + 20, ly(196, 0), "채점용 3명으로 새 자", RED, 1, 22))
 ER2 = ["wrong_pred = sgd.predict(wrong)", 'print("정답:", list(y_test))', 'print("transform:", sgd_pred.round(1))', 'print("fit_transform:", wrong_pred.round(1))', 'print(f"R2: {r2_score(y_test, wrong_pred):.4f}")']
 E2Y = 196 + chight(3) + 24
-o += cell({"id": "c-er2", "lines": ER2, "n": 28, "out": ["정답: [79, 58, 49]", "transform: [75.6 61.4 50.7]", "fit_transform: [85.2 63.4 53.7]", "R2: 0.8114"]}, 96, E2Y, 1000, attrs=rise(2))
+o += cell({"id": "c-er2", "lines": ER2, "n": 29, "out": ["정답: [79, 58, 49]", "transform: [75.6 61.4 50.7]", "fit_transform: [85.2 63.4 53.7]", "R2: 0.8114"]}, 96, E2Y, 1000, attrs=rise(2))
 o.append(underline(3, cx(96, "R2: ", True), cx(96, "R2: 0.8114", True), oyy(E2Y, 5, 3) + LH() / 2 + 2, RED, 5))
 o.append(note(96 + 85, E2Y + chight(5, 4) + 20, 900, "transform으로 재면 R² 0.9456이었어요(4파트).", SUB, 26, fade(3)))
 TX5 = 1160
@@ -1121,7 +1126,7 @@ W("e-refit", o, "채점용 표에 transform 대신 fit_transform을 쓰면 어�
 
 o = [sec("e-noscale")] + head(EB5, "바꾸지 않은 X_test를 predict에 넣으면 249점이 나와요", K5)
 CFS[0] = 24
-o += cell({"id": "c-en", "lines": ["bad = sgd.predict(X_test)", 'print("예측:", bad.round(1))'], "n": 29,
+o += cell({"id": "c-en", "lines": ["bad = sgd.predict(X_test)", 'print("예측:", bad.round(1))'], "n": 30,
            "out": ["UserWarning: X has feature names, but SGDRegressor was fitted without feature names", "예측: [249.3 171.9 149.9]"], "red": (0,)}, 96, 196, 1728)
 o.append(tint(1, cx(96, "bad = sgd.predict(") - 2, ly(196, 0) - LH() / 2, tw("X_test") + 4, LH(), RED))
 o.append(tag(cx(96, "bad = sgd.predict(X_test)") + 30, ly(196, 0), "바꾸지 않은 원래 표", RED, 1, 26))
@@ -1141,11 +1146,11 @@ W("e-noscale", o, "SGD 모델은 바꾼 표로 배웠는데, predict에 바꾸�
 o = [sec("e-read")] + head(EB5, "바꾼 열의 기울기 9.37은 '1시간에 9.37점'이 아니에요", K5)
 CFS[0] = 24
 RDC1 = ['print("공부 시간 표준편차:", scaler.scale_[0].round(2), "시간")', 'print("기울기 w1:", sgd.coef_[0].round(2))']
-o += cell({"id": "c-rd1", "lines": RDC1, "n": 30, "out": ["공부 시간 표준편차: 1.55 시간", "기울기 w1: 9.37"]}, 96, 196, 1100)
+o += cell({"id": "c-rd1", "lines": RDC1, "n": 31, "out": ["공부 시간 표준편차: 1.55 시간", "기울기 w1: 9.37"]}, 96, 196, 1100)
 RDC2 = ['a = pd.DataFrame({"study_hours": [3, 4], "sleep_hours": [7, 7], "practice_count": [20, 20]})', "pa = sgd.predict(scaler.transform(a))",
         'print("3시간, 4시간:", pa.round(2), "차이:", (pa[1] - pa[0]).round(2))']
 R2Y = 196 + chight(2, 2) + 24
-o += cell({"id": "c-rd2", "lines": RDC2, "n": 31, "out": ["3시간, 4시간: [66.8  72.83] 차이: 6.04"]}, 96, R2Y, 1728, attrs=rise(1))
+o += cell({"id": "c-rd2", "lines": RDC2, "n": 32, "out": ["3시간, 4시간: [66.8  72.83] 차이: 6.04"]}, 96, R2Y, 1728, attrs=rise(1))
 o.append(box(2, cx(96, "3시간, 4시간: [66.8  72.83] 차이: ", True) - 24, oyy(R2Y, 3, 0) - LH() / 2 - 6, tw("6.04") + 32, LH() + 12, RED, 4))
 GY = R2Y + chight(3, 1) + 120
 SX0, PXH = 300, 360
@@ -1165,7 +1170,7 @@ o = [sec("x-new")] + head(EB6, "새 학생 예측: 학습용 자로 바꾼 다�
 CFS[0] = 22
 NWC = ["new = pd.DataFrame({", '    "study_hours": [4],', '    "sleep_hours": [7],', '    "practice_count": [30],', "})", "new_scaled = scaler.transform(new)", "print(new_scaled.round(2))",
        'print("SGD:", sgd.predict(new_scaled).round(2))', 'print("LinearRegression:", test_model.predict(new).round(2))']
-o += cell({"id": "c-new", "lines": NWC, "n": 32, "out": ["[[0.55 0.13 1.21]]", "SGD: [77.73]", "LinearRegression: [77.32]"]}, 96, 196, 1100, sel="c-new")
+o += cell({"id": "c-new", "lines": NWC, "n": 33, "out": ["[[0.55 0.13 1.21]]", "SGD: [77.73]", "LinearRegression: [77.32]"]}, 96, 196, 1100, sel="c-new")
 o.append(hl(96, 196, 1100, 5, 1, "mark", 1))
 NY, ST = 230, 150
 FL = [("4시간, 7시간, 30문제", INK, "#FFFFFF", False), ("scaler.transform", TR, TRB, True), ("0.55   0.13   1.21", TR, "#FFFFFF", True), ("sgd.predict  →  77.73점", K4, K4BG, True)]
@@ -1174,15 +1179,15 @@ for k, (t_, c_, bg, m_) in enumerate(FL):
     if k:
         o.append(f'<svg{WIPE(k)} style="position:absolute;left:1512px;top:{NY + k * ST - 62}px;width:40px;height:56px" viewBox="0 0 40 56"><rect x="13" y="0" width="14" height="32" fill="#9AA0AB"/><polygon points="2,30 38,30 20,54" fill="#9AA0AB"/></svg>')
 o.append(note(1240, NY + 4 * ST, 584, "LinearRegression은 바꾸지 않은 표로 77.32점. 두 모델이 0.4점 차이예요.", SUB, 26, fade(4)))
-o.append(caption("transform을 빼먹으면 245점이 나와요(5파트). 새 학생도 학습용 자로 재요.", 950, 5))
-W("x-new", o, "실제로 써 봐요. 공부 4시간, 수면 7시간, 문제 30개를 푼 새 학생의 점수를 예측해요. 50처럼 열 이름이 같은 표를 만들고, SGD 모델에 넣기 전에 scaler.transform으로 바꿔요. fit_transform이 아니라 transform이에요. 학습용 7명으로 만든 자로 재야 해요. 바꾼 값은 0.55, 0.13, 1.21이고 예측은 77.73점이에요. LinearRegression은 스케일링이 필요 없어서 원래 표를 그대로 넣었고 77.32점이 나왔어요. transform을 빼먹고 sgd.predict(new)를 하면 경고와 함께 245점이 나와요." + REAL, ("p6", "실제 상황"))
+o.append(caption("transform을 빼먹으면 245점이 나와요. 5파트의 249점과 같은 까닭이에요.", 950, 5))
+W("x-new", o, "실제로 써 봐요. 공부 4시간, 수면 7시간, 문제 30개를 푼 새 학생의 점수를 예측해요. 3강처럼 열 이름이 같은 표를 만들고, SGD 모델에 넣기 전에 scaler.transform으로 바꿔요. fit_transform이 아니라 transform이에요. 학습용 7명으로 만든 자로 재야 해요. 바꾼 값은 0.55, 0.13, 1.21이고 예측은 77.73점이에요. LinearRegression은 스케일링이 필요 없어서 원래 표를 그대로 넣었고 77.32점이 나왔어요. transform을 빼먹고 sgd.predict(new)를 하면 경고와 함께 245점이 나와요. 5파트에서 채점용 첫 학생이 249점으로 나온 것과 같은 까닭이에요. 4시간을 표준편차 4개로 읽었어요." + REAL, ("p6", "실제 상황"))
 
 o = [sec("x-seed")] + head(EB6, "random_state만 바꿔도 3명 채점 점수가 0.89에서 0.98까지 흔들려요", K6)
 CFS[0] = 22
 SEC = ["for seed in [0, 1, 2, 3, 42]:", "    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=seed)", "    m = LinearRegression()",
        "    m.fit(X_train, y_train)", "    r2 = r2_score(y_test, m.predict(X_test))", '    print(f"random_state={seed:2} 채점용 {list(X_test.index)} R2 {r2:.2f}")']
 SEO = ["random_state= 0 채점용 [2, 8, 4] R2 0.97", "random_state= 1 채점용 [2, 9, 6] R2 0.89", "random_state= 2 채점용 [4, 1, 5] R2 0.98", "random_state= 3 채점용 [5, 4, 1] R2 0.98", "random_state=42 채점용 [8, 1, 5] R2 0.93"]
-o += cell({"id": "c-seed", "lines": SEC, "n": 33, "out": SEO}, 96, 196, 1728, sel="c-seed")
+o += cell({"id": "c-seed", "lines": SEC, "n": 34, "out": SEO}, 96, 196, 1728, sel="c-seed")
 SB0 = 870
 for k, (sd, v) in enumerate([(0, 0.97), (1, 0.89), (2, 0.98), (3, 0.98), (42, 0.93)]):
     x = SB0 + k * 190
@@ -1194,28 +1199,28 @@ for k, (sd, v) in enumerate([(0, 0.97), (1, 0.89), (2, 0.98), (3, 0.98), (42, 0.
 o.append(f'<div{fade(1)} style="position:absolute;left:{SB0 - 20}px;top:860px;width:{5 * 190}px;height:3px;background:#9AA0AB"></div>')
 o.append(label(SB0 - 20, 430, "random_state마다 채점용 R² (막대는 0.8부터)", SUB, 24, fade(1)))
 o.append(caption("채점용이 몇 명뿐이면 점수가 운에 흔들려요. 데이터가 많을수록 점수를 믿을 수 있어요.", 950, 2))
-W("x-seed", o, "random_state만 0, 1, 2, 3, 42로 바꿔 가며 나누고, 같은 LinearRegression으로 채점했어요. 13의 f-string 칸 수 맞추기로 줄을 맞췄어요. 채점용 학생이 바뀔 때마다 R제곱이 0.89에서 0.98까지 달라져요. 학생이 10명뿐이라 채점용 3명이 누구냐에 따라 점수가 크게 흔들려요. 그래서 4파트의 0.93과 0.95 차이로 어느 모델이 낫다고 말하기 어려워요. 데이터가 많으면 채점용도 많아져서 점수가 덜 흔들려요. 여러 번 나눠 평균을 내는 방법도 있는데 오늘은 다루지 않아요. 오른쪽 막대는 R제곱 0.8부터 그렸어요. 이 셀은 이해를 도우려고 더했어요." + REAL)
+W("x-seed", o, "random_state만 0, 1, 2, 3, 42로 바꿔 가며 나누고, 같은 LinearRegression으로 채점했어요. 파이썬 프로그래밍 2강의 f-string 칸 수 맞추기로 줄을 맞췄어요. 채점용 학생이 바뀔 때마다 R제곱이 0.89에서 0.98까지 달라져요. 학생이 10명뿐이라 채점용 3명이 누구냐에 따라 점수가 크게 흔들려요. 그래서 4파트의 0.93과 0.95 차이로 어느 모델이 낫다고 말하기 어려워요. 데이터가 많으면 채점용도 많아져서 점수가 덜 흔들려요. 여러 번 나눠 평균을 내는 방법도 있는데 오늘은 다루지 않아요. 오른쪽 막대는 R제곱 0.8부터 그렸어요. 이 셀은 이해를 도우려고 더했어요." + REAL)
 
-o = [sec("x-office")] + head(EB6, "47의 오피스텔 200건: 나눠서 채점하고, 49에서 터진 SGD 살리기", K6)
+o = [sec("x-office")] + head(EB6, "오피스텔 200건: 나눠서 채점하고, 2강에서 터진 SGD 살리기", K6)
 CFS[0] = 22
 OFC = ['office = pd.read_csv("datasets/office.csv")', 'Xo = office[["area"]]', 'yo = office["price"]', "",
        "Xo_train, Xo_test, yo_train, yo_test = train_test_split(Xo, yo, test_size=0.2, random_state=42)", "print(Xo_train.shape, Xo_test.shape)"]
-o += cell({"id": "c-of1", "lines": OFC, "n": 34, "out": ["(160, 1) (40, 1)"]}, 96, 196, 1728, sel="c-of1")
+o += cell({"id": "c-of1", "lines": OFC, "n": 35, "out": ["(160, 1) (40, 1)"]}, 96, 196, 1728, sel="c-of1")
 OF2 = ["sc = StandardScaler()", "Xo_train_s = sc.fit_transform(Xo_train)", "Xo_test_s = sc.transform(Xo_test)", "",
        'sg = SGDRegressor(loss="squared_error", learning_rate="constant", eta0=0.01, max_iter=3000, random_state=42)', "sg.fit(Xo_train_s, yo_train)",
        'print(f"스케일링하고: 채점용 R2 {r2_score(yo_test, sg.predict(Xo_test_s)):.3f}")', 'print(f"채점용 MAE: {mean_absolute_error(yo_test, sg.predict(Xo_test_s)):.0f}")']
 O2Y = 196 + chight(6, 1) + 24
-o += cell({"id": "c-of2", "lines": OF2, "n": 37, "out": ["스케일링하고: 채점용 R2 0.916", "채점용 MAE: 1904"]}, 96, O2Y, 1728, attrs=rise(1))
+o += cell({"id": "c-of2", "lines": OF2, "n": 38, "out": ["스케일링하고: 채점용 R2 0.916", "채점용 MAE: 1904"]}, 96, O2Y, 1728, attrs=rise(1))
 o.append(hl(96, O2Y, 1728, 1, 2, "run", 1, "크기 맞추기"))
 o.append(zoom(2, 96 + 85, oyy(O2Y, 8, 0) - LH() / 2 - 10, 800, 2 * LH() + 20, 60, 2))
 o.append(zoom_off(3))
 TBY = O2Y + chight(8, 2) + 30
-OR3 = [("스케일링 없이 SGD (셀 36)", "기울기 -4.296e+11", "터져요"), ("크기 맞추고 SGD", "R² 0.916, MAE 1904", "살았어요"), ("LinearRegression (셀 35)", "R² 0.917, MAE 1899", "기준")]
+OR3 = [("스케일링 없이 SGD (셀 37)", "기울기 -2.417e+11", "터져요"), ("크기 맞추고 SGD", "R² 0.916, MAE 1904", "살았어요"), ("LinearRegression (셀 36)", "R² 0.917, MAE 1899", "기준")]
 for k, (a_, b_, c_) in enumerate(OR3):
     y = TBY + k * 54
     col = RED if k == 0 else (GR if k == 1 else SUB)
     o.append(p(f"position:absolute;left:96px;top:{y}px;width:1728px;font-size:28px;font-weight:700;color:{col};white-space:pre", e(f"{a_:<0}") + f'<span style="position:absolute;left:520px;font-family:{MONO}">{e(b_)}</span><span style="position:absolute;left:1100px">{e(c_)}</span>', rise(3) + DELAY(k * 100)))
-W("x-office", o, "47에서 만든 오피스텔 200건을 꺼내요. 49에서는 면적을 그대로 SGD에 넣었다가 eta0 0.01에서 숫자가 터졌어요. 이번에는 먼저 160건과 40건으로 나눠요. test_size 0.2라서 40건이 채점용이에요. 그다음 학습용 면적으로 StandardScaler를 fit_transform하고, 채점용은 transform해요. 같은 eta0 0.01로 SGD를 학습하면 채점용 R제곱이 0.916이에요. 스케일링 없이 같은 설정으로 돌린 셀 36은 기울기가 마이너스 4천억이 넘게 터졌어요. LinearRegression은 채점용 R제곱 0.917, MAE 1899로 거의 같아요. LinearRegression의 학습용 R제곱은 0.784로 채점용보다 낮은데, 47에서 넣은 특이 매물 5건이 모두 학습용에 들어갔기 때문이에요. 셀 35와 36은 이 장에서 결과만 옮겼어요. 이 셀들은 이해를 도우려고 더했어요." + REAL)
+W("x-office", o, "데이터 분석 3강에서 만든 오피스텔 200건을 꺼내요. 2강에서는 면적을 그대로 SGD에 넣었다가 eta0 0.01에서 숫자가 터졌어요. 이번에는 먼저 160건과 40건으로 나눠요. test_size 0.2라서 40건이 채점용이에요. 그다음 학습용 면적으로 StandardScaler를 fit_transform하고, 채점용은 transform해요. 같은 eta0 0.01로 SGD를 학습하면 채점용 R제곱이 0.916이에요. 스케일링 없이 같은 설정으로 돌린 셀 37은 기울기가 마이너스 2천억이 넘게 터졌어요. 터진 숫자는 컴퓨터마다 달라요. LinearRegression은 채점용 R제곱 0.917, MAE 1899로 거의 같아요. LinearRegression의 학습용 R제곱은 0.784로 채점용보다 낮은데, 데이터 분석 3강에서 넣은 특이 매물 5건이 모두 학습용에 들어갔기 때문이에요. 셀 36과 37은 이 장에서 결과만 옮겼어요. 이 셀들은 이해를 도우려고 더했어요." + REAL)
 
 # ---------- closing ----------
 o = [sec("trouble")] + head("정리", "막히면 출력의 마지막 줄과 shape부터 봐요", RED)
@@ -1282,8 +1287,8 @@ for i, (ic, c, h, a, b) in enumerate(parts_):
              f'<p style="flex:1;font-size:44px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:28px;color:{GRAY}">{page[a]}–{page[b]}쪽</p></div>')
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page["setup"]}–{page["start"]}쪽은 노트북 준비, {page["trouble"]}–{page["cheatsheet"]}쪽은 막힐 때와 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("1파트에서 50의 채점이 왜 너무 후한지 보고, 2파트에서 train_test_split으로 학습용과 채점용을 나눠 채점해요. 3파트는 열마다 다른 숫자 크기를 StandardScaler로 맞추고, 4파트는 맞춘 표로 49의 SGD를 학습해요. 수업 노트북 03의 셀 48부터 58까지가 여기까지예요. 5파트는 자주 나는 오류, 6파트는 배운 것을 섞은 실제 상황이에요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-26T09:00:00Z"}, "lists": "css", "title": "처음 보는 데이터로 채점하기 (나누기와 스케일링)", "order": ORDER, "sections": SECTIONS,
+    f.write("\n".join(t) + "\n<aside>" + e("1파트에서 3강의 채점이 왜 너무 후한지 보고, 2파트에서 train_test_split으로 학습용과 채점용을 나눠 채점해요. 3파트는 열마다 다른 숫자 크기를 StandardScaler로 맞추고, 4파트는 맞춘 표로 2강의 SGD를 학습해요. 수업 노트북 03의 셀 48부터 58까지가 여기까지예요. 5파트는 자주 나는 오류, 6파트는 배운 것을 섞은 실제 상황이에요.") + "</aside>\n</section>\n")
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-26T09:00:00Z"}, "lists": "css", "title": "학습·테스트 데이터 나누기와 스케일링", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

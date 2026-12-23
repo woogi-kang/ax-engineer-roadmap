@@ -31,7 +31,7 @@ AX 엔지니어가 업무 시스템을 안전하게 만들고 운영하려면 �
 
 ## 저장소 실행 코드 대응표 (`labs/`, `skills/`, `capstone/`)
 
-각 기술 역량은 아래의 실행 가능한 Python 코드 랩(`cd labs && pytest`, 80 tests) 및 스킬·캡스톤 워크벤치(`pytest skills/tests capstone/tests`)와 직접 연결된다. 코드 랩 통과는 기술 원리 검증이며, 조직 실전 프로젝트(P1~P5)의 운영 승인을 대신하지 않는다.
+각 기술 역량은 아래의 실행 가능한 Python 코드 랩(`cd labs && pytest`, 116 tests) 및 스킬·캡스톤 워크벤치(`pytest skills/tests capstone/tests`)와 직접 연결된다. 코드 랩 통과는 기술 원리 검증이며, 조직 실전 프로젝트(P1~P5)의 운영 승인을 대신하지 않는다.
 
 | 기술 역량 | 대응 코드 랩 (`labs/`) | 스킬·캡스톤 레퍼런스 |
 |---|---|---|
@@ -39,7 +39,7 @@ AX 엔지니어가 업무 시스템을 안전하게 만들고 운영하려면 �
 | [LLM 기초](llm-foundations.md) | [`04-llm-engineering-eval`](../labs/04-llm-engineering-eval/README.md), [`05-local-llm-serving`](../labs/05-local-llm-serving/README.md), [`06-enterprise-rag`](../labs/06-enterprise-rag/README.md) | [`capstone/`](../capstone/README.md) (최신본 관리·Pre-Retrieval ACL) |
 | [에이전트 시스템](agent-systems.md) | [`07-agents-and-mcp`](../labs/07-agents-and-mcp/README.md), [`08-hitl-workflows`](../labs/08-hitl-workflows/README.md) | [`skills/`](../skills/README.md) (`SKILL.md` 절차 패키징) |
 | [도구 호출과 MCP](tools-and-mcp.md) | [`07-agents-and-mcp`](../labs/07-agents-and-mcp/README.md) | [`skills/hwpx-kit`](../skills/hwpx-kit/SKILL.md), [`skills/kr-public-api`](../skills/kr-public-api/SKILL.md) |
-| [평가와 테스트](evaluation-and-testing.md) | [`04-llm-engineering-eval`](../labs/04-llm-engineering-eval/README.md), [`shared/eval_runner.py`](../labs/shared/eval_runner.py) | [`labs/README.ko.md`](../labs/README.ko.md) (전체 80 tests) |
+| [평가와 테스트](evaluation-and-testing.md) | [`04-llm-engineering-eval`](../labs/04-llm-engineering-eval/README.md), [`shared/eval_runner.py`](../labs/shared/eval_runner.py) | [`labs/README.ko.md`](../labs/README.ko.md) (전체 116 tests) |
 | [운영과 관측성](production-operations.md) | [`10-llmops-operations`](../labs/10-llmops-operations/README.md) | [`capstone/`](../capstone/README.md) (`audit_logs`) |
 | [보안과 개인정보](security-and-privacy.md) | [`09-enterprise-security`](../labs/09-enterprise-security/README.md) | [`skills/`](../skills/README.md), [`capstone/`](../capstone/README.md) |
 

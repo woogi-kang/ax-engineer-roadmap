@@ -1,0 +1,57 @@
+{
+ "term": {
+  "curl_v": {
+   "cmd": "curl -v http://localhost:8000/",
+   "folder": "web-demo",
+   "out": "* Uses proxy env variable no_proxy == 'localhost,127.0.0.1'\n* Host localhost:8000 was resolved.\n* IPv6: ::1\n* IPv4: 127.0.0.1\n*   Trying 127.0.0.1:8000...\n* Connected to localhost (127.0.0.1) port 8000\n> GET / HTTP/1.1\n\n> Host: localhost:8000\n\n> User-Agent: curl/8.5.0\n\n> Accept: */*\n\n> \n\n* HTTP 1.0, assume close after body\n< HTTP/1.0 200 OK\n\n< Server: SimpleHTTP/0.6 Python/3.13.18\n\n< Date: Wed, 09 Dec 2026 11:22:08 GMT\n\n< Content-type: text/html\n\n< Content-Length: 464\n\n< Last-Modified: Wed, 09 Dec 2026 10:00:00 GMT\n\n< \n\n<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>우리 카페</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n    <h1>우리 카페</h1>\n    <p class=\"note\">오늘의 메뉴</p>\n    <ul>\n      <li>아메리카노</li>\n      <li>라떼</li>\n    </ul>\n    <p class=\"secret\">관리자 메모</p>\n    <button>주문 <span id=\"count\">0</span>잔</button>\n    <script src=\"main.js\"></script>\n  </body>\n</html>\n* Closing connection"
+  },
+  "curl_i": {
+   "cmd": "curl -I http://localhost:8000/",
+   "folder": "web-demo",
+   "out": "HTTP/1.0 200 OK\n\nServer: SimpleHTTP/0.6 Python/3.13.18\n\nDate: Wed, 09 Dec 2026 11:22:08 GMT\n\nContent-type: text/html\n\nContent-Length: 464\n\nLast-Modified: Wed, 09 Dec 2026 10:00:00 GMT"
+  },
+  "curl_404": {
+   "cmd": "curl -I http://localhost:8000/menu.html",
+   "folder": "web-demo",
+   "out": "HTTP/1.0 404 File not found\n\nServer: SimpleHTTP/0.6 Python/3.13.18\n\nDate: Wed, 09 Dec 2026 11:22:08 GMT\n\nConnection: close\n\nContent-Type: text/html;charset=utf-8\n\nContent-Length: 335"
+  },
+  "curl_304": {
+   "cmd": "curl -I -H \"If-Modified-Since: Wed, 09 Dec 2026 10:00:00 GMT\" http://localhost:8000/style.css",
+   "folder": "web-demo",
+   "out": "HTTP/1.0 304 Not Modified\n\nServer: SimpleHTTP/0.6 Python/3.13.18\n\nDate: Wed, 09 Dec 2026 11:22:08 GMT"
+  },
+  "curl_css": {
+   "cmd": "curl http://localhost:8000/style.css",
+   "folder": "web-demo",
+   "out": "body {\n  font-family: sans-serif;\n  margin: 24px;\n}\nh1 {\n  color: #2459c9;\n  font-size: 32px;\n}\n.secret {\n  display: none;\n}"
+  },
+  "dns": {
+   "cmd": "node -e 'require(\"dns\").lookup(\"github.com\", (e, a) => console.log(\"github.com →\", a))'",
+   "folder": "web-demo",
+   "out": "github.com → 140.82.112.3"
+  },
+  "dns_none": {
+   "cmd": "node -e 'require(\"dns\").lookup(\"my-cafe.invalid\", (e) => console.log(e.code))'",
+   "folder": "web-demo",
+   "out": "ENOTFOUND"
+  },
+  "ssr1": {
+   "cmd": "curl http://localhost:8001/",
+   "folder": "ssr-demo",
+   "out": "<h1>우리 카페</h1><p>지금 시각 11:22:12</p>"
+  },
+  "ssr2": {
+   "cmd": "curl http://localhost:8001/",
+   "folder": "ssr-demo",
+   "out": "<h1>우리 카페</h1><p>지금 시각 11:22:14</p>"
+  },
+  "spa_curl": {
+   "cmd": "curl http://localhost:5173/",
+   "folder": "my-cafe",
+   "out": "<!doctype html>\n<html lang=\"ko\">\n  <head>\n    <script type=\"module\">import { injectIntoGlobalHook } from \"/@react-refresh\";\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () => {};\nwindow.$RefreshSig$ = () => (type) => type;</script>\n\n    <script type=\"module\" src=\"/@vite/client\"></script>\n\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>우리 카페</title>\n  </head>\n  <body>\n    <div id=\"root\"></div>\n    <script type=\"module\" src=\"/src/main.tsx\"></script>\n  </body>\n</html>"
+  }
+ },
+ "log": {
+  "http_server": "warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.\nServing HTTP on 0.0.0.0 port 8000 (http://0.0.0.0:8000/) ...\n127.0.0.1 - - [09/Dec/2026 11:22:08] \"GET / HTTP/1.1\" 200 -\n127.0.0.1 - - [09/Dec/2026 11:22:08] \"HEAD / HTTP/1.1\" 200 -\n127.0.0.1 - - [09/Dec/2026 11:22:08] code 404, message File not found\n127.0.0.1 - - [09/Dec/2026 11:22:08] \"HEAD /menu.html HTTP/1.1\" 404 -\n127.0.0.1 - - [09/Dec/2026 11:22:08] \"HEAD /style.css HTTP/1.1\" 304 -\n127.0.0.1 - - [09/Dec/2026 11:22:08] \"GET /style.css HTTP/1.1\" 200 -\n\nKeyboard interrupt received, exiting.\n"
+ }
+}

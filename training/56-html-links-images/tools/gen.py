@@ -1,11 +1,11 @@
-"""Generates every slide of the HTML links and images deck (56) and slides/deck.json.
+"""Generates every slide of the HTML links and images deck (HTML과 CSS 3강) and slides/deck.json.
 
-Story: the profile page homework (54, 55) is only text. A link (a href) moves to another page, an image (img src alt)
+Story: the profile page homework (HTML과 CSS 1·2강) is only text. A link (a href) moves to another page, an image (img src alt)
 puts a picture in, and the same menu on every page (href to index.html, about.html, index.html#contact) ties the
 pages together. Part 1: why, the big picture (folder, Live Preview server, browser) and the smallest link.
-Part 2: the parts of a, addresses (whole address against a file name), the folder tree and ./, ../ (chapter 01),
+Part 2: the parts of a, addresses (whole address against a file name), the folder tree and ./, ../ (터미널과 Git 1강),
 target="_blank", mailto: and tel:. Part 3: img, alt, width and height, figure and figcaption. Part 4: id and #id,
-the same menu on two pages, index.html#contact, a table against 01 and 31. Part 5: wrong folder, 404, letter case,
+the same menu on two pages, index.html#contact, a table against 터미널과 Git 1강 and Docker와 데이터베이스 3강. Part 5: wrong folder, 404, letter case,
 a space in a file name, a path on my computer, a missing </a>. Part 6: the finished homework, the three pages linked,
 the cafe's three pages, the cafe's map and phone links. Then trouble, recap, cheat sheet.
 
@@ -288,12 +288,12 @@ def read_ex(rel):
 # cover
 # =====================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:{BG};font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#8FB4F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 56</p>',
+       '<p style="font-size:28px;font-weight:700;color:#8FB4F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · HTML과 CSS 3강</p>',
        f'<h1 id="cov-h1"{SLAM(1)} style="font-size:92px;font-weight:900;line-height:1.14;color:{BG}">링크와 이미지</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4;width:820px">눌러서 다른 페이지로 가고,<br>사진을 넣고, 메뉴로 페이지를 이어요</p>']
 cov.append(browser(1040, 250, 760, "final-index", tid="cov-br"))
 cov.append(shine(2, "cov-h1"))
-W("cover", cov, "54에서 뼈대를, 55에서 글자 태그를 배웠어요. 오늘은 프로필 페이지에 링크와 사진을 넣어요. 링크를 누르면 다른 페이지로 가고, 같은 페이지 안의 다른 자리로도 가요. 끝에는 홈, 소개, 연락처 메뉴로 두 페이지를 이어서 오늘 과제인 프로필 페이지를 완성해요. 오른쪽이 오늘 만들 페이지예요." + REAL, ("intro", "들어가기"))
+W("cover", cov, "1강에서 뼈대를, 2강에서 글자 태그를 배웠어요. 오늘은 프로필 페이지에 링크와 사진을 넣어요. 링크를 누르면 다른 페이지로 가고, 같은 페이지 안의 다른 자리로도 가요. 끝에는 홈, 소개, 연락처 메뉴로 두 페이지를 이어서 오늘 과제인 프로필 페이지를 완성해요. 오른쪽이 오늘 만들 페이지예요." + REAL, ("intro", "들어가기"))
 ORDER.append("toc")
 
 # =====================================================================
@@ -304,7 +304,7 @@ TX = 120
 items = [("profile/", 0, INK), ("index.html", 1, GRAY), ("about.html", 1, HREF), ("images/", 1, SRC), ("me.png", 2, SRC), ("blog/", 1, OR), ("first.html", 2, OR)]
 o.append(f'<div style="position:absolute;left:96px;top:220px;width:760px;height:560px;background:#FFFFFF;border:2px solid {LINE};border-radius:18px"></div>')
 o += tree(TX + 30, 250, items, 36, 70, attrs_fn=lambda i: (fade(1) if i in (2,) else fade(2) if i in (3, 4) else fade(3) if i in (5, 6) else ""))
-o.append(tag(TX + 30 + 48 + tw("index.html", 36) + 30, 250 + 70 * 1.5, "54, 55에서 만든 첫 페이지", GRAY, None, 26))
+o.append(tag(TX + 30 + 48 + tw("index.html", 36) + 30, 250 + 70 * 1.5, "1·2강에서 만든 첫 페이지", GRAY, None, 26))
 o.append(tag(TX + 30 + 48 + tw("about.html", 36) + 30, 250 + 70 * 2.5, "소개 페이지 (2파트)", HREF, 1, 26))
 o.append(tag(TX + 30 + 96 + tw("me.png", 36) + 30, 250 + 70 * 4.5, "얼굴 그림 (3파트)", SRC, 2, 26))
 o.append(tag(TX + 30 + 96 + tw("first.html", 36) + 30, 250 + 70 * 6.5, "../ 연습용 글 (2파트)", OR, 3, 26))
@@ -318,8 +318,8 @@ for i, (k_, v_) in enumerate(steps):
              + p(f"width:56px;height:56px;flex:none;border-radius:50%;background:{INK};color:#FFFFFF;font-size:30px;font-weight:900;line-height:56px;text-align:center", str(i + 1))
              + p(f"width:170px;flex:none;font-size:32px;font-weight:700;color:{INK}", e(k_)) + p(f"font-family:{MONO};font-size:28px;color:{SUB}", e(v_)) + '</div>')
 o.append(note(RX, 690, 860, "그림은 예제 폴더의 me.png를 받아 써도 되고, 내 사진이나 그림을 이름만 me.png로 바꿔 넣어도 돼요.", SUB, 26, fade(5)))
-o.append(caption("Live Preview는 54처럼 켜 두고, 주소는 127.0.0.1:3000/index.html이에요.", 956, 6))
-W("setup", o, "오늘은 54, 55에서 만든 profile 폴더에 이어서 만들어요. 소개 페이지 about.html, 그림을 담을 images 폴더와 그 안의 me.png, 그리고 ../를 연습할 blog 폴더와 first.html을 더해요. 모두 VS Code 왼쪽 탐색기의 새 파일, 새 폴더 버튼으로 만들어요. 그림 파일은 탐색기의 images 폴더 위로 끌어 놓으면 들어가요. 그림은 레포 56 폴더의 example/profile/images/me.png를 받아 써도 돼요. 이 그림은 실제 사람 사진이 아니라 덱을 위해 그린 얼굴이에요.")
+o.append(caption("Live Preview는 1강처럼 켜 두고, 주소는 127.0.0.1:3000/index.html이에요.", 956, 6))
+W("setup", o, "오늘은 1·2강에서 만든 profile 폴더에 이어서 만들어요. 소개 페이지 about.html, 그림을 담을 images 폴더와 그 안의 me.png, 그리고 ../를 연습할 blog 폴더와 first.html을 더해요. 모두 VS Code 왼쪽 탐색기의 새 파일, 새 폴더 버튼으로 만들어요. 그림 파일은 탐색기의 images 폴더 위로 끌어 놓으면 들어가요. 그림은 이 강의 README의 "시작하기 전에"에 있는 me.png를 받아 써도 돼요. 이 그림은 실제 사람 사진이 아니라 덱을 위해 그린 얼굴이에요.")
 
 # =====================================================================
 # Part 1: why
@@ -329,12 +329,12 @@ BW = 840
 BY = 220
 o.append(browser(96, BY, BW, "before", tid="why-b1"))
 o.append(browser(1920 - 96 - BW, BY, BW, "final-index", tid="why-b2", attrs=rise(2)))
-o.append(label(96, BY + bh(BW) + 22, "55까지: 주소는 글자뿐, 소개로 갈 길도, 사진도 없어요", GRAY, 28))
+o.append(label(96, BY + bh(BW) + 22, "2강까지: 주소는 글자뿐, 소개로 갈 길도, 사진도 없어요", GRAY, 28))
 o.append(label(1920 - 96 - BW, BY + bh(BW) + 22, "오늘 끝: 메뉴, 사진, 누르면 가는 링크", HREF, 28, fade(3)))
 _gx, _gy = page_xy(96, BY, BW, 4, 214)
 o.append(ring(1, _gx, _gy, 190 * BW / 720, 26 * BW / 720, RED, 5))
-o.append(caption("오늘 배울 a와 img 두 태그가 이 셋을 풀어요.", 956, 4))
-W("why", o, "55까지 만든 페이지는 글자만 있어요. 연락처에 GitHub 주소를 적어도 그냥 글자라서 눌러도 아무 데도 가지 않아요. 소개 페이지를 따로 만들어도 거기로 갈 방법이 없고, 사진을 넣을 방법도 없어요. 오늘은 a 태그로 링크를, img 태그로 사진을 넣어요. 왼쪽은 55까지의 모습, 오른쪽은 오늘 끝 모습이에요." + REAL, ("p1", "왜 필요한가"))
+o.append(caption("오늘 배울 a와 img 두 태그가 이 셋을 풀어요. 2강에서 쓴 다른 글은 화면에서 뺐어요.", 956, 4))
+W("why", o, "2강까지 만든 페이지는 글자만 있어요. 연락처에 GitHub 주소를 적어도 그냥 글자라서 눌러도 아무 데도 가지 않아요. 소개 페이지를 따로 만들어도 거기로 갈 방법이 없고, 사진을 넣을 방법도 없어요. 오늘은 a 태그로 링크를, img 태그로 사진을 넣어요. 왼쪽은 2강까지의 모습, 오른쪽은 오늘 끝 모습이에요. 2강에서 쓴 배우고 있는 것, 좋아하는 말, 저작권 줄은 화면을 줄이려고 두 쪽 모두 뺐어요. 내 파일에서는 지우지 않아요." + REAL, ("p1", "왜 필요한가"))
 
 # ---------- big picture ----------
 o = [sec("big")] + head("1 · 왜 필요한가", "링크를 누르면 브라우저가 서버에 새 파일을 달라고 해요", K[0])
@@ -355,9 +355,9 @@ o.append(arrowline(SX + 384, 510, BX2 - 24, 520, GR, 5, fade(3)))
 o.append(label(SX + 392, 540, "about.html 내용", GR, 26, fade(3)))
 o.append(cursor(1, *page_xy(BX2, 250, BWW, 40, 108)))
 o.append(cursor_off(2))
-o.append(note(BX2, 250 + bh(BWW) + 24, BWW, "이름 표시줄의 주소가 바뀌는 것이 새 파일을 받았다는 표시예요.", SUB, 26, fade(4)))
-o.append(caption("31의 nginx와 같은 일을 VS Code의 Live Preview가 해요.", 956, 4))
-W("big", o, "브라우저에서 링크를 누르면 브라우저가 서버에 그 파일을 달라고 해요. 서버는 내 컴퓨터의 profile 폴더에서 about.html을 찾아 내용을 돌려주고, 브라우저는 받은 내용으로 화면을 다시 그려요. 이때 주소창의 주소도 about.html로 바뀌어요. 31에서 nginx가 폴더 속 파일을 내준 것과 같은 일이에요. 오늘은 VS Code의 Live Preview가 127.0.0.1:3000에서 서버 노릇을 해요. 그래서 href에 적는 이름은 폴더 속 파일 이름과 맞아야 해요.")
+o.append(note(BX2, 250 + bh(BWW) + 24, BWW, "주소창의 주소가 바뀌는 것이 새 파일을 받았다는 표시예요.", SUB, 26, fade(4)))
+o.append(caption("Docker와 데이터베이스 3강의 nginx와 같은 일을 VS Code의 Live Preview가 해요.", 956, 4))
+W("big", o, "브라우저에서 링크를 누르면 브라우저가 서버에 그 파일을 달라고 해요. 서버는 내 컴퓨터의 profile 폴더에서 about.html을 찾아 내용을 돌려주고, 브라우저는 받은 내용으로 화면을 다시 그려요. 이때 주소창의 주소도 about.html로 바뀌어요. Docker와 데이터베이스 3강에서 nginx가 폴더 속 파일을 내준 것과 같은 일이에요. 오늘은 VS Code의 Live Preview가 127.0.0.1:3000에서 서버 노릇을 해요. 그래서 href에 적는 이름은 폴더 속 파일 이름과 맞아야 해요.")
 
 # ---------- minimal ----------
 o = [sec("min")] + head("1 · 왜 필요한가", "a 한 줄이면 눌러서 소개 페이지로 가요", K[0])
@@ -376,7 +376,7 @@ for i, (k_, v_) in enumerate([("저장", "Ctrl+S (Mac은 cmd+S)"), ("누르기",
              + p(f"width:48px;height:48px;flex:none;border-radius:50%;background:{HREF};color:#FFFFFF;font-size:26px;font-weight:900;line-height:48px;text-align:center", str(i + 1))
              + p(f"width:120px;flex:none;font-size:30px;font-weight:700;color:{INK}", k_) + p(f"font-size:28px;color:{SUB}", e(v_)) + '</div>')
 o.append(caption("파란 밑줄 글자를 누르면 주소가 about.html로 바뀌고 소개 페이지가 나와요.", 956, 4))
-W("min", o, "가장 짧은 링크예요. index.html의 body 안에 a 태그 한 줄을 더했어요. 저장하면 Live Preview 화면에 파란 밑줄 글자 '소개 보기'가 생겨요. 브라우저가 링크 글자를 파란색과 밑줄로 그려요. 누르면 주소가 127.0.0.1:3000/about.html로 바뀌고 소개 페이지가 나와요. 다음 파트에서 이 한 줄을 조각조각 읽어요. 줄 번호 9는 54의 뼈대에서 body가 시작하는 자리예요." + REAL)
+W("min", o, "가장 짧은 링크예요. index.html의 body 안에 a 태그 한 줄을 더했어요. 저장하면 Live Preview 화면에 파란 밑줄 글자 '소개 보기'가 생겨요. 브라우저가 링크 글자를 파란색과 밑줄로 그려요. 누르면 주소가 127.0.0.1:3000/about.html로 바뀌고 소개 페이지가 나와요. 다음 파트에서 이 한 줄을 조각조각 읽어요. 줄 번호 9는 1강의 뼈대에서 body가 시작하는 자리예요." + REAL)
 
 # =====================================================================
 # Part 2: links
@@ -412,9 +412,9 @@ for (a_, b_, t_, c_, up, od) in lab:
         o.append(svg(f'<line x1="{mx:.0f}" y1="{SY0 + SH + 10}" x2="{mx:.0f}" y2="{SY0 + SH + 70}" stroke="{c_ if c_ != INK else GRAY}" stroke-width="3"/><line x1="{a_:.0f}" y1="{SY0 + SH + 8}" x2="{b_:.0f}" y2="{SY0 + SH + 8}" stroke="{c_ if c_ != INK else GRAY}" stroke-width="5" stroke-linecap="round"/>', fade(od)))
         o.append(label(mx - 200, SY0 + SH + 80, t_, c_ if c_ != INK else INK, 30, fade(od), w=400, align="center"))
 o.append(p(f"position:absolute;left:96px;top:740px;width:1728px;font-size:32px;line-height:1.5;color:{INK}",
-           f'속성은 여는 태그 안에 {code_inline("이름=" + chr(34) + "값" + chr(34))} 모양으로 붙는 설정이에요. 54의 {code_inline("charset=" + chr(34) + "UTF-8" + chr(34))}, {code_inline("lang=" + chr(34) + "ko" + chr(34))}도 속성이었어요.', rise(6)))
+           f'속성은 여는 태그 안에 {code_inline("이름=" + chr(34) + "값" + chr(34))} 모양으로 붙는 설정이에요. 1강의 {code_inline("charset=" + chr(34) + "UTF-8" + chr(34))}, {code_inline("lang=" + chr(34) + "ko" + chr(34))}도 속성이었어요.', rise(6)))
 o.append(caption("a는 anchor(닻)의 첫 글자, href는 hypertext reference(가리키는 곳)예요.", 956, 7))
-W("a-parts", o, "링크 한 줄을 조각으로 나눠 봐요. a는 태그 이름이에요. 여는 태그 안의 href는 속성 이름이고, 따옴표 안의 about.html이 속성 값, 곧 누르면 갈 곳이에요. 여는 태그와 닫는 태그 사이의 '소개 보기'가 화면에 보이는 글자예요. 속성은 여는 태그 안에 이름, 등호, 큰따옴표 값 모양으로 붙는 설정이에요. 54에서 쓴 meta의 charset, html의 lang도 속성이었어요. 등호 양옆에 띄어쓰기는 넣지 않아요. a는 anchor, href는 hypertext reference의 줄임말이에요.")
+W("a-parts", o, "링크 한 줄을 조각으로 나눠 봐요. a는 태그 이름이에요. 여는 태그 안의 href는 속성 이름이고, 따옴표 안의 about.html이 속성 값, 곧 누르면 갈 곳이에요. 여는 태그와 닫는 태그 사이의 '소개 보기'가 화면에 보이는 글자예요. 속성은 여는 태그 안에 이름, 등호, 큰따옴표 값 모양으로 붙는 설정이에요. 1강에서 쓴 meta의 charset, html의 lang도 속성이었어요. 등호 양옆에 띄어쓰기는 넣지 않아요. a는 anchor, href는 hypertext reference의 줄임말이에요.")
 
 # ---------- whole address and file name ----------
 o = [sec("addr")] + head("2 · 링크 걸기", "주소 전체를 적으면 다른 사이트, 파일 이름만 적으면 같은 폴더예요", K[1])
@@ -432,7 +432,7 @@ o.append(label(820, AY, "about.html을 누르면", GRAY, 26, fade(1)))
 o.append(arrowline(760, AY + 72, 1000, AY + 72, HREF, 4, fade(1)))
 o.append(note(1030, AY + 40, 790, "마지막 / 뒤의 파일 이름만 about.html로 바뀌어요.", INK, 30, fade(1)))
 o.append(caption("내 페이지끼리는 파일 이름, 다른 사이트는 주소 전체를 적어요.", 956, 2))
-W("addr", o, "href에는 두 가지를 적을 수 있어요. https://로 시작하는 주소 전체는 절대 경로라고 해요. 어느 페이지에서 눌러도 같은 곳, 여기서는 GitHub으로 가요. 파일 이름만 적으면 상대 경로예요. 브라우저는 지금 주소에서 마지막 / 뒤의 파일 이름만 about.html로 바꿔서 서버에 달라고 해요. 그래서 내 페이지끼리는 파일 이름만 적어요. 나중에 폴더째 GitHub Pages 같은 곳에 올려도 링크가 그대로 맞아요. 01에서 배운 절대 경로와 상대 경로와 같은 생각이에요.")
+W("addr", o, "href에는 두 가지를 적을 수 있어요. https://로 시작하는 주소 전체는 절대 경로라고 해요. 어느 페이지에서 눌러도 같은 곳, 여기서는 GitHub으로 가요. 파일 이름만 적으면 상대 경로예요. 브라우저는 지금 주소에서 마지막 / 뒤의 파일 이름만 about.html로 바꿔서 서버에 달라고 해요. 그래서 내 페이지끼리는 파일 이름만 적어요. 나중에 폴더째 GitHub Pages 같은 곳에 올려도 링크가 그대로 맞아요. 터미널과 Git 1강에서 배운 절대 경로와 상대 경로와 같은 생각이에요.")
 
 # ---------- folder tree, ./ ----------
 o = [sec("rel")] + head("2 · 링크 걸기", "index.html에서 출발해 폴더 안으로 들어가요", K[1])
@@ -451,8 +451,8 @@ for i, (v_, c_, d_, od, tgt) in enumerate(rows):
     ty = T0Y + G * (tgt + 0.5)
     tx = T0X + items[tgt][1] * 48 + tw(items[tgt][0], 36) + 20
     o.append(arrowline(RX - 16, yy + 30, tx + 10, ty, c_, 4, WIPE(od), curve=((RX + tx) / 2, (yy + 30 + ty) / 2 - 20)))
-o.append(caption("폴더 이름 뒤에 /를 붙이고 파일 이름을 적어요. 01의 cd images와 같은 길이에요.", 956, 5))
-W("rel", o, "상대 경로는 지금 페이지가 있는 자리에서 출발해요. index.html은 profile 폴더 바로 안에 있으니, 같은 폴더의 about.html은 이름만 적어요. 앞에 ./를 붙여도 같아요. 점 하나는 01에서 배운 것처럼 지금 폴더라는 뜻이에요. 폴더 안의 파일은 폴더 이름, 슬래시, 파일 이름 순서로 적어요. images/me.png는 images 폴더에 들어가서 me.png를 찾으라는 뜻이에요. Windows 탐색기는 경로를 역슬래시로 보여 주지만, HTML 주소에는 늘 / 슬래시를 써요.")
+o.append(caption("폴더 이름 뒤에 /를 붙이고 파일 이름을 적어요. 터미널과 Git 1강의 cd images와 같은 길이에요.", 956, 5))
+W("rel", o, "상대 경로는 지금 페이지가 있는 자리에서 출발해요. index.html은 profile 폴더 바로 안에 있으니, 같은 폴더의 about.html은 이름만 적어요. 앞에 ./를 붙여도 같아요. 점 하나는 터미널과 Git 1강에서 배운 것처럼 지금 폴더라는 뜻이에요. 폴더 안의 파일은 폴더 이름, 슬래시, 파일 이름 순서로 적어요. images/me.png는 images 폴더에 들어가서 me.png를 찾으라는 뜻이에요. Windows 탐색기는 경로를 역슬래시로 보여 주지만, HTML 주소에는 늘 / 슬래시를 써요.")
 
 # ---------- ../ ----------
 o = [sec("dotdot")] + head("2 · 링크 걸기", "blog 안에서는 ../로 한 칸 올라가서 찾아요", K[1])
@@ -470,8 +470,8 @@ o.append(box(3, ex(760, 0, 25) + tw("<img src=", 25) - 4, ey(220, 2, 25) - 22, t
 o.append(browser(760, 520, 520, "final-first", tid="b-dd1", attrs=fade(4)))
 o.append(browser(1304, 520, 520, "final-first-home", tid="b-dd2", attrs=fade(5)))
 o.append(label(1300, 520 + bh(520) + 14, "홈으로를 누른 뒤", GRAY, 24, fade(5)))
-o.append(caption("../ 하나가 한 칸 위 폴더예요. 01의 cd ..과 같아요.", 956, 5))
-W("dotdot", o, "blog/first.html은 blog 폴더 안에 있어요. 여기서 about.html이라고만 적으면 blog 폴더 안에서 찾아서 없다고 나와요. 한 칸 위 profile 폴더로 올라가야 해요. 점 두 개와 슬래시, ../가 한 칸 위 폴더예요. 01의 cd ..과 같아요. 그래서 홈으로 가는 링크는 ../index.html, 그림은 ../images/me.png로 적어요. img의 src도 href와 같은 규칙으로 찾아요. 아래 왼쪽은 first.html 화면이고, 오른쪽은 홈으로를 누른 뒤 index.html로 돌아온 화면이에요." + REAL)
+o.append(caption("../ 하나가 한 칸 위 폴더예요. 터미널과 Git 1강의 cd ..과 같아요.", 956, 5))
+W("dotdot", o, "blog/first.html은 blog 폴더 안에 있어요. 여기서 about.html이라고만 적으면 blog 폴더 안에서 찾아서 없다고 나와요. 한 칸 위 profile 폴더로 올라가야 해요. 점 두 개와 슬래시, ../가 한 칸 위 폴더예요. 터미널과 Git 1강의 cd ..과 같아요. 그래서 홈으로 가는 링크는 ../index.html, 그림은 ../images/me.png로 적어요. img의 src도 href와 같은 규칙으로 찾아요. 아래 왼쪽은 first.html 화면이고, 오른쪽은 홈으로를 누른 뒤 index.html로 돌아온 화면이에요." + REAL)
 
 # ---------- target _blank ----------
 o = [sec("blank")] + head("2 · 링크 걸기", 'target="_blank"를 붙이면 새 탭에서 열려요', K[1])
@@ -539,9 +539,9 @@ o.append(label(96, 400, "src: 그릴 그림 파일. 경로는 href와 같은 규
 o.append(label(96, 460, "alt: 그림을 설명하는 글. 다음 장에서 봐요.", OR, 30, fade(2)))
 o.append(label(96, 520, "<span>" + e("/>: Prettier가 붙인 끝이에요. 없어도 같아요.") + "</span>", GRAY, 30, fade(3)))
 o.append(browser(1104, 400, 720, "img-nat", tid="b-img"))
-o.append(note(96, 640, 900, "a처럼 감싸는 글자가 없어서 닫는 태그 &lt;/img&gt;를 쓰지 않아요. 54의 meta, 55의 br, hr과 같은 빈 태그예요.", INK, 30, rise(4)))
+o.append(note(96, 640, 900, "a처럼 감싸는 글자가 없어서 닫는 태그 &lt;/img&gt;를 쓰지 않아요. 1강의 meta, 2강의 br, hr과 같은 빈 태그예요.", INK, 30, rise(4)))
 o.append(caption("width를 안 적으면 그림 파일의 원래 크기(400 × 400)로 그려요.", 956, 5))
-W("img", o, "img는 image의 줄임말이에요. src 속성에 적은 그림 파일을 그 자리에 그려요. src는 source, 곧 그림이 있는 곳이에요. 경로는 a의 href와 같은 규칙이라 index.html에서는 images/me.png예요. a처럼 사이에 감쌀 글자가 없어서 닫는 태그를 쓰지 않아요. 54의 meta, 55의 br, hr과 같은 빈 태그예요. 끝의 슬래시는 Prettier가 붙인 모양이고 없어도 같아요. 크기를 정하지 않으면 그림 파일의 원래 크기로 그려요. me.png는 가로세로 400픽셀이라 화면에 크게 나왔어요." + REAL, ("p3", "이미지 넣기"))
+W("img", o, "img는 image의 줄임말이에요. src 속성에 적은 그림 파일을 그 자리에 그려요. src는 source, 곧 그림이 있는 곳이에요. 경로는 a의 href와 같은 규칙이라 index.html에서는 images/me.png예요. a처럼 사이에 감쌀 글자가 없어서 닫는 태그를 쓰지 않아요. 1강의 meta, 2강의 br, hr과 같은 빈 태그예요. 끝의 슬래시는 Prettier가 붙인 모양이고 없어도 같아요. 크기를 정하지 않으면 그림 파일의 원래 크기로 그려요. me.png는 가로세로 400픽셀이라 화면에 크게 나왔어요." + REAL, ("p3", "이미지 넣기"))
 
 # ---------- alt ----------
 o = [sec("alt")] + head("3 · 이미지 넣기", "alt는 그림이 안 보일 때 그 자리를 채우는 글이에요", K[2])
@@ -558,7 +558,7 @@ o.append(note(96, 270 + bh(820, CRA) + 24, 820, "못 찾은 그림 자리에 alt
 o.append(note(1004, 270 + bh(820, CRA) + 24, 820, "작은 표시만 남아요. 오류는 나지 않아요.", INK, 28, fade(2)))
 o.append(note(96, 720, 1728, "화면 낭독기(페이지 글을 소리로 읽어 주는 프로그램)도 그림 자리에서 alt 글을 읽어요.", SUB, 28, fade(3)))
 o.append(caption("alt에는 그림에 무엇이 보이는지 짧게 적어요. 예: 김하늘 얼굴 그림, 카페라테 한 잔", 956, 4))
-W("alt", o, "alt는 alternative, 곧 대신하는 글이에요. 두 화면 모두 src를 일부러 틀리게 적어서 그림 파일을 못 찾게 했어요. 왼쪽처럼 alt가 있으면 깨진 그림 표시 옆에 그 글이 나와서 무엇이 있던 자리인지 알 수 있어요. 눈이 불편해 화면 낭독기로 페이지를 듣는 사람에게도 이 글을 읽어 줘요. 오른쪽처럼 alt를 빼도 오류는 나지 않아요. 그래서 빠뜨리기 쉬워요. 59에서 쓰는 W3C 검사기는 alt가 빠진 img를 알려 줘요. alt에는 '사진', '이미지' 같은 말보다 무엇이 보이는지를 적어요." + REAL)
+W("alt", o, "alt는 alternative, 곧 대신하는 글이에요. 두 화면 모두 src를 일부러 틀리게 적어서 그림 파일을 못 찾게 했어요. 왼쪽처럼 alt가 있으면 깨진 그림 표시 옆에 그 글이 나와서 무엇이 있던 자리인지 알 수 있어요. 눈이 불편해 화면 낭독기로 페이지를 듣는 사람에게도 이 글을 읽어 줘요. 오른쪽처럼 alt를 빼도 오류는 나지 않아요. 그래서 빠뜨리기 쉬워요. 6강에서 쓰는 W3C 검사기는 alt가 빠진 img를 알려 줘요. alt에는 '사진', '이미지' 같은 말보다 무엇이 보이는지를 적어요." + REAL)
 
 # ---------- width height ----------
 o = [sec("width")] + head("3 · 이미지 넣기", "width만 적으면 비율을 지켜 줄이고, 둘 다 적으면 찌그러질 수 있어요", K[2])
@@ -622,7 +622,7 @@ o.append(spot(3, 96, 490 + 96, 840, 50, pad=4, dim=0.5))
 o.append(spot(4, 984, 490 + 96, 840, 50, pad=4, dim=0.5))
 o.append(spot_off(5))
 o.append(caption("메뉴 줄은 두 파일에 똑같이 적어요. 어느 페이지에서 눌러도 같은 곳으로 가요.", 956, 5))
-W("menu", o, "여러 페이지를 잇는 메뉴는 링크 몇 개를 한 줄에 둔 거예요. 홈은 index.html, 소개는 about.html, 연락처는 index.html#contact로 가요. 이 p 한 줄을 index.html과 about.html 맨 위에 똑같이 복사해 둬요. 그러면 어느 페이지에서든 다른 페이지로 갈 수 있어요. 구분 글자 |는 화면에 보이는 그냥 글자예요. Prettier는 저장할 때 한 줄이 80칸을 넘지 않게 줄을 다시 묶어요. 줄바꿈 자리가 달라도 화면은 같아요. 57에서 이 메뉴를 목록 태그로, 59에서 nav 태그로 감싸요." + REAL)
+W("menu", o, "여러 페이지를 잇는 메뉴는 링크 몇 개를 한 줄에 둔 거예요. 홈은 index.html, 소개는 about.html, 연락처는 index.html#contact로 가요. 이 p 한 줄을 index.html과 about.html 맨 위에 똑같이 복사해 둬요. 그러면 어느 페이지에서든 다른 페이지로 갈 수 있어요. 구분 글자 |는 화면에 보이는 그냥 글자예요. Prettier는 저장할 때 한 줄이 80칸을 넘지 않게 줄을 다시 묶어요. 줄바꿈 자리가 달라도 화면은 같아요. 4강에서 이 메뉴를 목록 태그로, 6강에서 nav 태그로 감싸요." + REAL)
 
 # ---------- index.html#contact ----------
 o = [sec("combo")] + head("4 · 메뉴 만들기", "index.html#contact는 파일과 그 안의 자리를 한 번에 적어요", K[3])
@@ -640,8 +640,8 @@ o.append(caption("about.html에서 #contact만 적으면 about.html 안에서 �
 W("combo", o, "메뉴의 연락처 링크는 index.html#contact예요. 앞부분은 어느 파일, 샵 뒤는 그 파일의 어느 자리예요. about.html에서 이 링크를 누르면 index.html을 받아 와서 연락처 자리까지 내려가요. 만약 #contact만 적으면 브라우저는 지금 페이지인 about.html 안에서 contact를 찾아요. about.html에는 그런 id가 없으니 움직이지 않아요. 그래서 두 페이지에 같이 두는 메뉴에는 파일 이름을 앞에 붙여요." + REAL)
 
 # ---------- compare with 01, 31 ----------
-o = [sec("vs")] + head("4 · 메뉴 만들기", "경로는 01의 터미널, 31의 nginx와 같은 규칙이에요", K[3])
-hdr = ["하는 일", "01 터미널", "31 nginx", "56 HTML"]
+o = [sec("vs")] + head("4 · 메뉴 만들기", "경로는 터미널, nginx와 같은 규칙이에요", K[3])
+hdr = ["하는 일", "터미널과 Git 1강", "nginx (Docker와 데이터베이스 3강)", "HTML (오늘)"]
 rws = [["같은 폴더의 파일", code_inline("cat about.html"), code_inline("curl localhost/about.html"), code_inline('href="about.html"')],
        ["폴더 안으로", code_inline("cd images"), code_inline("/images/me.png"), code_inline('src="images/me.png"')],
        ["한 칸 위로", code_inline("cd .."), "(주소에서는 쓰지 않았어요)", code_inline('href="../index.html"')],
@@ -649,7 +649,7 @@ rws = [["같은 폴더의 파일", code_inline("cat about.html"), code_inline("c
        ["없는 파일", code_inline("No such file or directory"), code_inline("404 Not Found"), "File not found 페이지 (Live Preview)"]]
 o += rows_table(96, 230, [280, 480, 470, 498], hdr, rws, 26, 96, attrs_fn=lambda i: rise(1 + i // 2))
 o.append(caption("주소의 / 뒤는 서버 폴더 속 파일 이름이에요. 그래서 대소문자와 띄어쓰기까지 맞아야 해요.", 956, 4))
-W("vs", o, "오늘 배운 경로는 처음 보는 규칙이 아니에요. 01의 터미널에서 cd images로 폴더에 들어가고 cd ..으로 한 칸 올라간 것과 같아요. 31에서 curl로 nginx에 주소를 보낼 때도 주소의 슬래시 뒤가 폴더 속 파일 이름이었어요. 없는 파일을 달라고 하면 터미널은 No such file or directory, nginx는 404 Not Found를 돌려줬어요. Live Preview는 File not found 페이지를 보여 줘요. 다음 파트에서 볼 오류 대부분이 이 이름이 안 맞아서 생겨요.")
+W("vs", o, "오늘 배운 경로는 처음 보는 규칙이 아니에요. 터미널과 Git 1강에서 cd images로 폴더에 들어가고 cd ..으로 한 칸 올라간 것과 같아요. Docker와 데이터베이스 3강에서 curl로 nginx에 주소를 보낼 때도 주소의 슬래시 뒤가 폴더 속 파일 이름이었어요. 없는 파일을 달라고 하면 터미널은 No such file or directory, nginx는 404 Not Found를 돌려줬어요. Live Preview는 File not found 페이지를 보여 줘요. 다음 파트에서 볼 오류 대부분이 이 이름이 안 맞아서 생겨요.")
 
 # =====================================================================
 # Part 5: errors
@@ -735,15 +735,15 @@ o.append(label(96, 520, "<span>" + e("빨간 칸: 여기 있어야 할 </a>가 �
 o.append(browser(1040, 220, 784, "err-noclose", tid="b-nc", crop=(0, 270)))
 o.append(spot(2, 1040, 220 + 96 + 70, 784, 220, pad=6, dim=0.45))
 o.append(spot_off(3))
-o.append(note(96, 600, 900, "오류 메시지는 없어요. 브라우저가 닫히지 않은 a를 뒤까지 이어서 그려요.", INK, 28, fade(2)))
+o.append(note(96, 600, 900, "브라우저는 오류를 띄우지 않고 a를 뒤까지 이어서 그려요. 저장해도 줄이 정리되지 않으면 Prettier 메시지를 봐요(2강).", INK, 28, fade(2)))
 o.append(note(96, 710, 900, f'고치기: {code_inline("소개 보기</a></p>")}처럼 a를 먼저 닫고 p를 닫아요. 연 순서의 거꾸로 닫아요.', INK, 28, rise(3)))
 o.append(caption("파란 밑줄이 끝없이 이어지면 a를 닫았는지 봐요.", 956, 4))
-W("e-close", o, "a의 닫는 태그를 빼먹어도 오류 메시지는 나오지 않아요. 브라우저가 링크가 어디서 끝나는지 몰라서 아래 글과 제목까지 모두 링크로 그려요. 화면 전체가 파란 밑줄이 되면 a를 닫았는지 봐요. 태그는 연 순서의 거꾸로 닫아요. p 안에서 a를 열었으니 a를 먼저 닫고 p를 닫아요. 55에서 본 것처럼 HTML은 틀려도 멈추지 않고 어떻게든 그려서, 화면을 보고 찾아야 해요." + REAL)
+W("e-close", o, "a의 닫는 태그를 빼먹어도 브라우저는 오류를 띄우지 않아요. 링크가 어디서 끝나는지 몰라서 아래 글과 제목까지 모두 링크로 그려요. 대신 저장할 때 Prettier가 Unexpected closing tag "p"를 내고 정리를 멈춰요. 화면 전체가 파란 밑줄이 되면 a를 닫았는지 봐요. 태그는 연 순서의 거꾸로 닫아요. p 안에서 a를 열었으니 a를 먼저 닫고 p를 닫아요. 2강에서 본 것처럼 HTML은 틀려도 멈추지 않고 어떻게든 그려서, 화면을 보고 찾아야 해요." + REAL)
 
 # =====================================================================
 # Part 6: real situations
 # =====================================================================
-IDX = read_ex("profile/index.html")
+IDX = open(os.path.join(HERE, "deck-index.html")).read().rstrip("\n").split("\n")  # 덱에 찍은 짧은 index.html
 o = [sec("x-profile")] + head("6 · 실제 상황", "과제: 링크, 사진, 메뉴를 넣은 프로필 페이지", K[5])
 o.append(editor(96, 200, 1000, IDX[6:25], "index.html (body)", 21, tid="ed-prof", first=7, lh=1.5))
 o.append(browser(1124, 200, 700, "final-index", tid="b-prof"))
@@ -754,8 +754,8 @@ for k_, (s_, n_, t_, c_) in enumerate(marks):
     o.append(lspot(k_ + 1, 96, 200 + 52, 1000, EDH - 52, rowsY(s_) - 21 * 0.75, 21 * 1.5 * n_, ED_BG, c_))
     o.append(label(1124, 200 + bh(700) + 20 + k_ * 50, f"{s_ + 7}~{s_ + 6 + n_}번 줄: {t_}" if n_ > 1 else f"{s_ + 7}번 줄: {t_}", c_, 26, fade(k_ + 1)))
 o.append(lspot_off(5))
-o.append(caption("CSS 없이 태그만으로 만든 과제 모습이에요. 예제 파일은 56 폴더 example/profile에 있어요.", 956, 5))
-W("x-profile", o, "오늘 과제인 프로필 페이지의 body 전체예요. 맨 위 8~11번 줄은 두 페이지가 같이 쓰는 메뉴예요. 14~17번 줄은 figure로 묶은 얼굴 그림과 설명이에요. 19번 줄은 소개 페이지로, 21번 줄은 blog 폴더의 첫 글로 가는 링크예요. 22~24번 줄은 id가 붙은 연락처 제목, mailto 메일 링크, 새 탭에서 여는 GitHub 링크예요. CSS 없이 태그만 썼어요. 같은 파일이 레포 56 폴더의 example/profile에 있어요." + REAL, ("p6", "실제 상황"))
+o.append(caption("오늘 넣은 곳만 보여요. 2강 글까지 담은 완성 파일은 README 실습 끝의 example/profile에 있어요.", 956, 5))
+W("x-profile", o, "오늘 과제인 프로필 페이지의 body예요. 2강에서 쓴 배우고 있는 것, 좋아하는 말, 저작권 줄은 화면을 줄이려고 뺐으니 내 파일에서는 지우지 않아요. 맨 위 8~11번 줄은 두 페이지가 같이 쓰는 메뉴예요. 14~17번 줄은 figure로 묶은 얼굴 그림과 설명이에요. 19번 줄은 소개 페이지로, 21번 줄은 blog 폴더의 첫 글로 가는 링크예요. 22~24번 줄은 id가 붙은 연락처 제목, mailto 메일 링크, 새 탭에서 여는 GitHub 링크예요. CSS 없이 태그만 썼어요. 2강 글까지 모두 담은 완성 파일은 README 실습 끝의 example/profile에 있어요." + REAL, ("p6", "실제 상황"))
 
 # ---------- site map ----------
 o = [sec("x-map")] + head("6 · 실제 상황", "세 페이지가 링크로 이어진 모습을 지도로 그려 봐요", K[5])
@@ -788,8 +788,8 @@ cm = page_xy(96, 460, 552, 30, 17)
 o.append(cursor(2, *cm))
 o.append(cursor_off(3))
 o.append(note(1240, 220, 584, "가운데는 첫 화면의 메뉴를 눌러 넘어간 화면이에요. 그림 latte.png는 images 폴더에 있어요.", SUB, 26))
-o.append(caption("메뉴 줄 하나를 고치면 세 파일 모두 같이 고쳐요. 59까지는 손으로 복사해요.", 956, 4))
-W("x-cafe", o, "두 번째 예제는 54부터 쓰는 카페 하루 사이트예요. 홈, 메뉴, 오시는 길 세 페이지 맨 위에 같은 메뉴를 복사해 뒀어요. 첫 화면에서 메뉴를 누르면 menu.html로 넘어가요. 메뉴 페이지에는 figure로 카페라테 그림과 가격을 묶었어요. 메뉴 줄을 고칠 때는 세 파일을 모두 같이 고쳐야 해요. 파일마다 손으로 복사하는 불편은 나중에 웹 프레임워크를 배우면 풀려요. 예제는 레포 56 폴더의 example/cafe-site에 있어요." + REAL)
+o.append(caption("메뉴 줄 하나를 고치면 세 파일 모두 같이 고쳐요. 6강까지는 손으로 복사해요.", 956, 4))
+W("x-cafe", o, "두 번째 예제는 1강부터 쓰는 카페 하루 사이트예요. 홈, 메뉴, 오시는 길 세 페이지 맨 위에 같은 메뉴를 복사해 뒀어요. 첫 화면에서 메뉴를 누르면 menu.html로 넘어가요. 메뉴 페이지에는 figure로 카페라테 그림과 가격을 묶었어요. 메뉴 줄을 고칠 때는 세 파일을 모두 같이 고쳐야 해요. 파일마다 손으로 복사하는 불편은 나중에 웹 프레임워크를 배우면 풀려요. 예제는 README 실습 끝의 example/cafe-site에 있어요." + REAL)
 
 # ---------- cafe location links ----------
 LOC = read_ex("cafe-site/location.html")
@@ -814,10 +814,10 @@ rws = [["그림 자리에 깨진 표시", "src 경로나 이름이 틀렸어요"
        ["내 컴퓨터에선 되는데 올리면 깨져요", "대소문자가 달라요", "이름을 모두 소문자로"],
        ["blog 안 페이지에서만 깨져요", "../를 빠뜨렸어요", "../index.html, ../images/..."],
        ["아래 글이 모두 파란 밑줄", "&lt;/a&gt;가 없어요", "a를 닫고 p를 닫아요"],
-       ["#contact를 눌러도 안 움직여요", "id가 없거나 다른 파일에 있어요", "id 이름 확인, index.html#contact"],
+       ["#contact를 눌러도 안 움직여요", "페이지가 짧아 이미 다 보이거나, id가 없어요", "창 높이를 줄여 다시 눌러 보고, id를 확인해요"],
        ["그림이 찌그러져요", "width와 height를 둘 다 적었어요", "width만 적어요"]]
 o += rows_table(96, 200, [560, 560, 608], ["보이는 것", "까닭", "해 볼 것"], rws, 26, 92, attrs_fn=lambda i: STAGGER(1) if i == 0 else "")
-W("trouble", o, "오늘 나온 문제를 한곳에 모았어요. 그림이나 링크가 안 될 때는 거의 다 경로와 이름 문제예요. 먼저 F12 개발자 도구의 Console에서 브라우저가 찾은 주소를 보고, VS Code 탐색기의 폴더와 파일 이름을 한 글자씩 견줘 봐요.")
+W("trouble", o, "오늘 나온 문제를 한곳에 모았어요. 그림이나 링크가 안 될 때는 거의 다 경로와 이름 문제예요. 먼저 F12 개발자 도구의 Console에서 브라우저가 찾은 주소를 보고, VS Code 탐색기의 폴더와 파일 이름을 한 글자씩 견줘 봐요. #contact를 눌렀을 때 주소 끝에 #contact가 붙었다면 링크는 맞아요. 페이지가 창보다 짧으면 내려갈 곳이 없어서 화면이 그대로예요. 다른 페이지의 자리로 가려면 index.html#contact처럼 파일 이름을 앞에 붙여요.")
 
 o = [sec("recap")] + head("정리", "언제 무엇을 쓰나요", INK)
 rws = [["다른 페이지로 가기", code_inline('<a href="about.html">')], ["다른 사이트를 새 탭으로", code_inline('<a href="https://..." target="_blank">')],
@@ -825,8 +825,8 @@ rws = [["다른 페이지로 가기", code_inline('<a href="about.html">')], ["�
        ["그림과 설명 묶기", code_inline("<figure>") + " " + code_inline("<figcaption>")], ["같은 페이지의 자리로", code_inline('id="contact"') + " " + code_inline('href="#contact"')],
        ["여러 페이지 메뉴", "같은 링크 줄을 페이지마다 복사"]]
 o += rows_table(96, 200, [560, 1168], ["하고 싶은 일", "쓰는 것"], rws, 28, 84, attrs_fn=lambda i: rise(1) if i < 4 else rise(2))
-o.append(caption("다음 57에서는 메뉴와 할 줄 아는 것을 목록(ul, li)으로, 시간표를 표(table)로 정리해요.", 956, 3))
-W("recap", o, "오늘 배운 태그를 하고 싶은 일로 다시 묶었어요. 링크는 a와 href, 그림은 img와 src, alt, width예요. 경로는 01의 터미널과 같은 규칙이었어요. 다음 57에서는 오늘 만든 메뉴를 목록 태그로 묶고, 할 줄 아는 것과 시간표를 목록과 표로 정리해요.")
+o.append(caption("다음 4강에서는 메뉴와 할 줄 아는 것을 목록(ul, li)으로, 시간표를 표(table)로 정리해요.", 956, 3))
+W("recap", o, "오늘 배운 태그를 하고 싶은 일로 다시 묶었어요. 링크는 a와 href, 그림은 img와 src, alt, width예요. 경로는 터미널과 Git 1강의 터미널과 같은 규칙이었어요. 다음 4강에서는 오늘 만든 메뉴를 목록 태그로 묶고, 할 줄 아는 것과 시간표를 목록과 표로 정리해요.")
 
 o = [sec("cheatsheet")] + head("한 장 요약", "오늘 쓴 태그와 경로", INK)
 CH = [("링크", '<a href="about.html">소개 보기</a>', HREF), ("새 탭", '<a href="https://github.com/" target="_blank">GitHub</a>', HREF),

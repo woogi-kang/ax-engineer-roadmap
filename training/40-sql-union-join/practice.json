@@ -144,8 +144,8 @@
     "        38",
     "(12 rows)"
    ],
-   "page": 7,
-   "title": "UNION ALL은 두 SELECT의 결과를 위아래로 이어 붙여요",
+   "page": 8,
+   "title": "세 달을 이으면 UNION ALL은 겹친 번호까지 다 남겨요",
    "part": "1. 위아래로 쌓기 (UNION)"
   },
   {
@@ -179,8 +179,8 @@
     "        38",
     "(10 rows)"
    ],
-   "page": 7,
-   "title": "UNION ALL은 두 SELECT의 결과를 위아래로 이어 붙여요",
+   "page": 9,
+   "title": "UNION은 겹친 줄을 하나만 남겨요",
    "part": "1. 위아래로 쌓기 (UNION)"
   },
   {
@@ -404,9 +404,9 @@
     "        14 | 필라테스 중급      | 오세린",
     "(14 rows)"
    ],
-   "page": 17,
-   "title": "JOIN은 짝이 없는 줄을 결과에서 빼요",
-   "part": "2. 옆으로 붙이기 (JOIN)"
+   "page": 19,
+   "title": "LEFT JOIN은 왼쪽 표의 줄을 다 남기고, 짝이 없으면 NULL로 채워요",
+   "part": "3. 짝이 없어도 남기기"
   },
   {
    "id": "l-swap",
@@ -620,6 +620,28 @@
    "part": "5. 자주 나는 오류와 함정"
   },
   {
+   "id": "x-where-fix",
+   "chain": "x-where-fix",
+   "code": "SELECT c.course_name, i.name\nFROM courses c\nLEFT JOIN instructors i ON c.instructor_id = i.instructor_id\nWHERE i.name <> '박서연' OR i.name IS NULL AND c.sport_id = 1\nORDER BY c.course_id;",
+   "expect": [
+    "shop_demo=# SELECT c.course_name, i.name",
+    "shop_demo-# FROM courses c",
+    "shop_demo-# LEFT JOIN instructors i ON c.instructor_id = i.instructor_id",
+    "shop_demo-# WHERE (i.name <> '박서연' OR i.name IS NULL) AND c.sport_id = 1",
+    "shop_demo-# ORDER BY c.course_id;",
+    "   course_name    |  name",
+    "------------------+--------",
+    " 수영 초급 저녁반 | 이도윤",
+    " 수영 고급반      | 이도윤",
+    " 아쿠아로빅       |",
+    "(3 rows)"
+   ],
+   "page": 30,
+   "title": "직접 고치기 · 강사가 없는 수영 강좌까지 남기기",
+   "part": "5. 자주 나는 오류와 함정",
+   "diff": "고쳐 보는 칸이에요. 그대로 실행하면 다른 종목 강좌까지 12줄이 나와요. `WHERE`에 괄호를 넣어 수영 강좌 3줄만 남겨 보세요."
+  },
+  {
    "id": "e-roster",
    "chain": "psql",
    "code": "SELECT\n    e.member_id, m.name, c.course_name, e.enroll_month, e.status\nFROM enrollments e\nLEFT JOIN members m ON e.member_id = m.member_id\nLEFT JOIN courses c ON e.course_id = c.course_id\nWHERE e.course_id = 1 AND e.enroll_month = '2026-11'\nORDER BY m.name;",
@@ -642,9 +664,9 @@
     "        38 | 진우성 | 수영 초급 아침반 | 2026-11      | 취소",
     "(7 rows)"
    ],
-   "page": 30,
-   "title": "LEFT JOIN 뒤 WHERE에서 오른쪽 표 열을 비교하면 NULL 줄이 사라져요",
-   "part": "5. 자주 나는 오류와 함정"
+   "page": 31,
+   "title": "강좌 명단: 신청 표에 회원 이름과 강좌 이름을 붙여요",
+   "part": "6. 실제 상황 예제"
   },
   {
    "id": "e-never",

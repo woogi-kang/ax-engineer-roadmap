@@ -1,0 +1,14 @@
+$ uv run pytest -q
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________________ test_15000_gets_discount ___________________________
+
+    def test_15000_gets_discount():
+>       assert pay(15000) == 13500
+E       assert 14000 == 13500
+E        +  where 14000 = pay(15000)
+
+test_price.py:5: AssertionError
+=========================== short test summary info ============================
+FAILED test_price.py::test_15000_gets_discount - assert 14000 == 13500
+1 failed in 0.01s

@@ -5,7 +5,7 @@
     "at": "2026-12-15T05:00:00Z"
   },
   "lists": "js",
-  "title": "Next.js 12: useActionState로 결과와 오류 보여 주기",
+  "title": "폼 결과와 오류 표시 (useActionState)",
   "order": [
     "cover",
     "toc",

@@ -1,12 +1,12 @@
-# 71 · JS 6: 배열 다루기 2 (자르기, 정렬, 합치기, 풀어 쓰기)
+# 자바스크립트 6강 · 배열 메서드
 
-> 70에서는 배열에 값을 넣고, 돌고, `map`과 `filter`로 새 배열을 만들었어요. 이번에는 배열의 일부를 잘라 내고, 줄을 세우고, 조건에 맞는 칸을 찾고, 값 하나로 합치고, 점 세 개와 구조 분해로 배열을 풀어서 써요. 파이썬의 슬라이싱(13), `sorted`(22), `sum`(13), `copy`(20)와 나란히 놓고 봐요. 실습은 66에서 만든 `~/js-basics` 폴더의 `main.js`를 이어서 고쳐요.
+> 5강에서는 배열에 값을 넣고, 돌고, `map`과 `filter`로 새 배열을 만들었어요. 이번에는 배열의 일부를 잘라 내고, 줄을 세우고, 조건에 맞는 칸을 찾고, 값 하나로 합치고, 점 세 개와 구조 분해로 배열을 풀어서 써요. 파이썬의 슬라이싱(파이썬 프로그래밍 2강), `sorted`(파이썬 프로그래밍 11강), `sum`(파이썬 프로그래밍 2강), `copy`(파이썬 프로그래밍 9강)와 나란히 놓고 봐요. 실습은 1강에서 만든 `~/js-basics` 폴더의 `main.js`를 이어서 고쳐요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/71-js-arrays-2/js-arrays-2-slides.html) · [PDF 받기](https://axroadmap.com/decks/71-js-arrays-2/js-arrays-2-slides.pdf) | [70 · JS 5: 배열과 객체로 값 묶어 쓰기](../70-js-arrays-objects) | [72 · JS 7: JSON으로 데이터 저장하고 주고받기](../72-js-json) |
+| [브라우저로 열기](https://axroadmap.com/decks/71-js-arrays-2/js-arrays-2-slides.html) · [PDF 받기](https://axroadmap.com/decks/71-js-arrays-2/js-arrays-2-slides.pdf) | [자바스크립트 5강 · 배열과 객체](../70-js-arrays-objects) | [자바스크립트 7강 · JSON 다루기](../72-js-json) |
 
 <!-- /curriculum:top -->
 
@@ -22,9 +22,9 @@
 
 ## 시작하기 전에
 
-- 66의 `~/js-basics` 폴더와 Node.js를 그대로 써요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 터미널을 연 뒤, `main.js`를 고쳐 저장하고 `node main.js`를 쳐요.
-- 70의 배열(`push`, `for...of`, `map`, `filter`)과 객체, 객체가 담긴 배열(장바구니)을 알고 있어야 해요. 69의 화살표 함수와 함수를 값으로 넘기기도 이어서 써요.
-- 파이썬 비교는 13(슬라이싱, `sum`), 20(`copy`), 22(`sorted`, `key`)를 다시 봐요.
+- 1강의 `~/js-basics` 폴더와 Node.js를 그대로 써요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 터미널을 연 뒤, `main.js`를 고쳐 저장하고 `node main.js`를 쳐요.
+- 5강의 배열(`push`, `for...of`, `map`, `filter`)과 객체, 객체가 담긴 배열(장바구니)을 알고 있어야 해요. 4강의 화살표 함수와 함수를 값으로 넘기기도 이어서 써요.
+- 파이썬 비교는 파이썬 프로그래밍 2강(슬라이싱, `sum`), 9강(`copy`), 11강(`sorted`, `key`)을 다시 봐요.
 
 ## 구성
 
@@ -52,9 +52,9 @@ splice(1, 2)   라떼, 모카를 뺌    원본이 바뀜 (1번부터 2개)
 - `sort()`는 숫자도 글자로 보고 첫 글자부터 비교해서 `[ 10000, 4500, 5000, 900 ]`처럼 나와요. 숫자 오름차순은 `sort((a, b) => a - b)`예요.
 - `sort`와 `splice`는 원본을 바꿔요. 원본을 지키려면 `[...xs].sort(...)`처럼 복사해서 써요.
 - `find`는 조건에 맞는 첫 칸 하나를 돌려주고, 없으면 `undefined`예요. `filter`는 맞는 칸을 모두 담은 배열이에요.
-- `reduce((합계, 칸) => 새 합계, 처음 값)`은 칸을 하나씩 더해 값 하나로 합쳐요. 빈 배열에서는 처음 값이 꼭 있어야 해요.
+- `reduce((합계, 칸) => 새 합계, 처음 값)`은 칸을 하나씩 더해 값 하나로 합쳐요. 배열이 비어 있거나 칸이 객체면 처음 값이 꼭 있어야 해요.
 - `const b = a`는 복사가 아니라 이름 하나를 더 붙이는 거예요. 복사는 `const b = [...a]`예요.
-- 구조 분해는 `const [a, b] = xs;`(순서로)와 `const { name, price } = m;`(키 이름으로)예요.
+- 구조 분해는 `const [a, b] = xs;`(순서로)와 `const { name, price } = m;`(키 이름으로)예요. 파이썬은 칸 수와 이름 수가 같아야 하지만, JS는 달라도 멈추지 않고 남는 이름에 `undefined`를 담아요.
 
 | 하는 일 | JS | 파이썬 |
 | --- | --- | --- |
@@ -162,9 +162,10 @@ console.log(first, second);
 | 메시지나 증상 | 원인 | 해결 |
 | --- | --- | --- |
 | `[ 10000, 4500, 5000, 900 ]` | `sort()`가 숫자를 글자로 비교했어요 | `sort((a, b) => a - b)` |
-| `sort` 결과가 그대로예요 | 중괄호를 열고 `return`을 빼먹었어요 | 한 줄로 쓰거나 `return a - b;` |
+| `sort` 결과가 그대로예요 | 중괄호를 열고 `return`을 빼먹었거나, `a > b`처럼 `true`나 `false`를 돌려줬어요 | `(a, b) => a - b`처럼 빼서 숫자를 돌려줘요 |
 | 원본 배열이 바뀌었어요 | `sort`, `splice`는 원본을 바꿔요 | `[...xs].sort(...)`로 복사해서 써요 |
 | `TypeError: Reduce of empty array with no initial value` | 빈 배열에 처음 값 없이 `reduce`를 썼어요 | `reduce(..., 0)` |
+| 합계가 `[object Object]50005500`처럼 나와요 | 객체 배열에 처음 값 없이 `reduce`를 써서 첫 객체에 글자로 이어 붙였어요 | `reduce(..., 0)` |
 | `TypeError: Cannot read properties of undefined (reading 'price')` | `find`가 못 찾아서 `undefined`예요 | `if (hit) { ... }`로 먼저 물어요 |
 | `Math.max(prices)`가 `NaN` | 배열을 통째로 넘겼어요 | `Math.max(...prices)` |
 | `a`도 같이 바뀌었어요 | `const b = a`는 같은 배열에 이름을 하나 더 붙인 거예요 | `const b = [...a]` |
@@ -204,6 +205,6 @@ node ../tools/export.js slides js-arrays-2-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 70 · JS 5: 배열과 객체로 값 묶어 쓰기](../70-js-arrays-objects) · [커리큘럼](../README.md) · [다음: 72 · JS 7: JSON으로 데이터 저장하고 주고받기 →](../72-js-json)
+[← 이전: 자바스크립트 5강 · 배열과 객체](../70-js-arrays-objects) · [커리큘럼](../README.md) · [다음: 자바스크립트 7강 · JSON 다루기 →](../72-js-json)
 
 <!-- /curriculum:nav -->

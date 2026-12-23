@@ -23,16 +23,7 @@
 .chapter-reading .slides a[aria-current] { background: var(--ac-s); color: var(--ac); font-weight: var(--fw-semibold); }
 .chapter-reading .slides a span { flex: none; min-width: 2.6em; font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--mute); }
 
-/* 수업 영역 탭: 슬라이드 아래에 붙어 영역을 전환해요. */
-.chapter-reading .lesson-links { position: sticky; top: var(--top-h); z-index: 5; margin: var(--sp-4) 0 0; background: var(--bg); gap: var(--sp-4); align-items: center; }
-.chapter-reading .lesson-tab { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: var(--sp-3) 2px; font-size: var(--fs-ui); font-weight: var(--fw-semibold); color: var(--sub); border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
-.chapter-reading .lesson-tab:hover { color: var(--ink); }
-.chapter-reading .lesson-tab:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; border-radius: var(--r-s); }
-.chapter-reading .lesson-tab[aria-selected="true"] { color: var(--ac); border-color: var(--ac); }
-.chapter-reading .lesson-tab-n { font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--mute); background: var(--hover); padding: 1px 6px; border-radius: var(--r-full); font-variant-numeric: tabular-nums; }
-.chapter-reading .lesson-tab[aria-selected="true"] .lesson-tab-n { background: var(--ac-s); color: var(--ac); }
-.chapter-reading .lesson-tab-all { margin-left: auto; font-size: var(--fs-xs); color: var(--mute); }
-.chapter-reading .lesson-tab-all[aria-pressed="true"] { color: var(--ac); }
+/* 수업 영역 탭 모양은 chapter-tabs.css에 있어요. */
 .chapter-reading [role="tabpanel"][hidden] { display: none; }
 
 /* 교안 본문 */
@@ -61,7 +52,7 @@
 .lesson-files summary { font-size: var(--fs-ui); }
 
 /* 발표자 노트: 접어 둔 절 하나 */
-.chapter-reading .notes { border-top: 1px solid var(--line); padding-top: var(--sp-2); }
+.chapter-reading .notes { margin-top: var(--sp-6); background: var(--card); border: 1px solid var(--line); border-radius: var(--r-l); padding: var(--sp-1) var(--sp-5); box-shadow: var(--shadow-xs); }
 .chapter-reading .notes summary { font-size: var(--fs-body); }
 .chapter-reading .notes li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: var(--sp-2); align-items: baseline; padding-block: var(--sp-2); }
 .chapter-reading .notes li + li { border-top: 1px solid var(--line); }
@@ -72,7 +63,6 @@
 .chapter-reading .lesson-related h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-h2); }
 
 @media (width <= 680px) {
-  .chapter-reading .lesson-links { gap: var(--sp-5); }
   .chapter-reading .deck-actions { gap: 0 var(--sp-4); }
   .chapter-reading .slide-index { flex-basis: 100%; }
   .lesson .copy:not(.copy-tx) { width: 44px; height: 44px; }

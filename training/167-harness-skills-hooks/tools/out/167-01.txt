@@ -1,0 +1,5 @@
+$ echo '{"tool_name": "Bash", "tool_input": {"command": "rm -rf build"}}' | uv run .claude/hooks/block_rm.py; echo $?
+막음: 'rm -rf build'에 rm -rf가 있어요. 지울 파일을 하나씩 사람에게 확인받아요.
+2
+$ echo '{"tool_name": "Bash", "tool_input": {"command": "uv run main.py"}}' | uv run .claude/hooks/block_rm.py; echo $?
+0

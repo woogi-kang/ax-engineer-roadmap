@@ -4,7 +4,7 @@ tools/run_nb.py runs them with the hello-uv kernel and writes tools/outputs.json
 ORDERS = 'orders = [("coffee", 4500, 2), ("latte", 5000, 1), ("cake", 6500, 3)]'
 
 PARTS = {
-    # 들어가기: 12에서 배운 것만으로 주문 세 건을 찍어 봐요.
+    # 들어가기: 1강에서 배운 것만으로 주문 세 건을 찍어 봐요.
     "intro": [
         ("why", 'print("coffee", 4500, 2, 4500 * 2)\nprint("latte", 5000, 1, 5000 * 1)\nprint("cake", 6500, 3, 6500 * 3)\nprint("합계", 4500 * 2 + 5000 * 1 + 6500 * 3)'),
     ],
@@ -53,7 +53,19 @@ PARTS = {
     ],
     "examples": [
         ("ex-line", ORDERS + '\nmenu, price, qty = orders[0]\nprint(f"{\'menu\':<10}{\'price\':>8}{\'qty\':>5}{\'amount\':>10}")\nprint(f"{\'메뉴명\':<10}{\'단가\':>8}{\'수량\':>5}{\'금액\':>10}")\nprint(f"{\'메뉴명\':<7}{\'단가\':>6}{\'수량\':>3}{\'금액\':>8}")\nprint(f"{menu:<10}{price:>8,}{qty:>5}{price * qty:>10,}")'),
-        ("ex-receipt", 'print("=" * 33)\nprint(f"{\'우리 카페\':^31}")\nprint("=" * 33)\nprint(f"{\'메뉴명\':<7}{\'단가\':>6}{\'수량\':>3}{\'금액\':>8}")\nprint("-" * 33)\ntotal = 0\nfor menu, price, qty in orders:\n    print(f"{menu:<10}{price:>8,}{qty:>5}{price * qty:>10,}")\n    total += price * qty\nprint("-" * 33)\nprint(f"{\'합계\':<6}{total:>25,}")\nprint("=" * 33)'),
+        ("ex-receipt", 'print("=" * 33)\nprint(f"{\'우리 카페\':^29}")\nprint("=" * 33)\nprint(f"{\'메뉴명\':<7}{\'단가\':>6}{\'수량\':>3}{\'금액\':>8}")\nprint("-" * 33)\ntotal = 0\nfor menu, price, qty in orders:\n    print(f"{menu:<10}{price:>8,}{qty:>5}{price * qty:>10,}")\n    total += price * qty\nprint("-" * 33)\nprint(f"{\'합계\':<6}{total:>25,}")\nprint("=" * 33)'),
         ("ex-memo", 'memo = "latte,cake,latte,coffee,latte"\nitems = memo.split(",")\nitems.remove("coffee")\nitems.append("tea")\nprint(f"주문 {len(items)}건, latte {items.count(\'latte\')}잔")\nitems.sort()\nprint(" / ".join(items))'),
+    ],
+    # 아래 세 묶음은 슬라이드에 없고 실습 칸에만 있어요.
+    "none": [
+        ("none", 'a = [3, 1, 2]\nb = a.sort()\nprint(a)\nprint(b)'),
+    ],
+    # 고쳐 보는 칸: 첫 셀이 처음 코드, 둘째 셀이 고친 답. practice.json의 expect는 고친 답의 출력이에요.
+    "backup": [
+        ("backup", 'cart = ["coffee", "latte"]\nbackup = cart\ncart.clear()\nprint("백업:", backup)'),
+        ("backup-fixed", 'cart = ["coffee", "latte"]\nbackup = cart.copy()\ncart.clear()\nprint("백업:", backup)'),
+    ],
+    "unpack": [
+        ("unpack-err", 'menu, price = ("coffee", 4500, 2)'),
     ],
 }

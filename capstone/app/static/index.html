@@ -143,7 +143,7 @@
             <select id="biz-select">
               <option value="211-88-12345">211-88-12345 — (주)한빛시스템즈 (계속사업자)</option>
               <option value="120-81-98765">120-81-98765 — (주)세움데이터 (휴업자)</option>
-              <option value="314-86-54321">314-86-54321 — (주)구일엔지니어링 (폐업자)</option>
+              <option value="314-86-54320">314-86-54320 — (주)구일엔지니어링 (폐업자)</option>
             </select>
           </div>
           <div style="flex:1">
@@ -265,8 +265,8 @@
           <div><strong>요약:</strong> ${escapeHtml(data.summary)}</div>
           <div style="margin-top:6px;">
             <span class="badge latest">최신본 전용</span>
-            <span class="badge">구버전 제외: ${Number(gov.excluded_superseded_chunks || 0)}건</span>
-            <span class="badge">ACL 차단: ${Number(gov.excluded_acl_chunks || 0)}건</span>
+            <span class="badge">구버전 제외: 조항 ${Number(gov.excluded_superseded_chunks || 0)}건</span>
+            <span class="badge">ACL 차단: 조항 ${Number(gov.excluded_acl_chunks || 0)}건</span>
             <span class="badge">공공 API: ${escapeHtml(gov.public_api_mode)}</span>
           </div>
         </div>
@@ -317,6 +317,7 @@
       if (!res.ok) {
         const err = await res.json();
         alert(err.detail || "승인 처리에 실패했습니다.");
+        await loadReports();
         return;
       }
       await Promise.all([loadReports(), loadAudit()]);
@@ -347,10 +348,10 @@
               <a class="dl" href="/api/reports/${safeId}/download?role=${encodeURIComponent(currentRole)}">⬇ HWPX 다운로드</a>
             </div>
             <div class="muted" style="margin-top:4px;">작성 역할: ${escapeHtml(r.reviewer_role)} · 승인자: ${escapeHtml(r.approved_by || "승인 대기")}</div>
-            <div style="margin-top:6px;">
+            ${r.status === "DRAFT" ? `<div style="margin-top:6px;">
               <button class="secondary" onclick="decideReport(${safeId}, 'APPROVED')">승인 (legal/exec)</button>
               <button class="secondary" onclick="decideReport(${safeId}, 'REJECTED')">반려 (legal/exec)</button>
-            </div>
+            </div>` : ""}
           </div>
         `;
       }).join("") || "<div class='muted'>아직 생성된 보고서가 없습니다. 위에서 'HWPX 검토 보고서 초안 생성'을 눌러보세요.</div>";

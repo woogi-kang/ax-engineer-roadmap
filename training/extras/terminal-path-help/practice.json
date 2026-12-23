@@ -1,0 +1,248 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "extras/terminal-path-help/README.md 준비 칸의 폴더에서 실제로 실행한 출력 (git 2.54.0, uv 0.14.0)",
+ "cells": [
+  {
+   "id": "sync-1",
+   "page": 8,
+   "title": "위로는 cd .., 뒤로는 cd -",
+   "part": "1. 탐색기와 터미널 맞춰 보기",
+   "steps": [
+    {
+     "cmd": "pwd",
+     "out": [
+      "/home/kim/practice/hello-uv"
+     ],
+     "cwd": "~/practice/hello-uv"
+    },
+    {
+     "cmd": "cd ..",
+     "out": [],
+     "cwd": "~/practice/hello-uv"
+    },
+    {
+     "cmd": "pwd",
+     "out": [
+      "/home/kim/practice"
+     ],
+     "cwd": "~/practice",
+     "note": "한 칸 위로 올라왔어요."
+    },
+    {
+     "cmd": "cd -",
+     "out": [
+      "/home/kim/practice/hello-uv"
+     ],
+     "cwd": "~/practice",
+     "note": "바로 전 폴더로 돌아가면서 간 곳을 알려 줘요."
+    },
+    {
+     "cmd": "cd -",
+     "out": [
+      "/home/kim/practice"
+     ],
+     "cwd": "~/practice/hello-uv",
+     "note": "한 번 더 치면 두 폴더를 오가요."
+    },
+    {
+     "cmd": "cd ~",
+     "out": [],
+     "cwd": "~/practice"
+    },
+    {
+     "cmd": "pwd",
+     "out": [
+      "/home/kim"
+     ],
+     "cwd": "~"
+    }
+   ]
+  },
+  {
+   "id": "cwd-1",
+   "page": 14,
+   "title": "같은 명령을 다른 폴더에서 쳐요",
+   "part": "2. 위치가 맞아야 명령이 동작해요",
+   "steps": [
+    {
+     "cmd": "uv run main.py",
+     "out": [
+      "error: Failed to spawn: main.py",
+      "  cause: No such file or directory (os error 2)"
+     ],
+     "cwd": "~/practice",
+     "note": "practice에는 main.py가 없어요."
+    },
+    {
+     "cmd": "git status",
+     "out": [
+      "fatal: not a git repository (or any of the parent directories): .git"
+     ],
+     "cwd": "~/practice",
+     "note": "practice에는 .git도 없어요."
+    },
+    {
+     "cmd": "ls",
+     "out": [
+      "hello-uv  team-intro"
+     ],
+     "cwd": "~/practice"
+    },
+    {
+     "cmd": "cd hello-uv",
+     "out": [],
+     "cwd": "~/practice"
+    },
+    {
+     "cmd": "ls",
+     "out": [
+      "README.md  main.py  pyproject.toml  uv.lock"
+     ],
+     "cwd": "~/practice/hello-uv"
+    },
+    {
+     "cmd": "uv run main.py",
+     "out": [
+      "Hello from hello-uv!"
+     ],
+     "cwd": "~/practice/hello-uv"
+    },
+    {
+     "cmd": "cd ../team-intro",
+     "out": [],
+     "cwd": "~/practice/hello-uv"
+    },
+    {
+     "cmd": "git status",
+     "out": [
+      "On branch main",
+      "Your branch is up to date with 'origin/main'.",
+      "",
+      "nothing to commit, working tree clean"
+     ],
+     "cwd": "~/practice/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "names-1",
+   "page": 24,
+   "title": "버전 옵션과 관례로 붙인 이름을 확인해요",
+   "part": "3. 이름에 담긴 관례",
+   "steps": [
+    {
+     "cmd": "git -v",
+     "out": [
+      "git version 2.54.0 (Apple Git-157)"
+     ],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "git --version",
+     "out": [
+      "git version 2.54.0 (Apple Git-157)"
+     ],
+     "cwd": "~/practice/team-intro",
+     "note": "git은 짧은 이름과 긴 이름의 결과가 같아요."
+    },
+    {
+     "cmd": "uv -V",
+     "out": [
+      "uv 0.14.0 (5fa93ac02 2026-12-17 aarch64-apple-darwin)"
+     ],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "uv --version",
+     "out": [
+      "uv 0.14.0 (5fa93ac02 2026-12-17 aarch64-apple-darwin)"
+     ],
+     "cwd": "~/practice/team-intro",
+     "note": "uv의 짧은 이름은 대문자 V예요."
+    },
+    {
+     "cmd": "git remote -v",
+     "out": [
+      "origin\thttps://github.com/kim/team-intro.git (fetch)",
+      "origin\thttps://github.com/kim/team-intro.git (push)"
+     ],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "git branch",
+     "out": [
+      "* main"
+     ],
+     "cwd": "~/practice/team-intro"
+    }
+   ]
+  },
+  {
+   "id": "help-1",
+   "page": 34,
+   "title": "오타 힌트를 읽고 도움말로 사용법을 찾아요",
+   "part": "4. 도움말로 스스로 찾기",
+   "steps": [
+    {
+     "cmd": "git stauts",
+     "out": [
+      "git: 'stauts' is not a git command. See 'git --help'.",
+      "",
+      "The most similar command is",
+      "\tstatus"
+     ],
+     "cwd": "~/practice/team-intro",
+     "note": "맨 아래 줄이 비슷한 이름을 알려 줘요."
+    },
+    {
+     "cmd": "git status",
+     "out": [
+      "On branch main",
+      "Your branch is up to date with 'origin/main'.",
+      "",
+      "nothing to commit, working tree clean"
+     ],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "cd ../hello-uv",
+     "out": [],
+     "cwd": "~/practice/team-intro"
+    },
+    {
+     "cmd": "uv ad fastapi",
+     "out": [
+      "error: unrecognized subcommand 'ad'",
+      "",
+      "  tip: some similar subcommands exist: 'audit', 'add'",
+      "",
+      "Usage: uv [OPTIONS] <COMMAND>",
+      "",
+      "For more information, try '--help'."
+     ],
+     "cwd": "~/practice/hello-uv"
+    },
+    {
+     "cmd": "uv tree -h",
+     "out": [
+      "Display the project's dependency tree",
+      "",
+      "Usage: uv tree [OPTIONS]"
+     ],
+     "cwd": "~/practice/hello-uv",
+     "note": "뒤에 옵션 목록이 길게 나와요. 여기에는 앞의 세 줄만 옮겼어요."
+    },
+    {
+     "cmd": "uv tree",
+     "out": [
+      "Resolved 1 package in 12ms",
+      "hello-uv v0.1.0"
+     ],
+     "cwd": "~/practice/hello-uv",
+     "note": "[OPTIONS]는 빼도 되는 자리라 그냥 쳤어요."
+    }
+   ]
+  }
+ ]
+}

@@ -297,7 +297,7 @@ STATES = {
     "window": {"app/menu/page.tsx": PAGE, "components/MenuCard.tsx": server_card(),
                "components/QtyButton.tsx": QTY.replace("  const [qty, setQty] = useState(0);\n", '  const saved = window.localStorage.getItem("qty");\n  const [qty, setQty] = useState(Number(saved ?? 0));\n')},
     "windowfix": {"app/menu/page.tsx": PAGE, "components/MenuCard.tsx": server_card(),
-               "components/QtyButton.tsx": QTY.replace('import { useState } from "react";', 'import { useEffect, useState } from "react";').replace("  function minus() {", '  useEffect(() => {\n    const saved = window.localStorage.getItem("qty");\n    setQty(Number(saved ?? 0));\n  }, []);\n\n  function minus() {')},
+               "components/QtyButton.tsx": QTY.replace('import { useState } from "react";', 'import { useEffect, useState } from "react";').replace("  function minus() {", '  useEffect(() => {\n    const saved = window.localStorage.getItem("qty");\n    setQty(Number(saved ?? 0));\n  }, []);\n\n  function save(next: number) {\n    setQty(next);\n    window.localStorage.setItem("qty", String(next));\n  }\n\n  function minus() {').replace("      setQty(qty - 1);", "      save(qty - 1);").replace("onClick={() => setQty(qty + 1)}", "onClick={() => save(qty + 1)}")},
     # 97's error.tsx without "use client"
     "errnouse": {"app/menu/page.tsx": PAGE, "components/MenuCard.tsx": server_card(), "components/QtyButton.tsx": QTY,
                  "app/menu/error.tsx": BASE["app/menu/error.tsx"].replace('"use client";\n\n', '')},

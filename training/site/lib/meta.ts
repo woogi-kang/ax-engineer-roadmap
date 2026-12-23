@@ -11,6 +11,8 @@ export const TRACKS = {
   "Next.js": "nextjs",
   Supabase: "supabase",
   Firebase: "firebase",
+  FastAPI: "fastapi",
+  AI: "ai",
 } as const;
 export type TrackName = keyof typeof TRACKS;
 export type TrackKey = (typeof TRACKS)[TrackName];

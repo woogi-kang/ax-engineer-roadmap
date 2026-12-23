@@ -5,7 +5,7 @@
     "at": "2026-12-15T09:00:00Z"
   },
   "lists": "js",
-  "title": "Next.js 15: URL에 상태 두기, 검색과 searchParams",
+  "title": "URL로 검색 상태 관리하기",
   "order": [
     "cover",
     "toc",

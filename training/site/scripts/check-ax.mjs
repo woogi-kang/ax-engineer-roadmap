@@ -71,8 +71,12 @@ for (const page of pages) {
   if (lesson) {
     if (!/<figure\b[^>]*class="ax-graphic"/.test(body)) errors.add(page + " 도해 누락");
     const quiz = body.match(/<section\b[^>]*aria-labelledby="check"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
-    if (!quiz.includes(lesson.quiz.question) || (quiz.match(/<button\b/g) ?? []).length !== lesson.quiz.options.length)
+    const options = lesson.quizzes.reduce((sum, q) => sum + q.options.length, 0);
+    const text = quiz.replaceAll("&#x27;", "'").replaceAll("&quot;", '"').replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&amp;", "&");
+    if (lesson.quizzes.some(q => !text.includes(q.question)) || (quiz.match(/<button\b/g) ?? []).length !== options)
       errors.add(`${page} 확인 문제 또는 선택지 누락`);
+    if (lesson.quizzes.some(q => q.correct < 0 || q.correct >= q.options.length || new Set(q.options).size !== q.options.length))
+      errors.add(`${page} 확인 문제 정답 번호 또는 선택지 중복`);
   }
   const paths = new Set();
   for (const [, href] of body.matchAll(/<a\b[^>]*?\shref=["']([^"']*)["']/gi)) {
@@ -100,4 +104,4 @@ for (const page of pages) {
 }
 
 if (errors.size) throw new Error(`check-ax: ${errors.size}개 오류\n${[...errors].join("\n")}`);
-console.log(`check-ax: 페이지 ${pages.size}개, 내부 링크 ${links}개, 확인 문제 ${lessons.length}개를 검증했어요.`);
+console.log(`check-ax: 페이지 ${pages.size}개, 내부 링크 ${links}개, 확인 문제 ${lessons.reduce((n, l) => n + l.quizzes.length, 0)}개를 검증했어요.`);

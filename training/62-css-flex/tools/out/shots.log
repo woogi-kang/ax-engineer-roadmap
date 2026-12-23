@@ -1,0 +1,10 @@
+### s1 nav
+{"ulDisplay":"flex","ulPaddingLeft":"40px","ulMarginTop":"16px","liDisplay":"list-item","liListStyle":"disc"}
+### nowrap widths
+[131,131,131,131,131,131]
+### typo
+{"cssText":".a { display: flex; }","jc":"normal"}
+### card widths
+[213.3,213.3,213.3]
+### chromium
+158.0.8127.88

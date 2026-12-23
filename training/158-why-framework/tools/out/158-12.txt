@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+  File "langchain_core/language_models/chat_models.py", line 581, in invoke
+  File "langchain_core/language_models/chat_models.py", line 2099, in generate_prompt
+  File "langchain_core/language_models/chat_models.py", line 1839, in generate
+  File "langchain_core/language_models/chat_models.py", line 2256, in _generate_with_cache
+  File "langchain_ollama/chat_models.py", line 1211, in _generate
+  File "langchain_ollama/chat_models.py", line 1146, in _chat_stream_with_aggregation
+  File "langchain_ollama/chat_models.py", line 1235, in _iterate_over_stream
+  File "langchain_ollama/chat_models.py", line 1133, in _create_chat_stream
+  File "ollama/_client.py", line 188, in inner
+  File "/usr/lib/python3.13/contextlib.py", line 141, in __enter__
+  File "httpx/_client.py", line 868, in stream
+  File "httpx/_client.py", line 914, in send
+  File "httpx/_client.py", line 942, in _send_handling_auth
+  File "httpx/_client.py", line 979, in _send_handling_redirects
+  File "httpx/_client.py", line 1014, in _send_single_request
+  File "httpx/_transports/default.py", line 249, in handle_request
+  File "/usr/lib/python3.13/contextlib.py", line 162, in __exit__
+  File "httpx/_transports/default.py", line 118, in map_httpcore_exceptions
+httpx.ConnectError: [Errno 111] Connection refused

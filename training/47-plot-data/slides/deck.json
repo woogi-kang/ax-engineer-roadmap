@@ -5,7 +5,7 @@
     "at": "2026-11-24T06:00:00Z"
   },
   "lists": "css",
-  "title": "그래프 그리기와 연습 데이터 만들기",
+  "title": "데이터 시각화와 연습 데이터 만들기",
   "order": [
     "cover",
     "toc",
@@ -13,8 +13,8 @@
     "why",
     "big",
     "libs",
-    "min",
     "cells12",
+    "min",
     "anatomy",
     "subplots",
     "plot",

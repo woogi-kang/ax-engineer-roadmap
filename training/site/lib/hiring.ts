@@ -28,6 +28,12 @@ type Addition = Evidence & Annotation & {
   published_at?: string;
   url?: string;
   note?: string;
+  role_scope?: string;
+  work_mode?: string;
+  country?: string;
+  required_skills?: string[];
+  preferred_skills?: string[];
+  responsibilities_summary?: string;
 };
 
 const scopes = {
@@ -66,6 +72,9 @@ export type Job = Annotation & {
   published?: string;
   note?: string;
   crossSources?: string[];
+  requiredSkills?: string[];
+  preferredSkills?: string[];
+  responsibilities?: string;
 };
 
 export function readAdditions() {
@@ -82,6 +91,9 @@ export function readAdditions() {
     checked: p.checked_at, published: p.published_at, deadline: p.deadline ?? "",
     status: p.status, evidence: p.evidence, note: p.note,
     url: p.url ?? null, crossSources: p.cross_sources,
+    requiredSkills: p.required_skills,
+    preferredSkills: p.preferred_skills,
+    responsibilities: p.responsibilities_summary,
   }));
 
   // 직무 해설과 월간 목록에 같은 공고 번호가 있으면 월간 ID로 한 번만 보여 줘요.

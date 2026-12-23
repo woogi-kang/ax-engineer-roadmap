@@ -44,14 +44,14 @@ def lbl(x, y, text, color=INK, size=26, order=None, w=None, weight=700, attrs=""
 # cover
 # =====================================================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#5EC4CC;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 84</p>',
-       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">Tailwind CSS로<br>꾸미기</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#5EC4CC;letter-spacing:2px">풀스택 AI/AX 엔지니어 · React 5강</p>',
+       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">Tailwind CSS로<br>스타일링</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">CSS 파일을 따로 쓰지 않고<br>클래스 이름만 붙여서 모양을 내요</p>']
 cb = BR(1130, 300, 620, "card4", h_css=222, attrs=' id="cov-card"' + rise(2))
 cov.append(cb.html())
 for k, (t, dy) in enumerate([("rounded-2xl", 0), ("p-6", 76), ("shadow-md", 152)]):
     cov.append(twc(t, 28, "#5EC4CC", "#24323F", rise(3) + DELAY(k * 90), x=1130 + 40 + k * 40, y=cb.top + cb.h + 40 + dy))
-W("cover", cov, "오늘은 Tailwind CSS로 우리 카페 메뉴판을 꾸며요. 60과 61에서는 style.css에 규칙을 따로 적고 HTML에 class 이름을 붙였어요. Tailwind는 rounded-2xl, p-6처럼 이미 만들어 둔 클래스 이름을 붙이기만 하면 모양이 나와요. 81에서 만든 my-cafe 프로젝트의 App.tsx 안에서 메뉴 카드를 꾸미는 데까지 가요. 이 덱은 수업 내용을 복습하도록 정리했어요." + SHOT)
+W("cover", cov, "오늘은 Tailwind CSS로 우리 카페 메뉴판을 꾸며요. HTML과 CSS 7강과 8강에서는 style.css에 규칙을 따로 적고 HTML에 class 이름을 붙였어요. Tailwind는 rounded-2xl, p-6처럼 이미 만들어 둔 클래스 이름을 붙이기만 하면 모양이 나와요. 2강에서 만든 my-cafe 프로젝트의 App.tsx 안에서 메뉴 카드를 꾸미는 데까지 가요. 이 덱은 수업 내용을 복습하도록 정리했어요." + SHOT)
 ORDER.append("toc")
 
 # =====================================================================================================================
@@ -82,7 +82,7 @@ o.append(p(f"position:absolute;left:1640px;top:270px;font-size:120px;font-weight
 o.append(lbl(1640, 460, "열어 둔 파일", SUB, 26, 5))
 o.append(p(f"position:absolute;left:1640px;top:500px;font-size:120px;font-weight:900;line-height:1.4;color:{INK}", "2", fade(5)))
 o.append(lbl(96, ea.top + ea.h + 40, "가격 색 하나를 바꿔도 두 파일을 오가요", INK, 30, 6))
-W("why", o, "카드 한 장을 60, 61에서 배운 방법으로 꾸미면 이렇게 돼요. App.tsx에 menu, menu-title, card, card-name, card-price 다섯 개의 class 이름을 지었어요. React 파일에서는 class 대신 className이라고 적어요. 까닭은 첫 화면 장에서 봐요. 그 이름마다 App.css에 규칙을 하나씩 적었어요. 가격 색을 바꾸고 싶으면 App.tsx에서 이름을 확인하고 App.css로 넘어가 그 이름을 찾아 고쳐요. 카드가 늘면 이름도, 오가는 일도 늘어요. 이름을 잘못 적으면 오류 없이 모양만 안 나와요." + PRET, ("p1", "왜 쓰고 어떻게 넣나"))
+W("why", o, "카드 한 장을 HTML과 CSS 7강, 8강에서 배운 방법으로 꾸미면 이렇게 돼요. App.tsx에 menu, menu-title, card, card-name, card-price 다섯 개의 class 이름을 지었어요. React 파일에서는 class 대신 className이라고 적어요. 까닭은 첫 화면 장에서 봐요. 그 이름마다 App.css에 규칙을 하나씩 적었어요. 가격 색을 바꾸고 싶으면 App.tsx에서 이름을 확인하고 App.css로 넘어가 그 이름을 찾아 고쳐요. 카드가 늘면 이름도, 오가는 일도 늘어요. 이름을 잘못 적으면 오류 없이 모양만 안 나와요." + PRET, ("p1", "왜 쓰고 어떻게 넣나"))
 
 # why2: same card, Tailwind
 o = [sec("why2")] + head(P1, "Tailwind는 이미 만든 클래스 이름을 붙이기만 해요", EYE)
@@ -100,7 +100,7 @@ o.append(bw.html())
 o.append(lbl(96, ew.top + ew.h + 36, "지은 이름 0개, 열어 둔 파일 1개", INK, 32, 2))
 o.append(lbl(96, ew.top + ew.h + 92, "p-6은 Tailwind가 미리 정해 둔 padding: 24px이에요", SUB, 26, 3))
 o.append(why("CSS 파일과 이름 맞추기 없이 화면 코드 옆에서 바로 모양을 고쳐요", 3))
-W("why2", o, "같은 카드를 Tailwind로 꾸민 App.tsx예요. 청록으로 칠한 글자가 모두 Tailwind가 미리 만들어 둔 클래스 이름이에요. p-6은 padding 24px, rounded-2xl은 둥근 모서리, text-amber-900은 진한 갈색 글자예요. 이름을 새로 짓지 않았고 App.css도 없어요. 모양을 바꾸고 싶으면 그 태그의 className에서 이름 하나만 바꾸면 돼요. 이름이 다 무슨 뜻인지는 2파트에서 하나씩 읽어요." + PRET + SHOT)
+W("why2", o, "같은 카드를 Tailwind로 꾸민 App.tsx예요. 청록으로 칠한 글자가 모두 Tailwind가 미리 만들어 둔 클래스 이름이에요. p-6은 padding 24px, rounded-2xl은 둥근 모서리, text-amber-900은 진한 갈색 글자예요. main에 붙인 min-h-screen은 높이를 적어도 화면만큼으로 잡아서, 카드가 한 장이어도 바탕색이 화면 아래까지 차요. 이름을 새로 짓지 않았고 App.css도 없어요. 모양을 바꾸고 싶으면 그 태그의 className에서 이름 하나만 바꾸면 돼요. 이름이 다 무슨 뜻인지는 2파트에서 하나씩 읽어요." + PRET + SHOT)
 
 # big picture
 o = [sec("big")] + head(P1, "Tailwind는 파일에서 클래스 이름을 찾아 CSS를 만들어 줘요", EYE)
@@ -134,7 +134,7 @@ o = [sec("install")] + head(P1, "설치는 패키지 두 개예요", EYE)
 tl = RES["term"]["twinstall"]["out"].strip("\n").split("\n")
 th, thtml = term(96, 240, 940, tl, fs=24, cmd="npm install tailwindcss @tailwindcss/vite", prompt="my-cafe %")
 o.append(thtml)
-o.append(tag(96, 240 + th + 44, "81에서 만든 my-cafe 폴더에서 쳐요. 개발 서버가 켜져 있으면 Ctrl+C로 끄고 쳐요", SUB, 1, 26, lead=False))
+o.append(tag(96, 240 + th + 44, "2강에서 만든 my-cafe 폴더에서 쳐요. 개발 서버가 켜져 있으면 Ctrl+C로 끄고 쳐요", SUB, 1, 26, lead=False))
 pk = RES["files"]["package"].rstrip("\n").split("\n")
 a_ = pk.index('  "dependencies": {')
 ep = Ed(1100, 240, 724, pk[a_:a_ + 6], fname="package.json", fs=26, start=a_ + 1)
@@ -145,7 +145,7 @@ for k, l in enumerate(ep.lines):
 o.append(tag(ep.left, ep.top + ep.h + 40, "tailwindcss: 클래스 이름과 규칙", TW, 3, 28, lead=False))
 o.append(tag(ep.left, ep.top + ep.h + 90, "@tailwindcss/vite: Vite에 끼우는 플러그인", TW, 3, 28, lead=False))
 o.append(why("플러그인을 Vite에 끼워 두면 저장할 때마다 CSS를 새로 만들어 줘요", 4))
-W("install", o, "Tailwind는 npm 패키지 두 개로 넣어요. tailwindcss는 클래스 이름과 그 규칙을 가진 본체이고, @tailwindcss/vite는 Vite에 끼우는 플러그인이에요. 81에서 만든 my-cafe 폴더의 터미널에서 쳐요. 개발 서버가 켜져 있으면 Ctrl+C로 먼저 끄고 쳐요. 설치가 끝나면 80에서 본 package.json의 dependencies에 두 줄이 생겨요. 설치 순서는 Tailwind 공식 문서의 Vite 설치 안내를 그대로 따랐어요." + TERM)
+W("install", o, "Tailwind는 npm 패키지 두 개로 넣어요. tailwindcss는 클래스 이름과 그 규칙을 가진 본체이고, @tailwindcss/vite는 Vite에 끼우는 플러그인이에요. 2강에서 만든 my-cafe 폴더의 터미널에서 쳐요. 개발 서버가 켜져 있으면 Ctrl+C로 먼저 끄고 쳐요. 설치가 끝나면 1강에서 본 package.json의 dependencies에 두 줄이 생겨요. 설치 순서는 Tailwind 공식 문서의 Vite 설치 안내를 그대로 따랐어요." + TERM)
 
 # vite.config.ts
 o = [sec("config")] + head(P1, "vite.config.ts에 두 줄을 더해요", EYE)
@@ -163,7 +163,7 @@ for k, l in enumerate(ev.lines):
 o.append(lbl(1130, 640, "react()는 원래 있던 플러그인이에요", SUB, 26, 3, w=690))
 o.append(lbl(1130, 686, "쉼표로 이어서 하나 더 넣어요", SUB, 26, 3, w=690))
 o.append(lbl(96, ev.top + ev.h + 50, "저장하면 Prettier가 작은따옴표를 큰따옴표로 바꾸고 줄 끝에 ;를 붙여요. 뜻은 같아요", SUB, 26, 4, w=1500))
-W("config", o, "다음은 Vite에게 플러그인을 쓰라고 알려 주는 일이에요. 82에서 본 vite.config.ts를 열어요. 첫째, 맨 위에 import tailwindcss from \"@tailwindcss/vite\" 한 줄을 더해 플러그인을 불러와요. 둘째, plugins 목록의 react() 뒤에 쉼표를 찍고 tailwindcss()를 넣어요. 템플릿 파일은 작은따옴표로 적혀 있지만 저장하면 Prettier가 큰따옴표와 세미콜론으로 바꿔요. 뜻은 같아요." + PRET)
+W("config", o, "다음은 Vite에게 플러그인을 쓰라고 알려 주는 일이에요. 3강에서 본 vite.config.ts를 열어요. 첫째, 맨 위에 import tailwindcss from \"@tailwindcss/vite\" 한 줄을 더해 플러그인을 불러와요. 둘째, plugins 목록의 react() 뒤에 쉼표를 찍고 tailwindcss()를 넣어요. 템플릿 파일은 작은따옴표로 적혀 있지만 저장하면 Prettier가 큰따옴표와 세미콜론으로 바꿔요. 뜻은 같아요." + PRET)
 
 # index.css
 o = [sec("css")] + head(P1, "index.css는 지우고 한 줄만 남겨요", EYE)
@@ -180,7 +180,7 @@ o.append(arrow(980, 420, 1080, 420, GR, 2, 6, 22, wipe=True))
 o.append(lbl(1100, en.top + en.h + 30, "Tailwind의 규칙을 모두 불러오는 한 줄이에요", TW, 28, 3, w=724))
 o.append(lbl(1100, en.top + en.h + 90, "App.tsx 맨 위의 import \"./App.css\"도 지워요", SUB, 26, 4, w=724))
 o.append(why("템플릿 CSS가 남아 있으면 Tailwind 모양과 섞여서 어디서 온 모양인지 헷갈려요", 4))
-W("css", o, "마지막 준비는 CSS 파일이에요. 82에서 본 대로 main.tsx가 src/index.css를 불러와요. 템플릿의 index.css에는 Vite 첫 화면을 꾸민 규칙이 111줄 있어요. 이 줄을 모두 지우고 @import \"tailwindcss\"; 한 줄만 남겨요. 이 한 줄이 Tailwind의 기본 규칙과 클래스 규칙을 불러와요. App.tsx 맨 위의 import \"./App.css\"도 지우고, App.tsx는 다음 장의 코드로 바꿔요. 템플릿 CSS가 남아 있으면 Tailwind 모양과 섞여서 어느 쪽 규칙이 이긴 건지 헷갈려요.")
+W("css", o, "마지막 준비는 CSS 파일이에요. 3강에서 본 대로 main.tsx가 src/index.css를 불러와요. 템플릿의 index.css에는 Vite 첫 화면을 꾸민 규칙이 111줄 있어요. 이 줄을 모두 지우고 @import \"tailwindcss\"; 한 줄만 남겨요. 이 한 줄이 Tailwind의 기본 규칙과 클래스 규칙을 불러와요. App.tsx 맨 위의 import \"./App.css\"도 지우고, App.tsx는 다음 장의 코드로 바꿔요. 템플릿 CSS가 남아 있으면 Tailwind 모양과 섞여서 어느 쪽 규칙이 이긴 건지 헷갈려요.")
 
 # smallest
 o = [sec("smallest")] + head(P1, "className에 이름 세 개를 붙이면 바로 바뀌어요", EYE)
@@ -213,7 +213,7 @@ o.append(bp.html())
 o.append(ba.html())
 o.append(lbl(96, er.top + er.h + 40, "h1의 큰 글자, 문단 사이 여백, 목록의 점이 모두 없어졌어요", INK, 30, 1, w=860))
 o.append(lbl(96, er.top + er.h + 150, "모양은 클래스로 하나씩 붙여요", SUB, 28, 2, w=860))
-W("reset", o, "Tailwind를 넣으면 놀라는 장면이 하나 있어요. 클래스를 하나도 안 붙인 h1, p, ul이 모두 같은 크기의 글자가 되고 목록의 점도 사라져요. Tailwind가 브라우저마다 조금씩 다른 기본 모양을 먼저 지우기 때문이에요. 이 일을 Preflight라고 불러요. 그래서 제목을 크게 하려면 text-3xl처럼 클래스를 직접 붙여요. 55에서 h1은 크기가 아니라 뜻으로 고른다고 했죠. Tailwind에서는 뜻은 태그로, 크기는 클래스로 정해요." + PRET + SHOT)
+W("reset", o, "Tailwind를 넣으면 놀라는 장면이 하나 있어요. 클래스를 하나도 안 붙인 h1, p, ul이 모두 같은 크기의 글자가 되고 목록의 점도 사라져요. Tailwind가 브라우저마다 조금씩 다른 기본 모양을 먼저 지우기 때문이에요. 이 일을 Preflight라고 불러요. 그래서 제목을 크게 하려면 text-3xl처럼 클래스를 직접 붙여요. HTML과 CSS 2강에서 h1은 크기가 아니라 뜻으로 고른다고 했죠. Tailwind에서는 뜻은 태그로, 크기는 클래스로 정해요." + PRET + SHOT)
 
 
 # =====================================================================================================================
@@ -244,7 +244,7 @@ for r, (parts, css) in enumerate(rows):
     o.append(arrow(820, y + 46, 960, y + 46, GRAY, 1 + r, 4, 16))
     o.append(p(f"position:absolute;left:1000px;top:{y + 12}px;font-family:{MONO};font-size:40px;font-weight:700;color:{CSSC};white-space:nowrap", e(css), rise(1 + r) + DELAY(300)))
 o.append(lbl(1000, 900, "한 칸은 4px이에요. 숫자에 4를 곱해요", PUR, 30, 5))
-W("anatomy", o, "Tailwind 이름은 무엇을 바꾸는지와 얼마나 바꾸는지를 줄표로 이어 적은 모양이에요. text-amber-900은 글자 색을 호박색 900단계로, p-6은 padding을 6칸으로, mt-2는 위쪽 margin을 2칸으로 해요. 여백 숫자의 한 칸은 4px라서 p-6은 24px, mt-2는 8px이에요. rounded-2xl처럼 숫자 대신 sm, lg, 2xl 같은 크기 단계를 쓰는 이름도 있어요. 오른쪽은 그 이름이 만드는 CSS예요. 60, 61에서 배운 속성 이름이 그대로 보이죠. Tailwind 이름은 CSS 규칙 하나하나를 가리켜서, CSS를 알수록 이름이 빨리 읽혀요.", ("p2", "클래스 이름 읽기"))
+W("anatomy", o, "Tailwind 이름은 무엇을 바꾸는지와 얼마나 바꾸는지를 줄표로 이어 적은 모양이에요. text-amber-900은 글자 색을 호박색 900단계로, p-6은 padding을 6칸으로, mt-2는 위쪽 margin을 2칸으로 해요. 여백 숫자의 한 칸은 4px라서 p-6은 24px, mt-2는 8px이에요. rounded-2xl처럼 숫자 대신 sm, lg, 2xl 같은 크기 단계를 쓰는 이름도 있어요. 오른쪽은 그 이름이 만드는 CSS예요. HTML과 CSS 7강, 8강에서 배운 속성 이름이 그대로 보이죠. Tailwind 이름은 CSS 규칙 하나하나를 가리켜서, CSS를 알수록 이름이 빨리 읽혀요.", ("p2", "클래스 이름 읽기"))
 
 # spacing
 o = [sec("spacing")] + head(P2, "p는 안쪽, m은 바깥 여백이고 숫자 한 칸은 4px이에요", EYE)
@@ -261,7 +261,7 @@ tbl = [("p-1", "4px"), ("p-2", "8px"), ("p-4", "16px"), ("p-6", "24px"), ("p-10"
 o.append(lbl(96, es.top + es.h + 30, "pt 위, pb 아래, px 왼쪽·오른쪽, py 위·아래. m도 같아요(mt, mx)", SUB, 26, 4, w=900))
 o.append(docref(96, es.top + es.h + 90, "padding", 4))
 o.append(docref(460, es.top + es.h + 90, "margin", 4))
-W("spacing", o, "여백부터 읽어요. p는 padding, 안쪽 여백이고 m은 margin, 바깥 여백이에요. 61의 박스 모델 그대로예요. 뒤의 숫자는 칸 수이고 한 칸은 4px이에요. p-2는 8px, p-6은 24px이에요. 방향은 글자 하나를 더 붙여요. t는 위, b는 아래, x는 왼쪽과 오른쪽, y는 위와 아래예요. 그래서 px-10 py-2는 왼쪽과 오른쪽 40px, 위와 아래 8px이에요. 61에서 padding: 8px 40px라고 적었던 것과 같아요. 오른쪽 숫자는 브라우저에서 getComputedStyle로 실제로 읽은 값이에요. 기억이 안 나면 아래 칸처럼 공식 문서에서 padding이나 margin을 검색해요." + PRET + SHOT)
+W("spacing", o, "여백부터 읽어요. p는 padding, 안쪽 여백이고 m은 margin, 바깥 여백이에요. HTML과 CSS 8강의 박스 모델 그대로예요. 뒤의 숫자는 칸 수이고 한 칸은 4px이에요. p-2는 8px, p-6은 24px이에요. 방향은 글자 하나를 더 붙여요. t는 위, b는 아래, x는 왼쪽과 오른쪽, y는 위와 아래예요. 그래서 px-10 py-2는 왼쪽과 오른쪽 40px, 위와 아래 8px이에요. HTML과 CSS 8강에서 padding: 8px 40px라고 적었던 것과 같아요. 오른쪽 숫자는 브라우저에서 getComputedStyle로 실제로 읽은 값이에요. 기억이 안 나면 아래 칸처럼 공식 문서에서 padding이나 margin을 검색해요." + PRET + SHOT)
 
 # center: max-w-sm + mx-auto
 o = [sec("center")] + head(P2, "max-w-sm과 mx-auto로 카드를 가운데 놓아요", EYE)
@@ -280,9 +280,9 @@ x, y, w_, h_ = b4.rect(c4["rect"], 0)
 o.append(f'<svg{fade(3)} viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px"><g stroke="{GR}" stroke-width="3" fill="none"><path d="M{x:.0f},{y + h_ + 24:.0f} L{x + w_:.0f},{y + h_ + 24:.0f}"/><path d="M{x:.0f},{y + h_ + 12:.0f} L{x:.0f},{y + h_ + 36:.0f} M{x + w_:.0f},{y + h_ + 12:.0f} L{x + w_:.0f},{y + h_ + 36:.0f}"/></g></svg>')
 o.append(lbl(x + w_ / 2 - 150, y + h_ + 40, f"max-w-sm: 최대 {c4['rect'][2]:.0f}px", GR, 26, 3))
 o.append(lbl(1004, 790, "mx-auto: 왼쪽과 오른쪽 margin을 똑같이 나눠요", GR, 28, 4, w=820))
-o.append(lbl(1004, 846, "61의 max-width와 margin: 0 auto와 같아요", SUB, 26, 4, w=820))
+o.append(lbl(1004, 846, "HTML과 CSS 8강의 max-width와 margin: 0 auto와 같아요", SUB, 26, 4, w=820))
 o.append(docref(96, 790, "max-width", 4))
-W("center", o, "카드를 가운데 놓는 법이에요. 왼쪽 카드는 창 너비를 다 차지해요. 오른쪽은 mx-auto와 max-w-sm을 더했어요. max-w-sm은 최대 너비를 384px로 막고, mx-auto는 왼쪽과 오른쪽 margin을 자동으로 똑같이 나눠서 카드를 가운데로 보내요. 61에서 max-width를 주고 margin: 0 auto로 가운데 놓은 것과 같은 일이에요. 61처럼 너비가 정해져 있어야 가운데로 가요. 너비 숫자는 브라우저에서 실제로 잰 값이에요." + SHOT)
+W("center", o, "카드를 가운데 놓는 법이에요. 왼쪽 카드는 창 너비를 다 차지해요. 오른쪽은 mx-auto와 max-w-sm을 더했어요. max-w-sm은 최대 너비를 384px로 막고, mx-auto는 왼쪽과 오른쪽 margin을 자동으로 똑같이 나눠서 카드를 가운데로 보내요. HTML과 CSS 8강에서 max-width를 주고 margin: 0 auto로 가운데 놓은 것과 같은 일이에요. HTML과 CSS 8강처럼 너비가 정해져 있어야 가운데로 가요. 너비 숫자는 브라우저에서 실제로 잰 값이에요." + SHOT)
 
 # colors
 o = [sec("colors")] + head(P2, "색은 이름과 50~950 진하기로 골라요", EYE)
@@ -325,10 +325,10 @@ for k, (cls_, m) in enumerate(bx):
     el_ = el("box", lambda x, c=cls_: x["text"].strip() == c)
     x, y, w_, h_ = bb.rect(el_["rect"], 0)
     o.append(tag(1000, y + h_ / 2, f'<span style="font-family:{MONO};color:{TW}">{e(cls_)}</span>&#160;&#160;{e(m)}', INK, 1 + k, 28))
-o.append(lbl(1000, 840, "61에서 border: 1px solid, border-radius로 적던 것과 같아요", SUB, 26, 5, w=820))
+o.append(lbl(1000, 840, "HTML과 CSS 8강에서 border: 1px solid, border-radius로 적던 것과 같아요", SUB, 26, 5, w=820))
 o.append(docref(96, 860, "border-radius", 5))
 o.append(docref(580, 860, "box-shadow", 5))
-W("box", o, "카드 모양을 내는 이름 세 가지예요. border는 1px 실선 테두리를 그려요. 색은 border-amber-300처럼 따로 붙여요. rounded-2xl은 모서리를 16px 둥글게 하고, rounded-full은 동그랗게 해요. shadow-md는 카드 아래에 그림자를 깔아요. 61에서 border: 1px solid, border-radius: 16px처럼 적던 것과 같은 규칙이에요. 그림자는 61에서 안 배웠지만 이름 하나로 붙일 수 있어요." + PRET + SHOT)
+W("box", o, "카드 모양을 내는 이름 세 가지예요. border는 1px 실선 테두리를 그려요. 색은 border-amber-300처럼 따로 붙여요. rounded-2xl은 모서리를 16px 둥글게 하고, rounded-full은 동그랗게 해요. shadow-md는 카드 아래에 그림자를 깔아요. HTML과 CSS 8강에서 border: 1px solid, border-radius: 16px처럼 적던 것과 같은 규칙이에요. 그림자는 HTML과 CSS 8강에서 안 배웠지만 이름 하나로 붙일 수 있어요." + PRET + SHOT)
 
 # hover
 o = [sec("hover")] + head(P2, "hover:를 앞에 붙이면 마우스를 올렸을 때만 바뀌어요", EYE)
@@ -376,8 +376,9 @@ o = [sec("tools")] + head(P3, "클래스 이름은 외우지 않고 찾아 써�
 PW, PH, PY = 540, 540, 200
 docs_in = (ab(28, 26, 484, 56, f"border-radius:28px;border:2px solid {TW};display:flex;align-items:center;padding-left:22px;font-family:{MONO};font-size:24px;color:{INK}", "padding")
            + ab(28, 110, 484, 34, f"font-size:24px;font-weight:900;color:{INK}", "padding")
-           + "".join(ab(28, 160 + k * 52, 484, 46, f"display:flex;justify-content:space-between;align-items:center;padding:0 16px;border-bottom:1px solid {LINE};font-family:{MONO};font-size:22px;color:{INK}",
-                        f'<span style="color:{TW};font-weight:700">{c}</span><span>{v}</span>') for k, (c, v) in enumerate([("p-2", "padding: 8px"), ("p-4", "padding: 16px"), ("p-6", "padding: 24px"), ("px-10", "왼쪽·오른쪽 40px")])))
+           + "".join(ab(28, 156 + k * 78, 484, 74, f"display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 16px;border-bottom:1px solid {LINE};font-family:{MONO};color:{INK}",
+                        p(f"font-size:22px;color:{TW};font-weight:700;white-space:nowrap", e(c)) + p("font-size:18px;white-space:nowrap", e(v))) for k, (c, v) in enumerate([("p-<number>", "padding: calc(var(--spacing) * <number>);"), ("p-px", "padding: 1px;")]))
+           + ab(28, 324, 484, 66, f"border-left:6px solid {OR};padding-left:16px;display:flex;align-items:center;font-size:21px;font-weight:700;color:{OR};white-space:nowrap", e("<number> 자리에 6을 넣으면 4px × 6 = 24px")))
 cheat_in = "".join(ab(28 + (k % 3) * 164, 26 + (k // 3) * 120, 150, 106, f"border-radius:10px;background:#F1F5F9;padding:12px 14px;font-size:20px;font-weight:700;color:{INK}",
                       t + f'<div style="margin-top:8px;height:8px;width:90px;border-radius:4px;background:#CBD5E1"></div><div style="margin-top:8px;height:8px;width:70px;border-radius:4px;background:#CBD5E1"></div>')
                    for k, t in enumerate(["여백", "크기", "글자", "색", "테두리", "그림자", "배치", "효과", "상태"]))
@@ -386,7 +387,7 @@ play_in = (ab(0, 0, 270, PH - 90 - BAR, f"background:#1F1F1F;padding:22px;font-f
            + ab(270, 0, 270, PH - 90 - BAR, "background:#F1F5F9")
            + ab(290, 40, 230, 80, f"border-radius:16px;background:#FFFFFF;box-shadow:0 4px 10px rgba(0,0,0,0.12);padding:24px;font-size:20px;color:{INK}", "아메리카노"))
 tools_ = [("공식 문서", "tailwindcss.com/docs", docs_in, "검색창에 CSS 속성 이름을 쳐요"),
-          ("치트시트", "tailwindcomponents.com/cheatsheet", cheat_in, "한 화면에 이름을 모아 봐요"),
+          ("치트시트", "creative-tim.com/…/cheatsheet", cheat_in, "한 화면에 이름을 모아 봐요"),
           ("Tailwind Play", "play.tailwindcss.com", play_in, "설치 없이 붙여 보고 바로 봐요")]
 for k, (t, url, inner, m) in enumerate(tools_):
     x = 96 + k * 594
@@ -396,7 +397,7 @@ o.append(f'<div id="tip"{fade(2)} style="position:absolute;left:96px;top:800px;w
          + p(f"font-size:32px;font-weight:700;line-height:1.5;color:{INK}", "Tailwind는 내가 아는 클래스만큼 쓸 수 있어요.<br>외우지 말고 많이 찾아보고 직접 조합해 보면서 손에 익혀요.")
          + p(f"position:absolute;right:40px;bottom:24px;font-size:24px;color:{SUB}", "수업에서 강사님이 한 말") + '</div>')
 o.append(shine(3, "tip"))
-W("tools", o, "클래스 이름은 외우는 게 아니라 찾아 쓰는 거예요. 수업에서 강사님이 세 곳을 알려 줬어요. 첫째는 공식 문서 tailwindcss.com/docs예요. 검색창에 padding이나 font-weight처럼 CSS 속성 이름을 치면 그 속성의 클래스 이름과 값이 표로 나와요. 둘째는 치트시트 tailwindcomponents.com/cheatsheet예요. 이름을 한 화면에 모아 둬서 어떤 게 있는지 훑어볼 때 좋아요. 셋째는 Tailwind Play, play.tailwindcss.com이에요. 설치 없이 브라우저에서 클래스를 붙여 보고 결과를 바로 봐요. 이 덱의 클래스 장마다 '문서에서 찾기' 칸에 검색할 낱말을 적어 뒀어요. 세 화면은 사이트 모양을 간단히 그린 그림이라 실제 화면과 달라요.", ("p3", "찾아 쓰는 습관"))
+W("tools", o, "클래스 이름은 외우는 게 아니라 찾아 쓰는 거예요. 수업에서 강사님이 세 곳을 알려 줬어요. 첫째는 공식 문서 tailwindcss.com/docs예요. 검색창에 padding이나 font-weight처럼 CSS 속성 이름을 치면 그 속성의 클래스 이름과 값이 표로 나와요. 표 첫 줄에는 p-6이 아니라 p-<number>라고 적혀 있어요. <number> 자리에 우리가 숫자를 넣어요. --spacing은 한 칸, 4px이에요. 6을 넣으면 4px 곱하기 6이라 24px이에요. 둘째는 치트시트예요. 주소가 creative-tim.com/twcomponents/cheatsheet로 옮겨졌어요. 이름을 한 화면에 모아 둬서 어떤 게 있는지 훑어볼 때 좋아요. 유료 상품 안내가 먼저 보이고 v4에서 바뀐 옛 이름도 남아 있으니, 쓸 이름은 공식 문서에서 한 번 더 확인해요. 셋째는 Tailwind Play, play.tailwindcss.com이에요. 설치 없이 브라우저에서 클래스를 붙여 보고 결과를 바로 봐요. 이 덱의 클래스 장마다 '문서에서 찾기' 칸에 검색할 낱말을 적어 뒀어요. 세 화면은 사이트 모양을 간단히 그린 그림이라 실제 화면과 달라요. 공식 문서 표의 두 줄은 2026년 12월 22일에 본 글 그대로예요.", ("p3", "찾아 쓰는 습관"))
 
 # lookup: four steps to make the price bold
 o = [sec("lookup")] + head(P3, "가격을 굵게 하고 싶을 때 문서에서 찾는 네 단계", EYE)
@@ -422,7 +423,7 @@ o.append(ring(5, x, y, tw("4500원", 18) * bbd.s + 12, h_, GR))
 eb = ed("bold", "src/App.tsx", 96, 740, 1728, fs=28, a=4, b=6)
 o.append(eb.html())
 o.append(ctint(4, eb, 1, "font-bold", GR, 0.40))
-W("lookup", o, "가격 4500원을 굵게 하고 싶다고 해 봐요. 이름이 기억나지 않으면 이 네 단계로 찾아요. 첫째, 하고 싶은 일을 CSS 말로 바꿔요. 굵게는 60에서 배운 font-weight예요. 둘째, 공식 문서 검색창에 font-weight를 쳐요. 셋째, 나온 표에서 font-bold가 font-weight 700이라는 걸 보고 골라요. 넷째, 가격 p 태그의 className에 font-bold를 붙이고 저장해요. 오른쪽 화면처럼 가격이 굵어져요. 60, 61에서 CSS 속성 이름을 배워 둔 덕분에 검색할 낱말을 알 수 있어요. 문서 표는 간단히 그린 그림이에요." + PRET + SHOT)
+W("lookup", o, "가격 4500원을 굵게 하고 싶다고 해 봐요. 이름이 기억나지 않으면 이 네 단계로 찾아요. 첫째, 하고 싶은 일을 CSS 말로 바꿔요. 굵게는 HTML과 CSS 7강에서 배운 font-weight예요. 둘째, 공식 문서 검색창에 font-weight를 쳐요. 셋째, 나온 표에서 font-bold가 font-weight 700이라는 걸 보고 골라요. 넷째, 가격 p 태그의 className에 font-bold를 붙이고 저장해요. 오른쪽 화면처럼 가격이 굵어져요. HTML과 CSS 7강, 8강에서 CSS 속성 이름을 배워 둔 덕분에 검색할 낱말을 알 수 있어요. 문서 표는 간단히 그린 그림이에요." + PRET + SHOT)
 
 # play: try in Play, then copy with className
 o = [sec("play")] + head(P3, "Play에서 조합해 보고 옮길 때는 className으로 바꿔요", EYE)
@@ -462,11 +463,11 @@ for k, (i, c, col) in enumerate(pairs):
     o.append(twc(c, 34, col, "#FFFFFF", rise(1 + k), x=1180, y=y))
     o.append(link(1 + k, ecc.end(i) + 16, ecc.cy(i), 1168, y + 32, col, 3))
 o.append(lbl(1180, 940, "shadow-md는 CSS 쪽에 없던 그림자예요", SUB, 26, 7, w=700))
-W("compare", o, "60, 61에서 배운 CSS와 나란히 놓아 봐요. 왼쪽은 처음 장에서 본 App.css의 .card 규칙이고, 오른쪽은 같은 카드에 붙인 Tailwind 이름이에요. max-width 384px은 max-w-sm, margin 24px auto 0은 위쪽 24px과 가운데 맞춤이라 mt-6과 mx-auto, padding 24px은 p-6, 1px 테두리와 색은 border와 border-amber-200, 16px 둥근 모서리는 rounded-2xl, 흰 배경은 bg-white예요. 줄마다 짝이 있어요. Tailwind는 CSS를 대신 써 주는 게 아니라 CSS 규칙에 이름을 붙여 둔 거라서 CSS를 알면 이름도 금방 읽혀요.", ("p4", "CSS 파일과 비교"))
+W("compare", o, "HTML과 CSS 7강, 8강에서 배운 CSS와 나란히 놓아 봐요. 왼쪽은 처음 장에서 본 App.css의 .card 규칙이고, 오른쪽은 같은 카드에 붙인 Tailwind 이름이에요. max-width 384px은 max-w-sm, margin 24px auto 0은 위쪽 24px과 가운데 맞춤이라 mt-6과 mx-auto, padding 24px은 p-6, 1px 테두리와 색은 border와 border-amber-200, 16px 둥근 모서리는 rounded-2xl, 흰 배경은 bg-white예요. 줄마다 짝이 있어요. Tailwind는 CSS를 대신 써 주는 게 아니라 CSS 규칙에 이름을 붙여 둔 거라서 CSS를 알면 이름도 금방 읽혀요.", ("p4", "CSS 파일과 비교"))
 
 # procon
 o = [sec("procon")] + head(P4, "어느 쪽이 편한지는 상황마다 달라요", EYE)
-cols_ = [(560, "CSS 파일 (60, 61)", CSSC), (1200, "Tailwind", TW)]
+cols_ = [(560, "CSS 파일 (HTML과 CSS 7강, 8강)", CSSC), (1200, "Tailwind", TW)]
 rws = [("이름 짓기", "card, card-price처럼 직접 지어요", "지을 필요 없어요"),
        ("고치는 곳", "App.tsx와 App.css 두 파일", "App.tsx의 className 한 곳"),
        ("코드 모양", "태그는 짧고 규칙은 따로 길어요", "태그마다 className이 길어요"),
@@ -481,8 +482,8 @@ for k, (r, a_, b_) in enumerate(rws):
              + p(f"position:absolute;left:464px;top:36px;width:600px;font-size:28px;color:{INK if not last else SUB}", a_)
              + p(f"position:absolute;left:1104px;top:36px;width:620px;font-size:28px;font-weight:{900 if last else 400};color:{RED if last else INK}", b_) + '</div>')
 o.append(pulse(6, "pc3"))
-o.append(lbl(96, 920, "카드가 세 장이면 같은 className을 세 번 적어요. 85에서 컴포넌트로 풀어요", TW, 30, 6, w=1728))
-W("procon", o, "두 방법을 표로 견줘 봐요. CSS 파일은 이름을 직접 짓고 두 파일을 오가지만, 같은 모양을 여러 태그에 붙일 때는 이름 하나만 붙이면 돼요. Tailwind는 이름을 짓지 않고 한 파일에서 고치지만, className이 길어지고 같은 모양을 여러 번 쓰면 긴 이름을 그대로 복사해야 해요. 마지막 줄이 Tailwind의 약점이에요. 6파트 끝에서 메뉴 카드 세 장을 만들면 이 복사가 실제로 생겨요. 다음 85 챕터에서 컴포넌트로 이 문제를 풀어요.")
+o.append(lbl(96, 920, "카드가 세 장이면 같은 className을 세 번 적어요. 6강과 7강에서 컴포넌트로 풀어요", TW, 30, 6, w=1728))
+W("procon", o, "두 방법을 표로 견줘 봐요. CSS 파일은 이름을 직접 짓고 두 파일을 오가지만, 같은 모양을 여러 태그에 붙일 때는 이름 하나만 붙이면 돼요. Tailwind는 이름을 짓지 않고 한 파일에서 고치지만, className이 길어지고 같은 모양을 여러 번 쓰면 긴 이름을 그대로 복사해야 해요. 마지막 줄이 Tailwind의 약점이에요. 6파트 끝에서 메뉴 카드 세 장을 만들면 이 복사가 실제로 생겨요. 다음 6강에서 컴포넌트로 이 문제를 풀어요.")
 
 # =====================================================================================================================
 # Part 5: errors and pitfalls
@@ -543,7 +544,7 @@ o.append(p(f"position:absolute;left:1460px;top:220px;font-family:{MONO};font-siz
 o.append(lbl(1460, 300, "e 하나가 빠졌어요", INK, 28, 2, w=364))
 o.append(lbl(96, 830, "터미널도 Console도 조용해요. 모양 하나만 안 나오면 철자부터 문서와 맞춰 봐요", INK, 30, 4, w=1728))
 o.append(docref(96, 900, "color", 4))
-W("etypo", o, "이름을 하나 틀리게 적은 경우예요. text-amber-900을 text-ambr-900이라고 적었어요. Tailwind는 모르는 이름을 그냥 건너뛰어서 글자가 검정으로 나와요. 60에서 CSS 속성 철자를 틀렸을 때 조용히 건너뛰던 것과 같아요. 오류 메시지가 없으니 모양 하나만 안 나오면 철자부터 문서와 맞춰 봐요. 크기 text-3xl과 굵기 font-bold는 제대로 나왔어요." + PRET + SHOT)
+W("etypo", o, "이름을 하나 틀리게 적은 경우예요. text-amber-900을 text-ambr-900이라고 적었어요. Tailwind는 모르는 이름을 그냥 건너뛰어서 글자가 검정으로 나와요. HTML과 CSS 7강에서 CSS 속성 철자를 틀렸을 때 조용히 건너뛰던 것과 같아요. 오류 메시지가 없으니 모양 하나만 안 나오면 철자부터 문서와 맞춰 봐요. 크기 text-3xl과 굵기 font-bold는 제대로 나왔어요." + PRET + SHOT)
 
 # etwice
 o = [sec("etwice")] + head(P5, "같은 속성 이름을 둘 붙이면 적은 순서로 정해지지 않아요", EYE)
@@ -563,7 +564,7 @@ for k, t_ in enumerate(["p-10 p-2", "p-2 p-10"]):
     o.append(lbl(1220, btw.top + btw.h + 24 + k * 50, f"{t_} → padding {el_['pad']}", RED, 28, 3))
 o.append(lbl(96, 780, "둘 다 40px이에요. 뒤에 적은 이름이 이기는 게 아니에요", INK, 30, 3, w=1000))
 o.append(lbl(96, 840, "padding 이름은 하나만 남겨요", GR, 30, 4, w=1000))
-W("etwice", o, "60에서는 나중에 적은 규칙이 이긴다고 배웠어요. 그래서 className에 p-10과 p-2를 같이 적고 뒤의 것이 이기길 기대하기 쉬워요. 실제로 두 순서로 적어 보니 둘 다 padding이 40px이에요. className 안의 순서가 아니라 Tailwind가 만든 CSS 파일 안의 순서로 정해지기 때문이에요. 이 순서는 우리가 정할 수 없어요. 같은 속성을 바꾸는 이름은 하나만 남겨요. 40px은 브라우저에서 실제로 잰 값이에요." + PRET + SHOT)
+W("etwice", o, "HTML과 CSS 7강에서는 나중에 적은 규칙이 이긴다고 배웠어요. 그래서 className에 p-10과 p-2를 같이 적고 뒤의 것이 이기길 기대하기 쉬워요. 실제로 두 순서로 적어 보니 둘 다 padding이 40px이에요. className 안의 순서가 아니라 Tailwind가 만든 CSS 파일 안의 순서로 정해지기 때문이에요. 이 순서는 우리가 정할 수 없어요. 같은 속성을 바꾸는 이름은 하나만 남겨요. 40px은 브라우저에서 실제로 잰 값이에요." + PRET + SHOT)
 
 # edynamic
 o = [sec("edynamic")] + head(P5, "이름을 변수로 조각내 만들면 CSS가 안 만들어져요", EYE)
@@ -583,7 +584,7 @@ o.append(bdf.html())
 o.append(lbl(96, bdy.top + bdy.h + 24, "화면의 class는 bg-red-500인데 빨간색이 없어요", RED, 26, 2, w=860))
 o.append(lbl(964, bdf.top + bdf.h + 24, "파일 안에 bg-red-500이 통째로 있어서 만들어져요", GR, 26, 4, w=860))
 o.append(lbl(96, 860, "Tailwind는 코드를 실행하지 않고 파일의 글자만 훑어요", INK, 30, 5, w=1728))
-W("edynamic", o, "66의 템플릿 문자열로 이름을 조각내 만들면 안 돼요. 왼쪽은 color 변수에 red를 넣고 bg-${color}-500으로 이름을 만들었어요. 브라우저에서 열어 보면 태그의 class는 bg-red-500으로 잘 들어가 있는데 빨간색이 안 나와요. Tailwind는 코드를 실행하지 않고 파일 글자를 훑어서 이름을 찾는데, 파일 어디에도 bg-red-500이라는 글자가 통째로 없기 때문이에요. 오른쪽처럼 변수에 \"bg-red-500\"을 통째로 적어 두면 만들어져요. 이름은 늘 끝까지 다 적어요. className={`...`}은 따옴표 대신 중괄호 안에 66의 템플릿 문자열을 넣은 모양이에요." + PRET + SHOT)
+W("edynamic", o, "자바스크립트 1강의 템플릿 문자열로 이름을 조각내 만들면 안 돼요. 왼쪽은 color 변수에 red를 넣고 bg-${color}-500으로 이름을 만들었어요. 브라우저에서 열어 보면 태그의 class는 bg-red-500으로 잘 들어가 있는데 빨간색이 안 나와요. Tailwind는 코드를 실행하지 않고 파일 글자를 훑어서 이름을 찾는데, 파일 어디에도 bg-red-500이라는 글자가 통째로 없기 때문이에요. 오른쪽처럼 변수에 \"bg-red-500\"을 통째로 적어 두면 만들어져요. 이름은 늘 끝까지 다 적어요. className={`...`}은 따옴표 대신 중괄호 안에 자바스크립트 1강의 템플릿 문자열을 넣은 모양이에요." + PRET + SHOT)
 
 # =====================================================================================================================
 # Part 6: real examples
@@ -593,8 +594,8 @@ P6 = "6. 메뉴 카드 완성하기"
 # xcard: build step by step
 o = [sec("xcard")] + head(P6, "카드 한 장을 클래스를 하나씩 더해 가며 만들어요", EYE)
 stp = [("card1", "배경과 여백", "bg-amber-50 p-10\nbg-white p-6"), ("card2", "카드 모양", "rounded-2xl\nborder\nborder-amber-200\nshadow-md"),
-       ("card3", "글자", "text-2xl font-bold\ntext-amber-700\nmt-2"), ("card4", "가운데", "mx-auto mt-6\nmax-w-sm")]
-o.append(lbl(96, 196, "1파트에서 본 태그만 있는 화면에서 시작해요", SUB, 26))
+       ("card3", "글자", "text-2xl font-bold\ntext-amber-900\ntext-lg text-amber-700\nmt-2"), ("card4", "가운데", "mx-auto mt-6\nmax-w-sm")]
+o.append(lbl(96, 196, "<main><div><h2>아메리카노</h2><p>4500원</p></div></main>에서 시작해요. 1은 main과 div, 2와 4는 div, 3은 h2와 p에 붙여요", SUB, 26))
 for k, (sc_, t_, add) in enumerate(stp):
     x = 96 + k * 440
     b_ = BR(x, 310, 408, sc_, h_css=240, attrs=rise(1 + k))
@@ -602,7 +603,7 @@ for k, (sc_, t_, add) in enumerate(stp):
              + "".join(p(f"position:absolute;left:{x}px;top:{310 + b_.h + 24 + j * 40}px;font-family:{MONO};font-size:24px;font-weight:700;color:{GR};white-space:nowrap", "+ " + e(l)) for j, l in enumerate(add.split("\n")) if l)
              + '</div>')
 o.append(lbl(96, 900, "한 번에 다 적지 않고, 하나 더하고 저장해서 화면을 보고 또 더해요", INK, 30, 6, w=1728))
-W("xcard", o, "이제 앞에서 읽은 이름으로 메뉴 카드 한 장을 만들어 봐요. 출발점은 1파트에서 본, 태그만 있어서 글자만 보이는 화면이에요. 1단계에서 바깥에 bg-amber-50과 p-10, 카드에 bg-white와 p-6을 붙여 배경과 여백을 줬어요. 2단계에서 rounded-2xl, border, border-amber-200, shadow-md로 카드 모양을 냈어요. 3단계에서 메뉴 이름과 가격에 글자 크기, 굵기, 색을 줬어요. 4단계에서 mx-auto, mt-6, max-w-sm으로 카드를 가운데로 모았어요. 이름 하나를 더하고 저장해서 화면을 보고 또 더하는 식으로 해요. 모르는 이름은 그때그때 문서에서 찾아요." + PRET + SHOT, ("p6", "메뉴 카드 완성하기"))
+W("xcard", o, "이제 앞에서 읽은 이름으로 메뉴 카드 한 장을 만들어 봐요. 출발점은 1파트처럼 태그만 있어서 글자만 보이는 화면이고, 바깥이 main, 카드가 div, 메뉴 이름이 h2, 가격이 p예요. 1단계에서 바깥에 bg-amber-50과 p-10, 카드에 bg-white와 p-6을 붙여 배경과 여백을 줬어요. 2단계에서 rounded-2xl, border, border-amber-200, shadow-md로 카드 모양을 냈어요. 3단계에서 메뉴 이름에 text-2xl, font-bold, text-amber-900을, 가격에 text-lg, text-amber-700, mt-2를 줬어요. 4단계에서 mx-auto, mt-6, max-w-sm으로 카드를 가운데로 모았어요. 이름 하나를 더하고 저장해서 화면을 보고 또 더하는 식으로 해요. 모르는 이름은 그때그때 문서에서 찾아요." + PRET + SHOT, ("p6", "메뉴 카드 완성하기"))
 
 # xsoldout
 o = [sec("xsoldout")] + head(P6, "품절 카드는 회색과 가운데 줄, 빨간 표시로 바꿔요", EYE)
@@ -618,10 +619,10 @@ badge = el("soldout", lambda x_: x_["text"].strip() == "품절")
 bx_, by_, bw_, bh_ = bso.rect(badge["rect"], 8)
 o.append(box(2, bx_, by_, bw_, bh_, RED, 4, 22))
 o.append(lbl(96, 650, "rounded-full: 양 끝을 동그랗게 (알약 모양 표시)", RED, 28, 2, w=960))
-o.append(lbl(96, 710, "line-through: 글자 가운데 줄 (60의 text-decoration)", PUR, 28, 3, w=960))
+o.append(lbl(96, 710, "line-through: 글자 가운데 줄 (HTML과 CSS 7강의 text-decoration)", PUR, 28, 3, w=960))
 o.append(lbl(96, 770, "gray 집안 색으로 바꾸면 흐려 보여요", GRAY, 28, 1, w=960))
 o.append(docref(96, 850, "text-decoration-line", 4))
-W("xsoldout", o, "모카가 품절이라 카드 모양을 바꿔 봐요. 카드 배경과 테두리를 gray 집안으로 바꾸고 그림자는 뺐어요. 맨 위에 rounded-full, bg-red-600, text-white로 빨간 알약 모양 품절 표시를 붙였어요. rounded-full은 모서리를 끝까지 둥글게 해서 양 끝이 동그래져요. 메뉴 이름에는 line-through를 붙여 가운데 줄을 그었어요. 60의 text-decoration과 같은 일이에요. 처음 보는 이름이 셋 나왔는데 모두 문서에서 찾은 거예요. 74에서 품절 메뉴에 .soldout class를 붙였던 것과 같은 화면을 이번엔 Tailwind 이름으로 만들었어요." + PRET + SHOT)
+W("xsoldout", o, "모카가 품절이라 카드 모양을 바꿔 봐요. 카드의 bg-white와 border-amber-200을 지우고 bg-gray-100과 border-gray-200을 적었어요. 그림자도 뺐어요. 지우지 않고 더하기만 하면 26쪽에서 본 것처럼 bg-white가 이겨서 흰 카드 그대로예요. 맨 위에 rounded-full, bg-red-600, text-white로 빨간 알약 모양 품절 표시를 붙였어요. rounded-full은 모서리를 끝까지 둥글게 해서 양 끝이 동그래져요. 메뉴 이름에는 line-through를 붙여 가운데 줄을 그었어요. HTML과 CSS 7강의 text-decoration과 같은 일이에요. 처음 보는 이름이 셋 나왔는데 모두 문서에서 찾은 거예요. 자바스크립트 8강에서 품절 메뉴에 .soldout class를 붙였던 것과 같은 화면을 이번엔 Tailwind 이름으로 만들었어요." + PRET + SHOT)
 
 # xfinal
 o = [sec("xfinal")] + head(P6, "메뉴판 완성. 같은 className이 세 번 나와요", EYE)
@@ -635,7 +636,7 @@ o.append(bfn.html())
 o.append(p(f"position:absolute;left:96px;top:{efn.top + efn.h + 30}px;font-size:96px;font-weight:900;line-height:1.4;color:{OR}", "3", COUNT(2) + fade(2)))
 o.append(lbl(160, efn.top + efn.h + 40, "번 복사한 같은 카드 코드", INK, 32, 2))
 o.append(lbl(160, efn.top + efn.h + 90, "카드 모양을 바꾸려면 세 곳을 다 고쳐야 해요", SUB, 28, 3, w=1100))
-W("xfinal", o, "h1 제목 아래에 카드 세 장을 놓아 메뉴판을 완성했어요. 오른쪽은 실제 화면이에요. 카드마다 hover:bg-amber-100을 붙여서 마우스를 올리면 연한 호박색이 돼요. 그런데 왼쪽 코드를 보면 주황으로 칠한 네 줄짜리 카드 코드가 세 번 나와요. 메뉴 이름과 가격만 다르고 긴 className은 똑같아요. 카드 모서리를 조금 바꾸려 해도 세 곳을 다 고쳐야 하고 하나라도 빠뜨리면 카드 모양이 달라져요. 다음 85 챕터에서 이 카드를 MenuCard 컴포넌트로 떼어 내서 한 곳만 고치게 만들어요." + PRET + SHOT)
+W("xfinal", o, "h1 제목 아래에 카드 세 장을 놓아 메뉴판을 완성했어요. 오른쪽은 실제 화면이에요. 카드마다 hover:bg-amber-100을 붙여서 마우스를 올리면 연한 호박색이 돼요. 그런데 왼쪽 코드를 보면 주황으로 칠한 네 줄짜리 카드 코드가 세 번 나와요. 메뉴 이름과 가격만 다르고 긴 className은 똑같아요. 카드 모서리를 조금 바꾸려 해도 세 곳을 다 고쳐야 하고 하나라도 빠뜨리면 카드 모양이 달라져요. 6강에서 버튼과 구역을 컴포넌트로 나누고, 7강에서 이 카드를 MenuCard 컴포넌트로 떼어 내서 한 곳만 고치게 만들어요." + PRET + SHOT)
 
 # recap
 o = [sec("recap")] + head("정리", "하고 싶은 일을 CSS 말로 바꾸고, 문서에서 이름을 찾아요", EYE)
@@ -650,8 +651,8 @@ o.append(f'<div{STAGGER(1)}>' + "".join(
     + p(f"position:absolute;left:0;top:18px;font-size:30px;font-weight:700;color:{INK}", e(a_))
     + p(f"position:absolute;left:424px;top:20px;font-family:{MONO};font-size:27px;font-weight:700;color:{TW};white-space:pre", e(b_))
     + p(f"position:absolute;left:1184px;top:20px;font-family:{MONO};font-size:25px;color:{CSSC};white-space:pre", e(c_)) + '</div>' for k, (a_, b_, c_) in enumerate(rc)) + '</div>')
-o.append(lbl(96, 880, "다음 85: 세 번 복사한 카드를 MenuCard 컴포넌트로 나눠요", TW, 30, 2, w=1728))
-W("recap", o, "오늘 쓴 이름을 하고 싶은 일별로 모았어요. 가운데는 이 덱에서 쓴 Tailwind 이름이고, 오른쪽은 그 이름을 공식 문서에서 찾을 때 칠 낱말이에요. 오른쪽 낱말이 모두 60, 61에서 배운 CSS 속성 이름이라는 게 중요해요. 이름이 기억나지 않으면 오른쪽 낱말로 문서를 찾고, Play에서 조합해 보고, className에 붙여요. 다음 85에서는 세 번 복사한 카드를 컴포넌트로 나눠요.")
+o.append(lbl(96, 880, "다음 6강: 버튼과 구역을 컴포넌트로 나눠요. 카드는 7강에서 나눠요", TW, 30, 2, w=1728))
+W("recap", o, "오늘 쓴 이름을 하고 싶은 일별로 모았어요. 가운데는 이 덱에서 쓴 Tailwind 이름이고, 오른쪽은 그 이름을 공식 문서에서 찾을 때 칠 낱말이에요. 오른쪽 낱말이 모두 HTML과 CSS 7강, 8강에서 배운 CSS 속성 이름이라는 게 중요해요. 이름이 기억나지 않으면 오른쪽 낱말로 문서를 찾고, Play에서 조합해 보고, className에 붙여요. 다음 6강에서는 버튼과 구역을 컴포넌트로 나누고, 세 번 복사한 카드는 7강에서 나눠요.")
 
 # cheatsheet
 o = [sec("cheat")] + head("정리", "한 장 치트시트", EYE)
@@ -659,7 +660,7 @@ groups = [("설치", ["npm install tailwindcss @tailwindcss/vite", "vite.config.
           ("여백 (한 칸 4px)", ["p-6 = padding 24px", "px-10 py-2 = 왼오 40 / 위아래 8", "mt-2 = margin-top 8px", "mx-auto = 가운데"]),
           ("글자", ["text-sm 14 · base 16 · xl 20 · 3xl 30", "font-bold · text-center", "line-through"]),
           ("색 (50 연하게 ~ 950 진하게)", ["text-amber-900 글자", "bg-amber-50 배경", "border-amber-200 테두리"]),
-          ("상자", ["border · rounded-2xl · rounded-full", "shadow-md · max-w-sm"]),
+          ("상자", ["border · rounded-2xl · rounded-full", "shadow-md · max-w-sm", "min-h-screen = 화면 높이만큼"]),
           ("조심할 것", ["JSX는 className", "이름은 끝까지 다 적기", "같은 속성 이름은 하나만"])]
 for k, (t_, ls) in enumerate(groups):
     x = 96 + (k % 3) * 584
@@ -667,10 +668,10 @@ for k, (t_, ls) in enumerate(groups):
     o.append(f'<div{rise(1)}{DELAY(k * 70)} style="position:absolute;left:{x}px;top:{y}px;width:556px;height:330px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};padding:26px 28px">'
              + p(f"font-size:28px;font-weight:900;color:{TW};margin-bottom:14px", e(t_))
              + "".join(p(f"font-family:{MONO};font-size:{19 if k == 0 else 22}px;line-height:1.75;color:{INK};white-space:nowrap", e(l)) for l in ls) + '</div>')
-o.append(p(f"position:absolute;left:96px;top:930px;font-size:24px;color:{SUB}", "찾아보기: tailwindcss.com/docs · tailwindcomponents.com/cheatsheet · play.tailwindcss.com", fade(2)))
+o.append(p(f"position:absolute;left:96px;top:930px;font-size:24px;color:{SUB}", "찾아보기: tailwindcss.com/docs · creative-tim.com/twcomponents/cheatsheet · play.tailwindcss.com", fade(2)))
 W("cheat", o, "오늘 내용을 한 장에 모았어요. 설치 세 줄, 여백, 글자, 색, 상자, 조심할 것이에요. 이 장은 외우라고 만든 게 아니라 막혔을 때 펼쳐 보는 용도예요. 여기 없는 이름은 아래 세 곳에서 찾아요.")
 
 PARTS = [("Settings", TW, "왜 쓰고 어떻게 넣나", "why", "reset"), ("Book", BL, "클래스 이름 읽기", "anatomy", "hover"), ("Search", OR, "찾아 쓰는 습관", "tools", "play"),
          ("Code", CSSC, "CSS 파일과 비교", "compare", "procon"), ("Warning", RED, "자주 하는 실수", "eclass", "edynamic"), ("Star", GR, "메뉴 카드 완성하기", "xcard", "cheat")]
-TOC_FOOT = lambda page: "81에서 만든 ~/my-cafe의 App.tsx에서 이어서 해요"
-TOC_NOTE = "오늘은 여섯 파트예요. 1파트에서 Tailwind를 my-cafe에 넣고, 2파트에서 클래스 이름 읽는 법을 봐요. 3파트는 강사님이 수업에서 강조한 찾아 쓰는 습관이고, 4파트에서 60, 61의 CSS 파일과 견줘요. 5파트는 자주 하는 실수, 6파트는 메뉴 카드를 완성하는 실제 예제예요."
+TOC_FOOT = lambda page: "2강에서 만든 ~/my-cafe의 App.tsx에서 이어서 해요"
+TOC_NOTE = "오늘은 여섯 파트예요. 1파트에서 Tailwind를 my-cafe에 넣고, 2파트에서 클래스 이름 읽는 법을 봐요. 3파트는 강사님이 수업에서 강조한 찾아 쓰는 습관이고, 4파트에서 HTML과 CSS 7강, 8강의 CSS 파일과 견줘요. 5파트는 자주 하는 실수, 6파트는 메뉴 카드를 완성하는 실제 예제예요."

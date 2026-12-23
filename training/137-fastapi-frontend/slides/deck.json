@@ -1,0 +1,100 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-21T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "React와 Next.js에 붙이기",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "why_log",
+    "big",
+    "origin",
+    "allow",
+    "proxy_big",
+    "proxy_code",
+    "proxy_curl",
+    "cors_code",
+    "cors_curl",
+    "preflight",
+    "compare",
+    "order_code",
+    "order_ok",
+    "order_400",
+    "order_cmp",
+    "next_code",
+    "next_curl",
+    "next_table",
+    "e_rewrite",
+    "e_origin",
+    "e_off",
+    "e_422",
+    "e_bottom",
+    "x_yuja",
+    "x_latte",
+    "x_stale",
+    "trouble",
+    "recap",
+    "map"
+  ],
+  "sections": {
+    "p1": {
+      "description": "왜 막히나요",
+      "start": "why"
+    },
+    "p2": {
+      "description": "큰 그림",
+      "start": "big"
+    },
+    "p3": {
+      "description": "길 하나: Vite proxy",
+      "start": "proxy_big"
+    },
+    "p4": {
+      "description": "길 둘: CORSMiddleware",
+      "start": "cors_code"
+    },
+    "p5": {
+      "description": "두 길 비교",
+      "start": "compare"
+    },
+    "p6": {
+      "description": "주문 보내기",
+      "start": "order_code"
+    },
+    "p7": {
+      "description": "Next.js 서버 컴포넌트",
+      "start": "next_code"
+    },
+    "p8": {
+      "description": "자주 나는 오류",
+      "start": "e_rewrite"
+    },
+    "p9": {
+      "description": "실제 상황",
+      "start": "x_yuja"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

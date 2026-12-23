@@ -270,8 +270,8 @@ def person_dot(who, x, y, size=120, pre=""):
 # =====================================================================
 # cover
 cov = [f'<section id="cover" data-transition="fade" style="background:#1D2330;color:#F6F5F1;font-family:{SANS};padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#8FB3FF">풀스택 AI/AX 엔지니어 · 06</p>',
-       '<h1 style="font-size:92px;font-weight:900;line-height:1.2;color:#F6F5F1">팀 레포에서<br>같이 작업하고<br><span'+SLAM(1)+' style="display:inline-block">충돌 풀기</span></h1>',
+       '<p style="font-size:28px;font-weight:700;color:#8FB3FF">풀스택 AI/AX 엔지니어 · 터미널과 Git 7강</p>',
+       '<h1 style="font-size:92px;font-weight:900;line-height:1.2;color:#F6F5F1">함께 작업하고<br><span'+SLAM(1)+' style="display:inline-block">충돌 해결하기</span></h1>',
        '<p style="font-size:36px;line-height:1.45;color:#BFC6D4">셋이 한 저장소에 push하고 pull하다<br>엉키는 순간을 일부러 만들고 풀어 봐요</p>']
 cov.append(f'<div style="position:absolute;left:1220px;top:270px;width:520px;height:140px;border-radius:24px;background:#2A3242;display:flex;flex-direction:row;gap:18px;align-items:center;justify-content:center">'
            f'<x-icon name="Cloud" style="width:56px;height:56px;color:#B9A5F5"></x-icon>' + p("font-size:40px;font-weight:700;line-height:1;color:#F6F5F1", "GitHub") + '</div>')
@@ -370,7 +370,7 @@ nr += steps_list(1240, 290, 584, [("이름은 team-intro", "소문자와 하이�
                                    ("Add README를 켜요", "첫 커밋이 생겨서 바로 clone할 수 있어요"), ("Create repository", "주소는 github.com/kim/team-intro")], OR)
 nr += [cursor(1, fx + 600, fy + 160), cursor(2, fx + 380, fy + 296), cursor_off(3), zoom(3, fx - 30, fy + 330, 640, 160, pad=30, max_scale=1.8), zoom_off(4),
        cursor(4, fx + 250, fy + 600), cursor_off(5)]
-W("new-repo", nr, "오른쪽 위 + 버튼에서 New repository를 눌러요. 02에서는 README 없이 빈 저장소를 만들었어요. 팀 레포는 README를 켜서 만들어요. Initial commit이 하나 생겨서 셋이 바로 clone할 수 있어요. GitHub 화면은 자주 바뀌어요. 체크 상자로 보이면 Add a README file을 체크해요.")
+W("new-repo", nr, "오른쪽 위 + 버튼에서 New repository를 눌러요. 2강에서는 README 없이 빈 저장소를 만들었어요. 팀 레포는 README를 켜서 만들어요. Initial commit이 하나 생겨서 셋이 바로 clone할 수 있어요. GitHub 화면은 자주 바뀌어요. 체크 상자로 보이면 Add a README file을 체크해요.")
 
 # invite: the settings window leads, the invitation lee sees straddles its right edge
 iv = [sec("invite")] + head("1부 · 팀 레포 준비", "kim이 초대하고, 팀원이 수락해요", BL)
@@ -419,7 +419,7 @@ cf.append(f'<div{bi("rise", 3)} style="position:absolute;left:96px;top:830px;wid
           f'<x-icon name="Warning" style="width:52px;height:52px;color:{RED}"></x-icon>'
           + '<div style="display:flex;flex-direction:column;gap:10px">' + p(f"font-family:{MONO};font-size:30px;font-weight:700;line-height:1.3;color:{RED}", "fatal: Need to specify how to reconcile divergent branches.")
           + p(f"font-size:28px;line-height:1.45;color:{INK}", "설정을 안 하면 오늘 실습 중간에 pull이 이 메시지로 멈춰요. {{pg:nocfg}}쪽에서 다시 봐요.") + '</div></div>')
-W("config", cf, "03에서 본 설정이에요. 아직 안 했다면 셋 다 지금 쳐요. 출력은 없어요. --global이라 내 컴퓨터의 모든 저장소에 적용돼서 한 번만 하면 돼요. 이 설정이 없으면 내 main과 GitHub main이 갈라졌을 때 pull이 어떻게 합칠지 물으면서 fatal로 멈춰요. 오늘 실습은 그 상황이 반드시 생겨요. git config --global pull.rebase로 값을 확인할 수 있어요. false가 나오면 된 거예요. rebase는 08에서 다른 합치는 방법과 비교해 봐요.")
+W("config", cf, "4강에서 본 설정이에요. 아직 안 했다면 셋 다 지금 쳐요. 출력은 없어요. --global이라 내 컴퓨터의 모든 저장소에 적용돼서 한 번만 하면 돼요. 이 설정이 없으면 내 main과 GitHub main이 갈라졌을 때 pull이 어떻게 합칠지 물으면서 fatal로 멈춰요. 오늘 실습은 그 상황이 반드시 생겨요. git config --global pull.rebase로 값을 확인할 수 있어요. false가 나오면 된 거예요. rebase는 9강에서 다른 합치는 방법과 비교해 봐요.")
 
 # =====================================================================
 # part 2: different files
@@ -446,7 +446,7 @@ scene("a3", f"{P2} · lee", "pull 하면 다른 파일이라 저절로 합쳐져
        ("o", "   7f7794e..11f6ff4  main       -> origin/main"), ("g", "Merge made by the 'ort' strategy."), ("o", " kim.md | 1 +"), ("o", " 1 file changed, 1 insertion(+)"),
        ("$", "git log --oneline"), ("o", "3c66163 (HEAD -> main) Merge branch 'main' of https://github.com/kim/team-intro"), ("o", "a078082 docs: lee 자기소개 추가"),
        ("o", "11f6ff4 (origin/main, origin/HEAD) docs: kim 자기소개 추가"), ("o", "7f7794e Initial commit")],
-      "pull은 kim의 커밋을 받아 와서 lee의 커밋과 합쳐요. kim은 kim.md, lee는 lee.md만 건드렸으니 Git이 알아서 합쳐요. 03에서 본 merge 커밋과 같은 흰 점이 생겨요. 이 merge 커밋은 아직 lee 컴퓨터에만 있어요. 그래서 다음에 push해야 해요. 중간에 vim이 열리는데 다음 장에서 봐요. pull 출력의 create mode 줄은 뺐어요.",
+      "pull은 kim의 커밋을 받아 와서 lee의 커밋과 합쳐요. kim은 kim.md, lee는 lee.md만 건드렸으니 Git이 알아서 합쳐요. 3강에서 본 merge 커밋과 같은 흰 점이 생겨요. 이 merge 커밋은 아직 lee 컴퓨터에만 있어요. 그래서 다음에 push해야 해요. 중간에 vim이 열리는데 다음 장에서 봐요. pull 출력의 create mode 줄은 뺐어요.",
       labels=[("lee", "흰 점이 kim과 lee의 커밋을 잇는 merge 커밋이에요", GR, 1300)],
       arrive={"lee": (1, "KM", "gh")})
 
@@ -469,7 +469,7 @@ for i, (k, t) in enumerate([("Esc", "입력 모드 끝내기"), (":wq", "저장�
     if i < 2:
         vm.append(f'<x-shape kind="arrow-right"{bi("fade", 2)}{DELAY(i * 260 + 130)} style="position:absolute;left:{kx + 266}px;top:{ky + 38}px;width:28px;height:28px;background:#B9B5AA"></x-shape>')
 vm.append(p(f"position:absolute;left:1020px;top:{ky + 14}px;width:800px;font-size:30px;font-weight:700;line-height:1.5;color:{INK}", "메시지를 그대로 두고 저장하고 닫으면 pull이 끝나요.", bi("fade", 3)))
-W("vim", vm, "pull이 merge 커밋을 만들 때 메시지 편집기가 열려요. 03에서 merge할 때 본 화면과 같아요. 첫 줄이 메시지이고 #으로 시작하는 줄은 무시돼요. 그대로 두고 Esc, :wq, Enter를 치면 닫히면서 pull이 끝나요. VS Code가 편집기로 설정된 사람은 탭이 열려요. 그 탭을 닫으면 돼요. 화면 아래 상태 줄은 사람마다 조금 달라요.")
+W("vim", vm, "pull이 merge 커밋을 만들 때 메시지 편집기가 열려요. 3강에서 merge할 때 본 화면과 같아요. 첫 줄이 메시지이고 #으로 시작하는 줄은 무시돼요. 그대로 두고 Esc, :wq, Enter를 치면 닫히면서 pull이 끝나요. VS Code가 편집기로 설정된 사람은 탭이 열려요. 그 탭을 닫으면 돼요. 화면 아래 상태 줄은 사람마다 조금 달라요.")
 
 # no config
 nc = [sec("nocfg")] + head(f"{P2} · lee", "설정을 안 했다면 pull이 멈춰요", RED)
@@ -498,14 +498,14 @@ scene("a5", f"{P2} · kim", "새 커밋이 없는 kim은 fast-forward로 따라�
       {"gh": (S_M, None), "kim": (S_M, FA), "lee": (S_M, FA), "park": (S_I, F0)}, "kim",
       [("$", "git pull origin main"), ("o", "From https://github.com/kim/team-intro"), ("o", " * branch            main       -> FETCH_HEAD"), ("o", "   11f6ff4..3c66163  main       -> origin/main"),
        ("o", "Updating 11f6ff4..3c66163"), ("g", "Fast-forward"), ("o", " lee.md | 1 +"), ("o", " 1 file changed, 1 insertion(+)"), ("o", " create mode 100644 lee.md")],
-      "kim은 push한 뒤로 커밋한 게 없어요. 받아 온 커밋을 그대로 이어 붙이면 되니까 03에서 본 fast-forward예요. merge 커밋이 새로 생기지 않고 vim도 안 열려요. main 이름표만 앞으로 옮겨요. 이제 kim 폴더에도 lee.md가 생겼어요.",
+      "kim은 push한 뒤로 커밋한 게 없어요. 받아 온 커밋을 그대로 이어 붙이면 되니까 3강에서 본 fast-forward예요. merge 커밋이 새로 생기지 않고 vim도 안 열려요. main 이름표만 앞으로 옮겨요. 이제 kim 폴더에도 lee.md가 생겼어요.",
       labels=[("kim", "main 이름표만 앞으로 옮겨요", BL)], arrive={"kim": (1, "LM", "gh")}, hot=None)
 scene("a6", f"{P2} · park", "park은 fetch로 먼저 보고 시작해요",
       {"gh": (S_M, None), "kim": (S_M, FA), "lee": (S_M, FA), "park": (repo("I", ghost="KLM"), F0)}, "park",
       [("$", "git fetch origin"), ("o", "From https://github.com/kim/team-intro"), ("o", "   7f7794e..3c66163  main       -> origin/main"),
        ("$", "git log --oneline"), ("o", "7f7794e (HEAD -> main) Initial commit"), ("$", "git log --oneline origin/main"),
        ("o", "3c66163 (origin/main, origin/HEAD) Merge branch 'main' of https://github.com/kim/team-intro"), ("o", "a078082 docs: lee 자기소개 추가"), ("o", "11f6ff4 docs: kim 자기소개 추가"), ("o", "7f7794e (HEAD -> main) Initial commit")],
-      "park은 그동안 쉬고 있었어요. 작업을 시작하기 전에 팀원이 무엇을 올렸는지 먼저 봐요. 02에서 배운 대로 git fetch origin 뒤에 두 log를 비교해요. origin/main 쪽에만 커밋 세 개가 더 있어요. 그림의 점선 점이 그 세 개예요. fetch는 받아만 와서 폴더의 파일은 아직 README.md 하나예요.",
+      "park은 그동안 쉬고 있었어요. 작업을 시작하기 전에 팀원이 무엇을 올렸는지 먼저 봐요. 2강에서 배운 대로 git fetch origin 뒤에 두 log를 비교해요. origin/main 쪽에만 커밋 세 개가 더 있어요. 그림의 점선 점이 그 세 개예요. fetch는 받아만 와서 폴더의 파일은 아직 README.md 하나예요.",
       labels=[("lee", "점선 점은 origin/main에만 있어요. 파일은 그대로예요.", PUR, 820)], arrive={"park": (1, "KLM", "gh")}, extra=[pulse(2, "park-om")])
 scene("a7", f"{P2} · park", "pull 하면 넷이 같아져요",
       {"gh": (S_M, None), "kim": (S_M, FA), "lee": (S_M, FA), "park": (S_M, FA)}, "park",
@@ -522,7 +522,7 @@ scene("b1", f"{P3} · kim", "kim이 README.md 첫 줄을 바꿔 먼저 올려요
       [("$", "git diff"), ("o", "--- a/README.md"), ("o", "+++ b/README.md"), ("o", "@@ -1 +1 @@"), ("r", "-# team-intro"), ("g", "+# 깃벗 팀"),
        ("$", "git add README.md"), ("$", 'git commit -m "docs: 팀 이름을 깃벗으로 정하기"'), ("o", "[main 0586354] docs: 팀 이름을 깃벗으로 정하기"),
        ("$", "git push origin main"), ("g", "   3c66163..0586354  main -> main")],
-      "이번엔 팀 이름을 정해요. kim이 README.md 첫 줄을 # 깃벗 팀으로 바꾸고 push했어요. 04에서 배운 git diff로 바뀐 줄을 확인했어요. 이번에도 kim이 먼저 올려서 그냥 올라가요. diff의 diff --git, index 줄과 push의 To 줄은 뺐어요.",
+      "이번엔 팀 이름을 정해요. kim이 README.md 첫 줄을 # 깃벗 팀으로 바꾸고 push했어요. 5강에서 배운 git diff로 바뀐 줄을 확인했어요. 이번에도 kim이 먼저 올려서 그냥 올라가요. diff의 diff --git, index 줄과 push의 To 줄은 뺐어요.",
       labels=[("kim", "첫 줄을 # 깃벗 팀으로 바꿨어요", BL)], arrive={"gh": (1, "N", "kim")}, transition="fade")
 scene("b2", f"{P3} · lee", "lee도 같은 줄을 바꿔서 또 거절돼요",
       {"gh": (S_N, None), "kim": (S_N, FA), "lee": (S_O, FA), "park": (S_M, FA)}, "lee",
@@ -535,7 +535,7 @@ scene("b3", f"{P3} · lee", "pull 하면 같은 줄이라 CONFLICT가 나요",
       [("$", "git pull origin main"), ("o", "From https://github.com/kim/team-intro"), ("o", "   3c66163..0586354  main       -> origin/main"), ("o", "Auto-merging README.md"),
        ("r", "CONFLICT (content): Merge conflict in README.md"), ("r", "Automatic merge failed; fix conflicts and then commit the result."),
        ("$", "git status"), ("o", "You have unmerged paths."), ("o", "  (fix conflicts and run \"git commit\")"), ("o", "  (use \"git merge --abort\" to abort the merge)"), ("r", "\tboth modified:   README.md")],
-      "pull이 kim의 커밋을 받아 합치려다 README.md에서 멈췄어요. 두 사람이 같은 줄을 고쳐서예요. 고를 때까지 merge 커밋이 안 생겨요. lee 칸을 보면 두 갈래가 아직 안 이어졌어요. git status가 알려 주듯 파일을 고치고 commit 하면 이어져요. 겁나면 03에서 배운 git merge --abort로 pull 전으로 돌아갈 수 있어요. pull의 * branch 줄은 빼고 status 출력은 일부만 옮겼어요.",
+      "pull이 kim의 커밋을 받아 합치려다 README.md에서 멈췄어요. 두 사람이 같은 줄을 고쳐서예요. 고를 때까지 merge 커밋이 안 생겨요. lee 칸을 보면 두 갈래가 아직 안 이어졌어요. git status가 알려 주듯 파일을 고치고 commit 하면 이어져요. 겁나면 4강에서 배운 git merge --abort로 pull 전으로 돌아갈 수 있어요. pull의 * branch 줄은 빼고 status 출력은 일부만 옮겼어요.",
       labels=[("lee", "두 갈래가 아직 안 이어졌어요", RED, 800)], hot=(4, "ring", RED), badges={"lee": ("충돌 중", RED)})
 
 # conflict file: the file leads; the two halves are named on the drawing
@@ -568,7 +568,7 @@ cr.append(f'<div{bi("rise", 3)} style="position:absolute;left:96px;top:826px;wid
           f'<x-icon name="Chat" style="width:64px;height:64px;color:{RED}"></x-icon>'
           + '<div style="display:flex;flex-direction:column;gap:14px">' + p(f"font-size:40px;font-weight:700;line-height:1.3;color:{INK}", "어느 쪽을 남길지 팀이 말로 정해요")
           + p(f"font-size:30px;line-height:1.5;color:{SUB}", "둘 중 하나, 둘 다, 새 이름 모두 돼요. 정한 내용만 남기고 표시 세 줄(&lt;&lt;&lt;, ===, &gt;&gt;&gt;)은 지워요.") + '</div></div>')
-W("b4", cr, "03 충돌 시나리오 5와 같은 모양이에요. 위쪽 HEAD 아래가 lee 자기 것, 아래쪽이 GitHub에서 받아 온 kim의 것이에요. pull로 생긴 충돌은 아래 이름이 브랜치 대신 커밋 해시예요. 해시는 kim의 커밋 0586354예요. 화면에서는 뒤를 줄였어요. 여기서 Git이 대신 정해 줄 수 없으니 팀원과 이야기해서 정해요. 오늘은 깃벗 팀으로 정했다고 해요. VS Code로 열면 Accept Current Change 같은 버튼이 보여요. 눌러도 되고 직접 지워도 돼요.")
+W("b4", cr, "4강 충돌 시나리오 5와 같은 모양이에요. 위쪽 HEAD 아래가 lee 자기 것, 아래쪽이 GitHub에서 받아 온 kim의 것이에요. pull로 생긴 충돌은 아래 이름이 브랜치 대신 커밋 해시예요. 해시는 kim의 커밋 0586354예요. 화면에서는 뒤를 줄였어요. 여기서 Git이 대신 정해 줄 수 없으니 팀원과 이야기해서 정해요. 오늘은 깃벗 팀으로 정했다고 해요. VS Code로 열면 Accept Current Change 같은 버튼이 보여요. 눌러도 되고 직접 지워도 돼요.")
 
 scene("b5", f"{P3} · lee", "고쳐서 commit 하면 두 갈래가 이어지고 push가 돼요",
       {"gh": (S_X, None), "kim": (S_N, FA), "lee": (S_X, FA), "park": (S_M, FA)}, "lee",
@@ -717,16 +717,16 @@ def pr_page(sid, title, num, author, branch, ok, notes, n):
     W(sid, o, notes)
 
 
-case("c1", "lee", "일을 시작할 땐 main을 받고 새 브랜치를 만들어요", "06 실습을 마친 팀이 이제 각자 브랜치에서 일해요. lee가 자기소개를 쓰려고 해요.",
+case("c1", "lee", "일을 시작할 땐 main을 받고 새 브랜치를 만들어요", "교안의 5부 준비 칸으로 레포를 맞춘 뒤 시작해요. lee가 새 브랜치에서 자기소개를 쓰려고 해요.",
      [("$", "git checkout main"), ("o", "Already on 'main'"), ("o", "Your branch is up to date with 'origin/main'."),
       ("$", "git pull origin main"), ("o", "From https://github.com/kim/team-intro"), ("o", " * branch            main       -> FETCH_HEAD"), ("o", "Already up to date."),
       ("$", "git checkout -b feature/lee-intro"), ("g", "Switched to a new branch 'feature/lee-intro'")],
      "순서는 늘 같아요. main으로 가서 pull, 그다음 새 브랜치.",
-     "브랜치를 만들기 전에 main을 최신으로 맞추는 게 첫 단계예요. 오래된 main에서 브랜치를 만들면 팀원이 이미 합친 내용 없이 시작해서 나중에 충돌이 나기 쉬워요. 03 7부의 순서와 같아요. 이 파트의 출력은 tools/cases.sh로 새 저장소에서 실제로 실행했어요. README.md는 # 깃벗 팀, 소개: 준비 중, ## 멤버 세 부분으로 시작해요. 해시는 06 앞 파트와 달라요.",
+     "브랜치를 만들기 전에 main을 최신으로 맞추는 게 첫 단계예요. 오래된 main에서 브랜치를 만들면 팀원이 이미 합친 내용 없이 시작해서 나중에 충돌이 나기 쉬워요. 4강 2부의 순서와 같아요. 이 파트는 README.md 하나만 있는 레포에서 시작해요. README.md는 # 깃벗 팀, 소개: 준비 중, ## 멤버 세 부분이에요. 3부까지 마친 레포에는 kim.md와 lee.md가 이미 있어서 다음 장의 commit이 nothing to commit으로 끝나요. 따라 치려면 교안의 5부 준비 칸부터 쳐요. 출력은 tools/cases.sh로 새 저장소에서 실제로 실행해서 해시가 내 화면과 달라요.",
      (0, "lspot", GR, [(0, 3), (3, 4), (7, 2)]), start=True)
 case("c2", "lee", "커밋하고 내 브랜치를 push해요", "lee.md를 만들어 커밋했어요. main이 아니라 feature/lee-intro를 올려요.",
      [("$", 'echo "안녕하세요, lee예요" > lee.md'), ("$", "git add lee.md"), ("$", 'git commit -m "docs: lee 자기소개 추가"'),
-      ("o", "[feature/lee-intro 6fb7cc2] docs: lee 자기소개 추가"), ("o", " 1 file changed, 1 insertion(+)"), ("o", " create mode 100644 lee.md"),
+      ("o", "[feature/lee-intro 60a70ff] docs: lee 자기소개 추가"), ("o", " 1 file changed, 1 insertion(+)"), ("o", " create mode 100644 lee.md"),
       ("$", "git push origin feature/lee-intro"), ("o", "To https://github.com/kim/team-intro.git"), ("g", " * [new branch]      feature/lee-intro -> feature/lee-intro")],
      "push origin 뒤에 브랜치 이름을 적어요. GitHub에 같은 이름 브랜치가 생겨요.",
      "main 대신 내 브랜치 이름을 적어서 push해요. 브랜치는 내 것이라 거절될 일이 거의 없어요. 실제 GitHub은 이 출력 사이에 remote: Create a pull request for 'feature/lee-intro' on GitHub by visiting: 줄과 주소를 함께 보여 줘요. 그 주소를 열거나 GitHub 레포 화면의 노란 Compare & pull request 버튼을 눌러 PR을 만들어요.",
@@ -734,45 +734,45 @@ case("c2", "lee", "커밋하고 내 브랜치를 push해요", "lee.md를 만들�
 pr_page("c2-pr", "PR을 만들면 GitHub이 합칠 수 있는지 알려 줘요", 1, "lee", "feature/lee-intro", True,
         "PR 제목과 설명을 적고 Create pull request를 누르면 이 화면이 돼요. 초록 체크는 main과 충돌이 없다는 뜻이에요. 팀원이 Files changed 탭에서 바뀐 내용을 보고 괜찮으면 Merge pull request를 눌러요. GitHub 화면은 자주 바뀌어서 모양은 조금 다를 수 있어요.", 2)
 case("c3", "lee", "PR이 합쳐지면 main을 받고 다음 브랜치로 가요", "kim이 lee의 PR #1을 Merge했어요. lee 컴퓨터의 main은 아직 옛날 그대로예요.",
-     [("$", "git checkout main"), ("o", "Switched to branch 'main'"), ("$", "git pull origin main"), ("o", "   93715e4..ec7283e  main       -> origin/main"), ("o", "Updating 93715e4..ec7283e"), ("g", "Fast-forward"), ("o", " lee.md | 1 +"),
-      ("$", "git branch -d feature/lee-intro"), ("o", "Deleted branch feature/lee-intro (was 6fb7cc2)."),
+     [("$", "git checkout main"), ("o", "Switched to branch 'main'"), ("$", "git pull origin main"), ("o", "   b3c10b9..baaf87d  main       -> origin/main"), ("o", "Updating b3c10b9..baaf87d"), ("g", "Fast-forward"), ("o", " lee.md | 1 +"),
+      ("$", "git branch -d feature/lee-intro"), ("o", "Deleted branch feature/lee-intro (was 60a70ff)."),
       ("$", "git checkout -b feature/lee-hobby"), ("g", "Switched to a new branch 'feature/lee-hobby'"),
-      ("$", "git log --oneline"), ("o", "ec7283e (HEAD -> feature/lee-hobby, ..., main) Merge pull request #1 from lee/feature/lee-intro")],
+      ("$", "git log --oneline"), ("o", "baaf87d (HEAD -> feature/lee-hobby, ..., main) Merge pull request #1 from kim/feature/lee-intro")],
      "합쳐진 브랜치는 지우고, 다음 일은 최신 main에서 새 브랜치로 시작해요.",
-     "PR은 GitHub에서 합쳐져서 내 컴퓨터 main은 모르는 상태예요. main으로 가서 pull 하면 Merge pull request #1 커밋까지 받아요. 다 쓴 브랜치는 git branch -d로 지워요. 이미 합쳐져서 지워도 내용은 main에 남아요. pull의 From 줄과 log의 이름표 일부는 줄였어요. 03 7부와 같은 순서예요.",
+     "PR은 GitHub에서 합쳐져서 내 컴퓨터 main은 모르는 상태예요. main으로 가서 pull 하면 Merge pull request #1 커밋까지 받아요. from kim/feature/lee-intro의 kim은 레포 주인 이름이에요. lee가 올린 PR이어도 같은 레포의 브랜치면 주인 이름이 붙어요. 다 쓴 브랜치는 git branch -d로 지워요. 이미 합쳐져서 지워도 내용은 main에 남아요. pull의 From 줄과 log의 이름표 일부는 줄였어요. 4강 2부와 같은 순서예요.",
      (7, "spot", GR, 2))
 case("c4", "kim", "다른 파일을 고친 PR 두 개는 둘 다 바로 합쳐져요", "kim은 kim.md, lee는 lee.md를 고쳐서 PR #2, #3을 올렸어요. 둘 다 No conflicts예요.",
-     [("#", "# GitHub에서 PR #2, #3을 차례로 Merge"), ("$", "git checkout main"), ("$", "git pull origin main"), ("o", "Updating ec7283e..09e7497"), ("g", "Fast-forward"),
+     [("#", "# GitHub에서 PR #2, #3을 차례로 Merge"), ("$", "git checkout main"), ("$", "git pull origin main"), ("o", "Updating baaf87d..fe01e60"), ("g", "Fast-forward"),
       ("o", " kim.md | 1 +"), ("o", " lee.md | 1 +"), ("o", " 2 files changed, 2 insertions(+)"),
-      ("$", "git log --oneline"), ("o", "09e7497 (HEAD -> main, origin/main, origin/HEAD) Merge pull request #3 from lee/feature/lee-hobby"),
-      ("o", "4da19b6 Merge pull request #2 from kim/feature/kim-intro")],
+      ("$", "git log --oneline"), ("o", "fe01e60 (HEAD -> main, origin/main, origin/HEAD) Merge pull request #3 from kim/feature/lee-hobby"),
+      ("o", "d3c72b9 Merge pull request #2 from kim/feature/kim-intro")],
      "PR 순서와 상관없이 둘 다 Merge돼요. 끝나면 각자 main에서 pull 해요.",
-     "2부의 다른 파일 장면을 브랜치로 한 거예요. GitHub이 #2를 합친 뒤에도 #3은 다른 파일만 고쳐서 바로 합칠 수 있어요. 둘 다 합친 뒤 kim과 lee 모두 main으로 가서 pull 해요. lee 쪽 출력도 같아요. pull의 From 줄과 log 아래 세 줄은 뺐어요.",
+     "2부의 다른 파일 장면을 브랜치로 한 거예요. GitHub이 #2를 합친 뒤에도 #3은 다른 파일만 고쳐서 바로 합칠 수 있어요. 둘 다 합친 뒤 kim과 lee 모두 main으로 가서 pull 해요. lee 쪽 출력도 같아요. checkout 출력, pull의 From 줄, log의 아래 줄들은 뺐어요.",
      (9, "spot", BL, 2), tcol=GR)
 pr_page("c5-pr", "같은 줄을 고친 PR은 Merge 버튼이 막혀요", 5, "lee", "feature/team-about-lee", False,
         "kim의 PR #4가 README.md의 소개 줄을 깃 공부 모임으로 바꿔 먼저 합쳐졌어요. lee도 같은 줄을 매주 화요일 스터디로 바꿔 PR #5를 올렸어요. GitHub이 충돌을 알려 주고 Merge 버튼을 막아요. GitHub 웹에서 Resolve conflicts로 풀 수도 있지만 수업에서는 3부처럼 터미널에서 풀어요.", 5)
 case("c5", "lee", "내 브랜치에서 main을 받아 충돌을 풀어요", "lee는 feature/team-about-lee 브랜치에 그대로 있어요. 여기로 GitHub main을 받아 와요.",
-     [("$", "git pull origin main"), ("o", "   09e7497..66421a6  main       -> origin/main"), ("o", "Auto-merging README.md"), ("r", "CONFLICT (content): Merge conflict in README.md"),
-      ("$", "cat README.md"), ("o", "# 깃벗 팀"), ("o", ""), ("o", "<<<<<<< HEAD"), ("g", "소개: 매주 화요일 스터디"), ("o", "======="), ("o", "소개: 깃 공부 모임"), ("o", ">>>>>>> 66421a6213c2e39598e99a657405f57421cbd26d"), ("o", ""), ("o", "## 멤버")],
+     [("$", "git pull origin main"), ("o", "   fe01e60..3d5f808  main       -> origin/main"), ("o", "Auto-merging README.md"), ("r", "CONFLICT (content): Merge conflict in README.md"),
+      ("$", "cat README.md"), ("o", "# 깃벗 팀"), ("o", ""), ("o", "<<<<<<< HEAD"), ("g", "소개: 매주 화요일 스터디"), ("o", "======="), ("o", "소개: 깃 공부 모임"), ("o", ">>>>>>> 3d5f808dda836f7ec7500375d92dee60b1d8033f"), ("o", ""), ("o", "## 멤버")],
      "checkout main 하지 않고 내 브랜치에서 git pull origin main을 쳐요. 충돌은 3부와 똑같이 읽어요.",
      "충돌을 푸는 곳은 PR을 올린 내 브랜치예요. checkout main 하지 않고 그대로 git pull origin main을 쳐서 GitHub main을 내 브랜치로 합쳐요. 위 HEAD가 lee 것, 아래가 main에 먼저 들어간 kim 것이에요. From 줄은 뺐어요.",
      (3, "ring", RED, 1), tcol=RED)
 case("c5b", "lee", "고쳐서 같은 브랜치로 다시 push하면 PR이 살아나요", "둘을 합쳐 소개: 매주 화요일 깃 공부 모임으로 정했어요.",
-     [("#", "# README.md를 고쳐 저장"), ("$", "git add README.md"), ("$", 'git commit -m "fix: 팀 소개 충돌 해결"'), ("o", "[feature/team-about-lee da0214b] fix: 팀 소개 충돌 해결"),
-      ("$", "git push origin feature/team-about-lee"), ("o", "To https://github.com/kim/team-intro.git"), ("g", "   af3284d..da0214b  feature/team-about-lee -> feature/team-about-lee"),
+     [("#", "# README.md를 고쳐 저장"), ("$", "git add README.md"), ("$", 'git commit -m "fix: 팀 소개 충돌 해결"'), ("o", "[feature/team-about-lee 57ee1d9] fix: 팀 소개 충돌 해결"),
+      ("$", "git push origin feature/team-about-lee"), ("o", "To https://github.com/kim/team-intro.git"), ("g", "   7d2d977..57ee1d9  feature/team-about-lee -> feature/team-about-lee"),
       ("#", "# PR #5가 다시 초록색이 되면 Merge, 그다음 모두 main에서 pull")],
      "같은 브랜치로 push하면 열린 PR에 커밋이 더해지고, Merge 버튼이 다시 살아나요.",
      "새 PR을 만들 필요 없어요. 같은 브랜치에 push하면 PR #5에 해결 커밋이 붙고 충돌 표시가 사라져요. Merge한 뒤에는 케이스 3처럼 모두 main으로 가서 pull 해요.",
      (6, "underline", GR, 1))
 case("c6", "lee", "고친 파일이 있는데 pull 하면 멈춰요", "lee가 main에서 README.md에 - lee를 적고 커밋 전이에요. 그사이 kim의 - kim이 main에 합쳐졌어요.",
-     [("$", 'echo "- lee" >> README.md'), ("$", "git pull origin main"), ("o", "   2647d0e..1ef2620  main       -> origin/main"),
+     [("$", 'echo "- lee" >> README.md'), ("$", "git pull origin main"), ("o", "   65aa394..e5b4340  main       -> origin/main"),
       ("r", "error: Your local changes to the following files would be overwritten by merge:"), ("r", "\tREADME.md"), ("o", "Please commit your changes or stash them before you merge."), ("o", "Aborting")],
      "pull이 내 고친 내용을 덮을까 봐 멈췄어요. 아무것도 바뀌지 않았으니 먼저 커밋해요.",
-     "커밋하지 않은 README.md를 GitHub 쪽에서도 바꿔서 pull이 시작도 안 하고 멈춰요. Aborting은 pull을 취소했다는 뜻이라 내 고친 내용은 그대로 있어요. 메시지의 stash는 커밋하지 않고 잠깐 치워 두는 방법이에요. 07에서 배워요. 여기서는 브랜치를 만들어 커밋하는 길로 가요. From 줄은 뺐어요.",
+     "커밋하지 않은 README.md를 GitHub 쪽에서도 바꿔서 pull이 시작도 안 하고 멈춰요. Aborting은 pull을 취소했다는 뜻이라 내 고친 내용은 그대로 있어요. 메시지의 stash는 커밋하지 않고 잠깐 치워 두는 방법이에요. 8강에서 배워요. 여기서는 브랜치를 만들어 커밋하는 길로 가요. From 줄은 뺐어요.",
      (3, "ring", OR, 1), tcol=OR)
 case("c6b", "lee", "브랜치를 만들어 커밋하면 pull이 진행돼요", "main에서 고치고 있었으니 브랜치를 만들어 거기에 커밋해요. 고친 내용은 따라와요.",
      [("$", "git checkout -b feature/lee-member"), ("o", "Switched to a new branch 'feature/lee-member'"), ("$", "git add README.md"), ("$", 'git commit -m "docs: 멤버에 lee 추가"'),
-      ("o", "[feature/lee-member 2e4ddbd] docs: 멤버에 lee 추가"), ("$", "git pull origin main"), ("o", "Auto-merging README.md"), ("r", "CONFLICT (content): Merge conflict in README.md"),
+      ("o", "[feature/lee-member f0e2c0f] docs: 멤버에 lee 추가"), ("$", "git pull origin main"), ("o", "Auto-merging README.md"), ("r", "CONFLICT (content): Merge conflict in README.md"),
       ("o", "Automatic merge failed; fix conflicts and then commit the result.")],
      "이번엔 둘 다 맨 끝 줄에 적어서 충돌이 났어요. 케이스 5처럼 풀어요.",
      "checkout -b는 커밋하지 않은 변경을 새 브랜치로 그대로 가져가요. 커밋한 뒤 pull은 정상으로 진행돼요. kim과 lee가 둘 다 파일 맨 끝에 한 줄을 더해서 같은 자리라 충돌이 났어요. - kim과 - lee 두 줄을 다 남기고 add, commit, push origin feature/lee-member 해요. 충돌이 안 나면 바로 push하면 돼요. From 줄은 뺐어요.",
@@ -780,20 +780,20 @@ case("c6b", "lee", "브랜치를 만들어 커밋하면 pull이 진행돼요", "
 case("c7", "kim", "고친 파일이 있는데 브랜치를 옮기면 멈춰요", "kim이 feature/kim-hobby에서 kim.md를 더 고쳤는데 커밋 전에 main으로 가려고 해요.",
      [("$", 'echo "좋아하는 음식: 김밥" >> kim.md'), ("$", "git checkout main"), ("r", "error: Your local changes to the following files would be overwritten by checkout:"), ("r", "\tkim.md"),
       ("o", "Please commit your changes or stash them before you switch branches."), ("o", "Aborting"),
-      ("$", "git add kim.md"), ("$", 'git commit -m "docs: kim 좋아하는 음식 추가"'), ("o", "[feature/kim-hobby 1cd6246] docs: kim 좋아하는 음식 추가"),
+      ("$", "git add kim.md"), ("$", 'git commit -m "docs: kim 좋아하는 음식 추가"'), ("o", "[feature/kim-hobby c905071] docs: kim 좋아하는 음식 추가"),
       ("$", "git checkout main"), ("g", "Switched to branch 'main'")],
-     "옮기기 전에 지금 브랜치에서 커밋해요. stash로 치워 두는 법은 07에서 배워요.",
-     "옮겨 갈 main의 kim.md와 지금 고친 kim.md가 달라서 checkout이 멈췄어요. 03 문제 해결 표의 would be overwritten by checkout과 같아요. 지금 브랜치에서 커밋하면 옮길 수 있어요. 아직 덜 된 작업이면 07의 stash가 맞아요.",
+     "옮기기 전에 지금 브랜치에서 커밋해요. stash로 치워 두는 법은 8강에서 배워요.",
+     "옮겨 갈 main의 kim.md와 지금 고친 kim.md가 달라서 checkout이 멈췄어요. 3강 문제 해결 표의 would be overwritten by checkout과 같아요. 지금 브랜치에서 커밋하면 옮길 수 있어요. 아직 덜 된 작업이면 8강의 stash가 맞아요.",
      (2, "ring", OR, 1), tcol=OR)
 case("c8", "kim", "main에 커밋했는데 아직 push 전이면 브랜치로 옮겨요", "브랜치를 깜빡하고 main에서 커밋했어요. 아직 push는 안 했어요.",
-     [("$", 'git commit -m "docs: 다음 모임 날짜 추가"'), ("o", "[main 0af5f5a] docs: 다음 모임 날짜 추가"),
+     [("$", 'git commit -m "docs: 다음 모임 날짜 추가"'), ("o", "[main 308f513] docs: 다음 모임 날짜 추가"),
       ("$", "git branch feature/next-meeting"), ("#", "# 지금 커밋에 브랜치 이름표를 하나 더 붙여요"),
       ("$", "git status"), ("o", "Your branch is ahead of 'origin/main' by 1 commit."), ("o", "nothing to commit, working tree clean"),
-      ("$", "git reset --hard HEAD~1"), ("o", "HEAD is now at 1ef2620 Merge pull request #6 from kim/feature/kim-member"),
+      ("$", "git reset --hard HEAD~1"), ("o", "HEAD is now at e5b4340 Merge pull request #6 from kim/feature/kim-member"),
       ("$", "git checkout feature/next-meeting"), ("$", "git log --oneline"),
-      ("o", "0af5f5a (HEAD -> feature/next-meeting) docs: 다음 모임 날짜 추가"), ("o", "1ef2620 (origin/main, origin/HEAD, main) Merge pull request #6 ...")],
+      ("o", "308f513 (HEAD -> feature/next-meeting) docs: 다음 모임 날짜 추가"), ("o", "e5b4340 (origin/main, origin/HEAD, main) Merge pull request #6 ...")],
      "branch로 이름표를 붙이고, main만 한 칸 되돌리고, 그 브랜치로 옮겨요. push한 뒤라면 팀에 먼저 알려요.",
-     "커밋은 그대로 두고 이름표만 옮기는 방법이에요. git branch 이름은 지금 커밋에 새 이름표만 붙여요. 그다음 main을 03에서 배운 reset --hard로 한 칸 되돌려요. --hard는 커밋 안 한 변경을 지우니 git status가 깨끗한지 먼저 봐요. 마지막으로 새 브랜치로 옮기면 커밋이 거기 있어요. 이미 push했다면 되돌리지 말고 팀에 말한 뒤 revert를 써요. echo, add 줄과 status의 On branch main 줄, 안내 줄, 마지막 log의 아래 줄들은 뺐어요.",
+     "커밋은 그대로 두고 이름표만 옮기는 방법이에요. git branch 이름은 지금 커밋에 새 이름표만 붙여요. 그다음 main을 3강에서 배운 reset --hard로 한 칸 되돌려요. --hard는 커밋 안 한 변경을 지우니 git status가 깨끗한지 먼저 봐요. 마지막으로 새 브랜치로 옮기면 커밋이 거기 있어요. 이미 push했다면 되돌리지 말고 팀에 말한 뒤 revert를 써요. echo, add 줄과 checkout 출력, status의 On branch main 줄, 안내 줄, 마지막 log의 아래 줄들은 뺐어요.",
      (2, "lspot", BL, [(2, 2), (7, 2), (9, 4)]), tcol=BL)
 
 # cheatsheet: five columns split by hairlines
@@ -838,7 +838,7 @@ for gname, a, b, gx_ in GROUPS:
                    + '<div style="flex:1;display:flex;flex-direction:column;gap:6px">' + p(f"font-size:32px;font-weight:700;line-height:1.2;color:{INK}", h) + p(f"font-size:23px;line-height:1.3;color:{SUB}", sub) + '</div>'
                    + p(f"width:90px;flex:none;font-size:26px;font-weight:700;line-height:1;text-align:right;color:{NAVY}", f"{pg(sid)}쪽") + '</div>')
 cl5.append(p(f"position:absolute;left:984px;top:{256 + 46 + 3 * 116 + 40}px;width:840px;font-size:26px;line-height:1.5;color:{SUB}", "처음부터 다 보지 않아도 돼요.<br>막혔을 때 다음 장에서 메시지로 찾아요.", bi("fade", 2)))
-W("cases", cl5, "실제 팀은 main에 바로 push하지 않고 각자 브랜치에서 일하고 Pull Request로 합쳐요. 그 흐름의 자세한 설명은 03 브랜치 덱의 7부에 있어요. 그때 자주 만나는 경우를 여덟 가지로 나눴어요. 1~3은 매번 하는 순서, 4~5는 합칠 때, 6~8은 실수했을 때예요. 처음부터 다 보지 않아도 돼요. 막혔을 때 다음 장에서 메시지로 찾아 해당 케이스만 봐요. 출력은 kim과 lee 두 사람으로 tools/cases.sh에서 실제로 실행했어요.", add=False)
+W("cases", cl5, "실제 팀은 main에 바로 push하지 않고 각자 브랜치에서 일하고 Pull Request로 합쳐요. 그 흐름의 자세한 설명은 4강(충돌 풀고 Pull Request로 합치기)의 2부에 있어요. 그때 자주 만나는 경우를 여덟 가지로 나눴어요. 1~3은 매번 하는 순서, 4~5는 합칠 때, 6~8은 실수했을 때예요. 처음부터 다 보지 않아도 돼요. 막혔을 때 다음 장에서 메시지로 찾아 해당 케이스만 봐요. 출력은 kim과 lee 두 사람으로 tools/cases.sh에서 실제로 실행했어요.", add=False)
 
 # finder
 FIND = [("! [rejected] main -> main (fetch first)", "main에 바로 push했는데 GitHub이 앞서요", "a2"),
@@ -880,7 +880,7 @@ for name, body in PAGES.items():
     body = re.sub(r"\{\{pg:([\w-]+)\}\}", lambda m: str(pg(m.group(1))), body)
     open(os.path.join(OUT, name + ".html"), "w").write(body)
 
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-10-29T03:00:00Z"}, "lists": "css", "title": "팀 레포에서 같이 작업하고 충돌 풀기", "order": ORDER,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-10-29T03:00:00Z"}, "lists": "css", "title": "함께 작업하고 충돌 해결하기", "order": ORDER,
         "sections": {"intro": {"description": "오늘 하는 일", "start": "cover"}, "setup": {"description": "팀 레포 준비", "start": "roles"},
                      "auto": {"description": "다른 파일은 저절로 합쳐져요", "start": "a1"}, "conflict": {"description": "같은 줄은 충돌", "start": "b1"},
                      "rules": {"description": "팀 규칙", "start": "rules"}, "cases": {"description": "브랜치로 일할 때, 막혔을 때 찾기, 요약", "start": "cases"}},

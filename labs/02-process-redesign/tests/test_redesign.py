@@ -33,7 +33,7 @@ ProcessStep = redesign.ProcessStep
 
 
 def test_state_machine_auto_guided_happy_path_and_audit_log() -> None:
-    sm = redesign.TicketStateMachine("T001")
+    sm = redesign.TicketStateMachine("T001", risk_tier="low")
     sm.transition(TicketState.TRIAGED, actor="system", reason="low_risk_howto")
     sm.transition(TicketState.AUTO_GUIDED, actor="system", reason="sent_return_guide")
     sm.transition(TicketState.COMPLETED, actor="system", reason="auto_closed")
@@ -48,14 +48,15 @@ def test_state_machine_auto_guided_happy_path_and_audit_log() -> None:
 
 
 def test_state_machine_hitl_approval_and_rejection_paths() -> None:
-    sm_app = redesign.TicketStateMachine("T016")
+    approvers = frozenset({"manager-lee"})
+    sm_app = redesign.TicketStateMachine("T016", risk_tier="high", approver_ids=approvers)
     sm_app.transition(TicketState.TRIAGED, actor="system", reason="mixed_intent")
     sm_app.transition(TicketState.PENDING_APPROVAL, actor="system", reason="proxy_return")
     sm_app.transition(TicketState.APPROVED, actor="manager-lee", reason="order_verified")
     sm_app.transition(TicketState.COMPLETED, actor="system", reason="return_registered")
     assert sm_app.state == TicketState.COMPLETED
 
-    sm_rej = redesign.TicketStateMachine("T022")
+    sm_rej = redesign.TicketStateMachine("T022", risk_tier="high", approver_ids=approvers)
     sm_rej.transition(TicketState.TRIAGED, actor="system", reason="policy_exception")
     sm_rej.transition(TicketState.PENDING_APPROVAL, actor="system", reason="expired_window")
     sm_rej.transition(TicketState.REJECTED, actor="manager-lee", reason="past_14_days")
@@ -68,7 +69,7 @@ def test_state_machine_blocks_illegal_transitions() -> None:
     with pytest.raises(redesign.IllegalStateTransitionError):
         sm1.transition(TicketState.COMPLETED, actor="system", reason="skip_all")
 
-    sm2 = redesign.TicketStateMachine("T-BAD-2")
+    sm2 = redesign.TicketStateMachine("T-BAD-2", risk_tier="low", approver_ids={"manager-lee"})
     sm2.transition(TicketState.TRIAGED, actor="system")
     sm2.transition(TicketState.AUTO_GUIDED, actor="system")
     with pytest.raises(redesign.IllegalStateTransitionError):
@@ -80,9 +81,20 @@ def test_state_machine_blocks_illegal_transitions() -> None:
     with pytest.raises(redesign.IllegalStateTransitionError):
         sm3.transition(TicketState.COMPLETED, actor="system", reason="bypass_approval")
 
+    # Only low-risk tickets may take the automatic path. An unknown tier counts as risky.
+    for risk in ({"risk_tier": "high"}, {"risk_tier": "medium"}, {"risk_tier": ""}, {}):
+        sm4 = redesign.TicketStateMachine("T016", **risk)
+        sm4.transition(TicketState.TRIAGED, actor="system", reason="mixed_intent")
+        with pytest.raises(redesign.IllegalStateTransitionError):
+            sm4.transition(TicketState.AUTO_GUIDED, actor="system", reason="sent_return_guide")
+        assert sm4.state == TicketState.TRIAGED
+        assert len(sm4.audit_log) == 1
+        sm4.transition(TicketState.PENDING_APPROVAL, actor="system", reason="proxy_return")
+        assert sm4.state == TicketState.PENDING_APPROVAL
+
 
 def test_state_machine_blocks_terminal_reentry() -> None:
-    sm = redesign.TicketStateMachine("T-DONE")
+    sm = redesign.TicketStateMachine("T-DONE", risk_tier="low")
     sm.transition(TicketState.TRIAGED, actor="system")
     sm.transition(TicketState.AUTO_GUIDED, actor="system")
     sm.transition(TicketState.COMPLETED, actor="system")
@@ -91,12 +103,20 @@ def test_state_machine_blocks_terminal_reentry() -> None:
 
 
 def test_state_machine_enforces_human_actor_and_reason_for_approval() -> None:
-    sm = redesign.TicketStateMachine("T-HITL")
+    sm = redesign.TicketStateMachine("T-HITL", approver_ids={"manager-kim"})
     sm.transition(TicketState.TRIAGED, actor="system")
     sm.transition(TicketState.PENDING_APPROVAL, actor="system")
 
     with pytest.raises(redesign.ApprovalBoundaryError):
         sm.transition(TicketState.APPROVED, actor="ai_bot", reason="auto_approve")
+
+    # These names pass a name check, so only the approver list can stop them.
+    # "manager-lee" is a person, but one without approval permission.
+    for actor in ("svc-returns", "svc-ax-desk", "batch-job", "반품봇", "manager-lee"):
+        assert redesign.passes_actor_name_check(actor)
+        for decision in (TicketState.APPROVED, TicketState.REJECTED):
+            with pytest.raises(redesign.ApprovalBoundaryError):
+                sm.transition(decision, actor=actor, reason="order_verified")
 
     with pytest.raises(ValueError):
         sm.transition(TicketState.APPROVED, actor="manager-kim", reason="   ")
@@ -104,6 +124,13 @@ def test_state_machine_enforces_human_actor_and_reason_for_approval() -> None:
     # State must remain unchanged after rejected attempts
     assert sm.state == TicketState.PENDING_APPROVAL
     assert len(sm.audit_log) == 2
+
+    # Without an approver list, nobody can approve
+    sm_empty = redesign.TicketStateMachine("T-HITL-EMPTY")
+    sm_empty.transition(TicketState.TRIAGED, actor="system")
+    sm_empty.transition(TicketState.PENDING_APPROVAL, actor="system")
+    with pytest.raises(redesign.ApprovalBoundaryError):
+        sm_empty.transition(TicketState.APPROVED, actor="manager-kim", reason="order_verified")
 
 
 def test_bottleneck_analyzer_matches_baseline_settlement_roi() -> None:
@@ -163,6 +190,18 @@ def test_bottleneck_analyzer_flags_maintenance_erasing_savings() -> None:
     assert rep.payback_months is None
     assert rep.bottleneck_warning == "maintenance_erases_savings"
 
+    # The tool cost (20,000 KRW = 40 min) moves the break-even point from 300 to 260 min
+    for maintenance_min, benefit_krw, warning in [
+        (259.0, 500.0, None),
+        (260.0, 0.0, "running_cost_erases_savings"),
+        (280.0, -10_000.0, "running_cost_erases_savings"),
+        (299.0, -19_500.0, "running_cost_erases_savings"),
+    ]:
+        rep = redesign.compare_as_is_to_be(as_is, to_be, monthly_maintenance_min=maintenance_min)
+        assert rep.net_monthly_saved_min > 0
+        assert rep.monthly_net_benefit_krw == benefit_krw
+        assert rep.bottleneck_warning == warning
+
 
 @pytest.mark.parametrize(
     "bad_actor",
@@ -185,7 +224,8 @@ def test_bottleneck_analyzer_flags_maintenance_erasing_savings() -> None:
     ],
 )
 def test_state_machine_blocks_automated_and_model_actors_from_hitl(bad_actor: str) -> None:
-    sm = redesign.TicketStateMachine("T-HITL-DENY")
+    # Even if an automated account was added to the approver list by mistake
+    sm = redesign.TicketStateMachine("T-HITL-DENY", approver_ids={bad_actor})
     sm.transition(TicketState.TRIAGED, actor="system")
     sm.transition(TicketState.PENDING_APPROVAL, actor="system")
 

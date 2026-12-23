@@ -188,7 +188,7 @@ export default function CurriculumList({ areas, extras, fresh }: Props) {
                   {s.groups.flatMap((g) => g.chapters.map((c, k) => (
                     <li key={c.dir} id={k === 0 ? `group-${g.from}` : undefined}>
                       <Link className="row ch-row" data-track={c.trackKey} data-level={LEVELS[c.level]} href={`/chapters/${c.dir}/`}>
-                        <span className="no">{c.no}</span>
+                        <span className="no">{c.seq}</span>
                         <span className="tx">
                           <b>{plainInline(c.title)}{fresh.includes(c.dir) && <span className="badge ok">새 강의</span>}</b>
                           <span dangerouslySetInnerHTML={{ __html: renderInline(c.shortGoal ?? c.goal) }} />
@@ -198,6 +198,19 @@ export default function CurriculumList({ areas, extras, fresh }: Props) {
                       </Link>
                     </li>
                   )))}
+                  {s.project && (
+                    <li>
+                      <Link className="row ch-row proj-row" href={`/lectures/projects/${s.project.dir}/`}>
+                        <span className="no" aria-hidden>✦</span>
+                        <span className="tx">
+                          <b>미니 프로젝트 · {s.project.title}</b>
+                          <span dangerouslySetInnerHTML={{ __html: renderInline(s.project.goal) }} />
+                        </span>
+                        <span className="meta"><span className="badge ac">복습 프로젝트</span></span>
+                        <ChevronRight className="go" aria-hidden />
+                      </Link>
+                    </li>
+                  )}
                 </ul>
               </section>
             );

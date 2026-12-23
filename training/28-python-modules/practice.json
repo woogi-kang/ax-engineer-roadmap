@@ -1,471 +1,514 @@
 {
  "v": 1,
- "kind": "replay",
- "source": "28-python-modules 덱의 터미널 화면(챕터 도구로 실제 실행한 출력)",
+ "kind": "python",
+ "source": "tools/practice.py가 칸마다 실제로 실행한 출력",
  "cells": [
   {
-   "id": "ready-1",
-   "page": 3,
-   "title": "수업에서 만든 shopping-cart 폴더에서 해요",
-   "part": "들어가기",
-   "steps": [
-    {
-     "cmd": "uv run cart.py",
-     "out": []
-    }
-   ]
+   "id": "shop-files",
+   "chain": "shop",
+   "code": "import importlib as _il\nimport sys as _sys\n\n_sys.dont_write_bytecode = True\nif \"\" not in _sys.path:\n    _sys.path.insert(0, \"\")\n_files = [('product.py', 'class Product:\\n    next_id = 1 # 클래스 변수\\n\\n    # 새 상품의 초기 정보 저장\\n    def __init__(self, name, price, stock):\\n        self.id = Product.next_id\\n        Product.next_id += 1 # 다음 상품을 위해 Index 값 +1\\n        self.name = name\\n        self.price = price\\n        self.stock = stock\\n\\n    def is_sold_out(self):\\n        return self.stock == 0\\n\\n    def __str__(self):\\n        stock_text = \"품절\" if self.is_sold_out() else f\"재고 {self.stock}개\"\\n        return f\"{self.id}: {self.name:<10} {self.price:>8,} {stock_text}\"\\n\\n\\n\\n# -------------------------------------------\\n# 테스트 코드\\n# -------------------------------------------\\n# 이 파일을 직접 실행했을 때만 아래 코드가 실행되도록 하는 조건\\n# uv run product.py\\nif __name__ == \"__main__\":\\n    products = [\\n        Product(\"무선 이어폰\", 89_000, 3),\\n        Product(\"텀블러\", 15_000, 10),\\n        Product(\"보조배터리\", 32_000, 5),\\n        Product(\"마우스패드\", 9_000, 0),\\n        Product(\"USB 허브\", 30_000, 10),\\n    ]\\n\\n    for p in products: print(p)\\n'), ('cart.py', 'from product import Product\\n\\nclass Cart:\\n    def __init__(self):\\n        # 빈 장바구니 생성\\n        self.items = {} # {상품: 수량}\\n\\n    # 장바구니에 상품 담기\\n    def add(self, product, qty):\\n        # 품절 상품은 담을 수 없다.\\n        if product.is_sold_out():\\n            print(\"품절된 상품입니다.\")\\n            return\\n\\n        # 이미 장바구니에 담겨있는 수량\\n        in_cart_qty = self.items.get(product, 0)\\n        # 더 담을 수 있는 수량\\n        extra_qty = product.stock - in_cart_qty\\n        if qty > extra_qty: # 재고 수량 범위를 벗어난 경우\\n            print(f\"재고가 부족합니다. (담을 수 있는 수량:{extra_qty}개)\")\\n            return\\n\\n        self.items[product] = self.items.get(product, 0) + qty\\n        print(f\"{product.name} {qty}개를 담았습니다.\")\\n\\n    # 장바구니에서 상품 제거(빼기)\\n    def remove(self, product, qty):\\n        # 장바구니에 없는 상품은 뺄 수 없음\\n        if product not in self.items:\\n            print(\"장바구니에 해당 상품이 없습니다.\")\\n            return\\n\\n        # 담은 수량 이상 빼면 상품을 통째 삭제\\n        if qty >= self.items[product]:\\n            del self.items[product]     # 해당 상품을 딕셔너리에서 삭제\\n            print(f\"{product.name}을(를) 장바구니에서 모두 뺐습니다.\")\\n        else:\\n            self.items[product] -= qty\\n            print(f\"{product.name} {qty}개를 뺐습니다.\")\\n\\n    # 장바구니 비었는지 확인\\n    def is_empty(self):\\n        return len(self.items) == 0\\n\\n    # 상품 합계 계산\\n    def subtotal(self):\\n        return sum(p.price * q for p,q in self.items.items())\\n\\n    # 배송비\\n    def shipping(self):\\n        if self.is_empty(): return 0\\n        return 0 if self.subtotal() >= 30_000 else 3_000\\n\\n    # 결제 금액 계산\\n    def total(self):\\n        return self.subtotal() + self.shipping()\\n\\n    # 장바구니 내용 출력\\n    def show(self):\\n        line = \"-\" * 40\\n        print(line)\\n\\n        if self.is_empty():\\n            print(\"장바구니 비어있습니다.\")\\n\\n        for p, q in self.items.items():\\n            # 제품명 x 수량 = 총합계\\n            print(f\"{p.name:<10} x {q:<3} = {p.price * q:>12,}원\")\\n\\n        print(line)\\n        print(f\"{\\'상품 합계\\':<10} {self.subtotal():>15,}원\")\\n        print(f\"{\\'배송비\\':<10} {self.shipping():>15,}원\")\\n        print(f\"{\\'결제 금액\\':<10} {self.total():>15,}원\")\\n        print(line)\\n\\n    def checkout(self):\\n        if self.is_empty(): return\\n\\n        self.show()\\n        # 재고 감소 처리\\n        for p, q in self.items.items():\\n            p.stock -= q\\n\\n        # 장바구니 비우기\\n        self.items.clear()\\n\\n        # 결제 성공여부 SKIP\\n        print(\"결제가 완료되었습니다. 감사합니다!\")\\n\\n\\n# 테스트 코드\\nif __name__ == \"__main__\":\\n    tumbler = Product(\"텀블러\", 15_000, 10)\\n    earphone = Product(\"무선 이어폰\", 89_000, 3)\\n\\n    cart = Cart()\\n    cart.add(tumbler, 1)\\n    cart.add(earphone, 2)\\n    cart.show()\\n'), ('coupon.py', 'COUPONS = {\"WELCOME\": 3_000, \"VIP\": 5_000}\\n\\n\\ndef discount(code):\\n    return COUPONS.get(code, 0)\\n')]\nfor _name, _text in _files:\n    with open(_name, \"w\", encoding=\"utf-8\") as _f:\n        _f.write(_text)\n\ndef _fresh(names):\n    for n in [n for n in names if not n.startswith(\"_\")]:\n        del names[n]\n    for name, text in _files:\n        _sys.modules.pop(name[:-3], None)\n    _il.invalidate_caches()",
+   "expect": [],
+   "hidden": true
   },
   {
-   "id": "i-show-1",
+   "id": "w-run-fresh",
+   "chain": "shop",
+   "code": "_fresh(globals())",
+   "expect": [],
+   "hidden": true
+  },
+  {
+   "id": "w-run",
+   "chain": "shop",
+   "code": "from product import Product\nfrom cart import Cart\n\ntumbler = Product(\"텀블러\", 15_000, 10)\n\ncart = Cart()\ncart.add(tumbler, 1)\ncart.show()",
+   "expect": [
+    "텀블러 1개를 담았습니다.",
+    "----------------------------------------",
+    "텀블러        x 1   =       15,000원",
+    "----------------------------------------",
+    "상품 합계               15,000원",
+    "배송비                  3,000원",
+    "결제 금액               18,000원",
+    "----------------------------------------"
+   ],
+   "page": 5,
+   "title": "텀블러 하나를 담으면 결제 금액은 얼마일까요?",
+   "part": "1. 왜 필요한가"
+  },
+  {
+   "id": "i-show-out",
+   "chain": "i-show-out",
+   "code": "items = {\"텀블러\": 1, \"무선 이어폰\": 2}\nline = \"-\" * 20\n\nprint(line)\nfor name, qty in items.items():\n    print(name, qty)\nprint(line)",
+   "expect": [
+    "--------------------",
+    "텀블러 1",
+    "무선 이어폰 2",
+    "--------------------"
+   ],
    "page": 7,
-   "title": "print(line) 한 줄의 칸 수만 다른데 출력이 달라요",
-   "part": "2. 들여쓰기는 상자",
-   "steps": [
-    {
-     "cmd": "uv run cart.py",
-     "out": [
-      "텀블러 1개를 담았습니다.",
-      "무선 이어폰 2개를 담았습니다.",
-      "----------------------------------------",
-      "텀블러        x 1   =       15,000원",
-      "무선 이어폰     x 2   =      178,000원",
-      "----------------------------------------",
-      "상품 합계              193,000원",
-      "배송비                      0원",
-      "결제 금액              193,000원",
-      "----------------------------------------"
-     ]
-    }
-   ]
+   "title": "print(line)이 for 밖에 있으면 줄이 몇 번 찍힐까요?",
+   "part": "2. 들여쓰기는 상자"
   },
   {
-   "id": "i-show-2",
+   "id": "i-show-in",
+   "chain": "i-show-in",
+   "code": "items = {\"텀블러\": 1, \"무선 이어폰\": 2}\nline = \"-\" * 20\n\nprint(line)\nfor name, qty in items.items():\n    print(name, qty)\n    print(line)",
+   "expect": [
+    "--------------------",
+    "텀블러 1",
+    "--------------------",
+    "무선 이어폰 2",
+    "--------------------"
+   ],
    "page": 7,
-   "title": "print(line) 한 줄의 칸 수만 다른데 출력이 달라요",
-   "part": "2. 들여쓰기는 상자",
-   "steps": [
-    {
-     "cmd": "uv run cart.py",
-     "out": [
-      "텀블러 1개를 담았습니다.",
-      "무선 이어폰 2개를 담았습니다.",
-      "----------------------------------------",
-      "텀블러        x 1   =       15,000원",
-      "----------------------------------------",
-      "무선 이어폰     x 2   =      178,000원",
-      "----------------------------------------",
-      "상품 합계              193,000원",
-      "배송비                      0원",
-      "결제 금액              193,000원",
-      "----------------------------------------"
-     ]
-    }
-   ]
+   "title": "print(line)을 4칸 넣으면 줄이 몇 번 찍힐까요?",
+   "part": "2. 들여쓰기는 상자"
   },
   {
-   "id": "i-return-1",
+   "id": "i-return-out",
+   "chain": "i-return-out",
+   "code": "class Cart:\n    def __init__(self):\n        self.items = {}\n\n    def add(self, name, qty, stock):\n        if stock == 0:\n            print(\"품절된 상품입니다.\")\n        return\n        self.items[name] = qty\n        print(f\"{name} {qty}개를 담았습니다.\")\n\ncart = Cart()\ncart.add(\"텀블러\", 1, 10)\ncart.add(\"마우스패드\", 1, 0)\nprint(cart.items)",
+   "expect": [
+    "품절된 상품입니다.",
+    "{}"
+   ],
    "page": 8,
-   "title": "return이 if 밖으로 나오면 아무것도 담기지 않아요",
-   "part": "2. 들여쓰기는 상자",
-   "steps": [
-    {
-     "cmd": "uv run cart.py",
-     "out": [
-      "----------------------------------------",
-      "장바구니 비어있습니다.",
-      "----------------------------------------",
-      "상품 합계                    0원",
-      "배송비                      0원",
-      "결제 금액                    0원",
-      "----------------------------------------"
-     ]
-    }
-   ]
+   "title": "return이 if 밖에 있으면 무엇이 담길까요?",
+   "part": "2. 들여쓰기는 상자"
   },
   {
-   "id": "i-error-1",
+   "id": "i-return-in",
+   "chain": "i-return-in",
+   "code": "class Cart:\n    def __init__(self):\n        self.items = {}\n\n    def add(self, name, qty, stock):\n        if stock == 0:\n            print(\"품절된 상품입니다.\")\n            return\n        self.items[name] = qty\n        print(f\"{name} {qty}개를 담았습니다.\")\n\ncart = Cart()\ncart.add(\"텀블러\", 1, 10)\ncart.add(\"마우스패드\", 1, 0)\nprint(cart.items)",
+   "expect": [
+    "텀블러 1개를 담았습니다.",
+    "품절된 상품입니다.",
+    "{'텀블러': 1}"
+   ],
+   "page": 8,
+   "title": "return을 if 안으로 넣으면 무엇이 담길까요?",
+   "part": "2. 들여쓰기는 상자"
+  },
+  {
+   "id": "i-error-in",
+   "chain": "i-error-in",
+   "code": "def is_empty(items):\nreturn len(items) == 0\n\nprint(is_empty({}))",
+   "expect": [
+    "IndentationError: expected an indented block after function definition on line 1"
+   ],
+   "err": true,
    "page": 10,
-   "title": "칸이 안 맞으면 IndentationError가 나요",
-   "part": "2. 들여쓰기는 상자",
-   "steps": [
-    {
-     "cmd": "uv run cart.py",
-     "out": [
-      "  File \"/home/kim/shopping-cart/cart.py\", line 43",
-      "    return len(self.items) == 0",
-      "    ^^^^^^",
-      "IndentationError: expected an indented block after function definition on line 42"
-     ]
-    }
-   ]
+   "title": "def 다음 줄을 안으로 안 넣으면 어떤 오류가 날까요?",
+   "part": "2. 들여쓰기는 상자"
   },
   {
-   "id": "i-error-2",
+   "id": "i-error-un",
+   "chain": "i-error-un",
+   "code": "qty = 3\nif qty > 1:\n    qty = qty - 1\n  print(\"1개를 뺐습니다.\")",
+   "expect": [
+    "IndentationError: unindent does not match any outer indentation level"
+   ],
+   "err": true,
    "page": 10,
-   "title": "칸이 안 맞으면 IndentationError가 나요",
-   "part": "2. 들여쓰기는 상자",
-   "steps": [
-    {
-     "cmd": "uv run cart.py",
-     "out": [
-      "  File \"/home/kim/shopping-cart/cart.py\", line 39",
-      "    print(f\"{product.name} {qty}개를 뺐습니다.\")",
-      "                                          ^",
-      "IndentationError: unindent does not match any outer indentation level"
-     ]
-    }
-   ]
+   "title": "4칸이어야 할 줄을 2칸으로 적으면 어떤 오류가 날까요?",
+   "part": "2. 들여쓰기는 상자"
   },
   {
-   "id": "u-tuple-1",
+   "id": "u-tuple",
+   "chain": "u-tuple",
+   "code": "a, b = (1, 2)\nprint(a)\nprint(b)\n\nname, qty = (\"텀블러\", 1)\nprint(name, qty)",
+   "expect": [
+    "1",
+    "2",
+    "텀블러 1"
+   ],
    "page": 12,
    "title": "a, b = (1, 2)는 두 값을 두 칸에 나눠 담아요",
-   "part": "3. `for p, q in items()`",
-   "steps": [
-    {
-     "cmd": "uv run play.py",
-     "out": [
-      "1",
-      "2",
-      "텀블러 1"
-     ]
-    }
-   ]
+   "part": "3. `for p, q in items()`"
   },
   {
-   "id": "u-pairs-1",
+   "id": "u-pairs",
+   "chain": "u-pairs",
+   "code": "cart_items = {\"텀블러\": 1, \"무선 이어폰\": 2}\n\nprint(cart_items.items())\nprint(list(cart_items.items()))",
+   "expect": [
+    "dict_items([('텀블러', 1), ('무선 이어폰', 2)])",
+    "[('텀블러', 1), ('무선 이어폰', 2)]"
+   ],
    "page": 13,
    "title": "items()는 키와 값을 튜플 한 쌍씩 묶어 줘요",
-   "part": "3. `for p, q in items()`",
-   "steps": [
-    {
-     "cmd": "uv run play.py",
-     "out": [
-      "dict_items([('텀블러', 1), ('무선 이어폰', 2)])",
-      "[('텀블러', 1), ('무선 이어폰', 2)]"
-     ]
-    }
-   ]
+   "part": "3. `for p, q in items()`"
   },
   {
-   "id": "u-for-1",
+   "id": "u-for",
+   "chain": "u-for",
+   "code": "cart_items = {\"텀블러\": 1, \"무선 이어폰\": 2}\n\nfor name, qty in cart_items.items():\n    print(name, qty)",
+   "expect": [
+    "텀블러 1",
+    "무선 이어폰 2"
+   ],
    "page": 14,
    "title": "for가 한 쌍씩 꺼내서 name과 qty에 나눠 담아요",
-   "part": "3. `for p, q in items()`",
-   "steps": [
-    {
-     "cmd": "uv run play.py",
-     "out": []
-    }
-   ]
+   "part": "3. `for p, q in items()`"
   },
   {
-   "id": "u-long-1",
+   "id": "u-long",
+   "chain": "u-long",
+   "code": "cart_items = {\"텀블러\": 1, \"무선 이어폰\": 2}\n\nfor pair in cart_items.items():\n    name = pair[0]\n    qty = pair[1]\n    print(name, qty)",
+   "expect": [
+    "텀블러 1",
+    "무선 이어폰 2"
+   ],
    "page": 15,
-   "title": "for 옆에 이름 두 개는 pair[0], pair[1]을 줄인 모양이에요",
-   "part": "3. `for p, q in items()`",
-   "steps": [
-    {
-     "cmd": "uv run play.py",
-     "out": [
-      "텀블러 1",
-      "무선 이어폰 2"
-     ]
-    }
-   ]
+   "title": "pair[0], pair[1]로 꺼내도 결과가 같을까요?",
+   "part": "3. `for p, q in items()`"
   },
   {
-   "id": "u-two-1",
+   "id": "u-two-fresh",
+   "chain": "shop",
+   "code": "_fresh(globals())",
+   "expect": [],
+   "hidden": true
+  },
+  {
+   "id": "u-two",
+   "chain": "shop",
+   "code": "from product import Product\nfrom cart import Cart\n\ntumbler = Product(\"텀블러\", 15_000, 10)\nearphone = Product(\"무선 이어폰\", 89_000, 3)\n\ncart = Cart()\ncart.add(tumbler, 1)\ncart.add(earphone, 2)\n\nfor p, q in cart.items.items():\n    print(p.name, p.price, q)",
+   "expect": [
+    "텀블러 1개를 담았습니다.",
+    "무선 이어폰 2개를 담았습니다.",
+    "텀블러 15000 1",
+    "무선 이어폰 89000 2"
+   ],
    "page": 16,
-   "title": "cart.items는 칸 이름, .items()는 딕셔너리 메서드예요",
-   "part": "3. `for p, q in items()`",
-   "steps": [
-    {
-     "cmd": "uv run play.py",
-     "out": [
-      "텀블러 1개를 담았습니다.",
-      "무선 이어폰 2개를 담았습니다.",
-      "텀블러 15000 1",
-      "무선 이어폰 89000 2"
-     ]
-    }
-   ]
+   "title": "cart.items.items()를 돌면 p와 q에 무엇이 담길까요?",
+   "part": "3. `for p, q in items()`"
   },
   {
-   "id": "u-sum-1",
+   "id": "u-sum-fresh",
+   "chain": "shop",
+   "code": "_fresh(globals())",
+   "expect": [],
+   "hidden": true
+  },
+  {
+   "id": "u-sum",
+   "chain": "shop",
+   "code": "from product import Product\nfrom cart import Cart\n\ntumbler = Product(\"텀블러\", 15_000, 10)\nearphone = Product(\"무선 이어폰\", 89_000, 3)\ncart = Cart()\ncart.add(tumbler, 1)\ncart.add(earphone, 2)\n\ntotal = 0\nfor p, q in cart.items.items():\n    total = total + p.price * q\nprint(total)\n\nprint(sum([p.price * q for p, q in cart.items.items()]))\nprint(cart.subtotal())",
+   "expect": [
+    "텀블러 1개를 담았습니다.",
+    "무선 이어폰 2개를 담았습니다.",
+    "193000",
+    "193000",
+    "193000"
+   ],
    "page": 17,
    "title": "합계는 for로 쌓아도, sum에 넘겨도 같아요",
-   "part": "3. `for p, q in items()`",
-   "steps": [
-    {
-     "cmd": "uv run play.py",
-     "out": [
-      "텀블러 1개를 담았습니다.",
-      "무선 이어폰 2개를 담았습니다.",
-      "193000",
-      "193000",
-      "193000"
-     ]
-    }
-   ]
+   "part": "3. `for p, q in items()`"
   },
   {
-   "id": "u-error-1",
+   "id": "u-error-obj-fresh",
+   "chain": "shop",
+   "code": "_fresh(globals())",
+   "expect": [],
+   "hidden": true
+  },
+  {
+   "id": "u-error-obj",
+   "chain": "shop",
+   "code": "from product import Product\nfrom cart import Cart\n\ntumbler = Product(\"텀블러\", 15_000, 10)\ncart = Cart()\ncart.add(tumbler, 1)\n\nfor p, q in cart.items:\n    print(p.name, q)",
+   "expect": [
+    "텀블러 1개를 담았습니다.",
+    "TypeError: cannot unpack non-iterable Product object"
+   ],
+   "err": true,
    "page": 18,
-   "title": ".items()를 빠뜨리면 키만 나와서 둘로 못 나눠요",
-   "part": "3. `for p, q in items()`",
-   "steps": [
-    {
-     "cmd": "uv run play.py",
-     "out": [
-      "텀블러 1개를 담았습니다.",
-      "Traceback (most recent call last):",
-      "  File \"/home/kim/shopping-cart/play.py\", line 8, in <module>",
-      "    for p, q in cart.items:",
-      "        ^^^^",
-      "TypeError: cannot unpack non-iterable Product object"
-     ]
-    }
-   ]
+   "title": "키가 Product 객체일 때 .items()를 빠뜨리면?",
+   "part": "3. `for p, q in items()`"
   },
   {
-   "id": "u-error-2",
+   "id": "u-error-str",
+   "chain": "u-error-str",
+   "code": "cart_items = {\"텀블러\": 1, \"무선 이어폰\": 2}\n\nfor name, qty in cart_items:\n    print(name, qty)",
+   "expect": [
+    "ValueError: too many values to unpack (expected 2)"
+   ],
+   "err": true,
    "page": 18,
-   "title": ".items()를 빠뜨리면 키만 나와서 둘로 못 나눠요",
-   "part": "3. `for p, q in items()`",
-   "steps": [
-    {
-     "cmd": "uv run play.py",
-     "out": [
-      "Traceback (most recent call last):",
-      "  File \"/home/kim/shopping-cart/play.py\", line 3, in <module>",
-      "    for name, qty in cart_items:",
-      "        ^^^^^^^^^",
-      "ValueError: too many values to unpack (expected 2)"
-     ]
-    }
-   ]
+   "title": "키가 글자일 때 .items()를 빠뜨리면?",
+   "part": "3. `for p, q in items()`"
   },
   {
-   "id": "m-import-1",
+   "id": "m-import-fresh",
+   "chain": "shop",
+   "code": "_fresh(globals())",
+   "expect": [],
+   "hidden": true
+  },
+  {
+   "id": "m-import",
+   "chain": "shop",
+   "code": "import product\n\ntumbler = product.Product(\"텀블러\", 15_000, 10)\nprint(tumbler)",
+   "expect": [
+    "1: 텀블러          15,000 재고 10개"
+   ],
    "page": 21,
    "title": "import product는 모듈을 통째로 불러와요",
-   "part": "4. 모듈과 `import`",
-   "steps": [
-    {
-     "cmd": "uv run main.py",
-     "out": [
-      "1: 텀블러          15,000 재고 10개"
-     ]
-    }
-   ]
+   "part": "4. 모듈과 `import`"
   },
   {
-   "id": "m-many-1",
+   "id": "m-from-fresh",
+   "chain": "shop",
+   "code": "_fresh(globals())",
+   "expect": [],
+   "hidden": true
+  },
+  {
+   "id": "m-from",
+   "chain": "shop",
+   "code": "from product import Product\n\ntumbler = Product(\"텀블러\", 15_000, 10)\nprint(tumbler)",
+   "expect": [
+    "1: 텀블러          15,000 재고 10개"
+   ],
+   "page": 22,
+   "title": "from product import Product는 이름 하나를 꺼내 와요",
+   "part": "4. 모듈과 `import`"
+  },
+  {
+   "id": "m-many-fresh",
+   "chain": "shop",
+   "code": "_fresh(globals())",
+   "expect": [],
+   "hidden": true
+  },
+  {
+   "id": "m-many",
+   "chain": "shop",
+   "code": "from coupon import COUPONS, discount\n\nprint(COUPONS)\nprint(discount(\"VIP\"))\nprint(discount(\"HELLO\"))",
+   "expect": [
+    "{'WELCOME': 3000, 'VIP': 5000}",
+    "5000",
+    "0"
+   ],
    "page": 23,
-   "title": "from coupon import COUPONS, discount로 여러 개를 꺼내요",
-   "part": "4. 모듈과 `import`",
-   "steps": [
-    {
-     "cmd": "uv run main.py",
-     "out": [
-      "{'WELCOME': 3000, 'VIP': 5000}",
-      "5000",
-      "0"
-     ]
-    }
-   ]
+   "title": "없는 쿠폰 HELLO를 넘기면 할인은 얼마일까요?",
+   "part": "4. 모듈과 `import`"
   },
   {
-   "id": "m-as-1",
+   "id": "m-as-fresh",
+   "chain": "shop",
+   "code": "_fresh(globals())",
+   "expect": [],
+   "hidden": true
+  },
+  {
+   "id": "m-as",
+   "chain": "shop",
+   "code": "import coupon as cp\n\nprint(cp.discount(\"VIP\"))",
+   "expect": [
+    "5000"
+   ],
    "page": 24,
    "title": "as로 모듈에 짧은 별명을 붙여요",
-   "part": "4. 모듈과 `import`",
-   "steps": [
-    {
-     "cmd": "uv run main.py",
-     "out": [
-      "5000"
-     ]
-    }
-   ]
+   "part": "4. 모듈과 `import`"
   },
   {
-   "id": "m-error-1",
+   "id": "m-error-file-fresh",
+   "chain": "shop",
+   "code": "_fresh(globals())",
+   "expect": [],
+   "hidden": true
+  },
+  {
+   "id": "m-error-file",
+   "chain": "shop",
+   "code": "import prodcut",
+   "expect": [
+    "ModuleNotFoundError: No module named 'prodcut'"
+   ],
+   "err": true,
    "page": 26,
-   "title": "이름이 틀리면 ModuleNotFoundError, ImportError가 나요",
-   "part": "4. 모듈과 `import`",
-   "steps": [
-    {
-     "cmd": "uv run main.py",
-     "out": [
-      "Traceback (most recent call last):",
-      "  File \"/home/kim/shopping-cart/main.py\", line 1, in <module>",
-      "    import prodcut",
-      "ModuleNotFoundError: No module named 'prodcut'"
-     ]
-    }
-   ]
+   "title": "파일 이름을 틀리면 어떤 오류가 날까요?",
+   "part": "4. 모듈과 `import`"
   },
   {
-   "id": "m-error-2",
+   "id": "m-error-name-fresh",
+   "chain": "shop",
+   "code": "_fresh(globals())",
+   "expect": [],
+   "hidden": true
+  },
+  {
+   "id": "m-error-name",
+   "chain": "shop",
+   "code": "from product import product",
+   "expect": [
+    "ImportError: cannot import name 'product' from 'product' (/home/pyodide/product.py)"
+   ],
+   "err": true,
    "page": 26,
-   "title": "이름이 틀리면 ModuleNotFoundError, ImportError가 나요",
-   "part": "4. 모듈과 `import`",
-   "steps": [
-    {
-     "cmd": "uv run main.py",
-     "out": [
-      "Traceback (most recent call last):",
-      "  File \"/home/kim/shopping-cart/main.py\", line 1, in <module>",
-      "    from product import product",
-      "ImportError: cannot import name 'product' from 'product' (/home/kim/shopping-cart/product.py). Did you mean: 'Product'?"
-     ]
-    }
-   ]
+   "title": "모듈 안의 이름을 틀리면 어떤 오류가 날까요?",
+   "part": "4. 모듈과 `import`"
   },
   {
-   "id": "m-error2-1",
+   "id": "m-error-dot-fresh",
+   "chain": "shop",
+   "code": "_fresh(globals())",
+   "expect": [],
+   "hidden": true
+  },
+  {
+   "id": "m-error-dot",
+   "chain": "shop",
+   "code": "import product\n\ntumbler = Product(\"텀블러\", 15_000, 10)",
+   "expect": [
+    "NameError: name 'Product' is not defined"
+   ],
+   "err": true,
    "page": 27,
-   "title": "import product만 하고 Product라고 쓰면 NameError예요",
-   "part": "4. 모듈과 `import`",
-   "steps": [
-    {
-     "cmd": "uv run main.py",
-     "out": [
-      "Traceback (most recent call last):",
-      "  File \"/home/kim/shopping-cart/main.py\", line 3, in <module>",
-      "    tumbler = Product(\"텀블러\", 15_000, 10)",
-      "              ^^^^^^^",
-      "NameError: name 'Product' is not defined. Did you mean: 'product'?"
-     ]
-    }
-   ]
+   "title": "import product만 하고 Product라고 쓰면?",
+   "part": "4. 모듈과 `import`"
   },
   {
-   "id": "n-leak-1",
+   "id": "n-leak-files",
+   "chain": "n-leak",
+   "code": "import importlib as _il\nimport sys as _sys\n\n_sys.dont_write_bytecode = True\nif \"\" not in _sys.path:\n    _sys.path.insert(0, \"\")\n_files = [('product.py', 'class Product:\\n    next_id = 1 # 클래스 변수\\n\\n    # 새 상품의 초기 정보 저장\\n    def __init__(self, name, price, stock):\\n        self.id = Product.next_id\\n        Product.next_id += 1 # 다음 상품을 위해 Index 값 +1\\n        self.name = name\\n        self.price = price\\n        self.stock = stock\\n\\n    def is_sold_out(self):\\n        return self.stock == 0\\n\\n    def __str__(self):\\n        stock_text = \"품절\" if self.is_sold_out() else f\"재고 {self.stock}개\"\\n        return f\"{self.id}: {self.name:<10} {self.price:>8,} {stock_text}\"\\n\\n\\n\\n# -------------------------------------------\\n# 테스트 코드\\n# -------------------------------------------\\n# 이 파일을 직접 실행했을 때만 아래 코드가 실행되도록 하는 조건\\n# uv run product.py\\nif __name__ == \"__main__\":\\n    products = [\\n        Product(\"무선 이어폰\", 89_000, 3),\\n        Product(\"텀블러\", 15_000, 10),\\n        Product(\"보조배터리\", 32_000, 5),\\n        Product(\"마우스패드\", 9_000, 0),\\n        Product(\"USB 허브\", 30_000, 10),\\n    ]\\n\\n    for p in products: print(p)\\n'), ('cart.py', 'from product import Product\\n\\nclass Cart:\\n    def __init__(self):\\n        # 빈 장바구니 생성\\n        self.items = {} # {상품: 수량}\\n\\n    # 장바구니에 상품 담기\\n    def add(self, product, qty):\\n        # 품절 상품은 담을 수 없다.\\n        if product.is_sold_out():\\n            print(\"품절된 상품입니다.\")\\n            return\\n\\n        # 이미 장바구니에 담겨있는 수량\\n        in_cart_qty = self.items.get(product, 0)\\n        # 더 담을 수 있는 수량\\n        extra_qty = product.stock - in_cart_qty\\n        if qty > extra_qty: # 재고 수량 범위를 벗어난 경우\\n            print(f\"재고가 부족합니다. (담을 수 있는 수량:{extra_qty}개)\")\\n            return\\n\\n        self.items[product] = self.items.get(product, 0) + qty\\n        print(f\"{product.name} {qty}개를 담았습니다.\")\\n\\n    # 장바구니에서 상품 제거(빼기)\\n    def remove(self, product, qty):\\n        # 장바구니에 없는 상품은 뺄 수 없음\\n        if product not in self.items:\\n            print(\"장바구니에 해당 상품이 없습니다.\")\\n            return\\n\\n        # 담은 수량 이상 빼면 상품을 통째 삭제\\n        if qty >= self.items[product]:\\n            del self.items[product]     # 해당 상품을 딕셔너리에서 삭제\\n            print(f\"{product.name}을(를) 장바구니에서 모두 뺐습니다.\")\\n        else:\\n            self.items[product] -= qty\\n            print(f\"{product.name} {qty}개를 뺐습니다.\")\\n\\n    # 장바구니 비었는지 확인\\n    def is_empty(self):\\n        return len(self.items) == 0\\n\\n    # 상품 합계 계산\\n    def subtotal(self):\\n        return sum(p.price * q for p,q in self.items.items())\\n\\n    # 배송비\\n    def shipping(self):\\n        if self.is_empty(): return 0\\n        return 0 if self.subtotal() >= 30_000 else 3_000\\n\\n    # 결제 금액 계산\\n    def total(self):\\n        return self.subtotal() + self.shipping()\\n\\n    # 장바구니 내용 출력\\n    def show(self):\\n        line = \"-\" * 40\\n        print(line)\\n\\n        if self.is_empty():\\n            print(\"장바구니 비어있습니다.\")\\n\\n        for p, q in self.items.items():\\n            # 제품명 x 수량 = 총합계\\n            print(f\"{p.name:<10} x {q:<3} = {p.price * q:>12,}원\")\\n\\n        print(line)\\n        print(f\"{\\'상품 합계\\':<10} {self.subtotal():>15,}원\")\\n        print(f\"{\\'배송비\\':<10} {self.shipping():>15,}원\")\\n        print(f\"{\\'결제 금액\\':<10} {self.total():>15,}원\")\\n        print(line)\\n\\n    def checkout(self):\\n        if self.is_empty(): return\\n\\n        self.show()\\n        # 재고 감소 처리\\n        for p, q in self.items.items():\\n            p.stock -= q\\n\\n        # 장바구니 비우기\\n        self.items.clear()\\n\\n        # 결제 성공여부 SKIP\\n        print(\"결제가 완료되었습니다. 감사합니다!\")\\n\\n\\n# -------------------------------------------\\n# 테스트 코드\\n# -------------------------------------------\\n# 제품 인스턴스 생성\\ntumbler = Product(\"텀블러\", 15_000, 10)\\nearphone = Product(\"무선 이어폰\", 89_000, 3)\\n\\n# 카트 인스턴스 생성\\ncart = Cart()\\ncart.show()\\ncart.add(tumbler, 1)\\ncart.show()\\ncart.add(earphone, 2)\\ncart.show()\\n')]\nfor _name, _text in _files:\n    with open(_name, \"w\", encoding=\"utf-8\") as _f:\n        _f.write(_text)\n\ndef _fresh(names):\n    for n in [n for n in names if not n.startswith(\"_\")]:\n        del names[n]\n    for name, text in _files:\n        _sys.modules.pop(name[:-3], None)\n    _il.invalidate_caches()\n\n_fresh(globals())",
+   "expect": [],
+   "hidden": true
+  },
+  {
+   "id": "n-leak",
+   "chain": "n-leak",
+   "code": "from cart import Cart\n\nprint(\"main.py 시작\")\ncart = Cart()",
+   "expect": [
+    "----------------------------------------",
+    "장바구니 비어있습니다.",
+    "----------------------------------------",
+    "상품 합계                    0원",
+    "배송비                      0원",
+    "결제 금액                    0원",
+    "----------------------------------------",
+    "텀블러 1개를 담았습니다.",
+    "----------------------------------------",
+    "텀블러        x 1   =       15,000원",
+    "----------------------------------------",
+    "상품 합계               15,000원",
+    "배송비                  3,000원",
+    "결제 금액               18,000원",
+    "----------------------------------------",
+    "무선 이어폰 2개를 담았습니다.",
+    "----------------------------------------",
+    "텀블러        x 1   =       15,000원",
+    "무선 이어폰     x 2   =      178,000원",
+    "----------------------------------------",
+    "상품 합계              193,000원",
+    "배송비                      0원",
+    "결제 금액              193,000원",
+    "----------------------------------------",
+    "main.py 시작"
+   ],
    "page": 28,
-   "title": "cart.py를 import했더니 테스트 출력이 먼저 나와요",
-   "part": "5. `if __name__ == \"__main__\"`",
-   "steps": [
-    {
-     "cmd": "uv run main.py",
-     "out": [
-      "----------------------------------------",
-      "장바구니 비어있습니다.",
-      "----------------------------------------",
-      "상품 합계                    0원",
-      "배송비                      0원",
-      "결제 금액                    0원",
-      "----------------------------------------",
-      "텀블러 1개를 담았습니다.",
-      "----------------------------------------",
-      "텀블러        x 1   =       15,000원",
-      "----------------------------------------",
-      "상품 합계               15,000원",
-      "배송비                  3,000원",
-      "결제 금액               18,000원",
-      "----------------------------------------",
-      "무선 이어폰 2개를 담았습니다.",
-      "----------------------------------------",
-      "텀블러        x 1   =       15,000원",
-      "무선 이어폰     x 2   =      178,000원",
-      "----------------------------------------",
-      "상품 합계              193,000원",
-      "배송비                      0원",
-      "결제 금액              193,000원",
-      "----------------------------------------",
-      "main.py 시작"
-     ]
-    }
-   ]
+   "title": "cart.py 맨 아래에 테스트 코드를 그냥 두면 무엇이 먼저 찍힐까요?",
+   "part": "5. `if __name__ == \"__main__\"`"
   },
   {
-   "id": "n-name-1",
+   "id": "n-name-fresh",
+   "chain": "shop",
+   "code": "_fresh(globals())",
+   "expect": [],
+   "hidden": true
+  },
+  {
+   "id": "n-name",
+   "chain": "shop",
+   "code": "import product\n\nprint(\"직접 실행한 이 칸:\", __name__)\nprint(\"import한 product.py:\", product.__name__)",
+   "expect": [
+    "직접 실행한 이 칸: __main__",
+    "import한 product.py: product"
+   ],
    "page": 29,
-   "title": "직접 실행한 파일만 __name__이 \"__main__\"이에요",
-   "part": "5. `if __name__ == \"__main__\"`",
-   "steps": [
-    {
-     "cmd": "uv run cart.py",
-     "out": [
-      "cart.py의 __name__: __main__"
-     ]
-    }
-   ]
+   "title": "직접 실행한 파일과 import한 모듈의 __name__을 견줘요",
+   "part": "5. `if __name__ == \"__main__\"`"
   },
   {
-   "id": "n-name-2",
-   "page": 29,
-   "title": "직접 실행한 파일만 __name__이 \"__main__\"이에요",
-   "part": "5. `if __name__ == \"__main__\"`",
-   "steps": [
-    {
-     "cmd": "uv run main.py",
-     "out": [
-      "cart.py의 __name__: cart",
-      "main.py의 __name__: __main__"
-     ]
-    }
-   ]
+   "id": "n-fix-fresh",
+   "chain": "shop",
+   "code": "_fresh(globals())",
+   "expect": [],
+   "hidden": true
   },
   {
-   "id": "n-fix-1",
+   "id": "n-fix",
+   "chain": "shop",
+   "code": "from cart import Cart\n\nprint(\"main.py 시작\")\ncart = Cart()",
+   "expect": [
+    "main.py 시작"
+   ],
    "page": 30,
-   "title": "테스트 코드는 if __name__ == \"__main__\": 안에 넣어요",
-   "part": "5. `if __name__ == \"__main__\"`",
-   "steps": [
-    {
-     "cmd": "uv run main.py",
-     "out": [
-      "main.py 시작"
-     ]
-    }
-   ]
+   "title": "cart.py의 테스트 코드를 if 안에 넣으면 무엇이 찍힐까요?",
+   "part": "5. `if __name__ == \"__main__\"`"
   },
   {
-   "id": "x-shop-1",
+   "id": "n-self",
+   "chain": "n-self",
+   "code": "COUPONS = {\"WELCOME\": 3_000, \"VIP\": 5_000}\n\n\ndef discount(code):\n    return COUPONS.get(code, 0)\n\n\nif __name__ == \"__main__\":\n    print(discount(\"VIP\"))",
+   "expect": [
+    "5000"
+   ],
+   "page": 30,
+   "title": "coupon.py를 직접 실행하면 if 안의 줄도 실행될까요?",
+   "part": "5. `if __name__ == \"__main__\"`"
+  },
+  {
+   "id": "x-shop-fresh",
+   "chain": "shop",
+   "code": "_fresh(globals())",
+   "expect": [],
+   "hidden": true
+  },
+  {
+   "id": "x-shop",
+   "chain": "shop",
+   "code": "from product import Product\nfrom cart import Cart\n\ntumbler = Product(\"텀블러\", 15_000, 10)\nearphone = Product(\"무선 이어폰\", 89_000, 3)\npad = Product(\"마우스패드\", 9_000, 0)\n\ncart = Cart()\ncart.add(tumbler, 2)\ncart.add(earphone, 1)\ncart.add(pad, 1)\ncart.checkout()\n\nprint(tumbler)\nprint(earphone)",
+   "expect": [
+    "텀블러 2개를 담았습니다.",
+    "무선 이어폰 1개를 담았습니다.",
+    "품절된 상품입니다.",
+    "----------------------------------------",
+    "텀블러        x 2   =       30,000원",
+    "무선 이어폰     x 1   =       89,000원",
+    "----------------------------------------",
+    "상품 합계              119,000원",
+    "배송비                      0원",
+    "결제 금액              119,000원",
+    "----------------------------------------",
+    "결제가 완료되었습니다. 감사합니다!",
+    "1: 텀블러          15,000 재고 8개",
+    "2: 무선 이어폰       89,000 재고 2개"
+   ],
    "page": 31,
    "title": "main.py에서 상품과 장바구니를 불러 주문해요",
-   "part": "6. 실습",
-   "steps": [
-    {
-     "cmd": "uv run main.py",
-     "out": [
-      "텀블러 2개를 담았습니다.",
-      "무선 이어폰 1개를 담았습니다.",
-      "품절된 상품입니다.",
-      "----------------------------------------",
-      "텀블러        x 2   =       30,000원",
-      "무선 이어폰     x 1   =       89,000원",
-      "----------------------------------------",
-      "상품 합계              119,000원",
-      "배송비                      0원",
-      "결제 금액              119,000원",
-      "----------------------------------------",
-      "결제가 완료되었습니다. 감사합니다!",
-      "1: 텀블러          15,000 재고 8개",
-      "2: 무선 이어폰       89,000 재고 2개"
-     ]
-    }
-   ]
+   "part": "6. 실습"
   },
   {
-   "id": "x-coupon-1",
+   "id": "x-coupon-fresh",
+   "chain": "shop",
+   "code": "_fresh(globals())",
+   "expect": [],
+   "hidden": true
+  },
+  {
+   "id": "x-coupon",
+   "chain": "shop",
+   "code": "from product import Product\nfrom cart import Cart\nfrom coupon import COUPONS, discount\n\nfor code, amount in COUPONS.items():\n    print(f\"{code:<8} {amount:>6,}원 할인\")\n\ntumbler = Product(\"텀블러\", 15_000, 10)\ncart = Cart()\ncart.add(tumbler, 3)\n\npay = cart.total() - discount(\"VIP\")\nprint(f\"결제할 금액: {pay:,}원\")",
+   "expect": [
+    "WELCOME   3,000원 할인",
+    "VIP       5,000원 할인",
+    "텀블러 3개를 담았습니다.",
+    "결제할 금액: 40,000원"
+   ],
    "page": 32,
    "title": "coupon.py를 더해 세 가지를 한 번에 써요",
-   "part": "6. 실습",
-   "steps": [
-    {
-     "cmd": "uv run main.py",
-     "out": [
-      "WELCOME   3,000원 할인",
-      "VIP       5,000원 할인",
-      "텀블러 3개를 담았습니다.",
-      "결제할 금액: 40,000원"
-     ]
-    }
-   ]
+   "part": "6. 실습"
   }
  ]
 }

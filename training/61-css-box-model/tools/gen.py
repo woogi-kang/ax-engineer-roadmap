@@ -1,6 +1,6 @@
-"""Generates every slide of the CSS box model deck (61) and slides/deck.json.
+"""Generates every slide of the CSS box model deck (HTML과 CSS 8강) and slides/deck.json.
 
-Story: chapter 60 changed the colors and fonts of the profile page (김하늘) but the text still sticks to the left edge of
+Story: HTML과 CSS 7강 changed the colors and fonts of the profile page (김하늘) but the text still sticks to the left edge of
 the window. Part 1: one border on every tag shows that each tag is a box, the four layers (content, padding, border,
 margin) as one picture, the same numbers in F12's box diagram, and the margins the browser already gives (body 8px,
 p 16px, ul 40px). Part 2: padding and margin side by side, one, two and four values read clockwise, one-side properties,
@@ -26,7 +26,7 @@ motion, teaching, verify, review read for this deck):
    (motion.md, Changing text and values)
 6. a comparison changes one thing (teaching.md, Making a comparison): the same page before and after one rule
 7. one color per layer on every slide: content blue, padding green, border purple, margin orange (craft.md, Color and looks)
-8. real chrome only where it helps: VS Code dark editor (54's look) and a browser bar with the Live Preview address
+8. real chrome only where it helps: VS Code dark editor (HTML과 CSS 1강's look) and a browser bar with the Live Preview address
 Highlights come from tools/HIGHLIGHT.md, as many kinds as fit. No typing effect.
 Usage: python3 tools/gen.py slides
 """
@@ -433,36 +433,36 @@ COMP = json.loads(re.search(r"### computed final profile\n(.*)", SHOTS_LOG).grou
 
 # ---------- cover ----------
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 61</p>',
-       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">박스 모델로<br>여백과 테두리 주기</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · HTML과 CSS 8강</p>',
+       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">박스 모델:<br>여백과 테두리</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">모든 태그는 상자예요<br>안쪽 여백, 테두리, 바깥 여백을 CSS로 정해요</p>']
 cov.append(f'<div id="cov-card" style="position:absolute;left:1180px;top:170px;width:620px;height:740px;background:#FFFFFF;border-radius:24px"></div>')
 cov.append(boxes4(1220, 230, 540, 620, m=70, b=34, pd=60, attrs=lambda k: rise({"content": 2, "padding": 3, "border": 4, "margin": 5}[k]), fs=24,
                   content=p(f"font-family:{SANS};font-size:34px;font-weight:700;color:{BL}", "김하늘")))
 cov.append(shine(6, "cov-h1"))
-W("cover", cov, "모든 태그는 안쪽부터 내용, 안쪽 여백, 테두리, 바깥 여백 네 겹으로 된 상자예요. 60에서 색과 글꼴을 바꿨지만 글자가 창 왼쪽 끝에 붙어 있었어요. 오늘은 여백과 테두리를 줘서 페이지답게 만들어요. 고치는 파일은 style.css 하나예요.")
+W("cover", cov, "모든 태그는 안쪽부터 내용, 안쪽 여백, 테두리, 바깥 여백 네 겹으로 된 상자예요. 7강에서 색과 글꼴을 바꿨지만 글자가 창 왼쪽 끝에 붙어 있었어요. 오늘은 여백과 테두리를 줘서 페이지답게 만들어요. 고치는 파일은 style.css 하나예요.")
 ORDER.append("toc")
 
 # ---------- setup ----------
-o = [sec("setup")] + head("들어가기", "60에서 만든 profile 폴더의 style.css를 이어서 고쳐요", WEB)
-TREE = [("profile/", INK, 0, True, None), (".vscode/", GRAY, 1, True, "54 실행 설정"), ("about.html", GRAY, 1, False, "56"), ("blog/", GRAY, 1, True, None),
-        ("images/", GRAY, 1, True, None), ("me.png", GRAY, 2, False, "56 사진"), ("index.html", GRAY, 1, False, "그대로 둬요"), ("style.css", WEB, 1, False, "오늘 고칠 파일")]
+o = [sec("setup")] + head("들어가기", "7강에서 만든 profile 폴더의 style.css를 이어서 고쳐요", WEB)
+TREE = [("profile/", INK, 0, True, None), (".vscode/", GRAY, 1, True, "1강 실행 설정"), ("about.html", GRAY, 1, False, "3강"), ("blog/", GRAY, 1, True, None),
+        ("images/", GRAY, 1, True, None), ("me.png", GRAY, 2, False, "3강 사진"), ("index.html", GRAY, 1, False, "그대로 둬요"), ("style.css", WEB, 1, False, "오늘 고칠 파일")]
 for i, (n_, c_, d, folder, t_) in enumerate(TREE):
     y = 220 + i * 74
     s_ = ("▸ " if folder else "") + n_
     o.append(p(f"position:absolute;left:{96 + d * 56}px;top:{y}px;font-family:{MONO};font-size:32px;font-weight:700;line-height:64px;color:{c_};white-space:nowrap", e(s_), (rise(1) + DELAY(i * 60)) if i else ""))
     if t_:
         o.append(tag(96 + d * 56 + tw(s_, 32) + 30, y + 32, t_, WEB if c_ == WEB else GRAY, 1, 26))
-STEPS = [("VS Code에서 profile 폴더 열기", "54"), ("index.html을 Live Preview로 띄우기", "127.0.0.1:3000"), ("style.css를 고치고 저장하면 화면이 바뀌어요", "60"), ("Prettier가 CSS도 저장할 때 정리해요", "54 설정 그대로")]
+STEPS = [("VS Code에서 profile 폴더 열기", "1강"), ("index.html을 Live Preview로 띄우기", "127.0.0.1:3000"), ("style.css를 고치고 저장하면 화면이 바뀌어요", "7강"), ("Prettier가 CSS도 저장할 때 정리해요", "1강 설정 그대로")]
 for i, (t_, s2) in enumerate(STEPS):
     y = 250 + i * 150
     o.append(f'<div{rise(2 + i)} style="position:absolute;left:1010px;top:{y}px;width:810px;display:flex;flex-direction:row;align-items:center;gap:26px">'
              + num(i + 1, WEB, 40) + '<div style="display:flex;flex-direction:column;gap:4px">' + p(f"font-size:32px;font-weight:700;color:{INK}", e(t_)) + p(f"font-size:24px;color:{GRAY}", e(s2)) + '</div></div>')
 o.append(caption("HTML 파일은 건드리지 않아요. 오늘 쓰는 규칙은 모두 style.css 안에 넣어요.", 940, 6))
-W("setup", o, "60에서 만든 profile 폴더를 그대로 써요. VS Code에서 폴더를 열고 index.html을 Live Preview로 띄워 둬요. 주소는 127.0.0.1:3000/index.html이에요. 오늘은 style.css에 규칙을 더해 가요. 60에서 head에 style.css를 연결해 뒀으니 index.html은 고치지 않아요.")
+W("setup", o, "7강에서 만든 profile 폴더를 그대로 써요. VS Code에서 폴더를 열고 index.html을 Live Preview로 띄워 둬요. 주소는 127.0.0.1:3000/index.html이에요. 오늘은 style.css에 규칙을 더해 가요. 7강에서 head에 style.css를 연결해 뒀으니 index.html은 고치지 않아요.")
 
 # ---------- why ----------
-o = [sec("why")] + head("왜 필요한가", "60에서 색은 바꿨는데 페이지처럼 안 보여요", CSSC)
+o = [sec("why")] + head("왜 필요한가", "7강에서 색은 바꿨는데 페이지처럼 안 보여요", CSSC)
 br = Br(96, 190, 780, 800, "profile-s0", PROF_LABEL, 0, tid="br-why")
 o.append(br.html())
 S = br.s
@@ -474,7 +474,7 @@ for i, (t_, (bx, by, bw, bh)) in enumerate(PAINS):
     o.append(f'<div{rise(i + 1)} style="position:absolute;left:1000px;top:{y}px;width:824px;display:flex;flex-direction:row;align-items:center;gap:26px">'
              + num(i + 1, pcol[i], 44) + p(f"font-size:36px;font-weight:700;line-height:1.35;color:{INK};word-break:keep-all", e(t_)) + '</div>')
 o.append(f'<div{rise(4)} style="position:absolute;left:1000px;top:830px;width:824px">' + p(f"font-size:30px;line-height:1.5;color:{SUB};word-break:keep-all", "세 가지 모두 여백, 테두리, 모양을 정하면 풀려요. 그 규칙을 박스 모델이 정해요.") + '</div>')
-W("why", o, "60까지 만든 프로필 화면이에요. 색과 글꼴은 바뀌었지만 세 가지가 눈에 걸려요. 첫째, 글자가 창 왼쪽 끝에 바짝 붙어 있어요. 둘째, 파란 머리 띠와 본문 사이에 간격이 없고 화면 폭 끝까지 늘어나요. 셋째, 사진 모서리가 각져 있어요. 세 가지 모두 태그의 상자를 어떻게 꾸미느냐의 문제예요." + REAL + FONTN)
+W("why", o, "7강까지 만든 프로필 화면이에요. 색과 글꼴은 바뀌었지만 세 가지가 눈에 걸려요. 첫째, 글자가 창 왼쪽 끝에 바짝 붙어 있어요. 둘째, 파란 머리 띠와 본문 사이에 간격이 없고 화면 폭 끝까지 늘어나요. 셋째, 사진 모서리가 각져 있어요. 세 가지 모두 태그의 상자를 어떻게 꾸미느냐의 문제예요." + REAL + FONTN)
 
 # ---------- smallest example ----------
 o = [sec("smallest")] + head("가장 작은 예제", "한 줄만 써도 문단이 상자였다는 게 보여요", CSSC)
@@ -491,7 +491,7 @@ o.append(tag(96, 700, "글자는 짧아도 상자는 창 끝까지 이어져요"
 o.append(tag(96, 780, "문단 둘은 상자 둘이에요", BL, 3, 34, lead=False))
 o.append(spot_off(4))
 o.append(caption("태그 하나가 상자 하나예요. border는 그 상자의 가장자리를 눈에 보이게 해 줘요.", 800, 4, 930, 890))
-W("smallest", o, "p에 테두리 한 줄을 주면 문단이 상자였다는 게 보여요. 글자는 짧은데 테두리는 창 끝까지 이어져요. p가 블록 태그라서 한 줄 전체를 차지하기 때문이에요. 59에서 본 블록이 바로 이 상자예요. border의 값 1px solid black은 뒤에서 하나씩 풀어요." + REAL + FONTN)
+W("smallest", o, "p에 테두리 한 줄을 주면 문단이 상자였다는 게 보여요. 글자는 짧은데 테두리는 창 끝까지 이어져요. p가 블록 태그라서 한 줄 전체를 차지하기 때문이에요. 6강에서 본 블록이 바로 이 상자예요. border의 값 1px solid black은 뒤에서 하나씩 풀어요." + REAL + FONTN)
 
 # ---------- every tag is a box ----------
 o = [sec("map")] + head("가장 작은 예제", "모든 태그에 테두리를 걸면 상자 지도가 나와요", CSSC)
@@ -510,7 +510,7 @@ o.append(f'<div style="position:absolute;left:96px;top:560px;width:640px;display
          + "".join(f'<div{rise(i + 1)} style="display:flex;flex-direction:row;align-items:center;gap:18px">' + chip(n_, "#FFFFFF", c_, 34) + p(f"font-size:34px;font-weight:700;color:{INK}", e(t_)) + '</div>'
                    for i, (n_, c_, t_) in enumerate([("header", BL, "머리 상자 안에"), ("nav", TEAL, "메뉴 상자가 있고"), ("ul", OR, "목록 상자가 또 들어 있어요")])) + '</div>')
 o.append(caption("상자 안에 상자가 들어 있어요. 이 지도를 보는 눈이 오늘의 목표예요.", 970, 4, 96, 640))
-W("map", o, "별표 선택자는 모든 태그를 고르는 선택자예요. 모든 태그에 빨간 테두리를 걸면 페이지가 상자 안의 상자로 보여요. header 안에 nav가, nav 안에 ul이 들어 있어요. 28에서 본 상자 안의 상자와 같은 모양이에요. 확인이 끝나면 이 규칙은 지워요." + REAL + FONTN)
+W("map", o, "별표 선택자는 모든 태그를 고르는 선택자예요. 모든 태그에 빨간 테두리를 걸면 페이지가 상자 안의 상자로 보여요. header 안에 nav가, nav 안에 ul이 들어 있어요. 파이썬 프로그래밍 17강에서 본 상자 안의 상자와 같은 모양이에요. 확인이 끝나면 이 규칙은 지워요." + REAL + FONTN)
 
 # ---------- the four layers ----------
 o = [sec("layers")] + head("큰 그림", "모든 상자는 안쪽부터 네 겹이에요", CSSC)
@@ -549,7 +549,7 @@ o.append(boxes4(1000, 190, 820, 700, m=110, b=60, pd=110, fs=28, attrs=lambda k:
                       ("border", "t", "2"), ("border", "r", "2"), ("border", "b", "2"), ("border", "l", "2"),
                       ("padding", "t", "16"), ("padding", "r", "20"), ("padding", "b", "16"), ("padding", "l", "20")], numfs=30,
                 content=p(f"font-family:{MONO};font-size:34px;font-weight:700;color:{BL}", f"{cwid:.0f} × {chei:.0f}")))
-o.append(label(1000, 915, "article 하나의 값이에요. 단위는 px(화면 점 하나)예요.", SUB, 28, rise(3)))
+o.append(label(1000, 915, "article 하나의 값이에요. 단위는 모두 px예요.", SUB, 28, rise(3)))
 o.append(spot(3, 1000, 190, 820, 700, pad=10, r=18, dim=0.45))
 o.append(spot_off(4))
 W("f12", o, "크롬에서 F12를 누르고 Elements에서 태그를 고르면 오른쪽 아래에 박스 그림이 나와요. 마우스를 태그에 올리면 화면에서도 같은 색으로 칠해져요. 파랑이 내용, 초록이 안쪽 여백, 보라가 테두리, 주황이 바깥 여백이에요. 왼쪽은 공부 일기의 article이에요. 테두리 2px, 안쪽 여백 위아래 16px 좌우 20px, 아래 바깥 여백 16px이에요. 개발자 도구 화면은 실제 값을 읽어 와서 슬라이드에 그린 그림이에요." + REAL + FONTN)
@@ -673,10 +673,10 @@ ba1 = Br(96, 196, 840, 690, "profile-s0", PROF_LABEL, 0, tid="br-ba1")
 ba2 = Br(984, 196, 840, 690, "profile-s2", PROF_LABEL, 0, tid="br-ba2")
 o.append(ba1.html())
 o.append(ba2.html())
-o.append(label(96, 915, "60에서 끝난 화면", RED, 30))
+o.append(label(96, 915, "7강에서 끝난 화면", RED, 30))
 o.append(label(984, 915, "오늘 규칙 두 개를 넣은 화면", GR, 30, fade(1)))
 o.append(f'<div style="position:absolute;left:96px;top:975px;display:flex;flex-direction:row;align-items:center;gap:16px">' + chip("body { margin: 0; }", BL, "#E5ECFA", 28) + chip("header, main, footer { padding: 24px; }", GR, "#D8EFE3", 28) + '</div>')
-W("before-after", o, "왼쪽은 60에서 끝난 화면이고 오른쪽은 규칙 두 개를 더한 화면이에요. body의 바깥 여백을 0으로 하고, header, main, footer에 안쪽 여백 24px을 줬어요. 글자가 창 가장자리에서 24px 떨어져서 읽기 편해졌어요." + REAL + FONTN)
+W("before-after", o, "왼쪽은 7강에서 끝난 화면이고 오른쪽은 규칙 두 개를 더한 화면이에요. body의 바깥 여백을 0으로 하고, header, main, footer에 안쪽 여백 24px을 줬어요. 글자가 창 가장자리에서 24px 떨어져서 읽기 편해졌어요." + REAL + FONTN)
 
 # ---------- border ----------
 o = [sec("border")] + head("테두리와 카드", "border는 굵기, 모양, 색을 한 줄에 써요", CSSC)
@@ -749,11 +749,11 @@ o.append(b4.html())
 o.append(label(96, 905, "규칙 없음: 창 폭만큼 넓어져요", SUB, 28))
 m4 = B["profile-s4a"]["main"][0]
 S = b4.s
-o.append(dim_h(b4.X(m4[0]), b4.X(m4[0] + m4[2]), 605, "max-width: 720px", TEAL, rise(1), 28))
-o.append(label(984, 905, "max-width: 720px를 준 화면", TEAL, 28, fade(1)))
+o.append(dim_h(b4.X(m4[0]), b4.X(m4[0] + m4[2]), 605, "768px", TEAL, rise(1), 28))
+o.append(label(984, 905, "max-width: 720px를 준 화면 (안쪽 여백까지 768px)", TEAL, 28, fade(1)))
 ed = Ed(96, 950, 600, ["max-width: 720px;"], fname="style.css", fs=30, nums=[8], tid="ed-w", lh=1.3, h=92, folder="profile", attrs=rise(2))
 o.append(caption("좁은 창에서는 창 폭을 따라 줄어들어요. 그래서 max-width를 써요.", 975, 2, 96, 1500))
-W("width", o, "max-width는 상자가 이 크기보다 넓어지지 않게 막는 속성이에요. 왼쪽은 규칙이 없어서 창 폭만큼 넓어져요. 오른쪽은 header, main, footer에 max-width 720px을 줬어요. 글줄이 너무 길어지면 읽기 힘드니까 한 줄 길이를 제한하는 거예요. width로 720px을 고정하면 좁은 창에서 가로로 스크롤이 생겨서 max-width를 써요. 오른쪽 상자가 왼쪽에 붙어 있는 건 다음 장에서 가운데로 옮겨요." + REAL + FONTN)
+W("width", o, "max-width는 상자가 이 크기보다 넓어지지 않게 막는 속성이에요. 왼쪽은 규칙이 없어서 창 폭만큼 넓어져요. 오른쪽은 header, main, footer에 max-width 720px을 줬어요. 글줄이 너무 길어지면 읽기 힘드니까 한 줄 길이를 제한하는 거예요. width로 720px을 고정하면 좁은 창에서 가로로 스크롤이 생겨서 max-width를 써요. 재 보면 상자가 768px이에요. 14쪽에서 준 안쪽 여백 24px이 양쪽에 더해져서예요. 왜 더해지는지는 21쪽에서 봐요. 오른쪽 상자가 왼쪽에 붙어 있는 건 다음 장에서 가운데로 옮겨요." + REAL + FONTN)
 
 # ---------- margin: 0 auto ----------
 o = [sec("auto")] + head("크기", "margin: 0 auto는 남는 자리를 양옆에 반반 나눠요", CSSC)
@@ -766,17 +766,17 @@ bro = Br(800, 190, 1020, 790, "profile-s4", PROF_LABEL, 0, tid="br-auto")
 o.append(bro.html())
 S = bro.s
 m4 = B["profile-s4"]["main"][0]
-o.append(f'<div{rise(2)} style="position:absolute;left:{bro.X(0):.0f}px;top:{bro.Y(0):.0f}px;width:{90 * S:.0f}px;height:{790 - 62}px;background:rgba(224,178,104,0.5)"></div>')
-o.append(f'<div{rise(2)} style="position:absolute;left:{bro.X(810):.0f}px;top:{bro.Y(0):.0f}px;width:{90 * S:.0f}px;height:{790 - 62}px;background:rgba(224,178,104,0.5)"></div>')
-o.append(dim_h(bro.X(0), bro.X(90), 668, "90px", OR, rise(2), 26))
-o.append(dim_h(bro.X(810), bro.X(900), 668, "90px", OR, rise(2), 26))
-o.append(dim_h(bro.X(90), bro.X(810), 668, "720px", TEAL, rise(1), 26))
+o.append(f'<div{rise(2)} style="position:absolute;left:{bro.X(0):.0f}px;top:{bro.Y(0):.0f}px;width:{66 * S:.0f}px;height:{790 - 62}px;background:rgba(224,178,104,0.5)"></div>')
+o.append(f'<div{rise(2)} style="position:absolute;left:{bro.X(834):.0f}px;top:{bro.Y(0):.0f}px;width:{66 * S:.0f}px;height:{790 - 62}px;background:rgba(224,178,104,0.5)"></div>')
+o.append(dim_h(bro.X(0), bro.X(66), 668, "66px", OR, rise(2), 26))
+o.append(dim_h(bro.X(834), bro.X(900), 668, "66px", OR, rise(2), 26))
+o.append(dim_h(bro.X(66), bro.X(834), 668, "768px", TEAL, rise(1), 26))
 o.append(f'<div style="position:absolute;left:96px;top:660px;width:640px;display:flex;flex-direction:column;gap:26px">'
          + f'<div{rise(1)} style="display:flex;flex-direction:row;align-items:center;gap:16px">' + num(1, TEAL, 32) + p(f"font-size:32px;font-weight:700;color:{INK}", "width를 먼저 정해요") + '</div>'
          + f'<div{rise(2)} style="display:flex;flex-direction:row;align-items:center;gap:16px">' + num(2, OR, 32) + p(f"font-size:32px;font-weight:700;color:{INK}", "남는 자리를 양옆에 반반") + '</div></div>')
 o.append(spot_off(3))
-o.append(caption("창이 900px이면 남는 180px을 90px씩 나눠요. 창 폭이 바뀌어도 알아서 맞춰져요.", 850, 3, 96, 640))
-W("auto", o, "margin 값 둘에서 첫째가 위아래, 둘째가 좌우예요. 0 auto는 위아래 0, 좌우 auto라는 뜻이에요. auto는 남는 자리를 알아서 나누라는 값이에요. 창 폭이 900px이고 상자가 720px이면 남는 180px을 양옆에 90px씩 나눠서 상자가 가운데로 와요. 상자의 width나 max-width가 먼저 정해져 있어야 남는 자리가 생겨요." + REAL + FONTN)
+o.append(caption("창 900px에서 남는 132px을 66px씩 나눠요. 왜 상자가 768px인지는 21쪽에서 봐요.", 850, 3, 96, 640))
+W("auto", o, "margin 값 둘에서 첫째가 위아래, 둘째가 좌우예요. 0 auto는 위아래 0, 좌우 auto라는 뜻이에요. auto는 남는 자리를 알아서 나누라는 값이에요. 창 폭이 900px이고 상자가 768px이면 남는 132px을 양옆에 66px씩 나눠서 상자가 가운데로 와요. 창 폭이 바뀌어도 알아서 맞춰져요. 720px을 줬는데 768px인 건 14쪽에서 준 안쪽 여백 24px이 양쪽에 더해져서예요. 22쪽의 box-sizing을 넣으면 720px과 90px이 돼요. 상자의 width나 max-width가 먼저 정해져 있어야 남는 자리가 생겨요." + REAL + FONTN)
 
 # ---------- block and inline ----------
 o = [sec("blockinline")] + head("크기", "인라인 태그는 위아래 margin이 안 먹어요", CSSC)
@@ -791,7 +791,7 @@ dv = B["span-margin"]["div"][0]
 o.append(box(1, round(bro.X(sp[0]) - 6), round(bro.Y(sp[1]) - 5), round(sp[2] * S + 12), round(sp[3] * S + 10), RED, 5, 10))
 o.append(tag(bro.X(sp[0] + sp[2]) + 90, bro.Y(sp[1]) + 18, "margin-top 40px인데 줄이 안 내려가요", RED, 1, 28))
 o.append(tag(bro.X(dv[0] + dv[2]) + 30, bro.Y(dv[1]) + 18, "div는 40px 내려가요", GR, 2, 28))
-TB = [("", "블록 (p, div, article)", "인라인 (span, a, strong)"), ("width, height", "✓", "✕  (img는 ✓)"), ("margin 위아래", "✓", "✕"), ("margin 좌우", "✓", "✓"), ("padding", "✓", "좌우만 줄이 밀려요")]
+TB = [("", "블록 (p, div, article)", "인라인 (span, a, strong)"), ("width, height", "✓", "✕  (img는 ✓)"), ("margin 위아래", "✓", "✕  (img는 ✓)"), ("margin 좌우", "✓", "✓"), ("padding", "✓", "좌우만 줄이 밀려요")]
 for r_, row in enumerate(TB):
     y = 680 + r_ * 62
     for c_, v in enumerate(row):
@@ -799,8 +799,8 @@ for r_, row in enumerate(TB):
         wd = [330, 350, 340][c_]
         col = INK if r_ == 0 else ({"✓": GR, "✕": RED}.get(v[0], SUB) if c_ else INK)
         o.append(p(f"position:absolute;left:{x}px;top:{y}px;width:{wd}px;font-size:{26 if r_ else 24}px;font-weight:{700 if (r_ == 0 or c_ == 0) else 400};color:{GRAY if r_ == 0 else col};word-break:keep-all", e(v), rise(3) if r_ else rise(3)))
-o.append(caption("59의 블록과 인라인이 여기서 이어져요. 위아래 여백이 필요하면 블록 태그에 줘요.", 800, 3, 96, 640))
-W("blockinline", o, "59에서 배운 블록과 인라인이 여기서 이어져요. 블록은 한 줄을 통째로 차지해서 width, height, 위아래 margin이 다 먹어요. 인라인은 글 줄 안에 끼는 상자라서 위아래 margin을 줘도 줄이 안 움직여요. 오른쪽 위 span은 margin-top 40px을 줬는데 같은 줄에 그대로 있고, 아래 div는 40px 내려갔어요. 좌우 margin은 인라인도 먹어요. img는 인라인이지만 56에서 width를 줘 봤듯이 크기는 먹어요." + REAL + FONTN)
+o.append(caption("6강의 블록과 인라인이 여기서 이어져요. 위아래 여백이 필요하면 블록 태그에 줘요.", 800, 3, 96, 640))
+W("blockinline", o, "6강에서 배운 블록과 인라인이 여기서 이어져요. 블록은 한 줄을 통째로 차지해서 width, height, 위아래 margin이 다 먹어요. 인라인은 글 줄 안에 끼는 상자라서 위아래 margin을 줘도 줄이 안 움직여요. 오른쪽 위 span은 margin-top 40px을 줬는데 같은 줄에 그대로 있고, 아래 div는 40px 내려갔어요. 좌우 margin은 인라인도 먹어요. img는 인라인이지만 달라요. 3강에서 width를 줘 봤듯이 크기도 먹고, 위아래 margin도 먹어서 사진 위아래를 띄울 수 있어요." + REAL + FONTN)
 
 # ---------- box-sizing problem ----------
 o = [sec("bs-problem")] + head("크기", "width 300px을 줬는데 화면에서는 360px이에요", CSSC)
@@ -824,11 +824,11 @@ for i, (v, c) in enumerate(SEG):
 o.append(p(f"position:absolute;left:{bx + 30:.0f}px;top:700px;font-family:{MONO};font-size:56px;font-weight:900;line-height:96px;color:{RED}", "= <span" + COUNT(4) + ">360</span>px", ""))
 for nm, c, x, yy in [("border", PUR, 96, 810), ("padding", GR, 96 + 10 * 3.6, 850), ("content", BL, 96 + 30 * 3.6 + 380, 810)]:
     o.append(p(f"position:absolute;left:{x:.0f}px;top:{yy}px;font-family:{MONO};font-size:26px;font-weight:700;color:{c}", nm, rise(3)))
-o.append(caption("width는 내용 상자의 가로예요. padding과 border가 바깥에 더해져서 화면 폭이 커져요.", 960, 3))
+o.append(caption("width는 내용 상자의 가로예요. padding과 border가 바깥에 더해져서 상자 폭이 커져요.", 960, 3))
 W("bs-problem", o, "width 300px은 내용 상자의 가로예요. 안쪽 여백과 테두리는 그 바깥에 더해져요. 그래서 왼쪽 테두리 10, 왼쪽 안쪽 여백 20, 내용 300, 오른쪽 안쪽 여백 20, 오른쪽 테두리 10을 모두 더하면 화면에서는 360px이에요. 칸을 300px로 맞춰 놨는데 삐져나오는 이유가 이거예요. 맞추려고 매번 빼고 더하기는 번거로워요." + REAL + FONTN)
 
 # ---------- box-sizing fix ----------
-o = [sec("bs-fix")] + head("크기", "box-sizing: border-box를 쓰면 width가 화면 폭이에요", CSSC)
+o = [sec("bs-fix")] + head("크기", "box-sizing: border-box를 쓰면 width가 테두리까지 잰 폭이에요", CSSC)
 FIXC = ["* {", "  box-sizing: border-box;", "}"]
 ed = Ed(96, 196, 760, FIXC, fname="style.css", fs=36, nums=[1, 2, 3], tid="ed-fix", lh=1.55, folder="profile", h=300)
 o.append(ed.html())
@@ -846,7 +846,7 @@ CALC = [("content", "300 − 20 − 20 − 10 − 10 = 240", BL), ("padding", "2
 for i, (k, v, c) in enumerate(CALC):
     o.append(f'<div{rise(3)}{DELAY(i * 120)} style="position:absolute;left:96px;top:{630 + i * 80}px;display:flex;flex-direction:row;align-items:center;gap:18px">' + chip(k, "#FFFFFF", c, 28) + p(f"font-family:{MONO};font-size:30px;font-weight:700;color:{INK}", e(v)) + '</div>')
 o.append(caption("별표(*)는 모든 태그예요. 이 규칙은 CSS 맨 위에 늘 한 번 넣어 두고 시작해요.", 960, 4))
-W("bs-fix", o, "box-sizing을 border-box로 바꾸면 width가 테두리까지 포함한 화면 폭이 돼요. 위의 div는 360px이고 아래 div는 300px이에요. 같은 width 300px인데 계산 방식이 달라서예요. 안쪽 내용은 300에서 안쪽 여백 40과 테두리 20을 뺀 240px이 돼요. 이 규칙은 별표 선택자로 모든 태그에 걸어서 CSS 맨 위에 한 번 넣어 두고 시작해요." + REAL + FONTN)
+W("bs-fix", o, "box-sizing을 border-box로 바꾸면 width가 테두리까지 포함한 상자 폭이 돼요. 위의 div는 360px이고 아래 div는 300px이에요. 같은 width 300px인데 계산 방식이 달라서예요. 안쪽 내용은 300에서 안쪽 여백 40과 테두리 20을 뺀 240px이 돼요. 19쪽에서 768px이던 프로필 상자도 이 규칙을 넣으면 720px이 되고, 양옆은 90px씩이에요. 이 규칙은 별표 선택자로 모든 태그에 걸어서 CSS 맨 위에 한 번 넣어 두고 시작해요." + REAL + FONTN)
 
 def fix(left, top, bad, good, order, size=30, w=1728):
     return (f'<div data-build-in="rise order {order}" style="position:absolute;left:{left}px;top:{top}px;width:{w}px;display:flex;flex-direction:row;align-items:center;gap:22px">'
@@ -919,11 +919,11 @@ def cmp2_img(name, bg):
 
 o = [sec("x-profile")] + head("실제 상황", "프로필 페이지가 가운데 좁은 칼럼이 됐어요", CSSC)
 o.append(compare("cmp2", 96, 196, CMP_W, CMP2_H, cmp2_img("profile-s0", "#fff"), cmp2_img("profile-s6", "#f6f5f1"), 6))
-o.append(chip("60 끝 화면", "#FFFFFF", RED, 26).replace('<div ', '<div style="position:absolute;left:96px;top:915px" ', 1) if False else f'<div style="position:absolute;left:96px;top:915px">' + chip("60 끝 화면", RED, "#FFFFFF", 26) + '</div>')
-o.append(f'<div style="position:absolute;left:{96 + CMP_W}px;top:915px;transform:translateX(-100%)">' + chip("61 끝 화면", BL, "#FFFFFF", 26) + '</div>')
+o.append(chip("7강 끝 화면", "#FFFFFF", RED, 26).replace('<div ', '<div style="position:absolute;left:96px;top:915px" ', 1) if False else f'<div style="position:absolute;left:96px;top:915px">' + chip("7강 끝 화면", RED, "#FFFFFF", 26) + '</div>')
+o.append(f'<div style="position:absolute;left:{96 + CMP_W}px;top:915px;transform:translateX(-100%)">' + chip("오늘 끝 화면", BL, "#FFFFFF", 26) + '</div>')
 o.append(f'<div style="position:absolute;left:96px;top:990px;display:flex;flex-direction:row;align-items:center;gap:14px">'
          + chip("max-width: 720px", TEAL, "#E2F2F3", 26) + chip("margin: 0 auto", OR, "#F7EEDD", 26) + chip("padding: 24px", GR, "#D8EFE3", 26) + chip("border-radius: 50%", PUR, "#E4DCF6", 26) + chip("box-sizing", BL, "#E5ECFA", 26) + '</div>')
-W("x-profile", o, "수업 과제 프로필 페이지에 오늘 규칙을 모두 넣은 화면이에요. 가운데 막대를 끌어서 60 끝 화면과 비교해 봐요. 최대 폭 720px에 가운데 놓기, 안쪽 여백 24px을 줬고, 머리와 바닥은 배경색과 둥근 모서리로 띠를 만들었어요. 사진은 border-radius 50%로 동그래졌어요. 전체 규칙은 examples/profile/style.css에 있어요. 눌러 보는 장이라 PDF에는 처음 화면만 들어가요." + REAL + FONTN)
+W("x-profile", o, "수업 과제 프로필 페이지에 오늘 규칙을 모두 넣은 화면이에요. 가운데 막대를 끌어서 7강 끝 화면과 비교해 봐요. 최대 폭 720px에 가운데 놓기, 안쪽 여백 24px을 줬고, 머리와 바닥은 배경색과 둥근 모서리로 띠를 만들었어요. 사진은 border-radius 50%로 동그래졌어요. 전체 규칙은 examples/profile/style.css에 있어요. 눌러 보는 장이라 PDF에는 처음 화면만 들어가요." + REAL + FONTN)
 
 # cards for blog and cafe
 o = [sec("x-cards")] + head("실제 상황", "article 규칙 하나가 블로그 글과 카페 메뉴에 똑같이 먹어요", CSSC)
@@ -939,11 +939,11 @@ for brx, a in [(bl, cf[0]), (bl, cf[1]), (pr_, AR6)]:
 o.append(label(96, 935, "카페 하루: 메뉴마다 article", PUR, 28, fade(1)))
 o.append(label(1020, 935, "프로필: 공부 일기 article", PUR, 28, fade(1)))
 o.append(caption("태그 이름으로 규칙을 걸었더니 article은 몇 개든 같은 카드가 돼요.", 975, 2))
-W("x-cards", o, "59에서 article은 떼어 내도 말이 되는 글이라고 했어요. 블로그 글도 카페 메뉴도 article이에요. 그래서 article에 규칙을 한 번 쓰면 모든 article이 같은 카드가 돼요. 왼쪽 카페의 메뉴 두 개와 오른쪽 프로필의 공부 일기가 같은 규칙으로 바뀌었어요. 메뉴가 열 개로 늘어도 규칙은 그대로예요. 카페는 색만 다르게 줬어요." + REAL + FONTN)
+W("x-cards", o, "6강에서 article은 떼어 내도 말이 되는 글이라고 했어요. 블로그 글도 카페 메뉴도 article이에요. 그래서 article에 규칙을 한 번 쓰면 모든 article이 같은 카드가 돼요. 왼쪽 카페의 메뉴 두 개와 오른쪽 프로필의 공부 일기가 같은 규칙으로 바뀌었어요. 메뉴가 열 개로 늘어도 규칙은 그대로예요. 카페는 색만 다르게 줬어요." + REAL + FONTN)
 
 # header and footer bands
 fl = open(os.path.join(HERE, "stages", "s6.css")).read().rstrip("\n").split("\n")
-f6 = fl[fl.index("/* 61-6: 머리와 바닥 띠 */"):]
+f6 = fl[fl.index("/* 8강: 머리와 바닥 띠 */"):]
 BAND = csel(f6, "header {") + csel(f6, "footer {") + ["", "header, main, footer {", "  max-width: 720px;", "  margin: 0 auto;", "  padding: 24px;", "}"]
 BAND = [l for l in BAND]
 o = [sec("x-band")] + head("실제 상황", "header와 footer를 모서리가 둥근 띠로 만들어요", CSSC)
@@ -959,10 +959,10 @@ x_, y_, w_, h_ = b1_.box(hb, 0)
 o.append(obox(x_, y_, w_, h_ - 2, BL, fade(1), 5, r=int(16 * b1_.s)))
 x_, y_, w_, h_ = b2_.box(fb, 0)
 o.append(obox(x_, y_, w_, h_, SLATE, fade(2), 5, r=int(16 * b2_.s)))
-o.append(label(96, 196 + ed.h + 30, "머리 띠: 60의 배경색에 아래쪽 모서리 둥글게", BL, 28, fade(1)))
+o.append(label(96, 196 + ed.h + 30, "머리 띠: 7강의 배경색에 아래쪽 모서리 둥글게", BL, 28, fade(1)))
 o.append(label(96, 196 + ed.h + 80, "바닥 띠: 배경색, 흰 글자, 위쪽 모서리 둥글게", SLATE, 28, fade(2)))
 o.append(label(96, 196 + ed.h + 140, "값 넷은 왼쪽 위, 오른쪽 위, 오른쪽 아래, 왼쪽 아래 순서", GRAY, 24, fade(3)))
-W("x-band", o, "header는 60에서 준 연한 파란 배경에 padding 24px이 더해져 띠가 돼요. 바닥은 진한 남색 배경에 흰 글자를 새로 줬어요. border-radius도 값 넷을 쓸 수 있어요. 16px이 하나면 네 모서리가 모두 둥글어요. 0 0 16px 16px은 왼쪽 위, 오른쪽 위, 오른쪽 아래, 왼쪽 아래 순서예요. 머리는 아래쪽만, 바닥은 위쪽만 둥글게 했어요." + REAL + FONTN)
+W("x-band", o, "header는 7강에서 준 연한 파란 배경에 padding 24px이 더해져 띠가 돼요. 바닥은 진한 남색 배경에 흰 글자를 새로 줬어요. border-radius도 값 넷을 쓸 수 있어요. 16px이 하나면 네 모서리가 모두 둥글어요. 0 0 16px 16px은 왼쪽 위, 오른쪽 위, 오른쪽 아래, 왼쪽 아래 순서예요. 머리는 아래쪽만, 바닥은 위쪽만 둥글게 했어요." + REAL + FONTN)
 
 # the cafe page
 CAFEF = open(os.path.join(HERE, "..", "examples", "cafe-site", "style.css")).read().rstrip("\n").split("\n")
@@ -975,7 +975,7 @@ o.append(cbr.html())
 CL1 = CL[7:28]
 ed = Ed(900, 196, 920, CL1, fname="style.css", fs=22, nums=list(range(8, 8 + len(CL1))), tid="ed-cafe", lh=1.38, folder="cafe-site")
 o.append(ed.html())
-o.append(label(900, 196 + ed.h + 24, "61 규칙은 프로필과 같고 색 값만 달라요. 전체는 examples/cafe-site/style.css예요.", SUB, 26))
+o.append(label(900, 196 + ed.h + 24, "오늘 규칙은 프로필과 같고 색 값만 달라요. 전체는 examples/cafe-site/style.css예요.", SUB, 26))
 W("x-cafe", o, "마지막 예제는 카페 하루 첫 페이지예요. 프로필에서 쓴 규칙을 그대로 가져오고 색 값만 갈색 계열로 바꿨어요. 상자 규칙은 색과 상관없이 똑같아요. 그래서 한 번 익혀 두면 다른 페이지에도 바로 쓸 수 있어요. 오른쪽은 이 페이지의 style.css 앞부분이에요." + REAL + FONTN)
 
 # ---------- closing ----------
@@ -1003,8 +1003,8 @@ for i, (k, c, d, ex) in enumerate(RC):
              + p(f"width:300px;font-family:{MONO};font-size:32px;font-weight:700;color:{c}", e(k))
              + p(f"flex:1;font-size:30px;color:{INK};word-break:keep-all", e(d))
              + p(f"width:620px;font-family:{MONO};font-size:28px;font-weight:700;color:{c};background:{LC['content'][1] if c == BL else (LC['padding'][1] if c == GR else (LC['margin'][1] if c == OR else LC['border'][1]))};border-radius:10px;padding:8px 18px;white-space:nowrap", e(ex)) + '</div>')
-o.append(caption("다음 62에서는 이 상자들을 가로로 나란히 놓아요. 세로로 서 있던 메뉴가 한 줄이 돼요.", 975, 2))
-W("recap", o, "오늘 쓴 속성을 언제 쓰는지 정리해요. 글자와 가장자리 사이는 padding이고, 상자와 상자 사이는 margin이에요. 선을 그으면 border, 모서리를 깎으면 border-radius예요. 한 줄이 너무 길어지는 걸 막으려면 max-width를 주고, width에 padding과 border를 포함시키려면 box-sizing을 border-box로 해요. 62에서는 이 상자들을 가로로 놓는 법을 배워요.")
+o.append(caption("다음 9강에서는 이 상자들을 가로로 나란히 놓아요. 세로로 서 있던 메뉴가 한 줄이 돼요.", 975, 2))
+W("recap", o, "오늘 쓴 속성을 언제 쓰는지 정리해요. 글자와 가장자리 사이는 padding이고, 상자와 상자 사이는 margin이에요. 선을 그으면 border, 모서리를 깎으면 border-radius예요. 한 줄이 너무 길어지는 걸 막으려면 max-width를 주고, width에 padding과 border를 포함시키려면 box-sizing을 border-box로 해요. 9강에서는 이 상자들을 가로로 놓는 법을 배워요.")
 
 o = [sec("cheatsheet")] + head("한 장 요약", "상자 모델 한눈에 보기", CSSC)
 o.append(boxes4(96, 190, 760, 740, m=80, b=44, pd=80, fs=26, attrs=lambda k: "",
@@ -1014,7 +1014,7 @@ SHEET = ["/* 모든 태그 */", "* {", "  box-sizing: border-box;", "}", "", "/*
          "  padding: 16px 20px;", "  margin-bottom: 16px;", "}", "", "/* 가운데 칼럼 */", "main {", "  max-width: 720px;", "  margin: 0 auto;", "}"]
 ed = Ed(940, 190, 880, SHEET, fname="style.css", fs=25, nums=list(range(1, len(SHEET) + 1)), tid="ed-sheet", lh=1.38, folder="profile", h=740)
 o.append(ed.html())
-W("cheatsheet", o, "오늘 쓴 규칙을 복사해서 쓸 수 있게 한 장에 모았어요. 새 CSS 파일을 만들면 맨 위에 box-sizing 한 줄을 넣고, 카드 규칙과 가운데 칼럼 규칙을 필요한 태그에 붙여요. 값은 프로필에 맞춰 둔 거라 숫자만 바꿔서 쓰면 돼요. 다음 62에서 flex로 가로 배치를 배워요.")
+W("cheatsheet", o, "오늘 쓴 규칙을 복사해서 쓸 수 있게 한 장에 모았어요. 새 CSS 파일을 만들면 맨 위에 box-sizing 한 줄을 넣고, 카드 규칙과 가운데 칼럼 규칙을 필요한 태그에 붙여요. 값은 프로필에 맞춰 둔 거라 숫자만 바꿔서 쓰면 돼요. 다음 9강에서 flex로 가로 배치를 배워요.")
 
 # ---------- order and toc ----------
 want = ["cover", "toc", "setup", "why", "smallest", "map", "layers", "f12", "defaults",
@@ -1041,7 +1041,7 @@ for i, (ic, c, h, a, b) in enumerate(parts_):
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page["setup"]}쪽은 준비, {page["trouble"]}–{page["cheatsheet"]}쪽은 막힐 때와 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + "\n<aside>" + e("1파트에서 모든 태그가 상자라는 것과 네 겹 구조를 보고, 2파트에서 padding과 margin을 나눠요. 3파트는 border와 border-radius로 카드를 만들고, 4파트는 크기와 가운데 놓기, box-sizing을 다뤄요. 5파트는 화면만 이상한 오류 세 가지, 6파트는 프로필과 카페 하루 완성이에요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-01T09:00:00Z"}, "lists": "css", "title": "CSS 2: 박스 모델로 여백과 테두리 주기", "order": ORDER, "sections": SECTIONS,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-01T09:00:00Z"}, "lists": "css", "title": "박스 모델: 여백과 테두리", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

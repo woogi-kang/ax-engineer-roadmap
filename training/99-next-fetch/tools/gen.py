@@ -1,4 +1,4 @@
-"""Generates every slide of the deck "Next.js 6: 서버에서 데이터 받기" (99) and slides/deck.json.
+"""Generates every slide of the deck "서버에서 데이터 가져오기" (Next.js 6강) and slides/deck.json.
 
 Story: 97 ended with app/menu/page.tsx awaiting getMenus(), a stand-in that waits two seconds and hands back four menus
 from an array (data/menus.ts), plus loading.tsx and error.tsx next to the page. 98 split the card into MenuCard (server)

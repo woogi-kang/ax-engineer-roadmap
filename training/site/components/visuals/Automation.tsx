@@ -11,14 +11,14 @@ const endings = {
   정상: { icon: CircleCheck, title: "처리 완료", detail: "추가 요청 없음", tone: styles.done },
   지연: { icon: Bell, title: "늦은 알림", detail: "1차 발행 기록 확인", tone: styles.done },
   중복: { icon: RotateCcw, title: "같은 알림", detail: "1차 재발행 생략", tone: styles.done },
-  정정: { icon: FilePenLine, title: "정정 알림", detail: "2차 계산 후 승인 대기", tone: styles.hold },
+  정정: { icon: FilePenLine, title: "정정 알림", detail: "검증 통과하면 2차 발행", tone: styles.active },
 };
 
 const decisions = {
   정상: "마감이 확인돼 첫 알림으로 보고서를 만들었어요.",
   지연: "예약 조회가 먼저 마감을 확인했어요. 늦게 온 알림으로 다시 만들지 않아요.",
   중복: "영업일과 마감본 번호가 같아서 처음 만든 보고서를 유지해요.",
-  정정: "마감본 번호가 달라요. 변경된 주문을 확인한 뒤 정정본을 공유해요.",
+  정정: "마감본 번호가 달라서 새로 집계해요. 건수와 원장 합계가 맞으면 2차 보고서로 바꾸고, 어긋나면 1차 보고서를 그대로 둬요.",
 };
 
 export default function Automation() {

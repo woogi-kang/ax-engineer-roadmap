@@ -1,0 +1,94 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-23T09:00:00Z"
+  },
+  "lists": "css",
+  "title": "로그인과 권한",
+  "order": [
+    "cover",
+    "toc",
+    "prep",
+    "two",
+    "server",
+    "query",
+    "trust",
+    "form",
+    "trip",
+    "read",
+    "nocookie",
+    "forge",
+    "hmac",
+    "token",
+    "verify",
+    "forged",
+    "lab",
+    "secret",
+    "expire",
+    "jwt",
+    "open",
+    "hide",
+    "owner",
+    "leak",
+    "boss",
+    "order",
+    "attrs",
+    "httponly",
+    "samesite",
+    "hash",
+    "salt",
+    "scrypt",
+    "logout",
+    "lacks",
+    "map",
+    "mine",
+    "trouble",
+    "cheatsheet"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "addr": {
+      "description": "주소에 적힌 이름",
+      "start": "two"
+    },
+    "cookie": {
+      "description": "로그인과 쿠키",
+      "start": "form"
+    },
+    "sign": {
+      "description": "서명 붙이기",
+      "start": "hmac"
+    },
+    "owner": {
+      "description": "권한 확인",
+      "start": "open"
+    },
+    "keep": {
+      "description": "쿠키와 비밀번호 지키기",
+      "start": "attrs"
+    },
+    "real": {
+      "description": "실제 앱에서는",
+      "start": "lacks"
+    },
+    "trouble": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

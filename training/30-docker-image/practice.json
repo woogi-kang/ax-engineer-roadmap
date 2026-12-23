@@ -6,7 +6,7 @@
   {
    "id": "run-web",
    "page": 6,
-   "title": "29처럼 nginx 컨테이너를 하나 띄워요",
+   "title": "1강처럼 nginx 컨테이너를 하나 띄워요",
    "part": "1. 컨테이너 안에 들어가기",
    "steps": [
     {
@@ -14,36 +14,18 @@
      "out": [
       "Unable to find image 'nginx:latest' locally",
       "latest: Pulling from library/nginx",
-      "6d2e43921e9e: Pull complete",
-      "512ac5e7ce8e: Pull complete",
-      "37fb86c2a767: Pull complete",
-      "bbb080c71d50: Pull complete",
-      "1724c05f72c6: Pull complete",
-      "1962e1ff75b4: Pull complete",
-      "7cb4701ce7cd: Pull complete",
-      "4582dace95e2: Download complete",
-      "d2c7e31f04a3: Download complete",
-      "Digest: sha256:165ddde8751e75a1c907d24ef10d9f6deb08b57e0fe56caf67512486aff76d82",
+      "96b93a1524c5: Pull complete",
+      "cf84a1d9ec18: Pull complete",
+      "2930fe57ac18: Pull complete",
+      "0e963785aec6: Pull complete",
+      "7863f34d5b18: Pull complete",
+      "9c2c223cd436: Pull complete",
+      "40748add9f4f: Pull complete",
+      "93dea5ffef3a: Download complete",
+      "49964ceee462: Download complete",
+      "Digest: sha256:6a3df739b6312289e87d70947d900669c1b3087474ece5814b9c01bbf2e6dde3",
       "Status: Downloaded newer image for nginx:latest",
-      "0828f05b4674b6a7e52e35a9383e86efb2ab65d31e1eba65aa420d58ab973f01"
-     ],
-     "cwd": "~/cafe"
-    }
-   ]
-  },
-  {
-   "id": "port-busy",
-   "page": 6,
-   "title": "29처럼 nginx 컨테이너를 하나 띄워요",
-   "part": "1. 컨테이너 안에 들어가기",
-   "steps": [
-    {
-     "cmd": "docker run -d --name web -p 8080:80 nginx",
-     "out": [
-      "d9e7faca2fea3fce726d54b2d30b1f2b5ff28c607d1096311f1f79bd895ffd17",
-      "docker: Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint web (1807d8fbf76a1f96cf9aa20f9b0b1d0e15fd8a274e059bb2c75f032b75b72e1b): Bind for 0.0.0.0:8080 failed: port is already allocated",
-      "",
-      "Run 'docker run --help' for more information"
+      "b349aaad33c084dd4aa0c5a15ad1d188ae3197986eb6ec8e5d74a73910e1489f"
      ],
      "cwd": "~/cafe"
     }
@@ -57,21 +39,51 @@
    "steps": [
     {
      "cmd": "docker exec -it web bash",
+     "out": [],
+     "cwd": "~/cafe"
+    },
+    {
+     "cmd": "ls",
      "out": [
-      "root@0828f05b4674:/# ls",
       "bin   docker-entrypoint.d   home   media  proc  sbin  tmp",
       "boot  docker-entrypoint.sh  lib    mnt    root  srv   usr",
-      "dev   etc                   lib64  opt    run   sys   var",
-      "root@0828f05b4674:/# cd /usr/share/nginx/html",
-      "root@0828f05b4674:/usr/share/nginx/html# ls",
-      "50x.html  index.html",
-      "root@0828f05b4674:/usr/share/nginx/html# echo \"<h1>My Cafe</h1>\" > index.html",
-      "root@0828f05b4674:/usr/share/nginx/html# cat index.html",
-      "<h1>My Cafe</h1>",
-      "root@0828f05b4674:/usr/share/nginx/html# exit",
+      "dev   etc                   lib64  opt    run   sys   var"
+     ],
+     "ps": "root@b349aaad33c0:/#"
+    },
+    {
+     "cmd": "cd /usr/share/nginx/html",
+     "out": [],
+     "ps": "root@b349aaad33c0:/#",
+     "note": "nginx가 보여 주는 폴더예요."
+    },
+    {
+     "cmd": "ls",
+     "out": [
+      "50x.html  index.html"
+     ],
+     "ps": "root@b349aaad33c0:/usr/share/nginx/html#"
+    },
+    {
+     "cmd": "echo \"<h1>My Cafe</h1>\" > index.html",
+     "out": [],
+     "ps": "root@b349aaad33c0:/usr/share/nginx/html#",
+     "note": "브라우저를 새로 고치면 My Cafe가 보여요."
+    },
+    {
+     "cmd": "cat index.html",
+     "out": [
+      "<h1>My Cafe</h1>"
+     ],
+     "ps": "root@b349aaad33c0:/usr/share/nginx/html#"
+    },
+    {
+     "cmd": "exit",
+     "out": [
       "exit"
      ],
-     "cwd": "~/cafe"
+     "ps": "root@b349aaad33c0:/usr/share/nginx/html#",
+     "note": "나와도 web은 계속 켜져 있어요."
     }
    ]
   },
@@ -98,30 +110,7 @@
     {
      "cmd": "docker run -d --name web -p 8080:80 nginx",
      "out": [
-      "f52feff89539cab9fd7733b5d12efee72401513a506e138f2336a44649f61dcc"
-     ],
-     "cwd": "~/cafe"
-    }
-   ]
-  },
-  {
-   "id": "exec-stopped",
-   "page": 9,
-   "title": "컨테이너를 지우면 안에서 바꾼 것도 같이 사라져요",
-   "part": "1. 컨테이너 안에 들어가기",
-   "steps": [
-    {
-     "cmd": "docker stop web",
-     "out": [
-      "web"
-     ],
-     "cwd": "~/cafe"
-    },
-    {
-     "cmd": "docker exec -it web bash",
-     "out": [
-      "Error response from daemon: container f52feff89539cab9fd7733b5d12efee72401513a50",
-      "6e138f2336a44649f61dcc is not running"
+      "3be523008fba16243003e172cdd9b3bd8d3ea37c855473ea26cbdf44b229fb2e"
      ],
      "cwd": "~/cafe"
     }
@@ -134,21 +123,39 @@
    "part": "2. 볼륨으로 남기기",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# 앞의 web을 stop, rm으로 지운 다음이에요. 이번에는 볼륨을 붙여 켜요."
+     ]
+    },
+    {
      "cmd": "docker run -d --name web -p 8080:80 -v cafe-html:/usr/share/nginx/html nginx",
      "out": [
-      "74a1a1c605522a5125ecb9c000c93abce7ecd116871300a6f052be67b636f9eb"
+      "1cecae0ceef6bdcb38209b2145017acd5372a17296099edcc107aed8d4669ee7"
      ],
      "cwd": "~/cafe"
     },
     {
      "cmd": "docker exec -it web bash",
+     "out": [],
+     "cwd": "~/cafe"
+    },
+    {
+     "cmd": "cd /usr/share/nginx/html",
+     "out": [],
+     "ps": "root@1cecae0ceef6:/#"
+    },
+    {
+     "cmd": "echo \"<h1>My Cafe</h1>\" > index.html",
+     "out": [],
+     "ps": "root@1cecae0ceef6:/usr/share/nginx/html#"
+    },
+    {
+     "cmd": "exit",
      "out": [
-      "root@74a1a1c60552:/# cd /usr/share/nginx/html",
-      "root@74a1a1c60552:/usr/share/nginx/html# echo \"<h1>My Cafe</h1>\" > index.html",
-      "root@74a1a1c60552:/usr/share/nginx/html# exit",
       "exit"
      ],
-     "cwd": "~/cafe"
+     "ps": "root@1cecae0ceef6:/usr/share/nginx/html#"
     },
     {
      "cmd": "docker stop web",
@@ -167,9 +174,10 @@
     {
      "cmd": "docker run -d --name web -p 8080:80 -v cafe-html:/usr/share/nginx/html nginx",
      "out": [
-      "5eb2f44d2736ae268339144abfd81d70a8d89cb84c548a0888b383c318190bfc"
+      "7be6b59c8534b9b172248a6e38958432334dbf1d10ecffbd5e9364c8769b8e47"
      ],
-     "cwd": "~/cafe"
+     "cwd": "~/cafe",
+     "note": "같은 볼륨을 붙여서 새로 고쳐도 My Cafe가 그대로 보여요."
     }
    ]
   },
@@ -191,10 +199,16 @@
   },
   {
    "id": "bind",
-   "page": 14,
-   "title": "남길 때는 볼륨, 고치면서 볼 때는 폴더 연결을 써요",
+   "page": 13,
+   "title": "-v ./폴더:경로는 내 폴더를 컨테이너에 그대로 연결해요",
    "part": "2. 볼륨으로 남기기",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# 앞의 web은 지웠고, site 폴더에 index.html을 만들어 뒀어요."
+     ]
+    },
     {
      "cmd": "ls site",
      "out": [
@@ -205,7 +219,40 @@
     {
      "cmd": "docker run -d --name web -p 8080:80 -v ./site:/usr/share/nginx/html nginx",
      "out": [
-      "3e31b385089825bae2d34a89c113d60c2a71057ec671f857c20edceb507a7391"
+      "6d4f0ce051bfae431340738f56f761fc45a5eefbc4183120d28fd8d426fa6d35"
+     ],
+     "cwd": "~/cafe"
+    }
+   ]
+  },
+  {
+   "id": "compose-up",
+   "page": 16,
+   "title": "docker compose up -d로 켜요",
+   "part": "3. docker compose 맛보기",
+   "steps": [
+    {
+     "cmd": "docker compose up -d",
+     "out": [
+      "[+] up 2/2",
+      " ✔ Network cafe_default Created                                             0.0s",
+      " ✔ Container cafe-web-1 Started                                             0.2s"
+     ],
+     "cwd": "~/cafe"
+    }
+   ]
+  },
+  {
+   "id": "compose-ps",
+   "page": 16,
+   "title": "docker compose ps로 켜진 서비스를 봐요",
+   "part": "3. docker compose 맛보기",
+   "steps": [
+    {
+     "cmd": "docker compose ps",
+     "out": [
+      "NAME         IMAGE     COMMAND                  SERVICE   CREATED                  STATUS                  PORTS",
+      "cafe-web-1   nginx     \"/docker-entrypoint.…\"   web       Less than a second ago   Up Less than a second   0.0.0.0:8080->80/tcp"
      ],
      "cwd": "~/cafe"
     }
@@ -214,7 +261,7 @@
   {
    "id": "compose-down",
    "page": 16,
-   "title": "docker compose up -d로 켜고 down으로 지워요",
+   "title": "docker compose down으로 끄고 지워요",
    "part": "3. docker compose 맛보기",
    "steps": [
     {
@@ -229,16 +276,77 @@
    ]
   },
   {
-   "id": "compose-none",
-   "page": 16,
-   "title": "docker compose up -d로 켜고 down으로 지워요",
-   "part": "3. docker compose 맛보기",
+   "id": "exec-stopped",
+   "page": 17,
+   "title": "멈춘 컨테이너에 들어가려 하면 is not running이 나와요",
+   "part": "4. 자주 나는 오류",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# 볼륨 없이 docker run으로 켠 web이에요. 멈춘 뒤에 들어가 봐요."
+     ]
+    },
+    {
+     "cmd": "docker stop web",
+     "out": [
+      "web"
+     ],
+     "cwd": "~/cafe"
+    },
+    {
+     "cmd": "docker exec -it web bash",
+     "out": [
+      "Error response from daemon: container 3be523008fba16243003e172cdd9b3bd8d3ea37c85",
+      "5473ea26cbdf44b229fb2e is not running"
+     ],
+     "cwd": "~/cafe",
+     "note": "docker start web으로 다시 켠 뒤 들어가요."
+    }
+   ]
+  },
+  {
+   "id": "port-busy",
+   "page": 17,
+   "title": "8080을 이미 쓰고 있으면 port is already allocated가 나와요",
+   "part": "4. 자주 나는 오류",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# 앞의 web은 지웠어요. compose로 켠 cafe-web-1이 8080을 쓰고 있어요."
+     ]
+    },
+    {
+     "cmd": "docker run -d --name web -p 8080:80 nginx",
+     "out": [
+      "744370bd4a6a5ce3149f95ea6d5cc0307eada7f204c813273366027fc695854c",
+      "docker: Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint web (f3d32cf17244a342662ae63c22add389baa3d1ff4cbb5b4606656ae06d3ef9bc): Bind for 0.0.0.0:8080 failed: port is already allocated",
+      "",
+      "Run 'docker run --help' for more information"
+     ],
+     "cwd": "~/cafe"
+    }
+   ]
+  },
+  {
+   "id": "compose-none",
+   "page": 17,
+   "title": "compose.yaml이 없는 폴더에서 켜면 no configuration file이 나와요",
+   "part": "4. 자주 나는 오류",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# compose.yaml이 없는 홈 폴더에서 쳐요."
+     ]
+    },
     {
      "cmd": "docker compose up -d",
      "out": [
       "no configuration file provided: not found"
-     ]
+     ],
+     "cwd": "~"
     }
    ]
   },
@@ -249,9 +357,15 @@
    "part": "4. 자주 나는 오류",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# 앞의 web은 stop, rm으로 지운 다음이에요."
+     ]
+    },
+    {
      "cmd": "docker run -d --name web -p 8080:80 -v site:/usr/share/nginx/html nginx",
      "out": [
-      "960cc30556270fd3538cb66b68a080aec342867b29a94d79035d6595b911d61a"
+      "e088c3657acec85eef0dbd13fa479a3904d95649466ce404d2da5a5e0978c798"
      ],
      "cwd": "~/cafe"
     },
@@ -268,9 +382,9 @@
   },
   {
    "id": "cafe-ls",
-   "page": 18,
-   "title": "-v에서 ./를 빼면 폴더가 아니라 새 볼륨이 생겨요",
-   "part": "4. 자주 나는 오류",
+   "page": 20,
+   "title": "compose.yaml과 site 폴더가 있는지 봐요",
+   "part": "5. 실제 상황 예제",
    "steps": [
     {
      "cmd": "ls",
@@ -284,10 +398,16 @@
   },
   {
    "id": "friend",
-   "page": 18,
-   "title": "-v에서 ./를 빼면 폴더가 아니라 새 볼륨이 생겨요",
-   "part": "4. 자주 나는 오류",
+   "page": 20,
+   "title": "받은 폴더에서 compose up 한 줄로 켜고 지워요",
+   "part": "5. 실제 상황 예제",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# 친구 컴퓨터예요. git clone 뒤 cafe 폴더에 들어왔어요."
+     ]
+    },
     {
      "cmd": "ls",
      "out": [
@@ -300,9 +420,9 @@
      "cmd": "docker compose up -d",
      "out": [
       "[+] up 12/12",
-      " ✔ Image nginx          Pulled                                              2.7s",
+      " ✔ Image nginx          Pulled                                              2.4s",
       " ✔ Network cafe_default Created                                             0.0s",
-      " ✔ Container cafe-web-1 Started                                             0.5s"
+      " ✔ Container cafe-web-1 Started                                             0.4s"
      ],
      "cwd": "~/cafe"
     },
@@ -319,24 +439,7 @@
      "out": [
       "[+] down 2/2",
       " ✔ Container cafe-web-1 Removed                                             0.2s",
-      " ✔ Network cafe_default Removed                                             0.2s"
-     ],
-     "cwd": "~/cafe"
-    }
-   ]
-  },
-  {
-   "id": "compose-up",
-   "page": 19,
-   "title": "예제 1 · 카페 메뉴판을 compose로 띄우고 고쳐요",
-   "part": "5. 실제 상황 예제",
-   "steps": [
-    {
-     "cmd": "docker compose up -d",
-     "out": [
-      "[+] up 2/2",
-      " ✔ Network cafe_default Created                                             0.0s",
-      " ✔ Container cafe-web-1 Started                                             0.2s"
+      " ✔ Network cafe_default Removed                                             0.1s"
      ],
      "cwd": "~/cafe"
     }
@@ -348,6 +451,12 @@
    "title": "예제 3 · 다 쓴 컨테이너와 볼륨을 정리해요",
    "part": "5. 실제 상황 예제",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# 켰던 컨테이너는 모두 지운 다음이에요."
+     ]
+    },
     {
      "cmd": "docker ps -a",
      "out": [
@@ -383,25 +492,33 @@
      "cmd": "docker images",
      "out": [
       "IMAGE          ID             DISK USAGE   CONTENT SIZE   EXTRA",
-      "nginx:latest   165ddde8751e        243MB         66.8MB        "
+      "nginx:latest   6a3df739b631        243MB         66.8MB        "
      ],
      "cwd": "~/cafe"
     }
    ]
   },
   {
-   "id": "compose-ps",
-   "page": 23,
-   "title": "한 장 요약",
-   "part": "정리",
+   "id": "ready",
+   "page": 5,
+   "title": "실습 폴더 하나를 준비해요",
+   "part": "들어가기",
    "steps": [
     {
-     "cmd": "docker compose ps",
-     "out": [
-      "NAME         IMAGE     COMMAND                  SERVICE   CREATED                  STATUS                  PORTS",
-      "cafe-web-1   nginx     \"/docker-entrypoint.…\"   web       Less than a second ago   Up Less than a second   0.0.0.0:8080->80/tcp"
-     ],
-     "cwd": "~/cafe"
+     "cmd": "mkdir cafe",
+     "out": [],
+     "cwd": "~"
+    },
+    {
+     "cmd": "cd cafe",
+     "out": [],
+     "cwd": "~"
+    },
+    {
+     "cmd": "mkdir site",
+     "out": [],
+     "cwd": "~/cafe",
+     "note": "오늘 실습은 모두 이 ~/cafe 폴더에서 해요."
     }
    ]
   }

@@ -277,16 +277,16 @@ def mono_line(x, y, segs, fs, attrs_each="", ids=None, seg_attrs=None):
 # =====================================================================================
 # cover
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:36px">',
-       '<p style="font-size:28px;font-weight:700;color:#F2B27A">풀스택 AI/AX 엔지니어 · 13</p>',
-       f'<h1{SLAM(1)} style="font-size:96px;font-weight:900;line-height:1.12;color:#F6F5F1">파이썬 기초 2<br>문자열, 리스트, for</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#F2B27A">풀스택 AI/AX 엔지니어 · 파이썬 프로그래밍 2강</p>',
+       f'<h1{SLAM(1)} style="font-size:96px;font-weight:900;line-height:1.12;color:#F6F5F1">문자열과 리스트,<br>for 반복문</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">주문 세 건을<br>영수증 한 장으로 찍어요</p>']
 cov.append(paper(1150, 150, 660, RECEIPT, fs=27, pad=44, pid="cv-paper"))
-W("cover", cov, "이번 챕터가 끝나면 오른쪽 영수증을 셀 하나로 찍을 수 있어요. 12에서 변수, 타입, 계산, 비교를 배웠어요. 1파트는 문자열을 자르고 f-string으로 출력 모양을 맞춰요. 2파트는 주문을 리스트와 튜플에 담고 for로 하나씩 꺼내요. 3파트에서 둘을 합쳐 영수증을 완성해요. 영수증은 3파트 셀을 실제로 실행한 결과예요.", ("intro", "들어가기"))
+W("cover", cov, "이번 챕터가 끝나면 오른쪽 영수증을 셀 하나로 찍을 수 있어요. 1강에서 변수, 타입, 계산, 비교를 배웠어요. 1파트는 문자열을 자르고 f-string으로 출력 모양을 맞춰요. 2파트는 주문을 리스트와 튜플에 담고 for로 하나씩 꺼내요. 3파트에서 둘을 합쳐 영수증을 완성해요. 영수증은 3파트 셀을 실제로 실행한 결과예요.", ("intro", "들어가기"))
 
 ORDER.append("toc")   # written last, after page numbers are known
 
 # ---------- why ----------
-o = [sec("why")] + head("들어가기", "12에서 배운 것만으로 찍으면 칸이 들쭉날쭉해요", JP)
+o = [sec("why")] + head("들어가기", "1강에서 배운 것만으로 찍으면 칸이 들쭉날쭉해요", JP)
 c, g = nb("why", 96, 230, out_order=1, fs=34)
 o += c
 o.append(box(2, g.tx - 16, g.out(0) - 4, 440, g.lh * 4 + 8, RED, width=5, r=14))
@@ -294,7 +294,7 @@ o.append(p(f"position:absolute;left:{g.tx + 470}px;top:{g.out(1)}px;width:560px;
 o.append(p(f"position:absolute;left:1200px;top:{g.box_bottom + 30}px;font-size:28px;font-weight:700;color:{JP}", "이번 챕터 끝에 찍을 모양", bi("fade", 3)))
 o.append(paper(1200, g.box_bottom + 84, 624, RECEIPT[3:11], fs=26, lh=40, attrs=bi("rise", 3), pid="why-paper", pad=32))
 o.append(caption("주문이 열 건이면 print도 열 줄을 써야 해요.", 940, 4))
-W("why", o, "12에서 배운 print와 계산만 쓰면 주문마다 줄을 새로 써야 하고, 숫자 칸도 맞지 않아요. 주문 세 건을 print 네 줄로 찍었어요. 메뉴 이름 길이가 달라서 가격과 수량이 들쭉날쭉해요. 주문이 열 건이면 print도 열 줄이에요. 이번 챕터에서 값 여러 개를 한 번에 담는 리스트와 튜플, 하나씩 꺼내 되풀이하는 for, 칸을 맞추는 f-string을 배워요. 오른쪽은 3파트에서 찍을 영수증이에요. 출력은 hello-uv 커널에서 실제로 실행한 결과예요.")
+W("why", o, "1강에서 배운 print와 계산만 쓰면 주문마다 줄을 새로 써야 하고, 숫자 칸도 맞지 않아요. 주문 세 건을 print 네 줄로 찍었어요. 메뉴 이름 길이가 달라서 가격과 수량이 들쭉날쭉해요. 주문이 열 건이면 print도 열 줄이에요. 이번 챕터에서 값 여러 개를 한 번에 담는 리스트와 튜플, 하나씩 꺼내 되풀이하는 for, 칸을 맞추는 f-string을 배워요. 오른쪽은 3파트에서 찍을 영수증이에요. 출력은 hello-uv 커널에서 실제로 실행한 결과예요.")
 
 # ---------- big picture ----------
 o = [sec("bigpic")] + head("들어가기", "주문 데이터가 영수증 한 줄이 되기까지", JP)
@@ -343,7 +343,7 @@ o.append(hl(g, 4, 1, "note", 3))
 o.append(hlo(g, 2, "note", 3, w=200))
 o.append(lead(3, g.right + 8, g.mid(4), g.right + 60, f"글자 안에 {m(chr(39), OR)} 가 있으면 바깥을 {m(chr(34), OR)} 로"))
 o.append(caption("한 파일 안에서는 한 가지 따옴표로 맞춰 쓰면 읽기 쉬워요.", 968, 4))
-W("str-make", o, "문자열은 글자를 따옴표로 감싼 값이고, 작은따옴표와 큰따옴표는 뜻이 같아요. 12의 2파트에서 본 str 타입이에요. 그래서 a == b 가 True예요. len()은 글자 수를 세요. hello는 다섯 글자라 5가 나와요. 공백도 한 글자로 세요. 글자 안에 작은따옴표가 들어가면 바깥을 큰따옴표로 감싸요. 출력은 hello-uv 커널에서 실제로 실행한 결과예요. 파트마다 새 커널에서 실행해서 셀 번호가 [1]부터예요.", ("strings", "문자열과 출력"))
+W("str-make", o, "문자열은 글자를 따옴표로 감싼 값이고, 작은따옴표와 큰따옴표는 뜻이 같아요. 1강의 2파트에서 본 str 타입이에요. 그래서 a == b 가 True예요. len()은 글자 수를 세요. hello는 다섯 글자라 5가 나와요. 공백도 한 글자로 세요. 글자 안에 작은따옴표가 들어가면 바깥을 큰따옴표로 감싸요. 출력은 hello-uv 커널에서 실제로 실행한 결과예요. 파트마다 새 커널에서 실행해서 셀 번호가 [1]부터예요.", ("strings", "문자열과 출력"))
 
 # ---------- str-index ----------
 o = [sec("str-index")] + head(EB1, "[번호]로 글자 하나를 꺼내요. 번호는 0부터예요", T1)
@@ -398,19 +398,19 @@ for order_, (line, n, kind, lab) in enumerate(pairs, 1):
     o.append(hlo(g, k0, kind, order_, w=290, n=kn))
     if lab:
         o.append(lead(order_, g.right + 8, g.mid(line) + (g.lh / 2 if n == 2 else 0), g.right + 60, lab))
-W("print-sep", o, "print의 sep은 값 사이에, end는 줄 끝에 붙는 글자예요. sep의 기본값은 빈칸이에요. 12에서 print(\"설명\", 값)이 빈칸으로 이어진 이유예요. sep=\"-\"면 kim-lee가 돼요. end의 기본값은 줄바꿈이에요. end=\" \"로 바꾸면 다음 print가 같은 줄에 이어져요. 따옴표 안의 \\n은 줄바꿈, \\t는 탭이에요. Windows 키보드에서는 역슬래시가 원화 기호로 보여요. 같은 키예요.")
+W("print-sep", o, "print의 sep은 값 사이에, end는 줄 끝에 붙는 글자예요. sep의 기본값은 빈칸이에요. 1강에서 print(\"설명\", 값)이 빈칸으로 이어진 이유예요. sep=\"-\"면 kim-lee가 돼요. end의 기본값은 줄바꿈이에요. end=\" \"로 바꾸면 다음 print가 같은 줄에 이어져요. 따옴표 안의 \\n은 줄바꿈, \\t는 탭이에요. Windows 키보드에서는 역슬래시가 원화 기호로 보여요. 같은 키예요.")
 
 # ---------- three ways ----------
 o = [sec("fmt-ways")] + head(EB1, "값을 끼워 넣는 방법은 세 가지예요", T1)
 c, g = nb("fmt-ways", 96, 250, out_order=[1, 2, 3], fs=40)
 o += c
-ways = [(3, "% 포맷팅", "가장 옛 방식", OR, "note"), (4, "format()", "파이썬 3.0부터", BL, "mark"), (5, "f-string", "3.6부터. 새 코드는 이걸로", T1, "run")]
+ways = [(3, "% 포맷팅", "가장 옛 방식", OR, "note"), (4, "format()", "파이썬 2.6과 3.0부터", BL, "mark"), (5, "f-string", "3.6부터. 새 코드는 이걸로", T1, "run")]
 for k, (line, nm, d, col, kind) in enumerate(ways):
     o.append(hl(g, line, 1, kind, k + 1))
     o.append(hlo(g, k, kind, k + 1, w=480))
     o.append(lead(k + 1, g.right + 8, g.mid(line), g.right + 60, f'<span style="font-weight:700;color:{col}">{nm}</span>  <span style="color:{SUB}">{d}</span>', extra=DELAY(200)))
 o.append(lead(4, g.tx + 490, g.omid(1), g.tx + 550, "세 줄 모두 결과가 같아요", size=30))
-W("fmt-ways", o, "문자열 안에 변수 값을 끼워 넣는 방법은 % 포맷팅, format(), f-string 세 가지이고 결과는 같아요. % 포맷팅은 가장 오래된 방식이라 옛 코드, 오래된 책, 블로그에서 자주 보여요. format()은 파이썬 3.0에서 나왔어요. f-string은 파이썬 3.6에서 나왔고 지금 표준이에요. 따옴표 앞에 f를 붙이고 중괄호 안에 변수 이름을 바로 적어서 가장 읽기 쉬워요. 새 코드는 f-string으로 쓰고, 나머지 둘은 읽을 수 있을 만큼만 알아 둬요.")
+W("fmt-ways", o, "문자열 안에 변수 값을 끼워 넣는 방법은 % 포맷팅, format(), f-string 세 가지이고 결과는 같아요. % 포맷팅은 가장 오래된 방식이라 옛 코드, 오래된 책, 블로그에서 자주 보여요. format()은 파이썬 2.6과 3.0에서 들어왔어요. f-string은 파이썬 3.6에서 나왔고 지금 표준이에요. 따옴표 앞에 f를 붙이고 중괄호 안에 변수 이름을 바로 적어서 가장 읽기 쉬워요. 새 코드는 f-string으로 쓰고, 나머지 둘은 읽을 수 있을 만큼만 알아 둬요.")
 
 # ---------- %s %d vs f-string ----------
 o = [sec("fmt-sd")] + head(EB1, "%는 자리 순서대로, f-string은 이름을 바로 적어요", T1)
@@ -525,7 +525,7 @@ o.append(caption("성적표나 영수증처럼 줄을 맞춰 보여 줄 때 칸 
 W("fmt-align", o, "줄마다 같은 칸 수를 쓰면 글자 길이가 달라도 세로줄이 맞아요. 이름은 <6으로 왼쪽 여섯 칸, 점수는 >5로 오른쪽 다섯 칸을 잡았어요. kim, lee, park 길이가 달라도 점수 끝이 같은 세로줄에 와요. % 방식은 %-6s가 왼쪽 여섯 칸, %5d가 오른쪽 다섯 칸이에요. 3파트 영수증도 이 방법으로 맞춰요.")
 
 # ---------- compare table ----------
-o = [sec("fmt-compare")] + head(EB1, "세 방식 모두 콜론 뒤 모양은 같아요", T1)
+o = [sec("fmt-compare")] + head(EB1, "format()과 f-string은 콜론 뒤 모양이 같아요", T1)
 cols_ = [(96, 360, "모양", INK), (456, 300, "% 방식", OR), (756, 340, "format()", BL), (1096, 340, "f-string", T1), (1436, 388, "결과", INK)]
 rows_ = [("다섯 칸", "%5d", "{0:5d}", "{42:5d}", "[   42]"), ("소수 두 자리", "%.2f", "{0:.2f}", "{pi:.2f}", "3.14"), ("천 단위 콤마", "없음", "{0:,}", "{price:,}", "1,234,567")]
 TY = 230
@@ -545,7 +545,7 @@ o.append(spot_off(2))
 c, g = nb("fmt-compare", 96, 660, attrs=bi("rise", 2), fs=32)
 o += c
 o.append(lead(2, g.right + 8, g.mid(1), g.right + 60, "format()은 콜론 앞에 번호,<br>f-string은 이름을 적어요", w=700))
-W("fmt-compare", o, "세 방식 모두 콜론 뒤에 적는 모양은 같아요. format()은 콜론 앞에 번호를, f-string은 변수 이름을 적어요. % 방식은 %5d처럼 % 뒤에 바로 모양을 적고, 콤마 옵션이 없어요. 새 코드는 f-string 칸만 기억하면 돼요. 아래 셀은 format()으로 실제로 실행한 결과예요.")
+W("fmt-compare", o, "format()과 f-string은 콜론 뒤에 적는 모양이 같아요. format()은 콜론 앞에 번호를, f-string은 변수 이름을 적어요. % 방식은 %5d처럼 % 뒤에 바로 모양을 적고, 콤마 옵션이 없어요. 새 코드는 f-string 칸만 기억하면 돼요. 아래 셀은 format()으로 실제로 실행한 결과예요.")
 
 # ---------- format errors ----------
 o = [sec("fmt-err")] + head(EB1, "자리와 값이 안 맞으면 오류가 나요", T1)
@@ -568,7 +568,7 @@ W("fmt-err", o, "% 방식은 자리 수와 값 수, 자리 모양과 값의 타�
 EB2 = "2. 리스트, 튜플, for"
 
 o = [sec("list-make")] + head(EB2, "리스트는 값 여러 개를 [ ] 하나에 담아요", T2)
-o.append(p(f"position:absolute;left:96px;top:226px;font-size:26px;font-weight:700;color:{GRAY}", "12까지는 값마다 변수 하나"))
+o.append(p(f"position:absolute;left:96px;top:226px;font-size:26px;font-weight:700;color:{GRAY}", "1강까지는 값마다 변수 하나"))
 for i, (nm, v) in enumerate([("price1", "4500"), ("price2", "5000"), ("price3", "6500")]):
     o.append(var_box(f"lm-v{i}", nm, v, 96 + i * 250, 276, GRAY, w=230, h=128, vfs=40))
 o.append(arrow(1, [(860, 340), (980, 340)], T2))
@@ -584,7 +584,7 @@ for i, (line, lab) in enumerate([(1, "대괄호 안에 쉼표로 나눠 담아�
     o.append(hl(g, line, 1, "list", i + 2))
     o.append(hlo(g, i, "list", i + 2, w=tw(OUTS["list-make"]["out"][i], 34) + 24))
     o.append(lead(i + 2, g.right + 8, g.mid(line), g.right + 60, lab))
-W("list-make", o, "리스트는 대괄호 안에 쉼표로 값을 나눠 담는 값이에요. 12까지는 가격이 세 개면 변수도 세 개였어요. 리스트는 변수 하나에 값 여러 개를 담아요. len()은 문자열에서는 글자 수, 리스트에서는 담긴 개수를 세요. type()으로 보면 list예요. 출력은 2파트 새 커널에서 실제로 실행한 결과예요.", ("lists", "리스트, 튜플, for"))
+W("list-make", o, "리스트는 대괄호 안에 쉼표로 값을 나눠 담는 값이에요. 1강까지는 가격이 세 개면 변수도 세 개였어요. 리스트는 변수 하나에 값 여러 개를 담아요. len()은 문자열에서는 글자 수, 리스트에서는 담긴 개수를 세요. type()으로 보면 list예요. 출력은 2파트 새 커널에서 실제로 실행한 결과예요.", ("lists", "리스트, 튜플, for"))
 
 # ---------- list-index ----------
 o = [sec("list-index")] + head(EB2, "꺼내고 자르는 법은 문자열과 같아요", T2)
@@ -645,7 +645,7 @@ for k, st in enumerate(states):
         o.append(p(f"position:absolute;left:{MX + 4 * (BW + 8) + 20}px;top:{y}px;font-size:26px;line-height:{g.lh - 8}px;white-space:nowrap;color:{INK}", notes_[k] + (f'  <span style="color:{RED};text-decoration:line-through">{e(gone[0])}</span>' if gone else ""), bi("fade", k) + DIM("lm")))
 o.append(hlo(g, 0, "list", 6, w=tw(OUTS["list-methods"]["out"][0], 38) + 24))
 o.append(lead(6, g.tx + tw(OUTS["list-methods"]["out"][0], 38) + 30, g.omid(0), MX, "pop은 뺀 값을 돌려줘서 변수에 담을 수 있어요"))
-W("list-methods", o, "리스트 이름 뒤에 점을 찍고 쓰는 함수를 메서드라고 불러요. append는 맨 뒤에 더하고, insert(0, \"tea\")는 0번 자리에 끼워요. 끼운 자리 뒤의 값은 한 칸씩 밀려요. remove는 값을 찾아 지워요. pop()은 맨 뒤를, pop(0)은 0번을 빼서 돌려줘요. 돌려준 값은 last, first처럼 변수에 담을 수 있어요. 오른쪽 칸은 줄마다 cart에 담긴 값이에요.")
+W("list-methods", o, "리스트 이름 뒤에 점을 찍고 쓰는 함수를 메서드라고 불러요. append는 맨 뒤에 더하고, insert(0, \"tea\")는 0번 자리에 끼워요. 끼운 자리 뒤의 값은 한 칸씩 밀려요. remove는 값을 찾아 지우고, 같은 값이 여럿이면 맨 앞 하나만 지워요. pop()은 맨 뒤를, pop(0)은 0번을 빼서 돌려줘요. 돌려준 값은 last, first처럼 변수에 담을 수 있어요. 오른쪽 칸은 줄마다 cart에 담긴 값이에요.")
 
 # ---------- list find ----------
 o = [sec("list-find")] + head(EB2, "찾고 세고 정렬하는 메서드: count, index, sort", T2)
@@ -664,7 +664,7 @@ for i, (line, k, w_, lab) in enumerate(steps):
 o.append(mark(1, rects[1], T2))
 o.append(mark(1, rects[3], T2))
 o.append(mark(2, rects[2], BL, pad=8, r_=18))
-W("list-find", o, "count는 몇 개인지, index는 몇 번 자리인지, in은 들어 있는지 물어요. scores에 95가 두 개라서 count(95)는 2예요. 80은 2번 자리에 있어서 index(80)은 2예요. in은 True나 False로 답해요. sort()는 작은 수부터 정렬하고 리스트 자체를 바꿔요. reverse=True를 넣으면 큰 수부터예요.")
+W("list-find", o, "count는 몇 개인지, index는 몇 번 자리인지, in은 들어 있는지 물어요. scores에 95가 두 개라서 count(95)는 2예요. 80은 2번 자리에 있어서 index(80)은 2예요. 같은 값이 여럿이면 맨 앞 번호를 알려 줘요. index(95)는 1이에요. in은 True나 False로 답해요. sort()는 작은 수부터 정렬하고 리스트 자체를 바꿔요. reverse=True를 넣으면 큰 수부터예요.")
 
 # ---------- slicing with step ----------
 o = [sec("list-slice")] + head(EB2, "[시작:끝:간격]으로 원하는 만큼 잘라요", T2)
@@ -707,7 +707,7 @@ o.append(lead(4, g.tx + 60, g.omid(3), GX - 180, f"{m('menus[0][0]')} coffee의 
 o.append(hl(g, 5, 2, "list", 5))
 o.append(hlo(g, 4, "list", 5, w=tw(OUTS["list-nested"]["out"][4], 32) + 24))
 o.append(lead(5, g.tx + tw(OUTS["list-nested"]["out"][4], 32) + 30, g.omid(4), GX - 180, "글자, 숫자, True를 섞어 담아도 돼요", y2=g.omid(4)))
-W("list-nested", o, "리스트 안에 리스트가 들어 있으면 번호를 두 번 써서 꺼내요. table[1]은 둘째 줄 [4, 5, 6]이에요. table[1][2]는 그 줄의 2번 칸이라 6이에요. table[-1][-1]은 마지막 줄의 마지막 칸 9예요. menus[0][0]처럼 리스트에서 꺼낸 글자에도 번호를 한 번 더 쓸 수 있어요. 리스트에는 글자, 숫자, True를 섞어 담아도 돼요. 2차원 리스트는 14에서 더 자세히 봐요.")
+W("list-nested", o, "리스트 안에 리스트가 들어 있으면 번호를 두 번 써서 꺼내요. table[1]은 둘째 줄 [4, 5, 6]이에요. table[1][2]는 그 줄의 2번 칸이라 6이에요. table[-1][-1]은 마지막 줄의 마지막 칸 9예요. menus[0][0]처럼 리스트에서 꺼낸 글자에도 번호를 한 번 더 쓸 수 있어요. 리스트에는 글자, 숫자, True를 섞어 담아도 돼요. 2차원 리스트는 3강에서 더 자세히 봐요.")
 
 # ---------- list-more ----------
 o = [sec("list-more")] + head(EB2, "새 리스트를 만드는 것과 원래 리스트를 바꾸는 것", T2)
@@ -725,7 +725,8 @@ for line, kind, lab in tags:
              + p(f"font-size:26px;line-height:40px;color:{INK}", lab) + '</div>')
 o.append(hlo(g, 0, "run", 1, w=tw(OUTS["list-more"]["out"][0], 40) + 24, n=2))
 o.append(hlo(g, 2, "note", 3, w=tw(OUTS["list-more"]["out"][2], 40) + 24))
-W("list-more", o, "괄호에 넣는 함수와 +, *는 새 리스트를 만들고, 점으로 부르는 메서드는 원래 리스트를 바꿔요. a + b는 두 리스트를 이은 새 리스트, a * 2는 두 번 반복한 새 리스트예요. sorted(a)는 정렬한 새 리스트를 돌려주고 a는 그대로예요. a.sort()는 a 자체를 바꿔요. extend는 a 뒤에 b를 이어 붙이고, reverse는 순서만 거꾸로 해요. copy는 복사본을 만들어서 c를 비워도 a는 그대로예요.")
+o.append(caption(f"{m('sort')}, {m('extend')}, {m('reverse')}, {m('clear')}는 돌려주는 값이 없어요. {m('d = a.sort()')}로 받으면 {m('d')}는 {m('None')}이에요.", 990, 4))
+W("list-more", o, "sorted, +, *, copy는 새 리스트를 주고, sort, extend, reverse, clear는 원래 리스트를 바꿔요. a + b는 두 리스트를 이은 새 리스트, a * 2는 두 번 반복한 새 리스트예요. sorted(a)는 정렬한 새 리스트를 돌려주고 a는 그대로예요. a.sort()는 a 자체를 바꿔요. extend는 a 뒤에 b를 이어 붙이고, reverse는 순서만 거꾸로 해요. copy는 복사본을 만들어서 c를 비워도 a는 그대로예요. copy 없이 c = a로 적으면 같은 리스트에 이름만 하나 더 붙어서 c를 비울 때 a도 비어요. sort, extend, reverse, clear는 돌려주는 값이 없어서 d = a.sort()로 받으면 d에는 None이 들어가요. None은 값이 없다는 뜻이에요.")
 
 # ---------- split join ----------
 o = [sec("list-str")] + head(EB2, "split은 글자를 리스트로, join은 리스트를 글자로", T2)
@@ -833,14 +834,14 @@ for i, (nm, v) in enumerate([("menu", "'cake'"), ("price", "6500"), ("qty", "3")
     o.append(p(f"position:absolute;left:{UX + i * 232 + 3}px;top:{UY + 190 + 55}px;width:214px;height:70px;background:#FFFFFF;font-family:{MONO};font-size:34px;font-weight:700;line-height:70px;text-align:center;color:{INK}", e(v), f' data-build-in="fly order 1" data-from="tm-s{i}"'))
 o.append(hl(g, 0, 2, "list", 1))
 o.append(hlo(g, 0, "list", 1, w=tw(OUTS["tuple-more"]["out"][0], 32) + 24))
-o.append(p(f"position:absolute;left:{UX}px;top:{UY + 344}px;width:690px;font-size:27px;line-height:1.5;color:{INK}", "왼쪽 이름 수와 튜플 값 수가 같아야 해요.", bi("fade", 1)))
+o.append(p(f"position:absolute;left:{UX}px;top:{UY + 344}px;width:690px;font-size:27px;line-height:1.5;color:{INK}", "왼쪽 이름 수와 튜플 값 수가 같아야 해요.<br>다르면 ValueError가 나요.", bi("fade", 1)))
 o.append(hl(g, 2, 3, "mark", 2))
 o.append(hlo(g, 1, "mark", 2, w=130))
 o.append(lead(2, g.tx + 150, g.omid(1), g.tx + 200, f"{m('a, b = b, a')} 두 값을 맞바꿔요"))
 o.append(hl(g, 5, 2, "run", 3))
 o.append(hlo(g, 2, "run", 3, w=tw(OUTS["tuple-more"]["out"][3], 32) + 24, n=2))
 o.append(lead(3, g.tx + tw(OUTS["tuple-more"]["out"][3], 32) + 30, g.omid(2) + g.lh / 2, g.tx + tw(OUTS["tuple-more"]["out"][3], 32) + 80, f"튜플 메서드는 {m('count')}, {m('index')} 두 개<br>고치려면 {m('list()')}로 바꿔서", w=640))
-W("tuple-more", o, "menu, price, qty = orders[2]처럼 쓰면 튜플 값이 순서대로 하나씩 들어가요. 왼쪽 이름 수와 튜플 값 수가 같아야 해요. 이렇게 꺼내 담으면 orders[2][1] 대신 price처럼 이름으로 쓸 수 있어요. a, b = b, a는 두 변수의 값을 맞바꿔요. 튜플은 바꾸는 메서드가 없고 count와 index만 있어요. 고쳐야 하면 list()로 리스트로 바꿔서 고쳐요. 다음 장의 for가 이 꺼내 담기를 되풀이해요.")
+W("tuple-more", o, "menu, price, qty = orders[2]처럼 쓰면 튜플 값이 순서대로 하나씩 들어가요. 왼쪽 이름 수와 튜플 값 수가 같아야 해요. 이름이 모자라면 ValueError: too many values to unpack이 나요. 이렇게 꺼내 담으면 orders[2][1] 대신 price처럼 이름으로 쓸 수 있어요. a, b = b, a는 두 변수의 값을 맞바꿔요. 튜플은 바꾸는 메서드가 없고 count와 index만 있어요. 고쳐야 하면 list()로 리스트로 바꿔서 고쳐요. 다음 장의 for가 이 꺼내 담기를 되풀이해요.")
 
 # ---------- for intro ----------
 o = [sec("for-intro")] + head(EB2, "for는 리스트에서 하나씩 꺼내 같은 일을 되풀이해요", T2)
@@ -920,7 +921,7 @@ for i, (cid, why, fix) in enumerate(errs):
     o.append(underline(i + 1, g.tx, g.tx + tw(OUTS[cid]["out"][0], 32), g.out(0) + g.lh - 2, RED))
     o.append(err_side(i + 1, 1220, y + 4, why, fix, 604))
     y = g.bottom + 56
-W("list-err", o, "리스트와 튜플에 없는 번호를 쓰면 IndexError, 없는 값을 remove하면 ValueError가 나요. menus는 값이 세 개라 마지막 번호는 2예요. orders[0][3]은 튜플 안에서 번호가 넘쳐서 메시지에 tuple이 나와요. remove는 값을 찾아 지우는데, 없는 값이면 ValueError예요. if는 17에서 배워요. 지금은 in으로 들어 있는지 먼저 확인해요. 출력은 실제로 실행한 결과에서 Traceback의 마지막 줄만 옮겼어요.")
+W("list-err", o, "리스트와 튜플에 없는 번호를 쓰면 IndexError, 없는 값을 remove하면 ValueError가 나요. menus는 값이 세 개라 마지막 번호는 2예요. orders[0][3]은 튜플 안에서 번호가 넘쳐서 메시지에 tuple이 나와요. remove는 값을 찾아 지우는데, 없는 값이면 ValueError예요. if는 6강에서 배워요. 지금은 in으로 들어 있는지 먼저 확인해요. 출력은 실제로 실행한 결과에서 Traceback의 마지막 줄만 옮겼어요.")
 
 # ---------- for errors ----------
 o = [sec("for-err")] + head(EB2, "for는 콜론과 들여쓰기를 꼭 지켜요", T2)
@@ -983,7 +984,7 @@ for (l0, n, kind, order_, r0, rn) in groups:
     o.append(f'<div{bi("fade", order_)} style="position:absolute;left:{PX + PP - 10}px;top:{PY + PP + r0 * PLH}px;width:{520 - 2 * PP + 20}px;height:{rn * PLH}px;border-radius:4px;background:{TINT[kind]}"></div>')
 o.append(hl(g, 5, 1, "skip", 3))
 o.append(caption("같은 색끼리 짝이에요. 주문이 열 건으로 늘어도 셀은 그대로예요.", 940, 4))
-W("ex-receipt", o, "for로 주문 줄을 찍으면 주문이 몇 건이든 셀 하나로 영수증 한 장이 나와요. 위 다섯 줄은 테두리, 가게 이름, 머리글이에요. ^는 가운데 맞춤이에요. total = 0은 for 앞에서 한 번, 들여 쓴 두 줄은 주문마다 실행돼요. 다 돈 뒤에 합계와 테두리를 찍어요. 2파트의 합계 쌓기와 같은 흐름에 1파트의 칸 맞추기를 더했어요. 오른쪽 영수증은 이 셀을 실제로 실행한 결과예요. 한글은 영어 두 칸 너비로 그렸어요.")
+W("ex-receipt", o, "for로 주문 줄을 찍으면 주문이 몇 건이든 셀 하나로 영수증 한 장이 나와요. 위 다섯 줄은 테두리, 가게 이름, 머리글이에요. ^는 가운데 맞춤이에요. 우리 카페는 한글 네 글자라 33칸에서 4를 뺀 29로 적어요. total = 0은 for 앞에서 한 번, 들여 쓴 두 줄은 주문마다 실행돼요. 다 돈 뒤에 합계와 테두리를 찍어요. 2파트의 합계 쌓기와 같은 흐름에 1파트의 칸 맞추기를 더했어요. 오른쪽 영수증은 이 셀을 실제로 실행한 결과예요. 한글은 영어 두 칸 너비로 그렸어요.")
 
 # ---------- example 3 ----------
 o = [sec("ex-memo")] + head(EB3 + " · 예제 3", "주문 메모 한 줄을 정리해서 다시 글자로", T3)
@@ -1041,9 +1042,9 @@ for r, (a_, b_, col) in enumerate(rows_):
     o.append(p(f"position:absolute;left:110px;top:{y + 20}px;width:560px;font-size:28px;font-weight:700;color:{INK}", e(a_)))
     o.append(p(f"position:absolute;left:690px;top:{y + 20}px;font-family:{MONO};font-size:28px;font-weight:700;white-space:pre;color:{col}", e(b_)))
 o.append(f'<div style="position:absolute;left:96px;top:830px;width:1728px;height:150px;background:#EDEBE4;border-radius:18px;padding:30px 36px;display:flex;flex-direction:column;gap:10px">'
-         + p(f"font-size:26px;font-weight:700;color:{T2}", "다음: 14 · 파이썬 기초 3")
+         + p(f"font-size:26px;font-weight:700;color:{T2}", "다음: 3강 · 2차원 리스트와 in 연산자")
          + p(f"font-size:28px;color:{INK}", f"{m('in')}, {m('not in')}으로 묻기와 {m('scores[1][2]')} 같은 2차원 리스트를 정리해요.") + '</div>')
-W("cheatsheet", o, "이번 챕터에서 배운 것을 언제 쓰는지 한 장에 모았어요. 문자열은 번호로 꺼내고 자르고, f-string으로 칸, 소수점, 콤마를 맞춰요. 값 여러 개는 리스트에 담아 메서드로 고치고, 바꾸지 않을 묶음은 튜플에 담아요. split과 join으로 글자와 리스트를 오가요. for로 하나씩 꺼내 되풀이해요. 14에서는 in과 2차원 리스트를 더 연습해요.")
+W("cheatsheet", o, "이번 챕터에서 배운 것을 언제 쓰는지 한 장에 모았어요. 문자열은 번호로 꺼내고 자르고, f-string으로 칸, 소수점, 콤마를 맞춰요. 값 여러 개는 리스트에 담아 메서드로 고치고, 바꾸지 않을 묶음은 튜플에 담아요. split과 join으로 글자와 리스트를 오가요. for로 하나씩 꺼내 되풀이해요. 3강에서는 in과 2차원 리스트를 더 연습해요.")
 # =====================================================================================
 # toc
 page = {sid: i + 1 for i, sid in enumerate(ORDER)}
@@ -1065,11 +1066,11 @@ t.append(f'<div{STAGGER(1, 110)}>' + "".join(rws) + '</div>')
 t.append(f'<div style="position:absolute;left:96px;top:800px;width:1728px;height:150px;background:#EDEBE4;border-radius:18px;padding:28px 36px;display:flex;flex-direction:column;gap:14px">'
          + p(f"font-size:26px;font-weight:700;color:{JP}", "준비")
          + f'<div style="display:flex;flex-direction:row;gap:14px;align-items:center;font-size:28px;color:{INK};white-space:nowrap">VS Code로 hello-uv 열기 <span style="color:{GRAY}">·</span> {m("basics.ipynb", JP)} 열기 <span style="color:{GRAY}">·</span> 커널 {m(".venv", GR)} 확인 <span style="color:{GRAY}">·</span> 셀마다 {kbd("Shift+Enter")}</div></div>')
-TOC_NOTE = "1파트는 문자열과 출력 모양, 2파트는 리스트와 튜플과 for, 3파트는 둘을 합친 예제 세 개예요. 12에서 쓰던 hello-uv 폴더의 basics.ipynb에 이어서 적어요. 커널은 09에서 고른 .venv예요. 셀은 위에서부터 차례로 실행해요. 2파트는 1파트 변수를 쓰지 않아요."
+TOC_NOTE = "1파트는 문자열과 출력 모양, 2파트는 리스트와 튜플과 for, 3파트는 둘을 합친 예제 세 개예요. 1강에서 쓰던 hello-uv 폴더의 basics.ipynb에 이어서 적어요. 커널은 터미널과 Git 10강에서 고른 .venv예요. 셀은 위에서부터 차례로 실행해요. 2파트는 1파트 변수를 쓰지 않아요."
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + f"\n<aside>{e(TOC_NOTE)}</aside>\n</section>\n")
 
-DECK_TITLE = "파이썬 기초 2 (문자열, 리스트, for)"
+DECK_TITLE = "문자열과 리스트, for 반복문"
 deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-02T03:00:00Z"}, "lists": "css", "title": DECK_TITLE, "order": ORDER,
         "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},

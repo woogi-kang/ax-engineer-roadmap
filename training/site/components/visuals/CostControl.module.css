@@ -1,0 +1,133 @@
+.visual {
+  container-type: inline-size;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 12px;
+  align-items: end;
+}
+.fields label {
+  display: grid;
+  gap: 6px;
+  color: var(--sub);
+  font-size: 14px;
+  font-weight: 600;
+}
+.fields label strong { color: var(--ac); }
+/* Firefox와 Safari는 숫자 칸의 기본 너비가 넓어서, 줄어들게 하지 않으면 좁은 화면에서 옆으로 넘쳐요 */
+.fields label { min-width: 0; }
+.fields input { box-sizing: border-box; width: 100%; min-width: 0; margin: 0; }
+.fields input[type=number] {
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--line2);
+  border-radius: var(--r-m);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+}
+.fields input[type=number]:disabled { opacity: 0.5; }
+.slider input { accent-color: var(--ac); min-height: 40px; }
+
+.switch { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.switch button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line2);
+  border-radius: var(--r-m);
+  background: var(--card);
+  color: var(--sub);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.switch button:hover { border-color: var(--ac); }
+.switch button[aria-pressed=true] {
+  border-color: var(--ac);
+  background: var(--ac-s);
+  color: var(--ac);
+}
+
+.status {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--line2);
+  border-radius: var(--r-m);
+  background: var(--card);
+}
+.status p { margin: 0; }
+.status strong { color: var(--ac); }
+
+.paths {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.paths div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-m);
+  color: var(--sub);
+}
+.paths strong { margin-left: auto; color: var(--ink); }
+.paths .fallback { background: var(--err-s); border-color: var(--err); }
+.paths .fallback strong { color: var(--err); }
+
+.calc { margin: 14px 0 0; display: grid; gap: 4px; }
+.calc div {
+  display: grid;
+  grid-template-columns: 8.5em 1fr;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--line);
+}
+.calc dt { color: var(--sub); }
+.calc dd { margin: 0; }
+.calc strong { color: var(--ac); }
+.calc .total { font-weight: 600; }
+
+.table {
+  width: 100%;
+  border-spacing: 0;
+  margin: 16px 0 4px;
+  font-size: 14px;
+}
+.table caption { text-align: left; color: var(--sub); font-size: 13px; padding-bottom: 6px; }
+.table th, .table td {
+  padding: 7px 6px;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+}
+.table thead th { font-weight: 500; color: var(--sub); }
+.table tbody th { text-align: left; font-weight: 500; }
+.table .current { background: var(--ac-s); }
+
+.assumptions { margin-top: 12px; color: var(--sub); font-size: 14px; }
+.assumptions summary { cursor: pointer; font-weight: 600; }
+.assumptions p { margin: 8px 0 0; }
+
+@container (max-width: 34rem) {
+  .fields { grid-template-columns: 1fr 1fr; }
+  .slider { grid-column: 1 / -1; }
+  .calc div { grid-template-columns: 1fr; gap: 0; }
+  .table { font-size: 13px; }
+  .table th, .table td { padding: 6px 3px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .switch button { transition: background-color var(--t-ui), color var(--t-ui); }
+}

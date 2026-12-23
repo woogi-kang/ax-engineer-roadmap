@@ -1,6 +1,6 @@
 # Lab 06 · AX Desk `v0.6` — 엔터프라이즈 RAG, 권한·시점 필터링 및 보류(Abstention)
 
-> 대응 강의: [06강 · 지식과 검색(RAG)](https://axroadmap.com/ax/knowledge/) (Tier 2 · Engineering Track)
+> 대응 강의: [사내 지식 시스템](https://axroadmap.com/ax/knowledge/) (Tier 2 · Engineering Track)
 
 ## 목표
 
@@ -14,11 +14,13 @@
    - 만료된 구판(`TR-01`, `RET-02`)과 시행 예정판(`TR-03`)은 검색 풀에 절대 진입하지 않는다.
 2. **하이브리드 검색 + RRF (`hybrid_search`)**
    - 한국어 공백 토큰과 2-gram(바이그램)을 함께 추출해 복합어(`출장식비`/`식비`, `반품배송비`/`배송비`)와 규정 코드(`TR-02`, `RET-04`)를 모두 색인한다.
-   - **BM25**(`k1=1.5, b=0.75`)와 **TF-IDF 코사인 유사도**를 각각 계산한 뒤, **Reciprocal Rank Fusion(RRF, `k=60`)**으로 순위를 결합한다.
+   - **BM25**(`k1=1.5, b=0.75`)와 **TF-IDF 코사인 유사도**를 각각 계산한 뒤, **Reciprocal Rank Fusion**(RRF, `k=60`)으로 순위를 결합한다.
    - 두 점수가 모두 0인 문서는 결과에서 제외한다.
+   - TF-IDF 값은 `(1 + ln(빈도)) × (ln((N + 1) / (df + 1)) + 1)`로 계산한다(`N`은 문서 수, `df`는 그 토큰이 든 문서 수). 기준값 `0.12`는 이 식의 점수에 맞춘 값이다.
 3. **필수 인용(Mandatory Citation) 및 보류(Abstention) (`answer_query`)**
    - 검색 결과가 없거나 최상위 점수가 임계치 미만(`vector_score < min_vector_score`, 기본 `0.12`)이면 `status="abstain"`을 반환한다(`abstain_reason="no_authorized_policy"` 또는 `"low_relevance"`).
-   - **상충 규정 감지**: 검색된 유효 문서 중 최상위 문서와 같은 `policy_group`에 속하는 다른 유효 문서가 존재하면(예: 같은 날 시행된 택시비 마감일 규정 `TR-05` 20일 vs `TR-06` 25일), 임의로 하나를 고르지 않고 `status="abstain"`, `abstain_reason="conflicting_policies"`와 함께 충돌 문서 인용을 모두 반환한다.
+   - **상충 규정 감지**: 검색된 유효 문서 중 최상위 문서와 같은 `policy_group`에 속하는 문서가 2건 이상이고, 시행일(`effective_from`)이나 판(`policy_version`)이 다르거나 `mutually_exclusive=True`인 문서가 있으면(예: 같은 날 시행된 택시비 마감일 규정 `TR-05` 20일 vs `TR-06` 25일), 임의로 하나를 고르지 않고 `status="abstain"`, `abstain_reason="conflicting_policies"`와 함께 충돌 문서 인용을 모두 반환한다.
+   - **보완 조항은 충돌이 아니다**: 같은 `policy_group`이라도 시행일과 판이 같고 `mutually_exclusive=False`인 조항끼리는 보류하지 않고, 최상위 조항을 인용해 답한다.
    - 정상 답변(`status="answered"`)에는 반드시 `Citation(doc_id, effective_from, quote)`를 포함하며, `quote`는 원문 `doc.text`와 정확히 일치해야 한다.
 
 ## 실행 방법

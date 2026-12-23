@@ -1,0 +1,345 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "125-secrets-sharing 덱의 터미널 화면(챕터 도구로 실제 실행한 출력)",
+ "cells": [
+  {
+   "id": "why-commit-1",
+   "page": 4,
+   "title": ".env.local까지 커밋하면 clone하는 사람 모두가 받아요",
+   "part": "들어가기",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "kim의 터미널"
+     ]
+    },
+    {
+     "cmd": "git add .",
+     "out": [],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git commit -m \"feat: 메뉴 화면 첫 버전\"",
+     "out": [
+      "[main (root-commit) bdbb8a4] feat: 메뉴 화면 첫 버전",
+      " 3 files changed, 9 insertions(+)",
+      " create mode 100644 .env.local",
+      " create mode 100644 app/page.tsx",
+      " create mode 100644 package.json"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git push origin main",
+     "out": [
+      "To https://github.com/kim/cafe-app.git",
+      " * [new branch]      main -> main"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "why-commit-2",
+   "page": 4,
+   "title": ".env.local까지 커밋하면 clone하는 사람 모두가 받아요",
+   "part": "들어가기",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "lee의 터미널 · git clone 다음"
+     ]
+    },
+    {
+     "cmd": "ls -a",
+     "out": [
+      ".  ..  .env.local  .git  app  package.json"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "cat .env.local",
+     "out": [
+      "MENU_API_URL=http://localhost:8000",
+      "NEXT_PUBLIC_SHOP_PHONE=02-123-4567",
+      "DATABASE_URL=postgresql://postgres.abcd:old-pass-1111@pooler.example.com:6543/postgres"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "next-public-1",
+   "page": 7,
+   "title": "NEXT_PUBLIC_이 붙은 값은 브라우저로 나가요",
+   "part": "1. 비밀 값 가려내기",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "Supabase 2강에서 next build 뒤에 찾아본 결과"
+     ]
+    },
+    {
+     "cmd": "grep -o 'postgresql://[^\"]*' .next/static/chunks/*.js",
+     "out": [
+      ".next/static/chunks/2pc2-jr6-yb35.js:postgresql://postgres:pos●●●●●@127.0.0.1:56322/postgres"
+     ],
+     "cwd": "~/next-cafe"
+    }
+   ]
+  },
+  {
+   "id": "env-example-1",
+   "page": 8,
+   "title": "레포에는 이름만 적은 .env.example을 올려요",
+   "part": "2. 값 나눠 주기",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "park의 터미널 · git clone 다음"
+     ]
+    },
+    {
+     "cmd": "ls -a",
+     "out": [
+      ".  ..  .env.example  .git  .gitignore  app  package.json"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "cat .env.example",
+     "out": [
+      "# 우리 카페 앱에 필요한 환경 변수 이름이에요. 값은 팀 볼트에서 받아요.",
+      "MENU_API_URL=http://localhost:8000",
+      "NEXT_PUBLIC_SHOP_PHONE=02-123-4567",
+      "DATABASE_URL=postgresql://postgres.[PROJECT-REF]:[YOUR-PASSWORD]@[POOLER-HOST]:6543/postgres"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "cp .env.example .env.local",
+     "out": [],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git status --short",
+     "out": [],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "push-block-1",
+   "page": 12,
+   "title": "토큰 모양의 값은 GitHub가 push를 막아요",
+   "part": "3. GitHub push protection",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "kim의 터미널 · 다시 그린 화면"
+     ]
+    },
+    {
+     "cmd": "git push origin main",
+     "out": [
+      "remote: error: GH013: Repository rule violations found for refs/heads/main.",
+      "remote:",
+      "remote: - GITHUB PUSH PROTECTION",
+      "remote:   —————————————————————————————————————————",
+      "remote:     Resolve the following violations before pushing again",
+      "remote:",
+      "remote:     - Push cannot contain secrets",
+      "remote:",
+      "remote:       —— GitHub Personal Access Token ——————————————————————",
+      "remote:        locations:",
+      "remote:          - commit: 8728dbe67",
+      "remote:            path: lib/github.ts:4",
+      "remote:   …",
+      "To https://github.com/kim/cafe-app.git",
+      " ! [remote rejected] main -> main (push declined due to repository rule violations)",
+      "error: failed to push some refs to 'https://github.com/kim/cafe-app.git'"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "push-limit-1",
+   "page": 13,
+   "title": "push protection이 모든 비밀을 잡지는 않아요",
+   "part": "3. GitHub push protection",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "DATABASE_URL이 든 첫 커밋"
+     ]
+    },
+    {
+     "cmd": "git push origin main",
+     "out": [
+      "To https://github.com/kim/cafe-app.git",
+      " * [new branch]      main -> main"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "untrack-1",
+   "page": 17,
+   "title": "이제 .env.local을 git 기록 대상에서 빼요",
+   "part": "4. 새어 나갔을 때",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "kim의 터미널"
+     ]
+    },
+    {
+     "cmd": "git rm --cached .env.local",
+     "out": [
+      "rm '.env.local'"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git status --short",
+     "out": [
+      "D  .env.local",
+      "?? .env.example",
+      "?? .gitignore"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git check-ignore -v .env.local",
+     "out": [
+      ".gitignore:1:.env*      .env.local"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git add .gitignore .env.example",
+     "out": [],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git commit -m \"chore: .env.local을 기록에서 빼고 .env.example 추가\"",
+     "out": [
+      "[main ca8f04e] chore: .env.local을 기록에서 빼고 .env.example 추가",
+      " 3 files changed, 6 insertions(+), 3 deletions(-)",
+      " create mode 100644 .env.example",
+      " delete mode 100644 .env.local",
+      " create mode 100644 .gitignore"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git push origin main",
+     "out": [
+      "To https://github.com/kim/cafe-app.git",
+      "   bdbb8a4..ca8f04e  main -> main"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "lee-pull-1",
+   "page": 18,
+   "title": "팀원은 pull한 뒤 .env.local을 새로 만들어요",
+   "part": "4. 새어 나갔을 때",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "lee의 터미널"
+     ]
+    },
+    {
+     "cmd": "git pull origin main",
+     "out": [
+      "From https://github.com/kim/cafe-app",
+      " * branch            main       -> FETCH_HEAD",
+      "   bdbb8a4..ca8f04e  main       -> origin/main",
+      "Updating bdbb8a4..ca8f04e",
+      "Fast-forward",
+      " .env.example | 4 ++++",
+      " .env.local   | 3 ---",
+      " .gitignore   | 2 ++",
+      " 3 files changed, 6 insertions(+), 3 deletions(-)",
+      " create mode 100644 .env.example",
+      " delete mode 100644 .env.local",
+      " create mode 100644 .gitignore"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "ls -a",
+     "out": [
+      ".  ..  .env.example  .git  .gitignore  app  package.json"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "lee-pull-2",
+   "page": 18,
+   "title": "팀원은 pull한 뒤 .env.local을 새로 만들어요",
+   "part": "4. 새어 나갔을 때",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "다시 만들고, 볼트의 새 값을 넣어요"
+     ]
+    },
+    {
+     "cmd": "cp .env.example .env.local",
+     "out": [],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "history-1",
+   "page": 19,
+   "title": "지난 커밋에는 옛 비밀번호가 그대로 있어요",
+   "part": "4. 새어 나갔을 때",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "kim의 터미널"
+     ]
+    },
+    {
+     "cmd": "git log --oneline -- .env.local",
+     "out": [
+      "ca8f04e chore: .env.local을 기록에서 빼고 .env.example 추가",
+      "bdbb8a4 feat: 메뉴 화면 첫 버전"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git show HEAD~1:.env.local",
+     "out": [
+      "MENU_API_URL=http://localhost:8000",
+      "NEXT_PUBLIC_SHOP_PHONE=02-123-4567",
+      "DATABASE_URL=postgresql://postgres.abcd:old-pass-1111@pooler.example.com:6543/postgres"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  }
+ ]
+}

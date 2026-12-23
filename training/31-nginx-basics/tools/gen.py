@@ -464,16 +464,15 @@ C1, C2, C3, C4 = NG, MAG, RED, OR
 # cover
 # =====================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px">',
-       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#7FD18B", "풀스택 AI/AX 엔지니어 · 31"),
-       f'<h1{SLAM(1)} style="position:absolute;left:128px;top:360px;font-size:100px;font-weight:900;line-height:1.15;color:#F6F5F1">nginx 기초</h1>',
-       p("position:absolute;left:128px;top:500px;font-size:52px;font-weight:700;line-height:1.3;color:#F6F5F1", "웹 서버와<br>리버스 프록시"),
-       p("position:absolute;left:128px;top:680px;font-size:32px;line-height:1.5;color:#BFC6D4", "앱 여러 개를 80번 포트 하나로 묶어요")]
+       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#7FD18B", "풀스택 AI/AX 엔지니어 · Docker와 데이터베이스 3강"),
+       f'<h1{SLAM(1)} style="position:absolute;left:128px;top:360px;font-size:100px;font-weight:900;line-height:1.15;color:#F6F5F1">웹 서버와<br>리버스 프록시<br><span style="font-size:52px;font-weight:700">(nginx)</span></h1>',
+       p("position:absolute;left:128px;top:740px;font-size:32px;line-height:1.5;color:#BFC6D4", "앱 여러 개를 80번 포트 하나로 묶어요")]
 mc = RA("p-curl", 1)
 t = Term([("$", P_CAFE, "curl localhost/menu/")] + [("o", l) for l in mc[:6]] + [("o", ""), ("$", P_CAFE, "curl localhost/order/")] + [("o", l) for l in RA("p-reload", 3)[:1]],
          1010, 300, size=28, w=1000, tid="cov-term", bleed=True)
 cov.append(t.html())
 cov.append(shine(2, "cov-term"))
-W("cover", cov, "31 챕터는 nginx 기초예요. 29, 30에서는 컨테이너마다 -p로 포트를 하나씩 열었어요. 앱이 늘어나면 주소의 포트 번호도 같이 늘어나요. 오늘은 nginx를 문 앞에 두고 앱 여러 개를 80번 포트 하나로 묶어요. 오른쪽 화면처럼 포트 번호 없이 /menu/, /order/로 각 앱에 들어가는 게 오늘의 마지막 모습이에요." + REAL, ("intro", "들어가기"))
+W("cover", cov, "이번 강의는 Docker와 데이터베이스 3강, 웹 서버와 리버스 프록시(nginx)예요. 1강, 2강에서는 컨테이너마다 -p로 포트를 하나씩 열었어요. 앱이 늘어나면 주소의 포트 번호도 같이 늘어나요. 오늘은 nginx를 문 앞에 두고 앱 여러 개를 80번 포트 하나로 묶어요. 오른쪽 화면처럼 포트 번호 없이 /menu/, /order/로 각 앱에 들어가는 게 오늘의 마지막 모습이에요." + REAL, ("intro", "들어가기"))
 
 ORDER.append("toc")   # written last, after page numbers are known
 
@@ -501,7 +500,7 @@ o.append(f'<div{STAGGER(3, 100)} style="position:absolute;left:1120px;top:{y0 + 
          + "".join(f'<div style="height:72px;align-self:flex-start;padding:0 22px;border-radius:30px;background:#FFFFFF;border:2px solid {NG};display:flex;flex-direction:row;align-items:center;gap:12px"><x-icon name="Globe" style="width:26px;height:26px;color:{GRAY}"></x-icon>'
                    + p(f"font-family:{MONO};font-size:34px;font-weight:700;color:{NG};white-space:nowrap", e(a_)) + '</div>' for a_ in ("localhost", "localhost/menu/", "localhost/order/")) + '</div>')
 o.append(caption("포트 번호는 사라지고, 주소 뒤 경로로 앱을 골라요.", y0 + 56 + 3 * 72 + 2 * 22 + 44, 3, size=30, color=NG))
-W("why", o, "앱이 하나 늘 때마다 포트 번호도 하나 늘어요. 29, 30에서 배운 대로 컨테이너 세 개를 띄웠어요. 홈페이지를 보여 주는 nginx와, 메뉴와 주문을 맡은 연습용 앱 두 개예요. 컨테이너마다 -p로 포트를 하나씩 열어야 해서 PORTS 칸에 8080, 8001, 8002가 생겼어요. 손님에게는 주소 세 개를 알려 줘야 하고, 앱이 늘면 포트도 계속 늘어요. 오늘은 오른쪽처럼 localhost 하나에 경로만 바꿔서 들어가게 만들어요. 연습용 앱은 2파트에서 자세히 봐요." + REAL)
+W("why", o, "앱이 하나 늘 때마다 포트 번호도 하나 늘어요. 1강, 2강에서 배운 대로 컨테이너 세 개를 띄웠어요. 홈페이지를 보여 주는 nginx와, 메뉴와 주문을 맡은 연습용 앱 두 개예요. 컨테이너마다 -p로 포트를 하나씩 열어야 해서 PORTS 칸에 8080, 8001, 8002가 생겼어요. 손님에게는 주소 세 개를 알려 줘야 하고, 앱이 늘면 포트도 계속 늘어요. 오늘은 오른쪽처럼 localhost 하나에 경로만 바꿔서 들어가게 만들어요. 연습용 앱은 2파트에서 자세히 봐요." + REAL)
 
 # =====================================================================
 # big picture
@@ -548,20 +547,20 @@ W("roles", o, "서버라는 말이 두 가지로 쓰여요. nginx 같은 웹 서
 # =====================================================================
 # ready
 # =====================================================================
-o = frame("ready", "들어가기", "30의 cafe 폴더에서 이어서 해요", INK)
+o = frame("ready", "들어가기", "2강의 cafe 폴더에서 이어서 해요", INK)
 t = Term([("$", P_HOME, "cd cafe"), ("$", P_CAFE, "mkdir conf"), ("$", P_CAFE, "docker pull traefik/whoami"), ("d", "…"), ("$", P_CAFE, "docker compose down")],
          96, 214, size=30, w=1000, lh=1.75, tid="t-ready")
 o.append(t.html())
 o += tag(t, 1, "nginx 설정 파일 자리", NG, 1)
 o += tag(t, 2, "연습용 앱", AP, 2)
-o += tag(t, 4, "30의 web이 켜져 있으면", GRAY, 3)
+o += tag(t, 4, "2강의 web이 켜져 있으면", GRAY, 3)
 ed, g = editor("rd-ed", "site/index.html", SITE.strip().split("\n"), 96, t.y + t.h + 36, 1000, fs=32, color=NG, attrs=bi("rise", 4))
 o.append(ed)
 tree = [("~/cafe/", INK, 0), ("site/", NG, 1), ("index.html", INK, 2), ("conf/", NG, 1), ("default.conf", GRAY, 2), ("compose.yaml", GRAY, 1)]
 o.append(f'<div{STAGGER(1, 80)} style="position:absolute;left:1180px;top:214px;width:644px;height:{g["top"] + g["h"] - 214:.0f}px;box-sizing:border-box;background:{CARD};border:2px solid {LINE};border-radius:18px;padding:30px 34px;display:flex;flex-direction:column;gap:10px">'
          + "".join(p(f"margin-left:{d * 36}px;font-family:{MONO};font-size:30px;font-weight:700;line-height:1.5;color:{c};white-space:nowrap", e(n)) for n, c, d in tree)
-         + p(f"margin-top:auto;padding-top:22px;border-top:2px solid {LINE};font-size:25px;line-height:1.6;color:{SUB}", "회색 파일은 1, 2파트에서 만들어요.<br>Windows Git Bash는 30처럼 새 창마다<br><span style=\"font-family:" + MONO + ";font-weight:700;color:" + INK + "\">export MSYS_NO_PATHCONV=1</span>을 먼저 쳐요.") + '</div>')
-W("ready", o, "30에서 만든 ~/cafe 폴더를 그대로 써요. conf 폴더를 하나 더 만들어요. nginx 설정 파일을 둘 자리예요. 2파트에서 쓸 연습용 앱 이미지 traefik/whoami도 미리 받아요. 30의 compose로 띄운 web이 아직 켜져 있으면 docker compose down으로 먼저 꺼요. site/index.html은 오늘 홈페이지로 바꿔요. 메뉴 보기와 주문하기 링크가 있는 짧은 파일이에요. Windows Git Bash는 30처럼 새 창마다 export MSYS_NO_PATHCONV=1을 먼저 쳐요." + REAL)
+         + p(f"margin-top:auto;padding-top:22px;border-top:2px solid {LINE};font-size:25px;line-height:1.6;color:{SUB}", "회색 파일은 1, 2파트에서 만들어요.<br>Windows Git Bash는 2강처럼 새 창마다<br><span style=\"font-family:" + MONO + ";font-weight:700;color:" + INK + "\">export MSYS_NO_PATHCONV=1</span>을 먼저 쳐요.") + '</div>')
+W("ready", o, "2강에서 만든 ~/cafe 폴더를 그대로 써요. conf 폴더를 하나 더 만들어요. nginx 설정 파일을 둘 자리예요. 2파트에서 쓸 연습용 앱 이미지 traefik/whoami도 미리 받아요. 2강의 compose로 띄운 web이 아직 켜져 있으면 docker compose down으로 먼저 꺼요. site/index.html은 오늘 홈페이지로 바꿔요. 메뉴 보기와 주문하기 링크가 있는 짧은 파일이에요. Windows Git Bash는 2강처럼 새 창마다 export MSYS_NO_PATHCONV=1을 먼저 쳐요." + REAL)
 
 # =====================================================================
 # part 1: nginx hands out files
@@ -576,7 +575,7 @@ o += tag(t, 3, "주소의 내용을 받아 화면에 찍어요", NG, 1, at=t.x +
 o.append(browser(1200, 640, 624, 330, "localhost:8080", page_home(0.95), "br-wr", attrs=SLIDE(3, 300, 0)))
 o.append(p(f"position:absolute;left:96px;top:{t.y + t.h + 40}px;width:1040px;font-size:28px;line-height:1.6;color:{SUB}", "브라우저도 똑같은 글자를 받아요.<br>다만 HTML을 읽어서 제목과 링크로 그려 줘요.", bi("fade", 3)))
 o.append(p(f"position:absolute;left:96px;top:{t.y + t.h + 170}px;width:1040px;font-size:24px;line-height:1.55;color:{GRAY}", "curl은 Mac 터미널과 Windows Git Bash에 들어 있어요.", bi("fade", 3)))
-W("w-run", o, "curl로 브라우저가 받는 글자를 터미널에서 봐요. 30에서 배운 명령으로 nginx를 띄워요. ./site 폴더를 nginx가 파일을 찾는 폴더에 연결했어요. 이번에는 브라우저 대신 curl로 열어 봐요. curl 뒤에 주소를 적으면 그 주소에서 받은 내용을 터미널에 그대로 찍어요. 나온 글자는 site/index.html과 똑같아요. 브라우저도 이 글자를 받는데, HTML을 읽어서 제목과 링크로 그려 줄 뿐이에요. curl은 Mac 터미널과 Windows Git Bash에 이미 들어 있어요. 화면을 바꾸지 않고 결과를 보기 좋아서 오늘은 curl을 자주 써요." + REAL, ("p1", "nginx로 파일 내주기"))
+W("w-run", o, "curl로 브라우저가 받는 글자를 터미널에서 봐요. 2강에서 배운 명령으로 nginx를 띄워요. ./site 폴더를 nginx가 파일을 찾는 폴더에 연결했어요. 이번에는 브라우저 대신 curl로 열어 봐요. curl 뒤에 주소를 적으면 그 주소에서 받은 내용을 터미널에 그대로 찍어요. 나온 글자는 site/index.html과 똑같아요. 브라우저도 이 글자를 받는데, HTML을 읽어서 제목과 링크로 그려 줄 뿐이에요. curl은 Mac 터미널과 Windows Git Bash에 이미 들어 있어요. 화면을 바꾸지 않고 결과를 보기 좋아서 오늘은 curl을 자주 써요." + REAL, ("p1", "nginx로 파일 내주기"))
 
 o = frame("w-path", EB1, "주소 뒤의 경로가 폴더 속 파일 이름이에요", C1)
 o += parts(96, 230, [("localhost:8080", BW, "nginx에게", None), ("/event.html", NG, "이 파일을 주세요", "wp-path")], size=52, order=None, sep=0, lw=380)
@@ -607,7 +606,7 @@ req = rest[rest.index('"'):rest.index('"', rest.index('"') + 1) + 1]
 code = rest.split('" ')[1].split()[0]
 o += parts(96, t.y + t.h + 80, [(ip_, GRAY, "보낸 쪽", None), (tm[1:21], GRAY, "시각", None), (req, NG, "받은 요청", None), (code, RED, "결과 번호", None)], size=36, order=2, stagger=True, lab=28, lw=300, drop=40)
 o.append(caption("200은 잘 줬다, 404는 그런 파일이 없다는 뜻이에요.", t.y + t.h + 80 + 47 + 40 + 10 + 90, 5, size=30))
-W("w-logs", o, "29에서 배운 docker logs로 nginx 컨테이너의 기록을 봐요. 시작할 때 찍는 안내 줄 아래로, 받은 요청이 한 줄에 하나씩 남아 있어요. 한 줄을 나눠 읽으면 요청을 보낸 쪽 주소, 시각, 받은 요청, 결과 번호예요. 결과 번호 200은 잘 줬다, 404는 그런 파일이 없다는 뜻이에요. 앞 장에서 event.html을 만들기 전에 친 요청이 404로 남아 있어요. 앞으로 결과가 이상하면 먼저 이 기록을 봐요. 시작 안내 줄과 오류 줄은 …로 줄였어요." + REAL)
+W("w-logs", o, "1강에서 배운 docker logs로 nginx 컨테이너의 기록을 봐요. 시작할 때 찍는 안내 줄 아래로, 받은 요청이 한 줄에 하나씩 남아 있어요. 한 줄을 나눠 읽으면 요청을 보낸 쪽 주소, 시각, 받은 요청, 결과 번호예요. 결과 번호 200은 잘 줬다, 404는 그런 파일이 없다는 뜻이에요. 앞 장에서 event.html을 만들기 전에 친 요청이 404로 남아 있어요. 앞으로 결과가 이상하면 먼저 이 기록을 봐요. 시작 안내 줄과 오류 줄은 …로 줄였어요." + REAL)
 
 o = frame("w-conf", EB1, "nginx가 할 일은 설정 파일 default.conf에 적혀 있어요", C1)
 cf = RA("w-conf")
@@ -619,7 +618,7 @@ o += leader(t.tx + t.sw("        root   /usr/share/nginx/html;") + 44, t.top(8) 
 o.append(f'<div{bi("rise", 1)} style="position:absolute;left:1290px;top:214px;width:534px;box-sizing:border-box;background:{CARD};border:2px solid {LINE};border-radius:18px;padding:26px 30px">'
          + p(f"font-family:{MONO};font-size:28px;font-weight:700;color:{INK};white-space:nowrap", "docker exec 이름 명령")
          + p(f"margin-top:10px;font-size:26px;line-height:1.6;color:{SUB}", "컨테이너 안에서 명령 하나만 실행하고 돌아와요.") + '</div>')
-W("w-conf", o, "nginx가 어느 포트에서 기다리고, 어느 폴더에서 파일을 찾을지는 설정 파일에 적혀 있어요. 컨테이너 안의 /etc/nginx/conf.d/default.conf예요. 30에서는 docker exec -it web bash로 안에 들어갔어요. 이번처럼 bash 대신 cat 같은 명령을 적으면 그 명령 하나만 안에서 실행하고 돌아와요. listen 80은 80번 포트에서 요청을 기다린다는 뜻이에요. -p 8080:80의 뒤쪽 80이 여기와 맞아요. location / 상자 안의 root가 파일을 찾는 폴더예요. 아래에는 #으로 시작하는 주석이 많아서 앞의 열 줄만 옮겼어요." + REAL)
+W("w-conf", o, "nginx가 어느 포트에서 기다리고, 어느 폴더에서 파일을 찾을지는 설정 파일에 적혀 있어요. 컨테이너 안의 /etc/nginx/conf.d/default.conf예요. 2강에서는 docker exec -it web bash로 안에 들어갔어요. 이번처럼 bash 대신 cat 같은 명령을 적으면 그 명령 하나만 안에서 실행하고 돌아와요. listen 80은 80번 포트에서 요청을 기다린다는 뜻이에요. -p 8080:80의 뒤쪽 80이 여기와 맞아요. location / 상자 안의 root가 파일을 찾는 폴더예요. 아래에는 #으로 시작하는 주석이 많아서 앞의 열 줄만 옮겼어요." + REAL)
 
 o = frame("w-read", EB1, "server 상자 안에 location 상자가 들어 있어요", C1)
 cl = CONF_FILES.rstrip("\n").split("\n")
@@ -633,7 +632,7 @@ labs = [(1, "80번 포트에서 기다려요", 1, NG), (3, "/로 시작하는 �
 for li, lab, od, c in labs:
     o += leader(gx0 - 20 + GW + 14, gcy(g, li), 1150, c, od, lab, size=30)
 o.append(caption("{ }는 상자, 줄 끝의 ;는 한 줄이 끝났다는 표시예요.", 830, 4, size=32))
-W("w-read", o, "기본 설정에서 주석과 꼭 필요하지 않은 줄을 빼면 이만큼 남아요. 오늘 쓸 내 설정 파일이에요. 중괄호는 상자예요. 28에서 들여쓰기를 상자 안의 상자로 읽었던 것처럼, server 상자 안에 location 상자가 들어 있어요. server 상자 하나가 웹사이트 하나예요. listen 80은 80번 포트에서 기다린다는 뜻이에요. location /는 /로 시작하는 주소, 곧 모든 주소에 이 상자의 규칙을 쓰겠다는 뜻이에요. root는 파일을 찾을 폴더, index는 파일 이름 없이 오면 줄 파일이에요. 줄 끝의 세미콜론을 빼먹으면 오류가 나요. 3파트에서 봐요.")
+W("w-read", o, "기본 설정에서 주석과 꼭 필요하지 않은 줄을 빼면 이만큼 남아요. 오늘 쓸 내 설정 파일이에요. 중괄호는 상자예요. 파이썬 프로그래밍 17강에서 들여쓰기를 상자 안의 상자로 읽었던 것처럼, server 상자 안에 location 상자가 들어 있어요. server 상자 하나가 웹사이트 하나예요. listen 80은 80번 포트에서 기다린다는 뜻이에요. location /는 /로 시작하는 주소, 곧 모든 주소에 이 상자의 규칙을 쓰겠다는 뜻이에요. root는 파일을 찾을 폴더, index는 파일 이름 없이 오면 줄 파일이에요. 줄 끝의 세미콜론을 빼먹으면 오류가 나요. 3파트에서 봐요.")
 
 o = frame("w-mine", EB1, "내 설정 파일을 conf 폴더에 두고 -v로 연결해요", C1)
 wm = D["w-mine"]
@@ -647,7 +646,7 @@ o.append(node(96, yb, 640, 160, "./conf/default.conf", "내 폴더 (VS Code로 �
 o.append(line_arrow(750, yb + 80, 1010, yb + 80, NG, 2))
 o.append(node(1024, yb, 800, 160, "/etc/nginx/conf.d/default.conf", "컨테이너 안 (nginx가 읽어요)", GRAY, "#EFEEEA", "wm-b", attrs=bi("rise", 2), tsize=32, ssize=24))
 o.append(caption("curl 결과는 같아요. 이제 설정 파일을 내가 고칠 수 있어요.", yb + 200, 3, size=30))
-W("w-mine", o, "내 설정 파일을 conf 폴더에 두고 -v로 연결해요. 앞 장의 내용으로 conf/default.conf 파일을 만들었어요. nginx를 띄울 때 -v를 하나 더 붙여서 conf 폴더를 nginx의 설정 폴더에 연결해요. 30에서 배운 -v ./폴더:경로 모양 그대로예요. 컨테이너 안의 기본 설정 대신 내 파일을 읽어요. curl 결과는 앞과 같아요. 달라진 건 이제 VS Code로 설정 파일을 고칠 수 있다는 거예요. 2파트에서 이 파일에 리버스 프록시 규칙을 더해요. 다 봤으면 docker stop web, docker rm web으로 지워요." + REAL)
+W("w-mine", o, "내 설정 파일을 conf 폴더에 두고 -v로 연결해요. 앞 장의 내용으로 conf/default.conf 파일을 만들었어요. nginx를 띄울 때 -v를 하나 더 붙여서 conf 폴더를 nginx의 설정 폴더에 연결해요. 2강에서 배운 -v ./폴더:경로 모양 그대로예요. 컨테이너 안의 기본 설정 대신 내 파일을 읽어요. curl 결과는 앞과 같아요. 달라진 건 이제 VS Code로 설정 파일을 고칠 수 있다는 거예요. 2파트에서 이 파일에 리버스 프록시 규칙을 더해요. 다 봤으면 docker stop web, docker rm web으로 지워요." + REAL)
 
 # =====================================================================
 # part 2: reverse proxy
@@ -690,7 +689,7 @@ o.append(f'<div{bi("rise", 4)} style="position:absolute;left:1410px;top:214px;wi
          + p(f"font-size:25px;line-height:1.6;color:{SUB}", "리버스 프록시 프로그램 Traefik을 만든 Traefik Labs가 올린 연습용 이미지예요.")
          + p(f"font-size:25px;line-height:1.6;color:{SUB}", "인증 마크는 없지만 4천만 번 넘게 받았어요.") + '</div>')
 o.append(caption("앱이 무엇을 받았는지 그대로 보여 줘서, nginx가 무엇을 넘겼는지 확인하기 좋아요.", t.y + t.h + 44, 4, size=30))
-W("p-whoami", o, "FastAPI 앱 대신 쓸 연습용 앱 서버 whoami예요. 이미지 이름 뒤의 --name menu는 이 앱이 스스로를 menu라고 소개하게 하는 옵션이에요. docker run의 --name과 이름은 같지만, 이쪽은 이미지 뒤에 붙어서 whoami 프로그램에 전해져요. curl로 열면 받은 요청을 글자로 그대로 돌려줘요. Name은 붙인 이름이고, GET / HTTP/1.1은 경로 /를 달라는 요청이에요. Host는 요청에 적힌 주소예요. 29의 Docker Hub 마크 기준으로 보면 인증 마크는 없어요. 리버스 프록시 프로그램 Traefik을 만든 Traefik Labs가 올렸고, 4천만 번 넘게 받은 이미지예요." + REAL)
+W("p-whoami", o, "FastAPI 앱 대신 쓸 연습용 앱 서버 whoami예요. 이미지 이름 뒤의 --name menu는 이 앱이 스스로를 menu라고 소개하게 하는 옵션이에요. docker run의 --name과 이름은 같지만, 이쪽은 이미지 뒤에 붙어서 whoami 프로그램에 전해져요. curl로 열면 받은 요청을 글자로 그대로 돌려줘요. Name은 붙인 이름이고, GET / HTTP/1.1은 경로 /를 달라는 요청이에요. Host는 요청에 적힌 주소예요. 1강의 Docker Hub 마크 기준으로 보면 인증 마크는 없어요. 리버스 프록시 프로그램 Traefik을 만든 Traefik Labs가 올렸고, 4천만 번 넘게 받은 이미지예요." + REAL)
 
 o = frame("p-conf", EB2, "location /menu/ 상자에 proxy_pass 한 줄을 써요", C2)
 cm = CONF_MENU.rstrip("\n").split("\n")
@@ -721,7 +720,7 @@ o.append(lband(3, g, idx["depends_on"][0], 3, OR, "fade"))
 o += leader(gx(g, cy_[idx["depends_on"][0]]) + 14, gcy(g, idx["depends_on"][0]), 1060, OR, 3, "menu, order를 먼저 켜고 web을 켜요", size=26)
 o += leader(gx(g, cy_[idx["command"][0]]) + 14, gcy(g, idx["command"][0]), 1060, AP, 4, "이미지 뒤에 붙이던 --name menu", size=26, sub="ports가 없어요. 밖에서는 못 들어와요")
 o += leader(gx(g, cy_[idx["menu:"][0]]) + 14, gcy(g, idx["menu:"][0]), 1060, AP, 4, "서비스 이름 = proxy_pass의 menu", size=26)
-W("p-compose", o, "compose.yaml에 nginx와 앱 두 개, 서비스 세 개를 적어요. 30에서는 서비스를 하나만 적었어요. web은 nginx예요. ports로 80번을 열고, volumes로 site 폴더와 conf 폴더를 연결해요. depends_on은 menu와 order를 먼저 켠 뒤에 web을 켜라는 뜻이에요. nginx는 켜질 때 proxy_pass에 적은 menu를 찾는데, 그때 menu가 없으면 켜지지 않아요. menu와 order는 whoami 이미지예요. command에는 docker run에서 이미지 뒤에 붙이던 --name menu를 적어요. 둘에는 ports가 없어요. 밖에서 바로 들어오는 문을 열지 않고 nginx를 거쳐서만 들어오게 해요. 서비스 이름 menu가 proxy_pass에 적은 menu와 같아야 해요.")
+W("p-compose", o, "compose.yaml에 nginx와 앱 두 개, 서비스 세 개를 적어요. 2강에서는 서비스를 하나만 적었어요. web은 nginx예요. ports로 80번을 열고, volumes로 site 폴더와 conf 폴더를 연결해요. depends_on은 menu와 order를 먼저 켠 뒤에 web을 켜라는 뜻이에요. nginx는 켜질 때 proxy_pass에 적은 menu를 찾는데, 그때 menu가 없으면 켜지지 않아요. menu와 order는 whoami 이미지예요. command에는 docker run에서 이미지 뒤에 붙이던 --name menu를 적어요. 둘에는 ports가 없어요. 밖에서 바로 들어오는 문을 열지 않고 nginx를 거쳐서만 들어오게 해요. 서비스 이름 menu가 proxy_pass에 적은 menu와 같아야 해요.")
 
 o = frame("p-up", EB2, "포트 번호 없이 localhost/menu/로 앱에 들어가요", C2)
 up = RA("p-up")
@@ -786,7 +785,7 @@ W("p-closed", o, "밖으로 열린 문은 nginx의 80번 하나예요. docker co
 o = frame("p-one80", EB2, "주소 세 개가 localhost 하나로 모였어요", C2)
 before = [("localhost:8080", "홈페이지"), ("localhost:8001", "메뉴"), ("localhost:8002", "주문")]
 after = [("localhost", "/  site 폴더"), ("localhost/menu/", "/menu/  menu 앱"), ("localhost/order/", "/order/  order 앱")]
-o.append(p(f"position:absolute;left:96px;top:226px;font-size:30px;font-weight:700;color:{GRAY}", "29, 30처럼 컨테이너마다 -p"))
+o.append(p(f"position:absolute;left:96px;top:226px;font-size:30px;font-weight:700;color:{GRAY}", "1강, 2강처럼 컨테이너마다 -p"))
 o.append(p(f"position:absolute;left:1040px;top:226px;font-size:30px;font-weight:700;color:{NG}", "nginx 하나만 -p 80:80", bi("fade", 1)))
 for k, (a_, b_) in enumerate(before):
     y = 300 + k * 150
@@ -802,7 +801,7 @@ o.append(f'<div{bi("rise", 4)} style="position:absolute;left:96px;top:790px;widt
          + p(f"font-family:{MONO};font-size:26px;font-weight:700;color:{SUB};line-height:1.6", "localhost = localhost:80") + '</div>')
 W("p-one80", o, "주소 세 개가 localhost 하나로 모였어요. 들어가기에서 본 주소와 비교해 봐요. 컨테이너마다 -p로 문을 열 때는 포트 번호로 앱을 골랐어요. 이제는 nginx 하나만 80번 문을 열고, 경로로 앱을 골라요. 웹 주소에 포트를 안 적으면 80번으로 가요. 그래서 localhost는 localhost:80과 같아요. 실제 서비스 주소에 포트 번호가 안 보이는 것도 이 덕분이에요. 앱이 몇 개로 늘어도 손님이 외울 주소는 하나예요.")
 
-o = frame("cmp", EB2, "29, 30의 -p와 무엇이 달라졌는지 봐요", C2)
+o = frame("cmp", EB2, "1강, 2강의 -p와 무엇이 달라졌는지 봐요", C2)
 hdr = ["", "컨테이너마다 -p", "nginx 앞에 두기"]
 rows = [("손님이 아는 주소", "localhost:8001, :8002 …", "localhost/menu/, /order/"),
         ("밖으로 연 포트", "앱 수만큼", "80번 하나"),
@@ -822,7 +821,7 @@ for i, r in enumerate(rows):
         o.append(p(f"position:absolute;left:{X[j]}px;top:{y + 32}px;width:{Wd[j]}px;{'font-family:' + MONO + ';font-size:26px;' if mono and j else 'font-size:28px;'}font-weight:{700 if j != 1 else 400};color:{[INK, SUB, INK][j]};white-space:nowrap", e(c_), (bi("rise", 1) + DELAY(i * 80)) if j == 2 else ""))
 o.append(f'<div style="position:absolute;left:96px;top:{300 + len(rows) * 108}px;width:1728px;height:1px;background:{LINE}"></div>')
 o.append(caption("-p는 그대로 써요. nginx 컨테이너 하나에만 쓰는 게 달라요.", 900, 2, size=30))
-W("cmp", o, "29, 30에서 배운 -p와 비교해 정리해요. 컨테이너마다 -p로 문을 열면 손님이 포트 번호를 알아야 하고, 앱을 늘릴 때마다 새 포트를 열어야 해요. nginx를 앞에 두면 밖으로 여는 문은 80번 하나예요. 앱을 늘릴 때는 location 상자 하나를 더 써요. 요청 기록도 nginx 한 곳에 모이고, 홈페이지 같은 파일은 nginx가 바로 줘요. -p를 버리는 게 아니라 nginx 컨테이너 하나에만 쓴다는 점이 달라요.")
+W("cmp", o, "1강, 2강에서 배운 -p와 비교해 정리해요. 컨테이너마다 -p로 문을 열면 손님이 포트 번호를 알아야 하고, 앱을 늘릴 때마다 새 포트를 열어야 해요. nginx를 앞에 두면 밖으로 여는 문은 80번 하나예요. 앱을 늘릴 때는 location 상자 하나를 더 써요. 요청 기록도 nginx 한 곳에 모이고, 홈페이지 같은 파일은 nginx가 바로 줘요. -p를 버리는 게 아니라 nginx 컨테이너 하나에만 쓴다는 점이 달라요.")
 
 # =====================================================================
 # part 3: errors
@@ -835,8 +834,8 @@ def logline(scene, word):
 
 
 o = frame("x-gw", EB3, "502, 504는 nginx가 뒤의 앱에 닿지 못했다는 뜻이에요", C3)
-cases = [("localhost를 적었어요", f"proxy_pass http://localhost:8001/;", "x-local", 0, "x-local-log", "connect() failed", "컨테이너 안의 localhost는 nginx 자신이에요", "proxy_pass http://menu/;"),
-         ("menu 앱이 꺼져 있어요", "docker compose stop menu", "x-502", 1, "x-502-log", "timed out", "1분쯤 기다린 뒤에 나와요", "docker compose start menu")]
+cases = [("localhost를 적었어요", f"proxy_pass http://localhost:8001/;", "x-local", 0, "x-local-log", "connect() failed", "컨테이너 안의 localhost는 nginx 자신이에요. 앱 포트를 잘못 적어도 같은 글이 나와요", "proxy_pass http://menu/;"),
+         ("menu 앱이 꺼져 있어요", "docker compose stop menu", "x-502", 1, "x-502-log", "timed out", "1분쯤 기다린 뒤에 나와요. 컴퓨터에 따라 No route to host와 502로 나오기도 해요", "docker compose start menu")]
 y = 214
 for k, (head, why_cmd, sc, ki, lsc, word, why_, fix) in enumerate(cases):
     a = bi("rise", 2 * k + 1)
@@ -853,7 +852,7 @@ for k, (head, why_cmd, sc, ki, lsc, word, why_, fix) in enumerate(cases):
     o.append(p(f"position:absolute;left:96px;top:{yy}px;font-size:26px;font-weight:700;color:{INK}", e(why_), bi("fade", 2 * k + 2)))
     o.append(pill(96 + tw(why_, 26, False) + 40, yy - 4, fix, GR, 2 * k + 2, size=22))
     y = yy + 90
-W("x-gw", o, "5로 시작하는 Gateway 오류는 nginx는 살아 있는데 뒤의 앱에 닿지 못했다는 뜻이에요. 첫 번째는 proxy_pass에 localhost:8001을 적었을 때예요. 컨테이너 안에서 localhost는 nginx 컨테이너 자신이라, 그 안에는 8001번에서 기다리는 앱이 없어요. 기록에 connect() failed, Connection refused가 남아요. 서비스 이름 menu로 적어요. 두 번째는 menu 앱이 꺼져 있을 때예요. nginx가 1분쯤 기다리다 504 Gateway Time-out을 돌려주고, 기록에 upstream timed out이 남아요. docker compose start menu로 다시 켜요. docker compose logs web은 compose의 web 서비스 기록을 보여 줘요. 29의 docker logs와 같아요. HTML은 제목 줄, 기록은 마지막 오류 줄만 옮겼어요." + REAL, ("p3", "자주 나는 오류"))
+W("x-gw", o, "5로 시작하는 Gateway 오류는 nginx는 살아 있는데 뒤의 앱에 닿지 못했다는 뜻이에요. 첫 번째는 proxy_pass에 localhost:8001을 적었을 때예요. 컨테이너 안에서 localhost는 nginx 컨테이너 자신이라, 그 안에는 8001번에서 기다리는 앱이 없어요. 기록에 connect() failed, Connection refused가 남아요. 주소는 찾았는데 그 포트에서 기다리는 앱이 없다는 뜻이에요. 그래서 서비스 이름을 바르게 적어도 앱이 80번이 아닌 포트에서 기다리거나 앱이 오류로 죽었으면 같은 글이 나와요. 여기서는 서비스 이름 menu로 적으면 돼요. 두 번째는 menu 앱이 꺼져 있을 때예요. nginx가 1분쯤 기다리다 504 Gateway Time-out을 돌려주고, 기록에 upstream timed out이 남아요. 1분은 nginx가 앱에 연결되기를 기다리는 기본 시간이에요. 컴퓨터에 따라 더 빨리 502가 나오고 기록에 No route to host가 남기도 해요. 둘 다 앱 컨테이너가 꺼져 있다는 뜻이니 docker compose ps로 보고 docker compose start menu로 다시 켜요. docker compose logs web은 compose의 web 서비스 기록을 보여 줘요. 1강의 docker logs와 같아요. HTML은 제목 줄, 기록은 마지막 오류 줄만 옮겼어요." + REAL, ("p3", "자주 나는 오류"))
 
 o = frame("x-test", EB3, "nginx -t가 틀린 파일과 줄 번호를 알려 줘요", C3)
 semi = RA("x-semi")
@@ -905,9 +904,9 @@ xpl[3] = xpl[3].replace('"80:80"', '"8080:80"')
 ed, g = editor("xp-ed", "compose.yaml", [yaml_html(l, {"8080": f'style="background:#E4F3EA;border-radius:4px"{MARK(2)}'} if "8080" in l else None) for l in xpl], 96, yb, 760, fs=34, color=MAG, nums=False)
 o.append(ed)
 o.append(addr(920, yb + 30, "localhost:8080/menu/", NG, 3, size=34))
-o.append(p(f"position:absolute;left:920px;top:{yb + 130}px;width:904px;font-size:30px;font-weight:700;line-height:1.6;color:{INK}", "주소에 :8080만 붙이면 나머지는 그대로예요.", bi("fade", 3)))
+o.append(p(f"position:absolute;left:920px;top:{yb + 130}px;width:904px;font-size:30px;font-weight:700;line-height:1.6;color:{INK}", "주소에 :8080을 붙이고 끝의 /까지 적어요.", bi("fade", 3)))
 o.append(p(f"position:absolute;left:920px;top:{yb + 200}px;width:904px;font-size:27px;line-height:1.6;color:{SUB}", "Windows의 IIS나 Mac의 다른 웹 서버가 80번을 쓰고 있을 수 있어요.", bi("fade", 3)))
-W("x-port", o, "29에서 본 포트 겹침 오류가 80번에서도 나요. 다른 컨테이너나 프로그램이 이미 80번을 쓰고 있으면 web만 켜지지 못하고 port is already allocated가 나와요. menu와 order는 켜졌는데 web만 Starting에서 멈췄어요. 먼저 docker ps로 80번을 쓰는 컨테이너가 있는지 보고 꺼요. 컨테이너가 아닌 프로그램이 쓰고 있으면 compose.yaml의 ports를 8080:80으로 바꾸고 다시 docker compose up -d를 쳐요. 주소에 :8080만 붙이면 /menu/, /order/는 그대로예요. 이 출력은 80번에 nginx 컨테이너 하나를 먼저 띄워서 만들었어요. 긴 오류 줄은 화면 폭에 맞춰 줄만 바꿨어요." + REAL)
+W("x-port", o, "1강에서 본 포트 겹침 오류가 80번에서도 나요. 다른 컨테이너나 프로그램이 이미 80번을 쓰고 있으면 web만 켜지지 못하고 port is already allocated가 나와요. menu와 order는 ✔로 켜졌고, web 줄만 ✘로 끝나고 오류가 나와요. 먼저 docker ps로 80번을 쓰는 컨테이너가 있는지 보고 꺼요. 컨테이너가 아닌 프로그램이 쓰고 있으면 compose.yaml의 ports를 8080:80으로 바꾸고 다시 docker compose up -d를 쳐요. 주소에 :8080을 붙이면 나머지 경로 /menu/, /order/는 그대로예요. 끝의 /까지 적어요. /를 빼고 localhost:8080/menu를 열면 nginx가 /menu/로 옮기라고 답하는데, 이때 자기가 기다리는 80번 주소를 알려 줘서 8080이 빠질 수 있어요. 이 출력은 80번에 nginx 컨테이너 하나를 먼저 띄워서 만들었어요. 긴 오류 줄은 화면 폭에 맞춰 줄만 바꿨어요." + REAL)
 
 # =====================================================================
 # part 4: real tasks
@@ -957,7 +956,7 @@ W("r-add", o, "이번 주 이벤트를 보여 줄 앱 하나를 새로 붙여요
 # =====================================================================
 o = frame("trouble", "정리", "막히면 이렇게 풀어요", RED)
 tr = [("404 Not Found", "그 경로에 파일이나 location이 없어요", "파일 이름, location, reload"),
-      ("502 Bad Gateway", "nginx가 앱에 연결하지 못했어요", "proxy_pass에 서비스 이름"),
+      ("502 Bad Gateway", "그 주소와 포트에서 기다리는 앱이 없어요", "서비스 이름과 앱 포트 보기"),
       ("504 Gateway Time-out", "앱이 꺼져 있거나 답이 없어요", "docker compose ps 뒤 start"),
       ("[emerg] unexpected \"}\"", "윗줄 끝에 ;가 빠졌어요", "알려 준 줄과 윗줄 보기"),
       ("host not found in upstream", "서비스 이름이 compose.yaml과 달라요", "이름을 똑같이"),
@@ -972,7 +971,7 @@ for i, (q, a_, c_) in enumerate(tr):
     o.append(p(f"position:absolute;left:96px;top:{y + 64}px;width:1100px;font-size:24px;color:{SUB}", e(a_), ra_))
     o.append(p(f"position:absolute;left:1240px;top:{y + 38}px;width:584px;font-size:26px;font-weight:700;color:{INK};white-space:nowrap", e(c_), ra_))
 o.append(f'<div style="position:absolute;left:96px;top:{262 + 6 * 118}px;width:1728px;height:1px;background:{LINE}"></div>')
-W("trouble", o, "오늘 만난 오류를 모았어요. 404는 nginx까지는 왔는데 그 경로에 줄 것이 없다는 뜻이에요. 파일 이름이나 location을 보고, 설정을 고쳤다면 reload했는지 봐요. 5로 시작하는 502, 504는 nginx 뒤의 앱 문제예요. 설정 오류는 nginx -t가 줄 번호를 알려 줘요. 포트 겹침은 29에서 본 것과 같아요. 무엇이든 막히면 docker compose ps로 켜진 것을 보고, docker compose logs web으로 nginx 기록을 먼저 봐요.", ("trouble", "정리"))
+W("trouble", o, "오늘 만난 오류를 모았어요. 404는 nginx까지는 왔는데 그 경로에 줄 것이 없다는 뜻이에요. 파일 이름이나 location을 보고, 설정을 고쳤다면 reload했는지 봐요. 5로 시작하는 502, 504는 nginx 뒤의 앱 문제예요. 설정 오류는 nginx -t가 줄 번호를 알려 줘요. 포트 겹침은 1강에서 본 것과 같아요. 무엇이든 막히면 docker compose ps로 켜진 것을 보고, docker compose logs web으로 nginx 기록을 먼저 봐요.", ("trouble", "정리"))
 
 o = frame("cheatsheet", "정리", "한 장 요약", INK)
 groups = [("파일 내주기", NG, [("curl 주소", "받은 내용을 터미널에 찍기"), ("location / { root …; }", "경로를 폴더 속 파일로"), ("-v ./conf:/etc/nginx/conf.d", "내 설정 파일 연결"), ("docker logs web", "받은 요청 기록")]),
@@ -1013,7 +1012,7 @@ o = [x for x in o if 'id="eyebrow"' not in x]
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(o) + f"\n<aside>{e('네 파트로 나눴어요. 1파트에서 nginx가 폴더 속 파일을 내주는 모습과 설정 파일을 봐요. 2파트에서 nginx 뒤에 앱 둘을 두고 80번 포트 하나로 묶어요. 3파트에서 자주 나는 오류를 모아 보고, 4파트에서 앞의 것을 섞은 예제 두 개를 풀어요.')}</aside>\n</section>\n")
 
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-12T00:00:00Z"}, "lists": "css", "title": "nginx 기초 (웹 서버와 리버스 프록시)", "order": ORDER,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-12T00:00:00Z"}, "lists": "css", "title": "웹 서버와 리버스 프록시 (nginx)", "order": ORDER,
         "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

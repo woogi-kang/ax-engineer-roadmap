@@ -1,10 +1,10 @@
 # Lab 05 · AX Desk `v0.5` — 로컬 LLM 서빙, VRAM 설계 및 TCO 분석
 
-> 대응 강의: [05강 · 오픈 모델과 로컬 LLM](https://axroadmap.com/ax/local/) (Tier 2 · Engineering Track)
+> 대응 강의: [로컬 LLM과 인프라](https://axroadmap.com/ax/local/) (Tier 2 · Engineering Track)
 
 ## 목표
 
-AX Desk의 민감 문의(외부 API 전송 불가)를 사내 GPU 서버에서 서빙하기 전에, **VRAM 용량(가중치 + KV 캐시 + 활성화 여유)**, **동시 요청 기준 SLA 지연(TTFT·TPOT)**, **외부 API 대비 Build-vs-Buy 손익분기점(TCO)**을 코드로 계산하고 검증한다.
+AX Desk의 민감 문의(외부 API 전송 불가)를 사내 GPU 서버에서 서빙하기 전에, **VRAM 용량**(가중치 + KV 캐시 + 활성화 여유), **동시 요청 기준 SLA 지연**(TTFT·TPOT), **외부 API 대비 Build-vs-Buy 손익분기점**(TCO)을 코드로 계산하고 검증한다.
 
 ## 프로덕션 요구사항 (Engineering Spec)
 
@@ -12,8 +12,9 @@ AX Desk의 민감 문의(외부 API 전송 불가)를 사내 GPU 서버에서 �
    - 가중치 용량(GB): `params_b * (quant_bits / 8) * weight_overhead_factor` (SI 기준 `10억 바이트 = 1GB`).
    - KV 캐시(GB): `(2 * num_layers * num_kv_heads * head_dim * seq_len * concurrency * kv_bytes) / 1e9`.
    - 활성화·워크스페이스 여유(`activation_headroom_gb`)를 더해 `total_required_gb`를 산출한다.
-   - `utilization_pct = total_required_gb / gpu.vram_gb * 100` 기준으로 판정한다:
-     - `total_required_gb > gpu.vram_gb` → `fits=False`, `verdict="OOM"`
+   - GPU 용량도 같은 단위로 바꾼다: `available_vram_gb = gpu.vram_gib * 1024**3 / 1e9`. 제품 이름의 8GB는 8GiB라서 8.59GB다. 실제 장비는 `nvidia-smi`가 보여 주는 MiB를 1024로 나눠 `vram_gib`에 넣는다.
+   - `utilization_pct = total_required_gb / available_vram_gb * 100` 기준으로 판정한다:
+     - `total_required_gb > available_vram_gb` → `fits=False`, `verdict="OOM"`
      - `utilization_pct > 85.0` → `fits=True`, `verdict="TIGHT"`
      - 그 외 → `fits=True`, `verdict="FIT"`
 2. **동시성·SLA 지연 추정 (`estimate_latency`)**
@@ -27,15 +28,16 @@ AX Desk의 민감 문의(외부 API 전송 불가)를 사내 GPU 서버에서 �
 
 ## 실행 방법
 
+레퍼런스 구현(`solution`)을 검증하고 VRAM, 동시성 SLA, TCO 표를 출력한다.
+
 ```bash
 cd labs
-
-# 1) 레퍼런스 구현(solution) 검증
 pytest 05-local-llm-serving/tests
-
-# 2) 직접 구현(starter) 검증 — TODO를 채워 테스트를 하나씩 통과시킨다
-AX_LAB_TARGET=starter pytest 05-local-llm-serving/tests
-
-# 3) VRAM · 동시성 SLA · TCO 벤치마크 리포트 출력
 python3 05-local-llm-serving/solution/run_benchmark.py
+```
+
+직접 구현할 때는 `starter`의 TODO를 채우며 같은 테스트를 하나씩 통과시킨다. `labs` 폴더에서 실행한다.
+
+```bash
+AX_LAB_TARGET=starter pytest 05-local-llm-serving/tests
 ```

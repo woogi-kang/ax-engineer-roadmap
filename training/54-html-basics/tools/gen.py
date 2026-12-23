@@ -1,4 +1,4 @@
-"""Generates every slide of the HTML 1 deck (54, 웹 페이지의 뼈대) and slides/deck.json.
+"""Generates every slide of the HTML basics deck (HTML과 CSS 1강, HTML 문서 구조) and slides/deck.json.
 
 Story: the first web class. Part 1: a memo opened in the browser stays plain text, the same words with tags become a
 heading and a paragraph (real Chromium shots); the big picture of editor, Live Preview server and browser (31's web
@@ -741,8 +741,8 @@ def vbtn(text, color="#FFFFFF", bg="#0E639C", fs=22, attrs=""):
 
 # ---------- cover ----------
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 54</p>',
-       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">웹 페이지의<br>뼈대 만들기</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · HTML과 CSS 1강</p>',
+       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">HTML<br>문서 구조</h1>',
        '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">HTML 태그로 제목과 문단을 적고,<br>VS Code에서 바로 띄워 봐요</p>']
 cov.append(chrome(1020, 330, 780, "김하늘의 프로필", "127.0.0.1:3000/index.html", "profile.png", 130, tid="cov-win"))
 cov.append(p(f"position:absolute;left:1020px;top:{330 + CHROME_TOP + 130 * 3 * 780 / SHOT_W + 40:.0f}px;width:780px;font-size:26px;line-height:1.5;color:#BFC6D4", "오늘 만들 프로필 페이지의 첫 화면이에요."))
@@ -765,7 +765,7 @@ o.append(box(3, 984 + 6, 470 + CHROME_TOP + 10, 220, 62, TAGC, 5, 10))
 o.append(label(984 + 250, 470 + CHROME_TOP + 26, "← 크고 굵은 제목", TAGC, 28, fade(3)))
 o.append(label(96, 470 + CHROME_TOP + 250, "글자를 그대로 보여 줘요", GRAY, 28))
 o.append(caption("브라우저는 태그를 읽고 어디가 제목이고 어디가 문단인지 알아요.", 950, 4))
-W("why", o, "왼쪽은 메모장 글을 txt 파일로 저장해서 브라우저로 연 화면이에요. 적은 글자를 그대로 보여 줄 뿐이에요. 오른쪽은 같은 글자에 h1과 p 태그만 붙였어요. 브라우저가 태그를 읽고 김하늘은 크고 굵은 제목으로, 그 아래 줄은 문단으로 보여 줘요. 바뀐 건 태그 하나뿐이에요. 이렇게 글자에 표시를 붙여 구조를 알려 주는 언어가 HTML이에요. 탭 이름이 주소로 나오는 건 페이지 제목을 아직 안 적어서예요. 3파트에서 적어요." + SHOT, ("p1", "왜 필요한가"))
+W("why", o, "왼쪽은 메모장 글을 txt 파일로 저장해서 브라우저로 연 화면이에요. 적은 글자를 그대로 보여 줄 뿐이에요. 오른쪽은 같은 글자에 h1과 p 태그만 붙였어요. 브라우저가 태그를 읽고 김하늘은 크고 굵은 제목으로, 그 아래 줄은 문단으로 보여 줘요. 바뀐 건 두 가지예요. 파일 이름이 index.html처럼 .html로 끝나게 됐고, 글자에 태그를 붙였어요. .txt 파일에 태그를 적으면 태그 글자가 그대로 보여요. 이렇게 글자에 표시를 붙여 구조를 알려 주는 언어가 HTML이에요. 탭 이름이 주소로 나오는 건 페이지 제목을 아직 안 적어서예요. 3파트에서 적어요." + SHOT, ("p1", "왜 필요한가"))
 
 o = [sec("big")] + head(EB1, "VS Code에서 저장하면 Live Preview 서버가 브라우저로 보내요", K1)
 NODES = [("VS Code", "index.html을 고쳐요", "#3794FF", "#E5F0FD"), ("~/profile 폴더", "저장된 index.html", INK, "#FFFFFF"),
@@ -783,7 +783,7 @@ for k, (a_, kk) in enumerate(ARW):
     o.append(p(f"position:absolute;left:{x}px;top:294px;width:122px;text-align:center;font-size:26px;font-weight:700;color:{SUB}", e(a_), rise(k + 1)))
 o.append(f'<svg viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><path id="p-file" d="M690,470 C900,560 1450,560 1612,474" fill="none" stroke="transparent"/></svg>')
 o.append(word("index.html", INK, "#FFFFFF", 26, True, PATH(4, "p-file") + ' id="chip-file"').replace("display:inline-block;", "position:absolute;left:1534px;top:474px;border:3px solid #9AA0AB;"))
-o.append(note(1020, 560, 800, "31의 nginx처럼 폴더에 있는 파일을 그대로 보내는 웹 서버예요.", SRV, 28, fade(5)))
+o.append(note(1020, 560, 800, "Docker와 데이터베이스 3강의 nginx처럼 폴더의 파일을 보내는 웹 서버예요. 새로고침용 한 줄만 더해서 보내요.", SRV, 28, fade(5)))
 # the address read as server + file
 AY_ = 640
 o.append(p(f"position:absolute;left:96px;top:{AY_}px;font-size:28px;font-weight:700;color:{INK}", "주소를 나눠 읽어요", fade(6)))
@@ -792,8 +792,8 @@ AX0 = 96 + tw("http://", 48)
 AX1 = AX0 + tw("127.0.0.1:3000", 48)
 o.append(lead_down(7, AX0 + tw("127.0.0.1:3000", 48) / 2, AY_ + 140, AY_ + 230, SRV, "내 컴퓨터(127.0.0.1)의 3000번 문, Live Preview 서버", 28))
 o.append(lead_down(7, AX1 + tw("/index.html", 48) / 2, AY_ + 140, AY_ + 170, INK, "~/profile 폴더의 index.html", 28))
-o.append(note(1180, AY_ + 66, 640, "포트 번호는 31의 80, 8080과 같은 뜻이에요.", SUB, 28, fade(7)))
-W("big", o, "오늘 쓰는 도구가 어디에 있는지 한 그림으로 봐요. VS Code에서 index.html을 고치고 저장하면 내 컴퓨터의 profile 폴더에 파일이 남아요. Live Preview 확장은 이 폴더를 맡은 작은 웹 서버를 켜요. 브라우저가 주소로 파일을 달라고 하면 서버가 폴더의 index.html을 그대로 보내고, 브라우저는 받은 HTML을 화면에 그려요. 31에서 nginx가 하던 일과 같아요. 127.0.0.1은 내 컴퓨터를 가리키는 주소이고, 3000은 31의 80, 8080 같은 포트 번호예요. Live Preview는 저장 전에도 화면을 바꿔 줄 때가 있지만, 파일에 남는 건 저장한 내용뿐이에요.")
+o.append(note(1180, AY_ + 66, 640, "포트 번호는 Docker와 데이터베이스 3강의 80, 8080과 같은 뜻이에요.", SUB, 28, fade(7)))
+W("big", o, "오늘 쓰는 도구가 어디에 있는지 한 그림으로 봐요. VS Code에서 index.html을 고치고 저장하면 내 컴퓨터의 profile 폴더에 파일이 남아요. Live Preview 확장은 이 폴더를 맡은 작은 웹 서버를 켜요. 브라우저가 주소로 파일을 달라고 하면 서버가 폴더의 index.html을 읽어 보내고, 브라우저는 받은 HTML을 화면에 그려요. Docker와 데이터베이스 3강에서 nginx가 하던 일과 같아요. 다른 점은 하나예요. Live Preview는 코드를 고치면 화면이 따라 바뀌게 하는 script 한 줄을 더해서 보내요. 내 파일은 바뀌지 않아요. 3파트의 소스 보기에서 이 줄을 봐요. 127.0.0.1은 내 컴퓨터를 가리키는 주소이고, 3000은 Docker와 데이터베이스 3강의 80, 8080 같은 포트 번호예요. Live Preview는 저장 전에도 화면을 바꿔 줄 때가 있지만, 파일에 남는 건 저장한 내용뿐이에요.")
 
 o = [sec("hello")] + head(EB1, "가장 작은 HTML: 한 줄만 적어도 제목이 나와요", K1)
 o.append(vsc(96, 260, 820, ["<h1>안녕하세요</h1>"], "hello.html", "html", 44, h=220))
@@ -811,7 +811,7 @@ o = [sec("folder")] + head(EB2, "profile 폴더를 만들고 VS Code에서 폴�
 for k, (x, t_) in enumerate([(96, "터미널에서 폴더 만들기"), (720, "VS Code: File > Open Folder"), (1340, "새 파일 index.html")]):
     o.append(f'<div{rise(k) if k else ""} style="position:absolute;left:{x}px;top:230px;display:flex;flex-direction:row;align-items:center;gap:16px">' + num(k + 1, K2, 36) + p(f"font-size:30px;font-weight:700;color:{INK};white-space:nowrap", e(t_)) + '</div>')
 o.append(term(96, 320, 600, [("$", "mkdir ~/profile"), ("$", "ls ~"), ("o", "Desktop  Documents  profile ...")], 28, tid="t-mk"))
-o.append(note(96, 560, 580, "ls 출력은 컴퓨터마다 달라요. 01에서 배운 mkdir, ls예요.", SUB, 24))
+o.append(note(96, 560, 580, "ls 출력은 컴퓨터마다 달라요. 터미널과 Git 1강에서 배운 mkdir, ls예요.", SUB, 24))
 MENU = ["New Text File", "New File...", "New Window", "-", "Open File...", "Open Folder...", "Open Recent", "-", "Save", "Save As..."]
 mo = [f'<div{rise(1)} id="menu" style="position:absolute;left:720px;top:320px;width:540px;background:{VBAR};border-radius:12px;padding:12px 0;box-shadow:0 10px 30px rgba(20,24,32,0.22);display:flex;flex-direction:column">']
 for m_ in MENU:
@@ -826,7 +826,7 @@ o.append(cursor(2, target="m-open"))
 o.append(explorer(1340, 320, 484, [("index.html", 0, False, "#FFFFFF", rise(3))], "PROFILE", rise(2), h=300))
 o.append(note(1340, 650, 484, "EXPLORER의 새 파일 아이콘을 누르고 이름을 적어요.", SUB, 24, rise(3)))
 o.append(caption("파일 하나가 아니라 폴더를 열어요. Live Preview와 launch.json이 이 폴더를 기준으로 움직여요.", 900, 4))
-W("folder", o, "수업 과제를 담을 profile 폴더부터 만들어요. 01에서 배운 mkdir로 홈 폴더 아래에 profile을 만들어요. 그다음 VS Code의 File 메뉴에서 Open Folder를 골라 profile 폴더를 통째로 열어요. 파일 하나만 열면 안 돼요. Live Preview 서버는 연 폴더를 맡고, 뒤에서 볼 launch.json도 연 폴더 안의 .vscode 폴더에서 읽혀요. 폴더가 열리면 EXPLORER에 PROFILE이라는 이름이 보여요. 새 파일 아이콘을 눌러 index.html을 만들어요. Mac 메뉴도 같은 자리에 Open Folder가 있어요." + DRAW, ("p2", "도구 준비"))
+W("folder", o, "수업 과제를 담을 profile 폴더부터 만들어요. 터미널과 Git 1강에서 배운 mkdir로 홈 폴더 아래에 profile을 만들어요. 그다음 VS Code의 File 메뉴에서 Open Folder를 골라 profile 폴더를 통째로 열어요. 파일 하나만 열면 안 돼요. Live Preview 서버는 연 폴더를 맡고, 뒤에서 볼 launch.json도 연 폴더 안의 .vscode 폴더에서 읽혀요. 폴더가 열리면 EXPLORER에 PROFILE이라는 이름이 보여요. 새 파일 아이콘을 눌러 index.html을 만들어요. Mac 메뉴도 같은 자리에 Open Folder가 있어요." + DRAW, ("p2", "도구 준비"))
 
 o = [sec("ext")] + head(EB2, "확장 두 개를 설치해요: Live Preview와 Prettier", K2)
 o.append(cmdrow(96, 210, "확장 화면 열기", "Ctrl+Shift+X", "Cmd+Shift+X"))
@@ -859,8 +859,9 @@ o.append(cursor(1, target="btn-prev"))
 o.append(chrome(1040, 220, 784, "Preview", "127.0.0.1:3000/index.html", "profile.png", 150, attrs=rise(2), tid="w-prev", url_color=SRV, body_h=VTH + 32 + 12 * 36 - CHROME_TOP))
 o.append(tag(1040 + 480, 220 + 52 + 30, "Live Preview 서버 주소", SRV, 2, 24))
 o.append(note(96, 220 + VTH + 32 + 12 * 36 + 40, 900, "EXPLORER에서 index.html을 오른쪽 클릭하고 Show Preview를 골라도 돼요.", SUB, 26, fade(3)))
+o.append(note(96, 220 + VTH + 32 + 12 * 36 + 88, 900, "index.html이 아직 비어 있으면 흰 화면이 맞아요. 3파트에서 채워요.", SUB, 26, fade(3)))
 o.append(caption("고친 내용이 오른쪽 창에 바로 보여요. 주소는 127.0.0.1:3000이에요.", 930, 4))
-W("preview", o, "index.html을 연 채로 편집기 오른쪽 위의 Show Preview 버튼을 누르면 VS Code 안에 작은 브라우저 창이 열려요. EXPLORER에서 파일을 오른쪽 클릭하고 Show Preview를 골라도 같아요. 이때 Live Preview가 3000번 포트로 서버를 켜요. 창 위 주소가 127.0.0.1:3000/index.html인 걸 확인해요. 코드를 고치면 이 창이 따라 바뀌어서 브라우저를 오가지 않고 결과를 볼 수 있어요. 다만 창이 VS Code 안이라 좁고, 개발자 도구를 쓰기 불편해요. 그래서 뒤에서 진짜 Chrome으로 여는 방법을 더 배워요." + DRAW + SHOT)
+W("preview", o, "index.html을 연 채로 편집기 오른쪽 위의 Show Preview 버튼을 누르면 VS Code 안에 작은 브라우저 창이 열려요. EXPLORER에서 파일을 오른쪽 클릭하고 Show Preview를 골라도 같아요. 이때 Live Preview가 3000번 포트로 서버를 켜요. 창 위 주소가 127.0.0.1:3000/index.html로 시작하는지 봐요. 뒤에 ?vscode-livepreview=true가 붙어도 괜찮아요. 그림은 내용을 채운 뒤의 모습이에요. 지금 index.html이 비어 있으면 흰 화면이 나오고, 3파트에서 채우면 이렇게 보여요. 코드를 고치면 이 창이 따라 바뀌어서 브라우저를 오가지 않고 결과를 볼 수 있어요. 다만 창이 VS Code 안이라 좁고, 개발자 도구를 쓰기 불편해요. 그래서 뒤에서 진짜 Chrome으로 여는 방법을 더 배워요." + DRAW + SHOT)
 
 o = [sec("prettier-set")] + head(EB2, "Prettier는 저장할 때 정리하도록 설정 두 개를 바꿔요", K2)
 o.append(cmdrow(96, 210, "설정 열기", "Ctrl+,", "Cmd+,"))
@@ -963,7 +964,7 @@ RH_ = ["지금 연 파일", "${relativeFile}", "F5로 열리는 주소"]
 RW_ = [360, 360, 900]
 RROWS = [("index.html", "index.html", "http://127.0.0.1:3000/index.html"), ("about.html", "about.html", "http://127.0.0.1:3000/about.html")]
 o += plain_rows(96, 540, 1728, RROWS, RW_, 1, 80, RH_, 30, mono_cols=(0, 1, 2))
-o.append(label(96, 760, "about.html은 56에서 만들 두 번째 페이지예요.", GRAY, 24, fade(2)))
+o.append(label(96, 760, "about.html은 3강에서 만들 두 번째 페이지예요.", GRAY, 24, fade(2)))
 o.append(tag(96 + tw('"webRoot": "', 40) + 48 + tw("${workspaceFolder}", 40) + 40, 410, "VS Code로 연 폴더 (~/profile)", "#1F8A4C", 3, 28))
 o.append(caption("그래서 index.html을 연 채로 F5를 누르면 index.html이 열려요.", 930, 4))
 W("relfile", o, "달러와 중괄호로 감싼 이름은 VS Code가 F5를 누르는 순간 실제 값으로 바꿔 넣는 자리예요. relativeFile은 지금 편집기에서 연 파일이 연 폴더 기준으로 어디 있는지예요. index.html을 연 채로 F5를 누르면 주소 끝이 index.html이 되고, about.html을 열고 누르면 about.html이 돼요. 그래서 파일이 늘어나도 launch.json을 고칠 필요가 없어요. workspaceFolder는 VS Code로 연 폴더, 곧 profile 폴더예요. 폴더를 안 열면 이 값을 정할 수 없어서 5파트의 오류가 나요.")
@@ -977,8 +978,9 @@ for k, (h_, d) in enumerate(STEPS5):
 o.append(keys(3, 640, 230 + 2 * 160 + 40, "F5"))
 o.append(chrome(940, 230, 884, "김하늘의 프로필", "127.0.0.1:3000/index.html", "profile.png", 150, attrs=SLIDE(4, 300, 200), tid="w-f5", url_color=SRV, body_h=420))
 o.append(note(940, 230 + CHROME_TOP + 420 + 26, 884, "메뉴로는 Run > Start Debugging이에요. 끝낼 땐 Chrome 창을 닫아요.", SUB, 26, fade(4)))
+o.append(note(940, 230 + CHROME_TOP + 420 + 70, 884, "index.html이 아직 비어 있으면 흰 화면이 나와요. 3파트에서 채워요.", SUB, 26, fade(4)))
 o.append(caption("서버를 먼저 켜고 F5예요. 순서가 바뀌면 5파트의 연결 오류가 나요.", 930, 5))
-W("f5", o, "실제로 열어 봐요. 먼저 Live Preview의 Show Preview를 눌러 서버를 켜요. 그다음 열고 싶은 index.html 탭을 앞에 두고 F5를 눌러요. Mac 키보드에서 F5가 다른 기능으로 잡혀 있으면 fn과 F5를 같이 눌러요. 메뉴로는 Run의 Start Debugging과 같아요. 잠시 뒤 Chrome 새 창이 열리고 주소가 127.0.0.1:3000/index.html이에요. 탭에 페이지 제목이 보여요. 다 보면 Chrome 창을 닫아요. 서버를 켜기 전에 F5를 누르면 연결 오류가 나는데, 5파트에서 봐요." + SHOT)
+W("f5", o, "실제로 열어 봐요. 먼저 Live Preview의 Show Preview를 눌러 서버를 켜요. 그다음 열고 싶은 index.html 탭을 앞에 두고 F5를 눌러요. Mac 키보드에서 F5가 다른 기능으로 잡혀 있으면 fn과 F5를 같이 눌러요. 메뉴로는 Run의 Start Debugging과 같아요. 잠시 뒤 Chrome 새 창이 열리고 주소가 127.0.0.1:3000/index.html이에요. 탭에 페이지 제목이 보여요. index.html이 아직 비어 있으면 흰 화면이 나오고 탭에는 주소가 보여요. 3파트에서 채우고 다시 열면 그림처럼 나와요. 다 보면 Chrome 창을 닫아요. 서버를 켜기 전에 F5를 누르면 연결 오류가 나는데, 5파트에서 봐요." + SHOT)
 
 # ---------- part 3 ----------
 o = [sec("tag")] + head(EB3, "여는 태그, 내용, 닫는 태그를 합쳐 요소라고 불러요", K3)
@@ -996,7 +998,7 @@ TAGS3 = [("h1", "가장 큰 제목 (heading)"), ("p", "문단 (paragraph)"), ("t
 o.append(f'<div{STAGGER(5, 120)} style="position:absolute;left:96px;top:760px;width:1728px;display:flex;flex-direction:row;gap:60px;justify-content:center">'
          + "".join(f'<div style="display:flex;flex-direction:row;align-items:center;gap:14px">' + word(f"<{t}>", TAGC, K1BG, 30, True) + p(f"font-size:28px;color:{SUB};white-space:nowrap", e(d)) + '</div>' for t, d in TAGS3) + '</div>')
 o.append(caption("태그 이름은 꺾쇠 &lt; &gt; 안에 적고, 닫는 태그에는 / 를 붙여요.", 930, 6))
-W("tag", o, "h1 줄 하나를 뜯어 봐요. 꺾쇠 안에 h1을 적은 앞부분이 여는 태그예요. 여기서부터 제목이 시작된다는 표시예요. 가운데 김하늘이 내용이고, 꺾쇠 안에 슬래시와 h1을 적은 뒷부분이 닫는 태그예요. 제목이 여기서 끝난다는 표시예요. 여는 태그부터 닫는 태그까지 한 덩어리를 요소라고 불러요. 그래서 h1 요소, p 요소라고 말해요. 오늘은 제목 h1, 문단 p, 탭 제목 title을 써요. 다른 글자 태그는 55에서 더 배워요.", ("p3", "HTML 뼈대"))
+W("tag", o, "h1 줄 하나를 뜯어 봐요. 꺾쇠 안에 h1을 적은 앞부분이 여는 태그예요. 여기서부터 제목이 시작된다는 표시예요. 가운데 김하늘이 내용이고, 꺾쇠 안에 슬래시와 h1을 적은 뒷부분이 닫는 태그예요. 제목이 여기서 끝난다는 표시예요. 여는 태그부터 닫는 태그까지 한 덩어리를 요소라고 불러요. 그래서 h1 요소, p 요소라고 말해요. 오늘은 제목 h1, 문단 p, 탭 제목 title을 써요. 다른 글자 태그는 다음 강의에서 더 배워요.", ("p3", "HTML 뼈대"))
 
 o = [sec("attr")] + head(EB3, "여는 태그 안에 속성을 적고, 내용 없는 요소는 닫는 태그가 없어요", K3)
 AFS = 54
@@ -1025,7 +1027,7 @@ o.append(tag(vx(EX, '    <meta name="viewport" content="width=device-width, init
 o.append(vtint(4, EX, EYY, 5, "    <title>", "Document", ATTC, EFS))
 o.append(tag(vx(EX, "    <title>Document</title>", EFS) + 30, vy(EYY, 5, EFS), "페이지 제목으로 바꿔요", ATTC, 4, 26))
 o.append(caption("저장하면 Prettier가 정리해서 이 모양이 돼요. 세 군데만 고치면 우리 뼈대예요.", 900, 5))
-W("emmet", o, "뼈대를 처음부터 손으로 다 칠 필요는 없어요. 빈 index.html에 느낌표 하나를 치고 Tab을 누르면 VS Code에 들어 있는 Emmet 기능이 뼈대를 채워 줘요. 오른쪽은 채운 뒤 저장해서 Prettier가 정리한 모양이에요. 그대로 쓰지 말고 세 군데를 고쳐요. lang의 en은 영어라서 한국어 ko로 바꿔요. viewport가 적힌 meta 줄은 휴대폰 화면에 맞추는 설정인데, 이 과정에서는 다루지 않아서 지워요. title의 Document는 내 페이지 제목으로 바꿔요. Emmet이 채운 직후에는 들여쓰기가 네 칸인데, 저장하면 Prettier가 두 칸으로 바꿔요." + PRET + DRAW)
+W("emmet", o, "뼈대를 처음부터 손으로 다 칠 필요는 없어요. 빈 index.html에 느낌표 하나를 치고 Tab을 누르면 VS Code에 들어 있는 Emmet 기능이 뼈대를 채워 줘요. 오른쪽은 채운 뒤 저장해서 Prettier가 정리한 모양이에요. 그대로 쓰지 말고 세 군데를 고쳐요. lang의 en은 영어라서 한국어 ko로 바꿔요. viewport가 적힌 meta 줄은 휴대폰 화면에 맞추는 설정이에요. 11강에서 다시 넣으니 지금은 지워요. title의 Document는 내 페이지 제목으로 바꿔요. Emmet이 채운 직후에는 들여쓰기가 네 칸인데, 저장하면 Prettier가 두 칸으로 바꿔요." + PRET + DRAW)
 
 o = [sec("skeleton")] + head(EB3, "뼈대는 상자 안의 상자예요: html 안에 head와 body", K3)
 SKX, SKY, SKF = 96, 200, 26
@@ -1045,8 +1047,8 @@ o.append(f'<div{rise(4)} style="position:absolute;left:{BXL + 30}px;top:560px;wi
          + p(f"position:absolute;left:22px;top:12px;font-family:{MONO};font-size:28px;font-weight:700;color:{GR}", "body")
          + p(f"position:absolute;left:22px;top:66px;font-size:24px;color:{SUB}", "화면에 나오는 내용")
          + f'<div style="position:absolute;left:22px;top:116px;display:flex;flex-direction:column;gap:12px">' + word("<!-- 주석 -->", GRAY, "#FFFFFF", 24, True) + word("h1", INK, "#FFFFFF", 24, True) + word("p", INK, "#FFFFFF", 24, True) + '</div></div>')
-o.append(caption("28의 들여쓰기처럼 상자 안에 상자가 들어 있어요. 닫는 태그가 상자의 끝이에요.", 930, 5))
-W("skeleton", o, "Emmet으로 만들고 고친 뼈대를 한 줄씩 봐요. 첫 줄 doctype은 이 파일이 HTML이라고 알려 주는 선언이에요. 늘 맨 위에 한 번 적어요. 그 아래 html 요소가 페이지 전체를 감싸는 가장 큰 상자예요. html 상자 안에는 head와 body 두 상자가 들어 있어요. head에는 글자 방식과 탭 제목 같은 페이지 정보를 넣고, body에는 화면에 나올 내용을 넣어요. 28에서 들여쓰기를 상자 안의 상자로 읽었던 것과 같아요. 파이썬은 들여쓰기가 상자를 정했지만, HTML은 여는 태그와 닫는 태그가 상자를 정해요.")
+o.append(caption("파이썬 프로그래밍 17강의 들여쓰기처럼 상자 안에 상자가 들어 있어요. 닫는 태그가 상자의 끝이에요.", 930, 5))
+W("skeleton", o, "Emmet으로 만들고 고친 뼈대를 한 줄씩 봐요. 첫 줄 doctype은 이 파일이 HTML이라고 알려 주는 선언이에요. 늘 맨 위에 한 번 적어요. 그 아래 html 요소가 페이지 전체를 감싸는 가장 큰 상자예요. html 상자 안에는 head와 body 두 상자가 들어 있어요. head에는 글자 방식과 탭 제목 같은 페이지 정보를 넣고, body에는 화면에 나올 내용을 넣어요. 파이썬 프로그래밍 17강에서 들여쓰기를 상자 안의 상자로 읽었던 것과 같아요. 파이썬은 들여쓰기가 상자를 정했지만, HTML은 여는 태그와 닫는 태그가 상자를 정해요.")
 
 o = [sec("headbody")] + head(EB3, "head의 title은 탭 이름이 되고, body는 화면에 나와요", K3)
 HBX, HBY, HBF = 96, 210, 26
@@ -1087,7 +1089,7 @@ o.append(chrome(1020, 240, 804, "김하늘의 프로필", "127.0.0.1:3000/index.
 o.append(label(1020, 240 + CHROME_TOP + 150 * 3 * 804 / SHOT_W + 24, "↑ 자기소개라는 글자가 없어요", COMC, 28, fade(2)))
 o.append(cmdrow(1020, 720, "줄 주석 넣고 빼기", "Ctrl+/", "Cmd+/", attrs=fade(3)))
 o.append(caption("무엇을 적은 부분인지 남겨 두면 나중에 찾기 쉬워요.", 930, 4))
-W("comment", o, "느낌표와 줄표 두 개로 열고 줄표 두 개로 닫은 부분이 주석이에요. 브라우저는 주석을 읽고 지나가서 화면에 아무것도 보이지 않아요. 오른쪽 화면에 자기소개라는 글자가 없어요. 파이썬의 샵 주석처럼 코드를 읽을 사람을 위한 메모예요. VS Code에서 줄에 커서를 두고 Windows Ctrl+슬래시, Mac Cmd+슬래시를 누르면 주석이 생기고, 한 번 더 누르면 풀려요. 다만 6파트에서 볼 소스 보기로는 누구나 주석을 읽을 수 있어서 비밀번호 같은 건 적지 않아요." + SHOT)
+W("comment", o, "느낌표와 줄표 두 개로 열고 줄표 두 개로 닫은 부분이 주석이에요. 브라우저는 주석을 읽고 지나가서 화면에 아무것도 보이지 않아요. 오른쪽 화면에 자기소개라는 글자가 없어요. 파이썬의 샵 주석처럼 코드를 읽을 사람을 위한 메모예요. VS Code에서 줄에 커서를 두고 Windows Ctrl+슬래시, Mac Cmd+슬래시를 누르면 주석이 생기고, 한 번 더 누르면 풀려요. 다만 3장 뒤에 볼 소스 보기로는 누구나 주석을 읽을 수 있어서 비밀번호 같은 건 적지 않아요." + SHOT)
 
 o = [sec("indent")] + head(EB3, "들여쓰기는 사람을 위한 거예요. 브라우저는 같게 그려요", K3)
 IFS = 18
@@ -1099,8 +1101,8 @@ BYI = 224 + VTH + 32 + 12 * 27 + 22
 o.append(chrome(96, BYI, 840, "김하늘의 프로필", "127.0.0.1:3000/flat.html", "flat.png", 115, attrs=rise(2)))
 o.append(chrome(984, BYI, 840, "김하늘의 프로필", "127.0.0.1:3000/index.html", "profile.png", 115, attrs=rise(2)))
 o.append(p(f"position:absolute;left:910px;top:{BYI + 170}px;width:100px;text-align:center;font-size:60px;font-weight:900;color:{GR}", "=", fade(3)))
-o.append(caption("브라우저는 줄바꿈과 앞 칸을 무시해요. 들여 쓰는 건 상자를 눈으로 찾기 위해서예요.", 968, 4))
-W("indent", o, "왼쪽은 들여쓰기를 하나도 안 한 파일, 오른쪽은 Prettier가 두 칸씩 들여 쓴 파일이에요. 두 파일을 브라우저로 열면 화면이 똑같아요. 브라우저는 태그만 보고 상자를 나누고, 줄 앞의 빈칸은 무시해요. 28의 파이썬과 다른 점이에요. 파이썬에서는 들여쓰기가 틀리면 IndentationError가 났지만, HTML은 오류 없이 그대로 그려요. 그래도 들여 쓰면 어느 태그가 어느 상자 안에 있는지 눈으로 바로 보여요. 그래서 저장할 때마다 Prettier가 맞춰 주게 설정했어요. 아래 두 화면은 실제로 찍은 결과예요." + SHOT)
+o.append(caption("줄 앞의 칸은 무시하고 글 안의 줄바꿈은 한 칸이 돼요. 들여 쓰면 상자가 눈에 보여요.", 968, 4))
+W("indent", o, "왼쪽은 들여쓰기를 하나도 안 한 파일, 오른쪽은 Prettier가 두 칸씩 들여 쓴 파일이에요. 두 파일을 브라우저로 열면 화면이 똑같아요. 브라우저는 태그만 보고 상자를 나누고, 줄 앞의 빈칸은 무시해요. 다만 글 안에서 Enter를 치면 그 자리가 한 칸 띄어져 보여요. 2강에서 자세히 봐요. 파이썬과 다른 점이에요. 파이썬에서는 들여쓰기가 틀리면 IndentationError가 났지만, HTML은 오류 없이 그대로 그려요. 그래도 들여 쓰면 어느 태그가 어느 상자 안에 있는지 눈으로 바로 보여요. 그래서 저장할 때마다 Prettier가 맞춰 주게 설정했어요. 아래 두 화면은 실제로 찍은 결과예요." + SHOT)
 
 # DevTools (drawn, light theme like Chrome's default)
 o = [sec("devtools")] + head(EB3, "F12 개발자 도구는 브라우저가 이해한 상자를 보여 줘요", K3)
@@ -1148,42 +1150,42 @@ o.append(cmdrow(96, 200, "페이지 소스 보기", "Ctrl+U", "Cmd+Option+U"))
 o.append(chrome(96, 290, 1060, "view-source:127.0.0.1:3000/index.html", "view-source:127.0.0.1:3000/index.html", "source.png", 250, tid="w-src"))
 CMPX = 1220
 o.append(f'<div{rise(1)} style="position:absolute;left:{CMPX}px;top:300px;width:604px;display:flex;flex-direction:column;gap:14px">'
-         + p(f"font-size:32px;font-weight:700;color:{INK}", "소스 보기 (Ctrl+U)") + p(f"font-size:28px;line-height:1.45;color:{SUB};word-break:keep-all", "서버가 보낸 파일 글자 그대로예요. doctype도 소문자 그대로, 줄 번호가 붙어요.") + '</div>')
+         + p(f"font-size:32px;font-weight:700;color:{INK}", "소스 보기 (Ctrl+U)") + p(f"font-size:28px;line-height:1.45;color:{SUB};word-break:keep-all", "서버가 보낸 글자 그대로예요. 3번 줄의 script는 Live Preview가 새로고침을 하려고 더한 줄이에요. 내 파일에는 없어요.") + '</div>')
 o.append(f'<div{rise(2)} style="position:absolute;left:{CMPX}px;top:560px;width:604px;display:flex;flex-direction:column;gap:14px">'
          + p(f"font-size:32px;font-weight:700;color:{INK}", "개발자 도구 (F12)") + p(f"font-size:28px;line-height:1.45;color:{SUB};word-break:keep-all", "브라우저가 이해한 상자예요. 고친 모양이 다를 수 있어요.") + '</div>')
 o.append(caption("둘이 다르면 브라우저가 내 코드를 다르게 이해한 거예요. 5파트에서 써먹어요.", 930, 3))
-W("source", o, "페이지에서 오른쪽 클릭하고 페이지 소스 보기를 고르거나 Windows Ctrl+U, Mac Cmd+Option+U를 누르면 서버가 보낸 HTML 파일이 글자 그대로 보여요. 줄 번호가 붙고, Prettier가 바꾼 소문자 doctype도 그대로예요. 개발자 도구는 브라우저가 이 파일을 읽고 이해한 결과라서, 실수가 있으면 두 화면이 달라져요. 5파트에서 닫는 태그를 빠뜨렸을 때 이 차이로 원인을 찾아요. 남의 페이지도 소스를 볼 수 있으니 공부할 때 써 봐요. 소스 화면은 실제 Chromium으로 찍었어요.")
+W("source", o, "페이지에서 오른쪽 클릭하고 페이지 소스 보기를 고르거나 Windows Ctrl+U, Mac Cmd+Option+U를 누르면 서버가 보낸 HTML이 글자 그대로 보여요. 줄 번호가 붙고, Prettier가 바꾼 소문자 doctype도 그대로예요. 3번 줄의 head 뒤에 적은 적 없는 script가 붙어 있어요. 코드를 고치면 화면이 저절로 바뀌게 하려고 Live Preview가 보낼 때만 더하는 줄이에요. 내 파일에는 없으니 고칠 것도 없어요. 개발자 도구는 브라우저가 이 파일을 읽고 이해한 결과라서, 실수가 있으면 두 화면이 달라져요. 5파트에서 닫는 태그를 빠뜨렸을 때 이 차이로 원인을 찾아요. 남의 페이지도 소스를 볼 수 있으니 공부할 때 써 봐요. 소스 화면은 Live Preview와 같은 줄을 더해 보내는 연습용 서버를 열어 실제 Chromium으로 찍었어요.")
 
 # ---------- part 4 ----------
-o = [sec("cmp-indent")] + head(EB4, "28의 파이썬은 들여쓰기가 상자를 정하고, HTML은 태그가 정해요", K4)
-o.append(label(96, 210, "28 파이썬", INK, 30))
+o = [sec("cmp-indent")] + head(EB4, "파이썬은 들여쓰기가 상자를 정하고, HTML은 태그가 정해요", K4)
+o.append(label(96, 210, "파이썬 프로그래밍 17강", INK, 30))
 o.append(vsc(96, 260, 840, ["for x in [1, 2]:", "print(x)"], "main.py", "py", 30))
 o.append(mono(96, 470, ['  File "main.py", line 2', "    print(x)", "    ^^^^^", "IndentationError: expected an indented block", "after 'for' statement on line 1"], 22, 1.45, RED, w=840))
-o.append(label(984, 210, "54 HTML", INK, 30, rise(1)))
+o.append(label(984, 210, "오늘 배운 HTML", INK, 30, rise(1)))
 o.append(vsc(984, 260, 840, ["<body>", "<h1>김하늘</h1>", "</body>"], "index.html", "html", 30, attrs=rise(1)))
 o.append(chrome(984, 500, 840, "127.0.0.1:3000/index.html", "127.0.0.1:3000/index.html", "bodyflat.png", 60, attrs=rise(1)))
 o += plain_rows(96, 740, 1728, [("상자를 정하는 것", "들여쓰기 (4칸)", "여는 태그와 닫는 태그"), ("들여쓰기가 틀리면", "IndentationError", "오류 없이 그려요")], [440, 600, 600], 2, 76, None, 30)
 o.append(caption("HTML도 두 칸씩 들여 쓰는 건 사람이 상자를 빨리 찾게 하려고예요.", 960, 4))
-W("cmp-indent", o, "28에서 들여쓰기를 상자 안의 상자로 읽었어요. 파이썬은 들여쓰기 자체가 문법이라서, for 아래 줄을 들여 쓰지 않으면 IndentationError가 나요. HTML은 여는 태그와 닫는 태그가 상자를 정해요. 그래서 body 안의 h1을 들여 쓰지 않아도 오류 없이 제목이 나와요. 둘 다 들여 쓰는 건 같지만, 파이썬은 컴퓨터가 읽는 규칙이고 HTML은 사람이 읽기 위한 약속이에요. 파이썬 오류와 HTML 화면은 실제로 실행하고 찍은 결과예요.", ("p4", "앞에서 배운 것과 비교"))
+W("cmp-indent", o, "파이썬 프로그래밍 17강에서 들여쓰기를 상자 안의 상자로 읽었어요. 파이썬은 들여쓰기 자체가 문법이라서, for 아래 줄을 들여 쓰지 않으면 IndentationError가 나요. HTML은 여는 태그와 닫는 태그가 상자를 정해요. 그래서 body 안의 h1을 들여 쓰지 않아도 오류 없이 제목이 나와요. 둘 다 들여 쓰는 건 같지만, 파이썬은 컴퓨터가 읽는 규칙이고 HTML은 사람이 읽기 위한 약속이에요. 파이썬 오류와 HTML 화면은 실제로 실행하고 찍은 결과예요.", ("p4", "앞에서 배운 것과 비교"))
 
-o = [sec("cmp-json")] + head(EB4, "launch.json은 15의 딕셔너리, 13의 리스트와 모양이 같아요", K4)
-o.append(label(96, 210, "launch.json (JSON)", INK, 30))
-o.append(vsc(96, 260, 840, ['{', '  "type": "chrome",', '  "request": "launch",', '  "configurations": [ {...} ]', '}'], "launch.json", "json", 28))
-o.append(label(984, 210, "15 파이썬 딕셔너리", INK, 30, rise(1)))
-o.append(vsc(984, 260, 840, ['config = {', '    "type": "chrome",', '    "request": "launch",', '    "configurations": [{...}]', '}'], "main.py", "py", 28, attrs=rise(1)))
-o += plain_rows(96, 600, 1728, [("{ }", "키와 값 짝 (15 딕셔너리)", "같아요"), ("[ ]", "여러 개를 차례로 (13 리스트)", "같아요"), ("키 따옴표", "늘 큰따옴표", "작은따옴표도 돼요"), ("참과 거짓", "true, false", "True, False")],
+o = [sec("cmp-json")] + head(EB4, "launch.json은 파이썬의 딕셔너리, 리스트와 모양이 같아요", K4)
+o.append(label(96, 210, "launch.json (JSON, 칸 세 개는 줄였어요)", INK, 30))
+o.append(vsc(96, 260, 840, ['{', '  "version": "0.2.0",', '  "configurations": [', '    { "type": "chrome", "request": "launch" }', '  ]', '}'], "launch.json", "json", 24))
+o.append(label(984, 210, "파이썬 프로그래밍 4강 딕셔너리", INK, 30, rise(1)))
+o.append(vsc(984, 260, 840, ['config = {', '    "version": "0.2.0",', '    "configurations": [', '        {"type": "chrome", "request": "launch"}', '    ]', '}'], "main.py", "py", 24, attrs=rise(1)))
+o += plain_rows(96, 600, 1728, [("{ }", "키와 값 짝 (파이썬 프로그래밍 4강)", "같아요"), ("[ ]", "여러 개를 차례로 (파이썬 프로그래밍 2강)", "같아요"), ("키 따옴표", "늘 큰따옴표", "작은따옴표도 돼요"), ("참과 거짓", "true, false", "True, False")],
                 [300, 700, 600], 2, 70, ["", "JSON", "파이썬"], 30, mono_cols=())
 o.append(caption("JSON은 설정과 데이터를 글자로 주고받는 형식이에요.", 960, 6))
-W("cmp-json", o, "launch.json의 json은 JSON이라는 글자 형식이에요. 중괄호 안에 키와 값을 짝지어 적는 모양이 15의 딕셔너리와 같고, 대괄호 안에 여러 개를 차례로 넣는 모양이 13의 리스트와 같아요. configurations는 15에서 본 딕셔너리 리스트예요. 다른 점도 있어요. JSON은 키와 글자 값을 늘 큰따옴표로 감싸고, 참과 거짓을 소문자 true, false로 적어요. 쉼표 하나만 빠져도 VS Code가 빨간 밑줄로 알려 줘요. settings.json도 같은 형식이에요.")
+W("cmp-json", o, "launch.json의 json은 JSON이라는 글자 형식이에요. 중괄호 안에 키와 값을 짝지어 적는 모양이 파이썬 프로그래밍 4강의 딕셔너리와 같고, 대괄호 안에 여러 개를 차례로 넣는 모양이 파이썬 프로그래밍 2강의 리스트와 같아요. configurations의 값은 파이썬 프로그래밍 4강에서 본 딕셔너리 리스트예요. type과 request는 그 안쪽 딕셔너리의 키예요. 2파트에서 본 name, url, webRoot도 같은 자리에 있는데 그림에서는 줄였어요. 다른 점도 있어요. JSON은 키와 글자 값을 늘 큰따옴표로 감싸고, 참과 거짓을 소문자 true, false로 적어요. 쉼표 하나만 빠져도 VS Code가 빨간 밑줄로 알려 줘요. settings.json도 같은 형식이에요.")
 
-o = [sec("cmp-server")] + head(EB4, "Live Preview는 31의 nginx처럼 폴더의 파일을 그대로 보내요", K4)
-SV = [("하는 일", "폴더의 파일을 그대로 보내요", "폴더의 파일을 그대로 보내요"), ("켜는 법", "docker compose up -d", "Show Preview 버튼"),
+o = [sec("cmp-server")] + head(EB4, "Live Preview도 nginx처럼 폴더의 파일을 보내는 웹 서버예요", K4)
+SV = [("하는 일", "폴더의 파일을 그대로 보내요", "새로고침용 한 줄을 더해 보내요"), ("켜는 법", "docker compose up -d", "Show Preview 버튼"),
       ("주소", "localhost:8080", "127.0.0.1:3000"), ("맡은 폴더", "~/cafe/site", "~/profile (연 폴더)"), ("쓰는 곳", "실제 서비스", "만들면서 확인할 때")]
-o += plain_rows(96, 230, 1728, SV, [300, 680, 680], 1, 100, ["", "31 nginx", "54 Live Preview"], 32, mono_cols=())
+o += plain_rows(96, 230, 1728, SV, [300, 680, 680], 1, 100, ["", "nginx", "Live Preview (오늘)"], 32, mono_cols=())
 o.append(box(6, 90, 230 + 58 + 4, 1740, 92, GR, 5, 12))
 o.append(note(96, 830, 1728, "localhost와 127.0.0.1은 둘 다 내 컴퓨터를 가리켜요.", SUB, 28, fade(6)))
 o.append(caption("둘 다 웹 서버라서 브라우저 입장에서는 하는 일이 같아요.", 930, 7))
-W("cmp-server", o, "31에서 nginx를 카운터에 비유했어요. 있는 파일을 그대로 건네주는 웹 서버였어요. Live Preview도 같은 웹 서버예요. 다른 점은 켜는 법과 쓰는 곳이에요. nginx는 Docker로 켜서 실제 서비스에 쓰고, Live Preview는 VS Code 버튼으로 켜서 만들면서 확인할 때 써요. 주소도 localhost 8080과 127.0.0.1 3000으로 달라 보이지만, localhost와 127.0.0.1은 둘 다 내 컴퓨터를 뜻해요. 그래서 오늘 만든 페이지를 31의 site 폴더에 넣으면 nginx로도 똑같이 보여요.")
+W("cmp-server", o, "Docker와 데이터베이스 3강에서 nginx를 카운터에 비유했어요. 있는 파일을 그대로 건네주는 웹 서버였어요. Live Preview도 같은 웹 서버예요. 다른 점은 켜는 법과 쓰는 곳이에요. 그리고 Live Preview는 HTML을 보낼 때 새로고침용 script 한 줄을 더해요. nginx는 Docker로 켜서 실제 서비스에 쓰고, Live Preview는 VS Code 버튼으로 켜서 만들면서 확인할 때 써요. 주소도 localhost 8080과 127.0.0.1 3000으로 달라 보이지만, localhost와 127.0.0.1은 둘 다 내 컴퓨터를 뜻해요. 그래서 오늘 만든 페이지를 Docker와 데이터베이스 3강의 site 폴더에 넣으면 nginx로도 똑같이 보여요.")
 
 # ---------- part 5 ----------
 o = [sec("e-charset")] + head(EB5, "charset 줄이 빠지면 한글이 깨질 수 있어요", K5)
@@ -1196,13 +1198,13 @@ bimg = f'<img src="data:image/png;base64,{shot_uri("nocharset.png", 150)}" style
 gimg = f'<img src="data:image/png;base64,{shot_uri("profile.png", 150)}" style="position:absolute;left:0;top:0;width:{BW}px">'
 o.append(chrome(884, 210, BW, "ê¹€í•˜ëŠ˜ì˜ í”„ë¡œí•„", "127.0.0.1:3000/index.html", inner="", body_h=150 * 3 * BW / SHOT_W, tid="w-cs"))
 o.append(compare("cmp-cs", 884 + 2, 210 + 2 + CHROME_TOP, BW - 4, int(150 * 3 * BW / SHOT_W) - 2, bimg, gimg, 55))
-o.append(note(884, 210 + CHROME_TOP + 150 * 3 * BW / SHOT_W + 24, BW, "가운데 막대를 끌어 보세요. 왼쪽은 깨진 화면, 오른쪽은 charset을 넣은 화면이에요.", SUB, 24))
+o.append(note(884, 210 + CHROME_TOP + 150 * 3 * BW / SHOT_W + 24, BW, "가운데 막대를 끌어 보세요. 왼쪽은 깨진 화면, 오른쪽은 charset을 넣은 화면이에요. Live Preview는 글자 방식을 따로 알려 줘서 안 깨져요. 알려 주지 않는 서버로 찍은 화면이에요.", SUB, 24))
 o.append(shake(1, "w-cs"))
 o.append(fix(96, 790, "(빠짐)", '<meta charset="UTF-8" />', 2, 32))
 o.append(caption("오류 메시지 없이 글자만 깨져요. head 맨 위에 charset부터 확인해요.", 930, 3))
-W("e-charset", o, "head에서 meta charset 줄을 빠뜨린 파일이에요. 글자 방식을 알려 주지 않는 서버로 열었더니 탭 이름과 본문이 모두 이상한 글자로 나왔어요. 3파트에서 본 것처럼 브라우저가 UTF-8 숫자를 서유럽 글자 방식으로 읽은 거예요. 오류 메시지는 없어요. 서버나 브라우저에 따라 charset 없이도 멀쩡히 보일 때가 있어요. 파일을 더블클릭해서 열었을 땐 Chrome이 UTF-8로 짐작해서 멀쩡했어요. 그래도 다른 컴퓨터에서는 깨질 수 있으니 늘 head 맨 위에 적어요. 이 화면은 charset을 알려 주지 않는 연습용 서버로 실제 Chromium에서 찍었어요. 가운데 막대를 끌면 고친 화면과 비교할 수 있어요.", ("p5", "오류와 함정"))
+W("e-charset", o, "head에서 meta charset 줄을 빠뜨린 파일이에요. 글자 방식을 알려 주지 않는 서버로 열었더니 탭 이름과 본문이 모두 이상한 글자로 나왔어요. 3파트에서 본 것처럼 브라우저가 UTF-8 숫자를 서유럽 글자 방식으로 읽은 거예요. 오류 메시지는 없어요. 서버나 브라우저에 따라 charset 없이도 멀쩡히 보일 때가 있어요. Live Preview도 파일을 보낼 때 UTF-8이라고 따로 알려 줘서, 이 줄을 지우고 열어도 안 깨져요. 파일을 더블클릭해서 열었을 땐 Chrome이 UTF-8로 짐작해서 멀쩡했어요. 그래도 다른 컴퓨터에서는 깨질 수 있으니 늘 head 맨 위에 적어요. 이 화면은 charset을 알려 주지 않는 연습용 서버로 실제 Chromium에서 찍었어요. 가운데 막대를 끌면 고친 화면과 비교할 수 있어요.", ("p5", "오류와 함정"))
 
-o = [sec("e-unclosed")] + head(EB5, "닫는 태그를 빠뜨리면 오류 없이 모양이 이상해져요", K5)
+o = [sec("e-unclosed")] + head(EB5, "닫는 태그를 빠뜨리면 브라우저는 오류 없이 이상하게 그려요", K5)
 EUX, EUY, EUF = 96, 210, 22
 o.append(vsc(EUX, EUY, 820, UNCL, "index.html", "html", EUF))
 o.append(f'<div style="position:absolute;left:{vx(EUX, "    <h1>김하늘", EUF) + 4:.0f}px;top:{vy(EUY, 8, EUF) - EUF * 0.75:.0f}px;width:{tw("</h1>", EUF) + 8:.0f}px;height:{EUF * 1.5:.0f}px;border:3px dashed {RED};border-radius:6px"></div>')
@@ -1214,8 +1216,10 @@ o.append(f'<div{rise(2)} style="position:absolute;left:984px;top:{210 + CHROME_T
          + p(f"padding:0 20px 6px;font-size:20px;font-weight:700;color:#1A73E8", "개발자 도구 Elements")
          + "".join(p(f"padding-left:{20 + d * 34}px;font-family:{MONO};font-size:20px;line-height:36px;white-space:pre;background:{'#FCE8E6' if t_.startswith('<p>') else 'transparent'}", dt_html(t_)) for t_, d in DTU) + '</div>')
 o.append(fix(96, 700, "<h1>김하늘", "<h1>김하늘</h1>", 3, 30, 860))
-o.append(caption("이상하면 F12로 상자를 열어 봐요. p가 h1 상자 안에 들어가 있어요.", 950, 4))
-W("e-unclosed", o, "h1의 닫는 태그를 빠뜨렸어요. 파이썬과 달리 오류 메시지가 없어요. 대신 아래 문단까지 크고 굵은 제목 글씨로 나와요. 개발자 도구로 열어 보면 이유가 보여요. 브라우저는 h1이 어디서 끝나는지 몰라서 아래 p까지 h1 상자 안에 넣었어요. 아래 개발자 도구 줄은 실제 Chromium이 만든 구조를 옮긴 거예요. 3파트에서 본 것처럼 소스 보기와 개발자 도구가 다르면 이런 실수를 의심해요. 닫는 태그를 넣으면 바로 고쳐져요. Prettier도 닫는 태그를 대신 넣어 주지는 않아요." + SHOT)
+o.append(label(96, 790, "저장해도 줄이 정리되지 않아요. 오른쪽 아래 Prettier를 누르면", RED, 26, fade(4)))
+o.append(mono(96, 836, ['SyntaxError: Unexpected closing tag "body".'], 26, 1.45, RED, w=860, attrs=fade(4)))
+o.append(caption("이상하면 F12로 상자를 열어 봐요. p가 h1 상자 안에 들어가 있어요.", 950, 5))
+W("e-unclosed", o, "h1의 닫는 태그를 빠뜨렸어요. 파이썬과 달리 브라우저는 오류 메시지를 띄우지 않아요. 대신 아래 문단까지 크고 굵은 제목 글씨로 나와요. 개발자 도구로 열어 보면 이유가 보여요. 브라우저는 h1이 어디서 끝나는지 몰라서 아래 p까지 h1 상자 안에 넣었어요. 아래 개발자 도구 줄은 실제 Chromium이 만든 구조를 옮긴 거예요. 3파트에서 본 것처럼 소스 보기와 개발자 도구가 다르면 이런 실수를 의심해요. 닫는 태그를 넣으면 바로 고쳐져요. 저장할 때도 단서가 있어요. Prettier는 닫는 태그를 대신 넣어 주지 않고 정리를 멈춰요. 저장했는데 줄이 그대로면 VS Code 오른쪽 아래의 Prettier를 눌러요. 출력 창에 Unexpected closing tag body, 예상하지 못한 닫는 body라고 적혀 있어요. 고장 난 곳은 메시지에 적힌 줄보다 위쪽이에요. 여기서는 두 줄 위의 h1이에요. 메시지는 Prettier 3.10.1을 실제로 실행한 결과예요." + SHOT)
 
 o = [sec("e-unsaved")] + head(EB5, "탭에 ●가 보이면 아직 파일에 저장되지 않았어요", K5)
 UNS = PROFILE[:10] + ["    <p>취미는 사진 찍기예요.</p>"] + PROFILE[10:]
@@ -1241,7 +1245,7 @@ o.append(p(f"position:absolute;left:1160px;top:240px;width:664px;font-size:32px;
 for k, t_ in enumerate(["Live Preview의 Show Preview 누르기", "Chrome 창을 닫고 다시 F5"]):
     o.append(f'<div{rise(3)} style="position:absolute;left:1160px;top:{380 + k * 90}px;display:flex;flex-direction:row;align-items:center;gap:18px">' + num(k + 1, GR, 34) + p(f"font-size:30px;font-weight:700;color:{INK};white-space:nowrap", e(t_)) + '</div>')
 o.append(note(1160, 580, 664, "VS Code를 껐다 켜면 서버도 꺼져요. 다시 켜고 F5를 눌러요.", SUB, 26, fade(3)))
-o.append(caption("31에서 컨테이너가 꺼졌을 때 브라우저가 열리지 않던 것과 같아요.", 930, 4))
+o.append(caption("Docker와 데이터베이스 3강에서 컨테이너가 꺼졌을 때 브라우저가 열리지 않던 것과 같아요.", 930, 4))
 W("e-refused", o, "Live Preview 서버를 켜기 전에 F5를 누르면 Chrome 새 창에 이 사이트에 연결할 수 없음이 떠요. 127.0.0.1에서 연결을 거부했다는 말은 내 컴퓨터의 3000번에서 기다리는 서버가 없다는 뜻이에요. launch.json은 Chrome을 열어 줄 뿐 서버를 켜 주지 않아요. Show Preview를 눌러 서버를 켜고, 열린 Chrome 창을 닫은 뒤 다시 F5를 눌러요. VS Code를 다시 켜면 서버도 꺼져 있으니 다시 켜야 해요. 이 화면은 Chrome의 오류 화면을 보고 그린 그림이에요. 화면 자동 캡처에서는 이 오류 화면이 빈 화면으로 찍혀서 그렸어요.")
 
 o = [sec("e-folder")] + head(EB5, "폴더를 안 열었으면 F5가 launch.json을 못 찾아요", K5)
@@ -1268,8 +1272,9 @@ o.append(cursor(2, target="btn-cf"))
 o.append(note(1000, 520, 824, "HTML을 정리할 수 있는 확장이 여럿이라 무엇을 쓸지 묻는 알림이에요.", SUB, 26, fade(1)))
 o.append(fix(1000, 620, "(없음)", "Prettier - Code formatter", 3, 26, 824))
 o.append(note(1000, 720, 824, "Format On Save도 켜져 있는지 같이 봐요 (2파트 설정 두 개).", SUB, 26, fade(3)))
+o.append(note(1000, 780, 824, "알림이 없으면 30쪽처럼 닫는 태그가 빠졌는지부터 봐요.", SUB, 26, fade(3)))
 o.append(caption("Configure...를 누르고 Prettier - Code formatter를 고르면 돼요.", 930, 4))
-W("e-formatter", o, "저장했는데 들여쓰기가 그대로이고 오른쪽 아래에 이런 알림이 뜨면, HTML을 정리할 수 있는 확장이 여러 개라서 VS Code가 무엇을 쓸지 묻는 거예요. Configure 버튼을 누르고 Prettier - Code formatter를 골라요. 2파트의 Default Formatter 설정과 같은 일을 해요. 알림 없이 정리만 안 되면 Format On Save가 꺼져 있는지 봐요. 알림 문구는 VS Code가 띄우는 문장을 옮겼어요." + DRAW)
+W("e-formatter", o, "저장했는데 들여쓰기가 그대로이고 오른쪽 아래에 이런 알림이 뜨면, HTML을 정리할 수 있는 확장이 여러 개라서 VS Code가 무엇을 쓸지 묻는 거예요. Configure 버튼을 누르고 Prettier - Code formatter를 골라요. 2파트의 Default Formatter 설정과 같은 일을 해요. 알림 없이 정리만 안 되면 30쪽처럼 닫는 태그가 빠졌는지부터 봐요. 오른쪽 아래 Prettier를 눌렀을 때 SyntaxError가 있으면 코드가 고장 난 거예요. 오류가 없으면 Format On Save가 꺼져 있는지 봐요. 알림 문구는 VS Code가 띄우는 문장을 옮겼어요." + DRAW)
 
 # ---------- part 6 ----------
 o = [sec("x-profile")] + head(EB6, "과제: 프로필 페이지의 첫 화면을 만들어요", K6)
@@ -1278,8 +1283,8 @@ for k, t_ in enumerate(XS):
     o.append(f'<div{rise(1)}{DELAY(k * 80)} style="position:absolute;left:96px;top:{220 + k * 96}px;width:760px;height:84px;display:flex;flex-direction:row;align-items:center;gap:22px;border-bottom:2px solid {LINE}">' + num(k + 1, K6, 34) + p(f"font-size:29px;font-weight:700;color:{INK};white-space:nowrap", e(t_)) + '</div>')
 o.append(chrome(920, 220, 904, "김하늘의 프로필", "127.0.0.1:3000/index.html", "profile.png", 150, attrs=rise(2), tid="w-xp", body_h=300, url_color=SRV))
 o.append(vsc(920, 220 + CHROME_TOP + 300 + 24, 904, PROFILE[7:10], "index.html", "html", 22, start=8, attrs=rise(3)))
-o.append(caption("이름과 소개는 내 것으로 바꿔요. 55부터 이 페이지에 내용을 더해요.", 930, 4))
-W("x-profile", o, "오늘 과제는 HTML 태그만 써서 간단한 프로필 페이지를 만드는 거예요. 첫 화면까지의 순서를 모았어요. profile 폴더를 만들어 열고, 수업에서 받은 launch.json을 .vscode 폴더에 넣어요. index.html에 느낌표와 Tab으로 뼈대를 채우고 lang, title을 고치고 viewport 줄을 지워요. body에 주석, 이름 h1, 소개 p를 적어요. 저장하고 Show Preview로 서버를 켠 뒤 F5로 Chrome에서 확인해요. 이름과 소개는 내 것으로 바꿔요. 55에서 글자 태그, 56에서 링크와 사진을 더해 이 페이지를 키워 나가요." + SHOT, ("p6", "실제 상황"))
+o.append(caption("이름과 소개는 내 것으로 바꿔요. 다음 강의부터 이 페이지에 내용을 더해요.", 930, 4))
+W("x-profile", o, "오늘 과제는 HTML 태그만 써서 간단한 프로필 페이지를 만드는 거예요. 첫 화면까지의 순서를 모았어요. profile 폴더를 만들어 열고, 수업에서 받은 launch.json을 .vscode 폴더에 넣어요. index.html에 느낌표와 Tab으로 뼈대를 채우고 lang, title을 고치고 viewport 줄을 지워요. body에 주석, 이름 h1, 소개 p를 적어요. 저장하고 Show Preview로 서버를 켠 뒤 F5로 Chrome에서 확인해요. 이름과 소개는 내 것으로 바꿔요. 2강에서 글자 태그, 3강에서 링크와 사진을 더해 이 페이지를 키워 나가요." + SHOT, ("p6", "실제 상황"))
 
 o = [sec("x-cafe")] + head(EB6, "새 폴더 cafe-site에 카페 하루 소개 페이지를 만들어요", K6)
 o.append(vsc(96, 210, 960, CAFE, "index.html", "html", 24, tid="ed-cafe"))
@@ -1289,7 +1294,7 @@ o.append(tag(1110 + 340, ey(210, 1, 26), "profile에서 복사", K6, 1, 26))
 o.append(chrome(1110, 490, 714, "카페 하루", "127.0.0.1:3000/index.html", "cafe.png", 160, attrs=rise(3), url_color=SRV, tid="w-cafe"))
 o.append(box(3, 1110 + 14, 490 + 6, 440, 50, OR, 4, 10))
 o.append(caption("폴더마다 .vscode를 복사하면 F5가 그 폴더의 파일을 열어요.", 940, 4))
-W("x-cafe", o, "같은 방법으로 두 번째 페이지를 만들어요. 31의 cafe 폴더와 헷갈리지 않게 cafe-site라는 새 폴더를 만들고 VS Code로 열어요. profile 폴더의 .vscode 폴더를 통째로 복사해 넣으면 launch.json을 다시 만들 필요가 없어요. index.html에 뼈대를 채우고 title은 카페 하루, body에는 가게 소개 h1과 문단 두 개를 적었어요. 저장하고 Show Preview, F5를 누르면 오른쪽 아래처럼 나와요. 탭 이름이 카페 하루로 바뀐 걸 확인해요. Live Preview는 지금 연 폴더를 맡으니, profile 창은 닫고 열어요." + SHOT)
+W("x-cafe", o, "같은 방법으로 두 번째 페이지를 만들어요. Docker와 데이터베이스 3강의 cafe 폴더와 헷갈리지 않게 cafe-site라는 새 폴더를 만들고 VS Code로 열어요. profile 폴더의 .vscode 폴더를 통째로 복사해 넣으면 launch.json을 다시 만들 필요가 없어요. index.html에 뼈대를 채우고 title은 카페 하루, body에는 가게 소개 h1과 문단 두 개를 적었어요. 저장하고 Show Preview, F5를 누르면 오른쪽 아래처럼 나와요. 탭 이름이 카페 하루로 바뀐 걸 확인해요. VS Code의 profile 창은 먼저 닫아요. 켜 둔 채로 열면 3000번을 profile이 쓰고 있어서 F5를 눌렀을 때 카페 대신 프로필이 나와요." + SHOT)
 
 # ---------- closing ----------
 o = [sec("trouble")] + head("정리", "막히면 저장, 서버, 폴더, charset 순서로 봐요", RED)
@@ -1298,13 +1303,13 @@ TBL = [("한글이 이상한 글자로 나와요", "head에 charset이 없어요
        ("고쳤는데 파일에 없어요", "탭에 ●, 저장 안 했어요", "Ctrl+S (Mac Cmd+S)"),
        ("ERR_CONNECTION_REFUSED", "Live Preview 서버가 꺼져 있어요", "Show Preview 뒤 F5"),
        ("F5가 Select debugger를 물어요", "폴더를 안 열었거나 .vscode 밖이에요", "File > Open Folder"),
-       ("저장해도 정리가 안 돼요", "기본 포매터나 Format On Save", "Prettier - Code formatter")]
+       ("저장해도 정리가 안 돼요", "닫는 태그가 빠졌거나 저장 설정 두 개가 달라요", "오른쪽 아래 Prettier 눌러 보기")]
 for i, (q, a_, cmd) in enumerate(TBL):
     o.append(f'<div data-build-in="rise order {i + 1}" style="position:absolute;left:96px;top:{196 + i * 116}px;width:1728px;height:116px;display:flex;flex-direction:row;align-items:center;gap:26px;border-bottom:2px solid {LINE}">'
              + '<div style="flex:1;display:flex;flex-direction:column;gap:4px">' + p(f"{'font-family:' + MONO + ';' if q.isascii() else ''}font-size:26px;font-weight:700;color:{RED};white-space:nowrap", e(q)) + p(f"font-size:26px;color:{INK}", e(a_)) + '</div>'
              + p(f"width:600px;flex:none;font-family:{MONO};font-size:26px;font-weight:700;color:{GR};white-space:pre", '✓ ' + e(cmd)) + '</div>')
-o.append(caption("HTML은 틀려도 오류를 안 내요. 화면이 이상하면 F12와 소스 보기부터 열어요.", 930))
-W("trouble", o, "막혔을 때 볼 곳을 모았어요. 한글이 깨지면 charset, 아래 글까지 제목처럼 크면 닫는 태그예요. 고친 게 파일에 없으면 탭의 동그라미를 보고 저장해요. 연결 거부는 서버가 꺼진 거라 Show Preview부터 눌러요. F5가 디버거를 물으면 폴더를 열었는지, launch.json이 .vscode 안에 있는지 봐요. 저장해도 정리가 안 되면 기본 포매터와 Format On Save 설정이에요. HTML은 틀려도 오류를 거의 내지 않으니 화면을 보고 개발자 도구로 확인하는 습관을 들여요.", ("trouble", "정리"))
+o.append(caption("브라우저는 틀린 HTML도 그냥 그려요. 화면이 이상하면 F12와 소스 보기부터 열어요.", 930))
+W("trouble", o, "막혔을 때 볼 곳을 모았어요. 한글이 깨지면 charset, 아래 글까지 제목처럼 크면 닫는 태그예요. 고친 게 파일에 없으면 탭의 동그라미를 보고 저장해요. 연결 거부는 서버가 꺼진 거라 Show Preview부터 눌러요. F5가 디버거를 물으면 폴더를 열었는지, launch.json이 .vscode 안에 있는지 봐요. 저장해도 정리가 안 되면 오른쪽 아래 Prettier를 눌러 SyntaxError가 있는지부터 봐요. 있으면 닫는 태그가 빠진 거고, 없으면 기본 포매터와 Format On Save 설정을 봐요. 브라우저는 틀린 HTML에도 오류를 거의 내지 않으니 화면을 보고 개발자 도구로 확인하는 습관을 들여요.", ("trouble", "정리"))
 
 o = [sec("recap")] + head("정리", "웹 페이지의 뼈대와 도구, 다섯 가지", K1)
 STEPS = [("도구", "Live Preview, Prettier", "서버와 저장할 때 정리", K2),
@@ -1318,8 +1323,8 @@ for i, (h_, code, d, c_) in enumerate(STEPS):
              + num(i + 1, c_, 40) + p(f"width:280px;flex:none;font-size:34px;font-weight:700;color:{INK}", e(h_))
              + p(f"flex:1;font-family:{MONO};font-size:26px;font-weight:700;line-height:1.5;color:{INK};white-space:pre", e(code))
              + p(f"width:520px;flex:none;font-size:26px;color:{SUB}", e(d)) + '</div>')
-o.append(caption("다음 챕터: h2~h6, 줄바꿈, 강조 같은 글자 태그로 프로필을 채워요 (55).", 950, 6))
-W("recap", o, "오늘 배운 것을 정리해요. Live Preview로 서버를 켜고 Prettier가 저장할 때 정리하게 설정했어요. 수업의 launch.json은 .vscode 폴더에 두면 F5로 지금 연 파일을 Chrome에서 열어 줘요. HTML은 여는 태그, 내용, 닫는 태그로 요소를 만들고, doctype, html, head, body로 뼈대를 세워요. 개발자 도구와 소스 보기로 브라우저가 내 코드를 어떻게 읽었는지 확인해요. 다음 55에서는 글자 태그로 프로필 내용을 채워요.", ("recap", "정리"))
+o.append(caption("다음 챕터: h2~h6, 줄바꿈, 강조 같은 글자 태그로 프로필을 채워요 (2강).", 950, 6))
+W("recap", o, "오늘 배운 것을 정리해요. Live Preview로 서버를 켜고 Prettier가 저장할 때 정리하게 설정했어요. 수업의 launch.json은 .vscode 폴더에 두면 F5로 지금 연 파일을 Chrome에서 열어 줘요. HTML은 여는 태그, 내용, 닫는 태그로 요소를 만들고, doctype, html, head, body로 뼈대를 세워요. 개발자 도구와 소스 보기로 브라우저가 내 코드를 어떻게 읽었는지 확인해요. 다음 2강에서는 글자 태그로 프로필 내용을 채워요.", ("recap", "정리"))
 
 o = [f'<section id="cheatsheet" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">한 장으로 보는 오늘의 뼈대와 단축키</h2>']
@@ -1351,8 +1356,8 @@ for i, (ic, c, h, a, b) in enumerate(parts_):
              f'<p style="flex:1;font-size:44px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:28px;color:{GRAY}">{page[a]}–{page[b]}쪽</p></div>')
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page["trouble"]}–{page["cheatsheet"]}쪽은 막힐 때와 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("1파트에서 HTML이 왜 필요한지와 오늘 쓰는 도구의 큰 그림을 봐요. 2파트는 Live Preview, Prettier, 수업 launch.json을 준비하고 F5로 Chrome에서 열어요. 3파트는 태그와 요소, 뼈대, 개발자 도구를 배워요. 4파트는 28, 15, 31과 비교하고, 5파트는 자주 나는 오류, 6파트는 프로필 과제와 카페 페이지예요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-30T09:00:00Z"}, "lists": "css", "title": "웹 페이지의 뼈대 (HTML 1)", "order": ORDER, "sections": SECTIONS,
+    f.write("\n".join(t) + "\n<aside>" + e("1파트에서 HTML이 왜 필요한지와 오늘 쓰는 도구의 큰 그림을 봐요. 2파트는 Live Preview, Prettier, 수업 launch.json을 준비하고 F5로 Chrome에서 열어요. 3파트는 태그와 요소, 뼈대, 개발자 도구를 배워요. 4파트는 파이썬 프로그래밍과 Docker와 데이터베이스에서 배운 것과 비교하고, 5파트는 자주 나는 오류, 6파트는 프로필 과제와 카페 페이지예요.") + "</aside>\n</section>\n")
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-30T09:00:00Z"}, "lists": "css", "title": "HTML 문서 구조", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

@@ -1,0 +1,1 @@
+psycopg.ProgrammingError: vector type not found in the database

@@ -1,12 +1,12 @@
-# 56 · HTML 3: 링크와 이미지
+# HTML과 CSS 3강 · 링크와 이미지
 
-> 54, 55에서 만든 프로필 페이지(`~/profile/index.html`)에 링크와 사진을 넣어요. `a`의 `href`로 다른 페이지, 다른 사이트, 메일, 전화, 같은 페이지의 자리로 가고, `img`로 그림을 넣어요. 끝에는 홈, 소개, 연락처 메뉴로 두 페이지를 이어서 오늘 과제인 프로필 페이지를 완성해요. 경로는 01의 `cd`, 31의 nginx 주소와 같은 규칙이에요.
+> 1·2강에서 만든 프로필 페이지(`~/profile/index.html`)에 링크와 사진을 넣어요. `a`의 `href`로 다른 페이지, 다른 사이트, 메일, 전화, 같은 페이지의 자리로 가고, `img`로 그림을 넣어요. 끝에는 홈, 소개, 연락처 메뉴로 두 페이지를 이어서 오늘 과제인 프로필 페이지를 완성해요. 경로는 터미널과 Git 1강의 `cd`, Docker와 데이터베이스 3강의 nginx 주소와 같은 규칙이에요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/56-html-links-images/html-links-images-slides.html) · [PDF 받기](https://axroadmap.com/decks/56-html-links-images/html-links-images-slides.pdf) | [55 · HTML 2: 글자 태그](../55-html-text) | [57 · HTML 4: 목록과 표](../57-html-lists-tables) |
+| [브라우저로 열기](https://axroadmap.com/decks/56-html-links-images/html-links-images-slides.html) · [PDF 받기](https://axroadmap.com/decks/56-html-links-images/html-links-images-slides.pdf) | [HTML과 CSS 2강 · 텍스트 태그](../55-html-text) | [HTML과 CSS 4강 · 목록과 표](../57-html-lists-tables) |
 
 <!-- /curriculum:top -->
 
@@ -25,12 +25,12 @@
 
 | 할 일 | 챕터 |
 | --- | :---: |
-| `cd 폴더`, `cd ..`, 지금 폴더 `./` | 01 |
-| nginx가 주소의 `/` 뒤 파일을 폴더에서 찾아 주는 것, 404 | 31 |
-| `~/profile` 폴더, VS Code Live Preview와 Prettier, HTML 뼈대 | 54 |
-| `h1` `h2` `p` `hr` 같은 글자 태그 | 55 |
+| `cd 폴더`, `cd ..`, 지금 폴더 `./` | 터미널과 Git 1강 |
+| nginx가 주소의 `/` 뒤 파일을 폴더에서 찾아 주는 것, 404 | Docker와 데이터베이스 3강 |
+| `~/profile` 폴더, VS Code Live Preview와 Prettier, HTML 뼈대 | 1강 |
+| `h1` `h2` `p` `hr` 같은 글자 태그 | 2강 |
 
-준비물은 54에서 만든 `~/profile` 폴더예요. Live Preview를 켜 두면 주소는 `http://127.0.0.1:3000/index.html`이에요. 얼굴 그림은 이 폴더의 [example/profile/images/me.png](example/profile/images/me.png)를 받아 써도 되고, 내 사진이나 그림을 이름만 `me.png`로 바꿔 넣어도 돼요. 이 그림은 실제 사람 사진이 아니라 덱을 위해 그린 얼굴이에요.
+준비물은 2강까지 만든 `~/profile` 폴더예요. 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `profile` 폴더에 덮어써요. Live Preview를 켜 두면 주소는 `http://127.0.0.1:3000/index.html`이에요. 얼굴 그림은 이 폴더의 [example/profile/images/me.png](example/profile/images/me.png)를 받아 써도 되고, 내 사진이나 그림을 이름만 `me.png`로 바꿔 넣어도 돼요. 이 그림은 실제 사람 사진이 아니라 덱을 위해 그린 얼굴이에요.
 
 ## 구성
 
@@ -40,7 +40,7 @@
 | 1 · 왜 필요한가 | 4~6 | 글자만 있는 페이지와 오늘 끝 모습, 링크를 누르면 브라우저가 서버에 파일을 달라고 하는 그림, `a` 한 줄 |
 | 2 · 링크 걸기 | 7~12 | `a`와 `href` 조각 읽기, 주소 전체와 파일 이름, `./`와 폴더 안, `../`, `target="_blank"`, `mailto:`와 `tel:` |
 | 3 · 이미지 넣기 | 13~16 | `img`와 `src`(닫는 태그 없음), `alt`, `width`와 `height`, `figure`와 `figcaption` |
-| 4 · 메뉴 만들기 | 17~20 | `id`와 `#이름`, 두 페이지에 같은 메뉴, `index.html#contact`, 01 터미널과 31 nginx와 비교 |
+| 4 · 메뉴 만들기 | 17~20 | `id`와 `#이름`, 두 페이지에 같은 메뉴, `index.html#contact`, 터미널(터미널과 Git 1강), nginx(Docker와 데이터베이스 3강)와 비교 |
 | 5 · 오류와 함정 | 21~26 | 폴더 이름이 틀린 깨진 그림(Console), File not found, 대소문자, 띄어 쓴 파일 이름 `%20`, `C:/Users/...` 경로, 빠진 `</a>` |
 | 6 · 실제 상황 | 27~30 | 과제 프로필 페이지 전체, 세 페이지 지도, 카페 하루 세 페이지 메뉴, 오시는 길의 지도와 전화 링크 |
 | 정리 | 31~33 | 막힐 때 보는 표, 언제 무엇을 쓰나, 한 장 요약 |
@@ -68,7 +68,7 @@ profile/
     first.html        "blog/first.html"
 ```
 
-`blog/first.html`에서 출발하면 한 칸 위로 올라가야 해서 `../index.html`, `../images/me.png`로 적어요. 01의 `cd ..`과 같아요.
+`blog/first.html`에서 출발하면 한 칸 위로 올라가야 해서 `../index.html`, `../images/me.png`로 적어요. 터미널과 Git 1강의 `cd ..`과 같아요.
 
 | 쓰고 싶은 곳 | 적는 값 |
 | --- | --- |
@@ -84,7 +84,7 @@ profile/
 
 ## 실습
 
-54의 `~/profile` 폴더를 VS Code로 열고 Live Preview를 켠 채로 따라 해요. 파일은 VS Code 탐색기의 새 파일, 새 폴더 버튼으로 만들어요. 저장(`Ctrl+S`, Mac은 `cmd+S`)하면 Prettier가 모양을 맞추고 Live Preview가 다시 그려요.
+1강의 `~/profile` 폴더를 VS Code로 열고 Live Preview를 켠 채로 따라 해요. 파일은 VS Code 탐색기의 새 파일, 새 폴더 버튼으로 만들어요. 저장(`Ctrl+S`, Mac은 `cmd+S`)하면 Prettier가 모양을 맞추고 Live Preview가 다시 그려요.
 
 ### 1. 소개 페이지와 첫 링크
 
@@ -100,12 +100,13 @@ profile/
   <body>
     <h1>소개</h1>
     <p>풀스택 AI/AX 엔지니어 과정에서 웹과 AI를 배우고 있어요.</p>
+    <p>요즘은 HTML로 제 페이지를 만들고 있어요.</p>
     <p><a href="index.html">홈으로 돌아가기</a></p>
   </body>
 </html>
 ```
 
-`index.html`의 body 안에 소개 페이지로 가는 줄을 더해요.
+`index.html`의 인사말 문단(`안녕하세요`로 시작하는 `p`) 아래에 소개 페이지로 가는 줄을 더해요.
 
 ```html
 <p><a href="about.html">더 자세한 소개 보기</a></p>
@@ -124,7 +125,17 @@ profile/
 </figure>
 ```
 
+같은 그림을 소개 페이지에도 작게 넣어요. `about.html`의 `h1` 아래에 적어요.
+
+```html
+<img src="images/me.png" alt="김하늘 얼굴 그림" width="120" />
+```
+
+그림 파일은 하나인데 두 페이지가 같이 써요.
+
 ### 3. 연락처 자리와 메일, GitHub 링크
+
+2강에서 `index.html`에 적은 연락처를 링크로 바꿔요. `<h2>연락처</h2>`와 바로 아래 이메일, 깃허브 문단을 지우고 그 자리에 이 세 줄을 넣어요. 새로 더하기만 하면 연락처가 두 번 나와요.
 
 ```html
 <h2 id="contact">연락처</h2>
@@ -144,7 +155,7 @@ profile/
 <hr />
 ```
 
-소개 페이지에서 연락처를 누르면 주소가 `127.0.0.1:3000/index.html#contact`로 바뀌고 연락처가 보이는 곳까지 내려가요.
+소개 페이지에서 연락처를 누르면 주소가 `127.0.0.1:3000/index.html#contact`로 바뀌고 연락처가 보이는 곳까지 내려가요. 창이 커서 페이지가 한눈에 다 보이면 화면은 움직이지 않아요. 이때는 주소 끝에 `#contact`가 붙었는지 보고, 창 높이를 줄여서 다시 눌러 봐요.
 
 ### 5. 한 칸 위로: blog/first.html
 
@@ -157,14 +168,14 @@ profile/
 <p>오늘은 링크와 이미지를 배웠어요.</p>
 ```
 
-`index.html`에서 이 글로 가는 링크는 `blog/first.html`이에요.
+`index.html`에서 이 글로 가는 링크는 `blog/first.html`이에요. 연락처 제목 위에 넣어요.
 
 ```html
 <h2>오늘 쓴 글</h2>
 <p><a href="blog/first.html">HTML로 첫 페이지를 만들었어요</a></p>
 ```
 
-완성한 파일은 이 폴더의 [example/profile](example/profile)에 있어요. 두 번째 예제인 카페 하루 세 페이지(`index.html`, `menu.html`, `location.html`)는 [example/cafe-site](example/cafe-site)에 있어요.
+완성한 파일은 이 폴더의 [example/profile](example/profile)에 있어요. 2강에서 쓴 배우고 있는 것과 좋아하는 말도 그대로 남아 있어요. 두 번째 예제인 카페 하루 세 페이지(`index.html`, `menu.html`, `location.html`)는 [example/cafe-site](example/cafe-site)에 있어요.
 
 ### 과제
 
@@ -199,8 +210,8 @@ CSS 없이 태그만으로 내 프로필 페이지를 만들어요.
 | 주소에 `%20`이 보여요 | 파일 이름에 띄어쓰기가 있어요 | 띄어쓰기 대신 `-`를 써요(`my-photo.png`) |
 | Console에 `net::ERR_UNKNOWN_URL_SCHEME` | `src`에 `C:/Users/...` 같은 내 컴퓨터 경로를 적었어요 | 그림을 `profile/images`로 복사하고 `images/me.png`로 적어요 |
 | `blog` 안 페이지에서만 깨져요 | `../`를 빠뜨렸어요 | `../index.html`, `../images/me.png`로 적어요 |
-| 아래 글이 모두 파란 밑줄 | `</a>`가 없어요 | `소개 보기</a></p>`처럼 a를 먼저 닫고 p를 닫아요 |
-| `#contact`를 눌러도 안 움직여요 | 그 페이지에 `id="contact"`가 없어요 | 다른 페이지에 있으면 `index.html#contact`로 적어요 |
+| 아래 글이 모두 파란 밑줄 | `</a>`가 없어요 | `소개 보기</a></p>`처럼 a를 먼저 닫고 p를 닫아요. 저장할 때 Prettier가 `Unexpected closing tag "p"`로 줄을 알려 줘요 |
+| `#contact`를 눌러도 안 움직여요 | 페이지가 짧아서 이미 다 보이거나, 그 페이지에 `id="contact"`가 없어요 | 주소 끝에 `#contact`가 붙었으면 창 높이를 줄여 다시 눌러요. 그래도 그대로면 `id`를 확인하고, 다른 페이지에 있으면 `index.html#contact`로 적어요 |
 | 그림이 찌그러져요 | `width`와 `height`를 둘 다 적었어요 | `width`만 적어요 |
 
 ## 강사용
@@ -243,6 +254,6 @@ node ../tools/export.js slides html-links-images-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 55 · HTML 2: 글자 태그](../55-html-text) · [커리큘럼](../README.md) · [다음: 57 · HTML 4: 목록과 표 →](../57-html-lists-tables)
+[← 이전: HTML과 CSS 2강 · 텍스트 태그](../55-html-text) · [커리큘럼](../README.md) · [다음: HTML과 CSS 4강 · 목록과 표 →](../57-html-lists-tables)
 
 <!-- /curriculum:nav -->

@@ -47,20 +47,20 @@ def word_x(term_x, text, word, fs):
 # cover
 # =====================================================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 106</p>',
-       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:84px;font-weight:900;line-height:1.3;color:#F6F5F1">useOptimistic와<br>useTransition</h1>',
+       '<p style="font-size:28px;font-weight:700;color:#7DD3F0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · Next.js 13강</p>',
+       f'<h1 id="cov-h1"{SLAM(1)} style="font-size:84px;font-weight:900;line-height:1.3;color:#F6F5F1">낙관적 업데이트<br>(useOptimistic)</h1>',
        '<p style="width:880px;font-size:36px;line-height:1.45;color:#BFC6D4;word-break:keep-all">품절 버튼을 누른 순간 바꿔 보여 주고,<br>저장은 서버 답이 오면 맞춰요</p>']
 CY = 250
 for k, (shot, when, c) in enumerate([("opt_0", "누르기 전", "#AEB9C9"), ("opt_1", "0.30초 · 누르자마자", "#6FD3DB"), ("opt_2", "2.60초 · 서버 답 뒤", "#7FA6F2")]):
     h_, hh = frame(1150, CY + k * 210, 660, shot, 1, when, c, 2 + k, fs=28)
     cov.append(h_)
-W("cover", cov, "오늘은 105까지 만든 next-cafe의 관리 화면에 품절 버튼을 달아요. 버튼은 폼이 아니라서 onClick 안에서 Server Action을 불러요. 서버가 느리면 눌러도 한참 그대로인 문제를 useTransition과 useOptimistic으로 풀어요. 오른쪽 세 줄은 끝 모양 버튼으로 라떼의 품절을 눌렀을 때 실제로 찍은 화면이에요. 누르자마자 판매 중으로 바뀌고 저장하는 중이 떴다가, 서버 답이 오면 저장하는 중만 사라져요. 이 덱은 수업 내용을 복습하도록 정리했어요. 사용한 버전은 Next.js 16.5.1, React 19.3.1, Node.js 26.14.0이에요." + SHOT + DLY)
+W("cover", cov, "오늘은 12강까지 만든 next-cafe의 관리 화면에 품절 버튼을 달아요. 버튼은 폼이 아니라서 onClick 안에서 Server Action을 불러요. 서버가 느리면 눌러도 한참 그대로인 문제를 useTransition과 useOptimistic으로 풀어요. 오른쪽 세 줄은 끝 모양 버튼으로 라떼의 품절을 눌렀을 때 실제로 찍은 화면이에요. 누르자마자 판매 중으로 바뀌고 저장하는 중이 떴다가, 서버 답이 오면 저장하는 중만 사라져요. 이 덱은 수업 내용을 복습하도록 정리했어요. 사용한 버전은 Next.js 16.5.1, React 19.3.1, Node.js 26.14.0이에요." + SHOT + DLY)
 ORDER.append("toc")
 
 # =====================================================================================================================
 # Part 1: why
 # =====================================================================================================================
-o = [sec("why")] + head(P1, "105의 관리 화면에는 품절이 글자로만 있어요")
+o = [sec("why")] + head(P1, "12강의 관리 화면에는 품절이 글자로만 있어요")
 bw = Browser(96, 210, 860, "s105", url=ADMIN, h_css=470, tid="b105")
 o.append(bw.html())
 L105 = F("105:app/admin/page.tsx")
@@ -74,7 +74,7 @@ o.append(cursor(2, rx + rw / 2, ry + rh / 2))
 o.append(ring(3, rx, ry, rw, rh, RED, 5))
 o.append(tag(rx + rw + 44, ry + rh / 2, "눌러도 아무 일이 없어요", RED, 3, 28))
 o.append(caption(bw.top + bw.h + 40, "판매 중으로 되돌리려면 menus.json 파일을 열어 직접 고쳐야 해요", 4, FILEC, 28, w=860))
-W("why", o, "105까지 만든 /admin이에요. 위에는 메뉴 추가 폼이 있고, 아래 목록에는 라떼 옆에 품절 글자만 있어요. 오른쪽 코드처럼 soldOut이 true일 때만 빨간 글자를 그리니, 판매 중인 메뉴 옆은 비어 있고 품절 글자는 눌러도 아무 일이 없어요. 라떼가 다시 들어왔을 때 판매 중으로 돌리려면 data/menus.json을 열어 soldOut을 고쳐야 해요. 오늘은 이 자리를 눌러서 바꾸는 버튼으로 만들어요." + SHOT + PORT)
+W("why", o, "12강까지 만든 /admin이에요. 위에는 메뉴 추가 폼이 있고, 아래 목록에는 라떼 옆에 품절 글자만 있어요. 오른쪽 코드처럼 soldOut이 true일 때만 빨간 글자를 그리니, 판매 중인 메뉴 옆은 비어 있고 품절 글자는 눌러도 아무 일이 없어요. 라떼가 다시 들어왔을 때 판매 중으로 돌리려면 data/menus.json을 열어 soldOut을 고쳐야 해요. 오늘은 이 자리를 눌러서 바꾸는 버튼으로 만들어요." + SHOT + PORT)
 
 # why2: the plain button waits for the server
 o = [sec("why2")] + head(P1, "버튼으로 바꿨더니, 눌러도 2.4초 동안 그대로예요")
@@ -98,7 +98,7 @@ pl = next(k for k, l in enumerate(NL) if "POST /admin" in l)
 xw = word_x(1000, NL[pl], "2.3s", 20)
 o.append(box(5, xw - 6, tl_(pl) - 17, tw("2.3s", 20) + 12, 34, SRV, 4, 8))
 o.append(tag(1000, 520 + th_ + 46, "서버가 2초 기다리고 저장한 뒤에야 답이 와요", SRV, 5, 26, lead=False))
-W("why2", o, "105의 품절 글자를 버튼으로 바꾸고 눌러 봤어요. 버튼은 서버 컴포넌트가 넘긴 soldOut 값을 그대로 그리고, 누르면 Server Action으로 menus.json을 고쳐요. 실습에서는 느린 서버를 흉내 내려고 Server Action에 2초 지연을 넣었어요. 0초에 라떼의 품절을 눌렀는데 1초가 지나도 그대로이고, " + f"{NA / 1000:.2f}초가 되어서야 판매 중으로 바뀌었어요. 터미널에는 POST /admin 200 in 2.3s가 찍혀요. 2초를 기다리고 파일을 고치고 새 목록을 그리는 데 그만큼 걸렸고, 브라우저는 그 답을 받은 뒤에야 버튼을 바꿔요. 그동안 화면에는 아무 표시가 없어요." + SHOT + TERM + DLY + PORT)
+W("why2", o, "12강의 품절 글자를 버튼으로 바꾸고 눌러 봤어요. 버튼은 서버 컴포넌트가 넘긴 soldOut 값을 그대로 그리고, 누르면 Server Action으로 menus.json을 고쳐요. 실습에서는 느린 서버를 흉내 내려고 Server Action에 2초 지연을 넣었어요. 0초에 라떼의 품절을 눌렀는데 1초가 지나도 그대로이고, " + f"{NA / 1000:.2f}초가 되어서야 판매 중으로 바뀌었어요. 터미널에는 POST /admin 200 in 2.3s가 찍혀요. 2초를 기다리고 파일을 고치고 새 목록을 그리는 데 그만큼 걸렸고, 브라우저는 그 답을 받은 뒤에야 버튼을 바꿔요. 그동안 화면에는 아무 표시가 없어요." + SHOT + TERM + DLY + PORT)
 
 # why3: a second click undoes the first
 o = [sec("why3")] + head(P1, "안 눌린 줄 알고 한 번 더 누르면, 라떼는 끝까지 품절이에요")
@@ -122,7 +122,7 @@ JL = F("data/menus.json")
 cj, cjh, cjl = code_card(X1, 640, 864, [C(JL[2].replace(' , "image": "/images/latte.jpg"}', ' … }'))], 22, rise(5), title="menus.json", lang="{ }", path="5.2초 뒤 data › menus.json")
 o.append(cj)
 o.append(tag(X1, 640 + cjh + 44, "판매 중으로 바꾸려다 처음과 같은 품절로 끝나요", FILEC, 5, 26, lead=False))
-W("why3", o, "버튼이 2초 넘게 그대로라서 안 눌린 줄 알고 0.7초에 한 번 더 눌렀어요. Next.js는 한 화면에서 Server Action을 한 번에 하나씩 보내서, 두 번째 요청은 첫 답이 온 " + f"{sec_(R2['start'])}에 출발했어요. 서버는 두 번 다 저장했으니 라떼는 판매 중이 됐다가 다시 품절이 돼서, menus.json은 처음과 같은 soldOut: true로 끝났어요. 이번 실행에서 화면은 첫 답이 와도 바뀌지 않았고, 5.2초 동안 내내 품절이었어요. 하늘이 판매 중으로 바꾸려던 라떼가 그대로 품절인 거예요. 오른쪽 막대는 Chromium이 그때 보낸 두 요청의 시작과 끝이에요." + SHOT + DLY)
+W("why3", o, "버튼이 2초 넘게 그대로라서 안 눌린 줄 알고 0.7초에 한 번 더 눌렀어요. Next.js는 한 화면에서 Server Action을 한 번에 하나씩 보내서, 두 번째 요청은 첫 답이 온 " + f"{sec_(R2['start'])}에 출발했어요. 서버는 두 번 다 저장했으니 라떼는 판매 중이 됐다가 다시 품절이 돼서, menus.json은 처음과 같은 soldOut: true로 끝났어요. 이번 실행에서 화면은 첫 답이 와도 바뀌지 않았고, 5.2초 동안 내내 품절이었어요. 점장이 판매 중으로 바꾸려던 라떼가 그대로 품절이에요. 오른쪽 막대는 Chromium이 그때 보낸 두 요청의 시작과 끝이에요." + SHOT + DLY)
 
 # big picture
 o = [sec("big")] + head(P1, "먼저 바꿔 보여 주고, 서버 답이 오면 맞춰요")
@@ -355,8 +355,8 @@ o.append(tag(1184, 520 + hh2 + 40, "답이 오면 저장하는 중만 사라져�
 o.append(run_off(3))
 o.append(e1.lsp(3, e1.find("useOptimistic(soldOut)"), bar=OPT))
 o.append(tag(1184, 820, "set은 startTransition 안에서 불러요", OPT, 4, 26, lead=False, w=620))
-o.append(why("transition 밖에서 set하면 React가 경고하고 값이 바로 돌아가요", 5))
-W("op2", o, "toggle 안을 순서대로 따라가요. startTransition에 넘긴 함수가 시작되면 먼저 setOptimisticSoldOut(!optimisticSoldOut)으로 화면에 그릴 값을 뒤집어요. 그래서 누르자마자 버튼이 판매 중으로 바뀌고, 같은 transition 때문에 저장하는 중도 함께 떠요. 그다음 await toggleSoldOut(id)로 서버를 기다려요. 답이 오면 transition이 끝나 optimistic 값은 사라지지만, 새 props도 판매 중이라 버튼은 그대로이고 저장하는 중만 사라져요. setOptimisticSoldOut은 startTransition 안에서 불러야 해요. 밖에서 부르면 React가 콘솔에 경고를 찍고 값이 곧바로 원래대로 돌아가요." + SHOT + EDIT)
+o.append(why("transition 밖에서 set하면 React가 경고해요. 값이 언제 돌아갈지 보장되지 않아요", 5))
+W("op2", o, "toggle 안을 순서대로 따라가요. startTransition에 넘긴 함수가 시작되면 먼저 setOptimisticSoldOut(!optimisticSoldOut)으로 화면에 그릴 값을 뒤집어요. 그래서 누르자마자 버튼이 판매 중으로 바뀌고, 같은 transition 때문에 저장하는 중도 함께 떠요. 그다음 await toggleSoldOut(id)로 서버를 기다려요. 답이 오면 transition이 끝나 optimistic 값은 사라지지만, 새 props도 판매 중이라 버튼은 그대로이고 저장하는 중만 사라져요. setOptimisticSoldOut은 startTransition 안에서 불러야 해요. 밖에서 부르면 React가 콘솔에 경고를 찍어요. 먼저 바꾼 값이 답이 올 때까지 남아 있다고 믿을 수도 없어요." + SHOT + EDIT)
 
 # op3: timeline compared with useTransition alone
 o = [sec("op3")] + head(P4, "0.03초에 바뀌고, 2.38초에 저장하는 중만 사라져요")

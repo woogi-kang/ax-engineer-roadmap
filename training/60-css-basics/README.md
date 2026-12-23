@@ -1,12 +1,12 @@
-# 60 · CSS 1: 글자와 색
+# HTML과 CSS 7강 · CSS 기초: 글꼴과 색상
 
-> 59까지 만든 프로필 페이지(김하늘)에 `style.css` 파일 하나를 붙여서 글자 크기, 굵기, 글꼴, 정렬, 색을 바꿔요. 태그, `.class`, `#id` 세 가지 선택자와 색을 적는 세 방법(이름, `#hex`, `rgb()`), 규칙이 겹칠 때 누가 이기는지, F12 Styles 탭 읽는 법까지 봐요. 박스 모델과 배치는 61에서 다뤄요.
+> 6강까지 만든 프로필 페이지(김하늘)에 `style.css` 파일 하나를 붙여서 글자 크기, 굵기, 글꼴, 정렬, 색을 바꿔요. 태그, `.class`, `#id` 세 가지 선택자와 색을 적는 세 방법(이름, `#hex`, `rgb()`), 규칙이 겹칠 때 누가 이기는지, F12 Styles 탭 읽는 법까지 봐요. 박스 모델과 배치는 8강에서 다뤄요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/60-css-basics/css-basics-slides.html) · [PDF 받기](https://axroadmap.com/decks/60-css-basics/css-basics-slides.pdf) | [59 · HTML 6: 의미 있는 태그로 페이지 완성하기](../59-html-semantic) | [61 · CSS 2: 박스 모델로 여백과 테두리 주기](../61-css-box-model) |
+| [브라우저로 열기](https://axroadmap.com/decks/60-css-basics/css-basics-slides.html) · [PDF 받기](https://axroadmap.com/decks/60-css-basics/css-basics-slides.pdf) | [HTML과 CSS 6강 · 시맨틱 태그로 페이지 구성하기](../59-html-semantic) | [HTML과 CSS 8강 · 박스 모델: 여백과 테두리](../61-css-box-model) |
 
 <!-- /curriculum:top -->
 
@@ -15,15 +15,16 @@
 - `<link rel="stylesheet" href="style.css" />`로 CSS 파일을 붙일 수 있어요.
 - `선택자 { 속성: 값; }` 모양을 읽고 쓸 수 있어요.
 - 태그, `.class`, `#id` 선택자를 언제 쓰는지 구별해요.
-- `color`, `font-size`, `font-weight`, `font-family`, `text-align`, `line-height`, `background-color`를 써요.
-- 색을 이름, `#hex`, `rgb()`로 적고 서로 바꿔 읽어요.
+- `color`, `font-size`, `font-weight`, `font-family`, `text-align`, `line-height`, `text-decoration`, `background-color`를 써요.
+- 색을 이름, `#hex`, `rgb()`로 적고, F12에서 표기를 바꿔 같은 색인지 확인해요.
 - 규칙이 겹칠 때 `id`, `class`, 태그, 나중에 적은 규칙 순서로 이긴다는 것과 상속을 그림으로 알아요.
 - F12 Styles 탭에서 어떤 규칙이 적용됐는지 읽어요.
 
 ## 시작하기 전에
 
-- 54의 `~/profile` 폴더, Live Preview, Prettier(저장할 때 정리)를 그대로 써요.
-- 시작 파일은 59의 `index.html`이에요. 59까지 따라 한 내 파일을 그대로 써요.
+- 1강의 `~/profile` 폴더, Live Preview, Prettier(저장할 때 정리)를 그대로 써요.
+- 시작 파일은 6강의 `index.html`이에요. 6강까지 따라 한 내 파일을 그대로 써요.
+- 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `~/profile` 폴더에 덮어써요. 슬라이드 화면에는 메뉴가 세 개인데, 내 페이지에는 6강에서 더한 "메시지 보내기"까지 네 개예요. 규칙은 똑같이 써요.
 - 새로 설치할 것은 없어요.
 
 ## 구성
@@ -57,23 +58,28 @@
 
 ## 실습
 
-과제: 59까지 만든 `~/profile`에 `style.css`를 더해서 프로필을 꾸며요.
+과제: 6강까지 만든 `~/profile`에 `style.css`를 더해서 프로필을 꾸며요.
 
 1. `~/profile`에 `style.css` 파일을 만들어요.
 2. `index.html`의 `<head>` 안에 `<link rel="stylesheet" href="style.css" />`를 적어요.
 3. `h1 { color: #2459c9; font-size: 44px; }`를 적고 저장해요. 저장하면 Prettier가 줄을 나눠 줘요.
-4. 인사말 `<p>`에 `class="hello"`를 붙이고 `.hello { font-size: 22px; font-weight: 700; }`를 적어요.
-5. `body`에 `font-family`, `color`, `line-height`를 적어요.
-6. `header`에 `background-color`, `footer`에 `text-align: center`를 적어요.
-7. F12를 눌러 Elements 탭의 Styles에서 `h1`에 어떤 규칙이 붙었는지 읽어요.
+4. `index.html`의 인사말 `<p>`에 `class="hello"`를 붙이고 `.hello { font-size: 22px; font-weight: 700; color: #4a5262; }`를 적어요.
+5. `body`에 글꼴, 글자 색, 줄 간격을 적어요. `font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;`, `color: #1d2330;`, `line-height: 1.7;`이에요.
+6. `header { background-color: #e5ecfa; }`와 `footer { text-align: center; color: #6a7180; }`를 적어요.
+7. 메뉴 링크는 `nav a { color: #2459c9; text-decoration: none; }`, 칸 제목은 `h2 { font-size: 30px; }`, 연락처 제목은 `#contact { color: #b26a00; }`로 꾸며요.
+8. F12를 눌러 Elements 탭의 Styles에서 `h1`에 어떤 규칙이 붙었는지 읽어요.
 
-완성한 모양은 [examples/profile/style.css](examples/profile/style.css)예요.
+완성한 모양은 [examples/profile/style.css](examples/profile/style.css)예요. 서로 겹치는 규칙이 없어서 적은 순서가 달라도 화면은 같아요.
 
 ```css
 body {
   font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
   color: #1d2330;
   line-height: 1.7;
+}
+
+header {
+  background-color: #e5ecfa;
 }
 
 h1 {
@@ -84,10 +90,25 @@ h1 {
 .hello {
   font-size: 22px;
   font-weight: 700;
+  color: #4a5262;
+}
+
+nav a {
+  color: #2459c9;
+  text-decoration: none;
+}
+
+h2 {
+  font-size: 30px;
 }
 
 #contact {
   color: #b26a00;
+}
+
+footer {
+  text-align: center;
+  color: #6a7180;
 }
 ```
 
@@ -98,15 +119,18 @@ h1 {
 | 명령 | 하는 일 |
 | --- | --- |
 | `<link rel="stylesheet" href="style.css" />` | HTML에 CSS 파일을 붙여요 |
-| `h1 { }` | 태그 전부를 골라요 |
+| `h1 { }` | 그 태그 전부를 골라요 |
 | `.hello { }` | `class="hello"`를 붙인 곳을 골라요 |
 | `#contact { }` | `id="contact"` 하나를 골라요 |
+| `h1, h2 { }` | `h1`과 `h2`를 함께 골라요 |
+| `nav a { }` | `nav` 안에 있는 `a`만 골라요 |
 | `color: #2459c9;` | 글자 색을 바꿔요 |
 | `font-size: 44px;` | 글자 크기를 바꿔요 |
 | `font-weight: 700;` | 글자 굵기를 바꿔요 |
 | `font-family: sans-serif;` | 글꼴을 정해요 |
 | `text-align: center;` | 글을 가운데로 놓아요 |
 | `line-height: 1.7;` | 줄 간격을 정해요 |
+| `text-decoration: none;` | 링크의 밑줄을 없애요 |
 | `background-color: #e5ecfa;` | 바탕색을 바꿔요 |
 | `rgb(36, 89, 201)` | 빨강, 초록, 파랑 0~255로 색을 적어요 |
 
@@ -114,7 +138,7 @@ h1 {
 
 | 증상 | 원인 | 해결 |
 | --- | --- | --- |
-| 아무것도 안 바뀌어요 | `href` 파일 이름이 틀렸어요. F12 Console에 404가 떠요 | `href="style.css"`와 파일 이름을 맞춰요 |
+| 아무것도 안 바뀌어요 | `href` 파일 이름이 틀렸어요. F12 Console에 404가 떠요 | `href="style.css"`와 파일 이름을 맞춰요. 404가 없으면 `link` 줄이 있는지, `rel="stylesheet"`를 빼먹지 않았는지 봐요 |
 | 규칙 하나만 안 먹어요 | 앞 줄 끝에 `;`가 빠졌어요 | 줄마다 `;`를 적어요. 저장할 때 Prettier가 `Missed semicolon`을 알려 줘요 |
 | `.hello` 규칙이 안 먹어요 | `.`를 빼고 `hello`라고 적었어요 | 클래스는 `.hello`, 태그에는 `class="hello"` |
 | 색 철자를 틀렸는데 오류가 없어요 | CSS는 모르는 속성을 조용히 건너뛰어요 | Styles 탭에서 취소선이 그어진 줄을 찾아요 |
@@ -126,8 +150,9 @@ h1 {
 <summary>파일 구조와 다시 만드는 법</summary>
 
 ```
+start/          6강이 끝난 모양(index.html, 메뉴에 이어진 페이지들, 그림)
 examples/
-  profile/      59의 프로필에 style.css를 더한 완성 모양
+  profile/      6강의 프로필에 style.css를 더한 완성 모양
   cafe-site/    카페 하루 첫 페이지와 style.css
 slides/
   deck.json     슬라이드 순서와 파트 구분
@@ -160,6 +185,6 @@ node ../tools/export.js slides css-basics-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 59 · HTML 6: 의미 있는 태그로 페이지 완성하기](../59-html-semantic) · [커리큘럼](../README.md) · [다음: 61 · CSS 2: 박스 모델로 여백과 테두리 주기 →](../61-css-box-model)
+[← 이전: HTML과 CSS 6강 · 시맨틱 태그로 페이지 구성하기](../59-html-semantic) · [커리큘럼](../README.md) · [다음: HTML과 CSS 8강 · 박스 모델: 여백과 테두리 →](../61-css-box-model)
 
 <!-- /curriculum:nav -->

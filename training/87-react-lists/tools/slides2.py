@@ -32,8 +32,8 @@ for j, (k, n) in enumerate(BEF):
     o.append(arrow(LX + 530, TY + j * 120 + 42, RX_ - 12, TY + ai * 120 + 42, KEYC, 2, 4, 16, dash=True))
 o.append(tag(RX_ + 540, TY + 42, "처음 보는 key → 새 카드", MAPC, 3, 24))
 o.append(tag(LX, TY + 3 * 120 + 120, "같은 key면 같은 카드로 보고, 그 카드를 그대로 옮겨요", KEYC, 2, 30, lead=False))
-o.append(note(LX, TY + 3 * 120 + 180, 1500, "카드 안에 사람이 적어 둔 글자 같은 화면 상태도 key를 따라 함께 옮겨 가요. 32의 기본 키처럼 줄을 알아보는 번호예요.", SUB, 26, rise(4)))
-W("keywhy", o, "key가 하는 일을 그림으로 봐요. 목록이 바뀌면 React는 바뀌기 전 카드와 바뀐 뒤 카드를 맞춰 봐요. 이때 key를 봐요. 맨 앞에 콜드브루를 넣었어요. key 1, 2, 3은 전에도 있던 key라서 같은 카드로 보고 자리만 옮겨요. key 5는 처음 보니 새 카드를 만들어요. 카드 안의 입력칸에 적어 둔 글자 같은 화면 상태도 key를 따라 함께 옮겨 가요. 32에서 배운 기본 키처럼, key는 줄 하나를 알아보는 번호예요.", ("p3", "key 제대로 쓰기"))
+o.append(note(LX, TY + 3 * 120 + 180, 1500, "카드 안에 사람이 적어 둔 글자 같은 화면 상태도 key를 따라 함께 옮겨 가요. Docker와 데이터베이스 4강의 기본 키처럼 줄을 알아보는 번호예요.", SUB, 26, rise(4)))
+W("keywhy", o, "key가 하는 일을 그림으로 봐요. 목록이 바뀌면 React는 바뀌기 전 카드와 바뀐 뒤 카드를 맞춰 봐요. 이때 key를 봐요. 맨 앞에 콜드브루를 넣었어요. key 1, 2, 3은 전에도 있던 key라서 같은 카드로 보고 자리만 옮겨요. key 5는 처음 보니 새 카드를 만들어요. 카드 안의 입력칸에 적어 둔 글자 같은 화면 상태도 key를 따라 함께 옮겨 가요. Docker와 데이터베이스 4강에서 배운 기본 키처럼, key는 줄 하나를 알아보는 번호예요.", ("p3", "key 제대로 쓰기"))
 
 
 def three_shots(sid_after, key_code, title, good):
@@ -107,21 +107,21 @@ o.append(hover(ef.left + 300, ef.top + ef.h - 6, 1000, msg, code, 3, 20))
 o.append(tag(1440, 300, "녹차 줄에", RED, 3, 28, lead=False))
 o.append(tag(1440, 344, "soldOut이 없어요", RED, 3, 28, lead=False))
 o.append(fixline(96, 890, 1300, '  { id: 4, name: "녹차", price: 4800, soldOut: false },', 4, fs=24))
-W("field", o, "가게에서 라떼 우유가 떨어졌대요. 메뉴마다 품절인지 적을 칸이 필요해요. type Menu에 soldOut: boolean을 더하고, 메뉴마다 soldOut을 적어요. 라떼만 true예요. 그런데 녹차 줄에 soldOut을 깜빡했어요. VS Code가 그 줄에 빨간 밑줄을 긋고, 마우스를 올리면 soldOut이 빠졌다고 알려 줘요. Menu[]라고 타입을 적어 둔 덕분이에요. 83에서 본 것처럼 TypeScript가 약속한 칸을 하나씩 확인해 줘요. soldOut: false를 넣으면 밑줄이 사라져요." + TSC + PRET, ("p4", "골라서 그려요"))
+W("field", o, "가게에서 라떼 우유가 떨어졌대요. 메뉴마다 품절인지 적을 칸이 필요해요. type Menu에 soldOut: boolean을 더하고, 메뉴마다 soldOut을 적어요. 라떼만 true예요. 그런데 녹차 줄에 soldOut을 깜빡했어요. VS Code가 그 줄에 빨간 밑줄을 긋고, 마우스를 올리면 soldOut이 빠졌다고 알려 줘요. Menu[]라고 타입을 적어 둔 덕분이에요. 4강에서 본 것처럼 TypeScript가 약속한 칸을 하나씩 확인해 줘요. soldOut: false를 넣으면 밑줄이 사라져요." + TSC + PRET, ("p4", "골라서 그려요"))
 
 o = [sec("filter")] + head(P4, "filter로 품절 메뉴를 먼저 거르고 map으로 그려요")
 efl = ed("filter", "components/MenuList.tsx", top=196, w=1180, fs=26)
 o.append(efl.html())
 i_f = efl.find(".filter")
 o.append(efl.tint(1, i_f, 1, COND, 0.28))
-o.append(tag(efl.end(i_f) + 30, efl.cy(i_f), "soldOut이 아닌 것만 남겨요 (70)", COND, 1, 24))
+o.append(tag(efl.end(i_f) + 30, efl.cy(i_f), "soldOut이 아닌 것만 남겨요 (자바스크립트 5강)", COND, 1, 24))
 o.append(efl.tint(2, i_f + 1, 3, MAPC, 0.2))
 o.append(tag(efl.end(i_f + 1) + 30, efl.cy(i_f + 1), "남은 것만 카드로", MAPC, 2, 24))
 bfl = Browser(1330, 196, 494, "filter")
 o.append(bfl.html())
 o.append(tag(1330, 196 + bfl.h + 40, "라떼 카드가 빠졌어요", COND, 3, 28, lead=False))
-o.append(note(96, efl.top + efl.h + 40, 1180, "!m.soldOut은 \"품절이 아니면\"이에요 (67의 !). menu.ts의 라떼 줄은 그대로 남아 있어요.", SUB, 26, rise(3)))
-W("filter", o, "품절 메뉴는 아예 안 보이게 해 볼게요. 70에서 filter와 map을 이어 쓴 것처럼, menus.filter로 먼저 거르고 그 결과에 map을 불러요. 느낌표는 67에서 배운 not이에요. m.soldOut이 false인 메뉴만 남아요. 화면에 라떼 카드가 사라지고 세 장이 나와요. 데이터의 라떼 줄은 지우지 않았어요. 내일 우유가 들어오면 soldOut만 false로 바꾸면 다시 나타나요. 이렇게 점으로 이어 쓰면 Prettier가 줄을 나눠 정리해 줘요." + SHOT + PRET)
+o.append(note(96, efl.top + efl.h + 40, 1180, "!m.soldOut은 \"품절이 아니면\"이에요 (자바스크립트 2강의 !). menu.ts의 라떼 줄은 그대로 남아 있어요.", SUB, 26, rise(3)))
+W("filter", o, "품절 메뉴는 아예 안 보이게 해 볼게요. 자바스크립트 5강에서 filter와 map을 이어 쓴 것처럼, menus.filter로 먼저 거르고 그 결과에 map을 불러요. 느낌표는 자바스크립트 2강에서 배운 not이에요. m.soldOut이 false인 메뉴만 남아요. 화면에 라떼 카드가 사라지고 세 장이 나와요. 데이터의 라떼 줄은 지우지 않았어요. 내일 우유가 들어오면 soldOut만 false로 바꾸면 다시 나타나요. 이렇게 점으로 이어 쓰면 Prettier가 줄을 나눠 정리해 줘요." + SHOT + PRET)
 
 o = [sec("badge")] + head(P4, "&&로 품절일 때만 배지를 그려요")
 eb = ed("badge", "components/MenuCard.tsx", top=196, w=1180, fs=22, a=2, b=19, clip=True, min_fs=21)
@@ -141,7 +141,7 @@ for k, (a_, b_) in enumerate(TT):
     o.append(f'<div{rise(4)} style="position:absolute;left:96px;top:{eb.top + eb.h + 30 + k * 64}px;width:1180px;height:60px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
              + p(f"width:340px;font-family:{MONO};font-size:24px;color:{COND};font-weight:700", e(a_)) + p(f"font-size:26px;color:{INK}", e(b_)) + '</div>')
 o.append(why("JSX 안에는 if를 못 써서, 있거나 없거나는 && 한 줄로 적어요.", 5))
-W("badge", o, "이번엔 품절 메뉴도 보이게 두고, 이름 옆에 빨간 품절 배지를 붙여요. MenuList는 m.soldOut을 soldOut이라는 props로 넘기고, MenuCard는 받는 타입에 soldOut: boolean을 더해요. 배지는 h2 안에 soldOut && 다음에 span을 적었어요. 67에서 &&는 앞이 참이어야 뒤를 본다고 배웠어요. 그래서 soldOut이 true면 span을 그리고, false면 아무것도 안 그려요. React는 false를 화면에 그리지 않아요. 화면에서 라떼 카드에만 배지가 붙었어요. JSX의 중괄호 안에는 값을 돌려주는 식만 쓸 수 있어서 if 문은 못 넣어요. 그래서 이렇게 &&를 써요." + SHOT + PRET)
+W("badge", o, "이번엔 품절 메뉴도 보이게 두고, 이름 옆에 빨간 품절 배지를 붙여요. MenuList는 m.soldOut을 soldOut이라는 props로 넘기고, MenuCard는 받는 타입에 soldOut: boolean을 더해요. 배지는 h2 안에 soldOut && 다음에 span을 적었어요. 자바스크립트 2강에서 &&는 앞이 참이어야 뒤를 본다고 배웠어요. 그래서 soldOut이 true면 span을 그리고, false면 아무것도 안 그려요. React는 false를 화면에 그리지 않아요. 화면에서 라떼 카드에만 배지가 붙었어요. JSX의 중괄호 안에는 값을 돌려주는 식만 쓸 수 있어서 if 문은 못 넣어요. 그래서 이렇게 &&를 써요." + SHOT + PRET)
 
 o = [sec("tern")] + head(P4, "삼항 연산자로 둘 중 하나를 그려요")
 et = ed("tern", "components/MenuCard.tsx", top=196, w=1180, fs=22, a=8, b=27, clip=True, min_fs=21)
@@ -150,7 +150,7 @@ i_q = et.find("soldOut ?")
 o.append(et.lsp(1, i_q, 5, COND))
 o.append(lspot_off(2))
 qx = et.word(i_q, "soldOut ?")
-o.append(tag(et.left, et.top + et.h + 40, "참이면 ? 뒤, 거짓이면 : 뒤 (67)", COND, 2, 26, lead=False))
+o.append(tag(et.left, et.top + et.h + 40, "참이면 ? 뒤, 거짓이면 : 뒤 (자바스크립트 2강)", COND, 2, 26, lead=False))
 bt = Browser(1330, 196, 494, "tern", h_css=560)
 o.append(bt.html())
 lat = [c for c in dom("tern")["card"] if c["text"].startswith("라떼")][0]
@@ -159,7 +159,7 @@ o.append(box(3, *bt.rect(lat["rect"], 6), COND, 5, 18))
 o.append(box(3, *bt.rect(ame["rect"], 6), CARDC, 4, 18))
 o.append(tag(1330, 196 + bt.h + 36, "라떼: 버튼 대신 안내 글", COND, 3, 26, lead=False))
 o.append(tag(1330, 196 + bt.h + 80, "나머지: 담기 버튼", CARDC, 3, 26, lead=False))
-W("tern", o, "품절인 메뉴에 담기 버튼이 있으면 이상해요. 품절이면 오늘은 품절이에요라는 글을, 아니면 담기 버튼을 그려요. 67에서 배운 삼항 연산자를 써요. 조건 soldOut 다음 물음표 뒤가 참일 때, 쌍점 뒤가 거짓일 때 그릴 것이에요. 둘 중 하나는 꼭 그려요. 화면에서 라떼 카드는 버튼 대신 회색 안내 글이 나오고, 나머지 카드는 그대로 담기 버튼이 있어요. 오늘 끝의 MenuCard가 이 모양이에요." + SHOT + PRET)
+W("tern", o, "품절인 메뉴에 담기 버튼이 있으면 이상해요. 품절이면 오늘은 품절이에요라는 글을, 아니면 담기 버튼을 그려요. 자바스크립트 2강에서 배운 삼항 연산자를 써요. 조건 soldOut 다음 물음표 뒤가 참일 때, 쌍점 뒤가 거짓일 때 그릴 것이에요. 둘 중 하나는 꼭 그려요. 화면에서 라떼 카드는 버튼 대신 회색 안내 글이 나오고, 나머지 카드는 그대로 담기 버튼이 있어요. 오늘 끝의 MenuCard가 이 모양이에요." + SHOT + PRET)
 
 o = [sec("cond")] + head(P4, "세 가지 중에 골라 써요")
 CC = [("filter", "아예 빼요", "menus.filter((m) => !m.soldOut)", "목록에서 보이면 안 될 때", "filter"),

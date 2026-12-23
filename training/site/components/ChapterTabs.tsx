@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import "./chapter-tabs.css";
 
 export type ChapterTab = {
   id: string;

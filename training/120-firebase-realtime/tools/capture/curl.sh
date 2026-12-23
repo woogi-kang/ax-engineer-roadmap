@@ -6,6 +6,6 @@ OUT=/home/claude/w/cap120/t/curl$1.txt
 run() { echo "\$ $1" >> $OUT; eval "$1" >> $OUT 2>&1; }
 run "curl -s -o /dev/null -w '%{http_code}\n' localhost:3120/api/orders"
 if [ "$1" = 119 ]; then
-  run "curl -s localhost:3120/api/orders | jq -c '.[] | {id, customer, total, status}'"
+  run "curl -s localhost:3120/api/orders"
 fi
 cat $OUT

@@ -1,0 +1,6 @@
+shop_demo=# SELECT * FROM cafe_order;
+ id | menu_id | qty |               idem_key
+----+---------+-----+--------------------------------------
+  1 |       1 |   2 | 72d5885a-dec9-4fe2-842a-4439aa1fa25e
+  2 |       1 |   2 | b61cc601-b781-4e3e-9035-d1b31e4334b9
+(2 rows)

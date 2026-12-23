@@ -116,12 +116,40 @@
       "page": 26,
       "part": "5 · 오류와 함정",
       "title": "?.를 엉뚱한 자리에 붙이면 TypeError",
-      "err": true,
       "code": "const sea = { name: \"바다\" };\nconsole.log(sea?.address?.city);\nconsole.log(sea?.address.city);",
       "expect": [
         "undefined",
         "TypeError: Cannot read properties of undefined (reading 'city')"
-      ]
+      ],
+      "err": true,
+      "diff": "사파리에서는 TypeError 뒤의 오류 문구가 달라서 \"수업 출력과 달라요\"가 떠요. 멈추는 줄과 고칠 곳은 같아요."
+    },
+    {
+      "id": "j77k",
+      "chain": "j77k",
+      "page": 26,
+      "part": "5 · 오류와 함정",
+      "title": "?. 뒤에 점이 더 이어질 때",
+      "code": "const members = [\n  { name: \"하늘\", address: { city: \"서울\" } },\n  { name: \"바다\" },\n];\n// 바다는 address가 없어요.\n// .length에서 오류가 날까요?\nfor (const m of members) {\n  console.log(m.name, m.address?.city.length);\n}\n// 이제 이 회원도 배열에 더해요.\n// { name: \"구름\", address: {} }",
+      "expect": [
+        "하늘 2",
+        "바다 undefined"
+      ],
+      "diff": "구름을 더해 실행하면 \"수업 출력과 달라요\"가 뜨는 것이 맞아요. 하늘과 바다는 되는데 구름에서 왜 멈추는지 봐요."
+    },
+    {
+      "id": "j77l",
+      "chain": "j77l",
+      "page": 27,
+      "part": "5 · 오류와 함정",
+      "title": "괄호로 묶었더니 사라진 0",
+      "code": "const orders = [\n  { menu: \"라떼\", qty: 0 },\n  { menu: \"모카\", count: 3 },\n  { menu: \"녹차\" },\n];\nfor (const order of orders) {\n  // 라떼는 0잔이어야 해요\n  // 모카 3, 녹차 1은 그대로 둬요\n  const qty =\n    (order.qty || order.count) ?? 1;\n  console.log(order.menu, qty);\n}",
+      "expect": [
+        "라떼 1",
+        "모카 3",
+        "녹차 1"
+      ],
+      "diff": "고친 뒤에는 \"수업 출력과 달라요\"가 뜨는 것이 맞아요. 라떼 0, 모카 3, 녹차 1이 나오면 다 고친 거예요."
     },
     {
       "id": "j77j",

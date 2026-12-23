@@ -1,0 +1,12 @@
+[
+  { "id": 1, "title": "어린 왕자", "author": "생텍쥐페리", "rating": 5 },
+  { "id": 2, "title": "데미안", "author": "헤르만 헤세", "rating": 4 },
+  { "id": 3, "title": "동물농장", "author": "조지 오웰", "rating": 4 },
+  { "id": 4, "title": "1984", "author": "조지 오웰", "rating": 5 },
+  { "id": 5, "title": "노인과 바다", "author": "헤밍웨이", "rating": 3 },
+  { "id": 6, "title": "변신", "author": "카프카", "rating": 2 },
+  { "id": 7, "title": "이방인", "author": "카뮈", "rating": 4 },
+  { "id": 8, "title": "위대한 개츠비", "author": "피츠제럴드", "rating": 3 },
+  { "id": 9, "title": "하늘과 바람과 별과 시", "author": "윤동주", "rating": 5 },
+  { "id": 10, "title": "운수 좋은 날", "author": "현진건", "rating": 4 }
+]

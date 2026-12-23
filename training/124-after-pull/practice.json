@@ -1,0 +1,629 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "124-after-pull 덱의 터미널 화면(챕터 도구로 실제 실행한 출력)",
+ "cells": [
+  {
+   "id": "why-1",
+   "page": 3,
+   "title": "어제 되던 카페 앱이 pull 받고 나니 안 열려요",
+   "part": "들어가기",
+   "steps": [
+    {
+     "cmd": "git pull origin main",
+     "out": [
+      "Updating 1163601..49783e3",
+      "Fast-forward",
+      "…",
+      " 5 files changed, 57 insertions(+), 4 deletions(-)"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "npm run dev",
+     "out": [
+      "✓ Ready in 367ms",
+      "⨯ ./stores/cart-store.ts:1:1",
+      "Error: Module not found: Can't resolve 'zustand'",
+      " GET / 500 in 1000ms (next.js: 891ms, application-code: 109ms)"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "read-pull-1",
+   "page": 5,
+   "title": "pull 출력에서 바뀐 파일 목록부터 읽어요",
+   "part": "들어가기",
+   "steps": [
+    {
+     "cmd": "git pull origin main",
+     "out": [
+      "From https://github.com/kim/cafe-app",
+      " * branch            main       -> FETCH_HEAD",
+      "   1163601..49783e3  main       -> origin/main",
+      "Updating 1163601..49783e3",
+      "Fast-forward",
+      " app/page.tsx             |  3 +++",
+      " components/CartCount.tsx |  8 ++++++++",
+      " package-lock.json        | 36 +++++++++++++++++++++++++++++++++---",
+      " package.json             |  3 ++-",
+      " stores/cart-store.ts     | 11 +++++++++++",
+      " 5 files changed, 57 insertions(+), 4 deletions(-)"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "pkg-diff-1",
+   "page": 6,
+   "title": "package.json에 zustand 한 줄이 늘었어요",
+   "part": "1. 패키지가 늘었을 때",
+   "steps": [
+    {
+     "cmd": "git diff HEAD@{1} -- package.json",
+     "out": [
+      "…",
+      "   \"dependencies\": {",
+      "     \"next\": \"16.5.3\",",
+      "     \"react\": \"19.3.1\",",
+      "-    \"react-dom\": \"19.3.1\"",
+      "+    \"react-dom\": \"19.3.1\",",
+      "+    \"zustand\": \"^5.1.0\"",
+      "   },"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "ls node_modules/zustand",
+     "out": [
+      "ls: cannot access 'node_modules/zustand': No such file or directory"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "pkg-error-1",
+   "page": 7,
+   "title": "Can't resolve 'zustand'는 그 패키지가 없다는 뜻이에요",
+   "part": "1. 패키지가 늘었을 때",
+   "steps": [
+    {
+     "cmd": "npm run dev",
+     "out": [
+      "▲ Next.js 16.5.3 (Turbopack)",
+      "- Local:         http://localhost:3000",
+      "✓ Ready in 367ms",
+      "…",
+      "⨯ ./stores/cart-store.ts:1:1",
+      "Error: Module not found: Can't resolve 'zustand'",
+      "> 1 | import { create } from \"zustand\";",
+      "…",
+      "Import traces:",
+      "  Client Component Browser:",
+      "    ./stores/cart-store.ts [Client Component Browser]",
+      "    ./components/CartCount.tsx [Client Component Browser]",
+      "    ./components/CartCount.tsx [Server Component]",
+      "    ./app/page.tsx [Server Component]",
+      "…",
+      " GET / 500 in 1000ms (next.js: 891ms, application-code: 109ms)"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "pkg-install-1",
+   "page": 8,
+   "title": "npm install로 목록에 있는 패키지를 받아요",
+   "part": "1. 패키지가 늘었을 때",
+   "steps": [
+    {
+     "cmd": "npm install",
+     "out": [
+      "npm warn ERESOLVE overriding peer dependency",
+      "npm warn While resolving: eslint-plugin-import@2.32.0",
+      "npm warn Found: eslint@10.17.0",
+      "…",
+      "npm warn     node_modules/eslint-config-next",
+      "",
+      "added 1 package, and audited 351 packages in 983ms",
+      "",
+      "137 packages are looking for funding",
+      "  run `npm fund` for details",
+      "",
+      "found 0 vulnerabilities"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "pkg-install-2",
+   "page": 8,
+   "title": "npm install로 목록에 있는 패키지를 받아요",
+   "part": "1. 패키지가 늘었을 때",
+   "steps": [
+    {
+     "cmd": "npm run dev",
+     "out": [
+      "…",
+      " GET / 200 in 346ms (next.js: 180ms, application-code: 166ms)"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "npm-ci-1",
+   "page": 9,
+   "title": "npm ci는 lock 파일대로 처음부터 다시 깔아요",
+   "part": "1. 패키지가 늘었을 때",
+   "steps": [
+    {
+     "cmd": "npm install",
+     "out": [
+      "…",
+      "added 1 package, and audited 351 packages in 983ms"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "npm-ci-2",
+   "page": 9,
+   "title": "npm ci는 lock 파일대로 처음부터 다시 깔아요",
+   "part": "1. 패키지가 늘었을 때",
+   "steps": [
+    {
+     "cmd": "npm ci",
+     "out": [
+      "…",
+      "added 350 packages, and audited 351 packages in 11s"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "ci-sync-1",
+   "page": 10,
+   "title": "package.json만 바뀌고 lock이 그대로면 npm ci가 멈춰요",
+   "part": "1. 패키지가 늘었을 때",
+   "steps": [
+    {
+     "cmd": "npm ci",
+     "out": [
+      "…",
+      "npm error code EUSAGE",
+      "npm error `npm ci` can only install packages when your package.json",
+      "  and package-lock.json or npm-shrinkwrap.json are in sync. Please update",
+      "  your lock file with `npm install` before continuing.",
+      "npm error Missing: dayjs@1.11.23 from lock file",
+      "…"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "npm install",
+     "out": [
+      "…",
+      "added 1 package, and audited 352 packages in 1s"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git status --short",
+     "out": [
+      " M package-lock.json",
+      " M package.json"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "lock-diverge-1",
+   "page": 11,
+   "title": "둘 다 커밋했으면 pull이 먼저 이 말로 멈출 수 있어요",
+   "part": "2. package-lock.json 충돌",
+   "steps": [
+    {
+     "cmd": "git pull origin main",
+     "out": [
+      "From https://github.com/kim/cafe-app",
+      "…",
+      "hint: You have divergent branches and need to specify how to reconcile them.",
+      "…",
+      "hint:   git config pull.rebase false  # merge",
+      "…",
+      "fatal: Need to specify how to reconcile divergent branches."
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git config --global pull.rebase false",
+     "out": [],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git pull origin main",
+     "out": [
+      "…",
+      "CONFLICT (content): Merge conflict in package-lock.json"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "lock-conflict-1",
+   "page": 12,
+   "title": "package.json과 package-lock.json이 둘 다 충돌했어요",
+   "part": "2. package-lock.json 충돌",
+   "steps": [
+    {
+     "cmd": "git pull origin main",
+     "out": [
+      "…",
+      "Auto-merging package-lock.json",
+      "CONFLICT (content): Merge conflict in package-lock.json",
+      "Auto-merging package.json",
+      "CONFLICT (content): Merge conflict in package.json",
+      "Automatic merge failed; fix conflicts and then commit the result."
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git status",
+     "out": [
+      "…",
+      "Unmerged paths:",
+      "  (use \"git add <file>...\" to mark resolution)",
+      "    both modified:   package-lock.json",
+      "    both modified:   package.json"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "lock-conflict-2",
+   "page": 12,
+   "title": "package.json과 package-lock.json이 둘 다 충돌했어요",
+   "part": "2. package-lock.json 충돌",
+   "steps": [
+    {
+     "cmd": "npm run dev",
+     "out": [
+      "npm error code EJSONPARSE",
+      "npm error JSON.parse Note: package.json must be actual JSON, not just JavaScript."
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "lock-fix-1",
+   "page": 14,
+   "title": "package.json은 두 줄 다 남기고, lock은 다시 만들어요",
+   "part": "2. package-lock.json 충돌",
+   "steps": [
+    {
+     "cmd": "git restore --theirs package-lock.json",
+     "out": [],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "npm install",
+     "out": [
+      "…",
+      "added 2 packages, and audited 354 packages in 942ms"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git add package.json package-lock.json",
+     "out": [],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git commit -m \"fix: package-lock.json 충돌 해결\"",
+     "out": [
+      "[feature/open-date d5c3714] fix: package-lock.json 충돌 해결"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git push origin feature/open-date",
+     "out": [
+      "To https://github.com/kim/cafe-app.git",
+      " * [new branch]      feature/open-date -> feature/open-date"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "env-pull-1",
+   "page": 15,
+   "title": ".env.example이 새로 왔는데 내 .env.local은 없어요",
+   "part": "3. 환경 변수가 늘었을 때",
+   "steps": [
+    {
+     "cmd": "git pull origin main",
+     "out": [
+      "…",
+      " .env.example  |  1 +",
+      " .gitignore    |  2 ++",
+      "…"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "git diff HEAD@{1} -- .env.example",
+     "out": [
+      "…",
+      "+MENU_API_URL=http://localhost:8000"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "ls -a",
+     "out": [
+      "…",
+      ".env.example",
+      ".git",
+      ".gitignore",
+      ".next"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "env-error-1",
+   "page": 16,
+   "title": "값이 없으면 주소 자리에 undefined가 그대로 들어가요",
+   "part": "3. 환경 변수가 늘었을 때",
+   "steps": [
+    {
+     "cmd": "npm run dev",
+     "out": [
+      "…",
+      "⨯ Error [TypeError]: Failed to parse URL from undefined/api/menus.json",
+      "…",
+      " GET / 500 in 528ms (next.js: 225ms, application-code: 304ms)",
+      "⨯ TypeError: Failed to parse URL from undefined/api/menus.json",
+      "…",
+      "    code: 'ERR_INVALID_URL',",
+      "    input: 'undefined/api/menus.json'"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "env-fix-1",
+   "page": 17,
+   "title": ".env.example을 복사해 값을 채우면 메뉴가 다시 나와요",
+   "part": "3. 환경 변수가 늘었을 때",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "새 터미널"
+     ]
+    },
+    {
+     "cmd": "cp .env.example .env.local",
+     "out": [],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "cat .env.local",
+     "out": [
+      "MENU_API_URL=http://localhost:8000"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "env-fix-3",
+   "page": 17,
+   "title": ".env.example을 복사해 값을 채우면 메뉴가 다시 나와요",
+   "part": "3. 환경 변수가 늘었을 때",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "껐다 다시 켠 npm run dev"
+     ]
+    },
+    {
+     "cmd": "npm run dev",
+     "out": [
+      "▲ Next.js 16.5.3 (Turbopack)",
+      "- Local:         http://localhost:3000",
+      "- Environments: .env.local",
+      "✓ Ready in 379ms",
+      "…",
+      " GET / 200 in 390ms (next.js: 184ms, application-code: 206ms)"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "node-pull-1",
+   "page": 18,
+   "title": ".nvmrc와 engines에 팀이 쓰는 Node 버전이 적혀 있어요",
+   "part": "4. Node 버전과 마지막 점검",
+   "steps": [
+    {
+     "cmd": "git pull origin main",
+     "out": [
+      "…",
+      " .nvmrc       | 1 +",
+      " package.json | 3 +++"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "cat .nvmrc",
+     "out": [
+      "26"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "node -v",
+     "out": [
+      "v22.23.5"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "npm install",
+     "out": [
+      "…",
+      "npm warn EBADENGINE Unsupported engine {",
+      "npm warn EBADENGINE   package: 'cafe-app@0.1.0',",
+      "npm warn EBADENGINE   required: { node: '>=26' },",
+      "npm warn EBADENGINE   current: { node: 'v22.23.5', npm: '11.21.3' }",
+      "npm warn EBADENGINE }",
+      "up to date, audited 354 packages in 777ms"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "node-fix-1",
+   "page": 19,
+   "title": "nvm use로 팀과 같은 Node로 바꿔요",
+   "part": "4. Node 버전과 마지막 점검",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "Mac, Linux · React 1강에서 배운 nvm"
+     ]
+    },
+    {
+     "cmd": "nvm use",
+     "out": [
+      "Found '/Users/kim/practice/cafe-app/.nvmrc' with version <26>",
+      "Now using node v26.14.0 (npm v11.21.3)"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "node-fix-2",
+   "page": 19,
+   "title": "nvm use로 팀과 같은 Node로 바꿔요",
+   "part": "4. Node 버전과 마지막 점검",
+   "steps": [
+    {
+     "cmd": "npm install",
+     "out": [
+      "npm error code EBADENGINE",
+      "npm error engine Unsupported engine",
+      "…",
+      "npm error notsup Required: {\"node\":\">=26\"}",
+      "npm error notsup Actual:   {\"node\":\"v22.23.5\",\"npm\":\"11.21.3\"}"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "port-1",
+   "page": 20,
+   "title": "포트 3000이 쓰이는 중이면 주소가 바뀌거나 시작이 안 돼요",
+   "part": "4. Node 버전과 마지막 점검",
+   "steps": [
+    {
+     "cmd": "npm run dev",
+     "out": [
+      "⚠ Port 3000 is in use by process 11329, using available port 3001 instead.",
+      "▲ Next.js 16.5.3 (Turbopack)",
+      "- Local:         http://localhost:3001"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "port-2",
+   "page": 20,
+   "title": "포트 3000이 쓰이는 중이면 주소가 바뀌거나 시작이 안 돼요",
+   "part": "4. Node 버전과 마지막 점검",
+   "steps": [
+    {
+     "cmd": "npm run dev",
+     "out": [
+      "…",
+      "⨯ Another next dev server is already running.",
+      "- Local:        http://localhost:3001",
+      "- PID:          11444",
+      "- Dir:          /Users/kim/practice/cafe-app",
+      "You can access the existing server at http://localhost:3001,",
+      "or run kill 11444 to stop it and start a new one."
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  },
+  {
+   "id": "cache-1",
+   "page": 21,
+   "title": ".next 지우기는 앞의 네 가지를 다 본 뒤에 해요",
+   "part": "4. Node 버전과 마지막 점검",
+   "steps": [
+    {
+     "cmd": "du -sh .next",
+     "out": [
+      "62M    .next"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "rm -rf .next",
+     "out": [],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "ls -a | grep next",
+     "out": [
+      "next-env.d.ts",
+      "next.config.ts"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "npm run dev",
+     "out": [
+      "…",
+      " GET / 200 in 399ms (next.js: 204ms, application-code: 195ms)"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "du -sh .next",
+     "out": [
+      "67M    .next"
+     ],
+     "cwd": "~/practice/cafe-app"
+    }
+   ]
+  }
+ ]
+}

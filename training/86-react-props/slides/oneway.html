@@ -17,5 +17,5 @@ d.addEventListener('pointerdown',e=>{on=true;d.setPointerCapture(e.pointerId);e.
 d.addEventListener('pointermove',e=>{if(on)set(pos(e));});d.addEventListener('pointerup',()=>on=false);
 return {enter(){set(59);}};</script>
 <p data-build-in="rise order 3" style="position:absolute;left:1330px;top:965px;font-size:22px;font-weight:700;color:#6A7180;white-space:nowrap">← 할인 전 | 할인 뒤 →  (막대를 끌어 봐요)</p>
-<aside>고친 모양이에요. props는 건드리지 않고 const salePrice = price - 500;으로 새 변수를 만들어 계산해요. 화면에는 {salePrice}를 넣어요. 오른쪽 막대를 끌어 할인 전과 비교해 봐요. 모든 카드가 500원씩 내려갔어요. 값은 부모에서 자식으로 한 방향으로만 흘러요. 자식이 부모의 값을 바꾸지 않으니, 가격이 이상하면 넘긴 곳만 찾아보면 돼요. 할인 금액을 메뉴마다 다르게 하는 방법은 5파트에서 봐요. 버튼을 눌러 화면의 값이 바뀌게 하는 방법은 88의 useState에서 배워요. 브라우저 화면은 이 프로젝트를 npm run dev로 띄우고 실제 Chromium으로 연 캡처예요(글꼴은 리눅스의 나눔고딕이라 수강생 화면과 조금 달라요). 코드는 저장할 때 Prettier가 정리한 모양 그대로예요. 카드 div의 긴 className은 …로 줄여 보여 줘요(84에서 만든 그대로예요).</aside>
+<aside>고친 모양이에요. props는 건드리지 않고 const salePrice = price - 500;으로 새 변수를 만들어 계산해요. 화면에는 {salePrice}를 넣어요. 오른쪽 막대를 끌어 할인 전과 비교해 봐요. 모든 카드가 500원씩 내려갔어요. 값은 부모에서 자식으로 한 방향으로만 흘러요. 자식이 부모의 값을 바꾸지 않으니, 가격이 이상하면 넘긴 곳만 찾아보면 돼요. 할인 금액을 메뉴마다 다르게 하는 방법은 5파트에서 봐요. 버튼을 눌러 화면의 값이 바뀌게 하는 방법은 9강의 useState에서 배워요. 브라우저 화면은 이 프로젝트를 npm run dev로 띄우고 실제 Chromium으로 연 캡처예요(글꼴은 리눅스의 나눔고딕이라 수강생 화면과 조금 달라요). 코드는 저장할 때 Prettier가 정리한 모양 그대로예요. 카드 div의 긴 className은 …로 줄여 보여 줘요(5강에서 만든 그대로예요).</aside>
 </section>

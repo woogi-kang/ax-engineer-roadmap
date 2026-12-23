@@ -1,0 +1,18 @@
+{
+  "page": 24,
+  "name": "저장소를 메모리 저장소로 바꾸면 1등 조각의 숫자는 어떻게 될까?",
+  "why": "InMemoryVectorStore는 코사인 유사도(클수록 가까움)를, PGVectorStore는 코사인 거리(작을수록 가까움)를 돌려줘요. 유사도는 1에서 거리를 뺀 값이에요.",
+  "labels": ["저장소", "와이파이 질문 1등 숫자"],
+  "frames": [
+    ["pgvector에서 찾아요", ["PGVectorStore", "0.510"], "seats.md 1번, 거리는 작을수록 가까워요."],
+    ["저장소만 바꿔요", ["InMemoryVectorStore", "?"], "add_documents와 similarity_search_with_score 이름은 그대로예요."],
+    ["같은 질문을 물어요", ["InMemoryVectorStore", "0.490"], "1등은 같은 seats.md 1번이에요."],
+    ["2등, 3등도 봐요", ["InMemoryVectorStore", "0.202, 0.167"], "pgvector의 0.798, 0.833을 1에서 뺀 값이에요."]
+  ],
+  "ask": "와이파이 질문의 1등 조각이 pgvector에서 0.510이었어요. 저장소만 InMemoryVectorStore로 바꾸면 1등 숫자는 얼마일까요?",
+  "answer": "0.490",
+  "wrong": "0.510",
+  "hint": "메모리 저장소의 숫자는 클수록 가까운 쪽이에요.",
+  "try": "pgvector에서 2등이던 0.798짜리 조각은 메모리 저장소에서 몇이 될까요?",
+  "check": "0.202예요. 1에서 0.798을 뺀 값이고, 순서는 그대로 2등이에요."
+}

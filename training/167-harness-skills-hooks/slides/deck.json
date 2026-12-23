@@ -1,0 +1,83 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-21T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "하네스 2: 스킬·훅·권한·MCP",
+  "order": [
+    "cover",
+    "toc",
+    "recall",
+    "ask_force",
+    "tree",
+    "hook_code",
+    "hook_settings",
+    "hook_test",
+    "hook_agent",
+    "hook_flow",
+    "perm",
+    "perm_env",
+    "trust",
+    "wide_allow",
+    "mcp_json",
+    "mcp_denied",
+    "mcp_allowed",
+    "skill_md",
+    "skill_auto",
+    "skill_copy",
+    "skill_ok",
+    "skill_check",
+    "where",
+    "layers",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "들어가기",
+      "start": "recall"
+    },
+    "p2": {
+      "description": "훅",
+      "start": "hook_code"
+    },
+    "p3": {
+      "description": "권한",
+      "start": "perm"
+    },
+    "p4": {
+      "description": "MCP 서버 연결",
+      "start": "mcp_json"
+    },
+    "p5": {
+      "description": "스킬",
+      "start": "skill_md"
+    },
+    "p6": {
+      "description": "어디에 둘까",
+      "start": "where"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

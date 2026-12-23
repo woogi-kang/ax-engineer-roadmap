@@ -585,10 +585,9 @@ RUNV = C("v-run")
 # cover
 # =====================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px">',
-       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#9DC1E6", "풀스택 AI/AX 엔지니어 · 34"),
-       f'<h1{SLAM(1)} style="position:absolute;left:128px;top:350px;padding-bottom:14px;font-size:100px;font-weight:900;line-height:1.3;color:#F6F5F1">Docker 4</h1>',
-       p("position:absolute;left:128px;top:500px;font-size:52px;font-weight:700;line-height:1.3;color:#F6F5F1", "PostgreSQL 컨테이너로<br>데이터베이스 쓰기"),
-       p("position:absolute;left:128px;top:680px;font-size:32px;line-height:1.5;color:#BFC6D4", "33의 MySQL과 같은 일을 PostgreSQL로 해요")]
+       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#9DC1E6", "풀스택 AI/AX 엔지니어 · Docker와 데이터베이스 6강"),
+       f'<h1{SLAM(1)} style="position:absolute;left:128px;top:350px;padding-bottom:14px;font-size:100px;font-weight:900;line-height:1.3;color:#F6F5F1">PostgreSQL<br>컨테이너 사용하기</h1>',
+       p("position:absolute;left:128px;top:670px;font-size:32px;line-height:1.5;color:#BFC6D4", "5강의 MySQL과 같은 일을 PostgreSQL로 해요")]
 kept = S("v-kept")
 kept = [l for l in kept if not l.startswith("shop=# \\q")]
 while kept and not kept[-1].strip():
@@ -596,7 +595,7 @@ while kept and not kept[-1].strip():
 t = Term(psql_rows(kept), 1060, 330, size=30, w=760, tid="cov-term", lh=1.45)
 cov.append(t.html())
 cov.append(shine(2, "cov-term"))
-W("cover", cov, "34 챕터는 Docker 4, PostgreSQL 컨테이너로 데이터베이스 쓰기예요. 33에서는 MySQL을 컨테이너로 켜서 주문을 표에 담았어요. 수업 자료나 회사에 따라 PostgreSQL을 쓰는 곳도 많아요. 오늘은 같은 순서로 PostgreSQL을 켜고, 데이터베이스와 표를 만들고, 컨테이너를 지워도 주문이 남게 해요. 오른쪽은 컨테이너를 지웠다 다시 켠 뒤에도 주문 두 개가 그대로 나온 화면이에요. 마지막에는 MySQL과 다른 점을 표 한 장으로 모아요." + REAL, ("intro", "들어가기"))
+W("cover", cov, "이번 강의는 Docker와 데이터베이스 6강, PostgreSQL 컨테이너 사용하기예요. 5강에서는 MySQL을 컨테이너로 켜서 주문을 표에 담았어요. 수업 자료나 회사에 따라 PostgreSQL을 쓰는 곳도 많아요. 오늘은 같은 순서로 PostgreSQL을 켜고, 데이터베이스와 표를 만들고, 컨테이너를 지워도 주문이 남게 해요. 오른쪽은 컨테이너를 지웠다 다시 켠 뒤에도 주문 두 개가 그대로 나온 화면이에요. 마지막에는 MySQL과 다른 점을 표 한 장으로 모아요." + REAL, ("intro", "들어가기"))
 
 ORDER.append("toc")   # written last, after page numbers are known
 
@@ -613,8 +612,8 @@ o.append(pen_box(1, round(t.sx(3, "mysql") - 8), round(t.top(3) - 2), round(t.sw
 ey = t.y + t.h + 56
 o.append(p(f"position:absolute;left:96px;top:{ey}px;font-size:28px;font-weight:700;color:{GRAY}", "같은 일, 다른 이름", bi("fade", 2)))
 rows = [("이미지", "mysql:8.4", "postgres:18"), ("들어가는 프로그램", "mysql -u root -p", "psql -U postgres"), ("포트", "3306", "5432")]
-o.append(p(f"position:absolute;left:560px;top:{ey}px;font-size:28px;font-weight:700;color:{MY}", "33 MySQL", bi("fade", 2)))
-o.append(p(f"position:absolute;left:1180px;top:{ey}px;font-size:28px;font-weight:700;color:{PG}", "34 PostgreSQL", bi("fade", 2)))
+o.append(p(f"position:absolute;left:560px;top:{ey}px;font-size:28px;font-weight:700;color:{MY}", "5강 MySQL", bi("fade", 2)))
+o.append(p(f"position:absolute;left:1180px;top:{ey}px;font-size:28px;font-weight:700;color:{PG}", "6강 PostgreSQL", bi("fade", 2)))
 for i, (a_, b_, c_) in enumerate(rows):
     y = ey + 60 + i * 74
     ra = bi("rise", 2) + DELAY(i * 90)
@@ -622,8 +621,8 @@ for i, (a_, b_, c_) in enumerate(rows):
     o.append(p(f"position:absolute;left:96px;top:{y + 16}px;font-size:28px;color:{SUB};white-space:nowrap", e(a_), ra))
     o.append(p(f"position:absolute;left:560px;top:{y + 14}px;font-family:{MONO};font-size:30px;font-weight:700;color:{MY};white-space:nowrap", e(b_), ra))
     o.append(p(f"position:absolute;left:1180px;top:{y + 14}px;font-family:{MONO};font-size:30px;font-weight:700;color:{PG};white-space:nowrap", e(c_), ra))
-o.append(caption("켜고, 표를 만들고, 볼륨으로 남기는 순서는 33과 같아요. 이름과 명령만 바꿔 익혀요.", ey + 60 + 3 * 74 + 50, 3, size=30))
-W("why", o, "MySQL 명령을 그대로 치면 PostgreSQL에서는 안 돼요. 33에서 배운 대로 컨테이너를 켜고 들어가려고 mysql -u root -p를 쳤어요. 그런데 이 컨테이너는 postgres:18 이미지로 켰어요. 안에 mysql이라는 프로그램이 없어서 executable file not found, 실행 파일을 찾을 수 없다는 오류가 나요. 수업이나 자료에서 MySQL로 보여 주다가 PostgreSQL로 넘어가면 이런 데서 막혀요. 아래 표처럼 이미지, 들어가는 프로그램, 포트가 달라요. 켜고, 표를 만들고, 볼륨으로 남기는 순서는 33과 똑같아요. 오늘은 그 순서대로 PostgreSQL에서 쓰는 이름과 명령을 익혀요." + REAL)
+o.append(caption("켜고, 표를 만들고, 볼륨으로 남기는 순서는 5강과 같아요. 이름과 명령만 바꿔 익혀요.", ey + 60 + 3 * 74 + 50, 3, size=30))
+W("why", o, "MySQL 명령을 그대로 치면 PostgreSQL에서는 안 돼요. 5강에서 배운 대로 컨테이너를 켜고 들어가려고 mysql -u root -p를 쳤어요. 그런데 이 컨테이너는 postgres:18 이미지로 켰어요. 안에 mysql이라는 프로그램이 없어서 executable file not found, 실행 파일을 찾을 수 없다는 오류가 나요. 수업이나 자료에서 MySQL로 보여 주다가 PostgreSQL로 넘어가면 이런 데서 막혀요. 아래 표처럼 이미지, 들어가는 프로그램, 포트가 달라요. 켜고, 표를 만들고, 볼륨으로 남기는 순서는 5강과 똑같아요. 오늘은 그 순서대로 PostgreSQL에서 쓰는 이름과 명령을 익혀요." + REAL)
 
 # =====================================================================
 # big picture
@@ -670,14 +669,14 @@ card = (f'<div id="hub" style="position:absolute;left:1260px;top:214px;width:564
         + f'<div style="width:56px;height:56px;flex:none;border-radius:12px;background:{PGBG};display:flex;align-items:center;justify-content:center"><x-icon name="Database" style="width:32px;height:32px;color:{PG}"></x-icon></div>'
         + p(f"font-family:{MONO};font-size:34px;font-weight:700;color:{INK}", "postgres") + '</div>'
         + p(f"align-self:flex-start;height:40px;padding:0 14px;border-radius:8px;background:#E7F0FF;font-size:22px;font-weight:700;line-height:40px;color:{DK};white-space:nowrap", "Docker Official Image")
-        + p(f"font-size:24px;line-height:1.5;color:{SUB}", "PostgreSQL 팀과 Docker가 함께 관리해요")
+        + p(f"font-size:24px;line-height:1.5;color:{SUB}", "PostgreSQL Docker 커뮤니티가 관리해요")
         + p(f"font-size:22px;font-weight:700;color:{GRAY};margin-top:6px", "태그 고르기")
         + '<div style="display:flex;flex-direction:row;gap:12px">'
         + "".join(p(f"height:44px;padding:0 16px;border-radius:10px;background:{PG if k == 0 else '#EEF0F3'};font-family:{MONO};font-size:24px;font-weight:700;line-height:44px;color:{'#FFFFFF' if k == 0 else SUB};white-space:nowrap", e(tg)) for k, tg in enumerate(["18", "17", "latest"])) + '</div></div>')
 o.append(card)
 o.append(caption("18은 PostgreSQL 18이에요. latest는 새 버전이 나오면 바뀌니 숫자로 적어요.", 610, 3, left=1260, width=564, size=28))
 o.append(caption("받은 이미지는 650MB예요. 처음 받을 때만 기다려요.", 780, 3, left=1260, width=564, size=26, color=SUB))
-W("r-pull", o, "Docker Hub의 공식 이미지 postgres:18을 받아요. 29에서 배운 docker pull이에요. postgres는 Docker Official Image 마크가 붙은 공식 이미지라 이것부터 골라요. 태그 18은 PostgreSQL 18 버전이에요. latest로 받으면 새 버전이 나올 때마다 바뀌어서, 수업에서는 18로 적어 모두 같은 버전을 써요. 4파트에서 보겠지만 18은 데이터 폴더 자리가 17까지와 달라서, 버전을 꼭 적는 게 좋아요. docker images postgres로 받은 이미지를 확인해요. 650MB라 처음에는 조금 걸려요." + REAL, ("p1", "PostgreSQL 컨테이너 켜기"))
+W("r-pull", o, "Docker Hub의 공식 이미지 postgres:18을 받아요. 1강에서 배운 docker pull이에요. postgres는 Docker Official Image 마크가 붙은 공식 이미지라 이것부터 골라요. 태그 18은 PostgreSQL 18 버전이에요. latest로 받으면 새 버전이 나올 때마다 바뀌어서, 수업에서는 18로 적어 모두 같은 버전을 써요. 4파트에서 보겠지만 18은 데이터 폴더 자리가 17까지와 달라서, 버전을 꼭 적는 게 좋아요. docker images postgres로 받은 이미지를 확인해요. 650MB라 처음에는 조금 걸려요." + REAL, ("p1", "PostgreSQL 컨테이너 켜기"))
 
 o = frame("r-run", EB1, "docker run 한 줄로 PostgreSQL 서버를 켜요", C1)
 segs = [("docker run", INK, None, None), ("-d", BL, "뒤에서 켜기", None), ("--name pg", BL, "이름 pg", None),
@@ -687,8 +686,8 @@ t = Term([("$", P_HOME, RUN), ("o", D["run"][0]["out"][0]), ("o", ""), ("$", P_H
 o.append(t.html())
 o.append(spot(4, target=None, x=round(t.sx(5, "Up 2 seconds") - 6), y=round(t.top(5) - 4), w=round(t.sw("Up 2 seconds   0.0.0.0:5432->5432/tcp") + 12), h=round(t.lp + 8)))
 o.append(spot_off(5))
-o.append(caption("새로 나온 건 -e 하나예요. 나머지는 29의 docker run 그대로예요.", t.y + t.h + 40, 5, size=30))
-W("r-run", o, "docker run 한 줄로 PostgreSQL 서버를 켜요. 대부분 29에서 배운 옵션이에요. -d로 뒤에서 켜고, --name으로 이름을 pg로 붙이고, -p로 포트를 열어요. PostgreSQL은 5432번 포트에서 접속을 기다려서 5432:5432로 열어요. 새로 나온 건 -e예요. -e POSTGRES_PASSWORD는 관리자 계정의 비밀번호를 정해요. 이 값이 없으면 켜지자마자 꺼지는데, 5파트에서 실제로 봐요. 터미널에는 긴 컨테이너 ID 한 줄만 나와요. docker ps로 보면 STATUS가 Up이고 PORTS에 5432번이 열려 있어요." + REAL)
+o.append(caption("새로 나온 건 -e 하나예요. 5강처럼 나만 쓰려면 -p 127.0.0.1:5432:5432로 적어요.", t.y + t.h + 40, 5, size=30))
+W("r-run", o, "docker run 한 줄로 PostgreSQL 서버를 켜요. 대부분 1강에서 배운 옵션이에요. -d로 뒤에서 켜고, --name으로 이름을 pg로 붙이고, -p로 포트를 열어요. PostgreSQL은 5432번 포트에서 접속을 기다려서 5432:5432로 열어요. 이렇게 열면 같은 와이파이의 다른 기기에서도 들어올 수 있어요. 여럿이 쓰는 와이파이에서는 5강처럼 -p 127.0.0.1:5432:5432로 적어요. 새로 나온 건 -e예요. -e POSTGRES_PASSWORD는 관리자 계정의 비밀번호를 정해요. 이 값이 없으면 켜지자마자 꺼지는데, 5파트에서 실제로 봐요. 터미널에는 긴 컨테이너 ID 한 줄만 나와요. docker ps로 보면 STATUS가 Up이고 PORTS에 5432번이 열려 있어요." + REAL)
 
 o = frame("r-env", EB1, "-e로 건네는 이름 세 개가 계정과 데이터베이스를 정해요", C1)
 envs = [("POSTGRES_PASSWORD", "관리자 비밀번호", "꼭 적어야 해요", "cafe1234"),
@@ -713,7 +712,7 @@ pw = next(i for i, r in enumerate(t.rows) if r[1].startswith("POSTGRES_PASSWORD"
 o.append(f'<div{bi("fade", 2)} style="position:absolute;left:{t.x + 22}px;top:{t.top(pw):.0f}px;width:{t.w - 44}px;height:{t.lp}px;background:rgba(157,193,230,.22);border-radius:6px"></div>')
 o.append(caption("오늘은 비밀번호만 건네요. 관리자는 postgres, 데이터베이스도 postgres로 시작해요.", 800, 3, size=30))
 o.append(caption("POSTGRES_USER와 POSTGRES_DB는 3파트와 4파트에서 직접 써 봐요.", 862, 3, size=26, color=SUB))
-W("r-env", o, "-e로 건네는 이름 세 개가 계정과 데이터베이스를 정해요. 이런 값을 환경 변수라고 해요. 프로그램이 켜질 때 읽는 이름=값 쪽지예요. POSTGRES_PASSWORD는 관리자 비밀번호로, 꼭 적어야 해요. POSTGRES_USER는 관리자 이름인데, 안 적으면 postgres예요. POSTGRES_DB는 처음 만들 데이터베이스 이름인데, 안 적으면 관리자 이름과 같아요. 오늘은 비밀번호만 건넸으니 관리자도 postgres, 데이터베이스도 postgres로 시작해요. 오른쪽은 31에서 배운 docker exec 이름 명령으로 env를 실행한 결과예요. 우리가 건넨 POSTGRES_PASSWORD가 들어 있어요. PGDATA는 데이터를 저장하는 폴더인데 4파트에서 다시 봐요. 맨 위 PATH 줄은 길어서 뺐어요. cafe1234는 연습용 비밀번호예요. 실제 서비스에서는 긴 비밀번호를 쓰고 GitHub에 올리지 않아요." + REAL)
+W("r-env", o, "-e로 건네는 이름 세 개가 계정과 데이터베이스를 정해요. 이런 값을 환경 변수라고 해요. 프로그램이 켜질 때 읽는 이름=값 쪽지예요. POSTGRES_PASSWORD는 관리자 비밀번호로, 꼭 적어야 해요. POSTGRES_USER는 관리자 이름인데, 안 적으면 postgres예요. POSTGRES_DB는 처음 만들 데이터베이스 이름인데, 안 적으면 관리자 이름과 같아요. 오늘은 비밀번호만 건넸으니 관리자도 postgres, 데이터베이스도 postgres로 시작해요. 오른쪽은 3강에서 배운 docker exec 이름 명령으로 env를 실행한 결과예요. 우리가 건넨 POSTGRES_PASSWORD가 들어 있어요. PGDATA는 데이터를 저장하는 폴더인데 4파트에서 다시 봐요. 맨 위 PATH 줄은 길어서 뺐어요. cafe1234는 연습용 비밀번호예요. 실제 서비스에서는 긴 비밀번호를 쓰고 GitHub에 올리지 않아요." + REAL)
 
 o = frame("r-logs", EB1, "logs에 ready to accept connections가 두 번 나오면 준비 끝이에요", C1)
 lg = RA("logs")
@@ -735,7 +734,7 @@ o.append(caption("처음 켤 때는 몇 초 걸려요. 마지막 줄이 보이�
 W("r-logs", o, "logs에 ready to accept connections가 두 번 나오면 준비 끝이에요. 처음 켤 때 PostgreSQL은 할 일이 많아서 기록이 길어요. 먼저 데이터 파일을 만들어요. 다음에 밖에서는 못 들어오는 준비용 서버를 잠깐 켜서 비밀번호를 정하고 끄는데, 이때 ready to accept connections가 한 번 나와요. init process complete가 나오면 준비가 끝난 거예요. 그다음 진짜 서버를 5432번 포트로 켜고 ready to accept connections가 한 번 더 나와요. 이 마지막 줄이 보이면 들어가도 돼요. 너무 빨리 들어가면 생기는 오류는 5파트에서 봐요. 기록이 60줄쯤 돼서 가운데를 …로 줄였고, 줄 앞의 시각과 번호도 …로 줄였어요." + REAL)
 
 o = frame("r-psql", EB1, "docker exec -it로 컨테이너 안의 psql을 열어요", C1)
-segs = [("docker exec -it pg", INK, "30에서 배운<br>컨테이너 안에서 실행", None), ("psql", PG, "PostgreSQL에<br>접속하는 프로그램", "rp-psql"), ("-U postgres", US, "계정 이름<br>(User)", "rp-u")]
+segs = [("docker exec -it pg", INK, "2강에서 배운<br>컨테이너 안에서 실행", None), ("psql", PG, "PostgreSQL에<br>접속하는 프로그램", "rp-psql"), ("-U postgres", US, "계정 이름<br>(User)", "rp-u")]
 o += parts(96, 236, segs, size=44, order=1, lab=24, stagger=True, lw=330)
 en = [l.rstrip() for l in D["enter" if "enter" in D else "psql"][0]["out"]]
 en = [l for l in en if not l.startswith("postgres=# \\conninfo")][:4]
@@ -750,14 +749,14 @@ o.append(p(f"position:absolute;left:{side}px;top:530px;font-family:{MONO};font-s
 o.append(p(f"position:absolute;left:{side}px;top:606px;width:604px;font-size:27px;line-height:1.5;color:{INK}", "앞은 지금 들어와 있는 데이터베이스 이름이에요. 이 뒤에 SQL을 쳐요.", bi("rise", 2)))
 o.append(p(f"position:absolute;left:{side}px;top:770px;font-family:{MONO};font-size:46px;font-weight:700;color:{OR}", "\\q", bi("rise", 3)))
 o.append(p(f"position:absolute;left:{side}px;top:846px;width:604px;font-size:27px;line-height:1.5;color:{INK}", "psql을 나와 내 터미널로 돌아와요. 컨테이너는 계속 돌아요.", bi("rise", 3)))
-W("r-psql", o, "docker exec -it로 컨테이너 안의 psql을 열어요. 30에서 docker exec -it로 bash를 열었던 것과 같아요. 이번에는 bash 대신 PostgreSQL에 접속하는 프로그램 psql을 열어요. -U postgres는 postgres 계정으로 들어간다는 뜻이에요. 33의 mysql -u root처럼 계정 이름을 적는 자리인데, 대문자 U인 것만 달라요. 비밀번호는 묻지 않고 바로 들어가요. 이유는 3파트에서 봐요. 맨 위 두 줄은 psql 버전과 도움말 안내예요. 그 아래 postgres=# 표시가 나오면 들어온 거예요. 앞의 postgres는 지금 들어와 있는 데이터베이스 이름이에요. 이 뒤에 SQL을 쳐요. 백슬래시 q를 치면 psql을 나와 내 터미널로 돌아와요. 컨테이너는 계속 돌아요." + REAL)
+W("r-psql", o, "docker exec -it로 컨테이너 안의 psql을 열어요. 2강에서 docker exec -it로 bash를 열었던 것과 같아요. 이번에는 bash 대신 PostgreSQL에 접속하는 프로그램 psql을 열어요. -U postgres는 postgres 계정으로 들어간다는 뜻이에요. 5강의 mysql -u root처럼 계정 이름을 적는 자리인데, 대문자 U인 것만 달라요. 비밀번호는 묻지 않고 바로 들어가요. 이유는 3파트에서 봐요. 맨 위 두 줄은 psql 버전과 도움말 안내예요. 그 아래 postgres=# 표시가 나오면 들어온 거예요. 앞의 postgres는 지금 들어와 있는 데이터베이스 이름이에요. 이 뒤에 SQL을 쳐요. 백슬래시 q를 치면 psql을 나와 내 터미널로 돌아와요. 컨테이너는 계속 돌아요." + REAL)
 
 # =====================================================================
 # part 2: databases and tables
 # =====================================================================
 o = frame("s-meta", EB2, "psql에는 SQL과 백슬래시 명령, 두 가지를 쳐요", C2)
 o.append(p(f"position:absolute;left:96px;top:226px;font-size:34px;font-weight:700;color:{GR}", "SQL"))
-o.append(p(f"position:absolute;left:96px;top:282px;width:760px;font-size:26px;line-height:1.5;color:{SUB}", "데이터베이스에 시키는 말이에요. 33 MySQL에서도 같아요. 끝에 ;를 붙여야 실행돼요."))
+o.append(p(f"position:absolute;left:96px;top:282px;width:760px;font-size:26px;line-height:1.5;color:{SUB}", "데이터베이스에 시키는 말이에요. 5강 MySQL에서도 같아요. 끝에 ;를 붙여야 실행돼요."))
 sqls = ["CREATE DATABASE shop;", "CREATE TABLE orders (…);", "INSERT INTO orders VALUES (…);", "SELECT * FROM orders;", "DROP TABLE orders;"]
 o.append(f'<div{STAGGER(1)} style="position:absolute;left:96px;top:400px;width:760px;display:flex;flex-direction:column;gap:16px">'
          + "".join(p(f"height:60px;padding:0 22px;border-radius:12px;background:#E4F3EA;font-family:{MONO};font-size:27px;font-weight:700;line-height:60px;color:{GR};white-space:nowrap", e(s_)) for s_ in sqls) + '</div>')
@@ -769,7 +768,7 @@ o.append(f'<div{STAGGER(2)} style="position:absolute;left:1020px;top:400px;width
          + "".join('<div style="display:flex;flex-direction:row;align-items:center;gap:26px">'
                    + p(f"width:230px;height:60px;flex:none;padding:0 22px;border-radius:12px;background:{PGBG};font-family:{MONO};font-size:27px;font-weight:700;line-height:60px;color:{PG};white-space:nowrap", e(k_))
                    + p(f"font-size:27px;color:{INK};white-space:nowrap", e(v_)) + '</div>' for k_, v_ in metas) + '</div>')
-W("s-meta", o, "psql에는 SQL과 백슬래시 명령, 두 가지를 쳐요. 왼쪽 SQL은 데이터베이스에 시키는 말이에요. 32에서 읽어 본 CREATE TABLE, INSERT, SELECT가 여기에 들어가고, 33 MySQL에서 친 문장과 글자까지 같아요. SQL은 끝에 세미콜론을 붙여야 실행돼요. 오른쪽은 psql이 알아듣는 짧은 명령이에요. 백슬래시로 시작하고 세미콜론을 붙이지 않아요. 데이터베이스 목록은 백슬래시 l, 이동은 백슬래시 c, 표 목록은 백슬래시 dt예요. MySQL에서는 SHOW DATABASES 같은 SQL로 하던 일인데, PostgreSQL은 이런 일을 psql 명령으로 해요. 이 파트에서 하나씩 쳐 봐요. 맨 끝에 MySQL 명령과 나란히 놓은 표도 있어요.", ("p2", "데이터베이스와 표 만들기"))
+W("s-meta", o, "psql에는 SQL과 백슬래시 명령, 두 가지를 쳐요. 왼쪽 SQL은 데이터베이스에 시키는 말이에요. 4강에서 읽어 본 CREATE TABLE, INSERT, SELECT가 여기에 들어가고, 5강 MySQL에서 친 문장과 글자까지 같아요. SQL은 끝에 세미콜론을 붙여야 실행돼요. 오른쪽은 psql이 알아듣는 짧은 명령이에요. 백슬래시로 시작하고 세미콜론을 붙이지 않아요. 데이터베이스 목록은 백슬래시 l, 이동은 백슬래시 c, 표 목록은 백슬래시 dt예요. MySQL에서는 SHOW DATABASES 같은 SQL로 하던 일인데, PostgreSQL은 이런 일을 psql 명령으로 해요. 이 파트에서 하나씩 쳐 봐요. 맨 끝에 MySQL 명령과 나란히 놓은 표도 있어요.", ("p2", "데이터베이스와 표 만들기"))
 
 o = frame("s-db", EB2, "CREATE DATABASE로 만들고 \\l로 목록을 봐요", C2)
 sd = S("s-db")
@@ -807,7 +806,7 @@ o.append(f'<div id="sc-p0"{MORPH_FROM()} style="position:absolute;left:96px;top:
 o.append(f'<div{MORPH(3, "sc-p0")} style="position:absolute;left:96px;top:620px;font-family:{MONO};font-size:80px;font-weight:700;line-height:1.2;white-space:nowrap">{tok("db2", "shop", f"color:{GR}")}{tok("sign", "=#", "color:#7D8696")}</div>')
 o.append(caption("psql을 새로 열 때 -d shop을 붙이면 처음부터 shop으로 들어가요.", 800, 3, size=30))
 o.append(p(f"position:absolute;left:96px;top:868px;font-family:{MONO};font-size:28px;font-weight:700;color:{INK}", "docker exec -it pg psql -U postgres -d shop", bi("rise", 3)))
-W("s-c", o, "백슬래시 c shop으로 옮기면 앞의 이름이 shop=#로 바뀌어요. psql은 한 번에 데이터베이스 하나에 들어가 있어요. 처음에는 postgres에 있어서 표시가 postgres=#였어요. 백슬래시 c 뒤에 shop을 적으면 You are now connected to database shop, shop에 연결했다는 답이 나오고 표시가 shop=#로 바뀌어요. 표는 지금 있는 데이터베이스 안에 만들어지니, 표를 만들기 전에 이 표시를 꼭 봐요. 33 MySQL의 USE shop과 같은 일이에요. psql을 새로 열 때부터 shop으로 들어가려면 끝에 -d shop을 붙여요. d는 데이터베이스예요. 다음 장부터는 이렇게 들어가요." + REAL)
+W("s-c", o, "백슬래시 c shop으로 옮기면 앞의 이름이 shop=#로 바뀌어요. psql은 한 번에 데이터베이스 하나에 들어가 있어요. 처음에는 postgres에 있어서 표시가 postgres=#였어요. 백슬래시 c 뒤에 shop을 적으면 You are now connected to database shop, shop에 연결했다는 답이 나오고 표시가 shop=#로 바뀌어요. 표는 지금 있는 데이터베이스 안에 만들어지니, 표를 만들기 전에 이 표시를 꼭 봐요. 5강 MySQL의 USE shop과 같은 일이에요. psql을 새로 열 때부터 shop으로 들어가려면 끝에 -d shop을 붙여요. d는 데이터베이스예요. 다음 장부터는 이렇게 들어가요." + REAL)
 
 o = frame("s-table", EB2, "CREATE TABLE로 표를 만들고 \\dt, \\d로 확인해요", C2)
 stb = S("s-table")
@@ -828,7 +827,7 @@ o += tag(t, ii, "INT", GRAY, 3, at=t.end(ii) + 40)
 o += tag(t, mi, "VARCHAR(20)", GRAY, 3, at=t.end(ii) + 40)
 o += tag(t, ki, "id가 기본 키예요", VO, 4)
 o.append(caption("INT는 integer, VARCHAR는 character varying으로, 긴 이름으로 보여 줘요.", t.y + t.h + 34, 4, size=28))
-W("s-table", o, "CREATE TABLE로 표를 만들고 백슬래시 dt, 백슬래시 d로 확인해요. 이번에는 -d shop을 붙여 처음부터 shop으로 들어갔어요. CREATE TABLE 문장은 32와 33에서 쓴 것과 글자까지 같아요. id는 정수이면서 기본 키, menu는 20자까지의 글자, qty는 정수예요. CREATE TABLE이라고 답하면 표가 생긴 거예요. 백슬래시 dt는 지금 데이터베이스의 표 목록이에요. orders가 보여요. Schema 칸의 public은 표를 담는 기본 칸인데, 지금은 넘어가요. 백슬래시 d orders는 표의 열과 타입을 보여 줘요. INT는 integer, VARCHAR(20)은 character varying(20)으로, 같은 타입을 긴 이름으로 보여 줘요. 맨 아래 PRIMARY KEY 줄은 id가 기본 키라는 뜻이에요. 기본 키라서 id 칸은 비워 둘 수 없다고 not null이 붙었어요." + REAL)
+W("s-table", o, "CREATE TABLE로 표를 만들고 백슬래시 dt, 백슬래시 d로 확인해요. 이번에는 -d shop을 붙여 처음부터 shop으로 들어갔어요. CREATE TABLE 문장은 4강과 5강에서 쓴 것과 글자까지 같아요. id는 정수이면서 기본 키, menu는 20자까지의 글자, qty는 정수예요. CREATE TABLE이라고 답하면 표가 생긴 거예요. 백슬래시 dt는 지금 데이터베이스의 표 목록이에요. orders가 보여요. Schema 칸의 public은 표를 담는 기본 칸인데, 지금은 넘어가요. 백슬래시 d orders는 표의 열과 타입을 보여 줘요. INT는 integer, VARCHAR(20)은 character varying(20)으로, 같은 타입을 긴 이름으로 보여 줘요. 맨 아래 PRIMARY KEY 줄은 id가 기본 키라는 뜻이에요. 기본 키라서 id 칸은 비워 둘 수 없다고 not null이 붙었어요." + REAL)
 
 o = frame("s-insert", EB2, "INSERT로 행을 넣고 SELECT로 꺼내 봐요", C2)
 si = S("s-insert")
@@ -854,7 +853,7 @@ o.append(spot(4, x=t.x + 12, y=round(t.top(s2) - 4), w=t.w - 24, h=round(t.lp * 
 o.append(spot_off(5))
 o.append(p(f"position:absolute;left:1190px;top:{g['y'] + g['h'] + 50:.0f}px;width:634px;font-size:27px;line-height:1.5;color:{INK}", "값은 표를 만들 때 적은 열 순서대로 넣어요. 글자는 '작은따옴표'로 감싸요.", bi("rise", 5)))
 o.append(p(f"position:absolute;left:1190px;top:{g['y'] + g['h'] + 190:.0f}px;width:634px;font-size:27px;line-height:1.5;color:{INK}", "*는 모든 열이에요. 열 이름을 적으면 그 열만 나와요.", bi("rise", 5)))
-W("s-insert", o, "INSERT로 행을 넣고 SELECT로 꺼내 봐요. INSERT INTO orders VALUES 뒤 괄호에 값을 적어요. 값은 표를 만들 때 적은 열 순서대로예요. id, menu, qty 순서라서 1, 'latte', 2는 1번 주문, 라테 2잔이에요. 글자는 작은따옴표로 감싸고 숫자는 그대로 써요. PostgreSQL은 INSERT 0 1이라고 답해요. 뒤의 1이 넣은 행의 수예요. 앞의 0은 지금은 신경 쓰지 않아도 돼요. 두 번 넣었으니 오른쪽 표처럼 행이 두 개예요. SELECT 별표 FROM orders는 모든 열을 꺼내요. 결과 표 아래 2 rows는 행이 두 개라는 뜻이에요. 별표 대신 menu, qty처럼 열 이름을 적으면 그 열만 나와요. 33 MySQL에서 친 문장과 똑같고, 결과 표 모양만 테두리 없이 조금 달라요." + REAL)
+W("s-insert", o, "INSERT로 행을 넣고 SELECT로 꺼내 봐요. INSERT INTO orders VALUES 뒤 괄호에 값을 적어요. 값은 표를 만들 때 적은 열 순서대로예요. id, menu, qty 순서라서 1, 'latte', 2는 1번 주문, 라테 2잔이에요. 글자는 작은따옴표로 감싸고 숫자는 그대로 써요. PostgreSQL은 INSERT 0 1이라고 답해요. 뒤의 1이 넣은 행의 수예요. 앞의 0은 지금은 신경 쓰지 않아도 돼요. 두 번 넣었으니 오른쪽 표처럼 행이 두 개예요. SELECT 별표 FROM orders는 모든 열을 꺼내요. 결과 표 아래 2 rows는 행이 두 개라는 뜻이에요. 별표 대신 menu, qty처럼 열 이름을 적으면 그 열만 나와요. 5강 MySQL에서 친 문장과 똑같고, 결과 표 모양만 테두리 없이 조금 달라요." + REAL)
 
 o = frame("s-drop", EB2, "DROP으로 지워요. 들어가 있는 데이터베이스는 못 지워요", C2)
 sdp = S("s-drop")
@@ -876,7 +875,7 @@ o.append(p(f"position:absolute;left:{side}px;top:400px;width:484px;font-size:26p
 o.append(p(f"position:absolute;left:{side}px;top:560px;width:484px;font-size:26px;line-height:1.5;color:{INK}", "\\c postgres로 다른 데이터베이스에 옮긴 뒤 지워요.", bi("rise", 3)))
 o.append(f'<div{bi("rise", 4)} style="position:absolute;left:{side}px;top:740px;width:484px;padding:22px 26px;border-radius:14px;background:#FBEAEA;border-left:6px solid {RED}">'
          + p(f"font-size:25px;line-height:1.5;color:{INK}", "DROP은 되돌릴 수 없어요. 안의 표와 행도 같이 지워져요. 연습용에서만 쳐요.") + '</div>')
-W("s-drop", o, "DROP으로 지워요. 들어가 있는 데이터베이스는 못 지워요. DROP TABLE orders는 표를 통째로 지워요. 백슬래시 dt로 보면 Did not find any tables, 표가 하나도 없다고 나와요. 이어서 DROP DATABASE shop을 치면 오류가 나요. cannot drop the currently open database, 지금 열려 있는 데이터베이스는 지울 수 없다는 뜻이에요. 표시가 shop=#인 걸 보면 지금 shop 안에 있어요. 백슬래시 c postgres로 옮긴 다음 다시 치면 DROP DATABASE라고 답하고 지워져요. 33 MySQL은 들어가 있는 데이터베이스도 지워지는데, PostgreSQL은 이렇게 막아 줘요. DROP은 되돌릴 수 없고 안의 표와 행이 모두 지워지니, 연습용 데이터베이스에서만 쳐요. 마지막에 친 백슬래시 l 결과는 앞 장과 같아서 뺐어요." + REAL)
+W("s-drop", o, "DROP으로 지워요. 들어가 있는 데이터베이스는 못 지워요. DROP TABLE orders는 표를 통째로 지워요. 백슬래시 dt로 보면 Did not find any tables, 표가 하나도 없다고 나와요. 이어서 DROP DATABASE shop을 치면 오류가 나요. cannot drop the currently open database, 지금 열려 있는 데이터베이스는 지울 수 없다는 뜻이에요. 표시가 shop=#인 걸 보면 지금 shop 안에 있어요. 백슬래시 c postgres로 옮긴 다음 다시 치면 DROP DATABASE라고 답하고 지워져요. 5강 MySQL은 들어가 있는 데이터베이스도 지워지는데, PostgreSQL은 이렇게 막아 줘요. DROP은 되돌릴 수 없고 안의 표와 행이 모두 지워지니, 연습용 데이터베이스에서만 쳐요. 마지막에 친 백슬래시 l 결과는 앞 장과 같아서 뺐어요." + REAL)
 
 # =====================================================================
 # part 3: accounts and ways in
@@ -904,8 +903,8 @@ pr = next(i for i, r in enumerate(rows2) if r[0] == "m")
 o.append(pen_box(2, round(t2.tx - 6), round(t2.top(pr) - 2), round(t2.sw("postgres=>") + 12), round(t2.lp + 4), US))
 er = next(i for i, r in enumerate(rows2) if r[0] == "e")
 o += tag(t2, er, "만들 권한이 없어요", RED, 3)
-o.append(caption("앱이 쓸 계정은 관리자 대신 일반 계정으로 만들어요. 실수로 데이터베이스를 지우지 못해요.", t2.y + t2.h + 32, 3, size=28))
-W("u-roles", o, "관리자는 =#, 일반 계정은 =>로 표시가 달라요. postgres로 들어가서 CREATE USER로 계정 app을 만들었어요. WITH PASSWORD 뒤에 비밀번호를 작은따옴표로 적어요. PostgreSQL은 계정을 role이라고 불러서 CREATE ROLE이라고 답해요. 백슬래시 du로 계정 목록을 보면 postgres에는 Superuser, 관리자 표시가 붙어 있고 app은 비어 있어요. 아래는 app으로 들어간 모습이에요. 표시 끝이 =#이 아니라 =>예요. 관리자가 아니라는 뜻이에요. 여기서 CREATE DATABASE를 치면 permission denied, 권한이 없다는 오류가 나요. 실제 앱이 데이터베이스에 붙을 때는 이렇게 권한을 줄인 계정을 써요. 실수로 데이터베이스를 지우는 일을 막아 줘요. 일반 계정에 표를 쓸 권한을 주는 법은 다음에 배워요." + REAL, ("p3", "계정과 접속 방법"))
+o.append(caption("실제 앱은 관리자 대신 일반 계정을 써요. app은 아직 표도 못 만들어요. 권한 주기(GRANT)는 이 과정에서 다루지 않아요.", t2.y + t2.h + 32, 3, size=28))
+W("u-roles", o, "관리자는 =#, 일반 계정은 =>로 표시가 달라요. postgres로 들어가서 CREATE USER로 계정 app을 만들었어요. WITH PASSWORD 뒤에 비밀번호를 작은따옴표로 적어요. PostgreSQL은 계정을 role이라고 불러서 CREATE ROLE이라고 답해요. 백슬래시 du로 계정 목록을 보면 postgres에는 Superuser, 관리자 표시가 붙어 있고 app은 비어 있어요. 아래는 app으로 들어간 모습이에요. 표시 끝이 =#이 아니라 =>예요. 관리자가 아니라는 뜻이에요. 여기서 CREATE DATABASE를 치면 permission denied, 권한이 없다는 오류가 나요. 실제 앱이 데이터베이스에 붙을 때는 이렇게 권한을 줄인 계정을 써요. 실수로 데이터베이스를 지우는 일을 막아 줘요. 다만 app은 막 만들어서 표를 만들지도, 남이 만든 표를 읽지도 못해요. 앱에 쓰려면 GRANT로 필요한 권한을 줘야 하는데, 권한 주기는 이 과정에서 다루지 않아요. 여기서는 표시가 어떻게 다른지만 봐요." + REAL, ("p3", "계정과 접속 방법"))
 
 o = frame("u-env", EB3, "POSTGRES_USER를 주면 그 이름이 관리자가 되고 postgres는 없어요", C3)
 rows = [("$", P_HOME, C("u-run"), {"-e POSTGRES_USER=cafe": f'style="color:{"#E07FB0"}"'}), ("o", idshort("u-run")), ("o", ""),
@@ -924,11 +923,11 @@ o += tag(t, ci, "cafe가 관리자", US, 2)
 cd = next(i for i, r in enumerate(rows) if r[0] == "o" and r[1] == "CREATE DATABASE")
 o += tag(t, cd, "관리자라서 돼요", GR, 3)
 cy = t.y + t.h + 36
-o.append(p(f"position:absolute;left:96px;top:{cy}px;font-size:26px;font-weight:700;color:{MY}", "33 MySQL의 MYSQL_USER", bi("rise", 4)))
+o.append(p(f"position:absolute;left:96px;top:{cy}px;font-size:26px;font-weight:700;color:{MY}", "5강 MySQL의 MYSQL_USER", bi("rise", 4)))
 o.append(p(f"position:absolute;left:96px;top:{cy + 44}px;width:820px;font-size:25px;line-height:1.45;color:{SUB}", "일반 계정을 하나 더 만들어요. root는 그대로 있어요.", bi("rise", 4)))
-o.append(p(f"position:absolute;left:1000px;top:{cy}px;font-size:26px;font-weight:700;color:{PG}", "34 PostgreSQL의 POSTGRES_USER", bi("rise", 4)))
+o.append(p(f"position:absolute;left:1000px;top:{cy}px;font-size:26px;font-weight:700;color:{PG}", "6강 PostgreSQL의 POSTGRES_USER", bi("rise", 4)))
 o.append(p(f"position:absolute;left:1000px;top:{cy + 44}px;width:824px;font-size:25px;line-height:1.45;color:{SUB}", "관리자 이름을 바꿔요. postgres 계정은 안 생겨요.", bi("rise", 4)))
-W("u-env", o, "POSTGRES_USER를 주면 그 이름이 관리자가 되고 postgres는 없어요. 33 MySQL과 반대라서 헷갈리기 쉬운 곳이에요. 컨테이너 pg2를 -e POSTGRES_USER=cafe로 켰어요. pg가 5432번을 쓰고 있어서 내 컴퓨터 쪽 포트만 5433으로 바꿨어요. 그 뒤 33에서 하던 대로 -U postgres로 들어가면 role postgres does not exist, postgres라는 계정이 없다는 오류가 나요. POSTGRES_USER가 관리자 이름 자체를 바꿨기 때문이에요. -U cafe로 들어가면 표시가 cafe=#이에요. 데이터베이스 이름도 POSTGRES_DB를 안 줘서 관리자 이름과 같은 cafe예요. 백슬래시 du를 보면 cafe가 Superuser이고, CREATE DATABASE도 그대로 돼요. MySQL의 MYSQL_USER는 root 옆에 일반 계정을 하나 더 만들어서 CREATE DATABASE가 막혔어요. PostgreSQL에서 권한이 작은 계정이 필요하면 앞 장처럼 CREATE USER로 만들어요." + REAL)
+W("u-env", o, "POSTGRES_USER를 주면 그 이름이 관리자가 되고 postgres는 없어요. 5강 MySQL과 반대라서 헷갈리기 쉬운 곳이에요. 컨테이너 pg2를 -e POSTGRES_USER=cafe로 켰어요. pg가 5432번을 쓰고 있어서 내 컴퓨터 쪽 포트만 5433으로 바꿨어요. 그 뒤 5강에서 하던 대로 -U postgres로 들어가면 role postgres does not exist, postgres라는 계정이 없다는 오류가 나요. POSTGRES_USER가 관리자 이름 자체를 바꿨기 때문이에요. -U cafe로 들어가면 표시가 cafe=#이에요. 데이터베이스 이름도 POSTGRES_DB를 안 줘서 관리자 이름과 같은 cafe예요. 백슬래시 du를 보면 cafe가 Superuser이고, CREATE DATABASE도 그대로 돼요. MySQL의 MYSQL_USER는 root 옆에 일반 계정을 하나 더 만들어서 CREATE DATABASE가 막혔어요. PostgreSQL에서 권한이 작은 계정이 필요하면 앞 장처럼 CREATE USER로 만들어요." + REAL)
 
 o = frame("a-bash", EB3, "bash로 들어가서 psql을 쳐도 돼요. 안에서는 비밀번호를 안 물어요", C3)
 bl = [l.rstrip() for l in D["bash"][0]["out"]]
@@ -951,7 +950,7 @@ o.append(p(f"position:absolute;left:{side}px;top:240px;width:484px;font-size:27p
 o.append(p(f"position:absolute;left:{side}px;top:350px;width:484px;font-size:25px;line-height:1.5;color:{SUB}", "공식 이미지가 그렇게 설정해 둬요. 이걸 trust라고 불러요.", bi("rise", 3)))
 o.append(p(f"position:absolute;left:{side}px;top:500px;width:484px;font-size:27px;font-weight:700;line-height:1.45;color:{INK}", "root@…:/#는 컨테이너 안 bash예요.", bi("rise", 4)))
 o.append(p(f"position:absolute;left:{side}px;top:566px;width:484px;font-size:25px;line-height:1.5;color:{SUB}", "psql을 나와도 아직 컨테이너 안이에요. exit로 내 터미널에 돌아와요.", bi("rise", 4)))
-W("a-bash", o, "bash로 들어가서 psql을 쳐도 돼요. 30에서처럼 docker exec -it pg bash로 컨테이너 안에 먼저 들어가면 표시가 root@컨테이너ID:/#로 바뀌어요. 여기서 psql -U postgres를 치면 앞에서 본 것과 같은 psql이 열려요. 비밀번호는 묻지 않아요. -h localhost를 붙여서 주소로 접속해도 마찬가지예요. 백슬래시 conninfo의 Password Used가 false예요. 공식 이미지는 컨테이너 안에서 오는 접속을 믿고 들여보내게 설정해 둬요. 이걸 trust라고 불러요. 33 MySQL은 안에서도 -p로 비밀번호를 물었는데, 여기가 달라요. 백슬래시 q로 psql을 나와도 아직 컨테이너 안 bash예요. exit를 쳐야 내 터미널로 돌아와요. psql이 시작할 때 찍는 버전과 도움말 두 줄은 앞 장과 같아서 뺐고, 백슬래시 conninfo 결과는 필요한 줄만 옮겼어요." + REAL)
+W("a-bash", o, "bash로 들어가서 psql을 쳐도 돼요. 2강에서처럼 docker exec -it pg bash로 컨테이너 안에 먼저 들어가면 표시가 root@컨테이너ID:/#로 바뀌어요. 여기서 psql -U postgres를 치면 앞에서 본 것과 같은 psql이 열려요. 비밀번호는 묻지 않아요. -h localhost를 붙여서 주소로 접속해도 마찬가지예요. 백슬래시 conninfo의 Password Used가 false예요. 공식 이미지는 컨테이너 안에서 오는 접속을 믿고 들여보내게 설정해 둬요. 이걸 trust라고 불러요. 5강 MySQL은 안에서도 -p로 비밀번호를 물었는데, 여기가 달라요. 백슬래시 q로 psql을 나와도 아직 컨테이너 안 bash예요. exit를 쳐야 내 터미널로 돌아와요. psql이 시작할 때 찍는 버전과 도움말 두 줄은 앞 장과 같아서 뺐고, 백슬래시 conninfo 결과는 필요한 줄만 옮겼어요." + REAL)
 
 o = frame("a-out", EB3, "밖에서 5432번으로 붙으면 비밀번호를 물어요", C3)
 segs = [("docker run --rm -it", INK, "잠깐 쓰고 지울<br>컨테이너 하나 더", None), ("--add-host host.docker.internal:host-gateway", GRAY, "이 이름을 쓰게 해 줘요<br>(Mac, Windows는 없어도 돼요)", None),
@@ -986,12 +985,12 @@ t = Term(rows, 96, 400, size=17, w=1728, lh=1.4, tid="t-one")
 o.append(t.html())
 o += tag(t, len(v) + 1, "psql 화면 없이 결과만 찍고 끝나요", GR, 2, gap=40) if False else []
 o.append(caption("-it가 없어서 psql 화면에 들어가지 않아요. 결과만 찍고 내 터미널로 돌아와요.", t.y + t.h + 36, 2, size=28))
-W("a-oneshot", o, "-c를 붙이면 SQL 한 문장만 실행하고 바로 나와요. 31에서 docker exec 이름 명령으로 nginx -t 하나만 실행했던 것과 같아요. 이번에는 -it를 빼고, psql 뒤에 -c와 큰따옴표로 감싼 문장을 적었어요. SELECT version()은 PostgreSQL 버전을 알려 주는 문장이에요. psql 화면에 들어가지 않고 결과 표만 찍고 내 터미널로 돌아와요. 백슬래시 명령도 -c로 실행할 수 있어요. 아래는 백슬래시 l을 실행한 결과예요. 33 MySQL에서는 같은 일을 mysql -e로 했어요. 한두 문장만 확인할 때나, 나중에 명령을 스크립트에 적어 둘 때 써요." + REAL)
+W("a-oneshot", o, "-c를 붙이면 SQL 한 문장만 실행하고 바로 나와요. 3강에서 docker exec 이름 명령으로 nginx -t 하나만 실행했던 것과 같아요. 이번에는 -it를 빼고, psql 뒤에 -c와 큰따옴표로 감싼 문장을 적었어요. SELECT version()은 PostgreSQL 버전을 알려 주는 문장이에요. psql 화면에 들어가지 않고 결과 표만 찍고 내 터미널로 돌아와요. 백슬래시 명령도 -c로 실행할 수 있어요. 아래는 백슬래시 l을 실행한 결과예요. 5강 MySQL에서는 같은 일을 mysql -e로 했어요. 한두 문장만 확인할 때나, 나중에 명령을 스크립트에 적어 둘 때 써요." + REAL)
 
 # =====================================================================
 # part 4: volume and compose
 # =====================================================================
-o = frame("v-gone", EB4, "볼륨 없이 켠 컨테이너를 지우면 데이터베이스도 같이 사라져요", C4)
+o = frame("v-gone", EB4, "-v 없이 켠 pg를 지웠다 켜면 예전 데이터베이스가 안 보여요", C4)
 gm = S("g-make")
 gm = [l for l in gm if not l.startswith("shop=# \\q")]
 gm_short = [gm[0], gm[1], gm[2], gm[3], "shop=# CREATE TABLE orders (…);", "CREATE TABLE"] + [l for l in gm if "INSERT" in l]
@@ -1006,15 +1005,21 @@ o.append(f'<div{SLIDE(1, 0, 40)} style="position:absolute;left:0;top:0;width:1px
 ge = next(i for i, r in enumerate(rows2) if r[0] == "e" and "does not exist" in r[1])
 gsub = 'database "shop" does not exist' if 'database "shop" does not exist' in rows2[ge][1] else "does not exist"
 o.append(underline(2, t2.sx(ge, gsub), t2.sx(ge, gsub) + t2.sw(gsub), t2.top(ge) + t2.lp - 2, RED))
-yb = max(t.y + t.h, t2.y + t2.h) + 50
-o.append(cyl(96, yb, 220, 170, "shop", "주문 2개", PG, PGBG, "vg-db", attrs=bi("fade", 3)))
-o.append(p(f"position:absolute;left:360px;top:{yb + 30}px;width:1460px;font-size:30px;font-weight:700;line-height:1.45;color:{INK}", "컨테이너를 지우면 그 안의 데이터 폴더도 같이 지워져요.", bi("rise", 3)))
-o.append(p(f"position:absolute;left:360px;top:{yb + 90}px;width:1460px;font-size:26px;line-height:1.5;color:{SUB}", "새로 켠 pg에는 처음부터 있던 postgres 데이터베이스만 있어요.", bi("rise", 3)))
-W("v-gone", o, "볼륨 없이 켠 컨테이너를 지우면 데이터베이스도 같이 사라져요. 왼쪽은 2파트에서 한 대로 shop 데이터베이스와 orders 표를 만들고 주문 두 개를 넣은 모습이에요. 오른쪽에서 pg를 docker stop, docker rm으로 지우고, 같은 docker run 명령으로 다시 켰어요. -d shop으로 들어가려 하면 database shop does not exist, shop이라는 데이터베이스가 없다는 오류가 나요. 표와 주문뿐 아니라 데이터베이스까지 통째로 사라졌어요. 새 컨테이너에는 처음부터 있던 postgres 데이터베이스만 있어요. 실제 카페라면 하루 주문이 다 날아간 거예요. 33 MySQL에서 본 것과 같은 일이에요. 왼쪽 CREATE TABLE의 열 목록과 오른쪽 docker run의 옵션은 앞과 같아서 …로 줄였어요." + REAL, ("p4", "볼륨과 compose"))
+yb = max(t.y + t.h, t2.y + t2.h) + 36
+rows3 = [("$", P_HOME, C("v-anon"))] + [("o", l) for l in RA("v-anon")]
+t3 = Term(rows3, 96, yb, size=19, w=940, lh=1.5, tid="t-g3", attrs=bi("rise", 3))
+o.append(t3.html())
+o.append(p(f"position:absolute;left:96px;top:{t3.y + t3.h + 18}px;width:940px;font-size:23px;line-height:1.5;color:{SUB}", "-v 없이 켰던 컨테이너 네 개가 하나씩 남긴 볼륨이에요.", bi("rise", 3)))
+o.append(p(f"position:absolute;left:1080px;top:{yb + 8}px;width:744px;font-size:32px;font-weight:700;line-height:1.45;color:{VO}", "데이터는 이름 없는 볼륨에 남아 있어요.", bi("rise", 3)))
+o.append(p(f"position:absolute;left:1080px;top:{yb + 68}px;width:744px;font-size:25px;line-height:1.55;color:{INK}", "postgres 이미지는 -v를 안 붙여도 볼륨을 스스로 만들어요.", bi("rise", 3)))
+o.append(p(f"position:absolute;left:1080px;top:{yb + 112}px;width:744px;font-size:25px;line-height:1.55;color:{INK}", "docker rm은 컨테이너만 지우고, 새로 켠 pg는 새 볼륨을 받아요.", bi("rise", 3)))
+o.append(p(f"position:absolute;left:1080px;top:{yb + 184}px;width:744px;font-size:25px;line-height:1.55;color:{INK}", "남기면 안 되는 데이터는 볼륨까지 지워요.", bi("rise", 4)))
+o.append(p(f"position:absolute;left:1080px;top:{yb + 226}px;width:744px;font-family:{MONO};font-size:25px;font-weight:700;line-height:1.55;color:{RED}", "docker volume rm 볼륨이름", bi("rise", 4)))
+W("v-gone", o, "-v 없이 켠 pg를 지웠다 켜면 예전 데이터베이스가 안 보여요. 왼쪽은 2파트에서 한 대로 shop 데이터베이스와 orders 표를 만들고 주문 두 개를 넣은 모습이에요. 오른쪽에서 pg를 docker stop, docker rm으로 지우고, 같은 docker run 명령으로 다시 켰어요. -d shop으로 들어가려 하면 database shop does not exist, shop이라는 데이터베이스가 없다는 오류가 나요. 새 컨테이너에는 처음부터 있던 postgres 데이터베이스만 있어요. 주문이 지워진 것은 아니에요. postgres:18 이미지는 -v를 안 붙여도 /var/lib/postgresql 자리에 이름 없는 볼륨을 스스로 만들어요. docker rm은 컨테이너만 지우고 이 볼륨은 남겨요. 새로 켠 pg는 새 볼륨을 받아서 예전 shop을 못 찾아요. 아래는 다시 켠 pg까지 지운 뒤에 docker volume ls를 친 화면이에요. 앞에서 -v 없이 켰던 컨테이너 네 개가 볼륨을 하나씩 남겼어요. 긴 이름만 봐서는 어느 것이 shop인지 알 수 없어요. 컨테이너를 지웠다고 안의 주문까지 지워졌다고 생각하면 안 돼요. 남기면 안 되는 데이터는 docker volume rm 뒤에 볼륨 이름을 적어 볼륨까지 지워요. 지운 볼륨은 되돌릴 수 없어요. 5강 MySQL에서 본 것과 같은 일이에요. 왼쪽 CREATE TABLE의 열 목록과 오른쪽 docker run의 옵션은 앞과 같아서 …로 줄였어요." + REAL, ("p4", "볼륨과 compose"))
 
 o = frame("v-why", EB4, "데이터는 컨테이너 안 /var/lib/postgresql에 저장돼요", C4)
 vi = RA("v-inside")
-files_ = vi[3:]
+files_ = vi[4:]
 rows = [("$", P_HOME, "docker exec pg ls /var/lib/postgresql")] + [("o", vi[1])] + [("$", P_HOME, "docker exec pg ls /var/lib/postgresql/18/docker")] + [("o", "  ".join(files_[k:k + 5])) for k in range(0, len(files_), 5)]
 t = Term(rows, 96, 214, size=19, w=1020, lh=1.55, tid="t-vw")
 o.append(t.html())
@@ -1026,13 +1031,13 @@ o.append(f'<div style="position:absolute;left:{BX}px;top:{BY}px;width:654px;heig
 o.append(p(f"position:absolute;left:{BX + 28}px;top:{BY + 18}px;font-family:{MONO};font-size:24px;font-weight:700;color:{DK}", "컨테이너 pg"))
 o.append(f'<div id="vw-folder" style="position:absolute;left:{BX + 40}px;top:{BY + 86}px;width:574px;height:110px;background:{CARD};border:3px solid {PG};border-radius:16px;display:flex;flex-direction:column;justify-content:center;padding:0 24px">'
          + p(f"font-family:{MONO};font-size:26px;font-weight:700;color:{PG}", "/var/lib/postgresql") + p(f"font-size:21px;color:{SUB}", "└ 18/docker 안에 데이터베이스와 표") + '</div>')
-o.append(p(f"position:absolute;left:{BX + 40}px;top:{BY + 222}px;width:250px;font-size:22px;line-height:1.45;color:{RED}", "docker rm 하면 이 폴더도 같이 지워져요", bi("rise", 2)))
+o.append(p(f"position:absolute;left:{BX + 40}px;top:{BY + 222}px;width:250px;font-size:22px;line-height:1.45;color:{RED}", "-v가 없으면 여기에 이름 없는 볼륨이 붙어요", bi("rise", 2)))
 o.append(cyl(BX + 177, 640, 300, 200, "pg-data", "볼륨 · 붕어빵 밖 보관함", VO, VOBG, "vw-vol", attrs=bi("rise", 3)))
 o.append(line_arrow(BX + 327, 630, BX + 327, BY + 206, VO, 3))
 o.append(p(f"position:absolute;left:{BX}px;top:860px;width:654px;text-align:center;font-family:{MONO};font-size:26px;font-weight:700;color:{VO}", "-v pg-data:/var/lib/postgresql", bi("rise", 3)))
 o.append(f'<div{bi("rise", 4)} style="position:absolute;left:96px;top:800px;width:1020px;padding:20px 26px;border-radius:14px;background:{VOBG};border-left:6px solid {VO}">'
          + p(f"font-size:25px;line-height:1.5;color:{INK}", "18부터 자리가 바뀌었어요. 17까지는 /var/lib/postgresql/data였어요. 인터넷의 예전 글을 따라 할 때 버전을 같이 봐요.") + '</div>')
-W("v-why", o, "데이터는 컨테이너 안 /var/lib/postgresql에 저장돼요. docker exec로 ls를 실행해 그 폴더를 들여다봤어요. 안에 버전 번호인 18 폴더가 있고, 그 아래 docker 폴더에 PostgreSQL이 쓰는 파일이 잔뜩 있어요. 1파트에서 env로 본 PGDATA가 바로 이 폴더예요. 데이터베이스와 표가 여기에 파일로 저장돼요. 볼륨이 없으면 이 폴더가 컨테이너 안에만 있어서, docker rm으로 컨테이너를 지울 때 같이 지워져요. 30에서 배운 이름 있는 볼륨 pg-data를 /var/lib/postgresql 자리에 붙이면 데이터가 붕어빵 밖 보관함에 저장돼요. 주의할 점이 있어요. PostgreSQL 18 이미지부터 이 자리가 바뀌었어요. 17까지는 /var/lib/postgresql/data였어요. 인터넷의 예전 글을 그대로 따라 하면 오류가 나는데, 5파트에서 실제로 봐요. ls는 두 폴더를 따로 실행했고, 두 번째 결과는 한 줄에 다섯 개씩 묶어 옮겼어요." + REAL)
+W("v-why", o, "데이터는 컨테이너 안 /var/lib/postgresql에 저장돼요. docker exec로 ls를 실행해 그 폴더를 들여다봤어요. 안에 버전 번호인 18 폴더가 있고, 그 아래 docker 폴더에 PostgreSQL이 쓰는 파일이 잔뜩 있어요. 1파트에서 env로 본 PGDATA가 바로 이 폴더예요. 데이터베이스와 표가 여기에 파일로 저장돼요. -v를 안 붙이면 이 자리에 이름 없는 볼륨이 붙어요. docker rm 뒤에도 그 볼륨은 남지만, 새 컨테이너는 다른 볼륨을 받아요. 2강에서 배운 이름 있는 볼륨 pg-data를 /var/lib/postgresql 자리에 붙이면 데이터가 붕어빵 밖 보관함에 저장돼요. 새 컨테이너를 켤 때도 같은 이름을 적으면 같은 데이터를 열어요. 주의할 점이 있어요. PostgreSQL 18 이미지부터 이 자리가 바뀌었어요. 17까지는 /var/lib/postgresql/data였어요. 인터넷의 예전 글을 그대로 따라 하면 오류가 나는데, 5파트에서 실제로 봐요. 두 폴더를 한 번에 본 결과를 폴더마다 나눠 옮겼고, 두 번째 결과는 한 줄에 다섯 개씩 묶었어요." + REAL)
 
 o = frame("v-keep", EB4, "-v pg-data:/var/lib/postgresql을 붙이면 지웠다 켜도 남아요", C4)
 vm = S("v-make")
@@ -1066,7 +1071,7 @@ src = [("--name pg 대신 서비스 이름", 1), ("postgres:18", 2), ("-e POSTGR
 for k, (s_, li) in enumerate(src):
     y = gcy(g, li)
     o += leader(g["left"] + g["w"] + 12, y, 1080, VO if "pg-data" in s_ or "볼륨" in s_ else PG, k + 1 if k < 6 else 6, e(s_), size=25)
-W("c-yaml", o, "길어진 docker run을 compose.yaml에 옮겨 적어요. 30에서 배운 compose 그대로예요. 새 폴더 ~/cafe-pg를 만들고 그 안에 compose.yaml을 둬요. 서비스 이름은 pg, 이미지는 postgres:18이에요. -e는 environment 아래에 이름: 값 모양으로 적어요. 이번에는 POSTGRES_DB: cafe를 더해서 처음부터 cafe 데이터베이스를 만들어요. -p는 ports, -v는 volumes 자리예요. 맨 아래 volumes: 칸은 이름 있는 볼륨을 compose에서 쓸 때 한 번 더 적어 두는 자리예요. 들여쓰기는 30처럼 2칸씩이에요. 33 MySQL의 compose.yaml과 이미지, 환경 변수 이름, 포트, 볼륨 자리만 달라요.")
+W("c-yaml", o, "길어진 docker run을 compose.yaml에 옮겨 적어요. 2강에서 배운 compose 그대로예요. 새 폴더 ~/cafe-pg를 만들고 그 안에 compose.yaml을 둬요. 서비스 이름은 pg, 이미지는 postgres:18이에요. -e는 environment 아래에 이름: 값 모양으로 적어요. 이번에는 POSTGRES_DB: cafe를 더해서 처음부터 cafe 데이터베이스를 만들어요. -p는 ports, -v는 volumes 자리예요. 맨 아래 volumes: 칸은 이름 있는 볼륨을 compose에서 쓸 때 한 번 더 적어 두는 자리예요. 들여쓰기는 2강처럼 2칸씩이에요. 5강 MySQL의 compose.yaml과 이미지, 환경 변수 이름, 포트, 볼륨 자리만 달라요.")
 
 o = frame("c-up", EB4, "docker compose up -d로 켜고, 서비스 이름 pg로 들어가요", C4)
 rows = [("$", P_CAFE, C("c-up"))] + [("o", l) for l in RA("c-up")] + [("o", ""), ("$", P_CAFE, C("c-ps"))] + [("o", l) for l in RA("c-ps")]
@@ -1098,7 +1103,7 @@ o.append(pen_box(1, round(t.sx(xi, "Exited (1)") - 8), round(t.top(xi) - 2), rou
 li_ = 8
 o.append(underline(2, t.sx(li_ + 1, "POSTGRES_PASSWORD"), t.sx(li_ + 1, "POSTGRES_PASSWORD") + t.sw("POSTGRES_PASSWORD"), t.top(li_ + 1) + t.lp - 2, OR))
 o.append(caption("이름 pg가 남아 있어요. docker rm pg로 지우고 -e POSTGRES_PASSWORD를 붙여 다시 켜요.", t.y + t.h + 36, 3, size=28))
-W("x-nopw", o, "비밀번호 -e를 빠뜨리면 켜지자마자 꺼져요. docker run은 컨테이너 ID를 찍고 끝나서 잘 켜진 것처럼 보여요. 그런데 docker ps -a로 보면 STATUS가 Exited (1)이에요. 몇 초 만에 꺼진 거예요. docker logs pg로 이유를 보면, 데이터베이스가 아직 없는데 관리자 비밀번호가 없다고 나와요. POSTGRES_PASSWORD를 비어 있지 않은 값으로 달라는 뜻이에요. 꺼진 컨테이너도 이름 pg를 차지하고 있어서, 29에서 배운 대로 docker rm pg로 먼저 지우고 다시 켜요. logs의 아래 줄에는 비밀번호 없이 들어오게 하는 방법도 적혀 있는데, 권하지 않는다고 적혀 있으니 쓰지 않아요. logs는 앞의 세 줄만 옮겼어요." + REAL, ("p5", "자주 나는 오류"))
+W("x-nopw", o, "비밀번호 -e를 빠뜨리면 켜지자마자 꺼져요. docker run은 컨테이너 ID를 찍고 끝나서 잘 켜진 것처럼 보여요. 그런데 docker ps -a로 보면 STATUS가 Exited (1)이에요. 몇 초 만에 꺼진 거예요. docker logs pg로 이유를 보면, 데이터베이스가 아직 없는데 관리자 비밀번호가 없다고 나와요. POSTGRES_PASSWORD를 비어 있지 않은 값으로 달라는 뜻이에요. 꺼진 컨테이너도 이름 pg를 차지하고 있어서, 1강에서 배운 대로 docker rm pg로 먼저 지우고 다시 켜요. logs의 아래 줄에는 비밀번호 없이 들어오게 하는 방법도 적혀 있는데, 권하지 않는다고 적혀 있으니 쓰지 않아요. logs는 앞의 세 줄만 옮겼어요." + REAL, ("p5", "자주 나는 오류"))
 
 o = frame("x-early", EB5, "켜자마자 들어가면 아직 준비 중이라 접속이 안 돼요", C5)
 rows = [("$", P_HOME, RUN), ("o", idshort("run")), ("$", P_HOME, C("early"))] + [("e", l.strip()) for l in rewrap(RA("early"), 100)]
@@ -1113,7 +1118,7 @@ t2 = Term(rows2, 96, y2, size=23, w=1728, lh=1.6, tid="t-xe2")
 t2.band(4, order=2, color="rgba(127,209,139,.2)")
 o.append(t2.html())
 o += tag(t2, 4, "이 줄이 보이면 다시 들어가요", GR, 2)
-W("x-early", o, "켜자마자 들어가면 아직 준비 중이라 접속이 안 돼요. docker run 바로 뒤에 psql로 들어가면 connection to server failed, No such file or directory가 나와요. 서버에 붙는 통로 파일을 못 찾았다는 뜻이에요. 1파트에서 본 것처럼 처음 켤 때는 데이터 파일을 만들고 준비용 서버를 켰다 끄느라 몇 초 걸려요. 그동안에는 들어갈 서버가 없어요. docker logs pg를 보고 init process complete 다음의 ready to accept connections가 나오면 다시 들어가요. 33 MySQL의 ERROR 2002와 같은 상황이에요. 볼륨에 이미 데이터가 있으면 준비가 짧아서 금방 돼요." + REAL)
+W("x-early", o, "켜자마자 들어가면 아직 준비 중이라 접속이 안 돼요. docker run 바로 뒤에 psql로 들어가면 connection to server failed, No such file or directory가 나와요. 서버에 붙는 통로 파일을 못 찾았다는 뜻이에요. 1파트에서 본 것처럼 처음 켤 때는 데이터 파일을 만들고 준비용 서버를 켰다 끄느라 몇 초 걸려요. 그동안에는 들어갈 서버가 없어요. docker logs pg를 보고 init process complete 다음의 ready to accept connections가 나오면 다시 들어가요. 5강 MySQL의 ERROR 2002와 같은 상황이에요. 볼륨에 이미 데이터가 있으면 준비가 짧아서 금방 돼요." + REAL)
 
 o = frame("x-port", EB5, "5432번을 이미 쓰고 있으면 port is already allocated가 나요", C5)
 pt = RA("u-port", 0)
@@ -1126,7 +1131,8 @@ pgi = next(i for i, r in enumerate(rows) if r[1].rstrip().endswith("   pg") and 
 t_ = t
 o.append(pen_box(2, round(t.sx(pgi, "0.0.0.0:5432") - 8), round(t.top(pgi) - 2), round(t.sw("0.0.0.0:5432->5432/tcp   pg") + 16), round(t.lp + 4), OR))
 o.append(caption("앞의 pg가 5432번을 쓰는 중이에요. 하나를 끄거나, 내 컴퓨터 쪽 번호만 -p 5433:5432로 바꿔요.", t.y + t.h + 36, 3, size=28))
-W("x-port", o, "5432번을 이미 쓰고 있으면 port is already allocated가 나요. 29에서 본 포트 겹침이 PostgreSQL에서도 나요. pg가 5432번을 쓰는 중에 pg3을 같은 포트로 켜려고 하니, 컨테이너는 만들어졌지만 켜지지 못하고 오류가 났어요. docker ps -a로 보면 pg3은 Created에 머물러 있고, 5432번은 pg가 쓰고 있어요. PostgreSQL을 컴퓨터에 직접 설치해 둔 사람도 같은 오류를 만나요. 설치한 PostgreSQL이 5432번을 쓰고 있어서예요. 안 쓰는 쪽을 끄거나, 둘 다 써야 하면 3파트의 pg2처럼 -p 5433:5432로 내 컴퓨터 쪽 번호만 바꿔요. 컨테이너 안의 PostgreSQL은 그대로 5432에서 기다려요. Created로 남은 pg3은 docker rm pg3으로 지워요. 긴 오류 줄은 화면 폭에 맞춰 줄만 바꿨어요." + REAL)
+o.append(caption("직접 설치한 PostgreSQL과 겹치면 address already in use로 나오기도 해요. docker ps에는 안 보여요.", t.y + t.h + 92, 3, size=26, color=SUB))
+W("x-port", o, "5432번을 이미 쓰고 있으면 port is already allocated가 나요. 1강에서 본 포트 겹침이 PostgreSQL에서도 나요. pg가 5432번을 쓰는 중에 pg3을 같은 포트로 켜려고 하니, 컨테이너는 만들어졌지만 켜지지 못하고 오류가 났어요. docker ps -a로 보면 pg3은 Created에 머물러 있고, 5432번은 pg가 쓰고 있어요. PostgreSQL을 컴퓨터에 직접 설치해 둔 사람도 포트가 겹쳐요. 이때는 docker ps에 아무것도 안 보이고, 글이 address already in use로 나오기도 해요. 안 쓰는 쪽을 끄거나, 둘 다 써야 하면 3파트의 pg2처럼 -p 5433:5432로 내 컴퓨터 쪽 번호만 바꿔요. 컨테이너 안의 PostgreSQL은 그대로 5432에서 기다려요. Created로 남은 pg3은 docker rm pg3으로 지워요. 긴 오류 줄은 화면 폭에 맞춰 줄만 바꿨어요." + REAL)
 
 o = frame("x-sql", EB5, "psql에서 자주 하는 실수 두 가지예요", C5)
 ss = S("s-semi")
@@ -1150,7 +1156,7 @@ o.append(t2.html())
 kp = next(i for i, r in enumerate(rows2) if r[1].startswith("Previous connection kept"))
 o.append(underline(2, t2.tx, t2.tx + t2.sw("Previous connection kept"), t2.top(kp) + t2.lp - 2, OR))
 o.append(p(f"position:absolute;left:984px;top:{t2.y + t2.h + 26}px;width:840px;font-size:25px;line-height:1.5;color:{INK}", "없는 이름이라 못 옮기고, 원래 있던 postgres에 그대로 남아요. \\l로 이름을 보고 다시 쳐요.", bi("rise", 2)))
-W("x-sql", o, "psql에서 자주 하는 실수 두 가지예요. 왼쪽은 SELECT 끝의 세미콜론을 빠뜨리고 Enter를 친 모습이에요. 실행되지 않고 표시가 shop=#에서 shop-#로 바뀌었어요. 문장이 아직 안 끝났으니 더 치라는 뜻이에요. 세미콜론만 치고 Enter를 누르면 앞 줄과 이어서 실행돼요. 33 MySQL에서 화살표 표시가 나온 것과 같아요. 오른쪽은 백슬래시 c 뒤에 shop을 shopp로 잘못 친 모습이에요. database shopp does not exist, 그런 데이터베이스가 없다는 오류가 나고, Previous connection kept, 원래 연결을 그대로 둔다고 나와요. 표시가 여전히 postgres=#예요. 백슬래시 l로 이름을 확인하고 다시 쳐요. 백슬래시 명령에는 세미콜론이 필요 없다는 것도 같이 기억해요. 긴 오류 줄은 화면 폭에 맞춰 줄만 바꿨어요." + REAL)
+W("x-sql", o, "psql에서 자주 하는 실수 두 가지예요. 왼쪽은 SELECT 끝의 세미콜론을 빠뜨리고 Enter를 친 모습이에요. 실행되지 않고 표시가 shop=#에서 shop-#로 바뀌었어요. 문장이 아직 안 끝났으니 더 치라는 뜻이에요. 세미콜론만 치고 Enter를 누르면 앞 줄과 이어서 실행돼요. 5강 MySQL에서 화살표 표시가 나온 것과 같아요. 오른쪽은 백슬래시 c 뒤에 shop을 shopp로 잘못 친 모습이에요. database shopp does not exist, 그런 데이터베이스가 없다는 오류가 나고, Previous connection kept, 원래 연결을 그대로 둔다고 나와요. 표시가 여전히 postgres=#예요. 백슬래시 l로 이름을 확인하고 다시 쳐요. 백슬래시 명령에는 세미콜론이 필요 없다는 것도 같이 기억해요. 긴 오류 줄은 화면 폭에 맞춰 줄만 바꿨어요." + REAL)
 
 o = frame("x-old", EB5, "예전 글처럼 /var/lib/postgresql/data에 붙이면 18은 켜지지 않아요", C5)
 OLDV = "-v old-data:/var/lib/postgresql/data"
@@ -1201,7 +1207,7 @@ yb = max(t.y + t.h, t3.y + t3.h) + 40
 o.append(f'<div{bi("rise", 4)} style="position:absolute;left:96px;top:{yb}px;width:1728px;padding:22px 28px;border-radius:14px;background:{VOBG};border-left:6px solid {VO}">'
          + p(f"font-size:27px;font-weight:700;line-height:1.5;color:{INK}", "POSTGRES_로 시작하는 -e는 데이터 폴더가 비어 있을 때 한 번만 읽어요.")
          + p(f"font-size:24px;line-height:1.5;color:{SUB}", "처음부터 다시 하려면 docker volume rm pg-data로 볼륨까지 지워요. 넣어 둔 데이터도 같이 지워져요.") + '</div>')
-W("x-trap", o, "볼륨에 데이터가 있으면 바꾼 비밀번호는 무시돼요. 4파트의 pg를 지우고, 같은 pg-data 볼륨을 붙인 채 POSTGRES_PASSWORD만 new5678로 바꿔 다시 켰어요. logs에 Skipping initialization이 보여요. 데이터 폴더에 이미 데이터베이스가 있어서 처음 준비를 건너뛰었다는 뜻이에요. 비밀번호를 정하는 일도 그 처음 준비 안에 있어서, 이번 -e는 쓰이지 않았어요. 오른쪽 위처럼 밖에서 new5678로 들어가면 password authentication failed가 나요. 처음에 정한 cafe1234로 들어가면 shop의 주문 두 개가 그대로 보여요. POSTGRES_USER, POSTGRES_DB도 똑같이 처음 한 번만 읽어요. 33 MySQL의 MYSQL_ROOT_PASSWORD도 같은 함정이 있었어요. 처음부터 다시 하고 싶으면 docker volume rm pg-data로 볼륨까지 지워요. 넣어 둔 데이터도 같이 사라지니 연습용일 때만 해요. 비밀번호를 SQL로 바꾸는 방법도 있지만 이 챕터에서는 다루지 않아요. 오른쪽 접속 명령은 3파트와 같아서 앞부분을 …로 줄였어요." + REAL)
+W("x-trap", o, "볼륨에 데이터가 있으면 바꾼 비밀번호는 무시돼요. 4파트의 pg를 지우고, 같은 pg-data 볼륨을 붙인 채 POSTGRES_PASSWORD만 new5678로 바꿔 다시 켰어요. logs에 Skipping initialization이 보여요. 데이터 폴더에 이미 데이터베이스가 있어서 처음 준비를 건너뛰었다는 뜻이에요. 비밀번호를 정하는 일도 그 처음 준비 안에 있어서, 이번 -e는 쓰이지 않았어요. 오른쪽 위처럼 밖에서 new5678로 들어가면 password authentication failed가 나요. 처음에 정한 cafe1234로 들어가면 shop의 주문 두 개가 그대로 보여요. POSTGRES_USER, POSTGRES_DB도 똑같이 처음 한 번만 읽어요. 5강 MySQL의 MYSQL_ROOT_PASSWORD도 같은 함정이 있었어요. 처음부터 다시 하고 싶으면 docker volume rm pg-data로 볼륨까지 지워요. 넣어 둔 데이터도 같이 사라지니 연습용일 때만 해요. 비밀번호를 SQL로 바꾸는 방법도 있지만 이 챕터에서는 다루지 않아요. 오른쪽 접속 명령은 3파트와 같아서 앞부분을 …로 줄였어요." + REAL)
 
 # =====================================================================
 # part 6: real tasks
@@ -1244,24 +1250,24 @@ o.append(ed2)
 o.append(lband(1, g2, 2, color=GR))
 lgi = [l for l in RA("i-logs")]
 ri = next(i for i, l in enumerate(lgi) if "running /docker-entrypoint-initdb.d" in l)
-logrows = [("$", P_CAFE, C("i-up")), ("d", "…"), ("$", P_CAFE, C("i-logs")), ("d", "…")] + [("o", l.replace("/usr/local/bin/docker-entrypoint.sh: ", "… ")) for l in lgi[ri:ri + 4]]
+logrows = [("$", P_CAFE, C("e-down")), ("d", "…"), ("$", P_CAFE, C("i-up")), ("d", "…"), ("$", P_CAFE, C("i-logs")), ("d", "…")] + [("o", l.replace("/usr/local/bin/docker-entrypoint.sh: ", "… ")) for l in lgi[ri:ri + 4]]
 t = Term(logrows, 96, g2["top"] + g2["h"] + 26, size=19, w=1000, lh=1.5, tid="t-ei1")
 o.append(t.html())
-t.band(4, order=2, color="rgba(127,209,139,.2)")
+t.band(6, order=2, color="rgba(127,209,139,.2)")
 isq = [l.rstrip() for l in RA("i-sql")]
 isq = [l for l in isq if not l.startswith("psql (18") and not l.startswith('Type "help"') and l.strip() and not l.startswith("cafe=# \\q")]
 rows2 = [("$", P_CAFE, C("i-sql"))] + psql_rows(isq)
 t2 = Term(rows2, 1140, 214, size=17, w=684, lh=1.5, tid="t-ei2")
 o.append(t2.html())
 mi = next(i for i, r in enumerate(rows2) if "americano" in r[1] and "4000" in r[1])
-o.append(link(3, t.x + t.w + 6, t.top(4) + t.lp / 2, t2.x - 6, t2.top(mi) + t2.lp / 2, GR))
+o.append(link(3, t.x + t.w + 6, t.top(6) + t.lp / 2, t2.x - 6, t2.top(mi) + t2.lp / 2, GR))
 o.append(caption("볼륨이 비어 있을 때만 실행해요. 다시 넣으려면 down -v 뒤에 up -d예요.", t2.y + t2.h + 40, 4, left=1140, width=684, size=27))
-W("e-init", o, "init 폴더에 SQL 파일을 두면 처음 켤 때 메뉴가 들어가요. 매번 메뉴 표를 손으로 만들기는 번거로워요. ~/cafe-pg 안에 init 폴더를 만들고 menu.sql에 CREATE TABLE과 INSERT 세 줄을 적어 뒀어요. compose.yaml의 volumes에 ./init:/docker-entrypoint-initdb.d 한 줄을 더해요. 30에서 배운 내 폴더 연결이에요. 앞 장 끝에서 down -v로 볼륨을 지웠으니 데이터 폴더가 비어 있어요. up -d로 켜고 logs를 보면 running docker-entrypoint-initdb.d/menu.sql 다음에 CREATE TABLE과 INSERT가 찍혀요. POSTGRES_DB로 정한 cafe 안에 실행돼요. 들어가서 백슬래시 dt와 SELECT를 치면 메뉴 세 개가 들어 있어요. 이 폴더도 5파트에서 본 비밀번호처럼 데이터 폴더가 비어 있을 때 처음 한 번만 실행해요. menu.sql을 고쳐서 다시 넣고 싶으면 down -v로 볼륨을 지우고 up -d를 쳐요. 33 MySQL에서도 같은 폴더 이름을 썼어요. logs는 필요한 줄만 옮겼고, 앞의 긴 경로는 …로 줄였어요." + REAL)
+W("e-init", o, "init 폴더에 SQL 파일을 두면 처음 켤 때 메뉴가 들어가요. 매번 메뉴 표를 손으로 만들기는 번거로워요. ~/cafe-pg 안에 init 폴더를 만들고 menu.sql에 CREATE TABLE과 INSERT 세 줄을 적어 뒀어요. compose.yaml의 volumes에 ./init:/docker-entrypoint-initdb.d 한 줄을 더해요. 2강에서 배운 내 폴더 연결이에요. 이 파일은 볼륨이 비어 있을 때만 실행돼요. 앞 장에서 쓰던 볼륨이 남아 있으니 먼저 down -v로 볼륨까지 지워요. 쌓인 주문도 같이 지워지니 연습할 때만 쳐요. up -d로 켜고 logs를 보면 running docker-entrypoint-initdb.d/menu.sql 다음에 CREATE TABLE과 INSERT가 찍혀요. POSTGRES_DB로 정한 cafe 안에 실행돼요. 들어가서 백슬래시 dt와 SELECT를 치면 메뉴 세 개가 들어 있어요. 이 폴더도 5파트에서 본 비밀번호처럼 데이터 폴더가 비어 있을 때 처음 한 번만 실행해요. menu.sql을 고쳐서 다시 넣고 싶으면 down -v로 볼륨을 지우고 up -d를 쳐요. 5강 MySQL에서도 같은 폴더 이름을 썼어요. logs는 필요한 줄만 옮겼고, 앞의 긴 경로는 …로 줄였어요." + REAL)
 
 # =====================================================================
 # wrap-up: MySQL comparison, trouble, cheatsheet
 # =====================================================================
-o = frame("m-cmp", "정리", "33 MySQL과 컨테이너 쪽에서 다른 점이에요", INK)
+o = frame("m-cmp", "정리", "5강 MySQL과 컨테이너 쪽에서 다른 점이에요", INK)
 cmp_rows = [("이미지", "mysql:8.4", "postgres:18", 1),
             ("관리자", "root", "postgres", 1),
             ("관리자 비밀번호", "MYSQL_ROOT_PASSWORD", "POSTGRES_PASSWORD", 1),
@@ -1272,8 +1278,8 @@ cmp_rows = [("이미지", "mysql:8.4", "postgres:18", 1),
             ("들어가기", "docker exec -it db mysql -u root -p", "docker exec -it pg psql -U postgres", 3),
             ("안에서 비밀번호", "물어요", "안 물어요", 3)]
 X0, X1, X2, RH = 96, 420, 1140, 78
-o.append(p(f"position:absolute;left:{X1}px;top:210px;font-size:28px;font-weight:700;color:{MY}", "33 MySQL"))
-o.append(p(f"position:absolute;left:{X2}px;top:210px;font-size:28px;font-weight:700;color:{PG}", "34 PostgreSQL"))
+o.append(p(f"position:absolute;left:{X1}px;top:210px;font-size:28px;font-weight:700;color:{MY}", "5강 MySQL"))
+o.append(p(f"position:absolute;left:{X2}px;top:210px;font-size:28px;font-weight:700;color:{PG}", "6강 PostgreSQL"))
 for i, (k, a_, b_, od) in enumerate(cmp_rows):
     y = 262 + i * RH
     o.append(f'<div style="position:absolute;left:96px;top:{y}px;width:1728px;height:1px;background:{LINE}"></div>')
@@ -1291,7 +1297,7 @@ for i, (k, a_, b_, od) in enumerate(cmp_rows):
         o.append(p(f"position:absolute;left:{x_}px;top:{y + 20}px;width:680px;{st}font-weight:700;color:{RED if hi and x_ == X2 else INK};white-space:nowrap", body, ra_))
 o.append(f'<div style="position:absolute;left:96px;top:{262 + len(cmp_rows) * RH}px;width:1728px;height:1px;background:{LINE}"></div>')
 o.append(f'<div{bi("fade", 2)} style="position:absolute;left:88px;top:{262 + 4 * RH + 4}px;width:1744px;height:{RH - 8}px;border-radius:10px;background:#A3313112"></div>')
-W("m-cmp", o, "33 MySQL과 컨테이너 쪽에서 다른 점이에요. 이미지와 관리자 이름이 달라요. MySQL은 root, PostgreSQL은 postgres예요. 관리자 비밀번호와 처음 만들 데이터베이스는 -e 이름만 다르고 하는 일은 같아요. 가장 헷갈리는 줄이 앱 계정이에요. MYSQL_USER는 관리자 root 옆에 일반 계정을 하나 더 만들어요. POSTGRES_USER는 관리자 이름 자체를 바꿔서, 그 계정이 관리자가 되고 postgres 계정은 생기지 않아요. 포트는 3306과 5432, 데이터 자리는 /var/lib/mysql과 /var/lib/postgresql이에요. 들어갈 때는 mysql 대신 psql을 쓰고, -u 대신 대문자 -U를 써요. MySQL은 컨테이너 안에서도 비밀번호를 물었지만 PostgreSQL 공식 이미지는 안에서 오는 접속을 묻지 않고 들여보내요. 밖에서 붙을 때는 둘 다 비밀번호가 필요해요.", ("cmp", "MySQL과 비교"))
+W("m-cmp", o, "5강 MySQL과 컨테이너 쪽에서 다른 점이에요. 이미지와 관리자 이름이 달라요. MySQL은 root, PostgreSQL은 postgres예요. 관리자 비밀번호와 처음 만들 데이터베이스는 -e 이름만 다르고 하는 일은 같아요. 가장 헷갈리는 줄이 앱 계정이에요. MYSQL_USER는 관리자 root 옆에 일반 계정을 하나 더 만들어요. POSTGRES_USER는 관리자 이름 자체를 바꿔서, 그 계정이 관리자가 되고 postgres 계정은 생기지 않아요. 포트는 3306과 5432, 데이터 자리는 /var/lib/mysql과 /var/lib/postgresql이에요. 들어갈 때는 mysql 대신 psql을 쓰고, -u 대신 대문자 -U를 써요. MySQL은 컨테이너 안에서도 비밀번호를 물었지만 PostgreSQL 공식 이미지는 안에서 오는 접속을 묻지 않고 들여보내요. 밖에서 붙을 때는 둘 다 비밀번호가 필요해요.", ("cmp", "MySQL과 비교"))
 
 o = frame("m-cmd", "정리", "SQL은 같고, 목록을 보는 명령만 달라요", INK)
 same = ["CREATE DATABASE shop;", "CREATE TABLE orders (…);", "INSERT INTO orders VALUES (…);", "SELECT * FROM orders;", "DROP TABLE orders;", "DROP DATABASE shop;"]
@@ -1313,7 +1319,7 @@ for i, (k, a_, b_) in enumerate(diff):
 o.append(f'<div style="position:absolute;left:{DX}px;top:{264 + len(diff) * 84}px;width:1104px;height:1px;background:{LINE}"></div>')
 o.append(pulse(1, "mc-same"))
 o.append(caption("PostgreSQL의 목록 명령은 \\로 시작하고 ;가 없어요.", 264 + len(diff) * 84 + 36, 3, left=DX, width=1104, size=28))
-W("m-cmd", o, "SQL은 같고, 목록을 보는 명령만 달라요. 왼쪽 문장들은 33과 34에서 글자 하나 다르지 않게 쳤어요. CREATE DATABASE, CREATE TABLE, INSERT, SELECT, DROP은 SQL이라는 같은 언어라서 그래요. 끝에 세미콜론을 붙이는 것도 같아요. 다른 건 오른쪽 표예요. MySQL은 SHOW DATABASES, USE처럼 SQL 모양의 명령을 쓰고, PostgreSQL의 psql은 백슬래시 l, 백슬래시 c처럼 백슬래시로 시작하는 짧은 명령을 써요. 백슬래시 명령은 psql이 직접 처리해서 세미콜론이 없어요. 한 문장만 실행할 때 MySQL은 -e, psql은 -c예요. 문장이 덜 끝났을 때 MySQL은 화살표, psql은 -#를 보여 줘요. 두 데이터베이스를 오갈 때 이 표만 기억하면 돼요.")
+W("m-cmd", o, "SQL은 같고, 목록을 보는 명령만 달라요. 왼쪽 문장들은 5강과 6강에서 글자 하나 다르지 않게 쳤어요. CREATE DATABASE, CREATE TABLE, INSERT, SELECT, DROP은 SQL이라는 같은 언어라서 그래요. 끝에 세미콜론을 붙이는 것도 같아요. 다른 건 오른쪽 표예요. MySQL은 SHOW DATABASES, USE처럼 SQL 모양의 명령을 쓰고, PostgreSQL의 psql은 백슬래시 l, 백슬래시 c처럼 백슬래시로 시작하는 짧은 명령을 써요. 백슬래시 명령은 psql이 직접 처리해서 세미콜론이 없어요. 한 문장만 실행할 때 MySQL은 -e, psql은 -c예요. 문장이 덜 끝났을 때 MySQL은 화살표, psql은 -#를 보여 줘요. 두 데이터베이스를 오갈 때 이 표만 기억하면 돼요.")
 
 o = frame("trouble", "정리", "막히면 이렇게 풀어요", RED)
 tr = [("connection to server on socket … failed", "켜는 중이라 아직 서버가 없어요", "logs에서 ready 보고 다시"),
@@ -1336,7 +1342,7 @@ for i, (q, a_, c_) in enumerate(tr):
     o.append(p(f"position:absolute;left:1300px;top:{y + 32}px;width:524px;{'font-family:' + MONO + ';font-size:23px;' if mono2 else 'font-size:25px;'}font-weight:700;color:{INK};white-space:nowrap", e(c_), ra_))
 o.append(f'<div style="position:absolute;left:96px;top:{262 + len(tr) * 94}px;width:1728px;height:1px;background:{LINE}"></div>')
 o.append(caption("무엇이든 막히면 docker ps -a로 켜져 있는지 보고, docker logs pg를 먼저 읽어요.", 262 + len(tr) * 94 + 30, 2, size=28))
-W("trouble", o, "오늘 만난 오류를 모았어요. connection to server on socket은 켜는 중이라 아직 서버가 없다는 뜻이에요. logs에서 ready to accept connections를 보고 다시 들어가요. password authentication failed는 비밀번호가 틀렸다는 뜻인데, 볼륨을 다시 쓰고 있다면 처음 켤 때 정한 비밀번호가 맞는 비밀번호예요. 켜자마자 Exited (1)이 되면 logs를 봐요. POSTGRES_PASSWORD가 보이면 -e가 빠진 거고, Error: in 18+가 보이면 예전 자리에 볼륨을 붙인 거예요. 5432 포트 겹침은 29에서 본 것과 같아요. 일반 계정으로 데이터베이스를 만들려고 하면 permission denied가 나요. 표시가 -#로 바뀌면 세미콜론만 치면 돼요. 무엇이든 막히면 docker ps -a와 docker logs pg부터 봐요.", ("trouble", "막힐 때"))
+W("trouble", o, "오늘 만난 오류를 모았어요. connection to server on socket은 켜는 중이라 아직 서버가 없다는 뜻이에요. logs에서 ready to accept connections를 보고 다시 들어가요. password authentication failed는 비밀번호가 틀렸다는 뜻인데, 볼륨을 다시 쓰고 있다면 처음 켤 때 정한 비밀번호가 맞는 비밀번호예요. 켜자마자 Exited (1)이 되면 logs를 봐요. POSTGRES_PASSWORD가 보이면 -e가 빠진 거고, Error: in 18+가 보이면 예전 자리에 볼륨을 붙인 거예요. 5432 포트 겹침은 1강에서 본 것과 같아요. 일반 계정으로 데이터베이스를 만들려고 하면 permission denied가 나요. 표시가 -#로 바뀌면 세미콜론만 치면 돼요. 무엇이든 막히면 docker ps -a와 docker logs pg부터 봐요.", ("trouble", "막힐 때"))
 
 o = frame("cheatsheet", "정리", "한 장 요약", INK)
 groups = [("켜고 들어가기", PG, [("docker run -d --name pg -e POSTGRES_PASSWORD=… -p 5432:5432", "관리자 비밀번호를 주고 켜기"), ("docker logs pg", "ready 두 번 보기"), ("docker exec -it pg psql -U postgres", "관리자로 들어가기"), ("-d shop / -c \"…\"", "데이터베이스 고르기 / 한 문장만")]),
@@ -1354,7 +1360,7 @@ for i, (t_, c, rows) in enumerate(groups):
         o.append(p(f"position:absolute;left:{x}px;top:{y + 42}px;width:{GW[i]}px;font-size:23px;color:{SUB}", e(d_)))
 o.append(caption("SQL은 MySQL과 같아요. 목록 명령과 계정, 데이터 자리만 챙기면 돼요.", 820, None, size=32))
 o.append(caption("나중에는 파이썬 코드에서 이 데이터베이스에 붙어 주문을 넣고 꺼내 봐요.", 880, None, size=28, color=SUB))
-W("cheatsheet", o, "오늘 쓴 것을 세 묶음으로 모았어요. 왼쪽은 켜고 들어가기예요. docker run에 POSTGRES_PASSWORD를 꼭 주고, logs에서 ready를 본 뒤 docker exec -it pg psql -U postgres로 들어가요. 가운데는 psql 안에서 쓰는 백슬래시 명령이에요. 오른쪽은 데이터를 지키는 방법이에요. 18부터는 볼륨을 /var/lib/postgresql에 붙여요. compose down으로는 볼륨이 남고, down -v를 쳐야 볼륨까지 지워져요. init 폴더의 SQL 파일은 처음 켤 때 한 번 실행돼요. SQL 문장은 33 MySQL과 같으니, 목록 명령과 계정, 데이터 자리만 챙기면 돼요. 나중에는 파이썬 코드에서 이 데이터베이스에 붙어 볼 거예요.")
+W("cheatsheet", o, "오늘 쓴 것을 세 묶음으로 모았어요. 왼쪽은 켜고 들어가기예요. docker run에 POSTGRES_PASSWORD를 꼭 주고, logs에서 ready를 본 뒤 docker exec -it pg psql -U postgres로 들어가요. 가운데는 psql 안에서 쓰는 백슬래시 명령이에요. 오른쪽은 데이터를 지키는 방법이에요. 18부터는 볼륨을 /var/lib/postgresql에 붙여요. compose down으로는 볼륨이 남고, down -v를 쳐야 볼륨까지 지워져요. init 폴더의 SQL 파일은 처음 켤 때 한 번 실행돼요. SQL 문장은 5강 MySQL과 같으니, 목록 명령과 계정, 데이터 자리만 챙기면 돼요. 나중에는 파이썬 코드에서 이 데이터베이스에 붙어 볼 거예요.")
 
 # =====================================================================
 # toc
@@ -1363,7 +1369,7 @@ page = {sid: i + 1 for i, sid in enumerate(ORDER)}
 PL = [(C1, EB1[3:], "pull, run, -e, logs, psql로 들어가기", "r-pull", "r-psql"),
       (C2, EB2[3:], "CREATE DATABASE, \\c, \\l, CREATE TABLE, \\dt, \\d, INSERT, SELECT, DROP", "s-meta", "s-drop"),
       (C3, EB3[3:], "postgres와 일반 계정, POSTGRES_USER, bash로, 밖에서 비밀번호, -c 한 문장", "u-roles", "a-oneshot"),
-      (C4, EB4[3:], "지우면 사라지는 표, /var/lib/postgresql, compose.yaml", "v-gone", "c-up"),
+      (C4, EB4[3:], "이름 없는 볼륨, /var/lib/postgresql, compose.yaml", "v-gone", "c-up"),
       (C5, EB5[3:], "비밀번호 빠짐, 너무 빨리 접속, 5432 겹침, 세미콜론, 18의 볼륨 자리, 남은 볼륨", "x-nopw", "x-trap"),
       (C6, EB6[3:], "다음 날에도 남는 주문, init 폴더로 메뉴 채우기", "e-day", "e-init")]
 plist = [x for x in PL if x[3] in page and x[4] in page]
@@ -1380,9 +1386,9 @@ if "m-cmp" in page:
     o.append(p(f"position:absolute;left:96px;top:{214 + len(plist) * 122 + 34}px;font-size:26px;color:{SUB}", f"{page['why']}–{page['big']}쪽은 들어가기, {page['m-cmp']}–{page['cheatsheet']}쪽은 MySQL과 비교, 막힐 때, 한 장 요약이에요."))
 o = [x for x in o if 'id="eyebrow"' not in x]
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(o) + f"\n<aside>{e('여섯 파트로 나눴어요. 33 MySQL과 같은 순서예요. 1파트에서 PostgreSQL 컨테이너를 켜고 psql로 들어가요. 2파트에서 데이터베이스와 표를 만들고 주문을 넣었다 지워요. 3파트에서 관리자 계정과 일반 계정, 여러 가지 접속 방법을 봐요. 4파트에서 볼륨으로 데이터를 지키고 compose로 옮겨요. 5파트는 자주 나는 오류, 6파트는 실제 상황 예제예요. 끝에 MySQL과 다른 점을 표로 모아요.')}</aside>\n</section>\n")
+    f.write("\n".join(o) + f"\n<aside>{e('여섯 파트로 나눴어요. 5강 MySQL과 같은 순서예요. 1파트에서 PostgreSQL 컨테이너를 켜고 psql로 들어가요. 2파트에서 데이터베이스와 표를 만들고 주문을 넣었다 지워요. 3파트에서 관리자 계정과 일반 계정, 여러 가지 접속 방법을 봐요. 4파트에서 볼륨으로 데이터를 지키고 compose로 옮겨요. 5파트는 자주 나는 오류, 6파트는 실제 상황 예제예요. 끝에 MySQL과 다른 점을 표로 모아요.')}</aside>\n</section>\n")
 
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-12T00:00:00Z"}, "lists": "css", "title": "Docker 4 (PostgreSQL 컨테이너로 데이터베이스 쓰기)", "order": ORDER,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-12T00:00:00Z"}, "lists": "css", "title": "PostgreSQL 컨테이너 사용하기", "order": ORDER,
         "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

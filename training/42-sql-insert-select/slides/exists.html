@@ -11,7 +11,7 @@
 <div data-build-in="spot order 3" data-pad="12" data-r="18px" data-dim="0.55" style="position:absolute;left:1030px;top:478px;width:400px;height:8px"></div>
 <p style="position:absolute;left:96px;top:664px;width:380px;font-size:26px;font-weight:700;color:#5B6270;white-space:nowrap"></p>
 <p style="position:absolute;left:496px;top:664px;width:680px;font-size:26px;font-weight:700;color:#5B6270;white-space:nowrap">EXISTS</p>
-<p style="position:absolute;left:1196px;top:664px;width:608px;font-size:26px;font-weight:700;color:#5B6270;white-space:nowrap">IN (41)</p>
+<p style="position:absolute;left:1196px;top:664px;width:608px;font-size:26px;font-weight:700;color:#5B6270;white-space:nowrap">IN (6강)</p>
 <div style="position:absolute;left:96px;top:716px;width:1728px;height:2px;background:#DCD8CE"></div>
 <p data-build-in="rise order 4" data-delay="0" id="ex-tb-r0c0" style="position:absolute;left:96px;top:735px;width:380px;font-size:28px;font-weight:700;line-height:1.35;color:#1D2330;white-space:nowrap">안쪽이 묻는 것</p>
 <p data-build-in="rise order 4" data-delay="0" id="ex-tb-r0c1" style="position:absolute;left:496px;top:735px;width:680px;font-size:28px;font-weight:400;line-height:1.35;color:#4A5262;white-space:nowrap">이 회원 줄이 있나요? (t, f)</p>
@@ -22,5 +22,5 @@
 <p data-build-in="rise order 4" data-delay="70" id="ex-tb-r1c2" style="position:absolute;left:1196px;top:811px;width:608px;font-size:28px;font-weight:400;line-height:1.35;color:#4A5262;white-space:nowrap">안 씀, 혼자 실행돼요</p>
 <div style="position:absolute;left:96px;top:868px;width:1728px;height:2px;background:#DCD8CE"></div>
 <div data-build-in="spot-off order 4" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
-<aside>11월에 13번 강좌를 신청한 회원은 EXISTS로 찾아도, 41에서 배운 IN으로 찾아도 같은 두 사람이에요. 왼쪽 EXISTS는 안쪽 WHERE에 e.member_id = m.member_id를 적어서 바깥 회원과 이었어요. 이 줄이 있어야 회원마다 질문이 달라져요. 오른쪽 IN은 안쪽이 혼자 실행돼서 회원 번호 목록을 만들고, 바깥이 그 목록에 든 회원을 골라요. 결과는 손현우와 한수아, 같은 두 줄이에요. 이 정도 질문은 어느 쪽으로 써도 돼요. 차이는 목록에 NULL이 섞일 때 드러나요. 다음 두 장에서 봐요. psql 화면은 tools/demo.py로 실제 Docker와 PostgreSQL 18을 실행한 결과예요.</aside>
+<aside>11월에 13번 강좌를 신청한 회원은 EXISTS로 찾아도, 6강에서 배운 IN으로 찾아도 같은 두 사람이에요. 왼쪽 EXISTS는 안쪽 WHERE에 e.member_id = m.member_id를 적어서 바깥 회원과 이었어요. 이 줄이 있어야 회원마다 질문이 달라져요. 오른쪽 IN은 안쪽이 혼자 실행돼서 회원 번호 목록을 만들고, 바깥이 그 목록에 든 회원을 골라요. 결과는 손현우와 한수아, 같은 두 줄이에요. 이 정도 질문은 어느 쪽으로 써도 돼요. 차이는 목록에 NULL이 섞일 때 드러나요. 다음 두 장에서 봐요. psql 화면은 tools/demo.py로 실제 Docker와 PostgreSQL 18을 실행한 결과예요.</aside>
 </section>

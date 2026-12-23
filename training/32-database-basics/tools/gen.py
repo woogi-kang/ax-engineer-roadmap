@@ -569,14 +569,14 @@ def code_line(x, y, html_, size=40, attrs="", color=INK):
 # cover
 # =====================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px">',
-       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#7FD1C8", "풀스택 AI/AX 엔지니어 · 32"),
+       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#7FD1C8", "풀스택 AI/AX 엔지니어 · Docker와 데이터베이스 4강"),
        f'<h1{SLAM(1)} style="position:absolute;left:128px;top:360px;font-size:100px;font-weight:900;line-height:1.15;color:#F6F5F1">데이터베이스 기초</h1>',
        p("position:absolute;left:128px;top:500px;font-size:52px;font-weight:700;line-height:1.3;color:#F6F5F1", "표, 타입, 기본 키,<br>SQL 맛보기"),
        p("position:absolute;left:128px;top:680px;font-size:32px;line-height:1.5;color:#BFC6D4", "MySQL과 PostgreSQL에서 똑같이 도는 SQL을 읽어요")]
 t1 = DT("my", Q("select", "my"), 1060, 150, size=26, w=736, tid="cov-my")
 t2 = DT("pg", Q("select", "pg"), 1060, t1.y + t1.h + 30, size=26, w=736, tid="cov-pg")
 cov += [t1.html(), t2.html(), shine(2, "cov-my")]
-W("cover", cov, "32 챕터는 데이터베이스 기초예요. 지금까지 주문은 파이썬 리스트와 딕셔너리에 담았어요. 프로그램을 끄면 그 값은 사라져요. 오늘은 데이터를 오래 담아 두는 데이터베이스가 무엇인지 보고, 표, 행, 열, 타입, 기본 키 같은 낱말을 익혀요. 그리고 SQL 네 문장으로 표를 만들고 넣고 꺼내는 화면을 읽어요. 오른쪽처럼 MySQL과 PostgreSQL 두 서버에 같은 문장을 보내면 같은 표가 나와요. 직접 서버를 켜고 쳐 보는 건 33(MySQL)과 34(PostgreSQL)에서 해요." + REAL, ("intro", "들어가기"))
+W("cover", cov, "이번 강의는 Docker와 데이터베이스 4강, 데이터베이스 기초예요. 지금까지 주문은 파이썬 리스트와 딕셔너리에 담았어요. 프로그램을 끄면 그 값은 사라져요. 오늘은 데이터를 오래 담아 두는 데이터베이스가 무엇인지 보고, 표, 행, 열, 타입, 기본 키 같은 낱말을 익혀요. 그리고 SQL 네 문장으로 표를 만들고 넣고 꺼내는 화면을 읽어요. 오른쪽처럼 MySQL과 PostgreSQL 두 서버에 같은 문장을 보내면 같은 표가 나와요. 직접 서버를 켜고 쳐 보는 건 5강(MySQL)과 6강(PostgreSQL)에서 해요." + REAL, ("intro", "들어가기"))
 
 ORDER.append("toc")   # written last, after page numbers are known
 
@@ -603,7 +603,7 @@ o.append(f'<div{bi("fade", 2)} style="position:absolute;left:{MX + 3}px;top:{MYY
          + p(f"font-size:30px;color:{SUB}", "메모리를 비우면서 orders도 사라져요") + '</div>')
 o += tag(t, 2, "다시 빈 리스트부터", OR, 3, at=t.x + 470, gap=36)
 o.append(caption("어제 받은 주문을 오늘도 보려면, 프로그램 밖 어딘가에 따로 담아 둬야 해요.", t.y + t.h + 60, 4, size=32))
-W("why", o, "프로그램이 끝나면 리스트에 담은 주문도 사라져요. 13에서 배운 append로 orders 리스트에 주문 두 개를 담고 찍었어요. 이 값은 프로그램이 실행되는 동안 컴퓨터 메모리에만 있어요. 프로그램이 끝나면 파이썬이 메모리를 비우면서 orders도 같이 없어져요. 그래서 다시 실행하면 orders = []부터 새로 시작하고, 두 번째 실행에도 주문은 두 개뿐이에요. 카페라면 어제 받은 주문, 회원, 매출을 오늘도 봐야 해요. 프로그램 밖에 데이터를 따로 담아 두는 곳이 필요해요. 그곳이 오늘 배울 데이터베이스예요. 터미널 출력은 uv run main.py를 두 번 실제로 실행한 결과예요.")
+W("why", o, "프로그램이 끝나면 리스트에 담은 주문도 사라져요. 파이썬 프로그래밍 2강에서 배운 append로 orders 리스트에 주문 두 개를 담고 찍었어요. 이 값은 프로그램이 실행되는 동안 컴퓨터 메모리에만 있어요. 프로그램이 끝나면 파이썬이 메모리를 비우면서 orders도 같이 없어져요. 그래서 다시 실행하면 orders = []부터 새로 시작하고, 두 번째 실행에도 주문은 두 개뿐이에요. 카페라면 어제 받은 주문, 회원, 매출을 오늘도 봐야 해요. 프로그램 밖에 데이터를 따로 담아 두는 곳이 필요해요. 그곳이 오늘 배울 데이터베이스예요. 터미널 출력은 uv run main.py를 두 번 실제로 실행한 결과예요.")
 
 # =====================================================================
 # big picture
@@ -686,10 +686,10 @@ html_, g = sheet(ax + 190, SY - 16, COLS, ORD, "fr-tab", [130, 300, 160], size=3
 o.append(html_)
 o.append(p(f"position:absolute;left:{g['x'] + g['w'] + 44}px;top:{SY + 90}px;width:{1824 - g['x'] - g['w'] - 44}px;font-size:28px;line-height:1.6;color:{SUB}", "시트 한 장을<br>데이터베이스에서는<br><b style=\"color:" + INK + "\">표(테이블)</b>라고 불러요.", bi("fade", 1) + DELAY(150)))
 o.append(f'<div style="position:absolute;left:96px;top:640px;width:1728px;height:1px;background:{LINE}"></div>')
-o.append(p(f"position:absolute;left:96px;top:676px;width:1728px;font-size:34px;font-weight:700;line-height:1.5;color:{INK}", "표끼리 번호로 이어서 쓸 수 있어서 관계형(Relational, RDB)이라고 불러요.", bi("fade", 2)))
-o.append(p(f"position:absolute;left:96px;top:750px;width:1728px;font-size:28px;line-height:1.6;color:{SUB}", "주문 표에 메뉴 번호만 적고, 가격은 메뉴 표에서 찾아오는 식이에요. 표를 잇는 방법(JOIN)은 이 챕터에서 다루지 않아요.", bi("fade", 2)))
+o.append(p(f"position:absolute;left:96px;top:676px;width:1728px;font-size:34px;font-weight:700;line-height:1.5;color:{INK}", "표를 수학에서 관계(relation)라고 불러서 관계형(Relational, RDB)이에요.", bi("fade", 2)))
+o.append(p(f"position:absolute;left:96px;top:750px;width:1728px;font-size:28px;line-height:1.6;color:{SUB}", "표를 여러 개 두고 이어서 쓸 수도 있어요. 주문 표에 메뉴 번호만 적고, 가격은 메뉴 표에서 찾아와요. 잇는 방법(JOIN)은 뒤의 SQL 강의에서 배워요.", bi("fade", 2)))
 o.append(p(f"position:absolute;left:96px;top:880px;width:1728px;font-size:28px;line-height:1.6;color:{GRAY}", "MySQL과 PostgreSQL은 둘 다 관계형이에요. 표가 아닌 모양으로 담는 데이터베이스는 NoSQL이라고 따로 불러요.", bi("fade", 3)))
-W("f-rdb", o, "관계형 데이터베이스는 데이터를 표에 담아요. 엑셀 시트를 떠올리면 쉬워요. 맨 위 줄에 항목 이름을 적고, 아래로 주문을 한 줄씩 적어요. 데이터베이스에서는 이런 시트 한 장을 표, 영어로 테이블이라고 불러요. 이 표의 이름은 orders예요. 표끼리 번호로 이어서 쓸 수 있어서 관계형 데이터베이스, 줄여서 RDB라고 불러요. 예를 들어 주문 표에 메뉴 번호만 적어 두고, 가격은 메뉴 표에서 찾아오는 식이에요. 표를 잇는 방법은 이 챕터에서 다루지 않아요. MySQL과 PostgreSQL은 둘 다 관계형이라서 오늘 배우는 낱말이 그대로 통해요.")
+W("f-rdb", o, "관계형 데이터베이스는 데이터를 표에 담아요. 엑셀 시트를 떠올리면 쉬워요. 맨 위 줄에 항목 이름을 적고, 아래로 주문을 한 줄씩 적어요. 데이터베이스에서는 이런 시트 한 장을 표, 영어로 테이블이라고 불러요. 이 표의 이름은 orders예요. 수학에서 이런 표를 관계, 영어로 릴레이션이라고 불러서 관계형 데이터베이스, 줄여서 RDB라고 해요. 3파트의 오류 글에 relation이라는 낱말이 나와요. 그때 표라고 읽으면 돼요. 표를 여러 개 두고 이어서 쓸 수도 있어요. 주문 표에 메뉴 번호만 적어 두고, 가격은 메뉴 표에서 찾아오는 식이에요. 잇는 방법은 뒤의 SQL 강의에서 배워요. MySQL과 PostgreSQL은 둘 다 관계형이라서 오늘 배우는 낱말이 그대로 통해요.")
 
 o = frame("f-rowcol", EB1, "가로 한 줄이 행(row), 세로 한 줄이 열(column)이에요", C1)
 html_, g = sheet(96, 230, COLS, ORD3, "rc", [180, 380, 220], size=46, rh=112, name="orders")
@@ -706,11 +706,11 @@ o.append(p(f"position:absolute;left:{cmx}px;top:{g['y'] + g['h'] + 82:.0f}px;fon
 o.append(spot_off(3))
 PX0 = 1000
 code = ['orders = [', '    {"id": 1, "menu": "latte", "qty": 2},', '    {"id": 2, "menu": "americano", "qty": 1},', '    {"id": 3, "menu": "cake", "qty": 1},', ']']
-ed, g2 = editor("rc-py", "15의 딕셔너리 리스트", code, PX0, 230, 814, fs=25, color=PY, attrs=bi("rise", 3), nums=False)
+ed, g2 = editor("rc-py", "파이썬 프로그래밍 4강의 딕셔너리 리스트", code, PX0, 230, 814, fs=25, color=PY, attrs=bi("rise", 3), nums=False)
 o.append(ed)
 o.append(lband(4, g2, 3, 1, C1))
 o.append(p(f"position:absolute;left:{PX0}px;top:{g['y'] + g['h'] + 50:.0f}px;width:814px;font-size:27px;font-weight:700;line-height:1.5;color:{INK}", "딕셔너리 하나가 행, 키가 열이에요.", bi("fade", 4)))
-W("f-rowcol", o, "가로 한 줄이 행, 세로 한 줄이 열이에요. 표의 가로 한 줄을 행, 영어로 row라고 해요. 주문 하나가 행 하나예요. 레코드라고도 불러요. 주문이 늘면 표가 아래로 한 줄씩 길어져요. 세로 한 줄은 열, 영어로 column이에요. id, menu, qty처럼 항목 하나가 열 하나예요. 필드라고도 해요. 맨 위에 적힌 이름이 그 열의 이름이에요. 15에서 배운 딕셔너리 리스트와 같은 모양이에요. 딕셔너리 하나가 행이고, 키 이름이 열이에요. 다른 점은 표에서는 모든 행이 같은 열을 가진다는 거예요.")
+W("f-rowcol", o, "가로 한 줄이 행, 세로 한 줄이 열이에요. 표의 가로 한 줄을 행, 영어로 row라고 해요. 주문 하나가 행 하나예요. 레코드라고도 불러요. 주문이 늘면 표가 아래로 한 줄씩 길어져요. 세로 한 줄은 열, 영어로 column이에요. id, menu, qty처럼 항목 하나가 열 하나예요. 필드라고도 해요. 맨 위에 적힌 이름이 그 열의 이름이에요. 파이썬 프로그래밍 4강에서 배운 딕셔너리 리스트와 같은 모양이에요. 딕셔너리 하나가 행이고, 키 이름이 열이에요. 다른 점은 표에서는 모든 행이 같은 열을 가진다는 거예요.")
 
 o = frame("f-type", EB1, "열마다 담을 값의 타입을 미리 정해 둬요", C1)
 html_, g = sheet(96, 230, COLS, ORD, "ft", [180, 380, 200], size=40, rh=96, types=TYPES, name="orders")
@@ -726,7 +726,7 @@ o.append(f'<div style="position:absolute;left:96px;top:660px;width:1728px;height
 o.append(p(f"position:absolute;left:96px;top:696px;width:1728px;font-size:34px;font-weight:700;line-height:1.5;color:{INK}", "파이썬 리스트는 아무 값이나 담지만, 표의 열은 정한 타입만 받아요.", bi("fade", 3)))
 o.append(p(f"position:absolute;left:96px;top:770px;width:1728px;font-size:28px;line-height:1.6;color:{SUB}", "qty 열에 'many' 같은 글자를 넣으면 서버가 막아요. 3파트에서 실제 오류를 봐요.", bi("fade", 3)))
 o.append(p(f"position:absolute;left:96px;top:880px;width:1728px;font-size:26px;line-height:1.6;color:{GRAY}", "INT와 VARCHAR는 MySQL과 PostgreSQL에서 이름이 같아요. 날짜, 소수 같은 타입도 있지만 이 챕터에서는 두 가지만 써요.", bi("fade", 3)))
-W("f-type", o, "열마다 담을 값의 타입을 미리 정해 둬요. 표의 열 이름 아래 회색 글자가 열의 타입이에요. INT는 정수예요. 12에서 배운 파이썬의 int와 같아요. VARCHAR(20)은 20자까지의 글자예요. 파이썬의 str과 같고, 괄호 안 숫자가 최대 글자 수예요. 파이썬 리스트에는 숫자와 글자를 섞어 담을 수 있지만, 표의 열은 정한 타입만 받아요. 수량 칸에 many 같은 글자를 넣으면 서버가 막아 줘요. INT와 VARCHAR는 MySQL과 PostgreSQL에서 이름이 같아요. 날짜나 소수 같은 타입도 있지만 이 챕터에서는 두 가지만 써요.")
+W("f-type", o, "열마다 담을 값의 타입을 미리 정해 둬요. 표의 열 이름 아래 회색 글자가 열의 타입이에요. INT는 정수예요. 파이썬 프로그래밍 1강에서 배운 파이썬의 int와 같아요. VARCHAR(20)은 20자까지의 글자예요. 파이썬의 str과 같고, 괄호 안 숫자가 최대 글자 수예요. 파이썬 리스트에는 숫자와 글자를 섞어 담을 수 있지만, 표의 열은 정한 타입만 받아요. 수량 칸에 many 같은 글자를 넣으면 서버가 막아 줘요. INT와 VARCHAR는 MySQL과 PostgreSQL에서 이름이 같아요. 날짜나 소수 같은 타입도 있지만 이 챕터에서는 두 가지만 써요.")
 
 o = frame("f-pk", EB1, "기본 키(Primary Key)는 행마다 다른 번호예요", C1)
 html_, g = sheet(96, 250, ["menu", "qty"], [("latte", "2"), ("latte", "2")], "pk0", [300, 180], size=38, rh=92, name="id 없는 표", ncol=GRAY)
@@ -737,10 +737,10 @@ o.append(html_)
 o.append(ring(3, g2["cx"][0] + 30, row_y(g2, 1) + 14, 90, 64, VO))
 o.append(p(f"position:absolute;left:1000px;top:{g2['y'] + g2['h'] + 36:.0f}px;width:824px;font-size:32px;font-weight:700;line-height:1.5;color:{VO}", "2번 주문을 지우면 돼요.", bi("fade", 3)))
 o.append(f'<div style="position:absolute;left:96px;top:780px;width:1728px;height:1px;background:{LINE}"></div>')
-rules = ["다른 행과 겹치면 안 돼요", "비워 둘 수 없어요", "카페 진동벨 번호처럼, 이 번호만 보면 행 하나가 정해져요"]
+rules = ["다른 행과 겹치면 안 돼요", "비워 둘 수 없어요", "영수증의 주문 번호처럼, 이 번호만 보면 행 하나가 정해져요"]
 o.append(f'<div{STAGGER(4, 100)} style="position:absolute;left:96px;top:812px;width:1728px;display:flex;flex-direction:column;gap:12px">'
          + "".join(p(f"font-size:30px;line-height:1.45;color:{INK}", f'<span style="color:{VO};font-weight:700">{i + 1}</span>&#160;&#160;{e(r)}') for i, r in enumerate(rules)) + '</div>')
-W("f-pk", o, "기본 키는 행마다 다른 번호예요. 영어로 Primary Key라고 해요. 왼쪽 표처럼 두 손님이 똑같이 라테 2잔을 주문하면 두 행이 완전히 같아져요. 한 분이 취소하면 어느 행을 지워야 할지 알 수 없어요. 그래서 행마다 겹치지 않는 번호 칸을 하나 둬요. 오른쪽 표의 id가 기본 키예요. 2번 주문을 취소한다고 말하면 행 하나가 정확히 정해져요. 카페 진동벨 번호와 같아요. 기본 키는 다른 행과 겹치면 안 되고, 비워 둘 수도 없어요. 같은 번호를 넣으면 서버가 막아요. 3파트에서 실제로 봐요.")
+W("f-pk", o, "기본 키는 행마다 다른 번호예요. 영어로 Primary Key라고 해요. 왼쪽 표처럼 두 손님이 똑같이 라테 2잔을 주문하면 두 행이 완전히 같아져요. 한 분이 취소하면 어느 행을 지워야 할지 알 수 없어요. 그래서 행마다 겹치지 않는 번호 칸을 하나 둬요. 오른쪽 표의 id가 기본 키예요. 2번 주문을 취소한다고 말하면 행 하나가 정확히 정해져요. 영수증에 찍힌 주문 번호처럼 한 번 쓰면 다시 쓰지 않는 번호로 정해요. 카페 진동벨 번호는 돌려받아 다음 손님에게 또 주니까 기본 키로 쓰면 겹쳐요. 기본 키는 다른 행과 겹치면 안 되고, 비워 둘 수도 없어요. 같은 번호를 넣으면 서버가 막아요. 3파트에서 실제로 봐요.")
 
 o = frame("f-tree", EB1, "서버 안에 데이터베이스가, 그 안에 표가 있어요", C1)
 o.append(f'<div id="ft-srv" style="position:absolute;left:96px;top:214px;width:1140px;height:760px;box-sizing:border-box;background:{MYBG};border:3px solid {MY};border-radius:24px"></div>')
@@ -783,8 +783,8 @@ o.append(f'<div{bi("rise", 5)} style="position:absolute;left:1180px;top:226px;wi
          + p(f"font-size:29px;line-height:1.55;color:{INK}", f'문장은 <b style="font-family:{MONO};color:{OR}">;</b>로 끝나요.<br>;가 나와야 서버가 실행해요.')
          + p(f"font-size:29px;line-height:1.55;color:{INK}", "SQL 낱말은 대문자로 쓰는 게 약속이에요.<br>소문자로 써도 돌아가요.")
          + p(f"font-size:29px;line-height:1.55;color:{INK}", f'글자 값은 <b style="font-family:{MONO};color:{MAG}">\'latte\'</b>처럼<br>작은따옴표로 감싸요.')
-         + p(f"margin-top:auto;padding-top:26px;border-top:2px solid {LINE};font-size:26px;line-height:1.55;color:{SUB}", "이 챕터에서는 화면을 읽기만 해요.<br>서버를 켜고 직접 치는 건 33, 34에서 해요.") + '</div>')
-W("s-intro", o, "SQL은 서버에 보내는 부탁 문장이에요. 오늘은 네 문장만 봐요. CREATE DATABASE로 데이터베이스를 만들고, CREATE TABLE로 표를 만들어요. INSERT로 표에 행을 넣고, SELECT로 꺼내요. 이 네 문장은 MySQL과 PostgreSQL에서 글자 하나 안 바꾸고 똑같이 돌아요. 읽을 때 알아 둘 것이 세 가지 있어요. 문장은 세미콜론으로 끝나요. SQL 낱말은 대문자로 쓰는 게 약속이지만 소문자로 써도 돼요. 글자 값은 작은따옴표로 감싸요. 이 챕터에서는 실제로 실행한 화면을 읽기만 하고, 서버를 켜고 직접 치는 건 33, 34에서 해요.", ("p2", "SQL 네 문장 맛보기"))
+         + p(f"margin-top:auto;padding-top:26px;border-top:2px solid {LINE};font-size:26px;line-height:1.55;color:{SUB}", "실습 칸에서 이 문장들을 쳐 볼 수 있어요.<br>내 컴퓨터에 서버를 켜는 건 5강, 6강이에요.") + '</div>')
+W("s-intro", o, "SQL은 서버에 보내는 부탁 문장이에요. 오늘은 네 문장만 봐요. CREATE DATABASE로 데이터베이스를 만들고, CREATE TABLE로 표를 만들어요. INSERT로 표에 행을 넣고, SELECT로 꺼내요. 이 네 문장은 MySQL과 PostgreSQL에서 글자 하나 안 바꾸고 똑같이 돌아요. 읽을 때 알아 둘 것이 세 가지 있어요. 문장은 세미콜론으로 끝나요. SQL 낱말은 대문자로 쓰는 게 약속이지만 소문자로 써도 돼요. 글자 값은 작은따옴표로 감싸요. 화면은 모두 실제로 실행한 것이고, 사이트의 실습 칸에서 같은 문장을 쳐 볼 수 있어요. 내 컴퓨터에 서버를 켜고 치는 건 5강, 6강에서 해요.", ("p2", "SQL 네 문장 맛보기"))
 
 # --- CREATE DATABASE
 o = frame("s-db", EB2, "CREATE DATABASE로 cafe를 만들고, 그 안으로 들어가요", C2)
@@ -876,12 +876,12 @@ o += tag(t1, im[0], "menu, qty 열만", BL, 1, at=t1.x + 520, gap=24)
 o += tag(t1, im[1], "id가 2인 행만", OR, 2, at=t1.x + 560, gap=24)
 yb = max(t1.y + t1.h, t2.y + t2.h) + 40
 o.append(p(f"position:absolute;left:96px;top:{yb}px;width:1728px;font-size:30px;font-weight:700;line-height:1.6;color:{INK}", f'WHERE 뒤에 조건을 적어요. 같다는 파이썬의 <span style="font-family:{MONO}">==</span>와 달리 <span style="font-family:{MONO};color:{OR}">=</span> 하나예요.', bi("fade", 3)))
-W("s-select", o, "SELECT 뒤에 열을 고르고, WHERE로 행을 골라요. 별표 대신 열 이름을 쉼표로 적으면 그 열만 꺼내요. 첫 문장은 menu와 qty 두 열만 꺼냈어요. 두 번째 문장은 끝에 WHERE id = 2를 붙였어요. WHERE 뒤에 조건을 적으면 조건에 맞는 행만 나와요. 17에서 배운 if와 비슷해요. 다만 같다를 파이썬은 등호 두 개로 쓰고, SQL은 하나로 써요. 작다, 크다는 파이썬처럼 부등호를 써요. 4파트 예제에서 써 봐요. 행이 몇 개 나왔는지는 MySQL은 rows in set, PostgreSQL은 괄호 안 rows로 알려 줘요." + REAL)
+W("s-select", o, "SELECT 뒤에 열을 고르고, WHERE로 행을 골라요. 별표 대신 열 이름을 쉼표로 적으면 그 열만 꺼내요. 첫 문장은 menu와 qty 두 열만 꺼냈어요. 두 번째 문장은 끝에 WHERE id = 2를 붙였어요. WHERE 뒤에 조건을 적으면 조건에 맞는 행만 나와요. 파이썬 프로그래밍 6강에서 배운 if와 비슷해요. 다만 같다를 파이썬은 등호 두 개로 쓰고, SQL은 하나로 써요. 작다, 크다는 파이썬처럼 부등호를 써요. 4파트 예제에서 써 봐요. 행이 몇 개 나왔는지는 MySQL은 rows in set, PostgreSQL은 괄호 안 rows로 알려 줘요." + REAL)
 
 # --- compare with Python
 o = frame("s-py", EB2, "파이썬 리스트로 하던 일을 SQL로 하면 이렇게 돼요", C2)
 o.append(p(f"position:absolute;left:96px;top:226px;width:250px;font-size:26px;font-weight:700;color:{GRAY}", "하는 일"))
-o.append(p(f"position:absolute;left:360px;top:226px;font-size:26px;font-weight:700;color:{PY}", "파이썬 (15, 23)"))
+o.append(p(f"position:absolute;left:360px;top:226px;font-size:26px;font-weight:700;color:{PY}", "파이썬 (4강, 12강)"))
 o.append(p(f"position:absolute;left:1180px;top:226px;font-size:26px;font-weight:700;color:{C2}", "SQL"))
 cmpr = [("담을 곳 만들기", "orders = []", "CREATE TABLE orders (…);"),
         ("하나 넣기", 'orders.append({"id": 1, …})', "INSERT INTO orders VALUES (1, …);"),
@@ -899,7 +899,7 @@ for i, (k_, a_, b_) in enumerate(cmpr):
     o.append(p(f"position:absolute;left:1180px;top:{y + 28}px;width:644px;{'font-family:' + MONO + ';font-size:28px;font-weight:700;' if mono_a else 'font-size:28px;font-weight:700;'}color:{C2};white-space:nowrap", e(b_), an))
 o.append(f'<div style="position:absolute;left:96px;top:{276 + 6 * 100}px;width:1728px;height:1px;background:{LINE}"></div>')
 o.append(caption("넣고 꺼내는 일은 같고, 담는 곳이 메모리에서 서버로 바뀌어요.", 276 + 6 * 100 + 36, 4, size=30))
-W("s-py", o, "파이썬 리스트로 하던 일을 SQL로 하면 이렇게 돼요. 담을 곳을 만드는 일은 빈 리스트 대신 CREATE TABLE이에요. 하나 넣기는 append 대신 INSERT, 모두 보기는 print 대신 SELECT 별표예요. 23에서 배운 리스트 컴프리헨션으로 id가 2인 주문을 고르던 일은 WHERE 한 줄이면 돼요. 다른 점도 두 가지예요. 리스트에는 아무 값이나 들어가지만 표의 열은 정한 타입만 받아요. 그리고 리스트는 프로그램을 끄면 사라지지만 표는 서버에 남아요.")
+W("s-py", o, "파이썬 리스트로 하던 일을 SQL로 하면 이렇게 돼요. 담을 곳을 만드는 일은 빈 리스트 대신 CREATE TABLE이에요. 하나 넣기는 append 대신 INSERT, 모두 보기는 print 대신 SELECT 별표예요. 파이썬 프로그래밍 12강에서 배운 리스트 컴프리헨션으로 id가 2인 주문을 고르던 일은 WHERE 한 줄이면 돼요. 다른 점도 두 가지예요. 리스트에는 아무 값이나 들어가지만 표의 열은 정한 타입만 받아요. 그리고 리스트는 프로그램을 끄면 사라지지만 표는 서버에 남아요.")
 
 # --- MySQL and PostgreSQL side by side
 o = frame("s-two", EB2, "MySQL과 PostgreSQL은 SQL이 같고, 프로그램 명령 몇 개가 달라요", C2)
@@ -929,7 +929,7 @@ o.append(spot(3, 96, TY + 54 + 4 * 74, 1728, 66, pad=6, r=10, dim=0.5))
 o.append(p(f"position:absolute;left:96px;top:{TY + 50 + 6 * 74 + 26}px;width:1728px;font-size:27px;line-height:1.6;color:{SUB}", "자동 번호는 1, 2, 3을 서버가 붙여 주는 기능이에요. 이 챕터에서는 번호를 직접 넣어요.", bi("fade", 3)))
 o.append(spot_off(4))
 o.append(p(f"position:absolute;left:96px;top:{TY + 50 + 6 * 74 + 74}px;width:1728px;font-size:27px;line-height:1.6;color:{SUB}", f'<span style="font-family:{MONO};font-weight:700;color:{INK}">\\c</span>, <span style="font-family:{MONO};font-weight:700;color:{INK}">\\l</span>처럼 역슬래시로 시작하는 것은 SQL이 아니라 psql 프로그램의 명령이에요.', bi("fade", 4)))
-W("s-two", o, "MySQL과 PostgreSQL은 SQL이 같고, 프로그램 명령 몇 개가 달라요. 오늘 본 네 문장과 WHERE, 열 타입 INT와 VARCHAR, PRIMARY KEY는 두 서버에서 그대로 같아요. 다른 것은 아래 표예요. 프롬프트 모양이 다르고, 데이터베이스를 고르는 명령과 목록을 보는 명령이 달라요. 결과 끝 줄의 모양도 조금 달라요. 번호를 자동으로 붙이는 방법도 달라요. MySQL은 AUTO_INCREMENT, PostgreSQL은 SERIAL이라고 적어요. 이 챕터에서는 번호를 직접 넣으니 이름만 알아 두면 돼요. 서버가 기다리는 기본 포트는 3306과 5432예요. 33, 34에서 컨테이너로 켤 때 다시 봐요. 수업에서 강사님이 두 서버를 오가도 SQL 부분은 그대로 따라가면 돼요.")
+W("s-two", o, "MySQL과 PostgreSQL은 SQL이 같고, 프로그램 명령 몇 개가 달라요. 오늘 본 네 문장과 WHERE, 열 타입 INT와 VARCHAR, PRIMARY KEY는 두 서버에서 그대로 같아요. 다른 것은 아래 표예요. 프롬프트 모양이 다르고, 데이터베이스를 고르는 명령과 목록을 보는 명령이 달라요. 결과 끝 줄의 모양도 조금 달라요. 번호를 자동으로 붙이는 방법도 달라요. MySQL은 AUTO_INCREMENT, PostgreSQL은 SERIAL이라고 적어요. 이 챕터에서는 번호를 직접 넣으니 이름만 알아 두면 돼요. 서버가 기다리는 기본 포트는 3306과 5432예요. 5강, 6강에서 컨테이너로 켤 때 다시 봐요. 수업에서 강사님이 두 서버를 오가도 SQL 부분은 그대로 따라가면 돼요.")
 
 # =====================================================================
 # part 3: errors
@@ -1027,8 +1027,8 @@ yb = t2.y + t2.h + 44
 o.append(p(f"position:absolute;left:96px;top:{yb}px;font-size:28px;font-weight:700;color:{GRAY}", "먼저 들어갈 데이터베이스를 골라요", bi("fade", 3)))
 o.append(code_line(96, yb + 56, f'<span style="color:{MY}">USE cafe;</span>', size=48, attrs=bi("rise", 3)))
 o.append(code_line(980, yb + 56, f'<span style="color:{PG}">\\c cafe</span>', size=48, attrs=bi("rise", 3)))
-o.append(p(f"position:absolute;left:96px;top:{yb + 156}px;width:1728px;font-size:28px;line-height:1.6;color:{SUB}", "표는 데이터베이스 안에 있어서, 어느 데이터베이스인지부터 정해야 해요.", bi("fade", 3)))
-W("x-nodb", o, "데이터베이스를 고르지 않으면 표를 못 찾아요. 서버에 막 들어온 상태에서 바로 SELECT를 쳤어요. MySQL은 No database selected, 고른 데이터베이스가 없다고 해요. PostgreSQL은 처음 들어가면 postgres 데이터베이스 안에 있어서, 거기서 orders를 찾다가 없다고 해요. 프롬프트가 postgres=#인 걸 보면 알 수 있어요. 1파트에서 본 것처럼 표는 데이터베이스 안에 있어요. 먼저 USE cafe; 나 역슬래시 c cafe로 들어간 다음 SELECT를 쳐요." + REAL)
+o.append(p(f"position:absolute;left:96px;top:{yb + 156}px;width:1728px;font-size:28px;line-height:1.6;color:{SUB}", "relation은 표라는 뜻이에요. 표는 데이터베이스 안에 있어서, 어느 데이터베이스인지부터 정해야 해요.", bi("fade", 3)))
+W("x-nodb", o, "데이터베이스를 고르지 않으면 표를 못 찾아요. 서버에 막 들어온 상태에서 바로 SELECT를 쳤어요. MySQL은 No database selected, 고른 데이터베이스가 없다고 해요. PostgreSQL은 처음 들어가면 postgres 데이터베이스 안에 있어서, 거기서 orders를 찾다가 없다고 해요. relation은 표라는 뜻이라서, orders라는 표가 없다는 말이에요. 프롬프트가 postgres=#인 걸 보면 알 수 있어요. 1파트에서 본 것처럼 표는 데이터베이스 안에 있어요. 먼저 USE cafe; 나 역슬래시 c cafe로 들어간 다음 SELECT를 쳐요." + REAL)
 
 # =====================================================================
 # part 4: real tasks
@@ -1038,7 +1038,7 @@ slips = [("4", "latte", "1잔"), ("5", "tea", "2잔")]
 for k, (n_, m_, q_) in enumerate(slips):
     y = 230 + k * 210
     o.append(f'<div id="rd-s{k}" style="position:absolute;left:96px;top:{y}px;width:520px;height:180px;box-sizing:border-box;background:#FFFDF6;border:2px solid #E4DCC8;border-radius:14px;box-shadow:{SHADOW};padding:26px 32px">'
-             + p(f"font-size:24px;font-weight:700;color:{GRAY}", f"주문서 · 진동벨 {n_}번")
+             + p(f"font-size:24px;font-weight:700;color:{GRAY}", f"주문서 · 주문 번호 {n_}")
              + p(f"margin-top:14px;font-family:{MONO};font-size:40px;font-weight:700;color:{INK};white-space:nowrap", f'{e(m_)} <span style="font-family:{SANS};font-size:32px;color:{SUB}">{q_}</span>') + '</div>')
 lm = Q("r-day", "my")
 t1 = DT("my", lm, 680, 214, size=22, w=1144, lh=1.5, tid="rd-my")
@@ -1056,7 +1056,7 @@ allrows = [("1", "latte", "2"), ("2", "americano", "1"), ("3", "cake", "1"), ("4
 lat = {(i, j): f' style="color:{OR};font-weight:700"' + MARK(2) for i in (0, 3) for j in range(3)}
 html_, g = sheet(96, 660, COLS, allrows, "rd-tab", [110, 250, 160], size=22, rh=46, name="orders 지금 모습", pk=True, cell_attrs=lat)
 o.append(html_)
-W("r-day", o, "오늘 들어온 주문서 두 장을 표에 넣고, 라테 주문만 골라 봐요. 진동벨 번호를 id로 쓰면 기본 키가 겹치지 않아요. INSERT 한 문장에 괄호 묶음 두 개를 이어 적어서 4번, 5번 주문을 한 번에 넣었어요. 그다음 WHERE menu = latte로 메뉴가 라테인 행만 골랐어요. 글자 값이라 작은따옴표로 감쌌어요. 아침에 넣은 1번과 지금 넣은 4번이 나와요. 오른쪽 아래는 PostgreSQL에 같은 두 문장을 보낸 결과에서 SELECT 부분만 옮긴 거예요. 결과가 같아요." + REAL, ("p4", "실제 상황 예제"))
+W("r-day", o, "오늘 들어온 주문서 두 장을 표에 넣고, 라테 주문만 골라 봐요. 주문서에 찍힌 주문 번호를 id로 써요. 새 주문마다 다음 번호가 붙어서 기본 키가 겹치지 않아요. INSERT 한 문장에 괄호 묶음 두 개를 이어 적어서 4번, 5번 주문을 한 번에 넣었어요. 그다음 WHERE menu = latte로 메뉴가 라테인 행만 골랐어요. 글자 값이라 작은따옴표로 감쌌어요. 아침에 넣은 1번과 지금 넣은 4번이 나와요. 오른쪽 아래는 PostgreSQL에 같은 두 문장을 보낸 결과에서 SELECT 부분만 옮긴 거예요. 결과가 같아요." + REAL, ("p4", "실제 상황 예제"))
 
 o = frame("r-menu", EB4, "예제 2 · 메뉴판을 보고 menu 표를 설계해요", C4)
 o.append(f'<div id="rm-board" style="position:absolute;left:96px;top:214px;width:480px;height:330px;box-sizing:border-box;background:#2B3A33;border:10px solid #7A5A3A;border-radius:16px;padding:28px 36px;display:flex;flex-direction:column;gap:18px">'
@@ -1115,8 +1115,8 @@ for i, (t_, c, rows_) in enumerate(groups):
         o.append(p(f"position:absolute;left:{x}px;top:{y}px;width:560px;{'font-family:' + MONO + ';font-size:23px;' if mono else 'font-size:27px;'}font-weight:700;color:{INK};white-space:pre", e(k)))
         o.append(p(f"position:absolute;left:{x}px;top:{y + 42}px;width:540px;font-size:23px;color:{SUB}", e(d_)))
 o.append(caption("MySQL과 PostgreSQL은 같은 SQL을 알아들어요. 다른 건 프로그램 명령 몇 개예요.", 820, None, size=32))
-o.append(caption("33에서 MySQL을, 34에서 PostgreSQL을 Docker로 켜고 오늘 읽은 문장을 쳐 봐요.", 880, None, size=28, color=SUB))
-W("cheatsheet", o, "오늘 쓴 것을 세 묶음으로 모았어요. 데이터베이스는 표에 데이터를 담아요. 행은 주문 하나, 열은 항목 하나이고, 열마다 타입이 있어요. 기본 키는 행마다 다른 번호예요. SQL 네 문장으로 데이터베이스와 표를 만들고, 행을 넣고 꺼내요. MySQL과 PostgreSQL은 이 SQL이 같고, 데이터베이스를 고르는 명령과 프롬프트, 자동 번호, 기본 포트가 달라요. 다음 33에서는 MySQL을, 34에서는 PostgreSQL을 Docker로 켜고 오늘 읽은 문장을 쳐 봐요.")
+o.append(caption("5강에서 MySQL을, 6강에서 PostgreSQL을 Docker로 켜고 오늘 읽은 문장을 쳐 봐요.", 880, None, size=28, color=SUB))
+W("cheatsheet", o, "오늘 쓴 것을 세 묶음으로 모았어요. 데이터베이스는 표에 데이터를 담아요. 행은 주문 하나, 열은 항목 하나이고, 열마다 타입이 있어요. 기본 키는 행마다 다른 번호예요. SQL 네 문장으로 데이터베이스와 표를 만들고, 행을 넣고 꺼내요. MySQL과 PostgreSQL은 이 SQL이 같고, 데이터베이스를 고르는 명령과 프롬프트, 자동 번호, 기본 포트가 달라요. 다음 5강에서는 MySQL을, 6강에서는 PostgreSQL을 Docker로 켜고 오늘 읽은 문장을 쳐 봐요.")
 
 # =====================================================================
 # toc
@@ -1140,7 +1140,7 @@ o = [x for x in o if 'id="eyebrow"' not in x]
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(o) + f"\n<aside>{e('네 파트로 나눴어요. 1파트에서 데이터베이스와 표에 쓰는 낱말을 익혀요. 2파트에서 SQL 네 문장으로 표를 만들고 넣고 꺼내는 화면을 MySQL과 PostgreSQL에서 나란히 읽어요. 3파트에서 자주 나는 오류를 모아 보고, 4파트에서 앞의 것을 섞은 카페 예제 두 개를 풀어요.')}</aside>\n</section>\n")
 
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-12T00:00:00Z"}, "lists": "css", "title": "데이터베이스 기초 (표, 타입, 기본 키, SQL 맛보기)", "order": ORDER,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-12T00:00:00Z"}, "lists": "css", "title": "데이터베이스 기초", "order": ORDER,
         "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

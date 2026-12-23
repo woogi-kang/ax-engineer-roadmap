@@ -1,0 +1,6 @@
+$ curl --max-time 1 localhost:8000/orders -H 'Idempotency-Key: "lab-1"' --json '{"menuId": 1, "qty": 2}'
+curl: (28) Operation timed out after 1011 milliseconds with 0 bytes received
+$ curl --max-time 1 localhost:8000/orders -H 'Idempotency-Key: "lab-1"' --json '{"menuId": 1, "qty": 2}'
+curl: (28) Operation timed out after 1002 milliseconds with 0 bytes received
+$ curl --max-time 1 localhost:8000/orders -H 'Idempotency-Key: "lab-1"' --json '{"menuId": 1, "qty": 2}'
+{"id": 1, "menuId": 1, "qty": 2}

@@ -1,0 +1,79 @@
+{
+ "v": 1,
+ "kind": "python",
+ "source": "수업의 담당 파일, 실행 기록, 보고를 옮긴 코드(브라우저 Python 3.14 실행)",
+ "cells": [
+  {
+   "id": "r169a",
+   "chain": "r169a",
+   "code": "main_tools = [\"Agent\", \"Edit\"]          # 메인을 띄울 때 --tools에 적은 도구\nagents = {\n    \"price-checker\": [\"Read\"],           # tools: Read\n    \"log-reader\": None,                  # tools 줄을 적지 않았어요\n}\n\ndef tools_of(name):\n    \"\"\"담당이 실제로 쓸 수 있는 도구예요.\"\"\"\n    wanted = agents[name]\n    if wanted is None:\n        return main_tools               # 적지 않으면 메인의 도구를 물려받아요\n    return [t for t in wanted if t in main_tools]\n\nfor name in agents:\n    print(name, tools_of(name) or \"쓸 도구가 없어 실패해요\")\nprint(\"메인이 직접 고칠 수 있나요?\", \"예\" if \"Edit\" in main_tools else \"아니오\")",
+   "expect": [
+    "price-checker ['Read']",
+    "log-reader ['Agent', 'Read']",
+    "메인이 직접 고칠 수 있나요? 아니오"
+   ],
+   "page": 6,
+   "title": "담당이 실제로 쓸 수 있는 도구 보기",
+   "part": "2 · 서브에이전트 만들기",
+   "diff": "price-checker에게 줄 Read가 메인에 없어서 실패해요. 첫 줄의 `main_tools`만 고쳐서 두 담당 모두 Read를 쓰고, 메인도 log-reader도 파일을 고칠 수 없게 해 보세요. 실행해서 \"수업 출력과 같아요\"가 나오면 맞아요."
+  },
+  {
+   "id": "r169b",
+   "chain": "r169b",
+   "code": "events = [\n    {\"tool\": \"Agent\", \"parent_tool_use_id\": None},\n    {\"tool\": \"Read main.py\", \"parent_tool_use_id\": \"toolu_01\"},\n    {\"tool\": \"Read menu.md\", \"parent_tool_use_id\": \"toolu_01\"},\n    {\"tool\": \"Edit menu.md\", \"parent_tool_use_id\": None},\n]\n\ndef who(event):\n    # 서브에이전트 안에서 일어난 일이면 \"서브\"를 돌려주게 고쳐 보세요\n    return \"메인\"\n\nfor event in events:\n    print(who(event), \"|\", event[\"tool\"])\nedits = [who(e) for e in events if e[\"tool\"].startswith(\"Edit\")]\nprint(\"고친 쪽:\", \", \".join(edits))",
+   "expect": [
+    "메인 | Agent",
+    "서브 | Read main.py",
+    "서브 | Read menu.md",
+    "메인 | Edit menu.md",
+    "고친 쪽: 메인"
+   ],
+   "page": 8,
+   "title": "실행 기록에서 누가 했는지 가리기",
+   "part": "2 · 서브에이전트 만들기",
+   "diff": "모두 메인이 한 일로 나와요. `parent_tool_use_id`를 보고 서브에이전트가 한 일은 `서브`로 나오게 `who`를 고쳐 보세요. 메뉴판을 고친 쪽이 누구인지도 봐요. 실행해서 \"수업 출력과 같아요\"가 나오면 맞아요."
+  },
+  {
+   "id": "r169c",
+   "chain": "r169c",
+   "code": "# 메인이 모델에 보내는 글자 수를 견줘요. 모두 어림한 예시 값이에요. 바꿔 봐요.\nFILES = 40          # 훑을 파일 수\nSIZE = 3000         # 파일 하나의 글자 수\nCALLS = 5           # 파일을 읽은 뒤 메인이 모델을 더 부르는 횟수\nAGENT_TOOL = 4000   # Agent 도구 설명과 안내 글의 글자 수(예시)\nREPORT = 300        # 보고 한 번의 글자 수\n\nalone = FILES * SIZE * CALLS\nhanded = (AGENT_TOOL + REPORT) * CALLS\n\nprint(f\"혼자    {alone:>9,}자\")\nprint(f\"맡기기  {handed:>9,}자\")\nprint(\"메인의 창이 가벼운 쪽:\", \"맡기기\" if handed < alone else \"혼자\")",
+   "expect": [
+    "혼자      600,000자",
+    "맡기기     21,500자",
+    "메인의 창이 가벼운 쪽: 맡기기"
+   ],
+   "page": 12,
+   "title": "파일 수를 바꾸며 메인의 창 견주기",
+   "part": "3 · 혼자와 맡기기"
+  },
+  {
+   "id": "r169d",
+   "chain": "r169d",
+   "code": "def should_split(task):\n    \"\"\"맡길 일이면 True를 돌려줘요.\"\"\"\n    return task[\"files\"] > 1\n\ntasks = [\n    {\"name\": \"문서 60개에서 옛 이름 찾기\", \"files\": 60, \"needs_detail\": False, \"next_step_now\": False},\n    {\"name\": \"두 파일의 라떼 가격 견주기\", \"files\": 2, \"needs_detail\": False, \"next_step_now\": False},\n    {\"name\": \"오류 로그 30개 보고 바로 고칠 곳 정하기\", \"files\": 30, \"needs_detail\": True, \"next_step_now\": True},\n    {\"name\": \"설정 파일 하나 고치기\", \"files\": 1, \"needs_detail\": True, \"next_step_now\": False},\n    {\"name\": \"지난달 회의록 25개 요약하기\", \"files\": 25, \"needs_detail\": False, \"next_step_now\": False},\n]\n\nfor task in tasks:\n    print(\"맡겨요\" if should_split(task) else \"직접 해요\", \"|\", task[\"name\"])",
+   "expect": [
+    "맡겨요 | 문서 60개에서 옛 이름 찾기",
+    "직접 해요 | 두 파일의 라떼 가격 견주기",
+    "직접 해요 | 오류 로그 30개 보고 바로 고칠 곳 정하기",
+    "직접 해요 | 설정 파일 하나 고치기",
+    "맡겨요 | 지난달 회의록 25개 요약하기"
+   ],
+   "page": 13,
+   "title": "맡길 일과 직접 할 일 고르기",
+   "part": "3 · 혼자와 맡기기",
+   "diff": "파일이 두 개만 돼도 맡기고 있어요. 13쪽의 기준대로 고쳐 보세요. 파일 두세 개로 끝나는 일, 메인이 세부 내용을 봐야 하는 일은 직접 해요. 문서 60개와 회의록 25개만 맡기면 돼요. 실행해서 \"수업 출력과 같아요\"가 나오면 맞아요."
+  },
+  {
+   "id": "r169e",
+   "chain": "r169e",
+   "code": "# 서브에이전트의 보고예요. 메인은 파일을 보지 않고 이 글만 받아요.\nreports = {\n    \"근거 없는 보고\": \"라떼와 레몬 에이드의 가격이 달라요\",\n    \"근거 있는 보고\": \"라떼: 4500 / 5000\\n레몬 에이드: 5000 / 5000\",\n}\n\ndef check(report):\n    \"\"\"한 줄마다 두 가격을 견줘서 정말 다른 메뉴만 남겨요.\"\"\"\n    found = []\n    for line in report.split(\"\\n\"):\n        if \":\" not in line:\n            return \"확인할 수 없어요. 파일을 다시 봐요\"\n        menu, prices = line.split(\": \")\n        left, right = prices.split(\" / \")\n        # 두 가격이 다를 때만 넣어 보세요\n        found.append(menu)\n    return \"다른 메뉴 \" + \", \".join(found)\n\nfor name, report in reports.items():\n    print(name, \"|\", check(report))",
+   "expect": [
+    "근거 없는 보고 | 확인할 수 없어요. 파일을 다시 봐요",
+    "근거 있는 보고 | 다른 메뉴 라떼"
+   ],
+   "page": 18,
+   "title": "근거가 있는 보고를 코드로 다시 견주기",
+   "part": "5 · 코드로 정하기",
+   "diff": "담당이 레몬 에이드를 잘못 넣었는데 그대로 믿고 있어요. 한 줄에 적힌 두 가격이 다를 때만 `found`에 넣게 고쳐 보세요. 근거 없는 보고는 고쳐도 확인할 수 없어요. 실행해서 \"수업 출력과 같아요\"가 나오면 맞아요."
+  }
+ ]
+}

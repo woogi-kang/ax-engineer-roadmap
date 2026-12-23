@@ -1,0 +1,7 @@
+$ curl -c a.txt -d "user=a&password=pw-a" http://localhost:4100/login
+{"ok":true}
+$ curl -b a.txt http://localhost:4100/my-orders
+[{"id":1,"userId":"a","menu":"라떼","price":5000},{"id":3,"userId":"a","menu":"녹차","price":4800}]
+$ sleep 6
+$ curl -b a.txt http://localhost:4100/my-orders
+{"error":"로그인해 주세요"}

@@ -1,12 +1,12 @@
-# 46 · 데이터 정리하기 (타이타닉 전처리)
+# 데이터 분석 2강 · 데이터 전처리 (타이타닉)
 
-> 머신러닝 기초 수업에서 한 실습을 한 챕터로 정리했어요. seaborn에 들어 있는 타이타닉 승객 891명의 표에서 빈칸을 찾아 채우고, 튀는 값과 겹친 행을 찾고, 나이 그래프로 확인해요. 45의 `ml-basics` 프로젝트와 pandas, 13의 문자열 인덱스, 17의 `if`, 36~39의 SQL을 이어서 써요.
+> 머신러닝 기초 수업에서 한 실습을 한 챕터로 정리했어요. seaborn에 들어 있는 타이타닉 승객 891명의 표에서 빈칸을 찾아 채우고, 튀는 값과 겹친 행을 찾고, 나이 그래프로 확인해요. 1강의 `ml-basics` 프로젝트와 pandas, 파이썬 프로그래밍 2강의 문자열 인덱스, 6강의 `if`, SQL 1~4강을 이어서 써요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/46-data-cleaning/data-cleaning-slides.html) · [PDF 받기](https://axroadmap.com/decks/46-data-cleaning/data-cleaning-slides.pdf) | [45 · NumPy와 pandas 맛보기](../45-numpy-pandas) | [47 · 그래프 그리기와 연습 데이터 만들기](../47-plot-data) |
+| [브라우저로 열기](https://axroadmap.com/decks/46-data-cleaning/data-cleaning-slides.html) · [PDF 받기](https://axroadmap.com/decks/46-data-cleaning/data-cleaning-slides.pdf) | [데이터 분석 1강 · NumPy와 pandas 시작하기](../45-numpy-pandas) | [데이터 분석 3강 · 데이터 시각화와 연습 데이터 만들기](../47-plot-data) |
 
 <!-- /curriculum:top -->
 
@@ -17,21 +17,21 @@
 - 숫자 빈칸은 평균이나 중앙값, 글자 빈칸은 최빈값 `mode()[0]`으로 `fillna`하고 결과를 다시 담아요.
 - 같은 정보가 든 다른 열에서 `.str[0]`으로 값을 가져오고, category 열은 `cat.add_categories`로 칸을 먼저 늘려요.
 - `quantile`로 Q1, Q3를 구하고 IQR의 1.5배 울타리 밖 행을 `|`로 골라요. 튀는 값은 누구인지 보고 지울지 정해요.
-- `duplicated()`로 겹친 행을 세고, 같은 기록인지 확인한 뒤에 지워요.
+- `duplicated()`로 겹친 행을 세고, 지워도 되는 같은 기록인지 판단해요.
 - 운영체제에 맞는 한글 글꼴을 정하고 `ax.hist`로 나이 분포를 그려요.
 
 ## 시작하기 전에
 
 | 할 일 | 챕터 |
 | --- | :---: |
-| `uv add`, `uv add --dev` | 09 |
-| VS Code 노트북, 커널 고르기 | 10 |
-| 문자열 인덱스 `s[0]`, 슬라이싱 `[:]` | 13 |
-| `if`, `elif` | 17 |
-| `x, y = 함수()` | 19 |
-| `import 모듈 as 별명` | 28 |
-| `IS NULL`, `UPDATE`, `DELETE`, `GROUP BY` (비교용) | 36~39 |
-| `ml-basics` 프로젝트, DataFrame, `df[조건]`, `&`, `loc`, `value_counts` | 45 |
+| `uv add`, `uv add --dev` | 터미널과 Git 10강 |
+| VS Code 노트북, 커널 고르기 | 터미널과 Git 11강 |
+| 문자열 인덱스 `s[0]`, 슬라이싱 `[:]` | 파이썬 프로그래밍 2강 |
+| `if`, `elif` | 파이썬 프로그래밍 6강 |
+| `x, y = 함수()` | 파이썬 프로그래밍 8강 |
+| `import 모듈 as 별명` | 파이썬 프로그래밍 17강 |
+| `IS NULL`, `UPDATE`, `DELETE`, `GROUP BY` (비교용) | SQL 1~4강 |
+| `ml-basics` 프로젝트, DataFrame, `df[조건]`, `&`, `loc`, `value_counts` | 1강 |
 
 ## 구성
 
@@ -48,12 +48,13 @@
 
 ## 핵심 개념
 
-```
-훑어보기 ──▶ 빈칸 채우기 ──▶ 튀는 값 ──▶ 중복 찾기 ──▶ 그래프
-info()       isnull()        quantile()    duplicated()   ax.hist()
-describe()   fillna()        IQR × 1.5
-891행 × 15열                                              888행 × 15열
-```
+| 순서 | 쓰는 명령 | 표 크기 |
+| --- | --- | --- |
+| 1. 훑어보기 | `info()` `describe()` | 891행 × 15열 |
+| 2. 빈칸 채우기 | `isnull()` `fillna()` | 891행 × 15열 |
+| 3. 튀는 값 | `quantile()` IQR × 1.5 | 888행 × 15열 |
+| 4. 중복 찾기 | `duplicated()` | 888행 × 15열 |
+| 5. 그래프 | `ax.hist()` | 888행 × 15열 |
 
 - `isnull()`은 칸마다 비었으면 True예요. `sum()`을 붙이면 True를 1로 세서 열마다 빈칸 수가 나와요.
 - `fillna`는 채운 새 열을 돌려줘요. `df["age"] = df["age"].fillna(값)`처럼 다시 담아야 바뀌어요.
@@ -67,7 +68,7 @@ describe()   fillna()        IQR × 1.5
 
 ### 1. 패키지 더하기
 
-45의 `ml-basics` 폴더에서 쳐요.
+1강의 `ml-basics` 폴더에서 쳐요.
 
 ```bash
 cd ml-basics
@@ -87,7 +88,7 @@ Installed 8 packages in 7ms
  + seaborn==0.13.2
 ```
 
-45를 안 했다면 먼저 `uv init ml-basics`, `cd ml-basics`, `uv add numpy pandas`, `uv add --dev ipykernel`을 쳐요. 시간과 버전 숫자는 컴퓨터마다 달라요. VS Code로 `ml-basics` 폴더를 열고 `titanic.ipynb`를 만든 뒤, 오른쪽 위 커널에서 `.venv`를 골라요(10).
+1강을 안 했다면 먼저 `uv init --no-package ml-basics`, `cd ml-basics`, `uv add numpy pandas`, `uv add --dev ipykernel`을 쳐요. 시간과 버전 숫자는 컴퓨터마다 달라요. VS Code로 `ml-basics` 폴더를 열고 `titanic.ipynb`를 만든 뒤, 오른쪽 위 커널에서 `.venv`를 골라요(터미널과 Git 11강).
 
 ### 2. 불러와서 훑어보기
 
@@ -173,7 +174,20 @@ pclass
 Name: count, dtype: int64
 ```
 
-116명 중 104명이 1등석이라 다 지우지 않아요. 혼자 동떨어진 512만 지워요.
+116명 중 104명이 1등석이에요. 다 지우면 1등석이 몇 명 남는지 먼저 세어 봐요.
+
+```python
+kept = df[df["fare"] <= upper]
+print("지우기 전 1등석:", (df["pclass"] == 1).sum(), "명")
+print("지운 뒤 1등석:", (kept["pclass"] == 1).sum(), "명")
+```
+
+```
+지우기 전 1등석: 216 명
+지운 뒤 1등석: 112 명
+```
+
+1등석이 거의 절반 빠져요. 비싼 요금은 틀린 값도 아니라서 다 지우지 않고, 혼자 동떨어진 512만 지워요.
 
 ```python
 before = len(df)
@@ -211,6 +225,8 @@ ax.set_xlabel("나이(세)")
 
 30살 근처 막대가 유난히 높아요. 나이가 비어 있던 177명을 모두 평균 29.7로 채웠기 때문이에요.
 
+슬라이드 26~29쪽과 31쪽의 셀은 첫 줄에서 `df = sns.load_dataset("titanic")`으로 표를 다시 불러와요. 정리를 마친 표에는 빈칸이 없어서, 이 줄을 빼고 치면 오류가 안 나거나 숫자가 다르게 나와요.
+
 ## 명령어 요약
 
 | 명령 | 하는 일 |
@@ -242,6 +258,7 @@ ax.set_xlabel("나이(세)")
 | `ModuleNotFoundError: No module named 'seaborn'` | 프로젝트에 넣지 않았어요 | `uv add seaborn matplotlib` 뒤 노트북 Restart |
 | `URLError` 같은 연결 오류 | `load_dataset`이 인터넷에서 데이터를 못 받았어요 | 연결을 확인하고 다시 실행 |
 | `TypeError: Cannot setitem on a Categorical with a new category (Unknown), set the categories first` | category 칸 목록에 없는 값을 넣었어요 | `cat.add_categories("Unknown")` 뒤 `fillna` |
+| `ValueError: new categories must not include old categories: {'Unknown'}` | `add_categories`가 든 셀을 한 번 더 실행했어요. 칸은 이미 늘어 있어요 | 표를 불러오는 첫 셀부터 다시 실행 |
 | `ChainedAssignmentError: A value is being set on a copy ...` | 열 하나에 `inplace=True`를 썼어요(pandas 3) | `df["열"] = df["열"].fillna(값)` |
 | 채웠는데 빈칸 수가 그대로예요 | `fillna` 결과를 다시 담지 않았거나 `mode()`에 `[0]`이 없어요 | 왼쪽에 `df["열"] =`, `mode()[0]` |
 | `UserWarning: Glyph ... missing from font(s) DejaVu Sans.` | 그래프 한글 글꼴을 정하지 않았어요 | 운영체제 글꼴 셀을 먼저 실행 |
@@ -293,6 +310,6 @@ node ../tools/export.js slides data-cleaning-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 45 · NumPy와 pandas 맛보기](../45-numpy-pandas) · [커리큘럼](../README.md) · [다음: 47 · 그래프 그리기와 연습 데이터 만들기 →](../47-plot-data)
+[← 이전: 데이터 분석 1강 · NumPy와 pandas 시작하기](../45-numpy-pandas) · [커리큘럼](../README.md) · [다음: 데이터 분석 3강 · 데이터 시각화와 연습 데이터 만들기 →](../47-plot-data)
 
 <!-- /curriculum:nav -->

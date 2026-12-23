@@ -99,8 +99,8 @@
     "  2 | lee  |    500 | 2026-11-17 00:48:51.847456+00",
     "(2 rows)"
    ],
-   "page": 6,
-   "title": "NOT NULL을 붙인 열은 비워 둘 수 없어요",
+   "page": 7,
+   "title": "DEFAULT는 값을 안 적은 칸을 채워 줘요",
    "part": "1. 빈칸과 기본값",
    "diff": "now()는 실행한 그 순간의 시각이라 수업 화면과 달라요."
   },
@@ -123,9 +123,9 @@
     "shop_demo=# INSERT INTO member VALUES (2, 'lee', 'lee@mail.com');",
     "INSERT 0 1"
    ],
-   "page": 6,
-   "title": "NOT NULL을 붙인 열은 비워 둘 수 없어요",
-   "part": "1. 빈칸과 기본값"
+   "page": 9,
+   "title": "UNIQUE를 붙인 열에는 같은 값이 두 번 못 들어가요",
+   "part": "2. 겹침과 범위"
   },
   {
    "id": "ck",
@@ -175,8 +175,8 @@
     "shop_demo=# INSERT INTO product VALUES (1, 'tumbler', 15000, 12000);",
     "INSERT 0 1"
    ],
-   "page": 10,
-   "title": "CHECK는 괄호 안 조건이 맞는 값만 받아요",
+   "page": 11,
+   "title": "CONSTRAINT 이름을 붙이면 오류에 내 이름이 나와요",
    "part": "2. 겹침과 범위"
   },
   {
@@ -221,8 +221,8 @@
     "  2 | lee",
     "(2 rows)"
    ],
-   "page": 13,
-   "title": "PRIMARY KEY는 NOT NULL과 UNIQUE를 합친 규칙이에요",
+   "page": 14,
+   "title": "SERIAL은 번호를 1, 2, 3 차례로 채워 줘요",
    "part": "3. 기본 키와 자동 번호"
   },
   {
@@ -308,8 +308,8 @@
     "  2 | tumbler",
     "(2 rows)"
    ],
-   "page": 16,
-   "title": "GENERATED ALWAYS AS IDENTITY는 직접 넣은 번호를 막아요",
+   "page": 17,
+   "title": "BY DEFAULT는 직접 넣은 번호를 받아서 나중에 겹쳐요",
    "part": "3. 기본 키와 자동 번호"
   },
   {
@@ -519,8 +519,8 @@
     "  3 |         2 | 15000",
     "(1 row)"
    ],
-   "page": 25,
-   "title": "만들 때는 부모부터, 지울 때는 자식부터예요",
+   "page": 23,
+   "title": "ON DELETE CASCADE를 붙이면 자식 행도 같이 지워져요",
    "part": "4. 표끼리 잇기"
   },
   {
@@ -546,8 +546,8 @@
     "ERROR:  update or delete on table \"member\" violates RESTRICT setting of foreign key constraint \"orders_member_id_fkey\" on table \"orders\"",
     "DETAIL:  Key (id)=(1) is referenced from table \"orders\"."
    ],
-   "page": 25,
-   "title": "만들 때는 부모부터, 지울 때는 자식부터예요",
+   "page": 24,
+   "title": "RESTRICT는 자식 행이 있으면 부모를 못 지우게 해요",
    "part": "4. 표끼리 잇기"
   },
   {
@@ -577,8 +577,8 @@
     "  1 |           | 104000",
     "(1 row)"
    ],
-   "page": 25,
-   "title": "만들 때는 부모부터, 지울 때는 자식부터예요",
+   "page": 24,
+   "title": "SET NULL은 부모를 지우면 자식의 번호를 비워요",
    "part": "4. 표끼리 잇기"
   },
   {
@@ -608,9 +608,9 @@
     "shop_demo=# ALTER TABLE member ADD CONSTRAINT member_email_key UNIQUE (email);",
     "ALTER TABLE"
    ],
-   "page": 26,
-   "title": "TRUNCATE로 비우고 RESTART IDENTITY로 번호를 1부터 세요",
-   "part": "4. 표끼리 잇기"
+   "page": 28,
+   "title": "ALTER TABLE ... ADD CONSTRAINT로 만든 표에 규칙을 더해요",
+   "part": "5. 나중에 규칙 바꾸기"
   },
   {
    "id": "al-col-pre",
@@ -723,8 +723,8 @@
     "shop_demo=# INSERT INTO member (id, email) VALUES (1, 'kim@mail.com');",
     "INSERT 0 1"
    ],
-   "page": 32,
-   "title": "NULL은 UNIQUE, CHECK, DEFAULT를 그냥 지나가요",
+   "page": 33,
+   "title": "비면 안 되는 열에는 NOT NULL을 같이 붙여요",
    "part": "6. 오류와 실제 상황"
   },
   {
@@ -753,8 +753,8 @@
     "shop_demo(# );",
     "CREATE TABLE"
    ],
-   "page": 32,
-   "title": "NULL은 UNIQUE, CHECK, DEFAULT를 그냥 지나가요",
+   "page": 35,
+   "title": "규칙을 붙여 member, product, cart_item을 만들어요",
    "part": "6. 오류와 실제 상황"
   },
   {
@@ -766,7 +766,7 @@
   {
    "id": "ex-data",
    "chain": "ex-data",
-   "code": "INSERT INTO member (name, email) VALUES ('kim', 'kim@mail.com'), ('lee', 'lee@mail.com');\nINSERT INTO product (name, price, stock) VALUES ('earphone', 89000, 3), ('tumbler', 15000, 10), ('battery', 32000, 5), ('mousepad', 9000, 0), ('usb\nSELECT * FROM product;",
+   "code": "INSERT INTO member (name, email) VALUES ('kim', 'kim@mail.com'), ('lee', 'lee@mail.com');\nINSERT INTO product (name, price, stock) VALUES ('earphone', 89000, 3), ('tumbler', 15000, 10), ('battery', 32000, 5), ('mousepad', 9000, 0), ('usb hub', 30000, 10);\nSELECT * FROM product;",
    "expect": [
     "shop_demo=# INSERT INTO member (name, email) VALUES ('kim', 'kim@mail.com'), ('lee', 'lee@mail.com');",
     "INSERT 0 2",
@@ -920,8 +920,8 @@
     "----+------",
     "(0 rows)"
    ],
-   "page": 26,
-   "title": "TRUNCATE로 비우고 RESTART IDENTITY로 번호를 1부터 세요",
+   "page": 27,
+   "title": "이어진 표를 혼자 비우면 막히고, 같이 적으면 비워져요",
    "part": "4. 표끼리 잇기"
   },
   {

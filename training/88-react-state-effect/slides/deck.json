@@ -5,7 +5,7 @@
     "at": "2026-12-08T05:00:00Z"
   },
   "lists": "js",
-  "title": "React 9: useState와 useEffect",
+  "title": "useState와 useEffect",
   "order": [
     "cover",
     "toc",

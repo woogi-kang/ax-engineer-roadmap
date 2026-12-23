@@ -9,7 +9,7 @@ o = [sec("enoreturn")] + head(P5, "화살표 뒤를 중괄호로 열면 return�
 en_ = ed("e_noreturn", "components/MenuList.tsx", top=196, w=1060, fs=24, a=4, b=17, squig={2: "menus.map"})
 o.append(en_.html())
 i_br = en_.find("(m) => {")
-o.append(en_.boxw(1, i_br, "{", RED))
+o.append(en_.boxw(1, i_br, "=> {", RED))
 o.append(tag(en_.end(i_br) + 30, en_.cy(i_br), "중괄호 = 함수 몸통", RED, 1, 24))
 msg, code, *_ = tsc_msg("e_noreturn")
 o.append(hover(en_.left + 200, en_.top + en_.h - 6, 860, msg.split("\n")[0], code, 3, 20))
@@ -18,7 +18,7 @@ o.append(bn.html())
 o.append(tag(1220, 196 + bn.h + 40, "오류 화면 없이 카드만 사라져요", RED, 2, 28, lead=False))
 o.append(fixline(1220, 196 + bn.h + 110, 604, "{menus.map((m) => (\n  <MenuCard … />\n))}", 4, label="괄호로 바꾸거나", fs=22))
 o.append(fixline(1220, 196 + bn.h + 330, 604, "(m) => {\n  return <MenuCard … />;\n}", 4, label="return을 적어요", fs=22))
-W("enoreturn", o, "map의 화살표 뒤를 소괄호 대신 중괄호로 열었어요. 저장하면 빨간 화면도 Console 오류도 없는데 카드만 모두 사라져요. 69에서 배웠듯이 화살표 뒤의 중괄호는 함수 몸통이라서 return을 적어야 값을 돌려줘요. return이 없으니 map은 undefined 네 개가 든 배열을 돌려주고, React는 undefined를 그리지 않아요. 70의 map 함정과 같아요. VS Code는 map 아래에 빨간 밑줄을 긋고 void 배열은 화면에 놓을 수 있는 값이 아니라고 알려 줘요. 화살표 뒤를 소괄호로 바꾸거나, 중괄호 안에 return을 적어요." + SHOT + TSC)
+W("enoreturn", o, "map의 화살표 뒤를 소괄호 대신 중괄호로 열었어요. 저장하면 빨간 화면도 Console 오류도 없는데 카드만 모두 사라져요. 자바스크립트 4강에서 배웠듯이 화살표 뒤의 중괄호는 함수 몸통이라서 return을 적어야 값을 돌려줘요. return이 없으니 map은 undefined 네 개가 든 배열을 돌려주고, React는 undefined를 그리지 않아요. 자바스크립트 5강의 map 함정과 같아요. VS Code는 map 아래에 빨간 밑줄을 긋고 void 배열은 화면에 놓을 수 있는 값이 아니라고 알려 줘요. 화살표 뒤를 소괄호로 바꾸거나, 중괄호 안에 return을 적어요." + SHOT + TSC)
 
 o = [sec("enobraces")] + head(P5, "JSX 안에서 map을 { } 없이 적으면 Vite가 빨간 화면을 띄워요")
 eb_ = ed("e_nobraces", "components/MenuList.tsx", top=196, w=900, fs=24, a=4, b=13, clip=True, min_fs=21)
@@ -74,9 +74,9 @@ o.append(b0.html())
 sx = dom("e_zero0")["section"][0]["rect"]
 zp = {"rect": [sx[0], sx[1], 12, 26]}  # the bare 0 is a text node at the top-left of <section>
 o.append(ring(3, *b0.rect(zp["rect"], 14), RED, 5))
-o.append(tag(96, ez.top + ez.h + 46, "0은 false처럼 거짓이지만, React는 숫자 0을 글자로 그려요 (67의 falsy)", RED, 3, 26, lead=False))
+o.append(tag(96, ez.top + ez.h + 46, "0은 false처럼 거짓이지만, React는 숫자 0을 글자로 그려요 (자바스크립트 2강의 falsy)", RED, 3, 26, lead=False))
 o.append(fixline(96, ez.top + ez.h + 110, 1060, "{soldOutCount > 0 && (", 4, fs=26))
-W("ezero", o, "품절 메뉴가 몇 개인지 맨 위에 알려 주려고 filter로 품절만 골라 length로 세었어요. 그리고 soldOutCount && 뒤에 안내 글을 적었어요. 라떼가 품절일 때는 품절 메뉴 1개가 잘 나와요. 그런데 우유가 들어와서 품절이 0개가 되니 화면 왼쪽 위에 0이 찍혔어요. 67에서 0은 falsy라서 &&가 뒤를 보지 않고 0을 그대로 돌려준다고 배웠어요. React는 false는 그리지 않지만 숫자 0은 글자로 그려요. && 앞에는 soldOutCount > 0처럼 true나 false가 나오는 비교를 적어요." + SHOT + PRET)
+W("ezero", o, "품절 메뉴가 몇 개인지 맨 위에 알려 주려고 filter로 품절만 골라 length로 세었어요. 그리고 soldOutCount && 뒤에 안내 글을 적었어요. 라떼가 품절일 때는 품절 메뉴 1개가 잘 나와요. 그런데 우유가 들어와서 품절이 0개가 되니 화면 왼쪽 위에 0이 찍혔어요. 자바스크립트 2강에서 0은 falsy라서 &&가 뒤를 보지 않고 0을 그대로 돌려준다고 배웠어요. React는 false는 그리지 않지만 숫자 0은 글자로 그려요. && 앞에는 soldOutCount > 0처럼 true나 false가 나오는 비교를 적어요." + SHOT + PRET)
 
 # =====================================================================================================================
 # Part 6: real situations
@@ -97,8 +97,8 @@ hy = [h for h in D["h2"] if h["text"] == "디저트"][0]["rect"][1]
 bx = Browser(1220, 196, 604, "x_dessert", h_css=480, y0=hy - 30, attrs=rise(3))
 o.append(bx.html())
 o.append(tag(1220, 196 + bx.h + 40, "화면 아래쪽, 메뉴 카드 다음", CARDC, 3, 26, lead=False))
-o.append(note(1220, 196 + bx.h + 90, 604, "App.tsx에는 import 한 줄과 <DessertList /> 한 줄을 더했어요 (85).", SUB, 24, rise(3)))
-W("xdessert", o, "메뉴판에 디저트도 올려 달래요. menu.ts에 desserts 배열을 하나 더 만들고 치즈케이크와 쿠키를 넣어요. 타입은 같은 Menu예요. 번호는 커피와 겹치지 않게 101, 102로 했어요. 한 목록 안에서만 안 겹치면 되지만 헷갈리지 않게 떨어뜨렸어요. DessertList.tsx는 MenuList.tsx와 모양이 같아요. 제목을 하나 달고, desserts.map으로 같은 MenuCard를 그려요. 카드 모양을 고치면 커피와 디저트가 함께 바뀌어요. App.tsx에는 85에서처럼 import 한 줄과 태그 한 줄을 더했어요. 오른쪽은 화면을 아래로 내린 모습이에요. 긴 줄은 끝을 …로 줄여 보여 줘요." + SHOT + PRET)
+o.append(note(1220, 196 + bx.h + 90, 604, "App.tsx에는 import 한 줄과 &lt;DessertList /&gt; 한 줄을 더했어요 (6강). DessertList.tsx 전체 코드는 README 실습 7번에 있어요.", SUB, 24, rise(3)))
+W("xdessert", o, "메뉴판에 디저트도 올려 달래요. menu.ts에 desserts 배열을 하나 더 만들고 치즈케이크와 쿠키를 넣어요. 타입은 같은 Menu예요. 번호는 커피와 겹치지 않게 101, 102로 했어요. 한 목록 안에서만 안 겹치면 되지만 헷갈리지 않게 떨어뜨렸어요. DessertList.tsx는 MenuList.tsx와 모양이 같아요. 제목을 하나 달고, desserts.map으로 같은 MenuCard를 그려요. 카드 모양을 고치면 커피와 디저트가 함께 바뀌어요. 파일 맨 위에서 MenuCard와 desserts를 가져와요. App.tsx에는 6강에서처럼 import 한 줄과 태그 한 줄을 더했어요. 오른쪽은 화면을 아래로 내린 모습이에요. 긴 줄은 끝을 …로 줄여 보여 줘요." + SHOT + PRET)
 
 o = [sec("xnotice")] + head(P6, "공지처럼 글자만 있는 목록도 map으로 그려요")
 xn = ed("x_notice", "components/Notice.tsx", top=196, w=1180, fs=22)
@@ -114,8 +114,8 @@ ul = dom("x_notice")["li"]
 x0, y0_, w0, h0 = bnt.rect(ul[0]["rect"], 6)
 x1, y1, w1, h1 = bnt.rect(ul[-1]["rect"], 6)
 o.append(box(3, bnt.left + 88 * bnt.s - 8, y0_ - 6, 384 * bnt.s + 16, y1 + h1 - y0_ + 12, DATA, 4, 14))
-o.append(note(96, xn.top + xn.h + 40, 1180, "59의 ul, li를 그대로 써요. 공지를 하나 더하려면 notices에 글 한 줄만 더해요.", SUB, 26, rise(3)))
-W("xnotice", o, "가게 공지를 메뉴판 위에 띄워요. 객체가 아니라 글자만 든 배열 notices를 만들고, map으로 li를 하나씩 돌려줘요. 57에서 배운 ul과 li를 그대로 써요. 공지 글은 서로 겹치지 않으니 글자 자체를 key로 썼어요. 데이터가 이 파일에서만 쓰이고 짧아서 Notice.tsx 맨 위에 두었어요. 여러 화면이 같이 쓰거나 길어지면 menu.ts처럼 data 폴더로 옮겨요. App.tsx에는 Header 아래에 <Notice />를 더했어요." + SHOT + PRET)
+o.append(note(96, xn.top + xn.h + 40, 1180, "HTML과 CSS 4강의 ul, li를 그대로 써요. 공지를 하나 더하려면 notices에 글 한 줄만 더해요.", SUB, 26, rise(3)))
+W("xnotice", o, "가게 공지를 메뉴판 위에 띄워요. 객체가 아니라 글자만 든 배열 notices를 만들고, map으로 li를 하나씩 돌려줘요. HTML과 CSS 4강에서 배운 ul과 li를 그대로 써요. 공지 글은 서로 겹치지 않으니 글자 자체를 key로 썼어요. 데이터가 이 파일에서만 쓰이고 짧아서 Notice.tsx 맨 위에 두었어요. 여러 화면이 같이 쓰거나 길어지면 menu.ts처럼 data 폴더로 옮겨요. App.tsx에는 Header 아래에 <Notice />를 더했어요." + SHOT + PRET)
 
 o = [sec("xcount")] + head(P6, "주문할 수 있는 메뉴 수를 세고, 0개면 다른 안내를 보여 줘요")
 xc = ed("x_count", "components/MenuList.tsx", top=196, w=1180, fs=22, a=4, b=13)
@@ -132,7 +132,7 @@ o.append(c1.html())
 c0 = Browser(1330, 196 + c1.h + 70, 494, "x_count0", h_css=300, attrs=rise(3))
 o.append(sat_label(1330, 196 + c1.h + 30, "모두 품절일 때", INK, rise(3), 22))
 o.append(c0.html())
-o.append(note(96, xc.top + xc.h + 100, 1180, "70의 filter와 length, 67의 삼항, 66의 템플릿 문자열을 한곳에 썼어요.", SUB, 26, rise(4)))
+o.append(note(96, xc.top + xc.h + 100, 1180, "자바스크립트 5강의 filter와 length, 자바스크립트 2강의 삼항, 자바스크립트 1강의 템플릿 문자열을 한곳에 썼어요.", SUB, 26, rise(4)))
 W("xcount", o, "메뉴판 맨 위에 지금 주문할 수 있는 메뉴가 몇 개인지 보여 줘요. return 위에서 menus.filter로 품절이 아닌 메뉴만 골라 available에 담아요. 그다음 available.length가 0이면 오늘은 모두 품절이에요를, 아니면 템플릿 문자열로 개수를 보여 줘요. 라떼만 품절이면 3개라고 나와요. 모든 메뉴의 soldOut을 true로 바꾸면 안내 글이 바뀌고, 카드는 모두 품절 배지와 안내 글을 달아요. 화면에 넣기 전에 계산할 것은 이렇게 return 위에서 이름을 붙여 두면 JSX가 짧아져요." + SHOT + PRET)
 
 # =====================================================================================================================
@@ -224,7 +224,7 @@ for i, (ic, c, h, a_, b_) in enumerate(PARTS):
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page.get("trouble", 0)}–{page.get("cheatsheet", 0)}쪽은 막힐 때, 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + "\n<aside>" + e("1파트는 메뉴 20개를 손으로 적은 장면에서 시작해서 모양과 값을 나눠요. 2파트는 map으로 태그와 카드를 그리고, 데이터를 menu.ts로 떼어 내요. 3파트는 key가 하는 일과 index를 key로 쓰면 생기는 문제예요. 4파트는 filter, &&, 삼항으로 골라 그리기, 5파트는 자주 나는 오류, 6파트는 디저트 목록, 공지, 메뉴 수 세기예요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-08T05:00:00Z"}, "lists": "js", "title": "React 8: map으로 컴포넌트 여러 개 그리기", "order": ORDER, "sections": SECTIONS,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-08T05:00:00Z"}, "lists": "js", "title": "리스트 렌더링 (map)", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

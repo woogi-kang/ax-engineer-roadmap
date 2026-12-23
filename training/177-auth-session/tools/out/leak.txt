@@ -1,0 +1,6 @@
+$ curl -w "%{http_code}\n" -b a.txt http://localhost:4100/orders/2
+{"error":"내 주문이 아니에요"}
+403
+$ curl -w "%{http_code}\n" -b a.txt http://localhost:4100/orders/99
+{"error":"없는 주문이에요"}
+404

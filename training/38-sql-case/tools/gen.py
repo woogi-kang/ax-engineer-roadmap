@@ -710,15 +710,15 @@ ROW_OK, ROW_BAD, ROW_HI, ROW_GRAY = "rgba(127,209,139,.20)", "rgba(255,156,148,.
 # cover
 # =====================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px">',
-       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#9DC1E6", "풀스택 AI/AX 엔지니어 · 38"),
-       f'<h1{SLAM(1)} style="position:absolute;left:128px;top:350px;padding-bottom:14px;font-size:100px;font-weight:900;line-height:1.3;color:#F6F5F1">SQL 3</h1>',
+       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#9DC1E6", "풀스택 AI/AX 엔지니어 · SQL 3강"),
+       f'<h1{SLAM(1)} style="position:absolute;left:128px;top:350px;padding-bottom:14px;font-size:100px;font-weight:900;line-height:1.3;color:#F6F5F1">조건식과 CASE</h1>',
        p("position:absolute;left:128px;top:500px;font-size:52px;font-weight:700;line-height:1.3;color:#F6F5F1", "조건을 섞고<br>CASE로 등급 붙이기"),
        p("position:absolute;left:128px;top:680px;font-size:30px;line-height:1.5;color:#BFC6D4", "PostgreSQL · AND와 OR와 괄호, NOT,<br>CASE WHEN, 여러 기준 정렬, NULL 자리")]
 cl = Q("case3")
 t = term_q(cl, 1000, 200, size=19, w=824, tid="cov-term", lh=1.5)
 cov.append(t.html())
 cov.append(shine(2, "cov-term"))
-W("cover", cov, "38 챕터는 SQL 3이에요. 36에서 WHERE로 줄을 고르고 ORDER BY로 세웠어요. 오늘은 조건 여러 개를 섞을 때 괄호가 왜 필요한지 보고, CASE로 줄마다 할인이나 청소년 같은 등급을 붙이고, 기준 여러 개로 줄을 세워요. 오른쪽은 마포구 회원에게 요금 등급을 붙인 화면이에요. 예제는 수업에서 쓴 체육 센터 데이터베이스예요." + REAL, ("intro", "들어가기"))
+W("cover", cov, "이번 강의는 SQL 3강, 조건식과 CASE예요. 1강에서 WHERE로 줄을 고르고 ORDER BY로 세웠어요. 오늘은 조건 여러 개를 섞을 때 괄호가 왜 필요한지 보고, CASE로 줄마다 할인이나 청소년 같은 등급을 붙이고, 기준 여러 개로 줄을 세워요. 오른쪽은 마포구 회원에게 요금 등급을 붙인 화면이에요. 예제는 수업에서 쓴 체육 센터 데이터베이스예요." + REAL, ("intro", "들어가기"))
 
 ORDER.append("toc")   # written last, after page numbers are known
 
@@ -740,7 +740,7 @@ o.append(hd(96, 500, "기대한 답은 수영 강좌 4개예요", GR, 28, 2))
 for k, nm in enumerate(["수영 초급 아침반", "수영 초급 저녁반", "수영 중급 새벽반", "아쿠아로빅"]):
     o.append(chip(96, 556 + k * 70, nm, GR, None, 26, attrs=bi("pop", 2) + DELAY(120 + k * 80)))
 o.append(caption("AND와 OR를 섞으면 PostgreSQL이 먼저 묶는 쪽이 정해져 있어요. 1파트에서 괄호로 바로잡아요.", 900, 3, size=28))
-W("why", o, "수영 강좌만 물었는데 헬스와 요가가 섞여 나왔어요. 회원이 수영 강좌 중에 초급이거나 아침 9시 전에 시작하는 반을 물었어요. 36에서 배운 AND와 OR로 조건을 한 줄에 적었더니 7줄이 나왔어요. 그런데 헬스 PT 입문, 아침 요가, 테니스 중급 레슨은 수영이 아니에요. 기대한 답은 왼쪽의 수영 강좌 4개예요. SQL은 오류 없이 다른 답을 줬어요. AND와 OR를 섞으면 PostgreSQL이 먼저 묶는 쪽이 정해져 있기 때문이에요. 오늘 첫 파트에서 이걸 괄호로 바로잡아요." + REAL)
+W("why", o, "수영 강좌만 물었는데 헬스와 요가가 섞여 나왔어요. 회원이 수영 강좌 중에 초급이거나 아침 9시 전에 시작하는 반을 물었어요. 1강에서 배운 AND와 OR로 조건을 한 줄에 적었더니 7줄이 나왔어요. 그런데 헬스 PT 입문, 아침 요가, 테니스 중급 레슨은 수영이 아니에요. 기대한 답은 왼쪽의 수영 강좌 4개예요. SQL은 오류 없이 다른 답을 줬어요. AND와 OR를 섞으면 PostgreSQL이 먼저 묶는 쪽이 정해져 있기 때문이에요. 오늘 첫 파트에서 이걸 괄호로 바로잡아요." + REAL)
 
 # =====================================================================
 # big picture
@@ -782,7 +782,7 @@ o = frame("s-load", "들어가기", "수업 예제 표 다섯 개를 shop_demo�
 ld = ["$ " + D["load"][0]["cmd"]] + R("load", 0) + ["$ " + D["load"][1]["cmd"]] + R("load", 1)
 t = term_q(ld, 96, 214, size=20, tid="t-load", lh=1.5)
 o.append(t.html())
-o += tag(t, 0, "35에서 배운 docker cp", GRAY, 1)
+o += tag(t, 0, "Docker와 데이터베이스 7강의 docker cp", GRAY, 1)
 o.append(hbox(t, 2, "-f /tmp/sports.sql", PG, 1))
 i_n = at(ld, "NOTICE")
 o += tag(t, i_n + 5, "위 NOTICE는 지울 표가 없다는 알림", GRAY, 2)
@@ -798,8 +798,8 @@ for k, (nm, ko, n, col) in enumerate(tabs):
              + p(f"position:absolute;left:24px;top:12px;font-family:{MONO};font-size:27px;font-weight:700;color:{col if main_ else INK}", nm)
              + p(f"position:absolute;left:24px;top:52px;font-size:22px;color:{SUB};white-space:nowrap", f"{ko} {n}줄" + (" · 오늘 써요" if main_ else ""))
              + '</div>')
-o.append(note(RX, 262 + 5 * 112 + 8, 1824 - RX, "sports.sql은 38-sql-case 폴더에 있어요. 39~41도 이 표를 그대로 써요.", SUB, 23, 4))
-W("s-load", o, "수업 예제 표 다섯 개를 shop_demo에 넣어요. 36, 37처럼 35 수업의 my-pg 컨테이너와 shop_demo 데이터베이스를 그대로 써요. 레포 38-sql-case 폴더의 sports.sql을 받아서 그 폴더에서 docker cp로 컨테이너 안 tmp 폴더에 복사해요. 그다음 psql의 -f 옵션으로 파일 안의 SQL을 한 번에 실행해요. 35에서 배운 방법이에요. 처음이라 지울 표가 없다는 NOTICE가 다섯 줄 나오고, 표 다섯 개가 만들어져요. 오늘은 강좌 표 courses와 회원 표 members를 써요. 39부터 41까지도 이 표를 그대로 써요." + REAL)
+o.append(note(RX, 262 + 5 * 112 + 8, 1824 - RX, "sports.sql은 38-sql-case 폴더에 있어요. 4강~6강도 이 표를 그대로 써요.", SUB, 23, 4))
+W("s-load", o, "수업 예제 표 다섯 개를 shop_demo에 넣어요. 1강, 2강처럼 Docker와 데이터베이스 7강 수업의 my-pg 컨테이너와 shop_demo 데이터베이스를 그대로 써요. 레포 38-sql-case 폴더의 sports.sql을 받아서 그 폴더에서 docker cp로 컨테이너 안 tmp 폴더에 복사해요. 그다음 psql의 -f 옵션으로 파일 안의 SQL을 한 번에 실행해요. Docker와 데이터베이스 7강에서 배운 방법이에요. 처음이라 지울 표가 없다는 NOTICE가 다섯 줄 나오고, 표 다섯 개가 만들어져요. 오늘은 강좌 표 courses와 회원 표 members를 써요. 4강부터 6강까지도 이 표를 그대로 써요." + REAL)
 
 # =====================================================================
 # setup: courses
@@ -825,7 +825,7 @@ for k, (h1, s1, od) in enumerate(notes_):
     y = 240 + k * 160
     o.append(p(f"position:absolute;left:{RX}px;top:{y}px;font-family:{MONO if k else SANS};font-size:28px;font-weight:700;color:{OR if k else INK};white-space:nowrap", e(h1), bi("rise", od) + DIM("csn")))
     o.append(note(RX, y + 46, 1824 - RX, e(s1), SUB, 24, od, DIM("csn2")))
-W("s-courses", o, "courses 표에는 종목, 난이도, 시작 시각, 수강료가 있어요. 강좌가 14개예요. sport_id는 종목 번호인데 1번이 수영이에요. 위의 다섯 줄이 수영 강좌예요. level은 초급, 중급, 고급 셋 중 하나를 글자로 적었어요. start_time은 36에서 본 TIME 자료형이에요. 06:30처럼 시와 분으로 적혀 있고, 비교할 때는 작은따옴표로 '09:00'처럼 적어요. fee는 수강료이고 원 단위 정수예요. 오늘 예제는 대부분 이 표와 회원 표에서 나와요." + REAL)
+W("s-courses", o, "courses 표에는 종목, 난이도, 시작 시각, 수강료가 있어요. 강좌가 14개예요. sport_id는 종목 번호인데 1번이 수영이에요. 위의 다섯 줄이 수영 강좌예요. level은 초급, 중급, 고급 셋 중 하나를 글자로 적었어요. start_time은 1강에서 본 TIME 자료형이에요. 06:30처럼 시와 분으로 적혀 있고, 비교할 때는 작은따옴표로 '09:00'처럼 적어요. fee는 수강료이고 원 단위 정수예요. 오늘 예제는 대부분 이 표와 회원 표에서 나와요." + REAL)
 
 # =====================================================================
 # part 1: AND / OR, truth
@@ -870,7 +870,7 @@ for i, (nm, a, b) in enumerate(rows_):
 RX = GX + gw + 50
 o.append(note(RX, GY + 70, 1824 - RX, "OR는 하나만 t여도 t예요.", C1, 28, 1))
 o.append(note(RX, GY + 180, 1824 - RX, "AND는 둘 다 t일 때만 t예요.", C2, 28, 2))
-W("a-truth", o, "조건은 줄마다 참이나 거짓으로 따져요. 위 SELECT는 조건을 WHERE에 넣지 않고 열 자리에 적었어요. 그러면 PostgreSQL이 줄마다 조건이 맞는지 t나 f로 보여 줘요. t는 참, f는 거짓이에요. 36에서 본 BOOLEAN 표시와 같아요. 아래 표는 이 결과로 OR와 AND를 계산한 거예요. OR는 둘 중 하나만 t여도 t라서 수영 고급반 빼고 모두 t예요. AND는 둘 다 t일 때만 t라서 수영 초급 아침반 하나만 t예요. WHERE는 이 값이 t인 줄만 남겨요." + REAL)
+W("a-truth", o, "조건은 줄마다 참이나 거짓으로 따져요. 위 SELECT는 조건을 WHERE에 넣지 않고 열 자리에 적었어요. 그러면 PostgreSQL이 줄마다 조건이 맞는지 t나 f로 보여 줘요. t는 참, f는 거짓이에요. 1강에서 본 BOOLEAN 표시와 같아요. 아래 표는 이 결과로 OR와 AND를 계산한 거예요. OR는 둘 중 하나만 t여도 t라서 수영 고급반 빼고 모두 t예요. AND는 둘 다 t일 때만 t라서 수영 초급 아침반 하나만 t예요. WHERE는 이 값이 t인 줄만 남겨요." + REAL)
 
 # =====================================================================
 # part 1: AND first
@@ -884,7 +884,7 @@ def mcard(cid, y, toks, w, attrs="", size=34, x=96, h=96):
             f'padding:0 34px;font-family:{MONO};font-size:{size}px;font-weight:700;line-height:{h - 4}px;color:{INK};white-space:pre">{toks}</div>')
 
 
-o.append(hd(96, 214, "12에서 본 계산 순서", GRAY, 24))
+o.append(hd(96, 214, "파이썬 프로그래밍 1강에서 본 계산 순서", GRAY, 24))
 m0 = T("a", "2 + ") + T("b", "3 × 4") + T("c", " = 14", GRAY)
 m1 = T("a", "2 + ") + T("p1", "(", OR) + T("b", "3 × 4") + T("p2", ")", OR) + T("c", " = 14", GRAY)
 o.append(mcard("m-from", 256, m0, 560, MORPH_FROM()))
@@ -906,7 +906,7 @@ for k, nm in enumerate(grpB):
     bad = nm not in grpA and not nm.startswith("수영")
     o.append(chip(960 + (k % 2) * 400, GY + 52 + (k // 2) * 70, nm, RED if bad else INK, None, 25, attrs=bi("pop", 4) + DELAY(200 + k * 70), w=360, bg="#FBEDEC" if bad else None, border=RED if bad else "#CFCAC0"))
 o.append(caption("두 묶음을 OR로 합쳐서 7줄이에요. 수영 초급 아침반은 양쪽에 있지만 한 번만 나와요.", GY + 52 + 3 * 70 + 40, 5, size=28))
-W("a-noparen", o, "괄호가 없으면 AND를 먼저 묶어요. 12에서 2 더하기 3 곱하기 4를 계산할 때 곱셈을 먼저 해서 14가 나왔어요. SQL에서는 AND가 곱셈처럼 먼저 묶여요. 그래서 처음 친 WHERE는 수영이면서 초급인 강좌, 또는 종목에 상관없이 9시 전에 시작하는 강좌라는 뜻이 돼요. 왼쪽 묶음이 수영 초급 세 개, 오른쪽 묶음이 9시 전 다섯 개예요. 오른쪽에 헬스, 요가, 테니스가 들어 있어요. 두 묶음을 OR로 합치면 7줄이에요. 수영 초급 아침반은 양쪽에 다 있지만 한 줄로만 나와요.")
+W("a-noparen", o, "괄호가 없으면 AND를 먼저 묶어요. 파이썬 프로그래밍 1강에서 2 더하기 3 곱하기 4를 계산할 때 곱셈을 먼저 해서 14가 나왔어요. SQL에서는 AND가 곱셈처럼 먼저 묶여요. 그래서 처음 친 WHERE는 수영이면서 초급인 강좌, 또는 종목에 상관없이 9시 전에 시작하는 강좌라는 뜻이 돼요. 왼쪽 묶음이 수영 초급 세 개, 오른쪽 묶음이 9시 전 다섯 개예요. 오른쪽에 헬스, 요가, 테니스가 들어 있어요. 두 묶음을 OR로 합치면 7줄이에요. 수영 초급 아침반은 양쪽에 다 있지만 한 줄로만 나와요.")
 
 # =====================================================================
 # part 1: parentheses
@@ -930,7 +930,7 @@ for k, (lab, n, col, od) in enumerate(fun):
     if k < 2:
         o.append(svg(arrow_path(f"M{RX + (1824 - RX) / 2:.0f},{y + 140} L{RX + (1824 - RX) / 2:.0f},{y + 196}", GRAY, 4) + head_at(RX + (1824 - RX) / 2, y + 198, 90, GRAY), od + 1))
 o.append(note(RX, 230 + 3 * 210 - 20, 1824 - RX, "수영 고급반만 빠져요. 고급이고 저녁 8시라 둘 다 아니에요.", SUB, 25, 3))
-W("a-paren", o, "OR를 괄호로 묶으면 수영 안에서만 골라요. 괄호 안은 먼저 계산돼요. 초급이거나 9시 전인지를 먼저 따지고, 그 결과를 sport_id = 1과 AND로 이어요. 오른쪽 그림처럼 강좌 14개에서 수영 5개를 먼저 남기고, 그 5개 중에서 초급이거나 9시 전인 4개를 남겨요. 수영 고급반은 고급이고 저녁 8시에 시작해서 빠져요. 이게 회원이 물어본 답이에요. 12의 계산처럼 괄호가 먼저예요. AND와 OR를 섞을 때는 헷갈리지 않게 늘 괄호를 쳐요." + REAL)
+W("a-paren", o, "OR를 괄호로 묶으면 수영 안에서만 골라요. 괄호 안은 먼저 계산돼요. 초급이거나 9시 전인지를 먼저 따지고, 그 결과를 sport_id = 1과 AND로 이어요. 오른쪽 그림처럼 강좌 14개에서 수영 5개를 먼저 남기고, 그 5개 중에서 초급이거나 9시 전인 4개를 남겨요. 수영 고급반은 고급이고 저녁 8시에 시작해서 빠져요. 이게 회원이 물어본 답이에요. 파이썬 프로그래밍 1강의 계산처럼 괄호가 먼저예요. AND와 OR를 섞을 때는 헷갈리지 않게 늘 괄호를 쳐요." + REAL)
 
 # =====================================================================
 # part 1: OR vs AND inside
@@ -979,7 +979,7 @@ for k, (nm, inside) in enumerate(swim):
     y = 270 + k * 74
     o.append(chip(RX, y, nm, GRAY if inside else RED, None, 24, attrs=bi("pop", 3) + DELAY(k * 60), w=1824 - RX - 36, bg="#F1F0EC" if inside else "#FBEDEC", border="#D6D2C8" if inside else RED))
 o.append(note(RX, 270 + 5 * 74 + 14, 1824 - RX, "괄호 안에 맞는 4개를 빼고 남은 1개예요. 앞 장 4줄의 반대쪽이에요.", INK, 24, 3))
-W("a-not", o, "NOT은 조건을 뒤집어요. 36에서 배운 IN, LIKE 앞에 NOT을 붙이면 반대가 돼요. 첫 문장은 초급도 중급도 아닌 강좌라서 고급 두 개가 나와요. 두 번째는 이름에 초급이 들어가지 않은 수영 강좌예요. BETWEEN에도 NOT BETWEEN처럼 붙여요. 세 번째는 괄호 앞에 NOT을 붙였어요. 괄호 안의 조건이 맞는 줄을 모두 빼고 나머지를 골라요. 앞 장에서 4줄이 나온 조건을 뒤집었더니 남은 수영 고급반 하나만 나왔어요. 오른쪽 그림이 그 관계예요." + REAL)
+W("a-not", o, "NOT은 조건을 뒤집어요. 1강에서 배운 IN, LIKE 앞에 NOT을 붙이면 반대가 돼요. 첫 문장은 초급도 중급도 아닌 강좌라서 고급 두 개가 나와요. 두 번째는 이름에 초급이 들어가지 않은 수영 강좌예요. BETWEEN에도 NOT BETWEEN처럼 붙여요. 세 번째는 괄호 앞에 NOT을 붙였어요. 괄호 안의 조건이 맞는 줄을 모두 빼고 나머지를 골라요. 앞 장에서 4줄이 나온 조건을 뒤집었더니 남은 수영 고급반 하나만 나왔어요. 오른쪽 그림이 그 관계예요." + REAL)
 
 # =====================================================================
 # part 2: CASE, two ways
@@ -1003,14 +1003,14 @@ for k, (ans, val, col) in enumerate([("예", "'고가'", GR), ("아니요", "'�
     o.append(chip(RX + 228, y, val, col, 4, 26, mono_=True, attrs=DELAY(k * 120 + 80)))
 o.append(note(RX, t.y + 390, RW, "다섯 줄 모두 이 질문을 거쳐서 가격대 칸이 채워져요.", SUB, 23, 5))
 PY = t.y + t.h + 44
-o.append(hd(96, PY, "17의 한 줄 if와 같은 모양이에요", GRAY, 24, 3))
+o.append(hd(96, PY, "파이썬 프로그래밍 6강의 한 줄 if와 같은 모양이에요", GRAY, 24, 3))
 py_ = (f'<span style="color:{GRAY}">label = </span><span {MARK(3)} style="color:{GR}">"고가"</span> if <span {MARK(3)} style="color:{OR}">fee &gt;= 100000</span> else <span {MARK(3)} style="color:{SUB}">"일반"</span>')
 sq_ = (f'CASE WHEN <span {MARK(3)} style="color:{OR}">fee &gt;= 100000</span> THEN <span {MARK(3)} style="color:{GR}">\'고가\'</span> ELSE <span {MARK(3)} style="color:{SUB}">\'일반\'</span> END')
 o.append(p(f"position:absolute;left:96px;top:{PY + 48}px;width:150px;font-size:24px;font-weight:700;color:{GRAY}", "파이썬", bi("rise", 3)))
 o.append(p(f"position:absolute;left:250px;top:{PY + 44}px;font-family:{MONO};font-size:28px;font-weight:700;color:{INK};white-space:pre", py_, bi("rise", 3)))
 o.append(p(f"position:absolute;left:96px;top:{PY + 108}px;width:150px;font-size:24px;font-weight:700;color:{GRAY}", "SQL", bi("rise", 3)))
 o.append(p(f"position:absolute;left:250px;top:{PY + 104}px;font-family:{MONO};font-size:28px;font-weight:700;color:{PG};white-space:pre", sq_, bi("rise", 3)))
-W("c-two", o, "CASE는 줄마다 조건을 따져서 값 하나를 새 열로 붙여요. 헬스와 테니스 강좌에 가격대를 붙였어요. 수강료가 10만 원 이상이면 고가, 아니면 일반이에요. CASE부터 END까지가 한 덩어리이고, AS로 가격대라는 열 이름을 붙였어요. 표에 없던 가격대 열이 결과에 생겼어요. 테니스 입문만 9만 원이라 일반이에요. 표 자체는 바뀌지 않고 보여 줄 때만 붙여요. 아래는 17에서 배운 한 줄 if와 나란히 놓은 거예요. 같은 색끼리 짝이에요. 파이썬은 참일 때 값을 앞에 적고, SQL은 WHEN 조건 뒤 THEN에 적어요." + REAL)
+W("c-two", o, "CASE는 줄마다 조건을 따져서 값 하나를 새 열로 붙여요. 헬스와 테니스 강좌에 가격대를 붙였어요. 수강료가 10만 원 이상이면 고가, 아니면 일반이에요. CASE부터 END까지가 한 덩어리이고, AS로 가격대라는 열 이름을 붙였어요. 표에 없던 가격대 열이 결과에 생겼어요. 테니스 입문만 9만 원이라 일반이에요. 표 자체는 바뀌지 않고 보여 줄 때만 붙여요. 아래는 파이썬 프로그래밍 6강에서 배운 한 줄 if와 나란히 놓은 거예요. 같은 색끼리 짝이에요. 파이썬은 참일 때 값을 앞에 적고, SQL은 WHEN 조건 뒤 THEN에 적어요." + REAL)
 
 # =====================================================================
 # part 2: anatomy
@@ -1088,8 +1088,8 @@ o.append(t.html())
 RX = t.x + t.w + 50
 g_, gw_ = gate_grid(RX, 214, ["<= 1960", ">= 2000"], rws, 1, colw=[200, 190, 190, 1824 - RX - 580])
 o += g_
-o.append(note(RX, 214 + 74 * 4 + 34, 1824 - RX, "위에서부터 따지다가 처음 예가 나오면 그 THEN 값을 쓰고 나머지 WHEN은 안 봐요. 17의 elif와 같아요.", INK, 25, 4))
-W("c-many", o, "WHEN이 여러 개면 위에서부터 처음 맞는 하나만 골라요. 수업에서 본 요금 등급이에요. 1960년 이전에 태어났으면 할인, 2000년 이후면 청소년, 나머지는 일반이에요. 마포구 회원 11명에게 붙였어요. 오른쪽 표에서 세 사람을 따라가 봐요. 전소율은 1958년생이라 첫 WHEN에서 바로 예가 나와서 할인이에요. 두 번째 WHEN은 보지도 않아요. 고은채는 첫 WHEN이 아니요, 두 번째가 예라서 청소년이에요. 최지아는 둘 다 아니요라서 ELSE의 일반이에요. 17에서 배운 if, elif, else와 똑같이 움직여요." + REAL)
+o.append(note(RX, 214 + 74 * 4 + 34, 1824 - RX, "위에서부터 따지다가 처음 예가 나오면 그 THEN 값을 쓰고 나머지 WHEN은 안 봐요. 파이썬 프로그래밍 6강의 elif와 같아요.", INK, 25, 4))
+W("c-many", o, "WHEN이 여러 개면 위에서부터 처음 맞는 하나만 골라요. 수업에서 본 요금 등급이에요. 1960년 이전에 태어났으면 할인, 2000년 이후면 청소년, 나머지는 일반이에요. 마포구 회원 11명에게 붙였어요. 오른쪽 표에서 세 사람을 따라가 봐요. 전소율은 1958년생이라 첫 WHEN에서 바로 예가 나와서 할인이에요. 두 번째 WHEN은 보지도 않아요. 고은채는 첫 WHEN이 아니요, 두 번째가 예라서 청소년이에요. 최지아는 둘 다 아니요라서 ELSE의 일반이에요. 파이썬 프로그래밍 6강에서 배운 if, elif, else와 똑같이 움직여요." + REAL)
 
 # =====================================================================
 # part 2: WHEN order
@@ -1125,13 +1125,13 @@ o += tag(t, at(ce, "END AS"), "ELSE 줄이 없어요", RED, 1)
 o += tag(t, i0 + 2, "빈칸 = NULL", NL, 2, at=t.sx(i0 + 2, "|") + t.sw("|       1980 |") + 30)
 RX = t.x + t.w + 60
 o.append(f'<div{bi("pop", 2)} style="position:absolute;left:{RX}px;top:240px;width:150px;height:150px;border-radius:24px;background:{NLBG};border:3px dashed {NL};font-family:{MONO};font-size:64px;font-weight:700;line-height:144px;text-align:center;color:{NL}">?</div>')
-o.append(note(RX + 180, 250, 1824 - RX - 180, "36에서 본 NULL(모름)이에요. 오류 없이 칸만 비어요.", INK, 25, 2))
+o.append(note(RX + 180, 250, 1824 - RX - 180, "1강에서 본 NULL(모름)이에요. 오류 없이 칸만 비어요.", INK, 25, 2))
 o.append(note(RX, 460, 1824 - RX, "빈칸이 생기면 안 되는 열이면 ELSE를 꼭 적어요.", INK, 26, 3))
 h_, g_ = sqlcard("noelse-fix", RX, 530, 1824 - RX, ["       WHEN birth_year >= 2000 THEN '청소년'", "       ELSE '일반'", "  END AS 요금"], size=24, attrs=bi("rise", 3))
 o.append(h_)
 o.append(cband(g_, 1, 1, 3, GR, DIM("noelse")))
 o.append(note(RX, 530 + g_["h"] + 24, 1824 - RX, "이 한 줄이 있으면 여섯 명 모두 일반이 돼요.", SUB, 24, 3))
-W("c-noelse", o, "ELSE를 빼면 어느 WHEN에도 안 맞는 줄은 빈칸이에요. 앞 장의 요금 CASE에서 ELSE 줄만 지웠어요. 할인과 청소년은 그대로 나오지만, 1975년생부터 1998년생까지 여섯 명은 요금 칸이 비었어요. 이 빈칸이 36에서 본 NULL이에요. PostgreSQL은 ELSE가 없으면 ELSE NULL로 읽어요. 오류가 나지 않아서 놓치기 쉬워요. 빈칸이 생기면 안 되는 열이면 ELSE를 꼭 적어요." + REAL)
+W("c-noelse", o, "ELSE를 빼면 어느 WHEN에도 안 맞는 줄은 빈칸이에요. 앞 장의 요금 CASE에서 ELSE 줄만 지웠어요. 할인과 청소년은 그대로 나오지만, 1975년생부터 1998년생까지 여섯 명은 요금 칸이 비었어요. 이 빈칸이 1강에서 본 NULL이에요. PostgreSQL은 ELSE가 없으면 ELSE NULL로 읽어요. 오류가 나지 않아서 놓치기 쉬워요. 빈칸이 생기면 안 되는 열이면 ELSE를 꼭 적어요." + REAL)
 
 # =====================================================================
 # part 2: conditions inside WHEN
@@ -1173,12 +1173,12 @@ io = at(cc, "ORDER BY 이번달")
 o.append(hbox(t, io, "ORDER BY 이번달 DESC", C3, 2))
 o += tag(t, io, "AS로 붙인 이름으로 세울 수 있어요", C3, 2)
 o.append(caption("THEN과 ELSE 값이 모두 숫자라서 이번달 열도 숫자예요. 그래서 큰 값부터 세울 수 있어요.", t.y + t.h + 40, 3, size=28))
-W("c-calc", o, "THEN 뒤에는 글자뿐 아니라 계산한 값도 와요. 이번 달에 아침 9시 전 강좌는 1만 원을 깎아 주기로 했어요. 시작 시각이 9시 전이면 fee에서 10000을 뺀 값을, 아니면 fee를 그대로 써요. 36에서 본 price 곱하기 3 같은 계산 열과 같아요. 새벽반, 아침반, 아침 요가 세 줄이 1만 원씩 줄었어요. 마지막 줄 ORDER BY에는 AS로 붙인 이번달이라는 이름을 그대로 썼어요. ORDER BY는 SELECT 다음에 처리되니까 새 이름을 알아요. THEN과 ELSE 값이 모두 숫자라 이번달 열도 숫자로 세워졌어요." + REAL)
+W("c-calc", o, "THEN 뒤에는 글자뿐 아니라 계산한 값도 와요. 이번 달에 아침 9시 전 강좌는 1만 원을 깎아 주기로 했어요. 시작 시각이 9시 전이면 fee에서 10000을 뺀 값을, 아니면 fee를 그대로 써요. 1강에서 본 price 곱하기 3 같은 계산 열과 같아요. 새벽반, 아침반, 아침 요가 세 줄이 1만 원씩 줄었어요. 마지막 줄 ORDER BY에는 AS로 붙인 이번달이라는 이름을 그대로 썼어요. ORDER BY는 SELECT 다음에 처리되니까 새 이름을 알아요. THEN과 ELSE 값이 모두 숫자라 이번달 열도 숫자로 세워졌어요." + REAL)
 
 # =====================================================================
 # part 2: python if
 # =====================================================================
-o = frame("c-python", EB2, "17의 if, elif, else와 CASE를 나란히 놓아요", C2)
+o = frame("c-python", EB2, "파이썬 프로그래밍 6강의 if, elif, else와 CASE를 나란히 놓아요", C2)
 PYL = ["birth_year = 1958",
        f'<span {MARK(1)} style="color:{OR}">if</span> birth_year &lt;= 1960:',
        '    fee_type = "할인"',
@@ -1207,7 +1207,7 @@ for k, (a_, b_) in enumerate(diffs):
     o.append(p(f"position:absolute;left:970px;top:{y + 24}px;font-size:26px;font-weight:700;color:{INK};white-space:nowrap", e(a_), bi("rise", 4) + DELAY(k * 100)))
     o.append(p(f"position:absolute;left:1180px;top:{y + 24}px;width:644px;font-size:25px;color:{SUB}", e(b_), bi("rise", 4) + DELAY(k * 100)))
 o.append(rule(970, DY + 184, 854, order=4))
-W("c-python", o, "17에서 배운 if, elif, else와 CASE를 나란히 놓아요. 같은 색끼리 짝이에요. 파이썬의 if가 첫 WHEN, elif가 두 번째 WHEN, else가 ELSE예요. 위에서부터 처음 맞는 하나만 고르는 것도 같아요. 다른 점은 아래 표예요. 파이썬 코드는 birth_year 값 하나를 한 번 따져서 할인을 출력해요. CASE는 members 표의 줄마다 한 번씩 따져서 요금 열을 통째로 만들어요. 그래서 CASE에는 END와 AS가 붙어요." + REAL.replace("터미널 출력은", "SQL 결과와 파이썬 출력은"))
+W("c-python", o, "파이썬 프로그래밍 6강에서 배운 if, elif, else와 CASE를 나란히 놓아요. 같은 색끼리 짝이에요. 파이썬의 if가 첫 WHEN, elif가 두 번째 WHEN, else가 ELSE예요. 위에서부터 처음 맞는 하나만 고르는 것도 같아요. 다른 점은 아래 표예요. 파이썬 코드는 birth_year 값 하나를 한 번 따져서 할인을 출력해요. CASE는 members 표의 줄마다 한 번씩 따져서 요금 열을 통째로 만들어요. 그래서 CASE에는 END와 AS가 붙어요." + REAL.replace("터미널 출력은", "SQL 결과와 파이썬 출력은"))
 
 # =====================================================================
 # part 3: two keys
@@ -1228,7 +1228,7 @@ i_ = at(s2a, "70000")
 o += tag(t1, i_, "70000원끼리 이름순", C3, 1, at=t1.sx(i_, "70000") + t1.sw("70000"))
 j_ = at(s2b, "70000")
 o += tag(t2, j_, "이 두 줄만 자리가 바뀌어요", OR, 2, at=t2.sx(j_, "70000") + t2.sw("70000"))
-W("o-two", o, "앞 기준이 같은 줄끼리만 뒤 기준으로 순서를 정해요. 36에서 기준 두 개로 세우는 법을 봤어요. 수영 강좌를 수강료가 비싼 것부터 세우고, 수강료가 같으면 이름순으로 세웠어요. 7만 원인 아침반과 저녁반이 이름순으로 섰어요. 아래는 뒤 기준에만 DESC를 붙인 거예요. 결과에서 바뀐 건 7만 원인 두 줄뿐이에요. 앞 기준인 수강료가 모두 다른 줄은 뒤 기준을 보지도 않아요. 뒤 기준은 앞 기준이 같은 줄끼리 순서를 정할 때만 써요." + REAL)
+W("o-two", o, "앞 기준이 같은 줄끼리만 뒤 기준으로 순서를 정해요. 1강에서 기준 두 개로 세우는 법을 봤어요. 수영 강좌를 수강료가 비싼 것부터 세우고, 수강료가 같으면 이름순으로 세웠어요. 7만 원인 아침반과 저녁반이 이름순으로 섰어요. 아래는 뒤 기준에만 DESC를 붙인 거예요. 결과에서 바뀐 건 7만 원인 두 줄뿐이에요. 앞 기준인 수강료가 모두 다른 줄은 뒤 기준을 보지도 않아요. 뒤 기준은 앞 기준이 같은 줄끼리 순서를 정할 때만 써요." + REAL)
 
 # =====================================================================
 # part 3: each key has its own direction
@@ -1249,9 +1249,9 @@ PY_ = t.y + t.h + 50
 segs = [("ORDER BY", PG, None), ("level,", C3, "작은 것부터"), ("fee DESC", OR, "큰 것부터")]
 o += parts(96, PY_, [(s_, c_, l_, None) for s_, c_, l_ in segs], size=40, order=2, lab=26, drop=30, lw=520)
 RX = 1150
-o.append(note(RX, PY_ - 4, 1824 - RX, "글자 기준은 가나다 순이라 고급, 중급, 초급(ㄱ, ㅈ, ㅊ) 순서로 서요.", INK, 26, 3))
+o.append(note(RX, PY_ - 4, 1824 - RX, "이 세 낱말은 가나다 순(ㄱ, ㅈ, ㅊ)으로 서요. 한글이 늘 가나다 순은 아니에요(28쪽).", INK, 26, 3))
 o.append(note(RX, PY_ + 100, 1824 - RX, "초급끼리는 수강료가 큰 것부터 섰어요. 방향을 안 적은 level은 ASC예요.", SUB, 25, 3))
-W("o-dir", o, "DESC는 바로 앞 기준 하나에만 붙어요. ORDER BY level, fee DESC는 level을 작은 것부터, fee를 큰 것부터 세워요. level 뒤에 아무것도 안 적으면 ASC로 읽어요. 그래서 level이 먼저 세워지고, 같은 level 안에서 fee가 큰 것부터 서요. 초급 세 줄이 7만, 7만, 6만 원 순서예요. 그런데 level이 고급, 중급, 초급 순서로 섰어요. 글자는 가나다 순으로 세우니까 고급의 ㄱ, 중급의 ㅈ, 초급의 ㅊ 순서예요. 난이도 순서로 세우려면 다음 장의 방법을 써요." + REAL)
+W("o-dir", o, "DESC는 바로 앞 기준 하나에만 붙어요. ORDER BY level, fee DESC는 level을 작은 것부터, fee를 큰 것부터 세워요. level 뒤에 아무것도 안 적으면 ASC로 읽어요. 그래서 level이 먼저 세워지고, 같은 level 안에서 fee가 큰 것부터 서요. 초급 세 줄이 7만, 7만, 6만 원 순서예요. 그런데 level이 고급, 중급, 초급 순서로 섰어요. 이 세 낱말은 가나다 순으로 서서 고급의 ㄱ, 중급의 ㅈ, 초급의 ㅊ 순서예요. 한글이 늘 가나다 순으로 서는 것은 아니에요. 어긋나는 때는 28쪽에서 봐요. 난이도 순서로 세우려면 다음 장의 방법을 써요." + REAL)
 
 # =====================================================================
 # part 3: ORDER BY CASE
@@ -1273,9 +1273,9 @@ for tt, rr, od in ((ta, ra, 1), (tb, rb, 2)):
             tt.band(ix[0], ix[-1], order=od, color=[ROW_BAD, ROW_HI, ROW_OK][k])
 o.append(ta.html())
 o.append(tb.html())
-o.append(f'<div{bi("rise", 1)} style="position:absolute;left:96px;top:{ta.y + ta.h + 24}px;font-size:26px;font-weight:700;color:{RED}">가나다 순이라 고급이 맨 앞</div>')
+o.append(f'<div{bi("rise", 1)} style="position:absolute;left:96px;top:{ta.y + ta.h + 24}px;font-size:26px;font-weight:700;color:{RED}">글자로 세우면 고급이 맨 앞</div>')
 o.append(f'<div{bi("rise", 2)} style="position:absolute;left:1004px;top:{tb.y + tb.h + 24}px;font-size:26px;font-weight:700;color:{GR}">초급 1, 중급 2, 고급 3 순서</div>')
-W("o-case", o, "난이도 순서는 CASE로 번호를 매겨서 세워요. 수영과 테니스 강좌 8개를 세웠어요. 왼쪽처럼 level로 세우면 가나다 순이라 고급이 맨 앞에 와요. 오른쪽은 ORDER BY에 CASE를 적었어요. 초급이면 1, 중급이면 2, 나머지는 3이라는 번호를 줄마다 매기고 그 번호로 세워요. 번호는 화면에 나오지 않고 순서를 정할 때만 써요. 같은 난이도 안에서는 수강료, 그다음 이름 순서예요. CASE는 SELECT뿐 아니라 ORDER BY에도 쓸 수 있어요." + REAL)
+W("o-case", o, "난이도 순서는 CASE로 번호를 매겨서 세워요. 수영과 테니스 강좌 8개를 세웠어요. 왼쪽처럼 level로 세우면 글자 순서라 고급이 맨 앞에 와요. 오른쪽은 ORDER BY에 CASE를 적었어요. 초급이면 1, 중급이면 2, 나머지는 3이라는 번호를 줄마다 매기고 그 번호로 세워요. 번호는 화면에 나오지 않고 순서를 정할 때만 써요. 같은 난이도 안에서는 수강료, 그다음 이름 순서예요. CASE는 SELECT뿐 아니라 ORDER BY에도 쓸 수 있어요." + REAL)
 
 # =====================================================================
 # part 3: NULL is the largest
@@ -1304,7 +1304,7 @@ for k, (lab, x) in enumerate(pts):
 o.append(p(f"position:absolute;left:1500px;top:{LY + 4}px;width:120px;height:56px;border-radius:14px;background:{NLBG};border:3px dashed {NL};text-align:center;font-family:{MONO};font-size:24px;font-weight:700;line-height:50px;color:{NL}", "NULL", bi("pop", 3) + DELAY(600)))
 o.append(p(f"position:absolute;left:96px;top:{LY - 34}px;font-size:23px;color:{SUB}", "작은 값", bi("rise", 3)))
 o.append(p(f"position:absolute;left:1640px;top:{LY - 34}px;font-size:23px;color:{SUB}", "큰 값", bi("rise", 3)))
-W("o-null", o, "NULL은 가장 큰 값처럼 서요. DESC면 맨 앞이에요. 구로구 회원을 이메일 순서로 세웠어요. 이메일이 비어 있는 박도현과 양다인이 맨 뒤에 섰어요. 수업 코드처럼 DESC로 큰 것부터 세우면 이 두 사람이 맨 앞에 와요. PostgreSQL은 NULL을 어떤 값보다 큰 값처럼 다뤄요. 아래 그림의 오른쪽 끝에 NULL이 있다고 생각하면 돼요. 36에서 가격이 NULL인 상품이 DESC 맨 앞에 왔던 것과 같은 이유예요. 이메일이 있는 회원부터 보고 싶다면 이 순서가 불편해요. 다음 장에서 고쳐요." + REAL)
+W("o-null", o, "NULL은 가장 큰 값처럼 서요. DESC면 맨 앞이에요. 구로구 회원을 이메일 순서로 세웠어요. 이메일이 비어 있는 박도현과 양다인이 맨 뒤에 섰어요. DESC로 큰 것부터 세우면 이 두 사람이 맨 앞에 와요. PostgreSQL은 NULL을 어떤 값보다 큰 값처럼 다뤄요. 아래 그림의 오른쪽 끝에 NULL이 있다고 생각하면 돼요. 1강에서 가격이 NULL인 상품이 DESC 맨 앞에 왔던 것과 같은 이유예요. 이메일이 있는 회원부터 보고 싶다면 이 순서가 불편해요. 다음 장에서 고쳐요." + REAL)
 
 # =====================================================================
 # part 3: NULLS LAST / FIRST
@@ -1356,7 +1356,7 @@ i_f = at(xt, "ELSE '-'")
 o.append(hbox(t, i_f, "ELSE '-'", GR, 3, which="box"))
 o += tag(t, at(xt, "헬스 PT 입문"), "THEN, ELSE 둘 다 글자라 통과", GR, 3)
 o.append(caption("한 열에는 한 자료형만 담겨요. 숫자 0을 '0'처럼 작은따옴표로 감싸도 돼요.", t.y + t.h + 40, 3, size=28))
-W("x-type", o, "THEN과 ELSE 값은 같은 자료형이어야 해요. 고가 아니면 0을 적었더니 오류가 났어요. 결과는 열 하나라서 한 가지 자료형만 담을 수 있어요. PostgreSQL은 숫자 0을 보고 이 열을 정수 열로 정한 뒤, 고가라는 글자를 정수로 바꾸려다 실패했어요. 그래서 integer에 고가를 넣을 수 없다는 오류예요. 36에서 본 invalid input syntax와 같은 오류예요. ELSE에도 글자를 적으면 돼요. 숫자를 보여 주고 싶으면 '0'처럼 작은따옴표로 감싸요." + REAL)
+W("x-type", o, "THEN과 ELSE 값은 같은 자료형이어야 해요. 고가 아니면 0을 적었더니 오류가 났어요. 결과는 열 하나라서 한 가지 자료형만 담을 수 있어요. PostgreSQL은 숫자 0을 보고 이 열을 정수 열로 정한 뒤, 고가라는 글자를 정수로 바꾸려다 실패했어요. 그래서 integer에 고가를 넣을 수 없다는 오류예요. 1강에서 본 invalid input syntax와 같은 오류예요. ELSE에도 글자를 적으면 돼요. 숫자를 보여 주고 싶으면 '0'처럼 작은따옴표로 감싸요." + REAL)
 
 o = frame("x-alias", EB4, "WHERE에서는 AS로 붙인 이름을 못 써요", C4)
 xa = Q("x-alias")
@@ -1376,7 +1376,7 @@ for k, (kw, col) in enumerate(steps):
              + p(f"position:absolute;left:24px;top:56px;font-size:22px;color:{SUB};white-space:nowrap", ["표 고르기", "요금이 아직 없어요", "여기서 요금이 생겨요", "요금을 쓸 수 있어요"][k]) + '</div>')
     if k < 3:
         o.append(svg(arrow_path(f"M{RX + 60},{y + 110} L{RX + 60},{y + 140}", GRAY, 4) + head_at(RX + 60, y + 142, 90, GRAY), 2))
-W("x-alias", o, "WHERE에서는 AS로 붙인 이름을 못 써요. 요금이 할인인 회원만 고르려고 WHERE 요금 = '할인'을 적었더니 요금이라는 열이 없다는 오류가 났어요. 들어가기에서 본 처리 순서를 떠올려요. WHERE는 SELECT보다 먼저 처리돼요. 요금은 SELECT에서 CASE로 만들어지니까, WHERE가 돌 때는 아직 없어요. 반대로 ORDER BY는 SELECT 다음이라 앞 파트에서 이번달이라는 이름으로 세울 수 있었어요. 고칠 때는 CASE가 쓰던 원래 열 birth_year로 조건을 적어요. 이름을 그대로 쓰는 방법은 41의 서브쿼리에서 배워요." + REAL)
+W("x-alias", o, "WHERE에서는 AS로 붙인 이름을 못 써요. 요금이 할인인 회원만 고르려고 WHERE 요금 = '할인'을 적었더니 요금이라는 열이 없다는 오류가 났어요. 들어가기에서 본 처리 순서를 떠올려요. WHERE는 SELECT보다 먼저 처리돼요. 요금은 SELECT에서 CASE로 만들어지니까, WHERE가 돌 때는 아직 없어요. 반대로 ORDER BY는 SELECT 다음이라 앞 파트에서 이번달이라는 이름으로 세울 수 있었어요. 고칠 때는 CASE가 쓰던 원래 열 birth_year로 조건을 적어요. 이름을 그대로 쓰는 방법은 6강의 서브쿼리에서 배워요." + REAL)
 
 o = frame("x-collate", EB4, "한글 이름은 가나다 순으로 안 설 때가 있어요", C4)
 ca, cb = out_rows(Q("x-collate", 0)), out_rows(Q("x-collate", 1))
@@ -1393,7 +1393,7 @@ o += [ta.html(), tb.html()]
 o += tag(ta, i9a, "테니스가 수영보다 먼저", RED, 1, at=ta.sx(i9a, "90000") + ta.sw("90000"))
 o += tag(tb, i9b, "가나다 순", GR, 2, at=tb.sx(i9b, "90000") + tb.sw("90000"))
 o.append(caption("shop_demo의 기본 정렬 규칙(en_US.utf8)은 한글을 가나다 순으로 세우지 않을 때가 있어요. 가나다 순이 꼭 필요하면 그 기준 뒤에 COLLATE \"C\"를 붙여요.", ta.y + ta.h + 36, 3, size=26))
-W("x-collate", o, "한글 이름은 가나다 순으로 안 설 때가 있어요. 수업 코드 그대로 수강료가 8만 원 이상인 강좌를 비싼 것부터, 같으면 이름순으로 세웠어요. 그런데 9만 원인 두 강좌에서 테니스 입문이 수영 고급반보다 먼저 나왔어요. ㅅ이 ㅌ보다 앞이니 수영이 먼저여야 해요. 데이터베이스를 만들 때 정해진 기본 정렬 규칙이 en_US.utf8인데, 이 규칙은 한글을 가나다 순으로 세우지 않을 때가 있어요. 가나다 순이 꼭 필요하면 오른쪽처럼 그 기준 뒤에 COLLATE C를 붙여요. 글자 번호 순서로 세우는데, 한글 글자 번호는 가나다 순서로 매겨져 있어요." + REAL)
+W("x-collate", o, "한글 이름은 가나다 순으로 안 설 때가 있어요. 수강료가 8만 원 이상인 강좌를 비싼 것부터, 같으면 이름순으로 세웠어요. 그런데 9만 원인 두 강좌에서 테니스 입문이 수영 고급반보다 먼저 나왔어요. ㅅ이 ㅌ보다 앞이니 수영이 먼저여야 해요. 데이터베이스를 만들 때 정해진 기본 정렬 규칙이 en_US.utf8인데, 이 규칙은 한글을 가나다 순으로 세우지 않을 때가 있어요. 가나다 순이 꼭 필요하면 오른쪽처럼 그 기준 뒤에 COLLATE C를 붙여요. 글자 번호 순서로 세우는데, 한글 글자 번호는 가나다 순서로 매겨져 있어요." + REAL)
 
 # =====================================================================
 # part 5: real situations
@@ -1414,8 +1414,8 @@ for k, (cname, col, bgc) in enumerate(cats):
     o.append(chip(RX, y, cname, col, k + 1, 28))
     o.append(p(f"position:absolute;left:{RX + tw(cname, 28, mono=False) + 70:.0f}px;top:{y + 4}px;font-size:28px;font-weight:900;color:{col};white-space:nowrap", f"{len(names)}명", bi("pop", k + 1)))
     o.append(note(RX, y + 64, 1824 - RX, e(", ".join(names[:4]) + (" 외" if len(names) > 4 else "")), SUB, 23, k + 1))
-o.append(note(RX, 270 + 3 * 150 + 20, 1824 - RX, "등급별로 몇 명인지 SQL로 세는 GROUP BY는 39에서 배워요.", SUB, 23, 4))
-W("e-fee", o, "첫 번째 실제 상황이에요. 영등포구 회원에게 다음 달 요금 안내문을 보내려고 해요. 수업 코드 그대로 1960년 이전 출생은 할인, 2000년 이후 출생은 청소년, 나머지는 일반이에요. 나이 순서로 보려고 birth_year로 세우고, 같은 해에 태어나면 이름순으로 세웠어요. 할인 2명, 일반 7명, 청소년 3명이에요. 지금은 눈으로 셌지만, 등급별로 몇 명인지 SQL로 세는 방법은 39에서 GROUP BY로 배워요." + REAL)
+o.append(note(RX, 270 + 3 * 150 + 20, 1824 - RX, "등급별로 몇 명인지 SQL로 세는 GROUP BY는 4강에서 배워요.", SUB, 23, 4))
+W("e-fee", o, "첫 번째 실제 상황이에요. 영등포구 회원에게 다음 달 요금 안내문을 보내려고 해요. 1960년 이전 출생은 할인, 2000년 이후 출생은 청소년, 나머지는 일반이에요. 나이 순서로 보려고 birth_year로 세우고, 같은 해에 태어나면 이름순으로 세웠어요. 할인 2명, 일반 7명, 청소년 3명이에요. 지금은 눈으로 셌지만, 등급별로 몇 명인지 SQL로 세는 방법은 4강에서 GROUP BY로 배워요." + REAL)
 
 o = frame("e-time", EB5, "시간표 만들기: 시작 시각으로 새벽, 오전, 오후, 저녁을 붙여요", C5)
 et = Q("e-time")
@@ -1449,31 +1449,35 @@ o.append(note(RX, AY + 170, 1824 - RX, "점 하나가 강좌 하나예요. 12시
 W("e-time", o, "두 번째 실제 상황이에요. 센터 게시판에 붙일 시간표를 만들어요. 시작 시각으로 7시 전은 새벽, 12시 전은 오전, 18시 전은 오후, 나머지는 저녁을 붙였어요. WHEN을 위에서부터 따지니까 두 번째 WHEN에 7시보다 크거나 같다는 조건을 따로 적지 않아도 돼요. 첫 WHEN에서 7시 전은 이미 걸러졌어요. 시작 시각 순서로 세웠어요. 오른쪽 그림은 이 결과를 시간 줄 위에 점으로 찍은 거예요. 12시부터 18시 사이에는 강좌가 하나도 없어요. 오후 반을 새로 열면 좋겠다는 걸 바로 알 수 있어요." + REAL)
 
 o = frame("e-sms", EB5, "문자 보낼 명단: 할인이나 청소년 회원 중 전화번호가 있는 사람만", C5)
-es = Q("e-sms")
-t = term_q(es, 96, 200, size=19, tid="t-esms", lh=1.48)
-i_1960 = [i for i, l in enumerate(es) if "| 1960 |" in l.replace("       1960", "1960")]
+es = Q("e-sms", 0)
+t = term_q(es, 96, 200, size=18, w=1000, tid="t-esms", lh=1.6)
 o.append(t.html())
 o.append(hbox(t, at(es, "WHERE (birth"), "(birth_year <= 1960 OR birth_year >= 2000)", OR, 1, which="box"))
 o.append(hbox(t, at(es, "phone IS NOT NULL"), "phone IS NOT NULL", C2, 2))
-o.append(hbox(t, at(es, "ORDER BY birth_year DESC, name"), "birth_year DESC, name", C3, 3))
-i_k = rowi(es, "강시우")
-o.append(f'<div{bi("fade", 3)} style="position:absolute;left:{t.x + 22}px;top:{t.top(i_k):.0f}px;width:{t.w - 44}px;height:{2 * t.lp:.0f}px;border-radius:8px;background:rgba(127,209,139,.20)"></div>')
-RX = t.x + t.w + 56
+en = out_rows(Q("e-sms", 1))
+RX = 1144
+o.append(f'<div{bi("rise", 3)} style="position:absolute;left:{RX}px;top:200px;font-size:26px;font-weight:700;color:{RED}">괄호만 빼면 7줄이에요</div>')
+h1, g1 = sqlcard("sms-c", RX, 248, 680, ["WHERE birth_year <= 1960 OR birth_year >= 2000", "  AND region = '마포구' AND phone IS NOT NULL"], size=20, attrs=bi("rise", 3))
+o.append(h1)
+t2 = term_q(en, RX, 248 + g1["h"] + 16, size=18, w=680, tid="t-esmn", lh=1.6, bar=False, attrs=bi("rise", 3))
+for a_, b_ in (("강시우", "한수아"), ("장예린", "신유찬")):
+    t2.band(rowi(en, a_), rowi(en, b_), order=4, color=ROW_BAD)
+o.append(t2.html())
 notes_ = [("1", "괄호로 OR를 먼저 묶어서 할인이나 청소년 중에서 골라요.", OR, 1),
-          ("2", "전화번호가 없는 황민서, 고은채는 빠졌어요.", C2, 2),
-          ("3", "어린 회원부터, 1960년생 둘은 이름순이에요.", C3, 3)]
+          ("2", "마포구 청소년 중 전화번호가 없는 황민서, 고은채는 빠졌어요.", C2, 2),
+          ("3", "괄호가 없으면 1960년 이전 출생은 구와 전화번호를 안 따져요. 다른 구 회원 네 명에게도 문자가 가요.", RED, 4)]
 for k, (n_, txt, col, od) in enumerate(notes_):
-    y = 240 + k * 200
-    o.append(p(f"position:absolute;left:{RX}px;top:{y}px;width:52px;height:52px;border-radius:26px;background:{col};font-size:28px;font-weight:900;line-height:52px;text-align:center;color:#FFFFFF", n_, bi("pop", od)))
-    o.append(note(RX + 72, y + 4, 1824 - RX - 72, e(txt), INK, 25, od))
-W("e-sms", o, "세 번째 실제 상황이에요. 할인이나 청소년 요금을 받는 회원에게 문자로 안내하려고 해요. 문자를 보내려면 전화번호가 있어야 해요. WHERE에서 괄호로 OR를 먼저 묶어서 1960년 이전이거나 2000년 이후인 회원을 고르고, AND로 phone IS NOT NULL을 이었어요. 괄호가 없으면 AND가 먼저 묶여서 전화번호 없는 할인 회원까지 섞여요. 황민서와 고은채는 2000년 이후 출생이지만 전화번호가 없어서 빠졌어요. 어린 회원부터 세우고, 1960년생 강시우와 한수아는 이름순으로 섰어요. 1, 2, 3파트에서 배운 걸 한 문장에 다 썼어요." + REAL)
+    y = t.y + t.h + 40 + k * 84
+    o.append(p(f"position:absolute;left:96px;top:{y}px;width:52px;height:52px;border-radius:26px;background:{col};font-size:28px;font-weight:900;line-height:52px;text-align:center;color:#FFFFFF", n_, bi("pop", od)))
+    o.append(note(168, y + 6, 1656, e(txt), INK, 26, od))
+W("e-sms", o, "세 번째 실제 상황이에요. 마포구 회원 중에 할인이나 청소년 요금을 받는 사람에게 문자로 안내하려고 해요. 문자를 보내려면 전화번호가 있어야 해요. WHERE에서 괄호로 OR를 먼저 묶어서 1960년 이전이거나 2000년 이후인 회원을 고르고, AND로 region = '마포구'와 phone IS NOT NULL을 이었어요. 세 명이 나와요. 황민서와 고은채는 2000년 이후 출생이지만 전화번호가 없어서 빠졌어요. 오른쪽은 괄호만 뺀 결과예요. AND가 먼저 묶여서 1960년 이전 출생은 어느 구에 살든 모두 들어와요. 강시우, 한수아, 장예린, 신유찬은 마포구가 아닌데 명단에 섞였어요. 1, 2, 3파트에서 배운 걸 한 문장에 다 썼어요. 터미널 출력은 postgres:18 컨테이너의 psql에서 실행한 결과예요.")
 
 # =====================================================================
 # wrap-up
 # =====================================================================
-o = frame("n-next", "정리", "39에서는 줄을 묶어서 세고 더해요", INK)
+o = frame("n-next", "정리", "4강에서는 줄을 묶어서 세고 더해요", INK)
 today = [("요금 등급별로 몇 명인지 세고 싶어요", "COUNT(*) · GROUP BY"), ("이번 달 매출 합계와 평균 수강료가 궁금해요", "SUM · AVG · ROUND"), ("신청이 10건 넘는 강좌만 보고 싶어요", "HAVING"),
-         ("회원 이름과 신청한 강좌 이름을 한 줄에 보고 싶어요", "JOIN (40)"), ("평균보다 비싼 강좌만 고르고 싶어요", "서브쿼리 (41)")]
+         ("회원 이름과 신청한 강좌 이름을 한 줄에 보고 싶어요", "JOIN (5강)"), ("평균보다 비싼 강좌만 고르고 싶어요", "서브쿼리 (6강)")]
 o.append(hd(96, 214, "오늘 결과를 보고 생긴 궁금증", GRAY, 24))
 o.append(hd(1100, 214, "다음에 배울 것", GRAY, 24))
 for k, (a_, b_) in enumerate(today):
@@ -1482,8 +1486,8 @@ for k, (a_, b_) in enumerate(today):
     o.append(p(f"position:absolute;left:96px;top:{y + 30}px;font-size:27px;color:{INK};white-space:nowrap", e(a_), bi("rise", 1) + DELAY(k * 70)))
     o.append(mono(1100, y + 30, b_, C3, 27, None, bi("pop", 2) + DELAY(k * 70)))
 o.append(rule(96, 262 + 5 * 100, 1728))
-o.append(note(96, 262 + 5 * 100 + 34, 1728, "오늘 배운 WHERE의 괄호, CASE, ORDER BY는 39부터 계속 같이 써요.", SUB, 26, 3))
-W("n-next", o, "39에서는 줄을 묶어서 세고 더해요. 오늘 결과를 보면 이런 궁금증이 생겨요. 요금 등급별로 몇 명인지, 이번 달 매출 합계는 얼마인지, 신청이 많은 강좌는 어디인지예요. 39에서 COUNT, SUM, AVG 같은 집계 함수와 GROUP BY, HAVING으로 풀어요. 40에서는 회원 표와 수강 신청 표를 JOIN으로 이어서 한 줄에 보고, 41에서는 평균보다 비싼 강좌처럼 SELECT 안에 SELECT를 넣는 서브쿼리를 배워요. 오늘 배운 괄호, CASE, 정렬은 그때도 계속 써요.", ("outro", "정리"))
+o.append(note(96, 262 + 5 * 100 + 34, 1728, "오늘 배운 WHERE의 괄호, CASE, ORDER BY는 4강부터 계속 같이 써요.", SUB, 26, 3))
+W("n-next", o, "4강에서는 줄을 묶어서 세고 더해요. 오늘 결과를 보면 이런 궁금증이 생겨요. 요금 등급별로 몇 명인지, 이번 달 매출 합계는 얼마인지, 신청이 많은 강좌는 어디인지예요. 4강에서 COUNT, SUM, AVG 같은 집계 함수와 GROUP BY, HAVING으로 풀어요. 5강에서는 회원 표와 수강 신청 표를 JOIN으로 이어서 한 줄에 보고, 6강에서는 평균보다 비싼 강좌처럼 SELECT 안에 SELECT를 넣는 서브쿼리를 배워요. 오늘 배운 괄호, CASE, 정렬은 그때도 계속 써요.", ("outro", "정리"))
 
 o = frame("trouble", "정리", "막히면 이렇게 풀어요", RED)
 tr = [("결과에 다른 종목이 섞여 나와요", "AND와 OR를 괄호 없이 섞었어요", "OR 쪽을 괄호로"),
@@ -1524,8 +1528,8 @@ for i, (t_, c, rows) in enumerate(groups):
         o.append(p(f"position:absolute;left:{x}px;top:{y}px;width:{GW[i]}px;{'font-family:' + MONO + ';' if monok else ''}font-size:{fs}px;font-weight:700;color:{INK};white-space:nowrap", e(k)))
         o.append(p(f"position:absolute;left:{x}px;top:{y + 44}px;width:{GW[i]}px;font-size:23px;color:{SUB}", e(d_)))
 o.append(caption("AND와 OR를 섞을 때는 괄호부터 쳐요.", 780, None, size=32))
-o.append(caption("39에서는 COUNT, SUM, GROUP BY로 줄을 묶어서 세고 더해요.", 840, None, size=28, color=SUB))
-W("cheatsheet", o, "오늘 쓴 것을 세 묶음으로 모았어요. 왼쪽은 조건 섞기예요. AND가 OR보다 먼저 묶이니까 OR가 섞이면 괄호부터 쳐요. NOT은 IN, LIKE, BETWEEN 앞이나 괄호 앞에 붙여서 뒤집어요. 가운데는 CASE예요. 위에서부터 처음 맞는 WHEN 하나만 고르고, ELSE가 없으면 NULL이에요. 좁은 조건부터 적고, THEN 값끼리 자료형을 맞춰요. 오른쪽은 줄 세우기예요. DESC는 바로 앞 기준에만 붙고, CASE로 원하는 순서를 만들고, NULLS LAST로 빈칸 자리를 정해요. 한글 이름 순서가 이상하면 COLLATE C를 붙여요. 다음 39에서는 집계와 GROUP BY를 배워요.")
+o.append(caption("4강에서는 COUNT, SUM, GROUP BY로 줄을 묶어서 세고 더해요.", 840, None, size=28, color=SUB))
+W("cheatsheet", o, "오늘 쓴 것을 세 묶음으로 모았어요. 왼쪽은 조건 섞기예요. AND가 OR보다 먼저 묶이니까 OR가 섞이면 괄호부터 쳐요. NOT은 IN, LIKE, BETWEEN 앞이나 괄호 앞에 붙여서 뒤집어요. 가운데는 CASE예요. 위에서부터 처음 맞는 WHEN 하나만 고르고, ELSE가 없으면 NULL이에요. 좁은 조건부터 적고, THEN 값끼리 자료형을 맞춰요. 오른쪽은 줄 세우기예요. DESC는 바로 앞 기준에만 붙고, CASE로 원하는 순서를 만들고, NULLS LAST로 빈칸 자리를 정해요. 한글 이름 순서가 이상하면 COLLATE C를 붙여요. 다음 4강에서는 집계와 GROUP BY를 배워요.")
 
 # =====================================================================
 # toc
@@ -1551,7 +1555,7 @@ o = [x for x in o if 'id="eyebrow"' not in x]
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(o) + f"\n<aside>{e('다섯 파트로 나눴어요. 들어가기에서 수업 예제 표를 shop_demo에 넣어요. 1파트에서 AND와 OR를 섞을 때 괄호가 왜 필요한지 보고 NOT으로 뒤집어요. 2파트에서 CASE로 줄마다 등급을 붙이고, 3파트에서 기준 여러 개와 NULL 자리를 정해서 줄을 세워요. 4파트는 자주 나는 오류와 한글 정렬 함정, 5파트는 실제 상황 예제 세 개예요.')}</aside>\n</section>\n")
 
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-18T00:00:00Z"}, "lists": "css", "title": "SQL 3 (조건 조합과 CASE)", "order": ORDER,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-18T00:00:00Z"}, "lists": "css", "title": "조건식과 CASE", "order": ORDER,
         "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

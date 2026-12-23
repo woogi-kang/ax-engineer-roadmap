@@ -324,7 +324,7 @@ def finish(parts, toc_note, title):
 
 def cover(lines, h1, sub, note, accent="#F2B27A", h1size=92):
     cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-           f'<p style="font-size:28px;font-weight:700;color:{accent};letter-spacing:2px">풀스택 AI/AX 엔지니어 · 보충 학습 자료</p>',
+           f'<p style="font-size:28px;font-weight:700;color:{accent};letter-spacing:2px">풀스택 AI/AX 엔지니어 · 파이썬 프로그래밍 16강</p>',
            f'<h1{SLAM(1)} style="font-size:{h1size}px;font-weight:900;line-height:1.1;color:#F6F5F1">{h1}</h1>',
            f'<p style="font-size:40px;line-height:1.4;color:#BFC6D4">{sub}</p>']
     cov.append('<div id="cov-code" style="position:absolute;left:880px;top:290px;width:920px;height:500px;background:#252B36;border-radius:24px;padding:44px 52px;display:flex;flex-direction:column;justify-content:center;gap:16px">')
@@ -406,13 +406,13 @@ def spot_block(order, left, top, i, n, w=1728):
 # ---------- cover ----------
 cover([("class Secret:", "#C7B8F2"), ("    def __init__(self):", W_), ("        self.__password = 1234", "#F2C48D"), ("", W_),
        ("mypass = Secret()", W_), ("print(mypass._Secret__password)", "#8FD8DE"), ("# 1234", "#B8E8BE")],
-      "클래스 4<br>캡슐화", "칸은 안에 두고<br>문으로만 드나들기",
-      "클래스 네 번째 챕터예요. 24부터 26까지 만든 붕어빵 틀과 도장 카드는 밖에서 아무 칸이나 바로 바꿀 수 있었어요. 이번에는 칸을 안에 감춰 두고, 메서드라는 문으로만 꺼내고 바꾸게 만들어요. 이걸 캡슐화라고 불러요. 밑줄 하나, 밑줄 두 개, getter와 setter, property를 차례로 봐요. 오른쪽 코드처럼 밑줄 두 개로 숨겨도 우회하는 길이 있다는 것까지 봐요.", h1size=96)
+      "캡슐화와<br>property", "칸은 안에 두고<br>문으로만 드나들기",
+      "클래스 네 번째 챕터예요. 13강부터 15강까지 만든 붕어빵 틀과 도장 카드는 밖에서 아무 칸이나 바로 바꿀 수 있었어요. 이번에는 칸을 안에 감춰 두고, 메서드라는 문으로만 꺼내고 바꾸게 만들어요. 이걸 캡슐화라고 불러요. 밑줄 하나, 밑줄 두 개, getter와 setter, property를 차례로 봐요. 오른쪽 코드처럼 밑줄 두 개로 숨겨도 우회하는 길이 있다는 것까지 봐요.", h1size=96)
 
 # ---------- ready ----------
-o = [sec("ready")] + head("들어가기", "26에서 이어서 해요", JP)
+o = [sec("ready")] + head("들어가기", "15강에서 이어서 해요", JP)
 o.append(f'<div{STAGGER(1)} style="position:absolute;left:0;top:0;width:1920px;height:1080px">')
-for i, (a_, b_) in enumerate([("class, __init__, self, 메서드", "24"), ("메서드로 상태 바꾸기와 if로 막기", "25"), ("상속, super()", "26"), ("if, else", "17"), ("딕셔너리 {키: 값}", "15")]):
+for i, (a_, b_) in enumerate([("class, __init__, self, 메서드", "13강"), ("메서드로 상태 바꾸기와 if로 막기", "14강"), ("상속, super()", "15강"), ("if, else", "6강"), ("딕셔너리 {키: 값}", "4강")]):
     o.append(f'<div style="position:absolute;left:96px;top:{230 + i * 120}px;width:760px;height:104px;display:flex;flex-direction:row;gap:24px;align-items:center;border-bottom:2px solid {LINE}">'
              + f'<x-icon name="CheckCircle" style="width:48px;height:48px;color:{GR}"></x-icon>'
              + p(f"flex:1;font-size:34px;font-weight:700;color:{INK}", e(a_))
@@ -428,7 +428,7 @@ for i, inner in enumerate(steps_):
     o.append(f'<div style="position:absolute;left:1000px;top:{352 + i * 120}px;width:824px;height:104px;display:flex;flex-direction:row;align-items:center;gap:18px">' + num(i + 1, JP, 40) + inner + '</div>')
 o.append('</div>')
 o.append(caption("기억이 안 나면 왼쪽에 적힌 챕터를 먼저 다시 봐요.", 900, 3))
-W("ready", o, "09에서 만든 hello-uv 폴더를 VS Code로 열고 basics.ipynb를 다시 열어요. 24의 도장 카드에서 이어서 해요. 메서드 안에서 if로 값을 막는 건 25에서, 상속과 super는 26에서 배웠어요. 3파트에서 객체 속을 딕셔너리로 들여다보니 15의 딕셔너리 모양도 떠올려 두세요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요.")
+W("ready", o, "터미널과 Git 10강에서 만든 hello-uv 폴더를 VS Code로 열고 basics.ipynb를 다시 열어요. 13강의 도장 카드에서 이어서 해요. 메서드 안에서 if로 값을 막는 건 14강에서, 상속과 super는 15강에서 배웠어요. 3파트에서 객체 속을 딕셔너리로 들여다보니 4강의 딕셔너리 모양도 떠올려 두세요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요.")
 
 # ---------- part 1 ----------
 o = [sec("w-why")] + head(EB1, "도장 수를 밖에서 아무 값으로나 바꿀 수 있어요", K1)
@@ -450,7 +450,7 @@ o.append(text(2, "w-st", "100"))
 o.append(text(3, "w-st", "-5"))
 o.append(tag(RX, T + obj_h(2) + 80, "카드에는 오류도 경고도 없어요", RED, 4, lead=False, w=RW, size=32))
 o.append(tag(RX, T + obj_h(2) + 170, "도장 열 개를 모으지 않고도\n다 채울 수 있어요", INK, 4, lead=False, w=RW, size=32, ex=DELAY(200)))
-W("w-why", o, "24에서 만든 도장 카드예요. 도장은 add()로 한 개씩 찍기로 했어요. 그런데 kim.stamps = 100처럼 밖에서 칸에 바로 넣어도 아무 말이 없어요. 음수를 넣어도 그대로 들어가요. 오른쪽 kim 카드의 stamps 칸이 1에서 100, -5로 바뀌는 걸 보세요. 카드를 만든 사람은 add()로만 바꾸라고 생각했지만, 코드에는 그 약속이 어디에도 없어요. 이번 챕터는 이 칸을 안으로 감추는 방법을 배워요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p1", "왜 필요한가"))
+W("w-why", o, "13강에서 만든 도장 카드예요. 도장은 add()로 한 개씩 찍기로 했어요. 그런데 kim.stamps = 100처럼 밖에서 칸에 바로 넣어도 아무 말이 없어요. 음수를 넣어도 그대로 들어가요. 오른쪽 kim 카드의 stamps 칸이 1에서 100, -5로 바뀌는 걸 보세요. 카드를 만든 사람은 add()로만 바꾸라고 생각했지만, 코드에는 그 약속이 어디에도 없어요. 이번 챕터는 이 칸을 안으로 감추는 방법을 배워요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p1", "왜 필요한가"))
 
 o = [sec("w-big")] + head(EB1, "칸은 안에 감추고, 메서드라는 문으로만 드나들어요", K1)
 BX, BY, BW, BH = 1000, 230, 824, 560
@@ -467,6 +467,7 @@ o.append(p(f"position:absolute;left:96px;top:{BY + 20}px;font-size:30px;font-wei
 o.append(code_big(96, DY - 110, "kim.stamps = 100", 36, RED, at(3)))
 o.append(harrow(560, DY - 100, 400, RED, WIPE(3)))
 o.append(p(f"position:absolute;left:{BX - 60}px;top:{DY - 128}px;font-size:56px;font-weight:900;color:{RED}", "✕", at(3, "fade") + DELAY(400)))
+o.append(tag(96, DY - 28, "속 칸은 안 바뀌어요", RED, 3, lead=False, ex=DELAY(400)))
 o.append(code_big(96, DY + 50, "kim.add()", 36, GR, at(4)))
 o.append(harrow(340, DY + 60, 600, GR, WIPE(4)))
 o.append(pulse(4, "wb-slot"))
@@ -476,7 +477,7 @@ LG = [("_stamps", "2파트: 밑줄 하나, 손대지 말자는 약속"), ("__sta
 for i, (k, d) in enumerate(LG):
     o.append(f'<div{at(5 + i)}{DIM("lg")} style="position:absolute;left:96px;top:{830 + i * 70}px;width:1728px;height:70px;display:flex;flex-direction:row;align-items:center;gap:30px;border-bottom:2px solid {LINE}">'
              + p(f"width:400px;flex:none;font-family:{MONO};font-size:30px;font-weight:700;color:{CD}", e(k)) + p(f"font-size:30px;font-weight:700;color:{INK}", e(d)) + '</div>')
-W("w-big", o, "그림으로 먼저 봐요. 카드의 도장 칸을 안에 감춰서 밖에서 바로 손대지 못하게 하고, 메서드라는 문을 하나 열어 둬요. 밖의 코드는 kim.stamps = 100처럼 칸을 바로 바꾸지 않고 kim.add()처럼 문으로 들어와요. 문 안에서는 값이 맞는지 검사한 뒤에 칸을 바꿀 수 있어요. 이렇게 칸과 그 칸을 다루는 메서드를 한 덩어리로 묶고, 밖에는 문만 보여 주는 걸 캡슐화라고 해요. 아래 세 가지를 차례로 배워요.")
+W("w-big", o, "그림으로 먼저 봐요. 카드의 도장 칸을 안에 감춰서 밖에서 바로 손대지 못하게 하고, 메서드라는 문을 하나 열어 둬요. 밖의 코드는 kim.stamps = 100처럼 칸을 바로 바꾸지 않고 kim.add()처럼 문으로 들어와요. 칸 이름만 __stamps로 감춘 카드에 kim.stamps = 100을 적으면 오류 없이 stamps라는 새 칸이 생기고, 속 칸은 2 그대로예요. 막히는 오류는 5파트에서 봐요. 문 안에서는 값이 맞는지 검사한 뒤에 칸을 바꿀 수 있어요. 이렇게 칸과 그 칸을 다루는 메서드를 한 덩어리로 묶고, 밖에는 문만 보여 주는 걸 캡슐화라고 해요. 아래 세 가지를 차례로 배워요.")
 
 # ---------- part 2 ----------
 o = [sec("u-basic")] + head(EB2, "밑줄 하나로 시작하는 칸은 안에서만 써요", K2)
@@ -750,7 +751,7 @@ o.append(p(f"position:absolute;left:{201 + tw(OO[:b0]):.1f}px;top:{yy:.1f}px;fon
 o.append(tag(201 + int(tw(OO[:a0])), yy + 90, "진짜 비밀번호 칸", SC, 3, lead=False, size=26))
 o.append(tag(201 + int(tw(OO[:b0])), yy + 90, "밖에서 새로 붙은 칸", RED, 4, lead=False, size=26))
 o.append(caption("이름 바꾸기는 클래스 안에서만 일어나요. 밖에서 적은 __password는 그냥 새 칸이에요.", 944, 5))
-W("t-outset", o, "밖에서 mypass.__password = 0이라고 적었어요. 오류가 안 나니까 비밀번호가 바뀐 것 같지만, check(1234)는 여전히 True예요. __dict__를 보면 칸이 두 개예요. 이름 바꾸기는 클래스 안에 적은 이름에만 일어나요. 밖에서 적은 __password는 바뀌지 않고, 24에서 점으로 칸을 붙인 것처럼 새 칸이 하나 생겨요. 26의 a.shop = 함정과 비슷해요. 비밀번호를 바꾸려면 setter를 써요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p5", "오류와 함정"))
+W("t-outset", o, "밖에서 mypass.__password = 0이라고 적었어요. 오류가 안 나니까 비밀번호가 바뀐 것 같지만, check(1234)는 여전히 True예요. __dict__를 보면 칸이 두 개예요. 이름 바꾸기는 클래스 안에 적은 이름에만 일어나요. 밖에서 적은 __password는 바뀌지 않고, 13강에서 점으로 칸을 붙인 것처럼 새 칸이 하나 생겨요. 15강의 a.shop = 함정과 비슷해요. 비밀번호를 바꾸려면 setter를 써요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p5", "오류와 함정"))
 
 o = [sec("t-child")] + head(EB5, "자식 틀에서 부모의 __stamps를 쓰면 이름이 달라서 못 찾아요", K5)
 TC = ["class Card:", "    def __init__(self, name):", "        self.name = name", "        self.__stamps = 0", "", "    def add(self):", "        self.__stamps = self.__stamps + 1", "",
@@ -769,7 +770,7 @@ CFS[0] = 30
 FY = 950
 o.append(mfix(96, FY, "tc-bad", [(None, "self."), (None, "__"), ("st", "stamps")], [(None, "self."), ("u", "_"), ("st", "stamps")], 5, size=30, label="부모와 자식이 같이 쓰는 칸은 밑줄 하나로"))
 o.append(p(f"position:absolute;left:760px;top:{FY + 8}px;font-size:28px;color:{SUB}", "고친 뒤 lee.add() 하면 lee._stamps는 2 (실행 결과)", at(5, "fade")))
-W("t-child", o, "26의 VIP 카드처럼 Card를 물려받아 add를 덮어썼어요. 부모 Card 안에 적은 __stamps는 _Card__stamps로 저장돼요. 자식 VipCard 안에 적은 __stamps는 _VipCard__stamps로 바뀌어서, 그런 칸이 없다는 AttributeError가 나요. 밑줄 두 개는 원래 자식 틀이 같은 이름을 써도 서로 부딪히지 않게 하려고 만든 거라서 그래요. 부모와 자식이 같이 쓰는 칸은 밑줄 하나로 적어요. 고치고 다시 실행하면 lee._stamps가 2예요." + REAL)
+W("t-child", o, "15강의 VIP 카드처럼 Card를 물려받아 add를 덮어썼어요. 부모 Card 안에 적은 __stamps는 _Card__stamps로 저장돼요. 자식 VipCard 안에 적은 __stamps는 _VipCard__stamps로 바뀌어서, 그런 칸이 없다는 AttributeError가 나요. 밑줄 두 개는 원래 자식 틀이 같은 이름을 써도 서로 부딪히지 않게 하려고 만든 거라서 그래요. 부모와 자식이 같이 쓰는 칸은 밑줄 하나로 적어요. 고치고 다시 실행하면 lee._stamps가 2예요." + REAL)
 
 o = [sec("t-paren")] + head(EB5, "property에 괄호를 붙이면 'int' object is not callable", K5)
 TP = ["class Card:", "    def __init__(self, name):", "        self.name = name", "        self.__stamps = 0", "", "    @property", "    def stamps(self):", "        return self.__stamps", "", 'kim = Card("kim")', "print(kim.stamps())"]
@@ -818,7 +819,7 @@ for k, (i, n, kind, ti, t_, col) in enumerate([(5, 1, "mark", 5, "도장 칸은 
 o.append(lspot_off(4))
 o.append(p(f"position:absolute;left:201px;top:{XT + CB + 14:.0f}px;font-size:24px;color:{GRAY}", "출력 없이 틀만 만드는 셀이에요"))
 CFS[0] = 30
-W("x-card", o, "도장 카드를 캡슐화해서 완성해요. 도장 칸은 밑줄 두 개로 감췄어요. add는 25에서 배운 것처럼 if로 막아서, 목표 열 개를 넘으면 더 찍지 않아요. 도장 수는 property로 읽기만 열어 두고 setter는 만들지 않았어요. __str__은 25처럼 카드를 글자로 보여 줘요. 이 셀은 틀만 만들어서 출력이 없어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요.", ("p6", "실습"))
+W("x-card", o, "도장 카드를 캡슐화해서 완성해요. 도장 칸은 밑줄 두 개로 감췄어요. add는 14강에서 배운 것처럼 if로 막아서, 목표 열 개를 넘으면 더 찍지 않아요. 도장 수는 property로 읽기만 열어 두고 setter는 만들지 않았어요. __str__은 14강처럼 카드를 글자로 보여 줘요. 이 셀은 틀만 만들어서 출력이 없어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요.", ("p6", "실습"))
 
 o = [sec("x-card2")] + head(EB6, "도장 카드 ②: 열두 번 찍어도 열 개", K6)
 XC2 = ['kim = Card("kim")', "for i in range(12):", "    kim.add()", "print(kim)", "print(kim.stamps)"]
@@ -837,7 +838,7 @@ o.append(tag(tx(96, XO2, 40), oy(T, 5, 0), "__str__", SUB, 4, size=26))
 o.append(tag(tx(96, XO2, 40), oy(T, 5, 1), "property로 꺼낸 값", SUB, 4, size=26))
 CFS[0] = 30
 o.append(caption("밖의 코드는 add()와 stamps만 알면 돼요. 칸이 어떻게 생겼는지는 몰라도 돼요.", 900, 5))
-W("x-card2", o, "앞 셀의 틀로 kim 카드를 만들고 18에서 배운 range로 add를 열두 번 불렀어요. 열한 번째부터는 if에서 막혀서 도장은 열 개에서 멈춰요. print(kim)은 __str__을, kim.stamps는 property를 거쳐서 10을 보여 줘요. 밖의 코드는 add()와 stamps만 알면 돼요. 나중에 도장 칸 모양을 바꿔도 이 두 문만 그대로면 밖의 코드는 안 고쳐도 돼요." + REAL)
+W("x-card2", o, "앞 셀의 틀로 kim 카드를 만들고 7강에서 배운 range로 add를 열두 번 불렀어요. 열한 번째부터는 if에서 막혀서 도장은 열 개에서 멈춰요. print(kim)은 __str__을, kim.stamps는 property를 거쳐서 10을 보여 줘요. 밖의 코드는 add()와 stamps만 알면 돼요. 나중에 도장 칸 모양을 바꿔도 이 두 문만 그대로면 밖의 코드는 안 고쳐도 돼요." + REAL)
 
 o = [sec("x-lock")] + head(EB6, "키오스크 비밀번호 ①: 옛 번호를 알아야 바꿔요", K6)
 XK = ["class Kiosk:", "    def __init__(self, password):", "        self.__password = password", "", "    def login(self, pw):", "        if pw == self.__password:", '            print("관리자 화면을 열어요")', "        else:", '            print("비밀번호가 틀렸어요")', "",
@@ -879,17 +880,18 @@ TR = [("AttributeError: 'Secret' object has no attribute '__password'", "밑줄 
       ("AttributeError: ... no attribute '_VipCard__stamps'", "자식 틀에서 부모의 __칸을 썼어요", "밑줄 하나 _stamps"),
       ("TypeError: 'int' object is not callable", "property에 괄호를 붙였어요", "kim.stamps"),
       ("AttributeError: property 'stamps' of 'Card' object has no setter", "읽기만 연 property에 넣었어요", "@stamps.setter, 메서드"),
+      ("RecursionError: maximum recursion depth exceeded", "문 안에서 문 이름을 다시 불렀어요 (return self.password)", "self.__password"),
       ("밖에서 __password = 0 했는데 안 바뀌어요", "밖에서는 이름이 안 바뀌어서 새 칸이 생겼어요", "setter로 바꾸기"),
       ("_stamps를 밖에서 바꿨더니 값이 이상해요", "약속을 어기고 검사를 건너뛰었어요", "add() 같은 메서드로")]
 o.append(f'<div{STAGGER(1, 90)} style="position:absolute;left:0;top:0;width:1920px;height:1080px">')
 for i, (q, a_, cmd) in enumerate(TR):
-    o.append(f'<div style="position:absolute;left:96px;top:{T + i * 110}px;width:1728px;height:110px;display:flex;flex-direction:row;align-items:center;gap:28px;border-bottom:2px solid {LINE}">'
+    o.append(f'<div style="position:absolute;left:96px;top:{T + i * 98}px;width:1728px;height:98px;display:flex;flex-direction:row;align-items:center;gap:28px;border-bottom:2px solid {LINE}">'
              + p(f"width:40px;flex:none;font-size:30px;font-weight:900;color:{RED}", str(i + 1))
              + '<div style="flex:1;display:flex;flex-direction:column;gap:2px">' + p(f"{'font-family:' + MONO + ';' if q.isascii() else ''}font-size:26px;font-weight:700;color:{INK};white-space:nowrap", e(q)) + p(f"font-size:24px;color:{SUB}", e(a_)) + '</div>'
              + p(f"{'font-family:' + MONO + ';font-size:24px;' if cmd.replace(',', '').replace(' ', '').isascii() else 'font-size:25px;'}font-weight:700;line-height:1.4;color:{INK};background:#E6F4EC;padding:6px 18px;border-radius:12px;white-space:pre", e(cmd)) + '</div>')
 o.append('</div>')
 o.append(caption("헷갈리면 __dict__로 실제 저장된 이름을 들여다봐요.", 920, 2))
-W("trouble", o, "이번 챕터에서 자주 만나는 일을 모았어요. 1번은 감춘 칸을 밖에서 찾을 때예요. getter나 property를 만들어 꺼내요. 2번은 자식 틀에서 부모의 밑줄 두 개짜리 칸을 쓸 때예요. 같이 쓰는 칸은 밑줄 하나로 둬요. 3번과 4번은 property에서 나요. 5번과 6번은 오류가 없어서 더 찾기 어려워요. 헷갈리면 __dict__로 실제로 어떤 이름이 저장됐는지 들여다봐요.", ("trouble", "정리"))
+W("trouble", o, "이번 챕터에서 자주 만나는 일을 모았어요. 1번은 감춘 칸을 밖에서 찾을 때예요. getter나 property를 만들어 꺼내요. 2번은 자식 틀에서 부모의 밑줄 두 개짜리 칸을 쓸 때예요. 같이 쓰는 칸은 밑줄 하나로 둬요. 3번부터 5번은 property에서 나요. 5번은 문 안에서 감춘 칸이 아니라 문 이름을 다시 적어서 끝없이 자기를 부르는 오류예요. 6번과 7번은 오류가 없어서 더 찾기 어려워요. 헷갈리면 __dict__로 실제로 어떤 이름이 저장됐는지 들여다봐요.", ("trouble", "정리"))
 
 o = [f'<section id="cheatsheet" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:96px;top:80px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">한 장 요약</h2>']
@@ -903,8 +905,8 @@ for col, items in enumerate(CH):
                  + p(f"font-size:28px;color:{INK}", e(d)) + '</div>')
 o.append('</div>')
 o.append(p(f"position:absolute;left:96px;top:780px;width:1728px;font-size:36px;font-weight:700;line-height:1.4;color:{INK}", "칸은 안에 두고, 밖에는 문만 열어 둬요. 파이썬의 밑줄은 자물쇠가 아니라 약속이에요.", at(2)))
-o.append(p(f"position:absolute;left:96px;top:860px;width:1728px;font-size:30px;line-height:1.4;color:{SUB}", "24부터 27까지 붕어빵 틀과 도장 카드로 클래스를 만들고, 꾸미고, 물려받고, 감췄어요.", at(2)))
-W("cheatsheet", o, "이번 챕터를 한 장에 모았어요. 밑줄 하나는 안에서만 쓰자는 약속, 밑줄 두 개는 이름이 바뀌어 숨는 칸이에요. 바뀐 이름을 알면 밖에서도 꺼낼 수 있으니 자물쇠는 아니에요. 밖에서 꺼내고 넣을 일이 있으면 getter와 setter로 문을 만들고, setter에서 값을 검사해요. property를 쓰면 같은 문을 칸처럼 쓸 수 있고, setter를 안 만들면 읽기만 열려요. 24부터 27까지 클래스 네 챕터를 마쳤어요.")
+o.append(p(f"position:absolute;left:96px;top:860px;width:1728px;font-size:30px;line-height:1.4;color:{SUB}", "13강부터 16강까지 붕어빵 틀과 도장 카드로 클래스를 만들고, 꾸미고, 물려받고, 감췄어요.", at(2)))
+W("cheatsheet", o, "이번 챕터를 한 장에 모았어요. 밑줄 하나는 안에서만 쓰자는 약속, 밑줄 두 개는 이름이 바뀌어 숨는 칸이에요. 바뀐 이름을 알면 밖에서도 꺼낼 수 있으니 자물쇠는 아니에요. 밖에서 꺼내고 넣을 일이 있으면 getter와 setter로 문을 만들고, setter에서 값을 검사해요. property를 쓰면 같은 문을 칸처럼 쓸 수 있고, setter를 안 만들면 읽기만 열려요. 13강부터 16강까지 클래스 네 챕터를 마쳤어요.")
 
 finish([(K1, "왜 필요한가", "아무 값이나 들어가는 도장 칸, 칸과 문 그림", "w-why", "w-big"),
         (K2, "밑줄 하나 _", "안에서만 쓰는 칸, 표지판, 밖에서도 바뀌어요", "u-basic", "u-outside"),
@@ -913,4 +915,4 @@ finish([(K1, "왜 필요한가", "아무 값이나 들어가는 도장 칸, 칸�
         (K5, "오류와 함정", "밖에서 붙은 새 칸, 자식 틀, 괄호, setter 없음", "t-outset", "t-noset"),
         (K6, "실습", "열 개에서 멈추는 도장 카드, 키오스크 비밀번호", "x-card", "x-lock2")],
        "여섯 파트로 나눴어요. 1파트는 밖에서 아무 값이나 넣을 수 있는 문제와 큰 그림이에요. 2파트는 밑줄 하나, 3파트는 밑줄 두 개와 우회하는 길이에요. 4파트는 getter, setter와 property로 문을 만들어요. 5파트는 자주 나는 오류, 6파트는 도장 카드와 키오스크 실습이에요. 파트마다 새 커널에서 위에서부터 차례로 실행해요.",
-       "클래스 4 (캡슐화)")
+       "캡슐화와 property")

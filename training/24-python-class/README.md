@@ -1,12 +1,12 @@
-# 24 · 클래스 1 (붕어빵 틀과 붕어빵)
+# 파이썬 프로그래밍 13강 · 클래스와 객체
 
-> 클래스는 붕어빵 틀이고, 그 틀로 찍어 낸 붕어빵 하나하나가 객체예요. 이번 챕터는 틀을 만들고, 찍을 때 재료를 넣는 `__init__`과 `self`를 19의 함수에서 출발해 한 걸음씩 봐요. 그다음 붕어빵이 할 일을 메서드로 붙여요. 25에서는 print로 보기 좋게 찍는 법, 26에서는 틀을 물려받는 상속을 배워요.
+> 클래스는 붕어빵 틀이고, 그 틀로 찍어 낸 붕어빵 하나하나가 객체예요. 이번 챕터는 틀을 만들고, 찍을 때 재료를 넣는 `__init__`과 `self`를 8강의 함수에서 출발해 한 걸음씩 봐요. 그다음 붕어빵이 할 일을 메서드로 붙여요. 14강에서는 print로 보기 좋게 찍는 법, 15강에서는 틀을 물려받는 상속을 배워요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/24-python-class/python-class-slides.html) · [PDF 받기](https://axroadmap.com/decks/24-python-class/python-class-slides.pdf) | [23 · 리스트 컴프리헨션](../23-python-comprehension) | [25 · 클래스 2 (`__str__`과 `__repr__`)](../25-python-str-repr) |
+| [브라우저로 열기](https://axroadmap.com/decks/24-python-class/python-class-slides.html) · [PDF 받기](https://axroadmap.com/decks/24-python-class/python-class-slides.pdf) | [파이썬 프로그래밍 12강 · 리스트 컴프리헨션](../23-python-comprehension) | [파이썬 프로그래밍 14강 · 객체를 글자로 보여 주기 (__str__, __repr__)](../25-python-str-repr) |
 
 <!-- /curriculum:top -->
 
@@ -23,17 +23,17 @@
 
 ## 시작하기 전에
 
-12~23에서 쓰던 `hello-uv`의 `basics.ipynb`와 그때 배운 내용을 그대로 써요. 특히 19, 20의 함수를 많이 써요.
+1~12강에서 쓰던 `hello-uv`의 `basics.ipynb`와 그때 배운 내용을 그대로 써요. 특히 8, 9강의 함수를 많이 써요.
 
 | 할 일 | 챕터 |
 | --- | :---: |
-| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 09, 10 |
-| 변수, 타입, `type()` | 12 |
-| 리스트, f-string, `for` | 13 |
-| 딕셔너리 | 15 |
-| `def`, 매개변수, `return` | 19 |
-| 기본값, 지역 변수 | 20 |
-| 컴프리헨션 | 23 |
+| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 터미널과 Git 10, 11강 |
+| 변수, 타입, `type()` | 1강 |
+| 리스트, f-string, `for` | 2강 |
+| 딕셔너리 | 4강 |
+| `def`, 매개변수, `return` | 8강 |
+| 기본값, 지역 변수 | 9강 |
+| 컴프리헨션 | 12강 |
 
 ## 구성
 
@@ -42,7 +42,7 @@
 | 들어가기 | 1–3 | 표지, 오늘의 순서, `basics.ipynb` 다시 열기 |
 | 1. 왜 필요한가 | 4–6 | 딕셔너리와 함수로 만든 붕어빵의 불편함(왜 필요한가), 틀과 붕어빵 그림(큰 그림), `type()`으로 본 int, str, list 틀 |
 | 2. 가장 작은 틀 | 7–9 | `class`와 `pass`, 점으로 값 붙이기, 손으로 붙일 때 빠뜨리는 문제 |
-| 3. self와 `__init__` | 10–20 | 19의 함수 `setup(bread, ...)`로 붙이기, 틀 안으로 옮겨 `__init__`, 괄호 안 재료가 칸으로 날아가는 그림, 찍을 때 저절로 불리는지 확인, `self` 따라가기 두 장, 한 줄에서 일어나는 다섯 단계, 눌러 보기(붕어빵 기계), `self.flavor = flavor` 왼쪽과 오른쪽, `self.`를 빼면, 재료로 받지 않는 칸 |
+| 3. self와 `__init__` | 10–20 | 8강의 함수 `setup(bread, ...)`로 붙이기, 틀 안으로 옮겨 `__init__`, 괄호 안 재료가 칸으로 날아가는 그림, 찍을 때 저절로 불리는지 확인, `self` 따라가기 두 장, 한 줄에서 일어나는 다섯 단계, 눌러 보기(붕어빵 기계), `self.flavor = flavor` 왼쪽과 오른쪽, `self.`를 빼면, 재료로 받지 않는 칸 |
 | 4. 메서드 | 21–24 | `intro` 만들기, `a.intro()`는 `Bread.intro(a)`, 값 바꾸기와 `return`, 딕셔너리와 비교(재료를 빠뜨리면 클래스는 찍을 때 알려 줘요) |
 | 5. 오류와 함정 | 25–28 | 재료 수, 메서드의 `self` 빠짐, `_init_` 밑줄, 붕어빵을 print하면 |
 | 6. 실습 | 29–31 | 붕어빵 주문과 합계, 카페 음료 이름표, 도장 카드 |
@@ -61,14 +61,33 @@
 
 ### 함수에서 `__init__`으로
 
+8강의 함수로 붙이면 이렇게 적어요.
+
 ```python
-# 19의 함수로 붙이기              # 틀 안의 __init__
-def setup(bread, flavor, price):    class Bread:
-    bread.flavor = flavor               def __init__(self, flavor, price):
-    bread.price = price                     self.flavor = flavor
-                                            self.price = price
+class Bread:
+    pass
+
+def setup(bread, flavor, price):
+    bread.flavor = flavor
+    bread.price = price
+
 a = Bread()
-setup(a, "팥", 1000)                a = Bread("팥", 1000)
+setup(a, "팥", 1000)
+print(a.flavor, a.price)
+# 팥 1000
+```
+
+같은 일을 틀 안의 `__init__`으로 옮기면 이렇게 돼요.
+
+```python
+class Bread:
+    def __init__(self, flavor, price):
+        self.flavor = flavor
+        self.price = price
+
+a = Bread("팥", 1000)
+print(a.flavor, a.price)
+# 팥 1000
 ```
 
 함수를 틀 안에 넣고 이름을 `__init__`으로 바꾸면, 찍을 때 파이썬이 저절로 불러요. 첫 칸 `bread`는 이름만 `self`로 바뀌었고, 파이썬이 방금 찍은 붕어빵을 넣어 줘요.
@@ -81,7 +100,7 @@ setup(a, "팥", 1000)                a = Bread("팥", 1000)
 4. `self.price = 1000`으로 가격 칸을 붙여요.
 5. 다 된 붕어빵을 `a`에 담아요.
 
-`self.flavor`는 붕어빵에 남는 칸이고, 오른쪽 `flavor`는 `__init__`이 끝나면 사라지는 재료(20의 지역 변수)예요.
+`self.flavor`는 붕어빵에 남는 칸이고, 오른쪽 `flavor`는 `__init__`이 끝나면 사라지는 재료(9강의 지역 변수)예요.
 
 ## 실습
 
@@ -225,11 +244,13 @@ print(lee.name, lee.stamps)
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
 | `TypeError: Bread.__init__() missing 1 required positional argument: 'price'` | 찍을 때 재료가 모자라요 | `self` 뒤 칸 수만큼 재료를 넣어요 |
+| `TypeError: Bread.__init__() takes 3 positional arguments but 4 were given` | 재료를 하나 더 넣었어요. 3과 4는 `self`까지 센 수예요 | `self`를 뺀 칸 수만큼 재료를 넣어요 |
 | `TypeError: Bread.intro() takes 0 positional arguments but 1 was given` | 메서드에 `self`를 안 적었어요 | `def intro(self):` |
 | `TypeError: Bread() takes no arguments` | `_init_`, `__int__`처럼 이름이 틀렸어요 | 앞뒤 밑줄 두 개씩 `__init__` |
 | `AttributeError: 'Bread' object has no attribute 'flavor'` | 칸 이름 오타이거나 `__init__`에서 `self.`를 뺐어요 | `self.flavor = flavor` |
+| `AttributeError: 'Bread' object has no attribute 'intro'` | 틀에 메서드를 더했는데 그 전에 찍은 붕어빵을 썼어요 | 틀을 고쳤으면 `a = Bread("팥", 1000)`부터 다시 실행해요 |
 | `NameError: name 'flavor' is not defined` | 메서드 안에서 `self.flavor` 대신 `flavor`를 썼어요 | `self.flavor` |
-| `<__main__.Bread object at 0x...>` | 붕어빵을 통째로 print했어요. 오류는 아니에요 | 지금은 `a.flavor`로, 25에서 `__str__` |
+| `<__main__.Bread object at 0x...>` | 붕어빵을 통째로 print했어요. 오류는 아니에요 | 지금은 `a.flavor`로, 14강에서 `__str__` |
 | `TypeError: Bread.intro() missing 1 required positional argument: 'self'` | `a = Bread`처럼 괄호 없이 틀을 담았어요 | `Bread("팥", 1000)` |
 
 헷갈리면 `self` 자리에 붕어빵 이름(`a`)을 넣어 `a.flavor = "팥"`처럼 소리 내어 읽어 봐요.
@@ -270,7 +291,7 @@ node ../tools/export.js slides python-class-slides.pdf
 
 눌러 보기 장은 장 안의 `<script type="text/slide-js">`를 `build_player.js`가 실행해서 움직여요. 그래서 버튼은 배포용 HTML에서만 눌러지고, PDF에는 처음 화면이 들어가요. 눌러 보기에 나오는 출력도 `tools/run_nb.py`로 실제로 실행한 결과예요.
 
-범위: `pass`와 클래스, `__init__`, `self`, 메서드를 처음 다뤄요. `__str__`, `__repr__`은 25, 클래스 변수와 상속은 26, `_`로 숨기기와 `@property`는 27에서 다뤄요. `classmethod`, `staticmethod`, `dataclass`, 타입 힌트는 다루지 않아요. VS Code 디버거로 `self`가 생기는 과정을 따라가는 자료는 번외로 따로 만들 예정이에요.
+범위: `pass`와 클래스, `__init__`, `self`, 메서드를 처음 다뤄요. `__str__`, `__repr__`은 14강, 클래스 변수와 상속은 15강, `_`로 숨기기와 `@property`는 16강에서 다뤄요. `classmethod`, `staticmethod`, `dataclass`, 타입 힌트는 다루지 않아요. VS Code 디버거로 `self`가 생기는 과정을 따라가는 자료는 번외로 따로 만들 예정이에요.
 
 </details>
 
@@ -278,6 +299,6 @@ node ../tools/export.js slides python-class-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 23 · 리스트 컴프리헨션](../23-python-comprehension) · [커리큘럼](../README.md) · [다음: 25 · 클래스 2 (`__str__`과 `__repr__`) →](../25-python-str-repr)
+[← 이전: 파이썬 프로그래밍 12강 · 리스트 컴프리헨션](../23-python-comprehension) · [커리큘럼](../README.md) · [다음: 파이썬 프로그래밍 14강 · 객체를 글자로 보여 주기 (__str__, __repr__) →](../25-python-str-repr)
 
 <!-- /curriculum:nav -->

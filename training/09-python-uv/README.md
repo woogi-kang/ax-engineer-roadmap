@@ -1,12 +1,12 @@
-# 09 · uv로 파이썬 시작하기
+# 터미널과 Git 10강 · 파이썬 개발 환경 만들기 (uv)
 
-> 파이썬 프로젝트를 uv 하나로 만들고 실행해요. 먼저 받은 프로젝트가 왜 남의 컴퓨터에서 안 돌아가는지 봐요. 그다음 `uv init`, `uv run`, `uv add`, `uv remove`, `uv sync`를 직접 쳐요. 예제 패키지는 웹 서버를 만드는 fastapi예요. uv가 만든 가상환경을 Mac과 Windows에서 직접 켜는 방법도 봐요. 머신러닝 수업에서 쓸 Jupyter 노트북을 VS Code에서 여는 준비도 해요. 마지막에 튜토리얼, 노트북, 팀 작업에서 자주 만나는 상황 세 가지를 풀어요. 터미널 명령은 01, GitHub에 올리고 받는 명령은 02, 06과 같아요.
+> 파이썬 프로젝트를 uv 하나로 만들고 실행해요. 먼저 받은 프로젝트가 왜 남의 컴퓨터에서 안 돌아가는지 봐요. 그다음 `uv init`, `uv run`, `uv add`, `uv remove`, `uv sync`를 직접 쳐요. 예제 패키지는 웹 서버를 만드는 fastapi예요. uv가 만든 가상환경을 Mac과 Windows에서 직접 켜는 방법도 봐요. 머신러닝 수업에서 쓸 Jupyter 노트북을 VS Code에서 여는 준비도 해요. 마지막에 튜토리얼, 노트북, 팀 작업에서 자주 만나는 상황 세 가지를 풀어요. 터미널 명령은 1강, GitHub에 올리고 받는 명령은 2강, 7강과 같아요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/09-python-uv/python-uv-slides.html) · [PDF 받기](https://axroadmap.com/decks/09-python-uv/python-uv-slides.pdf) | [08 · 갈라진 기록 합치는 방법 비교하기](../08-git-merge-ways) | [10 · VS Code에서 Jupyter 노트북 쓰기](../10-vscode-jupyter) |
+| [브라우저로 열기](https://axroadmap.com/decks/09-python-uv/python-uv-slides.html) · [PDF 받기](https://axroadmap.com/decks/09-python-uv/python-uv-slides.pdf) | [터미널과 Git 9강 · merge와 rebase 비교](../08-git-merge-ways) | [터미널과 Git 11강 · Jupyter 노트북 사용하기](../10-vscode-jupyter) |
 
 <!-- /curriculum:top -->
 
@@ -17,7 +17,7 @@
 - 받은 프로젝트가 `ModuleNotFoundError`로 멈추는 이유를 말해요.
 - python이 `.py` 파일을 읽어 실행한다는 것과 패키지, 가상환경이 무엇인지 말해요.
 - Mac은 `brew`, Windows는 `winget`으로 uv를 설치해요.
-- `uv init`으로 프로젝트를 만들고 `uv run`으로 실행해요.
+- `uv init --no-package 이름`으로 프로젝트를 만들고 `uv run`으로 실행해요.
 - uv가 만든 가상환경을 Mac과 Windows에서 직접 켜고 꺼요.
 - `uv add`, `uv remove`가 pyproject.toml, uv.lock, .venv 세 곳을 함께 바꾼다는 걸 알아요.
 - GitHub에 올릴 파일과 올리지 않을 파일(.venv)을 구분하고, 받은 프로젝트를 `uv sync`로 똑같이 맞춰요.
@@ -32,7 +32,7 @@
 | 1. 왜 필요할까 | 3 | 받은 프로젝트를 `python3 main.py`로 실행했더니 `ModuleNotFoundError` |
 | 2. 큰 그림 | 4–7 | python이 `.py`를 읽어 실행, 패키지와 PyPI, 가상환경(.venv), uv가 챙기는 세 가지 |
 | 3. uv 설치하기 | 8 | Mac `brew install uv`, Windows `winget install --id=astral-sh.uv -e` |
-| 4. 프로젝트 만들고 실행하기 | 9–14 | `uv init`, pyproject.toml 읽기, 첫 `uv run`, 두 번째 `uv run`, 가상환경 직접 켜기(Mac, Windows), 파이썬 버전 |
+| 4. 프로젝트 만들고 실행하기 | 9–14 | `uv init --no-package`, pyproject.toml 읽기, 첫 `uv run`, 두 번째 `uv run`, 가상환경 직접 켜기(Mac, Windows), 파이썬 버전 |
 | 5. 패키지 넣고 빼기 | 15–19 | `uv add fastapi`, `uv tree`, 코드에서 불러오기, `uv remove`, 캐시 |
 | 6. 다른 컴퓨터에서 그대로 | 20–23 | 올릴 파일과 .gitignore, kim에서 lee로, `uv sync` 실제 출력, sync를 치는 때 |
 | 7. VS Code에서 Jupyter 쓰기 | 24–28 | 노트북과 셀, Python과 Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 .venv 고르기, 셀 실행 |
@@ -48,7 +48,7 @@
 | 할 일 | 예전 | uv |
 | --- | --- | --- |
 | 파이썬 설치 | python.org에서 받아 설치 | 없으면 uv가 받아요 |
-| 프로젝트 만들기 | `python3 -m venv .venv` | `uv init hello-uv` |
+| 프로젝트 만들기 | `python3 -m venv .venv` | `uv init --no-package hello-uv` |
 | 가상환경 켜기 | `source .venv/bin/activate` | `uv run`이 알아서 켜요. 직접 켜도 돼요 |
 | 패키지 넣기 | `pip install fastapi` | `uv add fastapi` |
 | 목록 적기 | `pip freeze > requirements.txt` | `uv add`가 알아서 적어요 |
@@ -110,22 +110,33 @@ uv --version
 
 ```bash
 cd ~
-uv init hello-uv
+uv init --no-package hello-uv
 cd hello-uv
-ls -a                 # .git .gitignore .python-version README.md main.py pyproject.toml
-uv run main.py        # 처음엔 .venv를 만들고 Hello from hello-uv!
-ls -a                 # .venv, uv.lock이 생겼어요
-uv run main.py        # 두 번째는 바로 Hello from hello-uv!
+ls -a
+uv run main.py
+ls -a
+uv run main.py
 ```
+
+| 명령 | 볼 것 |
+| --- | --- |
+| 첫 번째 `ls -a` | `.git`, `.gitignore`, `.python-version`, `README.md`, `main.py`, `pyproject.toml` |
+| 첫 번째 `uv run main.py` | `.venv`를 만든 뒤 `Hello from hello-uv!` |
+| 두 번째 `ls -a` | `.venv`와 `uv.lock`이 생겼어요 |
+| 두 번째 `uv run main.py` | 바로 `Hello from hello-uv!` |
+
+`--no-package`는 꼭 붙여요. uv 0.12부터는 이 옵션 없이 치면 `main.py` 대신 `src/` 폴더가 생겨서 `uv run main.py`가 `error: Failed to spawn: main.py`로 멈춰요.
 
 가상환경을 직접 켜 봐요. Windows Git Bash는 `source .venv/Scripts/activate`예요.
 
 ```bash
-source .venv/bin/activate   # 프롬프트 앞에 (hello-uv)
-which python                # .../hello-uv/.venv/bin/python
-python main.py              # Hello from hello-uv!
-deactivate                  # 끄기
+source .venv/bin/activate
+which python
+python main.py
+deactivate
 ```
+
+켜면 프롬프트 앞에 `(hello-uv)`가 붙어요. `which python`은 `hello-uv/.venv/bin/python`으로 끝나는 경로를, `python main.py`는 `Hello from hello-uv!`를 보여 줘요. `deactivate`를 치면 꺼져요.
 
 ### 2. 패키지 넣고, 쓰고, 빼기
 
@@ -133,9 +144,11 @@ deactivate                  # 끄기
 
 ```bash
 uv add fastapi
-cat pyproject.toml        # dependencies에 "fastapi>=0.162.2"
-uv tree --depth 2         # fastapi와 따라온 패키지
+cat pyproject.toml
+uv tree --depth 2
 ```
+
+`pyproject.toml`의 `dependencies`에 `"fastapi>=0.162.2"`가 적혔어요. `uv tree`는 fastapi와 따라온 패키지를 보여 줘요.
 
 VS Code에서 `main.py`를 아래처럼 고쳐 저장해요.
 
@@ -145,20 +158,30 @@ import fastapi
 print("fastapi 버전:", fastapi.__version__)
 ```
 
+실행하고, 빼고, 다시 넣어 봐요.
+
 ```bash
-uv run main.py            # fastapi 버전: 0.162.2
-uv remove fastapi         # 11개가 함께 빠져요
-uv run main.py            # ModuleNotFoundError: No module named 'fastapi'
-uv add fastapi            # 캐시에 있어서 바로 들어가요
-uv run main.py            # fastapi 버전: 0.162.2
+uv run main.py
+uv remove fastapi
+uv run main.py
+uv add fastapi
+uv run main.py
 ```
+
+| 순서 | 명령 | 볼 것 |
+| :---: | --- | --- |
+| 1 | `uv run main.py` | `fastapi 버전: 0.162.2` |
+| 2 | `uv remove fastapi` | 11개가 함께 빠져요 |
+| 3 | `uv run main.py` | `ModuleNotFoundError: No module named 'fastapi'` |
+| 4 | `uv add fastapi` | 캐시에 있어서 바로 들어가요 |
+| 5 | `uv run main.py` | `fastapi 버전: 0.162.2` |
 
 ### 3. GitHub에 올리고 다른 컴퓨터에서 받기
 
-GitHub에서 빈 저장소 `hello-uv`를 만든 뒤 02처럼 연결하고 올려요. `kim` 자리에 내 GitHub 아이디를 넣어요.
+GitHub에서 빈 저장소 `hello-uv`를 만든 뒤 2강처럼 연결하고 올려요. `kim` 자리에 내 GitHub 아이디를 넣어요. `git status --short` 목록에 `.venv`가 없는지 먼저 봐요.
 
 ```bash
-git status --short    # .venv가 목록에 없어요
+git status --short
 git add .
 git commit -m "feat: hello-uv 프로젝트 만들기"
 git remote add origin https://github.com/kim/hello-uv.git
@@ -170,9 +193,11 @@ git push origin main
 ```bash
 git clone https://github.com/kim/hello-uv.git
 cd hello-uv
-uv sync               # 파이썬, .venv, 패키지를 uv.lock대로
-uv run main.py        # fastapi 버전: 0.162.2
+uv sync
+uv run main.py
 ```
+
+`uv sync`가 파이썬, `.venv`, 패키지를 `uv.lock`대로 맞춰요. 실행하면 똑같이 `fastapi 버전: 0.162.2`가 나와요.
 
 팀원이 패키지를 넣고 push했으면 `git pull origin main` 뒤 `uv sync`로 내 `.venv`를 맞춰요.
 
@@ -186,8 +211,10 @@ uv run main.py        # fastapi 버전: 0.162.2
 
 ```bash
 cd ~/hello-uv
-uv add --dev ipykernel    # pyproject.toml의 [dependency-groups] dev에 적혀요
+uv add --dev ipykernel
 ```
+
+`pyproject.toml`의 `[dependency-groups]` 아래 `dev`에 적혀요. 이제 VS Code에서 노트북을 만들어요.
 
 1. VS Code에서 File > Open Folder로 `hello-uv` 폴더 자체를 열어요.
 2. 왼쪽 탐색기에서 새 파일 `notebook.ipynb`를 만들어요.
@@ -208,10 +235,12 @@ VS Code가 ipykernel을 설치하라는 알림을 띄우면 Install을 누르지
 
 ```bash
 cd ~
-uv init cafe-order
+uv init --no-package cafe-order
 cd cafe-order
-uv add requests           # requests와 따라온 4개, 모두 5개
+uv add requests
 ```
+
+requests와 따라온 4개, 모두 5개가 들어가요.
 
 `main.py`를 아래처럼 고쳐 저장하고 실행해요.
 
@@ -222,8 +251,10 @@ print("requests 버전:", requests.__version__)
 ```
 
 ```bash
-uv run main.py            # requests 버전: 2.34.2
+uv run main.py
 ```
+
+`requests 버전: 2.34.2`가 나와요.
 
 노트북 셀에서 `ModuleNotFoundError: No module named 'requests'`가 나면 VS Code 터미널에서 넣고 같은 셀을 다시 실행해요.
 
@@ -232,7 +263,7 @@ cd ~/hello-uv
 uv add requests
 ```
 
-넣은 패키지는 목록 파일 두 개를 커밋해서 올려요. 팀원은 pull 뒤 `uv sync`로 받아요.
+넣은 패키지는 목록 파일 두 개를 커밋해서 올려요.
 
 ```bash
 git add pyproject.toml uv.lock
@@ -240,10 +271,12 @@ git commit -m "feat: requests 패키지 넣기"
 git push origin main
 ```
 
+팀원(lee)은 자기 컴퓨터에서 pull 뒤 `uv sync`로 받아요. `uv tree`에 requests가 보여요.
+
 ```bash
-git pull origin main      # 팀원(lee) 컴퓨터
+git pull origin main
 uv sync
-uv tree --depth 1         # requests가 보여요
+uv tree --depth 1
 ```
 
 ## 명령어 요약
@@ -251,8 +284,8 @@ uv tree --depth 1         # requests가 보여요
 | 명령 | 하는 일 |
 | --- | --- |
 | `uv --version` | uv가 설치됐는지 확인 |
-| `uv init 이름` | 프로젝트 폴더 만들기 (pyproject.toml, .python-version, main.py, git init) |
-| `uv init --python 3.13 이름` | 파이썬 버전을 정해서 만들기 |
+| `uv init --no-package 이름` | 프로젝트 폴더 만들기 (pyproject.toml, .python-version, main.py, git init) |
+| `uv init --no-package --python 3.13 이름` | 파이썬 버전을 정해서 만들기 |
 | `uv run main.py` | 프로젝트 가상환경에서 실행. 처음엔 .venv와 uv.lock을 만들어요 |
 | `uv run python --version` | 이 프로젝트의 파이썬 버전 보기 |
 | `uv add 패키지` | 패키지 넣기 (pyproject.toml, uv.lock, .venv) |
@@ -272,7 +305,9 @@ uv tree --depth 1         # requests가 보여요
 | `bash: uv: command not found` (Mac은 `zsh: command not found: uv`) | 설치 뒤 터미널을 새로 열지 않았어요. 터미널을 닫고 다시 열어요 |
 | ``error: No `pyproject.toml` found in current directory or any parent directory`` | 프로젝트 폴더 밖이에요. `pwd`로 위치를 보고 `cd hello-uv` |
 | `ModuleNotFoundError: No module named 'fastapi'` | 패키지를 넣지 않았거나 가상환경을 켜지 않고 `python3 main.py`로 실행했어요. `uv add fastapi` 뒤 `uv run main.py` |
-| `error: Project is already initialized in ...` | 이미 만든 프로젝트 안이에요. `uv init`은 처음 한 번만 쳐요 |
+| `error: Failed to spawn: main.py` | `--no-package` 없이 `uv init`을 쳐서 `main.py` 대신 `src/` 폴더가 생겼어요. `cd ~`로 폴더 밖에 나온 뒤 만든 폴더를 지우고 `uv init --no-package 이름`으로 다시 만들어요 |
+| ``error: Cannot initialize a project in ... because `pyproject.toml` already exists`` (uv 0.11은 `error: Project is already initialized in ...`) | 이미 만든 프로젝트 안이에요. `uv init`은 처음 한 번만 쳐요 |
+| ``Adding `이름` as member of workspace`` | 프로젝트 안에서 `uv init --no-package 이름`을 쳤어요. 오류 없이 안쪽에 프로젝트가 하나 더 생기고, 바깥 `pyproject.toml`에 `[tool.uv.workspace]` 칸이 붙어요. 안쪽 폴더와 그 칸을 지우고 `cd ~`로 나와서 다시 쳐요 |
 | 자료에 `pip install 패키지`가 나와요 | 우리 프로젝트에서는 `uv add 패키지`로 바꿔 쳐요 |
 | `.python-version` 숫자가 슬라이드와 달라요 | 컴퓨터에 이미 있던 파이썬을 썼어요. 그대로 써도 돼요 |
 | 노트북에서 ipykernel을 설치하라는 알림이 떠요 | Install 대신 터미널에서 `uv add --dev ipykernel`. 그다음 커널을 다시 골라요 |
@@ -311,7 +346,7 @@ node ../tools/build_player.js slides python-uv-slides.html
 node ../tools/export.js slides python-uv-slides.pdf
 ```
 
-터미널 출력은 `tools/demo.sh`로 uv 0.11.32, Python 3.14.6에서 실제로 실행해 옮겼어요. uv 캐시와 파이썬 설치 폴더를 실습 폴더 안에 새로 만들어서, 파이썬이 없는 컴퓨터처럼 첫 실행에 파이썬을 받아요. lee 컴퓨터는 캐시와 파이썬 폴더를 따로 둬서 처음 받는 모습을 재현했어요. 예전 방식은 uv가 받은 Python 3.14.6을 `python3`로 써서 실행했어요. 예전 방식의 `pip uninstall fastapi` 뒤 남은 10개는 `pip freeze | wc -l`로 셌어요. 노트북 셀 출력은 `tools/run_nb.py`가 hello-uv 복사본의 커널(ipykernel)로 셀을 실행한 결과예요. 33쪽은 `tools/run_nb2.py`가 같은 커널에서 셀을 실행하고, `uv add requests`를 친 뒤, 같은 셀을 다시 실행한 결과예요. 3쪽과 34쪽의 lee 컴퓨터, 31쪽의 pull fatal 메시지도 demo.sh에서 실제 git으로 만들었어요. 출력은 2026-11-08에 다시 실행해서 옮겼어요. VS Code 화면(확장, 커널 고르기)은 이 환경에서 띄울 수 없어서 단순하게 그렸어요. GitHub 자리는 내 컴퓨터의 빈 저장소로 대신하고 주소만 `https://github.com/kim/hello-uv.git`으로 보이게 했어요. 출력의 폴더 주소는 01처럼 `/home/kim`으로 바꿨어요. `brew install uv`, `winget install` 출력은 이 환경에서 칠 수 없고 버전마다 달라서 옮기지 않았어요. 화면 폭 때문에 뺀 줄은 발표자 노트에 적어 두었어요. 패키지 버전과 걸린 시간(ms)은 실행한 날에 따라 달라요.
+터미널 출력은 `tools/demo.sh`로 uv 0.11.32, Python 3.14.6에서 실제로 실행해 옮겼어요. uv 캐시와 파이썬 설치 폴더를 실습 폴더 안에 새로 만들어서, 파이썬이 없는 컴퓨터처럼 첫 실행에 파이썬을 받아요. lee 컴퓨터는 캐시와 파이썬 폴더를 따로 둬서 처음 받는 모습을 재현했어요. 예전 방식은 uv가 받은 Python 3.14.6을 `python3`로 써서 실행했어요. 예전 방식의 `pip uninstall fastapi` 뒤 남은 10개는 `pip freeze | wc -l`로 셌어요. 노트북 셀 출력은 `tools/run_nb.py`가 hello-uv 복사본의 커널(ipykernel)로 셀을 실행한 결과예요. 33쪽은 `tools/run_nb2.py`가 같은 커널에서 셀을 실행하고, `uv add requests`를 친 뒤, 같은 셀을 다시 실행한 결과예요. 3쪽과 34쪽의 lee 컴퓨터, 31쪽의 pull fatal 메시지도 demo.sh에서 실제 git으로 만들었어요. 출력은 2026-11-08에 다시 실행해서 옮겼어요. 2026-12-19에 프로젝트 만들기를 `uv init --no-package`로 바꾸면서 같은 명령을 uv 0.11.32와 0.14.0에서 다시 쳐 봤어요. 만들어지는 파일과 패키지 버전은 같고, 0.14.0은 파이썬 3.15.3을 받아서 버전 숫자만 달라요. 30쪽의 `Failed to spawn`과 `already exists` 두 메시지는 `UV_NEW`에 0.14.0 uv 경로를 넣고 `bash tools/demo.sh`를 돌려서 실제로 친 결과예요. VS Code 화면(확장, 커널 고르기)은 이 환경에서 띄울 수 없어서 단순하게 그렸어요. GitHub 자리는 내 컴퓨터의 빈 저장소로 대신하고 주소만 `https://github.com/kim/hello-uv.git`으로 보이게 했어요. 출력의 폴더 주소는 1강처럼 `/home/kim`으로 바꿨어요. `brew install uv`, `winget install` 출력은 이 환경에서 칠 수 없고 버전마다 달라서 옮기지 않았어요. 화면 폭 때문에 뺀 줄은 발표자 노트에 적어 두었어요. 패키지 버전과 걸린 시간(ms)은 실행한 날에 따라 달라요.
 
 </details>
 
@@ -319,6 +354,6 @@ node ../tools/export.js slides python-uv-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 08 · 갈라진 기록 합치는 방법 비교하기](../08-git-merge-ways) · [커리큘럼](../README.md) · [다음: 10 · VS Code에서 Jupyter 노트북 쓰기 →](../10-vscode-jupyter)
+[← 이전: 터미널과 Git 9강 · merge와 rebase 비교](../08-git-merge-ways) · [커리큘럼](../README.md) · [다음: 터미널과 Git 11강 · Jupyter 노트북 사용하기 →](../10-vscode-jupyter)
 
 <!-- /curriculum:nav -->

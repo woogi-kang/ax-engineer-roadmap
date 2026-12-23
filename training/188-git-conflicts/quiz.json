@@ -1,0 +1,238 @@
+{
+  "parts": [
+    {
+      "part": "충돌 풀기",
+      "questions": [
+        {
+          "id": "c1",
+          "q": "충돌이 나는 경우는 무엇인가요?",
+          "choices": [
+            "두 브랜치가 서로 다른 파일을 고쳤을 때",
+            "두 브랜치가 같은 줄을 다르게 고쳤을 때",
+            "같은 파일의 멀리 떨어진 줄을 각자 고쳤을 때",
+            "한 브랜치에서 커밋을 여러 번 했을 때"
+          ],
+          "answer": 1,
+          "notes": [
+            "파일이 다르면 Git이 둘 다 가져와요.",
+            "",
+            "사이에 고치지 않은 줄이 있으면 Git이 알아서 섞어요.",
+            "커밋 수는 상관없어요. 양쪽에서 같은 곳을 고쳤는지가 기준이에요."
+          ],
+          "explain": "양쪽 브랜치가 같은 곳을 다르게 고쳤을 때만 Git이 멈춰요. 바로 옆 줄도 한 덩어리로 봐서 충돌이 나요.",
+          "page": 4
+        },
+        {
+          "id": "c2",
+          "q": "main에서 `git merge feature/new-price`를 쳤더니 price.md가 아래처럼 됐어요. feature/new-price에서 정한 가격을 쓰기로 했어요. 파일에 무엇을 남기나요?",
+          "code": "<<<<<<< HEAD\n아메리카노 4500원\n=======\n아메리카노 4800원\n>>>>>>> feature/new-price\n라떼 5000원",
+          "choices": [
+            "`아메리카노 4500원`과 `라떼 5000원`",
+            "`아메리카노 4800원`",
+            "`아메리카노 4800원`과 `라떼 5000원`",
+            "`=======` 아래 세 줄 그대로"
+          ],
+          "answer": 2,
+          "notes": [
+            "`HEAD` 아래는 지금 있는 main의 내용이에요. 새 가격은 `=======` 아래에 있어요.",
+            "표시 바깥의 라떼 줄도 파일 내용이에요. 지우면 메뉴가 사라져요.",
+            "",
+            "`>>>>>>>` 줄은 Git이 넣은 표시예요. 표시 세 줄은 모두 지워요."
+          ],
+          "explain": "`=======` 위는 지금 있는 main, 아래는 합치려는 feature/new-price의 내용이에요. 고른 줄과 표시 바깥의 줄만 남기고 add, commit 해요.",
+          "page": 8
+        },
+        {
+          "id": "c3",
+          "q": "충돌을 풀다 꼬였어요. 합치기 전 모습으로 돌아가는 명령은 무엇인가요?",
+          "choices": [
+            "`git merge --abort`",
+            "`git branch -d main`",
+            "`git checkout -b main`",
+            "`git commit -m \"취소\"`"
+          ],
+          "answer": 0,
+          "notes": [
+            "",
+            "브랜치를 지우는 명령이에요. 지금 있는 브랜치는 지워지지도 않아요.",
+            "main은 이미 있어서 `already exists` 에러가 나요.",
+            "충돌이 남아 있으면 커밋이 막혀요. add까지 했다면 충돌 표시가 든 채로 커밋돼요."
+          ],
+          "explain": "`git merge --abort`는 출력 없이 합치기 전으로 돌려놔요. 그 뒤 `git status`가 `nothing to commit, working tree clean`으로 깨끗해져요.",
+          "page": 9
+        }
+      ]
+    },
+    {
+      "part": "GitHub에서 함께",
+      "questions": [
+        {
+          "id": "g1",
+          "q": "feature/login-button 브랜치를 GitHub에 올려 Pull Request를 만들려고 해요. 어떤 명령을 치나요?",
+          "choices": [
+            "`git push origin main`",
+            "`git merge feature/login-button`",
+            "`git pull origin feature/login-button`",
+            "`git push origin feature/login-button`"
+          ],
+          "answer": 3,
+          "notes": [
+            "main을 올리는 명령이에요. 팀에서는 main에 직접 push하지 않아요.",
+            "내 컴퓨터에서 합치는 명령이에요. GitHub에는 아무것도 올라가지 않아요.",
+            "pull은 받아 오는 명령이에요. 아직 GitHub에 없는 브랜치라 에러가 나요.",
+            ""
+          ],
+          "explain": "`git push origin 브랜치이름`으로 브랜치째 올려요. 어디로, 무엇을 올릴지 끝까지 적어요.",
+          "page": 13
+        },
+        {
+          "id": "g2",
+          "q": "GitHub에서 Merge pull request와 Confirm merge를 누른 뒤 main에서 `git fetch origin`을 쳤어요. 무엇이 바뀌나요?",
+          "code": "   a4c0a4f..0e04baf  main -> origin/main",
+          "choices": [
+            "내 main이 GitHub과 같아져요",
+            "origin/main 이름표만 앞으로 가요",
+            "내 커밋이 GitHub으로 올라가요",
+            "feature/login-button이 지워져요"
+          ],
+          "answer": 1,
+          "notes": [
+            "받아만 왔지 아직 합치지 않았어요. 합치려면 `git pull origin main`을 쳐요.",
+            "",
+            "올리는 명령은 `push`예요. fetch는 받는 쪽이에요.",
+            "브랜치는 `git branch -d`로 직접 지워요."
+          ],
+          "explain": "fetch는 GitHub의 새 커밋을 받아서 origin/main 이름표만 옮겨요. 내 main과 작업 폴더는 그대로예요.",
+          "page": 16
+        },
+        {
+          "id": "g3",
+          "q": "fix/typo PR을 GitHub에서 합친 뒤 main으로 와서 `git fetch origin`까지 했어요. `git log --oneline origin/main`이 아래처럼 나왔어요. 다음 브랜치를 만들기 전에 칠 명령은 무엇인가요?",
+          "code": "b90d3e1 (origin/main) Merge pull request #7 from kim/fix/typo\n5c2a874 (origin/fix/typo, fix/typo) fix: 오타 고치기\n1e6f0d2 (HEAD -> main) feat: 검색 화면 추가",
+          "choices": [
+            "`git push origin main`",
+            "`git checkout -b feature/search`",
+            "`git pull origin main`",
+            "`git reset --hard HEAD~1`"
+          ],
+          "answer": 2,
+          "notes": [
+            "내 main이 뒤에 있어요. 올릴 커밋이 없고 받을 커밋이 있어요.",
+            "지금 만들면 방금 합친 커밋 없이 시작해요. 나중에 충돌이 나기 쉬워요.",
+            "",
+            "내 main이 한 칸 더 뒤로 가요. 앞으로 맞추는 명령이 아니에요."
+          ],
+          "explain": "origin/main이 맨 위에 있고 `HEAD -> main`은 두 줄 아래예요. pull로 내 main을 맞춘 다음 새 브랜치를 만들어요.",
+          "page": 17
+        }
+      ]
+    },
+    {
+      "part": "충돌 시나리오",
+      "questions": [
+        {
+          "id": "s1",
+          "q": "main에서 `git merge feature/coupon-text`를 쳤더니 아래 메시지가 나왔어요. 고친 쿠폰 파일을 남기기로 했어요. 어떻게 하나요?",
+          "code": "CONFLICT (modify/delete): coupon.md deleted in HEAD and modified in feature/coupon-text.",
+          "choices": [
+            "`git add coupon.md` 뒤 커밋해요",
+            "`git rm coupon.md` 뒤 커밋해요",
+            "파일을 열어 충돌 표시 세 줄을 지워요",
+            "`git pull origin main` 뒤 다시 합쳐요"
+          ],
+          "answer": 0,
+          "notes": [
+            "",
+            "파일을 지우기로 정할 때 쓰는 명령이에요. 고친 내용까지 없어져요.",
+            "이 충돌은 파일 안에 표시가 없어요. 지울지 남길지만 정해요.",
+            "내 컴퓨터의 두 브랜치 사이에서 난 충돌이에요. 받아 와도 풀리지 않아요."
+          ],
+          "explain": "modify/delete는 한쪽이 지우고 한쪽이 고친 충돌이에요. 여기서는 main(HEAD)이 지웠고 feature/coupon-text가 고쳤어요. 남기려면 add, 지우려면 rm을 하고 커밋해요.",
+          "page": 25
+        },
+        {
+          "id": "s2",
+          "q": "push가 거절돼서 `git pull origin main`을 쳤더니 아래처럼 멈췄어요. 이 수업에서 처음 한 번 해 두는 설정은 무엇인가요?",
+          "code": "fatal: Need to specify how to reconcile divergent branches.",
+          "choices": [
+            "`git config --global pull.rebase true`",
+            "`git config --global pull.ff only`",
+            "`git config --global user.name main`",
+            "`git config --global pull.rebase false`"
+          ],
+          "answer": 3,
+          "notes": [
+            "rebase는 커밋을 옮겨 붙이는 다른 방법이에요. 9강에서 배워요.",
+            "갈라진 상태에서는 합치지 않고 또 멈춰요.",
+            "커밋에 붙는 작성자 이름을 바꾸는 설정이에요. pull과는 상관없어요.",
+            ""
+          ],
+          "explain": "`pull.rebase false`는 pull할 때 merge로 합치라는 설정이에요. `--global`이라 내 컴퓨터의 모든 저장소에 한 번에 적용돼요. 설정한 뒤 다시 pull해요.",
+          "page": 29
+        },
+        {
+          "id": "s3",
+          "q": "내가 올린 feature/login-title PR 화면에 `This branch has conflicts that must be resolved`가 떠요. 어떤 순서로 푸나요?",
+          "choices": [
+            "main으로 옮겨 가서 `git merge --abort`를 쳐요",
+            "내 브랜치에서 main을 pull해 풀고, 커밋해서 push해요",
+            "PR을 닫고 같은 내용을 main에 직접 push해요",
+            "내 브랜치를 지우고 PR의 Merge 버튼을 다시 눌러요"
+          ],
+          "answer": 1,
+          "notes": [
+            "내 컴퓨터에는 멈춘 merge가 없어요. `There is no merge to abort`가 나와요.",
+            "",
+            "팀에서는 main에 직접 push하지 않아요. GitHub의 main에 내가 모르는 커밋이 있어서 push도 거절돼요.",
+            "고친 내용이 담긴 브랜치를 버리면 합칠 것이 없어져요."
+          ],
+          "explain": "`git checkout feature/login-title` 다음 `git pull origin main`으로 main을 내 브랜치에 가져와서 풀어요. push하면 PR 화면이 다시 Merge 할 수 있는 상태로 바뀌어요.",
+          "page": 32
+        }
+      ]
+    },
+    {
+      "part": "막힐 때와 요약",
+      "questions": [
+        {
+          "id": "r3",
+          "q": "어제 push한 `feat: 할인 배너 추가` 커밋을 빼기로 했어요. 팀원 둘이 이미 pull로 받아 갔어요. 어떻게 하나요?",
+          "choices": [
+            "`git reset --hard HEAD~1`로 지우고 push해요",
+            "`git merge --abort`로 되돌려요",
+            "`git branch -d main`으로 main을 새로 만들어요",
+            "`git revert`로 되돌리는 커밋을 만들고 push해요"
+          ],
+          "answer": 3,
+          "notes": [
+            "내 기록만 뒤로 가서 push가 거절돼요. 팀원 컴퓨터에는 커밋이 그대로 있어요.",
+            "충돌이 나서 merge가 멈춰 있을 때만 쓰는 명령이에요.",
+            "지금 있는 브랜치는 지울 수도 없고, GitHub의 기록도 바뀌지 않아요.",
+            ""
+          ],
+          "explain": "기준은 push했는지예요. 이미 나눠 가진 커밋은 기록에서 빼지 않고, 반대로 고치는 커밋을 하나 더해요. 팀원은 pull만 하면 돼요.",
+          "page": 34
+        },
+        {
+          "id": "p2",
+          "q": "`git branch -d feature/login`이 `is not fully merged`로 멈췄어요. feature/login의 커밋을 잃지 않고 지우려면 어떻게 하나요?",
+          "choices": [
+            "`git reset --hard HEAD~1` 뒤에 다시 지워요",
+            "GitHub에서 저장소를 지우고 다시 만들어요",
+            "feature/login으로 옮겨 가서 다시 지워요",
+            "main으로 가서 feature/login을 합친 뒤 지워요"
+          ],
+          "answer": 3,
+          "notes": [
+            "지금 브랜치의 커밋만 하나 사라져요. feature/login은 여전히 합쳐지지 않았어요.",
+            "내 컴퓨터의 브랜치 상태는 바뀌지 않아요.",
+            "지금 있는 브랜치는 지울 수 없어서 다른 에러가 나요.",
+            ""
+          ],
+          "explain": "`-d`는 합치지 않은 커밋이 있으면 그 커밋을 잃지 않게 멈춰요. `git checkout main`, `git merge feature/login` 다음에 지워요. GitHub에서 PR로 합쳤다면 main을 pull로 맞추고 다시 지워요.",
+          "page": 35
+        }
+      ]
+    }
+  ]
+}

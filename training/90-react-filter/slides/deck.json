@@ -5,7 +5,7 @@
     "at": "2026-12-09T05:00:00Z"
   },
   "lists": "js",
-  "title": "React 11: filter로 메뉴 걸러 보여 주기",
+  "title": "목록 필터링 (filter)",
   "order": [
     "cover",
     "toc",

@@ -5,41 +5,55 @@
       "questions": [
         {
           "id": "c1",
-          "q": "psycopg를 넣는 명령으로 수업에서 쓰는 것은 무엇인가요?",
+          "q": "`uv add psycopg`로 넣은 프로젝트가 내 컴퓨터에서는 돌아가요. 친구 컴퓨터에서는 `import psycopg` 줄에서 `ImportError: no pq wrapper available.`이 나요. 까닭은 무엇인가요?",
           "choices": [
-            "`pip install psycopg`",
-            "`uv add psycopg`",
-            "`uv add \"psycopg[binary]\"`",
-            "`uv add [binary]psycopg`"
+            "친구가 비밀번호를 다르게 적었어요",
+            "친구 컴퓨터에 접속 부품이 없어요",
+            "친구가 `uv add`를 하지 않았어요"
           ],
-          "answer": 2,
-          "explain": "`[binary]`를 붙이면 PostgreSQL에 접속하는 부품까지 같이 받아요. 대괄호 때문에 큰따옴표로 감싸요. 빼면 컴퓨터에 따라 `no pq wrapper available` 오류가 나요.",
+          "answer": 1,
+          "notes": [
+            "비밀번호는 접속할 때 봐요. `import` 줄에서는 아직 접속하지 않았어요.",
+            "",
+            "아예 안 넣었다면 `No module named 'psycopg'`가 나와요."
+          ],
+          "explain": "`uv add \"psycopg[binary]\"`로 넣으면 접속 부품까지 프로젝트에 들어와서 어느 컴퓨터에서나 같아요.",
           "page": 6
         },
         {
           "id": "c2",
-          "q": "컨테이너를 `docker run -d --name my-pg -e POSTGRES_PASSWORD=admin1234 -p 5432:5432 postgres:18`로 켰어요. DSN의 `port`와 `password`는 무엇인가요?",
+          "q": "컨테이너를 이렇게 켜고 데이터베이스를 만들었어요. 맞는 DSN은 무엇인가요?",
+          "code": "docker run -d --name my-book -e POSTGRES_PASSWORD=tea9876 -p 5544:5432 postgres:18\nCREATE DATABASE book_demo;",
           "choices": [
-            "`port=5432 password=admin1234`",
-            "`port=5433 password=admin1234`",
-            "`port=5432 password=postgres`",
-            "`port=80 password=admin1234`"
+            "`host=localhost port=5432 dbname=book_demo user=postgres password=tea9876`",
+            "`host=localhost port=5544 dbname=my-book user=postgres password=tea9876`",
+            "`host=localhost port=5544 dbname=book_demo user=postgres password=tea9876`"
           ],
-          "answer": 0,
-          "explain": "포트는 `-p 5432:5432`의 왼쪽, 내 컴퓨터 쪽 번호예요. 비밀번호는 `POSTGRES_PASSWORD`에 적은 값이에요. 수업 코드의 5433은 `-p 5433:5432`로 켰을 때 맞는 값이에요.",
+          "answer": 2,
+          "notes": [
+            "5432는 컨테이너 안쪽 번호예요. 내 컴퓨터에서는 `-p`의 왼쪽 번호로 들어가요.",
+            "`my-book`은 컨테이너 이름이에요. `dbname`에는 만든 데이터베이스 이름을 적어요.",
+            ""
+          ],
+          "explain": "포트는 `-p`의 왼쪽 5544, 데이터베이스는 `CREATE DATABASE`로 만든 `book_demo`, 비밀번호는 `POSTGRES_PASSWORD`에 적은 값이에요.",
           "page": 7
         },
         {
           "id": "c3",
-          "q": "`with psycopg.connect(DSN) as conn:` 블록이 끝난 뒤 들여쓰기 밖에서 `conn.execute(...)`를 부르면 어떻게 되나요?",
+          "q": "이 코드는 몇 번째 줄에서 멈추나요? 1번째 줄의 `DSN`은 맞게 적었다고 해요.",
+          "code": "with psycopg.connect(DSN) as conn:\n    a = conn.execute(\"SELECT 1\").fetchone()\nprint(a)\nb = conn.execute(\"SELECT 2\").fetchone()",
           "choices": [
-            "다시 접속해서 실행해요",
-            "`psycopg.OperationalError: the connection is closed`",
-            "`None`을 돌려줘요",
-            "`ModuleNotFoundError`"
+            "4번째 줄",
+            "3번째 줄",
+            "멈추지 않아요"
           ],
-          "answer": 1,
-          "explain": "연결은 with 블록 안에서만 열려 있어요. 블록이 끝나면 연결이 닫혀서 밖에서 쓰면 오류가 나요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "`a`에는 이미 꺼낸 튜플이 들어 있어요. 연결이 닫혀도 파이썬 값은 그대로 써요.",
+            "블록이 끝나면 연결이 닫혀요. 그 뒤에 SQL을 보내면 오류가 나요."
+          ],
+          "explain": "4번째 줄은 블록 밖에서 `conn`으로 SQL을 보내서 `the connection is closed`가 나요. 꺼내 둔 값은 밖에서도 쓸 수 있지만 `conn`은 못 써요.",
           "page": 8
         }
       ]
@@ -49,43 +63,55 @@
       "questions": [
         {
           "id": "r1",
-          "q": "`fetchall()`이 돌려준 값이 아래와 같아요. 이 코드를 실행하면 무엇이 찍히나요?",
-          "code": "rows = [(1, '수영 초급 아침반', 70000), (2, '수영 초급 저녁반', 70000)]\nprint(rows[0][1])",
+          "q": "`fetchall()`로 받은 값이 `rows`에 있어요. 이 코드는 무엇을 찍나요?",
+          "code": "rows = [(7, '헬스 근력 중급', 100000), (8, '아침 요가', 65000)]\ntotal = 0\nfor row in rows:\n    total = total + row[2]\nprint(total)",
           "choices": [
-            "`1`",
-            "`(1, '수영 초급 아침반', 70000)`",
-            "`수영 초급 아침반`",
-            "`2`"
+            "`15`",
+            "`165000`",
+            "`65000`"
           ],
-          "answer": 2,
-          "explain": "`rows[0]`은 첫 줄 튜플이고 `[1]`은 그 안의 두 번째 칸이에요. 번호는 0부터, SELECT에 적은 열 순서 그대로예요.",
-          "page": 9,
+          "answer": 1,
+          "notes": [
+            "`row[0]`인 강좌 번호 7과 8을 더하면 15예요. `row[2]`는 수강료예요.",
+            "",
+            "`total`에 계속 더하니까 마지막 줄의 값만 남지 않아요."
+          ],
+          "explain": "`for`가 줄을 하나씩 꺼내고, `row[2]`인 수강료를 더해요. 100000 + 65000이에요.",
+          "page": 10,
           "verify": "py"
         },
         {
           "id": "r2",
-          "q": "`conn.execute(\"SELECT name FROM members WHERE member_id = 99\").fetchone()`에서 99번 회원이 없으면 무엇이 나오나요?",
+          "q": "10번 회원은 있지만 전화번호가 비어 있어요. `conn.execute(\"SELECT phone FROM members WHERE member_id = 10\").fetchone()`은 무엇을 돌려주나요?",
           "choices": [
-            "`[]`",
             "`None`",
-            "`(0,)`",
-            "오류가 나요"
+            "`[]`",
+            "`(None,)`"
           ],
-          "answer": 1,
-          "explain": "`fetchone()`은 첫 줄 하나를 튜플로 주고, 줄이 없으면 `None`이에요. `fetchall()`은 줄이 없으면 빈 리스트 `[]`예요.",
+          "answer": 2,
+          "notes": [
+            "`None`은 맞는 줄이 하나도 없을 때 나와요. 10번 회원의 줄은 있어요.",
+            "빈 리스트는 `fetchall()`에서 줄이 없을 때 나와요.",
+            ""
+          ],
+          "explain": "줄은 있으니 튜플이 오고, 그 안의 칸이 비어서 `None`이에요. 줄이 없는 것과 칸이 빈 것은 달라요.",
           "page": 11
         },
         {
           "id": "r3",
-          "q": "`psycopg.connect(DSN, row_factory=dict_row)`로 연결하면 수강료 칸을 어떻게 꺼내나요?",
+          "q": "프로그램 A는 튜플로 받아 `row[1]`로, B는 `dict_row`로 받아 `row[\"fee\"]`로 수강료를 꺼내요. SQL을 `SELECT course_name, fee`에서 `SELECT fee, course_name`으로 바꾸면 무엇을 고쳐야 하나요?",
           "choices": [
-            "`c[\"fee\"]`",
-            "`c.fee()`",
-            "`c[fee]`",
-            "`c(2)`"
+            "A만 고쳐요",
+            "B만 고쳐요",
+            "A와 B를 모두 고쳐요"
           ],
           "answer": 0,
-          "explain": "`dict_row`를 붙이면 줄 하나가 `{열 이름: 값}` 딕셔너리예요. 몇 번째 칸인지 세지 않고 15처럼 열 이름을 키로 써요.",
+          "notes": [
+            "",
+            "B는 열 이름으로 꺼내요. 열 이름이 그대로라 고칠 것이 없어요.",
+            "B의 열 이름은 바뀌지 않았어요. 번호로 꺼내는 A만 어긋나요."
+          ],
+          "explain": "번호로 꺼내면 `SELECT`에 적은 순서에 기대요. A는 `row[0]`으로 고쳐야 수강료가 나와요.",
           "page": 12
         }
       ]
@@ -95,41 +121,55 @@
       "questions": [
         {
           "id": "s1",
-          "q": "`WHERE s.sport_name = %s`에 \"테니스\" 하나를 넘길 때 맞는 것은 무엇인가요?",
+          "q": "괄호 안에 쉼표가 있고 없고의 차이예요. 이 코드는 무엇을 찍나요?",
+          "code": "a = (\"요가\")\nb = (\"요가\",)\nprint(len(a), len(b))",
           "choices": [
-            "`conn.execute(SQL, (\"테니스\"))`",
-            "`conn.execute(SQL, \"테니스\")`",
-            "`conn.execute(SQL, (\"테니스\",))`",
-            "`conn.execute(SQL % \"테니스\")`"
+            "`1 1`",
+            "`2 2`",
+            "`2 1`"
           ],
           "answer": 2,
-          "explain": "값이 하나여도 튜플로 넘겨요. 쉼표가 있어야 튜플이고, `(\"테니스\")`는 그냥 글자라 `got str` 오류가 나요.",
-          "page": 15
+          "notes": [
+            "`a`는 튜플이 아니라 글자예요. 글자의 `len`은 글자 수예요.",
+            "`b`는 칸이 하나인 튜플이에요.",
+            ""
+          ],
+          "explain": "`(\"요가\")`는 두 글자짜리 글자이고 `(\"요가\",)`는 칸이 하나인 튜플이에요. `execute`에 값을 넘길 때는 튜플로 넘겨요.",
+          "page": 15,
+          "verify": "py"
         },
         {
           "id": "s2",
-          "q": "`name = \"x' OR '1'='1\"`을 f-string으로 `WHERE name = '{name}'`에 붙이면 회원 40명이 다 나와요. `%s`로 넘기면 몇 명인가요?",
+          "q": "회원 번호를 받아 `f\"SELECT name FROM members WHERE member_id = {no}\"`로 SQL을 만들어요. 누가 `no`에 `3 OR 1=1`을 넣으면 어떻게 되나요?",
           "choices": [
-            "40명",
-            "1명",
-            "오류가 나요",
-            "0명"
+            "숫자가 아니라서 오류가 나요",
+            "회원이 모두 나와요",
+            "3번 회원만 나와요"
           ],
-          "answer": 3,
-          "explain": "`%s`는 SQL과 값을 따로 보내서 값이 문장을 못 바꿔요. 이름이 글자 그대로 `x' OR '1'='1`인 회원을 찾으니 0명이에요. f-string으로 붙여 조건을 늘리는 공격이 SQL 인젝션이에요.",
+          "answer": 1,
+          "notes": [
+            "f-string은 글자를 그대로 이어 붙여요. PostgreSQL은 `OR 1=1`까지 조건으로 읽어요.",
+            "",
+            "뒤에 붙은 `OR 1=1`이 언제나 참이라 다른 회원도 조건에 맞아요."
+          ],
+          "explain": "따옴표가 없는 숫자 자리도 똑같이 위험해요. `%s`로 넘기면 `3 OR 1=1` 전체를 값 하나로 봐서 문장이 바뀌지 않아요.",
           "page": 16
         },
         {
           "id": "s3",
-          "q": "`WHERE fee BETWEEN %s AND %s`에 `(60000, 70000)`을 넘기면 값은 어떻게 들어가나요?",
+          "q": "`SQL = \"SELECT name FROM members WHERE region = %s AND birth_year >= %s\"`예요. 마포구에 사는 2000년 이후 출생 회원을 찾는 코드는 무엇인가요?",
           "choices": [
-            "첫 번째 %s에 60000, 두 번째 %s에 70000",
-            "작은 값이 저절로 앞으로 가요",
-            "두 %s에 모두 60000",
-            "튜플 전체가 첫 번째 %s에 들어가요"
+            "`conn.execute(SQL, (\"마포구\", 2000))`",
+            "`conn.execute(SQL, (2000, \"마포구\"))`",
+            "`conn.execute(SQL, \"마포구\", 2000)`"
           ],
           "answer": 0,
-          "explain": "%s가 여러 개면 튜플에 적은 순서대로 들어가요. %s 개수와 튜플의 값 개수를 똑같이 맞춰요.",
+          "notes": [
+            "",
+            "첫 번째 `%s`인 `region`에 2000이 들어가요. 글자 열과 숫자를 견줄 수 없다는 오류가 나요.",
+            "값을 따로따로 넘기면 `TypeError`가 나요. 튜플 하나로 묶어요."
+          ],
+          "explain": "`%s`가 나온 순서와 튜플에 적은 순서를 맞춰요. 값이 여러 개여도 튜플은 하나예요.",
           "page": 15
         }
       ]
@@ -139,41 +179,54 @@
       "questions": [
         {
           "id": "t1",
-          "q": "with 블록 안에서 `enroll(conn, 10, 5)` 뒤 `enroll(conn, 10, 30)`이 오류로 멈췄어요(30번 강좌 없음). 5번 강좌 신청은 어떻게 되나요?",
+          "q": "`with` 블록 안에서 `UPDATE`가 성공했어요. 그다음 줄 `print(10 / 0)`에서 파이썬 오류가 났어요. `UPDATE`한 값은 어떻게 되나요?",
           "choices": [
-            "먼저 성공했으니 저장돼요",
-            "오류로 블록을 빠져나가서 psycopg가 ROLLBACK해 저장되지 않아요",
-            "반만 저장돼요",
-            "다음 실행 때 저장돼요"
+            "SQL은 성공했으니 저장돼요",
+            "취소되고 원래 값으로 남아요",
+            "오류를 고치면 이어서 저장돼요"
           ],
           "answer": 1,
-          "explain": "with 블록은 끝까지 성공하면 COMMIT, 중간에 오류가 나면 ROLLBACK해요. 신청했다는 메시지는 찍혔지만 psql에서 보면 187줄 그대로였어요.",
-          "page": 21
+          "notes": [
+            "저장은 블록이 끝까지 성공했을 때 해요. 아직 끝나지 않았어요.",
+            "",
+            "다시 실행하면 처음부터 새로 시작해요. 앞의 변경은 이미 버려졌어요."
+          ],
+          "explain": "오류의 종류와 상관없이 블록을 오류로 빠져나가면 `ROLLBACK`해요.",
+          "page": 20
         },
         {
           "id": "t2",
-          "q": "with 없이 `conn = psycopg.connect(DSN)`으로 연결해 UPDATE를 했어요. 저장하려면 무엇을 불러야 하나요?",
+          "q": "1번과 2번 강좌의 수강료는 처음에 70000원이에요. 이 코드를 실행하면 어떻게 되나요?",
+          "code": "conn = psycopg.connect(DSN)\nconn.execute(\"UPDATE courses SET fee = 1 WHERE course_id = 1\")\nconn.commit()\nconn.execute(\"UPDATE courses SET fee = 2 WHERE course_id = 2\")\nconn.close()",
           "choices": [
-            "`conn.close()`만",
-            "`conn.fetchone()`",
-            "`conn.commit()`",
-            "아무것도 안 불러도 저장돼요"
+            "1번은 1원, 2번은 70000원이에요",
+            "1번은 1원, 2번은 2원으로 바뀌어요",
+            "1번도 2번도 70000원이에요"
           ],
-          "answer": 2,
-          "explain": "psql은 문장마다 바로 저장했지만 psycopg는 commit해야 저장해요. commit 없이 `close()`로 닫으면 바꾼 것이 취소돼요. 그래서 연결은 with 블록으로 열어요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "2번을 고친 뒤에는 `commit()`이 없어요. 닫을 때 취소돼요.",
+            "1번을 고친 뒤 `commit()`을 불러서 확정했어요."
+          ],
+          "explain": "`commit()`은 부른 때까지의 변경만 저장해요. 그 뒤의 변경은 다시 `commit()`해야 남아요.",
           "page": 22
         },
         {
           "id": "t3",
-          "q": "수업 TODO에서 INSERT할 수강료를 손으로 적지 않으려면 어떻게 하나요?",
+          "q": "`enroll` 함수는 수강료를 `fee = 60000`이라고 적지 않고 `SELECT`로 꺼내요. 까닭은 무엇인가요?",
           "choices": [
-            "`SELECT fee FROM courses WHERE course_id = %s`로 꺼낸 `row[\"fee\"]`를 INSERT의 %s에 넘겨요",
-            "INSERT에 `fee`라고만 적어요",
-            "`input()`으로 받아요",
-            "f-string으로 SQL에 붙여요"
+            "`INSERT`에는 숫자를 직접 적을 수 없어서",
+            "`SELECT`를 먼저 해야 `INSERT`가 되어서",
+            "수강료가 강좌마다 다르고 바뀔 수 있어서"
           ],
-          "answer": 0,
-          "explain": "`fetchone()`으로 강좌 한 줄을 받고 `row[\"fee\"]`로 수강료를 꺼내요. 5번 강좌면 60000이에요. 번호는 41의 `MAX + 1` 서브쿼리가 정해요.",
+          "answer": 2,
+          "notes": [
+            "숫자를 바로 적어도 문장은 실행돼요.",
+            "두 문장은 서로 없어도 실행돼요.",
+            ""
+          ],
+          "explain": "표에 있는 값을 코드에 옮겨 적으면 수강료가 바뀔 때 신청 금액이 틀려요. 필요한 순간에 표에서 꺼내요.",
           "page": 18
         }
       ]
@@ -183,41 +236,53 @@
       "questions": [
         {
           "id": "e1",
-          "q": "`row = conn.execute(...).fetchone`처럼 괄호를 빼고 print했어요. 무엇이 찍히나요?",
+          "q": "오류는 안 났는데 `<bound method Cursor.fetchall of …>`이 찍혔어요. 무엇을 고치나요?",
           "choices": [
-            "`None`",
-            "첫 줄 튜플",
-            "`TypeError`",
-            "`<bound method Cursor.fetchone of ...>`"
+            "`fetchall`을 `fetchone`으로 바꿔요",
+            "`fetchall` 뒤에 `()`를 붙여요",
+            "`print`를 `return`으로 바꿔요"
           ],
-          "answer": 3,
-          "explain": "괄호가 없으면 메서드를 실행하지 않고 메서드 자체가 담겨요. 오류 없이 이상한 글자가 찍히니 bound method가 보이면 괄호부터 봐요.",
+          "answer": 1,
+          "notes": [
+            "둘 다 괄호가 없으면 똑같이 메서드가 찍혀요.",
+            "",
+            "`return`은 함수 안에서만 써요. 찍은 값이 메서드인 것도 그대로예요."
+          ],
+          "explain": "괄호가 있어야 메서드를 실행해요. `bound method`가 보이면 괄호부터 봐요.",
           "page": 26
         },
         {
           "id": "e2",
-          "q": "`psycopg.errors.IndeterminateDatatype: could not determine data type of parameter $1`이 났어요. 무엇을 고치나요?",
+          "q": "`WHERE name LIKE '%s'`에 `(\"김%\",)`를 넘겼더니 `could not determine data type of parameter $1`이 났어요. 무엇을 고치나요?",
           "choices": [
-            "`(MONTH)`를 `(MONTH,)`로",
-            "SQL의 `'%s'`에서 따옴표를 빼고 `%s`로",
-            "`port=5433`을 `port=5432`로",
-            "`uv add \"psycopg[binary]\"`를 쳐요"
+            "`'%s'`의 따옴표를 빼요",
+            "`(\"김%\",)`의 쉼표를 빼요",
+            "`LIKE`를 `=`로 바꿔요"
           ],
-          "answer": 1,
-          "explain": "따옴표는 psycopg가 붙여요. `%s`를 따옴표 안에 넣으면 자리가 아니라 글자로 읽혀서 이 오류가 나요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "쉼표를 빼면 튜플이 아니라 글자가 돼서 `TypeError`가 나요.",
+            "따옴표가 남아 있으면 `=`로 바꿔도 같은 오류가 나요."
+          ],
+          "explain": "값은 SQL과 따로 가니까 따옴표가 필요 없어요. 따옴표 안의 `%s`는 값 자리가 아니라 글자로 읽혀요.",
           "page": 27
         },
         {
           "id": "e3",
-          "q": "`connection to server at \"127.0.0.1\", port 5433 failed: Connection refused`가 났어요. 컨테이너는 `-p 5432:5432`로 켰어요. 무엇이 틀렸나요?",
+          "q": "`port 5432 failed: FATAL:  password authentication failed for user \"postgres\"`가 났어요. 이 메시지로 알 수 있는 것은 무엇인가요?",
           "choices": [
-            "비밀번호",
-            "데이터베이스 이름",
-            "DSN의 포트 번호",
-            "psycopg 설치"
+            "컨테이너가 꺼져 있어요",
+            "DSN에 적은 포트 번호가 틀렸어요",
+            "서버는 찾았고 비밀번호가 달라요"
           ],
           "answer": 2,
-          "explain": "5433에는 서버가 없어서 접속을 거절해요. `port=5432`로 고치고 `docker ps`로 켜졌는지도 봐요. 비밀번호가 틀리면 `password authentication failed`가 나요.",
+          "notes": [
+            "꺼져 있으면 비밀번호를 물어보지도 못하고 `Connection refused`가 나와요.",
+            "받는 서버가 없는 포트라면 `Connection refused`가 나와요.",
+            ""
+          ],
+          "explain": "비밀번호를 거절한 것은 서버예요. 컨테이너와 포트는 맞으니 `password=`를 `POSTGRES_PASSWORD`에 적은 값과 맞춰요.",
           "page": 25
         }
       ]
@@ -227,29 +292,38 @@
       "questions": [
         {
           "id": "x1",
-          "q": "신청 전에 없는 강좌를 막는 코드예요. `row = conn.execute(FEE_SQL, (course_id,)).fetchone()` 다음 줄로 맞는 것은 무엇인가요?",
+          "q": "이미 신청했는지는 이 SQL로 확인해요. 11월에 취소한 강좌를 같은 회원이 11월에 다시 신청하면 어떻게 되나요?",
+          "code": "SELECT enrollment_id FROM enrollments\nWHERE member_id = %s AND course_id = %s AND enroll_month = %s",
           "choices": [
-            "`if not row:` 뒤에 안내를 찍고 `return`",
-            "`if row == []:` 뒤에 `return`",
-            "`fee = row[\"fee\"]`를 바로 써요",
-            "`for r in row:`"
+            "새 신청이 들어가요",
+            "이미 신청했다고 막혀요",
+            "취소한 줄이 신청으로 바뀌어요"
           ],
-          "answer": 0,
-          "explain": "강좌가 없으면 `fetchone()`이 `None`이라 `if not row`가 참이에요. 그냥 `row[\"fee\"]`를 쓰면 `'NoneType' object is not subscriptable`이 나요.",
+          "answer": 1,
+          "notes": [
+            "취소한 줄도 표에 남아 있어요. 이 SQL은 그 줄도 찾아요.",
+            "",
+            "`SELECT`는 값을 바꾸지 않아요."
+          ],
+          "explain": "`status`를 보지 않아서 취소한 줄도 신청으로 세요. 다시 신청하게 하려면 `AND status <> '취소'`를 더해요.",
           "page": 30
         },
         {
           "id": "x2",
-          "q": "11월 남은 자리를 셀 때 신청이 0건인 강좌도 목록에 남기려면 courses와 enrollments를 어떻게 붙이나요?",
+          "q": "40번 회원은 11월 신청이 한 건도 없어요. `receipt(conn, 40)`을 부르면 어떻게 되나요?",
           "choices": [
-            "`FROM enrollments e JOIN courses c`",
-            "`FROM courses c LEFT JOIN enrollments e ON ...`",
-            "`FROM courses c UNION enrollments e`",
-            "`FROM courses c WHERE EXISTS (...)`"
+            "`rows[0]`을 꺼내다가 오류가 나요",
+            "합계가 0원인 영수증이 한 장 찍혀요",
+            "아무것도 찍히지 않고 끝나요"
           ],
-          "answer": 1,
-          "explain": "강좌 표를 왼쪽에 두고 `LEFT JOIN`하면 짝이 없는 강좌도 남고 `COUNT(e.enrollment_id)`는 0이에요(39, 40). 남은 자리는 파이썬에서 `capacity - taken`으로 뺐어요.",
-          "page": 29
+          "answer": 0,
+          "notes": [
+            "",
+            "합계를 구하기 전에 제목을 찍는 `rows[0]`에서 먼저 멈춰요.",
+            "빈 리스트에서 첫 칸을 꺼내면 조용히 넘어가지 않아요."
+          ],
+          "explain": "`fetchall()`이 빈 리스트를 돌려줘서 `IndexError: list index out of range`가 나요. `if not rows:`로 먼저 막아요.",
+          "page": 31
         }
       ]
     }

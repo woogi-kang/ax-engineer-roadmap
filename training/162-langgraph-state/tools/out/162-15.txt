@@ -1,0 +1,2 @@
+KeyError: 'label'
+During task with name 'classify' and id 'ea90f0d3-20a2-da33-7067-5db4651a2595'

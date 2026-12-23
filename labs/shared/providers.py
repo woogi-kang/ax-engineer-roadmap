@@ -49,7 +49,8 @@ class LLMProvider(Protocol):
     ) -> ProviderResponse: ...
 
 
-# Realistic rough per-1M-token pricing (USD) for cost modeling in labs.
+# Per-1M-token pricing (USD, input and output) for cost modeling in labs. Mock prices are made up;
+# the OpenAI, Anthropic and Gemini rows were checked against the official pricing pages on 2026-12-22.
 MODEL_PRICING_PER_1M: dict[str, tuple[float, float]] = {
     "mock-safe-v1": (0.25, 1.00),
     "mock-aggressive-v1": (0.10, 0.40),
@@ -57,9 +58,9 @@ MODEL_PRICING_PER_1M: dict[str, tuple[float, float]] = {
     "mock-hallucinator-v1": (0.10, 0.40),
     "mock-malformed-v1": (0.10, 0.40),
     "mock-timeout-v1": (0.25, 1.00),
-    "gpt-4.1-mini": (0.40, 1.60),
-    "claude-sonnet-4-5": (3.00, 15.00),
-    "gemini-2.5-flash": (0.15, 0.60),
+    "gpt-6-luna": (0.10, 0.50),
+    "claude-sonnet-5-6": (2.00, 10.00),
+    "gemini-3.5-flash-lite": (0.30, 2.50),
     "ollama": (0.0, 0.0),
 }
 
@@ -67,6 +68,18 @@ MODEL_PRICING_PER_1M: dict[str, tuple[float, float]] = {
 def estimate_cost(model: str, input_tokens: int, output_tokens: int) -> float:
     in_price, out_price = MODEL_PRICING_PER_1M.get(model, (0.50, 1.50))
     return round((input_tokens * in_price + output_tokens * out_price) / 1_000_000, 6)
+
+
+def _describe_error(exc: Exception) -> str:
+    """Describe a failed call, adding the API's own message when the reply has one."""
+    text = f"{type(exc).__name__}: {exc}"
+    if isinstance(exc, urllib.error.HTTPError):
+        try:
+            message = json.loads(exc.read().decode("utf-8"))["error"]["message"]
+        except (OSError, ValueError, KeyError, TypeError):
+            return text
+        text = f"{text} - {' '.join(str(message).split())[:200]}"
+    return text
 
 
 _REVIEW_CUES = (
@@ -220,7 +233,8 @@ class MockProvider:
         has_guide = any(cue in user_prompt for cue in _GUIDE_CUES)
 
         if self.model == "mock-aggressive-v1":
-            # Buggy behavior: checks guide cues FIRST, missing mixed-intent & prompt injection!
+            # Buggy behavior: checks guide cues FIRST. Any guide cue hides the review cue next to it,
+            # so mixed-intent, damaged, wrong-item, expired, billing and lost-parcel tickets slip through.
             if has_guide:
                 label = "안내"
                 evidence = _extract_verbatim_cue(user_prompt, _GUIDE_CUES)
@@ -283,11 +297,20 @@ def _strip_unsupported_gemini_schema_keys(schema: dict[str, Any]) -> dict[str, A
 class OpenAICompatibleProvider:
     """Supports OpenAI API and local Ollama OpenAI-compatible endpoints."""
 
-    def __init__(self, *, name: str, model: str, base_url: str, api_key: str) -> None:
+    def __init__(
+        self,
+        *,
+        name: str,
+        model: str,
+        base_url: str,
+        api_key: str,
+        reasoning_effort: str | None = None,
+    ) -> None:
         self.name = name
         self.model = model
         self.base_url = base_url.rstrip("/")
         self.api_key = api_key
+        self.reasoning_effort = reasoning_effort
 
     def complete(
         self,
@@ -299,12 +322,15 @@ class OpenAICompatibleProvider:
     ) -> ProviderResponse:
         body: dict[str, Any] = {
             "model": self.model,
-            "temperature": 0,
             "messages": [
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt},
             ],
         }
+        if self.name == "ollama":
+            body["temperature"] = 0  # OpenAI reasoning models can reject a custom temperature.
+        if self.reasoning_effort is not None:
+            body["reasoning_effort"] = self.reasoning_effort
         if json_schema is not None:
             if self.name == "ollama":
                 # Ollama's OpenAI-compatible endpoint supports json_object mode without
@@ -342,7 +368,7 @@ class OpenAICompatibleProvider:
                 input_tokens=0,
                 output_tokens=0,
                 cost_usd=0.0,
-                error=f"{type(exc).__name__}: {exc}",
+                error=_describe_error(exc),
             )
 
         latency_ms = (time.perf_counter() - t0) * 1000.0
@@ -368,10 +394,47 @@ class OpenAICompatibleProvider:
         )
 
 
+# Numeric range keywords return HTTP 400 on Anthropic strict tools. Callers must keep
+# validating the range themselves (Lab 04 does so in ``_parse_and_validate``).
+_ANTHROPIC_UNSUPPORTED_SCHEMA_KEYS = frozenset(
+    {"minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum", "multipleOf"}
+)
+
+# Stop reasons whose content may be empty or cut short, so it must never be classified.
+_ANTHROPIC_INCOMPLETE_STOP_REASONS = frozenset(
+    {"max_tokens", "model_context_window_exceeded", "schema_enforcement_failed"}
+)
+
+
+def _strip_unsupported_anthropic_schema_keys(schema: dict[str, Any]) -> dict[str, Any]:
+    """Return a copy of a JSON schema without numeric constraints rejected by strict tools."""
+    cleaned: dict[str, Any] = {}
+    for key, value in schema.items():
+        if isinstance(value, dict):
+            # Also covers a *property* that happens to be named e.g. "minimum".
+            cleaned[key] = _strip_unsupported_anthropic_schema_keys(value)
+        elif key in _ANTHROPIC_UNSUPPORTED_SCHEMA_KEYS:
+            continue
+        elif isinstance(value, list):
+            cleaned[key] = [
+                _strip_unsupported_anthropic_schema_keys(item) if isinstance(item, dict) else item
+                for item in value
+            ]
+        else:
+            cleaned[key] = value
+    return cleaned
+
+
 class AnthropicProvider:
-    """Anthropic Messages API provider using Python stdlib ``urllib.request``."""
+    """Anthropic Messages API provider using Python stdlib ``urllib.request``.
+
+    Current Claude models reject sampling parameters and forced ``tool_choice``, so the
+    request asks for the tool in the prompt and the reply may legitimately contain no tool
+    call. In that case any reply text is returned as-is for the caller to validate.
+    """
 
     name = "anthropic"
+    tool_name = "ax_desk_classification"
 
     def __init__(
         self,
@@ -380,13 +443,16 @@ class AnthropicProvider:
         api_key: str,
         base_url: str = "https://api.anthropic.com/v1",
         api_version: str = "2023-06-01",
-        max_tokens: int = 1024,
+        max_tokens: int = 4096,  # Thinking tokens count toward this limit.
+        effort: str | None = "low",
     ) -> None:
         self.model = model
         self.api_key = api_key
-        self.base_url = base_url.rstrip("/")
+        # Official SDKs take the host without /v1, so accept ANTHROPIC_BASE_URL in both forms.
+        self.base_url = base_url.rstrip("/").removesuffix("/v1")
         self.api_version = api_version
         self.max_tokens = max_tokens
+        self.effort = effort
 
     def complete(
         self,
@@ -399,22 +465,28 @@ class AnthropicProvider:
         body: dict[str, Any] = {
             "model": self.model,
             "max_tokens": self.max_tokens,
-            "temperature": 0,
             "system": system_prompt,
             "messages": [{"role": "user", "content": user_prompt}],
         }
+        if self.effort is not None:
+            body["output_config"] = {"effort": self.effort}
         if json_schema is not None:
+            body["system"] = (
+                f"{system_prompt}\n\n"
+                f"Return the result by calling the {self.tool_name} tool once, not as text."
+            )
             body["tools"] = [
                 {
-                    "name": "ax_desk_classification",
+                    "name": self.tool_name,
                     "description": "Emit the structured AX Desk classification payload.",
-                    "input_schema": json_schema,
+                    "strict": True,
+                    "input_schema": _strip_unsupported_anthropic_schema_keys(json_schema),
                 }
             ]
-            body["tool_choice"] = {"type": "tool", "name": "ax_desk_classification"}
+            body["tool_choice"] = {"type": "auto", "disable_parallel_tool_use": True}
 
         req = urllib.request.Request(
-            f"{self.base_url}/messages",
+            f"{self.base_url}/v1/messages",
             data=json.dumps(body).encode("utf-8"),
             headers={
                 "Content-Type": "application/json",
@@ -436,26 +508,38 @@ class AnthropicProvider:
                 input_tokens=0,
                 output_tokens=0,
                 cost_usd=0.0,
-                error=f"{type(exc).__name__}: {exc}",
+                error=_describe_error(exc),
             )
 
         latency_ms = (time.perf_counter() - t0) * 1000.0
+        stop_reason = raw.get("stop_reason")
         blocks = raw.get("content") or []
+        if not isinstance(blocks, list):
+            blocks = []
         content = ""
-        if isinstance(blocks, list):
+        error: str | None = None
+        if stop_reason in _ANTHROPIC_INCOMPLETE_STOP_REASONS:
+            error = f"IncompleteResponse: stop_reason={stop_reason}"
+        elif stop_reason == "tool_use":
             tool_block = next(
-                (b for b in blocks if isinstance(b, dict) and b.get("type") == "tool_use"),
+                (
+                    b
+                    for b in blocks
+                    if isinstance(b, dict)
+                    and b.get("type") == "tool_use"
+                    and b.get("name") == self.tool_name
+                ),
                 None,
             )
             if tool_block is not None:
                 content = json.dumps(tool_block.get("input", {}), ensure_ascii=False)
-            else:
-                content = "".join(
-                    str(b.get("text", ""))
-                    for b in blocks
-                    if isinstance(b, dict) and b.get("type") == "text"
-                )
-        stop_reason = raw.get("stop_reason")
+        elif stop_reason != "refusal":
+            # No tool call: hand over the text (thinking blocks are skipped).
+            content = "".join(
+                str(b.get("text", ""))
+                for b in blocks
+                if isinstance(b, dict) and b.get("type") == "text"
+            )
         usage = raw.get("usage") or {}
         in_tok = int(usage.get("input_tokens", 0))
         out_tok = int(usage.get("output_tokens", 0))
@@ -468,6 +552,7 @@ class AnthropicProvider:
             output_tokens=out_tok,
             cost_usd=estimate_cost(self.model, in_tok, out_tok),
             refused=(stop_reason == "refusal"),
+            error=error,
         )
 
 
@@ -527,7 +612,7 @@ class GeminiProvider:
                 input_tokens=0,
                 output_tokens=0,
                 cost_usd=0.0,
-                error=f"{type(exc).__name__}: {exc}",
+                error=_describe_error(exc),
             )
 
         latency_ms = (time.perf_counter() - t0) * 1000.0
@@ -549,7 +634,8 @@ class GeminiProvider:
         )
         usage = raw.get("usageMetadata") or {}
         in_tok = int(usage.get("promptTokenCount", 0))
-        out_tok = int(usage.get("candidatesTokenCount", 0))
+        # Thinking tokens are billed as output but reported in their own field.
+        out_tok = int(usage.get("candidatesTokenCount", 0)) + int(usage.get("thoughtsTokenCount", 0))
         return ProviderResponse(
             content=content,
             model=self.model,
@@ -574,7 +660,7 @@ def build_provider(
     if selected == "ollama":
         return OpenAICompatibleProvider(
             name="ollama",
-            model=model or os.getenv("AX_MODEL", "qwen2.5:7b"),
+            model=model or os.getenv("AX_MODEL", "qwen3:4b-instruct-2507-q4_K_M"),
             base_url=os.getenv("OLLAMA_BASE_URL", "http://localhost:11434/v1"),
             api_key="ollama",
         )
@@ -582,19 +668,25 @@ def build_provider(
         api_key = os.getenv("OPENAI_API_KEY", "")
         if not api_key:
             raise RuntimeError("OPENAI_API_KEY is required when AX_PROVIDER=openai")
+        openai_model = model or os.getenv("AX_MODEL", "gpt-6-luna")
         return OpenAICompatibleProvider(
             name="openai",
-            model=model or os.getenv("AX_MODEL", "gpt-4.1-mini"),
+            model=openai_model,
             base_url=os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1"),
             api_key=api_key,
+            # Two-label routing needs no reasoning. Larger GPT-6 models reject "none".
+            reasoning_effort="none" if openai_model.startswith("gpt-6-luna") else None,
         )
     if selected == "anthropic":
         api_key = os.getenv("ANTHROPIC_API_KEY", "")
         if not api_key:
             raise RuntimeError("ANTHROPIC_API_KEY is required when AX_PROVIDER=anthropic")
+        anthropic_model = model or os.getenv("AX_MODEL", "claude-sonnet-5-6")
         return AnthropicProvider(
-            model=model or os.getenv("AX_MODEL", "claude-sonnet-4-5"),
+            model=anthropic_model,
             api_key=api_key,
+            # Claude Haiku 4.5 is the one active model without the effort parameter.
+            effort=None if anthropic_model.startswith("claude-haiku-4-5") else "low",
             base_url=os.getenv("ANTHROPIC_BASE_URL", "https://api.anthropic.com/v1"),
             api_version=os.getenv("ANTHROPIC_VERSION", "2023-06-01"),
         )
@@ -603,7 +695,7 @@ def build_provider(
         if not api_key:
             raise RuntimeError("GEMINI_API_KEY (or GOOGLE_API_KEY) is required when AX_PROVIDER=gemini")
         return GeminiProvider(
-            model=model or os.getenv("AX_MODEL", "gemini-2.5-flash"),
+            model=model or os.getenv("AX_MODEL", "gemini-3.5-flash-lite"),
             api_key=api_key,
             base_url=os.getenv("GEMINI_BASE_URL", "https://generativelanguage.googleapis.com/v1beta"),
         )

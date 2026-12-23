@@ -12,8 +12,8 @@
     {
      "cmd": "gh --version",
      "out": [
-      "gh version 2.89.0 (2026-03-26)",
-      "https://github.com/cli/cli/releases/tag/v2.89.0"
+      "gh version 2.107.0 (2026-12-10)",
+      "https://github.com/cli/cli/releases/tag/v2.107.0"
      ]
     },
     {
@@ -34,9 +34,10 @@
      "cmd": "gh auth login",
      "out": [
       "? Where do you use GitHub? GitHub.com",
+      "! Did you know that expiring tokens can be requested with --expiring? Read more at https://gh.io/gh-expiring-tokens",
+      "? How would you like to authenticate GitHub CLI? Login with a web browser",
       "? What is your preferred protocol for Git operations on this host? HTTPS",
       "? Authenticate Git with your GitHub credentials? Yes",
-      "? How would you like to authenticate GitHub CLI? Login with a web browser",
       "",
       "! First copy your one-time code: 8F2A-71C4",
       "Press Enter to open https://github.com/login/device in your browser...",

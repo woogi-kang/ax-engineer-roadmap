@@ -1,0 +1,9 @@
+== 대기 중인 환불
+대기 refund-1: 케이크 1조각 6,500원 ('ask_owner',)
+대기 refund-2: 라떼 2잔 9,000원 ('ask_owner',)
+대기 refund-3: 스콘 1개 3,500원 ('ask_owner',)
+== refund-2 승인
+  환불 처리: 라떼 2잔 9,000원
+== 남은 환불
+대기 refund-1: 케이크 1조각 6,500원 ('ask_owner',)
+대기 refund-3: 스콘 1개 3,500원 ('ask_owner',)

@@ -1,0 +1,2 @@
+NAMES     IMAGE                    PORTS
+vdb       pgvector/pgvector:pg18   0.0.0.0:5432->5432/tcp

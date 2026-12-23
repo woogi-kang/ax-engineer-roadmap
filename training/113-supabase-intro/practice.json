@@ -1,0 +1,158 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "113-supabase-intro 덱의 터미널 화면(챕터 도구로 실제 실행한 출력)",
+ "cells": [
+  {
+   "id": "why-1",
+   "page": 3,
+   "title": "주문이 내 노트북의 파일 하나에 쌓여요",
+   "part": "1 · 왜 필요한가",
+   "steps": [
+    {
+     "cmd": "git status",
+     "out": [
+      "On branch main",
+      "Changes not staged for commit:",
+      "  (use \"git add <file>...\" to update what will be committed)",
+      "  (use \"git restore <file>...\" to discard changes in working directory)",
+      "        modified:   data/orders.json",
+      "",
+      "no changes added to commit (use \"git add\" and/or \"git commit -a\")"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "why2-1",
+   "page": 4,
+   "title": "관리 화면은 누구나 열고, 새 메뉴 사진은 모두 같아요",
+   "part": "1 · 왜 필요한가",
+   "steps": [
+    {
+     "cmd": "grep -n \"new.jpg\" data/menus.ts",
+     "out": [
+      "31:  const menu = { id, name, price, soldOut: false, image: \"/images/new.jpg\" };"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p3auth-1",
+   "page": 10,
+   "title": "Authentication: 가입한 사람이 Users에 쌓여요",
+   "part": "3 · 하나씩 보기",
+   "steps": [
+    {
+     "cmd": "curl -s \"$URL/auth/v1/health\" -H \"apikey: $KEY\"",
+     "out": [
+      "{\"version\":\"v2.199.0\",\"name\":\"GoTrue\",\"description\":\"GoTrue is a user registration and authentication API\"}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p3api-1",
+   "page": 12,
+   "title": "Data API: 표마다 주소가 생겨요",
+   "part": "3 · 하나씩 보기",
+   "steps": [
+    {
+     "cmd": "curl -s \"$URL/rest/v1/menus\" -H \"apikey: $KEY\"",
+     "out": [
+      "{\"code\":\"PGRST205\",\"details\":null,\"hint\":null,\"message\":\"Could not find the table 'public.menus' in the schema cache\"}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p3api-2",
+   "page": 12,
+   "title": "Data API: 표마다 주소가 생겨요",
+   "part": "3 · 하나씩 보기",
+   "steps": [
+    {
+     "cmd": "curl -s \"$URL/rest/v1/menus?select=id,name,price\" -H \"apikey: $KEY\"",
+     "out": [
+      "[]"
+     ],
+     "note": "표 권한이 있는 프로젝트에서 받은 출력이에요. 권한이 없으면 42501 permission denied for table menus가 와요."
+    }
+   ]
+  },
+  {
+   "id": "cmp1-1",
+   "page": 17,
+   "title": "Next.js 19강의 JSON 파일과 Supabase 표",
+   "part": "4 · 비교",
+   "steps": [
+    {
+     "cmd": "cat data/orders.json",
+     "out": [
+      "[",
+      "  {",
+      "    \"id\": 1,",
+      "    \"customer\": \"하늘\",",
+      "    \"items\": [",
+      "      {",
+      "        \"menuId\": 1,",
+      "        \"name\": \"아메리카노\",",
+      "        \"price\": 4500,",
+      "        \"qty\": 2",
+      "      }",
+      "    ],",
+      "    \"total\": 9000,",
+      "    \"status\": \"준비 중\",",
+      "    \"createdAt\": \"2026-12-15T05:28:32.655Z\"",
+      "  }",
+      "]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cmp3-2",
+   "page": 19,
+   "title": "같은 menus 표에 두 키로 물어보면",
+   "part": "4 · 비교",
+   "steps": [
+    {
+     "cmd": "curl -s \"$URL/rest/v1/menus?select=id,name,price\" -H \"apikey: $SECRET\"",
+     "out": [
+      "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500},",
+      " {\"id\":2,\"name\":\"라떼\",\"price\":5000},",
+      " {\"id\":3,\"name\":\"모카\",\"price\":5500},",
+      " {\"id\":4,\"name\":\"녹차\",\"price\":4800}]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "er2-1",
+   "page": 22,
+   "title": "비밀번호 자리를 그대로 두거나 특수문자를 그냥 넣으면",
+   "part": "5 · 오류와 함정",
+   "steps": [
+    {
+     "cmd": "psql \"postgresql://postgres:[YOUR-DATABASE-PASSWORD]@127.0.0.1:55322/postgres\" -c \"select 1\"",
+     "out": [
+      "psql: error: connection to server at \"127.0.0.1\", port 55322 failed: FATAL:  password authentication failed for user \"postgres\""
+     ]
+    },
+    {
+     "cmd": "psql \"postgresql://postgres:ab@cd@127.0.0.1:55322/postgres\" -c \"select 1\"",
+     "out": [
+      "psql: error: could not translate host name \"cd@127.0.0.1\" to address: Name or service not known"
+     ],
+     "note": "리눅스에서 받은 문장이에요. 맥에서는 뒷부분이 nodename nor servname provided, or not known으로 나와요."
+    },
+    {
+     "cmd": "psql \"postgresql://postgres:ab%40cd@127.0.0.1:55322/postgres\" -c \"select 1\"",
+     "out": [
+      "psql: error: connection to server at \"127.0.0.1\", port 55322 failed: FATAL:  password authentication failed for user \"postgres\""
+     ]
+    }
+   ]
+  }
+ ]
+}

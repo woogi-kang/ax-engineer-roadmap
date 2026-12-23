@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": ["Bash(uv run main.py)", "mcp__cafe__get_price"],
+    "deny": ["Bash(git push *)", "Read(.env)"]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [{ "type": "command", "onFailure": "block",
+                    "command": "uv run \"$CLAUDE_PROJECT_DIR/.claude/hooks/block_rm.py\"" }]
+      }
+    ]
+  },
+  "enableAllProjectMcpServers": true
+}

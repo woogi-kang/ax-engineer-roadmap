@@ -424,7 +424,7 @@ def under(ed, gap=32):
 
 
 # ---------- Python panel (teal accent, real python3 output) ----------
-def pypanel(left, top, w, code, out, fs=26, title="파이썬 (19, 20)", tid=None, attrs="", outc=None, h=None):
+def pypanel(left, top, w, code, out, fs=26, title="파이썬 프로그래밍 8강, 9강", tid=None, attrs="", outc=None, h=None):
     """A light panel: the Python code on a dark strip and its real output below."""
     lh = fs * 1.5
     ed = Ed(left, top + 48, w, code, fname="main.py", fs=fs, py=True, folder="practice")
@@ -445,8 +445,8 @@ def pypanel(left, top, w, code, out, fs=26, title="파이썬 (19, 20)", tid=None
 # =====================================================================================
 # cover
 o = [sec("cover", bg="#1D2330").replace(f"color:{INK}", "color:#F6F5F1").replace("padding:96px;display:flex;flex-direction:column", "padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px"),
-     p("font-size:28px;font-weight:700;color:#F2C94C;letter-spacing:2px", "풀스택 AI/AX 엔지니어 · 69"),
-     f'<h1 id="cov-h1" data-build-in="slam order 1" style="font-size:84px;font-weight:900;line-height:1.14;color:#F6F5F1">JS 함수로<br>한 번 쓰고 여러 번 부르기</h1>',
+     p("font-size:28px;font-weight:700;color:#F2C94C;letter-spacing:2px", "풀스택 AI/AX 엔지니어 · 자바스크립트 4강"),
+     f'<h1 id="cov-h1" data-build-in="slam order 1" style="font-size:84px;font-weight:900;line-height:1.14;color:#F6F5F1">함수</h1>',
      p("font-size:38px;line-height:1.45;color:#BFC6D4", "function, 화살표 함수, return, 호이스팅<br>함수를 값처럼 넘기는 법까지 봐요")]
 CV = ["const total = (price, qty) =>", "  price * qty;", "", "total(4500, 2);"]
 cv = Ed(1150, 300, 660, CV, fs=30, tid="cov-ed")
@@ -454,11 +454,11 @@ o.append(cv.html())
 o.append(chip(1150, 640, "9000", "#1D2330", "#F2C94C", fs=40, attrs=rise(2), tid="cov-out"))
 o.append(p(f"position:absolute;left:1330px;top:654px;font-family:{SANS};font-size:28px;font-weight:700;color:#BFC6D4", "← 돌려받은 값", rise(2)))
 o.append(shine(3, "cov-out"))
-W("cover", o, "함수는 한 번 써 두고 이름으로 여러 번 부르는 코드 묶음이에요. 파이썬 19, 20에서 def로 함수를 만들었어요. 오늘은 같은 일을 자바스크립트로 해요. 쓰는 모양이 세 가지라서 하나씩 비교해요. 끝에서는 함수를 다른 함수에 값처럼 넘기는 법을 봐요. 70의 배열 메서드와 뒤에서 배울 버튼 클릭이 모두 이 방법을 써요.")
+W("cover", o, "함수는 한 번 써 두고 이름으로 여러 번 부르는 코드 묶음이에요. 파이썬 프로그래밍 8강과 9강에서 def로 함수를 만들었어요. 오늘은 같은 일을 자바스크립트로 해요. 쓰는 모양이 세 가지라서 하나씩 비교해요. 끝에서는 함수를 다른 함수에 값처럼 넘기는 법을 봐요. 5강의 배열 메서드와 뒤에서 배울 버튼 클릭이 모두 이 방법을 써요.")
 
 # =====================================================================================
 # setup
-o = [sec("setup")] + head("준비", "66에서 만든 js-basics 폴더의 main.js에 써요")
+o = [sec("setup")] + head("준비", "1강에서 만든 js-basics 폴더의 main.js에 써요")
 TREE = [("js-basics/", BL, 0), ("main.js", OR, 1)]
 o.append(rect(96, 220, 700, 250, CARD, border=(2, LINE), r=18))
 for k, (nm, c, ind) in enumerate(TREE):
@@ -478,7 +478,7 @@ con = Con(880, ed.top + ed.h + 24, 944, None, CON["min"], fs=26, tid="con-setup"
 o.append(con.html([5, 5, 5, 5]))
 o.append(box(4, con.left + 8, con.top + CN_TABH + 10, tw("$ node main.js", 26) + 32, con.cmdh, color="#F2C94C", width=4))
 o.append(caption("저장한 뒤 터미널에서 node main.js를 쳐요. 위 화살표 키를 누르면 지난 명령이 다시 나와요."))
-W("setup", o, "66에서 만든 js-basics 폴더를 그대로 써요. 폴더 안에는 main.js 하나만 있어요. 오늘은 main.js 내용을 지우고 장마다 새 코드를 써요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 아래쪽에 터미널을 열어요. 단축키는 Windows Ctrl+백틱, Mac control+백틱이에요. 저장하고 터미널에서 node main.js를 치면 결과가 바로 아래에 찍혀요. 코드를 고치면 저장하고 다시 쳐야 해요. 저장하면 Prettier가 모양을 맞춰요." + REAL)
+W("setup", o, "1강에서 만든 js-basics 폴더를 그대로 써요. 폴더 안에는 main.js 하나만 있어요. 오늘은 main.js 내용을 지우고 장마다 새 코드를 써요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 아래쪽에 터미널을 열어요. 단축키는 Windows Ctrl+백틱, Mac control+백틱이에요. 저장하고 터미널에서 node main.js를 치면 결과가 바로 아래에 찍혀요. 코드를 고치면 저장하고 다시 쳐야 해요. 저장하면 Prettier가 모양을 맞춰요." + REAL)
 
 # =====================================================================================
 # why
@@ -523,7 +523,7 @@ o.append(label(140, 822, "한 번 만들기", BL, size=32))
 o.append(label(370, 826, "function total(price, qty) { ... }", INK, size=30, mono=True))
 o.append(label(1060, 822, "여러 번 부르기", OR, size=32, attrs=rise(5)))
 o.append(label(1320, 826, "total(5000, 3)", INK, size=30, mono=True, attrs=rise(5)))
-W("big", o, "함수를 주문 받는 기계로 생각해요. 위쪽 구멍에 재료를 넣으면 기계가 정해 둔 방법대로 만들어서 결과를 돌려줘요. 4500과 2를 넣으면 price와 qty 칸에 들어가고, 곱한 9000이 나와요. 기계는 한 번만 만들고, 재료만 바꿔서 몇 번이고 불러요. 넣는 재료를 인자, 받는 칸을 매개변수, 돌려주는 값을 return이라고 불러요. 파이썬 19에서 본 그림과 같아요.")
+W("big", o, "함수를 주문 받는 기계로 생각해요. 위쪽 구멍에 재료를 넣으면 기계가 정해 둔 방법대로 만들어서 결과를 돌려줘요. 4500과 2를 넣으면 price와 qty 칸에 들어가고, 곱한 9000이 나와요. 기계는 한 번만 만들고, 재료만 바꿔서 몇 번이고 불러요. 넣는 재료를 인자, 받는 칸을 매개변수, 돌려주는 값을 return이라고 불러요. 파이썬 프로그래밍 8강에서 본 그림과 같아요.")
 
 # =====================================================================================
 # smallest
@@ -598,7 +598,7 @@ o.append(f'<svg data-build-in="draw order 4" viewBox="0 0 1920 1080" style="posi
          f'<path d="M{BX + 30},{ed.cy(3)} C{BX + 100},{ed.cy(3)} {BX + 100},{ed.cy(7)} {BX + 30},{ed.cy(7)}"/></g></svg>')
 ly = ed.top + ed.h + 36
 o.append(label(96, ly, "주황 화살표: 7번 줄에서 불러서 함수 안 4번 줄로 들어가요", OR, size=26, attrs=fade(3)))
-o.append(label(96, ly + 50, "초록 점선: 함수가 끝나면 부른 자리 다음인 8번 줄로 돌아와요", GR, size=26, attrs=fade(4)))
+o.append(label(96, ly + 50, "초록 선: 함수가 끝나면 부른 자리 다음인 8번 줄로 돌아와요", GR, size=26, attrs=fade(4)))
 o.append(rect(1210, 640, 614, 260, CARD, border=(2, LINE), r=18, attrs=rise(5)))
 o.append(label(1250, 670, "실행 순서", INK, size=30, attrs=rise(5)))
 o.append(label(1250, 730, "1번 줄, 7번 줄, 4번 줄, 8번 줄", OR, size=30, attrs=rise(5)))
@@ -635,8 +635,8 @@ o.append(label(1290, 550, "이름 정리", INK, size=30, attrs=rise(4)))
 o.append(label(1290, 610, '<span style="color:#2459C9">매개변수</span>: 정의할 때 괄호 안 이름', INK, size=28, w=500, attrs=rise(4), weight=500))
 o.append(label(1290, 700, '<span style="color:#B26A00">인자</span>: 부를 때 괄호 안 값', INK, size=28, w=500, attrs=rise(4), weight=500))
 o.append(label(1290, 790, "짝은 이름이 아니라 순서로 맞춰요", SUB, size=26, w=500, attrs=rise(4), weight=500))
-o.append(caption("문자열 안의 ${menu}는 66에서 배운 템플릿 문자열이에요.", order=5))
-W("params", o, "order를 부를 때 넣은 두 값이 순서대로 menu와 qty에 들어가요. 첫 번째 값 아메리카노는 menu로, 두 번째 값 2는 qty로 가요. 이름이 아니라 순서로 짝이 정해져요. 두 번째 부르기에서는 라떼와 1이 같은 칸에 새로 들어가요. 정의할 때 괄호 안 이름을 매개변수, 부를 때 넣는 값을 인자라고 불러요. 출력의 문자열은 66에서 배운 템플릿 문자열이에요." + REAL)
+o.append(caption("문자열 안의 ${menu}는 1강에서 배운 템플릿 문자열이에요.", order=5))
+W("params", o, "order를 부를 때 넣은 두 값이 순서대로 menu와 qty에 들어가요. 첫 번째 값 아메리카노는 menu로, 두 번째 값 2는 qty로 가요. 이름이 아니라 순서로 짝이 정해져요. 두 번째 부르기에서는 라떼와 1이 같은 칸에 새로 들어가요. 정의할 때 괄호 안 이름을 매개변수, 부를 때 넣는 값을 인자라고 불러요. 출력의 문자열은 1강에서 배운 템플릿 문자열이에요." + REAL)
 
 # =====================================================================================
 # count: too few / too many
@@ -650,10 +650,10 @@ cx_ = con.left + 24 + tw("라떼 ", 30)
 o.append(underline(1, cx_, cx_ + tw("undefined", 30), con.ry(0) + con.rowh[0] - 4, color="#F14C4C"))
 o.append(tag(con.left + 20, con.top + con.h + 36, '두 번째 줄: 남는 인자 "포장"은 조용히 버려요', SUB, order=2, size=26, lead=""))
 PYC = ["def order(menu, qty):", '    print(f"{menu} {qty}잔 주문")', "", 'order("라떼")']
-pyh, _, _ = pypanel(1110, 200, 714, PYC, ["TypeError: order() missing 1 required", "positional argument: 'qty'"], fs=24, title="파이썬 19는 바로 오류", outc=[RED, RED], attrs=rise(3))
+pyh, _, _ = pypanel(1110, 200, 714, PYC, ["TypeError: order() missing 1 required", "positional argument: 'qty'"], fs=24, title="파이썬 프로그래밍 8강은 바로 오류", outc=[RED, RED], attrs=rise(3))
 o.append(pyh)
 o.append(caption("자바스크립트는 개수가 틀려도 멈추지 않아요. 결과가 이상하면 인자 개수부터 세어 봐요.", order=4))
-W("count", o, "매개변수는 둘인데 인자를 하나만 넣었어요. 자바스크립트는 오류를 내지 않고 빈 칸에 undefined를 넣어요. 그래서 라떼 undefined잔이 찍혀요. 인자를 셋 넣으면 남는 포장은 조용히 버려요. 파이썬은 19에서 본 것처럼 인자가 모자라면 TypeError로 바로 멈췄어요. 자바스크립트는 멈추지 않으니 결과가 이상할 때 인자 개수를 먼저 확인해요." + REAL + PYREAL)
+W("count", o, "매개변수는 둘인데 인자를 하나만 넣었어요. 자바스크립트는 오류를 내지 않고 빈 칸에 undefined를 넣어요. 그래서 라떼 undefined잔이 찍혀요. 인자를 셋 넣으면 남는 포장은 조용히 버려요. 파이썬은 파이썬 프로그래밍 8강에서 본 것처럼 인자가 모자라면 TypeError로 바로 멈췄어요. 자바스크립트는 멈추지 않으니 결과가 이상할 때 인자 개수를 먼저 확인해요." + REAL + PYREAL)
 
 # =====================================================================================
 # default
@@ -675,10 +675,10 @@ o.append(p(f"position:absolute;left:1190px;top:300px;font-family:{MONO};font-siz
 o.append(text(3, "qtyv", "3"))
 o.append(label(1300, 330, "order(\"라떼\") 이면 1<br>order(\"라떼\", 3) 이면 3", SUB, size=26, mono=False, weight=500))
 PYC = ['def order(menu, qty=1):']
-o.append(label(1150, 560, "파이썬 20과 같아요", TEAL, size=28, attrs=rise(4)))
+o.append(label(1150, 560, "파이썬 프로그래밍 9강과 같아요", TEAL, size=28, attrs=rise(4)))
 o.append(Ed(1150, 610, 674, PYC, fname="main.py", fs=28, py=True, folder="practice", attrs=rise(4)).html())
 o.append(label(1150, 760, "기본값이 있는 칸은 뒤에 둬요.<br>JS는 = 양옆을 띄어 써요(Prettier 모양).", SUB, size=26, w=674, attrs=rise(4), weight=500))
-W("default", o, "매개변수 뒤에 등호와 값을 쓰면 기본값이 돼요. qty = 1은 인자가 없으면 1을 쓰라는 뜻이에요. 라떼만 넣으면 qty가 1이 되고, 3을 넣으면 넣은 3이 이겨요. 앞 장의 undefined가 이렇게 막혀요. 파이썬 20의 size=\"M\"과 같은 모양이에요. 기본값이 있는 매개변수는 뒤쪽에 둬요. 저장하면 Prettier가 등호 양옆을 띄어 써요." + REAL)
+W("default", o, "매개변수 뒤에 등호와 값을 쓰면 기본값이 돼요. qty = 1은 인자가 없으면 1을 쓰라는 뜻이에요. 라떼만 넣으면 qty가 1이 되고, 3을 넣으면 넣은 3이 이겨요. 앞 장의 undefined가 이렇게 막혀요. 파이썬 프로그래밍 9강의 size=\"M\"과 같은 모양이에요. 기본값이 있는 매개변수는 뒤쪽에 둬요. 저장하면 Prettier가 등호 양옆을 띄어 써요." + REAL)
 
 # =====================================================================================
 # return
@@ -700,7 +700,7 @@ o.append(p(f"position:absolute;left:1220px;top:240px;font-family:{SANS};font-siz
 o.append(p(f"position:absolute;left:1220px;top:290px;font-family:{MONO};font-size:110px;font-weight:700;color:{GR}", "24000", COUNT(3)))
 o.append(label(1220, 470, "돌려받은 값은 변수에 담아<br>더하고 비교하고 다시 넘겨요.", INK, size=30, w=600, weight=500, attrs=rise(4)))
 o.append(caption("return이 없으면 결과를 밖에서 쓸 수 없어요. 다음 장에서 비교해요.", order=4, top=970))
-W("return", o, "return은 값을 부른 자리로 돌려줘요. total(4500, 2)를 부르면 함수 안에서 계산한 9000이 그 자리로 돌아와서 a에 담겨요. 두 번째 부르기는 15000을 돌려줘서 b에 담겨요. 값이 돌아와야 a 더하기 b처럼 밖에서 계속 쓸 수 있어요. 파이썬 19의 return과 똑같아요." + REAL)
+W("return", o, "return은 값을 부른 자리로 돌려줘요. total(4500, 2)를 부르면 함수 안에서 계산한 9000이 그 자리로 돌아와서 a에 담겨요. 두 번째 부르기는 15000을 돌려줘서 b에 담겨요. 값이 돌아와야 a 더하기 b처럼 밖에서 계속 쓸 수 있어요. 파이썬 프로그래밍 8강의 return과 똑같아요." + REAL)
 
 # =====================================================================================
 # logret
@@ -720,7 +720,7 @@ o.append(label(1190, 620, "9000은 화면에만 찍히고<br>a에는 undefined�
 o.append(label(1190, 740, "totalReturn을 부른 자리", GR, size=28, attrs=rise(4)))
 o.append(label(1190, 790, "9000이 돌아와서 b에 담겨요.", INK, size=28, w=600, weight=500, attrs=rise(4)))
 o.append(caption("계산한 값을 다시 쓸 거면 return, 확인만 할 거면 console.log예요.", order=5))
-W("logret", o, "두 함수 모두 9000을 계산해요. totalLog는 console.log로 화면에 찍기만 해요. 그래서 a에는 아무것도 돌아오지 않고 undefined가 담겨요. totalReturn은 return으로 값을 돌려줘서 b에 9000이 담겨요. 터미널 첫 줄 9000은 totalLog 안에서 찍은 거예요. 파이썬 19에서 print와 return을 비교한 것과 같아요. 파이썬은 None, 자바스크립트는 undefined가 돌아와요." + REAL)
+W("logret", o, "두 함수 모두 9000을 계산해요. totalLog는 console.log로 화면에 찍기만 해요. 그래서 a에는 아무것도 돌아오지 않고 undefined가 담겨요. totalReturn은 return으로 값을 돌려줘서 b에 9000이 담겨요. 터미널 첫 줄 9000은 totalLog 안에서 찍은 거예요. 파이썬 프로그래밍 8강에서 print와 return을 비교한 것과 같아요. 파이썬은 None, 자바스크립트는 undefined가 돌아와요." + REAL)
 
 # =====================================================================================
 # stop
@@ -738,8 +738,8 @@ o.append(label(1290, 500, "return이 하는 두 가지", INK, size=30, attrs=ris
 o.append(label(1290, 570, "1. 값을 돌려줘요", GR, size=30, attrs=rise(4)))
 o.append(label(1290, 630, "2. 함수를 그 자리에서 끝내요", GR, size=30, attrs=rise(4)))
 o.append(label(1290, 720, "return이 없거나 return; 만 있으면<br>undefined가 돌아와요.", SUB, size=26, w=500, weight=500, attrs=rise(4)))
-o.append(caption("=== 와 if는 67에서 배웠어요.", order=5))
-W("stop", o, "return은 값을 돌려주는 동시에 함수를 끝내요. 재고가 0이면 3번 줄의 return이 품절을 돌려주고 그 자리에서 끝나요. 재고가 5면 if를 건너뛰고 5번 줄에서 주문 가능을 돌려줘요. 6번 줄은 어느 경우에도 실행되지 않아요. VS Code는 이런 줄을 흐리게 보여 줘요. return이 아예 없으면 undefined가 돌아와요. 파이썬 19에서 return을 만나면 바로 끝난다고 한 것과 같아요." + REAL)
+o.append(caption("=== 와 if는 2강에서 배웠어요.", order=5))
+W("stop", o, "return은 값을 돌려주는 동시에 함수를 끝내요. 재고가 0이면 3번 줄의 return이 품절을 돌려주고 그 자리에서 끝나요. 재고가 5면 if를 건너뛰고 5번 줄에서 주문 가능을 돌려줘요. 6번 줄은 어느 경우에도 실행되지 않아요. VS Code는 이런 줄을 흐리게 보여 줘요. return이 아예 없으면 undefined가 돌아와요. 파이썬 프로그래밍 8강에서 return을 만나면 바로 끝난다고 한 것과 같아요." + REAL)
 
 # =====================================================================================
 # expr
@@ -917,7 +917,7 @@ PY = ["def total(price, qty):", "    return price * qty", "", "", "double = lamb
 ej = Ed(96, 230, 860, JS, fs=30, tid="ed-pj")
 ep = Ed(1000, 230, 824, PY, fname="main.py", fs=30, py=True, folder="practice", tid="ed-pp")
 o.append(label(96, 180, "자바스크립트", JSC, size=28))
-o.append(label(1000, 180, "파이썬 19, 21", TEAL, size=28))
+o.append(label(1000, 180, "파이썬 프로그래밍 8강, 10강", TEAL, size=28))
 o.append(ej.html())
 o.append(ep.html())
 for (i, pj, wj, pp, wp, c, order) in [(0, "", "function", "", "def", BL, 1), (1, "  ", "return", "    ", "return", GR, 2), (4, "const double = ", "(n) =>", "double = ", "lambda n:", MAG, 3)]:
@@ -930,7 +930,7 @@ for k, row in enumerate(TB):
              + p(f"width:420px;padding-left:20px;font-size:28px;font-weight:700;color:{SUB if k else INK}", e(row[0]))
              + p(f"width:640px;font-family:{MONO if k else SANS};font-size:28px;font-weight:700;color:{JSC if k == 0 else INK}", e(row[1]))
              + p(f"width:640px;font-family:{MONO if k else SANS};font-size:28px;font-weight:700;color:{TEAL if k == 0 else INK}", e(row[2])) + '</div>')
-W("pycomp", o, "파이썬과 나란히 놓으면 같은 자리에 같은 일을 하는 말이 있어요. def가 function, 들여쓰기가 중괄호예요. return은 이름도 같아요. 21에서 배운 lambda는 화살표 함수와 짝이에요. 다른 점도 있어요. 인자가 모자라면 파이썬은 TypeError, 자바스크립트는 undefined예요. return이 없으면 파이썬은 None, 자바스크립트는 undefined가 돌아와요. lambda는 한 줄만 되지만 화살표 함수는 중괄호를 쓰면 여러 줄도 돼요.")
+W("pycomp", o, "파이썬과 나란히 놓으면 같은 자리에 같은 일을 하는 말이 있어요. def가 function, 들여쓰기가 중괄호예요. return은 이름도 같아요. 파이썬 프로그래밍 10강에서 배운 lambda는 화살표 함수와 짝이에요. 다른 점도 있어요. 인자가 모자라면 파이썬은 TypeError, 자바스크립트는 undefined예요. return이 없으면 파이썬은 None, 자바스크립트는 undefined가 돌아와요. lambda는 한 줄만 되지만 화살표 함수는 중괄호를 쓰면 여러 줄도 돼요.")
 
 # =====================================================================================
 # scope: local
@@ -944,10 +944,10 @@ o.append(hl(ed, 6, "err", order=3))
 con = Con(96, under(ed), 1000, None, CON["local"], fs=24, tid="con-loc")
 o.append(con.html([2, 3]))
 pyh, _, _ = pypanel(1150, 200, 674, ["def make_receipt():", '    message = "감사합니다"', "", "make_receipt()", "print(message)"],
-                     ["NameError: name 'message'", "is not defined"], fs=24, title="파이썬 20도 같아요", outc=[RED, RED], attrs=rise(4))
+                     ["NameError: name 'message'", "is not defined"], fs=24, title="파이썬 프로그래밍 9강도 같아요", outc=[RED, RED], attrs=rise(4))
 o.append(pyh)
-o.append(caption("함수 안 변수는 부를 때마다 새로 생기고, 함수가 끝나면 사라져요.", order=5, top=985))
-W("local", o, "makeReceipt 안에서 만든 message는 함수 안에서만 쓰는 지역 변수예요. 함수 안에서는 잘 찍히지만, 함수 밖 7번 줄에서 찍으면 message가 정의되지 않았다는 ReferenceError가 나요. 함수를 부를 때마다 새로 생기고 함수가 끝나면 사라지기 때문이에요. 파이썬 20의 NameError와 같은 상황이에요. 함수 밖에서 그 값이 필요하면 return으로 돌려줘요." + REAL + PYREAL + ERRCUT)
+o.append(caption("함수 안에서 만든 이름은 그 함수 안에 적은 코드에서만 보이고, 부를 때마다 새로 생겨요.", order=5, top=985))
+W("local", o, "makeReceipt 안에서 만든 message는 함수 안에서만 쓰는 지역 변수예요. 함수 안에서는 잘 찍히지만, 함수 밖 7번 줄에서 찍으면 message가 정의되지 않았다는 ReferenceError가 나요. message라는 이름은 그 함수의 중괄호 안에 적은 코드에서만 보이기 때문이에요. 함수를 부를 때마다 message는 새로 생겨요. 파이썬 프로그래밍 9강의 NameError와 같은 상황이에요. 함수 밖에서 그 값이 필요하면 return으로 돌려줘요." + REAL + PYREAL + ERRCUT)
 
 # =====================================================================================
 # scope: block
@@ -965,7 +965,7 @@ o.append(shake(4, "con-blk-r1"))
 pyh, _, _ = pypanel(1110, 200, 714, ["total = 0", "for i in range(1, 4):", "    total = total + i", "print(total)", "print(i)"], ["6", "3"], fs=24, title="파이썬은 반복이 끝나도 i가 남아요", attrs=rise(5))
 o.append(pyh)
 o.append(caption("if와 for의 { } 안에서 let으로 만든 변수도 함수 안 변수처럼 밖에서 안 보여요.", order=6, top=985))
-W("block", o, "68에서 for 머리의 let i를 반복 안에서만 쓰는 이름이라고 했어요. 오늘 그 뜻을 확인해요. let과 const는 자기가 들어 있는 중괄호 블록 안에서만 살아 있어요. 반복 안에서 쌓은 total은 반복 앞에 만들었으니 밖에서도 6이 찍혀요. i는 for 블록 안에서 만들었으니 밖에서 찍으면 ReferenceError가 나요. if의 중괄호도 똑같아요. 파이썬은 for가 끝나도 i가 남아서 3이 찍혀요. 여기는 두 언어가 달라요." + REAL + PYREAL + ERRCUT)
+W("block", o, "3강에서 for 머리의 let i를 반복 안에서만 쓰는 이름이라고 했어요. 오늘 그 뜻을 확인해요. let과 const는 자기가 들어 있는 중괄호 블록 안에서만 살아 있어요. 반복 안에서 쌓은 total은 반복 앞에 만들었으니 밖에서도 6이 찍혀요. i는 for 블록 안에서 만들었으니 밖에서 찍으면 ReferenceError가 나요. if의 중괄호도 똑같아요. 파이썬은 for가 끝나도 i가 남아서 3이 찍혀요. 여기는 두 언어가 달라요." + REAL + PYREAL + ERRCUT)
 
 # =====================================================================================
 # scope: outer
@@ -987,9 +987,9 @@ o.append(c1.html([1]))
 o.append(c2.html([2]))
 sy = max(c1.top + c1.h, c2.top + c2.h) + 20
 o.append(rect(96, sy, 1728, 112, TEALBG, r=18, attrs=rise(3)))
-o.append(label(130, sy + 12, "파이썬 20에서는 왼쪽과 같은 코드가 오류예요. global 없이는 못 바꿔요.", TEAL, size=26, attrs=rise(3)))
+o.append(label(130, sy + 12, "파이썬 프로그래밍 9강에서는 왼쪽과 같은 코드가 오류예요. global 없이는 못 바꿔요.", TEAL, size=26, attrs=rise(3)))
 o.append(label(130, sy + 60, "UnboundLocalError: cannot access local variable 'stamps' where it is not associated with a value", RED, size=22, mono=True, attrs=rise(3)))
-W("outer", o, "함수 안에서 바깥 변수를 읽고 바꿀 수 있어요. 왼쪽 addStamp는 바깥 stamps를 바로 1씩 올려요. 파이썬 20에서는 같은 코드가 UnboundLocalError였고 global을 써야 했어요. 자바스크립트는 그냥 바뀌어요. 편해 보이지만 어느 함수가 언제 값을 바꿨는지 찾기 어려워져요. 오른쪽처럼 값을 넘기고 return으로 돌려받아 담으면 바뀌는 자리가 눈에 보여요. 파이썬 20에서 x = f(x) 쪽을 권한 것과 같은 이유예요." + REAL + PYREAL)
+W("outer", o, "함수 안에서 바깥 변수를 읽고 바꿀 수 있어요. 왼쪽 addStamp는 바깥 stamps를 바로 1씩 올려요. 파이썬 프로그래밍 9강에서는 같은 코드가 UnboundLocalError였고 global을 써야 했어요. 자바스크립트는 그냥 바뀌어요. 편해 보이지만 어느 함수가 언제 값을 바꿨는지 찾기 어려워져요. 오른쪽처럼 값을 넘기고 return으로 돌려받아 담으면 바뀌는 자리가 눈에 보여요. 파이썬 프로그래밍 9강에서 x = f(x) 쪽을 권한 것과 같은 이유예요." + REAL + PYREAL)
 
 # =====================================================================================
 # value
@@ -1029,8 +1029,8 @@ o.append(label(1250, 230, "op 칸에 들어간 것", SUB, size=26))
 o.append(chip(1250, 290, "add", OR, ORBG, fs=40, attrs=fly(1, "p-add"), tid="opv"))
 o.append(label(1250, 380, "(a, b) =&gt; a + b", INK, size=30, mono=True, attrs=rise(1)))
 o.append(label(1250, 500, "괄호 없이 이름만 넘겨요.<br>calc가 알아서 부를 거예요.", INK, size=28, w=540, weight=500, attrs=rise(3)))
-o.append(label(1250, 680, "파이썬 21에서 map(str, xs)에<br>str을 넘긴 것과 같아요", TEAL, size=26, w=540, attrs=rise(4)))
-W("pass", o, "calc는 숫자 두 개와 함께 계산할 함수를 op 칸으로 받아요. 8번 줄에서 add를 괄호 없이 넘기면 op에 add 함수가 들어가요. 그래서 5번 줄의 op(a, b)가 add(10, 4)가 되고 14가 돌아와요. 9번 줄에서 sub를 넘기면 같은 calc가 빼기를 해서 6이 나와요. 계산 방법을 갈아 끼우는 거예요. 파이썬 21에서 map에 str을 괄호 없이 넘긴 것과 같아요." + REAL)
+o.append(label(1250, 680, "파이썬 프로그래밍 10강에서 map(str, xs)에<br>str을 넘긴 것과 같아요", TEAL, size=26, w=540, attrs=rise(4)))
+W("pass", o, "calc는 숫자 두 개와 함께 계산할 함수를 op 칸으로 받아요. 8번 줄에서 add를 괄호 없이 넘기면 op에 add 함수가 들어가요. 그래서 5번 줄의 op(a, b)가 add(10, 4)가 되고 14가 돌아와요. 9번 줄에서 sub를 넘기면 같은 calc가 빼기를 해서 6이 나와요. 계산 방법을 갈아 끼우는 거예요. 파이썬 프로그래밍 10강에서 map에 str을 괄호 없이 넘긴 것과 같아요." + REAL)
 
 # =====================================================================================
 # callback
@@ -1049,10 +1049,10 @@ con = Con(96, under(ed, 70), 1250, None, CON["callback"], fs=28, tid="con-cb")
 o.append(con.html([2, 3, 4]))
 o.append(rect(1390, 200, 434, 700, CARD, border=(2, LINE), r=18, attrs=rise(5)))
 o.append(label(1430, 230, "콜백을 쓰는 곳", INK, size=30, attrs=rise(5)))
-for k, (a, b) in enumerate([("setTimeout", "몇 초 뒤에 (다음 장)"), ("map, filter", "배열 칸마다 (70)"), ("버튼 클릭", "눌렀을 때 (뒤에서 배워요)")]):
+for k, (a, b) in enumerate([("setTimeout", "몇 초 뒤에 (다음 장)"), ("map, filter", "배열 칸마다 (5강)"), ("버튼 클릭", "눌렀을 때 (뒤에서 배워요)")]):
     o.append(label(1430, 310 + k * 150, e(a), OR, size=30, mono=True, attrs=rise(5)))
     o.append(label(1430, 360 + k * 150, e(b), SUB, size=26, attrs=rise(5), weight=500))
-W("callback", o, "repeat는 몇 번 반복할지와 반복마다 할 일을 받아요. 할 일은 7번 줄에서 그 자리에 만든 화살표 함수예요. repeat 안의 for가 돌 때마다 action(i)로 이 함수를 불러서 손님 번호가 하나씩 찍혀요. 이렇게 다른 함수에 넘겨서 그 함수가 나중에 부르게 하는 함수를 콜백이라고 해요. 70에서 배울 map과 filter, 뒤에서 배울 버튼 클릭이 모두 콜백을 받아요. for는 68에서 배웠어요." + REAL)
+W("callback", o, "repeat는 몇 번 반복할지와 반복마다 할 일을 받아요. 할 일은 7번 줄에서 그 자리에 만든 화살표 함수예요. repeat 안의 for가 돌 때마다 action(i)로 이 함수를 불러서 손님 번호가 하나씩 찍혀요. 이렇게 다른 함수에 넘겨서 그 함수가 나중에 부르게 하는 함수를 콜백이라고 해요. 5강에서 배울 map과 filter, 뒤에서 배울 버튼 클릭이 모두 콜백을 받아요. for는 3강에서 배웠어요." + REAL)
 
 # =====================================================================================
 # timeout
@@ -1113,7 +1113,7 @@ errslide("e-parens", "괄호를 빼면 값 대신 [Function: 이름]이 찍혀�
 
 errslide("e-braces", "화살표 함수에 { }를 쓰고 return을 빼면 undefined예요", "e-braces",
          "double1과 double2는 같아 보이지만 결과가 달라요. 중괄호가 없는 double1은 화살표 뒤 식의 값을 돌려줘서 20이에요. double2는 중괄호를 썼으니 본문이에요. 본문에서 n * 2를 계산만 하고 return이 없어서 undefined가 돌아와요. 중괄호를 쓰면 return을 꼭 적고, 한 줄이면 중괄호를 빼요." + REAL,
-         fix_lines=["const double2 = (n) => {", "  return n * 2;", "};", "", "// 또는 한 줄로", "const double2 = (n) => n * 2;"],
+         fix_lines=["const double2 = (n) => {", "  return n * 2;", "};", "", "// 한 줄로 쓰면", "// const double2 = (n) => n * 2;"],
          marks=lambda ed, con: [hl(ed, 2, "err", order=1, word="계산만 해요"), box(2, con.left + 14, con.ry(1) + 2, tw("undefined", 28) + 20, con.rowh[1] - 4, color="#F14C4C", width=4)],
          side=lambda fx: [tint(4, *fx.span(1, "  ", "return"), GR, 0.45)])
 
@@ -1125,12 +1125,13 @@ errslide("e-nan", "인자를 빼먹으면 계산 결과가 NaN이 돼요", "e-na
          side=lambda fx: [tint(4, *fx.span(0, "function total(price, ", "qty = 1"), GR, 0.45)])
 
 errslide("e-timeout", "setTimeout에 괄호를 붙이면 바로 불리고 오류가 나요", "e-timeout",
-         "2초 뒤에 찍으려고 했는데 라떼 나왔어요가 바로 찍혔어요. sayDone()처럼 괄호를 붙이면 그 자리에서 함수를 불러 버려요. sayDone은 return이 없어서 undefined를 돌려주고, setTimeout에는 함수 대신 undefined가 넘어가요. 그래서 Node는 callback 칸에는 함수를 넣어야 하는데 undefined를 받았다는 TypeError를 내고 멈춰요. 다음 손님 받을게요는 찍히지 않아요. 함수를 넘길 때는 괄호 없이 이름만 써요." + REAL + ERRCUT,
+         "2초 뒤에 찍으려고 했는데 라떼 나왔어요가 바로 찍혔어요. sayDone()처럼 괄호를 붙이면 그 자리에서 함수를 불러 버려요. sayDone은 return이 없어서 undefined를 돌려주고, setTimeout에는 함수 대신 undefined가 넘어가요. 그래서 Node는 callback 칸에는 함수를 넣어야 하는데 undefined를 받았다는 TypeError를 내고 멈춰요. 다음 손님 받을게요는 찍히지 않아요. 브라우저에서는 이 오류가 안 나요. 라떼 나왔어요가 바로 찍히고 다음 줄로 넘어가요. 화면 코드에서 기다리지 않고 바로 실행되면 이 괄호부터 봐요. 함수를 넘길 때는 괄호 없이 이름만 써요." + REAL + ERRCUT,
          fix_lines=["setTimeout(sayDone, 2000);", "", "// 또는 화살표 함수로 감싸기", "setTimeout(() => sayDone(), 2000);"],
          marks=lambda ed, con: [box(1, *[v for v in ed.span(4, "setTimeout(", "sayDone()")[:2]], ed.span(4, "setTimeout(", "sayDone()")[2], ed.span(4, "setTimeout(", "sayDone()")[3], color=RED, width=4),
                                 tag(con.left + con.w + 30, con.rcy(0), "2초를 안 기다리고 바로", RED, order=2, size=26),
                                 tag(con.left + con.w + 30, con.rcy(1), "함수 대신 undefined를 받았어요", RED, order=3, size=26)],
-         side=lambda fx: [tint(4, *fx.span(0, "setTimeout(", "sayDone"), GR, 0.45)], con_fs=22, ed_fs=28)
+         side=lambda fx: [tint(4, *fx.span(0, "setTimeout(", "sayDone"), GR, 0.45),
+                          label(1150, 548, "Node에서는 오류가 나고, 브라우저에서는 오류 없이 바로 실행돼요.", SUB, size=26, w=674, weight=500, attrs=rise(4))], con_fs=22, ed_fs=28)
 
 # names: two errors on one slide
 o = [sec("e-names")] + head("오류와 함정", "함수 이름은 대소문자까지 같아야 하고, 변수와 겹치면 안 돼요")
@@ -1167,7 +1168,7 @@ for k in range(4):
 o.append(lspot_off(5))
 o.append(rect(1300, 620, 524, 280, CARD, border=(2, LINE), r=18, attrs=rise(5)))
 o.append(label(1340, 650, "쓴 것", INK, size=28, attrs=rise(5)))
-o.append(label(1340, 700, "기본값 두 개 (qty, size)<br>if로 가격 고르기 (67)<br>return으로 돌려받아 더하기", SUB, size=26, w=460, weight=500, attrs=rise(5)))
+o.append(label(1340, 700, "기본값 두 개 (qty, size)<br>if로 가격 고르기 (2강)<br>return으로 돌려받아 더하기", SUB, size=26, w=460, weight=500, attrs=rise(5)))
 W("x-order", o, "카페 주문 금액을 계산하는 함수예요. 메뉴, 잔 수, 크기를 받고, 잔 수와 크기에는 기본값을 줬어요. if로 메뉴 가격을 고르고 L이면 500원을 더한 뒤 잔 수를 곱해서 돌려줘요. 아메리카노만 넣으면 1잔 M이라 4500이에요. 라떼 2잔은 10000, L 크기면 11000이에요. 돌려받은 값끼리 더하면 15500이에요. 새 메뉴가 생기면 이 함수 한 곳만 고치면 돼요." + REAL)
 
 # =====================================================================================
@@ -1214,11 +1215,12 @@ o.append(f'<div{PATH(4, "bell-p2", 1400)} style="position:absolute;left:{TX1 - 1
 o.append(label(TX0 - 20, 260, "다 받았어요", INK, size=24, attrs=rise(1)))
 o.append(label(TX0 + (TX1 - TX0) / 3 - 30, 450, "13번", OR, size=28, attrs=rise(3)))
 o.append(label(TX1 - 50, 450, "12번", OR, size=28, attrs=rise(5)))
-o.append(rect(1240, 560, 584, 340, CARD, border=(2, LINE), r=18, attrs=rise(6)))
+o.append(rect(1240, 560, 584, 412, CARD, border=(2, LINE), r=18, attrs=rise(6)))
 o.append(label(1280, 590, "먼저 부른 12번보다", INK, size=28, attrs=rise(6)))
 o.append(label(1280, 640, "1초 기다린 13번이 먼저 울려요.", OR, size=28, attrs=rise(6)))
-o.append(label(1280, 720, "출력 순서는 코드 순서가 아니라 기다린 시간이 정해요.", SUB, size=26, w=500, weight=500, attrs=rise(6)))
-W("x-bell", o, "callBell은 진동벨 번호와 기다릴 초를 받아서 setTimeout에 화살표 함수를 맡겨요. 12번은 3초, 13번은 1초로 불렀어요. 두 번 부르는 동안 기다리지 않으니 주문을 다 받았어요가 먼저 찍혀요. 1초 뒤 13번이 울리고, 3초 뒤 12번이 울려요. 먼저 부른 12번이 나중에 울리는 거예요. 화살표 함수 안에서 매개변수 number를 쓰는 것도 눈여겨봐요. 함수 안에 만든 함수는 바깥 함수의 매개변수를 쓸 수 있어요." + REAL)
+o.append(label(1280, 700, "바로 쓴 줄이 먼저 끝나고, 맡긴 함수끼리는 기다린 시간이 짧은 순서예요.", SUB, size=26, w=504, weight=500, attrs=rise(6)))
+o.append(label(1280, 826, "callBell은 바로 끝났지만, 안에서 만든 함수가 number를 계속 쓰고 있어서 3초 뒤에도 12번이 찍혀요.", SUB, size=26, w=504, weight=500, attrs=rise(6)))
+W("x-bell", o, "callBell은 진동벨 번호와 기다릴 초를 받아서 setTimeout에 화살표 함수를 맡겨요. 12번은 3초, 13번은 1초로 불렀어요. 두 번 부르는 동안 기다리지 않으니 주문을 다 받았어요가 먼저 찍혀요. 1초 뒤 13번이 울리고, 3초 뒤 12번이 울려요. 먼저 부른 12번이 나중에 울리는 거예요. callBell은 맡기기만 하고 바로 끝났어요. 그런데 3초 뒤에도 12번이 제대로 찍혀요. 함수 안에서 만든 함수는 바깥 함수의 매개변수를 쓸 수 있고, 쓰는 동안에는 그 값이 남아 있기 때문이에요. callBell을 두 번 불렀으니 number도 12와 13이 따로 있어요." + REAL)
 
 # =====================================================================================
 # trouble
@@ -1254,8 +1256,8 @@ for k, (a, b, c, col) in enumerate(RC):
              + p(f"width:560px;padding-left:16px;font-size:28px;font-weight:500;color:{SUB}", e(a))
              + p(f"width:340px;font-size:30px;font-weight:700;color:{col}", e(b))
              + p(f"width:780px;font-family:{MONO};font-size:27px;color:{INK};white-space:nowrap", e(c)) + '</div>')
-o.append(caption("다음 70에서는 배열과 객체를 배우고, 오늘 넘긴 콜백을 map과 filter에 넘겨요.", order=2))
-W("recap", o, "같은 계산이 두 번 넘게 나오면 함수로 묶어요. 자주 빼먹는 인자는 기본값으로 막고, 계산한 값을 또 쓰면 return으로 돌려받아요. 짧은 계산과 다른 함수에 넘길 함수는 화살표 함수로 써요. 함수 밖에서 값이 필요하면 바깥 변수를 바꾸지 말고 return으로 돌려받아 담아요. 할 일을 나중에 맡기려면 콜백으로 넘겨요. 함수 선언은 부르는 줄보다 아래에 정의해도 되고, const 함수는 위에 만들어야 해요. 다음 70에서 배열의 map과 filter에 콜백을 넘겨 봐요.")
+o.append(caption("다음 5강에서는 배열과 객체를 배우고, 오늘 넘긴 콜백을 map과 filter에 넘겨요.", order=2))
+W("recap", o, "같은 계산이 두 번 넘게 나오면 함수로 묶어요. 자주 빼먹는 인자는 기본값으로 막고, 계산한 값을 또 쓰면 return으로 돌려받아요. 짧은 계산과 다른 함수에 넘길 함수는 화살표 함수로 써요. 함수 밖에서 값이 필요하면 바깥 변수를 바꾸지 말고 return으로 돌려받아 담아요. 할 일을 나중에 맡기려면 콜백으로 넘겨요. 함수 선언은 부르는 줄보다 아래에 정의해도 되고, const 함수는 위에 만들어야 해요. 다음 5강에서 배열의 map과 filter에 콜백을 넘겨 봐요.")
 
 # =====================================================================================
 # cheatsheet
@@ -1270,7 +1272,7 @@ o.append(label(1290, 220, "기억할 다섯 가지", INK, size=32))
 for k, (a, b) in enumerate([("부르기", "이름 뒤에 ()"), ("넘기기", "() 없이 이름만"), ("{ } 를 쓰면", "return을 꼭 적어요"), ("let, const", "만든 { } 안에서만"), ("const 함수", "만든 줄 아래에서 불러요")]):
     o.append(label(1290, 290 + k * 120, e(a), [OR, OR, RED, PUR, MAG][k], size=30, attrs=STAGGER(1) if False else rise(1)))
     o.append(label(1290, 340 + k * 120, e(b), INK, size=28, weight=500, attrs=rise(1)))
-W("cheatsheet", o, "오늘 쓴 모양을 한 장에 모았어요. 이름 있는 함수는 함수 선언으로, 짧은 계산은 화살표 함수로 써요. 함수를 넘길 때는 괄호 없이 이름만 쓰거나 그 자리에서 화살표 함수를 만들어 넘겨요. 중괄호를 쓴 화살표 함수에는 return을 꼭 적어요. let과 const는 만든 중괄호 안에서만 쓸 수 있어요. const에 담은 함수는 만든 줄 아래에서 불러요. 다음 70에서는 배열과 객체를 배워요.")
+W("cheatsheet", o, "오늘 쓴 모양을 한 장에 모았어요. 이름 있는 함수는 함수 선언으로, 짧은 계산은 화살표 함수로 써요. 함수를 넘길 때는 괄호 없이 이름만 쓰거나 그 자리에서 화살표 함수를 만들어 넘겨요. 중괄호를 쓴 화살표 함수에는 return을 꼭 적어요. let과 const는 만든 중괄호 안에서만 쓸 수 있어요. const에 담은 함수는 만든 줄 아래에서 불러요. 다음 5강에서는 배열과 객체를 배워요.")
 
 # ---------- order and toc ----------
 want = ["cover", "toc", "setup",
@@ -1304,7 +1306,7 @@ for i, (ic, c, h, a, b) in enumerate(parts_):
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page["setup"]}쪽은 준비, {page["x-order"]}–{page["x-bell"]}쪽은 카페 예제 셋, {page["trouble"]}–{page["cheatsheet"]}쪽은 막힐 때와 정리예요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + "\n<aside>" + e("1파트에서 함수가 왜 필요한지와 가장 작은 함수를 보고, 2파트에서 매개변수, 기본값, return을 다뤄요. 3파트는 함수 표현식과 화살표 함수, 그리고 호이스팅이에요. 4파트는 변수가 보이는 범위예요. 5파트에서 함수를 다른 함수에 값으로 넘기고, 6파트에서 자주 나는 오류를 봐요. 끝에서 카페 예제 세 개로 정리해요.") + "</aside>\n</section>\n")
-deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-02T09:00:00Z"}, "lists": "js", "title": "JS 4: 함수", "order": ORDER, "sections": SECTIONS,
+deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-02T09:00:00Z"}, "lists": "js", "title": "함수", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},
         "designSystems": []}

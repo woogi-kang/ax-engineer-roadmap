@@ -414,7 +414,7 @@ export function mountLab(panel, key) {
       "두 가지 토핑을 함께 고를 수 있을까요?",
       "선택지를 둘 다 눌러 보세요. 입력 방식과 이름을 바꿀 때 제출할 값이 몇 개 남는지 확인해요.",
       `${options("kind", ["checkbox", "radio"], 0)}<div class="tool"><label><input data-lab="same" type="checkbox" checked>두 칸 모두 name="add"</label></div><form data-lab="topping" class="block"><div class="tool"><label><input data-lab="a" name="add" value="shot" type="checkbox" checked>샷 추가</label><label><input data-lab="b" name="add" value="ice" type="checkbox">얼음 추가</label></div></form><div class="tool"></div><div data-lab="sent"></div>`,
-      "폼에서 실제 FormData를 읽어요. 서버로 값을 보내지 않아요.",
+      "이 칸에서 고른 값을 바로 보여 줘요. 서버로 보내지 않아요.",
     );
     function draw() {
       const a = $("a"),
@@ -423,14 +423,14 @@ export function mountLab(panel, key) {
         pairs = [...fd.entries()];
       $("sent").innerHTML = formula(
         pairs.map(([k, v]) => k + "=" + v).join("&") || "전송할 필드가 없어요.",
-        `getAll("add") → ${JSON.stringify(fd.getAll("add"))}`,
+        `이름이 add인 값: ${fd.getAll("add").join(", ") || "없어요"}`,
       );
       say(
         a.type === "radio"
           ? a.name === b.name
             ? "같은 이름의 라디오 버튼은 하나만 선택돼요."
             : "이름이 달라지면 서로 다른 그룹으로 동작해요."
-          : "체크박스는 여러 개를 고를 수 있어요. 같은 키의 값을 모두 받을 때 getAll을 써요.",
+          : "체크박스는 여러 개를 고를 수 있어요. 고른 것마다 이름=값이 한 짝씩 주소에 실려요.",
       );
     }
     function resetInputs() {

@@ -1,374 +1,557 @@
 {
   "01-linux-terminal/linux-terminal-slides.pdf": {
-    "htmlSha256": "b75eae2bb047d36391ba5b6bdec19ef1b6220cec0cdd560492c8bf995895fe09"
+    "htmlSha256": "f501b451ad46ca5b691acc4ebe374ef39901f72e40eb59adca0c8ec1c68873a6"
   },
   "02-git-basics/git-basics-slides.pdf": {
-    "htmlSha256": "bf51fdee154d3b12e277337a39c010c5ad7a82dabe5729d506dff4c66cde49c4"
+    "htmlSha256": "fef4267c8de903bae0d6312b13243cfe97df274f7d0f064e027b276434d88a28"
   },
   "03-git-branch/git-branch-slides.pdf": {
-    "htmlSha256": "616e466d41d59c7c34769d5516d313fc27b505100f4b4e8195ba8071f72b22e8"
+    "htmlSha256": "9eb34d287e7cf3b34f65f6b2f7ba7a0f085e9fcb8bd5dae785d21fcd23241a32"
   },
   "04-git-diff/git-diff-slides.pdf": {
-    "htmlSha256": "8c7613c48335f9d283b08afd79e67623af84cf08aebc5fc93c0163ae98da348f"
+    "htmlSha256": "82a59e4ca84f4769639983b96f4fd41e80a788be2f7b28cf33e1aef223b431f1"
   },
   "05-git-graph/git-graph-slides.pdf": {
-    "htmlSha256": "305e1f946b658529b59899d83ef6befdb443a7e2256047e53039c69a2221df21"
+    "htmlSha256": "ac727d224078b1d00804beed34d6593f6748237ebc538e3c47e90970607fbb14"
   },
   "06-team-repo/team-repo-slides.pdf": {
-    "htmlSha256": "ccdb8a71a7c8ebe2396fc63235fc8a915b23f4a652615f3db521fd5e5c64bec5"
+    "htmlSha256": "f594617eb4f5016b67cdbb0311e60cdcf582e630987b3c76f69187180d5707de"
   },
   "07-git-restore-stash/git-restore-stash-slides.pdf": {
-    "htmlSha256": "1fa62ad100e80a9ad729e94f8a6905408a04ab61bbf81adb96c639faa5ac895c"
+    "htmlSha256": "2863a002cb7903daf4d110cdd856b4c2955ebc35ecb30d28d8148c346441c7f4"
   },
   "08-git-merge-ways/git-merge-ways-slides.pdf": {
-    "htmlSha256": "e9490c42fd8423878950c0d0a52474dc82d2f5ef5f021093f4f5a8d10ac1ca66"
+    "htmlSha256": "d48adaa1b25ba72945d6a00cc46e2a6e58adc5c35c10ddf66e0b7fca9531af3c"
   },
   "09-python-uv/python-uv-slides.pdf": {
-    "htmlSha256": "d8c2a3d7e3701883aa4dcf68e59ea2563689ae7e04c5c2e19efd97f923af072c"
+    "htmlSha256": "45d7f5ec9ba8bccfc75305b2c6a0bb24b19f2be5040e5d8347d3badd05c911f1"
   },
   "10-vscode-jupyter/vscode-jupyter-slides.pdf": {
-    "htmlSha256": "316135479ac74cd1cc5faedd910b2269e2b8ce81e8edd0f4f2c8a7cafdea28e6"
+    "htmlSha256": "65ca6ae0202357f5cdc8e8d38c95e748ca7c8355aefcaf218264be3347705e09"
   },
   "11-gh-cli/gh-cli-slides.pdf": {
-    "htmlSha256": "0d101b63d543d5f48413898a33dc59d1e6e942821a00a6d9d2b8a5f5c17933d2"
+    "htmlSha256": "bea1e4d33e48b3b276f3e624a53ea719ae564a3d345a2acb307941404b694358"
   },
   "12-python-basics/python-basics-slides.pdf": {
-    "htmlSha256": "ff2bb0c0cb6df341096ef0e7f22e9da52ac329b78457cdbb2f3108ab0b27e0e4"
+    "htmlSha256": "0b63f27e52eec7ed73fec2275177baf7f986218f28c057d1e995baf2cfb5a671"
   },
   "13-python-strings-lists/python-strings-lists-slides.pdf": {
-    "htmlSha256": "95bdb2aeb5b59ef33c51d76f01d7712b80f57f9ac29ed3dc84171a990aec3713"
+    "htmlSha256": "646caf651c0b5f621d4d9e349f031d283e6b278d66d4e98be102c2c9ebf05c57"
   },
   "14-python-2d-lists/python-2d-lists-slides.pdf": {
-    "htmlSha256": "c67e70242b992ffe54d1a6240328f8c5397028eb421c3905d41838a7fafc7351"
+    "htmlSha256": "4cde7e2ef050dc16df5f05aa8244b4fc9c5c02db8b52b2e788cded5c961d1b42"
   },
   "15-python-dict/python-dict-slides.pdf": {
-    "htmlSha256": "a83510826983cb2a04576c31fe467cd876b2c49fb721112db8c744e49f8ff4b9"
+    "htmlSha256": "28d5738b29b2c2e0767f9922f6d21be7684a58215eba8ff2f713c040bb427726"
   },
   "16-python-sets/python-sets-slides.pdf": {
-    "htmlSha256": "bdbd4a2adb71db335bc61b640e42b2925ebae9f2365004359da660b968e13ec4"
+    "htmlSha256": "7aca2f2cf15403a7cb81527f4b9eab0dc86aed7b793e6733f3ddc31b976a4403"
   },
   "17-python-if/python-if-slides.pdf": {
-    "htmlSha256": "423dcbaf26807ceddd2f995d9178201d4125b95966c1d5f6507a4bb02596b61f"
+    "htmlSha256": "d1d932b9ea3daa81593baa83c9e014132dfa7e8f7437b27944901570ff899807"
   },
   "18-python-while/python-while-slides.pdf": {
-    "htmlSha256": "f0d3f8e124a32e5ac0d311fb39412c10af544e4695a37e3f691b53d5960e138c"
+    "htmlSha256": "c9aa7073ffcbaccc45168b3b6f58f34f076526573e3e3b3d698cc208662c3ef3"
   },
   "19-python-functions/python-functions-slides.pdf": {
-    "htmlSha256": "ad2da02b406c339b7b2eb16c68072add28ad437e88fc9d2033feb19788fb08bb"
+    "htmlSha256": "cfe0825c26dae3d4ea6a32f71550e3a7e15ec848a931ab185b70092188ae9e3b"
   },
   "20-python-scope/python-scope-slides.pdf": {
-    "htmlSha256": "643f051cefb8017928118eb6fd13e78c9086bd9793e7c15f6de8c9f743bbaa90"
+    "htmlSha256": "785a396773ad74c96525acd8042304e147ba3a4363d26dbd390b91cbadc5f023"
   },
   "21-python-lambda/python-lambda-slides.pdf": {
-    "htmlSha256": "941618cf96f0e815fc8291b9779b8d7a87090a87964a883289ae87da728cd75b"
+    "htmlSha256": "018b59de2284222625cd4bb4ee8cb9ad104d27e5118617f189cdff7784388a7c"
   },
   "22-python-sorting/python-sorting-slides.pdf": {
-    "htmlSha256": "8c5088d350b5a7c52736d305c59f68c78ffec2f7ed894bf05a67cb98b1d315ee"
+    "htmlSha256": "6cfa272fd2cb2985b15af29ad97e86bc96b47515f9a78186990c95bf873ac044"
   },
   "23-python-comprehension/python-comprehension-slides.pdf": {
-    "htmlSha256": "4f88711ba8d0605df7e7beebc68be3db4559d0816e753c1db88168989ae79243"
+    "htmlSha256": "08c7f3f27e72d3167dbc84b898119ac04154d0ae450285844985f208cbd9418e"
   },
   "24-python-class/python-class-slides.pdf": {
-    "htmlSha256": "c7d4ac8ff9ed62c79d5cdb139c009ca77a1435b570ea53a75eca4b2a1e2ab3d6"
+    "htmlSha256": "dad86321967ddb3115caebf2867e685725815c872c99aa6cc0d1c8a9a04eec1f"
   },
   "25-python-str-repr/python-str-repr-slides.pdf": {
-    "htmlSha256": "3431812f5562c28fee0fcade8f49be8c0fea4b9472a24dada6711e5ef68f9225"
+    "htmlSha256": "dcbed188d9b042f198a7f0d680e76f3547d2bb74ac5a8610d79d58ef80f59169"
   },
   "26-python-inheritance/python-inheritance-slides.pdf": {
-    "htmlSha256": "4a23653ac7c5064ecad0fd97f1e9f1f81f685fd6650e679474c9ed66cd074286"
+    "htmlSha256": "8a56322ef2b7c8103185032eb2e930c784fc512b88dd3b6cf1527c55145fdef0"
   },
   "27-python-encapsulation/python-encapsulation-slides.pdf": {
-    "htmlSha256": "7ce650c82910b57c602576ec47cb5619744e13fda548aa7d35e7742762373123"
+    "htmlSha256": "60e4916e01a853219d5079b1da224da8f291568a8310bb387dd18c1b76e1a1cb"
   },
   "28-python-modules/python-modules-slides.pdf": {
-    "htmlSha256": "f58c49fc971aa70da29e24d061b5e8da58c544021123278f6615d015d88e63fa"
+    "htmlSha256": "e37572a569788b0b666eea87375b539d924b231c0698c597ea48441250a0a134"
   },
   "29-docker-basics/docker-basics-slides.pdf": {
-    "htmlSha256": "50ce743219c7262c2f12361ae08a1a6801de14a6781ada0b00668e22247d1544"
+    "htmlSha256": "6a68cf25ada2934e04dfe566a954b2f9486abaac71d4ac5c578e97ed8ac702c8"
   },
   "30-docker-image/docker-image-slides.pdf": {
-    "htmlSha256": "150a8aeadd67c2a9efcba58593f9ca457eb06957570e9e247ab0c1de81d39c0c"
+    "htmlSha256": "bd8699f50626fe815a28531e7e8aa04c6bc1d006a664f0d010f19dcc6146bbff"
   },
   "31-nginx-basics/nginx-basics-slides.pdf": {
-    "htmlSha256": "634623972b0a4356d08161a00763c06df0a38c94d3d15033f24c77c61d5b546d"
+    "htmlSha256": "0c1717d09277f0e12f0b35f9277a1c6adc6a70e3185b586c7743b4a730f74d1a"
   },
   "32-database-basics/database-basics-slides.pdf": {
-    "htmlSha256": "b673d45990faee72b33979432b1b738fbca9d2047daca75c63fbfacd435b75ee"
+    "htmlSha256": "89f3840c2126b2af5bd60cdd0c01e770a8a25989dd3cc338050d41343f3e2429"
   },
   "33-docker-mysql/docker-mysql-slides.pdf": {
-    "htmlSha256": "6160eda33616a104da8cda8992f199e98cd88ac2ae55e906c4b9c0cb3179d210"
+    "htmlSha256": "a7161ce413b93ffe13c0b1f574879d198cd20d8f3cee05e6870d39c2726b5656"
   },
   "34-docker-postgres/docker-postgres-slides.pdf": {
-    "htmlSha256": "1a457ee3937ad758b481781ec68a1d10c3395700837bff3ca973021460d83d61"
+    "htmlSha256": "b0fa3ed6bd70692c5a257ea0eeb1c76f22cb48ccea16c926c6f411293503d8b0"
   },
   "35-docker-cli/docker-cli-slides.pdf": {
-    "htmlSha256": "0dbd1fe09962d419e02e7eea7bc8b45b9a3c963e0a7d204525df48c15c5bdfd3"
+    "htmlSha256": "d80005c290a432fba3139e287bb91c1122add0e6f5f1d991eb8d45ad45728abd"
   },
   "36-sql-basics/sql-basics-slides.pdf": {
-    "htmlSha256": "0840bfb50a831dc60803458eba5661f681e60c2ffbc687bbee6f38b6096891af"
+    "htmlSha256": "6a40ef389ad7febd3da9b4a4cc69c68fe8b09fe7b53cc858449505590ccdc014"
   },
   "37-sql-constraints/sql-constraints-slides.pdf": {
-    "htmlSha256": "94586ebf2b0b8c79212d552feea7dcd44e25611af8f9026fab4d779e9e3dc26f"
+    "htmlSha256": "7a1cbe86ced7dcda619859f79eebc6ebd1719aa72515e321e1747dc468d4f394"
   },
   "38-sql-case/sql-case-slides.pdf": {
-    "htmlSha256": "20c254c9a1770eb5e84d26d61bad48c8af8e6fcdeb7c72e5c4132ce8f9aec294"
+    "htmlSha256": "3669e14cb2703adde72248ce2e68c157e3312ddf30dfce44722a04a19dc52835"
   },
   "39-sql-aggregate/sql-aggregate-slides.pdf": {
-    "htmlSha256": "28d817842ccc6695a2441416e3571f1a7b0c6e6345f866e3c9cc66892b4fd2cb"
+    "htmlSha256": "2d448d252f40183ca74850306eb5cd887550ac4aaa212d97b599555fdccdac95"
   },
   "40-sql-union-join/sql-union-join-slides.pdf": {
-    "htmlSha256": "b55370f4e9b1762089060b0418540295656d2bba7a46a7016c679e9e4a3ed67b"
+    "htmlSha256": "1624355a782b591054985b5b7ccc040fbaea0688230a75da375714e175ca747f"
   },
   "41-sql-subquery/sql-subquery-slides.pdf": {
-    "htmlSha256": "41486efb58446715ceff84f20c9ebcbeb56865f863568db26c7c12d928b1f858"
+    "htmlSha256": "5c003313949f6968e8e2b57b01709a2d56fb2ceadc4da909165ca29fcc0dbf98"
   },
   "42-sql-insert-select/sql-insert-select-slides.pdf": {
-    "htmlSha256": "ef6d92f3a01a4c55bfe5af7e1c7b4fd6401ed46066b9cbd4a335948834e5701e"
+    "htmlSha256": "8c7ff1c366aef61987ca8ec440062944492fd8a473b2da6ea641df6b05003f52"
   },
   "43-sql-transaction/sql-transaction-slides.pdf": {
-    "htmlSha256": "644c546abeb05bd91801003fbf830258fce30c13ba41aeba29a9564e19300523"
+    "htmlSha256": "7c9118cbb6089ec85f5e9fe0c5a61d6b5af31bf3d94a8da9b5514a45f4c1de27"
   },
   "44-python-postgres/python-postgres-slides.pdf": {
-    "htmlSha256": "cd83aed6541043ecaa6660d31ce551ace5b3468eb5a44bbf7f4de7860923c991"
+    "htmlSha256": "9b5b341336ecf38bc8aace08bb9f87a82085a044bb6a3598a3d1e275331b743d"
   },
   "45-numpy-pandas/numpy-pandas-slides.pdf": {
-    "htmlSha256": "9a7087aad76aaae91fb831289a576ecf2e79820fcc214ed20fc54c51da38f78f"
+    "htmlSha256": "916869633dd3c1e29987ea48d5e5d9df3bf4d47b83fd41ef467fb6b34e3151c8"
   },
   "46-data-cleaning/data-cleaning-slides.pdf": {
-    "htmlSha256": "c9cdbaff24f200d77cc67dd6dd68b7f0fe42877acc7cc59d5ea8274251c2a371"
+    "htmlSha256": "24cf1bea4719aeccb676194d87bd6e7cb86793ac6f9d9726677e8240693aca86"
   },
   "47-plot-data/plot-data-slides.pdf": {
-    "htmlSha256": "079a44dd533fa6c9f4a8e4e599d2b8276e90a771ed2661eb3899ffc3e7b792dc"
+    "htmlSha256": "0898ddb357473603c93fe039153750705c95d119b3feb70bf51e5e365db7a1cf"
   },
   "48-linear-regression/linear-regression-slides.pdf": {
-    "htmlSha256": "e72af79ba7eb0826e5610d72fa186951c17379ee6e3f1fee62d454d32ad783c9"
+    "htmlSha256": "1223650e2f4999de6d8d8e36b50be09dce68b361269a6341c4ccb8fc1a44483b"
   },
   "49-gradient-descent/gradient-descent-slides.pdf": {
-    "htmlSha256": "baf30db4311ab6287e1bfbb2ae995048bc00eec68de42ca43e78d08734853799"
+    "htmlSha256": "df27f3ce93edd40d85d27fbe62f4ccd0e7703827dc1aa3f2e98ce69d32559e2f"
   },
   "50-multiple-regression/multiple-regression-slides.pdf": {
-    "htmlSha256": "bebbfbee54a4174b5a6f55a5fc6707b8c5382df47048542bf797f9fde1bf737e"
+    "htmlSha256": "9e3b57f38317f5a13f5b018d0d4f54b3cfa1642d34ee2579f4b5a484c9198a1c"
   },
   "51-train-test-split/train-test-split-slides.pdf": {
-    "htmlSha256": "c848a14e8ff08c6f7892f8fc5ecfe030760ab2c13cd3ecfd07fe4ee8d0292252"
+    "htmlSha256": "384b045efc1e032852f3c798483f00854c4c095a967d2de273c13762680b123f"
   },
   "52-face-knn/face-knn-slides.pdf": {
-    "htmlSha256": "4831c1efd02676403368df59197652d94bbc011e5f3969700bc8320537e21ea1"
+    "htmlSha256": "b49775e8df993dc5eee2eda950a5079c1233eb4fa250090577b4fdf87d61fbf6"
   },
   "53-logistic-regression/logistic-regression-slides.pdf": {
-    "htmlSha256": "141c29031677ccec201ede728c8cc82b86588b78b6c867238846cb06df3a6df9"
+    "htmlSha256": "a4fe0c7c838cf1a86cdefbeb332ad3ea3d6ec659350eaf34cec235ae2499c8ca"
   },
   "54-html-basics/html-basics-slides.pdf": {
-    "htmlSha256": "d3399f227b12f30bc6649d536fbf988b8b43bc84352f8029d25c9d8536c874d5"
+    "htmlSha256": "59a4024f275a8876d8cf38bccf4f11245b08d4967b1fdd896a5764017c21eaeb"
   },
   "55-html-text/html-text-slides.pdf": {
-    "htmlSha256": "11f4b4efa30fb1104f549b9dc7e7bedf7c385f96cc27dae27422271263fe3925"
+    "htmlSha256": "b7d7187a4fea3f0d1d4a0e6faeb12420866052b5e52c85aeef0da561e9be01b3"
   },
   "56-html-links-images/html-links-images-slides.pdf": {
-    "htmlSha256": "067ca553f1739aaeaba31072bbd88d6900197e32ba3617c69ed38c904a803356"
+    "htmlSha256": "36a0120cb4756fafed9d08d1f643c75e0b1856aac2694d85fb8628e9614c943a"
   },
   "57-html-lists-tables/html-lists-tables-slides.pdf": {
-    "htmlSha256": "d012a5c263e3127e118f33270bbce3b9ad9da8f402374f888b3ce0ee7a760a1d"
+    "htmlSha256": "13a1eed8c4369c28c0e56e8175f2e25d28151d23da401fc766aea6a557917c68"
   },
   "58-html-forms/html-forms-slides.pdf": {
-    "htmlSha256": "992d65d2e29e29e57ebae5dbe1fa47783e61282039f992b6cb4aa0bb58dc7863"
+    "htmlSha256": "014c4b09ec99c85d8093ff1f4ae7aab84c7d552bec7c7e38bd5560f5f96c38ca"
   },
   "59-html-semantic/html-semantic-slides.pdf": {
-    "htmlSha256": "2600a7248bf20b78091a2a34c6b07569acc0c76d57421a5fd44618c0d60a5382"
+    "htmlSha256": "af6a29f69f04f44590f8210d324547256673d232d54aaa6c26fa543d668b445f"
   },
   "60-css-basics/css-basics-slides.pdf": {
-    "htmlSha256": "66e5e16d1edd149867a71d52f5e764140a9613a395ca9e49ba0bdf742b5e3da3"
+    "htmlSha256": "9ab18532e80fcabf14668a058caac9a370575b636d36b7e8d5484a5a6c0713b5"
   },
   "61-css-box-model/css-box-model-slides.pdf": {
-    "htmlSha256": "0c76c29bd32ec3e545787d5a695d6bd8f6b1231aa492cb19ca7e9e5ffae5d8ee"
+    "htmlSha256": "f9e3840e26f5d8643856b1f55a57d1c11077ebe24b4df7168d1722217cc9560c"
   },
   "66-js-values/js-values-slides.pdf": {
-    "htmlSha256": "67e59c8aeaa1d31c4f42cffa9631bb7e250cde10c9a5dbe57ad1bfea17297abd"
+    "htmlSha256": "32b3991b71f305e705444b14201181bd037ca2a9d4bbf65edbca1721713262e1"
   },
   "67-js-conditions/js-conditions-slides.pdf": {
-    "htmlSha256": "f16c17613b7dabaa4a69624ec21a25280cccce5d7fb53642dc7b45d125be9272"
+    "htmlSha256": "1f3f13272ae1fc6e78b1dacd3959bb950665da7f6f850f3d7e85baa89d959cb0"
   },
   "68-js-loops/js-loops-slides.pdf": {
-    "htmlSha256": "d33e44a741eb25d32b9da7b6099a0ea4bc02b3468ef81a6296b1b9f12f3e880e"
+    "htmlSha256": "81c313ac9e25e95c52a97af6858c6d6154b537162311a75d13720017f2899ce2"
   },
   "69-js-functions/js-functions-slides.pdf": {
-    "htmlSha256": "c075cd8bfad3a968c14a5095a2727ab5ef5721d4ed6822d4025346123e52f101"
+    "htmlSha256": "ea3d1e0bc3b10f8f569e7f813675ab80ad7c8d092432b0ece2b5175f7298fd04"
   },
   "70-js-arrays-objects/js-arrays-objects-slides.pdf": {
-    "htmlSha256": "30d088b90a98bfcce2ccbc72949b3de4eea10796ebb0f8e6f4aece5e98def8c4"
+    "htmlSha256": "c15b925170ecb7b6e50d8c31ab925ce8a2f28ad38efa420cd46965c7d4e297a1"
   },
   "71-js-arrays-2/js-arrays-2-slides.pdf": {
-    "htmlSha256": "77bb3c49a748db0f301e687e0cd300314695c89527322f68ba87d749aae2deba"
+    "htmlSha256": "1a4d9b73bf65b4afc31aaee43b2b7d2df20b091b11cfead2354b7275f5bdae2d"
   },
   "72-js-json/js-json-slides.pdf": {
-    "htmlSha256": "95657b26bb5ca72cb9ef19904b8102525d8207d25ae3b9dad0721ad716694d51"
+    "htmlSha256": "ba7bfc4ebd625cbf9c1c59a93fd33e74a45cbe79c7232e7557c61038fff0f6f3"
   },
   "74-js-dom/js-dom-slides.pdf": {
-    "htmlSha256": "f815df8da949ed6377ecd03fe31aabb1034928f3186b11e7bb34940d4b89d701"
+    "htmlSha256": "9cf96af435217753323f63d644a87cf6268d321fa359bb0362fa3936b0338d23"
   },
   "75-js-events/js-events-slides.pdf": {
-    "htmlSha256": "17c32ba2100f6e055339ffc321fcca524b996c25c2ff2a15099013f61860f0f9"
+    "htmlSha256": "4cb73c5ae8e51def86203265646ee15778491d2c6a29c4131b12aa57e77a5187"
   },
   "76-js-try-catch/js-try-catch-slides.pdf": {
-    "htmlSha256": "529c7a63289b879dff793e1d9dd14d1b19ffd8d2b757d1ba74932c82aa76831b"
+    "htmlSha256": "8a3293f6404edb72f08bbc1c52a24b8f55b378b21e421482132821708179d627"
   },
   "77-js-spread-nullish/js-spread-nullish-slides.pdf": {
-    "htmlSha256": "7b6c2df69f7ed02f22444ee503db3d7038b3d5e850a8851101a5b570c510604d"
+    "htmlSha256": "f06d8afa12b4bb6f3d000405489b0e0a97068fa1406c15a70d6d23d8c1b671a5"
   },
   "78-js-async/js-async-slides.pdf": {
-    "htmlSha256": "ba44ea2fa120a5ee5fd63af4a4a945e91a7c0b73d509c78039c4f22f6396ccba"
+    "htmlSha256": "d18c002cf94eb33f54d00124ac7da772dc59abddbb89f33580e447431e85e5a4"
   },
   "80-nvm-npm/nvm-npm-slides.pdf": {
-    "htmlSha256": "452cde73f6a0b79adefd0b2835dc81a1167f02884c9130c043b47a97d5d18b95"
+    "htmlSha256": "d10bf686817a411e55496c40763c148edcc91976e89219451c48f129d763913f"
   },
   "81-vite-react/vite-react-slides.pdf": {
-    "htmlSha256": "6be3aa923262ed2063f700df54ff60fd121666c3134aee836a3a1778aede4a9d"
+    "htmlSha256": "484eb942586aae26647eda030ecd8462311dacfbe155679efd09d30a8d43d514"
   },
   "82-react-structure/react-structure-slides.pdf": {
-    "htmlSha256": "6176178c1e4e96dcf33581a7ffa1183bc5716d7199704153f27f4f21d0a20dd1"
+    "htmlSha256": "73199dfccd0d826fdcd9d0cb77d0bec9be3648bb4bfb2e9a239d4d29dec89a40"
   },
   "83-ts-basics/ts-basics-slides.pdf": {
-    "htmlSha256": "e88e74576e7a7e5735b8b9779b635840b0ffa95e4d7c717547a63c032a294709"
+    "htmlSha256": "cf4ddf1889800e9c8f25f9bf32b678ce3d53df553d8977d2820655ef66c4165b"
   },
   "84-tailwind-css/tailwind-css-slides.pdf": {
-    "htmlSha256": "1e49b6a15eeeb43e89f2cd07d05327316e804a1b3026ab304f6a6a6b3392926b"
+    "htmlSha256": "1b458d6de7906666fb67986f83277220cc995c9ce9e619849a730fd6bc21b48d"
   },
   "85-react-components/react-components-slides.pdf": {
-    "htmlSha256": "8849c6a1a46ef95ca17c3952036d46589de4af2d7954ddecf8e169fb57d70065"
+    "htmlSha256": "afece0b2a3e53b2353f6517886147a7e6fc3040704106eceadc7014da616de44"
   },
   "86-react-props/react-props-slides.pdf": {
-    "htmlSha256": "fbe96d2f8a338ce86bed5799afa703d89d48d5adefb68bac20008bff1d59e588"
+    "htmlSha256": "c7ebac61ac835a65b4d01805d609c631cb908ee0aa391e385e8ae163e2e74fde"
   },
   "87-react-lists/react-lists-slides.pdf": {
-    "htmlSha256": "173be1f2940d95ddab2bb262194c6925a757d241d3fcd925091f7ef5c29e9594"
+    "htmlSha256": "b3f469a988c7ceeb2ea7074f51cd897665d966257c1c88fca7a4ce5c567a295b"
   },
   "88-react-state-effect/react-state-effect-slides.pdf": {
-    "htmlSha256": "b09d4f876d52056feb7c5b6fff9ae42bbf5c9df4cb529376e8c1b8a085e3d946"
+    "htmlSha256": "87ca8ffed2e97f952e11929f5466a20e17d2323a6f0042c20a2789bcce30f805"
   },
   "89-react-function-props/react-function-props-slides.pdf": {
-    "htmlSha256": "e74ac49021d96a753552e832a19ea840f367fe423a15ea4525d761ef139c7ed8"
+    "htmlSha256": "d0d0689c622260abffe698c31f59f387f32b4557a77bec36c81e43d0fe48d8b8"
   },
   "90-react-filter/react-filter-slides.pdf": {
-    "htmlSha256": "d96aa80f89c7a1c5296f6cbfc32cff4ad9a5d7827fc5f93eae9a182bdc8f3b11"
+    "htmlSha256": "b012d1a4268e0da97449157fcfa489c4519d02636c7b784a81fd6e2232cfee4b"
   },
   "91-react-localstorage/react-localstorage-slides.pdf": {
-    "htmlSha256": "dff84d0a54e1866f643f9106c981845632120eeda11d13cd1dceac1f67bdbc48"
+    "htmlSha256": "edfd4b17f54a98b0fdfbeceb15e9f38cac97e7f3084240e23e3eb2141180fc5e"
   },
   "92-react-fetch/react-fetch-slides.pdf": {
-    "htmlSha256": "6868720fd8a23911026291525442535027a91b571ab24439d622723b27c01435"
+    "htmlSha256": "5f7ecedf3a654c53621f6474089c9f2f6728bc81cfa3df1bf31578b4a8c0081a"
   },
   "93-react-loading-error/react-loading-error-slides.pdf": {
-    "htmlSha256": "135a55d89638c1c2285ae05b1180aa712585964d9a5b88c5451f4641a4dbffc7"
+    "htmlSha256": "9cd3b46a872be39b08228e8da5af0cc3e7f0bbdeac9edf6fa6ec92352e412b7f"
   },
   "94-why-nextjs/why-nextjs-slides.pdf": {
-    "htmlSha256": "5ee0a35c8e7284eb2c14a0c14d9347a17d4de3910aa05841fae316cc4013e607"
+    "htmlSha256": "609b859a3dfc88cdb0a517f6438090af77c979bf7d20650e2f7a4b66e2d80bc4"
   },
   "95-nextjs-setup/nextjs-setup-slides.pdf": {
-    "htmlSha256": "d3e05f3e99e2e3a3c63882bb49ec929a85bc8d3c3ae0cc4c61855318a6d848be"
+    "htmlSha256": "e03367aee4dbf0d193a6f65d9a097e8d28c886d7fb22e2824da292c7da531f5d"
   },
   "96-next-routing/next-routing-slides.pdf": {
-    "htmlSha256": "857aa21ff74aca6f1c0fce1eb45b4ffc6e0fa84fad61592e6a3428a89780175d"
+    "htmlSha256": "172633ccfc0eb914f7ec0710809886ca8b2b644a3985489f617097d74a36fab7"
   },
   "97-next-special-files/next-special-files-slides.pdf": {
-    "htmlSha256": "ff38dec9256c88295ad295c8aefc4f7225640d1c604f56bbf76ac1aa785f1fb8"
+    "htmlSha256": "36a25baaf5229b210bd8c0fe00b397286efcf15054ab9193bb3eaf04607e785b"
   },
   "98-next-server-client/next-server-client-slides.pdf": {
-    "htmlSha256": "c6451649f78e7eba3c04b04c836a6d17671c5d5fd0c14eee9db5e385caa89bd7"
+    "htmlSha256": "0c9a113989b1de42c3009dc93fec77967c45d4aff87758c9db2eb94141c60641"
   },
   "99-next-fetch/next-fetch-slides.pdf": {
-    "htmlSha256": "0c63a047f48d81e14623a71ab5c984998df7673670f065beb398bf8b54dcc194"
+    "htmlSha256": "6c83f9cd101cd4fc9b635a63c332b7c90b19b1b22a18d001a3ac3f04c0063d0c"
   },
   "extras/terminal-path-help/terminal-path-help-slides.pdf": {
-    "htmlSha256": "2c5b3b2b645f39bbecb1d74179c9125527ab366bb6226e7f575f304e67c95001"
+    "htmlSha256": "9fc14ef652561a1c70c51d81c5925134c28509081190f63bf3adb90c95eb64fe"
   },
   "extras/agent-harness/agent-harness-slides.pdf": {
-    "htmlSha256": "6d066a5210f5bef08479324498e5f4cbf3ead26d23c744981ff1dfa1cae0800a"
+    "htmlSha256": "e645d07d94a7bd5485aef1e2085ffe348d9134d8e90e5c976414b2c22810fdeb"
   },
   "100-next-cache/next-cache-slides.pdf": {
-    "htmlSha256": "706577e10714810c8586c2672fd6a1cf5cee631c09db266ab47f524a1521b56b"
+    "htmlSha256": "13392d40e4d54b9e8098be4b79d24d61af399e8db486abc0e6602077f0c9a45c"
   },
   "101-next-metadata/next-metadata-slides.pdf": {
-    "htmlSha256": "64ecdb2137638703df7799437b108488ce7ad0992bb62e99ecfd163bfe25e39b"
+    "htmlSha256": "ee0ebe5b61b7d6cd2dddcc847f84527a42bc1be92936a5e5f783f8edd42ba372"
   },
   "102-next-assets-env/next-assets-env-slides.pdf": {
-    "htmlSha256": "f9107f422bf88521619ef3ae91ed339d145206c2a976060a8235fdafa6475989"
+    "htmlSha256": "083b1a7febb15eb56394c51054b449a488d4c3f1f3ce2a57818ad63dc17e7815"
   },
   "103-next-deploy/next-deploy-slides.pdf": {
-    "htmlSha256": "6b0ddc50f59df118f4be377fd0d9a5f8c7c213e2451e6eeb60280b03ee83b0a1"
+    "htmlSha256": "9251680f363437ecb4cfbf295ce34fdc2bfb8945d029e2b4b9a2d07b8c53523f"
   },
   "104-next-server-actions/next-server-actions-slides.pdf": {
-    "htmlSha256": "12894cefd400f198b4bc034fa4db7ec7b50829c69963221c28b1223f034f758c"
+    "htmlSha256": "4d2a534e8178488eee8d7e58fae29d1aa472fdf5e52a07287c582a68b55a8b58"
   },
   "105-next-action-state/next-action-state-slides.pdf": {
-    "htmlSha256": "4a38fafa2cd2510e42c638f95b454b798c936381ae895a1572d050ab38ac5942"
+    "htmlSha256": "be38b9887af2bfc11845753b1d35e40dd90b015bf8e18a9973bcbb543043dd68"
   },
   "106-next-optimistic/next-optimistic-slides.pdf": {
-    "htmlSha256": "4b82060c82c15581b42a279d0dd8a52730d472d5f537e40b419b01e9d15007cd"
+    "htmlSha256": "0b16db297632da6a38d643c4211822ed8d6c6b3f7c7c113e23393674ac758bfc"
   },
   "107-next-http/next-http-slides.pdf": {
-    "htmlSha256": "1299f4cfe45d57e6aafca589a3b7e7d5751a6e4e1c5652d269f9d63aca49de68"
+    "htmlSha256": "cdea4fec32f5daf19bda52b9d60d441cbeb7bd395ce8c5a782517f0613822871"
   },
   "108-next-url-state/next-url-state-slides.pdf": {
-    "htmlSha256": "3c285c6737bbf4893e3a421af866991e78dc3d38cd48a55260b7e09c45a47089"
+    "htmlSha256": "86f308bb0fcf1dd15fc091ad3d030e269d3bf6f835c9d6334be8c6fbcb186527"
   },
   "109-next-zustand/next-zustand-slides.pdf": {
-    "htmlSha256": "0c89d2e696cc933b867e503db8ee675dd191f6f64fe655c1e6874c0eee37b3ff"
+    "htmlSha256": "0733453e06c2edcbd908d7b6d0577134b4e7795f0b6543c47a47b1e271740a92"
   },
   "110-next-tanstack-query/next-tanstack-query-slides.pdf": {
-    "htmlSha256": "72dfa081164b4aa66e3c8c09cf574ba8f449ab3903f43961f55f6734147656e6"
+    "htmlSha256": "58068a6fa9d4a8a5d4311dbf4453e586d6b636a5db0c847a6c27c6accec5a87e"
   },
   "111-next-query-mutation/next-query-mutation-slides.pdf": {
-    "htmlSha256": "ffd1b931f87915652ed47c592ddaf81552323520edfdef4b4148d305382077a8"
+    "htmlSha256": "65320b3552e8da9ce864171f2536c8da8aacade8401bf32296b5b5ab11ed7c2c"
   },
   "112-next-cafe-order/next-cafe-order-slides.pdf": {
-    "htmlSha256": "885efc0047186830d853fa23918deddb2457711e528e47540727c01abf455663"
+    "htmlSha256": "2deaab7bfe6976849153e9661a1de69785b38db3eb243c2db243e7e09c6148e7"
   },
   "113-supabase-intro/supabase-intro-slides.pdf": {
-    "htmlSha256": "d42e286d00a82835f5020362f2b35117b5e62a8a8e5d1a6bf07cc2d974551ff2"
+    "htmlSha256": "6ec34590f304052c05e419281c70c052580fc0206f1343653f075efcf45c7401"
   },
   "114-supabase-database/supabase-database-slides.pdf": {
-    "htmlSha256": "5fb4defc39615bfe3822dc09b0a50c9f247ead65266e2030bb37ad3a30b5da94"
+    "htmlSha256": "30fc5bf5899144f5dfdea3b534ceebaa4ee922237ccffd77e9ca001766db64cc"
   },
   "115-supabase-auth/supabase-auth-slides.pdf": {
-    "htmlSha256": "2682f87d290dc86bc6fa35cff77ec67171b3fe6ee21d216c8dec51fa9c56e434"
+    "htmlSha256": "e9c1b72b06f137ad0a3b02eb19cf117d166661e55de7d1ac4f3021f00c191038"
   },
   "116-supabase-storage/supabase-storage-slides.pdf": {
-    "htmlSha256": "ec001542550e69aec1b439c6fc703fc63f0f7f8ba8c9ac2358375bb17dabd8c7"
+    "htmlSha256": "3c695bfe54248f47d12e767b6275bc951ab387803ec1b3efff361b70766e8f42"
   },
   "117-firebase-intro/firebase-intro-slides.pdf": {
-    "htmlSha256": "7e7fff8c0c7b716377d951084a13591e7e0fb1914c0e1087b7c00850dd48bd82"
+    "htmlSha256": "9671a6575dedb1b62dad1ee5e8bf277ca8e8a494aab2bf775af431d24ad18ab5"
   },
   "118-firebase-firestore/firebase-firestore-slides.pdf": {
-    "htmlSha256": "0ad9bf4b2790365af7df25ed5ce7abf679b1c5ad1acd836a95846d667c60679e"
+    "htmlSha256": "6dc2e7d4ba538fa6b08e4462718960a34f139d1cdec7c0d6053003a091401614"
   },
   "119-firebase-auth/firebase-auth-slides.pdf": {
-    "htmlSha256": "55ef01906697bc4e28bd805fed8d976f3b1eeda977ab5652b1c28f77c3f7eac6"
+    "htmlSha256": "0fad1baccf39234b49828215aefcef76f8dd0def9e0cea510b2021ef58f9fc22"
   },
   "120-firebase-realtime/firebase-realtime-slides.pdf": {
-    "htmlSha256": "22097e4559ba553fdc0190b9c9d28e637beb0236b0aaaa18e88105f4cbf7ce35"
+    "htmlSha256": "0dda7ac640444e9ee1db3783918e331bea1529f0b2473beae604d5c5126d350d"
   },
-  "extras/team-repo-setup/team-repo-setup-slides.pdf": {
-    "htmlSha256": "5e0e854bddc9220869814a09c550a38b55342e01c102cde24211b29f734eca4b"
+  "121-team-repo-setup/team-repo-setup-slides.pdf": {
+    "htmlSha256": "b0f7e4d2563ca004170f96918a6fe53d92e4e2f142ee383a2b91fa92a660dbf3"
   },
-  "extras/pr-review/pr-review-slides.pdf": {
-    "htmlSha256": "4040214436efe5c9a0935fa624efccd2bedcbefccd94eb9d59051441498ff95b"
+  "122-pr-review/pr-review-slides.pdf": {
+    "htmlSha256": "7389b370b06c7d3c5cfa10a863cead71a31d41e87922b92978ebe3e8ad423a5b"
   },
-  "extras/issue-planning/issue-planning-slides.pdf": {
-    "htmlSha256": "8067d0b9324296c7a73f7026965d39ca2c1d8336066d904ebdf6c9279210f538"
+  "123-issue-planning/issue-planning-slides.pdf": {
+    "htmlSha256": "648d8b3ac2723537223c523ec7cc2fd9c26ac03f22d78a6951ca0c59b6f1439c"
   },
-  "extras/after-pull/after-pull-slides.pdf": {
-    "htmlSha256": "d31a4eadfbc57fa45475154bfcc7f0dbc8d8db6c266c8736ff730f9e23174294"
+  "124-after-pull/after-pull-slides.pdf": {
+    "htmlSha256": "a9b7aa7c3dbcf2162411666bec3b8ee548cc646b8005f1a1f7318412134d2eba"
   },
-  "extras/secrets-sharing/secrets-sharing-slides.pdf": {
-    "htmlSha256": "8f9b0b80e4115d6453d987d747374c15e4e5cf252ed42257914b61d79af9763d"
+  "125-secrets-sharing/secrets-sharing-slides.pdf": {
+    "htmlSha256": "cb260a262ac1950ef1fa215729f0d20c79624c2d6113630580f9b1edf3e133b8"
   },
-  "extras/undo-after-push/undo-after-push-slides.pdf": {
-    "htmlSha256": "683234ce261d3d473100054a23eea56fa52cf444b11a43b419cc66be3e84907a"
+  "126-undo-after-push/undo-after-push-slides.pdf": {
+    "htmlSha256": "eb113d8a63b11af5eaded672876ce22579caf3eaee752a1eee42580b29946993"
   },
-  "extras/history-search/history-search-slides.pdf": {
-    "htmlSha256": "f2236296acef11b9dbd12b3727ea16259eaa393d6509fc69c85e96f3b4af045d"
+  "127-history-search/history-search-slides.pdf": {
+    "htmlSha256": "27d2e66fbbdfaef4e5e42d906677b9b7be5eebbb912c82554c1373aa92594d01"
   },
-  "extras/mixed-os-team/mixed-os-team-slides.pdf": {
-    "htmlSha256": "6c76764d86dd90a35cd659c1ba9ab0200f6e74de44133205cf834e96038d6487"
+  "128-mixed-os-team/mixed-os-team-slides.pdf": {
+    "htmlSha256": "901e21dfbec83622867e7040f672c08cf095b8213b0fdc8218771396b381b967"
+  },
+  "62-css-flex/css-flex-slides.pdf": {
+    "htmlSha256": "842fa4c1d7e38511c7d94afb39a0a8751553f253869b672f62f5e58e2393e9fb"
+  },
+  "63-css-grid/css-grid-slides.pdf": {
+    "htmlSha256": "72ecebe3dbc95b0e39887e6108e155fc202d9f4b3e138cd916efde6a6ae9a2c2"
+  },
+  "64-css-responsive/css-responsive-slides.pdf": {
+    "htmlSha256": "32dd586d211a6d1e526906bb5b592b4652849ec95e27d5b364b4851a43c9b4a4"
+  },
+  "65-css-finish/css-finish-slides.pdf": {
+    "htmlSha256": "cd2a7e218f1fd8bed8284b9bc3020a200e008e2beb696f2e2e4996f1c49b34fb"
+  },
+  "129-python-errors-files/python-errors-files-slides.pdf": {
+    "htmlSha256": "717e1c0a02da87ed372c59df96adc3a32e492b873c8424f63e5338454fbc02de"
+  },
+  "130-http-rest/http-rest-slides.pdf": {
+    "htmlSha256": "8b8085be8ee92d4baa27a7995d7480efb0e9f6445a5ffee2c512ae33a1787eda"
+  },
+  "extras/react-how-web-works/react-how-web-works-slides.pdf": {
+    "htmlSha256": "3b350d90f4b98c22c47b0b0c3e65010ab98c6d9a1870df5f14cfe68d368713ba"
+  },
+  "extras/react-why/react-why-slides.pdf": {
+    "htmlSha256": "217b29a758ce1a1a24a244f14e3bb17138d46cf0d56658c38eca99cce20915e6"
+  },
+  "extras/react-internals/react-internals-slides.pdf": {
+    "htmlSha256": "872430a1e5662d9a91fb9263099c1c63c4944e495039f79832e99ad2003c0a73"
+  },
+  "extras/react-js-runtime/react-js-runtime-slides.pdf": {
+    "htmlSha256": "a3565e550d7bfac35e03a6094105f5d055eaaa1b214fe44327f57ae713a7f9fa"
+  },
+  "138-llm-how-it-works/llm-how-it-works-slides.pdf": {
+    "htmlSha256": "ba3bec4e17aabd81b3ff684db44402978945ff0ee377d0a4084a0d4bc27bafee"
+  },
+  "139-llm-first-call/llm-first-call-slides.pdf": {
+    "htmlSha256": "72c6dd0c257649986b5ae8dbfa9565a7c17a88468b055a7d2f0b8eadc05d9067"
+  },
+  "140-llm-conversation/llm-conversation-slides.pdf": {
+    "htmlSha256": "8d29bc7eaca6a87e0f159ef97eab41854c4d0b898a9795d6132952d9a6949af0"
+  },
+  "141-prompt-four-parts/prompt-four-parts-slides.pdf": {
+    "htmlSha256": "c2443e8211a83a7a7fde70f94bded067df4e2cfe656cec4eb7ef3a448b128363"
+  },
+  "142-structured-output/structured-output-slides.pdf": {
+    "htmlSha256": "b0551e08272f4472a7dc8ef6dd08538b287afa35c47dbf3795b8928b55cd7498"
+  },
+  "143-prompt-eval-injection/prompt-eval-injection-slides.pdf": {
+    "htmlSha256": "7072a544fe3fbc5b2f164fa4f218bd8e79dfc79acdbf4b2da103f97ce7d0f962"
+  },
+  "145-why-rag/why-rag-slides.pdf": {
+    "htmlSha256": "83f1aa72676c452a2a8d91d91bd863493c73f8a6c445c684f97cc2b769ba3c7a"
+  },
+  "146-embeddings/embeddings-slides.pdf": {
+    "htmlSha256": "fed77b67819f1acce25c9f9082905dd72069dbe1cfb0ee29a517436e04427d9b"
+  },
+  "147-chunking/chunking-slides.pdf": {
+    "htmlSha256": "c45f50b031ddb563d3aebf2b5f27b3cd12f1b88965548ee4383238371916e2fd"
+  },
+  "148-pgvector/pgvector-slides.pdf": {
+    "htmlSha256": "ad2ad820d9ceee296de14020b57e1dd04a53bee2c22fd2b4558ac979c16d771e"
+  },
+  "149-rag-answer/rag-answer-slides.pdf": {
+    "htmlSha256": "30b33356be0b842ac691202cb1c35f2a62293114f0fd363507477221fa06aace"
+  },
+  "150-search-quality/search-quality-slides.pdf": {
+    "htmlSha256": "e477f5fd0a8016b6579cc720615fadd8a62b7c1f30ac30db98e722777864162a"
+  },
+  "151-rag-eval/rag-eval-slides.pdf": {
+    "htmlSha256": "624550ac35380f2e8ae47e187ec8c0450dd3636d46d9304ddb1ef46b0548d533"
+  },
+  "152-graph-rag/graph-rag-slides.pdf": {
+    "htmlSha256": "09b563d5872d96075c2599978d894defa718346182c7ccd96e9ce72d6a7b2ed3"
+  },
+  "153-tool-calling/tool-calling-slides.pdf": {
+    "htmlSha256": "ba52c712f9f14233ab84a6d141b6a288ad2e2980b3931d7d5d54f1a215334bb8"
+  },
+  "154-mcp-why/mcp-why-slides.pdf": {
+    "htmlSha256": "0695eb201812bed078adc6d38026c97f1dca98edfdd6194c26a56d4e8e3b7aa0"
+  },
+  "155-mcp-server/mcp-server-slides.pdf": {
+    "htmlSha256": "f29d4a3ba1e389a447fd6ffb150daa5903d38160300e26bbf688b4bf71330744"
+  },
+  "156-mcp-resources-http/mcp-resources-http-slides.pdf": {
+    "htmlSha256": "a357a26144bd2385a89b52c86043b818bbe4b00324df8cd4a73787e63d3576d8"
+  },
+  "157-mcp-client-security/mcp-client-security-slides.pdf": {
+    "htmlSha256": "b969f46e11b408b693d8a9ae31ba43e0b56f912dc42aa903afb381aa8de09cec"
+  },
+  "158-why-framework/why-framework-slides.pdf": {
+    "htmlSha256": "afbb2ee50143f6f6f080b0ee84158708dcf121e3863f39eaf125297069ac1539"
+  },
+  "159-langchain-basics/langchain-basics-slides.pdf": {
+    "htmlSha256": "e08c428648ae00c3e591aeb775a2b1ce29e249be09b748fd25ab6a81fc9334a2"
+  },
+  "160-langchain-rag/langchain-rag-slides.pdf": {
+    "htmlSha256": "7c3979581b0ff72113e67c3d65ba4060221dc03f0228d34d643cad4570a15978"
+  },
+  "161-langchain-agent/langchain-agent-slides.pdf": {
+    "htmlSha256": "d487332c4c16b3e942779cca68244e8c876e8ddd57f83e3b792e0b3ce4a64277"
+  },
+  "162-langgraph-state/langgraph-state-slides.pdf": {
+    "htmlSha256": "f1ab146dadf6c03ac0dd26bb3346b03b7bd63d70d0e986ffd555a890830ac40f"
+  },
+  "163-langgraph-interrupt/langgraph-interrupt-slides.pdf": {
+    "htmlSha256": "050bb3e9b5c085c82785a5729876b6a8a658bbd3a73e557656ebeb3754803ecd"
+  },
+  "164-langsmith/langsmith-slides.pdf": {
+    "htmlSha256": "94bae9a24e2e04c821c44346c7b8e3547f263db8e809a122a315a286953918ff"
+  },
+  "165-workflow-vs-agent/workflow-vs-agent-slides.pdf": {
+    "htmlSha256": "61b089b10e617ead5d8b795d6167dde70bc89b7c5c8801d7fdc712b146c7e1b5"
+  },
+  "166-harness-rules/harness-rules-slides.pdf": {
+    "htmlSha256": "93f4524b916f0f8f4399b3c88e714d2dce1ab16de3d9650eb7cb8d85c63554fc"
+  },
+  "167-harness-skills-hooks/harness-skills-hooks-slides.pdf": {
+    "htmlSha256": "501ffe6c62bda78329d95061cc2ccba35293f7b597fdf12e201d373b9beee4ff"
+  },
+  "168-harness-in-code/harness-in-code-slides.pdf": {
+    "htmlSha256": "a45528613bf99af16aea8bd008c50cca24beae9b35513670386ff87795a949a6"
+  },
+  "169-subagents/subagents-slides.pdf": {
+    "htmlSha256": "d64ad49faf9dc9de647327f80b74e74b38e6627f915288199b26052862a55896"
+  },
+  "170-llm-cost/llm-cost-slides.pdf": {
+    "htmlSha256": "669fee4cc0a78e59b611ebb591107b5504c465e22fff346d371e999b9745be2b"
+  },
+  "171-tracing-logs/tracing-logs-slides.pdf": {
+    "htmlSha256": "8800d410e4a06764c03b9fc86d1666e71e042ae24645485f23690ebb1046195f"
+  },
+  "172-eval-ci/eval-ci-slides.pdf": {
+    "htmlSha256": "cfb088050d13e5b19196298411dbceccbfd1c9b84d4e8205cef42a838ced9606"
+  },
+  "173-guardrails/guardrails-slides.pdf": {
+    "htmlSha256": "421c2c116823c3f2993ea556ab97a3eb15979f8a35c4db1c4268029cc9e2a2f1"
+  },
+  "174-versioning-deploy/versioning-deploy-slides.pdf": {
+    "htmlSha256": "5ce14e5a4b0be36d01694d7fb4b535ace3490fe88760cd90ae0be6f638477d5b"
+  },
+  "extras/ai-branding/ai-branding-slides.pdf": {
+    "htmlSha256": "e5e09972d734dfaee7d51d91a867bfba8e49516db5eb121c233ec360a16fda51"
+  },
+  "extras/dev-setup/dev-setup-slides.pdf": {
+    "htmlSha256": "2910b876f9771e5cd1b57712cd268a887e6c803969dd136d23c7ca38e3a703c0"
+  },
+  "175-python-cli/python-cli-slides.pdf": {
+    "htmlSha256": "065af168854a6c9abe950f55572dfbf6b9549fda25925af7642495e9c5f25418"
+  },
+  "176-pytest/pytest-slides.pdf": {
+    "htmlSha256": "edf639e1163d5b0bc3fedea0cde8f2d2f686136f187d3fad6ca6fdc512593bfd"
+  },
+  "177-auth-session/auth-session-slides.pdf": {
+    "htmlSha256": "4ba0292453a75ee46f23d1c948b4d606addb721ac5b91a41acf44260ae7e9862"
+  },
+  "178-retry-idempotency/retry-idempotency-slides.pdf": {
+    "htmlSha256": "01098d45f116619c4710b2257ee1a91a7e28be3d57a4f4b8875ada8d88c0d73e"
+  },
+  "179-classification-metrics/classification-metrics-slides.pdf": {
+    "htmlSha256": "d6ad25de6870cd0efbdb0a7d56ab458893197e450dd557ec69eb3664b8bca65d"
+  },
+  "188-git-conflicts/git-conflicts-slides.pdf": {
+    "htmlSha256": "de81e5c636a6bd0b1a9dc88bd86102bab8916b08167f2404aa407907e323977b"
+  },
+  "131-fastapi-first/fastapi-first-slides.pdf": {
+    "htmlSha256": "1d33aa90a5c477730478cd226a3da227f4c13e50a89a793deddd3ed62c09533d"
+  },
+  "132-fastapi-params/fastapi-params-slides.pdf": {
+    "htmlSha256": "a619e84907799466d65eec0e324d1bc24f1e1b63d950b408fa15494732ce83b7"
+  },
+  "135-fastapi-crud/fastapi-crud-slides.pdf": {
+    "htmlSha256": "0d24b067b9fd1fb26b31fea4cec00cc5cf23a2ad4a7f9bca0af57b0ed42ef503"
+  },
+  "136-fastapi-postgres/fastapi-postgres-slides.pdf": {
+    "htmlSha256": "eae9dde38a129a7600f424b4f494b48d544513ef42997597cc20d31b76fad9b0"
+  },
+  "137-fastapi-frontend/fastapi-frontend-slides.pdf": {
+    "htmlSha256": "d8e7c14b08c87f19774032cefba9f4dced0e19c5d201a9ed0f3d2fb553c059b4"
+  },
+  "133-fastapi-body/fastapi-body-slides.pdf": {
+    "htmlSha256": "bc31eeba2c47cc22efcae824cf9a8952f5f2378d006a99704f9ce83a5e5b9332"
+  },
+  "134-fastapi-errors/fastapi-errors-slides.pdf": {
+    "htmlSha256": "61f102b5aafaffb41768aab6e772f6d6a987167a3a2c6bea654c725225d26895"
   }
 }

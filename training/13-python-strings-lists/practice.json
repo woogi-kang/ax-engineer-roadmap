@@ -14,7 +14,7 @@
     "합계 33500"
    ],
    "page": 3,
-   "title": "12에서 배운 것만으로 찍으면 칸이 들쭉날쭉해요",
+   "title": "1강에서 배운 것만으로 찍으면 칸이 들쭉날쭉해요",
    "part": "들어가기"
   },
   {
@@ -193,7 +193,7 @@
     "1,234,567원"
    ],
    "page": 16,
-   "title": "세 방식 모두 콜론 뒤 모양은 같아요",
+   "title": "format()과 f-string은 콜론 뒤 모양이 같아요",
    "part": "1. 문자열과 출력"
   },
   {
@@ -551,10 +551,10 @@
   {
    "id": "r4c2",
    "chain": "r4",
-   "code": "print(\"=\" * 33)\nprint(f\"{'우리 카페':^31}\")\nprint(\"=\" * 33)\nprint(f\"{'메뉴명':<7}{'단가':>6}{'수량':>3}{'금액':>8}\")\nprint(\"-\" * 33)\ntotal = 0\nfor menu, price, qty in orders:\n    print(f\"{menu:<10}{price:>8,}{qty:>5}{price * qty:>10,}\")\n    total += price * qty\nprint(\"-\" * 33)\nprint(f\"{'합계':<6}{total:>25,}\")\nprint(\"=\" * 33)",
+   "code": "print(\"=\" * 33)\nprint(f\"{'우리 카페':^29}\")\nprint(\"=\" * 33)\nprint(f\"{'메뉴명':<7}{'단가':>6}{'수량':>3}{'금액':>8}\")\nprint(\"-\" * 33)\ntotal = 0\nfor menu, price, qty in orders:\n    print(f\"{menu:<10}{price:>8,}{qty:>5}{price * qty:>10,}\")\n    total += price * qty\nprint(\"-\" * 33)\nprint(f\"{'합계':<6}{total:>25,}\")\nprint(\"=\" * 33)",
    "expect": [
     "=================================",
-    "             우리 카페             ",
+    "            우리 카페            ",
     "=================================",
     "메뉴명        단가 수량      금액",
     "---------------------------------",
@@ -580,6 +580,42 @@
    "page": 38,
    "title": "주문 메모 한 줄을 정리해서 다시 글자로",
    "part": "3. 영수증 만들기"
+  },
+  {
+   "id": "r5c1",
+   "chain": "r5",
+   "code": "a = [3, 1, 2]\nb = a.sort()\nprint(a)\nprint(b)",
+   "expect": [
+    "[1, 2, 3]",
+    "None"
+   ],
+   "page": 25,
+   "title": "새 리스트를 만드는 것과 원래 리스트를 바꾸는 것",
+   "part": "2. 리스트, 튜플, for"
+  },
+  {
+   "id": "r6c1",
+   "chain": "r6",
+   "code": "cart = [\"coffee\", \"latte\"]\nbackup = cart\ncart.clear()\nprint(\"백업:\", backup)",
+   "expect": [
+    "백업: ['coffee', 'latte']"
+   ],
+   "page": 25,
+   "title": "새 리스트를 만드는 것과 원래 리스트를 바꾸는 것",
+   "part": "2. 리스트, 튜플, for",
+   "diff": "이대로 실행하면 백업까지 비어요. cart를 비워도 backup에 주문 두 개가 남도록 둘째 줄을 고쳐 보세요."
+  },
+  {
+   "id": "r7c1",
+   "chain": "r7",
+   "code": "menu, price = (\"coffee\", 4500, 2)",
+   "expect": [
+    "ValueError: too many values to unpack (expected 2, got 3)"
+   ],
+   "err": true,
+   "page": 30,
+   "title": "튜플 값을 변수 여러 개에 한 번에 꺼내 담아요",
+   "part": "2. 리스트, 튜플, for"
   }
  ]
 }

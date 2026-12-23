@@ -1,12 +1,12 @@
-# 72 · JS 7: JSON으로 데이터 저장하고 주고받기
+# 자바스크립트 7강 · JSON 다루기
 
-> 70에서 장바구니를 객체 배열에 담았지만, 프로그램이 끝나면 객체는 사라지고 글자에 붙이면 `[object Object]`가 돼요. 이번에는 객체를 JSON 글자로 바꾸는 `JSON.stringify`와 글자를 다시 객체로 되살리는 `JSON.parse`를 배워요. 그 글자를 Node의 `fs`로 파일에 저장하고 읽어서, 껐다 켜도 남는 장바구니를 만들어요. 실습은 66에서 만든 `~/js-basics` 폴더의 `main.js`를 이어서 고쳐요.
+> 5강에서 장바구니를 객체 배열에 담았지만, 프로그램이 끝나면 객체는 사라지고 글자에 붙이면 `[object Object]`가 돼요. 이번에는 객체를 JSON 글자로 바꾸는 `JSON.stringify`와 글자를 다시 객체로 되살리는 `JSON.parse`를 배워요. 그 글자를 Node의 `fs`로 파일에 저장하고 읽어서, 껐다 켜도 남는 장바구니를 만들어요. 실습은 1강에서 만든 `~/js-basics` 폴더의 `main.js`를 이어서 고쳐요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/72-js-json/js-json-slides.html) · [PDF 받기](https://axroadmap.com/decks/72-js-json/js-json-slides.pdf) | [71 · JS 6: 배열 다루기 2 (자르기, 정렬, 합치기, 풀어 쓰기)](../71-js-arrays-2) | [74 · JS 9: DOM으로 화면 바꾸기](../74-js-dom) |
+| [브라우저로 열기](https://axroadmap.com/decks/72-js-json/js-json-slides.html) · [PDF 받기](https://axroadmap.com/decks/72-js-json/js-json-slides.pdf) | [자바스크립트 6강 · 배열 메서드](../71-js-arrays-2) | [자바스크립트 8강 · DOM 조작](../74-js-dom) |
 
 <!-- /curriculum:top -->
 
@@ -16,16 +16,16 @@
 - `JSON.stringify`로 객체와 배열을 JSON 글자로 바꾸고, `null, 2`로 들여 써서 읽기 좋게 만들 수 있어요.
 - JSON에 담기는 값 여섯 가지와 JS 객체보다 엄격한 규칙(큰따옴표, 끝 쉼표, 주석)을 알아요.
 - `undefined`와 함수가 JSON에서 빠지거나 `null`이 되는 것을 알아요.
-- `JSON.parse`로 받은 글자를 객체로 되살리고 70의 `filter`, `map`을 이어서 쓸 수 있어요.
+- `JSON.parse`로 받은 글자를 객체로 되살리고 5강의 `filter`, `map`을 이어서 쓸 수 있어요.
 - `fs.writeFileSync`, `fs.readFileSync`, `fs.existsSync`로 `.json` 파일을 저장하고 읽을 수 있어요.
 - parse를 빼먹은 `undefined`, 따옴표와 끝 쉼표의 `SyntaxError`, `ENOENT`를 읽고 고칠 수 있어요.
 
 ## 시작하기 전에
 
-- 66의 `~/js-basics` 폴더와 Node.js를 그대로 써요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 터미널을 연 뒤, `main.js`를 고쳐 저장하고 `node main.js`를 쳐요.
-- 4파트부터는 코드가 `menu.json`, `cart.json` 같은 파일을 `js-basics` 폴더 안에 만들어요. VS Code 왼쪽 파일 목록에서 눌러 열어 봐요.
-- 66의 `typeof`와 글자 다루기, 67의 `NaN`, 68의 `for...of`, 70의 객체와 배열, `push`, `filter`, `map`을 이어서 써요.
-- 파이썬 비교는 15(딕셔너리), 28(`import`)을 다시 봐요. 54에서 만든 `launch.json`도 JSON 파일이에요.
+- 1강의 `~/js-basics` 폴더와 Node.js를 그대로 써요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 터미널을 연 뒤, `main.js`를 고쳐 저장하고 `node main.js`를 쳐요.
+- 4파트부터는 코드가 `menu.json`, `cart.json` 같은 파일을 `js-basics` 폴더 안에 만들어요. VS Code 왼쪽 파일 목록에서 눌러 열어 봐요. 6파트의 `orders.json`과 `config.json`은 직접 만들어요.
+- 1강의 `typeof`와 글자 다루기, 2강의 `NaN`, 5강의 객체와 배열, `for...of`, `push`, `filter`, `map`을 이어서 써요.
+- 파이썬 비교는 파이썬 프로그래밍 4강(딕셔너리)과 17강(`import`)을 다시 봐요. HTML과 CSS 1강에서 만든 `launch.json`도 비슷하게 생겼어요. VS Code 설정 파일은 주석도 적을 수 있는 JSON 모양(jsonc)이에요. `JSON.parse`로 읽을 파일에는 주석을 넣지 않아요.
 
 ## 구성
 
@@ -68,7 +68,7 @@
 
 | 같은 라떼 | 모양 |
 | --- | --- |
-| 파이썬 `print` (15) | `{'name': '라떼', 'price': 5000, 'hot': True, 'memo': None}` |
+| 파이썬 `print` (파이썬 프로그래밍 4강) | `{'name': '라떼', 'price': 5000, 'hot': True, 'memo': None}` |
 | Node가 찍은 객체 | `{ name: '라떼', price: 5000, hot: true, memo: null }` |
 | JSON 글자 | `{"name":"라떼","price":5000,"hot":true,"memo":null}` |
 
@@ -205,7 +205,7 @@ string
 라떼 5000
 ```
 
-`require("fs")`는 Node에 들어 있는 파일 도구를 불러오는 줄이에요. 28에서 파이썬 모듈을 `import`로 불러온 것과 같은 일이에요.
+`require("fs")`는 Node에 들어 있는 파일 도구를 불러오는 줄이에요. 파이썬 프로그래밍 17강에서 파이썬 모듈을 `import`로 불러온 것과 같은 일이에요.
 
 ### 6. 껐다 켜도 남는 장바구니
 
@@ -232,6 +232,72 @@ console.log(`장바구니 ${cart.length}개`);
 
 두 번째 실행이 첫 번째 실행이 남긴 `cart.json`을 읽었어요. 다시 처음부터 하려면 VS Code 파일 목록에서 `cart.json`을 지워요.
 
+### 7. 서버가 보낸 주문 목록 합계
+
+`js-basics` 폴더에 `orders.json`을 새로 만들고 아래 내용을 붙여 넣어 저장해요. 서버가 보낸 답을 파일로 받아 뒀다고 생각해요.
+
+```json
+{
+  "shop": "우리 카페",
+  "orders": [
+    { "menu": "라떼", "qty": 2, "price": 5000 },
+    { "menu": "모카", "qty": 1, "price": 5500 },
+    { "menu": "아메리카노", "qty": 3, "price": 4500 }
+  ]
+}
+```
+
+`main.js`를 아래로 바꾸고 실행해요.
+
+```javascript
+const fs = require("fs");
+const data = JSON.parse(fs.readFileSync("orders.json", "utf8"));
+console.log(data.shop);
+let total = 0;
+for (const o of data.orders) {
+  total = total + o.price * o.qty;
+}
+console.log(`주문 ${data.orders.length}건`);
+console.log(`합계 ${total}원`);
+```
+
+```
+우리 카페
+주문 3건
+합계 29000원
+```
+
+### 8. 설정 파일 고쳐 저장하기
+
+`js-basics` 폴더에 `config.json`도 먼저 만들어요.
+
+```json
+{
+  "shop": "우리 카페",
+  "openHour": 9,
+  "closeHour": 18,
+  "delivery": false
+}
+```
+
+`main.js`는 이렇게 바꿔요.
+
+```javascript
+const fs = require("fs");
+const config = JSON.parse(fs.readFileSync("config.json", "utf8"));
+console.log(config.openHour, config.closeHour);
+config.closeHour = 21;
+fs.writeFileSync("config.json", JSON.stringify(config, null, 2));
+console.log("마감 시간을 바꿨어요");
+```
+
+```
+9 18
+마감 시간을 바꿨어요
+```
+
+`config.json`을 열면 `closeHour`만 21로 바뀌어 있어요. 한 번 더 실행하면 첫 줄이 `9 21`로 나와요.
+
 ## 명령어 요약
 
 | 명령 | 하는 일 |
@@ -253,9 +319,11 @@ console.log(`장바구니 ${cart.length}개`);
 | `undefined`, `NaN` (받은 값) | 글자에서 바로 키를 꺼냈어요 | `JSON.parse`부터 해요 |
 | `SyntaxError: Expected property name or '}' in JSON at position 1` | JSON 안에 작은따옴표나 따옴표 없는 키가 있어요 | 키와 글자 값을 큰따옴표로 감싸요 |
 | `SyntaxError: Expected double-quoted property name in JSON at position 26` | JSON 맨 끝에 쉼표가 남았어요 | 끝 쉼표를 지워요 |
+| `SyntaxError: Unexpected token ']', "[1,2,]" is not valid JSON` | 배열 끝에 쉼표가 남았거나, 값에 작은따옴표를 썼어요 | `Unexpected token` 뒤의 글자를 찾아 그 앞의 쉼표와 따옴표를 봐요 |
 | `SyntaxError: "[object Object]" is not valid JSON` | 이미 객체인 값을 parse했어요 | parse 없이 그대로 써요 |
 | `SyntaxError: Unexpected end of JSON input` | 빈 글자를 parse했어요 | 파일에 내용이 있는지 열어 봐요 |
-| `Error: ENOENT: no such file or directory, open 'menus.json'` | 파일 이름이 틀렸거나 터미널이 다른 폴더에 있어요 | 철자를 보고 `cd ~/js-basics` 뒤 다시 실행 |
+| `Error: ENOENT: no such file or directory, open 'menus.json'` | 읽을 파일을 아직 안 만들었거나, 파일 이름이 틀렸거나, 터미널이 다른 폴더에 있어요 | 파일 목록에서 이름을 보고 `cd ~/js-basics` 뒤 다시 실행 |
+| `TypeError [ERR_INVALID_ARG_TYPE]: The "data" argument must be of type string …` | `writeFileSync`에 객체를 그대로 넣었어요 | `JSON.stringify(객체)`로 바꿔 넣어요 |
 | 저장한 파일에 칸이 없어요 | 값이 `undefined`나 함수였어요 | JSON에 담기는 여섯 가지 값만 써요 |
 | `Error: Cannot find module '/Users/haneul/main.js'` | 터미널이 `js-basics`가 아닌 폴더에 있어요 | `cd ~/js-basics` 뒤 다시 `node main.js` |
 
@@ -271,7 +339,7 @@ slides/
 tools/
   snippets/        장마다 넣은 main.js 원본 (저장 전 모양)
   files/           예제가 시작할 때 폴더에 있는 .json 파일 (orders.json, config.json 등)
-  py/              파이썬 비교 코드 (15의 딕셔너리 print, 참고용 json.dumps)
+  py/              파이썬 비교 코드 (파이썬 프로그래밍 4강의 딕셔너리 print, 참고용 json.dumps)
   demo.js          snippets를 Prettier로 저장하고 ~/js-basics에서 node main.js로 실행해요. 실행 뒤 남은 .json 파일도 받아요
   capture.cjs      demo.js가 불러요. console 호출마다 출력이 어디서 끝나는지 나눠 적어요
   out/             Prettier가 정리한 코드와 node.json(터미널 출력, 실행 전후 파일)
@@ -283,8 +351,8 @@ js-json-slides.pdf    슬라이드 PDF
 - 터미널 줄은 Node.js v22.23.5에서 `FORCE_COLOR=1`로 `node main.js`를 실제로 실행한 출력(색 포함)이고, 터미널 창과 VS Code 파일 목록은 그 결과로 그린 그림이에요. 덱의 경로 `/Users/haneul/js-basics`는 오류 줄의 경로를 수강생 화면과 비슷하게 보이려고 만든 폴더예요.
 - 오류 아래 Node 안쪽 `at` 줄은 "… Node 안쪽 기록 N줄" 한 줄로 줄였어요.
 - 장바구니(25쪽)는 같은 폴더에서 `node main.js`를 두 번 실행한 결과예요.
-- 서버에서 직접 받기(`fetch`)는 브라우저 수업에서 다뤄요. 23쪽은 서버가 보낸 답을 `orders.json` 파일로 받았다고 치고 읽어요.
-- 66~70의 약속을 따라요. 큰따옴표와 세미콜론(Prettier), `let`과 `const`만, `alert` `prompt`는 쓰지 않아요.
+- 서버에서 직접 받기(`fetch`)는 React 13강에서 다뤄요. 23쪽은 서버가 보낸 답을 `orders.json` 파일로 받았다고 치고 읽어요.
+- 1강~5강의 약속을 따라요. 큰따옴표와 세미콜론(Prettier), `let`과 `const`만, `alert` `prompt`는 쓰지 않아요.
 
 검사, HTML, PDF를 만드는 공용 도구(`check.js`, `build_player.js`, `export.js`)는 맨 위 [tools/](../tools)에 한 벌만 있어요. 명령은 이 폴더에서 쳐요.
 
@@ -302,6 +370,6 @@ node ../tools/export.js slides js-json-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 71 · JS 6: 배열 다루기 2 (자르기, 정렬, 합치기, 풀어 쓰기)](../71-js-arrays-2) · [커리큘럼](../README.md) · [다음: 74 · JS 9: DOM으로 화면 바꾸기 →](../74-js-dom)
+[← 이전: 자바스크립트 6강 · 배열 메서드](../71-js-arrays-2) · [커리큘럼](../README.md) · [다음: 자바스크립트 8강 · DOM 조작 →](../74-js-dom)
 
 <!-- /curriculum:nav -->

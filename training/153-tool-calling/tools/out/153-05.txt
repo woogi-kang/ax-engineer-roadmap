@@ -1,0 +1,19 @@
+{
+  "type": "function",
+  "function": {
+    "name": "get_hours",
+    "description": "요일 종류를 받아 영업시간을 알려 줘요.",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "day"
+      ],
+      "properties": {
+        "day": {
+          "type": "string",
+          "description": "평일 또는 주말"
+        }
+      }
+    }
+  }
+}

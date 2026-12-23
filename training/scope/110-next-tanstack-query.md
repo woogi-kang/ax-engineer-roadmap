@@ -1,0 +1,3 @@
+# 110 Next.js 17 (TanStack Query 1, 읽기와 캐시) 범위
+
+110 Next.js 17 (TanStack Query 1, 읽기와 캐시)는 109의 `~/next-cafe`와 107의 `/api/orders`를 이어 써요. 서버 상태와 클라이언트 상태 나누기, `app/providers.tsx`의 `QueryClient`(기본 `staleTime` 60초)와 `QueryClientProvider`(그 안으로 `CartStoreProvider`를 옮겨요), `lib/order-api.ts`의 `fetchOrders`, `/orders` 주문 현황의 `useQuery({ queryKey: ["orders"], refetchInterval: 5000 })`, `queryKey`는 캐시 칸의 이름, Devtools, 서버 컴포넌트로 충분한 화면을 고르는 기준을 다뤄요. useMutation과 서버에서 미리 받기(111), 무한 스크롤, SWR은 다루지 않아요. 출력은 실제 Next.js 16.5.1, React 19.3.1을 Node.js v26.14.0에서 실행해 옮기고 경로는 `~/next-cafe`, 포트는 3000으로 적어요. 이 환경은 Google Fonts에 닿지 않아 build는 `NEXT_FONT_GOOGLE_MOCKED_RESPONSES`로 글꼴 응답만 흉내 냈다고 강사용 칸에 밝혀요.

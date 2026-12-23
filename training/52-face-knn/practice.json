@@ -20,6 +20,7 @@
    "page": 8,
    "title": "사진 한 칸은 0(검정)부터 1(흰색) 사이 숫자예요",
    "part": "2 · 사진은 숫자 표",
+   "nb": true,
    "steps": [
     {
      "cmd": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn.datasets import fetch_olivetti_faces",
@@ -59,6 +60,7 @@
    "page": 12,
    "title": "40명의 첫 사진을 4줄 × 10칸에 그려요",
    "part": "2 · 사진은 숫자 표",
+   "nb": true,
    "steps": [
     {
      "cmd": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn.datasets import fetch_olivetti_faces",
@@ -104,6 +106,7 @@
    "page": 29,
    "title": "사진 한 장을 대괄호 없이 넣으면 2D를 달라고 해요",
    "part": "5 · 오류와 함정",
+   "nb": true,
    "steps": [
     {
      "cmd": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn.datasets import fetch_olivetti_faces",
@@ -193,6 +196,7 @@
    "page": 33,
    "title": "같은 사람인데 다른 사람보다 멀 때도 있어요",
    "part": "5 · 오류와 함정",
+   "nb": true,
    "steps": [
     {
      "cmd": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn.datasets import fetch_olivetti_faces",
@@ -250,8 +254,9 @@
   {
    "id": "split-and-score",
    "page": 35,
-   "title": "틀린 13장을 모아 보면 헷갈린 사람이 보여요",
+   "title": "K=5 모델이 틀린 13장을 모아 보면 헷갈린 사람이 보여요",
    "part": "6 · 실제 상황",
+   "nb": true,
    "steps": [
     {
      "cmd": "import numpy as np\nimport matplotlib.pyplot as plt\nfrom sklearn.datasets import fetch_olivetti_faces",
@@ -327,13 +332,19 @@
      ]
     },
     {
-     "cmd": "for k in [1, 3, 5, 7, 9]:\n    m = KNeighborsClassifier(n_neighbors=k)\n    m.fit(X_train, y_train)\n    print(f\"K={k}: {m.score(X_test, y_test):.2%}\")",
+     "cmd": "X_fit, X_val, y_fit, y_val = train_test_split(\n    X_train, y_train, test_size=100, random_state=42, stratify=y_train\n)\nfor k in [1, 3, 5, 7, 9]:\n    m = KNeighborsClassifier(n_neighbors=k)\n    m.fit(X_fit, y_fit)\n    print(f\"K={k}: {m.score(X_val, y_val):.2%}\")",
      "out": [
-      "K=1: 95.00%",
-      "K=3: 92.00%",
-      "K=5: 87.00%",
-      "K=7: 79.00%",
-      "K=9: 76.00%"
+      "K=1: 89.00%",
+      "K=3: 73.00%",
+      "K=5: 71.00%",
+      "K=7: 68.00%",
+      "K=9: 58.00%"
+     ]
+    },
+    {
+     "cmd": "best = KNeighborsClassifier(n_neighbors=1)\nbest.fit(X_train, y_train)\nprint(f\"채점용: {best.score(X_test, y_test):.2%}\")",
+     "out": [
+      "채점용: 95.00%"
      ]
     },
     {
@@ -351,10 +362,7 @@
     },
     {
      "cmd": "show_person(0)\nshow_person(15)",
-     "out": [
-      "$ ls datasets",
-      "olivetti_py3.pkz"
-     ],
+     "out": [],
      "note": "그림이 그려져요. 그림은 슬라이드에서 봐요."
     }
    ]

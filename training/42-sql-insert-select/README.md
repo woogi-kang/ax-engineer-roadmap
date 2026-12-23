@@ -1,12 +1,12 @@
-# 42 · SQL 7 (다른 표를 보고 넣고, 고치고, 지우기)
+# SQL 7강 · 다른 테이블 기준으로 추가·수정·삭제
 
-> SELECT로 고른 줄을 INSERT, UPDATE, DELETE에 바로 붙여 써요. 다른 표에서 골라 넣고, 다른 표를 보고 고치고, 다른 표에 있는지 없는지(`EXISTS`) 물어서 지워요. 36의 INSERT, UPDATE, DELETE와 41의 서브쿼리를 이어서 써요. 예제는 38부터 쓰는 스포츠 센터 수업 데이터예요.
+> SELECT로 고른 줄을 INSERT, UPDATE, DELETE에 바로 붙여 써요. 다른 표에서 골라 넣고, 다른 표를 보고 고치고, 다른 표에 있는지 없는지(`EXISTS`) 물어서 지워요. 1강의 INSERT, UPDATE, DELETE와 6강의 서브쿼리를 이어서 써요. 예제는 3강부터 쓰는 스포츠 센터 수업 데이터예요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/42-sql-insert-select/sql-insert-select-slides.html) · [PDF 받기](https://axroadmap.com/decks/42-sql-insert-select/sql-insert-select-slides.pdf) | [41 · SQL 6 (서브쿼리)](../41-sql-subquery) | [43 · SQL 8 (트랜잭션)](../43-sql-transaction) |
+| [브라우저로 열기](https://axroadmap.com/decks/42-sql-insert-select/sql-insert-select-slides.html) · [PDF 받기](https://axroadmap.com/decks/42-sql-insert-select/sql-insert-select-slides.pdf) | [SQL 6강 · 서브쿼리](../41-sql-subquery) | [SQL 8강 · 트랜잭션](../43-sql-transaction) |
 
 <!-- /curriculum:top -->
 
@@ -23,14 +23,14 @@
 
 ## 시작하기 전에
 
-| 할 일 | 챕터 |
+| 할 일 | 강의 |
 | --- | :---: |
-| 컨테이너 `my-pg`, 데이터베이스 `shop_demo`, `docker exec -i ... < 파일` | 35 |
-| `INSERT`, `UPDATE ... SET ... WHERE`, `DELETE`, `RETURNING`, `AS` | 36 |
-| `SERIAL`, `NOT NULL`, `DEFAULT`, 외래 키, `TRUNCATE ... RESTART IDENTITY` | 37 |
-| `GROUP BY`, `HAVING`, `COUNT(*)` | 39 |
-| `UNION`, `JOIN`, 표 별명(`members m`) | 40 |
-| `IN (서브쿼리)`, `NOT IN` | 41 |
+| 컨테이너 `my-pg`, 데이터베이스 `shop_demo`, `docker exec -i ... < 파일` | Docker와 데이터베이스 7강 |
+| `INSERT`, `UPDATE ... SET ... WHERE`, `DELETE`, `RETURNING`, `AS` | 1강 |
+| `SERIAL`, `NOT NULL`, `DEFAULT`, 외래 키, `TRUNCATE ... RESTART IDENTITY` | 2강 |
+| `GROUP BY`, `HAVING`, `COUNT(*)` | 4강 |
+| `UNION`, `JOIN`, 표 별명(`members m`) | 5강 |
+| `IN (서브쿼리)`, `NOT IN` | 6강 |
 
 스포츠 센터 데이터 [sports.sql](./sports.sql)을 받아 터미널에서 그 폴더로 옮긴 뒤 `shop_demo`에 넣어요. 이 챕터는 표를 고치고 지우니, 앞 챕터에서 넣어 둔 표가 있어도 다시 넣고 시작해요. 표 다섯 개(`sports`, `instructors`, `courses`, `members`, `enrollments`)를 지우고 새로 만들어요.
 
@@ -38,25 +38,33 @@
 docker exec -i my-pg psql -U postgres -d shop_demo < sports.sql
 ```
 
-```
-DROP TABLE
-CREATE TABLE
-CREATE TABLE
-CREATE TABLE
-CREATE TABLE
-CREATE TABLE
-INSERT 0 5
-INSERT 0 8
-INSERT 0 14
-INSERT 0 40
-INSERT 0 187
-```
-
-처음 넣을 때는 아래에 `NOTICE:  table "enrollments" does not exist, skipping` 같은 줄이 더 나와요. 지울 표가 아직 없다는 안내라서 그대로 두면 돼요. 그다음 psql로 들어가요.
+`DROP TABLE` 한 줄, `CREATE TABLE` 다섯 줄, `INSERT 0 5`부터 `INSERT 0 187`까지 다섯 줄이 나오면 다 들어갔어요. 처음 넣을 때는 `NOTICE:  table "enrollments" does not exist, skipping` 같은 줄이 더 나와요. 지울 표가 아직 없다는 안내라서 그대로 두면 돼요. 그다음 psql로 들어가요.
 
 ```bash
 docker exec -it my-pg psql -U postgres -d shop_demo
 ```
+
+### 처음으로 돌리기
+
+이 강의는 줄을 지우고 표를 없애는 장이 많아요. 중간부터 하거나, 결과가 화면과 다르거나, 슬라이드 27쪽으로 넘어갈 때 처음 상태로 돌려요. `\q`로 나와서 위의 `docker exec -i ... < sports.sql`을 다시 하고, psql로 들어가 아래를 붙여 넣어요. 명단 표에 16줄이 채워져요.
+
+```sql
+DROP TABLE IF EXISTS contact_lists, cancelled;
+CREATE TABLE contact_lists (
+    request_id   SERIAL      PRIMARY KEY,
+    member_id    INTEGER     NOT NULL,
+    name         VARCHAR(20) NOT NULL,
+    reason       VARCHAR(50) NOT NULL,
+    request_date DATE        NOT NULL
+);
+INSERT INTO contact_lists (member_id, name, reason, request_date)
+SELECT member_id, name, '이메일 미등록' AS reason, '2026-11-19'::DATE FROM members WHERE email IS NULL
+UNION
+SELECT member_id, name, '전화번호 미등록', '2026-11-19'::DATE FROM members WHERE phone IS NULL
+ORDER BY member_id, reason;
+```
+
+실습 1부터 다시 하려면 첫 줄 `DROP TABLE`만 쳐요.
 
 ## 구성
 
@@ -75,7 +83,7 @@ docker exec -it my-pg psql -U postgres -d shop_demo
 
 ### VALUES 자리에 SELECT를 붙여요
 
-36에서는 `INSERT ... VALUES`로 넣을 값을 줄마다 적었어요. 넣을 줄이 다른 표에 있으면 VALUES 자리에 SELECT 문을 그대로 붙여요. SELECT가 고른 줄이 모두 들어가요.
+1강에서는 `INSERT ... VALUES`로 넣을 값을 줄마다 적었어요. 넣을 줄이 다른 표에 있으면 VALUES 자리에 SELECT 문을 그대로 붙여요. SELECT가 고른 줄이 모두 들어가요.
 
 ```
 INSERT INTO contact_lists (member_id, name, reason, request_date)
@@ -93,7 +101,7 @@ SELECT m.name FROM members m
 WHERE NOT EXISTS (SELECT 1 FROM enrollments e WHERE e.member_id = m.member_id);
 ```
 
-| | IN (41) | EXISTS (42) |
+| | IN (6강) | EXISTS (7강) |
 | --- | --- | --- |
 | 안쪽이 만드는 것 | 회원 번호 목록 | 줄이 있나요? (t, f) |
 | 안쪽에 바깥 열 | 안 써요. 혼자 실행돼요 | `m.member_id`를 써요. 바깥 줄마다 다시 물어요 |
@@ -109,11 +117,11 @@ EXISTS는 칸에 들어 있는 값을 보지 않고 줄이 있는지만 봐요. 
 | `TRUNCATE 표` | 모든 줄 | 빈 표 (`RESTART IDENTITY`로 번호를 1부터) |
 | `DROP TABLE 표` | 표까지 | 없음 |
 
-셋 다 실행하면 바로 저장돼서 되돌릴 수 없어요. 지우기 전에 같은 `WHERE`로 SELECT부터 해서 줄 수를 봐요. 실행한 뒤에도 취소할 수 있게 묶는 트랜잭션은 43에서 배워요.
+셋 다 실행하면 바로 저장돼서 되돌릴 수 없어요. 지우기 전에 같은 `WHERE`로 SELECT부터 해서 줄 수를 봐요. 실행한 뒤에도 취소할 수 있게 묶는 트랜잭션은 8강에서 배워요.
 
 ## 실습
 
-psql 안에서 차례대로 쳐요. 출력은 PostgreSQL 18에서 실제로 실행한 결과예요.
+psql 안에서 1번부터 차례대로 쳐요. 명단 표가 남아 있으면 `DROP TABLE contact_lists;`부터 쳐요. 출력은 PostgreSQL 18에서 실제로 실행한 결과예요.
 
 ### 1. 연락할 회원 명단 표 만들기
 
@@ -332,12 +340,13 @@ SELECT에서 본 줄 수와 `DELETE` 뒤의 숫자가 같은지 봐요.
 | `column "member_id" is of type integer but expression is of type character varying` | SELECT 칸 순서가 넣을 열 순서와 달라요 | 열 순서대로 SELECT 칸을 다시 적어요 |
 | `update or delete on table "members" violates foreign key constraint` | 지우려는 회원을 신청 표가 아직 가리켜요 | 자식 줄(신청 기록)부터 지우거나, `NOT EXISTS`로 기록이 없는 회원만 골라요 |
 | `column "class_days" of relation "courses" contains null values` | 줄이 있는 표에 `NOT NULL` 열만 더했어요 | `DEFAULT 값`을 같이 붙여요 |
-| `relation "contact_lists" does not exist` | `DROP TABLE`로 표를 없앴어요 | `CREATE TABLE`부터 다시 해요 |
+| `relation "contact_lists" does not exist` | 아직 안 만들었거나 `DROP TABLE`로 없앴어요 | [처음으로 돌리기](#처음으로-돌리기)를 해요 |
+| `relation "contact_lists" already exists` | `sports.sql`을 다시 넣어도 명단 표는 남아요 | `DROP TABLE contact_lists;` 뒤에 다시 만들어요 |
 | `NOT IN` 결과가 0줄이에요 | 안쪽 목록에 NULL이 섞였어요 | `NOT EXISTS`로 바꿔요 |
 | EXISTS 결과가 0명이거나 전부예요 | 안쪽 `WHERE`에 바깥과 잇는 조건이 없어요 | `e.member_id = m.member_id`처럼 잇는 조건을 적어요 |
 | INTEGER 열에 넣은 계산값의 소수가 사라졌어요 | INTEGER 열은 소수점 아래를 반올림해서 저장해요 | 소수까지 남기려면 열을 `NUMERIC`으로 만들어요 |
 
-이 챕터는 트랜잭션(`BEGIN`, `COMMIT`, `ROLLBACK`, 43에서), `INSERT ... ON CONFLICT`, `UPDATE ... FROM`, `DELETE ... USING`, `MERGE`, `ANY`와 `ALL`, `WITH`(CTE)는 다루지 않아요.
+이 챕터는 트랜잭션(`BEGIN`, `COMMIT`, `ROLLBACK`, 8강에서), `INSERT ... ON CONFLICT`, `UPDATE ... FROM`, `DELETE ... USING`, `MERGE`, `ANY`와 `ALL`, `WITH`(CTE)는 다루지 않아요.
 
 ## 강사용
 
@@ -345,7 +354,7 @@ SELECT에서 본 줄 수와 `DELETE` 뒤의 숫자가 같은지 봐요.
 <summary>파일 구조와 다시 만드는 법</summary>
 
 ```
-sports.sql         수강생이 받는 스포츠 센터 데이터 (38과 같은 파일)
+sports.sql         수강생이 받는 스포츠 센터 데이터 (SQL 3강과 같은 파일)
 slides/
   deck.json        슬라이드 순서와 파트 구분
   *.html           한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
@@ -383,6 +392,6 @@ node ../tools/export.js slides sql-insert-select-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 41 · SQL 6 (서브쿼리)](../41-sql-subquery) · [커리큘럼](../README.md) · [다음: 43 · SQL 8 (트랜잭션) →](../43-sql-transaction)
+[← 이전: SQL 6강 · 서브쿼리](../41-sql-subquery) · [커리큘럼](../README.md) · [다음: SQL 8강 · 트랜잭션 →](../43-sql-transaction)
 
 <!-- /curriculum:nav -->

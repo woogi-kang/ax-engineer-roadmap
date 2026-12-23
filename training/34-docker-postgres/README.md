@@ -1,12 +1,12 @@
-# 34 · Docker 4 (PostgreSQL 컨테이너로 데이터베이스 쓰기)
+# Docker와 데이터베이스 6강 · PostgreSQL 컨테이너 사용하기
 
-> 33에서는 MySQL을 컨테이너로 켜서 주문을 표에 담았어요. 수업 자료나 회사에 따라 PostgreSQL을 쓰는 곳도 많아요. 이번에는 같은 순서로 PostgreSQL을 켜고, psql로 들어가 데이터베이스와 표를 만들고, 볼륨으로 주문을 지켜요. 마지막에 MySQL과 다른 점을 표 한 장으로 모아요.
+> 5강에서는 MySQL을 컨테이너로 켜서 주문을 표에 담았어요. 수업 자료나 회사에 따라 PostgreSQL을 쓰는 곳도 많아요. 이번에는 같은 순서로 PostgreSQL을 켜고, psql로 들어가 데이터베이스와 표를 만들고, 볼륨으로 주문을 지켜요. 마지막에 MySQL과 다른 점을 표 한 장으로 모아요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/34-docker-postgres/docker-postgres-slides.html) · [PDF 받기](https://axroadmap.com/decks/34-docker-postgres/docker-postgres-slides.pdf) | [33 · Docker 3 (MySQL 컨테이너)](../33-docker-mysql) | [35 · Docker 5 (명령어 한눈에 보기)](../35-docker-cli) |
+| [브라우저로 열기](https://axroadmap.com/decks/34-docker-postgres/docker-postgres-slides.html) · [PDF 받기](https://axroadmap.com/decks/34-docker-postgres/docker-postgres-slides.pdf) | [Docker와 데이터베이스 5강 · MySQL 컨테이너 실행하기](../33-docker-mysql) | [Docker와 데이터베이스 7강 · Docker 명령어 정리](../35-docker-cli) |
 
 <!-- /curriculum:top -->
 
@@ -18,20 +18,21 @@
 - SQL(`CREATE DATABASE`, `CREATE TABLE`, `INSERT`, `SELECT`, `DROP`)과 psql의 백슬래시 명령(`\l`, `\c`, `\dt`, `\d`, `\du`)을 구별해요.
 - 관리자 `postgres`와 일반 계정의 차이를 말하고, `POSTGRES_USER`가 MySQL의 `MYSQL_USER`와 어떻게 다른지 말해요.
 - 컨테이너 안에서는 비밀번호를 안 묻고, 밖에서 5432번으로 붙으면 묻는다는 것을 말해요.
-- 볼륨을 `/var/lib/postgresql`에 붙여 컨테이너를 지워도 데이터가 남게 하고, `compose.yaml`로 옮겨요.
+- `-v` 없이 켠 컨테이너를 지우면 데이터가 이름 없는 볼륨에 남는다는 것을 `docker volume ls`로 확인하고 지워요.
+- 이름 있는 볼륨을 `/var/lib/postgresql`에 붙여 컨테이너를 새로 만들어도 같은 데이터를 쓰고, `compose.yaml`로 옮겨요.
 - 자주 나는 오류(비밀번호 빠짐, 너무 빨리 접속, 5432 겹침, 18의 볼륨 자리, 남은 볼륨의 비밀번호)를 기록을 보고 고쳐요.
 
 ## 시작하기 전에
 
-| 할 일 | 챕터 |
+| 할 일 | 강의 |
 | --- | :---: |
-| `docker run -d --name -p`, `ps`, `ps -a`, `stop`, `rm`, `logs`, 포트 겹침 오류 | 29 |
-| `docker exec -it`, 볼륨 `-v 이름:경로`, `-v ./폴더:경로`, `compose.yaml`, `docker compose up -d`, `down` | 30 |
-| `docker exec 이름 명령`으로 명령 하나만 실행 | 31 |
-| 데이터베이스, 표, 행과 열, 기본 키, SQL 문장 읽기 | 32 |
-| MySQL 컨테이너로 같은 순서 해 보기 | 33 |
+| `docker run -d --name -p`, `ps`, `ps -a`, `stop`, `rm`, `logs`, 포트 겹침 오류 | 1강 |
+| `docker exec -it`, 볼륨 `-v 이름:경로`, `-v ./폴더:경로`, `compose.yaml`, `docker compose up -d`, `down` | 2강 |
+| `docker exec 이름 명령`으로 명령 하나만 실행 | 3강 |
+| 데이터베이스, 표, 행과 열, 기본 키, SQL 문장 읽기 | 4강 |
+| MySQL 컨테이너로 같은 순서 해 보기 | 5강 |
 
-Docker Desktop을 켜 두고 따라 쳐요. 터미널은 macOS 터미널이나 Windows Git Bash를 써요. 33의 MySQL 컨테이너가 켜져 있어도 포트가 3306과 5432로 달라서 같이 켤 수 있어요.
+Docker Desktop을 켜 두고 따라 쳐요. 터미널은 macOS 터미널이나 Windows Git Bash를 써요. Windows Git Bash에서는 2강처럼 새 창마다 `export MSYS_NO_PATHCONV=1`을 먼저 쳐요. `docker`로 시작하는 줄은 내 터미널(`~ $`)에서, SQL과 `\`로 시작하는 명령은 psql 안에서 쳐요. 5강의 MySQL 컨테이너가 켜져 있어도 포트가 3306과 5432로 달라서 같이 켤 수 있어요.
 
 ## 구성
 
@@ -41,7 +42,7 @@ Docker Desktop을 켜 두고 따라 쳐요. 터미널은 macOS 터미널이나 W
 | 1. PostgreSQL 컨테이너 켜기 | 5–9 | `docker pull postgres:18`, `docker run`, `-e` 이름 세 개, `docker logs`, `psql`로 들어가기 |
 | 2. 데이터베이스와 표 만들기 | 10–15 | SQL과 백슬래시 명령, `CREATE DATABASE`와 `\l`, `\c`, `CREATE TABLE`과 `\dt` `\d`, `INSERT`와 `SELECT`, `DROP` |
 | 3. 계정과 접속 방법 | 16–20 | 관리자와 일반 계정(`=#`, `=>`), `POSTGRES_USER`, bash로 들어가기, 밖에서 비밀번호, `-c` 한 문장 |
-| 4. 볼륨과 compose | 21–25 | 지우면 사라지는 데이터베이스, `/var/lib/postgresql`, `-v pg-data:/var/lib/postgresql`, `compose.yaml`, `docker compose exec` |
+| 4. 볼륨과 compose | 21–25 | `-v` 없이 지웠다 켰을 때 남는 이름 없는 볼륨, `/var/lib/postgresql`, `-v pg-data:/var/lib/postgresql`, `compose.yaml`, `docker compose exec` |
 | 5. 자주 나는 오류 | 26–31 | 비밀번호 빠짐, 너무 빨리 접속, 5432 겹침, 세미콜론과 이름 오타, 18의 볼륨 자리, 남은 볼륨의 비밀번호 |
 | 6. 실제 상황 예제 | 32–33 | 다음 날에도 남는 주문, init 폴더로 메뉴 채우기 |
 | 정리 | 34–37 | MySQL과 비교, 명령 비교, 막힐 때, 한 장 요약 |
@@ -81,8 +82,8 @@ Docker Desktop을 켜 두고 따라 쳐요. 터미널은 macOS 터미널이나 W
 ### 계정과 비밀번호
 
 - 공식 이미지는 관리자 계정 `postgres`를 만들고, 비밀번호는 `-e POSTGRES_PASSWORD`로 정해요. 이 값이 없으면 켜지지 않아요.
-- `-e POSTGRES_USER=cafe`를 주면 관리자 이름이 `cafe`로 바뀌고 `postgres` 계정은 생기지 않아요. 33의 `MYSQL_USER`는 root 옆에 일반 계정을 하나 더 만드는 것이라 반대예요.
-- 일반 계정은 `CREATE USER app WITH PASSWORD 'app1234';`로 만들어요. 데이터베이스를 만들 권한이 없어요.
+- `-e POSTGRES_USER=cafe`를 주면 관리자 이름이 `cafe`로 바뀌고 `postgres` 계정은 생기지 않아요. 5강의 `MYSQL_USER`는 root 옆에 일반 계정을 하나 더 만드는 것이라 반대예요.
+- 일반 계정은 `CREATE USER app WITH PASSWORD 'app1234';`로 만들어요. 데이터베이스를 만들 권한이 없어요. 표를 만들거나 남이 만든 표를 읽을 권한도 없어요. 앱에 쓰려면 `GRANT`로 권한을 줘야 하는데, 이 과정에서는 다루지 않아요.
 - 컨테이너 안(`docker exec`)에서 들어오면 비밀번호를 묻지 않아요. 밖에서 5432번으로 붙으면 비밀번호를 물어요. 나중에 파이썬 앱이 붙을 때 이 비밀번호가 필요해요.
 - `POSTGRES_`로 시작하는 `-e`와 init 폴더는 데이터 폴더가 비어 있을 때 처음 한 번만 쓰여요.
 
@@ -105,23 +106,20 @@ Docker Desktop을 켜 두고 따라 쳐요. 터미널은 macOS 터미널이나 W
 docker pull postgres:18
 docker run -d --name pg -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 postgres:18
 docker ps
+docker logs pg
 ```
 
-```
-CONTAINER ID   IMAGE         COMMAND                  CREATED         STATUS         PORTS                    NAMES
-b0771208641d   postgres:18   "docker-entrypoint.s…"   3 seconds ago   Up 2 seconds   0.0.0.0:5432->5432/tcp   pg
-```
+`docker logs pg`로 준비가 끝났는지 봐요. 처음 켤 때는 `database system is ready to accept connections`가 두 번 나와요. 첫 번째는 준비용 서버예요. 두 번째가 보이면 들어가요. 데이터가 든 볼륨을 붙여 켤 때는 한 번만 나와요.
 
-처음 켤 때는 몇 초 걸려요. `docker logs pg`의 마지막 줄이 `database system is ready to accept connections`이면 들어가요.
+`-p 5432:5432`로 열면 같은 와이파이의 다른 기기에서도 들어올 수 있어요. 여럿이 쓰는 와이파이에서는 5강처럼 `-p 127.0.0.1:5432:5432`로 적어요.
 
 ```bash
-docker logs pg
 docker exec -it pg psql -U postgres
 ```
 
 ### 2. 데이터베이스와 표 만들기
 
-psql 안에서 차례로 쳐요.
+psql 안에서 차례로 쳐요. `\l`의 표가 창보다 넓으면 맨 아래에 `:`나 `(END)`가 나오고 명령이 안 쳐져요. `q`를 누르면 `postgres=#`로 돌아와요.
 
 ```sql
 CREATE DATABASE shop;
@@ -189,17 +187,39 @@ docker exec pg psql -U postgres -c "SELECT version();"
 
 ### 4. 볼륨으로 지키기
 
-앞의 `pg`를 지우고 볼륨을 붙여 다시 켜요.
+지금 켜 둔 `pg`는 `-v` 없이 켰어요. 컨테이너를 지우면 안의 데이터도 지워질까요? 지운 뒤 볼륨 목록을 봐요.
 
 ```bash
 docker stop pg
 docker rm pg
+docker volume ls
+```
+
+```
+DRIVER    VOLUME NAME
+local     42de0b89b0e320580f4387ca7dc5ba483ac1a96c2e0675781975ac4527949d4d
+local     44c84e23a79b5f1ac385335ef62982d2fb257a6f2c5e0db344e9f1b8454338a2
+local     a12db8fe090a303d0abe13150445236f54ec01fb4fe9481b5bfc98fe350f51ba
+local     eff158e6f02c4f097e64c221486149974c9612e1b1981a00ae355d5cdcd93ddc
+```
+
+위 화면은 `-v` 없이 켰던 컨테이너 네 개를 지운 뒤예요. 이름과 개수는 내 화면과 달라요. 5강에서 `-v` 없이 켰던 `db`의 볼륨도 여기 나올 수 있어요.
+
+- `postgres:18` 이미지는 `-v`를 안 붙여도 `/var/lib/postgresql`에 이름 없는 볼륨을 만들어 붙여요. 긴 이름이 그 볼륨이에요.
+- `docker rm`은 컨테이너만 지워요. 넣어 둔 표와 계정은 볼륨에 그대로 남아 있어요.
+- 같은 명령으로 다시 켜면 새 볼륨을 받아서 예전 데이터베이스가 안 보여요. 데이터가 지워진 게 아니라 못 찾는 거예요.
+
+남기면 안 되는 데이터는 볼륨까지 지워야 해요. 목록에서 긴 이름을 복사해 `docker volume rm 볼륨이름`을 쳐요. 지운 볼륨은 되돌릴 수 없어요. `cafe-data`처럼 이름을 붙여 둔 볼륨은 다른 실습의 데이터일 수 있으니 먼저 확인해요.
+
+이번에는 이름 있는 볼륨을 붙여 켜요.
+
+```bash
 docker run -d --name pg -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 -v pg-data:/var/lib/postgresql postgres:18
 ```
 
-2번처럼 `shop`과 `orders`를 만들고 주문을 넣은 뒤, `docker stop pg`, `docker rm pg`로 지우고 같은 `docker run`으로 다시 켜요. `docker exec -it pg psql -U postgres -d shop`으로 들어가 `SELECT * FROM orders;`를 치면 주문 두 개가 그대로 나와요.
+2번처럼 `shop`과 `orders`를 만들고 주문을 넣은 뒤 `\q`로 나와요. 내 터미널에서 `docker stop pg`, `docker rm pg`로 지우고 같은 `docker run`으로 다시 켜요. `docker logs pg`에 ready 줄이 보이면 `docker exec -it pg psql -U postgres -d shop`으로 들어가 `SELECT * FROM orders;`를 쳐요. 주문 두 개가 그대로 나와요.
 
-연습이 끝나면 지워요. 볼륨을 지우면 데이터도 같이 사라져요.
+연습이 끝나면 `\q`로 나와서 지워요. 볼륨을 지우면 데이터도 같이 사라져요.
 
 ```bash
 docker stop pg
@@ -234,10 +254,16 @@ volumes:
 
 ```bash
 docker compose up -d
+docker compose logs pg
+```
+
+ready 줄이 두 번 보이면 들어가요.
+
+```bash
 docker compose exec pg psql -U postgres -d cafe
 ```
 
-`docker compose down`은 볼륨을 남기고, `docker compose down -v`는 볼륨까지 지워요.
+다 봤으면 `\q`로 나와요. `docker compose down`은 볼륨을 남기고, `docker compose down -v`는 볼륨까지 지워요.
 
 ### 6. init 폴더로 메뉴 채우기
 
@@ -261,6 +287,12 @@ INSERT INTO menu VALUES (3, 'cake', 5000);
 ```bash
 docker compose down -v
 docker compose up -d
+docker compose logs pg
+```
+
+logs에 `running /docker-entrypoint-initdb.d/menu.sql`이 보이고, 그 아래에 ready 줄이 나오면 쳐요.
+
+```bash
 docker compose exec pg psql -U postgres -d cafe -c "SELECT * FROM menu;"
 ```
 
@@ -273,6 +305,8 @@ docker compose exec pg psql -U postgres -d cafe -c "SELECT * FROM menu;"
 (3 rows)
 ```
 
+다 봤으면 `docker compose down -v`로 지워요. 켜 둔 채로 두면 7강에서 5432번이 겹쳐요.
+
 ## 명령어 요약
 
 | 명령 | 하는 일 |
@@ -284,16 +318,17 @@ docker compose exec pg psql -U postgres -d cafe -c "SELECT * FROM menu;"
 | `docker exec -it pg bash` 뒤 `psql -U postgres` | bash에서 psql 열기 |
 | `\l` / `\c shop` | 데이터베이스 목록 / 옮기기 |
 | `\dt` / `\d orders` | 표 목록 / 표 모양 |
-| `\du` | 계정 목록 |
-| `\q` | psql 나가기 |
+| `\du` / `\q` | 계정 목록 / psql 나가기 |
 | `CREATE USER app WITH PASSWORD '…';` | 일반 계정 만들기 |
 | `-v pg-data:/var/lib/postgresql` | 18부터 볼륨 자리 |
+| `docker volume ls` | 볼륨 목록. 긴 이름은 `-v` 없이 켠 컨테이너가 남긴 볼륨이에요 |
+| `docker volume rm 볼륨이름` | 볼륨과 안의 데이터 지우기 |
 | `docker compose exec pg psql -U postgres -d cafe` | compose 서비스로 들어가기 |
 | `docker compose down -v` | 볼륨까지 지우기 |
 
-### 33 MySQL과 비교
+### 5강 MySQL과 비교
 
-| | 33 MySQL | 34 PostgreSQL |
+| | 5강 MySQL | 6강 PostgreSQL |
 | --- | --- | --- |
 | 이미지 | `mysql:8.4` | `postgres:18` |
 | 관리자 | `root` | `postgres` |
@@ -315,9 +350,11 @@ docker compose exec pg psql -U postgres -d cafe -c "SELECT * FROM menu;"
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
 | `connection to server on socket … failed: No such file or directory` | 켜는 중이라 아직 서버가 없어요 | `docker logs pg`에서 `ready to accept connections`를 보고 다시 들어가요 |
+| `database "shop" does not exist` | `-v` 없이 지웠다 켜서 새 볼륨을 받았어요. 예전 데이터는 이름 없는 볼륨에 남아 있어요 | `shop`을 다시 만들고, 다음부터 `-v pg-data:/var/lib/postgresql`을 붙여 켜요 |
 | `Exited (1)`, logs에 `superuser password is not specified` | `-e POSTGRES_PASSWORD`가 빠졌어요 | `docker rm pg` 뒤 `-e`를 붙여 다시 켜요 |
 | `Error: in 18+, these Docker images are configured …` | 17까지 쓰던 `/var/lib/postgresql/data`에 볼륨을 붙였어요 | `docker rm pg` 뒤 `-v pg-data:/var/lib/postgresql`로 켜요 |
-| `port is already allocated` | 5432번을 다른 컨테이너나 설치한 PostgreSQL이 쓰고 있어요 | 하나를 끄거나 `-p 5433:5432`로 바꿔요 |
+| `port is already allocated` 또는 `address already in use` | 5432번을 다른 컨테이너나 직접 설치한 PostgreSQL이 쓰고 있어요 | `docker ps`로 찾아 꺼요. 거기 안 보이면 설치한 PostgreSQL을 끄거나 `-p 5433:5432`로 바꿔요 |
+| Windows에서 경로 앞에 `C:/Program Files/Git`이 붙어요 | Git Bash가 `/var/…`를 Windows 경로로 바꿨어요 | `export MSYS_NO_PATHCONV=1`을 치고 다시 해요 |
 | `password authentication failed` | 비밀번호가 틀렸어요. 볼륨을 다시 쓰면 처음 정한 비밀번호가 맞아요 | 처음 비밀번호로 들어가요. 새로 하려면 `docker volume rm pg-data` |
 | `role "postgres" does not exist` | `POSTGRES_USER`로 관리자 이름을 바꿨어요 | `-U` 뒤에 그 이름을 적어요 |
 | `permission denied to create database` | 일반 계정이에요 | `-U postgres`로 들어가요 |
@@ -331,19 +368,16 @@ docker compose exec pg psql -U postgres -d cafe -c "SELECT * FROM menu;"
 <summary>파일 구조와 다시 만드는 법</summary>
 
 ```
-slides/
-  deck.json                    슬라이드 순서와 파트 구분
-  *.html                       한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
+slides/                        한 장에 한 파일과 순서(deck.json). gen.py가 만들어요
 tools/
   demo.py                      실제 Docker와 postgres:18을 실행해 out.json에 출력을 담아요
   files.py                     compose.yaml, menu.sql 내용
   out.json                     demo.py가 만든 출력
   gen.py                       이 챕터의 장 생성
-docker-postgres-slides.html    배포용 HTML
-docker-postgres-slides.pdf     슬라이드 PDF
+docker-postgres-slides.*       배포용 HTML과 PDF
 ```
 
-`demo.py`는 Docker가 켜진 리눅스에서 약 5분 걸려요. 밖에서 붙는 장면은 `--add-host host.docker.internal:host-gateway`로 만들었어요. Mac과 Windows의 Docker Desktop은 이 옵션 없이도 같은 이름을 써요.
+`demo.py`는 Docker가 켜진 리눅스에서 약 5분 걸려요. 시작할 때 모든 컨테이너와 볼륨을 지우니 연습용 환경에서만 돌려요. 밖에서 붙는 장면은 `--add-host host.docker.internal:host-gateway`로 만들었어요. Mac과 Windows의 Docker Desktop은 이 옵션 없이도 같은 이름을 써요.
 
 ```bash
 uv run --with pyte python tools/demo.py
@@ -360,6 +394,6 @@ node ../tools/export.js slides docker-postgres-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 33 · Docker 3 (MySQL 컨테이너)](../33-docker-mysql) · [커리큘럼](../README.md) · [다음: 35 · Docker 5 (명령어 한눈에 보기) →](../35-docker-cli)
+[← 이전: Docker와 데이터베이스 5강 · MySQL 컨테이너 실행하기](../33-docker-mysql) · [커리큘럼](../README.md) · [다음: Docker와 데이터베이스 7강 · Docker 명령어 정리 →](../35-docker-cli)
 
 <!-- /curriculum:nav -->

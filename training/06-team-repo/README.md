@@ -1,12 +1,12 @@
-# 06 · 팀 레포에서 같이 작업하고 충돌 풀기
+# 터미널과 Git 7강 · 함께 작업하고 충돌 해결하기
 
-> 2~3명이 팀을 짜서 GitHub에 레포 하나를 만들고, 각자 clone해서 커밋, push, pull을 해요. push가 거절되는 장면, pull로 저절로 합쳐지는 장면, 같은 줄을 고쳐 충돌이 나는 장면을 일부러 만들고 풀어요. 마지막 5부에는 브랜치와 Pull Request로 일할 때 자주 만나는 경우 8가지를 모았어요.
+> 2~3명이 팀을 짜서 GitHub에 레포 하나를 만들고, 각자 clone해서 커밋, push, pull을 해요. 혼자라면 폴더 세 개로 세 사람 몫을 해요. push가 거절되는 장면, pull로 저절로 합쳐지는 장면, 같은 줄을 고쳐 충돌이 나는 장면을 일부러 만들고 풀어요. 마지막 5부에는 브랜치와 Pull Request로 일할 때 자주 만나는 경우 8가지를 모았어요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/06-team-repo/team-repo-slides.html) · [PDF 받기](https://axroadmap.com/decks/06-team-repo/team-repo-slides.pdf) | [05 · VS Code Git Graph로 기록 보기](../05-git-graph) | [07 · 커밋 전 변경 취소하기와 잠깐 보관하기](../07-git-restore-stash) |
+| [브라우저로 열기](https://axroadmap.com/decks/06-team-repo/team-repo-slides.html) · [PDF 받기](https://axroadmap.com/decks/06-team-repo/team-repo-slides.pdf) | [터미널과 Git 6강 · 커밋 기록 한눈에 보기](../05-git-graph) | [터미널과 Git 8강 · 변경 취소와 임시 저장 (restore, stash)](../07-git-restore-stash) |
 
 <!-- /curriculum:top -->
 
@@ -48,6 +48,31 @@ pull은 GitHub 커밋을 받아 와서(fetch) 내 main과 합쳐요(merge). 이 
 
 팀원 이름을 kim, lee, park 자리에 넣어요. 2인 팀이면 park 차례는 건너뛰어요.
 
+### 혼자라면
+
+폴더 세 개를 세 사람의 컴퓨터로 삼으면 혼자서도 2번과 3번 실습을 모두 해 볼 수 있어요. 1번 표에서 첫 줄의 레포 만들기만 하고, 초대와 수락은 건너뛰어요. 그다음 같은 레포를 세 번 clone해요. 주소의 `kim` 자리에는 내 GitHub 아이디를 넣어요. 주소 뒤에 적은 이름으로 폴더가 생겨요.
+
+```bash
+mkdir -p ~/practice/team
+cd ~/practice/team
+git clone https://github.com/kim/team-intro.git kim
+git clone https://github.com/kim/team-intro.git lee
+git clone https://github.com/kim/team-intro.git park
+```
+
+커밋에 적힐 이름을 폴더마다 다르게 정해요. `--global`을 빼면 그 저장소에만 적용돼요.
+
+```bash
+cd ~/practice/team/kim
+git config user.name "kim"
+cd ~/practice/team/lee
+git config user.name "lee"
+cd ~/practice/team/park
+git config user.name "park"
+```
+
+2번 실습부터는 사람이 바뀔 때마다 그 사람 폴더로 먼저 가요. lee 차례라면 `cd ~/practice/team/lee`를 치고 이어서 쳐요. push는 모두 내 GitHub 계정으로 올라가요. 그래서 초대를 수락하지 않은 팀원이 보는 403은 겪을 수 없어요. 슬라이드 6쪽에서 읽고 넘어가요.
+
 ### 1. 팀 레포 준비
 
 | 누가 | 할 일 |
@@ -56,71 +81,90 @@ pull은 GitHub 커밋을 받아 와서(fetch) 내 main과 합쳐요(merge). 이 
 | kim (팀장) | 레포 Settings > Collaborators > Add people로 lee, park 초대 |
 | lee, park | 메일이나 `github.com/kim/team-intro/invitations`에서 Accept invitation |
 
-셋 다 clone해요. 주소는 레포 화면의 초록색 Code 버튼에서 복사해요.
+셋 다 clone해요. 주소는 레포 화면의 초록색 Code 버튼에서 복사해요. `hello-git` 폴더 안에서 치면 저장소가 겹치니 `~/practice`로 먼저 가요.
 
 ```bash
+mkdir -p ~/practice
+cd ~/practice
 git clone https://github.com/kim/team-intro.git
 cd team-intro
-git log --oneline                # Initial commit 하나
+git log --oneline
 ```
+
+`git log --oneline`에 `Initial commit` 하나가 보여요.
 
 ### 2. 다른 파일은 저절로 합쳐져요
 
-kim과 lee가 거의 같이 시작해요. kim이 먼저 push해요.
+kim과 lee가 거의 같이 시작해요. kim이 먼저 push해요. kim의 push는 바로 올라가요.
 
 ```bash
-# kim
 echo "안녕하세요, kim이에요" > kim.md
 git add kim.md
 git commit -m "docs: kim 자기소개 추가"
-git push origin main             # 올라가요
+git push origin main
 ```
 
+이제 lee가 쳐요. 마지막 push가 `! [rejected] ... (fetch first)`로 거절돼요.
+
 ```bash
-# lee
 echo "안녕하세요, lee예요" > lee.md
 git add lee.md
 git commit -m "docs: lee 자기소개 추가"
-git push origin main             # ! [rejected] ... (fetch first)
-git pull origin main             # Merge made by the 'ort' strategy. (vim이 열리면 Esc, :wq, Enter)
-git push origin main             # 이번엔 올라가요
+git push origin main
 ```
 
-```bash
-# kim
-git pull origin main             # Fast-forward, lee.md가 생겨요
-```
+lee가 kim의 커밋을 받아서 합치고 다시 push해요. pull에서 `Merge made by the 'ort' strategy.`가 나와요. vim이 열리면 `Esc`를 누르고 `:wq`를 친 뒤 `Enter`를 눌러요. 이번 push는 올라가요.
 
 ```bash
-# park: 작업 전에 먼저 보고 받아요
+git pull origin main
+git push origin main
+```
+
+kim이 받아요. `Fast-forward`가 나오고 `lee.md`가 생겨요.
+
+```bash
+git pull origin main
+```
+
+park은 작업 전에 무엇이 올라왔는지 먼저 보고 받아요. `origin/main`을 붙인 `git log`에는 팀원 커밋 세 개가 더 있어요. pull은 `Fast-forward`로 끝나요.
+
+```bash
 git fetch origin
 git log --oneline
-git log --oneline origin/main    # 팀원 커밋 세 개가 더 있어요
-git pull origin main             # Fast-forward
+git log --oneline origin/main
+git pull origin main
 ```
 
 ### 3. 같은 줄은 충돌
 
 README.md 첫 줄 `# team-intro`를 kim과 lee가 서로 다르게 고쳐요. VS Code로 고쳐도 돼요.
 
+kim이 먼저 고쳐서 올려요.
+
 ```bash
-# kim
 printf '# 깃벗 팀\n' > README.md
 git diff
 git add README.md
 git commit -m "docs: 팀 이름을 깃벗으로 정하기"
-git push origin main             # 올라가요
+git push origin main
 ```
 
+lee도 같은 줄을 고쳐서 올려요.
+
 ```bash
-# lee
 printf '# 커밋조 팀\n' > README.md
 git add README.md
 git commit -m "docs: 팀 이름을 커밋조로 정하기"
-git push origin main             # ! [rejected]
-git pull origin main             # CONFLICT (content): Merge conflict in README.md
-git status                       # both modified: README.md
+git push origin main
+git pull origin main
+git status
 ```
+
+| lee가 친 명령 | 화면에 나오는 말 |
+| --- | --- |
+| `git push origin main` | `! [rejected]` |
+| `git pull origin main` | `CONFLICT (content): Merge conflict in README.md` |
+| `git status` | `both modified:   README.md` |
 
 lee가 README.md를 열면 이렇게 보여요.
 
@@ -134,17 +178,19 @@ lee가 README.md를 열면 이렇게 보여요.
 
 위쪽 `HEAD` 아래가 lee 자기 것, 아래쪽이 GitHub에서 받아 온 kim의 것이에요. 팀이 말로 정한 내용만 남기고 표시 세 줄을 지워요. 해시는 사람마다 달라요.
 
+고친 뒤 lee가 이어서 쳐요.
+
 ```bash
-# lee
 git add README.md
 git commit -m "fix: 팀 이름 충돌 해결"
 git push origin main
 ```
 
+kim과 park이 받아요. pull은 `Fast-forward`로 끝나고, `깃벗`으로 정했다면 `cat`에 `# 깃벗 팀`이 나와요.
+
 ```bash
-# kim, park
-git pull origin main             # Fast-forward
-cat README.md                    # # 깃벗 팀
+git pull origin main
+cat README.md
 ```
 
 시간이 남으면 역할을 바꿔서 lee가 먼저 push하고 kim이 충돌을 풀어 봐요.
@@ -157,11 +203,11 @@ cat README.md                    # # 깃벗 팀
 4. push가 거절되면 pull해요. `--force`는 팀원 커밋을 지우니 쓰지 않아요.
 5. 충돌은 혼자 지우지 말고 고친 사람과 같이 보고 정해요.
 
-오늘은 모두 main에 바로 push했어요. 실제 팀은 각자 브랜치에서 일하고 Pull Request로 합쳐요. 그 흐름은 [03 · Git 브랜치와 협업](../03-git-branch)의 7부에 있어요.
+오늘은 모두 main에 바로 push했어요. 실제 팀은 각자 브랜치에서 일하고 Pull Request로 합쳐요. 그 흐름은 [터미널과 Git 4강 · 충돌 풀고 Pull Request로 합치기](../188-git-conflicts)의 2부에 있어요.
 
 ## 팀 작업 케이스 (5부)
 
-브랜치와 Pull Request로 일할 때 자주 만나는 경우예요. 막히면 슬라이드 27쪽의 찾기 표에서 메시지로 쪽수를 찾아요.
+브랜치와 Pull Request로 일할 때 자주 만나는 경우예요. 막히면 슬라이드 27쪽의 찾기 표에서 메시지로 쪽수를 찾아요. 처음부터 따라 치려면 표 아래 "5부 준비 칸"부터 쳐요.
 
 | # | 쪽 | 상황 | 이렇게 해요 |
 | :---: | :---: | --- | --- |
@@ -175,6 +221,98 @@ cat README.md                    # # 깃벗 팀
 | 8 | 39 | main에 커밋해 버림 (push 전) | `git branch feature/이름`, `git reset --hard HEAD~1`, `git checkout feature/이름` |
 
 케이스 6, 7에서 커밋하지 않고 잠깐 치워 두는 stash는 [07](../07-git-restore-stash)에서 배워요. 케이스 8의 `--hard`는 커밋 안 한 변경을 지우니 `git status`가 깨끗한지 먼저 봐요. 이미 push했다면 되돌리지 말고 팀에 알려요.
+
+### 5부 준비 칸
+
+5부 화면은 파일이 `README.md` 하나뿐인 레포에서 시작해요. 3부까지 마친 레포에는 `kim.md`와 `lee.md`가 이미 있어서, 그대로 치면 29쪽의 commit이 `nothing to commit`으로 끝나요. kim이 먼저 시작 모양을 맞춰요. `git rm`은 파일을 지우고 대기실에도 올려요. 앞에서 쌓은 커밋은 그대로 남아요.
+
+```bash
+git checkout main
+git pull origin main
+git rm kim.md lee.md
+printf '# 깃벗 팀\n\n소개: 준비 중\n\n## 멤버\n' > README.md
+git add README.md
+git commit -m "docs: 5부 시작 모양으로 맞추기"
+git push origin main
+```
+
+lee는 `git pull origin main`으로 받은 뒤 28쪽부터 쳐요. 해시는 화면과 달라요. PR은 30쪽처럼 GitHub에서 만들고 Merge 버튼도 직접 눌러요. 혼자라면 2번 실습처럼 사람이 바뀔 때마다 그 사람 폴더로 먼저 가요.
+
+케이스 4부터는 화면에 나온 명령보다 먼저 칠 명령이 있어요.
+
+<details>
+<summary>케이스 4~8에서 먼저 칠 명령</summary>
+
+**케이스 4 (32쪽)** kim이 새 브랜치에서 올려요.
+
+```bash
+git checkout main
+git pull origin main
+git checkout -b feature/kim-intro
+echo "안녕하세요, kim이에요" > kim.md
+git add kim.md
+git commit -m "docs: kim 자기소개 추가"
+git push origin feature/kim-intro
+```
+
+lee는 31쪽에서 만든 `feature/lee-hobby`에서 올려요. PR 두 개를 만들어 차례로 Merge한 뒤, kim과 lee가 모두 32쪽을 쳐요.
+
+```bash
+echo "취미: 보드게임" >> lee.md
+git add lee.md
+git commit -m "docs: lee 취미 추가"
+git push origin feature/lee-hobby
+```
+
+**케이스 5 (33~35쪽)** kim이 `소개:` 줄을 고쳐 올려요.
+
+```bash
+git checkout -b feature/team-about
+printf '# 깃벗 팀\n\n소개: 깃 공부 모임\n\n## 멤버\n' > README.md
+git add README.md
+git commit -m "docs: 팀 소개 쓰기"
+git push origin feature/team-about
+```
+
+lee도 같은 줄을 고쳐 올려요. PR 두 개를 만들고 kim의 PR만 Merge하면 lee의 PR이 33쪽처럼 막혀요. 35쪽까지 푼 뒤 lee의 PR도 Merge하고, kim과 lee가 모두 main으로 가서 pull해요.
+
+```bash
+git checkout -b feature/team-about-lee
+printf '# 깃벗 팀\n\n소개: 매주 화요일 스터디\n\n## 멤버\n' > README.md
+git add README.md
+git commit -m "docs: 팀 소개에 모임 날짜 쓰기"
+git push origin feature/team-about-lee
+```
+
+**케이스 6 (36~37쪽)** kim이 새 브랜치를 올리고, PR을 만들어 Merge해요. lee는 아직 pull하지 않고 main에서 36쪽을 쳐요.
+
+```bash
+git checkout -b feature/kim-member
+echo "- kim" >> README.md
+git add README.md
+git commit -m "docs: 멤버에 kim 추가"
+git push origin feature/kim-member
+```
+
+**케이스 7 (38쪽)** kim이 새 브랜치에서 `kim.md`를 한 번 커밋해 둬요.
+
+```bash
+git checkout main
+git pull origin main
+git checkout -b feature/kim-hobby
+echo "취미: 등산" >> kim.md
+git add kim.md
+git commit -m "docs: kim 취미 추가"
+```
+
+**케이스 8 (39쪽)** 38쪽을 마친 kim이 main에서 고쳐요.
+
+```bash
+echo "- 다음 모임: 11월 5일" >> README.md
+git add README.md
+```
+
+</details>
 
 ## 명령어 요약
 
@@ -241,6 +379,6 @@ node ../tools/export.js slides team-repo-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 05 · VS Code Git Graph로 기록 보기](../05-git-graph) · [커리큘럼](../README.md) · [다음: 07 · 커밋 전 변경 취소하기와 잠깐 보관하기 →](../07-git-restore-stash)
+[← 이전: 터미널과 Git 6강 · 커밋 기록 한눈에 보기](../05-git-graph) · [커리큘럼](../README.md) · [다음: 터미널과 Git 8강 · 변경 취소와 임시 저장 (restore, stash) →](../07-git-restore-stash)
 
 <!-- /curriculum:nav -->

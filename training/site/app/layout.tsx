@@ -8,8 +8,9 @@ import "./navigation.css";
 import SideNav from "@/components/SideNav";
 import TopMenu from "@/components/TopMenu";
 import ThemeToggle from "@/components/ThemeToggle";
-import NavToggle from "@/components/NavToggle";
+import GitHubStars from "@/components/GitHubStars";
 import SideToggle from "@/components/SideToggle";
+import MermaidRenderer from "@/components/MermaidRenderer";
 import SearchDialog from "@/components/SearchDialog";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
@@ -84,8 +85,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f5f1" },
-    { media: "(prefers-color-scheme: dark)", color: "#15181e" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f8fa" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0f19" },
   ],
 };
 
@@ -114,15 +115,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="top-tools">
             <button className="icon-btn sf" type="button" data-search aria-label="찾기" title="찾기 (/)">
               <Search aria-hidden="true" />
+              <span className="sf-label">검색</span>
+              <kbd className="sf-kbd" aria-hidden="true">/</kbd>
             </button>
+            <GitHubStars />
             <ThemeToggle />
             <SideToggle />
-            <NavToggle />
           </div>
         </header>
         <div className="shell">
           <SideNav />
-          <div className="scrim" aria-hidden="true" />
           <div className="body">
             <main className="main" id="main">
               {children}
@@ -131,6 +133,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
         </div>
         <SearchDialog />
+        <MermaidRenderer />
         {cfAnalyticsToken ? (
           <script
             defer

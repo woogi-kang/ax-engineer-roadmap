@@ -5,7 +5,7 @@
     "at": "2026-12-14T09:00:00Z"
   },
   "lists": "js",
-  "title": "Next.js 9: 이미지, 폰트, 환경 변수",
+  "title": "이미지, 폰트, 환경 변수",
   "order": [
     "cover",
     "toc",
@@ -63,7 +63,7 @@
       "start": "env1"
     },
     "p5": {
-      "description": "56, 60, 99와 비교",
+      "description": "HTML과 CSS 3강, 7강, Next.js 6강과 비교",
       "start": "cmp"
     },
     "p6": {

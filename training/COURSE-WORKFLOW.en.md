@@ -35,9 +35,9 @@ page counts, links and any failed or unrun checks separately.
 
 ## 1. Choose the topic and number
 
-- Check `git status` for work in progress and start a branch from the latest `main` of `ax-engineer-roadmap`. Assign numbers and folders before working in parallel. Have one editor reconcile shared catalogs.
-- Read the [course rules](CLAUDE.md) and neighboring lessons. Identify prerequisites, the goal and what to defer. A testable goal might be “Fix the button so one click adds two drinks and explain why it works.”
-- Append numbered lessons without changing existing paths. Record the scope and boundaries in the course rules. Use `extras/topic` for supplementary material. For both types, copy the [README template](templates/chapter-README.md) as `README.md` into the new folder. Paths below are relative to `training/` unless stated otherwise.
+- Check `git status` for work in progress and start a branch from the latest `dev` of `ax-engineer-roadmap`. Open the PR into `dev` as well; after it merges, check the result on dev.axroadmap.com. Assign numbers and folders before working in parallel. Have one editor reconcile shared catalogs.
+- Read the [course rules](CLAUDE.md), the [chapter scopes](scope/README.md) and neighboring lessons. Identify prerequisites, the goal and what to defer. A testable goal might be “Fix the button so one click adds two drinks and explain why it works.”
+- Append numbered lessons without changing existing paths. Record the scope and boundaries in `scope/<folder-name>.md`. Use `extras/topic` for supplementary material. For both types, copy the [README template](templates/chapter-README.md) as `README.md` into the new folder. Paths below are relative to `training/` unless stated otherwise.
 
 ### Setup
 
@@ -107,22 +107,69 @@ node "$COURSE/tools/playshots.js" "$HTML" "$REVIEW/played"
 | `## 명령어 요약` and `## 문제 해결` | When to use a command, actual error message, cause, fix and how to confirm success. |
 | `## 강사용` | Put reproduction details last. Everything from this heading onward stays out of the web lesson but remains public in Git. |
 
+In a bash block that students paste into a terminal, do not put a note after a command, as in `ls -a # hidden files too`. On macOS, zsh reads everything after `#` as part of the command. Put the note in the text or a table outside the block. The build stops when `check-markdown.mjs` finds such a line. For a block that shows the contents of a file such as `.env.example` or `.gitignore`, use that file's language, such as `dotenv` or `gitignore`, instead of bash.
+
+### Folders students download
+
+When a README links to a folder, as in `[시작 파일](./start/)`, the site turns the link into a zip download. Only five folder names work: `start`, `src`, `project`, `data` (including a folder directly under it, such as `data/manual`), and `starter` for mini projects. Links to a single file or to any other folder stay as they are. Extras use the same names under `training/extras/<name>/`.
+
+- `start` unpacks straight to paths inside the app, such as `src/App.tsx`. Include only the files students copy over their app folder.
+- `projects/<name>/starter/` in a mini project unpacks the same way as `start`. When it holds two or more files, the site builds the zip even if the README has no link to the folder, and the ‘시작 파일 받기’ button on the page downloads it. When it holds one file, the button downloads that file directly.
+- `src`, `data`, and `project` unpack with the folder itself, as in `src/…`. `project` keeps its folder because the lessons move it as a whole, for example `cp -r project ~/cafe-app`.
+- The zip holds only files tracked by Git, so run `git add` on new files. Korean names, `.gitignore`, and `.github/` are included. `node_modules`, `.venv`, and `__pycache__` are left out.
+- The build stops when the folder is missing or empty, or when it contains a file for secret values such as `.env` or `.env.local`. A `.env.example` that lists only names is allowed.
+- The downloaded file name starts with the lesson or project folder, as in `90-react-filter-start.zip` and `vocab-quiz-starter.zip`. Finder hides files that start with a dot, so if there are any, give students a command such as `unzip -o ~/Downloads/123-issue-planning-start.zip -d ~/practice/cafe-app`. Git for Windows 2.56.1 ships without `unzip`, so also give the Windows replacement, `/c/Windows/System32/tar.exe -xf` (with `-C` for the target folder).
+
 ### Prediction exercise
 
-Add one entry per lesson to [experiments.json](site/content/experiments.json). Lesson 88’s page 20 exercise asks whether filtering or updating the browser tab title comes first. It covers a different question from pages 11–12.
+Turn anything whose state changes step by step into a scene. Each lesson has one file, `site/content/experiments/<folder>.json`. There are five scene types: terminal, code, Git, table and React. Put several scenes in a `scenes` array. Use [lesson 88’s scene file](site/content/experiments/88-react-state-effect.json) as the model: scene 1 follows one click that calls `setQty` twice, scene 2 shows which functions run again, and scene 3 shows when `useEffect` runs.
+
+#### React scenes
+
+Never type the on-screen values by hand. The scene file holds only code and explanations. The screen, state, queued updates and Console for each step are recorded from real React.
+
+1. Write a short component in `code` using syntax the learner already knows. Mark the parts learners can change as `%name%` and list the choices in `knobs`.
+2. List the actions and stopping points in `steps`.
+   - `do` is a list of actions. `{ "click": "+", "in": "모카" }` presses the + button on the card that contains “모카”. `{ "type": "모" }` replaces the whole value of the input, and `{ "wait": 1000 }` moves timers forward by one second.
+   - `at` is a line number, `event` (the moment of the action), `commit` (the moment the screen changes) or `end` (after everything finishes). For a line number, use the line where the statement starts. Show the `end` of one action before starting the next.
+   - Use `only` for a step that appears under certain choices. `line`, `label` and `note` can differ by choice with `{ "by": "knob name" }`.
+3. Write `ask`, `options`, `answer` and `why` in `cases` for every combination of choices, and put the evidence for the answer in `expect` as shown below. Do not give the answer away in `title`, `why` or `intro`.
+4. In explanations, write `{qty}` instead of a number so the recorded value is filled in. Use `{앞.qty}` for the previous step’s value and `{로그}` for that step’s Console output.
+5. Record and check with the commands below. Record again after changing code or steps. Recordings go to `site/content/experiments/recorded/` and are committed to Git.
+
+```bash
+cd "$COURSE/site"
+node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/record-react.mjs "${LESSON##*/}"
+node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-try.mjs
+```
+
+| `expect` | What to write | Passes when |
+| --- | --- | --- |
+| `screen`, `title`, `log` | One line of screen text, the tab title, or one Console line from this step | The recording contains that line, and the line contains the answer but no other option. |
+| `rows`, `calls` | One entry per option. `rows` is the full list of screen lines, `calls` is the list of functions run in this step | Only the entry for the answer matches the recording. Use `null` for an option you cannot write down. |
+
+Add responses by address in `fetch` and starting values for `localStorage` in `storage` to record code that uses a server or saved data. Time then moves only as far as each `wait`. `<select>`, `<textarea>`, `<form>`, checkboxes, `alert` and any code that makes React raise an error or warning cannot be recorded yet. The recorder stops with an error that says why.
+
+Scenes are recorded without StrictMode. If learners will see double calls in development, say so in the scene’s `foot`.
+
+#### Lessons not yet moved to scenes
+
+Add one prediction exercise to [experiments.json](site/content/experiments.json). Delete that entry once the lesson has a scene file.
 
 - Set `page` to the relevant slide. Explain what to watch and why in `name` and `why`. Provide at least two `frames`, with one value per label in `labels`.
 - Supply `ask`, `answer`, `wrong` and `hint`. Use `try` and `check` for a variation and the reasoning behind its answer. Identify any changed assumptions.
-- Use `lab` only for an implemented interaction. Numbered lessons can add [practice](site/scripts/practice/README.md) and [quizzes](site/README.md#확인-문제) via `practice.json` and `quiz.json` as appropriate.
+- Use `lab` only for an implemented interaction.
+
+Numbered lessons keep [practice](site/scripts/practice/README.md) in `practice.json` and [quizzes](site/README.md#확인-문제) in `quiz.json`. Quiz questions should change the values or the situation instead of repeating a case the lesson already answered. Explain each wrong choice in `notes`.
 
 ## 4. Register the lesson and review its content
 
 | File | Check |
 | --- | --- |
-| [curriculum.json](curriculum.json) | Regular lessons use `chapters` and `stages[].groups` ranges. Check titles, tracks, levels, goals, folder and deck filenames. Supplementary lessons use `extras` with a folder, filename, title, summary and related lessons. |
+| [curriculum.json](curriculum.json) | Regular lessons use `chapters` and `stages[].groups` ranges. For a lesson whose folder number falls outside the range, add the number to the group's `also` list and place the lesson in `chapters` in learning order. Check titles, tracks, levels, goals, folder and deck filenames. Supplementary lessons use `extras` with a folder, filename, title, summary and related lessons. |
 | [course-display.json](site/content/course-display.json) | Update `shortGoals` and display ranges. Entries at the same `stages` index take precedence. |
 | [course-source.json](course-source.json) | Record the first publication date of numbered lessons under `published` as `YYYY-MM-DD`. Preserve dates when editing. |
-| [experiments.json](site/content/experiments.json) | Use the lesson folder or `extras/topic` as the key. Recheck question and review links after reordering slides. |
+| `site/content/experiments/<folder>.json` or [experiments.json](site/content/experiments.json) | Use the lesson folder or `extras/topic` as the key. Recheck question and review links after reordering slides. |
 
 Refresh covers and part images for new lessons and changed decks or outlines. Both capture commands take only the last folder name, including for extras. Skip those two commands for commentary-only changes.
 
@@ -195,7 +242,7 @@ npm run qa:click
 ## 7. Release and verify student URLs
 
 1. Check `git diff --cached --stat` and include the source, explanations, images, catalogs and both review results in one PR. Exclude PDF binaries, tokens and temporary screenshots. Use Git tags for cohort releases if useful.
-2. Check `Validate training site` and the Pages preview. For PR-only work, hand over the preview and test results here. For an authorized production release, merge the instructor-reviewed version into `main` and confirm the deployment result.
+2. Check `Validate training site` and the Pages preview. For PR-only work, hand over the preview and test results here. For an authorized production release, merge the instructor-reviewed `dev` into `main` and confirm the deployment result.
 3. Open the [catalog](https://axroadmap.com/lectures/) signed out. Test `/chapters/folder/` or `/extras/topic/`, search, deep links, lesson, exercises and both PDF buttons before announcing the update.
 4. On failure, roll back to the previous healthy deployment and restore matching source and manifest versions. Retain the previous R2 objects under `v1/<PDF SHA-256>/<filename>`.
 

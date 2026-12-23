@@ -53,7 +53,7 @@ Use an existing authorized test system for UI practice. Without that environment
 
 ## Weekly code lab and reference mapping
 
-Pair each week's design, evaluation, and control work with the runnable [`labs/`](../../labs/README.md) (10 stages, 80 tests) plus [`skills/`](../../skills/README.md) and [`capstone/`](../../capstone/README.md). Passing local code labs verifies engineering mechanics and does not replace weekly independent review or track-specific completion criteria.
+Pair each week's design, evaluation, and control work with the runnable [`labs/`](../../labs/README.md) (10 stages, 116 tests) plus [`skills/`](../../skills/README.md) and [`capstone/`](../../capstone/README.md). Passing local code labs verifies engineering mechanics and does not replace weekly independent review or track-specific completion criteria.
 
 | Weeks | Cycle focus | Matching code labs and references |
 |---|---|---|

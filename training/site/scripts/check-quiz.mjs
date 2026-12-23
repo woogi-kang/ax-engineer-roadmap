@@ -1,5 +1,5 @@
-// 확인 문제(quiz.json) 점검: node scripts/check-quiz.mjs [챕터 폴더 일부]
-// 모든 챕터의 quiz.json을 읽어 형식, 파트 이름(README 구성 표와 같은지), 쪽 번호(그 파트 안인지, 덱 장 수 안인지),
+// 확인 문제(quiz.json) 점검: node scripts/check-quiz.mjs [챕터 폴더 일부. 번외는 extras/이름]
+// 모든 챕터와 번외의 quiz.json을 읽어 형식, 파트 이름(README 구성 표와 같은지), 쪽 번호(그 파트 안인지, 덱 장 수 안인지),
 // 정답 번호, 겹친 보기와 id를 봐요. verify가 "py"인 문제는 code를 python3로 실행해서 출력이 정답 보기와 같은지 봐요.
 // 하나라도 틀리면 실패로 끝나요.
 const OLD_NAME = new RegExp("K" + "ANT");
@@ -28,7 +28,7 @@ const parts = (md) =>
     });
 const norm = (s) => s.replace(/`/g, "").trim();
 
-for (const c of cur.chapters) {
+for (const c of [...cur.chapters, ...cur.extras.map((e) => ({ ...e, dir: "extras/" + e.dir }))]) {
   if (only && !c.dir.includes(only)) continue;
   const f = path.join(ROOT, c.dir, "quiz.json");
   if (!fs.existsSync(f)) continue;
@@ -55,10 +55,15 @@ for (const c of cur.chapters) {
       if (!Array.isArray(q.choices) || q.choices.length < 2 || q.choices.length > 4) bad(`${at} 보기는 2~4개예요`);
       else if (new Set(q.choices.map(norm)).size !== q.choices.length) bad(`${at} 겹친 보기가 있어요`);
       if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= (q.choices?.length ?? 0)) bad(`${at} 정답 번호가 보기 밖이에요`);
+      if (q.notes !== undefined) {
+        // 보기별 해설은 고른 오답이 왜 틀렸는지 알려 줘요. 오답마다 있어야 하고, 정답 해설은 explain에 적어요.
+        if (!Array.isArray(q.notes) || q.notes.length !== q.choices?.length) bad(`${at} notes는 보기와 개수가 같아야 해요`);
+        else q.notes.forEach((n, k) => { if (typeof n !== "string" || (k === q.answer) !== (n.trim() === "")) bad(`${at} notes ${k + 1}번은 ${k === q.answer ? "정답이라 비워요" : "왜 틀렸는지 적어요"}`); });
+      }
       answers.push(q.answer);
       if (!Number.isInteger(q.page) || q.page < meta.from || q.page > meta.to) bad(`${at} ${q.page}쪽은 "${p.part}"(${meta.from}–${meta.to}쪽) 밖이에요`);
       if (q.page > pages) bad(`${at} 덱은 ${pages}장인데 ${q.page}쪽이에요`);
-      const text = [q.q, q.explain, q.code ?? "", ...(q.choices ?? [])].join(" ");
+      const text = [q.q, q.explain, ...(Array.isArray(q.notes) ? q.notes : []), q.code ?? "", ...(q.choices ?? [])].join(" ");
       if (OLD_NAME.test(text)) bad(`${at} 옛 과정 이름을 쓰지 않아요`);
       if (q.verify === "py") {
         nPy++;

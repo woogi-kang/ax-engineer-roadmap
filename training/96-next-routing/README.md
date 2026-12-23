@@ -1,12 +1,12 @@
-# 96 · Next.js 3: 폴더로 만드는 페이지 주소
+# Next.js 3강 · 파일 기반 라우팅
 
-> 85~93의 React 앱은 화면이 바뀌어도 주소가 `localhost:5173/` 하나였어요. 메뉴 화면만 따로 열 주소가 없고, 새로고침하면 홈으로 돌아갔어요. Next.js의 App Router는 `app` 폴더 구조가 그대로 주소가 돼요. 폴더를 만들고 `page.tsx`를 두면 주소가 생기고, 페이지 사이는 `Link`로 옮겨 다니고, `[id]` 폴더 하나로 메뉴마다 상세 페이지를 만들어요. 실습은 95에서 만든 `~/next-cafe`를 이어서 고쳐요. `layout.tsx`, `loading.tsx`, `error.tsx`, `not-found.tsx`는 이름만 보고 97에서 자세히 해요.
+> React 6~14강의 React 앱은 화면이 바뀌어도 주소가 `localhost:5173/` 하나였어요. 메뉴 화면만 따로 열 주소가 없고, 새로고침하면 홈으로 돌아갔어요. Next.js의 App Router는 `app` 폴더 구조가 그대로 주소가 돼요. 폴더를 만들고 `page.tsx`를 두면 주소가 생기고, 페이지 사이는 `Link`로 옮겨 다니고, `[id]` 폴더 하나로 메뉴마다 상세 페이지를 만들어요. 실습은 2강에서 만든 `~/next-cafe`를 이어서 고쳐요. `layout.tsx`, `loading.tsx`, `error.tsx`, `not-found.tsx`는 이름만 보고 4강에서 자세히 해요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/96-next-routing/next-routing-slides.html) · [PDF 받기](https://axroadmap.com/decks/96-next-routing/next-routing-slides.pdf) | [95 · Next.js 2: 설치와 프로젝트 구조](../95-nextjs-setup) | [97 · Next.js 4: App Router 특수 파일](../97-next-special-files) |
+| [브라우저로 열기](https://axroadmap.com/decks/96-next-routing/next-routing-slides.html) · [PDF 받기](https://axroadmap.com/decks/96-next-routing/next-routing-slides.pdf) | [Next.js 2강 · 설치와 프로젝트 구조](../95-nextjs-setup) | [Next.js 4강 · App Router 특수 파일](../97-next-special-files) |
 
 <!-- /curriculum:top -->
 
@@ -23,9 +23,10 @@
 
 ## 시작하기 전에
 
-- 95의 `~/next-cafe`(create-next-app 추천 기본값, Next.js 16.5.1, App Router, TypeScript, Tailwind)를 그대로 써요. `npm run dev`로 켜고 `http://localhost:3000`을 열어 둬요.
-- 85의 컴포넌트와 `export default`, 87의 `map`과 `key`, 71의 `find`와 67의 `if`, 78의 `async`와 `await`, 71의 구조 분해, 56의 HTML 링크와 상대 경로를 배운 것으로 써요.
-- 1파트의 React 앱 장면은 85~89의 `~/my-cafe`로 만든 화면이에요. 따라 칠 필요는 없어요.
+- 2강의 `~/next-cafe`(create-next-app 추천 기본값, Next.js 16.5.1, App Router, TypeScript, Tailwind)를 그대로 써요. `npm run dev`로 켜고 `http://localhost:3000`을 열어 둬요.
+- 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `next-cafe` 폴더에 덮어써요. `next-cafe` 폴더부터 없으면 2강의 `npx create-next-app@latest next-cafe`(추천 기본값)를 먼저 해요.
+- React 6강의 컴포넌트와 `export default`, React 8강의 `map`과 `key`, 자바스크립트 6강의 `find`와 자바스크립트 2강의 `if`, 자바스크립트 12강의 `async`와 `await`, 자바스크립트 6강의 구조 분해, HTML과 CSS 3강의 HTML 링크와 상대 경로를 배운 것으로 써요.
+- 1파트의 React 앱 장면은 React 6~10강의 `~/my-cafe`로 만든 화면이에요. 따라 칠 필요는 없어요.
 - 수업 기준은 Node.js 26이에요. 덱은 Node.js v26.14.0, Next.js 16.5.1, React 19.3.1로 실제로 실행해서 만들었어요.
 
 ## 구성
@@ -34,12 +35,12 @@
 | --- | --- | --- |
 | 들어가기 | 1~2 | 표지, 순서 |
 | 1 · 주소가 하나뿐인 앱 | 3~6 | 화면이 바뀌어도 주소가 그대로인 React 앱, 새로고침하면 홈으로 돌아가는 장면, 주소 조각이 폴더로 이어지는 큰 그림, 오늘 만들 주소 네 종류 |
-| 2 · 폴더가 곧 주소 | 7~12 | `app/page.tsx`가 `/`, `about` 폴더와 `page.tsx`로 `/about`, `page.tsx`까지의 폴더 길이 주소, `page.tsx`가 없으면 404, 폴더 안의 폴더 `/about/map`, 56의 HTML 파일 주소와 비교 |
+| 2 · 폴더가 곧 주소 | 7~12 | `app/page.tsx`가 `/`, `about` 폴더와 `page.tsx`로 `/about`, `page.tsx`까지의 폴더 길이 주소, `page.tsx`가 없으면 404, 폴더 안의 폴더 `/about/map`, HTML과 CSS 3강의 HTML 파일 주소와 비교 |
 | 3 · Link로 페이지 옮기기 | 13~16 | `Link`는 메모가 남고 `a`는 지워지는 장면(요청 2개와 20개), `next/link`와 F12 Elements의 `a` 태그, 메뉴 줄을 `layout.tsx`에 한 번만, 뒤로 가기 |
 | 4 · [id]로 메뉴 상세 페이지 | 17~23 | 메뉴마다 폴더를 만들면 생기는 같은 파일, `[id]` 폴더, `await params`, `Number(id)`와 `find`, 목록의 템플릿 문자열 `Link`, 없는 번호와 `if (!menu)`, 화면이 맞아도 뜨는 1 Issue 알림 |
 | 5 · 오류와 함정 | 24~27 | 404 세 가지(`page.tsx` 없음, `Page.tsx` 대문자, `Link` 주소 오타), `export default` 빠짐, `await` 없이 `params.id`, 글자 `id`와 숫자 비교 |
 | 6 · 실제 상황 | 28~30 | 폴더와 주소 한눈에 보기, 상세 페이지의 "다음 메뉴" 링크, 새로고침해도 같은 메뉴가 열리는 주소 |
-| 정리 | 31~32 | 하고 싶은 일마다 만드는 것, 97에서 볼 약속된 파일 |
+| 정리 | 31~32 | 하고 싶은 일마다 만드는 것, 4강에서 볼 약속된 파일 |
 
 ## 핵심 개념
 
@@ -50,7 +51,7 @@ app ─▶ menu ─▶ [id] ─▶ page.tsx      (id = "2")
 ```
 
 - 주소를 열면 Next.js는 `app` 폴더에서 출발해서 `/`로 나뉜 조각마다 폴더를 하나씩 내려가요. 마지막 폴더의 `page.tsx`가 화면이 돼요.
-- `page.tsx`는 85에서 만든 컴포넌트와 같아요. 화면을 돌려주는 함수를 `export default`로 내보내요.
+- `page.tsx`는 React 6강에서 만든 컴포넌트와 같아요. 화면을 돌려주는 함수를 `export default`로 내보내요.
 - 같은 폴더에 다른 이름의 파일(`MenuList.tsx` 등)을 둬도 주소는 생기지 않아요. 주소는 `page.tsx`만 열어요.
 - 페이지 사이는 `Link`로 옮겨요. 화면에는 `a` 태그로 그려져서 주소가 보이고, 누를 때는 Next.js가 가로채서 바뀐 부분만 받아 와요.
 - 대괄호를 친 `[id]` 폴더는 "여기는 정해지지 않은 자리"라는 표시예요. `/menu/2`, `/menu/99`, `/menu/abc` 모두 이 폴더의 `page.tsx`가 받고, 들어온 값은 `params`의 `id`로 와요.
@@ -76,7 +77,7 @@ cd ~/next-cafe
 npm run dev
 ```
 
-`app/page.tsx`를 제목과 한 줄만 남기고 줄여요. 95에서 붙인 컴포넌트는 이 챕터에서는 쓰지 않아요.
+`app/page.tsx`를 제목과 한 줄만 남기고 줄여요. 2강에서 붙인 컴포넌트는 이 챕터에서는 쓰지 않아요.
 
 ```tsx
 export default function Home() {
@@ -119,7 +120,7 @@ export default function About() {
 
 ### 3. 메뉴 데이터와 메뉴 목록 (4파트)
 
-맨 위에 `data` 폴더를 만들고 `data/menus.ts`에 87의 메뉴 네 개를 적어요. `app` 밖이라 주소는 생기지 않아요.
+맨 위에 `data` 폴더를 만들고 `data/menus.ts`에 React 8강의 메뉴 네 개를 적어요. `app` 밖이라 주소는 생기지 않아요.
 
 ```ts
 export type Menu = {
@@ -137,7 +138,7 @@ export const menus: Menu[] = [
 ];
 ```
 
-`app/menu/page.tsx`에서 메뉴마다 `Link`를 만들어요. `@/`는 프로젝트 맨 위 폴더를 가리켜요(95의 `tsconfig.json` 설정).
+`app/menu/page.tsx`에서 메뉴마다 `Link`를 만들어요. `@/`는 프로젝트 맨 위 폴더를 가리켜요(2강의 `tsconfig.json` 설정).
 
 ```tsx
 import Link from "next/link";
@@ -201,7 +202,21 @@ export default async function MenuDetail({
 
 `/menu/1`은 아메리카노, `/menu/2`는 라떼와 "오늘은 품절이에요", `/menu/99`는 "없는 메뉴예요"가 나와요.
 
-화면이 맞게 나와도 왼쪽 아래에 빨간 `1 Issue`가 떠요. 눌러 보면 `Blocking Route`, `Next.js encountered runtime data during prerendering.`이 나와요. 주소 값을 기다리는 동안 보여 줄 화면이 없다는 뜻이고, 97의 `loading.tsx`를 같은 폴더에 두면 사라져요.
+화면이 맞게 나와도 왼쪽 아래에 빨간 `1 Issue`가 떠요. 눌러 보면 `Blocking Route`, `Next.js encountered runtime data during prerendering.`이 나와요. 주소 값을 기다리는 동안 보여 줄 화면이 없다는 뜻이에요.
+
+개발 서버라서 화면이 나오는 거예요. 이대로 2강의 `npm run build`를 치면 이 페이지에서 멈춰요. 출력의 마지막 줄은 이래요.
+
+```
+Export encountered an error on /menu/[id]/page: /menu/[id], exiting the build.
+```
+
+4강에서 `loading.tsx`를 배우며 풀어요. 4강이 이 `1 Issue`에서 시작하니 지금은 그대로 두고 넘어가도 돼요. 완성본을 먼저 만들어 보고 싶으면 같은 `[id]` 폴더에 `loading.tsx`를 만들어요. `1 Issue`가 사라지고 `npm run build`도 끝까지 가요.
+
+```tsx
+export default function Loading() {
+  return <p className="p-10 text-xl text-amber-700">메뉴를 찾는 중이에요…</p>;
+}
+```
 
 ### 5. 메뉴 줄을 layout.tsx에 (3파트)
 
@@ -230,6 +245,8 @@ export default async function MenuDetail({
 
 ## 문제 해결
 
+오류 창의 버전 옆에 `(stale)`이 보이면 더 새 버전의 Next.js가 나왔다는 표시예요. 수업은 그대로 해도 돼요.
+
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
 | `404 \| This page could not be found.` | 주소에 맞는 `page.tsx`가 없어요. 파일이 없거나, `Page.tsx`처럼 대문자로 적었거나, `Link` 주소에 오타(`/menus`)가 있어요 | 주소와 `app`의 폴더 길을 한 글자씩 맞추고, 파일 이름은 소문자 `page.tsx`로 적어요 |
@@ -237,7 +254,8 @@ export default async function MenuDetail({
 | `Property 'id' does not exist on type 'Promise<{ id: string; }>'.` | `await` 없이 `params.id`를 썼어요. 화면은 "없는 메뉴예요"가 나와요 | `const { id } = await params;`로 먼저 꺼내요 |
 | `` Route "/menu/[id]" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. `` | 위와 같은 원인으로 터미널에 찍히는 문장이에요 | 위와 같아요 |
 | `This comparison appears to be unintentional because the types 'number' and 'string' have no overlap.` | 숫자 `m.id`와 글자 `id`를 `===`로 비교했어요. 모든 메뉴가 "없는 메뉴예요"가 돼요 | `m.id === Number(id)`로 비교해요 |
-| 왼쪽 아래 `1 Issue`, `Blocking Route` | `await params`를 기다리는 동안 보여 줄 화면이 없다는 알림이에요. 오류는 아니에요 | 97에서 같은 폴더에 `loading.tsx`를 둬요 |
+| 왼쪽 아래 `1 Issue`, `Blocking Route` | `await params`를 기다리는 동안 보여 줄 화면이 없다는 알림이에요. 개발 서버에서는 화면이 나오지만 `npm run build`는 멈춰요 | 같은 폴더에 `loading.tsx`를 둬요(4강) |
+| `Export encountered an error on /menu/[id]/page: /menu/[id], exiting the build.` | 위와 같은 원인으로 `npm run build`가 멈췄어요 | 위와 같아요 |
 
 ## 강사용
 
@@ -276,6 +294,6 @@ node ../tools/export.js slides next-routing-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 95 · Next.js 2: 설치와 프로젝트 구조](../95-nextjs-setup) · [커리큘럼](../README.md) · [다음: 97 · Next.js 4: App Router 특수 파일 →](../97-next-special-files)
+[← 이전: Next.js 2강 · 설치와 프로젝트 구조](../95-nextjs-setup) · [커리큘럼](../README.md) · [다음: Next.js 4강 · App Router 특수 파일 →](../97-next-special-files)
 
 <!-- /curriculum:nav -->

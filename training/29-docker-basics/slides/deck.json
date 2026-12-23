@@ -5,7 +5,7 @@
     "at": "2026-11-12T01:00:00Z"
   },
   "lists": "css",
-  "title": "Docker 1 (컨테이너 실행하기)",
+  "title": "컨테이너 실행하기",
   "order": [
     "cover",
     "toc",
