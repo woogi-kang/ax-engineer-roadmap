@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Cloud, FileText, MessageSquare, RotateCcw, Search, Server, UserRound } from "lucide-react";
 import styles from "./AxDesignLab.module.css";
@@ -77,12 +78,12 @@ function simulate(input: typeof initial) {
   const selected: Route | undefined = drafts[0] ?? (search.reasons.length ? undefined : search);
   let reason = "사내에서 원문만 찾을 때는 외부 API와 GPU를 쓰지 않아요.";
   if (!selected) {
-    reason = "검색만 해도 월 5만 원이 들고 0.2초가 걸려요. 조건을 바꿀 때까지 담당자가 직접 처리합니다.";
+    reason = "검색만 해도 월 5만 원이 들고 0.2초가 걸려요. 조건을 바꿀 때까지 담당자가 직접 처리해요.";
   } else if (input.draft && selected.id === "search") {
-    reason = "초안 생성은 보류해요. 담당자가 검색된 원문을 읽고 답변을 작성합니다.";
+    reason = "초안 생성은 보류해요. 담당자가 검색된 원문을 읽고 답변을 작성해요.";
   } else if (drafts.length === 1) {
     if (selected.id === "gpu") {
-      if (input.personal) reason = "이 회사는 개인정보 반출을 금지해요. 질문과 문서를 사내에서만 처리합니다.";
+      if (input.personal) reason = "이 회사는 개인정보 반출을 금지해요. 질문과 문서를 사내에서만 처리해요.";
       else if (!input.api) reason = "외부 API를 쓸 수 없어서 사내 GPU로 초안을 작성해요.";
       else reason = "외부 API는 월 예산이나 응답 시간 조건을 벗어나요.";
     } else if (!input.gpu) reason = "사내 GPU가 없어 외부 API로 초안을 작성해요.";
@@ -192,7 +193,9 @@ export default function AxDesignLab() {
       <details className={styles.assumptions}>
         <summary>비용과 응답 시간은 실습용 가정이에요</summary>
         <p>사내 검색은 월 5만 원이에요. 외부 API를 쓰면 한 달 30일 동안 요청당 10원을 더해요.
-          사내 모델은 보유한 GPU 한 대로 하루 2,000건까지 처리하고 월 30만 원을 더 쓴다고 가정해요.</p>
+          사내 모델은 보유한 GPU 한 대로 하루 2,000건까지 처리하고 월 30만 원을 더 쓴다고 가정해요.
+          이미 산 GPU라 구입비나 대여비는 뺐어요. <Link href="/ax/local/">로컬 LLM과 인프라</Link> 4절은 GPU 월 비용과 운영비를 모두 넣고
+          API 단가도 다르게 잡아서, 사내 모델이 더 싸지는 요청 수가 여기와 달라요.</p>
         <p>응답 시간은 검색부터 결과 표시까지 걸리는 시간이에요. 초안을 만들 수 있는 방식 중 비용이 적은 쪽을 우선해요.
           실제 적용 전에는 문서별 접근 권한과 반출 범위를 확인하고, 동시 요청이 몰릴 때도 응답 시간과 답변 품질을 측정하세요.</p>
       </details>

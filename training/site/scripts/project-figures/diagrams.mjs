@@ -30,7 +30,7 @@ function iqrFence() {
   const x = (n) => 44 + ((n + 60) / 1860) * 456;
   const inside = v.filter((n) => n <= high), out = v.filter((n) => n > high);
   const Y = 236;
-  const dots = inside.map((n, i) => `<circle cx="${x(n).toFixed(1)}" cy="${Y + (((i * 0.754877) % 1) * 52 - 26).toFixed(1)}" r="3.5" fill="var(--ac)" fill-opacity="0.38"/>`);
+  const dots = inside.map((n, i) => `<circle cx="${x(n).toFixed(1)}" cy="${(Y + ((i * 0.754877) % 1) * 52 - 26).toFixed(1)}" r="3.5" fill="var(--ac)" fill-opacity="0.38"/>`);
   const far = out.map((n, i) => `<circle cx="580" cy="${Y - 22 + i * 22}" r="7" fill="var(--err)"/>`);
   const fence = (n) => `<line x1="${x(n)}" x2="${x(n)}" y1="96" y2="284" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/>`;
   return figure(640, 372, [
@@ -46,7 +46,7 @@ function iqrFence() {
     text(x(q1) - 70, 178, 80, `Q1 ${q1}`, "c"), text(x(q3) - 10, 178, 90, `Q3 ${q3}`, "c"),
     text(530, 168, 100, "<b>9999</b> 세 개", "c err"),
     text(x(0) - 20, 304, 40, "0", "c"), text(x(500) - 30, 304, 60, "500", "c"), text(x(1000) - 30, 304, 60, "1000", "c"), text(x(1500) - 30, 304, 60, "1500", "c"), text(550, 304, 60, "9999", "c"),
-    text(24, 334, 592, "하루 대여 수(대). 점 하나가 하루예요", "c"),
+    text(24, 334, 592, "하루 대여 수(건). 점 하나가 하루예요", "c"),
   ]);
 }
 

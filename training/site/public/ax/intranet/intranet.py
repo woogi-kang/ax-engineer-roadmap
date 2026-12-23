@@ -1,4 +1,4 @@
-"""외부 연결 없이 가상 규정만 검색합니다. 역할 선택은 인증을 흉내 낸 실습 입력입니다."""
+"""외부 연결 없이 가상 규정만 검색해요. 역할 선택은 인증을 흉내 낸 실습 입력이에요."""
 
 import argparse
 import json
@@ -12,7 +12,7 @@ HOLD = "답변 보류 · 담당자에게 문의하세요."
 
 
 def retrieve(docs, role, query, day):
-    # 이 단계의 실제 서비스 구현은 인증 서버에서 확인한 권한을 사용합니다.
+    # 실제 서비스에서는 이 단계에서 인증 서버가 확인한 권한을 써요.
     visible = [doc for doc in docs if role in doc["readers"]]
     candidates = [
         doc for doc in visible
@@ -21,7 +21,7 @@ def retrieve(docs, role, query, day):
     if not candidates:
         return None
 
-    # 개정판이 시행되면 구판은 폐기합니다. 개정판 만료 후에도 구판을 되살리지 않습니다.
+    # 개정판이 시행되면 구판은 폐기해요. 개정판이 만료돼도 구판을 되살리지 않아요.
     latest = max(doc["effective"] for doc in candidates)
     matches = [
         doc for doc in candidates
@@ -36,7 +36,7 @@ def answer(docs, role, query, day):
     evidence = retrieve(docs, role, query, day)
     if evidence is None:
         return HOLD
-    # 생성 모델 없이 원문을 인용합니다. 출처는 검색 결과에서 직접 가져옵니다.
+    # 생성 모델 없이 원문을 인용해요. 출처는 검색 결과에서 직접 가져와요.
     return f'{evidence["text"]} [{evidence["id"]} · {evidence["effective"]} 시행]'
 
 
@@ -73,7 +73,7 @@ def main():
     try:
         docs = json.loads(DATA.read_text(encoding="utf-8-sig"))
         for doc in docs:
-            # ISO 형식으로 통일하면 날짜 문자열을 순서대로 비교할 수 있습니다.
+            # ISO 형식으로 통일하면 날짜 문자열을 순서대로 비교할 수 있어요.
             for field in ("effective", "through"):
                 doc[field] = date.fromisoformat(doc[field]).isoformat()
             if not isinstance(doc["readers"], list) or doc["effective"] > doc["through"]:
