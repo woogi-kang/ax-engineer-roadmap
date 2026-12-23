@@ -1,7 +1,7 @@
 export const projects = [
   { slug: "report", title: "사내 보고서 자동화", summary: "주문 내역에서 취소와 중복을 걸러 일일 결제 보고서를 만들어요.", files: ["orders.csv", "report.py"], basics: ["09-python-uv", "15-python-dict", "39-sql-aggregate"] },
   { slug: "support", title: "고객 문의 처리 시스템", summary: "반품 문의 20건 중 자동으로 답해도 되는 범위를 정해요.", files: ["tickets.csv", "answers.csv", "evaluate.py", "tickets-new.csv", "answers-new.csv"], basics: ["17-python-if", "19-python-functions"] },
-  { slug: "intranet", title: "내부망 사내 지식 검색", summary: "직원 권한과 출장 날짜에 맞는 규정만 찾아 근거와 함께 보여 줘요.", files: ["policies.json", "intranet.py"], basics: ["29-docker-basics", "36-sql-basics"] },
+  { slug: "intranet", title: "내부망 사내 지식 검색", summary: "직원 권한과 출장 날짜에 맞는 규정만 찾아 근거와 함께 보여 줘요.", files: ["policies.json", "intranet.py"], basics: ["15-python-dict", "23-python-comprehension", "129-python-errors-files"] },
   { slug: "tools", title: "도구 호출을 멈추고 인계하기", summary: "반품 조회 에이전트 앞에 예산·허용 목록·반복 차단·인계 장치를 두고 하나씩 꺼 봐요.", files: ["guard.py"], basics: ["17-python-if", "19-python-functions"] },
   { slug: "approval", title: "승인과 재시도 안전하게 처리하기", summary: "응답이 끊긴 접수, 승인 뒤 바뀐 요청, 바뀐 초안을 가상 주문 시스템으로 확인해요.", files: ["approval.py"], basics: ["19-python-functions", "43-sql-transaction"] },
 ] as const;
