@@ -49,7 +49,7 @@ await page.waitForTimeout(400);
 await card.screenshot({ path: path.join(out, "02-quiz-why.png") });
 
 await open("/lectures/projects/vocab-quiz/");
-await top(page.getByRole("heading", { name: /^1\b|1\./ }).first(), 100);
+await top(page.getByRole("heading", { name: "단계", exact: true }), 100);
 await page.waitForTimeout(400);
 await page.screenshot({ path: path.join(out, "03-project.png") });
 

@@ -525,7 +525,7 @@
     "htmlSha256": "4ba0292453a75ee46f23d1c948b4d606addb721ac5b91a41acf44260ae7e9862"
   },
   "178-retry-idempotency/retry-idempotency-slides.pdf": {
-    "htmlSha256": "90a49764e0fa5e7da95f38ec95bf428485f35a19be00e6a8af0d5b1e50ca3bb2"
+    "htmlSha256": "01098d45f116619c4710b2257ee1a91a7e28be3d57a4f4b8875ada8d88c0d73e"
   },
   "179-classification-metrics/classification-metrics-slides.pdf": {
     "htmlSha256": "d6ad25de6870cd0efbdb0a7d56ab458893197e450dd557ec69eb3664b8bca65d"
@@ -534,7 +534,7 @@
     "htmlSha256": "de81e5c636a6bd0b1a9dc88bd86102bab8916b08167f2404aa407907e323977b"
   },
   "131-fastapi-first/fastapi-first-slides.pdf": {
-    "htmlSha256": "161a76f2695176fefc5a8583ab8a371446d99d97e1ed6a0bd69a2ce49482ca20"
+    "htmlSha256": "10cad07347232ac6b07b18a2fd56daab75ae234660284b94fa2477a86543e486"
   },
   "132-fastapi-params/fastapi-params-slides.pdf": {
     "htmlSha256": "a619e84907799466d65eec0e324d1bc24f1e1b63d950b408fa15494732ce83b7"
