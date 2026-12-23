@@ -402,7 +402,7 @@
     "htmlSha256": "a3565e550d7bfac35e03a6094105f5d055eaaa1b214fe44327f57ae713a7f9fa"
   },
   "138-llm-how-it-works/llm-how-it-works-slides.pdf": {
-    "htmlSha256": "ba3bec4e17aabd81b3ff684db44402978945ff0ee377d0a4084a0d4bc27bafee"
+    "htmlSha256": "6ad67a53db3f72a4faec353cac535b3a73eb23390d4d372dbd8a82c1b80674fa"
   },
   "139-llm-first-call/llm-first-call-slides.pdf": {
     "htmlSha256": "72c6dd0c257649986b5ae8dbfa9565a7c17a88468b055a7d2f0b8eadc05d9067"
@@ -553,5 +553,29 @@
   },
   "134-fastapi-errors/fastapi-errors-slides.pdf": {
     "htmlSha256": "61f102b5aafaffb41768aab6e772f6d6a987167a3a2c6bea654c725225d26895"
+  },
+  "180-why-local-llm/why-local-llm-slides.pdf": {
+    "htmlSha256": "0c4b4e2870946d481da107f276dcd0961a4e329e314dddf0cc9f38cea3bf4abb"
+  },
+  "181-find-models/find-models-slides.pdf": {
+    "htmlSha256": "d4e4a5bb0a4b825b57c4341c85001bd401ab46d305edce74af7cae113d3bc546"
+  },
+  "182-model-size/model-size-slides.pdf": {
+    "htmlSha256": "9cd47c2cbfd96252f374f59550c405665741d7a7f830fde5db869b10dc748815"
+  },
+  "183-local-runtimes/local-runtimes-slides.pdf": {
+    "htmlSha256": "9066683058b8e41aa5532dd62d6f1620d749b4377ff03f5adbcce92902fee324"
+  },
+  "184-model-types/model-types-slides.pdf": {
+    "htmlSha256": "a163970a2ac376244c5021059180b3376504e85ab09e340a9c5c8b3e5ec9f659"
+  },
+  "185-decision-models/decision-models-slides.pdf": {
+    "htmlSha256": "dcbc7b8e2dac305468b5c27700a11a7d84dc2aee0c9b20aa8208594edc1db89a"
+  },
+  "186-compare-models/compare-models-slides.pdf": {
+    "htmlSha256": "672f8598712b12f100fddfd0b79a14446a3a628d63982e7ca8a6fd9ba49a1ac2"
+  },
+  "187-on-device-ai/on-device-ai-slides.pdf": {
+    "htmlSha256": "9c5a1143a4ae7d2d1a86bf718de1679c26cfbc0197cfa548a15311a07debd712"
   }
 }

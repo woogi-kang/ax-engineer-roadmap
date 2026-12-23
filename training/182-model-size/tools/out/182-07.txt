@@ -1,0 +1,19 @@
+Okay, the user is asking if they can go to their cafe on Monday. The cafe is open on Monday from 10 AM to noon, and they want a concise answer.
+
+First, I need to check the schedule again. The question is about Monday, but the café is open from Monday until Monday at 10 AM. Wait, does that mean it's open only on Monday? If so, then going on Monday would be okay. But if it's open every day except weekends, maybe not.
+
+Wait, let me re-read the original question. It says: "Our cafe is open on Monday to Sunday, from 10 AM to 2 PM. On what day can you go?" The user wants a single sentence answer.
+
+The key point here is whether the café is open on Monday only or every day. The original statement says "Monday to Sunday, from 10 AM to 2 PM." So it's open all days, including Monday. Therefore, going on Monday would be allowed. So the answer should be yes.
+</think>
+
+네, 월요일에 가도 되나요?
+
+           total duration:       5.077331791s
+load duration:        1.045285833s
+prompt eval count:    64 token(s)
+prompt eval duration: 148.407ms
+prompt eval rate:     431.25 tokens/s
+eval count:           231 token(s)
+eval duration:        3.881722s
+eval rate:            59.51 tokens/s

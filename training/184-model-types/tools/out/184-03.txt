@@ -1,0 +1,3 @@
+합계는 14,000원입니다.
+
+Added image './img/receipt_cafe.png'

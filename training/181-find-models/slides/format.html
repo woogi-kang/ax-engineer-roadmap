@@ -1,0 +1,22 @@
+<section id="format" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">2. 이름과 형식 읽기</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">같은 Qwen3 0.6B가 파일 형식 세 가지로 올라와 있어요</h2>
+<p style="position:absolute;left:96px;top:206px;width:620px;font-size:36px;font-weight:700;color:#6A7180">safetensors</p>
+<p style="position:absolute;left:96px;top:258px;width:620px;font-size:26px;color:#1D2330">원본. 여러 도구가 읽어요</p>
+<p style="position:absolute;left:96px;top:296px;width:620px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:22px;color:#6A7180">Qwen/Qwen3-0.6B</p>
+<div data-build-in="wipe order 1" style="position:absolute;left:740px;top:220px;width:900px;height:72px;border-radius:8px;background:#6A7180"></div><p data-build-in="fade order 1" style="position:absolute;left:1658px;top:233px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;line-height:1.45;color:#6A7180;white-space:nowrap">1,503MB</p>
+<p style="position:absolute;left:96px;top:384px;width:620px;font-size:36px;font-weight:700;color:#0F7C86">GGUF · Q8_0</p>
+<p style="position:absolute;left:96px;top:436px;width:620px;font-size:26px;color:#1D2330">llama.cpp와 Ollama가 읽어요</p>
+<p style="position:absolute;left:96px;top:474px;width:620px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:22px;color:#6A7180">Qwen/Qwen3-0.6B-GGUF</p>
+<div data-build-in="wipe order 2" style="position:absolute;left:740px;top:398px;width:383px;height:72px;border-radius:8px;background:#0F7C86"></div><p data-build-in="fade order 2" style="position:absolute;left:1141px;top:411px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;line-height:1.45;color:#0F7C86;white-space:nowrap">639MB</p>
+<p style="position:absolute;left:96px;top:562px;width:620px;font-size:36px;font-weight:700;color:#0F7C86">GGUF · Q4_K_M</p>
+<p style="position:absolute;left:96px;top:614px;width:620px;font-size:26px;color:#1D2330">더 줄인 GGUF</p>
+<p style="position:absolute;left:96px;top:652px;width:620px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:22px;color:#6A7180">unsloth/Qwen3-0.6B-GGUF</p>
+<div data-build-in="wipe order 2" style="position:absolute;left:740px;top:576px;width:237px;height:72px;border-radius:8px;background:#0F7C86"></div><p data-build-in="fade order 2" style="position:absolute;left:995px;top:589px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;line-height:1.45;color:#0F7C86;white-space:nowrap">396MB</p>
+<p style="position:absolute;left:96px;top:740px;width:620px;font-size:36px;font-weight:700;color:#3F5873">MLX · 4bit</p>
+<p style="position:absolute;left:96px;top:792px;width:620px;font-size:26px;color:#1D2330">Apple Silicon Mac용</p>
+<p style="position:absolute;left:96px;top:830px;width:620px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:22px;color:#6A7180">mlx-community/Qwen3-0.6B-4bit</p>
+<div data-build-in="wipe order 2" style="position:absolute;left:740px;top:754px;width:201px;height:72px;border-radius:8px;background:#3F5873"></div><p data-build-in="fade order 2" style="position:absolute;left:959px;top:767px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;line-height:1.45;color:#3F5873;white-space:nowrap">335MB</p>
+<p data-build-in="rise order 3" style="position:absolute;left:96px;top:930px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">Ollama로 받을 때는 저장소 이름이나 파일 목록에서 GGUF를 먼저 찾아요.</p>
+<aside>들어가기에서 막힌 까닭이 여기 있어요. 만든 곳이 올린 원본은 safetensors라는 형식이에요. 파일이 1,503MB예요. 같은 모델을 GGUF로 바꾸고 8비트로 줄인 파일은 639MB, 4비트 가까이 줄인 파일은 396MB예요. 맨 아래 MLX는 Apple Silicon Mac에서 쓰는 형식이에요. 형식은 파일을 담는 틀이고, 압축은 숫자를 줄이는 방법이라 서로 다른 이야기예요. GGUF 안에도 여러 압축이 있어요. 크기는 2026년 12월 23일에 각 저장소의 파일 목록에서 읽었어요.</aside>
+</section>

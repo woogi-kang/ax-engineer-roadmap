@@ -1,0 +1,80 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-23T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "로컬 LLM은 언제 쓰나요",
+  "order": [
+    "cover",
+    "toc",
+    "offline",
+    "where",
+    "five",
+    "install",
+    "pull",
+    "run",
+    "ls_ps",
+    "try_off",
+    "still",
+    "cloud",
+    "ask5",
+    "vs",
+    "safe",
+    "trap",
+    "e_server",
+    "e_model",
+    "j_memo",
+    "j_shop",
+    "j_mix",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "들어가기",
+      "start": "offline"
+    },
+    "p2": {
+      "description": "설치하고 묻기",
+      "start": "install"
+    },
+    "p3": {
+      "description": "인터넷 없이 묻기",
+      "start": "try_off"
+    },
+    "p4": {
+      "description": "자리 고르기",
+      "start": "ask5"
+    },
+    "p5": {
+      "description": "오류와 함정",
+      "start": "trap"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "j_memo"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

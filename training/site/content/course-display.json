@@ -97,7 +97,7 @@
     {
       "id": "ai",
       "title": "AI 엔지니어링",
-      "summary": "LLM에 묻고, 자료를 찾아 넣고, 도구와 에이전트를 붙이고, 서비스로 운영해요.",
+      "summary": "내 컴퓨터의 모델과 LLM에 묻고, 자료를 찾아 넣고, 도구와 에이전트를 붙이고, 서비스로 운영해요.",
       "courses": [
         {
           "stage": 14,
@@ -117,10 +117,18 @@
         },
         {
           "stage": 18,
-          "logo": "claude"
+          "logo": "python"
         },
         {
           "stage": 19,
+          "logo": "python"
+        },
+        {
+          "stage": 20,
+          "logo": "claude"
+        },
+        {
+          "stage": 21,
           "logo": "python"
         }
       ]
@@ -402,6 +410,14 @@
     "176-pytest": "맞는 값을 테스트로 적어 두고 고장 난 코드를 찾아요",
     "177-auth-session": "쿠키를 고쳐 뚫어 보고 남의 주문을 서버에서 막아요",
     "178-retry-idempotency": "답이 끊겨 다시 보낸 주문을 한 번만 저장해요",
-    "179-classification-metrics": "정확도만 높은 모델을 가려내고 판단 기준을 골라요"
+    "179-classification-metrics": "정확도만 높은 모델을 가려내고 판단 기준을 골라요",
+    "180-why-local-llm": "와이파이를 끄고 물어보고, 일을 맡길 자리를 골라요",
+    "181-find-models": "모델 이름과 라이선스를 읽고 Hugging Face에서 받아요",
+    "182-model-size": "모델이 쓸 메모리를 셈하고 맞는 크기를 골라요",
+    "183-local-runtimes": "우리 가게용 모델을 만들고 실행 도구를 견줘요",
+    "184-model-types": "영수증 사진을 읽고 합계를 코드로 확인해요",
+    "185-decision-models": "확률이 낮은 문의를 사람에게 넘겨요",
+    "186-compare-models": "같은 문의로 세 모델을 재고 고른 이유를 적어요",
+    "187-on-device-ai": "브라우저 모델이 없으면 서버로 넘기게 만들어요"
   }
 }

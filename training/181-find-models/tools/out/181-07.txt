@@ -1,0 +1,1 @@
+Error: pull model manifest: 400: {"error":"Repository is not GGUF or is not compatible with llama.cpp"}

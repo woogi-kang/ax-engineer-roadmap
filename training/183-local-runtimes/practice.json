@@ -1,0 +1,201 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "tools/gen_responses.py로 Ollama 0.40.25에서 실제로 받은 출력(2026-12-23)",
+ "cells": [
+  {
+   "id": "a1",
+   "page": 3,
+   "title": "가게를 모르는 모델에게 물어요",
+   "part": "1. 들어가기",
+   "steps": [
+    {
+     "cmd": "ollama run qwen3:4b-instruct-2507-q4_K_M '월요일에 가도 되나요?'",
+     "out": [
+      "물론이죠! 월요일에 가도 되요. 😊",
+      "월요일은 주말이 아니지만, 일주일의 시작이므로 특별한 행사나 계획이 있거나, 어떤 일정이 있다면 그에 맞춰 판단하시면 좋아요.",
+      "",
+      "혹시 어떤 \"가다\"를 말씀하시는지 좀 더 구체적으로 알려주시면, 더 정확히 도와드릴 수 있어요!",
+      "예:",
+      "- 여행 가는 거예요?",
+      "- 회사에 가는 거예요?",
+      "- 애니메이션/영화 관람 가는 거예요?",
+      "",
+      "그런 내용이 있다면, 더 자연스럽고 유용하게 답변드릴게요! 😊"
+     ]
+    }
+   ],
+   "diff": "실제 모델은 칠 때마다 답이 조금 달라질 수 있어요. 여기서는 수업에서 받은 답을 보여 줘요."
+  },
+  {
+   "id": "b1",
+   "page": 7,
+   "title": "이름을 만들고 목록에서 찾아요",
+   "part": "2. 가게용 이름 만들기",
+   "steps": [
+    {
+     "cmd": "ollama create cafe-guide -f Modelfile",
+     "out": [
+      "creating new layer sha256:0371f06e81ac74cbd27e8f77f7a1237c25dc8241f35893eb915b4553e1294b92",
+      "writing manifest",
+      "success"
+     ]
+    },
+    {
+     "cmd": "ollama ls",
+     "out": [
+      "NAME                             ID              SIZE      MODIFIED",
+      "cafe-guide:latest                655646d9192f    2.5 GB    Less than a second ago",
+      "qwen3:4b-instruct-2507-q4_K_M    0edcdef34593    2.5 GB    29 seconds ago"
+     ]
+    }
+   ],
+   "diff": "만들기 출력은 마지막 세 줄, 목록은 이 강의에서 쓰는 두 이름만 옮겼어요."
+  },
+  {
+   "id": "b2",
+   "page": 8,
+   "title": "만든 이름에 두 가지를 물어요",
+   "part": "2. 가게용 이름 만들기",
+   "steps": [
+    {
+     "cmd": "ollama run cafe-guide '월요일에 가도 되나요?'",
+     "out": [
+      "월요일은 쉬어요. 가도 안 됩니다."
+     ]
+    },
+    {
+     "cmd": "ollama run cafe-guide '주차할 수 있나요?'",
+     "out": [
+      "네, 가게 앞에 두 대까지 주차할 수 있어요."
+     ]
+    }
+   ],
+   "diff": "실제 모델은 칠 때마다 답이 조금 달라질 수 있어요. 여기서는 수업에서 받은 답을 보여 줘요."
+  },
+  {
+   "id": "b3",
+   "page": 9,
+   "title": "이름에 묶인 설정과 글을 봐요",
+   "part": "2. 가게용 이름 만들기",
+   "steps": [
+    {
+     "cmd": "ollama show cafe-guide",
+     "out": [
+      "  Model",
+      "    architecture        qwen3",
+      "    parameters          4.0B",
+      "    context length      262144",
+      "    embedding length    2560",
+      "    quantization        Q4_K_M",
+      "    template source     gguf_chat_template",
+      "",
+      "  Capabilities",
+      "    tools",
+      "    thinking",
+      "    completion",
+      "",
+      "  Parameters",
+      "    temperature       0.2",
+      "    top_k             20",
+      "    top_p             0.8",
+      "    num_ctx           4096",
+      "    repeat_penalty    1",
+      "    stop              \"<|im_start|>\"",
+      "    stop              \"<|im_end|>\"",
+      "",
+      "  System",
+      "    우리 카페의 안내 직원이에요. 아래 정보로만 두 문장 안에서 답해요.",
+      "    영업시간: 화요일부터 일요일, 오전 10시부터 오후 8시까지. 월요일은 쉬어요.",
+      "    ...",
+      "",
+      "  License",
+      "    Apache License",
+      "    Version 2.0, January 2004",
+      "    ..."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "page": 11,
+   "title": "ask.json을 주소로 보내요",
+   "part": "3. 주소로 묻기",
+   "steps": [
+    {
+     "cmd": "curl -s http://localhost:11434/v1/chat/completions -H 'Content-Type: application/json' -d @ask.json | uv run python -m json.tool --no-ensure-ascii",
+     "out": [
+      "{",
+      "    \"id\": \"chatcmpl-7YKHY5US23KS43AIJWZJ6H5WY6\",",
+      "    \"object\": \"chat.completion\",",
+      "    \"created\": 1798002393,",
+      "    \"model\": \"cafe-guide\",",
+      "    \"system_fingerprint\": \"fp_ollama\",",
+      "    \"choices\": [",
+      "        {",
+      "            \"index\": 0,",
+      "            \"message\": {",
+      "                \"role\": \"assistant\",",
+      "                \"content\": \"월요일은 쉬어요. 가도 안 됩니다.\"",
+      "            },",
+      "            \"finish_reason\": \"stop\"",
+      "        }",
+      "    ],",
+      "    \"usage\": {",
+      "        \"prompt_tokens\": 95,",
+      "        \"prompt_tokens_details\": {",
+      "            \"cached_tokens\": 94",
+      "        },",
+      "        \"completion_tokens\": 15,",
+      "        \"total_tokens\": 110",
+      "    }",
+      "}"
+     ]
+    }
+   ],
+   "diff": "id와 created는 요청할 때마다 달라요."
+  },
+  {
+   "id": "d1",
+   "page": 17,
+   "title": "고친 Modelfile을 다시 만들기 전과 후를 견줘요",
+   "part": "5. 오류와 함정",
+   "steps": [
+    {
+     "cmd": "ollama run cafe-guide '화요일에 가도 되나요?'",
+     "out": [
+      "네, 화요일에 가도 되요. 영업시간이 오전 10시부터 오후 8시까지이에요."
+     ]
+    },
+    {
+     "cmd": "ollama create cafe-guide -f Modelfile",
+     "out": [
+      "success"
+     ]
+    },
+    {
+     "cmd": "ollama run cafe-guide '화요일에 가도 되나요?'",
+     "out": [
+      "아니요, 화요일은 쉬어요."
+     ]
+    }
+   ],
+   "diff": "Modelfile의 쉬는 날을 화요일로 고쳐 저장한 상태예요. 만들기 출력은 마지막 줄만 옮겼어요."
+  },
+  {
+   "id": "d2",
+   "page": 18,
+   "title": "켜지 않은 1234번 포트로 물어요",
+   "part": "5. 오류와 함정",
+   "steps": [
+    {
+     "cmd": "curl -sS http://localhost:1234/v1/models",
+     "out": [
+      "curl: (7) Failed to connect to localhost port 1234 after 0 ms: Couldn't connect to server"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# LLM 활용 과목(138~174, 144 제외) 덱을 브라우저가 있는 컴퓨터에서 마무리해요.
+# LLM 활용 과목(138~174, 144 제외)과 로컬 LLM 과목(180~187) 덱을 브라우저가 있는 컴퓨터에서 마무리해요.
 # 슬라이드 원본(slides/)은 이미 커밋돼 있어요. 이 스크립트는 플레이어 HTML, PDF, 검사, 표지와 파트 그림, PDF 목록 색인을 만들어요.
 #
 #   cd training/site && npm ci && npx playwright install chromium   # 처음 한 번
@@ -14,9 +14,10 @@ export NODE_PATH="$SITE/node_modules${NODE_PATH:+:$NODE_PATH}"
 REVIEW="${REVIEW:-$(mktemp -d)}"
 want=("$@")
 cd "$COURSE"
-for dir in 1[3-7][0-9]-*; do
+for dir in 1[3-8][0-9]-*; do
   n="${dir%%-*}"
-  [ "$n" -ge 138 ] && [ "$n" -le 174 ] && [ -f "$dir/tools/gen.py" ] || continue
+  { [ "$n" -ge 138 ] && [ "$n" -le 174 ]; } || { [ "$n" -ge 180 ] && [ "$n" -le 187 ]; } || continue
+  [ -f "$dir/tools/gen.py" ] || continue
   if [ ${#want[@]} -gt 0 ] && [[ ! " ${want[*]} " == *" $n "* ]]; then continue; fi
   html="${dir#*-}-slides.html"
   echo "== $dir"

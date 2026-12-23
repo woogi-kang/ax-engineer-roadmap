@@ -1,0 +1,126 @@
+{
+ "v": 1,
+ "kind": "js",
+ "source": "app.js의 고르는 코드(브라우저 자바스크립트 실행). 내장 모델은 흉내예요",
+ "cells": [
+  {
+   "id": "a1",
+   "chain": "a1",
+   "page": 6,
+   "title": "이름이 있는지 물어요",
+   "part": "2. 내장 모델 확인하기",
+   "code": "const chromium = { LanguageModel: {}, fetch: {} };\nconst firefox = { fetch: {} };\n\nconsole.log(\"LanguageModel\" in chromium);\nconsole.log(\"LanguageModel\" in firefox);",
+   "expect": [
+    "true",
+    "false"
+   ]
+  },
+  {
+   "id": "a2",
+   "chain": "a2",
+   "page": 8,
+   "title": "언어를 적으면 답이 달라져요",
+   "part": "2. 내장 모델 확인하기",
+   "code": "// 시험용 Chromium 160이 준 값을 흉내 낸 객체예요\nconst LanguageModel = {\n  async availability(options) {\n    const languages = options?.expectedInputs?.[0].languages ?? [];\n    return languages.includes(\"ko\") ? \"unavailable\" : \"downloadable\";\n  },\n};\n\nconst korean = { expectedInputs: [{ type: \"text\", languages: [\"ko\"] }] };\nconsole.log(\"옵션 없이\", await LanguageModel.availability());\nconsole.log(\"ko\", await LanguageModel.availability(korean));",
+   "expect": [
+    "옵션 없이 downloadable",
+    "ko unavailable"
+   ]
+  },
+  {
+   "id": "b1",
+   "chain": "b1",
+   "page": 12,
+   "title": "아직 못 쓰는 상태를 서버로 보내요",
+   "part": "3. 서버로 넘기기",
+   "code": "function pickPlace(status) {\n  return status !== \"unavailable\" ? \"device\" : \"server\";\n}\n\nfor (const status of [\"none\", \"unavailable\", \"downloadable\", \"downloading\", \"available\"]) {\n  console.log(status, pickPlace(status));\n}",
+   "expect": [
+    "none server",
+    "unavailable server",
+    "downloadable server",
+    "downloading server",
+    "available device"
+   ],
+   "diff": "고쳐 보는 칸이에요. 지금은 none과 downloadable에서도 device가 나와요. available일 때만 device가 나오게 조건을 고쳐요."
+  },
+  {
+   "id": "b3",
+   "chain": "b3",
+   "page": 13,
+   "title": "503을 놓치지 않아요",
+   "part": "3. 서버로 넘기기",
+   "code": "// 서버가 503으로 답한 상황을 흉내 낸 응답이에요\nasync function fakeFetch() {\n  return { ok: false, status: 503, async json() { return { detail: \"Ollama 서버가 꺼져 있어요\" }; } };\n}\n\nasync function askServer() {\n  const response = await fakeFetch(\"/classify\");\n  const data = await response.json();\n  return data.label;\n}\n\ntry {\n  console.log(\"분류:\", await askServer());\n} catch (error) {\n  console.log(error.message);\n}",
+   "expect": [
+    "서버 오류 503. Ollama 서버가 꺼져 있어요"
+   ],
+   "diff": "고쳐 보는 칸이에요. 지금은 '분류: undefined'가 나와요. response.ok를 확인해서 '서버 오류 503. Ollama 서버가 꺼져 있어요'가 나오게 해요."
+  },
+  {
+   "id": "b2",
+   "chain": "b2",
+   "page": 14,
+   "title": "처음 보는 값에도 안내를 적어요",
+   "part": "3. 서버로 넘기기",
+   "code": "const MESSAGES = {\n  none: \"내장 모델 기능이 없어요\",\n  available: \"내 기기에서 답해요\",\n};\n\nfunction guide(status) {\n  return MESSAGES[status];\n}\n\nconsole.log(guide(\"available\"));\nconsole.log(guide(\"none\"));\nconsole.log(guide(\"paused\"));",
+   "expect": [
+    "내 기기에서 답해요",
+    "내장 모델 기능이 없어요",
+    "우리 서버로 보내요"
+   ],
+   "diff": "고쳐 보는 칸이에요. 마지막 줄에 undefined가 나와요. ??를 써서 표에 없는 값이면 '우리 서버로 보내요'가 나오게 해요."
+  },
+  {
+   "id": "c1",
+   "chain": "c1",
+   "page": 15,
+   "title": "기기로 도구를 추려요",
+   "part": "4. 기기마다 쓰는 도구",
+   "code": "const tools = [\n  { name: \"Apple Foundation Models\", where: [\"iOS\", \"macOS\"], ours: false },\n  { name: \"ML Kit GenAI\", where: [\"Android\"], ours: false },\n  { name: \"Chrome Prompt API\", where: [\"웹\"], ours: false },\n  { name: \"LiteRT-LM\", where: [\"Android\", \"iOS\", \"웹\", \"데스크톱\"], ours: true },\n  { name: \"WebLLM\", where: [\"웹\"], ours: true },\n  { name: \"Transformers.js\", where: [\"웹\"], ours: true },\n];\n\nconst place = \"Android\"; // \"iOS\"나 \"웹\"으로 바꿔 봐요\nfor (const tool of tools.filter((t) => t.where.includes(place))) {\n  console.log(tool.name, tool.ours ? \"내가 고른 모델\" : \"이미 있는 모델\");\n}",
+   "expect": [
+    "ML Kit GenAI 이미 있는 모델",
+    "LiteRT-LM 내가 고른 모델"
+   ]
+  },
+  {
+   "id": "d1",
+   "chain": "d1",
+   "page": 20,
+   "title": "받는 중을 퍼센트로 보여요",
+   "part": "5. 오류와 함정",
+   "code": "function progressText(loaded) {\n  return `모델을 받고 있어요. ${loaded}%`;\n}\n\nfor (const loaded of [0, 0.256, 0.5, 1]) {\n  console.log(progressText(loaded));\n}",
+   "expect": [
+    "모델을 받고 있어요. 0%",
+    "모델을 받고 있어요. 26%",
+    "모델을 받고 있어요. 50%",
+    "모델을 받고 있어요. 100%"
+   ],
+   "diff": "고쳐 보는 칸이에요. loaded는 0부터 1까지라 0.256%처럼 나와요. 100을 곱하고 반올림해서 0, 26, 50, 100이 나오게 해요."
+  },
+  {
+   "id": "d2",
+   "chain": "d2",
+   "page": 21,
+   "title": "모델이 바뀐 뒤 달라진 답을 찾아요",
+   "part": "5. 오류와 함정",
+   "code": "// 모델이 바뀌기 전과 뒤의 답이에요. 연습하려고 지은 값이에요\nconst cases = [\n  { text: \"원두가 아직 안 왔어요\", answer: \"배송\", before: \"배송\", after: \"배송\" },\n  { text: \"컵이 깨져서 새것을 받고 싶어요\", answer: \"교환\", before: \"교환\", after: \"배송\" },\n  { text: \"두 번 결제됐어요\", answer: \"결제\", before: \"결제\", after: \"결제\" },\n];\n\nconst count = (key) => cases.filter((c) => c[key] === c.answer).length;\nconsole.log(`전 ${count(\"before\")}개, 뒤 ${count(\"after\")}개`);\nfor (const c of cases.filter((c) => c.before !== c.after)) {\n  console.log(c.text, c.before, \"→\", c.after);\n}",
+   "expect": [
+    "전 3개, 뒤 2개",
+    "컵이 깨져서 새것을 받고 싶어요 교환 → 배송"
+   ]
+  },
+  {
+   "id": "e1",
+   "chain": "e1",
+   "page": 25,
+   "title": "보내면 안 되는 자료면 숨겨요",
+   "part": "6. 실제 상황",
+   "code": "function pickPlace(status, canSend) {\n  if (status === \"available\") return \"device\";\n  return \"server\";\n}\n\nconsole.log(\"문의 분류\", pickPlace(\"unavailable\", true));\nconsole.log(\"일기 요약\", pickPlace(\"unavailable\", false));\nconsole.log(\"일기 요약\", pickPlace(\"available\", false));",
+   "expect": [
+    "문의 분류 server",
+    "일기 요약 hide",
+    "일기 요약 device"
+   ],
+   "diff": "고쳐 보는 칸이에요. 일기를 서버로 보내고 있어요. canSend가 false면 hide가 나오게 마지막 줄을 고쳐요."
+  }
+ ]
+}

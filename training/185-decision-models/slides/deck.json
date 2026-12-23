@@ -1,0 +1,85 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-23T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "고르기만 하는 decision 모델",
+  "order": [
+    "cover",
+    "toc",
+    "only",
+    "probs",
+    "big",
+    "pull",
+    "ask",
+    "choice",
+    "level",
+    "labels",
+    "call",
+    "four",
+    "three",
+    "wording",
+    "cuts",
+    "trade",
+    "route",
+    "route_run",
+    "holdout",
+    "photo_code",
+    "photo_run",
+    "vs",
+    "nochoice",
+    "fix",
+    "sum",
+    "jobs",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "들어가기",
+      "start": "only"
+    },
+    "p2": {
+      "description": "터미널에서 묻기",
+      "start": "pull"
+    },
+    "p3": {
+      "description": "파이썬으로 분류하기",
+      "start": "labels"
+    },
+    "p4": {
+      "description": "확률로 넘기기",
+      "start": "cuts"
+    },
+    "p5": {
+      "description": "그림에 묻기",
+      "start": "photo_code"
+    },
+    "p6": {
+      "description": "비교와 함정",
+      "start": "vs"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

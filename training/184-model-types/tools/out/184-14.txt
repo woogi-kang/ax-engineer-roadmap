@@ -1,0 +1,1 @@
+pydantic_core._pydantic_core.PydanticSerializationError: Error calling function `serialize_model`: ValueError: File img/receipt_cafee.png does not exist

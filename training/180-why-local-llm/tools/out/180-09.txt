@@ -1,0 +1,1 @@
+Error: ollama cloud is disabled: remote model details are unavailable

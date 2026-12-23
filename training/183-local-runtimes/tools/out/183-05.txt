@@ -1,0 +1,3 @@
+NAME                             ID              SIZE      MODIFIED
+cafe-guide:latest                655646d9192f    2.5 GB    Less than a second ago
+qwen3:4b-instruct-2507-q4_K_M    0edcdef34593    2.5 GB    29 seconds ago

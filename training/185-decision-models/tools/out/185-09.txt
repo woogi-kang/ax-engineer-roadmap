@@ -1,0 +1,1 @@
+Error: d3:2b answers questions about text, e.g. ollama run d3:2b --ask "Is a refund being requested?" < ticket.txt

@@ -1,0 +1,12 @@
+{
+ "browser": "Chromium 160.0.8195.19",
+ "fake": "available",
+ "serverRequests": [],
+ "steps": [
+  {
+   "status": "내장 모델이 준비됐어요. 문의가 이 기기를 떠나지 않아요.",
+   "result": "배송",
+   "place": "내 기기에서 답했어요"
+  }
+ ]
+}

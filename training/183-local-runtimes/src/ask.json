@@ -1,0 +1,4 @@
+{
+  "model": "cafe-guide",
+  "messages": [{"role": "user", "content": "월요일에 가도 되나요?"}]
+}
