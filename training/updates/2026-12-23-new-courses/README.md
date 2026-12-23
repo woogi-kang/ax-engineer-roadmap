@@ -1,4 +1,4 @@
-# 2026-12-23 · 강의가 170편으로 늘고, 확인 문제에 보기마다 해설이 붙었어요
+# 2026-12-23 · 강의가 177편으로 늘고, 확인 문제에 보기마다 해설이 붙었어요
 
 LLM API부터 LLM 운영까지 여섯 과목이 새로 열렸어요. 앞 과목에도 빠져 있던 강의를 넣었고, 배운 것으로 혼자 만들어 보는 미니 프로젝트 13개를 더했어요. 이미 있던 강의도 처음부터 다시 읽고 실습을 돌려 보며 고쳤어요.
 
@@ -30,7 +30,7 @@ LLM API부터 LLM 운영까지 여섯 과목이 새로 열렸어요. 앞 과목�
 - **머신러닝 기초**: [분류 모델 채점하기](../../179-classification-metrics/README.md)
 - **HTML과 CSS**: [flex로 가로 배치하기](../../62-css-flex/README.md)부터 [CSS 정리와 마무리](../../65-css-finish/README.md)까지 4강
 - **Next.js**: [로그인과 권한](../../177-auth-session/README.md)
-- **FastAPI**: [예외 처리, 파일, 타입 힌트](../../129-python-errors-files/README.md), [HTTP와 REST 기초](../../130-http-rest/README.md), [재시도와 중복 방지](../../178-retry-idempotency/README.md)
+- **FastAPI**: 과목이 새로 열렸어요. [예외 처리, 파일, 타입 힌트](../../129-python-errors-files/README.md)에서 시작해 [첫 FastAPI 서버](../../131-fastapi-first/README.md), [PostgreSQL에 저장하기](../../136-fastapi-postgres/README.md), [React와 Next.js에 붙이기](../../137-fastapi-frontend/README.md)를 지나 [재시도와 중복 방지](../../178-retry-idempotency/README.md)까지 10강이에요
 
 ## 3. 강의 번호가 과목마다 1강부터 시작해요
 
