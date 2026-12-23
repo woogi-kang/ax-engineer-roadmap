@@ -22,7 +22,7 @@
 
 ## 시작하기 전에
 
-- 6강 끝 코드의 `~/cafe-api`에서 시작해요. `Menu`, `OrderIn`, `Order`, `find_menu`, `HTTPException`으로 404를 보내는 `read_menu`, 품절과 없는 메뉴를 400으로 막는 `create_order`가 있어야 해요.
+- 6강 끝 코드의 `~/cafe-api`에서 시작해요. `Menu`, `OrderIn`, `Order`, `find_menu`, `HTTPException`으로 404를 보내는 `read_menu`, 품절과 없는 메뉴를 400으로 막는 `create_order`가 있어야 해요. 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `~/cafe-api` 폴더에 덮어써요. 폴더부터 없으면 [3강 실습 1번](../131-fastapi-first)으로 먼저 만들어요.
 - 2강(HTTP와 REST)의 메서드 표, 201과 204, PUT과 PATCH, 같은 요청을 두 번 보내는 실험을 다시 써요. 5강의 `BaseModel`과 `Field`, 6강의 반환 타입과 `HTTPException`도 그대로 써요.
 - 파이썬은 파이썬 프로그래밍 2강의 리스트 `remove`, 4강의 딕셔너리, 7강의 반복문으로 최댓값 쌓기, 9강의 "넘겨 받은 딕셔너리를 고치면 원본이 바뀐다"를 써요.
 - 터미널은 두 개예요. 하나는 `uv run fastapi dev`로 서버를 켜 두고, 다른 하나에서 손님 역할로 curl을 쳐요. Windows는 Git Bash에서 쳐요.
@@ -161,6 +161,8 @@ content-type: application/json
 
 ### 3. `PUT /menus/{menu_id}` 더하기
 
+`create_menu` 아래에 바꾸기 길을 더하고 저장해요.
+
 ```python
 @app.put("/menus/{menu_id}")
 def replace_menu(menu_id: int, body: MenuIn) -> Menu:
@@ -204,6 +206,8 @@ content-type: application/json
 ```
 
 ### 4. `DELETE /menus/{menu_id}` 더하고 번호 겹침 보기
+
+`replace_menu` 아래에 지우기 길을 더하고 저장한 뒤 녹차를 지워요.
 
 ```python
 @app.delete("/menus/{menu_id}", status_code=204)
@@ -274,7 +278,7 @@ def next_menu_id() -> int:
 {"id":6,"name":"자몽에이드","price":5500,"soldOut":false}]
 ```
 
-이것이 오늘의 끝 코드예요. 브라우저에서 `localhost:8000/docs`를 열면 POST /menus, PUT /menus/{menu_id}, DELETE /menus/{menu_id}가 더해져 있어요.
+이것이 오늘의 끝 코드예요. 내 코드와 다르면 [끝 코드 전체](tools/code/end.py)와 견줘 봐요. 브라우저에서 `localhost:8000/docs`를 열면 POST /menus, PUT /menus/{menu_id}, DELETE /menus/{menu_id}가 더해져 있어요.
 
 ### 5. 변형: 내린 메뉴를 주문해 보기
 
@@ -331,11 +335,11 @@ curl -X POST localhost:8000/orders -H "Content-Type: application/json" -d '{"men
 <summary>파일 구조와 다시 만드는 법</summary>
 
 ```
+start/main.py           6강 끝 코드 (이 강의를 시작할 때의 main.py)
 slides/
   deck.json             슬라이드 순서와 파트 구분
   *.html                한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
 tools/
-  code/start.py         6강 끝 코드 (cafe-api 6강 끝 코드)
   code/end.py           7강 끝 코드 (cafe-api 7강 끝 코드)
   demo.py               서버를 uv run fastapi dev로 켜고 curl을 실제로 보내 out/res.json에 모아요
   gen.py                장 생성(base.py, slides.py, slides2.py를 읽어요)

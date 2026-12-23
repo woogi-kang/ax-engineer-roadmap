@@ -22,9 +22,10 @@
 
 ## 시작하기 전에
 
-- 8강의 끝 코드 `~/cafe-api`(FastAPI, psycopg, `Depends(get_conn)`)와 Docker와 데이터베이스 7강의 `my-pg` 컨테이너(`shop_demo`)를 그대로 써요. 컨테이너가 꺼져 있으면 `docker start my-pg`로 켜요.
+- 8강의 끝 코드 `~/cafe-api`(FastAPI, psycopg, `Depends(get_conn)`)와 Docker와 데이터베이스 7강의 `my-pg` 컨테이너(`shop_demo`)를 그대로 써요. 컨테이너가 꺼져 있으면 `docker start my-pg`로 켜요. 표는 실습 1에서 처음 상태로 되돌리고 시작해요.
 - React 2강에서 만들고 React 14강까지 고친 `~/my-cafe`(Vite, React, TypeScript, Tailwind CSS)를 써요. React 14강의 끝 모양, 그러니까 `MenuList`가 `loading` `error` `tryCount` state를 갖고 `/api/menus.json`을 `fetch`하는 모양에서 시작해요. React 13강의 `~/cafe-server` 파이썬 서버는 이번에 쓰지 않아요. 그 서버도 8000번을 쓰니 켜져 있으면 `Ctrl+C`로 꺼요.
-- Next.js 6강까지 만든 `~/next-cafe`(Next.js 16.5.1)를 써요. `data/menus.ts`의 `getMenus`가 파이썬 서버에 `fetch`하는 모양에서 시작해요.
+- Next.js 6강 끝 모양의 `~/next-cafe`(Next.js 16.5.1)를 써요. `data/menus.ts`의 `getMenus`가 파이썬 서버에 `fetch`하는 모양이에요. Next.js 11강부터는 `getMenus`에 `fetch`가 없으니, 11강이나 그 뒤까지 고친 폴더는 남겨 두고 실습 6에서 새로 만들어요.
+- 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아요. zip을 풀면 `cafe-api`(`main.py`, `cafe.sql`), `my-cafe`, `next-cafe` 폴더가 나와요. 안에 든 파일을 같은 이름의 폴더에 덮어써요. 폴더부터 없으면 `cafe-api`는 [3강 실습 1번](../131-fastapi-first)과 [8강 실습 2번](../136-fastapi-postgres)으로, `my-cafe`는 [React 2강 실습 1~2번](../81-vite-react)을 하고 `npm install tailwindcss @tailwindcss/vite`를 쳐서 먼저 만들어요.
 - 2강의 `fetch` 두 번째 칸(`method`, `headers`, `body`)과 `res.ok`, React 13강의 CORS와 `server.proxy`, React 14강의 `try` `catch`와 error state, Next.js 5강의 서버 컴포넌트와 `'use client'`를 배운 것으로 써요.
 - 터미널은 세 개를 써요. `~/cafe-api`에서 `uv run fastapi dev`, `~/my-cafe`에서 `npm run dev`, 나머지 하나는 curl을 치는 손님 터미널이에요. 7파트에서는 `~/next-cafe`의 `npm run dev`를 하나 더 켜요.
 
@@ -140,7 +141,14 @@ proxy는 화면 쪽 설정(`vite.config.ts`)이라 서버를 안 고치고, 브�
 
 ## 실습
 
-### 1. 세 터미널 켜기
+### 1. 표를 되돌리고 세 터미널 켜기
+
+8강에서 넣은 메뉴와 주문이 남아 있으면 카드 수와 주문 번호가 아래 화면과 달라요. `cafe.sql`을 다시 넣어 처음 상태로 만들어요.
+
+```bash
+cd ~/cafe-api
+docker exec -i my-pg psql -U postgres -d shop_demo < cafe.sql
+```
 
 첫 터미널은 `~/cafe-api`에서 `uv run fastapi dev`, 둘째 터미널은 `~/my-cafe`에서 `npm run dev`를 쳐요. 세 번째는 손님 터미널이에요. 아래 curl은 모두 여기서 쳐요.
 
@@ -187,11 +195,7 @@ content-type: application/json
 
 브라우저를 새로고침하면 메뉴 카드 네 장이 그려져요. 데이터베이스의 메뉴에는 `category`가 없어서 커피, 차, 디저트 버튼을 누르면 "찾는 메뉴가 없어요"가 떠요. 오늘은 전체로 두고 봐요. `curl localhost:5173/api/menus`로 물어도 같은 메뉴 네 개를 FastAPI가 답해요.
 
-FastAPI 터미널에는 `/api`가 떨어진 주소가 찍혀요.
-
-```
- ▕  127.0.0.1:59639 - "GET /menus HTTP/1.1" 200
-```
+FastAPI 터미널에는 `/api`가 떨어진 `"GET /menus HTTP/1.1" 200`이 찍혀요.
 
 ### 4. 길 둘: CORSMiddleware (4파트)
 
@@ -269,7 +273,7 @@ function MenuCard({ id, name, price, soldOut, onAdd }: MenuCardProps) {
 curl -i -X POST localhost:5173/api/orders -H "Content-Type: application/json" -d '{"menuId": 1, "qty": 1}'
 ```
 
-`HTTP/1.1 201 Created`와 본문 `{"id":1,"menuId":1,"qty":1,"status":"접수"}`가 와요. 화면의 1번이 이 `id`예요.
+`HTTP/1.1 201 Created`와 본문 `{"id":2,"menuId":1,"qty":1,"status":"접수"}`가 와요. 버튼으로 넣은 주문이 1번이라 이번에는 2번이에요. 화면의 번호가 이 `id`예요.
 
 품절인 라떼(2번)를 보내면 400과 이유가 와요. 이 `detail`이 카드 아래 빨간 칸에 그대로 떠요.
 
@@ -285,6 +289,16 @@ HTTP/1.1 400 Bad Request
 ```
 
 ### 6. Next.js 서버 컴포넌트 (7파트)
+
+Next.js 11강이나 그 뒤까지 고친 `~/next-cafe`가 있으면 이름을 바꿔 남겨 두고 새로 만들어요. 묻는 말에는 추천 기본값을 고르고, 시작 파일의 `next-cafe`를 덮어써요. Windows에서 `unzip: command not found`가 나오면 `mkdir ~/cafe-start`를 친 뒤 `unzip -o`를 `/c/Windows/System32/tar.exe -xf`로, `-d`를 `-C`로 바꿔 쳐요.
+
+```bash
+cd ~
+mv next-cafe next-cafe-old
+npx create-next-app@latest next-cafe
+unzip -o ~/Downloads/137-fastapi-frontend-start.zip -d ~/cafe-start
+cp -R cafe-start/next-cafe/. next-cafe/
+```
 
 `~/next-cafe/data/menus.ts`의 `fetch` 주소 한 줄을 바꾸고 `npm run dev`로 켜요.
 
@@ -302,16 +316,7 @@ export async function getMenus(): Promise<Menu[]> {
 curl -s localhost:3000/menu | grep -o "녹차"
 ```
 
-```
-녹차
-녹차
-```
-
-하나는 화면에 그린 글자이고, 하나는 브라우저가 이어받을 데이터 안에 있어요. FastAPI 터미널에는 Next 서버가 보낸 요청이 찍혀요. `CORSMiddleware`를 달기 전 8강 서버로도 똑같이 받아요.
-
-```
- ▕  127.0.0.1:59719 - "GET /menus HTTP/1.1" 200
-```
+`녹차`가 두 줄 나와요. 하나는 화면에 그린 글자이고, 하나는 브라우저가 이어받을 데이터 안에 있어요. FastAPI 터미널에는 Next 서버가 보낸 `"GET /menus HTTP/1.1" 200`이 찍혀요. `CORSMiddleware`를 달기 전 8강 서버로도 똑같이 받아요.
 
 ### 변형 해 보기
 
@@ -353,18 +358,15 @@ curl -i -X POST localhost:8000/menus -H "Content-Type: application/json" -d '{"n
 <summary>파일 구조와 다시 만드는 법</summary>
 
 ```
-slides/
-  deck.json              슬라이드 순서와 파트 구분
-  *.html                 한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
+start/                   8강, React 14강, Next.js 6강의 끝 모양 (시작 파일)
+slides/                  순서와 파트 구분은 deck.json, 한 장에 HTML 한 파일 (1920×1080, 발표자 노트는 <aside>)
 tools/
   setup.sh               cafe-api, my-cafe, next-cafe 세 프로젝트를 $WORK(기본 /tmp/l137)에 만들어요
   demo.py                FastAPI, Vite, Next를 실제로 켜고 curl을 보내 out/res.json에 모아요
   gen.py                 장 생성 (base.py, slides.py, slides2.py를 읽어요)
   layout_check.py        브라우저 없이 상자가 화면 밖으로 나가거나 겹치는지 어림해요
-  front/start/           React 14강, Next.js 6강의 끝 모양 (시작 파일)
   front/end/             이번 강의의 끝 모양
-fastapi-frontend-slides.html  배포용 HTML
-fastapi-frontend-slides.pdf   슬라이드 PDF
+fastapi-frontend-slides.html  배포용 HTML. 같은 이름의 .pdf는 슬라이드 PDF
 ```
 
 ```bash
@@ -377,9 +379,7 @@ node ../tools/build_player.js slides fastapi-frontend-slides.html
 node ../tools/export.js slides fastapi-frontend-slides.pdf
 ```
 
-포트나 컨테이너가 다르면 `API_PORT`, `VITE_PORT`, `NEXT_PORT`, `PG_PORT`, `PG_CONTAINER`로 바꿔요.
-
-- 시작 코드는 8강 끝 코드이고, 끝 코드와의 차이는 `CORSMiddleware` 불러오기 한 줄과 `add_middleware` 일곱 줄이에요. `demo.py`는 `cafe.sql`을 다시 넣어 `menus`와 `orders` 표를 지우니, 수업용 데이터가 든 데이터베이스에서는 돌리지 않아요. 실제 상황 1~3은 한 데이터베이스를 이어서 써요.
+- 시작 코드는 8강 끝 코드이고, 끝 코드와의 차이는 `CORSMiddleware` 불러오기 한 줄과 `add_middleware` 일곱 줄이에요. `demo.py`는 `cafe.sql`을 다시 넣어 `menus`와 `orders` 표를 지우니, 수업용 데이터가 든 데이터베이스에서는 돌리지 않아요. 실제 상황 1~3은 한 데이터베이스를 이어서 써요. 포트나 컨테이너가 다르면 `API_PORT`, `VITE_PORT`, `NEXT_PORT`, `PG_PORT`, `PG_CONTAINER`로 바꿔요.
 - 끝 슬래시와 맨 아래에 둔 `add_middleware`는 `demo.py`가 끝 코드를 고쳐 만든 오류 장면용 서버예요.
 - 버전: FastAPI 0.168.3, fastapi-cli 0.0.34, Pydantic 2.14.4, Starlette 1.11.2, Uvicorn 0.58.0, psycopg 3.3.10, uv 0.14.0, Python 3.15.3, PostgreSQL 18.6, curl 8.7.1, Node.js v26.14.0, Vite 8.4.5, React 19.3.1, Next.js 16.5.1(Turbopack).
 - 2026-12-23에 `postgres:18` 컨테이너(PostgreSQL 18.6)로 모든 터미널 장면을 다시 실행했어요. 실제 포트는 8031, 5181, 3031, 55480이었고 덱에는 8000, 5173, 3000, 5432로 적었어요. 경로는 `/Users/haneul`로 맞췄어요.

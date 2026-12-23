@@ -2,7 +2,7 @@
 
 - The project is made the way 3강 made it: `uv init --no-package cafe-api`, `uv add "fastapi[standard]"`, in a scratch
   folder (WORK). Outputs show that folder as /Users/haneul (the home path every deck shows).
-- main.py starts as code/start.py (cafe-api tag s134) and ends as code/end.py (tag s135). The steps in between
+- main.py starts as ../start/main.py (cafe-api tag s134) and ends as code/end.py (tag s135). The steps in between
   (len(menus) + 1, prints, a 204 that tries to return a body) are made from end.py below and checked with asserts.
 - The server is `uv run fastapi dev` (auto reload on). A scene writes main.py the way saving in VS Code does, and the
   server log shows the reload. Ctrl+C is SIGINT to the server's process group, like a terminal does.
@@ -20,7 +20,7 @@ ENV = {**os.environ, "NO_COLOR": "1", "TERM": "xterm-256color", "COLUMNS": "100"
 ENV.pop("UV_NATIVE_TLS", None)
 RES = {"versions": {}, "scenes": {}, "code": {}}
 
-START = open(os.path.join(HERE, "code", "start.py")).read()
+START = open(os.path.join(HERE, "..", "start", "main.py")).read()
 END = open(os.path.join(HERE, "code", "end.py")).read()
 
 
