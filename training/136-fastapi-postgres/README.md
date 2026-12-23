@@ -22,7 +22,7 @@
 
 ## 시작하기 전에
 
-- FastAPI 7강까지 만든 `~/cafe-api`(메뉴 CRUD, 주문, `uv run fastapi dev`)에서 이어서 해요.
+- FastAPI 7강까지 만든 `~/cafe-api`(메뉴 CRUD, 주문, `uv run fastapi dev`)에서 이어서 해요. 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `~/cafe-api` 폴더에 덮어써요. 폴더부터 없으면 [3강 실습 1번](../131-fastapi-first)으로 먼저 만들어요.
 - Docker와 데이터베이스 7강의 `my-pg` 컨테이너(비밀번호 `cafe1234`, `-p 5432:5432`)와 `shop_demo` 데이터베이스, SQL 2강의 IDENTITY와 REFERENCES, SQL 8강의 트랜잭션, SQL 9강의 psycopg(DSN, `with psycopg.connect`, `dict_row`, `%s`)를 배운 것으로 써요.
 - FastAPI 1강의 `try`/`except`, 2강의 curl, 6강의 `HTTPException`을 다시 써요.
 - 터미널은 셋을 써요. 서버(`uv run fastapi dev`), 손님(curl), psql이에요.
@@ -88,10 +88,15 @@ curl ──HTTP──▶ FastAPI(main.py) ──conn.execute──▶ psycopg �
 
 ### 1. my-pg 켜고 cafe.sql 넣기
 
-Docker와 데이터베이스 7강에서 만든 컨테이너가 있으면 `docker start my-pg`로 켜요. 없으면 새로 만들어요. 새 컨테이너에는 `shop_demo`가 없어서, 만들지 않고 `cafe.sql`을 넣으면 `database "shop_demo" does not exist`가 나요. `docker logs my-pg`에 `ready to accept connections`가 두 번 보이면 데이터베이스도 만들어요.
+Docker와 데이터베이스 7강에서 만든 컨테이너가 있으면 `docker start my-pg`로 켜요. 없으면 새로 만들어요.
 
 ```bash
 docker run -d --name my-pg -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 postgres:18
+```
+
+새 컨테이너에는 `shop_demo` 데이터베이스가 없어요. `docker logs my-pg`에 `ready to accept connections`가 두 번 보일 때까지 몇 초 기다렸다가 만들어요. 그 전에 치면 `psql: error: connection to server on socket`으로 시작하는 오류가 나요. 조금 뒤에 다시 쳐요.
+
+```bash
 docker exec -it my-pg psql -U postgres -c "CREATE DATABASE shop_demo"
 ```
 
@@ -258,25 +263,29 @@ content-type: application/json
 
 ### 5. 껐다 켜도 남는지 확인하기
 
-유자차를 한 잔 주문하고, 서버 터미널에서 `Ctrl+C`로 끈 뒤 `uv run fastapi dev`로 다시 켜요.
+유자차를 한 잔 주문해요.
 
 ```bash
 curl -X POST localhost:8000/orders -H "Content-Type: application/json" -d '{"menuId": 5, "qty": 1}'
+```
+
+`{"id":1,"menuId":5,"qty":1,"status":"접수"}`가 와요. 서버 터미널에서 `Ctrl+C`로 끄고 `uv run fastapi dev`로 다시 켠 다음, 메뉴와 주문을 받아 봐요.
+
+```bash
 curl localhost:8000/menus
 curl localhost:8000/orders
 ```
 
 ```
-{"id":1,"menuId":5,"qty":1,"status":"접수"}
 [{"id":1,"name":"아메리카노","price":4500,"soldOut":false},{"id":2,"name":"라떼","price":5000,"soldOut":true},{"id":3,"name":"모카","price":5500,"soldOut":false},{"id":4,"name":"녹차","price":4800,"soldOut":false},{"id":5,"name":"유자차","price":5200,"soldOut":false}]
 [{"id":1,"menuId":5,"qty":1,"status":"접수"}]
 ```
 
-첫 줄은 다시 켜기 전에 보낸 주문의 응답이고, 아래 두 줄이 다시 켠 뒤의 응답이에요. psql로 `SELECT * FROM orders`를 보면 같은 줄이 보여요(34쪽).
+유자차도 주문도 그대로 있어요. psql로 `SELECT * FROM orders`를 보면 같은 줄이 보여요(34쪽).
 
 ### 6. 주문이 있는 메뉴 지우기
 
-1번 아메리카노를 두 잔 주문한 뒤 아메리카노를 지워 봐요.
+1번 아메리카노를 두 잔 주문한 뒤 아메리카노를 지워 봐요. 유자차 주문이 1번이라 이번 주문은 2번이에요.
 
 ```bash
 curl -X POST localhost:8000/orders -H "Content-Type: application/json" -d '{"menuId": 1, "qty": 2}'
@@ -284,17 +293,15 @@ curl -i -X DELETE localhost:8000/menus/1
 ```
 
 ```
-{"id":1,"menuId":1,"qty":2,"status":"접수"}
+{"id":2,"menuId":1,"qty":2,"status":"접수"}
 HTTP/1.1 400 Bad Request
-date: Wed, 23 Dec 2026 04:32:07 GMT
+date: Wed, 23 Dec 2026 05:54:15 GMT
 server: uvicorn
 content-length: 88
 content-type: application/json
 
 {"detail":"주문이 있는 메뉴는 지울 수 없어요. 품절로 바꿔 주세요"}
 ```
-
-위 출력은 `cafe.sql`을 막 넣은 상태에서 받은 거라 주문 번호가 1이에요. 5단계까지 따라 했다면 2예요. 날짜도 내 화면과 달라요.
 
 ### 변형: ROLLBACK 눈으로 보기
 
@@ -318,7 +325,7 @@ docker exec -it my-pg psql -U postgres -d shop_demo -c 'SELECT * FROM orders'
 (0 rows)
 ```
 
-세 줄을 원래 한 줄로 되돌리고 같은 주문을 보내면 `{"id":2,"menuId":1,"qty":2,"status":"접수"}`가 와요. id가 2인 까닭은 26쪽에 있어요.
+세 줄을 원래 한 줄로 되돌리고 같은 주문을 보내면 `{"id":2,"menuId":1,"qty":2,"status":"접수"}`가 와요. id가 2인 까닭은 26쪽에 있어요. 오늘의 `main.py` 전체는 [끝 코드](../131-fastapi-first/tools/cafe-api-steps/s136/main.py)에 있어요.
 
 ## 명령어 요약
 
@@ -357,20 +364,17 @@ docker exec -it my-pg psql -U postgres -d shop_demo -c 'SELECT * FROM orders'
 
 ```
 cafe.sql                  수강생이 curl -O로 받는 표 두 개(menus, orders)와 메뉴 4줄
-slides/
-  deck.json               슬라이드 순서와 파트 구분
-  *.html                  한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
+start/main.py             7강 끝 코드 (이 강의를 시작할 때의 main.py)
+slides/                   순서와 파트 구분은 deck.json, 한 장에 HTML 한 파일 (1920×1080, 발표자 노트는 <aside>)
 tools/
   demo.py                 서버와 psql 장면을 실제로 실행해 out/res.json에 모아요
-  gen.py                  장 생성(base.py, slides1.py, slides2.py를 읽어요)
-  base.py                 130에서 복사한 그리기 도구 + 파이썬·SQL 문법 색
-fastapi-postgres-slides.html   배포용 HTML
-fastapi-postgres-slides.pdf    슬라이드 PDF
+  gen.py                  장 생성(slides1.py, slides2.py와 그리기 도구 base.py를 읽어요)
+fastapi-postgres-slides.html  배포용 HTML. 같은 이름의 .pdf는 슬라이드 PDF
 ```
 
 - 기준 버전: FastAPI 0.168.3, fastapi-cli 0.0.34, Pydantic 2.14.4, Starlette 1.11.2, Uvicorn 0.58.0, psycopg 3.3.10, uv 0.14.0, Python 3.15.3, PostgreSQL 18.6, curl 8.7.1.
 - 2026-12-23에 `postgres:18` 컨테이너(PostgreSQL 18.6)로 모든 장면을 다시 실행했어요. psql도 `docker exec`으로 쳤어요. 컨테이너를 새로 만들거나 끄지는 않아서 `docker run`과 `docker start`의 출력은 덱에 없어요. 실제 포트는 8031과 55480, 컨테이너 이름은 `fastapi-lab-pg`였고 덱에는 8000, 5432, `my-pg`로 바꿔 적었어요. 경로는 `/Users/haneul/cafe-api`예요.
-- 시작 코드는 131강 `tools/cafe-api-steps`의 `s135`, 끝 코드는 `s136`이에요. `demo.py`가 임시 폴더에서 `uv add "psycopg[binary]"`부터 실제로 쳐요.
+- 시작 코드는 131강 `tools/cafe-api-steps`의 `s135`, 끝 코드는 `s136`이에요. `demo.py`가 임시 폴더에서 `uv add "psycopg[binary]"`부터 실제로 쳐요. 포트나 컨테이너가 다르면 `API_PORT`, `PG_PORT`, `PG_CONTAINER`로 바꿔요.
 - `demo.py`는 장면마다 `cafe.sql`을 다시 넣어서 `menus`와 `orders` 표를 지워요. 수업용 데이터가 든 데이터베이스에서는 돌리지 않아요. `cafe.sql` 받기는 같은 파일을 로컬 서버에 올려 받은 결과예요.
 - 중간 코드(덱 15·22·24·26·27·29~32쪽)는 끝 코드의 한두 줄만 바꿔 만들어요. 29쪽은 DB를 끄지 않고 DSN 포트를 5433으로 바꿔 찍었고, 31쪽은 두 표를 지운 뒤 찍었어요. 35쪽 왼쪽 칸은 `130-http-rest/tools/out/res.json`에서 읽어요.
 - 설명 그림(실행 결과가 아닌 것): 5쪽 파일에 둘이 동시에 쓰는 그림, 6쪽 큰 그림, 7쪽 연결 빌리기, 9쪽 표 두 개, 25쪽 SQL 8강과 `with` 블록 짝.
@@ -383,8 +387,6 @@ node ../tools/boxcheck.js slides
 node ../tools/build_player.js slides fastapi-postgres-slides.html
 node ../tools/export.js slides fastapi-postgres-slides.pdf
 ```
-
-포트나 컨테이너가 다르면 `API_PORT`, `PG_PORT`, `PG_CONTAINER`로 바꿔요.
 
 </details>
 
