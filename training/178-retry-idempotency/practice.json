@@ -198,7 +198,7 @@
    "page": 24,
    "part": "기다렸다 다시 하기",
    "title": "준비",
-   "code": "table = {}  # 키마다 주문 하나\nanswers = []\nmade = []\n\ndef new_key():\n    made.append(f\"k-{len(made) + 1}\")\n    return made[-1]\n\ndef post_order(key, order):\n    status = answers.pop(0) if answers else 201\n    if status in (None, 201):\n        table.setdefault(key, order)\n    return status\n\nanswers[:] = [503] * 10",
+   "code": "table = {}  # 키마다 주문 하나\nanswers = []\nmade = []\n\ndef new_key():\n    made.append(f\"k-{len(made) + 1}\")\n    return made[-1]\n\ndef post_order(key, order):\n    status = answers.pop(0) if answers else 201\n    if status in (None, 201):\n        table.setdefault(key, order)\n    return status\n\nanswers[:] = [503, 201] + [503] * 10",
    "hidden": true
   },
   {
@@ -208,8 +208,12 @@
    "page": 24,
    "part": "기다렸다 다시 하기",
    "title": "네 번째에도 안 되면 결과를 돌려주고 끝내기",
-   "code": "def send(order, tries=4):\n    wait = 1\n    for n in range(1, tries + 1):\n        status = post_order(\"k-1\", order)\n        print(f\"{n}번째: {status}\")\n        if status == 201:\n            return status, n\n        print(f\"  길어야 {wait}초 쉬어요\")\n        wait = wait * 2\n\nstatus, n = send({\"menuId\": 1, \"qty\": 2})\nprint(f\"{n}번 보내고 끝: {status}\")",
+   "code": "def send(key, order, tries=4):\n    wait = 1\n    for n in range(1, tries + 1):\n        status = post_order(key, order)\n        print(f\"{n}번째: {status}\")\n        if status == 201:\n            return status, n\n        print(f\"  길어야 {wait}초 쉬어요\")\n        wait = wait * 2\n\nfor key, menu_id in ((\"k-1\", 1), (\"k-2\", 3)):\n    status, n = send(key, {\"menuId\": menu_id, \"qty\": 2})\n    print(f\"{key} {n}번 보내고 끝: {status}\")",
    "expect": [
+    "1번째: 503",
+    "  길어야 1초 쉬어요",
+    "2번째: 201",
+    "k-1 2번 보내고 끝: 201",
     "1번째: 503",
     "  길어야 1초 쉬어요",
     "2번째: 503",
@@ -217,9 +221,9 @@
     "3번째: 503",
     "  길어야 4초 쉬어요",
     "4번째: 503",
-    "4번 보내고 끝: 503"
+    "k-2 4번 보내고 끝: 503"
    ],
-   "diff": "고쳐 보는 칸이에요. 가짜 서버는 503만 보내요. 네 번을 다 쓰면 쉬지 않고 바로 결과를 돌려주게 if 줄을 고쳐요. 실제로 쉬는 time.sleep은 빼 뒀어요."
+   "diff": "고쳐 보는 칸이에요. 가짜 서버는 k-1에는 두 번째에 201을 보내고, k-2에는 503만 보내요. 네 번을 다 쓰면 쉬지 않고 바로 결과를 돌려주게 if 줄을 고쳐요. 201이면 그 자리에서 끝나는 것은 그대로예요. 실제로 쉬는 time.sleep은 빼 뒀어요."
   },
   {
    "id": "upsert",

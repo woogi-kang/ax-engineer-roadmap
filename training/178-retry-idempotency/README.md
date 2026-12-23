@@ -60,11 +60,15 @@ SQL 9강의 `sports-app`과 FastAPI 2강의 `http-lab`은 건드리지 않아요
 
 ### 어떤 오류에 다시 보내나요?
 
-시간이 지나면 풀릴 일에만 다시 보내요. 답이 없거나, 서버가 바쁘거나(503 같은 5xx), 너무 늦게 닿았거나(408), 너무 자주 보냈을 때(429)예요. 400과 422는 주문 내용이 틀린 거라 몇 번을 보내도 똑같아요. 키가 없는 POST는 이 기준에 맞아도 다시 보내지 않아요.
+시간이 지나면 풀릴 일에만 다시 보내요. 답이 없거나, 서버가 바쁘거나(503 같은 5xx), 너무 늦게 닿았거나(408), 너무 자주 보냈을 때(429)예요. 400은 주문 내용이, 422는 키가 틀린 거라 그대로는 몇 번을 보내도 똑같아요. 키가 없는 POST는 이 기준에 맞아도 다시 보내지 않아요.
 
 ### 기다리는 시간은 왜 흔드나요?
 
 손님 20명이 같은 순간에 503을 받고 모두 1초 뒤에 다시 보내면, 1초 뒤에 또 20명이 몰려요. 0초부터 한도 사이에서 저마다 다른 시간을 고르면 흩어져서 와요.
+
+### 문자나 결제도 한 번만 가나요?
+
+아니에요. `ON CONFLICT`가 막는 것은 표에 줄이 늘어나는 일이에요. 저장한 다음 문자를 보내거나 카드 결제를 부르는 일은 같은 주문이 다시 오면 또 일어나요. 상대 서비스도 멱등 키를 받으면 우리 키를 같이 보내고, 아니면 할 일을 주문과 함께 표에 적어 두고 꺼내 보내요. 37쪽에서 봐요.
 
 ## 실습
 
@@ -129,10 +133,8 @@ psql에서 표를 비우고 키를 적을 칸을 더한 다음, 같은 키를 �
 ```sql
 TRUNCATE cafe_order RESTART IDENTITY;
 ALTER TABLE cafe_order ADD COLUMN idem_key TEXT NOT NULL UNIQUE;
-INSERT INTO cafe_order (idem_key, menu_id, qty)
-VALUES ('k-1', 1, 2);
-INSERT INTO cafe_order (idem_key, menu_id, qty)
-VALUES ('k-1', 1, 2);
+INSERT INTO cafe_order (idem_key, menu_id, qty) VALUES ('k-1', 1, 2);
+INSERT INTO cafe_order (idem_key, menu_id, qty) VALUES ('k-1', 1, 2);
 ```
 
 ```
@@ -144,11 +146,9 @@ DETAIL:  Key (idem_key)=(k-1) already exists.
 `UNIQUE`가 두 번째를 막았는데 오류로 끝나요. 문장 끝에 `ON CONFLICT`를 붙여 이미 있는 `k-1`과 처음 오는 `k-2`를 넣어요.
 
 ```sql
-INSERT INTO cafe_order (idem_key, menu_id, qty)
-VALUES ('k-1', 1, 2)
+INSERT INTO cafe_order (idem_key, menu_id, qty) VALUES ('k-1', 1, 2)
 ON CONFLICT (idem_key) DO NOTHING;
-INSERT INTO cafe_order (idem_key, menu_id, qty)
-VALUES ('k-2', 1, 2)
+INSERT INTO cafe_order (idem_key, menu_id, qty) VALUES ('k-2', 1, 2)
 ON CONFLICT (idem_key) DO NOTHING;
 ```
 
