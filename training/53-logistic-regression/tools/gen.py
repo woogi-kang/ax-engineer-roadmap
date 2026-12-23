@@ -704,7 +704,7 @@ for i, (n_, c_, d, folder, t_) in enumerate(tree):
     o.append(p(f"position:absolute;left:{TX + d * 56}px;top:{y}px;font-family:{MONO};font-size:32px;font-weight:700;line-height:64px;color:{c_};white-space:nowrap", e(s_), at))
     if t_:
         o.append(tag(TX + d * 56 + tw(s_, 32) + 30, y + 32, t_, JP if c_ == JP else GRAY, 2, 26))
-o.append(caption("scikit-learn이 dependencies에 있으면 준비 끝이에요. 커널은 .venv를 골라요(터미널과 Git 10강).", 930, 3))
+o.append(caption("scikit-learn이 dependencies에 있으면 준비 끝이에요. 커널은 .venv를 골라요(터미널과 Git 11강).", 930, 3))
 W("setup", o, f"데이터 분석 1강부터 쓰는 ml-basics 프로젝트를 그대로 써요. 오늘 쓰는 LogisticRegression은 1강에서 넣은 scikit-learn 안에 들어 있어요. 4강의 train_test_split과 StandardScaler도 같은 패키지예요. 그래서 새로 설치할 건 없어요. pyproject.toml에 scikit-learn이 없으면 uv add scikit-learn으로 넣어요. VS Code에서 {NB}을 새로 만들고 커널은 .venv로 골라요. 오늘은 그래프를 그리지 않아서 글꼴 셀도 필요 없어요." + REAL)
 
 # ---------- start ----------

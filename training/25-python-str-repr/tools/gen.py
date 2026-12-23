@@ -257,7 +257,7 @@ for i, part in enumerate([p(f"font-size:32px;color:{INK}", "VS Code로 hello-uv 
                           p(f"font-size:32px;color:{INK}", "셀에 적고") + kbd("Shift+Enter", 28) + p(f"font-size:32px;color:{INK}", "로 실행")]):
     o.append(f'<div data-build-in="rise order {i + 2}" style="position:absolute;left:1000px;top:{262 + i * 112}px;width:824px;height:80px;display:flex;flex-direction:row;align-items:center;gap:20px">'
              + p(f"width:56px;height:56px;flex:none;border-radius:50%;background:{JP};color:#FFFFFF;font-size:30px;font-weight:900;line-height:56px;text-align:center", str(i + 1)) + part + '</div>')
-W("ready", o, "터미널과 Git 9강에서 만든 hello-uv 폴더를 VS Code로 열고, basics.ipynb를 다시 열어요. 13강의 Bread 틀에서 이어서 해요. 왼쪽 목록 오른쪽 숫자는 그 내용을 배운 챕터예요. 기억이 안 나면 그 챕터를 먼저 다시 봐요. 이번 챕터의 두 메서드는 글자를 return해야 해요. 8강의 return과 print의 차이를 떠올려 두세요. 4파트에서는 11강의 sorted와 key=lambda를 써요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 0x로 시작하는 주소는 실행할 때마다 달라져요.")
+W("ready", o, "터미널과 Git 10강에서 만든 hello-uv 폴더를 VS Code로 열고, basics.ipynb를 다시 열어요. 13강의 Bread 틀에서 이어서 해요. 왼쪽 목록 오른쪽 숫자는 그 내용을 배운 챕터예요. 기억이 안 나면 그 챕터를 먼저 다시 봐요. 이번 챕터의 두 메서드는 글자를 return해야 해요. 8강의 return과 print의 차이를 떠올려 두세요. 4파트에서는 11강의 sorted와 key=lambda를 써요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 0x로 시작하는 주소는 실행할 때마다 달라져요.")
 
 # ---------- part 1 ----------
 o = [sec("w-why")] + head(EB1, "숫자와 리스트는 잘 보이는데, 붕어빵은 안 보여요", K1)
@@ -376,7 +376,7 @@ cr2 = {"id": "c-r2", "lines": ["print([a, b])"], "n": 2, "out": ["[<__main__.Bre
 o += cell(cr2, 96, T2, 1728, FS, attrs=' data-build-in="rise order 3"', box_w=1155)
 o.append(tag(cx(96, "print([a, b])", FS) + 40, ly(T2, 0, FS), "리스트 안의 붕어빵도 __str__을 쓰지 않아요", RED, 3))
 o.append(underline(4, 201, int(cx(96, cr2["out"][0], FS)), int(oy(T2, 1, 0, FS) + 20), RED))
-W("r-cell", o, "__str__을 만들었는데도 낯선 글자가 남는 곳이 두 군데 있어요. 하나는 셀 마지막 줄에 print 없이 이름만 적었을 때예요. 터미널과 Git 10강에서 배운 대로 셀 마지막 줄의 값은 저절로 보이는데, 이때는 __str__이 아닌 다른 메서드를 써요. 노트북은 object라는 말을 빼고 보여 줘서 모양이 조금 달라요. 다른 하나는 붕어빵을 리스트에 담아 print했을 때예요. 리스트는 __str__로 찍지만, 리스트 안의 값은 __repr__이라는 메서드로 보여 줘요. 다음 장에서 이 차이를 이미 본 적이 있다는 걸 확인해요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p3", "__repr__"))
+W("r-cell", o, "__str__을 만들었는데도 낯선 글자가 남는 곳이 두 군데 있어요. 하나는 셀 마지막 줄에 print 없이 이름만 적었을 때예요. 터미널과 Git 11강에서 배운 대로 셀 마지막 줄의 값은 저절로 보이는데, 이때는 __str__이 아닌 다른 메서드를 써요. 노트북은 object라는 말을 빼고 보여 줘서 모양이 조금 달라요. 다른 하나는 붕어빵을 리스트에 담아 print했을 때예요. 리스트는 __str__로 찍지만, 리스트 안의 값은 __repr__이라는 메서드로 보여 줘요. 다음 장에서 이 차이를 이미 본 적이 있다는 걸 확인해요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p3", "__repr__"))
 
 # r-known: the big 팥 and '팥' fly out of the outputs they came from
 o = [sec("r-known")] + head(EB3, "이 차이는 \"팥\"에서 이미 봤어요", K3)

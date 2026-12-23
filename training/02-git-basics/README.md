@@ -24,7 +24,7 @@
 
 - 1강에서 배운 `cd`, `ls`, `mkdir`, `echo`와 `>`, `>>`를 써요. Git도 1강에서 설치했어요.
 - GitHub 계정이 하나 있어야 해요. 만드는 법과 첫 로그인은 실습 3에 있어요.
-- 연습 저장소는 홈 폴더 아래 `~/hello-git`에 만들어요. 1강의 `~/practice` 안에서 만들면 저장소 안에 저장소가 생겨요. 5강까지 이 폴더를 이어서 써요.
+- 연습 저장소는 홈 폴더 아래 `~/hello-git`에 만들어요. 1강의 `~/practice` 안에서 만들면 저장소 안에 저장소가 생겨요. 6강까지 이 폴더를 이어서 써요.
 
 ## 구성
 
@@ -257,7 +257,7 @@ reflog 기록은 기본 90일 동안 남아요. `reset`으로 떨어져 나온 �
 
 | 메시지 | 원인과 해결 |
 | --- | --- |
-| `warning: ... LF will be replaced by CRLF` | Windows에서 `git add` 때 나올 수 있어요. 줄 끝 문자를 바꾸겠다는 경고이고 add는 됐어요. 자세한 것은 [19강](../128-mixed-os-team)에서 봐요 |
+| `warning: ... LF will be replaced by CRLF` | Windows에서 `git add` 때 나올 수 있어요. 줄 끝 문자를 바꾸겠다는 경고이고 add는 됐어요. 자세한 것은 [20강](../128-mixed-os-team)에서 봐요 |
 | `index.lock': File exists` | 다른 git 작업이 끝났는지 확인한 뒤 `rm .git/index.lock`으로 그 파일 하나만 지우고 다시 실행 (Windows Git Bash도 같아요) |
 | `nothing added to commit` | 대기실이 비어 있어요. `git add` 먼저 |
 | `remote origin already exists` | 이미 등록돼 있어요. `git remote -v`로 확인하고 바꿀 땐 `git remote set-url origin 새주소` |

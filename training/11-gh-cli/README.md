@@ -1,4 +1,4 @@
-# 터미널과 Git 11강 · GitHub CLI 사용하기
+# 터미널과 Git 12강 · GitHub CLI 사용하기
 
 > GitHub 웹사이트에서 버튼으로 하던 일을 터미널 명령 `gh`(GitHub CLI)로 해요. 브라우저 코드로 로그인하고, 이미 있는 레포를 받고, 새 레포를 만들어요. 레포를 지울 때 권한이 모자라서 막히는 장면과 `gh auth refresh`로 권한을 더하는 법도 봐요. 마지막에 이슈와 PR을 다루는 간단한 명령을 써요. 커밋과 push는 지금까지처럼 git으로 해요.
 
@@ -27,10 +27,10 @@
 | 필요한 것 | 배운 곳 |
 | --- | --- |
 | `git add`, `git commit -m`, `git push origin main` | 2강 |
-| 브랜치와 Pull Request | 3강 |
-| 팀 레포 `team-intro` | 6강 |
-| PR Merge 버튼 세 가지 | 8강 |
-| Homebrew (Mac) | 9강 |
+| 브랜치와 Pull Request | 3강, 4강 |
+| 팀 레포 `team-intro` | 7강 |
+| PR Merge 버튼 세 가지 | 9강 |
+| Homebrew (Mac) | 10강 |
 
 ## 구성
 
@@ -133,7 +133,7 @@ gh auth status
 
 `kim` 자리에는 팀장 아이디를 적어요. 팀 레포가 없으면 `kim/team-intro` 대신 2강에서 올린 `내아이디/hello-git`으로 하고, `cd hello-git`으로 들어가요.
 
-6강에서 받은 폴더가 이미 있으면 `gh repo clone` 줄은 건너뛰어요.
+7강에서 받은 폴더가 이미 있으면 `gh repo clone` 줄은 건너뛰어요.
 
 ```bash
 cd ~/practice

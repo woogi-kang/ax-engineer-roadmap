@@ -58,14 +58,14 @@ echo "[나중에] 적힌 강의를 시작하기 전까지"
 if has uv; then
   show "있음" "uv" "$(uv --version | cut -d ' ' -f 2)"
 else
-  show "없음" "uv" "터미널과 Git 9강에서 설치해요"
+  show "없음" "uv" "터미널과 Git 10강에서 설치해요"
 fi
 
 # gh는 부를 때 사용 기록을 남겨요. 그 기능을 끄고 버전만 물어요.
 if has gh; then
   show "있음" "gh" "$(GH_TELEMETRY=0 gh --version | head -1 | cut -d ' ' -f 3)"
 else
-  show "없음" "gh" "터미널과 Git 11강에서 설치해요"
+  show "없음" "gh" "터미널과 Git 12강에서 설치해요"
 fi
 
 if has node; then

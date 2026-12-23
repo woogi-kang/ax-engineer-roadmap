@@ -24,7 +24,7 @@
 ## 시작하기 전에
 
 - 파이썬: `if`와 비교(6강), 함수와 `return`(8강), `from 파일 import 함수`([17강](../28-python-modules))
-- 터미널: `uv init --no-package`, `uv add`, `uv run`([터미널과 Git 9강](../09-python-uv)), 커밋([터미널과 Git 2강](../02-git-basics))
+- 터미널: `uv init --no-package`, `uv add`, `uv run`([터미널과 Git 10강](../09-python-uv)), 커밋([터미널과 Git 2강](../02-git-basics))
 - [18강](../175-python-cli)의 `cafe-report` 폴더에서 이어 해요. 18강을 건너뛰었어도 실습 1단계의 시작 파일로 할 수 있어요.
 
 오류를 일부러 내는 `raise`는 여기서 한 줄로 뜻만 보고 써요. 난 오류를 받아 다르게 처리하는 방법은 [FastAPI 1강](../129-python-errors-files)에서 배워요. Windows는 Git Bash에서 명령을 쳐요.

@@ -344,7 +344,7 @@ steps_ = [p(f"font-size:32px;color:{INK}", "VS Code로 hello-uv 폴더 열기"),
 for i, inner in enumerate(steps_):
     o.append(row(1020, 352 + i * 120, 804, 104, num(i + 1, JP, 40) + inner, 2))
 o.append(caption("기억이 안 나면 왼쪽에 적힌 챕터를 먼저 다시 봐요.", 900, 3))
-W("ready", o, "hello-uv의 basics.ipynb를 다시 열고, 2, 4, 5, 9, 10강에서 배운 것을 이어서 써요. 터미널과 Git 9강에서 만든 hello-uv 폴더를 VS Code로 열어요. 2강의 sorted, sort, max, min과 튜플, 4강의 get과 items, 5강과 9강의 reverse=True를 다시 써요. 10강의 lambda를 key에 넣는 게 이번 챕터의 중심이라 10강을 먼저 보고 오면 좋아요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 셀 번호는 파트마다 [1]부터 다시 셌어요.")
+W("ready", o, "hello-uv의 basics.ipynb를 다시 열고, 2, 4, 5, 9, 10강에서 배운 것을 이어서 써요. 터미널과 Git 10강에서 만든 hello-uv 폴더를 VS Code로 열어요. 2강의 sorted, sort, max, min과 튜플, 4강의 get과 items, 5강과 9강의 reverse=True를 다시 써요. 10강의 lambda를 key에 넣는 게 이번 챕터의 중심이라 10강을 먼저 보고 오면 좋아요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 셀 번호는 파트마다 [1]부터 다시 셌어요.")
 
 # ---------- part 1 ----------
 o = [sec("s-why")] + head(EB1, "가장 많이 팔린 메뉴를 물었는데 tea가 나와요", K1)

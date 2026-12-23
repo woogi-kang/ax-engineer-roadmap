@@ -38,7 +38,7 @@ export type Chapter = RawChapter & {
   no: string;
   /** 과목 안에서 1부터 세는 강의 번호. no는 폴더 앞 번호라 주소, 표지 파일, 덱 PDF 이름에만 써요 */
   seq: number;
-  /** 화면에 보이는 번호, "터미널과 Git 12강" */
+  /** 화면에 보이는 번호, "터미널과 Git 13강" */
   label: string;
   trackKey: TrackKey;
   stageNo: number;

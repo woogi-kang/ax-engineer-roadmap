@@ -3,7 +3,7 @@
 Flow (CLAUDE.md 챕터 설계 틀): why (a cloned project fails) -> big picture (python, packages, .venv, uv)
 -> install -> smallest example (uv init, uv run) -> one part at a time (add, tree, remove, sync, Jupyter)
 -> compare with the old way -> errors -> three real situations -> summary.
-Jupyter setup must stay on pages 25-27: chapters 10 and 12-26 cite "9강 · 25–27쪽".
+Jupyter setup must stay on pages 25-27: chapters 10 and 12-26 cite "10강 · 25–27쪽".
 
 Design (Stageshow rules moved to HTML slides, tools/DESIGN.md): one hero per slide, terms labelled on the
 picture with leader lines instead of side cards, lists drawn as hairline rows instead of bordered cards,
@@ -608,7 +608,7 @@ o.append(p(f"position:absolute;left:1336px;top:590px;width:460px;font-family:{MO
 o.append(note("파이썬 받기, .venv 만들기, 패키지 11개 설치", 1336, 640, 460, SUB, 26, attrs=bi("fade", 3)))
 o.append(note(".venv는 올라가지 않아요", 128, 590, 460, GRAY, 26))
 o.append(caption("uv.lock에 적힌 버전 그대로 설치돼서 kim과 lee의 환경이 같아져요.", 800, attrs=bi("fade", 4)))
-W("sync-flow", o, "lee는 uv sync 한 번으로 kim과 같은 .venv를 만들어요. 6강의 팀 레포처럼 kim이 프로젝트를 GitHub에 올리고 lee가 clone했어요. GitHub에는 .venv가 없으니 lee 컴퓨터에도 없어요. uv sync가 .python-version의 파이썬을 받고, .venv를 만들고, uv.lock에 적힌 버전 그대로 패키지를 설치해요. 1장에서 python3 main.py가 실패한 lee 컴퓨터가 이 방법으로 풀려요.")
+W("sync-flow", o, "lee는 uv sync 한 번으로 kim과 같은 .venv를 만들어요. 7강의 팀 레포처럼 kim이 프로젝트를 GitHub에 올리고 lee가 clone했어요. GitHub에는 .venv가 없으니 lee 컴퓨터에도 없어요. uv sync가 .python-version의 파이썬을 받고, .venv를 만들고, uv.lock에 적힌 버전 그대로 패키지를 설치해요. 1장에서 python3 main.py가 실패한 lee 컴퓨터가 이 방법으로 풀려요.")
 
 o = [sec("sync-term")] + head(EB6, "lee 컴퓨터에서 uv sync를 쳐 봐요", C6)
 o.append(tag("lee 컴퓨터", LEE, 96, 196))
@@ -679,7 +679,7 @@ for k, (a_, b_) in enumerate(stp):
     o.append(f'<div{bi("fade", k + 1)} style="position:absolute;left:1270px;top:{yy}px;width:554px;height:{234 if k < 2 else 210}px;{"border-bottom:2px solid " + LINE + ";" if k < 2 else ""}padding-top:20px;display:flex;flex-direction:row;gap:20px">'
              + p(f"width:52px;height:52px;flex:none;border-radius:50%;background:{JP};color:#FFFFFF;font-size:26px;font-weight:900;line-height:52px;text-align:center", str(k + 1))
              + '<div style="display:flex;flex-direction:column;gap:10px">' + p(f"font-size:32px;font-weight:700;line-height:1.3;color:{INK}", a_) + p(f"font-size:26px;line-height:1.45;color:{SUB}", b_) + '</div></div>')
-W("jup-ext", o, "확장은 VS Code에 기능을 더하는 프로그램이고, 노트북에는 Python과 Jupyter 두 개가 필요해요. 5강에서 Git Graph를 설치한 것과 같은 화면이에요. Python 확장은 파이썬 코드를 읽고 실행하는 기능, Jupyter 확장은 .ipynb 노트북을 여는 기능이에요. 둘 다 만든 곳이 Microsoft인 것을 골라요. 이름이 비슷한 다른 확장이 많아요. Python을 설치하면 Pylance 같은 확장이 함께 깔리는데 그대로 둬요. 컴퓨터마다 한 번만 설치해요. 왼쪽 그림은 실제 화면을 단순하게 그린 거예요.")
+W("jup-ext", o, "확장은 VS Code에 기능을 더하는 프로그램이고, 노트북에는 Python과 Jupyter 두 개가 필요해요. 6강에서 Git Graph를 설치한 것과 같은 화면이에요. Python 확장은 파이썬 코드를 읽고 실행하는 기능, Jupyter 확장은 .ipynb 노트북을 여는 기능이에요. 둘 다 만든 곳이 Microsoft인 것을 골라요. 이름이 비슷한 다른 확장이 많아요. Python을 설치하면 Pylance 같은 확장이 함께 깔리는데 그대로 둬요. 컴퓨터마다 한 번만 설치해요. 왼쪽 그림은 실제 화면을 단순하게 그린 거예요.")
 
 o = [sec("jup-kernel")] + head(EB7, "uv add --dev ipykernel로 커널을 넣어요", C7)
 t = Term([("$", "cd ~/hello-uv"), ("$", "uv add --dev ipykernel"), ("o", "Resolved 44 packages in 1.43s"), ("#", "  … Downloading 줄 생략 …"), ("o", "Prepared 28 packages in 7.29s"),
@@ -807,7 +807,7 @@ for i, (q, a_, fix, mfix, c) in enumerate(cases):
              + p(f"font-size:28px;color:{SUB}", e(a_)) + '</div>'
              + p(f"flex:1;{'font-family:' + MONO + ';' if mfix else ''}font-size:28px;font-weight:700;line-height:1.55;white-space:pre;color:{INK}", e(fix))
              + '</div>')
-W("trouble2", o, "노트북 문제는 대부분 커널이 .venv가 아니어서 생겨요. 1번은 ipykernel 없이 셀을 실행하면 VS Code가 띄우는 알림이에요. Install 버튼은 pip로 설치해서 pyproject.toml과 uv.lock에 적히지 않으니, 알림을 닫고 터미널에서 uv add --dev ipykernel을 쳐요. 2번은 hello-uv의 부모 폴더를 열었거나, clone 뒤 uv sync를 안 해서 .venv가 없을 때 나요. 3번은 컴퓨터에 원래 있던 파이썬을 커널로 고른 경우예요. 4번은 내 컴퓨터와 GitHub에 서로 다른 커밋이 있을 때 git pull에서 나요. 6강에서 본 대로 git config --global pull.rebase false를 한 번 치고 다시 pull해요. fatal 메시지는 tools/demo.sh로 실제로 실행한 결과예요.")
+W("trouble2", o, "노트북 문제는 대부분 커널이 .venv가 아니어서 생겨요. 1번은 ipykernel 없이 셀을 실행하면 VS Code가 띄우는 알림이에요. Install 버튼은 pip로 설치해서 pyproject.toml과 uv.lock에 적히지 않으니, 알림을 닫고 터미널에서 uv add --dev ipykernel을 쳐요. 2번은 hello-uv의 부모 폴더를 열었거나, clone 뒤 uv sync를 안 해서 .venv가 없을 때 나요. 3번은 컴퓨터에 원래 있던 파이썬을 커널로 고른 경우예요. 4번은 내 컴퓨터와 GitHub에 서로 다른 커밋이 있을 때 git pull에서 나요. 7강에서 본 대로 git config --global pull.rebase false를 한 번 치고 다시 pull해요. fatal 메시지는 tools/demo.sh로 실제로 실행한 결과예요.")
 
 # =====================================================================================
 # 10. real situations
@@ -884,8 +884,8 @@ o += tb
 o.append(f'<div style="position:absolute;left:96px;top:{top + 6 * 92 + 40}px;width:1728px;display:flex;flex-direction:row;gap:60px;align-items:center">'
          + p(f"font-size:28px;font-weight:700;color:{INK}", f'GitHub에 올려요 <span style="font-family:{MONO};color:{GR}">pyproject.toml  uv.lock  .python-version</span>')
          + p(f"font-size:28px;font-weight:700;color:{INK}", f'올리지 않아요 <span style="font-family:{MONO};color:{RED}">.venv</span>') + '</div>')
-o.append(note("다음 챕터: 10강 · Jupyter 노트북 사용하기. 오늘 만든 hello-uv 노트북을 손에 익혀요.", 96, top + 6 * 92 + 120, 1728, SUB, 28, weight=700))
-W("cheatsheet", o, "파이썬 프로젝트에서 치는 uv 명령은 거의 이 여섯 개예요. 새 프로젝트는 uv init --no-package 이름, 실행은 uv run, 패키지는 uv add와 uv remove, 받은 프로젝트는 uv sync예요. 인터넷 자료에 pip install이 보이면 uv add로 바꿔 쳐요. GitHub에는 목록 파일 세 개를 올리고 .venv는 올리지 않아요. 다음 10강에서는 오늘 만든 hello-uv의 노트북을 손에 익혀요.",
+o.append(note("다음 챕터: 11강 · Jupyter 노트북 사용하기. 오늘 만든 hello-uv 노트북을 손에 익혀요.", 96, top + 6 * 92 + 120, 1728, SUB, 28, weight=700))
+W("cheatsheet", o, "파이썬 프로젝트에서 치는 uv 명령은 거의 이 여섯 개예요. 새 프로젝트는 uv init --no-package 이름, 실행은 uv run, 패키지는 uv add와 uv remove, 받은 프로젝트는 uv sync예요. 인터넷 자료에 pip install이 보이면 uv add로 바꿔 쳐요. GitHub에는 목록 파일 세 개를 올리고 .venv는 올리지 않아요. 다음 11강에서는 오늘 만든 hello-uv의 노트북을 손에 익혀요.",
   ("summary", "정리"))
 
 # =====================================================================================

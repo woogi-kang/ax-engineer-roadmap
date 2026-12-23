@@ -287,7 +287,7 @@ ORDER.append("toc")   # written last, after page numbers are known
 
 # ---------- ready: what we carry over, and the notebook to open ----------
 o = [sec("ready")] + head("들어가기", "5강에서 쓰던 노트북에 이어서 적어요", JP)
-o += rows(96, 210, [370, 370], [["hello-uv 노트북, 커널 .venv", "터미널과 Git 9강 · 25–27쪽"], ["비교 ==, >=, and, or, not", "1강 · 4파트"], ["리스트, for, f-string", "2강"], ["in과 not in", "3강"], ["딕셔너리 menu와 get", "4강"], ["집합과 discard", "5강"]],
+o += rows(96, 210, [370, 370], [["hello-uv 노트북, 커널 .venv", "터미널과 Git 10강 · 25–27쪽"], ["비교 ==, >=, and, or, not", "1강 · 4파트"], ["리스트, for, f-string", "2강"], ["in과 not in", "3강"], ["딕셔너리 menu와 get", "4강"], ["집합과 discard", "5강"]],
           ["가져오는 것", "다시 볼 곳"], 1, 92, 28, 2, ["sans", GRAY])
 # a VS Code notebook header as the hero: file name, toolbar, kernel chip
 NBX, NBY, NBW = 960, 230, 864
@@ -308,7 +308,7 @@ o.append(cursor(4, NBX + NBW - 34, NBY + 58 + 42))
 o.append(tag(NBX, NBY + 520, "커널이 .venv인지 보고, 새 셀에서 Shift+Enter로 실행해요", JP, 4, 26, False))
 o.append(cursor_off(5))
 o.append(keys(5, NBX, NBY + 580, "Shift+Enter"))
-W("ready", o, "터미널과 Git 9강에서 만든 hello-uv 폴더를 VS Code로 열고 1강부터 쓰던 basics.ipynb에 이어서 적어요. 왼쪽은 이번 챕터에서 다시 쓰는 내용과 기억이 안 날 때 볼 곳이에요. 오른쪽 위 커널이 .venv인지 먼저 보고, 새 셀에 적은 뒤 Shift+Enter로 실행해요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 셀 번호는 파트마다 [1]부터 다시 셌어요.")
+W("ready", o, "터미널과 Git 10강에서 만든 hello-uv 폴더를 VS Code로 열고 1강부터 쓰던 basics.ipynb에 이어서 적어요. 왼쪽은 이번 챕터에서 다시 쓰는 내용과 기억이 안 날 때 볼 곳이에요. 오른쪽 위 커널이 .venv인지 먼저 보고, 새 셀에 적은 뒤 Shift+Enter로 실행해요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 셀 번호는 파트마다 [1]부터 다시 셌어요.")
 
 # ---------- part 1 ----------
 CFS[0] = 32

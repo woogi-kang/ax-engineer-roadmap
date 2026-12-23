@@ -13,7 +13,7 @@
 
 - `command not found`는 터미널이 정해진 폴더(PATH)에서 그 이름을 못 찾았다는 뜻이에요. 설치 안 함, 설치 전에 열어 둔 터미널, 설정 파일에 줄이 없음 세 가지로 나눠요.
 - 점검 스크립트 `examples/check.sh`. 받기(`curl -O`), 읽기(`cat`), 실행하기(`bash check.sh`)를 따로 해요. 읽기만 하고 설치나 수정은 하지 않아요. 결과는 있음, 없음, 낮음 세 가지예요.
-- 준비 시점은 강의의 실제 준비물에서 가져와요. 첫날 Git(1강)과 VS Code(5강), 첫 push 전 이름과 메일, 브라우저 로그인(2강), uv(9강), gh(11강), Node(자바스크립트 1강, 66), nvm(React 1강, 80), JDK 25(Firebase 1강, 117)예요. Docker Desktop(29)과 Ollama(138)는 그 강의에서 설치한다고 표에만 적어요.
+- 준비 시점은 강의의 실제 준비물에서 가져와요. 첫날 Git(1강)과 VS Code(6강), 첫 push 전 이름과 메일, 브라우저 로그인(2강), uv(10강), gh(12강), Node(자바스크립트 1강, 66), nvm(React 1강, 80), JDK 25(Firebase 1강, 117)예요. Docker Desktop(29)과 Ollama(138)는 그 강의에서 설치한다고 표에만 적어요.
 - 설치 명령과 화면 이름은 01, 02, 05, 09, 11, 80, 117과 글자까지 같게 적고 링크해요. 02의 Git Credential Manager, 80의 `touch ~/.zshrc`와 nvm-windows 2.x, 117의 `temurin@25`와 `EclipseAdoptium.Temurin.25.JDK`를 따라요.
 - nvm 설치 줄 `curl -o- 주소 | bash`를 받기와 실행으로 풀어 봐요. 실행하기 전에 같은 파일을 받아 `~/.zshrc`에 무엇을 적는지 읽어요.
 

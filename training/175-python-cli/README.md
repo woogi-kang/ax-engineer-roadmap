@@ -23,7 +23,7 @@
 
 ## 시작하기 전에
 
-- 터미널: `cat`, `echo`, `>`, `>>`([터미널과 Git 1강](../01-linux-terminal)), `uv init --no-package`와 `uv run`([터미널과 Git 9강](../09-python-uv))
+- 터미널: `cat`, `echo`, `>`, `>>`([터미널과 Git 1강](../01-linux-terminal)), `uv init --no-package`와 `uv run`([터미널과 Git 10강](../09-python-uv))
 - 파이썬: `split()`과 튜플(2강), 딕셔너리 `items()` `get()`(4강), 함수(8강), 컴프리헨션(12강), `import`와 `if __name__ == "__main__":`(17강)
 
 파일을 여는 `with open(...)`은 여기서 한 줄로 뜻만 보고 써요. 예외 처리와 함께 자세한 내용은 [FastAPI 1강](../129-python-errors-files)에서 배워요. Windows는 Git Bash에서 명령을 쳐요.
@@ -332,7 +332,7 @@ uv run key_check.py
 git status --short
 ```
 
-첫째는 `CAFE_API_KEY가 있어요`, 둘째는 `CAFE_API_KEY가 없어요`예요. 파이썬이 스스로 `.env`를 찾아 읽지는 않아서 `--env-file`로 알려 줘야 해요. `git status` 목록에 `.env.example`은 있고 `.env`는 없어요. 비밀 값을 나누고 지키는 방법은 [터미널과 Git 16강](../125-secrets-sharing)에 있어요.
+첫째는 `CAFE_API_KEY가 있어요`, 둘째는 `CAFE_API_KEY가 없어요`예요. 파이썬이 스스로 `.env`를 찾아 읽지는 않아서 `--env-file`로 알려 줘야 해요. `git status` 목록에 `.env.example`은 있고 `.env`는 없어요. 비밀 값을 나누고 지키는 방법은 [터미널과 Git 17강](../125-secrets-sharing)에 있어요.
 
 ### 11. 사흘 치를 한 줄로
 

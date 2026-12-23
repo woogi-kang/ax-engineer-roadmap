@@ -157,7 +157,7 @@ cover([("try:", "#8FB4F2"), ("    orders = load_orders()", W_), ("except FileNot
 # ---------- ready ----------
 o = [sec("ready")] + head("들어가기", "파이썬 프로그래밍 17강의 uv 프로젝트처럼 cafe-orders 폴더에서 해요", TRY)
 o.append(f'<div{STAGGER(1)} style="position:absolute;left:0;top:0;width:1920px;height:1080px">')
-for i, (a_, b_) in enumerate([("uv init, uv run 파일", "Git 9강"), ("딕셔너리, get()", "파이썬 4강"), ("if, for", "파이썬 6·2강"), ("def, return, 기본값", "파이썬 8·9강"),
+for i, (a_, b_) in enumerate([("uv init, uv run 파일", "Git 10강"), ("딕셔너리, get()", "파이썬 4강"), ("if, for", "파이썬 6·2강"), ("def, return, 기본값", "파이썬 8·9강"),
                               ("class, __init__, self", "파이썬 13강"), ("import, 모듈 나누기", "파이썬 17강"), ("with로 열고 닫기 (psycopg)", "SQL 9강")]):
     o.append(f'<div style="position:absolute;left:96px;top:{220 + i * 96}px;width:760px;height:84px;display:flex;flex-direction:row;gap:24px;align-items:center;border-bottom:2px solid {LINE}">'
              + f'<x-icon name="CheckCircle" style="width:40px;height:40px;color:{GR}"></x-icon>'
@@ -169,7 +169,7 @@ t_, g_ = term("rd-term", [("cd ~", []), ("uv init --no-package cafe-orders", ["I
 o.append(t_)
 o.append(label(900, 220 + g_["h"] + 26, "처음 실행할 때만 .venv를 만드는 두 줄이 더 나와요. 앞으로 main.py를 고쳐 가며 이 명령으로 실행해요.", SUB, 2, size=26, w=924))
 o.append(why("uv 0.12부터 uv init이 src 폴더 구조를 만들어요. --no-package를 붙이면 main.py 하나로 시작해요.", 3))
-W("ready", o, "터미널과 Git 9강에서 배운 uv로 연습 프로젝트를 만들어요. 홈 폴더에서 uv init --no-package cafe-orders를 치고, cafe-orders 폴더로 들어가 VS Code로 열어요. 2026년 7월에 나온 uv 0.12부터는 uv init이 main.py 대신 src 폴더 안에 패키지 구조를 만들어요. --no-package를 붙이면 수업 때처럼 main.py 하나로 시작해요. 앞으로 main.py를 장마다 바꿔 가며 uv run main.py로 실행해요. 왼쪽은 오늘 다시 쓰는 내용과 배운 강의 번호예요. 터미널 출력은 uv 0.14.0과 Python 3.15.3으로 실제로 실행한 결과예요.", ("intro", "들어가기"))
+W("ready", o, "터미널과 Git 10강에서 배운 uv로 연습 프로젝트를 만들어요. 홈 폴더에서 uv init --no-package cafe-orders를 치고, cafe-orders 폴더로 들어가 VS Code로 열어요. 2026년 7월에 나온 uv 0.12부터는 uv init이 main.py 대신 src 폴더 안에 패키지 구조를 만들어요. --no-package를 붙이면 수업 때처럼 main.py 하나로 시작해요. 앞으로 main.py를 장마다 바꿔 가며 uv run main.py로 실행해요. 왼쪽은 오늘 다시 쓰는 내용과 배운 강의 번호예요. 터미널 출력은 uv 0.14.0과 Python 3.15.3으로 실제로 실행한 결과예요.", ("intro", "들어가기"))
 
 # =====================================================================================
 # part 1: why

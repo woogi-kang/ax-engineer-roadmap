@@ -97,14 +97,14 @@ o.append(tag(1060, 900, "다시 켜려면 npm run dev", GR, 3, 28, lead=False))
 W("stop", o, "서버를 끄는 법이에요. 서버를 켠 터미널을 누르고 Ctrl과 C를 같이 눌러요. Mac도 Cmd가 아니라 control과 C예요. 파이썬 프로그래밍 7강과 자바스크립트 3강에서 무한 반복을 멈출 때와 같은 키예요. 터미널에 ^C가 찍히고 프롬프트가 다시 나오면 꺼진 거예요. h를 눌러 본 단축키 안내에 있던 q 더하기 Enter로도 꺼져요. 서버가 꺼지면 브라우저를 새로고침했을 때 사이트에 연결할 수 없음이 떠요. 5173번에서 기다리는 서버가 없어서예요. 다시 보려면 npm run dev를 쳐요. VS Code를 껐다 켜도 서버는 꺼져 있어요." + REAL + " 브라우저 오류 화면은 그린 그림이고, ERR_CONNECTION_REFUSED는 서버를 끈 뒤 Playwright Chromium으로 접속했을 때 받은 실제 오류 이름이에요.")
 
 # ---- compare with uv (09) ----
-o = [sec("compare-uv")] + head(PART3, "터미널과 Git 9강의 uv와 하는 일이 짝지어져요", RCT)
+o = [sec("compare-uv")] + head(PART3, "터미널과 Git 10강의 uv와 하는 일이 짝지어져요", RCT)
 ROWS_U = [("프로젝트 만들기", "uv init", "npm create vite@latest …"), ("부품 목록", "pyproject.toml", "package.json"),
           ("받은 판 번호 기록", "uv.lock", "package-lock.json"), ("부품이 들어가는 곳 (git에 안 올려요)", "<code>.venv</code>", "node_modules"),
           ("목록대로 받기", "uv sync", "npm install"), ("실행하기", "uv run main.py", "npm run dev")]
 o.append(table(96, 230, 1728, ["하는 일", "파이썬 (09 uv)", "React (오늘 npm)"], [(e(a), f"<code>{e(b)}</code>" if not b.startswith("<") else b, e(c)) for a, b, c in ROWS_U],
                [560, 520, 648], fs=30, rowh=96, attrs=STAGGER(1), mono=[2], colors={2: RCT, ("h", 2): RCT}))
 o.append(caption("이름은 달라도 순서는 같아요. 만들고, 목록대로 받고, 실행해요.", order=2))
-W("compare-uv", o, "터미널과 Git 9강에서 uv로 파이썬 프로젝트를 만든 것과 나란히 놓아 봐요. uv init이 npm create vite예요. 부품 목록 pyproject.toml이 package.json이고, 판 번호 기록 uv.lock이 package-lock.json이에요. 부품이 들어가는 .venv 폴더가 node_modules예요. 둘 다 git에 올리지 않고 받은 사람이 다시 만들어요. uv sync가 npm install이고, uv run이 npm run이에요. 언어는 달라도 만들고, 목록대로 받고, 실행하는 순서는 같아요.")
+W("compare-uv", o, "터미널과 Git 10강에서 uv로 파이썬 프로젝트를 만든 것과 나란히 놓아 봐요. uv init이 npm create vite예요. 부품 목록 pyproject.toml이 package.json이고, 판 번호 기록 uv.lock이 package-lock.json이에요. 부품이 들어가는 .venv 폴더가 node_modules예요. 둘 다 git에 올리지 않고 받은 사람이 다시 만들어요. uv sync가 npm install이고, uv run이 npm run이에요. 언어는 달라도 만들고, 목록대로 받고, 실행하는 순서는 같아요.")
 
 # =====================================================================================================================
 # part 4: Oxlint and ESLint

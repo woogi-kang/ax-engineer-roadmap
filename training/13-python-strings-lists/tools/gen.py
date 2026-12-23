@@ -1066,7 +1066,7 @@ t.append(f'<div{STAGGER(1, 110)}>' + "".join(rws) + '</div>')
 t.append(f'<div style="position:absolute;left:96px;top:800px;width:1728px;height:150px;background:#EDEBE4;border-radius:18px;padding:28px 36px;display:flex;flex-direction:column;gap:14px">'
          + p(f"font-size:26px;font-weight:700;color:{JP}", "준비")
          + f'<div style="display:flex;flex-direction:row;gap:14px;align-items:center;font-size:28px;color:{INK};white-space:nowrap">VS Code로 hello-uv 열기 <span style="color:{GRAY}">·</span> {m("basics.ipynb", JP)} 열기 <span style="color:{GRAY}">·</span> 커널 {m(".venv", GR)} 확인 <span style="color:{GRAY}">·</span> 셀마다 {kbd("Shift+Enter")}</div></div>')
-TOC_NOTE = "1파트는 문자열과 출력 모양, 2파트는 리스트와 튜플과 for, 3파트는 둘을 합친 예제 세 개예요. 1강에서 쓰던 hello-uv 폴더의 basics.ipynb에 이어서 적어요. 커널은 터미널과 Git 9강에서 고른 .venv예요. 셀은 위에서부터 차례로 실행해요. 2파트는 1파트 변수를 쓰지 않아요."
+TOC_NOTE = "1파트는 문자열과 출력 모양, 2파트는 리스트와 튜플과 for, 3파트는 둘을 합친 예제 세 개예요. 1강에서 쓰던 hello-uv 폴더의 basics.ipynb에 이어서 적어요. 커널은 터미널과 Git 10강에서 고른 .venv예요. 셀은 위에서부터 차례로 실행해요. 2파트는 1파트 변수를 쓰지 않아요."
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + f"\n<aside>{e(TOC_NOTE)}</aside>\n</section>\n")
 

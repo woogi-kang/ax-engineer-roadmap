@@ -28,7 +28,7 @@
 
 | 할 일 | 슬라이드 |
 | --- | :---: |
-| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 터미널과 Git 9강 · 25–27쪽 |
+| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 터미널과 Git 10강 · 25–27쪽 |
 | 리스트, 튜플, `sort`, `sorted`, `max`, `min`, `[:3]` 자르기 | 2강 |
 | 딕셔너리 `get`, `values`, `items` | 4강 |
 | `sorted(..., reverse=True)` | 5강 |

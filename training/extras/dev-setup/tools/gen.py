@@ -349,11 +349,11 @@ o.append(lab(L + 48, 596, "VS Code", "#FFFFFF", 92, weight=900))
 o.append(lab(L + 48, 728, "파일을 열고 고치는 편집기", "#E3EBFF", 30))
 o.append(lab(L + 48, 832, "여기까지 하고 1강을 시작해요", "#FFFFFF", 32))
 o.append(lab(760, 220, "그 뒤에는 강의를 시작하기 전에 하나씩", SUB, 32))
-later = [("터미널과 Git 2강", "GitHub 로그인", "첫 push를 해요"), ("터미널과 Git 9강", "uv", "파이썬을 실행해요"), ("터미널과 Git 11강", "gh", "터미널에서 GitHub을 써요"),
+later = [("터미널과 Git 2강", "GitHub 로그인", "첫 push를 해요"), ("터미널과 Git 10강", "uv", "파이썬을 실행해요"), ("터미널과 Git 12강", "gh", "터미널에서 GitHub을 써요"),
          ("자바스크립트 1강", "Node.js", "main.js를 실행해요"), ("React 1강", "nvm", "Node 버전을 바꿔요"), ("Firebase 1강", "JDK 25", "에뮬레이터를 켜요")]
 cols = [(0, 330, f"font-size:30px;color:{SUB}"), (340, 330, f"font-size:36px;font-weight:700;color:{INK}"), (690, 374, f"font-size:28px;color:{GRAY}")]
 o += rows(760, 280, 1064, [[e(a), e(b), e(c)] for a, b, c in later], cols, 105, order_of=lambda i: 1, at_of=lambda i: DELAY(i * 90))
-W("when", o, "첫날에 필요한 것은 Git과 VS Code 두 가지예요. 여기까지만 하고 첫 강의를 시작해도 돼요. 오른쪽은 그 뒤에 언제 무엇이 필요한지예요. GitHub 로그인은 첫 push를 하는 터미널과 Git 2강, uv는 9강, gh는 11강, Node.js는 자바스크립트 1강, nvm은 React 1강, JDK 25는 Firebase 1강 전까지예요. 데이터베이스를 배우는 Docker Desktop과 LLM 과목의 Ollama는 그 강의에서 설치해요. 배우지 않는 과목의 프로그램은 깔지 않아도 돼요.")
+W("when", o, "첫날에 필요한 것은 Git과 VS Code 두 가지예요. 여기까지만 하고 첫 강의를 시작해도 돼요. 오른쪽은 그 뒤에 언제 무엇이 필요한지예요. GitHub 로그인은 첫 push를 하는 터미널과 Git 2강, uv는 10강, gh는 12강, Node.js는 자바스크립트 1강, nvm은 React 1강, JDK 25는 Firebase 1강 전까지예요. 데이터베이스를 배우는 Docker Desktop과 LLM 과목의 Ollama는 그 강의에서 설치해요. 배우지 않는 과목의 프로그램은 깔지 않아도 돼요.")
 
 # ---------- part 2: a script you read before you run ----------
 EB2 = "2. 받은 스크립트를 읽고 실행하기"
@@ -488,8 +488,8 @@ o.append(window("다운로드", 1000, 274, 824, 420, body, wid="w-dl"))
 o.append(cursor(2, 1000 + 330, 274 + 136))
 o.append(cursor_off(3))
 o.append(lab(1000, 724, "두 번 눌러 실행하고 안내대로 넘겨요.<br>관리자 권한이 필요 없는 파일이에요.", INK, 32, order=2, at=DELAY(300)))
-o.append(lab(L, 868, f"{m('code.visualstudio.com', PUR, 34)}에서 받아요. 확장과 화면 설명은 터미널과 Git 5강에서 해요.", INK, 34))
-W("vscode", o, "VS Code는 code.visualstudio.com에서 내 컴퓨터에 맞는 파일을 받아요. Mac은 받은 .dmg를 열고 Visual Studio Code를 Applications(응용 프로그램) 폴더로 끌어요. .dmg 창 안에서 바로 열면 나중에 못 찾아요. Windows는 받은 .exe를 실행하고 안내대로 넘겨요. 처음 켜면 한국어 언어 팩을 권하는 알림이 뜰 수 있어요. 언어 팩을 깔면 메뉴가 한국어로 나와요. 5강은 영어와 한국어 메뉴 이름을 같이 적어요. 설치 방법은 공식 문서에서 2026-12-23에 확인했어요. 그날 공식 문서의 최신 릴리스는 1.151이에요. 그림은 단순하게 그렸어요.")
+o.append(lab(L, 868, f"{m('code.visualstudio.com', PUR, 34)}에서 받아요. 확장과 화면 설명은 터미널과 Git 6강에서 해요.", INK, 34))
+W("vscode", o, "VS Code는 code.visualstudio.com에서 내 컴퓨터에 맞는 파일을 받아요. Mac은 받은 .dmg를 열고 Visual Studio Code를 Applications(응용 프로그램) 폴더로 끌어요. .dmg 창 안에서 바로 열면 나중에 못 찾아요. Windows는 받은 .exe를 실행하고 안내대로 넘겨요. 처음 켜면 한국어 언어 팩을 권하는 알림이 뜰 수 있어요. 언어 팩을 깔면 메뉴가 한국어로 나와요. 6강은 영어와 한국어 메뉴 이름을 같이 적어요. 설치 방법은 공식 문서에서 2026-12-23에 확인했어요. 그날 공식 문서의 최신 릴리스는 1.151이에요. 그림은 단순하게 그렸어요.")
 
 o = [sec("again")] + head(EB3, "하나 채울 때마다 같은 명령을 다시 쳐요", PUR)
 AS = 29
@@ -725,7 +725,7 @@ o = [sec("ready")] + head(EB5, "필요한 강의까지 오면 이렇게 채워�
 rdl = [("$", SETUP, "bash check.sh")] + chk("ready")
 o.append(term(rdl, L, 200, 1130, size=FS, tid="t-ready", title="터미널"))
 o.append(link(1, 1010, ft(1) + 20, 1300, ft(1) + 20, BL))
-for i, (row, t, d, c) in enumerate([(1, "첫날", "1강 전", BL), (5, "첫 push 전", "2강 전", OR), (9, "강의마다 하나씩", "9강, 11강, 자바스크립트, React, Firebase", TEAL)]):
+for i, (row, t, d, c) in enumerate([(1, "첫날", "1강 전", BL), (5, "첫 push 전", "2강 전", OR), (9, "강의마다 하나씩", "10강, 12강, 자바스크립트, React, Firebase", TEAL)]):
     if i:
         o.append(link(i + 1, 1010, ft(row) + 20, 1300, ft(row) + 20, c))
     o.append(lab(1320, ft(row) - 6, t, c, 38, order=i + 1))

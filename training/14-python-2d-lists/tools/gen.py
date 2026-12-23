@@ -340,7 +340,7 @@ ORDER.append("toc")   # written last, after page numbers are known
 
 # ---------- ready ----------
 o = [sec("ready")] + head("들어가기", "2강에서 이어서 해요", JP)
-done = [("hello-uv 노트북, 커널 .venv", "터미널과 Git 9강"), ("비교와 and, or, not", "1강"), ("리스트, 튜플, count, index", "2강"), ("for 문, += 로 합계 쌓기", "2강"), ("f-string 칸 수 맞추기", "2강")]
+done = [("hello-uv 노트북, 커널 .venv", "터미널과 Git 10강"), ("비교와 and, or, not", "1강"), ("리스트, 튜플, count, index", "2강"), ("for 문, += 로 합계 쌓기", "2강"), ("f-string 칸 수 맞추기", "2강")]
 for i, (a_, b_) in enumerate(done):
     o.append(f'<div{bi("rise", 1)}{DELAY(i * 90)} style="position:absolute;left:96px;top:{236 + i * 120}px;width:760px;height:104px;display:flex;flex-direction:row;gap:24px;align-items:center;border-bottom:2px solid {LINE}">'
              + f'<x-icon name="CheckCircle" style="width:48px;height:48px;flex:none;color:{GR}"></x-icon>'
@@ -355,7 +355,7 @@ for i, inner in enumerate(steps_):
     o.append(f'<div{bi("rise", 2)}{DELAY(90 + i * 90)} style="position:absolute;left:1000px;top:{356 + i * 120}px;width:824px;height:104px;display:flex;flex-direction:row;gap:20px;align-items:center;border-bottom:2px solid {LINE}">'
              + num(i + 1, JP, 40) + inner + '</div>')
 o.append(caption("기억이 안 나면 줄 끝에 적힌 챕터를 먼저 다시 봐요.", 3, 900))
-W("ready", o, "터미널과 Git 9강에서 만든 hello-uv 폴더를 열고 1, 2강에서 쓰던 basics.ipynb에 이어서 적어요. 1강의 비교와 and, or, not, 2강의 리스트, 튜플, for, f-string을 그대로 써요. 셀 번호는 파트마다 [1]부터 다시 셌어요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요.")
+W("ready", o, "터미널과 Git 10강에서 만든 hello-uv 폴더를 열고 1, 2강에서 쓰던 basics.ipynb에 이어서 적어요. 1강의 비교와 and, or, not, 2강의 리스트, 튜플, for, f-string을 그대로 써요. 셀 번호는 파트마다 [1]부터 다시 셌어요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요.")
 
 # ---------- part 1: in / not in ----------
 o = [sec("in-why")] + head(EB1, "count나 index로 있는지 물으면 한 번 더 따져야 해요", T1)

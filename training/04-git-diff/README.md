@@ -1,6 +1,6 @@
-# 터미널과 Git 4강 · 변경 내용 비교하기 (diff)
+# 터미널과 Git 5강 · 변경 내용 비교하기 (diff)
 
-> 2강의 네 칸 그림에서 diff가 어느 두 칸을 비교하는지 봐요. add 전, commit 전, merge 전에 무엇이 바뀌는지 확인하는 습관을 만들어요. 3강에서 쓰던 `hello-git` 저장소와 `login.md`를 이어서 써요.
+> 2강의 네 칸 그림에서 diff가 어느 두 칸을 비교하는지 봐요. add 전, commit 전, merge 전에 무엇이 바뀌는지 확인하는 습관을 만들어요. 4강에서 쓰던 `hello-git` 저장소와 `login.md`를 이어서 써요.
 
 <!-- curriculum:top -->
 
@@ -23,7 +23,7 @@
 
 ## 시작하기 전에
 
-3강 실습이 끝나면 `feature/login-error` 브랜치에 있어요. main으로 돌아와서 `login.md`를 이번 강의의 첫 모습으로 맞춰요.
+4강 실습이 끝나면 `feature/login-error` 브랜치에 있어요. main으로 돌아와서 `login.md`를 이번 강의의 첫 모습으로 맞춰요.
 
 ```bash
 cd ~/hello-git
@@ -32,7 +32,7 @@ git checkout main
 git branch -d feature/login-error
 printf "# 로그인\n아이디\n비밀번호\n" > login.md
 git add login.md
-git commit -m "chore: 4강 시작 상태로 맞추기"
+git commit -m "chore: 5강 시작 상태로 맞추기"
 git branch
 ```
 
@@ -265,7 +265,7 @@ git push origin main
 
 첫 번째 `git status`에는 `*.log`를 적었는데도 `app.log`가 나와요. 이미 커밋해서 Git이 아는 파일이기 때문이에요. `git rm --cached`를 치면 `deleted: app.log`로 바뀌고, 커밋한 뒤 `ls`를 치면 파일은 폴더에 그대로 있어요.
 
-마지막 줄은 오늘 만든 커밋을 GitHub에 올려요. 혼자 쓰는 연습 저장소라 main에 바로 올려요. 5강은 이 상태에서 이어져요.
+마지막 줄은 오늘 만든 커밋을 GitHub에 올려요. 혼자 쓰는 연습 저장소라 main에 바로 올려요. 6강은 이 상태에서 이어져요.
 
 자주 적는 것들이에요. 한 줄에 하나씩 쓰고, 끝에 `/`는 폴더, `*`는 아무 글자, `#`은 메모예요.
 

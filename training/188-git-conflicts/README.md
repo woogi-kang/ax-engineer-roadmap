@@ -156,7 +156,7 @@ git commit -m "feat: 로그인 버튼 추가"
 git push origin feature/login-button
 ```
 
-Pull Request(PR)는 내 브랜치를 main에 합쳐 달라는 요청이에요. GitHub 저장소 화면에서 `Compare & pull request`를 누르고, 제목을 확인한 뒤 `Create pull request`를 눌러요. 이어서 `Merge pull request`와 `Confirm merge`를 차례로 눌러요. `Compare & pull request`가 안 보이면 `Pull requests` 탭의 `New pull request`에서 내 브랜치를 골라요.
+Pull Request(PR)는 내 브랜치를 main에 합쳐 달라는 요청이에요. GitHub 저장소 화면에서 `Compare & pull request`를 누르고, 제목을 확인한 뒤 `Create pull request`를 눌러요. 이어서 `Merge pull request`와 `Confirm merge`를 차례로 눌러요. `Compare & pull request`가 안 보이면 `Pull requests` 탭의 `New pull request`에서 내 브랜치를 고르고 `Create pull request`를 눌러요. 제목을 확인한 뒤 한 번 더 눌러요.
 
 그다음 합친 쪽 브랜치인 main으로 가서 내 컴퓨터도 맞춰요.
 
@@ -253,7 +253,7 @@ git commit -m "fix: 회원가입 항목 합치기"
 git status
 ```
 
-`nothing to commit, working tree clean`이 나오면 세 가지를 모두 푼 거예요. 다음 강의는 다시 `~/hello-git`에서 해요. 시나리오 5와 6(28–32쪽)은 팀원이 GitHub에 먼저 올려야 생기는 충돌이라 여기서는 보기만 해요. 29쪽의 `git config --global pull.rebase false`만 지금 한 번 쳐 두고, 충돌은 [터미널과 Git 6강](../06-team-repo)에서 팀 레포로 만들고 풀어요.
+`nothing to commit, working tree clean`이 나오면 세 가지를 모두 푼 거예요. 다음 강의는 다시 `~/hello-git`에서 해요. 시나리오 5와 6(28–32쪽)은 팀원이 GitHub에 먼저 올려야 생기는 충돌이라 여기서는 보기만 해요. 29쪽의 `git config --global pull.rebase false`만 지금 한 번 쳐 두고, 충돌은 [터미널과 Git 7강](../06-team-repo)에서 팀 레포로 만들고 풀어요.
 
 ## 명령어 요약
 

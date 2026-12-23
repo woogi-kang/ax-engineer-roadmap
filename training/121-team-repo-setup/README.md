@@ -1,4 +1,4 @@
-# 터미널과 Git 12강 · 팀 저장소 처음 설정하기
+# 터미널과 Git 13강 · 팀 저장소 처음 설정하기
 
 > 팀 프로젝트 레포를 처음 만드는 사람이 첫 커밋 전에 해 둘 일을 순서대로 모았어요. 공개 레포로 만들고, 비밀 값은 레포 밖에 두고, main은 PR로만 바뀌게 막아요.
 
@@ -10,7 +10,7 @@
 
 <!-- /curriculum:top -->
 
-6강에서 팀 레포를 같이 써 봤고 Next.js 9강에서 `.env.local`을 만들어 봤다면 바로 따라올 수 있어요. 예제는 Next.js로 만든 우리 카페 앱 `cafe-app`이에요. 레포를 만드는 사람은 kim(관리자, Admin), 팀원은 lee와 park이에요.
+7강에서 팀 레포를 같이 써 봤고 Next.js 9강에서 `.env.local`을 만들어 봤다면 바로 따라올 수 있어요. 예제는 Next.js로 만든 우리 카페 앱 `cafe-app`이에요. 레포를 만드는 사람은 kim(관리자, Admin), 팀원은 lee와 park이에요.
 
 ## 이런 분께 맞아요
 
@@ -26,7 +26,7 @@
 | 들어가기 | 1–5 | 비밀번호가 딸려 온 clone, 뒤섞인 main 기록, 첫 세팅 여섯 단계 |
 | 1. 공개 레포로 만들기 | 6–7 | 무료 플랜에서 main 보호와 팀 배포는 공개 레포만, 무엇을 어디에 둘지 |
 | 2. 올리지 않을 파일 고르기 | 8–12 | 커밋 전 `git status`, create-next-app의 `.gitignore`에 모자란 두 곳, 우리 팀 `.gitignore`, `!.env.example` |
-| 3. 같이 쓸 파일 만들기 | 13–16 | `.env.example`, README의 실행 명령 세 줄, PR 템플릿, 4강과 Next.js 9강의 `.gitignore`와 비교 |
+| 3. 같이 쓸 파일 만들기 | 13–16 | `.env.example`, README의 실행 명령 세 줄, PR 템플릿, 5강과 Next.js 9강의 `.gitignore`와 비교 |
 | 4. GitHub 설정 | 17–23 | 빈 공개 레포, 첫 `git push origin main`, 초대, main 보호와 GH006, 이름표로 옮겨 PR, 합치기 버튼 하나와 자동 삭제 |
 | 5. 팀원 컴퓨터에서 확인하고 정리하기 | 24–29 | clone에서 `npm run dev`까지, 이미 올린 `.env.local`, 관리자 함정, 새 환경 변수, 막힐 때 표, 체크리스트 |
 
@@ -52,7 +52,7 @@
 | `README.md` (실행 방법) | `.next/` (`npm run dev`, `build`가 만들어요) |
 | `.github/pull_request_template.md` | |
 
-팀원에게 건넬 `.env.local`의 값과 인증서 파일은 팀 공유 볼트(비밀번호 관리 도구의 공유 칸)에 넣어요. 단체방이나 채널에 붙이면 방에 있는 사람이 모두 보고 대화 기록에도 남아요. 볼트를 고르고 쓰는 법은 [터미널과 Git 16강 · API 키와 환경 변수 관리](../125-secrets-sharing)에서 봐요. `MENU_API_URL=http://localhost:8000`처럼 비밀이 아닌 값은 PR 설명에 적어도 돼요.
+팀원에게 건넬 `.env.local`의 값과 인증서 파일은 팀 공유 볼트(비밀번호 관리 도구의 공유 칸)에 넣어요. 단체방이나 채널에 붙이면 방에 있는 사람이 모두 보고 대화 기록에도 남아요. 볼트를 고르고 쓰는 법은 [터미널과 Git 17강 · API 키와 환경 변수 관리](../125-secrets-sharing)에서 봐요. `MENU_API_URL=http://localhost:8000`처럼 비밀이 아닌 값은 PR 설명에 적어도 돼요.
 
 ### 우리 팀 `.gitignore`
 
@@ -107,12 +107,12 @@ Settings › Branches › Add classic branch protection rule에서 이렇게 해
 
 같은 Settings의 General › Pull Requests에서는 두 가지를 해요.
 
-- Allow merge commits, Allow squash merging, Allow rebase merging 가운데 하나만 켜요. 무엇을 켤지는 팀이 정해요(8강).
+- Allow merge commits, Allow squash merging, Allow rebase merging 가운데 하나만 켜요. 무엇을 켤지는 팀이 정해요(9강).
 - Automatically delete head branches를 켜요.
 
 ## 실습
 
-여기서 만드는 `~/practice/cafe-app`은 팀 프로젝트용 새 앱이에요. 터미널과 Git 14강과 15강에서 이어 써요. Next.js 과목에서 만든 `~/next-cafe`는 이미 GitHub에 올라가 있으니 건드리지 않아요. Next.js를 아직 배우지 않았다면 슬라이드와 확인 문제만 먼저 보고, Next.js 2강을 마친 뒤 돌아와서 실습해요.
+여기서 만드는 `~/practice/cafe-app`은 팀 프로젝트용 새 앱이에요. 터미널과 Git 15강과 16강에서 이어 써요. Next.js 과목에서 만든 `~/next-cafe`는 이미 GitHub에 올라가 있으니 건드리지 않아요. Next.js를 아직 배우지 않았다면 슬라이드와 확인 문제만 먼저 보고, Next.js 2강을 마친 뒤 돌아와서 실습해요.
 
 팀원이 없어도 돼요. 팀원 lee 자리는 같은 컴퓨터의 다른 폴더 `cafe-app-lee`가 맡아요. `내아이디`는 내 GitHub 아이디로 바꿔서 쳐요.
 
@@ -167,7 +167,7 @@ git check-ignore -v .env.local .env.example certs/x.cert
 VS Code에서 파일 네 개를 만들거나 고쳐요.
 
 - `.gitignore`: 내용을 모두 지우고 위 핵심 개념의 `.gitignore`로 바꿔요.
-- `.env.example`: 위 핵심 개념의 `.env.example`을 넣고, 마지막 줄 끝에서 Enter를 한 번 친 뒤 저장해요. 15강에서 이 파일 맨 아래에 줄을 더해요.
+- `.env.example`: 위 핵심 개념의 `.env.example`을 넣고, 마지막 줄 끝에서 Enter를 한 번 친 뒤 저장해요. 16강에서 이 파일 맨 아래에 줄을 더해요.
 - `README.md`: 내용을 모두 지우고 앱 이름과 실행 방법을 적어요. 받은 사람이 칠 명령은 `npm install`, `cp .env.example .env.local`, `npm run dev` 세 줄이에요. 그 아래에 "`.env.local`의 값과 인증서 파일은 팀 공유 볼트에서 받아요"도 적어요.
 - `.github/pull_request_template.md`: PR을 열면 본문 칸에 미리 들어갈 글이에요. 아래를 그대로 넣어요.
 
@@ -208,11 +208,11 @@ git remote add origin https://github.com/내아이디/cafe-app.git
 git push origin main
 ```
 
-커밋하기 전에 `git status --short` 목록을 한 번 더 읽어요. `.env.local`, `certs/`, `node_modules/`가 없어야 해요. 레포를 11강의 gh로 만들려면 `git remote add` 대신 `gh repo create cafe-app --public --source=. --remote=origin`을 쳐요.
+커밋하기 전에 `git status --short` 목록을 한 번 더 읽어요. `.env.local`, `certs/`, `node_modules/`가 없어야 해요. 레포를 12강의 gh로 만들려면 `git remote add` 대신 `gh repo create cafe-app --public --source=. --remote=origin`을 쳐요.
 
 ### 4. GitHub 설정 (kim)
 
-팀이면 먼저 Settings › Collaborators › Add people로 팀원을 초대해요(6강). 나머지는 Settings › Branches와 General › Pull Requests에서 표대로 맞춰요. 화면 순서는 위 핵심 개념에 있어요.
+팀이면 먼저 Settings › Collaborators › Add people로 팀원을 초대해요(7강). 나머지는 Settings › Branches와 General › Pull Requests에서 표대로 맞춰요. 화면 순서는 위 핵심 개념에 있어요.
 
 | 설정 | 팀으로 할 때 | 혼자 연습할 때 |
 | --- | --- | --- |
@@ -222,7 +222,7 @@ git push origin main
 | 합치기 버튼 | Allow squash merging 하나만 | 같아요 |
 | Automatically delete head branches | 켜요 | 같아요 |
 
-14강과 15강도 이 레포를 쓰니 합치기 버튼은 Squash 하나로 맞춰 둬요.
+15강과 16강도 이 레포를 쓰니 합치기 버튼은 Squash 하나로 맞춰 둬요.
 
 ### 5. 팀원 컴퓨터에서 확인하기 (lee)
 
@@ -262,7 +262,7 @@ git commit -m "feat: 첫 화면에 영업시간 적기"
 git push origin main
 ```
 
-`remote: error: GH006: Protected branch update failed for refs/heads/main.`이 나오면 규칙이 잘 걸린 거예요. 그대로 올라갔다면 4번의 Do not allow bypassing the above settings를 다시 봐요. 막힌 커밋은 6강 케이스 8처럼 이름표로 옮겨요. `git reset --hard`는 커밋하지 않은 변경을 지우니, `git status`가 `working tree clean`일 때만 쳐요.
+`remote: error: GH006: Protected branch update failed for refs/heads/main.`이 나오면 규칙이 잘 걸린 거예요. 그대로 올라갔다면 4번의 Do not allow bypassing the above settings를 다시 봐요. 막힌 커밋은 7강 케이스 8처럼 이름표로 옮겨요. `git reset --hard`는 커밋하지 않은 변경을 지우니, `git status`가 `working tree clean`일 때만 쳐요.
 
 ```bash
 git status
@@ -283,7 +283,7 @@ git pull origin main
 
 다음 작업부터는 처음부터 이름표를 만들고 시작해요.
 
-> **주의** 이미 `.env.local`을 커밋해서 올렸다면 `.gitignore`에 적어도 계속 따라와요. `git rm --cached .env.local`로 기록에서 빼고 커밋해요(4강). 이전 커밋에는 값이 남아 있으니 비밀번호부터 새로 바꿔요. 새 값을 나누는 법은 [터미널과 Git 16강 · API 키와 환경 변수 관리](../125-secrets-sharing)에서 봐요.
+> **주의** 이미 `.env.local`을 커밋해서 올렸다면 `.gitignore`에 적어도 계속 따라와요. `git rm --cached .env.local`로 기록에서 빼고 커밋해요(5강). 이전 커밋에는 값이 남아 있으니 비밀번호부터 새로 바꿔요. 새 값을 나누는 법은 [터미널과 Git 17강 · API 키와 환경 변수 관리](../125-secrets-sharing)에서 봐요.
 
 ## 명령어 요약
 
@@ -301,10 +301,10 @@ git pull origin main
 
 | 메시지 | 원인과 해결 |
 | --- | --- |
-| `remote: error: GH006: Protected branch update failed for refs/heads/main.` | main은 PR로만 바뀌어요. 6강 케이스 8처럼 `git branch 이름표`, `git reset --hard HEAD~1`, `git checkout 이름표`, `git push origin 이름표` 뒤 PR을 열어요 |
-| `! [rejected] main -> main (fetch first)` (첫 push) | GitHub에서 레포를 만들 때 README를 같이 만들었어요. 그 레포에 README밖에 없으면 레포를 지우고(11강) 빈 레포로 다시 만드는 편이 쉬워요. 그대로 쓰려면 `git pull origin main`을 치고 아래 두 줄을 이어서 봐요 |
-| `fatal: Need to specify how to reconcile divergent branches.` | pull 설정이 없어요. 6강처럼 `git config --global pull.rebase false`를 한 번 치고 다시 pull해요 |
-| `fatal: refusing to merge unrelated histories` | GitHub의 README와 내 첫 커밋이 따로 시작한 기록이에요. 이때만 `git pull origin main --allow-unrelated-histories`를 쳐요. README.md가 양쪽에 있어서 `CONFLICT (add/add)`가 나요. 6강처럼 README.md를 열어 내 내용만 남기고 `git add README.md`, `git commit -m "chore: GitHub의 README와 합치기"`, `git push origin main`을 쳐요 |
+| `remote: error: GH006: Protected branch update failed for refs/heads/main.` | main은 PR로만 바뀌어요. 7강 케이스 8처럼 `git branch 이름표`, `git reset --hard HEAD~1`, `git checkout 이름표`, `git push origin 이름표` 뒤 PR을 열어요 |
+| `! [rejected] main -> main (fetch first)` (첫 push) | GitHub에서 레포를 만들 때 README를 같이 만들었어요. 그 레포에 README밖에 없으면 레포를 지우고(12강) 빈 레포로 다시 만드는 편이 쉬워요. 그대로 쓰려면 `git pull origin main`을 치고 아래 두 줄을 이어서 봐요 |
+| `fatal: Need to specify how to reconcile divergent branches.` | pull 설정이 없어요. 7강처럼 `git config --global pull.rebase false`를 한 번 치고 다시 pull해요 |
+| `fatal: refusing to merge unrelated histories` | GitHub의 README와 내 첫 커밋이 따로 시작한 기록이에요. 이때만 `git pull origin main --allow-unrelated-histories`를 쳐요. README.md가 양쪽에 있어서 `CONFLICT (add/add)`가 나요. 7강처럼 README.md를 열어 내 내용만 남기고 `git add README.md`, `git commit -m "chore: GitHub의 README와 합치기"`, `git push origin main`을 쳐요 |
 | `git status`에 `.env.example`이 안 나와요 | `.env*`가 숨겼어요. `.gitignore`의 `.env*` 아래에 `!.env.example` |
 | `.gitignore`에 적었는데 ` M .env.local`이 계속 나와요 | 이미 커밋한 파일이에요. `git rm --cached .env.local` 뒤 커밋하고, 비밀번호를 바꿔요 |
 | PR을 열었는데 본문 칸이 비어 있어요 | 템플릿이 아직 main에 없어요. 템플릿부터 main에 합쳐요 |
@@ -341,7 +341,7 @@ node ../tools/build_player.js slides team-repo-setup-slides.html
 node ../tools/export.js slides team-repo-setup-slides.pdf
 ```
 
-git 출력은 git 2.43.0, Python 3.13.18에서 실제로 실행했어요. `demo.sh`는 임시 폴더에 kim, lee, park의 홈을 따로 만들고, `url.<로컬 주소>.insteadOf`로 `https://github.com/kim/cafe-app.git`을 `mock_github.py`로 보내요. 8강과 같은 방법이에요. `/etc/hosts`나 443 포트는 건드리지 않아요. 날짜를 고정해서 해시가 매번 같게 나와요. 연습 폴더의 `node_modules`, `.next`, 인증서는 작은 가짜 파일이고 npm은 돌리지 않았어요. `npm run dev` 화면은 Next.js 11강에서 Next.js 16.5.1로 실행한 출력을 옮겼어요. 터미널 창에서 보이는 모양대로 `ls`는 가로로 옮겼어요.
+git 출력은 git 2.43.0, Python 3.13.18에서 실제로 실행했어요. `demo.sh`는 임시 폴더에 kim, lee, park의 홈을 따로 만들고, `url.<로컬 주소>.insteadOf`로 `https://github.com/kim/cafe-app.git`을 `mock_github.py`로 보내요. 9강과 같은 방법이에요. `/etc/hosts`나 443 포트는 건드리지 않아요. 날짜를 고정해서 해시가 매번 같게 나와요. 연습 폴더의 `node_modules`, `.next`, 인증서는 작은 가짜 파일이고 npm은 돌리지 않았어요. `npm run dev` 화면은 Next.js 11강에서 Next.js 16.5.1로 실행한 출력을 옮겼어요. 터미널 창에서 보이는 모양대로 `ls`는 가로로 옮겼어요.
 
 GitHub가 보호된 main에 보내는 두 줄(`remote: error: GH006 ...`, `At least 1 approving review ...`)과 거절 이유(`protected branch hook declined`)만 `mock_github.py`가 만들어요. GH006 문구는 GitHub Docs, 나머지는 실제 push 기록(github.com/intuit/auto/issues/1491)에서 옮겼어요. 실제 GitHub는 이름표를 처음 올릴 때 `remote: Create a pull request for ...` 안내 줄을 더 보내는데 이 서버는 보내지 않아요. 관리자가 main에 바로 push하는 장면은 실행하지 않고 문서 문장으로만 보여 줘요.
 

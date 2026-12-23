@@ -1,4 +1,4 @@
-# 터미널과 Git 14강 · 이슈로 업무 나누기
+# 터미널과 Git 15강 · 이슈로 업무 나누기
 
 > 팀 프로젝트에서 할 일을 GitHub 이슈로 나누고, 담당자를 정하고, PR을 합치면 이슈가 저절로 닫히게 하는 방법을 봐요.
 
@@ -10,7 +10,7 @@
 
 <!-- /curriculum:top -->
 
-6강에서 팀 레포를 만들고 11강에서 `gh issue create`를 한 번 쳐 봤다면 볼 수 있어요. 예제는 kim, lee, park 셋이 만드는 우리 카페 주문 앱(`kim/cafe-app`)이에요. PR 리뷰는 [터미널과 Git 13강 · 코드 리뷰와 PR 병합](../122-pr-review)에서 다뤄요.
+7강에서 팀 레포를 만들고 12강에서 `gh issue create`를 한 번 쳐 봤다면 볼 수 있어요. 예제는 kim, lee, park 셋이 만드는 우리 카페 주문 앱(`kim/cafe-app`)이에요. PR 리뷰는 [터미널과 Git 14강 · 코드 리뷰와 PR 병합](../122-pr-review)에서 다뤄요.
 
 ## 이런 분께 맞아요
 
@@ -20,9 +20,9 @@
 
 ## 시작하기 전에
 
-실습은 [터미널과 Git 12강 · 팀 저장소 처음 설정하기](../121-team-repo-setup)에서 GitHub에 올린 `~/practice/cafe-app`에서 해요. 폴더가 없으면 12강 실습 0번부터 4번까지 먼저 해요. 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 cafe-app 폴더에 덮어써요. gh는 11강에서 로그인했어야 하니 `gh auth status`로 확인해요.
+실습은 [터미널과 Git 13강 · 팀 저장소 처음 설정하기](../121-team-repo-setup)에서 GitHub에 올린 `~/practice/cafe-app`에서 해요. 폴더가 없으면 13강 실습 0번부터 4번까지 먼저 해요. 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 cafe-app 폴더에 덮어써요. gh는 12강에서 로그인했어야 하니 `gh auth status`로 확인해요.
 
-Next.js를 아직 배우지 않았다면 6강의 `team-intro`에서 해도 돼요. 이때는 `cd ~/practice/team-intro`로 들어가고, `app/menu/page.tsx` 대신 `menu.md`에 메뉴 이름과 가격을 적어요. `npm run dev`는 건너뛰어요.
+Next.js를 아직 배우지 않았다면 7강의 `team-intro`에서 해도 돼요. 이때는 `cd ~/practice/team-intro`로 들어가고, `app/menu/page.tsx` 대신 `menu.md`에 메뉴 이름과 가격을 적어요. `npm run dev`는 건너뛰어요.
 
 ## 구성
 
@@ -144,7 +144,7 @@ gh pr create --title "feat: 메뉴 목록 화면" --body "Closes #이슈번호"
 gh pr view PR번호
 ```
 
-팀이면 13강처럼 리뷰와 승인을 받은 뒤에 합쳐요. 혼자라면 바로 합쳐요. 12강에서 합치기 버튼을 Squash 하나만 켰으니 `--squash`를 붙여요.
+팀이면 14강처럼 리뷰와 승인을 받은 뒤에 합쳐요. 혼자라면 바로 합쳐요. 13강에서 합치기 버튼을 Squash 하나만 켰으니 `--squash`를 붙여요.
 
 ```bash
 gh pr merge PR번호 --squash

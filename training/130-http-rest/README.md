@@ -24,7 +24,7 @@
 
 ## 시작하기 전에
 
-- 터미널과 Git 9강의 uv, Docker와 데이터베이스 3강의 curl과 nginx, 자바스크립트 7강의 JSON, React 13강의 `~/cafe-server`와 `http.server`, React 14강의 `res.ok`, Next.js 6강의 서버에서 받는 `fetch`를 배운 것으로 써요.
+- 터미널과 Git 10강의 uv, Docker와 데이터베이스 3강의 curl과 nginx, 자바스크립트 7강의 JSON, React 13강의 `~/cafe-server`와 `http.server`, React 14강의 `res.ok`, Next.js 6강의 서버에서 받는 `fetch`를 배운 것으로 써요.
 - 새로 설치할 것은 없어요. 연습 서버는 파이썬 기본 기능만 써요.
 - 터미널은 두 개를 써요. 하나는 서버를 켜 두고, 다른 하나에서 손님 역할로 curl을 쳐요.
 - Windows는 Git Bash에서 쳐요. PowerShell의 `curl`은 다른 명령(`Invoke-WebRequest`)이라 옵션이 달라요. PowerShell에서 꼭 써야 하면 `curl.exe`로 적어요.

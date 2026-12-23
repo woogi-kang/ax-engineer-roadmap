@@ -38,7 +38,7 @@ def vrule(x, top, h, attrs=""):
 
 # ---------- cover ----------
 cov = [f'<section id="cover" data-transition="fade" style="background:#1D2330;color:#F6F5F1;font-family:{SANS};padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
- '<p style="font-size:28px;font-weight:700;color:#8FB3FF;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 보충 학습 자료</p>',
+ '<p style="font-size:28px;font-weight:700;color:#8FB3FF;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 터미널과 Git 4강</p>',
  f'<h1{SLAM(1)} style="font-size:104px;font-weight:900;line-height:1.1;color:#F6F5F1">충돌 풀고<br>Pull Request로<br>합치기</h1>',
  '<p style="font-size:40px;line-height:1.4;color:#BFC6D4">같은 줄을 고쳤을 때 고르는 법,<br>팀과 합치는 순서</p>']
 # decorative graph on the right
@@ -190,7 +190,7 @@ def errpage(i, eyebrow, title, panels, aside):
 errpage("err-unmerged", "막힐 때 · 브랜치 지우기", "브랜치가 안 지워져요",
         [("Lock", "아직 합치지 않은 커밋이 있음", "$ git branch -d feature/login<br>error: the branch 'feature/login' is not fully merged<br>hint: If you are sure you want to delete it, run 'git branch -D feature/login'",
           "지우면 그 커밋을 잃을 수 있어서 Git이 멈췄어요", ["git checkout main", "git merge feature/login", "git branch -d feature/login"])],
-        "-d는 합치지 않은 커밋이 있으면 지우지 않고 멈춰요. 이 안내를 끄는 법을 알려 주는 hint 줄은 뺐어요. git 버전이 낮으면 hint: 없이 나와요. 먼저 main에 합친 뒤 지워요. 합치지 않고 버리는 방법은 8강에서 다뤄요. GitHub에서 PR을 merge했는데도 이 에러가 나면, 먼저 git checkout main 후 git pull origin main으로 내 main을 최신으로 맞추고 다시 지워 봐요.")
+        "-d는 합치지 않은 커밋이 있으면 지우지 않고 멈춰요. 이 안내를 끄는 법을 알려 주는 hint 줄은 뺐어요. git 버전이 낮으면 hint: 없이 나와요. 먼저 main에 합친 뒤 지워요. 합치지 않고 버리는 방법은 9강에서 다뤄요. GitHub에서 PR을 merge했는데도 이 에러가 나면, 먼저 git checkout main 후 git pull origin main으로 내 main을 최신으로 맞추고 다시 지워 봐요.")
 
 # ---------- cheatsheet ----------
 ch = [f'<section id="cheatsheet" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:{SANS};padding:112px 128px;display:flex;flex-direction:column;gap:40px">',
@@ -402,8 +402,8 @@ scen("sc-pull", EBP, "팀원이 먼저 같은 줄을 push했어요",
      [("$", "git push origin main"), ("r", " ! [rejected]        main -&gt; main (fetch first)"),
       ("$", "git pull origin main"), ("r", "fatal: Need to specify how to reconcile divergent branches.")],
      "갈라진 상태에서 pull하면 어떻게 합칠지 정해 달라며 멈춰요.",
-     "push가 거절돼서 pull했더니 fatal로 멈췄어요. 내 main과 GitHub main에 서로 모르는 커밋이 하나씩 있어서예요. 출력 중 error, hint 줄과 From 줄은 뺐어요. git 2.33.1부터 이렇게 멈춰요. 시나리오 5와 6(28–32쪽)은 보기만 하는 장이에요. 팀원이 GitHub에 먼저 올려야 나는 충돌이라 터미널과 Git 6강에서 팀 레포로 해 봐요. 다음 장의 설정만 지금 한 번 쳐 둬요.", err=3, jolt=1,
-     more="시나리오 5와 6은 보기만 해요. 터미널과 Git 6강에서 팀원과 직접 해 봐요.")
+     "push가 거절돼서 pull했더니 fatal로 멈췄어요. 내 main과 GitHub main에 서로 모르는 커밋이 하나씩 있어서예요. 출력 중 error, hint 줄과 From 줄은 뺐어요. git 2.33.1부터 이렇게 멈춰요. 시나리오 5와 6(28–32쪽)은 보기만 하는 장이에요. 팀원이 GitHub에 먼저 올려야 나는 충돌이라 터미널과 Git 7강에서 팀 레포로 해 봐요. 다음 장의 설정만 지금 한 번 쳐 둬요.", err=3, jolt=1,
+     more="시나리오 5와 6은 보기만 해요. 터미널과 Git 7강에서 팀원과 직접 해 봐요.")
 page("pull-config", EBP, "처음 한 번만 설정해요", [
     f'<div style="position:absolute;left:96px;top:250px;width:1728px;height:180px;background:#1D2330;border-radius:24px;display:flex;flex-direction:row;align-items:center;padding:0 48px">'
     f'<p style="font-family:{MONO};font-size:48px;font-weight:700;color:#F2C46D">git config --global pull.rebase false</p></div>',
@@ -415,7 +415,7 @@ page("pull-config", EBP, "처음 한 번만 설정해요", [
     + '</div>',
     underline(2, 144 + round(20 * 28.8), 144 + round(37 * 28.8), 380, OR),
     takeaway("pull.rebase false는 pull할 때 merge로 합치라는 뜻이에요. 설정한 뒤 다시 pull해요.", 916, order=3)],
-    "출력은 없어요. --global이라 내 컴퓨터의 모든 저장소에 한 번에 적용돼요. rebase는 8강에서 다른 합치는 방법과 비교해 봐요. 2강의 처음 설정(user.name, user.email)과 같이 해 두면 좋아요.")
+    "출력은 없어요. --global이라 내 컴퓨터의 모든 저장소에 한 번에 적용돼요. rebase는 9강에서 다른 합치는 방법과 비교해 봐요. 2강의 처음 설정(user.name, user.email)과 같이 해 두면 좋아요.")
 page("rs-pull", EBP, "다시 pull하면 익숙한 충돌이에요", [
     term(96, 250, 860, [("$", "git pull origin main"), ("r", "CONFLICT (content): Merge conflict in login.md")], size=26),
     markers(96, 400, 860, 320, "login.md (충돌 표시)", [("&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD", "m"), ("# 로그인하기", "b"), ("=======", "m"), ("# Login", "g"),
@@ -444,9 +444,9 @@ pr = ['<div style="position:absolute;left:96px;top:250px;width:1728px;height:600
       underline(2, 252, 1044, 576, RED),
       zoom_off(3),
       takeaway("내가 PR을 올린 사이 main이 같은 줄을 바꿨어요. Merge 버튼이 막혀요.", 900, order=3),
-      hint("이 시나리오도 보기만 해요. 터미널과 Git 6강에서 팀원과 직접 해 봐요.", 966)]
+      hint("이 시나리오도 보기만 해요. 터미널과 Git 7강에서 팀원과 직접 해 봐요.", 966)]
 page("sc-pr", EBR, "PR 화면에 충돌이 떠요", pr,
-     "feature/login-title을 push하고 PR을 만들었는데, 그 사이 팀원이 main의 같은 줄을 # 로그인 페이지로 바꿔 합쳤어요. GitHub 화면 문구와 모양은 업데이트에 따라 조금 다를 수 있어요. GitHub에서 Resolve conflicts 버튼으로 웹에서 풀 수도 있지만, 수업에서는 내 컴퓨터에서 푸는 법을 써요. feature/login-title은 1부에서 지웠고 PR도 없어서 32쪽 명령은 hello-git에서 되지 않아요. 순서만 보고, 터미널과 Git 6강에서 팀 레포로 해 봐요.")
+     "feature/login-title을 push하고 PR을 만들었는데, 그 사이 팀원이 main의 같은 줄을 # 로그인 페이지로 바꿔 합쳤어요. GitHub 화면 문구와 모양은 업데이트에 따라 조금 다를 수 있어요. GitHub에서 Resolve conflicts 버튼으로 웹에서 풀 수도 있지만, 수업에서는 내 컴퓨터에서 푸는 법을 써요. feature/login-title은 1부에서 지웠고 PR도 없어서 32쪽 명령은 hello-git에서 되지 않아요. 순서만 보고, 터미널과 Git 7강에서 팀 레포로 해 봐요.")
 page("rs-pr", EBR, "내 브랜치에서 main을 받아 풀고, 다시 push", [
     term(96, 250, 1728, [("$", "git checkout feature/login-title"), ("$", "git pull origin main"), ("r", "CONFLICT (content): Merge conflict in login.md"),
                          ("$", 'printf "# 로그인하기\\n아이디\\n비밀번호\\n" &gt; login.md'), ("$", "git add login.md"), ("$", 'git commit -m "fix: main과 로그인 제목 충돌 해결"'),

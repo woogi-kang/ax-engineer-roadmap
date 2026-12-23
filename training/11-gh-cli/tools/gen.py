@@ -331,7 +331,7 @@ MADE = "출력은 tools/demo.sh로 실제 gh를 실행한 결과예요."
 
 # ---------- cover ----------
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px">',
-       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#F2B27A", "풀스택 AI/AX 엔지니어 · 터미널과 Git 11강"),
+       p("position:absolute;left:128px;top:300px;font-size:28px;font-weight:700;color:#F2B27A", "풀스택 AI/AX 엔지니어 · 터미널과 Git 12강"),
        f'<h1{SLAM(1)} style="position:absolute;left:128px;top:360px;font-size:100px;font-weight:900;line-height:1.15;color:#F6F5F1">GitHub CLI<br>사용하기</h1>',
        p("position:absolute;left:128px;top:630px;font-size:40px;line-height:1.4;color:#BFC6D4", "gh로 로그인하고<br>레포 만들고 지우기")]
 t = Term([("$", P_HOME, "gh auth login"), ("g", "✓ Logged in as kim"), ("o", ""), ("$", P_PRAC, "gh repo clone kim/team-intro"), ("o", CLONE[0])],
@@ -367,7 +367,7 @@ mini = Term([("$", P_TI, "gh pr create")], 1180, 214, size=26, w=644, tid="t-gh"
 o.append(mini.html())
 o.append(caption("오늘은 이 버튼도 터미널에서 눌러요.", 214 + mini.h + 20, 2, left=1180, width=644, size=28, color=OR))
 o.append(cursor_off(2))
-W("why", o, "3강에서 브랜치를 push한 뒤에는 브라우저로 넘어갔어요. GitHub 레포 화면에 뜬 Compare & pull request 버튼을 눌러서 PR을 열었어요. 레포를 만들 때도, 이슈를 만들 때도 터미널을 두고 브라우저로 갔어요. gh를 쓰면 같은 버튼을 터미널에서 명령으로 눌러요. 브라우저 화면은 버튼 위치만 보이게 단순하게 그렸어요.")
+W("why", o, "4강에서 브랜치를 push한 뒤에는 브라우저로 넘어갔어요. GitHub 레포 화면에 뜬 Compare & pull request 버튼을 눌러서 PR을 열었어요. 레포를 만들 때도, 이슈를 만들 때도 터미널을 두고 브라우저로 갔어요. gh를 쓰면 같은 버튼을 터미널에서 명령으로 눌러요. 브라우저 화면은 버튼 위치만 보이게 단순하게 그렸어요.")
 
 # ---------- big picture ----------
 o = frame("big", "들어가기", "git은 커밋을 주고받고, gh는 웹 버튼을 맡아요", INK)
@@ -435,10 +435,10 @@ t = Term([("c", "# Mac"), ("$", P_HOME, "brew install gh"), ("c", ""), ("c", "# 
           ("$", P_HOME, "gh --version"), ("o", VERSION[0]), ("o", VERSION[1])], 96, 214, size=36, w=1728, lh=1.62)
 t.band(7, 8, order=2)
 o.append(t.html())
-o += tag(t, 1, "9강에서 uv를 설치한 Homebrew", BL, 1)
+o += tag(t, 1, "10강에서 uv를 설치한 Homebrew", BL, 1)
 o += tag(t, 4, "끝나면 Git Bash를 다시 열어요", BL, 1)
 o += tag(t, 7, "숫자는 설치한 날마다 달라요", GRAY, 2)
-W("install", o, "Mac은 9강에서 uv를 설치할 때 쓴 Homebrew로 brew install gh를 쳐요. Windows는 winget으로 설치해요. 대소문자까지 GitHub.cli 그대로 적어요. 설치 직후 Git Bash가 gh를 못 찾으면 창을 닫고 다시 열어요. 마지막으로 gh --version을 쳐서 버전이 나오면 설치가 끝난 거예요. 설치 화면은 이 자료를 만든 환경에서 실행할 수 없어서 옮기지 않았어요. gh --version 출력은 실제로 실행한 결과예요. 버전 숫자는 설치한 날에 따라 달라요.")
+W("install", o, "Mac은 10강에서 uv를 설치할 때 쓴 Homebrew로 brew install gh를 쳐요. Windows는 winget으로 설치해요. 대소문자까지 GitHub.cli 그대로 적어요. 설치 직후 Git Bash가 gh를 못 찾으면 창을 닫고 다시 열어요. 마지막으로 gh --version을 쳐서 버전이 나오면 설치가 끝난 거예요. 설치 화면은 이 자료를 만든 환경에서 실행할 수 없어서 옮기지 않았어요. gh --version 출력은 실제로 실행한 결과예요. 버전 숫자는 설치한 날에 따라 달라요.")
 
 o = frame("status0", EB1, "gh auth status로 로그인했는지 물어봐요", BL)
 t = Term([("$", P_HOME, "gh auth status"), ("o", NOT_LOGGED)], 96, 214, size=32, w=1728)
@@ -559,7 +559,7 @@ for k in range(2):
     x1, x2 = xs[k] + 520 + 10, xs[k + 1] - 12
     o.append(svg(arrow_path(f"M{x1},{fy + 55} L{x2},{fy + 55}", "#9AA3B5", 4) + head_at(x2 + 2, fy + 55, 0, "#9AA3B5", 14), 3 + k))
 o.append(caption("2강의 첫 push에서 뜨던 로그인 창이 이제 안 떠요.", 920, 4, size=30, color=SUB))
-W("gitcred", o, "Authenticate Git 질문에서 Yes를 고르면 gh가 git 설정 파일(~/.gitconfig)에 두 줄을 넣어요. credential은 로그인 정보라는 뜻이에요. github.com에 push 할 때 로그인 정보는 gh auth git-credential에게 물어보라는 설정이에요. 그래서 git push origin main을 치면 git이 gh에게 출입증을 받아서 바로 올려요. 위쪽 [pull] rebase = false는 6강에서 넣은 pull 설정이에요. helper = 처럼 빈 줄도 gh가 일부러 넣은 거라 지우지 않아요. 파일 내용은 tools/demo.sh에서 실제로 실행한 결과고, 위아래는 …로 줄였어요. Windows는 /usr/local/bin 자리의 설치 경로가 달라요.")
+W("gitcred", o, "Authenticate Git 질문에서 Yes를 고르면 gh가 git 설정 파일(~/.gitconfig)에 두 줄을 넣어요. credential은 로그인 정보라는 뜻이에요. github.com에 push 할 때 로그인 정보는 gh auth git-credential에게 물어보라는 설정이에요. 그래서 git push origin main을 치면 git이 gh에게 출입증을 받아서 바로 올려요. 위쪽 [pull] rebase = false는 7강에서 넣은 pull 설정이에요. helper = 처럼 빈 줄도 gh가 일부러 넣은 거라 지우지 않아요. 파일 내용은 tools/demo.sh에서 실제로 실행한 결과고, 위아래는 …로 줄였어요. Windows는 /usr/local/bin 자리의 설치 경로가 달라요.")
 
 # ---------- part 2: connect existing repos ----------
 EB2 = "2. 이미 있는 레포 연결하기"
@@ -579,7 +579,7 @@ o.append(p(f"position:absolute;left:96px;top:394px;font-family:{MONO};font-size:
 t = Term([("$", P_PRAC, "gh repo clone kim/team-intro")] + [("o", l) for l in CLONE], 96, 520, size=26, w=1728, attrs=bi("rise", 3))
 o.append(t.html())
 o += tag(t, 1, "git clone과 같은 출력", GR, 3)
-W("clone", o, "6강에서 팀 레포 team-intro를 git clone으로 받았어요. gh는 같은 일을 gh repo clone 주인/이름으로 해요. 주소 앞의 https://github.com/와 뒤의 .git을 안 적어도 돼요. 아래 출력의 첫 줄 Cloning into는 git clone과 똑같아요. gh가 속에서 git clone을 부르기 때문이에요. 실습할 땐 kim 자리에 팀장 아이디를 적어요. " + MADE, ("connect", "이미 있는 레포 연결하기"))
+W("clone", o, "7강에서 팀 레포 team-intro를 git clone으로 받았어요. gh는 같은 일을 gh repo clone 주인/이름으로 해요. 주소 앞의 https://github.com/와 뒤의 .git을 안 적어도 돼요. 아래 출력의 첫 줄 Cloning into는 git clone과 똑같아요. gh가 속에서 git clone을 부르기 때문이에요. 실습할 땐 kim 자리에 팀장 아이디를 적어요. " + MADE, ("connect", "이미 있는 레포 연결하기"))
 
 o = frame("clone-check", EB2, "gh로 받은 폴더도 git으로 받은 폴더와 똑같아요", GR)
 t = Term([("$", P_PRAC, "cd team-intro"), ("$", P_TI, "git remote -v")] + [("o", l) for l in REMOTE_TI] + [("o", ""), ("$", P_TI, "git log --oneline")] + [("o", l) for l in LOG_TI],
@@ -588,10 +588,10 @@ t.band(2, 3, order=1)
 t.band(6, 7, order=2)
 o.append(t.html())
 o += tag(t, 2, "origin도 그대로", GR, 1)
-o += tag(t, 6, "6강의 커밋 그대로", GR, 2)
+o += tag(t, 6, "7강의 커밋 그대로", GR, 2)
 o.append(caption(f"push, pull도 지금처럼 {cmd('git push origin main')}, {cmd('git pull origin main')}으로 해요.", t.y + t.h + 48, 3, size=30))
 o.append(caption("반대로 git clone으로 받은 폴더에서도 gh를 바로 쓸 수 있어요.", t.y + t.h + 110, 3, size=30, color=SUB))
-W("clone-check", o, "받은 폴더에 들어가서 git remote -v를 쳐요. origin이 https://github.com/kim/team-intro.git으로 등록돼 있어요. git clone으로 받았을 때와 같아요. git log --oneline에도 6강에서 만든 커밋이 그대로 있어요. 그래서 push, pull 명령도 그대로예요. 반대로 6강에서 git clone으로 받은 폴더에서도 gh 명령을 바로 쓸 수 있어요. 다음 장에서 보는 gh repo view는 origin 주소를 읽고 어느 레포인지 알아내요.")
+W("clone-check", o, "받은 폴더에 들어가서 git remote -v를 쳐요. origin이 https://github.com/kim/team-intro.git으로 등록돼 있어요. git clone으로 받았을 때와 같아요. git log --oneline에도 7강에서 만든 커밋이 그대로 있어요. 그래서 push, pull 명령도 그대로예요. 반대로 7강에서 git clone으로 받은 폴더에서도 gh 명령을 바로 쓸 수 있어요. 다음 장에서 보는 gh repo view는 origin 주소를 읽고 어느 레포인지 알아내요.")
 
 o = frame("view", EB2, "레포 폴더 안에서는 gh repo view, gh browse만 쳐도 돼요", GR)
 t = Term([("$", P_TI, "gh repo view")] + [("o", l) for l in VIEW], 96, 214, size=26, w=1100, lh=1.6)
@@ -611,7 +611,7 @@ o.append(t.html())
 nx = t.tx - 12
 o.append(pen_box(1, round(nx), round(t.top(5) - 4), round(t.sw("kim/team-intro") + 24), round(2 * t.lp + 8), GR))
 o.append(caption("clone, delete에 적을 주인/이름은 이 칸에서 복사해요.", t.y + t.h + 40, 1, color=GR, size=30))
-W("repo-list", o, "gh repo list는 내 계정의 레포 목록을 보여 줘요. 특정 레포 안에서 쓰는 명령이 아니라서 어느 폴더에서 쳐도 결과가 같아요. kim/hello-git은 2강에서 만든 레포, kim/team-intro는 6강의 팀 레포예요. INFO 칸의 public은 누구나 볼 수 있는 레포라는 뜻이에요. clone이나 delete에 적을 주인/이름이 헷갈리면 NAME 칸에서 확인해요.")
+W("repo-list", o, "gh repo list는 내 계정의 레포 목록을 보여 줘요. 특정 레포 안에서 쓰는 명령이 아니라서 어느 폴더에서 쳐도 결과가 같아요. kim/hello-git은 2강에서 만든 레포, kim/team-intro는 7강의 팀 레포예요. INFO 칸의 public은 누구나 볼 수 있는 레포라는 뜻이에요. clone이나 delete에 적을 주인/이름이 헷갈리면 NAME 칸에서 확인해요.")
 
 # ---------- part 3: create ----------
 EB3 = "3. 새 레포 만들기"
@@ -792,7 +792,7 @@ t.band(11, 14, order=2)
 o.append(t.html())
 o += tag(t, 7, "먼저 push", BL, 1)
 o += tag(t, 14, "PR 주소", OR, 2)
-W("pr-create", o, "3강에서 브랜치를 만들어 push한 뒤 웹에서 Compare & pull request 버튼으로 PR을 열었어요. 위쪽은 3강과 같은 순서예요. 브랜치를 만들고, 고치고, 커밋하고, git push origin feature/kim-hobby로 올려요. 아래 gh pr create가 웹 버튼을 대신해요. --title은 PR 제목, --body는 내용이에요. 꼭 push를 먼저 해요. push 전에 gh pr create를 치면 gh가 브랜치를 어디에 push할지 되물어요. push 출력의 가운데는 …로 줄였어요.")
+W("pr-create", o, "4강에서 브랜치를 만들어 push한 뒤 웹에서 Compare & pull request 버튼으로 PR을 열었어요. 위쪽은 4강과 같은 순서예요. 브랜치를 만들고, 고치고, 커밋하고, git push origin feature/kim-hobby로 올려요. 아래 gh pr create가 웹 버튼을 대신해요. --title은 PR 제목, --body는 내용이에요. 꼭 push를 먼저 해요. push 전에 gh pr create를 치면 gh가 브랜치를 어디에 push할지 되물어요. push 출력의 가운데는 …로 줄였어요.")
 
 o = frame("pr-view", EB5, "gh pr list, gh pr view로 PR을 터미널에서 봐요", OR)
 t = Term([("$", P_TI, "gh pr list")] + [("o", l) for l in PR_LIST[1:]] + [("o", ""), ("$", P_TI, "gh pr view 2")] + [("o", l) for l in PR_VIEW], 96, 214, size=26, w=1728, lh=1.45)
@@ -812,8 +812,8 @@ o += tag(t, 1, "합쳤어요", OR, 1)
 t2 = Term([("$", P_TI, "git log --oneline")] + [("o", l[:30] + ("…" if len(l) > 30 else "")) for l in LOG_AFTER], 1280, 214, size=18, w=544, tid="t-log", attrs=SLIDE(2, 300, 0))
 t2.band(1, order=2)
 o.append(t2.html())
-o.append(caption(f"{cmd('--merge')}는 8강에서 본 Merge 버튼 세 가지 중 Create a merge commit이에요.", 480, 3, left=1280, width=544, size=26))
-W("pr-merge", o, "리뷰가 끝난 PR은 gh pr merge로 합쳐요. --merge는 8강에서 본 PR Merge 버튼 세 가지 중 Create a merge commit과 같아요. --squash, --rebase 옵션도 있으니 팀이 정한 방식을 골라요. 합친 것은 GitHub의 main이라 내 컴퓨터는 아직 그대로예요. git checkout main, git pull origin main으로 받아 와요. pull 출력은 위쪽 받는 과정을 …로 줄였어요. 오른쪽 git log 맨 위에 Merge pull request #2 커밋이 생겼어요. 화면에 맞추려고 커밋 메시지 뒤를 줄였어요.")
+o.append(caption(f"{cmd('--merge')}는 9강에서 본 Merge 버튼 세 가지 중 Create a merge commit이에요.", 480, 3, left=1280, width=544, size=26))
+W("pr-merge", o, "리뷰가 끝난 PR은 gh pr merge로 합쳐요. --merge는 9강에서 본 PR Merge 버튼 세 가지 중 Create a merge commit과 같아요. --squash, --rebase 옵션도 있으니 팀이 정한 방식을 골라요. 합친 것은 GitHub의 main이라 내 컴퓨터는 아직 그대로예요. git checkout main, git pull origin main으로 받아 와요. pull 출력은 위쪽 받는 과정을 …로 줄였어요. 오른쪽 git log 맨 위에 Merge pull request #2 커밋이 생겼어요. 화면에 맞추려고 커밋 메시지 뒤를 줄였어요.")
 
 o = frame("help", EB5, "다른 명령은 gh --help에서 찾아요", OR)
 used = ("auth", "browse", "issue", "pr", "repo")
@@ -889,7 +889,7 @@ o.append(f'<div style="position:absolute;left:96px;top:{220 + 5 * 136}px;width:1
 o.append(p(f"position:absolute;left:96px;top:940px;font-size:26px;color:{SUB}", f"{page['why']}–{page['map']}쪽은 들어가기, {page['trouble']}–{page['cheatsheet']}쪽은 막힐 때와 한 장 요약이에요."))
 o = [x for x in o if 'id="eyebrow"' not in x]
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(o) + f"\n<aside>{e('다섯 파트로 나눴어요. 1파트에서 한 번 로그인해 두면 나머지는 모두 그 로그인을 써요. 2파트는 6강의 team-intro를, 3파트와 4파트는 새로 만드는 연습용 레포 my-notes를 써요. 5파트는 다시 team-intro로 돌아와요.')}</aside>\n</section>\n")
+    f.write("\n".join(o) + f"\n<aside>{e('다섯 파트로 나눴어요. 1파트에서 한 번 로그인해 두면 나머지는 모두 그 로그인을 써요. 2파트는 7강의 team-intro를, 3파트와 4파트는 새로 만드는 연습용 레포 my-notes를 써요. 5파트는 다시 team-intro로 돌아와요.')}</aside>\n</section>\n")
 
 deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-02T02:00:00Z"}, "lists": "css", "title": "GitHub CLI 사용하기", "order": ORDER,
         "sections": SECTIONS,

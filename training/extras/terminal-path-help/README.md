@@ -10,7 +10,7 @@
 
 <!-- /curriculum:top -->
 
-터미널과 Git 1강을 본 뒤라면 슬라이드는 언제 봐도 돼요. git 장면은 6강의 `team-intro`, uv 장면은 9강의 `hello-uv` 폴더로 보여 줘요. 실습은 git과 uv 명령을 직접 치니 9강까지 마친 뒤에 해요.
+터미널과 Git 1강을 본 뒤라면 슬라이드는 언제 봐도 돼요. git 장면은 7강의 `team-intro`, uv 장면은 10강의 `hello-uv` 폴더로 보여 줘요. 실습은 git과 uv 명령을 직접 치니 10강까지 마친 뒤에 해요.
 
 ## 이런 분께 맞아요
 
@@ -74,7 +74,7 @@
 
 ### 준비. 연습 폴더 만들기
 
-1번부터 3번까지 `~/practice` 안의 `hello-uv`와 `team-intro` 두 폴더에서 해요. 9강에서 만든 `hello-uv`는 홈 폴더에 있어서, `~/practice` 안에 하나를 새로 만들어요. 9강 폴더는 그대로 둬요.
+1번부터 3번까지 `~/practice` 안의 `hello-uv`와 `team-intro` 두 폴더에서 해요. 10강에서 만든 `hello-uv`는 홈 폴더에 있어서, `~/practice` 안에 하나를 새로 만들어요. 10강 폴더는 그대로 둬요.
 
 ```bash
 mkdir -p ~/practice
@@ -82,7 +82,7 @@ cd ~/practice
 uv init --no-package hello-uv
 ```
 
-6강의 팀 레포를 `~/practice` 안에 받아요. `kim` 자리에 팀장의 GitHub 아이디를 넣어요.
+7강의 팀 레포를 `~/practice` 안에 받아요. `kim` 자리에 팀장의 GitHub 아이디를 넣어요.
 
 ```bash
 git clone https://github.com/kim/team-intro.git

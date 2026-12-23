@@ -347,12 +347,12 @@ def chip(x, y, text, color, size=26, mono=True, order=None, cid=None, at=""):
 # =====================================================================
 BL_L2 = out("blame", "git blame -L 2,2 menu.json")[0]
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};padding:150px 128px;display:flex;flex-direction:column;justify-content:flex-start;gap:40px;overflow:hidden">',
-       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 터미널과 Git 18강</p>',
+       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 터미널과 Git 19강</p>',
        f'<h1{SLAM(1)} style="font-size:100px;font-weight:900;line-height:1.15;color:#F6F5F1">변경 이력 추적하기<br>(log, blame)</h1>',
        '<p style="font-size:40px;line-height:1.4;color:#BFC6D4">이 가격은 언제, 누가, 왜 바꿨을까?<br>log, blame, show로 PR까지 따라가요</p>']
 cov.append(term([("$", P, "git blame -L 2,2 menu.json"), ("o", BL_L2)], 128, 700, 1300, size=30, tid="cov-term", extra="background:#262D3A"))
 cov.append(shine(2, "cov-term"))
-W("cover", cov, "팀 레포에서 \"이 줄 누가 언제 왜 바꿨지?\"를 스스로 찾는 챕터예요. 2강(log), 4강(diff), 5강(그래프), 6강(팀 레포)을 마친 뒤에 봐요. "
+W("cover", cov, "팀 레포에서 \"이 줄 누가 언제 왜 바꿨지?\"를 스스로 찾는 챕터예요. 2강(log), 5강(diff), 6강(그래프), 7강(팀 레포)을 마친 뒤에 봐요. "
   "예제는 kim, lee, park 세 사람이 같이 고치는 우리 카페 레포 cafe-app이고, 메뉴 파일 menu.json의 아메리카노 가격을 따라가요. "
   "표지의 터미널은 오늘이 끝날 때쯤 읽을 수 있게 될 한 줄이에요. 2번 줄 4300원을 park이 12월 8일에 dbe17f0e 커밋으로 바꿨다는 뜻이에요. "
   "출력은 tools/demo.sh가 임시 폴더에 세 사람 이름으로 커밋을 실제로 만들고 git 2.43.0으로 실행한 결과예요.", ("intro", "들어가기"))
@@ -407,13 +407,13 @@ for i, (k, v, c, q, cmd, pg) in enumerate(NODES):
 o.append(hair(L, 610, 1728))
 o.append(lab(L, 640, "이미 배운 것", GRAY, 26))
 o.append(p(f"position:absolute;left:{L}px;top:690px;display:flex;gap:18px;align-items:center;font-size:26px;color:{SUB}",
-           code("git log --oneline", INK, 28) + "2강 · 레포 전체 기록&#160;&#160;" + code("git show 해시", INK, 28) + "4강 · 커밋 하나&#160;&#160;" + code("git diff", INK, 28) + "4강 · 바뀐 줄"))
+           code("git log --oneline", INK, 28) + "2강 · 레포 전체 기록&#160;&#160;" + code("git show 해시", INK, 28) + "5강 · 커밋 하나&#160;&#160;" + code("git diff", INK, 28) + "5강 · 바뀐 줄"))
 o.append(lab(L, 780, "오늘 더하는 것", GR, 26, order=4))
 o.append(p(f"position:absolute;left:{L}px;top:830px;display:flex;gap:18px;align-items:center", "".join(code(t, GR, 28) for t in ("-- 파일", "-p", "-S \"글자\"", "blame", "-L", "-w")), STAGGER(4, 120)))
 W("map", o, "질문을 파일, 줄, 커밋, PR 순서로 좁혀 가면 명령도 하나씩 바뀌어요. 오늘 자료는 이 네 칸을 왼쪽부터 차례로 걸어가요. "
-  "파일 단위로는 git log에 파일 이름을 붙이고, 줄 단위로는 git blame을 써요. 커밋을 찾으면 4강에서 배운 git show로 메시지 본문을 읽어 이유를 찾고, 마지막으로 그 커밋이 들어온 PR을 찾아 리뷰 대화까지 봐요. "
-  "아래 줄은 2강과 4강에서 이미 배운 명령과 오늘 새로 더하는 옵션이에요. 새로 배우는 것은 옵션 몇 개뿐이라는 점을 짚어 주세요. "
-  "5강의 Git Graph에서 커밋을 눌러 본 것도 같은 기록을 보는 다른 창이에요. 그림은 설명을 위해 그렸어요.")
+  "파일 단위로는 git log에 파일 이름을 붙이고, 줄 단위로는 git blame을 써요. 커밋을 찾으면 5강에서 배운 git show로 메시지 본문을 읽어 이유를 찾고, 마지막으로 그 커밋이 들어온 PR을 찾아 리뷰 대화까지 봐요. "
+  "아래 줄은 2강과 5강에서 이미 배운 명령과 오늘 새로 더하는 옵션이에요. 새로 배우는 것은 옵션 몇 개뿐이라는 점을 짚어 주세요. "
+  "6강의 Git Graph에서 커밋을 눌러 본 것도 같은 기록을 보는 다른 창이에요. 그림은 설명을 위해 그렸어요.")
 
 # =====================================================================
 # part 1: the file's history
@@ -463,7 +463,7 @@ r_body = next(i + 1 for i, s in enumerate(cut) if "12월 31일" in s)
 r_minus = next(i + 1 for i, s in enumerate(cut) if s.startswith("-    "))
 r_pager = len(pl) - 1
 LX = 1250
-steps = [(r_auth, 2, "누가 · 언제", BL), (r_body, 1, "왜 · 메시지 본문", OR), (r_minus, 2, "무엇을 · 4강에서 본 - +", GR)]
+steps = [(r_auth, 2, "누가 · 언제", BL), (r_body, 1, "왜 · 메시지 본문", OR), (r_minus, 2, "무엇을 · 5강에서 본 - +", GR)]
 for i, (r0, n, t, c) in enumerate(steps):
     o.append(lspot(i + 1, PX, PY, PW, PH, ty(PY, r0, PS_), lh(PS_) * n, bg=T_BG, bar=c))
     yc = ty(PY, r0, PS_) + lh(PS_) * n // 2
@@ -474,12 +474,12 @@ yq = ty(PY, r_pager, PS_)
 o.append(ring(4, PX + 20, yq, 50, lh(PS_), RED, 5))
 o.append(keys(4, LX, yq - 18, "q"))
 o.append(lab(LX + 90, yq - 8, "나가기 · Space는 다음 쪽", RED, 28, order=4, at=DELAY(200)))
-o.append(lab(LX, yq + 56, f"맨 아래 : 은 아래가 더 있다는 뜻이에요.<br>터미널 환경 번외 {PAGER_PG}쪽, 4강과 같은 화면이에요.", SUB, 24, order=4, w=560, at=DELAY(300)))
+o.append(lab(LX, yq + 56, f"맨 아래 : 은 아래가 더 있다는 뜻이에요.<br>터미널 환경 번외 {PAGER_PG}쪽, 5강과 같은 화면이에요.", SUB, 24, order=4, w=560, at=DELAY(300)))
 o.append(why("커밋마다 git show를 따로 치지 않고, 바뀐 줄을 한 번에 훑어요.", order=4))
 W("file-patch", o, "-p(patch)를 붙이면 커밋마다 누가, 언제, 왜, 무엇을 바꿨는지 한 화면에 이어서 나와요. 커밋 목록을 보고 git show를 하나씩 치던 일을 한 번에 해요. "
-  "첫 클릭은 Author와 Date, 둘째 클릭은 메시지 본문, 셋째 클릭은 4강에서 배운 diff예요. 빼기 줄이 지운 4500, 더하기 줄이 넣은 4300이에요. "
+  "첫 클릭은 Author와 Date, 둘째 클릭은 메시지 본문, 셋째 클릭은 5강에서 배운 diff예요. 빼기 줄이 지운 4500, 더하기 줄이 넣은 4300이에요. "
   "출력이 길어서 수강생 화면에서는 pager가 열리고 맨 아래에 콜론(:)만 보여요. 멈춘 게 아니에요. Space로 다음 쪽, q로 나와요. "
-  "4강의 pager 장, 그리고 터미널 환경에 적응하기 번외 " + str(PAGER_PG) + "쪽(설명서 화면이 열리면 q로 나와요)과 같은 화면이에요. "
+  "5강의 pager 장, 그리고 터미널 환경에 적응하기 번외 " + str(PAGER_PG) + "쪽(설명서 화면이 열리면 q로 나와요)과 같은 화면이에요. "
   "출력은 tools/demo.sh에서 GIT_PAGER=cat으로 실제로 실행한 결과이고, 첫 커밋만 남기고 diff 머리 줄(diff --git, index, ---, +++)과 뒤쪽 커밋은 줄였어요. 맨 아래 콜론은 pager 화면을 그린 거예요.")
 
 # ---------- -S ----------
@@ -554,7 +554,7 @@ o.append(caption("log --oneline은 7자리, blame은 8자리예요. 앞부분이
 o.append(why("줄 하나에서 출발해요. 커밋 목록을 위에서부터 뒤지지 않아도 돼요.", order=4))
 o.append(progress(2))
 W("blame", o, "git blame 파일은 줄마다 그 줄을 마지막으로 바꾼 커밋, 사람, 시각을 붙여 보여 줘요. blame은 \"탓하다\"라는 뜻이지만 사람을 탓하려는 게 아니라 물어볼 사람을 찾는 명령이에요. "
-  "왼쪽부터 커밋 해시 앞 8자리, 이름, 날짜와 시각, 줄 번호, 지금 내용이에요. log --oneline은 7자리, 5강의 Git Graph는 8자리였죠. 앞부분이 같으면 같은 커밋이에요. "
+  "왼쪽부터 커밋 해시 앞 8자리, 이름, 날짜와 시각, 줄 번호, 지금 내용이에요. log --oneline은 7자리, 6강의 Git Graph는 8자리였죠. 앞부분이 같으면 같은 커밋이에요. "
   "넷째 클릭에 americano 줄을 비춰요. 4300은 park이 12월 8일에 dbe17f0e로 바꿨어요. "
   "그런데 3번, 4번 줄도 park이에요. 라떼 가격은 kim이 처음 적었는데 왜 park일까요? 다음다음 장의 질문으로 남겨 두세요. "
   "blame도 화면보다 길면 pager가 열려요. q로 나와요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.", ("blame", "한 줄의 마지막 손"))
@@ -652,13 +652,13 @@ o.append(lead(1220, yb_, int(txs(SX, "    12월 31일까지만 할인해요. 1�
 o.append(lab(1232, yb_ - 21, "본문 · 왜", OR, 30, order=3, at=DIM("sh")))
 ym = ty(SY, r_minus, SS_) + lh(SS_)
 o.append(lead(1220, ym, int(tx(SX, 22, SS_)) + 20, ym, GR, order=4))
-o.append(lab(1232, ym - 21, "diff · 4강에서 본 - +", GR, 30, order=4, at=DIM("sh")))
+o.append(lab(1232, ym - 21, "diff · 5강에서 본 - +", GR, 30, order=4, at=DIM("sh")))
 o.append(lab(1232, 800, "본문은 -m을 한 번 더", SUB, 26, order=4))
 o.append(lab(1232, 842, 'git commit -m "제목"<br>&#160;&#160;-m "본문"', INK, 26, order=4, mono=True))
 o.append(progress(3))
-W("show", o, "git show 해시는 4강에서 diff를 보려고 쓴 명령이지만, 오늘은 메시지 본문을 읽으려고 열어요. 커밋 메시지에 이유가 적혀 있으면 질문의 \"왜\"가 바로 풀려요. "
+W("show", o, "git show 해시는 5강에서 diff를 보려고 쓴 명령이지만, 오늘은 메시지 본문을 읽으려고 열어요. 커밋 메시지에 이유가 적혀 있으면 질문의 \"왜\"가 바로 풀려요. "
   "첫 클릭은 제목, 둘째 클릭에 본문을 크게 당겨 봐요. \"12월 31일까지만 할인해요. 1월 1일에 4500원으로 돌려요.\" 손님 질문의 답이 여기 있어요. "
-  "넷째 클릭은 4강에서 본 diff예요. 화면에 맞추려고 diff 머리 줄(diff --git, index, ---, +++)은 줄였어요. 커밋할 때 -m을 두 번 쓰면 첫 번째는 제목, 두 번째는 빈 줄 아래 본문이 돼요. 왜 바꿨는지 한 줄만 적어 둬도 나중의 팀원이 덜 헤매요. "
+  "넷째 클릭은 5강에서 본 diff예요. 화면에 맞추려고 diff 머리 줄(diff --git, index, ---, +++)은 줄였어요. 커밋할 때 -m을 두 번 쓰면 첫 번째는 제목, 두 번째는 빈 줄 아래 본문이 돼요. 왜 바꿨는지 한 줄만 적어 둬도 나중의 팀원이 덜 헤매요. "
   "해시는 log --oneline의 7자리든 blame의 8자리든 다 돼요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.", ("pr", "커밋에서 PR까지"))
 
 # ---------- the Merge line and GitHub search ----------
@@ -693,8 +693,8 @@ W("to-pr", o, "GitHub의 Merge pull request 버튼으로 합치면 기록에 Mer
   "첫 클릭은 앞에서 찾은 dbe17f0, 둘째 클릭은 #15 줄이에요. 끝의 feature/park-sale을 보면 park의 할인 작업인 걸 알 수 있어요. #15를 GitHub에서 열면 park이 올린 PR과 리뷰 대화를 볼 수 있어요. "
   "여기서는 바로 위 줄이지만 늘 그렇지는 않아요. 다른 PR이 먼저 합쳐지면 그 줄이 사이에 끼고, PR 없이 main에 바로 올린 커밋도 있어요. 그래서 위쪽 Merge 줄 가운데 이름표가 맞는 것을 고르고, 다음 장처럼 확인해요. "
   "이름표로도 모르겠으면 GitHub 레포의 Pull requests 검색칸에 해시를 넣어요. GitHub 문서에 따르면 해시는 7자리 이상이면 돼요. 터미널에서는 gh pr list --search 해시 --state merged예요. "
-  "PR 번호를 찾으면 팀 대화방에서 \"PR #15 보면 돼요\"처럼 짧게 공유할 수 있어요. PR 리뷰 자체는 13강(코드 리뷰와 PR 병합)에서 다뤄요. "
-  "터미널은 tools/demo.sh에서 실제로 실행한 결과예요. 이 merge 커밋은 GitHub 버튼으로 합친 모양을 흉내 내려고 demo.sh에서 git merge --no-ff(8강)으로 만들었어요. GitHub 검색 화면은 공식 문서를 보고 단순하게 다시 그렸고 PR 제목은 예시예요.")
+  "PR 번호를 찾으면 팀 대화방에서 \"PR #15 보면 돼요\"처럼 짧게 공유할 수 있어요. PR 리뷰 자체는 14강(코드 리뷰와 PR 병합)에서 다뤄요. "
+  "터미널은 tools/demo.sh에서 실제로 실행한 결과예요. 이 merge 커밋은 GitHub 버튼으로 합친 모양을 흉내 내려고 demo.sh에서 git merge --no-ff(9강)으로 만들었어요. GitHub 검색 화면은 공식 문서를 보고 단순하게 다시 그렸고 PR 제목은 예시예요.")
 
 # ---------- is the commit really in that PR? ----------
 o = [sec("pr-check")] + head(EB3, "그 PR에 정말 들었는지 뽑아 봐요", PUR)
@@ -707,7 +707,7 @@ o.append(term(qa, QX_, QA_Y, QW_, size=QS_, tid="t-range"))
 QAH = theight(len(qa), QS_)
 _c = cmdcol() + len("git log --oneline ")
 o.append(underline(1, round(QX_ + 32 + _c * QS_ * CW), round(QX_ + 32 + (_c + len("8fbc9d7^1")) * QS_ * CW), ty(QA_Y, 0, QS_) + lh(QS_) - 4, OR))
-o.append(lab(1260, ty(QA_Y, 0, QS_) - 26, "8fbc9d7^1 = 1번 부모,<br>합치기 전 main (17강)", OR, 28, order=1))
+o.append(lab(1260, ty(QA_Y, 0, QS_) - 26, "8fbc9d7^1 = 1번 부모,<br>합치기 전 main (18강)", OR, 28, order=1))
 o.append(lspot(2, QX_, QA_Y, QW_, QAH, ty(QA_Y, 2, QS_), lh(QS_), bg=T_BG, bar=PARK))
 o.append(lspot_off(3))
 o.append(lab(1260, ty(QA_Y, 2, QS_) - 2, "dbe17f0이 있으니 #15가 맞아요", PARK, 28, order=2))
@@ -723,9 +723,9 @@ o.append(underline(5, int(txs(QX_, SQ[0][:_k], QS_)), int(txs(QX_, SQ[0], QS_)),
 o.append(lab(1260, ty(QB_Y, 1, QS_) - 20, "Merge 줄이 없고<br>제목 끝에 번호가 붙어요", GH, 28, order=5))
 o.append(why("가까이 있다고 같은 PR은 아니에요. 들어온 커밋을 뽑아 보면 헷갈리지 않아요."))
 W("pr-check", o, "Merge 줄을 찾았으면 그 커밋이 정말 그 PR에 들었는지 확인해요. 두 해시 사이에는 마침표 두 개를 붙여 적어요. 8fbc9d7^1..8fbc9d7은 합치기 전 main 다음부터 합친 커밋까지, 곧 이 PR이 들여온 커밋만 보여 줘요. "
-  "^1은 17강에서 본 1번 부모예요. 결과에 dbe17f0이 있으니 #15가 맞아요. "
+  "^1은 18강에서 본 1번 부모예요. 결과에 dbe17f0이 있으니 #15가 맞아요. "
   "셋째 클릭은 반대 예예요. 앞 장의 목록에서 79e8147은 #15 줄 아래에 있었어요. 가까운 줄만 보면 이것도 #15로 읽기 쉬워요. 그런데 뽑아 보면 없어요. park이 PR 없이 main에 바로 올린 커밋이거든요. "
-  "아래 터미널은 같은 PR을 Squash and merge로 합친 레포예요. PR의 커밋이 하나로 합쳐져서 Merge 줄이 없고, 제목 끝의 (#15)가 PR 번호예요. 15강까지 한 cafe-app이 이 모양이에요. "
+  "아래 터미널은 같은 PR을 Squash and merge로 합친 레포예요. PR의 커밋이 하나로 합쳐져서 Merge 줄이 없고, 제목 끝의 (#15)가 PR 번호예요. 16강까지 한 cafe-app이 이 모양이에요. "
   "물어봐요. 두 모양이 섞인 레포라면 무엇부터 볼까요? 찾은 커밋의 제목 끝에 (#번호)가 있는지 먼저 보고, 없으면 Merge 줄을 찾아요. "
   "출력은 모두 tools/demo.sh에서 실제로 실행한 결과예요. 아래는 레포를 복사해 git merge --squash로 합치고, GitHub처럼 제목 끝에 번호를 붙였어요.")
 
@@ -812,7 +812,7 @@ ya = ty(CY1, steps[2][0], CS1) + 70   # under step 3
 o.append(lab(CX1 + CW1 + 30, ya, "답장", GRAY, 26, order=4))
 o.append(lab(CX1 + CW1 + 30, ya + 40, "12월 31일까지 겨울 할인이라 4300원이에요. 1월 1일에 4500원으로 돌아가요.", INK, 28, order=4, w=1824 - CX1 - CW1 - 30))
 W("case1", o, "손님 질문에 답하는 흐름이에요. 줄에서 커밋으로, 커밋에서 이유로, 이유에서 PR로 세 번만 건너가요. "
-  "1번 blame -L 2,2로 2번 줄의 마지막 커밋 dbe17f0을 찾아요. 2번 git show --stat으로 본문을 읽어요. --stat은 4강에서 본 옵션이라 diff 대신 바뀐 파일 이름만 짧게 나와요. "
+  "1번 blame -L 2,2로 2번 줄의 마지막 커밋 dbe17f0을 찾아요. 2번 git show --stat으로 본문을 읽어요. --stat은 5강에서 본 옵션이라 diff 대신 바뀐 파일 이름만 짧게 나와요. "
   "3번 log --oneline -3의 Merge 줄 끝에 feature/park-sale이 있어요. park의 할인 작업이니 PR #15예요. 앞에서처럼 git log --oneline 8fbc9d7^1..8fbc9d7로 확인해요. 리뷰 대화가 더 궁금하면 GitHub에서 #15를 열어요. "
   "수강생에게 \"이 답을 park에게 묻지 않고 찾았다\"는 점을 짚어 주세요. 커밋 본문이 비어 있었다면 PR이나 park에게 물어봐야 했을 거예요. "
   "출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
@@ -855,11 +855,11 @@ o.append(lab(1230, ty(B_Y, 1, C2S) + 42, "위가 지운 커밋, 아래가 쓴 �
 r_del = next(i for i, l in enumerate(b_) if l[0] == "m")
 o.append(lab(1230, ty(B_Y, r_del, C2S) - 40, "lee가 문장을 다듬다 지웠어요", RED, 30, order=3))
 o.append(lab(1230, ty(B_Y, r_del, C2S) + 6, "실수인지 lee에게 물어봐요", INK, 28, order=4))
-o.append(lab(1230, ty(B_Y, r_del, C2S) + 50, "되돌리기는 17강 푸시한 커밋 되돌리기", SUB, 24, order=4))
+o.append(lab(1230, ty(B_Y, r_del, C2S) + 50, "되돌리기는 18강 푸시한 커밋 되돌리기", SUB, 24, order=4))
 W("case2", o, "지운 줄은 blame으로 못 찾아요. blame은 지금 파일에 남은 줄에만 커밋을 붙이기 때문이에요. 이럴 때 -S로 그 글자가 사라진 커밋을 찾아요. "
   "1번 blame README.md에는 영업시간이 없어요. 첫 줄 해시 앞의 ^는 레포의 첫 커밋이 쓴 줄이라는 표시예요. git show에는 ^를 빼고 6b14726만 넣어요. 붙인 채로 치면 오류도 없이 아무것도 안 나와요. 2번 git log -S 영업시간 -- README.md는 영업시간이라는 글자가 생긴 d2379c9(kim)와 사라진 1c2b140(lee)을 보여 줘요. 위가 최근이에요. "
   "3번 git show 1c2b140의 빼기 줄에서 lee가 문장을 다듬으면서 영업시간 줄을 지운 걸 확인해요. 커밋 제목이 \"문장 다듬기\"라서 제목만 보면 찾기 어려웠을 거예요. "
-  "일부러 지웠는지는 기록만으로 알 수 없어요. lee에게 먼저 물어보고, 되살려야 하면 17강(푸시한 커밋 되돌리기)을 봐요. -S 뒤의 한글도 따옴표 없이 동작해요. "
+  "일부러 지웠는지는 기록만으로 알 수 없어요. lee에게 먼저 물어보고, 되살려야 하면 18강(푸시한 커밋 되돌리기)을 봐요. -S 뒤의 한글도 따옴표 없이 동작해요. "
   "출력은 tools/demo.sh에서 실제로 실행한 결과이고, git show는 머리 줄과 바뀐 줄만 남기고 Date와 diff 머리 줄은 줄였어요.")
 
 # =====================================================================

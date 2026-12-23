@@ -425,7 +425,7 @@ steps_ = [p(f"font-size:30px;color:{INK}", "VS Code로 ml-basics 폴더 열기")
           p(f"font-size:30px;color:{INK}", "새 파일") + p(f"font-family:{MONO};font-size:28px;font-weight:700;color:{JP}", NB) + p(f"font-size:30px;color:{INK}", "만들기"),
           p(f"font-size:30px;color:{INK}", "오른쪽 위 커널에서 .venv 고르기"),
           p(f"font-size:30px;color:{INK}", "첫 셀은 인터넷이 연결된 채로 실행")]
-o.append(p(f"position:absolute;left:1180px;top:226px;font-size:32px;font-weight:700;color:{JP}", "노트북 열기 (터미널과 Git 10강)", rise(3)))
+o.append(p(f"position:absolute;left:1180px;top:226px;font-size:32px;font-weight:700;color:{JP}", "노트북 열기 (터미널과 Git 11강)", rise(3)))
 for i, inner in enumerate(steps_):
     o.append(f'<div data-build-in="rise order 3"{DELAY(90 + i * 90)} style="position:absolute;left:1180px;top:{300 + i * 128}px;width:660px;height:110px;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:14px;border-bottom:2px solid {LINE}">' + num(i + 1, JP, 34) + inner + '</div>')
 o.append(caption("패키지는 늘 uv add로 넣어요. VS Code 알림의 Install 버튼은 누르지 않아요.", 900, 4))

@@ -1,4 +1,4 @@
-# 터미널과 Git 15강 · pull 후 실행 오류 해결하기
+# 터미널과 Git 16강 · pull 후 실행 오류 해결하기
 
 > 팀 프로젝트에서 `git pull origin main`을 받은 뒤 `npm run dev`가 안 될 때, 바뀐 파일을 읽고 무엇을 맞춰야 하는지 순서대로 봐요.
 
@@ -10,7 +10,7 @@
 
 <!-- /curriculum:top -->
 
-Next.js 1~10강과 6강 팀 저장소 수업을 본 뒤에 보면 좋아요. 예제는 12강에서 만든 우리 카페 앱(`cafe-app`)을 kim, lee, park 세 사람이 같이 고치는 상황이에요. 비밀 값을 팀원에게 전하는 방법은 [터미널과 Git 16강 · API 키와 환경 변수 관리](../125-secrets-sharing)에서, 충돌 표시를 읽는 기본은 [06](../06-team-repo)에서 다뤄요.
+Next.js 1~10강과 7강 팀 저장소 수업을 본 뒤에 보면 좋아요. 예제는 13강에서 만든 우리 카페 앱(`cafe-app`)을 kim, lee, park 세 사람이 같이 고치는 상황이에요. 비밀 값을 팀원에게 전하는 방법은 [터미널과 Git 17강 · API 키와 환경 변수 관리](../125-secrets-sharing)에서, 충돌 표시를 읽는 기본은 [06](../06-team-repo)에서 다뤄요.
 
 ## 이런 분께 맞아요
 
@@ -21,9 +21,9 @@ Next.js 1~10강과 6강 팀 저장소 수업을 본 뒤에 보면 좋아요. 예
 
 ## 시작하기 전에
 
-실습은 [터미널과 Git 12강 · 팀 저장소 처음 설정하기](../121-team-repo-setup)에서 만들고 14강에서 메뉴 화면을 넣은 `~/practice/cafe-app`에서 해요. 폴더가 없으면 12강 실습 0번부터 5번까지 먼저 해요. 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 cafe-app 폴더에 덮어써요.
+실습은 [터미널과 Git 13강 · 팀 저장소 처음 설정하기](../121-team-repo-setup)에서 만들고 15강에서 메뉴 화면을 넣은 `~/practice/cafe-app`에서 해요. 폴더가 없으면 13강 실습 0번부터 5번까지 먼저 해요. 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 cafe-app 폴더에 덮어써요.
 
-12강을 건너뛰고 Next.js 10강에서 올린 `next-cafe`로 해도 돼요. 이때는 두 줄을 바꿔요. 실습 1번의 clone 주소는 `https://github.com/내아이디/next-cafe.git`, 실습 2번의 첫 줄은 `cd ~/next-cafe`예요. `app/page.tsx`는 통째로 바꾸지 말고 dayjs 두 줄과 `<p>` 두 줄만 더해요.
+13강을 건너뛰고 Next.js 10강에서 올린 `next-cafe`로 해도 돼요. 이때는 두 줄을 바꿔요. 실습 1번의 clone 주소는 `https://github.com/내아이디/next-cafe.git`, 실습 2번의 첫 줄은 `cd ~/next-cafe`예요. `app/page.tsx`는 통째로 바꾸지 말고 dayjs 두 줄과 `<p>` 두 줄만 더해요.
 
 ## 구성
 
@@ -79,7 +79,7 @@ pull 뒤에는 보통 `npm install`이면 돼요. `npm ci`는 lock에 적힌 그
 
 ### package-lock.json 충돌
 
-`package.json`은 충돌 표시를 읽고 두 패키지를 다 남겨요. `package-lock.json`은 손으로 고치지 않고, 한쪽을 고른 뒤 `npm install`로 다시 만들어요. main은 PR로만 바꾸니, 충돌은 내 이름표에서 `git pull origin main`을 받아 풀고 그 이름표를 push해요. `git restore`는 7강에서 배웠고, `--theirs`는 충돌 난 파일을 들어온 쪽 내용으로 되돌리는 옵션이에요.
+`package.json`은 충돌 표시를 읽고 두 패키지를 다 남겨요. `package-lock.json`은 손으로 고치지 않고, 한쪽을 고른 뒤 `npm install`로 다시 만들어요. main은 PR로만 바꾸니, 충돌은 내 이름표에서 `git pull origin main`을 받아 풀고 그 이름표를 push해요. `git restore`는 8강에서 배웠고, `--theirs`는 충돌 난 파일을 들어온 쪽 내용으로 되돌리는 옵션이에요.
 
 ## 실습
 
@@ -87,7 +87,7 @@ pull 뒤에는 보통 `npm install`이면 돼요. `npm ci`는 lock에 적힌 그
 
 ### 1. 팀원이 패키지와 설정을 바꾼 상황 만들기 (lee)
 
-`cafe-app-lee`는 12강 실습 5번에서 받은 폴더예요. 없으면 먼저 받아요.
+`cafe-app-lee`는 13강 실습 5번에서 받은 폴더예요. 없으면 먼저 받아요.
 
 ```bash
 cd ~/practice
@@ -131,7 +131,7 @@ export default function Home() {
 }
 ```
 
-12강에서 main을 막아 뒀으니 PR로 합쳐요.
+13강에서 main을 막아 뒀으니 PR로 합쳐요.
 
 ```bash
 git add .nvmrc .env.example app/page.tsx package.json package-lock.json
@@ -195,7 +195,7 @@ git diff HEAD@{1} -- .env.example
 echo "NEXT_PUBLIC_SHOP_PHONE=02-123-4567" >> .env.local
 ```
 
-`git diff`의 `+` 줄이 새로 생긴 이름이에요. `-` 줄에도 똑같이 있는 이름은 줄 끝만 바뀐 거예요. `.env.local`에 같은 이름을 더하면 개발 서버가 `Reload env: .env.local`을 찍고, 새로고침한 화면이 `전화 02-123-4567`로 바뀌어요. 이미 쓰던 `.env.local`이 있으면 `cp .env.example .env.local`을 치지 않아요. 내 값이 예시 값으로 덮여요. 비밀 값이면 예시 값 대신 팀 공유 볼트에서 받아요(16강).
+`git diff`의 `+` 줄이 새로 생긴 이름이에요. `-` 줄에도 똑같이 있는 이름은 줄 끝만 바뀐 거예요. `.env.local`에 같은 이름을 더하면 개발 서버가 `Reload env: .env.local`을 찍고, 새로고침한 화면이 `전화 02-123-4567`로 바뀌어요. 이미 쓰던 `.env.local`이 있으면 `cp .env.example .env.local`을 치지 않아요. 내 값이 예시 값으로 덮여요. 비밀 값이면 예시 값 대신 팀 공유 볼트에서 받아요(17강).
 
 ### 4. Node 버전 맞추기 (kim)
 
@@ -222,7 +222,7 @@ npm warn EBADENGINE   current: { node: 'v26.14.0', npm: '11.21.3' }
 npm warn EBADENGINE }
 ```
 
-봤으면 두 파일을 되돌려요(7강).
+봤으면 두 파일을 되돌려요(8강).
 
 ```bash
 git restore package.json package-lock.json

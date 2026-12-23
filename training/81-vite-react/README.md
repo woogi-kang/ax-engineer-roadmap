@@ -34,7 +34,7 @@
 | 들어가기 | 1~3 | 표지, 순서, Node 26과 홈 폴더에서 시작하기 |
 | 1 · 왜 필요한가 | 4~5 | `script`로 부른 `App.tsx`가 첫 줄에서 멈추는 장면, Vite가 번역해서 보내는 큰 그림 |
 | 2 · 만들기 명령과 선택 화면 | 6~15 | 명령 네 줄, 다섯 조각 읽기, `--`를 빼면 생기는 일, `react-ts`의 뜻, 처음 한 번 묻는 `Ok to proceed?`, 선택 화면 읽기, 질문 세 개, `Done. Now run:`과 만들어진 폴더 |
-| 3 · 설치하고 켜기 | 16~21 | `package.json`, `npm install`과 `node_modules`, `npm run dev`와 localhost:5173, 저장하면 바로 바뀌는 HMR, `Ctrl+C`로 끄기, 터미널과 Git 9강의 uv와 비교 |
+| 3 · 설치하고 켜기 | 16~21 | `package.json`, `npm install`과 `node_modules`, `npm run dev`와 localhost:5173, 저장하면 바로 바뀌는 HMR, `Ctrl+C`로 끄기, 터미널과 Git 10강의 uv와 비교 |
 | 4 · Oxlint와 ESLint | 22~25 | 린터가 하는 일, 같은 실수를 두 검사기로, 비교표, 설정 파일 |
 | 5 · 오류와 함정 | 26~29 | 홈 폴더에서 `npm run dev`, `npm install` 전에 켜기, 같은 이름으로 또 만들기, 서버 두 개 |
 | 6 · 실제 상황 | 30~32 | 친구 프로젝트 받기, 질문 없이 한 번에 만들기, 다음 날 다시 켜기 |

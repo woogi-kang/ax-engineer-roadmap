@@ -13,13 +13,13 @@ fi = eu.find("<footer")
 o.append(eu.tint(2, fi, 3, FTR, 0.30))
 PROB = [("1", "같은 버튼 코드가 세 군데", "고칠 때 하나를 빠뜨려요 (4쪽)", BTN, 1),
         ("2", "꼬리말을 고치려면 끝까지 내려가요", "메뉴가 늘수록 더 멀어져요", FTR, 2),
-        ("3", "두 사람이 같은 파일을 고쳐요", "터미널과 Git 6강에서 본 충돌이 자주 나요", RED, 3)]
+        ("3", "두 사람이 같은 파일을 고쳐요", "터미널과 Git 7강에서 본 충돌이 자주 나요", RED, 3)]
 for k, (n_, a_, b_, c, od) in enumerate(PROB):
     y = 230 + k * 220
     o.append(f'<div{rise(od)} data-dimgroup="under" style="position:absolute;left:1340px;top:{y}px;width:484px;display:flex;flex-direction:row;gap:22px">'
              + p(f"width:56px;height:56px;flex:none;border-radius:50%;background:{c};color:#FFFFFF;font-size:30px;font-weight:900;line-height:56px;text-align:center", n_)
              + '<div>' + p(f"font-size:30px;font-weight:700;line-height:1.35;color:{INK};word-break:keep-all", e(a_)) + p(f"margin-top:8px;font-size:25px;line-height:1.4;color:{SUB};word-break:keep-all", e(b_)) + '</div></div>')
-W("under", o, f"먼저 하나도 안 나눈 경우예요. 머리말, 카드 세 장, 꼬리말이 App.tsx 한 파일에 다 들어 있어요. 지금은 {len(eu.lines)}줄이지만 메뉴가 열 개, 스무 개가 되면 몇백 줄이 돼요. 첫째, 같은 버튼 코드가 여러 군데라서 고칠 때 하나를 빠뜨리기 쉬워요. 둘째, 꼬리말 한 줄을 고치려 해도 파일 끝까지 내려가서 찾아야 해요. 셋째, 팀에서 두 사람이 같은 App.tsx를 고치면 터미널과 Git 6강의 팀 레포에서 본 충돌이 자주 나요. 화면을 나눠 파일로 두면 각자 자기 파일을 고치니 부딪힐 일이 줄어요." + PRET)
+W("under", o, f"먼저 하나도 안 나눈 경우예요. 머리말, 카드 세 장, 꼬리말이 App.tsx 한 파일에 다 들어 있어요. 지금은 {len(eu.lines)}줄이지만 메뉴가 열 개, 스무 개가 되면 몇백 줄이 돼요. 첫째, 같은 버튼 코드가 여러 군데라서 고칠 때 하나를 빠뜨리기 쉬워요. 둘째, 꼬리말 한 줄을 고치려 해도 파일 끝까지 내려가서 찾아야 해요. 셋째, 팀에서 두 사람이 같은 App.tsx를 고치면 터미널과 Git 7강의 팀 레포에서 본 충돌이 자주 나요. 화면을 나눠 파일로 두면 각자 자기 파일을 고치니 부딪힐 일이 줄어요." + PRET)
 
 o = [sec("over")] + head(P4, "너무 잘게 나누면 담기 두 글자를 보려고 파일 다섯 개를 열어요")
 OVER = sorted(f.split("/")[1] for f in ST["over"]["files"] if f.startswith("components/"))

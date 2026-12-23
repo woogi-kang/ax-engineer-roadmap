@@ -326,7 +326,7 @@ o.append(p(f"position:absolute;left:96px;top:700px;width:1728px;font-size:26px;f
 o += rows_table(96, 744, [180, 1524], [["2강", "리스트와 튜플, <code style=\"font-family:'JetBrains Mono'\">for</code>, <code style=\"font-family:'JetBrains Mono'\">sorted()</code>, <code style=\"font-family:'JetBrains Mono'\">count()</code>, f-string"],
                                         ["3·4강", "<code style=\"font-family:'JetBrains Mono'\">in</code>과 <code style=\"font-family:'JetBrains Mono'\">not in</code>, 딕셔너리와 <code style=\"font-family:'JetBrains Mono'\">KeyError</code>"]],
                 rh=76, fs=28, order0=3, colors=[JP, INK])
-W("ready", o, "터미널과 Git 9강에서 만든 hello-uv 폴더를 VS Code로 열고, 1~4강에서 쓰던 basics.ipynb에 이어서 적어요. 오른쪽 위 커널이 .venv인지 먼저 봐요. 2강의 리스트, 튜플, for, sorted, count와 3강의 in, 4강의 딕셔너리를 그대로 써요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 셀 번호는 파트마다 [1]부터 다시 셌어요.")
+W("ready", o, "터미널과 Git 10강에서 만든 hello-uv 폴더를 VS Code로 열고, 1~4강에서 쓰던 basics.ipynb에 이어서 적어요. 오른쪽 위 커널이 .venv인지 먼저 봐요. 2강의 리스트, 튜플, for, sorted, count와 3강의 in, 4강의 딕셔너리를 그대로 써요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 셀 번호는 파트마다 [1]부터 다시 셌어요.")
 
 # ---------- part 1: what is a set ----------
 # why: len() counts cups, not menus

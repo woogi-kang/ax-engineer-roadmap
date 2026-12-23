@@ -28,8 +28,8 @@
 
 | 할 일 | 슬라이드 |
 | --- | :---: |
-| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 터미널과 Git 9강 · 25–27쪽 |
-| 변수 이름 규칙, Restart | 터미널과 Git 10강 |
+| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 터미널과 Git 10강 · 25–27쪽 |
+| 변수 이름 규칙, Restart | 터미널과 Git 11강 |
 | f-string과 천 단위 콤마, 리스트, `for`, `len` `sum` `sorted`, 튜플 꺼내 담기 | 2강 |
 | 딕셔너리 `menu["latte"]`, `None` | 4강 |
 | `if`, `elif`, `else` | 6강 |

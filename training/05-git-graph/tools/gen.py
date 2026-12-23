@@ -305,7 +305,7 @@ def fade_all(parts, order, kind="fade"):
 # 1. cover
 # =====================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:#1D2330;color:#F6F5F1;font-family:{SANS};padding:128px;display:flex;flex-direction:column;justify-content:center;gap:36px;word-break:keep-all">',
-       '<p style="font-size:28px;font-weight:700;color:#8FB3FF">풀스택 AI/AX 엔지니어 · 터미널과 Git 5강</p>',
+       '<p style="font-size:28px;font-weight:700;color:#8FB3FF">풀스택 AI/AX 엔지니어 · 터미널과 Git 6강</p>',
        f'<h1{SLAM(1)} style="font-size:104px;font-weight:900;line-height:1.1;color:#F6F5F1">커밋 기록<br>한눈에 보기</h1>',
        '<p style="font-size:40px;line-height:1.45;color:#BFC6D4">터미널에서 친 결과를<br>VS Code에서 그림으로 확인해요</p>']
 g, _ = gg(ST["sc10"], L=930, T=250, W=1200, s=1.3, cols=(), pre="cv-", pad_top=10, win_h=900)
@@ -320,7 +320,7 @@ PARTS = [("들어가기", "터미널 기록과 Git Graph가 어떻게 다른지"
          ("2. 화면 읽기", "칸, 점, 굵은 이름표, origin/main", "7–10"),
          ("3. 명령 치고 확인하기", "commit부터 merge까지 열 번, 커밋 상세 보기", "11–21"),
          ("4. 막힐 때와 실제 상황", "메뉴 대신 터미널, 안 보일 때, 그림 보고 명령 고르기", "22–26")]
-t = [sec("toc")] + head("5강 · 커밋 기록 한눈에 보기", "오늘의 순서", BL)
+t = [sec("toc")] + head("6강 · 커밋 기록 한눈에 보기", "오늘의 순서", BL)
 y0, RH = 236, 152
 for i, (h_, s_, pg) in enumerate(PARTS):
     y = y0 + i * RH
@@ -715,7 +715,7 @@ dl.append(f'<div{bi("rise", 2)} style="position:absolute;left:250px;top:{cy+6}px
           + f'<div id="dl-file" style="display:flex;flex-direction:row;gap:10px;align-items:center;padding:4px 10px">'
           + p(f"font-size:24px;color:#E2C08D", "login.md") + p(f"font-size:24px;color:{VS['txt']}", '(<span style="color:#7FD18B">+1</span>|<span style="color:#F28B82">-0</span>)') + '</div></div></div>')
 dl.append(cursor(3, target="dl-file"))
-dl.append(label(1386, cy + 158, 400, "누르면 4강에서 본<br>diff 화면이 열려요", 3, size=26, color="#E2C08D", weight=400, extra=DELAY(700)))
+dl.append(label(1386, cy + 158, 400, "누르면 5강에서 본<br>diff 화면이 열려요", 3, size=26, color="#E2C08D", weight=400, extra=DELAY(700)))
 W("detail", dl, "커밋 줄 아무 데나 한 번 누르면 아래에 상세 정보가 펼쳐져요. 왼쪽은 커밋 번호 전체, 부모 커밋, 만든 사람, 날짜, 메시지예요. 오른쪽은 이 커밋에서 바뀐 파일과 더한 줄, 지운 줄 수예요. 파일 이름을 누르면 왼쪽에 예전, 오른쪽에 바뀐 내용이 나란히 보여요. 터미널의 git show와 같은 내용이에요. 다시 누르면 닫혀요. Committer 줄과 시간대 이름은 화면 폭 때문에 그 부분은 빼고 옮겼어요.")
 
 # =====================================================================================
@@ -818,6 +818,6 @@ for i, (a, b, c) in enumerate(ROWS):
               + p(f"width:540px;flex:none;font-size:32px;font-weight:700;color:{INK}", a) + p(f"width:660px;flex:none;font-size:30px;color:{SUB}", b)
               + p(f"flex:1;font-family:{MONO};font-size:28px;font-weight:700;color:{INK}", c) + '</div>')
 sm.append(f'<div style="position:absolute;left:96px;top:{SY + 50 + 6 * SH}px;width:1728px;height:2px;background:{HAIR}"></div>')
-sm.append(label(96, 940, 1728, "다음 6강에서는 kim, lee, park이 팀 레포에서 같이 작업해요. 서로 올린 커밋을 Git Graph로 확인하면서 충돌을 풀어요.", size=30, color=SUB, weight=400))
-W("summary", sm, "수업 끝에 이 장을 띄워 두고 학생에게 commit, push, checkout, merge 뒤에 Git Graph에서 무엇이 바뀌는지 말로 설명해 보게 하세요. 6강에서는 세 사람이 같은 레포에 push하니까 origin/main이 자주 움직여요. 그때 이 표의 세 번째 줄이 가장 많이 쓰여요.")
+sm.append(label(96, 940, 1728, "다음 7강에서는 kim, lee, park이 팀 레포에서 같이 작업해요. 서로 올린 커밋을 Git Graph로 확인하면서 충돌을 풀어요.", size=30, color=SUB, weight=400))
+W("summary", sm, "수업 끝에 이 장을 띄워 두고 학생에게 commit, push, checkout, merge 뒤에 Git Graph에서 무엇이 바뀌는지 말로 설명해 보게 하세요. 7강에서는 세 사람이 같은 레포에 push하니까 origin/main이 자주 움직여요. 그때 이 표의 세 번째 줄이 가장 많이 쓰여요.")
 print("ok")

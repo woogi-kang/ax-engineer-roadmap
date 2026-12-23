@@ -30,7 +30,7 @@
 
 | 할 일 | 슬라이드 |
 | --- | :---: |
-| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 터미널과 Git 9강 · 25–27쪽 |
+| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 터미널과 Git 10강 · 25–27쪽 |
 | f-string과 칸 수, 천 단위 콤마 맞추기 | 2강 · 1파트 |
 | 리스트와 튜플, `sorted` `count` `list()`, `for` | 2강 · 2파트 |
 | `in`과 `not in` | 3강 |

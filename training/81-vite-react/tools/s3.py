@@ -56,7 +56,7 @@ W("e-port", o, "my-cafe 서버를 켜 둔 채로 다른 프로젝트에서 npm r
 o = [sec("x-friend")] + head(PART6, "친구 프로젝트를 받으면 npm install부터 쳐요", RCT)
 tx = TT(96, 214, 1040, [cmd("~", "git clone /Users/haneul/my-cafe friend-cafe")] + lines(LN("clone")) + [cmd("~", "cd friend-cafe"), cmd("friend-cafe", "npm install")] + lines(LN("install_friend")) + [cmd("friend-cafe", "npm run dev")], 26, prompt=False)
 o.append(tx.html())
-o.append(tag(tx.left + 30, tx.top + tx.h + 36, "수업에서는 GitHub 주소로 받아요 (터미널과 Git 2강, 6강)", GRAY, 1, 24, lead=False))
+o.append(tag(tx.left + 30, tx.top + tx.h + 36, "수업에서는 GitHub 주소로 받아요 (터미널과 Git 2강, 7강)", GRAY, 1, 24, lead=False))
 o.append(tx.boxw(2, tx.find("added"), ltext(LN("install_friend")[0]).split(",")[0], NPMC))
 TF = [n_ for n_ in R["tree_friend"] if n_ != ".git"]
 for i, n_ in enumerate(TF):

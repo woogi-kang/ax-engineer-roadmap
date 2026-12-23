@@ -67,7 +67,7 @@ o = [sec("config")] + head(P3, "설정 파일은 각자 읽는 도구가 있고,
 CFGS = [("vite.config.ts", "Vite", "개발 서버와 build 설정 (React 플러그인)", "포트를 바꿀 때 (5파트)"),
         ("tsconfig.json  .app  .node", "TypeScript", "타입 검사 규칙, 세 파일이 나눠 맡아요", "거의 안 고쳐요 (4강)"),
         (".oxlintrc.json", "oxlint", "npm run lint의 코드 검사 규칙", "ESLint를 고르면 eslint.config.js"),
-        (".gitignore", "Git", "node_modules, dist는 GitHub에 안 올려요", "터미널과 Git 4강에서 배운 그 파일"),
+        (".gitignore", "Git", "node_modules, dist는 GitHub에 안 올려요", "터미널과 Git 5강에서 배운 그 파일"),
         ("package-lock.json", "npm", "설치한 패키지의 정확한 버전 기록", "npm install이 고쳐요"),
         ("README.md", "사람", "프로젝트 설명서", "내 설명으로 바꿔도 돼요")]
 HY = 196

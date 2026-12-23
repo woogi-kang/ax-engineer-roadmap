@@ -34,7 +34,7 @@ cp .env.example .env.local
 
 - 시작 파일에 메뉴 사진은 없어요. `public/images`에 아무 사진이나 `americano.jpg`, `latte.jpg`, `mocha.jpg`, `greentea.jpg`라는 이름으로 넣어요. `app/favicon.ico`가 있으면 지워요(8강).
 - React 13강의 `~/cafe-server`와 파이썬 서버(`uv run python -m http.server 8000`)를 켜 둬요. build할 때 메뉴를 물어요. `api/menus.json`의 메뉴마다 9강에서 더한 `image` 칸이 있어야 사진이 나와요.
-- 터미널과 Git 2강의 `git add`, `git commit -m`, `git push origin main`과 11강의 `gh repo create`를 배운 것으로 써요.
+- 터미널과 Git 2강의 `git add`, `git commit -m`, `git push origin main`과 12강의 `gh repo create`를 배운 것으로 써요.
 - Vercel 배포는 vercel.com의 무료 Hobby 요금제와 GitHub 계정이 있어야 해요. 슬라이드의 Vercel 화면은 공식 문서의 순서대로 그린 그림이고, 주소의 `haneul`은 예시 계정 이름이에요.
 - 다루지 않아요: 도메인 연결, Vercel CLI 배포, 다른 호스팅(Netlify, Cloudflare 등), `output: "export"` 정적 내보내기, Docker로 배포, revalidate 주소에 비밀 값 확인을 넣는 코드, 모니터링과 로그 분석.
 

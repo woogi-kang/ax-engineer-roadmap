@@ -287,7 +287,7 @@ o += terminal(T := [("$", "git add hello.md"), ("#", "# 아무 출력이 없으�
                ("h", '  (use "git rm --cached <file>..." to unstage)'), ("g", "\tnew file:   hello.md")])
 _y, _h = tl(7)
 H3L = [lspot(1, *tbox(), _y, _h, bg="#1B2029", bar="#1F8A4C"), lspot_off(2)]
-write("s3-add", o, "add는 파일을 옮기는 게 아니라 그 순간의 사진을 대기실에 올리는 거예요. 그래서 작업 폴더 원본은 그대로 있어요. 초록 글씨는 커밋할 준비가 끝났다는 뜻이에요. 여러 파일을 한 번에 올릴 땐 git add . 을 써요. Windows에서는 warning으로 시작하고 LF will be replaced by CRLF가 들어 있는 줄이 나올 수 있어요. 줄 끝 문자를 바꾸겠다는 경고일 뿐이고 add는 됐어요. 자세한 것은 19강에서 봐요.", hl=H3L, lines=T)
+write("s3-add", o, "add는 파일을 옮기는 게 아니라 그 순간의 사진을 대기실에 올리는 거예요. 그래서 작업 폴더 원본은 그대로 있어요. 초록 글씨는 커밋할 준비가 끝났다는 뜻이에요. 여러 파일을 한 번에 올릴 땐 git add . 을 써요. Windows에서는 warning으로 시작하고 LF will be replaced by CRLF가 들어 있는 줄이 나올 수 있어요. 줄 끝 문자를 바꾸겠다는 경고일 뿐이고 add는 됐어요. 자세한 것은 20강에서 봐요.", hl=H3L, lines=T)
 
 o = frame("s4-commit", f"실습 4 · {EB1}", "대기실에 올린 모습을 커밋해요", rm_dim=True, zh=300)
 o += [placeholder("st", "비어 있음")]
@@ -878,7 +878,7 @@ for i, (x1, x2, num, cmd, sub, col) in enumerate([(536, 740, "①", "git fetch o
               + p(f"font-family:{MONO};font-size:32px;font-weight:700;color:{col}", f"{num} {cmd}") + p(f"font-size:30px;color:{SUB}", sub) + '</div>')
 pc.append(f'<div{bi("rise", 3)} style="position:absolute;left:96px;top:760px;width:1728px;height:168px;background:#1D2330;border-radius:22px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:36px">'
           + mono("git pull origin main", 48, "#F2C46D") + p("font-size:44px;color:#9AA3B5", "=") + p("font-size:44px;font-weight:700;color:#FFFFFF", "① + ② 한 번에") + '</div>')
-W("pull-concept", pc, "pull을 두 단계로 나눠 보여주세요. fetch는 GitHub 소식을 받아 origin/main만 옮기고 내 파일은 건드리지 않아요. merge가 그걸 내 main과 작업 폴더에 합쳐요. 여기서는 \"받아서 합친다\"까지만 기억하면 돼요. merge가 어떻게 합치는지, 충돌(CONFLICT)이 나면 어떻게 푸는지는 3강(브랜치 만들고 합치기)에서 봐요.")
+W("pull-concept", pc, "pull을 두 단계로 나눠 보여주세요. fetch는 GitHub 소식을 받아 origin/main만 옮기고 내 파일은 건드리지 않아요. merge가 그걸 내 main과 작업 폴더에 합쳐요. 여기서는 \"받아서 합친다\"까지만 기억하면 돼요. merge가 어떻게 합치는지는 3강(브랜치 만들고 합치기)에서, 충돌(CONFLICT)이 나면 어떻게 푸는지는 4강(충돌 풀고 Pull Request로 합치기)에서 봐요.")
 
 # ---------- 27. clone-vs-init ----------
 ci = [sec("clone-vs-init", bg=BG2)] + head("init과 clone", "GitHub에 저장소가 있으면 clone, 없으면 init")

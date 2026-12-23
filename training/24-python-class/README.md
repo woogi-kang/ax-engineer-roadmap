@@ -27,7 +27,7 @@
 
 | 할 일 | 챕터 |
 | --- | :---: |
-| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 터미널과 Git 9, 10강 |
+| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 터미널과 Git 10, 11강 |
 | 변수, 타입, `type()` | 1강 |
 | 리스트, f-string, `for` | 2강 |
 | 딕셔너리 | 4강 |

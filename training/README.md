@@ -289,16 +289,16 @@ PDF는 애니메이션이 모두 끝난 화면을 한 장에 한 쪽씩 담았�
 | 항목 | 규칙 |
 | --- | --- |
 | push, pull | `git push origin main`, `git pull origin main`처럼 원격과 브랜치를 끝까지 적어요. `-u`는 쓰지 않아요 |
-| pull 설정 | 처음 한 번 `git config --global pull.rebase false`. pull은 merge로 합쳐요. `pull.rebase true`, `pull.ff only`는 터미널과 Git 8강에서 비교로만 봐요 |
+| pull 설정 | 처음 한 번 `git config --global pull.rebase false`. pull은 merge로 합쳐요. `pull.rebase true`, `pull.ff only`는 터미널과 Git 9강에서 비교로만 봐요 |
 | 원격과 비교 | `git fetch origin` 뒤에 `git log --oneline`, `git log --oneline origin/main`. `--graph`, `--all`은 쓰지 않아요 |
 | 그림으로 보기 | VS Code의 Git Graph로 결과만 확인해요. checkout, merge, reset은 Git Graph 메뉴 대신 터미널에서 쳐요 |
 | 커밋 | `git add 파일` 뒤 `git commit -m "..."`. `-am`은 쓰지 않아요 |
-| 커밋 전 되돌리기 | `git restore`, `git stash`는 터미널과 Git 7강에서 배워요. 1~6강 자료에는 나오지 않아요 |
-| 합치는 방법 | `rebase`, `merge --squash`, `--no-ff`는 터미널과 Git 8강에서 배워요. rebase는 push 전 내 브랜치에만 쓰고, push한 브랜치와 main에서는 쓰지 않아요 |
+| 커밋 전 되돌리기 | `git restore`, `git stash`는 터미널과 Git 8강에서 배워요. 1~7강 자료에는 나오지 않아요 |
+| 합치는 방법 | `rebase`, `merge --squash`, `--no-ff`는 터미널과 Git 9강에서 배워요. rebase는 push 전 내 브랜치에만 쓰고, push한 브랜치와 main에서는 쓰지 않아요 |
 | 커밋 메시지 | [Conventional Commits](https://www.conventionalcommits.org/ko/v1.0.0/) 형식: `feat:` `fix:` `docs:` … |
 | 브랜치 이동 | 슬라이드는 `git checkout`으로 보여 줘요. 같은 일을 하는 `git switch`도 터미널과 Git 3강에서 소개해요 |
-| 파이썬 프로젝트 | `uv init`으로 만들고 `uv run`으로 실행해요. 패키지는 `uv add`, `uv remove`. 가상환경을 직접 켤 땐 `source .venv/bin/activate`(Windows Git Bash는 `.venv/Scripts/activate`). uv 설치는 Mac `brew install uv`, Windows `winget install --id=astral-sh.uv -e`. `pip install`은 터미널과 Git 9강에서 예전 방식 비교로만 봐요 |
-| GitHub CLI (gh) | 터미널과 Git 11강에서 배워요. 로그인은 `gh auth login`(HTTPS, 브라우저). `gh repo create`에는 `--push`를 붙이지 않고 `git push origin main`을 직접 쳐요. 레포 지우기 권한은 `gh auth refresh -h github.com -s delete_repo`로 더해요 |
+| 파이썬 프로젝트 | `uv init`으로 만들고 `uv run`으로 실행해요. 패키지는 `uv add`, `uv remove`. 가상환경을 직접 켤 땐 `source .venv/bin/activate`(Windows Git Bash는 `.venv/Scripts/activate`). uv 설치는 Mac `brew install uv`, Windows `winget install --id=astral-sh.uv -e`. `pip install`은 터미널과 Git 10강에서 예전 방식 비교로만 봐요 |
+| GitHub CLI (gh) | 터미널과 Git 12강에서 배워요. 로그인은 `gh auth login`(HTTPS, 브라우저). `gh repo create`에는 `--push`를 붙이지 않고 `git push origin main`을 직접 쳐요. 레포 지우기 권한은 `gh auth refresh -h github.com -s delete_repo`로 더해요 |
 | 문자열 포맷팅 | 파이썬 프로그래밍 2강의 1파트에서 `%`, `format()`, f-string을 나란히 봐요. 새 코드는 f-string으로 적고, 그 앞 자료에는 f-string을 쓰지 않아요 |
 | 제어문 | `if`, `elif`, `else`는 파이썬 프로그래밍 6강, `range()`, `enumerate()`, `while`, `break`, `continue`는 7강에서 배워요. 그 앞 자료는 `if`가 들어간 코드를 "참고, 읽기만"으로만 보여 줘요 |
 | 함수 | `def`, 매개변수와 인자, `return`, `None`은 파이썬 프로그래밍 8강, 기본값, 키워드 인자, 지역 변수와 전역 변수, `global`은 9강에서 배워요. 바깥 값을 바꿀 땐 `global`보다 인자로 넣고 `return`으로 돌려받는 쪽을 권해요 |

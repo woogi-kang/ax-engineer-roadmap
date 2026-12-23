@@ -12,7 +12,7 @@
 
 ## 앞에서 배운 것
 
-- 리스트와 튜플, `split()`(2강), 딕셔너리 `items()` `get()`(4강), `if`(6강), `for`와 `continue`(7강), `def`와 `return a, b`(8강), 컴프리헨션(12강), 모듈과 `if __name__ == "__main__":`(17강), `uv init --no-package`와 `uv run`(터미널과 Git 9강), `cat` `echo` `>` `>>`(터미널과 Git 1강).
+- 리스트와 튜플, `split()`(2강), 딕셔너리 `items()` `get()`(4강), `if`(6강), `for`와 `continue`(7강), `def`와 `return a, b`(8강), 컴프리헨션(12강), 모듈과 `if __name__ == "__main__":`(17강), `uv init --no-package`와 `uv run`(터미널과 Git 10강), `cat` `echo` `>` `>>`(터미널과 Git 1강).
 - 여기서 처음 나와서 한 줄로 뜻을 적는 것: `with open(..., encoding="utf-8")`(예외와 함께 FastAPI 1강에서 다시 배워요), `isdecimal()`, `strip()`, `os.path.exists()`.
 - `sys.argv`, `argparse`, `|`, `&&`, `sys.stdin`, `sys.stderr`, `echo $?`, `sys.exit()`, `os.environ`, `export`는 이 강의가 처음이에요. 뒤의 MCP, 에이전트, 평가 강의가 이 말들을 그대로 써요.
 
@@ -30,7 +30,7 @@
 - `try`와 `except`, 파일에 쓰기, JSON(FastAPI 1강). 틀린 줄과 없는 파일은 `if`로 먼저 물어봐요.
 - 하위 명령(`git add`처럼 두 단계 이름), 짧은 옵션 `-m`, `choices`, `nargs`, `typer`와 `click`, 색 넣기, `pyproject.toml`로 명령 만들기.
 - 로그 모듈, `2>`와 `2>&1`, `set -o pipefail`, 신호와 Ctrl+C 처리.
-- 비밀 값이 Git에 올라갔을 때 할 일(터미널과 Git 16강), `python-dotenv`(LangChain·LangGraph 7강에서 `--env-file`로 이어 써요).
+- 비밀 값이 Git에 올라갔을 때 할 일(터미널과 Git 17강), `python-dotenv`(LangChain·LangGraph 7강에서 `--env-file`로 이어 써요).
 - 테스트 작성. 다음 강의 몫이에요.
 
 ## 다음 강의로 넘기는 모양

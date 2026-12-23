@@ -1,6 +1,6 @@
 # 데이터 분석 1강 · NumPy와 pandas 시작하기
 
-> 머신러닝 기초 수업 전에 한 실습을 한 챕터로 정리했어요. 한 달 지출 12건을 리스트, NumPy 배열, pandas 표로 차례로 옮기면서 합계, 평균, 고르기, 정렬, 분류별 합계를 구해요. 터미널과 Git 9강의 uv, 10강의 VS Code 노트북, 파이썬 프로그래밍 2강부터 12강까지와 SQL 1~4강을 이어서 써요.
+> 머신러닝 기초 수업 전에 한 실습을 한 챕터로 정리했어요. 한 달 지출 12건을 리스트, NumPy 배열, pandas 표로 차례로 옮기면서 합계, 평균, 고르기, 정렬, 분류별 합계를 구해요. 터미널과 Git 10강의 uv, 11강의 VS Code 노트북, 파이썬 프로그래밍 2강부터 12강까지와 SQL 1~4강을 이어서 써요.
 
 <!-- curriculum:top -->
 
@@ -24,8 +24,8 @@
 
 | 할 일 | 챕터 |
 | --- | :---: |
-| `uv init --no-package`, `uv add`, `uv add --dev` | 터미널과 Git 9강 |
-| VS Code 노트북, 커널 고르기, `Shift+Enter` | 터미널과 Git 10강 |
+| `uv init --no-package`, `uv add`, `uv add --dev` | 터미널과 Git 10강 |
+| VS Code 노트북, 커널 고르기, `Shift+Enter` | 터미널과 Git 11강 |
 | 리스트, `for`, f-string | 파이썬 프로그래밍 2강 |
 | 딕셔너리(`{키: 값}`, `d["키"]`) | 파이썬 프로그래밍 4강 |
 | `range(len())`, `if` | 파이썬 프로그래밍 6강, 7강 |
@@ -83,7 +83,7 @@ Installed 4 packages in 21ms
  + tzdata==2026.6
 ```
 
-`--no-package`는 `main.py` 하나짜리 기본 모양으로 만들어요. uv 0.12부터는 이 옵션 없이 치면 `main.py` 대신 `src/` 폴더가 생겨요. `uv add --dev ipykernel`의 출력은 길어서 줄였어요. 경로, 시간, 버전 숫자는 컴퓨터마다 달라요. VS Code로 `ml-basics` 폴더를 열고 `pandas.ipynb`를 만든 뒤, 오른쪽 위 커널에서 `.venv`를 골라요(터미널과 Git 10강).
+`--no-package`는 `main.py` 하나짜리 기본 모양으로 만들어요. uv 0.12부터는 이 옵션 없이 치면 `main.py` 대신 `src/` 폴더가 생겨요. `uv add --dev ipykernel`의 출력은 길어서 줄였어요. 경로, 시간, 버전 숫자는 컴퓨터마다 달라요. VS Code로 `ml-basics` 폴더를 열고 `pandas.ipynb`를 만든 뒤, 오른쪽 위 커널에서 `.venv`를 골라요(터미널과 Git 11강).
 
 ### 2. 지출 데이터 넣기
 
