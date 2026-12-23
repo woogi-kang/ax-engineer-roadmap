@@ -90,10 +90,11 @@
   {
    "id": "r3c1",
    "chain": "r3",
-   "code": "names = [\"latte\", \"tea\", \"coffee\"]\nprint([len(m) for m in names])\nprint([m[0] for m in names])\nprint([n * n for n in range(1, 6)])",
+   "code": "names = [\"latte\", \"tea\", \"coffee\"]\nprint([len(m) for m in names])\nprint([m[0] for m in names])\nprint([c for c in \"tea\"])\nprint([n * n for n in range(1, 6)])",
    "expect": [
     "[5, 3, 6]",
     "['l', 't', 'c']",
+    "['t', 'e', 'a']",
     "[1, 4, 9, 16, 25]"
    ],
    "page": 13,

@@ -602,7 +602,7 @@
           "[]",
           "[]"
         ],
-        "왼쪽 결과는 [x for x in scores if x >= 60], 오른쪽은 [x if x >= 60 else 0 for x in scores]로 만들어요."
+        "가운데 칸은 [x for x in scores if x >= 60], 오른쪽 칸은 [x if x >= 60 else 0 for x in scores]로 만들어요."
       ],
       [
         "첫 점수",
