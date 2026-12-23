@@ -103,7 +103,7 @@
    "page": 15,
    "part": "네 칸으로 세기 (혼동 행렬)",
    "title": "예약 500건에서 놓침과 헛알림을 바로잡기",
-   "code": "tp, fn, fp, tn = 0, 0, 0, 0\nfor chance, gone in zip(proba, y_val):\n    alarm = chance >= 0.5\n    if alarm and gone:\n        tp += 1\n    elif alarm:\n        fn += 1\n    elif gone:\n        fp += 1\n    else:\n        tn += 1\n\nprint(\"찾음\", tp, \"놓침\", fn, \"헛알림\", fp, \"넘김\", tn)",
+   "code": "tp, fn, fp, tn = 0, 0, 0, 0\nfor i in range(len(proba)):\n    alarm = proba[i] >= 0.5\n    gone = y_val[i]\n    if alarm and gone:\n        tp += 1\n    elif alarm:\n        fn += 1\n    elif gone:\n        fp += 1\n    else:\n        tn += 1\n\nprint(\"찾음\", tp, \"놓침\", fn, \"헛알림\", fp, \"넘김\", tn)",
    "expect": [
     "찾음 0 놓침 32 헛알림 2 넘김 466"
    ],
@@ -175,7 +175,7 @@
    "page": 25,
    "part": "기준 옮기기 (threshold)",
    "title": "기준을 바꿔 가며 예약 500건 채점하기",
-   "code": "for t in [0.02, 0.05, 0.1, 0.2, 0.3, 0.5]:\n    alarms = [gone for chance, gone in zip(proba, y_val) if chance >= t]\n    found = sum(alarms)\n    print(t, \"알림\", len(alarms), \"찾음\", found, f\"정밀도 {found / len(alarms):.1%} 재현율 {found / sum(y_val):.1%}\")",
+   "code": "for t in [0.02, 0.05, 0.1, 0.2, 0.3, 0.5]:\n    alarms = [y_val[i] for i in range(len(proba)) if proba[i] >= t]\n    found = sum(alarms)\n    print(t, \"알림\", len(alarms), \"찾음\", found, f\"정밀도 {found / len(alarms):.1%} 재현율 {found / sum(y_val):.1%}\")",
    "expect": [
     "0.02 알림 242 찾음 30 정밀도 12.4% 재현율 93.8%",
     "0.05 알림 152 찾음 30 정밀도 19.7% 재현율 93.8%",
@@ -202,7 +202,7 @@
    "page": 29,
    "part": "무엇을 볼지 정하기",
    "title": "재현율 80%를 지키는 가장 높은 기준 찾기",
-   "code": "def recall(t):\n    found = [chance >= t for chance, gone in zip(proba, y_val) if gone]\n    return sum(found) / len(found)\n\ndef pick():\n    best = 0.01\n    for i in range(1, 51):\n        t = i / 100\n        if recall(t) >= 0.8:\n            return t\n    return best\n\nbest = pick()\ncalls = sum(chance >= best for chance in proba)\nprint(\"기준:\", best, \"전화할 예약:\", calls, f\"재현율: {recall(best):.1%}\")",
+   "code": "def recall(t):\n    found = [proba[i] >= t for i in range(len(proba)) if y_val[i]]\n    return sum(found) / len(found)\n\ndef pick():\n    best = 0.01\n    for i in range(1, 51):\n        t = i / 100\n        if recall(t) >= 0.8:\n            return t\n    return best\n\nbest = pick()\ncalls = sum(chance >= best for chance in proba)\nprint(\"기준:\", best, \"전화할 예약:\", calls, f\"재현율: {recall(best):.1%}\")",
    "expect": [
     "기준: 0.09 전화할 예약: 113 재현율: 81.2%"
    ],

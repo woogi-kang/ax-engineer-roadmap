@@ -190,11 +190,10 @@
    "code": [
     "proba = [0.9, 0.6, 0.4, 0.35, 0.2, 0.1]",
     "noshow = [False, True, True, True, False, False]",
-    "def alarms(t): return [n for p, n in zip(proba, noshow) if p >= t]",
-    "high = alarms(0.5)",
-    "low = alarms(0.3)"
+    "high = [noshow[i] for i in range(6) if proba[i] >= 0.5]",
+    "low = [noshow[i] for i in range(6) if proba[i] >= 0.3]"
    ],
-   "intro": "예약 6건의 노쇼 확률과 실제로 안 왔는지예요. alarms(t)는 기준 t를 넘어 알린 예약만 모아 와요. True가 진짜 노쇼예요.",
+   "intro": "예약 6건의 노쇼 확률과 실제로 안 왔는지예요. high와 low에는 기준을 넘어 알린 예약의 실제 값만 모여요. True가 진짜 노쇼예요.",
    "steps": [
     {
      "line": 1,
@@ -221,7 +220,7 @@
      "note": "실제 노쇼는 세 명이에요. 확률이 가장 높은 손님은 왔어요."
     },
     {
-     "line": 4,
+     "line": 3,
      "rows": [
       {
        "name": "high",
@@ -231,7 +230,7 @@
      "note": "기준 0.5를 넘은 두 건 가운데 한 건이 진짜예요. 정밀도 50%, 재현율은 셋 중 하나라 33%예요."
     },
     {
-     "line": 5,
+     "line": 4,
      "rows": [
       {
        "name": "high",
@@ -261,9 +260,8 @@
     "code": [
      "proba = [0.9, 0.6, 0.4, 0.35, 0.2, 0.1]",
      "noshow = [False, True, True, True, False, False]",
-     "def alarms(t): return [n for p, n in zip(proba, noshow) if p >= t]",
-     "high = alarms(0.5)",
-     "low = alarms(0.05)"
+     "high = [noshow[i] for i in range(6) if proba[i] >= 0.5]",
+     "low = [noshow[i] for i in range(6) if proba[i] >= 0.05]"
     ],
     "rows": [
      {
@@ -296,12 +294,13 @@
    "code": [
     "import random",
     "random.seed(1)",
-    "def toss(): return sum(random.choices([0, 1], k=10))",
+    "def toss():",
+    "    return sum(random.choices([0, 1], k=10))",
     "first = [toss() for person in range(50)]",
     "top = max(first)",
     "again = sum(toss() for i in range(1000)) / 1000"
    ],
-   "intro": "50명이 저마다 동전 열 번을 찍어서 맞혀요. 모두 찍는 것이라 실력은 똑같아요. toss()는 열 번 가운데 맞힌 횟수예요.",
+   "intro": "50명이 저마다 동전 열 번을 찍어서 맞혀요. 모두 찍는 것이라 실력은 똑같아요. toss()는 0과 1 가운데 하나를 열 번 뽑아서 1(맞힘)이 나온 횟수를 세요.",
    "steps": [
     {
      "line": 2,
@@ -309,7 +308,7 @@
      "note": "다시 돌려도 같은 결과가 나오게 씨앗 값을 정해요."
     },
     {
-     "line": 5,
+     "line": 6,
      "rows": [
       {
        "name": "top",
@@ -319,7 +318,7 @@
      "note": "50명 가운데 1등은 열 번에 8번을 맞혔어요. 이 점수만 보면 실력이 있어 보여요."
     },
     {
-     "line": 6,
+     "line": 7,
      "rows": [
       {
        "name": "top",
@@ -349,8 +348,10 @@
     "code": [
      "import random",
      "random.seed(1)",
-     "def toss(): return sum(random.choices([0, 1], k=10))",
-     "def best_of(n): return max(toss() for person in range(n))",
+     "def toss():",
+     "    return sum(random.choices([0, 1], k=10))",
+     "def best_of(n):",
+     "    return max(toss() for person in range(n))",
      "few = sum(best_of(5) for i in range(200)) / 200",
      "many = sum(best_of(50) for i in range(200)) / 200"
     ],
