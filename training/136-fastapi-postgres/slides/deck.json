@@ -1,0 +1,101 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-21T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "PostgreSQL에 저장하기",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "lost",
+    "file_db",
+    "big",
+    "borrow",
+    "prep",
+    "tables",
+    "rows",
+    "uv_add",
+    "dsn",
+    "get_conn",
+    "depends",
+    "ret",
+    "read",
+    "cols",
+    "where",
+    "one",
+    "insert",
+    "update",
+    "delete",
+    "orders",
+    "inject",
+    "tx",
+    "tx_demo",
+    "fk500",
+    "fk400",
+    "e_conn",
+    "e_pw",
+    "e_table",
+    "e_quote",
+    "x_restart",
+    "x_psql",
+    "x_lesson2",
+    "trouble",
+    "recap"
+  ],
+  "sections": {
+    "p1": {
+      "description": "왜 데이터베이스에 저장하나요",
+      "start": "why"
+    },
+    "p2": {
+      "description": "큰 그림",
+      "start": "big"
+    },
+    "p3": {
+      "description": "데이터베이스 준비하기",
+      "start": "prep"
+    },
+    "p4": {
+      "description": "연결을 빌려주는 get_conn",
+      "start": "get_conn"
+    },
+    "p5": {
+      "description": "함수마다 SQL로 바꾸기",
+      "start": "read"
+    },
+    "p6": {
+      "description": "트랜잭션과 오류 잡기",
+      "start": "tx"
+    },
+    "p7": {
+      "description": "자주 나는 오류",
+      "start": "e_conn"
+    },
+    "p8": {
+      "description": "실제 상황",
+      "start": "x_restart"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

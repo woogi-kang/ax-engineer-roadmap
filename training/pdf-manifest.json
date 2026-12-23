@@ -525,10 +525,31 @@
     "htmlSha256": "4ba0292453a75ee46f23d1c948b4d606addb721ac5b91a41acf44260ae7e9862"
   },
   "178-retry-idempotency/retry-idempotency-slides.pdf": {
-    "htmlSha256": "7590fb8a929d68c59a8514a4e3db9666f1b5557fd31f3bbabf519e034096fba3"
+    "htmlSha256": "90a49764e0fa5e7da95f38ec95bf428485f35a19be00e6a8af0d5b1e50ca3bb2"
   },
   "179-classification-metrics/classification-metrics-slides.pdf": {
     "htmlSha256": "d6ad25de6870cd0efbdb0a7d56ab458893197e450dd557ec69eb3664b8bca65d"
+  },
+  "131-fastapi-first/fastapi-first-slides.pdf": {
+    "htmlSha256": "161a76f2695176fefc5a8583ab8a371446d99d97e1ed6a0bd69a2ce49482ca20"
+  },
+  "132-fastapi-params/fastapi-params-slides.pdf": {
+    "htmlSha256": "a619e84907799466d65eec0e324d1bc24f1e1b63d950b408fa15494732ce83b7"
+  },
+  "135-fastapi-crud/fastapi-crud-slides.pdf": {
+    "htmlSha256": "0d24b067b9fd1fb26b31fea4cec00cc5cf23a2ad4a7f9bca0af57b0ed42ef503"
+  },
+  "136-fastapi-postgres/fastapi-postgres-slides.pdf": {
+    "htmlSha256": "76ecd9e5e7ff1a67ceb8f5faccb589a51ef94fb9f41d648162ff94edd04dc9e2"
+  },
+  "137-fastapi-frontend/fastapi-frontend-slides.pdf": {
+    "htmlSha256": "6215ed0db6f14cd0601e86c5ae373ece9c214161854bf7846eb67ebb50eff605"
+  },
+  "133-fastapi-body/fastapi-body-slides.pdf": {
+    "htmlSha256": "33194c017815018c7b37d082dd1d2c3136259adcad4a9a0fef69e6e316322e86"
+  },
+  "134-fastapi-errors/fastapi-errors-slides.pdf": {
+    "htmlSha256": "61f102b5aafaffb41768aab6e772f6d6a987167a3a2c6bea654c725225d26895"
   },
   "180-why-local-llm/why-local-llm-slides.pdf": {
     "htmlSha256": "0c4b4e2870946d481da107f276dcd0961a4e329e314dddf0cc9f38cea3bf4abb"

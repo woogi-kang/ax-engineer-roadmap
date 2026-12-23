@@ -1,0 +1,1593 @@
+{
+ "versions": {
+  "uv": "uv 0.14.0 (5fa93ac02 2026-12-17 aarch64-apple-darwin)",
+  "python": "Python 3.15.3",
+  "curl": "curl 8.7.1 (x86_64-apple-darwin25.0) libcurl/8.7.1 (SecureTransport) LibreSSL/3.3.6 zlib/1.2.12 nghttp2/1.68.1",
+  "psql": "psql (PostgreSQL) 18.6 (Debian 18.6-1.pgdg13+2)",
+  "server": "18.6 (Debian 18.6-1.pgdg13+2)",
+  "packages": {}
+ },
+ "scenes": {
+  "why": [
+   {
+    "start": [
+     " ⚡️ Starting FastAPI in development mode",
+     " 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)",
+     " 💡 You can configure an entrypoint in pyproject.toml for this app with:",
+     "    [tool.fastapi]",
+     "    entrypoint = \"main:app\"",
+     " 🌐 Server started at http://127.0.0.1:8000",
+     "    Documentation at http://127.0.0.1:8000/docs",
+     "  Logs:",
+     " ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [7364] using WatchFiles",
+     " ▕  Started server process [8687]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
+    ]
+   },
+   {
+    "cmd": "curl -i -X POST localhost:8000/menus -H \"Content-Type: application/json\" -d '{\"name\": \"유자차\", \"price\": 5200}'",
+    "out": "HTTP/1.1 201 Created\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:31:09 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 56\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":5,\"name\":\"유자차\",\"price\":5200,\"soldOut\":false}",
+    "server": [
+     " ▕  127.0.0.1:61157 - \"POST /menus HTTP/1.1\" 201"
+    ]
+   },
+   {
+    "cmd": "curl -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 5, \"qty\": 1}'",
+    "out": "{\"id\":1,\"menuId\":5,\"qty\":1,\"status\":\"접수\"}",
+    "server": [
+     " ▕  127.0.0.1:61159 - \"POST /orders HTTP/1.1\" 201"
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/menus",
+    "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false},{\"id\":5,\"name\":\"유자차\",\"price\":5200,\"soldOut\":false}]",
+    "server": [
+     " ▕  127.0.0.1:61163 - \"GET /menus HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "cmd": "(main.py 저장)",
+    "out": "",
+    "server": [
+     " ▕  WatchFiles detected changes in 'main.py'. Reloading...",
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [8687]",
+     " ▕  Started server process [10433]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/menus",
+    "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
+    "server": [
+     " ▕  127.0.0.1:61186 - \"GET /menus HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/orders",
+    "out": "[]",
+    "server": [
+     " ▕  127.0.0.1:61188 - \"GET /orders HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "stopped": [
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [10433]",
+     " ▕  Stopping reloader process [7364]"
+    ]
+   }
+  ],
+  "uv_add": [
+   {
+    "cmd": "uv add \"psycopg[binary]\"",
+    "out": "⠋ Resolving dependencies...                                                                                                                                                                             \r\u001b[2K⠙ Resolving dependencies...                                                                                                                                                                             \r\u001b[2K⠋ Resolving dependencies...                                                                                                                                                                             \r\u001b[2K⠙ Resolving dependencies...                                                                                                                                                                             \r\u001b[2K⠋ Resolving dependencies...                                                                                                                                                                             \r\u001b[2K⠙ Resolving dependencies...                                                                                                                                                                             \r\u001b[2K⠙ cafe-api==0.1.0                                                                                                                                                                                       \r\u001b[2K⠙ fastapi==0.168.3                                                                                                                                                                                      \r\u001b[2K⠙ fastapi==0.168.3                                                                                                                                                                                      \r\u001b[2K⠙ psycopg==3.3.10                                                                                                                                                                                       \r\u001b[2K⠙ psycopg==3.3.10                                                                                                                                                                                       \r\u001b[2K⠙ psycopg-binary==3.3.10                                                                                                                                                                                \r\u001b[2K⠙ psycopg-binary==3.3.10                                                                                                                                                                                \r\u001b[2K⠙ annotated-doc==0.0.7                                                                                                                                                                                  \r\u001b[2K⠙ anyio==4.16.0                                                                                                                                                                                         \r\u001b[2K⠙ opentelemetry-api==1.46.2                                                                                                                                                                             \r\u001b[2K⠙ pydantic==2.14.4                                                                                                                                                                                      \r\u001b[2K⠙ pydantic-core==2.50.5                                                                                                                                                                                 \r\u001b[2K⠙ starlette==1.11.2                                                                                                                                                                                     \r\u001b[2K⠙ typing-extensions==4.16.0                                                                                                                                                                             \r\u001b[2K⠙ typing-inspection==0.4.5                                                                                                                                                                              \r\u001b[2K⠙ email-validator==2.4.0                                                                                                                                                                                \r\u001b[2K⠙ fastapi-cli==0.0.34                                                                                                                                                                                   \r\u001b[2K⠙ fastapi-cli==0.0.34                                                                                                                                                                                   \r\u001b[2K⠙ fastar==0.12.0                                                                                                                                                                                        \r\u001b[2KResolved 65 packages in 103ms\n⠋ Resolving dependencies...                                                                                                                                                                             \r\u001b[2K⠙ Resolving dependencies...                                                                                                                                                                             \r\u001b[2K⠋ Resolving dependencies...                                                                                                                                                                             \r\u001b[2K⠙ Resolving dependencies...                                                                                                                                                                             \r\u001b[2K⠋ Resolving dependencies...                                                                                                                                                                             \r\u001b[2K⠙ Resolving dependencies...                                                                                                                                                                             \r\u001b[2K⠙ cafe-api==0.1.0                                                                                                                                                                                       \r\u001b[2K⠙ fastapi==0.168.3                                                                                                                                                                                      \r\u001b[2K⠙ fastapi==0.168.3                                                                                                                                                                                      \r\u001b[2K⠙ psycopg==3.3.10                                                                                                                                                                                       \r\u001b[2K⠙ psycopg==3.3.10                                                                                                                                                                                       \r\u001b[2K⠙ psycopg-binary==3.3.10                                                                                                                                                                                \r\u001b[2K⠙ psycopg-binary==3.3.10                                                                                                                                                                                \r\u001b[2K⠙ annotated-doc==0.0.7                                                                                                                                                                                  \r\u001b[2K⠙ anyio==4.16.0                                                                                                                                                                                         \r\u001b[2K⠙ opentelemetry-api==1.46.2                                                                                                                                                                             \r\u001b[2K⠙ pydantic==2.14.4                                                                                                                                                                                      \r\u001b[2K⠙ pydantic-core==2.50.5                                                                                                                                                                                 \r\u001b[2K⠙ starlette==1.11.2                                                                                                                                                                                     \r\u001b[2K⠙ typing-extensions==4.16.0                                                                                                                                                                             \r\u001b[2K⠙ typing-inspection==0.4.5                                                                                                                                                                              \r\u001b[2K⠙ email-validator==2.4.0                                                                                                                                                                                \r\u001b[2K⠙ fastapi-cli==0.0.34                                                                                                                                                                                   \r\u001b[2K⠙ fastapi-cli==0.0.34                                                                                                                                                                                   \r\u001b[2K░░░░░░░░░░░░░░░░░░░░ [0/0] Installing wheels...                                                                                                                                                         \r\u001b[2K░░░░░░░░░░░░░░░░░░░░ [0/2] Installing wheels...                                                                                                                                                         \r\u001b[2K░░░░░░░░░░░░░░░░░░░░ [0/2] psycopg-binary==3.3.10                                                                                                                                                       \r\u001b[2K██████████░░░░░░░░░░ [1/2] psycopg-binary==3.3.10                                                                                                                                                       \r\u001b[2K██████████░░░░░░░░░░ [1/2] psycopg==3.3.10                                                                                                                                                              \r\u001b[2K████████████████████ [2/2] psycopg==3.3.10                                                                                                                                                              \r\u001b[2KInstalled 2 packages in 4ms\n + psycopg==3.3.10\n + psycopg-binary==3.3.10"
+   },
+   {
+    "cmd": "cat pyproject.toml",
+    "out": "[project]\nname = \"cafe-api\"\nversion = \"0.1.0\"\ndescription = \"Add your description here\"\nreadme = \"README.md\"\nrequires-python = \">=3.15\"\ndependencies = [\n    \"fastapi[standard]>=0.168.3\",\n    \"psycopg[binary]>=3.3.10\",\n]"
+   }
+  ],
+  "load": [
+   {
+    "cmd": "curl -O https://axroadmap.com/decks/136-fastapi-postgres/cafe.sql",
+    "out": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\r100   635  100   635    0     0   133k      0 --:--:-- --:--:-- --:--:--  155k"
+   },
+   {
+    "cmd": "ls",
+    "out": "README.md\tcafe.sql\tmain.py\t\tpyproject.toml\tuv.lock"
+   },
+   {
+    "cmd": "docker exec -i my-pg psql -U postgres -d shop_demo < cafe.sql",
+    "out": "DROP TABLE\nDROP TABLE\nNOTICE:  table \"orders\" does not exist, skipping\nNOTICE:  table \"menus\" does not exist, skipping\nCREATE TABLE\nCREATE TABLE\nINSERT 0 4"
+   },
+   {
+    "cmd": "docker exec -i my-pg psql -U postgres -d shop_demo < cafe.sql",
+    "out": "DROP TABLE\nDROP TABLE\nCREATE TABLE\nCREATE TABLE\nINSERT 0 4",
+    "note": "second run"
+   },
+   {
+    "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo -c \"SELECT * FROM menus\"",
+    "out": " id |    name    | price | sold_out \n----+------------+-------+----------\n  1 | 아메리카노 |  4500 | f\n  2 | 라떼       |  5000 | t\n  3 | 모카       |  5500 | f\n  4 | 녹차       |  4800 | f\n(4 rows)"
+   },
+   {
+    "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo -c \"\\d orders\"",
+    "out": "                          Table \"public.orders\"\n Column  |  Type   | Collation | Nullable |           Default            \n---------+---------+-----------+----------+------------------------------\n id      | integer |           | not null | generated always as identity\n menu_id | integer |           | not null | \n qty     | integer |           | not null | \n status  | text    |           | not null | '접수'::text\nIndexes:\n    \"orders_pkey\" PRIMARY KEY, btree (id)\nCheck constraints:\n    \"orders_qty_check\" CHECK (qty >= 1 AND qty <= 10)\nForeign-key constraints:\n    \"orders_menu_id_fkey\" FOREIGN KEY (menu_id) REFERENCES menus(id)"
+   },
+   {
+    "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo -c 'SELECT id, sold_out AS soldOut FROM menus WHERE id = 2'",
+    "out": " id | soldout \n----+---------\n  2 | t\n(1 row)"
+   },
+   {
+    "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo -c 'SELECT id, sold_out AS \"soldOut\" FROM menus WHERE id = 2'",
+    "out": " id | soldOut \n----+---------\n  2 | t\n(1 row)"
+   }
+  ],
+  "final": [
+   {
+    "start": [
+     " ⚡️ Starting FastAPI in development mode",
+     " 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)",
+     " 💡 You can configure an entrypoint in pyproject.toml for this app with:",
+     "    [tool.fastapi]",
+     "    entrypoint = \"main:app\"",
+     " 🌐 Server started at http://127.0.0.1:8000",
+     "    Documentation at http://127.0.0.1:8000/docs",
+     "  Logs:",
+     " ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [13043] using WatchFiles",
+     " ▕  Started server process [14615]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/menus",
+    "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
+    "server": [
+     " ▕  127.0.0.1:61446 - \"GET /menus HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/menus/2",
+    "out": "{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true}",
+    "server": [
+     " ▕  127.0.0.1:61452 - \"GET /menus/2 HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "cmd": "curl -i localhost:8000/menus/9",
+    "out": "HTTP/1.1 404 Not Found\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:31:58 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 37\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"9번 메뉴는 없어요\"}",
+    "server": [
+     " ▕  127.0.0.1:61464 - \"GET /menus/9 HTTP/1.1\" 404"
+    ]
+   },
+   {
+    "cmd": "curl \"localhost:8000/menus?maxPrice=5000\"",
+    "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
+    "server": [
+     " ▕  127.0.0.1:61476 - \"GET /menus?maxPrice=5000 HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "cmd": "curl -i -X POST localhost:8000/menus -H \"Content-Type: application/json\" -d '{\"name\": \"유자차\", \"price\": 5200}'",
+    "out": "HTTP/1.1 201 Created\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:32:00 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 56\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":5,\"name\":\"유자차\",\"price\":5200,\"soldOut\":false}",
+    "server": [
+     " ▕  127.0.0.1:61489 - \"POST /menus HTTP/1.1\" 201"
+    ]
+   },
+   {
+    "cmd": "curl -X PUT localhost:8000/menus/5 -H \"Content-Type: application/json\" -d '{\"name\": \"유자차\", \"price\": 5500}'",
+    "out": "{\"id\":5,\"name\":\"유자차\",\"price\":5500,\"soldOut\":false}",
+    "server": [
+     " ▕  127.0.0.1:61496 - \"PUT /menus/5 HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "cmd": "curl -i -X PUT localhost:8000/menus/9 -H \"Content-Type: application/json\" -d '{\"name\": \"유자차\", \"price\": 5500}'",
+    "out": "HTTP/1.1 404 Not Found\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:32:02 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 37\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"9번 메뉴는 없어요\"}",
+    "server": [
+     " ▕  127.0.0.1:61500 - \"PUT /menus/9 HTTP/1.1\" 404"
+    ]
+   },
+   {
+    "cmd": "curl -i -X DELETE localhost:8000/menus/5",
+    "out": "HTTP/1.1 204 No Content\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:32:03 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r",
+    "server": [
+     " ▕  127.0.0.1:61512 - \"DELETE /menus/5 HTTP/1.1\" 204"
+    ]
+   },
+   {
+    "cmd": "curl -i -X DELETE localhost:8000/menus/5",
+    "out": "HTTP/1.1 404 Not Found\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:32:05 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 37\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"5번 메뉴는 없어요\"}",
+    "server": [
+     " ▕  127.0.0.1:61516 - \"DELETE /menus/5 HTTP/1.1\" 404"
+    ]
+   },
+   {
+    "cmd": "curl -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}'",
+    "out": "{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}",
+    "server": [
+     " ▕  127.0.0.1:61528 - \"POST /orders HTTP/1.1\" 201"
+    ]
+   },
+   {
+    "cmd": "curl -i -X DELETE localhost:8000/menus/1",
+    "out": "HTTP/1.1 400 Bad Request\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:32:07 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 88\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"주문이 있는 메뉴는 지울 수 없어요. 품절로 바꿔 주세요\"}",
+    "server": [
+     " ▕  127.0.0.1:61539 - \"DELETE /menus/1 HTTP/1.1\" 400"
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/orders",
+    "out": "[{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}]",
+    "server": [
+     " ▕  127.0.0.1:61551 - \"GET /orders HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "stopped": [
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [14615]",
+     " ▕  Stopping reloader process [13043]"
+    ]
+   }
+  ],
+  "return": [
+   {
+    "start": [
+     " ⚡️ Starting FastAPI in development mode",
+     " 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)",
+     " 💡 You can configure an entrypoint in pyproject.toml for this app with:",
+     "    [tool.fastapi]",
+     "    entrypoint = \"main:app\"",
+     " 🌐 Server started at http://127.0.0.1:8000",
+     "    Documentation at http://127.0.0.1:8000/docs",
+     "  Logs:",
+     " ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [17919] using WatchFiles",
+     " ▕  Started server process [19302]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
+    ]
+   },
+   {
+    "cmd": "curl -i localhost:8000/menus",
+    "out": "HTTP/1.1 500 Internal Server Error\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:32:27 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 21\r\n\u001b[1mcontent-type\u001b[0m: text/plain; charset=utf-8\r\n\r\nInternal Server Error",
+    "server": [
+     " ▕  127.0.0.1:61721 - \"GET /menus HTTP/1.1\" 500",
+     " ▕  Exception in ASGI application",
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/protocols/http/httptools_impl.py\", line 437, in run_asgi",
+     "    result = await app(  # type: ignore[func-returns-value]",
+     "             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "        self.scope, self.receive, self.send",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/middleware/proxy_headers.py\", line 63, in __call__",
+     "    return await self.app(scope, receive, send)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/applications.py\", line 1222, in __call__",
+     "    await super().__call__(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/applications.py\", line 96, in __call__",
+     "    await self.middleware_stack(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 186, in __call__",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 164, in __call__",
+     "    await self.app(scope, receive, _send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/telemetry/_asgi.py\", line 164, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/_body_limit.py\", line 80, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/exceptions.py\", line 63, in __call__",
+     "    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "    await app(scope, receive, sender)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/middleware/asyncexitstack.py\", line 18, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/routing.py\", line 697, in __call__",
+     "    await self.middleware_stack(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 2965, in app",
+     "    await route.handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1381, in handle",
+     "    await super().handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/routing.py\", line 303, in handle",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 179, in app",
+     "    await wrap_app_handling_exceptions(app, request)(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "    await app(scope, receive, sender)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 165, in app",
+     "    response = await f(request)",
+     "               ^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 769, in app",
+     "    raw_response = await run_endpoint_function(",
+     "                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    ...<3 lines>...",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 390, in run_endpoint_function",
+     "    return await run_in_threadpool(",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^",
+     "        _run_sync_endpoint, function=dependant.call, arguments=values",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/concurrency.py\", line 34, in run_in_threadpool",
+     "    return await anyio.to_thread.run_sync(func)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/to_thread.py\", line 65, in run_sync",
+     "    return await get_async_backend().run_sync_in_worker_thread(",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py\", line 2779, in run_sync_in_worker_thread",
+     "    return await future",
+     "           ^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py\", line 1124, in run",
+     "    result = context.run(func, *args)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/telemetry/_api.py\", line 251, in _run_sync_endpoint",
+     "    return function(**arguments)",
+     "  File \"/Users/haneul/cafe-api/main.py\", line 52, in read_menus",
+     "    return conn.execute(f\"SELECT {MENU_COLS} FROM menus ORDER BY id\").fetchall()",
+     "           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/psycopg/connection.py\", line 316, in execute",
+     "    raise ex.with_traceback(None)",
+     "psycopg.OperationalError: the connection is closed"
+    ]
+   },
+   {
+    "stopped": [
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [19302]",
+     " ▕  Stopping reloader process [17919]"
+    ]
+   }
+  ],
+  "noquote": [
+   {
+    "start": [
+     " ⚡️ Starting FastAPI in development mode",
+     " 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)",
+     " 💡 You can configure an entrypoint in pyproject.toml for this app with:",
+     "    [tool.fastapi]",
+     "    entrypoint = \"main:app\"",
+     " 🌐 Server started at http://127.0.0.1:8000",
+     "    Documentation at http://127.0.0.1:8000/docs",
+     "  Logs:",
+     " ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [20775] using WatchFiles",
+     " ▕  Started server process [21830]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
+    ]
+   },
+   {
+    "cmd": "curl -i localhost:8000/menus",
+    "out": "HTTP/1.1 500 Internal Server Error\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:32:46 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 21\r\n\u001b[1mcontent-type\u001b[0m: text/plain; charset=utf-8\r\n\r\nInternal Server Error",
+    "server": [
+     " ▕  127.0.0.1:61817 - \"GET /menus HTTP/1.1\" 500",
+     " ▕  Exception in ASGI application",
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/protocols/http/httptools_impl.py\", line 437, in run_asgi",
+     "    result = await app(  # type: ignore[func-returns-value]",
+     "             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "        self.scope, self.receive, self.send",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/middleware/proxy_headers.py\", line 63, in __call__",
+     "    return await self.app(scope, receive, send)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/applications.py\", line 1222, in __call__",
+     "    await super().__call__(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/applications.py\", line 96, in __call__",
+     "    await self.middleware_stack(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 186, in __call__",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 164, in __call__",
+     "    await self.app(scope, receive, _send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/telemetry/_asgi.py\", line 164, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/_body_limit.py\", line 80, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/exceptions.py\", line 63, in __call__",
+     "    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "    await app(scope, receive, sender)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/middleware/asyncexitstack.py\", line 18, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/routing.py\", line 697, in __call__",
+     "    await self.middleware_stack(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 2965, in app",
+     "    await route.handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1381, in handle",
+     "    await super().handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/routing.py\", line 303, in handle",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 179, in app",
+     "    await wrap_app_handling_exceptions(app, request)(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "    await app(scope, receive, sender)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 165, in app",
+     "    response = await f(request)",
+     "               ^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 791, in app",
+     "    content = await serialize_response(",
+     "              ^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    ...<11 lines>...",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 359, in serialize_response",
+     "    raise ResponseValidationError(",
+     "    ...<3 lines>...",
+     "    )",
+     "fastapi.exceptions.ResponseValidationError: 4 validation errors:",
+     "  {'type': 'missing', 'loc': ('response', 0, 'soldOut'), 'msg': 'Field required', 'input': {'id': 1, 'name': '아메리카노', 'price': 4500, 'soldout': False}}",
+     "  {'type': 'missing', 'loc': ('response', 1, 'soldOut'), 'msg': 'Field required', 'input': {'id': 2, 'name': '라떼', 'price': 5000, 'soldout': True}}",
+     "  {'type': 'missing', 'loc': ('response', 2, 'soldOut'), 'msg': 'Field required', 'input': {'id': 3, 'name': '모카', 'price': 5500, 'soldout': False}}",
+     "  {'type': 'missing', 'loc': ('response', 3, 'soldOut'), 'msg': 'Field required', 'input': {'id': 4, 'name': '녹차', 'price': 4800, 'soldout': False}}",
+     "  File \"/Users/haneul/cafe-api/main.py\", line 49, in read_menus",
+     "    GET /menus"
+    ]
+   },
+   {
+    "stopped": [
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [21830]",
+     " ▕  Stopping reloader process [20775]"
+    ]
+   }
+  ],
+  "noquote_psql": [
+   {
+    "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo -c 'SELECT id, name, price, sold_out AS soldOut FROM menus WHERE id = 1'",
+    "out": " id |    name    | price | soldout \n----+------------+-------+---------\n  1 | 아메리카노 |  4500 | f\n(1 row)"
+   }
+  ],
+  "fstring": [
+   {
+    "start": [
+     " ⚡️ Starting FastAPI in development mode",
+     " 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)",
+     " 💡 You can configure an entrypoint in pyproject.toml for this app with:",
+     "    [tool.fastapi]",
+     "    entrypoint = \"main:app\"",
+     " 🌐 Server started at http://127.0.0.1:8000",
+     "    Documentation at http://127.0.0.1:8000/docs",
+     "  Logs:",
+     " ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [23186] using WatchFiles",
+     " ▕  Started server process [24032]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
+    ]
+   },
+   {
+    "cmd": "curl -i -X POST localhost:8000/menus -H \"Content-Type: application/json\" -d '{\"name\": \"유자차\", \"price\": 5200}'",
+    "out": "HTTP/1.1 201 Created\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:33:06 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 56\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":5,\"name\":\"유자차\",\"price\":5200,\"soldOut\":false}",
+    "server": [
+     " ▕  127.0.0.1:61994 - \"POST /menus HTTP/1.1\" 201"
+    ]
+   },
+   {
+    "cmd": "curl -i -X POST localhost:8000/menus -H \"Content-Type: application/json\" -d '{\"name\": \"유자\\u0027차\", \"price\": 5200}'",
+    "out": "HTTP/1.1 500 Internal Server Error\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:33:07 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 21\r\n\u001b[1mcontent-type\u001b[0m: text/plain; charset=utf-8\r\n\r\nInternal Server Error",
+    "server": [
+     " ▕  127.0.0.1:61998 - \"POST /menus HTTP/1.1\" 500",
+     " ▕  Exception in ASGI application",
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/protocols/http/httptools_impl.py\", line 437, in run_asgi",
+     "    result = await app(  # type: ignore[func-returns-value]",
+     "             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "        self.scope, self.receive, self.send",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/middleware/proxy_headers.py\", line 63, in __call__",
+     "    return await self.app(scope, receive, send)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/applications.py\", line 1222, in __call__",
+     "    await super().__call__(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/applications.py\", line 96, in __call__",
+     "    await self.middleware_stack(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 186, in __call__",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 164, in __call__",
+     "    await self.app(scope, receive, _send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/telemetry/_asgi.py\", line 164, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/_body_limit.py\", line 80, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/exceptions.py\", line 63, in __call__",
+     "    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "    await app(scope, receive, sender)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/middleware/asyncexitstack.py\", line 18, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/routing.py\", line 697, in __call__",
+     "    await self.middleware_stack(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 2965, in app",
+     "    await route.handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1381, in handle",
+     "    await super().handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/routing.py\", line 303, in handle",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 179, in app",
+     "    await wrap_app_handling_exceptions(app, request)(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "    await app(scope, receive, sender)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 165, in app",
+     "    response = await f(request)",
+     "               ^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 769, in app",
+     "    raw_response = await run_endpoint_function(",
+     "                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    ...<3 lines>...",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 390, in run_endpoint_function",
+     "    return await run_in_threadpool(",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^",
+     "        _run_sync_endpoint, function=dependant.call, arguments=values",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/concurrency.py\", line 34, in run_in_threadpool",
+     "    return await anyio.to_thread.run_sync(func)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/to_thread.py\", line 65, in run_sync",
+     "    return await get_async_backend().run_sync_in_worker_thread(",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py\", line 2779, in run_sync_in_worker_thread",
+     "    return await future",
+     "           ^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py\", line 1124, in run",
+     "    result = context.run(func, *args)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/telemetry/_api.py\", line 251, in _run_sync_endpoint",
+     "    return function(**arguments)",
+     "  File \"/Users/haneul/cafe-api/main.py\", line 72, in create_menu",
+     "    return conn.execute(sql).fetchone()",
+     "           ~~~~~~~~~~~~^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/psycopg/connection.py\", line 316, in execute",
+     "    raise ex.with_traceback(None)",
+     "psycopg.errors.SyntaxError: syntax error at or near \"차\"",
+     "LINE 2: ... INTO menus (name, price, sold_out) VALUES ('유자'차', 5200,...",
+     "                                                             ^"
+    ]
+   },
+   {
+    "stopped": [
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [24032]",
+     " ▕  Stopping reloader process [23186]"
+    ]
+   }
+  ],
+  "percent": [
+   {
+    "start": [
+     " ⚡️ Starting FastAPI in development mode",
+     " 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)",
+     " 💡 You can configure an entrypoint in pyproject.toml for this app with:",
+     "    [tool.fastapi]",
+     "    entrypoint = \"main:app\"",
+     " 🌐 Server started at http://127.0.0.1:8000",
+     "    Documentation at http://127.0.0.1:8000/docs",
+     "  Logs:",
+     " ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [25219] using WatchFiles",
+     " ▕  Started server process [26108]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
+    ]
+   },
+   {
+    "cmd": "curl -i -X POST localhost:8000/menus -H \"Content-Type: application/json\" -d '{\"name\": \"유자\\u0027차\", \"price\": 5200}'",
+    "out": "HTTP/1.1 201 Created\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:33:25 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 57\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":5,\"name\":\"유자'차\",\"price\":5200,\"soldOut\":false}",
+    "server": [
+     " ▕  127.0.0.1:62147 - \"POST /menus HTTP/1.1\" 201"
+    ]
+   },
+   {
+    "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo -c 'SELECT * FROM menus WHERE id = 5'",
+    "out": " id |  name   | price | sold_out \n----+---------+-------+----------\n  5 | 유자'차 |  5200 | f\n(1 row)",
+    "server": []
+   },
+   {
+    "stopped": [
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [26108]",
+     " ▕  Stopping reloader process [25219]"
+    ]
+   }
+  ],
+  "tx": [
+   {
+    "start": [
+     " ⚡️ Starting FastAPI in development mode",
+     " 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)",
+     " 💡 You can configure an entrypoint in pyproject.toml for this app with:",
+     "    [tool.fastapi]",
+     "    entrypoint = \"main:app\"",
+     " 🌐 Server started at http://127.0.0.1:8000",
+     "    Documentation at http://127.0.0.1:8000/docs",
+     "  Logs:",
+     " ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [27057] using WatchFiles",
+     " ▕  Started server process [27845]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
+    ]
+   },
+   {
+    "cmd": "curl -i -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}'",
+    "out": "HTTP/1.1 500 Internal Server Error\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:33:42 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 21\r\n\u001b[1mcontent-type\u001b[0m: text/plain; charset=utf-8\r\n\r\nInternal Server Error",
+    "server": [
+     " ▕  127.0.0.1:62283 - \"POST /orders HTTP/1.1\" 500",
+     " ▕  Exception in ASGI application",
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/protocols/http/httptools_impl.py\", line 437, in run_asgi",
+     "    result = await app(  # type: ignore[func-returns-value]",
+     "             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "        self.scope, self.receive, self.send",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/middleware/proxy_headers.py\", line 63, in __call__",
+     "    return await self.app(scope, receive, send)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/applications.py\", line 1222, in __call__",
+     "    await super().__call__(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/applications.py\", line 96, in __call__",
+     "    await self.middleware_stack(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 186, in __call__",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 164, in __call__",
+     "    await self.app(scope, receive, _send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/telemetry/_asgi.py\", line 164, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/_body_limit.py\", line 80, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/exceptions.py\", line 63, in __call__",
+     "    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "    await app(scope, receive, sender)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/middleware/asyncexitstack.py\", line 18, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/routing.py\", line 697, in __call__",
+     "    await self.middleware_stack(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 2965, in app",
+     "    await route.handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1381, in handle",
+     "    await super().handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/routing.py\", line 303, in handle",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 179, in app",
+     "    await wrap_app_handling_exceptions(app, request)(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "    await app(scope, receive, sender)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 165, in app",
+     "    response = await f(request)",
+     "               ^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 769, in app",
+     "    raw_response = await run_endpoint_function(",
+     "                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    ...<3 lines>...",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 390, in run_endpoint_function",
+     "    return await run_in_threadpool(",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^",
+     "        _run_sync_endpoint, function=dependant.call, arguments=values",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/concurrency.py\", line 34, in run_in_threadpool",
+     "    return await anyio.to_thread.run_sync(func)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/to_thread.py\", line 65, in run_sync",
+     "    return await get_async_backend().run_sync_in_worker_thread(",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py\", line 2779, in run_sync_in_worker_thread",
+     "    return await future",
+     "           ^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py\", line 1124, in run",
+     "    result = context.run(func, *args)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/telemetry/_api.py\", line 251, in _run_sync_endpoint",
+     "    return function(**arguments)",
+     "  File \"/Users/haneul/cafe-api/main.py\", line 119, in create_order",
+     "    print(\"주문 들어옴:\", new[\"menu_id\"])",
+     "                          ~~~^^^^^^^^^^^",
+     "KeyError: 'menu_id'"
+    ]
+   },
+   {
+    "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo -c 'SELECT * FROM orders'",
+    "out": " id | menu_id | qty | status \n----+---------+-----+--------\n(0 rows)",
+    "server": []
+   },
+   {
+    "stopped": [
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [27845]",
+     " ▕  Stopping reloader process [27057]"
+    ]
+   }
+  ],
+  "tx_fixed": [
+   {
+    "start": [
+     " ⚡️ Starting FastAPI in development mode",
+     " 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)",
+     " 💡 You can configure an entrypoint in pyproject.toml for this app with:",
+     "    [tool.fastapi]",
+     "    entrypoint = \"main:app\"",
+     " 🌐 Server started at http://127.0.0.1:8000",
+     "    Documentation at http://127.0.0.1:8000/docs",
+     "  Logs:",
+     " ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [28651] using WatchFiles",
+     " ▕  Started server process [29409]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
+    ]
+   },
+   {
+    "cmd": "curl -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}'",
+    "out": "{\"id\":2,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}",
+    "server": [
+     " ▕  127.0.0.1:62404 - \"POST /orders HTTP/1.1\" 201"
+    ]
+   },
+   {
+    "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo -c 'SELECT * FROM orders'",
+    "out": " id | menu_id | qty | status \n----+---------+-----+--------\n  2 |       1 |   2 | 접수\n(1 row)",
+    "server": []
+   },
+   {
+    "stopped": [
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [29409]",
+     " ▕  Stopping reloader process [28651]"
+    ]
+   }
+  ],
+  "fk500": [
+   {
+    "start": [
+     " ⚡️ Starting FastAPI in development mode",
+     " 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)",
+     " 💡 You can configure an entrypoint in pyproject.toml for this app with:",
+     "    [tool.fastapi]",
+     "    entrypoint = \"main:app\"",
+     " 🌐 Server started at http://127.0.0.1:8000",
+     "    Documentation at http://127.0.0.1:8000/docs",
+     "  Logs:",
+     " ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [30442] using WatchFiles",
+     " ▕  Started server process [31219]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
+    ]
+   },
+   {
+    "cmd": "curl -X POST localhost:8000/menus -H \"Content-Type: application/json\" -d '{\"name\": \"유자차\", \"price\": 5200}'",
+    "out": "{\"id\":5,\"name\":\"유자차\",\"price\":5200,\"soldOut\":false}",
+    "server": [
+     " ▕  127.0.0.1:62551 - \"POST /menus HTTP/1.1\" 201"
+    ]
+   },
+   {
+    "cmd": "curl -i -X DELETE localhost:8000/menus/5",
+    "out": "HTTP/1.1 204 No Content\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:34:17 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r",
+    "server": [
+     " ▕  127.0.0.1:62555 - \"DELETE /menus/5 HTTP/1.1\" 204"
+    ]
+   },
+   {
+    "cmd": "curl -i -X DELETE localhost:8000/menus/5",
+    "out": "HTTP/1.1 404 Not Found\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:34:18 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 37\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"5번 메뉴는 없어요\"}",
+    "server": [
+     " ▕  127.0.0.1:62567 - \"DELETE /menus/5 HTTP/1.1\" 404"
+    ]
+   },
+   {
+    "cmd": "curl -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}'",
+    "out": "{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}",
+    "server": [
+     " ▕  127.0.0.1:62579 - \"POST /orders HTTP/1.1\" 201"
+    ]
+   },
+   {
+    "cmd": "curl -i -X DELETE localhost:8000/menus/1",
+    "out": "HTTP/1.1 500 Internal Server Error\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:34:20 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 21\r\n\u001b[1mcontent-type\u001b[0m: text/plain; charset=utf-8\r\n\r\nInternal Server Error",
+    "server": [
+     " ▕  127.0.0.1:62590 - \"DELETE /menus/1 HTTP/1.1\" 500",
+     " ▕  Exception in ASGI application",
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/protocols/http/httptools_impl.py\", line 437, in run_asgi",
+     "    result = await app(  # type: ignore[func-returns-value]",
+     "             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "        self.scope, self.receive, self.send",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/middleware/proxy_headers.py\", line 63, in __call__",
+     "    return await self.app(scope, receive, send)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/applications.py\", line 1222, in __call__",
+     "    await super().__call__(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/applications.py\", line 96, in __call__",
+     "    await self.middleware_stack(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 186, in __call__",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 164, in __call__",
+     "    await self.app(scope, receive, _send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/telemetry/_asgi.py\", line 164, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/_body_limit.py\", line 80, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/exceptions.py\", line 63, in __call__",
+     "    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "    await app(scope, receive, sender)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/middleware/asyncexitstack.py\", line 18, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/routing.py\", line 697, in __call__",
+     "    await self.middleware_stack(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 2965, in app",
+     "    await route.handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1381, in handle",
+     "    await super().handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/routing.py\", line 303, in handle",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 179, in app",
+     "    await wrap_app_handling_exceptions(app, request)(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "    await app(scope, receive, sender)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 165, in app",
+     "    response = await f(request)",
+     "               ^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 769, in app",
+     "    raw_response = await run_endpoint_function(",
+     "                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    ...<3 lines>...",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 390, in run_endpoint_function",
+     "    return await run_in_threadpool(",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^",
+     "        _run_sync_endpoint, function=dependant.call, arguments=values",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/concurrency.py\", line 34, in run_in_threadpool",
+     "    return await anyio.to_thread.run_sync(func)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/to_thread.py\", line 65, in run_sync",
+     "    return await get_async_backend().run_sync_in_worker_thread(",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py\", line 2779, in run_sync_in_worker_thread",
+     "    return await future",
+     "           ^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py\", line 1124, in run",
+     "    result = context.run(func, *args)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/telemetry/_api.py\", line 251, in _run_sync_endpoint",
+     "    return function(**arguments)",
+     "  File \"/Users/haneul/cafe-api/main.py\", line 91, in delete_menu",
+     "    row = conn.execute(sql, (menu_id,)).fetchone()",
+     "          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/psycopg/connection.py\", line 316, in execute",
+     "    raise ex.with_traceback(None)",
+     "psycopg.errors.ForeignKeyViolation: update or delete on table \"menus\" violates foreign key constraint \"orders_menu_id_fkey\" on table \"orders\"",
+     "DETAIL:  Key (id)=(1) is still referenced from table \"orders\"."
+    ]
+   },
+   {
+    "stopped": [
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [31219]",
+     " ▕  Stopping reloader process [30442]"
+    ]
+   }
+  ],
+  "fk400": [
+   {
+    "start": [
+     " ⚡️ Starting FastAPI in development mode",
+     " 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)",
+     " 💡 You can configure an entrypoint in pyproject.toml for this app with:",
+     "    [tool.fastapi]",
+     "    entrypoint = \"main:app\"",
+     " 🌐 Server started at http://127.0.0.1:8000",
+     "    Documentation at http://127.0.0.1:8000/docs",
+     "  Logs:",
+     " ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [32396] using WatchFiles",
+     " ▕  Started server process [33146]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
+    ]
+   },
+   {
+    "cmd": "curl -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}'",
+    "out": "{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}",
+    "server": [
+     " ▕  127.0.0.1:62748 - \"POST /orders HTTP/1.1\" 201"
+    ]
+   },
+   {
+    "cmd": "curl -i -X DELETE localhost:8000/menus/1",
+    "out": "HTTP/1.1 400 Bad Request\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:34:41 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 88\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"주문이 있는 메뉴는 지울 수 없어요. 품절로 바꿔 주세요\"}",
+    "server": [
+     " ▕  127.0.0.1:62756 - \"DELETE /menus/1 HTTP/1.1\" 400"
+    ]
+   },
+   {
+    "cmd": "curl -X PUT localhost:8000/menus/1 -H \"Content-Type: application/json\" -d '{\"name\": \"아메리카노\", \"price\": 4500, \"soldOut\": true}'",
+    "out": "{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":true}",
+    "server": [
+     " ▕  127.0.0.1:62770 - \"PUT /menus/1 HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "stopped": [
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [33146]",
+     " ▕  Stopping reloader process [32396]"
+    ]
+   }
+  ],
+  "e_port": [
+   {
+    "start": [
+     " ⚡️ Starting FastAPI in development mode",
+     " 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)",
+     " 💡 You can configure an entrypoint in pyproject.toml for this app with:",
+     "    [tool.fastapi]",
+     "    entrypoint = \"main:app\"",
+     " 🌐 Server started at http://127.0.0.1:8000",
+     "    Documentation at http://127.0.0.1:8000/docs",
+     "  Logs:",
+     " ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [34243] using WatchFiles",
+     " ▕  Started server process [34974]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
+    ]
+   },
+   {
+    "cmd": "curl -i localhost:8000/menus",
+    "out": "HTTP/1.1 500 Internal Server Error\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:35:01 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 21\r\n\u001b[1mcontent-type\u001b[0m: text/plain; charset=utf-8\r\n\r\nInternal Server Error",
+    "server": [
+     " ▕  127.0.0.1:62923 - \"GET /menus HTTP/1.1\" 500",
+     " ▕  Exception in ASGI application",
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/protocols/http/httptools_impl.py\", line 437, in run_asgi",
+     "    result = await app(  # type: ignore[func-returns-value]",
+     "             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "        self.scope, self.receive, self.send",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/middleware/proxy_headers.py\", line 63, in __call__",
+     "    return await self.app(scope, receive, send)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/applications.py\", line 1222, in __call__",
+     "    await super().__call__(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/applications.py\", line 96, in __call__",
+     "    await self.middleware_stack(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 186, in __call__",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 164, in __call__",
+     "    await self.app(scope, receive, _send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/telemetry/_asgi.py\", line 164, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/_body_limit.py\", line 80, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/exceptions.py\", line 63, in __call__",
+     "    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "    await app(scope, receive, sender)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/middleware/asyncexitstack.py\", line 18, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/routing.py\", line 697, in __call__",
+     "    await self.middleware_stack(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 2965, in app",
+     "    await route.handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1381, in handle",
+     "    await super().handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/routing.py\", line 303, in handle",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 179, in app",
+     "    await wrap_app_handling_exceptions(app, request)(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "    await app(scope, receive, sender)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 165, in app",
+     "    response = await f(request)",
+     "               ^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 535, in app",
+     "    solved_result = await solve_dependencies(",
+     "                    ^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    ...<6 lines>...",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/dependencies/utils.py\", line 843, in solve_dependencies",
+     "    solved = await _solve_generator(",
+     "             ^^^^^^^^^^^^^^^^^^^^^^^",
+     "    ...<4 lines>...",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/dependencies/utils.py\", line 730, in _solve_generator",
+     "    return await stack.enter_async_context(cm)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-macos-aarch64-none/lib/python3.15/contextlib.py\", line 725, in enter_async_context",
+     "    result = await _enter()",
+     "             ^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-macos-aarch64-none/lib/python3.15/contextlib.py\", line 276, in __aenter__",
+     "    return await anext(self.gen)",
+     "           ^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/concurrency.py\", line 45, in contextmanager_in_threadpool",
+     "    value = await run_in_threadpool(cm.__enter__)",
+     "            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/concurrency.py\", line 34, in run_in_threadpool",
+     "    return await anyio.to_thread.run_sync(func)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/to_thread.py\", line 65, in run_sync",
+     "    return await get_async_backend().run_sync_in_worker_thread(",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py\", line 2779, in run_sync_in_worker_thread",
+     "    return await future",
+     "           ^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py\", line 1124, in run",
+     "    result = context.run(func, *args)",
+     "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-macos-aarch64-none/lib/python3.15/contextlib.py\", line 203, in __enter__",
+     "    return next(self.gen)",
+     "  File \"/Users/haneul/cafe-api/main.py\", line 15, in get_conn",
+     "    with psycopg.connect(DSN, row_factory=dict_row) as conn:",
+     "         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/psycopg/connection.py\", line 134, in connect",
+     "    raise new_ex.with_traceback(None)",
+     "psycopg.OperationalError: connection failed: connection to server at \"127.0.0.1\", port 5433 failed: Connection refused",
+     "\tIs the server running on that host and accepting TCP/IP connections?",
+     "Multiple connection attempts failed. All failures were:",
+     "- host: 'localhost', port: '5433', hostaddr: '::1': connection failed: connection to server at \"::1\", port 5433 failed: Connection refused",
+     "\tIs the server running on that host and accepting TCP/IP connections?",
+     "- host: 'localhost', port: '5433', hostaddr: '127.0.0.1': connection failed: connection to server at \"127.0.0.1\", port 5433 failed: Connection refused",
+     "\tIs the server running on that host and accepting TCP/IP connections?"
+    ]
+   },
+   {
+    "stopped": [
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [34974]",
+     " ▕  Stopping reloader process [34243]"
+    ]
+   }
+  ],
+  "e_pw": [
+   {
+    "start": [
+     " ⚡️ Starting FastAPI in development mode",
+     " 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)",
+     " 💡 You can configure an entrypoint in pyproject.toml for this app with:",
+     "    [tool.fastapi]",
+     "    entrypoint = \"main:app\"",
+     " 🌐 Server started at http://127.0.0.1:8000",
+     "    Documentation at http://127.0.0.1:8000/docs",
+     "  Logs:",
+     " ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [35993] using WatchFiles",
+     " ▕  Started server process [36693]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
+    ]
+   },
+   {
+    "cmd": "curl -i localhost:8000/menus",
+    "out": "HTTP/1.1 500 Internal Server Error\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:35:19 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 21\r\n\u001b[1mcontent-type\u001b[0m: text/plain; charset=utf-8\r\n\r\nInternal Server Error",
+    "server": [
+     " ▕  127.0.0.1:63099 - \"GET /menus HTTP/1.1\" 500",
+     " ▕  Exception in ASGI application",
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/protocols/http/httptools_impl.py\", line 437, in run_asgi",
+     "    result = await app(  # type: ignore[func-returns-value]",
+     "             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "        self.scope, self.receive, self.send",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/middleware/proxy_headers.py\", line 63, in __call__",
+     "    return await self.app(scope, receive, send)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/applications.py\", line 1222, in __call__",
+     "    await super().__call__(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/applications.py\", line 96, in __call__",
+     "    await self.middleware_stack(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 186, in __call__",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 164, in __call__",
+     "    await self.app(scope, receive, _send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/telemetry/_asgi.py\", line 164, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/_body_limit.py\", line 80, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/exceptions.py\", line 63, in __call__",
+     "    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "    await app(scope, receive, sender)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/middleware/asyncexitstack.py\", line 18, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/routing.py\", line 697, in __call__",
+     "    await self.middleware_stack(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 2965, in app",
+     "    await route.handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1381, in handle",
+     "    await super().handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/routing.py\", line 303, in handle",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 179, in app",
+     "    await wrap_app_handling_exceptions(app, request)(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "    await app(scope, receive, sender)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 165, in app",
+     "    response = await f(request)",
+     "               ^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 535, in app",
+     "    solved_result = await solve_dependencies(",
+     "                    ^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    ...<6 lines>...",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/dependencies/utils.py\", line 843, in solve_dependencies",
+     "    solved = await _solve_generator(",
+     "             ^^^^^^^^^^^^^^^^^^^^^^^",
+     "    ...<4 lines>...",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/dependencies/utils.py\", line 730, in _solve_generator",
+     "    return await stack.enter_async_context(cm)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-macos-aarch64-none/lib/python3.15/contextlib.py\", line 725, in enter_async_context",
+     "    result = await _enter()",
+     "             ^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-macos-aarch64-none/lib/python3.15/contextlib.py\", line 276, in __aenter__",
+     "    return await anext(self.gen)",
+     "           ^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/concurrency.py\", line 45, in contextmanager_in_threadpool",
+     "    value = await run_in_threadpool(cm.__enter__)",
+     "            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/concurrency.py\", line 34, in run_in_threadpool",
+     "    return await anyio.to_thread.run_sync(func)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/to_thread.py\", line 65, in run_sync",
+     "    return await get_async_backend().run_sync_in_worker_thread(",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py\", line 2779, in run_sync_in_worker_thread",
+     "    return await future",
+     "           ^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py\", line 1124, in run",
+     "    result = context.run(func, *args)",
+     "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-macos-aarch64-none/lib/python3.15/contextlib.py\", line 203, in __enter__",
+     "    return next(self.gen)",
+     "  File \"/Users/haneul/cafe-api/main.py\", line 15, in get_conn",
+     "    with psycopg.connect(DSN, row_factory=dict_row) as conn:",
+     "         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/psycopg/connection.py\", line 134, in connect",
+     "    raise new_ex.with_traceback(None)",
+     "psycopg.OperationalError: connection failed: connection to server at \"127.0.0.1\", port 5432 failed: FATAL:  password authentication failed for user \"postgres\"",
+     "Multiple connection attempts failed. All failures were:",
+     "- host: 'localhost', port: '5432', hostaddr: '::1': connection failed: connection to server at \"::1\", port 5432 failed: Connection refused",
+     "\tIs the server running on that host and accepting TCP/IP connections?",
+     "- host: 'localhost', port: '5432', hostaddr: '127.0.0.1': connection failed: connection to server at \"127.0.0.1\", port 5432 failed: FATAL:  password authentication failed for user \"postgres\""
+    ]
+   },
+   {
+    "stopped": [
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [36693]",
+     " ▕  Stopping reloader process [35993]"
+    ]
+   }
+  ],
+  "e_table": [
+   {
+    "start": [
+     " ⚡️ Starting FastAPI in development mode",
+     " 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)",
+     " 💡 You can configure an entrypoint in pyproject.toml for this app with:",
+     "    [tool.fastapi]",
+     "    entrypoint = \"main:app\"",
+     " 🌐 Server started at http://127.0.0.1:8000",
+     "    Documentation at http://127.0.0.1:8000/docs",
+     "  Logs:",
+     " ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [37842] using WatchFiles",
+     " ▕  Started server process [38707]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
+    ]
+   },
+   {
+    "cmd": "curl -i localhost:8000/menus",
+    "out": "HTTP/1.1 500 Internal Server Error\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:35:38 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 21\r\n\u001b[1mcontent-type\u001b[0m: text/plain; charset=utf-8\r\n\r\nInternal Server Error",
+    "server": [
+     " ▕  127.0.0.1:63251 - \"GET /menus HTTP/1.1\" 500",
+     " ▕  Exception in ASGI application",
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/protocols/http/httptools_impl.py\", line 437, in run_asgi",
+     "    result = await app(  # type: ignore[func-returns-value]",
+     "             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "        self.scope, self.receive, self.send",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/middleware/proxy_headers.py\", line 63, in __call__",
+     "    return await self.app(scope, receive, send)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/applications.py\", line 1222, in __call__",
+     "    await super().__call__(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/applications.py\", line 96, in __call__",
+     "    await self.middleware_stack(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 186, in __call__",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 164, in __call__",
+     "    await self.app(scope, receive, _send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/telemetry/_asgi.py\", line 164, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/_body_limit.py\", line 80, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/exceptions.py\", line 63, in __call__",
+     "    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "    await app(scope, receive, sender)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/middleware/asyncexitstack.py\", line 18, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/routing.py\", line 697, in __call__",
+     "    await self.middleware_stack(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 2965, in app",
+     "    await route.handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1381, in handle",
+     "    await super().handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/routing.py\", line 303, in handle",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 179, in app",
+     "    await wrap_app_handling_exceptions(app, request)(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "    await app(scope, receive, sender)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 165, in app",
+     "    response = await f(request)",
+     "               ^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 769, in app",
+     "    raw_response = await run_endpoint_function(",
+     "                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    ...<3 lines>...",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 390, in run_endpoint_function",
+     "    return await run_in_threadpool(",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^",
+     "        _run_sync_endpoint, function=dependant.call, arguments=values",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/concurrency.py\", line 34, in run_in_threadpool",
+     "    return await anyio.to_thread.run_sync(func)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/to_thread.py\", line 65, in run_sync",
+     "    return await get_async_backend().run_sync_in_worker_thread(",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py\", line 2779, in run_sync_in_worker_thread",
+     "    return await future",
+     "           ^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py\", line 1124, in run",
+     "    result = context.run(func, *args)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/telemetry/_api.py\", line 251, in _run_sync_endpoint",
+     "    return function(**arguments)",
+     "  File \"/Users/haneul/cafe-api/main.py\", line 52, in read_menus",
+     "    return conn.execute(f\"SELECT {MENU_COLS} FROM menus ORDER BY id\").fetchall()",
+     "           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/psycopg/connection.py\", line 316, in execute",
+     "    raise ex.with_traceback(None)",
+     "psycopg.errors.UndefinedTable: relation \"menus\" does not exist",
+     "LINE 1: ...ELECT id, name, price, sold_out AS \"soldOut\" FROM menus ORDE...",
+     "                                                             ^"
+    ]
+   },
+   {
+    "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo -c '\\dt'",
+    "out": "Did not find any tables.",
+    "server": []
+   },
+   {
+    "stopped": [
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [38707]",
+     " ▕  Stopping reloader process [37842]"
+    ]
+   }
+  ],
+  "restart": [
+   {
+    "start": [
+     " ⚡️ Starting FastAPI in development mode",
+     " 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)",
+     " 💡 You can configure an entrypoint in pyproject.toml for this app with:",
+     "    [tool.fastapi]",
+     "    entrypoint = \"main:app\"",
+     " 🌐 Server started at http://127.0.0.1:8000",
+     "    Documentation at http://127.0.0.1:8000/docs",
+     "  Logs:",
+     " ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [39804] using WatchFiles",
+     " ▕  Started server process [41020]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
+    ]
+   },
+   {
+    "cmd": "curl -X POST localhost:8000/menus -H \"Content-Type: application/json\" -d '{\"name\": \"유자차\", \"price\": 5200}'",
+    "out": "{\"id\":5,\"name\":\"유자차\",\"price\":5200,\"soldOut\":false}",
+    "server": [
+     " ▕  127.0.0.1:63453 - \"POST /menus HTTP/1.1\" 201"
+    ]
+   },
+   {
+    "cmd": "curl -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 5, \"qty\": 1}'",
+    "out": "{\"id\":1,\"menuId\":5,\"qty\":1,\"status\":\"접수\"}",
+    "server": [
+     " ▕  127.0.0.1:63462 - \"POST /orders HTTP/1.1\" 201"
+    ]
+   },
+   {
+    "stopped": [
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [41020]",
+     " ▕  Stopping reloader process [39804]"
+    ]
+   },
+   {
+    "start": [
+     " ⚡️ Starting FastAPI in development mode",
+     " 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)",
+     " 💡 You can configure an entrypoint in pyproject.toml for this app with:",
+     "    [tool.fastapi]",
+     "    entrypoint = \"main:app\"",
+     " 🌐 Server started at http://127.0.0.1:8000",
+     "    Documentation at http://127.0.0.1:8000/docs",
+     "  Logs:",
+     " ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [42325] using WatchFiles",
+     " ▕  Started server process [43333]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/menus",
+    "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false},{\"id\":5,\"name\":\"유자차\",\"price\":5200,\"soldOut\":false}]",
+    "server": [
+     " ▕  127.0.0.1:63658 - \"GET /menus HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/orders",
+    "out": "[{\"id\":1,\"menuId\":5,\"qty\":1,\"status\":\"접수\"}]",
+    "server": [
+     " ▕  127.0.0.1:63666 - \"GET /orders HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "stopped": [
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [43333]",
+     " ▕  Stopping reloader process [42325]"
+    ]
+   },
+   {
+    "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo -c \"SELECT * FROM menus\"",
+    "out": " id |    name    | price | sold_out \n----+------------+-------+----------\n  1 | 아메리카노 |  4500 | f\n  2 | 라떼       |  5000 | t\n  3 | 모카       |  5500 | f\n  4 | 녹차       |  4800 | f\n  5 | 유자차     |  5200 | f\n(5 rows)"
+   },
+   {
+    "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo -c \"SELECT * FROM orders\"",
+    "out": " id | menu_id | qty | status \n----+---------+-----+--------\n  1 |       5 |   1 | 접수\n(1 row)"
+   }
+  ],
+  "lesson2": [
+   {
+    "start": [
+     " ⚡️ Starting FastAPI in development mode",
+     " 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)",
+     " 💡 You can configure an entrypoint in pyproject.toml for this app with:",
+     "    [tool.fastapi]",
+     "    entrypoint = \"main:app\"",
+     " 🌐 Server started at http://127.0.0.1:8000",
+     "    Documentation at http://127.0.0.1:8000/docs",
+     "  Logs:",
+     " ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [44518] using WatchFiles",
+     " ▕  Started server process [45271]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/menus/2",
+    "out": "{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true}",
+    "server": [
+     " ▕  127.0.0.1:63858 - \"GET /menus/2 HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "cmd": "curl -i localhost:8000/menus/9",
+    "out": "HTTP/1.1 404 Not Found\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:36:46 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 37\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"9번 메뉴는 없어요\"}",
+    "server": [
+     " ▕  127.0.0.1:63866 - \"GET /menus/9 HTTP/1.1\" 404"
+    ]
+   },
+   {
+    "cmd": "curl -i \"localhost:8000/menus?maxPrice=abc\"",
+    "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:36:47 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 154\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"query\",\"maxPrice\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"abc\"}]}",
+    "server": [
+     " ▕  127.0.0.1:63871 - \"GET /menus?maxPrice=abc HTTP/1.1\" 422"
+    ]
+   },
+   {
+    "cmd": "curl -i -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}'",
+    "out": "HTTP/1.1 201 Created\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:36:49 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 45\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}",
+    "server": [
+     " ▕  127.0.0.1:63892 - \"POST /orders HTTP/1.1\" 201"
+    ]
+   },
+   {
+    "cmd": "curl -i -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 2, \"qty\": 1}'",
+    "out": "HTTP/1.1 400 Bad Request\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:36:50 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 38\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"라떼는 품절이에요\"}",
+    "server": [
+     " ▕  127.0.0.1:63909 - \"POST /orders HTTP/1.1\" 400"
+    ]
+   },
+   {
+    "cmd": "curl -i -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 9, \"qty\": 2}'",
+    "out": "HTTP/1.1 400 Bad Request\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:36:51 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 37\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"9번 메뉴는 없어요\"}",
+    "server": [
+     " ▕  127.0.0.1:63928 - \"POST /orders HTTP/1.1\" 400"
+    ]
+   },
+   {
+    "cmd": "curl -i -X POST localhost:8000/orders -d '{\"menuId\": 1, \"qty\": 2}'",
+    "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:36:52 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 174\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":\"{\\\"menuId\\\": 1, \\\"qty\\\": 2}\"}]}",
+    "server": [
+     " ▕  127.0.0.1:64001 - \"POST /orders HTTP/1.1\" 422"
+    ]
+   },
+   {
+    "stopped": [
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [45271]",
+     " ▕  Stopping reloader process [44518]"
+    ]
+   }
+  ]
+ },
+ "code": {
+  "s135": "from fastapi import FastAPI, HTTPException\nfrom pydantic import BaseModel, Field\n\napp = FastAPI()\n\nmenus = [\n    {\"id\": 1, \"name\": \"아메리카노\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"라떼\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"모카\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"녹차\", \"price\": 4800, \"soldOut\": False},\n]\n\norders = []\n\n\nclass MenuIn(BaseModel):\n    name: str\n    price: int = Field(gt=0)\n    soldOut: bool = False\n\n\nclass Menu(BaseModel):\n    id: int\n    name: str\n    price: int\n    soldOut: bool\n\n\nclass OrderIn(BaseModel):\n    menuId: int\n    qty: int = Field(default=1, ge=1, le=10)\n\n\nclass Order(BaseModel):\n    id: int\n    menuId: int\n    qty: int\n    status: str\n\n\ndef find_menu(menu_id: int) -> dict | None:\n    for m in menus:\n        if m[\"id\"] == menu_id:\n            return m\n    return None\n\n\ndef next_menu_id() -> int:\n    biggest = 0\n    for m in menus:\n        if m[\"id\"] > biggest:\n            biggest = m[\"id\"]\n    return biggest + 1\n\n\n@app.get(\"/\")\ndef home():\n    return {\"message\": \"우리 카페 API예요\"}\n\n\n@app.get(\"/menus\")\ndef read_menus(maxPrice: int | None = None) -> list[Menu]:\n    if maxPrice is None:\n        return menus\n    return [m for m in menus if m[\"price\"] <= maxPrice]\n\n\n@app.get(\"/menus/{menu_id}\")\ndef read_menu(menu_id: int) -> Menu:\n    menu = find_menu(menu_id)\n    if menu is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n    return menu\n\n\n@app.post(\"/menus\", status_code=201)\ndef create_menu(body: MenuIn) -> Menu:\n    new = body.model_dump()\n    new[\"id\"] = next_menu_id()\n    menus.append(new)\n    return new\n\n\n@app.put(\"/menus/{menu_id}\")\ndef replace_menu(menu_id: int, body: MenuIn) -> Menu:\n    menu = find_menu(menu_id)\n    if menu is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n    menu.update(body.model_dump())\n    return menu\n\n\n@app.delete(\"/menus/{menu_id}\", status_code=204)\ndef delete_menu(menu_id: int):\n    menu = find_menu(menu_id)\n    if menu is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n    menus.remove(menu)\n\n\n@app.get(\"/orders\")\ndef read_orders() -> list[Order]:\n    return orders\n\n\n@app.post(\"/orders\", status_code=201)\ndef create_order(order: OrderIn) -> Order:\n    menu = find_menu(order.menuId)\n    if menu is None:\n        raise HTTPException(status_code=400, detail=f\"{order.menuId}번 메뉴는 없어요\")\n    if menu[\"soldOut\"]:\n        raise HTTPException(status_code=400, detail=f\"{menu['name']}는 품절이에요\")\n    new = {\n        \"id\": len(orders) + 1,\n        \"menuId\": order.menuId,\n        \"qty\": order.qty,\n        \"status\": \"접수\",\n    }\n    orders.append(new)\n    return new\n",
+  "s136": "import psycopg\nfrom fastapi import Depends, FastAPI, HTTPException\nfrom psycopg.rows import dict_row\nfrom pydantic import BaseModel, Field\n\nDSN = \"host=localhost port=5432 dbname=shop_demo user=postgres password=cafe1234\"\n\nMENU_COLS = 'id, name, price, sold_out AS \"soldOut\"'\nORDER_COLS = 'id, menu_id AS \"menuId\", qty, status'\n\napp = FastAPI()\n\n\ndef get_conn():\n    with psycopg.connect(DSN, row_factory=dict_row) as conn:\n        yield conn\n\n\nclass MenuIn(BaseModel):\n    name: str\n    price: int = Field(gt=0)\n    soldOut: bool = False\n\n\nclass Menu(BaseModel):\n    id: int\n    name: str\n    price: int\n    soldOut: bool\n\n\nclass OrderIn(BaseModel):\n    menuId: int\n    qty: int = Field(default=1, ge=1, le=10)\n\n\nclass Order(BaseModel):\n    id: int\n    menuId: int\n    qty: int\n    status: str\n\n\n@app.get(\"/\")\ndef home():\n    return {\"message\": \"우리 카페 API예요\"}\n\n\n@app.get(\"/menus\")\ndef read_menus(maxPrice: int | None = None, conn=Depends(get_conn)) -> list[Menu]:\n    if maxPrice is None:\n        return conn.execute(f\"SELECT {MENU_COLS} FROM menus ORDER BY id\").fetchall()\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE price <= %s ORDER BY id\"\n    return conn.execute(sql, (maxPrice,)).fetchall()\n\n\n@app.get(\"/menus/{menu_id}\")\ndef read_menu(menu_id: int, conn=Depends(get_conn)) -> Menu:\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE id = %s\"\n    menu = conn.execute(sql, (menu_id,)).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n    return menu\n\n\n@app.post(\"/menus\", status_code=201)\ndef create_menu(body: MenuIn, conn=Depends(get_conn)) -> Menu:\n    sql = f\"\"\"\n    INSERT INTO menus (name, price, sold_out) VALUES (%s, %s, %s)\n    RETURNING {MENU_COLS}\n    \"\"\"\n    return conn.execute(sql, (body.name, body.price, body.soldOut)).fetchone()\n\n\n@app.put(\"/menus/{menu_id}\")\ndef replace_menu(menu_id: int, body: MenuIn, conn=Depends(get_conn)) -> Menu:\n    sql = f\"\"\"\n    UPDATE menus SET name = %s, price = %s, sold_out = %s WHERE id = %s\n    RETURNING {MENU_COLS}\n    \"\"\"\n    values = (body.name, body.price, body.soldOut, menu_id)\n    menu = conn.execute(sql, values).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n    return menu\n\n\n@app.delete(\"/menus/{menu_id}\", status_code=204)\ndef delete_menu(menu_id: int, conn=Depends(get_conn)):\n    sql = \"DELETE FROM menus WHERE id = %s RETURNING id\"\n    try:\n        row = conn.execute(sql, (menu_id,)).fetchone()\n    except psycopg.errors.ForeignKeyViolation:\n        raise HTTPException(\n            status_code=400, detail=\"주문이 있는 메뉴는 지울 수 없어요. 품절로 바꿔 주세요\"\n        )\n    if row is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n\n\n@app.get(\"/orders\")\ndef read_orders(conn=Depends(get_conn)) -> list[Order]:\n    return conn.execute(f\"SELECT {ORDER_COLS} FROM orders ORDER BY id\").fetchall()\n\n\n@app.post(\"/orders\", status_code=201)\ndef create_order(order: OrderIn, conn=Depends(get_conn)) -> Order:\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE id = %s\"\n    menu = conn.execute(sql, (order.menuId,)).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=400, detail=f\"{order.menuId}번 메뉴는 없어요\")\n    if menu[\"soldOut\"]:\n        raise HTTPException(status_code=400, detail=f\"{menu['name']}는 품절이에요\")\n    sql = f\"\"\"\n    INSERT INTO orders (menu_id, qty) VALUES (%s, %s)\n    RETURNING {ORDER_COLS}\n    \"\"\"\n    return conn.execute(sql, (order.menuId, order.qty)).fetchone()\n",
+  "cafe_sql": "DROP TABLE IF EXISTS orders;\nDROP TABLE IF EXISTS menus;\n\nCREATE TABLE menus (\n  id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  name text NOT NULL,\n  price integer NOT NULL CHECK (price > 0),\n  sold_out boolean NOT NULL DEFAULT false\n);\n\nCREATE TABLE orders (\n  id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  menu_id integer NOT NULL REFERENCES menus (id),\n  qty integer NOT NULL CHECK (qty BETWEEN 1 AND 10),\n  status text NOT NULL DEFAULT '접수'\n);\n\nINSERT INTO menus (name, price, sold_out) VALUES\n  ('아메리카노', 4500, false),\n  ('라떼', 5000, true),\n  ('모카', 5500, false),\n  ('녹차', 4800, false);\n",
+  "fstring": "import psycopg\nfrom fastapi import Depends, FastAPI, HTTPException\nfrom psycopg.rows import dict_row\nfrom pydantic import BaseModel, Field\n\nDSN = \"host=localhost port=5432 dbname=shop_demo user=postgres password=cafe1234\"\n\nMENU_COLS = 'id, name, price, sold_out AS \"soldOut\"'\nORDER_COLS = 'id, menu_id AS \"menuId\", qty, status'\n\napp = FastAPI()\n\n\ndef get_conn():\n    with psycopg.connect(DSN, row_factory=dict_row) as conn:\n        yield conn\n\n\nclass MenuIn(BaseModel):\n    name: str\n    price: int = Field(gt=0)\n    soldOut: bool = False\n\n\nclass Menu(BaseModel):\n    id: int\n    name: str\n    price: int\n    soldOut: bool\n\n\nclass OrderIn(BaseModel):\n    menuId: int\n    qty: int = Field(default=1, ge=1, le=10)\n\n\nclass Order(BaseModel):\n    id: int\n    menuId: int\n    qty: int\n    status: str\n\n\n@app.get(\"/\")\ndef home():\n    return {\"message\": \"우리 카페 API예요\"}\n\n\n@app.get(\"/menus\")\ndef read_menus(maxPrice: int | None = None, conn=Depends(get_conn)) -> list[Menu]:\n    if maxPrice is None:\n        return conn.execute(f\"SELECT {MENU_COLS} FROM menus ORDER BY id\").fetchall()\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE price <= %s ORDER BY id\"\n    return conn.execute(sql, (maxPrice,)).fetchall()\n\n\n@app.get(\"/menus/{menu_id}\")\ndef read_menu(menu_id: int, conn=Depends(get_conn)) -> Menu:\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE id = %s\"\n    menu = conn.execute(sql, (menu_id,)).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n    return menu\n\n\n@app.post(\"/menus\", status_code=201)\ndef create_menu(body: MenuIn, conn=Depends(get_conn)) -> Menu:\n    sql = f\"\"\"\n    INSERT INTO menus (name, price, sold_out) VALUES ('{body.name}', {body.price}, {body.soldOut})\n    RETURNING {MENU_COLS}\n    \"\"\"\n    return conn.execute(sql).fetchone()\n\n\n@app.put(\"/menus/{menu_id}\")\ndef replace_menu(menu_id: int, body: MenuIn, conn=Depends(get_conn)) -> Menu:\n    sql = f\"\"\"\n    UPDATE menus SET name = %s, price = %s, sold_out = %s WHERE id = %s\n    RETURNING {MENU_COLS}\n    \"\"\"\n    values = (body.name, body.price, body.soldOut, menu_id)\n    menu = conn.execute(sql, values).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n    return menu\n\n\n@app.delete(\"/menus/{menu_id}\", status_code=204)\ndef delete_menu(menu_id: int, conn=Depends(get_conn)):\n    sql = \"DELETE FROM menus WHERE id = %s RETURNING id\"\n    try:\n        row = conn.execute(sql, (menu_id,)).fetchone()\n    except psycopg.errors.ForeignKeyViolation:\n        raise HTTPException(\n            status_code=400, detail=\"주문이 있는 메뉴는 지울 수 없어요. 품절로 바꿔 주세요\"\n        )\n    if row is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n\n\n@app.get(\"/orders\")\ndef read_orders(conn=Depends(get_conn)) -> list[Order]:\n    return conn.execute(f\"SELECT {ORDER_COLS} FROM orders ORDER BY id\").fetchall()\n\n\n@app.post(\"/orders\", status_code=201)\ndef create_order(order: OrderIn, conn=Depends(get_conn)) -> Order:\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE id = %s\"\n    menu = conn.execute(sql, (order.menuId,)).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=400, detail=f\"{order.menuId}번 메뉴는 없어요\")\n    if menu[\"soldOut\"]:\n        raise HTTPException(status_code=400, detail=f\"{menu['name']}는 품절이에요\")\n    sql = f\"\"\"\n    INSERT INTO orders (menu_id, qty) VALUES (%s, %s)\n    RETURNING {ORDER_COLS}\n    \"\"\"\n    return conn.execute(sql, (order.menuId, order.qty)).fetchone()\n",
+  "tx": "import psycopg\nfrom fastapi import Depends, FastAPI, HTTPException\nfrom psycopg.rows import dict_row\nfrom pydantic import BaseModel, Field\n\nDSN = \"host=localhost port=5432 dbname=shop_demo user=postgres password=cafe1234\"\n\nMENU_COLS = 'id, name, price, sold_out AS \"soldOut\"'\nORDER_COLS = 'id, menu_id AS \"menuId\", qty, status'\n\napp = FastAPI()\n\n\ndef get_conn():\n    with psycopg.connect(DSN, row_factory=dict_row) as conn:\n        yield conn\n\n\nclass MenuIn(BaseModel):\n    name: str\n    price: int = Field(gt=0)\n    soldOut: bool = False\n\n\nclass Menu(BaseModel):\n    id: int\n    name: str\n    price: int\n    soldOut: bool\n\n\nclass OrderIn(BaseModel):\n    menuId: int\n    qty: int = Field(default=1, ge=1, le=10)\n\n\nclass Order(BaseModel):\n    id: int\n    menuId: int\n    qty: int\n    status: str\n\n\n@app.get(\"/\")\ndef home():\n    return {\"message\": \"우리 카페 API예요\"}\n\n\n@app.get(\"/menus\")\ndef read_menus(maxPrice: int | None = None, conn=Depends(get_conn)) -> list[Menu]:\n    if maxPrice is None:\n        return conn.execute(f\"SELECT {MENU_COLS} FROM menus ORDER BY id\").fetchall()\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE price <= %s ORDER BY id\"\n    return conn.execute(sql, (maxPrice,)).fetchall()\n\n\n@app.get(\"/menus/{menu_id}\")\ndef read_menu(menu_id: int, conn=Depends(get_conn)) -> Menu:\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE id = %s\"\n    menu = conn.execute(sql, (menu_id,)).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n    return menu\n\n\n@app.post(\"/menus\", status_code=201)\ndef create_menu(body: MenuIn, conn=Depends(get_conn)) -> Menu:\n    sql = f\"\"\"\n    INSERT INTO menus (name, price, sold_out) VALUES (%s, %s, %s)\n    RETURNING {MENU_COLS}\n    \"\"\"\n    return conn.execute(sql, (body.name, body.price, body.soldOut)).fetchone()\n\n\n@app.put(\"/menus/{menu_id}\")\ndef replace_menu(menu_id: int, body: MenuIn, conn=Depends(get_conn)) -> Menu:\n    sql = f\"\"\"\n    UPDATE menus SET name = %s, price = %s, sold_out = %s WHERE id = %s\n    RETURNING {MENU_COLS}\n    \"\"\"\n    values = (body.name, body.price, body.soldOut, menu_id)\n    menu = conn.execute(sql, values).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n    return menu\n\n\n@app.delete(\"/menus/{menu_id}\", status_code=204)\ndef delete_menu(menu_id: int, conn=Depends(get_conn)):\n    sql = \"DELETE FROM menus WHERE id = %s RETURNING id\"\n    try:\n        row = conn.execute(sql, (menu_id,)).fetchone()\n    except psycopg.errors.ForeignKeyViolation:\n        raise HTTPException(\n            status_code=400, detail=\"주문이 있는 메뉴는 지울 수 없어요. 품절로 바꿔 주세요\"\n        )\n    if row is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n\n\n@app.get(\"/orders\")\ndef read_orders(conn=Depends(get_conn)) -> list[Order]:\n    return conn.execute(f\"SELECT {ORDER_COLS} FROM orders ORDER BY id\").fetchall()\n\n\n@app.post(\"/orders\", status_code=201)\ndef create_order(order: OrderIn, conn=Depends(get_conn)) -> Order:\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE id = %s\"\n    menu = conn.execute(sql, (order.menuId,)).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=400, detail=f\"{order.menuId}번 메뉴는 없어요\")\n    if menu[\"soldOut\"]:\n        raise HTTPException(status_code=400, detail=f\"{menu['name']}는 품절이에요\")\n    sql = f\"\"\"\n    INSERT INTO orders (menu_id, qty) VALUES (%s, %s)\n    RETURNING {ORDER_COLS}\n    \"\"\"\n    new = conn.execute(sql, (order.menuId, order.qty)).fetchone()\n    print(\"주문 들어옴:\", new[\"menu_id\"])\n    return new\n",
+  "nofk": "import psycopg\nfrom fastapi import Depends, FastAPI, HTTPException\nfrom psycopg.rows import dict_row\nfrom pydantic import BaseModel, Field\n\nDSN = \"host=localhost port=5432 dbname=shop_demo user=postgres password=cafe1234\"\n\nMENU_COLS = 'id, name, price, sold_out AS \"soldOut\"'\nORDER_COLS = 'id, menu_id AS \"menuId\", qty, status'\n\napp = FastAPI()\n\n\ndef get_conn():\n    with psycopg.connect(DSN, row_factory=dict_row) as conn:\n        yield conn\n\n\nclass MenuIn(BaseModel):\n    name: str\n    price: int = Field(gt=0)\n    soldOut: bool = False\n\n\nclass Menu(BaseModel):\n    id: int\n    name: str\n    price: int\n    soldOut: bool\n\n\nclass OrderIn(BaseModel):\n    menuId: int\n    qty: int = Field(default=1, ge=1, le=10)\n\n\nclass Order(BaseModel):\n    id: int\n    menuId: int\n    qty: int\n    status: str\n\n\n@app.get(\"/\")\ndef home():\n    return {\"message\": \"우리 카페 API예요\"}\n\n\n@app.get(\"/menus\")\ndef read_menus(maxPrice: int | None = None, conn=Depends(get_conn)) -> list[Menu]:\n    if maxPrice is None:\n        return conn.execute(f\"SELECT {MENU_COLS} FROM menus ORDER BY id\").fetchall()\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE price <= %s ORDER BY id\"\n    return conn.execute(sql, (maxPrice,)).fetchall()\n\n\n@app.get(\"/menus/{menu_id}\")\ndef read_menu(menu_id: int, conn=Depends(get_conn)) -> Menu:\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE id = %s\"\n    menu = conn.execute(sql, (menu_id,)).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n    return menu\n\n\n@app.post(\"/menus\", status_code=201)\ndef create_menu(body: MenuIn, conn=Depends(get_conn)) -> Menu:\n    sql = f\"\"\"\n    INSERT INTO menus (name, price, sold_out) VALUES (%s, %s, %s)\n    RETURNING {MENU_COLS}\n    \"\"\"\n    return conn.execute(sql, (body.name, body.price, body.soldOut)).fetchone()\n\n\n@app.put(\"/menus/{menu_id}\")\ndef replace_menu(menu_id: int, body: MenuIn, conn=Depends(get_conn)) -> Menu:\n    sql = f\"\"\"\n    UPDATE menus SET name = %s, price = %s, sold_out = %s WHERE id = %s\n    RETURNING {MENU_COLS}\n    \"\"\"\n    values = (body.name, body.price, body.soldOut, menu_id)\n    menu = conn.execute(sql, values).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n    return menu\n\n\n@app.delete(\"/menus/{menu_id}\", status_code=204)\ndef delete_menu(menu_id: int, conn=Depends(get_conn)):\n    sql = \"DELETE FROM menus WHERE id = %s RETURNING id\"\n    row = conn.execute(sql, (menu_id,)).fetchone()\n    if row is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n\n\n@app.get(\"/orders\")\ndef read_orders(conn=Depends(get_conn)) -> list[Order]:\n    return conn.execute(f\"SELECT {ORDER_COLS} FROM orders ORDER BY id\").fetchall()\n\n\n@app.post(\"/orders\", status_code=201)\ndef create_order(order: OrderIn, conn=Depends(get_conn)) -> Order:\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE id = %s\"\n    menu = conn.execute(sql, (order.menuId,)).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=400, detail=f\"{order.menuId}번 메뉴는 없어요\")\n    if menu[\"soldOut\"]:\n        raise HTTPException(status_code=400, detail=f\"{menu['name']}는 품절이에요\")\n    sql = f\"\"\"\n    INSERT INTO orders (menu_id, qty) VALUES (%s, %s)\n    RETURNING {ORDER_COLS}\n    \"\"\"\n    return conn.execute(sql, (order.menuId, order.qty)).fetchone()\n"
+ }
+}

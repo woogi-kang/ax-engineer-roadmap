@@ -1,0 +1,97 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-21T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "경로와 쿼리 매개변수",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "why2",
+    "big",
+    "path_code",
+    "path_in",
+    "path_loop",
+    "path_none",
+    "hint_trap",
+    "hint_why",
+    "hint_int",
+    "hint_cmp",
+    "e422",
+    "detail",
+    "who422",
+    "query_code",
+    "query_none",
+    "query_filter",
+    "query_req",
+    "query_abc",
+    "pvq",
+    "docs",
+    "e_name",
+    "e_case",
+    "e_slash",
+    "e_zsh",
+    "x_cheap",
+    "x_one",
+    "x_mix",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "p1": {
+      "description": "왜 매개변수가 필요한가요",
+      "start": "why"
+    },
+    "p2": {
+      "description": "경로 매개변수",
+      "start": "path_code"
+    },
+    "p3": {
+      "description": "타입 힌트가 하는 일",
+      "start": "hint_trap"
+    },
+    "p4": {
+      "description": "422 읽기",
+      "start": "e422"
+    },
+    "p5": {
+      "description": "쿼리 매개변수",
+      "start": "query_code"
+    },
+    "p6": {
+      "description": "경로와 쿼리 나눠 쓰기",
+      "start": "pvq"
+    },
+    "p7": {
+      "description": "자주 나는 오류와 함정",
+      "start": "e_name"
+    },
+    "p8": {
+      "description": "실제 상황",
+      "start": "x_cheap"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}
