@@ -11,6 +11,8 @@ const head = `<!doctype html><html lang="ko"><head><meta charset="utf-8">
 
 // template 안에서는 리소스를 받지 않아요. 주소 이동이 가능한 태그와 속성을 뺀 뒤
 // 스크립트와 동일 출처 권한이 없는 프레임에만 넘겨요.
+// meta는 통째로 빼요. 강의에서 다루는 charset과 viewport는 남겨도 화면이 같아요. srcdoc은 언제나 UTF-8이고, viewport는 iframe 안에서 듣지 않아요.
+// 다른 주소로 보내는 refresh는 sandbox가 막지만 여기서도 빼요. color-scheme은 남기면 바탕색이 바뀌지만 다루는 강의가 없어요.
 // 보내기를 눌렀을 때 입력 검사 말풍선이 뜨도록 allow-forms만 열어요. 검사를 통과한 폼은 CSP의 form-action 'none'이 막고,
 // 주소도 어디에도 없는 form.invalid로 바꿔서 적은 값이 밖으로 나가지 않아요.
 function preview(code: string) {
