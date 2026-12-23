@@ -30,7 +30,7 @@
 | `if`로 고르기, 리스트 컴프리헨션 | 파이썬 프로그래밍 6강, 12강 |
 | Docker로 서버 프로그램(nginx)을 켜 본 경험 | 1강~3강 |
 
-이 챕터는 설치하거나 칠 것이 없어요. 슬라이드의 터미널 화면을 읽으면서 따라가요.
+설치할 것은 없어요. 학습 사이트의 실습 칸에서 슬라이드에 나온 문장을 바로 쳐 봐요. 칸은 실제 서버에서 미리 실행해 둔 결과를 보여 줘요.
 
 ## 구성
 
@@ -67,11 +67,20 @@
 | 2 | americano | 1 |
 | 3 | cake | 1 |
 
-- 표(테이블): 엑셀 시트 한 장 같은 것이에요. 이 표의 이름은 `orders`예요. 표끼리 번호로 이어 쓸 수 있어서 관계형 데이터베이스(RDB)라고 불러요.
+- 표(테이블): 엑셀 시트 한 장 같은 것이에요. 이 표의 이름은 `orders`예요. 수학에서 표를 관계(relation)라고 불러서 관계형 데이터베이스(RDB)예요([PostgreSQL 18 문서 2.2](https://www.postgresql.org/docs/18/tutorial-concepts.html), 2026-12-22 확인). 표를 여러 개 두고 번호로 이어 쓰는 방법은 뒤의 SQL 강의에서 배워요.
 - 행(row, 레코드): 가로 한 줄이에요. 주문 하나가 행 하나예요.
 - 열(column, 필드): 세로 한 줄이에요. `id`, `menu`, `qty`처럼 항목 하나가 열 하나예요.
 - 타입: 열마다 담을 값의 종류를 미리 정해요. `INT`는 정수(파이썬 `int`), `VARCHAR(20)`은 20자까지의 글자(파이썬 `str`)예요.
-- 기본 키(Primary Key): 행마다 겹치지 않는 번호예요. 다른 행과 겹치면 안 되고, 비워 둘 수 없어요. 카페 진동벨 번호와 같아요.
+- 기본 키(Primary Key): 행마다 겹치지 않는 번호예요. 다른 행과 겹치면 안 되고, 비워 둘 수 없어요. 영수증에 찍힌 주문 번호처럼 한 번 쓰면 다시 쓰지 않는 번호로 정해요.
+
+카페 진동벨 번호는 기본 키로 쓸 수 있을까요? 진동벨 4번을 받은 라테 주문이 `id` 4로 표에 있어요. 진동벨을 돌려받아 다음 손님에게 또 4번을 줬어요. 이 주문을 `INSERT INTO orders VALUES (4, 'mocha', 1);`로 넣으면 어떻게 될지 먼저 생각해 봐요.
+
+<details>
+<summary>답 보기</summary>
+
+들어가지 않아요. PostgreSQL은 `duplicate key value violates unique constraint "orders_pkey"`와 `Key (id)=(4) already exists.`를 보여 줘요. 앞 손님의 주문이 표에 남아 있어서 4번이 겹쳐요. 진동벨처럼 돌려받아 다시 쓰는 번호는 기본 키로 쓰지 않아요. 아직 안 쓴 번호를 새로 붙이면 들어가요.
+
+</details>
 
 파이썬 프로그래밍 4강의 딕셔너리 리스트와 같은 모양이에요. 딕셔너리 하나가 행이고, 키가 열이에요. 다른 점은 표의 모든 행이 같은 열을 가진다는 것이에요.
 
@@ -134,7 +143,7 @@ SELECT * FROM orders WHERE id = 2;
 
 ## 실습
 
-이 챕터는 종이와 연필로 해요. 서버를 켜고 직접 치는 실습은 5강(MySQL)과 6강(PostgreSQL)에서 해요.
+먼저 종이에 적어 보고, 26쪽의 회원 표 실습 칸에서 쳐서 맞춰 봐요. 서버를 켜고 직접 치는 실습은 5강(MySQL)과 6강(PostgreSQL)에서 해요.
 
 1. 카페 회원을 담을 `members` 표를 설계해요. 회원 번호, 이름, 적립 도장 수를 담아요. 열 이름, 타입, 기본 키를 정해서 아래 빈칸을 채워요.
 
@@ -171,7 +180,16 @@ INSERT INTO members VALUES (1, 'kim', 3), (2, 'lee', 0);
 SELECT * FROM members WHERE stamps >= 1;
 ```
 
-4번은 차례대로 겹친 기본 키(1번이 이미 있어요), 열 이름으로 읽힌 `park`(작은따옴표가 없어요), 다음 줄을 기다리는 프롬프트(`;`가 없어요)예요.
+3번은 1번 kim만 나와요. lee는 도장이 0개라서 빠져요.
+
+4번은 차례대로 겹친 기본 키(1번이 이미 있어요), 열 이름으로 읽힌 `park`(작은따옴표가 없어요), 다음 줄을 기다리는 프롬프트(`;`가 없어요)예요. PostgreSQL은 앞의 두 문장에 이렇게 답해요.
+
+```
+ERROR:  duplicate key value violates unique constraint "members_pkey"
+DETAIL:  Key (id)=(1) already exists.
+
+ERROR:  column "park" does not exist
+```
 
 </details>
 
@@ -198,7 +216,7 @@ SELECT * FROM members WHERE stamps >= 1;
 | `Incorrect integer value: 'many'` | `invalid input syntax for type integer: "many"` | `INT` 열에 글자를 넣었어요 | 숫자로 고쳐요 |
 | `Data too long for column 'menu'` | `value too long for type character varying(20)` | `VARCHAR(20)`보다 길어요 | 줄이거나 표를 만들 때 숫자를 넉넉히 정해요 |
 | `Unknown column 'latte' in 'field list'` | `column "latte" does not exist` | 글자 값에 작은따옴표가 없어서 열 이름으로 읽었어요 | `'latte'`처럼 감싸요 |
-| `No database selected` | `relation "orders" does not exist` (프롬프트가 `postgres=#`) | 데이터베이스를 고르지 않았어요 | `USE cafe;` 또는 `\c cafe` |
+| `No database selected` | `relation "orders" does not exist` (프롬프트가 `postgres=#`) | 데이터베이스를 고르지 않았어요. relation은 표라는 뜻이라 "orders 표가 없어요"라는 말이에요 | `USE cafe;` 또는 `\c cafe` |
 | 프롬프트가 `->` | 프롬프트가 `cafe-#` | 문장 끝에 `;`가 없어서 다음 줄을 기다려요 | `;`만 치고 Enter |
 
 큰따옴표로 글자를 감싸면 MySQL은 받아 주지만 PostgreSQL은 열 이름으로 읽어요(`column "latte" does not exist`). 두 서버에서 다 되도록 작은따옴표로 적어요.
@@ -231,9 +249,9 @@ node ../tools/build_player.js slides database-basics-slides.html
 node ../tools/export.js slides database-basics-slides.pdf
 ```
 
-출력은 Docker 29.9.2에서 `mysql:8.4`(MySQL 8.4.13)와 `postgres:18`(PostgreSQL 18.6) 이미지로 실행한 결과예요. 실행 시간(`0.01 sec`)은 수강생 화면과 조금 다를 수 있어요. 3쪽의 `uv run main.py` 출력도 실제로 두 번 실행해서 옮겼어요.
+출력은 Docker 29.9.2에서 `mysql:8.4`(MySQL 8.4.13)와 `postgres:18`(PostgreSQL 18.6) 이미지로 실행한 결과예요. 26쪽 회원 표 실습 칸의 출력은 PGlite 0.6.0(PostgreSQL 19)에서 실행한 결과예요. 실행 시간(`0.01 sec`)은 수강생 화면과 조금 다를 수 있어요. 3쪽의 `uv run main.py` 출력도 실제로 두 번 실행해서 옮겼어요.
 
-범위: 데이터베이스와 DBMS, 관계형과 표, 행과 열, `INT`와 `VARCHAR`, 기본 키, 서버 안의 데이터베이스와 표, SQL 네 문장(`CREATE DATABASE`, `CREATE TABLE`, `INSERT`, `SELECT`)과 `WHERE`, MySQL과 PostgreSQL의 차이를 다뤄요. 화면은 읽기만 하고, 서버 켜기와 접속은 5강(MySQL), 6강(PostgreSQL)에서 해요. `JOIN`, 인덱스, 트랜잭션, `UPDATE`와 `DELETE`, `AUTO_INCREMENT`와 `SERIAL` 실습, 날짜와 소수 타입, 파이썬에서 데이터베이스 연결하기는 다루지 않아요.
+범위: 데이터베이스와 DBMS, 관계형과 표, 행과 열, `INT`와 `VARCHAR`, 기본 키, 서버 안의 데이터베이스와 표, SQL 네 문장(`CREATE DATABASE`, `CREATE TABLE`, `INSERT`, `SELECT`)과 `WHERE`, MySQL과 PostgreSQL의 차이를 다뤄요. 서버 켜기와 접속은 5강(MySQL), 6강(PostgreSQL)에서 해요. `JOIN`, 인덱스, 트랜잭션, `UPDATE`와 `DELETE`, `AUTO_INCREMENT`와 `SERIAL` 실습, 날짜와 소수 타입, 파이썬에서 데이터베이스 연결하기는 다루지 않아요.
 
 </details>
 

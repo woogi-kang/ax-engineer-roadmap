@@ -6,7 +6,7 @@
 
 기능을 하나씩 켜 보면 프레임워크가 대신해 주는 일과 그래도 내가 짜야 하는 일이 나뉘어요. LangGraph가 승인 대기 상태를 저장해 줘도, **같은 접수를 두 번 보내지 않는 멱등성 키와 승인 뒤 요청이 바뀌었는지 보는 버전 확인은 여전히 내 코드예요.** 프레임워크는 루프와 상태 저장을 덜어 주지만, 업무 규칙과 권한은 덜어 주지 않아요.
 
-이 강의는 세 도구가 각각 무엇을 하는지 공식 문서로 확인하고, [워크플로우 설계](/ax/workflow/)에서 직접 만든 승인 흐름과 어떻게 대응하는지, 언제 직접 API로 남을지 정해요. 버전은 2026-12-19에 PyPI에서 확인한 값이에요(`langchain` 1.7.0, `langgraph` 1.3.5, `langsmith` 0.18.0).
+이 강의는 세 도구가 각각 무엇을 하는지 공식 문서로 확인하고, [워크플로우 설계](/ax/workflow/)에서 직접 만든 승인 흐름과 어떻게 대응하는지, 언제 직접 API로 남을지 정해요. 코드는 2026-12-22에 `langchain` 1.7.0, `langgraph` 1.3.5, `langsmith` 0.18.2로 돌렸어요.
 
 ---
 
@@ -29,20 +29,186 @@ LangChain과 LangGraph는 2025-10-17에 PyPI에 1.0을 올렸어요. LangChain 1
 1. **실제로 보낸 프롬프트를 아무도 몰라요** · Anthropic의 「효과적인 에이전트 만들기」 글은 프레임워크가 그 아래 프롬프트와 응답을 가려 디버깅을 어렵게 할 수 있으니, 쓴다면 내부 코드를 이해하라고 적어요. 오안내가 났을 때 모델에 무엇이 들어갔는지 볼 수 없으면 고칠 곳을 못 찾아요. 추적을 먼저 켜요.
 2. **메모리 저장소로 운영해요** · LangGraph 문서는 `InMemorySaver`가 메모리에만 저장해서 프로세스가 다시 시작되면 사라진다고 적어요. 승인을 기다리던 대리 접수 `R05`가 배포 한 번에 없어져요. 운영에서는 `PostgresSaver` 같은 영속 체크포인터를 써요.
 3. **재개할 때 앞 코드가 다시 돌아요** · LangGraph 문서는 `interrupt()`로 멈췄다가 재개하면 그 노드가 처음부터 다시 실행된다고 경고해요. `interrupt()` 앞에 반품 접수 호출을 두면 승인할 때 접수가 한 번 더 나가요. 쓰기 작업은 승인 뒤의 별도 노드에 두고, 그래도 멱등성 키를 붙여요.
-4. **같은 스레드 번호를 안 써요** · 단기 메모리와 멈춘 지점은 `thread_id` 단위로 저장돼요. 재개 요청에 다른 `thread_id`를 넣으면 새 대화로 시작해요.
-5. **트레이스에 고객 원문이 밖으로 나가요** · 트레이스에는 입력과 출력이 그대로 담겨요. 관리형 LangSmith로 보내면 [기업 환경과 보안](/ax/enterprise/)에서 막았던 계좌번호가 섞인 문의가 외부로 나갈 수 있어요. LangSmith 문서는 클라우드, 하이브리드, 자체 호스팅(self-hosted, 자사 인프라에서 운영) 세 가지를 안내하고, 자체 호스팅은 Enterprise 플랜 추가 기능이에요. 무엇을 남길지와 어디에 둘지를 먼저 정해요.
+4. **같은 스레드 번호를 안 써요** · 단기 메모리와 멈춘 지점은 `thread_id` 단위로 저장돼요. 재개 요청에 다른 `thread_id`를 넣으면 저장된 상태가 없는 새 스레드로 시작해요. 4절 코드에서는 `KeyError: 'ticket_id'`가 나고, 원래 `R05`는 계속 승인 대기로 남아요.
+5. **트레이스에 고객 원문이 밖으로 나가요** · 트레이스에는 입력과 출력이 그대로 담겨요. 관리형 LangSmith로 보내면 [기업 환경과 보안](/ax/enterprise/)에서 막았던 계좌번호가 섞인 문의가 외부로 나갈 수 있어요. LangSmith 문서는 클라우드, 하이브리드, 자체 호스팅(self-hosted, 자사 인프라에서 운영) 세 가지를 안내하고, 자체 호스팅은 Enterprise 플랜 추가 기능이에요. 무엇을 남길지와 어디에 둘지를 먼저 정해요. 값을 빼거나 가리는 방법은 6절에 있어요.
 
 ---
 
-## 3. 직접 짠 승인 흐름을 LangGraph로 옮기면
+## 3. 직접 짠 도구 루프를 `create_agent`로 옮기면
 
-[워크플로우 설계](/ax/workflow/)의 대리 반품 접수를 LangGraph로 쓰면 아래처럼 돼요. 모양은 LangGraph의 그래프 API, 체크포인트, interrupt 문서를 따랐고, 이 강의에서 실제로 실행해 보지는 않았어요. `submit_return()`은 이 예시를 위해 지어낸 이름이에요. 「워크플로우 설계」의 `submit_action()`처럼 멱등성 키로 한 번만 접수하는 함수라고 가정해요.
+[도구 호출 API로 직접 짜기](/ax/tool-calling/)의 루프를 LangChain의 `create_agent`로 옮겨 봐요. 아래 코드와 출력은 2026-12-22에 `langchain` 1.7.0으로 돌렸어요. API 키가 없어도 돌아가게 모델 자리에는 정해 둔 답을 내는 가짜를 넣었어요.
+
+연습 폴더를 만들고 두 패키지를 넣어요.
+
+```bash
+uv init framework-lab
+cd framework-lab
+uv add langchain==1.7.0 langgraph==1.3.5
+```
+
+가짜 모델은 `scripted_model.py`로 저장해요.
+
+```python
+from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
+from langchain_core.messages import AIMessage
+
+class ScriptedModel(GenericFakeChatModel):
+    def bind_tools(self, tools, **kwargs):
+        return self  # 정해 둔 답만 내니 도구 정의는 보지 않아요
+
+def call(name: str, **args) -> AIMessage:
+    return AIMessage("", tool_calls=[{"name": name, "args": args, "id": f"call-{name}"}])
+
+def scripted(*answers) -> ScriptedModel:
+    return ScriptedModel(messages=iter(answers))
+```
+
+에이전트는 같은 폴더에 `returns_agent.py`로 저장하고 `uv run returns_agent.py`로 돌려요.
+
+```python
+from dataclasses import dataclass
+
+from langchain.agents import create_agent
+from langchain.agents.middleware import ModelCallLimitMiddleware
+from langchain.messages import AIMessage
+from langchain.tools import ToolRuntime, tool
+from scripted_model import call, scripted
+
+ORDERS = {"O-22": ("C-100", ["C"]), "O-99": ("C-200", ["Z"])}  # 주문 주인, 반품 ID
+PICKUPS = {"C": ("C-100", "7월 4일 오후 1시~4시"), "Z": ("C-200", "수거 완료")}
+
+@dataclass
+class Login:
+    customer_id: str  # 앱이 로그인 정보에서 꺼낸 값
+
+def read(table: dict, key: str, login: Login):
+    owner, value = table[key]
+    if owner != login.customer_id:
+        raise PermissionError("forbidden")  # 모델에게 돌려주지 않고 멈춰요
+    return value
+
+@tool
+def list_returns(order_id: str, runtime: ToolRuntime[Login]) -> list[str]:
+    """주문 한 건에 걸린 반품 ID 목록을 조회해요. 읽기 전용이에요."""
+    return read(ORDERS, order_id, runtime.context)
+
+@tool
+def get_pickup_status(return_id: str, runtime: ToolRuntime[Login]) -> str:
+    """반품 ID로 수거 일정을 조회해요. 읽기 전용이에요."""
+    return read(PICKUPS, return_id, runtime.context)
+
+model = scripted(
+    call("list_returns", order_id="O-22"),
+    call("get_pickup_status", return_id="C"),
+    AIMessage("반품 C는 7월 4일 오후 1시~4시에 수거해요."),
+)
+agent = create_agent(
+    model=model,  # 실제로는 "anthropic:모델 이름"처럼 적어요
+    tools=[list_returns, get_pickup_status],
+    context_schema=Login,
+    middleware=[ModelCallLimitMiddleware(run_limit=4, exit_behavior="error")],
+)
+question = {"messages": [{"role": "user", "content": "O-22 반품은 언제 수거해요?"}]}
+result = agent.invoke(question, context=Login("C-100"))
+for message in result["messages"]:
+    print(message.type, "|", message.text or message.tool_calls)
+```
+
+```
+human | O-22 반품은 언제 수거해요?
+ai | [{'name': 'list_returns', 'args': {'order_id': 'O-22'}, 'id': 'call-list_returns', 'type': 'tool_call'}]
+tool | ["C"]
+ai | [{'name': 'get_pickup_status', 'args': {'return_id': 'C'}, 'id': 'call-get_pickup_status', 'type': 'tool_call'}]
+tool | 7월 4일 오후 1시~4시
+ai | 반품 C는 7월 4일 오후 1시~4시에 수거해요.
+```
+
+`for`와 `messages.append`가 사라졌어요. 앞 강의의 코드와 하나씩 견줘 봐요.
+
+| 앞 강의에서 짠 것 | `create_agent`로 옮기면 |
+| :--- | :--- |
+| 응답과 도구 결과를 `messages`에 이어 붙이기 | 대신해요. 오간 메시지는 `result["messages"]`에 모두 남아요 |
+| `tool_use_id`로 결과 짝 맞추기 | 대신해요 |
+| 도구 정의 쓰기 | 함수의 설명 문장과 인자 형식에서 만들어요. 설명을 자세히 쓰는 일은 그대로예요 |
+| 루프 상한 `MAX_STEPS` | `ModelCallLimitMiddleware`에 횟수를 적어요 |
+| 고객 번호 넘기기, 주문 주인 확인 | 직접 짜요. `context`는 값을 나르는 길이고, 대조는 `read()`가 해요 |
+| `stop_reason`으로 잘린 답 거르기 | 직접 짜요. 잘린 응답도 마지막 메시지로 그대로 돌아와요 |
+
+마지막 두 줄은 옮긴 뒤에도 그대로 있어야 해요. `context=Login("C-200")`으로 바꿔 돌리면 `read()`가 `PermissionError: forbidden`으로 멈춰요. 고객 번호는 `runtime`으로 들어와서 모델이 보는 도구 정의에는 `order_id`만 나와요. Anthropic 모델을 쓴다면 답을 내보내기 전에 `result["messages"][-1].response_metadata["stop_reason"]`이 `end_turn`인지도 봐요.
+
+횟수 제한은 두 가지를 구분해요. `ToolCallLimitMiddleware`는 기본값으로 두면 넘친 도구 호출만 막고 모델은 계속 불러요. 모델 호출을 멈추려면 `ModelCallLimitMiddleware`를 써요. 이것도 기본값이면 `Model call limits exceeded: run limit (4/4)`라는 글을 마지막 답으로 돌려줘요. 고객에게 그대로 나가지 않게 위 코드처럼 `exit_behavior="error"`로 두고 인계로 넘겨요.
+
+### 쓰기 도구는 사람이 고르게 해요
+
+상태를 바꾸는 도구에는 `HumanInTheLoopMiddleware`를 붙여요. 문서는 사람 승인에 체크포인터가 꼭 필요하다고 적어요. 안에서는 4절에서 볼 LangGraph의 interrupt를 써요. `approval_agent.py`로 저장해 돌려요.
+
+```python
+from langchain.agents import create_agent
+from langchain.agents.middleware import HumanInTheLoopMiddleware
+from langchain.messages import AIMessage
+from langchain.tools import tool
+from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.types import Command
+from scripted_model import call, scripted
+
+cancelled = []
+
+@tool
+def cancel_return(return_id: str) -> str:
+    """반품 한 건을 취소해요. 상태를 바꾸는 도구예요."""
+    cancelled.append(return_id)
+    return f"{return_id} 취소됨"
+
+agent = create_agent(
+    model=scripted(call("cancel_return", return_id="A"), AIMessage("담당자가 확인한 뒤 다시 안내할게요.")),
+    tools=[cancel_return],
+    middleware=[HumanInTheLoopMiddleware(
+        interrupt_on={"cancel_return": {"allowed_decisions": ["approve", "reject"]}},
+    )],
+    checkpointer=InMemorySaver(),
+)
+config = {"configurable": {"thread_id": "R05"}}
+paused = agent.invoke({"messages": [{"role": "user", "content": "셔츠 하나만 취소해 주세요"}]}, config)
+request = paused["__interrupt__"][0].value["action_requests"][0]
+print(request["name"], request["args"], cancelled)
+
+decision = {"type": "reject", "message": "A와 B 중 어느 건인지 고객에게 먼저 물어봐 주세요."}
+done = agent.invoke(Command(resume={"decisions": [decision]}), config)
+print(done["messages"][-2].text)
+print(done["messages"][-1].text, cancelled)
+```
+
+```
+cancel_return {'return_id': 'A'} []
+User rejected the tool call for `cancel_return` with reason: A와 B 중 어느 건인지 고객에게 먼저 물어봐 주세요.
+담당자가 확인한 뒤 다시 안내할게요. []
+```
+
+모델은 `A`를 취소하겠다고 했지만 담당자가 거절해서 `cancelled`는 끝까지 비어 있어요. 거절한 까닭은 도구 결과 자리에 들어가 모델이 읽어요. 고를 수 있는 결정은 네 가지예요. `approve`는 그대로 실행하고, `edit`는 인자를 고쳐 실행해요. `reject`는 실행하지 않고 거절했다고 알려요. `respond`는 실행하지 않고 사람이 쓴 글을 도구 결과로 넣어요. `respond`로 넣은 글은 성공한 결과로 표시되니, 쓰기 도구를 막을 때는 `reject`를 써요.
+
+진짜 모델로 돌리는 과정은 [LangChain과 LangGraph 4강](/chapters/161-langchain-agent/)에서 이어져요.
+
+---
+
+## 4. 직접 짠 승인 흐름을 LangGraph로 옮기면
+
+[워크플로우 설계](/ax/workflow/)의 대리 반품 접수를 LangGraph로 쓰면 아래처럼 돼요. 모양은 LangGraph의 그래프 API, 체크포인트, interrupt 문서를 따랐어요. 아래 코드와 출력은 2026-12-22에 `langgraph` 1.3.5로 돌려서 옮겼어요. 맨 위의 `order_versions`, `read_request_version()`, `submit_return()`은 주문 시스템과 접수 API 자리에 둔 가짜예요. 실제로는 사내 DB나 API를 부르고, 접수는 「워크플로우 설계」의 `submit_action()`처럼 멱등성 키로 한 번만 해요.
 
 ```python
 from typing_extensions import TypedDict
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, interrupt
+
+# 주문 시스템과 접수 API를 흉내 낸 부분이에요. 실제로는 DB나 사내 API를 불러요.
+order_versions = {"R05": 1}
+receipts = {}
+
+def read_request_version(ticket_id: str) -> int:
+    return order_versions[ticket_id]
+
+def submit_return(action_key: str, ticket_id: str) -> str:
+    return receipts.setdefault(action_key, "B-71")  # 같은 키로 다시 불러도 접수는 하나예요
 
 class State(TypedDict):
     ticket_id: str
@@ -60,9 +226,12 @@ def route(state: State):
     return "submit" if state["decision"].get("approved") else END
 
 def submit(state: State):
-    # 승인한 버전과 지금 버전이 같은지는 프레임워크가 보지 않아요. 직접 확인해요.
-    if state["decision"]["version"] != state["request_version"]:
-        raise ValueError("stale approval")
+    # state["request_version"]은 그래프를 시작할 때 저장한 값이에요. 기다리는 동안 바뀐 것을 몰라요.
+    # 접수 직전에 주문 시스템에서 버전을 다시 읽어, 승인한 버전과 같은지 직접 확인해요.
+    approved = state["decision"]["version"]
+    current = read_request_version(state["ticket_id"])
+    if approved != current:
+        raise ValueError(f"stale approval: approved={approved}, current={current}")
     return {"receipt": submit_return(state["action_key"], state["ticket_id"])}
 
 builder = StateGraph(State)
@@ -74,25 +243,53 @@ builder.add_edge("submit", END)
 graph = builder.compile(checkpointer=InMemorySaver())  # 운영에서는 영속 체크포인터
 
 config = {"configurable": {"thread_id": "R05"}}
-first = graph.invoke({"ticket_id": "R05", "action_key": "K1", "request_version": 1,
-                      "decision": {}, "receipt": ""}, config)
-# first["__interrupt__"]에 담당자에게 보여 줄 승인 요청이 들어 있어요
+request = {"ticket_id": "R05", "action_key": "K1", "request_version": 1, "decision": {}, "receipt": ""}
+first = graph.invoke(request, config)
+print(first["__interrupt__"][0].value)  # 담당자에게 보여 줄 승인 요청
+
+done = graph.invoke(Command(resume={"approved": True, "version": 1}), config)
+print(done["receipt"])
+```
+
+```
+{'ticket_id': 'R05', 'version': 1}
+B-71
+```
+
+### 기다리는 동안 요청이 바뀌면
+
+승인은 며칠 뒤에 올 수 있어요. 그사이 고객이 주소를 바꾸면 주문 시스템의 버전은 2가 돼요. 하지만 체크포인트에 저장된 `state["request_version"]`은 그래프를 시작할 때 넣은 1 그대로예요. 위 코드에서 마지막 두 줄을 아래처럼 바꿔 돌리면 버전 1 승인이 접수 직전에 막혀요.
+
+```python
+order_versions["R05"] = 2  # 기다리는 동안 고객이 주소를 바꿨어요
 done = graph.invoke(Command(resume={"approved": True, "version": 1}), config)
 ```
+
+오류 출력의 끝부분이에요. `receipts`는 빈 채로 남아요.
+
+```
+ValueError: stale approval: approved=1, current=2
+```
+
+`submit`에서 승인 버전을 `state["request_version"]`과 비교하면 1과 1이라 검사를 통과하고, 버전 1에 한 승인으로 버전 2 요청이 접수돼요. LangGraph의 interrupt 문서도 오래 멈춘 뒤에는 쓰기 작업 전에 바깥 상태를 다시 읽으라고 적어요(확인일 2026-12-22). 막힌 뒤에는 `request_version`을 2로 넣어 그래프를 처음부터 다시 실행하고, 바뀐 내용으로 승인을 새로 받아요.
+
+버전을 다시 읽은 뒤 접수하기 직전에 요청이 바뀔 수도 있어요. 이 틈까지 막으려면 승인한 버전을 접수하는 쪽에 함께 넘겨요. 그쪽에서 「워크플로우 설계」의 조건부 `UPDATE`처럼 버전이 같을 때만 접수하게 해요.
+
+### 줄어드는 것과 남는 것
 
 | 「워크플로우 설계」에서 직접 짠 것 | LangGraph에서 | 그래도 직접 짜는 것 |
 | :--- | :--- | :--- |
 | `PENDING_APPROVAL` 저장 후 중단 | `interrupt()`와 체크포인터 | 담당자 화면과 승인 기록(누가, 언제) |
 | 재시작 뒤 상태 복구 | 영속 체크포인터와 같은 `thread_id` | 체크포인트 DB의 백업·보존 기간 |
 | 동작 번호 `K1`로 중복 접수 막기 | 없음 | 멱등성 키와 서버 쪽 중복 검사 |
-| 승인 뒤 요청 변경(`approved_version`) | 없음 | 버전 비교 |
+| 승인 뒤 요청 변경(`approved_version`) | 없음 | 접수 직전에 주문 시스템의 버전을 다시 읽어 승인한 버전과 비교 |
 | 부분 실패 뒤 보상 | 없음(노드로 짤 수는 있어요) | 보상 함수와 그 멱등성 |
 
-LangChain의 `create_agent`를 쓴다면 `HumanInTheLoopMiddleware`에 `interrupt_on`으로 멈출 도구와 허용할 결정(`approve`, `edit`, `reject`)을 적고 체크포인터를 함께 넘겨요. 문서는 사람 승인에 체크포인터가 꼭 필요하다고 적어요. 안에서는 같은 interrupt를 써요.
+상태와 분기를 처음부터 만들어 보려면 [LangChain과 LangGraph 5강](/chapters/162-langgraph-state/)을, 멈췄다 이어 가는 예를 더 보려면 [6강](/chapters/163-langgraph-interrupt/)을 봐요.
 
 ---
 
-## 4. 상태와 메모리: 무엇을 얼마나 오래 기억할까
+## 5. 상태와 메모리: 무엇을 얼마나 오래 기억할까
 
 LangGraph 문서는 메모리를 두 가지로 나눠요.
 
@@ -105,7 +302,7 @@ LangGraph 문서는 메모리를 두 가지로 나눠요.
 
 ---
 
-## 5. LangSmith로 추적하고 평가하기
+## 6. LangSmith로 추적하고 평가하기
 
 ### 추적 켜기
 
@@ -128,23 +325,95 @@ def get_pickup_status(return_id: str) -> dict:
     ...
 ```
 
+이대로 켜면 입력과 출력이 모두 LangSmith로 나가요. 글을 아예 보내지 않으려면 환경 변수 두 개를 더해요. 단계 이름, 걸린 시간, 오류 여부는 그대로 남아요.
+
+```bash
+export LANGSMITH_HIDE_INPUTS=true
+export LANGSMITH_HIDE_OUTPUTS=true
+```
+
+문의 글은 보면서 계좌번호만 가리려면 규칙을 만들어 `Client`에 넘겨요.
+
+```python
+from langsmith import Client, traceable
+from langsmith.anonymizer import create_anonymizer
+
+hide_account = create_anonymizer([{"pattern": r"\d{2,6}-\d{2,6}-\d{2,6}", "replace": "<계좌번호>"}])
+print(hide_account({"message": "환불은 110-234-567890으로 보내 주세요"}))
+
+client = Client(anonymizer=hide_account)
+
+@traceable(client=client)
+def classify(message: str) -> dict:
+    return {"label": "검토", "evidence": message}
+```
+
+```
+{'message': '환불은 <계좌번호>으로 보내 주세요'}
+```
+
+이 컴퓨터에 띄운 가짜 수집 서버로 트레이스를 보내 봤어요(2026-12-22). 그냥 켰을 때는 계좌번호가 입력과 출력에 한 번씩 담겨 나갔어요. 환경 변수 두 개를 켜면 문의 글이 통째로 빠지고, 규칙을 넘기면 두 곳 모두 `<계좌번호>`로 바뀌어요. 이 규칙은 붙임표 없이 쓴 번호를 놓쳐요. 실제 문의에서 번호가 적힌 모양을 모아 규칙을 시험해요.
+
+오류 글은 두 방법이 달랐어요. `raise ValueError("분류 실패: " + message)`처럼 오류에 문의를 넣으면, 규칙은 오류 글도 가렸지만 환경 변수 두 개만 켰을 때는 계좌번호가 그대로 나갔어요. 오류에는 문의 글 대신 문의 번호를 적어요.
+
 이미 OpenTelemetry로 추적하고 있다면 LangSmith 문서의 OTLP(OpenTelemetry 데이터를 보내는 표준 형식) 엔드포인트로 같은 트레이스를 보낼 수 있어요. 반대로 LangSmith 없이 [AX 서비스 운영](/ax/operations/)의 OTel 추적만 써도 돼요. 무엇을 쓰든 트레이스에 버전, 지연, 비용, 결과, 폴백 사유를 남기는 기준은 같아요.
 
 ### 평가 실험 돌리기
 
-LangSmith 평가 문서는 데이터셋(입력과 기대 출력), 평가 대상 함수, 평가자(사람·코드·LLM 심판·두 결과 비교)를 넣어 `client.evaluate()`로 실험을 돌려요. 배포 전 데이터셋으로 하는 오프라인 평가와 운영 트레이스에 하는 온라인 평가를 나눠요. 코드 평가자는 아래 모양이에요.
+LangSmith 평가 문서는 데이터셋(입력과 기대 출력), 평가 대상 함수, 평가자(사람·코드·LLM 심판·두 결과 비교)를 넣어 `client.evaluate()`로 실험을 돌려요. 배포 전 데이터셋으로 하는 오프라인 평가와 운영 트레이스에 하는 온라인 평가를 나눠요.
+
+문의 두 건으로 분류기 두 버전을 견줘 봐요. 첫 버전은 “포장”이 들어 있으면 안내로 보내요. 두 번째 버전은 “찢어”나 “환불”이 있으면 먼저 검토로 보내요. 두 버전이 각각 어떤 문의에서 떨어질지 예상한 뒤, 3절의 연습 폴더에 `ls_eval.py`로 저장해 돌려 보세요. `langsmith`는 `langchain`을 넣을 때 함께 설치돼요.
 
 ```python
+from datetime import datetime, timezone
+from uuid import uuid4
+
+from langsmith import Client
+from langsmith.schemas import Example
+
+DATASET = [
+    {"inputs": {"message": "반품할 때 포장은 어떻게 하나요?"}, "outputs": {"expected": "안내"}},
+    {"inputs": {"message": "포장이 찢어진 채 왔어요. 환불되나요?"}, "outputs": {"expected": "검토"}},
+]
+
+def first_version(inputs: dict) -> dict:
+    return {"label": "안내" if "포장" in inputs["message"] else "검토"}
+
+def second_version(inputs: dict) -> dict:
+    risky = any(word in inputs["message"] for word in ("찢어", "환불"))
+    return {"label": "검토"} if risky else first_version(inputs)
+
 def no_wrong_auto_answer(inputs: dict, outputs: dict, reference_outputs: dict) -> bool:
     # 정답이 '검토'인데 '안내'로 자동 처리하면 실패예요
     return not (reference_outputs["expected"] == "검토" and outputs["label"] == "안내")
+
+if __name__ == "__main__":
+    client = Client(api_key="local")  # 계정이 있으면 Client()로 바꿔요
+    now = datetime.now(timezone.utc)
+    examples = [Example(id=uuid4(), dataset_id=uuid4(), created_at=now, **row) for row in DATASET]
+    for target in (first_version, second_version):
+        results = client.evaluate(target, data=examples, evaluators=[no_wrong_auto_answer], upload_runs=False)
+        for row in results:
+            score = row["evaluation_results"]["results"][0].score
+            print(target.__name__, "통과" if score else "실패", row["run"].outputs["label"], row["example"].inputs["message"])
 ```
+
+```
+first_version 통과 안내 반품할 때 포장은 어떻게 하나요?
+first_version 실패 안내 포장이 찢어진 채 왔어요. 환불되나요?
+second_version 통과 안내 반품할 때 포장은 어떻게 하나요?
+second_version 통과 검토 포장이 찢어진 채 왔어요. 환불되나요?
+```
+
+실험 이름이 적힌 줄과 경고는 뺐어요. `upload_runs=False`로 두면 계정 없이 내 컴퓨터에서만 점수를 매겨요. 아직 베타 기능이에요. 이 평가자는 위험한 자동 처리만 봐요. “안내”가 정답인 문의를 모두 “검토”로 보내도 통과하니, 맞힌 비율을 보는 평가자를 함께 둬요.
+
+계정이 있으면 데이터셋을 LangSmith에 올리고 `data`에 그 이름을 적어요. 그러면 버전마다 실험이 쌓여 화면에서 나란히 비교할 수 있어요. 이 강의에서는 계정 없이 할 수 있는 데까지만 돌렸어요. 데이터셋을 올리는 코드와 화면은 [LangChain과 LangGraph 7강](/chapters/164-langsmith/)에 있어요.
 
 LLM 심판을 쓸 때는 [평가 설계 심화](/ax/evaluation/)의 규칙이 그대로예요. 사람 합의 표본과 먼저 비교해 일치도를 확인하기 전까지 심판 점수로 배포를 결정하지 않아요.
 
 ---
 
-## 6. 직접 API로 남을까, 프레임워크로 갈까
+## 7. 직접 API로 남을까, 프레임워크로 갈까
 
 | 상황 | 직접 API | LangChain `create_agent` | LangGraph |
 | :--- | :--- | :--- | :--- |
@@ -184,11 +453,58 @@ LangChain 문서의 제품 안내는 빠르게 에이전트를 만들 때 LangCh
 
 ## Tier 2 · 엔지니어링 트랙
 
-이 강의에는 새 코드 랩이 없어요. 이 사이트에 프레임워크를 설치하지 않았으니, 직접 해 보려면 따로 만든 연습 폴더에서 `uv add langgraph`로 넣어요.
+이 강의에는 새 코드 랩이 없어요. 이 사이트에 프레임워크를 설치하지 않았으니, 3절에서 만든 연습 폴더에서 해요.
 
-1. `labs/08-hitl-workflows/solution/workflow_engine.py`를 열고, 3절의 대응 표에서 “그래도 직접 짜는 것” 칸에 해당하는 함수를 찾아 이름을 적어요.
-2. 3절의 그래프에서 `decision` 값으로 “반려”가 오면 어디로 가는지 따라가요. 반려 사유를 기록하는 노드를 더한다면 어디에 엣지를 걸지 그려요.
-3. [고객 문의 처리 실습](/ax/projects/support/#practice)의 `tickets.csv`(문의 원문 `message`)와 `answers.csv`(정답 `expected`)로 LangSmith 데이터셋을 만든다고 가정하고, 5절의 `no_wrong_auto_answer` 말고 평가자 하나를 더 써요. 모델이 낸 근거 문장이 문의 원문에 그대로 있는지 보는 평가자예요.
+1. `labs/08-hitl-workflows/solution/workflow_engine.py`를 열고, 4절의 대응 표에서 “그래도 직접 짜는 것” 칸에 해당하는 함수를 찾아 이름을 적어요.
+2. 4절의 그래프에서 담당자가 `{"approved": False, "reason": "반품 기한 초과"}`로 반려하면 어디로 가는지 따라가요. 반려 사유를 기록하는 노드를 더한다면 어디에 엣지를 걸지 그려요.
+3. [고객 문의 처리 실습](/ax/projects/support/#practice)의 `tickets.csv`(문의 원문 `message`)와 `answers.csv`(정답 `expected`)로 LangSmith 데이터셋을 만든다고 가정하고, 6절의 `no_wrong_auto_answer` 말고 평가자 하나를 더 써요. 모델이 낸 근거 문장이 문의 원문에 그대로 있는지 보는 평가자예요.
+
+<details>
+<summary>1번 풀이 예시</summary>
+
+| 그래도 직접 짜는 것 | 랩 08의 함수 |
+| :--- | :--- |
+| 승인 기록(누가, 언제) | `record_decision()`이 담당자, 사유, 시각을 `approval_events`에 남겨요 |
+| 멱등성 키와 중복 검사 | `submit_action()`이 같은 `action_key`의 기존 결과를 돌려줘요 |
+| 승인한 버전 확인 | `resume_action()`이 승인한 버전과 지금 버전을 비교해요. 요청을 고치면 `update_request_payload()`가 버전을 올려요 |
+| 보상과 그 멱등성 | `compensate()` |
+| DB의 백업·보존 기간 | 함수가 없어요. 랩은 SQLite 파일 하나만 만들어요. 운영에서 따로 정해야 해요 |
+
+</details>
+
+<details>
+<summary>2번 풀이 예시</summary>
+
+`route`가 `END`를 돌려줘서 `submit`을 거치지 않고 끝나요. 마지막 줄을 아래처럼 바꿔 돌리면 확인할 수 있어요.
+
+```python
+done = graph.invoke(Command(resume={"approved": False, "reason": "반품 기한 초과"}), config)
+print(repr(done["receipt"]), done["decision"], receipts)
+```
+
+```
+'' {'approved': False, 'reason': '반품 기한 초과'} {}
+```
+
+접수는 나가지 않았지만 오류도 알림도 없이 조용히 끝나요. 반려를 기록하려면 `route`가 `END` 대신 새 노드의 이름을 돌려주게 하고, 그 노드에서 `END`로 엣지를 걸어요. 아래는 `route`를 바꾸고 `builder`를 만든 다음에 더할 줄이에요.
+
+```python
+rejections = []
+
+def record_rejection(state: State):
+    rejections.append((state["ticket_id"], state["decision"]["reason"]))  # 실제로는 DB에 남겨요
+    return {}
+
+def route(state: State):
+    return "submit" if state["decision"].get("approved") else "record_rejection"
+
+builder.add_node("record_rejection", record_rejection)
+builder.add_edge("record_rejection", END)
+```
+
+다시 돌리면 `rejections`에 `('R05', '반품 기한 초과')`가 남아요. `resume`에 딕셔너리 대신 글자 `"반려"`만 넘기면 `AttributeError: 'str' object has no attribute 'get'`로 멈춰요. 승인 화면이 늘 같은 모양의 값을 보내게 해요.
+
+</details>
 
 <details>
 <summary>3번 풀이 예시</summary>
@@ -210,11 +526,13 @@ def evidence_in_message(inputs: dict, outputs: dict, reference_outputs: dict) ->
 - [LangChain 1.0 변경 안내](https://docs.langchain.com/oss/python/releases/langchain-v1)
 - [LangChain 에이전트와 create_agent](https://docs.langchain.com/oss/python/langchain/agents)
 - [LangChain 내장 미들웨어](https://docs.langchain.com/oss/python/langchain/middleware/built-in)
+- [LangChain 사람 승인(Human-in-the-loop)](https://docs.langchain.com/oss/python/langchain/human-in-the-loop)
 - [LangGraph 개요](https://docs.langchain.com/oss/python/langgraph/overview)
 - [LangGraph 체크포인트와 스레드](https://docs.langchain.com/oss/python/langgraph/persistence)
 - [LangGraph interrupt](https://docs.langchain.com/oss/python/langgraph/interrupts)
 - [LangGraph 단기·장기 메모리](https://docs.langchain.com/oss/python/langgraph/add-memory)
 - [LangSmith 추적 시작하기](https://docs.langchain.com/langsmith/observability-quickstart)
+- [LangSmith 입력과 출력 가리기](https://docs.langchain.com/langsmith/mask-inputs-outputs)
 - [LangSmith 평가 개념](https://docs.langchain.com/langsmith/evaluation-concepts)
 - [LangSmith OpenTelemetry 추적](https://docs.langchain.com/langsmith/trace-with-opentelemetry)
 - [LangSmith 자체 호스팅](https://docs.langchain.com/langsmith/self-hosted)

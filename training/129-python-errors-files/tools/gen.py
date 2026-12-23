@@ -238,14 +238,14 @@ for i, (prob, tool, kw, part, c_, bg_) in enumerate(PB):
              + p(f"font-size:28px;font-weight:700;color:{GRAY};white-space:nowrap", e(part)) + '</div>')
 FY = 680
 o.append(label(96, FY - 56, "FastAPI 챕터에서 주문 하나를 받을 때 이렇게 다시 만나요", INK, 4, size=30))
-FL = [("요청", '{"menu": "라떼",\n "qty": 2}', FILE_C), ("함수", "def add_order(\n  menu: str, qty: int)", HINT), ("잘못된 값", "오류 응답\n(예외)", TRY), ("저장", "orders.json", FILE_C)]
+FL = [("요청", '{"menu": "라떼",\n "qty": 2}', FILE_C), ("함수", "def add_order(\n  order: Order)", HINT), ("잘못된 값", "오류 응답\n(예외)", TRY), ("저장", "orders.json", FILE_C)]
 for i, (a_, b_, c_) in enumerate(FL):
     x = 96 + i * 444
     o.append(f'<div{at(4)}{DELAY(i * 150)} style="position:absolute;left:{x}px;top:{FY}px;width:380px;height:200px;box-sizing:border-box;background:{CARD};border:3px solid {c_};border-radius:20px;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:0 26px">'
              + p(f"font-size:26px;font-weight:700;color:{c_}", e(a_)) + p(f"font-family:{MONO if b_.isascii() else SANS};font-size:24px;font-weight:700;line-height:1.35;color:{INK};white-space:pre", e(b_)) + '</div>')
     if i < 3:
         o.append(harrow(x + 388, FY + 85, 48, "#C9CED8", WIPE(4) + DELAY(i * 150 + 100)))
-W("w-big", o, "앞의 세 장면을 정리하면 세 가지 문제예요. 주문이 사라지는 건 파일과 JSON 파일로, 오류 하나에 멈추는 건 try와 except로, 함수가 무엇을 받을지 모르는 건 타입 힌트로 풀어요. 파트 순서는 try부터예요. 파일을 읽다 보면 파일이 없다는 오류를 만나서, 먼저 오류를 다루는 법을 알아야 해요. 아래 줄은 FastAPI 챕터의 모습이에요. 요청으로 JSON이 들어오면 타입 힌트를 붙인 함수가 받고, 잘못된 값은 오류 응답으로 돌려주고, 주문은 파일에 저장해요. 오늘 배우는 세 가지가 모두 들어 있어요.")
+W("w-big", o, "앞의 세 장면을 정리하면 세 가지 문제예요. 주문이 사라지는 건 파일과 JSON 파일로, 오류 하나에 멈추는 건 try와 except로, 함수가 무엇을 받을지 모르는 건 타입 힌트로 풀어요. 파트 순서는 try부터예요. 파일을 읽다 보면 파일이 없다는 오류를 만나서, 먼저 오류를 다루는 법을 알아야 해요. 아래 줄은 FastAPI 챕터의 모습이에요. 요청으로 JSON이 들어오면 함수가 주문 하나를 order로 받아요. 콜론 뒤의 Order는 menu와 qty 칸의 타입을 적어 둔 클래스예요. 5파트에서 클래스에 타입을 적는 법을 봐요. 잘못된 값은 오류 응답으로 돌려주고, 주문은 파일에 저장해요. 오늘 배우는 세 가지가 모두 들어 있어요.")
 
 # =====================================================================================
 # part 2: try / except
@@ -317,20 +317,37 @@ o.append(chunk(g, 7, "    except KeyError ", "as e", EXC, 4, "#F7EEDD"))
 W("t-many", o, "한 try에 except를 여러 개 둘 수 있어요. 파이썬은 위에서부터 오류 종류가 맞는 except 하나만 골라 실행해요. 라떼 2잔은 오류가 없어서 금액이 찍혀요. '두 잔'은 ValueError라서 첫 번째 except로, 없는 메뉴 모카는 KeyError라서 두 번째 except로 가요. except 뒤의 as e는 일어난 오류를 e라는 이름에 담아요. print(e)를 하면 오류 마지막 줄의 설명이 나와요. 안내에 설명을 같이 찍어 두면 무엇이 틀렸는지 바로 알 수 있어요." + REAL)
 
 o = [sec("t-finally")] + head(EB2, "finally는 오류가 나도 안 나도 마지막에 꼭 실행돼요", TRY)
-ed, g = ED("tn-ed", "main.py", T_FINALLY, 96, T, 980, fs=30)
+ed, g = ED("tn-ed", "main.py", T_FINALLY, 96, T, 900, fs=26)
 o.append(ed)
-t_, tg, ix = TM("tn-t", "t-finally", 1130, T, 694, fs=28)
+o.append(ibox(1, g, 4, 9, 9, FIN))
+o.append(label(g["left"] + g["w"] - 220, gtop(g, 9) + 3, "finally 상자", FIN, 1, size=24))
+
+
+def short_file(out):
+    """Folds the File lines of a traceback into one gray line (the slide is about the lines around it)."""
+    k = out.index("Traceback (most recent call last):")
+    return out[:k + 1] + ["  ⋮ (File 줄은 줄였어요)", out[-1]]
+
+
+TB = short_file(runs("t-finally")[0]["out"])
+t_, tg = term("tn-t", [(runs("t-finally")[0]["cmd"], TB)], 1040, T, 784, fs=24)
 o.append(t_)
-o.append(ibox(1, g, 4, 6, 6, FIN))
-o.append(label(g["left"] + g["w"] - 260, gtop(g, 6) + 6, "finally 상자", FIN, 1, size=26))
-o.append(trow(2, tg, ix(0, 0), 1, GR))
-o.append(trow(2, tg, ix(0, 1), 1, FIN))
-o.append(label(1130 + 360, gtop(tg, ix(0, 1)) + 2, "← take(\"2\")", FIN, 2, size=24))
-o.append(trow(3, tg, ix(0, 2), 1, EXC))
-o.append(trow(3, tg, ix(0, 3), 1, FIN))
-o.append(label(1130 + 360, gtop(tg, ix(0, 3)) + 2, "← take(\"두 잔\")", FIN, 3, size=24))
-o.append(caption("주문이 맞든 틀리든 진동벨은 꼭 드려요. 파일 닫기, 정리처럼 빼먹으면 안 되는 일을 둬요.", 944, 4))
-W("t-finally", o, "finally: 상자는 try가 성공해도, except로 갔어도 마지막에 꼭 실행돼요. take('2')는 try가 성공하고 finally로 가요. take('두 잔')은 except로 갔다가 finally로 가요. 그래서 진동벨 안내가 두 번 다 찍혀요. 76 JS 예외 처리의 finally와 같은 일이에요. 3파트에서 배울 with는 파일 닫기를 이런 식으로 알아서 해 줘요." + REAL)
+for k, (i0, c_, lab) in enumerate([(1, GR, "← take(\"라떼\", \"2\")"), (3, EXC, "← take(\"라떼\", \"두 잔\")")]):
+    o.append(trow(2 + k, tg, i0, 1, c_))
+    o.append(trow(2 + k, tg, i0 + 1, 1, FIN))
+    o.append(label(1040 + 420, gtop(tg, i0 + 1) + 1, lab, "#CDBFF5", 2 + k, size=22))
+o.append(trow(4, tg, 5, 1, FIN))
+o.append(trow(4, tg, 6, 3, RED))
+o.append(label(1040 + 420, gtop(tg, 5) + 1, "← take(\"모카\", \"1\")", "#CDBFF5", 4, size=22))
+QY = int(tg["top"] + tg["h"] + 20)
+o.append(label(1040, QY, "finally 없이 print만 두면 모카 안내가 나올까요?", INK, 5, size=26))
+OFF = runs("t-finally-off")[0]
+t2, tg2 = term("tn-t2", [(OFF["cmd"], ["⋮ (앞의 네 줄은 같아요)"] + short_file(OFF["out"])[4:])], 1040, QY + 50, 784, fs=24, attrs=at(6))
+o.append(t2)
+o.append(label(1040 + 540, gtop(tg2, 2) + 1, "← 안내 없이 멈춰요", "#F2A9A9", 6, size=22))
+o.append(label(96, int(g["top"] + g["h"] + 20), "finally 없이: 9, 10줄을 try와 같은 칸의 print 한 줄로 바꾼 모양", SUB, 5, size=24))
+o.append(caption("받지 않은 오류로 멈출 때도 finally는 실행돼요. 파일 닫기처럼 빼먹으면 안 되는 일을 둬요.", 944, 7))
+W("t-finally", o, "finally: 상자는 try가 성공해도, except로 갔어도 마지막에 꼭 실행돼요. take('라떼', '2')는 try가 성공하고 finally로 가요. '두 잔'은 except로 갔다가 finally로 가요. 모카는 메뉴에 없어서 KeyError가 나는데, 이 종류를 받는 except가 없어요. 그래서 프로그램이 멈추지만, 멈추기 전에 진동벨 안내는 찍혀요. finally 없이 print만 두면 모카의 안내가 나올지 먼저 물어봐요. 아래 화면처럼 안내 없이 바로 멈춰요. 자바스크립트 10강의 finally와 같은 일이에요. 3파트에서 배울 with는 파일 닫기를 이런 식으로 알아서 해 줘요." + REAL)
 
 o = [sec("t-raise")] + head(EB2, "raise로 내가 정한 오류를 일으켜요", TRY)
 ed, g = ED("tr-ed", "main.py", T_RAISE, 96, T, 860, fs=27)
@@ -391,7 +408,7 @@ for a_, b_, c_, col in MODES:
              + p(f"width:120px;flex:none;font-family:{MONO};font-size:42px;font-weight:700;color:{col}", e(a_)) + p(f"width:160px;flex:none;font-size:34px;font-weight:700;color:{INK}", e(b_)) + p(f"font-size:30px;color:{SUB}", e(c_)) + '</div>')
 o.append('</div>')
 o.append(why("Python 3.14까지 Windows는 글자 규칙을 안 적으면 cp949로 읽어서, 적어 두면 어디서나 같아요.", 5))
-W("f-open", o, "open 괄호에는 세 가지를 넣어요. 첫째는 파일 이름이에요. 이름만 적으면 uv run을 친 폴더에서 찾아요. 둘째는 여는 방법이에요. 'w'는 새로 적기라서 있던 내용을 지우고, 'a'는 끝에 이어 적고, 'r'은 읽기예요. 여는 방법을 빼면 'r'로 열어요. 셋째 encoding='utf-8'은 글자를 숫자로 바꾸는 규칙이에요. 54 HTML에서 본 UTF-8과 같아요. Python 3.15부터는 적지 않아도 UTF-8이 기본이지만, 3.14 이하의 Windows는 cp949로 읽고 써서 한글이 깨질 수 있어요. 공식 문서도 늘 적으라고 권해요.")
+W("f-open", o, "open 괄호에는 세 가지를 넣어요. 첫째는 파일 이름이에요. 이름만 적으면 uv run을 친 폴더에서 찾아요. 둘째는 여는 방법이에요. 'w'는 새로 적기라서 있던 내용을 지우고, 'a'는 끝에 이어 적고, 'r'은 읽기예요. 여는 방법을 빼면 'r'로 열어요. 셋째 encoding='utf-8'은 글자를 숫자로 바꾸는 규칙이에요. HTML과 CSS 1강에서 본 UTF-8과 같아요. Python 3.15부터는 적지 않아도 UTF-8이 기본이지만, 3.14 이하의 Windows는 cp949로 읽고 써서 한글이 깨질 수 있어요. 공식 문서도 늘 적으라고 권해요.")
 
 o = [sec("f-with")] + head(EB3, "with 상자가 끝나면 파일이 저절로 닫혀요", FILE_C)
 ed, g = ED("fh-ed", "main.py", F_WRITE, 96, T, 1100, fs=32, color=FILE_C)
@@ -422,6 +439,7 @@ for k, (sc, code, ttl, col) in enumerate([("f-w2", F_W2, '"w"로 두 번 실행'
     nl = len(runs(sc)[2]["out"])
     o.append(trow(k + 1, tg, ix(2, 0), nl, col))
     o.append(label(96, g["top"] + g["h"] + 20, "한 줄만 남아요. 열 때마다 비워요." if k == 0 else "두 줄이 쌓였어요. 끝에 이어 적어요.", col, k + 1, size=30))
+o.append(label(96, 940, "'a' 쪽은 orders.txt를 지우고 처음부터 실행했어요. 남아 있으면 그 줄 뒤에 더 쌓여요.", GRAY, 2, size=28))
 W("f-modes", o, "같은 코드를 여는 방법만 바꿔서 두 번씩 실행했어요. 왼쪽 'w'는 열 때마다 파일을 비우고 새로 적어서, 두 번 실행해도 한 줄만 남아요. 오른쪽 'a'는 있던 내용 끝에 이어 적어서 두 줄이 쌓였어요. 주문을 차곡차곡 모으려면 'a'예요. 1파트의 사라지는 주문 문제가 여기서 풀려요. 다만 'a'는 적기만 해서, 몇 건인지 세려면 4파트처럼 읽어 와야 해요." + REAL)
 
 o = [sec("f-read")] + head(EB3, "read는 통째로, for는 한 줄씩 읽어요", FILE_C)
@@ -458,6 +476,7 @@ o.append(ibox(3, g, 4, 1, 2, TRY))
 o.append(ibox(3, g, 4, 4, 5, EXC))
 o.append(trow(3, tg, ix(0, 0), 2, EXC))
 o.append(label(1200, tg["top"] + tg["h"] + 20, "빈 글자로 시작해요", EXC, 3, size=26))
+o.append(label(96, 940, "앞에서 만든 orders.txt가 있으면 먼저 지우고 실행해요. 남아 있으면 이 오류가 나지 않아요.", GRAY, 3, size=28))
 W("f-notfound", o, "주문을 아직 한 번도 안 받았다면 orders.txt가 없어요. 없는 파일을 읽으려고 열면 FileNotFoundError가 나고 프로그램이 멈춰요. 파일이 없는 건 처음 실행할 때마다 생기는 정상적인 상황이에요. 그래서 2파트의 try와 except로 받아서, 파일이 없으면 빈 글자로 시작하게 했어요. 3파트와 2파트가 만나는 자리예요. 4파트에서 이 모양을 그대로 JSON 파일에 써요." + REAL)
 
 # =====================================================================================
@@ -474,7 +493,7 @@ o.append(lband(3, g, 7, 1, "err"))
 o.append(trow(3, tg, len(runs("j-why")[0]["out"]), 1, RED))
 o.append(label(1200, T + 20, "모양을 지킨 채 적고 읽는 약속이 JSON이에요.", INK, 4, size=34, w=624))
 o.append(label(1200, T + 180, "자바스크립트 7강에서 본 그 JSON이에요. 파이썬은 json 모듈로 써요.", SUB, 4, size=28, w=624))
-W("j-why", o, "주문 하나를 딕셔너리로 만들고 str()로 글자로 바꿔 파일에 적었어요. 다시 읽어서 찍으면 딕셔너리처럼 보이지만, read()가 돌려주는 건 언제나 글자예요. 그래서 back['menu']로 꺼내려 하면 글자에는 키로 꺼낼 수 없다는 TypeError가 나요. 리스트와 딕셔너리의 모양을 지킨 채 적고 읽으려면 약속된 형식이 필요해요. 72 자바스크립트에서 배운 JSON이 그 형식이에요. 파이썬은 json 모듈로 써요." + REAL, ("p4", "JSON 파일"))
+W("j-why", o, "주문 하나를 딕셔너리로 만들고 str()로 글자로 바꿔 파일에 적었어요. 다시 읽어서 찍으면 딕셔너리처럼 보이지만, read()가 돌려주는 건 언제나 글자예요. 그래서 back['menu']로 꺼내려 하면 글자에는 키로 꺼낼 수 없다는 TypeError가 나요. 리스트와 딕셔너리의 모양을 지킨 채 적고 읽으려면 약속된 형식이 필요해요. 자바스크립트 7강에서 배운 JSON이 그 형식이에요. 파이썬은 json 모듈로 써요." + REAL, ("p4", "JSON 파일"))
 
 o = [sec("j-dump")] + head(EB4, "json.dump로 리스트와 딕셔너리를 JSON 파일에 적어요", JS_C)
 ed, g = ED("jd-ed", "main.py", J_DUMP, 96, T, 1100, fs=26, color=JS_C)
@@ -541,6 +560,7 @@ o.append(trow(4, tg, ix(1, 0), 1, GR))
 o.append(trow(4, tg, ix(2, 0), 1, GR))
 o.append(p(f"position:absolute;left:1420px;top:{tg['top'] + tg['h'] + 30:.0f}px;font-size:64px;font-weight:900;color:{GR}", "3", COUNT(4)))
 o.append(label(1480, tg["top"] + tg["h"] + 52, "건이 남아 있어요", GR, 4, size=30))
+o.append(label(96, 940, "앞에서 만든 orders.json이 있으면 먼저 지우고 실행해요. 남아 있으면 1건보다 큰 수부터 세요.", GRAY, 4, size=28))
 W("j-cycle", o, "1파트의 사라지는 주문을 JSON 파일로 풀었어요. 세 단계예요. 먼저 orders.json을 읽어요. 처음에는 파일이 없으니 FileNotFoundError를 받아 빈 리스트로 시작해요. 다음으로 새 주문을 append로 더해요. 마지막으로 'w'로 열어 리스트 전체를 다시 적어요. 'w'는 있던 내용을 지우지만, 방금 읽은 주문을 모두 담아 다시 적으니 사라지지 않아요. 세 번 실행하니 1건, 2건, 3건으로 늘었어요. FastAPI 챕터에서 데이터베이스 없이 주문을 저장할 때 이 모양을 써요." + REAL)
 
 # =====================================================================================
@@ -606,7 +626,7 @@ o.append(label(1320, tg["top"] + tg["h"] + 20, "모카는 없어서 None", HINT,
 o.append(chunk(g, 7, "def order_line(menu: str, qty: int = 1, memo: ", "str | None = None", BL, 2, "#E5EEF8"))
 o.append(trow(2, tg, ix(0, 1), 2, BL))
 o.append(label(1320, tg["top"] + tg["h"] + 64, "memo를 안 넣으면 None", BL, 2, size=26))
-o.append(card(1320, int(tg["top"] + tg["h"] + 140), 504, 230, LINE, CARD,
+o.append(card(1320, int(tg["top"] + tg["h"] + 140), 504, 268, LINE, CARD,
               p(f"font-family:{MONO};font-size:28px;font-weight:700;color:{HINT}", "A | B") + txt("A이거나 B예요", 26) + p(f"font-family:{MONO};font-size:28px;font-weight:700;color:{BL}", "= 값") + txt("안 넣으면 이 값이에요 (파이썬 프로그래밍 9강)", 26), attrs=at(3)))
 W("h-none", o, "세로 막대 |는 '이거나'라는 뜻이에요. find_price는 메뉴가 있으면 가격인 정수를, 없으면 파이썬 프로그래밍 4강의 get()처럼 None을 돌려줘서 int | None이라고 적어요. order_line의 memo는 안 넣어도 되는 매개변수예요. 파이썬 프로그래밍 9강에서 배운 기본값 = None을 주고, 타입은 str | None으로 적어요. qty: int = 1처럼 타입과 기본값을 함께 적을 수 있어요. FastAPI에서는 '보내도 되고 안 보내도 되는 값'을 이 모양으로 적어요." + REAL)
 
@@ -641,6 +661,7 @@ o.append(trow(2, tg, ix(2, 0), 1, RED))
 o.append(label(1220, gtop(tg, ix(0, 0)), "실행 전 두 줄", BL, 1, size=30))
 o.append(label(1220, gtop(tg, ix(2, 0)), "실행 뒤 한 줄", RED, 2, size=30))
 o.append(fix(96, 830, 'open("orders.txt", "w", ...)', 'open("orders.txt", "a", ...)', 3, size=30))
+o.append(label(96, 940, "먼저 orders.txt에 아메리카노 2, 라떼 1 두 줄을 적어 저장해요. 20쪽에서 지웠다면 새로 만들어요.", GRAY, 3, size=28))
 W("e-over", o, "가장 흔한 사고예요. 주문 한 줄을 더하려고 'w'로 열었더니 있던 아메리카노와 라떼가 사라지고 모카만 남았어요. 오류 메시지도 없어요. 'w'는 여는 순간 파일을 비워요. 끝에 이어 적으려면 'a'로 열어요. JSON 파일은 4파트처럼 먼저 읽고 더한 뒤 'w'로 전체를 다시 적어요. 연습할 때는 파일을 복사해 두고 시작하면 안전해요." + REAL, ("p6", "오류와 실제 상황"))
 
 o = [sec("e-file")] + head(EB6, "파일 오류는 마지막 줄의 이름과 설명으로 찾아요", RED)
@@ -714,6 +735,7 @@ o.append(trow(3, tg, ix(0, 1), 1, EXC))
 o.append(trow(4, tg, ix(1, 0), 1, GR))
 o.append(trow(4, tg, ix(1, 2), 1, GR))
 o.append(label(1190, tg["top"] + tg["h"] + 24, "라떼 0잔만 빼고 받아요. 두 번째 실행은 3건부터 이어서 세요.", GR, 4, size=28, w=634))
+o.append(label(96, 940, "25쪽에서 만든 orders.json을 지우고 시작해요. 남아 있으면 그 건수부터 이어서 세요.", GRAY, 4, size=28))
 W("x-orders", o, "main.py는 store.py의 두 함수를 파이썬 프로그래밍 17강처럼 import해서 써요. add_order에는 타입 힌트를 붙였고, 수량이 1보다 작으면 raise로 막아요. 아래 for는 try로 받아서 라떼 0잔만 빼고 나머지를 계속 받아요. 주문을 받을 때마다 파일을 읽고, 더하고, 다시 적어요. 두 번 실행하면 두 번째는 3건, 4건으로 이어져요. 1파트의 세 문제, 사라지는 주문, 멈추는 프로그램, 모르는 타입이 모두 풀렸어요." + REAL)
 
 o = [sec("x-sum")] + head(EB6, "실제 상황 2: 메뉴별 잔 수 세기와 깨진 파일", GR)

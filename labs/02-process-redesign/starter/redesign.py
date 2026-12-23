@@ -9,6 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from enum import Enum
+from typing import Iterable
 
 
 class TicketState(str, Enum):
@@ -31,18 +32,27 @@ ALLOWED_TRANSITIONS: dict[TicketState, frozenset[TicketState]] = {
     TicketState.COMPLETED: frozenset(),
 }
 
+# Only tickets rated "low" may take the automatic path. "medium", "high", and unknown tiers
+# have to stop at PENDING_APPROVAL.
+AUTO_GUIDE_RISK_TIERS: frozenset[str] = frozenset({"low"})
+
 VALID_STEP_OWNERS: frozenset[str] = frozenset({"human", "system", "approver"})
 
 
-def is_valid_human_actor(actor: str) -> bool:
-    """Validate that an actor identifier represents an explicit human approver.
+def passes_actor_name_check(actor: str) -> bool:
+    """Reject identifiers that are malformed or obviously automated.
+
+    Passing this check does NOT mean the actor is a human: ``svc-returns``, ``batch-job``,
+    and ``반품봇`` all pass. It only catches an automated account that was added to the
+    approver list by mistake. ``TicketStateMachine`` decides who may approve with
+    ``approver_ids``.
 
     TODO:
     - Require a well-formed non-empty identifier starting with a letter.
     - Reject automated/non-human identifiers: empty, ``system``, ``bot``, ``ai_*``,
       ``*agent*``, ``llm``, ``gpt*``, ``claude*``, ``gemini*``, ``auto*``, ``model*``, etc.
     """
-    raise NotImplementedError("Lab 02 starter TODO: implement is_valid_human_actor()")
+    raise NotImplementedError("Lab 02 starter TODO: implement passes_actor_name_check()")
 
 
 class IllegalStateTransitionError(ValueError):
@@ -50,7 +60,7 @@ class IllegalStateTransitionError(ValueError):
 
 
 class ApprovalBoundaryError(PermissionError):
-    """Raised when a non-human actor attempts an approval/rejection decision."""
+    """Raised when an actor without approval permission attempts an approval/rejection."""
 
 
 @dataclass(frozen=True)
@@ -66,8 +76,18 @@ class TransitionRecord:
 class TicketStateMachine:
     """Explicit state machine with audit trail for AX Desk tickets."""
 
-    def __init__(self, ticket_id: str, initial_state: TicketState = TicketState.RECEIVED) -> None:
+    def __init__(
+        self,
+        ticket_id: str,
+        initial_state: TicketState = TicketState.RECEIVED,
+        *,
+        risk_tier: str = "high",
+        approver_ids: Iterable[str] = (),
+    ) -> None:
+        """Defaults are fail-closed: an unrated ticket is high risk and nobody can approve it."""
         self.ticket_id = ticket_id
+        self._risk_tier = risk_tier
+        self._approver_ids = frozenset(approver_ids)
         self._state = initial_state
         self._audit_log: list[TransitionRecord] = []
 
@@ -85,11 +105,16 @@ class TicketStateMachine:
         TODO:
         1. Check ALLOWED_TRANSITIONS[self._state]; if to_state is not allowed,
            raise IllegalStateTransitionError.
-        2. If to_state in {TicketState.APPROVED, TicketState.REJECTED}:
-           - Reject if not is_valid_human_actor(actor) (raise ApprovalBoundaryError).
+        2. If to_state is TicketState.AUTO_GUIDED and self._risk_tier is not in
+           AUTO_GUIDE_RISK_TIERS, raise IllegalStateTransitionError.
+        3. If to_state in {TicketState.APPROVED, TicketState.REJECTED}:
+           - Reject if actor.strip() is not in self._approver_ids (raise ApprovalBoundaryError).
+           - Reject if not passes_actor_name_check(actor) (raise ApprovalBoundaryError).
            - Reject if not reason.strip() (raise ValueError).
-        3. Update self._state and append a TransitionRecord with UTC ISO timestamp.
-        4. Return the created TransitionRecord.
+           In a real service, take the actor from the authenticated session on the server,
+           never from a value the caller typed in, and look up the approval permission there.
+        4. Update self._state and append a TransitionRecord with UTC ISO timestamp.
+        5. Return the created TransitionRecord.
         """
         raise NotImplementedError("Lab 02 starter TODO: implement TicketStateMachine.transition()")
 
@@ -130,6 +155,7 @@ def analyze_process(steps: list[ProcessStep]) -> ProcessSummary:
 
     TODO:
     - Validate that active_work_min >= 0, wait_min >= 0, and owner in VALID_STEP_OWNERS.
+      Raise ValueError otherwise, and say "owner" in the message for an unknown owner.
     - total_elapsed_min = sum(s.active_work_min + s.wait_min for s in steps)
     - operator_active_min = sum(s.active_work_min for s in steps if s.owner == "human")
     - system_active_min = sum(s.active_work_min for s in steps if s.owner == "system")
@@ -153,7 +179,9 @@ def compare_as_is_to_be(
 
     TODO:
     - Analyze both as_is_steps and to_be_steps via analyze_process().
-    - Compute elapsed_saved_min_per_run and active_saved_min_per_run.
+    - Compute elapsed_saved_min_per_run = as_is.total_elapsed_min - to_be.total_elapsed_min.
+    - Compute active_saved_min_per_run from human work, AS-IS minus TO-BE.
+      Human work = operator_active_min + approver_active_min (the approver's review time counts too).
     - gross_monthly_saved_min = active_saved_min_per_run * working_days_per_month
     - net_monthly_saved_min = gross_monthly_saved_min - monthly_maintenance_min
     - monthly_net_benefit_krw = (net_monthly_saved_min / 60.0) * hourly_rate_krw - monthly_tool_cost_krw
@@ -162,6 +190,7 @@ def compare_as_is_to_be(
     - six_month_roi_pct = round(((monthly_net_benefit_krw * 6 - initial_build_cost_krw) / (initial_build_cost_krw + monthly_tool_cost_krw * 6)) * 100.0, 2)
     - Set bottleneck_warning:
       - If net_monthly_saved_min <= 0 -> "maintenance_erases_savings"
+      - Else if monthly_net_benefit_krw <= 0 -> "running_cost_erases_savings"
       - Else if active_saved_min_per_run > 0 and elapsed_saved_min_per_run <= 0 and to_be.approval_wait_min > as_is.approval_wait_min -> "approval_wait_dominates"
       - Else -> None
     """

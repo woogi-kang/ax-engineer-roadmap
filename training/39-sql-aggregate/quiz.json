@@ -5,41 +5,56 @@
       "questions": [
         {
           "id": "a1",
-          "q": "`SELECT MIN(fee), MAX(fee), SUM(capacity) FROM courses;`의 결과는 몇 줄인가요?",
+          "q": "이 표가 `sales`예요. `SELECT COUNT(*), SUM(수량), MAX(금액) FROM sales;`의 결과는 어떤 모양인가요?",
+          "code": "상품   | 수량 | 금액\n연필   |   3 | 3000\n지우개 |   2 | 1000\n연필   |   5 | 5000\n공책   |   1 | 2000",
           "choices": [
-            "강좌 수만큼 14줄",
-            "함수 수만큼 3줄",
-            "1줄",
-            "0줄"
+            "네 줄이고, 줄마다 칸이 세 개예요",
+            "한 줄이고, 칸이 세 개예요",
+            "세 줄이고, 줄마다 칸이 한 개예요"
           ],
-          "answer": 2,
-          "explain": "집계 함수는 여러 줄을 한 줄로 접어요. 함수를 몇 개 적든 결과는 한 줄이에요.",
+          "answer": 1,
+          "notes": [
+            "`GROUP BY`가 없으면 표 전체가 한 줄로 접혀요.",
+            "",
+            "함수를 쉼표로 이어 적으면 줄이 아니라 칸이 늘어나요."
+          ],
+          "explain": "집계 함수는 표가 몇 줄이든 한 줄로 접어요. 함수마다 한 칸이라 `4 | 11 | 5000` 한 줄이 나와요.",
           "page": 9
         },
         {
           "id": "a2",
-          "q": "`AVG(fee)`가 `97857.142857142857`이에요. `ROUND(AVG(fee), 2)`는 무엇을 보여 주나요?",
+          "q": "세 학생의 점수가 80, 85, 80이라 평균이 `81.6666666666666667`로 나왔어요. `ROUND(AVG(score), 1)`은 무엇인가요?",
           "choices": [
-            "`97857`",
-            "`97857.14`",
-            "`97857.15`",
-            "`97900`"
+            "`81.6`",
+            "`82`",
+            "`81.7`",
+            "`81.67`"
           ],
-          "answer": 1,
-          "explain": "`ROUND(값, 2)`는 셋째 자리에서 반올림해 소수 둘째 자리까지 남겨요. 자리 수를 안 적은 `ROUND(AVG(fee))`는 정수 `97857`이에요.",
+          "answer": 2,
+          "notes": [
+            "버리지 않고 반올림해요. 소수 둘째 자리가 6이라 올려요.",
+            "자리 수를 안 적은 `ROUND(AVG(score))`의 결과예요.",
+            "",
+            "`ROUND(AVG(score), 2)`의 결과예요."
+          ],
+          "explain": "`ROUND(값, 1)`은 소수 첫째 자리까지 남기고 둘째 자리에서 반올림해요.",
           "page": 8
         },
         {
           "id": "a3",
-          "q": "신청 187줄 중 11월만 세려고 `SELECT COUNT(*) FROM enrollments WHERE enroll_month = '2026-11';`을 쳤어요. 무엇이 먼저 일어나나요?",
+          "q": "`courses` 14개 중 초급이 7개예요. `SELECT COUNT(*) FROM courses WHERE level = '초급';`의 결과로 맞는 것은 무엇인가요?",
           "choices": [
-            "187줄을 다 센 뒤 11월을 골라요",
-            "WHERE로 11월 63줄을 먼저 거르고 남은 줄을 접어요",
-            "달마다 묶음을 만든 뒤 11월 묶음만 남겨요",
-            "WHERE와 COUNT는 같이 쓸 수 없어요"
+            "`7` 한 줄",
+            "`14` 한 줄",
+            "초급 강좌 7줄"
           ],
-          "answer": 1,
-          "explain": "WHERE가 먼저 줄을 거르고 집계 함수는 남은 줄만 접어요. 그래서 11월 신청건수 63이 나왔어요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "`WHERE`가 먼저 초급만 남겨요. `COUNT(*)`는 남은 줄만 세요.",
+            "`COUNT(*)`는 남은 줄을 숫자 하나로 접어요. 강좌 목록을 보려면 `SELECT course_name`으로 적어요."
+          ],
+          "explain": "`WHERE`로 줄을 거르고, 남은 7줄을 접어서 숫자 하나를 돌려줘요.",
           "page": 10
         }
       ]
@@ -49,41 +64,55 @@
       "questions": [
         {
           "id": "n1",
-          "q": "회원 1~10번 중 이메일이 비어 있는(NULL) 회원이 3명이에요. `COUNT(*)`와 `COUNT(email)`은 각각 얼마인가요?",
+          "q": "설문 응답 표 `answers`에서 `COUNT(*)`는 50, `COUNT(phone)`은 42, `COUNT(DISTINCT phone)`은 40이에요. 전화번호를 안 적은 응답은 몇 건인가요?",
           "choices": [
-            "10과 10",
-            "7과 10",
-            "10과 3",
-            "10과 7"
+            "10건",
+            "2건",
+            "42건",
+            "8건"
           ],
           "answer": 3,
-          "explain": "`COUNT(*)`는 줄 수를 세고 `COUNT(열)`은 그 열이 NULL인 줄을 빼고 세요. 그래서 10과 7이에요.",
-          "page": 11
+          "notes": [
+            "50에서 40을 빼면 안 적은 응답에 번호가 겹친 응답까지 들어가요.",
+            "42에서 40을 뺀 값이에요. 같은 번호가 되풀이된 만큼이에요.",
+            "`COUNT(phone)`은 전화번호를 적은 응답의 수예요.",
+            ""
+          ],
+          "explain": "`COUNT(*)`는 모든 응답, `COUNT(phone)`은 전화번호가 있는 응답을 세요. 50에서 42를 빼면 안 적은 응답 8건이에요.",
+          "page": 13
         },
         {
           "id": "n2",
-          "q": "11월 결제 63건 중 6건은 취소라서 0원이에요. `AVG(pay_amount)`를 낼 때 0원 6건은 어떻게 되나요?",
+          "q": "별점 네 개가 5, 3, NULL, 0이에요. `AVG(star)`는 어떻게 계산하나요?",
           "choices": [
-            "개수에 들어가서 평균이 낮아져요",
-            "NULL처럼 건너뛰어요",
-            "오류가 나요",
-            "평균에서 저절로 빠져서 57건으로 나눠요"
+            "8을 4로 나눠요",
+            "8을 3으로 나눠요",
+            "8을 2로 나눠요"
           ],
-          "answer": 0,
-          "explain": "집계 함수는 NULL만 건너뛰어요. 0은 값이라서 63으로 나눠 78571이 나와요. 취소를 `WHERE status <> '취소'`로 빼야 57건으로 나눠 86842예요.",
+          "answer": 1,
+          "notes": [
+            "NULL은 건너뛰어서 나누는 수에 들어가지 않아요.",
+            "",
+            "0은 값이에요. 개수에 들어가요."
+          ],
+          "explain": "집계 함수는 NULL만 건너뛰어요. 5, 3, 0의 합 8을 3으로 나눠서 2.67쯤이에요.",
           "page": 14
         },
         {
           "id": "n3",
-          "q": "12월 신청은 0줄이에요. `SELECT COUNT(*), SUM(pay_amount) FROM enrollments WHERE enroll_month = '2026-12';`의 결과는 무엇인가요?",
+          "q": "아직 아무도 안 쓴 후기 표에서 `SELECT COUNT(*), AVG(star) FROM reviews;`를 쳤어요. 결과는 무엇인가요?",
           "choices": [
-            "결과가 0줄이에요",
-            "count는 0, sum은 빈칸(NULL)",
-            "count도 sum도 0",
-            "count도 sum도 빈칸"
+            "count는 0, avg는 빈칸(NULL)",
+            "count도 0, avg도 0",
+            "결과가 0줄이에요"
           ],
-          "answer": 1,
-          "explain": "센 줄이 없으니 `COUNT`는 0이고, 더할 값이 없으니 `SUM`은 NULL이에요. 결과는 한 줄이 나와요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "평균을 낼 값이 하나도 없어요. 0이 아니라 NULL이에요.",
+            "집계 함수만 적은 `SELECT`는 표가 비어 있어도 한 줄을 돌려줘요."
+          ],
+          "explain": "센 줄이 없으니 `COUNT`는 0이고, 나눌 값이 없으니 `AVG`는 NULL이에요. `SUM`, `MIN`, `MAX`도 NULL이에요.",
           "page": 15
         }
       ]
@@ -93,42 +122,59 @@
       "questions": [
         {
           "id": "g1",
-          "q": "`SELECT enroll_month, COUNT(*) FROM enrollments GROUP BY enroll_month;`에서 달이 9월, 10월, 11월 세 가지예요. 결과는 몇 줄인가요?",
+          "q": "이 표가 `sales`예요. `SELECT 상품, SUM(수량) FROM sales GROUP BY 상품;`에서 연필 줄의 합계는 얼마인가요?",
+          "code": "상품   | 수량 | 금액\n연필   |   3 | 3000\n지우개 |   2 | 1000\n연필   |   5 | 5000\n공책   |   1 | 2000",
           "choices": [
-            "187줄",
-            "1줄",
-            "3줄",
-            "63줄"
+            "3",
+            "11",
+            "8",
+            "2"
           ],
           "answer": 2,
-          "explain": "같은 값끼리 바구니에 담고 바구니마다 한 줄로 접어요. 묶음이 3개라 3줄이에요. 묶음 순서는 정해져 있지 않아서 `ORDER BY`를 붙여요.",
-          "page": 18
+          "notes": [
+            "첫 연필 줄의 수량만이에요. 같은 상품은 한 묶음으로 모여요.",
+            "네 줄의 수량을 모두 더한 값이에요. `GROUP BY`가 없을 때의 결과예요.",
+            "",
+            "연필 줄의 개수예요. 줄 수를 세려면 `COUNT(*)`를 적어요."
+          ],
+          "explain": "상품이 연필인 두 줄이 한 묶음이 되고, 그 묶음의 수량 3과 5를 더해요. 결과는 상품 세 가지라 세 줄이에요.",
+          "page": 17
         },
         {
           "id": "g2",
-          "q": "`SELECT enroll_month, member_id, COUNT(*) FROM enrollments GROUP BY enroll_month;`을 치면 어떻게 되나요?",
+          "q": "반이 2개, 과목이 3개예요. 두 반이 세 과목 시험을 모두 봤어요. 시험 점수 표를 `GROUP BY 반, 과목`으로 묶으면 결과는 몇 줄인가요?",
           "choices": [
-            "`column \"enrollments.member_id\" must appear in the GROUP BY clause ...` 오류가 나요",
-            "member_id는 묶음의 첫 줄 값이 나와요",
-            "member_id 칸이 빈칸으로 나와요",
-            "달과 회원 짝마다 한 줄씩 나와요"
+            "6줄",
+            "5줄",
+            "3줄",
+            "2줄"
           ],
           "answer": 0,
-          "explain": "한 달 묶음에 member_id가 여러 개라 한 칸에 무엇을 적을지 정할 수 없어요. `GROUP BY`에 더하거나 `COUNT(DISTINCT member_id)`처럼 집계 함수로 감싸요.",
-          "page": 21
+          "notes": [
+            "",
+            "2와 3을 더하는 것이 아니라 반과 과목의 짝이 몇 가지인지 세요.",
+            "과목으로만 묶었을 때예요.",
+            "반으로만 묶었을 때예요."
+          ],
+          "explain": "반과 과목이 모두 같은 줄끼리 묶여요. 짝이 2 × 3으로 여섯 가지라서 여섯 줄이에요.",
+          "page": 20
         },
         {
           "id": "g3",
-          "q": "`GROUP BY enroll_month, status`는 어떤 줄끼리 한 묶음으로 만드나요?",
+          "q": "`SELECT region, name, COUNT(*) FROM members GROUP BY region;`이 막혔어요. 구마다 몇 명인지 보려면 어떻게 고치나요?",
           "choices": [
-            "달이 같은 줄끼리",
-            "상태가 같은 줄끼리",
-            "달이나 상태 중 하나라도 같은 줄끼리",
-            "달도 같고 상태도 같은 줄끼리"
+            "`GROUP BY region, name`으로 바꿔요",
+            "`SELECT`에서 `name`을 빼요",
+            "`COUNT(*)`를 `COUNT(name)`으로 바꿔요"
           ],
-          "answer": 3,
-          "explain": "열 두 개로 묶으면 두 값이 모두 같은 줄만 한 묶음이에요. 9월 완료와 9월 취소는 다른 묶음이라 결과가 6줄이었어요.",
-          "page": 20
+          "answer": 1,
+          "notes": [
+            "오류는 사라지지만 구와 이름의 짝마다 한 줄이라, 구마다 센 결과가 아니에요.",
+            "",
+            "`name`이 `SELECT`에 그대로 남아서 같은 오류가 나요."
+          ],
+          "explain": "묶음 하나에 이름이 여러 개라 한 칸에 적을 수 없어요. `SELECT`에는 묶은 열과 집계 함수만 적어요.",
+          "page": 21
         }
       ]
     },
@@ -137,42 +183,56 @@
       "questions": [
         {
           "id": "h1",
-          "q": "신청이 18건 이상인 강좌만 보려고 `WHERE COUNT(*) >= 18`을 적었더니 오류가 났어요. 무엇으로 고치나요?",
+          "q": "강좌마다 완료된 신청만 세서, 10건 이상인 강좌만 보려고 해요. 두 조건을 어디에 적나요?",
           "choices": [
-            "`GROUP BY` 뒤에 `HAVING COUNT(*) >= 18`",
-            "`WHERE` 앞에 `HAVING`을 붙여요",
-            "`ORDER BY COUNT(*) >= 18`",
-            "`WHERE COUNT(course_id) >= 18`"
+            "`WHERE status = '완료' AND COUNT(*) >= 10`",
+            "`HAVING status = '완료' AND COUNT(*) >= 10`",
+            "완료는 `WHERE`, 10건 이상은 `HAVING`"
           ],
-          "answer": 0,
-          "explain": "WHERE는 묶기 전에 줄을 하나씩 볼 때 실행돼서 아직 셀 묶음이 없어요(`aggregate functions are not allowed in WHERE`). 묶은 뒤 거르는 일은 `HAVING`이 해요.",
-          "page": 24
+          "answer": 2,
+          "notes": [
+            "`WHERE`는 묶기 전에 실행돼서 `COUNT(*)`를 쓸 수 없어요.",
+            "`status`로 묶지 않았으니 `HAVING`에서 볼 수 없어요. 오류가 나요.",
+            ""
+          ],
+          "explain": "줄 하나만 봐도 따질 수 있는 조건은 `WHERE`, 묶어서 세야 아는 조건은 `HAVING`에 적어요.",
+          "page": 26
         },
         {
           "id": "h2",
-          "q": "SQL이 실제로 실행하는 순서로 맞는 것은 무엇인가요?",
+          "q": "구마다 회원 수가 12, 11, 10, 7명이에요. `HAVING COUNT(*) > 10`이면 몇 줄이 나오나요?",
           "choices": [
-            "SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY",
-            "FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY",
-            "FROM, GROUP BY, WHERE, SELECT, HAVING, ORDER BY",
-            "FROM, SELECT, WHERE, GROUP BY, HAVING, ORDER BY"
+            "1줄",
+            "2줄",
+            "3줄",
+            "4줄"
           ],
           "answer": 1,
-          "explain": "FROM으로 표를 고르고 WHERE로 줄을 거른 뒤 GROUP BY로 묶고 HAVING으로 묶음을 걸러요. SELECT는 그다음이라 AS 이름은 ORDER BY에서만 써요.",
-          "page": 28
+          "notes": [
+            "12명인 구와 11명인 구가 모두 10보다 커요.",
+            "",
+            "`>= 10`일 때예요. `>`는 딱 10명인 구를 빼요.",
+            "7명인 구는 조건에 안 맞아요."
+          ],
+          "explain": "`>`는 \"넘게\", `>=`는 \"이상\"이에요. 딱 10명인 구를 넣을지에 따라 기호를 골라요.",
+          "page": 25
         },
         {
           "id": "h3",
-          "q": "`HAVING 누적신청 >= 18`이 `column \"누적신청\" does not exist`로 막혔어요. 어떻게 고치나요?",
+          "q": "`SELECT level, AVG(fee) AS 평균 FROM courses GROUP BY level` 뒤에 붙였을 때 오류가 나는 것은 무엇인가요?",
           "choices": [
-            "`누적신청`을 큰따옴표로 감싸요",
-            "`WHERE 누적신청 >= 18`로 옮겨요",
-            "`HAVING COUNT(*) >= 18`처럼 함수를 다시 적어요",
-            "AS 이름을 영어로 바꿔요"
+            "`HAVING 평균 >= 100000`",
+            "`HAVING AVG(fee) >= 100000`",
+            "`ORDER BY 평균 DESC`"
           ],
-          "answer": 2,
-          "explain": "AS 이름은 HAVING 다음에 실행되는 SELECT에서 생겨요. HAVING에는 함수를 다시 적고, ORDER BY에는 이름을 써도 돼요.",
-          "page": 29
+          "answer": 0,
+          "notes": [
+            "",
+            "함수를 그대로 적었으니 잘 돌아가요. 중급과 고급이 남아요.",
+            "`ORDER BY`는 `SELECT` 뒤에 실행돼서 이름을 알아요."
+          ],
+          "explain": "`HAVING`은 `SELECT`보다 먼저 실행돼서 `평균`이라는 이름이 아직 없어요. `column \"평균\" does not exist`가 나요.",
+          "page": 28
         }
       ]
     },
@@ -181,28 +241,36 @@
       "questions": [
         {
           "id": "p1",
-          "q": "`SELECT DISTINCT region FROM members;`와 `SELECT region FROM members GROUP BY region;`의 차이로 맞는 것은 무엇인가요?",
+          "q": "도서 표에서 저자 이름을 겹치지 않게 뽑고, 저자마다 책이 몇 권인지도 같이 보려고 해요. 무엇을 쓰나요?",
           "choices": [
-            "DISTINCT만 겹친 구를 지워요",
-            "목록은 같고, 구마다 `COUNT(*)`로 세는 일은 GROUP BY만 돼요",
-            "GROUP BY는 구를 항상 가나다 순으로 세워요",
-            "DISTINCT는 NULL을 세고 GROUP BY는 안 세요"
+            "`SELECT DISTINCT author FROM books;`",
+            "`SELECT COUNT(DISTINCT author) FROM books;`",
+            "`SELECT author, COUNT(*) FROM books GROUP BY author;`"
           ],
-          "answer": 1,
-          "explain": "둘 다 구 4개 목록을 내요. 묶음마다 세려면 `SELECT region, COUNT(*) ... GROUP BY region`처럼 GROUP BY를 써요.",
+          "answer": 2,
+          "notes": [
+            "저자 목록은 나오지만 권수는 셀 수 없어요.",
+            "저자가 모두 몇 명인지 숫자 하나만 나와요.",
+            ""
+          ],
+          "explain": "목록만 필요하면 `DISTINCT`로도 돼요. 묶음마다 세거나 더하려면 `GROUP BY`를 써요.",
           "page": 30
         },
         {
           "id": "p2",
-          "q": "파이썬 프로그래밍 4강에서 `counts[r] = counts.get(r, 0) + 1`로 구마다 세던 일을 SQL로 하면 무엇인가요?",
+          "q": "`words = [\"사과\", \"배\", \"사과\"]`를 세는 파이썬 코드가 `{'사과': 2, '배': 1}`을 만들었어요. SQL에서 딕셔너리의 키에 해당하는 것은 무엇인가요?",
           "choices": [
-            "`SELECT COUNT(DISTINCT region) FROM members;`",
-            "`SELECT region FROM members ORDER BY region;`",
-            "`SELECT region, COUNT(*) FROM members GROUP BY region;`",
-            "`SELECT SUM(region) FROM members;`"
+            "`GROUP BY`에 적은 열의 값",
+            "`COUNT(*)`의 결과",
+            "`HAVING`에 적은 조건"
           ],
-          "answer": 2,
-          "explain": "for와 get으로 키마다 1씩 더하던 일을 `GROUP BY region`과 `COUNT(*)`가 한 문장으로 해요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "딕셔너리의 값에 해당해요. 사과의 2, 배의 1이에요.",
+            "묶음을 고르는 조건이에요. 파이썬이라면 세고 난 뒤의 `if`에 가까워요."
+          ],
+          "explain": "키마다 1씩 더하던 일을 `GROUP BY word`가 묶고 `COUNT(*)`가 세요. 결과 줄 하나가 키와 값의 짝 하나예요.",
           "page": 31
         }
       ]
@@ -212,29 +280,40 @@
       "questions": [
         {
           "id": "x1",
-          "q": "`SELECT SUM(name) FROM members;`를 치면 어떻게 되나요?",
+          "q": "`region`이 글자 열일 때 오류가 나는 것은 무엇인가요?",
           "choices": [
-            "`function sum(character varying) does not exist`가 나요",
-            "이름 글자 수를 모두 더해요",
-            "이름을 모두 이어 붙여요",
-            "0이 나와요"
+            "`SELECT MIN(region) FROM members;`",
+            "`SELECT COUNT(region) FROM members;`",
+            "`SELECT COUNT(DISTINCT region) FROM members;`",
+            "`SELECT AVG(region) FROM members;`"
           ],
-          "answer": 0,
-          "explain": "글자 열은 `COUNT`, `MIN`, `MAX`만 돼요. `SUM`과 `AVG`는 숫자 열에만 써요.",
+          "answer": 3,
+          "notes": [
+            "글자 순서로 가장 앞인 값을 돌려줘요.",
+            "비어 있지 않은 칸을 세요. 글자 열도 돼요.",
+            "겹치지 않는 값의 수를 세요. 글자 열도 돼요.",
+            ""
+          ],
+          "explain": "글자는 더하거나 나눌 수 없어서 `function avg(character varying) does not exist`가 나요. `SUM`도 마찬가지예요.",
           "page": 33
         },
         {
           "id": "x2",
-          "q": "취소를 빼고 누적 결제가 60만 원 이상인 회원을 고르려고 해요. 맞는 문장은 무엇인가요?",
+          "q": "취소를 빼고 매출이 가장 큰 강좌 두 개를 찾으려고 해요. 빈칸에 들어갈 것은 무엇인가요?",
+          "code": "SELECT course_id, SUM(pay_amount) AS 매출\nFROM enrollments\nWHERE status <> '취소'\nGROUP BY course_id\n____;",
           "choices": [
-            "`... WHERE SUM(pay_amount) >= 600000 GROUP BY member_id`",
-            "`... GROUP BY member_id HAVING status <> '취소' AND SUM(pay_amount) >= 600000`",
-            "`... WHERE status <> '취소' GROUP BY member_id HAVING SUM(pay_amount) >= 600000`",
-            "`... WHERE status <> '취소' AND pay_amount >= 600000 GROUP BY member_id`"
+            "`HAVING SUM(pay_amount) = 2`",
+            "`ORDER BY SUM(pay_amount) DESC LIMIT 2`",
+            "`ORDER BY SUM(pay_amount) LIMIT 2`"
           ],
-          "answer": 2,
-          "explain": "무엇을 셀지(취소 빼기)는 WHERE로, 묶은 뒤 합계 조건은 HAVING으로 적어요. 실제로 16번 회원 745000원부터 6명이 나왔어요.",
-          "page": 36
+          "answer": 1,
+          "notes": [
+            "합계가 2원인 묶음을 고르는 조건이에요. 두 줄만 남기는 일은 `LIMIT`가 해요.",
+            "",
+            "방향이 없으면 작은 것부터라서 매출이 가장 적은 두 강좌가 나와요."
+          ],
+          "explain": "묶음마다 합계를 내고, 큰 것부터 세운 다음 두 줄만 남겨요. 실행하면 2번 강좌(1750000원)와 13번 강좌(1350000원)가 나와요.",
+          "page": 35
         }
       ]
     }

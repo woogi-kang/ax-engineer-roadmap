@@ -110,14 +110,14 @@ LOGS = [c for c in SH["le_log"]["console"]]
 k_r = max(i for i, c in enumerate(LOGS) if c["type"] == "reload")
 after_ = [c["text"] for c in LOGS[k_r + 1:] if c["type"] == "log"][:4]
 cy0 = 200 + eo.h + 40
-o.append(sat_label(96, cy0 - 4, "같은 코드에 console.log를 넣고 새로고침했을 때 실제로 찍힌 줄", GRAY, fade(1), 22))
+o.append(sat_label(96, cy0 - 4, "같은 코드에 console.log를 넣고 새로고침했을 때 찍힌 앞의 네 줄", GRAY, fade(1), 22))
 for j, (t_, k_) in enumerate(zip(after_, [1, 3, 5, 7])):
     c_ = RED if j else EFF
     o.append(f'<div{rise(k_)} style="position:absolute;left:96px;top:{cy0 + 36 + j * 48}px;width:980px;height:42px;box-sizing:border-box;border-left:6px solid {c_};background:#FFFFFF;padding:0 16px;display:flex;align-items:center">'
              + p(f"font-family:{MONO};font-size:21px;color:{INK};white-space:nowrap;overflow:hidden", e(t_)) + '</div>')
 o.append(tag(RX, 660, "두 번째로 꺼낼 때는 이미 [] 예요", RED, 7, 30, lead=False))
 o.append(p(f"position:absolute;left:{RX}px;top:716px;width:694px;font-size:28px;line-height:1.5;color:{INK};word-break:keep-all", "setCart는 다음 그림을 예약할 뿐이라, 같은 순간의 저장 effect는 아직 [] 를 봐요.", fade(8)))
-W("order", o, "개발 서버에서 일어난 일을 한 줄씩 따라가요. 첫 번째 실행에서 불러오기 effect가 서랍에서 3잔이 든 글자를 꺼내요. setCart로 3잔을 넣지만, 이건 다음 그림을 예약하는 것이라 지금 cart는 아직 빈 배열이에요. 이어서 같은 순간에 저장 effect가 실행되고, 지금 cart인 빈 배열을 서랍에 넣어요. 3잔이 덮어써졌어요. 그다음 StrictMode가 effect를 한 번 더 실행해요. 이번에 꺼낸 값은 방금 덮어쓴 빈 배열이에요. 그래서 3잔이 돌아오지 않아요. 왼쪽 아래는 같은 코드에 console.log를 넣고 새로고침했을 때 실제로 찍힌 줄이에요. 첫 줄은 3잔 글자를 읽었고, 그 뒤로는 모두 빈 배열이에요." + PRET + CONS)
+W("order", o, "개발 서버에서 일어난 일을 한 줄씩 따라가요. 첫 번째 실행에서 불러오기 effect가 서랍에서 3잔이 든 글자를 꺼내요. setCart로 3잔을 넣지만, 이건 다음 그림을 예약하는 것이라 지금 cart는 아직 빈 배열이에요. 이어서 같은 순간에 저장 effect가 실행되고, 지금 cart인 빈 배열을 서랍에 넣어요. 3잔이 덮어써졌어요. 그다음 StrictMode가 effect를 한 번 더 실행해요. 이번에 꺼낸 값은 방금 덮어쓴 빈 배열이에요. 그래서 3잔이 돌아오지 않아요. 왼쪽 아래는 같은 코드에 console.log를 넣고 새로고침했을 때 실제로 찍힌 줄 가운데 앞의 네 줄이에요. 첫 줄은 3잔 글자를 읽었고, 그 뒤로는 모두 빈 배열이에요." + PRET + CONS)
 
 # ---------- lazy initial ----------
 o = [sec("lazy")] + head(P4, "처음 값 자리에서 서랍을 읽어요")
@@ -303,7 +303,7 @@ o.append(bx.html())
 o.append(box(3, *bx.rect(bar("lazy_clear"), 6), EFF, 5, 14))
 o.append(tag(1100, 200 + bx.h + 36, "비우기 → 새로고침해도 0잔", EFF, 3, 28, lead=False))
 o.append(apptab(1100, 200 + bx.h + 86, 720, SH["lazy_clear"]["ls"], 22, rise(4)))
-o.append(p(f"position:absolute;left:96px;top:{xc.top + xc.h + 190}px;width:1000px;font-size:28px;line-height:1.6;color:{SUB};word-break:keep-all", "아예 서랍에서 이름을 빼고 싶을 때는 <b>localStorage.removeItem(\"cart\")</b>를 써요.", fade(5)))
+o.append(p(f"position:absolute;left:96px;top:{xc.top + xc.h + 190}px;width:1000px;font-size:28px;line-height:1.6;color:{SUB};word-break:keep-all", "비우기 함수에서 <b>removeItem(\"cart\")</b>를 불러도 저장 effect가 다시 []를 넣어요. 이름까지 빼려면 저장 effect에서 장바구니가 비었을 때 removeItem을 불러요.", fade(5)))
 FY4 = xc.top + xc.h + 300
 fl4 = [("비우기 클릭", INK), ("setCart([])", MEM), ("저장 effect", EFF), ('"[]" 저장', DRAWER)]
 fx = 96
@@ -313,7 +313,7 @@ for k, (t_, c_) in enumerate(fl4):
     if k < len(fl4) - 1:
         o.append(arrow(fx + w_ + 8, FY4 + 28, fx + w_ + 50, FY4 + 28, GRAY, 6, 4, 12))
     fx += w_ + 62
-W("xclear", o, "비우기 버튼은 setCart를 빈 배열로 바꿔요. 그러면 cart가 바뀌었으니 저장 effect가 알아서 서랍에도 빈 배열 글자를 저장해요. 그래서 비우기 함수 안에 저장하는 줄을 또 쓰지 않아도 돼요. 오른쪽은 3잔을 담고 비우기를 누른 뒤 새로고침한 화면이에요. 장바구니는 0잔이고 서랍에는 빈 배열이 있어요. 서랍에서 cart 이름 자체를 빼고 싶으면 removeItem을 쓰면 돼요." + PRET + SHOT + APPT)
+W("xclear", o, "비우기 버튼은 setCart를 빈 배열로 바꿔요. 그러면 cart가 바뀌었으니 저장 effect가 알아서 서랍에도 빈 배열 글자를 저장해요. 그래서 비우기 함수 안에 저장하는 줄을 또 쓰지 않아도 돼요. 오른쪽은 3잔을 담고 비우기를 누른 뒤 새로고침한 화면이에요. 장바구니는 0잔이고 서랍에는 빈 배열이 있어요. 비우기 함수에 removeItem을 적어도 cart 이름은 남아요. 저장 effect가 바로 이어서 빈 배열을 다시 넣기 때문이에요. 이름까지 빼고 싶으면 저장 effect에서 장바구니가 비었는지 보고, 비었으면 setItem 대신 removeItem을 불러요." + PRET + SHOT + APPT)
 
 o = [sec("xsearch")] + head(P6, "검색어도 같은 방법으로 기억해요")
 a_, b_ = rng("ex_search", "components/MenuList.tsx", "const [keyword", "[keyword]);")
@@ -330,10 +330,10 @@ o.append(bs.html())
 inp = dom("ex_search_full")["input"][0]["rect"]
 o.append(box(3, *bs.rect(inp, 6), DRAWER, 5, 12))
 o.append(tag(BX - 40, 200 + bs.h + 36, "새로고침 뒤: 검색칸과 3잔이 그대로", EFF, 3, 26, lead=False))
-o.append(p(f"position:absolute;left:96px;top:{xs.top + xs.h + 40}px;width:1130px;font-size:28px;line-height:1.6;color:{SUB};word-break:keep-all", "글자는 이미 글자라서 JSON을 거치지 않아요. 비었을 때를 위한 <b>??</b>는 자바스크립트 11강에서 배운 그대로예요.", fade(4)))
+o.append(p(f"position:absolute;left:96px;top:{xs.top + xs.h + 40}px;width:1130px;font-size:28px;line-height:1.6;color:{SUB};word-break:keep-all", "<b>shown</b> 줄은 11강에서 만든 그대로 두고 나머지만 옮겨요. 글자는 이미 글자라서 JSON을 거치지 않아요. 비었을 때를 위한 <b>??</b>는 자바스크립트 11강에서 배운 그대로예요.", fade(4)))
 o.append(sat_label(96, xs.top + xs.h + 150, "서랍에 이름이 둘이에요", DRAWER, fade(5), 24))
 o.append(drawer(96, xs.top + xs.h + 190, 1130, [("keyword", "모"), ("cart", short(FULL, 44))], 5, 24))
-W("xsearch", o, "검색어도 새로고침하면 사라지니까 같은 방법으로 기억할 수 있어요. 처음 값은 getItem으로 읽고, 없으면 자바스크립트 11강에서 배운 ??로 빈 글자를 써요. 검색어는 이미 글자라서 JSON을 거칠 필요가 없어요. 저장은 keyword가 바뀔 때 실행되는 effect에서 setItem으로 해요. 오른쪽은 모카 검색어 모를 입력하고 새로고침한 화면이에요. 검색칸에 글자가 남아 있고 장바구니도 3잔이에요. 서랍에 이름만 다르게 붙이면 여러 값을 따로 기억할 수 있어요." + PRET + SHOT + CLIP)
+W("xsearch", o, "검색어도 새로고침하면 사라지니까 같은 방법으로 기억할 수 있어요. 처음 값은 getItem으로 읽고, 없으면 자바스크립트 11강에서 배운 ??로 빈 글자를 써요. 검색어는 이미 글자라서 JSON을 거칠 필요가 없어요. 저장은 keyword가 바뀔 때 실행되는 effect에서 setItem으로 해요. 화면의 shown 줄은 이름만 거르는 짧은 모양이라, 그대로 옮기면 11강에서 만든 분류와 품절, 가격 조건이 사라져요. 오른쪽은 모카 검색어 모를 입력하고 새로고침한 화면이에요. 검색칸에 글자가 남아 있고 장바구니도 3잔이에요. 서랍에 이름만 다르게 붙이면 여러 값을 따로 기억할 수 있어요." + PRET + SHOT + CLIP)
 
 # what localStorage is not
 o = [sec("where")] + head(P6, "어디에 둘까요: state, localStorage, 서버")
@@ -355,11 +355,11 @@ W("where", o, "값을 어디에 둘지 한 장으로 비교해요. state는 메�
 
 # trouble
 o = [sec("trouble")] + head("막힐 때", "이런 모습이면 이렇게 봐요")
-tr = [("새로고침하면 비어요", "읽는 코드가 있나요? 처음 값 자리에서 읽어요", "loadfx"),
+tr = [("새로고침하면 비어요", "읽는 코드가 있나요? 처음 값 자리에서 읽어요", "lazy"),
       ("서랍 값까지 [] 가 돼요", "저장 effect가 처음 값을 덮어썼어요. 처음 값 함수를 써요", "erased"),
       ("[object Object]가 보여요", "setItem에 JSON.stringify(cart)로 넣어요", "eobj"),
       ("첫 방문에서 화면이 멈춰요", "getItem이 null일 수 있어요. saved ? ... : []", "enull"),
-      ("SyntaxError ... is not valid JSON", "서랍에 깨진 값이 있어요. try / catch와 Application 탭", "ebroken"),
+      ("SyntaxError ... is not valid JSON", "서랍에 깨진 값이 있어요. try / catch와 Application 탭", "etry"),
       ("오류는 없는데 값이 안 남아요", "저장과 불러오기의 이름이 같은지 봐요", "ekey")]
 for i, (a1, b1, ref) in enumerate(tr):
     y = 210 + i * 125

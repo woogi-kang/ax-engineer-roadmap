@@ -1,0 +1,257 @@
+{
+  "parts": [
+    {
+      "part": "탐색기와 터미널 맞춰 보기",
+      "questions": [
+        {
+          "id": "m1",
+          "q": "`~/practice/team-intro`에서 아래 네 줄을 차례로 쳤어요. 마지막 `pwd`는 무엇을 출력하나요?",
+          "code": "cd ~\ncd -\ncd ..\npwd",
+          "choices": [
+            "`/home/kim`",
+            "`/home/kim/practice/team-intro`",
+            "`/home/kim/practice`",
+            "`/home`"
+          ],
+          "answer": 2,
+          "notes": [
+            "`cd ~`까지만 쳤을 때의 위치예요. 그 뒤에 `cd -`로 되돌아갔어요.",
+            "`cd -`까지 쳤을 때의 위치예요. 마지막 `cd ..`가 한 칸 위로 올려요.",
+            "",
+            "홈에서 한 칸 위예요. `cd ..`를 치기 전에 `cd -`로 `team-intro`에 돌아왔어요."
+          ],
+          "explain": "`cd ~`로 홈에 갔다가 `cd -`로 방금 있던 `team-intro`에 돌아와요. 거기서 `cd ..`를 치면 바로 위 폴더인 `practice`예요.",
+          "page": 8
+        },
+        {
+          "id": "m2",
+          "q": "`~/practice/hello-uv`에서 `cd ~/Documents`로 한 번에 옮겼어요. 이어서 `cd -`를 두 번 치면 어디에 있나요?",
+          "choices": [
+            "`~/practice/hello-uv`",
+            "`~/Documents`",
+            "`~/practice`",
+            "`~`"
+          ],
+          "answer": 1,
+          "notes": [
+            "한 번만 쳤을 때의 위치예요. 두 번째 `cd -`가 다시 돌려보내요.",
+            "",
+            "바로 위 폴더로 가는 건 `cd ..`이에요. `cd -`는 방금 있던 폴더로 가요.",
+            "`cd -`는 더 옛날 자리로 거슬러 가지 않아요. 바로 전 한 곳만 기억해요."
+          ],
+          "explain": "`cd -`는 바로 전 폴더 한 곳만 기억해요. 첫 번째에 `~/practice/hello-uv`로, 두 번째에 `~/Documents`로 돌아와 두 폴더를 오가요.",
+          "page": 9
+        },
+        {
+          "id": "m3",
+          "q": "Mac 터미널이 `~/practice/hello-uv`에 있어요. 터미널 위치는 그대로 두고 위 폴더 `practice`를 Finder 창으로 열려면 무엇을 치나요?",
+          "choices": [
+            "`open .`",
+            "`cd ..`",
+            "`pwd`",
+            "`open ..`"
+          ],
+          "answer": 3,
+          "notes": [
+            "점 하나는 지금 폴더예요. `hello-uv`가 열려요.",
+            "터미널 위치만 바뀌고 Finder 창은 열리지 않아요.",
+            "지금 위치를 글자로 보여 줄 뿐 창을 열지 않아요.",
+            ""
+          ],
+          "explain": "`open` 뒤에는 열 폴더를 적어요. 점 하나는 지금 폴더, 점 둘은 한 칸 위 폴더예요. Windows Git Bash에서는 `explorer ..`를 쳐요.",
+          "page": 12
+        }
+      ]
+    },
+    {
+      "part": "위치가 맞아야 명령이 동작해요",
+      "questions": [
+        {
+          "id": "c1",
+          "q": "아래 오류가 나왔어요. 무엇부터 하나요?",
+          "code": "~ $ uv run report.py\nerror: Failed to spawn: report.py\n  cause: No such file or directory (os error 2)",
+          "choices": [
+            "`uv add report.py`로 파일을 넣어요",
+            "`pwd`와 `ls`로 지금 폴더부터 봐요",
+            "uv를 지우고 다시 설치해요",
+            "`git init`으로 저장소를 만들어요"
+          ],
+          "answer": 1,
+          "notes": [
+            "`uv add`는 패키지를 넣는 명령이에요. 내가 만든 파일은 넣지 않아요.",
+            "",
+            "uv는 실행됐어요. 파일을 못 찾았다고 uv가 알려 준 거예요.",
+            "저장소인지는 상관없어요. uv는 지금 폴더에서 `report.py`를 찾아요."
+          ],
+          "explain": "프롬프트가 `~`이니 홈 폴더에서 친 거예요. 명령 뒤의 파일 이름은 지금 폴더에서 찾아요. 명령을 고치기 전에 위치와 안에 든 것부터 보고, 파일이 있는 폴더로 `cd`해요.",
+          "page": 13
+        },
+        {
+          "id": "c2",
+          "q": "`team-intro` 저장소 안에 `docs` 폴더를 만들고 들어갔어요. `docs`에는 `.git`이 없어요. 여기서 `git status`를 치면 어떻게 되나요?",
+          "choices": [
+            "`fatal: not a git repository`가 나와요",
+            "`docs`가 새 저장소가 돼요",
+            "아무것도 출력하지 않아요",
+            "`team-intro` 저장소의 상태가 나와요"
+          ],
+          "answer": 3,
+          "notes": [
+            "맨 위 폴더까지 올라가도 `.git`이 없을 때 나와요. 한 칸 위 `team-intro`에 `.git`이 있어요.",
+            "저장소를 만드는 명령은 `git init`이에요. `git status`는 아무것도 바꾸지 않아요.",
+            "바뀐 파일이 없어도 `On branch main`과 `nothing to commit`이 나와요.",
+            ""
+          ],
+          "explain": "git은 지금 폴더에 `.git`이 없으면 한 칸씩 위로 올라가며 찾아요. 한 칸 위 `team-intro`에서 찾아서 그 저장소의 상태를 보여 줘요.",
+          "page": 14
+        },
+        {
+          "id": "c3",
+          "q": "홈 폴더에서 칠 `rm -rf .git`을 실수로 `~/practice/team-intro`에서 쳤어요. 무엇이 없어지나요?",
+          "choices": [
+            "이 컴퓨터에 있던 `team-intro`의 커밋 기록",
+            "`README.md` 같은 파일까지 모두",
+            "홈 폴더에 잘못 만든 저장소",
+            "GitHub에 올린 `team-intro` 레포"
+          ],
+          "answer": 0,
+          "notes": [
+            "",
+            "`.git` 폴더만 지워요. `README.md`는 그대로 남아요.",
+            "지금 폴더의 `.git`만 지워요. 홈 폴더의 `.git`은 그대로예요.",
+            "`rm`은 내 컴퓨터의 파일만 지워요. GitHub 레포는 그대로라 다시 clone할 수 있어요."
+          ],
+          "explain": "커밋 기록은 `.git` 폴더에 들어 있어요. 그래서 `rm -rf .git`은 `pwd`로 홈 폴더인지 확인한 다음에만 쳐요. push하지 않은 커밋은 되살리지 못해요.",
+          "page": 16
+        }
+      ]
+    },
+    {
+      "part": "이름에 담긴 관례",
+      "questions": [
+        {
+          "id": "n1",
+          "q": "`rm -r -f old`를 짧게 붙여 쓰면 무엇인가요?",
+          "choices": [
+            "`rm --rf old`",
+            "`rm rf old`",
+            "`rm -rf old`",
+            "`rm -r-f old`"
+          ],
+          "answer": 2,
+          "notes": [
+            "대시 둘 뒤에는 단어가 와요. `rf`라는 긴 이름은 없어서 `illegal option`이나 `unrecognized option` 오류가 나요.",
+            "대시가 없으면 옵션이 아니라 `rf`라는 파일 이름으로 읽어요.",
+            "",
+            "대시는 맨 앞에 한 번만 적어요. 가운데 `-`도 옵션 글자로 읽어서 오류가 나요."
+          ],
+          "explain": "한 글자 옵션은 대시 하나 뒤에 이어 붙여요. `-r`은 폴더 안까지, `-f`는 묻지 않고라는 뜻이에요. 지우면 되돌리지 못하니 이름을 확인하고 쳐요.",
+          "page": 21
+        },
+        {
+          "id": "n2",
+          "q": "uv 버전을 보려고 아래처럼 쳤어요. 어떻게 고치나요?",
+          "code": "$ uv -v\nerror: 'uv' requires a subcommand but one was not provided",
+          "choices": [
+            "uv가 설치되지 않았으니 다시 설치해요",
+            "`uv --version`이나 `uv -V`로 쳐요",
+            "프로젝트 폴더로 옮겨서 다시 쳐요",
+            "`uv --v`로 쳐요"
+          ],
+          "answer": 1,
+          "notes": [
+            "설치되지 않았다면 `command not found`가 나와요. 이 오류는 uv가 낸 거예요.",
+            "",
+            "버전은 어느 폴더에서 봐도 같아요.",
+            "대시 둘 뒤에는 단어를 끝까지 적어요. `unexpected argument '--v'` 오류가 나요."
+          ],
+          "explain": "uv의 소문자 `-v`는 자세히(verbose) 보여 달라는 옵션이라 뒤에 명령이 있어야 해요. 버전 글자는 도구마다 달라요. git은 `-v`, uv는 대문자 `-V`이고, `--version`은 둘 다 돼요.",
+          "page": 23
+        },
+        {
+          "id": "n3",
+          "q": "`git pull -h`의 첫 줄이 아래와 같아요. `git pull origin main`에서 `<repository>` 자리에 넣은 것은 무엇인가요?",
+          "code": "usage: git pull [<options>] [<repository> [<refspec>...]]",
+          "choices": [
+            "`origin`",
+            "`main`",
+            "`pull`",
+            "`git`"
+          ],
+          "answer": 0,
+          "notes": [
+            "",
+            "`main`은 그다음 `<refspec>` 자리예요. 받아 올 브랜치 이름이에요.",
+            "`pull`은 git에게 시킬 일이에요. 사용법 줄에도 `git pull`이라고 그대로 적혀 있어요.",
+            "`git`은 도구 이름이에요. 꺾쇠로 싼 자리가 아니에요."
+          ],
+          "explain": "꺾쇠 자리에 내 값을 차례로 넣어요. `<repository>`는 원격 이름 `origin`, `<refspec>`은 브랜치 이름 `main`이에요. `git push origin main`과 순서가 같아요.",
+          "page": 25
+        }
+      ]
+    },
+    {
+      "part": "도움말로 스스로 찾기",
+      "questions": [
+        {
+          "id": "h1",
+          "q": "`uv remove -h`에 아래 줄이 있어요. 이 사용법에 맞게 친 것은 무엇인가요?",
+          "code": "Usage: uv remove [OPTIONS] <PACKAGES>...",
+          "choices": [
+            "`uv remove`",
+            "`uv remove [requests]`",
+            "`uv remove <requests>`",
+            "`uv remove requests rich`"
+          ],
+          "answer": 3,
+          "notes": [
+            "꺾쇠 자리는 꼭 넣어야 해요. `required arguments were not provided` 오류가 나요.",
+            "대괄호는 빼도 되는 자리라는 표시예요. 기호는 빼고 이름만 적어요.",
+            "꺾쇠는 내 값으로 바꾸라는 표시예요. 기호까지 치면 오류가 나요.",
+            ""
+          ],
+          "explain": "`[OPTIONS]`는 빼도 되고, `<PACKAGES>`는 내 값으로 바꿔 꼭 적어요. 뒤의 `...`은 여러 개를 적어도 된다는 뜻이라 패키지 두 개를 한 번에 빼요.",
+          "page": 26
+        },
+        {
+          "id": "h2",
+          "q": "브랜치를 지우는 옵션 글자가 기억나지 않아요. 터미널에서 짧은 옵션표만 빨리 보려면 무엇을 치나요?",
+          "choices": [
+            "`git --help`",
+            "`git branch -h`",
+            "`git branch`",
+            "`git branch --help`"
+          ],
+          "answer": 1,
+          "notes": [
+            "git 명령 목록이 나와요. branch의 옵션은 나오지 않아요.",
+            "",
+            "지금 있는 브랜치 목록이 나와요. 옵션 설명은 없어요.",
+            "설명서 전체가 열려요. Mac은 설명서 화면, Windows는 브라우저예요."
+          ],
+          "explain": "git은 `-h`와 `--help`가 달라요. `git 명령 -h`는 그 명령의 옵션표를 터미널에 바로 보여 줘요. 표에서 `-d, --[no-]delete` 줄을 찾으면 돼요.",
+          "page": 28
+        },
+        {
+          "id": "h3",
+          "q": "Mac에서 `git log`를 쳤더니 화면이 꽉 차고 맨 아래에 `:`만 보여요. 다음 명령을 치려면 무엇을 하나요?",
+          "choices": [
+            "터미널 창을 닫고 새로 열어요",
+            "`exit`를 치고 Enter를 눌러요",
+            "`q`를 눌러요",
+            "Space를 눌러요"
+          ],
+          "answer": 2,
+          "notes": [
+            "멈춘 게 아니라 긴 글을 넘겨 보는 화면이에요. 창을 닫지 않아도 나와요.",
+            "이 화면은 글자 하나하나를 이동 키로 읽어요. 명령으로 실행하지 않아요.",
+            "",
+            "다음 쪽으로 넘어갈 뿐 나가지 않아요."
+          ],
+          "explain": "긴 `git log`, `git commit --help`, `man ls`는 설명서 화면으로 열려요. 맨 아래에 `:`이나 `(END)`가 보이면 `q`를 눌러 나와요.",
+          "page": 31
+        }
+      ]
+    }
+  ]
+}

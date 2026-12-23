@@ -1,0 +1,10 @@
+$ uv init --no-package retry-lab
+Initialized project `retry-lab` at `/Users/haneul/retry-lab`
+$ cd retry-lab
+$ uv add "psycopg[binary]"
+Using CPython 3.14.1
+Creating virtual environment at: .venv
+Resolved 4 packages in 7ms
+Installed 2 packages in 3ms
+ + psycopg==3.3.10
+ + psycopg-binary==3.3.10

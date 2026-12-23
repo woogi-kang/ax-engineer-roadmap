@@ -11,5 +11,5 @@ response = ollama.chat(
     options={"temperature": 0, "seed": 7},
 )
 print("답 글자:", repr(response.message.content))
-for call in response.message.tool_calls:
+for call in response.message.tool_calls or []:
     print("부르고 싶은 도구:", call.function.name, call.function.arguments)

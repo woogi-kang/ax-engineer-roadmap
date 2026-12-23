@@ -94,7 +94,7 @@ o.append(tag(RX, tcl(7), "3. 200, 화면 없이 저장됐어요", BRW, 3, 26, le
 o.append(tag(RX, tcl(11), "4. 파일에 5번이 들어갔어요", FILEC, 4, 26, lead=False))
 o.append(note(RX, tcl(13) - 10, 494, "$로 시작하는 이름은 작은따옴표로 감싸요. 큰따옴표 안에서는 셸이 변수로 읽어 지워요", SUB, 23, fade(4)))
 o.append(why("--form-string은 값을 글자 그대로 폼 칸으로 보내요(-F는 @로 시작하면 파일로 읽어요)", 5))
-W("curl", o, "JavaScript를 끈 폼이 하는 일을 curl로 똑같이 해 봐요. 첫 줄은 /admin의 HTML에서 grep -o로 숨은 칸 이름만 뽑아요. 둘째 명령은 그 이름을 칸 이름으로, 값은 비워서 name, price와 같이 보내요. -H \"Origin: ...\"은 브라우저가 늘 붙이는 어느 사이트에서 보냈는지 머리말이에요. 200이 오고 data/menus.json에 5번 바닐라라떼가 들어가요. 숫자는 내 화면에 나온 값으로 바꿔요. 이름이 $로 시작해서 작은따옴표로 감싸요. --form-string은 값을 글자 그대로 보내서, -F처럼 @로 시작하는 값을 파일로 읽지 않아요. tools/post.sh 바닐라라떼 5800은 이 두 단계를 한 번에 해요." + TERM + " 둘째 명령은 실제로 한 줄로 쳤고, 읽기 쉽게 줄 끝 \\로 나눠 보여 줘요.")
+W("curl", o, "JavaScript를 끈 폼이 하는 일을 curl로 똑같이 해 봐요. 첫 줄은 /admin의 HTML에서 grep -o로 숨은 칸 이름만 뽑아요. 둘째 명령은 그 이름을 칸 이름으로, 값은 비워서 name, price와 같이 보내요. -H \"Origin: ...\"은 브라우저가 늘 붙이는 어느 사이트에서 보냈는지 머리말이에요. 200이 오고 data/menus.json에 5번 바닐라라떼가 들어가요. 숫자는 내 화면에 나온 값으로 바꿔요. 이름이 $로 시작해서 작은따옴표로 감싸요. --form-string은 값을 글자 그대로 보내서, -F처럼 @로 시작하는 값을 파일로 읽지 않아요." + TERM + " 둘째 명령은 실제로 한 줄로 쳤고, 읽기 쉽게 줄 끝 \\로 나눠 보여 줘요.")
 
 # JS on and off
 o = [sec("jsonoff")] + head(P5, "JavaScript를 켜면 바뀐 조각을, 끄면 페이지 전체를 받아요")
@@ -378,7 +378,7 @@ o.append(p(f"position:absolute;left:96px;top:192px;font-size:30px;font-weight:90
 o.append(p(f"position:absolute;left:96px;top:244px;width:1000px;font-family:{MONO};font-size:22px;line-height:1.6;white-space:pre", light(CODE_A)))
 o.append(p(f"position:absolute;left:1160px;top:192px;font-size:30px;font-weight:900;color:{BRW}", "app/admin/page.tsx"))
 o.append(p(f"position:absolute;left:1160px;top:244px;width:664px;font-family:{MONO};font-size:22px;line-height:1.6;white-space:pre", light(CODE_B)))
-CHK = [("숨은 칸 찾기", "curl -s 주소 | grep -o '\\$ACTION_ID_[0-9a-f]*'"), ("JS 없이 보내기", "bash tools/post.sh 바닐라라떼 5800"),
+CHK = [("숨은 칸 찾기", "curl -s 주소 | grep -o '\\$ACTION_ID_[0-9a-f]*'"), ("JS 없이 보내기", "curl 주소 -H \"Origin: http://localhost:3000\" \\\n  --form-string '$ACTION_ID_…=' --form-string \"name=…\""),
        ("하지 않기", "Route Handler에서 updateTag\nredirect 아래에 updateTag\n값 검사 없이 저장")]
 y = 500
 for k, (a_, b_) in enumerate(CHK):

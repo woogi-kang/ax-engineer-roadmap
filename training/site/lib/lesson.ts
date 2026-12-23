@@ -292,11 +292,15 @@ export function rehypeLesson() {
   return (tree: Root) => {
     let sec = "";
     let step = 0;
+    let numbered = false;
     const out: Root["children"] = [];
-    for (const n of tree.children) {
+    for (const [i, n] of tree.children.entries()) {
       if (isEl(n, "h2")) {
         sec = toString(n).trim();
         step = 0;
+        // 글쓴이가 번호를 붙인 절에서는 번호 없는 제목에 번호를 새로 만들지 않아요. 1이 두 번 나와요.
+        const next = tree.children.findIndex((m, j) => j > i && isEl(m, "h2"));
+        numbered = tree.children.slice(i + 1, next < 0 ? undefined : next).some((m) => isEl(m, "h3") && /^\d+[.)]\s*/.test(toString(m)));
         out.push(n);
         continue;
       }
@@ -332,8 +336,7 @@ export function rehypeLesson() {
       }
       if (is(n, "h3") && /^실습/.test(sec)) {
         const n3 = n as unknown as Element;
-        step++;
-        let no = String(step);
+        let no = numbered ? "" : String(++step);
         const first = n3.children[0];
         if (first?.type === "text") {
           const m = /^(\d+)[.)]\s*/.exec(first.value);
@@ -343,7 +346,7 @@ export function rehypeLesson() {
           }
         }
         n3.properties = { ...n3.properties, className: ["step"] };
-        n3.children = [h("span", "step-n", [t(no)]), h("span", null, n3.children)];
+        n3.children = no ? [h("span", "step-n", [t(no)]), h("span", null, n3.children)] : [h("span", null, n3.children)];
       }
       out.push(n);
     }

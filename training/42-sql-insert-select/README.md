@@ -38,25 +38,33 @@
 docker exec -i my-pg psql -U postgres -d shop_demo < sports.sql
 ```
 
-```
-DROP TABLE
-CREATE TABLE
-CREATE TABLE
-CREATE TABLE
-CREATE TABLE
-CREATE TABLE
-INSERT 0 5
-INSERT 0 8
-INSERT 0 14
-INSERT 0 40
-INSERT 0 187
-```
-
-처음 넣을 때는 아래에 `NOTICE:  table "enrollments" does not exist, skipping` 같은 줄이 더 나와요. 지울 표가 아직 없다는 안내라서 그대로 두면 돼요. 그다음 psql로 들어가요.
+`DROP TABLE` 한 줄, `CREATE TABLE` 다섯 줄, `INSERT 0 5`부터 `INSERT 0 187`까지 다섯 줄이 나오면 다 들어갔어요. 처음 넣을 때는 `NOTICE:  table "enrollments" does not exist, skipping` 같은 줄이 더 나와요. 지울 표가 아직 없다는 안내라서 그대로 두면 돼요. 그다음 psql로 들어가요.
 
 ```bash
 docker exec -it my-pg psql -U postgres -d shop_demo
 ```
+
+### 처음으로 돌리기
+
+이 강의는 줄을 지우고 표를 없애는 장이 많아요. 중간부터 하거나, 결과가 화면과 다르거나, 슬라이드 27쪽으로 넘어갈 때 처음 상태로 돌려요. `\q`로 나와서 위의 `docker exec -i ... < sports.sql`을 다시 하고, psql로 들어가 아래를 붙여 넣어요. 명단 표에 16줄이 채워져요.
+
+```sql
+DROP TABLE IF EXISTS contact_lists, cancelled;
+CREATE TABLE contact_lists (
+    request_id   SERIAL      PRIMARY KEY,
+    member_id    INTEGER     NOT NULL,
+    name         VARCHAR(20) NOT NULL,
+    reason       VARCHAR(50) NOT NULL,
+    request_date DATE        NOT NULL
+);
+INSERT INTO contact_lists (member_id, name, reason, request_date)
+SELECT member_id, name, '이메일 미등록' AS reason, '2026-11-19'::DATE FROM members WHERE email IS NULL
+UNION
+SELECT member_id, name, '전화번호 미등록', '2026-11-19'::DATE FROM members WHERE phone IS NULL
+ORDER BY member_id, reason;
+```
+
+실습 1부터 다시 하려면 첫 줄 `DROP TABLE`만 쳐요.
 
 ## 구성
 
@@ -93,7 +101,7 @@ SELECT m.name FROM members m
 WHERE NOT EXISTS (SELECT 1 FROM enrollments e WHERE e.member_id = m.member_id);
 ```
 
-| | IN (41) | EXISTS (42) |
+| | IN (6강) | EXISTS (7강) |
 | --- | --- | --- |
 | 안쪽이 만드는 것 | 회원 번호 목록 | 줄이 있나요? (t, f) |
 | 안쪽에 바깥 열 | 안 써요. 혼자 실행돼요 | `m.member_id`를 써요. 바깥 줄마다 다시 물어요 |
@@ -113,7 +121,7 @@ EXISTS는 칸에 들어 있는 값을 보지 않고 줄이 있는지만 봐요. 
 
 ## 실습
 
-psql 안에서 차례대로 쳐요. 출력은 PostgreSQL 18에서 실제로 실행한 결과예요.
+psql 안에서 1번부터 차례대로 쳐요. 명단 표가 남아 있으면 `DROP TABLE contact_lists;`부터 쳐요. 출력은 PostgreSQL 18에서 실제로 실행한 결과예요.
 
 ### 1. 연락할 회원 명단 표 만들기
 
@@ -332,7 +340,8 @@ SELECT에서 본 줄 수와 `DELETE` 뒤의 숫자가 같은지 봐요.
 | `column "member_id" is of type integer but expression is of type character varying` | SELECT 칸 순서가 넣을 열 순서와 달라요 | 열 순서대로 SELECT 칸을 다시 적어요 |
 | `update or delete on table "members" violates foreign key constraint` | 지우려는 회원을 신청 표가 아직 가리켜요 | 자식 줄(신청 기록)부터 지우거나, `NOT EXISTS`로 기록이 없는 회원만 골라요 |
 | `column "class_days" of relation "courses" contains null values` | 줄이 있는 표에 `NOT NULL` 열만 더했어요 | `DEFAULT 값`을 같이 붙여요 |
-| `relation "contact_lists" does not exist` | `DROP TABLE`로 표를 없앴어요 | `CREATE TABLE`부터 다시 해요 |
+| `relation "contact_lists" does not exist` | 아직 안 만들었거나 `DROP TABLE`로 없앴어요 | [처음으로 돌리기](#처음으로-돌리기)를 해요 |
+| `relation "contact_lists" already exists` | `sports.sql`을 다시 넣어도 명단 표는 남아요 | `DROP TABLE contact_lists;` 뒤에 다시 만들어요 |
 | `NOT IN` 결과가 0줄이에요 | 안쪽 목록에 NULL이 섞였어요 | `NOT EXISTS`로 바꿔요 |
 | EXISTS 결과가 0명이거나 전부예요 | 안쪽 `WHERE`에 바깥과 잇는 조건이 없어요 | `e.member_id = m.member_id`처럼 잇는 조건을 적어요 |
 | INTEGER 열에 넣은 계산값의 소수가 사라졌어요 | INTEGER 열은 소수점 아래를 반올림해서 저장해요 | 소수까지 남기려면 열을 `NUMERIC`으로 만들어요 |
@@ -345,7 +354,7 @@ SELECT에서 본 줄 수와 `DELETE` 뒤의 숫자가 같은지 봐요.
 <summary>파일 구조와 다시 만드는 법</summary>
 
 ```
-sports.sql         수강생이 받는 스포츠 센터 데이터 (38과 같은 파일)
+sports.sql         수강생이 받는 스포츠 센터 데이터 (SQL 3강과 같은 파일)
 slides/
   deck.json        슬라이드 순서와 파트 구분
   *.html           한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)

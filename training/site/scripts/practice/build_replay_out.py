@@ -2,7 +2,7 @@
     python3 build_replay_out.py 35-docker-cli
 - tools/out.json (30~35, 44의 demo.py): 장면 이름 → [{cmd, cwd, out}]
 - tools/demo-output.txt (11, 29의 demo.sh): "### 이름" 또는 "== 이름" 아래 "$ 명령"과 출력
-덱에 나오는 명령이 있는 장면만 칸이 돼요. 칸의 쪽 번호와 제목은 그 명령이 처음 보이는 장이에요."""
+덱에 나오는 명령이 있는 장면만 칸이 돼요. 칸의 쪽 번호와 제목은 그 명령과 출력이 가장 많이 보이는 장이에요."""
 import json
 import os
 import re
@@ -61,11 +61,13 @@ def main():
         for s in steps:
             while s["out"] and s["out"][-1] == "":
                 s["out"].pop()
-        p = None
-        for s in steps:
-            p = deck.find(s["cmd"], last) or deck.find(s["cmd"])
-            if p:
-                break
+        if len(steps) > 4:
+            # 파트 하나를 처음부터 이어 치는 칸이라, 첫 명령이 나오는 장부터 봐요
+            p = deck.find(steps[0]["cmd"], last) or deck.find(steps[0]["cmd"])
+        elif any(deck.find(s["cmd"]) for s in steps):
+            p = deck.best(name, [l for s in steps for l in s["cmd"].split("\n")], [l for s in steps for l in s["out"]], last)
+        else:
+            p = None
         if not p:
             continue
         last = p["no"]

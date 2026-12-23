@@ -184,7 +184,7 @@ d.save("roles", o, "messages가 리스트인 까닭이에요. 오늘은 user 한
 # part 4: 응답 꺼내기
 # =====================================================================================================================
 o = d.page("whole", "4. 응답 꺼내기", "print(response)로 찍으면 답 말고도 많은 값이 와요")
-t = Term(96, 200, 1728, [("cmd", "uv run whole.py")] + out_rows("\n".join(wordwrap(O("139-08"), 36, 1728))), fs=36, title="터미널 · main.py의 마지막 줄을 print(response)로 바꿈", sid="whole")
+t = Term(96, 200, 1728, [("cmd", "uv run main.py")] + out_rows("\n".join(wordwrap(O("139-08"), 36, 1728))), fs=36, title="터미널 · main.py의 마지막 줄을 print(response)로 바꿈", sid="whole")
 o.append(t.html())
 o.append(t.mark(1, None, "content='라떼는", A))
 o.append(t.mark(2, None, "prompt_eval_count=20", TOK))
@@ -192,11 +192,12 @@ o.append(t.mark(2, None, "eval_count=53", TOK))
 o.append(t.mark(3, None, "total_duration=23362810980", TIME))
 o.append(t.mark(4, None, "done_reason='stop'", SET))
 o.append(caption(200 + t.h + 50, "한 줄로 길게 찍혀요. 필요한 값은 점(.)과 이름으로 하나씩 꺼내요.", 5))
+o.append(p(f"position:absolute;left:96px;top:{200 + t.h + 120}px;width:1728px;font-size:28px;color:{GRAY}", "다 봤으면 마지막 줄을 print(response.message.content)로 되돌려요."))
 d.save("whole", o, "마지막 줄을 print(response)로 바꿔서 돌려받은 객체를 통째로 찍었어요. 청록색 content가 답 글자이고, message라는 칸 안에 들어 있어요. 파란색 prompt_eval_count는 읽은 토큰, eval_count는 쓴 토큰이에요. total_duration은 걸린 시간이에요. 23362810980은 23초를 나노초로 적은 거예요. 이 실행은 다른 작업과 서버를 같이 써서 평소보다 오래 걸렸어요. done_reason의 stop은 모델이 스스로 답을 끝냈다는 뜻이고, 5파트에서 다른 값을 봐요. 1강의 curl에서 받은 JSON과 같은 칸들이에요. 실제로는 한 줄인데 읽기 좋게 칸 사이에서 줄을 나눴어요." + RUNN, part=("p4", "응답 꺼내기"))
 
 PEEK = MAIN.replace("print(response.message.content)", 'print(response.prompt_eval_count, response.eval_count)\nprint(response.total_duration / 1_000_000_000, "초")')
 o = d.page("fields", "4. 응답 꺼내기", "읽은 토큰, 쓴 토큰, 걸린 시간을 이름으로 꺼내요")
-c = Code(96, 200, 1728, PEEK, title="peek.py", fs=26, sid="fields", path="~/llm-cafe")
+c = Code(96, 200, 1728, PEEK, title="peek.py · 새 파일", fs=26, sid="fields", path="~/llm-cafe")
 o.append(c.html())
 i1, i2 = c.find("prompt_eval_count"), c.find("total_duration")
 o.append(c.under(1, i1, "response.prompt_eval_count", TOK))
@@ -210,11 +211,11 @@ o.append(t.mark(1, 1, "44", TOK))
 o.append(tag(856, t.y(1), "읽은 토큰 20, 쓴 토큰 44", TOK, 1))
 o.append(t.mark(2, 2, "4.497061318", TIME))
 o.append(tag(856, t.y(2), "나노초를 10억으로 나누면 초예요", TIME, 2))
-d.save("fields", o, "응답 객체의 칸은 response 뒤에 점을 찍고 이름을 적어서 꺼내요. prompt_eval_count는 읽은 토큰 20개, eval_count는 쓴 토큰 44개예요. 1강의 --verbose가 보여 준 숫자와 같은 값이에요. total_duration은 나노초 단위라 10억으로 나누면 초가 돼요. 1_000_000_000의 밑줄은 파이썬이 무시하는 자리 표시라 0의 개수를 세기 쉬워요. 이 질문은 4.5초 걸렸어요. 같은 색끼리 코드와 출력이 짝이에요." + RUNN)
+d.save("fields", o, "main.py를 복사해 새 파일 peek.py를 만들고 마지막 줄만 두 줄로 바꿨어요. 응답 객체의 칸은 response 뒤에 점을 찍고 이름을 적어서 꺼내요. prompt_eval_count는 읽은 토큰 20개, eval_count는 쓴 토큰 44개예요. 1강의 --verbose가 보여 준 숫자와 같은 값이에요. total_duration은 나노초 단위라 10억으로 나누면 초가 돼요. 1_000_000_000의 밑줄은 파이썬이 무시하는 자리 표시라 0의 개수를 세기 쉬워요. 이 질문은 4.5초 걸렸어요. 같은 색끼리 코드와 출력이 짝이에요." + RUNN)
 
 o = d.page("attr", "4. 응답 꺼내기", "답 글자는 response 바로 아래가 아니라 message 안에 있어요")
 ATT = "print(response.content)"
-c = Code(96, 200, 1728, MAIN.replace("print(response.message.content)", ATT), title="attr.py", fs=22, sid="attr", path="~/llm-cafe")
+c = Code(96, 200, 1728, MAIN.replace("print(response.message.content)", ATT), title="attr.py · 새 파일", fs=22, sid="attr", path="~/llm-cafe")
 o.append(c.html())
 o.append(c.mark(1, c.find(ATT), "response.content", ERR))
 ty = 200 + c.h + 30
@@ -224,7 +225,7 @@ t = Term(96, ty, 1728, rows, fs=fit_fs(rows, 1728, 22), title="터미널", sid="
 o.append(f'<div{rise(1)}>' + t.html() + '</div>')
 o.append(t.box(2, len(t.rows) - 1, "has no attribute 'content'", ERR))
 o.append(c.tag(3, c.find(ATT), "고치기: response.message.content", A))
-d.save("attr", o, "처음 쓰면 자주 하는 실수예요. 답 글자를 response.content로 꺼내면 AttributeError가 나요. ChatResponse 객체에 content라는 칸이 없다는 뜻이에요. 앞 장에서 본 것처럼 content는 message라는 칸 안에 있어요. 그래서 response.message.content로 두 번 들어가야 해요. 토큰 수와 시간은 response 바로 아래에 있고, 답 글자만 message 안에 있다고 기억해 두면 돼요. attr.py는 main.py의 마지막 줄만 바꾼 파일이에요. 가운데 pydantic 안의 두 줄은 줄였어요." + RUNN)
+d.save("attr", o, "처음 쓰면 자주 하는 실수예요. 답 글자를 response.content로 꺼내면 AttributeError가 나요. ChatResponse 객체에 content라는 칸이 없다는 뜻이에요. 앞 장에서 본 것처럼 content는 message라는 칸 안에 있어요. 그래서 response.message.content로 두 번 들어가야 해요. 토큰 수와 시간은 response 바로 아래에 있고, 답 글자만 message 안에 있다고 기억해 두면 돼요. attr.py는 main.py를 복사해 마지막 줄만 바꾼 새 파일이에요. 가운데 pydantic 안의 두 줄은 줄였어요." + RUNN)
 
 # =====================================================================================================================
 # part 5: options
@@ -233,7 +234,7 @@ TEMPS = ('import ollama\n\nMODEL = "qwen3:4b-instruct-2507-q4_K_M"\n\nfor temper
          '            model=MODEL,\n            messages=[{"role": "user", "content": "새 메뉴 이름을 하나만 지어 주세요. 이름만 답하세요."}],\n'
          '            options={"temperature": temperature},\n        )\n        print(temperature, response.message.content)')
 o = d.page("temps", "5. options", "options 딕셔너리에 temperature를 적어요")
-c = Code(96, 200, 1330, TEMPS, title="temps.py", fs=22, sid="temps", path="~/llm-cafe", lh=1.8)
+c = Code(96, 200, 1330, TEMPS, title="temps.py · 새 파일", fs=22, sid="temps", path="~/llm-cafe", lh=1.8)
 o.append(c.html())
 o.append(c.mark(1, c.find("options="), 'options={"temperature": temperature}', SET))
 o.append(c.under(1, c.find("for temperature"), "(0, 1)", SET))
@@ -244,13 +245,13 @@ o.append(t.tag(2, 2, "같아요", A))
 o.append(t.rows_band(3, 4, 6, SET, 0.25))
 o.append(t.tag(3, 5, "달라요", SET))
 o.append(caption(200 + c.h + 40, "1강에서 curl의 \"options\"에 적던 값을 파이썬 딕셔너리로 그대로 넘겨요.", 4))
-d.save("temps", o, "1강에서 curl로 보낼 때 options 안에 temperature를 적었어요. 파이썬에서는 ollama.chat에 options라는 딕셔너리로 넘겨요. 이 코드는 같은 질문을 temperature 0으로 세 번, 1로 세 번 보내요. 0으로는 세 번 다 바람의 향기예요. 늘 제일 높은 후보만 고르니까요. 1로는 바이트소스, 바람의 조각, 바람의 빛으로 매번 달라요. seed도 같은 딕셔너리에 \"seed\": 7처럼 적어요. 3강부터 예제는 temperature 0과 seed 7로 고정해서, 다시 돌려도 같은 답이 나오게 해요." + RUNN, part=("p5", "options"))
+d.save("temps", o, "1강에서 curl로 보낼 때 options 안에 temperature를 적었어요. 파이썬에서는 ollama.chat에 options라는 딕셔너리로 넘겨요. 새 파일 temps.py를 만들어 이렇게 적어요. 이 코드는 같은 질문을 temperature 0으로 세 번, 1로 세 번 보내요. 0으로는 세 번 다 바람의 향기예요. 늘 제일 높은 후보만 고르니까요. 1로는 바이트소스, 바람의 조각, 바람의 빛으로 매번 달라요. seed도 같은 딕셔너리에 \"seed\": 7처럼 적어요. 3강부터 예제는 temperature 0과 seed 7로 고정해서, 다시 돌려도 같은 답이 나오게 해요." + RUNN, part=("p5", "options"))
 
 SHORT = MAIN.replace('    messages=[{"role": "user", "content": "라떼를 한 문장으로 소개해 주세요."}],\n',
                      '    messages=[{"role": "user", "content": "라떼를 한 문장으로 소개해 주세요."}],\n    options={"temperature": 0, "num_predict": 10},\n')
 SHORT = SHORT.replace("print(response.message.content)", "print(response.message.content)\nprint(response.eval_count, response.done_reason)")
 o = d.page("num_predict", "5. options", "num_predict는 쓸 토큰 수의 끝을 정해요")
-c = Code(96, 200, 1728, SHORT, title="short.py", fs=26, sid="num_predict", path="~/llm-cafe")
+c = Code(96, 200, 1728, SHORT, title="short.py · 새 파일", fs=26, sid="num_predict", path="~/llm-cafe")
 o.append(c.html())
 o.append(c.mark(1, c.find("num_predict"), '"num_predict": 10', SET))
 ty = 200 + c.h + 30
@@ -260,14 +261,14 @@ o.append(t.ring(3, 1, "우유와", ERR))
 o.append(t.mark(4, 2, "10", TOK))
 o.append(t.mark(4, 2, "length", SET))
 o.append(tag(1036, t.y(2), "길이 제한에 걸려 멈췄어요 (끝까지 쓰면 stop)", SET, 4))
-d.save("num_predict", o, "options에는 num_predict도 적을 수 있어요. 모델이 쓸 토큰 수의 끝이에요. 10으로 두면 라떼는 따뜻한 우유와에서 문장 중간에 끊겨요. eval_count는 딱 10이고, done_reason이 length예요. 길이 제한 때문에 멈췄다는 뜻이에요. 앞 장에서 제한 없이 받은 답은 stop이었어요. 답이 끝없이 길어지는 것을 막을 때 쓰는데, 너무 작게 두면 이렇게 답이 잘려요. done_reason이 length면 값을 늘리거나 질문에서 짧게 써 달라고 해요." + RUNN)
+d.save("num_predict", o, "options에는 num_predict도 적을 수 있어요. 모델이 쓸 토큰 수의 끝이에요. 새 파일 short.py에 main.py를 복사하고 options 줄을 더했어요. 10으로 두면 라떼는 따뜻한 우유와에서 문장 중간에 끊겨요. eval_count는 딱 10이고, done_reason이 length예요. 길이 제한 때문에 멈췄다는 뜻이에요. 앞 장에서 제한 없이 받은 답은 stop이었어요. 답이 끝없이 길어지는 것을 막을 때 쓰는데, 너무 작게 두면 이렇게 답이 잘려요. done_reason이 length면 값을 늘리거나 질문에서 짧게 써 달라고 해요." + RUNN)
 
 # =====================================================================================================================
 # part 6: 함수와 오류
 # =====================================================================================================================
 fn = ASK.split("\n\n\n")[1]
 o = d.page("askfn", "6. 함수와 오류", "ask()는 묻고, 오류를 잡고, 답 글자만 돌려줘요")
-c = Code(96, 200, 1728, fn, title="ask.py", fs=24, sid="askfn", path="~/llm-cafe")
+c = Code(96, 200, 1728, fn, title="ask.py · 가운데 함수", fs=24, sid="askfn", path="~/llm-cafe")
 o.append(c.html())
 o.append(c.lsp(1, c.find("def ask"), 1))
 o.append(c.lsp(2, c.find("try:"), 6))
@@ -276,6 +277,7 @@ o.append(c.lsp(4, c.find("seconds ="), 3))
 o.append(lspot_off(5))
 o.append(c.tag(5, c.find("except ConnectionError"), "서버가 꺼졌을 때", ERR))
 o.append(c.tag(5, c.find("except ollama.ResponseError"), "모델 이름이 틀렸을 때", ERR))
+o.append(p(f"position:absolute;left:96px;top:{c.top + c.h + 20}px;width:1728px;font-size:28px;color:{GRAY}", "함수 위의 import와 MODEL, 아래의 반복문까지 담은 전체 코드는 README 실습 4에 있어요."))
 o.append(why("함수로 묶으면 메뉴가 30개여도 반복문 안에서 ask() 한 줄로 물어요", 5))
 d.save("askfn", o, "들어가기에서 본 ask.py의 함수예요. 한 줄씩 짚어 갈게요. 질문과 temperature를 받고 글자를 돌려준다고 타입 힌트로 적었어요. try 안에서 ollama.chat을 불러요. 서버가 꺼져 있으면 ConnectionError, 모델 이름이 틀리면 ollama.ResponseError가 나요. FastAPI 1강의 try except로 둘을 잡아 안내 문장을 돌려줘요. 그래서 프로그램이 멈추지 않고 다음 메뉴로 넘어가요. 잘 받았으면 토큰 수와 초를 한 줄 찍고 답 글자만 돌려줘요. 다음 장부터 두 except가 실제로 일하는 모습을 봐요.", part=("p6", "함수와 오류"))
 
@@ -289,10 +291,10 @@ o.append(t.html())
 o.append(t.mark(2, 2, "model 'qwen9:4b' not found", ERR))
 ry = ty + t.h + 30
 raw = O("139-06").strip("`")
-t2 = Term(96, ry, 1728, [("cmd", "uv run raw.py   # try 없이 부르면")] + out_rows(raw), fs=fit_fs([("out", raw)], 1728, 22), title="터미널", sid="e_model")
+t2 = Term(96, ry, 1728, [("cmd", "uv run main.py")] + out_rows(raw), fs=fit_fs([("out", raw)], 1728, 22), title="터미널 · try가 없는 main.py도 이름을 바꿔 실행", sid="e_model")
 o.append(f'<div{rise(3)}>' + t2.html() + '</div>')
 o.append(t2.box(4, 1, "(status code: 404)", ERR))
-d.save("e_model", o, "MODEL을 qwen9:4b처럼 없는 이름으로 바꿔 돌렸어요. 서버는 켜져 있으니 요청은 갔고, 서버가 그런 모델이 없다고 404로 답했어요. ollama 패키지는 이 답을 ollama.ResponseError로 바꿔서 던지고, ask가 except로 잡아 error.error의 문장을 안내에 붙였어요. 세 메뉴 모두 같은 안내가 나오고 프로그램은 끝까지 돌아요. 아래는 try 없이 불렀을 때 마지막 줄이에요. ResponseError의 전체 이름과 404가 보여요. 1강의 file does not exist와 같은 원인이니 ollama list로 이름을 확인해요." + RUNN)
+d.save("e_model", o, "MODEL을 qwen9:4b처럼 없는 이름으로 바꿔 돌렸어요. 서버는 켜져 있으니 요청은 갔고, 서버가 그런 모델이 없다고 404로 답했어요. ollama 패키지는 이 답을 ollama.ResponseError로 바꿔서 던지고, ask가 except로 잡아 error.error의 문장을 안내에 붙였어요. 세 메뉴 모두 같은 안내가 나오고 프로그램은 끝까지 돌아요. 아래는 try가 없는 main.py의 이름도 바꿔 실행했을 때 마지막 줄이에요. ResponseError의 전체 이름과 404가 보여요. 1강의 file does not exist와 같은 원인이니 ollama list로 이름을 확인해요. 확인했으면 ask.py와 main.py의 MODEL을 원래 이름으로 되돌리고 다음 장으로 가요." + RUNN)
 
 o = d.page("e_server", "6. 함수와 오류", "서버가 꺼져 있으면 ConnectionError가 나요")
 r1 = [("cmd", "uv run main.py   # try가 없는 첫 예제")] + out_rows(O("139-12"))
@@ -363,12 +365,12 @@ o.append(f'<div style="position:absolute;left:96px;top:{ty}px;width:1728px;heigh
 o.append(caption(ty + 165, "클라우드 API는 이 두 숫자에 값을 매겨 돈을 받아요. ask()가 찍는 한 줄이 그대로 영수증이 돼요.", 3))
 d.save("receipt", o, "ask.py가 메뉴마다 찍은 숫자를 표로 옮기고 더했어요. 세 번 물으면서 모델은 121토큰을 읽고 58토큰을 썼어요. 7.3초가 걸렸어요. 1강에서 본 것처럼 질문 앞뒤에 대화 표시가 붙어서, 짧은 질문도 40토큰쯤 읽어요. 메뉴가 30개면 대략 열 배예요. 지금은 내 컴퓨터라 돈이 들지 않지만, 클라우드 모델은 읽은 토큰과 쓴 토큰 수로 요금을 매겨요. 그래서 실제 서비스에서는 이 숫자를 질문마다 모아 둬요. 표의 숫자는 들어가기 장과 같은 실행에서 옮겼어요." + RUNN)
 
-o = d.page("cloud", "7. 실제 상황", "클라우드 API도 messages 모양은 같고 키가 하나 더 필요해요")
+o = d.page("cloud", "7. 실제 상황", "클라우드 API는 칸 이름이 조금 다르고 키가 하나 더 필요해요")
 rows_ = [["패키지", "uv add ollama", "회사마다 공식 SDK"], ["주소", "localhost:11434", "회사 서버"], ["키", "필요 없어요", "환경 변수(.env)에 두고 Git에 올리지 않아요"],
-         ["돈", "전기와 내 컴퓨터", "읽은 토큰과 쓴 토큰 수만큼"], ["질문 모양", 'messages=[{"role": …, "content": …}]', "같아요"]]
+         ["돈", "전기와 내 컴퓨터", "읽은 토큰과 쓴 토큰 수만큼"], ["질문 모양", 'messages=[{"role": …, "content": …}]', "생각은 같고, 칸 이름은 회사마다 달라요"]]
 o.append(table(96, 210, 1728, [("", 300), ("Ollama (이 과목)", 640), ("클라우드 API (읽기만)", 788)], rows_, fs=30, rowh=110, colors={(2, 2): ERR, (4, 2): A}, attrs=STAGGER(1, 90)))
 o.append(caption(210 + table_h(rows_, 110) + 40, "키는 비밀번호와 같아서 코드에 적지 않아요. 이 과목은 키 없이 Ollama로 실습해요.", 2))
-d.save("cloud", o, "회사에서는 Claude나 GPT 같은 클라우드 모델을 API로 많이 불러요. 표는 읽기만 하는 참고예요. 패키지는 회사마다 공식 SDK를 쓰고 주소는 그 회사 서버예요. 가장 큰 차이는 API 키예요. 누가 부르는지 알아보는 비밀번호라서, 코드에 적으면 Git에 올라가 남이 쓸 수 있어요. 그래서 .env 파일이나 환경 변수에 두고 .gitignore로 막아요. 돈은 앞 장의 토큰 수만큼 나가요. 그래도 messages에 role과 content를 담는 모양은 같아서 오늘 배운 코드가 거의 그대로 옮겨 가요.")
+d.save("cloud", o, "회사에서는 Claude나 GPT 같은 클라우드 모델을 API로 많이 불러요. 표는 읽기만 하는 참고예요. 패키지는 회사마다 공식 SDK를 쓰고 주소는 그 회사 서버예요. 가장 큰 차이는 API 키예요. 누가 부르는지 알아보는 비밀번호라서, 코드에 적으면 Git에 올라가 남이 쓸 수 있어요. 그래서 .env 파일이나 환경 변수에 두고 .gitignore로 막아요. 돈은 앞 장의 토큰 수만큼 나가요. 누가 한 말인지와 내용을 담아 보내는 생각은 같아요. 다만 칸 이름과 꼭 넣을 값은 회사마다 달라요. OpenAI의 Responses API는 messages 대신 input에 넣고, Claude는 max_tokens를 꼭 넣고 규칙은 system 칸에 따로 적어요. 그 회사 문서의 첫 예제부터 보고 옮겨요. 2026년 12월 22일에 문서로 확인한 내용이에요.")
 
 # =====================================================================================================================
 # wrap
@@ -391,7 +393,7 @@ d.recap([("질문 하나를 보내요", "ollama.chat()", 'ollama.chat(model=MODE
 d.cheatsheet("파이썬에서 모델을 부르는 코드",
              ("코드", A, [("ollama.chat()", "질문을 보내고 응답을 받아요"), ("messages", "role과 content 딕셔너리의 리스트"), (".message.content", "답 글자"),
                          (".prompt_eval_count", "읽은 토큰 수"), (".eval_count", "쓴 토큰 수"), (".total_duration", "걸린 시간, 나노초")]),
-             ("options와 오류", SET, [("temperature", "0이면 늘 같은 답"), ("seed", "같은 seed면 같은 순서로 골라요"), ("num_predict", "쓸 토큰 수의 끝, 넘으면 length"),
+             ("options와 오류", SET, [("temperature", "0이면 늘 1등 후보"), ("seed", "같은 seed면 같은 순서로 골라요"), ("num_predict", "쓸 토큰 수의 끝, 넘으면 length"),
                                    ("ConnectionError", "서버가 꺼져 있어요"), ("ResponseError", "모델 이름이 틀렸어요"), ("uv run 파일", ".venv의 패키지로 실행")]),
              "왼쪽은 응답을 받고 꺼내는 코드, 오른쪽은 options의 값과 오늘 잡은 오류예요. 다음 강의부터 모든 예제가 이 코드 위에 쌓여요.", kw=(330, 330))
 

@@ -1,0 +1,9 @@
+$ uv init --no-package cafe-report
+Initialized project `cafe-report` at `/Users/haneul/cafe-report`
+$ cd cafe-report
+$ uv run main.py
+Using CPython 3.15.3
+Creating virtual environment at: .venv
+Hello from cafe-report!
+$ ls
+main.py		pyproject.toml	README.md	uv.lock

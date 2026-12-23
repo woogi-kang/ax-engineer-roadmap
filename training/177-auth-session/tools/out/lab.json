@@ -1,0 +1,23 @@
+{
+  "none": {
+    "same": "a",
+    "name": "b",
+    "late": "a",
+    "cut": "a",
+    "old": "a"
+  },
+  "sign": {
+    "same": "a",
+    "name": null,
+    "late": null,
+    "cut": null,
+    "old": "a"
+  },
+  "both": {
+    "same": "a",
+    "name": null,
+    "late": null,
+    "cut": null,
+    "old": null
+  }
+}

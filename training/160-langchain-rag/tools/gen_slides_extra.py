@@ -59,7 +59,7 @@ lines = [f">>> type(retriever).__name__\n'{type(retriever).__name__}'", '>>> ret
 lines += [f"Document {d.metadata['source']}#{d.metadata['no']}  {d.page_content[:24]}" for d in docs]
 save("160-08", "\n".join(lines))
 
-# 09 꼬리표 칸이 아닌 이름(title)으로 걸렀을 때
+# 09 Document에 넣지 않은 꼬리표(title)로 걸렀을 때
 found = store.similarity_search("케이크 괜찮을까요?", k=2, filter={"title": "알레르기 안내"})
 save("160-09", f'>>> store.similarity_search("케이크 괜찮을까요?", k=2, filter={{"title": "알레르기 안내"}})\n{found}')
 

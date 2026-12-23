@@ -10,10 +10,18 @@
    "part": "들어가기",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# 이 강의에서 켤 pg에 5강의 MySQL 명령을 쳐 본 화면이에요."
+     ]
+    },
+    {
      "cmd": "docker exec -it pg mysql -u root -p",
      "out": [
       "OCI runtime exec failed: exec failed: unable to start container process: exec: \"mysql\": executable file not found in $PATH"
-     ]
+     ],
+     "cwd": "~",
+     "note": "postgres 이미지에는 mysql 프로그램이 없어요."
     }
    ]
   },
@@ -45,7 +53,8 @@
       "Digest: sha256:e3d24f6906d0760bf4da0dae872415391ededefad23fd471c47dc53b0ddf3c42",
       "Status: Downloaded newer image for postgres:18",
       "docker.io/library/postgres:18"
-     ]
+     ],
+     "cwd": "~"
     }
    ]
   },
@@ -60,7 +69,8 @@
      "out": [
       "IMAGE         ID             DISK USAGE   CONTENT SIZE   EXTRA",
       "postgres:18   e3d24f6906d0        650MB          169MB        "
-     ]
+     ],
+     "cwd": "~"
     }
    ]
   },
@@ -74,7 +84,8 @@
      "cmd": "docker run -d --name pg -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 postgres:18",
      "out": [
       "b0771208641d3ea65dd6d5fc40f00ff656f22a770051d86555e155230e78155c"
-     ]
+     ],
+     "cwd": "~"
     }
    ]
   },
@@ -96,22 +107,31 @@
       "PG_VERSION=18.6-1.pgdg13+2",
       "PGDATA=/var/lib/postgresql/18/docker",
       "HOME=/root"
-     ]
+     ],
+     "cwd": "~"
     }
    ]
   },
   {
    "id": "early",
-   "page": 9,
-   "title": "docker exec -it로 컨테이너 안의 psql을 열어요",
-   "part": "1. PostgreSQL 컨테이너 켜기",
+   "page": 27,
+   "title": "켜자마자 들어가면 아직 준비 중이라 접속이 안 돼요",
+   "part": "5. 자주 나는 오류",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# docker run을 치고 바로 들어가 봐요."
+     ]
+    },
     {
      "cmd": "docker exec -it pg psql -U postgres",
      "out": [
       "psql: error: connection to server on socket \"/var/run/postgresql/.s.PGSQL.5432\" failed: No such file or directory",
       "        Is the server running locally and accepting connections on that socket?"
-     ]
+     ],
+     "cwd": "~",
+     "note": "아직 준비 중이에요. docker logs pg에서 ready 줄이 두 번 보이면 다시 들어가요."
     }
    ]
   },
@@ -125,10 +145,15 @@
      "cmd": "docker exec -it pg psql -U postgres",
      "out": [
       "psql (18.6 (Debian 18.6-1.pgdg13+2))",
-      "Type \"help\" for help.",
-      "",
-      "postgres=# \\q"
-     ]
+      "Type \"help\" for help."
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "\\q",
+     "out": [],
+     "ps": "postgres=#",
+     "note": "내 터미널로 돌아왔어요."
     }
    ]
   },
@@ -142,9 +167,13 @@
      "cmd": "docker exec -it pg psql -U postgres",
      "out": [
       "psql (18.6 (Debian 18.6-1.pgdg13+2))",
-      "Type \"help\" for help.",
-      "",
-      "postgres=# \\conninfo",
+      "Type \"help\" for help."
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "\\conninfo",
+     "out": [
       "           Connection Information",
       "      Parameter       |        Value",
       "----------------------+---------------------",
@@ -160,63 +189,211 @@
       " SSL Connection       | false",
       " Superuser            | on",
       " Hot Standby          | off",
-      "(12 rows)",
-      "",
-      "postgres=# \\q"
-     ]
+      "(12 rows)"
+     ],
+     "ps": "postgres=#",
+     "note": "지금 어디에 누구로 들어와 있는지 보여 줘요. Password Used가 false예요."
+    },
+    {
+     "cmd": "\\q",
+     "out": [],
+     "ps": "postgres=#"
     }
    ]
   },
   {
    "id": "du",
-   "page": 9,
-   "title": "docker exec -it로 컨테이너 안의 psql을 열어요",
-   "part": "1. PostgreSQL 컨테이너 켜기",
+   "page": 16,
+   "title": "\\du로 계정과 권한을 봐요",
+   "part": "3. 계정과 접속 방법",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# 계정을 하나도 만들지 않은 처음 상태예요."
+     ]
+    },
     {
      "cmd": "docker exec -it pg psql -U postgres",
      "out": [
       "psql (18.6 (Debian 18.6-1.pgdg13+2))",
-      "Type \"help\" for help.",
-      "",
-      "postgres=# \\du",
+      "Type \"help\" for help."
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "\\du",
+     "out": [
       "                             List of roles",
       " Role name |                         Attributes",
       "-----------+------------------------------------------------------------",
-      " postgres  | Superuser, Create role, Create DB, Replication, Bypass RLS",
-      "",
-      "postgres=# \\q"
+      " postgres  | Superuser, Create role, Create DB, Replication, Bypass RLS"
+     ],
+     "ps": "postgres=#"
+    },
+    {
+     "cmd": "\\q",
+     "out": [],
+     "ps": "postgres=#"
+    }
+   ]
+  },
+  {
+   "id": "g-make",
+   "page": 21,
+   "title": "볼륨 없이 켠 pg에 shop과 주문 두 줄을 만들어요",
+   "part": "4. 볼륨과 compose",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# -v 없이 켠 pg예요. shop을 만들고 주문 두 개를 넣어요."
      ]
+    },
+    {
+     "cmd": "docker exec -it pg psql -U postgres",
+     "out": [
+      "psql (18.6 (Debian 18.6-1.pgdg13+2))",
+      "Type \"help\" for help."
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "CREATE DATABASE shop;",
+     "out": [
+      "CREATE DATABASE"
+     ],
+     "ps": "postgres=#"
+    },
+    {
+     "cmd": "\\c shop",
+     "out": [
+      "You are now connected to database \"shop\" as user \"postgres\"."
+     ],
+     "ps": "postgres=#"
+    },
+    {
+     "cmd": "CREATE TABLE orders (id INT PRIMARY KEY, menu VARCHAR(20), qty INT);",
+     "out": [
+      "CREATE TABLE"
+     ],
+     "ps": "shop=#"
+    },
+    {
+     "cmd": "INSERT INTO orders VALUES (1, 'latte', 2);",
+     "out": [
+      "INSERT 0 1"
+     ],
+     "ps": "shop=#"
+    },
+    {
+     "cmd": "INSERT INTO orders VALUES (2, 'americano', 1);",
+     "out": [
+      "INSERT 0 1"
+     ],
+     "ps": "shop=#"
+    },
+    {
+     "cmd": "\\q",
+     "out": [],
+     "ps": "shop=#"
+    }
+   ]
+  },
+  {
+   "id": "g-rm",
+   "page": 21,
+   "title": "-v 없이 켠 pg를 지웠다 켜면 예전 데이터베이스가 안 보여요",
+   "part": "4. 볼륨과 compose",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# -v 없이 켠 pg예요. 안에 shop과 주문 두 개가 있어요."
+     ]
+    },
+    {
+     "cmd": "docker stop pg",
+     "out": [
+      "pg"
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "docker rm pg",
+     "out": [
+      "pg"
+     ],
+     "cwd": "~"
+    }
+   ]
+  },
+  {
+   "id": "g-rerun",
+   "page": 21,
+   "title": "지운 뒤 볼륨 없이 새로 켜요",
+   "part": "4. 볼륨과 compose",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# 앞의 pg를 stop, rm으로 지운 다음이에요. -v 없이 다시 켜요."
+     ]
+    },
+    {
+     "cmd": "docker run -d --name pg -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 postgres:18",
+     "out": [
+      "02bc8151523b67571bc383c594550a4f340eb08b5f4ffcd0293f52212de58709"
+     ],
+     "cwd": "~"
     }
    ]
   },
   {
    "id": "g-gone",
-   "page": 12,
-   "title": "\\c shop으로 옮기면 앞의 이름이 shop=#로 바뀌어요",
-   "part": "2. 데이터베이스와 표 만들기",
+   "page": 21,
+   "title": "새로 켠 pg에는 shop이 없어서 접속이 안 돼요",
+   "part": "4. 볼륨과 compose",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# -v 없이 켰던 pg를 지우고 같은 명령으로 다시 켰어요."
+     ]
+    },
     {
      "cmd": "docker exec -it pg psql -U postgres -d shop",
      "out": [
       "psql: error: connection to server on socket \"/var/run/postgresql/.s.PGSQL.5432\" failed: FATAL:  database \"shop\" does not exist"
-     ]
+     ],
+     "cwd": "~",
+     "note": "새 pg는 새 볼륨을 받아서 shop을 못 찾아요."
     }
    ]
   },
   {
    "id": "g-gone2",
-   "page": 12,
-   "title": "\\c shop으로 옮기면 앞의 이름이 shop=#로 바뀌어요",
-   "part": "2. 데이터베이스와 표 만들기",
+   "page": 21,
+   "title": "\\l로 봐도 shop이 목록에 없어요",
+   "part": "4. 볼륨과 compose",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# -v 없이 켰던 pg를 지우고 다시 켠 다음이에요."
+     ]
+    },
     {
      "cmd": "docker exec -it pg psql -U postgres",
      "out": [
       "psql (18.6 (Debian 18.6-1.pgdg13+2))",
-      "Type \"help\" for help.",
-      "",
-      "postgres=# \\l",
+      "Type \"help\" for help."
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "\\l",
+     "out": [
       "                                                    List of databases",
       "   Name    |  Owner   | Encoding | Locale Provider |  Collate   |   Ctype    | Locale | ICU Rules |   Access privileges",
       "-----------+----------+----------+-----------------+------------+------------+--------+-----------+-----------------------",
@@ -225,29 +402,41 @@
       "           |          |          |                 |            |            |        |           | postgres=CTc/postgres",
       " template1 | postgres | UTF8     | libc            | en_US.utf8 | en_US.utf8 |        |           | =c/postgres          +",
       "           |          |          |                 |            |            |        |           | postgres=CTc/postgres",
-      "(3 rows)",
-      "",
-      "postgres=# \\q"
-     ]
+      "(3 rows)"
+     ],
+     "ps": "postgres=#",
+     "note": "shop이 없어요. 처음부터 있는 세 개만 보여요."
+    },
+    {
+     "cmd": "\\q",
+     "out": [],
+     "ps": "postgres=#"
     }
    ]
   },
   {
-   "id": "u-deny",
-   "page": 16,
-   "title": "관리자는 =#, 일반 계정은 =>로 표시가 달라요",
-   "part": "3. 계정과 접속 방법",
+   "id": "v-anon",
+   "page": 21,
+   "title": "-v 없이 켠 pg를 지웠다 켜면 예전 데이터베이스가 안 보여요",
+   "part": "4. 볼륨과 compose",
    "steps": [
     {
-     "cmd": "docker exec -it pg psql -U app -d postgres",
+     "cmd": "",
      "out": [
-      "psql (18.6 (Debian 18.6-1.pgdg13+2))",
-      "Type \"help\" for help.",
-      "",
-      "postgres=> CREATE DATABASE test;",
-      "ERROR:  permission denied to create database",
-      "postgres=> \\q"
+      "# 다시 켠 pg까지 지운 다음이에요."
      ]
+    },
+    {
+     "cmd": "docker volume ls",
+     "out": [
+      "DRIVER    VOLUME NAME",
+      "local     42de0b89b0e320580f4387ca7dc5ba483ac1a96c2e0675781975ac4527949d4d",
+      "local     44c84e23a79b5f1ac385335ef62982d2fb257a6f2c5e0db344e9f1b8454338a2",
+      "local     a12db8fe090a303d0abe13150445236f54ec01fb4fe9481b5bfc98fe350f51ba",
+      "local     eff158e6f02c4f097e64c221486149974c9612e1b1981a00ae355d5cdcd93ddc"
+     ],
+     "cwd": "~",
+     "note": "긴 이름은 -v 없이 켰던 컨테이너 네 개가 남긴 볼륨이에요. 컨테이너를 지워도 데이터는 여기 남아 있어요."
     }
    ]
   },
@@ -261,7 +450,8 @@
      "cmd": "docker run -d --name pg2 -e POSTGRES_USER=cafe -e POSTGRES_PASSWORD=cafe1234 -p 5433:5432 postgres:18",
      "out": [
       "4087ba29a61a6b3ecab1d8b7ca56a4ba9368244cc11736a3cf9106f4619c7f7b"
-     ]
+     ],
+     "cwd": "~"
     }
    ]
   },
@@ -272,10 +462,18 @@
    "part": "3. 계정과 접속 방법",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# pg2는 -e POSTGRES_USER=cafe로 켰어요."
+     ]
+    },
+    {
      "cmd": "docker exec -it pg2 psql -U postgres",
      "out": [
       "psql: error: connection to server on socket \"/var/run/postgresql/.s.PGSQL.5432\" failed: FATAL:  role \"postgres\" does not exist"
-     ]
+     ],
+     "cwd": "~",
+     "note": "관리자 이름이 cafe로 바뀌어서 postgres 계정이 없어요."
     }
    ]
   },
@@ -289,18 +487,32 @@
      "cmd": "docker exec -it pg2 psql -U cafe",
      "out": [
       "psql (18.6 (Debian 18.6-1.pgdg13+2))",
-      "Type \"help\" for help.",
-      "",
-      "cafe=# \\du",
+      "Type \"help\" for help."
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "\\du",
+     "out": [
       "                             List of roles",
       " Role name |                         Attributes",
       "-----------+------------------------------------------------------------",
-      " cafe      | Superuser, Create role, Create DB, Replication, Bypass RLS",
-      "",
-      "cafe=# CREATE DATABASE test;",
-      "CREATE DATABASE",
-      "cafe=# \\q"
-     ]
+      " cafe      | Superuser, Create role, Create DB, Replication, Bypass RLS"
+     ],
+     "ps": "cafe=#",
+     "note": "cafe가 관리자예요."
+    },
+    {
+     "cmd": "CREATE DATABASE test;",
+     "out": [
+      "CREATE DATABASE"
+     ],
+     "ps": "cafe=#"
+    },
+    {
+     "cmd": "\\q",
+     "out": [],
+     "ps": "cafe=#"
     }
    ]
   },
@@ -312,17 +524,33 @@
    "steps": [
     {
      "cmd": "docker exec -it pg bash",
+     "out": [],
+     "cwd": "~"
+    },
+    {
+     "cmd": "psql -U postgres",
      "out": [
-      "root@b0771208641d:/# psql -U postgres",
       "psql (18.6 (Debian 18.6-1.pgdg13+2))",
-      "Type \"help\" for help.",
-      "",
-      "postgres=# \\q",
-      "root@b0771208641d:/# psql -U postgres -h localhost",
+      "Type \"help\" for help."
+     ],
+     "ps": "root@b0771208641d:/#"
+    },
+    {
+     "cmd": "\\q",
+     "out": [],
+     "ps": "postgres=#"
+    },
+    {
+     "cmd": "psql -U postgres -h localhost",
+     "out": [
       "psql (18.6 (Debian 18.6-1.pgdg13+2))",
-      "Type \"help\" for help.",
-      "",
-      "postgres=# \\conninfo",
+      "Type \"help\" for help."
+     ],
+     "ps": "root@b0771208641d:/#"
+    },
+    {
+     "cmd": "\\conninfo",
+     "out": [
       "      Connection Information",
       "      Parameter       |   Value",
       "----------------------+-----------",
@@ -339,12 +567,22 @@
       " SSL Connection       | false",
       " Superuser            | on",
       " Hot Standby          | off",
-      "(13 rows)",
-      "",
-      "postgres=# \\q",
-      "root@b0771208641d:/# exit",
+      "(13 rows)"
+     ],
+     "ps": "postgres=#",
+     "note": "-h localhost로 들어와도 컨테이너 안이라 비밀번호를 묻지 않아요. Password Used가 false예요."
+    },
+    {
+     "cmd": "\\q",
+     "out": [],
+     "ps": "postgres=#"
+    },
+    {
+     "cmd": "exit",
+     "out": [
       "exit"
-     ]
+     ],
+     "ps": "root@b0771208641d:/#"
     }
    ]
   },
@@ -355,13 +593,23 @@
    "part": "3. 계정과 접속 방법",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# 컨테이너를 하나 더 켜서 밖에서 5432번으로 붙어요. Password에는 cafe1234를 쳤어요."
+     ]
+    },
+    {
      "cmd": "docker run --rm -it --add-host host.docker.internal:host-gateway postgres:18 psql -h host.docker.internal -U postgres",
      "out": [
       "Password for user postgres:",
       "psql (18.6 (Debian 18.6-1.pgdg13+2))",
-      "Type \"help\" for help.",
-      "",
-      "postgres=# \\conninfo",
+      "Type \"help\" for help."
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "\\conninfo",
+     "out": [
       "           Connection Information",
       "      Parameter       |        Value",
       "----------------------+----------------------",
@@ -378,10 +626,15 @@
       " SSL Connection       | false",
       " Superuser            | on",
       " Hot Standby          | off",
-      "(13 rows)",
-      "",
-      "postgres=# \\q"
-     ]
+      "(13 rows)"
+     ],
+     "ps": "postgres=#",
+     "note": "이번에는 Password Used가 true예요."
+    },
+    {
+     "cmd": "\\q",
+     "out": [],
+     "ps": "postgres=#"
     }
    ]
   },
@@ -392,26 +645,18 @@
    "part": "3. 계정과 접속 방법",
    "steps": [
     {
-     "cmd": "docker run --rm -it --add-host host.docker.internal:host-gateway postgres:18 psql -h host.docker.internal -U postgres",
+     "cmd": "",
      "out": [
-      "Password for user postgres:",
-      "psql: error: connection to server at \"host.docker.internal\" (172.17.0.1), port 5432 failed: FATAL:  password authentication failed for user \"postgres\""
+      "# Password에 틀린 비밀번호를 쳤어요."
      ]
-    }
-   ]
-  },
-  {
-   "id": "t-newpw-in",
-   "page": 19,
-   "title": "밖에서 5432번으로 붙으면 비밀번호를 물어요",
-   "part": "3. 계정과 접속 방법",
-   "steps": [
+    },
     {
      "cmd": "docker run --rm -it --add-host host.docker.internal:host-gateway postgres:18 psql -h host.docker.internal -U postgres",
      "out": [
       "Password for user postgres:",
       "psql: error: connection to server at \"host.docker.internal\" (172.17.0.1), port 5432 failed: FATAL:  password authentication failed for user \"postgres\""
-     ]
+     ],
+     "cwd": "~"
     }
    ]
   },
@@ -428,7 +673,8 @@
       "--------------------------------------------------------------------------------------------------------------------",
       " PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
       "(1 row)"
-     ]
+     ],
+     "cwd": "~"
     },
     {
      "cmd": "docker exec pg psql -U postgres -c \"\\l\"",
@@ -442,25 +688,35 @@
       " template1 | postgres | UTF8     | libc            | en_US.utf8 | en_US.utf8 |        |           | =c/postgres          +",
       "           |          |          |                 |            |            |        |           | postgres=CTc/postgres",
       "(3 rows)"
-     ]
+     ],
+     "cwd": "~"
     }
    ]
   },
   {
    "id": "s-db",
-   "page": 21,
-   "title": "볼륨 없이 켠 컨테이너를 지우면 데이터베이스도 같이 사라져요",
-   "part": "4. 볼륨과 compose",
+   "page": 11,
+   "title": "CREATE DATABASE로 만들고 \\l로 목록을 봐요",
+   "part": "2. 데이터베이스와 표 만들기",
    "steps": [
     {
      "cmd": "docker exec -it pg psql -U postgres",
      "out": [
       "psql (18.6 (Debian 18.6-1.pgdg13+2))",
-      "Type \"help\" for help.",
-      "",
-      "postgres=# CREATE DATABASE shop;",
-      "CREATE DATABASE",
-      "postgres=# \\l",
+      "Type \"help\" for help."
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "CREATE DATABASE shop;",
+     "out": [
+      "CREATE DATABASE"
+     ],
+     "ps": "postgres=#"
+    },
+    {
+     "cmd": "\\l",
+     "out": [
       "                                                    List of databases",
       "   Name    |  Owner   | Encoding | Locale Provider |  Collate   |   Ctype    | Locale | ICU Rules |   Access privileges",
       "-----------+----------+----------+-----------------+------------+------------+--------+-----------+-----------------------",
@@ -470,54 +726,94 @@
       "           |          |          |                 |            |            |        |           | postgres=CTc/postgres",
       " template1 | postgres | UTF8     | libc            | en_US.utf8 | en_US.utf8 |        |           | =c/postgres          +",
       "           |          |          |                 |            |            |        |           | postgres=CTc/postgres",
-      "(4 rows)",
-      "",
-      "postgres=# \\q"
-     ]
+      "(4 rows)"
+     ],
+     "ps": "postgres=#",
+     "note": "shop이 새로 생겼어요. 나머지 세 개는 처음부터 있던 거예요."
+    },
+    {
+     "cmd": "\\q",
+     "out": [],
+     "ps": "postgres=#"
     }
    ]
   },
   {
    "id": "s-c",
-   "page": 21,
-   "title": "볼륨 없이 켠 컨테이너를 지우면 데이터베이스도 같이 사라져요",
-   "part": "4. 볼륨과 compose",
+   "page": 12,
+   "title": "\\c shop으로 옮기면 앞의 이름이 shop=#로 바뀌어요",
+   "part": "2. 데이터베이스와 표 만들기",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# shop 데이터베이스를 만들어 뒀어요."
+     ]
+    },
     {
      "cmd": "docker exec -it pg psql -U postgres",
      "out": [
       "psql (18.6 (Debian 18.6-1.pgdg13+2))",
-      "Type \"help\" for help.",
-      "",
-      "postgres=# \\c shop",
-      "You are now connected to database \"shop\" as user \"postgres\".",
-      "shop=# \\q"
-     ]
+      "Type \"help\" for help."
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "\\c shop",
+     "out": [
+      "You are now connected to database \"shop\" as user \"postgres\"."
+     ],
+     "ps": "postgres=#",
+     "note": "표시가 shop=#로 바뀌어요."
+    },
+    {
+     "cmd": "\\q",
+     "out": [],
+     "ps": "shop=#"
     }
    ]
   },
   {
    "id": "s-table",
-   "page": 21,
-   "title": "볼륨 없이 켠 컨테이너를 지우면 데이터베이스도 같이 사라져요",
-   "part": "4. 볼륨과 compose",
+   "page": 13,
+   "title": "CREATE TABLE로 표를 만들고 \\dt, \\d로 확인해요",
+   "part": "2. 데이터베이스와 표 만들기",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# -d shop을 붙여서 shop에 바로 들어가요."
+     ]
+    },
     {
      "cmd": "docker exec -it pg psql -U postgres -d shop",
      "out": [
       "psql (18.6 (Debian 18.6-1.pgdg13+2))",
-      "Type \"help\" for help.",
-      "",
-      "shop=# CREATE TABLE orders (id INT PRIMARY KEY, menu VARCHAR(20), qty INT);",
-      "CREATE TABLE",
-      "shop=# \\dt",
+      "Type \"help\" for help."
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "CREATE TABLE orders (id INT PRIMARY KEY, menu VARCHAR(20), qty INT);",
+     "out": [
+      "CREATE TABLE"
+     ],
+     "ps": "shop=#"
+    },
+    {
+     "cmd": "\\dt",
+     "out": [
       "           List of tables",
       " Schema |  Name  | Type  |  Owner",
       "--------+--------+-------+----------",
       " public | orders | table | postgres",
-      "(1 row)",
-      "",
-      "shop=# \\d orders",
+      "(1 row)"
+     ],
+     "ps": "shop=#"
+    },
+    {
+     "cmd": "\\d orders",
+     "out": [
       "                      Table \"public.orders\"",
       " Column |         Type          | Collation | Nullable | Default",
       "--------+-----------------------+-----------+----------+---------",
@@ -525,116 +821,215 @@
       " menu   | character varying(20) |           |          |",
       " qty    | integer               |           |          |",
       "Indexes:",
-      "    \"orders_pkey\" PRIMARY KEY, btree (id)",
-      "",
-      "shop=# \\q"
-     ]
+      "    \"orders_pkey\" PRIMARY KEY, btree (id)"
+     ],
+     "ps": "shop=#",
+     "note": "integer가 INT, character varying(20)이 VARCHAR(20)이에요."
+    },
+    {
+     "cmd": "\\q",
+     "out": [],
+     "ps": "shop=#"
     }
    ]
   },
   {
    "id": "s-insert",
-   "page": 21,
-   "title": "볼륨 없이 켠 컨테이너를 지우면 데이터베이스도 같이 사라져요",
-   "part": "4. 볼륨과 compose",
+   "page": 14,
+   "title": "INSERT로 행을 넣고 SELECT로 꺼내 봐요",
+   "part": "2. 데이터베이스와 표 만들기",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# orders 표를 만들어 뒀어요. 행은 아직 없어요."
+     ]
+    },
     {
      "cmd": "docker exec -it pg psql -U postgres -d shop",
      "out": [
       "psql (18.6 (Debian 18.6-1.pgdg13+2))",
-      "Type \"help\" for help.",
-      "",
-      "shop=# INSERT INTO orders VALUES (1, 'latte', 2);",
-      "INSERT 0 1",
-      "shop=# INSERT INTO orders VALUES (2, 'americano', 1);",
-      "INSERT 0 1",
-      "shop=# SELECT * FROM orders;",
+      "Type \"help\" for help."
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "INSERT INTO orders VALUES (1, 'latte', 2);",
+     "out": [
+      "INSERT 0 1"
+     ],
+     "ps": "shop=#"
+    },
+    {
+     "cmd": "INSERT INTO orders VALUES (2, 'americano', 1);",
+     "out": [
+      "INSERT 0 1"
+     ],
+     "ps": "shop=#"
+    },
+    {
+     "cmd": "SELECT * FROM orders;",
+     "out": [
       " id |   menu    | qty",
       "----+-----------+-----",
       "  1 | latte     |   2",
       "  2 | americano |   1",
-      "(2 rows)",
-      "",
-      "shop=# SELECT menu, qty FROM orders;",
+      "(2 rows)"
+     ],
+     "ps": "shop=#"
+    },
+    {
+     "cmd": "SELECT menu, qty FROM orders;",
+     "out": [
       "   menu    | qty",
       "-----------+-----",
       " latte     |   2",
       " americano |   1",
-      "(2 rows)",
-      "",
-      "shop=# \\q"
-     ]
+      "(2 rows)"
+     ],
+     "ps": "shop=#"
+    },
+    {
+     "cmd": "\\q",
+     "out": [],
+     "ps": "shop=#"
     }
    ]
   },
   {
    "id": "s-semi",
-   "page": 21,
-   "title": "볼륨 없이 켠 컨테이너를 지우면 데이터베이스도 같이 사라져요",
-   "part": "4. 볼륨과 compose",
+   "page": 29,
+   "title": ";를 빠뜨리면 shop-#로 바뀌어 기다려요",
+   "part": "5. 자주 나는 오류",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# shop의 orders에 주문 두 개가 있는 pg예요. 첫 줄 끝에 ;를 빠뜨려 봐요. shop-#가 나오면 ;만 쳐요."
+     ]
+    },
     {
      "cmd": "docker exec -it pg psql -U postgres -d shop",
      "out": [
       "psql (18.6 (Debian 18.6-1.pgdg13+2))",
-      "Type \"help\" for help.",
-      "",
-      "shop=# SELECT * FROM orders",
-      "shop-# ;",
+      "Type \"help\" for help."
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "SELECT * FROM orders\n;",
+     "out": [
       " id |   menu    | qty",
       "----+-----------+-----",
       "  1 | latte     |   2",
       "  2 | americano |   1",
-      "(2 rows)",
-      "",
-      "shop=# \\q"
-     ]
+      "(2 rows)"
+     ],
+     "ps": "shop=#"
+    },
+    {
+     "cmd": "\\q",
+     "out": [],
+     "ps": "shop=#"
     }
    ]
   },
   {
    "id": "s-typo",
-   "page": 21,
-   "title": "볼륨 없이 켠 컨테이너를 지우면 데이터베이스도 같이 사라져요",
-   "part": "4. 볼륨과 compose",
+   "page": 29,
+   "title": "이름을 틀리면 does not exist가 나와요",
+   "part": "5. 자주 나는 오류",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# shop을 shopp으로 잘못 쳐 봐요."
+     ]
+    },
     {
      "cmd": "docker exec -it pg psql -U postgres",
      "out": [
       "psql (18.6 (Debian 18.6-1.pgdg13+2))",
-      "Type \"help\" for help.",
-      "",
-      "postgres=# \\c shopp",
+      "Type \"help\" for help."
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "\\c shopp",
+     "out": [
       "connection to server on socket \"/var/run/postgresql/.s.PGSQL.5432\" failed: FATAL:  database \"shopp\" does not exist",
-      "Previous connection kept",
-      "postgres=# \\q"
-     ]
+      "Previous connection kept"
+     ],
+     "ps": "postgres=#",
+     "note": "못 옮기면 원래 있던 postgres에 그대로 있어요."
+    },
+    {
+     "cmd": "\\q",
+     "out": [],
+     "ps": "postgres=#"
     }
    ]
   },
   {
    "id": "s-drop",
-   "page": 21,
-   "title": "볼륨 없이 켠 컨테이너를 지우면 데이터베이스도 같이 사라져요",
-   "part": "4. 볼륨과 compose",
+   "page": 15,
+   "title": "DROP으로 지워요. 들어가 있는 데이터베이스는 못 지워요",
+   "part": "2. 데이터베이스와 표 만들기",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# 지워도 되는 연습용 shop에서만 쳐요."
+     ]
+    },
     {
      "cmd": "docker exec -it pg psql -U postgres -d shop",
      "out": [
       "psql (18.6 (Debian 18.6-1.pgdg13+2))",
-      "Type \"help\" for help.",
-      "",
-      "shop=# DROP TABLE orders;",
-      "DROP TABLE",
-      "shop=# \\dt",
-      "Did not find any tables.",
-      "shop=# DROP DATABASE shop;",
-      "ERROR:  cannot drop the currently open database",
-      "shop=# \\c postgres",
-      "You are now connected to database \"postgres\" as user \"postgres\".",
-      "postgres=# DROP DATABASE shop;",
-      "DROP DATABASE",
-      "postgres=# \\l",
+      "Type \"help\" for help."
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "DROP TABLE orders;",
+     "out": [
+      "DROP TABLE"
+     ],
+     "ps": "shop=#"
+    },
+    {
+     "cmd": "\\dt",
+     "out": [
+      "Did not find any tables."
+     ],
+     "ps": "shop=#"
+    },
+    {
+     "cmd": "DROP DATABASE shop;",
+     "out": [
+      "ERROR:  cannot drop the currently open database"
+     ],
+     "ps": "shop=#",
+     "note": "지금 shop 안에 있으면 못 지워요. 옮긴 뒤에는 지워져요."
+    },
+    {
+     "cmd": "\\c postgres",
+     "out": [
+      "You are now connected to database \"postgres\" as user \"postgres\"."
+     ],
+     "ps": "shop=#"
+    },
+    {
+     "cmd": "DROP DATABASE shop;",
+     "out": [
+      "DROP DATABASE"
+     ],
+     "ps": "postgres=#",
+     "note": "지금 shop 안에 있으면 못 지워요. 옮긴 뒤에는 지워져요."
+    },
+    {
+     "cmd": "\\l",
+     "out": [
       "                                                    List of databases",
       "   Name    |  Owner   | Encoding | Locale Provider |  Collate   |   Ctype    | Locale | ICU Rules |   Access privileges",
       "-----------+----------+----------+-----------------+------------+------------+--------+-----------+-----------------------",
@@ -643,65 +1038,104 @@
       "           |          |          |                 |            |            |        |           | postgres=CTc/postgres",
       " template1 | postgres | UTF8     | libc            | en_US.utf8 | en_US.utf8 |        |           | =c/postgres          +",
       "           |          |          |                 |            |            |        |           | postgres=CTc/postgres",
-      "(3 rows)",
-      "",
-      "postgres=# \\q"
-     ]
+      "(3 rows)"
+     ],
+     "ps": "postgres=#"
+    },
+    {
+     "cmd": "\\q",
+     "out": [],
+     "ps": "postgres=#"
     }
    ]
   },
   {
    "id": "u-app",
-   "page": 21,
-   "title": "볼륨 없이 켠 컨테이너를 지우면 데이터베이스도 같이 사라져요",
-   "part": "4. 볼륨과 compose",
+   "page": 16,
+   "title": "CREATE USER로 app 계정을 만들고 \\du로 봐요",
+   "part": "3. 계정과 접속 방법",
    "steps": [
     {
      "cmd": "docker exec -it pg psql -U postgres",
      "out": [
       "psql (18.6 (Debian 18.6-1.pgdg13+2))",
-      "Type \"help\" for help.",
-      "",
-      "postgres=# CREATE USER app WITH PASSWORD 'app1234';",
-      "CREATE ROLE",
-      "postgres=# \\du",
+      "Type \"help\" for help."
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "CREATE USER app WITH PASSWORD 'app1234';",
+     "out": [
+      "CREATE ROLE"
+     ],
+     "ps": "postgres=#"
+    },
+    {
+     "cmd": "\\du",
+     "out": [
       "                             List of roles",
       " Role name |                         Attributes",
       "-----------+------------------------------------------------------------",
       " app       |",
-      " postgres  | Superuser, Create role, Create DB, Replication, Bypass RLS",
-      "",
-      "postgres=# \\q"
-     ]
+      " postgres  | Superuser, Create role, Create DB, Replication, Bypass RLS"
+     ],
+     "ps": "postgres=#",
+     "note": "app에는 아무 권한도 적혀 있지 않아요."
+    },
+    {
+     "cmd": "\\q",
+     "out": [],
+     "ps": "postgres=#"
     }
    ]
   },
   {
-   "id": "g-rm",
-   "page": 21,
-   "title": "볼륨 없이 켠 컨테이너를 지우면 데이터베이스도 같이 사라져요",
-   "part": "4. 볼륨과 compose",
+   "id": "u-deny",
+   "page": 16,
+   "title": "관리자는 =#, 일반 계정은 =>로 표시가 달라요",
+   "part": "3. 계정과 접속 방법",
    "steps": [
     {
-     "cmd": "docker stop pg",
+     "cmd": "",
      "out": [
-      "pg"
+      "# CREATE USER로 만든 app 계정으로 들어가요."
      ]
     },
     {
-     "cmd": "docker rm pg",
+     "cmd": "docker exec -it pg psql -U app -d postgres",
      "out": [
-      "pg"
-     ]
+      "psql (18.6 (Debian 18.6-1.pgdg13+2))",
+      "Type \"help\" for help."
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "CREATE DATABASE test;",
+     "out": [
+      "ERROR:  permission denied to create database"
+     ],
+     "ps": "postgres=>",
+     "note": "표시가 =>면 일반 계정이에요. 데이터베이스를 만들 권한이 없어요."
+    },
+    {
+     "cmd": "\\q",
+     "out": [],
+     "ps": "postgres=>"
     }
    ]
   },
   {
    "id": "logs",
-   "page": 23,
-   "title": "-v pg-data:/var/lib/postgresql을 붙이면 지웠다 켜도 남아요",
-   "part": "4. 볼륨과 compose",
+   "page": 8,
+   "title": "logs에 ready to accept connections가 두 번 나오면 준비 끝이에요",
+   "part": "1. PostgreSQL 컨테이너 켜기",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# 처음 켠 pg예요."
+     ]
+    },
     {
      "cmd": "docker logs pg",
      "out": [
@@ -759,25 +1193,9 @@
       "2026-11-12 05:22:42.983 UTC [1] LOG:  listening on Unix socket \"/var/run/postgresql/.s.PGSQL.5432\"",
       "2026-11-12 05:22:42.985 UTC [79] LOG:  database system was shut down at 2026-11-12 05:22:42 UTC",
       "2026-11-12 05:22:42.988 UTC [1] LOG:  database system is ready to accept connections"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "v-anon",
-   "page": 23,
-   "title": "-v pg-data:/var/lib/postgresql을 붙이면 지웠다 켜도 남아요",
-   "part": "4. 볼륨과 compose",
-   "steps": [
-    {
-     "cmd": "docker volume ls",
-     "out": [
-      "DRIVER    VOLUME NAME",
-      "local     42de0b89b0e320580f4387ca7dc5ba483ac1a96c2e0675781975ac4527949d4d",
-      "local     44c84e23a79b5f1ac385335ef62982d2fb257a6f2c5e0db344e9f1b8454338a2",
-      "local     a12db8fe090a303d0abe13150445236f54ec01fb4fe9481b5bfc98fe350f51ba",
-      "local     eff158e6f02c4f097e64c221486149974c9612e1b1981a00ae355d5cdcd93ddc"
-     ]
+     ],
+     "cwd": "~",
+     "note": "ready to accept connections가 두 번 나와요. 두 번째가 진짜 서버예요."
     }
    ]
   },
@@ -788,23 +1206,58 @@
    "part": "4. 볼륨과 compose",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# -v pg-data:/var/lib/postgresql을 붙여 켠 pg예요."
+     ]
+    },
+    {
      "cmd": "docker exec -it pg psql -U postgres",
      "out": [
       "psql (18.6 (Debian 18.6-1.pgdg13+2))",
-      "Type \"help\" for help.",
-      "",
-      "postgres=# CREATE DATABASE shop;",
-      "CREATE DATABASE",
-      "postgres=# \\c shop",
-      "You are now connected to database \"shop\" as user \"postgres\".",
-      "shop=# CREATE TABLE orders (id INT PRIMARY KEY, menu VARCHAR(20), qty INT);",
-      "CREATE TABLE",
-      "shop=# INSERT INTO orders VALUES (1, 'latte', 2);",
-      "INSERT 0 1",
-      "shop=# INSERT INTO orders VALUES (2, 'americano', 1);",
-      "INSERT 0 1",
-      "shop=# \\q"
-     ]
+      "Type \"help\" for help."
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "CREATE DATABASE shop;",
+     "out": [
+      "CREATE DATABASE"
+     ],
+     "ps": "postgres=#"
+    },
+    {
+     "cmd": "\\c shop",
+     "out": [
+      "You are now connected to database \"shop\" as user \"postgres\"."
+     ],
+     "ps": "postgres=#"
+    },
+    {
+     "cmd": "CREATE TABLE orders (id INT PRIMARY KEY, menu VARCHAR(20), qty INT);",
+     "out": [
+      "CREATE TABLE"
+     ],
+     "ps": "shop=#"
+    },
+    {
+     "cmd": "INSERT INTO orders VALUES (1, 'latte', 2);",
+     "out": [
+      "INSERT 0 1"
+     ],
+     "ps": "shop=#"
+    },
+    {
+     "cmd": "INSERT INTO orders VALUES (2, 'americano', 1);",
+     "out": [
+      "INSERT 0 1"
+     ],
+     "ps": "shop=#"
+    },
+    {
+     "cmd": "\\q",
+     "out": [],
+     "ps": "shop=#"
     }
    ]
   },
@@ -818,13 +1271,15 @@
      "cmd": "docker stop pg",
      "out": [
       "pg"
-     ]
+     ],
+     "cwd": "~"
     },
     {
      "cmd": "docker rm pg",
      "out": [
       "pg"
-     ]
+     ],
+     "cwd": "~"
     }
    ]
   },
@@ -835,11 +1290,19 @@
    "part": "4. 볼륨과 compose",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# pg를 지운 다음이에요. 이름 없는 볼륨은 미리 지워 뒀어요."
+     ]
+    },
+    {
      "cmd": "docker volume ls",
      "out": [
       "DRIVER    VOLUME NAME",
       "local     pg-data"
-     ]
+     ],
+     "cwd": "~",
+     "note": "이름을 붙인 볼륨이 남아 있어요."
     }
    ]
   },
@@ -849,6 +1312,12 @@
    "title": "-v pg-data:/var/lib/postgresql을 붙이면 지웠다 켜도 남아요",
    "part": "4. 볼륨과 compose",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# 같은 pg-data를 붙여 다시 켰어요."
+     ]
+    },
     {
      "cmd": "docker logs pg",
      "out": [
@@ -861,7 +1330,9 @@
       "2026-11-12 05:23:44.854 UTC [1] LOG:  listening on Unix socket \"/var/run/postgresql/.s.PGSQL.5432\"",
       "2026-11-12 05:23:44.857 UTC [32] LOG:  database system was shut down at 2026-11-12 05:23:44 UTC",
       "2026-11-12 05:23:44.860 UTC [1] LOG:  database system is ready to accept connections"
-     ]
+     ],
+     "cwd": "~",
+     "note": "Skipping initialization이 나오고 ready 줄은 한 번만 나와요. 데이터가 이미 있어서예요."
     }
    ]
   },
@@ -875,59 +1346,50 @@
      "cmd": "docker exec -it pg psql -U postgres -d shop",
      "out": [
       "psql (18.6 (Debian 18.6-1.pgdg13+2))",
-      "Type \"help\" for help.",
-      "",
-      "shop=# SELECT * FROM orders;",
+      "Type \"help\" for help."
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "SELECT * FROM orders;",
+     "out": [
       " id |   menu    | qty",
       "----+-----------+-----",
       "  1 | latte     |   2",
       "  2 | americano |   1",
-      "(2 rows)",
-      "",
-      "shop=# \\q"
-     ]
+      "(2 rows)"
+     ],
+     "ps": "shop=#",
+     "note": "지우기 전에 넣은 주문이 그대로 있어요."
+    },
+    {
+     "cmd": "\\q",
+     "out": [],
+     "ps": "shop=#"
     }
    ]
   },
   {
-   "id": "t-newpw-rm",
-   "page": 23,
-   "title": "-v pg-data:/var/lib/postgresql을 붙이면 지웠다 켜도 남아요",
+   "id": "c-up",
+   "page": 25,
+   "title": "docker compose up -d로 켜요",
    "part": "4. 볼륨과 compose",
    "steps": [
     {
-     "cmd": "docker stop pg",
+     "cmd": "",
      "out": [
-      "pg"
+      "# 앞의 pg는 지웠어요. 새 폴더 ~/cafe-pg에 compose.yaml을 저장한 다음이에요."
      ]
     },
     {
-     "cmd": "docker rm pg",
+     "cmd": "docker compose up -d",
      "out": [
-      "pg"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "t-newpw-logs",
-   "page": 23,
-   "title": "-v pg-data:/var/lib/postgresql을 붙이면 지웠다 켜도 남아요",
-   "part": "4. 볼륨과 compose",
-   "steps": [
-    {
-     "cmd": "docker logs pg",
-     "out": [
-      "",
-      "PostgreSQL Database directory appears to contain a database; Skipping initialization",
-      "",
-      "2026-11-12 05:23:48.497 UTC [1] LOG:  starting PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
-      "2026-11-12 05:23:48.497 UTC [1] LOG:  listening on IPv4 address \"0.0.0.0\", port 5432",
-      "2026-11-12 05:23:48.497 UTC [1] LOG:  could not create IPv6 socket for address \"::\": Address family not supported by protocol",
-      "2026-11-12 05:23:48.498 UTC [1] LOG:  listening on Unix socket \"/var/run/postgresql/.s.PGSQL.5432\"",
-      "2026-11-12 05:23:48.500 UTC [33] LOG:  database system was shut down at 2026-11-12 05:23:48 UTC",
-      "2026-11-12 05:23:48.503 UTC [1] LOG:  database system is ready to accept connections"
-     ]
+      "[+] up 3/3",
+      " ✔ Network cafe-pg_default Created                                          0.0s",
+      " ✔ Volume cafe-pg_pg-data  Created                                          0.0s",
+      " ✔ Container cafe-pg-pg-1  Started                                          0.2s"
+     ],
+     "cwd": "~/cafe-pg"
     }
    ]
   },
@@ -957,39 +1419,62 @@
      "cmd": "docker compose exec pg psql -U postgres -d cafe",
      "out": [
       "psql (18.6 (Debian 18.6-1.pgdg13+2))",
-      "Type \"help\" for help.",
-      "",
-      "cafe=# CREATE TABLE orders (id INT PRIMARY KEY, menu VARCHAR(20), qty INT);",
-      "CREATE TABLE",
-      "cafe=# INSERT INTO orders VALUES (1, 'latte', 2);",
-      "INSERT 0 1",
-      "cafe=# INSERT INTO orders VALUES (2, 'americano', 1);",
-      "INSERT 0 1",
-      "cafe=# SELECT * FROM orders;",
+      "Type \"help\" for help."
+     ],
+     "cwd": "~/cafe-pg"
+    },
+    {
+     "cmd": "CREATE TABLE orders (id INT PRIMARY KEY, menu VARCHAR(20), qty INT);",
+     "out": [
+      "CREATE TABLE"
+     ],
+     "ps": "cafe=#"
+    },
+    {
+     "cmd": "INSERT INTO orders VALUES (1, 'latte', 2);",
+     "out": [
+      "INSERT 0 1"
+     ],
+     "ps": "cafe=#"
+    },
+    {
+     "cmd": "INSERT INTO orders VALUES (2, 'americano', 1);",
+     "out": [
+      "INSERT 0 1"
+     ],
+     "ps": "cafe=#"
+    },
+    {
+     "cmd": "SELECT * FROM orders;",
+     "out": [
       " id |   menu    | qty",
       "----+-----------+-----",
       "  1 | latte     |   2",
       "  2 | americano |   1",
-      "(2 rows)",
-      "",
-      "cafe=# \\q"
+      "(2 rows)"
      ],
-     "cwd": "~/cafe-pg"
+     "ps": "cafe=#"
+    },
+    {
+     "cmd": "\\q",
+     "out": [],
+     "ps": "cafe=#"
     }
    ]
   },
   {
    "id": "ps",
-   "page": 26,
-   "title": "비밀번호 -e를 빠뜨리면 켜지자마자 꺼져요",
-   "part": "5. 자주 나는 오류",
+   "page": 6,
+   "title": "docker ps로 켜졌는지 봐요",
+   "part": "1. PostgreSQL 컨테이너 켜기",
    "steps": [
     {
      "cmd": "docker ps",
      "out": [
       "CONTAINER ID   IMAGE         COMMAND                  CREATED         STATUS         PORTS                    NAMES",
       "b0771208641d   postgres:18   \"docker-entrypoint.s…\"   3 seconds ago   Up 2 seconds   0.0.0.0:5432->5432/tcp   pg"
-     ]
+     ],
+     "cwd": "~"
     }
    ]
   },
@@ -1000,10 +1485,17 @@
    "part": "5. 자주 나는 오류",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# 앞에서 켠 컨테이너를 모두 지운 다음이에요. 이번에는 -e 없이 켜 봐요."
+     ]
+    },
+    {
      "cmd": "docker run -d --name pg postgres:18",
      "out": [
       "37d52c826c5d3e01027a298b22f37b1c2cb62a80a0b1a85220b607ba9b832c72"
-     ]
+     ],
+     "cwd": "~"
     }
    ]
   },
@@ -1018,7 +1510,8 @@
      "out": [
       "CONTAINER ID   IMAGE         COMMAND                  CREATED         STATUS                     PORTS     NAMES",
       "37d52c826c5d   postgres:18   \"docker-entrypoint.s…\"   3 seconds ago   Exited (1) 2 seconds ago             pg"
-     ]
+     ],
+     "cwd": "~"
     }
    ]
   },
@@ -1040,7 +1533,8 @@
       "",
       "       See PostgreSQL documentation about \"trust\":",
       "       https://www.postgresql.org/docs/current/auth-trust.html"
-     ]
+     ],
+     "cwd": "~"
     }
    ]
   },
@@ -1054,21 +1548,8 @@
      "cmd": "docker rm pg",
      "out": [
       "pg"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "g-rerun",
-   "page": 27,
-   "title": "켜자마자 들어가면 아직 준비 중이라 접속이 안 돼요",
-   "part": "5. 자주 나는 오류",
-   "steps": [
-    {
-     "cmd": "docker run -d --name pg -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 postgres:18",
-     "out": [
-      "02bc8151523b67571bc383c594550a4f340eb08b5f4ffcd0293f52212de58709"
-     ]
+     ],
+     "cwd": "~"
     }
    ]
   },
@@ -1079,13 +1560,20 @@
    "part": "5. 자주 나는 오류",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# pg는 5432번, 17쪽의 pg2는 5433번으로 켜져 있어요. pg3을 5432번으로 켜 봐요."
+     ]
+    },
+    {
      "cmd": "docker run -d --name pg3 -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 postgres:18",
      "out": [
       "e18a2c2ced7731646db874278923520cdfb34a5e34e2868cda1b6113228d859f",
       "docker: Error response from daemon: failed to set up container networking: driver failed programming external connectivity on endpoint pg3 (aefa57cd7ba24e64d17bfc3b31c0ae4eb0b7713a9145ae62afc4c453e74eeb37): Bind for 0.0.0.0:5432 failed: port is already allocated",
       "",
       "Run 'docker run --help' for more information"
-     ]
+     ],
+     "cwd": "~"
     },
     {
      "cmd": "docker ps -a",
@@ -1094,7 +1582,9 @@
       "e18a2c2ced77   postgres:18   \"docker-entrypoint.s…\"   Less than a second ago   Created                                  pg3",
       "4087ba29a61a   postgres:18   \"docker-entrypoint.s…\"   5 seconds ago            Up 4 seconds    0.0.0.0:5433->5432/tcp   pg2",
       "b0771208641d   postgres:18   \"docker-entrypoint.s…\"   44 seconds ago           Up 43 seconds   0.0.0.0:5432->5432/tcp   pg"
-     ]
+     ],
+     "cwd": "~",
+     "note": "pg3은 Created에서 멈췄어요. docker rm pg3으로 지워요."
     }
    ]
   },
@@ -1105,10 +1595,17 @@
    "part": "5. 자주 나는 오류",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# 앞의 pg는 지운 다음이에요. 17까지 쓰던 자리에 볼륨을 붙여 봐요."
+     ]
+    },
+    {
      "cmd": "docker run -d --name pg -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 -v old-data:/var/lib/postgresql/data postgres:18",
      "out": [
       "e9a6d4089ae5c9e6a1513c63d2a360c673c306297070d79d00306036116b3b7b"
-     ]
+     ],
+     "cwd": "~"
     }
    ]
   },
@@ -1123,7 +1620,8 @@
      "out": [
       "CONTAINER ID   IMAGE         COMMAND                  CREATED         STATUS                     PORTS     NAMES",
       "e9a6d4089ae5   postgres:18   \"docker-entrypoint.s…\"   4 seconds ago   Exited (1) 3 seconds ago             pg"
-     ]
+     ],
+     "cwd": "~"
     }
    ]
   },
@@ -1157,25 +1655,89 @@
       "",
       "       See https://github.com/docker-library/postgres/issues/37 for a (long)",
       "       discussion around this process, and suggestions for how to do so."
-     ]
+     ],
+     "cwd": "~"
     }
    ]
   },
   {
-   "id": "c-up",
-   "page": 32,
-   "title": "compose down 하고 다음 날 up 해도 어제 주문이 남아 있어요",
-   "part": "6. 실제 상황 예제",
+   "id": "t-newpw-rm",
+   "page": 31,
+   "title": "볼륨에 데이터가 있으면 바꾼 비밀번호는 무시돼요",
+   "part": "5. 자주 나는 오류",
    "steps": [
     {
-     "cmd": "docker compose up -d",
+     "cmd": "",
      "out": [
-      "[+] up 3/3",
-      " ✔ Network cafe-pg_default Created                                          0.0s",
-      " ✔ Volume cafe-pg_pg-data  Created                                          0.0s",
-      " ✔ Container cafe-pg-pg-1  Started                                          0.2s"
+      "# pg-data를 붙여 켠 pg예요. 비밀번호만 바꿔 다시 켜려고 지워요. 볼륨은 지우지 않아요."
+     ]
+    },
+    {
+     "cmd": "docker stop pg",
+     "out": [
+      "pg"
      ],
-     "cwd": "~/cafe-pg"
+     "cwd": "~"
+    },
+    {
+     "cmd": "docker rm pg",
+     "out": [
+      "pg"
+     ],
+     "cwd": "~"
+    }
+   ]
+  },
+  {
+   "id": "t-newpw-logs",
+   "page": 31,
+   "title": "볼륨에 데이터가 있으면 바꾼 비밀번호는 무시돼요",
+   "part": "5. 자주 나는 오류",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# -e POSTGRES_PASSWORD=new5678로 바꿔 켰어요. 볼륨은 pg-data 그대로예요."
+     ]
+    },
+    {
+     "cmd": "docker logs pg",
+     "out": [
+      "",
+      "PostgreSQL Database directory appears to contain a database; Skipping initialization",
+      "",
+      "2026-11-12 05:23:48.497 UTC [1] LOG:  starting PostgreSQL 18.6 (Debian 18.6-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+      "2026-11-12 05:23:48.497 UTC [1] LOG:  listening on IPv4 address \"0.0.0.0\", port 5432",
+      "2026-11-12 05:23:48.497 UTC [1] LOG:  could not create IPv6 socket for address \"::\": Address family not supported by protocol",
+      "2026-11-12 05:23:48.498 UTC [1] LOG:  listening on Unix socket \"/var/run/postgresql/.s.PGSQL.5432\"",
+      "2026-11-12 05:23:48.500 UTC [33] LOG:  database system was shut down at 2026-11-12 05:23:48 UTC",
+      "2026-11-12 05:23:48.503 UTC [1] LOG:  database system is ready to accept connections"
+     ],
+     "cwd": "~",
+     "note": "Skipping initialization이 보이면 새 비밀번호를 읽지 않은 거예요."
+    }
+   ]
+  },
+  {
+   "id": "t-newpw-in",
+   "page": 31,
+   "title": "볼륨에 데이터가 있으면 바꾼 비밀번호는 무시돼요",
+   "part": "5. 자주 나는 오류",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# 예전 볼륨을 붙인 채 -e POSTGRES_PASSWORD=new5678로 다시 켰어요. Password에 new5678을 쳤어요."
+     ]
+    },
+    {
+     "cmd": "docker run --rm -it --add-host host.docker.internal:host-gateway postgres:18 psql -h host.docker.internal -U postgres",
+     "out": [
+      "Password for user postgres:",
+      "psql: error: connection to server at \"host.docker.internal\" (172.17.0.1), port 5432 failed: FATAL:  password authentication failed for user \"postgres\""
+     ],
+     "cwd": "~",
+     "note": "볼륨에 데이터가 있어서 처음 정한 cafe1234를 그대로 써요."
     }
    ]
   },
@@ -1185,6 +1747,12 @@
    "title": "compose down 하고 다음 날 up 해도 어제 주문이 남아 있어요",
    "part": "6. 실제 상황 예제",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# 25쪽에서 켜고 주문 두 개를 넣은 ~/cafe-pg예요."
+     ]
+    },
     {
      "cmd": "docker compose down",
      "out": [
@@ -1203,11 +1771,19 @@
    "part": "6. 실제 상황 예제",
    "steps": [
     {
+     "cmd": "",
+     "out": [
+      "# docker compose down을 친 다음이에요. compose로 만들지 않은 볼륨은 미리 지워 뒀어요."
+     ]
+    },
+    {
      "cmd": "docker volume ls",
      "out": [
       "DRIVER    VOLUME NAME",
       "local     cafe-pg_pg-data"
-     ]
+     ],
+     "cwd": "~",
+     "note": "down은 볼륨을 남겨요."
     }
    ]
   },
@@ -1217,6 +1793,12 @@
    "title": "compose down 하고 다음 날 up 해도 어제 주문이 남아 있어요",
    "part": "6. 실제 상황 예제",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# 다음 날이에요. 볼륨은 이미 있어서 Created 줄에 안 나와요."
+     ]
+    },
     {
      "cmd": "docker compose up -d",
      "out": [
@@ -1238,19 +1820,56 @@
      "cmd": "docker compose exec pg psql -U postgres -d cafe",
      "out": [
       "psql (18.6 (Debian 18.6-1.pgdg13+2))",
-      "Type \"help\" for help.",
-      "",
-      "cafe=# INSERT INTO orders VALUES (3, 'cake', 1);",
-      "INSERT 0 1",
-      "cafe=# SELECT * FROM orders;",
+      "Type \"help\" for help."
+     ],
+     "cwd": "~/cafe-pg"
+    },
+    {
+     "cmd": "INSERT INTO orders VALUES (3, 'cake', 1);",
+     "out": [
+      "INSERT 0 1"
+     ],
+     "ps": "cafe=#"
+    },
+    {
+     "cmd": "SELECT * FROM orders;",
+     "out": [
       " id |   menu    | qty",
       "----+-----------+-----",
       "  1 | latte     |   2",
       "  2 | americano |   1",
       "  3 | cake      |   1",
-      "(3 rows)",
-      "",
-      "cafe=# \\q"
+      "(3 rows)"
+     ],
+     "ps": "cafe=#",
+     "note": "어제 넣은 1번, 2번도 그대로예요."
+    },
+    {
+     "cmd": "\\q",
+     "out": [],
+     "ps": "cafe=#"
+    }
+   ]
+  },
+  {
+   "id": "i-up",
+   "page": 33,
+   "title": "init 폴더를 붙여 처음 켜요",
+   "part": "6. 실제 상황 예제",
+   "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# init/menu.sql을 만들고 compose.yaml에 ./init 줄을 더했어요. 볼륨은 down -v로 비웠어요."
+     ]
+    },
+    {
+     "cmd": "docker compose up -d",
+     "out": [
+      "[+] up 3/3",
+      " ✔ Network cafe-pg_default Created                                          0.0s",
+      " ✔ Volume cafe-pg_pg-data  Created                                          0.0s",
+      " ✔ Container cafe-pg-pg-1  Started                                          0.2s"
      ],
      "cwd": "~/cafe-pg"
     }
@@ -1327,7 +1946,8 @@
       "pg-1  | 2026-11-12 05:24:16.034 UTC [77] LOG:  database system was shut down at 2026-11-12 05:24:15 UTC",
       "pg-1  | 2026-11-12 05:24:16.037 UTC [1] LOG:  database system is ready to accept connections"
      ],
-     "cwd": "~/cafe-pg"
+     "cwd": "~/cafe-pg",
+     "note": "중간에 running /docker-entrypoint-initdb.d/menu.sql 줄이 있어요."
     }
    ]
   },
@@ -1341,61 +1961,45 @@
      "cmd": "docker compose exec pg psql -U postgres -d cafe",
      "out": [
       "psql (18.6 (Debian 18.6-1.pgdg13+2))",
-      "Type \"help\" for help.",
-      "",
-      "cafe=# \\dt",
+      "Type \"help\" for help."
+     ],
+     "cwd": "~/cafe-pg"
+    },
+    {
+     "cmd": "\\dt",
+     "out": [
       "          List of tables",
       " Schema | Name | Type  |  Owner",
       "--------+------+-------+----------",
       " public | menu | table | postgres",
-      "(1 row)",
-      "",
-      "cafe=# SELECT * FROM menu;",
+      "(1 row)"
+     ],
+     "ps": "cafe=#"
+    },
+    {
+     "cmd": "SELECT * FROM menu;",
+     "out": [
       " id |   name    | price",
       "----+-----------+-------",
       "  1 | americano |  4000",
       "  2 | latte     |  4500",
       "  3 | cake      |  5000",
-      "(3 rows)",
-      "",
-      "cafe=# \\q"
+      "(3 rows)"
      ],
-     "cwd": "~/cafe-pg"
-    }
-   ]
-  },
-  {
-   "id": "g-make",
-   "page": 34,
-   "title": "5강 MySQL과 컨테이너 쪽에서 다른 점이에요",
-   "part": "정리",
-   "steps": [
+     "ps": "cafe=#"
+    },
     {
-     "cmd": "docker exec -it pg psql -U postgres",
-     "out": [
-      "psql (18.6 (Debian 18.6-1.pgdg13+2))",
-      "Type \"help\" for help.",
-      "",
-      "postgres=# CREATE DATABASE shop;",
-      "CREATE DATABASE",
-      "postgres=# \\c shop",
-      "You are now connected to database \"shop\" as user \"postgres\".",
-      "shop=# CREATE TABLE orders (id INT PRIMARY KEY, menu VARCHAR(20), qty INT);",
-      "CREATE TABLE",
-      "shop=# INSERT INTO orders VALUES (1, 'latte', 2);",
-      "INSERT 0 1",
-      "shop=# INSERT INTO orders VALUES (2, 'americano', 1);",
-      "INSERT 0 1",
-      "shop=# \\q"
-     ]
+     "cmd": "\\q",
+     "out": [],
+     "ps": "cafe=#"
     }
    ]
   },
   {
    "id": "e-down",
-   "page": 37,
-   "title": "한 장 요약",
-   "part": "정리",
+   "page": 32,
+   "title": "다 쓰면 down -v로 볼륨까지 지워요",
+   "part": "6. 실제 상황 예제",
    "steps": [
     {
      "cmd": "docker compose down -v",
@@ -1405,33 +2009,16 @@
       " ✔ Volume cafe-pg_pg-data  Removed                                          0.1s",
       " ✔ Network cafe-pg_default Removed                                          0.1s"
      ],
-     "cwd": "~/cafe-pg"
-    }
-   ]
-  },
-  {
-   "id": "i-up",
-   "page": 37,
-   "title": "한 장 요약",
-   "part": "정리",
-   "steps": [
-    {
-     "cmd": "docker compose up -d",
-     "out": [
-      "[+] up 3/3",
-      " ✔ Network cafe-pg_default Created                                          0.0s",
-      " ✔ Volume cafe-pg_pg-data  Created                                          0.0s",
-      " ✔ Container cafe-pg-pg-1  Started                                          0.2s"
-     ],
-     "cwd": "~/cafe-pg"
+     "cwd": "~/cafe-pg",
+     "note": "-v를 붙여서 볼륨도 지웠어요. 쌓인 주문도 같이 지워졌어요."
     }
    ]
   },
   {
    "id": "i-down",
-   "page": 37,
-   "title": "한 장 요약",
-   "part": "정리",
+   "page": 33,
+   "title": "down -v로 볼륨까지 지워야 init이 다시 돌아요",
+   "part": "6. 실제 상황 예제",
    "steps": [
     {
      "cmd": "docker compose down -v",

@@ -1,3 +1,6 @@
+import json
+import sys
+from pathlib import Path
 from typing import Literal
 
 import ollama
@@ -40,6 +43,7 @@ none_total = none_ok = 0
 has_total = cited_ok = 0
 grounded_total = grounded_ok = 0
 flagged = 0
+records = []
 
 with psycopg.connect(DSN) as conn:
     register_vector(conn)
@@ -70,9 +74,13 @@ with psycopg.connect(DSN) as conn:
             flagged += 1
             marks.append(f"확인 필요 {len(problems)}")
         print(f"{question} | {result.answer} | {' · '.join(marks)}")
+        records.append({"question": question, "answer": result.answer, "marks": marks})
 
 print()
 print(f"정답 조각을 출처로 단 답: {cited_ok}/{has_total}")
 print(f"매뉴얼에 없는 질문에 '없음'으로 답함: {none_ok}/{none_total}")
 print(f"심판이 근거 있다고 본 답: {grounded_ok}/{grounded_total}")
 print(f"check()가 확인 필요로 잡은 답: {flagged}/{len(EVAL_SET)}")
+
+if len(sys.argv) > 1:
+    Path(sys.argv[1]).write_text(json.dumps(records, ensure_ascii=False, indent=1), encoding="utf-8")

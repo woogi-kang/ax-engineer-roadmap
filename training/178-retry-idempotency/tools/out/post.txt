@@ -1,0 +1,4 @@
+$ uv run send_order.py
+키: db5ec527-7bda-4212-b2dc-cb83e1c80b92
+(201, '{"id": 1, "menuId": 1, "qty": 2}')
+(400, '{"error": "9번 메뉴는 없어요"}')

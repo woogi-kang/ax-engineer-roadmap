@@ -3,7 +3,7 @@ import ChoiceDemo, { type ChoiceItem } from "./ChoiceDemo";
 // 판정은 roadmap/README.md의 일곱 축, proficiency-levels.md, projects/README.md 기준이에요.
 const items: ChoiceItem[] = [
   {
-    label: "코드 랩 105개 테스트를 모두 통과했어요",
+    label: "코드 랩 114개 테스트를 모두 통과했어요",
     verdict: "기술 연습 기록 · 통과 근거 아님",
     ok: false,
     note: "레퍼런스 테스트 통과는 기술 메커니즘 연습이에요. 개발에 쓰지 않은 입력의 독립 검수와 환경별 승인을 대신하지 않아요.",

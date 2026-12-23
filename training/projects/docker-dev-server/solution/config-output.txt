@@ -44,6 +44,7 @@ services:
         published: "80"
         protocol: tcp
       - mode: ingress
+        host_ip: 127.0.0.1
         target: 8081
         published: "8081"
         protocol: tcp

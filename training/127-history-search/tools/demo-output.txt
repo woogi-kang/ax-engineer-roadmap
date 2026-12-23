@@ -1,4 +1,4 @@
-# git 2.43.0, made by tools/demo.sh in a temporary folder (prompt ~/practice/cafe-app)
+# git 2.54.0, made by tools/demo.sh in a temporary folder (prompt ~/practice/cafe-app)
 == why
 
 $ cat menu.json
@@ -180,6 +180,16 @@ dbe17f0 feat: 겨울 할인 아메리카노 4300원
 79e8147 style: menu.json 들여쓰기 4칸으로
 d2379c9 docs: README에 영업시간 추가
 0269725 Merge pull request #12 from kim/feature/lee-price
+
+$ git log --oneline 8fbc9d7^1..8fbc9d7
+8fbc9d7 Merge pull request #15 from kim/feature/park-sale
+dbe17f0 feat: 겨울 할인 아메리카노 4300원
+== squash
+
+$ git log --oneline -3
+7e961b1 feat: 겨울 할인 아메리카노 4300원 (#15)
+79e8147 style: menu.json 들여쓰기 4칸으로
+d2379c9 docs: README에 영업시간 추가
 == errors
 
 $ git log --oneline menu.jsn

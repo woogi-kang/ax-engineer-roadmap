@@ -630,27 +630,29 @@ o.append(browser(1040, 380, 784, 460, "localhost:8080", page_menu(True, 3, 1.15)
 o.append(cursor(3, 1200, 410))
 o.append(cursor_off(4))
 o.append(caption("VS Code에서 저장하고 새로 고치기만 하면 돼요.", 870, 3, left=1040, width=784, size=30, color=GR))
-o.append(p(f"position:absolute;left:96px;top:{g['top'] + g['h'] + 40:.0f}px;width:900px;font-size:30px;line-height:1.5;color:{SUB}", "<b style=\"color:" + INK + "\">./</b>로 시작하면 내 폴더, 아니면 볼륨 이름이에요.", bi("fade", 4)))
-W("v-bind", o, "볼륨 이름 대신 ./site처럼 내 폴더를 적으면 그 폴더가 컨테이너 안 경로에 그대로 연결돼요. 앞의 ./는 터미널과 Git 1강에서 배운 지금 폴더라는 뜻이에요. 그래서 ~/cafe 폴더에서 쳐야 해요. VS Code로 site/index.html에 카페라테 한 줄을 더하고 저장해요. 브라우저를 새로 고치면 바로 보여요. 컨테이너 안에 들어가지 않고 내 편집기로 고치는 거예요. ./를 빼고 site만 적으면 site라는 이름의 볼륨이 새로 생겨요. 4파트에서 그 장면을 봐요." + REAL)
+o.append(p(f"position:absolute;left:96px;top:{g['top'] + g['h'] + 40:.0f}px;width:900px;font-size:30px;font-weight:700;line-height:1.5;color:{INK}", "먼저 VS Code로 site/index.html을 만들고 켜요."))
+o.append(p(f"position:absolute;left:96px;top:{g['top'] + g['h'] + 100:.0f}px;width:900px;font-size:30px;line-height:1.5;color:{SUB}", "<b style=\"color:" + INK + "\">./</b>로 시작하면 내 폴더, 아니면 볼륨 이름이에요.", bi("fade", 4)))
+W("v-bind", o, "볼륨 이름 대신 ./site처럼 내 폴더를 적으면 그 폴더가 컨테이너 안 경로에 그대로 연결돼요. 앞의 ./는 터미널과 Git 1강에서 배운 지금 폴더라는 뜻이에요. 그래서 ~/cafe 폴더에서 쳐야 해요. 켜기 전에 VS Code로 site/index.html을 만들어 둬요. 빈 폴더를 연결하면 컨테이너에서도 빈 폴더로 보여서 페이지가 안 나와요. 켠 다음에는 카페라테 한 줄을 더하고 저장해요. 브라우저를 새로 고치면 바로 보여요. 컨테이너 안에 들어가지 않고 내 편집기로 고치는 거예요. ./를 빼고 site만 적으면 site라는 이름의 볼륨이 새로 생겨요. 4파트에서 그 장면을 봐요." + REAL)
 
 o = frame("v-cmp", EB2, "남길 때는 볼륨, 고치면서 볼 때는 폴더 연결을 써요", GR)
 hd = ["", "볼륨 이름", "내 폴더 연결"]
 rows = [("쓰는 모양", "-v cafe-html:경로", "-v ./site:경로"), ("파일이 있는 곳", "Docker가 관리하는 곳", "내 폴더 (VS Code로 열려요)"),
-        ("목록 보기", "docker volume ls", "ls site"), ("고르는 때", "컨테이너가 만든 데이터를 남길 때", "내가 고친 파일을 바로 보고 싶을 때")]
+        ("목록 보기", "docker volume ls", "ls site"), ("비어 있을 때", "이미지의 기본 파일이 복사돼요", "빈 채로 보여요. 기본 파일은 가려져요"),
+        ("고르는 때", "컨테이너가 만든 데이터를 남길 때", "내가 고친 파일을 바로 보고 싶을 때")]
 xs, wd = [96, 480, 1160], [380, 660, 664]
 o.append(p(f"position:absolute;left:{xs[1]}px;top:222px;font-size:30px;font-weight:700;color:{GR}", hd[1]))
 o.append(p(f"position:absolute;left:{xs[2]}px;top:222px;font-size:30px;font-weight:700;color:{BL}", hd[2]))
 for i, r in enumerate(rows):
-    y = 290 + i * 140
+    y = 290 + i * 114
     o.append(f'<div style="position:absolute;left:96px;top:{y}px;width:1728px;height:2px;background:{LINE}"></div>')
     for k, c_ in enumerate(r):
         mono = c_.startswith("-v") or c_.startswith("docker") or c_.startswith("ls")
-        o.append(p(f"position:absolute;left:{xs[k]}px;top:{y + 46}px;width:{wd[k]}px;{'font-family:' + MONO + ';' if mono else ''}font-size:30px;font-weight:{700 if k == 0 or mono else 500};color:{INK if k else SUB};white-space:nowrap",
+        o.append(p(f"position:absolute;left:{xs[k]}px;top:{y + 34}px;width:{wd[k]}px;{'font-family:' + MONO + ';' if mono else ''}font-size:30px;font-weight:{700 if k == 0 or mono else 500};color:{INK if k else SUB};white-space:nowrap",
                    e(c_), bi("rise", 1) + DELAY(i * 90) if k else ""))
-o.append(f'<div style="position:absolute;left:96px;top:{290 + 4 * 140}px;width:1728px;height:2px;background:{LINE}"></div>')
-o.append(pen_box(2, xs[2] + round(tw("-v ", 30)) - 7, 290 + 38, round(tw("./", 30)) + 6, 58, BL))
+o.append(f'<div style="position:absolute;left:96px;top:{290 + 5 * 114}px;width:1728px;height:2px;background:{LINE}"></div>')
+o.append(pen_box(2, xs[2] + round(tw("-v ", 30)) - 7, 290 + 26, round(tw("./", 30)) + 6, 58, BL))
 o.append(caption("3파트 compose와 5파트 예제에서는 폴더 연결을 써요.", 900, 2, size=30, color=SUB))
-W("v-cmp", o, "두 가지 -v를 나란히 놓았어요. 볼륨 이름을 적으면 Docker가 알아서 정한 곳에 저장해요. 지워지면 안 되는 데이터를 남길 때 써요. 데이터베이스처럼 컨테이너가 계속 쓰는 파일이 그런 예예요. 폴더 연결은 내 컴퓨터의 폴더를 그대로 보여 줘서 VS Code로 고치고 바로 확인할 때 좋아요. 둘을 가르는 건 이름 앞의 ./ 하나예요. 이후 compose와 실습 예제에서는 폴더 연결을 써요.")
+W("v-cmp", o, "두 가지 -v를 나란히 놓았어요. 볼륨 이름을 적으면 Docker가 알아서 정한 곳에 저장해요. 지워지면 안 되는 데이터를 남길 때 써요. 데이터베이스처럼 컨테이너가 계속 쓰는 파일이 그런 예예요. 폴더 연결은 내 컴퓨터의 폴더를 그대로 보여 줘서 VS Code로 고치고 바로 확인할 때 좋아요. 비어 있을 때도 달라요. 빈 볼륨을 붙이면 Docker가 이미지에 있던 기본 파일을 볼륨에 복사해 줘요. 빈 폴더를 연결하면 복사하지 않고, 이미지의 기본 파일이 가려져요. 둘을 가르는 건 이름 앞의 ./ 하나예요. 이후 compose와 실습 예제에서는 폴더 연결을 써요.")
 
 # =====================================================================
 # part 3: compose
@@ -754,7 +756,7 @@ W("r-menu", o, "2파트와 3파트를 합친 예제예요. 카페 메뉴판 페�
 
 o = frame("r-friend", EB6, "예제 2 · 친구는 clone하고 compose up 한 줄이면 돼요", OR)
 o.append(p(f"position:absolute;left:96px;top:222px;font-size:26px;font-weight:700;color:{GRAY}", "내가 할 일"))
-mine = [("compose.yaml, site 폴더 커밋", "git add 파일 뒤 git commit -m"), ("git push origin main", "터미널과 Git 2강에서 배운 그대로")]
+mine = [("cafe 폴더를 저장소로 만들고 커밋", "git init 뒤 git add compose.yaml site, git commit -m"), ("GitHub의 빈 저장소 cafe에 올리기", "git remote add origin 주소 뒤 git push origin main (터미널과 Git 2강)")]
 o.append(f'<div{STAGGER(1, 100)} style="position:absolute;left:96px;top:270px;width:1100px;display:flex;flex-direction:column;gap:14px">'
          + "".join(f'<div style="display:flex;flex-direction:column;gap:6px;background:{CARD};border:2px solid {LINE};border-left:8px solid {BL};border-radius:16px;padding:20px 28px">'
                    + p(f"{'font-family:' + MONO + ';' if a_.isascii() else ''}font-size:28px;font-weight:700;color:{INK};white-space:nowrap", e(a_)) + p(f"font-size:22px;color:{SUB}", e(b_)) + '</div>' for a_, b_ in mine) + '</div>')
@@ -773,7 +775,7 @@ o.append(p(f"position:absolute;left:1260px;top:630px;width:564px;font-size:28px;
 o.append(f'<div{STAGGER(5, 100)} style="position:absolute;left:1260px;top:700px;width:564px;display:flex;flex-direction:column;gap:18px">'
          + "".join(f'<div style="display:flex;flex-direction:row;align-items:center;gap:18px">{file_chip(n, c_, bg_, size=26)}' + p(f"font-size:26px;color:{SUB};white-space:nowrap", e(d_)) + '</div>'
                    for n, c_, bg_, d_ in [("Docker Desktop", GR, "#E4F3EA", "이것만 설치해요"), ("nginx", GRAY, "#F0EFEA", "Hub에서 받아 와요"), ("docker run 옵션", GRAY, "#F0EFEA", "yaml에 적혀 있어요")]) + '</div>')
-W("r-friend", o, "compose.yaml과 site 폴더를 코드처럼 커밋해서 GitHub에 올려요. 터미널과 Git 2강에서 배운 대로 git add 파일, git commit -m, git push origin main 순서예요. 친구는 clone하고 폴더에 들어가 docker compose up -d 한 줄만 치면 같은 메뉴판을 봐요. 친구 컴퓨터에 nginx 이미지가 없으면 Image nginx Pulled 줄처럼 Docker Hub에서 먼저 받아요. 친구는 docker run 옵션을 몰라도 돼요. compose.yaml에 다 적혀 있어요. 레포 주소는 예시라 kim 자리에 내 아이디를 적어요. clone 출력은 터미널과 Git 2강과 같아서 뺐어요." + REAL)
+W("r-friend", o, "compose.yaml과 site 폴더를 코드처럼 커밋해서 GitHub에 올려요. cafe는 아직 보통 폴더라서 git init부터 하고, git add와 git commit -m으로 커밋해요. 그다음 GitHub에 cafe라는 빈 저장소를 만들고, git remote add origin 뒤에 그 주소를 적어 이은 뒤 git push origin main으로 올려요. 모두 터미널과 Git 2강에서 배운 순서예요. 친구는 clone하고 폴더에 들어가 docker compose up -d 한 줄만 치면 같은 메뉴판을 봐요. 친구 컴퓨터에 nginx 이미지가 없으면 Image nginx Pulled 줄처럼 Docker Hub에서 먼저 받아요. 친구는 docker run 옵션을 몰라도 돼요. compose.yaml에 다 적혀 있어요. 레포 주소는 예시라 kim 자리에 내 아이디를 적어요. clone 출력은 터미널과 Git 2강과 같아서 뺐어요." + REAL)
 
 o = frame("r-clean", EB6, "예제 3 · 다 쓴 컨테이너와 볼륨을 정리해요", OR)
 cl_ = D["clean"]

@@ -50,7 +50,7 @@ cov = [f'<section id="cover" data-transition="fade" style="background:{INK};colo
 CX = 1240
 for k, (t, c, sub) in enumerate([("next/image", "#5BC4CC", "2.0MB 사진 → 6KB"), ("next/font", "#B9A6F2", "구글에 묻지 않는 글꼴"), (".env.local", "#E9B04A", "MENU_API_URL=…")]):
     cov.append(nbox(CX, 200 + k * 230, 520, 150, t, c, sub, 2 + k, fs=38, fill="#252C3A", subc="#C9D2E3"))
-W("cover", cov, "오늘은 Next.js가 사진, 글꼴, 설정 값을 다루는 방법을 배워요. 7강까지 만든 next-cafe에 메뉴 사진을 넣고, 제목에 손글씨 느낌 글꼴을 입히고, 코드에 박혀 있던 파이썬 서버 주소를 코드 밖으로 빼요. 셋 다 10강에서 배포하기 전에 정리해 둘 일이에요. 이 덱은 수업 내용을 복습하도록 정리했어요. 기준은 Next.js 16.5.1과 공식 문서예요.")
+W("cover", cov, "오늘은 Next.js가 사진, 글꼴, 설정 값을 다루는 방법을 배워요. 8강까지 만든 next-cafe에 메뉴 사진을 넣고, 제목에 손글씨 느낌 글꼴을 입히고, 코드에 박혀 있던 파이썬 서버 주소를 코드 밖으로 빼요. 셋 다 10강에서 배포하기 전에 정리해 둘 일이에요. 이 덱은 수업 내용을 복습하도록 정리했어요. 기준은 Next.js 16.5.1과 공식 문서예요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
@@ -114,7 +114,7 @@ CY_ = [("친구 컴퓨터는 8001번이에요", "두 파일을 고쳐야 하고,
        ("비밀 키였다면", "코드에 적은 값은 git push와 함께 GitHub에 올라가요")]
 for k, (a_, b_) in enumerate(CY_):
     o.append(card(1160, 196 + k * 250, 664, 220, p(f"font-size:30px;font-weight:900;line-height:1.35;color:{ENVC}", e(a_)) + p(f"margin-top:12px;font-size:25px;line-height:1.5;color:{SUB}", e(b_)), 3 + k, ENVC if k < 2 else ERRC))
-W("why3", o, "7강까지 만든 next-cafe는 메뉴와 공지를 파이썬 서버에서 받아요. 그런데 주소 http://localhost:8000이 data/menus.ts와 components/Notice.tsx 두 곳에 그대로 적혀 있어요. 같이 작업하는 친구 컴퓨터에서는 파이썬 서버가 8001번에서 돈다면 두 파일을 고쳐야 하고, 고친 채로 올리면 이번엔 내 컴퓨터에서 안 돼요. 10강에서 배포하면 서버 컴퓨터에는 localhost:8000이 없어서 주소가 또 달라져요. 이 값이 비밀번호나 API 키였다면 git push 한 번에 GitHub에 그대로 올라가요. 주소처럼 컴퓨터마다 달라지는 값은 코드 밖에 두는 게 좋아요." + PRET)
+W("why3", o, "8강까지 만든 next-cafe는 메뉴와 공지를 파이썬 서버에서 받아요. 그런데 주소 http://localhost:8000이 data/menus.ts와 components/Notice.tsx 두 곳에 그대로 적혀 있어요. 같이 작업하는 친구 컴퓨터에서는 파이썬 서버가 8001번에서 돈다면 두 파일을 고쳐야 하고, 고친 채로 올리면 이번엔 내 컴퓨터에서 안 돼요. 10강에서 배포하면 서버 컴퓨터에는 localhost:8000이 없어서 주소가 또 달라져요. 이 값이 비밀번호나 API 키였다면 git push 한 번에 GitHub에 그대로 올라가요. 주소처럼 컴퓨터마다 달라지는 값은 코드 밖에 두는 게 좋아요." + PRET)
 
 # big picture
 o = [sec("big")] + head(P1, "사진과 글꼴은 Next 서버가 준비하고, 주소는 코드 밖에서 읽어요")

@@ -1,0 +1,92 @@
+{
+ "v": 1,
+ "kind": "python",
+ "source": "tools/gen_practice.py",
+ "cells": [
+  {
+   "id": "tokens",
+   "chain": "tokens",
+   "page": 9,
+   "title": "나무 안쪽 토큰까지 더하기",
+   "part": "2 · 실행 기록",
+   "code": "# 할 일: total_tokens가 안쪽 실행의 토큰까지 모두 더하게 고쳐요.\ndef run(name: str, tokens: int = 0, children: list | None = None) -> dict:\n    return {\"name\": name, \"tokens\": tokens, \"children\": children or []}\n\n\n# 수업에서 받은 실행 기록 두 개예요. 토큰은 입력과 출력을 더한 수예요.\ngood = run(\"LangGraph\", children=[\n    run(\"classify\", children=[run(\"RunnableSequence\", children=[run(\"ChatOllama\", 77), run(\"PydanticOutputParser\")])]),\n    run(\"thank\"),\n])\nbad = run(\"LangGraph\", children=[\n    run(\"classify\", children=[run(\"RunnableSequence\", children=[run(\"ChatOllama\", 80), run(\"PydanticOutputParser\")])]),\n    run(\"apologize\", children=[run(\"ChatOllama\", 161)]),\n])\n\n\ndef total_tokens(run: dict) -> int:\n    return run[\"tokens\"]\n\n\nprint(\"좋은 리뷰:\", total_tokens(good))\nprint(\"나쁜 리뷰:\", total_tokens(bad))",
+   "expect": [
+    "좋은 리뷰: 77",
+    "나쁜 리뷰: 241"
+   ],
+   "diff": "맨 위 실행의 토큰만 읽어서 0이 나와요. children 안의 실행도 같은 함수로 더해서 좋은 리뷰는 77, 나쁜 리뷰는 241이 나오게 고쳐요."
+  },
+  {
+   "id": "env",
+   "chain": "env",
+   "page": 11,
+   "title": "기록이 어디로도 안 가는 설정 찾기",
+   "part": "3 · LangSmith로 보내기",
+   "code": "# 할 일: 보낼 곳이 둘 다 적힌 설정을 where_to가 알려 주게 고쳐요.\ndef read_env(text: str) -> dict:\n    return dict(line.split(\"=\", 1) for line in text.strip().splitlines())\n\n\ndef where_to(env: dict) -> str:\n    if env.get(\"LANGSMITH_TRACING\") != \"true\":\n        return \"안 보내요\"\n    if \"LANGSMITH_API_KEY\" not in env:\n        return \"키가 없어서 거절돼요\"\n    # 여기에 검사를 더해요.\n    if \"LANGSMITH_AGENT_ID\" in env:\n        return f\"{env['LANGSMITH_AGENT_ID']} 에이전트로 가요\"\n    return f\"{env.get('LANGSMITH_PROJECT', 'default')} 프로젝트로 가요\"\n\n\nENVS = {\n    \"수업 설정\": \"\"\"LANGSMITH_TRACING=true\nLANGSMITH_API_KEY=practice\nLANGSMITH_PROJECT=cafe-review\"\"\",\n    \"에이전트만\": \"\"\"LANGSMITH_TRACING=true\nLANGSMITH_API_KEY=practice\nLANGSMITH_AGENT_ID=cafe-agent\nLANGSMITH_AGENT_ENVIRONMENT=local\"\"\",\n    \"수업 설정에 에이전트를 더함\": \"\"\"LANGSMITH_TRACING=true\nLANGSMITH_API_KEY=practice\nLANGSMITH_PROJECT=cafe-review\nLANGSMITH_AGENT_ID=cafe-agent\nLANGSMITH_AGENT_ENVIRONMENT=local\"\"\",\n}\nfor name, text in ENVS.items():\n    print(f\"{name}: {where_to(read_env(text))}\")",
+   "expect": [
+    "수업 설정: cafe-review 프로젝트로 가요",
+    "에이전트만: cafe-agent 에이전트로 가요",
+    "수업 설정에 에이전트를 더함: 보낼 곳이 둘이라 아무 데도 안 가요"
+   ],
+   "diff": "LANGSMITH_AGENT_ID와 LANGSMITH_PROJECT가 둘 다 있으면 ‘보낼 곳이 둘이라 아무 데도 안 가요’를 돌려주게 고쳐요. 에이전트만 있는 설정은 그대로 가야 해요."
+  },
+  {
+   "id": "two",
+   "chain": "two",
+   "page": 13,
+   "title": "두 문장인지 보는 평가 함수 쓰기",
+   "part": "4 · 평가",
+   "code": "# 할 일: 답글이 두 문장이면 True, 아니면 False를 돌려주게 two_sentences를 채워요.\ndef two_sentences(outputs: dict) -> bool:\n    \"\"\"답글 프롬프트에 '두 문장만 써요'라고 적었어요. 지켰는지 봐요.\"\"\"\n    return True\n\n\n# 오른쪽은 사람이 먼저 매긴 답이에요.\nCASES = [\n    (\"오래 기다리게 해서 죄송해요. 다음에는 진동벨로 알려 드릴게요.\", True),\n    (\"죄송해요! 자리를 넓혀 볼게요!\", True),\n    (\"불편을 드려 죄송해요.\", False),\n    (\"죄송해요. 음악을 줄일게요. 또 오세요.\", False),\n]\nsame = 0\nfor reply, want in CASES:\n    got = two_sentences({\"reply\": reply})\n    same += got == want\n    print(\"O\" if got else \"X\", reply)\nprint(f\"사람과 같은 답: {same}/{len(CASES)}\")",
+   "expect": [
+    "O 오래 기다리게 해서 죄송해요. 다음에는 진동벨로 알려 드릴게요.",
+    "O 죄송해요! 자리를 넓혀 볼게요!",
+    "X 불편을 드려 죄송해요.",
+    "X 죄송해요. 음악을 줄일게요. 또 오세요.",
+    "사람과 같은 답: 4/4"
+   ],
+   "diff": "지금은 무엇을 넣어도 True예요. 답글을 문장으로 나눠 세어서 사람이 매긴 답과 네 개 모두 같아지게 채워요. 문장은 마침표나 느낌표로 끝나요."
+  },
+  {
+   "id": "worse",
+   "chain": "worse",
+   "page": 17,
+   "title": "점수가 같은 두 실험에서 나빠진 예 찾기",
+   "part": "5 · LangSmith로 평가",
+   "code": "# 할 일: 고친 뒤에 새로 틀린 예를 worse에 모아요.\n# 실험 두 개의 label_match예요. 연습하려고 지은 점수예요.\nbefore = {\"친절해요\": True, \"20분 기다렸어요\": True, \"뷰는 예쁜데 커피가 써요\": False, \"가격이 비싸네요\": True}\nafter = {\"친절해요\": True, \"20분 기다렸어요\": True, \"뷰는 예쁜데 커피가 써요\": True, \"가격이 비싸네요\": False}\n\nprint(f\"점수: {sum(before.values())}/{len(before)} → {sum(after.values())}/{len(after)}\")\n\nbetter = [review for review in before if not before[review] and after[review]]\nworse = []\n\nprint(\"좋아진 예:\", better)\nprint(\"나빠진 예:\", worse)",
+   "expect": [
+    "점수: 3/4 → 3/4",
+    "좋아진 예: ['뷰는 예쁜데 커피가 써요']",
+    "나빠진 예: ['가격이 비싸네요']"
+   ],
+   "diff": "점수는 둘 다 3/4이라 달라진 게 없어 보여요. 앞에서는 맞고 뒤에서는 틀린 예를 worse에 모아요."
+  },
+  {
+   "id": "phone",
+   "chain": "phone",
+   "page": 20,
+   "title": "띄어 쓰거나 붙여 쓴 번호도 가리기",
+   "part": "6 · 개인정보 가리기",
+   "code": "# 할 일: 세 가지로 쓴 전화번호는 모두 가리고, 주문 번호는 그대로 두게 PHONE을 고쳐요.\nimport re\n\nPHONE = r\"010-\\d{4}-\\d{4}\"\n\nLINES = [\n    \"010-1234-5678로 연락 주세요.\",\n    \"010 1234 5678로 연락 주세요.\",\n    \"01012345678로 연락 주세요.\",\n    \"주문 번호는 2026-1223-0007이에요.\",\n]\nfor line in LINES:\n    print(re.sub(PHONE, \"<전화번호>\", line))",
+   "expect": [
+    "<전화번호>로 연락 주세요.",
+    "<전화번호>로 연락 주세요.",
+    "<전화번호>로 연락 주세요.",
+    "주문 번호는 2026-1223-0007이에요."
+   ],
+   "diff": "첫 줄만 가려졌어요. 숫자 사이에 하이픈이 있어도, 빈칸이 있어도, 아무것도 없어도 찾게 PHONE을 고쳐요. 주문 번호까지 가리면 안 돼요."
+  },
+  {
+   "id": "slim",
+   "chain": "slim",
+   "page": 22,
+   "title": "안쪽 실행에 남은 번호까지 빼기",
+   "part": "7 · 실제 상황",
+   "code": "# 할 일: 맨 위뿐 아니라 안쪽 실행에서도 inputs와 outputs를 빼게 slim을 고쳐요.\nimport json\n\ntrace = {\n    \"name\": \"LangGraph\", \"ms\": 1607, \"inputs\": {\"question\": \"010-1234-5678로 연락 주세요.\"}, \"outputs\": {},\n    \"children\": [\n        {\"name\": \"ChatOllama\", \"ms\": 1602, \"inputs\": {\"prompts\": [\"Human: 010-1234-5678로 연락 주세요.\"]},\n         \"outputs\": {\"text\": \"010-1234-5678로 연락드릴게요.\"}, \"children\": []},\n    ],\n}\n\n\ndef slim(run: dict) -> dict:\n    \"\"\"회사 밖으로는 이름과 시간만 보내기로 했어요.\"\"\"\n    small = {key: value for key, value in run.items() if key not in (\"inputs\", \"outputs\")}\n    return small\n\n\nsent = slim(trace)\nprint(\"보내는 실행:\", sent[\"name\"], [child[\"name\"] for child in sent.get(\"children\", [])])\nprint(\"남은 전화번호:\", json.dumps(sent, ensure_ascii=False).count(\"010-1234-5678\"))",
+   "expect": [
+    "보내는 실행: LangGraph ['ChatOllama']",
+    "남은 전화번호: 0"
+   ],
+   "diff": "맨 위 실행에서는 글자를 뺐는데 번호가 두 번 남아 있어요. children 안의 실행도 같은 함수를 거치게 고쳐요. ChatOllama 실행 자체는 남아 있어야 해요."
+  }
+ ]
+}

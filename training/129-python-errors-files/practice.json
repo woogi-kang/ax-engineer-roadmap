@@ -1,0 +1,130 @@
+{
+ "v": 1,
+ "kind": "python",
+ "source": "129-python-errors-files/tools/practice.py의 맞는 답을 실제 파이썬(CPython 3.14)으로 실행한 출력이에요.",
+ "cells": [
+  {
+   "id": "t1",
+   "chain": "t1",
+   "page": 8,
+   "title": "틀린 주문만 안내하고 끝까지 받기",
+   "part": "2 · try와 except",
+   "code": "qtys = [\"2\", \"두 잔\", \"1\"]\nfor q in qtys:\n    print(int(q), \"잔 접수\")\nprint(\"오늘 주문 끝\")",
+   "expect": [
+    "2 잔 접수",
+    "숫자가 아니에요: 두 잔",
+    "1 잔 접수",
+    "오늘 주문 끝"
+   ],
+   "diff": "고쳐 보는 칸이에요. 두 잔에서 멈추지 않고 \"숫자가 아니에요: 두 잔\"을 찍은 뒤 1 잔 접수와 오늘 주문 끝까지 나오면 돼요."
+  },
+  {
+   "id": "t2",
+   "chain": "t2",
+   "page": 11,
+   "title": "없는 메뉴도 받기",
+   "part": "2 · try와 except",
+   "code": "menu = {\"아메리카노\": 4500, \"라떼\": 5000}\norders = [(\"라떼\", \"2\"), (\"모카\", \"1\"), (\"라떼\", \"두 잔\")]\nfor name, q in orders:\n    try:\n        print(name, menu[name] * int(q), \"원\")\n    except ValueError as e:\n        print(\"수량 오류:\", e)",
+   "expect": [
+    "라떼 10000 원",
+    "없는 메뉴: '모카'",
+    "수량 오류: invalid literal for int() with base 10: '두 잔'"
+   ],
+   "diff": "고쳐 보는 칸이에요. 모카에서 멈추지 않고 \"없는 메뉴: '모카'\"를 찍은 뒤 수량 오류까지 나오면 돼요."
+  },
+  {
+   "id": "t3",
+   "chain": "t3",
+   "page": 13,
+   "title": "100잔이 넘는 주문도 막기",
+   "part": "2 · try와 except",
+   "code": "def check_qty(qty):\n    if qty < 1:\n        raise ValueError(\"수량은 1잔 이상이에요\")\n    return qty\n\n\nfor qty in [2, 0, 101]:\n    try:\n        print(check_qty(qty), \"잔 접수\")\n    except ValueError as e:\n        print(\"접수 안 함:\", e)",
+   "expect": [
+    "2 잔 접수",
+    "접수 안 함: 수량은 1잔 이상이에요",
+    "접수 안 함: 한 번에 100잔까지예요"
+   ],
+   "diff": "고쳐 보는 칸이에요. 101잔이 오면 \"접수 안 함: 한 번에 100잔까지예요\"가 나오게 check_qty에 조건을 하나 더해요."
+  },
+  {
+   "id": "f0",
+   "chain": "f",
+   "page": 18,
+   "title": "준비",
+   "part": "3 · 파일 읽고 쓰기",
+   "code": "with open(\"orders.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"아메리카노 2\\n\")\n    f.write(\"라떼 1\\n\")",
+   "hidden": true
+  },
+  {
+   "id": "f1",
+   "chain": "f",
+   "page": 18,
+   "title": "있던 두 줄 뒤에 모카 더하기",
+   "part": "3 · 파일 읽고 쓰기",
+   "code": "with open(\"orders.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"모카 1\\n\")\n\nwith open(\"orders.txt\", encoding=\"utf-8\") as f:\n    print(f.read())",
+   "expect": [
+    "아메리카노 2",
+    "라떼 1",
+    "모카 1"
+   ],
+   "diff": "고쳐 보는 칸이에요. orders.txt에는 아메리카노 2와 라떼 1이 이미 있어요. 세 줄이 모두 나오면 돼요."
+  },
+  {
+   "id": "g0",
+   "chain": "g",
+   "page": 19,
+   "title": "준비",
+   "part": "3 · 파일 읽고 쓰기",
+   "code": "with open(\"orders.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"아메리카노 2\\n라떼 1\\n모카 3\\n\")",
+   "hidden": true
+  },
+  {
+   "id": "g1",
+   "chain": "g",
+   "page": 19,
+   "title": "파일에서 읽은 수량 더하기",
+   "part": "3 · 파일 읽고 쓰기",
+   "code": "total = 0\nwith open(\"orders.txt\", encoding=\"utf-8\") as f:\n    for line in f:\n        menu, qty = line.strip().split()\n        total = total + qty\nprint(\"모두\", total, \"잔\")",
+   "expect": [
+    "모두 6 잔"
+   ],
+   "diff": "고쳐 보는 칸이에요. orders.txt에는 아메리카노 2, 라떼 1, 모카 3이 있어요. \"모두 6 잔\"이 나오면 돼요."
+  },
+  {
+   "id": "j0",
+   "chain": "j",
+   "page": 25,
+   "title": "준비",
+   "part": "4 · JSON 파일",
+   "code": "import json\n\nwith open(\"orders.json\", \"w\", encoding=\"utf-8\") as f:\n    json.dump([{\"menu\": \"아메리카노\", \"qty\": 2}, {\"menu\": \"라떼\", \"qty\": 1}], f, ensure_ascii=False)",
+   "hidden": true
+  },
+  {
+   "id": "j1",
+   "chain": "j",
+   "page": 25,
+   "title": "orders.json에 이어 적기",
+   "part": "4 · JSON 파일",
+   "code": "import json\n\norders = []\norders.append({\"menu\": \"모카\", \"qty\": 1})\n\nwith open(\"orders.json\", \"w\", encoding=\"utf-8\") as f:\n    json.dump(orders, f, ensure_ascii=False, indent=2)\n\nprint(\"지금까지\", len(orders), \"건\")\nfor o in orders:\n    print(o[\"menu\"], o[\"qty\"])",
+   "expect": [
+    "지금까지 3 건",
+    "아메리카노 2",
+    "라떼 1",
+    "모카 1"
+   ],
+   "diff": "고쳐 보는 칸이에요. orders.json에는 주문 두 건이 이미 있어요. 먼저 읽고 더해서 \"지금까지 3 건\"과 세 메뉴가 나오면 돼요."
+  },
+  {
+   "id": "h1",
+   "chain": "h1",
+   "page": 26,
+   "title": "힌트에 맞는 값으로 바꿔 넘기기",
+   "part": "5 · 타입 힌트",
+   "code": "def total(price: int, qty: int) -> int:\n    return price * qty\n\n\nline = \"녹차 4800\"\nmenu, price = line.split()\nprint(menu, total(price, 2), \"원\")",
+   "expect": [
+    "녹차 9600 원"
+   ],
+   "diff": "고쳐 보는 칸이에요. 힌트는 int인데 글자가 들어가도 파이썬은 막지 않아요. \"녹차 9600 원\"이 나오게 넘기는 값을 바꿔요."
+  }
+ ]
+}

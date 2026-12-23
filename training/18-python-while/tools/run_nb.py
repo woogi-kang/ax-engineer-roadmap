@@ -75,3 +75,12 @@ run(['stock = 5\norders = [2, 1, 3, 1]\nsold = 0\ni = 0\nwhile i < len(orders):\
      'stock = {"coffee": 2, "latte": 1, "cake": 3}\norders = ["coffee", "latte", "coffee", "latte", "cake"]\nfor o in orders:\n    if stock[o] == 0:\n        print(f"{o} 품절이에요. 주문을 멈춰요")\n        break\n    stock[o] -= 1\n    print(f"{o} 나갔어요. 남은 수 {stock[o]}")\nprint(stock)',
      'for dan in range(2, 10):\n    print(f"{dan}단", end=" ")\n    for i in range(1, 10):\n        print(f"{dan * i:>3}", end="")\n    print()',
      'answer = 37\nguesses = [50, 25, 37, 40]\ntries = 0\nfor g in guesses:\n    tries += 1\n    if g == answer:\n        print(f"{g}: 정답이에요. {tries}번 만에 맞혔어요")\n        break\n    elif g > answer:\n        print(f"{g}: 더 작아요")\n    else:\n        print(f"{g}: 더 커요")'])
+
+print("=== 6. 실습 칸에만 있는 셀")
+run(['orders = ["tea", "tea", "coffee", "tea", "cake"]\nfor o in orders:\n    if o == "tea":\n        orders.remove(o)\n    print(o, orders)'])
+# 고쳐 보는 칸: 첫 셀이 처음 코드(끝나지 않아요), 둘째 셀이 고친 답. practice.json의 expect는 고친 답의 출력이에요.
+SKIP = ('stock = 5\norders = [2, 1, 3, 1]\ni = 0\nwhile i < len(orders):\n    want = orders[i]\n    if want > stock:\n'
+        '        print(f"{i + 1}번 손님 {want}잔: 재고가 모자라 건너뛰어요")\n        FIXcontinue\n    stock -= want\n'
+        '    print(f"{i + 1}번 손님 {want}잔, 남은 재고 {stock}")\n    i += 1\nprint("남은 재고", stock)')
+run([SKIP.replace("FIX", "")], timeout=1)
+run([SKIP.replace("FIX", "i += 1\n        ")])

@@ -1,0 +1,6 @@
+$ REPORT_MIN=10000 uv run report.py mon.txt
+아메리카노 18000
+$ uv run report.py mon.txt
+아메리카노 18000
+라떼 5000
+모카 5500

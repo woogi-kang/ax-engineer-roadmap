@@ -17,7 +17,7 @@ def ask_with_fallback(plans: list) -> str:
             response = client.chat(model=model, messages=QUESTION, options={"temperature": 0, "seed": 7})
             seconds = time.perf_counter() - start
             return f"  [{model}, {seconds:.1f}초] {response.message.content}"
-        except (ollama.ResponseError, httpx.TimeoutException) as error:
+        except (ollama.ResponseError, httpx.TransportError, ConnectionError) as error:
             print(f"  {model} 실패: {type(error).__name__}")
     seconds = time.perf_counter() - start
     return f"  [정해 둔 문장, {seconds:.1f}초] {LAST_REPLY}"

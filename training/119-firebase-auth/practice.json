@@ -10,7 +10,7 @@
    "part": "2 · 가장 작은 예제",
    "steps": [
     {
-     "cmd": "npx firebase emulators:start",
+     "cmd": "npx firebase emulators:start --project demo-next-cafe",
      "out": [
       "│ Emulator       │ Host:Port      │ View in Emulator UI             │",
       "│ Authentication │ 127.0.0.1:9099 │ http://127.0.0.1:4000/auth      │",
@@ -41,21 +41,21 @@
    "part": "5 · 오류와 함정",
    "steps": [
     {
-     "cmd": "curl -i -X POST localhost:3000/api/orders -d '{…녹차 1잔}'",
+     "cmd": "curl -i -X POST localhost:3000/api/orders -H \"Content-Type: application/json\" -d '{\"items\":[{\"menuId\":4,\"qty\":1}]}'",
      "out": [
       "HTTP/1.1 401 Unauthorized",
       "{\"error\":\"로그인이 필요해요\"}"
      ]
     },
     {
-     "cmd": "curl … -H 'Cookie: __session=abc'",
+     "cmd": "curl -i -X POST localhost:3000/api/orders -H \"Content-Type: application/json\" -d '{\"items\":[{\"menuId\":4,\"qty\":1}]}' -H \"Cookie: __session=abc\"",
      "out": [
       "HTTP/1.1 401 Unauthorized",
       "{\"error\":\"로그인이 필요해요\"}"
      ]
     },
     {
-     "cmd": "curl … -H 'Cookie: __session=<a의 쿠키>'",
+     "cmd": "curl -i -X POST localhost:3000/api/orders -H \"Content-Type: application/json\" -d '{\"items\":[{\"menuId\":4,\"qty\":1}]}' -H \"Cookie: __session=$SESSION\"",
      "out": [
       "HTTP/1.1 201 Created",
       "{\"id\":3,\"userId\":\"s7wwctKmtujO65h2JPYms9Cq5DFB\",\"customer\":\"a@example.com\",\"items\":[{\"menuId\":4,\"name\":\"녹차\",\"price\":480…"
@@ -70,20 +70,20 @@
    "part": "6 · 실제 상황",
    "steps": [
     {
-     "cmd": "curl … POST /api/orders  (a의 쿠키)",
+     "cmd": "curl -i -X POST localhost:3000/api/orders -H \"Content-Type: application/json\" -d '{\"items\":[{\"menuId\":4,\"qty\":1}]}' -H \"Cookie: __session=$SESSION\"",
      "out": [
       "HTTP/1.1 201 Created",
       "{\"id\":4,\"userId\":\"s7wwctKmtujO65h2JPYms9Cq5DFB\",\"customer\":\"a@example…"
      ]
     },
     {
-     "cmd": "node --env-file=.env.local tools/revoke.cjs a@example.com",
+     "cmd": "node --env-file=.env.local scripts/revoke.cjs a@example.com",
      "out": [
       "revoked a@example.com tokensValidAfterTime Thu, 17 Dec 2026 06:40:48 GMT"
      ]
     },
     {
-     "cmd": "curl … POST /api/orders  (같은 쿠키)",
+     "cmd": "curl -i -X POST localhost:3000/api/orders -H \"Content-Type: application/json\" -d '{\"items\":[{\"menuId\":4,\"qty\":1}]}' -H \"Cookie: __session=$SESSION\"",
      "out": [
       "HTTP/1.1 401 Unauthorized",
       "{\"error\":\"로그인이 필요해요\"}"

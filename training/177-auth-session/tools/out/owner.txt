@@ -1,0 +1,9 @@
+$ curl -w "%{http_code}\n" -b a.txt http://localhost:4100/orders/1
+{"id":1,"userId":"a","menu":"라떼","price":5000}
+200
+$ curl -w "%{http_code}\n" -b a.txt http://localhost:4100/orders/2
+{"error":"없는 주문이에요"}
+404
+$ curl -w "%{http_code}\n" -b a.txt http://localhost:4100/orders/99
+{"error":"없는 주문이에요"}
+404

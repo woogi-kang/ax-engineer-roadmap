@@ -115,20 +115,25 @@ o.append(tag(1160, 196 + xeh + 40, "components 안에서 또 components를 찾�
 o.append(fixline(1160, 196 + xeh + 100, 664, 'import OrderButton from "./OrderButton";', 3, fs=22))
 W("epath2", o, "이번에는 MenuList.tsx에서 OrderButton을 가져올 때 App.tsx에서 쓰던 경로를 그대로 복사했어요. 같은 빨간 화면이 떠요. 점 슬래시는 MenuList.tsx가 있는 components 폴더에서 출발해요. 그래서 components 폴더 안에서 또 components 폴더를 찾다가 없다고 하는 거예요. MenuList.tsx와 OrderButton.tsx는 같은 폴더에 있으니 \"./OrderButton\"으로 고쳐요. 경로를 복사해 올 때는 어느 파일에서 부르는지 먼저 봐요." + VITE)
 
-o = [sec("enoexport")] + head(P5, "export default를 빠뜨리면 화면이 하얗게 비어요")
+o = [sec("enoexport")] + head(P5, "export default를 빠뜨리면 저장해도 화면이 그대로예요")
 en_ = ed("e_noexport", "components/OrderButton.tsx", top=196, w=900, fs=24)
 o.append(en_.html())
 o.append(tag(96, en_.top + en_.h + 34, "맨 아래 export default OrderButton; 줄이 없어요", RED, 1, 28, lead=False))
 msg, code, *_ = tsc_msg("e_noexport", "src/components/MenuList")
 o.append(note(96, en_.top + en_.h + 90, 900, "MenuList.tsx의 import 줄에 빨간 밑줄:", SUB, 24, rise(3)))
 o.append(hover(96, en_.top + en_.h + 136, 900, msg, code, 3, 20))
-bn = Browser(1050, 196, 774, "e_noexport", h_css=200)
+# 저장만 했을 때의 Console 줄은 Vite 8.4.5에서 npm run dev를 켜 둔 채 저장해서 얻은 메시지예요.
+RELOAD = "[vite] Failed to reload /src/components/OrderButton.tsx. This could be due to syntax errors or importing non-existent modules. (see errors above)"
+o.append(tag(1050, 214, "1. 저장하면: 고치기 전 화면이 그대로 있어요", RED, 1, 28, lead=False))
+bs = Browser(1050, 246, 774, "split", h_css=112, attrs=rise(1))
+o.append(bs.html())
+o.append(console(1050, 246 + bs.h + 12, 774, [("error", RELOAD, "")], 18, rise(1)))
+o.append(tag(1050, 654, "2. 새로고침하면: 하얗게 비어요", RED, 2, 28, lead=False))
+bn = Browser(1050, 686, 774, "e_noexport", h_css=56, attrs=rise(2))
 o.append(bn.html())
-o.append(tag(1050, 196 + bn.h + 30, "오류 없이 빈 화면", RED, 1, 28, lead=False))
 errs = [("error", con_text(c), "") for c in ST["e_noexport"]["console"] if c["type"] == "pageerror"]
-o.append(console(1050, 196 + bn.h + 80, 774, errs, 21, rise(2)))
-o.append(note(1050, 196 + bn.h + 280, 774, "F12를 눌러 Console을 열어야 보여요", SUB, 24, rise(2)))
-W("enoexport", o, "OrderButton.tsx 맨 아래의 export default 줄을 빠뜨렸어요. Vite 빨간 화면은 안 나와요. 대신 브라우저가 하얗게 비어요. 이럴 때는 F12를 눌러 Console을 열어요. does not provide an export named 'default'는 이 파일에 대표로 내보낸 것이 없다는 뜻이에요. 페이지 전체를 읽다가 멈춰서 머리말도 꼬리말도 안 나와요. VS Code에서는 가져오는 쪽인 MenuList.tsx의 import 줄에 빨간 밑줄이 생겨요. has no default export라고 알려 줘요. 맨 아래에 export default OrderButton;을 적으면 돌아와요." + SHOT + CONS + TSC)
+o.append(console(1050, 686 + bn.h + 12, 774, errs, 18, rise(2)))
+W("enoexport", o, "OrderButton.tsx 맨 아래의 export default 줄을 빠뜨렸어요. 저장해도 Vite 빨간 화면은 안 나오고, 브라우저에는 고치기 전 화면이 그대로 남아 있어요. 그래서 문제가 없는 줄 알기 쉬워요. F12를 눌러 Console을 열면 Failed to reload가 보여요. 고친 파일을 다시 읽지 못했다는 뜻이에요. 그 위에 다른 빨간 줄이 하나 더 보이기도 해요. 이때 새로고침하면 화면이 하얗게 비고 does not provide an export named 'default'가 나와요. 이 파일에 대표로 내보낸 것이 없다는 뜻이에요. 페이지 전체를 읽다가 멈춰서 머리말도 꼬리말도 안 나와요. VS Code에서는 가져오는 쪽인 MenuList.tsx의 import 줄에 빨간 밑줄이 생겨요. has no default export라고 알려 줘요. 맨 아래에 export default OrderButton;을 적으면 돌아와요." + SHOT + CONS + TSC)
 
 o = [sec("ebraces")] + head(P5, "중괄호는 내보낸 방식과 짝을 맞춰요")
 CASES = [("e_named", "Footer.tsx는 export function Footer (이름 붙여 내보내기)", 'import Footer from "./components/Footer";', 'import { Footer } from "./components/Footer";', 2),
@@ -144,7 +149,7 @@ for k, (stt, t_, bad, good, line_i) in enumerate(CASES):
     o.append(console(1150, y + 52, 674, errs, 19, rise(od)))
     o.append(p(f"position:absolute;left:1150px;top:{y + 262}px;width:674px;box-sizing:border-box;padding:12px 20px;border-radius:12px;background:#FFFFFF;border:3px solid {GR};font-family:{MONO};font-size:20px;white-space:pre", light(good), rise(od + 1)))
     o.append(p(f"position:absolute;left:1150px;top:{y + 224}px;font-size:22px;font-weight:700;color:{GR}", "고친 줄", rise(od + 1)))
-W("ebraces", o, "중괄호를 내보낸 방식과 다르게 적은 두 경우예요. 위는 Footer를 이름 붙여 내보냈는데 중괄호 없이 가져왔어요. 아래는 Header를 export default로 내보냈는데 중괄호를 붙여 가져왔어요. 둘 다 화면이 하얗게 비고, Console에 does not provide an export named라는 오류가 나요. VS Code 빨간 밑줄 메시지는 친절해요. Did you mean to use 다음에 고친 줄을 그대로 알려 줘요. 기억할 짝은 하나예요. export default는 중괄호 없이, 이름 붙여 내보내기는 중괄호 안에." + CONS + TSC)
+W("ebraces", o, "중괄호를 내보낸 방식과 다르게 적은 두 경우예요. 위는 Footer를 이름 붙여 내보냈는데 중괄호 없이 가져왔어요. 아래는 Header를 export default로 내보냈는데 중괄호를 붙여 가져왔어요. 둘 다 저장만 하면 화면은 그대로고 Console에 Failed to reload가 떠요. 새로고침하면 화면이 하얗게 비고, Console에 does not provide an export named라는 오류가 나요. VS Code 빨간 밑줄 메시지는 친절해요. Did you mean to use 다음에 고친 줄을 그대로 알려 줘요. 기억할 짝은 하나예요. export default는 중괄호 없이, 이름 붙여 내보내기는 중괄호 안에." + CONS + TSC)
 
 o = [sec("elower")] + head(P5, "이름을 소문자로 시작하면 버튼이 사라져요")
 el = ed("e_lower", "components/MenuList.tsx", a=0, b=10, top=196, w=1000, fs=22, squig={8: "orderButton"}, min_fs=18, clip=True)
@@ -161,7 +166,7 @@ for c in ST["e_lower"]["console"]:
         seen.add(con_text(c)); errs.append(("error", con_text(c), ""))
 o.append(console(1150, 196 + bl_.h + 70, 674, errs, 17, rise(3)))
 o.append(fixline(96, 840, 1000, "function OrderButton() …   <OrderButton />", 4, fs=24, label="고친 모양: 만들 때도 부를 때도 대문자"))
-W("elower", o, "OrderButton을 orderButton처럼 소문자로 시작하게 만들고 불렀어요. 빨간 화면은 안 뜨는데 카드에서 버튼이 사라졌어요. React는 소문자로 시작하는 태그를 div, button 같은 HTML 태그로 알아들어요. 브라우저에는 orderButton이라는 HTML 태그가 없으니 아무것도 그리지 않아요. Console에는 대문자로 시작하라는 오류가 두 가지 나요. VS Code도 그 줄에 빨간 밑줄을 긋고 JSX.IntrinsicElements, 곧 HTML 태그 목록에 orderButton이 없다고 알려 줘요. 함수 이름과 부르는 태그를 모두 대문자로 시작하게 고쳐요. 카드 div의 긴 className 줄은 끝을 …로 줄여 보여 줘요." + SHOT + CONS + TSC)
+W("elower", o, "OrderButton을 orderButton처럼 소문자로 시작하게 만들고 불렀어요. 빨간 화면은 안 뜨는데 카드에서 버튼이 사라졌어요. React는 소문자로 시작하는 태그를 div, button 같은 HTML 태그로 알아들어요. 브라우저에는 orderButton이라는 HTML 태그가 없으니 아무것도 그리지 않아요. Console에는 대문자로 시작하라는 오류가 두 가지 나요. VS Code도 그 줄에 빨간 밑줄을 긋고 JSX.IntrinsicElements, 곧 HTML 태그 목록에 orderButton이 없다고 알려 줘요. import 줄에는 빨간 밑줄이 없어요. export default로 내보낸 것은 가져오는 쪽에서 이름을 마음대로 정할 수 있어서예요. 문제는 그 이름을 태그로 쓸 때 생겨요. 함수 이름과 부르는 태그를 모두 대문자로 시작하게 고쳐요. 카드 div의 긴 className 줄은 끝을 …로 줄여 보여 줘요." + SHOT + CONS + TSC)
 
 o = [sec("eroots")] + head(P5, "return 안에는 바깥 태그가 하나만 있어야 해요")
 raw = ST["e_roots"]["files"]["components/Header.tsx"].rstrip("\n").split("\n")
@@ -224,7 +229,7 @@ o.append(ed_.boxw(1, 0, 'import OrderButton from "./OrderButton";', BTN))
 o.append(ed_.boxw(1, ed_.find("<OrderButton />"), "<OrderButton />", BTN))
 xd, ysd, xdh = explorer(96, ed_.top + ed_.h + 30, 620, [(0, "components", "open", None), (1, "DessertList.tsx", "tsx", DES), (1, "MenuList.tsx", "tsx", MNU), (1, "OrderButton.tsx", "tsx", BTN)], fs=22, rowh=40)
 o.append(f'<div{rise(2)}>' + xd + '</div>')
-o.append(note(760, ed_.top + ed_.h + 60, 400, "OrderButton.tsx 하나를 두 목록이 같이 써요", BTN, 26, rise(2)))
+o.append(note(760, ed_.top + ed_.h + 60, 400, "OrderButton.tsx 하나를 두 목록이 같이 써요. 전체 코드는 README의 더 해 보기에 있어요", BTN, 26, rise(2)))
 bxd = Browser(1210, 196, 614, "x_dessert", h_css=640, y0=700)
 o.append(bxd.html())
 for b in dom("x_dessert")["button"]:
@@ -232,7 +237,7 @@ for b in dom("x_dessert")["button"]:
     if 700 <= y_ <= 1340:
         o.append(box(3, *bxd.rect(b["rect"], 5), BTN, 4, 999))
 o.append(sat_label(1210, 196 + bxd.h + 14, "화면 아래쪽 (메뉴 목록 끝과 디저트)", GRAY))
-W("xdessert", o, "메뉴판에 디저트 목록을 더해요. DessertList.tsx를 만들고 치즈케이크와 쿠키 카드를 넣어요. 카드마다 담기 버튼이 필요하니 OrderButton을 가져와요. MenuList와 같은 폴더라서 경로는 \"./OrderButton\"이에요. 버튼 코드는 한 줄도 새로 적지 않았어요. App.tsx에는 DessertList를 import하고 <MenuList /> 아래에 <DessertList />를 넣었어요. 이제 담기 버튼은 메뉴 세 개와 디저트 두 개, 모두 다섯 곳에서 쓰여요. 오른쪽은 화면을 아래로 내린 모습이에요. 카드 div의 긴 className 줄은 끝을 …로 줄여 보여 줘요." + SHOT + PRET)
+W("xdessert", o, "메뉴판에 디저트 목록을 더해요. DessertList.tsx를 만들고 치즈케이크와 쿠키 카드를 넣어요. 카드마다 담기 버튼이 필요하니 OrderButton을 가져와요. MenuList와 같은 폴더라서 경로는 \"./OrderButton\"이에요. 버튼 코드는 한 줄도 새로 적지 않았어요. App.tsx에는 DessertList를 import하고 <MenuList /> 아래에 <DessertList />를 넣었어요. 이제 담기 버튼은 메뉴 세 개와 디저트 두 개, 모두 다섯 곳에서 쓰여요. 화면에는 앞부분만 보이니, 따라 만들 때는 README의 더 해 보기에 있는 전체 코드를 봐요. 오른쪽은 화면을 아래로 내린 모습이에요. 카드 div의 긴 className 줄은 끝을 …로 줄여 보여 줘요." + SHOT + PRET)
 
 o = [sec("xrestyle")] + head(P6, "버튼을 바꿔 달라는 요청이 와도 파일 하나만 고쳐요")
 er_ = ed("x_restyle", "components/OrderButton.tsx", top=196, w=1060, fs=22)
@@ -260,6 +265,7 @@ TR = [("Failed to resolve import … Does the file exist?", "경로나 파일 �
       ("does not provide an export named 'Footer'", "중괄호 짝이 안 맞아요", "내보낸 방식에 맞춰 중괄호를 넣거나 빼요"),
       ("Use PascalCase for React components", "이름이 소문자로 시작해요", "함수 이름과 태그를 대문자로"),
       ("Adjacent JSX elements must be wrapped", "바깥 태그가 둘 이상이에요", "<> </>나 태그 하나로 감싸요"),
+      ("OrderButton is not defined", "import 줄이 없어요", '맨 위에 import OrderButton from "./OrderButton";'),
       ("오류 없이 한 조각만 안 보여요", "return이 빠졌을 수 있어요", "VS Code 빨간 밑줄을 찾아요")]
 rows_ = []
 for k, (a_, b_, c_) in enumerate(TR):
@@ -269,7 +275,7 @@ for k, (a_, b_, c_) in enumerate(TR):
                  + p(f"width:420px;box-sizing:border-box;padding-right:24px;font-size:26px;line-height:1.4;color:{SUB}", e(b_))
                  + p(f"flex:1;font-size:26px;line-height:1.4;font-weight:700;color:{GR}", e(c_)) + '</div>')
 o.append(f'<div{STAGGER(1, 60)} style="position:absolute;left:96px;top:200px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-W("trouble", o, "막혔을 때 보는 표예요. 빨간 화면에 Failed to resolve import가 보이면 경로를 다시 봐요. 경로는 import를 적은 파일이 있는 폴더에서 출발해요. 화면이 하얗게 비면 F12 Console을 열어요. export named 'default'가 없다고 하면 export default를 빠뜨린 것이고, 다른 이름이 없다고 하면 중괄호 짝이 안 맞는 것이에요. PascalCase는 대문자로 시작하는 이름을 말해요. 오류 없이 한 조각만 안 보이면 return을 빠뜨렸는지 VS Code 빨간 밑줄을 찾아봐요.")
+W("trouble", o, "막혔을 때 보는 표예요. 빨간 화면에 Failed to resolve import가 보이면 경로를 다시 봐요. 경로는 import를 적은 파일이 있는 폴더에서 출발해요. 저장했는데 화면이 안 바뀌거나 새로고침한 화면이 하얗게 비면 F12 Console을 열어요. export named 'default'가 없다고 하면 export default를 빠뜨린 것이고, 다른 이름이 없다고 하면 중괄호 짝이 안 맞는 것이에요. OrderButton is not defined는 태그만 적고 import 줄을 빠뜨렸을 때 나와요. PascalCase는 대문자로 시작하는 이름을 말해요. 오류 없이 한 조각만 안 보이면 return을 빠뜨렸는지 VS Code 빨간 밑줄을 찾아봐요.")
 
 o = [sec("recap")] + head("정리", "이럴 때 이렇게 해요")
 RCP = [("같은 화면 조각을 두 번 이상 써요", "컴포넌트로 만들어요", "function OrderButton() { return <button>…</button>; }", BTN),

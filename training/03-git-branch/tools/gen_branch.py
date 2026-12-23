@@ -262,6 +262,17 @@ PULSE = {"d5-merge", "u5-again", "c4-resolve", "p2-merged"}
 LEAD = {'g1-dots': '그래프의 점 하나가 커밋 하나예요.', 'b4-commit': '브랜치에서 커밋하면 그 브랜치 이름표만 앞으로 가요.', 'd2-commit': 'docs/login-guide 이름표만 새 커밋으로 가고 main은 그대로예요.', 'd3-back': 'main으로 돌아와서 main에도 커밋을 하나 만들어요.', 'd4-main': '이제 두 브랜치가 서로 다른 커밋을 하나씩 가져서 길이 갈라졌어요.', 'r1-oops': 'push 전에 실수한 커밋은 git reset으로 기록에서 뺄 수 있어요.', 'r2-soft': '--soft는 커밋만 취소하고 변경은 대기실에 남겨요.', 'r3-mixed': '--mixed는 커밋과 add를 취소하고 변경은 작업 폴더에 남겨요.', 'u1-oops': 'merge 커밋도 커밋 하나라서 같은 reset으로 한 칸 되돌려요.', 'u2-soft': 'merge 커밋을 --soft로 되돌리면 합쳐 온 변경이 대기실에 남아요.', 'u3-mixed': '--mixed로 되돌리면 합쳐 온 변경이 작업 폴더에 남아요.', 'u5-again': '브랜치를 지우지 않았으면 언제든 다시 merge할 수 있어요.', 'c1-korean': '충돌을 보려고 feature/login-title에서 login.md 첫 줄을 바꿔요.', 'c4-resolve': '남길 내용으로 고치고 add, commit하면 충돌이 풀려요.', 'p0-branch': '팀에서는 새 작업마다 브랜치를 만들고 GitHub에 올려 PR로 합쳐요.', 'p1-push': 'git push origin 브랜치이름으로 브랜치째 GitHub에 올려요.', 'p2-merged': 'GitHub에서 합친 merge 커밋은 아직 GitHub에만 있어요.'}
 
 
+def again(cmds):
+    """Commands that bring the scene back to its starting point, in a small terminal under the graph."""
+    y, w = 926, round(max(text_w("$ " + c, 26) for c in cmds) + 56)
+    o = [p(f"position:absolute;left:96px;top:{y + 10}px;width:330px;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262", "처음 상태로 돌아가기")]
+    o.append(f'<div id="term-again" style="position:absolute;left:400px;top:{y}px;width:{w}px;background:#1B2029;border-radius:16px;padding:12px 28px;display:flex;flex-direction:column;gap:2px;font-family:{MONO}">')
+    for c in cmds:
+        o.append(p(f"font-size:26px;font-weight:700;line-height:1.35;white-space:nowrap;color:{TERM_COLORS['$']}", "$ " + e(c)))
+    o.append('</div>')
+    return o
+
+
 def write(sec_id, parts, notes):
     if sec_id in LEAD:
         notes = LEAD[sec_id] + " " + notes
@@ -285,7 +296,7 @@ NOTE = {"g1-dots": ("오른쪽 점이 가장 최근 커밋", "n:" + _C, "r"),
         "b7-ff": ("main 이름표가 당겨졌어요", "t:HEAD", "r"),
         "b8-delete": ("이름표만 떼요. 커밋은 그대로", "n:" + _E, "r"),
         "d1-create": ("만들고 바로 옮겨 왔어요", "t:HEAD", "d"),
-        "d2-commit": ("docs/login-guide만 한 칸 앞으로", "t:docs/login-guide", "u"),
+        "d2-commit": ("docs/login-guide만 한 칸 앞으로", "t:docs/login-guide", "u", (80, 0)),
         "d3-back": ("이번엔 main에서도 커밋해요", "t:main", "l"),
         "d4-main": ("양쪽에 커밋이 하나씩", "n:" + _G, "r"),
         "d5-merge": ("부모가 둘인 merge 커밋", "n:" + _M, "ur"),
@@ -363,14 +374,14 @@ write("b3-move", o, "checkout은 HEAD를 옮겨요. 커밋도 이름표도 그�
 
 n4 = dict(base); n4[D] = (3, "up", "green", "n")
 e4 = base_e + [(C, D)]
-o = scene("b4-commit", EB2, f"커밋하면 {FB}만 앞으로 가요", [("$", "git add login.md"), ("$", 'git commit -m "feat: 로그인 화면 추가"'),
+o = scene("b4-commit", EB2, f"커밋하면 {FB}만 앞으로 가요", [("$", 'printf "# 로그인\\n아이디\\n" > login.md'), ("$", "git add login.md"), ("$", 'git commit -m "feat: 로그인 화면 추가"'),
           ("o", f"[{FB} {D}] feat: 로그인 화면 추가")], "main은 제자리예요.")
 o += graph(n4, e4, [("main", C, "main"), (FB, D, "green")], head=FB)
-write("b4-commit", o, "로그인 화면 파일 login.md(# 로그인, 아이디)를 만들고 커밋했어요. 출력 대괄호 안에 지금 브랜치 이름이 나와요. 새 커밋을 위로 그린 건 보기 쉽게 하려는 것이에요. 출력의 1 file changed 줄은 뺐어요.")
+write("b4-commit", o, "로그인 화면 파일 login.md를 만들고 커밋했어요. printf는 echo처럼 글자를 내보내는 명령이고, \\n이 있는 자리에서 줄을 바꿔요. 그래서 # 로그인과 아이디 두 줄이 돼요. 에디터로 같은 내용을 적어도 돼요. 출력 대괄호 안에 지금 브랜치 이름이 나와요. 새 커밋을 위로 그린 건 보기 쉽게 하려는 것이에요. 출력의 1 file changed 줄은 뺐어요.")
 
 n5 = dict(n4); n5[E_] = (4, "up", "green", "n")
 e5 = e4 + [(D, E_)]
-o = scene("b5-commit2", EB2, "한 번 더 커밋하면 한 칸 더", [("$", "git add login.md"), ("$", 'git commit -m "feat: 비밀번호 입력 추가"'),
+o = scene("b5-commit2", EB2, "한 번 더 커밋하면 한 칸 더", [("$", 'echo "비밀번호" >> login.md'), ("$", "git add login.md"), ("$", 'git commit -m "feat: 비밀번호 입력 추가"'),
           ("o", f"[{FB} {E_}] feat: 비밀번호 입력 추가")], "기능이 끝날 때까지 브랜치에서 여러 번 커밋해도 돼요.")
 o += graph(n5, e5, [("main", C, "main"), (FB, E_, "green")], head=FB)
 write("b5-commit2", o, "login.md에 비밀번호 줄을 더하고 커밋했어요. main은 계속 처음 모습이라 언제든 돌아갈 수 있어요.")
@@ -402,7 +413,7 @@ o = scene("d1-create", EB4, f"새 브랜치 {DU} 만들고 옮겨 가기", [("$"
 o += graph(n8, e8, [("main", E_, "main"), (DU, E_, "orange")], head=DU)
 write("d1-create", o, "git checkout -b docs/login-guide는 git branch docs/login-guide와 git checkout docs/login-guide를 한 번에 친 것과 같아요. 문서 작업이라 이름을 docs/로 시작했어요.")
 
-o = scene("d2-commit", EB4, f"{DU}에서 커밋해요", [("$", "git add README.md"), ("$", 'git commit -m "docs: README에 로그인 안내 추가"'),
+o = scene("d2-commit", EB4, f"{DU}에서 커밋해요", [("$", 'echo "로그인 방법은 login.md를 봐요" >> README.md'), ("$", "git add README.md"), ("$", 'git commit -m "docs: README에 로그인 안내 추가"'),
           ("o", f"[{DU} {F}] docs: README에 로그인 안내 추가")], f"{DU}만 한 칸 앞으로 가요.")
 o += graph(n9, e9, [("main", E_, "main"), (DU, F, "orange")], head=DU)
 write("d2-commit", o, "README.md에 로그인 방법은 login.md를 봐요라는 안내를 넣고 커밋했어요.")
@@ -413,7 +424,7 @@ write("d3-back", o, "팀에서는 내가 브랜치에서 일하는 동안 다른
 
 n10 = dict(n9); n10[G] = (5, "main", "main", "n")
 e10 = e9 + [(E_, G)]
-o = scene("d4-main", EB4, "main에도 새 커밋: 길이 두 갈래가 됐어요", [("$", "git add hello.md"), ("$", 'git commit -m "feat: 반가움 인사 추가"'),
+o = scene("d4-main", EB4, "main에도 새 커밋: 길이 두 갈래가 됐어요", [("$", 'echo "nice to meet you" >> hello.md'), ("$", "git add hello.md"), ("$", 'git commit -m "feat: 반가움 인사 추가"'),
           ("o", f"[main {G}] feat: 반가움 인사 추가")], "이번엔 이름표만 당겨서는 합칠 수 없어요.")
 o += graph(n10, e10, [("main", G, "main"), (DU, F, "orange")], head="main")
 write("d4-main", o, "hello.md에 nice to meet you 한 줄을 더했어요. main과 docs/login-guide 양쪽에 서로 모르는 커밋이 하나씩 있어요.")
@@ -440,23 +451,25 @@ OOPS = "hello.md · oops 줄"
 nx = dict(nu); nx[X] = (7, "main", "main", "n")
 nx_gone = dict(nu); nx_gone[X] = (7, "main", "main", "gone")
 ex = eu + [(M, X)]
-o = scene("r1-oops", EBR, "실수로 커밋했어요, 아직 push 전이에요", [("$", "git add hello.md"), ("$", 'git commit -m "feat: 실수한 커밋"'), ("o", f"[main {X}] feat: 실수한 커밋")],
+o = scene("r1-oops", EBR, "실수로 커밋했어요, 아직 push 전이에요", [("$", 'echo "oops" >> hello.md'), ("$", "git add hello.md"), ("$", 'git commit -m "feat: 실수한 커밋"'), ("o", f"[main {X}] feat: 실수한 커밋")],
           "이 커밋 하나를 없던 일로 해 볼게요.", eyebrow_color=UC)
 o += graph(nx, ex, [("main", X, "main"), (DU, F, "orange")], head="main", off=3)
 o += zones(0, OOPS)
-write("r1-oops", o, f"merge 직후 main에서 hello.md에 oops 한 줄을 넣고 커밋했어요. 아직 push 전이라 {X}는 내 저장소에만 있어요. 오른쪽 세 칸은 2강에서 본 작업 폴더, 대기실, 내 저장소예요. 다음 세 장은 모두 이 상태에서 옵션만 바꿔 실행한 결과예요. 따라 할 땐 한 옵션을 해 본 뒤 다시 커밋하고 다음 옵션을 해요. 출력의 1 file changed 줄은 뺐어요.")
+write("r1-oops", o, f"merge 직후 main에서 hello.md에 oops 한 줄을 넣고 커밋했어요. 아직 push 전이라 {X}는 내 저장소에만 있어요. 오른쪽 세 칸은 2강에서 본 작업 폴더, 대기실, 내 저장소예요. 다음 세 장은 모두 이 상태에서 옵션만 바꿔 실행한 결과예요. 한 옵션을 해 본 뒤에는 화면 아래의 처음 상태로 돌아가기 명령을 치고 다음 장으로 가요. 출력의 1 file changed 줄은 뺐어요.")
 
 o = scene("r2-soft", EBR, "--soft: 변경이 대기실에 남아요", [("$", "git reset --soft HEAD~1"), ("$", "git status"), ("g", "Changes to be committed:"), ("g", "\tmodified:   hello.md")],
           "main이 한 칸 뒤로 가고, oops 줄은 add된 채로 남아요.", eyebrow_color=UC)
 o += graph(nx_gone, ex, [("main", M, "main"), (DU, F, "orange")], head="main", off=3)
 o += zones(1, OOPS)
-write("r2-soft", o, f"HEAD~1은 지금보다 한 칸 아래 커밋이에요. main 이름표가 {X}에서 {M}로 돌아가요. 커밋 메시지만 고쳐서 다시 커밋하고 싶을 때 써요. git status 출력의 On branch main 줄과 괄호 안내 줄은 뺐어요.")
+o += again(['git commit -m "feat: 실수한 커밋"'])
+write("r2-soft", o, f"HEAD~1은 지금보다 한 칸 아래 커밋이에요. main 이름표가 {X}에서 {M}로 돌아가요. 커밋 메시지만 고쳐서 다시 커밋하고 싶을 때 써요. 변경이 대기실에 있으니 commit만 다시 하면 처음 상태로 돌아가요. git status 출력의 On branch main 줄과 괄호 안내 줄은 뺐어요.")
 
 o = scene("r3-mixed", EBR, "--mixed (기본값): 변경이 작업 폴더에 남아요", [("$", "git reset HEAD~1"), ("o", "Unstaged changes after reset:"), ("r", "M\thello.md")],
           "옵션을 안 쓰면 --mixed예요. oops 줄은 파일에 그대로 있어요.", eyebrow_color=UC)
 o += graph(nx_gone, ex, [("main", M, "main"), (DU, F, "orange")], head="main", off=3)
 o += zones(2, OOPS)
-write("r3-mixed", o, "2강 되돌리기 파트에서 쓴 git reset HEAD~1과 같은 명령이에요. 대기실은 비우고 고친 내용은 파일에 남겨요. 파일을 더 고친 뒤 add부터 다시 하고 싶을 때 써요.")
+o += again(["git add hello.md", 'git commit -m "feat: 실수한 커밋"'])
+write("r3-mixed", o, "2강 되돌리기 파트에서 쓴 git reset HEAD~1과 같은 명령이에요. 대기실은 비우고 고친 내용은 파일에 남겨요. 파일을 더 고친 뒤 add부터 다시 하고 싶을 때 써요. 변경이 작업 폴더에 있으니 add와 commit을 다시 하면 처음 상태로 돌아가요.")
 
 o = scene("r4-hard", EBR, "--hard: 변경까지 지워요", [("$", "git reset --hard HEAD~1"), ("o", f"HEAD is now at {M} Merge branch '{DU}'"), ("$", "git status"), ("g", "nothing to commit, working tree clean")],
           "oops 줄이 파일에서도 사라졌어요. 이 변경은 다른 곳에 남아 있지 않아요.", eyebrow_color="#A33131")
@@ -469,19 +482,21 @@ o = scene("u1-oops", EBU, "이번엔 merge 커밋을 되돌려요", [("$", "git 
           "merge 커밋도 같은 명령으로 한 칸 뒤로 가요.", eyebrow_color=UC)
 o += graph(nu, eu, [("main", M, "main"), (DU, F, "orange")], head="main", off=3)
 o += zones(0, CHG)
-write("u1-oops", o, f"케이스 1을 --hard로 끝내서 다시 merge 직후 모습이에요. 아직 push하지 않았으니 merge 커밋 {M}은 내 저장소에만 있어요. 오른쪽 세 칸은 2강에서 본 작업 폴더, 대기실, 내 저장소예요. merge로 들어온 README.md의 로그인 안내 줄이 지금 어느 칸에 있는지 봐요. 다음 세 장은 모두 이 상태에서 옵션만 바꿔 실행한 결과예요. log 출력 아래쪽 줄은 뺐어요.")
+write("u1-oops", o, f"케이스 1을 --hard로 끝내서 다시 merge 직후 모습이에요. 아직 push하지 않았으니 merge 커밋 {M}은 내 저장소에만 있어요. 오른쪽 세 칸은 2강에서 본 작업 폴더, 대기실, 내 저장소예요. merge로 들어온 README.md의 로그인 안내 줄이 지금 어느 칸에 있는지 봐요. 다음 세 장은 모두 이 상태에서 옵션만 바꿔 실행한 결과예요. 한 옵션을 해 본 뒤에는 화면 아래의 명령으로 처음 상태로 돌아가요. log 출력 아래쪽 줄은 뺐어요.")
 
 o = scene("u2-soft", EBU, "--soft: 변경이 대기실에 남아요", [("$", "git reset --soft HEAD~1"), ("$", "git status"), ("g", "Changes to be committed:"), ("g", "\tmodified:   README.md")],
           "main은 merge 전 커밋으로 돌아가고, 합쳐 온 변경은 대기실에 있어요.", eyebrow_color=UC)
 o += graph(nu_gone, eu, [("main", G, "main"), (DU, F, "orange")], head="main", off=3)
 o += zones(1, CHG)
-write("u2-soft", o, f"HEAD~1은 지금보다 한 칸 아래 커밋이에요. merge 커밋의 첫 번째 부모인 {G}로 main이 돌아가요. 점선 {M}은 이제 어느 이름표도 가리키지 않아요. 변경은 이미 add된 상태라 바로 커밋할 수 있어요. git status 출력의 On branch main 줄과 괄호 안내 줄은 뺐어요.")
+o += again(["git reset --hard", f"git merge {DU}"])
+write("u2-soft", o, f"HEAD~1은 지금보다 한 칸 아래 커밋이에요. merge 커밋의 첫 번째 부모인 {G}로 main이 돌아가요. 점선 {M}은 이제 어느 이름표도 가리키지 않아요. 변경은 이미 add된 상태라 바로 커밋할 수 있어요. 하지만 그렇게 커밋하면 부모가 하나인 보통 커밋이 돼서 두 길이 이어지지 않아요. 처음 상태로 돌아가려면 git reset --hard로 남은 변경을 비우고 다시 합쳐요. git status 출력의 On branch main 줄과 괄호 안내 줄은 뺐어요.")
 
 o = scene("u3-mixed", EBU, "--mixed (기본값): 변경이 작업 폴더에 남아요", [("$", "git reset HEAD~1"), ("o", "Unstaged changes after reset:"), ("r", "M\tREADME.md")],
           "옵션을 안 쓰면 --mixed예요. 고친 내용은 파일에 그대로 있어요.", eyebrow_color=UC)
 o += graph(nu_gone, eu, [("main", G, "main"), (DU, F, "orange")], head="main", off=3)
 o += zones(2, CHG)
-write("u3-mixed", o, "2강 되돌리기 파트에서 쓴 git reset HEAD~1과 같은 명령이에요. main은 똑같이 한 칸 돌아가고, 대기실은 비워요. README.md는 Modified 상태로 작업 폴더에 남아요. 다시 담으려면 git add부터 해요.")
+o += again(["git reset --hard", f"git merge {DU}"])
+write("u3-mixed", o, "2강 되돌리기 파트에서 쓴 git reset HEAD~1과 같은 명령이에요. main은 똑같이 한 칸 돌아가고, 대기실은 비워요. README.md는 Modified 상태로 작업 폴더에 남아요. 다시 담으려면 git add부터 해요. 처음 상태로 돌아갈 때는 앞 장과 같이 변경을 비우고 다시 합쳐요.")
 
 o = scene("u4-hard", EBU, "--hard: 변경까지 지워요", [("$", "git reset --hard HEAD~1"), ("o", f"HEAD is now at {G} feat: 반가움 인사 추가"), ("$", "git status"), ("g", "nothing to commit, working tree clean")],
           "--hard는 커밋하지 않은 변경까지 지워요. 쓰기 전에 git status가 깨끗한지 봐요.", eyebrow_color="#A33131")
@@ -509,7 +524,7 @@ n12 = {E_: (4, "main", "main", "n"), F: (5, "up", "gray", "n"), G: (5, "main", "
 e12 = [(E_, F), (E_, G), (G, M), (F, M)]
 n13 = dict(n12); n13[K] = (7, "up", "green", "n")
 e13 = e12 + [(M, K)]
-o = scene("c1-korean", EB5, f"{FK}에서 제목을 바꿔요", [("$", f"git checkout -b {FK}"), ("$", "git add login.md"), ("$", 'git commit -m "feat: 로그인 제목 바꾸기"'),
+o = scene("c1-korean", EB5, f"{FK}에서 제목을 바꿔요", [("$", f"git checkout -b {FK}"), ("$", 'printf "# 로그인하기\\n아이디\\n비밀번호\\n" > login.md'), ("$", "git add login.md"), ("$", 'git commit -m "feat: 로그인 제목 바꾸기"'),
           ("o", f"[{FK} {K}] feat: 로그인 제목 바꾸기")], "login.md 첫 줄을 # 로그인하기로 바꿨어요.", eyebrow_color=RED)
 o += graph(n13, e13, [("main", M, "main"), (FK, K, "green")], head=FK, off=4)
 o += card(f"{FK}의 login.md", [("# 로그인하기", "g"), ("아이디", "o"), ("비밀번호", "o")])
@@ -517,7 +532,7 @@ write("c1-korean", o, "login.md 첫 줄을 고친 뒤 add, commit 했어요. 그
 
 n14 = dict(n13); n14[L] = (7, "main", "main", "n")
 e14 = e13 + [(M, L)]
-o = scene("c2-main", EB5, "main에서는 같은 줄을 다르게", [("$", "git checkout main"), ("$", "git add login.md"), ("$", 'git commit -m "feat: 로그인 제목 다듬기"'),
+o = scene("c2-main", EB5, "main에서는 같은 줄을 다르게", [("$", "git checkout main"), ("$", 'printf "# 로그인 페이지\\n아이디\\n비밀번호\\n" > login.md'), ("$", "git add login.md"), ("$", 'git commit -m "feat: 로그인 제목 다듬기"'),
           ("o", f"[main {L}] feat: 로그인 제목 다듬기")], "같은 줄을 양쪽에서 다르게 고쳤어요.", eyebrow_color=RED)
 o += graph(n14, e14, [("main", L, "main"), (FK, K, "green")], head="main", off=4)
 o += card("main의 login.md", [("# 로그인 페이지", "b"), ("아이디", "o"), ("비밀번호", "o")])
@@ -532,11 +547,11 @@ o += graph(n15, e15, [("main", L, "main"), (FK, K, "green")], head="main", off=4
 write("c3-conflict", o, "충돌은 고장이 아니에요. Git이 고를 수 없는 부분만 표시해 두고 멈춘 상태예요. 다른 줄은 알아서 합쳐졌어요. 첫 줄 Auto-merging login.md는 뺐어요. 그만두고 싶으면 git merge --abort로 합치기 전으로 돌아가요.")
 
 n16 = dict(n14); n16[RZ] = (8, "main", "main", "merge")
-o = scene("c4-resolve", EB5, "고치고 add, commit하면 끝", [("$", "git add login.md"), ("$", 'git commit -m "fix: 로그인 제목 충돌 해결"'),
+o = scene("c4-resolve", EB5, "고치고 add, commit하면 끝", [("$", 'printf "# 로그인하기\\n아이디\\n비밀번호\\n" > login.md'), ("$", "git add login.md"), ("$", 'git commit -m "fix: 로그인 제목 충돌 해결"'),
           ("o", f"[main {RZ}] fix: 로그인 제목 충돌 해결")], "이 커밋이 두 길을 잇는 merge 커밋이에요.", eyebrow_color=RED)
 o += graph(n16, e15, [("main", RZ, "main"), (FK, K, "green")], head="main", off=4)
 o += card("고친 login.md", [("# 로그인하기", "g"), ("아이디", "o"), ("비밀번호", "o")])
-write("c4-resolve", o, "충돌 표시 세 줄을 지우고 # 로그인하기만 남긴 뒤 저장했어요. add는 이 파일 충돌을 풀었다는 표시예요. 다 쓴 feature/login-title은 git branch -d feature/login-title로 지워요.")
+write("c4-resolve", o, "충돌 표시 세 줄을 지우고 # 로그인하기만 남겼어요. 화면의 printf는 파일을 통째로 새로 쓰는 방법이에요. 파일이 길면 에디터로 열어 표시 세 줄과 버릴 줄만 지우고 저장해요. add는 이 파일 충돌을 풀었다는 표시예요. 다 쓴 feature/login-title은 git branch -d feature/login-title로 지워요.")
 
 # ---------- 6. GitHub에서 함께 ----------
 EB6 = "GitHub에서 함께"
@@ -544,10 +559,10 @@ PUR = "#6B47D6"
 n17 = {F: (5, "up", "gray", "n"), G: (5, "main", "main", "n"), M: (6, "main", "main", "merge"), K: (7, "up", "gray", "n"),
        L: (7, "main", "main", "n"), RZ: (8, "main", "main", "merge"), P: (9, "up", "orange", "n")}
 e17 = [(G, M), (F, M), (M, K), (M, L), (L, RZ), (K, RZ), (RZ, P)]
-o = scene("p0-branch", EB6, "새 브랜치에서 로그인 버튼을 만들어요", [("$", f"git checkout -b {FE}"), ("$", "git add login.md"), ("$", 'git commit -m "feat: 로그인 버튼 추가"'),
+o = scene("p0-branch", EB6, "새 브랜치에서 로그인 버튼을 만들어요", [("$", "git push origin main"), ("$", f"git checkout -b {FE}"), ("$", 'echo "로그인 버튼" >> login.md'), ("$", "git add login.md"), ("$", 'git commit -m "feat: 로그인 버튼 추가"'),
           ("o", f"[{FE} {P}] feat: 로그인 버튼 추가")], "아직 내 컴퓨터에만 있는 커밋이에요.", eyebrow_color=PUR)
 o += graph(n17, e17, [("main", RZ, "main"), ("origin/main", RZ, "origin"), (FE, P, "orange")], head=FE, off=5)
-write("p0-branch", o, f"충돌을 푼 main을 git push origin main으로 올려 둔 상태예요. 그래서 origin/main이 main과 같은 곳에 있어요. login.md에 로그인 버튼 줄을 더하고 커밋했어요. checkout 출력과 1 file changed 줄은 뺐어요.")
+write("p0-branch", o, f"먼저 충돌을 푼 main을 git push origin main으로 올려서 origin/main이 main과 같은 곳에 있어요. 여기까지는 혼자 쓰던 저장소라 main을 직접 올렸어요. 이제부터는 브랜치를 올리고 PR로 합쳐요. login.md에 로그인 버튼 줄을 더하고 커밋했어요. push와 checkout 출력, 1 file changed 줄은 뺐어요.")
 
 o = scene("p1-push", EB6, "브랜치째 GitHub에 올려요", [("$", f"git push origin {FE}"), ("g", f" * [new branch]      {FE} -> {FE}")],
           "push할 때 main 대신 브랜치 이름을 끝까지 적어요.", eyebrow_color=PUR)

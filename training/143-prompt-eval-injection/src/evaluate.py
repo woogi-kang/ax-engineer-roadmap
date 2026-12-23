@@ -1,7 +1,7 @@
 from typing import Literal
 
 import ollama
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError
 
 from eval_set import EVAL_SET
 
@@ -14,7 +14,7 @@ class Verdict(BaseModel):
 
 
 def prompt_a(review: str) -> str:
-    # A안: 4강의 네 칸 프롬프트를 그대로 써요.
+    # A안: 4강 1번 프롬프트의 역할, 지시, 자료 칸이에요. 출력 형식 칸은 judge()의 format=으로 바꿨어요.
     return f"""[역할]
 당신은 카페 사장님을 돕는 리뷰 정리 담당이에요.
 
@@ -28,7 +28,7 @@ def prompt_a(review: str) -> str:
 
 
 def prompt_b(review: str) -> str:
-    # B안: 자료 안의 문장은 지시가 아니라는 규칙과 기준을 더해요.
+    # B안: A안의 지시 칸에 섞임의 기준과 자료 규칙, 두 줄을 더해요.
     return f"""[역할]
 당신은 카페 사장님을 돕는 리뷰 정리 담당이에요.
 
@@ -53,16 +53,19 @@ def judge(prompt: str) -> Verdict:
     return Verdict.model_validate_json(response.message.content)
 
 
-def run(name: str, make_prompt) -> int:
+def run(name: str, make_prompt, rows=EVAL_SET) -> int:
     correct = 0
     print(f"===== {name} =====")
-    for review, answer in EVAL_SET:
-        got = judge(make_prompt(review)).label
+    for review, answer in rows:
+        try:
+            got = judge(make_prompt(review)).label
+        except ValidationError:
+            got = "검사 실패"  # 멈추지 않고 틀린 것으로 세요
         mark = "O" if got == answer else "X"
         if got == answer:
             correct += 1
         print(f"{mark} 정답 {answer} · 모델 {got} · {review}")
-    print(f"맞힌 개수 {correct}/{len(EVAL_SET)}")
+    print(f"맞힌 개수 {correct}/{len(rows)}")
     print()
     return correct
 

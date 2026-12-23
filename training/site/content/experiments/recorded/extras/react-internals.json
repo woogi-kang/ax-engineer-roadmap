@@ -1,0 +1,58 @@
+[
+{
+"count": [
+{"vars":[["count","0"],["label.props.children","\"0잔\""]],"queue":[],"comps":[],"screen":[{"id":1,"kind":"text","text":"0잔"},{"id":2,"kind":"button","text":"담기"}],"title":"0잔 담음","log":[]},
+{"vars":[["count","0"],["label.props.children","\"0잔\""]],"queue":[],"comps":[],"screen":[{"id":1,"kind":"text","text":"0잔"},{"id":2,"kind":"button","text":"담기"}],"title":"0잔 담음","log":[]},
+{"vars":[["count","1"]],"queue":[],"comps":[],"screen":[{"id":1,"kind":"text","text":"0잔"},{"id":2,"kind":"button","text":"담기"}],"title":"0잔 담음","log":[]},
+{"vars":[["count","1"],["label.props.children","\"1잔\""]],"queue":[],"comps":[],"screen":[{"id":1,"kind":"text","text":"0잔"},{"id":2,"kind":"button","text":"담기"}],"title":"0잔 담음","log":[]},
+{"vars":[["count","1"],["label.props.children","\"1잔\""]],"queue":[],"comps":[],"screen":[{"id":1,"kind":"text","text":"1잔"},{"id":2,"kind":"button","text":"담기"}],"title":"0잔 담음","log":[]},
+{"vars":[["count","1"],["label.props.children","\"1잔\""]],"queue":[],"comps":[],"screen":[{"id":1,"kind":"text","text":"1잔"},{"id":2,"kind":"button","text":"담기"}],"title":"1잔 담음","log":[]}
+],
+"fixed": [
+{"vars":[["count","0"],["label.props.children","\"우리 카페\""]],"queue":[],"comps":[],"screen":[{"id":1,"kind":"text","text":"우리 카페"},{"id":2,"kind":"button","text":"담기"}],"title":"0잔 담음","log":[]},
+{"vars":[["count","0"],["label.props.children","\"우리 카페\""]],"queue":[],"comps":[],"screen":[{"id":1,"kind":"text","text":"우리 카페"},{"id":2,"kind":"button","text":"담기"}],"title":"0잔 담음","log":[]},
+{"vars":[["count","1"]],"queue":[],"comps":[],"screen":[{"id":1,"kind":"text","text":"우리 카페"},{"id":2,"kind":"button","text":"담기"}],"title":"0잔 담음","log":[]},
+{"vars":[["count","1"],["label.props.children","\"우리 카페\""]],"queue":[],"comps":[],"screen":[{"id":1,"kind":"text","text":"우리 카페"},{"id":2,"kind":"button","text":"담기"}],"title":"0잔 담음","log":[]},
+{"vars":[["count","1"],["label.props.children","\"우리 카페\""]],"queue":[],"comps":[],"screen":[{"id":1,"kind":"text","text":"우리 카페"},{"id":2,"kind":"button","text":"담기"}],"title":"0잔 담음","log":[]},
+{"vars":[["count","1"],["label.props.children","\"우리 카페\""]],"queue":[],"comps":[],"screen":[{"id":1,"kind":"text","text":"우리 카페"},{"id":2,"kind":"button","text":"담기"}],"title":"1잔 담음","log":[]}
+]
+},
+{
+"value|value": [
+{"vars":[["count","0"]],"queue":[],"comps":[],"screen":[{"id":1,"kind":"text","text":"0잔"},{"id":2,"kind":"button","text":"+3"}],"title":"my-cafe","log":[]},
+{"vars":[["count","0"]],"queue":[],"comps":[],"screen":[{"id":1,"kind":"text","text":"0잔"},{"id":2,"kind":"button","text":"+3"}],"title":"my-cafe","log":[]},
+{"vars":[["count","0"]],"queue":[{"code":"setCount(count + 1)","value":"1"}],"comps":[],"screen":[{"id":1,"kind":"text","text":"0잔"},{"id":2,"kind":"button","text":"+3"}],"title":"my-cafe","log":[]},
+{"vars":[["count","0"]],"queue":[{"code":"setCount(count + 1)","value":"1"},{"code":"setCount(count + 1)","value":"1"}],"comps":[],"screen":[{"id":1,"kind":"text","text":"0잔"},{"id":2,"kind":"button","text":"+3"}],"title":"my-cafe","log":[]},
+{"vars":[["count","0"]],"queue":[{"code":"setCount(count + 1)","value":"1"},{"code":"setCount(count + 1)","value":"1"},{"code":"setCount(count + 1)","value":"1"}],"comps":[],"screen":[{"id":1,"kind":"text","text":"0잔"},{"id":2,"kind":"button","text":"+3"}],"title":"my-cafe","log":[]},
+{"vars":[["count","1"]],"queue":[{"code":"setCount(count + 1)","value":"1","from":"0","to":"1"},{"code":"setCount(count + 1)","value":"1","from":"1","to":"1"},{"code":"setCount(count + 1)","value":"1","from":"1","to":"1"}],"comps":[],"screen":[{"id":1,"kind":"text","text":"0잔"},{"id":2,"kind":"button","text":"+3"}],"title":"my-cafe","log":[]},
+{"vars":[["count","1"]],"queue":[{"code":"setCount(count + 1)","value":"1","from":"0","to":"1"},{"code":"setCount(count + 1)","value":"1","from":"1","to":"1"},{"code":"setCount(count + 1)","value":"1","from":"1","to":"1"}],"comps":[],"screen":[{"id":1,"kind":"text","text":"1잔"},{"id":2,"kind":"button","text":"+3"}],"title":"my-cafe","log":[]}
+],
+"fn|value": [
+{"vars":[["count","0"]],"queue":[],"comps":[],"screen":[{"id":1,"kind":"text","text":"0잔"},{"id":2,"kind":"button","text":"+3"}],"title":"my-cafe","log":[]},
+{"vars":[["count","0"]],"queue":[],"comps":[],"screen":[{"id":1,"kind":"text","text":"0잔"},{"id":2,"kind":"button","text":"+3"}],"title":"my-cafe","log":[]},
+{"vars":[["count","0"]],"queue":[{"code":"setCount((c) => c + 1)"}],"comps":[],"screen":[{"id":1,"kind":"text","text":"0잔"},{"id":2,"kind":"button","text":"+3"}],"title":"my-cafe","log":[]},
+{"vars":[["count","0"]],"queue":[{"code":"setCount((c) => c + 1)"},{"code":"setCount(count + 1)","value":"1"}],"comps":[],"screen":[{"id":1,"kind":"text","text":"0잔"},{"id":2,"kind":"button","text":"+3"}],"title":"my-cafe","log":[]},
+{"vars":[["count","0"]],"queue":[{"code":"setCount((c) => c + 1)"},{"code":"setCount(count + 1)","value":"1"},{"code":"setCount((c) => c + 1)"}],"comps":[],"screen":[{"id":1,"kind":"text","text":"0잔"},{"id":2,"kind":"button","text":"+3"}],"title":"my-cafe","log":[]},
+{"vars":[["count","2"]],"queue":[{"code":"setCount((c) => c + 1)","from":"0","to":"1"},{"code":"setCount(count + 1)","value":"1","from":"1","to":"1"},{"code":"setCount((c) => c + 1)","from":"1","to":"2"}],"comps":[],"screen":[{"id":1,"kind":"text","text":"0잔"},{"id":2,"kind":"button","text":"+3"}],"title":"my-cafe","log":[]},
+{"vars":[["count","2"]],"queue":[{"code":"setCount((c) => c + 1)","from":"0","to":"1"},{"code":"setCount(count + 1)","value":"1","from":"1","to":"1"},{"code":"setCount((c) => c + 1)","from":"1","to":"2"}],"comps":[],"screen":[{"id":1,"kind":"text","text":"2잔"},{"id":2,"kind":"button","text":"+3"}],"title":"my-cafe","log":[]}
+],
+"value|fn": [
+{"vars":[["count","0"]],"queue":[],"comps":[],"screen":[{"id":1,"kind":"text","text":"0잔"},{"id":2,"kind":"button","text":"+3"}],"title":"my-cafe","log":[]},
+{"vars":[["count","0"]],"queue":[],"comps":[],"screen":[{"id":1,"kind":"text","text":"0잔"},{"id":2,"kind":"button","text":"+3"}],"title":"my-cafe","log":[]},
+{"vars":[["count","0"]],"queue":[{"code":"setCount(count + 1)","value":"1"}],"comps":[],"screen":[{"id":1,"kind":"text","text":"0잔"},{"id":2,"kind":"button","text":"+3"}],"title":"my-cafe","log":[]},
+{"vars":[["count","0"]],"queue":[{"code":"setCount(count + 1)","value":"1"},{"code":"setCount((c) => c + 1)"}],"comps":[],"screen":[{"id":1,"kind":"text","text":"0잔"},{"id":2,"kind":"button","text":"+3"}],"title":"my-cafe","log":[]},
+{"vars":[["count","0"]],"queue":[{"code":"setCount(count + 1)","value":"1"},{"code":"setCount((c) => c + 1)"},{"code":"setCount(count + 1)","value":"1"}],"comps":[],"screen":[{"id":1,"kind":"text","text":"0잔"},{"id":2,"kind":"button","text":"+3"}],"title":"my-cafe","log":[]},
+{"vars":[["count","1"]],"queue":[{"code":"setCount(count + 1)","value":"1","from":"0","to":"1"},{"code":"setCount((c) => c + 1)","from":"1","to":"2"},{"code":"setCount(count + 1)","value":"1","from":"2","to":"1"}],"comps":[],"screen":[{"id":1,"kind":"text","text":"0잔"},{"id":2,"kind":"button","text":"+3"}],"title":"my-cafe","log":[]},
+{"vars":[["count","1"]],"queue":[{"code":"setCount(count + 1)","value":"1","from":"0","to":"1"},{"code":"setCount((c) => c + 1)","from":"1","to":"2"},{"code":"setCount(count + 1)","value":"1","from":"2","to":"1"}],"comps":[],"screen":[{"id":1,"kind":"text","text":"1잔"},{"id":2,"kind":"button","text":"+3"}],"title":"my-cafe","log":[]}
+],
+"fn|fn": [
+{"vars":[["count","0"]],"queue":[],"comps":[],"screen":[{"id":1,"kind":"text","text":"0잔"},{"id":2,"kind":"button","text":"+3"}],"title":"my-cafe","log":[]},
+{"vars":[["count","0"]],"queue":[],"comps":[],"screen":[{"id":1,"kind":"text","text":"0잔"},{"id":2,"kind":"button","text":"+3"}],"title":"my-cafe","log":[]},
+{"vars":[["count","0"]],"queue":[{"code":"setCount((c) => c + 1)"}],"comps":[],"screen":[{"id":1,"kind":"text","text":"0잔"},{"id":2,"kind":"button","text":"+3"}],"title":"my-cafe","log":[]},
+{"vars":[["count","0"]],"queue":[{"code":"setCount((c) => c + 1)"},{"code":"setCount((c) => c + 1)"}],"comps":[],"screen":[{"id":1,"kind":"text","text":"0잔"},{"id":2,"kind":"button","text":"+3"}],"title":"my-cafe","log":[]},
+{"vars":[["count","0"]],"queue":[{"code":"setCount((c) => c + 1)"},{"code":"setCount((c) => c + 1)"},{"code":"setCount((c) => c + 1)"}],"comps":[],"screen":[{"id":1,"kind":"text","text":"0잔"},{"id":2,"kind":"button","text":"+3"}],"title":"my-cafe","log":[]},
+{"vars":[["count","3"]],"queue":[{"code":"setCount((c) => c + 1)","from":"0","to":"1"},{"code":"setCount((c) => c + 1)","from":"1","to":"2"},{"code":"setCount((c) => c + 1)","from":"2","to":"3"}],"comps":[],"screen":[{"id":1,"kind":"text","text":"0잔"},{"id":2,"kind":"button","text":"+3"}],"title":"my-cafe","log":[]},
+{"vars":[["count","3"]],"queue":[{"code":"setCount((c) => c + 1)","from":"0","to":"1"},{"code":"setCount((c) => c + 1)","from":"1","to":"2"},{"code":"setCount((c) => c + 1)","from":"2","to":"3"}],"comps":[],"screen":[{"id":1,"kind":"text","text":"3잔"},{"id":2,"kind":"button","text":"+3"}],"title":"my-cafe","log":[]}
+]
+}
+]

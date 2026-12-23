@@ -3,4 +3,4 @@
 [도구] Skill {"skill": "order-check"}
 [결과] Launching skill: order-check
 [답] 주문 합계는 9,500원이에요.
-[기록] 모델 호출 3번, 마지막 입력 11,495토큰
+[기록] 주고받기 3번, 입력 합계 11,495토큰

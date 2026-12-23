@@ -122,7 +122,7 @@ JL = F("data/menus.json")
 cj, cjh, cjl = code_card(X1, 640, 864, [C(JL[2].replace(' , "image": "/images/latte.jpg"}', ' … }'))], 22, rise(5), title="menus.json", lang="{ }", path="5.2초 뒤 data › menus.json")
 o.append(cj)
 o.append(tag(X1, 640 + cjh + 44, "판매 중으로 바꾸려다 처음과 같은 품절로 끝나요", FILEC, 5, 26, lead=False))
-W("why3", o, "버튼이 2초 넘게 그대로라서 안 눌린 줄 알고 0.7초에 한 번 더 눌렀어요. Next.js는 한 화면에서 Server Action을 한 번에 하나씩 보내서, 두 번째 요청은 첫 답이 온 " + f"{sec_(R2['start'])}에 출발했어요. 서버는 두 번 다 저장했으니 라떼는 판매 중이 됐다가 다시 품절이 돼서, menus.json은 처음과 같은 soldOut: true로 끝났어요. 이번 실행에서 화면은 첫 답이 와도 바뀌지 않았고, 5.2초 동안 내내 품절이었어요. 하늘이 판매 중으로 바꾸려던 라떼가 그대로 품절인 거예요. 오른쪽 막대는 Chromium이 그때 보낸 두 요청의 시작과 끝이에요." + SHOT + DLY)
+W("why3", o, "버튼이 2초 넘게 그대로라서 안 눌린 줄 알고 0.7초에 한 번 더 눌렀어요. Next.js는 한 화면에서 Server Action을 한 번에 하나씩 보내서, 두 번째 요청은 첫 답이 온 " + f"{sec_(R2['start'])}에 출발했어요. 서버는 두 번 다 저장했으니 라떼는 판매 중이 됐다가 다시 품절이 돼서, menus.json은 처음과 같은 soldOut: true로 끝났어요. 이번 실행에서 화면은 첫 답이 와도 바뀌지 않았고, 5.2초 동안 내내 품절이었어요. 점장이 판매 중으로 바꾸려던 라떼가 그대로 품절이에요. 오른쪽 막대는 Chromium이 그때 보낸 두 요청의 시작과 끝이에요." + SHOT + DLY)
 
 # big picture
 o = [sec("big")] + head(P1, "먼저 바꿔 보여 주고, 서버 답이 오면 맞춰요")
@@ -355,8 +355,8 @@ o.append(tag(1184, 520 + hh2 + 40, "답이 오면 저장하는 중만 사라져�
 o.append(run_off(3))
 o.append(e1.lsp(3, e1.find("useOptimistic(soldOut)"), bar=OPT))
 o.append(tag(1184, 820, "set은 startTransition 안에서 불러요", OPT, 4, 26, lead=False, w=620))
-o.append(why("transition 밖에서 set하면 React가 경고하고 값이 바로 돌아가요", 5))
-W("op2", o, "toggle 안을 순서대로 따라가요. startTransition에 넘긴 함수가 시작되면 먼저 setOptimisticSoldOut(!optimisticSoldOut)으로 화면에 그릴 값을 뒤집어요. 그래서 누르자마자 버튼이 판매 중으로 바뀌고, 같은 transition 때문에 저장하는 중도 함께 떠요. 그다음 await toggleSoldOut(id)로 서버를 기다려요. 답이 오면 transition이 끝나 optimistic 값은 사라지지만, 새 props도 판매 중이라 버튼은 그대로이고 저장하는 중만 사라져요. setOptimisticSoldOut은 startTransition 안에서 불러야 해요. 밖에서 부르면 React가 콘솔에 경고를 찍고 값이 곧바로 원래대로 돌아가요." + SHOT + EDIT)
+o.append(why("transition 밖에서 set하면 React가 경고해요. 값이 언제 돌아갈지 보장되지 않아요", 5))
+W("op2", o, "toggle 안을 순서대로 따라가요. startTransition에 넘긴 함수가 시작되면 먼저 setOptimisticSoldOut(!optimisticSoldOut)으로 화면에 그릴 값을 뒤집어요. 그래서 누르자마자 버튼이 판매 중으로 바뀌고, 같은 transition 때문에 저장하는 중도 함께 떠요. 그다음 await toggleSoldOut(id)로 서버를 기다려요. 답이 오면 transition이 끝나 optimistic 값은 사라지지만, 새 props도 판매 중이라 버튼은 그대로이고 저장하는 중만 사라져요. setOptimisticSoldOut은 startTransition 안에서 불러야 해요. 밖에서 부르면 React가 콘솔에 경고를 찍어요. 먼저 바꾼 값이 답이 올 때까지 남아 있다고 믿을 수도 없어요." + SHOT + EDIT)
 
 # op3: timeline compared with useTransition alone
 o = [sec("op3")] + head(P4, "0.03초에 바뀌고, 2.38초에 저장하는 중만 사라져요")

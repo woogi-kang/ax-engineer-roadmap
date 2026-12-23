@@ -788,8 +788,8 @@ class Deck:
             warn("trouble", "table may run off the slide")
         self.save("trouble", o, notes)
 
-    def recap(self, rows, nxt, notes, eyebrow="정리"):
-        """rows: (when, what, code, color). nxt: one sentence about the next chapter."""
+    def recap(self, rows, nxt, notes, eyebrow="정리", head="다음 강의"):
+        """rows: (when, what, code, color). nxt: one sentence about the next chapter. head: its label (the last lesson has no next one)."""
         o = self.page("recap", eyebrow, "오늘 배운 것을 언제 쓰나요")
         rr = []
         # the middle column grows with its longest name; the first column gives the room back
@@ -805,7 +805,7 @@ class Deck:
         o.append(f'<div{STAGGER(1, 70)} style="position:absolute;left:96px;top:200px;width:1728px;display:flex;flex-direction:column">' + "".join(rr) + '</div>')
         ny = 200 + len(rows) * 84 + 60
         o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:{ny}px;width:1728px;height:150px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:28px;padding:0 36px">'
-                 + p(f"font-size:28px;font-weight:700;color:{RC};white-space:nowrap", "다음 강의") + p(f"font-size:28px;line-height:1.45;color:{INK};word-break:keep-all", e(nxt)) + '</div>')
+                 + p(f"font-size:28px;font-weight:700;color:{RC};white-space:nowrap", head) + p(f"font-size:28px;line-height:1.45;color:{INK};word-break:keep-all", e(nxt)) + '</div>')
         if ny + 150 > 1040:
             warn("recap", "too many rows")
         self.save("recap", o, notes)

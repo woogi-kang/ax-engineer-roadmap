@@ -6,11 +6,18 @@ import HtmlCell, { type HtmlView } from "./HtmlCell";
 import DomCell, { type DomView } from "./DomCell";
 import ReactCell, { type ReactView } from "./ReactCell";
 import type { Kind } from "./engine";
+import { renderInline } from "@/lib/inline";
 
-export type PartView = { name: string; cells: (ViewCell | ReplayView | HtmlView | DomView | ReactView)[] };
+export type AnyCell =
+  | ({ kind: Kind; size: string } & ViewCell)
+  | ({ kind: "replay" } & ReplayView)
+  | ({ kind: "html" } & HtmlView)
+  | ({ kind: "dom" } & DomView)
+  | ({ kind: "react" } & ReactView);
+export type PartView = { name: string; cells: AnyCell[] };
 
 /** 파트 고르기 버튼과 그 파트의 실습 칸들 */
-export default function PracticeBox({ dir, kind, parts, size }: { dir: string; kind: Kind | "replay" | "html" | "dom" | "react"; parts: PartView[]; size: string }) {
+export default function PracticeBox({ dir, parts }: { dir: string; parts: PartView[] }) {
   const [pick, setPick] = useState(0);
   const [all, setAll] = useState(false);
   const part = parts[pick];
@@ -26,7 +33,7 @@ export default function PracticeBox({ dir, kind, parts, size }: { dir: string; k
                 setAll(false);
               }}
             >
-              {p.name}
+              <span dangerouslySetInnerHTML={{ __html: renderInline(p.name) }} />
               <span className="muted"> {p.cells.length}</span>
             </button>
           ))}
@@ -34,16 +41,16 @@ export default function PracticeBox({ dir, kind, parts, size }: { dir: string; k
       )}
       <div className="pc-list" role="tabpanel">
         {list.map((c) =>
-          kind === "html" ? (
-            <HtmlCell key={c.id} cell={c as HtmlView} />
-          ) : kind === "dom" ? (
-            <DomCell key={c.id} cell={c as DomView} />
-          ) : kind === "react" ? (
-            <ReactCell key={c.id} cell={c as ReactView} />
-          ) : kind === "replay" ? (
-            <ReplayCell key={c.id} cell={c as ReplayView} />
+          c.kind === "html" ? (
+            <HtmlCell key={c.id} cell={c} />
+          ) : c.kind === "dom" ? (
+            <DomCell key={c.id} cell={c} />
+          ) : c.kind === "react" ? (
+            <ReactCell key={c.id} cell={c} />
+          ) : c.kind === "replay" ? (
+            <ReplayCell key={c.id} cell={c} />
           ) : (
-            <PracticeCell key={c.id} dir={dir} kind={kind} cell={c as ViewCell} size={size} />
+            <PracticeCell key={c.id} dir={dir} kind={c.kind} cell={c} size={c.size} />
           )
         )}
       </div>

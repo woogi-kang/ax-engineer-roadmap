@@ -28,7 +28,7 @@
 | `WHERE`(`AND` `OR` `IN` `LIKE` `IS NULL`), `AS`, `ORDER BY`, `TIME` 자료형 | 1강 |
 | 파이썬 `if`, `elif`, `else`와 한 줄 `if else` | 파이썬 프로그래밍 6강 |
 
-Docker와 데이터베이스 7강에서 켠 `my-pg` 컨테이너를 그대로 써요. 컨테이너가 없으면 먼저 켜요.
+Docker와 데이터베이스 7강에서 켠 `my-pg` 컨테이너를 그대로 써요. Windows Git Bash에서는 Docker와 데이터베이스 2강처럼 새 창마다 `export MSYS_NO_PATHCONV=1`을 먼저 쳐요. 이 줄이 없으면 아래 `/tmp/sports.sql` 같은 컨테이너 안 경로가 Windows 경로로 바뀌어서 파일을 못 찾아요. 컨테이너가 없으면 먼저 켜요. `shop_demo`가 이미 있어서 `already exists`가 나오면 그대로 다음으로 가요.
 
 ```bash
 docker run -d --name my-pg -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 -v pgdata:/var/lib/postgresql postgres:18
@@ -205,6 +205,7 @@ SELECT name, email FROM members WHERE region = '구로구' ORDER BY email DESC N
 - 첫 `WHEN`을 `birth_year < 2000 THEN '일반'`으로 바꿔서 1958년생 전소율이 무엇을 받는지 봐요.
 - 강좌를 난이도(초급, 중급, 고급) 순서로 세워요. `ORDER BY level`과 `ORDER BY CASE WHEN level = '초급' THEN 1 WHEN level = '중급' THEN 2 ELSE 3 END`를 비교해요.
 - 시작 시각으로 새벽(7시 전), 오전(12시 전), 오후(18시 전), 저녁을 붙인 시간표를 만들어요.
+- 슬라이드 31쪽의 문자 명단에서 괄호를 빼고 다시 쳐요. 3줄이 7줄로 늘고, 마포구가 아닌 회원이 섞이는지 `region` 열로 확인해요.
 
 ## 명령어 요약
 
@@ -224,6 +225,7 @@ SELECT name, email FROM members WHERE region = '구로구' ORDER BY email DESC N
 
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
+| Git Bash에서 `C:/`로 시작하는 경로와 `No such file or directory`가 나와요 | Git Bash가 `/tmp/sports.sql`을 Windows 경로로 바꿨어요 | `export MSYS_NO_PATHCONV=1` |
 | 결과에 다른 종목이 섞여 나와요 | `AND`와 `OR`를 괄호 없이 섞었어요 | `OR` 쪽을 괄호로 묶어요 |
 | `ERROR:  syntax error at or near "AS"` | `CASE`를 `END`로 닫지 않았어요 | `AS` 앞에 `END`를 넣어요 |
 | `ERROR:  invalid input syntax for type integer: "고가"` | `THEN`과 `ELSE` 값의 자료형이 달라요 | 둘 다 글자(`'-'`)나 둘 다 숫자로 맞춰요 |

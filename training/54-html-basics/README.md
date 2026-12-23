@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/54-html-basics/html-basics-slides.html) · [PDF 받기](https://axroadmap.com/decks/54-html-basics/html-basics-slides.pdf) | [머신러닝 기초 6강 · 로지스틱 회귀](../53-logistic-regression) | [HTML과 CSS 2강 · 텍스트 태그](../55-html-text) |
+| [브라우저로 열기](https://axroadmap.com/decks/54-html-basics/html-basics-slides.html) · [PDF 받기](https://axroadmap.com/decks/54-html-basics/html-basics-slides.pdf) | [머신러닝 기초 7강 · 분류 모델 채점하기](../179-classification-metrics) | [HTML과 CSS 2강 · 텍스트 태그](../55-html-text) |
 
 <!-- /curriculum:top -->
 
@@ -55,7 +55,7 @@ VS Code에서 저장 ──▶ ~/profile/index.html ──▶ Live Preview 서�
 - 태그는 꺾쇠 안의 이름이에요. `<h1>김하늘</h1>`에서 `<h1>`이 여는 태그, `</h1>`이 닫는 태그, 김하늘이 내용이고, 세 개를 합쳐 요소라고 불러요.
 - 속성은 여는 태그 안에 `이름="값"`으로 적어요. `<meta charset="UTF-8" />`처럼 내용이 없는 빈 요소는 닫는 태그가 없어요.
 - 뼈대는 상자 안의 상자예요. `html` 안에 `head`(글자 방식, 탭 제목)와 `body`(화면에 나올 내용)가 들어 있어요.
-- 브라우저는 들여쓰기를 무시해요. 상자는 여는 태그와 닫는 태그가 정해요. 들여 쓰는 건 사람이 읽기 위해서예요.
+- 브라우저는 줄 앞의 칸을 무시해요. 글 안의 줄바꿈은 한 칸이 돼요. 상자는 여는 태그와 닫는 태그가 정해요. 들여 쓰는 건 사람이 읽기 위해서예요.
 - Prettier는 저장할 때 `<!DOCTYPE html>`을 `<!doctype html>`로, `<meta ...>`를 `<meta ... />`로 바꾸고 두 칸씩 들여 써요. 뜻은 같아요.
 
 ## 실습
@@ -114,7 +114,7 @@ VS Code에서 File > Open Folder로 `profile` 폴더를 열고, EXPLORER의 새 
 `index.html`에 `!`를 치고 `Tab`을 누르면 Emmet이 뼈대를 채워요. 저장하면 Prettier가 정리해요. 그다음 세 군데를 고쳐요.
 
 1. `lang="en"`을 `lang="ko"`로 바꿔요.
-2. `name="viewport"`가 적힌 `meta` 줄을 지워요. 휴대폰 화면용 설정이라 이 과정에서는 다루지 않아요.
+2. `name="viewport"`가 적힌 `meta` 줄을 지워요. 휴대폰 화면용 설정이에요. 11강에서 다시 넣으니 지금은 지워요.
 3. `<title>Document</title>`을 내 페이지 제목으로 바꿔요.
 
 `body`에 주석, 이름, 소개를 적고 저장하면 이렇게 돼요.
@@ -138,12 +138,16 @@ VS Code에서 File > Open Folder로 `profile` 폴더를 열고, EXPLORER의 새 
 
 ### 5. 브라우저로 열기
 
-1. 편집기 오른쪽 위 Show Preview 버튼을 눌러 Live Preview 서버를 켜요. VS Code 안에 `127.0.0.1:3000/index.html`이 열려요.
+1. 편집기 오른쪽 위 Show Preview 버튼을 눌러 Live Preview 서버를 켜요. VS Code 안에 페이지가 열려요. 주소가 `127.0.0.1:3000/index.html`로 시작하는지 봐요. 뒤에 `?vscode-livepreview=true`가 붙어도 괜찮아요.
 2. `index.html` 탭을 앞에 두고 F5를 눌러요. Mac에서 F5가 다른 기능이면 `fn`+F5예요.
 3. Chrome 새 창의 주소가 `127.0.0.1:3000/index.html`이고 탭 이름이 페이지 제목인지 봐요.
-4. F12(Mac `Cmd+Option+I`)로 개발자 도구, Ctrl+U(Mac `Cmd+Option+U`)로 소스 보기를 열어 봐요.
+4. F12(Mac `Cmd+Option+I`)로 개발자 도구, Ctrl+U(Mac `Cmd+Option+U`)로 소스 보기를 열어 봐요. 소스 3번 줄의 `<head>` 뒤에 적은 적 없는 `<script ... src="/___vscode_livepreview_injected_script">`가 있어요. 코드를 고치면 화면이 따라 바뀌게 하려고 Live Preview가 보낼 때만 더하는 줄이에요. 내 파일에는 없으니 그대로 둬요.
+5. `index.html`에서 `</h1>`을 지우고 저장해요. Chrome에서 새로고침하고 F12와 Ctrl+U를 나란히 봐요. 소스 보기에는 `p`가 `h1` 아랫줄에 적혀 있고, 개발자 도구에서는 `p`가 `h1` 상자 안에 들어가 있어요. 브라우저가 `h1`이 끝나는 자리를 못 찾은 거예요.
+6. VS Code 오른쪽 아래의 Prettier를 눌러요. 출력 창에 `SyntaxError: Unexpected closing tag "body"`가 있어요. 닫는 태그가 빠지면 저장해도 줄이 정리되지 않아요. `</h1>`을 다시 넣고 저장해요.
 
 ### 6. 카페 하루 페이지
+
+`profile`을 연 VS Code 창을 먼저 닫아요. Live Preview가 3000번을 계속 쓰고 있으면 F5를 눌러도 프로필이 나와요.
 
 `~/cafe-site` 폴더를 새로 만들어 열고, `profile`의 `.vscode` 폴더를 통째로 복사해 넣어요. `index.html`을 같은 방법으로 만들면 [examples/cafe-site/index.html](examples/cafe-site/index.html)처럼 돼요. Docker와 데이터베이스 3강의 `~/cafe`와는 다른 폴더예요.
 
@@ -181,7 +185,9 @@ VS Code에서 File > Open Folder로 `profile` 폴더를 열고, EXPLORER의 새 
 | `ERR_CONNECTION_REFUSED`, 127.0.0.1에서 연결을 거부했습니다 | Live Preview 서버가 꺼져 있어요 | Show Preview로 서버를 켜고 다시 F5 |
 | F5를 누르면 Select debugger 목록이 떠요 | 폴더를 안 열었거나 `launch.json`이 `.vscode` 밖에 있어요 | `Esc`, File > Open Folder로 폴더 열기, `.vscode/launch.json` 확인 |
 | `There are multiple formatters for 'HTML' files. One of them should be configured as default formatter.` | 기본 포매터를 고르지 않았어요 | Configure...에서 Prettier - Code formatter 고르기 |
-| 저장해도 들여쓰기가 그대로예요 | Format On Save가 꺼져 있어요 | 설정에서 Editor: Format On Save 체크 |
+| 저장해도 들여쓰기가 그대로예요 | 닫는 태그가 빠져서 Prettier가 멈췄어요 | 오른쪽 아래 Prettier를 눌러 `Unexpected closing tag`를 확인하고, 적힌 줄의 위쪽에서 빠진 닫는 태그 찾기 |
+| 저장해도 들여쓰기가 그대로이고 Prettier에 오류도 없어요 | Format On Save가 꺼져 있어요 | 설정에서 Editor: Format On Save 체크 |
+| F5를 눌렀는데 다른 폴더의 페이지가 나와요 | 먼저 연 VS Code 창이 3000번을 쓰고 있어요 | 다른 VS Code 창을 닫고, 지금 창에서 Show Preview를 다시 눌러 주소가 `127.0.0.1:3000`인지 보기 |
 
 ## 강사용
 
@@ -190,7 +196,7 @@ VS Code에서 File > Open Folder로 `profile` 폴더를 열고, EXPLORER의 새 
 
 - 수업 예제의 `<!DOCTYPE html>`은 Prettier 3가 저장할 때 `<!doctype html>`로 바꿔서, 덱과 예제 파일은 소문자로 적었어요. 뜻은 같다고 덱에서 밝혀요(10쪽).
 - 구성안의 "위쪽 폴더를 열어 404" 오류는 Live Preview가 연 폴더 전체를 맡아서 그대로는 나지 않아요. 대신 "폴더를 안 열고 F5"(디버거 고르기 목록)를 오류 장에 넣었어요(33쪽).
-- Emmet이 채우는 `viewport` 줄은 반응형이라 이 과정에서 다루지 않고 지우게 했어요(18쪽).
+- Emmet이 채우는 `viewport` 줄은 여기서 지우고 반응형을 배우는 11강에서 다시 넣어요(18쪽).
 - 오늘 과제의 프로필 예시 이름은 김하늘, 두 번째 예제는 카페 하루예요. 2~6강도 같은 이름을 이어서 써요.
 
 </details>
@@ -198,7 +204,7 @@ VS Code에서 File > Open Folder로 `profile` 폴더를 열고, EXPLORER의 새 
 <details>
 <summary>어떻게 만들었는지</summary>
 
-- 브라우저 화면(메모, 태그, 프로필, 들여쓰기 비교, charset 깨짐, 닫는 태그 빠짐, 소스 보기, 카페)은 `tools/shots.js`가 연습용 서버(127.0.0.1:3000)와 Chromium으로 실제로 찍었어요. 창 틀과 주소 막대는 그림이에요.
+- 브라우저 화면(메모, 태그, 프로필, 들여쓰기 비교, charset 깨짐, 닫는 태그 빠짐, 소스 보기, 카페)은 `tools/shots.js`가 연습용 서버(127.0.0.1:3000)와 Chromium으로 실제로 찍었어요. 창 틀과 주소 막대는 그림이에요. 소스 보기는 Live Preview 0.4.20이 `<head>` 뒤에 더하는 script 줄을 연습용 서버도 똑같이 더해서 찍었어요.
 - charset 깨짐은 글자 방식을 알려 주지 않는 연습용 서버 주소(`/bare/`)로 찍었어요. 파일을 더블클릭해서 열면 Chrome이 UTF-8로 짐작해서 멀쩡하게 보였어요.
 - Prettier 전후 출력은 `tools/demo.sh`가 Prettier 3.10.1로 실제로 실행했어요(`tools/demo.log`).
 - VS Code 화면, Live Preview 창, 개발자 도구, Chrome 연결 오류 화면은 실제 화면을 보고 그렸어요. 연결 오류 화면은 자동 캡처에서 빈 화면으로 찍혀서 그렸어요.
@@ -226,7 +232,7 @@ html-basics-slides.html         배포용 HTML
 html-basics-slides.pdf          슬라이드 PDF
 ```
 
-출력은 `bash tools/demo.sh /tmp/새폴더 > tools/demo.log 2>&1`, 화면은 `node tools/shots.js`로 다시 만들어요. 공용 도구는 맨 위 [tools/](../tools)에 있어요. 명령은 이 폴더에서 쳐요.
+출력은 `bash tools/demo.sh /tmp/새폴더 > tools/demo.log 2>&1`, 화면은 `node tools/shots.js`로 다시 만들어요. 몇 장만 다시 찍을 땐 `node tools/shots.js source cafe`처럼 이름을 적어요. 공용 도구는 맨 위 [tools/](../tools)에 있어요. 명령은 이 폴더에서 쳐요.
 
 ```bash
 python3 tools/gen.py slides
@@ -242,6 +248,6 @@ node ../tools/export.js slides html-basics-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 머신러닝 기초 6강 · 로지스틱 회귀](../53-logistic-regression) · [커리큘럼](../README.md) · [다음: HTML과 CSS 2강 · 텍스트 태그 →](../55-html-text)
+[← 이전: 머신러닝 기초 7강 · 분류 모델 채점하기](../179-classification-metrics) · [커리큘럼](../README.md) · [다음: HTML과 CSS 2강 · 텍스트 태그 →](../55-html-text)
 
 <!-- /curriculum:nav -->

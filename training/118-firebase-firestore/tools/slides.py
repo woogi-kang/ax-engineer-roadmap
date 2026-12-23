@@ -174,8 +174,9 @@ rws = [("project_id", "FIREBASE_PROJECT_ID"), ("client_email", "FIREBASE_CLIENT_
 o.append(rows_table(1230, 196, 594, cols, rws, 21, 70, 21, {(k, 1): KEYC for k in range(3)}, attrs=rise(2), mono_cols=(0, 1)))
 o.append(say(1230, 520, 594, "키는 큰따옴표로 감싸 한 줄로 붙여 넣어요. 줄바꿈은 \\n 글자로 들어가요", INK, 25, 2))
 o.append(say(1230, 650, 594, "FIRESTORE_EMULATOR_HOST가 있으면 Admin SDK가 에뮬레이터로 가요. 배포에는 넣지 않아요", FSC, 25, 3))
+o.append(caption(790, "연습용 키는 node scripts/make-demo-key.mjs가 만들어 .env.local에 네 줄로 넣어요", 3, KEYC, 26, 96, 1400))
 o.append(why("NEXT_PUBLIC_을 붙이지 않아요. 이 값은 브라우저로 보내면 안 돼요", 4))
-W("min3", o, "Next.js 9강에서 배운 대로 값은 .env.local에 둬요. 위는 저장소에 올리는 .env.example이에요. 이름만 적고 값은 비워요. 아래가 강사의 .env.local이에요. 키 파일의 project_id, client_email, private_key를 오른쪽 표처럼 세 이름으로 옮겨요. private_key는 여러 줄짜리 글이라서 큰따옴표로 감싸 한 줄로 붙여 넣어요. 키 파일에는 줄바꿈이 \\n 두 글자로 적혀 있어요. 마지막 줄 FIRESTORE_EMULATOR_HOST는 연습할 때만 넣어요. Firebase 문서에 따르면 이 값이 있으면 Admin SDK가 알아서 에뮬레이터로 가요. 그래서 오늘 실습의 키는 에뮬레이터용 가짜 키여도 돼요. 셋 다 NEXT_PUBLIC_을 붙이지 않아요. 붙이면 어떻게 되는지는 5파트에서 봐요. 키 값은 가렸어요.")
+W("min3", o, "Next.js 9강에서 배운 대로 값은 .env.local에 둬요. 위는 저장소에 올리는 .env.example이에요. 이름만 적고 값은 비워요. 아래가 강사의 .env.local이에요. 키 파일의 project_id, client_email, private_key를 오른쪽 표처럼 세 이름으로 옮겨요. private_key는 여러 줄짜리 글이라서 큰따옴표로 감싸 한 줄로 붙여 넣어요. 키 파일에는 줄바꿈이 \\n 두 글자로 적혀 있어요. 마지막 줄 FIRESTORE_EMULATOR_HOST는 연습할 때만 넣어요. Firebase 문서에 따르면 이 값이 있으면 Admin SDK가 알아서 에뮬레이터로 가요. 그래서 오늘 실습의 키는 진짜가 아니어도 돼요. 교안 실습 3의 make-demo-key.mjs가 연습용 키를 만들어 이 네 줄을 넣어 줘요. 슬라이드의 키는 가운데를 줄인 것이라 옮겨 적으면 읽지 못해요. 셋 다 NEXT_PUBLIC_을 붙이지 않아요. 붙이면 어떻게 되는지는 5파트에서 봐요.")
 
 o = [sec("min4")] + head(P2, "lib/firebase/admin.ts: 서버에서 쓰는 Firestore", BL)
 fa = ed("f118", "lib/firebase/admin.ts", 96, 184, 1100, 22, 0, 17)
@@ -282,19 +283,19 @@ o.append(why("번호를 읽고 쓰는 사이에 다른 요청이 끼어들지 �
 W("p3add", o, "메뉴 추가예요. 1강에서는 파일 전체를 읽어 가장 큰 번호에 1을 더하고 파일을 다시 썼어요. 2강에서는 runTransaction 안에서 같은 일을 해요. 먼저 tx.get으로 id가 가장 큰 문서 하나만 읽어요. orderBy id desc에 limit 1이에요. 문서가 하나도 없으면 0으로 시작해요. 그 번호에 1을 더해서 tx.create로 문서를 만들어요. create는 같은 ID의 문서가 이미 있으면 실패해요. 트랜잭션 안에서는 읽기를 모두 먼저 하고 쓰기를 나중에 해야 해요. Firebase 문서에 적힌 규칙이에요. 아래는 /admin에서 바닐라라떼 6000원을 더한 실제 화면과, 에뮬레이터에 생긴 문서 5예요. 문서 내용은 firebase.google.com/docs/firestore/manage-data/transactions를 2026년 12월에 본 기준이에요." + PRET + SHOT + EMU)
 
 o = [sec("p3race")] + head(P3, "관리자 둘이 같은 순간에 메뉴를 더하면", NXS)
-fr1 = ed("tools", "race.mjs", 96, 184, 1000, 18, 15, 21, path="tools › race.mjs · 트랜잭션 없이")
+fr1 = ed("tools", "race.mjs", 96, 184, 1000, 18, 15, 21, path="scripts › race.mjs · 트랜잭션 없이")
 fr2 = ed("tools", "race.mjs", 96, 184 + fr1.h + 20, 1000, 18, 33, 35, path="두 메뉴를 동시에 더해요")
 o += [fr1.html(), fr2.html()]
 o.append(fr1.tint(1, li(fr1, 17), 3, ERRC, 0.18))
 o.append(fr2.tint(1, li(fr2, 34), 1, NXS, 0.25))
 rr = tl("race.txt")[1:]
-rows = [("cmd", "node --env-file=.env.local race.mjs"), ("out", rr[0]), ("err", cut(rr[1], 50)), ("ok", rr[2]), ("out", rr[3]), ("ok", rr[4]), ("ok", rr[5])]
+rows = [("cmd", "node --env-file=.env.local scripts/race.mjs"), ("out", rr[0]), ("err", cut(rr[1], 50)), ("ok", rr[2]), ("out", rr[3]), ("ok", rr[4]), ("ok", rr[5])]
 th, thh, cy = term(1130, 184, 694, rows, 20, "터미널 · 경고 줄은 뺐어요")
 o.append(up(th, 2))
 o.append(tag(1130, 184 + thh + 40, "트랜잭션 없이: 둘 다 5번을 골라 하나가 실패", ERRC, 2, 24, False, w=694))
 o.append(tag(1130, 184 + thh + 100, "트랜잭션으로: 늦은 쪽이 다시 읽고 6번으로 들어가요", GR, 3, 24, False, w=694))
 o.append(caption(fr2.top + fr2.h + 40, "트랜잭션은 읽은 문서가 그사이 바뀌면 함수를 처음부터 다시 돌려요", 4, NXS, 28, w=1000))
-W("p3race", o, "트랜잭션이 정말 필요한지 실험했어요. tools의 race.mjs는 관리자 두 명이 같은 순간에 바닐라라떼와 콜드브루를 더하는 상황이에요. Promise.allSettled로 두 함수를 동시에 불러요. 먼저 트랜잭션 없이 마지막 번호를 읽고 따로 create하는 addPlain이에요. 둘 다 마지막 번호 4를 읽고 5번을 만들려고 해서, 늦은 쪽이 ALREADY_EXISTS로 실패했어요. create가 아니라 덮어쓰는 set을 썼다면 오류 없이 앞 메뉴가 사라졌을 거예요. 다음은 addMenu와 같은 트랜잭션이에요. 둘 다 성공했고 콜드브루는 5번, 바닐라라떼는 6번이에요. 늦은 쪽의 트랜잭션은 읽은 값이 바뀐 것을 알고 함수를 다시 돌렸어요. 그래서 트랜잭션 안의 함수는 여러 번 돌 수 있다고 문서에 적혀 있어요. 실패 메시지는 에뮬레이터의 문구라서 클라우드와 다를 수 있어요." + TERM)
+W("p3race", o, "트랜잭션이 정말 필요한지 실험했어요. 이 스크립트는 5번과 6번을 만들었다가 지우니, 메뉴가 네 개일 때만 돌려요. 앞 장에서 더한 바닐라라떼가 있으면 에뮬레이터 UI의 menus에서 그 문서를 먼저 지우거나, 17쪽의 삭제 버튼을 만든 뒤에 돌려요. scripts 폴더에 저장한 race.mjs는 관리자 두 명이 같은 순간에 바닐라라떼와 콜드브루를 더하는 상황이에요. Promise.allSettled로 두 함수를 동시에 불러요. 먼저 트랜잭션 없이 마지막 번호를 읽고 따로 create하는 addPlain이에요. 둘 다 마지막 번호 4를 읽고 5번을 만들려고 해서, 늦은 쪽이 ALREADY_EXISTS로 실패했어요. create가 아니라 덮어쓰는 set을 썼다면 오류 없이 앞 메뉴가 사라졌을 거예요. 다음은 addMenu와 같은 트랜잭션이에요. 둘 다 성공했고 콜드브루는 5번, 바닐라라떼는 6번이에요. 늦은 쪽의 트랜잭션은 읽은 값이 바뀐 것을 알고 함수를 다시 돌렸어요. 그래서 트랜잭션 안의 함수는 여러 번 돌 수 있다고 문서에 적혀 있어요. 실패 메시지는 에뮬레이터의 문구라서 클라우드와 다를 수 있어요." + TERM)
 
 o = [sec("p3toggle")] + head(P3, "toggleMenuSoldOut: 문서 하나의 필드만 바꿔요", NXS)
 ft = ed("f118", "data/menus.ts", 96, 184, 960, 20, 35, 48)
@@ -324,12 +325,12 @@ o.append(d3.tint(2, li(d3, 36), 1, NXS, 0.25))
 wd = win(1040, 184, 784, "admin-del", HOST + "/admin", 190, 520)
 o.append(up(wd.html(), 3))
 dl = tl("delete.txt")[1:]
-rows = [("cmd", "node --env-file=.env.local try-delete.mjs"), ("out", dl[0]), ("ok", dl[1])]
+rows = [("cmd", "node --env-file=.env.local scripts/try-delete.mjs"), ("out", dl[0]), ("ok", dl[1])]
 th, thh, cy = term(1040, wd.y + wd.h + 30, 784, rows, 20, "터미널 · 없는 99번을 지워 봐요 (경고 줄은 뺐어요)")
 o.append(up(th, 4))
 o.append(tag(1040, wd.y + wd.h + 30 + thh + 36, "Supabase 2강의 rowCount처럼 지운 개수를 알려 주지 않아요", ERRC, 4, 24, False, w=784))
 o.append(why("없는 문서를 지워도 성공해요. 꼭 있어야 하면 먼저 get으로 확인해요", 5))
-W("p3del", o, "1강에는 메뉴 지우기가 없었어요. Supabase 2강에서처럼 오늘 더해요. data/menus.ts의 deleteMenu는 문서를 가리켜 delete를 부르는 한 줄이에요. actions.ts의 removeMenu는 deleteMenu를 부르고 updateTag menus로 메뉴 캐시를 지워요. /admin 페이지는 줄마다 form을 하나 두고 action에 removeMenu.bind null, m.id를 달아요. 버튼을 누르면 그 줄의 번호로 서버 액션이 돌아요. 오른쪽은 바닐라라떼의 삭제를 누른 뒤 화면이에요. 목록이 네 개로 돌아왔어요. 아래는 없는 99번 문서를 지워 본 실험이에요. tools의 try-delete.mjs로 먼저 있는지 물어보면 false인데, 지워도 오류 없이 끝나요. Supabase 2강의 pg는 rowCount로 지운 줄 수를 알려 줬지만 Firestore의 delete는 알려 주지 않아요. 꼭 있어야 하는 경우라면 toggleMenuSoldOut처럼 먼저 읽어서 확인해요." + PRET + SHOT + TERM)
+W("p3del", o, "1강에는 메뉴 지우기가 없었어요. Supabase 2강에서처럼 오늘 더해요. data/menus.ts의 deleteMenu는 문서를 가리켜 delete를 부르는 한 줄이에요. actions.ts의 removeMenu는 deleteMenu를 부르고 updateTag menus로 메뉴 캐시를 지워요. /admin 페이지는 줄마다 form을 하나 두고 action에 removeMenu.bind null, m.id를 달아요. 버튼을 누르면 그 줄의 번호로 서버 액션이 돌아요. 오른쪽은 바닐라라떼의 삭제를 누른 뒤 화면이에요. 목록이 네 개로 돌아왔어요. 아래는 없는 99번 문서를 지워 본 실험이에요. scripts 폴더에 저장한 try-delete.mjs로 먼저 있는지 물어보면 false인데, 지워도 오류 없이 끝나요. Supabase 2강의 pg는 rowCount로 지운 줄 수를 알려 줬지만 Firestore의 delete는 알려 주지 않아요. 꼭 있어야 하는 경우라면 toggleMenuSoldOut처럼 먼저 읽어서 확인해요." + PRET + SHOT + TERM)
 
 o = [sec("p3cache")] + head(P3, "updateTag가 캐시를 지우면 한 번만 다시 읽어요", NXS)
 dv = clean(LOG["dev-f118"])
@@ -366,12 +367,12 @@ o.append(outline(2, *wr.rect(332, 205, 120, 20), GR))
 o.append(say(1130, wr.y + wr.h + 30, 694, "웹 SDK로 읽기는 돼요. 4개가 와요", BRW, 26, 2))
 o.append(say(96, 892, 1728, "그런데 seed와 /admin의 추가는 됐어요. Admin SDK는 이 규칙을 건너뛰어요", NXS, 28, 3))
 o.append(why("규칙은 브라우저를 막는 문이에요. 서버의 Admin SDK는 IAM 권한으로 들어가요", 4))
-W("p3rules", o, "firestore.rules에 menus 줄을 더해요. 11~15번째 줄이에요. 누구나 읽을 수 있고, 쓰기는 if false라서 아무도 못 해요. 1강의 손님 한마디 줄은 그대로예요. 오른쪽은 규칙을 확인하려고 만든 실험 페이지예요. 브라우저에서 웹 SDK로 menus를 읽으면 읽기 성공 문서 4개가 나와요. 그런데 이상하죠. 쓰기를 막았는데 seed 스크립트와 /admin의 메뉴 추가는 잘 됐어요. Firebase 문서에 서버용 라이브러리는 보안 규칙을 모두 건너뛴다고 적혀 있어요. 서버는 규칙 대신 Google Cloud의 IAM 권한으로 들어가요. 그래서 서비스 계정 키를 가진 쪽은 무엇이든 할 수 있어요. 문서 내용은 firebase.google.com/docs/firestore/security/get-started를 2026년 12월에 본 기준이에요. 에뮬레이터는 규칙 파일을 켤 때 읽으니, 고친 뒤에는 에뮬레이터를 다시 켜요." + PRET + SHOT)
+W("p3rules", o, "firestore.rules에 menus 줄을 더해요. 11~15번째 줄이에요. 누구나 읽을 수 있고, 쓰기는 if false라서 아무도 못 해요. 1강의 손님 한마디 줄은 그대로예요. 오른쪽은 규칙을 확인하려고 만든 실험 페이지예요. 브라우저에서 웹 SDK로 menus를 읽으면 읽기 성공 문서 4개가 나와요. 그런데 이상하죠. 쓰기를 막았는데 seed 스크립트와 /admin의 메뉴 추가는 잘 됐어요. Firebase 문서에 서버용 라이브러리는 보안 규칙을 모두 건너뛴다고 적혀 있어요. 서버는 규칙 대신 Google Cloud의 IAM 권한으로 들어가요. 그래서 서비스 계정 키를 가진 쪽은 무엇이든 할 수 있어요. 문서 내용은 firebase.google.com/docs/firestore/security/get-started를 2026년 12월에 본 기준이에요. 에뮬레이터는 이 파일을 저장하면 다시 읽고 터미널에 Rules updated.를 띄워요." + PRET + SHOT)
 
 o = [sec("p3diff")] + head(P3, "1강에서 바뀐 파일", NXS)
 ds = tl("diff-stat.txt")
 rows = [("cmd", "git diff --stat f117 f118")] + [("out", l) for l in ds]
-th, thh, cy = term(96, 184, 1100, rows, 21, "터미널 · ~/next-cafe")
+th, thh, cy = term(96, 184, 1100, rows, 21, "터미널 · 이 강의를 만든 저장소")
 o.append(th)
 names = [l.split("|")[0].strip() for l in ds[:-1]]
 for k, n in enumerate(names):
@@ -385,8 +386,8 @@ o.append(say(1240, 360, 584, "삭제 때문에 고친 곳", NXS, 28, 2))
 o.append(say(1240, 410, 584, "actions.ts의 removeMenu, page.tsx의 삭제 버튼", INK, 26, 2, 400))
 o.append(say(1240, 540, 584, "한 줄도 안 바꾼 곳", GR, 28, 3))
 o.append(say(1240, 590, 584, "/menu, /api/menus, 키오스크, 장바구니", INK, 26, 3, 400))
-o.append(caption(184 + thh + 40, "package-lock.json의 516줄은 npm install이 적은 거예요", 4, SUB, 26, w=1100))
-W("p3diff", o, "1강과 2강 사이에 바뀐 파일을 git diff --stat으로 모았어요. 주황 줄이 오늘 새로 쓰거나 크게 바꾼 곳이에요. lib/firebase/admin.ts, data/menus.ts, scripts/seed-menus.mjs예요. 파란 줄은 메뉴 삭제를 더하느라 고친 actions.ts와 admin 페이지예요. firestore.rules에는 menus 다섯 줄, .env.example에는 서버용 값 자리가 생겼어요. package-lock.json이 가장 많이 바뀐 건 npm install이 적은 거라 직접 고치지 않아요. 목록에 없는 /menu, /api/menus, 키오스크, 장바구니는 한 줄도 안 바꿨어요. data/menus.ts의 함수 이름과 돌려주는 모양을 지켰기 때문이에요. Supabase 2강에서 pg로 옮길 때와 같은 방법이에요." + TERM)
+o.append(caption(184 + thh + 40, "f117과 f118은 강의를 만든 저장소에만 있어요. 내 폴더에서는 git status --short로 봐요", 4, SUB, 26, w=1100))
+W("p3diff", o, "1강과 2강 사이에 바뀐 파일을 git diff --stat으로 모았어요. f117과 f118은 이 강의를 만든 저장소에 붙여 둔 태그라서 내 폴더에는 없어요. 1강을 커밋해 두었다면 git status --short로 같은 목록을 볼 수 있어요. 실습에서 만든 make-demo-key.mjs가 한 줄 더 나와요. 주황 줄이 오늘 새로 쓰거나 크게 바꾼 곳이에요. lib/firebase/admin.ts, data/menus.ts, scripts/seed-menus.mjs예요. 파란 줄은 메뉴 삭제를 더하느라 고친 actions.ts와 admin 페이지예요. firestore.rules에는 menus 다섯 줄, .env.example에는 서버용 값 자리가 생겼어요. package-lock.json이 가장 많이 바뀐 건 npm install이 적은 거라 직접 고치지 않아요. 목록에 없는 /menu, /api/menus, 키오스크, 장바구니는 한 줄도 안 바꿨어요. data/menus.ts의 함수 이름과 돌려주는 모양을 지켰기 때문이에요. Supabase 2강에서 pg로 옮길 때와 같은 방법이에요." + TERM)
 
 # =====================================================================================================================
 # Part 4: comparison
@@ -533,8 +534,8 @@ for k, (t_, c) in enumerate([("FIREBASE_PROJECT_ID", KEYC), ("FIREBASE_CLIENT_EM
                              (f"FIRESTORE_EMULATOR_HOST {KS}넣지 않아요</span>", ERRC), (f"NEXT_PUBLIC_FIREBASE_EMULATOR {KS}넣지 않아요</span>", ERRC)]):
     o.append(chip(1140, 200 + k * 92, t_, c, fade(k + 1), 21))
 o.append(say(1140, 680, 684, "에뮬레이터 값이 남아 있으면 배포한 서버도 127.0.0.1을 찾아가요", INK, 26, 6))
-o.append(caption(790, "실제 프로젝트의 키는 콘솔에서 새로 받은 키예요. 연습용 가짜 키는 클라우드에서 쓰지 못해요", 7, INK, 28))
-W("rt1", o, "배포한 앱도 같은 값이 필요해요. Next.js 10강에서 한 것처럼 Vercel 프로젝트의 Settings, Environment Variables에 FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL, FIREBASE_PRIVATE_KEY를 더해요. 값은 실제 Firebase 프로젝트에서 받은 키 파일에서 옮겨요. 오늘 쓴 가짜 키는 에뮬레이터에서만 통해요. FIRESTORE_EMULATOR_HOST와 1강의 NEXT_PUBLIC_FIREBASE_EMULATOR는 넣지 않아요. 남아 있으면 배포한 서버가 있지도 않은 에뮬레이터를 찾아가요. private_key는 여러 줄이라 붙여 넣는 방법에 따라 줄바꿈이 다르게 들어갈 수 있는데, admin.ts의 replace가 \\n 글자도 받아 주니 걱정을 덜어요. 왼쪽 자리는 Vercel 화면을 찍어 넣을 곳이에요. 실제 계정이 있어야 찍을 수 있어서 비워 뒀어요.")
+o.append(caption(790, "배포는 4강에서 관리자 확인을 넣은 뒤에 해요. 지금은 누구나 /admin에서 메뉴를 바꿀 수 있어요", 7, INK, 28))
+W("rt1", o, "배포한 앱도 같은 값이 필요해요. 다만 배포는 4강에서 관리자 확인을 넣은 뒤에 해요. 지금 올리면 주소를 아는 사람 누구나 /admin에서 메뉴를 더하고 지울 수 있어요. 오늘은 무엇을 넣을지만 봐요. Next.js 10강에서 한 것처럼 Vercel 프로젝트의 Settings, Environment Variables에 FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL, FIREBASE_PRIVATE_KEY를 더해요. 값은 실제 Firebase 프로젝트에서 받은 키 파일에서 옮겨요. 오늘 쓴 가짜 키는 에뮬레이터에서만 통해요. FIRESTORE_EMULATOR_HOST와 1강의 NEXT_PUBLIC_FIREBASE_EMULATOR는 넣지 않아요. 남아 있으면 배포한 서버가 있지도 않은 에뮬레이터를 찾아가요. private_key는 여러 줄이라 붙여 넣는 방법에 따라 줄바꿈이 다르게 들어갈 수 있는데, admin.ts의 replace가 \\n 글자도 받아 주니 걱정을 덜어요. 왼쪽 자리는 Vercel 화면을 찍어 넣을 곳이에요. 실제 계정이 있어야 찍을 수 있어서 비워 뒀어요.")
 
 o = [sec("rt2")] + head(P6, "next build도 Firestore를 읽어요", GR)
 rows = [("cmd", "npm run build")] + [("dim", bo[k0 - 1]), ("ok", bo[k0]), ("ok", bo[k0 + 2]), ("dim", "…")] + \
@@ -543,7 +544,7 @@ th, thh, cy = term(96, 184, 852, rows, 19, "값이 있을 때")
 o.append(th)
 bn = LOG["build-noenv"]
 n0 = next(i for i, l in enumerate(bn) if l.startswith("Error: Failed to collect configuration"))
-rows2 = [("cmd", "npm run build"), ("dim", bn[n0 - 1]), ("err", bn[n0]), ("err", cut(bn[n0 + 2].strip(), 74)), ("dim", "…"),
+rows2 = [("cmd", "npm run build"), ("dim", bn[n0 - 1]), ("err", bn[n0]), ("err", cut(bn[n0 + 2].strip(), 74)[:61].rstrip()), ("err", cut(bn[n0 + 2].strip(), 74)[61:]), ("dim", "…"),
          ("err", next(l for l in bn if l.startswith("> Build error"))), ("err", next(l for l in bn if l.startswith("Error: Failed to collect page data")))]
 th2, thh2, cy2 = term(972, 184, 852, rows2, 19, "세 값을 빼먹었을 때")
 o.append(up(th2, 1))

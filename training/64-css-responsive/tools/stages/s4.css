@@ -38,7 +38,7 @@ footer {
   color: #6a7180;
 }
 
-/* 61-2: 안쪽 여백과 바깥 여백 */
+/* 8강: 안쪽 여백과 바깥 여백 */
 body {
   margin: 0;
 }
@@ -51,7 +51,7 @@ section {
   margin-bottom: 32px;
 }
 
-/* 61-3: 테두리와 배경으로 카드 만들기 */
+/* 8강: 테두리와 배경으로 카드 만들기 */
 article {
   border: 2px solid #c9ced8;
   border-radius: 12px;
@@ -68,12 +68,12 @@ img {
   border-radius: 50%;
 }
 
-/* 61-5: 크기 계산 방식 */
+/* 8강: 크기 계산 방식 */
 * {
   box-sizing: border-box;
 }
 
-/* 61-6: 머리와 바닥 띠 */
+/* 8강: 머리와 바닥 띠 */
 body {
   background-color: #f6f5f1;
 }
@@ -86,7 +86,7 @@ footer {
   border-radius: 16px 16px 0 0;
 }
 
-/* 62: flex로 가로로 놓기, 63-1: .cards는 grid로 */
+/* 9강: flex로 가로로 놓기, 10강: .cards는 grid로 */
 nav ul {
   display: flex;
   gap: 24px;
@@ -109,7 +109,7 @@ nav ul {
   margin-bottom: 0;
 }
 
-/* 63-2: 페이지 틀 */
+/* 10강: 페이지 틀 */
 body {
   display: grid;
   grid-template-columns: 1fr;
@@ -136,13 +136,13 @@ footer {
   grid-area: footer;
 }
 
-/* 64-1: 그림이 화면보다 커지지 않게 */
+/* 11강: 그림이 화면보다 커지지 않게 */
 img {
   max-width: 100%;
   height: auto;
 }
 
-/* 64-2: 글자 크기를 rem으로 */
+/* 11강: 글자 크기를 rem으로 */
 h1 {
   font-size: 2.5rem;
 }
@@ -153,7 +153,7 @@ h2 {
   font-size: 1.25rem;
 }
 
-/* 64-3: 600px 이상 (태블릿) */
+/* 11강: 600px 이상 (태블릿) */
 @media (width >= 600px) {
   .intro {
     flex-direction: row;

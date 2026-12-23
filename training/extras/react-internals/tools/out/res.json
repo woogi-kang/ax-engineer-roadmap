@@ -294,19 +294,19 @@
      {
       "type": "debug",
       "text": "[vite] connecting...",
-      "t": 1796815077174,
+      "t": 1797947536465,
       "fmt": "[vite] connecting..."
      },
      {
       "type": "debug",
       "text": "[vite] connected.",
-      "t": 1796815077196,
+      "t": 1797947536465,
       "fmt": "[vite] connected."
      },
      {
       "type": "info",
       "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold",
-      "t": 1796815077212,
+      "t": 1797947536500,
       "fmt": "font-weight:boldDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools"
      }
     ],
@@ -344,8 +344,8 @@
       "removed": []
      }
     ],
-    "html": "<div><label><input type=\"checkbox\">넓게</label><div><input id=\"memo\" placeholder=\"메모\"></div><div class=\"\"><input id=\"memo2\" placeholder=\"메모\"></div></div>",
-    "title": "my-cafe",
+    "html": "<div><label><input type=\"checkbox\">넓게</label><div class=\"\"><input id=\"memo\" placeholder=\"메모\"></div><div><input id=\"memo2\" placeholder=\"메모\"></div></div>",
+    "title": "",
     "shot": "type-1",
     "vals": [
      "샷 추가",
@@ -391,6 +391,30 @@
       "removed": []
      },
      {
+      "type": "attributes",
+      "target": "INPUT",
+      "old": null,
+      "val": null,
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "attributes",
+      "target": "INPUT",
+      "old": "",
+      "val": null,
+      "added": [],
+      "removed": []
+     },
+     {
+      "type": "attributes",
+      "target": "DIV",
+      "old": "",
+      "val": null,
+      "added": [],
+      "removed": []
+     },
+     {
       "type": "childList",
       "target": "DIV",
       "old": null,
@@ -398,30 +422,6 @@
       "added": [
        "SECTION"
       ],
-      "removed": []
-     },
-     {
-      "type": "attributes",
-      "target": "INPUT",
-      "old": null,
-      "val": null,
-      "added": [],
-      "removed": []
-     },
-     {
-      "type": "attributes",
-      "target": "INPUT",
-      "old": "",
-      "val": null,
-      "added": [],
-      "removed": []
-     },
-     {
-      "type": "attributes",
-      "target": "DIV",
-      "old": "",
-      "val": null,
-      "added": [],
       "removed": []
      },
      {
@@ -449,15 +449,16 @@
       "removed": []
      }
     ],
-    "html": "<div><label><input type=\"checkbox\" style=\"\">넓게</label><section><input id=\"memo\" placeholder=\"메모\"></section><div class=\"wide\"><input id=\"memo2\" placeholder=\"메모\" style=\"\"></div></div>",
-    "title": "my-cafe",
+    "html": "<div><label><input type=\"checkbox\" style=\"\">넓게</label><div class=\"wide\"><input id=\"memo\" placeholder=\"메모\" style=\"\"></div><section><input id=\"memo2\" placeholder=\"메모\"></section></div>",
+    "title": "",
     "shot": "type-2",
     "vals": [
-     "",
-     "샷 추가"
+     "샷 추가",
+     ""
     ]
    }
-  ]
+  ],
+  "initial": []
  },
  "keys&key=index": {
   "steps": [

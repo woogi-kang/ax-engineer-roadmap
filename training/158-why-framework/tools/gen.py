@@ -75,7 +75,7 @@ art.append(arrow(1398, 430, 1512, 430, "#C4B2FF", 3, 4, 16))
 art.append(arrow(1512, 468, 1398, 468, "#5FD3D9", 3, 4, 16))
 art.append(arrow(1275, 504, 1275, 610, "#BFC6D4", 3, 4, 16, dash=True))
 d.cover(["왜 프레임워크를", "쓰나요"], ["직접 짠 도구 루프를", "create_agent 한 줄로 옮겨요"], art,
-        "1~3과목에서 모델 부르기, RAG, 도구 호출 루프를 모두 손으로 짰어요. 오늘은 같은 일을 LangChain으로 옮겨 봐요. 오른쪽 그림은 오늘 만들 에이전트의 실제 모양이에요. model 칸이 모델을 부르고, 도구를 골랐으면 tools 칸으로 갔다가 다시 model로 돌아와요. 도구 호출과 MCP 1강에서 for 문으로 짠 루프가 이 두 칸이에요. 프레임워크가 무엇을 대신해 주고 무엇을 가리는지 오늘 둘 다 봐요.")
+        "앞의 세 과목에서 모델 부르기, RAG, 도구 호출 루프를 모두 손으로 짰어요. 오늘은 같은 일을 LangChain으로 옮겨 봐요. 오른쪽 그림은 오늘 만들 에이전트의 실제 모양이에요. model 칸이 모델을 부르고, 도구를 골랐으면 tools 칸으로 갔다가 다시 model로 돌아와요. 도구 호출과 MCP 1강에서 for 문으로 짠 루프가 이 두 칸이에요. 프레임워크가 무엇을 대신해 주고 무엇을 가리는지 오늘 둘 다 봐요.")
 
 # =====================================================================================================================
 # part 1: 들어가기
@@ -123,7 +123,7 @@ for k, (txt, prt) in enumerate((("모델에게 간 글", "4파트"), ("모델을
              f'display:flex;flex-direction:column;align-items:center;justify-content:center">'
              + p(f"font-size:30px;font-weight:700;color:{SUB};white-space:nowrap", e(txt)) + p(f"font-size:22px;color:{GRAY}", prt) + '</div>')
 o.append(p(f"position:absolute;left:96px;top:672px;font-size:26px;font-weight:700;color:{GRAY}", "가려지는 것", fade(3)))
-o.append(caption(890, "그래서 1~3과목에서 먼저 손으로 짰어요. 안에서 무슨 일이 일어나는지 알아야 이상할 때 어디를 볼지 알아요.", 4))
+o.append(caption(890, "그래서 앞의 세 과목에서 먼저 손으로 짰어요. 안에서 무슨 일이 일어나는지 알아야 이상할 때 어디를 볼지 알아요.", 4))
 d.save("bigpic", o, "오늘의 큰 그림이에요. 질문을 넣으면 create_agent가 답을 내요. 위 네 가지는 프레임워크가 대신해 주는 일이에요. 메시지 모양을 맞추고, 함수에서 도구 설명을 만들고, 루프를 돌리고, 모델 회사를 바꾸는 일이에요. 아래 세 가지는 그 대가로 안 보이게 된 것이에요. 모델에게 어떤 글이 갔는지, 모델을 몇 번 불렀는지, 언제 멈추는지가 우리 코드에 없어요. 회색 글씨는 오늘 몇 파트에서 그 칸을 직접 열어 보는지예요. 가운데 상자를 검게 칠한 것도 그래서예요.")
 
 # =====================================================================================================================
@@ -175,7 +175,7 @@ for k, (w, txt, col) in enumerate(reversed(PARTS_)):
                f'<span style="font-family:{MONO}">{e(w)}</span>  {e(txt)}', fade(1 + k)))
 t = Term(96, ly + 4 * 70 + 50, 860, [("py", l[4:]) if l.startswith(">>> ") else ("out", l) for l in O("158-13").split("\n")], fs=28, title="파이썬", sid="init")
 o.append(f'<div{rise(5)}>' + t.html() + '</div>')
-d.save("init", o, "init_chat_model은 모델을 만드는 함수예요. 첫 인자 글자에서 콜론 앞이 회사, 뒤가 모델 이름이에요. ollama라고 적으면 langchain-ollama 패키지의 ChatOllama 객체를 만들어 줘요. 아래 터미널이 실제로 만들어진 객체의 종류예요. temperature와 seed는 LLM API와 프롬프팅 1강에서 본 그 값이에요. temperature처럼 자주 쓰는 옵션은 회사가 달라도 같은 이름으로 받아요. 이 줄만 바꾸면 모델이 바뀌는 것은 3파트에서 봐요." + NORUN)
+d.save("init", o, "init_chat_model은 모델을 만드는 함수예요. 첫 인자 글자에서 콜론 앞이 회사, 뒤가 모델 이름이에요. ollama라고 적으면 langchain-ollama 패키지의 ChatOllama 객체를 만들어 줘요. 아래 터미널이 실제로 만들어진 객체의 종류예요. temperature와 seed는 LLM API와 프롬프팅 1강에서 본 그 값이에요. 이 설정을 모든 회사가 받지는 않아요. 다른 회사 모델로 바꿀 때 이 줄에서 무엇을 고치는지는 3파트에서 봐요." + NORUN)
 
 o = d.page("agent_call", "2. 같은 일, 두 코드", "create_agent에 모델과 도구를 주고 messages로 물어요")
 c = Code(96, 200, 1728, src("lc_agent.py", 7, 11), title="lc_agent.py", lang="py", fs=24, lh=2.0, sid="agent_call")
@@ -254,18 +254,21 @@ o.append(tag(CX + 30, 670, "tool_calls가 없으면", GRAY, 4, size=28))
 o.append(caption(870, "점선이 조건 길이에요. 모델의 답을 보고 어디로 갈지 정해요. 이 그림을 5강에서 직접 그려요.", 5))
 d.save("graph", o, "에이전트가 어떤 모양인지 get_graph로 꺼내 봤어요. 칸은 model과 tools 두 개, 그리고 시작과 끝 표시예요. 시작하면 model로 가요. model에서 나가는 길은 조건 길이라, 모델 답에 tool_calls가 있으면 tools로, 없으면 끝으로 가요. tools를 마치면 결과를 들고 다시 model로 와요. tools에서 나가는 길에도 조건이 찍힌 것은 도구가 바로 끝내라고 할 때를 위한 판단이 들어 있어서인데, 지금은 갈 곳이 model 하나뿐이에요. 이렇게 칸과 길로 흐름을 그리는 도구가 LangGraph이고, create_agent는 LangGraph로 만든 그래프를 돌려줘요." + NORUN)
 
-o = d.page("swap", "3. 대신해 주는 것", "모델 회사를 바꿀 때는 글자 하나와 패키지 하나를 바꿔요")
+o = d.page("swap", "3. 대신해 주는 것", "모델 회사를 바꿀 때는 회사 글자, 패키지, 설정을 고쳐요")
 SW = 'model = init_chat_model("ollama:qwen3:4b-instruct-2507-q4_K_M", temperature=0, seed=7)\nmodel = init_chat_model("anthropic:claude-sonnet-4-6", temperature=0)'
 c = Code(96, 200, 1728, SW, title="바꾼 줄", lang="py", fs=30, lh=1.7, sid="swap")
 o.append(c.html())
 o.append(c.mark(1, 0, "ollama", SLATE))
 o.append(c.mark(1, 1, "anthropic", SLATE))
+sx, sy, sww, sh = c.word(0, "seed=7")
+o.append(underline(4, sx - 4, sx + sww + 4, sy + sh / 2, lt(ERR), 5))
 t = Term(96, 200 + c.h + 40, 1728, [("py", "init_chat_model('anthropic:claude-sonnet-4-6')")] + out_rows(O("158-08")), fs=28, lh=1.6, title="파이썬 · langchain-anthropic을 넣기 전", sid="swap")
 o.append(t.html())
 o.append(t.box(2, 1, "requires the langchain-anthropic package", ERR))
 fx = Code(96, 200 + c.h + 40 + t.h + 40, 1728, "uv add langchain-anthropic", title="고치기", lang="sh", fs=30, lh=1.7, sid="swap")
 o.append(f'<div{rise(3)}>' + fx.html() + '</div>')
-d.save("swap", o, "모델 회사를 바꾸려면 init_chat_model의 글자에서 콜론 앞을 바꿔요. 나머지 코드, 도구, create_agent, invoke는 하나도 안 바뀌어요. 다만 회사마다 연결 패키지가 따로 있어서, langchain-anthropic을 넣기 전에 부르면 이 ImportError가 나요. 메시지가 무엇을 설치할지 알려 줘요. pip 대신 우리는 uv add로 넣어요. 실제로 부르려면 그 회사의 API 키도 필요한데, 이 과목에서는 키를 받지 않고 Ollama로만 실습해요. 바꾼 줄은 비교하려고 적은 예시이고, 오류는 실제로 받은 메시지예요." + NORUN)
+o.append(caption(200 + c.h + 40 + t.h + 40 + fx.h + 40, "seed는 Anthropic이 안 받는 설정이라 지워요. 남기면 모델을 부를 때 TypeError로 멈춰요.", 4))
+d.save("swap", o, "모델 회사를 바꿀 때 고칠 곳은 세 군데예요. 첫째, init_chat_model의 글자에서 콜론 앞 회사와 그 뒤 모델 이름을 바꿔요. 둘째, 그 회사 연결 패키지를 넣어요. langchain-anthropic을 넣기 전에 부르면 이 ImportError가 나고, 무엇을 설치할지 메시지가 알려 줘요. pip 대신 우리는 uv add로 넣어요. 셋째, 그 회사가 안 받는 설정을 빼요. Anthropic은 seed를 안 받아서, 남겨 두면 모델을 부르는 순간 TypeError로 멈춰요. OpenAI의 gpt-6.1-terra와 gpt-6-luna도 도구를 같이 주면 seed 때문에 멈춰요. temperature를 안 받는 새 모델도 있으니 그 회사 문서를 봐요. 메시지, 도구, create_agent, invoke 줄은 그대로예요. 실제로 부르려면 그 회사의 API 키도 필요한데, 이 과목에서는 키를 받지 않고 Ollama로만 실습해요. 바꾼 줄은 비교하려고 적은 예시이고, 오류는 실제로 받은 메시지예요." + NORUN)
 
 # =====================================================================================================================
 # part 4: 가려지는 것
@@ -298,7 +301,7 @@ c2 = Code(96, 200 + c1.h + 40, 1728, src("lc_agent.py", 7, 7), title="lc_agent.p
 o.append(f'<div{rise(3)}>' + c2.html() + '</div>')
 o.append(c2.tag(3, 0, "이 줄 어디에도 없어요", SET))
 o.append(caption(200 + c1.h + 40 + c2.h + 40, "기본값은 프레임워크 안에 있어요. 4강에서 미들웨어로 횟수 제한을 우리 코드에 다시 적어요.", 4))
-d.save("limits", o, "직접 짠 루프에는 우리가 정한 규칙이 두 개 있었어요. 다섯 바퀴를 넘으면 멈추고 정해 둔 문장을 돌려줘요. 모델이 없는 도구 이름을 대면 없다고 알려 줘요. create_agent 줄에는 이런 규칙이 하나도 안 보여요. 없어진 게 아니라 기본값이 프레임워크 안에 숨어 있어요. 작은 모델이 같은 도구를 계속 부르면 어디서 멈추는지 코드만 봐서는 몰라요. 4강에서 ToolCallLimitMiddleware와 ModelCallLimitMiddleware로 이 숫자를 우리 코드에 직접 적어요.")
+d.save("limits", o, "직접 짠 루프에는 우리가 정한 규칙이 두 개 있었어요. 다섯 바퀴를 넘으면 멈추고 정해 둔 문장을 돌려줘요. 모델이 없는 도구 이름을 대면 없다고 알려 줘요. create_agent 줄에는 이런 규칙이 하나도 안 보여요. 없어진 게 아니라 기본값이 프레임워크 안에 숨어 있어요. langchain 1.7.0은 칸을 합쳐 9,999번 지나야 GraphRecursionError로 멈춰요. 작은 모델이 같은 도구만 계속 고르면 모델을 5,000번 부른 뒤예요. 없는 도구를 고르면 멈추지 않고, 쓸 수 있는 도구 이름을 적은 오류 글을 모델에게 돌려줘요. 4강에서 ToolCallLimitMiddleware와 ModelCallLimitMiddleware로 이 숫자를 우리 코드에 직접 적어요.")
 
 o = d.page("deep_error", "4. 가려지는 것", "오류가 나면 Traceback이 프레임워크 안쪽을 지나와요")
 rows = [("py", "init_chat_model('ollama:qwen3:4b-instruct-2507-q4_K_M', base_url='http://localhost:11999').invoke('안녕')")] + out_rows(O("158-12"))
@@ -316,8 +319,9 @@ o.append(t.rows_band(2, i_oll, i_oll + 3, MSG, 0.14))
 o.append(t.tag(2, i_oll + 1, "langchain_ollama", MSG, size=22))
 o.append(t.rows_band(3, i_http, i_http + 4, GRAY, 0.20))
 o.append(t.box(4, len(t.rows) - 1, "httpx.ConnectError: [Errno 111] Connection refused", ERR))
-o.append(caption(196 + t.h + 26, "맨 아래 줄부터 읽어요. Connection refused는 Ollama 서버가 꺼졌다는 뜻이에요.", 4))
-d.save("deep_error", o, "Ollama가 없는 포트로 부르면 이런 Traceback이 나와요. 우리 코드는 맨 위 한 줄이고, 그 아래로 langchain_core 네 줄, langchain_ollama 네 줄, ollama 패키지, httpx를 지나 맨 아래 오류에 닿아요. 직접 짠 코드에서는 ollama.chat 한 줄 아래가 바로 httpx였는데, 그 사이에 프레임워크 층이 두 겹 생겼어요. 그래도 읽는 법은 같아요. 맨 아래 줄을 먼저 봐요. httpx.ConnectError와 Connection refused면 LLM API와 프롬프팅 1강처럼 Ollama를 켜요. 화면은 마지막 Traceback 칸만 남기고, 파일 경로 앞부분과 코드 줄은 줄였어요." + NORUN)
+o.append(caption(196 + t.h + 18, "맨 아래 줄부터 읽어요. Connection refused는 Ollama 서버가 꺼졌다는 뜻이에요.", 4))
+o.append(p(f"position:absolute;left:96px;top:{196 + t.h + 74}px;width:1728px;font-size:28px;color:{GRAY}", "에이전트로 부르면 그 아래에 During task with name …이 한 줄 더 붙어요. 바로 윗줄을 읽어요."))
+d.save("deep_error", o, "Ollama가 없는 포트로 부르면 이런 Traceback이 나와요. 우리 코드는 맨 위 한 줄이고, 그 아래로 langchain_core 네 줄, langchain_ollama 네 줄, ollama 패키지, httpx를 지나 맨 아래 오류에 닿아요. 직접 짠 raw_loop.py라면 ollama 패키지가 Failed to connect to Ollama라는 말로 바꿔서 짧게 알려 줘요. LangChain을 거치면 그 말이 안 나오고 안쪽 httpx의 오류가 그대로 올라와요. 그래도 읽는 법은 같아요. 맨 아래 줄을 먼저 봐요. lc_agent.py처럼 에이전트로 부르면 그 아래에 During task with name 'model'로 시작하는 줄이 하나 더 붙어요. LangGraph가 어느 칸에서 났는지 적어 준 메모라서, 바로 윗줄을 읽으면 돼요. httpx.ConnectError와 Connection refused면 LLM API와 프롬프팅 1강처럼 Ollama를 켜요. 앞의 번호는 맥에서 61, 리눅스에서 111이에요. 화면은 마지막 Traceback 칸만 남기고, 파일 경로 앞부분과 코드 줄은 줄였어요." + NORUN)
 
 # =====================================================================================================================
 # part 5: 세 도구의 지도
@@ -420,7 +424,7 @@ o.append(t.mark(2, t.find("langchain-core"), "1.9.5", NODE))
 o.append(t.mark(2, t.find("langgraph"), "1.3.5", NODE))
 o.append(t.tag(2, t.find("langgraph"), "적지 않았는데 같이 왔어요", NODE, size=32))
 o.append(caption(200 + c.h + 40 + t.h + 40, "LangChain은 몇 달마다 판이 올라요. 이 과목 코드는 이 네 숫자로 맞춰 두었어요.", 3))
-d.save("pin", o, "설치할 때 버전을 등호 두 개로 적어요. 그러면 몇 달 뒤에 받아도 이 과목과 같은 판이 와요. 아래는 설치된 네 패키지의 버전이에요. 우리가 적은 것은 langchain과 langchain-ollama 둘인데, langchain-core와 langgraph도 앞 파트에서 본 범위 안의 판으로 같이 왔어요. LangChain은 판이 자주 올라서 버전을 안 적으면 한 학기 사이에도 예제가 깨질 수 있어요. 회사 코드를 읽을 때도 pyproject.toml이나 uv.lock에서 이 숫자부터 봐요." + NORUN)
+d.save("pin", o, "설치할 때 버전을 등호 두 개로 적어요. 그러면 적은 두 패키지는 몇 달 뒤에 받아도 같은 판이 와요. 딸려 오는 langchain-core 같은 패키지는 그날의 최신이 와서 화면과 끝자리가 다를 수 있어요. 딸려 오는 것까지 똑같이 맞추려면 uv.lock 파일을 같이 써요. 아래는 설치된 네 패키지의 버전이에요. 우리가 적은 것은 langchain과 langchain-ollama 둘인데, langchain-core와 langgraph도 앞 파트에서 본 범위 안의 판으로 같이 왔어요. LangChain은 판이 자주 올라서 버전을 안 적으면 한 학기 사이에도 예제가 깨질 수 있어요. 회사 코드를 읽을 때도 pyproject.toml이나 uv.lock에서 이 숫자부터 봐요." + NORUN)
 
 # =====================================================================================================================
 # wrap

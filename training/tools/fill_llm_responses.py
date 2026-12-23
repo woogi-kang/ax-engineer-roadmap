@@ -5,7 +5,7 @@
     ⟦응답 대기: 138-01⟧
 
 각 강의의 tools/gen_responses.py가 tools/out/138-01.txt처럼 같은 이름의 파일을 만들면,
-이 스크립트가 그 표시를 파일 내용으로 바꿔요. 표 칸 안의 자리(줄이 | 로 시작)는 파일의 첫 줄만 `…`로 감싸 넣어요. 파일이 없는 자리는 그대로 두고 목록만 알려 줘요.
+이 스크립트가 그 표시를 파일 내용으로 바꿔요. 응답 안에 백틱 세 개가 있으면 바깥 칸의 백틱을 하나 더 길게 써요. 표 칸 안의 자리(줄이 | 로 시작)는 파일의 첫 줄만 `…`로 감싸 넣어요. 파일이 없는 자리는 그대로 두고 목록만 알려 줘요.
 
     python3 tools/fill_llm_responses.py 138-llm-how-it-works
     python3 tools/fill_llm_responses.py --check 138-llm-how-it-works   # 남은 자리만 세기
@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 
 MARK = re.compile(r"⟦응답 대기: ([0-9a-z-]+)⟧")
+FENCED = re.compile(r"^(`{3,})(.*)\n⟦응답 대기: ([0-9a-z-]+)⟧\n\1$", re.M)
 
 
 def fill(lesson: Path, check_only: bool) -> int:
@@ -38,8 +39,17 @@ def fill(lesson: Path, check_only: bool) -> int:
             return f"`` {first} ``" if "`" in first else f"`{first}`"
         return body
 
+    def swap_fenced(m: re.Match) -> str:
+        path = out_dir / f"{m.group(3)}.txt"
+        if check_only or not path.exists():
+            return m.group(0)
+        body = path.read_text(encoding="utf-8").strip("\n")
+        fence = "`" * max([len(m.group(1))] + [len(run) + 1 for run in re.findall(r"`{3,}", body)])
+        return f"{fence}{m.group(2)}\n{body}\n{fence}"
+
+    text = FENCED.sub(swap_fenced, original := text)
     new = MARK.sub(swap, text)
-    if not check_only and new != text:
+    if not check_only and new != original:
         readme.write_text(new, encoding="utf-8")
     print(f"{lesson.name}: 남은 응답 자리 {len(missing)}개", *missing)
     return len(missing)

@@ -52,6 +52,10 @@ const bGuide = cases.filter((c) => c.b === "안내").length / n;
 const chance = aGuide * bGuide + (1 - aGuide) * (1 - bGuide);
 const kappa = (observed - chance) / (1 - chance);
 const judgeMatch = cases.filter((c) => c.judge === c.final).length;
+const judgeGuide = cases.filter((c) => c.judge === "안내").length / n;
+const finalGuide = cases.filter((c) => c.final === "안내").length / n;
+const judgeChance = judgeGuide * finalGuide + (1 - judgeGuide) * (1 - finalGuide);
+const judgeKappa = (judgeMatch / n - judgeChance) / (1 - judgeChance);
 const meanScore = cases.reduce((sum, c) => sum + c.score, 0) / n;
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
@@ -143,6 +147,7 @@ function Judge() {
     <>
       <p className={styles.hint}>
         같은 10건에 LLM 심판이 라벨과 점수를 붙였어요. 점수 평균은 {meanScore.toFixed(2)}이지만 최종 라벨과 맞은 건 {judgeMatch}/{n}건이에요.
+        우연 일치 {pct(judgeChance)}를 빼면 κ는 {judgeKappa.toFixed(2)}예요. 기준 0.75보다 낮아 아직 판정을 맡길 수 없어요.
       </p>
       <div className={styles.switch} role="group" aria-label="심판 점수 처리 방식">
         {(Object.keys(policies) as PolicyKey[]).map((k) => (

@@ -402,7 +402,7 @@ for i, (n, t, u) in enumerate(rows_c):
 card.append('</div>')
 cov += card
 cov.append(shine(2, "cov-list"))
-W("cover", cov, "팀 프로젝트에서 누가 무엇을 하는지 정하는 법을 다루는 챕터예요. 6강에서 팀 레포를 만들고, 11강에서 gh issue create로 이슈를 한 번 만들어 봤어요. 이번에는 이슈를 할 일 목록으로 써요. 기능을 이슈로 쪼개고, 담당자를 정하고, 브랜치와 PR에 이슈 번호를 적으면 PR을 합칠 때 이슈가 저절로 닫혀요. 예제는 kim, lee, park 셋이 만드는 우리 카페 주문 앱(cafe-app)이에요. PR 리뷰는 13강(코드 리뷰와 PR 병합)에서 따로 다뤄요. 오른쪽 목록은 GitHub 이슈 목록을 다시 그린 화면이에요.", ("intro", "들어가기"))
+W("cover", cov, "팀 프로젝트에서 누가 무엇을 하는지 정하는 법을 다루는 챕터예요. 6강에서 팀 레포를 만들고, 11강에서 gh issue create로 이슈를 한 번 만들어 봤어요. 이번에는 이슈를 할 일 목록으로 써요. 기능을 이슈로 쪼개고, 담당자를 정하고, 이름표(브랜치)와 PR에 이슈 번호를 적으면 PR을 합칠 때 이슈가 저절로 닫혀요. 예제는 kim, lee, park 셋이 만드는 우리 카페 주문 앱(cafe-app)이에요. PR 리뷰는 13강(코드 리뷰와 PR 병합)에서 따로 다뤄요. 오른쪽 목록은 GitHub 이슈 목록을 다시 그린 화면이에요.", ("intro", "들어가기"))
 
 ORDER.append("toc")   # written last, after page numbers are known
 
@@ -444,7 +444,7 @@ W("why", o, "할 일을 단톡방에서 정하면 같은 일을 둘이 하거나
 # =====================================================================================
 o = [sec("map")] + head("들어가기", "이슈 하나가 PR로 닫히기까지", INK)
 ST = [("이슈", "#3 메뉴 목록 화면 만들기", "gh issue create", BL), ("담당자", "lee", "--assignee lee", GR),
-      ("브랜치", "feature/3-menu-list", "git checkout -b", GR), ("PR", "본문에 Closes #3", "gh pr create", PUR), ("합치기", "이슈 #3이 닫혀요", "gh pr merge", PUR)]
+      ("이름표", "feature/3-menu-list", "git checkout -b", GR), ("PR", "본문에 Closes #3", "gh pr create", PUR), ("합치기", "이슈 #3이 닫혀요", "gh pr merge", PUR)]
 MX0, MSTEP, MY = 230, 365, 430
 o.append(hair(MX0, MY - 1, MSTEP * 4, "#CFCABF", h=4))
 TAGY = MY - 78   # centre line of the #3 tag, between the step names and the circles
@@ -461,12 +461,12 @@ for i, (t, v, c_, col) in enumerate(ST):
 o.append(f'<div{PATH(4, "map-path", 2000)} style="position:absolute;left:{MX0 + MSTEP * 4 - 34}px;top:{TAGY - 20}px;width:68px;height:40px;border-radius:999px;'
          f'background:{OR};color:#FFFFFF;font-family:{MONO};font-size:25px;font-weight:700;line-height:40px;text-align:center;white-space:nowrap">#3</div>')
 o.append(hair(L, 720, 1728))
-pp = [("1파트", "좋은 이슈 쓰기", BL), ("2파트", "담당자, 라벨", GR), ("3파트", "브랜치, PR, 닫힘", PUR), ("4파트", "보드로 한눈에", OR)]
+pp = [("1파트", "좋은 이슈 쓰기", BL), ("2파트", "담당자, 라벨", GR), ("3파트", "이름표, PR, 닫힘", PUR), ("4파트", "보드로 한눈에", OR)]
 for i, (a, b, c_) in enumerate(pp):
     o.append(lab(L + i * 440, 752, a, c_, 26))
     o.append(lab(L + i * 440, 794, b, INK, 30))
-o.append(caption("이슈 번호 #3 하나가 브랜치 이름, 커밋, PR 본문까지 따라가요.", 900, order=5))
-W("map", o, "이 자료 전체가 이 한 줄이에요. 기능을 이슈로 적고, 담당자를 정하고, 브랜치 이름에 이슈 번호를 넣고, PR 본문에 Closes #3을 적어요. 그 PR을 main에 합치면 이슈 #3이 저절로 닫혀요. 마지막 클릭에서 #3 표시가 처음부터 끝까지 따라가는 걸 보여 주세요. 아래 줄은 파트 순서예요. 이슈를 보는 보드는 4파트에서 봐요. 그림은 흐름을 설명하려고 그린 도식이에요.")
+o.append(caption("이슈 번호 #3 하나가 이름표, 커밋, PR 본문까지 따라가요.", 900, order=5))
+W("map", o, "이 자료 전체가 이 한 줄이에요. 기능을 이슈로 적고, 담당자를 정하고, 이름표에 이슈 번호를 넣고, PR 본문에 Closes #3을 적어요. 그 PR을 main에 합치면 이슈 #3이 저절로 닫혀요. 마지막 클릭에서 #3 표시가 처음부터 끝까지 따라가는 걸 보여 주세요. 아래 줄은 파트 순서예요. 이슈를 보는 보드는 4파트에서 봐요. 그림은 흐름을 설명하려고 그린 도식이에요.")
 
 # =====================================================================================
 # part 1: a good issue
@@ -578,9 +578,9 @@ o.append(f'<svg{bi("fade", 1)} {SV}><circle cx="{TX + TWW + 10:.0f}" cy="{ny:.0f
 o.append(link(1, TX + TWW + 10, ny, CHX + 36, CHY + 52 + 28 + 100 + 30, BL))
 o.append(lab(CHX, CHY + 560, "name과 about이 이 목록에 보여요.", BL, 28, order=1, at=DELAY(300)))
 o.append(lab(CHX, CHY + 606, "본문 칸에는 아래쪽 내용이 미리 들어가요.", SUB, 28, order=2))
-o.append(lab(CHX, CHY + 652, "기본 브랜치(main)에 올려야 목록에 나와요.", OR, 28, order=3))
+o.append(lab(CHX, CHY + 652, "기본 이름표(main)에 올려야 목록에 나와요.", OR, 28, order=3))
 o.append(why("템플릿이 있으면 누가 이슈를 만들어도 같은 칸이 채워져 있어요."))
-W("template", o, "이슈 템플릿은 레포의 .github/ISSUE_TEMPLATE 폴더에 두는 Markdown 파일이에요. 맨 위 --- 사이에 name과 about을 꼭 적어야 하고, title, labels, assignees는 비워 둬도 돼요. 첫 클릭은 위쪽 설정 부분이에요. name과 about은 New issue를 누르면 나오는 목록에 보여요. 둘째 클릭은 아래쪽으로, 이슈를 열면 본문 칸에 미리 들어가는 내용이에요. 템플릿은 기본 브랜치에 있어야 목록에 나와서, 만든 파일은 PR로 main에 합쳐요. 템플릿을 고르지 않고 빈 이슈로 쓸 수도 있어요. 레포 Settings의 Set up templates로 만들 수도 있어요. 폼 모양의 .yml 템플릿은 다루지 않아요. 파일 형식은 docs.github.com의 Configuring issue templates for your repository를 따랐고, 오른쪽은 다시 그린 화면이에요.")
+W("template", o, "이슈 템플릿은 레포의 .github/ISSUE_TEMPLATE 폴더에 두는 Markdown 파일이에요. 맨 위 --- 사이에 name과 about을 꼭 적어야 하고, title, labels, assignees는 비워 둬도 돼요. 첫 클릭은 위쪽 설정 부분이에요. name과 about은 New issue를 누르면 나오는 목록에 보여요. 둘째 클릭은 아래쪽으로, 이슈를 열면 본문 칸에 미리 들어가는 내용이에요. 템플릿은 기본 이름표인 main에 있어야 목록에 나와서, 만든 파일은 PR로 main에 합쳐요. 템플릿을 고르지 않고 빈 이슈로 쓸 수도 있어요. 레포 Settings의 Set up templates로 만들 수도 있어요. 폼 모양의 .yml 템플릿은 다루지 않아요. 파일 형식은 docs.github.com의 Configuring issue templates for your repository를 따랐고, 오른쪽은 다시 그린 화면이에요.")
 
 # =====================================================================================
 # part 2: assignee and label
@@ -685,8 +685,8 @@ W("view", o, "gh issue view 번호는 이슈 하나를 터미널에 보여 줘�
 # =====================================================================================
 # part 3: branch, PR and Closes
 # =====================================================================================
-EB3 = "3. 브랜치와 PR로 닫기"
-o = [sec("branch")] + head(EB3, "브랜치 이름과 커밋에 이슈 번호를 넣어요", PUR) + [progress(3)]
+EB3 = "3. 이름표와 PR로 닫기"
+o = [sec("branch")] + head(EB3, "이름표와 커밋에 이슈 번호를 넣어요", PUR) + [progress(3)]
 BN = [("feature/", "무슨 일 (3강의 타입)", GR), ("3", "이슈 번호", OR), ("-menu-list", "하는 일", BL)]
 BX, BY0, BS = L + 200, 220, 70
 cx = BX
@@ -708,8 +708,8 @@ o.append(box(4, x - 3, y + 3, w + 6, h - 6, OR, width=4))
 GWW = twidth(bl, GS)
 o.append(lab(GX + GWW + 50, y - 4, "커밋 메시지에도 (#3)", OR, 30, order=4, at=DELAY(200)))
 o.append(lab(GX + GWW + 50, y + 44, "이슈 #3 화면에 이 커밋이<br>연결돼서 보여요", SUB, 26, order=4, w=420, at=DELAY(300)))
-o.append(why("브랜치 이름에 번호가 있으면 브랜치 목록만 봐도 어느 이슈의 작업인지 알아요."))
-W("branch", o, "lee가 #3 작업을 시작해요. 3강에서 정한 타입/하는-일 규칙에 이슈 번호를 끼워서 feature/3-menu-list라고 지어요. 버그를 고치는 브랜치라면 fix/6-cart-total처럼 써요. 커밋 메시지는 Conventional Commits 그대로 쓰고 끝에 (#3)을 붙였어요. #과 숫자를 적으면 GitHub이 그 커밋을 이슈 #3 화면에 연결해서 보여 줘요. 이렇게 적는 것만으로는 이슈가 닫히지 않아요. 닫는 건 다음 장의 PR 본문이에요. git add는 출력이 없어요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.", ("close", "브랜치와 PR로 닫기"))
+o.append(why("이름표에 번호가 있으면 이름표 목록만 봐도 어느 이슈의 작업인지 알아요."))
+W("branch", o, "lee가 #3 작업을 시작해요. 3강에서 정한 타입/하는-일 규칙에 이슈 번호를 끼워서 feature/3-menu-list라고 지어요. 버그를 고치는 이름표라면 fix/6-cart-total처럼 써요. 커밋 메시지는 Conventional Commits 그대로 쓰고 끝에 (#3)을 붙였어요. #과 숫자를 적으면 GitHub이 그 커밋을 이슈 #3 화면에 연결해서 보여 줘요. 이렇게 적는 것만으로는 이슈가 닫히지 않아요. 닫는 건 다음 장의 PR 본문이에요. git add는 출력이 없어요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.", ("close", "이름표와 PR로 닫기"))
 
 # ---------- PR with Closes ----------
 o = [sec("pr-closes")] + head(EB3, "PR 본문에 Closes #3 을 적어요", PUR)
@@ -733,15 +733,15 @@ o.append(underline(3, xm, xm + wm, ym + hm - 3, PUR))
 NX = max(QX + QWW, PX + PWW) + 44
 o.append(lab(NX, y2 - 34, "PR #4를 main에<br>합치면 #3이 닫혀요", PUR, 32, order=3, w=380, at=DELAY(250)))
 o.append(lab(NX, QY + 8, "kim이 PR을 열어 봤어요", SUB, 26, order=2))
-o.append(lab(NX, PY + 70, "브랜치를 먼저 push", SUB, 26))
+o.append(lab(NX, PY + 70, "이름표를 먼저 push", SUB, 26))
 o.append(why("Closes를 적어 두면 합친 뒤에 이슈를 따로 찾아서 닫지 않아도 돼요."))
-W("pr-closes", o, "11강에서처럼 브랜치를 먼저 push하고 gh pr create를 쳐요. 이번에는 --body에 Closes #3을 적어요. Closes 뒤에 이슈 번호를 적으면 GitHub이 이 PR과 이슈 #3을 연결해요. 아래는 kim이 gh pr view 4로 PR을 연 모양이에요. lee wants to merge 1 commit into main이라고 PR이 main으로 간다는 걸 보여 줘요. PR과 이슈는 번호를 같이 써서 PR이 #4가 됐어요. 리뷰를 하고 합치는 과정은 13강(코드 리뷰와 PR 병합)에서 봐요. push 출력은 마지막 두 줄만 옮겼어요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
+W("pr-closes", o, "11강에서처럼 이름표를 먼저 push하고 gh pr create를 쳐요. 이번에는 --body에 Closes #3을 적어요. Closes 뒤에 이슈 번호를 적으면 GitHub이 이 PR과 이슈 #3을 연결해요. 아래는 kim이 gh pr view 4로 PR을 연 모양이에요. lee wants to merge 1 commit into main이라고 PR이 main으로 간다는 걸 보여 줘요. PR과 이슈는 번호를 같이 써서 PR이 #4가 됐어요. 리뷰를 하고 합치는 과정은 13강(코드 리뷰와 PR 병합)에서 봐요. push 출력은 마지막 두 줄만 옮겼어요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
 
 # ---------- merged: compare with 11 ----------
 o = [sec("merged")] + head(EB3, "합치면 이슈가 닫혀요. Closes가 없으면 그대로예요", PUR)
-lft = block("b-merge") + block("b-issue-list")
-rgt = block("merge") + block("list-after")
-MS = 20
+lft = block("b-approve") + block("b-merge") + block("b-issue-list")
+rgt = block("approve") + block("merge") + block("list-after")
+MS = 18
 lw = twidth(lft, MS)
 rw = twidth(rgt, MS)
 MW = max(lw, rw)
@@ -759,7 +759,7 @@ o.append(spot(3, RXX + 12, y - 4 - lh(MS), MW - 24, 3 * lh(MS) + 8))
 o.append(lab(RXX, MYY + MH + 30, "#3이 목록에서 빠졌어요.<br>--state closed에서 보여요.", GR, 28, order=3, w=MW, at=DELAY(250)))
 o.append(spot_off(4))
 o.append(caption("두 터미널은 명령이 같아요. 다른 건 PR 본문 한 줄이에요.", 900, order=4))
-W("merged", o, "합칠 때 이슈가 닫히는지는 PR 본문에 Closes가 있는지로 갈려요. 왼쪽은 이슈를 쓰기 전 장면이에요. PR을 합쳤지만 본문에 Closes가 없어서 이슈 #1이 Open으로 남았어요. 11강에서 이슈 #1과 PR #2를 만들었을 때도 이랬어요. 오른쪽은 Closes #3을 적은 PR #4를 합친 뒤예요. gh issue list에 #3이 없어요. gh issue list --state closed로 보면 #3이 닫힌 이슈에 나와요. 두 터미널은 명령이 같고 PR 본문만 달라요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
+W("merged", o, "합칠 때 이슈가 닫히는지는 PR 본문에 Closes가 있는지로 갈려요. 왼쪽은 이슈를 쓰기 전 장면이에요. PR을 합쳤지만 본문에 Closes가 없어서 이슈 #1이 Open으로 남았어요. 11강에서 이슈 #1과 PR #2를 만들었을 때도 이랬어요. 오른쪽은 Closes #3을 적은 PR #4를 합친 뒤예요. gh issue list에 #3이 없어요. gh issue list --state closed로 보면 #3이 닫힌 이슈에 나와요. 두 터미널은 명령이 같고 PR 본문만 달라요. 두 쪽 모두 kim이 13강에서처럼 리뷰하고 승인한 뒤에 합쳐요. 12강에서 합치기 버튼을 Squash 하나만 켰으니 --squash를 붙여요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
 
 # ---------- keywords ----------
 o = [sec("keywords")] + head(EB3, "닫는 낱말은 close, fix, resolve 세 가지예요", PUR)
@@ -778,10 +778,10 @@ o.append(lab(L, 630, "이슈 여럿을 닫을 때는 번호마다 낱말을 붙�
 o.append(lab(L, 700, f'Closes #8<span{MARK(3)} style="color:{GR};background:{tint(GR, .18)};border-radius:6px">, closes</span> #9', INK, 40, order=2, mono=True))
 o.append(lab(L, 780, "다른 레포 이슈는 kim/other-repo#3 처럼 레포 이름을 붙여요.", SUB, 28, order=3))
 o.append(lab(L, 830, "커밋 메시지의 Closes #3도 그 커밋이 main에 들어가면 닫혀요.", SUB, 28, order=3))
-W("keywords", o, "GitHub이 알아듣는 닫는 낱말은 close, fix, resolve와 그 변형 아홉 개예요. 대문자로 적거나 뒤에 콜론을 붙여도 돼요. 뜻은 모두 같지만 기능은 Closes, 버그는 Fixes를 많이 써요. 이슈 여럿을 한 PR로 닫을 때는 번호마다 낱말을 붙여요. Closes #8, #9처럼 낱말을 한 번만 쓰지 말고 Closes #8, closes #9처럼 적어요. 공식 문서도 이슈마다 전체 문법을 쓰라고 해요. 커밋 메시지에 Closes #3을 적어도 그 커밋이 기본 브랜치에 들어가면 이슈가 닫혀요. 다만 앞 장처럼 (#3)만 적은 건 연결만 되고 닫지는 않아요. 낱말 목록과 규칙은 docs.github.com의 Linking a pull request to an issue를 따랐어요.")
+W("keywords", o, "GitHub이 알아듣는 닫는 낱말은 close, fix, resolve와 그 변형 아홉 개예요. 대문자로 적거나 뒤에 콜론을 붙여도 돼요. 뜻은 모두 같지만 기능은 Closes, 버그는 Fixes를 많이 써요. 이슈 여럿을 한 PR로 닫을 때는 번호마다 낱말을 붙여요. Closes #8, #9처럼 낱말을 한 번만 쓰지 말고 Closes #8, closes #9처럼 적어요. 공식 문서도 이슈마다 전체 문법을 쓰라고 해요. 커밋 메시지에 Closes #3을 적어도 그 커밋이 main에 들어가면 이슈가 닫혀요. 다만 앞 장처럼 (#3)만 적은 건 연결만 되고 닫지는 않아요. 낱말 목록과 규칙은 docs.github.com의 Linking a pull request to an issue를 따랐어요.")
 
 # ---------- dev trap ----------
-o = [sec("dev-trap")] + head(EB3, "main이 아닌 브랜치로 합치면 닫히지 않아요", RED)
+o = [sec("dev-trap")] + head(EB3, "main이 아닌 이름표로 합치면 닫히지 않아요", RED)
 dl1 = block("dev-pr")
 dl2 = block("dev-merge") + block("dev-view", keep=[0, 1, 2]) + block("dev-close")
 DS = 25
@@ -800,8 +800,8 @@ D2W = twidth(dl2, DS)
 o.append(lab(DX + D2W + 50, y - 10, "합쳤는데 #2가 Open", RED, 32, order=2, at=DELAY(300)))
 x, y, w, h = tspan(dl2, DX, DY2, DS, "✓ Closed issue")
 o.append(lab(DX + D2W + 50, y - 10, "직접 닫고 댓글로 남겨요", GR, 32, order=3))
-o.append(caption("Closes는 기본 브랜치(main)로 합칠 때만 동작해요.", 940, order=4))
-W("dev-trap", o, "PR이 main이 아닌 브랜치로 가면 본문의 Closes는 동작하지 않아요. 어떤 팀은 dev 브랜치를 따로 두고 기능을 먼저 거기에 모아요. park이 --base dev로 PR #5를 만들고 Closes #2를 적었어요. kim이 합쳤지만 gh issue view 2를 보면 아직 Open이에요. 공식 문서는 PR이 기본 브랜치를 향할 때만 본문의 낱말로 이슈를 연결하고, 다른 브랜치를 향하면 낱말을 무시한다고 적어요. 이럴 때는 gh issue close 번호 --comment로 직접 닫고 어디에 합쳤는지 남겨요. 우리 과정처럼 main 하나로 PR을 받으면 신경 쓸 일이 없어요. 이슈 보기 출력은 앞 세 줄만 옮겼어요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
+o.append(caption("Closes는 기본 이름표(main)로 합칠 때만 동작해요.", 940, order=4))
+W("dev-trap", o, "PR이 main이 아닌 이름표로 가면 본문의 Closes는 동작하지 않아요. 어떤 팀은 dev 이름표를 따로 두고 기능을 먼저 거기에 모아요. park이 --base dev로 PR #5를 만들고 Closes #2를 적었어요. 승인 1개 규칙은 main에만 걸어서 dev로는 바로 합쳐져요. 합치는 방식은 레포 전체 설정이라 여기서도 --squash예요. 합쳤지만 gh issue view 2를 보면 아직 Open이에요. 공식 문서는 PR이 기본 이름표를 향할 때만 본문의 낱말로 이슈를 연결하고, 다른 이름표를 향하면 낱말을 무시한다고 적어요. 이럴 때는 gh issue close 번호 --comment로 직접 닫고 어디에 합쳤는지 남겨요. 우리 과정처럼 main 하나로 PR을 받으면 신경 쓸 일이 없어요. 이슈 보기 출력은 앞 세 줄만 옮겼어요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
 
 # =====================================================================================
 # part 4: Projects board
@@ -906,7 +906,7 @@ o.append(lab(BRX, BRY + BRH + 30, "고친 PR 본문에는", SUB, 28, order=4))
 o.append(lab(BRX, BRY + BRH + 76, "Fixes #6", RED, 40, order=4, mono=True))
 o.append(lab(BRX + 330, BRY + BRH + 84, "합치면 #6이 닫혀요", INK, 30, order=4))
 o.append(lab(BGX, BGY + BGH + 30, "재현 순서, 기대한 것, 실제로 본 것", RED, 30, order=2, at=DELAY(200)))
-W("bug", o, "버그 이슈는 다른 사람이 따라 해서 같은 버그를 볼 수 있게 적어요. park이 장바구니 합계가 0원으로 나오는 걸 찾았어요. 첫 클릭은 어떻게 하면 생기는지 순서예요. 둘째 클릭은 기대한 것과 실제로 본 것이에요. 두 값이 나란히 있으면 고친 뒤에 무엇을 확인할지 바로 알아요. 오류 메시지가 있으면 글자 그대로 붙여요. 이 모양을 버그 제보 템플릿으로 저장해 두면 편해요. 이슈는 bug 라벨로 만들고 #6이 됐어요. 고치는 브랜치는 fix/6-cart-total이고, PR 본문에는 Fixes #6을 적어요. 화면 폭 때문에 명령을 \\로 나눠 적었어요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
+W("bug", o, "버그 이슈는 다른 사람이 따라 해서 같은 버그를 볼 수 있게 적어요. park이 장바구니 합계가 0원으로 나오는 걸 찾았어요. 첫 클릭은 어떻게 하면 생기는지 순서예요. 둘째 클릭은 기대한 것과 실제로 본 것이에요. 두 값이 나란히 있으면 고친 뒤에 무엇을 확인할지 바로 알아요. 오류 메시지가 있으면 글자 그대로 붙여요. 이 모양을 버그 제보 템플릿으로 저장해 두면 편해요. 이슈는 bug 라벨로 만들고 #6이 됐어요. 고치는 이름표는 fix/6-cart-total이고, PR 본문에는 Fixes #6을 적어요. 화면 폭 때문에 명령을 \\로 나눠 적었어요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
 
 # ---------- trouble ----------
 o = [sec("trouble")] + head("정리", "막히면 이 표를 봐요", RED)
@@ -958,7 +958,7 @@ o = [f'<section id="cheatsheet" data-transition="fade" style="background:{BG};co
      f'<h2 style="position:absolute;left:{L}px;top:80px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">한 장 요약</h2>']
 groups = [("이슈 만들기", BL, [('gh issue create', "제목, 본문"), ("--assignee lee", "담당자"), ("--label bug", "종류 (enhancement, bug)"), ("--body-file 파일", "할 일, 완료 조건")]),
           ("이슈 보기", GR, [("gh issue list", "열린 이슈"), ("--assignee @me", "내 일만"), ("gh issue view 3", "이슈 하나"), ("--state closed", "닫힌 이슈")]),
-          ("이슈 닫기", PUR, [("feature/3-menu-list", "브랜치 이름"), ('"feat: ... (#3)"', "커밋에 번호"), ('--body "Closes #3"', "PR 본문"), ("gh issue close 3", "직접 닫기")])]
+          ("이슈 닫기", PUR, [("feature/3-menu-list", "이름표에 번호"), ('"feat: ... (#3)"', "커밋에 번호"), ('--body "Closes #3"', "PR 본문"), ("gh issue close 3", "직접 닫기")])]
 for i, (t, c, rr) in enumerate(groups):
     x = L + i * 600
     if i:
@@ -968,15 +968,15 @@ for i, (t, c, rr) in enumerate(groups):
         o.append(lab(x, 306 + j * 122, e(k), INK, 32, mono=True))
         o.append(lab(x, 356 + j * 122, e(d), SUB, 26))
 o.append(hair(L, 830, 1728))
-o.append(lab(L, 860, "이슈 하나에 담당자 한 명, 브랜치에 번호, PR에 Closes.", INK, 36))
+o.append(lab(L, 860, "이슈 하나에 담당자 한 명, 이름표에 번호, PR에 Closes.", INK, 36))
 o.append(lab(L, 922, "Closes는 main으로 합칠 때만 이슈를 닫아요.", SUB, 30))
-W("cheatsheet", o, "오늘 본 내용을 세 묶음으로 모았어요. 이슈를 만들 때 담당자, 라벨, 본문 파일을 같이 적고, 내 일은 --assignee @me로 봐요. 작업은 이슈 번호를 넣은 브랜치에서 하고, PR 본문에 Closes 번호를 적어요. main으로 합치면 이슈가 닫혀요. 다른 브랜치로 합쳤다면 직접 닫아요. 팀 프로젝트를 시작할 때 이 장을 띄워 두고 기능 목록을 이슈로 옮겨 보세요.")
+W("cheatsheet", o, "오늘 본 내용을 세 묶음으로 모았어요. 이슈를 만들 때 담당자, 라벨, 본문 파일을 같이 적고, 내 일은 --assignee @me로 봐요. 작업은 이슈 번호를 넣은 이름표에서 하고, PR 본문에 Closes 번호를 적어요. main으로 합치면 이슈가 닫혀요. 다른 이름표로 합쳤다면 직접 닫아요. 팀 프로젝트를 시작할 때 이 장을 띄워 두고 기능 목록을 이슈로 옮겨 보세요.")
 
 # ---------- toc (page numbers from ORDER) ----------
 page = {sid: i + 1 for i, sid in enumerate(ORDER)}
 parts_ = [(BL, "좋은 이슈 쓰기", "제목, 할 일 체크박스, 완료 조건, 이슈 템플릿", "anatomy", "template"),
           (GR, "담당자와 라벨", "--assignee, @me, 라벨 두 개, gh issue view", "create", "view"),
-          (PUR, "브랜치와 PR로 닫기", "브랜치 번호, Closes #3, 닫는 낱말, main이 아닐 때", "branch", "dev-trap"),
+          (PUR, "이름표와 PR로 닫기", "이름표 번호, Closes #3, 닫는 낱말, main이 아닐 때", "branch", "dev-trap"),
           (OR, "Projects 보드", "Todo, In Progress, Done과 자동으로 옮기기", "board", "board"),
           (RED, "실제 상황", "큰 이슈 쪼개기, 버그 제보", "split", "bug")]
 t = [f'<section id="toc" data-transition="fade" style="background:{BG};color:{INK};font-family:{SANS};word-break:keep-all;padding:96px;display:flex;flex-direction:column">',

@@ -163,8 +163,8 @@
   {
    "id": "branch-1",
    "page": 12,
-   "title": "브랜치 이름과 커밋에 이슈 번호를 넣어요",
-   "part": "3. 브랜치와 PR로 닫기",
+   "title": "이름표와 커밋에 이슈 번호를 넣어요",
+   "part": "3. 이름표와 PR로 닫기",
    "steps": [
     {
      "cmd": "",
@@ -199,7 +199,7 @@
    "id": "pr-closes-1",
    "page": 13,
    "title": "PR 본문에 Closes #3 을 적어요",
-   "part": "3. 브랜치와 PR로 닫기",
+   "part": "3. 이름표와 PR로 닫기",
    "steps": [
     {
      "cmd": "",
@@ -228,7 +228,7 @@
    "id": "pr-closes-2",
    "page": 13,
    "title": "PR 본문에 Closes #3 을 적어요",
-   "part": "3. 브랜치와 PR로 닫기",
+   "part": "3. 이름표와 PR로 닫기",
    "steps": [
     {
      "cmd": "",
@@ -253,7 +253,7 @@
    "id": "merged-1",
    "page": 14,
    "title": "합치면 이슈가 닫혀요. Closes가 없으면 그대로예요",
-   "part": "3. 브랜치와 PR로 닫기",
+   "part": "3. 이름표와 PR로 닫기",
    "steps": [
     {
      "cmd": "",
@@ -262,9 +262,16 @@
      ]
     },
     {
-     "cmd": "gh pr merge 3 --merge",
+     "cmd": "gh pr review 3 --approve",
      "out": [
-      "✓ Merged pull request kim/cafe-app#3 (feat: 메뉴 목록 화면)"
+      "✓ Approved pull request kim/cafe-app#3"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "gh pr merge 3 --squash",
+     "out": [
+      "✓ Squashed and merged pull request kim/cafe-app#3 (feat: 메뉴 목록 화면)"
      ],
      "cwd": "~/practice/cafe-app"
     },
@@ -284,7 +291,7 @@
    "id": "merged-2",
    "page": 14,
    "title": "합치면 이슈가 닫혀요. Closes가 없으면 그대로예요",
-   "part": "3. 브랜치와 PR로 닫기",
+   "part": "3. 이름표와 PR로 닫기",
    "steps": [
     {
      "cmd": "",
@@ -293,9 +300,16 @@
      ]
     },
     {
-     "cmd": "gh pr merge 4 --merge",
+     "cmd": "gh pr review 4 --approve",
      "out": [
-      "✓ Merged pull request kim/cafe-app#4 (feat: 메뉴 목록 화면)"
+      "✓ Approved pull request kim/cafe-app#4"
+     ],
+     "cwd": "~/practice/cafe-app"
+    },
+    {
+     "cmd": "gh pr merge 4 --squash",
+     "out": [
+      "✓ Squashed and merged pull request kim/cafe-app#4 (feat: 메뉴 목록 화면)"
      ],
      "cwd": "~/practice/cafe-app"
     },
@@ -315,8 +329,8 @@
   {
    "id": "dev-trap-1",
    "page": 16,
-   "title": "main이 아닌 브랜치로 합치면 닫히지 않아요",
-   "part": "3. 브랜치와 PR로 닫기",
+   "title": "main이 아닌 이름표로 합치면 닫히지 않아요",
+   "part": "3. 이름표와 PR로 닫기",
    "steps": [
     {
      "cmd": "",
@@ -336,8 +350,8 @@
   {
    "id": "dev-trap-2",
    "page": 16,
-   "title": "main이 아닌 브랜치로 합치면 닫히지 않아요",
-   "part": "3. 브랜치와 PR로 닫기",
+   "title": "main이 아닌 이름표로 합치면 닫히지 않아요",
+   "part": "3. 이름표와 PR로 닫기",
    "steps": [
     {
      "cmd": "",
@@ -346,9 +360,9 @@
      ]
     },
     {
-     "cmd": "gh pr merge 5 --merge",
+     "cmd": "gh pr merge 5 --squash",
      "out": [
-      "✓ Merged pull request kim/cafe-app#5 (feat: 첫 화면)"
+      "✓ Squashed and merged pull request kim/cafe-app#5 (feat: 첫 화면)"
      ],
      "cwd": "~/practice/cafe-app"
     },

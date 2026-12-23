@@ -145,7 +145,7 @@ d.save("embed_code", o, "embed.py예요. ollama.chat 대신 ollama.embed를 불�
 E1 = O("146-01").split("\n")
 nums = [float(x) for x in E1[1].split("[")[1].rstrip("]").split(",")]
 o = d.page("embed_out", "2. 임베딩 만들기", "문장 하나가 소수 1,024개짜리 리스트가 돼요")
-t = Term(96, 200, 1728, [("cmd", "uv run embed.py")] + out_rows(O("146-01")), fs=34, title="터미널", sid="embed_out")
+t = Term(96, 200, 1728, [("cmd", "uv run src/embed.py")] + out_rows(O("146-01")), fs=34, title="터미널", sid="embed_out")
 o.append(t.html())
 o.append(t.mark(1, 1, "1024", VEC))
 o.append(t.mark(2, 2, E1[1].split(": ", 1)[1], VEC, alpha=0.25))
@@ -269,10 +269,10 @@ o.append(c.tag(3, i_s, "튜플의 첫 칸, 점수로 줄 세우기", DIST))
 o.append(c.lsp(4, i_top))
 o.append(c.tag(4, i_top, "위에서 세 개만", DIST))
 o.append(lspot_off(5))
-d.save("sim_code", o, "similarity.py의 뒷부분이에요. 매뉴얼에서 고른 문장 여섯 개와 질문 세 개가 있어요. 문장 여섯 개는 리스트째 embed에 넘겨서 한 번에 벡터로 바꿔요. 질문은 하나씩 같은 임베딩 모델로 바꿔요. 질문 벡터와 문장 벡터마다 cosine을 계산해서 점수와 문장을 튜플로 모아요. 1강의 max처럼 튜플은 첫 칸부터 비교하니, sorted에 reverse=True를 주면 점수가 높은 순으로 서요. 그중 위에서 세 개만 찍어요.", part=("p4", "문장 찾기"))
+d.save("sim_code", o, "similarity.py의 뒷부분이에요. 매뉴얼에서 고른 문장 여섯 개와 질문 세 개가 있어요. 문장 여섯 개는 리스트째 embed에 넘겨서 한 번에 벡터로 바꿔요. 질문은 하나씩 같은 임베딩 모델로 바꿔요. 질문 벡터와 문장 벡터마다 cosine을 계산해서 점수와 문장을 튜플로 모아요. 1강의 max처럼 튜플은 첫 칸부터 비교하니, sorted에 reverse=True를 주면 점수가 높은 순으로 서요. 그중 위에서 세 개만 찍어요. 이 부분은 모두 if __name__ == \"__main__\" 아래에 있어요. 다른 파일에서 cosine만 불러다 쓸 때는 모델을 부르지 않아요.", part=("p4", "문장 찾기"))
 
 o = d.page("sim_out", "4. 문장 찾기", "생일과 강아지는 1등이 맞고, 애기는 2등에 있어요")
-rows = [("cmd", "uv run similarity.py")] + [("you" if l.startswith("질문") else "out", l) for l in O("146-02").split("\n")]
+rows = [("cmd", "uv run src/similarity.py")] + [("you" if l.startswith("질문") else "out", l) for l in O("146-02").split("\n")]
 t = Term(96, 200, 1728, rows, fs=27, title="터미널", sid="sim_out")
 o.append(t.html())
 o.append(t.mark(1, t.find("0.623"), "0.623  " + TOP[BDAY][0][1], DOC))
@@ -337,7 +337,7 @@ for k, (v, s) in enumerate(dg[:3]):
     o.append(f'<div{WIPE(3)}{DELAY(k * 80)} style="position:absolute;left:940px;top:{y}px;width:{v * SCb:.0f}px;height:52px;border-radius:8px;background:{DOC if k == 0 else "#CFC6EA"}"></div>')
     o.append(p(f"position:absolute;left:{940 + v * SCb + 16:.0f}px;top:{y + 6}px;font-family:{MONO};font-size:28px;font-weight:700;color:{DIST}", f"{v:.3f}", fade(3)))
 o.append(caption(890, f"1등과 2등이 {dg[0][0] - dg[1][0]:.3f} 차이로 벌어졌어요. 애기 질문의 0.013과 비교해 보세요.", 4))
-d.save("dog", o, f"강아지랑 같이 가도 돼요의 낱말 네 개는 반려동물 문장에 하나도 없어요. 그런데도 임베딩 점수는 {dg[0][0]:.3f}으로 1등이고, 2등인 치즈 케이크 문장보다 {dg[0][0] - dg[1][0]:.3f}이나 높아요. 임베딩 모델이 많은 글을 학습하면서 강아지가 반려동물의 한 종류라는 것을 숫자에 담았기 때문이에요. 애기 질문에서는 1등과 2등이 0.013 차이였던 것과 비교해 보세요. 차이가 크면 모델이 자신 있게 고른 것이고, 작으면 헷갈린 거예요. 그래서 7강에서는 점수 차이도 같이 봐요." + RUNN)
+d.save("dog", o, f"강아지랑 같이 가도 돼요의 낱말 네 개는 반려동물 문장에 하나도 없어요. 그런데도 임베딩 점수는 {dg[0][0]:.3f}로 1등이고, 2등인 치즈 케이크 문장보다 {dg[0][0] - dg[1][0]:.3f}나 높아요. 임베딩 모델이 많은 글을 학습하면서 강아지가 반려동물의 한 종류라는 것을 숫자에 담았기 때문이에요. 애기 질문에서는 1등과 2등이 0.013 차이였던 것과 비교해 보세요. 차이가 크면 모델이 자신 있게 고른 것이고, 작으면 헷갈린 거예요. 그래서 7강에서는 점수 차이도 같이 봐요." + RUNN)
 
 # =====================================================================================================================
 # part 6: 함정과 오류

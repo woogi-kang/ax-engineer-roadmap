@@ -1,6 +1,6 @@
 # 터미널과 Git 10강 · Jupyter 노트북 사용하기
 
-> 9강에서 VS Code에 Jupyter를 연결하고 첫 셀을 실행했어요. 이번 챕터는 노트북을 손에 익혀요. 셀을 실행하는 키 세 가지, 실행 번호 읽는 법, Restart와 Run All, 명령 모드와 편집 모드를 차례로 봐요. 수업에서 정한 변수 이름 규칙과 컨벤션(표기법)은 마크다운 셀에, 기본 자료형은 코드 셀에 정리하고 `type()`으로 확인해요. 마지막에 Windows와 Mac 단축키를 한 표로 모았어요.
+> 9강에서 VS Code에 Jupyter를 연결하고 첫 셀을 실행했어요. 이번 챕터는 노트북을 손에 익혀요. 셀을 실행하는 키 세 가지, 실행 번호 읽는 법, Restart와 Run All, 명령 모드와 편집 모드를 차례로 봐요. 변수 이름 규칙과 컨벤션(표기법)은 마크다운 셀에, 기본 자료형은 코드 셀에 정리하고 `type()`으로 확인해요. 마지막에 Windows와 Mac 단축키를 한 표로 모았어요.
 
 <!-- curriculum:top -->
 
@@ -93,12 +93,16 @@ Mac의 실행 키는 Cmd가 아니라 control이에요. VS Code 기본 설정이
 
 ### 변수 이름 규칙과 컨벤션
 
+변수는 값에 붙이는 이름이에요. `x = 10`이면 10에 `x`라는 이름을 붙여요. 그 뒤로는 `x`라고 적으면 10을 써요. 여기서는 이름을 짓는 법만 보고, 변수로 계산하는 법은 [파이썬 1강](../12-python-basics)에서 배워요.
+
 | 규칙 | 틀린 예 | 실제 오류 | 이렇게 |
 | --- | --- | --- | --- |
 | 숫자로 시작 불가 | `1st_name` | `SyntaxError: invalid decimal literal` | `first_name` |
 | 공백 불가 | `my name` | `SyntaxError: invalid syntax` | `my_name` |
-| 하이픈(-) 불가 | `my-name` | `SyntaxError: cannot assign to expression here.` | `my_name` |
+| 하이픈(-) 불가 | `my-name` | `SyntaxError: cannot assign to expression here. Maybe you meant '==' instead of '='?` | `my_name` |
 | 예약어 사용 불가 | `class` | `SyntaxError: invalid syntax` | `class_name` |
+
+하이픈 오류에 붙는 `Maybe you meant '==' instead of '='?`는 파이썬이 짐작해서 붙인 말이에요. `=`를 `==`로 고치지 말고 하이픈을 밑줄로 바꿔요.
 
 예약어는 `class`, `True`, `None`처럼 파이썬이 이미 쓰는 단어예요. 셀에서 `import keyword` 뒤 `keyword.kwlist`를 실행하면 전체 목록이 나와요.
 
@@ -107,6 +111,8 @@ Mac의 실행 키는 Cmd가 아니라 control이에요. VS Code 기본 설정이
 | 스네이크 표기법 (snake_case) | `user_name` | 변수, 함수 이름. 우리는 이걸 써요 |
 | 파스칼 표기법 (PascalCase) | `UserProfile` | 클래스 이름 |
 | 카멜 표기법 (camelCase) | `userName` | 잘 안 써요. 자바스크립트에서 많이 써요 |
+
+함수는 `print()`처럼 괄호를 붙여 부르면 정해 둔 일을 하는 코드예요. 함수와 클래스를 직접 만드는 법은 뒤 강의에서 배우니, 지금은 이름 모양만 구분해요.
 
 ### 기본 자료형
 
@@ -183,7 +189,7 @@ x
 - 카멜 표기법: userName
 ```
 
-아래에 코드 셀을 만들고 `my-name = "kim"`을 실행해 SyntaxError를 직접 봐요. `my_name = "kim"`으로 고치면 오류 없이 실행돼요.
+아래에 코드 셀을 만들고 `my-name = "kim"`을 실행해 SyntaxError를 직접 봐요. 하이픈을 밑줄로 바꿔 `my_name = "kim"`으로 고치면 오류 없이 실행돼요.
 
 ### 6. 자료형 적고 type()으로 확인하기
 
@@ -280,7 +286,7 @@ node ../tools/build_player.js slides vscode-jupyter-slides.html
 node ../tools/export.js slides vscode-jupyter-slides.pdf
 ```
 
-셀 출력(20, `'kim'`, 11, 12, 파일 실행 비교의 20과 11, NameError, 이름 규칙 SyntaxError 네 가지, `type()` 다섯 줄)은 `tools/demo.sh`가 uv 0.11.32로 hello-uv를 만들고 `tools/run_nb.py`로 그 커널에서 실제로 실행한 결과예요. Restart는 새 커널을 띄워 재현했어요. 오류는 Traceback 위쪽 줄을 빼고 마지막 줄만 옮겼어요. SyntaxError 괄호 안의 임시 파일 이름과 줄 번호, 하이픈 오류 뒤의 `Maybe you meant '==' instead of '='?`도 뺐어요. demo.sh 환경의 커널은 Python 3.13이었고, 메시지는 3.14와 같아요. VS Code 화면은 이 환경에서 띄울 수 없어서 단순하게 그렸어요. 단축키는 VS Code 기본 설정 기준이에요. Mac 셀 실행이 `control+Enter`인 것은 VS Code 저장소 이슈 #221892, #213675에서 확인했어요.
+셀 출력(20, `'kim'`, 11, 12, 파일 실행 비교의 20과 11, NameError, 이름 규칙 SyntaxError 네 가지, `type()` 다섯 줄)은 `tools/demo.sh`가 uv 0.11.32로 hello-uv를 만들고 `tools/run_nb.py`로 그 커널에서 실제로 실행한 결과예요. Restart는 새 커널을 띄워 재현했어요. 오류는 Traceback 위쪽 줄을 빼고 마지막 줄만 옮겼어요. SyntaxError 괄호 안의 임시 파일 이름과 줄 번호도 뺐어요. 25쪽의 하이픈 오류는 원래 한 줄인데 화면 폭 때문에 두 줄로 나눴어요. demo.sh 환경의 커널은 Python 3.13이었고, 메시지는 3.14와 같아요. VS Code 화면은 이 환경에서 띄울 수 없어서 단순하게 그렸어요. 단축키는 VS Code 기본 설정 기준이에요. Mac 셀 실행이 `control+Enter`인 것은 VS Code 저장소 이슈 #221892, #213675에서 확인했어요.
 
 </details>
 

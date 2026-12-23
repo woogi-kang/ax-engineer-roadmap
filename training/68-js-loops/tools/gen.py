@@ -775,7 +775,7 @@ def keycap(x, y, t, w):
 o.append(f'<div id="keys" {SLIDE(3, 0, 30)} style="position:absolute;left:96px;top:{ky}px;width:800px;height:82px">' + keycap(0, 0, "Ctrl", 140) + p(f"position:absolute;left:158px;top:14px;font-size:36px;font-weight:700;color:{GRAY}", "+") + keycap(200, 0, "C", 90)
          + p(f"position:absolute;left:330px;top:2px;width:470px;font-size:28px;font-weight:700;line-height:1.4;color:{RED};word-break:keep-all", "터미널을 누르고 Ctrl+C<br>Mac도 control+C예요") + '</div>')
 o.append(caption("그냥 두면 줄이 끝없이 쌓여요. 터미널에서 Ctrl+C로 멈춰요.", 962, 4))
-W("infinite", o, "반복 안에서 조건의 값을 바꾸지 않으면 반복이 끝나지 않아요. 앞에서 본 while에서 count++ 줄을 빼먹었어요. count가 계속 1이라 1 <= 3이 늘 true예요. 이걸 무한 반복이라고 해요. 터미널에 1번째가 끝없이 찍혀요. 실제로 3초 동안 " + f"{n_inf:,}" + "줄이 찍혔어요. 멈추려면 터미널을 한 번 누르고 Ctrl+C를 눌러요. Mac도 Command가 아니라 control+C예요. 터미널에 ^C가 찍히고 프롬프트 $가 다시 나오면 멈춘 거예요. 파이썬 프로그래밍 7강에서 노트북의 반복을 Ctrl+C로 멈춘 것과 같아요. 가운데 줄은 줄여서 보여 줬어요." + REAL)
+W("infinite", o, "반복 안에서 조건의 값을 바꾸지 않으면 반복이 끝나지 않아요. 앞에서 본 while에서 count++ 줄을 빼먹었어요. count가 계속 1이라 1 <= 3이 늘 true예요. 이걸 무한 반복이라고 해요. 터미널에 1번째가 끝없이 찍혀요. 실제로 3초 동안 " + f"{n_inf:,}" + "줄이 찍혔어요. 멈추려면 터미널을 한 번 누르고 Ctrl+C를 눌러요. Mac도 Command가 아니라 control+C예요. 터미널에 ^C가 찍히고 프롬프트 $가 다시 나오면 멈춘 거예요. 파이썬 프로그래밍 7강에서는 노트북이면 정지 버튼, 터미널이면 Ctrl+C로 멈췄어요. 여기는 터미널이라 Ctrl+C예요. 가운데 줄은 줄여서 보여 줬어요." + REAL)
 
 # how to stop
 o = [sec("stop")] + head(EB3, "Ctrl+C로 멈추고, 고쳐서 저장한 뒤 다시 실행해요")
@@ -787,11 +787,11 @@ for i, (t_, s_, c_) in enumerate(ST):
              + p(f"font-family:{MONO};font-size:28px;color:{c_}", e(s_)) + '</div></div>')
 o.append(f'<div{rise(4)} style="position:absolute;left:1180px;top:230px;width:644px;border-radius:20px;background:#FFFFFF;border:2px solid {LINE};padding:36px 40px;box-sizing:border-box">'
          + p(f"font-size:30px;font-weight:700;color:{GRAY}", "파이썬 프로그래밍 7강과 같아요")
-         + f'<div style="margin-top:30px;display:flex;flex-direction:row;align-items:center;gap:20px">' + p(f"width:64px;height:64px;flex:none;border-radius:12px;background:#ECEDEF;font-size:34px;line-height:64px;text-align:center;color:{INK}", "■") + p(f"font-size:30px;line-height:1.4;color:{INK};word-break:keep-all", "파이썬 프로그래밍 7강: ■ 버튼이나 Ctrl+C로 멈췄어요") + '</div>'
+         + f'<div style="margin-top:30px;display:flex;flex-direction:row;align-items:center;gap:20px">' + p(f"width:64px;height:64px;flex:none;border-radius:12px;background:#ECEDEF;font-size:34px;line-height:64px;text-align:center;color:{INK}", "■") + p(f"font-size:30px;line-height:1.4;color:{INK};word-break:keep-all", "파이썬 프로그래밍 7강: 노트북은 ■ 버튼, 터미널은 Ctrl+C") + '</div>'
          + f'<div style="margin-top:30px;display:flex;flex-direction:row;align-items:center;gap:20px">' + p(f"width:64px;height:64px;flex:none;border-radius:12px;background:{TM_BG};font-family:{MONO};font-size:28px;line-height:64px;text-align:center;color:{TM_FG}", "^C") + p(f"font-size:30px;line-height:1.4;color:{INK};word-break:keep-all", "터미널에 ^C가 찍히고 $가 다시 나오면 멈춘 거예요") + '</div>'
          + p(f"margin-top:36px;font-size:28px;line-height:1.5;color:{RED};font-weight:700;word-break:keep-all", "고치기 전에 다시 실행하면 또 끝나지 않아요.") + '</div>')
 o.append(caption("while을 쓰면 실행하기 전에 \"조건을 바꾸는 줄이 안에 있나?\"부터 봐요.", 940, 5))
-W("stop", o, "무한 반복에 빠지면 Ctrl+C로 멈추고, 고쳐서 저장한 뒤 다시 실행해요. 줄이 쌓이는 터미널을 한 번 누르고 Ctrl+C를 눌러요. Mac에서도 Command가 아니라 control 키예요. ^C가 찍히고 $가 다시 나오면 반복이 멈춘 거예요. 그다음 main.js에 빠진 count++ 줄을 넣고 저장한 뒤 node main.js를 다시 쳐요. 파이썬 프로그래밍 7강의 노트북에서 네모 정지 버튼이나 Ctrl+C로 멈춘 것과 같아요. 고치기 전에 다시 실행하면 같은 코드가 또 돌아서 또 끝나지 않아요.")
+W("stop", o, "무한 반복에 빠지면 Ctrl+C로 멈추고, 고쳐서 저장한 뒤 다시 실행해요. 줄이 쌓이는 터미널을 한 번 누르고 Ctrl+C를 눌러요. Mac에서도 Command가 아니라 control 키예요. ^C가 찍히고 $가 다시 나오면 반복이 멈춘 거예요. 그다음 main.js에 빠진 count++ 줄을 넣고 저장한 뒤 node main.js를 다시 쳐요. 파이썬 프로그래밍 7강에서도 노트북은 네모 정지 버튼, 터미널은 Ctrl+C로 멈췄어요. 고치기 전에 다시 실행하면 같은 코드가 또 돌아서 또 끝나지 않아요.")
 
 # for or while
 o = [sec("forwhile")] + head(EB3, "같은 네 단계를 for는 한 줄에, while은 따로 적어요")
@@ -951,7 +951,7 @@ W("innerbreak", o, "break는 자기를 감싼 가장 가까운 반복 하나만 
 # python vs js table
 o = [sec("pyjs")] + head(EB4, "파이썬 반복과 JS 반복을 한 표에 모았어요")
 PJ = [("정한 횟수", "for i in range(1, 6):", "for (let i = 1; i <= 5; i++) {"), ("조건이 맞는 동안", "while money >= 4500:", "while (money >= 4500) {"), ("반복할 범위", "콜론과 들여쓰기 4칸", "{ }  (들여쓰기는 Prettier가 2칸)"),
-      ("1 더하기", "i += 1", "i++;  또는  i += 1;"), ("멈추기, 건너뛰기", "break / continue", "break; / continue;"), ("먼저 한 번 실행", "없어요", "do { } while (조건);"), ("무한 반복 멈추기", "■ 버튼, Ctrl+C", "터미널에서 Ctrl+C")]
+      ("1 더하기", "i += 1", "i++;  또는  i += 1;"), ("멈추기, 건너뛰기", "break / continue", "break; / continue;"), ("먼저 한 번 실행", "없어요", "do { } while (조건);"), ("무한 반복 멈추기", "노트북 ■, 터미널 Ctrl+C", "터미널에서 Ctrl+C")]
 for j, h_ in enumerate(["", "파이썬 프로그래밍 7강", "자바스크립트 3강"]):
     o.append(p(f"position:absolute;left:{[96, 480, 1100][j]}px;top:200px;font-size:28px;font-weight:700;color:{[GRAY, BL, JSC][j]}", h_))
 for k, (a, b, c) in enumerate(PJ):
@@ -960,8 +960,8 @@ for k, (a, b, c) in enumerate(PJ):
              + p(f"width:368px;font-size:30px;font-weight:700;color:{INK};word-break:keep-all", e(a))
              + p(f"width:620px;font-family:{MONO if k not in (2, 5) else SANS};font-size:28px;font-weight:700;color:{BL};white-space:nowrap", e(b))
              + p(f"font-family:{MONO};font-size:28px;font-weight:700;color:{JSC};white-space:nowrap", e(c)) + '</div>')
-o.append(caption("반복의 생각은 같고, 적는 모양만 달라요. 파이썬 프로그래밍 7강에서 쓴 문제를 그대로 JS로 옮길 수 있어요.", 962, 2))
-W("pyjs", o, "파이썬 반복과 자바스크립트 반복을 한 표에 모았어요. 정한 횟수는 파이썬이 range, 자바스크립트가 for 머리 세 칸으로 적어요. 조건 반복은 둘 다 while이고, 자바스크립트는 조건을 괄호로 감싸요. 범위는 들여쓰기 대신 중괄호가 정하고, 들여쓰기는 Prettier가 2칸으로 맞춰요. break와 continue는 이름이 같고 세미콜론만 붙어요. do...while은 자바스크립트에만 있어요. 무한 반복은 둘 다 Ctrl+C로 멈춰요. 실행도 node main.js처럼 터미널에서 해요.")
+o.append(caption("range와 while로 쓴 반복은 그대로 JS로 옮길 수 있어요. 리스트를 하나씩 도는 반복은 5강의 for...of로 옮겨요.", 962, 2))
+W("pyjs", o, "파이썬 반복과 자바스크립트 반복을 한 표에 모았어요. 정한 횟수는 파이썬이 range, 자바스크립트가 for 머리 세 칸으로 적어요. 조건 반복은 둘 다 while이고, 자바스크립트는 조건을 괄호로 감싸요. 범위는 들여쓰기 대신 중괄호가 정하고, 들여쓰기는 Prettier가 2칸으로 맞춰요. break와 continue는 이름이 같고 세미콜론만 붙어요. do...while은 자바스크립트에만 있어요. 무한 반복은 터미널에서 둘 다 Ctrl+C로 멈춰요. 노트북에서는 정지 버튼을 눌러요. 실행도 node main.js처럼 터미널에서 해요.")
 
 # ======================================================================
 # part 5: errors and traps

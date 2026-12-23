@@ -24,8 +24,9 @@
 ## 시작하기 전에
 
 - 2강의 `~/next-cafe`(`npx create-next-app@latest next-cafe`에서 "Yes, use recommended defaults")를 써요. VS Code에서 `next-cafe` 폴더를 열고 `npm run dev`를 켜 둔 채 `http://localhost:3000/menu`를 봐요.
+- 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `next-cafe` 폴더에 덮어써요. `next-cafe` 폴더부터 없으면 2강의 `npx create-next-app@latest next-cafe`(추천 기본값)를 먼저 해요.
 - 4강에서 만든 `app/menu/page.tsx`(연습용 `getMenus()`를 기다리는 page), `loading.tsx`, `error.tsx`, 상세 page `app/menu/[id]/page.tsx`와 5강에서 나눈 `MenuCard`, `QtyButton`(`'use client'`), `Notice`, `MenuSearch`를 이어서 고쳐요.
-- React 13강의 `~/cafe-server/api/menus.json`과 파이썬 서버를 다시 써요.
+- React 13강의 `~/cafe-server/api/menus.json`과 파이썬 서버를 다시 써요. 13강 끝에서 아메리카노를 4300원으로 고치고 딸기라떼를 더했다면, 4500원으로 되돌리고 딸기라떼 줄을 지워 네 개로 맞춰요.
 - 자바스크립트 12강의 `async`/`await`, 자바스크립트 10강의 `throw`, React 13강의 `fetch`와 `res.json()`, React 14강의 `res.ok`, React 11강의 `filter`를 배운 것으로 써요.
 - 저장할 때 Prettier가 정리해요(큰따옴표와 세미콜론).
 - 다루지 않아요: 캐시 설정(`'use cache'`, `revalidate`), Server Actions, 데이터베이스에 바로 붙기, 배포.
@@ -113,17 +114,140 @@ npm run dev
 
 1. `app/menu/page.tsx`에서 4강의 `const list = await getMenus();` 한 줄을 `await fetch("http://localhost:8000/api/menus.json")`와 `await res.json()` 두 줄로 바꿔요. 가장 작게 보려고 `loading.tsx`와 `error.tsx`는 잠깐 다른 곳에 옮겨 두고, 1 Issue를 본 뒤 `loading.tsx`부터 되돌려요.
 2. `http://localhost:3000/menu`를 열고 `Ctrl+U`(Mac `Cmd+Option+U`)로 소스를 봐요. `아메리카노`를 찾으면 HTML 안에 있어요.
-3. page에 `console.log("메뉴", menus.length, "개를 받았어요");`를 넣고 `npm run dev` 터미널을 봐요.
-4. `~/cafe-server/api/menus.json`의 아메리카노 값을 4300으로 바꾸고 저장한 뒤 새로고침해요.
-5. 파이썬 서버를 `Ctrl+C`로 끄고 새로고침해 `error.tsx` 화면을 봐요. 서버를 켜고 다시 시도를 눌러요.
-6. `res.ok` 확인과 `throw`를 넣고 주소를 `menu.json`으로 틀려서 `error.tsx`가 뜨는지 봐요. 확인하면 주소를 되돌려요.
-7. `data/menus.ts`의 연습용 `getMenus`를 진짜 `fetch`로 바꾸고, 상세 page는 `const menus = await getMenus();`로 받게 고쳐요. `/menu/3`과 `/menu/9`를 열어 봐요.
-8. `app/api/menus/route.ts`를 만든 뒤 `http://localhost:3000/api/menus`를 열어 JSON을 봐요.
+3. page에 `console.log("메뉴", menus.length, "개를 받았어요");`를 넣고 `npm run dev` 터미널을 봐요. 이렇게 찍혀요.
 
 ```
 메뉴 4 개를 받았어요
  GET /menu 200 in 48ms (next.js: 0.7ms, application-code: 47ms)
 ```
+
+4. `~/cafe-server/api/menus.json`의 아메리카노 값을 4300으로 바꾸고 저장한 뒤 새로고침해요. 4300원이 나오면 4500으로 되돌려요.
+5. 옮겨 둔 `error.tsx`도 `app/menu`로 되돌려요. 파이썬 서버를 `Ctrl+C`로 끄고 새로고침해 `error.tsx` 화면을 봐요. 서버를 켜고 다시 시도를 눌러요.
+6. `res.ok` 확인과 `throw`를 넣고 주소를 `menu.json`으로 틀려서 `error.tsx`가 뜨는지 봐요. 확인하면 주소를 되돌려요.
+7. `data/menus.ts`를 아래처럼 바꿔요. 연습용 `menus` 배열과 `serverOn`은 지워요. 목록 page는 5강 모양(`const list = await getMenus();`)으로 되돌려요.
+
+```ts
+export type Menu = {
+  id: number;
+  name: string;
+  price: number;
+  soldOut: boolean;
+};
+
+export async function getMenus(): Promise<Menu[]> {
+  const res = await fetch("http://localhost:8000/api/menus.json");
+  if (!res.ok) {
+    throw new Error(`메뉴 서버 응답 오류: ${res.status}`);
+  }
+  return res.json();
+}
+```
+
+상세 page는 두 줄을 고쳐요. 맨 위의 `import { menus } from "@/data/menus";`를 `import { getMenus } from "@/data/menus";`로 바꾸고, `const { id } = await params;` 바로 아래에 `const menus = await getMenus();`를 넣어요. `import` 줄을 그대로 두면 `menus`가 없다는 오류가 나요. `/menu/3`은 모카, `/menu/9`는 "찾는 메뉴가 없어요."가 나와요.
+
+8. 위의 `app/api/menus/route.ts`를 만든 뒤 `http://localhost:3000/api/menus`를 열어 JSON을 봐요. 품절인 라떼는 빠져 있어요.
+9. 매장 키오스크 화면을 만들어요. `components/KioskBoard.tsx`는 브라우저에서 `/api/menus`에 물어요. 같은 3000번이라 짧은 주소를 써도 돼요.
+
+```tsx
+"use client";
+
+import { useEffect, useState } from "react";
+import type { Menu } from "@/data/menus";
+
+export default function KioskBoard() {
+  const [menus, setMenus] = useState<Menu[]>([]);
+
+  useEffect(() => {
+    async function load() {
+      const res = await fetch("/api/menus");
+      setMenus(await res.json());
+    }
+
+    load();
+  }, []);
+
+  return (
+    <ul className="mt-6 space-y-2 text-xl text-amber-900">
+      {menus.map((m) => (
+        <li key={m.id}>
+          {m.name} {m.price}원
+        </li>
+      ))}
+    </ul>
+  );
+}
+```
+
+`app/kiosk/page.tsx`는 제목과 `KioskBoard`만 그려요.
+
+```tsx
+import KioskBoard from "@/components/KioskBoard";
+
+export default function KioskPage() {
+  return (
+    <main className="p-10">
+      <h1 className="text-4xl font-bold text-amber-900">
+        지금 주문할 수 있어요
+      </h1>
+      <KioskBoard />
+    </main>
+  );
+}
+```
+
+`http://localhost:3000/kiosk`를 열어 아메리카노, 모카, 녹차 세 줄만 나오는지 봐요. 라떼가 보이면 `route.ts`의 `filter`를 확인해요. 이 두 파일은 뒤 강의에서 이어 써요.
+
+10. 이번에는 목록 자리만 기다리게 해 봐요. `components/MenuList.tsx`에 받기와 그리기를 옮겨 적어요. 2강에서 만든 파일이 남아 있으면 내용을 모두 바꿔요.
+
+```tsx
+import MenuCard from "./MenuCard";
+import { getMenus } from "@/data/menus";
+
+export default async function MenuList() {
+  const menus = await getMenus();
+  return (
+    <div className="space-y-3">
+      {menus.map((m) => (
+        <MenuCard
+          key={m.id}
+          id={m.id}
+          name={m.name}
+          price={m.price}
+          soldOut={m.soldOut}
+        />
+      ))}
+    </div>
+  );
+}
+```
+
+`app/menu/page.tsx`는 `async`를 빼고 `MenuList`를 `<Suspense>`로 감싸요.
+
+```tsx
+import { Suspense } from "react";
+import MenuList from "@/components/MenuList";
+import Notice from "@/components/Notice";
+
+export default function MenuPage() {
+  return (
+    <main className="p-10">
+      <h1 className="text-4xl font-bold text-amber-900">메뉴</h1>
+      <div className="mt-6 space-y-3">
+        <Notice />
+        <Suspense
+          fallback={
+            <p className="text-xl text-amber-700">메뉴를 불러오는 중이에요…</p>
+          }
+        >
+          <MenuList />
+        </Suspense>
+      </div>
+    </main>
+  );
+}
+```
+
+파이썬 서버가 빨리 답해서 차이가 안 보여요. `getMenus`의 첫 줄에 4강처럼 `await new Promise((resolve) => setTimeout(resolve, 3000));`을 잠깐 넣고 새로고침해요. 제목과 공지가 먼저 뜨고, 3초 뒤에 카드가 나와요. 다 봤으면 이 줄을 지우고 `app/menu/page.tsx`를 7번 모양으로 되돌려요. `components/MenuList.tsx`도 지워요. 남겨 두면 9강에서 카드에 사진을 더한 뒤 `npm run build`가 이 파일에서 멈춰요. 다음 강의가 이 모양에서 시작해요.
 
 ## 명령어 요약
 
@@ -143,7 +267,7 @@ npm run dev
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
 | `Access to fetch at 'http://localhost:8000/api/menus.json' from origin 'http://localhost:3000' has been blocked by CORS policy` | React 14강처럼 브라우저 컴포넌트에서 8000번에 `fetch`했어요 | `fetch`를 page(서버)로 옮겨요 |
-| 왼쪽 아래 `1 Issue`, `uncached data during prerendering` | 기다리는 동안 보여 줄 화면이 없어요 | `app/menu/loading.tsx`를 둬요 |
+| 왼쪽 아래 `1 Issue`, `uncached data during prerendering` | 기다리는 동안 보여 줄 화면이 없어요. 개발 서버에서는 화면이 나오지만 `npm run build`는 멈춰요 | `app/menu/loading.tsx`를 둬요 |
 | `Failed to parse URL from /api/menus.json` | 서버 `fetch`에 짧은 주소를 적었어요 | `http://localhost:8000`부터 끝까지 적어요 |
 | `TypeError: menus.map is not a function`, `TS2740` | `res.json()` 앞의 `await`가 빠졌어요 | `await res.json()`으로 적어요 |
 | `is an async Client Component. Only Server Components can be async at the moment.` | async page에 `'use client'`를 붙였어요 | `'use client'`를 지우고 버튼만 따로 나눠요 |

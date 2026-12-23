@@ -18,5 +18,5 @@
 <div data-build-in="spot order 4" data-target="xs-r2" data-pad="8" data-r="12px" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
 <div data-build-in="spot-off order 5" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
 <p id="caption" data-build-in="rise order 5" style="position:absolute;left:96px;top:970px;width:1728px;font-size:34px;font-weight:700;line-height:1.4;color:#1D2330">멈출 조건이 두 개면 하나는 while에, 하나는 if와 break로 적어요.</p>
-<aside>멈출 이유가 두 가지면 하나는 while 조건에, 하나는 if와 break로 적어요. 재고 5잔으로 손님 주문을 차례로 받아요. 손님이 원하는 잔 수는 orders 리스트에 있어요. while은 i가 손님 수보다 작은 동안 돌아요. 원하는 잔 수가 재고보다 많으면 재고가 모자란다고 알리고 break해요. 아니면 재고에서 빼고 판매에 더하고, i를 1 늘려 다음 손님으로 가요. 3번 손님은 3잔을 원하는데 2잔뿐이라 멈춰요. 번호 i는 0부터라 손님에게는 i + 1로 보여 줘요. 출력은 실제로 실행한 결과예요.</aside>
+<aside>멈출 이유가 두 가지면 하나는 while 조건에, 하나는 if와 break로 적어요. 재고 5잔으로 손님 주문을 차례로 받아요. 손님이 원하는 잔 수는 orders 리스트에 있어요. while은 i가 손님 수보다 작은 동안 돌아요. 원하는 잔 수가 재고보다 많으면 재고가 모자란다고 알리고 break해요. 아니면 재고에서 빼고 판매에 더하고, i를 1 늘려 다음 손님으로 가요. 3번 손님은 3잔을 원하는데 2잔뿐이라 멈춰요. 번호 i는 0부터라 손님에게는 i + 1로 보여 줘요. 여기서 break만 continue로 바꾸면 맨 아래의 i += 1까지 건너뛰어서 3번 손님만 끝없이 되풀이해요. 건너뛰려면 continue 바로 위에 i += 1을 한 줄 더 적어요. 출력은 실제로 실행한 결과예요.</aside>
 </section>

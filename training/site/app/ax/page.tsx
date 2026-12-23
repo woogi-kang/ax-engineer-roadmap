@@ -231,11 +231,19 @@ export default function Ax() {
               <p>
                 실행 방법과 랩별 테스트 수는 <Link href="/ax/setup/">실습 환경 준비</Link>에 모았어요. API 키나 GPU 없이 기본 <code>mock</code> 모드로 돌아가요.
               </p>
+              <p>
+                먼저 레퍼런스 구현으로 테스트를 모두 통과시켜요. 그다음 <code>AX_LAB_TARGET</code>을 <code>starter</code>로 정하고, <code>starter/</code>의 <code>TODO</code>를 직접 채우며 같은 테스트를 통과시켜요. 마지막 줄은 한국형 스킬과 캡스톤 테스트예요.
+              </p>
               <pre className="ax-code-cmd">
-                <code>{`cd labs && pytest                  # 105 tests (레퍼런스 구현)
-AX_LAB_TARGET=starter pytest       # TODO 직접 구현하며 통과
-cd .. && pytest skills/tests capstone/tests  # 33 tests`}</code>
+                <code>{`cd labs
+pytest
+AX_LAB_TARGET=starter pytest
+cd ..
+pytest skills/tests capstone/tests`}</code>
               </pre>
+              <p>
+                Windows에서는 Git Bash를 열고 그대로 쳐요. PowerShell은 <code>AX_LAB_TARGET</code>을 정하는 모양이 달라요. <Link href="/ax/setup/">실습 환경 준비</Link> 2절을 봐요.
+              </p>
             </div>
             <span className="ax-term-foot">Python 표준 라이브러리 + pytest · 로컬 즉시 검증</span>
           </div>

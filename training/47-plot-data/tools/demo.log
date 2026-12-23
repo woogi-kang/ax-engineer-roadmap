@@ -60,16 +60,6 @@ Installed 8 packages in 10ms
  + pyparsing==3.3.3
  + seaborn==0.13.2
 
-$ uv add scikit-learn
-Resolved 50 packages in 193ms
-Installed 6 packages in 19ms
- + cloudpickle==3.1.3
- + joblib==1.6.0
- + narwhals==2.29.0
- + scikit-learn==1.9.1
- + scipy==1.18.1
- + threadpoolctl==3.8.0
-
 $ mkdir datasets
 
 $ cp ~/ml-basics-demo/47-plot-data/tools/../datasets/usa_housing.csv datasets/
@@ -88,7 +78,6 @@ dependencies = [
     "matplotlib>=3.11.2",
     "numpy>=2.5.5",
     "pandas>=3.1.1",
-    "scikit-learn>=1.9.1",
     "seaborn>=0.13.2",
 ]
 
@@ -122,11 +111,11 @@ Python 3.13.18
 4    20756      15.66             4  
 --- [5] 'small = house[(house["YearBuilt"] > 2015) & (house["CrimeRate"] < 45)]\nsmall.shape'
 (10, 10)
---- [6] 'plt.figure(figsize=(6, 3))\nplt.scatter(house["SquareFeet"], house["Price"], alpha=0.4, label="전체 300채")\nplt.scatter(small["SquareFeet"], small["Price"], alpha=0.4, color="red", s=50, label="2015 이후 건축")\nplt.xlabel("면적")\nplt.ylabel("가격")\nplt.legend()\nplt.show()\n\nprint("전체 300채의 상관계수:", round(house["SquareFeet"].corr(house["Price"]), 2))\nprint("2015 이후 건축 상관계수:", round(small["SquareFeet"].corr(small["Price"]), 2))'
+--- [6] 'plt.figure(figsize=(6, 3))\nplt.scatter(house["SquareFeet"], house["Price"], alpha=0.4, label="전체 300채")\nplt.scatter(small["SquareFeet"], small["Price"], alpha=0.4, color="red", s=50, label="2015년 뒤, 범죄율 45 미만")\nplt.xlabel("면적")\nplt.ylabel("가격")\nplt.legend()\nplt.show()\n\nprint("전체 300채의 상관계수:", round(house["SquareFeet"].corr(house["Price"]), 2))\nprint("고른 10채의 상관계수:", round(small["SquareFeet"].corr(small["Price"]), 2))'
 <image saved ~/ml-basics-demo/47-plot-data/tools/img/main-2.png>
 <Figure size 1200x600 with 1 Axes>
 전체 300채의 상관계수: 0.08
-2015 이후 건축 상관계수: 0.89
+고른 10채의 상관계수: 0.89
 
 --- [7] 'rng = np.random.default_rng(42)\n\nn = 200\narea = rng.uniform(20, 85, n)\nprice = area * 450 + 5000 + rng.normal(0, 2500, n).round(-1)\n\nspecial = rng.choice(n, 5, replace=False)\nprice[special] += rng.uniform(15000, 25000, 5).round(-1)\n\noffice = pd.DataFrame({"area": area, "price": price})\noffice.describe().round(1)'
         area    price
@@ -144,80 +133,28 @@ max     84.5  65581.6
 <Figure size 1600x1000 with 1 Axes>
 상관계수: 0.8967341729369117
 
---- [10] 'from sklearn.linear_model import LinearRegression\n\nmodel = LinearRegression()\n\nX = office[["area"]]\ny = office["price"]\nmodel.fit(X, y)\n\nprint("기울기 w:", model.coef_[0], "정답: 450")\nprint("절편 b:", model.intercept_, "정답: 5000")'
-기울기 w: 465.67355711782653 정답: 450
-절편 b: 4727.983834181512 정답: 5000
-
---- [11] 'new = pd.DataFrame({"area": [33, 59]})\nmodel.predict(new).round(-1)'
-array([20100., 32200.])
---- [12] 'y_pred = model.predict(X)\n\nline = X.sort_values("area")\nline_pred = model.predict(line)\n\nplt.figure(figsize=(8, 5))\nplt.scatter(office["area"], office["price"], alpha=0.6, label="실제 시세")\nplt.plot(line["area"], line_pred, color="red", label="모델의 직선")\nplt.title("오피스텔 시세 200건")\nplt.xlabel("면적")\nplt.ylabel("가격")\nplt.legend()\nplt.show()'
-<image saved ~/ml-basics-demo/47-plot-data/tools/img/main-4.png>
-<Figure size 1600x1000 with 1 Axes>
---- [13] 'from sklearn.metrics import mean_absolute_error, mean_squared_error, root_mean_squared_error, r2_score\n\nprint(f"MAE = {mean_absolute_error(y, y_pred):,.0f}")\nprint(f"MSE = {mean_squared_error(y, y_pred):,.0f}")\nprint(f"RMSE = {root_mean_squared_error(y, y_pred):,.0f}")\nprint(f"R2 = {r2_score(y, y_pred)}")'
-MAE = 2,510
-MSE = 17,697,259
-RMSE = 4,207
-R2 = 0.8041321769128468
-
---- [14] 'normal = np.ones(len(office), dtype=bool)\nnormal[special] = False\nprint("특이 매물:", special)\nprint("정상 매물:", normal.sum())'
-특이 매물: [ 17 134 178 172 122]
-정상 매물: 195
-
---- [15] 'all_rows = np.ones(len(office), dtype=bool)\ncases = [("전체 200건", all_rows), ("특이 매물 뺀 195건", normal)]\n\nfor name, mask in cases:\n    y_true = y[mask]\n    y_hat = y_pred[mask]\n    mae = mean_absolute_error(y_true, y_hat)\n    rmse = root_mean_squared_error(y_true, y_hat)\n    r2 = r2_score(y_true, y_hat)\n    print(f"{name} MAE {mae:,.0f} | RMSE {rmse:,.0f} | R2 {r2:.2f}")'
-전체 200건 MAE 2,510 | RMSE 4,207 | R2 0.80
-특이 매물 뺀 195건 MAE 2,033 | RMSE 2,567 | R2 0.92
-
---- [16] 'office.head()'
+--- [10] 'office.head()'
         area         price
 0  70.307143  38248.214420
 1  48.527099  25847.194363
 2  75.808865  39103.989157
 3  65.328922  33988.014850
 4  26.121528  17594.687426
---- [17] 'print(X.shape, y.shape)'
-(200, 1) (200,)
-
---- [18] 'X.head(3)'
-        area
-0  70.307143
-1  48.527099
-2  75.808865
---- [19] 'y.head(3)'
-0    38248.214420
-1    25847.194363
-2    39103.989157
-Name: price, dtype: float64
---- [20] 'errors = y - y_pred\ntable = pd.DataFrame({"정답": y, "예측": y_pred, "오차": errors}).round(0)\ntable.head()'
-        정답       예측      오차
-0  38248.0  37468.0   780.0
-1  25847.0  27326.0 -1479.0
-2  39104.0  40030.0  -926.0
-3  33988.0  35150.0 -1162.0
-4  17595.0  16892.0   703.0
---- [21] 'print("MAE 직접:", errors.abs().mean())\nprint("MSE 직접:", (errors ** 2).mean())\nprint("RMSE 직접:", ((errors ** 2).mean()) ** 0.5)'
-MAE 직접: 2510.40454787677
-MSE 직접: 17697258.786302578
-RMSE 직접: 4206.810999593704
-
---- [22] 'base = np.full(len(y), y.mean())\nprint("평균만 찍은 R2:", r2_score(y, base))\nprint("1 - 모델 오차 / 평균 오차:", 1 - (errors ** 2).sum() / ((y - y.mean()) ** 2).sum())'
-평균만 찍은 R2: 0.0
-1 - 모델 오차 / 평균 오차: 0.8041321769128468
-
---- [23] 'office.loc[special]'
+--- [11] 'office.loc[special]'
           area         price
 17   24.148122  37426.654741
 134  58.409507  52044.278126
 178  77.959022  65581.560038
 172  36.637731  43556.978899
 122  25.488881  34299.996393
---- [24] 'base_ = office["area"] * 450 + 5000\nprint((office["area"].head(3)).round(1).tolist())\nprint((base_.head(3)).round(0).tolist())\nprint((office["price"] - base_).head(3).round(0).tolist())\nprint(office["price"].head(3).round(0).tolist())'
+--- [12] 'base_ = office["area"] * 450 + 5000\nprint((office["area"].head(3)).round(1).tolist())\nprint((base_.head(3)).round(0).tolist())\nprint((office["price"] - base_).head(3).round(0).tolist())\nprint(office["price"].head(3).round(0).tolist())'
 [70.3, 48.5, 75.8]
 [36638.0, 26837.0, 39114.0]
 [1610.0, -990.0, -10.0]
 [38248.0, 25847.0, 39104.0]
 
---- [25] 'print(model.predict(pd.DataFrame({"area": [0]})))'
-[4727.98383418]
+--- [13] 'new_house = house[house["YearBuilt"] > 2015]\nprint(len(new_house), round(new_house["SquareFeet"].corr(new_house["Price"]), 2))'
+20 0.45
 
 === min: 가장 짧은 그래프
 --- [1] 'import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt'
@@ -248,32 +185,27 @@ ValueError: x and y must have same first dimension, but have shapes (6,) and (5,
 FileNotFoundError: [Errno 2] No such file or directory: 'usa_housing.csv'
 === csv: index=False가 없으면
 --- [1] 'import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt'
---- [2] 'import platform\n\nos_name = platform.system()\nif os_name == "Windows":\n    plt.rcParams["font.family"] = "Malgun Gothic"\nelif os_name == "Darwin":\n    plt.rcParams["font.family"] = "AppleGothic"'
---- [3] 'house = pd.read_csv("datasets/usa_housing.csv")'
---- [4] 'small = house[(house["YearBuilt"] > 2015) & (house["CrimeRate"] < 45)]'
---- [5] 'rng = np.random.default_rng(42)\n\nn = 200\narea = rng.uniform(20, 85, n)\nprice = area * 450 + 5000 + rng.normal(0, 2500, n).round(-1)\n\nspecial = rng.choice(n, 5, replace=False)\nprice[special] += rng.uniform(15000, 25000, 5).round(-1)\n\noffice = pd.DataFrame({"area": area, "price": price})'
---- [6] 'from sklearn.linear_model import LinearRegression\n\nmodel = LinearRegression()\n\nX = office[["area"]]\ny = office["price"]\nmodel.fit(X, y)'
-LinearRegression()
---- [7] 'office.to_csv("datasets/office.csv", index=False)'
---- [8] 'with open("datasets/office.csv") as f:\n    print(f.read()[:120])'
+--- [2] 'rng = np.random.default_rng(42)\n\nn = 200\narea = rng.uniform(20, 85, n)\nprice = area * 450 + 5000 + rng.normal(0, 2500, n).round(-1)\n\nspecial = rng.choice(n, 5, replace=False)\nprice[special] += rng.uniform(15000, 25000, 5).round(-1)\n\noffice = pd.DataFrame({"area": area, "price": price})'
+--- [3] 'office.to_csv("datasets/office.csv", index=False)'
+--- [4] 'with open("datasets/office.csv") as f:\n    print(f.read()[:120])'
 area,price
 70.30714315613761,38248.214420261924
 48.5270985838834,25847.19436274753
 75.80886479423987,39103.98915740794
 6
 
---- [9] 'office.to_csv("datasets/office_index.csv")\nwith open("datasets/office_index.csv") as f:\n    print(f.read()[:120])'
+--- [5] 'office.to_csv("datasets/office_index.csv")\nwith open("datasets/office_index.csv") as f:\n    print(f.read()[:120])'
 ,area,price
 0,70.30714315613761,38248.214420261924
 1,48.5270985838834,25847.19436274753
 2,75.80886479423987,39103.989157
 
---- [10] 'pd.read_csv("datasets/office_index.csv").head(3)'
+--- [6] 'pd.read_csv("datasets/office_index.csv").head(3)'
    Unnamed: 0       area         price
 0           0  70.307143  38248.214420
 1           1  48.527099  25847.194363
 2           2  75.808865  39103.989157
---- [11] 'pd.read_csv("datasets/office.csv").head(3)'
+--- [7] 'pd.read_csv("datasets/office.csv").head(3)'
         area         price
 0  70.307143  38248.214420
 1  48.527099  25847.194363
@@ -312,77 +244,10 @@ area,price
 잡음 평균, 표준편차: 41.0 2538.0
 잡음이 ±5000 안: 0.94
 
-=== e-1d: X를 1차원으로
---- [1] 'import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt'
---- [2] 'import platform\n\nos_name = platform.system()\nif os_name == "Windows":\n    plt.rcParams["font.family"] = "Malgun Gothic"\nelif os_name == "Darwin":\n    plt.rcParams["font.family"] = "AppleGothic"'
---- [3] 'house = pd.read_csv("datasets/usa_housing.csv")'
---- [4] 'small = house[(house["YearBuilt"] > 2015) & (house["CrimeRate"] < 45)]'
---- [5] 'rng = np.random.default_rng(42)\n\nn = 200\narea = rng.uniform(20, 85, n)\nprice = area * 450 + 5000 + rng.normal(0, 2500, n).round(-1)\n\nspecial = rng.choice(n, 5, replace=False)\nprice[special] += rng.uniform(15000, 25000, 5).round(-1)\n\noffice = pd.DataFrame({"area": area, "price": price})'
---- [6] 'from sklearn.linear_model import LinearRegression\n\nmodel = LinearRegression()\n\nX = office[["area"]]\ny = office["price"]\nmodel.fit(X, y)'
-LinearRegression()
---- [7] 'model.fit(office["area"], office["price"])'
-ValueError: Expected a 2-dimensional container but got <class 'pandas.Series'> instead. Pass a DataFrame containing a single row (i.e. single sample) or a single column (i.e. single feature) instead.
-=== e-pred: predict에 숫자만
---- [1] 'import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt'
---- [2] 'import platform\n\nos_name = platform.system()\nif os_name == "Windows":\n    plt.rcParams["font.family"] = "Malgun Gothic"\nelif os_name == "Darwin":\n    plt.rcParams["font.family"] = "AppleGothic"'
---- [3] 'house = pd.read_csv("datasets/usa_housing.csv")'
---- [4] 'small = house[(house["YearBuilt"] > 2015) & (house["CrimeRate"] < 45)]'
---- [5] 'rng = np.random.default_rng(42)\n\nn = 200\narea = rng.uniform(20, 85, n)\nprice = area * 450 + 5000 + rng.normal(0, 2500, n).round(-1)\n\nspecial = rng.choice(n, 5, replace=False)\nprice[special] += rng.uniform(15000, 25000, 5).round(-1)\n\noffice = pd.DataFrame({"area": area, "price": price})'
---- [6] 'from sklearn.linear_model import LinearRegression\n\nmodel = LinearRegression()\n\nX = office[["area"]]\ny = office["price"]\nmodel.fit(X, y)'
-LinearRegression()
---- [7] 'model.predict(33)'
-<stderr>/tmp/claude-0/-home-user/ad9d6eab-a936-5434-bcbf-e3e7e6b11251/scratchpad/demo9/nb-check/.venv/lib/python3.13/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but LinearRegression was fitted with feature names
-  warnings.warn(
-
-ValueError: Expected 2D array, got scalar array instead:
-array=33.
-Reshape your data either using array.reshape(-1, 1) if your data has a single feature or array.reshape(1, -1) if it contains a single sample.
---- [8] 'model.predict([[33], [59]])'
-<stderr>/tmp/claude-0/-home-user/ad9d6eab-a936-5434-bcbf-e3e7e6b11251/scratchpad/demo9/nb-check/.venv/lib/python3.13/site-packages/sklearn/utils/validation.py:2830: UserWarning: X does not have valid feature names, but LinearRegression was fitted with feature names
-  warnings.warn(
-
-array([20095.21121907, 32202.72370413])
-=== e-mask: special을 넣은 원래 셀
---- [1] 'import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt'
---- [2] 'import platform\n\nos_name = platform.system()\nif os_name == "Windows":\n    plt.rcParams["font.family"] = "Malgun Gothic"\nelif os_name == "Darwin":\n    plt.rcParams["font.family"] = "AppleGothic"'
---- [3] 'house = pd.read_csv("datasets/usa_housing.csv")'
---- [4] 'small = house[(house["YearBuilt"] > 2015) & (house["CrimeRate"] < 45)]'
---- [5] 'rng = np.random.default_rng(42)\n\nn = 200\narea = rng.uniform(20, 85, n)\nprice = area * 450 + 5000 + rng.normal(0, 2500, n).round(-1)\n\nspecial = rng.choice(n, 5, replace=False)\nprice[special] += rng.uniform(15000, 25000, 5).round(-1)\n\noffice = pd.DataFrame({"area": area, "price": price})'
---- [6] 'from sklearn.linear_model import LinearRegression\n\nmodel = LinearRegression()\n\nX = office[["area"]]\ny = office["price"]\nmodel.fit(X, y)'
-LinearRegression()
---- [7] 'y_pred = model.predict(X)'
---- [8] 'from sklearn.metrics import mean_absolute_error, mean_squared_error, root_mean_squared_error, r2_score'
---- [9] 'normal = np.ones(len(office), dtype=bool)\nnormal[special] = False\nprint("특이 매물:", special)\nprint("정상 매물:", normal.sum())'
-특이 매물: [ 17 134 178 172 122]
-정상 매물: 195
-
---- [10] 'all_rows = np.ones(len(office), dtype=bool)\ncases = [("전체 200건", all_rows), ("특이 매물 뺀 195건", special)]\n\nfor name, mask in cases:\n    y_true = y[mask]\n    y_hat = y_pred[mask]\n    mae = mean_absolute_error(y_true, y_hat)\n    rmse = root_mean_squared_error(y_true, y_hat)\n    r2 = r2_score(y_true, y_hat)\n    print(f"{name} MAE {mae:,.0f} | RMSE {rmse:,.0f} | R2 {r2:.2f}")'
-전체 200건 MAE 2,510 | RMSE 4,207 | R2 0.80
-특이 매물 뺀 195건 MAE 21,118 | RMSE 21,236 | R2 -2.55
-
-=== e-order: 인자 순서를 바꾸면
---- [1] 'import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt'
---- [2] 'import platform\n\nos_name = platform.system()\nif os_name == "Windows":\n    plt.rcParams["font.family"] = "Malgun Gothic"\nelif os_name == "Darwin":\n    plt.rcParams["font.family"] = "AppleGothic"'
---- [3] 'house = pd.read_csv("datasets/usa_housing.csv")'
---- [4] 'small = house[(house["YearBuilt"] > 2015) & (house["CrimeRate"] < 45)]'
---- [5] 'rng = np.random.default_rng(42)\n\nn = 200\narea = rng.uniform(20, 85, n)\nprice = area * 450 + 5000 + rng.normal(0, 2500, n).round(-1)\n\nspecial = rng.choice(n, 5, replace=False)\nprice[special] += rng.uniform(15000, 25000, 5).round(-1)\n\noffice = pd.DataFrame({"area": area, "price": price})'
---- [6] 'from sklearn.linear_model import LinearRegression\n\nmodel = LinearRegression()\n\nX = office[["area"]]\ny = office["price"]\nmodel.fit(X, y)'
-LinearRegression()
---- [7] 'y_pred = model.predict(X)'
---- [8] 'from sklearn.metrics import mean_absolute_error, mean_squared_error, root_mean_squared_error, r2_score'
---- [9] 'print("MAE", mean_absolute_error(y, y_pred), mean_absolute_error(y_pred, y))\nprint("R2 ", r2_score(y, y_pred), r2_score(y_pred, y))'
-MAE 2510.40454787677 2510.40454787677
-R2  0.8041321769128468 0.7564233484113125
-
 === e-plot: 정렬 없이 선으로
 --- [1] 'import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt'
---- [2] 'import platform\n\nos_name = platform.system()\nif os_name == "Windows":\n    plt.rcParams["font.family"] = "Malgun Gothic"\nelif os_name == "Darwin":\n    plt.rcParams["font.family"] = "AppleGothic"'
---- [3] 'house = pd.read_csv("datasets/usa_housing.csv")'
---- [4] 'small = house[(house["YearBuilt"] > 2015) & (house["CrimeRate"] < 45)]'
---- [5] 'rng = np.random.default_rng(42)\n\nn = 200\narea = rng.uniform(20, 85, n)\nprice = area * 450 + 5000 + rng.normal(0, 2500, n).round(-1)\n\nspecial = rng.choice(n, 5, replace=False)\nprice[special] += rng.uniform(15000, 25000, 5).round(-1)\n\noffice = pd.DataFrame({"area": area, "price": price})'
---- [6] 'from sklearn.linear_model import LinearRegression\n\nmodel = LinearRegression()\n\nX = office[["area"]]\ny = office["price"]\nmodel.fit(X, y)'
-LinearRegression()
---- [7] 'plt.figure(figsize=(8, 5))\nplt.plot(office["area"], office["price"])\nplt.show()'
+--- [2] 'rng = np.random.default_rng(42)\n\nn = 200\narea = rng.uniform(20, 85, n)\nprice = area * 450 + 5000 + rng.normal(0, 2500, n).round(-1)\n\nspecial = rng.choice(n, 5, replace=False)\nprice[special] += rng.uniform(15000, 25000, 5).round(-1)\n\noffice = pd.DataFrame({"area": area, "price": price})'
+--- [3] 'plt.figure(figsize=(8, 5))\nplt.plot(office["area"], office["price"])\nplt.show()'
 <image saved ~/ml-basics-demo/47-plot-data/tools/img/eplot-1.png>
 <Figure size 1600x1000 with 1 Axes>
 === e-font: 글꼴 없이
@@ -401,69 +266,21 @@ LinearRegression()
 
 <image saved ~/ml-basics-demo/47-plot-data/tools/img/efont-1.png>
 <Figure size 1200x1000 with 1 Axes>
-=== x-normal: 특이 매물 빼고 다시 학습
---- [1] 'import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt'
---- [2] 'import platform\n\nos_name = platform.system()\nif os_name == "Windows":\n    plt.rcParams["font.family"] = "Malgun Gothic"\nelif os_name == "Darwin":\n    plt.rcParams["font.family"] = "AppleGothic"'
---- [3] 'house = pd.read_csv("datasets/usa_housing.csv")'
---- [4] 'small = house[(house["YearBuilt"] > 2015) & (house["CrimeRate"] < 45)]'
---- [5] 'rng = np.random.default_rng(42)\n\nn = 200\narea = rng.uniform(20, 85, n)\nprice = area * 450 + 5000 + rng.normal(0, 2500, n).round(-1)\n\nspecial = rng.choice(n, 5, replace=False)\nprice[special] += rng.uniform(15000, 25000, 5).round(-1)\n\noffice = pd.DataFrame({"area": area, "price": price})'
---- [6] 'from sklearn.linear_model import LinearRegression\n\nmodel = LinearRegression()\n\nX = office[["area"]]\ny = office["price"]\nmodel.fit(X, y)'
-LinearRegression()
---- [7] 'normal = np.ones(len(office), dtype=bool)\nnormal[special] = False\nprint("특이 매물:", special)\nprint("정상 매물:", normal.sum())'
-특이 매물: [ 17 134 178 172 122]
-정상 매물: 195
+=== corr0: U자 관계의 상관계수
+--- [1] 'import pandas as pd'
+--- [2] 'bowl = pd.DataFrame({"x": range(-5, 6)})\nbowl["y"] = bowl["x"] ** 2\nprint(bowl["x"].corr(bowl["y"]))'
+0.0
 
---- [8] 'clean = office[normal]\nmodel2 = LinearRegression()\nmodel2.fit(clean[["area"]], clean["price"])\nprint("기울기:", model.coef_[0].round(1), "=>", model2.coef_[0].round(1))\nprint("절편:", model.intercept_.round(0), "=>", model2.intercept_.round(0))'
-기울기: 465.7 => 476.0
-절편: 4728.0 => 3647.0
-
---- [9] 'p = model2.predict(clean[["area"]])\nfrom sklearn.metrics import mean_absolute_error, root_mean_squared_error, r2_score\nprint("MAE", round(mean_absolute_error(clean["price"], p)), "RMSE", round(root_mean_squared_error(clean["price"], p)), "R2", round(r2_score(clean["price"], p), 2))'
-MAE 1994 RMSE 2502 R2 0.92
-
-=== x-house: 미국 집값을 면적으로
---- [1] 'import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt'
---- [2] 'import platform\n\nos_name = platform.system()\nif os_name == "Windows":\n    plt.rcParams["font.family"] = "Malgun Gothic"\nelif os_name == "Darwin":\n    plt.rcParams["font.family"] = "AppleGothic"'
---- [3] 'house = pd.read_csv("datasets/usa_housing.csv")'
---- [4] 'small = house[(house["YearBuilt"] > 2015) & (house["CrimeRate"] < 45)]'
---- [5] 'rng = np.random.default_rng(42)\n\nn = 200\narea = rng.uniform(20, 85, n)\nprice = area * 450 + 5000 + rng.normal(0, 2500, n).round(-1)\n\nspecial = rng.choice(n, 5, replace=False)\nprice[special] += rng.uniform(15000, 25000, 5).round(-1)\n\noffice = pd.DataFrame({"area": area, "price": price})'
---- [6] 'from sklearn.linear_model import LinearRegression\n\nmodel = LinearRegression()\n\nX = office[["area"]]\ny = office["price"]\nmodel.fit(X, y)'
-LinearRegression()
---- [7] 'from sklearn.metrics import r2_score\n\nhm = LinearRegression()\nhm.fit(house[["SquareFeet"]], house["Price"])\nprint("기울기:", hm.coef_[0].round(1))\nprint("R2:", round(r2_score(house["Price"], hm.predict(house[["SquareFeet"]])), 3))'
-기울기: 17.5
-R2: 0.007
-
---- [8] 'for col in ["Bedrooms", "Bathrooms", "SquareFeet", "YearBuilt", "CrimeRate", "SchoolRating"]:\n    print(col, round(house[col].corr(house["Price"]), 2))'
+=== x-cols: 미국 집값은 어느 열이 가격과 관계있을까
+--- [1] 'import pandas as pd'
+--- [2] 'house = pd.read_csv("datasets/usa_housing.csv")'
+--- [3] 'for col in ["Bedrooms", "Bathrooms", "SquareFeet", "YearBuilt", "CrimeRate", "SchoolRating"]:\n    print(col, round(house[col].corr(house["Price"]), 2))'
 Bedrooms 0.02
 Bathrooms 0.06
 SquareFeet 0.08
 YearBuilt 0.0
 CrimeRate 0.01
 SchoolRating 0.03
-
---- [9] 'sm = LinearRegression()\nsm.fit(small[["SquareFeet"]], small["Price"])\nprint("10채 R2:", round(r2_score(small["Price"], sm.predict(small[["SquareFeet"]])), 2))\nprint("10채 직선으로 300채:", round(r2_score(house["Price"], sm.predict(house[["SquareFeet"]])), 2))'
-10채 R2: 0.8
-10채 직선으로 300채: -0.85
-
-=== x-quote: 오피스텔 견적표
---- [1] 'import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt'
---- [2] 'import platform\n\nos_name = platform.system()\nif os_name == "Windows":\n    plt.rcParams["font.family"] = "Malgun Gothic"\nelif os_name == "Darwin":\n    plt.rcParams["font.family"] = "AppleGothic"'
---- [3] 'house = pd.read_csv("datasets/usa_housing.csv")'
---- [4] 'small = house[(house["YearBuilt"] > 2015) & (house["CrimeRate"] < 45)]'
---- [5] 'rng = np.random.default_rng(42)\n\nn = 200\narea = rng.uniform(20, 85, n)\nprice = area * 450 + 5000 + rng.normal(0, 2500, n).round(-1)\n\nspecial = rng.choice(n, 5, replace=False)\nprice[special] += rng.uniform(15000, 25000, 5).round(-1)\n\noffice = pd.DataFrame({"area": area, "price": price})'
---- [6] 'from sklearn.linear_model import LinearRegression\n\nmodel = LinearRegression()\n\nX = office[["area"]]\ny = office["price"]\nmodel.fit(X, y)'
-LinearRegression()
---- [7] 'quote = pd.DataFrame({"area": [25, 40, 60, 80]})\nquote["예상 가격"] = model.predict(quote).round(-1)\nquote'
-   area    예상 가격
-0    25  16370.0
-1    40  23350.0
-2    60  32670.0
-3    80  41980.0
---- [8] 'from sklearn.metrics import mean_absolute_error\nmae = mean_absolute_error(y, model.predict(X))\nquote["아래"] = (quote["예상 가격"] - mae).round(-1)\nquote["위"] = (quote["예상 가격"] + mae).round(-1)\nquote'
-   area    예상 가격       아래        위
-0    25  16370.0  13860.0  18880.0
-1    40  23350.0  20840.0  25860.0
-2    60  32670.0  30160.0  35180.0
-3    80  41980.0  39470.0  44490.0
 
 $ ls datasets  (after the notebook)
 office.csv

@@ -44,6 +44,22 @@
       "code": "<h1>우리 카페</h1>\n<form id=\"order\">\n  <label for=\"menu\">메뉴</label>\n  <select id=\"menu\" name=\"menu\">\n    <option value=\"아메리카노\">아메리카노</option>\n    <option value=\"모카\">모카</option>\n    <option value=\"녹차\">녹차</option>\n  </select>\n  <label for=\"qty\">잔 수</label>\n  <input id=\"qty\" name=\"qty\" type=\"number\" min=\"1\" max=\"10\" required />\n  <button>주문하기</button>\n</form>\n<p id=\"result\"></p>\n<script>\n  const form = document.querySelector(\"#order\");\n  const menuSelect = document.querySelector(\"#menu\");\n  const qtyInput = document.querySelector(\"#qty\");\n  const result = document.querySelector(\"#result\");\n\n  form.addEventListener(\"submit\", (event) => {\n    event.preventDefault();\n    result.textContent = `${menuSelect.value} ${qtyInput.value}잔 주문 받았어요`;\n    console.log(menuSelect.value, qtyInput.value);\n  });\n</script>\n"
     },
     {
+      "id": "d75g",
+      "page": 26,
+      "part": "6 · 오류와 함정",
+      "title": "괄호와 글자, 두 군데를 고치기",
+      "goal": "열자마자 12잔이고 눌러도 그대로예요. 먼저 함수를 부르지 말고 맡기게 고쳐요. 그다음 2를 더하면 3잔, 한 번 더 누르면 5잔이 되게 고쳐 보세요.",
+      "code": "<h1>우리 카페</h1>\n<p id=\"count\">1잔</p>\n<label for=\"more\">더할 잔 수</label>\n<input id=\"more\" type=\"number\" value=\"2\" />\n<button id=\"add\">더하기</button>\n<script>\n  const moreInput = document.querySelector(\"#more\");\n  const countText = document.querySelector(\"#count\");\n  let count = 1;\n\n  function addMore() {\n    count = count + moreInput.value;\n    countText.textContent = `${count}잔`;\n  }\n\n  document.querySelector(\"#add\").addEventListener(\"click\", addMore());\n</script>\n"
+    },
+    {
+      "id": "d75h",
+      "page": 27,
+      "part": "7 · 실제 상황",
+      "title": "담기와 빼기, 화면 다시 그리기",
+      "goal": "두 메뉴를 담고 마지막 빼기를 눌러 보세요. 콘솔의 cart.length는 줄었는데 화면은 그대로예요. 빼기 함수에 한 줄을 넣어 화면도 따라 바뀌게 해 보세요.",
+      "code": "<h1>우리 카페</h1>\n<button class=\"add\">아메리카노</button>\n<button class=\"add\">모카</button>\n<button class=\"add\">녹차</button>\n<button id=\"undo\">마지막 빼기</button>\n<p id=\"items\">담은 메뉴: 없음</p>\n<p id=\"total\">합계: 0원</p>\n<script>\n  const menus = [\n    { name: \"아메리카노\", price: 4500, soldOut: false },\n    { name: \"라떼\", price: 5000, soldOut: true },\n    { name: \"모카\", price: 5500, soldOut: false },\n    { name: \"녹차\", price: 4800, soldOut: false },\n  ];\n  const cart = [];\n  const itemsText = document.querySelector(\"#items\");\n  const totalText = document.querySelector(\"#total\");\n\n  function render() {\n    const names = cart.map((m) => m.name);\n    const total = cart.reduce((sum, m) => sum + m.price, 0);\n    itemsText.textContent = `담은 메뉴: ${cart.length ? names.join(\", \") : \"없음\"}`;\n    totalText.textContent = `합계: ${total}원`;\n  }\n\n  for (const button of document.querySelectorAll(\".add\")) {\n    button.addEventListener(\"click\", (event) => {\n      const menu = menus.find((m) => m.name === event.target.textContent);\n      cart.push(menu);\n      render();\n    });\n  }\n\n  document.querySelector(\"#undo\").addEventListener(\"click\", () => {\n    cart.pop();\n    console.log(cart.length);\n  });\n</script>\n"
+    },
+    {
       "id": "d75f",
       "page": 29,
       "part": "7 · 실제 상황",

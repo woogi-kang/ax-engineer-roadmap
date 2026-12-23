@@ -56,7 +56,7 @@
 
 ## 실습
 
-이 강의 폴더의 [src](./src)를 프로젝트 폴더에 복사해요.
+LLM API와 프롬프팅 2강에서 만든 `llm-cafe` 폴더를 이어 써요. [src](./src)에 든 파이썬 파일 네 개를 `llm-cafe` 바로 아래에 넣어요. RAG 강의에서 쓰던 `llm-cafe/src` 안이 아니에요. 명령은 모두 `llm-cafe` 폴더에서 치고, 2번부터는 Ollama가 켜져 있어야 해요.
 
 ### 1. 도구 알려 주기
 
@@ -148,6 +148,17 @@ def run(question: str, max_steps: int = 5) -> str:
 - 도구 결과는 `role`이 `tool`인 메시지로 돌려줘요.
 - 도구 호출이 없는 답이 오면 그게 최종 답이에요. `max_steps`번 안에 안 끝나면 멈춰요.
 
+"라떼 두 잔이면 얼마예요?"를 물으면 `messages`가 이렇게 늘어나요.
+
+| 차례 | 하는 일 | 새로 붙는 메시지 | 개수 |
+| --- | --- | --- | :---: |
+| 시작 | 질문을 넣어요 | `user` | 1 |
+| 모델 | 메시지 1개를 읽고 `get_price`를 부탁해요 | `assistant` (부탁) | 2 |
+| 내 코드 | 함수를 실행해요 | `tool` (4500원) | 3 |
+| 모델 | 메시지 3개를 읽고 글로 답해요 | `assistant` (답) | 4 |
+
+모델은 앞 대화를 기억하지 않아요. 두 번째로 부를 때 질문, 부탁, 결과를 모두 다시 보내서 아는 거예요.
+
 ```bash
 uv run agent_loop.py
 ```
@@ -188,6 +199,8 @@ uv run agent_loop.py
 
 | 메시지·증상 | 원인 | 해결 |
 | --- | --- | --- |
+| `error: Failed to spawn`과 `No such file or directory` | 파일이 다른 폴더에 있어요 | `llm-cafe` 폴더에서 치는지, 파일 네 개를 바로 아래에 넣었는지 봐요 |
+| `ConnectionError: Failed to connect to Ollama.` | Ollama가 꺼져 있어요 | macOS는 `brew services start ollama`, Windows는 시작 메뉴에서 Ollama를 켜요 |
 | `KeyError: 'get_menu'` | 모델이 없는 도구 이름을 지었어요 | 실행 전에 `if name not in TOOLS:`로 확인하고 안내 문장을 돌려줘요 |
 | `TypeError: get_price() got an unexpected keyword argument 'name'` | 모델이 인자 이름을 다르게 지었어요 | docstring의 `Args:` 설명을 분명히 쓰고, 실행을 `try`로 감싸 오류 글을 도구 결과로 돌려줘요 |
 | 모델이 도구를 안 부르고 가격을 지어내요 | 도구 설명이 질문과 안 맞거나 너무 짧아요 | docstring 첫 줄에 언제 쓰는 도구인지 적어요 |

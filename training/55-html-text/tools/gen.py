@@ -50,6 +50,7 @@ PRT = "#7B3FB0"   # Prettier
 E_BG, E_TAB, E_LN, E_TXT, E_PUN, E_TAG, E_ATT, E_VAL, E_COM, E_ENT = "#1F1F1F", "#181818", "#6E7681", "#CCCCCC", "#808080", "#569CD6", "#9CDCFE", "#CE9178", "#6A9955", "#569CD6"
 SHADOW = "0 18px 40px rgba(29,35,48,.16), 0 2px 6px rgba(29,35,48,.08)"
 REAL = " 브라우저 화면은 tools/demo.js가 같은 파일을 실제 Chromium으로 열어 찍은 그림이에요. 리눅스에서 찍어서 글꼴이 수강생 화면과 조금 달라요."
+MAC = " 브라우저 화면은 tools/demo.js가 같은 파일을 실제 Chromium으로 열어 찍은 그림이에요. macOS에서 찍어서 Windows에서는 글꼴이 조금 달라요."
 SAVED = " 코드는 Prettier 3.8.1로 실제 저장한 모양이에요."
 
 
@@ -354,7 +355,9 @@ ORDER.append("toc")
 
 # setup
 o = [sec("setup")] + head("들어가기", "1강의 ~/profile 폴더를 그대로 열고, Live Preview를 켜 둬요", K1)
-lines, start = body_of(src("min"))
+# the file as lesson 1 leaves it: start/index.html (one p; the min slide adds the second p)
+with open(os.path.join(HERE, "..", "start", "index.html")) as f:
+    lines, start = body_of(f.read())
 TREE = [("profile/", INK, 0, True, None), (".vscode/", GRAY, 1, True, "1강의 launch.json"), ("index.html", BL, 1, False, "오늘 채울 프로필"), ("practice.html", BL, 1, False, "오늘 새로 만드는 연습 파일")]
 o.append(label(96, 220, "폴더 모양", INK, 30))
 for i, (n_, c_, d, folder, t_) in enumerate(TREE):
@@ -388,8 +391,9 @@ bx_, by_, bw_, bh_ = b.box(0) if EXD["why"]["boxes"] else (b.X(8), b.Y(8), 540 *
 o.append(box(2, BX + 4, b.Y(4), BW - 8, 64, RED, 5, 10))
 o.append(label(BX, b.y + b.h + 30, "화면에는 한 줄로 이어져요", RED, 30, fade(2)))
 o.append(note(BX, b.y + b.h + 86, BW, "이름도 인사도 같은 크기예요. 어디가 제목인지 브라우저는 몰라요.", SUB, 26, fade(3)))
+o.append(note(BX, b.y + b.h + 176, BW, "두 줄로 보이는 건 창이 좁아서 접힌 거예요. 엔터가 있던 자리는 모두 한 칸이에요.", SUB, 26, fade(3)))
 o.append(caption("브라우저는 엔터가 아니라 태그를 보고 줄을 나눠요.", 950, 4))
-W("why", o, "태그 없이 글만 쓰면 브라우저는 엔터를 무시하고 한 줄로 이어 붙여요. 1강에서 쓴 h1과 p를 지우고 이름, 인사, 배우는 것을 엔터로 나눠 세 줄로 적어 봤어요. 오른쪽 Live Preview에는 세 줄이 한 줄로 이어져 나와요. 이름도 인사도 같은 크기라 어디가 제목인지도 알 수 없어요. 브라우저는 엔터를 줄바꿈으로 보지 않고 태그를 보고 줄을 나눠요. 그래서 글마다 무엇인지 알려 주는 태그가 필요해요. 탭의 흰 점은 아직 저장하지 않았다는 표시예요. Live Preview는 저장하기 전에도 고친 내용을 바로 보여 줘요." + REAL, ("p1", "왜 필요한가"))
+W("why", o, "태그 없이 글만 쓰면 브라우저는 엔터를 무시하고 한 줄로 이어 붙여요. 1강에서 쓴 h1과 p를 지우고 이름, 인사, 배우는 것을 엔터로 나눠 세 줄로 적어 봤어요. 오른쪽 Live Preview에는 세 줄이 한 줄로 이어져 나와요. 그림에서 두 줄로 보이는 건 창이 좁아서 접힌 거예요. 창을 넓히면 한 줄이 돼요. 엔터를 친 자리와 접힌 자리가 다른 걸 봐요. 이름도 인사도 같은 크기라 어디가 제목인지도 알 수 없어요. 브라우저는 엔터를 줄바꿈으로 보지 않고 태그를 보고 줄을 나눠요. 그래서 글마다 무엇인지 알려 주는 태그가 필요해요. 탭의 흰 점은 아직 저장하지 않았다는 표시예요. Live Preview는 저장하기 전에도 고친 내용을 바로 보여 줘요." + REAL, ("p1", "왜 필요한가"))
 
 o = [sec("big")] + head(EB1, "태그는 글마다 붙이는 이름표예요. 브라우저와 다른 프로그램이 읽어요", K1)
 CODEX = 96
@@ -572,18 +576,18 @@ for k, (t_, m_, u_, c_) in enumerate(rows):
 o.append(caption("고를 땐 뜻부터 생각해요. 중요하면 strong이에요.", 950, 4))
 W("strong", o, "strong과 b는 화면에서 똑같이 굵게 보여요. 오른쪽 위아래 줄이 같은 모양이에요. Chromium에 물어봐도 둘 다 굵기 700이에요. 다른 점은 뜻이에요. strong은 '이건 중요해요'라는 뜻이라 화면 낭독기가 힘을 줘서 읽을 수 있어요. b는 bold, 뜻 없이 굵게만 보여요. 꼭 지켜야 할 날짜나 경고처럼 중요한 낱말에는 strong을 써요. 그냥 눈에 띄게만 하고 싶을 때 b를 써요. 헷갈리면 strong을 고르면 돼요." + SAVED + REAL + " 굵기 700은 Chromium의 getComputedStyle 값이에요.", ("p3", "글자에 뜻 더하기"))
 
-o = [sec("em")] + head(EB3, "em은 힘줘서 읽는 말, i는 책 제목처럼 다른 말이에요. 둘 다 기울어요", K3)
+o = [sec("em")] + head(EB3, "em은 힘줘서 읽는 말, i는 외국어처럼 다른 말이에요. 둘 다 기울어요", K3)
 ed, g, br, b = pair("em", path="practice.html", fs=28, crop=110)
 o += [ed, br]
 for k in range(2):
     bx1, by1, bw1, bh1 = b.box(2 * k + 1)
     o.append(underline(1 + k, bx1, bx1 + bw1, by1 + bh1 + 4, K3 if k == 0 else GRAY, 5))
 o.append(tag(BX + 430, b.box(1)[1] + b.box(1)[3] / 2, "em: 힘줘서", K3, 1, 24))
-o.append(tag(BX + 430, b.box(3)[1] + b.box(3)[3] / 2, "i: 책 제목, 외국어", GRAY, 2, 24))
+o.append(tag(BX + 430, b.box(3)[1] + b.box(3)[3] / 2, "i: 외국어, 전문 용어", GRAY, 2, 24))
 o.append(note(EX, EY + g.h + 50, 1728, "저는 <strong style=\"color:#0F7C86\">파이썬</strong>이 제일 좋아요. (다른 언어 말고 파이썬이요)", INK, 32, fade(3)))
 o.append(note(EX, EY + g.h + 110, 1728, "한글은 기울이면 읽기 어려워서 em을 쓸 일이 영어보다 적어요. 중요한 말은 strong이 더 잘 보여요.", SUB, 26, fade(3)))
 o.append(caption("em은 emphasis(강조), i는 italic(기울임)의 앞 글자예요.", 950, 4))
-W("em", o, "em과 i는 둘 다 글자를 기울여요. em은 emphasis, 말로 할 때 힘줘서 읽는 낱말이에요. 저는 파이썬이 제일 좋아요에서 다른 언어 말고 파이썬이라고 힘주는 느낌이에요. i는 italic, 책 제목이나 외국어처럼 둘레의 글과 종류가 다른 말에 써요. Chromium에서는 둘 다 italic으로 기울어요. 한글은 기울이면 읽기 어려워서 em을 쓸 일이 영어보다 적어요. 정말 중요하면 strong이 더 잘 보여요." + SAVED + REAL)
+W("em", o, "em과 i는 둘 다 글자를 기울여요. em은 emphasis, 말로 할 때 힘줘서 읽는 낱말이에요. 저는 파이썬이 제일 좋아요에서 다른 언어 말고 파이썬이라고 힘주는 느낌이에요. i는 italic, 외국어나 전문 용어처럼 둘레의 글과 종류가 다른 말에 써요. 그림의 Bonjour는 프랑스어예요. Chromium에서는 둘 다 italic으로 기울어요. 한글은 기울이면 읽기 어려워서 em을 쓸 일이 영어보다 적어요. 정말 중요하면 strong이 더 잘 보여요." + SAVED + MAC)
 
 o = [sec("span")] + head(EB3, "span은 모양도 뜻도 없는 상자예요. 글 일부에 이름만 붙여 둬요", K3)
 ed, g, br, b = pair("span", path="practice.html", fs=28, crop=110)
@@ -855,7 +859,7 @@ for i, l in enumerate(lines):
     if "<strong>" in l:
         o.append(tag(g.right(i) + 20, g.ly(i), "쉬는 날", K3, 1, 22))
 o.append(note(EX, 196 + g.h + 24, 1000, "카페 폴더는 ~/cafe-site예요. Docker와 데이터베이스 3강의 ~/cafe(nginx)와는 다른 폴더예요.", SUB, 24, fade(3)))
-W("x-cafe", o, "두 번째 예제는 카페 하루의 12월 공지예요. 카페 폴더 cafe-site의 index.html이에요. 크리스마스에 쉬는 날은 strong으로 힘줬고, 평일과 주말 영업 시간은 한 문단 안에서 br로 줄을 나눴어요. 메뉴 두 줄도 br이에요. 겨울 한정은 꺾쇠로 감싸 보이고 싶어서 앰퍼샌드 lt와 gt로 적었어요. 그냥 꺾쇠를 쓰면 4파트에서 본 것처럼 태그로 읽혀서 사라져요. 맨 아래는 hr과 저작권 표시예요." + SAVED + REAL)
+W("x-cafe", o, "두 번째 예제는 카페 하루의 12월 공지예요. 카페 폴더 cafe-site의 index.html이에요. 크리스마스에 쉬는 날은 strong으로 힘줬고, 앞뒤 날인 24일과 26일의 영업 시간은 한 문단 안에서 br로 줄을 나눴어요. 메뉴 두 줄도 br이에요. 겨울 한정은 꺾쇠로 감싸 보이고 싶어서 앰퍼샌드 lt와 gt로 적었어요. 꺾쇠 바로 뒤가 한글이면 브라우저가 태그로 읽지 않고 글자로 보여 주지만, 영어로 시작하면 4파트에서 본 것처럼 태그로 읽혀서 사라져요. 그래서 꺾쇠는 늘 이렇게 바꿔 적어요. 맨 아래는 hr과 저작권 표시예요." + SAVED + MAC)
 
 o = [sec("x-memo")] + head(EB6, "HTML 메모 페이지: 태그를 설명하는 글은 &amp;lt;로 적어요", K6)
 lines, start = body_of(src("x-memo"))
@@ -881,14 +885,14 @@ o = [sec("trouble")] + head("정리", "막히면 화면, 저장한 뒤의 줄, P
 TBL = [("엔터를 쳤는데 줄이 안 바뀌어요", "HTML은 엔터를 한 칸으로 봐요", "<p> 또는 <br>"),
        ("뒤의 글까지 전부 굵어졌어요", "닫는 태그가 빠졌어요", "</strong> 넣기"),
        ("저장해도 줄이 정리되지 않아요", "Prettier가 오류를 찾았어요", "상태 표시줄 Prettier 누르기"),
-       ("Unexpected closing tag ...", "닫는 순서가 엇갈렸어요", "안쪽 태그부터 닫기"),
+       ("Unexpected closing tag ...", "닫는 태그가 빠졌거나 순서가 엇갈렸어요", "안쪽 태그부터 닫기"),
        ("<h1> 이라고 쓴 글이 사라졌어요", "꺾쇠를 태그로 읽었어요", "&lt;h1&gt;"),
        ("&nsbp; 가 그대로 보여요", "엔티티 이름 오타", "&nbsp;")]
 for i, (q, a_, cmd) in enumerate(TBL):
     o.append(f'<div{rise(i + 1)} style="position:absolute;left:96px;top:{200 + i * 118}px;width:1728px;height:118px;display:flex;flex-direction:row;align-items:center;gap:26px;border-bottom:2px solid {LINE}">'
              + '<div style="flex:1;display:flex;flex-direction:column;gap:4px">' + p(f"{'font-family:' + MONO + ';' if q.isascii() else ''}font-size:26px;font-weight:700;color:{RED}", e(q)) + p(f"font-size:26px;color:{INK}", e(a_)) + '</div>'
              + p(f"width:520px;flex:none;font-family:{MONO};font-size:26px;font-weight:700;color:{GR};white-space:pre", '✓ ' + e(cmd)) + '</div>')
-W("trouble", o, "막히면 먼저 화면에서 이상한 곳을 찾고, 저장한 뒤 줄이 정리됐는지 봐요. 줄이 그대로면 Prettier가 이유를 남겼어요. 엔터가 안 먹히면 p나 br을 써요. 뒤의 글까지 바뀌었으면 닫는 태그가 빠졌어요. Unexpected closing tag는 닫는 순서가 엇갈린 거예요. 꺾쇠를 쓴 글이 사라졌으면 앰퍼샌드 lt로 바꿔 적어요. 엔티티가 글자 그대로 보이면 이름 오타예요.", ("trouble", "정리"))
+W("trouble", o, "막히면 먼저 화면에서 이상한 곳을 찾고, 저장한 뒤 줄이 정리됐는지 봐요. 줄이 그대로면 Prettier가 이유를 남겼어요. 엔터가 안 먹히면 p나 br을 써요. 뒤의 글까지 바뀌었으면 닫는 태그가 빠졌어요. Unexpected closing tag는 안쪽 태그를 안 닫았거나 닫는 순서가 엇갈린 거예요. 꺾쇠를 쓴 글이 사라졌으면 앰퍼샌드 lt로 바꿔 적어요. 엔티티가 글자 그대로 보이면 이름 오타예요.", ("trouble", "정리"))
 
 o = [sec("recap")] + head("정리", "글자 태그는 뜻을 보고 골라요", K1)
 REC = [("제목", "<h1> ~ <h6>", "페이지 이름은 h1 하나, 덩어리마다 h2, h3", K2),

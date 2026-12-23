@@ -31,12 +31,22 @@
 | `JOIN`, `LEFT JOIN`, `COUNT`, 서브쿼리 | 4강~6강 |
 | `BEGIN`, `COMMIT`, `ROLLBACK` | 8강 |
 
-`my-pg` 컨테이너를 켜고, 스포츠 센터 데이터 [sports.sql](./sports.sql)을 받은 폴더에서 `shop_demo`에 넣어요. 3강에서 이미 넣었다면 건너뛰어도 돼요.
+`my-pg` 컨테이너를 켜고, 스포츠 센터 데이터 [sports.sql](./sports.sql)을 받은 폴더에서 `shop_demo`에 다시 넣어요. 8강에서 수강료와 신청 기록을 바꿨으니, 전에 넣었어도 꼭 다시 넣고 시작해요. 그래야 아래 화면과 같은 값이 나와요.
 
 ```bash
 docker start my-pg
 docker exec -i my-pg psql -U postgres -d shop_demo < sports.sql
 ```
+
+### 처음으로 돌리기
+
+19, 22, 30쪽의 프로그램은 바꾼 값을 정말 저장해요. 그대로 이어서 치면 뒤 장의 숫자가 화면과 달라져요. 아래 자리에서는 `sports.sql`을 받은 폴더로 가서 위의 `docker exec -i ... < sports.sql`을 다시 하고, `sports-app` 폴더로 돌아와요. 데이터만 처음으로 돌아가고 `main.py`는 그대로 남아요.
+
+| 언제 | 돌리지 않으면 |
+| --- | --- |
+| 슬라이드 21쪽을 치기 전 | 19쪽에서 넣은 신청이 남아서 21쪽이 188줄로 나와요. 27, 29, 30쪽도 화면과 달라요 |
+| 30쪽을 한 번 더 실행하기 전 | 먼저 넣은 신청이 있어서 "이미 신청했어요"가 두 번 나와요 |
+| 슬라이드를 따라 친 뒤 실습 4를 하기 전 | 30쪽에서 넣은 188번이 있어서 새 신청이 189번으로 들어가요 |
 
 ## 구성
 
@@ -46,7 +56,7 @@ docker exec -i my-pg psql -U postgres -d shop_demo < sports.sql
 | 1 · 준비하고 접속하기 | 6~8 | `uv add "psycopg[binary]"`, DSN 읽기, `with` 블록 |
 | 2 · 결과 꺼내기 | 9~13 | `fetchall`과 튜플, `for`와 번호, `fetchone`과 `None`, `dict_row`, 강좌 목록 |
 | 3 · %s로 값 넣기 | 14~17 | `%s` 자리와 튜플, 여러 개면 순서대로, SQL 인젝션 |
-| 4 · 저장되는 순간 | 18~22 | 수업 TODO(수강료 꺼내 `INSERT`), `with`가 끝날 때 commit, 오류면 rollback, `commit()` |
+| 4 · 저장되는 순간 | 18~22 | 수강료 꺼내 `INSERT`, `with`가 끝날 때 commit, 오류면 rollback, `commit()` |
 | 5 · 비교와 오류 | 23~28 | psql과 비교, 설치, 접속, 괄호, 값 넘기기, 열 이름 오류 |
 | 6 · 실제 상황 | 29~31 | 남은 자리 목록, 신청 전에 막기, 신청 내역 영수증 |
 | 정리 | 32~33 | 언제 무엇을 쓰는지 표, 한 장 요약 |
@@ -113,6 +123,8 @@ uv run main.py
 연결 성공: ('shop_demo', 'postgres')
 ```
 
+`cafe1234`는 내 컴퓨터에서만 쓰는 연습용 비밀번호라서 코드에 적었어요. 진짜 비밀번호는 코드에 적지 않아요. 터미널과 Git 4강에서 `.env`를 `.gitignore`에 적어 숨긴 것처럼 코드 밖에 두고, GitHub에 올리지 않아요. 비밀 값을 코드 밖에 두는 방법은 LLM API와 프롬프팅 2강에서 다시 나와요.
+
 ### 3. 강좌 목록 찍기
 
 ```python
@@ -149,9 +161,11 @@ with psycopg.connect(DSN, row_factory=dict_row) as conn:
 14 | 필라테스 | 160,000원 | 필라테스 중급
 ```
 
-수업 코드는 표의 열 이름(`sports_id`)과 쿼리의 열 이름(`sport_id`)이 서로 달랐어요. 여기서는 3강부터 쓰는 데이터에 맞춰 양쪽 다 `sport_id`예요. 결과에 쓰이지 않던 `LEFT JOIN`과 `DISTINCT`도 뺐어요.
+`{no:>2}`와 `{fee:>8}`은 칸 수를 맞춰 오른쪽에 붙이라는 뜻이에요. 그래서 번호와 수강료의 끝이 나란해요.
 
-### 4. 수강 신청 넣기 (수업 TODO)
+### 4. 수강 신청 넣기
+
+슬라이드를 따라 쳤으면 [처음으로 돌리기](#처음으로-돌리기)부터 해요.
 
 ```python
 import psycopg
@@ -203,7 +217,7 @@ shop_demo=# SELECT * FROM enrollments ORDER BY enrollment_id DESC LIMIT 2;
 (2 rows)
 ```
 
-`enrollments` 표는 번호를 직접 적어야 해서 6강의 서브쿼리로 가장 큰 번호 더하기 1을 넣었어요. `input()`은 아직 배우지 않아서 입력 로직 TODO는 맨 위 `MEMBER_ID`와 `COURSE_ID`에 값을 적어 두는 방식으로 남겨요. 실습을 처음부터 다시 하려면 `sports.sql`을 다시 넣어요.
+`enrollments` 표는 번호를 직접 적어야 해서 6강의 서브쿼리로 가장 큰 번호 더하기 1을 넣었어요. 누가 무엇을 신청하는지는 맨 위 `MEMBER_ID`와 `COURSE_ID`에 적어 둬요. 두 값을 바꿔 실행하면 다른 신청이 들어가요. 실습을 처음부터 다시 하려면 `sports.sql`을 다시 넣어요.
 
 ## 명령어 요약
 
@@ -228,7 +242,7 @@ shop_demo=# SELECT * FROM enrollments ORDER BY enrollment_id DESC LIMIT 2;
 | `FATAL:  password authentication failed for user "postgres"` | 비밀번호가 `POSTGRES_PASSWORD`와 달라요 | `password=cafe1234` |
 | `<bound method Cursor.fetchone of ...>`가 찍혀요 | `fetchone` 뒤 괄호를 뺐어요 | `fetchone()` |
 | `TypeError: query parameters should be a sequence or a mapping, got str` | `(MONTH)`처럼 쉼표 없이 넘겨서 튜플이 아니에요 | `(MONTH,)` |
-| `IndeterminateDatatype: could not determine data type of parameter $1` | `'%s'`처럼 `%s`를 따옴표로 감쌌어요 | `= %s` (따옴표는 psycopg가 붙여요) |
+| `IndeterminateDatatype: could not determine data type of parameter $1` | `'%s'`처럼 `%s`를 따옴표로 감쌌어요 | `= %s`. 값은 따로 가니까 따옴표가 필요 없어요. 따옴표 안의 `%s`는 글자로 읽혀요 |
 | `UndefinedColumn: column c.sports_id does not exist` | SQL의 열 이름이 표와 달라요 | `HINT`에 나온 `c.sport_id`로 고쳐요 |
 | `OperationalError: the connection is closed` | `with` 블록 밖에서 `conn`을 썼어요 | SQL을 블록 안쪽으로 들여 써요 |
 | `TypeError: 'NoneType' object is not subscriptable` | 없는 번호를 찾아 `fetchone()`이 `None`인데 칸을 꺼냈어요 | `if not row:`로 먼저 막아요(실제 상황 2) |
@@ -239,14 +253,14 @@ shop_demo=# SELECT * FROM enrollments ORDER BY enrollment_id DESC LIMIT 2;
 <summary>파일 구조와 다시 만드는 법</summary>
 
 ```
-sports.sql         수강생이 받는 스포츠 센터 데이터 (38과 같은 파일)
+sports.sql         수강생이 받는 스포츠 센터 데이터 (SQL 3강과 같은 파일)
 slides/
   deck.json        슬라이드 순서와 파트 구분
   *.html           한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
 tools/
   gen.py           이 챕터의 장 생성
   demo.py          실제 Docker, PostgreSQL 18, uv, psycopg로 모든 장면을 실행해 out.json에 저장
-  ptyrun.py        psql을 터미널처럼 실행하는 도우미 (37에서 가져옴)
+  ptyrun.py        psql을 터미널처럼 실행하는 도우미 (SQL 2강에서 가져옴)
   src/*.py         슬라이드에 넣은 파이썬 프로그램 (하나씩 ~/sports-app/main.py로 복사해 실행)
   out.json         슬라이드에 넣은 실제 출력
 python-postgres-slides.html   배포용 HTML
@@ -255,7 +269,7 @@ python-postgres-slides.pdf    슬라이드 PDF
 
 출력을 다시 만들려면 Docker를 켠 상태에서 `uv run --with pyte python tools/demo.py`를 쳐요. 장면 이름을 붙이면(`... demo.py enroll`) 그 장면만 다시 실행해요. 장면마다 `shop_demo`를 새로 만들고 `sports.sql`을 넣어서 시작해요. `no pq wrapper` 장면은 libpq가 없는 깨끗한 `python:3.13-slim` 컨테이너에서 같은 uv로 실행했어요.
 
-수업 코드와 달라진 곳: `sport_id`와 `sports_id`가 어긋난 것을 맞췄고, 쓰이지 않던 `LEFT JOIN`과 `DISTINCT`를 뺐고, `fetchone` 괄호를 붙였어요. DSN의 포트는 Docker와 데이터베이스 7강처럼 5432로 적었어요. 상태 값은 3강 데이터에 맞춰 `'신청'`이에요.
+강의실 원본 코드와 달라진 곳: `sport_id`와 `sports_id`가 어긋난 것을 맞췄고, 쓰이지 않던 `LEFT JOIN`과 `DISTINCT`를 뺐고, `fetchone` 괄호를 붙였어요. 비워 둔 TODO 두 곳(수강료 꺼내기, 입력 받기)은 수강료 `SELECT`와 맨 위의 `MEMBER_ID`, `COURSE_ID`로 채웠어요. DSN의 포트는 Docker와 데이터베이스 7강처럼 5432로 적었어요. 상태 값은 3강 데이터에 맞춰 `'신청'`이에요.
 
 검사, HTML, PDF를 만드는 공용 도구(`check.js`, `build_player.js`, `export.js`)는 맨 위 [tools/](../tools)에 한 벌만 있어요. 명령은 이 폴더에서 쳐요.
 

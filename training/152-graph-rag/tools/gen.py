@@ -5,14 +5,16 @@ Part 1 shows the 18 chunks and the LIMIT 3 window, the same facts as a table and
 Part 2 starts the official neo4j image and reads the two ports (docker ps, curl :7474). Part 3 reads a Cypher pattern,
 runs toy.cypher and compares CREATE twice with MERGE twice. Part 4 asks the model for Fact(menu, relation, ingredient)
 and checks the 11 facts against the manual. Part 5 loads them with MERGE, draws the whole graph and asks "모두" and
-"둘 다" questions. Part 6 answers from graph facts beside the vector RAG of 5강, shows that a missing edge is not a
-"no", and what the model adds when the rule line is gone. Part 7 is two places people get stuck (wrong password,
+"둘 다" questions. Part 6 picks the ingredient out of the question, answers from graph facts beside the vector RAG of
+5강, counts what 3 chunks can show when menus are scattered, follows ingredients of ingredients, shows that a missing
+edge is not a "no", and what the model adds when the rule line is gone. Part 7 is two places people get stuck (wrong password,
 lowercase relationship). Part 8 maps other domains to nodes and edges and says when to pick which RAG.
 
 Every terminal line is real: tools/gen_responses.py (README answers, 152-01..07) and tools/gen_slides_extra.py
 (152-08..13: every fact with its source, CREATE against MERGE on a Practice label that is deleted afterwards, the
 edges of 치즈 케이크, a lowercase relationship, curl :7474, docker ps) ran Neo4j Community 2026.11.0 (neo4j:2026.11),
-neo4j driver 6.4.1, Ollama 0.40.25 with qwen3:4b-instruct-2507-q4_K_M and pgvector/pgvector:pg18.
+neo4j driver 6.4.1, Ollama 0.40.25 with qwen3:4b-instruct-2507-q4_K_M and pgvector/pgvector:pg18. 152-14 is
+src/many_cards.py, which needs no model and no database.
 
 Layout rules (Stageshow SKILL.md, references/craft, annotations, teaching read for this deck):
 1. one focal object a slide: the terminal, the code or one diagram; the rest is a satellite
@@ -36,6 +38,7 @@ from llmdeck import *  # noqa: E402,F403
 d = Deck(sys.argv[1], "그래프 RAG", subject="RAG", n=8)
 O = lambda k: read_out(HERE, k)  # noqa: E731
 Q, SRC, A, SC, ERR, SET, NODE = OR, BL, TEAL, PUR, RED, MAG, GR
+NF = "매뉴얼에 없는 내용이에요. 직원에게 여쭤봐 주세요."
 RUNG = " 출력은 Neo4j Community 2026.11.0(neo4j:2026.11)과 파이썬 neo4j 6.4.1로 실제로 받은 결과예요."
 RUNN = " 출력은 Ollama 0.40.25와 qwen3:4b-instruct-2507-q4_K_M, Neo4j 2026.11.0으로 실제로 받은 결과예요. 같은 모델이라도 컴퓨터에 따라 뽑은 사실과 답 글자가 조금 달라요."
 SRCDIR = Path(HERE, "..", "src")
@@ -138,7 +141,7 @@ d.save("all_q", o, "우리 매뉴얼은 파일 6개, 조각 18개예요. 우유 
 o = d.page("table_graph", "1. 들어가기", "같은 사실을 점과 선으로 그리면 그래프예요")
 rows_ = [[f[0], f[1], f[2]] for f in FACTS[:4]]
 o.append(table(96, 210, 800, [("menu", 270), ("rel", 280), ("ingredient", 250)], rows_, fs=30, rowh=108, mono_cols=(1,)))
-o.append(p(f"position:absolute;left:96px;top:780px;width:800px;font-size:28px;line-height:1.5;color:{SUB};word-break:keep-all", "표로 두면 \"우유와 이어진 메뉴\"를 찾을 때 줄을 하나하나 비교해요."))
+o.append(p(f"position:absolute;left:96px;top:780px;width:800px;font-size:28px;line-height:1.5;color:{SUB};word-break:keep-all", "한 칸짜리 질문은 이 표에서 WHERE로도 찾아요. 여러 칸을 건너는 질문이 많아지면 선을 따라가는 쪽이 편해요."))
 pos = {"라떼": (1080, 320), "바닐라 라떼": (1080, 660), "우유": (1580, 320), "귀리 음료": (1580, 660)}
 for nm, (x, y) in pos.items():
     o.append(gnode(x, y, nm, "Menu" if nm in MENUS else "Ingredient", rise(1), fs=34))
@@ -148,11 +151,11 @@ for f in FACTS[:4]:
     o.append(gedge(x1 + nhw(f[0], 34) + 10, y1 + dy, x2 - nhw(f[2], 34) - 12, y2 - dy, f[1], 2, NODE, 4))
 o.extend(legend(1000, 790, 3))
 o.append(tag(1580 + nhw("우유", 34) + 12, 320, "점(노드)", NODE, 1, size=28))
-d.save("table_graph", o, "왼쪽은 오늘 뽑을 사실 넷을 표로 적은 거예요. 메뉴, 관계, 재료 세 칸이에요. 오른쪽은 같은 사실을 점과 선으로 그렸어요. 메뉴와 재료가 점이고, 들어감과 바꿀 수 있음이 화살표 선이에요. 실선은 들어감, 점선은 바꿀 수 있음이에요. 그래프에서는 우유 점에 들어오는 선만 따라가면 우유가 든 메뉴가 다 나와요. 그래프 데이터베이스는 이렇게 선을 따라가는 일을 빠르게 하도록 만들어졌어요. 표의 네 줄은 실제로 뽑아 넣은 사실이에요.")
+d.save("table_graph", o, "왼쪽은 오늘 뽑을 사실 넷을 표로 적은 거예요. 메뉴, 관계, 재료 세 칸이에요. 오른쪽은 같은 사실을 점과 선으로 그렸어요. 메뉴와 재료가 점이고, 들어감과 바꿀 수 있음이 화살표 선이에요. 실선은 들어감, 점선은 바꿀 수 있음이에요. 그래프에서는 우유 점에 들어오는 선만 따라가면 우유가 든 메뉴가 다 나와요. 한 칸짜리 질문은 SQL의 WHERE로도 같은 답이 나와요. 그래프가 편해지는 자리는 여러 칸을 건너는 질문이고, 6파트에서 봐요. 표의 네 줄은 실제로 뽑아 넣은 사실이에요.")
 
 o = d.page("plan", "1. 들어가기", "사실을 뽑아 넣고, 질문이 오면 꺼내서 답해요")
 NODES = [("조각", "allergy.md 3조각", SRC, "Search"), ("extract()", "모델이 Fact 목록", A, ""), ("MERGE", "그래프에 넣기", SET, ""),
-         ("MATCH", "패턴으로 꺼내기", NODE, ""), ("모델", "사실로 답하기", A, "")]
+         ("MATCH", "재료를 골라 꺼내기", NODE, ""), ("모델", "사실로 답하기", A, "")]
 for k, (h, s, col, _) in enumerate(NODES):
     x = 96 + k * 357
     o.append(nbox(x, 340, 300, 280, h, col, s, order=1 + (k >= 3), fs=42, mono=k in (1, 2, 3)).replace("font-size:22px", "font-size:28px"))
@@ -161,7 +164,7 @@ for k, (h, s, col, _) in enumerate(NODES):
 o.append(p(f"position:absolute;left:96px;top:264px;width:1014px;text-align:center;font-size:30px;font-weight:700;color:{GRAY}", "미리 한 번 (4·5파트)", fade(1)))
 o.append(p(f"position:absolute;left:1167px;top:264px;width:657px;text-align:center;font-size:30px;font-weight:700;color:{GRAY}", "질문이 올 때마다 (5·6파트)", fade(2)))
 o.append(caption(730, "벡터 RAG는 질문이 올 때 비슷한 조각을 찾고, 그래프 RAG는 미리 뽑아 둔 사실에서 패턴으로 꺼내요.", 3, size=36))
-d.save("plan", o, "오늘 만들 흐름이에요. 왼쪽 세 칸은 미리 한 번 해 두는 일이에요. 알레르기 안내 조각마다 모델에게 메뉴, 관계, 재료 사실을 뽑게 하고, MERGE로 그래프에 넣어요. 오른쪽 두 칸은 손님 질문이 올 때마다 하는 일이에요. Cypher의 MATCH로 패턴에 맞는 사실을 빠짐없이 꺼내고, 그 사실 목록을 자료로 모델이 손님에게 할 말을 써요. 5강의 벡터 RAG와 다른 점은 찾는 대상이 조각이 아니라 사실이라는 거예요.")
+d.save("plan", o, "오늘 만들 흐름이에요. 왼쪽 세 칸은 미리 한 번 해 두는 일이에요. 알레르기 안내 조각마다 모델에게 메뉴, 관계, 재료 사실을 뽑게 하고, MERGE로 그래프에 넣어요. 오른쪽 두 칸은 손님 질문이 올 때마다 하는 일이에요. 질문에서 재료를 하나 고르고, Cypher의 MATCH로 그 재료와 이어진 사실을 꺼내고, 그 사실 목록을 자료로 모델이 손님에게 할 말을 써요. 5강의 벡터 RAG와 다른 점은 찾는 대상이 조각이 아니라 사실이라는 거예요.")
 
 # =====================================================================================================================
 # part 2: Neo4j 켜기
@@ -235,16 +238,16 @@ d.save("toy", o, "toy.cypher를 cypher-shell에 붙여 넣었어요. 첫 문장�
 o = d.page("merge", "3. Cypher 맛보기", "CREATE는 칠 때마다 새로 만들고, MERGE는 없을 때만 만들어요")
 r9 = O("152-09").split("\n")
 c1 = Code(96, 200, 840, "CREATE (:Practice {name: '우유'});\nCREATE (:Practice {name: '우유'});\nMATCH (n:Practice {name: '우유'})\nRETURN count(n) AS nodes;", title="CREATE 두 번", lang="txt", fs=34, sid="merge")
-c2 = Code(984, 200, 840, "MERGE (:Practice {name: '우유'});\nMERGE (:Practice {name: '우유'});\nMATCH (n:Practice {name: '우유'})\nRETURN count(n) AS nodes;", title="MERGE 두 번", lang="txt", fs=34, sid="merge")
+c2 = Code(984, 200, 840, "MATCH (n:Practice) DETACH DELETE n;\nMERGE (:Practice {name: '우유'});\nMERGE (:Practice {name: '우유'});\nMATCH (n:Practice {name: '우유'})\nRETURN count(n) AS nodes;", title="연습 점을 지우고 MERGE 두 번", lang="txt", fs=34, sid="merge")
 o += [c1.html(), c2.html()]
-ty = 200 + c1.h + 36
+ty = 200 + c2.h + 36
 for k, (x, blk, col) in enumerate(((96, r9[1:3], ERR), (984, r9[4:6], A))):
     t = Term(x, ty, 840, out_rows("\n".join(blk)), fs=44, title="출력", sid="merge")
     o.append(f'<div{rise(1 + k)}>' + t.html() + '</div>')
     o.append(t.mark(1 + k, 1, blk[1], col))
     o.append(t.tag(1 + k, 1, "우유 점이 둘" if k == 0 else "우유 점은 하나", col, size=34))
 o.append(caption(ty + 270, "사실을 넣을 때는 MERGE를 써요. \"우유\"가 여러 조각에서 나와도 점은 하나로 남아요.", 3, size=34))
-d.save("merge", o, "같은 우유 점을 CREATE로 두 번 만들고 세면 2개, MERGE로 두 번 만들고 세면 1개예요. MERGE는 같은 라벨과 속성의 점이 이미 있으면 그걸 쓰고, 없을 때만 만들어요. 사실을 뽑아 넣다 보면 우유가 라떼에서도, 바닐라 라떼에서도, 레몬 에이드에서도 나와요. CREATE로 넣으면 우유 점이 여러 개로 갈라져서, 우유로 들어오는 선을 찾을 때 일부만 나와요. 실제 그래프를 건드리지 않으려고 연습용 라벨 Practice로 만들고, 센 뒤 Practice 점만 지웠어요." + RUNG)
+d.save("merge", o, "같은 우유 점을 CREATE로 두 번 만들고 세면 2개, MERGE로 두 번 만들고 세면 1개예요. 오른쪽 첫 줄은 왼쪽에서 만든 점 둘을 먼저 지워요. 지우지 않으면 MERGE가 이미 있는 두 점을 찾아 쓰니, 새로 만들지 않아도 2로 나와요. MERGE는 같은 라벨과 속성의 점이 이미 있으면 그걸 쓰고, 없을 때만 만들어요. 사실을 뽑아 넣다 보면 우유가 라떼에서도, 바닐라 라떼에서도, 레몬 에이드에서도 나와요. CREATE로 넣으면 우유 점이 여러 개로 갈라져서, 우유로 들어오는 선을 찾을 때 일부만 나와요. 실제 그래프를 건드리지 않으려고 연습용 라벨 Practice로 만들었어요. 다 봤으면 오른쪽 첫 줄을 한 번 더 쳐서 Practice 점만 지워요." + RUNG)
 
 # =====================================================================================================================
 # part 4: 모델로 사실 뽑기
@@ -261,7 +264,7 @@ o.append(c.band(3, c.find("메뉴 이름과 재료 이름은"), c.find("메뉴 �
 d.save("fact_code", o, "LLM API와 프롬프팅 5강의 구조화 출력으로 사실을 받아요. Fact는 menu, relation, ingredient 세 칸이에요. relation은 Literal로 들어감, 섞일 수 있음, 바꿀 수 있음 셋만 고르게 막았어요. 관계 이름이 자유로우면 모델이 포함, 함유, 들어 있음처럼 매번 다르게 써서 그래프에서 찾기 어려워져요. 조각 하나에 사실이 여럿이라 Facts가 Fact 리스트를 받아요. 지시 칸의 칠한 줄은 이름을 자료에 적힌 낱말 그대로 쓰라는 규칙이에요. 라떼와 카페 라떼가 다른 점이 되는 걸 막아요.", part=("p4", "모델로 사실 뽑기"))
 
 o = d.page("extract_run", "4. 모델로 사실 뽑기", "알레르기 안내 세 조각에서 사실 11개를 뽑았어요")
-t = Term(96, 190, 1728, [("cmd", "uv run extract.py")] + out_rows(O("152-02")), fs=28, title="터미널", sid="extract_run")
+t = Term(96, 190, 1728, [("cmd", "uv run src/extract.py")] + out_rows(O("152-02")), fs=28, title="터미널", sid="extract_run")
 o.append(t.html())
 for k, nm in enumerate(("allergy.md#1", "allergy.md#2", "allergy.md#3")):
     i = t.find("== " + nm)
@@ -298,7 +301,7 @@ o.append(c.mark(3, i + 3, "SET r.source = $source", SRC))
 o.append(caption(190 + c.h + 40, "SET r.source로 선마다 어느 조각에서 뽑았는지 적어 둬요. 답의 출처로 써요.", 3, color=SRC))
 o.append(c.mark(4, i, "{{name: $menu}}", GRAY))
 o.append(caption(190 + c.h + 100, "{{ }}는 f-string 안에서 중괄호 글자 그대로를 뜻해요.", 4, color=SUB, size=28))
-d.save("load_code", o, "뽑은 사실을 넣는 load.py예요. 점 둘과 선 하나를 모두 MERGE로 넣어서 같은 메뉴나 재료가 두 번 생기지 않아요. 메뉴와 재료 이름은 $menu, $ingredient 자리에 따로 넘겨요. 4강에서 SQL의 %s 자리에 값을 따로 넘긴 것과 같은 까닭이에요. 관계 이름은 $로 넘길 수 없어서 REL 딕셔너리로 정해 둔 세 이름 중에서만 골라 f-string으로 넣어요. SET r.source로 선마다 어느 조각에서 뽑았는지 적어 둬요. 나중에 답의 출처로 써요. f-string 안에서 Cypher의 중괄호를 글자 그대로 쓰려고 두 번씩 적었어요.", part=("p5", "그래프에 넣고 묻기"))
+d.save("load_code", o, "뽑은 사실을 넣는 load.py예요. 점 둘과 선 하나를 모두 MERGE로 넣어서 같은 메뉴나 재료가 두 번 생기지 않아요. 메뉴와 재료 이름은 $menu, $ingredient 자리에 따로 넘겨요. 4강에서 SQL의 %s 자리에 값을 따로 넘긴 것과 같은 까닭이에요. 관계 이름은 $로 넘길 수 없어서 REL 딕셔너리로 정해 둔 세 이름 중에서만 골라 f-string으로 넣어요. SET r.source로 선마다 어느 조각에서 뽑았는지 적어 둬요. 나중에 답의 출처로 써요. 같은 사실이 두 조각에서 나오면 source는 나중 조각으로 덮여요. 이 매뉴얼은 조각마다 사실이 달라서 괜찮아요. f-string 안에서 Cypher의 중괄호를 글자 그대로 쓰려고 두 번씩 적었어요.", part=("p5", "그래프에 넣고 묻기"))
 
 o = d.page("graph_view", "5. 그래프에 넣고 묻기", "사실 11개가 메뉴 7개와 재료 5개를 이어요")
 mp = {m: (230, 232 + k * 114) for k, m in enumerate(MENUS)}
@@ -311,7 +314,7 @@ for m, (x, y) in mp.items():
 for nm, (x, y) in ip.items():
     o.append(gnode(x, y, nm, "Ingredient", rise(1), fs=32, tid="milk" if nm == "우유" else None))
 o.extend(legend(1380, 260, 1))
-t = Term(1380, 500, 444, [("cmd", "uv run load.py")] + out_rows(O("152-03")), fs=26, title="터미널", sid="graph_view")
+t = Term(1380, 500, 444, [("cmd", "uv run src/load.py")] + out_rows(O("152-03")), fs=26, title="터미널", sid="graph_view")
 o.append(t.html())
 o.append(pulse(3, "milk"))
 d.save("graph_view", o, "load.py를 돌린 뒤의 그래프 전체를 그렸어요. 왼쪽 흰 점이 메뉴 7개, 오른쪽 초록 점이 재료 5개예요. 선 11개가 뽑은 사실 11개예요. 실선은 들어감, 긴 점선은 섞일 수 있음, 짧은 점선은 바꿀 수 있음이에요. 우유 점으로 들어오는 선을 진하게 칠했어요. 라떼, 바닐라 라떼에서 실선 둘, 레몬 에이드, 아메리카노에서 긴 점선 둘이에요. 질문이 오면 이 선만 따라가면 돼요. 점과 선은 그래프에 든 것을 그대로 읽어 그렸어요." + RUNG)
@@ -326,7 +329,7 @@ c = Code(96, 190, 1728, Q1, title="graph_ask.py · 첫 질문", lang="txt", fs=2
 o.append(c.html())
 o.append(c.mark(1, 0, "CONTAINS|MAY_CONTAIN", NODE))
 o.append(c.tag(1, 0, "둘 중 하나", NODE))
-t = Term(96, 190 + c.h + 30, 1728, [("cmd", "uv run graph_ask.py")] + out_rows(r4[0]), fs=28, title="터미널 (첫 질문만)", sid="ask_milk")
+t = Term(96, 190 + c.h + 30, 1728, [("cmd", "uv run src/graph_ask.py")] + out_rows(r4[0]), fs=28, title="터미널 (첫 질문만)", sid="ask_milk")
 o.append(t.html())
 o.append(t.rows_band(2, 2, 5, NODE, 0.18))
 for k in range(2, 6):
@@ -348,11 +351,24 @@ o.append(gnode(gx[2], gy, "달걀", "Ingredient", rise(1), fs=42))
 o.append(gedge(gx[1] - nhw("m:Menu", 42) - 14, gy, gx[0] + nhw("밀", 42) + 14, gy, "CONTAINS", 1, NODE, 5))
 o.append(gedge(gx[1] + nhw("m:Menu", 42) + 14, gy, gx[2] - nhw("달걀", 42) - 14, gy, "CONTAINS", 1, NODE, 5))
 o.append(tag(gx[2] + nhw("달걀", 42) + 20, gy, "이 모양에 맞는 m을 모두", NODE, 2, size=30))
-d.save("ask_both", o, "셋째 질문은 밀과 달걀이 둘 다 들어간 메뉴예요. 메뉴 m에서 밀로 가는 CONTAINS 선과 달걀로 가는 CONTAINS 선을 한 줄에 같이 썼어요. 왼쪽 화살표가 반대 방향인 건 밀 쪽에서 읽기 시작해서예요. 선의 방향은 그대로 메뉴에서 재료로 향해요. 아래 그림이 그 패턴이에요. 이 모양에 맞는 메뉴는 치즈 케이크와 스콘 둘이에요. SQL로 같은 걸 찾으려면 표를 두 번 이어 붙여야 해요. 그래프는 모양을 그리듯 쓰면 돼요." + RUNG)
+d.save("ask_both", o, "셋째 질문은 밀과 달걀이 둘 다 들어간 메뉴예요. 메뉴 m에서 밀로 가는 CONTAINS 선과 달걀로 가는 CONTAINS 선을 한 줄에 같이 썼어요. 왼쪽 화살표가 반대 방향인 건 밀 쪽에서 읽기 시작해서예요. 선의 방향은 그대로 메뉴에서 재료로 향해요. 아래 그림이 그 패턴이에요. 이 모양에 맞는 메뉴는 치즈 케이크와 스콘 둘이에요. 사실을 SQL 표에 담았다면 GROUP BY와 HAVING으로도 같은 답이 나와요. 한두 칸 질문은 표로도 충분해요." + RUNG)
 
 # =====================================================================================================================
 # part 6: 벡터 RAG와 비교
 # =====================================================================================================================
+PK = src_lines("graph_rag.py", "class Pick(BaseModel)", "{question}\"\"\"")
+PK = "\n".join(l for l in PK.split("\n") if '"""질문이 묻는' not in l)
+o = d.page("pick", "6. 벡터 RAG와 비교", "질문에서 재료를 골라야 그래프에 물을 수 있어요")
+c = Code(96, 190, 1728, PK, title="graph_rag.py", fs=22, lh=1.5, sid="pick")
+o.append(c.html())
+o.append(c.mark(1, 1, 'Literal["우유", "귀리 음료", "밀", "달걀", "견과류", "없음"]', SET))
+o.append(c.tag(1, 1, "그래프에 있는 이름만", SET))
+o.append(c.mark(2, c.find("손님이 묻는 재료가"), "비슷한 재료로 바꿔 고르지 않아요.", ERR))
+nut = [f"{f[0]} -[{KO[f[1]]}]-> {f[2]} ({f[3]})" for f in FACTS if f[2] == "견과류"]
+rows_ = [["견과류 알레르기가 있어요", "견과류", nut[0]], ["새우 알레르기가 있어요", "없음", NF]]
+o.append(table(96, 190 + c.h + 24, 1728, [("질문", 480), ("골라야 할 재료", 340), ("그다음", 908)], rows_, fs=26, rowh=76, colors={(0, 1): SET, (1, 1): ERR}, attrs=STAGGER(3, 100)))
+d.save("pick", o, "그래프에 물으려면 먼저 손님 질문에서 재료를 골라야 해요. 재료를 코드에 우유라고 적어 두면, 질문이 견과류로 바뀌어도 우유 메뉴를 꺼내요. 그래서 모델에게 재료를 고르게 하되, Literal로 그래프에 있는 다섯 이름과 없음 가운데서만 고르게 막았어요. 견과류를 고르면 아몬드 쿠키 한 줄이 나와요. 새우는 매뉴얼에 없으니 없음을 골라야 하고, 그때는 그래프에 묻지 않고 5강에서 정한 없음 문장으로 답해요. 비슷한 재료로 바꿔 고르면 손님이 틀린 안내를 받아서, 지시 칸에 그러지 말라고 적었어요. 아래 표의 재료는 이렇게 골라야 맞다고 사람이 적은 값이에요.", part=("p6", "벡터 RAG와 비교"))
+
 GF = src_lines("graph_rag.py", "    cypher = \"\"\"", "        ORDER BY menu\"\"\"")
 o = d.page("facts_code", "6. 벡터 RAG와 비교", "OPTIONAL MATCH로 바꿀 재료까지 한 칸 더 따라가요")
 c = Code(96, 190, 1728, GF, title="graph_rag.py · graph_facts()", lang="txt", fs=28, sid="facts_code")
@@ -366,7 +382,7 @@ o.append(f'<div{rise(3)}>' + t.html() + '</div>')
 for i in range(len(t.rows)):
     if "바꿀 수 있음" in t.rows[i][1]:
         o.append(t.mark(4, i, "바꿀 수 있음", SET))
-d.save("facts_code", o, "그래프 RAG에서 사실을 꺼내는 Cypher예요. 첫 MATCH는 우유로 들어오는 선을 종류 상관없이 다 찾아요. 둘째 줄의 OPTIONAL MATCH는 그 메뉴에서 CAN_SWAP 선을 한 칸 더 따라가 바꿀 재료를 찾아요. OPTIONAL은 맞는 게 없어도 앞의 결과를 버리지 않는다는 뜻이라, 바꿀 재료가 없는 레몬 에이드도 남아요. 그냥 MATCH로 쓰면 귀리 음료로 바꿀 수 없는 메뉴는 결과에서 빠져 버려요. 아래가 실제로 만든 사실 문장 여섯 줄이에요. 이 줄들을 모델에게 자료로 넘겨요." + RUNG, part=("p6", "벡터 RAG와 비교"))
+d.save("facts_code", o, "그래프 RAG에서 사실을 꺼내는 Cypher예요. 첫 MATCH는 우유로 들어오는 선을 종류 상관없이 다 찾아요. 둘째 줄의 OPTIONAL MATCH는 그 메뉴에서 CAN_SWAP 선을 한 칸 더 따라가 바꿀 재료를 찾아요. OPTIONAL은 맞는 게 없어도 앞의 결과를 버리지 않는다는 뜻이라, 바꿀 재료가 없는 레몬 에이드도 남아요. 그냥 MATCH로 쓰면 귀리 음료로 바꿀 수 없는 메뉴는 결과에서 빠져 버려요. 아래가 실제로 만든 사실 문장 여섯 줄이에요. 이 줄들을 모델에게 자료로 넘겨요." + RUNG)
 
 r5 = O("152-05")
 vec = r5.split("== 벡터 RAG (5강) ==")[1].split("== 그래프에서")[0].strip().split("\n")
@@ -377,7 +393,43 @@ items = [flow_card("벡터 RAG (5강) · " + vec[1], e(vec[0]).replace("sources:
          flow_card("그래프 RAG · 사실 여섯 줄로 답함", e(gra).replace("들어갑니다", f'<span{MARK(3)} style="color:{ERR};font-weight:700;background:rgba(163,49,49,0.12);border-radius:4px">들어갑니다</span>'), NODE, 2, fs=34, html_body=True, nfs=26, pad=30)]
 items.append(para("알레르기 사실이 한 파일 세 조각에 모여 있어서 벡터 검색에도 다 들어왔어요. 흩어져 있으면 갈려요.", 4, size=34))
 o.append(stack(96, 275, 1728, items, 40))
-d.save("side", o, "같은 질문을 두 방법으로 답했어요. 벡터 RAG도 라떼, 바닐라 라떼, 레몬 에이드, 아메리카노 넷을 다 말했어요. 알레르기 사실이 한 파일의 세 조각에 모여 있어서 조각 3개 안에 다 들어왔기 때문이에요. 그래프 RAG도 넷을 다 말하고, 귀리 음료로 바꿀 수 있다는 것까지 알려 줬어요. 칠한 곳은 각 답의 흠이에요. 벡터 RAG 답에는 5강에서 본 sources가 또 섞였어요. 7강에서 고친 지시 한 줄을 이 폴더의 rag.py에는 아직 넣지 않았거든요. 그래프 RAG 답은 해요체로 쓰라는 지시를 놓쳤어요." + RUNN)
+d.save("side", o, "같은 질문을 두 방법으로 답했어요. 벡터 RAG도 라떼, 바닐라 라떼, 레몬 에이드, 아메리카노 넷을 다 말했어요. 알레르기 사실이 한 파일의 세 조각에 모여 있어서 조각 3개 안에 다 들어왔기 때문이에요. 그래프 RAG도 넷을 다 말하고, 귀리 음료로 바꿀 수 있다는 것까지 알려 줬어요. 칠한 곳은 각 답의 흠이에요. 벡터 RAG 답에는 5강에서 본 sources가 또 섞였어요. 7강에서 고친 지시 한 줄을 이 폴더의 rag.py에는 아직 넣지 않았거든요. 그래프 RAG 답은 해요체로 쓰라는 지시를 놓쳤어요. 지금 코드는 이 답 뒤에 안내 문장을 한 줄 더 붙여요. 조금 뒤 치즈 케이크에서 까닭을 봐요." + RUNN)
+
+o = d.page("many", "6. 벡터 RAG와 비교", "메뉴가 흩어지면 조각 3개로는 세 메뉴까지만 봐요")
+r14 = O("152-14").split("\n")
+t = Term(96, 200, 1728, [("cmd", "uv run src/many_cards.py")] + out_rows("\n".join(r14)), fs=27, lh=1.8, title="터미널", sid="many")
+o.append(t.html())
+o.append(t.mark(1, 1, "3/6개", ERR))
+o.append(t.mark(2, 2, "5/6개", ERR))
+o.append(t.mark(3, 3, "6/6개", NODE))
+milk = r14[2].split("(")[1].rstrip(")").split(", ")
+cy = 200 + t.h + 70
+for k, m in enumerate(milk):
+    x = 96 + k * 292
+    on = k < 3
+    o.append(p(f"position:absolute;left:{x}px;top:{cy}px;width:268px;height:120px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#FFFFFF;border:{4 if on else 2}px solid {SRC if on else LINE};font-size:32px;font-weight:700;color:{INK if on else GRAY}", e(m), rise(1)))
+o.append(p(f"position:absolute;left:96px;top:{cy + 136}px;width:852px;text-align:center;font-size:28px;font-weight:700;color:{SRC}", "조각 3개에 들어온 메뉴", fade(1)))
+o.append(p(f"position:absolute;left:972px;top:{cy + 136}px;width:852px;text-align:center;font-size:28px;font-weight:700;color:{ERR}", "모델이 보지 못하는 메뉴", fade(1)))
+o.append(caption(cy + 220, "사실로 뽑아 두면 뽑힌 메뉴는 다 나와요. 뽑을 때 놓친 메뉴는 그래프에도 없어요.", 3))
+d.save("many", o, "메뉴 설명이 카드 한 장에 하나씩 흩어져 있다고 해 봐요. 우유가 든 메뉴는 여섯이에요. many_cards.py는 찾기가 완벽해서 우유 카드만 앞에 온다고 치고 세요. 그래도 조각 3개를 넘기면 메뉴 셋, 5개를 넘기면 다섯까지만 볼 수 있어요. 실제 벡터 검색은 다른 카드가 끼어들 수 있어서 이보다 적게 볼 수도 있어요. 사실로 미리 뽑아 두면 여섯이 다 나와요. 다만 뽑는 단계에서 놓친 메뉴는 그래프에도 없어요. 카드는 연습용으로 지은 메뉴이고, 모델과 데이터베이스 없이 센 결과예요.")
+
+HOPS = (SRCDIR / "hops.cypher").read_text(encoding="utf-8").rstrip()
+HQ = HOPS[HOPS.index("MATCH (m:Menu)-[:CONTAINS]->{1,10}"):]
+o = d.page("hops", "6. 벡터 RAG와 비교", "재료의 재료까지 따라갈 때 그래프가 편해요")
+chain = [("초코 케이크", "Menu"), ("초콜릿 크림", "Ingredient"), ("생크림", "Ingredient"), ("우유", "Ingredient")]
+xs = (230, 720, 1190, 1600)
+for k, ((nm, kind), x) in enumerate(zip(chain, xs)):
+    o.append(gnode(x, 260, nm, kind, rise(1), fs=38))
+    if k < 3:
+        o.append(gedge(x + nhw(nm, 38) + 12, 260, xs[k + 1] - nhw(chain[k + 1][0], 38) - 14, 260, "CONTAINS", 1, NODE, 5))
+c = Code(96, 350, 1728, HQ, title="hops.cypher", lang="txt", fs=30, sid="hops")
+o.append(c.html())
+o.append(c.mark(2, 0, "{1,10}", SET))
+o.append(c.tag(2, 0, "한 칸부터 열 칸까지", SET))
+rows_ = [["우유가 든 메뉴를 모두", "WHERE", "한 칸 패턴"], ["밀과 달걀이 둘 다", "GROUP BY, HAVING", "선 두 개 패턴"], ["재료의 재료까지 우유가 든 메뉴", "WITH RECURSIVE", "->{1,10}"]]
+o.append(table(96, 350 + c.h + 30, 1728, [("질문", 760), ("SQL 표", 520), ("그래프", 448)], rows_, fs=28, rowh=84, mono_cols=(1,), colors={(2, 1): ERR, (2, 2): NODE}, attrs=STAGGER(3, 90)))
+o.append(caption(350 + c.h + 30 + table_h(rows_, 84) + 26, "위 두 줄 같은 질문뿐이면 이미 쓰는 PostgreSQL에 사실 표를 하나 두면 돼요.", 4))
+d.save("hops", o, "우유가 든 메뉴를 찾는 질문은 SQL 표로도 풀려요. 사실을 표에 담고 WHERE를 쓰면 돼요. 밀과 달걀이 둘 다 든 메뉴도 GROUP BY와 HAVING으로 나와요. 그래프가 편해지는 자리는 몇 칸을 건너야 하는지 모를 때예요. 초코 케이크에는 초콜릿 크림이, 그 안에는 생크림이, 생크림에는 우유가 들어가요. 한 칸만 보면 초코 케이크는 우유 메뉴에서 빠져요. 중괄호 1, 10은 이 선을 한 칸부터 열 칸까지 따라가라는 뜻이라, 라떼와 바닐라 라떼에 초코 케이크까지 셋이 나와요. SQL에서는 표를 되풀이해 이어 붙이는 WITH RECURSIVE를 써야 해요. 이런 질문이 자주 나올 때 Neo4j를 켜요. 초코 케이크는 연습용으로 지은 메뉴예요.")
 
 o = d.page("no_edge", "6. 벡터 RAG와 비교", "선이 없다는 건 '매뉴얼에 안 적혀 있다'는 뜻이에요")
 SQLc = "MATCH (:Menu {name: '치즈 케이크'})-[r]->(i:Ingredient)\nRETURN type(r) AS rel, i.name AS ingredient;"
@@ -395,24 +447,25 @@ o.append(gedge(hx, gy + 6, 960 - nhw("달걀", 40) - 14, gy + 38, "CONTAINS", 2,
 o.append(gnode(1620, gy, "우유", "Ingredient", rise(3), fs=40))
 o.append(f'<svg{fade(3)} viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><path d="M300,{gy + 50} C520,{gy + 190} 1400,{gy + 190} 1620,{gy + 50}" fill="none" stroke="{ERR}" stroke-width="4" stroke-dasharray="6 12"/></svg>')
 o.append(label(960, gy + 204, "선 없음 ≠ 우유 없음", ERR, 3, size=36, mono=False))
-d.save("no_edge", o, "치즈 케이크에서 나가는 선을 모두 찾았어요. 밀과 달걀 둘이에요. 우유 선은 없어요. 그런데 치즈 케이크에는 치즈가 들어가니 우유 알레르기가 있는 손님은 조심해야 해요. 매뉴얼의 알레르기 안내가 치즈 케이크에는 밀과 달걀만 적었을 뿐이에요. 그래프에 선이 없다는 건 매뉴얼에 적혀 있지 않다는 뜻이지, 들어가지 않는다는 뜻이 아니에요. 그래서 답하기 지시에서 사실에 없는 판단을 쓰지 말라고 막아요. 이 경우에는 매뉴얼을 고쳐 우유를 적는 게 맞아요." + RUNG)
+o.append(caption(gy + 280, "그래서 답 뒤에 \"매뉴얼에 적힌 메뉴만 알려 드려요\"를 모델 대신 코드가 붙여요.", 4))
+d.save("no_edge", o, "치즈 케이크에서 나가는 선을 모두 찾았어요. 밀과 달걀 둘이에요. 우유 선은 없어요. 그런데 치즈 케이크에는 치즈가 들어가니 우유 알레르기가 있는 손님은 조심해야 해요. 매뉴얼의 알레르기 안내가 치즈 케이크에는 밀과 달걀만 적었을 뿐이에요. 그래프에 선이 없다는 건 매뉴얼에 적혀 있지 않다는 뜻이지, 들어가지 않는다는 뜻이 아니에요. 그래서 답하기 지시에서 사실에 없는 판단을 쓰지 말라고 막고, 답 뒤에는 매뉴얼에 적힌 메뉴만 알려 드린다는 문장을 코드로 붙여요. 모델에게 맡기면 빠질 때가 있어서예요. 이 경우에는 매뉴얼을 고쳐 우유를 적는 게 맞아요." + RUNG)
 
 loose = O("152-06")
 lines6 = [l for l in loose.split("\n") if ("안전" in l or "유발하지" in l)]
 for junk in ("### ", "> ", "**", "✅ ", "💡 ", "👉 "):
     lines6 = [l.replace(junk, "") for l in lines6]
 lines6 = [l.strip() for l in lines6]
-o = d.page("loose", "6. 벡터 RAG와 비교", "규칙 한 줄을 빼면 사실에 없는 '안전하다'를 덧붙여요")
+o = d.page("loose", "6. 벡터 RAG와 비교", "규칙 두 개를 빼면 사실에 없는 '안전하다'를 덧붙여요")
 c = Code(96, 190, 1728, "[사실]에 없는 말(안전하다, 괜찮다 같은 판단)은 쓰지 않아요. 표나 꾸밈 없이 세 문장 안으로 써요.", title="graph_answer() 지시에서 뺀 줄", lang="txt", fs=32, sid="loose", hl={0: ERR})
 o.append(c.html())
-t = Term(96, 190 + c.h + 30, 1728, out_rows("\n".join(lines6)), fs=26, title="152-06에서 '안전'이 든 줄만", sid="loose", lh=2.1)
+t = Term(96, 190 + c.h + 30, 1728, out_rows("\n".join(lines6)), fs=26, title="받은 답에서 '안전'이 든 줄만", sid="loose", lh=2.1)
 o.append(t.html())
 o.append(t.mark(1, t.find("안전한 대안"), "안전한 대안", ERR))
 o.append(t.mark(2, t.find("안전합니다:"), "안전합니다", ERR))
 o.append(t.box(3, t.find("유발하지 않습니다"), "알레르기 반응을 유발하지 않습니다", lt(ERR), pad=1))
 o.append(t.mark(4, t.find("바꾸면 안전"), "바꾸면 안전합니다", ERR))
 o.append(caption(190 + c.h + 30 + t.h + 50, "사실 목록은 정확했어요. 마지막에 말을 만드는 건 모델이라, 지시로 막고 7강처럼 다시 봐요.", 5, size=34))
-d.save("loose", o, "graph_answer()의 지시에서 사실에 없는 판단을 쓰지 말라는 줄을 빼고 다시 물었어요. 답이 표와 굵은 글씨가 섞인 긴 글로 바뀌었고, 그중 안전이라는 말이 든 줄만 골라 찍었어요. 귀리 음료는 알레르기 반응을 유발하지 않는다는 말은 사실 목록 어디에도 없어요. 레몬 에이드도 귀리 음료로 바꾸면 안전하다는 말도 모델이 지어냈어요. 알레르기처럼 손님 몸에 닿는 답에서는 위험한 말이에요. 그래프가 사실을 정확히 꺼내 줘도 마지막 문장은 모델이 만들어요. 원래 출력의 이모지, 제목 표시, 굵은 글씨 표시는 빼고 글자만 옮겼어요." + RUNN)
+d.save("loose", o, "graph_answer()의 지시에서 이 한 줄을 빼고 다시 물었어요. 줄에는 규칙이 두 개 들어 있어요. 없는 판단을 쓰지 말라는 것과 세 문장 안으로 쓰라는 것이에요. 함께 뺐으니 어느 쪽 탓인지 가르려면 7강처럼 하나씩 빼고 다시 물어요. 답이 표와 굵은 글씨가 섞인 긴 글로 바뀌었고, 그중 안전이라는 말이 든 줄만 골라 찍었어요. 귀리 음료는 알레르기 반응을 유발하지 않는다는 말은 사실 목록 어디에도 없어요. 레몬 에이드도 귀리 음료로 바꾸면 안전하다는 말도 모델이 지어냈어요. 알레르기처럼 손님 몸에 닿는 답에서는 위험한 말이에요. 그래프가 사실을 정확히 꺼내 줘도 마지막 문장은 모델이 만들어요. 원래 출력의 이모지, 제목 표시, 굵은 글씨 표시는 빼고 글자만 옮겼어요." + RUNN)
 
 # =====================================================================================================================
 # part 7: 막히는 곳
@@ -458,8 +511,8 @@ rows_ = [["잘하는 질문", "말을 바꿔 물어도 비슷한 문단 찾기",
          ["문서가 바뀌면", "그 조각만 다시 임베딩", "그 조각의 사실을 다시 뽑아 고치기"]]
 o.append(table(96, 210, 1728, [("", 300), ("벡터 RAG (4~7강)", 714), ("그래프 RAG (8강)", 714)], rows_, fs=31, rowh=132,
                colors={(0, 1): SRC, (0, 2): NODE}, attrs=STAGGER(1, 100)))
-o.append(caption(210 + table_h(rows_, 132) + 40, "실제 서비스는 둘을 같이 써요. 질문 모양을 보고 어느 쪽에 물을지 고르는 건 도구 호출 과목에서 해요.", 2))
-d.save("x_when", o, "두 방법을 나란히 정리했어요. 벡터 RAG는 손님이 말을 바꿔 물어도 비슷한 문단을 찾는 데 강하고, 준비도 조각을 자르고 임베딩하면 끝이라 가벼워요. 그래프 RAG는 모두, 둘 다, 한 칸 건너 같은 질문에 빠짐없이 답해요. 대신 모델로 사실을 뽑는 단계가 있어서 준비가 무겁고, 거기서 놓치면 그래프도 틀려요. 실제 서비스에서는 둘을 함께 두고 질문에 따라 골라 써요. 모델이 질문을 보고 어느 쪽을 부를지 고르게 하는 건 도구 호출과 MCP 과목에서 배워요.")
+o.append(caption(210 + table_h(rows_, 132) + 40, "벡터 RAG로 시작하고, \"모두\"와 여러 칸 질문이 자주 나올 때 사실을 따로 뽑아 둬요.", 2))
+d.save("x_when", o, "두 방법을 나란히 정리했어요. 벡터 RAG는 손님이 말을 바꿔 물어도 비슷한 문단을 찾는 데 강하고, 준비도 조각을 자르고 임베딩하면 끝이라 가벼워요. 그래프 RAG는 모두, 둘 다, 한 칸 건너 같은 질문에 빠짐없이 답해요. 대신 모델로 사실을 뽑는 단계가 있어서 준비가 무겁고, 거기서 놓치면 그래프도 틀려요. 그래서 벡터 RAG로 시작하고, 모두나 여러 칸을 건너는 질문이 자주 나올 때 사실을 따로 뽑아 둬요. 사실이 한두 칸짜리면 PostgreSQL 표로 충분하고, 칸 수를 모르는 연결이 많으면 Neo4j를 켜요.")
 
 # =====================================================================================================================
 # wrap
@@ -468,7 +521,7 @@ d.trouble([["neo4j.exceptions.AuthError: … authentication failure", "비밀번
            ["docker logs graph에 Invalid value for password", "비밀번호가 8글자보다 짧아요", "8글자 이상으로 다시 켜기"],
            ["같은 메뉴가 두 개씩 생겨요", "CREATE로 넣었어요", "다 지우고 MERGE로 다시 넣기"],
            ["MATCH 결과가 0줄이에요", "관계 이름 대소문자가 달라요 (contains)", "REL 딕셔너리의 이름 그대로 쓰기"],
-           ["선이 없는 메뉴를 \"없음\"이라고 답해요", "선 없음과 재료 없음을 같게 봤어요", "\"사실에 적힌 것만 말해요\"를 지시에"]],
+           ["선이 없는 메뉴를 \"없음\"이라고 답해요", "선 없음과 재료 없음을 같게 봤어요", "답 뒤에 안내 문장을 코드로 붙이기"]],
           "오늘 만난 증상과 오류를 모았어요. 첫 줄은 실제 메시지의 앞부분이에요. 둘째 줄은 컨테이너 로그에 나오는 문구라 docker logs로 봐요. 나머지는 오류 없이 결과가 이상한 경우라 더 조심해요.", fs=26, rowh=124)
 d.recap([("Neo4j를 켤 때", "neo4j:2026.11", "docker run … -e NEO4J_AUTH=neo4j/cafe12345 …", NODE),
          ("점과 선을 넣을 때", "MERGE", "MERGE (m:Menu {name: $menu})", SET),
@@ -476,19 +529,19 @@ d.recap([("Neo4j를 켤 때", "neo4j:2026.11", "docker run … -e NEO4J_AUTH=neo
          ("없어도 남길 때", "OPTIONAL MATCH", "OPTIONAL MATCH (m)-[s:CAN_SWAP]->(alt)", NODE),
          ("파이썬에서 물을 때", "execute_query", "driver.execute_query(cypher, ingredient=\"우유\")", SRC),
          ("연습한 것을 지울 때", "DETACH DELETE", "MATCH (n) DETACH DELETE n", ERR)],
-        "다음 과목 도구 호출과 MCP에서는 모델이 직접 search()나 그래프 질문 같은 도구를 골라 부르게 해요.",
-        "오늘 쓴 것을 언제 쓰는지로 모았어요. Neo4j는 공식 이미지로 켜고, 사실은 MERGE로 넣어요. 찾을 때는 MATCH에 그림 모양 그대로 패턴을 쓰고, 없어도 남길 부분은 OPTIONAL MATCH로 써요. 파이썬에서는 driver.execute_query에 값을 이름으로 따로 넘겨요. 마지막 줄은 그래프를 통째로 지우니 연습할 때만 써요. RAG 과목은 여기까지예요. 다음 과목에서는 모델이 이런 찾기 함수를 스스로 골라 부르게 해요.")
+        "다음 과목 도구 호출과 MCP에서는 모델이 필요한 함수를 골라 부르게 해요.",
+        "오늘 쓴 것을 언제 쓰는지로 모았어요. Neo4j는 공식 이미지로 켜고, 사실은 MERGE로 넣어요. 찾을 때는 MATCH에 그림 모양 그대로 패턴을 쓰고, 없어도 남길 부분은 OPTIONAL MATCH로 써요. 파이썬에서는 driver.execute_query에 값을 이름으로 따로 넘겨요. 마지막 줄은 그래프를 통째로 지우니 연습할 때만 써요. RAG 과목은 여기까지예요. 다음 과목에서는 모델이 필요한 함수를 스스로 골라 부르게 해요.")
 d.cheatsheet("그래프 RAG 한 장 요약",
              ("Cypher", NODE, [("(:Menu {name: '라떼'})", "점, 라벨, 속성"), ("-[:CONTAINS]->", "방향이 있는 선"), ("A|B", "관계 둘 중 하나"),
-                              ("MERGE", "없을 때만 만들기"), ("OPTIONAL MATCH", "없어도 앞 결과 남기기"), ("DETACH DELETE", "점과 붙은 선 지우기")]),
+                              ("MERGE", "없을 때만 만들기"), ("OPTIONAL MATCH", "없어도 앞 결과 남기기"), ("->{1,10}", "한 칸부터 열 칸까지"), ("DETACH DELETE", "점과 붙은 선 지우기")]),
              ("그래프 RAG", A, [("Fact", "menu, relation, ingredient"), ("Literal 관계", "세 이름만"), ("r.source", "선마다 출처"),
-                               ("$menu", "값은 따로 넘기기"), ("선 없음", "적혀 있지 않음일 뿐"), ("답하기 지시", "사실에 없는 판단 금지")]),
+                               ("$menu", "값은 따로 넘기기"), ("재료 고르기", "Literal, 없으면 없음"), ("선 없음", "적혀 있지 않음일 뿐"), ("답하기 지시", "사실에 없는 판단 금지")]),
              "왼쪽은 오늘 쓴 Cypher, 오른쪽은 그래프 RAG를 만들 때 지킬 것이에요. 실습할 때 이 장을 옆에 두고 봐요.", kw=(370, 280))
 
 PARTS = [("Lightbulb", Q, "들어가기", "all_q", "plan"), ("Database", NODE, "Neo4j 켜기", "run", "ports"), ("Code", NODE, "Cypher 맛보기", "pattern", "merge"),
          ("Chat", A, "모델로 사실 뽑기", "fact_code", "extract_check"), ("Link", NODE, "그래프에 넣고 묻기", "load_code", "ask_both"),
-         ("Search", SRC, "벡터 RAG와 비교", "facts_code", "loose"), ("Warning", ERR, "막히는 곳", "e_auth", "e_case"), ("Star", A, "실제 상황", "x_uses", "x_when")]
+         ("Search", SRC, "벡터 RAG와 비교", "pick", "loose"), ("Warning", ERR, "막히는 곳", "e_auth", "e_case"), ("Star", A, "실제 상황", "x_uses", "x_when")]
 WANT = ["cover", "toc", "all_q", "table_graph", "plan", "run", "ports", "pattern", "toy", "merge", "fact_code", "extract_run", "extract_check",
-        "load_code", "graph_view", "ask_milk", "ask_both", "facts_code", "side", "no_edge", "loose", "e_auth", "e_case", "x_uses", "x_when",
+        "load_code", "graph_view", "ask_milk", "ask_both", "pick", "facts_code", "side", "many", "hops", "no_edge", "loose", "e_auth", "e_case", "x_uses", "x_when",
         "trouble", "recap", "cheatsheet"]
-d.finish(WANT, PARTS, "1파트는 모두 알려 주세요 질문이 어려운 까닭과 그래프 그림이에요. 2파트는 Neo4j를 켜고, 3파트는 Cypher를 맛봐요. 4파트는 모델로 사실을 뽑고, 5파트는 그래프에 넣고 물어요. 6파트는 5강의 벡터 RAG와 비교하고 그래프 RAG가 틀리는 곳을 봐요. 7파트는 막히는 곳, 8파트는 다른 분야에서 쓰는 모습이에요.")
+d.finish(WANT, PARTS, "1파트는 모두 알려 주세요 질문이 어려운 까닭과 그래프 그림이에요. 2파트는 Neo4j를 켜고, 3파트는 Cypher를 맛봐요. 4파트는 모델로 사실을 뽑고, 5파트는 그래프에 넣고 물어요. 6파트는 질문에서 재료를 골라 묻고, 5강의 벡터 RAG, SQL 표와 비교하고, 그래프 RAG가 틀리는 곳을 봐요. 7파트는 막히는 곳, 8파트는 다른 분야에서 쓰는 모습이에요.")

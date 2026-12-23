@@ -60,7 +60,7 @@ def test_acl_and_latest_version_governance_in_cross_review(tmp_path: Path) -> No
             "question": "시방서 지체상금률과 열람 권한 기준 검토해줘",
             "role": "legal",
             "public_api_mode": "replay",
-            "vendor_biz_no": "314-86-54321",  # 폐업자 테스트
+            "vendor_biz_no": "314-86-54320",  # 폐업자 테스트
         },
     )
     assert legal_res.status_code == 200
@@ -126,7 +126,7 @@ def test_report_generation_hitl_approval_and_hwpx_download(tmp_path: Path) -> No
             "question": "시방서 지체상금률 리스크 검토",
             "role": "legal",
             "public_api_mode": "replay",
-            "vendor_biz_no": "314-86-54321",
+            "vendor_biz_no": "314-86-54320",
         },
     )
     assert create_res.status_code == 200

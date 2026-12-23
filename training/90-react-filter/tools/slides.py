@@ -171,7 +171,7 @@ o.append(cursor(3, cx, cy))
 o.append(cursor_off(4))
 o.append(tag(BX, 196 + bm.h + 30, "차를 누르면 차 2개만 남아요", SHOWN, 4, 28, lead=False))
 o.append(why('분류가 바뀌면 목록을 새로 만들지 말고, 같은 menus에서 shown만 다시 걸러요.', 4))
-W("smallest", o, "가장 작은 예제로 분류만 걸러 봐요. MenuList에 category state를 만들고 처음 값은 전체로 둬요. shown은 menus.filter로 만들어요. 전체를 골랐거나 메뉴의 category가 고른 분류와 같으면 통과해요. 버튼을 누르면 setCategory로 분류가 바뀌고, 다시 그리면서 shown도 새로 만들어져요. 차를 누르면 녹차와 유자차 두 장만 남아요. 아래 menus 원본은 하나도 바뀌지 않았어요." + SHOT + PRET + CLIP)
+W("smallest", o, "가장 작은 예제로 분류만 걸러 봐요. MenuList에 category state를 만들고 처음 값은 전체로 둬요. shown은 menus.filter로 만들어요. 전체를 골랐거나 메뉴의 category가 고른 분류와 같으면 통과해요. 버튼을 누르면 setCategory로 분류가 바뀌고, 다시 그리면서 shown도 새로 만들어져요. 차를 누르면 녹차와 유자차 두 장만 남아요. 아래 menus 원본은 하나도 바뀌지 않았어요. 화면은 거르기만 보이도록 담기 버튼을 뺀 카드로 찍었어요. 여러분의 MenuList는 10강에서 받은 onAdd를 그대로 두고, 카드에 넘기는 id와 onAdd도 지우지 마세요." + SHOT + PRET + CLIP)
 
 o = [sec("rerender")] + head(P1, "버튼을 누르면 MenuList가 다시 불려서 shown을 새로 걸러요")
 er = edm("min_log", "components/MenuList.tsx", "const [category", "console.log", top=196, w=1150, fs=26)
@@ -437,7 +437,7 @@ o.append(box(3, *bs4.rect(inp, 6), ERRC, 4, 12))
 o.append(box(3, *bs4.rect(card_rect("e_shownstate", 0), 6), ERRC, 4, 18))
 o.append(tag(BX, 196 + bs4.h + 30, "라를 쳤는데 8장이 그대로예요", ERRC, 3, 28, lead=False))
 o.append(tag(96, e4.top + e4.h + 40, "9강에서 본 것처럼 set 바로 다음 줄의 값은 아직 옛 값이에요", INK, 3, 30, lead=False))
-W("shownstate", o, "걸러 낸 결과를 state에 따로 담으면 한 글자씩 늦어요. 글자를 칠 때 setKeyword로 keyword를 바꾸고, 바로 다음 줄에서 keyword로 filter를 돌렸어요. 그런데 set을 불러도 이 줄의 keyword는 아직 옛 값이에요. 그래서 라를 쳤는데 빈 글자로 걸러서 여덟 장이 그대로 보여요. 한 글자를 더 치면 그제야 라로 걸러서 한 글자 늦게 따라와요. state를 두 개로 나눠 맞추려 하지 말고, 있는 값으로 만들 수 있는 것은 그릴 때 계산해요." + SHOT + PRET + CLIP)
+W("shownstate", o, "걸러 낸 결과를 state에 따로 담으면 한 글자씩 늦어요. 글자를 칠 때 setKeyword로 keyword를 바꾸고, 바로 다음 줄에서 keyword로 filter를 돌렸어요. 그런데 set을 불러도 이 줄의 keyword는 아직 옛 값이에요. 그래서 라를 쳤는데 빈 글자로 걸러서 여덟 장이 그대로 보여요. 한 글자를 더 치면 그제야 라로 걸러서 한 글자 늦게 따라와요. 화면은 라를 한 번에 넣고 찍었어요. 한글 자판으로 치면 ㄹ, 라처럼 나눠 들어가서 장수가 다를 수 있어요. state를 두 개로 나눠 맞추려 하지 말고, 있는 값으로 만들 수 있는 것은 그릴 때 계산해요." + SHOT + PRET + CLIP)
 
 o = [sec("lag")] + head(P4, "화면은 늘 한 번 전의 검색어로 걸러져요")
 LCX = [96, 380, 640, 900]
@@ -468,7 +468,8 @@ o.append(f'<div{fade(2)} style="position:absolute;left:1494px;top:194px;width:34
 o.append(tag(1130, 200 + b1.h + 36, "모를 쳤는데 8장", ERRC, 1, 26, lead=False))
 o.append(tag(1500, 200 + b2.h + 36, "다 지웠는데 모카만", ERRC, 2, 26, lead=False))
 o.append(note(1130, 200 + b1.h + 90, 694, "keyword로 만들 수 있는 shown은 state에 담지 말고 그릴 때 계산해요.", INK, 28, fade(4)))
-W("lag", o, "shown을 state로 두면 화면이 한 번씩 늦게 따라와요. 처음에는 keyword도 shown도 전체라서 여덟 장이에요. 모를 치면 keyword는 모가 되지만, 같은 함수 안의 다음 줄은 아직 옛 값인 빈 글자로 걸러서 여덟 장이 그대로예요. 그다음 모를 지우면 keyword는 빈 글자가 되는데, 이번에는 옛 값인 모로 걸러서 모카 한 장만 남아요. 검색칸은 비었는데 모카만 보이는 이상한 화면이에요. 오른쪽 두 화면은 실제로 모를 치고 지운 뒤 찍은 캡처예요." + SHOT + PRET)
+o.append(p(f"position:absolute;left:96px;top:{el.top + el.h + 92}px;width:1000px;font-size:25px;line-height:1.5;color:{SUB}", "자판으로 치면 \"ㅁ\"과 \"모\"가 차례로 들어가서 장수가 표와 달라요.<br>표대로 보려면 \"모\"를 복사해 붙여 넣어요.", fade(4)))
+W("lag", o, "shown을 state로 두면 화면이 한 번씩 늦게 따라와요. 처음에는 keyword도 shown도 전체라서 여덟 장이에요. 모를 치면 keyword는 모가 되지만, 같은 함수 안의 다음 줄은 아직 옛 값인 빈 글자로 걸러서 여덟 장이 그대로예요. 그다음 모를 지우면 keyword는 빈 글자가 되는데, 이번에는 옛 값인 모로 걸러서 모카 한 장만 남아요. 검색칸은 비었는데 모카만 보이는 이상한 화면이에요. 오른쪽 두 화면은 모를 한 번에 넣고 지운 뒤 찍은 캡처예요. 한글 자판으로 치면 ㅁ과 모가 차례로 들어가서 장수가 달라져요. 그래도 늘 한 번 전의 값으로 걸러지는 것은 같아요." + SHOT + PRET)
 
 o = [sec("derived")] + head(P4, "바뀌는 값만 state에 두고, 나머지는 그릴 때 계산해요")
 SX = 96
@@ -493,9 +494,9 @@ CMP = [("조건 두 개", 'menus.filter((m) => m.price <= 5000 && !m.soldOut)', 
        ("이름에 글자", 'menus.filter((m) => m.name.includes("라"))', 'df[df["name"].str.contains("라")]', "SELECT * FROM menus\nWHERE name LIKE '%라%';")]
 cx0 = [96, 700, 1250]
 CW = [580, 520, 574]
-heads = [("JavaScript", FN, "70·75·90"), ("pandas", DATA, "45"), ("SQL", SHOWN, "36")]
+heads = [("JavaScript", FN, "자바스크립트 5·6강, React 11강"), ("pandas", DATA, "데이터 분석 1강"), ("SQL", SHOWN, "SQL 1강")]
 for k, (nm, col, ch) in enumerate(heads):
-    o.append(p(f"position:absolute;left:{cx0[k]}px;top:190px;white-space:nowrap;font-size:32px;font-weight:900;color:{col}", f"{nm}  <span style='font-size:22px;font-weight:700;color:{GRAY}'>{ch}챕터</span>", fade(1)))
+    o.append(p(f"position:absolute;left:{cx0[k]}px;top:190px;white-space:nowrap;font-size:32px;font-weight:900;color:{col}", f"{nm}  <span style='font-size:22px;font-weight:700;color:{GRAY}'>{ch}</span>", fade(1)))
 for r, row in enumerate(CMP):
     yy = 310 + r * 290
     o.append(p(f"position:absolute;left:96px;top:{yy - 24}px;font-size:26px;font-weight:700;color:{GRAY}", row[0], fade(r + 1)))
@@ -504,7 +505,7 @@ for r, row in enumerate(CMP):
         o.append(f'<div{fade(r + 1)} style="position:absolute;left:{cx0[k]}px;top:{yy + 30}px;width:{w_}px;height:200px;box-sizing:border-box;border-radius:14px;background:#FFFFFF;border:3px solid {heads[k][1]};padding:22px 24px;overflow:hidden">'
                  + p(f"font-family:{MONO};font-size:{[24, 24, 24][k]}px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;color:{INK}", e(row[k + 1])) + '</div>')
 o.append(tag(96, 900, "도구는 달라도 조건에 true인 줄만 남긴다는 생각은 같아요", INK, 3, 30, lead=False))
-W("compare", o, "도구는 달라도 하는 일이 같아요. 자바스크립트의 filter는 칸마다 조건을 물어서 true인 칸만 남겨요. pandas에서 df에 조건을 넣어 고르는 것도 같고, SQL의 WHERE도 같아요. 조건 두 개를 이을 때 자바스크립트는 &&, pandas는 괄호를 씌운 &, SQL은 AND를 써요. 이름에 글자가 들어 있는지 볼 때는 includes, str.contains, LIKE를 써요. 코드는 각 챕터에서 배운 모양을 나란히 적은 것이고, 이 장에서는 실행하지 않았어요.")
+W("compare", o, "도구는 달라도 하는 일이 같아요. 자바스크립트의 filter는 칸마다 조건을 물어서 true인 칸만 남겨요. pandas에서 df에 조건을 넣어 고르는 것도 같고, SQL의 WHERE도 같아요. 조건 두 개를 이을 때 자바스크립트는 &&, pandas는 괄호를 씌운 &, SQL은 AND를 써요. 이름에 글자가 들어 있는지 볼 때는 includes, str.contains, LIKE를 써요. 코드는 각 강의에서 배운 모양을 나란히 적은 것이고, 이 장에서는 실행하지 않았어요.")
 
 # =====================================================================================================================
 # Part 5
@@ -545,7 +546,7 @@ be = Browser(BX, 196, BW, "e_mapmenus", h_css=700)
 o.append(be.html())
 o.append(box(3, *be.rect(txt_in("e_mapmenus", "p", "1개"), 8), SHOWN, 4, 12))
 o.append(tag(BX, 196 + be.h + 30, "1개라는데 카드는 8장이에요", ERRC, 3, 28, lead=False))
-W("emap", o, "shown을 만들어 놓고 menus를 그리면 걸러도 화면이 안 바뀌어요. 개수는 shown.length를 쓰니까 라를 치면 1개라고 나와요. 그런데 카드는 menus.map으로 그려서 여덟 장이 그대로예요. 숫자와 카드가 맞지 않으면 어디서 menus를 쓰고 있는지 찾아봐요. 걸러서 쓰는 곳은 모두 shown이어야 해요. 이름이 비슷한 변수를 만들었다면 쓸 일 없는 변수는 지워요." + SHOT + PRET + CLIP)
+W("emap", o, "shown을 만들어 놓고 menus를 그리면 걸러도 화면이 안 바뀌어요. 개수는 shown.length를 쓰니까 라를 치면 1개라고 나와요. 그런데 카드는 menus.map으로 그려서 여덟 장이 그대로예요. 숫자와 카드가 맞지 않으면 어디서 menus를 쓰고 있는지 찾아봐요. 걸러서 쓰는 곳은 모두 shown이어야 해요. menus.map을 shown.map으로 바꿀 때 카드에 넘기는 id와 onAdd는 10강 그대로 둬요. 이름이 비슷한 변수를 만들었다면 쓸 일 없는 변수는 지워요." + SHOT + PRET + CLIP)
 
 o = [sec("eover")] + head(P5, "원본을 걸러서 덮어쓰면 지워도 메뉴가 안 돌아와요", ERRC)
 e6 = ed("e_overwrite", "components/MenuList.tsx", a=4, b=8, top=196, w=1000, fs=24)
@@ -673,8 +674,8 @@ for k, (a_, b_, c_) in enumerate(RC_):
     yy = 200 + k * 118
     o.append(f'<div{rise(1)}{DELAY(k * 60)} style="position:absolute;left:96px;top:{yy}px;width:1728px;height:100px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
              + p(f"width:240px;font-size:28px;font-weight:700;color:{SUB}", a_) + p(f"flex:1;font-family:{MONO};font-size:25px;white-space:pre;color:{INK}", light(b_)) + p(f"width:460px;font-size:26px;color:{SHOWN};font-weight:700", c_) + '</div>')
-o.append(p(f"position:absolute;left:96px;top:930px;font-size:28px;color:{SUB}", "서버에서 메뉴를 받아 오는 일은 수업에서 배운 뒤 이 메뉴판에 이어서 붙여요.", fade(2)))
-W("recap", o, "오늘 쓴 줄을 한 장에 모았어요. 원본 menus는 하나만 두고 고치지 않아요. 바뀌는 값인 검색어, 분류, 품절 빼기는 state로 둬요. 그 값으로 filter를 돌려 shown을 그릴 때마다 만들어요. 조건이 여럿이면 true를 담는 변수를 만들어 &&로 이어요. 그리기와 개수, 없을 때 안내도 모두 shown을 써요. 서버에서 메뉴를 받는 일은 아직 배우지 않았어요.")
+o.append(p(f"position:absolute;left:96px;top:930px;font-size:28px;color:{SUB}", "메뉴를 menu.ts가 아니라 서버에서 받아 오는 일은 13강에서 해요.", fade(2)))
+W("recap", o, "오늘 쓴 줄을 한 장에 모았어요. 원본 menus는 하나만 두고 고치지 않아요. 바뀌는 값인 검색어, 분류, 품절 빼기는 state로 둬요. 그 값으로 filter를 돌려 shown을 그릴 때마다 만들어요. 조건이 여럿이면 true를 담는 변수를 만들어 &&로 이어요. 그리기와 개수, 없을 때 안내도 모두 shown을 써요. 메뉴를 서버에서 받아 오는 일은 13강에서 해요.")
 
 # ---------- order and toc ----------
 PARTS = [("Lightbulb", FN, "왜 필요한가", "why", "rerender"), ("Search", DATA, "filter 하나씩", "table", "search"),

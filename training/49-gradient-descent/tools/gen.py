@@ -769,16 +769,18 @@ for i, (wv, sv, d) in enumerate(TG):
     lx = U.X({8: 7.25, 10: 9.2, 12: 11.0}[wv])
     ly_ = U.Y({8: 135, 10: 62, 12: 135}[wv])
     o.append(p(f"position:absolute;left:{lx:.0f}px;top:{ly_:.0f}px;font-size:30px;font-weight:900;line-height:1.3;color:{GC};white-space:nowrap", f"경사 {sv}<br><span style='font-size:22px;font-weight:700;color:{SUB}'>{e(d)}</span>", fade(1 + i) + DELAY(150)))
-CFS[0] = 22
 CFS[0] = 19
-o += cell({"id": "c-slope", "lines": SLOPEC, "n": 10, "out": SLOPEO}, 1010, 250, 814, sel="c-slope", attrs=fade(4))
-o.append(tag(1010 + 105, cbot(250, 3) + 180, "0.001만 움직여 보고 MSE 차이를 0.001로 나눴어요", GC, 4, 22, lead=False, w=640))
+o += cell({"id": "c-lossf", "lines": LOSSC, "n": 9, "out": ["47.2 3.2 47.2"]}, 1010, 210, 814, attrs=fade(4))
+o.append(tag(tx(1010, LOSSC[0:1]) - 10, ly(210, 0), "w를 넣으면 MSE를 돌려줘요", GRAY, 4, 20))
+SLT = cbot(210, 5) + (LH() + 10) + 30
+o += cell({"id": "c-slope", "lines": SLOPEC, "n": 10, "out": SLOPEO}, 1010, SLT, 814, sel="c-slope", attrs=fade(4))
+o.append(tag(1010 + 105, cbot(SLT, 3) + 180, "0.001만 움직여 보고 MSE 차이를 0.001로 나눴어요", GC, 4, 22, lead=False, w=640))
 o.append(caption("경사가 마이너스면 오른쪽이 내리막, 플러스면 왼쪽이 내리막이에요.", 950, 5))
-W("tangent", o, "미분이라는 말도 식 없이 그림으로 봐요. U자 그래프의 한 점에 자를 대면, 그 자가 얼마나 기울었는지가 그 자리의 경사예요. 이 경사를 구하는 일을 미분이라고 불러요. w 8에서는 자가 오른쪽 아래로 기울어서 마이너스 44예요. 오른쪽으로 가면 내려간다는 뜻이라 w를 늘려야 해요. w 10은 바닥이라 자가 평평하고 경사가 0이에요. w 12에서는 플러스 44라 왼쪽이 내리막이고 w를 줄여야 해요. 오른쪽 셀은 컴퓨터가 경사를 어떻게 알 수 있는지 보여 줘요. w를 0.001만 움직여 보고 MSE가 얼마나 바뀌었는지를 0.001로 나누면 그 자리의 경사가 나와요. 앞 장에서 만든 loss 함수를 썼고, 다음 장에서 그 함수를 봐요." + REAL + REAL_D)
+W("tangent", o, "미분이라는 말도 식 없이 그림으로 봐요. U자 그래프의 한 점에 자를 대면, 그 자가 얼마나 기울었는지가 그 자리의 경사예요. 이 경사를 구하는 일을 미분이라고 불러요. w 8에서는 자가 오른쪽 아래로 기울어서 마이너스 44예요. 오른쪽으로 가면 내려간다는 뜻이라 w를 늘려야 해요. w 10은 바닥이라 자가 평평하고 경사가 0이에요. w 12에서는 플러스 44라 왼쪽이 내리막이고 w를 줄여야 해요. 오른쪽 위 셀은 파이썬 프로그래밍 8강에서 배운 함수로 loss를 만들어요. w를 넣으면 b를 35로 두고 MSE를 돌려줘요. 아래 셀은 컴퓨터가 경사를 어떻게 알 수 있는지 보여 줘요. w를 0.001만 움직여 보고 MSE가 얼마나 바뀌었는지를 0.001로 나누면 그 자리의 경사가 나와요. 두 장 뒤의 다섯 걸음에서도 이 loss를 그대로 써요." + REAL + REAL_D)
 
 o = [sec("step")] + head(EB2, "경사의 반대쪽으로 한 걸음: 새 w = w - 학습률 × 경사", GC)
-o.append(strip_code(96, 220, 1728, 150, [("새 w", WC, None), (" = ", W_, None), ("w", WC, None), (" - ", W_, None), ("학습률", "#C9B6F2", None), (" × ", W_, None), ("경사", "#F2C46D", None)], 64))
-o.append(strip_code(96, 400, 1728, 150, [("8.44", WC, "st-new"), (" = ", W_, None), ("8", WC, None), (" - ", W_, None), ("0.01", "#C9B6F2", None), (" × ", W_, None), ("(-44)", "#F2C46D", None)], 64, rise(1)))
+o.append(strip_code(96, 220, 1728, 150, [("새 w", "#9CC2F5", None), (" = ", W_, None), ("w", "#9CC2F5", None), (" - ", W_, None), ("학습률", "#C9B6F2", None), (" × ", W_, None), ("경사", "#F2C46D", None)], 64))
+o.append(strip_code(96, 400, 1728, 150, [("8.44", "#9CC2F5", "st-new"), (" = ", W_, None), ("8", "#9CC2F5", None), (" - ", W_, None), ("0.01", "#C9B6F2", None), (" × ", W_, None), ("(-44)", "#F2C46D", None)], 64, rise(1)))
 o.append(label(1300, 448, "= 8 + 0.44", "#BFC6D4", 40, fade(2), mono=True))
 U = Plot(220, 640, 640, 260, (7, 11), (0, 80))
 o.append(U.svg(U.curve(mse, 7.4, 10.6, LC, 5), fade(3)))
@@ -792,9 +794,8 @@ W("step", o, "경사를 알았으니 한 걸음 옮겨 봐요. 규칙은 한 줄
 
 o = [sec("walk")] + head(EB2, "손으로 다섯 걸음: w가 8에서 9.42로, MSE가 47.2에서 6.87로", GC)
 CFS[0] = 22
-o += cell({"id": "c-lossf", "lines": LOSSC, "n": 9, "out": ["47.2 3.2 47.2"]}, 96, 196, 860)
+o.append(p(f"position:absolute;left:96px;top:230px;width:900px;font-size:30px;line-height:1.6;color:{INK}", "loss(w)는 12쪽에서 만든 함수예요.<br>걸음마다 그 자리의 경사를 새로 구하고,<br>앞 장의 규칙으로 w를 옮겨요."))
 o += cell({"id": "c-step", "lines": STEPC, "n": 11, "out": STEPO}, 96, 480, 1728, sel="c-step")
-o.append(tag(tx(96, LOSSC[0:1]) - 10, ly(200, 0), "파이썬 프로그래밍 8강의 함수: w를 넣으면 MSE를 돌려줘요", GRAY, 1, 20))
 o.append(lspot(2, 96 + 87, 480, 1728 - 89, 20 + 5 * LH(), ly(480, 3) - LH() / 2, LH()))
 o.append(lspot_off(3))
 U = Plot(1160, 200, 640, 200, (7.6, 10.4), (0, 68))
@@ -807,7 +808,7 @@ o.append(ball(U.X(WK[-1]), U.Y(mse(WK[-1])), GC, 14, PATH(3, "walk-path", 2200))
 o.append(label(U.X(8) + 24, U.Y(mse(8)) - 20, "출발 8", GRAY, 22, fade(3)))
 o.append(label(U.X(WK[-1]) + 16, U.Y(mse(WK[-1])) - 46, "9.42", GC, 24, fade(3)))
 o.append(caption("바닥에 가까워질수록 경사가 작아져서 걸음도 짧아져요.", 960, 4))
-W("walk", o, "경사 하강법을 직접 다섯 걸음 걸어 봐요. 먼저 파이썬 프로그래밍 8강에서 배운 함수로 loss를 만들어요. w를 넣으면 b를 35로 두고 MSE를 돌려줘요. 아래 셀은 w 8에서 출발해서 반복할 때마다 앞 장의 방법으로 경사를 구하고, 새 w는 w 빼기 0.01 곱하기 경사로 바꿔요. 첫 걸음에 경사 마이너스 44로 8.44가 되고, 다섯 걸음 뒤에는 9.42, MSE는 6.87까지 줄었어요. 바닥에 가까워질수록 경사가 작아져서 걸음도 저절로 짧아져요. 계속 걸으면 10에 거의 닿아요. 실제 모델은 b도 같은 방법으로 함께 고쳐요. 손으로 쓴 이 셀은 이해를 돕는 연습이고 수업 노트북에는 없어요." + REAL + REAL_D)
+W("walk", o, "경사 하강법을 직접 다섯 걸음 걸어 봐요. 12쪽에서 만든 loss를 그대로 써요. 셀은 w 8에서 출발해서 반복할 때마다 앞 장의 방법으로 경사를 구하고, 새 w는 w 빼기 0.01 곱하기 경사로 바꿔요. 첫 걸음에 경사 마이너스 44로 8.44가 되고, 다섯 걸음 뒤에는 9.42, MSE는 6.87까지 줄었어요. 바닥에 가까워질수록 경사가 작아져서 걸음도 저절로 짧아져요. 계속 걸으면 10에 거의 닿아요. 실제 모델은 b도 같은 방법으로 함께 고쳐요. 손으로 쓴 이 셀은 이해를 돕는 연습이고 수업 노트북에는 없어요." + REAL + REAL_D)
 
 
 # ---------- part 3: learning rate ----------
@@ -861,8 +862,8 @@ CFS[0] = 22
 o += cell({"id": "c-big", "lines": ["m, losses = train(0.5)", "print(losses[:5])"], "n": 7,
            "out": ["[172149912.2151003, 879515344619.9103, 4486687432513745.0, 2.288753442431855e+19, 1.1675408295109558e+23]"], "red": (0,)}, 96, BT, 1728, attrs=rise(3))
 o.append(underline(4, cx(96, "[172149912.2151003, 879515344619.9103, 4486687432513745.0, 2.288753442431855e+19, ", True), cx(96, "[172149912.2151003, 879515344619.9103, 4486687432513745.0, 2.288753442431855e+19, 1.1675408295109558e+23", True), oy(BT, 2, 0) + 18, RED, 5))
-o.append(tag(96 + 105, oy(BT, 2, 0) + 58, "0.5는 epoch마다 MSE가 수백 배씩 커져요. 다섯 번째에 e+23이에요.", RED, 4, 24, lead=False))
-W("lr-chart", o, "세 학습률의 MSE를 epoch마다 그래프로 그렸어요. 반복문으로 train을 세 번 부르고, 같은 그래프 칸에 선 세 개를 그려요. label을 적고 legend를 부르면 데이터 분석 3강처럼 범례가 나와요. 처음 MSE가 아주 커서 세로축을 set_ylim으로 0부터 200까지만 보이게 했어요. 주황 0.01은 바닥까지 내려가요. 초록 0.1은 금방 내려오다가 54에서 평평해져요. 파랑 0.001은 1000번 끝까지 천천히 내려가는 중이에요. 0.5는 그래프에 넣지 않고 처음 다섯 epoch의 MSE만 찍었어요. 1억 7천만에서 시작해서 매번 수백 배씩 커져요. 학습률은 10배씩 바꿔 보는 게 보통이에요. 터지면 10배 작게, 너무 느리면 10배 크게 해 봐요." + REAL + IMGN)
+o.append(tag(96 + 105, oy(BT, 2, 0) + 58, "0.5는 epoch마다 MSE가 5천 배씩 커져요. 다섯 번째에 e+23이에요.", RED, 4, 24, lead=False))
+W("lr-chart", o, "세 학습률의 MSE를 epoch마다 그래프로 그렸어요. 반복문으로 train을 세 번 부르고, 같은 그래프 칸에 선 세 개를 그려요. label을 적고 legend를 부르면 데이터 분석 3강처럼 범례가 나와요. 처음 MSE가 아주 커서 세로축을 set_ylim으로 0부터 200까지만 보이게 했어요. 주황 0.01은 바닥까지 내려가요. 초록 0.1은 금방 내려오다가 54에서 평평해져요. 파랑 0.001은 1000번 끝까지 천천히 내려가는 중이에요. 0.5는 그래프에 넣지 않고 처음 다섯 epoch의 MSE만 찍었어요. 1억 7천만에서 시작해서 매번 5천 배쯤 커져요. 학습률은 10배씩 바꿔 보는 게 보통이에요. 터지면 10배 작게, 너무 느리면 10배 크게 해 봐요." + REAL + IMGN)
 
 # ---------- part 4: SGDRegressor ----------
 o = [sec("sgd")] + head(EB4, "SGDRegressor: 경사 하강법으로 직선을 찾는 scikit-learn 모델", GR)
@@ -1016,9 +1017,10 @@ o.append(label(1226, 420, "SGDRegressor, 6시간", GR, 30, fade(2)))
 o.append(p(f"position:absolute;left:1226px;top:500px;font-family:{MONO};font-size:72px;font-weight:900;line-height:1;color:{GRAY}", "95.00", rise(3)))
 o.append(label(1226, 590, "LinearRegression, 6시간 (1파트)", GRAY, 26, fade(3)))
 o.append(note(1226, 660, 600, "차이는 0.52점이에요. w와 b가 공식의 답에 거의 닿았어요.", INK, 28, fade(3)))
+o.append(note(96 + 105, 660, 940, "보폭(eta0)이 고정이라 바닥 바로 옆에서 멈춰요. 더 돌려도 w가 10이 되지는 않아요.", GC, 28, fade(3)))
 o.append(fix(96, 790, "### 최종 모델로 시험 적적 예측하기", "### 최종 모델로 시험 성적 예측하기", 4, 28))
 o.append(note(156, 870, 1600, "수업 노트북의 마크다운 제목에 있던 오타 '적적'을 '성적'으로 고쳤어요.", SUB, 24, fade(4)))
-W("pred", o, "1000 epoch를 배운 sgd로 예측해요. coef_와 intercept_는 배열이라 [0]으로 꺼내요. 기울기는 10.13, 절편은 34.74예요. predict에는 1강처럼 학습 때와 같은 열 이름 hours를 가진 표를 넣어요. 6시간 공부하면 95.52점으로 예측해요. 1파트의 LinearRegression은 95.00점이었으니 차이는 0.52점이에요. 1000 epoch를 배워도 공식의 답과 똑같지는 않지만 거의 닿았어요. 수업 노트북에서 이 셀 위의 마크다운 제목에 '시험 적적 예측하기'라는 오타가 있어서 '성적'으로 고쳤어요." + REAL)
+W("pred", o, "1000 epoch를 배운 sgd로 예측해요. coef_와 intercept_는 배열이라 [0]으로 꺼내요. 기울기는 10.13, 절편은 34.74예요. predict에는 1강처럼 학습 때와 같은 열 이름 hours를 가진 표를 넣어요. 6시간 공부하면 95.52점으로 예측해요. 1파트의 LinearRegression은 95.00점이었으니 차이는 0.52점이에요. 1000 epoch를 배워도 공식의 답과 똑같지는 않지만 거의 닿았어요. 더 오래 돌려도 w는 10.13에서 멈춰요. 학습률이 고정이라 학생 다섯 명이 한 번씩 고친 양이 한 바퀴를 돌면 서로 맞물려서 제자리로 돌아와요. 2,000번과 20,000번을 돌려도 w는 10.13이었어요. 수업 노트북에서 이 셀 위의 마크다운 제목에 '시험 적적 예측하기'라는 오타가 있어서 '성적'으로 고쳤어요." + REAL)
 
 o = [sec("compare")] + head(EB4, "LinearRegression과 SGDRegressor 비교", GR)
 CMP = [("찾는 방법", "공식으로 한 번에 계산", "경사를 보고 조금씩 고치기"), ("학습 코드", "model.fit(X, y) 한 번", "partial_fit을 반복문에서"),
@@ -1039,22 +1041,22 @@ o = [sec("e-loss")] + head(EB5, 'loss="mse"라고 쓰면 InvalidParameterError�
 CFS[0] = 28
 ELO = ["InvalidParameterError: The 'loss' parameter of SGDRegressor must be a str among",
        "{'squared_epsilon_insensitive', 'huber', 'epsilon_insensitive', 'squared_error'}.", "Got 'mse' instead."]
-o += cell({"id": "c-eloss", "lines": ['sgd = SGDRegressor(loss="mse")', "sgd.partial_fit(X, y)"], "n": 3, "out": ELO, "err": True, "red": (1, 2)}, 96, 210, 1728, sel="c-eloss")
-o.append(underline(1, cx(96, 'sgd = SGDRegressor(loss='), cx(96, 'sgd = SGDRegressor(loss="mse"'), ly(210, 0) + 20, RED, 5))
+o += cell({"id": "c-eloss", "lines": ['bad = SGDRegressor(loss="mse")', "bad.partial_fit(X, y)"], "n": 3, "out": ELO, "err": True, "red": (1, 2)}, 96, 210, 1728, sel="c-eloss")
+o.append(underline(1, cx(96, 'bad = SGDRegressor(loss='), cx(96, 'bad = SGDRegressor(loss="mse"'), ly(210, 0) + 20, RED, 5))
 o.append(box(2, cx(96, "", True) - 8, oy(210, 2, 2) - LH() / 2 - 4, tw("Got 'mse' instead.") + 16, LH() + 8, RED, 4))
 o.append(tag(cx(96, "Got 'mse' instead.", True) + 30, oy(210, 2, 2), "mse를 받았다", RED, 2, 26))
 o.append(box(3, cx(96, "{'squared_epsilon_insensitive', 'huber', 'epsilon_insensitive', ", True) - 6, oy(210, 2, 1) - LH() / 2 - 4, tw("'squared_error'") + 12, LH() + 8, GR, 4))
 o.append(fix(96, 640, 'loss="mse"', 'loss="squared_error"', 4))
 o.append(reading(96, 760, "MSE는 채점 함수 이름(mean_squared_error)이고, loss에는 손실 이름 squared_error를 적어요.", INK, 4, 30))
 o.append(note(96, 840, 1728, "중괄호 안 네 이름은 집합이라 실행할 때마다 순서가 달라질 수 있어요. 파이썬 프로그래밍 5강에서 본 집합 순서와 같아요.", GRAY, 24, fade(4)))
-W("e-loss", o, "loss에 mse라고 적으면 InvalidParameterError가 나요. 메시지는 loss 값이 중괄호 안 네 개 중 하나여야 하는데 mse를 받았다는 뜻이에요. 목록에 squared_error가 있어요. MSE는 채점 함수 mean_squared_error의 줄임말이라 헷갈리기 쉬워요. loss에는 손실의 이름인 squared_error를 적어요. 오류는 SGDRegressor를 만들 때가 아니라 partial_fit을 부를 때 나요. 중괄호 목록은 파이썬 프로그래밍 5강의 집합이라 수강생 화면에서는 순서가 다를 수 있어요." + REAL, ("p5", "오류와 함정"))
+W("e-loss", o, "loss에 mse라고 적으면 InvalidParameterError가 나요. 4파트에서 배운 sgd를 덮어쓰지 않게 이름을 bad로 지었어요. 메시지는 loss 값이 중괄호 안 네 개 중 하나여야 하는데 mse를 받았다는 뜻이에요. 목록에 squared_error가 있어요. MSE는 채점 함수 mean_squared_error의 줄임말이라 헷갈리기 쉬워요. loss에는 손실의 이름인 squared_error를 적어요. 오류는 SGDRegressor를 만들 때가 아니라 partial_fit을 부를 때 나요. 중괄호 목록은 파이썬 프로그래밍 5강의 집합이라 수강생 화면에서는 순서가 다를 수 있어요." + REAL, ("p5", "오류와 함정"))
 
 o = [sec("e-default")] + head(EB5, "learning_rate를 빼면 보폭이 점점 줄어서 1000번에도 MSE 14", RED)
 CFS[0] = 24
-EDC = ['sgd = SGDRegressor(loss="squared_error", eta0=0.01, shuffle=False, random_state=42)', "for epoch in range(1000):", "    sgd.partial_fit(X, y)", "print(sgd.learning_rate)",
-       'print("w =", round(sgd.coef_[0], 2), "| b =", round(sgd.intercept_[0], 2))', 'print("MSE =", round(mean_squared_error(y, sgd.predict(X)), 2))']
+EDC = ['slow = SGDRegressor(loss="squared_error", eta0=0.01, shuffle=False, random_state=42)', "for epoch in range(1000):", "    slow.partial_fit(X, y)", "print(slow.learning_rate)",
+       'print("w =", round(slow.coef_[0], 2), "| b =", round(slow.intercept_[0], 2))', 'print("MSE =", round(mean_squared_error(y, slow.predict(X)), 2))']
 o += cell({"id": "c-edef", "lines": EDC, "n": 3, "out": ["invscaling", "w = 12.13 | b = 27.26", "MSE = 14.09"], "red": (0, 2)}, 96, 196, 1600, sel="c-edef")
-o.append(f'<div{fade(1)} style="position:absolute;left:{cx(96, "sgd = SGDRegressor(loss=" + chr(34) + "squared_error" + chr(34) + ",") + 2:.0f}px;top:{ly(196, 0) - LH() / 2 - 2:.0f}px;width:10px;height:{LH() + 4:.0f}px;border-radius:4px;background:{RED}"></div>')
+o.append(f'<div{fade(1)} style="position:absolute;left:{cx(96, "slow = SGDRegressor(loss=" + chr(34) + "squared_error" + chr(34) + ",") + 2:.0f}px;top:{ly(196, 0) - LH() / 2 - 2:.0f}px;width:10px;height:{LH() + 4:.0f}px;border-radius:4px;background:{RED}"></div>')
 o.append(tag(tx(96, EDC[0:1]) - 20, ly(196, 0) + 40, "learning_rate가 없어요", RED, 1, 24, lead=False))
 EDT = cbot(196, 6) + 3 * (LH() + 10) + 50
 DFT = [("learning_rate", "보폭", "w", "b", "MSE"), ('"constant"', "그대로", "10.13", "34.74", "3.25"), ("빼면 invscaling", "점점 줄어요", "12.13", "27.26", "14.09")]
@@ -1072,11 +1074,11 @@ W("e-default", o, "수업 코드에서 learning_rate를 빼면 어떻게 될까�
 
 o = [sec("e-fit")] + head(EB5, "반복문 안에서 fit을 부르면 매번 처음부터 다시 배워요", RED)
 CFS[0] = 20
-EFC1 = ['sgd = SGDRegressor(loss="squared_error", learning_rate="constant", eta0=0.01,', "                   max_iter=1000, shuffle=False, random_state=42)", "for epoch in range(3):", "    sgd.fit(X, y)",
-        '    print(epoch + 1, "| w =", round(sgd.coef_[0], 2), "| b =", round(sgd.intercept_[0], 2), "| n_iter_ =", sgd.n_iter_)']
+EFC1 = ['again = SGDRegressor(loss="squared_error", learning_rate="constant", eta0=0.01,', "                     max_iter=1000, shuffle=False, random_state=42)", "for epoch in range(3):", "    again.fit(X, y)",
+        '    print(epoch + 1, "| w =", round(again.coef_[0], 2), "| b =", round(again.intercept_[0], 2), "| n_iter_ =", again.n_iter_)']
 EFO1 = ["1 | w = 10.31 | b = 34.04 | n_iter_ = 427", "2 | w = 10.31 | b = 34.04 | n_iter_ = 427", "3 | w = 10.31 | b = 34.04 | n_iter_ = 427"]
-EFC2 = ['sgd = SGDRegressor(loss="squared_error", learning_rate="constant", eta0=0.01,', "                   max_iter=1, shuffle=False, random_state=42)", "for epoch in range(3):", "    sgd.fit(X, y)",
-        '    print(epoch + 1, "| w =", round(sgd.coef_[0], 2), "| b =", round(sgd.intercept_[0], 2))']
+EFC2 = ['again = SGDRegressor(loss="squared_error", learning_rate="constant", eta0=0.01,', "                     max_iter=1, shuffle=False, random_state=42)", "for epoch in range(3):", "    again.fit(X, y)",
+        '    print(epoch + 1, "| w =", round(again.coef_[0], 2), "| b =", round(again.intercept_[0], 2))']
 EFO2 = ["1 | w = 8.46 | b = 2.73", "2 | w = 8.46 | b = 2.73", "3 | w = 8.46 | b = 2.73",
         "ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit."]
 o += cell({"id": "c-ef1", "lines": EFC1, "n": 3, "out": EFO1}, 96, 190, 1728)
@@ -1117,7 +1119,7 @@ S2T = S1T + 46 * 2 + 40
 o += cell({"id": "c-st2", "lines": ['history_df[history_df["mse"] < 3.5].head(1)'], "n": 23}, 96, S2T, 900, attrs=rise(2))
 S2D = cbot(S2T, 1) + 24
 o.append(df("st2", 96 + 105, S2D, ["epoch", "weight", "bias", "mse"], [("389", "10.380967", "33.760294", "3.499643")], STW, fs=24, rh=46, iw=60, idx=[388], attrs=rise(2)))
-o.append(note(96, S2D + 46 * 2 + 30, 900, "head(1)은 조건에 맞는 첫 줄, 곧 처음 내려간 epoch예요.", SUB, 24, fade(2)))
+o.append(note(96, S2D + 46 * 2 + 30, 900, "head(1)은 조건에 맞는 첫 줄, 곧 처음 내려간 epoch예요.<br>30쪽처럼 반복 셀을 두 번 실행했다면 sgd를 만드는 셀과 반복 셀을 다시 실행한 다음 봐요.", SUB, 24, fade(2)))
 IW7 = 780
 o.append(img(1044, 196, IW7, "main-2.png", fade(1), "st-img"))
 S7 = IW7 / 1716
@@ -1126,7 +1128,7 @@ o.append(f'<div{fade(3)} style="position:absolute;left:{EX504 - 2:.0f}px;top:{19
 o.append(label(EX504 + 12, 196 + 300 * S7, "504", K6, 40, fade(3)))
 o.append(p(f"position:absolute;left:1044px;top:{196 + IW7 * 939 / 1716 + 30:.0f}px;width:780px;font-size:30px;line-height:1.5;color:{INK}", "504 epoch 뒤 496번은 MSE를 <b>0.05</b>만 줄였어요.<br>epochs를 600쯤으로 줄여도 결과가 거의 같아요.", fade(4)))
 o.append(caption("학습 곡선이 평평해지면 그만 돌려도 돼요. 시간이 절약돼요.", 950, 5))
-W("x-stop", o, "1000번을 다 돌아야 할까요. 데이터 분석 1강의 조건으로 MSE가 3.3보다 작은 줄을 고르고 head(1)로 첫 줄만 보면, 처음 3.3 밑으로 내려간 epoch가 나와요. 504예요. 3.5 밑은 389 epoch예요. 마지막 MSE가 3.25이니 504 epoch 뒤 496번은 0.05만 줄인 거예요. 학습 곡선에 504를 표시하면 이미 거의 평평한 곳이에요. 데이터가 많으면 1 epoch에도 시간이 오래 걸려서, 곡선이 평평해지면 멈추는 게 시간을 아껴요. 언제 멈출지 자동으로 정하는 기능도 있지만 이 수업에서는 다루지 않아요." + REAL + IMGN, ("p6", "실제 상황"))
+W("x-stop", o, "1000번을 다 돌아야 할까요. 데이터 분석 1강의 조건으로 MSE가 3.3보다 작은 줄을 고르고 head(1)로 첫 줄만 보면, 처음 3.3 밑으로 내려간 epoch가 나와요. 504예요. 앞 장에서 반복 셀을 두 번 실행했다면 history_df가 3.25부터 시작하는 표로 바뀌어서 1이 나와요. 그때는 sgd를 만드는 셀부터 다시 실행해요. 3.5 밑은 389 epoch예요. 마지막 MSE가 3.25이니 504 epoch 뒤 496번은 0.05만 줄인 거예요. 학습 곡선에 504를 표시하면 이미 거의 평평한 곳이에요. 데이터가 많으면 1 epoch에도 시간이 오래 걸려서, 곡선이 평평해지면 멈추는 게 시간을 아껴요. 언제 멈출지 자동으로 정하는 기능도 있지만 이 수업에서는 다루지 않아요." + REAL + IMGN, ("p6", "실제 상황"))
 
 o = [sec("x-new")] + head(EB6, "학생 두 명이 늘면 partial_fit으로 이어서 300번만 더 배워요", K6)
 CFS[0] = 19
@@ -1151,7 +1153,7 @@ o.append(label(P7.X(6) - 10, P7.Y(94) + 16, "새 학생 2명", K4, 22, fade(1)))
 o.append(label(P7.X(8.5) + 10, P7.Y(10.11 * 8.5 + 34.72) - 40, "SGD", RED, 22, fade(3)))
 o.append(label(P7.X(8.5) + 10, P7.Y(10.04 * 8.5 + 34.86) + 0, "정답", GRAY, 22, fade(3)))
 o.append(box(3, 96 + 85 + 8, oy(190, 13, 0) - LH() / 2 - 4, tw("SGD   w = 10.11 | b = 34.72") + 28, 2 * (LH() + 10) - 2, RED, 4))
-W("x-new", o, "수업이 끝난 뒤 학생 두 명의 점수가 더 들어왔다고 해 봐요. 6시간 94점, 7시간 106점이에요. 7명 표를 만들고, 이미 1000 epoch를 배운 sgd에 partial_fit을 300번만 더 불러요. partial_fit은 지금 w와 b에서 이어서 배우니까 처음부터 다시 1000번 돌 필요가 없어요. 결과는 w 10.11, b 34.72예요. 7명으로 LinearRegression을 새로 학습하면 w 10.04, b 34.86이라 거의 같아요. 8시간 예측도 115.6점과 115.1점이에요. 새 데이터가 계속 들어오는 서비스에서 이렇게 이어서 배우는 방식을 써요. 이 노트북은 4파트의 SGD 셀과 반복 셀을 먼저 실행했어요." + REAL + REAL_D)
+W("x-new", o, "수업이 끝난 뒤 학생 두 명의 점수가 더 들어왔다고 해 봐요. 6시간 94점, 7시간 106점이에요. 7명 표를 만들고, 이미 1000 epoch를 배운 sgd에 partial_fit을 300번만 더 불러요. partial_fit은 지금 w와 b에서 이어서 배우니까 처음부터 다시 1000번 돌 필요가 없어요. 결과는 w 10.11, b 34.72예요. 7명으로 LinearRegression을 새로 학습하면 w 10.04, b 34.86이라 거의 같아요. 8시간 예측도 115.6점과 115.1점이에요. 새 데이터가 계속 들어오는 서비스에서 이렇게 이어서 배우는 방식을 써요. 이 노트북은 4파트의 SGD 셀과 반복 셀을 먼저 실행했어요." + REAL + " 그림의 점과 선은 7명 데이터로 계산해서 그렸어요.")
 
 o = [sec("x-office")] + head(EB6, "오피스텔 200건은 eta0 0.01이면 터지고, 0.0001이면 R² 0.802", K6)
 CFS[0] = 18

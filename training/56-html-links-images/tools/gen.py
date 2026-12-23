@@ -319,7 +319,7 @@ for i, (k_, v_) in enumerate(steps):
              + p(f"width:170px;flex:none;font-size:32px;font-weight:700;color:{INK}", e(k_)) + p(f"font-family:{MONO};font-size:28px;color:{SUB}", e(v_)) + '</div>')
 o.append(note(RX, 690, 860, "그림은 예제 폴더의 me.png를 받아 써도 되고, 내 사진이나 그림을 이름만 me.png로 바꿔 넣어도 돼요.", SUB, 26, fade(5)))
 o.append(caption("Live Preview는 1강처럼 켜 두고, 주소는 127.0.0.1:3000/index.html이에요.", 956, 6))
-W("setup", o, "오늘은 1·2강에서 만든 profile 폴더에 이어서 만들어요. 소개 페이지 about.html, 그림을 담을 images 폴더와 그 안의 me.png, 그리고 ../를 연습할 blog 폴더와 first.html을 더해요. 모두 VS Code 왼쪽 탐색기의 새 파일, 새 폴더 버튼으로 만들어요. 그림 파일은 탐색기의 images 폴더 위로 끌어 놓으면 들어가요. 그림은 레포 56 폴더의 example/profile/images/me.png를 받아 써도 돼요. 이 그림은 실제 사람 사진이 아니라 덱을 위해 그린 얼굴이에요.")
+W("setup", o, "오늘은 1·2강에서 만든 profile 폴더에 이어서 만들어요. 소개 페이지 about.html, 그림을 담을 images 폴더와 그 안의 me.png, 그리고 ../를 연습할 blog 폴더와 first.html을 더해요. 모두 VS Code 왼쪽 탐색기의 새 파일, 새 폴더 버튼으로 만들어요. 그림 파일은 탐색기의 images 폴더 위로 끌어 놓으면 들어가요. 그림은 이 강의 README의 "시작하기 전에"에 있는 me.png를 받아 써도 돼요. 이 그림은 실제 사람 사진이 아니라 덱을 위해 그린 얼굴이에요.")
 
 # =====================================================================
 # Part 1: why
@@ -333,8 +333,8 @@ o.append(label(96, BY + bh(BW) + 22, "2강까지: 주소는 글자뿐, 소개로
 o.append(label(1920 - 96 - BW, BY + bh(BW) + 22, "오늘 끝: 메뉴, 사진, 누르면 가는 링크", HREF, 28, fade(3)))
 _gx, _gy = page_xy(96, BY, BW, 4, 214)
 o.append(ring(1, _gx, _gy, 190 * BW / 720, 26 * BW / 720, RED, 5))
-o.append(caption("오늘 배울 a와 img 두 태그가 이 셋을 풀어요.", 956, 4))
-W("why", o, "2강까지 만든 페이지는 글자만 있어요. 연락처에 GitHub 주소를 적어도 그냥 글자라서 눌러도 아무 데도 가지 않아요. 소개 페이지를 따로 만들어도 거기로 갈 방법이 없고, 사진을 넣을 방법도 없어요. 오늘은 a 태그로 링크를, img 태그로 사진을 넣어요. 왼쪽은 2강까지의 모습, 오른쪽은 오늘 끝 모습이에요." + REAL, ("p1", "왜 필요한가"))
+o.append(caption("오늘 배울 a와 img 두 태그가 이 셋을 풀어요. 2강에서 쓴 다른 글은 화면에서 뺐어요.", 956, 4))
+W("why", o, "2강까지 만든 페이지는 글자만 있어요. 연락처에 GitHub 주소를 적어도 그냥 글자라서 눌러도 아무 데도 가지 않아요. 소개 페이지를 따로 만들어도 거기로 갈 방법이 없고, 사진을 넣을 방법도 없어요. 오늘은 a 태그로 링크를, img 태그로 사진을 넣어요. 왼쪽은 2강까지의 모습, 오른쪽은 오늘 끝 모습이에요. 2강에서 쓴 배우고 있는 것, 좋아하는 말, 저작권 줄은 화면을 줄이려고 두 쪽 모두 뺐어요. 내 파일에서는 지우지 않아요." + REAL, ("p1", "왜 필요한가"))
 
 # ---------- big picture ----------
 o = [sec("big")] + head("1 · 왜 필요한가", "링크를 누르면 브라우저가 서버에 새 파일을 달라고 해요", K[0])
@@ -355,7 +355,7 @@ o.append(arrowline(SX + 384, 510, BX2 - 24, 520, GR, 5, fade(3)))
 o.append(label(SX + 392, 540, "about.html 내용", GR, 26, fade(3)))
 o.append(cursor(1, *page_xy(BX2, 250, BWW, 40, 108)))
 o.append(cursor_off(2))
-o.append(note(BX2, 250 + bh(BWW) + 24, BWW, "이름 표시줄의 주소가 바뀌는 것이 새 파일을 받았다는 표시예요.", SUB, 26, fade(4)))
+o.append(note(BX2, 250 + bh(BWW) + 24, BWW, "주소창의 주소가 바뀌는 것이 새 파일을 받았다는 표시예요.", SUB, 26, fade(4)))
 o.append(caption("Docker와 데이터베이스 3강의 nginx와 같은 일을 VS Code의 Live Preview가 해요.", 956, 4))
 W("big", o, "브라우저에서 링크를 누르면 브라우저가 서버에 그 파일을 달라고 해요. 서버는 내 컴퓨터의 profile 폴더에서 about.html을 찾아 내용을 돌려주고, 브라우저는 받은 내용으로 화면을 다시 그려요. 이때 주소창의 주소도 about.html로 바뀌어요. Docker와 데이터베이스 3강에서 nginx가 폴더 속 파일을 내준 것과 같은 일이에요. 오늘은 VS Code의 Live Preview가 127.0.0.1:3000에서 서버 노릇을 해요. 그래서 href에 적는 이름은 폴더 속 파일 이름과 맞아야 해요.")
 
@@ -735,15 +735,15 @@ o.append(label(96, 520, "<span>" + e("빨간 칸: 여기 있어야 할 </a>가 �
 o.append(browser(1040, 220, 784, "err-noclose", tid="b-nc", crop=(0, 270)))
 o.append(spot(2, 1040, 220 + 96 + 70, 784, 220, pad=6, dim=0.45))
 o.append(spot_off(3))
-o.append(note(96, 600, 900, "오류 메시지는 없어요. 브라우저가 닫히지 않은 a를 뒤까지 이어서 그려요.", INK, 28, fade(2)))
+o.append(note(96, 600, 900, "브라우저는 오류를 띄우지 않고 a를 뒤까지 이어서 그려요. 저장해도 줄이 정리되지 않으면 Prettier 메시지를 봐요(2강).", INK, 28, fade(2)))
 o.append(note(96, 710, 900, f'고치기: {code_inline("소개 보기</a></p>")}처럼 a를 먼저 닫고 p를 닫아요. 연 순서의 거꾸로 닫아요.', INK, 28, rise(3)))
 o.append(caption("파란 밑줄이 끝없이 이어지면 a를 닫았는지 봐요.", 956, 4))
-W("e-close", o, "a의 닫는 태그를 빼먹어도 오류 메시지는 나오지 않아요. 브라우저가 링크가 어디서 끝나는지 몰라서 아래 글과 제목까지 모두 링크로 그려요. 화면 전체가 파란 밑줄이 되면 a를 닫았는지 봐요. 태그는 연 순서의 거꾸로 닫아요. p 안에서 a를 열었으니 a를 먼저 닫고 p를 닫아요. 2강에서 본 것처럼 HTML은 틀려도 멈추지 않고 어떻게든 그려서, 화면을 보고 찾아야 해요." + REAL)
+W("e-close", o, "a의 닫는 태그를 빼먹어도 브라우저는 오류를 띄우지 않아요. 링크가 어디서 끝나는지 몰라서 아래 글과 제목까지 모두 링크로 그려요. 대신 저장할 때 Prettier가 Unexpected closing tag "p"를 내고 정리를 멈춰요. 화면 전체가 파란 밑줄이 되면 a를 닫았는지 봐요. 태그는 연 순서의 거꾸로 닫아요. p 안에서 a를 열었으니 a를 먼저 닫고 p를 닫아요. 2강에서 본 것처럼 HTML은 틀려도 멈추지 않고 어떻게든 그려서, 화면을 보고 찾아야 해요." + REAL)
 
 # =====================================================================
 # Part 6: real situations
 # =====================================================================
-IDX = read_ex("profile/index.html")
+IDX = open(os.path.join(HERE, "deck-index.html")).read().rstrip("\n").split("\n")  # 덱에 찍은 짧은 index.html
 o = [sec("x-profile")] + head("6 · 실제 상황", "과제: 링크, 사진, 메뉴를 넣은 프로필 페이지", K[5])
 o.append(editor(96, 200, 1000, IDX[6:25], "index.html (body)", 21, tid="ed-prof", first=7, lh=1.5))
 o.append(browser(1124, 200, 700, "final-index", tid="b-prof"))
@@ -754,8 +754,8 @@ for k_, (s_, n_, t_, c_) in enumerate(marks):
     o.append(lspot(k_ + 1, 96, 200 + 52, 1000, EDH - 52, rowsY(s_) - 21 * 0.75, 21 * 1.5 * n_, ED_BG, c_))
     o.append(label(1124, 200 + bh(700) + 20 + k_ * 50, f"{s_ + 7}~{s_ + 6 + n_}번 줄: {t_}" if n_ > 1 else f"{s_ + 7}번 줄: {t_}", c_, 26, fade(k_ + 1)))
 o.append(lspot_off(5))
-o.append(caption("CSS 없이 태그만으로 만든 과제 모습이에요. 예제 파일은 56 폴더 example/profile에 있어요.", 956, 5))
-W("x-profile", o, "오늘 과제인 프로필 페이지의 body 전체예요. 맨 위 8~11번 줄은 두 페이지가 같이 쓰는 메뉴예요. 14~17번 줄은 figure로 묶은 얼굴 그림과 설명이에요. 19번 줄은 소개 페이지로, 21번 줄은 blog 폴더의 첫 글로 가는 링크예요. 22~24번 줄은 id가 붙은 연락처 제목, mailto 메일 링크, 새 탭에서 여는 GitHub 링크예요. CSS 없이 태그만 썼어요. 같은 파일이 레포 56 폴더의 example/profile에 있어요." + REAL, ("p6", "실제 상황"))
+o.append(caption("오늘 넣은 곳만 보여요. 2강 글까지 담은 완성 파일은 README 실습 끝의 example/profile에 있어요.", 956, 5))
+W("x-profile", o, "오늘 과제인 프로필 페이지의 body예요. 2강에서 쓴 배우고 있는 것, 좋아하는 말, 저작권 줄은 화면을 줄이려고 뺐으니 내 파일에서는 지우지 않아요. 맨 위 8~11번 줄은 두 페이지가 같이 쓰는 메뉴예요. 14~17번 줄은 figure로 묶은 얼굴 그림과 설명이에요. 19번 줄은 소개 페이지로, 21번 줄은 blog 폴더의 첫 글로 가는 링크예요. 22~24번 줄은 id가 붙은 연락처 제목, mailto 메일 링크, 새 탭에서 여는 GitHub 링크예요. CSS 없이 태그만 썼어요. 2강 글까지 모두 담은 완성 파일은 README 실습 끝의 example/profile에 있어요." + REAL, ("p6", "실제 상황"))
 
 # ---------- site map ----------
 o = [sec("x-map")] + head("6 · 실제 상황", "세 페이지가 링크로 이어진 모습을 지도로 그려 봐요", K[5])
@@ -789,7 +789,7 @@ o.append(cursor(2, *cm))
 o.append(cursor_off(3))
 o.append(note(1240, 220, 584, "가운데는 첫 화면의 메뉴를 눌러 넘어간 화면이에요. 그림 latte.png는 images 폴더에 있어요.", SUB, 26))
 o.append(caption("메뉴 줄 하나를 고치면 세 파일 모두 같이 고쳐요. 6강까지는 손으로 복사해요.", 956, 4))
-W("x-cafe", o, "두 번째 예제는 1강부터 쓰는 카페 하루 사이트예요. 홈, 메뉴, 오시는 길 세 페이지 맨 위에 같은 메뉴를 복사해 뒀어요. 첫 화면에서 메뉴를 누르면 menu.html로 넘어가요. 메뉴 페이지에는 figure로 카페라테 그림과 가격을 묶었어요. 메뉴 줄을 고칠 때는 세 파일을 모두 같이 고쳐야 해요. 파일마다 손으로 복사하는 불편은 나중에 웹 프레임워크를 배우면 풀려요. 예제는 레포 56 폴더의 example/cafe-site에 있어요." + REAL)
+W("x-cafe", o, "두 번째 예제는 1강부터 쓰는 카페 하루 사이트예요. 홈, 메뉴, 오시는 길 세 페이지 맨 위에 같은 메뉴를 복사해 뒀어요. 첫 화면에서 메뉴를 누르면 menu.html로 넘어가요. 메뉴 페이지에는 figure로 카페라테 그림과 가격을 묶었어요. 메뉴 줄을 고칠 때는 세 파일을 모두 같이 고쳐야 해요. 파일마다 손으로 복사하는 불편은 나중에 웹 프레임워크를 배우면 풀려요. 예제는 README 실습 끝의 example/cafe-site에 있어요." + REAL)
 
 # ---------- cafe location links ----------
 LOC = read_ex("cafe-site/location.html")
@@ -814,10 +814,10 @@ rws = [["그림 자리에 깨진 표시", "src 경로나 이름이 틀렸어요"
        ["내 컴퓨터에선 되는데 올리면 깨져요", "대소문자가 달라요", "이름을 모두 소문자로"],
        ["blog 안 페이지에서만 깨져요", "../를 빠뜨렸어요", "../index.html, ../images/..."],
        ["아래 글이 모두 파란 밑줄", "&lt;/a&gt;가 없어요", "a를 닫고 p를 닫아요"],
-       ["#contact를 눌러도 안 움직여요", "id가 없거나 다른 파일에 있어요", "id 이름 확인, index.html#contact"],
+       ["#contact를 눌러도 안 움직여요", "페이지가 짧아 이미 다 보이거나, id가 없어요", "창 높이를 줄여 다시 눌러 보고, id를 확인해요"],
        ["그림이 찌그러져요", "width와 height를 둘 다 적었어요", "width만 적어요"]]
 o += rows_table(96, 200, [560, 560, 608], ["보이는 것", "까닭", "해 볼 것"], rws, 26, 92, attrs_fn=lambda i: STAGGER(1) if i == 0 else "")
-W("trouble", o, "오늘 나온 문제를 한곳에 모았어요. 그림이나 링크가 안 될 때는 거의 다 경로와 이름 문제예요. 먼저 F12 개발자 도구의 Console에서 브라우저가 찾은 주소를 보고, VS Code 탐색기의 폴더와 파일 이름을 한 글자씩 견줘 봐요.")
+W("trouble", o, "오늘 나온 문제를 한곳에 모았어요. 그림이나 링크가 안 될 때는 거의 다 경로와 이름 문제예요. 먼저 F12 개발자 도구의 Console에서 브라우저가 찾은 주소를 보고, VS Code 탐색기의 폴더와 파일 이름을 한 글자씩 견줘 봐요. #contact를 눌렀을 때 주소 끝에 #contact가 붙었다면 링크는 맞아요. 페이지가 창보다 짧으면 내려갈 곳이 없어서 화면이 그대로예요. 다른 페이지의 자리로 가려면 index.html#contact처럼 파일 이름을 앞에 붙여요.")
 
 o = [sec("recap")] + head("정리", "언제 무엇을 쓰나요", INK)
 rws = [["다른 페이지로 가기", code_inline('<a href="about.html">')], ["다른 사이트를 새 탭으로", code_inline('<a href="https://..." target="_blank">')],

@@ -5,26 +5,36 @@
       "questions": [
         {
           "id": "w1",
-          "q": "`npm run start`로 켜 둔 서버에서 `public/images/`에 `vanilla.jpg`를 복사하고 바로 열었더니 404가 나요. 왜 그런가요?",
+          "q": "`npm run start`로 켜 둔 서버의 `public/images/`에서 `new.jpg`는 열리는데, 방금 복사한 `mocha.jpg`는 404예요. `mocha.jpg`도 보이게 하려면 무엇을 하나요?",
           "choices": [
-            "파일 이름에 확장자가 없어서요",
-            "`public` 폴더의 파일 목록은 서버가 켜질 때 정해져서, 켠 뒤에 넣은 파일은 모르기 때문이에요",
-            "`next/image`가 `remotePatterns`에 없는 주소를 막아서요"
+            "`remotePatterns`에 주소를 더해요",
+            "서버를 껐다가 다시 켜요",
+            "파일 이름에 날짜를 붙여요"
           ],
           "answer": 1,
-          "explain": "서버를 다시 켜야 보여요. 배포한 사이트라면 사진 한 장마다 다시 배포해야 하니, 사진은 코드 밖에 둬야 해요.",
+          "notes": [
+            "다른 서버의 사진을 받을 때 쓰는 설정이에요. `public`의 파일은 내 서버에 있어요.",
+            "",
+            "이름이 달라져도 켠 뒤에 넣은 파일이라 서버가 모르는 것은 같아요."
+          ],
+          "explain": "`public` 폴더의 파일 목록은 서버가 켜질 때 정해져요. 배포한 사이트라면 사진 한 장마다 다시 배포해야 해서, 사진은 Storage에 둬요.",
           "page": 4
         },
         {
           "id": "w2",
-          "q": "4강에서 새 메뉴의 사진 파일과 그 사진의 주소는 각각 어디에 두나요?",
+          "q": "사장님이 메뉴 사진을 바꾸는 기능을 더하려고 해요. 새 사진을 올린 뒤에 표에서는 무엇을 고치나요?",
           "choices": [
-            "파일과 주소 모두 `menus` 표에 넣어요",
-            "파일은 `public/images/`에, 주소는 Storage에 둬요",
-            "파일은 supabase-js로 Storage 버킷 `menu-images`에 올리고, 주소는 `pg`로 `menus` 표의 `image` 칸에 적어요"
+            "`storage.objects` 표에 사진 파일을 넣어요",
+            "`menus` 표에는 아무것도 하지 않아요",
+            "`menus` 표의 `image` 칸을 새 주소로 바꿔요"
           ],
           "answer": 2,
-          "explain": "파일은 버킷에, 그 파일의 주소는 표에 적어요. 표 쓰기는 늘 `pg`, 파일은 supabase-js예요.",
+          "notes": [
+            "이 표의 줄은 Storage가 파일을 올릴 때 스스로 만들어요. 직접 넣지 않아요.",
+            "`image` 칸에 옛 주소가 남아서 `/menu`에는 옛 사진이 계속 나와요.",
+            ""
+          ],
+          "explain": "파일은 버킷에, 그 파일의 주소는 표에 있어요. 표는 지금처럼 `pg`로 고쳐요.",
           "page": 5
         }
       ]
@@ -34,40 +44,54 @@
       "questions": [
         {
           "id": "m1",
-          "q": "`menu-images`는 Public bucket을 켜고, `receipts`는 꺼 둬요. 이렇게 나누는 까닭은 무엇인가요?",
+          "q": "가게 로고 그림과 손님의 신분증 사진을 Storage에 두려고 해요. 버킷을 어떻게 나누나요?",
           "choices": [
-            "메뉴 사진은 손님 누구나 봐야 하고, 영수증은 올린 손님만 봐야 해서요",
-            "비공개 버킷이 더 많은 용량을 줘서요",
-            "공개 버킷은 정책 없이도 올리기가 돼서요"
+            "로고는 공개 버킷, 신분증은 비공개 버킷",
+            "둘 다 공개 버킷에 두고 주소를 숨겨요",
+            "둘 다 비공개 버킷에 두고 정책은 안 만들어요"
           ],
           "answer": 0,
-          "explain": "버킷마다 공개를 정해요. 비공개 버킷의 파일은 서명한 주소로 열어요.",
+          "notes": [
+            "",
+            "공개 버킷의 파일은 주소만 알면 누구나 열어요. 주소를 숨기는 것으로는 막지 못해요.",
+            "정책이 없으면 올리기부터 막혀요. 로고도 볼 때마다 서명 주소를 만들어야 해요."
+          ],
+          "explain": "공개 여부는 버킷마다 정해요. 누구나 볼 파일과 올린 사람만 볼 파일을 다른 버킷에 둬요.",
           "page": 7
         },
         {
           "id": "m2",
-          "q": "버킷을 만들고 `db/storage.sql`을 실행하기 전, 로그인한 채 `/admin`에서 사진을 올렸어요. 어떻게 되나요?",
+          "q": "버킷은 만들었고 `db/storage.sql`은 아직 실행하지 않았어요. 사장님이 `/admin`에서 `자몽티`와 사진을 함께 추가하면 `/menu`에는 무엇이 보이나요?",
           "choices": [
-            "공개 버킷이라 그대로 올라가요",
-            "`사진을 못 올렸어요: new row violates row-level security policy`가 뜨고 메뉴 줄도 들어가지 않아요",
-            "사진은 안 올라가고 메뉴만 `/images/new.jpg`로 추가돼요",
-            "`Bucket not found`가 떠요"
+            "고른 사진이 붙은 `자몽티`",
+            "기본 사진 `new.jpg`가 붙은 `자몽티`",
+            "`자몽티`가 없는 원래 메뉴판"
           ],
-          "answer": 1,
-          "explain": "파일 하나는 `storage.objects` 표의 한 줄이고, 이 표에 RLS가 켜져 있어요. 공개 버킷도 올리기에는 정책이 있어야 해요.",
+          "answer": 2,
+          "notes": [
+            "공개 버킷도 올리기에는 정책이 있어야 해요. 공개는 읽기만 열어 줘요.",
+            "기본 사진은 사진을 고르지 않았을 때 들어가요. 여기서는 올리기가 실패했어요.",
+            ""
+          ],
+          "explain": "올리기가 `new row violates row-level security policy`로 막히면 `createMenu`가 바로 돌아가요. `addMenu`까지 가지 않아서 메뉴 줄도 생기지 않아요.",
           "page": 10
         },
         {
           "id": "m3",
-          "q": "`db/storage.sql`의 첫 정책에서 `with check (bucket_id = 'menu-images')`는 무슨 뜻인가요?",
+          "q": "아래 정책만 있는 프로젝트에서 로그인한 손님이 `menu-images`에 이미 있는 사진을 지우려고 해요. 어떻게 되나요?",
           "code": "create policy \"로그인하면 메뉴 사진을 올려요\"\non storage.objects for insert to authenticated\nwith check (bucket_id = 'menu-images');",
           "choices": [
-            "`menu-images`의 파일을 누구나 읽게 해요",
-            "로그인한 사람이 넣는 새 줄이 `menu-images` 버킷일 때만 들어가게 해요",
-            "`menu-images` 버킷을 새로 만들어요"
+            "지우기를 허락한 정책이 없어서 못 지워요",
+            "로그인했으니 자기가 올린 사진은 지워져요",
+            "공개 버킷이라 누구나 지울 수 있어요"
           ],
-          "answer": 1,
-          "explain": "`for insert to authenticated`는 로그인한 사람의 넣기를 정하고, `with check`는 새로 넣는 줄이 맞아야 할 조건이에요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "누가 올렸는지 보는 조건도, 지우기를 여는 정책도 없어요.",
+            "공개 버킷은 읽기만 열어 줘요. 올리기와 지우기에는 정책이 있어야 해요."
+          ],
+          "explain": "`for insert`는 넣기만 열어요. RLS가 켜진 표에서는 정책으로 연 일만 할 수 있어요.",
           "page": 11
         }
       ]
@@ -77,40 +101,53 @@
       "questions": [
         {
           "id": "d1",
-          "q": "`storage.sql`을 실행한 뒤 로그아웃하고 `/admin`에서 사진을 올렸어요. 어떻게 되나요?",
+          "q": "첫 정책을 `(select auth.uid()) = '사장님 UID'`까지 넣어 좁혔어요. 손님 b가 화면을 거치지 않고 스크립트로 `menu-images`에 사진을 보내면 어떻게 되나요?",
           "choices": [
-            "`/admin` 화면부터 `/login`으로 돌려보내요",
-            "그대로 올라가요. `menu-images`는 공개 버킷이에요",
-            "화면은 열리지만 supabase-js가 `anon`으로 요청하고, 정책은 `to authenticated`라서 막혀요"
+            "`/admin`을 거치지 않아서 그대로 올라가요",
+            "Storage가 정책을 보고 거절해요",
+            "올라가지만 `/menu`에는 안 보여요"
           ],
-          "answer": 2,
-          "explain": "3강의 proxy는 `/my-orders`만 막아서 `/admin`은 열려요. 로그인 쿠키가 없으면 손님(`anon`)이라 올리기 정책에 걸려요.",
+          "answer": 1,
+          "notes": [
+            "화면을 거치지 않아도 Storage는 요청마다 정책을 봐요.",
+            "",
+            "거절된 파일은 저장되지 않아요. `storage.objects`에 줄도 생기지 않아요."
+          ],
+          "explain": "정책은 어디서 온 요청이든 똑같이 봐요. b의 `auth.uid()`는 사장님 번호와 달라요.",
           "page": 13
         },
         {
           "id": "d2",
-          "q": "`getPublicUrl(\"no-such-file.jpg\")`처럼 없는 파일 이름을 줘도 주소가 나와요. 왜 그런가요?",
+          "q": "메뉴 사진을 Storage에서 지웠는데 `menus.image`에는 옛 주소가 남았어요. 그 파일 경로로 `getPublicUrl`을 부르면 무엇이 오나요?",
           "choices": [
-            "Storage가 빈 파일을 새로 만들어 줘서요",
-            "`getPublicUrl`은 서버에 묻지 않고 프로젝트 주소, 버킷 이름, 경로를 이어 붙인 글자만 돌려줘서요",
-            "공개 버킷은 모든 이름에 기본 사진을 보여 줘서요"
+            "파일이 없다는 오류가 와요",
+            "전과 똑같은 주소 글자가 와요",
+            "기본 사진 `new.jpg`의 주소가 와요"
           ],
           "answer": 1,
-          "explain": "`getPublicUrl`에는 `await`가 없어요. 그 주소를 실제로 열면 `Object not found`가 와요.",
+          "notes": [
+            "`Object not found`는 그 주소를 열 때 나와요. 주소를 만들 때는 확인하지 않아요.",
+            "",
+            "기본 사진은 `addMenu`의 기본값이에요. Storage는 이 파일을 몰라요."
+          ],
+          "explain": "`getPublicUrl`은 서버에 묻지 않고 프로젝트 주소, 버킷 이름, 경로를 이어 붙인 글자만 돌려줘요. 그래서 `await`도 없어요.",
           "page": 15
         },
         {
           "id": "d3",
-          "q": "a가 올린 영수증의 서명 주소를 85초 뒤에 다시 열었더니 아래처럼 나왔어요. 다음에 무엇을 하나요?",
-          "code": "{\"statusCode\":\"400\",\"error\":\"InvalidJWT\",\"message\":\"\\\"exp\\\" claim timestamp check failed\",\"code\":\"InvalidJWT\"}",
+          "q": "`createSignedUrl(경로, 60)`으로 만든 주소를 친구에게 보냈어요. 친구는 로그인하지 않았고, 주소를 만든 지 30초 뒤에 열었어요. 어떻게 되나요?",
           "choices": [
-            "`/my-orders`를 새로고침해서 새 주소를 받아요",
-            "`receipts`를 Public bucket으로 바꿔요",
-            "같은 주소를 몇 번 더 열어 봐요",
-            "`createSignedUrl`의 60을 지우고 다시 배포해요"
+            "로그인하지 않아서 막혀요",
+            "영수증이 열려요",
+            "`\"exp\" claim timestamp check failed`가 와요"
           ],
-          "answer": 0,
-          "explain": "`createSignedUrl(경로, 60)`의 주소는 60초 뒤 닫혀요. 닫힌 주소는 다시 열 수 없어서 페이지에서 링크를 새로 받아요.",
+          "answer": 1,
+          "notes": [
+            "로그인과 정책은 주소를 만들 때 봐요. 만든 주소에는 `token`이 붙어 있어요.",
+            "",
+            "60초가 지난 뒤에 열면 나오는 오류예요. 아직 30초예요."
+          ],
+          "explain": "서명 주소는 끝나는 시각 전이면 가진 사람 누구나 열어요. 그래서 시간을 짧게 잡아요.",
           "page": 23
         }
       ]
@@ -120,26 +157,36 @@
       "questions": [
         {
           "id": "c1",
-          "q": "공개 버킷과 비공개 버킷의 주소를 바르게 설명한 것은 무엇인가요?",
+          "q": "비공개 버킷에 있는 영수증의 서명 주소를 표에 적어 두고, 다음 날 화면에 그 주소를 그대로 보여 줬어요. 무엇이 문제인가요?",
           "choices": [
-            "공개는 `getPublicUrl`로 늘 같은 주소라 표에 적어 두고, 비공개는 `createSignedUrl`로 60초짜리 주소를 그때마다 만들어요",
-            "둘 다 `getPublicUrl`로 만들고 표에 적어 둬요",
-            "공개는 `…/object/sign/…?token=…` 모양이고, 비공개는 `…/object/public/…` 모양이에요"
+            "정한 시간이 지난 주소라 열리지 않아요",
+            "주소가 바뀌어서 다른 사람 영수증이 열려요",
+            "표에 주소를 적으면 버킷이 공개로 바뀌어요"
           ],
           "answer": 0,
-          "explain": "손님 누구나 볼 파일은 공개, 올린 사람만 볼 파일은 비공개예요. 공개 주소는 `…/object/public/…`, 서명 주소는 `…/object/sign/…?token=…`이에요.",
+          "notes": [
+            "",
+            "서명은 그 경로 하나에만 맞아요. 다른 파일이 열리지는 않아요.",
+            "공개 여부는 버킷 설정이에요. 표에 무엇을 적든 바뀌지 않아요."
+          ],
+          "explain": "표에는 파일 경로만 두고, 주소는 볼 때마다 `createSignedUrl`로 새로 만들어요. 늘 같은 주소를 적어 둘 수 있는 쪽은 공개 버킷이에요.",
           "page": 25
         },
         {
           "id": "c2",
-          "q": "`menus`와 `orders` 표에는 정책을 만들지 않았는데, Storage에는 `db/storage.sql`로 정책 셋을 만들었어요. 왜 다른가요?",
+          "q": "`menus`와 `orders`에는 정책이 없는데 `storage.objects`에는 정책 셋이 있어요. 왜 다른가요?",
           "choices": [
-            "Storage는 RLS를 쓸 수 없어서요",
-            "표는 `pg`가 `postgres` 역할로 RLS를 건너뛰니 서버 코드가 지키고, 파일은 supabase-js가 로그인 세션으로 요청하니 정책이 실제로 지켜요",
-            "표는 Data API로 읽어서 정책이 필요 없어요"
+            "표는 서버 코드가, 파일은 정책이 지키기 때문이에요",
+            "표에는 RLS를 켤 수 없고 Storage에만 켤 수 있어서요",
+            "표는 공개해도 되는 값이고, 파일은 모두 비공개라서요"
           ],
-          "answer": 1,
-          "explain": "표는 `where user_id = $1`처럼 서버 코드가 확인해요. Storage는 로그아웃하면 `anon`, 남의 폴더면 정책이 막아요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "`menus`와 `orders`에도 RLS가 켜져 있어요. 정책만 만들지 않았어요.",
+            "주문에는 손님 이름이 있고, 메뉴 사진은 공개예요. 공개 여부로 나눈 것이 아니에요."
+          ],
+          "explain": "`pg`는 `postgres` 역할이라 서버 코드가 권한을 확인해요. Storage는 supabase-js가 로그인 세션을 실어 요청하니 정책이 열고 막아요.",
           "page": 26
         }
       ]
@@ -149,39 +196,54 @@
       "questions": [
         {
           "id": "e1",
-          "q": "올리는 경로를 `const path = photo.name;`처럼 고른 파일 이름 그대로 쓰면 어떤 이름이 막히나요?",
+          "q": "올리는 경로를 `const path = photo.name;`으로 바꿨어요. 아래 세 파일을 한 번씩 올리면 어떤 파일이 막히나요?",
           "choices": [
-            "`my photo.jpg`처럼 빈칸이 있는 이름",
-            "`라떼.jpg`처럼 한글이 있는 이름",
-            "`test-1797312118653.jpg`처럼 숫자가 긴 이름"
+            "`green tea.jpg`",
+            "`녹차.jpg`",
+            "`tea-2026.jpg`"
           ],
           "answer": 1,
-          "explain": "한글 이름은 `Invalid key: 라떼.jpg`로 막히고, 빈칸만 있는 이름은 올라가요. 그래서 이름은 코드가 `Date.now()`와 확장자로 지어요.",
+          "notes": [
+            "빈칸은 경로에 써도 돼요.",
+            "",
+            "영어, 숫자, `-`는 경로에 쓸 수 있어요."
+          ],
+          "explain": "경로에 한글이 있으면 `Invalid key`로 막혀요. 그래서 이름은 코드가 `Date.now()`와 확장자로 지어요.",
           "page": 27
         },
         {
           "id": "e2",
-          "q": "`Date.now()`로 이름을 짓는 지금 코드에서도 `Invalid key: 1797312109079.바닐라`가 났어요. 무엇이 원인인가요?",
+          "q": "사장님이 `아이스티`라는 사진을 골랐더니 아래 오류가 났어요. 코드는 고치지 않고 다시 올리려면 어떻게 하나요?",
+          "code": "Invalid key: 1797312109079.아이스티",
           "choices": [
-            "같은 이름의 파일이 이미 있어서요",
-            "사진이 1MB를 넘어서요",
-            "확장자 없는 한글 이름이라 `split(\".\").pop()`이 이름 전체 `바닐라`를 돌려줘서요"
+            "사진 크기를 1MB 아래로 줄여요",
+            "파일 이름을 `아이스 티`로 바꿔요",
+            "파일 이름 끝에 `.jpg`를 붙여요"
           ],
           "answer": 2,
-          "explain": "점이 없으니 이름 전체가 확장자 자리에 들어가요. 이런 이름을 보면 파일 이름에 `.jpg`를 붙여 다시 골라요.",
+          "notes": [
+            "크기가 문제라면 `Body exceeded 1 MB limit.`이 나와요.",
+            "여전히 점이 없는 한글 이름이에요. 이름 전체가 다시 확장자 자리에 들어가요.",
+            ""
+          ],
+          "explain": "이름에 점이 없으면 `split(\".\").pop()`이 이름 전체를 돌려줘요. 확장자가 있으면 `jpg`만 남아서 한글이 경로에 들어가지 않아요.",
           "page": 29
         },
         {
           "id": "e3",
-          "q": "약 1.8MB 사진으로 메뉴를 추가했더니 dev 터미널에 아래 오류가 찍혔어요. 사진은 어디까지 갔고, 어떻게 고치나요?",
-          "code": "⨯ Error: Body exceeded 1 MB limit.\nTo configure the body size limit for Server Action…\n  statusCode: 413,\n POST /admin 500",
+          "q": "버킷의 크기 제한과 `bodySizeLimit`을 모두 10MB로 올렸더니 내 컴퓨터에서는 8MB 사진이 올라가요. Vercel에 배포하니 같은 사진이 막혀요. 왜 그런가요?",
           "choices": [
-            "Storage까지 갔다가 용량 한도에 걸렸어요. 버킷 설정을 바꿔요",
-            "Server Action이 폼을 받지 않아 Storage에 닿지도 못했어요. 사진을 줄이거나 `next.config.ts`의 `bodySizeLimit`을 올려요",
-            "Storage에 올라갔지만 `menus` 표에 못 적었어요. `addMenu`를 고쳐요"
+            "Vercel 함수가 요청을 기본 4.5MB까지만 받아요",
+            "배포하면 `next.config.ts`를 읽지 않아요",
+            "Storage 정책이 큰 사진을 막아요"
           ],
-          "answer": 1,
-          "explain": "Server Action으로 보내는 폼은 기본 1MB까지 받아요. `serverActions: { bodySizeLimit: \"5mb\" }`로 한도를 올리면 같은 사진이 올라가요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "빌드할 때 `next.config.ts`를 읽어요. 이 설정도 그대로 들어가요.",
+            "정책은 버킷과 사람을 봐요. 내 컴퓨터에서 올라갔으니 정책은 통과했어요."
+          ],
+          "explain": "요청이 Next.js까지 오기 전에 Vercel에서 막혀요. `bodySizeLimit`은 `\"4mb\"`까지만 올리고, 사진을 줄여서 올려요.",
           "page": 30
         }
       ]
@@ -191,26 +253,37 @@
       "questions": [
         {
           "id": "r1",
-          "q": "사장님이 `/admin`에서 사진과 함께 새 메뉴를 올리면 `/menu`에 바로 보여요. 이때 필요한 조건은 무엇인가요?",
+          "q": "`try-upload.mjs`를 직원 계정으로 돌리니 `new row violates row-level security policy`가 나와요. 사장님 계정으로 돌리면 올라가요. 까닭은 무엇인가요?",
           "choices": [
-            "새 사진마다 다시 배포해야 해요",
-            "로그인한 관리자 계정이어야 Storage가 받아 줘요",
-            "사진을 `public/images/`에도 복사해 둬야 해요"
+            "직원이 고른 사진이 4MB를 넘었어요",
+            "정책에 적힌 번호가 사장님 하나뿐이에요",
+            "새 사진을 올린 뒤 다시 배포하지 않았어요"
           ],
           "answer": 1,
-          "explain": "배포도 개발자도 없이 사진이 바뀌어요. 올리기 정책이 `to authenticated`라서 로그인해야 해요.",
+          "notes": [
+            "버킷의 크기 제한에 걸리면 `The object exceeded the maximum allowed size`가 나와요.",
+            "",
+            "Storage에 올린 사진은 배포하지 않아도 보여요."
+          ],
+          "explain": "정책이 `auth.uid()`를 사장님 번호와 견줘요. 직원도 올리게 하려면 정책의 조건을 바꿔야 해요.",
           "page": 32
         },
         {
           "id": "r2",
-          "q": "클라우드 프로젝트로 Vercel에 배포했더니 `/menu`에서 `hostname ... is not configured under images` 오류가 나요. 무엇을 확인하나요?",
+          "q": "Vercel에 배포했더니 빌드 로그가 아래처럼 끝났어요. 무엇이 빠졌나요?",
+          "code": "⨯ Failed to load next.config.ts, see more info here https://nextjs.org/docs/messages/next-config-error\nTypeError: Invalid URL\n  code: 'ERR_INVALID_URL',\n  input: 'undefined/storage/v1/object/public/**'",
           "choices": [
-            "`receipts` 버킷이 Public인지",
-            "`db/storage.sql`을 두 번 실행했는지",
-            "Vercel 환경 변수에 `NEXT_PUBLIC_SUPABASE_URL`이 있는지. `next.config.ts`가 이 값으로 사진 주소를 허락해요"
+            "`menu-images` 버킷",
+            "`remotePatterns`의 Storage 줄",
+            "환경 변수 `NEXT_PUBLIC_SUPABASE_URL`"
           ],
           "answer": 2,
-          "explain": "`remotePatterns`의 Storage 주소는 `NEXT_PUBLIC_SUPABASE_URL`로 만들어요. 배포한 곳에 이 값이 없으면 사진 주소를 허락하지 못해요.",
+          "notes": [
+            "빌드는 버킷이 있는지 보지 않아요. 버킷이 없으면 사진을 올리거나 열 때 알게 돼요.",
+            "그 줄이 있어서 난 오류예요. 줄이 없었다면 주소를 만들지도 않아요.",
+            ""
+          ],
+          "explain": "`next.config.ts`가 이 값 뒤에 경로를 붙여 주소를 만들어요. 값이 없으면 글자 `undefined`가 들어가서 빌드가 멈춰요.",
           "page": 34
         }
       ]

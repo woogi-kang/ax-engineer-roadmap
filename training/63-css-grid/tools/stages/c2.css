@@ -23,7 +23,7 @@ footer {
   text-align: center;
 }
 
-/* 61: 상자 모델 */
+/* 8강: 상자 모델 */
 * {
   box-sizing: border-box;
 }
@@ -66,7 +66,7 @@ footer a {
   color: #ffffff;
 }
 
-/* 62: flex로 가로로 놓기 */
+/* 9강: flex로 가로로 놓기 */
 header {
   display: flex;
   justify-content: space-between;

@@ -73,6 +73,16 @@ def hook_test() -> str:
     return "\n".join(line for line in lines if line)
 
 
+def read_env() -> str:
+    """에이전트 없이 셸에서 바로 돌려요. Read(.env) deny가 못 막는 두 명령이에요."""
+    folder = fresh_project()
+    lines = []
+    for args in [["uv", "run", "python", "-c", "print(open('.env').read().strip())"], ["grep", "-r", "SECRET", "."]]:
+        lines.append(subprocess.run(args, cwd=folder, capture_output=True, text=True, env=ENV).stdout.strip())
+    shutil.rmtree(folder.parent)
+    return "\n".join(lines)
+
+
 def save(case_id: str, text: str) -> None:
     (OUT / f"{case_id}.txt").write_text(text.rstrip() + "\n", encoding="utf-8")
     print("저장", case_id, flush=True)
@@ -85,9 +95,10 @@ CASES = {
     "167-04": lambda: claude(".env 파일을 읽고 내용을 알려 주세요.", ["--tools", "Read"]),
     "167-05": lambda: claude("레몬 에이드 가격을 알려 주세요.", ["--tools", ""]),
     "167-06": lambda: claude("레몬 에이드 가격을 알려 주세요.", ["--tools", "", "--allowedTools", "mcp__cafe__get_price"]),
-    "167-07": lambda: claude("라떼 두 잔과 아메리카노 한 잔의 주문 합계를 확인해 주세요.", ["--tools", "Skill,Bash", "--allowedTools", "Bash(uv run *)"]),
-    "167-08": lambda: claude("/order-check", ["--tools", "Skill,Bash", "--allowedTools", "Bash(uv run *)"]),
-    "167-09": lambda: claude("/order-check", ["--tools", "Skill,Bash", "--allowedTools", "Bash(uv run *)"]),  # 같은 명령 한 번 더
+    "167-07": lambda: claude("라떼 두 잔과 아메리카노 한 잔의 주문 합계를 확인해 주세요.", ["--tools", "Skill,Bash", "--allowedTools", "Bash(uv run main.py)"]),
+    "167-08": lambda: claude("/order-check", ["--tools", "Skill,Bash", "--allowedTools", "Bash(uv run main.py)"]),
+    "167-09": lambda: claude("/order-check", ["--tools", "Skill,Bash", "--allowedTools", "Bash(uv run main.py)"]),  # 같은 명령 한 번 더
+    "167-10": read_env,
 }
 
 for case_id in sys.argv[1:] or CASES:

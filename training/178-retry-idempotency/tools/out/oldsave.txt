@@ -1,0 +1,2 @@
+$ curl localhost:8000/orders -H 'Idempotency-Key: "lab-1"' --json '{"menuId": 1, "qty": 2}'
+{"error": "저장하다가 오류가 났어요"}

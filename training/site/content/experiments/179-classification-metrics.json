@@ -1,0 +1,380 @@
+{
+ "scenes": [
+  {
+   "scene": "code",
+   "lang": "python",
+   "slide": 9,
+   "name": "늘 온다",
+   "title": "아무도 못 찾는 모델은 몇 점을 받을까?",
+   "why": "정확도는 맞힌 비율이에요. 찾는 쪽이 드물면 못 찾아도 점수가 높아요.",
+   "code": [
+    "came, noshow = 94, 6",
+    "tn, fp = came, 0",
+    "tp, fn = 0, noshow",
+    "accuracy = (tp + tn) / (came + noshow)",
+    "recall = tp / (tp + fn)"
+   ],
+   "intro": "예약 100건 가운데 94건은 왔고 6건은 노쇼예요. 모델은 예약을 보지도 않고 100건 모두에 온다고 답해요.",
+   "steps": [
+    {
+     "line": 1,
+     "rows": [
+      {
+       "name": "came",
+       "value": "94"
+      },
+      {
+       "name": "noshow",
+       "value": "6"
+      }
+     ],
+     "note": "실제로 일어난 일이에요."
+    },
+    {
+     "line": 2,
+     "rows": [
+      {
+       "name": "tn",
+       "value": "94"
+      },
+      {
+       "name": "fp",
+       "value": "0"
+      }
+     ],
+     "note": "온 손님 94명에게 온다고 답했으니 모두 넘김이에요. 헛알림은 없어요."
+    },
+    {
+     "line": 3,
+     "rows": [
+      {
+       "name": "tn",
+       "value": "94"
+      },
+      {
+       "name": "fp",
+       "value": "0"
+      },
+      {
+       "name": "tp",
+       "value": "0"
+      },
+      {
+       "name": "fn",
+       "value": "6"
+      }
+     ],
+     "note": "노쇼 6명에게도 온다고 답했으니 모두 놓침이에요."
+    },
+    {
+     "line": 4,
+     "rows": [
+      {
+       "name": "tn",
+       "value": "94"
+      },
+      {
+       "name": "fp",
+       "value": "0"
+      },
+      {
+       "name": "tp",
+       "value": "0"
+      },
+      {
+       "name": "fn",
+       "value": "6"
+      },
+      {
+       "name": "accuracy",
+       "value": "0.94"
+      }
+     ],
+     "note": "맞힌 것은 넘김 94건뿐인데 정확도는 94%예요."
+    },
+    {
+     "line": 5,
+     "rows": [
+      {
+       "name": "tn",
+       "value": "94"
+      },
+      {
+       "name": "fp",
+       "value": "0"
+      },
+      {
+       "name": "tp",
+       "value": "0"
+      },
+      {
+       "name": "fn",
+       "value": "6"
+      },
+      {
+       "name": "accuracy",
+       "value": "0.94"
+      },
+      {
+       "name": "recall",
+       "value": "0.0"
+      }
+     ],
+     "note": "재현율은 놓침을 세요. 한 명도 못 찾았으니 0이에요."
+    }
+   ],
+   "predict": {
+    "after": 4,
+    "ask": "이 모델의 정확도는 몇 %일까요?",
+    "options": [
+     "0%",
+     "50%",
+     "94%"
+    ],
+    "answer": "94%",
+    "expr": "f'{accuracy:.0%}'",
+    "why": "정확도는 맞힌 답을 모두 세요. 온 손님 94명을 맞힌 것만으로 94%가 돼요."
+   },
+   "again": {
+    "code": [
+     "came, noshow = 99, 1",
+     "tn, fp = came, 0",
+     "tp, fn = 0, noshow",
+     "accuracy = (tp + tn) / (came + noshow)",
+     "recall = tp / (tp + fn)"
+    ],
+    "rows": [
+     {
+      "name": "tn",
+      "value": "99"
+     },
+     {
+      "name": "fp",
+      "value": "0"
+     },
+     {
+      "name": "tp",
+      "value": "0"
+     },
+     {
+      "name": "fn",
+      "value": "1"
+     },
+     {
+      "name": "accuracy",
+      "value": "0.99"
+     },
+     {
+      "name": "recall",
+      "value": "0.0"
+     }
+    ],
+    "ask": "노쇼가 100건에 1건으로 더 드물어지면 정확도와 재현율은 어떻게 될까요?",
+    "options": [
+     "99%, 0%",
+     "94%, 0%",
+     "99%, 99%"
+    ],
+    "answer": "99%, 0%",
+    "expr": "f'{accuracy:.0%}, {recall:.0%}'",
+    "why": "더 드물수록 정확도는 저절로 올라가고, 재현율은 그대로 0%예요. 그래서 늘 많은 쪽만 답하는 모델과 먼저 견줘요."
+   }
+  },
+  {
+   "scene": "code",
+   "lang": "python",
+   "slide": 26,
+   "name": "기준 내리기",
+   "title": "기준을 내리면 정밀도는 꼭 떨어질까?",
+   "why": "재현율은 기준을 내릴 때 떨어지지 않아요. 정밀도는 새로 들어온 알림에 진짜가 얼마나 있는지에 따라 달라져요.",
+   "code": [
+    "proba = [0.9, 0.6, 0.4, 0.35, 0.2, 0.1]",
+    "noshow = [False, True, True, True, False, False]",
+    "high = [noshow[i] for i in range(6) if proba[i] >= 0.5]",
+    "low = [noshow[i] for i in range(6) if proba[i] >= 0.3]"
+   ],
+   "intro": "예약 6건의 노쇼 확률과 실제로 안 왔는지예요. high와 low에는 기준을 넘어 알린 예약의 실제 값만 모여요. True가 진짜 노쇼예요.",
+   "steps": [
+    {
+     "line": 1,
+     "rows": [
+      {
+       "name": "proba",
+       "value": "[0.9, 0.6, 0.4, 0.35, 0.2, 0.1]"
+      }
+     ],
+     "note": "모델이 준 노쇼 확률이에요. 큰 것부터 늘어놓았어요."
+    },
+    {
+     "line": 2,
+     "rows": [
+      {
+       "name": "proba",
+       "value": "[0.9, 0.6, 0.4, 0.35, 0.2, 0.1]"
+      },
+      {
+       "name": "noshow",
+       "value": "[False, True, True, True, False, False]"
+      }
+     ],
+     "note": "실제 노쇼는 세 명이에요. 확률이 가장 높은 손님은 왔어요."
+    },
+    {
+     "line": 3,
+     "rows": [
+      {
+       "name": "high",
+       "value": "[False, True]"
+      }
+     ],
+     "note": "기준 0.5를 넘은 두 건 가운데 한 건이 진짜예요. 정밀도 50%, 재현율은 셋 중 하나라 33%예요."
+    },
+    {
+     "line": 4,
+     "rows": [
+      {
+       "name": "high",
+       "value": "[False, True]"
+      },
+      {
+       "name": "low",
+       "value": "[False, True, True, True]"
+      }
+     ],
+     "note": "새로 들어온 두 건이 모두 진짜예요. 정밀도는 넷 중 셋이라 75%, 재현율은 100%예요."
+    }
+   ],
+   "predict": {
+    "after": 4,
+    "ask": "기준을 0.5에서 0.3으로 내리면 이 여섯 건에서 정밀도는 어떻게 될까요?",
+    "options": [
+     "올라가요",
+     "그대로예요",
+     "내려가요"
+    ],
+    "answer": "올라가요",
+    "expr": "'올라가요' if sum(low) / len(low) > sum(high) / len(high) else '내려가요'",
+    "why": "0.4와 0.35인 예약이 새로 들어왔는데 둘 다 진짜 노쇼예요. 정밀도는 대체로 내려가지만 늘 그런 것은 아니에요."
+   },
+   "again": {
+    "code": [
+     "proba = [0.9, 0.6, 0.4, 0.35, 0.2, 0.1]",
+     "noshow = [False, True, True, True, False, False]",
+     "high = [noshow[i] for i in range(6) if proba[i] >= 0.5]",
+     "low = [noshow[i] for i in range(6) if proba[i] >= 0.05]"
+    ],
+    "rows": [
+     {
+      "name": "high",
+      "value": "[False, True]"
+     },
+     {
+      "name": "low",
+      "value": "[False, True, True, True, False, False]"
+     }
+    ],
+    "ask": "기준을 0.05까지 내려 여섯 건 모두에 알리면 재현율과 정밀도는 얼마일까요?",
+    "options": [
+     "100%, 50%",
+     "100%, 75%",
+     "50%, 100%"
+    ],
+    "answer": "100%, 50%",
+    "expr": "f'{sum(low) / sum(noshow):.0%}, {sum(low) / len(low):.0%}'",
+    "why": "모두에게 알리면 재현율은 언제나 100%예요. 정밀도는 전체에서 노쇼가 차지하는 비율까지 내려가요."
+   }
+  },
+  {
+   "scene": "code",
+   "lang": "python",
+   "slide": 32,
+   "name": "운 좋은 1등",
+   "title": "가장 잘 맞힌 사람을 뽑으면 다음에도 잘 맞힐까?",
+   "why": "여럿 가운데 1등을 고르면, 1등의 점수에는 그날의 운이 섞여요. 기준 50개 가운데 하나를 고를 때도 같아요.",
+   "code": [
+    "import random",
+    "random.seed(1)",
+    "def toss():",
+    "    return sum(random.choices([0, 1], k=10))",
+    "first = [toss() for person in range(50)]",
+    "top = max(first)",
+    "again = sum(toss() for i in range(1000)) / 1000"
+   ],
+   "intro": "50명이 저마다 동전 열 번을 찍어서 맞혀요. 모두 찍는 것이라 실력은 똑같아요. toss()는 0과 1 가운데 하나를 열 번 뽑아서 1(맞힘)이 나온 횟수를 세요.",
+   "steps": [
+    {
+     "line": 2,
+     "rows": [],
+     "note": "다시 돌려도 같은 결과가 나오게 씨앗 값을 정해요."
+    },
+    {
+     "line": 6,
+     "rows": [
+      {
+       "name": "top",
+       "value": "8"
+      }
+     ],
+     "note": "50명 가운데 1등은 열 번에 8번을 맞혔어요. 이 점수만 보면 실력이 있어 보여요."
+    },
+    {
+     "line": 7,
+     "rows": [
+      {
+       "name": "top",
+       "value": "8"
+      },
+      {
+       "name": "again",
+       "value": "4.973"
+      }
+     ],
+     "note": "1등이 열 번씩 1,000번을 더 찍으면 평균 4.973번이에요. 찍기로 돌아왔어요."
+    }
+   ],
+   "predict": {
+    "after": 3,
+    "ask": "1등은 열 번에 8번을 맞혔어요. 같은 사람이 다시 찍으면 평균 몇 번쯤 맞힐까요?",
+    "options": [
+     "8번쯤",
+     "7번쯤",
+     "5번쯤"
+    ],
+    "answer": "5번쯤",
+    "expr": "f'{again:.0f}번쯤'",
+    "why": "뽑힌 자리의 점수에만 운이 들어 있었어요. 그래서 기준도 고른 데이터가 아니라 처음 보는 데이터로 다시 채점해요."
+   },
+   "again": {
+    "code": [
+     "import random",
+     "random.seed(1)",
+     "def toss():",
+     "    return sum(random.choices([0, 1], k=10))",
+     "def best_of(n):",
+     "    return max(toss() for person in range(n))",
+     "few = sum(best_of(5) for i in range(200)) / 200",
+     "many = sum(best_of(50) for i in range(200)) / 200"
+    ],
+    "rows": [
+     {
+      "name": "few",
+      "value": "6.8"
+     },
+     {
+      "name": "many",
+      "value": "8.39"
+     }
+    ],
+    "ask": "찍는 사람을 5명에서 50명으로 늘리면 1등의 점수는 평균 어떻게 될까요?",
+    "options": [
+     "올라감",
+     "그대로",
+     "내려감"
+    ],
+    "answer": "올라감",
+    "expr": "'올라감' if many > few else '내려감'",
+    "why": "후보가 많을수록 운 좋은 1등이 나오기 쉬워요. 판단 기준은 서로 비슷한 답을 내니 동전만큼 심하지는 않아요. 강의의 예약에서는 재현율이 평균 2.9%p 부풀려졌어요."
+   }
+  }
+ ]
+}

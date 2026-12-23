@@ -190,8 +190,9 @@ i_end = e5.find("    loadMenus();") - 1
 for (a_, b_, od, c, t) in [(i_try, i_cat, 1, TRYC, "try: 서버에 물어봐요"), (i_cat, i_fin, 2, BADC, "catch: 안내 글을 남겨요"), (i_fin, i_end, 3, FINC, "finally: loading을 꺼요")]:
     o.append(e5.tint(od, a_, b_ - a_, c, 0.20 if c != BADC else 0.22))
     o.append(tag(1400, e5.cy(a_) + 6, t, c, od, 26, lead=False))
+o.append(note(1400, 412, 424, 'fetch의 { cache: "no-cache" }는<br>13강에서 붙인 그대로 둬요', size=24, attrs=fade(1)))
 o.append(why("실패해도 loading을 꺼야 해서, 그 줄을 try와 catch에 따로 적지 않고 finally에 한 번만 적어요.", 4))
-W("tc2", o, "loadMenus 함수 안에 세 블록을 넣었어요. try 안에는 서버에 물어보고 답을 꺼내 담는 줄을 그대로 옮겨요. catch에는 console.error로 오류를 개발자용으로 남기고, setError로 손님에게 보일 안내 글을 담아요. finally에는 setLoading(false)를 한 번만 적어요. 성공하면 try를 끝까지 달리고 finally로 가요. 실패하면 오류 난 줄에서 catch로 가고 finally로 가요. 어느 쪽이든 마지막에 loading이 꺼져요. error는 문자열이거나 없는 값이라서 꺾쇠로 string | null이라고 적었어요." + PRET)
+W("tc2", o, "loadMenus 함수 안에 세 블록을 넣었어요. 화면의 fetch에는 13강에서 붙인 no-cache 옵션이 안 보이지만 여러분 코드에서는 지우지 말고 그대로 둬요. try 안에는 서버에 물어보고 답을 꺼내 담는 줄을 그대로 옮겨요. catch에는 console.error로 오류를 개발자용으로 남기고, setError로 손님에게 보일 안내 글을 담아요. finally에는 setLoading(false)를 한 번만 적어요. 성공하면 try를 끝까지 달리고 finally로 가요. 실패하면 오류 난 줄에서 catch로 가고 finally로 가요. 어느 쪽이든 마지막에 loading이 꺼져요. error는 문자열이거나 없는 값이라서 꺾쇠로 string | null이라고 적었어요." + PRET)
 
 # two paths
 o = [sec("tc3")] + head(P3, "성공한 길과 실패한 길은 이렇게 갈라져요")

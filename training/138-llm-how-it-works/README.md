@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/138-llm-how-it-works/llm-how-it-works-slides.html) · [PDF 받기](https://axroadmap.com/decks/138-llm-how-it-works/llm-how-it-works-slides.pdf) | [FastAPI 2강 · HTTP와 REST 기초](../130-http-rest) | [LLM API와 프롬프팅 2강 · 파이썬에서 모델 부르기](../139-llm-first-call) |
+| [브라우저로 열기](https://axroadmap.com/decks/138-llm-how-it-works/llm-how-it-works-slides.html) · [PDF 받기](https://axroadmap.com/decks/138-llm-how-it-works/llm-how-it-works-slides.pdf) | [FastAPI 3강 · 재시도와 중복 방지](../178-retry-idempotency) | [LLM API와 프롬프팅 2강 · 파이썬에서 모델 부르기](../139-llm-first-call) |
 
 <!-- /curriculum:top -->
 
@@ -27,6 +27,7 @@
 | 터미널에서 명령 치기, 폴더 옮기기 | 터미널과 Git 1강 |
 | `curl 주소`로 요청 보내기 | Docker와 데이터베이스 3강 |
 | JSON 읽기 (`{ }`, `[ ]`, 이름과 값) | 자바스크립트 7강 |
+| `uv run 파일`로 파이썬 파일 실행하기 | 터미널과 Git 9강 |
 
 ### Ollama 설치
 
@@ -55,6 +56,8 @@ verifying sha256 digest
 writing manifest
 success
 ```
+
+이미 받은 컴퓨터에서 다시 친 결과예요. 처음 받을 때는 2.5GB짜리 줄이 먼저 나오고 몇 분 걸려요.
 
 ## 구성
 
@@ -93,6 +96,8 @@ success
 - 모델은 "모른다"보다 "그럴듯한 다음 토큰"을 먼저 골라요. 학습에 없는 우리 카페 메뉴를 물으면 있어 보이는 답을 지어내요. 이걸 **환각**이라고 불러요. 2과목 RAG가 이 문제를 푸는 방법이에요.
 
 ## 실습
+
+명령은 macOS 터미널에서 친 모양이에요. Windows는 Git Bash에서 쳐요. PowerShell에서는 여러 줄 `curl`이 그대로 돌지 않아요.
 
 ### 1. 처음 물어보기
 
@@ -155,7 +160,33 @@ eval rate:            10.15 tokens/s
 
 ### 3. 다음 토큰 후보 보기
 
-`"logprobs": true`와 `"top_logprobs": 5`를 붙이면, 모델이 답의 토큰마다 어떤 후보를 놓고 골랐는지 함께 돌려줘요. 받은 JSON을 `answer.json`에 저장하고, [src/top_tokens.py](./src/top_tokens.py)로 첫 토큰의 후보 다섯 개와 확률만 뽑아 찍어요. `logprob`은 확률에 로그를 씌운 값이라 `math.exp()`로 되돌려요.
+`"logprobs": true`와 `"top_logprobs": 5`를 붙이면, 모델이 답의 토큰마다 어떤 후보를 놓고 골랐는지 함께 돌려줘요. 받은 JSON을 파일에 저장하고, 짧은 파이썬 코드로 첫 토큰의 후보 다섯 개와 확률만 뽑아 찍어요.
+
+먼저 연습 폴더를 만들어요.
+
+```bash
+mkdir ~/llm-lab
+cd ~/llm-lab
+```
+
+이 폴더에 `top_tokens.py`를 만들고 아래 코드를 넣어요. 완성 코드는 [src/top_tokens.py](./src/top_tokens.py)에도 있어요.
+
+```python
+import json
+import math
+
+# curl로 받아 둔 answer.json에서 첫 토큰의 후보와 확률을 찍어요.
+with open("answer.json", encoding="utf-8") as f:
+    data = json.load(f)
+
+first = data["logprobs"][0]
+print("고른 토큰:", repr(first["token"]))
+for cand in first["top_logprobs"]:
+    # logprob은 확률에 로그를 씌운 값이라 math.exp로 되돌려요.
+    print(f"  {repr(cand['token']):>6}  {math.exp(cand['logprob']):.1%}")
+```
+
+같은 폴더에서 요청을 보내 답을 `answer.json`에 저장하고, 방금 만든 파일을 실행해요.
 
 ```bash
 curl -s http://localhost:11434/api/chat -d '{
@@ -166,7 +197,7 @@ curl -s http://localhost:11434/api/chat -d '{
   "top_logprobs": 5,
   "options": {"temperature": 0}
 }' > answer.json
-uv run src/top_tokens.py
+uv run top_tokens.py
 ```
 
 ```
@@ -182,7 +213,7 @@ uv run src/top_tokens.py
 
 ### 4. temperature 바꿔 보기
 
-`ollama run`에는 temperature를 바꾸는 옵션이 없어서, Ollama 서버에 직접 요청을 보내요. Docker와 데이터베이스 3강에서 쓴 `curl`이에요. 끝의 `python3 -m json.tool --no-ensure-ascii`는 한 줄로 온 JSON을 줄을 나눠 보기 좋게 찍고, 한글을 `\uC6B0`처럼 바꾸지 않고 그대로 보여 줘요.
+`ollama run`에는 temperature를 바꾸는 옵션이 없어서, Ollama 서버에 직접 요청을 보내요. Docker와 데이터베이스 3강에서 쓴 `curl`이에요. 끝의 `uv run python -m json.tool --no-ensure-ascii`는 한 줄로 온 JSON을 줄을 나눠 보기 좋게 찍고, 한글을 `\uC6B0`처럼 바꾸지 않고 그대로 보여 줘요.
 
 ```bash
 curl -s http://localhost:11434/api/chat -d '{
@@ -190,7 +221,7 @@ curl -s http://localhost:11434/api/chat -d '{
   "messages": [{"role": "user", "content": "우리 카페 새 메뉴 이름을 하나만 지어 주세요. 이름만 답하세요."}],
   "stream": false,
   "options": {"temperature": 0, "seed": 7}
-}' | python3 -m json.tool --no-ensure-ascii
+}' | uv run python -m json.tool --no-ensure-ascii
 ```
 
 ```
@@ -213,7 +244,13 @@ curl -s http://localhost:11434/api/chat -d '{
 }
 ```
 
-`temperature`를 0으로 두고 세 번 보내면 같은 이름이 나와요. 1.2로 바꿔 세 번 보내면 매번 달라져요.
+이 요청을 세 번 보내면 같은 이름이 나와요. 이번에는 `options` 줄을 아래처럼 바꿔요. `temperature`를 1.2로 올리고 `"seed": 7`은 지워요.
+
+```json
+  "options": {"temperature": 1.2}
+```
+
+세 번 보내면 이름이 매번 달라져요. 아래는 두 경우 모두 `seed` 없이 받은 기록이에요.
 
 ```
 temperature 0 · 1번째: 바닐리아
@@ -223,6 +260,8 @@ temperature 1.2 · 1번째: 자몽시원
 temperature 1.2 · 2번째: 바나나 브라운지
 temperature 1.2 · 3번째: 라벤더 민트
 ```
+
+`seed`는 무작위로 고르기를 어디서 시작할지 정하는 번호예요. `"seed": 7`을 남겨 두면 1.2여도 후보를 고르는 순서가 같아서 세 번 다 같은 이름이 나와요. Ollama 문서도 `seed`를 정하면 같은 프롬프트에 같은 글을 만든다고 적어요(2026-12-22 확인).
 
 ### 5. 지어낸 답 보기
 
@@ -248,6 +287,23 @@ ollama run qwen3:4b-instruct-2507-q4_K_M "합정동 우리 카페 영업시간�
 
 한 줄 덧붙여서 모른다고 답하게 할 수는 있어요. 하지만 그렇다고 맞는 답을 알게 되지는 않아요. 맞는 답을 하게 하려면 매뉴얼을 찾아서 프롬프트에 넣어 줘야 해요. 그게 RAG 과목이에요.
 
+### 6. 컨텍스트 창 크기 보기
+
+5번에서 물어본 뒤 몇 분 안에 쳐 보세요. 모델이 메모리에서 내려가면 목록이 비어요.
+
+```bash
+ollama ps
+```
+
+```
+NAME                             ID              SIZE      PROCESSOR          CONTEXT    RUNNER      UNTIL
+qwen3:4b-instruct-2507-q4_K_M    7d17a4cf14ec    3.6 GB    29%/71% CPU/GPU    4096       llamacpp    4 minutes from now
+```
+
+`CONTEXT`가 지금 열어 둔 창이에요. 이 컴퓨터에서는 질문, 앞 대화, 자료, 답을 모두 합쳐 4096토큰까지 볼 수 있어요. Ollama는 그래픽 메모리가 크면 창을 더 크게 열어요. 24GB부터 32768, 48GB부터 262144예요([Ollama 문서](https://docs.ollama.com/context-length), 2026-12-22 확인). 내 숫자가 4096이 아니어도 괜찮아요. 이 과목에서 말하는 4096 자리에 내 값을 넣어 읽어요.
+
+`ollama show qwen3:4b-instruct-2507-q4_K_M`의 `context length`는 이 모델이 가장 크게 열 수 있는 창이고 262144예요. 창을 크게 열수록 메모리를 많이 써서, 받은 컴퓨터에 맞춰 작게 여는 거예요.
+
 ## 명령어 요약
 
 | 명령 | 하는 일 |
@@ -256,7 +312,8 @@ ollama run qwen3:4b-instruct-2507-q4_K_M "합정동 우리 카페 영업시간�
 | `ollama run 모델 "질문"` | 한 번 묻고 답을 받아요. 따옴표를 빼면 대화 창이 열려요(`/bye`로 나가기) |
 | `ollama run 모델 --verbose "질문"` | 토큰 수와 속도를 함께 보여 줘요 |
 | `ollama list` | 받아 둔 모델 목록 |
-| `ollama ps` | 지금 메모리에 올라온 모델 |
+| `ollama ps` | 지금 메모리에 올라온 모델과 열어 둔 창 크기(`CONTEXT`) |
+| `ollama show 모델` | 모델 크기와 가장 크게 열 수 있는 창 |
 | `curl http://localhost:11434/api/chat -d '...'` | 서버에 직접 요청해서 `temperature` 같은 옵션을 정해요 |
 
 ## 문제 해결
@@ -265,7 +322,7 @@ ollama run qwen3:4b-instruct-2507-q4_K_M "합정동 우리 카페 영업시간�
 | --- | --- | --- |
 | `Error: could not connect to ollama server, run 'ollama serve' to start it` | Ollama 서버가 꺼져 있어요 | macOS는 `brew services start ollama`, Windows는 시작 메뉴에서 Ollama를 켜요 |
 | `Error: pull model manifest: file does not exist` | 받지 않은 모델 이름이에요 | `ollama list`로 이름을 확인하고 `ollama pull`로 받아요 |
-| 답이 아주 느려요 | 메모리가 모자라 디스크를 같이 써요 | 다른 프로그램을 닫거나 더 작은 모델(`qwen3:1.7b`)을 받아요 |
+| 답이 아주 느려요 | 메모리가 모자라 디스크를 같이 써요 | 다른 프로그램을 닫아요. 그래도 느리면 더 작은 `qwen3:1.7b`를 받아요. 답하기 전에 생각 글을 쓰는 판이라 `ollama run --think=false qwen3:1.7b "질문"`으로 꺼요. 답과 토큰 수는 교안과 달라지고, 다음 강의부터 코드의 `MODEL`도 이 이름으로 바꿔야 해요 |
 
 ## 강사용
 
@@ -281,7 +338,7 @@ python3 ../tools/fill_llm_responses.py 138-llm-how-it-works
 
 `gen_responses.py`가 `tools/out/138-NN.txt`를 만들고, `fill_llm_responses.py`가 README의 `⟦응답 대기: 138-NN⟧` 줄을 그 내용으로 바꿔요.
 
-슬라이드에만 쓰는 출력(`ollama list`, `ps`, `show`, 소개 문구 세 벌, 계산 질문, 답의 토큰 조각)은 `tools/gen_slides_extra.py`가 `tools/out/138-13.txt`~`138-18.txt`로 받아요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
+슬라이드에만 쓰는 출력(`ollama list`, `ps`, `show`, 소개 문구 세 벌, 계산 질문, 답의 토큰 조각)은 `tools/gen_slides_extra.py`가 `tools/out/138-13.txt`~`138-18.txt`로 받아요. 슬라이드 원본은 `tools/gen.py`가, 실습 칸은 `tools/practice.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
 
 ```bash
 uv run --with ollama tools/gen_slides_extra.py
@@ -301,6 +358,6 @@ node ../tools/export.js slides llm-how-it-works-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: FastAPI 2강 · HTTP와 REST 기초](../130-http-rest) · [커리큘럼](../README.md) · [다음: LLM API와 프롬프팅 2강 · 파이썬에서 모델 부르기 →](../139-llm-first-call)
+[← 이전: FastAPI 3강 · 재시도와 중복 방지](../178-retry-idempotency) · [커리큘럼](../README.md) · [다음: LLM API와 프롬프팅 2강 · 파이썬에서 모델 부르기 →](../139-llm-first-call)
 
 <!-- /curriculum:nav -->

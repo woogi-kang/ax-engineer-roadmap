@@ -1,0 +1,6 @@
+$ uv run try_price.py
+Traceback (most recent call last):
+  File "/Users/haneul/cafe-report/try_price.py", line 4, in <module>
+    assert pay(10000) == 9000
+           ^^^^^^^^^^^^^^^^^^
+AssertionError

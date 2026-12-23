@@ -130,7 +130,7 @@ o.append(pb)
 o.append(p(f"position:absolute;left:{TX}px;top:{760 + max(pah, pbh) + 12}px;font-size:21px;color:{SUB};white-space:nowrap", "보내는 동안", fade(3)))
 o.append(p(f"position:absolute;left:{TX + 330}px;top:{760 + max(pah, pbh) + 12}px;font-size:21px;color:{SUB};white-space:nowrap", "평소", fade(3)))
 o.append(tag(TX, 700, "보내는 동안 버튼을 막아 두 번 주문을 막아요", OKC, 3, 24, w=520, lead=False))
-W("min2", o, "두 번째 파일은 components/OrderForm.tsx예요. 장바구니를 읽어야 하니 \"use client\" 컴포넌트예요. 12강에서 배운 useActionState에 placeOrder와 처음 값을 넘기면 세 가지를 돌려줘요. state는 placeOrder가 돌려준 값, formAction은 form의 action에 넘길 함수, pending은 보내는 중인지예요. 주문하기 버튼은 pending일 때 막히고 글자가 주문하는 중...으로 바뀌어요. 손님이 두 번 눌러도 주문이 두 번 들어가지 않아요. 접어 둔 줄의 숨은 칸, 이름 칸, 오류 문구는 3파트에서 봐요." + FOLD + " 오른쪽 아래 두 버튼은 실제 캡처예요. 보내는 동안의 모습은 요청을 1.5초 늦춰 찍었어요.")
+W("min2", o, "두 번째 파일은 components/OrderForm.tsx예요. 장바구니를 읽어야 하니 \"use client\" 컴포넌트예요. 12강에서 배운 useActionState에 sendOrder와 처음 값을 넘기면 세 가지를 돌려줘요. sendOrder는 placeOrder를 부르고 그 답을 그대로 돌려주는 함수예요. 주문이 들어가면 장바구니도 비워요(14쪽). state는 placeOrder가 돌려준 값, formAction은 form의 action에 넘길 함수, pending은 보내는 중인지예요. 주문하기 버튼은 pending일 때 막히고 글자가 주문하는 중...으로 바뀌어요. 손님이 두 번 눌러도 주문이 두 번 들어가지 않아요. 접어 둔 줄의 숨은 칸, 이름 칸, 오류 문구는 3파트에서 봐요." + FOLD + " 오른쪽 아래 두 버튼은 실제 캡처예요. 보내는 동안의 모습은 요청을 1.5초 늦춰 찍었어요.")
 
 o = [sec("min3")] + head(P2, "하늘로 주문하면 1번 주문이 orders.json에 들어가요")
 bd = Browser(96, 196, 640, "cart_done", url="localhost:3000/cart", h_css=300)
@@ -150,7 +150,7 @@ o.append(f'<div{rise(3)}>{td}</div>')
 o.append(label(1640, tdl(2), "이름 빈칸", ERRC, 3, 21, mono=False, bg="#1E1E1E"))
 o.append(label(1640, tdl(4), "하늘", OKC, 3, 21, mono=False, bg="#1E1E1E"))
 o.append(caption(910, "Server Action을 부르면 dev 터미널에 함수 이름과 받은 인자가 찍혀요. FormData는 {}로만 보여요", 4, SUB, 26))
-W("min3", o, "장바구니에 아메리카노 2잔과 모카 1잔을 담고, 이름을 비운 채 한 번, 하늘로 한 번 주문했어요. 화면에 1번 주문을 받았어요와 주문 현황 보기 링크가 나와요. 다른 터미널에서 /api/orders를 curl로 열면 주문이 하나 들어 있어요. 이름과 가격, 합계 14500원은 서버가 채웠어요. npm run dev 터미널에는 POST /cart 줄 밑에 placeOrder를 부른 줄이 찍혀요. 첫 인자는 앞의 결과(prevState)라서 처음에는 {\"message\":\"\"}이고, 두 번째에는 이름 빈칸 오류가 들어 있어요. FormData는 {}로만 보여요." + SHOT + TERM + " curl 줄은 터미널 폭에서 접혀 보여요. 만든 곳은 3112번 포트였고 명령은 수강생 기준 3000번으로 적었어요.")
+W("min3", o, "앞 강의에서 넣은 주문은 echo \"[]\" > data/orders.json으로 지우고 시작했어요. 장바구니에 아메리카노 2잔과 모카 1잔을 담고, 이름을 비운 채 한 번, 하늘로 한 번 주문했어요. 화면에 1번 주문을 받았어요와 주문 현황 보기 링크가 나와요. 다른 터미널에서 /api/orders를 curl로 열면 주문이 하나 들어 있어요. 이름과 가격, 합계 14500원은 서버가 채웠어요. npm run dev 터미널에는 POST /cart 줄 밑에 placeOrder를 부른 줄이 찍혀요. 첫 인자는 앞의 결과(prevState)라서 처음에는 {\"message\":\"\"}이고, 두 번째에는 이름 빈칸 오류가 들어 있어요. FormData는 {}로만 보여요." + SHOT + TERM + " curl 줄은 터미널 폭에서 접혀 보여요. 만든 곳은 3112번 포트였고 명령은 수강생 기준 3000번으로 적었어요.")
 
 # =====================================================================================================================
 # Part 3: one by one
@@ -178,7 +178,7 @@ o.append(arrow(400, 690, 400, 764, ACT, 3, 5, 18))
 o.append(label(560, 727, "JSON.stringify", ACT, 3, 22))
 hid = SP["cart3"]["hiddenHtml"]
 hid_chrome = '<input type="hidden" value="' + SP["cart3"]["hidden"] + '" name="items">'
-o.append(devtools(96, 774, 1728, "Elements", [ehtml("<form action=\"\" …>"), "  " + ehtml(hid_chrome)], 23, rise(3)))
+o.append(devtools(96, 774, 1728, "Elements", [ehtml("<form …>"), "  " + ehtml(hid_chrome)], 23, rise(3)))
 o.append(why("FormData에는 글자만 담겨서 배열은 JSON 글자로 바꿔 실어요", 4))
 W("hidden", o, "장바구니는 브라우저에 있으니 폼에 실어서 보내야 해요. FormData의 값은 글자만 되니 배열을 자바스크립트 7강에서 배운 JSON.stringify로 글자로 바꿔 숨은 칸(type=\"hidden\") items의 value에 넣어요. 이름과 가격은 빼고 메뉴 번호(menuId)와 잔 수(qty)만 골라 담아요. 이름과 가격은 서버가 메뉴에서 다시 찾을 거라서예요. 개발자 도구의 Elements에서 보면 숨은 칸에 [{\"menuId\":1,\"qty\":2},{\"menuId\":3,\"qty\":1}]이 들어 있어요. 손님이 +나 −를 누르면 items가 바뀌고 이 값도 같이 바뀌어요." + DEVT + " 위의 장바구니 값은 같은 화면의 localStorage(cart)에서 읽은 실제 값이에요.")
 
@@ -254,8 +254,8 @@ o.append(tag(1200, ec.cy(row_of(ec, 62)) + 140, "다른 오류는 다시 던져�
 o.append(ec.tint(3, row_of(ec, 62), 1, GRAY, 0.25))
 W("soldout", o, "addOrder는 품절 메뉴를 만나면 OrderError를 던져요. placeOrder는 그 오류를 catch로 잡아서 error.message를 message로 돌려줘요. 이름도 같이 돌려줘서 이름 칸에 적은 이름이 남아요. OrderError가 아닌 오류, 예를 들어 파일을 못 읽는 오류는 손님이 고칠 수 없으니 다시 던져서 4강의 error.tsx가 보여 주게 둬요. 오른쪽은 라떼(품절)와 모카를 바다 이름으로 보냈을 때 placeOrder가 실제로 돌려준 값이에요. orderId가 없으니 장바구니도 그대로예요." + STATE)
 
-o = [sec("clear")] + head(P3, "orderId가 오면 useEffect가 장바구니를 비워요")
-ecl = edn("components/OrderForm.tsx", [(12, 12), None, (15, 19), None, (21, 24)], 96, 196, 1040, 20, tid="ecl")
+o = [sec("clear")] + head(P3, "주문이 들어가면 sendOrder가 장바구니를 비워요")
+ecl = edn("components/OrderForm.tsx", [(12, 13), None, (15, 19), None, (21, 24)], 96, 196, 1040, 20, tid="ecl")
 o.append(ecl.html())
 o.append(ecl.lsp(1, row_of(ecl, 15), 5))
 o.append(lspot_off(2))
@@ -270,9 +270,10 @@ for k, (st, t, n, c) in enumerate(NV):
     s_ = 634 / 560
     if c:
         o.append(ring(k + 1, 1190 + rr[0] * s_ - 10, y + 44 + rr[1] * s_ - 8, rr[2] * s_ + 20, rr[3] * s_ + 16, c, 5))
+o.append(tag(96, ecl.top + ecl.h + 50, "완료 화면은 장바구니가 비었을 때만 나와요. 새로 담으면 폼이 다시 나와요", ACT, 2, 26, lead=False))
 o.append(tag(1190, 900, "실패하면 orderId가 없어서 그대로 남아요", ERRC, 3, 24, lead=False))
 o.append(why("서버는 손님 브라우저의 장바구니를 못 만지니 결과를 받은 브라우저가 비워요", 3))
-W("clear", o, "주문이 들어가면 장바구니를 비워야 해요. 그런데 장바구니는 브라우저에 있어서 서버의 placeOrder가 비울 수 없어요. 그래서 placeOrder는 성공했을 때만 orderId를 돌려주고, OrderForm의 useEffect가 state.orderId를 보고 있다가 생기면 16강의 clear()를 불러요. 이름 빈칸이나 품절로 실패하면 orderId가 없으니 장바구니가 그대로 남아서 손님이 고쳐서 다시 보낼 수 있어요. orderId가 있으면 폼 대신 완료 문구와 주문 현황 링크를 보여 줘요. 오른쪽은 메뉴 막대의 장바구니 수예요." + FOLD + SHOT)
+W("clear", o, "주문이 들어가면 장바구니를 비워야 해요. 그런데 장바구니는 브라우저에 있어서 서버의 placeOrder가 비울 수 없어요. 그래서 placeOrder는 성공했을 때만 orderId를 돌려주고, OrderForm의 sendOrder가 그 답을 받아 orderId가 있으면 16강의 clear()를 불러요. 이름 빈칸이나 품절로 실패하면 orderId가 없으니 장바구니가 그대로 남아서 손님이 고쳐서 다시 보낼 수 있어요. 비우는 일을 useEffect에 두면 두 번째 주문을 못 해요. Next.js는 떠난 페이지를 숨겨 두었다가 돌아오면 state까지 그대로 다시 보여 주고, useEffect는 그때 또 돌아요. 1번 주문의 orderId가 남아 있어서 새로 담은 커피까지 지워져요. 완료 문구와 주문 현황 링크는 orderId가 있고 장바구니가 비었을 때만 보여 줘요. 새로 담아 오면 폼이 다시 나와요. 오른쪽은 메뉴 막대의 장바구니 수예요." + FOLD + SHOT)
 
 # =====================================================================================================================
 # Part 4: one flow, in the browser
@@ -342,10 +343,10 @@ lx, ly = bdn.pt(rl[0] + rl[2] / 2, rl[1] + rl[3] / 2)
 o.append(cursor(2, lx, ly))
 o.append(cursor_off(3))
 o.append(jcard(1060, 290, 764, "state", e(cart_post(1)), OKC, rise(1), 24))
-o.append(tag(1060, 520, "orderId가 있어서 폼 대신 완료 문구", OKC, 1, 24, lead=False))
-o.append(tag(1060, 570, "useEffect가 clear()를 불러 0잔", OKC, 1, 24, lead=False))
+o.append(tag(1060, 520, "orderId가 있고 장바구니가 비어서 완료 문구", OKC, 1, 24, lead=False))
+o.append(tag(1060, 570, "sendOrder가 clear()를 불러 0잔", OKC, 1, 24, lead=False))
 o.append(tag(1060, 700, "주문 현황 보기는 /orders로 가는 Link예요", QRY, 2, 24, lead=False))
-W("f4", o, "이번에는 1번 주문을 받았어요와 주문 현황 보기 링크가 나와요. state에 orderId 1이 들어왔으니 OrderForm이 폼 대신 완료 문구를 그리고, useEffect가 clear()를 불러 메뉴 막대가 장바구니 0잔이 됐어요. 목록 자리에는 CartList가 장바구니가 비어 있어요를 보여 줘요. 주문 현황 보기를 눌러 /orders로 가요." + SHOT + " 오른쪽 state는 그때 브라우저가 받은 실제 응답이에요.")
+W("f4", o, "이번에는 1번 주문을 받았어요와 주문 현황 보기 링크가 나와요. sendOrder가 orderId 1을 보고 clear()를 불러서 메뉴 막대가 장바구니 0잔이 됐어요. state에 orderId가 있고 장바구니가 비었으니 OrderForm은 폼 대신 완료 문구를 그려요. 목록 자리에는 CartList가 장바구니가 비어 있어요를 보여 줘요. 메뉴로 돌아가 새로 담으면 폼이 다시 나와서 한 번 더 주문할 수 있어요. 주문 현황 보기를 눌러 /orders로 가요." + SHOT + " 오른쪽 state는 그때 브라우저가 받은 실제 응답이에요.")
 
 o = [sec("f5", "magic")] + head(P4, "/orders는 5초마다 다시 받아서 가게가 바꾼 상태를 따라가요") + strip_(4)
 b1 = Browser(96, 300, 840, "orders1", url="localhost:3000/orders", h_css=270)

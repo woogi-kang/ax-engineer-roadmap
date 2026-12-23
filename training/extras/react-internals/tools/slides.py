@@ -169,14 +169,21 @@ W("w2", o, "수업에서 이런 일을 겪었어요. set을 부른 바로 다음
 o = [sec("b1")] + head(P[1], "버튼 한 번에 일어나는 일은 계기, 렌더, 커밋, 그리고 effect예요")
 SX, STY, SWD, SH, SG = 96, 300, 300, 200, 57
 STG = [("① 계기", "set 함수가 불려요", STC), ("② 렌더", "컴포넌트 함수를<br>다시 불러요", RND), ("③ 커밋", "바뀐 DOM만<br>고쳐요", CMT),
-       ("④ 그리기", "브라우저가<br>화면에 칠해요", GRAY), ("⑤ effect", "그린 다음<br>바깥과 맞춰요", FX)]
-for k, (t, s, c) in enumerate(STG):
+       ("그리기", "브라우저가 화면에 칠해요", GRAY), ("④ effect", "React가 불러 탭 제목 같은 바깥을 맞춰요", FX)]
+for k, (t, s, c) in enumerate(STG[:3]):
     x = SX + k * (SWD + SG)
     o.append(stage(x, STY, SWD, SH, t, s, c, 1 + k, tid=f"st{k}"))
     if k:
         o.append(arrow(x - SG + 8, STY + SH / 2, x - 10, STY + SH / 2, GRAY, 1 + k, 5, 16))
+# after the commit the road forks: painting and effect have no fixed order (reference/react/useEffect, Caveats)
+FKX, FKW, FKH = SX + 3 * (SWD + SG) + 60, 1824 - (SX + 3 * (SWD + SG) + 60), 140
+for k, y in ((3, 210), (4, 450)):
+    t, s, c = STG[k]
+    o.append(stage(FKX, y, FKW, FKH, t, s, c, 4, tid=f"st{k}"))
+    o.append(arrow(SX + 2 * (SWD + SG) + SWD + 10, STY + SH / 2, FKX - 12, y + FKH / 2, c, 4, 5, 16))
+o.append(p(f"position:absolute;left:{FKX}px;top:381px;width:{FKW}px;text-align:center;font-size:25px;font-weight:700;color:{INK}", "어느 쪽이 먼저인지는 정해져 있지 않아요", fade(5)))
 # who does it
-for (a, b, txt, c, od) in ((1, 2, "React가 해요", BL, 6), (3, 3, "브라우저", GRAY, 6), (4, 4, "React가 불러요", FX, 6)):
+for (a, b, txt, c, od) in ((1, 2, "React가 해요", BL, 6),):
     x1, x2 = SX + a * (SWD + SG), SX + b * (SWD + SG) + SWD
     o.append(f'<div{fade(od)} style="position:absolute;left:{x1}px;top:{STY + SH + 24}px;width:{x2 - x1}px;height:14px;border:3px solid {c};border-top:none;border-radius:0 0 10px 10px;box-sizing:border-box"></div>')
     o.append(p(f"position:absolute;left:{x1}px;top:{STY + SH + 50}px;width:{x2 - x1}px;text-align:center;font-size:24px;font-weight:700;color:{c}", txt, fade(od)))
@@ -184,10 +191,11 @@ for (a, b, txt, c, od) in ((1, 2, "React가 해요", BL, 6), (3, 3, "브라우�
 AN = [("주문이 들어와요", STC), ("설계도를 새로 그려요", RND), ("바뀐 곳만 공사해요", CMT), ("문을 열어요", GRAY), ("간판 불을 켜요", FX)]
 o.append(p(f"position:absolute;left:96px;top:{STY + SH + 130}px;font-size:24px;font-weight:700;color:{GRAY}", "비유하면", fade(7)))
 for k, (t, c) in enumerate(AN):
-    x = SX + k * (SWD + SG)
-    o.append(p(f"position:absolute;left:{x}px;top:{STY + SH + 176}px;width:{SWD}px;text-align:center;padding:16px 0;border-radius:12px;background:#FFFFFF;border:2px dashed {c};font-size:26px;font-weight:700;color:{c}", t, fade(7)))
-o.append(caption(870, "렌더는 계산이고 커밋이 실제 공사예요. 이 구분이 오늘 덱의 뼈대예요", 8, color=INK))
-W("b1", o, "버튼 한 번에 React 안팎에서 일어나는 일을 다섯 칸으로 그렸어요. 첫째는 계기예요. set 함수가 불려서 state가 바뀌면 React가 다시 그릴 일이 생겨요. 둘째는 렌더예요. React가 컴포넌트 함수를 다시 불러서 새 화면 설명서를 받아요. 셋째는 커밋이에요. 지난 설명서와 견줘서 바뀐 DOM만 고쳐요. 넷째는 브라우저가 고쳐진 DOM을 화면에 칠하는 일이에요. 다섯째로 React가 effect를 불러서 탭 제목이나 타이머 같은 바깥을 맞춰요. 비유하면 렌더는 설계도를 새로 그리는 일, 커밋은 바뀐 곳만 실제로 공사하는 일이에요. 설계도는 얼마든지 다시 그려도 되지만 공사는 꼭 필요한 곳만 해요.")
+    x, w_ = (SX + k * (SWD + SG), SWD) if k < 3 else (FKX + (k - 3) * (FKW / 2 + 9), FKW / 2 - 9)
+    o.append(p(f"position:absolute;left:{x:.0f}px;top:{STY + SH + 176}px;width:{w_:.0f}px;text-align:center;padding:16px 0;border-radius:12px;background:#FFFFFF;border:2px dashed {c};font-size:26px;font-weight:700;color:{c}", t, fade(7)))
+o.append(caption(800, "클릭이나 글자 치기로 바뀌면 effect가 그리기보다 먼저 돌 수 있어요. 그래서 effect에 무거운 일을 넣으면 화면도 늦어요", 8, color=FX, size=29))
+o.append(caption(880, "렌더는 계산이고 커밋이 실제 공사예요. 이 구분이 오늘 덱의 뼈대예요", 9, color=INK))
+W("b1", o, "버튼 한 번에 React 안팎에서 일어나는 일을 그렸어요. 첫째는 계기예요. set 함수가 불려서 state가 바뀌면 React가 다시 그릴 일이 생겨요. 둘째는 렌더예요. React가 컴포넌트 함수를 다시 불러서 새 화면 설명서를 받아요. 셋째는 커밋이에요. 지난 설명서와 견줘서 바뀐 DOM만 고쳐요. 커밋 다음에는 두 가지 일이 남아요. 브라우저는 고쳐진 DOM을 화면에 칠하고, React는 넷째로 effect를 불러 탭 제목이나 타이머 같은 바깥을 맞춰요. 둘 가운데 어느 쪽이 먼저인지는 정해져 있지 않아요. 클릭이나 글자 치기로 바뀌면 effect가 먼저 돌 수 있어요. 그때 effect에 오래 걸리는 계산을 넣으면 화면도 그만큼 늦게 바뀌어요. React 9강에서 말한 그린 다음은 화면의 HTML을 고친 다음, 곧 커밋 다음이라는 뜻이에요. 비유하면 렌더는 설계도를 새로 그리는 일, 커밋은 바뀐 곳만 실제로 공사하는 일이에요. 설계도는 얼마든지 다시 그려도 되지만 공사는 꼭 필요한 곳만 해요.")
 
 o = [sec("b2")] + head(P[1], "UI = f(state): 화면은 state를 넣으면 나오는 함수의 결과예요")
 o.append(p(f"position:absolute;left:96px;top:210px;width:1000px;font-family:{MONO};font-size:72px;font-weight:700;color:{INK}", f'UI = <span style="color:{RND}">f</span>(<span style="color:{STC}">state</span>)', SLAM(1)))
@@ -342,12 +350,12 @@ o.append(arrow(1428, 290 + hs1 / 2 + 14, 1466, 290 + hs1 / 2 + 14, GRAY, 1, 5, 1
 hs2, s2 = shot(1474, 290, 350, "type-2", 76, rise(1), w_css=200)
 o.append(s2)
 sy = 290 + 14
-o.append(box(3, 1474 + 14 + 8 * SC - 5, sy + 30 * SC - 5, 185 * SC + 10, 21 * SC + 4, RED, 4, 6))
-o.append(box(2, 1474 + 14 + 8 * SC - 5, sy + 51 * SC + 1, 185 * SC + 10, 21 * SC + 4, GR, 4, 6))
-o.append(tag(1070, 290 + hs1 + 80, f'아래 칸(규칙 1): "{T2[1]}" 그대로', GR, 2, 28, lead=False))
-o.append(tag(1070, 290 + hs1 + 140, f'위 칸(규칙 2): 비었어요 (예전 input은 지워졌어요)', RED, 3, 28, lead=False))
+o.append(box(2, 1474 + 14 + 8 * SC - 5, sy + 29 * SC - 5, 153 * SC + 10, 21 * SC + 4, GR, 4, 6))
+o.append(box(3, 1474 + 14 + 8 * SC - 5, sy + 50 * SC + 1, 153 * SC + 10, 21 * SC + 4, RED, 4, 6))
+o.append(tag(1070, 290 + hs1 + 80, f'위 칸(규칙 1): "{T2[0]}" 그대로', GR, 2, 28, lead=False))
+o.append(tag(1070, 290 + hs1 + 140, '아래 칸(규칙 2): 비었어요 (예전 input은 지워졌어요)', RED, 3, 28, lead=False))
 o.append(caption(880, "종류가 바뀌면 그 아래 나무와 state가 통째로 사라져요", 4, color=INK))
-W("c2", o, "재조정의 규칙은 두 가지예요. 첫째, 같은 자리에 같은 종류의 태그나 컴포넌트가 오면 DOM과 state를 남기고 바뀐 속성만 고쳐요. 위 코드처럼 className만 바뀌면 input은 그대로 남아서 친 글자도 남아요. 둘째, 같은 자리에 다른 종류가 오면 옛것을 지우고 새로 만들어요. 아래 코드는 div와 section이 바뀌는데, 그러면 그 안의 input도 새로 만들어져서 친 글자가 사라져요. 실제로 두 칸에 샷 추가를 치고 넓게를 켰더니 위쪽 칸만 비었어요. 위쪽 칸이 규칙 2, 아래쪽 칸이 규칙 1이에요. 종류가 바뀌면 그 아래 나무와 state가 통째로 사라진다는 것을 기억해요." + REAL)
+W("c2", o, "재조정의 규칙은 두 가지예요. 첫째, 같은 자리에 같은 종류의 태그나 컴포넌트가 오면 DOM과 state를 남기고 바뀐 속성만 고쳐요. 위 코드처럼 className만 바뀌면 input은 그대로 남아서 친 글자도 남아요. 둘째, 같은 자리에 다른 종류가 오면 옛것을 지우고 새로 만들어요. 아래 코드는 div와 section이 바뀌는데, 그러면 그 안의 input도 새로 만들어져서 친 글자가 사라져요. 실제로 두 칸에 샷 추가를 치고 넓게를 켰더니 아래쪽 칸만 비었어요. 위쪽 칸이 규칙 1, 아래쪽 칸이 규칙 2예요. 종류가 바뀌면 그 아래 나무와 state가 통째로 사라진다는 것을 기억해요." + REAL)
 
 # --- list by position
 def list_col(x, y, names, color, order, w=300, h=74, gap=22, memo_at=None, ids=None, idcol=None):
@@ -526,7 +534,7 @@ o.append(arrow(1620, QY3 + 33, 1680, QY3 + 33, GRAY, 4, 4, 14))
 o.append(node(1694, QY3, 130, 66, "4", STC, None, 4, fs=30))
 o.append(tag(96, 280 + hc + 50, "두 경우 모두 Console의 렌더는 한 줄이에요", RND, 2, 27, lead=False))
 o.append(tag(96, 280 + hc + 100, "값으로: 세 번 다 '0 + 1'을 부탁해서 1", STC, 2, 26, lead=False))
-o.append(tag(96, 280 + hc + 145, "함수로: 앞 결과를 받아 이어서 1, 2, 3을 더해 4", STC, 4, 26, lead=False))
+o.append(tag(96, 280 + hc + 145, "함수로: 앞 결과에 1씩 세 번 더해 1에서 4", STC, 4, 26, lead=False))
 o.append(why("앞의 set 결과를 이어받아야 하면 값 대신 함수로 넘겨요", 5))
 W("s4", o, "set을 여러 번 부르면 React는 그때마다 렌더하지 않고, 부탁을 줄 세웠다가 이벤트 함수가 끝난 뒤 한 번에 렌더해요. 이것을 batching이라고 해요. 값으로 +3을 누르면 세 줄 모두 지금 사진의 count인 0을 보고 0 + 1을 부탁해요. 그래서 줄을 다 처리해도 1이고, 렌더도 한 번만 찍혔어요. 함수로 넘기면 React가 줄을 처리하면서 앞의 결과를 c로 넘겨줘요. 1에서 2, 2에서 3, 3에서 4가 되고, 이번에도 렌더는 한 번이에요. 앞의 결과를 이어받아야 할 때는 함수로 넘기는 이유예요." + REAL)
 
@@ -629,7 +637,7 @@ o.append(p(f"position:absolute;left:96px;top:906px;font-size:25px;color:{SUB}", 
 W("e1", o, "effect가 무엇인지 원리로 봐요. 화면에 보이는 것은 JSX로 적으면 React가 렌더와 커밋으로 알아서 맞춰요. 그런데 탭 제목, 타이머, 서버, localStorage는 React가 그리는 화면 바깥이에요. JSX로 적을 수가 없어요. effect는 렌더 결과에 맞춰 이 바깥을 맞춰 놓는 자리예요. 지금 count가 3이면 탭 제목도 3잔이어야 한다, 이렇게요. React 2강에서 고른 oxlint의 React 규칙 설명에도 effect는 React를 바깥 시스템과 맞추는 데 쓴다고 적혀 있어요. 그래서 effect는 바깥과 맞출 일이 있을 때만 써요." + " 영어 문장은 oxlint 1.97.0이 set-state-in-effect 규칙 설명으로 실제로 출력한 글이에요.")
 
 E1 = RES["effect"]["steps"][1]
-o = [sec("e2")] + head(P[6], "effect는 커밋하고 화면을 칠한 다음에 돌아요. 바뀌면 정리부터 해요")
+o = [sec("e2")] + head(P[6], "effect는 커밋 다음에 돌아요. 대괄호 값이 바뀌면 정리부터 해요")
 hc, cc = code(96, 280, 820, '''function Effect() {
   const [count, setCount] = useState(0);
   console.log("렌더", count);
@@ -646,15 +654,17 @@ hcon, con = console2(990, 236, 834, logs("effect", 1), 26, 66, rise(1))
 o.append(con)
 TY = 236 + hcon + 110
 AX, AW = 990, 834
-for k in range(4):
-    o.append(arrow(AX + k * 168 + 158, TY + 60, AX + (k + 1) * 168 - 2, TY + 60, GRAY, 3 + k, 3, 8))
-TLN = [("렌더 1", RND, "count 1로 실행"), ("커밋", CMT, "버튼 글자 1잔"), ("그리기", GRAY, "화면에 보임"), ("정리 0", FX, "지난 effect 정리"), ("effect 1", FX, "탭 제목 1잔")]
+TLN = [("렌더 1", RND, "count 1로 실행"), ("커밋", CMT, "버튼 글자 1잔"), ("정리 0", FX, "지난 effect 정리"), ("effect 1", FX, "탭 제목 1잔")]
+for k in range(3):
+    o.append(arrow(AX + k * 212 + 200, TY + 50, AX + (k + 1) * 212 - 2, TY + 50, GRAY, 3 + k, 3, 8))
 for k, (t, c, s) in enumerate(TLN):
-    x = AX + k * 168
-    o.append(node(x, TY, 156, 120, t, c, None, 2 + k, fs=24, mono=False))
-    o.append(p(f"position:absolute;left:{x}px;top:{TY + 136}px;width:156px;text-align:center;font-size:20px;line-height:1.35;color:{SUB}", s, fade(2 + k)))
-o.append(tag(990, TY + 240, "정리는 지난 렌더의 사진(0)을 들고 있어요", FX, 6, 26, lead=False))
-W("e2", o, "effect가 언제 도는지 시간 순서로 봐요. 버튼을 한 번 누르면 Console에 렌더 1, 정리 0, effect 1 순서로 찍혔어요. 먼저 count가 1인 렌더가 돌고, React가 커밋해서 버튼 글자를 1잔으로 고치고, 브라우저가 화면을 칠해요. 그다음 대괄호 안의 count가 바뀌었으니 effect를 다시 돌려야 해요. 그 전에 지난 effect가 돌려준 정리 함수를 먼저 불러요. 정리 함수는 지난 렌더의 사진을 들고 있어서 0을 찍어요. 마지막으로 새 effect가 count 1로 돌아 탭 제목을 1잔으로 맞춰요." + REAL)
+    x = AX + k * 212
+    o.append(node(x, TY, 198, 100, t, c, None, 2 + k, fs=26, mono=False))
+    o.append(p(f"position:absolute;left:{x}px;top:{TY + 114}px;width:198px;text-align:center;font-size:21px;line-height:1.35;color:{SUB}", s, fade(2 + k)))
+# painting comes some time after the commit, before or after the effect: a dashed band, no arrow
+o.append(p(f"position:absolute;left:{AX + 2 * 212}px;top:{TY + 164}px;width:410px;box-sizing:border-box;padding:12px 0;text-align:center;border-radius:12px;border:3px dashed {GRAY};background:#FFFFFF;font-size:23px;font-weight:700;color:{GRAY}", "그리기는 이 앞이나 뒤에 와요", fade(6)))
+o.append(tag(990, TY + 262, "정리는 지난 렌더의 사진(0)을 들고 있어요", FX, 7, 26, lead=False))
+W("e2", o, "effect가 언제 도는지 시간 순서로 봐요. 버튼을 한 번 누르면 Console에 렌더 1, 정리 0, effect 1 순서로 찍혔어요. 먼저 count가 1인 렌더가 돌고, React가 커밋해서 버튼 글자를 1잔으로 고쳐요. 그다음 대괄호 안의 count가 바뀌었으니 effect를 다시 돌려야 해요. 그 전에 지난 effect가 돌려준 정리 함수를 먼저 불러요. 정리 함수는 지난 렌더의 사진을 들고 있어서 0을 찍어요. 마지막으로 새 effect가 count 1로 돌아 탭 제목을 1잔으로 맞춰요. 브라우저가 화면을 칠하는 때는 점선으로 그렸어요. 커밋 다음인 것만 정해져 있고, effect보다 앞일 때도 뒤일 때도 있어요. 작은 예제를 개발 서버에 띄워 Chromium에서 재 보니, 버튼을 누른 20번은 모두 effect가 먼저였고, 페이지를 처음 연 20번 가운데 18번은 그리기가 먼저였어요. effect에서 0.3초 걸리는 계산을 했더니 화면도 0.3초 늦게 바뀌었어요." + REAL)
 
 ES = RES["effect&strict=1"]["steps"][0]
 o = [sec("e3")] + head(P[6], "개발 중 StrictMode는 처음에 effect를 한 번 정리하고 다시 돌려 봐요")
@@ -728,7 +738,7 @@ o.append(cpu)
 o.append(p(f"position:absolute;left:96px;top:646px;font-size:24px;font-weight:700;color:{GRAY}", "push로 담기, 새 배열로 담기 순서로 누름", fade(3)))
 o.append(tag(96, 690 + hpu + 30, "새 배열로 담자 2가 찍혀요. push가 몰래 넣은 라떼가 이제야 보여요", RED, 4, 25, lead=False))
 o.append(p(f"position:absolute;left:1000px;top:780px;width:824px;font-size:25px;line-height:1.5;color:{SUB}", "React는 Object.is로 지난 값과 같은지 견줘요. <br>배열과 객체는 안의 내용이 아니라<br>같은 상자인지를 봐요.", fade(5)))
-W("p2", o, "React 9강에서 push로 고친 배열은 화면이 그대로라고 배웠어요. 까닭은 set 함수가 하는 비교에 있어요. React는 새 값이 지난 값과 같으면 렌더를 건너뛰어요. 이때 Object.is로 견주는데, <br>배열과 객체는 안의 내용이 아니라<br>같은 상자인지를 봐요. push는 같은 상자 A에 라떼를 넣고 같은 상자 A를 다시 넘겨서, React는 바뀐 게 없다고 판단해요. 실제로 push로 담기를 누르면 렌더가 찍히지 않았어요. 그다음 새 배열로 담기를 누르면 새 상자 B라서 렌더가 돌고, 2잔이 찍혔어요. push가 몰래 넣은 라떼가 그제야 화면에 보인 거예요." + REAL)
+W("p2", o, "React 9강에서 push로 고친 배열은 화면이 그대로라고 배웠어요. 까닭은 set 함수가 하는 비교에 있어요. React는 새 값이 지난 값과 같으면 렌더를 건너뛰어요. 이때 Object.is로 견주는데, 배열과 객체는 안의 내용이 아니라 같은 상자인지를 봐요. push는 같은 상자 A에 라떼를 넣고 같은 상자 A를 다시 넘겨서, React는 바뀐 게 없다고 판단해요. 실제로 push로 담기를 누르면 렌더가 찍히지 않았어요. 그다음 새 배열로 담기를 누르면 새 상자 B라서 렌더가 돌고, 2잔이 찍혔어요. push가 몰래 넣은 라떼가 그제야 화면에 보인 거예요." + REAL)
 
 LP = RES["loop"]["steps"][0]
 lp_rows = logs("loop", 0)
@@ -749,8 +759,8 @@ o.append(f'<svg{WIPE(2)} viewBox="0 0 1920 1080" style="position:absolute;left:0
 hcon, con = console2(96, 560, 1728, [[r[0], r[1].split(" but useEffect")[0] + " …", r[2], 1] for r in lp_rows[:1]], 22, 64, rise(3))
 o.append(con)
 o.append(p(f"position:absolute;left:96px;top:516px;font-size:24px;font-weight:700;color:{GRAY}", f"Console: 1.5초 동안 같은 오류가 {LP.get('logs_total', len(LP['logs'])) - 3}번 넘게 찍혀요", fade(3)))
-o.append(p(f"position:absolute;left:96px;top:{560 + hcon + 40}px;width:1728px;font-size:27px;color:{INK}", "고치기: 대괄호에 언제 다시 돌지 적고, 다음 값은 렌더 중에 계산할 수 있는지 먼저 봐요", fade(4)))
-W("p3", o, "effect는 대괄호가 없으면 렌더할 때마다 돌아요. 그 effect 안에서 set을 부르면 다음 렌더가 오고, 렌더가 끝나면 effect가 또 돌고, 또 set을 불러요. 렌더, 커밋, effect, set이 끝없이 이어지는 거예요. React는 이것도 한도를 두고 Maximum update depth exceeded 오류를 띄워요. 실제로 열어 두었더니 1.5초 동안 같은 오류가 천 번 넘게 찍혔어요. 대괄호에 언제 다시 돌지 적어요. 그 전에 이 값이 정말 effect로 맞출 일인지, 렌더 중에 계산하면 되는 값인지 먼저 봐요." + REAL)
+o.append(p(f"position:absolute;left:96px;top:{560 + hcon + 40}px;width:1728px;font-size:27px;color:{INK}", "고치기: 오류를 찍을 뿐 멈추지 않아요. 대괄호에 언제 다시 돌지 적고 새로고침해요", fade(4)))
+W("p3", o, "effect는 대괄호가 없으면 렌더할 때마다 돌아요. 그 effect 안에서 set을 부르면 다음 렌더가 오고, 렌더가 끝나면 effect가 또 돌고, 또 set을 불러요. 렌더, 커밋, effect, set이 끝없이 이어지는 거예요. React는 Maximum update depth exceeded 오류를 찍지만, 28쪽과 달리 멈추지는 않아요. 그대로 두면 계속 돌아서 탭이 느려져요. 실제로 열어 두었더니 1.5초 동안 같은 오류가 천 번 넘게 찍혔어요. 대괄호에 언제 다시 돌지 적고 페이지를 새로 고쳐요. 그 전에 이 값이 정말 effect로 맞출 일인지, 렌더 중에 계산하면 되는 값인지 먼저 봐요." + REAL)
 
 # =====================================================================================================================
 # 9. real situations
@@ -768,20 +778,20 @@ for k, (t, c, s) in enumerate(EV):
 o.append(f'<div{fade(5)} style="position:absolute;left:{AX + 4 * 248 - 10}px;top:{AY - 214}px;width:{248 + 220 + 20}px;height:150px;border:3px dashed {STC};border-radius:16px"></div>')
 o.append(p(f"position:absolute;left:{AX + 4 * 248}px;top:{AY - 260}px;font-size:24px;font-weight:700;color:{STC}", "batching: set 둘에 렌더 한 번", fade(5)))
 o.append(p(f"position:absolute;left:96px;top:250px;width:900px;font-size:26px;line-height:1.5;color:{SUB}", "첫 렌더는 데이터 없이 돌아요. 그래서 loading이 처음부터 true여야 해요.", fade(1)))
-o.append(caption(820, "effect는 화면을 그린 뒤에 돌아서, 첫 화면은 늘 '데이터 없는 렌더'예요", 8, color=FX))
-o.append(note(96, 890, 1728, "try가 async 함수 밖에서 왜 오류를 못 잡는지는 자바스크립트 실행 순서 이야기라서 번외 「JavaScript 런타임과 비동기의 원리」에서 다뤄요.", GRAY, 24, fade(8)))
-W("x1", o, "React 14강에서 만든 메뉴 불러오기를 오늘의 그림으로 다시 읽어요. 첫 렌더는 데이터 없이 돌아요. loading은 true, menus는 빈 배열이에요. 커밋으로 불러오는 중 글자가 화면에 나오고, 화면을 칠한 다음에 effect가 돌아 fetch를 시작해요. 서버가 답하면 setMenus와 setLoading을 부르는데, batching 덕분에 렌더는 한 번만 돌아요. 렌더 2에서 loading은 false, menus는 4개라서 메뉴 카드가 그려져요. effect는 그린 뒤에 돌기 때문에 첫 화면은 늘 데이터 없는 렌더예요. 그래서 loading을 처음부터 true로 시작했어요. try가 async 함수 밖에서 오류를 못 잡은 일은 자바스크립트가 코드를 실행하는 순서의 이야기라서 번외 「JavaScript 런타임과 비동기의 원리」에서 다뤄요.")
+o.append(caption(820, "fetch는 커밋 다음 effect에서 시작해요. 그래서 첫 렌더에는 늘 데이터가 없어요", 8, color=FX))
+o.append(note(96, 890, 1728, "await 없이 부른 async 함수의 오류를 밖의 try가 왜 못 잡는지는 번외 「JavaScript 런타임과 비동기의 원리」에서 다뤄요.", GRAY, 24, fade(8)))
+W("x1", o, "React 14강에서 만든 메뉴 불러오기를 오늘의 그림으로 다시 읽어요. 첫 렌더는 데이터 없이 돌아요. loading은 true, menus는 빈 배열이에요. 커밋으로 화면의 HTML에 불러오는 중 글자가 들어가고, 그다음 effect가 돌아 fetch를 시작해요. 서버가 답하면 setMenus와 setLoading을 부르는데, batching 덕분에 렌더는 한 번만 돌아요. 렌더 2에서 loading은 false, menus는 4개라서 메뉴 카드가 그려져요. fetch는 첫 렌더와 커밋이 끝난 다음에야 시작하니 첫 렌더에는 늘 데이터가 없어요. 그래서 loading을 처음부터 true로 시작했어요. await 없이 부른 async 함수의 오류를 밖의 try가 못 잡은 까닭은 번외 「JavaScript 런타임과 비동기의 원리」에서 다뤄요.")
 
 o = [sec("x2")] + head(P[8], "검색창에 '라' 한 글자를 치면 React 안에서 일어나는 일")
-STEPS = [("① 계기", STC, "onChange에서 setKeyword(\"라\")"), ("② 렌더", RND, "MenuList를 다시 불러 filter로 shown 계산"),
+STEPS = [("① 계기", STC, "onChange에서 setKeyword(\"라\")"), ("② 렌더", RND, "MenuList를 다시 불러 filter로 shown 계산. 그 아래 MenuCard도 다시 불러요"),
          ("③ 재조정", CMP, "key로 카드끼리 짝: 라떼는 그대로, 나머지는 빠짐"), ("④ 커밋", CMT, "빠진 카드 DOM만 떼어 내요. 남은 카드와 입력칸은 손대지 않아요"),
-         ("⑤ effect", FX, "[keyword]가 바뀌었으니 탭 제목을 '라 검색'으로")]
+         ("⑤ effect", FX, "[keyword]가 바뀌었으니 탭 제목을 '라 찾는 중 - 우리 카페'로")]
 for k, (t, c, s) in enumerate(STEPS):
     y = 230 + k * 138
     o.append(f'<div{rise(1 + k)} style="position:absolute;left:96px;top:{y}px;width:1728px;height:116px;box-sizing:border-box;border-radius:14px;background:#FFFFFF;border:2px solid {LINE};border-left:10px solid {c};display:flex;align-items:center;gap:36px;padding:0 34px">'
              + p(f"width:200px;flex:none;font-size:32px;font-weight:900;color:{c}", t) + p(f"font-size:28px;color:{INK}", e(s)) + '</div>')
 o.append(caption(940, "입력칸 글자가 유지되는 건, 입력칸이 같은 자리에 같은 종류로 남아 있어서예요", 6, color=INK, size=28))
-W("x2", o, "React 11강의 검색창에 라를 한 글자 쳤을 때 React 안에서 일어나는 일을 오늘 배운 다섯 단계로 따라가요. onChange가 setKeyword를 불러 다음 렌더를 부탁해요. React는 MenuList를 다시 불러 filter로 shown을 새로 계산하고 새 엘리먼트 나무를 받아요. 재조정에서 key로 카드끼리 짝을 지어서, 이름에 라가 든 카드는 그대로 두고 나머지는 빠졌다고 판단해요. 커밋은 빠진 카드의 DOM만 떼어 내요. 남은 카드와 검색창은 손대지 않아서 친 글자와 커서가 그대로예요. 마지막으로 대괄호의 keyword가 바뀌었으니 effect가 탭 제목을 맞춰요. 이 장은 오늘의 원리로 React 11강의 앱을 풀어 쓴 설명이고, 탭 제목 effect는 9강의 예를 붙였다고 보면 돼요.")
+W("x2", o, "React 11강의 검색창에 라를 한 글자 쳤을 때 React 안에서 일어나는 일을 오늘 배운 순서로 따라가요. 재조정은 커밋할 곳을 찾는 일인데, 여기서는 칸을 따로 뒀어요. 라가 완성돼 들어왔다고 볼게요. 한글을 직접 치면 ㄹ에서 한 번 더 돌아요. 그때 카드가 모두 빠졌다가 라에서 라떼가 다시 만들어져요. onChange가 setKeyword를 불러 다음 렌더를 부탁해요. React는 MenuList를 다시 불러 filter로 shown을 새로 계산하고 새 엘리먼트 나무를 받아요. 바뀐 state를 가진 컴포넌트와 그 아래 자식들을 다시 부르니까 남은 MenuCard도 함께 불려요. 다시 불러도 결과가 같으면 DOM은 그대로예요. 재조정에서 key로 카드끼리 짝을 지어서, 이름에 라가 든 카드는 그대로 두고 나머지는 빠졌다고 판단해요. 커밋은 빠진 카드의 DOM만 떼어 내요. 남은 카드와 검색창은 손대지 않아서 친 글자와 커서가 그대로예요. 마지막으로 대괄호의 keyword가 바뀌었으니 effect가 탭 제목을 맞춰요. 이 장은 오늘의 원리로 React 11강의 앱을 풀어 쓴 설명이고, 탭 제목 effect는 9강의 예를 붙였다고 보면 돼요.")
 
 o = [sec("recap")] + head("정리", "막혔을 때 떠올릴 그림")
 RC_ = [("화면이 안 바뀌어요", "set을 불렀나요? 새 배열, 새 객체를 넘겼나요?", "5 · 8파트"),

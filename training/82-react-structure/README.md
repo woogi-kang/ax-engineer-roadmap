@@ -22,15 +22,15 @@
 
 ## 시작하기 전에
 
-- 2강에서 만든 `~/my-cafe` 프로젝트와 `npm run dev`로 띄운 첫 화면이 있어야 해요.
-- 54(HTML 뼈대), 60(CSS), 74(DOM, `querySelector`, `append`), 80(`package.json`과 `npm install`)을 이어서 써요.
+- 2강에서 만든 `~/my-cafe` 프로젝트를 써요. 폴더가 없으면 2강 실습 1~2번의 명령으로 새로 만들어요. 이번 실습은 `App.tsx`를 비우고 시작해서 새로 만든 프로젝트로도 똑같이 할 수 있어요.
+- HTML과 CSS 1강(HTML 뼈대)과 7강(CSS), 자바스크립트 8강(DOM, `querySelector`, `append`), React 1강(`package.json`과 `npm install`)을 이어서 써요.
 - VS Code 터미널은 `my-cafe` 폴더에서 열어요. 프롬프트에 `my-cafe`가 보이는지 먼저 봐요.
 
 ## 구성
 
 | 파트 | 쪽 | 내용 |
 | --- | --- | --- |
-| 1 · 화면은 어디서 오나요 | 3~7 | 빈 `index.html`과 꽉 찬 화면, 소스 보기와 Elements, 큰 그림, 폴더 지도, `App.tsx` 세 줄로 바꾸기 |
+| 1 · 화면은 어디서 오나요 | 3~7 | 빈 `index.html`과 꽉 찬 화면, 소스 보기와 Elements, 큰 그림, 폴더 지도, `App.tsx` 다섯 줄로 바꾸기 |
 | 2 · index.html → main.tsx → App.tsx | 8~14 | `#root`와 `script`, `createRoot`와 `render`(자바스크립트 8강과 비교), `App` 함수와 JSX, `.tsx`를 JS로 바꾸는 Vite, CSS `import` |
 | 3 · 나머지 폴더와 설정 파일 | 15~18 | `src/assets`와 `public`, `package.json`의 `scripts`, 설정 파일 표, `npm run build`와 `dist` |
 | 비교 | 19 | 자바스크립트 8강의 `~/js-web`과 3강의 `~/my-cafe` |
@@ -53,7 +53,8 @@ npm run dev(Vite)   브라우저가 못 읽는 .tsx를 JS로 바꿔서 건네요
 - 소스 보기는 서버가 보낸 파일 그대로라 `#root`가 비어 있어요. Elements는 JS가 채운 지금의 DOM이라 화면 내용이 다 있어요. 자바스크립트 8강에서 본 차이와 같아요.
 - `render`는 자바스크립트 8강의 `querySelector`로 찾고 `append`로 붙이는 일을 한 번에 해요. 태그 하나가 아니라 `App`에 적힌 화면 전체를 그려 넣어요.
 - JSX는 HTML과 거의 같아요. `class` 대신 `className`, 중괄호 안은 JS 값, `return` 안은 바깥 태그 하나(`<> </>`)로 감싸요.
-- 화면 글자는 `App.tsx`, 탭 이름과 언어는 `index.html`, 페이지 전체 모양은 `src/index.css`, App 안의 모양은 `src/App.css`, 도구 설정은 설정 파일에서 고쳐요.
+- 화면 글자는 `App.tsx`, 탭 이름과 언어는 `index.html`, 페이지 전체에 쓸 모양은 `src/index.css`, App에서 쓸 모양은 `src/App.css`, 도구 설정은 설정 파일에서 고쳐요.
+- CSS가 어디까지 적용될지는 파일이 아니라 선택자가 정해요. `App.css`에 `p`를 적으면 App 밖에 있는 `p`까지 페이지의 모든 `p`가 바뀌어요. `.cafe ul`처럼 클래스 이름으로 좁혀 적어요.
 
 | 폴더와 파일 | 하는 일 | 고치나요 |
 | --- | --- | --- |
@@ -144,18 +145,15 @@ npm run build
 > my-cafe@0.0.0 build
 > tsc -b && vite build
 
-vite v8.4.1 building client environment for production...
-✓ 20 modules transformed.
-dist/index.html                  0.45 kB │ gzip:  0.29 kB
-dist/assets/react-CHdo91hT.svg   4.12 kB │ gzip:  2.06 kB
-dist/assets/vite-BF8QNONU.svg    8.70 kB │ gzip:  1.60 kB
-dist/assets/hero-CLDdwZDr.png   13.05 kB
-dist/assets/index-D64VDMd1.css   4.10 kB │ gzip:  1.47 kB
-dist/assets/index-C1aSjDV5.js  221.92 kB │ gzip: 69.16 kB
-✓ built in 152ms
+vite v8.4.5 building client environment for production...
+✓ 17 modules transformed.
+dist/index.html                   0.46 kB │ gzip:  0.32 kB
+dist/assets/index-B4QWZlOP.css    1.87 kB │ gzip:  0.84 kB
+dist/assets/index-CZC6EO2T.js   218.85 kB │ gzip: 68.38 kB
+✓ built in 509ms
 ```
 
-출력은 템플릿 그대로일 때 실제로 실행한 결과예요. 4~5번을 마친 뒤라면 파일 이름 뒤의 글자와 크기가 달라요.
+4~5번을 마치고 실제로 실행한 결과예요. 이름 뒤의 글자와 크기는 조금 다를 수 있어요. 18쪽 화면은 템플릿 그대로일 때라 `20 modules`이고, `react`, `vite`, `hero`로 시작하는 그림 세 줄이 더 있어요. 새 `App.tsx`는 그림을 `import`하지 않아서 `src/assets`에 파일이 있어도 `dist`에는 들어가지 않아요. 15쪽에서 본 규칙 그대로예요.
 
 ## 명령어 요약
 
@@ -179,7 +177,7 @@ dist/assets/index-C1aSjDV5.js  221.92 kB │ gzip: 69.16 kB
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
 | (오류 없이 글자가 사라져요) | `index.html`의 `#root` 안에 글자를 적었어요. React가 덮어써요. | 화면 글자는 `App.tsx`에 적어요. |
-| `Uncaught SyntaxError: The requested module '/src/App.tsx' does not provide an export named 'default'` | `App.tsx` 마지막 줄 `export default App`이 빠졌어요. | 마지막 줄을 되살려요. |
+| `Uncaught SyntaxError: The requested module '/src/App.tsx' does not provide an export named 'default'` | `App.tsx` 마지막 줄 `export default App`이 빠졌어요. | 마지막 줄을 되살려 저장하고 새로고침(F5, Mac `Cmd+R`)해요. 불러오다 멈춘 페이지는 저장만으로 다시 그려지지 않아요. |
 | `[PARSE_ERROR] Adjacent JSX elements must be wrapped in an enclosing tag.` | `return` 안에 태그를 두 덩어리로 나란히 적었어요. | `<> </>`로 감싸요. |
 | `Uncaught Error: Target container is not a DOM element.` | `index.html`의 `id="root"`를 다른 이름으로 바꿨어요. | `index.html`과 `main.tsx`의 이름을 같게 맞춰요. |
 | `Access to script at 'file:///src/main.tsx' from origin 'null' has been blocked by CORS policy` | `index.html`을 더블클릭해서 `file://`로 열었어요. | `npm run dev`가 알려 준 `localhost:5173`으로 열어요. |
@@ -204,6 +202,7 @@ react-structure-slides.pdf  슬라이드 PDF
 
 - 템플릿은 `npm create vite@latest my-cafe -- --template react-ts --no-interactive`(create-vite 9.4.0, Vite 8.4.1, React 19.3.1, TypeScript 7.0.2, oxlint)로 만들었어요. 2강에서 Oxlint를 고른 프로젝트와 같아요.
 - 브라우저 화면은 Playwright Chromium으로 실제로 찍었고, Console과 Elements 칸은 그때 받은 실제 값을 그렸어요. 리눅스 글꼴이라 수강생 화면과 모양이 조금 다를 수 있어요.
+- 실습 6번의 출력은 2026-12-22에 macOS에서 Vite 8.4.5로 4~5번을 마친 폴더를 실제로 빌드한 결과예요. 21쪽의 새로고침 순서도 같은 날 Chromium에서 확인했어요.
 - 칸을 넘는 긴 코드 줄은 끝을 `…`로 줄여 보여 줘요.
 - `useState`, `onClick`(이벤트), props, 컴포넌트 나누기(6강), TypeScript 문법과 `!`(4강), Tailwind(5강), 배포는 3강에서 다루지 않아요.
 

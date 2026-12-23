@@ -36,10 +36,12 @@
 
 | | push 전 (내 컴퓨터에만) | push 뒤 (GitHub과 팀원에게도) |
 | --- | --- | --- |
-| 혼자 쓰는 레포 | `git reset --hard HEAD~1` 뒤 다시 커밋 (2강) | `git revert --no-edit 해시`, `git push origin main` |
-| 팀 레포 | `git branch 이름` 뒤 `git reset --hard HEAD~1` (6강 케이스 8) | `git revert --no-edit 해시`, PR이면 `-m 1`이나 Revert 버튼 |
+| 혼자 쓰는 레포 | `git reset HEAD~1` 뒤 고쳐서 다시 커밋 (2강). 고친 내용은 파일에 남아요 | `git revert --no-edit 해시`, `git push origin main` |
+| 팀 레포 | `git status`가 깨끗한지 보고 `git branch 이름` 뒤 `git reset --hard HEAD~1` (6강 케이스 8) | `git revert --no-edit 해시`, PR이면 `-m 1`이나 Revert 버튼 |
 
 push한 커밋은 GitHub과 팀원 컴퓨터에도 있어요. reset으로 내 컴퓨터에서만 지우면 push가 거절되고, `--force`로 밀어 올리면 그사이 팀원이 올린 커밋까지 지워져요. revert는 실수한 커밋을 그대로 두고, 그 커밋이 한 일을 거꾸로 하는 새 커밋을 만들어요. 기록이 어긋나지 않아서 팀원은 평소처럼 pull만 하면 돼요.
+
+> **주의** `git reset --hard`는 커밋하지 않은 변경까지 지워요. 고쳐서 다시 커밋할 때는 `--hard`를 붙이지 않아요. 팀 레포에서도 치기 전에 `git status`로 커밋하지 않은 변경이 없는지 봐요.
 
 ### revert 커밋이 남기는 기록
 
@@ -60,49 +62,170 @@ PR 이름표의 커밋은 이미 main 기록 안에 있어서 다시 merge해도
 
 ## 실습
 
-`~/practice/team-intro`에서 해요. 팀원과 같이 하기 어렵다면 GitHub에 연습용 레포를 하나 만들어 혼자 해도 돼요.
+6강에서 만든 `~/practice/team-intro`에서 해요. 되돌릴 커밋은 실습마다 직접 만들어요. 연습 커밋이 GitHub의 main에 올라가니, 팀원과 같이 쓰는 레포라면 미리 알려요. 팀원 레포를 건드리고 싶지 않으면 11강 실습 3번처럼 `undo-lab` 레포를 새로 만들고, 첫 줄의 `team-intro`를 `undo-lab`으로 바꿔서 해요.
+
+해시는 사람마다 달라요. `해시`라고 적힌 자리에는 `git log --oneline`에서 본 내 화면의 값 7자리를 넣어요.
 
 ### 1. 실수한 커밋 하나 되돌리기
 
+회의록 파일을 올린 뒤, 안 쓰는 파일인 줄 알고 지워서 push한 상황을 만들어요.
+
 ```bash
-git log --oneline                 # 되돌릴 커밋의 해시를 찾아요
-git show 1d726d0                  # 무엇을 바꿨는지 확인해요
-git revert --no-edit 1d726d0      # 되돌리는 커밋을 만들어요
-git log --oneline                 # Revert "..." 커밋이 맨 위에 생겨요
+cd ~/practice/team-intro
+git checkout main
+git pull origin main
+echo "- 월요일 10시에 만나요" > meeting.md
+git add meeting.md
+git commit -m "docs: 회의 시간 적기"
+rm meeting.md
+git add meeting.md
+git commit -m "chore: 안 쓰는 파일 정리"
 git push origin main
 ```
 
-`--no-edit`를 빼면 편집기(vim)가 열려요. 메시지를 그대로 두고 Esc, `:wq`, Enter로 저장하고 닫아요.
-
-### 2. 여러 커밋과 충돌
+`chore: 안 쓰는 파일 정리` 커밋의 해시를 찾아 되돌려요.
 
 ```bash
-git revert --no-edit 32e9d32 e062c30   # 새것부터 차례로 적어요
-git revert --no-edit 4aab595           # 뒤 커밋이 같은 줄을 고쳤다면 CONFLICT
-git status                             # You are currently reverting commit 4aab595.
-# README.md의 충돌 표시를 고치고 저장
-git add README.md
-git revert --continue                  # 편집기가 열리면 저장하고 닫아요
-git revert --abort                     # 고치기 전에 그만두고 싶을 때
-```
-
-### 3. PR로 합친 merge 커밋 되돌리기
-
-```bash
-git log -1 4eb1e87                     # Merge: 줄에 부모 해시 두 개
-git revert -m 1 --no-edit 4eb1e87      # 1번 부모(main) 기준으로 되돌리기
+git log --oneline
+git show 해시
+git revert --no-edit 해시
+git log --oneline
+ls
 git push origin main
-git revert --no-edit 30f8e40           # 나중에 다시 넣을 때: 되돌린 커밋을 revert
 ```
+
+`git log --oneline` 맨 위에 `Revert "chore: 안 쓰는 파일 정리"`가 생기고, `ls`에 `meeting.md`가 돌아와요. `--no-edit`를 빼면 편집기(vim)가 열려요. 메시지를 그대로 두고 Esc, `:wq`, Enter로 저장하고 닫아요.
+
+### 2. 커밋 두 개 되돌리기
+
+같은 파일을 이어서 고친 커밋 두 개를 만들어요.
+
+```bash
+echo "# 공지" > notice.md
+git add notice.md
+git commit -m "feat: 공지 추가"
+echo "- 장소는 3층 회의실이에요" >> notice.md
+git add notice.md
+git commit -m "docs: 공지에 장소 적기"
+git push origin main
+git log --oneline -2
+```
+
+위에 나온 해시가 새것(장소), 아래가 옛것(공지)이에요. 새것부터 적어요.
+
+```bash
+git revert --no-edit 새해시 옛해시
+git log --oneline -4
+git push origin main
+```
+
+`Revert` 커밋이 두 개 생기고 `notice.md`가 사라져요.
+
+### 3. 충돌이 나는 되돌리기
+
+같은 줄을 세 번 고쳐요.
+
+```bash
+echo "# 깃벗" > team.md
+git add team.md
+git commit -m "docs: 팀 이름 정하기"
+echo "# 깃벗 팀" > team.md
+git add team.md
+git commit -m "docs: 팀 이름에 팀 붙이기"
+echo "# 깃벗 팀 (3명)" > team.md
+git add team.md
+git commit -m "docs: 팀 이름 뒤에 인원 적기"
+git push origin main
+git log --oneline -3
+```
+
+가운데 커밋 `docs: 팀 이름에 팀 붙이기`를 되돌려요. 뒤 커밋이 같은 줄을 또 고쳤으니 충돌이 나요.
+
+```bash
+git revert --no-edit 해시
+git status
+```
+
+`CONFLICT (content): Merge conflict in team.md`가 나오고, `git status`에 `You are currently reverting commit`이 보여요. 그만두는 연습부터 해요.
+
+```bash
+git revert --abort
+git status
+git revert --no-edit 해시
+```
+
+`--abort`를 치면 되돌리기 전으로 돌아가요. 다시 충돌이 나면 VS Code로 `team.md`를 열어 충돌 표시를 지우고 `# 깃벗 (3명)` 한 줄만 남겨 저장해요. 그다음 끝까지 마쳐요.
+
+```bash
+git add team.md
+git revert --continue
+git push origin main
+```
+
+`git revert --continue`를 치면 편집기가 열려요. 그대로 저장하고 닫아요.
+
+### 4. PR로 합친 merge 커밋 되돌리기
+
+PR을 Create a merge commit으로 합친 것과 같은 모양을 터미널에서 만들어요. `--no-ff`는 8강에서 본 옵션이에요.
+
+```bash
+git checkout -b feature/menu-board
+echo "# 메뉴판" > menu-board.md
+git add menu-board.md
+git commit -m "feat: 메뉴판 추가"
+git checkout main
+git merge --no-ff --no-edit feature/menu-board
+git push origin main
+git log --oneline -3
+```
+
+맨 위 `Merge branch 'feature/menu-board'`의 해시로 해 봐요.
+
+```bash
+git log -1 해시
+git revert --no-edit 해시
+```
+
+`git log -1`에는 부모 해시 두 개가 적힌 `Merge:` 줄이 있어요. `-m` 없이 되돌리면 `is a merge but no -m option was given.`으로 멈춰요. 1번 부모인 main을 기준으로 되돌려요.
+
+```bash
+git revert -m 1 --no-edit 해시
+ls
+git push origin main
+```
+
+`ls`에서 `menu-board.md`가 사라져요. 나중에 메뉴판을 다시 넣기로 했다면, 다시 merge해도 들어오지 않아요. 되돌린 커밋을 한 번 더 되돌려요.
+
+```bash
+git merge feature/menu-board
+git log --oneline -1
+git revert --no-edit 되돌린커밋해시
+ls
+git push origin main
+```
+
+`git merge`는 `Already up to date.`라고만 답하고, 되돌린 커밋을 revert하면 `menu-board.md`가 돌아와요.
 
 GitHub에서는 합쳐진 PR 화면 아래쪽 **Revert** 버튼을 눌러요. 되돌리는 새 PR이 만들어지고, 그 PR을 합쳐야 main이 바뀌어요. 쓰기 권한(write)이 있어야 버튼이 보여요.
 
-### 4. push했는지 확인하기
+### 5. push했는지 확인하기
 
 ```bash
+echo "- 화요일은 쉬어요" >> meeting.md
+git add meeting.md
+git commit -m "docs: 쉬는 날 적기"
 git fetch origin
-git log --oneline     # origin/main 표시보다 위는 아직 내 컴퓨터에만 있어요
+git log --oneline -3
 ```
+
+`origin/main` 표시보다 위에 있는 커밋은 아직 내 컴퓨터에만 있어요. push 전이니 `git reset HEAD~1`로 커밋만 취소해도 돼요.
+
+```bash
+git reset HEAD~1
+git status
+```
+
+`meeting.md`가 `modified`로 보여요. 커밋만 사라지고 적은 줄은 남았어요. 실습을 마쳤으면 `git restore meeting.md`로 치워요(7강).
 
 ## 명령어 요약
 
@@ -123,10 +246,12 @@ git log --oneline     # origin/main 표시보다 위는 아직 내 컴퓨터에�
 | --- | --- | --- |
 | `error: commit 4eb1e87... is a merge but no -m option was given.` | merge 커밋이에요 | `git revert -m 1 --no-edit 해시` |
 | `CONFLICT (content): Merge conflict in README.md` | 되돌릴 줄을 뒤 커밋이 또 고쳤어요 | 충돌 표시를 고치고 `git add`, `git revert --continue`. 그만두려면 `git revert --abort` |
+| `error: Your local changes to the following files would be overwritten by merge:`<br>`fatal: revert failed` | 되돌릴 파일을 고치던 중이에요. 아직 아무것도 안 바뀌었어요 | 고치던 것을 커밋하거나 `git stash`(7강)로 치운 뒤 다시 revert해요 |
 | `! [rejected]        main -> main (non-fast-forward)` | push한 커밋을 reset으로 지웠어요 | `git pull origin main`으로 다시 받은 뒤 revert해요. `--force`는 쓰지 않아요 |
 | `Already up to date.` | 되돌린 PR 이름표를 다시 merge했어요 | 되돌린 커밋을 `git revert --no-edit 해시`로 한 번 더 되돌려요 |
 | 편집기가 열리고 터미널이 멈춰요 | 커밋 메시지 화면이에요 | Esc, `:wq`, Enter. VS Code가 편집기면 탭을 닫아요 |
 | revert했는데 비밀 값이 GitHub 기록에 보여요 | revert는 기록을 지우지 않아요 | 키를 새로 발급받아 옛 키를 못 쓰게 해요. 16강 "API 키와 환경 변수 관리"를 봐요 |
+| 비밀 값을 넣은 커밋을 revert했더니 내 `.env`가 없어졌어요 | 파일을 넣은 커밋을 되돌려서 내 폴더에서도 빠졌어요 | `.gitignore`에 `.env`를 적은 뒤 파일을 새로 만들고 새 키를 넣어요. 다음에는 `git rm --cached .env`로 빼요. 내 파일은 남아요 |
 
 ## 강사용
 

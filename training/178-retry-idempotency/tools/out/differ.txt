@@ -1,0 +1,16 @@
+$ curl -i localhost:8000/orders -H 'Idempotency-Key: "lab-1"' --json '{"menuId": 1, "qty": 5}'
+HTTP/1.0 422 Unprocessable Content
+Server: BaseHTTP/0.6 Python/3.14.1
+Date: Tue, 22 Dec 2026 22:34:12 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 61
+
+{"error": "이 키로 받은 주문과 내용이 달라요"}
+$ curl -i localhost:8000/orders --json '{"menuId": 1, "qty": 2}'
+HTTP/1.0 400 Bad Request
+Server: BaseHTTP/0.6 Python/3.14.1
+Date: Tue, 22 Dec 2026 22:34:12 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 45
+
+{"error": "Idempotency-Key가 빠졌어요"}

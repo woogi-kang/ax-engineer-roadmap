@@ -1,0 +1,3 @@
+$ uv run report.py tue.txt --min 만원
+usage: report.py [-h] [--min MIN] file
+report.py: error: argument --min: invalid int value: '만원'

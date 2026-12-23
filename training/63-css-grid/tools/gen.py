@@ -512,7 +512,7 @@ ORDER.append("toc")
 
 # ---------- setup ----------
 o = [sec("setup")] + head("들어가기", "9강에서 만든 profile 폴더를 이어서 고쳐요", WEB)
-TREE = [("profile/", INK, 0, True, None), (".vscode/", GRAY, 1, True, "54 실행 설정"), ("about.html", GRAY, 1, False, "56"), ("blog/", GRAY, 1, True, None),
+TREE = [("profile/", INK, 0, True, None), (".vscode/", GRAY, 1, True, "1강 실행 설정"), ("about.html", GRAY, 1, False, "56"), ("blog/", GRAY, 1, True, None),
         ("images/", GRAY, 1, True, None), ("me.png", GRAY, 2, False, "56 사진"), ("index.html", WEB, 1, False, "카드 두 장 더하기, aside 옮기기"), ("style.css", WEB, 1, False, "오늘 고칠 파일")]
 for i, (n_, c_, d, folder, t_) in enumerate(TREE):
     y = 220 + i * 74
@@ -549,8 +549,9 @@ for i, (t_, c_) in enumerate(PAINS):
 WHYC = cssfile("s1")[-7:]
 ew = ed(1210, 590, 614, WHYC, fs=24, tid="ed-why")
 o.append(ew.html())
+o.append(note(1210, 942, 614, "min-width는 이보다 좁아지지 않게 막아요.", SUB, 26, rise(3)))
 o.append(caption("칸을 가로와 세로로 같이 맞추려면 줄 하나씩 보는 flex로는 모자라요.", 990, 4))
-W("why", o, "9강에서 공부 일기 카드 세 장을 flex로 한 줄에 놓았어요. 카드를 다섯 장으로 늘리고 flex-wrap으로 줄을 넘기면 이렇게 돼요. 위 줄은 세 장이 213px씩, 아래 줄은 두 장이 328px씩이에요. flex는 줄마다 따로 자리를 나눠서 아래 줄 두 장이 남는 자리를 나눠 가졌어요. 카드를 표처럼 같은 칸에 맞추려면 가로와 세로를 같이 보는 도구가 필요해요." + REAL + FONTN)
+W("why", o, "9강에서 공부 일기 카드 세 장을 flex로 한 줄에 놓았어요. 카드를 다섯 장으로 늘리고 flex-wrap으로 줄을 넘기면 이렇게 돼요. min-width는 카드가 200px보다 좁아지지 않게 막는 속성이에요. 이게 없으면 다섯 장이 한 줄에 좁게 서요. 위 줄은 세 장이 213px씩, 아래 줄은 두 장이 328px씩이에요. flex는 줄마다 따로 자리를 나눠서 아래 줄 두 장이 남는 자리를 나눠 가졌어요. 카드를 표처럼 같은 칸에 맞추려면 가로와 세로를 같이 보는 도구가 필요해요." + REAL + FONTN)
 
 # ---------- why: page frame ----------
 o = [sec("why-frame")] + head("왜 필요한가", "aside를 본문 옆으로 옮기고 싶어요", CSSC)
@@ -673,7 +674,7 @@ o.append(b2.html())
 g2 = B["g-gap2"]["item"]
 o.append(dim_v(b2.X(g2[0][0] + g2[0][2] / 2), b2.Y(g2[0][1] + g2[0][3]), b2.Y(g2[3][1]), "40px", GAPC, fade(3), 24))
 o.append(tag(950, b2.top + b2.h + 40, "행 사이와 열 사이를 따로 정할 수도 있어요", GAPC, 3, 28, lead=False))
-o.append(why("62 flex의 gap과 같은 이름이에요. 자식마다 margin을 주고 끝에서 빼지 않아요.", 4))
+o.append(why("9강 flex의 gap과 같은 이름이에요. 자식마다 margin을 주고 끝에서 빼지 않아요.", 4))
 W("gap", o, "gap은 칸과 칸 사이를 벌리는 속성이에요. 9강의 flex에서 쓴 gap과 이름도 뜻도 같아요. 16px을 주면 열 사이와 행 사이가 16px씩 벌어지고, 판의 바깥 끝에는 생기지 않아요. 행 사이와 열 사이를 다르게 하고 싶으면 row-gap과 column-gap으로 따로 적어요. 아래는 행 사이 40px, 열 사이 8px이에요. 자식마다 margin을 주면 마지막 칸에도 여백이 남는데, gap은 사이에만 생겨서 편해요." + SAMP + OVN)
 
 # ---------- repeat ----------
@@ -708,7 +709,7 @@ W("pct", o, "%로 나누면 어떨까요? 33.3% 셋에 gap 16px을 주면 칸 �
 # ---------- rows ----------
 o = [sec("rows")] + head("열 나누기", "행은 자식 수에 맞춰 저절로 생겨요", CSSC)
 RC1 = [".wrap {", "  display: grid;", "  grid-template-columns: repeat(3, 1fr);", "  gap: 16px;", "}"]
-RC2 = [".wrap {", "  display: grid;", "  grid-template-columns: repeat(3, 1fr);", "  grid-template-rows: 140px 60px;", "}"]
+RC2 = [".wrap {", "  display: grid;", "  grid-template-columns: repeat(3, 1fr);", "  grid-template-rows: 140px 60px;", "  gap: 16px;", "}"]
 el = ed(96, 196, 852, RC1, fs=24, tid="ed-rows1")
 er = ed(972, 196, 852, RC2, fs=24, tid="ed-rows2")
 o.append(el.html())
@@ -763,7 +764,7 @@ o.append(lspot_off(2))
 o.append(code(1010, 230, '&lt;div class="big"&gt;1&lt;/div&gt;', SUB, 30, rise(2)))
 o.append(note(1010, 310, 814, "1번 자식이 칸 두 개를 차지하니 나머지가 한 칸씩 뒤로 밀려요.", INK, 32, rise(2)))
 o.append(note(1010, 440, 814, "행으로 합치려면 grid-row: span 2예요.", SUB, 28, rise(3)))
-o.append(why("57 표의 colspan처럼 칸을 합쳐요. HTML 구조는 그대로 두고 CSS에서만 정해요.", 4))
+o.append(why("4강 표의 colspan처럼 칸을 합쳐요. HTML 구조는 그대로 두고 CSS에서만 정해요.", 4))
 W("span", o, "자식 하나가 칸 여러 개를 차지하게 할 수 있어요. 자식에 grid-column: span 2를 주면 그 자식이 지금 자리에서 열 두 개에 걸쳐요. span은 걸친다는 뜻이에요. 1번이 두 칸을 쓰니 2번은 같은 행 남은 한 칸, 3번부터는 다음 행으로 밀려요. 4강의 표에서 colspan으로 칸을 합친 것과 비슷하지만, grid는 HTML을 건드리지 않고 CSS에서만 정해요. 아래로 합칠 때는 grid-row를 써요." + SAMP + OVN)
 
 # ---------- lines ----------
@@ -853,10 +854,10 @@ W("vs-flex", o, "같은 상자 다섯 개를 flex와 grid로 놓았어요. flex�
 
 # ---------- earlier chapters ----------
 o = [sec("vs-before")] + head("앞에서 배운 것과 비교", "4강, 8강, 9강에서 한 일을 grid로 하면 이래요", CSSC)
-VB = [("57 표", "colspan=\"2\"", "grid-column: span 2", "표는 데이터를 담고, grid는 화면 배치만 정해요"),
-      ("61 박스 모델", "max-width: 720px; margin: 0 auto;", "body에 그대로 써요", "판도 상자라서 가운데 놓기는 같아요"),
-      ("62 flex", "gap: 16px;", "gap: 16px;", "이름과 뜻이 같아요. 사이에만 생겨요"),
-      ("62 flex", "flex: 1;", "1fr", "남는 자리를 나눠 갖는 생각이 같아요")]
+VB = [("4강 표", "colspan=\"2\"", "grid-column: span 2", "표는 데이터를 담고, grid는 화면 배치만 정해요"),
+      ("8강 박스 모델", "max-width: 720px; margin: 0 auto;", "body에 그대로 써요", "판도 상자라서 가운데 놓기는 같아요"),
+      ("9강 flex", "gap: 16px;", "gap: 16px;", "이름과 뜻이 같아요. 사이에만 생겨요"),
+      ("9강 flex", "flex: 1;", "1fr", "폭을 몫으로 나누는 생각이 같아요")]
 for j, h_ in enumerate(["어디서", "앞에서 쓴 코드", "grid에서는", "같은 점과 다른 점"]):
     o.append(p(f"position:absolute;left:{[96, 380, 1000, 1360][j]}px;top:210px;font-size:26px;font-weight:700;color:{GRAY}", h_))
 for i, (a, b_, c, d) in enumerate(VB):
@@ -866,7 +867,7 @@ for i, (a, b_, c, d) in enumerate(VB):
     o.append(p(f"position:absolute;left:380px;top:{y + 36}px;width:590px;font-family:{MONO};font-size:26px;font-weight:700;line-height:1.4;color:{SUB};word-break:keep-all", e(b_), rise(i + 1)))
     o.append(p(f"position:absolute;left:1000px;top:{y + 36}px;width:340px;font-family:{MONO};font-size:26px;font-weight:700;line-height:1.4;color:{GC};word-break:keep-all", e(c), rise(i + 1)))
     o.append(p(f"position:absolute;left:1360px;top:{y + 36}px;width:464px;font-size:26px;line-height:1.4;color:{INK};word-break:keep-all", e(d), rise(i + 1)))
-W("vs-before", o, "앞에서 배운 것과 이어서 봐요. 4강의 표에서 colspan으로 칸을 합쳤던 일을 grid에서는 grid-column: span 2로 해요. 표는 데이터를 담는 태그라서 화면 배치에 쓰지 않아요. 8강의 max-width와 margin 0 auto는 grid 판에도 그대로 써서 페이지를 가운데에 놓아요. 62 flex의 gap은 grid에서도 같은 이름이고, flex: 1처럼 남는 자리를 나눠 갖는 생각이 fr이에요.")
+W("vs-before", o, "앞에서 배운 것과 이어서 봐요. 4강의 표에서 colspan으로 칸을 합쳤던 일을 grid에서는 grid-column: span 2로 해요. 표는 데이터를 담는 태그라서 화면 배치에 쓰지 않아요. 8강의 max-width와 margin 0 auto는 grid 판에도 그대로 써서 페이지를 가운데에 놓아요. 9강 flex의 gap은 grid에서도 같은 이름이고, flex: 1처럼 폭을 몫으로 나누는 값이 fr이에요.")
 
 # ---------- errors ----------
 def errpair(sid, title, codel, shot, y1, notes="", edw=760, fs=28, y0=0, cw=SHOT_W, url=PRAC, syn_=None, fname="style.css"):
@@ -878,17 +879,19 @@ def errpair(sid, title, codel, shot, y1, notes="", edw=760, fs=28, y0=0, cw=SHOT
     return o, e1, b
 
 
-o, e1, b = errpair("e-child", "display: grid를 자식에 주면 아무 일도 없어요", [".wrap > div {", "  display: grid;", "  grid-template-columns: repeat(3, 1fr);", "}"], "e-child", 320)
+o, e1, b = errpair("e-child", "display: grid를 자식에 주면 자식 안쪽이 나뉘어요", [".wrap div {", "  display: grid;", "  grid-template-columns: repeat(3, 1fr);", "}"], "e-child", 320)
 o.append(lspot(1, e1.left, e1.top, e1.w, e1.h, e1.ly(0), 28 * 1.5, ED_BG, RED))
 x_, y_, w_, h_ = b.box(B["e-child"]["wrap"][0], 6)
 o.append(box(1, round(x_), round(y_), round(w_), round(h_), RED, 5, 10))
-o.append(note(96, e1.top + e1.h + 30, 760, "칸을 나눈 건 자식 하나하나의 안쪽이에요. 그 안에는 글자뿐이라 바뀐 게 없어요.", INK, 28, rise(2)))
+o.append(note(96, e1.top + e1.h + 30, 760, "칸을 나눈 건 자식 하나하나의 안쪽이에요. 그 안에 글자뿐이면 화면이 그대로예요.", INK, 28, rise(2)))
 o.append(lspot_off(2))
-o.append(fixrow(700, ".wrap > div { … }", ".wrap { … }", 3, 28, w=760))
+o.append(fixrow(700, ".wrap div { … }", ".wrap { … }", 3, 28, w=760))
 gb = sb(b.left, b.top + b.h + 30, b.w, "g-fr", 150, tid="br-child-ok", attrs=rise(3))
 o.append(gb.html())
 o.append(label(96, 790, "부모에 주면 다섯 자식이 열 셋에 들어가요.", GR, 28, rise(3)))
-W("e-child", o, "가장 흔한 실수는 display: grid를 칸에 들어갈 자식에 주는 거예요. 오류 메시지 없이 화면이 그대로예요. grid는 준 태그의 바로 아래 자식을 칸에 넣어요. 자식에 주면 그 자식 안의 글자를 칸에 넣으려 해서 바깥은 그대로예요. 나란히 놓을 상자들을 감싼 부모, 여기서는 .wrap에 줘요." + SAMP)
+o.append('<div data-build-in="rise order 4" style="position:absolute;left:96px;top:872px;width:780px;display:flex;flex-direction:column;gap:10px"><p style="font-size:28px;font-weight:700;line-height:1.4;color:#A33131;word-break:keep-all">자식 안에 태그가 있으면 그 태그들이 칸으로 갈라져요</p><p style="font-family:' + MONO + ';font-size:24px;color:#4A5262">.cards article { display: grid; … }</p></div>')
+o.append('<div id="split" data-build-in="rise order 4" style="position:absolute;left:906px;top:860px;width:918px;box-sizing:border-box;background:#FFFFFF;border:3px solid #C9CED8;border-radius:16px;padding:14px 20px;display:grid;grid-template-columns:repeat(3, 1fr)"><p style="font-size:27px;font-weight:700;line-height:1.4;color:#1D2330;padding:10px;border:2px dashed #5A3BB8">처음 만든 웹 페이지</p><p style="font-size:24px;line-height:1.4;color:#1D2330;padding:10px;border:2px dashed #5A3BB8;word-break:keep-all">오늘 HTML로 내 프로필 페이지를 만들었어요.</p><div style="border:2px dashed #5A3BB8"></div></div>')
+W("e-child", o, "가장 흔한 실수는 display: grid를 칸에 들어갈 자식에 주는 거예요. 오류 메시지는 없어요. grid는 준 태그의 바로 아래 자식을 칸에 넣어요. 자식에 주면 자식 하나하나가 판이 돼요. 그 안에 글자만 있으면 화면이 그대로이고, 프로필 카드처럼 제목과 글 태그가 들어 있으면 아래 그림처럼 제목과 글이 칸으로 갈라져요. 나란히 놓을 상자들을 감싼 부모, 여기서는 .wrap에 줘요." + SAMP)
 
 PROF5 = ["<body>", "  <header>…</header>", "  <main>", "    ⋯", "    <aside>", "      ⋯", "    </aside>", "  </main>", "  <footer>…</footer>", "</body>"]
 o, e1, b = errpair("e-nested", "main 안에 둔 aside는 옆 칸으로 안 가요", PROF5, "p-s3in-ov", 2123, "", edw=640, fs=28, y0=1400, cw=1188, url=PROF_LABEL, syn_=syn, fname="index.html")
@@ -923,7 +926,7 @@ o.append(box(2, round(x2), round(b.Y(120)), round(b.X(676 + 200) - x2 - 40), rou
 o.append(note(96, e1.top + e1.h + 30, 700, "areas에 없는 이름이라 브라우저가 새 행과 열을 만들어 맨 아래 오른쪽에 놓았어요. 원래 aside 칸은 비었어요.", INK, 28, rise(2)))
 o.append(lspot_off(3))
 o.append(fixrow(800, "grid-area: aisde;", "grid-area: aside;", 3, 30))
-W("e-typo", o, "aside를 aisde로 잘못 적었어요. 오류 메시지는 없어요. areas에 없는 이름이라 브라우저가 그 이름의 자리를 새로 만들고, 행과 열이 하나씩 늘어서 aside가 맨 아래 오른쪽에 놓였어요. 원래 aside 칸은 비었고 다른 칸 너비도 바뀌었어요. 이상한 곳에 새 칸이 생기면 grid-area 이름부터 areas와 한 글자씩 맞춰 봐요." + SAMP + OVN)
+W("e-typo", o, "aside를 aisde로 잘못 적었어요. 오류 메시지는 없어요. areas에 없는 이름이라 브라우저가 그 이름의 자리를 새로 만들고, 행과 열이 새로 생겨서 aside가 맨 아래 오른쪽에 놓였어요. 원래 aside 칸은 비었고 다른 칸 너비도 바뀌었어요. 이상한 곳에 새 칸이 생기면 grid-area 이름부터 areas와 한 글자씩 맞춰 봐요." + SAMP + OVN)
 
 # stretched aside
 o = [sec("e-stretch")] + head("자주 나는 오류와 함정", "aside가 본문 높이만큼 길게 늘어나요", RED)
@@ -970,12 +973,12 @@ yc = 1135
 def cimg(nm, bg):
     return f'<div style="position:absolute;left:0;top:0;width:{CMP_W}px;height:{CH}px;background:{bg}">' + crop_img(nm, yc, yc + CH / s_, IW, 760, (CMP_W - IW) // 2, 220) + '</div>'
 o.append(compare("cmp1", 96, 196, CMP_W, CH, cimg("p-s1", "#F6F5F1"), cimg("p-s2", "#F6F5F1"), 50))
-o.append(f'<div style="position:absolute;left:96px;top:830px">' + chip("62 flex-wrap", RED, "#FFFFFF", 26) + '</div>')
+o.append(f'<div style="position:absolute;left:96px;top:830px">' + chip("9강 flex-wrap", RED, "#FFFFFF", 26) + '</div>')
 o.append(f'<div style="position:absolute;left:{96 + CMP_W}px;top:830px;transform:translateX(-100%)">' + chip("63 grid", GC, "#FFFFFF", 26) + '</div>')
 o.append(f'<div style="position:absolute;left:96px;top:900px;display:flex;flex-direction:row;align-items:center;gap:14px">'
          + chip(".cards {", SUB, "#FFFFFF", 26) + chip("display: grid;", GC, "#ECE7F8", 26) + chip("grid-template-columns: repeat(3, 1fr);", TRK, "#E5ECFA", 26) + chip("gap: 16px;", GAPC, "#E2F2F3", 26) + chip("}", SUB, "#FFFFFF", 26) + '</div>')
 o.append(label(96, 966, "9강의 .cards 규칙에서 flex를 grid로 바꾸고 article의 flex: 1을 지웠어요.", SUB, 26))
-W("x-cards", o, "첫 번째 실제 상황이에요. 공부 일기 카드 다섯 장을 같은 칸에 맞춰요. 9강의 .cards 규칙에서 display: flex를 display: grid로 바꾸고 열 셋을 그었어요. article에 줬던 flex: 1은 지워요. 칸 너비는 이제 판이 정해요. 가운데 막대를 끌어 62 방식과 비교해 봐요. 아래 줄 두 장도 위 줄과 너비가 같아요. 눌러 보는 장이라 PDF에는 처음 화면만 들어가요." + REAL + FONTN)
+W("x-cards", o, "첫 번째 실제 상황이에요. 공부 일기 카드 다섯 장을 같은 칸에 맞춰요. 9강의 .cards 규칙에서 display: flex를 display: grid로 바꾸고 열 셋을 그었어요. article에 줬던 flex: 1은 지워요. 칸 너비는 이제 판이 정해요. 가운데 막대를 끌어 9강 방식과 비교해 봐요. 아래 줄 두 장도 위 줄과 너비가 같아요. 눌러 보는 장이라 PDF에는 처음 화면만 들어가요." + REAL + FONTN)
 
 o = [sec("x-frame")] + head("실제 상황", "프로필 페이지 전체를 머리, 본문, 옆 칸, 바닥으로 나눠요", CSSC)
 FR = ["body {", "  display: grid;", "  grid-template-columns: 1fr 260px;", "  grid-template-areas:", '    "header header"', '    "main aside"', '    "footer footer";', "  gap: 24px;", "  max-width: 1080px;", "  margin: 0 auto;", "}", "header {", "  grid-area: header;", "}", "⋯", "aside {", "  grid-area: aside;", "  align-self: start;", "}"]
@@ -1010,7 +1013,7 @@ W("x-cafe", o, "마지막은 카페 하루 첫 페이지예요. 9강에서 flex-
 
 # ---------- closing ----------
 o = [sec("trouble")] + head("정리", "막히면 이 표를 봐요", CSSC)
-TR = [("display: grid를 줬는데 그대로예요", "열을 안 나눴거나 자식에 줬어요", "부모에 grid-template-columns"),
+TR = [("칸이 안 나뉘거나 카드 안이 갈라져요", "열을 안 나눴거나 자식에 줬어요", "부모에 grid-template-columns"),
       ("aside가 옆 칸으로 안 가요", "main 안에 있는 손자예요", "body 바로 아래로 꺼내기"),
       ("areas가 통째로 안 먹어요", "낱말 수나 모양이 틀렸어요", "행마다 같은 수, 네모 모양"),
       ("맨 아래에 새 칸이 생겨요", "grid-area 이름 오타", "areas의 낱말과 맞추기"),

@@ -35,11 +35,17 @@ React 6강(컴포넌트 만들기)부터 10강(함수를 props로 전달하기)�
 
 ### 명령형과 선언형
 
-| | 명령형 (자바스크립트 8·9강) | 선언형 (React) |
+| | 명령형 (3쪽 장바구니) | 선언형 (React) |
 | --- | --- | --- |
 | 적는 것 | 화면을 고치는 순서 | 데이터에 따라 화면이 어떤 모양이어야 하는지 |
 | 고칠 곳 찾기 | 사람이 기억해요 | React가 지난번 설명과 비교해서 찾아요 |
 | 한 곳 빠뜨리면 | 화면끼리 말이 달라져요 | 고치는 줄이 없어서 빠뜨릴 일이 없어요 |
+
+### 자바스크립트 9강의 `render()`와 React
+
+자바스크립트 9강 27쪽의 장바구니는 화면을 고치는 줄을 `render()` 함수 하나에 모았어요. 담기와 빼기가 같은 `render()`를 부르니까 빼기에서만 합계를 빠뜨리는 일은 생기지 않아요. 데이터를 바꾸고 화면을 다시 그린다는 점에서 React와 닮았어요.
+
+그 `render()`는 글자 두 줄만 고쳐서 문제가 없었어요. 14쪽처럼 입력칸까지 `render()`에서 통째로 다시 만들면 치던 글자와 커서가 사라져요. 그렇다고 입력칸을 빼 두면 무엇을 남기고 무엇을 다시 만들지 사람이 또 골라야 해요. React는 화면 전체를 다시 설명하게 두고, 실제로 고칠 곳은 스스로 골라요.
 
 ### 화면 = f(state)
 
@@ -62,10 +68,89 @@ React 6강(컴포넌트 만들기)부터 10강(함수를 props로 전달하기)�
 
 ## 실습
 
-따라 칠 실습은 없어요. 대신 아래 두 가지를 직접 해 보면 덱의 장면을 그대로 볼 수 있어요.
+### 1. 한 줄을 빠뜨린 장바구니 고치기
 
-1. 자바스크립트 8·9강 방식 장바구니에 "마지막 잔 빼기"를 만들고, 합계 고치는 줄을 일부러 빼고 눌러 봐요. 배지와 합계가 어긋나요.
-2. React 10강의 카페 앱에서 담기를 여러 번 눌러 보고, 코드에 화면을 고치는 줄(`textContent`)이 하나도 없다는 것을 확인해요.
+3쪽과 4쪽의 장바구니를 직접 띄워 봐요. VS Code로 새 폴더 `cafe-cart`를 열고 아래 두 파일을 저장한 뒤, 자바스크립트 8강처럼 `index.html`에서 Show Preview를 눌러요. 브라우저에서 바로 고쳐 보려면 아래 "바로 쳐 보기" 칸을 써도 돼요.
+
+`index.html`
+
+```html
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>우리 카페</title>
+  </head>
+  <body>
+    <header>
+      <h1>우리 카페</h1>
+      <span id="badge">0잔</span>
+    </header>
+    <main>
+      <div class="menus">
+        <button data-name="아메리카노" data-price="4500">
+          아메리카노 담기
+        </button>
+        <button data-name="라떼" data-price="5000">라떼 담기</button>
+        <button data-name="모카" data-price="5500">모카 담기</button>
+      </div>
+      <h2>장바구니</h2>
+      <ul id="list"></ul>
+      <div class="row">
+        <span id="total">합계 0원</span>
+        <button id="remove">마지막 잔 빼기</button>
+      </div>
+    </main>
+    <script src="main.js"></script>
+  </body>
+</html>
+```
+
+`main.js` (줄 번호가 덱 3쪽, 4쪽과 같아요)
+
+```javascript
+const cart = [];
+const badge = document.querySelector("#badge");
+const list = document.querySelector("#list");
+const total = document.querySelector("#total");
+
+function sum() {
+  return cart.reduce((s, m) => s + m.price, 0);
+}
+
+function add(menu) {
+  cart.push(menu);
+  badge.textContent = `${cart.length}잔`;
+  const li = document.createElement("li");
+  li.textContent = `${menu.name} ${menu.price}원`;
+  list.append(li);
+  total.textContent = `합계 ${sum()}원`;
+}
+
+function removeLast() {
+  cart.pop();
+  badge.textContent = `${cart.length}잔`;
+  list.lastElementChild.remove();
+  // 합계 고치기를 빠뜨렸어요
+}
+
+for (const btn of document.querySelectorAll(".menus button")) {
+  btn.addEventListener("click", () => {
+    add({ name: btn.dataset.name, price: Number(btn.dataset.price) });
+  });
+}
+document.querySelector("#remove").addEventListener("click", removeLast);
+```
+
+`btn.dataset.name`은 버튼 태그의 `data-name`에 적은 글자를 꺼내요. `lastElementChild.remove()`는 목록의 마지막 `li`를 떼어 내요.
+
+1. 아메리카노, 라떼, 모카를 담고 "마지막 잔 빼기"를 한 번 눌러요. 배지는 2잔인데 합계는 15000원 그대로예요.
+2. `removeLast`의 주석 줄을 `total.textContent = ...`로 바꿔 합계를 고쳐요. 새로고침하고 똑같이 누르면 2잔에 9500원이 나와야 해요.
+3. "비우기" 버튼을 하나 더 만들어 봐요. 고칠 곳이 몇 군데였는지 세어 봐요.
+
+### 2. React 카페 앱에서 고치는 줄 찾기
+
+React 10강의 카페 앱에서 담기를 여러 번 눌러 보고, 코드에서 `textContent`를 찾아봐요. 화면을 고치는 줄이 하나도 없는 것을 확인해요.
 
 ## 명령어 요약
 
@@ -77,6 +162,8 @@ React 6강(컴포넌트 만들기)부터 10강(함수를 props로 전달하기)�
 | 글자 고치기 | `total.textContent = ...` | `setCart(...)`만 부르면 다시 그려져요 |
 | 목록 만들기 | `createElement` 뒤 `append` | `cart.map((m, i) => <li key={i}>...</li>)` |
 | 이벤트 | `btn.addEventListener("click", ...)` | `<button onClick={...}>` |
+
+목록의 `key`에 순서 번호 `i`를 쓴 것은 이 장바구니가 끝에 더하고 끝에서만 빼기 때문이에요. 중간에 끼우거나 지우는 목록이면 데이터의 `id`를 써요(React 8강).
 
 ## 문제 해결
 

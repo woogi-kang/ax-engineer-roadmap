@@ -1,0 +1,159 @@
+{
+  "v": 1,
+  "kind": "html",
+  "source": "수업 덱의 코드를 브라우저 안에서 바로 고쳐 보는 칸이에요",
+  "cells": [
+    {
+      "id": "c65a",
+      "page": 4,
+      "part": "1 · 왜 필요한가와 큰 그림",
+      "title": "위에서 고치면 그대로예요",
+      "goal": "첫 h1의 24px을 48px로 바꿔 보세요. 제목이 그대로예요. 이번에는 아래쪽 h1의 20px을 48px로 바꿔 보세요. 그제야 커져요. 마지막으로 아래쪽 h1 규칙을 지우면 위에 적은 값이 살아나요.",
+      "code": "<style>\n  h1 {\n    color: #2459c9;\n    font-size: 24px;\n  }\n  p {\n    color: #4a5262;\n  }\n  h1 {\n    font-size: 20px;\n  }\n</style>\n<h1>김하늘</h1>\n<p>파이썬을 배우고 있어요.</p>\n"
+    },
+    {
+      "id": "c65b",
+      "page": 7,
+      "part": "1 · 왜 필요한가와 큰 그림",
+      "title": "한 줄로 두 곳의 색 바꾸기",
+      "goal": "--main의 #2459c9를 #1f8a4c로 바꿔 보세요. 제목과 메뉴가 같이 초록이 돼요.",
+      "code": "<style>\n  :root {\n    --main: #2459c9;\n  }\n  h1 {\n    color: var(--main);\n  }\n  nav a {\n    color: var(--main);\n  }\n</style>\n<h1>김하늘</h1>\n<nav>\n  <a href=\"#home\">홈</a>\n  <a href=\"#about\">소개</a>\n  <a href=\"#contact\">연락처</a>\n</nav>\n"
+    },
+    {
+      "id": "c65c",
+      "page": 9,
+      "part": "2 · style.css 정리하기",
+      "title": "흩어진 규칙 하나로 합치기",
+      "goal": ".card 규칙이 두 곳에 있어요. 하나로 합치고 아래 규칙은 지워 보세요. 아래에서 이긴 padding: 8px만 남기고 진 24px은 빼요. 합친 뒤에도 화면이 그대로면 잘한 거예요.",
+      "code": "<style>\n  .card {\n    padding: 24px;\n    background-color: #f7e9cf;\n  }\n  h2 {\n    margin: 0;\n  }\n  .card {\n    padding: 8px;\n    border: 2px solid #b26a00;\n  }\n</style>\n<div class=\"card\">\n  <h2>공부 일기</h2>\n  <p>오늘은 CSS를 정리했어요.</p>\n</div>\n"
+    },
+    {
+      "id": "c65d",
+      "page": 11,
+      "part": "2 · style.css 정리하기",
+      "title": "주석으로 잠깐 끄기",
+      "goal": "background-color 줄을 /* 와 */ 로 감싸 보세요. 머리 띠의 색이 사라져요. 주석 표시를 지우면 다시 나와요.",
+      "code": "<style>\n  /* 머리와 메뉴 */\n  header {\n    padding: 16px;\n    background-color: #dbe7ff;\n    border-radius: 0 0 16px 16px;\n  }\n</style>\n<header>김하늘의 프로필</header>\n"
+    },
+    {
+      "id": "c65e",
+      "page": 13,
+      "part": "3 · CSS 변수",
+      "title": "같은 색을 변수로 모으기",
+      "goal": "#2459c9가 두 곳에 적혀 있어요. 맨 위에 :root { --main: #2459c9; }를 적고 두 곳을 var(--main)으로 바꿔 보세요. 화면은 그대로예요. 그다음 --main의 값만 #c2410c로 바꾸면 두 곳이 같이 주황이 돼요.",
+      "code": "<style>\n  h1 {\n    color: #2459c9;\n  }\n  article {\n    border: 2px solid #2459c9;\n    padding: 8px;\n  }\n</style>\n<h1>김하늘</h1>\n<article>공부 일기</article>\n"
+    },
+    {
+      "id": "c65f",
+      "page": 15,
+      "part": "3 · CSS 변수",
+      "title": "두 줄로 페이지 색 바꾸기",
+      "goal": "--main을 #1f8a4c, --band를 #e6f4ec로 바꿔 보세요. 제목, 머리 띠, 카드 테두리가 모두 초록 계열로 바뀌어요. 다른 규칙은 건드리지 않아요.",
+      "code": "<style>\n  :root {\n    --main: #2459c9;\n    --band: #e5ecfa;\n  }\n  header {\n    background-color: var(--band);\n    padding: 8px 16px;\n  }\n  h1 {\n    color: var(--main);\n  }\n  article {\n    border: 2px solid var(--main);\n    margin-top: 16px;\n    padding: 8px;\n  }\n</style>\n<header>\n  <h1>김하늘</h1>\n</header>\n<article>공부 일기</article>\n"
+    },
+    {
+      "id": "c65g",
+      "page": 16,
+      "part": "3 · CSS 변수",
+      "title": "넓은 창에서 간격만 키우기",
+      "goal": "빈 @media 상자 안에 :root { --gap: 40px; }를 적어 보세요. 이 미리보기 창은 200px보다 넓고 1000px보다 좁아요. 상자가 켜지면서 머리 띠와 본문의 안쪽 여백, 둘 사이 간격이 한꺼번에 넓어져요.",
+      "code": "<style>\n  :root {\n    --gap: 8px;\n  }\n  .wrap {\n    display: grid;\n    gap: var(--gap);\n  }\n  header,\n  main {\n    padding: var(--gap);\n    background-color: #dbe7ff;\n  }\n  @media (width >= 200px) {\n    \n  }\n</style>\n<div class=\"wrap\">\n  <header>머리</header>\n  <main>본문</main>\n</div>\n"
+    },
+    {
+      "id": "c65h",
+      "page": 17,
+      "part": "4 · 마우스에 반응하기",
+      "title": "메뉴에 마우스 올리기",
+      "goal": "빈 nav a:hover 규칙에 background-color: var(--main);과 color: #ffffff;를 적고 메뉴에 마우스를 올려 보세요. 휴대폰에서는 손가락으로 한 번 눌러 봐요. 올린 메뉴만 파란 바탕에 흰 글자가 돼요.",
+      "code": "<style>\n  :root {\n    --main: #2459c9;\n  }\n  nav {\n    display: flex;\n    gap: 8px;\n  }\n  nav a {\n    display: block;\n    padding: 4px 14px;\n    border-radius: 8px;\n    color: var(--main);\n    text-decoration: none;\n  }\n  nav a:hover {\n    \n  }\n</style>\n<nav>\n  <a href=\"#home\">홈</a>\n  <a href=\"#about\">소개</a>\n  <a href=\"#contact\">연락처</a>\n</nav>\n"
+    },
+    {
+      "id": "c65i",
+      "page": 18,
+      "part": "4 · 마우스에 반응하기",
+      "title": "카드 테두리에 반응 넣기",
+      "goal": "article:hover 규칙을 새로 만들어 border-color: #2459c9;를 적고 카드에 마우스를 올려 보세요. 휴대폰에서는 손가락으로 한 번 눌러 봐요. 올린 카드만 테두리가 파래져요. border: 6px solid #2459c9;로 바꾸면 카드가 커져서 아래가 밀리는 것도 볼 수 있어요.",
+      "code": "<style>\n  article {\n    border: 2px solid #c9ced8;\n    border-radius: 12px;\n    padding: 8px 16px;\n    margin-bottom: 8px;\n  }\n</style>\n<article>웹 페이지 만들기</article>\n<article>색과 글꼴</article>\n<article>상자 모델</article>\n"
+    },
+    {
+      "id": "c65j",
+      "page": 19,
+      "part": "4 · 마우스에 반응하기",
+      "title": "천천히 물들이기",
+      "goal": "버튼에 마우스를 올리면 색이 툭 바뀌어요. 휴대폰에서는 손가락으로 한 번 눌러 봐요. .btn 규칙에 transition: background-color 1s;를 더해 보세요. 1초에 걸쳐 물들고, 뗄 때도 천천히 돌아와요. 실제 페이지에서는 0.2s쯤이 알맞아요.",
+      "code": "<style>\n  .btn {\n    display: inline-block;\n    padding: 12px 24px;\n    border-radius: 8px;\n    background-color: #dbe7ff;\n  }\n  .btn:hover {\n    background-color: #7fa3ec;\n  }\n</style>\n<div class=\"btn\">여기에 올려 봐요</div>\n"
+    },
+    {
+      "id": "c65k",
+      "page": 22,
+      "part": "5 · F12로 규칙 찾기",
+      "title": "규칙이 이 태그를 못 고를 때",
+      "goal": ".hello에 색을 적었는데 인사말이 검은색 그대로예요. F12라면 Styles에 이 규칙이 아예 안 나와요. HTML의 class와 CSS의 선택자를 한 글자씩 맞춰 고쳐 보세요. 인사말이 파래져요.",
+      "code": "<style>\n  .hello {\n    color: #2459c9;\n    font-weight: 700;\n  }\n</style>\n<h1>김하늘</h1>\n<p class=\"helo\">안녕하세요, 반가워요.</p>\n"
+    },
+    {
+      "id": "c65l",
+      "page": 23,
+      "part": "6 · 오류와 함정",
+      "title": "변수 이름을 틀린 줄",
+      "goal": "머리 띠에 색이 없어요. 위에 적은 #dbe7ff도 안 나와요. var(--bnad)를 var(--band)로 고치면 노란 띠가 나와요. 대신 그 줄을 통째로 지우면 위에 적은 파란 띠가 살아나요.",
+      "code": "<style>\n  :root {\n    --band: #f7e9cf;\n  }\n  header {\n    padding: 16px;\n    background-color: #dbe7ff;\n    background-color: var(--bnad);\n  }\n</style>\n<header>김하늘의 프로필</header>\n"
+    },
+    {
+      "id": "c65m",
+      "page": 24,
+      "part": "6 · 오류와 함정",
+      "title": "var를 빼먹은 줄",
+      "goal": "노란 띠를 기대했는데 위에 적은 파란 띠가 나와요. 아래 줄이 통째로 버려졌어요. --band를 var( )로 감싸 보세요. 노란 띠로 바뀌어요.",
+      "code": "<style>\n  :root {\n    --band: #f7e9cf;\n  }\n  header {\n    padding: 16px;\n    background-color: #dbe7ff;\n    background-color: --band;\n  }\n</style>\n<header>김하늘의 프로필</header>\n"
+    },
+    {
+      "id": "c65n",
+      "page": 25,
+      "part": "6 · 오류와 함정",
+      "title": "footer가 못 찾는 변수",
+      "goal": "바닥 띠에 색이 없어서 흰 글자가 안 보여요. header 안에 적은 --dark 줄을 :root 규칙으로 옮겨 보세요. 짙은 띠와 흰 글자가 나와요.",
+      "code": "<style>\n  :root {\n    --band: #dbe7ff;\n  }\n  header {\n    --dark: #3f5873;\n    background-color: var(--band);\n    padding: 8px;\n  }\n  footer {\n    background-color: var(--dark);\n    color: #ffffff;\n    padding: 8px;\n  }\n</style>\n<header>머리</header>\n<p>본문</p>\n<footer>바닥 띠의 글자</footer>\n"
+    },
+    {
+      "id": "c65o",
+      "page": 26,
+      "part": "6 · 오류와 함정",
+      "title": "한 칸 띄운 :hover",
+      "goal": "메뉴에 마우스를 올려도 그대로예요. 휴대폰에서는 손가락으로 한 번 눌러 봐요. nav a :hover에서 a와 : 사이를 붙여 보세요. 올린 메뉴가 파래져요.",
+      "code": "<style>\n  nav {\n    display: flex;\n    gap: 8px;\n  }\n  nav a {\n    padding: 4px 14px;\n    color: #2459c9;\n    text-decoration: none;\n  }\n  nav a :hover {\n    background-color: #2459c9;\n    color: #ffffff;\n  }\n</style>\n<nav>\n  <a href=\"#home\">홈</a>\n  <a href=\"#about\">소개</a>\n  <a href=\"#contact\">연락처</a>\n</nav>\n"
+    },
+    {
+      "id": "c65p",
+      "page": 27,
+      "part": "6 · 오류와 함정",
+      "title": "뗄 때 툭 끊기는 색",
+      "goal": "올릴 때는 천천히 물드는데 뗄 때는 툭 돌아가요. 휴대폰에서는 손가락으로 한 번 눌러 봐요. transition 줄을 .btn:hover에서 .btn 규칙으로 옮겨 보세요. 뗄 때도 1초에 걸쳐 돌아와요.",
+      "code": "<style>\n  .btn {\n    display: inline-block;\n    padding: 12px 24px;\n    border-radius: 8px;\n    background-color: #dbe7ff;\n  }\n  .btn:hover {\n    background-color: #7fa3ec;\n    transition: background-color 1s;\n  }\n</style>\n<div class=\"btn\">올렸다가 떼 봐요</div>\n"
+    },
+    {
+      "id": "c65q",
+      "page": 28,
+      "part": "6 · 오류와 함정",
+      "title": "맨 위에 둔 @media",
+      "goal": "조건은 맞는데 카드가 한 줄에 하나예요. 이 미리보기 창은 200px보다 넓고 1000px보다 좁아요. @media 상자를 .cards 규칙 아래로 옮겨 보세요. 세 칸이 돼요.",
+      "code": "<style>\n  /* 6. 화면 폭 */\n  @media (width >= 200px) {\n    .cards {\n      grid-template-columns: repeat(3, 1fr);\n    }\n  }\n  /* 4. 본문 */\n  .cards {\n    display: grid;\n    grid-template-columns: 1fr;\n    gap: 8px;\n  }\n  article {\n    border: 2px solid #b26a00;\n  }\n</style>\n<div class=\"cards\">\n  <article>1</article>\n  <article>2</article>\n  <article>3</article>\n</div>\n"
+    },
+    {
+      "id": "c65r",
+      "page": 29,
+      "part": "7 · 실제 상황",
+      "title": "시간표 선 한 겹으로",
+      "goal": "칸마다 테두리를 따로 그려서 선이 두 겹이에요. table { border-collapse: collapse; } 규칙을 더해 보세요. 맞닿은 선이 하나로 합쳐져요.",
+      "code": "<style>\n  th,\n  td {\n    border: 2px solid #4a5262;\n    padding: 6px 12px;\n  }\n</style>\n<table>\n  <tr><th>월</th><th>화</th></tr>\n  <tr><td>파이썬</td><td>CSS</td></tr>\n</table>\n"
+    },
+    {
+      "id": "c65s",
+      "page": 32,
+      "part": "7 · 실제 상황",
+      "title": "변수만 바꿔 카페 페이지로",
+      "goal": "프로필과 같은 규칙이에요. 변수 세 개를 --main: #6b4423; --band: #f1dfc4; --bg: #f6f1e8;로 바꿔 보세요. 규칙은 그대로인데 갈색 카페 페이지가 돼요.",
+      "code": "<style>\n  /* 1. 변수 */\n  :root {\n    --main: #2459c9;\n    --band: #e5ecfa;\n    --bg: #f6f5f1;\n  }\n  /* 2. 기본 */\n  body {\n    background-color: var(--bg);\n  }\n  /* 3. 머리와 메뉴 */\n  header {\n    background-color: var(--band);\n    padding: 8px 16px;\n  }\n  h1 {\n    color: var(--main);\n  }\n  /* 4. 본문 */\n  article {\n    border: 2px solid var(--main);\n    margin-top: 16px;\n    padding: 8px;\n  }\n</style>\n<header>\n  <h1>카페 하루</h1>\n</header>\n<article>아메리카노 4000원</article>\n"
+    }
+  ]
+}

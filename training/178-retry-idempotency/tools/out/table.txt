@@ -1,0 +1,6 @@
+shop_demo=# CREATE TABLE cafe_order (
+shop_demo(#     id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+shop_demo(#     menu_id INTEGER NOT NULL,
+shop_demo(#     qty INTEGER NOT NULL CHECK (qty > 0)
+shop_demo(# );
+CREATE TABLE

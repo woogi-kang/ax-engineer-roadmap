@@ -51,7 +51,8 @@
 ```
 
 - 라이브러리는 내가 불러 쓰는 도구예요. my-cafe의 `main.tsx`가 `createRoot(...).render(<App />)`로 React를 불렀어요.
-- 프레임워크는 정해진 자리의 내 코드를 불러 주는 틀이에요. Next.js는 손님이 주소 `/`로 오면 `app/page.tsx`가 내보낸 함수를 불러요. 그래서 파일 이름과 자리가 정해져 있어요.
+- 프레임워크는 정해진 자리의 내 코드를 불러 주는 틀이에요. 주소 `/`의 화면은 Next.js가 `app/page.tsx`에서 내보낸 함수를 불러 만들어요. 그래서 파일 이름과 자리가 정해져 있어요.
+- 함수를 부르는 때는 서버마다 달라요. 개발 서버(`npm run dev`)는 페이지를 열 때마다 불러요. 완성본은 `npm run build` 때 미리 불러 HTML로 저장해 두고, 손님이 오면 `npm start`로 켠 서버가 그 HTML을 보내요. 손님이 올 때마다 함수를 부르는 페이지도 있는데, 뒤 강의에서 만들어요.
 - React 공식 문서(react.dev)는 새 앱을 프레임워크로 시작하라고 권하고, Create React App 중단 발표(2025년 2월 14일)에서 "앱에 라우팅이 필요하다면, 프레임워크를 쓰는 편이 나을 거예요"라고 적었어요. Vite로 직접 만드는 길도 함께 안내해요.
 - 주소가 하나이고 로그인한 직원만 쓰는 화면이면 Vite + React로도 충분해요. 주소가 여러 개이거나, 검색되고 공유되거나, 서버에서 할 일이 있으면 Next.js가 편해요.
 
@@ -97,9 +98,11 @@ v26.14.0
 
 ## 문제 해결
 
+오류 창의 버전 옆에 `(stale)`이 보이면 더 새 버전의 Next.js가 나왔다는 표시예요. 수업은 그대로 해도 돼요.
+
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
-| `You are using Node.js 18.20.8. For Next.js, Node.js version ">=20.9.0" is required.` | Node.js가 낮아요 | `nvm use 26`, 새 터미널에서도 쓰려면 `nvm alias default 26` |
+| `You are using Node.js 18.20.8. For Next.js, Node.js version ">=20.9.0" is required.` | Node.js가 낮아요 | `nvm use 26`, Mac에서 새 터미널에도 쓰려면 `nvm alias default 26` |
 | ``You're importing a module that depends on `useState` into a React Server Component module.`` | Next.js의 `page.tsx`는 처음에 서버에서 돌아서 `useState`를 바로 못 써요 | 누르면 바뀌는 부분을 브라우저용 컴포넌트로 떼어 `'use client'`를 붙여요(5강) |
 | `TypeError: Cannot read properties of undefined (reading 'getItem')` | 서버에는 브라우저의 `localStorage`가 없어요 | `localStorage`를 쓰는 부분도 브라우저용 컴포넌트로 옮겨요(5강) |
 | `npm run build` 뒤 `dist` 폴더가 없어요 | Next.js는 `.next` 폴더를 만들어요 | `npm start`로 켜요. Next.js 앱은 Node.js가 도는 곳에 올려요 |

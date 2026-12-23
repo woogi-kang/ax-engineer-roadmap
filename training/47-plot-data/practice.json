@@ -15,7 +15,8 @@
     },
     {
      "cmd": "mkdir datasets",
-     "out": []
+     "out": [],
+     "note": "받은 usa_housing.csv를 이 폴더에 넣고 다음 명령을 쳐요."
     },
     {
      "cmd": "ls datasets",
@@ -28,8 +29,9 @@
   {
    "id": "main-8",
    "page": 4,
-   "title": "표 200줄로는 안 보이던 규칙이 점으로 찍으면 보여요",
+   "title": "4파트에서 만들 표를 미리 봐요",
    "part": "1 · 왜 필요한가",
+   "nb": true,
    "steps": [
     {
      "cmd": "office.head()",
@@ -40,7 +42,8 @@
       "2  75.808865  39103.989157",
       "3  65.328922  33988.014850",
       "4  26.121528  17594.687426"
-     ]
+     ],
+     "note": "office는 20쪽 셀에서 만들어요."
     }
    ]
   },
@@ -49,6 +52,7 @@
    "page": 6,
    "title": "오늘 쓰는 도구 셋: 표는 pandas, 그림은 matplotlib, 난수는 NumPy",
    "part": "1 · 왜 필요한가",
+   "nb": true,
    "steps": [
     {
      "cmd": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt",
@@ -57,10 +61,24 @@
    ]
   },
   {
-   "id": "min",
+   "id": "main-2",
    "page": 7,
+   "title": "노트북 맨 위 두 셀: 불러오기와 한글 글꼴",
+   "part": "2 · matplotlib 그림판",
+   "nb": true,
+   "steps": [
+    {
+     "cmd": "import platform\n\nos_name = platform.system()\nif os_name == \"Windows\":\n    plt.rcParams[\"font.family\"] = \"Malgun Gothic\"\nelif os_name == \"Darwin\":\n    plt.rcParams[\"font.family\"] = \"AppleGothic\"",
+     "out": []
+    }
+   ]
+  },
+  {
+   "id": "min",
+   "page": 8,
    "title": "가장 짧은 그래프",
-   "part": "1 · 왜 필요한가",
+   "part": "2 · matplotlib 그림판",
+   "nb": true,
    "steps": [
     {
      "cmd": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt",
@@ -78,22 +96,11 @@
    ]
   },
   {
-   "id": "main-2",
-   "page": 8,
-   "title": "노트북 맨 위 두 셀: 불러오기와 한글 글꼴",
-   "part": "2 · matplotlib 그림판",
-   "steps": [
-    {
-     "cmd": "import platform\n\nos_name = platform.system()\nif os_name == \"Windows\":\n    plt.rcParams[\"font.family\"] = \"Malgun Gothic\"\nelif os_name == \"Darwin\":\n    plt.rcParams[\"font.family\"] = \"AppleGothic\"",
-     "out": []
-    }
-   ]
-  },
-  {
    "id": "nolegend",
-   "page": 8,
+   "page": 12,
    "title": "label만 적고 legend를 빼면",
    "part": "2 · matplotlib 그림판",
+   "nb": true,
    "steps": [
     {
      "cmd": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt",
@@ -115,6 +122,7 @@
    "page": 14,
    "title": "pd.read_csv로 미국 집값 300채를 불러와요",
    "part": "3 · 산점도와 상관계수",
+   "nb": true,
    "steps": [
     {
      "cmd": "house = pd.read_csv(\"datasets/usa_housing.csv\")\nprint(house.shape)\nhouse.head()",
@@ -143,6 +151,7 @@
    "page": 16,
    "title": "같은 그림에 scatter를 두 번 부르면 위에 겹쳐 찍어요",
    "part": "3 · 산점도와 상관계수",
+   "nb": true,
    "steps": [
     {
      "cmd": "small = house[(house[\"YearBuilt\"] > 2015) & (house[\"CrimeRate\"] < 45)]\nsmall.shape",
@@ -153,10 +162,30 @@
    ]
   },
   {
+   "id": "corr0",
+   "page": 17,
+   "title": "U자 모양이면 상관계수가 0이 나와요",
+   "part": "3 · 산점도와 상관계수",
+   "nb": true,
+   "steps": [
+    {
+     "cmd": "import pandas as pd",
+     "out": []
+    },
+    {
+     "cmd": "bowl = pd.DataFrame({\"x\": range(-5, 6)})\nbowl[\"y\"] = bowl[\"x\"] ** 2\nprint(bowl[\"x\"].corr(bowl[\"y\"]))",
+     "out": [
+      "0.0"
+     ]
+    }
+   ]
+  },
+  {
    "id": "main-5",
    "page": 20,
    "title": "연습 데이터를 만드는 셀 하나를 줄마다 봐요",
    "part": "4 · 연습 데이터 만들기",
+   "nb": true,
    "steps": [
     {
      "cmd": "rng = np.random.default_rng(42)\n\nn = 200\narea = rng.uniform(20, 85, n)\nprice = area * 450 + 5000 + rng.normal(0, 2500, n).round(-1)\n\nspecial = rng.choice(n, 5, replace=False)\nprice[special] += rng.uniform(15000, 25000, 5).round(-1)\n\noffice = pd.DataFrame({\"area\": area, \"price\": price})\noffice.describe().round(1)",
@@ -175,123 +204,11 @@
    ]
   },
   {
-   "id": "x-normal",
-   "page": 20,
-   "title": "특이 매물 빼고 다시 학습",
-   "part": "4 · 연습 데이터 만들기",
-   "steps": [
-    {
-     "cmd": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt",
-     "out": []
-    },
-    {
-     "cmd": "import platform\n\nos_name = platform.system()\nif os_name == \"Windows\":\n    plt.rcParams[\"font.family\"] = \"Malgun Gothic\"\nelif os_name == \"Darwin\":\n    plt.rcParams[\"font.family\"] = \"AppleGothic\"",
-     "out": []
-    },
-    {
-     "cmd": "house = pd.read_csv(\"datasets/usa_housing.csv\")",
-     "out": []
-    },
-    {
-     "cmd": "small = house[(house[\"YearBuilt\"] > 2015) & (house[\"CrimeRate\"] < 45)]",
-     "out": []
-    },
-    {
-     "cmd": "rng = np.random.default_rng(42)\n\nn = 200\narea = rng.uniform(20, 85, n)\nprice = area * 450 + 5000 + rng.normal(0, 2500, n).round(-1)\n\nspecial = rng.choice(n, 5, replace=False)\nprice[special] += rng.uniform(15000, 25000, 5).round(-1)\n\noffice = pd.DataFrame({\"area\": area, \"price\": price})",
-     "out": []
-    },
-    {
-     "cmd": "from sklearn.linear_model import LinearRegression\n\nmodel = LinearRegression()\n\nX = office[[\"area\"]]\ny = office[\"price\"]\nmodel.fit(X, y)",
-     "out": [
-      "LinearRegression()"
-     ]
-    },
-    {
-     "cmd": "normal = np.ones(len(office), dtype=bool)\nnormal[special] = False\nprint(\"특이 매물:\", special)\nprint(\"정상 매물:\", normal.sum())",
-     "out": [
-      "특이 매물: [ 17 134 178 172 122]",
-      "정상 매물: 195"
-     ]
-    },
-    {
-     "cmd": "clean = office[normal]\nmodel2 = LinearRegression()\nmodel2.fit(clean[[\"area\"]], clean[\"price\"])\nprint(\"기울기:\", model.coef_[0].round(1), \"=>\", model2.coef_[0].round(1))\nprint(\"절편:\", model.intercept_.round(0), \"=>\", model2.intercept_.round(0))",
-     "out": [
-      "기울기: 465.7 => 476.0",
-      "절편: 4728.0 => 3647.0"
-     ]
-    },
-    {
-     "cmd": "p = model2.predict(clean[[\"area\"]])\nfrom sklearn.metrics import mean_absolute_error, root_mean_squared_error, r2_score\nprint(\"MAE\", round(mean_absolute_error(clean[\"price\"], p)), \"RMSE\", round(root_mean_squared_error(clean[\"price\"], p)), \"R2\", round(r2_score(clean[\"price\"], p), 2))",
-     "out": [
-      "MAE 1994 RMSE 2502 R2 0.92"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "x-quote",
-   "page": 20,
-   "title": "오피스텔 견적표",
-   "part": "4 · 연습 데이터 만들기",
-   "steps": [
-    {
-     "cmd": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt",
-     "out": []
-    },
-    {
-     "cmd": "import platform\n\nos_name = platform.system()\nif os_name == \"Windows\":\n    plt.rcParams[\"font.family\"] = \"Malgun Gothic\"\nelif os_name == \"Darwin\":\n    plt.rcParams[\"font.family\"] = \"AppleGothic\"",
-     "out": []
-    },
-    {
-     "cmd": "house = pd.read_csv(\"datasets/usa_housing.csv\")",
-     "out": []
-    },
-    {
-     "cmd": "small = house[(house[\"YearBuilt\"] > 2015) & (house[\"CrimeRate\"] < 45)]",
-     "out": []
-    },
-    {
-     "cmd": "rng = np.random.default_rng(42)\n\nn = 200\narea = rng.uniform(20, 85, n)\nprice = area * 450 + 5000 + rng.normal(0, 2500, n).round(-1)\n\nspecial = rng.choice(n, 5, replace=False)\nprice[special] += rng.uniform(15000, 25000, 5).round(-1)\n\noffice = pd.DataFrame({\"area\": area, \"price\": price})",
-     "out": []
-    },
-    {
-     "cmd": "from sklearn.linear_model import LinearRegression\n\nmodel = LinearRegression()\n\nX = office[[\"area\"]]\ny = office[\"price\"]\nmodel.fit(X, y)",
-     "out": [
-      "LinearRegression()"
-     ]
-    },
-    {
-     "cmd": "quote = pd.DataFrame({\"area\": [25, 40, 60, 80]})\nquote[\"예상 가격\"] = model.predict(quote).round(-1)\nquote",
-     "out": [
-      "   area    예상 가격",
-      "0    25  16370.0",
-      "1    40  23350.0",
-      "2    60  32670.0",
-      "3    80  41980.0"
-     ]
-    },
-    {
-     "cmd": "from sklearn.metrics import mean_absolute_error\nmae = mean_absolute_error(y, model.predict(X))\nquote[\"아래\"] = (quote[\"예상 가격\"] - mae).round(-1)\nquote[\"위\"] = (quote[\"예상 가격\"] + mae).round(-1)\nquote",
-     "out": [
-      "   area    예상 가격       아래        위",
-      "0    25  16370.0  13860.0  18880.0",
-      "1    40  23350.0  20840.0  25860.0",
-      "2    60  32670.0  30160.0  35180.0",
-      "3    80  41980.0  39470.0  44490.0",
-      "",
-      "$ ls datasets  (after the notebook)",
-      "office.csv",
-      "office_index.csv",
-      "usa_housing.csv"
-     ]
-    }
-   ]
-  },
-  {
    "id": "rng",
-   "page": 27,
+   "page": 21,
    "title": "시드와 난수",
    "part": "4 · 연습 데이터 만들기",
+   "nb": true,
    "steps": [
     {
      "cmd": "import numpy as np",
@@ -363,6 +280,7 @@
    "page": 28,
    "title": "price[special] += …: 고른 다섯 칸에만 값을 더해요",
    "part": "4 · 연습 데이터 만들기",
+   "nb": true,
    "steps": [
     {
      "cmd": "office.loc[special]",
@@ -382,6 +300,7 @@
    "page": 30,
    "title": "to_csv(…, index=False)로 저장해야 다시 읽을 때 깔끔해요",
    "part": "4 · 연습 데이터 만들기",
+   "nb": true,
    "steps": [
     {
      "cmd": "office.to_csv(\"datasets/office.csv\", index=False)",
@@ -394,32 +313,15 @@
    "page": 30,
    "title": "index=False가 없으면",
    "part": "4 · 연습 데이터 만들기",
+   "nb": true,
    "steps": [
     {
      "cmd": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt",
      "out": []
     },
     {
-     "cmd": "import platform\n\nos_name = platform.system()\nif os_name == \"Windows\":\n    plt.rcParams[\"font.family\"] = \"Malgun Gothic\"\nelif os_name == \"Darwin\":\n    plt.rcParams[\"font.family\"] = \"AppleGothic\"",
-     "out": []
-    },
-    {
-     "cmd": "house = pd.read_csv(\"datasets/usa_housing.csv\")",
-     "out": []
-    },
-    {
-     "cmd": "small = house[(house[\"YearBuilt\"] > 2015) & (house[\"CrimeRate\"] < 45)]",
-     "out": []
-    },
-    {
      "cmd": "rng = np.random.default_rng(42)\n\nn = 200\narea = rng.uniform(20, 85, n)\nprice = area * 450 + 5000 + rng.normal(0, 2500, n).round(-1)\n\nspecial = rng.choice(n, 5, replace=False)\nprice[special] += rng.uniform(15000, 25000, 5).round(-1)\n\noffice = pd.DataFrame({\"area\": area, \"price\": price})",
      "out": []
-    },
-    {
-     "cmd": "from sklearn.linear_model import LinearRegression\n\nmodel = LinearRegression()\n\nX = office[[\"area\"]]\ny = office[\"price\"]\nmodel.fit(X, y)",
-     "out": [
-      "LinearRegression()"
-     ]
     },
     {
      "cmd": "office.to_csv(\"datasets/office.csv\", index=False)",
@@ -469,32 +371,15 @@
    "page": 32,
    "title": "정렬 없이 선으로",
    "part": "5 · 오류와 함정",
+   "nb": true,
    "steps": [
     {
      "cmd": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt",
      "out": []
     },
     {
-     "cmd": "import platform\n\nos_name = platform.system()\nif os_name == \"Windows\":\n    plt.rcParams[\"font.family\"] = \"Malgun Gothic\"\nelif os_name == \"Darwin\":\n    plt.rcParams[\"font.family\"] = \"AppleGothic\"",
-     "out": []
-    },
-    {
-     "cmd": "house = pd.read_csv(\"datasets/usa_housing.csv\")",
-     "out": []
-    },
-    {
-     "cmd": "small = house[(house[\"YearBuilt\"] > 2015) & (house[\"CrimeRate\"] < 45)]",
-     "out": []
-    },
-    {
      "cmd": "rng = np.random.default_rng(42)\n\nn = 200\narea = rng.uniform(20, 85, n)\nprice = area * 450 + 5000 + rng.normal(0, 2500, n).round(-1)\n\nspecial = rng.choice(n, 5, replace=False)\nprice[special] += rng.uniform(15000, 25000, 5).round(-1)\n\noffice = pd.DataFrame({\"area\": area, \"price\": price})",
      "out": []
-    },
-    {
-     "cmd": "from sklearn.linear_model import LinearRegression\n\nmodel = LinearRegression()\n\nX = office[[\"area\"]]\ny = office[\"price\"]\nmodel.fit(X, y)",
-     "out": [
-      "LinearRegression()"
-     ]
     },
     {
      "cmd": "plt.figure(figsize=(8, 5))\nplt.plot(office[\"area\"], office[\"price\"])\nplt.show()",
@@ -508,6 +393,7 @@
    "page": 33,
    "title": "x와 y 개수가 다르면",
    "part": "5 · 오류와 함정",
+   "nb": true,
    "steps": [
     {
      "cmd": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt",
@@ -527,6 +413,7 @@
    "page": 34,
    "title": "경로를 틀리면",
    "part": "5 · 오류와 함정",
+   "nb": true,
    "steps": [
     {
      "cmd": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt",
@@ -545,6 +432,7 @@
    "page": 35,
    "title": "두 줄을 한 그래프에",
    "part": "6 · 실제 상황",
+   "nb": true,
    "steps": [
     {
      "cmd": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt",
@@ -566,6 +454,7 @@
    "page": 36,
    "title": "만든 오피스텔 200건을 그려서 직선이 보이는지 확인해요",
    "part": "6 · 실제 상황",
+   "nb": true,
    "steps": [
     {
      "cmd": "plt.figure(figsize=(8, 5))\nplt.scatter(office[\"area\"], office[\"price\"], alpha=0.6)\nplt.title(\"오피스텔 시세 200건\")\nplt.xlabel(\"면적\")\nplt.ylabel(\"가격\")\nplt.show()\n\nprint(\"상관계수:\", office[\"area\"].corr(office[\"price\"]))",
@@ -577,43 +466,19 @@
    ]
   },
   {
-   "id": "x-house",
+   "id": "x-cols",
    "page": 37,
-   "title": "미국 집값을 면적으로",
+   "title": "미국 집값은 어느 열이 가격과 관계있을까",
    "part": "6 · 실제 상황",
+   "nb": true,
    "steps": [
     {
-     "cmd": "import numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt",
-     "out": []
-    },
-    {
-     "cmd": "import platform\n\nos_name = platform.system()\nif os_name == \"Windows\":\n    plt.rcParams[\"font.family\"] = \"Malgun Gothic\"\nelif os_name == \"Darwin\":\n    plt.rcParams[\"font.family\"] = \"AppleGothic\"",
+     "cmd": "import pandas as pd",
      "out": []
     },
     {
      "cmd": "house = pd.read_csv(\"datasets/usa_housing.csv\")",
      "out": []
-    },
-    {
-     "cmd": "small = house[(house[\"YearBuilt\"] > 2015) & (house[\"CrimeRate\"] < 45)]",
-     "out": []
-    },
-    {
-     "cmd": "rng = np.random.default_rng(42)\n\nn = 200\narea = rng.uniform(20, 85, n)\nprice = area * 450 + 5000 + rng.normal(0, 2500, n).round(-1)\n\nspecial = rng.choice(n, 5, replace=False)\nprice[special] += rng.uniform(15000, 25000, 5).round(-1)\n\noffice = pd.DataFrame({\"area\": area, \"price\": price})",
-     "out": []
-    },
-    {
-     "cmd": "from sklearn.linear_model import LinearRegression\n\nmodel = LinearRegression()\n\nX = office[[\"area\"]]\ny = office[\"price\"]\nmodel.fit(X, y)",
-     "out": [
-      "LinearRegression()"
-     ]
-    },
-    {
-     "cmd": "from sklearn.metrics import r2_score\n\nhm = LinearRegression()\nhm.fit(house[[\"SquareFeet\"]], house[\"Price\"])\nprint(\"기울기:\", hm.coef_[0].round(1))\nprint(\"R2:\", round(r2_score(house[\"Price\"], hm.predict(house[[\"SquareFeet\"]])), 3))",
-     "out": [
-      "기울기: 17.5",
-      "R2: 0.007"
-     ]
     },
     {
      "cmd": "for col in [\"Bedrooms\", \"Bathrooms\", \"SquareFeet\", \"YearBuilt\", \"CrimeRate\", \"SchoolRating\"]:\n    print(col, round(house[col].corr(house[\"Price\"]), 2))",
@@ -624,13 +489,6 @@
       "YearBuilt 0.0",
       "CrimeRate 0.01",
       "SchoolRating 0.03"
-     ]
-    },
-    {
-     "cmd": "sm = LinearRegression()\nsm.fit(small[[\"SquareFeet\"]], small[\"Price\"])\nprint(\"10채 R2:\", round(r2_score(small[\"Price\"], sm.predict(small[[\"SquareFeet\"]])), 2))\nprint(\"10채 직선으로 300채:\", round(r2_score(house[\"Price\"], sm.predict(house[[\"SquareFeet\"]])), 2))",
-     "out": [
-      "10채 R2: 0.8",
-      "10채 직선으로 300채: -0.85"
      ]
     }
    ]

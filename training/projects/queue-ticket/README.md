@@ -28,9 +28,9 @@
 | 파일 | 자리 | 내용 |
 | --- | --- | --- |
 | `firebase.json`, `firestore.rules` | 프로젝트 맨 위 | 에뮬레이터 포트, `tickets`와 `queue` 규칙 |
-| `.env.local` | 프로젝트 맨 위 | 시작 파일 `env.example`의 값과 서비스 계정 키 두 칸 |
+| `.env.local` | 프로젝트 맨 위 | 시작 파일 `env.example`의 값과 `make-demo-key.mjs`가 더한 네 줄 |
 | `proxy.ts` | 프로젝트 맨 위 | `/ticket`은 로그인, `/store`는 admin 표시가 있어야 열려요 |
-| `hello-queue.mjs`, `make-admin.mjs`, `check-rules.mjs` | `scripts/` | 첫 문서 쓰기, admin 표시 붙이기, 규칙 확인 |
+| `hello-queue.mjs`, `make-demo-key.mjs`, `make-admin.mjs`, `check-rules.mjs` | `scripts/` | 첫 문서 쓰기, 연습용 키 만들기, admin 표시 붙이기, 규칙 확인 |
 | `client.ts`, `admin.ts` | `lib/firebase/` | 웹 SDK(브라우저)와 Admin SDK(서버) |
 | `auth.ts` | `lib/` | `getUser()`, `requireAdmin()` |
 | `tickets.ts` | `data/` | 트랜잭션으로 번호를 매기는 `issueTicket`, 다음 번호를 부르는 `callNext` |
@@ -73,7 +73,8 @@ $ TEST_PW=… node scripts/check-rules.mjs
 - 이 문서의 1강~4강은 Firebase 과목의 강의예요. 1강 [Firebase 소개와 요금제](../../117-firebase-intro), 2강 [Firestore 데이터베이스](../../118-firebase-firestore), 3강 [로그인 (Auth)](../../119-firebase-auth), 4강 [실시간 주문 현황 만들기](../../120-firebase-realtime)예요.
 - 강의를 따라 만든 `~/next-cafe`가 없어도 돼요. 강의 파일에 기대는 곳은 단계마다 강의와 실습 번호를 적었어요.
 - 시작 파일을 받아 둬요. 로그인 파일들은 3강에서 쓴 것과 같고, 로그인한 뒤 `/ticket`으로 가게만 바꿨어요.
-  - [env.example](./starter/env.example) → `.env.local` (3단계에서 넣어요. 서비스 계정 키 두 칸은 3단계에서 채워요)
+  - [env.example](./starter/env.example) → `.env.local` (3단계)
+  - [make-demo-key.mjs](./starter/make-demo-key.mjs) → `scripts/make-demo-key.mjs` (3단계. 2강에서 쓴 것과 같고 프로젝트 ID만 `demo-queue-ticket`이에요)
   - [LoginForm.tsx](./starter/LoginForm.tsx) → `components/LoginForm.tsx` (4단계)
   - [AuthNav.tsx](./starter/AuthNav.tsx) → `components/AuthNav.tsx` (4단계)
   - [session-route.ts](./starter/session-route.ts) → `app/api/session/route.ts` (4단계)
@@ -90,17 +91,33 @@ $ TEST_PW=… node scripts/check-rules.mjs
 **할 일**
 1. `npm install firebase`와 `npm install -D firebase-tools`로 설치해요.
 2. 프로젝트 맨 위에 `firebase.json`을 [Firebase 1강](../../117-firebase-intro) 실습 3번의 파일과 똑같이 만들어요(Auth 9099, Firestore 8080, UI 4000, `singleProjectMode`).
-3. `npx firebase emulators:start --project demo-queue-ticket`으로 켜요. 이 터미널은 켜 둔 채로 두고, 다른 명령은 새 터미널에서 쳐요.
-4. `scripts/hello-queue.mjs`를 만들어요. 웹 SDK로 `tickets` 컬렉션에 `{ partySize }` 문서를 `addDoc`으로 하나 쓰고, `getDocs`로 모두 읽어 `문서 ID 2명`처럼 찍어요. 인원은 `process.argv[2]`로 받아요.
-5. `node scripts/hello-queue.mjs 2`, `node scripts/hello-queue.mjs 4`를 차례로 쳐요.
-6. `.gitignore`에 `firebase-debug.log`, `firestore-debug.log`, `ui-debug.log`를 더해요.
+3. `firestore.rules`를 같은 폴더에 만들어요. 지금은 `tickets`를 누구나 읽고 만들게 열어 두고, 인원 조건은 2단계에서 넣어요. 내 컴퓨터의 에뮬레이터에서만 쓰니 잠깐 열어 둬도 괜찮아요.
+
+   ```
+   rules_version = '2';
+   service cloud.firestore {
+     match /databases/{database}/documents {
+       // 번호표: 지금은 열어 둬요
+       match /tickets/{id} {
+         allow read: if true;
+         allow create: if true;
+       }
+     }
+   }
+   ```
+4. `npx firebase emulators:start --project demo-queue-ticket`으로 켜요. 이 터미널은 켜 둔 채로 두고, 다른 명령은 새 터미널에서 쳐요.
+5. `scripts/hello-queue.mjs`를 만들어요. 웹 SDK로 `tickets` 컬렉션에 `{ partySize }` 문서를 `addDoc`으로 하나 쓰고, `getDocs`로 모두 읽어 `문서 ID 2명`처럼 찍어요. 인원은 `process.argv[2]`로 받아요.
+6. `node scripts/hello-queue.mjs 2`, `node scripts/hello-queue.mjs 4`를 차례로 쳐요.
+7. `.gitignore`에 `firebase-debug.log`, `firestore-debug.log`, `ui-debug.log`를 더해요.
 
 **꼭 지킬 것**
 - 프로젝트 ID는 켤 때도, 스크립트의 `initializeApp`에서도 `demo-queue-ticket`이에요.
+- 에뮬레이터는 `firestore.rules`를 만든 뒤에 켜요. 파일 없이 켜면 모든 읽기와 쓰기를 허락하고, 나중에 만든 파일은 다시 켤 때까지 읽지 않아요.
 
 **완료 기준**
+- 에뮬레이터를 켤 때 `Cloud Firestore rules file … does not exist.` 경고가 나오지 않아요.
 - 첫 실행은 `새 번호표 ID: `와 20글자 ID 한 줄, `<그 ID> 2명` 한 줄을 찍어요.
-- 두 번째 실행은 새 ID 한 줄 뒤에 `2명`, `4명` 두 줄을 찍어요. 문서 ID는 실행할 때마다 달라요.
+- 두 번째 실행은 새 ID 한 줄 뒤에 `2명`, `4명` 두 줄을 찍어요. 문서 ID는 실행할 때마다 달라요. `getDocs`는 문서 ID 순서로 돌려주니 `4명`이 먼저 나와도 괜찮아요.
 
 <details><summary>힌트</summary>
 
@@ -115,8 +132,8 @@ $ TEST_PW=… node scripts/check-rules.mjs
 **목표**: `firestore.rules`가 인원이 1~6명인 정수일 때만 번호표 만들기를 허락해요.
 
 **할 일**
-1. `firestore.rules`에 `tickets`를 적어요. 읽기는 누구나, 만들기는 `partySize`가 정수이고 1 이상 6 이하일 때만 허락해요.
-2. 파일을 저장해요.
+1. `firestore.rules`의 `allow create`에 조건을 넣어요. 읽기는 누구나 그대로 두고, 만들기는 `partySize`가 정수이고 1 이상 6 이하일 때만 허락해요.
+2. 파일을 저장하고 에뮬레이터 터미널을 봐요.
 3. `node scripts/hello-queue.mjs 9`, `0`, `2.5`를 차례로 쳐요.
 4. `node scripts/hello-queue.mjs 2`를 쳐요.
 5. 오류에 나온 `@ L` 뒤의 숫자가 규칙 파일의 어느 줄인지 찾아봐요.
@@ -129,7 +146,7 @@ $ TEST_PW=… node scripts/check-rules.mjs
 
 <details><summary>힌트</summary>
 
-1강의 `text is string`처럼 정수인지는 `is int`로 물어요. 크기 비교는 `>=`, `<=`이고 조건은 `&&`로 이어요. `2.5`는 정수가 아니라서 `is int`에서 걸려요.
+1강의 `text is string`처럼 정수인지는 `is int`로 물어요. 크기 비교는 `>=`, `<=`이고 조건은 `&&`로 이어요. `2.5`는 정수가 아니라서 `is int`에서 걸려요. 저장해도 `Rules updated.`가 안 뜨고 9명이 그대로 써지면 `firestore.rules` 없이 켠 거예요. 에뮬레이터를 `Ctrl+C`로 끄고 다시 켜요. 앞에서 쓴 문서는 사라져요.
 
 </details>
 
@@ -142,7 +159,7 @@ $ TEST_PW=… node scripts/check-rules.mjs
 **할 일**
 1. `npm install firebase-admin server-only zod`로 설치해요.
 2. 시작 파일 `env.example`을 `.env.local`로 복사해요.
-3. `.env.local`의 `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY` 두 칸을 채워요. `~/next-cafe/.env.local`이 있으면 거기서 옮겨요. 없으면 [Firebase 2강](../../118-firebase-firestore) 실습 3번처럼 콘솔의 서비스 계정 키 파일에서 `client_email`, `private_key`를 옮겨요. 키는 큰따옴표로 감싸 한 줄로 붙여 넣어요.
+3. 시작 파일 `make-demo-key.mjs`를 `scripts` 폴더에 넣고 `node scripts/make-demo-key.mjs`를 쳐요. Admin SDK가 켜질 때 읽는 연습용 서비스 계정 키를 만들어 `.env.local` 끝에 네 줄을 더해요.
 4. `lib/firebase/client.ts`는 [Firebase 1강](../../117-firebase-intro) 실습 6번, `lib/firebase/admin.ts`는 [Firebase 2강](../../118-firebase-firestore) 핵심 개념의 파일과 같게 만들어요.
 5. `data/tickets.ts`에 `issueTicket(partySize)`를 만들어요. `runTransaction` 안에서 번호가 가장 큰 번호표를 읽고, 그다음 번호로 `tx.create`해요.
 6. `app/actions.ts`에 Server Action `takeTicket`을 만들어요. zod로 인원이 1~6명인지 다시 검사하고 `issueTicket`을 불러요. 성공하면 `1번 번호표를 뽑았어요`, 9명이면 `6명까지 받아요`를 돌려줘요.
@@ -154,7 +171,7 @@ $ TEST_PW=… node scripts/check-rules.mjs
 **꼭 지킬 것**
 - 번호는 브라우저가 정하지 않아요. `addDoc`의 20글자 자동 ID에는 "몇 번"이 없고, 브라우저가 번호를 적게 두면 아무나 1번을 적을 수 있어요.
 - 문서 ID는 `String(번호)`, 칸은 `number`, `partySize`, `status: "대기"`, `createdAt`이에요. 5단계의 `callNext`가 이 이름으로 읽어요.
-- 서비스 계정 키 두 칸은 비워 두지 않아요. `admin.ts`가 `cert()`로 이 키를 읽어요. 이름에 `NEXT_PUBLIC_`도 붙이지 않아요.
+- `make-demo-key.mjs`가 더한 네 줄은 고치지 않아요. `admin.ts`가 `cert()`로 이 키를 읽어요. 서버에서만 쓰는 값이라 이름에 `NEXT_PUBLIC_`도 붙이지 않아요.
 
 **완료 기준**
 - 9번에서 첫 번째는 "1번 번호표를 뽑았어요", 두 번째는 "2번 번호표를 뽑았어요"가 나와요.
@@ -165,6 +182,8 @@ $ TEST_PW=… node scripts/check-rules.mjs
 <details><summary>힌트</summary>
 
 트랜잭션 안에서는 읽기(`tx.get`)를 먼저, 쓰기(`tx.create`)를 나중에 해요. 두 손님이 같은 순간에 뽑아도 늦은 쪽이 다시 읽고 다음 번호를 받아요. 번호표가 하나도 없을 때는 `last.docs[0]`이 없으니 `?? 0`으로 0번에서 시작해요.
+
+`Service account object must contain a string "project_id" property.`로 멈추면 `.env.local`에 연습용 키가 없는 거예요. 3번을 하고 `npm run dev`를 다시 켜요. 이 키는 에뮬레이터에서만 통하고, 진짜 Firebase 프로젝트에는 들어가지 못해요.
 
 ![흐름도: 손님 a와 b가 같은 순간에 뽑아도 b의 트랜잭션이 다시 읽어 1번과 2번이 겹치지 않는 순서](./img/queue-ticket-transaction.png)
 
@@ -178,9 +197,16 @@ $ TEST_PW=… node scripts/check-rules.mjs
 
 **할 일**
 1. 에뮬레이터 터미널에서 `Ctrl+C`로 끄고 같은 명령으로 다시 켜요. 에뮬레이터는 끄면 데이터가 사라져서 1~3단계에서 쓴 문서가 지워져요.
-2. 로그인 시작 파일 네 개를 넣고, `app/layout.tsx`의 위쪽 메뉴에 `<AuthNav />`를 더해요.
+2. 로그인 시작 파일 네 개를 넣고, `app/layout.tsx`의 `body` 안에서 `{children}` 위에 메뉴 줄을 만들어 `<AuthNav />`를 넣어요.
+
+   ```tsx
+   <nav className="px-10 py-4">
+     <AuthNav />
+   </nav>
+   {children}
+   ```
 3. `client.ts`에 `getAuth`와 `connectAuthEmulator`, `admin.ts`에 `adminAuth`를 더해요. [Firebase 3강](../../119-firebase-auth) 실습 3번의 코드예요.
-4. `lib/auth.ts`에 `getUser()`를 만들어요. 3강 핵심 개념의 코드와 같고, 예시 답안 [auth.ts](./solution/auth.ts)의 `getUser()`에서 `admin` 줄만 뺀 모양이에요.
+4. `lib/auth.ts`에 `getUser()`를 만들어요. 3강 실습 5번의 코드와 같고, 예시 답안 [auth.ts](./solution/auth.ts)의 `getUser()`에서 `admin` 줄만 뺀 모양이에요.
 5. `takeTicket`은 맨 앞에서 `getUser()`를 불러요. 로그인하지 않았으면 `로그인하고 번호표를 뽑아 주세요`를 돌려주고, 번호표의 `userId`에는 세션에서 꺼낸 uid를 넣어요.
 6. `proxy.ts`로 `__session` 쿠키가 없을 때 `/ticket`을 `/login`으로 보내요.
 7. 규칙을 바꿔요. `tickets`는 로그인한 사람이 자기 `userId`와 같은 문서만 읽어요.
@@ -195,7 +221,7 @@ $ TEST_PW=… node scripts/check-rules.mjs
 - 세 계정은 같은 비밀번호로 가입해요. `check-rules.mjs`가 `TEST_PW` 하나로 세 계정에 로그인해요.
 
 **완료 기준**
-- 10번에서 a는 "1번 번호표를 뽑았어요", b는 "2번 번호표를 뽑았어요"가 나오고, a의 `/ticket`에 `내 번호 1번`이 보여요.
+- 10번에서 a는 "1번 번호표를 뽑았어요", b는 "2번 번호표를 뽑았어요"가 나와요. a의 `/ticket`을 새로 고치면 `내 번호 1번`이 보여요. `getDocs`는 화면을 열 때 한 번만 읽어서, 뽑은 바로 뒤에는 안 보이는 게 맞아요. 6단계에서 바로 보이게 바꿔요.
 - 11번 출력이 `HTTP/1.1 307 Temporary Redirect`와 `location: /login`이에요.
 - 12번에서 a와 b는 `내 번호표 읽기: 성공 (1장)`, `모든 번호표 읽기: 막힘 (permission-denied)`이에요. `queue` 규칙이 아직 없어서 모두의 `지금 부르는 번호 읽기`가 `막힘 (permission-denied)`이에요.
 - owner 줄은 5단계 전이라 `# owner@example.com (admin: false)`로 나오고, `모든 번호표 읽기`도 막혀요.
@@ -477,7 +503,7 @@ false for 'create' @ L7] {
   code: 'permission-denied',
 ```
 
-4단계 끝에서 돌린 check-rules예요. a와 b는 자기 번호표만 읽고, 아직 admin 줄과 `queue` 규칙이 없어서 owner도 모든 번호표를 못 읽어요.
+4단계 끝에서 돌린 check-rules예요. a와 b는 자기 번호표만 읽고, 아직 admin 표시와 `queue` 규칙이 없어서 owner도 모든 번호표를 못 읽어요.
 
 ```text
 $ TEST_PW=… node scripts/check-rules.mjs
@@ -495,7 +521,7 @@ $ TEST_PW=… node scripts/check-rules.mjs
   모든 번호표 읽기: 막힘 (permission-denied)
   지금 부르는 번호 읽기: 막힘 (permission-denied)
   번호표 직접 쓰기: 막힘 (permission-denied)
-# owner@example.com (admin: true)
+# owner@example.com (admin: false)
   내 번호표 읽기: 성공 (0장)
   모든 번호표 읽기: 막힘 (permission-denied)
   지금 부르는 번호 읽기: 막힘 (permission-denied)

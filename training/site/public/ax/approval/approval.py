@@ -48,7 +48,8 @@ def retry_demo(remember, new_key):
 def version_demo():
     db = sqlite3.connect(":memory:")
     db.execute("CREATE TABLE returns (ticket_id TEXT, state TEXT, approved_version INT, request_version INT, action_id TEXT)")
-    db.execute("INSERT INTO returns VALUES ('R06', 'APPROVED', 1, 1, 'K1')")
+    # R06은 R05와 다른 일이라 동작 번호도 따로 정했어요.
+    db.execute("INSERT INTO returns VALUES ('R06', 'APPROVED', 1, 1, 'K3')")
     db.execute("UPDATE returns SET request_version = 2 WHERE ticket_id = 'R06'")  # 승인 뒤 주소가 바뀌었어요.
     # 바뀐 행 수(rowcount)로 실행권을 판정해요. RETURNING을 지원하지 않는 오래된 SQLite에서도 돌아가요.
     cur = db.execute(

@@ -553,7 +553,7 @@ CONFLICT (content): Merge conflict in package.json
 Automatic merge failed; fix conflicts and then commit the result.
 
 $ git status
-On branch main
+On branch feature/open-date
 You have unmerged paths.
   (fix conflicts and run "git commit")
   (use "git merge --abort" to abort the merge)
@@ -700,11 +700,11 @@ $ grep -c '"node_modules/dayjs"' package-lock.json
 $ git add package.json package-lock.json
 
 $ git commit -m "fix: package-lock.json 충돌 해결"
-[main d5c3714] fix: package-lock.json 충돌 해결
+[feature/open-date d5c3714] fix: package-lock.json 충돌 해결
 
-$ git push origin main
+$ git push origin feature/open-date
 To https://github.com/kim/cafe-app.git
-   3e13b06..d5c3714  main -> main
+ * [new branch]      feature/open-date -> feature/open-date
 
 == scene 3: kim pulls park's change
 

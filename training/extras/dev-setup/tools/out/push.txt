@@ -1,0 +1,12 @@
+~ % git config --global init.defaultBranch main
+~ % mkdir -p first-push
+~ % cd first-push
+~/first-push % git init
+Initialized empty Git repository in /Users/kim/first-push/.git/
+~/first-push % echo "hello" > hello.md
+~/first-push % git add hello.md
+~/first-push % git commit -m "feat: 인사 파일 추가"
+[main (root-commit) b7a4c86] feat: 인사 파일 추가
+ 1 file changed, 1 insertion(+)
+ create mode 100644 hello.md
+~/first-push % git remote add origin https://github.com/kim/first-push.git

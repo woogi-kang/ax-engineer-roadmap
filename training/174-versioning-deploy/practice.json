@@ -1,0 +1,85 @@
+{
+ "v": 1,
+ "kind": "python",
+ "source": "파이썬 3.14로 실행한 출력. 모델은 부르지 않고, 모델 자리에는 정해 둔 함수를 넣었어요",
+ "cells": [
+  {
+   "id": "v2a",
+   "chain": "v2a",
+   "code": "MODEL = \"qwen3:4b-instruct-2507-q4_K_M\"\nMODEL_ID = \"7d17a4cf14ec\"  # 평가를 통과한 파일의 ID\n\ndef check(installed):\n    \"\"\"서비스를 띄워도 되면 True를 돌려줘요\"\"\"\n    if MODEL not in installed:\n        return False\n    return True  # 이 줄을 고쳐요\n\nprint(\"평가한 파일:\", check({MODEL: \"7d17a4cf14ec\"}))\nprint(\"이름만 같은 파일:\", check({MODEL: \"a80c4f17acd5\"}))\nprint(\"모델이 없을 때:\", check({\"qwen3:14b\": \"bdbd181c33f2\"}))",
+   "expect": [
+    "평가한 파일: True",
+    "이름만 같은 파일: False",
+    "모델이 없을 때: False"
+   ],
+   "page": 8,
+   "title": "이름표가 같아도 파일이 다르면 멈춰요",
+   "part": "2. 판 고정",
+   "diff": "고쳐 보는 칸이에요. 이름만 같은 다른 파일도 통과해요. 설치된 ID까지 비교해서 둘째 줄이 False가 나오게 해 보세요."
+  },
+  {
+   "id": "v3a",
+   "chain": "v3a",
+   "code": "LAST_REPLY = \"지금 답이 늦어지고 있어요. 잠시 뒤 다시 물어봐 주세요.\"\n\ndef call(model):\n    \"\"\"모델 자리예요. 이름마다 다르게 막혀요\"\"\"\n    if model == \"없는 모델\":\n        raise LookupError(\"model not found\")\n    if model == \"느린 모델\":\n        raise TimeoutError(\"timed out\")\n    if model == \"꺼진 서버\":\n        raise ConnectionError(\"connection refused\")\n    return f\"{model}이 답했어요\"\n\ndef ask(models):\n    for model in models:\n        try:\n            return call(model)\n        except (LookupError, TimeoutError) as error:  # 이 줄을 고쳐요\n            print(\"  넘어가요:\", model, type(error).__name__)\n    return LAST_REPLY\n\nprint(ask([\"없는 모델\", \"작은 모델\"]))\nprint(ask([\"느린 모델\", \"꺼진 서버\"]))",
+   "expect": [
+    "  넘어가요: 없는 모델 LookupError",
+    "작은 모델이 답했어요",
+    "  넘어가요: 느린 모델 TimeoutError",
+    "  넘어가요: 꺼진 서버 ConnectionError",
+    "지금 답이 늦어지고 있어요. 잠시 뒤 다시 물어봐 주세요."
+   ],
+   "page": 10,
+   "title": "막히면 다음 길로, 끝에는 정해 둔 문장으로 가요",
+   "part": "3. 대비책",
+   "err": true,
+   "diff": "고쳐 보는 칸이에요. 서버가 꺼지면 프로그램이 멈춰요. 꺼진 서버의 오류도 받아서 정해 둔 문장이 나오게 해 보세요."
+  },
+  {
+   "id": "v4a",
+   "chain": "v4a",
+   "code": "import zlib\n\npercent = 50  # 0, 10, 30, 100으로 바꿔 봐요\n\ndef bucket(customer_id):\n    return zlib.crc32(customer_id.encode()) % 100\n\nnew = 0\nfor number in range(1, 11):\n    customer_id = f\"C-{number:03d}\"\n    version = \"v1\"\n    if bucket(customer_id) < percent:\n        version = \"v2\"\n        new += 1\n    print(customer_id, f\"{bucket(customer_id):>3}번 칸\", version)\nprint(f\"v2를 받는 손님 {new}명\")\n\nmany = [f\"C-{number:05d}\" for number in range(10_000)]\nshare = sum(bucket(c) < percent for c in many) / len(many)\nprint(f\"손님 만 명이면 {share:.1%}\")",
+   "expect": [
+    "C-001  66번 칸 v1",
+    "C-002  64번 칸 v1",
+    "C-003  58번 칸 v1",
+    "C-004  57번 칸 v1",
+    "C-005  71번 칸 v1",
+    "C-006  21번 칸 v2",
+    "C-007  43번 칸 v2",
+    "C-008  34번 칸 v2",
+    "C-009  44번 칸 v2",
+    "C-010  97번 칸 v1",
+    "v2를 받는 손님 4명",
+    "손님 만 명이면 50.0%"
+   ],
+   "page": 15,
+   "title": "비율을 바꾸며 손님이 어느 칸에 드는지 봐요",
+   "part": "4. 나눠 내보내기"
+  },
+  {
+   "id": "v4b",
+   "chain": "v4b",
+   "code": "# 연습용으로 지어낸 기록이에요. (프롬프트 판, 맞았는지)\nLOG = [(\"v1\", True)] * 6 + [(\"v2\", True)] * 4 + [(\"v1\", False)] * 2  # 줄을 더해 봐요\n\nfor version in [\"v1\", \"v2\"]:\n    rows = [correct for name, correct in LOG if name == version]\n    if rows:\n        print(f\"{version}: 손님 {len(rows)}명, 맞힘 {sum(rows)} ({sum(rows) / len(rows):.0%})\")\n    else:\n        print(f\"{version}: 손님 없음\")",
+   "expect": [
+    "v1: 손님 8명, 맞힘 6 (75%)",
+    "v2: 손님 4명, 맞힘 4 (100%)"
+   ],
+   "page": 16,
+   "title": "판별로 모아 맞힌 비율을 비교해요",
+   "part": "4. 나눠 내보내기"
+  },
+  {
+   "id": "v4c",
+   "chain": "v4c",
+   "code": "import json\nimport zlib\nfrom pathlib import Path\n\nFILE = Path(\"canary.json\")\nFILE.write_text('{\"percent\": 50}', encoding=\"utf-8\")\nPERCENT = json.loads(FILE.read_text(encoding=\"utf-8\"))[\"percent\"]  # 켜질 때 한 번 읽어요\n\ndef load_percent():\n    return PERCENT  # 이 줄을 고쳐요\n\ndef count_new():\n    ids = [f\"C-{number:03d}\" for number in range(1, 11)]\n    return sum(zlib.crc32(c.encode()) % 100 < load_percent() for c in ids)\n\nprint(\"50일 때\", count_new(), \"명\")\nFILE.write_text('{\"percent\": 0}', encoding=\"utf-8\")  # 프로그램은 켜 둔 채예요\nprint(\"0으로 바꾼 뒤\", count_new(), \"명\")",
+   "expect": [
+    "50일 때 4 명",
+    "0으로 바꾼 뒤 0 명"
+   ],
+   "page": 17,
+   "title": "켜 둔 채 비율을 0으로 바꿔 되돌려요",
+   "part": "4. 나눠 내보내기",
+   "diff": "고쳐 보는 칸이에요. 파일을 0으로 바꿨는데 넷이 아직 새 판을 받아요. load_percent()가 부를 때마다 파일을 읽게 해 보세요."
+  }
+ ]
+}

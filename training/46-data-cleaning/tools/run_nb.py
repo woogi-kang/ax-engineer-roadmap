@@ -128,11 +128,14 @@ df[df.duplicated(keep=False)].sort_values(["fare", "age"]).head()''',
 
 print("=== e-dup: 채우는 값에 따라 중복이 달라져요")
 run([LOAD,
-     'print("채우기 전:", df.duplicated().sum())',
-     '''a = df.copy()
+     '''df = sns.load_dataset("titanic")
+print("채우기 전:", df.duplicated().sum())
+
+a = df.copy()
 a["age"] = a["age"].fillna(a["age"].mean())
-print("평균으로:", a.duplicated().sum())''',
-     '''b = df.copy()
+print("평균으로:", a.duplicated().sum())
+
+b = df.copy()
 b["age"] = b["age"].fillna(b["age"].median())
 print("중앙값으로:", b.duplicated().sum())''',
      '''new = b.duplicated() & ~df.duplicated()
@@ -140,13 +143,16 @@ b[new][["pclass", "sex", "age", "fare"]]''',
      ])
 
 print("=== e-cat")
-run([LOAD, 'df["deck"] = df["deck"].fillna("Unknown")'])
+run([LOAD, '''df = sns.load_dataset("titanic")
+df["deck"] = df["deck"].fillna("Unknown")'''])
 
 print("=== e-assign")
 run([LOAD,
-     '''df["age"].fillna(29.7)
+     '''df = sns.load_dataset("titanic")
+df["age"].fillna(29.7)
 df["age"].isnull().sum()''',
-     '''df["age"].fillna(29.7, inplace=True)
+     '''df = sns.load_dataset("titanic")
+df["age"].fillna(29.7, inplace=True)
 df["age"].isnull().sum()''',
      '''df["age"] = df["age"].fillna(29.7)
 df["age"].isnull().sum()''',
@@ -154,7 +160,8 @@ df["age"].isnull().sum()''',
 
 print("=== e-mode")
 run([LOAD,
-     '''df.loc[:, "embark_town"] = df["embark_town"].fillna(df["embark_town"].mode())
+     '''df = sns.load_dataset("titanic")
+df.loc[:, "embark_town"] = df["embark_town"].fillna(df["embark_town"].mode())
 df["embark_town"].value_counts(dropna=False)''',
      'df["embark_town"].mode()',
      ])
@@ -172,13 +179,14 @@ df.loc[:, "age"] = df["age"].fillna(mean_age)''', "import matplotlib.pyplot as p
 
 print("=== x-hist: 채우기 전과 후")
 run([LOAD, FONTCELL, HIST,
-     '''(df["age"].round(1) == 29.7).sum()''',
-     '''df.loc[:, "age"] = df["age"].fillna(df["age"].mean())
-fig, ax = plt.subplots(figsize=(6, 4))
+     '''df = sns.load_dataset("titanic")
+(df["age"].round(1) == 29.7).sum()''',
+     '''df["age"] = df["age"].fillna(df["age"].mean())
+(df["age"].round(1) == 29.7).sum()''',
+     '''fig, ax = plt.subplots(figsize=(6, 4))
 ax.hist(df["age"], bins=20, color="blue", edgecolor="black")
 ax.set_title("나이 분포 (평균으로 채운 뒤)")
 ax.set_xlabel("나이(세)")''',
-     '''(df["age"].round(1) == 29.7).sum()''',
      # Not on a slide: bar heights of the 28.3-32.3 bin before and after, same bins as ax.hist
      '''import numpy as np
 raw = sns.load_dataset("titanic")["age"].dropna()

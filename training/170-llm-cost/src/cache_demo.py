@@ -1,3 +1,4 @@
+import sys
 from pathlib import Path
 
 import ollama
@@ -5,7 +6,10 @@ import ollama
 from usage import LOG, MODEL, PRICES, ask
 
 MANUAL = Path(__file__).resolve().parent.parent / "data" / "manual"
-manual = "\n\n".join(path.read_text(encoding="utf-8") for path in sorted(MANUAL.glob("*.md")))
+files = sorted(MANUAL.glob("*.md"))
+if not files:  # 매뉴얼 없이 돌면 캐시 차이가 안 보여요
+    sys.exit(f"매뉴얼을 찾지 못했어요: {MANUAL}\nsrc와 data 폴더를 나란히 뒀는지 확인해요.")
+manual = "\n\n".join(path.read_text(encoding="utf-8") for path in files)
 SYSTEM = "당신은 '우리 카페' 안내 도우미예요. 아래 매뉴얼만 보고 해요체 한 문장으로 답해요.\n\n" + manual
 
 # 모델을 메모리에서 내려서, 앞서 읽어 둔 것(캐시)이 없는 상태로 시작해요.

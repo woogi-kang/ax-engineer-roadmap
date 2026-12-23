@@ -17,7 +17,7 @@
 ![연결 구조: 브라우저의 localhost와 localhost:8081이 web(nginx)의 80번과 8081번으로 들어가고, web이 adminer:8080에, adminer가 db에 이어지며, db 아래에 pgdata 볼륨, web 아래에 html과 conf 폴더가 붙은 모습](./img/docker-dev-server-architecture.png)
 
 **기대 결과**
-- `docker compose up -d` 한 번으로 서비스 셋이 켜지고, `docker compose ps`의 PORTS 칸에서 `0.0.0.0:...` 연결은 web 줄에만 있어요(아래 출력).
+- `docker compose up -d` 한 번으로 서비스 셋이 켜지고, `docker compose ps`의 PORTS 칸에서 `->`로 이어진 포트는 web 줄에만 있어요(아래 출력).
 - `curl localhost`가 `html/index.html`의 네 줄을 그대로 돌려줘요. 첫 제목은 `<h1>주말 등산 모임</h1>`이에요.
 - 브라우저에서 `localhost:8081`을 열면 adminer 로그인 화면이 나오고, 로그인하면 `hiking`의 `trips` 표에 북한산, 관악산, 도봉산 세 줄이 보여요.
 - `docker compose down` 뒤 다시 켜도 `SELECT * FROM trips;`가 `(3 rows)`이고, `docker compose down -v` 뒤에는 `relation "trips" does not exist`가 나와요.
@@ -49,10 +49,10 @@ $ docker compose ps
 NAME               IMAGE         COMMAND                  SERVICE   CREATED         STATUS         PORTS
 hiking-adminer-1   adminer       "entrypoint.sh docke…"   adminer   6 seconds ago   Up 6 seconds   8080/tcp
 hiking-db-1        postgres:18   "docker-entrypoint.s…"   db        6 seconds ago   Up 6 seconds   5432/tcp
-hiking-web-1       nginx         "/docker-entrypoint.…"   web       6 seconds ago   Up 6 seconds   0.0.0.0:80->80/tcp, 0.0.0.0:8081->8081/tcp
+hiking-web-1       nginx         "/docker-entrypoint.…"   web       6 seconds ago   Up 6 seconds   0.0.0.0:80->80/tcp, 127.0.0.1:8081->8081/tcp
 ```
 
-adminer의 `8080/tcp`와 db의 `5432/tcp`는 컨테이너끼리만 쓰는 문이에요. 내 컴퓨터와 이어진 문은 web의 80번과 8081번뿐이에요.
+adminer의 `8080/tcp`와 db의 `5432/tcp`는 컨테이너끼리만 쓰는 문이에요. 내 컴퓨터와 이어진 문은 web의 80번과 8081번뿐이에요. 앞에 `0.0.0.0`이 붙은 80번은 같은 와이파이의 다른 기기에서도 들어올 수 있고, `127.0.0.1`이 붙은 8081번은 내 컴퓨터에서만 들어와요.
 
 ## 준비
 
@@ -61,7 +61,7 @@ adminer의 `8080/tcp`와 db의 `5432/tcp`는 컨테이너끼리만 쓰는 문이
 - 폴더: `mkdir ~/hiking`으로 폴더를 만들고 그 안에 `html`, `conf` 폴더를 만들어요. 명령은 모두 `~/hiking`에서 쳐요.
 - 시작 파일: [index.html](./starter/index.html)을 받아 `html/index.html`로 넣어요. 등산 모임 홈페이지 세 줄이에요.
 - Dockerfile과 `docker build`는 쓰지 않아요. Docker Hub의 공식 이미지 세 개(`nginx`, `postgres:18`, `adminer`)만 써요.
-- 포트: 1·2단계는 8080번, 완성본은 80번과 8081번을 써요. 다른 프로그램이 이 셋 중 하나를 쓰고 있으면 `docker ps`로 찾아 먼저 꺼요.
+- 포트: 1·2단계는 8080번, 완성본은 80번과 8081번을 써요. 다른 컨테이너가 이 셋 중 하나를 쓰고 있으면 `docker ps`로 찾아 먼저 꺼요. 목록에 없는데도 포트를 이미 쓴다는 오류가 나면 Docker 밖의 프로그램이 쓰는 거예요. 그 프로그램을 끄거나 `8082:80`처럼 왼쪽 번호를 바꿔요. 바꾼 뒤에는 주소도 그 번호로 적어요.
 
 ## 단계
 
@@ -130,7 +130,7 @@ adminer의 `8080/tcp`와 db의 `5432/tcp`는 컨테이너끼리만 쓰는 문이
 1. `compose.yaml`에 `db` 서비스를 더해요. 이미지는 `postgres:18`, `environment`에 `POSTGRES_PASSWORD: hike1234`와 `POSTGRES_DB: hiking`을 적어요.
 2. 이름 붙은 볼륨 `pgdata`를 `/var/lib/postgresql`에 붙이고, 파일 맨 아래에 `volumes:`와 `pgdata:`를 적어요.
 3. `docker compose config`로 파일을 검사해요.
-4. `docker compose up -d`로 켜고 `docker compose logs db`를 봐요.
+4. `docker compose up -d`로 켜고 `docker compose logs db`를 봐요. 처음 켤 때는 `ready to accept connections`가 두 번 나와요. 두 번째 줄이 보이면 다음으로 가요.
 5. `docker compose exec db psql -U postgres -d hiking`으로 들어가요.
 6. 아래 표를 만들고 산행 세 번을 넣어요.
    - 표 이름 `trips`, 열은 `id`(정수, 기본 키), `mountain`(글자 20자까지), `km`(정수)
@@ -163,14 +163,15 @@ adminer의 `8080/tcp`와 db의 `5432/tcp`는 컨테이너끼리만 쓰는 문이
 1. `compose.yaml`에 `adminer` 서비스를 더해요. `image: adminer`와 `depends_on`(`db`)만 적어요.
 2. `conf/default.conf`를 만들어요. 위에는 `listen 80;`과 `location /`(`root /usr/share/nginx/html;`, `index index.html;`) 상자가 든 `server` 상자를 적어요. [웹 서버와 리버스 프록시](../../31-nginx-basics) 강의의 첫 `server` 상자와 같은 모양이에요.
 3. 그 아래 `server` 상자를 하나 더 적어요. `listen 8081;`로 기다리고, `location /`에서 `proxy_pass http://adminer:8080/;`로 넘겨요.
-4. `web`에 볼륨 `./conf:/etc/nginx/conf.d`, 포트 `"8081:8081"`, `depends_on`(`adminer`)을 더해요.
+4. `web`에 볼륨 `./conf:/etc/nginx/conf.d`, 포트 `"127.0.0.1:8081:8081"`, `depends_on`(`adminer`)을 더해요.
 5. `docker compose up -d` 뒤 `docker compose exec web nginx -t`로 설정을 검사해요.
-6. 브라우저에서 `localhost:8081`을 열고 시스템에서 PostgreSQL을 골라 로그인해요. 서버 `db`, 사용자 `postgres`, 비밀번호 `hike1234`, 데이터베이스 `hiking`이에요.
-7. `trips` 표를 열어요.
+6. 브라우저에서 `localhost:8081`을 열고 맨 위 칸에서 PostgreSQL을 골라요. 칸 이름은 한국어 화면에서 `데이터베이스 형식`, 영어 화면에서 `System`이에요. 서버 `db`, 사용자이름 `postgres`, 비밀번호 `hike1234`, 데이터베이스 `hiking`을 적고 로그인해요.
+7. 왼쪽 표 목록에서 `trips` 앞의 `선택`(영어 화면은 `select`)을 눌러 세 줄을 봐요. 표 이름을 누르면 열 구조가 나와요.
 8. `html/index.html` 맨 아래에 관리 화면으로 가는 링크 한 줄을 더해요. 주소는 `http://localhost:8081/`이에요.
 
 **꼭 지킬 것**
 - `adminer`에는 `ports`를 적지 않아요. 밖과 이어진 포트는 web에만 둬요.
+- 8081번 앞에는 `127.0.0.1:`을 붙여요. `"8081:8081"`로만 적으면 같은 와이파이의 다른 기기도 관리 화면을 열 수 있어요. 비밀번호 `hike1234`는 이 글에 공개돼 있으니 그렇게 열어 두면 안 돼요.
 - 로그인 서버 칸에는 `localhost`가 아니라 서비스 이름 `db`를 적어요.
 
 **완료 기준**
@@ -187,7 +188,9 @@ adminer 이미지는 컨테이너 안에서 80번이 아니라 8080번으로 기
 
 서버 칸에 `localhost`를 적으면 접속이 안 돼요. 컨테이너 안의 localhost는 adminer 자신이에요. 서비스 이름 `db`를 적어요. 컨테이너 밖에서 붙는 셈이라 6강처럼 비밀번호를 물어요.
 
-설정만 고쳤을 때는 `docker compose exec web nginx -s reload`로 다시 읽혀요.
+`docker compose exec web nginx -t`가 `service "web" is not running`으로 끝나면 nginx가 설정을 읽다가 멈춘 거예요. `docker compose logs web`에서 `[emerg]` 줄을 찾아요. 틀린 곳과 줄 번호가 적혀 있어요. 고친 뒤 `docker compose up -d`로 다시 켜요.
+
+web이 켜진 채로 설정만 고쳤을 때는 `docker compose exec web nginx -s reload`로 다시 읽혀요.
 
 </details>
 
@@ -199,9 +202,9 @@ adminer 이미지는 컨테이너 안에서 80번이 아니라 8080번으로 기
 
 **할 일**
 1. `docker compose down`으로 지우고 `docker compose ps -a`와 `docker volume ls`를 쳐요.
-2. `docker compose up -d`로 다시 켜고 `docker compose exec db psql -U postgres -d hiking -c "SELECT * FROM trips;"`를 쳐요.
+2. `docker compose up -d`로 다시 켜고, `docker compose logs db`에 `ready to accept connections`가 나오면 `docker compose exec db psql -U postgres -d hiking -c "SELECT * FROM trips;"`를 쳐요.
 3. `docker compose down -v`로 지우고 `docker volume ls`를 쳐요.
-4. `docker compose up -d`로 다시 켜고 같은 `SELECT`를 쳐요.
+4. `docker compose up -d`로 다시 켜요. 볼륨을 새로 만드니 3단계처럼 `ready to accept connections`가 두 번 나온 뒤에 같은 `SELECT`를 쳐요.
 5. 본 것을 `cheatsheet.md` 맨 아래에 "down과 down -v의 차이"로 두세 줄 적어요.
 
 **꼭 지킬 것**
@@ -216,6 +219,8 @@ adminer 이미지는 컨테이너 안에서 80번이 아니라 8080번으로 기
 ![down과 down -v 비교: down은 컨테이너만 지워 pgdata 볼륨과 표가 남고, down -v는 볼륨까지 지워 표도 사라져요](./img/docker-dev-server-down-vs-v.png)
 
 <details><summary>힌트</summary>
+
+4번에서 `ERROR:  relation "trips" does not exist`가 나오면 확인이 끝났어요. `connection to server on socket … failed`가 나오면 아직 켜지는 중이에요. `docker compose logs db`를 다시 보고 쳐요.
 
 볼륨 이름 앞의 `hiking_`은 compose가 폴더 이름을 붙인 거예요. `docker compose down -v`가 지운 볼륨은 되돌릴 수 없어요. 연습이 아닌 데이터라면 `-v`를 붙이기 전에 한 번 더 생각해요.
 
@@ -249,10 +254,10 @@ adminer 이미지는 컨테이너 안에서 80번이 아니라 8080번으로 기
 
 ## 마무리 체크리스트
 
-- [ ] `docker compose ps`에 web, db, adminer 셋이 보이고, `0.0.0.0:...` 포트는 web 줄에만 있어요
-- [ ] `localhost`에 등산 모임 홈페이지, `localhost:8081`에 관리 화면이 열려요
-- [ ] 관리 화면에서 `hiking`의 `trips` 표를 열면 psql로 넣은 세 줄이 보여요
-- [ ] `docker compose down` 뒤 다시 켜도 `trips`가 남고, `down -v` 뒤에는 `relation "trips" does not exist`가 나와요
+- [ ] 4단계에서 `docker compose ps`에 web, db, adminer 셋이 보였고, `->`로 이어진 포트는 web 줄에만 있었어요
+- [ ] 4단계에서 `localhost`에 등산 모임 홈페이지, `localhost:8081`에 관리 화면이 열렸어요
+- [ ] 4단계에서 관리 화면의 `trips` 표에 psql로 넣은 세 줄이 보였어요
+- [ ] 5단계에서 `docker compose down` 뒤 다시 켜도 `trips`가 남았고, `down -v` 뒤에는 `relation "trips" does not exist`가 나왔어요
 - [ ] Dockerfile 없이 공식 이미지 세 개만 썼어요
 - [ ] `cheatsheet.md`에 네 묶음 명령과 하는 일을 내 말로 적었어요
 
@@ -274,7 +279,7 @@ services:
     image: nginx
     ports:
       - "80:80"
-      - "8081:8081"
+      - "127.0.0.1:8081:8081"
     volumes:
       - ./html:/usr/share/nginx/html
       - ./conf:/etc/nginx/conf.d
@@ -385,6 +390,7 @@ services:
         published: "80"
         protocol: tcp
       - mode: ingress
+        host_ip: 127.0.0.1
         target: 8081
         published: "8081"
         protocol: tcp

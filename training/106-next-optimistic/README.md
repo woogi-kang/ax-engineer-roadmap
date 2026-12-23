@@ -22,6 +22,7 @@
 ## 시작하기 전에
 
 - 2강의 `~/next-cafe`(Next.js 16.5.1, React 19.3.1)에 12강까지 고친 모양을 써요. `/admin`에는 메뉴 추가 폼(`components/MenuForm.tsx`의 `useActionState`, `components/SubmitButton.tsx`의 `useFormStatus`)과 메뉴 목록이 있어요. 메뉴는 `data/menus.json` 파일에 있고 `data/menus.ts`의 `getMenus()`(`"use cache"`, `cacheTag("menus")`)로 읽어요.
+- 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `~/next-cafe` 폴더에 덮어써요. 폴더부터 없으면 `npx create-next-app@latest next-cafe`(추천 기본값)로 먼저 만들어요. 덮어쓴 뒤 `cp .env.example .env.local`과 `npm install zod`를 쳐요. 메뉴 사진은 들어 있지 않으니 `public/images`에 아무 사진이나 `americano.jpg`, `latte.jpg`, `mocha.jpg`, `greentea.jpg`, `new.jpg`라는 이름으로 넣어요.
 - 11강의 `"use server"`, Server Action, `updateTag("menus")`와 12강의 `useActionState`를 배운 것으로 써요. 5강의 `'use client'`, React 9강의 `useState`, 자바스크립트 10강의 `try`와 `catch`, 자바스크립트 12강의 `async`와 `await`도 써요.
 - `npm run dev`(`http://localhost:3000/admin`)를 켜 두고 터미널 로그를 같이 봐요. 공지를 묻는 React 13강의 `~/cafe-server` 파이썬 서버도 켜 둬요.
 - 화면이 바뀌는 순서는 브라우저로 직접 눌러 보고, 이 교안에서는 실제로 누른 화면과 서버 로그 시간으로 같이 설명해요.
@@ -54,7 +55,7 @@
 - 관리 화면의 버튼은 서버 컴포넌트가 넘긴 `soldOut` props를 그려요. Server Action이 저장을 마치고 `updateTag("menus")`로 새 목록을 보내 줘야 props가 바뀌어요. 그래서 서버가 2초 걸리면 버튼도 2초 동안 그대로예요.
 - `startTransition(async () => { ... })`으로 감싸면 React가 그 일이 끝날 때까지 `isPending`을 `true`로 둬요. 기다리는 중이라는 것은 알릴 수 있지만, 버튼 글자는 여전히 props라서 그대로예요.
 - `useOptimistic(soldOut)`은 props 대신 그릴 값을 줘요. transition 안에서 `setOptimisticSoldOut(!optimisticSoldOut)`을 부르면 버튼이 누른 순간 바뀌어요. 이 값은 transition이 끝나면 사라지고 그때의 props로 돌아가요.
-- 성공하면 새 props가 이미 바뀐 값이라 화면이 그대로 이어져요. 실패하면 props가 옛 값 그대로라 버튼이 원래대로 돌아가요. 되돌리는 코드를 따로 쓰지 않아도 돼요.
+- 성공하면 새 props가 이미 바뀐 값이라 화면이 그대로 이어져요. 실패하면 props가 옛 값 그대로라 버튼이 원래대로 돌아가요. 버튼 값을 되돌리는 코드는 따로 쓰지 않아요. 그래도 오류를 받는 `catch`는 꼭 있어야 해요. `catch`가 없으면 버튼이 돌아오는 대신 화면 전체가 오류 화면으로 바뀌어요.
 
 ### 왜 눌러도 바로 안 바뀔까요?
 
@@ -78,22 +79,21 @@ menus.json에서 메뉴를 읽어요
 두 번째  POST /admin 200  2.14초 ~ 4.38초   (0.7초에 또 눌렀어요)
 ```
 
-0초와 0.7초에 두 번 누르고 5.2초까지 지켜보면 화면은 내내 `품절`이에요. 첫 답이 오자마자 두 번째 요청이 출발해서 `판매 중`은 한 번도 그려지지 않아요. 서버는 두 번 다 저장해서 `menus.json`의 라떼는 처음과 같은 `"soldOut": true`로 끝나요. 하늘이 판매 중으로 바꾸려던 라떼가 끝까지 품절인 거예요.
+0초와 0.7초에 두 번 누르고 5.2초까지 지켜보면 화면은 내내 `품절`이에요. 첫 답이 오자마자 두 번째 요청이 출발해서 `판매 중`은 한 번도 그려지지 않아요. 서버는 두 번 다 저장해서 `menus.json`의 라떼는 처음과 같은 `"soldOut": true`로 끝나요. 점장이 판매 중으로 바꾸려던 라떼가 끝까지 품절이에요.
 
 ### useOptimistic를 쓰면 무엇이 달라질까요?
 
-같은 2초 서버에 끝 모양 `SoldOutToggle`을 붙이고 눌렀을 때의 서버 로그예요.
+같은 2초 서버에 끝 모양 `SoldOutToggle`을 붙이고 품절인 라떼를 눌렀을 때, 세 곳에 있는 값이에요.
 
-```
-품절 바꾸기 시작: 2번
-품절 바꾸기 끝: 2번
-menus.json에서 메뉴를 읽어요
- Cache  menus.json에서 메뉴를 읽어요
- POST /admin 200 in 2.2s (next.js: 2ms, application-code: 2.2s)
-  └─ ƒ toggleSoldOut(2) in 2007ms app/admin/actions.ts
-```
+| 때 | 버튼에 그린 값 | 버튼이 받은 props | `menus.json` |
+| --- | --- | --- | --- |
+| 누르기 전 | 품절 | 품절 | 품절 |
+| 누른 순간(0.03초) | 판매 중 | 품절 | 품절 |
+| 서버가 저장한 뒤(2초) | 판매 중 | 품절 | 판매 중 |
+| 성공했다는 답이 온 뒤 | 판매 중 | 판매 중 | 판매 중 |
+| 저장하지 못했다는 답이 온 뒤 | 품절 | 품절 | 품절 |
 
-서버 쪽은 앞과 똑같이 2초 걸려요. 달라진 것은 그 2초 동안 브라우저가 보여 주는 것이에요. 누르고 0.03초에 버튼이 `판매 중`(초록)으로 바뀌고 옆에 `저장하는 중`이 떠요. 2.38초에 답이 오면 `저장하는 중`만 사라지고 버튼은 `판매 중` 그대로예요. 0.7초에 한 번 더 누르면 `optimisticSoldOut`을 뒤집으니 바로 `품절`로 바뀌고, 서버도 두 번 저장해서 화면과 파일이 같은 `품절`로 끝나요. `!soldOut`을 뒤집으면 두 번째 누름이 props 기준이라 화면이 그대로 `판매 중`이다가 4.56초에야 `품절`로 바뀌어요.
+서버는 앞과 똑같이 2초 걸려요. 그동안 버튼만 먼저 `판매 중`(초록)이 되고 옆에 `저장하는 중`이 떠요. 2.38초에 답이 오면 props도 `판매 중`이 되니 `저장하는 중`만 사라져요. 실패하면 props가 `품절` 그대로라 버튼이 돌아와요. 0.7초에 한 번 더 누르면 `optimisticSoldOut`을 뒤집으니 바로 `품절`로 바뀌고, 서버도 두 번 저장해서 화면과 파일이 같은 `품절`로 끝나요. `!soldOut`을 뒤집으면 두 번째 누름이 props 기준이라 화면이 그대로 `판매 중`이다가 4.56초에야 `품절`로 바뀌어요.
 
 | | props만 그리기 | useTransition만 | useTransition + useOptimistic |
 | --- | --- | --- | --- |
@@ -101,7 +101,7 @@ menus.json에서 메뉴를 읽어요
 | 기다리는 동안 | 아무 표시 없음 | "저장하는 중" | "저장하는 중" |
 | 서버 로그 | 2.3s | 2.2s | 2.2s |
 | 답이 온 뒤 | 2.43초에 바뀌어요 | 2.32초에 바뀌어요 | 그대로 이어져요 |
-| 실패하면 | 그대로 | 그대로 | 원래 값으로 돌아가요 |
+| 실패하면 | 버튼은 그대로, 오류는 Console과 왼쪽 아래 빨간 `1 Issue`에만 떠요 | 화면 전체가 오류 화면으로 바뀌어요 | `catch`가 있으면 원래 값으로 돌아가고 안내가 떠요. 없으면 여기도 화면 전체가 오류 화면이에요 |
 
 ## 실습
 
@@ -188,7 +188,7 @@ menus.json에서 메뉴를 읽어요
   └─ ƒ toggleSoldOut(2) in 2026ms app/admin/actions.ts
 ```
 
-`useTransition`으로 감싸고 기다리는 동안 글자를 띄워요.
+`useTransition`으로 감싸고 기다리는 동안 글자를 띄워요. `import`는 파일 위쪽에, 나머지는 함수 안의 `return`까지를 이 코드로 바꿔요. 버튼과 글자가 나란히 있으니 `<span>` 하나로 묶어요.
 
 ```tsx
 import { useTransition } from "react";
@@ -201,9 +201,19 @@ function toggle() {
   });
 }
 
-// return 안
-<button onClick={toggle}>...</button>
-{isPending && <span className="text-sm text-gray-500">저장하는 중</span>}
+return (
+  <span className="flex items-center gap-2">
+    <button
+      onClick={toggle}
+      className={`rounded-full px-3 py-1 text-sm font-bold ${
+        soldOut ? "bg-red-100 text-red-700" : "bg-green-100 text-green-800"
+      }`}
+    >
+      {soldOut ? "품절" : "판매 중"}
+    </button>
+    {isPending && <span className="text-sm text-gray-500">저장하는 중</span>}
+  </span>
+);
 ```
 
 다시 누르면 0.03초에 `저장하는 중`이 떴다가 2.32초에 사라지고, 그때 버튼이 바뀌어요. 서버 쪽은 똑같이 2초 남짓 걸려요.
@@ -273,7 +283,7 @@ menus.json에서 메뉴를 읽어요
   └─ ƒ toggleSoldOut(2) in 2007ms app/admin/actions.ts
 ```
 
-실패도 확인해요. `toggleSoldOut`의 `toggleMenuSoldOut` 앞에 `throw` 한 줄을 넣어요(아래 두 줄은 실행되지 않아 VS Code에서 흐리게 보여요).
+실패도 확인해요. 앞에서 여러 번 눌러 라떼가 `판매 중`이면 한 번 더 눌러 `품절`로 맞춰요. 그다음 `toggleSoldOut`의 `toggleMenuSoldOut` 앞에 `throw` 한 줄을 넣어요(아래 두 줄은 실행되지 않아 VS Code에서 흐리게 보여요).
 
 ```ts
   await new Promise((resolve) => setTimeout(resolve, 2000)); // 일부러 2초 늦춰요
@@ -301,6 +311,8 @@ menus.json에서 메뉴를 읽어요
   └─ ƒ toggleSoldOut(2) in 2005ms app/admin/actions.ts
 ```
 
+`throw`를 그대로 둔 채 `catch`도 빼 봐요. `SoldOutToggle.tsx`에서 `try {`부터 `catch` 묶음의 `}`까지를 `await toggleSoldOut(id);` 한 줄로 바꾸고 라떼를 다시 눌러요. `판매 중`으로 바뀐 버튼이 돌아오지 않고, 2초 뒤에 오류 창이 떠요. `Esc`로 창을 닫으면 메뉴 목록도 폼도 없이 `This page couldn’t load`만 남아 있어요. `startTransition` 안에서 `catch`로 받지 않은 오류는 가장 가까운 `error.tsx`로 가요(4강). `/admin`에는 `error.tsx`가 없어서 Next의 기본 오류 화면이 떠요. `Ctrl+Z`(Mac `Cmd+Z`)로 `try`와 `catch`를 되돌리고 새로고침해요.
+
 확인이 끝나면 `throw` 줄, 지연 줄, `console.log` 두 줄을 지워 처음 모양으로 돌려요. 모카를 눌러 보면 지연 없이 금방 끝나요.
 
 ```
@@ -308,7 +320,7 @@ menus.json에서 메뉴를 읽어요
   └─ ƒ toggleSoldOut(3) in 2ms app/admin/actions.ts
 ```
 
-손님용 `http://localhost:3000/menu`를 새로고침하면 모카에도 `품절`과 `오늘은 품절이에요`가 보여요. `updateTag("menus")`가 `getMenus()`의 캐시를 지웠기 때문이에요(7강, 11강).
+손님용 `http://localhost:3000/menu`를 새로고침하면 모카에도 `품절`과 `오늘은 품절이에요`가 보여요. `updateTag("menus")`가 `getMenus()`의 캐시를 지웠기 때문이에요(7강, 11강). 확인했으면 `/admin`에서 모카를 한 번 더 눌러 `판매 중`으로 돌려놔요. 라떼도 처음처럼 `품절`로 둬요. 14강이 이 상태에서 시작해요.
 
 ## 명령어 요약
 
@@ -332,7 +344,7 @@ menus.json에서 메뉴를 읽어요
 | `You're importing a module that depends on "cacheLife" into a React Client Component module.` | 버튼 파일이 `data/menus.ts`의 `toggleMenuSoldOut`을 바로 import했어요 | `app/admin/actions.ts`의 `toggleSoldOut`(Server Action)을 import해요 |
 | `the chunking context (unknown) does not support external modules (request: node:fs/promises)` | 같은 원인이에요. 파일을 읽는 코드가 브라우저 쪽에 들어가려 했어요 | 위와 같아요 |
 | `⨯ Error: 일부러 낸 저장 실패예요`와 `POST /admin 500` | Server Action 안에서 `throw`했어요 | 버튼은 되돌아가고 안내가 떠요. 확인이 끝나면 `throw` 줄을 지워요 |
-| `⨯ Error: 없는 메뉴예요: 99`와 `POST /admin 500` | 그사이 지워진 메뉴를 눌렀어요 | 버튼이 되돌아가요. 새로고침하면 지금 목록이 보여요 |
+| `⨯ Error: 없는 메뉴예요: 99`와 `POST /admin 500` | 그사이 지워진 메뉴를 눌렀어요 | 버튼이 되돌아가요. 새로고침하면 지금 목록이 보여요. `menus.json`을 편집기에서 고쳤다면 `/api/revalidate/menus`를 먼저 열고 새로고침해요 |
 | 화면에 `Minified React error #441`, 응답에는 `{"digest":"4056514921"}`만 있어요 | `e.message`를 그대로 띄웠는데, 운영 build는 서버 오류 글을 브라우저에 보내지 않아요 | `catch`에서 우리가 정한 문장(`서버에 저장하지 못해서 되돌렸어요`)을 띄워요 |
 
 ## 강사용
@@ -360,16 +372,7 @@ next-optimistic-slides.pdf
 
 출력은 실제 Next.js 16.5.1, React 19.3.1, Python 3 `http.server`를 Node.js v26.14.0에서 실행해 옮겼고 경로는 `~/next-cafe`로 바꿔 적었어요. 앱 화면은 `tools/demo.js`가 Playwright 1.66.0의 Chromium으로 `next dev`(운영 장면은 `next build` 뒤 `next start`)의 `/admin`을 760 x 620으로 열고 버튼을 실제로 눌러 찍었어요. 바뀌는 시각은 페이지 안의 MutationObserver가 누른 순간부터 잰 값이고, POST 요청 시간도 같은 기준이에요. 캡처는 다른 포트에서 띄웠고 주소는 실습과 같은 `localhost:3000`으로 적었어요. 2초 지연은 실습과 같은 줄을 Server Action에 넣은 것이고, 8부 느린 네트워크의 0.6초 지연은 `demo.js`에서 Chrome DevTools Protocol로만 걸었어요(실습 코드에는 없어요). 터미널 줄은 실제로 찍힌 줄이고, VS Code 편집기와 DevTools의 Network 탭은 실제 값을 옮겨 그린 그림이에요. 장면은 `python3 tools/pages.py && PROJ=~/next-cafe node tools/demo.js`로 다시 만들 수 있어요.
 
-```bash
-# 13강 끝 모양을 ~/next-cafe에 넣고 켜기
-cp -r tools/start/app tools/start/components tools/start/data ~/next-cafe/
-cd ~/cafe-server && python3 -m http.server 8000
-cd ~/next-cafe && npm run dev
-# 장면별로 components/SoldOutToggle.tsx와 app/admin/actions.ts를 실습 순서대로 바꾸고
-# /admin에서 눌러요. 브라우저 없이 누르려면 dev 화면의 JS에서 toggleSoldOut의 ID를 찾아
-curl -X POST http://localhost:3000/admin -H "Next-Action: <toggleSoldOut ID>" \
-  -H "Accept: text/x-component" -H "Content-Type: text/plain;charset=UTF-8" --data-raw "[2]"
-```
+손으로 다시 볼 때는 `tools/start`의 `app`, `components`, `data`를 `~/next-cafe`에 넣고 공지 서버와 `npm run dev`를 켠 뒤, `components/SoldOutToggle.tsx`와 `app/admin/actions.ts`를 실습 순서대로 바꾸며 `/admin`에서 눌러요. 브라우저 없이 누르는 `curl`은 14강 실습 6에 있어요.
 
 </details>
 

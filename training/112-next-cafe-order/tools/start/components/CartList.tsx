@@ -4,6 +4,7 @@ import { useCartStore } from "./CartStoreProvider";
 
 export default function CartList() {
   const items = useCartStore((s) => s.items);
+  const remove = useCartStore((s) => s.remove);
   const clear = useCartStore((s) => s.clear);
   const total = items.reduce((sum, i) => sum + i.price * i.qty, 0);
 
@@ -25,6 +26,12 @@ export default function CartList() {
               {i.name} {i.qty}잔
             </span>
             <span>{i.price * i.qty}원</span>
+            <button
+              className="ml-4 text-base text-amber-800 underline"
+              onClick={() => remove(i.menuId)}
+            >
+              빼기
+            </button>
           </li>
         ))}
       </ul>

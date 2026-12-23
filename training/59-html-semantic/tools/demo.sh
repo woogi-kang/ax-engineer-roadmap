@@ -14,7 +14,7 @@ cd "$CH"
 run npx --prefix "$WORK" prettier --version
 run npx --prefix "$WORK" prettier --check examples/*/index.html
 run npx --prefix "$WORK" prettier --check tools/samples/e-div-in-p.html
-for f in examples/profile-start/index.html examples/profile-div/index.html examples/profile/index.html examples/cafe-site/index.html tools/samples/*.html; do
+for f in start/index.html examples/profile-div/index.html examples/profile/index.html examples/cafe-site/index.html tools/samples/*.html; do
   run $VNU --format text "$f"
 done
 echo; echo "\$ node tools/shots.js tools/out"

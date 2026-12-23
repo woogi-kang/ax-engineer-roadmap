@@ -1,0 +1,105 @@
+{
+ "v": 1,
+ "kind": "python",
+ "source": "src/chunks.py의 두 함수와 data/manual 여섯 파일. 점수는 수업에서 실제로 받은 값(tools/out/147-05.txt)이고 임베딩 모델은 부르지 않아요",
+ "cells": [
+  {
+   "id": "r147m",
+   "chain": "cut",
+   "hidden": true,
+   "code": "files = {\n    \"allergy.md\": \"# 알레르기 안내\\n\\n라떼와 바닐라 라떼에는 우유가 들어가요. 우유 대신 귀리 음료로 바꿀 수 있고 500원이 더해져요.\\n\\n치즈 케이크와 스콘에는 밀과 달걀이 들어가요. 아몬드 쿠키에는 견과류가 들어가요.\\n\\n레몬 에이드와 아메리카노에는 주요 알레르기 재료가 들어가지 않아요. 다만 같은 작업대에서 우유를 다뤄서 아주 적은 양이 섞일 수 있어요.\\n\",\n    \"groups.md\": \"# 단체 주문과 예약\\n\\n음료 10잔 이상은 하루 전까지 전화로 미리 주문해 주시면 시간에 맞춰 준비해 드려요.\\n\\n2층 전체를 빌리는 예약은 평일 저녁 6시 이후에만 받아요. 최소 15명부터이고, 한 사람에 음료 한 잔 이상 주문해 주셔야 해요.\\n\\n예약을 취소하려면 하루 전까지 알려 주세요. 당일 취소는 예약금 2만 원을 돌려드리지 않아요.\\n\",\n    \"hours.md\": \"# 영업시간과 휴무\\n\\n평일은 오전 8시부터 오후 9시까지 문을 열어요. 주말과 공휴일은 오전 10시부터 오후 8시까지예요.\\n\\n마지막 주문은 문 닫기 30분 전까지 받아요.\\n\\n매달 첫째 월요일은 정기 휴무예요. 정기 휴무가 공휴일과 겹치면 그다음 화요일에 쉬어요.\\n\",\n    \"points.md\": \"# 적립과 쿠폰\\n\\n음료 한 잔에 도장 하나를 찍어 드려요. 도장 열 개를 모으면 아메리카노 한 잔을 무료로 드려요.\\n\\n도장은 마지막으로 찍은 날부터 1년이 지나면 사라져요.\\n\\n생일이 있는 달에는 케이크 한 조각을 20% 할인해 드려요. 회원 앱에 생일을 등록해 두셔야 해요.\\n\",\n    \"refund.md\": \"# 환불과 교환\\n\\n음료는 만든 뒤 10분 안에 맛이 이상하다고 말씀해 주시면 같은 메뉴로 한 번 다시 만들어 드려요.\\n\\n이미 드신 음료는 환불하지 않아요. 결제를 잘못한 경우에는 영수증을 보여 주시면 당일에 한해 취소해 드려요.\\n\\n케이크와 빵은 포장을 뜯지 않았다면 구매 다음 날까지 교환할 수 있어요.\\n\",\n    \"seats.md\": \"# 자리와 편의 시설\\n\\n2층 창가 자리에는 콘센트가 있어요. 와이파이 이름은 우리카페, 비밀번호는 영수증 아래쪽에 적혀 있어요.\\n\\n노트북 작업은 평일 오후 2시부터 5시까지 자유롭게 하실 수 있어요. 주말 낮에는 자리가 붐벼서 2시간까지만 부탁드려요.\\n\\n반려동물은 1층 테라스 자리에서만 함께하실 수 있어요. 유모차는 1층 어디든 들어올 수 있어요.\\n\",\n}\n\nimport re\n\ndef split_paragraphs(text):\n    blocks = [b.strip() for b in text.split(\"\\n\\n\") if b.strip()]\n    return blocks[1:]\n\nsentences = []\nfor name, text in files.items():\n    for block in split_paragraphs(text):\n        for s in re.split(r\"(?<=[.])\\s+\", block):\n            sentences.append((name, s))"
+  },
+  {
+   "id": "r147a",
+   "chain": "cut",
+   "page": 6,
+   "part": "2. 글자 수로 자르기",
+   "title": "60자마다 자른 자리 보기",
+   "code": "# 바꿔 보기: size를 40으로 줄이면 조각은 몇 개가 될까요?\nsize = 60\ntext = files[\"seats.md\"]\n\ndef split_fixed(text, size, overlap):\n    pieces = []\n    start = 0\n    while start < len(text):\n        pieces.append(text[start:start + size])\n        start += size - overlap\n    return pieces\n\nprint(\"글자 수:\", len(text))\nfor piece in split_fixed(text, size, 0):\n    print(repr(piece[:8]), \"...\", repr(piece[-8:]))",
+   "expect": [
+    "글자 수: 196",
+    "'# 자리와 편의' ... '호는 영수증 아'",
+    "'래쪽에 적혀 있' ... '주말 낮에는 자'",
+    "'리가 붐벼서 2' ... ' 유모차는 1층'",
+    "' 어디든 들어올' ... ' 수 있어요.\\n'"
+   ]
+  },
+  {
+   "id": "r147b",
+   "chain": "over",
+   "page": 7,
+   "part": "2. 글자 수로 자르기",
+   "title": "겹치지 않는 자르기 고치기",
+   "code": "def split_fixed(text, size, overlap):\n    pieces = []\n    start = 0\n    while start < len(text):\n        pieces.append(text[start:start + size])\n        start += size  # 이 줄만 고쳐요\n    return pieces\n\nprint(split_fixed(\"비밀번호는 영수증 아래쪽에\", 8, 0))\nprint(split_fixed(\"비밀번호는 영수증 아래쪽에\", 8, 3))",
+   "expect": [
+    "['비밀번호는 영수', '증 아래쪽에']",
+    "['비밀번호는 영수', ' 영수증 아래쪽', '아래쪽에']"
+   ],
+   "diff": "처음 코드는 overlap을 3으로 줘도 겹치지 않아요. 둘째 줄에서 앞 조각의 끝 3글자가 다음 조각 앞에 다시 나오게 고쳐 보세요."
+  },
+  {
+   "id": "r147c",
+   "chain": "cut",
+   "page": 8,
+   "part": "2. 글자 수로 자르기",
+   "title": "겹침을 늘리면 문장이 몇 개나 살아남을까요",
+   "code": "# 바꿔 보기: overlap을 15, 30, 40으로 늘려 봐요\n# 조각과 온전한 문장이 얼마나 늘지 먼저 골라 봐요\noverlap = 0\n\ncount = 0\nwhole = 0\nfor name, text in files.items():\n    pieces = split_fixed(text, 60, overlap)\n    count += len(pieces)\n    for source, sentence in sentences:\n        if source == name and any(sentence in p for p in pieces):\n            whole += 1\n\nprint(\"조각:\", count, \"개\")\nprint(\"온전한 문장:\", whole, \"/\", len(sentences))",
+   "expect": [
+    "조각: 21 개",
+    "온전한 문장: 16 / 31"
+   ]
+  },
+  {
+   "id": "r147d",
+   "chain": "para",
+   "page": 9,
+   "part": "3. 문단으로 자르기",
+   "title": "제목 한 줄만 든 조각 없애기",
+   "code": "text = \"# 영업시간과 휴무\\n\\n마지막 주문은 30분 전까지 받아요.\\n\\n매달 첫째 월요일은 쉬어요.\\n\"\n\nblocks = [b.strip() for b in text.split(\"\\n\\n\") if b.strip()]\ntitle = blocks[0].replace(\"# \", \"\")\n\nfor i, block in enumerate(blocks, start=1):\n    print({\"title\": title, \"no\": i, \"content\": block})",
+   "expect": [
+    "{'title': '영업시간과 휴무', 'no': 1, 'content': '마지막 주문은 30분 전까지 받아요.'}",
+    "{'title': '영업시간과 휴무', 'no': 2, 'content': '매달 첫째 월요일은 쉬어요.'}"
+   ],
+   "diff": "처음 코드는 제목 줄도 조각으로 만들어요. 문단 둘만 남고 번호가 1, 2로 붙게 for 줄을 고쳐 보세요."
+  },
+  {
+   "id": "r147e",
+   "chain": "tag",
+   "page": 14,
+   "part": "4. 꼬리표 붙이기",
+   "title": "거르기와 뽑기의 순서 고치기",
+   "code": "# \"우유 안 들어간 음료 있어요?\"로 받은 점수가 높은 순으로 있어요\nrows = [\n    (0.439, \"allergy.md\", \"라떼와 바닐라 라떼에는\"),\n    (0.428, \"points.md\", \"음료 한 잔에 도장 하나\"),\n    (0.401, \"allergy.md\", \"레몬 에이드와 아메리카노\"),\n    (0.289, \"allergy.md\", \"치즈 케이크와 스콘에는\"),\n]\n\ndef pick(source, top):\n    picked = rows[:top]\n    picked = [r for r in picked if r[1] == source]\n    return picked\n\nfor top in (1, 2):\n    print(f\"allergy.md에서 {top}개:\", [r[2] for r in pick(\"allergy.md\", top)])",
+   "expect": [
+    "allergy.md에서 1개: ['라떼와 바닐라 라떼에는']",
+    "allergy.md에서 2개: ['라떼와 바닐라 라떼에는', '레몬 에이드와 아메리카노']"
+   ],
+   "diff": "2개를 달라고 했는데 하나만 나와요. 뽑고 나서 걸렀기 때문이에요. pick 안에서 먼저 거르고 나중에 뽑게 고쳐 보세요."
+  },
+  {
+   "id": "r147f",
+   "chain": "cut",
+   "page": 16,
+   "part": "5. 검색 결과 비교",
+   "title": "끊긴 조각이 몇 개인지 세기",
+   "code": "# 바꿔 보기: size를 120, 300으로 바꾸면 끊긴 조각이 줄까요?\n# 끊긴 조각이 0개면 좋은 크기일까요? 다음 칸에서 이어 봐요\nsize = 60\n\nfixed = []\nparagraphs = []\nfor text in files.values():\n    fixed += split_fixed(text, size, 0)\n    paragraphs += split_paragraphs(text)\n\ndef cut(pieces):\n    return [p for p in pieces if not p.strip().endswith(\".\")]\n\nprint(f\"{size}자씩: {len(fixed)}개 중 {len(cut(fixed))}개가 문장 중간에서 끝나요\")\nprint(f\"문단: {len(paragraphs)}개 중 {len(cut(paragraphs))}개가 문장 중간에서 끝나요\")",
+   "expect": [
+    "60자씩: 21개 중 15개가 문장 중간에서 끝나요",
+    "문단: 18개 중 0개가 문장 중간에서 끝나요"
+   ]
+  },
+  {
+   "id": "r147g",
+   "chain": "cut",
+   "page": 18,
+   "part": "6. 크기 정하기와 함정",
+   "title": "크기마다 답과 섞인 주제 살피기",
+   "code": "# 바꿔 보기: sizes에 80을 넣으면 답이 있고 주제가 하나일까요?\nsizes = [20, 60, 120, 300]\ntopics = [\"와이파이\", \"노트북\", \"반려동물\"]\nanswer = \"영수증 아래쪽\"\n\nfor size in sizes:\n    pieces = split_fixed(files[\"seats.md\"], size, 0)\n    piece = [p for p in pieces if \"와이파이\" in p][0]\n    mixed = [t for t in topics if t in piece]\n    print(size, \"답 있음\" if answer in piece else \"답 없음\", mixed)",
+   "expect": [
+    "20 답 없음 ['와이파이']",
+    "60 답 없음 ['와이파이']",
+    "120 답 있음 ['와이파이', '노트북']",
+    "300 답 있음 ['와이파이', '노트북', '반려동물']"
+   ]
+  }
+ ]
+}

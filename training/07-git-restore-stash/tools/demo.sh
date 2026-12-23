@@ -56,10 +56,13 @@ r rm memo.md
 step "5 add 한 파일을 restore --staged 하면 내용은 그대로"
 r 'echo "아이디 저장" >> login.md'
 r git add login.md
+r git restore login.md    # 대기실에도 아이디 저장이 있어서 그대로예요
+r cat login.md
 r git restore --staged login.md
 r git status
 r git diff
 r git restore login.md
+r cat login.md
 
 step "6 팀원 lee가 제목을 고쳐 push"
 lee git pull -q origin main

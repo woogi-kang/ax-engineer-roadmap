@@ -1,0 +1,206 @@
+{
+ "v": 1,
+ "kind": "sql",
+ "source": "src/toy.sql, data/manual의 조각 18개, 수업에서 받은 거리 아홉 개(README의 search.py 출력). 사이트의 PGlite에는 pgvector가 없어서 <=>와 <->, 숫자 개수 검사는 같은 식의 함수로 만들었고, 실제 pgvector 0.8.7에서 같은 문장을 돌려 출력이 같은 것을 확인했어요",
+ "prompt": "postgres",
+ "setup": "CREATE FUNCTION vec_in(t text) RETURNS real[] LANGUAGE sql IMMUTABLE AS $$ SELECT array_agg(x::real ORDER BY i) FROM jsonb_array_elements_text(t::jsonb) WITH ORDINALITY AS e(x, i) $$;\nCREATE FUNCTION vec_check(a real[], b real[]) RETURNS void LANGUAGE plpgsql IMMUTABLE AS $$ BEGIN IF cardinality(a) <> cardinality(b) THEN RAISE EXCEPTION 'different vector dimensions % and %', cardinality(a), cardinality(b); END IF; END $$;\nCREATE FUNCTION vec_cosine(a text, b text) RETURNS double precision LANGUAGE plpgsql IMMUTABLE AS $$\nDECLARE p real[] := vec_in(a); q real[] := vec_in(b); s real := 0; n real := 0; m real := 0;\nBEGIN PERFORM vec_check(p, q);\nFOR i IN 1..cardinality(p) LOOP s := s + p[i] * q[i]; n := n + p[i] * p[i]; m := m + q[i] * q[i]; END LOOP;\nIF n = 0 OR m = 0 THEN RETURN 'NaN'; END IF;\nRETURN 1 - least(1, greatest(-1, s::double precision / sqrt(n::double precision * m::double precision))); END $$;\nCREATE FUNCTION vec_l2(a text, b text) RETURNS double precision LANGUAGE plpgsql IMMUTABLE AS $$\nDECLARE p real[] := vec_in(a); q real[] := vec_in(b); s real := 0;\nBEGIN PERFORM vec_check(p, q);\nFOR i IN 1..cardinality(p) LOOP s := s + (p[i] - q[i]) * (p[i] - q[i]); END LOOP; RETURN sqrt(s::double precision); END $$;\nCREATE OPERATOR <=> (LEFTARG = text, RIGHTARG = text, FUNCTION = vec_cosine);\nCREATE OPERATOR <-> (LEFTARG = text, RIGHTARG = text, FUNCTION = vec_l2);\nCREATE FUNCTION toy_check() RETURNS trigger LANGUAGE plpgsql AS $$ DECLARE a real[] := vec_in(NEW.v); BEGIN\nIF cardinality(a) <> 3 THEN RAISE EXCEPTION 'expected 3 dimensions, not %', cardinality(a); END IF;\nNEW.v := '[' || array_to_string(a, ',') || ']'; RETURN NEW; END $$;\nCREATE TABLE toy (id serial PRIMARY KEY, name text, v text);\nCREATE TRIGGER toy_check BEFORE INSERT OR UPDATE ON toy FOR EACH ROW EXECUTE FUNCTION toy_check();\nINSERT INTO toy (name, v) VALUES ('라떼', '[0.9, 0.1, 0.0]'), ('카페라떼', '[0.85, 0.15, 0.05]'), ('주차', '[0.0, 0.2, 0.9]');\nCREATE TABLE manual (source text, title text, no int, content text);\nINSERT INTO manual VALUES\n('allergy.md', '알레르기 안내', 1, '라떼와 바닐라 라떼에는 우유가 들어가요. 우유 대신 귀리 음료로 바꿀 수 있고 500원이 더해져요.'),\n('allergy.md', '알레르기 안내', 2, '치즈 케이크와 스콘에는 밀과 달걀이 들어가요. 아몬드 쿠키에는 견과류가 들어가요.'),\n('allergy.md', '알레르기 안내', 3, '레몬 에이드와 아메리카노에는 주요 알레르기 재료가 들어가지 않아요. 다만 같은 작업대에서 우유를 다뤄서 아주 적은 양이 섞일 수 있어요.'),\n('groups.md', '단체 주문과 예약', 1, '음료 10잔 이상은 하루 전까지 전화로 미리 주문해 주시면 시간에 맞춰 준비해 드려요.'),\n('groups.md', '단체 주문과 예약', 2, '2층 전체를 빌리는 예약은 평일 저녁 6시 이후에만 받아요. 최소 15명부터이고, 한 사람에 음료 한 잔 이상 주문해 주셔야 해요.'),\n('groups.md', '단체 주문과 예약', 3, '예약을 취소하려면 하루 전까지 알려 주세요. 당일 취소는 예약금 2만 원을 돌려드리지 않아요.'),\n('hours.md', '영업시간과 휴무', 1, '평일은 오전 8시부터 오후 9시까지 문을 열어요. 주말과 공휴일은 오전 10시부터 오후 8시까지예요.'),\n('hours.md', '영업시간과 휴무', 2, '마지막 주문은 문 닫기 30분 전까지 받아요.'),\n('hours.md', '영업시간과 휴무', 3, '매달 첫째 월요일은 정기 휴무예요. 정기 휴무가 공휴일과 겹치면 그다음 화요일에 쉬어요.'),\n('points.md', '적립과 쿠폰', 1, '음료 한 잔에 도장 하나를 찍어 드려요. 도장 열 개를 모으면 아메리카노 한 잔을 무료로 드려요.'),\n('points.md', '적립과 쿠폰', 2, '도장은 마지막으로 찍은 날부터 1년이 지나면 사라져요.'),\n('points.md', '적립과 쿠폰', 3, '생일이 있는 달에는 케이크 한 조각을 20% 할인해 드려요. 회원 앱에 생일을 등록해 두셔야 해요.'),\n('refund.md', '환불과 교환', 1, '음료는 만든 뒤 10분 안에 맛이 이상하다고 말씀해 주시면 같은 메뉴로 한 번 다시 만들어 드려요.'),\n('refund.md', '환불과 교환', 2, '이미 드신 음료는 환불하지 않아요. 결제를 잘못한 경우에는 영수증을 보여 주시면 당일에 한해 취소해 드려요.'),\n('refund.md', '환불과 교환', 3, '케이크와 빵은 포장을 뜯지 않았다면 구매 다음 날까지 교환할 수 있어요.'),\n('seats.md', '자리와 편의 시설', 1, '2층 창가 자리에는 콘센트가 있어요. 와이파이 이름은 우리카페, 비밀번호는 영수증 아래쪽에 적혀 있어요.'),\n('seats.md', '자리와 편의 시설', 2, '노트북 작업은 평일 오후 2시부터 5시까지 자유롭게 하실 수 있어요. 주말 낮에는 자리가 붐벼서 2시간까지만 부탁드려요.'),\n('seats.md', '자리와 편의 시설', 3, '반려동물은 1층 테라스 자리에서만 함께하실 수 있어요. 유모차는 1층 어디든 들어올 수 있어요.');\nCREATE TABLE chunks (id bigserial PRIMARY KEY, source text, title text, no int, content text);\nCREATE TABLE saved (id bigserial PRIMARY KEY, source text, no int, content text);\nINSERT INTO saved (source, no, content) SELECT source, no, content FROM manual;\nCREATE TABLE found (question text, source text, no int, distance numeric(4, 3), result text);\nINSERT INTO found VALUES\n('와이파이 비밀번호는 어디서 봐요?', 'seats.md', 1, 0.510, '맞음'),\n('와이파이 비밀번호는 어디서 봐요?', 'seats.md', 3, 0.798, '상관없음'),\n('와이파이 비밀번호는 어디서 봐요?', 'hours.md', 2, 0.833, '상관없음'),\n('생일인 달에 할인이 있나요?', 'points.md', 3, 0.366, '맞음'),\n('생일인 달에 할인이 있나요?', 'hours.md', 3, 0.574, '상관없음'),\n('생일인 달에 할인이 있나요?', 'refund.md', 2, 0.679, '상관없음'),\n('애기 데리고 가도 되나요?', 'seats.md', 3, 0.673, '맞음'),\n('애기 데리고 가도 되나요?', 'refund.md', 3, 0.688, '상관없음'),\n('애기 데리고 가도 되나요?', 'points.md', 1, 0.692, '상관없음');",
+ "cells": [
+  {
+   "id": "r148a",
+   "chain": "ext",
+   "page": 6,
+   "part": "2. pgvector 켜기",
+   "title": "pgvector가 없는 PostgreSQL에서 켜 보기",
+   "code": "-- 이 칸의 PostgreSQL에는 pgvector가 없어요\n-- postgres:18 이미지로 켜도 두 오류가 똑같이 나와요\nSELECT name, default_version FROM pg_available_extensions\nWHERE name = 'vector';\n\nCREATE EXTENSION vector;\n\nCREATE TABLE t (v vector(3));",
+   "expect": [
+    "postgres=# SELECT name, default_version FROM pg_available_extensions",
+    "postgres-# WHERE name = 'vector';",
+    " name | default_version",
+    "------+-----------------",
+    "(0 rows)",
+    "",
+    "postgres=# CREATE EXTENSION vector;",
+    "ERROR:  extension \"vector\" is not available",
+    "HINT:  The extension must first be installed on the system where PostgreSQL is running.",
+    "postgres=# CREATE TABLE t (v vector(3));",
+    "ERROR:  type \"vector\" does not exist",
+    "LINE 1: CREATE TABLE t (v vector(3));",
+    "                          ^"
+   ]
+  },
+  {
+   "id": "r148b",
+   "chain": "near",
+   "page": 8,
+   "part": "3. 3차원으로 연습",
+   "title": "질문 벡터를 바꿔 1등 바꾸기",
+   "code": "-- 바꿔 보기: '[0.1, 0.2, 0.8]'로 바꾸면 1등이 누구일까요?\n-- 여기서는 <=>를 pgvector와 같은 식의 함수로 흉내 냈어요\nSELECT name, v <=> '[0.88, 0.12, 0.02]' AS distance\nFROM toy\nORDER BY distance\nLIMIT 2;",
+   "expect": [
+    "postgres=# SELECT name, v <=> '[0.88, 0.12, 0.02]' AS distance",
+    "postgres-# FROM toy",
+    "postgres-# ORDER BY distance",
+    "postgres-# LIMIT 2;",
+    "   name   |       distance",
+    "----------+-----------------------",
+    " 라떼     |  0.000562569122901313",
+    " 카페라떼 | 0.0013892535523014615",
+    "(2 rows)",
+    ""
+   ]
+  },
+  {
+   "id": "r148c",
+   "chain": "big",
+   "page": 9,
+   "part": "3. 3차원으로 연습",
+   "title": "두 거리의 순서가 갈리는 벡터",
+   "code": "-- 바꿔 보기: ORDER BY l2를 ORDER BY cosine으로 바꾸면\n-- 열 배로 늘인 벡터는 몇 등이 될까요?\nINSERT INTO toy (name, v) VALUES ('질문의 열 배', '[8.8, 1.2, 0.2]');\n\nSELECT name,\n       v <-> '[0.88, 0.12, 0.02]' AS l2,\n       v <=> '[0.88, 0.12, 0.02]' AS cosine\nFROM toy\nORDER BY l2;",
+   "expect": [
+    "postgres=# INSERT INTO toy (name, v) VALUES ('질문의 열 배', '[8.8, 1.2, 0.2]');",
+    "INSERT 0 1",
+    "postgres=# SELECT name,",
+    "postgres-#        v <-> '[0.88, 0.12, 0.02]' AS l2,",
+    "postgres-#        v <=> '[0.88, 0.12, 0.02]' AS cosine",
+    "postgres-# FROM toy",
+    "postgres-# ORDER BY l2;",
+    "     name     |          l2          |        cosine",
+    "--------------+----------------------+-----------------------",
+    " 라떼         | 0.034641003531571755 |  0.000562569122901313",
+    " 카페라떼     |  0.05196151369891219 | 0.0013892535523014615",
+    " 주차         |   1.2470765737258394 |    0.9487202038182766",
+    " 질문의 열 배 |    7.995323721777351 | 1.661558646226524e-08",
+    "(4 rows)",
+    ""
+   ]
+  },
+  {
+   "id": "r148d",
+   "chain": "dim",
+   "page": 10,
+   "part": "3. 3차원으로 연습",
+   "title": "숫자 개수가 다른 벡터 넣기",
+   "code": "-- 바꿔 보기: '[1, 2, 3]'으로 고치면 몇 줄이 될까요?\nINSERT INTO toy (name, v) VALUES ('새 메뉴', '[1, 2]');\n\nSELECT name, v FROM toy ORDER BY id;",
+   "expect": [
+    "postgres=# INSERT INTO toy (name, v) VALUES ('새 메뉴', '[1, 2]');",
+    "ERROR:  expected 3 dimensions, not 2",
+    "postgres=# SELECT name, v FROM toy ORDER BY id;",
+    "   name   |        v",
+    "----------+------------------",
+    " 라떼     | [0.9,0.1,0]",
+    " 카페라떼 | [0.85,0.15,0.05]",
+    " 주차     | [0,0.2,0.9]",
+    "(3 rows)",
+    ""
+   ]
+  },
+  {
+   "id": "r148e",
+   "chain": "store",
+   "page": 13,
+   "part": "4. 파이썬에서 저장",
+   "title": "저장을 두 번 하면 줄이 몇 개일까요",
+   "code": "-- 바꿔 보기: INSERT 문장을 한 번 더 넣으면 몇이 될까요?\n-- store.py는 이 일을 막으려고 표를 지우고 새로 만들어요\nINSERT INTO chunks (source, title, no, content)\nSELECT source, title, no, content FROM manual;\n\nSELECT count(*) FROM chunks;",
+   "expect": [
+    "postgres=# INSERT INTO chunks (source, title, no, content)",
+    "postgres-# SELECT source, title, no, content FROM manual;",
+    "INSERT 0 18",
+    "postgres=# SELECT count(*) FROM chunks;",
+    " count",
+    "-------",
+    "    18",
+    "(1 row)",
+    ""
+   ]
+  },
+  {
+   "id": "r148f",
+   "chain": "sim",
+   "page": 16,
+   "part": "5. 파이썬에서 찾기",
+   "title": "유사도로 줄을 세우면 1등이 누구일까요",
+   "code": "-- 바꿔 보기: ORDER BY similarity로 바꾸면 1등이 맞을까요?\n-- 틀리면 뒤에 DESC를 붙여 봐요\nSELECT source, no, distance, 1 - distance AS similarity\nFROM found\nWHERE question = '와이파이 비밀번호는 어디서 봐요?'\nORDER BY distance\nLIMIT 1;",
+   "expect": [
+    "postgres=# SELECT source, no, distance, 1 - distance AS similarity",
+    "postgres-# FROM found",
+    "postgres-# WHERE question = '와이파이 비밀번호는 어디서 봐요?'",
+    "postgres-# ORDER BY distance",
+    "postgres-# LIMIT 1;",
+    "  source  | no | distance | similarity",
+    "----------+----+----------+------------",
+    " seats.md |  1 |    0.510 |      0.490",
+    "(1 row)",
+    ""
+   ]
+  },
+  {
+   "id": "r148g",
+   "chain": "line",
+   "page": 17,
+   "part": "5. 파이썬에서 찾기",
+   "title": "거리에 선을 그으면 맞는 조각만 남을까요",
+   "code": "-- 바꿔 보기: 0.55와 0.68로 바꿔 봐요\n-- 맞음 셋만 남기는 숫자가 있을까요?\nSELECT distance, result, source, no, question\nFROM found\nWHERE distance < 0.6\nORDER BY distance;",
+   "expect": [
+    "postgres=# SELECT distance, result, source, no, question",
+    "postgres-# FROM found",
+    "postgres-# WHERE distance < 0.6",
+    "postgres-# ORDER BY distance;",
+    " distance |  result  |  source   | no |             question",
+    "----------+----------+-----------+----+----------------------------------",
+    "    0.366 | 맞음     | points.md |  3 | 생일인 달에 할인이 있나요?",
+    "    0.510 | 맞음     | seats.md  |  1 | 와이파이 비밀번호는 어디서 봐요?",
+    "    0.574 | 상관없음 | hours.md  |  3 | 생일인 달에 할인이 있나요?",
+    "(3 rows)",
+    ""
+   ]
+  },
+  {
+   "id": "r148h",
+   "chain": "plan",
+   "page": 20,
+   "part": "6. 인덱스",
+   "title": "줄이 늘면 저절로 인덱스를 쓸까요",
+   "code": "-- 바꿔 보기: 18을 5000으로 늘리면 Seq Scan이 무엇이 될까요?\n-- 벡터 인덱스 대신 번호(id) 인덱스로 같은 일을 봐요\nCREATE TABLE many (id int, content text);\nINSERT INTO many SELECT n, '조각 ' || n FROM generate_series(1, 18) AS n;\nCREATE INDEX many_id_idx ON many (id);\nANALYZE many;\n\nEXPLAIN SELECT content FROM many WHERE id = 7;",
+   "expect": [
+    "postgres=# CREATE TABLE many (id int, content text);",
+    "CREATE TABLE",
+    "postgres=# INSERT INTO many SELECT n, '조각 ' || n FROM generate_series(1, 18) AS n;",
+    "INSERT 0 18",
+    "postgres=# CREATE INDEX many_id_idx ON many (id);",
+    "CREATE INDEX",
+    "postgres=# ANALYZE many;",
+    "ANALYZE",
+    "postgres=# EXPLAIN SELECT content FROM many WHERE id = 7;",
+    "                     QUERY PLAN",
+    "----------------------------------------------------",
+    " Seq Scan on many  (cost=0.00..1.23 rows=1 width=9)",
+    "   Filter: (id = 7)",
+    "(2 rows)",
+    ""
+   ]
+  },
+  {
+   "id": "r148i",
+   "chain": "swap",
+   "page": 23,
+   "part": "7. 오류와 실제 상황",
+   "title": "바뀐 문서만 다시 넣기",
+   "code": "-- 바꿔 보기: DELETE 줄을 지우면 마지막 주문이 몇 분 전일까요?\nDELETE FROM saved WHERE source = 'hours.md';\n\nINSERT INTO saved (source, no, content) VALUES\n  ('hours.md', 1, '평일은 오전 9시부터 문을 열어요.'),\n  ('hours.md', 2, '마지막 주문은 문 닫기 20분 전까지 받아요.');\n\nSELECT no, left(content, 26) AS content FROM saved\nWHERE source = 'hours.md' ORDER BY no, id;",
+   "expect": [
+    "postgres=# DELETE FROM saved WHERE source = 'hours.md';",
+    "DELETE 3",
+    "postgres=# INSERT INTO saved (source, no, content) VALUES",
+    "postgres-#   ('hours.md', 1, '평일은 오전 9시부터 문을 열어요.'),",
+    "postgres-#   ('hours.md', 2, '마지막 주문은 문 닫기 20분 전까지 받아요.');",
+    "INSERT 0 2",
+    "postgres=# SELECT no, left(content, 26) AS content FROM saved",
+    "postgres-# WHERE source = 'hours.md' ORDER BY no, id;",
+    " no |                  content",
+    "----+-------------------------------------------",
+    "  1 | 평일은 오전 9시부터 문을 열어요.",
+    "  2 | 마지막 주문은 문 닫기 20분 전까지 받아요.",
+    "(2 rows)",
+    ""
+   ]
+  }
+ ]
+}

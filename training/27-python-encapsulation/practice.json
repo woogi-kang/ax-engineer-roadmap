@@ -107,11 +107,14 @@
   {
    "id": "r4c1",
    "chain": "r4",
-   "code": "class Secret:\n    def __init__(self):\n        self.password = 1234\n\nmypass = Secret()\nprint(mypass.__dict__)",
+   "code": "class Secret:\n    def __init__(self):\n        self.password = 1234\n\nmypass = Secret()\nprint(mypass.__dict__)\nprint(mypass.password)",
    "expect": [
-    "{'password': 1234}"
+    "{'password': 1234}",
+    "1234"
    ],
-   "hidden": true
+   "page": 13,
+   "title": "저장된 이름 견주기: self.password",
+   "part": "3. 밑줄 두 개 `__`"
   },
   {
    "id": "r4c2",
@@ -120,9 +123,7 @@
    "expect": [
     "1234"
    ],
-   "page": 15,
-   "title": "setter가 검사해서 틀린 값은 안 넣어요",
-   "part": "4. getter와 setter"
+   "hidden": true
   },
   {
    "id": "r4c3",
@@ -142,9 +143,7 @@
     "AttributeError: 'Secret' object has no attribute '__password'"
    ],
    "err": true,
-   "page": 9,
-   "title": "밑줄 두 개로 시작하는 칸은 밖에서 이름으로 못 찾아요",
-   "part": "3. 밑줄 두 개 `__`"
+   "hidden": true
   },
   {
    "id": "r4c5",
@@ -154,18 +153,19 @@
     "AttributeError: 'Secret' object has no attribute '_Secret__password'"
    ],
    "err": true,
-   "page": 12,
-   "title": "바뀐 이름을 알면 밖에서도 꺼내고 바꿀 수 있어요",
-   "part": "3. 밑줄 두 개 `__`"
+   "hidden": true
   },
   {
    "id": "r5c1",
    "chain": "r5",
-   "code": "class Secret:\n    def __init__(self):\n        self._password = 1234\n\nmypass = Secret()\nprint(mypass.__dict__)",
+   "code": "class Secret:\n    def __init__(self):\n        self._password = 1234\n\nmypass = Secret()\nprint(mypass.__dict__)\nprint(mypass._password)",
    "expect": [
-    "{'_password': 1234}"
+    "{'_password': 1234}",
+    "1234"
    ],
-   "hidden": true
+   "page": 13,
+   "title": "저장된 이름 견주기: self._password",
+   "part": "3. 밑줄 두 개 `__`"
   },
   {
    "id": "r5c2",
@@ -175,9 +175,7 @@
     "AttributeError: 'Secret' object has no attribute 'password'"
    ],
    "err": true,
-   "page": 15,
-   "title": "setter가 검사해서 틀린 값은 안 넣어요",
-   "part": "4. getter와 setter"
+   "hidden": true
   },
   {
    "id": "r5c3",
@@ -196,9 +194,7 @@
     "AttributeError: 'Secret' object has no attribute '__password'"
    ],
    "err": true,
-   "page": 9,
-   "title": "밑줄 두 개로 시작하는 칸은 밖에서 이름으로 못 찾아요",
-   "part": "3. 밑줄 두 개 `__`"
+   "hidden": true
   },
   {
    "id": "r5c5",
@@ -208,20 +204,19 @@
     "AttributeError: 'Secret' object has no attribute '_Secret__password'"
    ],
    "err": true,
-   "page": 12,
-   "title": "바뀐 이름을 알면 밖에서도 꺼내고 바꿀 수 있어요",
-   "part": "3. 밑줄 두 개 `__`"
+   "hidden": true
   },
   {
    "id": "r6c1",
    "chain": "r6",
-   "code": "class Secret:\n    def __init__(self):\n        self.__password = 1234\n\nmypass = Secret()\nprint(mypass.__dict__)",
+   "code": "class Secret:\n    def __init__(self):\n        self.__password = 1234\n\nmypass = Secret()\nprint(mypass.__dict__)\nprint(mypass._Secret__password)",
    "expect": [
-    "{'_Secret__password': 1234}"
+    "{'_Secret__password': 1234}",
+    "1234"
    ],
-   "page": 19,
-   "title": "밖에서 mypass.__password = 0 이라고 적으면 새 칸이 생겨요",
-   "part": "5. 오류와 함정"
+   "page": 13,
+   "title": "저장된 이름 견주기: self.__password",
+   "part": "3. 밑줄 두 개 `__`"
   },
   {
    "id": "r6c2",
@@ -231,9 +226,7 @@
     "AttributeError: 'Secret' object has no attribute 'password'"
    ],
    "err": true,
-   "page": 15,
-   "title": "setter가 검사해서 틀린 값은 안 넣어요",
-   "part": "4. getter와 setter"
+   "hidden": true
   },
   {
    "id": "r6c3",
@@ -253,9 +246,7 @@
     "AttributeError: 'Secret' object has no attribute '__password'"
    ],
    "err": true,
-   "page": 9,
-   "title": "밑줄 두 개로 시작하는 칸은 밖에서 이름으로 못 찾아요",
-   "part": "3. 밑줄 두 개 `__`"
+   "hidden": true
   },
   {
    "id": "r6c5",
@@ -264,9 +255,7 @@
    "expect": [
     "1234"
    ],
-   "page": 12,
-   "title": "바뀐 이름을 알면 밖에서도 꺼내고 바꿀 수 있어요",
-   "part": "3. 밑줄 두 개 `__`"
+   "hidden": true
   },
   {
    "id": "r7c1",

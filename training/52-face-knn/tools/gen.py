@@ -11,7 +11,7 @@ between faces (6.26 same person, 9.76 another), the majority vote of the 3 neare
 answer (K=7 ties and takes the smaller number), train_test_split with stratify, score 87.00% and the same by hand,
 regression vs classification. Part 5: one bracket, the class code's wrong titles, K bigger than the photos, a test
 size smaller than the people, the same person further away than another person. Part 6: which K for this data
-(95% at K=1), the 13 wrong photos and the two people the model mixes up. Then trouble, recap, cheat sheet.
+(split the training photos again to pick K, then score the held-out 100 once: 95% at K=1), the 13 wrong photos and the two people the model mixes up. Then trouble, recap, cheat sheet.
 Class code fixes shown in the deck (and said in the notes): the neighbour titles used y[new_index] so every one read
 "Person 22" (now y_known[j]), the "339장" comment is 399, the stale neighbour comments dropped, the third print label
 says 사람 번호, grey and gray unified to gray, axex typo fixed and zip replaced by range(10) (zip is not taught), the
@@ -1026,7 +1026,7 @@ for k, (a_, b_, c_, col) in enumerate(TB_):
              + p(f"width:140px;font-family:{MONO};font-size:30px;font-weight:700;color:{INK}", a_) + p(f"width:820px;font-size:30px;font-weight:700;color:{SUB}", e(b_))
              + p(f"width:200px;font-family:{MONO};font-size:30px;font-weight:700;color:{col}", f"→ {c_}번") + p(f"font-size:26px;font-weight:700;color:{col}", "맞아요" if col == GR else "틀려요") + '</div>')
 o.append(box(5, 90, TT + 3 * 64 - 4, 1512, 64, RED, 4))
-o.append(caption("K는 직접 정하는 값이에요. 어떤 K가 좋은지는 6파트에서 채점해서 골라요.", 950, 6))
+o.append(caption("K는 직접 정하는 값이에요. 어떤 K가 좋은지는 6파트에서 학습용을 다시 나눠 골라요.", 950, 6))
 W("kchange", o, "K를 1, 3, 5, 7로 바꿔 가며 같은 229번 사진을 맞혔어요. K가 1이면 가장 가까운 17번 한 장만 보고 틀려요. K가 3과 5면 22번이 더 많아서 맞아요. K가 7이면 22번 3장, 17번 3장, 3번 1장으로 22번과 17번이 동점이에요. scikit-learn은 동점이면 번호가 작은 쪽을 골라서 17번으로 틀려요. 이렇게 K는 모델이 배우는 값이 아니라 우리가 정하는 값이에요. 수업 코드에 남아 있던 옛 이웃 번호 주석은 실제 결과와 달라서 뺐어요." + REAL)
 
 o = [sec("split")] + head(EB4, "4강처럼 나누고, 사람마다 같은 비율로 채점용을 떼요", K4)
@@ -1182,27 +1182,39 @@ o.append(caption("고개가 돌아가고 배경이 어두워지면 칸 값이 �
 W("e-trap", o, "오류는 아니지만 꼭 알아 둘 함정이에요. 0번과 1번 사진은 같은 0번 사람이고, 10번 사진은 안경 쓴 1번 사람이에요. 그런데 거리를 재면 같은 사람끼리 12.70, 다른 사람과 10.36으로 다른 사람이 더 가까워요. 1번 사진은 고개를 돌려서 얼굴 자리가 옮겨 갔고 오른쪽 배경이 어두워요. KNN은 같은 자리 칸끼리 값만 비교해서, 얼굴이 조금 옮겨 가거나 밝기가 달라지면 거리가 크게 늘어요. 그래서 KNN이 틀리는 사진이 생겨요. 이 셀은 이해를 도우려고 더했어요." + REAL + IMGN)
 
 # ---------- part 6 ----------
-o = [sec("x-k")] + head(EB6, "K를 몇으로 할까요? 채점해 보고 골라요", K6)
-CFS[0] = 26
-KT = ["for k in [1, 3, 5, 7, 9]:", "    m = KNeighborsClassifier(n_neighbors=k)", "    m.fit(X_train, y_train)", '    print(f"K={k}: {m.score(X_test, y_test):.2%}")']
-o += cell({"id": "c-kt", "lines": KT, "n": 25, "out": ["K=1: 95.00%", "K=3: 92.00%", "K=5: 87.00%", "K=7: 79.00%", "K=9: 76.00%"]}, 96, 196, 1000, sel="c-kt")
-KV = [(1, 95), (3, 92), (5, 87), (7, 79), (9, 76)]
+o = [sec("x-k")] + head(EB6, "K 고르기: 학습용을 다시 나눠서 정하고, 채점용은 마지막에 한 번만 봐요", K6)
+CFS[0] = 22
+KT = ["X_fit, X_val, y_fit, y_val = train_test_split(", "    X_train, y_train, test_size=100, random_state=42, stratify=y_train", ")", "for k in [1, 3, 5, 7, 9]:", "    m = KNeighborsClassifier(n_neighbors=k)", "    m.fit(X_fit, y_fit)", '    print(f"K={k}: {m.score(X_val, y_val):.2%}")']
+KV = [(1, 89), (3, 73), (5, 71), (7, 68), (9, 58)]
+o += cell({"id": "c-kt", "lines": KT, "n": 25, "out": [f"K={kk}: {v_}.00%" for kk, v_ in KV]}, 96, 190, 1000, sel="c-kt")
+o.append(tint(1, cx(96, "    ") - 2, ly(190, 1) - LH() / 2, tw("X_train, y_train") + 4, LH(), TR))
+BSC = ["best = KNeighborsClassifier(n_neighbors=1)", "best.fit(X_train, y_train)", 'print(f"채점용: {best.score(X_test, y_test):.2%}")']
+BST = 190 + chight(7, 5) + 26
+o += cell({"id": "c-best", "lines": BSC, "n": 26, "out": ["채점용: 95.00%"]}, 96, BST, 1000, attrs=rise(3))
+o.append(note(96, BST + chight(3, 1) + 24, 1000, "채점용 점수를 보고 K를 고르지 않아요. 고르는 데 쓴 사진은 채점에 쓰지 않아요.", INK, 28, fade(4)))
+PX, PW = 1160, 664
+for k, (t_, n_, c_) in enumerate([("외우기 200장", 200, TR), ("고르기 100장", 100, OR), ("채점 100장", 100, TE)]):
+    x_ = PX + sum([200, 100, 100][:k]) / 400 * PW
+    o.append(bar(x_ + 2, 240, n_ / 400 * PW - 4, 56, c_, rise(1) + DELAY(k * 100)))
+    o.append(label(x_ + 4, 202, t_, c_, 24, rise(1) + DELAY(k * 100)))
+o.append(label(PX, 306, "학습용 300장을 다시 나눠요", SUB, 22, fade(1)))
+o.append(label(PX + 300 / 400 * PW + 4, 306, "덮어 둬요", TE, 22, fade(1)))
 for k, (kk, v_) in enumerate(KV):
-    y_ = 230 + k * 120
-    w_ = (v_ - 50) * 10.5
-    o.append(label(1160, y_ + 18, f"K={kk}", INK, 30, "", mono=True))
-    o.append(bar(1290, y_, w_, 70, TE if kk != 1 else GR, WIPE(1) + DELAY(k * 100)))
-    o.append(label(1290 + w_ + 16, y_ + 16, f"{v_}%", TE if kk != 1 else GR, 32, fade(1) + DELAY(k * 100)))
-o.append(label(1160, 850, "막대는 50%부터 그렸어요", SUB, 22))
-o.append(note(96, 196 + chight(4, 5) + 40, 1000, "한 사람의 학습용 사진이 7~8장뿐이라, K가 커질수록 다른 사람 사진이 투표에 섞여요.", INK, 30, fade(2)))
-o.append(caption("이 데이터에서는 K=1이 가장 잘 맞혔어요. 데이터마다 다르니 꼭 채점해서 골라요.", 950, 3))
-W("x-k", o, "어떤 K가 좋은지는 채점해서 정해요. K를 1, 3, 5, 7, 9로 바꿔 가며 같은 학습용으로 fit하고 채점용으로 채점했어요. 이 데이터에서는 K=1이 95%로 가장 높고 K가 커질수록 떨어져요. 한 사람의 학습용 사진이 7장이나 8장뿐이라, K가 커지면 다른 사람 사진이 투표에 섞이기 때문이에요. 229번 사진 한 장에서는 K=1이 틀렸지만, 100장을 채점하면 K=1이 가장 잘 맞아요. 한 장만 보고 K를 정하면 안 되는 이유예요. 4강에서 본 것처럼 채점용이 100장뿐이라 나누는 방법에 따라 순위가 조금 바뀔 수 있어요. 이 셀은 이해를 도우려고 더했어요." + REAL, ("p6", "실제 상황"))
+    y_ = 356 + k * 58
+    o.append(label(PX, y_ + 4, f"K={kk}", INK, 28, "", mono=True))
+    o.append(bar(PX + 110, y_, v_ * 4.4, 44, GR if kk == 1 else OR, WIPE(2) + DELAY(k * 100)))
+    o.append(label(PX + 110 + v_ * 4.4 + 14, y_ + 4, f"{v_}%", GR if kk == 1 else OR, 28, fade(2) + DELAY(k * 100)))
+o.append(label(PX, BST + 8, "K=1로 정한 다음, 덮어 둔 100장", TE, 26, fade(3)))
+o.append(bigval(PX, BST + 44, "95.00%", TE, 104, fade(3) + COUNT(3)))
+o.append(caption("한 사람의 사진이 5장뿐이라, K가 커지면 다른 사람 사진이 투표에 섞여요. 이 데이터에는 K=1이 맞아요.", 950, 5))
+W("x-k", o, "어떤 K가 좋은지는 채점해서 정해요. 그런데 채점용으로 고르면 안 돼요. 채점용은 처음 보는 사진이라서 점수를 믿을 수 있는 건데, 점수가 가장 좋은 K를 채점용으로 골라 버리면 그 사진에 맞춘 셈이라 점수가 실제보다 좋게 나올 수 있어요. 그래서 학습용 300장을 한 번 더 나눠요. 200장은 외우고 100장으로 K를 골라요. K를 1, 3, 5, 7, 9로 바꿔 보니 K=1이 89%로 가장 높고 K가 커질수록 떨어져요. 외운 사진이 한 사람에 5장뿐이라, K가 커지면 다른 사람 사진이 투표에 섞이기 때문이에요. K를 1로 정했으니 이제 학습용 300장을 모두 외우게 하고, 덮어 둔 채점용 100장은 마지막에 한 번만 채점해요. 95%예요. 외운 사진이 200장에서 300장으로 늘어서 89%보다 높게 나왔어요. 채점용이 100장뿐이라 이 점수도 흔들려요. 나누는 번호를 100가지로 바꿔 보면 K=1의 점수는 87%에서 98% 사이였고 평균은 93%였어요. 26쪽에서 K=5로 채점한 87%는 채점하는 법을 배우려고 본 것이고, K를 정하는 데 쓰지 않았어요. 229번 사진 한 장에서는 K=1이 틀렸어요. 한 장만 보고 K를 정하면 안 되는 이유예요. 이 셀들은 이해를 도우려고 더했어요." + REAL, ("p6", "실제 상황"))
 
-o = [sec("x-wrong")] + head(EB6, "틀린 13장을 모아 보면 헷갈린 사람이 보여요", K6)
+o = [sec("x-wrong")] + head(EB6, "K=5 모델이 틀린 13장을 모아 보면 헷갈린 사람이 보여요", K6)
 CFS[0] = 24
 WR = ["wrong = pred != y_test", 'print("틀린 장수:", wrong.sum())', 'print("정답:", y_test[wrong])', 'print("예측:", pred[wrong])', "", "show_person(0)", "show_person(15)"]
 WRO = ["틀린 장수: 13", "정답: [15 15  2  0 21  3 28 34  0 16 23  2  9]", "예측: [ 0  0 39 17 38 39 20  4 15 24 20 24  7]"]
-o += cell({"id": "c-wr", "lines": WR, "n": 26, "out": WRO}, 96, 196, 1000, sel="c-wr")
+o += cell({"id": "c-wr", "lines": WR, "n": 27, "out": WRO}, 96, 196, 1000, sel="c-wr")
+o.append(tag(cx(96, WR[0]) + 30, ly(196, 0), "pred는 27쪽 K=5 모델의 예측이에요", GRAY, None, 24))
 for (a_, b_) in [("정답: [", "15 15"), ("예측: [ ", "0  0")]:
     j = 1 if a_.startswith("정답") else 2
     o.append(tint(1, cx(96, a_, True) - 2, oy(196, 7, j) - LH() / 2, tw(b_) + 4, LH(), RED))
@@ -1216,7 +1228,7 @@ o.append(label(96, IY, "0번 사람", INK, 26, rise(3)))
 o.append(img(260, IY - 10, 1564, "score-2.png", rise(3), border=False))
 o.append(label(96, IY + 170, "15번 사람", INK, 26, rise(3)))
 o.append(img(260, IY + 160, 1564, "score-3.png", rise(3), border=False))
-W("x-wrong", o, "틀린 사진만 모아 봐요. pred != y_test는 틀린 칸만 True예요. 이걸 대괄호에 넣으면 틀린 사진의 정답과 예측만 남아요. 13장이 틀렸어요. 87장을 맞혔으니 100에서 87을 뺀 13과 같아요. 15번 사람을 0번으로 두 번, 0번 사람을 15번으로 한 번 틀렸어요. 두 사람 사진을 앞에서 만든 show_person으로 그려 보면, 둘 다 짧은 머리에 정면을 보고 밝기도 비슷해요. 칸 값만 비교하는 KNN에게는 헷갈리기 쉬운 두 사람이에요. 이 셀은 이해를 도우려고 더했어요." + REAL + IMGN)
+W("x-wrong", o, "틀린 사진만 모아 봐요. pred != y_test는 틀린 칸만 True예요. 이걸 대괄호에 넣으면 틀린 사진의 정답과 예측만 남아요. pred는 27쪽에서 K=5 모델로 구한 예측이라 13장이 틀렸어요. 87장을 맞혔으니 100에서 87을 뺀 13과 같아요. 앞 장에서 95%가 나온 K=1 모델은 5장을 틀렸어요. 여기서는 틀린 사진이 더 많은 K=5로 봐요. 15번 사람을 0번으로 두 번, 0번 사람을 15번으로 한 번 틀렸어요. 두 사람 사진을 앞에서 만든 show_person으로 그려 보면, 둘 다 짧은 머리에 정면을 보고 밝기도 비슷해요. 칸 값만 비교하는 KNN에게는 헷갈리기 쉬운 두 사람이에요. 이 셀은 이해를 도우려고 더했어요." + REAL + IMGN)
 
 # ---------- closing ----------
 o = [sec("trouble")] + head("정리", "막히면 출력의 마지막 줄과 대괄호부터 봐요", RED)
@@ -1245,7 +1257,7 @@ for i, (h_, code, d, c_) in enumerate(STEPS):
              + p(f"width:380px;flex:none;font-size:26px;color:{SUB}", e(d)) + '</div>')
 o.append(note(96, 830, 1728, "거리는 칸끼리 빼고, 제곱하고, 더하고, 루트를 씌운 값이에요. 작을수록 닮았어요.", INK, 30, fade(5)))
 o.append(caption("다음에 배울 것: 합격, 불합격처럼 둘 중 하나를 확률로 맞히는 로지스틱 회귀", 950, 6))
-W("recap", o, "오늘 배운 순서를 정리해요. 먼저 사진을 숫자 4096개짜리 한 줄로 읽어요. 그다음 4강처럼 학습용과 채점용으로 나누는데, 분류에서는 stratify로 사람마다 같은 비율로 떼요. KNN의 fit은 학습용 사진을 외워 두기만 해요. predict는 새 사진과 가장 가까운 K장을 찾아 다수결로 답하고, score는 맞힌 비율을 돌려줘요. K는 우리가 정하는 값이라 채점해서 골라요. 다음 챕터에서는 합격과 불합격처럼 둘 중 하나를 고르면서 그 확률까지 알려 주는 로지스틱 회귀를 배워요.", ("recap", "정리"))
+W("recap", o, "오늘 배운 순서를 정리해요. 먼저 사진을 숫자 4096개짜리 한 줄로 읽어요. 그다음 4강처럼 학습용과 채점용으로 나누는데, 분류에서는 stratify로 사람마다 같은 비율로 떼요. KNN의 fit은 학습용 사진을 외워 두기만 해요. predict는 새 사진과 가장 가까운 K장을 찾아 다수결로 답하고, score는 맞힌 비율을 돌려줘요. K는 우리가 정하는 값이라 학습용을 다시 나눠서 골라요. 채점용 점수를 보고 K를 고르지 않아요. 다음 챕터에서는 합격과 불합격처럼 둘 중 하나를 고르면서 그 확률까지 알려 주는 로지스틱 회귀를 배워요.", ("recap", "정리"))
 
 o = [f'<section id="cheatsheet" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">한 장으로 보는 오늘의 코드</h2>']

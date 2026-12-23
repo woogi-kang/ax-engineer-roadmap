@@ -44,7 +44,9 @@ function toPost(row: PostRow): Post {
     joined: row.joined,
     closed: row.closed,
     body: row.body,
-    createdAt: row.created_at.toISOString().slice(0, 10),
+    createdAt: row.created_at.toLocaleDateString("sv-SE", {
+      timeZone: "Asia/Seoul",
+    }),
     userId: row.user_id,
     image: row.image,
   };

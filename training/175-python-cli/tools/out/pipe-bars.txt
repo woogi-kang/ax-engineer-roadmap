@@ -1,0 +1,4 @@
+$ uv run report.py mon.txt | uv run bars.py
+################## 아메리카노
+##### 라떼
+##### 모카

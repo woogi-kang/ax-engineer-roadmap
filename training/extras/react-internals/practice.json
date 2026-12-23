@@ -1,0 +1,63 @@
+{
+ "v": 1,
+ "kind": "react",
+ "source": "번외 React는 내부에서 무엇을 하는가 덱의 작은 컴포넌트를 브라우저 안에서 바로 누르고 고쳐 보는 칸이에요",
+ "cells": [
+  {
+   "id": "x-in-a",
+   "page": 13,
+   "part": "4 · 재조정과 key",
+   "title": "메모가 메뉴를 따라가게 고치기",
+   "goal": "아메리카노 옆 칸에 ‘얼음 적게’를 적고 맨 앞에 녹차를 눌러 보세요. 메모가 녹차 옆으로 가요. key를 고쳐서 메모가 아메리카노 옆에 남게 해 보세요.",
+   "code": "function App() {\n  const [menus, setMenus] = useState([\n    { id: 1, name: \"아메리카노\" },\n    { id: 2, name: \"라떼\" },\n  ]);\n\n  function addFirst() {\n    setMenus([{ id: 3, name: \"녹차\" }, ...menus]);\n  }\n\n  return (\n    <div>\n      <button onClick={addFirst}>맨 앞에 녹차</button>\n      {menus.map((m, index) => (\n        <p key={index}>\n          {m.name} <input placeholder=\"메모\" />\n        </p>\n      ))}\n    </div>\n  );\n}\n"
+  },
+  {
+   "id": "x-in-b",
+   "page": 19,
+   "part": "5 · state는 스냅샷",
+   "title": "한 번 눌러 세 잔 담기",
+   "goal": "+3을 한 번 누르면 1잔이 돼요. 세 줄은 그대로 세 줄로 두고, 한 번 눌러 3잔이 되게 고쳐 보세요. 렌더는 한 번만 찍혀야 해요.",
+   "code": "function App() {\n  const [count, setCount] = useState(0);\n  console.log(\"렌더\", count);\n\n  function addThree() {\n    setCount(count + 1);\n    setCount(count + 1);\n    setCount(count + 1);\n  }\n\n  return (\n    <div>\n      <p>{count}잔</p>\n      <button onClick={addThree}>+3</button>\n    </div>\n  );\n}\n"
+  },
+  {
+   "id": "x-in-c",
+   "page": 20,
+   "part": "5 · state는 스냅샷",
+   "title": "바꾼 다음 값을 바로 쓰기",
+   "goal": "담기를 누르면 화면은 1잔인데 안내에는 0잔이라고 나와요. 새 값을 변수에 담아서 화면과 안내에 같은 수가 나오게 고쳐 보세요.",
+   "code": "function App() {\n  const [count, setCount] = useState(0);\n  const [message, setMessage] = useState(\"\");\n\n  function handleAdd() {\n    setCount(count + 1);\n    setMessage(`장바구니에 ${count}잔이 있어요`);\n  }\n\n  return (\n    <div>\n      <p>{count}잔</p>\n      <button onClick={handleAdd}>담기</button>\n      <p>{message}</p>\n    </div>\n  );\n}\n"
+  },
+  {
+   "id": "x-in-d",
+   "page": 22,
+   "part": "6 · 훅은 순서로 기억해요",
+   "title": "if 안의 훅 꺼내기",
+   "goal": "메모 보기를 누르면 화면이 사라지고 오류가 나요. useState를 늘 같은 순서로 부르게 고쳐서, 누르면 메모 칸이 보이고 글자도 고쳐지게 해 보세요.",
+   "code": "function App() {\n  const [showMemo, setShowMemo] = useState(false);\n\n  let memoLine = null;\n  if (showMemo) {\n    const [memo, setMemo] = useState(\"샷 추가\");\n    memoLine = <input value={memo} onChange={(e) => setMemo(e.target.value)} />;\n  }\n\n  return (\n    <div>\n      <button onClick={() => setShowMemo(!showMemo)}>메모 보기</button>\n      {memoLine}\n    </div>\n  );\n}\n"
+  },
+  {
+   "id": "x-in-e",
+   "page": 25,
+   "part": "7 · effect: 바깥과 맞추기",
+   "title": "끈 타이머가 계속 도는 것 고치기",
+   "goal": "끄기를 눌러도 Console에 ‘째깍’이 계속 찍혀요. effect가 정리 함수를 돌려주게 해서, 끄면 멈추고 다시 켜도 한 줄씩만 찍히게 고쳐 보세요.",
+   "code": "function Timer() {\n  useEffect(() => {\n    const id = setInterval(() => console.log(\"째깍\"), 1000);\n  }, []);\n\n  return <p>타이머가 도는 중이에요</p>;\n}\n\nfunction App() {\n  const [on, setOn] = useState(true);\n\n  return (\n    <div>\n      <button onClick={() => setOn(!on)}>{on ? \"끄기\" : \"켜기\"}</button>\n      {on && <Timer />}\n    </div>\n  );\n}\n"
+  },
+  {
+   "id": "x-in-f",
+   "page": 27,
+   "part": "7 · effect: 바깥과 맞추기",
+   "title": "effect 없이 합계 계산하기",
+   "goal": "담기를 누르면 렌더가 두 번 찍히고, 첫 줄의 합계는 옛값이에요. total state와 effect를 지우고 렌더 중에 계산해서 렌더가 한 번만 찍히게 고쳐 보세요.",
+   "code": "function App() {\n  const [count, setCount] = useState(0);\n  const [total, setTotal] = useState(0);\n  console.log(\"렌더\", count, \"잔\", total, \"원\");\n\n  useEffect(() => {\n    setTotal(count * 4500);\n  }, [count]);\n\n  return (\n    <div>\n      <p>{count}잔, 합계 {total}원</p>\n      <button onClick={() => setCount(count + 1)}>담기</button>\n    </div>\n  );\n}\n"
+  },
+  {
+   "id": "x-in-g",
+   "page": 29,
+   "part": "8 · 오류와 함정",
+   "title": "담아도 그대로인 장바구니 고치기",
+   "goal": "라떼 담기를 눌러도 화면이 0잔이에요. 누를 때마다 1잔씩 늘고 이름도 보이게 고쳐 보세요.",
+   "code": "function App() {\n  const [cart, setCart] = useState([]);\n\n  function addLatte() {\n    cart.push(\"라떼\");\n    setCart(cart);\n  }\n\n  return (\n    <div>\n      <button onClick={addLatte}>라떼 담기</button>\n      <p>{cart.length}잔</p>\n      <p>{cart.join(\", \")}</p>\n    </div>\n  );\n}\n"
+  }
+ ]
+}

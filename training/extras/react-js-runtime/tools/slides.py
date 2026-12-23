@@ -54,7 +54,7 @@ cov.append(p(f"position:absolute;left:1520px;top:530px;font-size:24px;font-weigh
 cov.append(chipbox(1545, 615, 130, 58, "click", CV["tq"], "#252C3A", 22, fade(3)))
 cov.append(chipbox(1690, 615, 130, 58, "timer", CV["tq"], "#252C3A", 22, fade(3)))
 cov.append(loop_icon(1475, 486, 34, CV["loop"], fade(4), 7))
-W("cover", cov, "이 번외는 자바스크립트 코드가 어떤 순서로 실행되는지를 원리부터 설명해요. 자바스크립트 12강에서 setTimeout은 0초를 적어도 아래 줄보다 늦게 실행된다는 것, async와 await로 순서를 맞추는 법을 배웠어요. React 14강에서는 try를 async 함수 밖에 두면 catch가 불리지 않는 일을 만났어요. 그때는 규칙으로 외웠는데, 오늘은 그 규칙이 왜 생겼는지 봐요. 오른쪽 그림의 콜 스택, 두 줄의 대기열, 이벤트 루프가 오늘의 주인공이에요. 예제 코드는 원리를 보여 줄 만큼만 짧게 쓰고, 그림과 시간표로 따라가요. 이 내용은 React만의 것이 아니라 브라우저와 Node.js 모두에 해당해요. React 앱도 이 위에서 돌아가요.")
+W("cover", cov, "이 번외는 자바스크립트 코드가 어떤 순서로 실행되는지를 원리부터 설명해요. 자바스크립트 12강에서 setTimeout은 0초를 적어도 아래 줄보다 늦게 실행된다는 것, async와 await로 순서를 맞추는 법을 배웠어요. React 14강에서는 try 안에서 async 함수를 await 없이 부르면 catch가 불리지 않는 일을 만났어요. 그때는 규칙으로 외웠는데, 오늘은 그 규칙이 왜 생겼는지 봐요. 오른쪽 그림의 콜 스택, 두 줄의 대기열, 이벤트 루프가 오늘의 주인공이에요. 예제 코드는 원리를 보여 줄 만큼만 짧게 쓰고, 그림과 시간표로 따라가요. 이 내용은 React만의 것이 아니라 브라우저와 Node.js 모두에 해당해요. React 앱도 이 위에서 돌아가요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
@@ -124,7 +124,7 @@ i_c = ed.find("} catch")
 o.append(ed.tint(2, i_c, 3, GRAY, 0.30))
 o.append(tag(ed.end(i_c + 1) + 30, ed.cy(i_c + 1), "한 번도 안 불려요", GRAY, 2, 26))
 desc = unc["desc"].split("\n")
-cl, chh = devtools_console(1140, 196, 684, [("info", [rj[0]["text"]], "main.js:10"), ("info", [rj[1]["text"]], "main.js:15"),
+cl, chh = devtools_console(1140, 196, 684, [("info", [rj[0]["text"]], "main.js:10"), ("info", [rj[1]["text"]], "main.js:14"),
                                             ("error", [unc["text"] + " " + desc[0], desc[1].strip().replace("http://127.0.0.1:3000/", "")], "main.js:5")], fs=21, attrs=rise(1))
 o.append(cl)
 o.append(box(3, 1140 + 18 + 34 - 6, 196 + 49 + 2 * (20 + 21 * 1.45 + 1) + 8, len(unc["text"]) * 21 * 0.6 + 12, 21 * 1.45 + 4, RED, 4, 8))
@@ -135,7 +135,7 @@ o.append(p(f"position:absolute;left:126px;top:858px;font-size:30px;font-weight:7
 o.append(p(f"position:absolute;left:916px;top:830px;width:88px;text-align:center;font-size:44px;font-weight:900;color:{SUB}", "?", rise(6)))
 o.append(panel(1004, 790, 820, 150, "여기서 본 것", RED, None, rise(6)))
 o.append(p(f"position:absolute;left:1034px;top:858px;font-size:30px;font-weight:700;color:{INK};white-space:nowrap", "catch는 조용하고 Uncaught가 남아요", rise(6)))
-W("why3", o, "try로 감쌌는데 catch가 한 번도 불리지 않고 Console에 Uncaught (in promise)가 남았어요. React 14강에서 막혔던 장면을 가장 짧게 줄였어요. loadMenus는 0.5초를 기다린 뒤 오류를 던지는 async 함수예요. 부르는 쪽은 try 안에서 loadMenus를 부르고, catch에서 잡았어요를 찍게 했어요. 그런데 Console에는 1. try 끝과 2. 다음 줄이 먼저 찍히고, 0.5초 뒤 빨간 Uncaught 줄이 찍혀요. 자바스크립트 10강에서는 try 안에서 난 오류는 catch가 받는다고 배웠어요. 그 규칙이 여기서는 왜 통하지 않을까요? 답은 5파트에서 콜 스택 그림으로 봐요." + BROWSER)
+W("why3", o, "try로 감쌌는데 catch가 한 번도 불리지 않고 Console에 Uncaught (in promise)가 남았어요. React 14강에서 막혔던 장면을 가장 짧게 줄였어요. loadMenus는 0.5초를 기다린 뒤 오류를 던지는 async 함수예요. 부르는 쪽은 try 안에서 loadMenus를 부르고, catch에서 잡았어요를 찍게 했어요. 그런데 Console에는 1. try 끝과 2. 다음 줄이 먼저 찍히고, 0.5초 뒤 빨간 Uncaught 줄이 찍혀요. 자바스크립트 10강에서는 try 안에서 난 오류는 catch가 받는다고 배웠어요. 그 규칙이 여기서는 왜 통하지 않을까요? 답은 5파트에서 봐요." + BROWSER)
 
 # big picture
 o = [sec("big")] + head(P1, "세 수수께끼의 답은 이 그림 한 장에 있어요")
@@ -236,7 +236,7 @@ o.append(tint(3, FX, 410, FW, 110, "#F6F5F1", 0.75, 12))
 o.append(ed.tint(3, ed.find("} catch"), 3, GR, 0.25))
 tm = Term(96, 196 + ed.h + 36, 680, out_lines("unwind"), 26, attrs=rise(4))
 o.append(tm.html())
-W("s3", o, "throw를 하면 엔진은 지금 칸부터 콜 스택을 한 칸씩 내려가며 try를 찾아요. makeCoffee에서 오류를 던졌는데 makeCoffee 안에는 try가 없어요. 그러면 makeCoffee 칸을 빼고 아래 order로 내려가요. order에도 try가 없어서 order 칸도 빠지고, 그 바람에 주문 완료는 실행되지 않아요. 맨 아래 main.js 칸은 order()를 try 안에서 불렀어요. 그래서 여기서 catch가 오류를 받고, 다음 손님까지 이어서 실행돼요. 자바스크립트 10강에서 함수 안에서 던진 오류를 부른 곳의 catch가 받는다고 배웠어요. 그 '부른 곳'이 바로 콜 스택의 아래 칸이에요. 기억해 둘 것은 하나예요. catch는 오류가 난 순간 콜 스택에 있는 칸에서만 찾아요." + RUN)
+W("s3", o, "throw를 하면 엔진은 지금 칸부터 콜 스택을 한 칸씩 내려가며 try를 찾아요. makeCoffee에서 오류를 던졌는데 makeCoffee 안에는 try가 없어요. 그러면 makeCoffee 칸을 빼고 아래 order로 내려가요. order에도 try가 없어서 order 칸도 빠지고, 그 바람에 주문 완료는 실행되지 않아요. 맨 아래 main.js 칸은 order()를 try 안에서 불렀어요. 그래서 여기서 catch가 오류를 받고, 다음 손님까지 이어서 실행돼요. 자바스크립트 10강에서 함수 안에서 던진 오류를 부른 곳의 catch가 받는다고 배웠어요. 그 '부른 곳'이 바로 콜 스택의 아래 칸이에요. 여기까지는 보통 함수 이야기예요. async 함수는 안에서 난 오류를 아래 칸으로 던지지 않아요. 그 차이는 5파트에서 봐요." + RUN)
 
 nb = nums("block")
 o = [sec("s4")] + head(P2, "스택이 비지 않으면 다른 일은 모두 기다려요")
@@ -312,7 +312,7 @@ o.append(chipbox(1470, 640, 324, 80, "0ms 콜백", STK, "#D6DEF0", 26, fly(4, "l
 o.append(tint(4, QX[0] - 6, 604, 252, 98, "#F1EADF", 1.0, 12))
 o.append(tint(1, 394, 294, 252, 88, "#E9E9E7", 1.0, 12))
 o.append(rule(96, 800, 1728, "이벤트 루프: 콜 스택이 비면, 태스크 큐 맨 앞의 하나를 스택에 올려요", LOOP, rise(3), 32, "올린 함수가 끝나 스택이 다시 비면, 다음 하나를 올려요. 이걸 끝없이 되풀이해요"))
-W("l2", o, "맡긴 일이 끝나면 함수는 곧바로 실행되지 않고 태스크 큐라는 대기열에 줄을 서요. 0ms 타이머가 다 되면 그 콜백이 줄을 서고, 그사이 버튼을 누르면 클릭 콜백이 뒤에 서요. 이때 스택에는 아직 main.js가 실행 중이라 아무도 들어가지 못해요. main.js가 끝나 스택이 비면 이벤트 루프가 움직여요. 이벤트 루프는 스택이 비었는지 보고, 비었으면 태스크 큐 맨 앞의 함수 하나를 꺼내 스택에 올려요. 그 함수가 끝나면 다시 스택이 비었는지 보고 다음 하나를 꺼내요. 줄에 늦게 선 500ms 콜백은 시간이 되어야 줄에 서고, 앞의 함수들이 끝난 뒤에 실행돼요. 1파트의 클릭 세 번도 이 줄에서 무거운 계산이 끝나기를 기다렸어요. 큐는 먼저 선 것이 먼저 나가는 줄이라는 뜻이에요.")
+W("l2", o, "맡긴 일이 끝나면 함수는 곧바로 실행되지 않고 태스크 큐라는 대기열에 줄을 서요. 0ms 타이머가 다 되면 그 콜백이 줄을 서고, 그사이 버튼을 누르면 클릭 콜백이 뒤에 서요. 이때 스택에는 아직 main.js가 실행 중이라 아무도 들어가지 못해요. main.js가 끝나 스택이 비면 이벤트 루프가 움직여요. 이벤트 루프는 스택이 비었는지 보고, 비었으면 태스크 큐 맨 앞의 함수 하나를 꺼내 스택에 올려요. 그 함수가 끝나면 다시 스택이 비었는지 보고 다음 하나를 꺼내요. 줄에 늦게 선 500ms 콜백은 시간이 되어야 줄에 서고, 앞의 함수들이 끝난 뒤에 실행돼요. 1파트의 클릭 세 번도 이 줄에서 무거운 계산이 끝나기를 기다렸어요. 큐는 먼저 선 것이 먼저 나가는 줄이라는 뜻이에요. 실제 브라우저는 클릭 줄, 타이머 줄처럼 여러 줄을 두고 골라 꺼내요. 여기서는 한 줄로 그려요.")
 
 o = [sec("l3")] + head(P3, "0ms 타이머도 지금 코드가 다 끝나야 불려요")
 ed = jsed("timer0", 96, 196, 1728, 24)

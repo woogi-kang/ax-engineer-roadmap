@@ -11,11 +11,11 @@
     "toc",
     "setup",
     "font",
+    "data",
     "why",
     "big",
     "formula",
     "terms",
-    "data",
     "seaborn",
     "subplots",
     "sargs",
@@ -74,7 +74,7 @@
     },
     "p2": {
       "description": "그래프로 먼저 보기",
-      "start": "data"
+      "start": "seaborn"
     }
   },
   "faces": {

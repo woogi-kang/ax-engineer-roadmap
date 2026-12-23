@@ -61,3 +61,14 @@ run(['def take_order(stock, name, qty=1):\n    if stock[name] < qty:\n        pr
      'menu = {"coffee": 4500, "latte": 5000, "cake": 6500}\n\ndef calc_total(cart, menu):\n    total = 0\n    for name, qty in cart.items():\n        total += menu[name] * qty\n    return total\n\ndef print_receipt(cart, menu, rate=0):\n    total = calc_total(cart, menu)\n    sale = total * rate // 100\n    for name, qty in cart.items():\n        print(f"{name:<7}{qty}개 {menu[name] * qty:>7,}원")\n    print(f"할인   {rate:>2}% {sale:>7,}원")\n    print(f"결제       {total - sale:>7,}원")',
      'cart1 = {"coffee": 2, "cake": 1}\ncart2 = {"latte": 3, "cake": 2}\nprint_receipt(cart1, menu)\nprint("---")\nprint_receipt(cart2, menu, rate=10)',
      'def add_point(points, name, amount, rate=5):\n    points[name] = points.get(name, 0) + amount * rate // 100\n\npoints = {"kim": 300}\nadd_point(points, "kim", 9000)\nadd_point(points, "lee", 6500)\nadd_point(points, "lee", 10000, rate=10)\nprint(points)'])
+
+print("=== 7. 실습 칸에만 있는 셀 (하나씩 새 커널)")
+ORDER = 'def order(menu_name, size="M", qty=1):\n    print(f"{menu_name} {size} {qty}잔")\n\n'
+run([ORDER + 'order("latte", siz="L")'])
+run([ORDER + 'order("latte", menu_name="tea")'])
+run(['total = 100\n\ndef calc():\n    total = 4500 * 2\n    print("안:", total)\n\ncalc()\nprint("밖:", total)'])
+run(['def add_cake(cart):\n    cart += ["cake"]\n\ndef change_cart(cart):\n    cart = ["tea"]\n\nmy_cart = ["coffee"]\nadd_cake(my_cart)\nchange_cart(my_cart)\nprint(my_cart)'])
+# 고쳐 보는 칸: 첫 셀이 처음 코드, 둘째 셀이 고친 답. practice.json의 expect는 고친 답의 출력이에요.
+CALC = 'def calc():\n    total = 4500 * 2\n'
+run([CALC + '\ncalc()\nprint("밖:", total)'])
+run([CALC + '    return total\n\ntotal = calc()\nprint("밖:", total)'])

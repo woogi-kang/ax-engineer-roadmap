@@ -212,10 +212,16 @@ for k, n in enumerate([0, 1, 10]):
     axes[k].set_title(f"{n}번: Person {y[n]}")
     axes[k].axis("off")
 plt.show()'''
-KTABLE = '''for k in [1, 3, 5, 7, 9]:
+KTABLE = '''X_fit, X_val, y_fit, y_val = train_test_split(
+    X_train, y_train, test_size=100, random_state=42, stratify=y_train
+)
+for k in [1, 3, 5, 7, 9]:
     m = KNeighborsClassifier(n_neighbors=k)
-    m.fit(X_train, y_train)
-    print(f"K={k}: {m.score(X_test, y_test):.2%}")'''
+    m.fit(X_fit, y_fit)
+    print(f"K={k}: {m.score(X_val, y_val):.2%}")'''
+BEST = '''best = KNeighborsClassifier(n_neighbors=1)
+best.fit(X_train, y_train)
+print(f"채점용: {best.score(X_test, y_test):.2%}")'''
 WRONG = '''wrong = pred != y_test
 print("틀린 장수:", wrong.sum())
 print("정답:", y_test[wrong])
@@ -237,4 +243,4 @@ print("=== knn one photo", flush=True)
 run(BASE + [FLAT, KNNIMP, KNOWN, MODEL, NEIGH, PRED, PICS, PICSBAD, KLOOP, E1D], "one")
 
 print("=== split and score", flush=True)
-run(BASE + [FLAT, KNNIMP, SPLIT, NOSTRAT, SCORE, BYHAND, NOSTRATSCORE, EBIG, ESMALL, KTABLE, WRONG, PERSON, CONFUSE], "score")
+run(BASE + [FLAT, KNNIMP, SPLIT, NOSTRAT, SCORE, BYHAND, NOSTRATSCORE, EBIG, ESMALL, KTABLE, BEST, WRONG, PERSON, CONFUSE], "score")

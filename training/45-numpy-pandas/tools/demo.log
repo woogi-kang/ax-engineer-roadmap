@@ -317,8 +317,8 @@ KeyError: ('shop', 'amount')
 --- [4] 'food = spend[spend["category"] == "식비"]["amount"].sum()\nprint(f"식비 {food}원, 예산 20000원보다 {food - 20000}원 더 썼어요")'
 식비 24200원, 예산 20000원보다 4200원 더 썼어요
 
---- [5] 'big = spend[spend["amount"] >= 10000]\ntotal = big["amount"].sum()\nprint(f"1만 원 넘는 지출 {len(big)}번, 합계 {total}원")\nbig["category"].value_counts()'
-1만 원 넘는 지출 4번, 합계 76400원
+--- [5] 'big = spend[spend["amount"] >= 10000]\ntotal = big["amount"].sum()\nprint(f"1만 원 이상 지출 {len(big)}번, 합계 {total}원")\nbig["category"].value_counts()'
+1만 원 이상 지출 4번, 합계 76400원
 
 category
 문화    2

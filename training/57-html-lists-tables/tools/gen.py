@@ -401,25 +401,25 @@ ORDER.append("toc")
 # =====================================================================
 # setup
 # =====================================================================
-o = [sec("setup")] + head("들어가기", "profile 폴더에 연습 파일 practice.html을 하나 더 만들어요", K1)
+o = [sec("setup")] + head("들어가기", "2강에서 만든 practice.html을 비우고 오늘 연습에 써요", K1)
 TX, TY = 96, 240
-tree = [("profile/", INK, 0, "3강까지 만든 폴더"), (".vscode/", GRAY, 1, None), ("images/", GRAY, 1, None), ("index.html", GRAY, 1, "프로필 첫 페이지"), ("about.html", GRAY, 1, None), ("practice.html", K1, 1, "오늘 연습 파일")]
+tree = [("profile/", INK, 0, "3강까지 만든 폴더"), (".vscode/", GRAY, 1, None), ("blog/", GRAY, 1, None), ("images/", GRAY, 1, None), ("index.html", GRAY, 1, "프로필 첫 페이지"), ("about.html", GRAY, 1, None), ("practice.html", K1, 1, "오늘 연습 파일")]
 o.append(f'<div style="position:absolute;left:{TX}px;top:{TY}px;width:700px;height:520px;background:#FFFFFF;border:1px solid {LINE};border-radius:16px"></div>')
 o.append(label(TX + 36, TY + 30, "VS Code 탐색기", GRAY, 24))
 for i, (n_, c_, d, t_) in enumerate(tree):
-    y = TY + 92 + i * 66
+    y = TY + 92 + i * 58
     at = rise(1) if n_ == "practice.html" else ""
     o.append(p(f"position:absolute;left:{TX + 40 + d * 44}px;top:{y}px;font-family:{MONO};font-size:30px;font-weight:700;color:{c_};white-space:nowrap", e(n_), at + (' id="t-new"' if n_ == "practice.html" else "")))
     if t_:
         o.append(label(TX + 400, y + 3, t_, K1 if n_ == "practice.html" else GRAY, 24, at))
-STEPS = [("practice.html 만들기", "탐색기에서 새 파일, 이름은 practice.html"), ("1강의 뼈대 붙이기", "! 대신 1강에서 만든 뼈대를 복사해요"), ("저장하고 Live Preview 열기", "저장하면 Prettier가 줄을 맞춰요")]
+STEPS = [("practice.html 열기", "2강에서 만든 파일이에요. body 안쪽만 지워요"), ("파일이 없으면 새로 만들기", "1강에서 만든 index.html의 뼈대를 복사해요"), ("저장하고 Live Preview 열기", "저장하면 Prettier가 줄을 맞춰요")]
 for i, (h_, d_) in enumerate(STEPS):
     y = TY + 10 + i * 170
     o.append(f'<div{rise(1 + i)}{DIM("st")} style="position:absolute;left:880px;top:{y}px;width:944px;height:150px;display:flex;flex-direction:row;align-items:flex-start;gap:28px">'
              + num(i + 1, K1, 40) + '<div style="display:flex;flex-direction:column;gap:8px">' + p(f"font-size:38px;font-weight:700;color:{INK}", e(h_)) + p(f"font-size:28px;color:{SUB}", e(d_)) + '</div></div>')
 o.append(note(880, TY + 520, 944, "주소는 <b>127.0.0.1:3000/practice.html</b>이에요. 오늘 연습 화면은 모두 이 파일에서 찍었어요.", SUB, 28, fade(3)))
 o.append(caption("슬라이드의 코드는 body 안쪽만 보여 줘요. 줄 번호는 실제 파일의 줄 번호예요.", 900, 4))
-W("setup", o, "1강에서 만든 profile 폴더를 VS Code로 열어요. index.html은 실제 상황 파트에서 고치고, 그 전까지는 practice.html에서 연습해요. 뼈대는 1강에서 만든 index.html의 head까지 그대로 복사해 오면 돼요. 저장하면 Prettier가 들여쓰기를 맞추고, Live Preview가 바로 다시 그려 줘요. 슬라이드의 코드 칸은 body 안쪽만 보여 줘요. 1번부터 7번 줄까지는 1강에서 만든 뼈대라서 줄 번호가 8번부터 시작해요.")
+W("setup", o, "1강에서 만든 profile 폴더를 VS Code로 열어요. index.html은 실제 상황 파트에서 고치고, 그 전까지는 practice.html에서 연습해요. 2강에서 만든 practice.html을 열어 body 안쪽을 지우고 써요. 파일이 없으면 새로 만들고, 1강에서 만든 index.html의 뼈대를 복사해 와요. 저장하면 Prettier가 들여쓰기를 맞추고, Live Preview가 바로 다시 그려 줘요. 슬라이드의 코드 칸은 body 안쪽만 보여 줘요. 1번부터 7번 줄까지는 1강에서 만든 뼈대라서 줄 번호가 8번부터 시작해요.")
 
 # =====================================================================
 # part 1: why
@@ -589,7 +589,7 @@ x2, y2, w2, h2 = br.rect("scikit-learn", "li")
 o.append(box(2, x - 26 * br.s, y - 4, 26 * br.s + tw("scikit-learn", 16 * br.s) * 0.95 + 16, y2 + h2 - y + 8, BL, 4, 8))
 o.append(label(br.l, br.t + br.h + 30, "안쪽 목록은 점이 빈 동그라미 ○로 바뀌어요", INK, 28, fade(3)))
 o.append(caption("안쪽 ul은 li와 li 사이가 아니라 바깥 li 안에 넣어요.", 960, 4))
-W("nested", o, "파이썬 밑에 pandas와 scikit-learn을 세부 항목으로 달았어요. 안쪽 ul은 파이썬 li를 닫기 전에 넣어요. 그래서 파이썬 li가 10번 줄에서 열려 16번 줄에서 닫혀요. 브라우저는 안쪽 목록을 한 번 더 들여 쓰고 점을 빈 동그라미로 바꿔요. 한 단계 더 넣으면 네모 점이 돼요. 안쪽 ul을 li 바깥, 두 li 사이에 넣는 실수는 오류와 함정 파트에서 봐요." + REAL + PRET)
+W("nested", o, "파이썬 밑에 pandas와 scikit-learn을 세부 항목으로 달았어요. 안쪽 ul은 파이썬 li를 닫기 전에 넣어요. 그래서 파이썬 li가 10번 줄에서 열려 16번 줄에서 닫혀요. 브라우저는 안쪽 목록을 한 번 더 들여 쓰고 점을 빈 동그라미로 바꿔요. 한 단계 더 넣으면 네모 점이 돼요. 안쪽 ul을 두 li 사이에 넣어도 화면은 거의 같아요. 그래도 ul 바로 안에는 li만 올 수 있어서 틀린 코드예요. 화면으로는 알아채기 어려우니 바깥 li가 어디서 닫히는지 코드에서 봐요." + REAL + PRET)
 
 o = [sec("prettier")] + head(EB2, "저장하면 Prettier가 상자마다 두 칸씩 들여 써 줘요", CBOX)
 mb = open(os.path.join(HERE, "messy-before.html")).read().rstrip("\n").split("\n")
@@ -995,18 +995,19 @@ W("x-cafe", o, "카페 하루의 menu.html에 가격표를 넣었어요. 분류�
 # =====================================================================
 # closing
 # =====================================================================
-o = [sec("trouble")] + head("정리", "목록과 표는 오류 없이 이상하게 그려져요. 모양부터 봐요", RED)
+o = [sec("trouble")] + head("정리", "브라우저는 틀린 목록과 표도 그냥 그려요. 모양부터 봐요", RED)
 TBL = [("점과 들여쓰기가 없어요", "li를 ul, ol 밖에 썼어요", "<ul> 안에 <li>"),
        ("한 줄만 점이 없어요", "ul 바로 안에 글자를 썼어요", "<li>로 감싸기"),
        ("칸이 비거나 오른쪽에 튀어나와요", "줄마다 칸 수가 달라요", "줄마다 칸 수 세기"),
        ("글자가 표 위에 혼자 있어요", "td 밖, tr 사이에 글자를 썼어요", "<caption>이나 <td>에"),
        ("칸이 한 칸씩 밀렸어요", "rowspan 아래 줄에 칸을 또 썼어요", "아래 줄에서 그 칸 빼기"),
+       ("아래 제목까지 안쪽으로 들어가요", "</ul>이 빠졌어요", "Prettier 메시지의 줄 위"),
        ("표에 선이 없어요", "원래 없어요. 선은 CSS가 그려요", "F12로 칸 확인")]
 for i, (q, a_, cmd) in enumerate(TBL):
-    o.append(f'<div data-build-in="rise order {i + 1}" style="position:absolute;left:96px;top:{190 + i * 120}px;width:1728px;height:120px;display:flex;flex-direction:row;align-items:center;gap:26px;border-bottom:2px solid {LINE}">'
+    o.append(f'<div data-build-in="rise order {i + 1}" style="position:absolute;left:96px;top:{190 + i * 106}px;width:1728px;height:106px;display:flex;flex-direction:row;align-items:center;gap:26px;border-bottom:2px solid {LINE}">'
              + p(f"width:560px;flex:none;font-size:30px;font-weight:700;color:{RED}", e(q)) + p(f"flex:1;font-size:28px;color:{INK}", e(a_))
              + p(f"width:460px;flex:none;font-family:{MONO};font-size:26px;font-weight:700;color:{GR};white-space:pre", '✓ ' + e(cmd)) + '</div>')
-W("trouble", o, "목록과 표는 틀려도 오류 메시지가 없어요. 브라우저가 최대한 그려 주기 때문이에요. 그래서 화면 모양을 보고 원인을 찾아요. 점이 없으면 li가 상자 밖에 있는지 봐요. 칸이 비거나 튀어나오면 줄마다 칸 수를 세요. 표 위에 글자가 혼자 있으면 td 밖에 쓴 글자예요. 칸이 밀리면 rowspan 아래 줄을 봐요. 선이 없는 건 정상이에요.", ("trouble", "정리"))
+W("trouble", o, "브라우저는 목록과 표가 틀려도 오류를 띄우지 않고 최대한 그려 줘요. 그래서 화면 모양을 보고 원인을 찾아요. 점이 없으면 li가 상자 밖에 있는지 봐요. 칸이 비거나 튀어나오면 줄마다 칸 수를 세요. 표 위에 글자가 혼자 있으면 td 밖에 쓴 글자예요. 칸이 밀리면 rowspan 아래 줄을 봐요. 닫는 ul이 빠지면 뒤에 오는 제목까지 안쪽으로 들어가요. 이때는 저장할 때 Prettier가 Unexpected closing tag를 내고 정리를 멈추니, 메시지에 적힌 줄의 위쪽에서 빠진 닫는 태그를 찾아요. 선이 없는 건 정상이에요.", ("trouble", "정리"))
 
 o = [sec("recap")] + head("정리", "무엇을 담을지에 따라 태그를 골라요", K1)
 STEPS = [("순서가 없는 항목", "<ul> <li>", "할 줄 아는 것, 메뉴 링크, 준비물", CBOX),

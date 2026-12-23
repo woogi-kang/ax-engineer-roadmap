@@ -39,10 +39,11 @@ o.append(nbox(96, 196 + tbh_ + 230, 400, 130, "new-menu", GHC, "git push origin 
 o.append(arrow(510, 196 + tbh_ + 125, 760, 196 + tbh_ + 125, VER, 1, 5, 18))
 o.append(arrow(510, 196 + tbh_ + 295, 760, 196 + tbh_ + 295, OR, 2, 5, 18))
 o.append(card(780, 196 + tbh_ + 50, 1044, 150, p(f"font-size:28px;font-weight:900;color:{VER}", "Production · 손님이 보는 주소") + p(f"margin-top:8px;font-family:{MONO};font-size:24px;color:{INK}", VURL_HOST), 1, VER))
-o.append(card(780, 196 + tbh_ + 220, 1044, 150, p(f"font-size:28px;font-weight:900;color:{OR}", "Preview · 링크를 받은 사람만") + p(f"margin-top:8px;font-family:{MONO};font-size:24px;color:{INK}", "next-cafe-git-new-menu-haneul.vercel.app"), 2, OR))
-o.append(card(1010, 196, 814, 240, p(f"font-size:26px;font-weight:700;line-height:1.5;color:{INK};word-break:keep-all", "Pull Request를 열면 Vercel이 미리보기 주소를 댓글로 달아 줘요(11)")
-              + p(f"margin-top:12px;font-size:24px;line-height:1.5;color:{SUB};word-break:keep-all", "팀원이 눌러 보고, merge하면 main이 바뀌어 Production이 다시 배포돼요"), 3, GHC))
-W("preview", o, "main이 아닌 브랜치도 배포돼요. 터미널과 Git 3강에서 배운 대로 git switch -c로 new-menu 브랜치를 만들어 메뉴판을 고치고 git push origin new-menu로 올려요. Vercel은 이 브랜치를 Preview 배포로 만들고 브랜치 이름이 들어간 주소를 따로 줘요. 손님이 보는 Production 주소는 그대로예요. 터미널과 Git 11강에서 배운 Pull Request를 열면 Vercel이 미리보기 주소를 댓글로 달아 줘서 팀원이 눌러 보고 의견을 줄 수 있어요. merge하면 main이 바뀌고 Production이 다시 배포돼요." + VDRAW + " 미리보기 주소는 Vercel이 정하는 모양을 따른 예시예요.")
+o.append(card(780, 196 + tbh_ + 220, 1044, 150, p(f"font-size:28px;font-weight:900;color:{OR}", "Preview · 로그인한 나와 허락한 사람만") + p(f"margin-top:8px;font-family:{MONO};font-size:24px;color:{INK}", "next-cafe-git-new-menu-haneul.vercel.app"), 2, OR))
+o.append(card(780, 196 + tbh_ + 390, 1044, 130, p(f"font-size:26px;font-weight:900;color:{INK}", "친구에게는 공유 링크를 만들어 보내요") + p(f"margin-top:8px;font-size:22px;color:{SUB}", "Deployments에서 배포 고르기 → Share → Anyone with the link (Hobby는 계정에 하나)"), 4, OR))
+o.append(card(1010, 196, 814, 240, p(f"font-size:26px;font-weight:700;line-height:1.5;color:{INK};word-break:keep-all", "Pull Request를 열면 Vercel이 미리보기 주소를 댓글로 달아 줘요")
+              + p(f"margin-top:12px;font-size:24px;line-height:1.5;color:{SUB};word-break:keep-all", "허락한 팀원이 눌러 보고, merge하면 main이 바뀌어 Production이 다시 배포돼요"), 3, GHC))
+W("preview", o, "main이 아닌 브랜치도 배포돼요. 터미널과 Git 3강에서 배운 대로 git switch -c로 new-menu 브랜치를 만들어 메뉴판을 고치고 git push origin new-menu로 올려요. Vercel은 이 브랜치를 Preview 배포로 만들고 브랜치 이름이 들어간 주소를 따로 줘요. 손님이 보는 Production 주소는 그대로예요. Preview 주소는 아무에게나 열리지 않아요. 새 프로젝트에는 Vercel Authentication이 켜져 있어서 Vercel에 로그인한 나와 허락한 사람만 볼 수 있고, 친구가 열면 로그인 화면이 나와요. 친구에게 보여 주려면 Deployments에서 그 배포를 고르고 Share에서 Anyone with the link를 골라 공유 링크를 보내요. Hobby에서는 계정에 하나만 만들 수 있어요. 터미널과 Git 11강에서 배운 Pull Request를 열면 Vercel이 미리보기 주소를 댓글로 달아 줘서 허락한 팀원이 눌러 보고 의견을 줄 수 있어요. merge하면 main이 바뀌고 Production이 다시 배포돼요. 보호 설정과 공유 링크는 Vercel 공식 문서에서 확인했어요(확인일 2026-12-22)." + VDRAW + " 미리보기 주소는 Vercel이 정하는 모양을 따른 예시예요.")
 
 # =====================================================================================================================
 # Part 6: compare
@@ -154,7 +155,7 @@ for k, (n, t, c) in enumerate(ST2):
     o.append(p(f"position:absolute;left:176px;top:{y + 6}px;width:1080px;font-size:28px;font-weight:700;line-height:1.4;color:{INK};{('font-family:' + MONO + ';font-size:23px;') if k == 2 else ''}word-break:break-all", e(t), fade(k + 1)))
 o.append(p(f"position:absolute;left:176px;top:{220 + 2 * 150 + 56}px;font-family:{MONO};font-size:22px;color:{SUB}", e(RES["revalidateBody"]), fade(3)))
 o.append(card(96, 820, 1160, 120, p(f"font-size:24px;line-height:1.5;color:{SUB};word-break:keep-all", "GitHub의 raw 주소도 5분(max-age=300)까지 옛 파일을 줄 수 있어요. 바로 안 바뀌면 조금 기다렸다 다시 불러요"), 5, GRAY))
-W("rt2", o, "배포한 뒤 아메리카노를 4300원으로 내린다고 해 봐요. cafe-server 레포의 menus.json을 고쳐 push해요. next-cafe는 다시 배포할 필요가 없어요. 그런데 /menu를 새로고침하면 4500원 그대로예요. 3파트의 ○ 1h 기억나죠? build 때 받아 둔 메뉴를 1시간 동안 써요. 바로 바꾸려면 7강에서 만든 /api/revalidate/menus 주소를 열어요. revalidated true가 오고, 다시 열면 4300원이 나와요. 한 가지 더, GitHub의 raw 주소도 응답에 max-age=300을 달아서 5분까지 옛 파일을 줄 수 있어요. 바로 안 바뀌면 조금 기다렸다가 다시 불러요. revalidate 주소는 아무나 부를 수 있으니, 실제 가게라면 비밀 값으로 막아요. 그 방법은 백엔드 수업에서 다뤄요." + " 화면과 응답은 npm start 상태에서 menus.json을 고치고 revalidate 주소를 불러 찍은 실제 값이에요." + VURL + SHOT)
+W("rt2", o, "배포한 뒤 아메리카노를 4300원으로 내린다고 해 봐요. cafe-server 레포의 menus.json을 고쳐 push해요. next-cafe는 다시 배포할 필요가 없어요. 그런데 /menu를 새로고침하면 4500원 그대로예요. 3파트의 ○ 1h 기억나죠? build 때 받아 둔 메뉴를 1시간 동안 써요. 바로 바꾸려면 7강에서 만든 /api/revalidate/menus 주소를 열어요. revalidated true가 오고, 다시 열면 4300원이 나와요. 한 가지 더, GitHub의 raw 주소도 응답에 max-age=300을 달아서 5분까지 옛 파일을 줄 수 있어요. 바로 안 바뀌면 조금 기다렸다가 다시 불러요. revalidate 주소는 누구나 부를 수 있어요. 연습 사이트는 그대로 둬도 되지만, 손님을 받는 사이트라면 배포 전에 지우거나 비밀 값을 확인한 요청만 받아요." + " 화면과 응답은 npm start 상태에서 menus.json을 고치고 revalidate 주소를 불러 찍은 실제 값이에요." + VURL + SHOT)
 
 o = [sec("rt3")] + head(P8, "8강에서 비워 둔 사이트 주소를 진짜 주소로 바꿔요")
 A1 = [tok("e1", S("ctl", "export") + " " + S("kw", "const") + " " + S("var", "siteUrl") + " = " + S("str", '"http://localhost:3000"') + ";")]

@@ -7,9 +7,9 @@ export async function placeOrder(prevState, formData)
   OrderSchema.safeParse({ customer, items: readItems(formData) })
   await addOrder(customer, items) → { message, orderId }</p></div>
 <div style="position:absolute;left:96px;top:454px;width:1060px;height:204px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:200px;flex:none;font-size:24px;font-weight:700;color:#4A5262">OrderForm.tsx</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:20px;line-height:36px;color:#1D2330;white-space:pre">const [state, formAction, pending] =
-  useActionState(placeOrder, initialState);
+  useActionState(sendOrder, initialState);
 &lt;input type="hidden" name="items" value={JSON.stringify(…)} /&gt;
-useEffect: state.orderId → clear()</p></div>
+sendOrder: placeOrder → orderId가 있으면 clear()</p></div>
 <p style="position:absolute;left:1210px;top:192px;font-size:32px;font-weight:900;color:#2459C9">확인과 함정</p>
 <div style="position:absolute;left:1210px;top:250px;width:614px;height:168px;display:flex;flex-direction:row;align-items:center;border-top:2px solid #E1DED6"><p style="width:140px;flex:none;font-size:24px;font-weight:700;color:#4A5262">확인</p><p style="flex:1;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:20px;line-height:36px;color:#1D2330;white-space:pre">npm run dev → /menu → /cart → /orders
 curl -s localhost:3000/api/orders

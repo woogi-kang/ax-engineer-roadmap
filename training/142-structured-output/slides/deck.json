@@ -16,6 +16,7 @@
     "verr_hand",
     "schema",
     "format",
+    "format_mask",
     "format_off",
     "validate",
     "verr_model",
@@ -41,7 +42,7 @@
       "start": "model_cls"
     },
     "p3": {
-      "description": "모델에 넘기기",
+      "description": "Ollama에 넘기기",
       "start": "schema"
     },
     "p4": {

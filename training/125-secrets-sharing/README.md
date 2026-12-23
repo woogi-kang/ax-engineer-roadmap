@@ -10,7 +10,14 @@
 
 <!-- /curriculum:top -->
 
-4강의 `.gitignore`, Next.js 9강의 `.env.local`과 `NEXT_PUBLIC_`, Next.js 10강의 Vercel 환경 변수, Supabase 2강의 `DATABASE_URL`을 본 뒤에 봐요. 팀 레포 `cafe-app` 하나로 kim, lee, park 세 사람이 작업하는 장면이에요.
+순서대로 듣는 중이라면 `.env.local`과 Vercel을 아직 안 배웠어요. 지금은 먼저 볼 것만 보고 17강으로 넘어가요. Next.js 10강까지 마치면 이 강의로 돌아와 나머지를 봐요.
+
+| 언제 | 볼 것 | 알아야 하는 것 |
+| --- | --- | --- |
+| 지금 | 3~6쪽과 3파트, 실습 1~4번 | 2강의 `git reset`, 4강의 `.gitignore` |
+| Next.js 10강을 마친 뒤 | 7쪽, 2파트와 4파트, 실습 5번 | Next.js 9강의 `.env.local`과 `NEXT_PUBLIC_`, 10강의 Vercel 환경 변수 |
+
+`DATABASE_URL`은 Supabase 2강에서 직접 만들어요. 그전에는 비밀번호가 든 DB 주소라고만 알아도 돼요. 팀 레포 `cafe-app` 하나로 kim, lee, park 세 사람이 작업하는 장면이에요.
 
 ## 이런 분께 맞아요
 
@@ -24,10 +31,10 @@
 | --- | :---: | --- |
 | 들어가기 | 3–5 | 단체방에 붙인 DB 주소, `.env.local`을 커밋한 레포, 코드와 값이 가는 길 |
 | 1. 비밀 값 가려내기 | 6–7 | 남이 알면 곤란한 값, `NEXT_PUBLIC_`이 붙으면 브라우저로 나가요 |
-| 2. 값 나눠 주기 | 8–10 | `.env.example`, 값을 건네는 네 가지 길, Vercel 프로젝트 환경 변수 |
-| 3. GitHub push protection | 11–12 | `GH013` 메시지 읽기, 기본 설정으로는 못 막는 비밀 |
-| 4. 새어 나갔을 때 | 13–18 | 키 바꾸기, 새 값 나누기, `git rm --cached`, 팀원의 pull, 지난 커밋에 남은 값 |
-| 정리 | 19–20 | 상황별 대처, 점검표 |
+| 2. 값 나눠 주기 | 8–11 | `.env.example`, 값을 건네는 네 가지 길, 무료 볼트 만들기, Vercel 프로젝트 환경 변수 |
+| 3. GitHub push protection | 12–13 | `GH013` 메시지 읽기, 기본 설정으로는 못 막는 비밀 |
+| 4. 새어 나갔을 때 | 14–19 | 키 바꾸기, 볼트와 Vercel에 새 값 넣기, `git rm --cached`, 팀원의 pull, 지난 커밋에 남은 값 |
+| 정리 | 20–21 | 상황별 대처, 점검표 |
 
 ## 핵심 개념
 
@@ -55,6 +62,25 @@
 | 팀 공유 볼트 | 팀 기본. 볼트 한 곳만 고치면 모두 새 값을 받아요 |
 | Vercel 프로젝트 환경 변수 | 배포용. 바꾼 값은 새 배포부터 적용돼요 |
 
+### 무료 볼트 만들기
+
+학교나 회사에서 정한 비밀번호 관리 도구가 있으면 그걸 써요. 없으면 무료로 시작할 수 있는 도구 가운데 팀 인원에 맞는 것을 골라요.
+
+| 도구 | 무료로 같이 쓰는 사람 | 무료로 만드는 칸 |
+| --- | --- | --- |
+| [Proton Pass](https://proton.me/pass/pricing) | 볼트마다 나까지 세 명 | 볼트 두 개 |
+| [Bitwarden](https://bitwarden.com/help/about-organizations/) | 두 명 | 공유 폴더 두 개 |
+
+Proton Pass를 예로 들면 이 순서예요.
+
+1. Create vault를 눌러 팀 레포와 같은 이름(`cafe-app`)으로 볼트를 만들어요.
+2. 그 볼트에 메모를 하나 만들고 `.env.local`에 넣을 줄을 그대로 적어요.
+3. 볼트 이름 옆의 ⋮에서 Share를 누르고 팀원의 메일을 적어요.
+4. 값을 읽기만 할 사람은 Can view, 고칠 사람은 Can edit로 두고 Share vault를 눌러요.
+5. 초대받은 사람은 Join shared vault를 누르고, 메모의 값을 자기 `.env.local`에 옮겨요. 계정이 없으면 무료 계정부터 만들어요.
+
+값이 바뀌면 메모만 고쳐요. 팀을 떠난 사람은 ⋮의 Manage access에서 빼고, 그 사람이 본 키도 바꿔요. 무료 한도와 버튼 이름은 2026년 12월 22일에 공식 문서에서 확인했어요. 화면 모양은 조금 다를 수 있어요.
+
 ### push protection
 
 공개 레포에 형식이 정해진 비밀(예: `ghp_`로 시작하는 GitHub 토큰)이 든 커밋을 push하면 GitHub가 받기 전에 거절해요. 개인 계정에서는 기본으로 켜져 있어요. DB 연결 문자열이나 형식 없는 비밀번호는 기본 설정으로는 막지 않고, 비공개 레포는 유료 기능(GitHub Secret Protection)을 켜야 검사해요. 마지막 안전망일 뿐이라 처음부터 `.gitignore`로 막아요.
@@ -62,50 +88,103 @@
 ### 새어 나갔을 때의 순서
 
 1. 키를 바꿔요. DB 비밀번호를 다시 만들거나 토큰을 다시 발급해요.
-2. 새 값을 나눠요. 볼트, 각자 `.env.local`, Vercel 환경 변수에 넣어요.
-3. 파일을 기록에서 빼요. `git rm --cached`로 빼고 `.gitignore`에 적어요.
+2. 새 값을 볼트와 Vercel 환경 변수에 넣어요. 팀원에게 이 순서를 알리고, 각자 `.env.local`은 아직 그대로 둬요.
+3. 한 사람이 파일을 기록에서 빼요. `git rm --cached`로 빼고 `.gitignore`에 적은 뒤 push해요.
+4. 팀원은 pull한 뒤 `cp .env.example .env.local`로 파일을 새로 만들고 볼트의 새 값을 넣어요. 3번을 한 사람도 이때 자기 파일을 고쳐요. `npm run dev`는 껐다 켜요.
+
+각자 `.env.local`을 마지막에 고치는 데는 까닭이 있어요. 3번 전에는 이 파일이 아직 git 기록 대상이라, 새 비밀번호를 적고 평소처럼 `git add .`을 치면 방금 바꾼 값이 또 올라가요. 1번과 4번 사이에는 팀원의 앱이 DB에 접속하지 못하니까 미리 알리고 한 번에 끝내요.
 
 3번만 하면 옛 값은 지난 커밋, 이미 clone한 컴퓨터, 캡처에 그대로 남아요. 기록을 고쳐 쓰는 도구(`git filter-repo` 등)도 이미 받은 사람의 복사본은 못 지워서 키 바꾸기를 대신하지 못해요. 고친 기록을 올리려면 force push가 필요해서 팀 전체가 영향을 받기 때문에 이 수업에서는 다루지 않아요.
 
 ## 실습
 
-연습 레포 `cafe-app`에서 해요. 아래 비밀번호는 지어낸 값이에요. 진짜 비밀번호로 연습하지 않아요.
+새 폴더 `~/practice/secrets-lab`에서 해요. `.env.local`을 일부러 커밋해 보는 실습이라 `cafe-app`에서는 하지 않아요. 아래 비밀번호는 모두 지어낸 값이에요. 진짜 비밀번호로 연습하지 않고, 이 폴더는 GitHub에 올리지 않아요.
 
-### 1. 기록 대상에서 빼고 `.env.example` 올리기
+### 1. 실수한 레포 만들기
 
-`.env.local`이 이미 커밋된 레포라고 해 볼게요. 키를 먼저 바꾼 뒤에 해요. `.env.example`은 `.env.local`을 복사하지 않고 이름과 자리 표시만 새로 적어요. 복사하면 값까지 올라가기 쉬워요.
+`.gitignore` 없이 `git add .`을 쳐서 비밀 값이 같이 커밋되는 상황이에요.
 
 ```bash
-cd ~/practice/cafe-app
-git rm --cached .env.local
-printf '.env*\n!.env.example\n' > .gitignore
-printf 'MENU_API_URL=http://localhost:8000\nNEXT_PUBLIC_SHOP_PHONE=02-123-4567\nDATABASE_URL=postgresql://postgres.[PROJECT-REF]:[YOUR-PASSWORD]@[POOLER-HOST]:6543/postgres\n' > .env.example
-git status --short
-git check-ignore -v .env.local
-git add .gitignore .env.example
-git commit -m "chore: .env.local을 기록에서 빼고 .env.example 추가"
-git push origin main
+mkdir -p ~/practice/secrets-lab
+cd ~/practice/secrets-lab
+git init
+echo "# secrets-lab" > README.md
+echo "MENU_API_URL=http://localhost:8000" > .env.local
+echo "DATABASE_URL=postgresql://cafe_user:old-pass-1111@db.example.com:5432/cafe" >> .env.local
+git add .
+git commit -m "docs: README 추가"
 ```
 
-`git status --short`에서 `.env.local` 앞에 `D`가 보이고, `git check-ignore -v`가 `.gitignore:1:.env*	.env.local`을 보여 주면 돼요.
+커밋 결과에 `create mode 100644 .env.local`이 보여요. 커밋 메시지는 README 이야기뿐이라 비밀 값이 들어간 줄 모르고 지나가기 쉬워요.
 
-### 2. 지난 커밋에 남은 값 확인하기
+### 2. 키를 바꾸고 기록 대상에서 빼기
+
+진짜라면 가장 먼저 DB 비밀번호부터 새로 만들어요. 여기서는 새 비밀번호를 `new-pass-2222`라고 해 볼게요. 새 값을 `.env.local`에 넣기 전에, git이 이 파일을 더는 기록하지 않게 해요.
+
+```bash
+git rm --cached .env.local
+echo ".env*" >> .gitignore
+echo '!.env.example' >> .gitignore
+echo "MENU_API_URL=http://localhost:8000" > .env.example
+echo "DATABASE_URL=postgresql://cafe_user:[YOUR-PASSWORD]@db.example.com:5432/cafe" >> .env.example
+git status --short
+git check-ignore -v .env.local
+```
+
+`>>`는 파일 끝에 줄을 더해요. `>`로 적으면 원래 있던 `.gitignore`가 지워지니 조심해요. 느낌표가 든 줄은 작은따옴표로 감싸요. 큰따옴표로 감싸면 터미널이 느낌표를 다른 뜻으로 읽어요. `.env.example`은 `.env.local`을 복사하지 않고 이름과 자리 표시만 새로 적어요. 복사하면 값까지 올라가기 쉬워요.
+
+`git status --short`와 `git check-ignore -v`가 이렇게 나오면 돼요.
+
+```
+D  .env.local
+?? .env.example
+?? .gitignore
+.gitignore:1:.env*	.env.local
+```
+
+```bash
+git add .gitignore .env.example
+git commit -m "chore: .env.local을 기록에서 빼고 .env.example 추가"
+```
+
+이제 VS Code로 `.env.local`을 열어 `old-pass-1111`을 `new-pass-2222`로 바꿔요. `git status --short`에 아무것도 안 나오면 새 값은 기록되지 않아요.
+
+### 3. 지난 커밋에 남은 값 확인하기
 
 ```bash
 git log --oneline -- .env.local
 git show HEAD~1:.env.local
 ```
 
-뺀 뒤에도 하나 전 커밋에는 옛 비밀번호가 그대로 보여요. 그래서 키 바꾸기가 먼저예요.
+`git log`에는 커밋이 두 개 나와요. 넣은 커밋과 뺀 커밋이에요. `git show`에는 옛 비밀번호 `old-pass-1111`이 그대로 보여요. 파일을 빼도 지난 커밋에는 남으니까, 키 바꾸기가 먼저예요.
 
-### 3. 새 팀원이 받을 때
+### 4. 새 팀원이 받을 때
+
+GitHub 대신 내 컴퓨터의 폴더를 받아서 팀원 lee 역할을 해요.
 
 ```bash
-git clone https://github.com/kim/cafe-app.git
-cd cafe-app
-cp .env.example .env.local     # [YOUR-PASSWORD] 자리에 볼트의 값을 넣어요
-git status --short             # 아무것도 안 나오면 .env.local이 무시되고 있어요
+cd ~/practice
+git clone secrets-lab secrets-lab-lee
+cd secrets-lab-lee
+ls -a
+cp .env.example .env.local
+git status --short
 ```
+
+`ls -a`에 `.env.example`은 있고 `.env.local`은 없어요. 복사한 뒤 `[YOUR-PASSWORD]` 자리에 볼트에서 받은 값을 넣어요. 마지막 줄이 아무것도 안 보여 주면 `.env.local`이 무시되고 있다는 뜻이에요.
+
+실습이 끝나면 `secrets-lab`과 `secrets-lab-lee` 폴더는 지워도 돼요.
+
+### 5. 볼트로 값 주고받기
+
+Proton Pass나 Bitwarden 계정이 필요해요. 짝이 있으면 둘이 하고, 혼자라면 메일 주소를 하나 더 써서 두 사람 역할을 해요. 진짜 비밀번호 대신 위의 `new-pass-2222`를 써요.
+
+1. `cafe-app`이라는 볼트를 만들고, 메모에 `DATABASE_URL=postgresql://cafe_user:new-pass-2222@db.example.com:5432/cafe`를 적어요.
+2. 다른 메일 주소를 Can view로 초대해요.
+3. 초대받은 쪽에서 메모를 열어 `secrets-lab-lee`의 `.env.local`에 옮겨 적어요. 폴더를 지웠다면 4번 실습을 한 번 더 해요.
+4. 볼트의 비밀번호를 `new-pass-3333`으로 고치고, 초대받은 쪽에도 새 값이 보이는지 확인해요.
+
+메모를 고친 뒤 상대 화면에 `new-pass-3333`이 보이면 성공이에요. 상대의 `.env.local`은 저절로 바뀌지 않아요. 볼트를 보고 직접 고쳐야 해요.
 
 ## 명령어 요약
 
@@ -124,10 +203,10 @@ git status --short             # 아무것도 안 나오면 .env.local이 무시
 | --- | --- |
 | `remote: error: GH013: Repository rule violations found for refs/heads/main.`<br>`remote:     - Push cannot contain secrets` | push protection이 커밋 안의 비밀을 찾았어요. GitHub에는 안 올라갔어요. `locations:` 아래 `commit`, `path` 줄에서 위치를 보고 그 커밋들에서 비밀을 빼요. 마지막 커밋 하나라면 `git reset HEAD~1`(2강)으로 풀고 고쳐서 다시 커밋해요 |
 | `! [remote rejected] main -> main (push declined due to repository rule violations)` | 위 GH013과 같이 나오는 줄이에요. push 전체가 거절됐어요 |
-| `error: password authentication failed for user "postgres"` (`code: '28P01'`) | 옛 비밀번호를 쓰고 있어요. 볼트에서 새 값을 받아 `.env.local`을 고치고 `npm run dev`를 다시 켜요. 비밀번호를 바꾼 직후라면 잠깐 뒤 다시 시도해요 |
+| `error: password authentication failed for user "postgres"` (`code: '28P01'`) | 옛 비밀번호를 쓰고 있어요. 파일이 기록에서 빠진 커밋을 pull했는지 보고, 볼트에서 새 값을 받아 `.env.local`을 고치고 `npm run dev`를 다시 켜요. 비밀번호를 바꾼 직후라면 잠깐 뒤 다시 시도해요 |
 | `fatal: pathspec '.env.local' did not match any files` | 이미 기록 대상에서 빠진 파일에 `git rm --cached`를 또 쳤어요. `git status --short`로 확인하면 돼요 |
-| `error: Your local changes to the following files would be overwritten by merge:`<br>`.env.local` | 팀원이 `.env.local`을 기록에서 뺀 커밋을 받는데, 내 `.env.local`을 고친 상태예요. 키를 바꿨다면 옛 파일은 쓸모없으니 다른 이름으로 옮겨 두고 pull한 뒤 `cp .env.example .env.local`로 다시 만들어요 |
-| pull한 뒤 `.env.local`이 사라졌어요 | 팀원이 `.env.local`을 기록에서 뺀 커밋을 받으면 내 파일도 지워져요(슬라이드 17쪽). `cp .env.example .env.local` 뒤 볼트의 새 값을 넣어요 |
+| `error: Your local changes to the following files would be overwritten by merge:`<br>`.env.local` | 팀원이 `.env.local`을 기록에서 뺀 커밋을 받는데, 내 `.env.local`을 고친 상태예요. `mv .env.local .env.local.old`로 이름을 바꾸고 다시 pull한 뒤 `cp .env.example .env.local`로 새로 만들어요. `.env`로 시작하는 이름이어야 `.gitignore`의 `.env*`에 걸려서 레포에 안 올라가요. 필요한 값을 옮겼으면 `.env.local.old`는 지워요 |
+| pull한 뒤 `.env.local`이 사라졌어요 | 팀원이 `.env.local`을 기록에서 뺀 커밋을 받으면 내 파일도 지워져요(슬라이드 18쪽). `cp .env.example .env.local` 뒤 볼트의 새 값을 넣어요 |
 | Vercel에서 값을 바꿨는데 배포된 앱이 옛 값을 써요 | 환경 변수는 새 배포부터 적용돼요. Next.js 10강에서 본 Redeploy를 눌러요 |
 | `git status`에 `.env.local`이 계속 보여요 | `.gitignore`에 `.env*`가 없거나, 이미 커밋된 파일이에요. 커밋된 파일은 `git rm --cached .env.local`로 먼저 빼요 |
 
@@ -160,21 +239,25 @@ node ../tools/build_player.js slides secrets-sharing-slides.html
 node ../tools/export.js slides secrets-sharing-slides.pdf
 ```
 
-`demo.sh`는 bash 5.2, git 2.43.0에서 실행했어요. GitHub 대신 임시 폴더의 로컬 저장소를 `https://github.com/kim/cafe-app.git` 주소로 연결해서 쓰고, 출력에는 그 주소로 적어요. 날짜를 고정해서 커밋 번호가 매번 같게 나와요. 터미널 창에서 보이는 모양대로 `ls -a`는 가로로 옮겼어요. 문제 해결 표의 `would be overwritten by merge` 메시지도 `demo.sh`의 마지막 단계에서 실제로 나온 것이에요. 저장된 파일에서는 표준 출력과 오류 출력이 섞여 `Updating` 줄이 맨 아래에 있지만, 터미널 창에서는 `Updating` 줄이 먼저 보여요.
+`demo.sh`는 bash 3.2, git 2.54.0에서 실행했어요. GitHub 대신 임시 폴더의 로컬 저장소를 `https://github.com/kim/cafe-app.git` 주소로 연결해서 쓰고, 출력에는 그 주소로 적어요. 날짜를 고정해서 커밋 번호가 매번 같게 나와요. 터미널 창에서 보이는 모양대로 `ls -a`는 가로로 옮겼어요. 문제 해결 표의 `would be overwritten by merge` 메시지도 `demo.sh`의 마지막 단계에서 실제로 나온 것이에요. 저장된 파일에서는 표준 출력과 오류 출력이 섞여 `Updating` 줄이 맨 아래에 있지만, 터미널 창에서는 `Updating` 줄이 먼저 보여요.
 
 실행하지 않고 가져온 것과 다시 그린 것은 이래요.
 
 | 장 | 출처 |
 | --- | --- |
 | 7쪽 `NEXT_PUBLIC_` 빌드 결과 | Supabase 2강에서 Next.js 16.5.1로 실제로 실행한 결과(`114-supabase-database/tools/out/leak-cmd.txt`). 비밀번호는 그때 가린 그대로예요 |
-| 15쪽 28P01 오류 | Supabase 2강의 실제 실행 결과(`114-supabase-database/tools/out/dev-wrongpw.log`)에서 몇 줄만 골랐어요 |
+| 16쪽 28P01 오류 | Supabase 2강의 실제 실행 결과(`114-supabase-database/tools/out/dev-wrongpw.log`)에서 몇 줄만 골랐어요 |
 | 3쪽 단체방 | 특정 메신저가 아닌 흔한 모양으로 다시 그렸어요 |
-| 10쪽 Vercel 환경 변수 | Vercel 문서를 바탕으로 줄여서 다시 그렸어요. 환경 선택 칸은 뺐어요 |
-| 11쪽 GH013 메시지 | GitHub 문서의 push protection 예시(토큰 종류, `locations`, `commit`, `path`)와 Microsoft TechWorkshop 자료에 실린 실제 출력의 GH013 줄을 합쳐 다시 그렸어요. 커밋 번호 `8728dbe67`은 문서 예시 값이에요. 우회 링크가 있는 줄은 `…`으로 줄였어요 |
-| 14쪽 Supabase 비밀번호 재설정 | Supabase 문서와 대시보드 소스의 문구(Database password, Reset database password, Reset password, Successfully updated database password)를 바탕으로 줄여서 다시 그렸어요 |
+| 10쪽 Proton Pass 볼트 | Proton Pass 문서의 버튼 이름(Create vault, Share, Can view, Can edit, Can manage, Share vault)으로 줄여서 다시 그렸어요. 계정을 만들어 눌러 보지는 않았어요 |
+| 11쪽 Vercel 환경 변수 | Vercel 문서를 바탕으로 줄여서 다시 그렸어요. 환경 선택 칸은 뺐어요 |
+| 12쪽 GH013 메시지 | GitHub 문서의 push protection 예시(토큰 종류, `locations`, `commit`, `path`)와 Microsoft TechWorkshop 자료에 실린 실제 출력의 GH013 줄을 합쳐 다시 그렸어요. 커밋 번호 `8728dbe67`은 문서 예시 값이에요. 우회 링크가 있는 줄은 `…`으로 줄였어요 |
+| 15쪽 Supabase 비밀번호 재설정 | Supabase 문서와 대시보드 소스의 문구(Database password, Reset database password, Reset password, Successfully updated database password)를 바탕으로 줄여서 다시 그렸어요 |
 
 확인한 문서(2026년 12월 기준)예요.
 
+- Proton Pass 볼트 만들기와 나누기: https://proton.me/support/pass-vault , https://proton.me/support/pass-share-vault , https://proton.me/support/pass-browser-share
+- Proton Pass 무료 요금제(볼트 두 개, 나 말고 두 명): https://proton.me/pass/pricing
+- Bitwarden 무료 조직(두 명, 공유 폴더 두 개): https://bitwarden.com/help/about-organizations/
 - GitHub push protection 개념: https://docs.github.com/en/code-security/concepts/secret-security/push-protection
 - 명령줄에서 막혔을 때: https://docs.github.com/en/code-security/how-tos/secure-your-secrets/work-with-leak-prevention/push-protection-on-the-command-line
 - 명령줄 push protection 개념(한 번에 다섯 개까지 표시): https://docs.github.com/en/code-security/concepts/secret-security/command-line-push-protection

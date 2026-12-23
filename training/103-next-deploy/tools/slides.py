@@ -125,7 +125,7 @@ for k, (t, c, sub) in enumerate([("npm run build", "#7FA6F2", "손님용으로 �
     cov.append(nbox(CX, 170 + k * 260, 520, 140, t, c, sub, 2 + k, fs=36, fill="#252C3A", subc="#C9D2E3"))
 for k in range(2):
     cov.append(arrow(CX + 260, 170 + k * 260 + 150, CX + 260, 170 + (k + 1) * 260 - 10, "#E79A2C", 3 + k, 5, 20))
-W("cover", cov, "오늘은 6강까지 만든 next-cafe를 인터넷에 올려요. 지금까지는 npm run dev로 띄워서 내 컴퓨터에서만 봤어요. npm run build로 손님용 결과물을 만들고, npm start로 그 결과물을 실행해 봐요. 그다음 GitHub 레포를 Vercel에 연결해 누구나 여는 https 주소를 받고, 환경 변수를 등록해요. 끝으로 push만 하면 다시 배포되는 장면을 봐요. 이 덱은 수업 내용을 복습하도록 정리했어요. 사용한 버전은 Next.js 16.5.1, React 19.3.1, Node.js 26.14.0이에요.")
+W("cover", cov, "오늘은 9강까지 만든 next-cafe를 인터넷에 올려요. 지금까지는 npm run dev로 띄워서 내 컴퓨터에서만 봤어요. npm run build로 손님용 결과물을 만들고, npm start로 그 결과물을 실행해 봐요. 그다음 GitHub 레포를 Vercel에 연결해 누구나 여는 https 주소를 받고, 환경 변수를 등록해요. 끝으로 push만 하면 다시 배포되는 장면을 봐요. 이 덱은 수업 내용을 복습하도록 정리했어요. 사용한 버전은 Next.js 16.5.1, React 19.3.1, Node.js 26.14.0이에요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
@@ -145,7 +145,7 @@ o.append(PH)
 o.append(ring(3, 1290, 430, 390, 120, ERRC, 6))
 o.append(card(770, 640, 420, 250, p(f"font-size:27px;font-weight:700;line-height:1.5;color:{INK};word-break:keep-all", "localhost는 '지금 이 기기'라는 뜻이에요")
          + p(f"margin-top:12px;font-size:24px;line-height:1.5;color:{SUB};word-break:keep-all", "친구 휴대폰은 자기 휴대폰의 3000번에 물어요. 거기에는 아무것도 없어요"), 4, ERRC))
-W("why", o, "6강까지 만든 메뉴판을 친구에게 보여 주고 싶어요. 주소창의 localhost:3000/menu를 복사해서 메시지로 보냈어요. 친구가 누르면 사이트에 연결할 수 없음이 떠요. localhost는 어떤 서버 이름이 아니라 지금 이 기기 자신을 가리키는 이름이에요. 그래서 친구 휴대폰은 자기 휴대폰의 3000번 문을 두드리고, 거기에는 켜 둔 서버가 없어요. 내 노트북을 계속 켜 두고 주소를 알려 줘도 같은 와이파이가 아니면 닿지 않고, 노트북을 덮으면 가게 문도 닫혀요." + SHOT + " 휴대폰의 Chrome 오류 화면은 그림이에요.")
+W("why", o, "9강까지 만든 메뉴판을 친구에게 보여 주고 싶어요. 주소창의 localhost:3000/menu를 복사해서 메시지로 보냈어요. 친구가 누르면 사이트에 연결할 수 없음이 떠요. localhost는 어떤 서버 이름이 아니라 지금 이 기기 자신을 가리키는 이름이에요. 그래서 친구 휴대폰은 자기 휴대폰의 3000번 문을 두드리고, 거기에는 켜 둔 서버가 없어요. 내 노트북을 계속 켜 두고 주소를 알려 줘도 같은 와이파이가 아니면 닿지 않고, 노트북을 덮으면 가게 문도 닫혀요." + SHOT + " 휴대폰의 Chrome 오류 화면은 그림이에요.")
 
 o = [sec("why2")] + head(P1, "npm run dev는 만드는 사람용이라 손님 앞에 두기 어려워요")
 bd = Browser(96, 236, 420, "dev_off", h_css=900)
@@ -334,7 +334,7 @@ W("push", o, "Vercel은 내 컴퓨터가 아니라 GitHub 레포에서 코드를
 
 # Import
 o = [sec("import")] + head(P4, "Vercel에서 GitHub 레포를 골라 Import해요")
-ST = [("1", "vercel.com에 GitHub 계정으로 가입해요", "Hobby 요금제, 무료"), ("2", "Add New… → Project", "새 프로젝트 만들기"), ("3", "next-cafe 옆 Import", "레포 목록에서 고르기")]
+ST = [("1", "vercel.com에 GitHub 계정으로 가입해요", "Hobby 요금제, 개인 연습용 무료"), ("2", "Add New… → Project", "새 프로젝트 만들기"), ("3", "next-cafe 옆 Import", "레포 목록에서 고르기")]
 for k, (n, t, s) in enumerate(ST):
     y = 210 + k * 180
     o.append(badge(96, y, n, VER, k + 1))
@@ -351,7 +351,7 @@ for k, (rn, ago) in enumerate([("next-cafe", "1m ago"), ("my-cafe", "6d ago"), (
 inner += '</div></div>'
 o.append(vwin(VX, VY, VW, VH, "vercel.com/new", inner, rise(1)))
 o.append(cursor(3, VX + VW - 50 - 28 - 75 + 46, VY + BAR + 64 + 40 + 60 + 34 + 64 + 66))
-W("import", o, "vercel.com에 들어가 GitHub 계정으로 가입해요. 개인 공부용은 무료인 Hobby 요금제로 충분해요. 처음 연결할 때 GitHub이 Vercel에 레포를 읽어도 되는지 물어요. 허락하면 Add New에서 Project를 고르고, 레포 목록에서 방금 올린 next-cafe 옆의 Import를 눌러요." + VDRAW + " 가입과 권한 화면은 계정마다 조금 달라서 넣지 않았어요.")
+W("import", o, "vercel.com에 들어가 GitHub 계정으로 가입해요. 개인 공부용은 무료인 Hobby 요금제로 충분해요. Hobby는 개인 용도로만 쓸 수 있으니, 실제 가게 사이트라면 유료 요금제를 확인해요. 처음 연결할 때 GitHub이 Vercel에 레포를 읽어도 되는지 물어요. 허락하면 Add New에서 Project를 고르고, 레포 목록에서 방금 올린 next-cafe 옆의 Import를 눌러요." + VDRAW + " 가입과 권한 화면은 계정마다 조금 달라서 넣지 않았어요.")
 
 # Configure
 o = [sec("configure")] + head(P4, "설정 화면은 대부분 알아서 채워져 있어요. Deploy를 눌러요")

@@ -39,12 +39,12 @@
 
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
-| 들어가기 | 1–3 | 표지, 오늘의 순서, `basics.ipynb` 다시 열기 |
+| 들어가기 | 1–3 | 표지, 오늘의 순서, `basics.ipynb` 다시 열고 Restart |
 | 1. 왜 필요한가 | 4–6 | 매번 적는 사이즈 M과 사라진 `total`(왜 필요한가), 칸에 미리 채운 값과 함수 안팎 그림(큰 그림), 가장 짧은 기본값 |
 | 2. 기본값과 키워드 인자 | 7–10 | 기본값이 여러 개일 때, 칸 이름을 붙여 순서 바꾸기, 기본값과 키워드 인자의 순서 규칙(`SyntaxError`), `print`와 `sorted`에서 본 키워드 인자 |
-| 3. 지역 변수 | 11–13 | 함수 안에서 만든 변수는 밖에서 `NameError`, 매개변수도 지역 변수, 부를 때마다 새로 만들어서 쌓이지 않는 도장 |
+| 3. 지역 변수 | 11–13 | 함수 안에서 만든 변수는 밖에서 `NameError`, `return`과 `total = calc()`로 받아 담기, 매개변수도 지역 변수, 부를 때마다 새로 만들어서 쌓이지 않는 도장 |
 | 4. 전역 변수 | 14–18 | 밖의 변수를 안에서 읽기, 같은 이름에 넣으면 상자 두 개, `UnboundLocalError`, `global`, `global`과 `return` 비교 |
-| 5. 리스트와 딕셔너리 넘기기 | 19–22 | 넘긴 리스트에 `append`하면 원본이 바뀌기, 숫자는 그대로, 재고 딕셔너리 줄이기, `copy()`로 원본 지키기 |
+| 5. 리스트와 딕셔너리 넘기기 | 19–22 | 넘긴 리스트에 `append`하면 원본이 바뀌기, 숫자의 `+=`는 그대로이고 리스트의 `+=`는 원본이 바뀌기, 재고 딕셔너리 줄이기, `copy()`로 원본 지키기 |
 | 6. 실습 | 23–25 | 기본값이 있는 주문 함수, 함수 안에서 함수를 부르는 영수증, `get`과 기본값으로 포인트 적립 |
 | 정리 | 26–27 | 막힐 때, 한 장 요약 |
 
@@ -86,14 +86,20 @@
 
 | 함수 안에서 | 밖의 원본 |
 | --- | --- |
-| `n += 1`, `n = ...` 처럼 새 값 넣기 | 그대로 |
-| `cart.append(...)` 처럼 받은 리스트 고치기 | 바뀌어요 |
-| `stock[name] -= 1` 처럼 받은 딕셔너리 칸 고치기 | 바뀌어요 |
+| `n += 1`처럼 숫자나 글자에 새 값 넣기 | 그대로 |
+| `cart = ["tea"]`처럼 이름에 새 리스트 넣기 | 그대로 |
+| `cart.append(...)`처럼 받은 리스트 고치기 | 바뀌어요 |
+| `cart += ["cake"]`처럼 리스트 뒤에 이어 붙이기 | 바뀌어요 |
+| `stock[name] -= 1`처럼 받은 딕셔너리 칸 고치기 | 바뀌어요 |
 | `new_cart = cart.copy()` 뒤에 고치기 | 그대로 |
+
+같은 `+=`라도 숫자와 글자는 새 값을 만들고, 리스트는 받은 리스트를 고쳐요.
 
 ## 실습
 
-VS Code에서 `hello-uv` 폴더를 열고 `basics.ipynb`를 열어요. 오른쪽 위 커널이 `.venv`인지 본 뒤, 아래 코드를 셀 하나에 한 덩어리씩 적고 `Shift+Enter`로 실행해요. 주석(`#` 뒤)은 실제 출력이에요.
+VS Code에서 `hello-uv` 폴더를 열고 `basics.ipynb`를 열어요. 오른쪽 위 커널이 `.venv`인지 본 뒤, 위쪽의 `Restart`를 눌러요. 앞 강의 셀에서 만든 `total`이나 `name`이 커널에 남아 있으면, 이번 강의에서 볼 `NameError` 대신 옛값이 찍혀요.
+
+아래 코드를 셀 하나에 한 덩어리씩 적고 `Shift+Enter`로 실행해요. 주석(`#` 뒤)은 실제 출력이에요.
 
 ### 1. 기본값과 키워드 인자
 
@@ -122,6 +128,30 @@ calc()
 print("밖:", total)
 # 안: 9000
 # NameError: name 'total' is not defined
+```
+
+밖에 `total`이 하나 있으면 어떻게 될까요? 다음 셀에 이어서 쳐 봐요.
+
+```python
+total = 100
+calc()
+print("밖:", total)
+# 안: 9000
+# 밖: 100
+```
+
+100은 방금 밖에서 만든 값이에요. 함수 안의 9000이 밖에 보인 것이 아니에요. `NameError`가 나야 할 자리에 모르는 숫자가 찍히면 이렇게 전에 실행한 셀의 변수가 남아 있는 거예요. `Restart`를 누르고 첫 셀만 다시 실행하면 `NameError`가 나와요.
+
+함수 안의 값을 밖에서 쓰려면 두 줄이 다 있어야 해요. 안에서 `return total`로 돌려주고, 밖에서 `total = calc()`로 받아 담아요.
+
+```python
+def calc():
+    total = 4500 * 2
+    return total
+
+total = calc()
+print("밖:", total)
+# 밖: 9000
 ```
 
 ### 3. 같은 이름, 다른 상자
@@ -215,8 +245,8 @@ print(stock)
 | `def f(a, b="M"):` | `b`에 기본값 정하기. 기본값 칸은 뒤에 |
 | `f(1)` `f(1, "L")` | 기본값 칸은 빼면 기본값, 넣으면 넣은 값 |
 | `f(1, b="L")` `f(b="L", a=1)` | 키워드 인자. 칸 이름으로 넣고 순서는 자유. 위치 인자 뒤에 |
-| `print(..., sep=" / ", end=" ")` | `print`의 키워드 인자 (13) |
-| `sorted(xs, reverse=True)` | `sorted`의 키워드 인자 (16) |
+| `print(..., sep=" / ", end=" ")` | `print`의 키워드 인자 (2강) |
+| `sorted(xs, reverse=True)` | `sorted`의 키워드 인자 (5강) |
 | `global x` | 함수 안에서 바깥 `x`를 바꾸기. 되도록 피해요 |
 | `x = f(x)` | 인자로 넣고 `return`으로 돌려받아 바꾸기 |
 | `cart.copy()` | 넘겨받은 리스트의 원본을 지키며 고치기 |
@@ -227,7 +257,10 @@ print(stock)
 | --- | --- |
 | `SyntaxError: parameter without a default follows parameter with a default` | `def` 줄에서 기본값 칸을 앞에 뒀어요. 기본값 칸을 뒤로 옮겨요 |
 | `SyntaxError: positional argument follows keyword argument` | 부를 때 이름 없는 값을 키워드 인자 뒤에 적었어요. 앞으로 옮겨요 |
-| `NameError: name 'total' is not defined` | 함수 안의 지역 변수를 밖에서 썼어요. `return`으로 돌려받아요 |
+| `TypeError: order() got an unexpected keyword argument 'siz'. Did you mean 'size'?` | 칸 이름이 틀렸어요. `def` 줄에 적은 이름과 글자까지 같게 적어요 |
+| `TypeError: order() got multiple values for argument 'menu_name'` | `order("latte", menu_name="tea")`처럼 한 칸에 두 번 넣었어요. 이름 없는 `"latte"`가 이미 첫 칸 `menu_name`에 들어갔어요. 하나만 남겨요 |
+| `NameError: name 'total' is not defined` | 함수 안의 지역 변수를 밖에서 썼어요. 안에 `return total`을 적고, 밖에서 `total = calc()`로 받아 담아요 |
+| `NameError`가 안 나고 다른 숫자가 나와요 | 전에 실행한 셀에서 만든 같은 이름의 변수가 커널에 남아 있어요. `Restart`를 누르고 그 셀만 다시 실행해요 |
 | `UnboundLocalError: cannot access local variable 'count' ...` | 함수 안에서 바깥 변수를 읽다가 바꿨어요. 인자로 받고 `return`해요 |
 | 함수 안에서 바꿨는데 밖이 그대로예요 | 안에서 `=`로 새 지역 변수를 만들었어요. `x = f(x)`로 돌려받아요 |
 | 함수에 넘긴 리스트가 바뀌었어요 | 받은 리스트를 `append`로 고쳤어요. 원본을 지키려면 `copy()`로 복사해 고쳐요 |

@@ -54,7 +54,7 @@ barh = (f'<div style="position:absolute;left:0;top:0;width:{SHOT_W}px;height:56p
         + p(f"margin-left:14px;flex:1;height:36px;border-radius:18px;background:#FFFFFF;font-family:{SANS};font-size:20px;line-height:36px;padding-left:20px;color:#3C4043", "localhost:3000") + '</div>')
 o.append(compare("rf-cmp", 1040, 196, CW, CH, barh + im_b, barh + im_a, 50))
 o.append(p(f"position:absolute;left:1040px;top:{196 + CH + 20}px;width:{CW}px;font-size:24px;line-height:1.5;color:{SUB};word-break:keep-all", "가운데 막대를 끌어서 저장 전과 후를 비교해요. 왼쪽이 전, 오른쪽이 후예요.", rise(3)))
-W("refresh", o, "page.tsx의 h1 글자를 우리 카페에 어서 오세요로 바꾸고 저장했어요. 브라우저는 새로고침하지 않았는데 제목이 바로 바뀌어요. React 2강에서 Vite의 HMR로 보던 것과 같은 일이고, Next.js에서는 Fast Refresh라고 불러요. 터미널에는 Compiled in 16ms 줄과 GET 빗금 200 줄이 새로 찍혀요. 저장하자마자 다시 번역하고 화면에 보냈다는 뜻이에요. 오른쪽 그림은 가운데 막대를 끌어 저장 전과 후를 비교하는 눌러 보기예요. 실제로 바꾼 것은 제목 한 줄뿐이라 나머지는 그대로예요." + PRET + REAL + " 브라우저는 처음 연 뒤 한 번도 새로 불러오지 않았어요(Playwright로 셌어요)." + SHOT)
+W("refresh", o, "page.tsx의 h1 글자를 우리 카페에 어서 오세요로 바꾸고 저장했어요. 브라우저는 새로고침하지 않았는데 제목이 바로 바뀌어요. React 2강에서 Vite의 HMR로 보던 것과 같은 일이고, Next.js에서는 Fast Refresh라고 불러요. 터미널에는 Compiled in 17ms 줄과 GET 빗금 200 줄이 새로 찍혀요. 저장하자마자 다시 번역하고 화면에 보냈다는 뜻이에요. 오른쪽 그림은 가운데 막대를 끌어 저장 전과 후를 비교하는 눌러 보기예요. 실제로 바꾼 것은 제목 한 줄뿐이라 나머지는 그대로예요." + PRET + REAL + " 브라우저는 처음 연 뒤 한 번도 새로 불러오지 않았어요(Playwright로 셌어요)." + SHOT)
 
 # ---- build and start ----
 o = [sec("build")] + head(P4, "올릴 때는 npm run build 뒤 npm start")
@@ -158,7 +158,7 @@ o.append(tag(96, tn.top + tn.h + 46, "Next.js 16은 Node.js 20.9 이상이 있�
 tf = TT(96, tn.top + tn.h + 110, 1300, [cmd("next-cafe", "nvm use 26"), cmd("next-cafe", "npm run dev")] + lines(LN("dev")[3:7]), 28, prompt=False, attrs=rise(2), tid="en-f")
 o.append(tf.html())
 o.append(tag(tf.left + tf.w + 30, tf.cy(0), "React 1강의 nvm으로 수업 버전 26을 써요", GR, 2, 28, w=380))
-W("enode", o, "create-next-app은 Node.js 18에서도 끝까지 만들어져요. 그런데 npm run dev를 치면 You are using Node.js 18.20.8 줄과 함께 멈춰요. Next.js를 쓰려면 Node.js 20.9 이상이 필요하다는 뜻이에요. React 1강에서 Vite 만들기가 Node 18에서 멈췄던 것과 같은 종류의 오류예요. React 1강에서 배운 nvm으로 수업 버전 26을 쓰면 돼요. Mac은 nvm use 26, Windows는 관리자 권한 Git Bash에서 nvm use 26.14.0처럼 버전을 끝까지 적어요. 그다음 npm run dev를 다시 치면 켜져요." + REAL + " 아래 칸의 nvm use 줄은 nvm이 찍는 안내 한 줄을 빼고 보여 줘요. 위 칸은 Node.js 18.20.8로 실제로 실행했어요.")
+W("enode", o, "create-next-app은 Node.js 18에서도 끝까지 만들어져요. 그런데 npm run dev를 치면 You are using Node.js 18.20.8 줄과 함께 멈춰요. Next.js를 쓰려면 Node.js 20.9 이상이 필요하다는 뜻이에요. React 1강에서 Vite 만들기가 Node 18에서 멈췄던 것과 같은 종류의 오류예요. React 1강에서 배운 nvm으로 수업 버전 26을 쓰면 돼요. nvm use 26을 쳐요. Windows의 nvm-windows도 같은 명령이고, 관리자 권한 없이 쳐도 돼요. Windows에서는 고른 버전이 새 터미널에도 남아요. 그다음 npm run dev를 다시 치면 켜져요." + REAL + " 아래 칸의 nvm use 줄은 nvm이 찍는 안내 한 줄을 빼고 보여 줘요. 위 칸은 Node.js 18.20.8로 실제로 실행했어요.")
 
 o = [sec("ename")] + head(P5, "이름에 대문자를 쓰거나, 같은 폴더가 있으면 안 만들어져요")
 tu = TT(96, 200, 1728, [cmd("~", "npx create-next-app@latest NextCafe --yes")] + lines(LN("e_upper")), 28, prompt=False, tid="eu-t")
@@ -213,7 +213,7 @@ tt_ = TT(1100, bn.top + bn.h + 30, 724, [("line", [[errl, "red", False, False]])
 o.append(tt_.html())
 o.append(p(f"position:absolute;left:96px;top:{en.top + en.h + 110}px;width:960px;font-size:28px;line-height:1.5;color:{GR};font-weight:700;word-break:keep-all", "고치기: export default function Home() 로 다시 적어요", rise(3)))
 o.append(p(f"position:absolute;left:96px;top:{en.top + en.h + 180}px;width:960px;font-size:25px;line-height:1.5;color:{SUB};word-break:keep-all", "React 6강의 컴포넌트는 export default를 빼면 import에서 오류가 났어요. page.tsx는 import하는 곳이 없어도 Next.js가 default를 찾아요.", rise(3)))
-W("enoexport", o, "page.tsx의 함수 앞에서 export default를 지우고 저장했어요. 브라우저에는 화면 대신 빨간 오류 창이 떠요. The default export is not a React Component, default로 내보낸 것이 React 컴포넌트가 아니라는 뜻이에요. 내보낸 것이 아예 없으니 컴포넌트를 찾지 못한 거예요. 터미널에도 같은 줄이 빨갛게 찍혀요. React 6강에서는 export default를 빼면 import하는 쪽에서 오류가 났어요. page.tsx는 우리가 import하지 않지만, Next.js가 이 파일을 열어서 default로 내보낸 함수를 찾아요. 그래서 page.tsx에는 export default가 꼭 있어야 해요." + PRET + SHOT + " 오른쪽 아래 줄은 개발 서버 기록에 남은 실제 터미널 줄이에요.")
+W("enoexport", o, "page.tsx의 함수 앞에서 export default를 지우고 저장했어요. 브라우저에는 화면 대신 빨간 오류 창이 떠요. The default export is not a React Component, default로 내보낸 것이 React 컴포넌트가 아니라는 뜻이에요. 내보낸 것이 아예 없으니 컴포넌트를 찾지 못한 거예요. 터미널에도 같은 줄이 빨갛게 찍혀요. React 6강에서는 export default를 빼면 import하는 쪽에서 오류가 났어요. page.tsx는 우리가 import하지 않지만, Next.js가 이 파일을 열어서 default로 내보낸 함수를 찾아요. 그래서 page.tsx에는 export default가 꼭 있어야 해요. 지금 열어 보면 오류 창의 버전 옆에 (stale)이 붙어 있을 수 있어요. 더 새 버전의 Next.js가 나왔다는 표시라서 수업은 그대로 해도 돼요." + PRET + SHOT + " 오른쪽 아래 줄은 개발 서버 기록에 남은 실제 터미널 줄이에요.")
 
 # =====================================================================================================================
 # Part 6: real situations
@@ -251,7 +251,7 @@ FT0 = ecm.top + ecm.h + 84
 o.append(sat_label(96, FT0, "next-cafe/", INK, rise(2), 26))
 for k, (n_, c_, d) in enumerate([("app/", LAYC, 1), ("page.tsx", PAGEC, 2), ("components/", OR, 1), ("Header.tsx  MenuList.tsx  Footer.tsx  OrderButton.tsx", OR, 2)]):
     o.append(tree_row(96, FT0 + 36 + k * 40, n_, c_, d, 22, rise(2) + DELAY(k * 70)))
-o.append(p(f"position:absolute;left:310px;top:{FT0 + 36 + 2 * 40}px;font-size:22px;line-height:50px;color:{SUB};white-space:nowrap", "← React 6강에서 그대로 복사", rise(2)))
+o.append(p(f"position:absolute;left:310px;top:{FT0 + 36 + 2 * 40}px;font-size:22px;line-height:50px;color:{SUB};white-space:nowrap", "← React 6강에서 만든 모양 그대로", rise(2)))
 bcm = Browser(1150, 196, 674, "comp.png", "localhost:3000", h_css=725, y0=0, tid="xm-b")
 o.append(bcm.html())
 bad = Browser(1150, 740, 674, "badpath.png", "localhost:3000", h_css=170, y0=74, x0=110, w_css=720, attrs=rise(3), tid="xb-b")
@@ -259,7 +259,7 @@ o.append(bad.html())
 o.append(box(3, *bad.rect([140, 180, 440, 26], 6), RED, 4, 8))
 o.append(p(f"position:absolute;left:1150px;top:{bad.top - 40}px;font-size:22px;font-weight:700;color:{RED}", "@/component 로 s를 빠뜨리면", rise(3)))
 o.append(why("@/ 로 적으면 page.tsx가 어느 폴더 깊이에 있든 ../ 를 세지 않고 같은 경로로 불러요", 4))
-W("xcomp", o, "두 번째 실제 상황이에요. React 6강에서 Vite 프로젝트에 만든 Header, MenuList, Footer, OrderButton 컴포넌트를 Next.js로 옮겨요. React 6강의 src 안 components 폴더를 next-cafe 맨 위에 그대로 복사했어요. 파일은 한 글자도 안 고쳤어요. page.tsx에서는 at 빗금 components로 불러요. at 빗금은 프로젝트 맨 위 폴더를 뜻하는 짧은 경로예요. 3파트의 tsconfig.json에 적혀 있던 별명이에요. React 6강처럼 점 점 빗금으로 적어도 되지만, 페이지가 폴더 안쪽으로 깊어지면 점 점을 몇 번 적을지 세야 해요. 저장하면 React 6강의 메뉴판이 그대로 나와요. 아래 작은 창은 components의 s를 빠뜨린 경우예요. Module not found, 그 경로를 찾을 수 없다는 빨간 창이 떠요. React 6강에서 본 Vite의 Failed to resolve import와 같은 오류예요." + PRET + SHOT)
+W("xcomp", o, "두 번째 실제 상황이에요. React 6강에서 Vite 프로젝트에 만든 Header, MenuList, Footer, OrderButton 컴포넌트를 Next.js로 옮겨요. next-cafe 맨 위에 components 폴더를 만들고, React 6강에서 만든 모양 그대로 네 파일을 넣었어요. React 14강까지 고친 my-cafe의 components를 복사하면 useState와 useEffect 때문에 빌드 오류가 나요. 그 까닭은 5강에서 봐요. 6강 모양 코드는 README 실습 7번에 있어요. page.tsx에서는 at 빗금 components로 불러요. at 빗금은 프로젝트 맨 위 폴더를 뜻하는 짧은 경로예요. 3파트의 tsconfig.json에 적혀 있던 별명이에요. React 6강처럼 점 점 빗금으로 적어도 되지만, 페이지가 폴더 안쪽으로 깊어지면 점 점을 몇 번 적을지 세야 해요. 저장하면 React 6강의 메뉴판이 그대로 나와요. 아래 작은 창은 components의 s를 빠뜨린 경우예요. Module not found, 그 경로를 찾을 수 없다는 빨간 창이 떠요. React 6강에서 본 Vite의 Failed to resolve import와 같은 오류예요." + PRET + SHOT)
 
 o = [sec("xwhich")] + head(P6, "무엇을 바꾸려면 어느 파일을 열까요")
 WH = [("첫 화면의 글자와 모양", "app/page.tsx", PAGEC),

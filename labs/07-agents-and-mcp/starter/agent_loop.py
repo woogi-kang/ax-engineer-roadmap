@@ -110,7 +110,9 @@ class AgentController:
         3. If planner returns a ToolCallRequest:
            - Enforce max_steps ("max_steps_reached") and max_cost_usd ("max_cost_reached") BEFORE calling.
            - Validate with self.guard.validate(call, seen_calls). On block, record audit and handoff immediately
-             without calling the MCP server.
+             without calling the MCP server. Map the guard reason to HandoffSummary.stop_reason:
+             blocked_allowlist -> "forbidden_tool_blocked", blocked_invalid_args -> "invalid_arguments",
+             blocked_duplicate -> "duplicate_call_blocked".
            - Send JSON-RPC 2.0 "tools/call" to self.server.handle_request(..., caller_customer_id=customer_id).
            - Increment steps_used and total_cost_usd. On server error, record "server_error" and handoff.
            - On success, add canonical_key to seen_calls, extract `structuredContent` (or parse the

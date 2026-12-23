@@ -1,0 +1,4 @@
+$ uv run report.py wed.txt --total > wed-total.txt
+건너뜀: 모카 5500 두잔
+$ cat wed-total.txt
+23500

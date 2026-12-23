@@ -3,4 +3,4 @@
 [도구] Bash {"command": "uv run main.py", "description": "Run the main.py script using uv to execute the order calculation logic and get the total sum of the order"}
 [결과] 13000
 [답] 주문 합계는 13,000원이에요.
-[기록] 모델 호출 2번, 마지막 입력 11,515토큰
+[기록] 주고받기 2번, 입력 합계 11,515토큰

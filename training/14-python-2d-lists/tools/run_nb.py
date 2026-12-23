@@ -46,3 +46,7 @@ print("=== 2. 2차원 리스트")
 run(P2)
 print("=== 3. 실제로 써 보기")
 run(P3)
+print("=== 4. 실습 칸에만 있는 셀")
+# 고쳐 보는 칸: 첫 셀이 처음 코드, 둘째 셀이 고친 답. practice.json의 expect는 고친 답의 출력이에요.
+SEATS = '\nseats[0][1] = "X"\nfor row in seats:\n    print(" ".join(row))'
+run(['seats = [["O"] * 4] * 3' + SEATS, 'seats = [["O"] * 4, ["O"] * 4, ["O"] * 4]' + SEATS])

@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/130-http-rest/http-rest-slides.html) · [PDF 받기](https://axroadmap.com/decks/130-http-rest/http-rest-slides.pdf) | [FastAPI 1강 · 예외 처리, 파일, 타입 힌트](../129-python-errors-files) | [LLM API와 프롬프팅 1강 · LLM은 어떻게 답을 만드나요](../138-llm-how-it-works) |
+| [브라우저로 열기](https://axroadmap.com/decks/130-http-rest/http-rest-slides.html) · [PDF 받기](https://axroadmap.com/decks/130-http-rest/http-rest-slides.pdf) | [FastAPI 1강 · 예외 처리, 파일, 타입 힌트](../129-python-errors-files) | [FastAPI 3강 · 재시도와 중복 방지](../178-retry-idempotency) |
 
 <!-- /curriculum:top -->
 
@@ -57,6 +57,7 @@
 - 요청과 응답은 같은 네 칸이에요. 시작 줄(요청은 메서드와 경로, 응답은 상태 번호), 헤더(본문에 대한 설명), 빈 줄, 본문이에요.
 - 메서드는 할 일이에요. GET 보기, POST 만들기, PUT 통째로 바꾸기, PATCH 일부 바꾸기, DELETE 지우기예요.
 - 상태 코드는 앞자리로 읽어요. 2xx 됐어요, 3xx 다른 데 보세요, 4xx 손님이 고칠 것, 5xx 서버가 고칠 것이에요.
+- 같은 요청을 두 번 보내면 메서드마다 결과가 달라요. POST는 주문이 두 개 생기고, PUT과 DELETE는 한 번 보낸 것과 결과가 같아요. PATCH는 상태를 완료로 정하는 요청이면 같고, 1 늘리기처럼 더하는 요청이면 달라요([RFC 9110 9.2.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2), [RFC 5789 2](https://www.rfc-editor.org/rfc/rfc5789.html#section-2), 2026-12-22 확인).
 - REST는 주소에 무엇(명사)만 적고 할 일은 메서드에 맡기는 규칙이에요. 모음은 `/orders`, 하나는 `/orders/1`이에요.
 
 | 메서드 | 주소 | 성공 | 하는 일 | SQL로 치면 (SQL 1강) |
@@ -70,6 +71,8 @@
 ## 실습
 
 ### 1. 연습 서버 받아서 켜기 (서버 터미널)
+
+React 13강의 `http.server`가 켜져 있으면(슬라이드 3쪽) 그 터미널에서 먼저 `Ctrl+C`로 꺼요. 연습 서버도 같은 8000번을 써요.
 
 ```bash
 mkdir ~/http-lab
@@ -194,11 +197,11 @@ main();
 
 ```
 201 Created
-/orders/1
-{ id: 1, menuId: 3, qty: 1, status: '접수' }
+/orders/2
+{ id: 2, menuId: 3, qty: 1, status: '접수' }
 ```
 
-주문은 서버 메모리에만 있어서 서버를 껐다 켜면 비어요. 그래서 주문 번호는 서버를 켠 뒤 처음 만든 주문부터 1이에요.
+3번에서 주문을 하나 만들었다가 지웠어요. 지운 번호는 다시 쓰지 않아서 이번 주문은 2번이에요. 주문은 서버 메모리에만 있어서 서버를 껐다 켜면 비고, 번호도 1부터 다시 세요.
 
 ## 명령어 요약
 
@@ -220,6 +223,7 @@ main();
 
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
+| 연습 서버를 켤 때 `OSError: [Errno 48] Address already in use` (Linux는 `[Errno 98]`) | 8000번에 다른 서버가 이미 켜져 있어요. 3쪽에서 켠 `http.server`일 때가 많아요 | 먼저 켠 터미널에서 `Ctrl+C`로 끄고 다시 켜요 |
 | `curl: (7) Failed to connect to localhost port 8000` | 서버가 꺼졌거나 포트가 달라요 | 서버 터미널이 켜져 있는지, 주소의 포트가 8000인지 봐요 |
 | `zsh: no matches found: localhost:8000/menus?maxPrice=5000` | zsh가 `?`를 파일 이름 패턴으로 읽어요 | 주소를 큰따옴표로 감싸요 |
 | `415 Unsupported Media Type` | `-H "Content-Type: application/json"`이나 fetch의 `headers`를 빠뜨렸어요 | 헤더를 붙이거나 `--json`을 써요 |
@@ -245,6 +249,7 @@ slides/
 tools/
   demo.py             curl, fetch, zsh 장면을 실제로 실행해 out/res.json에 모아요
   gen.py              장 생성(base.py, slides.py, slides2.py를 읽어요)
+  practice.py         실습 칸 정의. cafe_server.py의 처리 코드로 실행해 practice.json을 써요
 http-rest-slides.html 배포용 HTML
 http-rest-slides.pdf  슬라이드 PDF
 ```
@@ -267,6 +272,6 @@ node ../tools/export.js slides http-rest-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: FastAPI 1강 · 예외 처리, 파일, 타입 힌트](../129-python-errors-files) · [커리큘럼](../README.md) · [다음: LLM API와 프롬프팅 1강 · LLM은 어떻게 답을 만드나요 →](../138-llm-how-it-works)
+[← 이전: FastAPI 1강 · 예외 처리, 파일, 타입 힌트](../129-python-errors-files) · [커리큘럼](../README.md) · [다음: FastAPI 3강 · 재시도와 중복 방지 →](../178-retry-idempotency)
 
 <!-- /curriculum:nav -->

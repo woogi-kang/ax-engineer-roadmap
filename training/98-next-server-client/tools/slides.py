@@ -67,13 +67,13 @@ i_u = e0.find("useState")
 o.append(e0.boxw(1, i_u, "useState", ERR))
 i_s = e0.find("const [qty")
 o.append(e0.tint(1, i_s, 1, ERR, 0.22))
-o.append(tag(96, e0.top + e0.h + 40, "React 9강과 같은 코드, 바뀐 건 프로젝트(Vite → Next.js)뿐이에요", INK, 1, 26, lead=False))
+o.append(tag(96, e0.top + e0.h + 40, "useState 줄은 React 9강 그대로, 바뀐 건 프로젝트(Vite → Next.js)예요", INK, 1, 26, lead=False))
 OW = 920
 h0, img0 = ov(904, 196, OW, "why", attrs=rise(2), tid="why-ov")
 o.append(img0)
 o.append(ovbox(3, "why", 904, 196, OW, (44, 188, 1890, 280), ERR, 5))
 o.append(tline(904, 196 + h0 + 26, "useState는 Client Component에서만 쓸 수 있대요", ERR, 3, 28))
-W("why", o, "4강에서 만든 next-cafe의 메뉴 페이지에 React 9강의 MenuCard를 그대로 가져왔어요. 카드마다 빼기와 더하기 버튼이 있고 useState로 잔 수를 세는 코드예요. 저장하고 localhost:3000/menu를 열면 Next.js가 빨간 Build Error 창을 띄워요. 코드는 React 9강과 한 글자도 다르지 않아요. 바뀐 건 Vite 프로젝트에서 Next.js 프로젝트로 옮겼다는 것뿐이에요. 오류 문장은 useState를 React Server Component 모듈에 가져왔고, 이 기능은 Client Component에서만 쓸 수 있다고 말해요." + PRET + OVL + CLIP)
+W("why", o, "4강에서 만든 next-cafe의 메뉴 페이지에 React 9강의 MenuCard를 그대로 가져왔어요. 카드마다 빼기와 더하기 버튼이 있고 useState로 잔 수를 세는 코드예요. 저장하고 localhost:3000/menu를 열면 Next.js가 빨간 Build Error 창을 띄워요. 상세 페이지로 가는 Link와 id만 더했고, useState 줄은 React 9강 그대로예요. 달라진 건 Vite 프로젝트에서 Next.js 프로젝트로 옮겼다는 거예요. 오류 문장은 useState를 React Server Component 모듈에 가져왔고, 이 기능은 Client Component에서만 쓸 수 있다고 말해요." + PRET + OVL + CLIP)
 
 o = [sec("why2")] + head(P1, "오류 창의 세 군데만 읽으면 돼요")
 OW2 = 1180
@@ -86,7 +86,7 @@ for od, a, txt, c in [(1, (44, 192, 1890, 226), "① useState를 서버 컴포�
     o.append(tline(1330, 236 + (od - 1) * 150, txt, c, od, 28, w=494))
 o.append(f'<div{rise(4)} style="position:absolute;left:1330px;top:700px;width:494px;box-sizing:border-box;padding:26px 30px;border-radius:16px;background:#FFFFFF;border:2px solid {LINE}">'
          + p(f"font-size:28px;font-weight:700;line-height:1.5;color:{INK}", "처음 보는 말이 둘이에요.<br>" + hl("Server Component", SRV) + "와 " + hl("Client Component", CLI)) + '</div>')
-W("why2", o, "오류 창에서 읽을 곳은 세 군데예요. 첫째, useState에 의존하는 모듈을 React Server Component 모듈에 가져왔다는 문장이에요. 둘째, 고치려면 파일이나 그 부모에 use client 지시어를 붙이라는 문장이에요. 셋째, 맨 아래 Import trace예요. page.tsx가 MenuCard.tsx를 불러왔고, 두 파일 모두 Server Component라고 적혀 있어요. 그렇다면 서버 컴포넌트와 클라이언트 컴포넌트가 무엇인지부터 알아야 해요." + OVL)
+W("why2", o, "오류 창에서 읽을 곳은 세 군데예요. 첫째, useState에 의존하는 모듈을 React Server Component 모듈에 가져왔다는 문장이에요. 둘째, 고치려면 파일이나 그 부모에 use client 지시어를 붙이라는 문장이에요. 셋째, 맨 아래 Import trace예요. page.tsx가 MenuCard.tsx를 불러왔고, 두 파일 모두 Server Component라고 적혀 있어요. 그렇다면 서버 컴포넌트와 클라이언트 컴포넌트가 무엇인지부터 알아야 해요. 지금 열어 보면 오류 창의 버전 옆에 (stale)이 붙어 있을 수 있어요. 더 새 버전의 Next.js가 나왔다는 표시라서 수업은 그대로 해도 돼요." + OVL)
 
 # big picture
 o = [sec("big")] + head(P1, "Next.js는 컴포넌트를 서버에서 먼저 실행해요")

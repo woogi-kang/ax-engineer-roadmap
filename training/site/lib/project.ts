@@ -43,10 +43,11 @@ export function projectFiles(dir: string, kind: "starter" | "solution") {
   if (!fs.existsSync(base)) return [];
   // 내려받기 주소에 그대로 들어가니 영문, 숫자, 점, 밑줄, 붙임표로 된 이름만 받아요
   return fs
-    .readdirSync(base)
-    .filter((f) => fs.statSync(path.join(base, f)).isFile())
-    .map((f) => {
-      if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(f)) throw new Error(`projects/${dir}/${kind}/${f}: 파일 이름은 영문, 숫자, ., _, -만 써요`);
+    .readdirSync(base, { recursive: true, encoding: "utf8" })
+    .filter((f) => !f.includes("__pycache__") && fs.statSync(path.join(base, f)).isFile())
+    .map((name) => {
+      const f = name.split(path.sep).join("/");
+      if (!/^[A-Za-z0-9][A-Za-z0-9._-]*(?:\/[A-Za-z0-9][A-Za-z0-9._-]*)*$/.test(f)) throw new Error(`projects/${dir}/${kind}/${f}: 파일 이름은 영문, 숫자, ., _, -만 써요`);
       return f;
     })
     .sort();
@@ -66,7 +67,7 @@ function splitAt(md: string, mark: string) {
 
 const escAttr = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-/** README의 그림 줄(![설명](./img/이름.png))을 그림 칸으로 바꿔요. 파일이 아직 없으면 점선 자리로 보여 줘요. */
+/** README의 그림 줄(![설명](./img/이름.png))을 그림 칸으로 바꿔요. 칸이 좁아 글자가 작게 보이니 누르면 새 창에 원본을 열어요. 파일이 아직 없으면 점선 자리로 보여 줘요. */
 function figures(dir: string, md: string) {
   let fence = false;
   return md
@@ -77,9 +78,10 @@ function figures(dir: string, md: string) {
       if (!m) return line;
       const [, alt, name, ext] = m;
       const file = path.join(ROOT, "projects", dir, "img", `${name}.${ext}`);
+      const src = `/projects/${dir}/img/${name}.${ext}`;
       const cap = `<figcaption>${escAttr(alt)}</figcaption>`;
       if (fs.existsSync(file))
-        return `<figure class="proj-fig" data-alt="${escAttr(alt)}"><img src="/projects/${dir}/img/${name}.${ext}" alt="${escAttr(alt)}" loading="lazy" />${cap}</figure>`;
+        return `<figure class="proj-fig" data-alt="${escAttr(alt)}"><a class="proj-fig-open" href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${escAttr(alt)}" loading="lazy" /><span>새 창으로 크게 보기</span></a>${cap}</figure>`;
       return `<figure class="proj-fig proj-slot" data-alt="${escAttr(alt)}"><div class="proj-slot-box" role="img" aria-label="${escAttr(alt)} (그림 준비 중)"><b>그림 준비 중</b><code>${name}.${ext}</code></div>${cap}</figure>`;
     })
     .join("\n");

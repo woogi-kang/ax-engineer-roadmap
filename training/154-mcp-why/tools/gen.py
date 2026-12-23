@@ -244,7 +244,7 @@ o.append(side(c, 3, c.find("def get_price") + 2, "1강과 같은 함수", DESC))
 o.append(c.mark(4, c.find("mcp.run()"), "mcp.run()", SRV))
 o.append(side(c, 4, c.find("mcp.run()") - 1, "stdio로 열고 기다려요", SRV))
 o.append(why("도구를 서버로 빼 두면 어느 호스트든 이 파일을 그대로 켜서 써요", 5))
-d.save("server_code", o, "src/server.py예요. MCPServer로 cafe라는 서버를 하나 만들어요. 함수 위의 @mcp.tool()처럼 @로 시작하는 줄을 데코레이터라고 해요. 지금은 아래 함수를 이 서버의 도구로 등록한다는 표시로 읽으면 돼요. 함수는 1강의 get_price와 같아요. 1강처럼 함수 이름, 타입 힌트, docstring이 도구 설명이 돼요. mcp.run()은 아무것도 안 적으면 stdio로 열려서 요청을 기다려요. 그래서 이 파일을 혼자 켜면 아무것도 안 찍고 멈춰 있는 게 정상이에요. Ctrl+C로 꺼요.", part=("p4", "열 줄짜리 서버"))
+d.save("server_code", o, "src/server.py예요. MCPServer로 cafe라는 서버를 하나 만들어요. 함수 위의 @mcp.tool()처럼 @로 시작하는 줄을 데코레이터라고 해요. 지금은 아래 함수를 이 서버의 도구로 등록한다는 표시로 읽으면 돼요. 함수는 1강의 get_price와 같아요. 1강처럼 함수 이름, 타입 힌트, docstring이 도구 설명이 돼요. mcp.run()은 아무것도 안 적으면 stdio로 열려서 요청을 기다려요. 그래서 이 파일을 혼자 켜면 아무것도 안 찍고 멈춰 있는 게 정상이에요. 끌 때는 Ctrl+D로 입력을 닫아요. Windows는 Ctrl+Z를 누르고 Enter예요. 글자를 기다리는 중이라 Ctrl+C는 한 번으로 안 꺼질 수 있어요.", part=("p4", "열 줄짜리 서버"))
 
 CL = src("client.py")
 o = d.page("client_code", "4. 열 줄짜리 서버", "Client로 서버를 켜고 도구 목록을 받아 불러요")
@@ -280,7 +280,7 @@ d.save("old_sdk", o, "MCP 예제를 검색하면 from mcp.server.fastmcp import 
 SP = src("spy.py").split("\n")
 SPY = [l for l in SP if l.startswith("SPY =")][0]
 o = d.page("spy", "5. 오가는 말 보기", "서버 앞뒤에 tee를 끼워 오가는 줄을 파일에 남겨요")
-c = Code(96, 200, 1728, SPY, title="spy.py", fs=38, lh=1.7, sid="spy")
+c = Code(96, 200, 1728, SPY, title="spy.py", fs=32, lh=1.7, sid="spy")
 o.append(c.html())
 y0 = 200 + c.h + 120
 box_ = [("Client", RPC, 96), ("tee", GRAY, 540), ("server.py", SRV, 984), ("tee", GRAY, 1428)]
@@ -293,7 +293,7 @@ o.append(f'<svg{WIPE(2)} viewBox="0 0 1920 1080" style="position:absolute;left:0
 o.append(big(nbox(762, y0 + 280, 396, 150, "wire.log", SET, "오간 줄이 모두 여기에", order=3, fs=38)))
 for x in (738, 1626):
     o.append(arrow(x, y0 + 168, 960 + (x - 960) * 0.25, y0 + 272, SET, 3, 4, 14, dash=True))
-d.save("spy", o, "클라이언트와 서버 사이를 오가는 줄을 보고 싶어요. spy.py는 서버를 바로 켜지 않고 작은 셸 명령으로 감싸요. tee는 받은 글을 그대로 다음으로 넘기면서 파일에도 한 부 적는 명령이에요. 클라이언트가 보낸 줄은 앞의 tee를 지나며 wire.log에 적히고 서버로 가요. 서버의 답은 뒤의 tee를 지나며 적히고 클라이언트로 돌아가요. 클라이언트와 서버는 사이에 누가 끼었는지 몰라요. macOS와 리눅스, Windows의 Git Bash에서 돌아가요.", part=("p5", "오가는 말 보기"))
+d.save("spy", o, "클라이언트와 서버 사이를 오가는 줄을 보고 싶어요. spy.py는 서버를 바로 켜지 않고 작은 셸 명령으로 감싸요. tee는 받은 글을 그대로 다음으로 넘기면서 파일에도 한 부 적는 명령이에요. 클라이언트가 보낸 줄은 앞의 tee를 지나며 wire.log에 적히고 서버로 가요. 서버의 답은 뒤의 tee를 지나며 적히고 클라이언트로 돌아가요. 클라이언트와 서버는 사이에 누가 끼었는지 몰라요. shlex.quote는 파이썬 경로에 빈칸이나 역슬래시가 있어도 셸이 그대로 읽게 따옴표로 감싸는 함수예요. macOS와 리눅스, Windows의 Git Bash에서 돌아가요.", part=("p5", "오가는 말 보기"))
 
 o = d.page("six", "5. 오가는 말 보기", "도구 한 번 부르는 데 오간 줄은 여섯 개, 요청과 답 세 쌍이에요")
 rows = [("cmd", "uv run spy.py")] + [("json", l) for l in WIRE]
@@ -368,19 +368,19 @@ o.append(t.html())
 o.append(t.box(1, t.find("Failed to parse"), "Failed to parse JSONRPC message from server", lt(ERR)))
 o.append(t.mark(2, t.find("input_value"), "input_value='가격을 찾아요: 라떼'", ERR))
 fy = 196 + t.h + 30
-fx = Code(96, fy, 1000, PR.replace(")", ", file=sys.stderr)"), title="고치기", fs=34, lh=1.7, sid="print")
+fx = Code(96, fy, 1000, "import sys  # 파일 맨 위에 적어요\n\n" + PR.replace(")", ", file=sys.stderr)"), title="고치기", fs=32, lh=1.55, sid="print")
 o.append(f'<div{rise(3)}>' + fx.html() + '</div>')
 t2 = Term(1136, fy, 688, out_rows(O("154-08")), fs=fit_fs(out_rows(O("154-08")), 688, 23), lh=1.7, title="고친 뒤", sid="print")
 o.append(f'<div{rise(3)}>' + t2.html() + '</div>')
 o.append(t2.mark(4, 3, "가격을 찾아요: 라떼", GRAY))
 o.append(caption(fy + max(fx.h, t2.h) + 30, "stdout은 JSON-RPC만 다니는 길이에요. 서버의 기록은 stderr로 보내요.", 4, size=34))
-d.save("print", o, "서버 도구 안에 확인용 print 한 줄을 넣고 client.py를 다시 돌렸어요. 결과는 나왔지만 Failed to parse JSONRPC message from server가 찍혀요. print가 쓴 가격을 찾아요 라떼가 stdout으로 나가서, 클라이언트가 그 줄을 JSON-RPC 메시지로 읽으려다 실패했어요. 운이 나쁘면 진짜 답이 뒤섞여 연결이 깨져요. 서버에서 무언가 찍고 싶으면 file=sys.stderr를 붙여 표준 오류로 보내요. 고친 뒤에는 오류 없이 끝나고, 그 줄은 터미널에 기록으로만 보여요. 고친 서버는 임시 폴더의 사본이에요. 트레이스백 가운데 줄과 맨 끝의 안내 주소 한 줄은 줄였어요." + RUNM)
+d.save("print", o, "서버 도구 안에 확인용 print 한 줄을 넣고 client.py를 다시 돌렸어요. 결과는 나왔지만 Failed to parse JSONRPC message from server가 찍혀요. print가 쓴 가격을 찾아요 라떼가 stdout으로 나가서, 클라이언트가 그 줄을 JSON-RPC 메시지로 읽으려다 실패했어요. 운이 나쁘면 진짜 답이 뒤섞여 연결이 깨져요. 서버에서 무언가 찍고 싶으면 파일 맨 위에 import sys를 적고, print에 file=sys.stderr를 붙여 표준 오류로 보내요. 고친 뒤에는 오류 없이 끝나고, 그 줄은 터미널에 기록으로만 보여요. 고친 서버는 임시 폴더의 사본이에요. 트레이스백 가운데 줄과 맨 끝의 안내 주소 한 줄은 줄였어요." + RUNM)
 
 # =====================================================================================================================
 # part 6: 2026-07-28판
 # =====================================================================================================================
 NOCAPS = '''echo '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_price","arguments":{"menu":"라떼"},"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28"}}}' | uv run server.py'''
-o = d.page("no_caps", "6. 2026-07-28판", "요청마다 봉투가 다 있어야 서버가 받아 줘요")
+o = d.page("no_caps", "6. 2026-07-28판", "판 번호와 할 수 있는 일은 꼭 있어야 서버가 받아 줘요")
 rows = [("cmd", NOCAPS)] + out_rows(O("154-03"))
 t = Term(96, 200, 1728, rows, fs=25, lh=1.9, title="터미널", sid="no_caps")
 o.append(t.html())
@@ -389,10 +389,11 @@ i = t.find("missing")
 o.append(t.box(2, i, "missing the required envelope key(s)", lt(ERR)))
 o.append(t.mark(3, t.find("clientCapabilities", 0 if "clientCapabilities" in t.rows[i][1] else 0), "clientCapabilities", SET))
 ky = 200 + t.h + 40
-keys = [("protocolVersion", "명세 판 번호", "2026-07-28"), ("clientInfo", "클라이언트 이름과 판", '{"name": "mcp", ...}'), ("clientCapabilities", "클라이언트가 할 수 있는 일", "{}")]
-rr = [[f'<span style="font-family:{MONO};color:{SET};font-weight:700">{e(k_)}</span>', e(v_), f'<span style="font-family:{MONO}">{e(x_)}</span>'] for k_, v_, x_ in keys]
-o.append(table(96, ky, 1728, [("_meta 봉투의 열쇠", 600), ("뜻", 600), ("우리 클라이언트가 보낸 값", 528)], rr, fs=32, rowh=104, attrs=rise(4)))
-d.save("no_caps", o, "서버에 직접 한 줄을 넣어 봤어요. 판 번호만 넣고 clientCapabilities를 빼서 보냈더니 오류가 왔어요. 봉투에 꼭 있어야 하는 열쇠가 빠졌다는 뜻이에요. 2026-07-28판의 요청에는 아래 표의 세 가지가 늘 붙어요. 판 번호, 클라이언트 이름, 클라이언트가 할 수 있는 일이에요. 우리 클라이언트는 할 수 있는 일이 없어서 빈 중괄호를 보냈는데, 빈 것이라도 칸은 있어야 해요. 직접 JSON을 쓰지 말고 SDK의 Client를 쓰면 이런 칸을 알아서 채워요. -32602는 JSON-RPC에서 인자가 잘못됐다는 오류 번호예요." + RUNM, part=("p6", "2026-07-28판"))
+keys = [("protocolVersion", "명세 판 번호", "2026-07-28", "옛 방식 요청으로 읽어요"), ("clientInfo", "클라이언트 이름과 판", '{"name": "mcp", ...}', "받아 줘요. 넣기를 권해요"),
+        ("clientCapabilities", "클라이언트가 할 수 있는 일", "{}", "위의 오류가 와요")]
+rr = [[f'<span style="font-family:{MONO};color:{SET};font-weight:700">{e(k_)}</span>', e(v_), f'<span style="font-family:{MONO}">{e(x_)}</span>', e(w_)] for k_, v_, x_, w_ in keys]
+o.append(table(96, ky, 1728, [("_meta 봉투의 열쇠", 430), ("뜻", 450), ("우리가 보낸 값", 428), ("빠지면", 420)], rr, fs=30, rowh=104, attrs=rise(4)))
+d.save("no_caps", o, "서버에 직접 한 줄을 넣어 봤어요. 판 번호만 넣고 clientCapabilities를 빼서 보냈더니 오류가 왔어요. 봉투에 꼭 있어야 하는 열쇠가 빠졌다는 뜻이에요. SDK의 Client는 아래 표의 세 가지를 요청마다 붙여요. 맨 오른쪽 칸은 server.py에 하나씩 빼고 보내 본 결과예요. 판 번호가 없으면 서버가 옛 방식 요청으로 읽어요. 다음 장에서 봐요. 클라이언트 이름은 없어도 받아 주지만, 누가 보냈는지 알 수 있게 명세가 넣기를 권해요. 할 수 있는 일은 없으면 오류예요. 우리 클라이언트는 할 수 있는 일이 없어서 빈 중괄호를 보냈는데, 빈 것이라도 칸은 있어야 해요. 직접 JSON을 쓰지 말고 SDK의 Client를 쓰면 이런 칸을 알아서 채워요. -32602는 JSON-RPC에서 인자가 잘못됐다는 오류 번호예요." + RUNM, part=("p6", "2026-07-28판"))
 
 OLD1 = '''echo '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' | uv run server.py'''
 o = d.page("old_way", "6. 2026-07-28판", "봉투가 없으면 옛 방식으로 읽고 연결 절차부터 하래요")
@@ -444,8 +445,8 @@ rr = [["코드 저장소", "이슈 찾기, PR 읽기, 리뷰 남기기", "저장
 o = d.page("x_servers", "7. 실제 상황", "쓰는 서비스마다 MCP 서버를 붙여 한 호스트에서 써요")
 o.append(table(96, 210, 1728, [("서버", 400), ("주로 여는 도구", 680), ("붙일 때 볼 것", 648)], rr, fs=30, rowh=120,
                colors={(i, 0): SRV for i in range(4)}, attrs=STAGGER(1, 90)))
-o.append(caption(210 + table_h(rr, 120) + 50, "서버는 남이 만든 코드예요. 무엇을 열어 주는지 도구 목록부터 읽고 붙여요.", 2))
-d.save("x_servers", o, "현업에서는 이미 만들어진 MCP 서버를 골라 붙이는 일이 많아요. 코드 저장소 서비스는 이슈와 PR을 다루는 서버를, 팀 메신저는 채널을 읽고 보내는 서버를 내놓아요. 데이터베이스 서버는 표를 보고 쿼리를 돌려요. 호스트 하나에 여러 서버를 붙이면, 모델이 질문에 맞는 서버의 도구를 골라 써요. 다만 서버는 남이 만든 코드라서, 무엇을 할 수 있게 열어 주는지 도구 목록부터 읽어요. 보내기나 지우기처럼 무언가 바꾸는 도구는 실행 전에 사람이 확인하게 두고, 데이터베이스는 읽기 전용 계정으로 붙여요. 표의 서버는 종류별 예시예요.", part=("p7", "실제 상황"))
+o.append(caption(210 + table_h(rr, 120) + 50, "서버는 남이 만든 코드이고, 켜면 내 권한으로 실행돼요. 출처와 코드부터 보고 켜요.", 2))
+d.save("x_servers", o, "현업에서는 이미 만들어진 MCP 서버를 골라 붙이는 일이 많아요. 코드 저장소 서비스는 이슈와 PR을 다루는 서버를, 팀 메신저는 채널을 읽고 보내는 서버를 내놓아요. 데이터베이스 서버는 표를 보고 쿼리를 돌려요. 호스트 하나에 여러 서버를 붙이면, 모델이 질문에 맞는 서버의 도구를 골라 써요. 다만 서버는 남이 만든 코드이고, 내 컴퓨터에서 켜는 순간 내 권한으로 실행돼요. 도구 목록을 보려고 켤 때도 똑같아요. 그래서 만든 곳을 확인하고 코드를 읽은 다음에 켜서 도구 목록을 봐요. 살펴보는 순서는 5강에서 직접 해 봐요. 보내기나 지우기처럼 무언가 바꾸는 도구는 실행 전에 사람이 확인하게 두고, 데이터베이스는 읽기 전용 계정으로 붙여요. 표의 서버는 종류별 예시예요.", part=("p7", "실제 상황"))
 
 o = d.page("x_company", "7. 실제 상황", "회사 주문 시스템을 MCP 서버로 한 번 열면 여러 곳에서 써요")
 o.append(big(nbox(96, 390, 460, 220, "주문 시스템", GRAY, "이미 있는 사내 프로그램", order=1, fs=40, mono=False)))
@@ -462,10 +463,10 @@ d.save("x_company", o, "회사에 이미 주문 시스템이 있다고 해 봐�
 # wrap
 # =====================================================================================================================
 d.trouble([["ModuleNotFoundError: No module named 'mcp.server.fastmcp'", "SDK 1.x 예제를 따라 했어요", "from mcp.server.mcpserver import MCPServer"],
-           ["uv run server.py가 아무것도 안 하고 멈춰 있어요", "stdio 서버는 입력을 기다려요", "정상이에요. 클라이언트가 켜고 꺼요. Ctrl+C"],
+           ["uv run server.py가 아무것도 안 하고 멈춰 있어요", "stdio 서버는 입력을 기다려요", "정상이에요. 클라이언트가 켜고 꺼요. 직접 켰으면 Ctrl+D"],
            ["params._meta is missing the required envelope key(s)", "요청에 봉투 값이 빠졌어요", "직접 쓰지 말고 SDK의 Client를 써요"],
            ["Received request before initialization was complete", "_meta 없는 옛 방식 요청이에요", "initialize부터 하거나 Client를 써요"],
-           ["Failed to parse JSONRPC message from server", "서버에서 print()로 stdout에 썼어요", "print(..., file=sys.stderr)"]],
+           ["Failed to parse JSONRPC message from server", "서버에서 print()로 stdout에 썼어요", "import sys를 적고 print(..., file=sys.stderr)"]],
           "오늘 만난 메시지를 한 표에 모았어요. 다섯 줄 모두 오늘 실제로 받은 메시지예요. 둘째 줄은 오류는 아니지만 처음 서버를 켜 본 사람이 가장 많이 묻는 증상이에요. 셋째와 넷째 줄은 JSON을 손으로 보낼 때만 나와요. 평소에는 SDK의 Client가 알아서 채워요.",
           cols=(("메시지·증상", 760), ("원인", 440), ("해결", 528)), fs=23, rowh=126)
 d.recap([("도구를 서버로 열어요", "MCPServer", 'mcp = MCPServer("cafe")', SRV),

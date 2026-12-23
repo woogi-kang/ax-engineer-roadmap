@@ -1,0 +1,5 @@
+$ uv run resend.py
+dead_letter 1번 k1-0001 {"menuId": 1, "qty": 2}
+  1번째: 201 {"id": 1, "menuId": 1, "qty": 2}
+dead_letter 2번 k1-0002 {"menuId": 9, "qty": 1}
+  1번째: 400 {"error": "9번 메뉴는 없어요"}

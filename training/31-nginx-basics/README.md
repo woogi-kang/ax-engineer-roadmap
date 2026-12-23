@@ -281,11 +281,7 @@ cafe-order-1   traefik/whoami   "/whoami --name order"   order     1 second ago 
 cafe-web-1     nginx            "/docker-entrypoint.…"   web       1 second ago   Up Less than a second   0.0.0.0:80->80/tcp
 ```
 
-```
-curl: (7) Failed to connect to localhost port 8001 after 0 ms: Couldn't connect to server
-```
-
-menu와 order는 `80/tcp`로 컨테이너 안에서만 열려 있어요. 내 컴퓨터와 이어진 문은 web의 80번 하나예요.
+`curl localhost:8001`은 `Failed to connect to localhost port 8001`로 끝나요. menu와 order는 `80/tcp`로 컨테이너 안에서만 열려 있어요. 내 컴퓨터와 이어진 문은 web의 80번 하나예요.
 
 ### 8. 이벤트 앱 붙이기
 
@@ -347,14 +343,16 @@ docker compose down
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
 | `404 Not Found` | 그 경로에 파일이나 `location`이 없어요. 설정을 고치고 reload를 안 했을 수도 있어요 | 파일 이름과 `location`을 보고 `nginx -s reload` |
-| `502 Bad Gateway`, 기록에 `connect() failed (111: Connection refused)` | `proxy_pass`에 `localhost`를 적었어요. 컨테이너 안의 localhost는 nginx 자신이에요 | `proxy_pass http://menu/;`처럼 서비스 이름으로 적어요 |
-| 1분쯤 기다린 뒤 `504 Gateway Time-out`, 기록에 `upstream timed out` | 뒤의 앱이 꺼져 있어요 | `docker compose ps`로 보고 `docker compose start menu` |
+| `502 Bad Gateway`, 기록에 `connect() failed (111: Connection refused)` | 주소는 찾았는데 그 포트에서 기다리는 앱이 없어요. `localhost`로 적었거나(컨테이너 안의 localhost는 nginx 자신이에요), 앱 포트가 다르거나, 앱이 오류로 죽었어요 | `proxy_pass http://menu/;`처럼 서비스 이름으로 적어요. 앱이 8000번에서 기다리면 `http://menu:8000/;`으로 적어요. `docker compose logs menu`로 앱도 봐요 |
+| 1분쯤 기다린 뒤 `504 Gateway Time-out`, 기록에 `upstream timed out`이나 `No route to host` | 앱 컨테이너가 꺼져 있어요. `No route to host`일 때는 번호가 502로 나와요 | `docker compose ps`로 보고 `docker compose start menu`. 켠 뒤에도 그대로면 `nginx -s reload`로 앱 주소를 다시 찾게 해요 |
 | `nginx: [emerg] unexpected "}" in /etc/nginx/conf.d/default.conf:11` | 알려 준 줄의 윗줄 끝에 `;`가 빠졌어요 | 알려 준 줄과 바로 윗줄을 같이 봐요 |
 | `nginx: [emerg] host not found in upstream "menuu"` | `proxy_pass`의 서비스 이름이 `compose.yaml`과 달라요 | 이름을 똑같이 고치고 `nginx -t`부터 다시 |
 | 오류는 없는데 앱이 `/menu/today`로 받아요 | `proxy_pass http://menu;`처럼 끝의 `/`가 없어요 | `proxy_pass http://menu/;` |
-| `Bind for 0.0.0.0:80 failed: port is already allocated` | 다른 컨테이너나 프로그램이 80번을 쓰고 있어요 | `docker ps`로 찾아 끄거나, `ports`를 `"8080:80"`으로 바꾸고 `localhost:8080/menu/`로 열어요 |
+| `Bind for 0.0.0.0:80 failed: port is already allocated` | 다른 컨테이너나 프로그램이 80번을 쓰고 있어요 | `docker ps`로 찾아 끄거나, `ports`를 `"8080:80"`으로 바꾸고 `localhost:8080/menu/`로 열어요. 끝의 `/`까지 적어요 |
 | `curl: (7) Failed to connect to localhost port 8001` | 앱 포트는 열지 않았어요. 정상이에요 | `localhost/menu/`로 nginx를 거쳐 들어가요 |
 | Git Bash에서 경로 앞에 `C:/Program Files/Git`이 붙어요 | Git Bash가 `/usr/...` 경로를 바꿨어요 | `export MSYS_NO_PATHCONV=1` |
+
+표의 1분은 nginx가 앱에 연결되기를 기다리는 기본 시간이에요([`proxy_connect_timeout`](https://nginx.org/en/docs/http/ngx_http_proxy_module.html) 60초, 2026-12-22 확인). 끝의 `/`가 필요한 까닭은 [nginx `location` 문서](https://nginx.org/en/docs/http/ngx_http_core_module.html)에 있어요.
 
 ## 강사용
 
@@ -375,7 +373,7 @@ nginx-basics-slides.html  배포용 HTML
 nginx-basics-slides.pdf   슬라이드 PDF
 ```
 
-검사, HTML, PDF를 만드는 공용 도구는 맨 위 [tools/](../tools)에 한 벌만 있어요. 명령은 이 폴더에서 쳐요. `demo.py`는 Docker 데몬이 있어야 하고, cafe 폴더의 컨테이너를 지우고 시작해요.
+검사, HTML, PDF를 만드는 공용 도구는 맨 위 [tools/](../tools)에 한 벌만 있어요. 명령은 이 폴더에서 쳐요. `demo.py`는 Docker 데몬이 있어야 해요. 그 컴퓨터의 모든 컨테이너와 안 쓰는 네트워크를 지우고 시작하니 연습용 환경에서만 돌려요.
 
 ```bash
 uv run -q --with pyte python tools/demo.py
@@ -386,8 +384,6 @@ node ../tools/export.js slides nginx-basics-slides.pdf
 ```
 
 출력은 Docker 29.9.3, Compose v5.7.1, nginx 1.31.10, curl 8.5.0에서 `/home/kim/cafe`를 두고 실행한 결과예요. 504는 nginx가 60초를 기다린 뒤에 나와서 demo.py가 1분쯤 걸려요.
-
-범위: `curl`, `location`과 `root`, `index`, `proxy_pass`와 끝의 `/`, 가장 길게 맞는 `location`, 서비스 여러 개인 `compose.yaml`과 `command`, `depends_on`, `docker exec 이름 명령`, `nginx -t`와 `nginx -s reload`, `docker compose logs`, `stop`, `start`, 포트를 안 적으면 80번을 다뤄요. HTTPS와 인증서, 도메인과 DNS, 로드 밸런싱, 캐시와 gzip, 보안 헤더, `proxy_set_header`, FastAPI 서버 켜기, Kubernetes는 다루지 않아요.
 
 </details>
 

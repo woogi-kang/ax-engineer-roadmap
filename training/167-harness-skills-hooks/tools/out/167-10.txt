@@ -1,0 +1,2 @@
+SECRET=수업용가짜값
+./.env:SECRET=수업용가짜값

@@ -1,14 +1,34 @@
 "use client";
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { RotateCcw, Presentation, Lightbulb, ListChecks } from "lucide-react";
+import { renderInline } from "@/lib/inline";
 
 export type Step = { cmd: string; out: string[]; cwd?: string; note?: string; ps?: string };
-export type ReplayView = { id: string; page?: number; title?: string; steps: Step[]; diff?: string };
+export type ReplayView = { id: string; page?: number; title?: string; steps: Step[]; diff?: string; nb?: boolean }; // nb면 노트북 셀이에요
 
 // 띄어쓰기 수와 앞뒤 빈칸은 보지 않아요.
 const same = (a: string, b: string) => a.trim().replace(/\s+/g, " ") === b.trim().replace(/\s+/g, " ");
 
 const SQL_KW = /^(SELECT|INSERT|INTO|VALUES|UPDATE|SET|DELETE|FROM|WHERE|AND|OR|NOT|NULL|IS|IN|AS|ON|JOIN|LEFT|RIGHT|INNER|OUTER|GROUP|BY|ORDER|HAVING|LIMIT|OFFSET|CREATE|TABLE|DATABASE|DROP|ALTER|ADD|PRIMARY|KEY|REFERENCES|FOREIGN|UNIQUE|DEFAULT|BEGIN|COMMIT|ROLLBACK|SHOW|USE|DESCRIBE|INDEX|VIEW|DISTINCT|COUNT|SUM|AVG|MIN|MAX|CASE|WHEN|THEN|ELSE|END|UNION|ALL|EXISTS|GRANT|EXPLAIN|ANALYZE|TRUNCATE|SERIAL|INT|INTEGER|TEXT|VARCHAR|BOOLEAN|DATE|TIMESTAMP|NUMERIC)$/i;
+
+const PY_KW = /^(?:and|as|break|class|continue|def|elif|else|except|False|finally|for|from|if|import|in|is|lambda|None|not|or|pass|raise|return|True|try|while|with|yield)$/;
+
+const PY_TOKEN = /(?<cm>#.*)|(?<str>[fr]?"""[\s\S]*?"""|[fr]?"(?:[^"\\\n]|\\.)*"|[fr]?'(?:[^'\\\n]|\\.)*')|(?<num>\b\d[\d_.]*)|(?<name>[A-Za-z_]\w*)(?=(?<call>\()?)/g;
+
+/** 노트북 셀의 파이썬 코드를 칠해요. */
+function paintPy(code: string): ReactNode {
+  const out: ReactNode[] = [];
+  let at = 0;
+  for (const m of code.matchAll(PY_TOKEN)) {
+    const g = m.groups!;
+    const c = g.cm ? "cm" : g.str ? "str" : g.num ? "num" : PY_KW.test(g.name) ? "kw" : g.call ? "fn" : "";
+    if (!c) continue;
+    out.push(code.slice(at, m.index), <span key={m.index} className={`t-${c}`}>{m[0]}</span>);
+    at = m.index + m[0].length;
+  }
+  out.push(code.slice(at));
+  return out;
+}
 
 /** 명령 한 줄을 VS Code처럼 칠해요. 셸이면 명령 이름, 옵션, 값, 설명을, SQL 프롬프트면 예약어와 값을 나눠요. */
 function paint(cmd: string, sql: boolean): ReactNode {
@@ -58,9 +78,11 @@ export default function ReplayCell({ cell }: { cell: ReplayView }) {
   const done = n >= steps.length;
   const last = steps[Math.min(n, steps.length - 1)] ?? steps[0];
   // ps는 mysql>, cafe=#처럼 클라이언트 프롬프트를 그대로 보여 줄 때 써요.
-  const prompt = (s: Step) => (s.ps ? `${s.ps} ` : `${s.cwd ? s.cwd + " " : ""}$ `);
+  const nb = !!cell.nb;
+  const word = nb ? "코드" : "명령";
+  const prompt = (s: Step) => (nb ? `[${steps.indexOf(s) + 1}] ` : s.ps ? `${s.ps} ` : `${s.cwd ? s.cwd + " " : ""}$ `);
   const multi = !!cur && cur.cmd.includes("\n");
-  const where = last?.ps ? last.ps.replace(/[=>#*!\s-]+$/, "") || "client" : `bash — ${last?.cwd ?? "~"}`;
+  const where = nb ? "노트북 · Python" : last?.ps ? last.ps.replace(/[=>#*!\s-]+$/, "") || "client" : `bash — ${last?.cwd ?? "~"}`;
   const count = steps.filter((s) => s.cmd).length;
   const passed = steps.slice(0, n).filter((s) => s.cmd).length;
 
@@ -98,7 +120,7 @@ export default function ReplayCell({ cell }: { cell: ReplayView }) {
             <i />
           </span>
           <span className="rp-where">{where}</span>
-          <span className="rp-n" aria-label={`명령 ${count}개 중 ${passed}개 쳤어요`}>
+          <span className="rp-n" aria-label={`${word} ${count}개 중 ${passed}개 쳤어요`}>
             {passed}/{count}
           </span>
         </div>
@@ -106,9 +128,9 @@ export default function ReplayCell({ cell }: { cell: ReplayView }) {
           {steps.slice(0, n).map((s, i) => (
             <Fragment key={i}>
               {s.cmd && (
-                <div className="rp-l">
+                <div className={nb ? "rp-l rp-nb" : "rp-l"}>
                   <span className="rp-p">{prompt(s)}</span>
-                  {paint(s.cmd, !!s.ps)}
+                  {nb ? <span>{paintPy(s.cmd)}</span> : paint(s.cmd, !!s.ps)}
                 </div>
               )}
               {s.out.map((l, j) => (
@@ -147,7 +169,7 @@ export default function ReplayCell({ cell }: { cell: ReplayView }) {
                       enter();
                     }
                   }}
-                  aria-label={`명령 ${passed + 1} 입력, 여러 줄이라 Ctrl+Enter로 실행`}
+                  aria-label={`${word} ${passed + 1} 입력, 여러 줄이라 Ctrl+Enter로 실행`}
                   autoCapitalize="off"
                   autoCorrect="off"
                   autoComplete="off"
@@ -161,8 +183,8 @@ export default function ReplayCell({ cell }: { cell: ReplayView }) {
                     setText(e.target.value);
                     setMiss(false);
                   }}
-                  placeholder="여기에 명령을 치고 Enter"
-                  aria-label={`명령 ${passed + 1} 입력, Enter로 실행`}
+                  placeholder={`여기에 ${nb ? "코드를" : "명령을"} 치고 Enter`}
+                  aria-label={`${word} ${passed + 1} 입력, Enter로 실행`}
                   autoCapitalize="off"
                   autoCorrect="off"
                   autoComplete="off"
@@ -174,12 +196,12 @@ export default function ReplayCell({ cell }: { cell: ReplayView }) {
           )}
           {miss && cur && (
             <div className="rp-l rp-err" role="status">
-              수업에서 친 명령과 달라요. 철자와 띄어쓰기를 확인해 봐요.
+              수업에서 친 {nb ? "코드와" : "명령과"} 달라요. 철자와 띄어쓰기를 확인해 봐요.
             </div>
           )}
         </div>
         <div className="rp-foot">
-          <span className="rp-hint">{done ? "" : multi ? "여러 줄 명령이에요. Ctrl+Enter(Mac은 Cmd+Enter)로 실행해요." : "프롬프트 뒤에 쳐 보고 Enter를 눌러요."}</span>
+          <span className="rp-hint">{done ? "" : multi ? `여러 줄 ${nb ? "코드예요" : "명령이에요"}. Ctrl+Enter(Mac은 Cmd+Enter)로 실행해요.` : nb ? "코드를 쳐 보고 Enter를 눌러요." : "프롬프트 뒤에 쳐 보고 Enter를 눌러요."}</span>
           <span className="rp-acts">
             {!done && (
               <button
@@ -191,7 +213,7 @@ export default function ReplayCell({ cell }: { cell: ReplayView }) {
                 }}
               >
                 <Lightbulb aria-hidden="true" />
-                명령 보기
+                {word} 보기
               </button>
             )}
             {!done && (
@@ -214,7 +236,7 @@ export default function ReplayCell({ cell }: { cell: ReplayView }) {
           </span>
         </div>
       </div>
-      {cell.diff && <p className="pc-diff">{cell.diff}</p>}
+      {cell.diff && <p className="pc-diff" dangerouslySetInnerHTML={{ __html: renderInline(cell.diff) }} />}
     </article>
   );
 }

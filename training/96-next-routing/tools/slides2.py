@@ -127,8 +127,8 @@ h_, im_ = crop_img("d_badge-overlay.png", (140, 165, 2060, 950), 640, 196, 1184,
 o.append(im_)
 o.append(tag(640, 196 + h_ + 50, "1 Issue를 누르면 나오는 창이에요. await params 줄을 가리켜요", GRAY, 2, 26, lead=False))
 o.append(caption(196 + h_ + 110, "await params로 주소 값을 기다리는 동안 보여 줄 화면이 없다는 뜻이에요", 3, x=640, w=1184, size=28))
-o.append(note(640, 196 + h_ + 170, 1184, "같은 폴더에 4강의 loading.tsx를 두면 사라져요. 오늘은 화면이 맞게 나오면 됐어요", PAGEC, 28, rise(4)))
-W("badge", o, "왼쪽 아래 1 Issue는 화면이 잘 나와도 뜨는 알림이에요. 2강에서 만든 프로젝트는 Cache Components라는 설정이 켜져 있어요. 이 설정에서는 await params처럼 주소의 값을 기다리는 줄이 있으면, 기다리는 동안 보여 줄 화면이 없다고 알려 줘요. 화면은 아메리카노가 맞게 나오고, 터미널에도 같은 문장이 찍혀요. 같은 폴더에 4강에서 배울 loading.tsx를 하나 두면 이 알림이 사라지는 것을 실제로 확인했어요. 오늘은 화면이 맞게 나오면 됐어요." + SHOT + " 오른쪽 창은 1 Issue를 눌러 연 Next.js 개발 도구 창을 실제로 찍은 그림에서 아래쪽 해결 방법 칸을 잘라 냈어요.")
+o.append(note(640, 196 + h_ + 170, 1184, "개발 서버에서는 화면이 나와도 npm run build는 멈춰요. 4강의 loading.tsx로 풀어요", PAGEC, 28, rise(4)))
+W("badge", o, "왼쪽 아래 1 Issue는 화면이 잘 나와도 뜨는 알림이에요. 2강에서 만든 프로젝트는 Cache Components라는 설정이 켜져 있어요. 이 설정에서는 await params처럼 주소의 값을 기다리는 줄이 있으면, 기다리는 동안 보여 줄 화면이 없다고 알려 줘요. 화면은 아메리카노가 맞게 나오고, 터미널에도 같은 문장이 찍혀요. 개발 서버라서 화면이 나오는 거예요. 이대로 npm run build를 치면 이 페이지에서 멈춰요. 같은 폴더에 4강에서 배울 loading.tsx를 하나 두면 알림도 사라지고 build도 끝까지 가요. 4강이 이 알림에서 시작하니 오늘은 그대로 두고 넘어가도 돼요. 지금 열어 보면 오류 창의 버전 옆에 (stale)이 붙어 있을 수 있어요. 더 새 버전의 Next.js가 나왔다는 표시라서 수업은 그대로 해도 돼요." + SHOT + " 오른쪽 창은 1 Issue를 눌러 연 Next.js 개발 도구 창을 실제로 찍은 그림에서 아래쪽 해결 방법 칸을 잘라 냈어요.")
 
 # =====================================================================================================================
 # Part 5: errors
@@ -220,7 +220,7 @@ items = [(0, "app", "open"), (1, "about", "open", DIRC), (2, "map", "open", DIRC
          (0, "data", "open"), (1, "menus.ts", "tsx")]
 tr, ys, th = tree(96, 196, 400, items, fs=24)
 o.append(tr)
-G = [("r_home", "app/page.tsx"), ("n_about", "app/about/page.tsx"), ("r_map", "app/about/map/page.tsx"), ("d_list", "app/menu/page.tsx"), ("r_1", "app/menu/[id]/page.tsx"), ("r_4", "app/menu/[id]/page.tsx")]
+G = [("r_home", "app/page.tsx"), ("nav_about", "app/about/page.tsx"), ("r_map", "app/about/map/page.tsx"), ("d_list", "app/menu/page.tsx"), ("r_1", "app/menu/[id]/page.tsx"), ("r_4", "app/menu/[id]/page.tsx")]
 cells = []
 for k, (shot, f_) in enumerate(G):
     x, y = 540 + (k % 3) * 430, 196 + (k // 3) * 390

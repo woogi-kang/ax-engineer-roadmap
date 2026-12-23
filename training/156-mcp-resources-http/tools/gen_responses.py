@@ -48,7 +48,7 @@ servers = [
 try:
     time.sleep(5)
     save("156-01", run([sys.executable, "http_client.py"]))
-    (SRC / "orders.json").unlink(missing_ok=True)
+    # README 순서대로 이어서 주문해요. http_client.py가 A1을 저장해 둬서 A2가 나와요.
     save("156-02", run([sys.executable, "two_servers.py"]))
     read_body = '{"jsonrpc":"2.0","id":1,"method":"resources/read","params":{"uri":"menu://today",' + META + "}}"
     save("156-03", curl("resources/read", "menu://today", read_body))

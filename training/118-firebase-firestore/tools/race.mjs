@@ -1,5 +1,5 @@
 // 관리자 두 명이 같은 순간에 메뉴를 더하면? 트랜잭션 없이 한 번, 트랜잭션으로 한 번 해 봐요.
-// 실행: node --env-file=.env.local race.mjs
+// 실행: node --env-file=.env.local scripts/race.mjs
 import { cert, initializeApp } from "firebase-admin/app";
 import { getFirestore } from "firebase-admin/firestore";
 
@@ -41,4 +41,7 @@ async function both(label, add) {
 await both("트랜잭션 없이", addPlain);
 await menusRef.doc("5").delete();
 await both("트랜잭션으로", addTx);
+// 실험으로 만든 5번과 6번을 지워요
+await menusRef.doc("5").delete();
+await menusRef.doc("6").delete();
 process.exit(0);

@@ -49,7 +49,7 @@ class SettlementReport:
 
 @dataclass(frozen=True)
 class PipelineResult:
-    status: str  # "PUBLISHED" | "DEFERRED" | "FAILED_DLQ"
+    status: str  # "PUBLISHED" | "DEFERRED" | "SUPERSEDED" | "FAILED_DLQ"
     published: bool
     from_cache: bool
     reason: str | None
@@ -182,6 +182,21 @@ class SettlementPipeline:
                     from_cache=True,
                     reason="idempotent_cache_hit",
                     report=cached,
+                )
+
+            # A revision that arrives after a newer one is already published must not
+            # report published=True, or the caller would send out the old numbers.
+            newer = conn.execute(
+                "SELECT revision FROM published_reports WHERE report_date = ? AND revision > ?",
+                (batch.report_date, batch.revision),
+            ).fetchone()
+            if newer is not None:
+                return PipelineResult(
+                    status="SUPERSEDED",
+                    published=False,
+                    from_cache=False,
+                    reason="newer_revision_published",
+                    report=None,
                 )
 
             # 3. Business-date filtering and expected row count validation

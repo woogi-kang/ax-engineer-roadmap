@@ -13,7 +13,6 @@
     "map",
     "analogy",
     "terms",
-    "terms2",
     "lifecycle",
     "s0-config",
     "s1-init",
@@ -42,14 +41,11 @@
     "reflog",
     "s18-revert",
     "reset-vs-revert",
-    "status-table",
     "err-lock",
-    "err-lock-fix",
     "err-nothing",
     "err-remote",
     "err-upstream",
     "err-rejected",
-    "err-rejected-fix",
     "cheatsheet"
   ],
   "sections": {
@@ -78,8 +74,8 @@
       "start": "undo-map"
     },
     "help": {
-      "description": "git status 읽기와 자주 나는 에러",
-      "start": "status-table"
+      "description": "자주 나는 에러와 push 거절",
+      "start": "err-lock"
     },
     "summary": {
       "description": "한 장 요약",

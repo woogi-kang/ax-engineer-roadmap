@@ -22,6 +22,19 @@ def tlines(text):
     return out
 
 
+def cells(t, n):
+    """t를 화면 폭 n칸마다 꺾어요. 한글은 두 칸이에요."""
+    import unicodedata
+    out, cur, w = [], "", 0
+    for ch in t:
+        c = 2 if unicodedata.east_asian_width(ch) in "WF" else 1
+        if w + c > n:
+            out.append(cur)
+            cur, w = "", 0
+        cur, w = cur + ch, w + c
+    return out + [cur]
+
+
 def sec_s(s):
     return f"{s / 1000:.1f}초"
 
@@ -55,16 +68,16 @@ o = [sec("why")] + head(P1, "관리자가 완료로 바꿔도 손님 화면은 �
 WC = (20, 90, 960, 160)
 sa = Shot(96, 196, 1300, "f119-admin-after", ADM, WC, tid="w-a")
 o.append(sa.html())
-o.append(box(1, *sa.rect((898, 178, 50, 36), 8), BRW, 4, 8))
+o.append(box(1, *sa.rect((909, 183, 35, 28), 8), BRW, 4, 8))
 o.append(tag(1440, 196 + sa.h / 2, "관리자: 1번을 완료로 바꿨어요", BRW, 1, 30, lead=False, w=384))
 sc = Shot(96, 500, 1300, "f119-my-after10s", MY, WC, tid="w-c")
 o.append(sc.html())
-o.append(box(2, *sc.rect((296, 180, 58, 30), 8), ERRC, 4, 8))
+o.append(box(2, *sc.rect((302, 182, 52, 26), 8), ERRC, 4, 8))
 o.append(tag(1440, 500 + 100, "손님: 10초 뒤에도 준비 중", ERRC, 2, 30, lead=False, w=384))
 o.append(shake(2, "w-c"))
 sr = Shot(96, 500, 1300, "f119-my-reload", MY, WC, tid="w-r", attrs=fade(3))
 o.append(sr.html())
-o.append(box(3, *sr.rect((292, 180, 40, 30), 8), BRW, 4, 8))
+o.append(box(3, *sr.rect((302, 182, 31, 26), 8), BRW, 4, 8))
 o.append(tag(1440, 500 + 200, "새로 고쳐야 완료가 보여요", BRW, 3, 30, lead=False, w=384))
 o.append(note(96, 830, 1728, "3강의 MyOrders는 화면을 열 때 getDocs로 한 번만 읽어요. 그 뒤에 바뀐 것은 몰라요.", INK, 30, fade(4)))
 W("why", o, "3강까지 만든 카페에서 두 창을 나란히 열어 봤어요. 왼쪽은 관리자 owner@example.com의 /admin/orders, 오른쪽은 손님 a@example.com의 /my-orders예요. 관리자가 1번 주문을 완료로 바꿨는데, 10초를 기다려도 손님 화면은 준비 중이에요. 손님이 새로 고쳐야 완료가 보여요. 3강의 MyOrders는 화면을 열 때 getDocs로 주문을 한 번 읽고 끝이라서, 그 뒤에 바뀐 것은 몰라요. 반대로 손님이 새 주문을 넣어도 관리자 화면에 바로 뜨지 않아요. 카페에서는 음료가 나왔는지, 새 주문이 들어왔는지 바로 알아야 해요." + LOCAL, ("p1", "왜 필요한가"))
@@ -129,7 +142,7 @@ o.append(tag(1390, ea.cy(5), "돌려받은 함수로 끊어요", AUTH, 3, 28))
 o.append(lspot_off(4))
 o.append(note(96, 196 + ea.h + 40, 1260, "첫 알림은 지금 내용이에요. 그다음부터는 문서가 바뀔 때마다 한 번씩 불려요.", INK, 30, fade(4)))
 o.append(why("onSnapshot(대상, 함수): 지켜보기를 시작하고, 끊는 함수를 돌려줘요."))
-W("mini1", o, "가장 작은 예제부터 봐요. scripts/listen-menu.mjs는 menus 컬렉션의 1번 문서를 지켜봐요. onSnapshot의 첫 칸은 지켜볼 대상, 둘째 칸은 바뀔 때마다 불릴 함수예요. Firestore 문서에 따르면 첫 호출은 지금 내용으로 바로 오고, 그다음부터는 내용이 바뀔 때마다 한 번씩 와요. onSnapshot은 구독을 끊는 함수를 돌려줘요. 여기서는 stop에 받아 두고, 세 번째 알림에서 stop()을 불러 끊어요. 파일 위쪽은 1강의 hello 스크립트처럼 에뮬레이터 8080에 붙는 세 줄이에요. 실습 파일은 tools/practice에 있어요.", ("p2", "가장 작은 예제"))
+W("mini1", o, "가장 작은 예제부터 봐요. scripts/listen-menu.mjs는 menus 컬렉션의 1번 문서를 지켜봐요. onSnapshot의 첫 칸은 지켜볼 대상, 둘째 칸은 바뀔 때마다 불릴 함수예요. Firestore 문서에 따르면 첫 호출은 지금 내용으로 바로 오고, 그다음부터는 내용이 바뀔 때마다 한 번씩 와요. onSnapshot은 구독을 끊는 함수를 돌려줘요. 여기서는 stop에 받아 두고, 세 번째 알림에서 stop()을 불러 끊어요. 파일 위쪽은 1강의 hello 스크립트처럼 에뮬레이터 8080에 붙는 세 줄이에요. 전체 코드는 README의 실습 2에 있어요.", ("p2", "가장 작은 예제"))
 
 o = [sec("mini2")] + head(P2, "다른 터미널에서 값을 바꾸면 바로 알림이 와요")
 lines = [("cmd", "node scripts/listen-menu.mjs")]
@@ -220,7 +233,7 @@ o.append(ea.under(2, kq, 'orderBy("id", "desc")', DATA, 4))
 o.append(ea.tint(3, ea.find("mutationFn"), 1, NXS, 0.3))
 o.append(note(96, 820, 1728, "완료로 바꾸기는 지금처럼 PATCH로 서버가 해요. invalidateQueries가 빠진 자리는 onSnapshot이 채워요.", INK, 28, fade(4)))
 o.append(why('orderBy("id", "desc"): 번호가 큰 주문부터 받아요.'))
-W("admin1", o, "components/OrderAdmin.tsx예요. 왼쪽 3강은 useQuery로 /api/orders를 받고, 완료로 바꾸면 invalidateQueries로 다시 받았어요. 오른쪽 4강은 useEffect 안에서 orders 컬렉션 전체를 orderBy id desc로 지켜봐요. 번호가 큰 주문, 즉 새 주문이 위에 와요. 여기서는 useEffect가 onSnapshot이 돌려준 끊는 함수를 그대로 돌려줘요. 그래서 화면을 떠나면 구독이 끊겨요. 완료로 바꾸기는 그대로 useMutation과 PATCH예요. 서버의 Admin SDK가 문서를 고치면 onSnapshot이 바뀐 문서를 받아서 화면을 다시 그려요. 그래서 invalidateQueries가 필요 없어졌어요. /admin/orders page의 prefetchQuery와 HydrationBoundary도 지웠어요." + PRET)
+W("admin1", o, "components/OrderAdmin.tsx예요. 왼쪽 3강은 useQuery로 /api/orders를 받고, 완료로 바꾸면 invalidateQueries로 다시 받았어요. 오른쪽 4강은 useEffect 안에서 orders 컬렉션 전체를 orderBy id desc로 지켜봐요. 번호가 큰 주문, 즉 새 주문이 위에 와요. 여기서는 useEffect가 onSnapshot이 돌려준 끊는 함수를 그대로 돌려줘요. 그래서 화면을 떠나면 구독이 끊겨요. 완료로 바꾸기는 그대로 useMutation과 PATCH예요. 서버의 Admin SDK가 문서를 고치면 onSnapshot이 바뀐 문서를 받아서 화면을 다시 그려요. 그래서 invalidateQueries가 필요 없어졌어요. 3강에서는 누구나 여는 화면이라 주문한 사람을 뺐는데, 4강은 관리자만 읽으니 다시 보여 줘요. /admin/orders page의 prefetchQuery와 HydrationBoundary도 지웠어요." + PRET)
 
 o = [sec("live")] + head(P3, "관리자가 누르면 두 화면이 새로 고치지 않고 바뀌어요")
 sa0 = rows_shot(96, 196, 840, "f120-admin-before", ADM, 330, tid="l-a0")
@@ -373,19 +386,20 @@ W("api", o, "proxy는 화면을 열 때 막아요. 하지만 Server Action과 AP
 o = [sec("get")] + head(P3, "누구나 모든 주문을 받던 GET /api/orders를 지웠어요")
 g1 = tlines(R["curl119"])
 g1 = [("ok", t) if k == "err" or t == "200" else (k, t) for k, t in g1]
+g1 = [(k, l) for k, t in g1 for l in (cells(t, 106) if k == "out" else [t])]  # 한 줄짜리 JSON을 터미널 폭에서 꺾어요
 th, hh, tc = term(96, 196, 1728, [("dim", "# 3강, 로그인 없이")] + g1, 26, "터미널 · 3강", tid="g-t")
 o.append(th)
-o.append(box(1, 96 + 18, tc(4) - 22, 1200, 2 * 39 + 4, ERRC, 4, 8))
-o.append(tag(96, 196 + hh + 50, "로그인하지 않아도 모든 손님의 이메일과 주문이 나왔어요.", ERRC, 1, 30, lead=False, w=1728))
+o.append(box(1, 96 + 18, tc(4) - 22, 1692, 3 * 39 + 4, ERRC, 4, 8))
+o.append(tag(96, 196 + hh + 50, "로그인하지 않아도 모든 주문이 나왔어요. 이메일은 뺐지만 무엇이 몇 잔 팔렸는지 누구나 봐요.", ERRC, 1, 30, lead=False, w=1728))
 g2 = [("ok", t) if k == "err" else (k, t) for k, t in tlines(R["curl120"])]
 th2, hh2, tc2 = term(96, 196 + hh + 120, 1290, [("dim", "# 4강, 같은 명령")] + g2, 26, "터미널 · 4강", attrs=rise(2))
 o.append(th2)
 o.append(tag(1420, tc2(2), "405: 이 주소에 GET이 없어요", BRW, 2, 30, w=404))
 o.append(note(96, 196 + hh + 150 + hh2, 1728, "관리자 화면은 이제 브라우저가 규칙을 거쳐 직접 읽어요. fetchOrders도 지웠어요.", SUB, 28, fade(3)))
-W("get", o, "Next.js 17강부터 주문 목록은 GET /api/orders로 받았어요. 3강에서 이 주소를 로그인 없이 curl로 열어 봤어요. 상태 코드는 200이고, jq로 번호, 손님 이메일, 금액, 상태만 골라 보니 모든 손님의 주문이 나왔어요. 실제 응답에는 손님 uid와 담은 메뉴, 주문 시각도 들어 있어요. 화면은 proxy로 막아도 API 주소가 열려 있으면 누구나 볼 수 있었던 거예요. 4강에서는 관리자 화면이 브라우저에서 규칙을 거쳐 orders를 직접 읽으니 이 GET이 필요 없어요. GET 함수와 lib/order-api.ts의 fetchOrders를 지웠어요. 같은 명령에 405가 와요. 405는 그 주소에 그 메서드가 없다는 뜻이에요. 주문 넣기 POST는 남아 있어요." + LOCAL)
+W("get", o, "Next.js 17강부터 주문 목록은 GET /api/orders로 받았어요. 3강에서 이 주소를 로그인 없이 curl로 열어 봤어요. 상태 코드는 200이고 모든 손님의 주문이 나왔어요. 3강에서 손님 이메일과 uid는 빼 두었지만, 무엇이 몇 잔 팔렸고 어떤 주문이 밀려 있는지는 그대로 보여요. 화면은 proxy로 막아도 API 주소가 열려 있으면 누구나 볼 수 있었던 거예요. 4강에서는 관리자 화면이 브라우저에서 규칙을 거쳐 orders를 직접 읽으니 이 GET이 필요 없어요. GET 함수와 lib/order-api.ts의 fetchOrders를 지웠어요. 같은 명령에 405가 와요. 405는 그 주소에 그 메서드가 없다는 뜻이에요. 주문 넣기 POST는 남아 있어요." + LOCAL)
 
 o = [sec("storage")] + head(P3, "메뉴 사진은 Storage 대신 public/images에 둬요")
-o.append(pending(96, 196, 1000, 640, "console-storage-blaze.png", "console.firebase.google.com/project/…/storage", "Spark 프로젝트에서 빌드 > Storage를 눌렀을 때 Blaze로 업그레이드하라는 화면"))
+o.append(pending(96, 196, 1000, 640, "console-storage-blaze.png", "console.firebase.google.com/project/…/storage", "Spark 프로젝트에서 Databases & Storage > Storage([TK: 콘솔의 한국어 메뉴 이름])를 눌렀을 때 Blaze로 업그레이드하라는 화면"))
 o.append(tag(1150, 240, "Cloud Storage for Firebase는 이제 Blaze 요금제가 필요해요(1강).", FIRE, 1, 30, lead=False, w=674))
 o.append(note(1150, 400, 674, "Blaze는 쓴 만큼 내는 요금제라 결제 카드를 등록해야 해요. 이 과정은 무료 Spark로 끝까지 가요.", SUB, 28, fade(2)))
 o.append(note(1150, 590, 674, "사진은 가게 주인이 미리 준비한 몇 장이에요. public/images에 두고, Firestore에는 경로만 적어요.", INK, 28, fade(3)))
@@ -469,8 +483,8 @@ for k, (name, v, c) in enumerate([("정리 함수 있음", CNT["after"], BRW), (
     o.append(p(f"position:absolute;left:{x}px;top:258px;width:300px;font-family:{MONO};font-size:150px;font-weight:900;line-height:1.4;color:{c}", str(v), COUNT(3, 900)))
     o.append(p(f"position:absolute;left:{x}px;top:484px;width:300px;font-size:26px;color:{SUB}", "번 불렸어요", fade(3)))
 o.append(note(1160, 560, 664, "화면은 떠났는데 구독은 남아 있어요. 개발 모드는 효과를 한 번 더 실행해서 들어올 때마다 2개씩 쌓였어요.", INK, 26, fade(4)))
-o.append(note(1160, 760, 664, "남은 구독마다 같은 문서를 따로 받고, 클라우드에서는 따로 읽기로 세요.", ERRC, 26, fade(5)))
-W("er1", o, "첫 번째 함정은 정리 함수를 빠뜨리는 거예요. MyOrders에서 정리 함수를 돌려주는 return 줄을 지운 변형을 만들고, 알림 함수 안에 console.log를 넣어 불린 횟수를 셌어요. 손님 a로 메뉴와 내 주문을 다섯 번 오간 뒤 서버에서 주문 하나의 상태를 바꿨어요. 정리 함수가 있으면 알림이 1번 불려요. 정리 함수가 없으면 12번 불렸어요. 화면을 떠나도 구독은 남아 있어서, 들어올 때마다 쌓였어요. 개발 모드의 React는 효과를 한 번 실행하고 정리한 뒤 다시 실행해서, 정리 함수가 없으면 들어올 때마다 2개씩 남아요. 여섯 번 들어왔으니 12개예요. 남은 구독마다 같은 변경을 따로 받으니 클라우드에서는 그만큼 읽기로 세요." + LOCAL, ("p5", "오류와 함정"))
+o.append(note(1160, 760, 664, "아무도 안 보는 화면의 변경까지 계속 받아요. 클라우드에서는 그것도 읽기로 세요.", ERRC, 26, fade(5)))
+W("er1", o, "첫 번째 함정은 정리 함수를 빠뜨리는 거예요. MyOrders에서 정리 함수를 돌려주는 return 줄을 지운 변형을 만들고, 알림 함수 안에 console.log를 넣어 불린 횟수를 셌어요. 손님 a로 메뉴와 내 주문을 다섯 번 오간 뒤 서버에서 주문 하나의 상태를 바꿨어요. 정리 함수가 있으면 알림이 1번 불려요. 정리 함수가 없으면 12번 불렸어요. 화면을 떠나도 구독은 남아 있어서, 들어올 때마다 쌓였어요. 개발 모드의 React는 효과를 한 번 실행하고 정리한 뒤 다시 실행해서, 정리 함수가 없으면 들어올 때마다 2개씩 남아요. 여섯 번 들어왔으니 12개예요. 같은 쿼리의 구독은 SDK가 서버와 연결 하나로 묶어 받아서 읽기까지 12배가 되지는 않아요. 대신 내 주문을 떠난 뒤에도 바뀐 문서를 계속 받고, 클라우드에서는 그것도 읽기로 세요." + LOCAL, ("p5", "오류와 함정"))
 
 o = [sec("er2")] + head(P5, "표시를 붙여도 지금 토큰으로는 permission-denied예요")
 ct = R["claim-token"].split("\n")
@@ -528,15 +542,15 @@ o.append(note(96, 196 + sh.h + 40, 1100, "Emulator UI의 Authentication 탭에�
 W("rt2", o, "새 직원이 들어왔어요. 직원이 /login에서 staff@example.com으로 가입하면 Emulator UI의 Authentication 탭에 계정이 보여요. 사장님은 터미널에서 make-admin.mjs staff@example.com을 실행해요. 직원은 로그아웃했다가 다시 로그인해야 관리자 화면이 열려요. 5파트에서 본 것처럼 표시를 붙여도 지금 토큰에는 없기 때문이에요. 직원이 그만두면 admin을 빼야 해요. 이 덱의 스크립트는 붙이기만 하니, 빼는 스크립트를 따로 만들거나 계정을 지워요. 표시를 빼도 이미 만든 세션 쿠키는 만료될 때까지 남아 있으니 주의해요. 3강의 세션 쿠키는 5일짜리예요." + LOCAL)
 
 o = [sec("rt3")] + head(P6, "클라우드 프로젝트에서는 규칙을 배포하고 읽기 사용량을 봐요")
-o.append(pending(96, 196, 1000, 640, "console-firestore-usage.png", "console.firebase.google.com/project/…/firestore/usage", "Firestore Database > 사용량 탭에서 하루 읽기 횟수 그래프가 보이는 화면"))
+o.append(pending(96, 196, 1000, 640, "console-firestore-usage.png", "console.firebase.google.com/project/…/firestore/usage", "Databases & Storage > Firestore의 Usage([TK: 콘솔의 한국어 메뉴 이름])에서 하루 읽기 횟수 그래프가 보이는 화면"))
 items = [("규칙", "firestore.rules를 바꾸면 npx firebase deploy --only firestore:rules로 올려요. 에뮬레이터는 저장하면 바로 다시 읽었어요.", FIRE),
          ("make-admin", ".env.local에 실제 서비스 계정 키를 넣고 실행해요. 에뮬레이터 주소 두 줄은 빼요.", AUTH),
-         ("읽기", "왼쪽 사용량 탭에서 하루 읽기가 5만 번에 가까운지 봐요.", DATA)]
+         ("읽기", "왼쪽 Usage 화면에서 하루 읽기가 5만 번에 가까운지 봐요.", DATA)]
 for k, (t, d, c) in enumerate(items):
     y = 210 + k * 220
     o.append(p(f"position:absolute;left:1150px;top:{y}px;font-size:32px;font-weight:900;color:{c}", t, fade(k + 1)))
     o.append(p(f"position:absolute;left:1150px;top:{y + 50}px;width:674px;font-size:26px;line-height:1.45;color:{INK};word-break:keep-all", d, fade(k + 1)))
-W("rt3", o, "실제 Firebase 프로젝트에서 달라지는 점이에요. 에뮬레이터는 firestore.rules를 저장하면 바로 다시 읽었지만, 클라우드는 npx firebase deploy --only firestore:rules로 규칙을 올려야 바뀌어요. make-admin은 .env.local에 실제 서비스 계정 키를 넣고 실행해요. 이때 에뮬레이터 주소를 가리키는 FIRESTORE_EMULATOR_HOST와 FIREBASE_AUTH_EMULATOR_HOST 두 줄은 빼야 실제 프로젝트로 가요. 비공개 키는 슬라이드나 저장소에 올리지 않아요. 읽기 횟수는 콘솔의 Firestore Database 사용량 탭에서 봐요. 점선 칸이 그 화면 자리예요." + PEND)
+W("rt3", o, "실제 Firebase 프로젝트에서 달라지는 점이에요. 에뮬레이터는 firestore.rules를 저장하면 바로 다시 읽었지만, 클라우드는 npx firebase deploy --only firestore:rules로 규칙을 올려야 바뀌어요. make-admin은 .env.local에 실제 서비스 계정 키를 넣고 실행해요. 이때 에뮬레이터 주소를 가리키는 FIRESTORE_EMULATOR_HOST와 FIREBASE_AUTH_EMULATOR_HOST 두 줄은 빼야 실제 프로젝트로 가요. 비공개 키는 슬라이드나 저장소에 올리지 않아요. 읽기 횟수는 콘솔 Firestore의 Usage 화면에서 봐요. 이 화면의 숫자는 어림값이고, 청구할 때 세는 숫자와 조금 다를 수 있어요. 점선 칸이 그 화면 자리예요." + PEND)
 
 # =====================================================================================================================
 # wrap
@@ -630,8 +644,8 @@ deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-17T05:00:00Z"}, "lists
         "designSystems": []}
 with open(os.path.join(OUT, "deck.json"), "w") as f:
     json.dump(deck, f, ensure_ascii=False, indent=2)
-pend = [{"slide": page["storage"], "file": "console-storage-blaze.png", "what": "Spark 프로젝트에서 Storage를 눌렀을 때 Blaze로 업그레이드하라는 화면", "where": "Firebase 콘솔 > 빌드 > Storage"},
-        {"slide": page["rt3"], "file": "console-firestore-usage.png", "what": "하루 읽기 횟수 그래프", "where": "Firebase 콘솔 > 빌드 > Firestore Database > 사용량 탭"}]
+pend = [{"slide": page["storage"], "file": "console-storage-blaze.png", "what": "Spark 프로젝트에서 Storage를 눌렀을 때 Blaze로 업그레이드하라는 화면", "where": "Databases & Storage > Storage ([TK: 콘솔의 한국어 메뉴 이름])"},
+        {"slide": page["rt3"], "file": "console-firestore-usage.png", "what": "하루 읽기 횟수 그래프", "where": "Databases & Storage > Firestore > Usage ([TK: 콘솔의 한국어 메뉴 이름])"}]
 with open(os.path.join(HERE, "out", "pending_shots.json"), "w") as f:
     json.dump(pend, f, ensure_ascii=False, indent=1)
 print(len(ORDER), "slides")

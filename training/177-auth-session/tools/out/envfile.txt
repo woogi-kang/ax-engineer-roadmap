@@ -1,0 +1,3 @@
+$ sed "s/=[0-9a-f]\{64\}$/=(64글자)/" .env
+SESSION_SECRET=(64글자)
+ADMIN_USER_ID=boss

@@ -121,7 +121,7 @@ o.append(bb.html())
 o.append(ring(3, *bb.rect(domr("d_ra", "h2", "라떼"), 10), SRV, 6))
 o.append(card(96, 560, 1040, 250, p(f"font-size:28px;line-height:1.55;color:{INK};word-break:keep-all", "주소에 검색어를 실은 건 새로 고침이나 친구가 열 때와 같아요. 서버가 걸러서 HTML을 보냈어요")
          + p(f"margin-top:14px;font-family:{MONO};font-size:24px;color:{SUB}", "curl -G --data-urlencode \"q=라\" → /menu?q=%EB%9D%BC"), 4, SRV))
-W("min2", o, "page를 저장하고 1장과 같은 명령으로 받아 봐요. 이번에는 라떼 하나만 와요. 브라우저로 같은 주소를 열어도 라떼 카드 하나예요. 위의 입력칸에도 라가 들어 있는데, 그건 4파트에서 만드는 MenuFilter예요. curl의 -G와 --data-urlencode는 한글 검색어를 %로 바꿔 주소 뒤에 붙여 보내요. 까닭은 31쪽에서 봐요." + TERM + SHOT)
+W("min2", o, "page를 저장하고 4쪽과 같은 명령으로 받아 봐요. 이번에는 라떼 하나만 와요. 브라우저로 같은 주소를 열어도 라떼 카드 하나예요. 위의 입력칸에도 라가 들어 있는데, 그건 4파트에서 만드는 MenuFilter예요. curl의 -G와 --data-urlencode는 한글 검색어를 %로 바꿔 주소 뒤에 붙여 보내요. 까닭은 31쪽에서 봐요." + TERM + SHOT)
 
 o = [sec("min3")] + head(P2, "맞는 메뉴가 없으면 빈 화면 대신 문구를 보여 줘요")
 i2 = next(i for i, l in enumerate(PAGE) if "list.length === 0" in l)
@@ -307,20 +307,34 @@ o.append(p(f"position:absolute;left:1000px;top:790px;font-family:{MONO};font-siz
 o.append(why("검색칸은 replace예요. 다른 페이지로 옮겨 갈 때는 Link나 push가 어울려요", 5))
 W("back", o, "router에는 주소를 바꾸는 메서드가 둘 있어요. 홈에서 메뉴를 누르고 모, 모카를 쳤어요. push로 바꾸면 글자마다 기록이 한 칸씩 쌓여서, 뒤로 가기를 누를 때마다 /menu?q=모, /menu, 홈으로 한 칸씩 돌아가요. 손님은 글자가 하나씩 지워지는 걸 보게 돼요. replace는 지금 칸을 바꿔요. 몇 글자를 쳐도 기록은 하나라 뒤로 가기 한 번이면 메뉴에 오기 전 홈으로 가요. 그래서 검색칸에는 replace를 써요." + " 두 줄의 주소는 홈에서 메뉴를 누르고 모, 모카를 친 뒤 실제 Chromium에서 뒤로 가기를 눌러 읽은 주소예요. 쌓인 기록 그림은 그 주소로 그린 그림이에요(replace 쪽에서 /menu 칸은 모카 주소로 바뀌어 있어요).")
 
-o = [sec("default")] + head(P4, "주소에 든 값을 defaultValue로 입력칸과 정렬 상자에 채워요")
-idf = [i for i, l in enumerate(FILT) if "defaultValue" in l]
-ia = next(i for i, l in enumerate(FILT) if "<input" in l)
-edv = ed(FILT[ia:ia + 12], "components/MenuFilter.tsx", left=96, top=196, w=1000, fs=24, start=ia + 1)
+o = [sec("default")] + head(P4, "주소의 값을 칸에 채우고, 주소가 바뀌면 칸도 따라가요")
+edv = ed(['const q = searchParams.get("q") ?? "";',
+          'const input = useRef<HTMLInputElement>(null);',
+          '',
+          'useEffect(() => {',
+          '  if (input.current && input.current !== document.activeElement) {',
+          '    input.current.value = q;',
+          '  }',
+          '}, [q]);',
+          '',
+          '<input ref={input} defaultValue={q} />',
+          '<select value={searchParams.get("sort") ?? ""}>'], "components/MenuFilter.tsx", left=96, top=196, w=1040, fs=22, path="next-cafe › components › MenuFilter.tsx · 칸을 채우는 줄만")
 o.append(edv.html())
-for k, li in enumerate([edv.find("defaultValue", 0), edv.find("defaultValue", 1)]):
-    o.append(edv.under(1 + k, li, edv.lines[li].strip(), URLC))
-bd = Browser(1180, 196, 644, "d_newtab", url=LH + "/menu?q=라&sort=price-asc", h_css=360, attrs=rise(3))
+o.append(edv.under(1, 9, "defaultValue={q}", URLC))
+o.append(edv.under(1, 10, 'value={searchParams.get("sort") ?? ""}', URLC))
+o.append(edv.tint(4, 3, 5, CLI, 0.22))
+yt = 196 + edv.h + 34
+o.append(p(f"position:absolute;left:96px;top:{yt}px;font-size:26px;font-weight:700;color:{INK};white-space:nowrap", "라를 친 채 메뉴 링크를 눌러 /menu로 가면", fade(3)))
+for k, (a_, b_, c, n) in enumerate([("defaultValue만 있을 때", "입력칸에 라가 남아요", ERRC, 3), ("useEffect를 더하면", "입력칸도 비워져요", CLI, 4)]):
+    o.append(f'<div{rise(n)} style="position:absolute;left:96px;top:{yt + 50 + k * 66}px;width:1040px;height:66px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
+             + p(f"width:420px;flex:none;font-size:26px;color:{SUB}", a_) + p(f"flex:1;font-size:28px;font-weight:700;color:{c}", b_) + '</div>')
+bd = Browser(1180, 196, 644, "d_newtab", url=LH + "/menu?q=라&sort=price-asc", h_css=360, attrs=rise(2))
 o.append(bd.html())
-o.append(box(4, *bd.rect(SP["d_newtab"]["dom"]["input"][0]["rect"], 6), URLC, 5, 10))
-o.append(box(4, *bd.rect(SP["d_newtab"]["dom"]["select"][0]["rect"], 6), URLC, 5, 10))
-o.append(tag(1180, 196 + bd.h + 44, "새 탭에 주소만 붙여 넣었어요", URLC, 3, 26, lead=False))
-o.append(why("value를 쓰면 useState도 같이 만들어야 해요. 처음 값만 넣을 때는 defaultValue예요", 5))
-W("default", o, "주소를 새 탭에 붙여 넣으면 입력칸과 정렬 상자에도 그 값이 들어 있어야 해요. 그래서 defaultValue에 searchParams.get(\"q\")를 넣어요. 값이 없으면 get이 null을 주니 자바스크립트 11강에서 배운 ?? \"\"로 빈 글자를 넣어요. 정렬 상자도 같아요. React 9강에서 입력칸에 value와 onChange를 짝으로 쓰면 useState가 있어야 했죠. 여기서는 처음 값만 넣고 그다음은 손님이 치는 대로 두면 되니 defaultValue예요. 오른쪽은 새 탭에서 /menu?q=라&sort=price-asc를 연 화면이에요." + SHOT)
+o.append(box(2, *bd.rect(SP["d_newtab"]["dom"]["input"][0]["rect"], 6), URLC, 5, 10))
+o.append(box(2, *bd.rect(SP["d_newtab"]["dom"]["select"][0]["rect"], 6), URLC, 5, 10))
+o.append(tag(1180, 196 + bd.h + 44, "새 탭에 주소만 붙여 넣었어요", URLC, 2, 26, lead=False))
+o.append(why("치는 중인 칸(document.activeElement)은 건너뛰어요. 친 글자를 덮어쓰지 않아요", 5))
+W("default", o, "주소를 새 탭에 붙여 넣으면 입력칸과 정렬 상자에도 그 값이 들어 있어야 해요. 그래서 입력칸은 defaultValue에 주소의 q를 넣어요. 값이 없으면 get이 null을 주니 자바스크립트 11강에서 배운 ?? \"\"로 빈 글자를 넣어요. 그런데 defaultValue는 칸을 처음 만들 때 한 번만 쓰여요. 라를 친 채 메뉴 링크를 눌러 /menu로 가면 메뉴는 넷이 나오는데 입력칸에는 라가 남아요. 그래서 q가 바뀔 때마다 useEffect로 입력칸에 다시 넣어요. useRef는 화면의 그 칸을 가리키는 손잡이예요. 정렬 상자는 고를 때만 바뀌니 value로 주소에 바로 묶어요. 오른쪽은 새 탭에서 /menu?q=라&sort=price-asc를 연 화면이에요." + SHOT)
 
 o = [sec("link")] + head(P4, "Link에 주소를 적으면 검색 결과로 바로 보내요")
 LA = [tsx_lines(['<Link href={{ pathname: "/menu", query: { q: "모카" } }}>'])[0], "&#160;&#160;" + tsx_lines(["모카 보러 가기"])[0], tsx_lines(["</Link>"])[0],
@@ -332,8 +346,9 @@ ta, tah, tal = term(96, 196 + clh + 30, 1100, trunc([("cmd", "curl -s http://loc
 o.append(ta)
 o.append(underline(2, 96 + 24 + tw(ANC[0][:ANC[0].index('href=')], 19), 96 + 24 + tw(ANC[0][:ANC[0].index('">')], 19), tal(1) + 14, URLC, 4))
 o.append(tag(96, 196 + clh + 30 + tah + 44, "객체로 적으면 한글을 %로 바꿔 줘요", URLC, 2, 26, lead=False))
+o.append(tag(96, 196 + clh + 30 + tah + 100, 'page.tsx 맨 위에 import Link from "next/link"; 줄도 있어야 해요', INK, 2, 26, lead=False))
 bl = Browser(1260, 196, 564, "vlink_home", url=LH, h_css=680, attrs=rise(3))
 o.append(bl.html())
 o.append(box(4, *bl.rect(domr("vlink_home", "a", "모카 보러"), 6), URLC, 5, 8))
 o.append(tag(1260, 196 + bl.h + 40, f"누르면 {U(SP['vlink_moka']['url'])}, 모카 하나", URLC, 4, 24, lead=False))
-W("link", o, "다른 페이지에서 검색 결과로 바로 보내려면 3강의 Link에 주소를 적어요. 홈의 오늘의 추천 아래에 둘을 붙였어요. href에 객체로 pathname과 query를 적으면 Next.js가 한글을 %로 바꿔 주소를 만들어 줘요. 글자로 직접 적어도 돼요. 받은 HTML의 a 태그를 보면 /menu?q=%EB%AA%A8%EC%B9%B4와 /menu?sort=price-asc가 들어 있어요. 모카 보러 가기를 누르면 /menu?q=모카로 가서 모카 카드 하나만 나와요." + TERM + SHOT + " 코드 칸은 className을 빼고 줄여 보여 줘요.")
+W("link", o, "다른 페이지에서 검색 결과로 바로 보내려면 3강의 Link에 주소를 적어요. 홈의 오늘의 추천 아래에 둘을 붙였어요. app/page.tsx에서 Link를 처음 쓰니 파일 맨 위에 import Link from \"next/link\"; 줄도 더해요. 빠뜨리면 홈이 오류 화면이 돼요. href에 객체로 pathname과 query를 적으면 Next.js가 한글을 %로 바꿔 주소를 만들어 줘요. 글자로 직접 적어도 돼요. 받은 HTML의 a 태그를 보면 /menu?q=%EB%AA%A8%EC%B9%B4와 /menu?sort=price-asc가 들어 있어요. 모카 보러 가기를 누르면 /menu?q=모카로 가서 모카 카드 하나만 나와요." + TERM + SHOT + " 코드 칸은 className을 빼고 줄여 보여 줘요.")

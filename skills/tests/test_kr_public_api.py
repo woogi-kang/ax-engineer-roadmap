@@ -59,7 +59,7 @@ def test_nts_biz_replay_distinguishes_active_and_closed() -> None:
     assert active.records[0].fields["b_stt"] == "계속사업자"
     assert active.records[0].fields["risk_flag"] == "정상"
 
-    closed = registry.query_connector("kr_nts_biz", query="314-86-54321", mode="replay")
+    closed = registry.query_connector("kr_nts_biz", query="314-86-54320", mode="replay")
     assert closed.records[0].fields["b_stt"] == "폐업자"
     assert "주의" in closed.records[0].fields["risk_flag"]
 

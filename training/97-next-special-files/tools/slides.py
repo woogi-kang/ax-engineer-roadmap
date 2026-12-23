@@ -117,7 +117,7 @@ for k, (kind, txt) in enumerate([("layout", "틀은 늘 바깥에 있어요"), (
                                  ("not-found", "notFound()를 부르면 대신 보여요"), ("page", "다 되면 이 화면이 보여요")]):
     o.append(p(f"position:absolute;left:{TX}px;top:{236 + k * 140}px;width:564px;font-size:30px;font-weight:700;line-height:1.4;color:{FC[kind]}", e(txt), fade(1 + k)))
 o.append(p(f"position:absolute;left:{TX}px;top:{236 + 5 * 140}px;width:564px;font-size:24px;line-height:1.4;color:{GRAY}", "공식 문서 project-structure의 Component hierarchy 순서예요", fade(6)))
-W("big2", o, "Next.js는 한 폴더의 특수 파일을 이 순서로 겹쳐요. 맨 바깥이 layout, 그 안에 error, 그 안에 loading, 그 안에 not-found, 가장 안쪽이 page예요. 28에서 들여쓰기를 상자 안의 상자로 읽었던 것과 같아요. 바깥 상자는 안쪽에서 생긴 일을 받아요. 그래서 page가 데이터를 기다리면 loading이 그 자리를 채우고, page에서 오류가 나면 error가 받아요. layout은 error보다 바깥이라 실패해도 메뉴 줄은 남아요. 이 순서는 Next.js 16.5.1에 들어 있는 공식 문서 project-structure의 Component hierarchy를 그대로 옮긴 거예요.")
+W("big2", o, "Next.js는 한 폴더의 특수 파일을 이 순서로 겹쳐요. 맨 바깥이 layout, 그 안에 error, 그 안에 loading, 그 안에 not-found, 가장 안쪽이 page예요. 파이썬 프로그래밍 17강에서 들여쓰기를 상자 안의 상자로 읽었던 것과 같아요. 바깥 상자는 안쪽에서 생긴 일을 받아요. 그래서 page가 데이터를 기다리면 loading이 그 자리를 채우고, page에서 오류가 나면 error가 받아요. layout은 error보다 바깥이라 실패해도 메뉴 줄은 남아요. 이 순서는 Next.js 16.5.1에 들어 있는 공식 문서 project-structure의 Component hierarchy를 그대로 옮긴 거예요.")
 
 # =====================================================================================================================
 # Part 2: page and layout
@@ -232,7 +232,7 @@ o.append(cursor_off(3))
 bi = bshot(1064, 196, 760, "slow_issue", "localhost:3000/menu", h_css=440, y0=98, attrs=rise(3))
 o.append(bi.html())
 o.append(p(f"position:absolute;left:1064px;top:{196 + bi.h + 24}px;width:760px;font-size:26px;font-weight:700;line-height:1.45;color:{INK}", "개발 서버는 '1 Issue'로 알려요. Suspense로 감싸라고 해요", fade(3)))
-W("lo1", o, "메뉴 page가 2초를 기다리게 됐어요. 홈에서 메뉴를 눌러 봐요. 2초 동안 화면이 홈 그대로예요. 손님은 눌렸는지 몰라서 또 누르거나 떠나요. 개발 서버는 왼쪽 아래에 1 Issue를 띄워요. 눌러 보면 Next.js encountered uncached data during prerendering이라고 하고, 고치는 법으로 Suspense로 감싸라고 해요. 3강의 상세 페이지에 떠 있던 배지도 같은 까닭이에요. create-next-app 16.5.1의 추천 설정은 Cache Components가 켜져 있어서, 기다리는 page를 그냥 두면 이렇게 알려 줘요." + SHOT + OVL)
+W("lo1", o, "메뉴 page가 2초를 기다리게 됐어요. 홈에서 메뉴를 눌러 봐요. 2초 동안 화면이 홈 그대로예요. 손님은 눌렸는지 몰라서 또 누르거나 떠나요. 개발 서버는 왼쪽 아래에 1 Issue를 띄워요. 눌러 보면 Next.js encountered uncached data during prerendering이라고 하고, 고치는 법으로 Suspense로 감싸라고 해요. 3강의 상세 페이지에 떠 있던 배지도 같은 까닭이에요. create-next-app 16.5.1의 추천 설정은 Cache Components가 켜져 있어서, 기다리는 page를 그냥 두면 이렇게 알려 줘요. 지금 열어 보면 오류 창의 버전 옆에 (stale)이 붙어 있을 수 있어요. 더 새 버전의 Next.js가 나왔다는 표시라서 수업은 그대로 해도 돼요." + SHOT + OVL)
 
 o = [sec("lo2")] + head(P3, "loading.tsx를 두면 누르자마자 안내가 떠요")
 elo = ed("loading", "app/menu/loading.tsx", left=96, top=196, w=900, fs=24)
@@ -246,7 +246,7 @@ o += tl(96, 996, 640, 2, [(0, 0.06, LD, "", 3), (0.06, 0.97, LD, "불러오는 �
 o.append(p(f"position:absolute;left:770px;top:700px;width:226px;text-align:right;font-size:24px;font-weight:700;color:{GR}", "2초: 목록", fade(4)))
 o.append(p(f"position:absolute;left:96px;top:780px;width:900px;font-size:28px;line-height:1.5;color:{INK}", "메뉴 줄은 그대로 두고 아래만 안내로 바뀌어요. 1 Issue 배지도 사라져요", fade(4)))
 o.append(why("기다리는 화면을 파일 하나로 두면 그 폴더의 page는 데이터만 받으면 되고, state를 따로 만들지 않아요", 4))
-W("lo2", o, "app/menu 폴더에 loading.tsx를 만들어요. 안내 글 한 줄을 돌려주는 컴포넌트예요. 이제 메뉴를 누르면 곧바로 메뉴를 불러오는 중이에요가 뜨고, 2초 뒤 목록으로 바뀌어요. 메뉴 줄은 그대로 있어요. 1 Issue 배지도 사라져요. 3강의 상세 페이지에도 같은 파일을 두면 그쪽 배지도 사라져요. page 쪽 코드는 한 줄도 고치지 않았어요." + PRET + SHOT)
+W("lo2", o, "app/menu 폴더에 loading.tsx를 만들어요. 안내 글 한 줄을 돌려주는 컴포넌트예요. 이제 메뉴를 누르면 곧바로 메뉴를 불러오는 중이에요가 뜨고, 2초 뒤 목록으로 바뀌어요. 메뉴 줄은 그대로 있어요. 1 Issue 배지도 사라져요. 상세 페이지는 app/menu 폴더 안에 있어서 이 파일이 함께 맡아요. 3강에서 남은 상세 페이지의 배지도 같이 사라져요. 안내 글을 다르게 하고 싶을 때만 [id] 폴더에 loading.tsx를 따로 둬요. page 쪽 코드는 한 줄도 고치지 않았어요." + PRET + SHOT)
 
 o = [sec("lo3")] + head(P3, "Next.js가 page를 기다리는 동안 그 자리에 loading을 끼워요")
 for k, (t, title, inner, c) in enumerate([("0초", "기다리는 동안", "loading.tsx", LD), ("2초", "다 받으면", "page.tsx", PG)]):

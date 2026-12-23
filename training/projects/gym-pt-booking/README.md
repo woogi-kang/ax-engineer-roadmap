@@ -20,7 +20,7 @@
 - `schema.sql`을 넣고 바로 `seed.sql`을 넣으면 마지막 줄이 `INSERT 0 25`예요. `schema.sql`을 두 번 연달아 넣어도 오류가 없어요.
 - 규칙을 어기는 `INSERT` 네 개(정원 12명, 겹친 예약, 99번 회원, 겹친 전화번호)가 모두 `ERROR`로 막혀요.
 - 질문 1~10의 결과 줄 수가 차례로 2, 5, 8, 8, 3, 25, 1, 15, 10, 2줄이에요.
-- `manage.sql`을 넣으면 `DELETE 4`와 `INSERT 0 4`가 나오고, 예약 옮기기는 예약 3명이 정원 2명을 넘어서 `ROLLBACK`돼요.
+- `manage.sql`을 넣으면 `DELETE 4`와 `INSERT 0 4`가 나와요. psql에서 해 보는 예약 옮기기는 예약 3명이 정원 2명을 넘어서 `ROLLBACK`으로 되돌려요.
 - `uv run book.py`가 아래 네 줄을 찍고, 예약은 첫 줄의 한 건만 저장돼요.
 
 **결과물**
@@ -30,7 +30,7 @@
 | `schema.sql` | `gym-pt/` | 표 네 개를 지우고 다시 만드는 SQL (직접 써요) |
 | `seed.sql` | `gym-pt/` | 12월 연습 데이터 (받아서 그대로 써요) |
 | `questions.sql` | `gym-pt/` | 운영자 질문 10개와 내가 쓴 답 |
-| `manage.sql` | `gym-pt/` | 지우기, 다음 달 수업 만들기, 예약 옮기기 |
+| `manage.sql` | `gym-pt/` | 탈퇴 회원 예약 지우기, 다음 달 수업 만들기 |
 | `book.py` | `gym-pt/` | 예약 한 건을 저장하는 파이썬 프로그램 |
 
 마지막 단계에서 `uv run book.py`를 치면 이렇게 나와요. 예약은 한 건만 저장되고, 나머지 세 번은 안내만 찍혀요.
@@ -45,11 +45,15 @@
 ## 준비
 
 - 도구: Docker와 uv를 써요. `docker --version`과 `uv --version`이 버전 번호를 찍으면 돼요.
-- 컨테이너: [Docker와 데이터베이스 7강](../../35-docker-cli)부터 쓰던 `my-pg` 컨테이너를 켜요. 없으면 [SQL 1강](../../36-sql-basics)과 같은 명령으로 새로 만들어요. `docker ps`의 `NAMES` 칸에 `my-pg`가 보이면 켜진 거예요.
+- 컨테이너: [Docker와 데이터베이스 7강](../../35-docker-cli)부터 쓰던 `my-pg` 컨테이너를 켜요. `docker ps`의 `NAMES` 칸에 `my-pg`가 보이면 켜진 거예요.
 
   ```bash
   docker start my-pg
-  # 컨테이너가 없을 때만
+  ```
+
+  `No such container`가 나오면 [SQL 1강](../../36-sql-basics)과 같은 명령으로 새로 만들어요. 새로 만들었으면 `docker logs --tail 3 my-pg`에 `ready to accept connections`가 보일 때 다음으로 가요. 처음 켤 때는 데이터베이스가 한 번 꺼졌다가 다시 켜지니, 몇 초 뒤에 한 번 더 봐요.
+
+  ```bash
   docker run -d --name my-pg -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 -v pgdata:/var/lib/postgresql postgres:18
   ```
 
@@ -93,7 +97,7 @@
    | `members` 회원 | `member_id`, `name`, `phone`, `joined_on`(가입일), `status` | 번호는 자동 번호 기본 키, 이름과 가입일은 비울 수 없어요. 전화번호는 비워도 되지만 겹치면 안 돼요. 상태는 `'이용중'`과 `'탈퇴'`만 받고, 안 적으면 `'이용중'`이에요 |
    | `trainers` 트레이너 | `trainer_id`, `name`, `specialty`(전문 분야) | 번호는 자동 번호 기본 키, 나머지는 비울 수 없어요 |
    | `classes` 수업 | `class_id`, `trainer_id`, `title`, `class_month`(`'2026-12'` 모양), `days`(`'월수'` 모양), `start_time`, `capacity`, `fee` | 번호는 자동 번호 기본 키, 트레이너는 `trainers`에 있는 번호만, 모든 열은 비울 수 없어요. 정원은 1~10명, 수강료는 0원 이상이에요 |
-   | `bookings` 예약 | `booking_id`, `member_id`, `class_id`, `visits`(12월에 나온 횟수) | 번호는 자동 번호 기본 키, 회원과 수업은 각 표에 있는 번호만 받아요. 나온 횟수는 안 적으면 0이고 음수는 안 돼요. 같은 회원이 같은 수업을 두 번 예약할 수 없어요 |
+   | `bookings` 예약 | `booking_id`, `member_id`, `class_id`, `visits`(12월에 나온 횟수) | 번호는 자동 번호 기본 키, 회원과 수업은 각 표에 있는 번호만, 모든 열은 비울 수 없어요. 나온 횟수는 안 적으면 0이고 음수는 안 돼요. 같은 회원이 같은 수업을 두 번 예약할 수 없어요 |
 
 4. `schema.sql`을 넣고 바로 뒤에 `seed.sql`을 넣어요.
 5. `schema.sql`과 `seed.sql`을 한 번 더 넣어요.
@@ -124,13 +128,13 @@
 2. 정원이 12명인 수업을 넣어요.
 3. 김하준(1번)이 근력 입문(1번)을 한 번 더 예약해요.
 4. 없는 99번 회원으로 예약을 넣어요.
-5. 전화번호가 이미 있는 회원을 하나 더 넣어요.
-6. 상태를 빼고 회원을 넣고 `RETURNING member_id, name, status`를 붙여요.
+5. 전화번호와 상태를 빼고 회원을 하나 넣어요. 끝에 `RETURNING member_id, name, status`를 붙여요.
+6. 김하준이 쓰는 전화번호로 회원을 하나 더 넣어요.
 7. 시험이 끝나면 `schema.sql`과 `seed.sql`을 다시 넣어 처음 상태로 돌려요.
 
 **완료 기준**
-- 2~5번이 모두 `ERROR`예요. 막은 규칙 이름은 차례로 `classes_capacity_check`, `bookings_member_id_class_id_key`, `bookings_member_id_fkey`, `members_phone_key`예요.
-- 6번의 `RETURNING`이 `13 | 새회원 | 이용중`처럼 `status`에 `이용중`을 보여 줘요(이름은 넣은 대로).
+- 2~4번과 6번이 모두 `ERROR`예요. 막은 규칙 이름은 차례로 `classes_capacity_check`, `bookings_member_id_class_id_key`, `bookings_member_id_fkey`, `members_phone_key`예요.
+- 5번의 `RETURNING`이 `13 | 새회원 | 이용중`처럼 `status`에 `이용중`을 보여 줘요(이름은 넣은 대로).
 - 다시 넣은 뒤 `SELECT COUNT(*) FROM members;`가 12예요.
 
 <details><summary>힌트</summary>
@@ -222,15 +226,16 @@
 
 ### 6. 지우고, 넣고, 되돌려요
 
-**목표**: `manage.sql`로 탈퇴 회원 예약 지우기, 1월 수업 만들기, 예약 옮기기 되돌리기를 해요.
+**목표**: `manage.sql`로 탈퇴 회원의 예약을 지우고 1월 수업을 만들어요. 예약 옮기기는 psql에서 해 보고 되돌려요.
 
 **할 일**
 1. 앞 단계에서 데이터를 바꿨다면 `schema.sql`과 `seed.sql`을 다시 넣고 시작해요.
 2. `manage.sql`을 새로 만들어요.
 3. 탈퇴한 회원의 예약을 고르는 `SELECT`를 `EXISTS`로 먼저 적고, 같은 조건으로 `DELETE`를 적어요.
 4. 12월 수업 중 예약이 3건 이상 남은 수업만 1월(`'2027-01'`)에도 여는 `INSERT ... SELECT`를 적어요.
-5. 조민재(7번)를 다이어트 소그룹(3번)에서 허리 재활(5번)로 옮겨 봐요. `BEGIN` 뒤에 예약 지우기와 넣기를 치고, 허리 재활의 예약 수와 정원을 세어요.
-6. 예약 수가 정원을 넘으면 `ROLLBACK`하고, 조민재의 예약을 다시 조회해요.
+5. `manage.sql`을 한 번만 넣어요. 두 번 넣으면 1월 수업이 8개가 돼요. 다시 해 보려면 `schema.sql`과 `seed.sql`부터 넣어요.
+6. psql로 들어가 조민재(7번)를 다이어트 소그룹(3번)에서 허리 재활(5번)로 옮겨 봐요. 세어 본 결과를 보고 되돌릴지 정하니 파일에 적지 않고 한 줄씩 쳐요. `BEGIN` 뒤에 예약 지우기와 넣기를 치고, 허리 재활의 예약 수와 정원을 세어요.
+7. 예약 수가 정원을 넘으면 `ROLLBACK`하고, 조민재의 예약을 다시 조회해요.
 
 **꼭 지킬 것**
 - 지우기는 `EXISTS`로 회원 표의 상태를 물어봐요. 탈퇴 회원 번호를 손으로 적지 않아요.
@@ -272,7 +277,7 @@
 
 **완료 기준**
 - `uv run book.py`가 완성하면의 네 줄을 그대로 찍어요.
-- psql 조회 결과가 2줄이고, 새 줄은 `27 | 3 | 6 | 0`이에요. 예약 번호가 26이 아닌 까닭은 예시 답안에 있어요.
+- psql 조회 결과가 2줄이고, 새 줄은 `27 | 3 | 6 | 0`이에요. 예약 번호가 26이 아닌 까닭은 예시 답안에 있어요. 6단계의 예약 옮기기를 두 번 쳐 봤다면 28이에요.
 
 ![book() 검사 흐름: 수업이 있나, 이미 예약했나, 정원이 찼나를 차례로 묻고 다 통과하면 INSERT](./img/gym-pt-booking-bookpy-flow.png)
 
@@ -582,7 +587,7 @@ ORDER BY c.class_id;
 
 출석을 모두 더하면 84번이고 예약은 25건이라 평균은 3.36번이에요. 그래서 4번 이상 나온 예약만 남았어요.
 
-`manage.sql` (지우기와 다음 달 수업)
+`manage.sql`
 
 ```sql
 -- 1. 탈퇴한 회원의 예약을 지워 자리를 비워요. 같은 WHERE로 SELECT부터 해요.
@@ -649,7 +654,7 @@ INSERT 0 4
 
 `RETURNING` 줄 순서는 다를 수 있어요. 탈퇴 회원 예약을 먼저 지웠기 때문에 체형교정 기초(4건에서 3건)는 열리고, 바른 자세(3건에서 2건)는 빠졌어요.
 
-`manage.sql` (예약 옮기기를 psql에서 한 줄씩 친 모습)
+예약 옮기기 (psql에서 한 줄씩 친 모습)
 
 ```
 gym_pt=# BEGIN;
@@ -685,10 +690,11 @@ from psycopg.rows import dict_row
 DSN = "host=localhost port=5432 dbname=gym_pt user=postgres password=cafe1234"
 
 CLASS_SQL = """
-SELECT c.title, c.capacity,
-       (SELECT COUNT(*) FROM bookings b WHERE b.class_id = c.class_id) AS booked
+SELECT c.title, c.capacity, COUNT(b.booking_id) AS booked
 FROM classes c
+LEFT JOIN bookings b ON b.class_id = c.class_id
 WHERE c.class_id = %s
+GROUP BY c.class_id, c.title, c.capacity
 """
 
 FOUND_SQL = "SELECT booking_id FROM bookings WHERE member_id = %s AND class_id = %s"

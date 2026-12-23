@@ -1,8 +1,7 @@
-"""105 HTTP와 REST 기초에서 쓰는 연습용 카페 서버예요.
+"""FastAPI 2강 HTTP와 REST 기초에서 쓰는 연습용 카페 서버예요.
 
-수업에서 이 코드를 읽거나 고치지 않아요. 서버를 직접 만드는 법은 다음 챕터 FastAPI에서 배워요.
-켜기: uv run cafe_server.py   멈추기: Ctrl+C
-파이썬 표준 라이브러리만 써서 따로 설치할 패키지가 없어요.
+수업에서 이 코드를 읽거나 고치지 않아요. 서버를 직접 만드는 법은 다음 강의에서 배워요.
+켜기: uv run cafe_server.py   멈추기: Ctrl+C    설치할 패키지는 없어요.
 
 주소                 메서드
 /menus               GET (?maxPrice=5000 으로 가격 거르기)
@@ -184,8 +183,9 @@ class Cafe(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    server = ThreadingHTTPServer(("", 8000), Cafe)  # 포트부터 열어요
     print("카페 연습 서버를 켰어요: http://localhost:8000/menus (멈추기: Ctrl+C)", flush=True)
     try:
-        ThreadingHTTPServer(("", 8000), Cafe).serve_forever()
+        server.serve_forever()
     except KeyboardInterrupt:
         print("\n서버를 껐어요.")

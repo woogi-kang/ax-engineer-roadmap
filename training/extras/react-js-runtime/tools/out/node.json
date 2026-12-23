@@ -1,6 +1,13 @@
 {
  "node": "v26.15.0",
  "runs": {
+  "await-caller": {
+   "code": "const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));\n\nasync function loadMenus() {\n  await wait(500);\n  throw new Error(\"서버 응답 500\");\n}\n\nasync function start() {\n  try {\n    await loadMenus();\n  } catch (error) {\n    console.log(\"잡았어요:\", error.message);\n  }\n}\n\nstart();\nconsole.log(\"1. 다음 줄\");\n",
+   "out": "1. 다음 줄\n잡았어요: 서버 응답 500\n",
+   "exit": 0,
+   "ms": 569,
+   "node": "v26.14.0"
+  },
   "await": {
    "code": "const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));\n\nasync function load() {\n  console.log(\"2. load 시작\");\n  await wait(1000);\n  console.log(\"4. await 다음\");\n}\n\nconsole.log(\"1. 시작\");\nload();\nconsole.log(\"3. load 밖\");\n",
    "out": "1. 시작\n2. load 시작\n3. load 밖\n4. await 다음\n",
@@ -72,6 +79,13 @@
    "out": "1. 시작\n2. load 시작\n3. load 밖\n4. await 다음\n",
    "exit": 0,
    "ms": 1043
+  },
+  "throw-first": {
+   "code": "async function loadMenus() {\n  throw new Error(\"서버 응답 500\");\n}\n\ntry {\n  loadMenus();\n  console.log(\"1. try 끝\");\n} catch (error) {\n  console.log(\"잡았어요:\", error.message);\n}\nconsole.log(\"2. 다음 줄\");\n",
+   "out": "1. try 끝\n2. 다음 줄\n/Users/haneul/js-basics/main.js:2\n  throw new Error(\"서버 응답 500\");\n        ^\n\nError: 서버 응답 500\n    at loadMenus \u001b[90m(/Users/haneul/js-basics/\u001b[39mmain.js:2:9\u001b[90m)\u001b[39m\n    at Object.<anonymous> \u001b[90m(/Users/haneul/js-basics/\u001b[39mmain.js:6:3\u001b[90m)\u001b[39m\n\u001b[90m    at Module._compile (node:internal/modules/cjs/loader:1968:14)\u001b[39m\n\u001b[90m    at Object..js (node:internal/modules/cjs/loader:2108:10)\u001b[39m\n\u001b[90m    at Module.load (node:internal/modules/cjs/loader:1690:32)\u001b[39m\n\u001b[90m    at Module._load (node:internal/modules/cjs/loader:1480:12)\u001b[39m\n\u001b[90m    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\u001b[39m\n\u001b[90m    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:173:5)\u001b[39m\n\u001b[90m    at node:internal/main/run_main_module:33:47\u001b[39m\n\nNode.js v26.14.0\n",
+   "exit": 1,
+   "ms": 81,
+   "node": "v26.14.0"
   },
   "timer0": {
    "code": "const start = Date.now();\nsetTimeout(() => console.log(\"0ms 타이머:\", Date.now() - start, \"ms\"), 0);\nsetTimeout(() => console.log(\"500ms 타이머:\", Date.now() - start, \"ms\"), 500);\nconsole.log(\"맡기고 바로:\", Date.now() - start, \"ms\");\n",

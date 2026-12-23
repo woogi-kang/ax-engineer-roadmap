@@ -1,0 +1,5 @@
+{"items": [{"menu": "라떼", "qty": 2, "opt
+---
+1 validation error for Order
+  Invalid JSON: EOF while parsing a string at line 1 column 44 [type=json_invalid, input_value='{"items": [{"menu": "라떼", "qty": 2, "opt', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid

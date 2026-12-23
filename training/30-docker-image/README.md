@@ -26,7 +26,7 @@
 | 할 일 | 강의 |
 | --- | :---: |
 | Docker Desktop 설치, `docker run`, `ps`, `stop`, `rm`, `-d`, `--name`, `-p`, `docker run -it ... bash`와 `exit` | 1강 |
-| `git add`, `git commit -m`, `git push origin main` | 터미널과 Git 2강 |
+| `git init`, `git add`, `git commit -m`, `git remote add origin`, `git push origin main` | 터미널과 Git 2강 |
 
 Docker Desktop을 켜 두고 따라 쳐요. 터미널은 macOS 터미널이나 Windows Git Bash를 써요.
 
@@ -67,9 +67,10 @@ export MSYS_NO_PATHCONV=1
 | 쓰는 모양 | `-v cafe-html:/usr/share/nginx/html` | `-v ./site:/usr/share/nginx/html` |
 | 파일이 있는 곳 | Docker가 관리하는 곳 | 내 폴더 (VS Code로 열려요) |
 | 목록 보기 | `docker volume ls` | `ls site` |
+| 비어 있을 때 | 이미지의 기본 파일이 복사돼요 | 빈 채로 보여요. 기본 파일은 가려져요 |
 | 고르는 때 | 컨테이너가 만든 데이터를 남길 때 | 내가 고친 파일을 바로 보고 싶을 때 |
 
-`./`로 시작하면 내 폴더, 아니면 볼륨 이름이에요. `./`를 빼먹으면 오류 없이 새 볼륨이 생겨요.
+`./`로 시작하면 내 폴더, 아니면 볼륨 이름이에요. `./`를 빼먹으면 오류 없이 새 볼륨이 생겨요. 비어 있을 때 달라지는 점은 Docker 문서의 [볼륨](https://docs.docker.com/engine/storage/volumes/)과 [bind mount](https://docs.docker.com/engine/storage/bind-mounts/)에서 확인했어요(2026-12-22).
 
 ### compose.yaml
 
@@ -91,13 +92,23 @@ services:
 
 ### 1. 컨테이너 안에 들어가기
 
+홈 폴더에 실습 폴더 `cafe`와 그 안의 `site`를 만들어요.
+
 ```bash
+cd ~
+mkdir cafe
 cd cafe
+mkdir site
+```
+
+nginx를 켜고 안으로 들어가요.
+
+```bash
 docker run -d --name web -p 8080:80 nginx
 docker exec -it web bash
 ```
 
-프롬프트가 `root@0828f05b4674:/#`처럼 바뀌면 컨테이너 안이에요. 안에서 이렇게 쳐요.
+프롬프트가 `root@b349aaad33c0:/#`처럼 바뀌면 컨테이너 안이에요. 안에서 이렇게 쳐요.
 
 ```bash
 cd /usr/share/nginx/html
@@ -107,7 +118,7 @@ exit
 ```
 
 ```
-root@0828f05b4674:/usr/share/nginx/html# ls
+root@b349aaad33c0:/usr/share/nginx/html# ls
 50x.html  index.html
 ```
 
@@ -151,7 +162,7 @@ local     cafe-html
 
 ### 3. 내 폴더 연결하기
 
-`cafe` 폴더 안에 `site` 폴더를 만들고, VS Code로 `site/index.html`을 만들어요.
+컨테이너를 켜기 전에 VS Code로 `site/index.html`을 만들어요. 빈 폴더를 연결하면 컨테이너에서도 비어 보여서 페이지가 안 나와요.
 
 ```html
 <meta charset="utf-8">
@@ -193,15 +204,23 @@ docker compose down
 
 ### 5. 친구에게 건네기
 
-`compose.yaml`과 `site` 폴더를 커밋해서 GitHub에 올려요. 레포 주소의 `kim` 자리에는 내 아이디를 적어요.
+`compose.yaml`과 `site` 폴더를 GitHub에 올려요. `~/cafe`는 아직 보통 폴더라서 `git init`부터 해요.
+
+1. GitHub에서 `cafe`라는 빈 저장소를 만들어요. README 추가는 체크하지 않아요.
+2. 아래 명령을 차례로 쳐요. 주소의 `kim` 자리에는 내 아이디를 적어요.
 
 ```bash
+cd ~/cafe
+git init
 git add compose.yaml site
 git commit -m "feat: 카페 메뉴판"
+git remote add origin https://github.com/kim/cafe.git
 git push origin main
 ```
 
-친구는 Docker Desktop만 설치하고 이렇게 쳐요.
+처음 해 본다면 [터미널과 Git 2강](../02-git-basics)의 "GitHub에 올리기"를 같이 봐요. [11강](../11-gh-cli)에서 배운 `gh`로 하면 1번과 `git remote add` 대신, 커밋한 뒤 `gh repo create cafe --public --source=. --remote=origin`을 쳐요.
+
+친구는 Docker Desktop만 설치하고 아래처럼 쳐요. 혼자 한다면 `~/cafe`에서 `docker compose down`을 쳐서 8080을 비워요. 그다음 `mkdir ~/friend`, `cd ~/friend`로 새 폴더에 들어가 친구 역할을 해 봐요.
 
 ```bash
 git clone https://github.com/kim/cafe.git
@@ -216,17 +235,17 @@ docker compose up -d
  ✔ Container cafe-web-1 Started                                             0.5s
 ```
 
-친구 컴퓨터에 nginx 이미지가 없으면 `Image nginx Pulled` 줄처럼 Docker Hub에서 먼저 받아요.
+친구 컴퓨터에 nginx 이미지가 없으면 `Image nginx Pulled` 줄처럼 Docker Hub에서 먼저 받아요. 이미 받아 둔 내 컴퓨터에서는 이 줄이 없어요. `localhost:8080`에서 메뉴판을 봤으면 이 폴더에서 `docker compose down`으로 꺼요.
 
 ### 6. 정리하기
 
 ```bash
 docker ps -a
 docker volume ls
-docker volume rm cafe-html site
+docker volume rm cafe-html
 ```
 
-컨테이너부터 지우고 볼륨을 지워요. 지운 볼륨의 파일은 되돌릴 수 없어요. `site`는 오류 장에서 `./`를 빼먹어 생긴 볼륨이에요. nginx 이미지는 3강에서 다시 쓰니 남겨 둬요.
+컨테이너부터 지우고 볼륨을 지워요. 지운 볼륨의 파일은 되돌릴 수 없어요. 목록에 `site`도 보이면 `./`를 빼먹어서 생긴 볼륨이에요. `docker volume rm site`로 지워요. 내 폴더 `~/cafe/site`는 그대로 남아요. nginx 이미지는 3강에서 다시 쓰니 남겨 둬요.
 
 ## 명령어 요약
 
@@ -249,6 +268,8 @@ docker volume rm cafe-html site
 | `Bind for 0.0.0.0:8080 failed: port is already allocated` | 다른 컨테이너가 8080을 쓰고 있어요 | `docker ps`로 찾아 stop, 또는 `docker compose down`, 또는 `-p 8081:80` |
 | `no configuration file provided: not found` | `compose.yaml`이 없는 폴더에서 compose를 쳤어요 | `pwd`로 확인하고 `cd cafe` |
 | 오류는 없는데 메뉴 대신 nginx 환영 페이지가 나와요 | `-v site:`처럼 `./`를 빼서 새 볼륨이 생겼어요 | `-v ./site:`로 다시 만들고 `docker volume rm site` |
+| `fatal: not a git repository` | `git init`을 안 한 폴더예요 | `cd ~/cafe` 뒤 `git init`부터 해요 |
+| `fatal: 'origin' does not appear to be a git repository` | GitHub 저장소를 아직 안 이었어요 | `git remote add origin 주소` 뒤 다시 push |
 | 다시 만들었더니 exec로 고친 페이지가 사라졌어요 | 컨테이너 안 파일은 컨테이너와 같이 지워져요 | `-v`로 볼륨이나 내 폴더를 연결 |
 | Git Bash에서 경로 앞에 `C:/Program Files/Git`이 붙어요 | Git Bash가 `/usr/...` 경로를 바꿨어요 | `export MSYS_NO_PATHCONV=1` |
 

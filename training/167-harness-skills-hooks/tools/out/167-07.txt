@@ -5,4 +5,4 @@
 [도구] mcp__cafe__get_price {"menu": "아메리카노"}
 [결과] Claude requested permissions to use mcp__cafe__get_price, but you haven't granted it yet.
 [답] 주문 합계를 계산하기 위해 라떼와 아메리카노의 가격을 확인해 드릴게요. 해당 요청에 필요한 권한을 부여해 주시겠어요?
-[기록] 모델 호출 3번, 마지막 입력 11,361토큰
+[기록] 주고받기 3번, 입력 합계 11,361토큰

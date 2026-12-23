@@ -161,7 +161,7 @@ def seed_workbench(db: WorkbenchDB, sample_dir: Path, uploads_dir: Path) -> Path
                 "project_name": "건설 도면·시방서 전처리 외주 용역",
                 "client_name": "국토인프라안전관리공단",
                 "vendor_name": "(주)구일엔지니어링",
-                "vendor_biz_no": "314-86-54321",
+                "vendor_biz_no": "314-86-54320",
                 "budget_krw": 180000000,
                 "status": "정산 보류",
                 "risk_notes": "협력사 폐업 주의 — 국세청 사업자 상태 재확인 및 대체 협력사 검토 필요",

@@ -1,0 +1,103 @@
+{
+ "v": 1,
+ "kind": "python",
+ "source": "src/similarity.py의 cosine()과 수업에서 실제로 받은 점수(tools/out/146-08.txt). 임베딩 모델은 부르지 않고, 첫 칸의 ollama는 숫자 4개만 돌려주는 가짜예요",
+ "cells": [
+  {
+   "id": "r146m",
+   "chain": "embed",
+   "hidden": true,
+   "code": "class Result:\n    def __init__(self, embeddings):\n        self.embeddings = embeddings\n\nclass FakeOllama:\n    def embed(self, model, input):\n        out = []\n        for text in input:\n            codes = [ord(c) for c in text]\n            out.append([round((sum(codes[i::4]) % 200 - 100) / 1000, 3) for i in range(4)])\n        return Result(out)\n\nollama = FakeOllama()"
+  },
+  {
+   "id": "r146a",
+   "chain": "embed",
+   "page": 6,
+   "part": "2. 임베딩 만들기",
+   "title": "문장 수와 벡터 수 맞춰 보기",
+   "code": "# 바꿔 보기: 문장을 하나 더 넣으면 두 숫자 중 무엇이 바뀔까요?\n# 여기 ollama는 숫자를 4개만 주는 가짜예요. 진짜는 1,024개예요\nsentences = [\"유모차는 1층 어디든 들어올 수 있어요.\", \"매달 첫째 월요일은 정기 휴무예요.\"]\n\nresponse = ollama.embed(model=\"qwen3-embedding:0.6b\", input=sentences)\n\nprint(\"벡터 개수:\", len(response.embeddings))\nprint(\"벡터 하나의 숫자 개수:\", len(response.embeddings[0]))\nprint(\"첫 문장의 벡터:\", response.embeddings[0])",
+   "expect": [
+    "벡터 개수: 2",
+    "벡터 하나의 숫자 개수: 4",
+    "첫 문장의 벡터: [-0.048, -0.021, 0.069, -0.076]"
+   ]
+  },
+  {
+   "id": "r146b",
+   "chain": "cos",
+   "page": 9,
+   "part": "3. 가깝다는 뜻",
+   "title": "화살표 두 개의 점수 맞혀 보기",
+   "code": "# 바꿔 보기: 1, 0, -1 중 어디에 가까울까요?\n# [2, 0]과 [5, 0]\n# [3, 4]와 [-4, 3]\n# [3, 4]와 [-3, -5]\nimport math\n\ndef cosine(a, b):\n    dot = 0.0\n    for i in range(len(a)):\n        dot += a[i] * b[i]\n    size_a = math.sqrt(sum(x * x for x in a))\n    size_b = math.sqrt(sum(x * x for x in b))\n    return dot / (size_a * size_b)\n\nprint(f\"{cosine([3, 4], [4, 3]):.2f}\")\nprint(f\"{cosine([1, 0], [0, 1]):.2f}\")",
+   "expect": [
+    "0.96",
+    "0.00"
+   ]
+  },
+  {
+   "id": "r146c",
+   "chain": "fix",
+   "page": 10,
+   "part": "3. 가깝다는 뜻",
+   "title": "길이에 흔들리는 점수 고치기",
+   "code": "import math\n\ndef score(a, b):\n    dot = 0.0\n    for i in range(len(a)):\n        dot += a[i] * b[i]\n    size_a = math.sqrt(sum(x * x for x in a))\n    size_b = math.sqrt(sum(x * x for x in b))\n    return dot  # 이 줄만 고쳐요\n\n# 앞의 둘은 같은 쪽, 마지막은 조금 벌어진 쪽이에요\nprint(f\"{score([3, 4], [3, 4]):.2f}\")\nprint(f\"{score([3, 4], [30, 40]):.2f}\")\nprint(f\"{score([3, 4], [40, 30]):.2f}\")",
+   "expect": [
+    "1.00",
+    "1.00",
+    "0.96"
+   ],
+   "diff": "처음 코드는 긴 화살표에 큰 점수를 줘요. 같은 쪽이면 길이와 상관없이 1.00이 나오게 return 줄을 고쳐 보세요."
+  },
+  {
+   "id": "r146n",
+   "chain": "rank",
+   "hidden": true,
+   "code": "scores = {\n    \"애기 데리고 가도 되나요?\": [(0.319, \"도장\"), (0.306, \"유모차\"), (0.283, \"반려동물\"), (0.236, \"케이크 재료\"), (0.219, \"휴무\"), (0.174, \"생일 할인\")],\n    \"생일인 달에 할인이 있나요?\": [(0.623, \"생일 할인\"), (0.446, \"휴무\"), (0.243, \"도장\"), (0.201, \"케이크 재료\"), (0.182, \"유모차\"), (0.137, \"반려동물\")],\n    \"강아지랑 같이 가도 돼요?\": [(0.449, \"반려동물\"), (0.284, \"케이크 재료\"), (0.275, \"유모차\"), (0.245, \"도장\"), (0.177, \"휴무\"), (0.149, \"생일 할인\")],\n}"
+  },
+  {
+   "id": "r146d",
+   "chain": "rank",
+   "page": 15,
+   "part": "4. 문장 찾기",
+   "title": "위에서 몇 개를 가져와야 할까요",
+   "code": "# 바꿔 보기: top을 얼마로 해야 세 질문 모두 들어갈까요?\n# scores에는 수업에서 받은 질문별 점수가 높은 순으로 있어요\ntop = 1\n\nanswers = {\n    \"애기 데리고 가도 되나요?\": \"유모차\",\n    \"생일인 달에 할인이 있나요?\": \"생일 할인\",\n    \"강아지랑 같이 가도 돼요?\": \"반려동물\",\n}\n\nfor q, answer in answers.items():\n    picked = [name for score, name in scores[q][:top]]\n    print(q, \"들어감\" if answer in picked else \"빠짐\", picked)",
+   "expect": [
+    "애기 데리고 가도 되나요? 빠짐 ['도장']",
+    "생일인 달에 할인이 있나요? 들어감 ['생일 할인']",
+    "강아지랑 같이 가도 돼요? 들어감 ['반려동물']"
+   ]
+  },
+  {
+   "id": "r146e",
+   "chain": "rank",
+   "page": 17,
+   "part": "5. 낱말 검색과 비교",
+   "title": "1등과 2등의 차이로 헷갈린 질문 찾기",
+   "code": "# 바꿔 보기: limit을 0.17로 올리면 몇 질문이 헷갈림이 될까요?\nlimit = 0.05\n\nfor q, rows in scores.items():\n    first, second = rows[0], rows[1]\n    gap = first[0] - second[0]\n    label = \"헷갈림\" if gap < limit else \"뚜렷함\"\n    print(f\"{gap:.3f} {label}  1등 {first[1]}, 2등 {second[1]}  {q}\")",
+   "expect": [
+    "0.013 헷갈림  1등 도장, 2등 유모차  애기 데리고 가도 되나요?",
+    "0.177 뚜렷함  1등 생일 할인, 2등 휴무  생일인 달에 할인이 있나요?",
+    "0.165 뚜렷함  1등 반려동물, 2등 케이크 재료  강아지랑 같이 가도 돼요?"
+   ]
+  },
+  {
+   "id": "r146o",
+   "chain": "size",
+   "hidden": true,
+   "code": "import math\n\ndef cosine(a, b):\n    dot = 0.0\n    for i in range(len(a)):\n        dot += a[i] * b[i]\n    size_a = math.sqrt(sum(x * x for x in a))\n    size_b = math.sqrt(sum(x * x for x in b))\n    return dot / (size_a * size_b)"
+  },
+  {
+   "id": "r146f",
+   "chain": "size",
+   "page": 19,
+   "part": "6. 함정과 오류",
+   "title": "숫자 개수가 다른 벡터를 막기",
+   "code": "# 저장한 벡터는 옛 모델(숫자 3개), 질문은 새 모델(숫자 4개)이라고 해요\nsaved = [0.6, 0.8, 0.0]\nquestion = [0.6, 0.8, 0.0, 0.9]\n\ndef safe_cosine(a, b):\n    # 여기에 숫자 개수를 비교하는 if를 넣어요\n    return cosine(a, b)\n\nprint(safe_cosine(saved, saved))\nprint(safe_cosine(saved, question))",
+   "expect": [
+    "1.0",
+    "모델이 달라요"
+   ],
+   "diff": "처음 코드는 숫자 개수가 달라도 오류 없이 점수를 내요. 개수가 다르면 \"모델이 달라요\"를 돌려주는 if를 넣어 보세요. 개수까지 같은 다른 모델은 이 방법으로 못 막으니, 저장할 때 모델 이름도 적어 둬요."
+  }
+ ]
+}

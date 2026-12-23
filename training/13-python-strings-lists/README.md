@@ -67,7 +67,7 @@
 | 방식 | 예 | 언제 |
 | --- | --- | --- |
 | `%` 포맷팅 | `"%s 님은 %d살" % (name, age)` | 가장 옛 방식. 옛 코드와 책에서 봐요 |
-| `format()` | `"{0} 님은 {1}살".format(name, age)` | 파이썬 3.0부터. 번호로 값을 골라요 |
+| `format()` | `"{0} 님은 {1}살".format(name, age)` | 파이썬 2.6과 3.0부터. 번호로 값을 골라요 |
 | f-string | `f"{name} 님은 {age}살"` | 파이썬 3.6부터. 요즘 표준이라 새 코드는 이걸로 써요 |
 
 `format()`은 중괄호 번호로 값을 골라요. 번호는 0부터 세요. `"주문내역은 : {0}, {1}, {2}".format(cake, price, qty)`에서 `{0}`은 cake, `{1}`은 price, `{2}`는 qty예요. 번호를 바꾸면 순서를 바꿀 수 있고, `{0}`을 여러 번 써도 돼요.
@@ -102,13 +102,17 @@ f-string에서 글자는 기본이 왼쪽 맞춤이에요. `f"[{'kim':5}]"`는 `
 | --- | --- | --- |
 | `cart.append("cake")` | `['coffee', 'latte', 'cake']` | 맨 뒤에 더하기 |
 | `cart.insert(0, "tea")` | `['tea', 'coffee', 'latte', 'cake']` | 그 자리에 끼우기 |
-| `cart.remove("latte")` | `['tea', 'coffee', 'cake']` | 값을 찾아 지우기. 없으면 `ValueError` |
+| `cart.remove("latte")` | `['tea', 'coffee', 'cake']` | 값을 찾아 지우기. 같은 값이 여럿이면 맨 앞 하나만, 없으면 `ValueError` |
 | `cart.pop()` | `'cake'`를 돌려주고 `['tea', 'coffee']` | 맨 뒤를 빼서 돌려주기 |
 | `cart.pop(0)` | `'tea'`를 돌려주고 `['coffee']` | 0번을 빼서 돌려주기 |
 | `scores.count(95)` | `2` | 몇 개인지 |
-| `scores.index(80)` | `2` | 몇 번 자리인지 |
+| `scores.index(80)` | `2` | 몇 번 자리인지. 같은 값이 여럿이면 맨 앞 번호 |
 | `95 in scores` | `True` | 들어 있는지 |
 | `scores.sort()` | `[70, 80, 95, 95]` | 작은 수부터. `reverse=True`면 큰 수부터 |
+
+`sort`, `append`, `insert`, `remove`, `extend`, `reverse`, `clear`는 원래 리스트를 바꾸고 돌려주는 값이 없어요. 그래서 `b = a.sort()`로 받으면 `b`에는 `None`이 들어가요. `None`은 값이 없다는 뜻이에요. 원래 순서를 남기고 정렬한 결과만 받으려면 `b = sorted(a)`로 적어요.
+
+`=`는 리스트를 복사하지 않아요. `c = a`는 같은 리스트에 이름을 하나 더 붙여서, `c.clear()`를 하면 `a`도 비어요. 따로 고칠 리스트가 필요하면 `c = a.copy()`로 적어요.
 
 자르기는 `[시작:끝:간격]`이에요. `nums = [10, 20, 30, 40, 50, 60]`이면 `nums[1:4]`는 `[20, 30, 40]`, `nums[-2:]`는 `[50, 60]`, `nums[::2]`는 `[10, 30, 50]`, `nums[::-1]`은 거꾸로 전부예요. 안쪽 리스트는 `table[1][2]`처럼 번호를 두 번 써요.
 
@@ -126,7 +130,7 @@ f-string에서 글자는 기본이 왼쪽 맞춤이에요. `f"[{'kim':5}]"`는 `
 
 튜플은 바꾸는 메서드가 없고 `count`, `index`만 있어요. `year, month, day = (2026, 11, 2)`처럼 한 번에 꺼내 담고, `a, b = b, a`로 두 값을 맞바꿔요. 고쳐야 하면 `list(튜플)`로 바꿔서 고쳐요.
 
-주문 여러 건은 튜플을 리스트에 담아요. `orders = [("coffee", 4500, 2), ("latte", 5000, 1), ("cake", 6500, 3)]`에서 앞 번호는 몇째 주문, 뒤 번호는 그 안의 몇째 값이에요. `orders[1][0]`은 `'latte'`, `orders[2][1] * orders[2][2]`는 `19500`이에요. `menu, price, qty = orders[2]`처럼 쓰면 튜플 값이 순서대로 하나씩 들어가요.
+주문 여러 건은 튜플을 리스트에 담아요. `orders = [("coffee", 4500, 2), ("latte", 5000, 1), ("cake", 6500, 3)]`에서 앞 번호는 몇째 주문, 뒤 번호는 그 안의 몇째 값이에요. `orders[1][0]`은 `'latte'`, `orders[2][1] * orders[2][2]`는 `19500`이에요. `menu, price, qty = orders[2]`처럼 쓰면 튜플 값이 순서대로 하나씩 들어가요. 왼쪽 이름 수와 값 수가 다르면 `ValueError`가 나요.
 
 글자도 `<` `>` `^`로 맞춰요. 파이썬은 한글 한 글자를 한 칸으로 세지만 화면에서는 두 칸 너비라서, 한글 머리글은 한글 글자 수만큼 칸 수를 빼요. 10칸짜리 `'메뉴명'`은 `{'메뉴명':<7}`이에요. 글꼴에 따라 조금 어긋나면 머리글을 영어로 써요.
 
@@ -211,6 +215,18 @@ scores.sort(reverse=True)
 print(scores)             # [95, 95, 80, 70]
 ```
 
+`same = cart`와 `saved = cart.copy()`를 나란히 두고 `cart`에만 더해 봐요.
+
+```python
+cart = ["coffee", "latte"]
+same = cart
+saved = cart.copy()
+result = cart.append("cake")
+print(same)     # ['coffee', 'latte', 'cake']
+print(saved)    # ['coffee', 'latte']
+print(result)   # None
+```
+
 ```python
 orders = [("coffee", 4500, 2), ("latte", 5000, 1), ("cake", 6500, 3)]
 print(len(orders))                    # 3
@@ -239,7 +255,7 @@ print("합계:", total)
 
 ```python
 print("=" * 33)
-print(f"{'우리 카페':^31}")
+print(f"{'우리 카페':^29}")
 print("=" * 33)
 print(f"{'메뉴명':<7}{'단가':>6}{'수량':>3}{'금액':>8}")
 print("-" * 33)
@@ -251,7 +267,7 @@ print("-" * 33)
 print(f"{'합계':<6}{total:>25,}")
 print("=" * 33)
 # =================================
-#              우리 카페
+#             우리 카페
 # =================================
 # 메뉴명        단가 수량      금액
 # ---------------------------------
@@ -277,6 +293,25 @@ print(" / ".join(items))   # cake / latte / latte / latte / tea
 
 다 했으면 `Ctrl+S`(Mac `Cmd+S`)로 저장해요.
 
+## 명령어 요약
+
+| 코드 | 하는 일 |
+| --- | --- |
+| `word[0:2]` | 0번부터 2번 앞까지 잘라요 |
+| `f"{price:,}원"` | 천 단위 콤마를 넣어 끼워요 |
+| `f"{pi:.2f}"` | 소수점 아래 두 자리까지 보여 줘요 |
+| `f"{menu:<10}{price:>8,}"` | 열 칸 왼쪽 맞춤, 여덟 칸 오른쪽 맞춤 |
+| `prices.append(3000)` | 맨 뒤에 하나 더해요 |
+| `cart.remove("latte")` | 처음 만난 `latte` 하나를 지워요 |
+| `cart.pop()` | 맨 뒤 값을 빼서 돌려줘요 |
+| `scores.sort()` | 원래 리스트를 작은 수부터 정렬해요 |
+| `sorted(scores)` | 정렬한 새 리스트를 돌려줘요 |
+| `cart.copy()` | 따로 고칠 복사본을 만들어요 |
+| `text.split(",")` | 쉼표에서 잘라 리스트로 바꿔요 |
+| `" / ".join(words)` | 리스트를 글자 하나로 이어요 |
+| `menu, price, qty = orders[2]` | 튜플 값을 이름 세 개에 나눠 담아요 |
+| `for menu, price, qty in orders:` | 주문을 한 건씩 꺼내 아래 줄을 되풀이해요 |
+
 ## 문제 해결
 
 | 증상 | 원인과 해결 |
@@ -285,6 +320,10 @@ print(" / ".join(items))   # cake / latte / latte / latte / tea
 | `TypeError: not enough arguments for format string` | `%` 자리 수와 값 수가 달라요. f-string으로 쓰면 이름을 바로 적어서 덜 틀려요 |
 | `ValueError: unsupported format character ','` | `%`에는 콤마 옵션이 없어요. `f"{price:,}"`로 써요 |
 | `ValueError: list.remove(x): x not in list` | 리스트에 없는 값을 지우려 했어요. `값 in 리스트`로 먼저 확인해요 |
+| `ValueError: too many values to unpack (expected 2, got 3)` | 왼쪽 이름이 값보다 적어요. `menu, price, qty`처럼 이름 수를 맞춰요. 파이썬 3.13까지는 `got 3`이 안 보여요 |
+| `ValueError: not enough values to unpack (expected 3, got 2)` | 왼쪽 이름이 값보다 많아요. 튜플에 빠진 값이 있는지 봐요 |
+| `AttributeError: 'NoneType' object has no attribute 'append'` | `cart = cart.append("tea")`로 적어서 `cart`가 `None`이 됐어요. 앞의 `cart =`를 지워요 |
+| 한쪽 리스트만 고쳤는데 다른 쪽도 바뀌어요 | `c = a`는 이름만 하나 더 붙여요. `c = a.copy()`로 적어요 |
 | `IndexError: list index out of range` | 리스트에 없는 번호예요. 값이 세 개면 마지막 번호는 2 |
 | `TypeError: 'tuple' object does not support item assignment` | 튜플은 바꿀 수 없어요. 바꿀 값은 리스트에 담아요 |
 | `TypeError: 'str' object does not support item assignment` | 문자열도 글자 하나를 바꿀 수 없어요. 새 문자열을 만들어 담아요 |

@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/29-docker-basics/docker-basics-slides.html) · [PDF 받기](https://axroadmap.com/decks/29-docker-basics/docker-basics-slides.pdf) | [파이썬 프로그래밍 17강 · 미니 프로젝트: 장바구니 만들기](../28-python-modules) | [Docker와 데이터베이스 2강 · 볼륨과 Docker Compose](../30-docker-image) |
+| [브라우저로 열기](https://axroadmap.com/decks/29-docker-basics/docker-basics-slides.html) · [PDF 받기](https://axroadmap.com/decks/29-docker-basics/docker-basics-slides.pdf) | [파이썬 프로그래밍 19강 · pytest로 코드 확인하기](../176-pytest) | [Docker와 데이터베이스 2강 · 볼륨과 Docker Compose](../30-docker-image) |
 
 <!-- /curriculum:top -->
 
@@ -36,6 +36,7 @@
 - 설치에 관리자 권한이 필요해요. 회사 노트북이면 먼저 확인해요.
 - Windows는 Windows 10 22H2 또는 Windows 11 23H2 이상, 메모리 8GB 이상이 필요해요.
 - Mac은 최신 macOS와 그 앞 두 버전까지 설치돼요.
+- Docker Desktop은 개인 학습에 무료로 써요. 직원이 250명을 넘거나 연 매출이 1천만 달러를 넘는 회사에서 업무로 쓰면 유료 구독이 필요해요([Docker 설치 문서](https://docs.docker.com/desktop/setup/install/windows-install/), 2026-12-22 확인).
 - 처음 받는 이미지는 수백 MB에서 1GB가 넘어요. 와이파이가 빠른 곳에서 따라 해요.
 
 ## 구성
@@ -71,13 +72,15 @@ Docker Hub (nginx, python …)
 컨테이너 web, web2 …
 ```
 
-컨테이너는 상태가 세 가지예요.
+자주 보는 컨테이너 상태는 세 가지예요.
 
 | 상태 | 들어가는 명령 | `docker ps`에 보이나요 |
 | --- | --- | :---: |
 | 켜짐 `Up` | `docker run`, `docker start`, `docker restart` | 예 |
 | 꺼짐 `Exited` | `docker stop`, `Ctrl+C` | `-a`를 붙여야 보여요 |
 | 없어짐 | `docker rm` (꺼진 뒤에) | 아니요 |
+
+`docker ps -a`에 `Created`가 보이면 만들기만 하고 켜지 못한 컨테이너예요. 포트가 겹쳐서 `docker run`이 실패했을 때 남아요. 쓰지 않으면 `docker rm`으로 지워요.
 
 공식 마크는 이 순서로 믿고 골라요.
 
@@ -101,12 +104,21 @@ Windows는 관리자 PowerShell에서 WSL을 먼저 켜고 컴퓨터를 다시 �
 wsl --install
 ```
 
-Docker Desktop을 설치해요.
+다시 시작한 뒤 우분투 창이 열리면 우분투에서 쓸 이름과 비밀번호를 새로 정해요.
+
+- 이름은 영어 소문자로 적어요. Windows 이름과 달라도 돼요.
+- 비밀번호는 칠 때 화면에 아무것도 안 보여요. 그대로 치고 Enter를 눌러요. 한 번 더 묻으면 같은 비밀번호를 쳐요.
+- Windows 비밀번호와 달라도 돼요([Microsoft WSL 문서](https://learn.microsoft.com/en-us/windows/wsl/setup/environment), 2026-12-22 확인).
+
+Docker Desktop을 설치해요. Windows는 Git Bash나 PowerShell에서 쳐요.
 
 ```bash
-# Windows (Git Bash 또는 PowerShell)
 winget install -e --id Docker.DockerDesktop
-# Mac
+```
+
+Mac은 터미널에서 쳐요.
+
+```bash
 brew install --cask docker-desktop
 ```
 
@@ -187,7 +199,7 @@ docker logs web
 docker run -it --name my-server ubuntu:24.04 bash
 ```
 
-프롬프트가 `root@…:/#`로 바뀌면 컨테이너 안이에요. 터미널과 Git 1강에서 배운 리눅스 명령을 쳐 보고 `exit`로 나와요.
+프롬프트가 `root@…:/#`로 바뀌면 컨테이너 안이에요. 터미널과 Git 1강에서 배운 `cat`, `ls`를 쳐 보고 `exit`로 나와요. 아래의 `| head -2`는 앞의 두 줄만 보여 달라는 말이고, `whoami`는 지금 쓰는 계정 이름을 물어요.
 
 ```
 root@ab7c906af182:/# cat /etc/os-release | head -2
@@ -206,8 +218,8 @@ exit
 파이썬을 설치하지 않고 3.11과 3.12를 바로 돌려 봐요. 이미지가 1GB가 넘어서 받는 데 시간이 걸려요.
 
 ```bash
-docker run python:3.11 python -c 'menu = {"latte": 4500}; print(f"라떼: {menu["latte"]}원")'
-docker run python:3.12 python -c 'menu = {"latte": 4500}; print(f"라떼: {menu["latte"]}원")'
+docker run --name py311 python:3.11 python -c 'menu = {"latte": 4500}; print(f"라떼: {menu["latte"]}원")'
+docker run --name py312 python:3.12 python -c 'menu = {"latte": 4500}; print(f"라떼: {menu["latte"]}원")'
 ```
 
 ```
@@ -220,14 +232,19 @@ SyntaxError: f-string: unmatched '['
 
 ### 7. 치우기
 
+파이썬 이미지는 하나가 1.62GB라서 다 쓰면 지워요. 컨테이너를 먼저 지우고 이미지를 지워요.
+
 ```bash
-docker ps -a
 docker stop web
-docker rm web my-server
-docker rmi nginx ubuntu:24.04
+docker rm web my-server py311 py312
+docker ps -a
 ```
 
-`docker ps -a`에 nginx로 만든 컨테이너가 더 남아 있으면 그 이름으로 `docker rm`을 먼저 해요.
+hello-world처럼 이름을 안 붙이고 켠 컨테이너가 남아 있으면 `NAMES` 칸의 이름으로 `docker rm`을 쳐요. 목록이 비면 이미지를 지워요.
+
+```bash
+docker rmi nginx hello-world ubuntu:24.04 python:3.11 python:3.12
+```
 
 ## 명령어 요약
 
@@ -235,7 +252,7 @@ docker rmi nginx ubuntu:24.04
 | --- | --- |
 | `docker --version` | 설치된 버전 보기 |
 | `docker run hello-world` | 설치 확인 |
-| `docker pull 이름:태그` | Hub에서 이미지 받기 (태그를 안 쓰면 `latest`) |
+| `docker pull 이름:태그` | Hub에서 이미지 받기 (태그를 안 쓰면 기본 태그 `latest`) |
 | `docker images` | 받은 이미지 목록 |
 | `docker run 이미지` | 새 컨테이너를 만들어 켜기 (터미널을 붙잡아요) |
 | `docker run -d --name 이름 -p 8080:80 이미지` | 뒤에서 켜기, 이름 붙이기, 내 컴퓨터 8080을 컨테이너 80에 잇기 |
@@ -259,8 +276,17 @@ docker rmi nginx ubuntu:24.04
 | `Conflict. The container name "/web" is already in use` | 같은 이름의 컨테이너가 이미 있어요(꺼져 있어도) | `docker ps -a`로 보고 지우거나, 다른 이름으로 켜요 |
 | `port is already allocated` | 내 컴퓨터의 그 문을 다른 컨테이너가 쓰고 있어요 | 실패한 컨테이너를 `docker rm` 하고 `-p 8081:80`처럼 다른 문으로 켜요 |
 | `conflict: unable to delete … container … is using its referenced image` | 그 이미지로 만든 컨테이너가 남아 있어요 | `docker ps -a`로 찾아 `docker rm` 한 뒤 `docker rmi` |
-| 작업 관리자에 가상화: 사용 안 함 | BIOS(UEFI)에서 가상화가 꺼져 있어요 | 컴퓨터를 켤 때 BIOS 설정에서 가상화를 켜요. 메뉴가 회사마다 달라서 강사와 같이 해요 |
+| 작업 관리자에 가상화: 사용 안 함 | UEFI(BIOS)에서 가상화가 꺼져 있어요 | 아래 순서로 UEFI 설정에 들어가 가상화를 켜요 |
 | 브라우저에서 localhost:8080이 안 열려요 | `-p` 없이 켰어요 | 컨테이너를 지우고 `-p 8080:80`을 붙여 새로 켜요 |
+
+작업 관리자에 `가상화: 사용 안 함`이 보이면 이 순서로 켜요.
+
+1. Windows 설정에서 시스템 > 복구를 열고, 고급 시작 옆의 지금 다시 시작을 눌러요. Windows 10은 업데이트 및 보안 > 복구에 있어요.
+2. 다시 켜진 화면에서 문제 해결 > 고급 옵션 > UEFI 설정 > 다시 시작을 눌러요.
+3. UEFI 화면에서 `Intel VT-x`, `Intel Virtualization Technology`, `SVM Mode` 가운데 보이는 것을 찾아 켜요(Enabled).
+4. 저장하고 나와서 작업 관리자의 가상화 줄이 사용으로 바뀌었는지 다시 봐요.
+
+메뉴 위치는 컴퓨터 회사마다 달라요. [Microsoft의 가상화 켜기 문서](https://support.microsoft.com/ko-kr/windows/experience/enable-virtualization-on-windows)에 회사별 안내 링크가 있어요(2026-12-22 확인).
 
 ## 강사용
 
@@ -304,6 +330,6 @@ node ../tools/export.js slides docker-basics-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 파이썬 프로그래밍 17강 · 미니 프로젝트: 장바구니 만들기](../28-python-modules) · [커리큘럼](../README.md) · [다음: Docker와 데이터베이스 2강 · 볼륨과 Docker Compose →](../30-docker-image)
+[← 이전: 파이썬 프로그래밍 19강 · pytest로 코드 확인하기](../176-pytest) · [커리큘럼](../README.md) · [다음: Docker와 데이터베이스 2강 · 볼륨과 Docker Compose →](../30-docker-image)
 
 <!-- /curriculum:nav -->

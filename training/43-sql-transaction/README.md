@@ -12,7 +12,7 @@
 
 ## 학습 목표
 
-- SQL 문장을 DDL, DML, TCL로 나누고, 트랜잭션이 DML을 묶는다는 것을 말해요.
+- SQL 문장을 DDL, DML, TCL로 나누고, PostgreSQL에서 트랜잭션으로 묶을 수 있는 문장을 말해요.
 - psql은 `BEGIN`이 없으면 문장마다 바로 저장한다(자동 커밋)는 것을 알고, 고칠 수도 있는 문장 앞에서 `BEGIN`부터 쳐요.
 - 프롬프트의 `shop_demo=#`, `shop_demo=*#`, `shop_demo=!#`로 지금 상태를 읽어요.
 - `COMMIT`하기 전의 변경은 다른 창에 안 보이고, `\q`로 나가면 버려진다는 것을 두 창으로 확인해요.
@@ -34,32 +34,24 @@
 docker exec -i my-pg psql -U postgres -d shop_demo < sports.sql
 ```
 
-```
-DROP TABLE
-CREATE TABLE
-CREATE TABLE
-CREATE TABLE
-CREATE TABLE
-CREATE TABLE
-INSERT 0 5
-INSERT 0 8
-INSERT 0 14
-INSERT 0 40
-INSERT 0 187
-```
-
-처음 넣을 때는 `NOTICE:  table "enrollments" does not exist, skipping` 같은 줄이 더 나와요. 지울 표가 아직 없다는 안내라서 그대로 두면 돼요. 그다음 psql로 들어가요.
+`DROP TABLE` 한 줄, `CREATE TABLE` 다섯 줄, `INSERT 0 5`부터 `INSERT 0 187`까지 다섯 줄이 나오면 다 들어갔어요. 처음 넣을 때는 `NOTICE:  table "enrollments" does not exist, skipping` 같은 줄이 더 나와요. 지울 표가 아직 없다는 안내라서 그대로 두면 돼요. 그다음 psql로 들어가요.
 
 ```bash
 docker exec -it my-pg psql -U postgres -d shop_demo
 ```
+
+### 처음으로 돌리기
+
+이 강의에는 저장된 뒤에 돌아가지 않는 것을 보여 주는 장이 있어요. 따라 치면 값이 정말 바뀌어서 다음 장의 화면과 달라져요. 3쪽을 친 뒤와 12, 14, 17, 21쪽 앞에서 처음 상태로 돌려요. `\q`로 나와서 위의 `docker exec -i ... < sports.sql`을 다시 하고 psql로 들어가면 돼요. `COMMIT`한 값은 `ROLLBACK`으로 못 돌리니, 이렇게 원본 파일이 따로 있어야 돌아올 수 있어요.
+
+창을 두 개 쓰고 있으면 두 창 모두 `\q`로 나온 뒤에 해요. `BEGIN`을 치고 끝내지 않은 창이 있으면 표를 지우는 명령이 그 창을 기다려요.
 
 ## 구성
 
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
 | 들어가기 | 3~6 | `ROLLBACK`이 안 먹히는 사고, 저장 지점과 두 갈래 길 그림, 가장 작은 예제, DDL·DML·TCL |
-| 1 · BEGIN, COMMIT, ROLLBACK | 7~11 | 자동 커밋, `*` 프롬프트, `COMMIT` 뒤의 `ROLLBACK`, 한꺼번에 되돌리기, 수업 코드의 함정 |
+| 1 · BEGIN, COMMIT, ROLLBACK | 7~11 | 자동 커밋, `*` 프롬프트, `COMMIT` 뒤의 `ROLLBACK`, 한꺼번에 되돌리기, `BEGIN`을 빠뜨린 함정 |
 | 2 · 다른 창에서 보면 | 12~14 | 확정 전에는 안 보여요, 같은 줄은 기다려요, `\q`로 나가면 버려져요 |
 | 3 · 모두 되거나 모두 안 되거나 | 15~19 | 강좌 옮기기, 오류와 `!#`, `COMMIT`이 `ROLLBACK`이 되는 때, `DROP TABLE` 되돌리기 |
 | 4 · 지우기 전에 확인하기 | 20~21 | 같은 `WHERE`로 먼저 세기, 숫자가 다르면 `ROLLBACK` |
@@ -84,9 +76,19 @@ BEGIN;  ──  UPDATE …  DELETE …  INSERT …  ──┬──  COMMIT;    
 | `shop_demo=!#` | 트랜잭션 안에서 오류가 났어요. `ROLLBACK`만 받아요 |
 
 - 트랜잭션 안에서 오류가 나면 그 뒤 문장은 모두 `current transaction is aborted`로 무시돼요. 이때 `COMMIT`을 쳐도 대답은 `ROLLBACK`이에요.
-- PostgreSQL은 `DROP TABLE`과 `TRUNCATE`도 `ROLLBACK`으로 되돌려요. 모든 데이터베이스가 그렇지는 않아요(MySQL은 치는 순간 저장돼요).
+- SQL 문장은 하는 일에 따라 셋으로 나눠요. PostgreSQL에서는 DML과 대부분의 DDL을 트랜잭션으로 묶어요.
+
+| 이름 | 하는 일 | 문장 |
+| --- | --- | --- |
+| DDL | 표의 모양을 정해요 | `CREATE TABLE`, `DROP TABLE`, `ALTER TABLE`, `TRUNCATE` |
+| DML | 표 안의 줄을 다뤄요 | `INSERT`, `UPDATE`, `DELETE`, `SELECT` |
+| TCL | 문장 묶음을 확정하거나 취소해요 | `BEGIN`, `COMMIT`, `ROLLBACK` |
+
+- 그래서 `DROP TABLE`과 `TRUNCATE`도 `ROLLBACK`으로 되돌려요. 모든 데이터베이스가 그렇지는 않아요(MySQL은 치는 순간 저장돼요).
 
 ## 실습
+
+슬라이드를 따라 쳤으면 [처음으로 돌리기](#처음으로-돌리기)를 하고 시작해요. 26쪽에서 늘린 정원이 남아 있으면 실습 2의 숫자가 달라져요.
 
 ### 1. 같은 실수를 BEGIN 안에서 하고 되돌리기
 
@@ -136,6 +138,29 @@ shop_demo=# SELECT course_name, fee FROM courses ORDER BY course_id LIMIT 3;
 | 6 | | `SELECT fee FROM courses WHERE course_id = 5;` → `65000` |
 
 4번에서 창 2는 아직 옛 값 60000을 봐요. 창 1이 `COMMIT`한 뒤에야 65000이 보여요.
+
+이어서 두 창이 같은 줄을 고쳐요. 처음 정원은 25예요.
+
+| 순서 | 창 1 | 창 2 |
+| :---: | --- | --- |
+| 7 | `BEGIN;` | |
+| 8 | `UPDATE courses SET capacity = capacity + 5 WHERE course_id = 5;` | |
+| 9 | | `UPDATE courses SET capacity = capacity + 1 WHERE course_id = 5;` → 대답이 없어요 |
+| 10 | `COMMIT;` | 바로 `UPDATE 1`이 나와요 |
+| 11 | | `SELECT capacity FROM courses WHERE course_id = 5;` → `31` |
+
+9번에서 창 2는 멈춘 것이 아니라 창 1이 끝나기를 기다려요. 창을 닫지 말고 창 1에서 `COMMIT;`을 쳐요. `capacity + 1`처럼 지금 값에 더하면 둘 다 반영돼요. 읽어 둔 숫자로 `SET capacity = 26`이라고 적으면 나중 사람이 앞 사람의 값을 덮어써요.
+
+마지막으로 `COMMIT` 없이 나가 봐요.
+
+| 순서 | 창 1 | 창 2 |
+| :---: | --- | --- |
+| 12 | `BEGIN;` | |
+| 13 | `UPDATE courses SET fee = 99000 WHERE course_id = 5;` | |
+| 14 | `\q` | |
+| 15 | | `SELECT fee FROM courses WHERE course_id = 5;` → `65000` |
+
+99000이 아니라 5번에서 확정한 65000이 보여요. 확정하지 않은 변경은 나가면서 버려졌어요.
 
 ### 3. 중간에 오류가 나면
 
@@ -219,7 +244,7 @@ COMMIT
 <summary>파일 구조와 다시 만드는 법</summary>
 
 ```
-sports.sql         수강생이 받는 스포츠 센터 데이터 (38과 같은 파일)
+sports.sql         수강생이 받는 스포츠 센터 데이터 (SQL 3강과 같은 파일)
 slides/
   deck.json        슬라이드 순서와 파트 구분
   *.html           한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
@@ -227,7 +252,7 @@ tools/
   gen.py           이 챕터의 장 생성
   demo.py          실제 Docker와 PostgreSQL 18로 장면을 실행해 out.json에 저장
   duo.py           psql 두 개를 동시에 띄워 두 창 장면을 만드는 도우미
-  ptyrun.py        psql을 터미널처럼 실행하는 도우미 (37에서 가져옴)
+  ptyrun.py        psql을 터미널처럼 실행하는 도우미 (SQL 2강에서 가져옴)
   sports.sql       demo.py가 장면마다 넣는 데이터
   out.json         슬라이드에 넣은 실제 출력
 sql-transaction-slides.html   배포용 HTML

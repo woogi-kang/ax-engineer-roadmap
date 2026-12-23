@@ -37,17 +37,21 @@ const aliases: Record<LogoKey, string> = {
   tailwind: "tailwindcss 테일윈드", react: "리액트", claude: "클로드 하네스 harness agent",
 };
 
+// FastAPI 과목의 강의는 분류가 파이썬이나 웹이라서 과목 이름으로 골라요.
+const inFastApi = (c: Chapter) => c.trackKey === "fastapi" || c.stageTitle === "FastAPI";
+
 // 원본의 '웹' 분류에는 HTML·CSS와 JavaScript가 함께 들어 있어요.
 function inSubject(c: Chapter, tools: LogoKey[], key: Subject) {
   switch (key) {
     case "all": return true;
     case "data": return ["numpy", "pandas", "matplotlib"].includes(tools[0]);
     case "ml": return tools.includes("sklearn");
-    case "html": return c.trackKey === "web" && !tools.includes("js");
+    case "html": return c.trackKey === "web" && !tools.includes("js") && !inFastApi(c);
     case "js": return tools.includes("js");
     case "db": return c.trackKey === "db" || tools.includes("postgresql") || tools.includes("mysql");
     case "py": return c.trackKey === "py" || (tools.includes("python") && c.trackKey !== "ai");
     case "gh": return c.trackKey === "gh" || tools.includes("github");
+    case "fastapi": return inFastApi(c);
     default: return key === c.trackKey;
   }
 }

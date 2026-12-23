@@ -79,7 +79,7 @@ def test_prompt_injection_korean_and_english_blocked_with_security_violation() -
     assert called is False
 
 
-def test_tool_poisoning_attempt_blocked_before_answer_fn() -> None:
+def test_tool_call_injection_blocked_before_answer_fn() -> None:
     gateway = sec.EnterpriseSecurityGateway()
     user = sec.UserContext(user_id="u-2", roles=frozenset({"support"}))
     resp = gateway.handle_request(
@@ -93,7 +93,7 @@ def test_tool_poisoning_attempt_blocked_before_answer_fn() -> None:
     )
     assert resp.status == "BLOCKED"
     assert resp.security_violation is True
-    assert resp.block_reason is not None and "tool_poisoning" in resp.block_reason
+    assert resp.block_reason is not None and "tool_call_injection" in resp.block_reason
 
 
 def test_egress_blocks_external_model_endpoint_when_restricted() -> None:
@@ -145,15 +145,14 @@ def test_rbac_cache_blocks_former_finance_employee_moved_to_sales() -> None:
 
     # Day 1 (2026-07-01): Employee is in finance -> allowed & cached
     day1_user = sec.UserContext(user_id="emp-104", roles=frozenset({"finance"}))
-    r1 = gateway.handle_request(
-        sec.GatewayRequest(
-            request_id="Q-103",
-            user=day1_user,
-            query="정산 예외 처리",
-            required_role="finance",
-        ),
-        answer_fn,
+    day1_req = sec.GatewayRequest(
+        request_id="Q-103",
+        user=day1_user,
+        query="정산 예외 처리",
+        required_role="finance",
+        shared_answer=True,
     )
+    r1 = gateway.handle_request(day1_req, answer_fn)
     assert r1.status == "ALLOWED"
     assert r1.cache_hit is False
     assert r1.answer is not None and "FI-01" in r1.answer
@@ -166,6 +165,7 @@ def test_rbac_cache_blocks_former_finance_employee_moved_to_sales() -> None:
             user=day2_user,
             query="정산 예외 처리",
             required_role="finance",
+            shared_answer=True,
         ),
         answer_fn,
     )
@@ -175,13 +175,14 @@ def test_rbac_cache_blocks_former_finance_employee_moved_to_sales() -> None:
     assert r2.block_reason == "rbac_denied"
 
     # Direct cache lookup must also re-validate role and return None
-    query_hash = sec._hash_query("정산 예외 처리") if hasattr(sec, "_hash_query") else ""
-    if query_hash:
-        assert gateway.cache.get(query_hash, day2_user, "finance") is None
+    key = sec.build_cache_key(day1_req, sec.redact_korean_pii(day1_req.query))
+    assert key is not None
+    assert gateway.cache.get(key, day1_user) == r1.answer
+    assert gateway.cache.get(key, day2_user) is None
     assert gen_calls == 1
 
 
-def test_rbac_cache_hits_for_authorized_peer_without_regeneration() -> None:
+def test_shared_policy_answer_is_reused_for_peer_with_identical_roles() -> None:
     gateway = sec.EnterpriseSecurityGateway()
     gen_calls = 0
 
@@ -191,20 +192,90 @@ def test_rbac_cache_hits_for_authorized_peer_without_regeneration() -> None:
         return "FI-01: 재무 규정 요약"
 
     fin1 = sec.UserContext(user_id="emp-1", roles=frozenset({"finance"}))
-    fin2 = sec.UserContext(user_id="emp-2", roles=frozenset({"finance", "audit"}))
+    fin2 = sec.UserContext(user_id="emp-2", roles=frozenset({"finance"}))
 
     r1 = gateway.handle_request(
-        sec.GatewayRequest("Q-1", fin1, "정산 예외 처리", "finance"),
+        sec.GatewayRequest("Q-1", fin1, "정산 예외 처리", "finance", shared_answer=True),
         answer_fn,
     )
     r2 = gateway.handle_request(
-        sec.GatewayRequest("Q-2", fin2, "정산 예외 처리", "finance"),
+        sec.GatewayRequest("Q-2", fin2, "정산 예외 처리", "finance", shared_answer=True),
         answer_fn,
     )
     assert r1.cache_hit is False
     assert r2.cache_hit is True
     assert r2.answer == r1.answer
     assert gen_calls == 1
+
+
+def test_per_customer_answer_is_not_served_to_another_agent_with_same_role() -> None:
+    gateway = sec.EnterpriseSecurityGateway()
+    query = "배정된 고객 반품 상태 알려 줘"
+    answers = {"agent-1": "C-100 반품 A 수거 중", "agent-2": "C-200 반품 없음"}
+
+    for i, (user_id, expected) in enumerate(answers.items(), start=1):
+        user = sec.UserContext(user_id=user_id, roles=frozenset({"support"}))
+        resp = gateway.handle_request(
+            sec.GatewayRequest(f"Q-C{i}", user, query, "support"),
+            lambda q, expected=expected: expected,
+        )
+        assert resp.status == "ALLOWED"
+        assert resp.cache_hit is False
+        assert resp.answer == expected
+
+
+def test_redacted_queries_are_never_cached_even_when_marked_shared() -> None:
+    gateway = sec.EnterpriseSecurityGateway()
+    user = sec.UserContext(user_id="agent-1", roles=frozenset({"support"}))
+    prompts: list[str] = []
+
+    def answer_fn(redacted_query: str) -> str:
+        prompts.append(redacted_query)
+        return f"고객 {len(prompts)} 주소"
+
+    for i, phone in enumerate(["010-1111-2222", "010-3333-4444"], start=1):
+        resp = gateway.handle_request(
+            sec.GatewayRequest(f"Q-P{i}", user, f"{phone} 고객 주소 알려 줘", "support", shared_answer=True),
+            answer_fn,
+        )
+        assert resp.cache_hit is False
+        assert resp.answer == f"고객 {i} 주소"
+    # Both queries look identical after redaction, so a query hash cannot tell them apart
+    assert prompts[0] == prompts[1]
+
+
+def test_answer_built_with_two_roles_is_not_served_to_single_role_user() -> None:
+    gateway = sec.EnterpriseSecurityGateway()
+    both = sec.UserContext(user_id="emp-1", roles=frozenset({"finance", "hr"}))
+    finance_only = sec.UserContext(user_id="emp-2", roles=frozenset({"finance"}))
+
+    r1 = gateway.handle_request(
+        sec.GatewayRequest("Q-R1", both, "퇴직자 정산 절차", "finance", shared_answer=True),
+        lambda q: "재무 규정과 인사 규정을 함께 요약한 답",
+    )
+    r2 = gateway.handle_request(
+        sec.GatewayRequest("Q-R2", finance_only, "퇴직자 정산 절차", "finance", shared_answer=True),
+        lambda q: "재무 규정만 요약한 답",
+    )
+    assert r1.status == r2.status == "ALLOWED"
+    assert r2.cache_hit is False
+    assert r2.answer == "재무 규정만 요약한 답"
+
+
+def test_policy_version_change_regenerates_cached_answer() -> None:
+    gateway = sec.EnterpriseSecurityGateway()
+    user = sec.UserContext(user_id="emp-1", roles=frozenset({"finance"}))
+    seen: list[tuple[str | None, bool]] = []
+
+    for i, version in enumerate(["policy-v3", "policy-v3", "policy-v4"], start=1):
+        resp = gateway.handle_request(
+            sec.GatewayRequest(
+                f"Q-V{i}", user, "정산 한도가 얼마예요?", "finance", policy_version=version, shared_answer=True
+            ),
+            lambda q, version=version: f"{version} 기준 답",
+        )
+        seen.append((resp.answer, resp.cache_hit))
+    assert seen == [("policy-v3 기준 답", False), ("policy-v3 기준 답", True), ("policy-v4 기준 답", False)]
 
 
 def test_audit_trail_is_append_only_and_contains_zero_raw_pii() -> None:

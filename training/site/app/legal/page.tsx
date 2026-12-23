@@ -25,6 +25,7 @@ const OSS = [
   ["@electric-sql/pglite", "브라우저 PostgreSQL 실행 환경", "Apache-2.0"],
   ["@codemirror/*", "브라우저 코드 편집기", "MIT"],
   ["Sucrase", "브라우저 TypeScript·JSX 변환", "MIT"],
+  ["Tailwind CSS", "React 실습 칸의 스타일", "MIT"],
   ["Mermaid", "흐름도와 다이어그램 렌더링", "MIT"],
   ["shiki", "코드 구문 강조", "MIT"],
   ["parse5", "HTML 구문 분석과 빌드 검사", "MIT"],

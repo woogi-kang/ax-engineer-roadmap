@@ -5,7 +5,7 @@
     uv run tools/gen_slides_extra.py
 
 174-07: ollama list (설치된 모델과 ID). 슬라이드에는 수업 모델 줄만 옮겨요.
-174-08: 손님 C-001~C-010의 zlib.crc32(...) % 100 칸 번호와, CANARY_PERCENT 50일 때 받는 판이에요(canary.py의 pick_version과 같은 셈).
+174-08: 손님 C-001~C-010의 zlib.crc32(...) % 100 칸 번호와, 비율이 50일 때 받는 판이에요(canary.py의 pick_version과 같은 셈).
 결과는 tools/out/174-07.txt, 174-08.txt에만 저장해요. README 응답 칸(174-01~06)은 건드리지 않아요.
 """
 

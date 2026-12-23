@@ -25,7 +25,7 @@
 #interactive button:hover:enabled { border-color: var(--ac); }
 #interactive button:disabled { opacity: .55; cursor: default; }
 #interactive button.link { padding-inline: 6px; min-width: 40px; background: none; border: none; }
-#interactive button[data-step] { width: auto; padding: 0 11px; }
+#interactive button[data-step] { width: auto; padding: 0 11px; gap: 0; }
 #interactive button[aria-pressed=true] { background: var(--ac-s); color: var(--ac); border-color: var(--ac); }
 #interactive button.primary { background: var(--ac); color: var(--ac-ink); border-color: var(--ac); }
 #interactive button.ok { background: var(--ok-s); color: var(--ok); border-color: var(--ok); }
@@ -36,7 +36,7 @@
 #interactive .exp-step-count { font-size: var(--fs-sm); color: var(--mute); font-variant-numeric: tabular-nums; }
 #interactive .exp-step-tag { display: inline-block; margin-right: 6px; padding: 2px 8px; border-radius: var(--r-s); background: var(--hover); color: var(--sub); font-size: var(--fs-xs); font-weight: var(--fw-bold); vertical-align: 0.1em; }
 #interactive .tile-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-#interactive .tile-diff { font-size: var(--fs-xs); font-weight: var(--fw-bold); padding: 1px 6px; border-radius: var(--r-full); background: var(--ac); color: var(--ac-ink); }
+#interactive .tile-diff { flex: none; white-space: nowrap; font-size: var(--fs-xs); font-weight: var(--fw-bold); padding: 1px 6px; border-radius: var(--r-full); background: var(--ac); color: var(--ac-ink); }
 #interactive .exp-q-label { margin: 0 0 6px; font-size: var(--fs-xs); font-weight: var(--fw-bold); color: var(--ac); }
 #interactive .exp-fb { margin-top: 10px; padding: 10px 12px; border-radius: var(--r-s); border-left: 3px solid var(--line2); font-size: var(--fs-ui); }
 #interactive .exp-fb.ok { background: var(--ok-s); color: var(--ok); border-color: var(--ok); }
@@ -124,7 +124,8 @@
   #interactive .chart text { font-size: var(--fs-h3); }
   #interactive :is(td,th) { padding-inline: 5px; }
   #interactive button { padding-inline: 9px; }
-  #interactive button[data-step] { width: 35px; }
+  #interactive button[data-step] { width: 40px; padding: 0; }
+  #interactive .exp-step-word { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   #interactive .is-moving { animation: chapter-step .45s ease-out; }
@@ -201,7 +202,7 @@
 
 #interactive .tt-vars { border: 1px solid var(--line2); border-radius: var(--r-s); border-collapse: separate; border-spacing: 0; overflow: hidden; }
 #interactive .tt-vars thead th { background: var(--tbl-head); color: var(--ink); font-weight: var(--fw-semibold); }
-#interactive .tt-vars tbody th { font-weight: var(--fw-regular); width: 32%; }
+#interactive .tt-vars tbody th { font-weight: var(--fw-regular); width: 38%; }
 #interactive .tt-vars tbody tr:last-child > * { border-bottom: none; }
 #interactive .tt-vars tr.chg > * { background: var(--ac-s); }
 #interactive .tt-vars small { color: var(--sub); white-space: nowrap; }
@@ -220,6 +221,8 @@
 #interactive button.right { background: var(--ok-s); color: var(--ok); border-color: var(--ok); opacity: 1; }
 #interactive button.wrong:disabled { opacity: 1; }
 #interactive .tt-ctl { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; }
+#interactive .tt-keys { color: var(--mute); font-size: var(--fs-xs); margin-left: 4px; }
+@media (hover: none) { #interactive .tt-keys { display: none; } }
 #interactive .tt-count { color: var(--mute); font-size: var(--fs-ui); font-variant-numeric: tabular-nums; margin-left: 4px; }
 #interactive .tt-note { min-height: 3.4em; border-left: 3px solid var(--ac); padding-left: 12px; margin-top: 12px; }
 #interactive .tt-check { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
@@ -279,6 +282,74 @@
 #interactive .tb-null { color: var(--mute); font-style: italic; }
 #interactive .tb-result { padding-top: 10px; border-top: 1px dashed var(--line2); }
 
+/* React 장면: 장면 고르기, 바꿔 볼 조건, 작은 브라우저, 쌓인 요청, 불린 함수 */
+#interactive .rx-scenes { margin-bottom: 20px; }
+#interactive .rx-no { font-size: var(--fs-xs); color: var(--mute); font-variant-numeric: tabular-nums; }
+#interactive button[aria-pressed=true] .rx-no { color: inherit; }
+#interactive .rx-knobs { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 18px; padding: 12px 14px; border: 1px solid var(--line2); border-radius: var(--r-m); background: var(--card); }
+#interactive .rx-knob { display: block; margin-bottom: 6px; font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--mute); }
+#interactive .rx-pic { display: flex; flex-direction: column; gap: 14px; }
+#interactive .rx-pic figure { margin: 0; min-width: 0; }
+#interactive .rx-pic .tt-empty { margin: 0; }
+#interactive .rx-pic ul, #interactive .rx-pic ol { list-style: none; margin: 0; padding: 0; }
+#interactive .rx-pic em { font-style: normal; font-size: var(--fs-xs); font-weight: var(--fw-semibold); padding: 0 6px; border-radius: var(--r-full); line-height: 1.6; white-space: nowrap; }
+
+#interactive .rx-pic .tt-vars tbody th { width: 1%; white-space: nowrap; }
+
+/* 장면이 화면보다 길면 질문, 버튼, 설명을 화면 아래에 붙여서 코드와 그림을 보면서 고르고 넘기게 해요. 좁은 화면에서는 지금 줄도 같이 보여 줘요. */
+#interactive :is(.rx-knobs, .tt-stage.react, .tt-check) { scroll-margin-top: 40px; } /* 탭 줄 높이. 머리글 높이는 html의 scroll-padding-top이 맡아요 */
+#interactive .rx-dock { position: sticky; bottom: 0; z-index: 2; margin-top: 12px; padding-bottom: 12px; background: var(--bg); border-top: 1px solid var(--line2); }
+#interactive .rx-dock .tt-note { min-height: 0; margin-top: 10px; }
+#interactive .rx-dock.question { margin-bottom: 0; }
+#interactive .rx-dock.question h3 { margin-top: 12px; }
+@media (max-height: 560px) { #interactive .rx-dock { position: static; } }
+#interactive .tt-check:focus:not(:focus-visible) { outline: none; }
+#interactive .rx-line { display: none; }
+@container (width <= 620px) {
+  #interactive .rx-dock { margin-inline: calc(var(--sp-3) * -1); padding: 1px var(--sp-3) 12px; }
+  #interactive .rx-line { display: block; margin: 10px 0 0; padding: 5px 10px; border-radius: var(--r-s); background: var(--ide-bg); color: var(--syn-fg); font-family: var(--font-mono); font-size: var(--fs-xs); line-height: 1.6; }
+  #interactive .rx-dock .tt-ctl { margin-top: 10px; }
+  #interactive .rx-dock .tt-note { line-height: 1.6; }
+}
+
+/* 긴 줄이 접혀도 줄 번호 아래로 들어가지 않아요 */
+#interactive .tt-stage.react .tt-row { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+#interactive .rx-pic :is(ul, ol, table) code { background: none; border: 0; padding: 0; color: inherit; }
+
+#interactive .rx-browser { border: 1px solid var(--line2); border-radius: var(--r-s); overflow: hidden; }
+#interactive .rx-tab { margin: 0; padding: 6px 12px; background: var(--hover); border-bottom: 1px solid var(--line2); font-size: var(--fs-xs); line-height: 1.5; color: var(--sub); }
+#interactive .rx-tab.chg { background: var(--ac-s); color: var(--ac); font-weight: var(--fw-semibold); }
+#interactive .rx-page { padding: 6px; }
+#interactive .rx-page li { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; min-height: 34px; padding: 3px 8px; border-radius: var(--r-s); font-size: var(--fs-ui); }
+#interactive .rx-text { font-weight: var(--fw-semibold); font-variant-numeric: tabular-nums; }
+#interactive .rx-btn { padding: 1px 10px; border: 1px solid var(--line2); border-radius: var(--r-s); color: var(--sub); font-size: var(--fs-xs); }
+#interactive .rx-input { flex: 1; padding: 3px 10px; border: 1px solid var(--line2); border-radius: var(--r-s); }
+#interactive .rx-input i { font-style: normal; color: var(--mute); }
+
+#interactive .rx-queue { display: flex; flex-direction: column; gap: 4px; counter-reset: rq; }
+#interactive .rx-queue li { counter-increment: rq; display: grid; grid-template-columns: 1.4em minmax(0, 1fr); gap: 0 6px; padding: 5px 8px; border-radius: var(--r-s); font-size: var(--fs-ui); }
+#interactive .rx-queue li::before { content: counter(rq); color: var(--mute); font-variant-numeric: tabular-nums; }
+#interactive .rx-ask { grid-column: 2; color: var(--sub); }
+#interactive .rx-ask b { color: var(--ink); font-weight: var(--fw-semibold); }
+
+#interactive .rx-comps { display: flex; flex-direction: column; gap: 2px; }
+#interactive .rx-comps li { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; padding: 4px 8px; border-radius: var(--r-s); font-size: var(--fs-ui); }
+#interactive .rx-comps li[data-depth="1"] { margin-left: 18px; }
+#interactive .rx-comps li[data-depth="2"] { margin-left: 36px; }
+#interactive .rx-name { font-weight: var(--fw-semibold); }
+#interactive .rx-state { color: var(--sub); }
+
+/* 바뀐 줄은 파랑, 새로 생긴 줄은 초록, 사라진 줄은 줄을 그어요. 색만으로 알리지 않게 글도 같이 적어요. */
+#interactive .rx-pic li.chg { background: var(--ac-s); }
+#interactive .rx-pic li.chg em { background: var(--ac); color: var(--ac-ink); }
+#interactive .rx-pic li.new { background: var(--ok-s); }
+#interactive .rx-pic li.new em { color: var(--ok); }
+#interactive .rx-pic li.gone { color: var(--mute); }
+#interactive .rx-pic li.gone :is(.rx-text, .rx-name, .rx-state) { color: var(--mute); text-decoration: line-through; }
+#interactive .rx-pic li.gone em { color: var(--err); border: 1px solid currentColor; }
+#interactive h3:focus { outline: none; }
+#interactive h3:focus-visible { outline: 2px solid var(--ac); outline-offset: 3px; border-radius: var(--r-s); }
+
 @media (prefers-reduced-motion: no-preference) {
-  #interactive .tt-line, #interactive .tt-row, #interactive .tt-node, #interactive .tt-vars td, #interactive .tt-vars th, #interactive .tt-links li, #interactive .gt-graph li, #interactive .gt-tag { transition: background-color 0.25s ease; }
+  #interactive .tt-line, #interactive .tt-row, #interactive .tt-node, #interactive .tt-vars td, #interactive .tt-vars th, #interactive .tt-links li, #interactive .gt-graph li, #interactive .gt-tag, #interactive .rx-pic li, #interactive .rx-tab { transition: background-color 0.25s ease; }
 }

@@ -10,7 +10,7 @@ TR = [("고친 적 없는 원래 객체가 바뀌었어요", "= 는 이름만 �
       ("Cannot read properties of undefined", "없는 값에서 또 꺼냈어요", "m.address?.city"),
       ("?.를 썼는데도 TypeError", "?.를 엉뚱한 자리에 붙였어요", "비어 있는 값 바로 뒤에 ?."),
       ("수량 0이 1이 됐어요", "|| 는 0도 기본값으로 바꿔요", "order.qty ?? 1"),
-      ("Unexpected token '??'", "|| 와 ?? 를 괄호 없이 섞었어요", "(a || b) ?? c")]
+      ("Unexpected token '??'", "|| 와 ?? 를 괄호 없이 섞었어요", "모두 ?? 로 이어요. || 는 괄호로")]
 o.append(p(f"position:absolute;left:96px;top:196px;font-size:26px;font-weight:700;color:{GRAY}", "보이는 것"))
 o.append(p(f"position:absolute;left:800px;top:196px;font-size:26px;font-weight:700;color:{GRAY}", "까닭"))
 o.append(p(f"position:absolute;left:1340px;top:196px;font-size:26px;font-weight:700;color:{GR}", "고치기"))
@@ -23,7 +23,7 @@ for k, (a, b, c) in enumerate(TR):
                  + p(f"width:540px;box-sizing:border-box;padding-right:24px;font-size:26px;line-height:1.4;color:{SUB}", e(b))
                  + p(f"flex:1;font-family:{MONO if mono_c else SANS};font-size:{24 if mono_c else 26}px;line-height:1.4;font-weight:700;color:{GR}", e(c)) + '</div>')
 o.append(f'<div{STAGGER(1, 60)} style="position:absolute;left:96px;top:244px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-W("trouble", o, "막혔을 때 보는 표예요. 원래 객체가 같이 바뀌면 = 로 복사했는지 보고 { ...a }로 바꿔요. 덮어쓴 값이 안 바뀌면 바꿀 키를 펼치기 뒤에 적었는지 봐요. Cannot read properties of undefined가 나오면 오류 줄의 reading 뒤 이름 앞이 비어 있으니 그 앞에 ?.를 붙여요. 0이 기본값으로 바뀌면 || 를 ?? 로 바꿔요.", ("end", "정리"))
+W("trouble", o, "막혔을 때 보는 표예요. 원래 객체가 같이 바뀌면 = 로 복사했는지 보고 { ...a }로 바꿔요. 덮어쓴 값이 안 바뀌면 바꿀 키를 펼치기 뒤에 적었는지 봐요. Cannot read properties of undefined가 나오면 오류 줄의 reading 뒤 이름 앞이 비어 있으니 그 앞에 ?.를 붙여요. 0이 기본값으로 바뀌면 || 를 ?? 로 바꿔요. Unexpected token ??가 나오면 먼저 모두 ?? 로 이어 보고, || 가 꼭 필요할 때만 괄호로 묶어요. 오류가 없는데 모두 기본값으로 나오면 키 이름을 잘못 적었는지 봐요. ?.와 ?? 를 같이 쓰면 오타도 조용히 기본값이 돼요.", ("end", "정리"))
 
 o = [sec("recap")] + head("정리", "이럴 때 이걸 써요")
 RC = [("객체를 복사하기", "{ ...a }", "const mine = { ...base };", SPR),

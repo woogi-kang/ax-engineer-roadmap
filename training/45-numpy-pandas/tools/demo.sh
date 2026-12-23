@@ -18,7 +18,7 @@ run uv add numpy pandas
 run uv add --dev ipykernel
 run cat pyproject.toml
 # nbclient stands in for VS Code. It goes into copies so the projects stay as students have them.
-cp -r "$ROOT/ml-basics" "$ROOT/nb-check"
+cp -RP "$ROOT/ml-basics" "$ROOT/nb-check"
 (cd "$ROOT/nb-check" && uv sync -q && uv pip install -q nbclient nbformat && echo && .venv/bin/python --version && .venv/bin/python "$TOOLS/run_nb.py" main 2>/dev/null)
 # The same notebook in a project that only has ipykernel: import pandas fails.
 cd "$ROOT" && uv init -q --no-package no-pandas && cd no-pandas && uv add -q --dev ipykernel && uv pip install -q nbclient nbformat \

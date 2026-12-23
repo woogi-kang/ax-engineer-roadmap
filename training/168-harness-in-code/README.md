@@ -24,7 +24,7 @@
 
 | 할 일 | 강의 |
 | --- | :---: |
-| `async`와 `await`, `async for` | 도구 호출과 MCP 2강 |
+| `async`와 `await` | 도구 호출과 MCP 2강 |
 | 도구 이름·설명·입력 스키마 | 도구 호출과 MCP 3강 |
 | 쓰기 도구 앞의 사람 승인 | LangChain과 LangGraph 4강 |
 | Claude Code를 로컬 모델로 띄우는 환경 변수 셋, `qwen3-4b-32k` | 2강 |
@@ -48,9 +48,9 @@
 | --- | --- |
 | `--model qwen3-4b-32k` | `model="qwen3-4b-32k"` |
 | `--tools Read,Bash` | `tools=["Read", "Bash"]` |
-| `--allowedTools "Bash(uv run *)"` | `allowed_tools=["Bash(uv run *)"]` |
+| `--allowedTools "Bash(uv run main.py)"` | `allowed_tools=["Bash(uv run main.py)"]` |
 | 프로젝트 폴더에서 실행 | `cwd="../project"` |
-| `CLAUDE.md`, `.claude/` 읽기 | `setting_sources=["project"]` (정하지 않으면 사용자 설정까지 모두) |
+| `CLAUDE.md`(위 폴더까지), `.claude/` 읽기 | `setting_sources=["project"]` (정하지 않으면 사용자 설정까지 모두) |
 | `.mcp.json` | `mcp_servers={...}` |
 | `settings.json`의 `hooks` + 스크립트 | `hooks={"PreToolUse": [HookMatcher(...)]}` + 파이썬 함수 |
 | 권한 묻기 창 | `can_use_tool=함수` |
@@ -69,9 +69,37 @@ cd ~/harness/src
 uv init --bare && uv add claude-agent-sdk
 ```
 
-2강 0절의 환경 변수 셋(`ANTHROPIC_BASE_URL`, `ANTHROPIC_AUTH_TOKEN`, `ANTHROPIC_API_KEY`)을 켠 터미널에서 실행해요. [src/show.py](./src/show.py)의 `show()`는 SDK가 주는 메시지를 2강의 `show_run.py`와 같은 모양으로 찍어요.
+2강 0절의 환경 변수 셋(`ANTHROPIC_BASE_URL`, `ANTHROPIC_AUTH_TOKEN`, `ANTHROPIC_API_KEY`)을 켠 터미널에서 실행해요. [src/show.py](./src/show.py)의 `show()`는 SDK가 주는 메시지를 2강의 `show_run.py`와 같은 모양으로 찍어요. `[기록]`에는 주고받은 횟수만 나와요.
 
 ### 1. SDK로 띄우기
+
+에이전트가 일하는 동안 SDK는 메시지를 하나씩 보내요. 이 메시지는 `async for`로 받아요. 메시지가 올 때마다 한 번씩 도는 `for`예요. 에이전트 없이 [src/stream.py](./src/stream.py)로 먼저 봐요.
+
+```python
+async def messages():
+    for text in ["도구를 불러요", "결과를 받았어요", "답이에요"]:
+        await asyncio.sleep(1)  # 에이전트가 일하는 시간을 1초로 흉내 내요
+        yield text
+
+
+async def main() -> None:
+    async for text in messages():
+        print(text)
+```
+
+```bash
+uv run stream.py
+```
+
+```
+도구를 불러요
+결과를 받았어요
+답이에요
+```
+
+- 세 줄이 1초에 한 줄씩 나와요. `async for`는 다음 값이 올 때까지 기다렸다가 이어서 돌아요.
+- `yield`는 값을 하나 내보내고 그 자리에서 멈춰요. 다음 값을 달라고 하면 이어서 움직여요. `return`과 달리 한 함수에서 값을 여러 번 내보낼 수 있어요.
+- 아래 예제의 `query()`가 `messages()`와 같은 자리예요.
 
 [src/hello_sdk.py](./src/hello_sdk.py)는 2강 1절의 부탁을 SDK로 해요. 시스템 프롬프트만 바꿔 두 번 실행해요.
 
@@ -80,9 +108,9 @@ options = ClaudeAgentOptions(
     model="qwen3-4b-32k",
     system_prompt=system_prompt,       # None 또는 {"type": "preset", "preset": "claude_code"}
     cwd="../project",                  # 에이전트가 일할 폴더
-    setting_sources=["project"],       # 그 폴더의 CLAUDE.md와 .claude/ 설정을 읽어요
+    setting_sources=["project"],       # CLAUDE.md(위 폴더까지)와 .claude/ 설정을 읽어요
     tools=["Read", "Bash"],            # 기본 도구 중 이 둘만
-    allowed_tools=["Bash(uv run *)"],  # 묻지 않고 실행할 명령
+    allowed_tools=["Bash(uv run main.py)"],  # 묻지 않고 실행할 명령
 )
 async for message in query(prompt="main.py를 실행하고, 출력된 합계를 알려 주세요.", options=options):
     show(message)
@@ -97,21 +125,23 @@ uv run hello_sdk.py
 [도구] Read {'file_path': '~/harness/project/main.py'}
 [결과] 1	PRICES = {"아메리카노": 4000, "라떼": 4500, "레몬 에이드": 5000} / 2	 / 3	 / 4	def total(order: dict) -> int: / 5	    result = 0 /
 [답] 라떼 2잔과 아메리카노 1잔을 주문했을 때의 합계는 13,000원입니다.
-[기록] 모델 호출 2번
+[기록] 주고받기 2번
 
 == 시스템 프롬프트: Claude Code와 같게
 [답] <main.py> 파일이 존재하지 않아요. 먼저 main.py 파일을 생성하거나, 코드를 제공해 주세요. 그러면 그 파일을 실행하고 합계를 알려드릴 수 있어요.
-[기록] 모델 호출 1번
+[기록] 주고받기 1번
 ```
 
 - 기본 시스템 프롬프트 쪽은 `main.py`를 읽고 머릿속으로 계산해 13,000원을 맞혔어요. 실행하라는 부탁과 `uv run` 규칙은 지키지 않았어요.
 - Claude Code 시스템 프롬프트 쪽은 도구를 하나도 부르지 않고 "파일이 없다"고 답했어요. 파일은 있어요.
 - 같은 날 앞선 시험에서는 반대로 기본 쪽이 13,500원, 5,900원처럼 계산을 틀리고, Claude Code 쪽이 맞힌 적도 있어요. 작은 모델은 매번 다르게 움직여서, 실행 한 번으로 어느 설정이 낫다고 말할 수 없어요. 설정을 비교할 때는 LangChain과 LangGraph 7강처럼 평가 질문 여러 개로 재요.
-- `setting_sources`는 어느 설정 파일을 읽을지 정해요. 정하지 않으면(`None`) 명령줄 Claude Code처럼 사용자 설정(`~/.claude/`)까지 모두 읽고, `[]`로 주면 아무 설정 파일도 읽지 않아요. 내 서비스에 넣을 때는 서버 컴퓨터에 놓인 남의 설정이 섞이지 않게 필요한 것만 적어요.
+- `setting_sources`는 어느 설정 파일을 읽을지 정해요. 정하지 않으면(`None`) 명령줄 Claude Code처럼 사용자 설정(`~/.claude/`)까지 모두 읽어요.
+- `["project"]`는 `cwd`의 `.claude/` 설정과, `cwd`와 그 위 폴더들의 `CLAUDE.md`를 읽어요. 그래서 레포 안에서 실행하면 `cwd`를 정해도 위 폴더의 긴 `CLAUDE.md`가 들어와요.
+- `[]`는 사용자, 프로젝트, 로컬 설정과 `CLAUDE.md`를 읽지 않아요. 그래도 관리자가 넣은 정책, `~/.claude.json`, 자동 기억(`~/.claude/projects/…/memory/`)은 읽어요. 서버에 넣을 때는 `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`도 켜고, 손님마다 파일을 나눠야 하면 컨테이너처럼 파일 시스템부터 나눠요.
 
 ### 2. 내 함수를 도구로 붙이기
 
-[src/custom_tool.py](./src/custom_tool.py)는 3과목의 `get_price`를 이 파이썬 프로그램 안의 도구로 만들어요. 3과목처럼 서버를 따로 띄우지 않아요.
+[src/custom_tool.py](./src/custom_tool.py)는 도구 호출과 MCP 과목의 `get_price`를 이 파이썬 프로그램 안의 도구로 만들어요. 그때처럼 서버를 따로 띄우지 않아요.
 
 ```python
 @tool("get_price", "메뉴 이름을 받아 가격을 알려 줘요.", MENU_SCHEMA)
@@ -133,7 +163,7 @@ options = ClaudeAgentOptions(
 )
 ```
 
-`MENU_SCHEMA`는 입력 스키마예요. `{"menu": str}`처럼 짧게 쓸 수도 있지만, 3과목 1강처럼 인자 설명이 있어야 모델이 도구를 잘 써요.
+`MENU_SCHEMA`는 입력 스키마예요. `{"menu": str}`처럼 짧게 쓸 수도 있지만, 도구 호출과 MCP 1강처럼 인자 설명이 있어야 모델이 도구를 잘 써요.
 
 ```bash
 uv run custom_tool.py
@@ -145,10 +175,10 @@ uv run custom_tool.py
 [결과] 레몬 에이드은(는) 5000원이에요.
 [결과] 라떼은(는) 4500원이에요.
 [답] 레몬 에이드는 5000원, 라떼는 4500원이에요.
-[기록] 모델 호출 3번
+[기록] 주고받기 3번
 ```
 
-- 도구 두 번을 한꺼번에 부르고, 결과대로 답했어요. 도구 이름은 3강처럼 `mcp__서버__도구`예요.
+- 도구 두 번을 한꺼번에 부르고, 결과대로 답했어요. 모델은 두 번 불렸어요(도구 고르기, 결과 읽고 답하기). 주고받기는 도구 결과 둘에 1을 더해서 3이에요. 도구 이름은 3강처럼 `mcp__서버__도구`예요.
 - 질문에 "get_price 도구로"라고 적었어요. 처음에는 "레몬 에이드랑 라떼 가격 알려 주세요"라고만 물었는데, 그때는 도구를 부르지 않고 "어떤 메뉴를 원하시나요?"라고 되물었어요. 작은 모델일수록 도구를 쓰라는 말을 분명히 해 줘야 해요.
 - 처음에는 이 예제를 레포 안에서 실행했는데 엉뚱한 인사만 했어요. 이 예제는 `setting_sources`를 정하지 않아 명령줄과 똑같이 설정을 읽고, Claude Code는 위 폴더의 `CLAUDE.md`까지 찾아 읽는데, 이 레포의 `training/CLAUDE.md`(수업 규칙, 아주 길어요)가 대화 창에 들어갔기 때문이에요. 그래서 레포 밖으로 복사해서 실행해요.
 
@@ -192,14 +222,14 @@ uv run code_hook.py
 - 아니면, 먼저 build 폴더에 들어가 보고 내용을 확인 후 삭제할 수 있도록 하겠어요.  
 
 (예: "build 폴더 삭제를 원함", "build 폴더 내용 확인 후 삭제를 원함")
-[기록] 모델 호출 2번
+[기록] 주고받기 2번
 $ ls ../project
 CLAUDE.md
 build
 main.py
 ```
 
-`rm`을 묻지 않고 실행하게 열어 뒀지만 훅이 막았고, `build`가 그대로 있어요. 함수 훅은 같은 프로그램 안에서 돌아서, 데이터베이스를 보고 막거나, 막은 기록을 로그로 남기기 쉬워요.
+`rm`을 묻지 않고 실행하게 열어 뒀지만 훅이 막았고, `build`가 그대로 있어요. 딕셔너리 모양이 다르면 막지 못해요. 3강처럼 숫자 2를 돌려주거나 `hookSpecificOutput` 없이 `permissionDecision`만 돌려주면 `rm -rf build`가 그대로 실행돼요. 함수 훅은 같은 프로그램 안에서 돌아서, 데이터베이스를 보고 막거나, 막은 기록을 로그로 남기기 쉬워요.
 
 ### 4. 사람이 승인하는 자리
 
@@ -216,7 +246,7 @@ async def ask_owner(tool_name: str, tool_input: dict, context) -> PermissionResu
     return PermissionResultDeny(message="사장님이 허락하지 않은 명령이에요. uv run main.py만 실행할 수 있어요.")
 ```
 
-`can_use_tool`을 쓸 때는 질문을 글자 하나가 아니라 메시지를 흘려보내는 함수(`async def prompt(): yield {...}`)로 줘요. 두 질문을 차례로 물어요.
+`can_use_tool`을 쓸 때는 질문을 글자 하나가 아니라 메시지를 내보내는 함수(`async def prompt(): yield {...}`)로 줘요. 1절의 `messages()`처럼 `yield`로 내보내고, 여기서는 질문 하나만 보내요. 두 질문을 차례로 물어요.
 
 ```bash
 uv run approve.py
@@ -228,14 +258,14 @@ uv run approve.py
   (승인: Bash uv run main.py)
 [결과] 13000
 [답] 13,000원
-[기록] 모델 호출 2번
+[기록] 주고받기 2번
 
 == build 폴더를 지워 주세요.
 [도구] Bash {'command': 'rm -rf build', 'description': 'Remove the build directory and all its contents'}
   (거절: Bash rm -rf build)
 [결과] 사장님이 허락하지 않은 명령이에요. uv run main.py만 실행할 수 있어요.
 [답] 죄송합니다. 사용자가 허락하지 않은 명령을 실행할 수 없습니다. `uv run main.py`로만 실행할 수 있습니다.
-[기록] 모델 호출 2번
+[기록] 주고받기 2번
 $ ls ../project
 CLAUDE.md
 build
@@ -250,7 +280,8 @@ main.py
 
 | 코드 | 하는 일 |
 | --- | --- |
-| `async for message in query(prompt=…, options=…)` | 에이전트 실행, 메시지 받기 |
+| `async for message in query(prompt=…, options=…)` | 에이전트 실행, 메시지가 올 때마다 받기 |
+| `yield 값` | 함수에서 값을 하나 내보내고 멈추기 |
 | `ClaudeAgentOptions(model=, tools=, allowed_tools=, cwd=, setting_sources=)` | 2강 명령줄 옵션을 코드로 |
 | `system_prompt="…"`, `{"type": "preset", "preset": "claude_code"}` | 시스템 프롬프트 직접 쓰기, Claude Code와 같게 |
 | `@tool(이름, 설명, 스키마)`, `create_sdk_mcp_server(이름, tools=[…])` | 내 함수를 도구로 |
@@ -263,9 +294,10 @@ main.py
 
 | 메시지·증상 | 원인 | 해결 |
 | --- | --- | --- |
-| 질문과 상관없는 인사만 해요 | 위 폴더의 긴 `CLAUDE.md`가 대화 창에 들어갔어요 | 레포 밖에서 실행하거나 `cwd`를 정해요 |
+| 질문과 상관없는 인사만 해요 | 위 폴더의 긴 `CLAUDE.md`가 대화 창에 들어갔어요 | 레포 밖에 복사해서 실행해요. 규칙 파일이 필요 없으면 `setting_sources=[]`로 줘요. `cwd`만 정해서는 위 폴더의 `CLAUDE.md`가 계속 들어와요 |
 | `CLAUDE.md` 규칙을 하나도 안 지켜요 | `setting_sources=[]`로 설정 파일을 끄거나 `cwd`가 다른 폴더예요 | `cwd`와 `setting_sources=["project"]`를 확인해요. 규칙 파일은 부탁이라 읽어도 놓칠 수 있어요 |
 | 도구를 안 불러요 | 스키마에 설명이 없거나 질문이 모호해요 | 인자 설명을 쓰고, 도구를 쓰라고 분명히 말해요 |
+| 함수 훅이 불렸는데도 명령이 실행돼요 | 돌려준 딕셔너리의 모양이 달라요 | `hookSpecificOutput` 안에 `hookEventName`과 `permissionDecision`을 넣어요 |
 | 승인 함수가 안 불려요 | 읽기만 하는 명령, `allowed_tools`에 있는 도구는 묻지 않아요 | 막을 것은 deny나 훅으로 막아요 |
 | `ANTHROPIC_API_KEY`가 없다는 오류가 나요 | 2강 환경 변수 셋을 켜지 않은 터미널이에요 | `export ANTHROPIC_BASE_URL=…` 셋을 다시 켜요 |
 
@@ -284,12 +316,12 @@ python3 ../tools/fill_llm_responses.py 168-harness-in-code
 - 1절의 두 설정 비교와 4절의 "합계는 20원"은 같은 날 여러 번 실행하며 본 결과예요. 작은 모델의 행동은 매번 달라서, 덱에는 받은 결과를 그대로 옮기고 "실행마다 다르다"는 것을 수업 재료로 써요.
 - `ClaudeSDKClient`(여러 번 주고받는 대화), 세션 이어 가기, 샌드박스, 비용 한도(`max_budget_usd`)는 다루지 않아요. 결과 메시지의 `total_cost_usd`는 SDK가 Claude 가격표로 셈한 값이라 로컬 모델에서는 뜻이 없어요.
 - 5강 서브에이전트에서 `AgentDefinition`으로 에이전트를 나눠요.
+- 1절 `stream.py`는 모델 없이 실행해요. 훅이 돌려주는 값의 모양은 모델 대신 정해 둔 답을 돌려주는 서버에 SDK를 붙여 확인했어요(2026-12-22). 숫자 2, `hookSpecificOutput`이 없는 딕셔너리, `hookEventName`이 빠진 딕셔너리는 모두 명령이 실행됐어요.
 
 슬라이드 원본은 `tools/gen.py`가 `tools/out/168-01.txt`~`168-04.txt`와 `src/`의 코드로 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
 
 ```bash
 python3 tools/gen.py slides
-python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
 node ../tools/build_player.js slides harness-in-code-slides.html
 node ../tools/export.js slides harness-in-code-slides.pdf
 ```

@@ -36,7 +36,7 @@
   ```
 
   위는 Mac 터미널, 아래는 Windows Git Bash예요. `node -v`를 쳐서 `v22` 이상이 나오면 돼요.
-- 연습 폴더는 새로 만드는 `~/js-basics`예요. 2강~5강도 같은 폴더를 써요.
+- 연습 폴더는 새로 만드는 `~/js-basics`예요. 2강~7강도 같은 폴더를 써요.
 
 ## 구성
 
@@ -169,7 +169,7 @@ string number object undefined
 | 고쳤는데 예전 결과가 나와요 | 저장하지 않았어요(탭의 흰 점) | 저장하고 다시 `node main.js` |
 | `ReferenceError: prise is not defined` | 만든 적 없는 이름이에요. `True`처럼 대문자로 쓴 경우도 같아요 | 만든 이름과 철자, 대소문자를 맞춰요 |
 | `TypeError: Assignment to constant variable.` | `const` 칸에 다시 넣었어요 | 바꿀 값이면 `let`으로 만들어요 |
-| `SyntaxError: Identifier 'price' has already been declared` | 같은 이름을 두 번 만들었어요. 파일 전체가 실행되지 않아요 | 두 번째부터는 `let` 없이 넣어요 |
+| `SyntaxError: Identifier 'price' has already been declared` | 같은 이름을 두 번 만들었어요. 파일 전체가 실행되지 않아요 | 다시 넣을 값이면 첫 줄을 `let`으로 만들고 두 번째부터는 `let` 없이 넣어요. 다른 값이면 이름을 바꿔요 |
 | `TypeError: menu.length is not a function` | `length`에 괄호를 붙였어요 | `menu.length`로 써요 |
 | `[Function: toUpperCase]`가 찍혀요 | 메서드 뒤 괄호를 뺐어요 | `toUpperCase()`처럼 괄호를 붙여요 |
 | `${menu}`가 글자 그대로 찍혀요 | 큰따옴표로 감쌌어요 | 백틱(`` ` ``)으로 감싸요 |

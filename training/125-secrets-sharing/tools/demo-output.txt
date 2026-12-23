@@ -1,4 +1,4 @@
-# git 2.43.0, made by tools/demo.sh in a temporary folder (prompt ~/practice/cafe-app)
+# git 2.54.0, made by tools/demo.sh in a temporary folder (prompt ~/practice/cafe-app)
 
 ##### kim
 
@@ -39,13 +39,9 @@ MENU_API_URL=http://localhost:8000
 NEXT_PUBLIC_SHOP_PHONE=02-123-4567
 DATABASE_URL=postgresql://postgres.abcd:old-pass-1111@pooler.example.com:6543/postgres
 
-=== rotate: 새 비밀번호를 .env.local에 (kim)
+=== untrack: 기록 대상에서 빼고 .gitignore
 
 ##### kim
-$ git status --short
- M .env.local
-
-=== untrack: 기록 대상에서 빼고 .gitignore
 $ git rm --cached .env.local
 rm '.env.local'
 $ git status --short
@@ -73,6 +69,9 @@ $ ls -a
 .gitignore
 app
 package.json
+
+=== rotate: 새 비밀번호는 기록에서 뺀 뒤에 .env.local에 (kim)
+$ git status --short
 
 === history: 지난 커밋에는 옛 값이 남아요
 $ git log --oneline -- .env.local

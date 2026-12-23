@@ -1,0 +1,183 @@
+{
+ "v": 1,
+ "kind": "js",
+ "source": "login-lab의 함수(브라우저 자바스크립트 실행)",
+ "cells": [
+  {
+   "id": "query",
+   "chain": "query",
+   "page": 6,
+   "title": "주소에 적힌 이름을 꺼내요",
+   "part": "1. 주소에 적힌 이름",
+   "code": "const orders = [\n  { id: 1, userId: \"a\", menu: \"라떼\", price: 5000 },\n  { id: 2, userId: \"b\", menu: \"모카\", price: 5500 },\n  { id: 3, userId: \"a\", menu: \"녹차\", price: 4800 },\n];\n\nfunction getUser(req) {\n  const query = new URLSearchParams(req.url.split(\"?\")[1]);\n  return query.get(\"user\");\n}\n\nconst req = { url: \"/my-orders?user=b\" };\nconsole.log(getUser(req));\nconsole.log(orders.filter((o) => o.userId === getUser(req)));",
+   "expect": [
+    "b",
+    "[ { id: 2, userId: 'b', menu: '모카', price: 5500 } ]"
+   ]
+  },
+  {
+   "id": "cookie",
+   "chain": "cookie",
+   "page": 10,
+   "title": "쿠키가 여러 개일 때 session만 꺼내기",
+   "part": "2. 로그인과 쿠키",
+   "code": "function readSession(req) {\n  const cookies = (req.headers.cookie ?? \"\").split(\"; \");\n  const session = cookies[0];\n  return session?.slice(\"session=\".length);\n}\n\nconsole.log(readSession({ headers: { cookie: \"session=a\" } }));\nconsole.log(readSession({ headers: { cookie: \"theme=dark; session=a\" } }));\nconsole.log(readSession({ headers: {} }));",
+   "expect": [
+    "a",
+    "a",
+    "undefined"
+   ],
+   "diff": "고쳐 보는 칸이에요. 둘째 줄에 a 대신 엉뚱한 글자가 나와요. 첫 칸을 집는 줄을 고쳐서 a, a, undefined가 차례로 나오게 해요."
+  },
+  {
+   "id": "sign0",
+   "chain": "sign",
+   "page": 13,
+   "title": "준비",
+   "part": "3. 서명 붙이기",
+   "code": "async function sign(key, body) {\n  const enc = new TextEncoder();\n  const k = await crypto.subtle.importKey(\"raw\", enc.encode(key), { name: \"HMAC\", hash: \"SHA-256\" }, false, [\"sign\"]);\n  const bytes = new Uint8Array(await crypto.subtle.sign(\"HMAC\", k, enc.encode(body)));\n  return btoa(String.fromCharCode(...bytes)).replaceAll(\"+\", \"-\").replaceAll(\"/\", \"_\").replaceAll(\"=\", \"\");\n}",
+   "hidden": true
+  },
+  {
+   "id": "sign",
+   "chain": "sign",
+   "page": 13,
+   "title": "글이나 키를 바꾸면 서명이 어떻게 될까요?",
+   "part": "3. 서명 붙이기",
+   "code": "console.log(await sign(\"cafe-key\", \"a\"));\nconsole.log(await sign(\"cafe-key\", \"a\"));\nconsole.log(await sign(\"cafe-key\", \"b\"));\nconsole.log(await sign(\"other-key\", \"a\"));",
+   "expect": [
+    "uv1eYJJci0iwx7hOE5bKRCZghWbthHV2vocfCl3CAM4",
+    "uv1eYJJci0iwx7hOE5bKRCZghWbthHV2vocfCl3CAM4",
+    "aXE6YShRCfemCE6U4nxzTTl9-vRPl7dIK-yONM6UU4k",
+    "1P870w9YyjSVhoptqYFELH8hHel46yfeGDC98aYbWQU"
+   ]
+  },
+  {
+   "id": "verify0",
+   "chain": "verify",
+   "page": 15,
+   "title": "준비",
+   "part": "3. 서명 붙이기",
+   "code": "async function sign(key, body) {\n  const enc = new TextEncoder();\n  const k = await crypto.subtle.importKey(\"raw\", enc.encode(key), { name: \"HMAC\", hash: \"SHA-256\" }, false, [\"sign\"]);\n  const bytes = new Uint8Array(await crypto.subtle.sign(\"HMAC\", k, enc.encode(body)));\n  return btoa(String.fromCharCode(...bytes)).replaceAll(\"+\", \"-\").replaceAll(\"/\", \"_\").replaceAll(\"=\", \"\");\n}\nconst SECRET = crypto.randomUUID();\nasync function makeToken(id) {\n  const body = `${id}.${Math.floor(Date.now() / 1000) + 3600}`;\n  return `${body}.${await sign(SECRET, body)}`;\n}",
+   "hidden": true
+  },
+  {
+   "id": "verify",
+   "chain": "verify",
+   "page": 15,
+   "title": "고친 쿠키를 돌려보내기",
+   "part": "3. 서명 붙이기",
+   "code": "async function readToken(token) {\n  const [id, expires, signature = \"\"] = token.split(\".\");\n  const expected = await sign(SECRET, `${id}.${expires}`);\n\n  return id;\n}\n\nconst token = await makeToken(\"a\");\nconsole.log(await readToken(token));\nconsole.log(await readToken(token.replace(\"a.\", \"b.\")));\nconsole.log(await readToken(\"b\"));",
+   "expect": [
+    "a",
+    "null",
+    "null"
+   ],
+   "diff": "고쳐 보는 칸이에요. 서명을 다시 계산해 놓고 견주지 않아서 고친 쿠키도 통과해요. 빈 줄에 한 줄을 적어 a, null, null이 나오게 해요. 서버에서는 === 대신 timingSafeEqual로 견줘요."
+  },
+  {
+   "id": "expire",
+   "chain": "expire",
+   "page": 19,
+   "title": "방금 만든 쿠키가 왜 기한이 지났다고 할까요?",
+   "part": "3. 서명 붙이기",
+   "code": "const now = 1800000000000;\nconst expires = Math.floor(now / 1000) + 60 * 60;\n\nfunction isAlive(expires) {\n  return expires > now;\n}\n\nconsole.log(\"방금 만든 쿠키:\", isAlive(expires));\nconsole.log(\"두 시간 전에 만든 쿠키:\", isAlive(expires - 2 * 60 * 60));",
+   "expect": [
+    "방금 만든 쿠키: true",
+    "두 시간 전에 만든 쿠키: false"
+   ],
+   "diff": "고쳐 보는 칸이에요. now는 Date.now()가 주는 밀리초이고 기한은 초예요. isAlive 안을 고쳐서 차례로 true, false가 나오게 해요."
+  },
+  {
+   "id": "owner0",
+   "chain": "owner",
+   "page": 23,
+   "title": "준비",
+   "part": "4. 권한 확인",
+   "code": "const orders = [\n  { id: 1, userId: \"a\", menu: \"라떼\", price: 5000 },\n  { id: 2, userId: \"b\", menu: \"모카\", price: 5500 },\n  { id: 3, userId: \"a\", menu: \"녹차\", price: 4800 },\n];",
+   "hidden": true
+  },
+  {
+   "id": "owner",
+   "chain": "owner",
+   "page": 23,
+   "title": "남의 주문 막기",
+   "part": "4. 권한 확인",
+   "code": "function openOrder(user, id) {\n  if (!user) return \"401 로그인해 주세요\";\n  const order = orders.find((o) => o.id === id);\n  if (!order) return \"404 없는 주문이에요\";\n  return `200 ${order.menu}`;\n}\n\nconsole.log(openOrder(\"a\", 1));\nconsole.log(openOrder(\"a\", 2));\nconsole.log(openOrder(\"a\", 99));\nconsole.log(openOrder(undefined, 1));",
+   "expect": [
+    "200 라떼",
+    "404 없는 주문이에요",
+    "404 없는 주문이에요",
+    "401 로그인해 주세요"
+   ],
+   "diff": "고쳐 보는 칸이에요. a가 b의 2번 주문을 봤어요. 한 줄을 고쳐서 2번도 99번과 똑같이 404가 나오게 해요."
+  },
+  {
+   "id": "order0",
+   "chain": "order",
+   "page": 26,
+   "title": "준비",
+   "part": "4. 권한 확인",
+   "code": "const orders = [\n  { id: 1, userId: \"a\", menu: \"라떼\", price: 5000 },\n  { id: 2, userId: \"b\", menu: \"모카\", price: 5500 },\n  { id: 3, userId: \"a\", menu: \"녹차\", price: 4800 },\n];",
+   "hidden": true
+  },
+  {
+   "id": "order",
+   "chain": "order",
+   "page": 26,
+   "title": "로그인 안 한 사람에게 403을 보내고 있어요",
+   "part": "4. 권한 확인",
+   "code": "const ADMIN_USER_ID = \"boss\";\n\nfunction listOrders(user) {\n  if (user !== ADMIN_USER_ID) return \"403 사장님만 할 수 있어요\";\n  if (!user) return \"401 로그인해 주세요\";\n  return `200 주문 ${orders.length}개`;\n}\n\nconsole.log(listOrders(\"boss\"));\nconsole.log(listOrders(\"a\"));\nconsole.log(listOrders(undefined));",
+   "expect": [
+    "200 주문 3개",
+    "403 사장님만 할 수 있어요",
+    "401 로그인해 주세요"
+   ],
+   "diff": "고쳐 보는 칸이에요. 마지막 줄은 로그인만 하면 될 수도 있는 사람인데 403을 받았어요. 묻는 순서를 고쳐서 401이 나오게 해요."
+  },
+  {
+   "id": "patch0",
+   "chain": "patch",
+   "page": 26,
+   "title": "준비",
+   "part": "4. 권한 확인",
+   "code": "const orders = [\n  { id: 1, userId: \"a\", menu: \"라떼\", price: 5000 },\n  { id: 2, userId: \"b\", menu: \"모카\", price: 5500 },\n  { id: 3, userId: \"a\", menu: \"녹차\", price: 4800 },\n];",
+   "hidden": true
+  },
+  {
+   "id": "patch",
+   "chain": "patch",
+   "page": 26,
+   "title": "404를 보냈는데 주문이 바뀌었어요",
+   "part": "4. 권한 확인",
+   "code": "function changeMenu(user, id, menu) {\n  const order = orders.find((o) => o.id === id);\n  if (!order) return 404;\n  order.menu = menu;\n  if (order.userId !== user) return 404;\n  return 200;\n}\n\nconsole.log(changeMenu(\"a\", 2, \"라떼\"), orders[1].menu);\nconsole.log(changeMenu(\"b\", 2, \"녹차\"), orders[1].menu);",
+   "expect": [
+    "404 모카",
+    "200 녹차"
+   ],
+   "diff": "고쳐 보는 칸이에요. a는 404를 받았는데 b의 모카가 라떼로 바뀌었어요. 줄의 순서를 고쳐서 첫 줄이 404 모카가 되게 해요."
+  },
+  {
+   "id": "salt0",
+   "chain": "salt",
+   "page": 31,
+   "title": "준비",
+   "part": "5. 쿠키와 비밀번호 지키기",
+   "code": "async function hashPassword(password, salt) {\n  const enc = new TextEncoder();\n  const k = await crypto.subtle.importKey(\"raw\", enc.encode(password), \"PBKDF2\", false, [\"deriveBits\"]);\n  const bits = await crypto.subtle.deriveBits({ name: \"PBKDF2\", hash: \"SHA-256\", salt: enc.encode(salt), iterations: 20000 }, k, 256);\n  return [...new Uint8Array(bits)].map((b) => b.toString(16).padStart(2, \"0\")).join(\"\");\n}",
+   "hidden": true
+  },
+  {
+   "id": "salt",
+   "chain": "salt",
+   "page": 31,
+   "title": "비밀번호가 같으면 해시도 같아요",
+   "part": "5. 쿠키와 비밀번호 지키기",
+   "code": "const users = [];\n\nasync function addUser(id, password) {\n  const salt = \"\";\n  users.push({ id, salt, hash: await hashPassword(password, salt) });\n}\n\nawait addUser(\"a\", \"pw-a\");\nawait addUser(\"c\", \"pw-a\");\nconsole.log(\"a와 c의 해시가 같나요?\", users[0].hash === users[1].hash);\nconsole.log(\"c가 로그인되나요?\", (await hashPassword(\"pw-a\", users[1].salt)) === users[1].hash);",
+   "expect": [
+    "a와 c의 해시가 같나요? false",
+    "c가 로그인되나요? true"
+   ],
+   "diff": "고쳐 보는 칸이에요. 소금 자리가 비어 있어요. 부를 때마다 무작위 글자를 주는 crypto.randomUUID()를 써서 false, true가 나오게 해요. 브라우저에는 scrypt가 없어서 이 칸은 PBKDF2라는 다른 느린 해시로 계산해요."
+  }
+ ]
+}

@@ -65,7 +65,7 @@ uv add "mcp==2.4.0"
 
 ## 실습
 
-이 강의 폴더의 [src](./src)를 프로젝트 폴더에 복사해요.
+1강에서 쓴 `llm-cafe` 폴더를 이어 써요. [src](./src)에 든 파이썬 파일 세 개를 `llm-cafe` 바로 아래에 넣고, 명령도 그 폴더에서 쳐요.
 
 ### 1. 열 줄짜리 MCP 서버
 
@@ -88,7 +88,7 @@ if __name__ == "__main__":
 ```
 
 - 함수 위의 `@mcp.tool()`처럼 `@`로 시작하는 줄을 데코레이터라고 해요. 지금은 "이 함수를 서버에 도구로 등록한다"는 표시로 읽으면 돼요. 1강처럼 함수 이름, 타입 힌트, docstring이 도구 설명이 돼요.
-- `mcp.run()`은 아무것도 안 적으면 **stdio** 방식으로 열려요. 표준 입력으로 한 줄씩 받고, 표준 출력으로 한 줄씩 답해요. 서버를 직접 켜면 입력을 기다리며 멈춰 있어요. `Ctrl+C`로 꺼요.
+- `mcp.run()`은 아무것도 안 적으면 **stdio** 방식으로 열려요. 표준 입력으로 한 줄씩 받고, 표준 출력으로 한 줄씩 답해요. 서버를 직접 켜면 입력을 기다리며 멈춰 있어요. 끌 때는 `Ctrl+D`로 입력을 닫아요. Windows는 `Ctrl+Z`를 누르고 Enter예요. 입력을 기다리는 중이라 `Ctrl+C`는 한 번으로 안 꺼질 수 있어요.
 
 ### 2. 파이썬 클라이언트로 불러 보기
 
@@ -102,6 +102,7 @@ async with Client(server) as client:
 ```
 
 - `sys.executable`은 지금 이 파이썬의 경로예요. 같은 가상환경의 파이썬으로 서버를 켜요.
+- 서버를 켜면 그 파일의 코드가 내 권한으로 실행돼요. 도구 목록만 보려고 켤 때도 똑같아요. 남이 만든 서버는 출처와 코드를 먼저 보고 켜요. 순서는 5강에서 직접 해 봐요.
 - `async`와 `await`는 기다리는 동안 다른 일을 할 수 있게 하는 문법이에요. 지금은 "MCP 함수 앞에는 `await`를 붙이고, `async def` 안에서 쓴다"까지만 알면 돼요.
 
 ```bash
@@ -131,7 +132,7 @@ uv run spy.py
 {"jsonrpc":"2.0","id":3,"result":{"content":[{"text":"라떼은(는) 4500원이에요.","type":"text"}],"isError":false,"resultType":"complete","structuredContent":{"result":"라떼은(는) 4500원이에요."},"_meta":{"io.modelcontextprotocol/serverInfo":{"name":"cafe","version":""}}}}
 ```
 
-여섯 줄이 요청과 답 세 쌍이에요.
+여섯 줄이 요청과 답 세 쌍이에요. 순서는 `spy.py`가 부른 순서예요. `Client`가 서버에 붙으며 첫 쌍을, `list_tools()`가 둘째 쌍을, `call_tool()`이 셋째 쌍을 만들었어요.
 
 | 순서 | `method` | 하는 일 |
 | :---: | --- | --- |
@@ -154,6 +155,26 @@ echo '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_price"
 ```
 {"jsonrpc":"2.0","id":1,"error":{"code":-32602,"message":"params._meta is missing the required envelope key(s): io.modelcontextprotocol/clientCapabilities"}}
 ```
+
+판 번호와 `clientCapabilities`는 꼭 있어야 해요. `clientInfo`는 없어도 받아 주지만, 누가 보냈는지 알 수 있게 명세가 넣기를 권해요.
+
+이번에는 빠진 열쇠를 채워서 보내 봐요. 맞는 요청은 `echo`로 보내지 않고 켜 둔 서버에 붙여 넣어요. `echo`는 한 줄을 보내자마자 입력을 닫고, stdio 서버는 입력이 닫히면 꺼져요. 그래서 도구 결과를 쓰기 전에 꺼져 아무것도 안 찍힐 수 있어요.
+
+```bash
+uv run server.py
+```
+
+멈춰 있는 화면에 이 줄을 붙여 넣고 Enter를 눌러요.
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_price","arguments":{"menu":"라떼"},"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientCapabilities":{}}}}
+```
+
+```
+{"jsonrpc":"2.0","id":1,"result":{"content":[{"text":"라떼은(는) 4500원이에요.","type":"text"}],"isError":false,"resultType":"complete","structuredContent":{"result":"라떼은(는) 4500원이에요."},"_meta":{"io.modelcontextprotocol/serverInfo":{"name":"cafe","version":""}}}}
+```
+
+`id`가 같은 답이 왔어요. `Ctrl+D`를 누르면(Windows는 `Ctrl+Z`와 Enter) 입력이 닫히고 서버가 꺼져요.
 
 `_meta`를 통째로 빼면 서버는 옛 방식(2025-11-25까지)의 요청으로 읽고, 연결 절차를 먼저 하라고 해요.
 
@@ -182,9 +203,10 @@ echo '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}' | uv run serve
 | 메시지·증상 | 원인 | 해결 |
 | --- | --- | --- |
 | `ModuleNotFoundError: No module named 'mcp.server.fastmcp'` | 인터넷의 옛 예제(SDK 1.x)를 따라 했어요. 2.x에서 `FastMCP`가 `MCPServer`로 바뀌었어요 | `from mcp.server.mcpserver import MCPServer` |
-| `uv run server.py`가 아무것도 안 하고 멈춰 있어요 | stdio 서버는 입력을 기다려요 | 정상이에요. 클라이언트가 켜고 끄는 서버예요. `Ctrl+C`로 꺼요 |
+| `uv run server.py`가 아무것도 안 하고 멈춰 있어요 | stdio 서버는 입력을 기다려요 | 정상이에요. 클라이언트가 켜고 끄는 서버예요. 직접 켰으면 `Ctrl+D`(Windows는 `Ctrl+Z`와 Enter)로 꺼요 |
+| 맞는 요청을 `echo`로 보냈는데 아무 답도 없어요 | 답을 쓰기 전에 입력이 닫혀 서버가 꺼졌어요 | 서버를 켜 둔 채로 그 줄을 붙여 넣어요 |
 | `{"jsonrpc":"2.0","id":1,"error":{"code":-32602,"message":"params._meta is missing the required envelope key(s): io.modelcontextprotocol/clientCapabilities"}}` | 2026-07-28판 요청에 봉투 값이 빠졌어요 | 직접 보내지 말고 SDK의 `Client`를 써요 |
-| 서버에서 `print()`를 했더니 클라이언트가 깨져요 | stdio 서버의 표준 출력은 JSON-RPC만 오가는 길이에요 | 서버에서 찍을 것은 `print(..., file=sys.stderr)`로 보내요 |
+| 서버에서 `print()`를 했더니 클라이언트가 깨져요 | stdio 서버의 표준 출력은 JSON-RPC만 오가는 길이에요 | `server.py` 맨 위에 `import sys`를 적고, 찍을 것은 `print(..., file=sys.stderr)`로 보내요 |
 
 ## 강사용
 

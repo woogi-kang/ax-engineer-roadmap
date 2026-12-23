@@ -39,7 +39,7 @@
 표의 종류 이름은 로드맵 [데이터와 업무 맥락](/roadmap/04-data-and-context/)의 정보 구분을 따랐어요. 이 과정의 실습에서 주문 시스템과 규정 담당자는 가상이에요.
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["주문 시스템 (원천)"] -->|"마감 뒤 내려받기"| B["orders.csv"]
     B --> C{"계약 검사"}
     C -->|"통과"| D["sales-2026-12-01.txt"]
@@ -72,13 +72,14 @@ flowchart LR
 | 스키마 | 열 이름, 순서, 형식, 단위는요? | `date,order_id,status,amount` · 날짜 `YYYY-MM-DD` · 금액은 원 단위 양의 정수 |
 | 값의 범위 | 허용하는 값은요? | `status`는 `PAID`, `CANCELLED` 둘만 |
 | 키와 중복 | 무엇이 같은 기록인가요? | `order_id`는 날짜가 달라도 재사용하지 않아요. 날짜·상태·금액이 모두 같으면 같은 줄로 보고 첫 줄만 세요 |
+| 완전성 | 빠진 기록이 없는지 무엇과 맞춰 보나요? | 주문 시스템 화면에서 확인한 그날 주문 번호 수(12월 1일은 5개)와 결제 합계(46,000원)가 파일로 계산한 값과 같아야 해요 |
 | 신선도 | 언제 만든 파일까지 믿나요? | 영업일 다음 날 9시 7분 마감 뒤에 내려받은 파일만 써요 |
 | 결측의 뜻 | 비어 있으면 무엇을 뜻하나요? | 그날 주문이 0건이면 수집 실패로 보고 보고서를 만들지 않아요 |
 | 위반 시 동작 | 틀리면 어떻게 하나요? | 집계를 멈추고 몇 행이 왜 틀렸는지 남겨요. 기존 보고서는 덮어쓰지 않아요 |
 
-스키마, 값의 범위, 키와 중복 규칙은 [사내 보고서 자동화 실습](/ax/projects/report/)의 집계 기준에서 가져왔어요. 신선도의 9시 7분은 [업무 자동화](/ax/automation/)의 마감 시각이에요.
+스키마, 값의 범위, 키와 중복 규칙은 [사내 보고서 자동화 실습](/ax/projects/report/)의 집계 기준에서 가져왔어요. 신선도의 9시 7분은 [업무 자동화](/ax/automation/)의 마감 시각이에요. 완전성에 적는 숫자는 파일이 아니라 원천에서 따로 받아요. 파일에서 센 숫자를 적으면 빠진 줄이 있어도 늘 맞는 것으로 나와요.
 
-`policies.json`도 같은 양식으로 써요. 필드는 `id`·`question`·`readers`·`effective`·`through`·`text` 여섯 개예요. 날짜는 `YYYY-MM-DD`이고 `effective`가 `through`보다 늦으면 안 돼요. 한 질문에 같은 날 유효한 문서는 한 건이어야 해요. 두 건 이상이면 답을 보류하고 문서 담당자가 원문을 정정해요.
+`policies.json`도 같은 양식으로 써요. 필드는 `id`·`question`·`readers`·`effective`·`through`·`text` 여섯 개예요. 날짜는 `YYYY-MM-DD`이고 `effective`가 `through`보다 늦으면 안 돼요. 한 질문에 같은 날 유효한 문서는 한 건이어야 해요. 두 건 이상이면 답을 보류하고 문서 담당자가 원문을 정정해요. 완전성은 규정 목록의 문서 수와 파일의 문서 수를 맞춰 봐요.
 
 ### 용어집
 
@@ -91,7 +92,7 @@ flowchart LR
 | 합계 | 결제 건 금액의 합. 취소 건은 빼요 | `report.py`의 `total` |
 | 중복 행 | 주문 번호, 날짜, 상태, 금액이 모두 같은 두 번째 줄 | `report.py`의 `duplicates` |
 | 시행일 | 규정을 적용하기 시작하는 날 | `policies.json`의 `effective`, `labs/06-enterprise-rag`의 `effective_from` |
-| 열람자 | 그 문서를 읽을 수 있는 역할 | 둘 다 `readers`. 값은 `policies.json`이 `staff`, `finance`이고 `labs/06-enterprise-rag` 예시에는 `support`도 있어요 |
+| 열람자 | 그 문서를 읽을 수 있는 역할 | 둘 다 `readers`. 값은 `policies.json`이 `staff`, `finance`이고 `labs/06-enterprise-rag` 예시에는 `support`와 `hr`도 있어요 |
 
 ---
 
@@ -104,10 +105,11 @@ flowchart LR
 | A104 날짜가 `2026/12/01` | `report.py`가 `6행의 날짜를 YYYY-MM-DD 형식으로 확인해 주세요.`로 멈춰요 | 같아요 |
 | A105 금액이 `-7000` | `report.py`가 `7행의 금액은 원 단위의 양의 정수여야 해요.`로 멈춰요 | 같아요 |
 | 두 번째 A103 금액이 `8000` | `report.py`가 `5행의 A103 주문이 앞선 기록과 달라요.`로 멈춰요 | 같아요 |
-| A104 한 줄이 빠짐 | `report.py`가 결제 3건, 26,000원 보고서를 만들어요 | 원천의 행 수와 맞지 않으면 멈춰요 |
+| A104 한 줄이 빠짐 | `report.py`가 결제 3건, 26,000원 보고서를 만들어요 | 원천에서 받은 주문 번호 수나 합계와 맞지 않으면 멈춰요(완전성) |
 | 마감 전에 내려받은 파일 | `report.py`에는 추출 시각 검사가 없어요. 그날 행이 한 줄이라도 있으면 보고서를 만들어요 | 마감 뒤 파일이 아니면 보류해요 |
 | 규정의 `effective`가 `2026/06/01` | `intranet.py`가 `policies.json 파일의 위치와 내용을 확인하세요.`를 띄우고 끝나요 | 같아요. 몇 번째 문서인지도 알려 주면 고치기 쉬워요 |
-| `TR-05`와 `TR-06` 충돌 | 불러오기는 통과하고, 검색할 때 답을 보류해요 | 불러올 때 충돌 목록을 담당자에게 알려요 |
+| 시행일이 같은 `TR-05`와 `TR-06` | 불러오기는 통과하고, 검색할 때 답을 보류해요 | 불러올 때 충돌 목록을 담당자에게 알려요 |
+| `TR-01`의 `through`를 고치지 않아 `TR-02`와 기간이 겹침 | 보류하지 않아요. 나중에 시행된 `TR-02`로 답하고, 겹쳤다는 말도 없어요 | 같은 날 유효한 문서가 두 건이면 보류하고 담당자에게 알려요 |
 
 `report.py`의 메시지 앞에는 `집계 중단 · `이 붙어요. 행 번호는 머리글 줄을 1행으로 센 값이에요. `report.py`는 보고서를 `x` 모드로 저장해서 이미 있는 보고서와 결과가 다르면 덮어쓰지 않고 멈춰요. 그래서 누락된 파일로 먼저 보고서를 만든 뒤 정상 파일로 다시 돌리면 결과가 달라서 멈춰요. 이 동작은 누락을 늦게나마 드러내지만 첫 보고서가 틀린 채로 나간 뒤예요.
 
@@ -131,14 +133,14 @@ flowchart LR
 
 1. `orders.csv`는 아래처럼 나뉘어요.
    - 검사함: 스키마, 값의 범위, 중복 충돌, 그날 0건
-   - 검사 안 함: 원천의 행 수, 추출 시각, 책임자
+   - 검사 안 함: 완전성(원천과 대조), 신선도(추출 시각), 책임자
 
    `intranet.py`는 `policies.json`을 불러올 때 아래를 검사해요.
    - 날짜 형식과 `effective`·`through`의 순서
    - `readers`가 목록인지
    - `id`·`question`·`text`가 비어 있지 않은지
 
-   같은 날 유효한 문서가 두 건인지는 불러올 때가 아니라 검색할 때 확인하고 보류해요.
+   같은 날 유효한 문서가 두 건인지는 불러올 때 확인하지 않아요. 검색할 때는 시행일이 가장 늦은 문서를 먼저 고르고, 시행일까지 같은 문서가 두 건일 때만 보류해요. 시행일이 다르고 기간만 겹치면 나중에 시행된 문서로 답하니, 기간 겹침은 "검사 안 함"이에요.
 2. 여섯 경우 모두 멈춰요.
    - `2026/12/01`은 형식이 달라서 `3행의 날짜를 YYYY-MM-DD 형식으로 확인해 주세요.`가 나와요.
    - `-20000`은 양의 정수가 아니라서 `6행의 금액은 원 단위의 양의 정수여야 해요.`가 나와요.
@@ -159,12 +161,71 @@ flowchart LR
 
 1. `process_batch()`의 단계 주석 1~7을 읽고, 이미 있는 검사를 3절 계약서 칸과 표로 짝지어요.
    - 마감 확인(`cutoff_closed`): 신선도
-   - 행 수 대조(`expected_row_count`): 누락
+   - 행 수 대조(`expected_row_count`): 완전성
    - `conflicting_duplicate_order`: 키와 중복
 2. `OrderRecord`는 `status`를 `"paid" | "cancelled"`로, `amount`를 `int`로 주석에만 적어 두고 값을 검사하지 않아요. `status="PAID"`인 주문을 넣으면 5단계에서 결제로도 취소로도 세지 않아요. 금액이 음수면 그대로 더해요. 두 경우 모두 `expected_ledger_total`을 주지 않으면 DLQ(처리하지 못한 건을 따로 모아 두는 실패 대기열)로 가지 않고 발행돼요. 코드를 따라가며 이 결과를 확인해요.
 3. 행 수 대조 앞에 계약 검사 단계를 넣는다면 어떤 `reason` 이름과 `details`를 남길지 정해요. 이미 있는 `_record_dlq()`를 그대로 쓸 수 있는지, 검사 실패 때 `published_reports`가 바뀌지 않는지 확인해요.
 4. `tests/test_pipeline.py`에는 지금 이 경우를 다루는 테스트가 없어요. 검사를 구현한다면 허용하지 않은 상태 값(`PAID`)과 음수 금액이 든 배치로 테스트를 직접 써요.
 5. 실습 파일 `training/site/public/ax/intranet/intranet.py`의 `main()`에서 `policies.json`을 불러오는 검사 구간을 찾아요. 같은 `id`가 두 번 나오는 경우와 `readers`에 정의하지 않은 역할이 들어온 경우를 어디서 막을지 적어요.
+
+<details>
+<summary>풀이 확인하기</summary>
+
+**1번.** 과제에 적은 세 가지 말고도 `expected_ledger_total` 대조가 완전성에 들어가요. 5단계의 `paid`, `cancelled` 구분은 값의 범위를 검사하지 않아요. 스키마, 값의 범위, 책임자 칸에 맞는 검사는 없어요.
+
+**2번.** 10,000원짜리 `paid` 주문에 하나를 더해 돌리면 이렇게 나와요. `status="PAID"`인 5,000원을 더하면 결제 1건, 취소 0건, 합계 10,000원으로 발행돼요. 금액이 `-7000`인 `paid`를 더하면 결제 2건, 합계 3,000원으로 발행돼요.
+
+**3번.** `reason`은 `contract_violation`으로 하고, `details`에는 어느 주문의 어느 칸이 틀렸는지 남겨요.
+
+```json
+{"violations": [{"order_id": "O-1006", "field": "status", "value": "PAID"}]}
+```
+
+`_record_dlq()`를 그대로 쓸 수 있어요. 이미 열린 트랜잭션 안에서 부르니 `conn=conn`을 함께 넘겨요. 발행은 7단계에서 하니까 그 전에 `return`하면 `published_reports`는 바뀌지 않아요.
+
+3단계의 행 수 대조 바로 앞에 넣는 검사예요.
+
+```python
+violations = [
+    {"order_id": o.order_id, "field": field, "value": value}
+    for o in date_orders
+    for field, value, ok in (
+        ("status", o.status, o.status in {"paid", "cancelled"}),
+        ("amount", o.amount, type(o.amount) is int and o.amount > 0),
+    )
+    if not ok
+]
+if violations:
+    return self._record_dlq(
+        batch, reason="contract_violation", details={"violations": violations}, conn=conn
+    )
+```
+
+**4번.** `tests/test_pipeline.py` 맨 아래에 붙여요. 이미 있는 `_sample_orders()`의 12월 1일 주문 여섯 줄에 틀린 주문을 하나씩 더해요.
+
+```python
+@pytest.mark.parametrize(
+    ("order", "field"),
+    [
+        (OrderRecord("O-1006", "2026-12-01", 5_000, "PAID"), "status"),
+        (OrderRecord("O-1007", "2026-12-01", -7_000, "paid"), "amount"),
+    ],
+)
+def test_contract_violation_goes_to_dlq(tmp_path: Path, order: OrderRecord, field: str) -> None:
+    pipe = SettlementPipeline(tmp_path / "settlement.db")
+    orders = [*_sample_orders(), order]
+    result = pipe.process_batch(SettlementBatch("2026-12-01", 1, True, 7, orders))
+    assert (result.status, result.reason) == ("FAILED_DLQ", "contract_violation")
+    violation = pipe.list_dlq_events("2026-12-01")[0]["details"]["violations"][0]
+    assert (violation["order_id"], violation["field"]) == (order.order_id, field)
+    assert pipe.get_published_report("2026-12-01") is None
+```
+
+`labs` 폴더에서 `pytest 03-reliable-automation/tests`를 돌려요. 검사를 넣기 전에는 새 시험 두 개가 `PUBLISHED`로 실패하고, 넣은 뒤에는 모두 통과해요.
+
+**5번.** 두 경우 모두 `docs`를 읽은 다음의 `try` 구간에서 막아요. 같은 `id`가 있는지는 `for doc in docs:`에 들어가기 전에 전체를 보고, 역할은 반복문 안에서 `{"staff", "finance"}`에 드는지 봐요. 지금은 두 경우 모두 파일을 읽을 때 오류가 나지 않아요. `readers`에 오타가 나면 그 문서만 조용히 빠져서 "답변 보류"가 나오니, 규정이 없는 것인지 오타인지 알 수 없어요.
+
+</details>
 
 ---
 

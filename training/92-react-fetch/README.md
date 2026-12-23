@@ -1,6 +1,6 @@
 # React 13강 · 서버에서 데이터 불러오기
 
-> 10강까지는 메뉴를 `src/data/menu.ts` 안에 적어 뒀어요. 아메리카노 값 하나를 바꾸려 해도 앱 코드를 열어야 했고, 같은 메뉴를 쓰는 앱이 둘이면 둘 다 고쳐야 했어요. 이번에는 메뉴를 앱 밖의 `menus.json` 파일로 빼고, 파이썬으로 켠 서버가 그 파일을 내려 줘요. 앱은 `useEffect` 안에서 `fetch`로 받아 와서 `setMenus`로 채워요. 포트가 달라서 막히는 CORS는 한 장으로만 보고, Vite의 `proxy`로 피해 가요. 실습은 2강에서 만든 `~/my-cafe`를 10강의 끝 모양에서 이어서 고쳐요. 느릴 때와 서버가 꺼졌을 때 보여 줄 화면(`try`, `catch`, `finally`, loading, error)은 14강에서 해요.
+> 10강까지는 메뉴를 `src/data/menu.ts` 안에 적어 뒀어요. 아메리카노 값 하나를 바꾸려 해도 앱 코드를 열어야 했고, 같은 메뉴를 쓰는 앱이 둘이면 둘 다 고쳐야 했어요. 이번에는 메뉴를 앱 밖의 `menus.json` 파일로 빼고, 파이썬으로 켠 서버가 그 파일을 내려 줘요. 앱은 `useEffect` 안에서 `fetch`로 받아 와서 `setMenus`로 채워요. 포트가 달라서 막히는 CORS는 한 장으로만 보고, Vite의 `proxy`로 피해 가요. 실습은 12강까지 고친 `~/my-cafe`를 이어서 고쳐요. 느릴 때와 서버가 꺼졌을 때 보여 줄 화면(`try`, `catch`, `finally`, loading, error)은 14강에서 해요.
 
 <!-- curriculum:top -->
 
@@ -24,7 +24,8 @@
 
 ## 시작하기 전에
 
-- 2강의 `~/my-cafe`(Vite, React, TypeScript), 5강의 Tailwind, 7~10강의 끝 모양을 그대로 써요. `App`이 `Header`, `MenuList`, `Footer`를 그리고, `MenuList`가 `keyword` state와 카드 목록을 가지고 있는 상태예요.
+- 12강까지 고친 `~/my-cafe`에서 시작해요. `App`이 `cart` state와 `handleAdd`를 갖고 `Header`, `MenuList`, `Cart`, `Footer`를 그리고, `MenuList`가 검색어와 분류 버튼, 카드 목록을 가지고 있는 상태예요. 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `my-cafe` 폴더에 덮어써요. `my-cafe`부터 새로 만든다면 [2강 실습 1~2번](../81-vite-react)을 하고 `npm install tailwindcss @tailwindcss/vite`를 친 다음에 덮어써요.
+- 슬라이드는 장바구니 목록과 분류 버튼을 뺀 작은 앱으로 찍었어요. 그 앱의 `App`은 `menus`를 쓰지 않아서 슬라이드에는 `App`을 고치는 장이 없어요. 여러분의 `App`은 `menus`를 쓰니까 실습 3번에서 같이 고쳐요.
 - 자바스크립트 12강의 `async`와 `await`, 자바스크립트 7강의 JSON, 9강의 `useState`와 `useEffect`를 배운 것으로 써요.
 - 서버용 폴더 `~/cafe-server`는 새로 만들어요. Docker와 데이터베이스 3강의 nginx가 폴더 속 파일을 내주던 것과 같은 일이에요.
 - 파이썬 서버는 터미널과 Git 9강의 uv로 켜요. 새로 설치할 것은 없어요.
@@ -51,10 +52,11 @@
             ◀────────────── 메뉴 배열 ──────────────────────────────────────────────
 ```
 
-- 메뉴는 코드가 아니라 파일에 있어요. 파일만 고치면 앱 코드는 그대로이고, 불러올 때마다 새 메뉴가 와요.
+- 메뉴는 코드가 아니라 파일에 있어요. 파일만 고치고 새로고침하면 앱 코드는 그대로인데 새 메뉴가 와요.
+- 브라우저는 한 번 받은 답을 넣어 뒀다가 다시 쓰기도 해요. 그래서 `fetch`에 `{ cache: "no-cache" }`를 붙여, 넣어 둔 답을 쓰기 전에 바뀐 것이 있는지 서버에 꼭 물어보게 해요.
 - `fetch`는 서버에 물어서 Promise를 돌려줘요. 자바스크립트 12강처럼 `await`로 기다려요. 답의 몸통을 읽는 `res.json()`도 Promise라서 `await`가 한 번 더 필요해요.
 - 서버의 답은 나중에 와요. 그래서 `menus`는 `useState<Menu[]>([])`로 빈 배열에서 시작하고, 답이 오면 `setMenus(data)`로 채워서 화면을 다시 그려요.
-- 서버에 물어보는 일은 그리는 도중이 아니라 그린 뒤에 해요. `useEffect(() => { ... }, [])` 안에서 처음 한 번만 불러요.
+- 서버에 물어보는 일은 그리는 도중이 아니라 그린 다음에 해요. 9강에서 본 것처럼 React는 화면의 HTML을 고친 다음에 `useEffect`를 실행해요. 그래서 `useEffect(() => { ... }, [])` 안에서 처음 한 번만 불러요.
 - effect 함수 자체는 `async`로 못 만들어요. 안에 `async function loadMenus()`를 만들고 바로 불러요.
 - 앱은 5173번, 파이썬 서버는 8000번이에요. 포트가 달라서 브라우저가 막는 것이 CORS예요. 서버에 허락 표시를 다는 방법은 백엔드에서 배워요. 오늘은 `vite.config.ts`의 `proxy`로 Vite가 대신 8000번에 다녀오게 해서 피해 가요.
 
@@ -71,12 +73,14 @@ cd ~/cafe-server
 
 ```json
 [
-  { "id": 1, "name": "아메리카노", "price": 4500, "soldOut": false },
-  { "id": 2, "name": "라떼", "price": 5000, "soldOut": true },
-  { "id": 3, "name": "모카", "price": 5500, "soldOut": false },
-  { "id": 4, "name": "녹차", "price": 4800, "soldOut": false }
+  { "id": 1, "name": "아메리카노", "price": 4500, "soldOut": false, "category": "커피" },
+  { "id": 2, "name": "라떼", "price": 5000, "soldOut": true, "category": "커피" },
+  { "id": 3, "name": "모카", "price": 5500, "soldOut": false, "category": "커피" },
+  { "id": 4, "name": "녹차", "price": 4800, "soldOut": false, "category": "차" }
 ]
 ```
+
+11강의 메뉴 여덟 개 가운데 앞의 네 개만 옮겼어요. `category`는 11강의 분류 버튼이 쓰니까 빼지 말고 적어요. 슬라이드의 `menus.json`에는 `category`가 없어요.
 
 서버를 켜요. 이 터미널은 서버가 도는 동안 닫지 않아요.
 
@@ -87,6 +91,8 @@ uv run python -m http.server 8000
 ```
 Serving HTTP on 0.0.0.0 port 8000 (http://0.0.0.0:8000/) ...
 ```
+
+맥에서는 `0.0.0.0` 자리에 `::`, 아래 요청 줄의 `127.0.0.1` 자리에 `::1`이 보이기도 해요. 주소를 적는 방법이 다를 뿐 뜻은 같아요.
 
 브라우저에서 `http://localhost:8000/api/menus.json`을 열면 파일 내용이 그대로 보여요. 서버 터미널에는 요청 줄이 한 줄 찍혀요.
 
@@ -117,12 +123,14 @@ node main.js
 ```
 200 true
 4
-{ id: 1, name: '아메리카노', price: 4500, soldOut: false }
+{ id: 1, name: '아메리카노', price: 4500, soldOut: false, category: '커피' }
 ```
 
 `res.json()` 앞의 `await`를 빼고 `console.log(res.json())`을 찍으면 `Promise { <pending> }`이 나와요.
 
 ### 3. MenuList에서 불러오기 (3파트)
+
+먼저 화면에서 장바구니의 비우기를 눌러요. 12강부터 장바구니가 브라우저에 남아 있어요. 유자차처럼 서버로 옮기지 않은 메뉴가 담겨 있으면 실습 5번에서 더할 딸기라떼와 번호가 겹쳐요.
 
 `~/my-cafe`에서 `src/data/menu.ts`에는 `Menu` 타입만 남겨요. 메뉴 데이터는 서버로 갔으니까요.
 
@@ -132,28 +140,31 @@ export type Menu = {
   name: string;
   price: number;
   soldOut: boolean;
+  category: string;
 };
 ```
 
-`src/components/MenuList.tsx`에서 `menus`를 state로 바꾸고, `useEffect` 안에서 불러요.
+`src/components/MenuList.tsx`에서 `menus`를 state로 바꾸고, `useEffect` 안에서 불러요. `onAdd`는 번호 대신 메뉴를 통째로 받도록 타입을 바꿔요.
 
 ```tsx
 import { useEffect, useState } from "react";
 import MenuCard from "./MenuCard";
+import SearchBox from "./SearchBox";
 import type { Menu } from "../data/menu";
 
+// categories, activeBtn, idleBtn은 11강 그대로예요.
+
 type MenuListProps = {
-  onAdd: () => void;
+  onAdd: (menu: Menu) => void;
 };
 
 function MenuList({ onAdd }: MenuListProps) {
   const [menus, setMenus] = useState<Menu[]>([]);
-  const [keyword, setKeyword] = useState("");
-  const shown = menus.filter((m) => m.name.includes(keyword));
+  // keyword부터 아래의 state와 shown, picks, reset은 11강 그대로예요.
 
   useEffect(() => {
     async function loadMenus() {
-      const res = await fetch("/api/menus.json");
+      const res = await fetch("/api/menus.json", { cache: "no-cache" });
       const data = await res.json();
       setMenus(data);
     }
@@ -161,8 +172,47 @@ function MenuList({ onAdd }: MenuListProps) {
     loadMenus();
   }, []);
 
-  // 아래의 탭 제목 effect와 return의 JSX는 9강, 10강 그대로예요.
+  // 아래의 탭 제목 effect와 return의 JSX도 11강 그대로예요.
 ```
+
+`{ cache: "no-cache" }`는 받아 둔 답을 쓰기 전에 서버에 바뀌었는지 꼭 물어보라는 뜻이에요. 이 파이썬 서버는 받아 둔 답을 언제까지 써도 되는지 알려 주지 않아요. 그래서 이 옵션이 없으면 `menus.json`을 고쳐도 브라우저가 한동안 옛 메뉴를 보여 줄 수 있어요. 슬라이드에서 화면을 찍은 앱에는 이 옵션이 없으니 실습에서는 붙여서 적어요.
+
+카드를 그리는 줄에서는 `onAdd` 한 곳만 고쳐요.
+
+```tsx
+<MenuCard
+  key={m.id}
+  id={m.id}
+  name={m.name}
+  price={m.price}
+  soldOut={m.soldOut}
+  onAdd={() => onAdd(m)}
+/>
+```
+
+`src/App.tsx`도 고쳐요. `App`은 `handleAdd`에서 번호로 `menus`를 찾아 담았는데, 이제 메뉴 목록은 `MenuList`가 가지고 있어요. 그래서 번호 대신 누른 메뉴를 통째로 받아 담아요. `import { menus } from "./data/menu";`를 첫 번째 칸의 줄로 바꾸고, `handleAdd`는 두 번째 칸으로 통째로 바꿔요.
+
+```tsx
+import type { Menu } from "./data/menu";
+```
+
+```tsx
+function handleAdd(menu: Menu) {
+  const inCart = cart.find((c) => c.id === menu.id);
+  if (inCart) {
+    setCart(
+      cart.map((c) => (c.id === menu.id ? { ...c, qty: c.qty + 1 } : c)),
+    );
+    return;
+  }
+  setCart([
+    ...cart,
+    { id: menu.id, name: menu.name, price: menu.price, qty: 1 },
+  ]);
+}
+```
+
+`MenuCard.tsx`는 고치지 않아요. 카드는 전처럼 `onAdd(id)`를 부르고, `MenuList`가 넘긴 `() => onAdd(m)`이 번호 대신 메뉴 `m`을 `App`에 넘겨요.
 
 이 상태에서 저장하면 화면에 카드가 없고 Console에 `Unexpected token '<'` 오류가 나와요. 주소가 `/api/menus.json`인데 Vite는 모르는 주소라서 앱의 `index.html`을 돌려주기 때문이에요. 다음 단계의 `proxy`가 필요해요.
 
@@ -192,7 +242,7 @@ export default defineConfig({
 4:57:43 AM [vite] server restarted.
 ```
 
-브라우저를 새로고침하면 카드 네 장이 그려져요. 서버 터미널에는 요청이 두 줄 찍혀요. 개발 중에는 StrictMode가 effect를 한 번 더 실행해서 그래요.
+브라우저를 새로고침하면 카드 네 장이 그려져요. 아메리카노의 담기를 눌러 장바구니 1잔이 되는지도 봐요. 디저트 버튼을 누르면 서버에 디저트가 아직 없어서 "찾는 메뉴가 없어요"가 나와요. 서버 터미널에는 요청이 두 줄 찍혀요. 개발 중에는 StrictMode가 effect를 한 번 더 실행해서 그래요. 이미 한 번 받아 온 뒤라면 두 줄 다 `304`예요. 파일이 그대로라서 내용을 다시 보내지 않았다는 뜻이에요.
 
 ```
 127.0.0.1 - - [09/Dec/2026 05:08:09] "GET /api/menus.json HTTP/1.1" 200 -
@@ -201,13 +251,13 @@ export default defineConfig({
 
 ### 5. 메뉴 파일만 고쳐 보기 (6파트)
 
-`menus.json`에서 아메리카노의 `4500`을 `4300`으로 고치고 저장한 뒤 브라우저를 새로고침해요. 앱 코드는 한 글자도 안 고쳐도 4300원이 보여요.
+`menus.json`에서 아메리카노의 `4500`을 `4300`으로 고치고 저장한 뒤 브라우저를 새로고침해요. 앱 코드는 한 글자도 안 고쳐도 카드에 4300원이 보여요. 장바구니에 이미 담아 둔 아메리카노는 담을 때 가격인 4500원 그대로예요.
 
 메뉴를 더하려면 앞 줄 끝에 쉼표를 붙이고 한 줄을 더해요. `id`는 겹치지 않게 5번을 써요.
 
 ```json
-  { "id": 4, "name": "녹차", "price": 4800, "soldOut": false },
-  { "id": 5, "name": "딸기라떼", "price": 6000, "soldOut": false }
+  { "id": 4, "name": "녹차", "price": 4800, "soldOut": false, "category": "차" },
+  { "id": 5, "name": "딸기라떼", "price": 6000, "soldOut": false, "category": "커피" }
 ```
 
 ## 명령어 요약
@@ -216,11 +266,12 @@ export default defineConfig({
 | --- | --- |
 | `uv run python -m http.server 8000` | 지금 폴더를 8000번 서버로 열어요 |
 | `await fetch("/api/menus.json")` | 서버에 물어서 응답(Response)을 기다려요 |
+| `{ cache: "no-cache" }` | 받아 둔 답을 쓰기 전에 바뀌었는지 서버에 물어요. `fetch`의 두 번째 칸에 적어요 |
 | `await res.json()` | 응답의 몸통을 JSON으로 읽어요 |
 | `res.status` | 서버가 준 번호예요. 200이면 잘 왔어요 |
 | `res.ok` | 번호가 200번대면 true예요 |
 | `useState<Menu[]>([])` | 빈 배열로 시작하는 메뉴 state를 만들어요 |
-| `useEffect(() => { loadMenus(); }, [])` | 처음 그린 뒤 한 번만 불러요 |
+| `useEffect(() => { loadMenus(); }, [])` | 처음 그린 다음 한 번만 불러요 |
 | `server: { proxy: { "/api": "http://localhost:8000" } }` | `/api`로 시작하는 주소를 8000번으로 넘겨요 |
 | `npm run dev` | 개발 서버를 켜요 |
 
@@ -230,8 +281,12 @@ export default defineConfig({
 | --- | --- | --- |
 | `Unexpected token '<', "<!doctype "... is not valid JSON` | `proxy`가 없어서 앱의 HTML이 왔어요 | `vite.config.ts`에 `server.proxy`를 적어요. 파이썬 터미널에 요청 줄이 안 찍혀요 |
 | `Unexpected token '<', "<!DOCTYPE "... is not valid JSON` | 주소가 틀려서 404 페이지가 왔어요 | `fetch` 주소의 철자를 맞춰요. 파이썬 터미널에 `404`가 찍혀요 |
+| 화면이 하얗고 `does not provide an export named 'menus'` | `menu.ts`에서 `menus`를 지웠는데 `App.tsx`가 아직 가져와요 | 실습 3번처럼 `App.tsx`의 import와 `handleAdd`를 고쳐요 |
+| `menus.json`을 고치고 새로고침해도 옛 가격이에요 | 브라우저가 받아 둔 답을 다시 썼어요 | `fetch`에 `{ cache: "no-cache" }`를 붙였는지 봐요 |
 | `blocked by CORS policy` | 앱에서 `http://localhost:8000/...`를 바로 불렀어요 | `fetch("/api/menus.json")`로 적고 `proxy`를 써요 |
-| `502 (Bad Gateway)`, `http proxy error`, `ECONNREFUSED` | 파이썬 서버가 꺼져 있어요 | 서버 터미널에서 `uv run python -m http.server 8000`을 다시 쳐요 |
+| `502 (Bad Gateway)`, `http proxy error`, `ECONNREFUSED` | 파이썬 서버가 꺼져 있어요. 컴퓨터에 따라 `AggregateError [ECONNREFUSED]`로 나와요 | 서버 터미널에서 `uv run python -m http.server 8000`을 다시 쳐요 |
+| 서버를 켤 때 `OSError: [Errno 48] Address already in use` | 다른 터미널에서 켠 서버가 8000번을 쓰고 있어요 | 먼저 켠 터미널에서 `Ctrl+C`로 끄거나, 그 서버를 그대로 써요 |
+| `Expected ',' or ']' after array element in JSON` | `menus.json`에서 앞 줄 끝의 쉼표를 빠뜨렸어요 | 새로 더한 줄의 바로 앞 줄 끝에 쉼표를 붙여요 |
 | `menus.filter is not a function` | `res.json()` 앞의 `await`가 빠졌어요 | `await res.json()`으로 고쳐요 |
 | `useEffect must not return anything besides a function` | `useEffect(async () => ...)`로 썼어요 | 안에 async 함수를 만들어 불러요 |
 | 서버 터미널에 요청 줄이 끝없이 찍혀요 | `fetch`가 `useEffect` 밖, 컴포넌트 함수 몸통에 있어요 | `useEffect(() => { ... }, [])` 안으로 옮겨요 |
@@ -243,6 +298,7 @@ export default defineConfig({
 <summary>파일 구조와 다시 만드는 법</summary>
 
 ```
+start/             이 챕터를 시작할 때의 my-cafe 파일 (앞 챕터를 끝낸 모양)
 slides/
   deck.json        슬라이드 순서와 파트 구분
   *.html           한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
@@ -257,7 +313,8 @@ react-fetch-slides.pdf    슬라이드 PDF
 
 - 화면 캡처, Console, 서버 요청 줄, VS Code 빨간 밑줄 메시지는 모두 `demo.js`가 실제로 실행한 값이에요. Node.js v26.14.0, Vite 8.4.x, React 19.3.1, TypeScript 7.0.2, Tailwind CSS 4.3.5, Prettier 3.8.1, uv 0.11(Python 3.13), Chromium을 썼어요.
 - 프로젝트는 `/Users/haneul/my-cafe`에 두고 실행했어요. VS Code 창 모양은 그림으로 그렸어요. 브라우저 글꼴은 리눅스의 나눔고딕이라 수강생 화면과 조금 달라요.
-- 이 덱은 10강의 끝 모양에서 장바구니(`Cart`)를 뺀 상태(`App`이 `count`와 `handleAdd`를 가져요, `MenuList`가 검색어 state를 가져요)에서 시작해요. 89가 바뀌면 `tools/pages.py`의 기본 상태를 같이 고쳐요.
+- 이 덱은 10강의 끝 모양에서 장바구니(`Cart`)를 뺀 상태(`App`이 `count`와 `handleAdd`를 가져요, `MenuList`가 검색어 state를 가져요)에서 시작해요. 수강생은 12강의 끝 모양(`Cart`, 분류 버튼, localStorage 저장)에서 시작해서, `App`의 `handleAdd`를 고치는 일이 실습 3번에만 있어요. 89가 바뀌면 `tools/pages.py`의 기본 상태를 같이 고쳐요.
+- 슬라이드의 `fetch`는 `{ cache: "no-cache" }` 없이 찍었어요. 파이썬 `http.server`는 `Last-Modified`만 보내고 `Cache-Control`을 보내지 않아서, 옵션이 없으면 만든 지 오래된 `menus.json`일수록 브라우저가 옛 답을 오래 다시 써요.
 - `vite.config.ts`를 고치면 Vite 8은 개발 서버를 스스로 다시 켜요. 껐다 켜라는 안내를 넣지 않았어요.
 - 5파트의 "끝없는 요청" 장의 줄 수는 장면을 찍는 몇 초 동안 찍힌 수라서 실행할 때마다 달라요.
 - `try`, `catch`, `finally`, loading, error state, `res.ok` 검사는 14강에서 해요. 이 챕터에서는 이름만 언급해요.

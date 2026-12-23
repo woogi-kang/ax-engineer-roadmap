@@ -78,6 +78,25 @@ def main() -> None:
             f"Preserved published report: rev={preserved.revision} total={preserved.total_amount:,} KRW"
         )
 
+        print("\n=== 5) 2026-12-02: Revision 2 First, Then a Late Revision 1 -> Superseded ===")
+
+        def next_day(revision: int, amount: int) -> SettlementBatch:
+            return SettlementBatch(
+                report_date="2026-12-02",
+                revision=revision,
+                cutoff_closed=True,
+                expected_row_count=1,
+                orders=[OrderRecord("O-2001", "2026-12-02", amount, "paid")],
+                expected_ledger_total=amount,
+                trigger_source="webhook",
+            )
+
+        for batch in (next_day(2, 90_000), next_day(1, 99_000)):
+            res = pipe.process_batch(batch)
+            print(f"rev={batch.revision} status={res.status} published={res.published} reason={res.reason}")
+        latest = pipe.get_published_report("2026-12-02")
+        print(f"Kept published report: rev={latest.revision} total={latest.total_amount:,} KRW")
+
 
 if __name__ == "__main__":
     main()

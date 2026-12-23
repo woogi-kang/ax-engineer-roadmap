@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/53-logistic-regression/logistic-regression-slides.html) · [PDF 받기](https://axroadmap.com/decks/53-logistic-regression/logistic-regression-slides.pdf) | [머신러닝 기초 5강 · KNN 분류 (얼굴 데이터)](../52-face-knn) | [HTML과 CSS 1강 · HTML 문서 구조](../54-html-basics) |
+| [브라우저로 열기](https://axroadmap.com/decks/53-logistic-regression/logistic-regression-slides.html) · [PDF 받기](https://axroadmap.com/decks/53-logistic-regression/logistic-regression-slides.pdf) | [머신러닝 기초 5강 · KNN 분류 (얼굴 데이터)](../52-face-knn) | [머신러닝 기초 7강 · 분류 모델 채점하기](../179-classification-metrics) |
 
 <!-- /curriculum:top -->
 
@@ -47,7 +47,7 @@
 | 3 · 모델 만들기 | 16~19 | `LogisticRegression` 불러오기, 수업 셀 4와 `max_iter`, `classes_`, `coef_`와 `intercept_`, 가중치 부호 |
 | 4 · 확률 구하기 | 20~28 | 수업 셀 6의 새 학생, 합계 -0.065 손 계산, S자 곡선, 0과 1 사이에 머무는 이유, `predict`, `predict_proba` 두 칸, 0.5 기준, `score`, 회귀와 KNN과 비교 |
 | 5 · 오류와 함정 | 29~33 | 점수를 그대로 y에, `[0]`만 적기, `transform` 빼먹기, 너무 작은 `test_size`, 수면 가중치 -0.37 읽기 |
-| 6 · 실제 상황 | 34~36 | 비어 있던 수업 셀 7(학생 다섯 명의 확률 표), 연습을 몇 번 더 하면 합격일까, 데이터 범위 밖 값 |
+| 6 · 실제 상황 | 34~36 | 비어 있던 수업 셀 7(학생 다섯 명의 확률 표), 문제를 몇 개 풀면 합격일까, 데이터 범위 밖 값 |
 | 정리 | 37~39 | 막힐 때 보는 표, 단계 정리, 한 장으로 보는 코드 |
 
 ## 핵심 개념
@@ -55,7 +55,7 @@
 ```
 X (세 열) ──▶ 표준화 ──▶ 가중치를 곱해 더한 합계 z ──▶ S자 곡선 ──▶ 합격 확률 (0~1) ──▶ 0.5보다 크면 True
                           0.873×공부 - 0.37×수면                       predict_proba          predict
-                          + 0.877×연습 + 0.447
+                          + 0.877×문제 + 0.447
 ```
 
 - 회귀는 점수처럼 숫자를 맞히고, 분류는 합격과 불합격처럼 정해진 보기 중 하나를 골라요. `LogisticRegression`은 이름에 회귀가 들어 있지만 분류 모델이에요.
@@ -189,6 +189,8 @@ print("정확도:", model.score(X_test_scaled, y_test))
 정확도: 1.0
 ```
 
+정확도는 맞힌 비율이에요. 불합격이 합격보다 훨씬 적은 자료처럼 한쪽이 드물면 정확도만으로는 모자라요. 그때 무엇을 더 세는지는 [다음 강의](../179-classification-metrics)에서 배워요.
+
 ### 7. 학생 여럿의 합격 확률 표 (수업 셀 7, 수업 노트북 다음 단계)
 
 ```python
@@ -292,6 +294,6 @@ node ../tools/export.js slides logistic-regression-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 머신러닝 기초 5강 · KNN 분류 (얼굴 데이터)](../52-face-knn) · [커리큘럼](../README.md) · [다음: HTML과 CSS 1강 · HTML 문서 구조 →](../54-html-basics)
+[← 이전: 머신러닝 기초 5강 · KNN 분류 (얼굴 데이터)](../52-face-knn) · [커리큘럼](../README.md) · [다음: 머신러닝 기초 7강 · 분류 모델 채점하기 →](../179-classification-metrics)
 
 <!-- /curriculum:nav -->

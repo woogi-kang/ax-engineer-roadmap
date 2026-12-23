@@ -93,6 +93,7 @@ for i, (n_, c_, d, folder, t_) in enumerate(TREE):
 st = Term(96, 580, 820, [("out", [NODE_V])], 28, cmd="node -v", attrs=rise(1))
 o.append(st.html())
 o.append(tag(96, st.top + st.h + 40, "1강에서 설치한 Node.js 버전이 나오면 준비 끝이에요", GRAY, 1, 26, lead=False))
+o.append(tag(96, st.top + st.h + 96, "config.json은 File: Save without Formatting으로 저장해요", OR, 1, 26, lead=False, w=860))
 STEPS = [("VS Code에서 js-basics 폴더 열기", "File > Open Folder"), ("터미널 열기", "Terminal > New Terminal · Windows Ctrl+` · Mac control+`"),
          ("node main.js 치기", "결과는 그 터미널에 바로 나와요"), ("main.js를 고치고 저장한 뒤 다시 실행", "↑ 키를 누르면 앞 명령이 다시 나와요")]
 for i, (t_, s2) in enumerate(STEPS):
@@ -100,7 +101,7 @@ for i, (t_, s2) in enumerate(STEPS):
     o.append(f'<div{rise(2 + i)} style="position:absolute;left:1010px;top:{y}px;width:810px;display:flex;flex-direction:row;align-items:center;gap:26px">'
              + num(i + 1, JSC, 40) + '<div style="display:flex;flex-direction:column;gap:4px">' + p(f"font-size:32px;font-weight:700;color:{INK};word-break:keep-all", e(t_)) + p(f"font-size:24px;color:{GRAY}", e(s2)) + '</div></div>')
 o.append(caption("오늘은 일부러 오류를 내요. 빨간 글자가 나오면 맨 위 줄부터 읽어 봐요.", 940, 6))
-W("setup", o, "1강에서 만든 js-basics 폴더를 그대로 써요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 터미널을 열어요. node -v를 쳐서 버전이 나오면 준비가 끝났어요. 예제마다 main.js 내용을 바꿔 저장하고 node main.js를 쳐요. 1파트와 5파트에서는 config.json을 일부러 깨 두고 실행해요. 오늘은 오류를 일부러 내는 날이라 빨간 글자가 자주 나와요. 1강에서 배운 대로 맨 위 줄부터 읽으면 돼요." + " node -v 줄은 이 덱을 만든 Node.js로 실제로 친 결과예요.")
+W("setup", o, "1강에서 만든 js-basics 폴더를 그대로 써요. VS Code에서 폴더를 열고 Terminal 메뉴의 New Terminal로 터미널을 열어요. node -v를 쳐서 버전이 나오면 준비가 끝났어요. 예제마다 main.js 내용을 바꿔 저장하고 node main.js를 쳐요. 1파트와 5파트에서는 config.json을 일부러 깨 두고 실행해요. HTML과 CSS 1강에서 켠 저장할 때 정리 설정 때문에, 그냥 저장하면 Prettier가 끝 쉼표를 지워서 멀쩡한 파일이 돼요. config.json만 명령 팔레트(Ctrl+Shift+P, Mac은 Cmd+Shift+P)에서 File: Save without Formatting을 골라 저장하고, 21 뒤에 쉼표가 남아 있는지 봐요. 오늘은 오류를 일부러 내는 날이라 빨간 글자가 자주 나와요. 1강에서 배운 대로 맨 위 줄부터 읽으면 돼요." + " node -v 줄은 이 덱을 만든 Node.js로 실제로 친 결과예요.")
 
 # =====================================================================================================================
 # Part 1: a crash stops everything
@@ -113,6 +114,7 @@ cj = fed("why", "config.json", 1286, 196, 538, 26, after=False)
 o.append(cj.html())
 o.append(cj.ringw(1, 3, '  "closeHour": 21', ",", RED, 4))
 o.append(tag(1286, cj.top + cj.h + 34, "손으로 고치다 끝 쉼표를 남겼어요 (7강)", RED, 1, 24, lead=False, w=538))
+o.append(tag(1286, cj.top + cj.h + 76, "저장은 File: Save without Formatting", OR, 1, 22, lead=False, w=538))
 con = Term(96, ed.top + ed.h + 22, 1150, term_rows("why"), 20, lh=1.38)
 o.append(con.html())
 ER = len(con.rows) - 1
@@ -123,7 +125,7 @@ o.append(tline(con, 2, ER, 6, 1, RED, ttw(plain(con.rows[ER][1][6]), 20) + 16))
 o.append(paint(ed, 3, 4, GRAY, 0.55, 2))
 o.append(tag(1286, 640, "4번 줄에서 오류가 나서 5, 6번 줄은 실행되지 않았어요", GRAY, 3, 28, lead=False, w=538))
 o.append(tag(1286, 790, "주문도 못 받고 프로그램이 끝났어요", RED, 3, 30, lead=False, w=538))
-W("why", o, "우리 카페 프로그램이 켜질 때 config.json에서 영업 시간을 읽어요. 그런데 누가 파일을 손으로 고치다 맨 끝에 쉼표를 남겼어요. 7강에서 본 것처럼 JSON은 끝 쉼표를 받지 않아서 4번 줄 JSON.parse가 SyntaxError를 내요. 터미널을 보면 첫 줄은 찍혔지만 영업 시간도, 주문을 받아요도 안 나왔어요. 오류가 한 번 나면 node는 그 자리에서 프로그램을 끝내요. 설정 파일 한 줄 때문에 가게 전체가 문을 닫은 셈이에요. 오늘은 이런 오류를 잡아서 프로그램을 이어 가는 법을 배워요." + REAL + PRET + FOLD, ("p1", "오류가 나면 멈춰요"))
+W("why", o, "우리 카페 프로그램이 켜질 때 config.json에서 영업 시간을 읽어요. 그런데 누가 파일을 손으로 고치다 맨 끝에 쉼표를 남겼어요. 7강에서 본 것처럼 JSON은 끝 쉼표를 받지 않아서 4번 줄 JSON.parse가 SyntaxError를 내요. 따라 할 때 오류 없이 영업 시간이 나왔다면 저장하면서 Prettier가 쉼표를 지운 거예요. 쉼표를 다시 넣고 File: Save without Formatting으로 저장해요. 터미널을 보면 첫 줄은 찍혔지만 영업 시간도, 주문을 받아요도 안 나왔어요. 오류가 한 번 나면 node는 그 자리에서 프로그램을 끝내요. 설정 파일 한 줄 때문에 가게 전체가 문을 닫은 셈이에요. 오늘은 이런 오류를 잡아서 프로그램을 이어 가는 법을 배워요." + REAL + PRET + FOLD, ("p1", "오류가 나면 멈춰요"))
 
 o = [sec("ifcheck")] + head(P1, "파일이 있는지는 미리 물을 수 있어도, JSON이 맞는지는 해 봐야 알아요")
 ed = eds("ifcheck", 96, 196, 1140, 28)

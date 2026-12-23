@@ -1,0 +1,7 @@
+shop_demo=# SELECT * FROM cafe_order ORDER BY id;
+ id | menu_id | qty | idem_key
+----+---------+-----+-----------
+  1 |       1 |   2 | k1-0001
+  5 |       3 |   1 | k1-0003
+  7 |       4 |   1 | k1-0002-2
+(3 rows)

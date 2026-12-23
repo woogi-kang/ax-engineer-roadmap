@@ -14,9 +14,14 @@ export default function QtyButton({ price }: QtyButtonProps) {
     setQty(Number(saved ?? 0));
   }, []);
 
+  function save(next: number) {
+    setQty(next);
+    window.localStorage.setItem("qty", String(next));
+  }
+
   function minus() {
     if (qty > 0) {
-      setQty(qty - 1);
+      save(qty - 1);
     }
   }
 
@@ -26,7 +31,7 @@ export default function QtyButton({ price }: QtyButtonProps) {
         −
       </button>
       <span className="mx-4 text-xl font-bold text-amber-900">{qty}잔</span>
-      <button className="rounded-lg bg-amber-700 px-4 py-2 font-bold text-white" onClick={() => setQty(qty + 1)}>
+      <button className="rounded-lg bg-amber-700 px-4 py-2 font-bold text-white" onClick={() => save(qty + 1)}>
         +
       </button>
       <span className="ml-auto text-lg font-bold text-amber-900">{qty * price}원</span>

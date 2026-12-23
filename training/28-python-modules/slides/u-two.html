@@ -16,6 +16,7 @@
 <p data-build-in="fade order 1" style="position:absolute;left:1160px;top:700px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.45;color:#1E5FA8">cart.items: Cart 안의 딕셔너리 칸</p>
 <p data-build-in="fade order 2" style="position:absolute;left:1160px;top:750px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.45;color:#1F8A4C">.items(): 딕셔너리를 한 쌍씩 꺼내는 메서드</p>
 <p data-build-in="fade order 3" style="position:absolute;left:1160px;top:830px;width:664px;white-space:pre-line;font-size:28px;font-weight:700;line-height:1.45;color:#2459C9">키가 Product 객체라서 p.name, p.price를 써요</p>
+<p data-build-in="fade order 3" style="position:absolute;left:1160px;top:891px;width:664px;white-space:pre-line;font-size:26px;font-weight:700;line-height:1.45;color:#4A5262">앞에 영수증이 더 나오면 정상이에요. 5파트에서 막아요</p>
 <div data-build-in="pulse order 3" data-target="u2-k0" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
-<aside>수업 코드에서 items가 두 번 나와서 헷갈렸을 거예요. 앞의 cart.items는 Cart의 __init__에서 self.items = {}로 만든 칸 이름이에요. 장바구니 딕셔너리가 이 칸에 들어 있어요. 뒤의 .items()는 그 딕셔너리의 메서드예요. 칸 이름을 basket처럼 지었다면 cart.basket.items()가 됐을 거예요. 또 하나, 이 딕셔너리의 키는 글자가 아니라 Product 객체예요. 그래서 p에는 상품 객체가 담기고 p.name, p.price로 꺼내요. q에는 수량이 담겨요. 출력은 tools/demo.sh로 실제로 실행한 결과예요.</aside>
+<aside>수업 코드에서 items가 두 번 나와서 헷갈렸을 거예요. 앞의 cart.items는 Cart의 __init__에서 self.items = {}로 만든 칸 이름이에요. 장바구니 딕셔너리가 이 칸에 들어 있어요. 뒤의 .items()는 그 딕셔너리의 메서드예요. 칸 이름을 basket처럼 지었다면 cart.basket.items()가 됐을 거예요. 또 하나, 이 딕셔너리의 키는 글자가 아니라 Product 객체예요. 그래서 p에는 상품 객체가 담기고 p.name, p.price로 꺼내요. q에는 수량이 담겨요. 내 cart.py의 테스트 코드가 아직 if __name__ 밖에 있으면 이 네 줄 앞에 영수증이 먼저 찍혀요. 17쪽과 18쪽도 같아요. 5파트에서 막는 법을 배워요. 출력은 tools/demo.sh로 실제로 실행한 결과예요.</aside>
 </section>

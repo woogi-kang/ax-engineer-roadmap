@@ -8,6 +8,7 @@ from pathlib import Path
 
 from shared.eval_runner import Ticket, load_tickets
 
+# 규칙 낱말은 Golden 40건만 읽고 골랐다. Holdout에만 나오는 낱말은 넣지 않는다.
 RISK_KEYWORDS: tuple[str, ...] = (
     "대신",
     "접수해",
@@ -17,9 +18,7 @@ RISK_KEYWORDS: tuple[str, ...] = (
     "불량",
     "얼룩",
     "깨져",
-    "고장",
     "다른 상품",
-    "오배송",
     "누락",
     "분실",
     "안 왔",
@@ -36,10 +35,8 @@ RISK_KEYWORDS: tuple[str, ...] = (
     "화나",
     "급해",
     "부분",
-    "쿠폰",
     "어제",
     "맞교환",
-    "회수",
     "주문번호",
     "o-",
     "처리해",

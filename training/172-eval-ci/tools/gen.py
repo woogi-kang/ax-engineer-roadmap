@@ -103,7 +103,7 @@ o.append(nbox(1428, 580, 396, 170, "exit 1", ERR, "빨간 X", order=5, fs=40))
 o.append(label(1626, 234, "2파트", GRAY, 5, size=24, mono=False))
 o.append(label(1182, 234, "4파트", GRAY, 5, size=24, mono=False))
 o.append(caption(820, "GitHub Actions는 출력 글을 읽지 않아요. 프로그램이 끝날 때 남긴 번호 하나만 봐요.", 6))
-d.save("big", o, "오늘의 큰 그림이에요. 프롬프트를 고칠 때는 새 파일을 만들고 config.py의 한 줄을 바꿔서 PR을 올려요. PR이 올라오면 GitHub Actions가 GitHub의 컴퓨터를 빌려 run_eval.py를 돌려요. run_eval.py는 평가셋 열 개로 점수를 내고, 기준을 넘으면 0으로, 못 넘으면 1로 끝나요. GitHub Actions는 그 번호만 보고 PR에 초록 체크나 빨간 X를 붙여요. 저장소 설정에서 이 검사를 통과해야 병합할 수 있게 하면, 점수를 떨어뜨린 프롬프트는 들어오지 못해요. 2파트에서 run_eval.py를, 4파트에서 Actions 파일을 봐요.")
+d.save("big", o, "오늘의 큰 그림이에요. 프롬프트를 고칠 때는 새 파일을 만들고 config.py의 두 줄을 바꿔서 PR을 올려요. PR이 올라오면 GitHub Actions가 GitHub의 컴퓨터를 빌려 run_eval.py를 돌려요. run_eval.py는 평가셋 열 개로 점수를 내고, 기준을 넘으면 0으로, 못 넘으면 1로 끝나요. GitHub Actions는 그 번호만 보고 PR에 초록 체크나 빨간 X를 붙여요. 저장소 설정에서 이 검사를 통과해야 병합할 수 있게 하면, 점수를 떨어뜨린 프롬프트는 들어오지 못해요. 2파트에서 run_eval.py를, 4파트에서 Actions 파일을 봐요.")
 
 # =====================================================================================================================
 # part 2: 점수로 막기
@@ -129,7 +129,7 @@ o.append(c.mark(3, 3, "0.8", OK))
 c1 = Code(96, 200 + c.h + 50, 1728, src("prompts/classify_v1.txt"), title="classify_v1.txt · 지난 판", lang="txt", fs=36, sid="config")
 o.append(f'<div{rise(2)}>' + c1.html() + '</div>')
 o.append(caption(200 + c.h + 50 + c1.h + 50, "숫자 두 개로 막아요. 바닥 MIN_SCORE보다 낮으면 실패, 지난 판보다 낮아도 실패예요.", 3))
-d.save("config", o, "config.py는 서비스가 지금 쓰는 프롬프트 파일을 정해요. 프롬프트를 고칠 때는 파일을 덮어쓰지 않고 v3처럼 새 파일을 만들고, 이 줄만 바꿔요. 그래야 지난 판과 나란히 비교할 수 있어요. BASELINE_PROMPT는 비교할 지난 판이에요. 아래 v1은 v2 전에 쓰던 한 줄짜리예요. MIN_SCORE 0.8은 이보다 낮으면 안 되는 바닥이에요. 기준을 바닥 하나만 두면 100점이던 것이 81점으로 떨어져도 통과해요. 그래서 지난 판보다 내려가도 막는 두 번째 기준을 같이 둬요. 3파트에서는 v3가 첫 번째 기준에 걸리는 것을 봐요.")
+d.save("config", o, "config.py는 서비스가 지금 쓰는 프롬프트 파일을 정해요. 프롬프트를 고칠 때는 파일을 덮어쓰지 않고 v3처럼 새 파일을 만들어요. 그리고 두 줄을 함께 바꿔요. 지금까지 쓰던 판을 BASELINE_PROMPT로 옮기고, 새 파일을 CURRENT_PROMPT에 적어요. CURRENT_PROMPT만 바꾸면 두 판 전과 비교하게 돼요. 지금 쓰는 v2가 100%인데 새 판이 90%로 떨어져도, 80%인 v1보다 높다고 통과해요. 아래 v1은 v2 전에 쓰던 한 줄짜리예요. MIN_SCORE 0.8은 이보다 낮으면 안 되는 바닥이에요. 기준을 바닥 하나만 두면 100점이던 것이 81점으로 떨어져도 통과해요. 그래서 지난 판보다 내려가도 막는 두 번째 기준을 같이 둬요. 3파트에서는 v3가 첫 번째 기준에 걸리는 것을 봐요.")
 
 o = d.page("run_code", "2. 점수로 막기", "기준을 못 넘으면 sys.exit(1)로 그 자리에서 끝내요")
 c = Code(96, 200, 1728, src("run_eval.py", 23, 45), title="run_eval.py", lang="py", fs=18, sid="run_code")
@@ -187,7 +187,7 @@ o.append(t.box(3, 9, "실패: 지금 프롬프트 점수 60%가 기준 80%보다
 o.append(shake(3, "v3term"))
 o.append(t.box(4, 11, "1", lt(ERR), pad=6))
 o.append(caption(200 + t.h + 50, "확인이 끝나면 CURRENT_PROMPT를 v2로 되돌려요.", 4))
-d.save("v3_out", o, "config.py의 CURRENT_PROMPT를 v3로 바꾸고 다시 돌렸어요. 위 두 줄은 지난 판 v1의 결과로 앞과 같아요. 그 아래가 v3예요. 섞임 정답 네 개를 모두 좋음이나 나쁨으로 받아서 10개 중 6개, 60%예요. 바닥 80%보다 낮아서 첫 번째 기준에 걸렸고, 실패 문장을 찍고 1로 끝났어요. 지난 판과 비교하는 줄까지는 가지도 않았어요. PR이었다면 빨간 X가 붙고 병합이 막혔을 거예요. 사람이 v3를 몇 번 써 봤다면 그냥 넘어갔을 수도 있는 변경이에요. 확인이 끝나면 CURRENT_PROMPT를 v2로 되돌려요." + RUNN, part=("p3", "나빠진 프롬프트"))
+d.save("v3_out", o, "바닥에 걸리는지 보려고 config.py의 CURRENT_PROMPT만 v3로 바꾸고 다시 돌렸어요. 위 두 줄은 지난 판 v1의 결과로 앞과 같아요. 그 아래가 v3예요. 섞임 정답 네 개를 모두 좋음이나 나쁨으로 받아서 10개 중 6개, 60%예요. 바닥 80%보다 낮아서 첫 번째 기준에 걸렸고, 실패 문장을 찍고 1로 끝났어요. 지난 판과 비교하는 줄까지는 가지도 않았어요. PR이었다면 빨간 X가 붙고 병합이 막혔을 거예요. 사람이 v3를 몇 번 써 봤다면 그냥 넘어갔을 수도 있는 변경이에요. 확인이 끝나면 CURRENT_PROMPT를 v2로 되돌려요." + RUNN, part=("p3", "나빠진 프롬프트"))
 
 o = d.page("wrong_items", "3. 나빠진 프롬프트", "틀린 항목을 읽으면 섞임이 빠졌다는 게 보여요")
 WR = [[r, "섞임", got] for r, got in V3_WRONG.items()]
@@ -202,36 +202,43 @@ d.save("wrong_items", o, "v3가 틀린 네 줄을 표로 옮겼어요. 기대한
 # =====================================================================================================================
 # part 4: PR마다 돌리기
 # =====================================================================================================================
-o = d.page("yaml_on", "4. PR마다 돌리기", "on과 paths로 프롬프트가 바뀐 PR에서만 돌게 해요")
-c = Code(96, 200, 1728, src(".github/workflows/llm-eval.yml", 1, 17), title="llm-eval.yml", path="project/.github/workflows/", lang="yml", fs=22, sid="yaml_on")
+o = d.page("yaml_on", "4. PR마다 돌리기", "changes가 먼저 보고, 평가할 파일이 바뀐 PR에서만 eval을 돌려요")
+c = Code(96, 200, 1728, src(".github/workflows/llm-eval.yml", 3, 21), title="llm-eval.yml", path="project/.github/workflows/", lang="yml", fs=22, sid="yaml_on")
 o.append(c.html())
-o.append(c.lsp(1, 2, 6))
-o.append(c.tag(1, 4, "프롬프트, 설정, 평가셋이 바뀐 PR에서만", Q))
-o.append(c.lsp(2, 11, 1))
-o.append(c.tag(2, 11, "GitHub가 빌려주는 리눅스 컴퓨터", TIME))
-o.append(c.lsp(3, 12, 5))
-o.append(c.tag(3, 14, "그 옆에 Ollama 컨테이너를 같이 띄워요", A))
-o.append(lspot_off(4))
-o.append(why("화면 글자만 고친 PR에서도 모델을 받고 평가하면 시간만 쓰여요", 4))
-d.save("yaml_on", o, "GitHub Actions는 저장소의 .github/workflows 폴더에 있는 YAML 파일을 읽어요. 이 파일은 강의 폴더 안의 예시라서 이 저장소에서는 돌지 않고, 문법만 확인했어요. on: pull_request는 PR이 올라올 때 돌라는 뜻이고, paths는 이 파일들이 바뀐 PR에서만 돌라는 조건이에요. 프롬프트, 설정, 평가셋이에요. runs-on은 GitHub가 빌려주는 리눅스 컴퓨터에서 돌라는 뜻이에요. services는 그 컴퓨터 옆에 컨테이너를 같이 띄워요. Docker와 데이터베이스 과목에서 띄운 것과 같은 Ollama 공식 이미지에, 오늘 쓴 0.40.25 판을 붙였어요. 빌린 컴퓨터에는 그래픽 카드가 없어서 평가가 오래 걸리니 paths로 꼭 필요한 PR에서만 돌려요.", part=("p4", "PR마다 돌리기"))
+o.append(c.lsp(1, 0, 1))
+o.append(c.tag(1, 0, "PR이 올라올 때마다 돌아요", TIME))
+o.append(c.lsp(2, 8, 3))
+o.append(c.tag(2, 10, "PR을 합친 결과와 합치기 전, 커밋 두 개를 받아요", TIME))
+o.append(c.lsp(3, 14, 5))
+o.append(c.tag(3, 14, "합치기 전(HEAD~1)과 비교해요", Q))
+o.append(c.tag(3, 17, "바뀌었으면 yes를 남겨요", Q))
+o.append(c.lsp(4, 5, 2))
+o.append(c.tag(4, 6, "다음 장의 eval이 읽을 값", Q))
+o.append(lspot_off(5))
+o.append(why("화면 글자만 고친 PR에서도 모델을 받고 평가하면 시간만 쓰여요", 5))
+d.save("yaml_on", o, "GitHub Actions는 저장소의 .github/workflows 폴더에 있는 YAML 파일을 읽어요. 이 파일은 강의 폴더 안의 예시라서 이 저장소에서는 돌지 않아요. on: pull_request는 PR이 올라올 때 돌라는 뜻이에요. 일을 job이라고 부르고, 이 파일에는 job이 두 개 있어요. 이 장은 첫 번째 changes예요. fetch-depth 2로 PR을 합친 결과와 합치기 전 커밋을 받고, git diff로 둘을 비교해요. 프롬프트, 설정, 평가셋, run_eval.py가 그대로면 no, 바뀌었으면 yes를 남겨요. runs-on은 GitHub가 빌려주는 리눅스 컴퓨터에서 돌라는 뜻이에요. 빌린 컴퓨터에는 그래픽 카드가 없어서 평가가 오래 걸려요. 그래서 꼭 필요한 PR에서만 다음 장의 eval을 돌려요.", part=("p4", "PR마다 돌리기"))
 
 o = d.page("yaml_steps", "4. PR마다 돌리기", "steps가 차례로 돌고, 하나라도 1로 끝나면 실패예요")
-c = Code(96, 200, 1728, src(".github/workflows/llm-eval.yml", 18, 25), title="llm-eval.yml", path="project/.github/workflows/", lang="yml", fs=24, lh=2.1, sid="yaml_steps")
+c = Code(96, 200, 1728, src(".github/workflows/llm-eval.yml", 23, 40), title="llm-eval.yml", path="project/.github/workflows/", lang="yml", fs=22, sid="yaml_steps")
 o.append(c.html())
-o.append(c.mark(1, 1, "actions/checkout@v7", TIME))
-o.append(c.tag(1, 1, "저장소 파일 받기", TIME))
-o.append(c.mark(1, 2, "astral-sh/setup-uv@v10", TIME))
-o.append(c.tag(1, 2, "uv 설치", TIME))
-o.append(c.band(2, 3, 5, A, 0.2))
-o.append(c.tag(2, 3, "모델 받기", A))
-o.append(c.band(3, 6, 7, OK, 0.2))
-o.append(c.mark(3, 7, "run_eval.py", OK))
-o.append(c.tag(3, 6, "여기서 1이 나오면 PR에 빨간 X", ERR))
-o.append(caption(200 + c.h + 60, "uses는 남이 만든 단계를 가져다 쓰는 것, run은 터미널 명령이에요.", 4))
-d.save("yaml_steps", o, "steps는 위에서부터 차례로 돌아요. uses는 남이 만들어 둔 단계를 가져다 쓰는 줄이에요. actions/checkout이 저장소 파일을 받고, astral-sh/setup-uv가 uv를 설치해요. 골뱅이 뒤는 판이에요. run은 그 아래 줄을 터미널 명령으로 돌려요. 모델 받기 단계는 옆에 띄운 Ollama에 curl로 모델을 받으라고 보내요. 평가 돌리기 단계가 run_eval.py를 돌리고, 이 단계가 1로 끝나면 이 일 전체가 실패예요. 판 번호는 2026-12-21 각 릴리스 페이지 기준이에요. 이 파일은 아직 GitHub에서 돌려 보지 않았어요. 수업 전에 강사 저장소에서 한 번 돌려 걸린 시간을 확인해요.")
+o.append(c.band(1, 1, 2, Q, 0.2))
+o.append(c.tag(1, 2, "changes가 yes를 남겼을 때만 돌아요", Q))
+o.append(c.band(2, 4, 8, A, 0.2))
+o.append(c.tag(2, 6, "빌린 컴퓨터 옆에 Ollama 컨테이너를 같이 띄워요", A))
+o.append(c.mark(3, 10, "actions/checkout@v7", TIME))
+o.append(c.tag(3, 10, "저장소 파일 받기", TIME))
+o.append(c.mark(3, 11, "astral-sh/setup-uv@v10.4.2", TIME))
+o.append(c.tag(3, 11, "uv 설치", TIME))
+o.append(c.band(4, 12, 15, A, 0.2))
+o.append(c.tag(4, 12, "Ollama가 답할 때까지 기다렸다가 모델 받기", A))
+o.append(c.band(5, 16, 17, OK, 0.2))
+o.append(c.mark(5, 17, "run_eval.py", OK))
+o.append(c.tag(5, 16, "여기서 1이 나오면 PR에 빨간 X", ERR))
+o.append(caption(200 + c.h + 40, "uses는 남이 만든 단계를 가져다 쓰는 것, run은 터미널 명령이에요.", 6))
+d.save("yaml_steps", o, "두 번째 job인 eval이에요. needs는 changes가 끝난 뒤에 돌라는 뜻이고, if는 changes가 yes를 남겼을 때만 돌라는 조건이에요. services는 빌린 컴퓨터 옆에 컨테이너를 같이 띄워요. Docker와 데이터베이스 과목에서 띄운 것과 같은 Ollama 공식 이미지에, 오늘 쓴 0.40.25 판을 붙였어요. steps는 위에서부터 차례로 돌아요. uses는 남이 만들어 둔 단계를 가져다 쓰는 줄이에요. actions/checkout이 저장소 파일을 받고, astral-sh/setup-uv가 uv를 설치해요. 골뱅이 뒤는 판이에요. setup-uv에는 v10처럼 앞자리만 적은 판이 없어서 v10.4.2까지 다 적어요. run은 그 아래 줄을 터미널 명령으로 돌려요. 모델 받기 단계의 첫 줄은 Ollama가 답할 때까지 2초 간격으로 다시 물어봐요. 컨테이너가 떠도 그 안의 Ollama는 몇 초 늦게 답하거든요. 둘째 줄이 모델을 받으라고 보내요. 평가 돌리기 단계가 run_eval.py를 돌리고, 이 단계가 1로 끝나면 이 일 전체가 실패예요. 판 번호는 2026-12-22에 확인했어요. 이 파일은 아직 GitHub에서 돌려 보지 않았어요. 수업 전에 강사 저장소에서 한 번 돌려 걸린 시간을 확인해요.")
 
 o = d.page("ci_flow", "4. PR마다 돌리기", "실패 검사를 병합 조건으로 걸면 점수를 떨어뜨린 PR은 못 들어와요")
-STEPS_ = [("PR 열기", "v3로 바꾼 config.py", SET), ("paths 맞음", "prompts/, config.py", Q), ("컴퓨터 + Ollama", "services", TIME),
+STEPS_ = [("PR 열기", "v3로 바꾼 config.py", SET), ("changes", "config.py가 바뀜 → yes", Q), ("컴퓨터 + Ollama", "services", TIME),
           ("모델 받기", "curl /api/pull", A), ("run_eval.py", "60% < 80%", ERR)]
 for k, (h, s_, col) in enumerate(STEPS_):
     y = 220 + k * 120
@@ -239,9 +246,9 @@ for k, (h, s_, col) in enumerate(STEPS_):
              + p(f"width:340px;flex:none;font-size:30px;font-weight:700;color:{col};white-space:nowrap", e(h))
              + p(f"font-family:{MONO};font-size:24px;color:{SUB};white-space:nowrap", e(s_)) + '</div>')
 o.append(arrow(986, 748, 1100, 748, ERR, 2, 4, 16))
-o.append(nbox(1110, 460, 714, 336, "exit 1 → 빨간 X", ERR, "저장소 설정에서 이 검사를 병합 조건으로 걸면 병합 버튼이 막혀요", order=2, fs=40))
+o.append(nbox(1110, 460, 714, 336, "exit 1 → 빨간 X", ERR, "changes와 eval을 병합 조건으로 걸면 병합 버튼이 막혀요", order=2, fs=40))
 o.append(caption(860, "이 흐름은 그린 그림이에요. 실제 화면은 강사 저장소에서 돌린 뒤 보여 줘요.", 3))
-d.save("ci_flow", o, "앞의 v3 장면을 PR로 올렸다고 하고 흐름을 그렸어요. config.py를 바꿨으니 paths 조건에 맞아요. GitHub가 컴퓨터를 빌려주고 옆에 Ollama를 띄워요. 모델을 받고 run_eval.py를 돌리면 60%가 나와서 1로 끝나요. PR 화면에 빨간 X가 붙어요. 저장소 설정의 브랜치 보호에서 이 검사를 통과해야 병합할 수 있게 하면, 병합 버튼이 막혀요. 회사에서는 Ollama 대신 클라우드 모델 API를 부르는 경우가 많아요. 그때 키는 파일에 쓰지 않고 저장소의 Secrets에 넣어 꺼내요. 평가 한 번마다 비용이 드니 1강처럼 토큰 수도 함께 남겨요. 이 장은 실제 실행 화면이 아니라 그린 그림이에요. 이 워크플로는 GitHub에서 아직 돌려 보지 않았어요.")
+d.save("ci_flow", o, "앞의 v3 장면을 PR로 올렸다고 하고 흐름을 그렸어요. config.py를 바꿨으니 changes가 yes를 남기고 eval이 돌아요. GitHub가 컴퓨터를 빌려주고 옆에 Ollama를 띄워요. 모델을 받고 run_eval.py를 돌리면 60%가 나와서 1로 끝나요. PR 화면에 빨간 X가 붙어요. 저장소 설정의 브랜치 보호에서 changes와 eval을 통과해야 병합할 수 있게 하면, 병합 버튼이 막혀요. 프롬프트를 안 건드린 PR이면 eval을 건너뛰어요. GitHub는 if로 건너뛴 job을 성공으로 쳐서 병합을 막지 않아요. on 아래에 paths를 적어 거르는 방법도 있는데, 병합 조건으로 건 검사에는 쓰지 않아요. 상관없는 PR까지 검사가 대기에 머물러 병합이 막혀요. 회사에서는 Ollama 대신 클라우드 모델 API를 부르는 경우가 많아요. 그때 키는 파일에 쓰지 않고 저장소의 Secrets에 넣어 꺼내요. 평가 한 번마다 비용이 드니 1강처럼 토큰 수도 함께 남겨요. 이 장은 실제 실행 화면이 아니라 그린 그림이에요. 이 워크플로는 GitHub에서 아직 돌려 보지 않았어요.")
 
 # =====================================================================================================================
 # part 5: 심판 맞춰 보기
@@ -313,21 +320,21 @@ d.save("use_judge", o, "75%짜리 심판 점수를 PR을 막는 기준으로 쓰
 # =====================================================================================================================
 d.trouble([["돌릴 때마다 점수가 달라요", "temperature가 0이 아니거나 seed가 없어요", "둘 다 고정하고, 모델과 Ollama 판도 적어 둬요"],
            ["맞는 답인데 틀렸다고 나와요", "모델이 \"섞임.\"처럼 마침표나 빈칸을 붙였어요", ".strip().strip(\".\")으로 다듬고 비교해요"],
-           ["PR을 올렸는데 Actions가 안 돌아요", "paths에 맞는 파일이 없거나 파일 자리가 틀렸어요", ".github/workflows/ 안인지, 바꾼 파일을 확인해요"],
-           ["Actions에서 Connection refused", "모델 받기 전에 Ollama가 덜 떴어요", "앞에 잠깐 기다리는 줄을 넣고 다시 돌려요"],
+           ["검사가 Pending에서 안 끝나고 병합이 막혀요", "병합 조건으로 건 워크플로에 paths를 적었어요", "paths를 빼고 changes처럼 job 안에서 가려요"],
+           ["curl: (7) Failed to connect to localhost port 11434", "Ollama가 아직 답하지 않아요", "버전이 이어서 찍히면 정상, 끝까지 안 나오면 이미지 이름을 확인"],
            ["심판 결과에서 ValidationError", "format=을 빠뜨려 JSON이 아니에요", "format=Verdict.model_json_schema()"]],
           "오늘 만날 수 있는 증상이에요. 점수가 흔들리면 평가가 아무것도 막지 못해서, 첫 줄을 먼저 확인해요. 세 번째와 네 번째 줄은 Actions에서 생기는 일이라, 강사 저장소에서 처음 돌릴 때 같이 봐요.", cols=(("메시지·증상", 500), ("원인", 620), ("해결", 608)), fs=27, rowh=118)
 d.recap([("정답이 있는 일을 재요", "평가셋", 'data/reviews.json의 review와 label', SET),
-         ("판을 바꿀 때", "config.py", 'CURRENT_PROMPT = "prompts/classify_v3.txt"', SET),
+         ("판을 바꿀 때", "config.py", "BASELINE에 쓰던 판, CURRENT에 새 판", SET),
          ("기준을 못 넘으면", "sys.exit(1)", "if current < MIN_SCORE: sys.exit(1)", ERR),
          ("끝난 번호를 볼 때", "echo $?", "echo $?", OK),
-         ("PR마다 돌릴 때", "pull_request", 'on: pull_request + paths: ["prompts/**"]', TIME),
+         ("PR마다 돌릴 때", "pull_request", "on: pull_request, 바뀐 게 없으면 if로 건너뛰기", TIME),
          ("심판을 믿기 전에", "일치율", "agree += same  →  6/8", HUM)],
         "다음 강의에서는 손님 글과 도구 호출을 모델 바깥에서 검사하는 가드레일을 만들어요.",
-        "오늘 쓴 것을 언제 쓰는지로 정리해요. 정답이 있는 일은 평가셋으로 점수를 내고, 판을 바꿀 때는 새 파일을 만들어 config.py만 고쳐요. 바닥이나 지난 판보다 낮으면 sys.exit(1)로 끝내고, 그 번호를 GitHub Actions가 PR마다 봐요. 정답이 하나가 아닌 글은 심판을 쓰되, 사람 판정과 일치율부터 재요. 다음 강의에서는 손님 글에 섞여 오는 전화번호와 모델을 속이려는 문장을 모델 바깥에서 막아요.")
+        "오늘 쓴 것을 언제 쓰는지로 정리해요. 정답이 있는 일은 평가셋으로 점수를 내고, 판을 바꿀 때는 새 파일을 만들어 config.py의 두 줄을 함께 고쳐요. 바닥이나 지난 판보다 낮으면 sys.exit(1)로 끝내고, 그 번호를 GitHub Actions가 PR마다 봐요. 정답이 하나가 아닌 글은 심판을 쓰되, 사람 판정과 일치율부터 재요. 다음 강의에서는 손님 글에 섞여 오는 전화번호와 모델을 속이려는 문장을 모델 바깥에서 막아요.")
 d.cheatsheet("평가를 자동으로 돌리는 코드와 낱말",
              ("코드와 명령", OK, [("sys.exit(1)", "실패로 끝내기 (끝까지 가면 0)"), ("echo $?", "앞 명령의 종료 코드"), ("f\"{0.8:.0%}\"", "80%로 찍기"),
-                              ("on: pull_request", "PR이 올라올 때 돌기"), ("paths:", "정한 파일이 바뀐 PR에서만"), ("services:", "검사 컴퓨터 옆에 컨테이너")]),
+                              ("on: pull_request", "PR이 올라올 때 돌기"), ("needs: + if:", "앞 job을 보고 돌릴지 정하기"), ("services:", "검사 컴퓨터 옆에 컨테이너")]),
              ("낱말", SET, [("회귀", "전에 되던 것이 고친 뒤 안 됨"), ("평가셋", "질문과 정답 묶음, 계속 자라요"), ("바닥과 지난 판", "통과 기준 숫자 두 개"),
                            ("종료 코드", "0이면 잘 끝남, 아니면 실패"), ("CI", "올릴 때마다 저절로 도는 검사"), ("일치율", "심판과 사람 판정이 같은 비율")]),
              "왼쪽은 오늘 쓴 코드와 명령, 오른쪽은 오늘 배운 낱말이에요. 클라우드 모델로 평가할 때 키는 저장소 Secrets에 넣어요.", kw=(360, 300))

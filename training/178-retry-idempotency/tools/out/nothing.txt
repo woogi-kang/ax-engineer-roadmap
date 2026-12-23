@@ -1,0 +1,8 @@
+shop_demo=# INSERT INTO cafe_order (idem_key, menu_id, qty)
+shop_demo-# VALUES ('k-1', 1, 2)
+shop_demo-# ON CONFLICT (idem_key) DO NOTHING;
+INSERT 0 0
+shop_demo=# INSERT INTO cafe_order (idem_key, menu_id, qty)
+shop_demo-# VALUES ('k-2', 1, 2)
+shop_demo-# ON CONFLICT (idem_key) DO NOTHING;
+INSERT 0 1

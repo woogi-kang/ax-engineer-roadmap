@@ -238,22 +238,25 @@ stratify 없이: 83.00%
 ValueError: Expected n_neighbors <= n_samples_fit, but n_neighbors = 500, n_samples_fit = 300, n_samples = 100
 --- [12] 'train_test_split(faces.data, faces.target, test_size=0.05, random_state=42, stratify=faces.target)'
 ValueError: The test_size = 20 should be greater or equal to the number of classes = 40
---- [13] 'for k in [1, 3, 5, 7, 9]:\n    m = KNeighborsClassifier(n_neighbors=k)\n    m.fit(X_train, y_train)\n    print(f"K={k}: {m.score(X_test, y_test):.2%}")'
-K=1: 95.00%
-K=3: 92.00%
-K=5: 87.00%
-K=7: 79.00%
-K=9: 76.00%
+--- [13] 'X_fit, X_val, y_fit, y_val = train_test_split(\n    X_train, y_train, test_size=100, random_state=42, stratify=y_train\n)\nfor k in [1, 3, 5, 7, 9]:\n    m = KNeighborsClassifier(n_neighbors=k)\n    m.fit(X_fit, y_fit)\n    print(f"K={k}: {m.score(X_val, y_val):.2%}")'
+K=1: 89.00%
+K=3: 73.00%
+K=5: 71.00%
+K=7: 68.00%
+K=9: 58.00%
 
---- [14] 'wrong = pred != y_test\nprint("틀린 장수:", wrong.sum())\nprint("정답:", y_test[wrong])\nprint("예측:", pred[wrong])'
+--- [14] 'best = KNeighborsClassifier(n_neighbors=1)\nbest.fit(X_train, y_train)\nprint(f"채점용: {best.score(X_test, y_test):.2%}")'
+채점용: 95.00%
+
+--- [15] 'wrong = pred != y_test\nprint("틀린 장수:", wrong.sum())\nprint("정답:", y_test[wrong])\nprint("예측:", pred[wrong])'
 틀린 장수: 13
 정답: [15 15  2  0 21  3 28 34  0 16 23  2  9]
 예측: [ 0  0 39 17 38 39 20  4 15 24 20 24  7]
 
---- [15] 'def show_person(person):\n    pics = faces.images[faces.target == person]\n    fig, axes = plt.subplots(1, 10, figsize=(15, 2))\n    for i in range(10):\n        axes[i].imshow(pics[i], cmap="gray", vmin=0, vmax=1)\n        axes[i].axis("off")\n    plt.show()\n\nshow_person(39)'
+--- [16] 'def show_person(person):\n    pics = faces.images[faces.target == person]\n    fig, axes = plt.subplots(1, 10, figsize=(15, 2))\n    for i in range(10):\n        axes[i].imshow(pics[i], cmap="gray", vmin=0, vmax=1)\n        axes[i].axis("off")\n    plt.show()\n\nshow_person(39)'
 <image saved ~/ml-basics-demo/52-face-knn/tools/img/score-1.png>
 <Figure size 3000x400 with 10 Axes>
---- [16] 'show_person(0)\nshow_person(15)'
+--- [17] 'show_person(0)\nshow_person(15)'
 <image saved ~/ml-basics-demo/52-face-knn/tools/img/score-2.png>
 <Figure size 3000x400 with 10 Axes>
 <image saved ~/ml-basics-demo/52-face-knn/tools/img/score-3.png>

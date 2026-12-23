@@ -1,74 +1,151 @@
 {
  "v": 1,
- "kind": "replay",
- "source": "116-supabase-storage 덱의 터미널 화면(챕터 도구로 실제 실행한 출력)",
+ "kind": "sql",
+ "source": "116-supabase-storage/src/db/storage.sql의 정책을 Storage 표를 흉내 낸 준비 SQL 위에서 PGlite로 실행한 화면",
+ "prompt": "postgres",
+ "setup": "create role anon nologin;\ncreate role authenticated nologin;\ncreate schema auth;\ncreate function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;\ncreate schema storage;\ncreate table storage.objects (bucket_id text not null, name text not null, primary key (bucket_id, name));\nalter table storage.objects enable row level security;\ncreate function storage.foldername(name text) returns text[] language sql immutable as $$ select (string_to_array(name, '/'))[1:array_length(string_to_array(name, '/'), 1) - 1] $$;\ngrant usage on schema auth, storage to anon, authenticated;\ngrant select, insert on storage.objects to anon, authenticated;",
  "cells": [
   {
-   "id": "why2-1",
-   "page": 4,
-   "title": "public 폴더에 사진을 넣어도 켜 둔 서버는 몰라요",
-   "part": "1 · 왜 필요한가",
-   "steps": [
-    {
-     "cmd": "curl -s -o /dev/null -w \"%{http_code}\\n\" http://localhost:3116/images/new.jpg",
-     "out": [
-      "200"
-     ]
-    },
-    {
-     "cmd": "cp vanilla.jpg public/images/",
-     "out": []
-    },
-    {
-     "cmd": "curl -s -o /dev/null -w \"%{http_code}\\n\" http://localhost:3116/images/vanilla.jpg",
-     "out": [
-      "404",
-      "(npm run start를 껐다 다시 켰어요)"
-     ]
-    },
-    {
-     "cmd": "curl -s -o /dev/null -w \"%{http_code}\\n\" http://localhost:3116/images/vanilla.jpg",
-     "out": [
-      "200",
-      "(npm run build 뒤 npm run start)"
-     ]
-    },
-    {
-     "cmd": "curl -s -o /dev/null -w \"%{http_code}\\n\" http://localhost:3116/images/vanilla.jpg",
-     "out": [
-      "200"
-     ]
-    }
+   "id": "nopol-1",
+   "chain": "menu",
+   "page": 10,
+   "title": "정책이 없으면 로그인해도 올리기가 막혀요",
+   "part": "2 · 가장 작은 예제",
+   "code": "-- 손님 b로 로그인한 요청과 같은 상태로 바꿔요\nset role authenticated;\nset request.jwt.claim.sub = '22222222-2222-2222-2222-222222222222';\ninsert into storage.objects (bucket_id, name) values ('menu-images', 'latte.jpg');",
+   "expect": [
+    "postgres=# set role authenticated;",
+    "SET",
+    "postgres=# set request.jwt.claim.sub = '22222222-2222-2222-2222-222222222222';",
+    "SET",
+    "postgres=# insert into storage.objects (bucket_id, name) values ('menu-images', 'latte.jpg');",
+    "ERROR:  new row violates row-level security policy for table \"objects\""
    ]
   },
   {
-   "id": "puburl-2",
-   "page": 15,
-   "title": "getPublicUrl은 주소 글자만 만들어요",
+   "id": "policy-1",
+   "chain": "menu",
+   "page": 11,
+   "title": "첫 정책을 만들고 두 버킷에 넣어 봐요",
+   "part": "2 · 가장 작은 예제",
+   "code": "reset role;\ncreate policy \"로그인하면 메뉴 사진을 올려요\"\non storage.objects for insert to authenticated\nwith check (bucket_id = 'menu-images');\n\nset role authenticated;\ninsert into storage.objects (bucket_id, name) values ('menu-images', 'latte.jpg');\ninsert into storage.objects (bucket_id, name) values ('receipts', 'receipt.png');\n\nreset role;\nselect bucket_id, name from storage.objects;\n-- 정책의 to authenticated만 to anon으로 바꾸면 누가 막힐까요?",
+   "expect": [
+    "postgres=# reset role;",
+    "RESET",
+    "postgres=# create policy \"로그인하면 메뉴 사진을 올려요\"",
+    "postgres-# on storage.objects for insert to authenticated",
+    "postgres-# with check (bucket_id = 'menu-images');",
+    "CREATE POLICY",
+    "postgres=# set role authenticated;",
+    "SET",
+    "postgres=# insert into storage.objects (bucket_id, name) values ('menu-images', 'latte.jpg');",
+    "INSERT 0 1",
+    "postgres=# insert into storage.objects (bucket_id, name) values ('receipts', 'receipt.png');",
+    "ERROR:  new row violates row-level security policy for table \"objects\"",
+    "postgres=# reset role;",
+    "RESET",
+    "postgres=# select bucket_id, name from storage.objects;",
+    "  bucket_id  |   name",
+    "-------------+-----------",
+    " menu-images | latte.jpg",
+    "(1 row)",
+    ""
+   ]
+  },
+  {
+   "id": "logout-1",
+   "chain": "menu",
+   "page": 13,
+   "title": "사장님만 올리게 정책을 좁혀요",
    "part": "3 · 하나씩 보기",
-   "steps": [
-    {
-     "cmd": "curl … 1797311946943.jpg",
-     "out": [
-      "200 image/jpeg 29594",
-      "getPublicUrl(\"no-such-file.jpg\")를 열면",
-      "400 {\"statusCode\":\"404\",\"error\":\"not_found\",\"message\":\"Object not found\",\"code\":\"NoSuchKey\"}"
-     ]
-    }
+   "code": "reset role;\ndrop policy \"로그인하면 메뉴 사진을 올려요\" on storage.objects;\ncreate policy \"사장님만 메뉴 사진을 올려요\"\non storage.objects for insert to authenticated\nwith check (\n  bucket_id = 'menu-images'\n  and (select auth.uid()) = '11111111-1111-1111-1111-111111111111'\n);\n\n-- 손님 b\nset role authenticated;\nset request.jwt.claim.sub = '22222222-2222-2222-2222-222222222222';\ninsert into storage.objects (bucket_id, name) values ('menu-images', 'from-b.jpg');\n\n-- 사장님 a\nset request.jwt.claim.sub = '11111111-1111-1111-1111-111111111111';\ninsert into storage.objects (bucket_id, name) values ('menu-images', 'from-a.jpg');",
+   "expect": [
+    "postgres=# reset role;",
+    "RESET",
+    "postgres=# drop policy \"로그인하면 메뉴 사진을 올려요\" on storage.objects;",
+    "DROP POLICY",
+    "postgres=# create policy \"사장님만 메뉴 사진을 올려요\"",
+    "postgres-# on storage.objects for insert to authenticated",
+    "postgres-# with check (",
+    "postgres(#   bucket_id = 'menu-images'",
+    "postgres(#   and (select auth.uid()) = '11111111-1111-1111-1111-111111111111'",
+    "postgres(# );",
+    "CREATE POLICY",
+    "postgres=# set role authenticated;",
+    "SET",
+    "postgres=# set request.jwt.claim.sub = '22222222-2222-2222-2222-222222222222';",
+    "SET",
+    "postgres=# insert into storage.objects (bucket_id, name) values ('menu-images', 'from-b.jpg');",
+    "ERROR:  new row violates row-level security policy for table \"objects\"",
+    "postgres=# set request.jwt.claim.sub = '11111111-1111-1111-1111-111111111111';",
+    "SET",
+    "postgres=# insert into storage.objects (bucket_id, name) values ('menu-images', 'from-a.jpg');",
+    "INSERT 0 1"
    ]
   },
   {
-   "id": "cmp2-1",
-   "page": 26,
-   "title": "표는 서버 코드가 지키고, 파일은 Storage 정책이 지켜요",
-   "part": "4 · 비교",
-   "steps": [
-    {
-     "cmd": "curl \"…/rest/v1/menus\" -H \"apikey: …\"",
-     "out": [
-      "[]"
-     ]
-    }
+   "id": "rpol-1",
+   "chain": "receipt",
+   "page": 19,
+   "title": "영수증은 첫 폴더가 내 아이디일 때만 올려요",
+   "part": "3 · 하나씩 보기",
+   "code": "create policy \"내 폴더에만 영수증을 올려요\"\non storage.objects for insert to authenticated\nwith check (\n  bucket_id = 'receipts'\n  and (storage.foldername(name))[1] = (select auth.uid())::text\n);\n\nset role authenticated;\nset request.jwt.claim.sub = '22222222-2222-2222-2222-222222222222';\ninsert into storage.objects (bucket_id, name) values ('receipts', '22222222-2222-2222-2222-222222222222/b.png');\ninsert into storage.objects (bucket_id, name) values ('receipts', '11111111-1111-1111-1111-111111111111/b.png');\ninsert into storage.objects (bucket_id, name) values ('receipts', 'b.png');\n-- [1]을 [0]으로 바꾸면 내 폴더에는 올라갈까요?",
+   "expect": [
+    "postgres=# create policy \"내 폴더에만 영수증을 올려요\"",
+    "postgres-# on storage.objects for insert to authenticated",
+    "postgres-# with check (",
+    "postgres(#   bucket_id = 'receipts'",
+    "postgres(#   and (storage.foldername(name))[1] = (select auth.uid())::text",
+    "postgres(# );",
+    "CREATE POLICY",
+    "postgres=# set role authenticated;",
+    "SET",
+    "postgres=# set request.jwt.claim.sub = '22222222-2222-2222-2222-222222222222';",
+    "SET",
+    "postgres=# insert into storage.objects (bucket_id, name) values ('receipts', '22222222-2222-2222-2222-222222222222/b.png');",
+    "INSERT 0 1",
+    "postgres=# insert into storage.objects (bucket_id, name) values ('receipts', '11111111-1111-1111-1111-111111111111/b.png');",
+    "ERROR:  new row violates row-level security policy for table \"objects\"",
+    "postgres=# insert into storage.objects (bucket_id, name) values ('receipts', 'b.png');",
+    "ERROR:  new row violates row-level security policy for table \"objects\""
+   ]
+  },
+  {
+   "id": "other-1",
+   "chain": "receipt",
+   "page": 24,
+   "title": "a와 b가 같은 표를 읽으면 각자 무엇이 보일까요",
+   "part": "3 · 하나씩 보기",
+   "code": "reset role;\ncreate policy \"내 폴더 영수증만 봐요\"\non storage.objects for select to authenticated\nusing (\n  bucket_id = 'receipts'\n  and (storage.foldername(name))[1] = (select auth.uid())::text\n);\n\nset role authenticated;\nset request.jwt.claim.sub = '11111111-1111-1111-1111-111111111111';\ninsert into storage.objects (bucket_id, name) values ('receipts', '11111111-1111-1111-1111-111111111111/a.png');\nselect bucket_id, name from storage.objects;\n\nset request.jwt.claim.sub = '22222222-2222-2222-2222-222222222222';\nselect bucket_id, name from storage.objects;",
+   "expect": [
+    "postgres=# reset role;",
+    "RESET",
+    "postgres=# create policy \"내 폴더 영수증만 봐요\"",
+    "postgres-# on storage.objects for select to authenticated",
+    "postgres-# using (",
+    "postgres(#   bucket_id = 'receipts'",
+    "postgres(#   and (storage.foldername(name))[1] = (select auth.uid())::text",
+    "postgres(# );",
+    "CREATE POLICY",
+    "postgres=# set role authenticated;",
+    "SET",
+    "postgres=# set request.jwt.claim.sub = '11111111-1111-1111-1111-111111111111';",
+    "SET",
+    "postgres=# insert into storage.objects (bucket_id, name) values ('receipts', '11111111-1111-1111-1111-111111111111/a.png');",
+    "INSERT 0 1",
+    "postgres=# select bucket_id, name from storage.objects;",
+    " bucket_id |                    name",
+    "-----------+--------------------------------------------",
+    " receipts  | 11111111-1111-1111-1111-111111111111/a.png",
+    "(1 row)",
+    "",
+    "postgres=# set request.jwt.claim.sub = '22222222-2222-2222-2222-222222222222';",
+    "SET",
+    "postgres=# select bucket_id, name from storage.objects;",
+    " bucket_id |                    name",
+    "-----------+--------------------------------------------",
+    " receipts  | 22222222-2222-2222-2222-222222222222/b.png",
+    "(1 row)",
+    ""
    ]
   }
  ]

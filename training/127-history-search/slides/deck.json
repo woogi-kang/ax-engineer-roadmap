@@ -18,6 +18,7 @@
     "blame-w",
     "show",
     "to-pr",
+    "pr-check",
     "gh-file",
     "typo",
     "case1",

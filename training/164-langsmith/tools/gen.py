@@ -11,8 +11,8 @@ classify prompt and scores again, then decides what may leave the company.
 
 Every terminal line is real: tools/gen_responses.py (README answers, 164-01..04) and tools/gen_slides_extra.py
 (164-07..10) ran Ollama 0.40.25 with qwen3:4b-instruct-2507-q4_K_M, langchain 1.7.0, langgraph 1.3.5 and langsmith 0.18.0.
-The opening slide reuses 5강's real output (162-01). The two README slots that need a LangSmith account (164-05, 164-06)
-are still empty, so no slide shows a LangSmith screen or a LangSmith result; the slides show the code and the local run.
+The opening slide reuses 5강's real output (162-01). Nothing was sent to a real LangSmith account,
+so no slide shows a LangSmith screen or a LangSmith result; the slides show the code and the local run.
 
 Layout rules (Stageshow SKILL.md, references/craft, framing, annotations, teaching, read for this deck):
 1. one focal object a slide: the run tree, the code or one flow drawing; the rest is a satellite
@@ -230,8 +230,8 @@ o.append(arrow(1562, 368, 1562, 424, SET, 3))
 o.append(nbox(1300, 432, 524, 140, "LangChainTracer", SET, "환경 변수를 보고 저절로 붙어요", order=3, fs=28))
 o.append(arrow(1562, 580, 1562, 636, SET, 4, dash=True))
 o.append(nbox(1300, 644, 524, 140, "cafe-review 프로젝트", GRAY, "smith.langchain.com", order=4, fs=28, mono=False))
-o.append(caption(cmd.top + cmd.h + 50, "키는 LLM API와 프롬프팅 2강처럼 .env에 두고 Git에 올리지 않아요.", 4, w=1100))
-d.save("env", o, "계정이 있으면 LangSmith 화면에서 API 키를 만들고, 환경 변수 넷을 .env에 적어요. LANGSMITH_TRACING이 켜져 있으면 LangChain이 LangChainTracer를 콜백으로 저절로 붙여서, 코드는 한 줄도 바꾸지 않아요. PROJECT는 기록을 모아 둘 프로젝트 이름이에요. 없으면 기본 프로젝트에 쌓여서 찾기 어려워요. uv run --env-file .env로 .env를 읽어 실행하면 cafe-review 프로젝트에 2파트와 같은 나무가 두 개 생기고, 실행을 누르면 프롬프트와 답, 토큰, 시간이 보여요. 이 작업 컴퓨터는 LangSmith 주소로 나가는 연결이 막혀 있어서 이 명령의 결과는 아직 없어요." + NOACC, part=("p3", "LangSmith로 보내기"))
+o.append(caption(cmd.top + cmd.h + 50, ".gitignore에 .env를 먼저 적고, 키는 .env에만 둬요.", 4, w=1100))
+d.save("env", o, "계정이 있으면 LangSmith 화면에서 API 키를 만들고, 환경 변수 넷을 .env에 적어요. uv init이 만든 .gitignore에는 .env가 없으니, 터미널과 Git 4강에서 한 것처럼 .env를 먼저 적어요. LANGSMITH_TRACING이 켜져 있으면 LangChain이 LangChainTracer를 콜백으로 저절로 붙여서, 코드는 한 줄도 바꾸지 않아요. PROJECT는 기록을 모아 둘 프로젝트 이름이에요. 없으면 기본 프로젝트에 쌓여서 찾기 어려워요. uv run --env-file .env로 .env를 읽어 실행하면 cafe-review 프로젝트에 2파트와 같은 나무가 두 개 생기고, 실행을 누르면 프롬프트와 답, 토큰, 시간이 보여요. 키 없이 켜면 나무는 그대로 찍히고, 뒤에 LangSmithAuthError로 기록을 못 보냈다는 메시지가 붙어요. 공식 문서에 나오는 LANGSMITH_AGENT_ID는 LANGSMITH_PROJECT와 같이 켜지 않아요. 같이 켜면 기록이 하나도 안 가요." + NOACC, part=("p3", "LangSmith로 보내기"))
 
 # =====================================================================================================================
 # part 4: 평가
@@ -342,7 +342,7 @@ o.append(f'<div{rise(3)}>' + t.html() + '</div>')
 o.append(t.mark(4, 1, "전화번호 3번", Q))
 o.append(t.mark(4, 2, "<전화번호> 3번", SET))
 o.append(caption(t.top + t.h + 44, "가리기 함수는 딕셔너리 안쪽 글자까지 찾아 바꿔서, 세 칸이 모두 가려졌어요.", 4))
-d.save("anonymizer", o, "create_anonymizer는 langsmith 패키지에 들어 있는 함수예요. 정규식과 바꿀 글자를 넘기면 가리기 함수를 만들어 줘요. 010 다음에 숫자 넷, 숫자 넷이 오는 모양을 찾아 <전화번호>로 바꿔요. 같은 문의를 두 번 보내고 한 번은 그대로, 한 번은 가리기 함수를 거쳐 파일에 저장했어요. tracing.py의 save가 저장하기 전에 anonymizer를 불러요. 가린 파일에는 전화번호가 0번, <전화번호>가 3번이에요. 딕셔너리 안쪽 글자까지 찾아 바꿔 줘서 앞 장의 세 칸이 모두 가려졌어요. 이 함수는 계정이 없어도 내 컴퓨터에서 그대로 써요." + RUNN)
+d.save("anonymizer", o, "create_anonymizer는 langsmith 패키지에 들어 있는 함수예요. 정규식과 바꿀 글자를 넘기면 가리기 함수를 만들어 줘요. 010 다음에 숫자 넷, 숫자 넷이 오는 모양을 찾아 <전화번호>로 바꿔요. 같은 문의를 두 번 보내고 한 번은 그대로, 한 번은 가리기 함수를 거쳐 파일에 저장했어요. tracing.py의 save가 저장하기 전에 anonymizer를 불러요. 가린 파일에는 전화번호가 0번, <전화번호>가 3번이에요. 딕셔너리 안쪽 글자까지 찾아 바꿔 줘서 앞 장의 세 칸이 모두 가려졌어요. 이 함수는 계정이 없어도 내 컴퓨터에서 그대로 써요. 다만 여기서 가린 것은 내 파일뿐이에요. 환경 변수로 저절로 붙는 LangSmith 기록기는 가리지 않아요. LangSmith로 보낼 때 가리는 방법은 7파트에서 봐요." + RUNN)
 
 o = d.page("hidden", "6. 개인정보 가리기", "정규식은 정해 둔 모양만 가려요")
 c = Code(96, 200, 1728, O("164-04"), title="traces_hidden.jsonl · 첫 줄의 inputs", lang="json", fs=21, sid="hidden")
@@ -352,7 +352,7 @@ rows_ = [["010-1234-5678", "<전화번호>", ST], ["010 1234 5678", "그대로 �
 o.append(table(96, c.top + c.h + 40, 1728, [("손님이 쓴 글", 760), ("hide_phone을 거치면", 968)], [r_[:2] for r_ in rows_], fs=28, rowh=70,
                colors={(i, 1): r_[2] for i, r_ in enumerate(rows_)}, mono_cols=(0,), attrs=STAGGER(2, 90)))
 o.append(caption(c.top + c.h + 40 + table_h(rows_, 70) + 40, "가린 결과 파일을 직접 열어 확인하고, 개인정보는 처음부터 모델에 넣지 않는 편이 안전해요.", 3))
-d.save("hidden", o, "가린 기록의 입력 칸은 위처럼 저장됐어요. 시스템 프롬프트와 질문은 그대로고 번호 자리만 <전화번호>로 바뀌었어요. 다만 정규식은 정해 둔 모양만 찾아요. 띄어 쓴 번호, 한글로 읽어 쓴 번호, 이름이나 주소는 이 함수로 못 가려요. 아래 표의 아래 세 줄은 정규식의 모양으로 판단한 것이고 따로 실행하지는 않았어요. 가릴 모양을 더했으면 가린 파일을 직접 열어 확인해요. 개인정보를 처음부터 모델에 넣지 않는 방법은 6과목 4강에서 다뤄요." + RUNN)
+d.save("hidden", o, "가린 기록의 입력 칸은 위처럼 저장됐어요. 시스템 프롬프트와 질문은 그대로고 번호 자리만 <전화번호>로 바뀌었어요. 다만 정규식은 정해 둔 모양만 찾아요. 띄어 쓴 번호, 한글로 읽어 쓴 번호, 이름이나 주소는 이 함수로 못 가려요. 아래 표의 아래 세 줄은 정규식의 모양으로 판단한 것이고 따로 실행하지는 않았어요. 가릴 모양을 더했으면 가린 파일을 직접 열어 확인해요. 개인정보를 처음부터 모델에 넣지 않는 방법은 LLM 운영 4강에서 다뤄요." + RUNN)
 
 # =====================================================================================================================
 # part 7: 실제 상황
@@ -360,7 +360,7 @@ d.save("hidden", o, "가린 기록의 입력 칸은 위처럼 저장됐어요. �
 o = d.page("again", "7. 실제 상황", "섞임 예시 한 줄을 더하고 같은 데이터셋으로 다시 재요")
 NEWP = '''"카페 리뷰를 좋음, 나쁨, 섞임 중 하나로 분류해요. 칭찬과 불만이 같이 있으면 섞임이에요.\\n"
 "예: 빵은 맛있는데 직원이 불친절해요. → 섞임\\n\\n"'''
-c = Code(96, 200, 1728, NEWP, title="tools/gen_slides_extra.py · prompt_v2", fs=24, sid="again")
+c = Code(96, 200, 1728, NEWP, title="review_graph.py · classify의 프롬프트", fs=24, sid="again")
 o.append(c.html())
 o.append(c.band(1, 1, 1, Q, 0.26))
 t = Term(96, c.top + c.h + 30, 1728, out_rows(O("164-08"), "ai"), fs=24, title="터미널 · 분류만 다시 채점", sid="again")
@@ -382,24 +382,25 @@ for k, (h_, code_, col) in enumerate(opts):
              f'display:flex;flex-direction:column;justify-content:center;gap:10px;padding:0 32px">'
              + p(f"font-size:32px;font-weight:700;color:{col}", e(h_)) + p(f"font-family:{MONO};font-size:26px;color:{INK};white-space:nowrap", e(code_)) + '</div>')
 o.append(caption(860, "회사 데이터를 바깥 서비스에 보내도 되는지는 먼저 회사 규칙을 확인해요.", 5))
-d.save("outside", o, "실행 기록을 LangSmith로 보내면 프롬프트와 답이 회사 밖 서버에 저장돼요. 그래서 보내기 전에 셋 중 하나를 정해요. 첫째는 가려서 보내기예요. 6파트의 가리기 함수를 Client(anonymizer=hide_phone)에 넣고, 그 클라이언트를 LangChainTracer(client=client)에 넣어 콜백으로 넘겨요. 둘째는 LANGSMITH_HIDE_INPUTS와 LANGSMITH_HIDE_OUTPUTS를 켜서 시간과 나무 모양만 보내는 거예요. 셋째는 오늘처럼 내 컴퓨터의 기록기만 쓰는 거예요. 고객 정보나 사내 문서가 프롬프트에 들어간다면 보내도 되는지 회사 규칙부터 확인해요. 이 장의 코드는 계정이 없어 실제로 보내 보지는 않았어요.")
+d.save("outside", o, "실행 기록을 LangSmith로 보내면 프롬프트와 답이 회사 밖 서버에 저장돼요. 그래서 보내기 전에 셋 중 하나를 정해요. 첫째는 가려서 보내기예요. 6파트의 가리기 함수를 Client(anonymizer=hide_phone)에 넣고, 그 클라이언트를 LangChainTracer(client=client)에 넣어 콜백으로 넘겨요. pii_langsmith.py에 이 코드가 있어요. 환경 변수만 켜면 저절로 붙는 기록기는 가리지 않아서 번호가 그대로 나가요. 둘째는 LANGSMITH_HIDE_INPUTS와 LANGSMITH_HIDE_OUTPUTS를 켜는 거예요. 입력과 출력 글자는 빼고 시간, 모델 이름, 토큰 수 같은 정보만 보내요. 셋째는 오늘처럼 내 컴퓨터의 기록기만 쓰는 거예요. 고객 정보나 사내 문서가 프롬프트에 들어간다면 보내도 되는지 회사 규칙부터 확인해요. 실제 LangSmith로 보내 보지는 않았어요. 대신 내 컴퓨터가 기록을 받는 pii_check.py로 나가는 글자를 세어 봤더니, 환경 변수만 켰을 때는 번호가 세 번, 가리는 클라이언트를 쓰면 0번이었어요.")
 
 # =====================================================================================================================
 # wrap
 # =====================================================================================================================
 d.trouble([["Failed to multipart ingest runs: Connection error …", "방화벽이나 프록시가 LangSmith 주소를 막았어요", "네트워크 담당자에게 주소 열기 요청, 그동안은 LocalTracer"],
+           ["LangSmithAuthError: Authentication failed for …", "LANGSMITH_API_KEY가 없거나 틀렸어요", ".env의 키 확인, 안 보낼 거면 LANGSMITH_TRACING=false"],
            ["화면에 기록이 안 생겨요", "LANGSMITH_TRACING이 꺼졌거나 .env를 안 읽었어요", "uv run --env-file .env …"],
            ["엉뚱한 프로젝트에 쌓여요", "LANGSMITH_PROJECT가 없어요", "프로젝트 이름 정해 두기"],
            [O("164-10"), "그래프 출력에 평가 함수가 찾는 키가 없어요", "target()이 돌려주는 키 확인"],
-           ["전화번호가 가려지지 않아요", "정규식과 글자 모양이 달라요 <span style=\"white-space:nowrap\">(010 1234 5678)</span>", "모양 더하고 가린 파일 직접 열기"]], fs=28, rowh=124, notes=
-          "LangSmith를 쓸 때 자주 만나는 문제를 모았어요. 첫 줄은 이 작업 컴퓨터처럼 LangSmith 주소로 나가는 연결이 막혔을 때 실제로 찍힌 메시지의 앞부분이에요. 넷째 줄의 KeyError는 평가 함수에 reply 없는 출력을 넣어 실제로 낸 오류예요. 나머지는 README 문제 해결에 적은 증상이에요.")
+           ["전화번호가 가려지지 않아요", "정규식과 글자 모양이 달라요 <span style=\"white-space:nowrap\">(010 1234 5678)</span>", "모양 더하고 가린 파일 직접 열기"]], fs=26, rowh=108, notes=
+          "LangSmith를 쓸 때 자주 만나는 문제를 모았어요. 첫 줄은 이 작업 컴퓨터처럼 LangSmith 주소로 나가는 연결이 막혔을 때 실제로 찍힌 메시지의 앞부분이에요. 둘째 줄은 키가 없을 때 나오는 오류예요. 프로그램은 끝까지 돌고 기록만 못 보내요. 다섯째 줄의 KeyError는 평가 함수에 reply 없는 출력을 넣어 실제로 낸 오류예요. 나머지는 README 문제 해결에 적은 증상이에요.")
 d.recap([("느린 곳, 토큰 찾기", "실행 기록", 'graph.invoke(입력, {"callbacks": [tracer]})', SET),
          ("기록기 직접 만들기", "BaseTracer", "def _persist_run(self, run): …", SET),
          ("LangSmith로 보내기", "환경 변수", "LANGSMITH_TRACING=true", SET),
          ("프롬프트 고친 뒤 확인", "데이터셋", '{"inputs": {...}, "outputs": {...}}', Q),
          ("규칙으로 채점", "평가 함수", "def f(outputs, reference_outputs)", A),
          ("보내기 전에 가리기", "create_anonymizer", '[{"pattern": …, "replace": …}]', SET)],
-        "5과목에서는 LLM 기능을 워크플로로 짤지 에이전트로 짤지 골라요. 이 채점을 GitHub Actions로 자동으로 돌리는 일과 비용, 로그, 가드레일은 6과목에서 다뤄요.",
+        "AI 에이전트와 하네스 과목에서는 LLM 기능을 워크플로로 짤지 에이전트로 짤지 골라요. 이 채점을 GitHub Actions로 자동으로 돌리는 일과 비용, 로그, 가드레일은 LLM 운영 과목에서 다뤄요.",
         "오늘 쓴 것을 언제 쓰는지로 정리해요. 느린 곳이나 토큰이 궁금하면 콜백으로 실행 기록을 모아요. 계정이 있으면 환경 변수만 켜서 LangSmith로 보내요. 프롬프트를 고칠 때마다 데이터셋과 평가 함수로 점수를 재고, 기록을 밖으로 보내기 전에는 개인정보를 가려요. 이번 강의로 LangChain과 LangGraph 과목이 끝나요.")
 d.cheatsheet("실행 기록과 평가",
              ("실행 기록", SET, [("callbacks", "config에 기록기 넘기기"), ("BaseTracer", "_persist_run으로 나무 받기"), ("run.child_runs", "안에서 돈 실행들"),

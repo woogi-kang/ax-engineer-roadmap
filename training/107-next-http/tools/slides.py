@@ -96,7 +96,7 @@ o.append(bw.html())
 o.append(tag(1330, 196 + bw.h + 40, "404 본문의 HTML은 이 페이지예요", SRV, 4, 24, lead=False, w=494))
 W("why", o, "13강까지 만든 next-cafe에 주문을 보내 볼게요. 6강에서 만든 /api/menus에 POST를 보내면 405 Method Not Allowed가 와요. 그 주소의 route.ts에는 GET 함수만 있어서 Next가 POST를 막아요. 주문용 주소라고 생각한 /api/orders로 보내면 404 Not Found가 오고, 본문은 JSON이 아니라 긴 HTML이에요. 그 주소에는 route.ts가 없어서 Next가 없는 페이지 화면을 돌려준 거예요. 같은 주소를 브라우저로 열면 오른쪽의 없는 주소예요 화면이 나와요. 지금 앱에는 밖에서 주문을 넣을 문이 없어요." + TERM + " 404 본문 HTML은 한 줄만 남기고 …로 줄였어요." + SHOT)
 
-o = [sec("why2")] + head(P1, "Server Action은 우리 앱의 폼과 버튼만 부를 수 있어요")
+o = [sec("why2")] + head(P1, "Server Action의 주소와 번호는 Next가 정해요")
 ba = Browser(96, 196, 560, "admin_before", url="localhost:3000/admin", h_css=470, tid="adm")
 o.append(ba.html())
 bt = RES["shots"]["admin_before"]["button"][3]["rect"]
@@ -104,15 +104,15 @@ cx_, cy_ = ba.pt(bt[0] + bt[2] / 2, bt[1] + bt[3] / 2)
 o.append(cursor(1, cx_, cy_))
 o.append(tag(96, 196 + ba.h + 40, "버튼을 누르면 toggleSoldOut(3)", ACTC, 1, 26, lead=False))
 RX = 760
-o.append(p(f"position:absolute;left:{RX}px;top:200px;font-size:28px;font-weight:900;color:{ACTC}", "toggleSoldOut을 부르는 이름표", rise(2)))
+o.append(p(f"position:absolute;left:{RX}px;top:200px;font-size:28px;font-weight:900;color:{ACTC}", "toggleSoldOut을 부르는 번호", rise(2)))
 for k, (lab, v) in enumerate([("npm run dev", RES["devActionId"]), ("npm run build", RES["buildActionId"])]):
     y = 270 + k * 150
     o.append(p(f"position:absolute;left:{RX}px;top:{y}px;font-size:24px;font-weight:700;color:{SUB}", lab, rise(2 + k)))
     o.append(chip(RX, y + 44, e(v), ACTC, rise(2 + k), fs=28))
 o.append(sat_label(RX, 590, "server-reference-manifest.json에서 찾은 실제 번호", GRAY, rise(3), 22))
-o.append(card(RX, 660, 1064, 250, p(f"font-size:30px;font-weight:700;line-height:1.5;color:{INK};word-break:keep-all", "주소도 이름표도 Next가 정해요. 키오스크, 주방 화면, 다른 앱은 이 번호를 몰라요")
-              + p(f"margin-top:14px;font-size:26px;line-height:1.5;color:{SUB};word-break:keep-all", "누구나 부를 수 있는 주소는 우리가 정해서 만들어야 해요. 그게 Route Handler예요"), 4, SRV))
-W("why2", o, "그럼 11강에서 만든 Server Action을 다른 앱에서 부르면 안 될까요? 관리 화면의 판매 중 버튼을 누르면 toggleSoldOut(3)이 불려요. 이때 브라우저는 함수 이름이 아니라 Next가 붙인 번호로 함수를 골라요. 이 프로젝트에서 그 번호를 찾아보니 npm run dev일 때와 npm run build 뒤가 서로 달랐어요. 코드를 고치거나 다시 build하면 바뀔 수 있는 번호라서, 우리 앱이 아닌 곳에서는 부를 이름이 없어요. 그래서 Server Action은 우리 폼과 버튼 전용이에요. 키오스크나 주방 화면처럼 밖에서 부를 주소는 우리가 정해서 만들고, 그게 6강에서 본 Route Handler예요." + SHOT + " 두 번호는 .next 폴더의 server-reference-manifest.json에서 읽은 실제 값이에요.")
+o.append(card(RX, 660, 1064, 250, p(f"font-size:30px;font-weight:700;line-height:1.5;color:{INK};word-break:keep-all", "번호가 바뀌어 키오스크나 주방 화면이 쓰기에 불편할 뿐, 막힌 것은 아니에요. 번호를 알면 누구나 불러요")
+              + p(f"margin-top:14px;font-size:26px;line-height:1.5;color:{SUB};word-break:keep-all", "그래서 값은 Server Action 안에서도 검사해요. 다른 앱이 쓸 주소는 우리가 정해서 만들고, 그게 Route Handler예요"), 4, SRV))
+W("why2", o, "Server Action을 부르는 주소와 번호는 우리가 아니라 Next가 정해요. 관리 화면의 판매 중 버튼을 누르면 toggleSoldOut(3)이 불려요. 이때 브라우저는 함수 이름이 아니라 Next가 붙인 번호로 함수를 골라요. 이 프로젝트에서 그 번호를 찾아보니 npm run dev일 때와 npm run build 뒤가 서로 달랐어요. 코드를 고치거나 다시 build하면 바뀔 수 있는 번호라서, 키오스크나 주방 화면 같은 다른 앱이 쓰기에는 불편해요. 그렇다고 막힌 것은 아니에요. Server Action은 누구나 부를 수 있는 공개 POST 주소라고 11강 22~23쪽에서 배웠어요. 이 번호를 알면 curl로도 불려요. 이따 23쪽에서 toggleSoldOut을 그렇게 불러 봐요. 그래서 들어온 값은 Server Action 안에서도 검사해요. 밖에서 부를 주소는 우리가 정해서 만들고, 그게 6강에서 본 Route Handler예요." + SHOT + " 두 번호는 .next 폴더의 server-reference-manifest.json에서 읽은 실제 값이에요.")
 
 # big picture
 o = [sec("big")] + head(P1, "요청 한 통과 응답 한 통이 오가요")
@@ -243,7 +243,7 @@ for g, (d_, mean, c_, items_) in enumerate(GR3):
                       + p(f"margin-top:16px;font-family:{MONO if ex_.startswith('{') else SANS};font-size:22px;line-height:1.4;color:{SUB};word-break:break-all", e(ex_)), None, c_, at + f' id="st{n_}"'))
 o.append(card(96 + 2 * 586, 484, 556, 422, p(f"font-size:28px;font-weight:700;line-height:1.5;color:{INK};word-break:keep-all", "4로 시작하면 보내는 쪽을, 5로 시작하면 서버 코드를 고쳐요")
               + p(f"margin-top:14px;font-size:24px;line-height:1.5;color:{SUB};word-break:keep-all", "fetch와 curl은 어느 번호든 응답이 오면 받아요. 번호는 우리가 읽어야 해요"), 4, GRAY))
-W("status", o, "응답의 첫 칸은 상태 코드예요. 31에서 200과 404를 봤어요. 오늘은 여섯 개와 405를 써요. 2로 시작하면 잘된 거예요. GET과 PATCH는 200, 새로 만든 POST는 201, 지운 DELETE는 줄 본문이 없어서 204예요. 4로 시작하면 보낸 쪽이 틀린 거예요. 품절 메뉴나 형식이 틀린 주문은 400, 없는 주문 번호는 404, 만들지 않은 메서드는 405예요. 5로 시작하면 서버 코드가 터진 거예요. 첫 자리만 봐도 손님 쪽과 서버 쪽 중 어디를 고칠지 알아요. 카드 아래의 예시는 오늘 만든 API에서 실제로 받은 응답이에요.")
+W("status", o, "응답의 첫 칸은 상태 코드예요. Docker와 데이터베이스 3강에서 200과 404를 봤어요. 오늘은 여섯 개와 405를 써요. 2로 시작하면 잘된 거예요. GET과 PATCH는 200, 새로 만든 POST는 201, 지운 DELETE는 줄 본문이 없어서 204예요. 4로 시작하면 보낸 쪽이 틀린 거예요. 품절 메뉴나 형식이 틀린 주문은 400, 없는 주문 번호는 404, 만들지 않은 메서드는 405예요. 5로 시작하면 서버 코드가 터진 거예요. 첫 자리만 봐도 손님 쪽과 서버 쪽 중 어디를 고칠지 알아요. 카드 아래의 예시는 오늘 만든 API에서 실제로 받은 응답이에요.")
 
 o = [sec("ctype")] + head(P3, "Content-Type은 본문이 무슨 글자인지 알려 줘요")
 FS = 21
@@ -405,8 +405,9 @@ x2 = tword(1130, FS, wr, tl, '"price":4800')
 o.append(box(5, x2[0] - 4, x2[1] + 2, x2[2] + 8, x2[3] - 4, OKC, 4, 8))
 o.append(tag(1130, 196 + thh + 40, "100원을 보내도 4800원", SRV, 5, 26, lead=False))
 o.append(sat_label(1130, 196 + thh + 84, "zod의 z.object는 정하지 않은 칸(price)을 버려요", GRAY, fade(5), 22))
+o.append(sat_label(1130, 196 + thh + 124, "id는 남아 있는 주문의 가장 큰 번호에 1을 더한 값이에요", GRAY, fade(5), 22))
 o.append(why("가격과 합계를 서버가 메뉴에서 채워야 아무나 값을 바꿔 보내도 소용없어요", 5))
-W("fill", o, "검사를 통과한 주문은 data/orders.ts의 addOrder로 가요. 손님이 보낸 것은 메뉴 번호와 수량뿐이에요. addOrder는 getMenus로 메뉴를 읽어 번호에 맞는 메뉴를 찾아요. 없는 번호면 OrderError를 던지고, 품절이면 역시 OrderError를 던져요. OrderError는 Error를 이어받은 우리 오류예요. 이름과 가격은 메뉴에서 채워요. 오른쪽은 가격을 100원으로 몰래 보낸 주문이에요. zod의 z.object는 스키마에 없는 칸을 버려서 price는 서버에 닿지도 않고, 메뉴의 4800원이 들어갔어요. 가격과 합계를 손님이 보낸 값으로 정하면 누구나 100원에 살 수 있어요." + TERM + HCUT)
+W("fill", o, "검사를 통과한 주문은 data/orders.ts의 addOrder로 가요. 손님이 보낸 것은 메뉴 번호와 수량뿐이에요. addOrder는 getMenus로 메뉴를 읽어 번호에 맞는 메뉴를 찾아요. 없는 번호면 OrderError를 던지고, 품절이면 역시 OrderError를 던져요. OrderError는 Error를 이어받은 우리 오류예요. 이름과 가격은 메뉴에서 채워요. 이 장에는 가운데 부분만 보이고, data/orders.ts 전체는 이 챕터 README의 실습 1에 있어요. 오른쪽은 가격을 100원으로 몰래 보낸 주문이에요. zod의 z.object는 스키마에 없는 칸을 버려서 price는 서버에 닿지도 않고, 메뉴의 4800원이 들어갔어요. 가격과 합계를 손님이 보낸 값으로 정하면 누구나 100원에 살 수 있어요. 주문 번호는 남아 있는 주문의 가장 큰 번호에 1을 더해요. 이 장면은 1번 주문이 남아 있을 때라 2번이고, 1번을 지운 뒤에 보냈다면 다시 1번이에요." + TERM + HCUT)
 
 o = [sec("r201")] + head(P4, "잘되면 201, 우리가 던진 OrderError는 400이에요")
 er_ = ed("app/api/orders/route.ts", left=96, top=196, w=1300, fs=24, a=32, b=41, name="route.ts")
@@ -416,7 +417,10 @@ o.append(er_.lsp(3, er_.find("instanceof"), 3, ERRC))
 o.append(er_.lsp(4, er_.find("throw error"), 1, GRAY))
 o.append(lspot_off(5))
 FS = 22
-rows = http_rows("post_soldout", keep=(), blank=False) + http_rows("post_nomenu", keep=(), blank=False)
+rows = []
+for k, l in http_rows("post_soldout", keep=(), blank=False) + http_rows("post_nomenu", keep=(), blank=False):
+    a, d, b = l.partition(" -d ")
+    rows += [(k, a + " \\"), ("cmdc", "  -d " + b)] if d else [(k, l)]
 th, thh, tl, idx, wr = T(96, 196 + er_.h + 28, 1728, rows, FS, "터미널", rise(2))
 o.append(th)
 o.append(tag(1440, er_.cy(er_.find("throw error")) - 20, "그 밖의 오류는 다시 던져서 500으로", GRAY, 4, 26, lead=False, w=384))
@@ -435,7 +439,7 @@ for n_ in ("patch_200", "patch_400", "patch_404"):
     rows += http_rows(n_, keep=(), blank=False) + [("out", "")]
 th, thh, tl, idx, wr = T(1030, 196, 794, rows[:-1], FS, "터미널", rise(4))
 o.append(th)
-W("patch", o, "주문 번호가 붙은 주소는 app/api/orders/[id]/route.ts가 받아요. 3강에서 배운 [id] 폴더예요. PATCH는 주문의 일부만 바꾸는 메서드예요. 우리 PATCH는 상태 하나만 받아요. zod의 z.enum으로 준비 중이나 완료만 통과시키고, 다른 값이면 400이에요. 주소의 번호는 await params로 꺼내요. 주소에서 온 값은 글자라서 Number로 바꿔 찾아요. 그런 주문이 없으면 404, 있으면 바꾼 주문을 200으로 돌려줘요. 오른쪽은 1번을 완료로 바꾼 200, 배달 중이라는 없는 상태의 400, 없는 99번의 404예요. 이 주소는 17강과 18강의 주방 화면이 그대로 써요." + TERM + " 응답 헤더는 상태 줄만 남겼어요." + " RouteContext는 Next가 폴더 이름을 보고 params의 모양을 알려 주는 타입이에요.")
+W("patch", o, "주문 번호가 붙은 주소는 app/api/orders/[id]/route.ts가 받아요. 3강에서 배운 [id] 폴더예요. PATCH는 주문의 일부만 바꾸는 메서드예요. 우리 PATCH는 상태 하나만 받아요. zod의 z.enum으로 준비 중이나 완료만 통과시키고, 다른 값이면 400이에요. 주소의 번호는 await params로 꺼내요. 주소에서 온 값은 글자라서 Number로 바꿔 찾아요. 그런 주문이 없으면 404, 있으면 바꾼 주문을 200으로 돌려줘요. 오른쪽은 1번을 완료로 바꾼 200, 배달 중이라는 없는 상태의 400, 없는 99번의 404예요. 이 주소는 17강과 18강의 주방 화면이 그대로 써요." + TERM + " 응답 헤더는 상태 줄만 남겼어요." + " RouteContext는 Next가 폴더 이름을 보고 params의 모양을 알려 주는 타입이에요. 위쪽 import 두 줄과 아래쪽 DELETE까지 든 파일 전체는 README의 실습 3에 있어요.")
 
 o = [sec("delete")] + head(P4, "DELETE는 본문 없는 204로 답해요")
 eD = ed("app/api/orders/[id]/route.ts", left=96, top=196, w=900, fs=28, a=28, b=39, name="route.ts", path="next-cafe › app › api › orders › [id] › route.ts")
@@ -448,5 +452,6 @@ rows = [("cmd", C("delete_204")["cmd"]), ("ok2", d2[0]), ("dim", "(content-type 
 th, thh, tl, idx, wr = T(1040, 196, 784, rows, FS, "터미널", rise(2))
 o.append(th)
 o.append(tag(1040, 196 + thh + 40, "같은 번호를 한 번 더 지우면 404", ERRC, 3, 26, lead=False))
+o.append(sat_label(1040, 196 + thh + 84, "주소 끝에는 201 응답에서 받은 id를 넣어요. 1번을 먼저 지웠다면 여기도 1번이에요", GRAY, fade(3), 22))
 o.append(why("204는 '했고, 줄 본문은 없어요'라서 new Response(null)로 보내요", 4))
-W("delete", o, "DELETE는 지우기예요. deleteOrder가 그 번호를 찾아 지우고, 없으면 false를 돌려줘요. 없으면 404, 지웠으면 204 No Content예요. 204는 했고, 줄 본문은 없다는 뜻이에요. 그래서 Response.json이 아니라 new Response(null, { status: 204 })로 본문 없이 보내요. curl -i로 보면 상태 줄만 있고 content-type 줄도 본문도 없어요. 같은 번호를 한 번 더 지우면 이미 없어서 404예요. DELETE 함수의 첫 인자는 쓰지 않아서 이름 앞에 _를 붙였어요. 쓰지 않는 값이라는 표시예요." + TERM + " 204 응답의 Vary, Date 같은 헤더 줄은 줄였어요.")
+W("delete", o, "DELETE는 지우기예요. deleteOrder가 그 번호를 찾아 지우고, 없으면 false를 돌려줘요. 없으면 404, 지웠으면 204 No Content예요. 204는 했고, 줄 본문은 없다는 뜻이에요. 그래서 Response.json이 아니라 new Response(null, { status: 204 })로 본문 없이 보내요. curl -i로 보면 상태 줄만 있고 content-type 줄도 본문도 없어요. 같은 번호를 한 번 더 지우면 이미 없어서 404예요. 주소 끝의 번호는 내가 넣은 주문의 201 응답에서 본 id로 바꿔요. 실습처럼 1번을 먼저 지우고 새로 넣었다면 1번이에요. DELETE 함수의 첫 인자는 쓰지 않아서 이름 앞에 _를 붙였어요. 쓰지 않는 값이라는 표시예요." + TERM + " 204 응답의 Vary, Date 같은 헤더 줄은 줄였어요.")

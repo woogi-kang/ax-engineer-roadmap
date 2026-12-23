@@ -13,5 +13,5 @@
 
 <svg data-build-in="draw order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#6F9BF5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="1122" y="615" width="442" height="33" rx="8"/></g></svg>
 <svg data-build-in="draw order 2" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#5CC287" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="1050" y="720" width="341" height="33" rx="8"/></g></svg>
-<aside>집계 함수는 WHERE와 같이 써요. 신청 표 enrollments에는 모두 187줄이 있어요. WHERE로 11월만 고르면 63줄이 남아요. 집계 함수는 남은 63줄만 접어요. 그래서 신청건수가 187이 아니라 63이에요. 순서는 WHERE로 거르기가 먼저, 접기가 나중이에요. 이 순서는 4파트에서 HAVING을 배울 때 다시 써요. 수업에서는 이 코드로 11월 신청 건수, 매출, 가장 큰 결제 금액을 구했어요. psql 화면은 tools/demo.py로 실제 postgres:18 컨테이너에서 실행한 결과예요.</aside>
+<aside>집계 함수는 WHERE와 같이 써요. 신청 표 enrollments에는 모두 187줄이 있어요. WHERE로 11월만 고르면 63줄이 남아요. 집계 함수는 남은 63줄만 접어요. 그래서 신청건수가 187이 아니라 63이에요. 순서는 WHERE로 거르기가 먼저, 접기가 나중이에요. 이 순서는 4파트에서 HAVING을 배울 때 다시 써요. 두 번째 문장은 11월 신청 건수, 매출, 가장 큰 결제 금액을 한 번에 구해요. psql 화면은 tools/demo.py로 실제 postgres:18 컨테이너에서 실행한 결과예요.</aside>
 </section>

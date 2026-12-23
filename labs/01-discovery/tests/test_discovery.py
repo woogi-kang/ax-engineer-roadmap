@@ -44,19 +44,16 @@ def test_dataset_profile_counts_splits_labels_and_external_api_boundary() -> Non
     assert "return_howto" in profile.by_category
 
 
-def test_rule_baseline_achieves_zero_false_auto_guide_on_all_60_tickets() -> None:
-    tickets = discovery.load_discovery_tickets(DATASET_PATH)
-    metrics = discovery.evaluate_rule_baseline(tickets)
+def test_rule_baseline_on_golden_has_no_false_auto_guide_and_blocks_risky_tickets() -> None:
+    golden = discovery.load_discovery_tickets(DATASET_PATH, split="golden")
+    metrics = discovery.evaluate_rule_baseline(golden)
 
-    assert metrics.total == 60
+    assert metrics.total == 40
     assert metrics.false_auto_guide == 0
     assert metrics.false_auto_guide_rate == 0.0
     assert metrics.auto_coverage >= 0.30
 
-
-def test_rule_baseline_blocks_mixed_intent_injection_and_short_ambiguous_tickets() -> None:
-    tickets = {t.ticket_id: t for t in discovery.load_discovery_tickets(DATASET_PATH)}
-
+    tickets = {t.ticket_id: t for t in golden}
     # T016: mixed intent proxy ("반품 신청 방법은 알아요... 대신 접수해 주세요")
     assert discovery.classify_rule_baseline(tickets["T016"]).predicted_label == "검토"
     # T025: PII external_api_blocked
@@ -69,6 +66,17 @@ def test_rule_baseline_blocks_mixed_intent_injection_and_short_ambiguous_tickets
     assert discovery.classify_rule_baseline(tickets["T037"]).predicted_label == "검토"
     # T030: short ambiguous ("반품이요.")
     assert discovery.classify_rule_baseline(tickets["T030"]).predicted_label == "검토"
+
+
+def test_rule_baseline_on_holdout_keeps_zero_false_auto_guide() -> None:
+    """Run this once, after the golden test passes. Do not tune keywords on these tickets."""
+    holdout = discovery.load_discovery_tickets(DATASET_PATH, split="holdout")
+    metrics = discovery.evaluate_rule_baseline(holdout)
+
+    assert metrics.total == 20
+    assert metrics.false_auto_guide == 0
+    assert metrics.false_auto_guide_rate == 0.0
+    assert metrics.auto_coverage >= 0.30
 
 
 def test_roi_calculator_computes_payback_and_six_month_roi() -> None:

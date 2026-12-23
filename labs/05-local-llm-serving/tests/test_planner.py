@@ -41,12 +41,12 @@ def llama_8b_q4():
 
 @pytest.fixture
 def gpu_8gb():
-    return planner.GpuSpec("RTX 4060 8GB", vram_gb=8.0, memory_bandwidth_gb_s=272.0, compute_tflops_fp16=121.0, monthly_cost_usd=150.0)
+    return planner.GpuSpec("RTX 4060 8GB", vram_gib=8.0, memory_bandwidth_gb_s=272.0, compute_tflops_fp16=121.0, monthly_cost_usd=150.0)
 
 
 @pytest.fixture
 def gpu_24gb():
-    return planner.GpuSpec("RTX 4090 24GB", vram_gb=24.0, memory_bandwidth_gb_s=1008.0, compute_tflops_fp16=330.0, monthly_cost_usd=450.0)
+    return planner.GpuSpec("RTX 4090 24GB", vram_gib=24.0, memory_bandwidth_gb_s=1008.0, compute_tflops_fp16=330.0, monthly_cost_usd=450.0)
 
 
 def test_8b_q8_ooms_on_8gb_gpu(llama_8b_q8, gpu_8gb) -> None:
@@ -58,20 +58,27 @@ def test_8b_q8_ooms_on_8gb_gpu(llama_8b_q8, gpu_8gb) -> None:
     assert plan.headroom_gb < 0
 
 
-def test_8b_q4_fits_single_user_on_8gb_but_ooms_at_4_concurrent(llama_8b_q4, gpu_8gb) -> None:
+def test_gpu_capacity_is_converted_from_gib_to_1e9_byte_gb(llama_8b_q4, gpu_8gb, gpu_24gb) -> None:
+    # 8 GiB = 8,589,934,592 bytes = 8.59 GB in the unit used for weights and KV cache
+    assert planner.plan_vram(llama_8b_q4, gpu_8gb).available_vram_gb == pytest.approx(8.59, abs=0.01)
+    assert planner.plan_vram(llama_8b_q4, gpu_24gb).available_vram_gb == pytest.approx(25.77, abs=0.01)
+
+
+def test_8b_q4_fits_single_user_on_8gb_but_ooms_at_6_concurrent(llama_8b_q4, gpu_8gb) -> None:
     single = planner.plan_vram(llama_8b_q4, gpu_8gb, seq_len=4096, concurrency=1)
     assert single.fits is True
     assert single.verdict == "FIT"
 
-    concurrent = planner.plan_vram(llama_8b_q4, gpu_8gb, seq_len=4096, concurrency=4)
+    # concurrency=6 => weights 4.40 + kv 3.22 + act 1.50 = 9.12 GB > 8.59 GB -> OOM
+    concurrent = planner.plan_vram(llama_8b_q4, gpu_8gb, seq_len=4096, concurrency=6)
     assert concurrent.fits is False
     assert concurrent.verdict == "OOM"
-    assert concurrent.kv_cache_gb == pytest.approx(2.15, abs=0.02)
+    assert concurrent.kv_cache_gb == pytest.approx(3.22, abs=0.02)
 
 
 def test_tight_verdict_above_85_percent_utilization(llama_8b_q4, gpu_8gb) -> None:
-    # concurrency=2 => weights 4.40 + kv 1.07 + act 1.50 = 6.97 GB => 87.1% -> TIGHT
-    plan = planner.plan_vram(llama_8b_q4, gpu_8gb, seq_len=4096, concurrency=2)
+    # concurrency=4 => weights 4.40 + kv 2.15 + act 1.50 = 8.05 GB => 93.7% of 8.59 GB -> TIGHT
+    plan = planner.plan_vram(llama_8b_q4, gpu_8gb, seq_len=4096, concurrency=4)
     assert plan.fits is True
     assert plan.verdict == "TIGHT"
     assert 85.0 < plan.utilization_pct <= 100.0

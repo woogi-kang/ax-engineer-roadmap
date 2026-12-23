@@ -42,7 +42,7 @@ job('vh-pc', 'tools/samples/vh.html', null, W(1280, 800));
 job('vh-phone', 'tools/samples/vh.html', null, PHONE);
 // profile stages
 for (const s of ['s1', 's2', 's3', 's4', 's5']) job(`${s}-phone`, PROFILE, s, PHONE, { full: true });
-for (const s of ['s3', 's4', 's5']) { job(`${s}-700`, PROFILE, s, W(700, 900)); job(`${s}-1280`, PROFILE, s, W(1280, 900)); }
+for (const s of ['s3', 's4', 's5']) { job(`${s}-700`, PROFILE, s, W(700, 900)); job(`${s}-1280`, PROFILE, s, W(1280, 900), { full: s === 's3' }); }
 job('s5-1280-full', PROFILE, 's5', W(1280, 900), { full: true });
 job('s5-700-full', PROFILE, 's5', W(700, 900), { full: true });
 job('s0-1280-full', PROFILE, 's0', W(1280, 900), { full: true });
@@ -50,10 +50,10 @@ job('s2-1280', PROFILE, 's2', W(1280, 900));
 job('s2-1280-rem', PROFILE, 's2', W(1280, 900), { fontSize: 20 });
 // mistakes
 job('err-novp', PROFILE, 's5', PHONE, { vp: false });
-job('err-order-1280', PROFILE, 'err-order', W(1280, 900));
-job('err-unit-1280', PROFILE, 'err-unit', W(1280, 900));
-job('err-reverse-1280', PROFILE, 'err-reverse', W(1280, 900));
-job('err-reverse-700', PROFILE, 'err-reverse', W(700, 900));
+job('err-order-1280', PROFILE, 'err-order', W(1280, 900), { full: true });
+job('err-unit-1280', PROFILE, 'err-unit', W(1280, 900), { full: true });
+job('err-reverse-1280', PROFILE, 'err-reverse', W(1280, 900), { full: true });
+job('err-reverse-700', PROFILE, 'err-reverse', W(700, 900), { full: true });
 // cafe
 job('cafe0-phone', CAFE, 'cafe-s0', PHONE, { full: true });
 job('cafe-trap-phone', CAFE, 'cafe-trap', PHONE, { full: true });

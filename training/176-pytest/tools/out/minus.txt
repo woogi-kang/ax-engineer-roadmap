@@ -1,0 +1,2 @@
+$ uv run try_price.py
+-500

@@ -1,0 +1,6 @@
+$ uv run report.py wed.txt | uv run bars.py
+Traceback (most recent call last):
+  File "/Users/haneul/cafe-report/bars.py", line 4, in <module>
+    menu, won = line.split()
+    ^^^^^^^^^
+ValueError: too many values to unpack (expected 2, got 4)

@@ -3,7 +3,7 @@
   "slide": 6,
   "shot": "console_signin_method.png",
   "what": "Sign-in method에서 이메일/비밀번호와 Google을 켠 화면",
-  "where": "Firebase 콘솔 › 보안 › Authentication › Sign-in method 탭. 이메일/비밀번호와 Google이 사용 설정됨으로 보이게 찍어요"
+  "where": "Firebase 콘솔의 Security > Authentication([TK: 콘솔의 한국어 메뉴 이름]), Sign-in method 탭. 이메일/비밀번호와 Google이 켜진 모습으로 찍어요"
  },
  {
   "slide": 28,

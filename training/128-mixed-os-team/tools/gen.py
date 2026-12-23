@@ -467,7 +467,7 @@ W("warn", o, "이 경고는 오류가 아니라 알림이에요. add는 정상�
   "위는 lee예요. autocrlf가 true라서, 지금 LF인 lee.md를 다음에 꺼낼 때 CRLF로 바꿔 두겠다는 뜻이에요. Git Bash의 echo는 LF로 저장하거든요. "
   "아래는 kim이에요. autocrlf가 input이라서, CRLF로 된 menu.txt를 저장소에는 LF로 넣겠다는 뜻이에요. "
   "두 경고 모두 저장소에는 LF가 들어가요. 그래서 걱정할 일은 없어요. "
-  "경고 자체를 없애려면 2파트의 .gitattributes로 팀 규칙을 정해요. "
+  "경고를 안 보려면 다음 장처럼 편집기가 LF로 저장하게 맞춰요. 2파트의 .gitattributes를 넣어도 CRLF로 된 파일을 add하면 이 경고는 떠요. "
   "출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
 
 # ---------- VS Code status bar (redrawn) ----------
@@ -565,13 +565,13 @@ for k, (r0, n, d) in enumerate(rsteps):
     o.append(run(k + 1, RX + 12, yc, RW - 24, lh(RS) * n))
     o.append(lab(LX, yc + lh(RS) * n // 2 - 19, d, INK, 28, order=k + 1, at=DIM("rn")))
 o.append(run_off(6))
-o.append(lab(L, RY0 + RH + 28, "i/는 저장소, w/는 내 작업 폴더예요. kim의 w/crlf는 다음에 파일을 꺼낼 때 LF가 돼요.", SUB, 28, order=6, w=1728))
+o.append(lab(L, RY0 + RH + 28, "i/는 저장소, w/는 내 작업 폴더예요. kim의 w/crlf는 README.md를 지우고 git restore로 다시 꺼내면 LF가 돼요.", SUB, 28, order=6, w=1728))
 o.append(why("규칙 파일만 커밋하면 이미 올라간 파일은 그대로라서, 한 번 다시 add해요.", order=2))
 W("renorm", o, ".gitattributes를 커밋해도 이미 저장소에 CRLF로 들어간 파일은 그대로예요. git add --renormalize .가 모든 파일을 새 규칙으로 다시 add해요. "
   "git ls-files --eol은 파일마다 줄 끝을 보여 줘요. i/는 저장소에 든 것, w/는 내 작업 폴더, attr/는 적용된 규칙이에요. "
   "lee가 autocrlf 없이 올린 README.md가 i/crlf로 보여요. kim이 규칙을 넣고 renormalize하자 README.md가 바뀐 파일로 잡혔어요. "
   "renormalize는 이미 git이 아는 파일만 다시 add해요. 새 파일 .gitattributes는 따로 add해요. "
-  "커밋한 뒤 i/lf가 됐어요. kim 폴더의 README.md는 아직 w/crlf인데, 다음 checkout이나 pull 때 LF로 꺼내져요. "
+  "커밋한 뒤 i/lf가 됐어요. kim 폴더의 README.md는 아직 w/crlf예요. 이름표를 옮기거나 다른 파일만 바뀐 pull을 받아도 그대로예요. git은 이 파일이 바뀔 때만 다시 꺼내거든요. 바로 맞추려면 rm README.md로 지우고 git restore README.md로 다시 꺼내요. "
   "이 커밋은 줄 끝만 바꾼 커밋이라 다른 작업과 섞지 않고 따로 만들어요. "
   "출력은 tools/demo.sh에서 실제로 실행한 결과예요. git status의 안내 줄과 커밋의 요약 줄은 그 부분은 빼고 옮겼어요.")
 
@@ -653,9 +653,9 @@ o.append(shake(1, "t-deploy"))
 row_err = next(i for i, l in enumerate(DL) if "Module not found" in l[1])
 o.append(under(2, L, DY, DS, row_err, DL[row_err][1], "Can't resolve '@/components/menu'", OR))
 DH = theight(len(DL), DS)
-# the two disks
+# kim's folder and a fresh clone
 BY = DY + DH + 50
-for k, (who_, c, rel, note) in enumerate([("Mac · Windows 디스크", KIM, "Menu.tsx = menu.tsx", "같은 파일로 찾아서 통과"), ("Linux 디스크", INK, "Menu.tsx ≠ menu.tsx", "다른 이름이라 못 찾음")]):
+for k, (who_, c, rel, note) in enumerate([("kim의 폴더 (Finder로 바꿈)", KIM, "components/menu.tsx", "import와 이름이 같아서 통과"), ("새로 받은 폴더 (배포 서버, 팀원)", INK, "components/Menu.tsx", "레포의 옛 이름이라 못 찾음")]):
     x = L + k * 880
     o.append(lab(x, BY, e(who_), c, 28, order=3))
     o.append(lab(x, BY + 46, e(rel), INK, 40, order=3, mono=True, at=DELAY(150)))
@@ -663,11 +663,11 @@ for k, (who_, c, rel, note) in enumerate([("Mac · Windows 디스크", KIM, "Men
 o.append(lab(L + DW + 40, DY + 40, "레포에 있는 이름", GRAY, 26, order=2))
 o.append(lab(L + DW + 40, DY + 82, e(repo_name.replace("components/", "components/<br>")).replace("&lt;br&gt;", "<br>"), TEAL, 30, order=2, mono=True, w=1824 - L - DW - 40))
 W("deploy-fail", o, "kim의 Mac에서는 잘 돌았는데 배포 서버에서 빌드가 멈췄어요. Vercel 같은 배포 서버는 Linux에서 빌드해요. "
-  "레포에는 components/Menu.tsx가 있는데 코드는 @/components/menu를 찾아요. Linux 디스크는 대소문자를 가려서 둘이 다른 이름이라 Module not found가 나요. "
-  "Mac에서는 디스크가 같은 파일로 찾아 주니까 kim은 이 문제를 못 봐요. 그래서 운영체제가 섞인 팀은 배포에서 처음 알게 되는 일이 많아요. "
+  "레포에는 components/Menu.tsx가 있는데 코드는 @/components/menu를 찾아요. Next.js는 대소문자까지 비교하니 둘이 다른 이름이라 Module not found가 나요. "
+  "kim의 폴더에서는 Finder로 바꾼 이름이 이미 menu.tsx라서 import와 맞고 빌드가 통과해요. 레포에는 옛 이름이 남아 있으니 새로 받은 곳에서는 Mac이라도 멈춰요. 새 폴더에 clone해서 빌드해 보면 배포 전에 찾을 수 있어요. "
   "React 6강에서 만날 Vite의 Failed to resolve import도 같은 종류의 오류예요. 배포 자체는 Next.js 10강에서 해요. "
   "출력은 GitHub 대신 쓴 임시 레포를 Linux에 새로 clone해서 Next.js 16.4.6(Turbopack)으로 실제로 실행한 결과이고, 수업의 Next.js는 16.5.1이에요. "
-  "빌드 로그 가운데 줄과 코드 미리보기 뒷줄은 그 부분은 빼고 옮겼어요. 임시 폴더 경로는 프로젝트 기준 ./app으로 줄였고, Mac에서 통과하는 장면은 이 환경에서 실제로 실행한 결과가 아니라 git 문서의 core.ignorecase 설명을 기준으로 적었어요.")
+  "빌드 로그 가운데 줄과 코드 미리보기 뒷줄은 그 부분은 빼고 옮겼어요. 임시 폴더 경로는 프로젝트 기준 ./app으로 줄였고, kim의 폴더에서 통과하고 새 폴더에서 멈추는 것은 Mac에서 Next.js 16.5.1로 따로 확인했어요.")
 
 o = [sec("case-fix")] + head(EB3, "git mv로 바꿔야 git도 이름이 바뀐 걸 알아요", TEAL)
 FL2 = ([("$", CA, "git mv components/Menu.tsx components/menu.tsx"), ("$", CA, "git status"), ("d", "…")]
