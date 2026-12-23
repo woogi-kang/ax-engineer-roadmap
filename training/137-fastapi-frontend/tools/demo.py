@@ -63,7 +63,7 @@ MAIN = {
     "bottom": S137.replace("\n" + CORS_BLOCK, "") + "\n\n" + CORS_BLOCK,
 }
 assert MAIN["bottom"].count("add_middleware") == 1 and MAIN["slash"] != S137
-VITE_92 = open(os.path.join(FRONT, "start", "my-cafe", "vite.config.ts")).read()
+VITE_92 = open(os.path.join(HERE, "..", "start", "my-cafe", "vite.config.ts")).read()
 VITE_END = open(os.path.join(FRONT, "end", "my-cafe", "vite.config.ts")).read()
 
 

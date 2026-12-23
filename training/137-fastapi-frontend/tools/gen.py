@@ -335,7 +335,8 @@ def table(x, y, w, cols, rows, fs=26, rowh=72, head_color=SUB, attrs="", colors=
 
 
 def src_lines(rel, which="end"):
-    return open(os.path.join(FRONT, which, rel)).read().rstrip("\n").split("\n")
+    base = os.path.join(HERE, "..", "start") if which == "start" else os.path.join(FRONT, which)
+    return open(os.path.join(base, rel)).read().rstrip("\n").split("\n")
 
 
 def res_file(key):
