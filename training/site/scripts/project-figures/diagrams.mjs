@@ -338,8 +338,79 @@ const quizLoading = () => figure(640, 482, [
   node(24, 346, 284, 112, "<b>첫 카드를 그려요</b>단어 8개 중 4개로 퀴즈를 내요", "ok c"), node(332, 346, 284, 112, "<b><code>catch</code>가 받아요</b>단어장을 불러오지 못했어요.<br>새로고침해서 다시 해 봐요", "err c"),
 ]);
 
+/* ── 매뉴얼에 답하는 봇 ────────────────────────── */
+const botPipeline = () => figure(640, 640, [
+  arrow([[196, 65], [220, 65]], { tone: "ac" }), arrow([[418, 65], [442, 65]], { tone: "ac" }),
+  arrow([[530, 106], [530, 176], [422, 176]], { tone: "ac" }), arrow([[196, 176], [220, 176]]),
+  arrow([[320, 218], [320, 240], [164, 240], [164, 278]], { tone: "ok" }), arrow([[320, 218], [320, 240], [476, 240], [476, 278]], { tone: "err" }),
+  arrow([[164, 372], [164, 396]], { tone: "ok" }),
+  arrow([[164, 482], [164, 528]]), arrow([[476, 372], [476, 528]]),
+], [
+  node(24, 24, 172, 82, "<b>매뉴얼 4개</b><code>data/manual</code>", "c"), node(222, 24, 196, 82, "<b><code>chunks.py</code></b>문단마다 조각 15개", "ac c"), node(444, 24, 172, 82, "<b><code>store.py</code></b><code>chunks</code> 표에 15줄", "ac c"),
+  node(24, 136, 172, 82, "<b>손님 질문</b>택배비는 얼마예요?", "c"), node(222, 136, 198, 82, "<b><code>search.py</code></b>조각을 3개까지 찾아요", "ac c"),
+  label(164, 258, "조각이 있음", "ok"), label(476, 258, "조각이 없음", "err"),
+  node(24, 280, 280, 92, "<b><code>rag.py</code></b>조각을 프롬프트에 붙여<br>답과 출처를 받아요", "ac c"),
+  node(336, 280, 280, 92, "<b>모델을 부르지 않아요</b>매뉴얼에 없는 내용이에요.<br>직원에게 여쭤봐 주세요.", "warn c"),
+  node(24, 398, 280, 84, "<b><code>check()</code></b>출처와 답이 규칙 네 가지를<br>지켰는지 봐요", "ac c"),
+  node(24, 530, 592, 86, "<b><code>eval_bot.py</code></b>질문 10개를 출처와 필수 낱말로 채점해요<br>찾기 7/8 · 없음 1/2 · 답하기 8/10", "ok c"),
+]);
+
+function botChunks() {
+  const read = fs.readFileSync(path.join(PROJECTS, "cafe-manual-bot/starter/data/manual/classes.md"), "utf8");
+  const fixed = Array.from({ length: Math.ceil(read.length / 60) }, (_, i) => read.slice(i * 60, i * 60 + 60));
+  const paras = read.split("\n\n").map((b) => b.trim()).filter(Boolean).slice(1);
+  const show = (t) => t.replace(/\n+/g, ' <span style="color:var(--ac)">↵</span> ');
+  const column = (x, pieces, cls) => pieces.map((t, i) => node(x, 112 + i * 116, 284, 104, `<b>${num(i + 1)}</b><span style="font-size:14px">${show(t)}</span>`, `${cls(i)} top`));
+  return figure(640, 112 + 4 * 116 + 62, [], [
+    text(24, 20, 284, "<b>60자씩 자르기</b><br>매뉴얼 4개에서 조각 16개", "c"), text(332, 20, 284, "<b>문단으로 자르기</b><br>매뉴얼 4개에서 조각 15개", "c"),
+    text(24, 76, 592, "<code>classes.md</code>를 자른 모습이에요. <span style=\"color:var(--ac)\">↵</span>는 줄이 바뀐 자리예요", "c"),
+    column(24, fixed, () => "err"), column(332, paras, () => "ok"),
+    text(24, 112 + 4 * 116 + 8, 284, "통째로 든 문장 <b>17/29</b>", "c"), text(332, 112 + 4 * 116 + 8, 284, "통째로 든 문장 <b>29/29</b>", "c"),
+  ]);
+}
+
+const botCheck = () => {
+  const rules = [["넘겨준 조각의 출처인가요?", false, true], ["없다고 했으면 그 말뿐인가요?", true, true], ["답했으면 출처가 있나요?", true, true], ["답 글자에 <code>sources</code>가 없나요?", true, true]];
+  const mark = (ok) => `<b style="color:var(--${ok ? "ok" : "err"})">${ok ? "지킴" : "어김"}</b>`;
+  // 답, 적은 출처, 넘겨준 조각을 세 줄로 놓고, 줄마다 가운데(ROW)에 왼쪽 이름과 값을 맞춰요
+  const ROW = [66, 128, 174], mid = (row, lines) => ROW[row] - lines * 11;
+  const answer = (x, reply, lines, cited, given) => [node(x, 24, 168, 178, "", "c"), text(x + 8, mid(0, lines), 152, `<b>${reply}</b>`, "c"), text(x, mid(1, 1), 168, `<code>${cited}</code>`, "c"), text(x, mid(2, 2), 168, given, "c")];
+  const y = (i) => 224 + i * 48;
+  return figure(640, 546, [
+    [106, 150].map((v) => `<line x1="24" x2="256" y1="${v}" y2="${v}" stroke="var(--line)" stroke-width="1.5"/>`),
+    rules.slice(1).map((_, i) => `<line x1="24" x2="616" y1="${y(i + 1) - 6}" y2="${y(i + 1) - 6}" stroke="var(--line)" stroke-width="1.5"/>`),
+    arrow([[352, 412], [352, 438]], { tone: "err" }), arrow([[532, 412], [532, 438]], { tone: "warn" }),
+  ], [
+    ["답", "적은 출처", "넘겨준 조각"].map((name, i) => text(24, mid(i, 1), 220, `<b>${name}</b>`)),
+    answer(268, "월요일은 쉬어요.", 1, "studio.md#9", "<code>studio.md#1</code><br><code>classes.md#2</code>"),
+    answer(448, "네, 공방 앞에 두 대까지 세울 수 있어요.", 2, "classes.md#3", "<code>classes.md#3</code><br>그 밖에 2개"),
+    rules.map(([ask, a, b], i) => [text(24, y(i) + 6, 240, ask), text(268, y(i) + 6, 168, mark(a), "c"), text(448, y(i) + 6, 168, mark(b), "c")]),
+    node(268, 440, 168, 82, "<b>문제 1개</b>가져오지 않은<br>출처를 적었어요", "err c"), node(448, 440, 168, 82, "<b>문제 0개</b>지어낸 답인데<br>통과해요", "warn c"),
+    text(24, 452, 232, "매뉴얼에는 주차 이야기가 없어요. <b>5단계의 채점</b>에서 틀린 답으로 잡아요"),
+  ]);
+};
+
+// O와 X는 solution을 단계대로 돌린 eval_bot.py 출력이에요. 질문 순서는 eval_set.py와 같아요
+function botScores() {
+  const source = fs.readFileSync(path.join(PROJECTS, "cafe-manual-bot/starter/src/eval_set.py"), "utf8").split("# found()")[0];
+  const asks = [...source.matchAll(/^ {4}\("(.+?)", "/gm)].map((m) => m[1]);
+  const runs = [["처음<br>60자", "OOOOXXXOXX"], ["문단", "OOOXXOXOXX"], ["흔한 낱말<br>빼기", "OOOXXOXOOO"], ["글자로<br>통째로", "XOXXXXXOXX"], ["글자로<br>0.3", "OOOXOOOOOX"], ["글자로<br>0.5", "OOOXXOOOOO"]];
+  const X = 250, W = 61, Y = 78, H = 38, x = (i) => X + i * W, y = (r) => Y + r * H;
+  const cell = (r, i, ok) => `<rect x="${x(i) + 3}" y="${y(r) + 3}" width="${W - 6}" height="${H - 6}" rx="6" fill="var(--${ok ? "ok" : "err"}-s)" stroke="var(--${ok ? "ok" : "err"})" stroke-width="1.2"/>`;
+  return figure(640, Y + 10 * H + 66, runs.map(([, marks], i) => [...marks].map((m, r) => cell(r, i, m === "O"))), [
+    runs.map(([name, marks], i) => [
+      text(x(i) - 2, name.includes("<br>") ? 24 : 34, W + 4, `<b style="font-size:13px">${name}</b>`, "c"),
+      [...marks].map((m, r) => text(x(i), y(r) + 8, W, `<b class="${m === "O" ? "ok" : "err"}">${m}</b>`, `c ${m === "O" ? "ok" : "err"}`)),
+      text(x(i), Y + 10 * H + 14, W, `${[...marks].filter((m) => m === "O").length}`, "c big"),
+    ]),
+    asks.map((ask, r) => text(20, y(r) + 9, 230, `<span style="font-size:14px">${ask}</span>`)),
+    text(20, Y + 10 * H + 18, 220, "<b>답하기 (10점 만점)</b>"),
+  ]);
+}
+
 export const diagrams = {
   "bike-rentals-clean-flow": cleanFlow, "bike-rentals-iqr-fence": iqrFence,
+  "cafe-manual-bot-pipeline": botPipeline, "cafe-manual-bot-chunks": botChunks, "cafe-manual-bot-check": botCheck, "cafe-manual-bot-scores": botScores,
   "docker-dev-server-architecture": dockerArchitecture, "docker-dev-server-down-vs-v": downVsV,
   "flea-market-timetable-cells": timetableCells, "flea-market-semantic-map": semanticMap,
   "git-study-notes-branch-flow": branchFlow, "git-study-notes-two-folders": twoFolders, "git-study-notes-conflict": conflict,

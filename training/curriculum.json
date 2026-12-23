@@ -551,7 +551,10 @@
      "review": [{"from": "113", "to": "116"}]},
     {"dir": "queue-ticket", "title": "가게 대기 번호표", "level": "응용", "hours": 4,
      "goal": "손님은 번호표를 뽑고 가게는 다음 번호를 부르는 앱을 Firestore 실시간 구독, 보안 규칙, 로그인과 admin 표시로 만들어요",
-     "review": [{"from": "117", "to": "120"}]}
+     "review": [{"from": "117", "to": "120"}]},
+    {"dir": "cafe-manual-bot", "title": "매뉴얼에 답하는 봇", "level": "응용", "hours": 4,
+     "goal": "공방 매뉴얼을 조각내 pgvector에 저장하고 출처를 달아 답하는 봇을 만들어, 질문 10개로 채점하며 한 번에 하나씩 고쳐요",
+     "review": [{"from": "145", "to": "152"}]}
   ],
   "updates": [
     {"dir": "2026-12-15-nextjs-track", "date": "2026-12-15", "title": "Next.js 19강이 완결되고 강의 화면이 다듬어졌어요",
