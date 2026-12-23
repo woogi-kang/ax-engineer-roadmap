@@ -52,6 +52,8 @@ function escapeScript(js: string) {
 
 // 진짜 Tailwind로 만든 CSS라서 h1과 button의 기본 모양도 수강생의 앱처럼 사라져요(scripts/practice/tailwind.mjs). 여기서는 칸의 여백만 더해요.
 const CELL_CSS = "@layer base{body{padding:12px;overflow-wrap:anywhere}}";
+// className을 안 쓴 칸은 Tailwind가 없는 앱처럼 그려요. Tailwind를 넣으면 버튼과 입력칸이 보통 글자로 보여서 어디를 누를지 알 수 없어요.
+const PLAIN_CSS = "body{margin:12px;font-family:system-ui,-apple-system,sans-serif;line-height:1.5;overflow-wrap:anywhere}button,input,select,textarea{font:inherit}";
 
 // allow-forms가 없으면 submit 이벤트와 입력 검사 말풍선까지 막혀요. 바깥 주소로 보내는 폼은 아래 CSP의 form-action 'none'이 막아요.
 function buildDoc(runtime: Runtime, userJs: string, hasApp: boolean, channel: string) {
@@ -102,8 +104,7 @@ function buildDoc(runtime: Runtime, userJs: string, hasApp: boolean, channel: st
 
   return `<!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
-<style>${runtime.css}</style>
-<style>${CELL_CSS}</style>
+<style>${/\bclassName\b/.test(userJs) ? `${runtime.css}\n${CELL_CSS}` : PLAIN_CSS}</style>
 <script>${escapeScript(bridge)}</script>
 <script>${escapeScript(runtime.js)}</script>
 </head><body><div id="root"></div>
