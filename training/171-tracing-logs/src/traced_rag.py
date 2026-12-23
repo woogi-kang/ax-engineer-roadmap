@@ -9,7 +9,7 @@ from pgvector import Vector
 from pgvector.psycopg import register_vector
 from pydantic import ValidationError
 
-from rag import MODEL, Answer, build_prompt, check
+from rag import MODEL, NOT_FOUND, Answer, build_prompt, check
 from search import DSN, EMBED_MODEL
 from telemetry import show_trace, tracer
 
@@ -37,13 +37,16 @@ def answer(conn, question: str, model: str = MODEL) -> dict:
                     model=model,
                     messages=[{"role": "user", "content": build_prompt(question, rows)}],
                     format=Answer.model_json_schema(),
-                    options={"temperature": 0, "seed": 7},
+                    options={"temperature": 0, "seed": 7, "num_predict": 500},
                 )
                 span.set_attribute("tokens.input", response.prompt_eval_count)
                 span.set_attribute("tokens.output", response.eval_count)
             with tracer.start_as_current_span("validate") as span:
-                result = parse(response.message.content)
-                problems = check(result, [f"{source}#{no}" for source, no, _, _ in rows])
+                if response.done_reason == "length":  # 같은 글자를 되풀이하면 500토큰에서 잘려요
+                    result, problems = Answer(answer=NOT_FOUND, sources=[]), ["답이 끝나지 않아 500토큰에서 잘랐어요"]
+                else:
+                    result = parse(response.message.content)
+                    problems = check(result, [f"{source}#{no}" for source, no, _, _ in rows])
                 span.set_attribute("problems", len(problems))
             record.update(status="ok", sources=result.sources, problems=problems,
                           tokens_in=response.prompt_eval_count, tokens_out=response.eval_count)
