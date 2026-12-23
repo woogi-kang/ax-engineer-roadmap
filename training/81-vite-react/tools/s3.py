@@ -19,11 +19,11 @@ tn2 = TT(96, 214, 1100, [cmd("my-cafe", "npm run dev")] + lines(LN("dev_noinstal
 o.append(tn2.html())
 o.append(tn2.boxw(1, tn2.find("not found"), "vite: not found", RED))
 o.append(tag(tn2.left + tn2.w + 30, tn2.cy(tn2.find("not found")), "vite가 없어요", RED, 1, 30))
-o.append(note(96, tn2.top + tn2.h + 30, 1100, "Mac에서는 sh: vite: command not found로 나와요. 뜻은 같아요.", GRAY, 24, rise(2)))
+o.append(note(96, tn2.top + tn2.h + 30, 1100, "Mac에서는 sh: vite: command not found, Windows에서는 'vite' is not recognized as an internal or external command로 나와요. 뜻은 같아요.", GRAY, 24, rise(2)))
 tf2 = TT(96, 690, 1100, [cmd("my-cafe", "npm install")] + lines(LN("install")[:1]) + [cmd("my-cafe", "npm run dev")], 28, prompt=False, attrs=rise(3))
 o.append(tf2.html())
 o.append(tag(tf2.left + tf2.w + 30, tf2.top + tf2.h / 2, "부품을 받고 다시 켜요", GR, 3, 28))
-W("e-noinstall", o, "질문에서 No를 고르고 npm install을 건너뛴 채 npm run dev를 쳤어요. package.json의 dev 줄은 vite를 실행하라는 뜻인데, vite는 node_modules 안에 있어요. 아직 받지 않았으니 못 찾아요. 리눅스에서는 sh: 1: vite: not found, Mac에서는 sh: vite: command not found로 나와요. npm install을 먼저 치고 다시 켜요. git clone으로 받은 프로젝트에서도 똑같이 나요. node_modules는 git에 안 올라가기 때문이에요." + REAL + " 덱의 출력은 리눅스에서 실행한 그대로예요.")
+W("e-noinstall", o, "질문에서 No를 고르고 npm install을 건너뛴 채 npm run dev를 쳤어요. package.json의 dev 줄은 vite를 실행하라는 뜻인데, vite는 node_modules 안에 있어요. 아직 받지 않았으니 못 찾아요. 리눅스에서는 sh: 1: vite: not found, Mac에서는 sh: vite: command not found, Windows에서는 'vite' is not recognized로 시작하는 줄이 나와요. npm install을 먼저 치고 다시 켜요. git clone으로 받은 프로젝트에서도 똑같이 나요. node_modules는 git에 안 올라가기 때문이에요." + REAL + " 덱의 출력은 리눅스에서 실행한 그대로예요.")
 
 # ---- folder already there ----
 o = [sec("e-notempty")] + head(PART5, "같은 이름으로 또 만들면 폴더를 어떻게 할지 물어요", RCT)
@@ -63,8 +63,8 @@ for i, n_ in enumerate(TF):
     o.append(p(f"position:absolute;left:1200px;top:{214 + i * 52}px;font-family:{MONO};font-size:25px;line-height:48px;color:{NPMC if n_ == 'package-lock.json' else GRAY};white-space:nowrap", e(n_), rise(1) + DELAY(i * 40)))
 o.append(p(f"position:absolute;left:1200px;top:{214 + len(TF) * 52 + 10}px;font-family:{MONO};font-size:25px;font-weight:700;line-height:48px;color:{RED};white-space:nowrap;text-decoration:line-through", "node_modules", rise(1)))
 o.append(tag(1200 + tw("node_modules", 25) + 24, 214 + len(TF) * 52 + 34, "git에 없어요", RED, 1, 24))
-o.append(caption("받은 폴더에는 package.json과 package-lock.json만 있어요. 부품은 내 컴퓨터에서 받아요.", order=3))
-W("x-friend", o, "친구가 GitHub에 올린 React 프로젝트를 받았다고 해 봐요. 여기서는 내 my-cafe를 git clone해서 같은 상황을 만들었어요. 받은 폴더에는 node_modules가 없어요. .gitignore에 들어 있어서 올라가지 않았어요. 그래서 cd로 들어가 npm install을 먼저 쳐요. package-lock.json에 적힌 판 번호 그대로 받아요. 개수가 28개가 아니라 조금 다른데, 컴퓨터 종류에 맞는 부품이 더 들어가서 그래요. 다 받으면 npm run dev로 켜요."
+o.append(caption("받은 폴더에는 node_modules만 없어요. 부품은 내 컴퓨터에서 받아요.", order=3))
+W("x-friend", o, "친구가 GitHub에 올린 React 프로젝트를 받았다고 해 봐요. 여기서는 내 my-cafe를 git clone해서 같은 상황을 만들었어요. 받은 폴더에는 node_modules가 없어요. .gitignore에 들어 있어서 올라가지 않았어요. 그래서 cd로 들어가 npm install을 먼저 쳐요. package-lock.json에 적힌 판 번호 그대로 받아요. 다 받으면 npm run dev로 켜요."
   + REAL + " 오른쪽 목록은 받은 폴더의 실제 파일이고(.git 제외), node_modules는 없다는 표시로 그렸어요.", ("p6", "실제 상황"))
 
 # ---- one go ----
@@ -74,8 +74,8 @@ o.append(to_.html())
 o.append(to_.under(1, 0, "--no-interactive", OR))
 for i, (q_, a_) in enumerate([("Which linter", "Oxlint"), ("DevTools", "No"), ("Install and start", "No")]):
     o.append(p(f"position:absolute;left:1360px;top:{300 + i * 120}px;width:464px;font-size:26px;line-height:1.5;color:{SUB}", f'{e(q_)}<br><b style="color:{GR};font-size:32px">{a_}</b>', rise(2) + DELAY(i * 90)))
-o.append(caption("기본값으로 답한 것과 같아요. .oxlintrc.json이 생긴 것으로 Oxlint가 골라진 걸 알 수 있어요.", order=3))
-W("x-oneshot", o, "질문의 뜻을 다 알고 나면 질문을 건너뛰어도 돼요. create-vite의 --help 안내에도 To create in one go라는 줄로 --no-interactive가 적혀 있어요. 관리자 페이지를 하나 더 만든다고 해 봐요. 빼기 두 개 뒤에 --no-interactive를 붙이면 질문 없이 바로 만들고 Done이 나와요. 세 질문은 기본값으로 답한 것과 같아서 Oxlint, DevTools 없음, 설치 안 함이에요. 만들어진 폴더에 .oxlintrc.json이 있는 것으로 확인했어요." + REAL)
+o.append(caption("질문에 Oxlint, No, No로 답한 것과 같아요. .oxlintrc.json이 생긴 것으로 Oxlint가 골라진 걸 알 수 있어요.", order=3))
+W("x-oneshot", o, "질문의 뜻을 다 알고 나면 질문을 건너뛰어도 돼요. create-vite의 --help 안내에도 To create in one go라는 줄로 --no-interactive가 적혀 있어요. 관리자 페이지를 하나 더 만든다고 해 봐요. 빼기 두 개 뒤에 --no-interactive를 붙이면 질문 없이 바로 만들고 Done이 나와요. 질문에 Oxlint, No, No로 답한 것과 같아서 DevTools도 넣지 않고 설치도 하지 않아요. 직접 질문을 받으면 마지막 질문은 Yes에 놓여 있었지만, 이 옵션을 붙이면 설치하지 않고 끝나요. 만들어진 폴더에 .oxlintrc.json이 있는 것으로 확인했어요." + REAL)
 
 # ---- daily ----
 o = [sec("x-daily")] + head(PART6, "다음 날에는 npm run dev만 다시 쳐요", RCT)

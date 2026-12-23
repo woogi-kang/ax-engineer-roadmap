@@ -19,10 +19,10 @@ o.append(p(f"position:absolute;left:{LX}px;top:{ep.ly(i_d) - 6:.0f}px;width:880p
 o.append(p(f"position:absolute;left:{LX}px;top:{ep.ly(i_d) + 46:.0f}px;width:880px;font-size:24px;line-height:1.5;color:{SUB};word-break:keep-all", "react와 react-dom은 완성된 사이트에도 같이 들어가요", fade(2)))
 o.append(ep.lsp(3, i_v, 9, bar=GR))
 o.append(p(f"position:absolute;left:{LX}px;top:{ep.ly(i_v) + 30:.0f}px;width:880px;font-size:30px;font-weight:900;color:{GR}", "devDependencies · 만들 때만 쓰는 도구", fade(3)))
-o.append(p(f"position:absolute;left:{LX}px;top:{ep.ly(i_v) + 84:.0f}px;width:880px;font-size:24px;line-height:1.5;color:{SUB};word-break:keep-all", "번역기 vite와 typescript, 검사기 oxlint, 타입 정보 @types. 사이트를 다 만들면 손님 브라우저에는 가지 않아요", fade(3)))
+o.append(p(f"position:absolute;left:{LX}px;top:{ep.ly(i_v) + 84:.0f}px;width:880px;font-size:24px;line-height:1.5;color:{SUB};word-break:keep-all", "번역기 vite, 타입 검사기 typescript, 실수 검사기 oxlint, 타입 정보 @types. 사이트를 다 만들면 손님 브라우저에는 가지 않아요", fade(3)))
 o.append(lspot_off(4))
 o.append(p(f"position:absolute;left:{LX}px;top:{ep.ly(i_v) + 230:.0f}px;width:880px;font-size:24px;line-height:1.5;color:{GRAY};word-break:keep-all", "^19.3.1은 19.x 안에서 새 판을 받아도 된다는 표시예요", fade(4)))
-W("pkg", o, "만들어진 package.json을 열어 봐요. 1강에서 본 파일과 같은 모양이에요. scripts에는 npm run 뒤에 칠 이름이 있어요. dev를 치면 vite가, lint를 치면 oxlint가 실행돼요. build와 preview는 완성본을 만들 때 쓰고 3강에서 봐요. dependencies에는 react와 react-dom이 있어요. 화면을 그리는 부품이라 완성된 사이트에도 같이 들어가요. devDependencies는 만들 때만 쓰는 도구예요. 번역기 vite와 typescript, 검사기 oxlint, 타입 정보를 담은 @types가 있어요. 1강에서 npm install -D로 넣는다고 이름만 봤던 칸이에요. 숫자 앞 꺾쇠는 그 큰 번호 안에서 새 판을 받아도 된다는 뜻이에요." + " 파일은 create-vite가 만든 그대로예요.")
+W("pkg", o, "만들어진 package.json을 열어 봐요. 1강에서 본 파일과 같은 모양이에요. scripts에는 npm run 뒤에 칠 이름이 있어요. dev를 치면 vite가, lint를 치면 oxlint가 실행돼요. build와 preview는 완성본을 만들 때 쓰고 3강에서 봐요. dependencies에는 react와 react-dom이 있어요. 화면을 그리는 부품이라 완성된 사이트에도 같이 들어가요. devDependencies는 만들 때만 쓰는 도구예요. 번역기 vite, 타입 검사기 typescript, 실수 검사기 oxlint, 타입 정보를 담은 @types가 있어요. 코드를 자바스크립트로 번역하는 일은 vite가 하고, typescript는 타입이 맞는지만 검사해요. 1강에서 npm install -D로 넣는다고 이름만 봤던 칸이에요. 숫자 앞 꺾쇠는 그 큰 번호 안에서 새 판을 받아도 된다는 뜻이에요." + " 파일은 create-vite가 만든 그대로예요.")
 
 # ---- npm install ----
 o = [sec("install")] + head(PART3, "npm install이 목록대로 부품을 받아 node_modules에 넣어요", RCT)
@@ -42,7 +42,7 @@ for i, n_ in enumerate(T1):
     if new:
         o.append(tag(1160 + tw(n_ + "/", 27) + 24, y + 25, "받은 부품" if n_ == "node_modules" else "받은 판 번호 기록", NPMC, 2, 24))
 o.append(whybox("package.json에 적힌 부품을 한 번에 받아서, 하나씩 설치하지 않아도 돼요", 3))
-W("install", o, "cd로 my-cafe에 들어가서 npm install을 쳐요. package.json의 dependencies와 devDependencies를 읽고 모두 내려받아요. 적힌 건 9개인데 added 28 packages라고 나와요. 9개가 쓰는 부품까지 같이 받아서 그래요. 몇 초면 끝나요. 오른쪽 폴더를 보면 node_modules와 package-lock.json이 새로 생겼어요. node_modules에 받은 부품이 들어 있고, package-lock.json에는 실제로 받은 정확한 판 번호가 적혀요. 1강에서 봤듯이 node_modules는 .gitignore에 있어서 git에 올라가지 않아요. funding 줄은 후원 안내이고, found 0 vulnerabilities는 알려진 보안 문제가 없다는 뜻이에요. 터미널마다 몇 초 걸렸는지는 다를 수 있어요." + REAL + " 크기는 du -sh node_modules로 잰 값이에요.")
+W("install", o, "cd로 my-cafe에 들어가서 npm install을 쳐요. VS Code에서 File, Open Folder로 my-cafe를 열고 터미널을 새로 열었다면 처음부터 이 폴더라서 cd는 안 쳐도 돼요. package.json의 dependencies와 devDependencies를 읽고 모두 내려받아요. 적힌 건 9개인데 added 28 packages라고 나와요. 9개가 쓰는 부품까지 같이 받아서 그래요. 몇 초면 끝나요. 오른쪽 폴더를 보면 node_modules와 package-lock.json이 새로 생겼어요. node_modules에 받은 부품이 들어 있고, package-lock.json에는 실제로 받은 정확한 판 번호가 적혀요. 1강에서 봤듯이 node_modules는 .gitignore에 있어서 git에 올라가지 않아요. funding 줄은 후원 안내이고, found 0 vulnerabilities는 알려진 보안 문제가 없다는 뜻이에요. 터미널마다 몇 초 걸렸는지는 다를 수 있어요." + REAL + " 크기는 du -sh node_modules로 잰 값이에요.")
 
 # ---- npm run dev ----
 o = [sec("dev")] + head(PART3, "npm run dev가 서버를 켜고 주소를 알려 줘요", RCT)
@@ -120,7 +120,7 @@ o.append(tl_.boxw(2, tl_.find("src/App.tsx:8:9"), "src/App.tsx:8:9", OXC))
 o.append(tl_.boxw(3, tl_.find("──┬──"), "──┬──", OR))
 o.append(tag(96, el.top + el.h + 110, "npm run lint → 8번 줄 9번째 칸을 짚어 줘요", OXC, 2, 26, lead=False))
 o.append(tag(96, el.top + el.h + 170, "help 줄에 고치는 법: 지우거나 쓰기", GRAY, 3, 24, lead=False))
-o.append(whybox("실행해서는 안 보이는 실수를 저장하기 전에 미리 알려 줘서, 쌓이기 전에 고쳐요", 4))
+o.append(whybox("실행해서는 안 보이는 실수를 화면을 열어 보기 전에 미리 알려 줘서, 쌓이기 전에 고쳐요", 4))
 W("lint-why", o, "린터가 무엇을 하는지 봐요. App 함수 안에 price 변수를 만들고 한 번도 안 썼어요. 오류가 아니라서 화면은 그대로 잘 떠요. 하지만 쓰지 않는 변수는 지우는 걸 깜빡했거나 이름을 잘못 쓴 흔적일 때가 많아요. npm run lint를 치면 package.json의 lint 줄, oxlint가 실행돼요. src/App.tsx 8번 줄 9번째 칸에 price를 만들고 안 썼다고 짚어 줘요. 아래 help 줄에는 지우라는 고치는 법도 있어요. 경고 표시라서 지워도 되고, 나중에 쓸 거면 그대로 둬도 돼요." + REAL + " 노란 경고 색은 터미널마다 달라서 그림에는 기본 색으로 그렸어요.", ("p4", "Oxlint와 ESLint"))
 
 # ---- same mistake, two linters ----
