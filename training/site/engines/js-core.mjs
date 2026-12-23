@@ -81,7 +81,7 @@ function onUnhandled(onError) {
   return () => (node ? node.off("unhandledRejection", listen) : globalThis.removeEventListener("unhandledrejection", listen));
 }
 
-export function makeJs() {
+export function makeJs({ tailMs = TAIL_MS } = {}) {
   return {
     async run(cell, onChunk) {
       const t0 = performance.now();
@@ -135,10 +135,11 @@ export function makeJs() {
           capture = true;
         }, timers.setTimeout, timers.setInterval, timers.clear, timers.clear);
         await Promise.race([main, crashed]);
-        const until = performance.now() + TAIL_MS;
+        const until = performance.now() + tailMs;
         do {
           await Promise.race([new Promise((resolve) => setTimeout(resolve, 5)), crashed]);
         } while (timers.left.size && performance.now() < until);
+        if (timers.left.size) emit(`(${tailMs / 1000}초가 지나서 남은 타이머를 멈췄어요)`);
       } catch (err) {
         if (err && err.message === "__JS_OUTPUT_LIMIT__") {
           status = "long";

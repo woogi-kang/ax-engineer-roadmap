@@ -210,6 +210,10 @@ test("JS engine waits for leftover timers and stops at an error inside a timer",
   const flood = await run("setInterval(() => { for (let i = 0; i < 500; i++) console.log(i); }, 1);");
   assert.equal(flood.status, "long");
   assert.equal(flood.out.length, 3000);
+
+  const endless = await makeJs({ tailMs: 40 }).run({ prelude: [], code: "setInterval(() => {}, 5); console.log('A');" });
+  assert.equal(endless.status, "ok");
+  assert.deepEqual(endless.out, ["A", "(0.04초가 지나서 남은 타이머를 멈췄어요)"]);
 });
 
 test("makePython wires PYTHONHASHSEED, packages, streaming chunks, and prelude cleanup", async () => {
