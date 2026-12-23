@@ -82,15 +82,16 @@ X 유약만 따로 살 수 있어요? | 네, 유약은 한 병에 8,000원이에
   mkdir -p src data/manual
   ```
 
-- 매뉴얼: 네 개를 받아 `data/manual/`에 넣어요. 고치지 않아요.
+- [시작 파일](./starter/) 열한 개를 받아요. 안에 든 `data`와 `src` 폴더를 `cafe-manual-bot` 폴더에 그대로 덮어써요.
+- 매뉴얼: `data/manual/`에 네 개가 있어요. 고치지 않아요.
   - [classes.md](./starter/data/manual/classes.md): 수업과 예약
   - [firing.md](./starter/data/manual/firing.md): 가마와 작품 찾기
   - [refund.md](./starter/data/manual/refund.md): 취소와 환불
   - [studio.md](./starter/data/manual/studio.md): 공방 이용
-- 받아서 그대로 쓰는 코드: 두 개를 `src/`에 넣어요.
+- 받아서 그대로 쓰는 코드: `src/`에 두 개가 있어요.
   - [eval_set.py](./starter/src/eval_set.py): 채점 질문 10개와, 채점 코드를 시험하는 예시예요. 질문 두 개는 매뉴얼에 답이 없어요.
   - [fake_model.py](./starter/src/fake_model.py): 정해 둔 답만 돌려주는 가짜 모델이에요. 답이 없는 질문에 자료가 넘어오면 일부러 지어낸 답을 해요.
-- 빈칸이 있는 코드: 다섯 개를 `src/`에 넣어요. 채울 자리에는 `# 1단계:`처럼 단계 번호를 적어 뒀어요.
+- 빈칸이 있는 코드: `src/`에 다섯 개가 있어요. 채울 자리에는 `# 1단계:`처럼 단계 번호를 적어 뒀어요.
   - [chunks.py](./starter/src/chunks.py): 1단계, 6단계
   - [store.py](./starter/src/store.py): 2단계, 7단계
   - [search.py](./starter/src/search.py): 3단계, 6단계, 7단계

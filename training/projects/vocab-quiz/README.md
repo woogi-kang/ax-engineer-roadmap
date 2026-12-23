@@ -77,7 +77,7 @@ promise ← promise 맞음
 - Node.js: [자바스크립트 시작하기](../../66-js-values)에서 설치했어요. `node -v`가 `v22` 이상이면 돼요.
 - VS Code와 Live Preview, Prettier: [HTML 문서 구조](../../54-html-basics)에서 설치하고 설정한 그대로 써요.
 - 폴더: `mkdir ~/vocab-quiz`로 만들고 VS Code에서 File > Open Folder로 열어요.
-- 시작 파일 다섯 개를 받아 폴더에 넣어요.
+- [시작 파일](./starter/) 다섯 개를 받아 폴더에 넣어요.
   - [practice.js](./starter/practice.js): 1~2단계에서 터미널로 돌리는 연습 파일이에요. 단어 배열과 할 일 주석이 들어 있어요.
   - [words.js](./starter/words.js): 브라우저에서 쓰는 단어장이에요. 고치지 않아요.
   - [index.html](./starter/index.html), [style.css](./starter/style.css): 퀴즈 페이지의 뼈대와 모양이에요. 고치지 않아도 돼요.

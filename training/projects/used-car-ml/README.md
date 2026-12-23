@@ -59,7 +59,7 @@
   mkdir datasets
   ```
 
-- 시작 파일: 두 개를 받아요.
+- [시작 파일](./starter/) 두 개를 받아요.
   - [used_cars.csv](./starter/used_cars.csv): 중고차 120대의 연습 데이터예요. `ml-basics/datasets/`에 넣어요.
   - [used_cars.ipynb](./starter/used_cars.ipynb): 단계마다 할 일을 적어 둔 노트북이에요. 맨 위 세 셀(불러오기, 한글 글꼴, CSV 읽기)은 채워 뒀어요. `ml-basics/`에 넣고 VS Code에서 열어 커널은 `.venv`를 골라요.
 - 데이터: [데이터 시각화와 연습 데이터 만들기](../../47-plot-data)처럼 정답 규칙을 정해 두고 NumPy 난수로 만든 연습용이에요. 실제 시세가 아니에요. 열은 일곱 개예요.

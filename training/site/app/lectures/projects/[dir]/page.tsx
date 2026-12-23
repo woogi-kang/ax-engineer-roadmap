@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Download } from "lucide-react";
 import { getProject, load } from "@/lib/content";
 import { plainInline, renderInline } from "@/lib/inline";
-import { projectFiles, projectText } from "@/lib/project";
+import { projectFiles, projectText, starterDownload } from "@/lib/project";
 import { PageHead, SecHead } from "@/components/ui";
 import TechnologyMark from "@/components/TechnologyMark";
 import ProjectChecklist from "@/components/ProjectChecklist";
@@ -32,8 +32,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 function Files({ dir, kind }: { dir: string; kind: "starter" | "solution" }) {
   const files = projectFiles(dir, kind);
   if (!files.length) return null;
+  const all = kind === "starter" ? starterDownload(dir) : null;
   return (
     <div className="proj-files">
+      {all?.zip && <a className="btn" href={all.href} download={all.name}><Download aria-hidden />한 번에 받기 (zip)</a>}
       {files.map((f) => (
         <a className="btn" key={f} href={`/projects/${encodeURIComponent(dir)}/${kind}/${f}`} download={f.split("/").at(-1)}><Download aria-hidden />{f}</a>
       ))}
@@ -46,7 +48,7 @@ export default async function ProjectPage({ params }: Params) {
   const { stages } = load();
   const stage = stages[p.stageNo - 1];
   const t = await projectText(p.dir);
-  const hasStarter = projectFiles(p.dir, "starter").length > 0;
+  const starter = starterDownload(p.dir);
   const total = t.steps.length;
   const railItems = [
     { id: "done", label: "완성하면" },
@@ -85,7 +87,7 @@ export default async function ProjectPage({ params }: Params) {
           lede={<span dangerouslySetInnerHTML={{ __html: t.lede.replace(/^<p>|<\/p>\s*$/g, "") }} />}
           acts={
             <>
-              {hasStarter && <a className="btn pri" href="#prep"><Download aria-hidden />시작 파일 받기</a>}
+              {starter && <a className="btn pri" href={starter.href} download={starter.name}><Download aria-hidden />시작 파일 받기</a>}
               <a className="btn" href="#step-1">1단계부터 하기</a>
             </>
           }
@@ -196,7 +198,7 @@ export default async function ProjectPage({ params }: Params) {
             </ul>
           </section>
         </div>
-        <ProjectProgress dir={p.dir} items={railItems} total={total} hasStarter={hasStarter} />
+        <ProjectProgress dir={p.dir} items={railItems} total={total} starter={starter} />
       </div>
 
       <nav className="pn chapter-pager" aria-label="이전, 다음">

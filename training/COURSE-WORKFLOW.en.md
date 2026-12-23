@@ -111,13 +111,14 @@ In a bash block that students paste into a terminal, do not put a note after a c
 
 ### Folders students download
 
-When a README links to a folder, as in `[시작 파일](./start/)`, the site turns the link into a zip download. Only four folder names work: `start`, `src`, `project`, and `data` (including a folder directly under it, such as `data/manual`). Links to a single file or to any other folder stay as they are. Extras use the same names under `training/extras/<name>/`.
+When a README links to a folder, as in `[시작 파일](./start/)`, the site turns the link into a zip download. Only five folder names work: `start`, `src`, `project`, `data` (including a folder directly under it, such as `data/manual`), and `starter` for mini projects. Links to a single file or to any other folder stay as they are. Extras use the same names under `training/extras/<name>/`.
 
 - `start` unpacks straight to paths inside the app, such as `src/App.tsx`. Include only the files students copy over their app folder.
+- `projects/<name>/starter/` in a mini project unpacks the same way as `start`. When it holds two or more files, the site builds the zip even if the README has no link to the folder, and the ‘시작 파일 받기’ button on the page downloads it. When it holds one file, the button downloads that file directly.
 - `src`, `data`, and `project` unpack with the folder itself, as in `src/…`. `project` keeps its folder because the lessons move it as a whole, for example `cp -r project ~/cafe-app`.
 - The zip holds only files tracked by Git, so run `git add` on new files. Korean names, `.gitignore`, and `.github/` are included. `node_modules`, `.venv`, and `__pycache__` are left out.
 - The build stops when the folder is missing or empty, or when it contains a file for secret values such as `.env` or `.env.local`. A `.env.example` that lists only names is allowed.
-- The downloaded file name starts with the lesson folder, as in `90-react-filter-start.zip`. Finder hides files that start with a dot, so if there are any, give students a command such as `unzip -o ~/Downloads/123-issue-planning-start.zip -d ~/practice/cafe-app`.
+- The downloaded file name starts with the lesson or project folder, as in `90-react-filter-start.zip` and `vocab-quiz-starter.zip`. Finder hides files that start with a dot, so if there are any, give students a command such as `unzip -o ~/Downloads/123-issue-planning-start.zip -d ~/practice/cafe-app`.
 
 ### Prediction exercise
 
