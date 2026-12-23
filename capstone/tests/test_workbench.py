@@ -7,16 +7,23 @@ import re
 import sqlite3
 import subprocess
 import sys
+import threading
+import time
 import zipfile
 import xml.etree.ElementTree as ET
+from contextlib import closing
 from pathlib import Path
+from typing import Any
 
+import pytest
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 CAPSTONE_DIR = Path(__file__).resolve().parents[1]
 if str(CAPSTONE_DIR) not in sys.path:
     sys.path.insert(0, str(CAPSTONE_DIR))
 
+from app import report_service  # noqa: E402
 from app.db import WorkbenchDB  # noqa: E402
 from app.main import MAX_UPLOAD_BYTES, create_app  # noqa: E402
 from app.retrieval import search_documents  # noqa: E402
@@ -172,6 +179,149 @@ def test_report_generation_hitl_approval_and_hwpx_download(tmp_path: Path) -> No
     assert logs_res.status_code == 200
     actions = {log["action"] for log in logs_res.json()}
     assert {"REPORT_DRAFT_CREATED", "REPORT_APPROVED"}.issubset(actions)
+
+
+def _create_draft(client: TestClient) -> int:
+    res = client.post(
+        "/api/reports",
+        json={"title": "승인 상태 검토서", "question": "시방서 지체상금률 검토", "role": "legal"},
+    )
+    assert res.status_code == 200
+    assert res.json()["status"] == "DRAFT"
+    return int(res.json()["id"])
+
+
+def _decide(client: TestClient, report_id: int, decision: str, name: str, role: str) -> Any:
+    return client.post(
+        f"/api/reports/{report_id}/decision",
+        json={"decision": decision, "approver_name": name, "approver_role": role},
+    )
+
+
+def _report_and_decision_logs(
+    client: TestClient, report_id: int
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    reports = client.get("/api/reports?role=legal").json()
+    logs = client.get("/api/audit-logs?role=legal&limit=100").json()
+    return (
+        next(r for r in reports if r["id"] == report_id),
+        [
+            log
+            for log in logs
+            if log["target_id"] == str(report_id)
+            and log["action"] in {"REPORT_APPROVED", "REPORT_REJECTED"}
+        ],
+    )
+
+
+@pytest.mark.parametrize("first, second", [("APPROVED", "REJECTED"), ("REJECTED", "APPROVED")])
+def test_decided_report_cannot_be_decided_again(tmp_path: Path, first: str, second: str) -> None:
+    client = TestClient(create_app(data_dir=tmp_path))
+    report_id = _create_draft(client)
+    assert _decide(client, report_id, first, "박임원", "exec").status_code == 200
+    before = _report_and_decision_logs(client, report_id)
+    file_before = client.get(f"/api/reports/{report_id}/download?role=legal").content
+
+    # Neither the opposite decision nor the same decision by another person is accepted
+    for decision in (second, first):
+        again = _decide(client, report_id, decision, "이법무", "legal")
+        assert again.status_code == 400
+        assert first in again.json()["detail"]
+
+    # The first decision stays as it was: status, approver, audit log, and HWPX file
+    assert _report_and_decision_logs(client, report_id) == before
+    report, logs = before
+    assert (report["status"], report["approved_by"]) == (first, "박임원 (exec)")
+    assert [log["detail"]["approver"] for log in logs] == ["박임원"]
+    assert client.get(f"/api/reports/{report_id}/download?role=legal").content == file_before
+
+
+def _decide_at_once(
+    app: FastAPI, db_file: Path, report_id: int, calls: list[tuple[str, str, str]]
+) -> list[tuple[str, int]]:
+    """Send every decision while all of them can still read the report as DRAFT."""
+    outcomes: list[tuple[str, int]] = []
+
+    def run(decision: str, name: str, role: str) -> None:
+        res = _decide(TestClient(app), report_id, decision, name, role)
+        outcomes.append((name, res.status_code))
+
+    threads = [threading.Thread(target=run, args=call) for call in calls]
+    with closing(sqlite3.connect(db_file, isolation_level=None)) as blocker:
+        blocker.execute("BEGIN IMMEDIATE")  # readers pass, writers wait
+        for thread in threads:
+            thread.start()
+        time.sleep(0.3)
+        blocker.execute("ROLLBACK")
+    for thread in threads:
+        thread.join(timeout=30)
+    return outcomes
+
+
+@pytest.mark.parametrize("rival", ["REJECTED", "APPROVED"])
+def test_only_one_of_two_simultaneous_decisions_wins(tmp_path: Path, rival: str) -> None:
+    app = create_app(data_dir=tmp_path)
+    client = TestClient(app)
+    report_id = _create_draft(client)
+
+    outcomes = _decide_at_once(
+        app,
+        tmp_path / "workbench.db",
+        report_id,
+        [("APPROVED", "박임원", "exec"), (rival, "이법무", "legal")],
+    )
+    assert sorted(code for _, code in outcomes) == [200, 400]
+    winner = next(name for name, code in outcomes if code == 200)
+    loser = next(name for name, code in outcomes if code == 400)
+
+    report, logs = _report_and_decision_logs(client, report_id)
+    assert report["approved_by"].startswith(winner)
+    assert [log["detail"]["approver"] for log in logs] == [winner]
+    assert logs[0]["action"] == f"REPORT_{report['status']}"
+
+    # Two approvals share one file name, so the late one must not write the file either
+    dl = client.get(f"/api/reports/{report_id}/download?role=legal")
+    markdown = get_hwpx_tool().parse_hwpx(dl.content).markdown
+    assert winner in markdown
+    assert loser not in markdown
+
+
+def test_report_stays_draft_when_hwpx_rendering_fails(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    client = TestClient(create_app(data_dir=tmp_path))
+    report_id = _create_draft(client)
+
+    def broken_render(**_: Any) -> Path:
+        raise ValueError("템플릿 오류")
+
+    with monkeypatch.context() as patched:
+        patched.setattr(report_service, "_render_report_hwpx", broken_render)
+        assert _decide(client, report_id, "APPROVED", "박임원", "exec").status_code == 400
+    report, logs = _report_and_decision_logs(client, report_id)
+    assert (report["status"], report["approved_by"], logs) == ("DRAFT", "", [])
+    assert _decide(client, report_id, "APPROVED", "박임원", "exec").status_code == 200
+
+
+def test_decision_during_draft_rendering_is_not_reset_to_draft(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    client = TestClient(create_app(data_dir=tmp_path))
+    render = report_service._render_report_hwpx
+
+    def decide_while_rendering(**kwargs: Any) -> Path:
+        path = render(**kwargs)
+        if not kwargs["approved_by"]:  # the draft row is already listed while its file is written
+            report_id = client.get("/api/reports?role=legal").json()[0]["id"]
+            assert _decide(client, report_id, "APPROVED", "박임원", "exec").status_code == 200
+        return path
+
+    monkeypatch.setattr(report_service, "_render_report_hwpx", decide_while_rendering)
+    created = client.post(
+        "/api/reports",
+        json={"title": "승인 상태 검토서", "question": "시방서 지체상금률 검토", "role": "legal"},
+    ).json()
+    assert (created["status"], created["approved_by"]) == ("APPROVED", "박임원 (exec)")
 
 
 def test_path_traversal_blocked_and_uuid_storage_used(tmp_path: Path) -> None:

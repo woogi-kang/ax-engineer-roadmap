@@ -18,6 +18,7 @@
 4. **HWPX 검토 보고서 자동 생성 & HITL 승인**
    - 검토 결과를 사내 양식 `.hwpx` 템플릿에 채워 KS X 6101 / OWPML 구조(`mimetype`, `version.xml`, 상대 경로 `Contents/content.hpf`, `<hh:refList>`, `<hp:secPr>`)를 목표로 하는 `.hwpx` 파일로 내려줍니다. (LibreOffice는 `.hwpx`를 기본 네이티브 지원하지 않으므로 한컴오피스 또는 OWPML 호환 도구에서 확인합니다.)
    - `legal`/`exec`/`admin` 역할이 승인·반려하면 문서 상태 표기가 갱신된 새 `.hwpx`가 생성되고 감사 로그(`audit_logs`)에 기록됩니다.
+   - 보고서 상태는 `DRAFT`에서 `APPROVED`나 `REJECTED`로 한 번만 바뀝니다. 이미 결정한 보고서를 다시 승인·반려하면 HTTP `400`으로 거절하고, 상태·승인자·파일·감사 로그는 처음 결정 그대로 둡니다. 두 사람이 동시에 결정해도 먼저 저장된 하나만 남습니다. 반려한 건을 다시 검토하려면 보고서 초안을 새로 만듭니다.
 
 ## 보안·권한 경계 (로컬 데모 RBAC)
 

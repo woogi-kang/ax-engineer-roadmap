@@ -255,7 +255,7 @@ export default function Home() {
                   <Check size={14} aria-hidden="true" />
                   지체상금률 충돌 탐지 (0.15% &gt; 0.10%) · HITL 승인 대기
                 </span>
-                <span>116 + 33 tests</span>
+                <span>116 + 39 tests</span>
               </div>
             </div>
           </div>
@@ -387,7 +387,7 @@ export default function Home() {
             <div>
               <div className="workbench-badges">
                 <span className="badge ac">준서비스 캡스톤</span>
-                <span className="badge mono">skills/ · capstone/ · 33 tests</span>
+                <span className="badge mono">skills/ · capstone/ · 39 tests</span>
               </div>
               <h3>한국형 AX 문서·공공 API 워크벤치</h3>
               <p>

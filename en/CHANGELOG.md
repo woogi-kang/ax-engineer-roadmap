@@ -10,6 +10,7 @@ This project follows the intent of [Semantic Versioning](https://semver.org/) to
 - The Lab 04 eval report now lists fallback reasons with counts, so connection errors are not mistaken for poor model quality, and the `labs/` READMEs explain how to fix the macOS certificate error
 - Failed commercial API calls now keep the error message sent by the server, and `ANTHROPIC_BASE_URL` no longer causes a 404 when set without `/v1`
 - When two requests with the same `action_key` reach Lab 08 `submit_action()` at once, the late one now gets the result saved first instead of a SQLite error
+- A capstone report can now be approved or rejected only once, from `DRAFT`. Deciding it again returns HTTP `400`, and only one of two simultaneous decisions is saved
 
 ## [0.6.0] - 2026-12-17
 

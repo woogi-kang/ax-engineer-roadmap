@@ -97,7 +97,7 @@ Remove-Item Env:AX_LAB_TARGET
 
 ### 스킬과 캡스톤 테스트
 
-한국형 스킬과 캡스톤 테스트는 저장소 맨 위 폴더에서 실행해요. 33개예요. 캡스톤은 FastAPI 앱이라 코드 랩과 달리 외부 패키지가 필요해요. 가상 환경을 켠 `labs` 폴더에서 이어서 쳐요.
+한국형 스킬과 캡스톤 테스트는 저장소 맨 위 폴더에서 실행해요. 39개예요. 캡스톤은 FastAPI 앱이라 코드 랩과 달리 외부 패키지가 필요해요. 가상 환경을 켠 `labs` 폴더에서 이어서 쳐요.
 
 ```bash
 uv pip install fastapi uvicorn httpx
@@ -105,7 +105,7 @@ cd ..
 pytest skills/tests capstone/tests
 ```
 
-끝에 `33 passed`가 나오면 돼요. uv 없이 준비했다면 첫 줄을 `python -m pip install fastapi uvicorn httpx`로 바꿔 쳐요.
+끝에 `39 passed`가 나오면 돼요. uv 없이 준비했다면 첫 줄을 `python -m pip install fastapi uvicorn httpx`로 바꿔 쳐요.
 
 ---
 

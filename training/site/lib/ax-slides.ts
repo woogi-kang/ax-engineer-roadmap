@@ -130,7 +130,7 @@ export const axSlides: Record<string, AxSlide[]> = {
       stats: [
         { value: "116", label: "코드 랩 10개", note: "2026-12-23 저장소 기준" },
         { value: "24", label: "가장 많은 랩", note: "02 업무 분석 · 승인을 막아야 할 행위자 값 15개 포함" },
-        { value: "33", label: "스킬·캡스톤", note: "FastAPI와 httpx 설치 뒤 실행" },
+        { value: "39", label: "스킬·캡스톤", note: "FastAPI와 httpx 설치 뒤 실행" },
       ],
       takeaway: "mock 모드라 외부 모델을 부르지 않아요. 04 랩에서 Ollama나 상용 API를 고를 때만 로컬 모델이나 키가 필요해요.",
     },
