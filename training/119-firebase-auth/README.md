@@ -97,7 +97,7 @@ npm run dev
 
 ### 2. 로그인 방법 켜기와 에뮬레이터
 
-클라우드 프로젝트라면 Firebase 콘솔의 Security > Authentication([TK: 콘솔의 한국어 메뉴 이름])에서 Sign-in method 탭을 열고, Email/Password와 Google을 각각 켜고 저장해요. 메뉴 이름은 2026-12-23에 [공식 문서](https://firebase.google.com/docs/auth/web/password-auth)로 확인했어요. 연습은 에뮬레이터로 해요. `firebase.json`의 `emulators`에는 1강부터 `auth` 9099번이 있어서, 실습 1에서 켠 터미널의 표에 Authentication `127.0.0.1:9099` 줄이 이미 있어요. 에뮬레이터는 콘솔 설정 없이 이메일 가입을 바로 받아요.
+클라우드 프로젝트라면 Firebase 콘솔의 Security > Authentication에서 Sign-in method 탭을 열고, Email/password와 Google을 각각 켜고 Save를 눌러요. 메뉴 이름은 2026-12-23에 [공식 문서](https://firebase.google.com/docs/auth/web/password-auth)로 확인했어요. 메뉴가 한국어라 찾기 어려우면 문서가 쓰는 주소 `https://console.firebase.google.com/project/_/authentication/providers`로 바로 열어요. 연습은 에뮬레이터로 해요. `firebase.json`의 `emulators`에는 1강부터 `auth` 9099번이 있어서, 실습 1에서 켠 터미널의 표에 Authentication `127.0.0.1:9099` 줄이 이미 있어요. 에뮬레이터는 콘솔 설정 없이 이메일 가입을 바로 받아요.
 
 ### 3. 브라우저와 서버에 Auth 만들기
 
