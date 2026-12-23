@@ -5,26 +5,37 @@
       "questions": [
         {
           "id": "w1",
-          "q": "6강의 메뉴 카드를 `MenuCard` 컴포넌트로만 만들고 props를 쓰지 않으면 어떤 문제가 생기나요?",
+          "q": "아래 코드의 화면에는 무엇이 나오나요? VS Code의 빨간 밑줄은 무시하고 실행한다고 해요.",
+          "code": "function StaffCard() {\n  return <p>하늘 · 바리스타</p>;\n}\n\nfunction App() {\n  return (\n    <main>\n      <StaffCard name=\"바다\" />\n      <StaffCard name=\"산\" />\n    </main>\n  );\n}",
           "choices": [
-            "`<MenuCard />`를 세 번 놓아도 세 장 모두 같은 아메리카노 카드가 그려져요",
-            "카드가 화면에 한 장만 그려져요",
-            "Tailwind 클래스가 동작하지 않아요"
+            "`바다 · 바리스타`와 `산 · 바리스타`가 나와요",
+            "`하늘 · 바리스타`가 두 번 나와요",
+            "아무것도 나오지 않아요"
           ],
-          "answer": 0,
-          "explain": "컴포넌트 안에 이름과 가격을 고정해 두면 몇 번을 불러도 똑같은 카드만 나와요. 부모가 메뉴마다 다른 값을 넘겨 주는 것이 props예요.",
+          "answer": 1,
+          "notes": [
+            "`StaffCard`가 받은 값을 쓰는 곳이 없어요. 넘기기만 하면 화면은 달라지지 않아요.",
+            "",
+            "받은 값을 안 써도 `return`에 적은 글은 그려요."
+          ],
+          "explain": "넘기는 쪽만 고쳐서는 부족해요. 받는 쪽에서 매개변수로 받고 `{props.name}`처럼 적어야 카드마다 다른 이름이 나와요.",
           "page": 4
         },
         {
           "id": "w2",
-          "q": "`MenuList` 안에서 `<MenuCard name=\"라떼\" price={5000} />`를 그릴 때, 부모와 자식은 누구인가요?",
+          "q": "`App`이 `<MenuSection title=\"차\" />`를 부르고, `MenuSection` 안에는 `<OrderButton />`이 있어요. `title`을 넘기는 부모는 무엇인가요?",
           "choices": [
-            "부모는 `MenuCard`, 자식은 `MenuList`예요",
-            "부모는 `MenuList`, 자식은 `MenuCard`예요",
-            "둘은 형제 관계라 값을 넘길 수 없어요"
+            "`OrderButton`",
+            "`MenuSection`",
+            "`App`"
           ],
-          "answer": 1,
-          "explain": "다른 컴포넌트를 불러서 값을 넘기는 쪽(`MenuList`)이 부모, 불려서 값을 받는 쪽(`MenuCard`)이 자식이에요.",
+          "answer": 2,
+          "notes": [
+            "`OrderButton`은 `MenuSection`이 부르는 자식이고, `title`과는 상관없어요.",
+            "`MenuSection`은 `title`을 받는 자식이에요.",
+            ""
+          ],
+          "explain": "태그를 적어 부르는 쪽이 부모, 불리는 쪽이 자식이에요. `title`은 `App`에서 `MenuSection`으로 내려가요.",
           "page": 5
         }
       ]
@@ -34,38 +45,53 @@
       "questions": [
         {
           "id": "p1",
-          "q": "부모에서 `MenuCard`에 글자 `\"라떼\"`와 숫자 `5000`을 props로 넘기는 바른 모양은 무엇인가요?",
+          "q": "`Badge`에 글자 `이벤트`와 숫자 `10`을 넘겨요. `rate`에는 나중에 숫자를 더할 거예요. 바르게 적은 줄은 무엇인가요?",
           "choices": [
-            "`<MenuCard name=라떼 price=5000 />`",
-            "`<MenuCard name=\"라떼\" price=\"5000\" />`",
-            "`<MenuCard name=\"라떼\" price={5000} />`"
+            "`<Badge text=\"이벤트\" rate={10} />`",
+            "`<Badge text=\"이벤트\" rate=\"10\" />`",
+            "`<Badge text={이벤트} rate={10} />`"
           ],
-          "answer": 2,
-          "explain": "글자는 큰따옴표 `\"...\"`, 숫자나 변수 같은 JS 값은 중괄호 `{...}`로 감싸서 넘겨요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "`rate`에 글자 `10`이 들어가요. 5를 더하면 15가 아니라 `105`가 돼요.",
+            "중괄호 안의 `이벤트`는 변수 이름으로 읽혀서 `이벤트 is not defined`가 나요."
+          ],
+          "explain": "글자는 큰따옴표로, 숫자는 중괄호로 감싸 넘겨요. 중괄호 안은 자바스크립트로 읽혀요.",
           "page": 7
         },
         {
           "id": "p2",
-          "q": "`MenuCard` 안에서 `console.log(props)`를 찍으면 콘솔에 어떤 모양으로 보이나요?",
+          "q": "`<StaffCard name=\"하늘\" days={3} />`를 부르고 `StaffCard(props: StaffCardProps)` 안에서 `console.log(props)`를 찍어요. 화면에는 `props.name`만 그려요. Console에는 무엇이 나오나요?",
           "choices": [
-            "객체 `{name: '아메리카노', price: 4500}` 하나로 보여요",
-            "배열 `['아메리카노', 4500]`으로 보여요",
-            "글자 `'아메리카노 4500'`으로 합쳐져 보여요"
+            "`{name: '하늘'}`",
+            "`{name: '하늘', days: '3'}`",
+            "`{name: '하늘', days: 3}`"
           ],
-          "answer": 0,
-          "explain": "자식 컴포넌트는 부모가 넘긴 모든 props를 객체 하나로 받아요. 그래서 `props.name`처럼 점으로 꺼내거나 `{ name, price }`로 구조 분해해 받아요.",
+          "answer": 2,
+          "notes": [
+            "화면에 안 쓴 값도 넘겼으면 `props`에 들어 있어요.",
+            "중괄호로 넘긴 `3`은 숫자예요. 따옴표가 붙지 않아요.",
+            ""
+          ],
+          "explain": "부모가 태그에 적은 값은 모두 `props` 객체 하나에 모여 들어와요. 무엇을 그릴지는 자식이 골라요.",
           "page": 9
         },
         {
           "id": "p3",
-          "q": "`function MenuCard({ name, price }: MenuCardProps)`처럼 중괄호로 꺼내 받으면 좋은 점은 무엇인가요?",
+          "q": "`function MenuCard(props: MenuCardProps)`를 `function MenuCard({ name, price }: MenuCardProps)`로 바꿨더니 화면이 하얘지고 `props is not defined`가 떠요. 어디를 고치나요?",
           "choices": [
-            "`type MenuCardProps`를 안 적어도 돼요",
-            "JSX 안에서 `{props.name}` 대신 `{name}`처럼 짧게 바로 쓸 수 있어요",
-            "부모에서 값을 넘기지 않아도 오류가 안 나요"
+            "부모에서 `<MenuCard props={...} />`로 넘겨요",
+            "`return` 안의 `{props.name}`을 `{name}`으로 바꿔요",
+            "`type MenuCardProps`를 `type props`로 바꿔요"
           ],
           "answer": 1,
-          "explain": "자바스크립트 6강의 구조 분해를 매개변수에 적용하면 `props.`를 매번 적지 않고 `{name}`, `{price}`로 바로 꺼내 쓸 수 있어요.",
+          "notes": [
+            "부모가 넘기는 모양은 그대로예요. 받는 방법만 달라졌어요.",
+            "",
+            "type 이름은 받을 값의 모양일 뿐이에요. 변수를 만들어 주지 않아요."
+          ],
+          "explain": "꺼내 받으면 `props`라는 변수는 없고 `name`과 `price`가 있어요. 함수 안에 남은 `props.`를 모두 지워요.",
           "page": 11
         }
       ]
@@ -75,39 +101,55 @@
       "questions": [
         {
           "id": "d1",
-          "q": "`size`를 안 넘겨도 되게 하고, 안 넘기면 기본값 `\"M\"`을 쓰고 싶어요. 바른 짝은 무엇인가요?",
+          "q": "`function Cup({ size = \"M\", ice = true }: CupProps)`로 받는 컴포넌트를 `<Cup size=\"L\" />`로 불렀어요. `size`와 `ice`에는 무엇이 들어 있나요?",
           "choices": [
-            "부모 태그에 항상 `size=\"M\"`을 적어요",
-            "`type`에 `size: string = \"M\"`을 적어요",
-            "`type`에 `size?: string;`을 적고, 매개변수에 `size = \"M\"`을 적어요"
+            "`\"M\"`과 `true`",
+            "`\"L\"`과 `true`",
+            "`\"L\"`과 `undefined`"
           ],
-          "answer": 2,
-          "explain": "타입에 `?`를 붙여 선택 항목으로 만들고, 구조 분해 매개변수에 `size = \"M\"`으로 기본값을 정해요.",
+          "answer": 1,
+          "notes": [
+            "넘긴 값이 있으면 기본값은 쓰지 않아요. `size`는 넘긴 `L`이에요.",
+            "",
+            "`ice`는 안 넘겼으니 기본값 `true`가 들어가요."
+          ],
+          "explain": "기본값은 안 넘긴 값에만 들어가요. 넘긴 `size`는 `L`, 안 넘긴 `ice`는 `true`예요.",
           "page": 12
         },
         {
           "id": "d2",
-          "q": "`<MenuSection title=\"커피\"><MenuCard ... /></MenuSection>`처럼 여는 태그와 닫는 태그 사이에 넣은 내용을 자식 컴포넌트가 받는 props 이름은 무엇인가요?",
+          "q": "아래 코드의 화면에는 무엇이 어떤 순서로 나오나요?",
+          "code": "function Box({ title, children }: BoxProps) {\n  return (\n    <section>\n      {children}\n      <h2>{title}</h2>\n    </section>\n  );\n}\n\nfunction App() {\n  return (\n    <Box title=\"공지\">\n      <p>내일은 쉬어요</p>\n    </Box>\n  );\n}",
           "choices": [
-            "`children`",
-            "`content`",
-            "`body`"
+            "`공지` 다음에 `내일은 쉬어요`",
+            "`공지`만",
+            "`내일은 쉬어요` 다음에 `공지`"
           ],
-          "answer": 0,
-          "explain": "태그 사이에 넣은 내용은 `children`으로 전달돼요. 타입은 `import type { ReactNode } from \"react\";`로 가져온 `ReactNode`를 써요.",
+          "answer": 2,
+          "notes": [
+            "화면 순서는 `Box`의 `return`에 적은 순서예요. `{children}`이 제목보다 위에 있어요.",
+            "`{children}`을 적었으니 태그 사이에 넣은 글도 나와요.",
+            ""
+          ],
+          "explain": "태그 사이에 넣은 내용은 `{children}`을 적은 자리에 그려져요. 제목 아래에 두려면 `{children}`을 `<h2>` 아래로 옮겨요.",
           "page": 13
         },
         {
           "id": "d3",
-          "q": "자식 컴포넌트 안에서 `props.price = props.price - 500;`처럼 받은 props를 직접 고치면 어떻게 되나요?",
+          "q": "`{ price }`로 꺼내 받은 카드에 원래 가격과 500원 할인한 가격을 나란히 보여 주려고 해요. 계산하는 줄로 알맞은 것은 무엇인가요?",
           "choices": [
-            "가격이 500원 내려가며 정상적으로 그려져요",
-            "`Cannot assign to read only property 'price'` 오류가 나고 화면이 하얗게 비어요",
-            "부모 컴포넌트의 값까지 같이 바뀌어요"
+            "`const salePrice = price - 500;`",
+            "`price = price - 500;`",
+            "`props.price = price - 500;`"
           ],
-          "answer": 1,
-          "explain": "props는 읽기 전용이라 직접 고칠 수 없어요. 바꾼 값이 필요하면 `const salePrice = price - 500;`처럼 새 변수에 계산해서 써요.",
-          "page": 14
+          "answer": 0,
+          "notes": [
+            "",
+            "오류는 안 나지만 원래 가격이 사라져서 두 가격을 함께 보여 줄 수 없어요.",
+            "꺼내 받았으니 `props`라는 이름이 없어요. `props`로 받았더라도 고치면 오류가 나요."
+          ],
+          "explain": "받은 값은 그대로 두고 새 변수에 계산하면 `price`와 `salePrice`를 모두 쓸 수 있어요.",
+          "page": 15
         }
       ]
     },
@@ -116,40 +158,54 @@
       "questions": [
         {
           "id": "e1",
-          "q": "`<MenuCard name=\"아메리카노\" price=\"4500\" />`처럼 숫자 자리에 글자를 넘겼을 때 생기는 일은 무엇인가요?",
+          "q": "`<Stock left=\"3\" />`로 넘기고, 카드 안에서 `{left + 1}개`를 그렸어요. VS Code의 빨간 밑줄은 무시했어요. 화면에는 무엇이 나오나요?",
           "choices": [
-            "React가 자동으로 숫자 `4500`으로 바꿔 줘요",
-            "Vite가 빨간 오류 화면을 띄워 실행을 막아요",
-            "TypeScript가 `Type 'string' is not assignable to type 'number'` 빨간 밑줄을 긋고, 그대로 계산하면 `4500 + 500`이 `4500500`이 돼요"
+            "`31개`",
+            "`4개`",
+            "하얀 화면"
           ],
-          "answer": 2,
-          "explain": "화면에는 `4500원`처럼 멀쩡해 보이지만 실제로는 글자라서 덧셈을 하면 글자가 이어 붙어요. `price={4500}`으로 중괄호를 써야 해요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "React가 글자를 숫자로 바꿔 주지는 않아요. `left={3}`으로 넘겨야 `4개`가 나와요.",
+            "글자와 숫자를 더해도 오류는 나지 않아요. 그래서 틀린 값이 그대로 보여요."
+          ],
+          "explain": "따옴표로 넘긴 `3`은 글자예요. 글자에 숫자를 더하면 이어 붙어서 `31`이 돼요.",
           "page": 17
         },
         {
           "id": "e2",
-          "q": "아래 코드처럼 `MenuCard`를 매개변수 두 개로 받았더니 `Objects are not valid as a React child` 오류가 나며 화면이 사라졌어요. 왜 그런가요?",
-          "code": "function MenuCard(name: string, price: number) {\n  return <h2>{name}</h2>;\n}",
+          "q": "`price`를 꼭 넘기게 만든 `MenuCard`를 `<MenuCard name=\"유자차\" />`로 불렀어요. 화면은 어떻게 되나요?",
           "choices": [
-            "React는 모든 props를 첫 번째 매개변수에 객체 하나로 넘기는데, 중괄호 없이 적어서 `name`에 객체가 통째로 들어갔기 때문이에요",
-            "컴포넌트 함수는 매개변수를 하나도 받을 수 없기 때문이에요",
-            "`h2` 안에는 중괄호를 쓸 수 없기 때문이에요"
+            "화면이 하얗게 비고 Console에 오류가 나와요",
+            "유자차 카드의 가격 자리에 `0원`이 나와요",
+            "유자차 카드의 가격 자리에 `원`만 나와요"
           ],
-          "answer": 0,
-          "explain": "React 컴포넌트는 항상 첫 번째 매개변수로 `props` 객체 하나를 받아요. `({ name, price }: MenuCardProps)`처럼 중괄호로 구조 분해해 받아야 해요.",
-          "page": 21
+          "answer": 2,
+          "notes": [
+            "빠뜨린 값은 VS Code의 빨간 밑줄로만 알려 줘요. 화면은 그대로 그려져요.",
+            "기본값을 정하지 않으면 0이 아니라 `undefined`가 들어가요. `undefined`는 화면에 아무 글자도 남기지 않아요.",
+            ""
+          ],
+          "explain": "안 넘긴 `price`는 `undefined`라서 `{price}` 자리가 비고 뒤의 `원`만 보여요. 넘기는 값을 채우거나 기본값을 정해요.",
+          "page": 19
         },
         {
           "id": "e3",
-          "q": "`MenuSection`에서 `children`을 props로 받았지만 JSX 안에 `{children}`을 안 적었어요. 화면에는 어떻게 나오나요?",
+          "q": "`function MenuCard(name: string, price: number)`로 받았더니 `Objects are not valid as a React child`가 떴어요. `<MenuCard name=\"라떼\" price={5000} />`를 부를 때 `name`에는 무엇이 들어 있나요?",
           "choices": [
-            "카드가 제목 위에 그려져요",
-            "제목만 남고 감싸 둔 카드들이 사라져요",
-            "Vite가 빨간 오류 화면을 띄워요"
+            "글자 `라떼`",
+            "`name`과 `price`가 든 객체",
+            "`undefined`"
           ],
           "answer": 1,
-          "explain": "`children`을 받아도 JSX의 그릴 자리에 `{children}`을 적지 않으면 안쪽 내용이 그려지지 않아요.",
-          "page": 22
+          "notes": [
+            "`name=\"라떼\"`로 넘겼어도 매개변수에 하나씩 나눠 들어가지 않아요.",
+            "",
+            "첫 번째 매개변수에는 늘 `props` 객체가 들어가요."
+          ],
+          "explain": "React는 넘긴 값을 객체 하나로 묶어 첫 번째 매개변수에 넣어요. `({ name, price }: MenuCardProps)`처럼 중괄호로 꺼내 받아요.",
+          "page": 21
         }
       ]
     },
@@ -158,26 +214,36 @@
       "questions": [
         {
           "id": "r1",
-          "q": "커피 카드만 500원 할인하고 디저트 카드는 할인 없이 쓰려고 해요. `MenuCard`의 `discount` props는 어떻게 정하면 좋나요?",
+          "q": "메뉴 열 개 가운데 두 개만 500원 할인해요. `MenuCard`는 `discount = 0`을 기본값으로 받아요. `MenuList`에서 고칠 줄이 가장 적은 방법은 무엇인가요?",
           "choices": [
-            "커피용과 디저트용 `MenuCard` 파일을 따로 만들어요",
-            "디저트 카드에도 꼭 `discount={0}`을 매번 적게 만들어요",
-            "`discount?: number;`로 두고 매개변수에 `discount = 0` 기본값을 정한 뒤 `const salePrice = price - discount;`로 계산해요"
+            "할인하는 카드 두 줄에만 `discount={500}`을 넘겨요",
+            "카드 열 줄에 `discount`를 넘기고 할인 없는 카드는 0으로 적어요",
+            "할인용 카드 컴포넌트를 새로 만들어 두 줄을 바꿔요"
           ],
-          "answer": 2,
-          "explain": "`discount?: number`와 기본값 `0`을 주면 할인 없는 디저트는 `discount`를 생략할 수 있고, 커피만 `discount={500}`을 넘기면 돼요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "화면은 맞게 나와요. 하지만 기본값이 있으니 여덟 줄에 0을 적을 필요가 없어요.",
+            "모양이 같은 컴포넌트가 둘이 돼요. 카드 모양을 바꿀 때 두 파일을 고쳐야 해요."
+          ],
+          "explain": "안 넘긴 카드에는 기본값 0이 들어가서 가격이 그대로예요. 할인하는 두 줄만 고치면 돼요.",
           "page": 24
         },
         {
           "id": "r2",
-          "q": "디저트 카드의 버튼 글자만 `담기` 대신 `예약`으로 바꾸려면 props를 어떻게 전달하나요?",
+          "q": "`OrderButton({ text })`가 `{text}`를 그리게 고치고, `MenuList`에서는 `buttonText=\"예약\"`을 넘겼어요. 그런데 `MenuCard` 안은 `<OrderButton />` 그대로예요. 버튼에는 무엇이 보이나요?",
           "choices": [
-            "`MenuList` → `MenuCard` → `OrderButton` 순서로 `buttonText` props를 한 번 더 내려 보내요",
-            "`OrderButton`에서 `MenuList`의 변수를 직접 읽어요",
-            "`index.html`에서 버튼 글자를 바꿔요"
+            "`예약`이 보여요",
+            "아무 글자도 없어요",
+            "`담기`가 보여요"
           ],
-          "answer": 0,
-          "explain": "props는 부모에서 자식으로 한 방향으로 흐르기 때문에 `MenuList`가 `MenuCard`에 넘기고, `MenuCard`가 다시 `OrderButton`에 넘겨요.",
+          "answer": 1,
+          "notes": [
+            "`MenuCard`가 받은 값을 `OrderButton`에 다시 넘기지 않았어요. 값은 한 층씩 넘겨야 내려가요.",
+            "",
+            "`OrderButton`에 적혀 있던 `담기`는 `{text}`로 바뀌었어요."
+          ],
+          "explain": "`MenuList`에서 넘긴 값은 `MenuCard`까지만 가요. `<OrderButton text={buttonText} />`로 한 번 더 넘겨야 버튼에 닿아요.",
           "page": 25
         }
       ]

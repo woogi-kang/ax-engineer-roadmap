@@ -1,32 +1,87 @@
 {
   "parts": [
     {
+      "part": "들어가기",
+      "questions": [
+        {
+          "id": "b0",
+          "q": "merge까지 끝난 `hello-git`에서 어느 커밋이 어느 갈래에서 만들어졌는지 알고 싶어요. 무엇을 봐요?",
+          "choices": [
+            "`git log --oneline`에 나온 위아래 순서",
+            "커밋 메시지가 `feat:`인지 `docs:`인지",
+            "커밋 번호가 비슷한 것끼리 묶기",
+            "Git Graph에서 점을 잇는 선"
+          ],
+          "answer": 3,
+          "notes": [
+            "두 갈래의 커밋이 한 줄로 섞여 나와요. 바로 아래 줄이 바로 앞 커밋이 아닐 수도 있어요.",
+            "메시지는 사람이 적은 글이에요. 어느 갈래에서든 `feat:`과 `docs:`를 쓸 수 있어요.",
+            "커밋 번호는 갈래와 상관없이 만들어져요. 비슷해 보여도 뜻이 없어요.",
+            ""
+          ],
+          "explain": "`git log --oneline`은 커밋을 한 줄씩 늘어놓기만 해요. Git Graph는 점을 선으로 이어서 어디서 갈라지고 어디서 만났는지 보여 줘요.",
+          "page": 3
+        },
+        {
+          "id": "b1",
+          "q": "터미널에서 `git commit`을 했더니 Git Graph에 새 점이 생겼어요. 그런데 GitHub 웹에는 이 커밋이 안 보여요. 왜 그런가요?",
+          "choices": [
+            "GitHub 웹 화면이 몇 분 늦게 바뀌어서예요",
+            "Git Graph는 내 컴퓨터의 기록만 읽어서예요",
+            "Git Graph가 커밋을 가짜로 미리 그려서예요",
+            "Git Graph가 GitHub보다 먼저 올려서예요"
+          ],
+          "answer": 1,
+          "notes": [
+            "기다려도 안 나와요. 아직 push하지 않은 커밋은 GitHub에 없어요.",
+            "",
+            "이미 만들어진 커밋이에요. `git log --oneline`에도 똑같이 나와요.",
+            "Git Graph는 GitHub에 아무것도 올리지 않아요. 올리는 건 `git push origin main`이에요."
+          ],
+          "explain": "커밋은 먼저 내 컴퓨터의 저장소 기록(.git)에 생겨요. Git Graph는 그 기록을 읽으니 바로 보여요. GitHub에는 `git push origin main`을 쳐야 올라가요.",
+          "page": 4
+        }
+      ]
+    },
+    {
       "part": "설치하고 열기",
       "questions": [
         {
           "id": "i1",
           "q": "확장 탭에서 `git graph`를 검색하면 이름이 비슷한 확장이 여러 개 나와요. 무엇을 보고 골라요?",
           "choices": [
-            "별점이 가장 높은 것",
-            "만든 사람이 mhutchie인 것",
-            "맨 아래에 있는 것",
-            "이름이 가장 긴 것"
+            "검색 결과에서 맨 위에 나오는지",
+            "내려받은 사람이 가장 많은지",
+            "만든 사람이 mhutchie인지",
+            "이름에 Git이 들어가는지"
           ],
-          "answer": 1,
+          "answer": 2,
+          "notes": [
+            "검색 순서는 바뀔 수 있어요. 맨 위에 다른 확장이 나올 때도 있어요.",
+            "많이 받은 다른 확장일 수 있어요. 숫자로는 어느 확장인지 알 수 없어요.",
+            "",
+            "비슷한 확장도 이름에 Git이 들어가요."
+          ],
           "explain": "만든 사람이 mhutchie인 Git Graph에서 Install을 눌러요. 설치가 끝나면 Install 자리에 톱니바퀴가 나와요.",
           "page": 5
         },
         {
           "id": "i2",
-          "q": "Git Graph를 열기 전에 먼저 해 둘 일은 무엇인가요?",
+          "q": "`hello-git`은 홈 폴더 안에 있어요. VS Code에서 홈 폴더를 통째로 열고 명령 팔레트로 Git Graph를 열었더니 `No Git repositories were found`가 나와요. 무엇을 해요?",
           "choices": [
-            "VS Code를 다시 켜요",
-            "`git push origin main`을 쳐요",
-            "File > Open Folder로 `git init`을 한 `hello-git` 폴더를 열어요",
-            "바탕화면 폴더를 열어요"
+            "`hello-git` 폴더를 따로 열어요",
+            "홈 폴더에서 `git init`을 쳐요",
+            "`git fetch origin`을 쳐서 기록을 받아요",
+            "Git Graph를 지웠다가 다시 설치해요"
           ],
-          "answer": 2,
-          "explain": "Git Graph는 VS Code에 열린 폴더가 Git 저장소일 때만 동작해요. 저장소 폴더를 연 뒤 아래 상태 표시줄의 Git Graph를 눌러요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "홈 폴더 전체가 저장소가 돼요. 상관없는 파일까지 커밋 대상이 되니 하지 않아요.",
+            "받아 올 저장소를 못 찾은 상태예요. 폴더부터 바꿔 열어요.",
+            "확장은 잘 동작하고 있어요. 저장소가 아닌 폴더를 열어서 나온 안내예요."
+          ],
+          "explain": "Git Graph는 VS Code에 열린 폴더가 Git 저장소일 때 그림을 그려요. File > Open Folder로 `git init`을 한 바로 그 폴더를 열어요.",
           "page": 6
         }
       ]
@@ -36,41 +91,60 @@
       "questions": [
         {
           "id": "v1",
-          "q": "Git Graph 표에서 가장 최근 커밋은 어디에 있나요?",
-          "choices": [
-            "맨 위",
-            "맨 아래",
-            "가운데",
-            "오른쪽 끝 칸"
-          ],
-          "answer": 0,
-          "explain": "표 한 줄이 커밋 하나이고, `git log --oneline`처럼 맨 위가 가장 최근이에요. 3강 슬라이드는 왼쪽에서 오른쪽으로, Git Graph는 아래에서 위로 쌓여요.",
-          "page": 7
-        },
-        {
-          "id": "v2",
           "q": "Git Graph에서 지금 있는 브랜치는 어떻게 알아보나요?",
           "choices": [
-            "이름표가 기울어진 글씨예요",
-            "이름표가 맨 아래에 있어요",
-            "이름표가 회색이에요",
+            "이름표 글씨가 기울어져 있어요",
+            "이름표가 표의 맨 아래에 있어요",
+            "이름표가 항상 맨 위에 있어요",
             "이름표가 굵은 글씨에 색 테두리예요"
           ],
           "answer": 3,
-          "explain": "굵은 글씨에 색 테두리인 이름표가 지금 있는 브랜치예요. 터미널의 `HEAD ->`와 같은 뜻이에요. 기울어진 `origin`은 `origin/main`도 같은 커밋이라는 표시예요.",
+          "notes": [
+            "기울어진 글씨는 `origin`이에요. GitHub 쪽 이름표가 같은 커밋에 있다는 표시예요.",
+            "아래로 갈수록 오래된 커밋이에요. 지금 있는 브랜치와는 상관없어요.",
+            "맨 위는 가장 최근 커밋이에요. 다른 브랜치의 커밋이 맨 위일 때도 있어요.",
+            ""
+          ],
+          "explain": "굵은 글씨에 색 테두리인 이름표가 지금 있는 브랜치예요. 터미널의 `HEAD ->`와 같은 뜻이고, 그 커밋의 점은 속이 비어 있어요.",
           "page": 9
         },
         {
-          "id": "v3",
+          "id": "v2",
           "q": "이름표가 `main | origin`으로 붙어 있어요. 이 그림이 뜻하는 것은 무엇인가요?",
           "choices": [
-            "GitHub의 main과 언제나 똑같다는 보장이에요",
-            "마지막으로 push하거나 fetch했을 때의 GitHub main과 같은 커밋이에요",
-            "아직 커밋하지 않은 파일이 있어요",
-            "브랜치가 두 개로 갈라졌어요"
+            "GitHub의 main과 지금 이 순간 똑같아요",
+            "마지막으로 GitHub과 주고받았을 때 같은 커밋이었어요",
+            "아직 커밋하지 않은 파일이 하나 있어요",
+            "main과 origin이라는 브랜치 두 개가 갈라졌어요"
           ],
           "answer": 1,
-          "explain": "`origin/main`은 마지막으로 GitHub과 주고받은 위치예요. 그 뒤에 팀원이 올린 커밋은 `git fetch origin`을 쳐야 내 컴퓨터로 받아지고 Git Graph에 나타나요.",
+          "notes": [
+            "Git Graph는 GitHub에 물어보지 않아요. 그사이 팀원이 올린 커밋은 아직 모를 수 있어요.",
+            "",
+            "커밋하지 않은 파일은 맨 위 회색 줄 `Uncommitted Changes`로 나와요.",
+            "갈라지면 이름표가 서로 다른 줄에 따로 있어요. 붙어 있으면 같은 커밋이에요."
+          ],
+          "explain": "`origin/main`은 마지막으로 push하거나 fetch했을 때의 GitHub main 위치예요. 그 뒤에 팀원이 올린 커밋은 `git fetch origin`을 쳐야 나타나요.",
+          "page": 10
+        },
+        {
+          "id": "v3",
+          "q": "Git Graph에 위에서부터 이렇게 보이고 네 줄이 한 선으로 이어져 있어요. GitHub의 main에 아직 없는 커밋은 몇 개인가요?",
+          "code": "main         feat: 검색 결과 정렬    5d0c1b7e\n             feat: 검색창 추가       91fa30c2\norigin/main  docs: 사용법 추가       c27be845\n             feat: 첫 화면 추가      08d4f6a9",
+          "choices": [
+            "0개",
+            "1개",
+            "2개",
+            "4개"
+          ],
+          "answer": 2,
+          "notes": [
+            "`main`과 `origin/main`이 같은 줄에 붙어 있을 때 0개예요.",
+            "맨 위 커밋만 센 거예요. `origin/main`보다 위에 있는 커밋을 모두 세요.",
+            "",
+            "`origin/main`이 있는 줄과 그 아래는 이미 GitHub에 있어요."
+          ],
+          "explain": "`origin/main`보다 위에 있는 두 커밋은 내 컴퓨터에만 있어요. 한 선으로 이어져 있으니 `git push origin main`을 치면 두 개가 같이 올라가요.",
           "page": 10
         }
       ]
@@ -80,43 +154,61 @@
       "questions": [
         {
           "id": "c1",
-          "q": "`login.md`를 고치고 아직 커밋하지 않았어요. Git Graph 맨 위에는 무엇이 보이나요?",
+          "q": "`login.md`와 `README.md`를 고치고 `git add login.md`까지 했어요. 아직 커밋은 안 했어요. Git Graph 맨 위에는 무엇이 보이나요?",
           "choices": [
-            "`origin/main` 이름표",
-            "새 커밋 번호 8자리",
-            "회색 빈 점과 `Uncommitted Changes (1)`",
+            "`Uncommitted Changes (1)`",
+            "`Uncommitted Changes (2)`",
+            "`login.md`만 담긴 새 커밋의 점",
             "아무것도 안 바뀌어요"
           ],
-          "answer": 2,
-          "explain": "고친 파일이 있으면 맨 위에 `Uncommitted Changes` 줄이 생겨요. 괄호 안 숫자는 아직 커밋하지 않은 파일 수예요.",
+          "answer": 1,
+          "notes": [
+            "add한 파일도 아직 커밋 전이에요. 그래서 같이 세요.",
+            "",
+            "add는 대기실에 올리기만 해요. 점은 `git commit`을 쳐야 생겨요.",
+            "고친 파일이 있으면 맨 위에 회색 줄이 생겨요."
+          ],
+          "explain": "괄호 안 숫자는 아직 커밋하지 않은 파일 수예요. add를 했는지는 따지지 않아서 두 파일을 다 세요. 어느 파일을 add했는지는 `git status`로 봐요.",
           "page": 11
         },
         {
           "id": "c2",
-          "q": "`git fetch origin`을 쳤더니 아래처럼 나왔어요. Git Graph는 어떻게 바뀌나요?",
-          "code": "$ git fetch origin\nFrom https://github.com/kim/hello-git\n   15d92cb..b9f30e5  main       -> origin/main",
+          "q": "팀원 park이 커밋 두 개를 GitHub에 올렸어요. `git fetch origin`을 쳤더니 아래처럼 나왔어요. Git Graph는 어떻게 바뀌나요?",
+          "code": "$ git fetch origin\nFrom https://github.com/kim/shop\n   4d2e8b0..a91c36f  main       -> origin/main",
           "choices": [
-            "lee의 커밋이 맨 위에 생기고 `origin/main`이 main보다 위로 가요",
-            "main과 `origin/main`이 함께 위로 올라가요",
-            "내 폴더에 `README.md`가 바로 생겨요",
-            "길이 둘로 갈라져요"
+            "main과 `origin/main`이 함께 두 칸 올라가요",
+            "커밋 두 개가 한 점으로 합쳐져서 보여요",
+            "파일만 바뀌고 그림은 그대로예요",
+            "점이 두 개 생기고 `origin/main`만 그 위로 가요"
           ],
-          "answer": 0,
-          "explain": "fetch는 기록만 받아 와서 `origin/main` 이름표만 lee의 커밋으로 올라가요. 굵은 main은 아래에 남고, 내 파일은 `git pull origin main`을 쳐야 바뀌어요.",
+          "answer": 3,
+          "notes": [
+            "`git pull origin main`을 쳤을 때의 그림이에요. fetch는 내 main을 옮기지 않아요.",
+            "커밋 하나가 점 하나예요. 두 개를 받았으면 점도 두 개예요.",
+            "반대예요. fetch는 기록만 받아 오고 내 파일은 그대로 둬요.",
+            ""
+          ],
+          "explain": "fetch는 GitHub의 기록만 받아 와요. `origin/main`은 park의 마지막 커밋으로 옮겨 가고, 굵은 main은 두 칸 아래에 남아요. 내 파일은 `git pull origin main`을 쳐야 바뀌어요.",
           "page": 14
         },
         {
           "id": "c3",
-          "q": "main에서 `git merge feature/login`을 하면 Git Graph에서 무엇을 보고 합쳐졌다고 알 수 있나요?",
+          "q": "Git Graph에서 커밋 줄을 눌렀더니 `price.md (+3|-1)`이 나왔어요. 터미널에서 같은 내용을 보는 명령은 무엇인가요?",
           "choices": [
-            "`feature/login` 이름표가 사라져요",
-            "맨 위에 회색 빈 점이 생겨요",
-            "`main | origin`이 붙어요",
-            "두 선이 merge 커밋에서 만나요"
+            "`git show` 뒤에 그 커밋 번호",
+            "`git status`",
+            "`git diff --staged`",
+            "`git log --oneline`"
           ],
-          "answer": 3,
-          "explain": "merge 커밋 `5991c366`이 생기고, 이 점에서 아래로 선이 두 개 나가요. 하나는 main의 `ad50d357`, 하나는 feature/login의 `dd7f15af`예요.",
-          "page": 19
+          "answer": 0,
+          "notes": [
+            "",
+            "아직 커밋하지 않은 파일을 보여 줘요. 이미 만든 커밋의 내용은 안 나와요.",
+            "다음 커밋에 들어갈 줄을 보여 줘요. 지난 커밋을 보는 명령이 아니에요.",
+            "커밋 번호와 메시지만 한 줄씩 나와요. 바뀐 파일과 줄은 안 나와요."
+          ],
+          "explain": "`(+3|-1)`은 `price.md`에서 세 줄을 넣고 한 줄을 지웠다는 뜻이에요. `git show` 뒤에 커밋 번호를 적으면 `+` 세 줄과 `-` 한 줄을 터미널에서 볼 수 있어요.",
+          "page": 21
         }
       ]
     },
@@ -127,40 +219,58 @@
           "id": "p1",
           "q": "Git Graph에서 커밋을 오른쪽 클릭하면 Checkout, Merge, Reset 메뉴가 나와요. 수업에서는 어떻게 하나요?",
           "choices": [
-            "메뉴로 바로 실행해요",
-            "명령은 터미널에 치고 Git Graph로는 결과만 확인해요",
-            "Fetch 버튼을 눌러 받아 와요",
-            "VS Code를 닫았다가 다시 켜요"
+            "메뉴로 실행하고 터미널로 결과를 확인해요",
+            "Merge만 메뉴로 하고 Reset은 터미널에 쳐요",
+            "명령은 터미널에 치고 Git Graph로 결과를 봐요",
+            "Fetch 버튼만 쓰고 나머지는 터미널에 쳐요"
           ],
-          "answer": 1,
-          "explain": "메뉴 한 번에 merge나 reset이 실행돼서 무엇이 바뀌었는지 놓치기 쉬워요. 터미널에 남아야 오류가 났을 때 읽고 고칠 수 있어요. Fetch 버튼 대신 `git fetch origin`을 쳐요.",
+          "answer": 2,
+          "notes": [
+            "순서가 거꾸로예요. 메뉴 한 번에 merge나 reset이 실행돼서 무엇이 바뀌었는지 놓치기 쉬워요.",
+            "메뉴는 하나도 쓰지 않아요. 터미널에 남아야 오류가 났을 때 읽고 고칠 수 있어요.",
+            "",
+            "Fetch 버튼도 쓰지 않아요. `git fetch origin`을 쳐요."
+          ],
+          "explain": "메뉴 한 번에 merge나 reset이 실행돼요. 터미널에 치면 어떤 명령을 쳤고 무엇이 나왔는지 남아서, 오류가 났을 때 읽고 고칠 수 있어요.",
           "page": 22
         },
         {
           "id": "p2",
-          "q": "Git Graph를 열었더니 `No Git repositories were found`가 나와요. 어떻게 고치나요?",
+          "q": "fetch한 뒤 Git Graph를 보니 `main`과 `origin/main`이 두 줄로 갈라져 있고, 내 `main`이 맨 위예요. 다음에 무엇을 치나요?",
           "choices": [
-            "`git fetch origin`을 쳐요",
-            "오른쪽 위 새로고침 아이콘을 눌러요",
-            "File > Open Folder로 `git init`을 한 `hello-git` 폴더를 열어요",
-            "Git Graph를 지우고 다시 설치해요"
+            "pull로 합친 뒤 push해요",
+            "main이 위에 있으니 바로 push해요",
+            "`git branch -d main`으로 하나를 지워요",
+            "main이 위에 있으니 할 일이 없어요"
           ],
-          "answer": 2,
-          "explain": "저장소가 아닌 폴더를 열었을 때 나와요. 바탕화면이나 상위 폴더를 열면 Git 저장소를 못 찾아요. `git init`을 한 바로 그 폴더를 열어요.",
-          "page": 23
+          "answer": 0,
+          "notes": [
+            "",
+            "push가 거절돼요. GitHub에 내가 모르는 커밋이 있어요. 위에 있는 쪽이 앞선다는 건 한 줄로 이어져 있을 때만 맞아요.",
+            "main은 지우는 브랜치가 아니에요. 갈라진 두 줄은 합쳐서 풀어요.",
+            "할 일이 없는 건 `main | origin`으로 붙어 있을 때예요."
+          ],
+          "explain": "두 줄로 갈라졌다는 건 나도 커밋했고 팀원도 커밋했다는 뜻이에요. `git pull origin main`으로 합친 다음 `git push origin main`을 쳐요. Git Graph는 날짜순이라 내가 나중에 커밋했으면 내 쪽이 위에 있어요.",
+          "page": 24
         },
         {
           "id": "p3",
-          "q": "Git Graph에서 `origin/main`이 `main`보다 위에 있어요. 다음에 칠 명령은 무엇인가요?",
+          "q": "`feature/search`를 main에 merge하고 `git branch -d feature/search`를 쳤어요. Git Graph에서 무엇이 달라지나요?",
           "choices": [
-            "`git push origin main`",
-            "`git branch -d main`",
-            "할 일 없음",
-            "`git pull origin main`"
+            "`feature/search`에서 만든 커밋의 점이 없어져요",
+            "갈라졌던 선이 한 줄로 펴져요",
+            "merge 커밋이 취소되고 main이 뒤로 가요",
+            "`feature/search` 이름표만 없어져요"
           ],
           "answer": 3,
-          "explain": "위에 있는 쪽이 앞서요. `origin/main`이 위에 있으면 GitHub이 앞선 거라 pull해요. `main`이 위면 push, 둘이 붙어 있으면 할 일이 없어요.",
-          "page": 24
+          "notes": [
+            "그 커밋들은 merge로 main의 기록에 들어갔어요. 브랜치를 지워도 남아요.",
+            "merge 커밋이 두 선을 잇고 있어서 갈라졌던 모습은 그대로예요.",
+            "`git branch -d`는 main을 옮기지 않아요.",
+            ""
+          ],
+          "explain": "브랜치는 커밋을 가리키는 이름표예요. 이름표를 떼도 커밋과 선은 main의 기록에 남아 있어요.",
+          "page": 25
         }
       ]
     }

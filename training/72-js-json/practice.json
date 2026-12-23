@@ -104,6 +104,18 @@
       ]
     },
     {
+      "id": "j72k",
+      "chain": "j72k",
+      "page": 18,
+      "title": "고쳐 보기: 받은 주문의 합계를 내요",
+      "code": "const text = '[{\"menu\":\"라떼\",\"price\":5000,\"qty\":2},{\"menu\":\"모카\",\"price\":5500,\"qty\":1}]';\nconst orders = text;\nlet total = 0;\nfor (const o of orders) {\n  total = total + o.price * o.qty;\n}\nconsole.log(`합계 ${total}원`);",
+      "expect": [
+        "합계 15500원"
+      ],
+      "diff": "처음 코드는 합계 NaN원을 찍어요. 둘째 줄을 고쳐서 합계 15500원이 나오게 해 보세요.",
+      "part": "5 · 오류와 함정"
+    },
+    {
       "id": "j72h",
       "chain": "j72h",
       "page": 19,
@@ -113,7 +125,8 @@
       "code": "const text = \"{'name': '라떼'}\";\nconst latte = JSON.parse(text);\nconsole.log(latte);",
       "expect": [
         "SyntaxError: Expected property name or '}' in JSON at position 1 (line 1 column 2)"
-      ]
+      ],
+      "diff": "오류 문구는 브라우저마다 달라요. Safari에서는 JSON Parse error: Single quotes (') are not allowed in JSON으로 나와요."
     },
     {
       "id": "j72i",
@@ -125,7 +138,8 @@
       "code": "const text = '{\"name\":\"라떼\",\"price\":5000,}';\nconst latte = JSON.parse(text);\nconsole.log(latte);",
       "expect": [
         "SyntaxError: Expected double-quoted property name in JSON at position 26 (line 1 column 27)"
-      ]
+      ],
+      "diff": "오류 문구는 브라우저마다 달라요. Safari에서는 JSON Parse error: Property name must be a string literal로 나와요."
     },
     {
       "id": "j72j",
@@ -137,7 +151,8 @@
       "code": "const latte = { name: \"라떼\", price: 5000 };\nconst copy = JSON.parse(latte);\nconsole.log(copy);",
       "expect": [
         "SyntaxError: \"[object Object]\" is not valid JSON"
-      ]
+      ],
+      "diff": "오류 문구는 브라우저마다 달라요. Safari에서는 JSON Parse error: Unexpected identifier \"object\"로 나와요."
     }
   ]
 }

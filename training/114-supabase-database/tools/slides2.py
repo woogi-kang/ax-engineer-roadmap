@@ -28,7 +28,7 @@ o = [sec("cmp2")] + head(P4, "표에 닿는 길은 두 가지예요. 이 과정�
 ROWS = [[cell("어디서"), cell("Next 서버 (", ("c", "lib/db.ts"), ")"), cell("브라우저나 서버에서 HTTP로")],
         [cell("무엇으로"), cell(("c", "DATABASE_URL", DATC), " (DB 비밀번호가 들어 있어요)"), cell("프로젝트 URL + ", ("c", "publishable", SBC), " 키")],
         [cell("누구로 들어가나"), cell(("c", "postgres"), " 역할"), cell(("c", "anon"), " 역할 (로그인하면 ", ("c", "authenticated"), ")")],
-        [cell("RLS"), cell("건너뛰어요. 권한 검사는 서버 코드가 해요"), cell("정책을 따라요. 정책이 없으면 ", ("c", "[]", ERRC))],
+        [cell("RLS"), cell("건너뛰어요. 권한 검사는 서버 코드가 해요"), cell("정책을 따라요. 권한이 있어도 정책이 없으면 ", ("c", "[]", ERRC))],
         [cell("이 과정에서"), cell("2강부터 표를 읽고 쓰는 일 모두"), cell(("c", "supabase-js", SBC), "로 3강 Auth, 4강 Storage만")]]
 o.append(table(96, 200, [("", 330), ("서버의 pg", 680), ("Data API · supabase-js", 718)], ROWS, 26, 108, colors={0: INK}))
 o.append(caption(890, "pg 쪽 열이 오늘 만든 길이에요. 오른쪽 열은 3강과 4강에서 로그인과 파일에만 써요", 2, SUB, 28))
@@ -178,7 +178,7 @@ o.append(note(96, 196 + tth + 40, 1728, f'Next.js 9강에서 정한 대로 {mono
 o.append(note(96, 196 + tth + 140, 1728, f'{mono("cp .env.example .env.local", INK)} 뒤에 [PROJECT-REF], [YOUR-PASSWORD], [POOLER-HOST]를 Connect 창 값으로 바꿔요.', SUB, 28, rise(3)))
 W("rt3", o, "Next.js 9강에서 .env*는 .gitignore로 막고 .env.example만 올리기로 했어요. 오늘 DATABASE_URL을 새로 썼으니 .env.example에도 같은 이름을 적어요. 값은 Transaction pooler 모양 그대로 두고 프로젝트 ID, 비밀번호, 풀러 주소는 대괄호 자리 표시로 남겨요. 주석에 서버에서만 읽고 NEXT_PUBLIC_을 붙이지 않는다고 적어 두면 다음 사람이 실수하지 않아요. 새로 합류한 팀원은 이 파일을 .env.local로 복사하고 자리만 채우면 돼요. git diff로 보면 .env.example에 네 줄만 늘었어요." + TERM)
 
-o = [sec("rt4")] + head(P6, "Vercel에도 DATABASE_URL을 넣어요. 빌드도 표를 읽어요")
+o = [sec("rt4")] + head(P6, "사장님 확인을 넣기 전에는 배포하지 않아요")
 o.append(f'<img src="{img_uri(os.path.join(SHOTS, "vercel-env.png"))}" style="position:absolute;left:96px;top:196px;width:820px;height:560px;border-radius:12px;'
          'box-shadow:0 2px 0 #D9D6CE, 0 18px 40px rgba(29,35,48,0.12)">')
 BN = rd("build-nourl.log").rstrip("\n").split("\n")
@@ -193,7 +193,10 @@ th2, tth2, tcy2 = term(960, 196 + tth + 26, 864, TL2, 17, title="터미널 · ne
 o.append(f'<div{rise(2)}>{th2}</div>')
 o.append(tint(2, 960 + 20, tcy2(2) - 13, 300, 52, GR, 0.25))
 o.append(caption(800, "getMenus는 빌드할 때 미리 페이지를 만들면서 DB를 읽어요. 그래서 빌드 환경에도 값이 있어야 해요", 3, INK, 28, 96, 820))
-W("rt4", o, "Next.js 10강에서 Vercel에 배포할 때 Environment Variables 화면을 봤어요. 같은 곳에 DATABASE_URL을 넣고 값에는 Transaction pooler 문자열을 넣어요. 왼쪽은 그 화면을 다시 그린 그림이고 값은 예시예요. 저장한 값은 다음 배포부터 쓰이니 저장한 뒤 다시 배포해요. 이 값이 실행할 때만 필요한 게 아니에요. 오른쪽 위는 DATABASE_URL 없이 npm run build를 한 결과예요. 페이지 정보를 모으는 단계에서 lib/db.ts의 오류로 빌드가 멈춰요. 아래는 값이 있을 때예요. 정적 페이지를 만드는 동안 DB에서 메뉴를 읽어요가 두 번 찍혀요. getMenus에 use cache를 붙여서 빌드 때 메뉴를 미리 읽어 /admin과 /api/menus를 만들어 두고, 1시간마다 다시 만들어요. 그래서 Vercel에서는 빌드 환경에서도 DATABASE_URL을 읽을 수 있어야 해요." + TERM)
+o.append(f'<div{rise(4)} style="position:absolute;left:960px;top:{196 + tth + 26 + tth2 + 34}px;width:864px;box-sizing:border-box;padding:22px 28px;border-radius:14px;background:#FFFFFF;border:4px solid {ERRC}">'
+         + p(f"font-size:28px;font-weight:700;line-height:1.45;color:{ERRC};word-break:keep-all", "지금 배포하면 주소를 아는 누구나 /admin에서 메뉴를 지워요")
+         + p(f"margin-top:6px;font-size:25px;line-height:1.45;color:{INK};word-break:keep-all", "3강에서 사장님 확인을 넣은 뒤에 이 값을 넣고 배포해요") + '</div>')
+W("rt4", o, "먼저 말해 둘게요. 지금 이 앱은 배포하지 않아요. /admin에 로그인 확인이 없는데 이제 메뉴는 모두가 함께 보는 데이터베이스에 있고 삭제 버튼도 있어요. 배포하면 주소를 아는 누구나 메뉴를 더하고 지울 수 있어요. 3강에서 사장님 확인을 넣고, 쿠키 없는 curl이 막히는 것을 본 뒤에 배포해요. 이 장은 그때 할 일을 미리 봐요. Next.js 10강에서 본 Environment Variables 화면에 DATABASE_URL을 넣고 값에는 Transaction pooler 문자열을 넣어요. 왼쪽은 그 화면을 다시 그린 그림이고 값은 예시예요. 저장한 값은 다음 배포부터 쓰이니 저장한 뒤 다시 배포해요. 이 값이 실행할 때만 필요한 게 아니에요. 오른쪽 위는 DATABASE_URL 없이 npm run build를 한 결과예요. 페이지 정보를 모으는 단계에서 lib/db.ts의 오류로 빌드가 멈춰요. 아래는 값이 있을 때예요. 정적 페이지를 만드는 동안 DB에서 메뉴를 읽어요가 두 번 찍혀요. getMenus에 use cache를 붙여서 빌드 때 메뉴를 미리 읽어 /admin과 /api/menus를 만들어 두고, 1시간마다 다시 만들어요. 그래서 Vercel에서는 빌드 환경에서도 DATABASE_URL을 읽을 수 있어야 해요. 값을 넣지 않은 동안에는 push해도 빌드가 멈춰서 이 앱이 배포되지 않아요." + TERM)
 
 o = [sec("rt5")] + head(P6, "Transaction 풀러에서는 이름 붙인 prepared statement를 피해요")
 EX = ["// 이 과정의 코드: 이름 없이 보내요", 'await pool.query("select * from menus where id = $1", [id]);', "",
@@ -214,10 +217,11 @@ o = [sec("trouble")] + head("막힐 때", "이 장면이 보이면 이렇게 고
 TR = [("DATABASE_URL이 없어요. .env.local을 확인하세요.", "줄이 없거나 이름이 달라요", "줄을 넣고 저장해요"),
       ("password authentication failed (28P01)", "비밀번호가 틀렸어요", "고친 뒤 dev를 다시 켜요"),
       ("connect ECONNREFUSED 127.0.0.1:5432", "node가 .env.local을 안 읽었어요", "node --env-file=.env.local"),
-      ("'server-only' cannot be imported from a Client Component", "클라이언트 컴포넌트가 lib/db를 불렀어요", "/api/menus를 fetch해요"),
+      ("You're importing a module that depends on \"server-only\" into a React Client Component module.", "클라이언트 컴포넌트가 lib/db를 불렀어요", "/api/menus를 fetch해요"),
       ("품절인데 주문 버튼이 보여요", "sold_out을 soldOut으로 안 옮겼어요", "toMenu를 거쳐요"),
-      ("Data API가 [ ]를 돌려줘요", "RLS 켜짐, 정책 없음", "정상이에요. 표는 pg로 읽어요"),
-      ("빌드에서 Failed to collect page data", "빌드 환경에 DATABASE_URL이 없어요", "Vercel 환경 변수에 넣어요")]
+      ("permission denied for table menus (42501)", "Data API에 표 권한이 없어요", "정상이에요. 표는 pg로 읽어요"),
+      ("Data API가 [ ]를 돌려줘요", "권한은 있고 RLS 정책이 없어요", "정상이에요. 표는 pg로 읽어요"),
+      ("빌드에서 Failed to collect page data", "빌드 환경에 DATABASE_URL이 없어요", "3강 뒤에 Vercel에 넣어요")]
 rows_ = []
 for a_, b_, c_ in TR:
     rows_.append(f'<div style="height:96px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
@@ -225,7 +229,7 @@ for a_, b_, c_ in TR:
                  + p(f"width:520px;flex:none;font-size:25px;color:{SUB}", e(b_))
                  + p(f"flex:1;font-size:25px;font-weight:700;color:{INK}", e(c_)) + '</div>')
 o.append(f'<div{STAGGER(1, 60)} style="position:absolute;left:96px;top:196px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-W("trouble", o, "실습하다 막히면 이 표를 봐요. 왼쪽에서 지금 보이는 문구를 찾고, 가운데에서 원인을, 오른쪽에서 고치는 법을 봐요. 위의 네 줄은 5파트에서 직접 낸 오류이고, 품절 줄은 2파트, Data API 줄은 3파트, 빌드 줄은 6파트에서 본 장면이에요.")
+W("trouble", o, "실습하다 막히면 이 표를 봐요. 왼쪽에서 지금 보이는 문구를 찾고, 가운데에서 원인을, 오른쪽에서 고치는 법을 봐요. 위의 네 줄은 5파트에서 직접 낸 오류이고, 품절 줄은 2파트, Data API 두 줄은 3파트, 빌드 줄은 6파트에서 본 장면이에요.")
 
 o = [sec("recap")] + head("정리", "이럴 때 이렇게 해요")
 RCP = [("메뉴를 여러 서버가 같이 써야 해요", "Postgres 표", "db/menus.sql을 SQL Editor에서 Run", SBC),
@@ -234,7 +238,7 @@ RCP = [("메뉴를 여러 서버가 같이 써야 해요", "Postgres 표", "db/m
        ("연결을 나눠 써요", "lib/db.ts의 Pool 하나", "globalThis에 걸어 둬요", NXS),
        ("값을 SQL에 넣어요", "$1, $2 자리", "pool.query(sql, [name, price])", GR),
        ("DB 이름과 앱 이름이 달라요", "toMenu", "soldOut: row.sold_out", DATC),
-       ("배포해요", "Transaction pooler", "Vercel에 DATABASE_URL, 포트 6543", SBC)]
+       ("배포해요 (3강 뒤에)", "Transaction pooler", "Vercel에 DATABASE_URL, 포트 6543", SBC)]
 rows_ = []
 for when, what, code_, c in RCP:
     rows_.append(f'<div style="height:100px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
@@ -242,17 +246,17 @@ for when, what, code_, c in RCP:
                  + p(f"width:460px;flex:none;font-size:28px;font-weight:700;color:{c}", e(what))
                  + p(f"flex:1;font-family:{MONO};font-size:23px;color:{SUB};white-space:pre", e(code_)) + '</div>')
 o.append(f'<div{STAGGER(1, 70)} style="position:absolute;left:96px;top:196px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 메뉴를 여러 서버가 같이 써야 하면 파일 대신 Postgres 표에 둬요. 표는 db/menus.sql로 만들고 RLS를 켜 둬요. Node에서는 pg로 붙고, 서버 전용 파일에는 server-only를 붙여요. 연결 정보는 .env.local의 DATABASE_URL에 두고 NEXT_PUBLIC_을 붙이지 않아요. lib/db.ts에서 Pool 하나를 만들어 globalThis에 걸어 두고 나눠 써요. 값은 $1, $2 자리로 따로 넘기고, DB 이름과 앱 이름이 다르면 toMenu에서 옮겨 담아요. 배포할 때는 Transaction pooler 문자열을 Vercel에 넣어요. 다음 3강에서는 손님이 가입하고 로그인하게 하고, 그때 처음으로 supabase-js를 써요.")
+W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 메뉴를 여러 서버가 같이 써야 하면 파일 대신 Postgres 표에 둬요. 표는 db/menus.sql로 만들고 RLS를 켜 둬요. Node에서는 pg로 붙고, 서버 전용 파일에는 server-only를 붙여요. 연결 정보는 .env.local의 DATABASE_URL에 두고 NEXT_PUBLIC_을 붙이지 않아요. lib/db.ts에서 Pool 하나를 만들어 globalThis에 걸어 두고 나눠 써요. 값은 $1, $2 자리로 따로 넘기고, DB 이름과 앱 이름이 다르면 toMenu에서 옮겨 담아요. 지금은 /admin을 누구나 열 수 있으니 아직 배포하지 않아요. 3강에서 사장님 확인을 넣은 뒤에 Transaction pooler 문자열을 Vercel에 넣어요. 그 3강에서는 손님이 가입하고 로그인하게 하고, 그때 처음으로 supabase-js를 써요.")
 
 o = [sec("cheatsheet", bg="#FFFFFF")] + head("한 장 요약", "Supabase Postgres를 pg로 붙일 때 쓰는 것")
 CA = [("설치", "npm install pg server-only\nnpm install -D @types/pg"),
-      (".env.local", "DATABASE_URL=postgresql://postgres:…@127.0.0.1:54322/postgres"),
+      (".env.local", "DATABASE_URL=postgresql://postgres.[PROJECT-REF]:…@…:6543/postgres"),
       ("lib/db.ts", 'import "server-only";\nexport const pool = globalForDb.pool ?? new Pool({ connectionString, max: 5 });'),
       ("SQL", 'pool.query<MenuRow>("select … from menus order by id")\npool.query("insert … values ($1, $2) returning …", [name, price])\npool.query("update … set sold_out = not sold_out where id = $1 …", [id])'),
       ("스크립트", "node --env-file=.env.local try.mjs")]
-CB = [("배포", "Connect > Transaction pooler\npostgres.[REF]:[YOUR-PASSWORD]@…:6543\nVercel 환경 변수에 DATABASE_URL"),
-      ("RLS", "켜고 정책 없음\nData API는 [ ], pg는 다 읽어요"),
-      ("하지 않기", "NEXT_PUBLIC_DATABASE_URL\n클라이언트 컴포넌트에서 lib/db\n값을 SQL에 이어 붙이기\nTransaction 풀러에서 name 붙인 문장")]
+CB = [("배포", "Connect > Transaction pooler\npostgres.[REF]:[YOUR-PASSWORD]@…:6543\nVercel에는 3강 뒤에 넣어요"),
+      ("RLS", "켜고 정책 없음\nData API로는 못 읽고, pg는 다 읽어요"),
+      ("하지 않기", "NEXT_PUBLIC_DATABASE_URL\n클라이언트 컴포넌트에서 lib/db\n사장님 확인 없이 배포하기\n값을 SQL에 이어 붙이기\nTransaction 풀러에서 name 붙인 문장")]
 
 
 def sheet(x, title, color, rows, w):
@@ -269,7 +273,7 @@ def sheet(x, title, color, rows, w):
 
 o += sheet(96, "붙이고 읽고 쓰기", NXS, CA, 1060)
 o += sheet(1210, "배포와 주의", SBC, CB, 614)
-W("cheatsheet", o, "오늘 쓴 것을 한 장에 모았어요. 왼쪽은 설치 명령, .env.local 한 줄, lib/db.ts의 핵심 두 줄, 세 함수의 SQL, 스크립트 실행법이에요. 오른쪽은 배포할 때의 연결 문자열 모양, RLS를 켜고 정책을 두지 않은 효과, 하지 않을 네 가지예요. 실습하다 모양이 기억나지 않으면 이 장을 열어 봐요.")
+W("cheatsheet", o, "오늘 쓴 것을 한 장에 모았어요. 왼쪽은 설치 명령, .env.local 한 줄, lib/db.ts의 핵심 두 줄, 세 함수의 SQL, 스크립트 실행법이에요. 오른쪽은 배포할 때의 연결 문자열 모양, RLS를 켜고 정책을 두지 않은 효과, 하지 않을 다섯 가지예요. 배포는 3강에서 사장님 확인을 넣은 뒤에 해요. 실습하다 모양이 기억나지 않으면 이 장을 열어 봐요.")
 
 # ---------- order and toc ----------
 PARTS = [("Lightbulb", ERRC, "왜 필요한가", "why", "big"), ("Play", SBC, "가장 작은 예제", "min1", "min8"), ("Search", DATC, "하나씩 보기", "p3add", "p3rls"),
@@ -295,7 +299,7 @@ for i, (ic, c, h, a_, b_) in enumerate(PARTS):
              f'<p style="flex:1;font-size:40px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:28px;color:{GRAY}">{rng}</p></div>')
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page.get("trouble", 0)}~{page.get("cheatsheet", 0)}쪽은 막힐 때, 정리, 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("1파트는 Next.js 19강의 menus.json이 왜 배포하면 모자란지와 오늘 만들 길의 큰 그림이에요. 2파트는 SQL Editor로 표를 만들고, pg를 설치하고, DATABASE_URL을 넣고, 작은 스크립트와 lib/db.ts, data/menus.ts의 getMenus까지 가장 짧은 길로 가요. 3파트는 메뉴 추가와 품절, 바뀐 파일, Pool 개수, Data API와 pg의 차이를 하나씩 봐요. 4파트는 파일 저장과 DB 저장, 표에 닿는 두 길을 비교해요. 5파트는 자주 하는 실수 여섯 가지를 직접 내 보고, 6파트는 클라우드 연결 문자열과 Vercel 배포를 봐요. 끝에는 막힐 때 볼 표, 정리, 한 장 요약이 있어요.") + "</aside>\n</section>\n")
+    f.write("\n".join(t) + "\n<aside>" + e("1파트는 Next.js 19강의 menus.json이 왜 배포하면 모자란지와 오늘 만들 길의 큰 그림이에요. 2파트는 SQL Editor로 표를 만들고, pg를 설치하고, DATABASE_URL을 넣고, 작은 스크립트와 lib/db.ts, data/menus.ts의 getMenus까지 가장 짧은 길로 가요. 3파트는 메뉴 추가와 품절, 바뀐 파일, Pool 개수, Data API와 pg의 차이를 하나씩 봐요. 4파트는 파일 저장과 DB 저장, 표에 닿는 두 길을 비교해요. 5파트는 자주 하는 실수 여섯 가지를 직접 내 보고, 6파트는 클라우드 연결 문자열과, 배포를 3강 뒤로 미루는 까닭을 봐요. 끝에는 막힐 때 볼 표, 정리, 한 장 요약이 있어요.") + "</aside>\n</section>\n")
 deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-15T06:00:00Z"}, "lists": "js", "title": "데이터베이스 사용하기", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

@@ -28,9 +28,14 @@ ID  TITLE                 BRANCH             CREATED AT
 #2  feat: 메뉴 목록 화면  feature/menu       less than a minute ago
 [rc=0]
 
+### b-approve
+$ [kim ~/practice/cafe-app] gh pr review 3 --approve
+✓ Approved pull request kim/cafe-app#3
+[rc=0]
+
 ### b-merge
-$ [kim ~/practice/cafe-app] gh pr merge 3 --merge
-✓ Merged pull request kim/cafe-app#3 (feat: 메뉴 목록 화면)
+$ [kim ~/practice/cafe-app] gh pr merge 3 --squash
+✓ Squashed and merged pull request kim/cafe-app#3 (feat: 메뉴 목록 화면)
 [rc=0]
 
 ### b-issue-list
@@ -164,9 +169,14 @@ Open • lee (lee) wants to merge 1 commit into main from feature/3-menu-list �
 View this pull request on GitHub: https://github.com/kim/cafe-app/pull/4
 [rc=0]
 
+### approve
+$ [kim ~/practice/cafe-app] gh pr review 4 --approve
+✓ Approved pull request kim/cafe-app#4
+[rc=0]
+
 ### merge
-$ [kim ~/practice/cafe-app] gh pr merge 4 --merge
-✓ Merged pull request kim/cafe-app#4 (feat: 메뉴 목록 화면)
+$ [kim ~/practice/cafe-app] gh pr merge 4 --squash
+✓ Squashed and merged pull request kim/cafe-app#4 (feat: 메뉴 목록 화면)
 [rc=0]
 
 ### view-closed
@@ -218,8 +228,8 @@ https://github.com/kim/cafe-app/pull/5
 [rc=0]
 
 ### dev-merge
-$ [kim ~/practice/cafe-app] gh pr merge 5 --merge
-✓ Merged pull request kim/cafe-app#5 (feat: 첫 화면)
+$ [kim ~/practice/cafe-app] gh pr merge 5 --squash
+✓ Squashed and merged pull request kim/cafe-app#5 (feat: 첫 화면)
 [rc=0]
 
 ### dev-view

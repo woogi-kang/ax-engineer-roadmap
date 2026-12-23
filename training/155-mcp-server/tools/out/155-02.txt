@@ -2,11 +2,11 @@
   "content": [
     {
       "type": "text",
-      "text": "{\"order_id\":\"A1\",\"menu\":\"레몬 에이드\",\"qty\":3,\"total\":15000}"
+      "text": "{\"order_id\":\"A2\",\"menu\":\"레몬 에이드\",\"qty\":3,\"total\":15000}"
     }
   ],
   "structuredContent": {
-    "order_id": "A1",
+    "order_id": "A2",
     "menu": "레몬 에이드",
     "qty": 3,
     "total": 15000

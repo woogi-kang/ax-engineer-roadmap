@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import GithubSlugger from "github-slugger";
+import { lessons } from "@/lib/ax";
 import { load, type Chapter } from "@/lib/content";
 import { roadmap, topicBySlug, ghBlob, ROADMAP_URL, type Topic } from "@/lib/roadmap";
 import { links, topicChapters } from "@/lib/links";
@@ -40,6 +41,14 @@ function Chips({ nos, byNo }: { nos: string[]; byNo: Map<string, Chapter> }) {
   return (
     <span className="chips kn-chips">
       {nos.map((n) => {
+        if (n.startsWith("ax:")) {
+          const l = lessons.find((x) => `ax:${x.slug}` === n)!;
+          return (
+            <Link key={n} className="chip" href={`/ax/${l.slug}/`} title={`AX 과정 · ${l.title}`}>
+              {l.title}
+            </Link>
+          );
+        }
         const c = byNo.get(n)!;
         return (
           <Link key={n} className="chip" href={`/chapters/${c.dir}/`} title={c.label}>

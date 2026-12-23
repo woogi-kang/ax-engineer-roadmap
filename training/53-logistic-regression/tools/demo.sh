@@ -20,7 +20,7 @@ run uv add seaborn matplotlib
 run uv add scikit-learn
 run cat pyproject.toml
 # nbclient stands in for VS Code. It goes into a copy so the project stays as students have it.
-cp -r "$ROOT/ml-basics" "$ROOT/nb-check"
+cp -RP "$ROOT/ml-basics" "$ROOT/nb-check"
 cd "$ROOT/nb-check" && uv sync -q && uv pip install -q nbclient nbformat \
   && echo && .venv/bin/python --version \
   && .venv/bin/python -c "import sklearn; print('scikit-learn', sklearn.__version__)" \

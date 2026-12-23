@@ -10,7 +10,7 @@ import type { Root, Element, ElementContent } from "hast";
 const THEME = "dark-plus";
 /** 터미널 기록의 프롬프트 색(VS Code 터미널의 초록 계열) */
 const PROMPT = "#4EC9B0";
-const LANGS = ["bash", "python", "sql", "yaml", "json", "powershell", "nginx", "html", "markdown", "css", "javascript", "typescript", "tsx", "jsx"] as const;
+const LANGS = ["bash", "python", "sql", "yaml", "json", "powershell", "nginx", "html", "markdown", "css", "javascript", "typescript", "tsx", "jsx", "dotenv"] as const;
 const ALIAS: Record<string, string> = { sh: "bash", shell: "bash", console: "bash", py: "python", yml: "yaml", ps: "powershell", md: "markdown", "`markdown": "markdown", js: "javascript", ts: "typescript" };
 
 let hl: Promise<Highlighter> | null = null;

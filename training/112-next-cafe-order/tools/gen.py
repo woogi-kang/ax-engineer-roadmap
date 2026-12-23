@@ -6,7 +6,7 @@ row and finds the gap: the cart has coffee in it and no order button. The big pi
 two new files. Part 2 writes app/cart/actions.ts (placeOrder) and components/OrderForm.tsx (useActionState) and places
 the first order. Part 3 takes each step: the hidden field items (JSON.stringify), readItems and zod (empty cart, a value
 that is not JSON, an empty name), addOrder of 107, why the server fills in names and prices, OrderError for a sold-out
-menu, orderId and the useEffect that empties the cart. Part 4 follows the customer through the browser from /menu?q=카 to
+menu, orderId and sendOrder, which empties the cart. Part 4 follows the customer through the browser from /menu?q=카 to
 /admin/orders. Part 5 sorts the five states. Part 6 compares placeOrder with POST /api/orders and useActionState with
 useMutation. Part 7: no "use server", a sync export, an array in the hidden field. Part 8: mocha sold out while in the
 cart, a price changed in the hidden field, why data/*.json cannot stay on Vercel (the next chapter).

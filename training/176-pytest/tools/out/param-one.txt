@@ -1,0 +1,23 @@
+$ uv run pytest "test_price.py::test_pay[50000-45000]" -q
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________________________ test_pay[50000-45000] _____________________________
+
+total = 50000, want = 45000
+
+    @pytest.mark.parametrize("total, want", [
+        (9999, 9999),
+        (10000, 9000),
+        (49999, 48999),
+        (50000, 45000),
+        (70000, 65000),
+    ])
+    def test_pay(total, want):
+>       assert pay(total) == want
+E       assert 49000 == 45000
+E        +  where 49000 = pay(50000)
+
+test_price.py:14: AssertionError
+=========================== short test summary info ============================
+FAILED test_price.py::test_pay[50000-45000] - assert 49000 == 45000
+1 failed in 0.01s

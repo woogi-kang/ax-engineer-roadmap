@@ -77,7 +77,7 @@ o.append(chip(96, GY, "GET  /api/menus.json", PYC, rise(2), 26))
 o.append(p(f"position:absolute;left:520px;top:{GY + 8}px;font-size:28px;color:{INK}", "200  있는 파일을 내줘요 (6강부터 이렇게 받았어요)", fade(2)))
 o.append(chip(96, GY + 90, "POST /api/menus.json", ERRC, rise(3), 26))
 o.append(p(f"position:absolute;left:520px;top:{GY + 98}px;font-size:28px;color:{INK}", "501  받아서 파일에 쓰는 일은 할 줄 몰라요", fade(3)))
-o.append(why("31의 웹 서버처럼 http.server는 파일을 내주기만 해요. 쓰기는 다른 서버가 맡아야 해요", 4))
+o.append(why("Docker와 데이터베이스 3강의 웹 서버처럼 http.server는 파일을 내주기만 해요. 쓰기는 다른 서버가 맡아야 해요", 4))
 W("post501", o, "그럼 화면에서 메뉴를 보내면 파이썬 서버가 받아서 파일에 적어 줄까요? 다른 터미널에서 curl로 POST를 보내 봤어요. -X POST는 보내는 방법을 POST로, -d는 보낼 내용이에요. 첫 줄이 HTTP/1.0 501 Unsupported method ('POST')예요. 501은 그 방법은 할 줄 모른다는 뜻이에요. 파이썬 http.server는 Docker와 데이터베이스 3강에서 본 웹 서버처럼 폴더의 파일을 GET으로 내주기만 해요. 그래서 쓰기는 다른 서버가 맡아야 하는데, 마침 우리에게는 Next 서버가 있어요." + TERM.replace("Next.js 16.5.1", "Python 3.13.18 http.server"))
 
 # big picture
@@ -121,7 +121,7 @@ o.append(em.html())
 RX = 1290
 tc, tch, _ = term2(RX, 196, 534, [("cmd", "cd ~/next-cafe"), ("cmd", "cp ~/cafe-server/api/menus.json data/menus.json")], 16, "터미널")
 o.append(tc)
-for k, (needle, n, t, c) in enumerate([("async function readMenus", 4, "readFile로 읽어 JSON.parse해요 (5강의 fs)", FILEC),
+for k, (needle, n, t, c) in enumerate([("async function readMenus", 4, "readFile로 읽어 JSON.parse해요. 안 보이는 1~12번 줄은 README 실습 3에 있어요", FILEC),
                                         ("export async function getMenus", 7, "이름도 태그(menus)도 10강과 같아요. 메뉴를 쓰는 페이지는 안 고쳐요", CACHE),
                                         ("export async function addMenu", 7, "새 번호를 정하고 writeFile로 파일 전체를 다시 써요", FILEC)]):
     i = em.find(needle)
@@ -129,7 +129,7 @@ for k, (needle, n, t, c) in enumerate([("async function readMenus", 4, "readFile
     o.append(tag(RX, em.cy(i + n // 2) - 20, t, c, k + 1, 25, lead=True, w=534))
 o.append(lspot_off(4))
 o.append(why("읽기와 쓰기를 data/menus.ts 한 곳에 두면 페이지는 getMenus()만 부르면 돼요", 4))
-W("move", o, "먼저 메뉴 파일을 Next 쪽으로 옮겨요. cp로 파이썬 서버의 menus.json을 next-cafe의 data 폴더에 복사해요. 9강에서 image 칸을 더한 그 파일 그대로예요. data/menus.ts는 fetch 대신 5강에서 본 fs의 readFile로 이 파일을 읽어요. getMenus는 이름도, \"use cache\"도, cacheTag(\"menus\")도 10강과 같아서 /menu, /menu/[id], /api/menus는 한 줄도 안 고쳐요. 쓰는 함수 addMenu가 하나 늘었어요. 지금 메뉴를 읽어서 가장 큰 번호에 1을 더해 새 번호를 정하고, 메뉴를 하나 붙인 배열을 writeFile로 다시 써요. 사진은 모두 public/images/new.jpg를 써요." + EDIT + " 위쪽 12줄(import와 Menu 타입)은 줄였어요.")
+W("move", o, "먼저 메뉴 파일을 Next 쪽으로 옮겨요. cp로 파이썬 서버의 menus.json을 next-cafe의 data 폴더에 복사해요. 9강에서 image 칸을 더한 그 파일 그대로예요. data/menus.ts는 fetch 대신 readFile로 이 파일을 읽어요. 5강에서 쓴 fs의 readFileSync와 달리 node:fs/promises에서 가져오고 await로 기다려요. getMenus는 이름도, \"use cache\"도, cacheTag(\"menus\")도 10강과 같아서 /menu, /menu/[id], /api/menus는 한 줄도 안 고쳐요. 쓰는 함수 addMenu가 하나 늘었어요. 지금 메뉴를 읽어서 가장 큰 번호에 1을 더해 새 번호를 정하고, 메뉴를 하나 붙인 배열을 writeFile로 다시 써요. 사진은 모두 public/images/new.jpg를 써요." + EDIT + " 위쪽 12줄(import 세 줄과 Menu 타입)은 안 보여요. 파일 전체는 이 챕터 README의 실습 3에 있어요.")
 
 # actions.ts and the form
 o = [sec("action")] + head(P2, "actions.ts의 createMenu를 폼의 action에 넣어요")
@@ -375,9 +375,9 @@ TR = [[C(lab) if k else lab] + [cell(CMP[key][c]) for c in ("/admin", "/menu", "
 o.append(table(96, 200, 1728, ["createMenu 끝 줄", "/admin", "/menu", "/api/menus", "menus.json"], TR, [640, 272, 272, 272, 272], rh=104, hh=70, fs=28,
                attrs=STAGGER(1, 120)))
 o.append(outline(2, 96, 200 + 70 + 104 * 3, 1728, 104, SRV, 4, 10))
-o.append(note(96, 760, 1728, "npm run build와 npm start로 띄우고 바닐라라떼를 넣은 뒤 각 주소를 다시 열어 셌어요(tools/compare.sh). npm run dev는 메모를 한 벌만 써서 revalidatePath(\"/admin\") 뒤에 /menu도 바뀌어 보일 수 있어요.", SUB, 25, fade(3)))
+o.append(note(96, 760, 1728, "npm run build와 npm start로 띄우고 바닐라라떼를 넣은 뒤 각 주소를 다시 열어 셌어요. npm run dev는 메모를 한 벌만 써서 revalidatePath(\"/admin\") 뒤에 /menu도 바뀌어 보일 수 있어요.", SUB, 25, fade(3)))
 o.append(card(96, 860, 1728, 100, p(f"font-size:27px;line-height:1.5;color:{INK};word-break:keep-all", f"{C('refresh()')}는 메모는 두고 화면만, {C('revalidatePath')}는 그 주소만, {C('updateTag')}는 태그를 단 메모 모두를 버려요"), 3, LINE).replace("padding:24px 30px", "padding:22px 30px"))
-W("refresh", o, "createMenu의 끝 줄만 바꿔 가며 npm run build, npm start로 띄우고 메뉴를 하나 넣은 뒤 세 주소를 다시 열어 바닐라라떼가 보이는지 셌어요. 파일에는 넷 다 들어가요. refresh()는 메모는 그대로 두고 지금 화면만 다시 그려서 옛 메뉴예요. 매번 받는 대기 번호처럼 캐시를 쓰지 않는 값이 바뀌었을 때 써요. revalidatePath(\"/admin\")은 그 주소 하나의 메모만 버려서 /admin만 바뀌고, 같은 메뉴를 쓰는 /menu와 /api/menus는 옛 목록이에요. updateTag(\"menus\")는 태그를 단 메모를 모두 버려서 셋 다 바뀌어요. 여러 페이지가 같이 쓰는 메뉴에는 태그가 맞아요. npm run dev에서는 메모를 한 벌만 써서 차이가 잘 안 보이니 build와 start에서 비교해요. 표의 값은 tools/compare.sh가 실제로 센 결과예요.")
+W("refresh", o, "createMenu의 끝 줄만 바꿔 가며 npm run build, npm start로 띄우고 메뉴를 하나 넣은 뒤 세 주소를 다시 열어 바닐라라떼가 보이는지 셌어요. 파일에는 넷 다 들어가요. refresh()는 메모는 그대로 두고 지금 화면만 다시 그려서 옛 메뉴예요. 매번 받는 대기 번호처럼 캐시를 쓰지 않는 값이 바뀌었을 때 써요. revalidatePath(\"/admin\")은 그 주소 하나의 메모만 버려서 /admin만 바뀌고, 같은 메뉴를 쓰는 /menu와 /api/menus는 옛 목록이에요. updateTag(\"menus\")는 태그를 단 메모를 모두 버려서 셋 다 바뀌어요. 여러 페이지가 같이 쓰는 메뉴에는 태그가 맞아요. npm run dev에서는 메모를 한 벌만 써서 차이가 잘 안 보이니 build와 start에서 비교해요. 표의 값은 실제로 띄워 놓고 센 결과예요.")
 
 # redirect
 o = [sec("redir")] + head(P4, "redirect로 넣은 메뉴의 상세 페이지로 보내요")

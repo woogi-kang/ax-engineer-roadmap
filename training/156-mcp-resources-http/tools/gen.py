@@ -313,7 +313,7 @@ o.append(nbox(1404, 300, 420, 120, "orders.json", SET, "두 서버가 같이 써
 o.append(arrow(524, 330, 752, 262, CALL, 2, 5, 16))
 o.append(label(620, 244, "place_order", CALL, 2, size=22))
 o.append(arrow(524, 390, 752, 458, CALL, 3, 5, 16))
-o.append(label(620, 480, "find_order A1", CALL, 3, size=22))
+o.append(label(620, 480, "find_order A2", CALL, 3, size=22))
 o.append(line(1, 1168, 260, 1396, 340, SET, 3, dash=True))
 o.append(line(1, 1168, 460, 1396, 380, SET, 3, dash=True))
 rows = [("cmd", "uv run two_servers.py")] + out_rows(O("156-02"))
@@ -321,8 +321,8 @@ t = Term(96, 610, 1728, rows, fs=32, title="터미널 3 · 서버 두 대를 켜
 o.append(t.html())
 o.append(t.mark(2, 1, "8000번 서버에서 주문", CALL))
 o.append(t.mark(3, 2, "8001번 서버에서 찾기", CALL))
-o.append(t.mark(3, 2, "'A1'", RES))
-d.save("two", o, "같은 cafe_server.py를 8000번과 8001번에 하나씩 켰어요. src/two_servers.py는 8000번 서버에 레몬 에이드 한 잔을 주문하고, 받은 번호 A1으로 8001번 서버에서 주문을 찾아요. 주문을 받은 서버와 찾은 서버가 다른데도 찾았어요. 주문 번호는 도구 인자로 오갔고, 주문 내용은 두 서버가 같이 쓰는 orders.json에 있었으니까요. 어느 서버도 이 손님이 아까 무엇을 했는지 기억할 필요가 없었어요. 2강에서 그림으로 본 2026-07-28판의 모습을 직접 확인한 거예요." + RUNM, part=("p5", "세션이 없다는 것"))
+o.append(t.mark(3, 2, "'A2'", RES))
+d.save("two", o, "같은 cafe_server.py를 8000번과 8001번에 하나씩 켰어요. src/two_servers.py는 8000번 서버에 레몬 에이드 한 잔을 주문하고, 받은 번호 A2로 8001번 서버에서 주문을 찾아요. 앞에서 http_client.py가 A1을 저장해 둬서 A2예요. 주문을 받은 서버와 찾은 서버가 다른데도 찾았어요. 주문 번호는 도구 인자로 오갔고, 주문 내용은 두 서버가 같이 쓰는 orders.json에 있었으니까요. 어느 서버도 이 손님이 아까 무엇을 했는지 기억할 필요가 없었어요. 2강에서 그림으로 본 2026-07-28판의 모습을 직접 확인한 거예요." + RUNM, part=("p5", "세션이 없다는 것"))
 
 o = d.page("memory", "5. 세션이 없다는 것", "주문을 서버 메모리에 두면 다른 서버는 찾지 못해요")
 c = Code(96, 196, 1728, "MEMORY: dict = {}          # 파일 대신 서버 안의 변수\n\ndef load_orders() -> dict:\n    return MEMORY", title="임시 폴더에서 고쳐 본 사본", fs=30, sid="memory", hl={0: ERR})
@@ -367,7 +367,7 @@ o.append(t.box(1, t.find("[Errno 98]"), "address already in use", ERR))
 o.append(t.rows_band(2, t.find("Waiting for application shutdown"), t.find("Application shutdown complete"), GRAY, 0.25))
 fx = Code(96, 200 + t.h + 40, 1728, "uv run cafe_server.py --http --port 8002", title="고치기 · 켜 둔 서버를 끄거나 다른 포트로", lang="sh", fs=36, sid="port_busy")
 o.append(f'<div{rise(3)}>' + fx.html() + '</div>')
-d.save("port_busy", o, "서버를 켜 둔 걸 잊고 같은 명령을 한 번 더 쳤어요. 시작 줄이 몇 개 찍히다가 [Errno 98] address already in use가 나고, 스스로 정리하고 꺼져요. 한 포트는 프로그램 하나만 쓸 수 있어요. Docker와 데이터베이스 과목에서 컨테이너 포트가 겹쳤을 때와 같은 일이에요. 켜 둔 서버 터미널에서 Ctrl+C로 끄거나, --port로 다른 번호를 줘요. 다른 번호로 켜면 클라이언트 주소의 포트도 같이 바꿔요." + RUNM)
+d.save("port_busy", o, "서버를 켜 둔 걸 잊고 같은 명령을 한 번 더 쳤어요. 시작 줄이 몇 개 찍히다가 address already in use가 나고, 스스로 정리하고 꺼져요. 앞의 번호는 리눅스에서 98, 맥에서 48이에요. 번호가 달라도 뒤의 글로 알아봐요. 한 포트는 프로그램 하나만 쓸 수 있어요. Docker와 데이터베이스 과목에서 컨테이너 포트가 겹쳤을 때와 같은 일이에요. 켜 둔 서버 터미널에서 Ctrl+C로 끄거나, --port로 다른 번호를 줘요. 다른 번호로 켜면 클라이언트 주소의 포트도 같이 바꿔요." + RUNM)
 
 o = d.page("no_mcp_path", "6. 비교와 오류", "주소 끝 /mcp를 빠뜨리면 Not Found가 와요")
 c = Code(96, 210, 1728, 'async with Client("http://127.0.0.1:8000") as client:   # /mcp가 없어요', title="find_order를 부르려다", fs=34, sid="no_mcp_path", hl={0: ERR})
@@ -407,7 +407,7 @@ d.save("x_lan", o, "HTTP로 열 때 host 값이 무엇을 뜻하는지 봐요. 1
 # =====================================================================================================================
 # wrap
 # =====================================================================================================================
-d.trouble([["[Errno 98] ... address already in use", "8000번을 다른 프로그램이 써요", "켜 둔 서버를 끄거나 --port 8002"],
+d.trouble([["address already in use (번호는 맥 48, 리눅스 98)", "8000번을 다른 프로그램이 써요", "켜 둔 서버를 끄거나 --port 8002"],
            ["MCPError: Not Found", "주소 끝 /mcp를 빠뜨렸어요", "http://127.0.0.1:8000/mcp"],
            ["HTTP/1.1 400 Bad Request", "헤더 mcp-method와 본문 method가 달라요", "둘을 같게, 아니면 SDK Client"],
            ["MCPError: Missing required arguments", "프롬프트의 필수 인자를 안 채웠어요", "기본값 없는 인자는 꼭 채워요"],

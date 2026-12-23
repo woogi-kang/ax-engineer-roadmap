@@ -161,7 +161,7 @@ o.append(why("기록이 없으면 청구서가 와도 어느 일이 돈을 썼�
 d.save("ask_code", o, "usage.py의 ask 함수예요. LLM API와 프롬프팅 2강에서 본 응답 칸 이름을 그대로 써요. prompt_eval_count가 모델이 읽은 토큰 수, eval_count가 모델이 쓴 토큰 수예요. 부르기 전에 time.perf_counter로 시작 시각을 잡고, 끝난 뒤 빼서 걸린 초를 구해요. prompt_eval_duration은 입력을 읽는 데 걸린 시간이고 나노초라서 1e9로 나눠 초로 바꿔요. 이 값은 4파트 캐시에서 다시 봐요. 이렇게 모은 한 줄 한 줄이 LOG 목록에 쌓여요. label에 무슨 일이었는지 적어 두면, 나중에 분류와 답글 중 어디서 돈이 나갔는지 나눠 볼 수 있어요. 클라우드 API도 응답에 usage 칸으로 같은 숫자를 줘요.", part=("p2", "기록하기"))
 
 o = d.page("log_out", "2. 기록하기", "답글 하나가 분류 다섯 번보다 토큰도 시간도 더 써요")
-rows = [("cmd", "uv run log_costs.py")] + out_rows("\n".join(L01[:8]))
+rows = [("cmd", "uv run src/log_costs.py")] + out_rows("\n".join(L01[:8]))
 t = Term(96, 200, 1728, rows, fs=38, title="터미널", sid="log_out")
 o.append(t.html())
 o.append(t.rows_band(1, 2, 6, TOK, 0.20))
@@ -231,7 +231,7 @@ d.save("short_code", o, "shorter.py는 주문하고 20분 기다렸다는 리뷰
 
 L02 = O("170-02").split("\n")
 o = d.page("short_out", "3. 답 짧게 받기", "두 문장으로 정하니 출력이 214토큰에서 39토큰이 됐어요")
-rows = [("cmd", "uv run shorter.py")] + out_rows("\n".join(L02), "ai")
+rows = [("cmd", "uv run src/shorter.py")] + out_rows("\n".join(L02), "ai")
 fs_ = fit_fs(rows, 1728, 26)
 t = Term(96, 200, 1728, rows, fs=fs_, title="터미널", sid="short_out")
 o.append(t.html())
@@ -278,7 +278,7 @@ CC = 'ollama.generate(model=MODEL, prompt="", keep_alive=0)  # 모델 내리기\
 c = Code(96, 200, 1728, CC, title="cache_demo.py", lang="py", fs=22, sid="cache_out")
 o.append(c.html())
 o.append(c.mark(1, 0, "keep_alive=0", SET))
-rows = [("cmd", "uv run cache_demo.py")] + out_rows("\n".join(L03[:3]))
+rows = [("cmd", "uv run src/cache_demo.py")] + out_rows("\n".join(L03[:3]))
 t = Term(96, 200 + c.h + 24, 1728, rows, fs=26, title="터미널", sid="cache_out")
 o.append(t.html())
 for k, s_ in ((1, "입력 832토큰"), (2, "입력 824토큰"), (3, "입력 827토큰")):
@@ -302,8 +302,8 @@ CR = [["캐시 없이", "2,483토큰 × 2.00", "0.00497달러"], ["캐시를 쓰
 o.append(table(96, y0, 1728, [("Sonnet 5.5, 세 번", 330), ("셈", 960), ("입력 값", 438)], CR, fs=30, rowh=96, mono_cols=(1, 2),
                colors={(0, 2): TOK, (1, 2): OK}, attrs=STAGGER(2, 100)))
 o.append(tag(96 + 330, y0 + 84 + 2 * 96 + 40, "첫 번째는 캐시에 쓰느라 입력보다 25% 비싸고, 다음부터 20분의 1이에요", GRAY, 3, size=26, lead=False))
-o.append(caption(y0 + 84 + 2 * 96 + 120, "앞 장의 토큰 수로 셈하면 세 번 만에 입력 값이 절반 아래로 줄어요.", 3))
-d.save("cache_cloud", o, "Anthropic API에서는 요청의 한 덩어리에 cache_control 표시를 붙여 캐시를 켜요. 표시를 붙인 곳까지가 캐시에 들어가요. 첫 요청은 그 부분을 캐시에 쓰면서 입력 단가보다 25% 비싼 쓰기 단가를 내요. 다음 요청부터 같은 앞부분은 캐시 읽기 단가 0.1달러, 입력의 20분의 1로 받아요. 아래 표는 앞 장의 실제 토큰 수를 이 단가로 셈한 값이에요. 캐시 없이 0.00497달러, 캐시를 쓰면 약 0.00225달러예요. 질문 몇 토큰까지 캐시로 셈한 어림이고, cache_demo.py가 찍은 마지막 줄이에요. 위 코드는 API 키가 필요해서 이 강의에서는 돌리지 않고 모양만 봐요. 실제 응답의 usage에는 cache_creation_input_tokens와 cache_read_input_tokens 칸이 따로 와서 캐시가 됐는지 확인할 수 있어요. 앞부분이 너무 짧으면 표시를 붙여도 캐시되지 않으니, 최소 길이는 공식 문서에서 확인해요." + PRICE)
+o.append(caption(y0 + 84 + 2 * 96 + 120, "앞 장의 토큰 수로 셈하면, 5분 안에 이어 물을 때 세 번 만에 입력 값이 절반 아래로 줄어요.", 3))
+d.save("cache_cloud", o, "Anthropic API에서는 요청의 한 덩어리에 cache_control 표시를 붙여 캐시를 켜요. 표시를 붙인 곳까지가 캐시에 들어가요. 첫 요청은 그 부분을 캐시에 쓰면서 입력 단가보다 25% 비싼 쓰기 단가를 내요. 다음 요청부터 같은 앞부분은 캐시 읽기 단가 0.1달러, 입력의 20분의 1로 받아요. 캐시는 5분 동안 남고, 읽을 때마다 다시 5분으로 늘어나요. 질문이 그보다 뜸하면 매번 새로 써서 캐시를 안 쓸 때보다 25% 더 내요. 아래 표는 앞 장의 실제 토큰 수를 이 단가로 셈한 값이에요. 캐시 없이 0.00497달러, 캐시를 쓰면 약 0.00225달러예요. 질문 몇 토큰까지 캐시로 셈한 어림이고, cache_demo.py가 찍은 마지막 줄이에요. 위 코드는 API 키가 필요해서 이 강의에서는 돌리지 않고 모양만 봐요. 실제 응답의 usage에는 cache_creation_input_tokens와 cache_read_input_tokens 칸이 따로 와서 캐시가 됐는지 확인할 수 있어요. 앞부분이 너무 짧으면 표시를 붙여도 캐시되지 않으니, 최소 길이는 공식 문서에서 확인해요." + PRICE)
 
 o = d.page("cache_order", "4. 캐시", "바뀌지 않는 것을 앞에, 바뀌는 것을 뒤에 둬요")
 o.append(p(f"position:absolute;left:96px;top:226px;font-size:30px;font-weight:700;color:{OK}", "캐시가 되는 순서", fade(1)))

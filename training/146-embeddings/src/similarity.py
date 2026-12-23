@@ -25,15 +25,16 @@ SENTENCES = [
 ]
 QUESTIONS = ["애기 데리고 가도 되나요?", "생일인 달에 할인이 있나요?", "강아지랑 같이 가도 돼요?"]
 
-sentence_vectors = ollama.embed(model=EMBED_MODEL, input=SENTENCES).embeddings
+if __name__ == "__main__":
+    sentence_vectors = ollama.embed(model=EMBED_MODEL, input=SENTENCES).embeddings
 
-for q in QUESTIONS:
-    q_vector = ollama.embed(model=EMBED_MODEL, input=[q]).embeddings[0]
-    scored = []
-    for i in range(len(SENTENCES)):
-        scored.append((cosine(q_vector, sentence_vectors[i]), SENTENCES[i]))
-    scored = sorted(scored, reverse=True)
-    print("질문:", q)
-    for score, sentence in scored[:3]:
-        print(f"  {score:.3f}  {sentence}")
-    print()
+    for q in QUESTIONS:
+        q_vector = ollama.embed(model=EMBED_MODEL, input=[q]).embeddings[0]
+        scored = []
+        for i in range(len(SENTENCES)):
+            scored.append((cosine(q_vector, sentence_vectors[i]), SENTENCES[i]))
+        scored = sorted(scored, reverse=True)
+        print("질문:", q)
+        for score, sentence in scored[:3]:
+            print(f"  {score:.3f}  {sentence}")
+        print()

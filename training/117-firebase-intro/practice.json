@@ -124,7 +124,8 @@
    "part": "5 · 오류와 함정",
    "steps": [
     {
-     "cmd": "node scripts/hello-firestore.mjs \"가가가…(101자)\"",
+     "cmd": "node scripts/hello-firestore.mjs \"$(node -p '\"가\".repeat(101)')\"",
+     "note": "$( ) 안의 명령이 가를 101번 이어 쓴 글자를 만들어 넣어요.",
      "out": [
       "[FirebaseError: 7 PERMISSION_DENIED:",
       "false for 'create' @ L7] {",
@@ -140,7 +141,8 @@
    "part": "5 · 오류와 함정",
    "steps": [
     {
-     "cmd": "node scripts/hello-firestore.mjs \"가가가…(101자)\"",
+     "cmd": "node scripts/hello-firestore.mjs \"$(node -p '\"가\".repeat(101)')\"",
+     "note": "$( ) 안의 명령이 가를 101번 이어 쓴 글자를 만들어 넣어요.",
      "out": [
       "새 문서 ID: ofyFnAJMUDJfbLvypQbl"
      ]
@@ -242,10 +244,8 @@
    "part": "6 · 실제 상황",
    "steps": [
     {
-     "cmd": "npx firebase emulators:start --project demo-next-cafe --export-on-exit=./emulat",
+     "cmd": "npx firebase emulators:start --project demo-next-cafe --export-on-exit=./emulator-data",
      "out": [
-      "",
-      "or-data",
       "… (Ctrl+C)",
       "i  Automatically exporting data using --export-on-exit \"./emulator-data\" please",
       " wait for the export to finish...",
@@ -253,10 +253,8 @@
      ]
     },
     {
-     "cmd": "npx firebase emulators:start --project demo-next-cafe --import=./emulator-data",
+     "cmd": "npx firebase emulators:start --project demo-next-cafe --import=./emulator-data --export-on-exit",
      "out": [
-      "",
-      "--export-on-exit",
       "i  firestore: Importing data from ~/next-cafe/emulator-data/firestore_export/fi",
       "restore_export.overall_export_metadata"
      ]

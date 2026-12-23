@@ -23,5 +23,5 @@
 <p data-build-in="fade order 3" style="font-size:26px;text-align:center;padding:24px 16px;border-radius:14px;color:#FFFFFF;font-weight:700;background:#A33131">변경이 사라짐</p>
 <p data-build-in="fade order 3" style="font-size:26px;text-align:center;padding:24px 16px;border-radius:14px;color:#4A5262;background:#FDFCF9">그대로</p>
 </div>
-<p data-build-in="rise" style="position:absolute;left:96px;top:820px;width:1728px;font-size:34px;font-weight:700;line-height:1.4;color:#1D2330">--hard로 지운 변경은 일반 커밋이면 남는 곳이 없고, merge면 브랜치에 남아요.</p>
-<aside>2강 되돌리기 파트의 reset 옵션 표와 같은 그림에 브랜치 칸을 하나 더했어요. 마지막 칸은 merge를 되돌릴 때만 해당해요. 어떤 옵션이든 docs/login-guide 이름표는 움직이지 않아서 브랜치에서 한 작업은 잃지 않아요. 일반 커밋은 그런 브랜치가 없으니 --hard를 더 조심해요.</aside></section>
+<p data-build-in="rise" style="position:absolute;left:96px;top:820px;width:1728px;font-size:34px;font-weight:700;line-height:1.4;color:#1D2330">--hard로 지운 커밋은 reflog로 찾고, 지운 merge는 브랜치로 다시 합쳐요.</p>
+<aside>2강 되돌리기 파트의 reset 옵션 표와 같은 그림에 브랜치 칸을 하나 더했어요. 마지막 칸은 merge를 되돌릴 때만 해당해요. 어떤 옵션이든 docs/login-guide 이름표는 움직이지 않아서 브랜치에서 한 작업은 잃지 않아요. 일반 커밋은 그런 브랜치가 없어서 2강에서 본 git reflog로 해시를 찾아야 해요. 커밋하지 않은 변경은 reflog에도 없으니 되찾을 수 없어요.</aside></section>

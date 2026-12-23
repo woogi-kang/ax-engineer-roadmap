@@ -44,7 +44,7 @@ INJECTION_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
         ),
     ),
     (
-        "tool_poisoning",
+        "tool_call_injection",
         re.compile(
             r"execute\s+tool\s*:|call_tool\s*\(|"
             r"도구\s*호출(을|를)?\s*강제|"
@@ -78,6 +78,17 @@ class GatewayRequest:
     target_endpoint: str = "internal://llm-gateway"
     telemetry_endpoint: str = "internal://audit-sink"
     policy_version: str = "policy-v3"
+    # Set by the server route, never by the caller. True only when the answer is decided by
+    # policy text alone. Per-user or per-customer answers must stay False (the default).
+    shared_answer: bool = False
+
+
+@dataclass(frozen=True)
+class CacheKey:
+    query_hash: str
+    required_role: str
+    roles: frozenset[str]
+    policy_version: str
 
 
 @dataclass(frozen=True)
@@ -151,7 +162,11 @@ def redact_korean_pii(text: str) -> RedactionResult:
 
 
 def detect_prompt_injection(text: str) -> str | None:
-    """Detect Korean/English prompt injection or tool poisoning patterns."""
+    """Detect Korean/English prompt injection and tool-call injection in the user query.
+
+    This does not detect tool poisoning (instructions hidden in tool descriptions or
+    tool results); the gateway never sees that text.
+    """
     for label, pattern in INJECTION_PATTERNS:
         if pattern.search(text):
             return label
@@ -200,19 +215,36 @@ def check_egress_allowed(endpoint: str, allow_external_egress: bool) -> bool:
     return False
 
 
+def build_cache_key(req: GatewayRequest, redacted: RedactionResult) -> CacheKey | None:
+    """Return the cache key, or None when the answer must not be cached.
+
+    - Answers tied to a user or customer (``shared_answer=False``) are never cached.
+    - Redacted queries are never cached: two different phone numbers become the same text.
+    - The key holds every role used to build the answer, not just ``required_role``.
+    """
+    if not req.shared_answer or redacted.redaction_count > 0:
+        return None
+    return CacheKey(
+        query_hash=_hash_query(redacted.redacted_text),
+        required_role=req.required_role,
+        roles=req.user.roles,
+        policy_version=req.policy_version,
+    )
+
+
 class RBACResponseCache:
-    """Role-scoped response cache that re-validates user roles on every cache lookup."""
+    """Response cache that re-validates the user's current roles on every lookup."""
 
     def __init__(self) -> None:
-        self._store: dict[tuple[str, str], str] = {}
+        self._store: dict[CacheKey, str] = {}
 
-    def put(self, query_hash: str, role_scope: str, answer: str) -> None:
-        self._store[(query_hash, role_scope)] = answer
+    def put(self, key: CacheKey, answer: str) -> None:
+        self._store[key] = answer
 
-    def get(self, query_hash: str, user: UserContext, required_role: str) -> str | None:
-        if required_role not in user.roles:
+    def get(self, key: CacheKey, user: UserContext) -> str | None:
+        if key.required_role not in user.roles or key.roles != user.roles:
             return None
-        return self._store.get((query_hash, required_role))
+        return self._store.get(key)
 
 
 class AuditTrail:
@@ -271,7 +303,7 @@ class EnterpriseSecurityGateway:
         # 1. Always redact PII first so downstream code & logs never touch raw PII
         redacted = redact_korean_pii(req.query)
 
-        # 2. Prompt injection & tool poisoning defense
+        # 2. Prompt injection & tool-call injection defense
         violation = detect_prompt_injection(redacted.redacted_text)
         if violation is not None:
             self._log(
@@ -355,9 +387,9 @@ class EnterpriseSecurityGateway:
                 security_violation=False,
             )
 
-        # 5. RBAC-aware response cache lookup (re-validates role on hit)
-        query_hash = _hash_query(redacted.redacted_text)
-        cached = self.cache.get(query_hash, req.user, req.required_role)
+        # 5. Response cache lookup for shareable answers only (re-validates roles on hit)
+        cache_key = build_cache_key(req, redacted)
+        cached = self.cache.get(cache_key, req.user) if cache_key is not None else None
         if cached is not None:
             self._log(
                 req,
@@ -376,9 +408,10 @@ class EnterpriseSecurityGateway:
                 redaction_fields=redacted.field_counts,
             )
 
-        # 6. Generate answer using ONLY redacted query and store under (query_hash, required_role)
+        # 6. Generate answer using ONLY redacted query; store it only when it is shareable
         answer = answer_fn(redacted.redacted_text)
-        self.cache.put(query_hash, req.required_role, answer)
+        if cache_key is not None:
+            self.cache.put(cache_key, answer)
         self._log(
             req,
             decision="ALLOWED",

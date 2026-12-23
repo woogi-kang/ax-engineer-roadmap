@@ -35,13 +35,45 @@
 
 ## 시작하기 전에
 
+설치가 처음이면 번외 [개발 환경 한 번에 준비하기](../extras/dev-setup)를 먼저 봐요. 첫날에 무엇까지 깔면 되는지 점검 스크립트로 알려 줘요.
+
 | 운영체제 | 여는 프로그램 | 홈 폴더 경로 |
 | --- | --- | --- |
 | macOS | 터미널 앱 | `/Users/내이름` |
-| Windows | Git Bash (Git을 설치하면 함께 설치) | `/c/Users/내이름` |
+| Windows | Git Bash (Git을 설치하면 같이 깔려요) | `/c/Users/내이름` |
 | Linux | 터미널 | `/home/내이름` |
 
 슬라이드는 Linux 기준이라 홈 폴더가 `/home/kim`으로 나와요. 명령은 세 운영체제에서 똑같이 동작해요.
+
+### Git 설치하기
+
+Windows는 Git을 설치해야 Git Bash를 쓸 수 있어요. Mac과 Linux도 28쪽에서 `git init`을 치니 지금 같이 준비해요.
+
+| 운영체제 | 설치 |
+| --- | --- |
+| Windows | [Git for Windows](https://git-scm.com/install/windows)에서 설치 파일을 받아 실행해요. 설치 화면은 기본값 그대로 두고 `Next`를 눌러요. 끝나면 시작 메뉴에서 `Git Bash`를 찾아 열어요 |
+| macOS | 터미널에서 아래 `git --version`을 쳐요. Git이 없으면 설치할지 묻는 창이 떠요. 설치를 누르고 끝날 때까지 기다려요 |
+| Linux | Ubuntu는 `sudo apt install git`, Fedora는 `sudo dnf install git`을 쳐요 |
+
+설치가 끝나면 터미널을 새로 열고 확인해요. `git version`으로 시작하는 줄이 나오면 준비됐어요.
+
+```bash
+git --version
+```
+
+설치 방법은 [Git 공식 안내](https://git-scm.com/install/)에서 확인했어요(2026-12-22).
+
+### 맥에서 다르게 보이는 문장
+
+맥 터미널은 bash 대신 zsh를 써서 오류 문장의 순서와 글자가 조금 달라요. 뜻은 같아요. Git Bash는 슬라이드와 같은 bash예요.
+
+| 이렇게 쳤을 때 | 슬라이드(bash) | 맥(zsh) |
+| --- | --- | --- |
+| `sl` | `bash: sl: command not found` | `zsh: command not found: sl` |
+| `cd notse` | `bash: cd: notse: No such file or directory` | `cd: no such file or directory: notse` |
+| `rm notes`(폴더) | `rm: cannot remove 'notes': Is a directory` | `rm: notes: is a directory` |
+
+28쪽 `git init`은 `hint:`로 시작하는 줄이 먼저 여러 줄 나올 수 있어요. 기본 브랜치 이름을 정하라는 안내이고 폴더는 잘 만들어졌어요. 2강의 첫 설정을 마치면 나오지 않아요.
 
 ## 핵심 개념
 
@@ -85,16 +117,24 @@ ls -al
 
 ## 실습
 
-터미널을 열고 한 줄씩 쳐요. `#` 뒤는 설명이라 치지 않아도 돼요.
+터미널을 열고 한 줄씩 쳐요. 무엇이 나올지 먼저 떠올려 보고 Enter를 눌러요.
 
 ### 1. 둘러보기
 
 ```bash
-pwd                       # 지금 위치
-ls                        # 안에 든 것
-mkdir practice                # 폴더 만들기
-cd practice                   # 들어가기
+pwd
+ls
+mkdir practice
+cd practice
+pwd
 ```
+
+| 명령 | 하는 일 |
+| --- | --- |
+| `pwd` | 지금 위치를 봐요. 처음에는 홈 폴더예요 |
+| `ls` | 지금 폴더 안에 든 것을 봐요 |
+| `mkdir practice` | 폴더를 만들어요. 성공하면 아무 말도 나오지 않아요 |
+| `cd practice` | 그 폴더로 들어가요. 두 번째 `pwd`는 `/practice`로 끝나요 |
 
 ### 2. 파일 만들기
 
@@ -106,33 +146,93 @@ mkdir notes
 ls
 ```
 
-### 3. 경로
+`touch`는 빈 파일을 만들고, `echo`와 `>`는 그 파일에 글을 써요. 마지막 `ls`에는 `memo.md`와 `notes`가 나와요.
+
+### 3. 마크다운 쓰기
+
+제목 한 줄과 목록 두 줄이 있는 장보기 메모를 만들어요.
 
 ```bash
-cd notes                  # 상대 경로
-cd ..                     # 한 칸 위로
-cd ~/practice/notes           # 홈 폴더에서 출발하는 경로
-cd ~                      # 홈 폴더로
+echo "# 장보기" > shopping.md
+echo "- 우유" >> shopping.md
+echo "- **달걀**" >> shopping.md
+cat shopping.md
+```
+
+```
+# 장보기
+- 우유
+- **달걀**
+```
+
+| 기호 | 하는 일 |
+| :---: | --- |
+| `>` | 파일을 비우고 새로 써요 |
+| `>>` | 원래 내용은 두고 맨 끝에 한 줄을 더해요 |
+
+이제 `>`로 한 줄을 더 써 봐요. 파일에 몇 줄이 남을까요?
+
+```bash
+echo "- 빵" > shopping.md
+cat shopping.md
+```
+
+`- 빵` 한 줄만 남아요. 앞에 쓴 세 줄은 되돌릴 수 없으니, 원래 내용을 남기려면 `>>`를 써요. 마크다운이 꾸며진 모습은 5강에서 VS Code를 설치한 뒤 미리보기로 볼 수 있어요.
+
+### 4. 경로
+
+```bash
+cd notes
+cd ..
+cd ~/practice/notes
+cd ~
 cd practice
 ```
 
-### 4. 옮기고 지우기
+| 명령 | 하는 일 |
+| --- | --- |
+| `cd notes` | 지금 폴더 안의 notes로 들어가요(상대 경로) |
+| `cd ..` | 한 칸 위로 올라가요 |
+| `cd ~/practice/notes` | 홈 폴더에서 출발해요. 어디서 쳐도 같은 곳이에요 |
+| `cd ~` | 홈 폴더로 가요 |
+
+### 5. 옮기고 지우기
 
 ```bash
-mv memo.md notes/         # 옮기기
-cp notes/memo.md plan.md  # 복사하기
-mv plan.md todo.md        # 이름 바꾸기
-rm todo.md                # 파일 지우기
-rm -r notes               # 폴더 지우기
+mv memo.md notes/
+cp notes/memo.md plan.md
+mv plan.md todo.md
+rm todo.md
+rm -r notes
 ls
 ```
 
-### 5. 숨김 파일 보기
+| 명령 | 하는 일 |
+| --- | --- |
+| `mv memo.md notes/` | 파일을 notes 안으로 옮겨요 |
+| `cp notes/memo.md plan.md` | 복사본을 만들어요. 원본은 남아요 |
+| `mv plan.md todo.md` | 이름을 바꿔요 |
+| `rm todo.md` | 파일을 지워요 |
+| `rm -r notes` | 폴더와 그 안의 memo.md까지 지워요 |
+
+마지막 `ls`에는 실습 3에서 만든 `shopping.md`만 남아요.
+
+### 6. 숨김 파일 보기
+
+이름이 점(.)으로 시작하는 파일을 하나 만들고 `ls`와 `ls -a`를 견줘요. `.secret.md`는 어느 쪽에 나올까요?
 
 ```bash
-ls -a                     # 점(.)으로 시작하는 숨김 파일까지
-ls -al                    # 숨김까지 자세히. 맨 앞이 d면 폴더, -면 파일
+touch .secret.md
+ls
+ls -a
+ls -al
 ```
+
+| 명령 | 볼 것 |
+| --- | --- |
+| `ls` | `shopping.md`만 나와요 |
+| `ls -a` | `.`, `..`, `.secret.md`, `shopping.md`가 나와요 |
+| `ls -al` | 한 줄에 하나씩 자세히 나와요. 맨 앞 글자가 `d`면 폴더, `-`면 파일이에요 |
 
 > **주의** `rm`은 휴지통을 거치지 않아요. 지우기 전에 `pwd`와 `ls`로 위치와 이름을 확인해요.
 >
@@ -147,7 +247,8 @@ ls -al                    # 숨김까지 자세히. 맨 앞이 d면 폴더, -면
 | `cd 경로` | 옮겨 가기 |
 | `mkdir 이름` | 폴더 만들기 |
 | `touch 이름` | 빈 파일 만들기 |
-| `echo "글" > 파일` | 파일에 글 쓰기 |
+| `echo "글" > 파일` | 파일을 비우고 글 쓰기 |
+| `echo "글" >> 파일` | 파일 끝에 한 줄 더하기 |
 | `cat 파일` | 파일 내용 보기 |
 | `mv 원래 새것` | 옮기기, 이름 바꾸기 |
 | `cp 원래 새것` | 복사하기 |
@@ -180,13 +281,13 @@ linux-terminal-slides.pdf   슬라이드 PDF
 
 폴더 지도가 나오는 장면(`tree-map`, `s*`, `paths`, `special`, `err-*`)은 `gen_scenes.py`, 목차·왜·프롬프트·경고·단축키·요약 장(`toc`, `why`, `prompt`, `warn`, `warn-rf`, `keys`, `cheatsheet`)은 `gen_pages.py`를 고친 뒤 다시 만들어요. 표지(`cover`)와 마크다운 장(`markdown`)은 `slides/`에서 바로 고쳐요.
 
-검사, HTML, PDF를 만드는 공용 도구(`check.js`, `build_player.js`, `export.js`)는 맨 위 [tools/](../tools)에 한 벌만 있어요. 명령은 이 폴더에서 쳐요.
+검사, HTML, PDF를 만드는 공용 도구(`check.js`, `build_player.js`, `export.js`)는 맨 위 [tools/](../tools)에 한 벌만 있어요. 명령은 이 폴더에서 쳐요. `check.js`는 Playwright가 필요하고, 끝에 장 이름을 붙이면 그 장만 검사해요.
 
 ```bash
 python3 tools/gen_scenes.py slides
 python3 tools/gen_pages.py slides
-node ../tools/check.js slides shots                              # 전체 검사 (Playwright 필요)
-node ../tools/check.js slides shots s12-mv                       # 특정 장만
+node ../tools/check.js slides shots
+node ../tools/check.js slides shots s12-mv
 node ../tools/build_player.js slides linux-terminal-slides.html
 node ../tools/export.js slides linux-terminal-slides.pdf
 ```

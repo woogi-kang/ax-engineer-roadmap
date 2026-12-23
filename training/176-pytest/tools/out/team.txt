@@ -1,0 +1,33 @@
+$ uv run pytest -q
+......FF.                                                                [100%]
+=================================== FAILURES ===================================
+__________________________ test_same_menu_is_added_up __________________________
+
+    def test_same_menu_is_added_up():
+        orders = [("라떼", 5000, 1), ("모카", 5500, 1), ("라떼", 5000, 2)]
+>       assert sales_by_menu(orders) == {"라떼": 15000, "모카": 5500}
+E       AssertionError: assert {'라떼': 10000, '모카': 5500} == {'라떼': 15000, '모카': 5500}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Differing items:
+E         {'라떼': 10000} != {'라떼': 15000}
+E         Use -v to get more diff
+
+test_report.py:6: AssertionError
+____________________________ test_same_amount_stays ____________________________
+
+    def test_same_amount_stays():
+>       assert at_least({"라떼": 5000, "모카": 5500}, 5500) == {"모카": 5500}
+E       AssertionError: assert {} == {'모카': 5500}
+E         
+E         Right contains 1 more item:
+E         {'모카': 5500}
+E         Use -v to get more diff
+
+test_report.py:10: AssertionError
+=========================== short test summary info ============================
+FAILED test_report.py::test_same_menu_is_added_up - AssertionError: assert {'라떼': 10000, '모카': 5500} == {'라떼': 15000, '모...
+FAILED test_report.py::test_same_amount_stays - AssertionError: assert {} == {'모카': 5500}
+2 failed, 7 passed in 0.01s
+$ echo $?
+1

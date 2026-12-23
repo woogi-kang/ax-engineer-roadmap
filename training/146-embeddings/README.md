@@ -29,7 +29,9 @@
 | `sum(x * x for x in a)` (컴프리헨션과 같은 결과) | 파이썬 프로그래밍 12·17강 |
 | 낱말 검색의 한계 | 1강 |
 
-임베딩 모델을 받아요. `qwen3-embedding:0.6b`는 한국어를 포함한 여러 언어를 다루는 임베딩 모델이에요(약 640MB). 1과목에서 쓴 대화 모델과 같은 Qwen3 집안이지만 하는 일이 달라요.
+파일은 [1강](../145-why-rag#파일을-놓는-자리)에서 정한 대로 둬요. `llm-cafe` 안에 `src`와 `data`를 나란히 두고, `llm-cafe` 폴더에서 `uv run src/파일.py`로 쳐요.
+
+임베딩 모델을 받아요. `qwen3-embedding:0.6b`는 한국어를 포함한 여러 언어를 다루는 임베딩 모델이에요(약 640MB). LLM API와 프롬프팅 과목에서 쓴 대화 모델과 같은 Qwen3 집안이지만 하는 일이 달라요.
 
 ```bash
 ollama pull qwen3-embedding:0.6b
@@ -66,7 +68,7 @@ ollama pull qwen3-embedding:0.6b
 
 ## 실습
 
-[src/embed.py](./src/embed.py)와 [src/similarity.py](./src/similarity.py)를 프로젝트 폴더에 복사해요.
+[src/embed.py](./src/embed.py)와 [src/similarity.py](./src/similarity.py)를 받아 `llm-cafe`의 `src` 폴더에 넣어요.
 
 ### 1. 문장 하나를 벡터로
 
@@ -80,7 +82,7 @@ print("앞 다섯 개:", vector[:5])
 ```
 
 ```bash
-uv run embed.py
+uv run src/embed.py
 ```
 
 ```
@@ -100,10 +102,40 @@ def cosine(a: list[float], b: list[float]) -> float:
     return dot / (size_a * size_b)
 ```
 
+`src/similarity.py`에 들어 있는 함수예요. 문장을 넣기 전에 숫자 두 개짜리 벡터로 먼저 재 봐요. `src` 폴더에 `try_cosine.py`를 만들어요.
+
+```python
+from similarity import cosine
+
+print(cosine([3, 4], [6, 8]))
+print(cosine([3, 4], [4, 3]))
+print(cosine([1, 0], [0, 1]))
+print(cosine([1, 0], [-1, 0]))
+```
+
+실행하기 전에 네 값이 1, 0, -1 중 어디에 가까울지 골라 보고 돌려요. 모델을 부르지 않아서 바로 끝나요.
+
+```bash
+uv run src/try_cosine.py
+```
+
+```
+1.0
+0.96
+0.0
+-1.0
+```
+
+- `[6, 8]`은 `[3, 4]`를 두 배로 늘인 화살표예요. 길이가 달라도 같은 쪽을 가리켜서 1이에요.
+- `[4, 3]`은 조금 벌어져서 0.96이에요.
+- `[1, 0]`과 `[0, 1]`은 직각이라 0, `[-1, 0]`은 반대쪽이라 -1이에요.
+
+`similarity.py`에서 모델을 부르는 줄은 `if __name__ == "__main__":` 아래에 있어요. 그래서 `cosine()`만 불러와 쓸 때는 실행되지 않아요(파이썬 프로그래밍 17강).
+
 ### 3. 질문마다 가까운 문장 세 개
 
 ```bash
-uv run similarity.py
+uv run src/similarity.py
 ```
 
 ```
@@ -135,12 +167,13 @@ uv run similarity.py
 | `ollama.embed(model="qwen3-embedding:0.6b", input=[문장, …])` | 문장 여러 개를 한 번에 벡터로 |
 | `response.embeddings[0]` | 첫 문장의 벡터(숫자 리스트) |
 | `cosine(a, b)` | 두 벡터의 코사인 유사도 |
+| `from similarity import cosine` | 만들어 둔 함수만 불러다 써요 |
 
 ## 문제 해결
 
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
-| `ollama._types.ResponseError: model 'qwen9-embedding:0.6b' not found (status code: 404)` | 임베딩 모델을 받지 않았어요 | `ollama pull qwen3-embedding:0.6b` |
+| `ollama._types.ResponseError: model 'qwen9-embedding:0.6b' not found (status code: 404)` | 모델 이름을 잘못 쳤거나 모델을 받지 않았어요. 여기서는 `qwen3`을 `qwen9`로 쳤어요 | 코드의 이름을 `ollama list`에 나온 이름과 맞춰 봐요. 이름이 맞는데 목록에 없으면 `ollama pull qwen3-embedding:0.6b`로 받아요 |
 | `` ollama._types.ResponseError: This server does not support embeddings. Start it with `--embeddings` (status code: 501) `` | 대화 모델(`qwen3:4b-instruct-2507-q4_K_M`)에 `embed()`를 불렀어요 | 임베딩은 `qwen3-embedding:0.6b`로 만들어요 |
 | 저장해 둔 벡터와 점수가 이상하게 낮아요 | 저장할 때와 질문할 때 임베딩 모델이 달라요 | 같은 모델로 다시 만들어요 |
 

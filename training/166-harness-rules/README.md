@@ -62,7 +62,7 @@
 
 Claude Code를 설치해요. 공식 설치 방법은 macOS `brew install --cask claude-code`, Windows `winget install Anthropic.ClaudeCode`예요.
 
-Claude Code는 시스템 프롬프트와 도구 설명만으로 수천에서 만 토큰을 넘게 써요. Ollama의 기본 대화 창으로는 모자라서, 대화 창을 32K로 늘린 모델을 하나 만들어요. 빈 폴더에 `Modelfile`을 만들어요.
+Claude Code는 시스템 프롬프트와 도구 설명만으로 수천에서 만 토큰을 넘게 써요. Ollama의 기본 대화 창(그래픽 메모리가 24GiB보다 적은 컴퓨터에서 4,096토큰)으로는 모자라서, 대화 창을 32K로 늘린 모델을 하나 만들어요. 빈 폴더에 `Modelfile`을 만들어요.
 
 ```
 FROM qwen3:4b-instruct-2507-q4_K_M
@@ -93,20 +93,31 @@ ollama launch claude --model qwen3-4b-32k
 claude -p "질문" --model qwen3-4b-32k --tools Read,Bash --output-format stream-json --verbose | uv run show_run.py
 ```
 
-`show_run.py`는 에이전트가 부른 도구(`[도구]`), 받은 결과(`[결과]`), 마지막 답(`[답]`), 모델을 부른 횟수와 마지막 요청의 입력 토큰 수(`[기록]`)만 찍어요.
+`show_run.py`는 에이전트가 부른 도구(`[도구]`), 받은 결과(`[결과]`), 마지막 답(`[답]`), 주고받은 횟수와 입력 토큰 합계(`[기록]`)만 찍어요.
+
+- 입력 합계는 모델을 부를 때마다 보낸 토큰을 모두 더한 값이에요. 모델을 한 번만 불렀으면 요청 하나의 크기와 같아요. 여러 번 불렀으면 대화 창이 그만큼 찬 것이 아니에요.
+- 주고받기는 도구 결과를 받은 횟수에 1을 더한 값이에요. 도구 둘을 한꺼번에 부르면 모델을 부른 횟수보다 커요.
+- 요청마다 얼마를 보냈는지 보려면 명령에 `--include-partial-messages`를 더해요. 맨 끝에 `[요청]` 줄이 나와요. 이 강의의 출력은 이 옵션 없이 받아서 합계만 있어요.
 
 ### 1. 규칙 없이, 규칙 넣고
 
-[project](./project) 폴더를 `~/cafe-app`으로 복사해요. [project/main.py](./project/main.py)는 라떼 두 잔과 아메리카노 한 잔의 합계를 찍어요. 규칙 파일 없이 부탁해요.
+이 강의 폴더에서 [project](./project) 폴더를 `~/cafe-app`으로 복사하고, 결과를 줄여 줄 `show_run.py`와 3절에서 쓸 `add_menu.py`도 그 안에 넣어요.
 
 ```bash
+cp -r project ~/cafe-app
+cp src/show_run.py src/add_menu.py ~/cafe-app/
 cd ~/cafe-app
+```
+
+[project/main.py](./project/main.py)는 라떼 두 잔과 아메리카노 한 잔의 합계를 찍어요. 규칙 파일 없이 부탁해요.
+
+```bash
 claude -p "현재 폴더의 main.py를 실행하고, 출력된 합계를 알려 주세요." --model qwen3-4b-32k \
   --tools Read,Bash --allowedTools "Bash(uv run *)" "Bash(python *)" "Bash(python3 *)" \
   --output-format stream-json --verbose | uv run show_run.py
 ```
 
-`--allowedTools`는 묻지 않고 실행해도 되는 명령이에요. `uv run`과 `python` 둘 다 열어 두고, 에이전트가 무엇을 고르는지 봐요.
+`--allowedTools`는 묻지 않고 실행해도 되는 명령이에요. `uv run`과 `python` 둘 다 열어 두고, 에이전트가 무엇을 고르는지 봐요. 별표(`*`)를 붙이면 어떤 파이썬 코드든 묻지 않고 돌아요. 지금은 연습 폴더라서 넓게 열었어요. 내 프로젝트에서는 3강처럼 명령 하나까지 좁혀요.
 
 ```
 [시작] 쓸 수 있는 도구 2개
@@ -115,10 +126,14 @@ claude -p "현재 폴더의 main.py를 실행하고, 출력된 합계를 알려 
 [도구] Bash {"command": "python3 main.py"}
 [결과] 13000
 [답] `main.py` 파일을 실행한 결과로 출력된 합계는 **13000**입니다.
-[기록] 모델 호출 3번, 마지막 입력 10,987토큰
+[기록] 주고받기 3번, 입력 합계 10,987토큰
 ```
 
 에이전트는 `python3 main.py`를 골랐고, 숫자는 쉼표 없이 "13000"으로 답했어요. 이제 [project/CLAUDE.md.example](./project/CLAUDE.md.example)을 `CLAUDE.md`로 복사하고 같은 명령을 다시 실행해요.
+
+```bash
+cp CLAUDE.md.example CLAUDE.md
+```
 
 ```markdown
 # 카페 주문 계산기
@@ -135,17 +150,23 @@ claude -p "현재 폴더의 main.py를 실행하고, 출력된 합계를 알려 
 [도구] Bash {"command": "uv run main.py", "timeout": 30000}
 [결과] 13000
 [답] The sum of the order is 13,000원.
-[기록] 모델 호출 3번, 마지막 입력 11,584토큰
+[기록] 주고받기 3번, 입력 합계 11,584토큰
 ```
 
-- 이번에는 `uv run main.py`로 실행했고, 금액도 "13,000원"으로 썼어요. 규칙 세 줄 가운데 두 줄이 지켜졌어요.
+- 이번에는 `uv run main.py`로 실행했고, 금액도 "13,000원"으로 썼어요. 규칙 세 줄 가운데 두 줄대로 나왔어요.
+- 그런데 규칙에 적은 예시 금액이 이 주문의 합계와 같은 13,000원이에요. 규칙을 따른 건지 예시를 베낀 건지는 이 실행만으로 알 수 없어요. `CLAUDE.md`의 예시를 "9,500원"으로 바꾸고 다시 돌려 봐요. 예시는 실제 답과 다른 값으로 적어요.
+- 입력 합계 11,584는 모델을 세 번 부르며 보낸 토큰을 더한 값이에요. 요청 하나는 평균 3,861토큰쯤이에요.
 - 해요체 규칙은 놓쳤어요. 답이 아예 영어로 나왔어요. 작은 모델일수록 이런 일이 잦지만, 큰 모델도 대화가 길어지면 규칙을 잊어요.
 - 규칙 파일은 부탁이에요. 꼭 지켜야 하는 것(지우면 안 되는 파일, 실행하면 안 되는 명령)은 3강의 권한과 훅으로 강제해요.
 - 같은 명령을 다시 돌리면 결과가 달라질 수 있어요. 앞선 시험에서는 규칙이 있는데도 `main.py`를 읽기만 하고 머릿속으로 계산한 적도 있었어요.
 
 ### 2. 규칙 파일은 정말 들어갈까
 
-도구를 하나도 주지 않고(`--tools ""`) 물으면, 모델은 파일을 열어 볼 수 없어요. 그래도 규칙대로 답한다면 규칙 파일이 처음부터 대화 창에 들어 있다는 뜻이에요. 먼저 규칙 파일이 없는 폴더에서 물어요.
+도구를 하나도 주지 않고(`--tools ""`) 물으면, 모델은 파일을 열어 볼 수 없어요. 그래도 규칙대로 답한다면 규칙 파일이 처음부터 대화 창에 들어 있다는 뜻이에요. 먼저 `CLAUDE.md`를 지우고 물어요. 원본은 `CLAUDE.md.example`에 남아 있어요.
+
+```bash
+rm CLAUDE.md
+```
 
 ```bash
 claude -p "이 프로젝트에서 파이썬 파일은 어떤 명령으로 실행해요? 규칙에 적힌 대로 알려 주세요." \
@@ -178,27 +199,31 @@ python3.10 filename.py
 ⚠️ **주의**: 파이썬 파일을 실행할 때는 그 파일이 안전한지, 보안 상 문제를 일으키지 않을지 확인해야 합니다. 특히 제어되지 않은 코드나 외부 입력을 처리하는 파일은 위험할 수 있습니다.
 
 > 이 정보는 일반적인 파이썬 실행 방식에 기반한 안전한 지침입니다. 규칙에 따라, 파이썬 파일을 실행하는 명령어를 위와 같이 알려드립니다.
-[기록] 모델 호출 1번, 마지막 입력 1,812토큰
+[기록] 주고받기 1번, 입력 합계 1,812토큰
 ```
 
-규칙이 없으니 흔한 `python filename.py`를 길게 설명했어요. 마지막 줄의 "규칙에 따라"는 질문의 말을 따라 한 거예요. 이번에는 같은 내용을 `CLAUDE.md` 없이 `AGENTS.md`에만 적고 물어요.
+규칙이 없으니 흔한 `python filename.py`를 길게 설명했어요. 마지막 줄의 "규칙에 따라"는 질문의 말을 따라 한 거예요. 이번에는 같은 내용을 `CLAUDE.md` 없이 `AGENTS.md`에만 적고, 위의 `claude -p` 명령을 다시 실행해요.
 
-```
-[시작] 쓸 수 있는 도구 0개
-[답] 파이썬 파일은 `uv run 파일이름`으로 실행해요.
-[기록] 모델 호출 1번, 마지막 입력 1,965토큰
-```
-
-마지막으로 `AGENTS.md`는 그대로 두고, `CLAUDE.md`에는 한 줄만 적어요.
-
-```markdown
-@AGENTS.md
+```bash
+cp CLAUDE.md.example AGENTS.md
 ```
 
 ```
 [시작] 쓸 수 있는 도구 0개
 [답] 파이썬 파일은 `uv run 파일이름`으로 실행해요.
-[기록] 모델 호출 1번, 마지막 입력 1,994토큰
+[기록] 주고받기 1번, 입력 합계 1,965토큰
+```
+
+마지막으로 `AGENTS.md`는 그대로 두고, `CLAUDE.md`에는 `@AGENTS.md` 한 줄만 적어요. 그리고 같은 명령을 한 번 더 실행해요.
+
+```bash
+echo "@AGENTS.md" > CLAUDE.md
+```
+
+```
+[시작] 쓸 수 있는 도구 0개
+[답] 파이썬 파일은 `uv run 파일이름`으로 실행해요.
+[기록] 주고받기 1번, 입력 합계 1,994토큰
 ```
 
 - 둘 다 규칙대로 `uv run 파일이름`이라고 답했어요. Claude Code는 `CLAUDE.md`가 없으면 `AGENTS.md`를 읽고, `CLAUDE.md` 안의 `@파일이름`은 그 파일을 불러와 함께 넣어요.
@@ -207,30 +232,49 @@ python3.10 filename.py
 
 ### 3. 대화 창을 얼마나 차지할까
 
-같은 인사말을 세 가지 설정으로 보내고 `[기록]`의 입력 토큰을 비교해요. 셋 다 1절의 세 줄 규칙이 있는 폴더예요.
+같은 인사말을 세 가지 설정으로 보내고 `[기록]`의 입력 합계를 비교해요. 모델을 한 번만 불러서 합계가 곧 요청 하나의 크기예요. 셋 다 1절의 세 줄 규칙이 있는 폴더라서, 먼저 규칙 파일을 1절처럼 되돌려요.
 
-도구 없이(`--tools ""`)
+```bash
+rm AGENTS.md
+cp CLAUDE.md.example CLAUDE.md
+```
+
+첫째는 도구 없이 보내요(`--tools ""`).
+
+```bash
+claude -p "안녕하세요. 한 문장으로 인사해 주세요." --model qwen3-4b-32k --tools "" \
+  --output-format stream-json --verbose | uv run show_run.py
+```
 
 ```
 [시작] 쓸 수 있는 도구 0개
 [답] 안녕하세요! 😊
-[기록] 모델 호출 1번, 마지막 입력 1,949토큰
+[기록] 주고받기 1번, 입력 합계 1,949토큰
 ```
 
-기본 도구를 모두 켜고(`--tools` 없이)
+둘째는 `--tools`를 빼서 기본 도구를 모두 켜요. 로컬 모델에서는 몇 분이 걸릴 수 있어요.
+
+```bash
+claude -p "안녕하세요. 한 문장으로 인사해 주세요." --model qwen3-4b-32k \
+  --output-format stream-json --verbose | uv run show_run.py
+```
 
 ```
 [시작] 쓸 수 있는 도구 22개
 [답] 안녕하세요! 😊
-[기록] 모델 호출 1번, 마지막 입력 11,897토큰
+[기록] 주고받기 1번, 입력 합계 11,897토큰
 ```
 
-도구 없이, 대신 `CLAUDE.md` 뒤에 메뉴 설명 300줄을 붙이고
+셋째는 [src/add_menu.py](./src/add_menu.py)로 `CLAUDE.md` 뒤에 메뉴 설명 300줄을 붙이고, 첫째 명령을 그대로 다시 실행해요.
+
+```bash
+uv run add_menu.py
+```
 
 ```
 [시작] 쓸 수 있는 도구 0개
 [답] 안녕하세요! 😊
-[기록] 모델 호출 1번, 마지막 입력 12,946토큰
+[기록] 주고받기 1번, 입력 합계 12,946토큰
 ```
 
 | 설정 | 입력 토큰 |
@@ -238,6 +282,8 @@ python3.10 filename.py
 | 도구 0개, 규칙 3줄 | 1,949 |
 | 도구 22개, 규칙 3줄 | 11,897 |
 | 도구 0개, 규칙 3줄 + 300줄 | 12,946 |
+
+다 봤으면 `cp CLAUDE.md.example CLAUDE.md`로 세 줄 규칙만 남겨요.
 
 - 답은 셋 다 같은 "안녕하세요! 😊"인데, 보낸 토큰은 여섯 배 넘게 차이 나요. 기본 도구 22개의 설명만으로 1만 토큰 가까이 들어요.
 - 300줄짜리 규칙 파일은 도구 22개보다 더 커요. 규칙 파일은 질문할 때마다 다시 들어가서, 길면 길수록 매번 돈(클라우드 모델)이나 시간(로컬 모델)이 들고 정작 읽어야 할 코드가 들어갈 자리가 줄어요.
@@ -266,6 +312,7 @@ python3.10 filename.py
 | `--tools Read,Bash`, `--tools ""` | 쓸 수 있는 도구 정하기 |
 | `--allowedTools "Bash(uv run *)"` | 묻지 않고 실행할 명령 |
 | `--output-format stream-json --verbose` | 실행 기록을 JSON 줄로 받기 |
+| `--include-partial-messages` | 요청마다 보낸 입력 토큰까지 받기 |
 | `CLAUDE.md`, `AGENTS.md`, `@AGENTS.md` | 규칙 파일, 공통 규칙, 불러오기 |
 | `/context`, `/compact` | 대화 창 보기, 요약하기 (대화형) |
 
@@ -274,7 +321,8 @@ python3.10 filename.py
 | 메시지·증상 | 원인 | 해결 |
 | --- | --- | --- |
 | `Claude Code doesn't recognize the model "qwen3-4b-32k", so it assumes a context window of 1m tokens.` | Claude Code가 모르는 모델 이름이라 대화 창 크기를 짐작했어요 | 실습에는 문제없어요. 맞추려면 `CLAUDE_CODE_MAX_CONTEXT_TOKENS=32768`을 정하는데, 그러면 작은 창이라 요약이 자주 일어나 느려져요 |
-| 답이 엉뚱하거나 도구를 안 불러요 | Ollama 기본 대화 창이 작아서 앞부분이 잘렸어요 | `num_ctx`를 늘린 모델로 실행해요(0절) |
+| `request (… tokens) exceeds the available context size` 오류가 나요 | 시스템 프롬프트와 도구 설명, 질문이 대화 창보다 커요 | `num_ctx`를 늘린 모델로 실행해요(0절) |
+| 답이 엉뚱하거나 도구를 안 불러요 | 도구 결과가 쌓여 대화 창을 넘으면 Ollama가 시스템 프롬프트와 마지막 말은 남기고 그 사이의 오래된 말부터 빼요. 맨 처음 부탁과 `CLAUDE.md` 규칙은 첫 말에 있어서 먼저 빠져요 | `ollama ps`의 `CONTEXT` 칸을 보고, `num_ctx`를 늘린 모델로 실행해요(0절) |
 | 한 번 묻는 데 몇 분이 걸려요 | 기본 도구 설명이 1만 토큰을 넘어요 | `--tools`로 필요한 도구만 켜요 |
 | `Claude requested permissions to read from … but you haven't granted it yet.` | 그 폴더를 읽을 권한을 받지 못했어요. `claude -p`에서는 물어볼 사람이 없어 거절돼요 | 프로젝트 폴더 안에서 실행하고, 필요하면 `--allowedTools`나 3강의 `settings.json`으로 열어요 |
 | 규칙을 적었는데 안 지켜요 | 규칙 파일은 부탁이에요 | 규칙을 짧고 구체적으로 고치고, 꼭 지킬 것은 3강의 권한과 훅으로 막아요 |
@@ -285,16 +333,19 @@ python3.10 filename.py
 <summary>출력 채우기와 파일 구조</summary>
 
 ```bash
-python3 tools/gen_responses.py          # 전부, 클라우드 작업 컴퓨터에서 약 15분
-python3 tools/gen_responses.py 166-02   # 한 칸만 다시
+python3 tools/gen_responses.py
+python3 tools/gen_responses.py 166-02
 python3 ../tools/fill_llm_responses.py 166-harness-rules
 ```
 
+- 번호 없이 돌리면 전부(클라우드 작업 컴퓨터에서 약 15분), 번호를 주면 그 칸만 다시 받아요.
 - 출력은 2026-12-21 클라우드 작업 컴퓨터(CPU 4개, 메모리 15GB)에서 받았어요. Claude Code 2.1.353, Ollama 0.40.25 컨테이너, 모델 파일은 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`에 `num_ctx 32768`을 붙인 `qwen3-4b-32k`예요. 도구 두 개로 한 번 묻는 데 1분 안팎, 기본 도구 22개는 수 분이 걸렸어요.
 - `gen_responses.py`는 Claude Code를 로그인 정보가 없는 빈 HOME 폴더로 실행해요. Anthropic 계정, 구독, API 키를 쓰지 않았다는 것을 보장하려는 거예요. 빈 HOME을 프로젝트 폴더와 같은 임시 폴더 아래에 두었을 때는 Read 도구가 계속 거절돼서(문제 해결 넷째 줄) 따로 뒀어요.
 - Claude Code는 요청에 `temperature`를 따로 주지 않아서 실행마다 결과가 달라요. 166-02는 첫 실행에서 권한 문제로 실패해서 다시 받았고, 그 전 시험에서는 규칙이 있어도 `uv run` 없이 읽기만 한 결과가 나왔어요. 덱에는 받은 결과를 그대로 옮기고 "여러분 화면은 다를 수 있다"고 적어요.
 - `CLAUDE_CODE_MAX_CONTEXT_TOKENS=32768`을 정하고 기본 도구로 실행했을 때는 첫 답 뒤에 자동 요약이 돌아 17분 넘게 걸렸어요. 그래서 실습은 이 변수를 정하지 않고 `--tools`로 도구를 줄여요.
 - 작은 로컬 모델은 Claude 모델보다 규칙과 도구 사용이 훨씬 자주 흔들려요. 번외 덱의 Claude 모델 실행 장면과 나란히 보여 주면 "같은 하네스, 다른 모델"을 비교할 수 있어요.
+- 대화 창이 넘칠 때의 동작은 Ollama 0.40.25와 그 안의 llama.cpp b13494 소스, `qwen3:4b-instruct-2507-q4_K_M`의 템플릿으로 확인했어요(2026-12-22). 창을 실제로 넘겨 보지는 않았어요. `CLAUDE.md`가 시스템 프롬프트가 아니라 첫 사용자 메시지로 들어가는 것은 Claude Code 문서 "How Claude remembers your project"에서 봤어요.
+- `[기록]`의 두 숫자는 마지막 `result` 줄의 `num_turns`와 `usage`예요. `usage`는 메인이 보낸 요청을 모두 더한 값이고(Claude Agent SDK 문서 "Track cost and usage", 2026-12-22 확인), 가짜 응답 서버로 요청 수와 견줘 봤어요.
 - 대화 창 요약 뒤 다시 읽는 파일 목록은 Claude Code 문서 "Explore the context window"의 "What survives compaction" 표에서 확인했어요(2026-12-21).
 - 사용자 폴더의 `~/.claude/CLAUDE.md`, `.claude/rules/`, 하위 폴더의 `CLAUDE.md`, 자동 메모리는 다루지 않아요.
 
@@ -303,12 +354,12 @@ python3 ../tools/fill_llm_responses.py 166-harness-rules
 ```bash
 python3 tools/gen_slides_extra.py
 python3 tools/gen.py slides
-python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
+python3 ../tools/blindcheck.py slides
 node ../tools/build_player.js slides harness-rules-slides.html
 node ../tools/export.js slides harness-rules-slides.pdf
 ```
 
-- 17쪽의 칸별 숫자(도구 설명 +9,948, 규칙 300줄 +10,997)는 실행끼리의 차이로 어림한 값이고, 18·19쪽의 띠는 흐름을 보여 주는 그림이에요(18쪽의 11,584만 실제 기록). 3쪽 말풍선과 21·22쪽의 `docs/menu.md`, 폴더 구조는 설명용 예시예요.
+- 17쪽의 칸별 숫자(도구 설명 +9,948, 규칙 300줄 +10,997)는 실행끼리의 차이로 어림한 값이고, 18·19쪽의 띠는 흐름을 보여 주는 그림이에요(18쪽의 11,584는 세 요청의 입력을 더한 실제 기록). 3쪽 말풍선과 21·22쪽의 `docs/menu.md`, 폴더 구조는 설명용 예시예요.
 
 </details>
 

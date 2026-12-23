@@ -25,12 +25,14 @@
 | 할 일 | 강의 |
 | --- | :---: |
 | `docker run -e -p -v`, PostgreSQL 컨테이너, `psql` | Docker와 데이터베이스 6강 |
-| `CREATE TABLE`, `INSERT`, `SELECT` | Docker와 데이터베이스 4~6강 |
-| `with` 문 | FastAPI 1강 |
+| `CREATE TABLE`, `INSERT`, `SELECT`, `ORDER BY`, `LIMIT` | SQL 1강 |
+| `psycopg.connect()`, `%s`, `with` 블록 | SQL 9강 |
 | `ollama.embed()`, 코사인 유사도 | 2강 |
 | `split_paragraphs()`, 꼬리표 | 3강 |
 
-Docker와 데이터베이스 6강의 `pg` 컨테이너가 켜져 있으면 5432번 포트가 겹쳐요. `docker stop pg`로 먼저 꺼 둬요.
+파일은 [1강](../145-why-rag#파일을-놓는-자리)에서 정한 대로 둬요. `llm-cafe` 안에 `src`와 `data`를 나란히 두고, `llm-cafe` 폴더에서 `uv run src/파일.py`로 쳐요.
+
+5432번 포트는 한 컨테이너만 쓸 수 있어요. `docker ps`의 PORTS 칸에 5432가 보이면(Docker와 데이터베이스 6강의 `pg`나 7강과 SQL 과목의 `my-pg`) `docker stop 이름`으로 먼저 꺼 둬요.
 
 ## 구성
 
@@ -60,7 +62,7 @@ Docker와 데이터베이스 6강의 `pg` 컨테이너가 켜져 있으면 5432�
 
 ## 실습
 
-이 강의 폴더의 [src](./src)와 [data/manual](./data/manual)을 프로젝트 폴더에 복사해요. `chunks.py`는 3강의 `split_paragraphs()`에 매뉴얼 전체를 읽는 `all_chunks()`를 더한 파일이에요.
+[src](./src)의 파일을 받아 `llm-cafe`의 `src` 폴더에 넣어요. `data`는 1강에서 받은 것을 그대로 쓰고, 없으면 [data](./data)를 받아 `src` 옆에 둬요. `chunks.py`는 3강 것을 덮어써요. 3강의 `split_paragraphs()`에 매뉴얼 전체를 읽는 `all_chunks()`를 더하고 `split_fixed()`를 뺀 파일이라, 덮어쓴 뒤에는 3강의 `compare.py`가 돌지 않아요.
 
 ### 1. pgvector 켜기
 
@@ -69,6 +71,11 @@ pgvector 개발진이 올린 이미지 `pgvector/pgvector:pg18`을 써요. 공�
 ```bash
 docker run -d --name vdb -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 \
   -v vdb-data:/var/lib/postgresql pgvector/pgvector:pg18
+```
+
+처음 켤 때는 데이터베이스를 준비하느라 몇 초 걸려요. `docker logs vdb`의 마지막 줄이 `database system is ready to accept connections`이면 들어가요.
+
+```bash
 docker exec -it vdb psql -U postgres
 ```
 
@@ -132,7 +139,7 @@ INSERT 0 3
 (2 rows)
 ```
 
-벡터는 `'[숫자, 숫자, 숫자]'` 모양의 글자로 넣어요. 끝의 두 줄은 이 강의에서 처음 써요. `ORDER BY distance`는 거리가 작은 줄부터 세우고, `LIMIT 2`는 앞에서 두 줄만 가져와요.
+벡터는 `'[숫자, 숫자, 숫자]'` 모양의 글자로 넣어요. 끝의 두 줄은 SQL 1강에서 쓴 `ORDER BY`와 `LIMIT`이에요. 이번에는 표에 있던 칸 대신 방금 잰 거리로 줄을 세워요. `ORDER BY distance`는 거리가 작은 줄부터 세우고, `LIMIT 2`는 앞에서 두 줄만 가져와요.
 
 두 거리를 나란히 보면 순서는 같고 숫자 크기만 달라요.
 
@@ -167,7 +174,7 @@ ERROR:  expected 3 dimensions, not 2
 uv add ollama "psycopg[binary]" pgvector
 ```
 
-- `psycopg`는 파이썬에서 PostgreSQL에 붙는 패키지예요. `[binary]`를 붙이면 따로 설치할 것 없이 바로 써요.
+- `psycopg`는 SQL 9강에서 쓴, 파이썬에서 PostgreSQL에 붙는 패키지예요. `[binary]`를 붙이면 따로 설치할 것 없이 바로 써요.
 - `pgvector`는 파이썬의 벡터를 PostgreSQL의 `vector`로 바꿔 주는 패키지예요.
 
 [src/store.py](./src/store.py)의 가운데 부분이에요.
@@ -202,7 +209,7 @@ with psycopg.connect(DSN) as conn:
 - `register_vector(conn)`을 한 번 불러야 `Vector(...)`를 넣고 꺼낼 수 있어요.
 
 ```bash
-uv run store.py
+uv run src/store.py
 ```
 
 ```
@@ -229,7 +236,7 @@ def search(conn, question: str, k: int = 3) -> list[tuple]:
 ```
 
 ```bash
-uv run search.py
+uv run src/search.py
 ```
 
 ```
@@ -267,7 +274,7 @@ conn.execute("SET enable_seqscan = off")
 - 줄이 18개뿐이면 PostgreSQL은 인덱스보다 다 훑는 쪽(Seq Scan)을 골라요. 그게 더 빨라서예요. 연습이라 `SET enable_seqscan = off`로 훑기를 꺼서 인덱스를 쓰는지 봐요. 실제 서비스에서는 이 설정을 끄지 않아요.
 
 ```bash
-uv run explain.py
+uv run src/explain.py
 ```
 
 ```
@@ -304,9 +311,13 @@ Limit  (cost=1.46..1.47 rows=3 width=16)
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
 | `ERROR:  type "vector" does not exist` | 확장을 켜지 않았어요 | `CREATE EXTENSION vector;`를 먼저 실행해요 |
+| `ERROR:  extension "vector" is not available` | `postgres:18`처럼 pgvector가 없는 이미지로 켰어요 | `pgvector/pgvector:pg18` 이미지로 컨테이너를 다시 만들어요 |
 | `ERROR:  expected 3 dimensions, not 2` | 칸의 차원과 넣은 숫자 개수가 달라요. 임베딩 모델을 바꿨을 때 자주 나요 | 모델의 벡터 길이를 확인하고 표를 그 길이로 다시 만들어요 |
 | `psycopg.errors.UndefinedFunction: operator does not exist: vector <=> double precision[]` | 파이썬 리스트를 그대로 넘겨서 숫자 배열로 읽었어요 | `Vector(리스트)`로 감싸고 `register_vector(conn)`을 불러요 |
-| `Bind for 0.0.0.0:5432 failed: port is already allocated` | 6강의 `pg` 컨테이너가 5432번을 쓰고 있어요 | `docker stop pg` 뒤 다시 켜거나 `-p 5433:5432`로 바꾸고 `DSN`의 포트도 고쳐요 |
+| `store.py`에서 `IndexError: list index out of range` | `data`가 `src` 옆에 없어서 매뉴얼을 하나도 못 읽고 조각이 0개예요 | `src`와 `data`를 `llm-cafe` 안에 나란히 두고 다시 실행해요 |
+| ``error: Failed to spawn: `store.py` `` 아래에 `No such file or directory (os error 2)` | 명령에서 `src/`를 뺐어요. `src/store.py`라고 쳤는데도 나오면 지금 있는 폴더가 `llm-cafe`가 아니에요 | `llm-cafe` 폴더로 가서 `uv run src/store.py`로 쳐요 |
+| `Bind for 0.0.0.0:5432 failed: port is already allocated` | 다른 컨테이너(`pg`나 `my-pg`)가 5432번을 쓰고 있어요 | `docker ps`로 찾아 `docker stop 이름`으로 꺼요. 만들다 만 `vdb`를 `docker rm vdb`로 지우고 `docker run`을 다시 쳐요. 끌 수 없으면 `-p 5433:5432`로 켜고 `DSN`의 포트도 5433으로 고쳐요 |
+| `docker exec … psql`에서 `connection to server on socket … failed` | 데이터베이스가 아직 준비 중이에요 | 몇 초 기다렸다가 다시 쳐요. `docker logs vdb`로 준비됐는지 봐요 |
 | `psycopg.OperationalError: connection failed: … Connection refused` | `vdb` 컨테이너가 꺼져 있어요 | `docker start vdb` |
 | 인덱스를 만들었는데 `EXPLAIN`에 `Seq Scan`만 나와요 | 줄이 적어서 훑기가 더 빠르거나, 인덱스와 다른 거리 연산자로 찾았어요 | 줄 수가 적으면 그대로 둬요. 연산자와 `vector_…_ops`를 맞춰요 |
 

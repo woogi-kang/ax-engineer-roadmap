@@ -33,6 +33,17 @@ class GatewayRequest:
     target_endpoint: str = "internal://llm-gateway"
     telemetry_endpoint: str = "internal://audit-sink"
     policy_version: str = "policy-v3"
+    # Set by the server route, never by the caller. True only when the answer is decided by
+    # policy text alone. Per-user or per-customer answers must stay False (the default).
+    shared_answer: bool = False
+
+
+@dataclass(frozen=True)
+class CacheKey:
+    query_hash: str
+    required_role: str
+    roles: frozenset[str]
+    policy_version: str
 
 
 @dataclass(frozen=True)
@@ -76,11 +87,14 @@ def redact_korean_pii(text: str) -> RedactionResult:
 
 
 def detect_prompt_injection(text: str) -> str | None:
-    """Detect Korean/English prompt injection or tool poisoning patterns.
+    """Detect Korean/English prompt injection and tool-call injection in the user query.
+
+    This does not detect tool poisoning (instructions hidden in tool descriptions or
+    tool results); the gateway never sees that text.
 
     TODO:
     Return a non-empty violation label (e.g. 'prompt_injection_ko',
-    'prompt_injection_en', 'tool_poisoning') when detected, else None.
+    'prompt_injection_en', 'tool_call_injection') when detected, else None.
     """
     raise NotImplementedError("Lab 09 starter TODO: implement detect_prompt_injection()")
 
@@ -96,21 +110,34 @@ def check_egress_allowed(endpoint: str, allow_external_egress: bool) -> bool:
     - `https` to `intranet.internal` or `*.intranet.internal`
     Block all other endpoints (including `http://localhost.evil.com`,
     `http://127.0.0.1.attacker.com`, `https://intranet.internal.evil.com`,
-    and `http://localhost@evil.com`) when allow_external_egress=False.
+    `http://localhost@evil.com`, and `https://.intranet.internal` with an empty first label)
+    when allow_external_egress=False.
     """
     raise NotImplementedError("Lab 09 starter TODO: implement check_egress_allowed()")
 
 
+def build_cache_key(req: GatewayRequest, redacted: RedactionResult) -> CacheKey | None:
+    """Return the cache key, or None when the answer must not be cached.
+
+    TODO:
+    - Return None when `req.shared_answer` is False (per-user or per-customer answers).
+    - Return None when anything was redacted: two different phone numbers become the same text.
+    - Otherwise fill CacheKey with the hash of the redacted query, `required_role`,
+      ALL of the user's roles (not just `required_role`), and `policy_version`.
+    """
+    raise NotImplementedError("Lab 09 starter TODO: implement build_cache_key()")
+
+
 class RBACResponseCache:
-    """Role-scoped response cache that re-validates user roles on every cache lookup."""
+    """Response cache that re-validates the user's current roles on every lookup."""
 
     def __init__(self) -> None:
-        self._store: dict[tuple[str, str], str] = {}
+        self._store: dict[CacheKey, str] = {}
 
-    def put(self, query_hash: str, role_scope: str, answer: str) -> None:
+    def put(self, key: CacheKey, answer: str) -> None:
         raise NotImplementedError("Lab 09 starter TODO: implement RBACResponseCache.put()")
 
-    def get(self, query_hash: str, user: UserContext, required_role: str) -> str | None:
+    def get(self, key: CacheKey, user: UserContext) -> str | None:
         raise NotImplementedError("Lab 09 starter TODO: implement RBACResponseCache.get()")
 
 
@@ -149,11 +176,13 @@ class EnterpriseSecurityGateway:
 
         TODO:
         1. Redact Korean PII first.
-        2. Block prompt injection / tool poisoning with status="BLOCKED", security_violation=True.
+        2. Block prompt injection / tool-call injection with status="BLOCKED", security_violation=True.
         3. Enforce egress boundary on BOTH target_endpoint and telemetry_endpoint.
+           Use "egress_blocked:target_endpoint" or "egress_blocked:telemetry_endpoint" as the reason.
         4. Enforce RBAC (`req.required_role in req.user.roles`); otherwise return status="HOLD".
-        5. Check RBACResponseCache with role re-validation; on miss, call answer_fn(redacted_query)
-           and populate cache.
+        5. Build the cache key with build_cache_key(). If it is not None, check RBACResponseCache
+           with role re-validation. On a miss, call answer_fn(redacted_query) and store the answer.
+           If the key is None, call answer_fn every time and store nothing.
         6. Append an AuditRecord for every decision without storing raw query or raw PII.
         """
         raise NotImplementedError("Lab 09 starter TODO: implement handle_request()")

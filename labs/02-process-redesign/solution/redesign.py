@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from enum import Enum
 import re
+from typing import Iterable
 
 
 class TicketState(str, Enum):
@@ -27,6 +28,10 @@ ALLOWED_TRANSITIONS: dict[TicketState, frozenset[TicketState]] = {
     TicketState.REJECTED: frozenset({TicketState.COMPLETED}),
     TicketState.COMPLETED: frozenset(),
 }
+
+# Only tickets rated "low" may take the automatic path. "medium", "high", and unknown tiers
+# have to stop at PENDING_APPROVAL.
+AUTO_GUIDE_RISK_TIERS: frozenset[str] = frozenset({"low"})
 
 _HUMAN_ACTOR_ID_RE = re.compile(r"^[A-Za-z가-힣][A-Za-z0-9가-힣._:@-]{1,63}$")
 _AUTOMATED_ACTOR_TOKENS: frozenset[str] = frozenset(
@@ -67,12 +72,17 @@ _AUTOMATED_ACTOR_PREFIXES: tuple[str, ...] = (
 )
 
 
-def is_valid_human_actor(actor: str) -> bool:
-    """Validate that an actor identifier represents an explicit human approver.
+def passes_actor_name_check(actor: str) -> bool:
+    """Reject identifiers that are malformed or obviously automated.
 
     Requires a well-formed identifier starting with a letter and rejects automated,
     system, model, or agent identifiers (e.g. ``system``, ``bot``, ``ai_*``,
     ``*agent*``, ``llm``, ``gpt*``, ``claude*``, ``gemini*``, ``auto*``, ``model*``).
+
+    Passing this check does NOT mean the actor is a human: ``svc-returns``, ``batch-job``,
+    and ``반품봇`` all pass. It only catches an automated account that was added to the
+    approver list by mistake. ``TicketStateMachine`` decides who may approve with
+    ``approver_ids``.
     """
     clean = actor.strip()
     if not clean or not _HUMAN_ACTOR_ID_RE.fullmatch(clean):
@@ -96,7 +106,7 @@ class IllegalStateTransitionError(ValueError):
 
 
 class ApprovalBoundaryError(PermissionError):
-    """Raised when a non-human actor attempts an approval/rejection decision."""
+    """Raised when an actor without approval permission attempts an approval/rejection."""
 
 
 @dataclass(frozen=True)
@@ -112,8 +122,18 @@ class TransitionRecord:
 class TicketStateMachine:
     """Explicit state machine with audit trail for AX Desk tickets."""
 
-    def __init__(self, ticket_id: str, initial_state: TicketState = TicketState.RECEIVED) -> None:
+    def __init__(
+        self,
+        ticket_id: str,
+        initial_state: TicketState = TicketState.RECEIVED,
+        *,
+        risk_tier: str = "high",
+        approver_ids: Iterable[str] = (),
+    ) -> None:
+        """Defaults are fail-closed: an unrated ticket is high risk and nobody can approve it."""
         self.ticket_id = ticket_id
+        self._risk_tier = risk_tier
+        self._approver_ids = frozenset(approver_ids)
         self._state = initial_state
         self._audit_log: list[TransitionRecord] = []
 
@@ -132,12 +152,19 @@ class TicketStateMachine:
             raise IllegalStateTransitionError(
                 f"Illegal transition for {self.ticket_id}: {self._state.value} -> {to_state.value}"
             )
+        if to_state == TicketState.AUTO_GUIDED and self._risk_tier not in AUTO_GUIDE_RISK_TIERS:
+            raise IllegalStateTransitionError(
+                f"{self.ticket_id} has risk_tier={self._risk_tier!r} and must go to "
+                f"{TicketState.PENDING_APPROVAL.value}, not {to_state.value}"
+            )
 
         clean_actor = actor.strip()
         clean_reason = reason.strip()
 
         if to_state in {TicketState.APPROVED, TicketState.REJECTED}:
-            if not is_valid_human_actor(clean_actor):
+            # In a real service, take the actor from the authenticated session on the server,
+            # never from a value the caller typed in, and look up the approval permission there.
+            if clean_actor not in self._approver_ids or not passes_actor_name_check(clean_actor):
                 raise ApprovalBoundaryError(
                     f"Actor {actor!r} cannot perform HITL decision {to_state.value}"
                 )
@@ -268,6 +295,9 @@ def compare_as_is_to_be(
     bottleneck_warning: str | None = None
     if net_monthly_saved <= 0:
         bottleneck_warning = "maintenance_erases_savings"
+    elif monthly_net_benefit_krw <= 0:
+        # Some hours are still saved, but the tool cost is worth more than those hours.
+        bottleneck_warning = "running_cost_erases_savings"
     elif active_saved > 0 and elapsed_saved <= 0 and to_be.approval_wait_min > as_is.approval_wait_min:
         bottleneck_warning = "approval_wait_dominates"
 

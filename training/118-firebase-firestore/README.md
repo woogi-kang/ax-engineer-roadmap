@@ -23,9 +23,10 @@
 ## 시작하기 전에
 
 - 1강의 끝 상태를 써요. `~/next-cafe`에 웹 SDK(`firebase`)와 `lib/firebase/client.ts`, 손님 한마디(`reviews`)용 `firestore.rules`, `firebase.json`이 있어요. 메뉴는 아직 `data/menus.json`에 있어요.
+- 1강 폴더가 없으면 [1강 실습 0](../117-firebase-intro)처럼 새 앱을 만들고, 그 강의의 시작 파일 대신 이 강의의 [시작 파일](./start/)을 받아 `unzip -o ~/Downloads/118-firebase-firestore-start.zip -d ~/next-cafe`로 덮어써요. 그다음 1강 실습 2의 설치 두 줄을 치고, 실습 5의 `.env.local` 다섯 줄을 넣어요.
 - Firebase Emulator Suite를 1강처럼 켜요. 프로젝트 ID는 `demo-next-cafe`예요. `demo-`로 시작하는 ID는 클라우드에 연결하지 않는 연습용이에요.
 - Next.js 7강의 `"use cache"`, `cacheLife`, `cacheTag`, `updateTag`, Next.js 9강의 `.env.local`과 `NEXT_PUBLIC_`, Next.js 10강의 Vercel 환경 변수, Next.js 11강의 Server Action, Supabase 2강의 `server-only`와 `node --env-file`을 배운 것으로 써요.
-- 슬라이드의 출력과 화면은 모두 에뮬레이터에 붙인 앱에서 받았어요. 서비스 계정 키도 연습용으로 만든 가짜 키예요. 클라우드 프로젝트로 할 때는 콘솔에서 받은 진짜 키를 같은 자리에 넣어요.
+- 슬라이드의 출력과 화면은 모두 에뮬레이터에 붙인 앱에서 받았어요. 서비스 계정 키도 실습 3에서 만드는 연습용 키예요. 콘솔과 Google 계정 없이 끝까지 할 수 있어요.
 - 다루지 않아요: 실시간 구독(`onSnapshot`), 복합 색인, 하위 컬렉션, 로그인(3강), 주문 옮기기(3강), Cloud Functions.
 
 ## 구성
@@ -88,21 +89,21 @@ export const adminDb = getFirestore(app);
 - `replace(/\\n/g, "\n")`: 키를 큰따옴표 없이 붙여 넣으면 `\n`이 두 글자로 남아요. 그때 진짜 줄바꿈으로 바꿔 줘요. 큰따옴표로 감싸면 Next가 이미 줄바꿈으로 바꿔 줘서 아무 일도 하지 않아요.
 - `.env.local`에 `FIRESTORE_EMULATOR_HOST`가 있으면 Admin SDK는 클라우드 대신 에뮬레이터로 가요. 연습할 때만 넣어요.
 
-Supabase 2강의 Postgres와 짝지으면 이래요.
-
-| Firestore | Supabase 2강의 Postgres |
-| --- | --- |
-| 컬렉션 `menus` | 표 `menus` |
-| 문서 `"2"` | `id`가 2인 줄 |
-| 필드 `soldOut` | 칸 `sold_out` |
-
-표를 미리 만들지 않아요. 문서를 처음 쓰면 컬렉션이 생겨요. 문서 ID는 글자라서 메뉴 번호를 `String(id)`로 바꿔 쓰고, 정렬과 다음 번호를 위해 문서 안에도 숫자 `id` 필드를 넣어요.
+Supabase 2강의 Postgres와 짝지으면 컬렉션 `menus`는 표, 문서 `"2"`는 `id`가 2인 줄, 필드 `soldOut`은 칸 `sold_out`이에요. 표를 미리 만들지 않아요. 문서를 처음 쓰면 컬렉션이 생겨요. 문서 ID는 글자라서 메뉴 번호를 `String(id)`로 바꿔 쓰고, 정렬과 다음 번호를 위해 문서 안에도 숫자 `id` 필드를 넣어요.
 
 ## 실습
 
 ### 1. 1강의 저장이 어디로 가는지 보기
 
-1강 상태에서 `/admin`으로 바닐라라떼 6000원을 더한 뒤 확인해요.
+먼저 1강에서 바꾼 파일을 커밋해 둬요. 그래야 오늘 바뀐 것만 따로 보여요.
+
+```bash
+cd ~/next-cafe
+git add .
+git commit -m "feat: 손님 한마디를 Firestore에 저장하기"
+```
+
+`npm run dev`를 켜고 `/admin`에서 바닐라라떼 6000원을 더한 뒤 확인해요.
 
 ```bash
 git status --short -- data
@@ -112,41 +113,70 @@ git status --short -- data
  M data/menus.json
 ```
 
-메뉴가 소스 코드와 같은 폴더의 파일에 들어갔어요. 확인했으면 `git checkout data/menus.json`으로 되돌려요.
+메뉴가 소스 코드와 같은 폴더의 파일에 들어갔어요. 확인했으면 `git restore data/menus.json`으로 되돌려요.
 
 ### 2. 패키지 설치
 
 ```bash
-cd ~/next-cafe
 npm install firebase-admin server-only
 ```
 
 ```
 added 33 packages, and audited 1057 packages in 3s
-
-242 packages are looking for funding
-  run `npm fund` for details
-
+…
 7 moderate severity vulnerabilities
-
-To address issues that do not require attention, run:
-  npm audit fix
-
-To address all issues (including breaking changes), run:
-  npm audit fix --force
-
-Run `npm audit` for details.
 ```
 
 설치 전에 `npm warn ERESOLVE` 경고가 여러 줄 나와요. eslint 쪽 경고라 그대로 둬요. `moderate` 7개는 1강에서 설치한 `firebase-tools` 쪽에서 와요. `npm audit fix --force`는 다른 패키지의 큰 버전을 바꿀 수 있어서 수업에서는 치지 않아요.
 
 ### 3. 서비스 계정 키와 `.env.local`
 
-클라우드 프로젝트에서는 Firebase 콘솔 › 프로젝트 설정 › 서비스 계정 › 새 비공개 키 생성을 눌러 JSON 키 파일을 받아요. 이 파일은 코드 폴더 밖에 두고 저장소에 올리지 않아요. 키 파일에서 쓰는 칸은 `project_id`, `client_email`, `private_key` 셋이에요.
+Admin SDK는 서비스 계정 키가 있어야 켜져요. 에뮬레이터는 이 키가 진짜인지 확인하지 않지만, `cert`가 읽을 수 있는 모양이어야 해요. 그래서 연습용 키를 하나 만들어요. Firebase 콘솔과 Google 계정은 필요 없어요. `scripts/make-demo-key.mjs`를 만들어요.
+
+```js
+// scripts/make-demo-key.mjs
+// 에뮬레이터 연습용 서비스 계정 값을 만들어 .env.local 끝에 더해요.
+// 실행: node scripts/make-demo-key.mjs
+import { appendFileSync, readFileSync } from "node:fs";
+import { generateKeyPairSync } from "node:crypto";
+
+const FILE = ".env.local";
+if (/^FIREBASE_PRIVATE_KEY=.+/m.test(readFileSync(FILE, "utf8"))) {
+  console.log(".env.local에 이미 FIREBASE_PRIVATE_KEY가 있어요. 아무것도 바꾸지 않았어요");
+  process.exit(0);
+}
+
+const { privateKey } = generateKeyPairSync("rsa", {
+  modulusLength: 2048,
+  publicKeyEncoding: { type: "spki", format: "pem" },
+  privateKeyEncoding: { type: "pkcs8", format: "pem" },
+});
+// 여러 줄짜리 키를 \n 글자가 든 한 줄로 바꿔요
+const oneLine = privateKey.replaceAll("\n", "\\n");
+
+appendFileSync(
+  FILE,
+  `
+FIREBASE_PROJECT_ID=demo-next-cafe
+FIREBASE_CLIENT_EMAIL=firebase-adminsdk@demo-next-cafe.iam.gserviceaccount.com
+FIREBASE_PRIVATE_KEY="${oneLine}"
+FIRESTORE_EMULATOR_HOST=127.0.0.1:8080
+`,
+);
+console.log("연습용 키를 만들어 .env.local에 네 줄을 더했어요");
+```
+
+```bash
+node scripts/make-demo-key.mjs
+```
+
+`연습용 키를 만들어 .env.local에 네 줄을 더했어요`가 나와요. `.env.local`을 열면 1강에서 넣은 값 아래에 네 줄이 더 있어요. `FIREBASE_PRIVATE_KEY`는 만들 때마다 다르고 한 줄이 아주 길어요. 슬라이드에는 `MIIE…`로 줄여 적었으니 옮겨 적지 말고 스크립트가 넣은 값을 그대로 써요.
+
+이 키는 내 컴퓨터에서 만든 것이라 진짜 Firebase 프로젝트에는 들어가지 못해요. `.env.local`을 고친 뒤에는 `npm run dev`를 껐다 켜요.
 
 `.env.example`에는 이름만 적어요.
 
-```bash
+```
 # 서비스 계정 키 JSON에서 옮겨요 (서버 전용, NEXT_PUBLIC_ 붙이지 않아요)
 FIREBASE_PROJECT_ID=
 FIREBASE_CLIENT_EMAIL=
@@ -155,20 +185,11 @@ FIREBASE_PRIVATE_KEY=
 FIRESTORE_EMULATOR_HOST=
 ```
 
-`.env.local`에는 값을 넣어요. 아래는 에뮬레이터 연습용 값이고, 키는 가렸어요.
-
-```bash
-FIREBASE_PROJECT_ID=demo-next-cafe
-FIREBASE_CLIENT_EMAIL=firebase-adminsdk@demo-next-cafe.iam.gserviceaccount.com
-FIREBASE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\nMIIE…-----END PRIVATE KEY-----\n"
-FIRESTORE_EMULATOR_HOST=127.0.0.1:8080
-```
-
-`private_key`는 여러 줄짜리 글이라 큰따옴표로 감싸 한 줄로 붙여 넣어요. 키 파일에 적힌 `\n`을 그대로 둬요. `.env.local`을 고친 뒤에는 `npm run dev`를 껐다 켜요.
+클라우드 프로젝트에 붙일 때는 콘솔에서 받은 진짜 키로 바꿔요. Firebase 콘솔의 설정 > 서비스 계정(Settings > Service accounts)에서 새 비공개 키 생성(Generate New Private Key)을 누르면 JSON 키 파일이 내려와요. 이 파일은 코드 폴더 밖에 두고 저장소에 올리지 않아요. `project_id`, `client_email`, `private_key` 세 칸을 옮기고, `private_key`는 파일에 적힌 `\n`을 그대로 둔 채 큰따옴표로 감싸 한 줄로 붙여 넣어요. `FIRESTORE_EMULATOR_HOST` 줄은 지워요.
 
 ### 4. `lib/firebase/admin.ts`와 메뉴 옮기기
 
-`lib/firebase/admin.ts`는 핵심 개념의 코드예요. 메뉴 네 개는 스크립트로 한 번 옮겨요.
+`lib/firebase/admin.ts`를 새로 만들고 핵심 개념의 코드를 그대로 넣어요. 메뉴 네 개는 `scripts/seed-menus.mjs`로 한 번 옮겨요.
 
 ```js
 // scripts/seed-menus.mjs
@@ -196,11 +217,10 @@ await batch.commit();
 console.log(`메뉴 ${menus.length}개를 옮겼어요`);
 ```
 
-에뮬레이터를 켠 터미널은 그대로 두고, 다른 터미널에서 실행해요.
+터미널 하나에서 `npx firebase emulators:start --project demo-next-cafe`로 에뮬레이터를 켜고 그대로 둬요. 1강과 같은 명령이에요. 새 터미널을 열어 메뉴를 옮겨요.
 
 ```bash
-npx firebase emulators:start --project demo-next-cafe   # 1강과 같아요 (터미널 1)
-node --env-file=.env.local scripts/seed-menus.mjs        # 터미널 2
+node --env-file=.env.local scripts/seed-menus.mjs
 ```
 
 ```
@@ -212,10 +232,16 @@ The `credentials` option is deprecated. Please use the `auth` object constructor
 
 ### 5. `data/menus.ts`를 Firestore로
 
-함수 이름(`getMenus`, `addMenu`, `toggleMenuSoldOut`)과 돌려주는 모양은 그대로라서 페이지는 고치지 않아요. `deleteMenu`는 새로 더해요.
+함수 이름(`getMenus`, `addMenu`, `toggleMenuSoldOut`)과 돌려주는 모양은 그대로라서 페이지는 고치지 않아요. `deleteMenu`는 새로 더해요. `type Menu`만 남기고 나머지를 아래 코드로 바꿔요. `node:fs/promises`와 `node:path`를 불러오던 두 줄, `FILE`, `readMenus`는 이제 쓰지 않아서 지워요.
 
 ```ts
-// data/menus.ts (일부)
+// data/menus.ts
+import "server-only";
+import { cacheLife, cacheTag } from "next/cache";
+import { adminDb } from "@/lib/firebase/admin";
+
+// type Menu는 여기에 그대로 둬요
+
 // 문서 ID는 메뉴 번호를 글자로 바꾼 값이에요 ("1", "2", ...)
 const menusRef = adminDb.collection("menus");
 
@@ -262,14 +288,18 @@ export async function deleteMenu(id: number): Promise<void> {
 - `tx.create`는 같은 ID의 문서가 이미 있으면 실패해요. 남의 메뉴를 덮어쓰지 않아요.
 - `delete()`는 없는 문서를 지워도 오류가 나지 않아요. Supabase 2강의 `rowCount`처럼 지운 개수를 알려 주지 않아요.
 
-`app/admin/actions.ts`에는 `removeMenu`를 더하고, `app/admin/page.tsx`의 줄마다 삭제 버튼을 달아요.
+`app/admin/actions.ts`에는 `removeMenu`를 더해요. 맨 위의 `@/data/menus` import에 `deleteMenu`도 넣어요.
 
 ```ts
+import { addMenu, deleteMenu, toggleMenuSoldOut } from "@/data/menus";
+
 export async function removeMenu(id: number) {
   await deleteMenu(id);
   updateTag("menus");
 }
 ```
+
+`app/admin/page.tsx`는 맨 위에 `import { removeMenu } from "./actions";`를 넣고, 줄마다 `<SoldOutToggle … />` 바로 아래에 삭제 버튼을 달아요.
 
 ```tsx
 <form action={removeMenu.bind(null, m.id)}>
@@ -290,6 +320,8 @@ Firestore에서 메뉴를 읽어요
 
 `/admin`에서 메뉴를 더하거나 품절을 바꾸면 Server Action의 `updateTag("menus")`가 캐시를 지워서, 바로 다음 화면을 그릴 때 한 번 더 진짜로 읽어요.
 
+`/admin`은 아직 누구나 열어서 메뉴를 바꿀 수 있어요. 관리자 확인은 4강에서 넣어요. 그 전에는 이 앱을 배포하지 않아요.
+
 ### 6. 규칙에 `menus` 더하기
 
 `firestore.rules`의 `reviews` 아래에 더해요.
@@ -302,14 +334,14 @@ match /menus/{id} {
 }
 ```
 
-규칙 파일을 저장하면 에뮬레이터 터미널에 `Rules updated.`가 뜨고 새 규칙을 써요. 이 줄이 안 보이면 에뮬레이터를 껐다 켜요. 브라우저에서 웹 SDK로 메뉴를 읽으면 `읽기 성공: 문서 4개`가 나오고, 쓰려고 하면 막혀요(5파트). 그런데 seed와 `/admin`의 추가는 잘 됐어요. Admin SDK는 이 규칙을 지나지 않기 때문이에요.
+규칙 파일을 저장하면 에뮬레이터 터미널에 `Rules updated.`가 뜨고 새 규칙을 써요. 이 줄이 안 보일 때만 에뮬레이터를 껐다 켜요. 끄면 옮긴 메뉴가 사라지니 `scripts/seed-menus.mjs`를 다시 실행해요. 브라우저에서 웹 SDK로 메뉴를 읽으면 `읽기 성공: 문서 4개`가 나오고, 쓰려고 하면 막혀요(5파트). 직접 보려면 [TryWrite.tsx](./tools/variants/e_browser_write/components/TryWrite.tsx)와 [app/try-write/page.tsx](./tools/variants/e_browser_write/app/try-write/page.tsx)를 같은 이름으로 만들고 `http://localhost:3000/try-write`를 열어요. 확인했으면 두 파일을 지워요. 그런데 seed와 `/admin`의 추가는 잘 됐어요. Admin SDK는 이 규칙을 지나지 않기 때문이에요.
 
 ### 7. (따라 치지 않아도 돼요) 관리자 둘이 같은 순간에 메뉴를 더하면
 
-`tools/race.mjs`는 바닐라라떼와 콜드브루를 `Promise.allSettled`로 동시에 더해요. 먼저 트랜잭션 없이 마지막 번호를 읽고 따로 `create`하고, 다음에 `addMenu`와 같은 트랜잭션으로 해요. 무엇이 나올지 먼저 예상해 봐요.
+[race.mjs](./tools/race.mjs)의 코드를 복사해 `scripts/race.mjs`로 저장해요. 바닐라라떼와 콜드브루를 `Promise.allSettled`로 동시에 더해 보는 스크립트예요. 먼저 트랜잭션 없이 마지막 번호를 읽고 따로 `create`하고, 다음에 `addMenu`와 같은 트랜잭션으로 해요. 5번과 6번을 만들었다가 지우니, 메뉴가 네 개일 때만 돌려요. 무엇이 나올지 먼저 예상해 봐요.
 
 ```bash
-node --env-file=.env.local race.mjs
+node --env-file=.env.local scripts/race.mjs
 ```
 
 ```
@@ -321,17 +353,20 @@ node --env-file=.env.local race.mjs
   콜드브루 5번으로 더했어요
 ```
 
-트랜잭션 없이는 둘 다 마지막 번호 4를 읽고 5번을 만들려다 하나가 실패해요. 트랜잭션으로 하면 늦은 쪽이 다시 읽고 6번으로 들어가요. 첫 줄의 `credentials` 경고는 위 출력에서 뺐어요.
+트랜잭션 없이는 둘 다 마지막 번호 4를 읽고 5번을 만들려다 하나가 실패해요. 트랜잭션으로 하면 늦은 쪽이 다시 읽고 6번으로 들어가요. 두 메뉴 가운데 어느 쪽이 늦는지는 돌릴 때마다 달라요. 첫 줄의 `credentials` 경고는 위 출력에서 뺐어요.
+
+없는 99번을 지워 보고 싶으면 [try-delete.mjs](./tools/try-delete.mjs)도 같은 방법으로 저장해서 돌려요. 지운 문서가 없는데도 오류 없이 끝나요.
 
 ## 명령어 요약
 
 | 명령 | 하는 일 |
 | --- | --- |
 | `npm install firebase-admin server-only` | 서버용 Firebase와 서버 전용 표시를 설치해요 |
-| `npx firebase emulators:start --project demo-next-cafe` | 1강처럼 에뮬레이터를 켜요. 규칙을 고친 뒤에도 다시 켜요 |
+| `npx firebase emulators:start --project demo-next-cafe` | 1강처럼 에뮬레이터를 켜요. 규칙은 저장하면 다시 읽어요 |
+| `node scripts/make-demo-key.mjs` | 연습용 서비스 계정 키를 만들어 `.env.local`에 넣어요 |
 | `node --env-file=.env.local scripts/seed-menus.mjs` | `data/menus.json`의 메뉴 네 개를 `menus` 컬렉션에 옮겨요 |
 | `npm run dev` | `/menu`, `/admin`을 열고 dev 로그에서 진짜 읽기와 `Cache` 줄을 봐요 |
-| `git diff --stat f117 f118` | 1강에서 바뀐 파일을 봐요 |
+| `git status --short` | 1강을 커밋한 뒤 바뀐 파일을 봐요 |
 
 ## 문제 해결
 
@@ -339,88 +374,18 @@ node --env-file=.env.local race.mjs
 | --- | --- | --- |
 | `FirebaseError: [code=permission-denied]: PERMISSION_DENIED: false for 'update' @ L14` | 브라우저의 웹 SDK로 `menus`에 썼어요. `L14`는 `firestore.rules`의 `allow write: if false;` 줄이에요 | 메뉴는 Server Action에서 서버가 바꿔요 |
 | `You're importing a module that depends on "server-only" into a React Client Component module.` | `"use client"` 컴포넌트가 `lib/firebase/admin.ts`를 불러왔어요 | 서버 컴포넌트에서 읽어 props로 넘기거나 `/api/menus`를 불러요 |
+| `FirebaseAppError: Failed to parse private key.` (`seed-menus.mjs`를 실행할 때) | 교안이나 슬라이드의 줄인 키(`MIIE…`)를 그대로 붙여 넣었어요 | `.env.local`에서 `FIREBASE_PROJECT_ID`부터 네 줄을 지우고 `node scripts/make-demo-key.mjs`를 다시 실행해요 |
 | `Error: Failed to parse private key.` (원인 칸 `DECODER routines::unsupported`), `/menu`가 500 | 키를 큰따옴표 없이 붙여 넣어 `\n`이 두 글자로 남았고, `replace`가 없어요 | `admin.ts`의 `replace(/\\n/g, "\n")`를 두고, 키는 큰따옴표로 감싸요 |
 | `Service account object must contain a string "project_id" property.`, `next build`가 `/api/menus`에서 멈춰요 | 빌드하는 곳에 세 값이 없어요 | `.env.local`이나 Vercel 환경 변수에 세 값을 넣어요 |
 | `TypeError: Cannot read properties of undefined (reading 'replace')` | `node`로 seed를 돌리면서 `.env.local`을 읽지 않았어요 | `node --env-file=.env.local scripts/seed-menus.mjs` |
 | ``The `credentials` option is deprecated. Please use the `auth` object constructor instead.`` | 우리 코드에는 `credentials`가 없어요. `cert`로 넘긴 키를 패키지 안쪽에서 다룰 때 찍혀요 | 그대로 둬요. 메뉴도 옮겨지고 빌드도 성공해요 |
 | `6 ALREADY_EXISTS: entity already exists` (메뉴 추가) | 다음 번호를 트랜잭션 밖에서 정했어요 | `runTransaction` 안에서 읽고 `tx.create`해요 |
-| 규칙을 고쳤는데 그대로예요 | 파일을 저장하지 않았거나, 에뮬레이터가 바뀐 파일을 놓쳤어요 | 저장한 뒤 터미널에 `Rules updated.`가 뜨는지 보고, 안 뜨면 에뮬레이터를 껐다 켜요 |
+| 규칙을 고쳤는데 그대로예요 | 파일을 저장하지 않았거나, 에뮬레이터가 바뀐 파일을 놓쳤어요 | 저장한 뒤 터미널에 `Rules updated.`가 뜨는지 보고, 안 뜨면 에뮬레이터를 껐다 켜고 메뉴를 다시 옮겨요 |
 | 빌드는 되는데 `.next/static`에 키가 보여요 | 키 이름에 `NEXT_PUBLIC_`을 붙였어요 | 이름에서 `NEXT_PUBLIC_`을 빼고, 이미 배포했다면 콘솔에서 그 키를 지우고 새로 만들어요 |
-
-## 자료
-
-아래 문서를 2026-12-16~17에 읽고 슬라이드와 이 문서에 옮겼어요.
-
-| 내용 | 문서 | 읽은 날 |
-| --- | --- | --- |
-| Admin SDK 설치, 서비스 계정 키(새 비공개 키 생성), `cert`로 앱 만들기 | [Add the Firebase Admin SDK to your server](https://firebase.google.com/docs/admin/setup) | 2026-12-16 |
-| 서버용 라이브러리는 보안 규칙을 모두 건너뛰고 IAM으로 권한을 받아요 | [Get started with Cloud Firestore Security Rules](https://firebase.google.com/docs/firestore/security/get-started) | 2026-12-16 |
-| 트랜잭션은 읽기를 쓰기보다 먼저 하고, 함수가 여러 번 돌 수 있어요 | [Transactions and batched writes](https://firebase.google.com/docs/firestore/manage-data/transactions) | 2026-12-16 |
-| `FIRESTORE_EMULATOR_HOST`가 있으면 Admin SDK가 에뮬레이터로 가요 | [Connect your app to the Cloud Firestore Emulator](https://firebase.google.com/docs/emulator-suite/connect_firestore) | 2026-12-16 |
-| 문서를 읽고 쓰고 지운 수만큼 세고, 결과가 없는 쿼리도 읽기 1번, 무료 한도는 태평양 시간 자정 무렵에 다시 채워져요 | [Understand Cloud Firestore billing](https://firebase.google.com/docs/firestore/pricing) | 2026-12-17 |
-| Spark의 하루 무료 한도: 읽기 50,000, 쓰기 20,000, 지우기 20,000 | [Firebase pricing](https://firebase.google.com/pricing) | 2026-12-17 |
-
-`credentials` 경고가 어디서 찍히는지는 문서에서 찾지 못했어요. 우리 코드에 그 단어가 없고, 경고가 나도 결과가 같다는 것까지만 직접 확인했어요.
 
 ## 강사용
 
-<details>
-<summary>파일 구조와 다시 만드는 법</summary>
-
-```
-slides/
-  deck.json        슬라이드 순서와 파트 구분
-  *.html           한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
-tools/
-  capture.sh       f117과 f118 next-cafe, 에뮬레이터에서 수업 순서대로 명령을 실행하고 화면을 찍어요
-  shots.js         capture.sh가 부르는 Playwright 화면 캡처
-  race.mjs         관리자 둘이 동시에 메뉴를 더하는 실험 (트랜잭션 없이, 트랜잭션으로)
-  try-delete.mjs   없는 문서 99를 지워 보는 실험
-  variants/        오류 장면용으로 f118 위에 덮어쓰는 파일 (e_browser_write, e_client_admin, e_leak, e_no_replace)
-  collect.py       capture.sh의 출력을 tools/out/res.json으로 모으고, 쓰는 화면을 tools/out/shots/로 복사해요. 키와 포트를 바꿔 적어요
-  base.py          편집기, 터미널, 브라우저 그림
-  gen.py           장 생성 (도우미를 정의하고 slides.py를 실행)
-  slides.py        34장의 내용
-  out/             res.json, shots/*.png, pending_shots.json
-firebase-firestore-slides.html   배포용 HTML
-firebase-firestore-slides.pdf    슬라이드 PDF (커밋하지 않아요)
-```
-
-- 코드는 바꾸지 않아요. 시작은 next-cafe 태그 `f117`, 끝은 `f118`이에요. 오류 장면은 `tools/variants/`의 파일을 `f118` 위에 잠깐 덮어써서 재현하고, 끝나면 `f118`로 되돌려요.
-  - `e_browser_write`: `/try-write` 실험 페이지(웹 SDK로 `menus` 읽기, 문서 1에 `setDoc`). 19쪽과 23쪽
-  - `e_client_admin`: `"use client"`인 `KioskBoard.tsx`가 `adminDb`를 불러요. 24쪽
-  - `e_leak`: `.env.local`에 `NEXT_PUBLIC_FIREBASE_PRIVATE_KEY`를 더하고 `KioskBoard.tsx`에서 찍어요. 25쪽. `grep`으로 `.next/static/chunks/`의 파일 하나에서 키를 찾았어요
-  - `e_no_replace`: `admin.ts`에서 `replace`를 뺐어요. `.env.local`의 키도 큰따옴표 없이 바꿔 넣고 찍었어요. 큰따옴표로 감싼 키는 `replace`가 없어도 Next가 줄바꿈으로 바꿔서 이 오류가 나지 않아요. 26쪽
-- 출력은 Node.js v26.14.0, npm 10.9.9, Next.js 16.5.1, React 19.3.1, `firebase-admin` ^14.7.0, `firebase` ^13.5.1, `firebase-tools` 16.0.0, `server-only` ^0.0.1, Java 25(에뮬레이터)에서 받았어요.
-- 다른 작업과 겹치지 않게 포트를 옮겨서 찍었어요. dev 3118, Firestore 8180, websocket 9160, Auth 9199, UI 4100, hub 4410, logging 4510이에요. `collect.py`가 출력 글자의 포트를 수업 기준인 3000, 8080, 9099, 4000으로 바꿔 적었어요. 상태 코드와 경로는 같아요. 에뮬레이터 로그의 `::1` 경고 줄은 이 환경에서만 나온 것이라 슬라이드에 넣지 않았고, 이 줄들의 hub, logging 포트 숫자는 바꾸지 않았어요.
-- 에뮬레이터 프로젝트는 `demo-next-cafe`예요. 서비스 계정 키는 연습용으로 만든 RSA 키예요. 슬라이드와 이 문서에는 `-----BEGIN PRIVATE KEY-----\nMIIE…`까지만 남기고 가렸어요(`collect.py`).
-- Admin SDK 코드를 돌릴 때는 꼭 `FIRESTORE_EMULATOR_HOST`가 있는지 확인해요. 없으면 `demo-` 프로젝트라도 클라우드 주소로 나가려고 해요.
-- 화면 캡처에서는 Next 개발 표시기를 숨겼어요. 26쪽만 오류 화면을 보여 주려고 그대로 뒀어요.
-- 30쪽의 빌드 실패는 `.env.local`에서 `FIREBASE_`와 `FIRESTORE_`로 시작하는 줄을 모두 지우고, 성공은 에뮬레이터를 켠 채로 `npm run build`를 돌려 받았어요. 빌드 중에도 Firestore를 읽어서 에뮬레이터가 켜져 있어야 해요.
-- 클라우드 프로젝트에서 받은 출력은 없어요. Vercel 배포, 클라우드 오류 문구, 실제 콘솔 화면은 확인하지 않았어요. 키 파일의 칸 이름은 `project_id`가 오류 메시지에 나온 것만 직접 확인했고, 나머지 칸은 Admin SDK 문서와 `cert`가 받는 이름을 따랐어요.
-- `f118`에서 알아 둘 점: `deleteMenu`는 문서가 있는지 보지 않아서 없는 번호도 조용히 성공해요(17쪽에서 일부러 보여 줘요). `data/menus.json`은 seed에 쓰려고 그대로 남아 있어요.
-- 콘솔 화면 두 장은 실제 Google 계정이 있어야 찍을 수 있어서 점선 자리만 두었어요. 찍으면 같은 이름으로 `tools/out/shots/`에 넣고 `gen.py`를 다시 실행해요. 목록은 `tools/out/pending_shots.json`에도 있어요.
-  - `console_service_account.png` (7쪽): Firebase 콘솔 › 프로젝트 설정 › 서비스 계정 › 새 비공개 키 생성 버튼과 확인 창의 키 생성 버튼
-  - `vercel_env_firebase.png` (29쪽): Vercel › 프로젝트 › Settings › Environment Variables에 `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY`를 더한 모습. 값은 가려요
-
-다시 만들기(이 챕터 폴더에서):
-
-```bash
-export PATH=/usr/lib/jvm/java-25-openjdk-amd64/bin:/tmp/n26/node_modules/node/bin:$PATH JAVA_HOME=/usr/lib/jvm/java-25-openjdk-amd64
-export NODE_PATH=/home/claude/ax-engineer-roadmap/training/site/node_modules PLAYWRIGHT_BROWSERS_PATH=/home/claude/pw-browsers
-PROJ=/home/claude/w/r118 CAP=/home/claude/w/r118/captures bash tools/capture.sh
-python3 tools/collect.py /home/claude/w/r118/captures /home/claude/w/r118
-python3 tools/gen.py slides                   # slides/*.html, deck.json, out/pending_shots.json
-node ../tools/build_player.js slides firebase-firestore-slides.html
-node ../tools/export.js slides firebase-firestore-slides.pdf
-node ../tools/check.js slides /home/claude/review/118/raw
-node ../tools/boxcheck.js slides
-node ../tools/playshots.js firebase-firestore-slides.html /home/claude/review/118/played
-```
-
-`capture.sh`를 돌리기 전에 Next.js 19강의 공지 서버(127.0.0.1:8000)가 켜져 있어야 해요. 에뮬레이터와 dev 서버는 `capture.sh`가 켜고 끝나면 꺼요. 원본 출력은 `/home/claude/w/r118/captures/`에 있어요.
-
-</details>
+출처, 파일 구조, 다시 만드는 법은 [강사용 안내](./tools/README.md)에 있어요.
 
 ---
 

@@ -4,20 +4,6 @@
  "source": "29-docker-basics/tools/demo-output.txt(tools/demo.sh)로 실제 실행한 출력",
  "cells": [
   {
-   "id": "daemon-off",
-   "page": 1,
-   "title": "컨테이너 실행하기",
-   "part": "",
-   "steps": [
-    {
-     "cmd": "docker ps",
-     "out": [
-      "failed to connect to the docker API at unix:///Users/kim/.docker/run/docker.sock; check if the path is correct and if the daemon is running: dial unix /Users/kim/.docker/run/docker.sock: connect: no such file or directory"
-     ]
-    }
-   ]
-  },
-  {
    "id": "check",
    "page": 14,
    "title": "터미널에서 docker --version과 hello-world로 확인해요",
@@ -112,12 +98,12 @@
   },
   {
    "id": "foreground",
-   "page": 22,
-   "title": "docker ps -a에는 꺼진 컨테이너도 남아 있어요",
+   "page": 21,
+   "title": "docker run nginx는 터미널을 붙잡고 끝나지 않아요",
    "part": "4 · 컨테이너 켜고 끄기",
    "steps": [
     {
-     "cmd": "docker run nginx   (3초 뒤 Ctrl+C)",
+     "cmd": "docker run nginx",
      "out": [
       "/docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration",
       "/docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/",
@@ -156,8 +142,17 @@
       "2026/11/12 00:33:32 [notice] 1#1: signal 17 (SIGCHLD) received from 22",
       "2026/11/12 00:33:32 [notice] 1#1: worker process 22 exited with code 0",
       "2026/11/12 00:33:32 [notice] 1#1: exit"
-     ]
-    },
+     ],
+     "note": "켜고 3초 뒤에 Ctrl+C를 눌러 멈춘 화면이에요. Ctrl+C를 누르기 전에는 프롬프트가 돌아오지 않아요."
+    }
+   ]
+  },
+  {
+   "id": "ps-a",
+   "page": 22,
+   "title": "docker ps -a에는 꺼진 컨테이너도 남아 있어요",
+   "part": "4 · 컨테이너 켜고 끄기",
+   "steps": [
     {
      "cmd": "docker ps -a",
      "out": [
@@ -185,63 +180,6 @@
      "out": [
       "CONTAINER ID   IMAGE     COMMAND                  CREATED                  STATUS                  PORTS     NAMES",
       "b4a5370848e4   nginx     \"/docker-entrypoint.…\"   Less than a second ago   Up Less than a second   80/tcp    web"
-     ]
-    },
-    {
-     "cmd": "docker logs web",
-     "out": [
-      "/docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration",
-      "/docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/",
-      "/docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh",
-      "10-listen-on-ipv6-by-default.sh: info: ipv6 not available",
-      "/docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh",
-      "/docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh",
-      "/docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh",
-      "/docker-entrypoint.sh: Configuration complete; ready for start up",
-      "2026/11/12 00:33:32 [notice] 1#1: using the \"epoll\" event method",
-      "2026/11/12 00:33:32 [notice] 1#1: nginx/1.31.8",
-      "2026/11/12 00:33:32 [notice] 1#1: built by gcc 14.2.0 (Debian 14.2.0-19)",
-      "2026/11/12 00:33:32 [notice] 1#1: OS: Linux 6.18.44-fc-v378",
-      "2026/11/12 00:33:32 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1024:20000",
-      "2026/11/12 00:33:32 [notice] 1#1: start worker processes",
-      "2026/11/12 00:33:32 [notice] 1#1: start worker process 20",
-      "2026/11/12 00:33:32 [notice] 1#1: start worker process 21",
-      "2026/11/12 00:33:32 [notice] 1#1: start worker process 22",
-      "2026/11/12 00:33:32 [notice] 1#1: start worker process 23"
-     ]
-    }
-   ]
-  },
-  {
-   "id": "restart",
-   "page": 23,
-   "title": "-d로 뒤에서 켜고, --name으로 이름을 붙여요",
-   "part": "4 · 컨테이너 켜고 끄기",
-   "steps": [
-    {
-     "cmd": "docker run -d --name web nginx",
-     "out": [
-      "315ddf61831a100d65fa7fb730cb08567ea40ddab4e3da28a40e2ae08622dac1"
-     ]
-    },
-    {
-     "cmd": "docker ps",
-     "out": [
-      "CONTAINER ID   IMAGE     COMMAND                  CREATED          STATUS          PORTS     NAMES",
-      "315ddf61831a   nginx     \"/docker-entrypoint.…\"   20 seconds ago   Up 20 seconds   80/tcp    web"
-     ]
-    },
-    {
-     "cmd": "docker restart web",
-     "out": [
-      "web"
-     ]
-    },
-    {
-     "cmd": "docker ps",
-     "out": [
-      "CONTAINER ID   IMAGE     COMMAND                  CREATED          STATUS                  PORTS     NAMES",
-      "315ddf61831a   nginx     \"/docker-entrypoint.…\"   21 seconds ago   Up Less than a second   80/tcp    web"
      ]
     }
    ]
@@ -289,6 +227,124 @@
    ]
   },
   {
+   "id": "restart",
+   "page": 25,
+   "title": "docker restart는 끄고 켜기를 한 번에 해요",
+   "part": "4 · 컨테이너 켜고 끄기",
+   "steps": [
+    {
+     "cmd": "docker ps",
+     "out": [
+      "CONTAINER ID   IMAGE     COMMAND                  CREATED          STATUS          PORTS     NAMES",
+      "315ddf61831a   nginx     \"/docker-entrypoint.…\"   20 seconds ago   Up 20 seconds   80/tcp    web"
+     ]
+    },
+    {
+     "cmd": "docker restart web",
+     "out": [
+      "web"
+     ]
+    },
+    {
+     "cmd": "docker ps",
+     "out": [
+      "CONTAINER ID   IMAGE     COMMAND                  CREATED          STATUS                  PORTS     NAMES",
+      "315ddf61831a   nginx     \"/docker-entrypoint.…\"   21 seconds ago   Up Less than a second   80/tcp    web"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "port",
+   "page": 29,
+   "title": "-p 8080:80은 내 컴퓨터 8080번 문을 컨테이너 80번 문에 이어요",
+   "part": "4 · 컨테이너 켜고 끄기",
+   "steps": [
+    {
+     "cmd": "docker stop web",
+     "out": [
+      "web"
+     ]
+    },
+    {
+     "cmd": "docker rm web",
+     "out": [
+      "web"
+     ]
+    },
+    {
+     "cmd": "docker run -d --name web -p 8080:80 nginx",
+     "out": [
+      "ba5cd077165e1aac0f8ca6822ed77da447719a626a1aca498dbb8fa2cec90ae5"
+     ]
+    },
+    {
+     "cmd": "docker ps",
+     "out": [
+      "CONTAINER ID   IMAGE     COMMAND                  CREATED                  STATUS                  PORTS                  NAMES",
+      "ba5cd077165e   nginx     \"/docker-entrypoint.…\"   Less than a second ago   Up Less than a second   0.0.0.0:8080->80/tcp   web"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "two",
+   "page": 30,
+   "title": "같은 이미지로 두 개를 켤 때는 이름과 내 컴퓨터 문을 다르게 줘요",
+   "part": "4 · 컨테이너 켜고 끄기",
+   "steps": [
+    {
+     "cmd": "docker run -d --name web2 -p 8081:80 nginx",
+     "out": [
+      "ddfc59cdbbe5515a3982b4c87392750a464955f6942d5960a48bd9fa2ff20c08"
+     ]
+    },
+    {
+     "cmd": "docker ps",
+     "out": [
+      "CONTAINER ID   IMAGE     COMMAND                  CREATED                  STATUS                  PORTS                  NAMES",
+      "ddfc59cdbbe5   nginx     \"/docker-entrypoint.…\"   Less than a second ago   Up Less than a second   0.0.0.0:8081->80/tcp   web2",
+      "ba5cd077165e   nginx     \"/docker-entrypoint.…\"   2 seconds ago            Up 1 second             0.0.0.0:8080->80/tcp   web"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "logs",
+   "page": 31,
+   "title": "docker logs로 컨테이너가 남긴 기록을 봐요",
+   "part": "4 · 컨테이너 켜고 끄기",
+   "steps": [
+    {
+     "cmd": "docker logs web",
+     "out": [
+      "/docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration",
+      "/docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/",
+      "/docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh",
+      "10-listen-on-ipv6-by-default.sh: info: ipv6 not available",
+      "/docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh",
+      "/docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh",
+      "/docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh",
+      "/docker-entrypoint.sh: Configuration complete; ready for start up",
+      "2026/11/12 00:33:33 [notice] 1#1: using the \"epoll\" event method",
+      "2026/11/12 00:33:33 [notice] 1#1: nginx/1.31.8",
+      "2026/11/12 00:33:33 [notice] 1#1: built by gcc 14.2.0 (Debian 14.2.0-19)",
+      "2026/11/12 00:33:33 [notice] 1#1: OS: Linux 6.18.44-fc-v378",
+      "2026/11/12 00:33:33 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1024:20000",
+      "2026/11/12 00:33:33 [notice] 1#1: start worker processes",
+      "2026/11/12 00:33:33 [notice] 1#1: start worker process 20",
+      "2026/11/12 00:33:33 [notice] 1#1: start worker process 21",
+      "2026/11/12 00:33:33 [notice] 1#1: start worker process 22",
+      "2026/11/12 00:33:33 [notice] 1#1: start worker process 23",
+      "172.17.0.1 - - [12/Nov/2026:00:33:34 +0000] \"GET / HTTP/1.1\" 200 896 \"-\" \"curl/8.5.0\" \"-\"",
+      "172.17.0.1 - - [12/Nov/2026:00:33:35 +0000] \"GET / HTTP/1.1\" 200 896 \"-\" \"curl/8.5.0\" \"-\"",
+      "172.17.0.1 - - [12/Nov/2026:00:33:35 +0000] \"GET / HTTP/1.1\" 200 896 \"-\" \"curl/8.5.0\" \"-\"",
+      "172.17.0.1 - - [12/Nov/2026:00:33:35 +0000] \"GET / HTTP/1.1\" 200 896 \"-\" \"curl/8.5.0\" \"-\""
+     ]
+    }
+   ]
+  },
+  {
    "id": "ubuntu",
    "page": 32,
    "title": "-it로 우분투 컨테이너 안에 들어가서 명령을 쳐요",
@@ -299,24 +355,60 @@
      "out": [
       "Unable to find image 'ubuntu:24.04' locally",
       "24.04: Pulling from library/ubuntu",
-      "Status: Downloaded newer image for ubuntu:24.04",
-      "root@01040a1eda9b:/# cat /etc/os-release | head -2",
-      "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"",
-      "NAME=\"Ubuntu\"",
-      "root@01040a1eda9b:/# whoami",
-      "root",
-      "root@01040a1eda9b:/# ls",
-      "bin   dev  home  lib64  mnt  proc  run   srv  tmp  var",
-      "boot  etc  lib   media  opt  root  sbin  sys  usr",
-      "root@01040a1eda9b:/# exit",
-      "exit"
+      "Status: Downloaded newer image for ubuntu:24.04"
      ]
+    },
+    {
+     "cmd": "cat /etc/os-release | head -2",
+     "out": [
+      "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"",
+      "NAME=\"Ubuntu\""
+     ],
+     "ps": "root@01040a1eda9b:/#",
+     "note": "| head -2는 앞의 두 줄만 보여 달라는 말이에요."
+    },
+    {
+     "cmd": "whoami",
+     "out": [
+      "root"
+     ],
+     "ps": "root@01040a1eda9b:/#",
+     "note": "지금 쓰는 계정 이름이에요. root는 이 컨테이너의 관리자예요."
+    },
+    {
+     "cmd": "ls",
+     "out": [
+      "bin   dev  home  lib64  mnt  proc  run   srv  tmp  var",
+      "boot  etc  lib   media  opt  root  sbin  sys  usr"
+     ],
+     "ps": "root@01040a1eda9b:/#"
+    },
+    {
+     "cmd": "exit",
+     "out": [
+      "exit"
+     ],
+     "ps": "root@01040a1eda9b:/#"
     },
     {
      "cmd": "docker ps -a --filter name=my-server",
      "out": [
       "CONTAINER ID   IMAGE          COMMAND   CREATED                  STATUS                              PORTS     NAMES",
       "01040a1eda9b   ubuntu:24.04   \"bash\"    Less than a second ago   Exited (0) Less than a second ago             my-server"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "daemon-off",
+   "page": 33,
+   "title": "failed to connect to the docker API가 나오면 Docker Desktop을 켜요",
+   "part": "5 · 자주 나는 오류",
+   "steps": [
+    {
+     "cmd": "docker ps",
+     "out": [
+      "failed to connect to the docker API at unix:///Users/kim/.docker/run/docker.sock; check if the path is correct and if the daemon is running: dial unix /Users/kim/.docker/run/docker.sock: connect: no such file or directory"
      ]
     }
    ]
@@ -348,64 +440,17 @@
    ]
   },
   {
-   "id": "port",
-   "page": 35,
-   "title": "Conflict. The container name이 나오면 이름이 겹친 거예요",
-   "part": "5 · 자주 나는 오류",
-   "steps": [
-    {
-     "cmd": "docker run -d --name web -p 8080:80 nginx",
-     "out": [
-      "ba5cd077165e1aac0f8ca6822ed77da447719a626a1aca498dbb8fa2cec90ae5"
-     ]
-    },
-    {
-     "cmd": "docker ps",
-     "out": [
-      "CONTAINER ID   IMAGE     COMMAND                  CREATED                  STATUS                  PORTS                  NAMES",
-      "ba5cd077165e   nginx     \"/docker-entrypoint.…\"   Less than a second ago   Up Less than a second   0.0.0.0:8080->80/tcp   web"
-     ]
-    },
-    {
-     "cmd": "curl -sS http://localhost:8080",
-     "out": [
-      "<!DOCTYPE html>",
-      "<html>",
-      "<head>",
-      "<title>Welcome to nginx!</title>",
-      "<style>",
-      "html { color-scheme: light dark; }",
-      "body { width: 35em; margin: 0 auto;",
-      "font-family: Tahoma, Verdana, Arial, sans-serif; }",
-      "</style>",
-      "</head>",
-      "<body>",
-      "<h1>Welcome to nginx!</h1>",
-      "<p>If you see this page, nginx is successfully installed and working.",
-      "Further configuration is required for the web server, reverse proxy,",
-      "API gateway, load balancer, content cache, or other features.</p>",
-      "",
-      "<p>For online documentation and support please refer to",
-      "<a href=\"https://nginx.org/\">nginx.org</a>.<br/>",
-      "To engage with the community please visit",
-      "<a href=\"https://community.nginx.org/\">community.nginx.org</a>.<br/>",
-      "For enterprise grade support, professional services, additional",
-      "security features and capabilities please refer to",
-      "<a href=\"https://f5.com/nginx\">f5.com/nginx</a>.</p>",
-      "",
-      "<p><em>Thank you for using nginx.</em></p>",
-      "</body>",
-      "</html>"
-     ]
-    }
-   ]
-  },
-  {
    "id": "error-name",
    "page": 35,
    "title": "Conflict. The container name이 나오면 이름이 겹친 거예요",
    "part": "5 · 자주 나는 오류",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# 34쪽에서 지운 web을 이 명령으로 다시 켜 뒀어요. 같은 명령을 한 번 더 쳐 봐요."
+     ]
+    },
     {
      "cmd": "docker run -d --name web -p 8080:80 nginx",
      "out": [
@@ -422,6 +467,12 @@
    "title": "port is already allocated가 나오면 내 컴퓨터 문이 이미 쓰이고 있어요",
    "part": "5 · 자주 나는 오류",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# web이 8080번으로 켜져 있어요. 30쪽에서 켠 web2가 남아 있으면 stop, rm으로 먼저 지워요."
+     ]
+    },
     {
      "cmd": "docker run -d --name web2 -p 8080:80 nginx",
      "out": [
@@ -450,45 +501,15 @@
    ]
   },
   {
-   "id": "two",
-   "page": 36,
-   "title": "port is already allocated가 나오면 내 컴퓨터 문이 이미 쓰이고 있어요",
-   "part": "5 · 자주 나는 오류",
-   "steps": [
-    {
-     "cmd": "docker run -d --name web2 -p 8081:80 nginx",
-     "out": [
-      "ddfc59cdbbe5515a3982b4c87392750a464955f6942d5960a48bd9fa2ff20c08"
-     ]
-    },
-    {
-     "cmd": "docker ps",
-     "out": [
-      "CONTAINER ID   IMAGE     COMMAND                  CREATED                  STATUS                  PORTS                  NAMES",
-      "ddfc59cdbbe5   nginx     \"/docker-entrypoint.…\"   Less than a second ago   Up Less than a second   0.0.0.0:8081->80/tcp   web2",
-      "ba5cd077165e   nginx     \"/docker-entrypoint.…\"   2 seconds ago            Up 1 second             0.0.0.0:8080->80/tcp   web"
-     ]
-    }
-   ]
-  },
-  {
    "id": "error-rmi",
    "page": 37,
    "title": "이미지를 쓰는 컨테이너가 남아 있으면 rmi가 안 돼요",
    "part": "5 · 자주 나는 오류",
    "steps": [
     {
-     "cmd": "docker stop web web2",
+     "cmd": "",
      "out": [
-      "web",
-      "web2"
-     ]
-    },
-    {
-     "cmd": "docker rm web web2",
-     "out": [
-      "web",
-      "web2"
+      "# web과 web2를 모두 stop, rm으로 지운 다음이에요."
      ]
     },
     {
@@ -509,28 +530,8 @@
      "cmd": "docker rm exciting_mendeleev",
      "out": [
       "exciting_mendeleev"
-     ]
-    },
-    {
-     "cmd": "docker rm flamboyant_thompson",
-     "out": [
-      "flamboyant_thompson"
-     ]
-    },
-    {
-     "cmd": "docker rmi nginx hello-world",
-     "out": [
-      "Untagged: nginx:latest",
-      "Deleted: sha256:165ddde8751e75a1c907d24ef10d9f6deb08b57e0fe56caf67512486aff76d82",
-      "Untagged: hello-world:latest",
-      "Deleted: sha256:c567b231f65614688711a75f31518a064258a51d442117a3e771a3a8fdba78ef"
-     ]
-    },
-    {
-     "cmd": "docker images",
-     "out": [
-      "IMAGE   ID             DISK USAGE   CONTENT SIZE   EXTRA"
-     ]
+     ],
+     "note": "남은 컨테이너를 지웠으니 docker rmi nginx를 다시 치면 이미지가 지워져요."
     }
    ]
   },
@@ -541,7 +542,7 @@
    "part": "6 · 실습",
    "steps": [
     {
-     "cmd": "docker run python:3.11 python -c menu = {\"latte\": 4500}; print(f\"라떼: {menu[\"latte\"]}원\")",
+     "cmd": "docker run python:3.11 python -c 'menu = {\"latte\": 4500}; print(f\"라떼: {menu[\"latte\"]}원\")'",
      "out": [
       "Unable to find image 'python:3.11' locally",
       "3.11: Pulling from library/python",
@@ -577,7 +578,7 @@
      ]
     },
     {
-     "cmd": "docker run python:3.12 python -c menu = {\"latte\": 4500}; print(f\"라떼: {menu[\"latte\"]}원\")",
+     "cmd": "docker run python:3.12 python -c 'menu = {\"latte\": 4500}; print(f\"라떼: {menu[\"latte\"]}원\")'",
      "out": [
       "Unable to find image 'python:3.12' locally",
       "3.12: Pulling from library/python",
@@ -616,11 +617,17 @@
    ]
   },
   {
-   "id": "logs",
+   "id": "lost",
    "page": 39,
    "title": "컨테이너를 지우면 안에 쌓인 기록도 같이 사라져요",
    "part": "6 · 실습",
    "steps": [
+    {
+     "cmd": "",
+     "out": [
+      "# web을 8080번으로 다시 켜고, localhost:8080을 네 번 연 다음이에요."
+     ]
+    },
     {
      "cmd": "docker logs web",
      "out": [
@@ -647,15 +654,7 @@
       "172.17.0.1 - - [12/Nov/2026:00:33:35 +0000] \"GET / HTTP/1.1\" 200 896 \"-\" \"curl/8.5.0\" \"-\"",
       "172.17.0.1 - - [12/Nov/2026:00:33:35 +0000] \"GET / HTTP/1.1\" 200 896 \"-\" \"curl/8.5.0\" \"-\""
      ]
-    }
-   ]
-  },
-  {
-   "id": "lost",
-   "page": 39,
-   "title": "컨테이너를 지우면 안에 쌓인 기록도 같이 사라져요",
-   "part": "6 · 실습",
-   "steps": [
+    },
     {
      "cmd": "docker stop web",
      "out": [

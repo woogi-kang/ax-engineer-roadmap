@@ -28,7 +28,7 @@
 | 스포츠 센터 데이터베이스 넣기 | 3강 |
 | 딕셔너리로 개수 세기(`counts.get(r, 0) + 1`) | 파이썬 프로그래밍 4강 |
 
-3강에서 스포츠 센터 표를 넣었으면 다시 안 해도 돼요. 처음이면 이 폴더의 `sports.sql`을 받아서 넣어요. 같은 이름의 표가 있으면 지우고 다시 만들어요.
+3강에서 스포츠 센터 표를 넣었으면 다시 안 해도 돼요. 처음이면 이 폴더의 `sports.sql`을 받아서 넣어요. 같은 이름의 표가 있으면 지우고 다시 만들어요. Windows Git Bash에서는 Docker와 데이터베이스 2강처럼 새 창마다 `export MSYS_NO_PATHCONV=1`을 먼저 쳐요.
 
 ```bash
 docker cp sports.sql my-pg:/tmp/sports.sql
@@ -51,7 +51,7 @@ docker exec -it my-pg psql -U postgres -d shop_demo
 | 1. 집계 함수 다섯 개 | 6–10 | `MIN`과 `MAX`, `SUM`, `AVG`와 `ROUND`, 다섯 함수를 한 SELECT에, `WHERE`로 거른 뒤 접기 |
 | 2. COUNT 세 가지와 NULL | 11–15 | `COUNT(열)`은 NULL을 빼고 세기, `COUNT(DISTINCT 열)`, 네 가지 비교, 0원도 평균에 들어가는 함정, 고른 줄이 없을 때 |
 | 3. GROUP BY로 묶기 | 16–22 | `WHERE`를 세 번 바꿔 치는 불편, 바구니 그림, 달마다 매출, 난이도별 평균, 열 두 개로 묶기, 묶지 않은 열 오류와 고치기 |
-| 4. HAVING으로 묶음 고르기 | 23–29 | `WHERE`에 `COUNT`를 넣는 오류, `HAVING` 막대 그림, 10명 넘는 구, `WHERE`와 `HAVING` 같이 쓰기, 실행 순서, `HAVING`에 AS 이름을 쓰는 오류 |
+| 4. HAVING으로 묶음 고르기 | 23–29 | `WHERE`에 `COUNT`를 넣는 오류, `HAVING` 막대 그림, 10명 이상 사는 구, `WHERE`와 `HAVING` 같이 쓰기, 실행 순서, `HAVING`에 AS 이름을 쓰는 오류 |
 | 5. 앞에서 배운 것과 비교 | 30–31 | 1강의 `DISTINCT`와 `GROUP BY`, 파이썬 프로그래밍 4강의 딕셔너리로 세기와 `GROUP BY` |
 | 6. 오류와 실제 상황 | 32–37 | 오류 네 가지, 글자 열과 집계 함수, 월별 매출 보고서, 인기 강좌 세 개, 단골 회원, 종목별 현황 |
 | 정리 | 38–39 | 언제 무엇을 쓰는지, 치트시트 |
@@ -94,9 +94,11 @@ PostgreSQL은 적은 순서와 다른 순서로 실행해요.
 
 그래서 `WHERE`에는 집계 함수를 못 쓰고(아직 안 묶었어요), `HAVING`에는 AS 이름을 못 써요(이름은 다음 단계인 `SELECT`에서 생겨요). `ORDER BY`에는 AS 이름을 써도 돼요.
 
+`GROUP BY`도 `SELECT`보다 먼저 실행되지만, PostgreSQL은 편하게 쓰라고 AS 이름을 받아 줘요. `SELECT enroll_month AS 신청월, COUNT(*) FROM enrollments GROUP BY 신청월;`이 오류 없이 실행돼요. 다른 데이터베이스에서는 오류가 날 수 있어요.
+
 ## 실습
 
-`docker exec -it my-pg psql -U postgres -d shop_demo`으로 들어가서 순서대로 쳐요. 출력은 실제 `postgres:18`에서 실행한 결과예요.
+`docker exec -it my-pg psql -U postgres -d shop_demo`로 들어가서 순서대로 쳐요. 출력은 실제 `postgres:18`에서 실행한 결과예요.
 
 ### 1. 집계 함수 다섯 개를 한 번에
 
@@ -200,7 +202,7 @@ ORDER BY 누적신청 DESC, course_id;
 
 `WHERE` 줄을 지우고 다시 쳐 보면 취소까지 세서 1번과 8번 강좌도 나와요(4줄).
 
-### 5. 회원이 10명 넘게 사는 구
+### 5. 회원이 10명 이상 사는 구
 
 ```sql
 SELECT
@@ -220,7 +222,7 @@ ORDER BY 회원수 DESC, region;
 (3 rows)
 ```
 
-### 6. 60만 원 넘게 결제한 단골 회원
+### 6. 60만 원 이상 결제한 단골 회원
 
 ```sql
 SELECT
@@ -284,7 +286,7 @@ ORDER BY 누적결제 DESC, member_id;
 <summary>파일 구조와 다시 만드는 법</summary>
 
 ```
-sports.sql                 스포츠 센터 표 다섯 개 (38과 같은 파일)
+sports.sql                 스포츠 센터 표 다섯 개 (SQL 3강과 같은 파일)
 slides/
   deck.json                슬라이드 순서와 파트 구분
   *.html                   한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)

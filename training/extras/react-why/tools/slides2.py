@@ -105,7 +105,7 @@ W("loop", o, "두 방법을 그림으로 나란히 놓아 봐요. 왼쪽 양방�
 o = [sec("table", bg="#FFFFFF")] + head(P5, "화면을 바꾸는 네 가지 방법을 한 표로")
 COLS = ["", "내가 적는 것", "고칠 곳은 누가 찾나요", "한 곳 빠뜨리기", "입력칸과 커서", "따로 필요한 것"]
 WID = [330, 300, 300, 260, 260, 278]
-ROWS = [("직접 고치기 (JS 8·9강)", IMP, [("고치는 순서", None), ("내가 기억", BAD), ("생겨요", BAD), ("그대로", GR), ("없어요", GR)]),
+ROWS = [("직접 고치기 (3쪽 방식)", IMP, [("고치는 순서", None), ("내가 기억", BAD), ("생겨요", BAD), ("그대로", GR), ("없어요", GR)]),
         ("jQuery", IMP, [("고치는 순서 (짧게)", None), ("내가 기억", BAD), ("생겨요", BAD), ("그대로", GR), ("jQuery 파일", None)]),
         ("통째로 다시 그리기", SLATE, [("화면 전체 설명", None), ("찾을 필요 없어요", GR), ("없어요", GR), ("사라져요", BAD), ("없어요", GR)]),
         ("React", DEC, [("화면 전체 설명", None), ("React가 비교", GR), ("없어요", GR), ("그대로", GR), ("빌드 도구, React", COST)])]
@@ -119,7 +119,7 @@ for k, (nm, c, cells) in enumerate(ROWS):
              + p(f"width:{WID[0]}px;flex:none;font-size:30px;font-weight:700;color:{c};padding-left:16px;box-sizing:border-box;line-height:1.3", e(nm))
              + "".join(p(f"width:{w}px;flex:none;font-size:27px;font-weight:{700 if cc else 400};color:{cc or INK};padding-left:16px;box-sizing:border-box;line-height:1.35", e(t)) for (t, cc), w in zip(cells, WID[1:])) + '</div>')
 o.append(p(f"position:absolute;left:96px;top:{y + 80 + 4 * 140 + 34}px;width:1728px;font-size:26px;color:{SUB}", "빨강은 1·3파트에서 실제로 본 문제, 초록은 그 문제가 없는 칸이에요"))
-W("table", o, "지금까지 본 네 가지 방법을 한 표로 모았어요. 직접 고치기와 jQuery는 고치는 순서를 적고, 고칠 곳을 내가 기억해야 해서 한 곳을 빠뜨리는 일이 생겨요. 1파트의 합계 버그예요. 통째로 다시 그리기는 화면 전체를 설명해서 빠뜨릴 일은 없지만, 3파트에서 본 것처럼 입력칸과 커서가 사라져요. React는 화면 전체를 설명하고 고칠 곳은 React가 비교로 찾아서, 두 문제가 모두 없어요. 대신 맨 오른쪽 칸처럼 빌드 도구와 React 파일이 따로 필요해요. 이 값은 6파트에서 봐요.")
+W("table", o, "지금까지 본 네 가지 방법을 한 표로 모았어요. 직접 고치기와 jQuery는 고치는 순서를 적고, 고칠 곳을 내가 기억해야 해서 한 곳을 빠뜨리는 일이 생겨요. 1파트의 합계 버그예요. 자바스크립트 9강 27쪽의 장바구니는 고치는 줄을 render 함수 하나에 모았으니 첫 줄보다 셋째 줄에 가까워요. 통째로 다시 그리기는 화면 전체를 설명해서 빠뜨릴 일은 없지만, 3파트에서 본 것처럼 입력칸과 커서가 사라져요. React는 화면 전체를 설명하고 고칠 곳은 React가 비교로 찾아서, 두 문제가 모두 없어요. 대신 맨 오른쪽 칸처럼 빌드 도구와 React 파일이 따로 필요해요. 이 값은 6파트에서 봐요.")
 
 o = [sec("map", bg="#FFFFFF")] + head(P5, "JS 8·9강 코드가 React 6~10강에서는 이렇게 바뀌었어요")
 MAP = [("데이터", "const cart = [];", "const [cart, setCart] = useState<Menu[]>([]);", "9강"),
@@ -165,7 +165,7 @@ W("size", o, "React가 공짜는 아니에요. 첫째 비용은 내려받을 코
 o = [sec("think")] + head(P6, "비용 2 · 생각하는 방법도 새로 익혀야 해요")
 TH = [("함수가 여러 번 다시 불려요", "그릴 때마다 컴포넌트 함수 전체가 다시 돌아요. 개발 중에는 한 번 더 돌기도 해요", "React 9강"),
       ("set 다음 줄은 아직 옛값이에요", "바뀐 값은 다음에 그릴 때부터 보여요", "React 9강 · 11강"),
-      ("바깥 일은 effect에 맡겨요", "서버 요청, localStorage, 탭 제목은 그린 다음에 해요", "React 12강 · 13강"),
+      ("바깥 일은 effect에 맡겨요", "서버 요청, localStorage, 탭 제목은 화면의 HTML을 고친 다음에 해요", "React 12강 · 13강"),
       ("JavaScript가 없으면 빈 화면이에요", "index.html에는 빈 #root만 있고, 화면은 JS가 만들어요", "React 3강")]
 for k, (t, s, ch_) in enumerate(TH):
     x, y = 96 + (k % 2) * 880, 210 + (k // 2) * 330
@@ -173,7 +173,7 @@ for k, (t, s, ch_) in enumerate(TH):
                   + p(f"margin-top:16px;font-size:34px;font-weight:700;line-height:1.35;color:{INK}", e(t))
                   + p(f"margin-top:16px;font-size:26px;line-height:1.5;color:{SUB};word-break:keep-all", e(s)), COST, rise(k + 1), left_bar=True))
 o.append(p(f"position:absolute;left:96px;top:890px;width:1728px;font-size:28px;color:{INK}", "직접 고칠 때는 내가 적은 순서대로 돌았어요. React에서는 그리는 때를 React가 정해요", rise(5)))
-W("think", o, "둘째 비용은 생각하는 방법이에요. 직접 고칠 때는 코드가 내가 적은 순서대로 돌았어요. React에서는 언제 그릴지를 React가 정해서, 처음에 헷갈리는 일이 생겨요. 컴포넌트 함수는 그릴 때마다 다시 불리고, 개발 중에는 실수를 찾으려고 한 번 더 불리기도 해요. set 함수를 부른 바로 다음 줄에서는 값이 아직 옛값이에요. 서버 요청이나 localStorage처럼 화면 밖의 일은 그린 다음에 useEffect에서 해요. 그리고 index.html에는 빈 #root만 있어서 JavaScript가 돌지 않으면 아무것도 안 보여요. 모두 수업에서 한 번씩 부딪힌 일이에요. 왜 그런지는 번외 「React는 내부에서 무엇을 하는가」에서 풀어요.")
+W("think", o, "둘째 비용은 생각하는 방법이에요. 직접 고칠 때는 코드가 내가 적은 순서대로 돌았어요. React에서는 언제 그릴지를 React가 정해서, 처음에 헷갈리는 일이 생겨요. 컴포넌트 함수는 그릴 때마다 다시 불리고, 개발 중에는 실수를 찾으려고 한 번 더 불리기도 해요. set 함수를 부른 바로 다음 줄에서는 값이 아직 옛값이에요. 서버 요청이나 localStorage처럼 화면 밖의 일은 화면의 HTML을 고친 다음에 useEffect에서 해요. 그리고 index.html에는 빈 #root만 있어서 JavaScript가 돌지 않으면 아무것도 안 보여요. 모두 수업에서 한 번씩 부딪힌 일이에요. 왜 그런지는 번외 「React는 내부에서 무엇을 하는가」에서 풀어요.")
 
 o = [sec("when", bg="#FFFFFF")] + head(P6, "그래서 언제 React를 고르나요")
 WH = [("회사 소개, 블로그 글처럼 바뀌는 곳이 거의 없는 페이지", "HTML과 CSS", "JS 없이도 바로 보여요", GR),

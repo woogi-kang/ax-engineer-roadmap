@@ -413,9 +413,9 @@ data = [[f'<span style="font-family:{MONO};font-size:26px;font-weight:700;color:
 o += rows(1290, 254, 534, data, [(0, 340, ""), (350, 184, f"font-size:26px;font-weight:700;color:{SUB}")], 76, order_of=lambda i: 1, at_of=lambda i: DELAY(150 + i * 100), kind="rise")
 o.append(lab(1290, 590, "나머지는 보통 코드 파일이라<br>설치나 설정이 필요 없어요.", SUB, 26, w=534, order=1, at=DELAY(600)))
 RB = RY + theight(len(rl), RS) + 40
-o.append(lab(L, RB, "출력이 지나갔으면 " + code("git diff --stat HEAD@{1}", INK, 26) + " 로 같은 목록을 다시 봐요", INK, 30, order=2, w=1728))
-o.append(why("HEAD@{1}은 pull 바로 전의 내 main이라, 지금과 비교하면 pull로 들어온 것만 나와요.", order=2))
-W("read-pull", o, "pull 출력의 아래쪽에 바뀐 파일 목록이 있어서 그것부터 읽어요. Fast-forward 아래 줄마다 파일 이름, 바뀐 줄 수, 더하기와 빼기 막대가 나와요. 여기서는 package.json과 package-lock.json이 보이니까 파트 1로 가면 돼요. 터미널을 지웠거나 출력이 길어서 지나갔으면 git diff --stat HEAD@{1}을 쳐요. HEAD@{1}은 HEAD가 바로 전에 있던 곳, 즉 pull 바로 전의 내 main이에요. 그래서 pull 전과 지금을 비교한 목록이 똑같이 나와요. 파일 하나를 자세히 보려면 git diff HEAD@{1} -- package.json처럼 뒤에 파일 이름을 붙여요. From 뒤의 GitHub 주소는 연습용 저장소 경로를 바꿔 적었고, 나머지 출력은 tools/demo.sh로 실제로 실행한 결과예요.")
+o.append(lab(L, RB, "출력이 지나갔으면 다른 명령보다 먼저 " + code("git diff --stat HEAD@{1}", INK, 26) + " 로 같은 목록을 다시 봐요", INK, 30, order=2, w=1728))
+o.append(why("HEAD@{1}은 HEAD가 바로 전에 있던 자리예요. pull 바로 다음에 쳐야 pull 전의 main과 비교돼요.", order=2))
+W("read-pull", o, "pull 출력의 아래쪽에 바뀐 파일 목록이 있어서 그것부터 읽어요. Fast-forward 아래 줄마다 파일 이름, 바뀐 줄 수, 더하기와 빼기 막대가 나와요. 여기서는 package.json과 package-lock.json이 보이니까 파트 1로 가면 돼요. 터미널을 지웠거나 출력이 길어서 지나갔으면 git diff --stat HEAD@{1}을 쳐요. HEAD@{1}은 HEAD가 바로 전에 있던 자리예요. pull 바로 다음이면 그 자리가 pull 전의 내 main이라 같은 목록이 나와요. 그사이에 checkout이나 commit을 했다면 번호가 하나씩 밀려서 엉뚱한 목록이 나오거나 아무것도 안 나와요. 그때는 git reflog에서 pull이라고 적힌 줄을 찾고, 그 번호와 바로 아래 번호를 비교해요. pull이 HEAD@{1}이면 git diff --stat HEAD@{2} HEAD@{1}이에요. 실습 5번에서 직접 봐요. 파일 하나를 자세히 보려면 git diff HEAD@{1} -- package.json처럼 뒤에 파일 이름을 붙여요. From 뒤의 GitHub 주소는 연습용 저장소 경로를 바꿔 적었고, 나머지 출력은 tools/demo.sh로 실제로 실행한 결과예요.")
 
 # =====================================================================
 # part 1: a teammate added a package
@@ -544,7 +544,7 @@ W("ci-sync", o, "package.json과 package-lock.json이 서로 다르면 npm ci는
 # =====================================================================
 EB2 = "2. package-lock.json 충돌"
 o = [sec("lock-diverge")] + head(EB2, "둘 다 커밋했으면 pull이 먼저 이 말로 멈출 수 있어요", ROSE)
-o.append(lab(L, 196, f'<span style="color:{KIM}">kim</span>은 dayjs를, <span style="color:{LEE}">lee</span>는 TanStack Query를 따로 넣고 커밋했어요.', SUB, 28))
+o.append(lab(L, 196, f'<span style="color:{KIM}">kim</span>은 feature/open-date에서 dayjs를 넣었어요. 그사이 <span style="color:{LEE}">lee</span>가 TanStack Query를 넣은 PR이 main에 합쳐졌어요.', SUB, 28))
 gl = [("$", P, "git pull origin main"), ("o", "From https://github.com/kim/cafe-app"), ("d", "…"),
       ("o", "hint: You have divergent branches and need to specify how to reconcile them."), ("d", "…"),
       ("o", "hint:   git config pull.rebase false  # merge"), ("d", "…"),
@@ -564,7 +564,7 @@ xc, yc, wc, hc = span_box(GY, L, GS, 11, 0, 55)
 o.append(pen_box(4, xc, yc, wc, hc, ROSE))
 o.append(lab(GX, yc - 4, "다음 장에서 풀어요", ROSE, 30, order=4))
 o.append(progress(2))
-W("lock-diverge", o, "kim과 lee가 각자 커밋한 상태에서 pull하면 git이 합치는 방법을 먼저 물어볼 수 있어요. 이 출력은 pull.rebase 설정이 없는 컴퓨터에서 나와요. 6강에서 git config --global pull.rebase false를 한 번 해 두었다면 이 장면은 건너뛰어요. 새 컴퓨터나 새 계정이면 다시 나올 수 있어요. 설정 명령은 출력이 없어요. 다시 pull하면 이번에는 merge로 합치려다가 CONFLICT가 나요. kim의 dayjs와 lee의 TanStack Query가 package.json의 같은 자리에 들어갔기 때문이에요. hint 줄 일부는 …로 줄였고, 출력은 tools/demo.sh로 실제로 실행한 결과예요.", ("lock", "package-lock.json 충돌"))
+W("lock-diverge", o, "kim은 자기 이름표 feature/open-date에서 일하는 중이에요. 그사이 lee의 PR이 합쳐져서 main이 앞서갔어요. 내 PR을 올리기 전에 그 main을 내 이름표로 받아 충돌을 여기서 풀어요. 12강에서 main을 막아 두었으니 main에서 풀면 올릴 수가 없어요. 이렇게 둘 다 커밋한 상태에서 pull하면 git이 합치는 방법을 먼저 물어볼 수 있어요. 이 출력은 pull.rebase 설정이 없는 컴퓨터에서 나와요. 6강에서 git config --global pull.rebase false를 한 번 해 두었다면 이 장면은 건너뛰어요. 새 컴퓨터나 새 계정이면 다시 나올 수 있어요. 설정 명령은 출력이 없어요. 다시 pull하면 이번에는 merge로 합치려다가 CONFLICT가 나요. kim의 dayjs와 lee의 TanStack Query가 package.json의 같은 자리에 들어갔기 때문이에요. hint 줄 일부는 …로 줄였고, 출력은 tools/demo.sh로 실제로 실행한 결과예요.", ("lock", "package-lock.json 충돌"))
 
 # ---------- lock-conflict ----------
 o = [sec("lock-conflict")] + head(EB2, "package.json과 package-lock.json이 둘 다 충돌했어요", ROSE)
@@ -581,7 +581,7 @@ jl = [("$", P, "npm run dev"), ("e", "npm error code EJSONPARSE"), ("e", "npm er
 JY = KY + theight(len(cl_), KS) + 28
 o.append(term(jl, L, JY, 1260, size=KS, tid="json-term", attrs=bi("rise", 2), where="lock-conflict"))
 o.append(lab(1400, JY + 40, "표시가 남은 package.json은<br>npm이 못 읽어요", RED, 30, order=2, w=420, at=DELAY(200)))
-W("lock-conflict", o, "둘 다 패키지를 넣으면 package.json과 package-lock.json이 같은 자리에서 충돌해요. git status의 Unmerged paths에 두 파일이 both modified로 나와요. lee가 새로 만든 components/QueryProvider.tsx는 충돌 없이 들어와서 Changes to be committed에 있어요. 이 상태로 npm run dev를 치면 npm이 package.json을 JSON으로 못 읽어서 EJSONPARSE가 나요. 충돌을 풀기 전에는 개발 서버도 못 켜요. 6강에서 본 대로 git merge --abort로 pull 전으로 돌아갈 수도 있지만, 이번엔 풀어 볼게요. git status의 앞뒤 안내 줄과 EJSONPARSE의 긴 줄은 …로 줄였고, 출력은 tools/demo.sh로 실제로 실행한 결과예요.")
+W("lock-conflict", o, "둘 다 패키지를 넣으면 package.json과 package-lock.json이 같은 자리에서 충돌해요. git status의 Unmerged paths에 두 파일이 both modified로 나와요. lee가 새로 만든 components/QueryProvider.tsx는 충돌 없이 들어와서 Changes to be committed에 있어요. 이 상태로 npm run dev를 치면 npm이 package.json을 JSON으로 못 읽어서 EJSONPARSE가 나요. 충돌을 풀기 전에는 개발 서버도 못 켜요. 여기서도 kim은 feature/open-date에 있어요. 6강에서 본 대로 git merge --abort로 pull 전으로 돌아갈 수도 있지만, 이번엔 풀어 볼게요. git status의 앞뒤 안내 줄과 EJSONPARSE의 긴 줄은 …로 줄였고, 출력은 tools/demo.sh로 실제로 실행한 결과예요.")
 
 # ---------- lock-markers ----------
 o = [sec("lock-markers")] + head(EB2, "package.json은 읽고 고치지만, lock은 손으로 안 고쳐요", ROSE)
@@ -642,8 +642,8 @@ o.append(f'<div style="position:absolute;left:1380px;top:200px;width:444px;heigh
 o.append(text(3, "cnt", "1"))
 fl = [("$", P, "git restore --theirs package-lock.json"), ("$", P, "npm install"), ("d", "…"),
       ("g", "added 2 packages, and audited 354 packages in 942ms"), ("$", P, "git add package.json package-lock.json"),
-      ("$", P, 'git commit -m "fix: package-lock.json 충돌 해결"'), ("o", "[main d5c3714] fix: package-lock.json 충돌 해결"),
-      ("$", P, "git push origin main"), ("o", "To https://github.com/kim/cafe-app.git"), ("o", "   3e13b06..d5c3714  main -> main")]
+      ("$", P, 'git commit -m "fix: package-lock.json 충돌 해결"'), ("o", "[feature/open-date d5c3714] fix: package-lock.json 충돌 해결"),
+      ("$", P, "git push origin feature/open-date"), ("o", "To https://github.com/kim/cafe-app.git"), ("o", " * [new branch]      feature/open-date -> feature/open-date")]
 FY, FS = 500, 22
 o.append(term(fl, L, FY, 1100, size=FS, tid="fix-term", where="lock-fix"))
 o.append(run(2, L + 8, ty(FY, 0, FS), 1084, lh(FS)))
@@ -651,10 +651,10 @@ o.append(lab(1240, ty(FY, 0, FS) - 6, "lock은 들어온 쪽(lee) 것으로", LE
 o.append(run(3, L + 8, ty(FY, 1, FS), 1084, lh(FS) * 3))
 o.append(lab(1240, ty(FY, 1, FS) + 10, "package.json을 보고<br>kim의 dayjs를 채워 넣어요", ROSE, 28, order=3, w=560, at=DELAY(200)))
 o.append(run(4, L + 8, ty(FY, 4, FS), 1084, lh(FS) * 6))
-o.append(lab(1240, ty(FY, 5, FS), "두 파일을 같이 올려요", INK, 28, order=4, at=DELAY(200)))
+o.append(lab(1240, ty(FY, 5, FS), "두 파일을 같이 올리고<br>main에는 PR로 합쳐요", INK, 28, order=4, w=560, at=DELAY(200)))
 o.append(run_off(5))
 o.append(why("restore는 7강에서 배웠고, --theirs는 충돌 난 파일을 들어온 쪽 내용으로 되돌려요.", order=2))
-W("lock-fix", o, "package.json은 두 줄을 다 남기고, package-lock.json은 한쪽을 고른 뒤 npm install로 다시 만들어요. 첫 클릭에 충돌 표시 세 줄이 빠지고 두 패키지가 남아요. 줄 순서는 npm처럼 알파벳 순서로 맞췄어요. 둘째 클릭의 git restore --theirs는 7강에서 배운 restore에 들어온 쪽(theirs)을 고르는 옵션을 붙인 거예요. 이 순간 lock에는 lee의 TanStack Query만 있고 kim의 dayjs는 없어요. 셋째 클릭에 npm install이 package.json을 보고 dayjs를 lock에 다시 채워요. 오른쪽 숫자는 grep -c로 lock 안의 dayjs 항목을 센 실제 값이에요. 고치기 전 편집기의 긴 해시는 앞 7자리만 적었어요. 마지막으로 두 파일을 add하고 6강에서 본 fix: 형식으로 커밋한 뒤 push해요. 출력은 tools/demo.sh로 실제로 실행한 결과예요.")
+W("lock-fix", o, "package.json은 두 줄을 다 남기고, package-lock.json은 한쪽을 고른 뒤 npm install로 다시 만들어요. 첫 클릭에 충돌 표시 세 줄이 빠지고 두 패키지가 남아요. 줄 순서는 npm처럼 알파벳 순서로 맞췄어요. 둘째 클릭의 git restore --theirs는 7강에서 배운 restore에 들어온 쪽(theirs)을 고르는 옵션을 붙인 거예요. 이 순간 lock에는 lee의 TanStack Query만 있고 kim의 dayjs는 없어요. 셋째 클릭에 npm install이 package.json을 보고 dayjs를 lock에 다시 채워요. 오른쪽 숫자는 grep -c로 lock 안의 dayjs 항목을 센 실제 값이에요. 고치기 전 편집기의 긴 해시는 앞 7자리만 적었어요. 마지막으로 두 파일을 add하고 6강에서 본 fix: 형식으로 커밋한 뒤 내 이름표 feature/open-date를 push해요. main은 12강에서 막아 두었으니 PR을 열어 합쳐요. 출력은 tools/demo.sh로 실제로 실행한 결과예요.")
 
 # =====================================================================
 # part 3: .env.example
@@ -762,9 +762,9 @@ nv = [("$", P, "nvm use"), ("o", "Found '/Users/kim/practice/cafe-app/.nvmrc' wi
       ("S", "Now using node v26.14.0 (npm v11.21.3)", "o", [("Now using node v26.14.0 (npm v11.21.3)", 1, T_OK, "ul")])]
 o.append(term(nv, L, 200, 1100, size=26, tid="nvm-term", title="Mac, Linux · React 1강에서 배운 nvm", where="node-fix"))
 o.append(f'<div{SLIDE(2, 300, 0)} style="position:absolute;left:1260px;top:200px;width:564px;height:{theight(3, 26)}px;box-sizing:border-box;border:2px solid {LINE};border-radius:16px;background:{CARD};padding:26px 30px">'
-         + p(f"font-size:26px;font-weight:700;color:{BROWN}", "Windows (nvm-windows)")
-         + p(f"font-size:26px;color:{INK};margin-top:12px;line-height:1.45", ".nvmrc를 안 읽어서 버전을 적어요")
-         + p(f"margin-top:16px", code("nvm use 26", INK, 28)) + '</div>')
+         + p(f"font-size:26px;font-weight:700;color:{BROWN}", "Windows (nvm-windows 2.x)")
+         + p(f"font-size:26px;color:{INK};margin-top:12px;line-height:1.45", "이 폴더에서는 .nvmrc의 버전을 저절로 써요")
+         + p(f"margin-top:16px", code("node -v", INK, 28)) + '</div>')
 o.append(lab(L, 470, f'팀이 {code(".npmrc", INK, 24)}에 {code("engine-strict=true", INK, 24)}를 두었다면 경고가 에러로 바뀌어요', SUB, 28, order=3, w=1728))
 sl2 = [("$", P, "npm install"), ("e", "npm error code EBADENGINE"), ("e", "npm error engine Unsupported engine"), ("d", "…"),
        ("e", 'npm error notsup Required: {"node":">=26"}'), ("e", 'npm error notsup Actual:   {"node":"v22.23.5","npm":"11.21.3"}')]
@@ -772,7 +772,7 @@ SY2 = 530
 o.append(term(sl2, L, SY2, 1100, size=24, tid="strict-term", attrs=bi("rise", 3), where="node-fix"))
 o.append(pen_box(4, int(tx(L, 0, 24)) - 8, ty(SY2, 4, 24) + 2, int(64 * 24 * CW) + 16, lh(24) * 2 - 4, RED))
 o.append(lab(1260, ty(SY2, 4, 24) - 10, "이때는 nvm use를<br>한 뒤 다시 설치해요", RED, 30, order=4, w=564))
-W("node-fix", o, "nvm use는 .nvmrc에 적힌 버전으로 Node를 바꿔요. React 1강에서 배운 명령이에요. 그 버전이 아직 없으면 nvm install을 먼저 쳐요. Windows의 nvm-windows는 .nvmrc를 읽지 않아서 nvm use 26처럼 버전을 직접 적어요. 바꾼 뒤에는 npm install을 다시 치고 개발 서버를 다시 켜요. 팀이 .npmrc에 engine-strict=true를 넣어 두었다면 버전이 안 맞을 때 npm install이 경고 대신 에러로 멈춰요. Next.js 2강에서 본 You are using Node.js 18.20.8 에러도 같은 종류로, Next.js가 직접 Node 버전을 검사한 거예요. nvm use 출력은 React 1강에서 실제로 실행한 결과를 옮기면서 폴더 경로만 cafe-app으로 바꿨어요. engine-strict 출력은 tools/demo.sh로 실제로 실행한 결과이고, 같은 내용이 한 번 더 나오는 줄은 …로 줄였어요.")
+W("node-fix", o, "nvm use는 .nvmrc에 적힌 버전으로 Node를 바꿔요. React 1강에서 배운 명령이에요. 그 버전이 아직 없으면 nvm install을 먼저 쳐요. Windows의 nvm-windows 2.x는 .nvmrc가 있는 폴더에서 그 버전을 저절로 써서 node -v로 확인만 해요. nvm-windows의 nvm use는 버전을 꼭 적어야 하고, 적은 버전이 컴퓨터 전체의 기본이 돼요. 공식 문서(docs.nvm-windows.com, 2026-12-22 확인)를 보고 적었고 Windows에서 돌려 보지는 않았어요. 바꾼 뒤에는 npm install을 다시 치고 개발 서버를 다시 켜요. 팀이 .npmrc에 engine-strict=true를 넣어 두었다면 버전이 안 맞을 때 npm install이 경고 대신 에러로 멈춰요. Next.js 2강에서 본 You are using Node.js 18.20.8 에러도 같은 종류로, Next.js가 직접 Node 버전을 검사한 거예요. nvm use 출력은 React 1강에서 실제로 실행한 결과를 옮기면서 폴더 경로만 cafe-app으로 바꿨어요. engine-strict 출력은 tools/demo.sh로 실제로 실행한 결과이고, 같은 내용이 한 번 더 나오는 줄은 …로 줄였어요.")
 
 # ---------- port ----------
 o = [sec("port")] + head(EB4, "포트 3000이 쓰이는 중이면 주소가 바뀌거나 시작이 안 돼요", BROWN)
@@ -889,7 +889,7 @@ W("trouble", o, "막혔을 때 위에서부터 보이는 것과 맞는 줄을 �
 # ---------- recap ----------
 o = [f'<section id="recap" data-transition="fade" style="background:{BG};color:{INK};font-family:{SANS};font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:{L}px;top:80px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">한 장 요약</h2>']
-groups = [("먼저 보기", INK, [("git diff --stat HEAD@{1}", "pull로 바뀐 파일"), ("git diff HEAD@{1} -- 파일", "그 파일의 바뀐 줄")]),
+groups = [("먼저 보기", INK, [("git diff --stat HEAD@{1}", "pull 바로 다음에, 바뀐 파일"), ("git diff HEAD@{1} -- 파일", "그 파일의 바뀐 줄")]),
           ("맞추기", TEAL, [("npm install", "패키지 받기, lock 다시 만들기"), ("cp .env.example .env.local", "환경 변수 채우기"), ("nvm use", "Node 버전 맞추기")]),
           ("마지막에", BROWN, [("Ctrl+C", "켜 둔 개발 서버 끄기"), ("rm -rf .next", "캐시 지우기")])]
 for i, (t, c, rr) in enumerate(groups):

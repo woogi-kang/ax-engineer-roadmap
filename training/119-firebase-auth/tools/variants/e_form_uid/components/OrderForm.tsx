@@ -12,18 +12,18 @@ const initialState: OrderFormState = { message: "" };
 export default function OrderForm() {
   const items = useCartStore((s) => s.items);
   const clear = useCartStore((s) => s.clear);
-  const [state, formAction, pending] = useActionState(placeOrder, initialState);
   // 잘못된 예: 로그인한 사람의 uid를 숨은 칸에 담아 보내요
   const [uid, setUid] = useState("");
   useEffect(() => onAuthStateChanged(auth, (u) => setUid(u?.uid ?? "")), []);
+  const [state, formAction, pending] = useActionState(sendOrder, initialState);
 
-  useEffect(() => {
-    if (state.orderId) {
-      clear();
-    }
-  }, [state.orderId, clear]);
+  async function sendOrder(prevState: OrderFormState, formData: FormData) {
+    const next = await placeOrder(prevState, formData);
+    if (next.orderId) clear();
+    return next;
+  }
 
-  if (state.orderId) {
+  if (state.orderId && items.length === 0) {
     return (
       <div className="mt-6">
         <p className="text-xl font-bold text-amber-900">{state.message}</p>
@@ -56,7 +56,7 @@ export default function OrderForm() {
       >
         {pending ? "주문하는 중..." : "주문하기"}
       </button>
-      {state.message && !state.errors && (
+      {state.message && !state.errors && !state.orderId && (
         <p className="text-red-700">{state.message}</p>
       )}
       {state.needLogin && (

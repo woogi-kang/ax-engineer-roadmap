@@ -6,12 +6,13 @@ Part 1 opens with three puzzles (A D C B, a button that answers two seconds late
 one picture of the runtime. Part 2 is the call stack (frames, the at lines of an error, throw walking down to a catch,
 a busy stack that holds everything else). Part 3 hands waiting to the host and brings callbacks back through the task
 queue and the event loop, including painting. Part 4 is the microtask queue and what a Promise holds. Part 5 shows what
-async and await do: the function is cut at await, leaves the stack and comes back alone, which is why a try outside
-cannot catch, and why useEffect does not take an async function. Part 6 is traps, one practice puzzle and the journey
+async and await do: the function is cut at await, leaves the stack and comes back alone; an error inside it goes into
+the Promise it returned, so a try that calls it without await cannot catch; and why useEffect does not take an async
+function. Part 6 is traps, one practice puzzle and the journey
 of one click in the cafe app of 93.
 
 Terminal output is what Node.js v26.15.0 printed for tools/samples/*.js run as ~/js-basics/main.js (tools/run_node.js,
-out/node.json; the class uses 26.14.0). Browser numbers and the Uncaught line are what Playwright Chromium reported
+out/node.json; the class uses 26.14.0). throw-first and await-caller were added later and run with v26.14.0. Browser numbers and the Uncaught line are what Playwright Chromium reported
 through the DevTools protocol for tools/pages (tools/demo.js, out/browser.json); the screenshots are from that run.
 
 Layout rules (Stageshow skill, github.com/benjitaylor/skills: SKILL.md and references/craft, framing, annotations,

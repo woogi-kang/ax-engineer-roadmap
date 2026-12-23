@@ -1,0 +1,5 @@
+shop_demo=# SELECT * FROM cafe_order;
+ id | menu_id | qty | idem_key
+----+---------+-----+----------
+  1 |       1 |   2 | lab-1
+(1 row)

@@ -1,0 +1,4 @@
+~ % uname -m
+arm64
+~ % command -v git
+/usr/bin/git

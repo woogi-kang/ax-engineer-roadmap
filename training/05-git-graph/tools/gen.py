@@ -356,7 +356,7 @@ bp = [sec("bigpic")] + head("큰 그림", "Git Graph는 내 컴퓨터에 있는 
 # my computer band
 bp.append(f'<div style="position:absolute;left:96px;top:450px;width:1728px;height:590px;border:3px dashed #B9C2D3;border-radius:28px"></div>')
 bp.append(label(136, 470, 600, "내 컴퓨터", size=30, color=BL))
-bterm, _ = terminal([("$", "git commit -m ..."), ("$", "git push origin main"), ("$", "git fetch origin")], 136, 640, 520, size=28, tid="bp-term")
+bterm, _ = terminal([("$", 'git commit -m "feat: 버튼 추가"'), ("$", "git push origin main"), ("$", "git fetch origin")], 136, 640, 520, size=24, tid="bp-term")
 bp += bterm
 # repo: a column of dots
 RX, RY = 960, 560
@@ -475,8 +475,8 @@ ins += [spot_off(5), cursor_off(5)]
 ins += steps(1310, 250, 514, [("왼쪽 막대의 확장 아이콘", "Windows Ctrl+Shift+X<br>Mac Cmd+Shift+X"),
                               ("검색창에 git graph", None),
                               ("만든 사람이 mhutchie인지<br>보고 Install", None)], order0=2,
-             foot="설치가 끝나면 Install 자리에<br>톱니바퀴가 나와요.")
-W("install", ins, "확장 탭에서 mhutchie가 만든 Git Graph를 설치해요. VS Code 왼쪽 세로 막대에서 네모 네 개 모양 아이콘이 확장(Extensions)이에요. 검색 결과에 이름이 비슷한 확장이 여러 개 나오니 만든 사람을 꼭 봐요. 설치하고 VS Code를 다시 켤 필요는 없어요. 화면이 한국어로 되어 있으면 Install 대신 설치라고 나와요.")
+             foot="VS Code가 없으면 먼저<br>code.visualstudio.com에서 받아요.")
+W("install", ins, "확장 탭에서 mhutchie가 만든 Git Graph를 설치해요. VS Code가 아직 없으면 README 실습 1을 보고 먼저 설치해요. VS Code 왼쪽 세로 막대에서 네모 네 개 모양 아이콘이 확장(Extensions)이에요. 검색 결과에 이름이 비슷한 확장이 여러 개 나오니 만든 사람을 꼭 봐요. 설치가 끝나면 Install 자리에 톱니바퀴가 나와요. VS Code를 다시 켤 필요는 없어요. 화면이 한국어로 되어 있으면 Install 대신 설치라고 나와요.")
 
 op = [sec("open")] + head("설치하고 열기", "저장소 폴더를 열고, 아래 막대의 Git Graph를 눌러요", "#3A4150")
 VL, VT, VW, VH = 96, 200, 1150, 840
@@ -578,9 +578,11 @@ W("labels", lb, "굵은 글씨에 색 테두리인 이름표가 지금 있는 �
 # origin: GitHub panel beside my Git Graph
 og = [sec("origin")] + head("화면 읽기", "origin/main은 마지막으로 GitHub과 주고받은 위치예요", PUR)
 g, geo = gg(ST["sc3"], L=96, T=330, W=1060, s=1.75, cols=("commit",), pre="og-", win_h=408)
+GX, GY, GW_ = 1220, 330, 604
+# the moving commit sits under both windows: it leaves the GitHub card and disappears into my Git Graph
+og.append(f'<div{PATH(2, "og-road", 1300)} style="position:absolute;left:{1010-15}px;top:{GY+40-15}px;width:30px;height:30px;border-radius:50%;background:{LANE_C[0]};box-shadow:0 0 0 4px #1F1F1F"></div>')
 og += g
 og.append(label(96, 250, 700, "내 Git Graph", size=32, color=INK))
-GX, GY, GW_ = 1220, 330, 604
 og.append(f'<div id="og-gh" style="position:absolute;left:{GX}px;top:{GY}px;width:{GW_}px;height:408px;background:#FFFFFF;border:2px solid {HAIR};border-radius:20px;overflow:hidden;box-shadow:{SHADOW}">'
           f'<div style="height:72px;background:{PUR};display:flex;flex-direction:row;align-items:center;gap:14px;padding:0 26px"><x-icon name="Cloud" style="width:36px;height:36px;color:#FFFFFF"></x-icon>'
           + p("font-size:28px;font-weight:700;color:#FFFFFF", "GitHub · kim/hello-git") + '</div>'
@@ -595,7 +597,6 @@ og.append(f'<div style="position:absolute;left:96px;top:{GY + 480}px;width:1728p
 og.append(label(96, GY + 530, 1728, "팀원 lee가 올린 b9f30e5는 GitHub에만 있고 내 Git Graph에는 아직 없어요.", 1, size=36))
 og.append('<svg viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none">'
           f'<path id="og-road" d="M{GX+30},{GY+127} C{GX-60},{GY-60} 1100,{GY-60} 1010,{GY+40}" fill="none" stroke="none"/></svg>')
-og.append(f'<div{PATH(2, "og-road", 1300)} style="position:absolute;left:{1010-15}px;top:{GY+40-15}px;width:30px;height:30px;border-radius:50%;background:{LANE_C[0]};box-shadow:0 0 0 4px #1F1F1F"></div>')
 og.append(label(96, GY + 620, 1728, f'<span style="font-family:{MONO};color:{PUR}">git fetch origin</span>을 쳐야 내 컴퓨터로 받아지고 그림에 나타나요.', 2, size=32, color=SUB, weight=400))
 W("origin", og, "이름표가 main | origin 하나로 붙어 있어도 GitHub과 같다는 보장은 없어요. origin/main은 마지막으로 push하거나 fetch했을 때의 GitHub main 위치예요. 그 뒤에 팀원이 올린 커밋은 git fetch origin을 쳐야 내 컴퓨터로 받아지고 Git Graph에 나타나요. 2강에서 git log --oneline과 git log --oneline origin/main을 따로 쳐서 비교했던 걸 Git Graph는 한 화면에 보여 줘요.")
 
@@ -665,7 +666,7 @@ scene("sc3", "실습 3 · git push origin main", "origin이 main 옆에 붙어�
       [("uline", 1, (2, 21, 33), PUR), ("ringid", 2, "ref-B-0", PUR)])
 scene("sc4", "실습 4 · git fetch origin", "팀원 커밋이 받아지고 origin/main이 main보다 위로 가요", "sc4",
       [("#", "# 팀원 lee가 GitHub에 push했어요"), ("$", "git fetch origin"), ("o", "From https://github.com/kim/hello-git"), ("o", f"   {h7('B')}..{h7('L')}  main       -> origin/main")],
-      "팀원 lee가 GitHub에 커밋을 올렸어요. git fetch origin으로 받아 오면 lee의 커밋 b9f30e50이 맨 위에 생기고 origin/main 이름표가 붙어요. 작성자 칸에 lee가 보여요. 굵은 main은 아직 아래에 있어요. fetch는 기록만 받아 오고 내 파일은 바꾸지 않아서 내 폴더는 아직 예전 모습이에요.",
+      "팀원 lee가 GitHub에 커밋을 올렸어요. git fetch origin으로 받아 오면 lee의 커밋 b9f30e50이 맨 위에 생기고 origin/main 이름표가 붙어요. 작성자 칸에 lee가 보여요. 굵은 main은 아직 아래에 있어요. fetch는 기록만 받아 오고 내 파일은 바꾸지 않아서 내 폴더는 아직 예전 모습이에요. 혼자 할 때는 GitHub 웹에서 README.md를 고쳐 커밋하면 같은 그림이 나와요(README 실습 3).",
       [("zoom", 1, (0, 1, 1304)), ("zoomoff", 2)], color=GR)
 scene("sc5", "실습 5 · git pull origin main", "main이 올라가서 origin과 다시 붙어요", "sc5",
       [("$", "git pull origin main"), ("o", "From https://github.com/kim/hello-git"), ("o", " * branch            main       -> FETCH_HEAD"), ("o", f"Updating {h7('B')}..{h7('L')}"), ("o", "Fast-forward"),
@@ -761,19 +762,24 @@ W("trouble", tb, "가장 흔한 건 1번이에요. 바탕화면이나 상위 폴
 
 # case 1: read the picture, pick the command
 c1 = [sec("case1")] + head("실제 상황 1", "그림만 보고 다음에 칠 명령을 골라요", BL)
-SIT = [("내가 커밋하고 아직 안 올렸어요", [R("B", 0, [MAIN], True), R("A", 0, [OM])], "git push origin main", BL),
-       ("팀원 커밋을 fetch로 받아 왔어요", [R("L", 0, [OM]), R("B", 0, [MAIN], True)], "git pull origin main", GR),
-       ("둘이 붙어 있어요", [R("B", 0, [MAIN_O], True), R("A")], "할 일 없음", "#3A4150")]
-for i, (q, rows, cmd, col) in enumerate(SIT):
-    x = 96 + i * 592
-    g, _ = gg(rows, L=x, T=240, W=544, s=1.5, tab=False, hdr=False, cols=(), pre=f"c{i}-", win_h=196, pad_top=26, shadow=False, bars=True)
+PUSH, PULL = ("git push origin main", BL), ("git pull origin main", GR)
+OM_1 = ("origin/main", 1, False, False)
+SIT = [("내가 커밋하고 아직 안 올렸어요", [R("B", 0, [MAIN], True), R("A", 0, [OM])], [PUSH]),
+       ("팀원 커밋을 fetch로 받아 왔어요", [R("L", 0, [OM]), R("B", 0, [MAIN], True)], [PULL]),
+       ("둘이 붙어 있어요", [R("B", 0, [MAIN_O], True), R("A")], [("할 일 없음", "#3A4150")]),
+       ("두 줄로 갈라졌어요", [R("D", 0, [MAIN], True), R("C", 1, [OM_1]), R("L")], [PULL, PUSH])]
+for i, (q, rows, cmds) in enumerate(SIT):
+    x = 96 + i * 440
+    g, _ = gg(rows, L=x, T=240, W=408, s=1.05, tab=False, hdr=False, cols=(), pre=f"c{i}-", win_h=196, pad_top=21 if len(rows) == 3 else 46, shadow=False, bars=True)
     c1 += g
-    c1.append(label(x, 470, 544, q, size=32, color=INK))
-    c1.append(p(f"position:absolute;left:{x}px;top:570px;width:544px;font-family:{MONO};font-size:28px;font-weight:700;line-height:1.7;text-align:center;border-radius:12px;color:#FFFFFF;background:{col}", cmd, bi("rise", i + 1)))
+    c1.append(label(x, 476, 408, q, size=28, color=INK))
+    for j, (cmd, col) in enumerate(cmds):
+        c1.append(p(f"position:absolute;left:{x}px;top:{554 + j * 64}px;width:408px;font-family:{MONO};font-size:28px;font-weight:700;line-height:1.7;text-align:center;border-radius:12px;color:#FFFFFF;background:{col}", cmd, bi("rise", i + 1)))
 c1.append(f'<div style="position:absolute;left:96px;top:720px;width:1728px;height:2px;background:{HAIR}"></div>')
-c1.append(label(96, 770, 1728, "위에 있는 쪽이 앞서요. main이 위면 push, origin/main이 위면 pull이에요.", 4, size=34))
-c1.append(label(96, 850, 1728, extra=DELAY(300), text="origin/main이 안 움직였는데 팀원이 올렸다고 하면, 먼저 git fetch origin을 쳐서 그림을 새로 받아요.", order=4, size=30, color=SUB, weight=400))
-W("case1", c1, "main과 origin/main 중 위에 있는 쪽이 앞선 쪽이에요. 학생에게 먼저 그림만 보여 주고 무엇을 칠지 말하게 한 뒤 한 칸씩 답을 보여 주세요. main이 origin/main보다 위에 있으면 내 컴퓨터가 앞선 거라 push해요. origin/main이 위에 있으면 GitHub이 앞선 거라 pull해요. 둘이 붙어 있으면 할 일이 없어요.")
+c1.append(label(96, 752, 1728, "한 줄로 이어져 있으면 위에 있는 쪽이 앞서요. main이 위면 push, origin/main이 위면 pull이에요.", 5, size=34))
+c1.append(label(96, 818, 1728, "두 줄로 갈라졌으면 누가 위에 있든 pull로 먼저 합치고, 그다음 push해요.", 5, size=34))
+c1.append(label(96, 898, 1728, extra=DELAY(300), text="origin/main이 안 움직였는데 팀원이 올렸다고 하면, 먼저 git fetch origin을 쳐서 그림을 새로 받아요.", order=5, size=30, color=SUB, weight=400))
+W("case1", c1, "두 이름표가 한 줄로 이어져 있으면 위에 있는 쪽이 앞선 쪽이에요. 학생에게 먼저 그림만 보여 주고 무엇을 칠지 말하게 한 뒤 한 칸씩 답을 보여 주세요. main이 origin/main보다 위에 있으면 내 컴퓨터가 앞선 거라 push해요. origin/main이 위에 있으면 GitHub이 앞선 거라 pull해요. 둘이 붙어 있으면 할 일이 없어요. 네 번째처럼 두 줄로 갈라졌으면 위아래로 고르지 않아요. Git Graph는 날짜순으로 쌓아서, 내가 나중에 커밋했으면 main이 위에 있어도 GitHub에는 내가 모르는 커밋이 있어요. 바로 push하면 거절돼요. git pull origin main으로 합친 뒤 push해요. pull이 Need to specify how to reconcile divergent branches로 멈추면 git config --global pull.rebase false를 한 번 치고 다시 pull해요.")
 
 # case 2: delete the finished branch, only the label goes
 c2 = [sec("case2", "magic")] + head("실제 상황 2", "다 쓴 브랜치를 지우면 이름표만 사라져요", OR)
@@ -799,7 +805,7 @@ W("case2", c2, "merge하고 push까지 끝났으면 feature/login 이름표는 �
 sm = [sec("summary")] + head("정리", "명령을 칠 때마다 Git Graph에서 한 곳씩 봐요", BL)
 ROWS = [("커밋했는지", "맨 위 회색 줄이 사라지고 새 점", "git commit"),
         ("GitHub에 올렸는지", "main | origin으로 붙었는지", "git push origin main"),
-        ("팀원이 올린 게 있는지", "origin/main이 main보다 위", "git fetch origin"),
+        ("팀원이 올린 게 있는지", "origin/main이 main보다 위거나 다른 줄", "git fetch origin"),
         ("지금 어느 브랜치인지", "굵은 글씨, 색 테두리 이름표", "git checkout 브랜치"),
         ("합쳐졌는지", "두 선이 만나는 점", "git merge 브랜치"),
         ("무엇이 바뀌었는지", "커밋 줄을 눌러 파일 목록", "git show")]

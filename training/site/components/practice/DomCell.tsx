@@ -6,6 +6,7 @@ import Editor from "./Editor";
 
 export type DomView = { id: string; page?: number; title?: string; goal?: string; code: string };
 
+// allow-forms가 없으면 submit 이벤트와 입력 검사 말풍선까지 막혀요. 바깥 주소로 보내는 폼은 아래 CSP의 form-action 'none'이 막아요.
 function buildDoc(code: string, channel: string) {
   const safeChannel = JSON.stringify(channel);
   const bridge = `<script>
@@ -89,7 +90,7 @@ export default function DomCell({ cell }: { cell: DomView }) {
       {cell.goal && <p>{cell.goal}</p>}
       <div className="pc-html">
         <Editor lang="html" value={code} version={version} label={`${title} 코드`} onChange={setCode} onRun={run} />
-        {doc && <iframe ref={frameRef} key={runId} sandbox="allow-scripts" referrerPolicy="no-referrer" title={`${title} 미리보기`} srcDoc={doc} />}
+        {doc && <iframe ref={frameRef} key={runId} sandbox="allow-scripts allow-forms" referrerPolicy="no-referrer" title={`${title} 미리보기`} srcDoc={doc} />}
       </div>
       <div className="pc-bar">
         <button type="button" className="btn pri" onClick={run}>

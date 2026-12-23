@@ -46,6 +46,8 @@
       "<html lang=\"en\">",
       "  <head>",
       "    <meta charset=\"UTF-8\" />",
+      "    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />",
+      "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />",
       "    <title>my-cafe</title>",
       "  </head>",
       "  <body>",
@@ -84,7 +86,7 @@
      "cmd": "npm run",
      "cwd": "~/my-cafe",
      "out": [
-      "Scripts available in my-cafe@0.0.0 via `npm run-script`:",
+      "Scripts available in my-cafe@0.0.0 via `npm run`:",
       "  dev",
       "    vite",
       "  build",
@@ -135,7 +137,8 @@
       "dist/assets/index-D64VDMd1.css   4.10 kB │ gzip:  1.47 kB",
       "dist/assets/index-C1aSjDV5.js  221.92 kB │ gzip: 69.16 kB",
       "✓ built in 152ms"
-     ]
+     ],
+     "note": "템플릿 그대로일 때의 화면이에요. 실습 4번처럼 App.tsx를 바꾸면 그림을 import하지 않아서 그림 세 줄이 빠지고 17 modules가 돼요."
     },
     {
      "cmd": "ls dist",
@@ -159,7 +162,11 @@
       "npm error code ENOENT",
       "npm error syscall open",
       "npm error path /Users/haneul/package.json",
-      "npm error Could not read package.json"
+      "npm error errno -2",
+      "npm error enoent Could not read package.json: Error: ENOENT: no such file or directory, open '/Users/haneul/package.json'",
+      "npm error enoent This is related to npm not being able to find a file.",
+      "npm error enoent",
+      "npm error A complete log of this run can be found in: /Users/haneul/.npm/_logs/2026-12-07T14_43_53_060Z-debug-0.log"
      ]
     },
     {
@@ -172,7 +179,9 @@
       "",
       "  VITE v8.4.1  ready in 151 ms",
       "",
-      "  ➜  Local:   http://localhost:5173/"
+      "  ➜  Local:   http://localhost:5173/",
+      "  ➜  Network: use --host to expose",
+      "  ➜  press h + enter to show help"
      ]
     }
    ]

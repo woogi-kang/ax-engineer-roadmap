@@ -21,6 +21,7 @@ CASES = {
     "173-02": "filter_demo.py",
     "173-03": "order_agent.py",
     "173-04": "pii_middleware.py",
+    "173-08": "mask_cases.py",
 }
 
 for case_id, script in CASES.items():

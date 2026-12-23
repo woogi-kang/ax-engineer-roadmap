@@ -1,4 +1,4 @@
-"""Reference production implementation for Lab 07: Minimal MCP JSON-RPC 2.0 Server (AX Desk v0.7)."""
+"""Reference implementation for Lab 07: MCP-style JSON-RPC 2.0 teaching server (AX Desk v0.7)."""
 
 from __future__ import annotations
 
@@ -48,7 +48,7 @@ def _rpc_error(req_id: Any, code: int, message: str) -> dict[str, Any]:
 
 
 def _tool_result(payload: Any) -> dict[str, Any]:
-    """Format a tools/call result following the MCP CallToolResult specification."""
+    """Format a tools/call result with the CallToolResult fields this lab uses (no ``resultType``)."""
     return {
         "content": [
             {
@@ -62,7 +62,10 @@ def _tool_result(payload: Any) -> dict[str, Any]:
 
 
 class MCPServer:
-    """In-memory minimal MCP JSON-RPC 2.0 server with customer ownership checks."""
+    """In-memory teaching server: JSON-RPC 2.0 with the shape of MCP tools/list and tools/call.
+
+    Not a conforming MCP server. See "MCP 명세(2026-07-28판)와 다른 점" in this lab's README.
+    """
 
     def __init__(self) -> None:
         self._orders: dict[str, dict[str, Any]] = {
@@ -132,7 +135,7 @@ class MCPServer:
         *,
         caller_customer_id: str,
     ) -> dict[str, Any]:
-        """Handle a JSON-RPC 2.0 MCP request ('tools/list' or 'tools/call')."""
+        """Handle an MCP-style JSON-RPC 2.0 request ('tools/list' or 'tools/call')."""
         req_id = request.get("id")
         if request.get("jsonrpc") != "2.0" or not isinstance(request.get("method"), str):
             return _rpc_error(req_id, -32600, "Invalid Request")

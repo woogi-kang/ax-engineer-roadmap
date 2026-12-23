@@ -81,9 +81,9 @@ for k in range(10):
         n = k * 10 + j
         art.append(f'<div{fade(1 if n >= 50 else 2)}{DELAY(n * 6)} style="position:absolute;left:{1120 + j * 52}px;top:{250 + k * 52}px;width:42px;height:42px;border-radius:8px;'
                    f'background:{"#F29AC6" if n < 50 else "#5A5F70"}"></div>')
-art.append(p(f"position:absolute;left:1120px;top:790px;font-family:{MONO};font-size:30px;font-weight:700;color:#F29AC6", "CANARY_PERCENT = 50", fade(3)))
+art.append(p(f"position:absolute;left:1120px;top:790px;font-family:{MONO};font-size:30px;font-weight:700;color:#F29AC6", '{"percent": 50}', fade(3)))
 d.cover(["버전과", "배포"], ["무엇이 바뀌었는지 판을 적어 두고,", "일부에게만 먼저 내보내요"], art,
-        "어제 잘 되던 서비스가 오늘 이상하다면 먼저 물어야 할 것은 무엇이 바뀌었나예요. 오늘은 모델과 프롬프트의 판을 한 파일에 적어 고정하고, 설치된 모델이 평가했던 그 파일인지 확인해요. 모델이 없거나 느릴 때 다른 길로 넘기는 대비책을 만들고, 새 프롬프트를 손님 일부에게만 먼저 내보내요. 오른쪽 칸 백 개가 손님을 나눈 칸이에요. 분홍 칸의 손님만 새 판을 받아요. 문제가 생기면 숫자 하나를 0으로 바꿔 되돌려요. 이 과목의 마지막 강의라 끝에서 다섯 강의를 한 그림으로 모아요.")
+        "어제 잘 되던 서비스가 오늘 이상하다면 먼저 물어야 할 것은 무엇이 바뀌었나예요. 오늘은 모델과 프롬프트의 판을 한 파일에 적어 고정하고, 설치된 모델이 평가했던 그 파일인지 확인해요. 모델이 없거나 느릴 때 다른 길로 넘기는 대비책을 만들고, 새 프롬프트를 손님 일부에게만 먼저 내보내요. 오른쪽 칸 백 개가 손님을 나눈 칸이에요. 분홍 칸의 손님만 새 판을 받아요. 문제가 생기면 서버를 켜 둔 채 숫자 하나를 0으로 바꿔 되돌려요. 이 과목의 마지막 강의라 끝에서 다섯 강의를 한 그림으로 모아요.")
 
 # =====================================================================================================================
 # part 1: 들어가기
@@ -125,8 +125,8 @@ o.append(arrow(1176, 418, 906, 560, A, 5, 4, 14))
 o.append(arrow(1176, 418, 1446, 560, A, 5, 4, 14))
 o.append(label(296, 442, "2파트", GRAY, 1, size=26, mono=False))
 o.append(label(736, 442, "2파트", GRAY, 2, size=26, mono=False))
-o.append(caption(860, "되돌리기는 config.py의 숫자 하나예요. 코드를 다시 배포하지 않아요.", 6))
-d.save("big", o, "오늘의 큰 그림이에요. 서비스가 쓰는 판은 config.py 한 파일에 모아요. 서비스를 띄우기 전에 check_pins.py가 설치된 모델이 그 판인지 확인해요. 요청이 오면 pick_version이 손님 번호로 프롬프트 판을 고르고, ask_with_fallback이 모델을 불러요. 첫 모델이 막히면 다음 모델로, 그것도 안 되면 정해 둔 문장으로 넘겨요. 요청마다 어느 판과 어느 모델이 답했는지 기록에 남겨요. 새 판에 문제가 있으면 config.py의 비율 숫자를 0으로 바꿔 모두 옛 판으로 돌려요. 2파트가 판 고정, 3파트가 대비책, 4파트가 나눠 내보내기예요.")
+o.append(caption(860, "되돌리기는 canary.json의 숫자 하나예요. 서버를 켜 둔 채 바꿔요.", 6))
+d.save("big", o, "오늘의 큰 그림이에요. 서비스가 쓰는 판은 config.py 한 파일에 모아요. 서비스를 띄우기 전에 check_pins.py가 설치된 모델이 그 판인지 확인해요. 요청이 오면 pick_version이 손님 번호로 프롬프트 판을 고르고, ask_with_fallback이 모델을 불러요. 첫 모델이 막히면 다음 모델로, 그것도 안 되면 정해 둔 문장으로 넘겨요. 요청마다 어느 판과 어느 모델이 답했는지 기록에 남겨요. 새 판을 받는 비율은 canary.json에 따로 두고 요청마다 다시 읽어요. 새 판에 문제가 있으면 이 숫자를 0으로 바꿔, 서버를 켜 둔 채 모두 옛 판으로 돌려요. 2파트가 판 고정, 3파트가 대비책, 4파트가 나눠 내보내기예요.")
 
 # =====================================================================================================================
 # part 2: 판 고정
@@ -138,11 +138,13 @@ o.append(c.lsp(1, 1, 3))
 o.append(c.tag(1, 2, "ollama list의 ID", SET))
 o.append(c.lsp(2, 5, 2))
 o.append(c.tag(2, 6, "3강에서 통과한 판", V2))
-o.append(c.lsp(3, 7, 1))
-o.append(lspot_off(4))
-o.append(c.mark(4, 7, "50", V2))
+o.append(lspot_off(3))
+c2 = Code(96, 200 + c.h + 30, 1728, src("canary.json"), title="canary.json", lang="json", fs=35, sid="config")
+o.append(f'<div{rise(3)}>' + c2.html() + '</div>')
+o.append(c2.mark(4, 0, "50", V2))
+o.append(c2.tag(4, 0, "새 판을 받는 비율, 요청마다 다시 읽어요", V2))
 o.append(why("판이 여러 파일에 흩어져 있으면 무엇이 바뀌었는지 찾을 수 없어요", 4))
-d.save("config", o, "config.py에 서비스가 쓰는 판을 모아요. MODEL은 이름, MODEL_ID는 그 이름에 붙은 파일의 ID예요. BACKUP_MODEL은 큰 모델이 안 될 때 쓸 모델인데, 수업 컴퓨터에는 다른 모델이 없어서 같은 모델을 적었어요. STABLE_PROMPT는 지금 모두가 쓰는 판 v1, CANARY_PROMPT는 일부 손님에게 먼저 내보내는 새 판 v2예요. 3강에서 평가를 통과한 그 v2예요. CANARY_PERCENT는 새 판을 받는 손님 비율이에요. 손님이 열 명뿐이라 수업에서는 50으로 두고, 실제로는 5에서 10으로 시작해요. 판을 바꿀 때는 이 파일만 고쳐 PR을 올려요. 그러면 3강의 평가가 같이 돌아요.", part=("p2", "판 고정"))
+d.save("config", o, "config.py에 서비스가 쓰는 판을 모아요. MODEL은 이름, MODEL_ID는 그 이름에 붙은 파일의 ID예요. BACKUP_MODEL은 큰 모델이 안 될 때 쓸 모델인데, 수업 컴퓨터에는 다른 모델이 없어서 같은 모델을 적었어요. STABLE_PROMPT는 지금 모두가 쓰는 판 v1, CANARY_PROMPT는 일부 손님에게 먼저 내보내는 새 판 v2예요. 3강에서 평가를 통과한 그 v2예요. 판을 바꿀 때는 이 파일만 고쳐 PR을 올려요. 그러면 3강의 평가가 같이 돌아요. 아래 canary.json의 percent는 새 판을 받는 손님 비율이에요. 손님이 열 명뿐이라 수업에서는 50으로 두고, 실제로는 5에서 10으로 시작해요. config.py는 프로그램이 켜질 때 한 번만 읽혀서, 급할 때 바꿀 비율은 요청마다 다시 읽는 파일에 따로 뒀어요.", part=("p2", "판 고정"))
 
 L7 = [l for l in O("174-07").split("\n") if l.startswith("NAME") or l.startswith(M)]
 o = d.page("ollama_list", "2. 판 고정", "ollama list의 ID는 모델 파일 내용으로 만든 값이에요")
@@ -196,10 +198,10 @@ o.append(c.mark(1, 4, "ollama.Client(timeout=timeout)", TIME))
 o.append(c.tag(1, 4, "이 초까지만 기다려요", TIME))
 o.append(c.mark(2, 7, "return", OK))
 o.append(c.tag(2, 7, "성공하면 바로 끝", OK))
-o.append(c.mark(3, 8, "(ollama.ResponseError, httpx.TimeoutException)", ERR))
+o.append(c.mark(3, 8, "(ollama.ResponseError, httpx.TransportError, ConnectionError)", ERR))
 o.append(c.tag(4, 11, "모든 길이 막히면 정해 둔 문장", Q))
 o.append(why("손님은 오류 화면 대신 늦거나 짧아도 답을 받아요", 4))
-d.save("fallback_code", o, "fallback.py의 ask_with_fallback은 모델 이름과 기다릴 초를 짝지은 목록을 받아요. 차례로 ollama.Client를 timeout과 함께 만들어 불러요. 그 초 안에 답이 없으면 httpx.TimeoutException이 나요. 성공하면 return으로 바로 함수를 끝내요. 반복이 끝까지 돌았다는 건 모든 길이 실패했다는 뜻이라, 마지막 줄에서 정해 둔 문장을 돌려줘요. except에 괄호로 두 오류를 함께 적었어요. 없는 모델과 시간 초과만 받고, 다른 오류, 예를 들면 코드 실수는 받지 않아서 그대로 드러나요. except Exception으로 다 받으면 실수도 대비책 뒤로 숨어요.", part=("p3", "대비책"))
+d.save("fallback_code", o, "fallback.py의 ask_with_fallback은 모델 이름과 기다릴 초를 짝지은 목록을 받아요. 차례로 ollama.Client를 timeout과 함께 만들어 불러요. 그 초 안에 답이 없으면 시간 초과 오류가 나요. 성공하면 return으로 바로 함수를 끝내요. 반복이 끝까지 돌았다는 건 모든 길이 실패했다는 뜻이라, 마지막 줄에서 정해 둔 문장을 돌려줘요. except에 괄호로 세 오류를 함께 적었어요. ResponseError는 없는 모델처럼 서버가 오류로 답했을 때, TransportError는 시간 초과이거나 도중에 연결이 끊겼을 때, ConnectionError는 서버가 꺼져 있을 때 나요. 다른 오류, 예를 들면 코드 실수는 받지 않아서 그대로 드러나요. except Exception으로 다 받으면 실수도 대비책 뒤로 숨어요.", part=("p3", "대비책"))
 
 L3 = O("174-03").split("\n")
 o = d.page("fallback_out", "3. 대비책", "큰 모델이 없으면 작은 모델이, 늦으면 정해 둔 문장이 답해요")
@@ -212,7 +214,7 @@ o.append(t.mark(2, 3, f"[{M}, 4.0초]", A))
 o.append(t.mark(3, None, "실패: ReadTimeout", ERR))
 o.append(t.mark(4, None, "[정해 둔 문장, 0.5초]", Q))
 o.append(caption(200 + t.h + 50, "대비책으로 넘어간 횟수도 2강처럼 기록해요. 잦아지면 첫 길에 문제가 있다는 신호예요.", 4))
-d.save("fallback_out", o, "위는 첫 길에 받지 않은 큰 모델 qwen3:14b를 둔 경우예요. 404 ResponseError로 바로 실패하고, 다음 길인 작은 모델이 4초 만에 답했어요. 답 끝의 이모지는 모델이 붙인 그대로예요. 실제로는 첫 길이 클라우드 모델이고, 키 문제나 서비스 장애로 실패하면 작은 모델이나 다른 회사 모델로 넘기는 모양이에요. 아래는 기다릴 시간을 0.5초로 준 경우예요. 스트리밍 없이 부르면 답 전체가 끝나야 돌아와서, 0.5초 안에 한 문장을 다 못 쓰고 ReadTimeout이 났어요. 손님은 오류 대신 지금 답이 늦어지고 있다는 안내를 받았어요." + RUNN)
+d.save("fallback_out", o, "위는 첫 길에 받지 않은 큰 모델 qwen3:14b를 둔 경우예요. 404 ResponseError로 바로 실패하고, 다음 길인 작은 모델이 4초 만에 답했어요. 답 끝의 이모지는 모델이 붙인 그대로예요. 실제로는 첫 길이 클라우드 모델이고, 키 문제나 서비스 장애로 실패하면 작은 모델이나 다른 회사 모델로 넘기는 모양이에요. 아래는 기다릴 시간을 0.5초로 준 경우예요. 스트리밍 없이 부르면 답 전체가 끝나야 돌아와서, 0.5초 안에 한 문장을 다 못 쓰고 ReadTimeout이 났어요. 손님은 오류 대신 지금 답이 늦어지고 있다는 안내를 받았어요. 이어서 OLLAMA_HOST에 빈 주소를 주고 한 번 더 돌려요. 서버가 꺼진 것과 같아서 ConnectionError가 찍히고, 이때도 정해 둔 문장이 나와요." + RUNN)
 
 o = d.page("chain", "3. 대비책", "마지막 길은 모델이 아닌 정해 둔 문장으로 둬요")
 CH_ = [("큰 모델", "qwen3:14b · 60초", "없는 모델, 404", ERR), ("작은 모델", f"{M} · 60초", "4.0초에 답", A), ("정해 둔 문장", "LAST_REPLY", "늘 바로 돌려줘요", Q)]
@@ -228,7 +230,7 @@ o.append(p(f"position:absolute;left:96px;top:660px;width:1728px;font-size:36px;l
 o.append(caption(790, "첫 요청만 늘 시간 초과라면 모델을 메모리에 올리는 시간이에요. 띄울 때 한 번 미리 불러 둬요.", 4))
 d.save("chain", o, "앞 장의 길을 그림으로 옮겼어요. 대비책은 첫 길이 막히면 정해 둔 다음 길로 가는 거예요. 마지막 길을 모델로 두면 모델이 모두 막혔을 때 결국 오류가 나요. 그래서 마지막은 모델이 아닌 정해 둔 문장으로 둬서 손님이 오류 화면을 보지 않게 해요. 실무에서는 첫 길이 클라우드의 큰 모델, 다음이 다른 회사 모델이나 로컬 모델이에요. 모델마다 답의 질이 다르니, 어느 길이 답했는지 꼭 기록해요. 첫 요청만 시간 초과가 잦다면 모델을 메모리에 올리는 시간 때문이에요. 서비스를 띄울 때 한 번 미리 불러 두거나, 첫 요청만 시간을 넉넉히 줘요.")
 
-o = d.page("lc_fallback", "3. 대비책", "LangChain은 with_fallbacks() 한 줄로 같은 일을 해요")
+o = d.page("lc_fallback", "3. 대비책", "LangChain은 with_fallbacks() 한 줄로 다음 모델에 넘겨요")
 c = Code(96, 200, 1728, src("fallback_lc.py"), title="fallback_lc.py", lang="py", fs=24, sid="lc_fallback")
 o.append(c.html())
 o.append(c.mark(1, c.find("with_fallbacks"), "main.with_fallbacks([backup])", SET))
@@ -238,8 +240,8 @@ ty = 200 + c.h + 40
 t = Term(96, ty, 1728, rows, fs=fit_fs(rows, 1728, 26), title="터미널", sid="lc_fallback")
 o.append(t.html())
 o.append(t.mark(3, 1, M, SET))
-o.append(caption(ty + t.h + 40, "큰 모델이 실패했다는 말은 따로 안 찍혀요. 누가 답했는지 꼭 기록해요.", 4))
-d.save("lc_fallback", o, "LangChain에서는 모델에 with_fallbacks를 붙여요. LangChain과 LangGraph 1강의 init_chat_model로 큰 모델과 작은 모델을 만들고, 큰 모델에 작은 모델 목록을 붙였어요. 큰 모델이 실패하면 저절로 작은 모델로 넘어가요. 출력에는 큰 모델이 실패했다는 말이 없고, 답한 모델의 이름만 response_metadata에 남았어요. 그래서 이 값을 꼭 기록해야 나중에 어느 쪽 답이 문제였는지 찾을 수 있어요. with_fallbacks를 붙인 모델은 create_agent나 체인에 그대로 넣어 써요. 시간 초과는 모델을 만들 때 timeout 옵션으로 정해요." + RUNN.replace("Ollama", "langchain 1.7.0, langchain-ollama 1.2.0, Ollama", 1))
+o.append(caption(ty + t.h + 40, "큰 모델이 실패했다는 말은 따로 안 찍혀요. 모든 모델이 실패하면 정해 둔 문장 대신 오류가 나요.", 4))
+d.save("lc_fallback", o, "LangChain에서는 모델에 with_fallbacks를 붙여요. LangChain과 LangGraph 1강의 init_chat_model로 큰 모델과 작은 모델을 만들고, 큰 모델에 작은 모델 목록을 붙였어요. 큰 모델이 실패하면 저절로 작은 모델로 넘어가요. 출력에는 큰 모델이 실패했다는 말이 없고, 답한 모델의 이름만 response_metadata에 남았어요. 그래서 이 값을 꼭 기록해야 나중에 어느 쪽 답이 문제였는지 찾을 수 있어요. 앞의 fallback.py와 다른 점이 둘 있어요. 따로 정하지 않으면 오류 종류를 가리지 않고 넘어가고, 모든 모델이 실패하면 정해 둔 문장 대신 오류가 나요. 그래서 손님에게 내보낼 때는 try로 감싸 정해 둔 문장을 돌려줘요. with_fallbacks를 붙인 모델은 create_agent나 체인에 그대로 넣어 써요. 시간 초과는 모델을 만들 때 timeout 옵션으로 정해요." + RUNN.replace("Ollama", "langchain 1.7.0, langchain-ollama 1.2.0, Ollama", 1))
 
 # =====================================================================================================================
 # part 4: 나눠 내보내기
@@ -255,10 +257,12 @@ o.append(caption(810, "문제가 없으면 비율을 늘리고, 문제가 있으
 d.save("canary", o, "3강에서 v2가 평가를 통과했어요. 그래도 평가셋 열 개가 손님의 모든 리뷰를 대신하지는 못해요. 그래서 새 판을 모두에게 한 번에 주지 않고, 일부에게만 먼저 줘요. 손님을 0번부터 99번까지 백 칸에 나눠 넣고, 비율이 10이면 0번부터 9번 칸 손님만 새 판을 받아요. 문제가 없으면 비율을 25, 50, 100으로 늘리고, 문제가 있으면 0으로 내려요. 문제가 생겨도 손님 10%만 겪어요. 옛날 광부들이 위험한 공기를 먼저 알아채는 카나리 새를 데려갔던 데서 카나리 배포라는 이름이 왔어요. 이 그림의 10%는 설명하려고 정한 값이에요.", part=("p4", "나눠 내보내기"))
 
 o = d.page("pick", "4. 나눠 내보내기", "zlib.crc32로 같은 손님은 늘 같은 칸에 넣어요")
-c = Code(96, 200, 1728, src("canary.py", 13, 18), title="canary.py", lang="py", fs=24, sid="pick")
+c = Code(96, 200, 1728, src("canary.py", 22, 27), title="canary.py", lang="py", fs=24, sid="pick")
 o.append(c.html())
 o.append(c.mark(1, 2, "zlib.crc32(customer_id.encode()) % 100", SET))
 o.append(c.tag(1, 1, "hash()는 실행마다 달라요", ERR))
+o.append(c.mark(1, 3, "load_percent()", V2))
+o.append(c.tag(1, 3, "canary.json을 다시 읽어요", V2))
 L8 = O("174-08").split("\n")
 ty = 200 + c.h + 40
 for k, l in enumerate(L8):
@@ -271,12 +275,12 @@ for k, l in enumerate(L8):
              + f'<div style="width:{b * 3}px;height:22px;border-radius:6px;background:{col}"></div>'
              + p(f"font-family:{MONO};font-size:28px;font-weight:700;color:{col}", e(v)) + '</div>')
 o.append(caption(ty + 5 * 64 + 30, "50%일 때 칸이 50보다 작은 C-006~C-009가 v2를 받아요.", 3))
-d.save("pick", o, "pick_version은 손님 번호를 숫자로 바꿔 0부터 99 중 한 칸에 넣어요. zlib.crc32는 같은 글자에 늘 같은 숫자를 줘요. 100으로 나눈 나머지가 칸 번호예요. 칸 번호가 CANARY_PERCENT보다 작으면 새 판, 아니면 지금 판을 줘요. 파이썬의 hash는 실행할 때마다 값이 달라서 서버를 다시 켜면 손님이 다른 칸으로 가요. random으로 고르면 같은 손님이 요청마다 다른 판을 받아 답이 오락가락해요. 아래는 손님 열 명의 실제 칸 번호예요. 50%일 때 칸이 50보다 작은 C-006부터 C-009까지 넷이 v2를 받아요. 이 칸 번호는 tools/gen_slides_extra.py에서 같은 셈으로 찍은 값이에요.")
+d.save("pick", o, "pick_version은 손님 번호를 숫자로 바꿔 0부터 99 중 한 칸에 넣어요. zlib.crc32는 같은 글자에 늘 같은 숫자를 줘요. 100으로 나눈 나머지가 칸 번호예요. load_percent는 canary.json에 적힌 비율을 요청마다 다시 읽어요. 칸 번호가 비율보다 작으면 새 판, 아니면 지금 판을 줘요. 파일이 없거나 깨지면 비율을 0으로 쳐서 모두 지금 판을 받아요. 파이썬의 hash는 실행할 때마다 값이 달라서 서버를 다시 켜면 손님이 다른 칸으로 가요. random으로 고르면 같은 손님이 요청마다 다른 판을 받아 답이 오락가락해요. 아래는 손님 열 명의 실제 칸 번호예요. 50%일 때 칸이 50보다 작은 C-006부터 C-009까지 넷이 v2를 받아요. 이 칸 번호는 tools/gen_slides_extra.py에서 같은 셈으로 찍은 값이에요.")
 
 L5 = O("174-05").split("\n")
 o = d.page("canary_out", "4. 나눠 내보내기", "기록 한 줄마다 prompt와 model을 남겨 판별로 셈해요")
 rows = [("cmd", "uv run canary.py")] + out_rows("\n".join(L5), "json")
-t = Term(96, 200, 1728, rows, fs=fit_fs(rows, 1728, 28), title="터미널 · CANARY_PERCENT = 50", sid="canary_out")
+t = Term(96, 200, 1728, rows, fs=fit_fs(rows, 1728, 28), title="터미널 · canary.json의 percent가 50", sid="canary_out")
 o.append(t.html())
 for i, (k, s_) in enumerate(t.rows):
     if '"prompt": "v2"' in s_:
@@ -287,9 +291,9 @@ o.append(caption(200 + t.h + 40, "6명이 v1, 4명이 v2를 받았고 모두 맞
 d.save("canary_out", o, "canary.py는 손님 열 명이 리뷰를 하나씩 보낸다고 치고, 손님마다 판을 골라 분류해요. 줄마다 손님, 프롬프트 판, 모델, 맞았는지를 JSON 한 줄로 찍어요. 2강의 기록 한 줄에 prompt와 model 칸이 생긴 거예요. 마지막 두 줄은 판별로 모아 셈한 결과예요. v1을 받은 6명, v2를 받은 4명 모두 맞혔어요. 이 수업은 평가셋 리뷰를 써서 정답이 있으니 correct를 셀 수 있어요. 실제 손님 요청에는 정답이 없어서 오류율, 2강의 검사 문제 수, 손님 신고, 사람이 고친 횟수를 판별로 비교해요." + RUNN)
 
 L6 = O("174-06").split("\n")
-o = d.page("rollback", "4. 나눠 내보내기", "CANARY_PERCENT를 0으로 바꾸면 모두 v1으로 돌아와요")
+o = d.page("rollback", "4. 나눠 내보내기", "비율을 0으로 바꾸면 모두 v1으로 돌아와요")
 rows = [("cmd", "uv run canary.py")] + out_rows("\n".join(L6), "json")
-t = Term(96, 200, 1728, rows, fs=fit_fs(rows, 1728, 28), title="터미널 · CANARY_PERCENT = 0", sid="rollback")
+t = Term(96, 200, 1728, rows, fs=fit_fs(rows, 1728, 28), title="터미널 · canary.json의 percent가 0", sid="rollback")
 o.append(t.html())
 for i, (k, s_) in enumerate(t.rows):
     if '"correct": false' in s_:
@@ -298,7 +302,7 @@ for i, (k, s_) in enumerate(t.rows):
 o.append(t.mark(2, len(t.rows) - 2, "v1: 손님 10명, 맞힘 8", V1))
 o.append(t.mark(2, len(t.rows) - 1, "v2: 손님 0명, 맞힘 0", V2))
 o.append(caption(200 + t.h + 40, "C-008, C-009는 v2일 때 맞고 v1일 때 틀렸어요. 3강 평가에서 본 섞인 리뷰예요.", 3))
-d.save("rollback", o, "문제가 생겼다고 가정하고 CANARY_PERCENT를 0으로 바꿨어요. 칸 번호가 0보다 작은 손님은 없으니 모두 v1을 받아요. 숫자 하나로 열 명 모두 옛 판으로 돌아왔어요. 실제 서비스에서는 이 값을 DB나 설정 서비스에 두고, 서버를 끄지 않고 바꿔요. 재미있는 건 C-008과 C-009예요. v2일 때는 맞혔는데 v1으로 돌아오니 틀렸어요. 둘 다 칭찬과 불만이 섞인 리뷰예요. 3강 평가에서 본 v1과 v2의 차이가 실제 손님 요청에서도 나온 거예요. 이번 되돌리기는 연습이고, 실제로는 v2가 더 나았으니 비율을 늘렸을 거예요." + RUNN)
+d.save("rollback", o, "문제가 생겼다고 가정하고 canary.json의 percent를 0으로 바꿨어요. 칸 번호가 0보다 작은 손님은 없으니 모두 v1을 받아요. 숫자 하나로 열 명 모두 옛 판으로 돌아왔어요. 요청마다 다시 읽는 값이라, 서버를 켜 둔 채 바꿔도 다음 요청부터 옛 판이 나가요. README의 watch_canary.py로 그 장면을 봐요. 서버가 여러 대면 이 값을 모든 서버가 함께 읽는 DB나 설정 서비스에 둬요. 재미있는 건 C-008과 C-009예요. v2일 때는 맞혔는데 v1으로 돌아오니 틀렸어요. 둘 다 칭찬과 불만이 섞인 리뷰예요. 3강 평가에서 본 v1과 v2의 차이가 실제 손님 요청에서도 나온 거예요. 이번 되돌리기는 연습이고, 실제로는 v2가 더 나았으니 비율을 늘렸을 거예요." + RUNN)
 
 o = d.page("compare", "4. 나눠 내보내기", "정답이 없는 실제 요청은 이런 숫자를 판별로 비교해요")
 CP = [["오류율", "status가 error인 비율", "2강"], ["검사 문제 수", "check()가 낸 problems", "2강"], ["손님 신고", "엉뚱한 답이라는 문의 수", "운영"],
@@ -330,7 +334,7 @@ o = d.page("checklist", "5. LLM 운영 정리", "서비스를 내보내기 전�
 CL = [["호출마다 토큰과 시간을 남기나요", "1강"], ["한 달 예산과 사용 한도를 걸었나요", "1강"], ["요청마다 기록 한 줄과 추적 번호가 있나요", "2강"],
       ["기록에 손님 글과 키가 없나요", "2강, 4강"], ["프롬프트를 바꾸면 평가가 저절로 도나요", "3강"], ["중요한 값은 서버가 정하나요", "4강"], ["판이 고정돼 있고 되돌릴 숫자가 있나요", "5강"]]
 o.append(table(96, 210, 1728, [("확인할 것", 1400), ("강의", 328)], CL, fs=32, rowh=92, colors={(r, 1): SET for r in range(7)}, attrs=STAGGER(1, 70)))
-d.save("checklist", o, "서비스를 손님에게 내보내기 전에 확인할 일곱 가지예요. 호출마다 토큰과 시간을 남기고, 한 달 예산을 어림해 콘솔과 코드에 한도를 걸어요. 요청마다 기록 한 줄과 추적 번호를 남기되, 손님 글과 키는 남기지 않아요. 프롬프트를 바꾸는 PR에서는 평가가 저절로 돌아요. 손님 번호와 권한처럼 중요한 값은 모델이 아니라 서버가 정해요. 모델과 프롬프트의 판이 고정돼 있고, 문제가 생기면 되돌릴 숫자가 있어요. 오른쪽 칸은 각각을 배운 강의예요. 미니 프로젝트에서 이 일곱 줄을 하나씩 채워 봐요.")
+d.save("checklist", o, "서비스를 손님에게 내보내기 전에 확인할 일곱 가지예요. 호출마다 토큰과 시간을 남기고, 한 달 예산을 어림해 콘솔과 코드에 한도를 걸어요. 요청마다 기록 한 줄과 추적 번호를 남기되, 손님 글과 키는 남기지 않아요. 프롬프트를 바꾸는 PR에서는 평가가 저절로 돌아요. 손님 번호와 권한처럼 중요한 값은 모델이 아니라 서버가 정해요. 모델과 프롬프트의 판이 고정돼 있고, 문제가 생기면 되돌릴 숫자가 있어요. 오른쪽 칸은 각각을 배운 강의예요. 앞 과목에서 만든 RAG나 에이전트 하나를 골라, 이 일곱 줄을 하나씩 채워 보는 것이 이 과목의 과제예요.")
 
 # =====================================================================================================================
 # wrap
@@ -339,17 +343,17 @@ d.trouble([["멈춤: 이름은 같은데 모델 파일이 달라요.", "MODEL_ID
            ["대비책이 아니라 프로그램이 멈춰요", "except에 그 오류 종류가 없어요", "오류 이름을 넣어요. Exception으로 다 받지 않아요"],
            ["첫 요청만 늘 시간 초과예요", "모델을 메모리에 올리는 시간이에요", "띄울 때 미리 불러 두거나 첫 요청만 넉넉히"],
            ["같은 손님이 요청마다 다른 판이에요", "random이나 hash()로 골랐어요", "zlib.crc32()처럼 늘 같은 값을 주는 함수"],
-           ["되돌렸는데 일부 손님이 아직 새 판이에요", "서버 여러 대 중 일부만 설정을 다시 읽었어요", "설정을 한곳에서 읽고, 기록의 prompt 값 확인"]],
+           ["되돌렸는데 일부 손님이 아직 새 판이에요", "비율을 한 번만 읽거나 서버마다 따로 둬요", "한곳에 두고 요청마다 읽어요. 기록의 prompt로 확인"]],
           "오늘 만날 수 있는 증상이에요. 첫 줄은 check_pins.py가 찍는 실제 문장이에요. 수강생 컴퓨터에서 처음 돌리면 이 문장이 나올 수 있다고 미리 말해 둬요. 마지막 줄은 서버가 여러 대일 때 생기는 일이라, 기록의 prompt 값을 판별로 세어 확인해요.",
           cols=(("메시지·증상", 560), ("원인", 540), ("해결", 628)), fs=26, rowh=126)
 d.recap([("판을 한곳에 모아요", "config.py", 'MODEL_ID = "7d17a4cf14ec"', SET),
          ("띄우기 전에 확인해요", "check_pins.py", "model.digest[:12] != MODEL_ID → exit 1", OK),
          ("느리면 넘겨요", "timeout", "ollama.Client(timeout=0.5)", TIME),
-         ("막히면 다음 길로", "fallback", "except (ResponseError, TimeoutException)", ERR),
+         ("막히면 다음 길로", "fallback", "except (ResponseError, TransportError, ConnectionError)", ERR),
          ("LangChain에서", "with_fallbacks", "main.with_fallbacks([backup])", A),
          ("일부에게 먼저", "crc32", "zlib.crc32(id.encode()) % 100 < 비율", V2)],
-        "다음은 미니 프로젝트예요. 앞 과목의 RAG나 에이전트에 이 과목의 비용, 기록, 평가, 가드레일, 배포를 붙여요.",
-        "오늘 쓴 것을 언제 쓰는지로 정리해요. 서비스가 쓰는 판은 config.py에 모으고, 띄우기 전에 check_pins.py로 모델 파일을 확인해요. 모델이 느리거나 없으면 timeout과 except로 다음 길로 넘기고, 마지막은 정해 둔 문장이에요. LangChain에서는 with_fallbacks 한 줄이에요. 새 판은 crc32로 손님을 칸에 묶어 일부에게 먼저 내보내고, 문제가 있으면 비율을 0으로 내려요. 이것으로 LLM 운영 과목이 끝나요. 다음 미니 프로젝트에서 앞 과목에서 만든 서비스에 다섯 강의를 하나씩 붙여 봐요.")
+        "앞 과목에서 만든 RAG나 에이전트 하나를 골라, 내보내기 전에 확인할 일곱 줄을 채워 봐요.",
+        "오늘 쓴 것을 언제 쓰는지로 정리해요. 서비스가 쓰는 판은 config.py에 모으고, 띄우기 전에 check_pins.py로 모델 파일을 확인해요. 모델이 느리거나 없으면 timeout과 except로 다음 길로 넘기고, 마지막은 정해 둔 문장이에요. LangChain에서는 with_fallbacks 한 줄이에요. 새 판은 crc32로 손님을 칸에 묶어 일부에게 먼저 내보내고, 문제가 있으면 비율을 0으로 내려요. 이것으로 LLM 운영 과목이 끝나요. 앞 과목에서 만든 서비스 하나를 골라 20쪽의 일곱 줄을 채워 봐요. 비어 있는 줄이 있으면 오른쪽에 적힌 강의로 돌아가요.", head="과제")
 d.cheatsheet("버전과 배포 코드와 낱말",
              ("코드", SET, [("ollama list", "설치된 모델과 ID"), ("model.digest[:12]", "파이썬에서 ID 읽기"), ("Client(timeout=초)", "그 시간까지만 기다려요"),
                           ("with_fallbacks([…])", "LangChain 대비책"), ("response_metadata", "실제로 답한 모델"), ("zlib.crc32()", "늘 같은 숫자, 손님 칸")]),

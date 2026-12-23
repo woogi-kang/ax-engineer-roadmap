@@ -1,0 +1,6 @@
+$ uv run --env-file .env key_check.py
+CAFE_API_KEY가 있어요
+$ echo $?
+0
+$ uv run key_check.py
+CAFE_API_KEY가 없어요

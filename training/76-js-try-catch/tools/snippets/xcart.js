@@ -4,6 +4,9 @@ try {
   cart = JSON.parse(fs.readFileSync("cart.json", "utf8"));
   console.log("장바구니를 이어서 써요");
 } catch (error) {
+  if (error.code !== "ENOENT") {
+    throw error;
+  }
   console.log("새 장바구니로 시작해요");
   console.log(error.message);
 }

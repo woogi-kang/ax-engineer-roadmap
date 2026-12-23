@@ -257,7 +257,7 @@ o.append(f'<div{rise(1)} style="position:absolute;left:980px;top:196px;width:844
 o.append(card(96, 196 + ei.h + 20 + el.h + 40, 820, 190, p(f"font-size:26px;line-height:1.55;color:{INK}", f'<b style="color:{CACHEC}">새로 받기 시작</b>이 지나면 옛 값을 주며 뒤에서 새로 받아요<br><b style="color:{OLDC}">다 버리기</b>까지 아무도 안 오면 버리고, 다음 손님은 기다려요'), 3))
 o.append(note(980, 830, 844, "공지와 메뉴처럼 하루에 몇 번 바뀌는 데이터는 hours나 days가 맞아요.", SUB, 26, fade(4)))
 o.append(why("안 적으면 15분짜리 기본값이 쓰여요. 바뀌는 빠르기에 맞춰 직접 골라요", 5))
-W("p3life", o, "use cache 아래에 cacheLife를 적으면 메모를 얼마 동안 쓸지 정해요. cacheLife는 next/cache에서 import해요. 괄호 안에는 미리 정해진 이름을 넣어요. 표의 가운데 칸은 새로 받기 시작하는 시간이에요. 이 시간이 지나면 다음 손님에게는 옛 값을 바로 주고, 그사이 Next가 뒤에서 새로 받아 메모를 바꿔요. 오른쪽 칸은 다 버리는 시간이에요. 그동안 아무도 오지 않으면 메모를 버리고, 다음 손님은 새로 받을 때까지 기다려요. 다음 장에서 minutes로 실제로 1분을 기다려 봐요. cacheLife를 안 적으면 15분짜리 기본값이 쓰여요. 공식 문서는 use cache를 쓸 때마다 cacheLife를 직접 적으라고 권해요. 표에서 뺀 stale 값은 브라우저 쪽 시간이라 오늘은 다루지 않아요. 값은 Next.js 16.5.1 공식 문서의 cacheLife 표예요." + PRET)
+W("p3life", o, "use cache 아래에 cacheLife를 적으면 메모를 얼마 동안 쓸지 정해요. cacheLife는 next/cache에서 import해요. 괄호 안에는 미리 정해진 이름을 넣어요. 표의 가운데 칸은 새로 받기 시작하는 시간이에요. 이 시간이 지나면 다음 손님에게는 옛 값을 바로 주고, 그사이 Next가 뒤에서 새로 받아 메모를 바꿔요. 오른쪽 칸은 다 버리는 시간이에요. 그동안 아무도 오지 않으면 메모를 버리고, 다음 손님은 새로 받을 때까지 기다려요. 다음 장에서 minutes로 실제로 1분을 기다려 봐요. cacheLife를 안 적으면 15분짜리 기본값이 쓰여요. 공식 문서는 use cache를 쓸 때마다 cacheLife를 직접 적으라고 권해요. 표에서 뺀 stale 값은 손님 브라우저가 받은 화면을 들고 있는 시간이에요. hours는 5분이고, 교안의 실습에서 확인해요. 값은 Next.js 16.5.1 공식 문서의 cacheLife 표예요." + PRET)
 
 # timeline of the real minutes run
 o = [sec("p3timeline")] + head(P3, "minutes로 1분을 기다려 봤어요: 1분 뒤 첫 손님이 새로 받기를 부탁해요")
@@ -319,7 +319,7 @@ o.append(note(1020, er_.top + er_.h + 40, 804, "app/api/revalidate/menus 폴더�
 o.append(card(1020, 700, 804, 150, p(f"font-size:27px;font-weight:700;line-height:1.5;color:{INK}", '"menus" 태그가 달린 메모를 모두 버려요')
          + p(f"margin-top:10px;font-size:24px;line-height:1.5;color:{SUB}", "/menu, /menu/3, /kiosk가 같은 getMenus를 쓰니 한 번에 새로 받아요"), 5, REVC))
 o.append(why("기간만 정하면 바뀐 순간을 몰라요. 바꾼 쪽이 주소를 열어 바로 알려요", 5))
-W("p3tag", o, "기간만으로는 메뉴가 바뀐 순간을 알 수 없어요. 그래서 메모에 태그를 달아 두고, 바뀌었을 때 그 태그의 메모를 버리게 해요. getMenus에 cacheTag를 적고 이름 menus를 붙여요. 이름은 내가 정하는 글자예요. 버리는 쪽은 6강에서 맛본 Route Handler로 만들어요. app/api/revalidate/menus 폴더에 route.ts를 두고, GET 함수에서 revalidateTag에 같은 이름 menus를 넣어요. 사장님이 menus.json을 고친 뒤 브라우저로 이 주소를 열면 revalidated true가 나오고, menus 태그를 단 메모가 버려져요. 메뉴 목록, 메뉴 상세, 키오스크가 모두 getMenus를 쓰니 한 번에 새로 받아요. revalidateTag는 Route Handler나 Server Action에서만 부를 수 있어요. 누구나 열 수 있는 주소라서 실제 서비스에서는 비밀 값을 확인하는 식으로 막아야 하는데, 그건 백엔드 수업에서 배워요." + PRET + SHOT)
+W("p3tag", o, "기간만으로는 메뉴가 바뀐 순간을 알 수 없어요. 그래서 메모에 태그를 달아 두고, 바뀌었을 때 그 태그의 메모를 버리게 해요. getMenus에 cacheTag를 적고 이름 menus를 붙여요. 이름은 내가 정하는 글자예요. 버리는 쪽은 6강에서 맛본 Route Handler로 만들어요. app/api/revalidate/menus 폴더에 route.ts를 두고, GET 함수에서 revalidateTag에 같은 이름 menus를 넣어요. 사장님이 menus.json을 고친 뒤 브라우저로 이 주소를 열면 revalidated true가 나오고, menus 태그를 단 메모가 버려져요. 메뉴 목록, 메뉴 상세, 키오스크가 모두 getMenus를 쓰니 한 번에 새로 받아요. revalidateTag는 Route Handler나 Server Action에서만 부를 수 있어요. 이 주소는 로그인도 비밀 값도 확인하지 않아서 누구나 부를 수 있어요. 연습할 때는 괜찮지만, 손님을 받는 사이트로 올리기 전에는 주소를 지우거나 비밀 값을 확인한 요청만 받게 고쳐야 해요." + PRET + SHOT)
 
 o = [sec("p3maxnow")] + head(P3, "두 번째 칸: \"max\"는 한 번 옛 값을 주고, { expire: 0 }은 바로 새로 받아요")
 
@@ -350,7 +350,7 @@ o += flow_row(566, 'revalidateTag("menus", { expire: 0 });', REVC,
 o.append(card(1460, 580, 334, 330, p(f"font-size:24px;font-weight:900;color:{REVC}", "언제 무엇을")
          + p(f"margin-top:10px;font-size:23px;line-height:1.55;color:{INK}", '<b>"max"</b><br>공지, 소개처럼<br>조금 늦어도 될 때<br><b>{ expire: 0 }</b><br>품절, 가격처럼<br>바로 보여야 할 때'), 3, REVC))
 o.append(caption(930, "\"max\"는 공식 문서가 권하는 기본이에요. 바로 보여야 할 때만 { expire: 0 }을 써요", 4, INK, 28))
-W("p3maxnow", o, "revalidateTag의 두 번째 칸은 버리는 방법이에요. 위는 max예요. 주소를 열면 메모에 옛 값이라는 표시만 해요. 다음 손님은 옛 값 4500원을 바로 받고, 그 뒤에 Next가 파이썬 서버에 물어요. 그다음 손님부터 4300원이에요. 앞 장의 minutes에서 1분이 지났을 때와 같은 방식이에요. 아래는 expire 0이에요. 메모를 바로 버려서 다음 손님 때 파이썬 서버에 물어 4300원을 줘요. 그 손님은 파이썬 서버가 답할 때까지 기다려요. 공식 문서는 max를 권해요. 품절이나 가격처럼 한 명이라도 옛 값을 보면 곤란할 때만 expire 0을 써요. 카드 그림은 실제 메뉴 페이지에서 아메리카노 카드만 잘라 낸 거예요." + SHOT)
+W("p3maxnow", o, "revalidateTag의 두 번째 칸은 버리는 방법이에요. 위는 max예요. 주소를 열면 메모에 옛 값이라는 표시만 해요. 다음 손님은 옛 값 4500원을 바로 받고, 그 뒤에 Next가 파이썬 서버에 물어요. 그다음 손님부터 4300원이에요. 앞 장의 minutes에서 1분이 지났을 때와 같은 방식이에요. 아래는 expire 0이에요. 메모를 바로 버려서 다음 손님 때 파이썬 서버에 물어 4300원을 줘요. 그 손님은 파이썬 서버가 답할 때까지 기다려요. 공식 문서는 max를 권해요. 품절이나 가격처럼 다음 손님부터 바로 새 값이어야 할 때만 expire 0을 써요. 카드 그림은 실제 메뉴 페이지에서 아메리카노 카드만 잘라 낸 거예요." + SHOT)
 
 o = [sec("p3path")] + head(P3, "revalidatePath는 그 주소의 메모를 모두, revalidateTag는 그 태그만 버려요")
 for k, (st, f, shot, ttl, sub, od) in enumerate([("notice", "app/api/revalidate/path/route.ts", "path_v", "주소로 버리기", "/menu에서 쓴 메모를 모두: 메뉴와 공지", None),

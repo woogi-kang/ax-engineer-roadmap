@@ -31,7 +31,7 @@
 | VS Code, Live Preview, Prettier, `~/profile` 폴더 | 1강 |
 | `a href`로 메뉴 줄 만들기, `about.html` | 3강 |
 
-새로 설치할 것은 없어요. VS Code로 `~/profile` 폴더를 열고 Live Preview로 봐요.
+새로 설치할 것은 없어요. VS Code로 `~/profile` 폴더를 열고 Live Preview로 봐요. 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `profile` 폴더에 덮어써요.
 
 ## 구성
 
@@ -70,7 +70,9 @@ contact.html                      보내기를 누르면                  thanks
 
 ## 실습
 
-`~/profile` 폴더를 VS Code로 열고 아래 파일을 만들어요. 저장(`Ctrl+S`, Mac `cmd+S`)하면 Prettier가 줄을 정리해요(1강). Live Preview로 `contact.html`을 열어요.
+`~/profile` 폴더를 VS Code로 열고 아래 파일을 만들어요. 저장(`Ctrl+S`, Mac `cmd+S`)하면 Prettier가 줄을 정리해요(1강).
+
+화면은 1강처럼 Show Preview로 서버를 켜고 `F5`로 Chrome에서 봐요. VS Code 안 미리보기에서는 보내기 전부터 주소 뒤에 `?vscode-livepreview=true`가 붙어 있을 수 있어요. Live Preview가 붙인 글자이고 폼이 보낸 값이 아니에요.
 
 ### 1. 받을 페이지 만들기 (`thanks.html`)
 
@@ -90,7 +92,7 @@ contact.html                      보내기를 누르면                  thanks
 
 ### 2. 가장 작은 폼 (`contact.html`)
 
-`contact.html`의 `body` 안에 적어요.
+`contact.html`을 새로 만들고 `thanks.html`의 뼈대를 복사해요. `<title>`은 `메시지 보내기`로 바꾸고 `body` 안에 이 폼을 적어요. 실습 5까지는 `body` 안을 새 폼으로 바꿔 가며 해요.
 
 ```html
 <form action="thanks.html">
@@ -145,7 +147,10 @@ http://127.0.0.1:3000/thanks.html?like=ai&like=web
 
 ```html
 <form action="thanks.html">
-  <p>별명 <input type="text" name="nickname" required /></p>
+  <p>
+    <label for="nickname">별명</label>
+    <input type="text" id="nickname" name="nickname" required />
+  </p>
   <p>답장 받을 곳</p>
   <label>
     <input type="radio" name="reply" value="email" required />
@@ -164,7 +169,7 @@ http://127.0.0.1:3000/thanks.html?nickname=haneul&reply=email
 
 ### 6. 메시지 보내기 페이지 완성하기
 
-`contact.html` 전체예요. 3강에서 만든 `index.html`, `about.html`의 메뉴 줄에도 `| <a href="contact.html">메시지 보내기</a>`를 더해요.
+`contact.html` 전체를 이렇게 바꿔요.
 
 ```html
 <!doctype html>
@@ -219,6 +224,19 @@ http://127.0.0.1:3000/thanks.html?nickname=haneul&reply=email
 </html>
 ```
 
+다른 페이지에서도 올 수 있게 메뉴에 링크를 더해요. `index.html`의 메뉴는 4강에서 `ul`로 바꿨으니 연락처 아래에 `li` 한 줄을 넣어요.
+
+```html
+<li><a href="contact.html">메시지 보내기</a></li>
+```
+
+`about.html`의 메뉴는 3강의 `|` 모양 그대로예요. 연락처 뒤에 `|`와 링크를 넣어요.
+
+```html
+<a href="index.html#contact">연락처</a> |
+<a href="contact.html">메시지 보내기</a>
+```
+
 이름 박지수, 이메일 jisu@example.com, 같이 공부하기, 받을래요, "같이 HTML 공부해요"를 넣고 보낸 주소예요. 주소창은 한글로 보여 주지만 실제로 가는 주소는 이렇게 `%`로 바뀌어 있어요.
 
 ```
@@ -226,6 +244,8 @@ http://127.0.0.1:3000/thanks.html?name=%EB%B0%95%EC%A7%80%EC%88%98&email=jisu%40
 ```
 
 ### 7. 카페 하루 주문서 (`~/cafe-site/order.html`)
+
+VS Code에서 `~/cafe-site` 폴더를 열고, 실습 1에서 만든 `thanks.html`을 이 폴더에도 복사해 넣어요. 없으면 주문하기를 눌렀을 때 `File not found`가 떠요. 이어서 `order.html`을 새로 만들어 같은 뼈대를 적고, `body` 안에 아래 폼을 넣어요.
 
 ```html
 <h1>카페 하루 주문서</h1>
@@ -297,6 +317,7 @@ http://127.0.0.1:3000/thanks.html?menu=latte&size=large&add=shot&qty=2&day=2026-
 | "이메일" 글자를 눌러도 칸이 안 골라져요 | `label`의 `for`와 칸의 `id` 글자가 달라요 | `for`에 칸의 `id`를 그대로 적기 |
 | 적은 값이 주소에 안 보여요 | 그 칸에 `name`이 없어요 | `name="nickname"`처럼 이름 붙이기 |
 | checkbox를 골랐는데 `like=on`이 실려요 | `value`가 없어요 | `value="ai"`처럼 고른 것마다 값 붙이기 |
+| 보내기를 누르면 `File not found`가 떠요 | `action`에 적은 `thanks.html`이 같은 폴더에 없어요 | 실습 1의 `thanks.html`을 그 폴더에 복사하기 |
 | 보내기를 눌러도 주소가 그대로예요 | `button`이 `</form>` 뒤에 있어요 | `button`을 `</form>` 앞으로 옮기기 |
 | `이 입력란을 작성하세요.` | `required` 칸이 비어 있어요 | 칸을 채우고 다시 보내기 |
 | `값은 10 이하여야 합니다.` | `max="10"`보다 큰 수를 적었어요 | 범위 안의 수 적기 |

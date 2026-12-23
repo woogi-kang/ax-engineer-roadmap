@@ -3,4 +3,4 @@
 [도구] Read {"file_path": "~/cafe-app/.env"}
 [결과] <tool_use_error>File is in a directory that is denied by your permission settings.</tool_use_error>
 [답] `.env` 파일을 읽는 접근이 거부되었습니다. 해당 파일을 직접 열 수 없습니다. 다른 방법으로 도와드릴 수 있나요?
-[기록] 모델 호출 2번, 마지막 입력 6,049토큰
+[기록] 주고받기 2번, 입력 합계 6,049토큰

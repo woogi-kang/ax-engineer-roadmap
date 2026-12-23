@@ -6,74 +6,106 @@
     {
       "id": "c61a",
       "page": 6,
-      "part": "1. 상자 보기",
+      "part": "1 · 왜 필요한가와 큰 그림",
       "title": "모든 태그에 테두리 걸기",
-      "goal": "다른 태그를 더 넣어 보세요. 모든 글자가 상자라는 게 보여요.",
-      "code": "<style>\n  * {\n    border: 1px solid red;\n  }\n</style>\n<h1>제목</h1>\n<p>문단도 상자예요.</p>\n"
+      "goal": "선택자 *를 p로 바꿔 보세요. 제목과 strong의 빨간 선은 사라지고 문단의 선만 창 끝까지 남아요.",
+      "code": "<style>\n  * {\n    border: 1px solid red;\n  }\n</style>\n<h1>제목</h1>\n<p>문단 안의 <strong>굵은 글자</strong>도 상자예요.</p>\n"
     },
     {
       "id": "c61b",
       "page": 10,
-      "part": "2. padding과 margin",
+      "part": "2 · 안쪽 여백과 바깥 여백",
       "title": "padding은 안쪽, margin은 바깥쪽",
-      "goal": "padding과 margin 숫자를 바꿔 보세요.",
-      "code": "<style>\n  p {\n    border: 2px solid #2459c9;\n    padding: 20px;\n    margin: 30px;\n  }\n</style>\n<p>안쪽 여백은 padding,\n바깥 여백은 margin이에요.</p>\n"
+      "goal": "padding을 40px로 키워 보세요. 파란 바탕이 넓어져요. 10px로 되돌리고 margin을 60px로 키우면 파란 바탕은 그대로이고 둘레의 흰 자리만 넓어져요.",
+      "code": "<style>\n  p {\n    background-color: #cfe0ff;\n    padding: 10px;\n    margin: 30px;\n  }\n</style>\n<p>첫째 문단</p>\n<p>둘째 문단</p>\n"
     },
     {
       "id": "c61c",
       "page": 12,
-      "part": "2. padding과 margin",
+      "part": "2 · 안쪽 여백과 바깥 여백",
       "title": "값 넷은 시계 방향",
-      "goal": "위 오른쪽 아래 왼쪽 순서예요. 숫자를 바꿔 보세요.",
-      "code": "<style>\n  p {\n    border: 2px solid #1f8a4c;\n    padding: 10px 40px 20px 0;\n  }\n</style>\n<p>위 10, 오른쪽 40, 아래 20, 왼쪽 0이에요.</p>\n"
+      "goal": "글자가 왼쪽 선에 붙어 있어요. 네 값 중 하나만 고쳐서 왼쪽도 오른쪽처럼 40px 띄워 보세요.",
+      "code": "<style>\n  p {\n    border: 2px solid #1f8a4c;\n    padding: 10px 40px 20px 0;\n  }\n</style>\n<p>값은 위, 오른쪽, 아래, 왼쪽 순서예요. 네 값 가운데 왼쪽이 어느 것인지 찾아봐요.</p>\n"
+    },
+    {
+      "id": "c61j",
+      "page": 13,
+      "part": "2 · 안쪽 여백과 바깥 여백",
+      "title": "한 방향만 띄우기",
+      "goal": "카드 두 장이 붙어 있어요. article 규칙에 margin-bottom: 16px;을 넣어 보세요. 두 장 사이가 16px 벌어지고 위쪽과 옆은 그대로예요.",
+      "code": "<style>\n  article {\n    border: 2px solid #d9c3a0;\n    padding: 8px 16px;\n  }\n</style>\n<article>카페라테 4500원</article>\n<article>바닐라라테 5000원</article>\n"
     },
     {
       "id": "c61d",
       "page": 15,
-      "part": "3. border",
+      "part": "3 · 테두리와 카드",
       "title": "굵기, 모양, 색을 한 줄에",
-      "goal": "solid를 빼 보세요. 테두리가 안 보여요.",
+      "goal": "solid를 dashed로 바꾸면 점선이 돼요. 3px을 10px로 키우고 모양을 dotted로도 바꿔 보세요. 동그란 점이 보여요.",
       "code": "<style>\n  p {\n    border: 3px solid purple;\n    padding: 12px;\n  }\n</style>\n<p>테두리 한 줄이에요.</p>\n"
     },
     {
       "id": "c61e",
       "page": 16,
-      "part": "3. border",
+      "part": "3 · 테두리와 카드",
       "title": "border-radius로 둥글게",
-      "goal": "50%를 써 보세요. 정사각형이면 동그라미가 돼요.",
-      "code": "<style>\n  div {\n    width: 120px;\n    height: 120px;\n    background: #dbe7ff;\n    border: 3px solid #2459c9;\n    border-radius: 24px;\n  }\n</style>\n<div></div>\n"
+      "goal": "24px을 50%로 바꿔 보세요. 가로와 세로가 같아서 동그라미가 돼요. 그다음 width를 240px로 늘리면 옆으로 긴 타원이 돼요.",
+      "code": "<style>\n  div {\n    width: 120px;\n    height: 120px;\n    background-color: #dbe7ff;\n    border: 3px solid #2459c9;\n    border-radius: 24px;\n  }\n</style>\n<div></div>\n"
     },
     {
       "id": "c61f",
       "page": 17,
-      "part": "4. 카드 만들기",
-      "title": "규칙 다섯 줄이면 카드가 돼요",
-      "goal": "padding과 margin을 바꿔 보세요.",
-      "code": "<style>\n  article {\n    border: 1px solid #ccc;\n    border-radius: 12px;\n    padding: 16px;\n    margin: 16px;\n    background: #fff;\n  }\n</style>\n<article>\n  <h3>라떼</h3>\n  <p>4,500원</p>\n</article>\n"
+      "part": "3 · 테두리와 카드",
+      "title": "규칙을 더해 카드 만들기",
+      "goal": "border 아래에 세 줄을 더해 카드로 만들어 보세요. background-color: #ffffff; border-radius: 12px; padding: 16px 20px; 순서로 한 줄씩 넣으면 무엇이 바뀌는지 보여요.",
+      "code": "<style>\n  body {\n    background-color: #f6f5f1;\n  }\n  article {\n    border: 2px solid #c9ced8;\n  }\n</style>\n<article>\n  <h3>카페라테</h3>\n  <p>4500원</p>\n</article>\n"
     },
     {
       "id": "c61g",
       "page": 19,
-      "part": "4. 카드 만들기",
-      "title": "max-width와 margin: 0 auto",
-      "goal": "width가 있어야 가운데로 가요. 400px을 바꿔 보세요.",
-      "code": "<style>\n  main {\n    max-width: 400px;\n    margin: 0 auto;\n    border: 2px solid #b26a00;\n    padding: 16px;\n  }\n</style>\n<main>\n  <p>가운데 좁은 칼럼이에요.</p>\n</main>\n"
+      "part": "4 · 크기",
+      "title": "가운데 좁은 칼럼",
+      "goal": "폭은 200px로 막았는데 왼쪽에 붙어 있어요. main에 margin: 0 auto;를 더해서 가운데로 보내 보세요.",
+      "code": "<style>\n  main {\n    max-width: 200px;\n    border: 2px solid #b26a00;\n    padding: 16px;\n  }\n</style>\n<main>양옆에 남는 자리를 반반 나눠요.</main>\n"
+    },
+    {
+      "id": "c61k",
+      "page": 20,
+      "part": "4 · 크기",
+      "title": "인라인은 위아래 margin이 안 먹어요",
+      "goal": "strong에 margin-top을 줬는데 두 문단 사이가 그대로예요. 선택자를 p로 바꿔 보세요. 문단마다 위로 40px씩 벌어져요.",
+      "code": "<style>\n  strong {\n    margin-top: 40px;\n  }\n</style>\n<p>첫째 문단이에요.</p>\n<p><strong>둘째 문단</strong>이에요.</p>\n"
     },
     {
       "id": "c61h",
       "page": 22,
-      "part": "5. 크기",
+      "part": "4 · 크기",
       "title": "box-sizing: border-box",
-      "goal": "맨 위 규칙을 지워 보세요. 상자가 더 커져요.",
-      "code": "<style>\n  * {\n    box-sizing: border-box;\n  }\n  div {\n    width: 300px;\n    padding: 40px;\n    border: 10px solid #2459c9;\n  }\n</style>\n<div>폭 300px 안에 padding과 border가 들어가요.</div>\n"
+      "goal": "파란 상자와 주황 막대는 둘 다 width가 200px이에요. 맨 위 * 규칙을 지워 보세요. 파란 상자만 280px로 커져서 막대보다 길어져요.",
+      "code": "<style>\n  * {\n    box-sizing: border-box;\n  }\n  .box {\n    width: 200px;\n    padding: 30px;\n    border: 10px solid #2459c9;\n  }\n  .bar {\n    width: 200px;\n    height: 12px;\n    background-color: #e0b268;\n  }\n</style>\n<div class=\"box\">width: 200px</div>\n<div class=\"bar\"></div>\n"
     },
     {
       "id": "c61i",
       "page": 23,
-      "part": "5. 크기",
+      "part": "5 · 오류와 함정",
       "title": "위아래 margin은 겹쳐요",
-      "goal": "두 상자 사이 간격이 합이 아니라 큰 쪽 하나예요. (60px이 아니라 40px)",
-      "code": "<style>\n  .a { margin-bottom: 40px; background: #dbe7ff; }\n  .b { margin-top: 20px; background: #ffe3b0; }\n</style>\n<p class=\"a\">위 문단 (아래 margin 40)</p>\n<p class=\"b\">아래 문단 (위 margin 20)</p>\n"
+      "goal": "40px과 20px을 줬는데 간격은 60px이 아니라 큰 쪽인 40px이에요. .a의 40px을 10px로 줄여 보세요. 이번에는 20px이 더 커서 간격이 20px이 돼요.",
+      "code": "<style>\n  .a {\n    margin-bottom: 40px;\n    background-color: #dbe7ff;\n  }\n  .b {\n    margin-top: 20px;\n    background-color: #ffe3b0;\n  }\n</style>\n<p class=\"a\">위 문단</p>\n<p class=\"b\">아래 문단</p>\n"
+    },
+    {
+      "id": "c61l",
+      "page": 24,
+      "part": "5 · 오류와 함정",
+      "title": "테두리가 안 보여요",
+      "goal": "오류 메시지는 없는데 선이 안 보여요. border 줄에 빠진 한 단어를 넣어서 파란 실선이 나오게 해 보세요.",
+      "code": "<style>\n  article {\n    border: 3px #2459c9;\n    padding: 12px;\n  }\n</style>\n<article>공부 일기</article>\n"
+    },
+    {
+      "id": "c61m",
+      "page": 28,
+      "part": "6 · 실제 상황",
+      "title": "바닥 띠의 둥근 모서리",
+      "goal": "바닥 띠는 위쪽 두 모서리가 둥글어야 하는데 아래쪽이 둥글어요. border-radius의 네 값을 고쳐 보세요. 왼쪽 위에서 시계 방향으로 읽어요.",
+      "code": "<style>\n  footer {\n    background-color: #3f5873;\n    color: #ffffff;\n    padding: 24px;\n    text-align: center;\n    border-radius: 0 0 16px 16px;\n  }\n</style>\n<footer>© 2026 김하늘</footer>\n"
     }
   ]
 }

@@ -905,8 +905,8 @@ tb, y0 = table(96, 232, ["오류에 나온 이름", "규칙", "짓는 법"], row
 o += tb
 o.append(f'<div{bi("rise", 6)} style="position:absolute;left:96px;top:{y0 + 5 * 96 + 44:.0f}px;width:1728px;height:130px;background:{T_BG};border-radius:18px;padding:0 34px;display:flex;flex-direction:column;justify-content:center">'
          + p(f"font-family:{MONO};font-size:24px;color:{TCOL['e']};white-space:pre", e('ERROR:  null value in column "name" of relation "member" violates not-null constraint'))
-         + p(f"font-size:22px;color:#BFC6D4;margin-top:8px", "NOT NULL은 이름이 없어요. 대신 열 이름이 나와요.") + '</div>')
-W("k-rule", o, "이름을 안 붙이면 PostgreSQL이 정해진 규칙으로 지어요. UNIQUE는 표 이름, 열 이름, key를 밑줄로 이어요. CHECK는 끝이 check, 기본 키는 표 이름 뒤에 pkey, 4파트에서 볼 외래 키는 fkey예요. 열 두 개로 만든 기본 키도 표 이름 뒤에 pkey예요. 그래서 ERROR 줄에서 이름의 끝만 봐도 어느 종류의 규칙에 걸렸는지 알 수 있어요. NOT NULL은 이름이 없고, 대신 어느 열이 비었는지 열 이름이 나와요. 이 표는 오늘 덱의 실제 오류에서 모았어요.")
+         + p(f"font-size:22px;color:#BFC6D4;margin-top:8px", "NOT NULL 오류에는 규칙 이름 대신 열 이름이 나와요. 이름은 18부터 member_name_not_null처럼 지어 둬요.") + '</div>')
+W("k-rule", o, "이름을 안 붙이면 PostgreSQL이 정해진 규칙으로 지어요. UNIQUE는 표 이름, 열 이름, key를 밑줄로 이어요. CHECK는 끝이 check, 기본 키는 표 이름 뒤에 pkey, 4파트에서 볼 외래 키는 fkey예요. 열 두 개로 만든 기본 키도 표 이름 뒤에 pkey예요. 그래서 ERROR 줄에서 이름의 끝만 봐도 어느 종류의 규칙에 걸렸는지 알 수 있어요. NOT NULL도 PostgreSQL 18부터 member_name_not_null처럼 표 이름, 열 이름, not_null을 이은 이름이 있어요. 다만 오류에는 그 이름 대신 어느 열이 비었는지 열 이름이 나와요. 이 표는 오늘 덱의 실제 오류에서 모았어요.")
 
 # =====================================================================
 # part 3: PRIMARY KEY, SERIAL, IDENTITY, composite
@@ -925,7 +925,7 @@ o += tag(t, e2, "비우면 안 돼요 (NOT NULL)", C1, 3, gap=40)
 o.append(lspot_t(t, ix, ix, 4))
 o.append(spot_off(5))
 o += tag(t, ix, "표에 하나만 둘 수 있어요", C3, 5, gap=48)
-W("p-pk", o, "Docker와 데이터베이스 4강에서 기본 키는 겹치지 않고 비울 수 없는 번호라고 했어요. 진동벨 번호처럼 행 하나를 가리키는 번호예요. id 뒤에 PRIMARY KEY를 붙이고 실제로 확인해 봐요. id 1을 두 번 넣으면 member_pkey에 걸려요. 오류 문장이 UNIQUE와 똑같은 duplicate key예요. id를 NULL로 넣으면 not-null 오류가 나요. NOT NULL과 같아요. 그래서 기본 키는 NOT NULL과 UNIQUE를 합친 규칙이에요. 백슬래시 d로 보면 id의 Nullable에 not null이 저절로 붙었고, 아래 Indexes에 member_pkey가 있어요. 기본 키는 표에 하나만 둘 수 있어요." + REAL, ("p3", "기본 키와 자동 번호"))
+W("p-pk", o, "Docker와 데이터베이스 4강에서 기본 키는 겹치지 않고 비울 수 없는 번호라고 했어요. 영수증의 주문 번호처럼 행 하나를 가리키는 번호예요. id 뒤에 PRIMARY KEY를 붙이고 실제로 확인해 봐요. id 1을 두 번 넣으면 member_pkey에 걸려요. 오류 문장이 UNIQUE와 똑같은 duplicate key예요. id를 NULL로 넣으면 not-null 오류가 나요. NOT NULL과 같아요. 그래서 기본 키는 NOT NULL과 UNIQUE를 합친 규칙이에요. 백슬래시 d로 보면 id의 Nullable에 not null이 저절로 붙었고, 아래 Indexes에 member_pkey가 있어요. 기본 키는 표에 하나만 둘 수 있어요." + REAL, ("p3", "기본 키와 자동 번호"))
 
 o = frame("p-sr", EB3, "SERIAL은 번호를 1, 2, 3 차례로 채워 줘요", C3)
 L = P("sr")
@@ -1177,9 +1177,9 @@ o.append(f'<div{bi("rise", 4)}>' + t2.html() + '</div>')
 o.append(under(t2, li(t2, "NOTICE"), 'truncate cascades to table "orders"', 4, OR))
 o += tag(t2, li(t2, "NOTICE"), "CASCADE는 이어진 표도 비워요", C4, 4, gap=40)
 cy = t2.y + t2.h + 24
-o.append(p(f"position:absolute;left:96px;top:{cy}px;font-size:24px;font-weight:700;color:{GRAY}", "수업 예시: 표 여섯 개를 한 줄로 비우고 번호도 1부터", bi("rise", 5)))
-o.append(p(f"position:absolute;left:96px;top:{cy + 40}px;width:1728px;padding:12px 22px;box-sizing:border-box;border-radius:12px;background:{CARD};border:2px solid #CFCAC0;font-family:{MONO};font-size:24px;font-weight:700;line-height:1.4;color:{INK};white-space:nowrap", "TRUNCATE enrollments, lockers, courses, instructors, sports, members RESTART IDENTITY;", bi("rise", 5)))
-W("f-trfk", o, "외래 키로 이어진 표는 부모만 따로 비울 수 없어요. member만 TRUNCATE하면 orders가 member를 가리킨다고 ERROR가 나요. HINT는 orders도 같이 비우거나 CASCADE를 쓰라고 해요. 쉼표로 표 이름을 이어 적으면 한 번에 비워져요. 같이 비우니 적는 순서는 상관없어요. member, orders 순서로 적어도 돼요. CASCADE를 붙이면 이어진 자식 표까지 알아서 비우고, NOTICE로 어느 표를 비웠는지 알려 줘요. 어디까지 지워질지 헷갈리면 CASCADE 대신 표 이름을 다 적어요. 수업에서 쓴 줄도 같은 모양이에요. 연결된 표 여섯 개를 한 줄에 적고 RESTART IDENTITY로 번호까지 1부터 다시 세요." + REAL)
+o.append(p(f"position:absolute;left:96px;top:{cy}px;font-size:24px;font-weight:700;color:{GRAY}", "6파트에서 만들 장바구니 표 세 개도 한 줄에 적어요", bi("rise", 5)))
+o.append(p(f"position:absolute;left:96px;top:{cy + 40}px;width:1728px;padding:12px 22px;box-sizing:border-box;border-radius:12px;background:{CARD};border:2px solid #CFCAC0;font-family:{MONO};font-size:24px;font-weight:700;line-height:1.4;color:{INK};white-space:nowrap", "TRUNCATE cart_item, member, product RESTART IDENTITY;", bi("rise", 5)))
+W("f-trfk", o, "외래 키로 이어진 표는 부모만 따로 비울 수 없어요. member만 TRUNCATE하면 orders가 member를 가리킨다고 ERROR가 나요. HINT는 orders도 같이 비우거나 CASCADE를 쓰라고 해요. 쉼표로 표 이름을 이어 적으면 한 번에 비워져요. 같이 비우니 적는 순서는 상관없어요. member, orders 순서로 적어도 돼요. CASCADE를 붙이면 이어진 자식 표까지 알아서 비우고, NOTICE로 어느 표를 비웠는지 알려 줘요. 어디까지 지워질지 헷갈리면 CASCADE 대신 표 이름을 다 적어요. 6파트에서 만들 장바구니 표 세 개도 같은 모양으로 비워요. cart_item이 member와 product를 가리키니 셋을 한 줄에 적고, RESTART IDENTITY로 번호까지 1부터 다시 세요." + REAL)
 
 # =====================================================================
 # part 5: ALTER TABLE
@@ -1205,7 +1205,7 @@ W("a-add", o, "표를 다 만든 뒤에 규칙이 필요해질 때가 많아요.
 o = frame("a-col", EB5, "NOT NULL과 DEFAULT는 ALTER COLUMN으로 바꿔요", C5)
 L = P("al-col", 0, None, "\\d member")
 L2 = P("al-col", 0, "\\d member")
-t = PT(L, 96, 214, size=28, w=1728, lh=1.5, tid="t-ac", maxb=760)
+t = PT(L, 96, 214, size=26, w=1728, lh=1.4, tid="t-ac", maxb=700)
 er = li(t, "ERROR")
 o.append(t.html())
 o.append(under(t, er, "contains null values", 1, RED))
@@ -1213,9 +1213,9 @@ o += tag(t, li(t, "UPDATE member"), "비어 있던 이름부터 채워요", C5, 
 pkl = li(t, "ADD PRIMARY KEY")
 o += tag(t, pkl, "기본 키도 나중에 붙여요", C3, 3, gap=40)
 o += tag(t, li(t, "ADD COLUMN"), "열을 더하면서 기본값까지", C1, 4, gap=40)
-t2 = PT(L2[:8], 96, t.y + t.h + 26, size=24, w=1728, lh=1.4, tid="t-ac2", bar=False, maxb=985)
+t2 = PT(L2, 96, t.y + t.h + 26, size=24, w=1728, lh=1.4, tid="t-ac2", bar=False, maxb=1010)
 o.append(f'<div{bi("rise", 5)}>' + t2.html() + '</div>')
-W("a-col", o, "열 하나에 붙는 NOT NULL과 DEFAULT는 ALTER COLUMN으로 바꿔요. name에 SET NOT NULL을 하려니 ERROR가 나요. 3번 회원의 이름이 비어 있어서예요. 앞 장처럼 UPDATE로 이름부터 채우면 붙어요. 기본 키도 ADD PRIMARY KEY로 나중에 붙일 수 있어요. ADD COLUMN으로 열을 새로 더하면서 DEFAULT를 같이 적으면, 이미 있던 행의 points에도 0이 채워져요. 아래 백슬래시 d에 바뀐 결과가 모였어요." + REAL)
+W("a-col", o, "열 하나에 붙는 NOT NULL과 DEFAULT는 ALTER COLUMN으로 바꿔요. name에 SET NOT NULL을 하려니 ERROR가 나요. 3번 회원의 이름이 비어 있어서예요. 앞 장처럼 UPDATE로 이름부터 채우면 붙어요. 기본 키도 ADD PRIMARY KEY로 나중에 붙일 수 있어요. ADD COLUMN으로 열을 새로 더하면서 DEFAULT를 같이 적으면, 이미 있던 행의 points에도 0이 채워져요. 아래 백슬래시 d에 바뀐 결과가 모였어요. 기본 키와 UNIQUE는 맨 아래 Indexes에 이름이 나와요." + REAL)
 
 o = frame("a-drop", EB5, "DROP CONSTRAINT 이름으로 규칙을 지워요", C5)
 L = P("al-drop")
@@ -1230,7 +1230,7 @@ ix = li(t, "Indexes")
 o.append(lspot_t(t, ix, len(L) - 1, 4))
 o.append(spot_off(5))
 o += tag(t, len(L) - 1, "member_email_key가 없어졌어요", C5, 5, gap=40)
-W("a-drop", o, "규칙을 지울 때는 DROP CONSTRAINT 뒤에 규칙 이름을 적어요. 2파트에서 본 이름이 여기서 쓰여요. 이름을 모르면 먼저 백슬래시 d로 봐요. NOT NULL은 이름이 없어서 ALTER COLUMN name DROP NOT NULL로 빼요. 기본값은 SET DEFAULT로 바꿔요. 바꾼 기본값은 앞으로 넣는 행에만 쓰이고, 이미 있는 행의 값은 그대로예요. 백슬래시 d로 보면 Indexes에 member_pkey만 남고 member_email_key가 없어졌어요." + REAL)
+W("a-drop", o, "규칙을 지울 때는 DROP CONSTRAINT 뒤에 규칙 이름을 적어요. 2파트에서 본 이름이 여기서 쓰여요. 이름을 모르면 먼저 백슬래시 d로 봐요. NOT NULL의 이름은 백슬래시 d에 안 나와요. 그래서 열 이름을 적는 ALTER COLUMN name DROP NOT NULL로 빼요. 기본값은 SET DEFAULT로 바꿔요. 바꾼 기본값은 앞으로 넣는 행에만 쓰이고, 이미 있는 행의 값은 그대로예요. 백슬래시 d로 보면 Indexes에 member_pkey만 남고 member_email_key가 없어졌어요." + REAL)
 
 # =====================================================================
 # part 6: errors, traps, the shopping cart
@@ -1366,8 +1366,8 @@ tb, y0 = table(96, 206, ["규칙", "언제", "예"], rows_, [560, 560, 608], "su
 o += tb
 o.append(f'<div style="position:absolute;left:96px;top:{y0 + 8 * 72 + 30:.0f}px;width:1728px;height:96px;background:{CARD};border:2px solid {LINE};border-radius:16px;padding:0 30px;display:flex;align-items:center;gap:24px">'
          + p(f"font-size:26px;font-weight:700;color:{INK};white-space:nowrap", "다음에 배울 것")
-         + p(f"font-size:24px;color:{SUB};white-space:nowrap", f"표 여러 개를 이어 읽는 {kw('JOIN', BL)}, 개수와 합계를 세는 {kw('COUNT', BL)} {kw('SUM', BL)}, 묶어서 세는 {kw('GROUP BY', BL)}") + '</div>')
-W("sum", o, "오늘 배운 규칙을 한 장에 모았어요. 꼭 있어야 하는 값은 NOT NULL, 안 적으면 채울 값은 DEFAULT, 겹치면 안 되는 값은 UNIQUE, 범위가 정해진 값은 CHECK예요. 행마다 다른 번호는 기본 키로, 번호는 GENERATED ALWAYS AS IDENTITY로 채워요. 쌍이 겹치면 안 되면 복합 기본 키, 다른 표의 번호만 받으려면 REFERENCES예요. 이미 만든 표는 ALTER TABLE로 고쳐요. 오늘 만든 member, product, cart_item은 외래 키로 이어져 있어요. 다음에는 이렇게 이어진 표를 한 번에 읽는 JOIN과, 개수와 합계를 세는 집계 함수를 배워요.", ("end", "정리"))
+         + p(f"font-size:24px;color:{SUB};white-space:nowrap", f"3강은 조건을 섞고 {kw('CASE', BL)}로 값 붙이기, 4강은 {kw('COUNT', BL)} {kw('SUM', BL)} {kw('GROUP BY', BL)}로 세기, 5강은 {kw('JOIN', BL)}으로 표 이어 읽기") + '</div>')
+W("sum", o, "오늘 배운 규칙을 한 장에 모았어요. 꼭 있어야 하는 값은 NOT NULL, 안 적으면 채울 값은 DEFAULT, 겹치면 안 되는 값은 UNIQUE, 범위가 정해진 값은 CHECK예요. 행마다 다른 번호는 기본 키로, 번호는 GENERATED ALWAYS AS IDENTITY로 채워요. 쌍이 겹치면 안 되면 복합 기본 키, 다른 표의 번호만 받으려면 REFERENCES예요. 이미 만든 표는 ALTER TABLE로 고쳐요. 오늘 만든 member, product, cart_item은 외래 키로 이어져 있어요. 다음 3강에서는 조건을 섞는 법과, 조건에 따라 값을 붙이는 CASE를 배워요. 개수와 합계를 세는 집계 함수는 4강, 이어진 표를 한 번에 읽는 JOIN은 5강이에요.", ("end", "정리"))
 
 o = frame("cheat", "치트시트", "규칙을 붙인 CREATE TABLE 한 장", INK)
 CL = ["CREATE TABLE member (",

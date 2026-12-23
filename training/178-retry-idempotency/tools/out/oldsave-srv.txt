@@ -1,0 +1,5 @@
+$ uv run order_server.py
+주문 서버를 켰어요: http://localhost:8000/orders (멈추기: Ctrl+C)
+500 NotNullViolation: null value in column "idem_key" of relation "cafe_order" violates not-null constraint
+^C
+서버를 껐어요.

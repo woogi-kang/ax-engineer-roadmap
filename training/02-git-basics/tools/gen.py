@@ -262,10 +262,10 @@ o += [placeholder("wd", "빈 폴더"), placeholder("st", "비어 있음"), place
 l, w = span("st", "lr")
 o.append(pop("st", 364, "숨김 폴더 .git이 생겼어요.<br>②와 ③은 이 폴더 안에 있어요.", left=l, width=300))
 o += terminal(T := [("$", "mkdir hello-git && cd hello-git"), ("$", "git init"),
-               ("o", "Initialized empty Git repository in /Users/kim/hello-git/.git/"),
+               ("o", "Initialized empty Git repository in /home/kim/hello-git/.git/"),
                ("$", "git status"), ("o", "On branch main"), ("o", ""), ("o", "No commits yet"), ("o", ""),
                ("o", 'nothing to commit (create/copy files and use "git add" to track)')])
-write("s1-init", o, "git init으로 이 폴더를 Git이 지켜보기 시작해요. 저장소마다 한 번만 해요. 홈 폴더나 바탕화면에서 실행하지 않도록 주의해요. .git 폴더가 안 보이면 macOS Finder에서 Cmd+Shift+. 을 누르세요.", hot=['st', 'lr'], lines=T)
+write("s1-init", o, "git init으로 이 폴더를 Git이 지켜보기 시작해요. 저장소마다 한 번만 해요. 홈 폴더나 바탕화면에서 실행하지 않도록 주의해요. &&는 앞 명령이 성공하면 이어서 뒤 명령을 치라는 뜻이에요. .git 폴더가 안 보이면 macOS Finder에서 Cmd+Shift+. 을 누르세요.", hot=['st', 'lr'], lines=T)
 
 o = frame("s2-create", f"실습 2 · {EB1}", "새 파일을 하나 만들어요", rm_dim=True, zh=300)
 o.append(file_card("snap-1", "st", 0, "hello.md", "Staged · 새 파일", "green", hidden=True, at="wd"))
@@ -287,7 +287,7 @@ o += terminal(T := [("$", "git add hello.md"), ("#", "# 아무 출력이 없으�
                ("h", '  (use "git rm --cached <file>..." to unstage)'), ("g", "\tnew file:   hello.md")])
 _y, _h = tl(7)
 H3L = [lspot(1, *tbox(), _y, _h, bg="#1B2029", bar="#1F8A4C"), lspot_off(2)]
-write("s3-add", o, "add는 파일을 옮기는 게 아니라 그 순간의 사진을 대기실에 올리는 거예요. 그래서 작업 폴더 원본은 그대로 있어요. 초록 글씨는 커밋할 준비가 끝났다는 뜻이에요. 여러 파일을 한 번에 올릴 땐 git add . 을 써요.", hl=H3L, lines=T)
+write("s3-add", o, "add는 파일을 옮기는 게 아니라 그 순간의 사진을 대기실에 올리는 거예요. 그래서 작업 폴더 원본은 그대로 있어요. 초록 글씨는 커밋할 준비가 끝났다는 뜻이에요. 여러 파일을 한 번에 올릴 땐 git add . 을 써요. Windows에서는 warning으로 시작하고 LF will be replaced by CRLF가 들어 있는 줄이 나올 수 있어요. 줄 끝 문자를 바꾸겠다는 경고일 뿐이고 add는 됐어요. 자세한 것은 19강에서 봐요.", hl=H3L, lines=T)
 
 o = frame("s4-commit", f"실습 4 · {EB1}", "대기실에 올린 모습을 커밋해요", rm_dim=True, zh=300)
 o += [placeholder("st", "비어 있음")]
@@ -314,7 +314,7 @@ o += terminal(T := [("$", 'echo "world" >> hello.md'), ("$", "git status"), ("o"
                ("r", "\tmodified:   hello.md"), ("o", 'no changes added to commit (use "git add" and/or "git commit -a")')])
 _y, _h = tl(5)
 H5L = [box(1, round(tcol(8) - 10), round(_y + 1), round(tcol(28) - tcol(8) + 20), round(_h - 2), RED_, width=4)]
-write("s5-edit", o, "Untracked는 처음 보는 파일, Modified는 이미 아는 파일이 바뀐 거예요. 다음은 다시 git add예요. 실제 status에는 안내 문구가 한 줄 더 나오지만 여기선 뺐어요.", hl=H5L, lines=T)
+write("s5-edit", o, ">>는 파일 끝에 한 줄을 더해요. >로 치면 앞에 쓴 hello가 지워지고 world만 남아요. Untracked는 처음 보는 파일, Modified는 이미 아는 파일이 바뀐 거예요. 다음은 다시 git add예요. 실제 status에는 안내 문구가 한 줄 더 나오지만 여기선 뺐어요.", hl=H5L, lines=T)
 
 o = frame("s6-mixed", "실습 6 · 헷갈림 주의", "add 한 뒤에 또 고치면 어떻게 될까요?", rm_dim=True, zh=300)
 o.append(file_card("wd-hello", "wd", 0, "hello.md", "Modified · more 추가", "red"))
@@ -376,7 +376,7 @@ o += terminal(T := [("$", "git push origin main"), ("o", "Enumerating objects: 6
                ("o", "To https://github.com/kim/hello-git.git"), ("o", " * [new branch]      main -> main"),
                ("$", "git log --oneline"), ("o", f"{H2} (HEAD -> main, origin/main) feat: 인사말 추가"),
                ("o", f"{H1} feat: 인사 파일 추가")])
-write("s10-push", o, "push 뒤에 어디로(origin), 무엇을(main) 보낼지 적어요. 우리 과정에서는 -u를 쓰지 않고 매번 git push origin main처럼 둘 다 적어요. origin/main 이름표는 내 컴퓨터가 기억하는 GitHub의 main 위치예요. 처음 push 할 때 GitHub 로그인이나 토큰 입력 창이 뜰 수 있어요.", hl=H10L, lines=T)
+write("s10-push", o, "push 뒤에 어디로(origin), 무엇을(main) 보낼지 적어요. 우리 과정에서는 -u를 쓰지 않고 매번 git push origin main처럼 둘 다 적어요. origin/main 이름표는 내 컴퓨터가 기억하는 GitHub의 main 위치예요. 처음 push 할 때는 Connect to GitHub 창이 떠요. Sign in with your browser를 누르고 브라우저에서 로그인하면 push가 이어져요. 창 대신 터미널이 Username을 물어보면 Ctrl+C로 나와서 README의 GitHub 계정과 첫 로그인을 먼저 해요. 여기에 GitHub 비밀번호를 넣으면 거절돼요.", hl=H10L, lines=T)
 
 o = frame("s11-ahead", "실습 11 · 커밋만 하고 push 안 하면?", "status는 깨끗한데, GitHub에는 없어요", zh=340)
 o.append(file_card("wd-hello", "wd", 0, "hello.md", "Committed · 변경 없음", "gray"))
@@ -387,7 +387,7 @@ o.append(tag("lt-main", "lr", 0, 0, "main", "main"))
 o.append(tag("lt-origin", "lr", 1, 1, "origin/main", "origin"))
 o.append(tag("rt-main", "rm", 0, 0, "main", "rmain"))
 o.append(pop("lr", below(3), "main이 origin/main보다 한 칸 위,<br>아직 안 보낸 커밋이에요", color="#A33131"))
-o += terminal(T := [("$", "git add hello.md"), ("$", 'git commit -m "feat: 끝인사 추가"'), ("o", f"[main {H3}] feat: 끝인사 추가"),
+o += terminal(T := [("$", 'echo "bye" >> hello.md'), ("$", "git add hello.md"), ("$", 'git commit -m "feat: 끝인사 추가"'), ("o", f"[main {H3}] feat: 끝인사 추가"),
                ("$", "git status"), ("o", "nothing to commit, working tree clean"),
                ("$", "git log --oneline"), ("o", f"{H3} (HEAD -> main) feat: 끝인사 추가"),
                ("o", f"{H2} (origin/main) feat: 인사말 추가"), ("o", f"{H1} feat: 인사 파일 추가")])
@@ -409,7 +409,7 @@ o += terminal(T := [("$", "git push origin main"), ("o", "To https://github.com/
 write("s12-push2", o, f"두 번째 push부터는 바뀐 커밋만 보내요. {H2}..{H3}는 그 사이 커밋을 보냈다는 뜻이에요.", hot=['lr', 'rm'], lines=T)
 
 # ---------- 함께 작업하기 ----------
-o = frame("s13-clone", "실습 13 · 팀원 컴퓨터에서", "팀원이 저장소를 통째로 받아요", local_label="팀원 컴퓨터", transition="fade", zh=360)
+o = frame("s13-clone", "실습 13 · 팀원 역할 해 보기 (hello-git-lee 폴더)", "팀원이 저장소를 통째로 받아요", local_label="팀원 컴퓨터", transition="fade", zh=360)
 o += commits("rm", [(H3, False), (H2, False), (H1, False)], "rc")
 o.append(tag("rt-main", "rm", 0, 0, "main", "rmain"))
 N13 = 0  # the terminal has no click steps
@@ -421,10 +421,17 @@ o.append(tag("cl-origin", "lr", 0, 1, "origin/main", "origin"))
 o.append('</div>')
 o.append(file_card("cl-hello", "wd", 0, "hello.md", "최신 커밋 모습", "gray").replace("<div ", f'<div data-build-in="left order {N13 + 2}" ', 1))
 o.append(pop("lr", below(3), "origin 등록도 저절로 돼요", color="#4A2FA8", order=N13 + 2))
-o += terminal(T := [("$", "cd ~/projects"), ("$", "git clone https://github.com/kim/hello-git.git"),
-               ("o", "Cloning into 'hello-git'..."), ("o", "Receiving objects: 100% (9/9), done."),
-               ("$", "cd hello-git"), ("#", "# 새로 생긴 폴더로 꼭 들어가기"), ("$", "ls"), ("o", "hello.md")])
-write("s13-clone", o, "팀원이 이 저장소에 합류하는 장면이에요. clone은 폴더 만들기, git init, remote add origin, 커밋 받기를 한 번에 해요. clone한 폴더에서 init이나 remote add를 다시 하지 않아요. 팀원은 이어서 README.md를 만들고 add, commit, push 해요(docs: README 추가).", hot=None, lines=T)
+o.append(pop("rm", below(3), "이어서 README.md를<br>만들어 올려요", color="#4A2FA8", order=N13 + 3))
+o += terminal(T := [("$", "cd ~"), ("$", "git clone https://github.com/kim/hello-git.git hello-git-lee"),
+               ("o", "Cloning into 'hello-git-lee'..."), ("o", "Receiving objects: 100% (9/9), done."),
+               ("$", "cd hello-git-lee"), ("#", "# 새로 생긴 폴더로 꼭 들어가기"), ("$", "ls"), ("o", "hello.md")],
+              w=1092, size=26, lh=1.65)
+o.append(f'<div data-build-in="fade order {N13 + 3}" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none">')
+o += terminal([("$", 'echo "# hello-git" > README.md'), ("$", "git add README.md"), ("$", 'git commit -m "docs: README 추가"'),
+               ("o", f"[main {H4}] docs: README 추가"), ("$", "git push origin main"), ("o", f"   {H3}..{H4}  main -> main")],
+              left=1212, w=612, size=26, lh=1.65, tid="term-lee")
+o.append('</div>')
+write("s13-clone", o, "팀원이 이 저장소에 합류하는 장면이에요. 혼자 할 때는 같은 컴퓨터에 hello-git-lee 폴더를 하나 더 만들어 팀원 역할까지 해요. 주소 뒤에 이름을 적으면 그 이름으로 폴더가 생겨요. clone은 폴더 만들기, git init, remote add origin, 커밋 받기를 한 번에 해요. clone한 폴더에서 init이나 remote add를 다시 하지 않아요. 오른쪽 명령까지 치면 팀원의 README 커밋이 GitHub에 올라가고, 다음 장에서 그 커밋을 내 폴더로 받아요. push 출력은 화면 때문에 마지막 줄만 남겼어요.", hot=None, lines=T)
 
 o = frame("s14-fetch", "실습 14 · 다시 내 컴퓨터 (팀원이 README를 push했어요)", "GitHub 소식을 받아만 와요", transition="magic", zh=360)
 o.append(file_card("wd-hello", "wd", 0, "hello.md", "Committed · 변경 없음", "gray"))
@@ -436,11 +443,11 @@ o.append(tag("rt-main", "rm", 0, 0, "main", "rmain"))
 o.append(arrow("lr-rm", "left", top=ROW0 + 5, color="#6B47D6"))
 o.append(pop("lr", below(4), "origin/main만 올라갔어요", color="#4A2FA8"))
 o.append(pop("wd", under("wd", 0), "작업 폴더는 그대로예요", color="#6A7180"))
-o += terminal(T := [("$", "git fetch origin"), ("o", "From https://github.com/kim/hello-git"),
+o += terminal(T := [("$", "cd ~/hello-git"), ("$", "git fetch origin"), ("o", "From https://github.com/kim/hello-git"),
                ("o", f"   {H3}..{H4}  main       -> origin/main"), ("$", "git log --oneline origin/main"),
                ("o", f"{H4} (origin/main) docs: README 추가"), ("o", f"{H3} (HEAD -> main) feat: 끝인사 추가"),
                ("o", f"{H2} feat: 인사말 추가"), ("o", f"{H1} feat: 인사 파일 추가")])
-write("s14-fetch", o, "fetch는 GitHub의 새 소식을 받아 origin/main 이름표만 옮겨요. 내 main보다 앞선 커밋은 git log --oneline origin/main으로 봐요. 그냥 git log --oneline에는 내 main까지만 나와요. 점선 커밋은 받아 왔지만 아직 내 main에 합치지 않은 커밋이에요. 작업 폴더에는 README.md가 아직 없어요.", hl=[zoom(1, Z["lr"]["left"], ZTOP, Z["lr"]["w"], 360, pad=30, max_scale=2), zoom_off(2)], lines=T)
+write("s14-fetch", o, "fetch는 GitHub의 새 소식을 받아 origin/main 이름표만 옮겨요. 먼저 cd ~/hello-git으로 팀원 폴더에서 내 폴더로 돌아와요. 내 main보다 앞선 커밋은 git log --oneline origin/main으로 봐요. 그냥 git log --oneline에는 내 main까지만 나와요. 점선 커밋은 받아 왔지만 아직 내 main에 합치지 않은 커밋이에요. 작업 폴더에는 README.md가 아직 없어요.", hl=[zoom(1, Z["lr"]["left"], ZTOP, Z["lr"]["w"], 360, pad=30, max_scale=2), zoom_off(2)], lines=T)
 
 o = frame("s15-pull", "실습 15 · 받아서 합치기", "받아서 내 것에 합쳐요", zh=360)
 o.append(file_card("wd-hello", "wd", 0, "hello.md", "Committed · 변경 없음", "gray"))
@@ -506,11 +513,12 @@ o.append(tag("lt-origin", "lr", 0, 1, "origin/main", "origin"))
 o.append(tag("rt-main", "rm", 0, 0, "main", "rmain"))
 o.append(arrow("lr-rm", top=ROW0 + 5, color="#6B47D6"))
 o.append(pop("lr", below(5), f"반대로 고친 {H6}을 더했어요", color="#1A7340"))
-o += terminal(T := [("#", f"# {H5}(실수한 커밋)을 이미 push한 상태"), ("$", "git revert HEAD"),
+o += terminal(T := [("$", "git push origin main"), ("o", f"   {H4}..{H5}  main -> main"), ("$", "git revert HEAD"),
                ("o", f'[main {H6}] Revert "feat: 실수한 커밋"'), ("o", " 1 file changed, 1 deletion(-)"),
-               ("$", "git push origin main"), ("o", "To https://github.com/kim/hello-git.git"),
-               ("o", f"   {H5}..{H6}  main -> main")])
-write("s18-revert", o, "이미 GitHub에 올라간 커밋은 팀원이 받아 갔을 수 있어서 reset으로 지우면 안 돼요. revert는 실수한 커밋의 반대 내용을 담은 새 커밋을 만들어요. 기록은 그대로 남고 내용만 원래대로 돌아가요. 팀원 기록을 망치지 않아요. 맨 아래 538dd06은 공간 때문에 생략했어요.", hot=['lr', 'rm'], lines=T)
+               ("$", "git push origin main"), ("o", f"   {H5}..{H6}  main -> main")])
+_y, _h = tl(2)
+o.append(p(f"position:absolute;left:{round(tcol(21))}px;top:{round(_y)}px;width:900px;height:{round(_h)}px;line-height:{round(_h)}px;font-size:28px;font-weight:700;color:#C9D1DE", "← 편집기가 열리면 :wq 치고 Enter"))
+write("s18-revert", o, "첫 줄은 실수한 커밋을 이미 push했다는 뜻이에요. 이미 GitHub에 올라간 커밋은 팀원이 받아 갔을 수 있어서 reset으로 지우면 안 돼요. revert는 실수한 커밋의 반대 내용을 담은 새 커밋을 만들어요. 기록은 그대로 남고 내용만 원래대로 돌아가요. 팀원 기록을 망치지 않아요. git revert를 치면 커밋 메시지를 적는 편집기가 열려요. 보통 vim이고, 메시지가 이미 적혀 있으니 :wq를 치고 Enter를 누르면 커밋돼요. 편집기를 열고 싶지 않으면 git revert --no-edit HEAD를 써요. push 출력은 마지막 줄만 남겼어요. 맨 아래 538dd06은 공간 때문에 생략했어요.", hot=['lr', 'rm'], lines=T)
 
 # ======================================================================
 # Slides outside the 4-zone frame
@@ -648,12 +656,12 @@ c.append('</div>')
 W("cover", c, "오늘은 명령을 칠 때마다 파일이 네 칸 중 어디로 가는지 눈으로 따라가 봐요. 아래 네 칸이 이 자료 전체에 계속 나오는 지도예요.")
 
 # ---------- 2. toc ----------
-TOC = [("1", "#3A4150", "Lightbulb", "개념 잡기", "4개의 공간<br>파일 상태와 용어", "3–8쪽"),
-       ("2", GR, "Book", "혼자 기록하기", "init, add, commit<br>커밋 메시지 규칙", "9–18쪽"),
-       ("3", BL, "Link", "GitHub과 연결", "remote add<br>push", "19–23쪽"),
-       ("4", PUR, "Users", "함께 작업하기", "clone, fetch, pull", "24–28쪽"),
-       ("5", OR, "Clock", "되돌리기", "reset, revert<br>reflog", "29–35쪽"),
-       ("6", RED, "Wrench", "막힐 때", "status 읽기<br>자주 나는 에러", "36–43쪽")]
+TOC = [("1", "#3A4150", "Lightbulb", "개념 잡기", "4개의 공간<br>파일 상태와 용어", "3–7쪽"),
+       ("2", GR, "Book", "혼자 기록하기", "init, add, commit<br>커밋 메시지 규칙", "8–17쪽"),
+       ("3", BL, "Link", "GitHub과 연결", "remote add<br>push", "18–22쪽"),
+       ("4", PUR, "Users", "함께 작업하기", "clone, fetch, pull", "23–27쪽"),
+       ("5", OR, "Clock", "되돌리기", "reset, revert<br>reflog", "28–34쪽"),
+       ("6", RED, "Wrench", "막힐 때", "자주 나는 에러<br>push 거절", "35–39쪽")]
 t = [sec("toc")] + head("", "오늘의 순서")
 t.append(f'<div style="position:absolute;left:96px;top:196px;width:1728px;height:2px;background:{INK}"></div>')
 t.append(f'<div{STAGGER(1, 90)} style="position:absolute;left:0;top:0;width:1920px;height:1080px">')
@@ -665,7 +673,7 @@ for i, (n, col, ic, ttl, sub, pg) in enumerate(TOC):
              + p(f"flex:1;font-size:32px;color:{SUB}", sub.replace("<br>", ", "))
              + p(f"font-size:30px;font-weight:700;color:{col}", pg) + '</div>')
 t.append('</div>')
-t.append(p(f"position:absolute;left:96px;top:944px;width:1728px;font-size:32px;color:{SUB}", "44쪽은 한 장 요약이에요. 2부부터 4부까지는 hello-git 저장소 하나로 이어서 실습해요."))
+t.append(p(f"position:absolute;left:96px;top:944px;width:1728px;font-size:32px;color:{SUB}", "40쪽은 한 장 요약이에요. 2부부터 4부까지는 hello-git 저장소 하나로 이어서 실습해요."))
 W("toc", t, "왼쪽에서 오른쪽으로 진행해요. 2~4부는 같은 hello-git 저장소 하나로 이어지는 실습이에요.")
 
 # ---------- 3. why ----------
@@ -727,32 +735,26 @@ an.append(f'<div{bi("rise", 2)} style="position:absolute;left:96px;top:800px;wid
 W("analogy", an, "담기(add)와 봉하기(commit)를 나누는 이유는, 여러 파일을 고쳤어도 이번 기록에 넣을 것만 골라 담을 수 있게 하려는 거예요. 송장에 무엇을 보냈는지 적듯 커밋 메시지에 무엇을 했는지 적고, 운송장 번호로 택배를 찾듯 커밋 해시로 커밋을 찾아요.")
 
 # ---------- 6. terms ----------
-tm = [sec("terms")] + head("용어 ① 파일의 상태", "git status 글씨 색으로 상태를 알아요")
-tm += table(96, 236, [380, 560, 788], ["상태", "뜻", "git status에 보이는 말"],
-            [[("Untracked", f"font-weight:700;color:{RED}"), "처음 보는 새 파일", (e("Untracked files:"), f"font-family:{MONO};font-size:28px;color:{RED}")],
-             [("Modified", f"font-weight:700;color:{RED}"), "고쳤지만 add 전", (e("Changes not staged for commit:"), f"font-family:{MONO};font-size:28px;color:{RED}")],
-             [("Staged", f"font-weight:700;color:{GR}"), "대기실에 올라감", (e("Changes to be committed:"), f"font-family:{MONO};font-size:28px;color:{GR}")],
-             [("Committed", "font-weight:700"), "마지막 커밋과 같음", (e("working tree clean"), f"font-family:{MONO};font-size:28px")]],
-            row_h=124, rid="tm-r")
-for i in range(4):
-    tm.append(spot(i + 1, target=f"tm-r{i}", pad=6, r=12, dim=0.5))
-tm.append(spot_off(5))
-tm.append(p(f"position:absolute;left:96px;top:900px;width:1728px;font-size:40px;font-weight:700;color:{INK}",
-            f'<span style="color:{RED}">빨간 글씨</span>는 대기실 밖, <span style="color:{GR}">초록 글씨</span>는 대기실 안이에요.', bi("rise", 5)))
-W("terms", tm, "Untracked와 Modified는 둘 다 빨간색이지만 달라요. Untracked는 Git이 처음 보는 파일, Modified는 이미 아는 파일이 바뀐 거예요. 둘 다 git add로 대기실에 올려요. 한 번이라도 커밋된 파일을 Tracked(추적 중)라고 불러요.")
+tm = [sec("terms")] + head("용어 · 파일 상태와 이름표", "상태는 글씨 색으로, 위치는 이름표로 알아요")
+tm += table(96, 236, [230, 270, 500], ["상태", "뜻", "git status에 보이는 말"],
+            [[("Untracked", f"font-weight:700;color:{RED}"), "처음 보는 새 파일", (e("Untracked files:"), f"font-family:{MONO};font-size:24px;color:{RED}")],
+             [("Modified", f"font-weight:700;color:{RED}"), "고쳤지만 add 전", (e("Changes not staged for commit:"), f"font-family:{MONO};font-size:24px;color:{RED}")],
+             [("Staged", f"font-weight:700;color:{GR}"), "대기실에 올라감", (e("Changes to be committed:"), f"font-family:{MONO};font-size:24px;color:{GR}")],
+             [("Committed", "font-weight:700"), "마지막 커밋과 같음", (e("working tree clean"), f"font-family:{MONO};font-size:24px")]],
+            row_h=125, size=28, rid="tm-r")
+T2 = [("해시", "커밋마다 붙는 고유 번호"), ("main", "최신 커밋에 붙은 이름표"), ("HEAD", "내가 지금 서 있는 곳"),
+      ("origin", "GitHub 주소의 별명"), ("origin/main", "내 컴퓨터가 기억하는<br>GitHub의 main 위치")]
+tm += table(1136, 236, [240, 448], ["이름", "한 줄 뜻"],
+            [[(e(a), f"font-family:{MONO};font-size:27px;font-weight:700"), b] for a, b in T2], row_h=100, size=28, rid="t2-r")
+tm.append(spot(1, 96, 236, 1000, 564, pad=6, r=16, dim=0.5))
+tm.append(spot(2, 1136, 236 + 64 + 300, 688, 200, pad=4, r=12, dim=0.5))
+tm.append(spot_off(3))
+tm.append(p(f"position:absolute;left:96px;top:880px;width:1000px;font-size:36px;font-weight:700;color:{INK}",
+            f'<span style="color:{RED}">빨간 글씨</span>는 대기실 밖, <span style="color:{GR}">초록 글씨</span>는 대기실 안이에요.', bi("rise", 1)))
+tm.append(p(f"position:absolute;left:1136px;top:880px;width:688px;font-size:36px;font-weight:700;color:{INK}", "origin은 명령어가 아니에요.", bi("rise", 2)))
+W("terms", tm, "Untracked와 Modified는 둘 다 빨간색이지만 달라요. Untracked는 Git이 처음 보는 파일, Modified는 이미 아는 파일이 바뀐 거예요. 둘 다 git add로 대기실에 올려요. 한 번이라도 커밋된 파일을 Tracked(추적 중)라고 불러요. 오른쪽 origin/main은 마지막으로 push하거나 fetch한 시점의 GitHub 모습이라, 최신 상태를 보려면 git fetch origin으로 다시 확인해요. main 같은 이름표를 브랜치라고 하고 3강에서 자세히 봐요.")
 
-# ---------- 7. terms2 ----------
-t2 = [sec("terms2")] + head("용어 ② 저장소와 이름표", "origin은 명령어가 아니라 주소의 별명이에요")
-T2 = [("Repository", "커밋 기록 보관함 (.git, GitHub)"), ("Index", "대기실의 정식 이름"), ("Commit, 해시", "저장된 한 시점과 그 고유 번호"),
-      ("branch (브랜치)", "커밋에 붙이는 이름표. 3강에서 자세히 봐요"), ("main", "기본 브랜치. 최신 커밋에 붙은 이름표"), ("HEAD", "내가 지금 서 있는 곳"),
-      ("origin", "GitHub 주소의 별명"), ("origin/main", "내 컴퓨터가 기억하는 GitHub main 위치")]
-t2 += table(96, 220, [480, 1248], ["용어", "한 줄 뜻"],
-            [[(e(a), f"font-family:{MONO};font-size:30px;font-weight:700"), e(b)] for a, b in T2], row_h=88, head_h=60, size=32, rid="t2-r")
-t2.append(spot(1, 96, 220 + 60 + 6 * 88, 1728, 2 * 88, pad=4, r=12, dim=0.5))
-t2.append(spot_off(2))
-W("terms2", t2, "origin/main은 마지막으로 push하거나 fetch한 시점의 GitHub 모습이라, 최신 상태를 보려면 git fetch origin으로 다시 확인해요. index는 뒤에서 나올 index.lock 에러의 그 index예요.")
-
-# ---------- 8. lifecycle ----------
+# ---------- 7. lifecycle ----------
 lc = [sec("lifecycle")] + head("", "파일 하나의 한살이")
 LB = {"u": (96, 260, "Untracked", "새 파일", RED, "#FBE4E2", "#E07A7A"), "s": (740, 260, "Staged", "대기실에 올라감", GR, "#DDF2E5", "#4DB57A"),
       "c": (1384, 260, "Committed", "마지막 커밋과 같음", "#3A4150", "#EEEFF2", "#B4B9C3"), "m": (1384, 740, "Modified", "커밋한 뒤 고침", RED, "#FBE4E2", "#E07A7A")}
@@ -772,7 +774,7 @@ lc.append(mono("add (다시)", 32, GR, extra=";position:absolute;left:900px;top:
 lc.append(p(f"position:absolute;left:96px;top:760px;width:700px;font-size:34px;line-height:1.5;color:{SUB}", "고치고, add, commit.<br>파일은 이 고리를 계속 돌아요.", bi("fade", 4)))
 W("lifecycle", lc, "새 파일은 Untracked로 시작해요. add 하면 Staged, commit 하면 Committed. 책에 따라 Committed를 Unmodified라고 부르기도 하지만, git status에는 어느 단어도 나오지 않고 working tree clean으로만 보여요. 그 뒤로 파일을 고치면 Modified가 되고 다시 add, commit을 반복해요. 이 고리가 Git 작업의 기본 리듬이에요.")
 
-# ---------- 9. s0-config ----------
+# ---------- 8. s0-config ----------
 cf = [sec("s0-config")] + head("실습 0 · 컴퓨터마다 처음 한 번만", "Git에게 내 이름을 알려 줘요")
 CFL = [("$", 'git config --global user.name "홍길동"'), ("$", 'git config --global user.email "gildong@example.com"'),
        ("$", "git config --global init.defaultBranch main"), ("o", ""), ("$", "git config --global --list"),
@@ -785,7 +787,7 @@ for i, lbl in enumerate(["커밋마다 붙는 작성자 이름", "GitHub 가입 
 cf.append(p(f"position:absolute;left:96px;top:936px;width:1728px;font-size:32px;color:{SUB}", "<b style=\"color:#1D2330\">--global</b>은 이 컴퓨터 전체에 적용돼요. 그래서 한 번만 하면 돼요."))
 W("s0-config", cf, "설정은 컴퓨터마다 한 번만 하면 돼요. 안 하면 첫 커밋 때 \"Author identity unknown *** Please tell me who you are.\" 에러가 나요. init.defaultBranch main을 해 두면 git init으로 만든 저장소의 브랜치 이름이 GitHub과 같은 main이 돼요. GitHub의 main 기본값은 GitHub에서 만든 저장소에만 적용돼요. 이 설정이 없으면 git init이 master 브랜치를 만들 수 있고, 그러면 git push origin main에서 \"src refspec main does not match any\" 에러가 나요.")
 
-# ---------- 17. commit-why ----------
+# ---------- 16. commit-why ----------
 cw = [sec("commit-why", bg=BG2)] + head("커밋 메시지 ① · 방금 쓴 feat: 는 뭘까?", "한 달 뒤, 어느 쪽 기록을 읽고 싶나요?")
 LH = 62
 BAD = [("9f1c2aa", "수정"), ("4b7e0d1", "ㅇㅇ"), ("c21a9f3", "asdf"), ("7d0e5b2", "최종"), ("1a2b3c4", "진짜최종")]
@@ -813,7 +815,7 @@ for ic, txt in [("Search", "무엇이 바뀌었는지 바로 보여요"), ("User
 cw.append('</div>')
 W("commit-why", cw, "방금 두 번 커밋하면서 메시지 앞에 feat: 를 붙였죠. 그게 무슨 뜻인지 여기서 짚고 넘어가요. 오른쪽에서 동그라미 친 칸이 타입이에요. 커밋 메시지는 미래의 나와 팀원에게 남기는 송장이에요. 버그가 생겼을 때 fix 커밋만 훑어보거나, 어떤 기능이 언제 들어왔는지 feat 커밋으로 바로 찾을 수 있어요.")
 
-# ---------- 18. commit-convention ----------
+# ---------- 17. commit-convention ----------
 cc = [sec("commit-convention", bg=BG2)] + head("커밋 메시지 ②", "타입, 콜론과 공백, 요약 순서로 써요")
 CX = 96 + 56
 cc.append(f'<div style="position:absolute;left:96px;top:236px;width:1728px;height:150px;background:#1B2029;border-radius:22px;padding:0 56px;display:flex;align-items:center">'
@@ -833,7 +835,7 @@ cc.append(p(f"position:absolute;left:984px;top:{560 + 3 * 104}px;width:840px;hei
 cc.append('</div>')
 W("commit-convention", cc, "Conventional Commits라는 널리 쓰는 규칙을 바탕으로 했어요. 요약은 50자 안쪽으로, 무엇을 했는지 끝까지 읽지 않아도 알 수 있게 써요. 팀이나 회사에 정한 규칙이 있으면 그걸 먼저 따라요. 앞에서 쓴 feat: 인사 파일 추가, feat: 인사말 추가가 바로 이 형식이에요. 다음 GitHub 실습부터는 docs: 도 나와요.")
 
-# ---------- 19. s8-github ----------
+# ---------- 18. s8-github ----------
 gh = [sec("s8-github")] + head("실습 8 · GitHub과 연결하기", "GitHub에 빈 저장소를 만들어요")
 GX, GY = 96, 228
 gh.append(f'<div style="position:absolute;left:{GX}px;top:{GY}px;width:1728px;height:740px;background:#FFFFFF;border:2px solid #D0D7DE;border-radius:18px;overflow:hidden">'
@@ -861,9 +863,9 @@ gh.append(f'<div{bi("rise", 4)} style="position:absolute;left:{QX}px;top:{GY + 3
           + p(f"font-family:{MONO};font-size:22px;color:#1F2328;white-space:nowrap", "https://github.com/kim/hello-git.git") + '<div id="gh-copy">' + icon("Archive", 28, "#57606A") + '</div></div>'
           + p(f"font-size:26px;font-weight:700;color:{OR}", "④ 주소를 복사해 다음 장에서 써요") + '</div>')
 gh += [cursor(1, 880, 482), cursor(2, 178, 728, click=False), cursor(3, 462, 850), cursor(4, target="gh-copy"), cursor_off(5)]
-W("s8-github", gh, "github.com에 로그인하고 오른쪽 위 + 버튼에서 New repository를 눌러요. 이름만 hello-git으로 적고 README는 체크하지 않아요. README를 체크하면 GitHub에 커밋이 하나 생겨서, 내 컴퓨터의 커밋과 서로 모르는 기록이 돼요. 그러면 첫 push가 거절돼요(42쪽). GitHub 화면이 바뀌어 README가 토글로 보이면 꺼진(Off) 채로 둬요. 만든 뒤 나오는 Quick setup에서 HTTPS 주소를 복사해요. 화면은 간단히 다시 그린 모습이라 실제와 조금 달라요.")
+W("s8-github", gh, "이름만 적은 빈 저장소를 만들어요. 계정이 없으면 github.com/signup에서 먼저 만들어요. github.com에 로그인하고 오른쪽 위 + 버튼에서 New repository를 눌러요. 이름만 hello-git으로 적고 README는 체크하지 않아요. README를 체크하면 GitHub에 커밋이 하나 생겨서, 내 컴퓨터의 커밋과 서로 모르는 기록이 돼요. 그러면 첫 push가 거절돼요(39쪽). GitHub 화면이 바뀌어 README가 토글로 보이면 꺼진(Off) 채로 둬요. 만든 뒤 나오는 Quick setup에서 HTTPS 주소를 복사해요. 화면은 간단히 다시 그린 모습이라 실제와 조금 달라요.")
 
-# ---------- 27. pull-concept ----------
+# ---------- 26. pull-concept ----------
 pc = [sec("pull-concept", bg=BG2)] + head("개념 정리", "pull은 fetch와 merge를 한 번에 해요")
 PB = [(96, "GitHub의 main", PUR, "#F6F2FE", "solid #9A7BF0", "Cloud"), (740, "origin/main", PUR, "#F6F2FE", "dashed #9A7BF0", "Globe"), (1384, "내 main + 파일", "#1E3F8F", "#F0F5FE", "solid #5B8DEF", "Database")]
 for x, t1, col, bg, bd, ic in PB:
@@ -878,7 +880,7 @@ pc.append(f'<div{bi("rise", 3)} style="position:absolute;left:96px;top:760px;wid
           + mono("git pull origin main", 48, "#F2C46D") + p("font-size:44px;color:#9AA3B5", "=") + p("font-size:44px;font-weight:700;color:#FFFFFF", "① + ② 한 번에") + '</div>')
 W("pull-concept", pc, "pull을 두 단계로 나눠 보여주세요. fetch는 GitHub 소식을 받아 origin/main만 옮기고 내 파일은 건드리지 않아요. merge가 그걸 내 main과 작업 폴더에 합쳐요. 여기서는 \"받아서 합친다\"까지만 기억하면 돼요. merge가 어떻게 합치는지, 충돌(CONFLICT)이 나면 어떻게 푸는지는 3강(브랜치 만들고 합치기)에서 봐요.")
 
-# ---------- 28. clone-vs-init ----------
+# ---------- 27. clone-vs-init ----------
 ci = [sec("clone-vs-init", bg=BG2)] + head("init과 clone", "GitHub에 저장소가 있으면 clone, 없으면 init")
 CV = [(96, "GitHub에 아직 없으면", "#1E3F8F", "#DCE7FB", "Home", ["git init", "git remote add origin 주소"], ""),
       (1008, "GitHub에 이미 있으면", PUR, "#ECE5FC", "Cloud", ["git clone 주소", "cd 폴더이름"], bi("rise", 1))]
@@ -893,7 +895,7 @@ ci.append(f'<div{bi("rise", 2)} style="position:absolute;left:96px;top:700px;wid
           + mono("add → commit → git push origin main", 44, "#F2C46D") + '</div>')
 W("clone-vs-init", ci, "판단 기준은 하나예요. GitHub에 저장소가 이미 있나? 있으면 clone, 없으면 init. 과제 템플릿이나 팀 프로젝트는 대부분 clone이에요. 왼쪽에서 remote add는 commit 뒤에 해도 돼요(실습에서는 커밋 두 개 뒤에 했어요). clone한 폴더에서 init이나 remote add를 또 하면 error: remote origin already exists. 가 나요.")
 
-# ---------- 29. undo-map ----------
+# ---------- 28. undo-map ----------
 um = [sec("undo-map")] + head("되돌리기", "커밋을 되돌릴 땐 push 했는지부터 봐요", RED)
 um.append(p(f"position:absolute;left:560px;top:256px;width:800px;height:108px;line-height:108px;text-align:center;font-size:42px;font-weight:700;color:#FFFFFF;background:#1D2330;border-radius:50px", "이 커밋, push 했나요?"))
 um.append(arrow_svg(760, 384, 520, 530, "#1E3F8F", order=1))
@@ -906,7 +908,7 @@ for i, (x, col, fill, ans, cmd, l1, l2) in enumerate([(96, "#1E3F8F", "#DCE7FB",
               + p(f"font-size:36px;font-weight:700;color:{INK};margin-top:8px", l1) + p(f"font-size:32px;color:{SUB}", l2) + '</div>')
 W("undo-map", um, "이번 파트는 커밋한 뒤의 실수만 다뤄요. 기준은 하나, push 했는지예요. 나만 가진 커밋은 reset으로 없던 일로 만들고, 이미 GitHub에 올린 커밋은 revert로 반대 커밋을 하나 더 쌓아요. 이어지는 실습에서 둘을 그림으로 봐요.")
 
-# ---------- 32. reset-modes ----------
+# ---------- 31. reset-modes ----------
 rm_ = [sec("reset-modes")] + head("되돌리기 · reset 옵션 3가지", "커밋한 변경은 어디로 갈까요?", RED)
 KEEP = ("변경이 여기 남음", f"font-weight:700;color:{GR};background:#DDF2E5;border-radius:12px;margin:0 12px;padding:18px 16px;text-align:center")
 CANCEL = ("커밋 취소", f"color:{RED};text-align:center")
@@ -924,7 +926,7 @@ rm_.append(spot_off(4))
 rm_.append(p(f"position:absolute;left:96px;top:880px;width:1728px;font-size:34px;font-weight:700;color:{INK}", "처음엔 옵션 없이 git reset HEAD~1만 써요.", bi("fade", 4)))
 W("reset-modes", rm_, "세 옵션 모두 main 이름표를 뒤로 옮겨 커밋을 취소해요. 차이는 그 커밋에 들어 있던 변경을 어디에 남기느냐예요. --soft는 대기실에, 기본값 --mixed는 작업 폴더에 남기고, --hard는 지워 버려요. --hard는 되돌리기 어려우니 처음엔 기본값만 쓰게 하세요.")
 
-# ---------- 33. reflog ----------
+# ---------- 32. reflog ----------
 rf = [sec("reflog")] + head("되돌리기 · 지운 커밋 다시 찾기", "reset으로 지운 커밋, git reflog로 찾아요", RED)
 LX, LY = 96, 236
 rf.append(f'<div style="position:absolute;left:{LX}px;top:{LY}px;width:560px;height:560px;background:#E8F0FD;border-radius:22px;padding:30px 36px">'
@@ -949,9 +951,9 @@ rf.append(box(1, 696 + 36 - 8, LY + 32 + 2 * 50 + 2, 17 * 16.2 + 16, 46, OR, wid
 RL2 = [("$", "git reset --hard b81d4e2"), ("o", "HEAD is now at b81d4e2 feat: 실수한 커밋")]
 rf += [f'<div{bi("fade", 2)}>'] + term(RL2, 696, LY + 376, 1128, 168, size=27, lh=50, build=None, pad=(32, 36)) + ["</div>"]
 rf.append(p(f"position:absolute;left:696px;top:{LY + 580}px;width:1128px;font-size:30px;line-height:1.5;color:{SUB}", "HEAD가 움직인 기록이 최신순으로 남아요.<br>reflog는 내 컴퓨터에만 있고 GitHub에는 없어요.", bi("fade", 3)))
-W("reflog", rf, "앞 장의 reset HEAD~1로 b81d4e2가 log에서 사라졌어요. 그래도 커밋은 바로 지워지지 않고 .git 안에 남아 있어요. reflog는 HEAD가 지나간 자리를 최신순으로 보여 주는 기록이라, reset 직전 커밋(HEAD@{1})의 해시를 찾을 수 있어요. 그 해시로 reset --hard 하면 main이 다시 그 커밋을 가리켜요. --hard는 작업 폴더의 고친 내용을 지우니, 실행 전에 git status로 남은 변경이 없는지 확인하세요. reflog 기록은 기본 90일 정도 지나면 정리돼요. clone 받은 팀원 컴퓨터에는 내 reflog가 없어요.")
+W("reflog", rf, "앞 장의 reset HEAD~1로 b81d4e2가 log에서 사라졌어요. 그래도 커밋은 바로 지워지지 않고 .git 안에 남아 있어요. reflog는 HEAD가 지나간 자리를 최신순으로 보여 주는 기록이라, reset 직전 커밋(HEAD@{1})의 해시를 찾을 수 있어요. 그 해시로 reset --hard 하면 main이 다시 그 커밋을 가리켜요. --hard는 작업 폴더의 고친 내용을 지우니, 실행 전에 git status로 남은 변경이 없는지 확인하세요. reflog 기록은 기본 90일이 지나면 정리돼요. reset으로 떨어져 나온 커밋의 기록은 더 짧은 30일이라 일찍 찾아야 해요. clone 받은 팀원 컴퓨터에는 내 reflog가 없어요.")
 
-# ---------- 35. reset-vs-revert ----------
+# ---------- 34. reset-vs-revert ----------
 rr = [sec("reset-vs-revert")] + head("되돌리기 · 정리", "reset은 지우고, revert는 덧붙여요", RED)
 
 
@@ -988,63 +990,31 @@ rr.append(ring(1, 676, 300, 76, 76, RED, width=5))
 rr.append(ring(3, 804, 660, 150, 76, GR, width=5))
 W("reset-vs-revert", rr, "이미 push한 커밋을 reset으로 지우면 팀원의 기록과 어긋나서 push가 거절되고, 억지로 밀어 넣으면(--force) 팀원 작업이 날아갈 수 있어요. 그래서 공유된 커밋은 revert로 되돌려요.")
 
-# ---------- 36. status-table ----------
-stt = [sec("status-table")] + head("막힐 때", "막히면 git status부터 봐요", "#1E3F8F")
-ST_ = [("No commits yet", INK, "커밋 0개", "add → commit"), ("Untracked files:", RED, "① 새 파일", "git add"),
-       ("Changes not staged for commit:", RED, "① 고쳤지만 add 전", "git add"), ("Changes to be committed:", GR, "② 커밋 대기", "git commit"),
-       ("nothing to commit, working tree clean", INK, "모두 커밋됨", "push 했는지 확인")]
-stt += table(96, 220, [760, 440, 528], ["이 문장이 보이면", "지금 상태", "다음 할 일"],
-             [[(e(a), f"font-family:{MONO};font-size:27px;color:{c}"), b, (e(d), f"font-family:{MONO};font-size:29px;font-weight:700")] for a, c, b, d in ST_],
-             row_h=92, head_h=60, size=31, rid="st-r")
-for i in range(5):
-    stt.append(spot(i + 1, target=f"st-r{i}", pad=6, r=12, dim=0.5))
-stt.append(spot_off(6))
-stt.append(f'<div{bi("rise", 6)} style="position:absolute;left:96px;top:780px;width:1728px;height:196px;background:#1D2330;border-radius:22px;padding:28px 40px;display:flex;flex-direction:row;align-items:center;gap:40px">'
-           + '<div style="flex:1;display:flex;flex-direction:column;gap:12px">' + p("font-size:30px;font-weight:700;color:#FFFFFF", "GitHub과 비교는 log로 해요")
-           + p(f"font-family:{MONO};font-size:27px;color:#F2C46D", "git fetch origin → git log --oneline origin/main") + '</div>'
-           + '<div style="display:flex;flex-direction:column;gap:12px">' + p("font-size:28px;color:#D8DEE9", '<b style="color:#8FB4FF">main</b>이 위 → git push origin main')
-           + p("font-size:28px;color:#D8DEE9", '<b style="color:#C9A7FF">origin/main</b>이 위 → git pull origin main') + '</div></div>')
-W("status-table", stt, "우리 과정은 -u를 쓰지 않아서 git status가 GitHub과 비교한 결과(ahead, behind)를 보여주지 않아요. 그래서 마지막 줄이 clean이어도 push를 안 했을 수 있어요. GitHub과의 차이는 fetch한 뒤 git log --oneline에서 main과 origin/main 이름표 위치로 확인해요.")
-
-# ---------- 37. err-lock ----------
+# ---------- 35. err-lock ----------
 el = [sec("err-lock", bg=BG2)] + head("에러 1 · index.lock", "index.lock은 Git의 ‘사용 중’ 팻말이에요", RED)
-EW = 500
-el.append(f'<div style="position:absolute;left:96px;top:236px;width:1728px;height:420px;background:#E9F6EE;border-radius:22px"></div>')
-el.append(f'<div{STAGGER(1, 220)} style="position:absolute;left:0;top:0;width:1920px;height:1080px">')
-for i, (ic, t1, t2) in enumerate([("Lock", "명령 시작", "팻말 걸기"), ("Clock", "작업 중", "다른 명령은 기다려요"), ("CheckCircle", "명령 끝", "팻말 떼기")]):
-    x = 96 + i * (EW + 114)
-    el.append(f'<div style="position:absolute;left:{x}px;top:236px;width:{EW}px;height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px">'
-              + icon(ic, 96, "#1A7340") + p("font-size:40px;font-weight:700;color:#1A7340", t1) + p(f"font-size:30px;color:{SUB}", t2) + '</div>')
-    if i:
-        el.append(arrow_svg(x - 98, 446, x - 18, 446, "#1A7340"))
-el.append('</div>')
-el.append(f'<div{bi("rise", 2)} style="position:absolute;left:96px;top:712px;width:1728px;display:flex;flex-direction:column;gap:18px">'
-          + '<div style="display:flex;flex-direction:row;gap:20px;align-items:center">' + icon("Warning", 56, RED) + p(f"font-size:42px;font-weight:700;color:{RED}", "끝나기 전에 멈추면 팻말이 남아요") + '</div>'
-          + "".join(p(f"font-size:34px;line-height:1.5;color:{INK};padding-left:76px", c_) for c_ in ["터미널 창을 강제로 닫았을 때", "커밋 메시지 에디터를 닫지 않았을 때", "VS Code가 같은 저장소에서 git을 실행 중일 때"]) + '</div>')
-W("err-lock", el, "index는 대기실의 정식 이름이에요. add, commit, pull처럼 대기실을 고치는 명령이 일하는 동안 다른 명령이 끼어들지 못하게 Git이 스스로 잠가 둬요. 정상이라면 명령이 끝날 때 저절로 사라지고, 비정상 종료됐을 때만 남아서 에러를 내요.")
-
-# ---------- 38. err-lock-fix ----------
-ef = [sec("err-lock-fix", bg=BG2)] + head("에러 1 · index.lock", "이 메시지가 보이면 팻말만 떼요", RED)
-EL = [("$", "git add hello.md"), ("r", "fatal: Unable to create '/Users/kim/hello-git/.git/index.lock': File exists."),
+EL = [("$", "git add hello.md"), ("r", "fatal: Unable to create '/home/kim/hello-git/.git/index.lock': File exists."),
       ("r", "Another git process seems to be running in this repository, ...")]
-ef += term(EL, 96, 236, 1728, 220, size=27, lh=48, pad=(36, 40))
+el += term(EL, 96, 220, 1728, 216, size=27, lh=48, pad=(36, 40))
 _i = EL[1][1].index("File exists.")
-ef.append(underline(1, round(96 + 40 + _i * 16.2), round(96 + 40 + (_i + 12) * 16.2), 236 + 36 + 2 * 48 - 4, OR))
-FX = [("1", "다른 git 작업이 끝났는지 봐요", "커밋 에디터, 다른 터미널 창, VS Code", None),
+el.append(underline(1, round(96 + 40 + _i * 16.2), round(96 + 40 + (_i + 12) * 16.2), 220 + 36 + 2 * 48 - 4, OR))
+el.append('<div style="position:absolute;left:96px;top:472px;width:1728px;height:120px;background:#E9F6EE;border-radius:20px;display:flex;flex-direction:row;align-items:center;gap:26px;padding:0 40px">'
+          + icon("Lock", 48, "#1A7340") + '<div style="display:flex;flex-direction:column;gap:6px">'
+          + p(f"font-size:30px;font-weight:700;color:{INK}", "명령을 시작할 때 팻말을 걸고, 끝나면 떼요.")
+          + p(f"font-size:28px;color:{SUB}", "Git이 강제로 종료되거나 컴퓨터가 갑자기 꺼지면 팻말이 남아요.") + '</div></div>')
+FX = [("1", "다른 git 작업이 끝났는지 봐요", "다른 터미널 창, VS Code의 Git 작업", None),
       ("2", "팻말을 떼요", None, "rm .git/index.lock"),
       ("3", "아까 명령을 다시 쳐요", None, "git add hello.md")]
 FW = (1728 - 2 * 48) // 3
 for i, (n, t1, t2, cmd) in enumerate(FX):
     x = 96 + i * (FW + 48)
-    inner = (p(f"font-size:60px;font-weight:900;line-height:1;color:{BL}", n) + p(f"font-size:36px;font-weight:700;line-height:1.35;color:{INK}", t1)
-             + (p(f"font-size:30px;line-height:1.45;color:{SUB}", t2) if t2 else "")
-             + (p(f"font-family:{MONO};font-size:32px;font-weight:700;color:{INK};background:#FFFFFF;padding:18px 22px;border-radius:12px", cmd) if cmd else ""))
-    ef.append(f'<div{bi("rise", i + 2)}{DIM("fx")} style="position:absolute;left:{x}px;top:512px;width:{FW}px;display:flex;flex-direction:column;gap:20px">{inner}</div>')
-ef.append(p(f"position:absolute;left:{96 + FW + 48}px;top:756px;width:{FW}px;font-size:28px;color:{SUB}", "Mac 터미널, Windows Git Bash 똑같아요", bi("rise", 3) + DELAY(150)))
-ef.append(p(f"position:absolute;left:96px;top:900px;width:1728px;font-size:34px;font-weight:700;color:{RED}", "지우는 건 index.lock 하나뿐이에요. index나 .git 폴더는 지우지 않아요.", bi("fade", 3) + DELAY(300)))
-W("err-lock-fix", ef, "1번은 열려 있는 커밋 에디터, 다른 터미널 창, VS Code의 Git 작업을 확인하는 단계예요. 이걸 건너뛰고 지우면 실제로 돌던 작업과 부딪힐 수 있어요. 명령은 .git 폴더가 있는 저장소 맨 위에서 쳐요. 우리 과정은 Windows에서도 Git Bash를 쓰니 rm 명령이 똑같이 돼요. 메시지 원문 뒷부분은 \"다른 git이 실행 중인 것 같다, 예전에 비정상 종료됐다면 파일을 직접 지워라\"라는 뜻이에요.")
+    inner = (p(f"font-size:54px;font-weight:900;line-height:1;color:{BL}", n) + p(f"font-size:34px;font-weight:700;line-height:1.35;color:{INK}", t1)
+             + (p(f"font-size:29px;line-height:1.45;color:{SUB}", t2) if t2 else "")
+             + (p(f"font-family:{MONO};font-size:31px;font-weight:700;color:{INK};background:#FFFFFF;padding:16px 22px;border-radius:12px", cmd) if cmd else ""))
+    el.append(f'<div{bi("rise", i + 2)}{DIM("fx")} style="position:absolute;left:{x}px;top:632px;width:{FW}px;display:flex;flex-direction:column;gap:18px">{inner}</div>')
+el.append(p(f"position:absolute;left:96px;top:912px;width:1728px;font-size:34px;font-weight:700;color:{RED}", "지우는 건 index.lock 하나뿐이에요. index나 .git 폴더는 지우지 않아요.", bi("fade", 3) + DELAY(300)))
+W("err-lock", el, "index는 대기실의 정식 이름이에요. add, commit, pull처럼 대기실을 고치는 명령이 일하는 동안 다른 명령이 끼어들지 못하게 Git이 스스로 잠가 둬요. 명령이 끝나면 저절로 사라지고, 비정상 종료됐을 때만 남아서 에러를 내요. 1번은 다른 터미널 창이나 VS Code에서 아직 도는 Git 작업이 있는지 확인하는 단계예요. 이걸 건너뛰고 지우면 실제로 돌던 작업과 부딪힐 수 있어요. 명령은 .git 폴더가 있는 저장소 맨 위에서 쳐요. rm 명령은 Mac 터미널과 Windows Git Bash에서 똑같아요. 무엇이 막혔는지 모를 때는 git status부터 봐요. 문장마다 다음에 할 일은 README 문제 해결에 표로 있어요.")
 
-# ---------- 39. err-nothing ----------
+# ---------- 36. err-nothing ----------
 en = [sec("err-nothing", bg=BG2)] + head("에러 2 · add 없이 commit", "commit 했는데 아무 일도 없어요", RED)
 ENL = [("$", 'git commit -m "feat: 새 파일"'), ("o", "Untracked files:"), ("r", "\tnew.md"), ("o", "nothing added to commit but untracked files present"),
        ("o", ""), ("$", 'git commit -m "fix: 오타 수정"'), ("o", "Changes not staged for commit:"), ("r", "\tmodified:   hello.md"), ("o", "no changes added to commit")]
@@ -1060,7 +1030,7 @@ en.append(f'<div{bi("rise", 4)} style="position:absolute;left:1260px;top:640px;w
           + p(f"font-family:{MONO};font-size:32px;font-weight:700;color:{INK};background:#DCE7FB;padding:16px 24px;border-radius:12px", 'git commit -m "..."') + '</div>')
 W("err-nothing", en, "빨간 글씨가 보이면 아직 대기실 밖이라는 뜻이니 add부터 해요. 출력 끝의 (use \"git add\" to track) 같은 안내 문구는 화면 폭 때문에 줄였어요.")
 
-# ---------- 40. err-remote ----------
+# ---------- 37. err-remote ----------
 er = [sec("err-remote", bg=BG2)] + head("에러 3 · origin 설정", "origin이 이미 있대요, 혹은 없대요", RED)
 for i, (x, ic, ttl, err, why, fixes) in enumerate([
         (96, "Link", "두 번 등록했어요", "error: remote origin already exists.", "remote add를 두 번 쳤거나<br>clone한 폴더에서 또 등록했어요", ["git remote -v", "git remote set-url origin 새주소"]),
@@ -1075,7 +1045,7 @@ for i, (x, ic, ttl, err, why, fixes) in enumerate([
 er += [blur(1, "er-c0"), blur(2, "er-c1"), blur_off(3)]
 W("err-remote", er, "어느 쪽이든 git remote -v로 지금 등록된 주소를 먼저 확인하세요. 주소를 잘못 넣었으면 set-url로 고쳐요.")
 
-# ---------- 41. err-upstream ----------
+# ---------- 38. err-upstream ----------
 eu = [sec("err-upstream", bg=BG2)] + head("에러 4 · 어디로 보낼지 안 적음", "git push만 쳤더니 멈춰요", RED)
 EUL = [("$", "git push"), ("r", "fatal: The current branch main has no upstream branch."), ("$", "git pull"), ("r", "There is no tracking information for the current branch.")]
 eu += term(EUL, 96, 236, 1728, 272, size=28, lh=50, pad=(36, 40))
@@ -1093,45 +1063,35 @@ eu.append(f'<div{bi("rise", 3)} style="position:absolute;left:1340px;top:560px;w
           + icon("Warning", 56, RED) + p(f"font-size:36px;font-weight:700;line-height:1.45;color:{RED}", "에러가 --set-upstream(-u)을 권해도 쓰지 않아요") + '</div>')
 W("err-upstream", eu, "-u로 짝을 지어 두지 않았기 때문에 git push, git pull만 치면 Git이 어디로 보낼지 몰라서 멈춰요. 우리 과정에서는 -u를 쓰지 않기로 했으니, 에러 메시지가 git push --set-upstream origin main을 권해도 따르지 말고 git push origin main처럼 끝까지 적어요.")
 
-# ---------- 42. err-rejected ----------
-ej = [sec("err-rejected", bg=BG2)] + head("에러 5 · push 거절", "push 했더니 rejected가 나와요", RED)
+# ---------- 39. err-rejected ----------
+ej = [sec("err-rejected", bg=BG2)] + head("에러 5 · push 거절", "push가 거절되면 받아서 합친 뒤 다시 보내요", RED)
 EJL = [("$", "git push origin main"), ("r", " ! [rejected]        main -> main (fetch first)"),
-       ("r", "error: failed to push some refs to 'https://github.com/kim/hello-git.git'"),
-       ("h", "hint: Updates were rejected because the remote contains work that you do not"), ("h", "hint: have locally. ...")]
-ej += term(EJL, 96, 236, 1728, 300, size=27, lh=46, pad=(32, 40), tid="ej-term")
-ej.append(shake(1, "ej-term"))
-_i = EJL[1][1].index("(fetch")
-ej.append(box(1, round(96 + 40 + _i * 16.2) - 8, 236 + 32 + 46 + 2, round(13 * 16.2) + 16, 42, RED, width=4))
-ej.append(f'<div{bi("rise", 2)} style="position:absolute;left:96px;top:576px;width:1180px;height:372px;background:#FFFFFF;border-radius:22px"></div>')
-for j, (lbl, col, last, lcol) in enumerate([("③ 내 저장소", "#1E3F8F", "내 커밋", "#1E3F8F"), ("④ GitHub", PUR, "팀원 커밋", "#6B47D6")]):
-    y = 636 + j * 120
-    row = [p(f"font-size:34px;font-weight:700;color:{col};width:270px", lbl)]
-    for k_, lb in enumerate(["A", "B"]):
-        row.append(p(f"width:72px;height:72px;line-height:72px;text-align:center;border-radius:50%;font-family:{MONO};font-size:32px;font-weight:700;color:#FFFFFF;background:{BL}", lb))
-        row.append('<div style="width:44px;height:5px;background:#B9BDC6"></div>')
-    row.append(p(f"font-size:32px;font-weight:700;color:#FFFFFF;background:{lcol};padding:12px 28px;border-radius:36px", last))
-    ej.append(f'<div{bi("rise", 2)} style="position:absolute;left:144px;top:{y}px;width:1100px;display:flex;flex-direction:row;align-items:center;gap:12px">' + "".join(row) + '</div>')
-ej.append(p(f"position:absolute;left:144px;top:872px;width:1100px;font-size:32px;color:{SUB}", "서로 모르는 커밋이 하나씩 생겼어요", bi("rise", 2)))
-ej.append(f'<div{bi("rise", 3)} style="position:absolute;left:1340px;top:600px;width:484px;display:flex;flex-direction:column;gap:22px">'
-          + p("font-size:40px;font-weight:700;line-height:1.4;color:#1A7340", "받아서 합친 뒤<br>다시 push 해요") + p(f"font-size:30px;color:{SUB}", "다음 장에서 순서대로 봐요")
-          + p(f"font-size:30px;font-weight:700;color:{RED};margin-top:24px", "--force는 쓰지 않아요") + '</div>')
-W("err-rejected", ej, "Git은 팀원의 커밋을 지우지 않으려고 push를 막아요. 먼저 받아서 합친 뒤 다시 보내면 돼요. GitHub에서 README를 체크해 저장소를 만들었거나 웹에서 파일을 고친 경우 혼자 작업해도 이 에러가 나요. --force는 팀원 커밋을 지워 버려요. hint 줄은 앞부분만 옮겼어요.")
-
-# ---------- 43. err-rejected-fix ----------
-ex = [sec("err-rejected-fix", bg=BG2)] + head("에러 5 · push 거절", "pull 설정을 한 번 해 두고 받아서 합쳐요", RED)
-EXL = [("$", "git pull origin main"), ("o", "From https://github.com/kim/hello-git"), ("o", " * branch            main       -> FETCH_HEAD"),
-       ("h", "hint: You have divergent branches and need to specify how to reconcile them."), ("r", "fatal: Need to specify how to reconcile divergent branches."),
+       ("$", "git pull origin main"), ("r", "fatal: Need to specify how to reconcile divergent branches."),
        ("$", "git config --global pull.rebase false"),
        ("$", "git pull origin main"), ("o", "Merge made by the 'ort' strategy."), ("o", " README.md | 1 +"),
        ("$", "git push origin main"), ("o", "   dac2ff4..71f86b2  main -> main")]
-ex += term(EXL, 96, 220, 1728, 744, size=26, lh=60, build=None, pad=(36, 40))
-ex.append(box(1, 96 + 40 - 10, 220 + 36 + 4 * 60 + 6, round(len(EXL[4][1]) * 15.6 + 20), 48, RED, width=4))
-for ln, txt, order in [(5, "처음 한 번만 쳐요 (3강에서 다시 봐요)", 2), (7, "vim이 열리면 :wq 치고 Enter", 3)]:
-    y = 220 + 36 + ln * 60
-    ex.append(p(f"position:absolute;left:1236px;top:{y + 5}px;width:560px;height:50px;line-height:50px;font-size:27px;font-weight:700;color:#C9D1DE", "← " + txt, bi("fade", order)))
-W("err-rejected-fix", ex, "pull.rebase 설정이 없으면 내 main과 GitHub main이 갈라졌을 때 Git이 어떻게 합칠지 물으면서 fatal로 멈춰요. 멈춘 pull은 커밋도 파일도 바꾸지 않아요. hint 첫 줄에 나온 pull.rebase false가 우리가 고르는 merge예요. --global을 붙여 한 번 설정하고 같은 pull을 다시 치면 두 커밋이 합쳐진 merge 커밋이 생겨요. 이때 커밋 메시지를 적는 vim이 열리면 그대로 :wq, Enter로 닫아요. 합친 뒤에는 push가 돼요. merge 커밋 모양은 3강에서 자세히 봐요. hint 줄은 앞부분만 옮겼고, 해시는 사람마다 달라요.")
+ej += term(EJL, 96, 220, 1180, 744, size=26, lh=66, pad=(40, 40), tid="ej-term")
+ej.append(box(1, 96 + 40 - 10, 220 + 40 + 1 * 66 + 9, round(len(EJL[1][1]) * 15.6 + 20), 48, RED, width=4))
+ej.append(box(2, 96 + 40 - 10, 220 + 40 + 3 * 66 + 9, round(len(EJL[3][1]) * 15.6 + 20), 48, RED, width=4))
+for ln, col_, txt, order in [(4, 41, "← 처음 한 번만 쳐요", 3), (5, 24, "← vim이 열리면 :wq 치고 Enter", 3)]:
+    y = 220 + 40 + ln * 66
+    ej.append(p(f"position:absolute;left:{round(96 + 40 + col_ * 15.6)}px;top:{y + 8}px;width:480px;height:50px;line-height:50px;font-size:26px;font-weight:700;color:#C9D1DE", txt, bi("fade", order)))
+ej.append('<div style="position:absolute;left:1316px;top:220px;width:508px;height:420px;background:#FFFFFF;border-radius:22px"></div>')
+for j, (lbl, col, last, lcol) in enumerate([("③ 내 저장소", "#1E3F8F", "내 커밋", "#1E3F8F"), ("④ GitHub", PUR, "팀원 커밋", "#6B47D6")]):
+    y = 250 + j * 154
+    row = []
+    for k_, lb in enumerate(["A", "B"]):
+        row.append(p(f"width:60px;height:60px;line-height:60px;text-align:center;border-radius:50%;font-family:{MONO};font-size:28px;font-weight:700;color:#FFFFFF;background:{BL}", lb))
+        row.append('<div style="width:28px;height:5px;background:#B9BDC6"></div>')
+    row.append(p(f"font-size:28px;font-weight:700;color:#FFFFFF;background:{lcol};padding:10px 24px;border-radius:32px;white-space:nowrap", last))
+    ej.append(p(f"position:absolute;left:1352px;top:{y}px;width:436px;font-size:30px;font-weight:700;color:{col}", lbl))
+    ej.append(f'<div style="position:absolute;left:1352px;top:{y + 52}px;width:436px;display:flex;flex-direction:row;align-items:center;gap:10px">' + "".join(row) + '</div>')
+ej.append(p(f"position:absolute;left:1352px;top:568px;width:436px;font-size:28px;color:{SUB}", "서로 모르는 커밋이 하나씩 있어요"))
+ej.append(f'<div{bi("rise", 4)} style="position:absolute;left:1316px;top:700px;width:508px;display:flex;flex-direction:column;gap:20px">'
+          + icon("Warning", 52, RED) + p(f"font-size:34px;font-weight:700;line-height:1.45;color:{RED}", "--force는 팀원 커밋을<br>지우니 쓰지 않아요") + '</div>')
+W("err-rejected", ej, "Git은 팀원의 커밋을 지우지 않으려고 push를 막아요. 먼저 받아서 합친 뒤 다시 보내면 돼요. GitHub에서 README를 체크해 저장소를 만들었거나 웹에서 파일을 고친 경우 혼자 작업해도 이 에러가 나요. pull.rebase 설정이 없으면 내 main과 GitHub main이 갈라졌을 때 Git이 어떻게 합칠지 물으면서 fatal로 멈춰요. 멈춘 pull은 커밋도 파일도 바꾸지 않아요. pull.rebase false는 우리가 고르는 merge예요. --global을 붙여 한 번 설정하고 같은 pull을 다시 치면 두 커밋이 합쳐진 merge 커밋이 생겨요. 이때 커밋 메시지를 적는 vim이 열리면 그대로 :wq, Enter로 닫아요. merge 커밋 모양은 3강에서 자세히 봐요. From과 hint로 시작하는 줄은 화면에서 뺐고, 해시는 사람마다 달라요.")
 
-# ---------- 44. cheatsheet ----------
+# ---------- 40. cheatsheet ----------
 cs = [sec("cheatsheet")] + head("", "한 장 요약")
 ZW, ZG = 384, 64
 ZX = [96 + i * (ZW + 64) for i in range(4)]

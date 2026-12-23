@@ -89,7 +89,7 @@ W("sa3", o, "Server Action을 받은 form은 JavaScript가 꺼져 있어도 돌�
 # Part 6: compare
 # =====================================================================================================================
 o = [sec("cmp1")] + head(P6, "우리 앱 안에서는 Server Action, 밖에서 부를 땐 Route Handler")
-CMP = [("부르는 쪽", "우리 앱의 폼과 컴포넌트", "누구나: Console, curl, 다른 앱"), ("주소", "페이지 주소 (POST /admin)", "내가 정한 주소 (/api/orders)"),
+CMP = [("부르는 쪽", "우리 앱의 폼과 컴포넌트 (번호를 알면 밖에서도)", "누구나: Console, curl, 다른 앱"), ("주소", "페이지 주소 (POST /admin)", "내가 정한 주소 (/api/orders)"),
        ("어느 일인지", "Next-Action 헤더의 함수 번호", "메서드와 주소"), ("본문", "Next가 만들어요 ([3], FormData)", "내가 정해요 (JSON)"),
        ("응답", "화면 조각 (text/x-component)", "내가 정해요 (JSON과 상태 코드)")]
 rows_ = [f'<div style="height:80px;display:flex;flex-direction:row;align-items:center">' + p("width:300px", "")
@@ -101,7 +101,7 @@ for k, (a_, b_, c_) in enumerate(CMP):
                  + p(f"flex:1;font-size:28px;color:{INK}", e(c_)) + '</div>')
 o.append(f'<div{STAGGER(1, 80)} style="position:absolute;left:96px;top:196px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
 o.append(caption(890, "관리 화면 버튼은 Server Action 그대로, 키오스크와 주방 화면은 /api/orders를 불러요", 2, SUB, 30))
-W("cmp1", o, "두 가지를 나란히 놓아 봐요. Server Action은 우리 앱의 폼과 컴포넌트가 부르는 함수예요. 주소는 페이지 주소이고, 어느 함수인지는 Next-Action 헤더의 번호로 정해요. 본문과 응답 모양도 Next가 정해요. 그래서 우리 앱 안에서 쓰기에는 가장 편해요. Route Handler는 내가 주소와 메서드를 정하고 본문과 응답도 JSON으로 정해요. 누구나 부를 수 있어요. 관리 화면의 품절 버튼과 메뉴 추가는 Server Action 그대로 두고, 6강의 키오스크와 17강, 18강의 주방 화면처럼 다른 화면이나 다른 앱이 부를 일은 /api/orders로 해요.")
+W("cmp1", o, "두 가지를 나란히 놓아 봐요. Server Action은 우리 앱의 폼과 컴포넌트가 쓰라고 만든 함수예요. 번호를 알면 밖에서도 부를 수 있으니 값 검사는 여기서도 해요. 주소는 페이지 주소이고, 어느 함수인지는 Next-Action 헤더의 번호로 정해요. 본문과 응답 모양도 Next가 정해요. 그래서 우리 앱 안에서 쓰기에는 가장 편해요. Route Handler는 내가 주소와 메서드를 정하고 본문과 응답도 JSON으로 정해요. 누구나 부를 수 있어요. 관리 화면의 품절 버튼과 메뉴 추가는 Server Action 그대로 두고, 6강의 키오스크와 17강, 18강의 주방 화면처럼 다른 화면이나 다른 앱이 부를 일은 /api/orders로 해요.")
 
 o = [sec("cmp2")] + head(P6, "참고 · axios는 JSON 바꾸기와 400 확인을 대신 해 줘요")
 AX = RES["axios"]["code"].split("\n")

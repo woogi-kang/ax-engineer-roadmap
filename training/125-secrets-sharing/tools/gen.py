@@ -4,12 +4,13 @@ Story: kim pastes DATABASE_URL into the class chat, then commits .env.local to t
 The deck sorts secret values from plain ones (NEXT_PUBLIC_ goes to the browser, 102 and 114), splits
 "code in the repo" from "values outside it" (.env.example, a team vault, Vercel environment variables,
 103), shows GitHub push protection (GH013) and what it does not catch, then the order after a leak:
-change the key first (Supabase database password), hand out the new value, and only then take the file
-out of git (git rm --cached from 04). Old commits still hold the old value, which is why the key comes first.
+change the key first (Supabase database password), put the new value in the vault and Vercel, take the file
+out of git (git rm --cached from 04), and only then does each person write the new value in .env.local.
+Old commits still hold the old value, which is why the key comes first.
 
-Terminal output: tools/demo.sh (real git 2.43 in a temporary folder, saved to tools/demo-output.txt).
+Terminal output: tools/demo.sh (real git 2.54 in a temporary folder, saved to tools/demo-output.txt).
 The NEXT_PUBLIC_ build output and the 28P01 error come from chapter 114's real runs
-(114-supabase-database/tools/out). The chat window, the Vercel and Supabase screens and the GH013
+(114-supabase-database/tools/out). The chat window, the Proton Pass, Vercel and Supabase screens and the GH013
 push message are redrawn from official docs; the notes of each slide say where the words come from.
 
 Layout rules (Stageshow, tools/DESIGN.md): one focal object per slide, labels attached with leader
@@ -353,7 +354,7 @@ ct, cw = term(cl, RIGHT - cw, 540 - theight(len(cl), 25) // 2, size=25, tid="cov
 cov.append(ct)
 cov.append(shine(2, "cov-term"))
 W("cover", cov, "DB 주소나 API 키 같은 비밀 값을 팀원과 어떻게 나누는지, 새어 나갔을 때 무엇부터 하는지 모은 챕터예요. "
-  "4강의 .gitignore, Next.js 9강의 .env.local과 NEXT_PUBLIC_, Next.js 10강의 Vercel 환경 변수, Supabase 2강의 DATABASE_URL을 본 뒤에 봐요. "
+  "순서대로 듣는 중이면 지금은 6쪽까지와 3파트, 실습 1번부터 4번까지만 봐요. 2강과 4강만 알면 돼요. .env.local은 Next.js 9강, Vercel은 Next.js 10강, DATABASE_URL은 Supabase 2강에서 나와요. 나머지는 Next.js 10강까지 마친 뒤 돌아와서 봐요. "
   "팀 레포 cafe-app 하나로 kim, lee, park 세 사람이 같이 작업하는 장면이에요. "
   "오른쪽 터미널은 .env.local이 .gitignore에 걸려서 git status에 안 나오는 모습이에요. 이 자료의 끝에서 만드는 상태예요. "
   "터미널 출력은 tools/demo.sh로 임시 폴더에서 실제로 실행한 결과예요.", ("intro", "들어가기"))
@@ -482,7 +483,7 @@ o.append(why("레포는 받는 사람이 많고 기록이 오래 남아요. 값�
 W("map", o, "이 자료 전체의 그림이에요. 왼쪽 GitHub 레포에는 코드와 .gitignore, 값 칸이 빈 .env.example만 들어가요. .env.local은 레포에 넣지 않아요. "
   "가운데 네 곳이 앱을 돌리는 곳이에요. 세 사람의 노트북과 Vercel이에요. 회색 선은 코드가 가는 길이고, git clone과 pull로 받아요. "
   "주황 점선은 값이 가는 길이에요. 레포를 거치지 않고, 팀원만 볼 수 있는 공유 볼트에서 각자 받아요. Vercel에는 환경 변수 화면에 따로 넣어요. "
-  "볼트는 팀 공유 기능이 있는 비밀번호 관리 도구를 뜻해요. 특정 제품을 정하지 않았어요. 학교나 회사에서 정한 도구가 있으면 그걸 써요. "
+  "볼트는 팀 공유 기능이 있는 비밀번호 관리 도구를 뜻해요. 학교나 회사에서 정한 도구가 있으면 그걸 쓰고, 없으면 2파트에서 무료 볼트를 하나 만들어 봐요. "
   "물어봐요. 값이 코드와 같은 길로 가면 무엇이 곤란할까요? 레포를 받는 사람 모두가 값까지 받고, 값을 바꿀 때마다 커밋이 하나씩 쌓여요.")
 
 # =====================================================================================
@@ -604,9 +605,58 @@ o.append(lab(L, 890, "레포와 단체방은 값이 가는 길에서 빼요.", I
 o.append(why("볼트는 값을 한 곳에 두고 사람을 넣고 빼요. 값을 바꿔도 고칠 곳이 하나예요."))
 W("ways", o, "값을 건네는 방법 네 가지를 나란히 놓았어요. 단체방이나 누구나 들어오는 채널은 안 돼요. 앞에서 본 것처럼 누가 봤는지 모르고, 기록이 남아요. "
   "1:1 메시지는 급할 때만 써요. 받은 사람이 .env.local에 넣자마자 양쪽에서 지워요. 앱에 따라 지운 메시지도 상대 기기나 백업에 남을 수 있어서 기본 방법으로는 쓰지 않아요. "
-  "팀이 오래 쓸 기본 방법은 비밀번호 관리 도구의 팀 공유 볼트예요. 팀원을 초대하고, 팀을 떠나면 권한을 거둬요. 값을 바꾸면 볼트 한 곳만 고치면 돼요. 어떤 도구든 팀 공유 기능이 있으면 돼요. "
-  "배포된 앱이 쓸 값은 사람에게 건네는 대신 Vercel 프로젝트의 환경 변수에 넣어요. 다음 장에서 봐요. "
+  "팀이 오래 쓸 기본 방법은 비밀번호 관리 도구의 팀 공유 볼트예요. 팀원을 초대하고, 팀을 떠나면 권한을 거둬요. 값을 바꾸면 볼트 한 곳만 고치면 돼요. 어떤 도구든 팀 공유 기능이 있으면 돼요. 다음 장에서 무료 볼트를 하나 만들어 봐요. "
+  "배포된 앱이 쓸 값은 사람에게 건네는 대신 Vercel 프로젝트의 환경 변수에 넣어요. "
   "물어봐요. 우리 팀은 지금 어떤 길로 값을 나누고 있나요?")
+
+o = [sec("vault")] + head(EB2, "무료 볼트를 만들어 팀원을 불러요", GR)
+PX, PY, PW, PH = L, 196, 1240, 750
+pv_inner = (f'<div style="display:flex;flex-direction:row;height:100%">'
+            f'<div style="width:300px;flex:none;border-right:1px solid #E4E1D8;padding:36px 28px;display:flex;flex-direction:column;gap:20px">'
+            + p(f"font-size:22px;font-weight:700;color:{GRAY}", "Vaults")
+            + p(f"font-size:24px;color:{SUB}", "Personal")
+            + f'<div id="pv-vault" style="background:#EEECE6;border-radius:8px;padding:6px 12px;margin:0 -12px;display:flex;flex-direction:row;justify-content:space-between">'
+            + p(f"font-size:24px;font-weight:700;color:{INK}", "cafe-app") + p(f"font-size:24px;font-weight:900;color:{INK}", "⋮", ' id="pv-dots"') + '</div>'
+            + p(f"font-size:22px;font-weight:700;color:{GR};margin-top:10px;white-space:nowrap", "Create vault", ' id="pv-create"')
+            + '</div><div style="flex:1;padding:40px 48px;display:flex;flex-direction:column;gap:22px;align-items:flex-start">'
+            + p(f"font-size:32px;font-weight:700;color:{INK}", "cafe-app .env.local")
+            + f'<div id="pv-note" style="width:100%;box-sizing:border-box;border:1px solid #DDD9CF;border-radius:14px;padding:26px 30px;display:flex;flex-direction:column;gap:8px">'
+            + p(f"font-family:{MONO};font-size:22px;font-weight:700;color:{INK};white-space:nowrap", "DATABASE_URL=")
+            + p(f"font-family:{MONO};font-size:22px;color:{INK};white-space:nowrap", f'postgresql://postgres.abcd:<span style="color:{OR};font-weight:700">{OLDPW}</span>@…')
+            + '</div></div></div>')
+o.append(f'<div id="pass" style="position:absolute;left:{PX}px;top:{PY}px;width:{PW}px;height:{PH}px;background:{CARD};border:1px solid #D2CEC4;border-radius:16px;overflow:hidden;box-shadow:{SH_HERO};display:flex;flex-direction:column">'
+         '<div style="height:52px;flex:none;background:#EEECE6;display:flex;flex-direction:row;align-items:center;gap:9px;padding:0 18px">'
+         + "".join('<div style="width:13px;height:13px;border-radius:7px;background:#C9CED8"></div>' for _ in range(3))
+         + p(f"margin-left:14px;font-size:20px;font-weight:500;color:{SUB};background:#FFFFFF;border-radius:9px;padding:4px 16px;white-space:nowrap", "pass.proton.me")
+         + f'</div><div style="flex:1">{pv_inner}</div></div>')
+SHX, SHY, SHW, SHH = PX + 380, PY + 350, 780, 350
+seg3 = "".join(p(f"font-size:22px;font-weight:700;padding:9px 20px;white-space:nowrap;color:{'#FFFFFF' if i == 0 else SUB};background:{GR if i == 0 else '#FFFFFF'}", t)
+               for i, t in enumerate(["Can view", "Can edit", "Can manage"]))
+o.append(f'<div id="pv-share"{SLIDE(3, 0, 60)} style="position:absolute;left:{SHX}px;top:{SHY}px;width:{SHW}px;height:{SHH}px;box-sizing:border-box;background:{CARD};border-radius:16px;box-shadow:{SH_SAT};'
+         f'padding:30px 36px;display:flex;flex-direction:column;gap:22px;align-items:flex-start">'
+         + p(f"font-size:28px;font-weight:700;color:{INK}", "Share cafe-app")
+         + f'<div style="width:100%;height:60px;box-sizing:border-box;border:2px solid #C9CED8;border-radius:10px;padding:0 20px;display:flex;align-items:center">'
+         + p(f"font-size:25px;color:{LEE};font-weight:700", "lee@example.com") + '</div>'
+         + f'<div id="pv-access" style="display:flex;flex-direction:row;border:2px solid #C9CED8;border-radius:10px;overflow:hidden">{seg3}</div>'
+         + p(f"align-self:flex-end;font-size:24px;font-weight:700;color:#FFFFFF;background:{INK};border-radius:10px;padding:9px 28px;white-space:nowrap", "Share vault", ' id="pv-go"')
+         + '</div>')
+PLX = PX + PW + 44
+o.append(cursor(1, target="pv-create"))
+o.append(lab(PLX, 236, "1. Create vault로<br>cafe-app 볼트를 만들어요", INK, 30, order=1, at=DELAY(150)))
+o.append(cursor(2, target="pv-note"))
+o.append(lab(PLX, 366, "2. 메모 하나에<br>.env.local 값을 넣어요", OR, 30, order=2, at=DELAY(150)))
+o.append(cursor(3, target="pv-dots"))
+o.append(lab(PLX, 546, "3. ⋮에서 Share를 눌러<br>팀원의 메일을 적어요", GR, 30, order=3, at=DELAY(150)))
+o.append(cursor(4, target="pv-go"))
+o.append(lab(PLX, 676, "4. 볼 수만 있으면 되는<br>사람은 Can view로 둬요", GR, 30, order=4, at=DELAY(150)))
+o.append(why("무료 볼트로도 나까지 세 명이 같이 봐요. 팀을 떠난 사람은 여기서 빼요."))
+W("vault", o, "팀 공유 볼트를 처음 만드는 순서예요. 예로 Proton Pass의 무료 요금제를 써요. 볼트를 두 개까지 만들고, 볼트 하나를 나까지 세 명이 같이 볼 수 있어요. "
+  "첫째, Create vault를 눌러 팀 레포와 같은 이름의 볼트를 만들어요. 둘째, 그 볼트에 메모를 하나 만들고 .env.local에 넣을 줄을 그대로 적어요. 셋째, 볼트 이름 옆의 ⋮에서 Share를 누르고 lee의 메일을 적어요. "
+  "넷째, 권한을 고르고 Share vault를 눌러요. 값을 읽기만 할 사람은 Can view, 값을 고칠 사람은 Can edit로 둬요. "
+  "lee는 메일이나 앱의 알림에서 초대를 받고 Join shared vault를 눌러요. 계정이 없으면 무료 계정부터 만들어요. 그다음 메모를 열어 자기 .env.local에 옮겨 적어요. "
+  "두 사람이면 Bitwarden의 무료 조직도 돼요. 두 명이 공유 폴더 두 개까지 같이 써요. 팀이 더 크면 유료 요금제가 필요해요. 학교나 회사에서 정한 도구가 있으면 그걸 먼저 써요. "
+  "값을 바꾸면 이 메모만 고쳐요. 팀을 떠난 사람은 ⋮의 Manage access에서 Remove access로 빼고, 그 사람이 본 키도 바꿔요. 이미 본 값은 되찾을 수 없어요. "
+  "이 화면은 Proton Pass 공식 문서의 버튼 이름으로 줄여서 다시 그린 그림이에요. 실제 화면은 모양이 달라요. 무료 요금제의 한도는 2026년 12월 22일에 proton.me와 bitwarden.com에서 확인했어요.")
 
 o = [sec("vercel-env")] + head(EB2, "배포 값은 Vercel 프로젝트 환경 변수에 넣어요", GR)
 BRX, BRY, BRW, BRH = L, 200, 1240, 740
@@ -650,7 +700,7 @@ o.append(lead(1380, SEG_Y + 28, CX0 + 360 + 14, SEG_Y + 28, GR, order=2, at=DELA
 o.append(lab(1392, SEG_Y + 6, "Secret은 저장하면<br>다시 볼 수 없어요", GR, 30, order=2, at=DELAY(250)))
 o.append(cursor(3, target="v-save"))
 o.append(lead(1380, SAVE_Y + 30, CX0 + 160, SAVE_Y + 30, OR, order=3, at=DELAY(250)))
-o.append(lab(1392, SAVE_Y + 10, "바꾼 값은 새 배포부터<br>적용돼요. Redeploy (103)", OR, 30, order=3, at=DELAY(250)))
+o.append(lab(1392, SAVE_Y + 10, "바꾼 값은 새 배포부터<br>적용돼요. Redeploy해요", OR, 30, order=3, at=DELAY(250)))
 o.append(lead(1380, VAL_Y + 32, CX0 + VFW + 14, VAL_Y + 32, INK, order=1, at=DELAY(250)))
 o.append(lab(1392, VAL_Y - 10, "볼트의 값을<br>붙여 넣어요", INK, 30, order=1, at=DELAY(250)))
 W("vercel-env", o, "배포된 앱은 사람이 아니라 Vercel 서버가 값을 읽어요. 그래서 Vercel 프로젝트의 Settings > Environment Variables에 넣어요. Next.js 10강에서 본 화면이에요. "
@@ -739,24 +789,27 @@ EB4 = "4. 새어 나갔을 때"
 o = [sec("order", "magic")] + head(EB4, "새어 나갔으면 키부터 바꿔요", RED)
 o.append(progress(4))
 STEPS = [("1", "키를 바꿔요", "DB 비밀번호 다시 만들기, 토큰 다시 발급하기. 옛 값은 이제 못 써요."),
-         ("2", "새 값을 나눠요", "볼트, 각자 .env.local, Vercel 환경 변수에 새 값을 넣어요."),
-         ("3", "파일을 기록에서 빼요", "git rm --cached로 빼고 .gitignore에 적어요 (4강).")]
+         ("2", "볼트와 Vercel에 새 값을 넣어요", "각자 .env.local은 아직 그대로 둬요. 팀원에게 이 순서를 알려요."),
+         ("3", "파일을 기록에서 빼고 push해요", "한 사람이 git rm --cached로 빼고 .gitignore에 적어요 (4강)."),
+         ("4", "각자 pull한 뒤 .env.local을 새로 만들어요", "cp .env.example .env.local을 치고 볼트의 새 값을 넣어요.")]
 for i, (n, h_, d) in enumerate(STEPS):
-    y = 230 + i * 165
+    y = 206 + i * 134
     at = DIM("order-steps")
-    o.append(f'<div{bi("rise", i + 1)}{at} style="position:absolute;left:{L}px;top:{y}px;width:1728px;height:140px">'
-             + p(f"position:absolute;left:0;top:10px;width:96px;height:96px;border-radius:50%;background:{RED};color:#FFFFFF;font-size:52px;font-weight:900;line-height:96px;text-align:center", n)
+    o.append(f'<div{bi("rise", i + 1)}{at} style="position:absolute;left:{L}px;top:{y}px;width:1728px;height:120px">'
+             + p(f"position:absolute;left:0;top:10px;width:88px;height:88px;border-radius:50%;background:{RED};color:#FFFFFF;font-size:48px;font-weight:900;line-height:88px;text-align:center", n)
              + p(f"position:absolute;left:136px;top:6px;font-size:40px;font-weight:700;color:{INK};white-space:nowrap", e(h_))
              + p(f"position:absolute;left:136px;top:66px;font-size:30px;color:{SUB};white-space:nowrap", e(d)) + '</div>')
-o.append(f'<div id="order-trap"{bi("rise", 4)} style="position:absolute;left:{L}px;top:740px;width:1728px;height:150px;box-sizing:border-box;border-radius:18px;background:{tint(RED, .07)};border:2px solid {tint(RED, .3)};padding:24px 36px">'
+o.append(f'<div id="order-trap"{bi("rise", 5)} style="position:absolute;left:{L}px;top:770px;width:1728px;height:150px;box-sizing:border-box;border-radius:18px;background:{tint(RED, .07)};border:2px solid {tint(RED, .3)};padding:24px 36px">'
          + p(f"font-size:32px;font-weight:700;color:{RED}", "3번만 하면?")
          + p(f"margin-top:8px;font-size:30px;color:{INK};white-space:nowrap", "옛 값은 지난 커밋, 받은 사람의 컴퓨터, 캡처에 그대로 있어요. 아직 접속되는 비밀번호예요.") + '</div>')
 o.append(why("이미 본 사람에게서 값을 되찾을 수는 없어요. 대신 그 값을 못 쓰게 만들어요."))
 W("order", o, "새어 나갔다는 걸 알았을 때의 순서예요. 이 순서가 이 자료에서 가장 중요해요. "
   "많은 사람이 3번, 파일 지우기부터 해요. 그런데 파일을 지워도 옛 값은 지난 커밋과 이미 clone한 컴퓨터, 단체방 캡처에 남아 있어요. "
   "그래서 1번, 키를 바꿔요. 새 비밀번호를 만들면 옛 값은 남아 있어도 접속이 안 되는 글자가 돼요. "
-  "2번은 새 값을 쓸 곳에 넣는 일이에요. 3번은 다시 새지 않게 막는 일이에요. "
-  "단체방에 붙인 경우는 3번 대신 메시지를 지워요. 1, 2번은 똑같아요. "
+  "2번에서는 새 값을 볼트와 Vercel에만 넣어요. 3번은 다시 새지 않게 막는 일이에요. 4번에서 비로소 각자 .env.local에 새 값을 적어요. "
+  "왜 .env.local이 마지막일까요? 3번 전에는 .env.local이 아직 git 기록 대상이에요. 그때 새 값을 적고 평소처럼 git add .을 치면 방금 바꾼 비밀번호가 또 올라가요. 실제로 해 보면 커밋에 새 비밀번호가 그대로 들어가요. "
+  "1번과 4번 사이에는 팀원의 npm run dev가 DB에 접속하지 못해요. 그래서 시작하기 전에 팀에 알리고 한 번에 끝내요. "
+  "단체방에 붙인 경우는 3번 대신 메시지를 지워요. .env.local이 원래 기록 대상이 아니었으니 4번에서는 비밀번호만 고치면 돼요. "
   "GitHub 문서도 민감한 정보가 커밋됐으면 기록을 고치기 전에 먼저 그 비밀을 폐기하거나 교체하라고 해요.", ("leak", "새어 나갔을 때"))
 
 o = [sec("rotate")] + head(EB4, "Supabase에서 DB 비밀번호를 다시 만들어요", RED)
@@ -799,12 +852,12 @@ o.append(lab(1424, MY + 200, "이 순간부터 옛 비밀번호로는<br>접속�
 o.append(why("키를 바꾸면 새어 나간 옛 값이 남아 있어도 쓸 수 없는 글자가 돼요."))
 W("rotate", o, "1번, 키 바꾸기예요. Supabase 대시보드에서 프로젝트를 열고 Database 메뉴의 Settings로 가요. Database password 칸의 Reset database password를 눌러요. "
   "새 비밀번호를 정하고 Reset password를 누르면 Successfully updated database password가 떠요. 새 비밀번호는 바로 볼트에 적어 둬요. 이 창을 닫으면 다시 볼 수 없어요. "
-  "Supabase 문서에 따르면 비밀번호를 바꿔도 서비스는 멈추지 않고, Supabase 안의 서비스는 알아서 새 값으로 바뀌어요. 우리가 .env.local이나 Vercel에 직접 적어 둔 값은 다음 장처럼 손으로 바꿔요. "
+  "Supabase 문서에 따르면 비밀번호를 바꿔도 서비스는 멈추지 않고, Supabase 안의 서비스는 알아서 새 값으로 바뀌어요. 우리가 Vercel이나 .env.local에 직접 적어 둔 값은 손으로 바꿔요. 어느 것부터 바꾸는지는 다음 장에서 봐요. "
   "바꾼 직후에 공유 풀러로 접속하면 잠깐 28P01 오류가 날 수 있어요. 문서도 새 비밀번호로 다시 시도하라고 해요. "
   "GitHub 토큰이 샜다면 GitHub의 Settings > Developer settings에서 그 토큰을 지우고 새로 만들어요. "
   "이 화면은 Supabase 문서(How do I reset my Supabase database password, Postgres Roles)와 대시보드 소스의 문구를 바탕으로 줄여서 다시 그린 그림이에요. 실제 화면은 메뉴 위치나 모양이 조금 다를 수 있어요.")
 
-o = [sec("new-value")] + head(EB4, "새 값은 볼트, 각자 .env.local, Vercel에 넣어요", RED)
+o = [sec("new-value")] + head(EB4, "새 값은 볼트와 Vercel에 먼저 넣어요", RED)
 VC_X, VC_Y, VC_W, VC_H = L, 330, 560, 200
 o.append(f'<div id="nv-card" style="position:absolute;left:{VC_X}px;top:{VC_Y}px;width:{VC_W}px;height:{VC_H}px;box-sizing:border-box;background:{CARD};border:3px solid {OR};border-radius:20px;'
          f'box-shadow:{SH_HERO};padding:32px 36px;display:flex;flex-direction:column;gap:18px">'
@@ -812,16 +865,16 @@ o.append(f'<div id="nv-card" style="position:absolute;left:{VC_X}px;top:{VC_Y}px
          + p(f"font-family:{MONO};font-size:44px;font-weight:700;color:{OR}", NEWPW, f' id="nv-pw" data-start="{OLDPW}"') + '</div>')
 o.append(text(1, "nv-pw", NEWPW))
 ND = [("팀 공유 볼트", "한 곳을 고치면 팀원 모두 새 값을 봐요", OR),
-      ("각자 .env.local", "고친 뒤 npm run dev를 다시 켜요 (Supabase 2강)", BL),
-      ("Vercel 환경 변수", "고친 뒤 Redeploy (103)", INK)]
+      ("Vercel 환경 변수", "고친 뒤 Redeploy (Next.js 10강)", INK),
+      ("각자 .env.local", "아직이에요. 기록에서 뺀 뒤 4번에서 적어요", GRAY)]
 NDX, NDW = 900, RIGHT - 900
 for i, (h_, d, c) in enumerate(ND):
     y = 220 + i * 160
     o.append(f'<div id="nd{i}"{bi("rise", 2)}{DELAY(i * 220)} style="position:absolute;left:{NDX}px;top:{y}px;width:{NDW}px;height:140px;box-sizing:border-box;border-top:2px solid {LINE};padding:20px 0 20px 28px">'
              + p(f"font-size:34px;font-weight:700;color:{c};white-space:nowrap", e(h_))
              + p(f"margin-top:6px;font-size:28px;color:{SUB};white-space:nowrap", e(d)) + '</div>')
-    o.append(path_svg(f"M{VC_X + VC_W + 10},{VC_Y + VC_H // 2} C{VC_X + VC_W + 120},{VC_Y + VC_H // 2} {NDX - 120},{y + 44} {NDX - 24},{y + 44}", OR, order=2, width=4,
-                      at=DELAY(i * 220)))
+    o.append(path_svg(f"M{VC_X + VC_W + 10},{VC_Y + VC_H // 2} C{VC_X + VC_W + 120},{VC_Y + VC_H // 2} {NDX - 120},{y + 44} {NDX - 24},{y + 44}", OR if i < 2 else "#B9BEC9", order=2, width=4,
+                      dashed=i == 2, at=DELAY(i * 220)))
 el = [("e", '⨯ error: password authentication failed for user "postgres"'),
       ("d", "    at getMenus (data/menus.ts:37:20)"),
       ("d", "  …"),
@@ -834,12 +887,12 @@ et, _ = term(el, EX_, EY_, size=ES, tid="nv-err", title="옛 값을 그대로 �
 o.append(et)
 x, y, w_, h_ = mark_at(el, 4, "'28P01'", ES, EX_, EY_)
 o.append(lbox(4, x, y, w_, h_, RED))
-o.append(lab(EX_ + et_w + 40, EY_ + 100, "새 값을 아직 안 받은 사람의<br>화면이에요. 볼트에서 다시 받아요.", INK, 30, order=4))
+o.append(lab(EX_ + et_w + 40, EY_ + 100, "4번을 마치기 전까지는<br>팀원의 화면에 이 오류가 떠요.", INK, 30, order=4))
 W("new-value", o, "2번, 새 값 나누기예요. 비밀번호가 old-pass-1111에서 new-pass-2222로 바뀌었다고 해 볼게요. "
-  "새 값이 들어갈 곳은 세 군데예요. 먼저 팀 공유 볼트의 값을 고쳐요. 팀원은 거기서 새 값을 받아 각자 .env.local을 고쳐요. "
-  "Supabase 2강에서 본 것처럼 개발 서버는 켜질 때 읽은 값을 계속 쓰니까, .env.local을 고친 뒤 npm run dev를 껐다 켜요. "
+  "새 값이 들어갈 곳은 세 군데인데, 지금 넣는 곳은 두 군데예요. 먼저 팀 공유 볼트의 값을 고쳐요. "
   "Vercel 환경 변수도 고치고 Redeploy해요. 고치기만 하면 이미 배포된 버전은 옛 값을 계속 써요. "
-  "아래 빨간 오류는 옛 비밀번호로 접속할 때 나오는 메시지예요. password authentication failed, 오류 코드 28P01이에요. 이 오류가 보이면 새 값을 아직 못 받은 거예요. "
+  "각자 .env.local은 아직 고치지 않아요. 이 파일이 git 기록 대상인 동안 새 값을 적으면 git add . 한 번에 새 비밀번호까지 올라가요. 다음 장에서 기록 대상에서 뺀 뒤에 적어요. "
+  "아래 빨간 오류는 옛 비밀번호로 접속할 때 나오는 메시지예요. password authentication failed, 오류 코드 28P01이에요. 4번을 마치기 전까지 팀원의 npm run dev에서 이 오류가 보여요. 4번을 마친 뒤에도 보이면 새 값을 아직 안 넣었거나, 고친 뒤 npm run dev를 다시 켜지 않은 거예요. "
   "오류 화면은 Supabase 2강에서 틀린 비밀번호로 npm run dev를 실제로 실행한 결과에서 몇 줄만 골라 옮겼어요. 가운데는 …으로 줄였어요.")
 
 o = [sec("untrack")] + head(EB4, "이제 .env.local을 git 기록 대상에서 빼요", RED)
@@ -864,12 +917,12 @@ for k, (needle, note) in enumerate(SPOTS, 1):
 o.append(lspot_off(5))
 W("untrack", o, "3번, 파일을 git 기록 대상에서 빼요. 4강에서 본 git rm --cached예요. 내 컴퓨터의 .env.local 파일은 그대로 두고, git이 더는 추적하지 않게 해요. "
   "git status --short의 D는 다음 커밋에서 레포에서 지워진다는 뜻이에요. .gitignore와 .env.example은 새 파일이라 ??로 보여요. "
-  "git check-ignore -v는 .gitignore 몇째 줄이 이 파일을 막는지 알려 줘요. 첫째 줄 .env*가 막고 있어요. "
+  "git check-ignore -v는 .gitignore 몇째 줄이 이 파일을 막는지 알려 줘요. 첫째 줄 .env*가 막고 있어요. 원래 .gitignore가 있던 레포라면 덮어쓰지 말고 빠진 줄만 더해요. "
   "커밋 결과에 delete mode .env.local이 보이고, push까지 해요. git add .이 아니라 파일 이름을 적어서 add했어요. "
   "여기서 다시 물어봐요. 지금 .env.local은 GitHub에서 완전히 사라졌을까요? 다음 두 장에서 확인해요. "
-  "터미널 출력은 tools/demo.sh로 임시 폴더에서 실제로 실행한 결과예요. 바로 전에 .env.local의 비밀번호를 새 값으로 바꿔 둔 상태예요.")
+  "터미널 출력은 tools/demo.sh로 임시 폴더에서 실제로 실행한 결과예요. push까지 마친 뒤에 kim도 자기 .env.local에 새 비밀번호를 적어요. 그때는 git status에 아무것도 안 떠요.")
 
-o = [sec("lee-pull")] + head(EB4, "팀원이 pull하면 그 사람의 .env.local도 지워져요", RED)
+o = [sec("lee-pull")] + head(EB4, "팀원은 pull한 뒤 .env.local을 새로 만들어요", RED)
 pl2 = sh("lee pull", ["git pull origin main", "ls -a"])
 QS = 24
 QX, QY = L, 190
@@ -877,7 +930,7 @@ qt, qw = term(pl2, QX, QY, size=QS, tid="lee-pull-term", title="lee의 터미널
 o.append(qt)
 r = find(pl2, "delete mode 100644 .env.local")
 x, y, w_, h_ = mark_at(pl2, r, "delete mode 100644 .env.local", QS, QX, QY)
-o.append(lbox(1, x, y, w_, h_, RED))
+o.append(lbox(1, x, y, w_ + 14, h_, RED))
 rl = len(pl2) - 1
 x2, y2, w2, h2 = mark_at(pl2, rl, pl2[rl][1], QS, QX, QY)
 o.append(underline(2, x2, x2 + w2, y2 + h2 - 2, OR))
@@ -892,9 +945,10 @@ nt, _ = term(nl, NX_, NY_, size=NS, tid="lee-fix", title="다시 만들고, 볼�
 o.append(nt)
 if NY_ + theight(1, NS) > 1000:
     WARN.append("lee-fix too low")
-W("lee-pull", o, "kim의 커밋을 lee가 pull하면 어떻게 될까요? 실제로 해 보니 lee 컴퓨터의 .env.local도 지워졌어요. "
+W("lee-pull", o, "4번, 각자 .env.local을 새로 만드는 일이에요. kim의 커밋을 lee가 pull하면 어떻게 될까요? 실제로 해 보니 lee 컴퓨터의 .env.local도 지워졌어요. "
   "git 입장에서는 kim이 .env.local을 레포에서 지웠으니, 받는 쪽에서도 지우는 게 맞아요. lee가 그 파일을 고친 적이 없으면 말없이 지워져요. 고친 적이 있으면 pull이 멈추고 덮어쓸 수 없다는 오류를 내요. "
-  "어차피 키를 바꿨으니 옛 .env.local은 쓸모가 없어요. .env.example을 복사해서 다시 만들고 볼트의 새 값을 넣으면 돼요. "
+  "그럴 때는 mv .env.local .env.local.old로 이름을 바꿔 두고 다시 pull해요. .env로 시작하는 이름이어야 .gitignore의 .env*에 걸려서 올라가지 않아요. 필요한 값을 옮긴 뒤에는 지워요. "
+  "그다음 .env.example을 복사해서 다시 만들고 볼트의 새 값을 넣어요. 개발 서버는 켜질 때 읽은 값을 계속 쓰니까 npm run dev도 껐다 켜요. Supabase 2강에서 본 거예요. "
   "그래서 키를 바꾸고 파일을 뺄 때는 팀원에게 미리 알려요. pull하면 .env.local이 지워지니 볼트에서 새 값을 받아 다시 만들라고요. "
   "터미널 출력은 tools/demo.sh로 임시 폴더에서 실제로 실행한 결과예요. ls는 터미널 창에서 보이는 모양대로 가로로 옮겼어요.")
 
@@ -927,7 +981,7 @@ W("history", o, ".env.local을 기록 대상에서 뺐지만, 지난 커밋 안�
 o = [sec("cases")] + head("정리", "이럴 땐 이렇게 해요", INK)
 CC = [(36, 524, f"font-size:32px;font-weight:700;color:{INK};line-height:1.35"), (600, 1128, f"font-size:28px;line-height:1.45;color:{SUB}")]
 CD = [["새 팀원 park이 들어왔어요", f"볼트에 초대해요. park은 clone한 뒤 {chip('cp .env.example .env.local', INK, 24)}을 치고 볼트의 값을 넣어요. 바꿀 키는 없어요."],
-      ["단체방에 DB 주소를 붙였어요", "메시지를 지우고 Supabase에서 비밀번호를 다시 만들어요. 새 값은 볼트와 Vercel에 넣고, 팀원에게 알려요."],
+      ["단체방에 DB 주소를 붙였어요", "메시지를 지우고 Supabase에서 비밀번호를 다시 만들어요. 새 값을 볼트와 Vercel에 넣고, 각자 .env.local을 고쳐요."],
       ["push가 GH013으로 막혔어요", f"GitHub에는 안 올라갔어요. 토큰이 든 커밋이 마지막 하나면 {chip('git reset HEAD~1', INK, 24)}(2강)으로 풀고, 토큰을 빼고 다시 커밋해요."]]
 o += rows(L, 230, 1728, CD, CC, 200, order_of=lambda i: i + 1, ids=[f"crow{i}" for i in range(3)], kind="rise")
 for i in range(3):
@@ -945,7 +999,7 @@ CK = [".gitignore에 .env*와 !.env.example이 있어요",
       "비밀 값 이름에 NEXT_PUBLIC_이 붙어 있지 않아요",
       "값은 팀 공유 볼트에서 나누고, 단체방에는 붙이지 않아요",
       "배포 값은 Vercel 환경 변수에 넣고, 바꾸면 Redeploy해요",
-      "새어 나가면 키 바꾸기, 새 값 나누기, 기록에서 빼기 순서로 해요"]
+      "새어 나가면 키 바꾸기, 볼트와 Vercel, 기록에서 빼기, 각자 .env.local 순서로 해요"]
 o.append(f'<div{STAGGER(1, 120)} style="position:absolute;left:{L}px;top:220px;width:1728px;display:flex;flex-direction:column">'
          + "".join(f'<div style="display:flex;flex-direction:row;align-items:center;gap:28px;height:104px;border-top:2px solid {LINE}">'
                    f'<div style="width:40px;height:40px;flex:none;box-sizing:border-box;border:4px solid {INK};border-radius:8px"></div>'
@@ -962,9 +1016,9 @@ W("checklist", o, "오늘 내용을 점검표 여섯 줄로 모았어요. 팀 �
 # =====================================================================================
 page = {sid: i + 1 for i, sid in enumerate(ORDER)}
 parts = [(BL, "비밀 값 가려내기", "남이 알면 곤란한 값, NEXT_PUBLIC_", "sort", "next-public"),
-         (GR, "값 나눠 주기", ".env.example, 팀 공유 볼트, Vercel 환경 변수", "env-example", "vercel-env"),
+         (GR, "값 나눠 주기", ".env.example, 무료 볼트 만들기, Vercel 환경 변수", "env-example", "vercel-env"),
          (PUR, "GitHub push protection", "GH013 메시지, 잡지 못하는 비밀", "push-block", "push-limit"),
-         (RED, "새어 나갔을 때", "키 바꾸기, 새 값 나누기, 기록에서 빼기", "order", "history")]
+         (RED, "새어 나갔을 때", "키 바꾸기, 기록에서 빼기, 새 값 받기", "order", "history")]
 t = [f'<section id="toc" data-transition="fade" style="background:{BG};color:{INK};font-family:{SANS};word-break:keep-all;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:{L}px;top:80px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">오늘의 순서</h2>']
 for i, (c, h_, s_, a, b) in enumerate(parts, 1):
@@ -977,7 +1031,7 @@ for i, (c, h_, s_, a, b) in enumerate(parts, 1):
 t.append(hair(L, 230 + 4 * 160, 1728))
 t.append(lab(L, 920, f"{page['why-chat']}–{page['map']}쪽은 들어가기, {page['cases']}–{page['checklist']}쪽은 상황별 정리와 점검표예요.", SUB, 28))
 with open(os.path.join(OUT, "toc.html"), "w", encoding="utf-8") as f:
-    f.write("\n".join(t) + f"\n<aside>{e('팀 협업 실전 묶음이라 필요한 파트부터 골라 봐도 돼요. 팀 프로젝트를 시작할 때는 1, 2파트를, 이미 값이 새었다면 4파트부터 봐요. 4파트의 순서가 이 자료에서 가장 중요해요.')}</aside>\n</section>\n")
+    f.write("\n".join(t) + f"\n<aside>{e('팀 협업 실전 묶음이라 필요한 파트부터 골라 봐도 돼요. 팀 프로젝트를 시작할 때는 1, 2파트를, 이미 값이 새었다면 4파트부터 봐요. 순서대로 듣는 중이라 .env.local과 Vercel이 처음이면 6쪽까지와 3파트만 먼저 보고, Next.js 10강까지 마친 뒤 나머지로 돌아와요. 4파트의 순서가 이 자료에서 가장 중요해요.')}</aside>\n</section>\n")
 
 deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-17T09:00:00Z"}, "lists": "css", "title": "API 키와 환경 변수 관리", "order": ORDER,
         "sections": {**{"intro": SECTIONS["intro"]}, **{k: v for k, v in SECTIONS.items() if k != "intro"}},

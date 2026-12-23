@@ -76,7 +76,7 @@ nginx:latest         165ddde8751e        243MB         66.8MB
 [exit 0]
 
 ### foreground
-$ docker run nginx   (3초 뒤 Ctrl+C)
+$ docker run nginx
 /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
 /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
 /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
@@ -375,7 +375,7 @@ IMAGE   ID             DISK USAGE   CONTENT SIZE   EXTRA
 [exit 0]
 
 ### python
-$ docker run python:3.11 python -c menu = {"latte": 4500}; print(f"라떼: {menu["latte"]}원")
+$ docker run python:3.11 python -c 'menu = {"latte": 4500}; print(f"라떼: {menu["latte"]}원")'
 Unable to find image 'python:3.11' locally
 3.11: Pulling from library/python
 7e3c990f222e: Pulling fs layer
@@ -409,7 +409,7 @@ Status: Downloaded newer image for python:3.11
 SyntaxError: f-string: unmatched '['
 [exit 1]
 
-$ docker run python:3.12 python -c menu = {"latte": 4500}; print(f"라떼: {menu["latte"]}원")
+$ docker run python:3.12 python -c 'menu = {"latte": 4500}; print(f"라떼: {menu["latte"]}원")'
 Unable to find image 'python:3.12' locally
 3.12: Pulling from library/python
 685e2037ccfc: Pulling fs layer

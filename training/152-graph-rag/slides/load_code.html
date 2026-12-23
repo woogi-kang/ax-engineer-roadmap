@@ -12,5 +12,5 @@
 <p data-build-in="rise order 3" style="position:absolute;left:96px;top:849px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#2459C9;word-break:keep-all">SET r.source로 선마다 어느 조각에서 뽑았는지 적어 둬요. 답의 출처로 써요.</p>
 <div data-build-in="fade order 4" style="position:absolute;left:536px;top:578px;width:188px;height:23px;border-radius:6px;background:rgba(106,113,128,0.4);mix-blend-mode:screen"></div>
 <p data-build-in="rise order 4" style="position:absolute;left:96px;top:909px;width:1728px;font-size:28px;line-height:1.45;font-weight:700;color:#4A5262;word-break:keep-all">{{ }}는 f-string 안에서 중괄호 글자 그대로를 뜻해요.</p>
-<aside>뽑은 사실을 넣는 load.py예요. 점 둘과 선 하나를 모두 MERGE로 넣어서 같은 메뉴나 재료가 두 번 생기지 않아요. 메뉴와 재료 이름은 $menu, $ingredient 자리에 따로 넘겨요. 4강에서 SQL의 %s 자리에 값을 따로 넘긴 것과 같은 까닭이에요. 관계 이름은 $로 넘길 수 없어서 REL 딕셔너리로 정해 둔 세 이름 중에서만 골라 f-string으로 넣어요. SET r.source로 선마다 어느 조각에서 뽑았는지 적어 둬요. 나중에 답의 출처로 써요. f-string 안에서 Cypher의 중괄호를 글자 그대로 쓰려고 두 번씩 적었어요.</aside>
+<aside>뽑은 사실을 넣는 load.py예요. 점 둘과 선 하나를 모두 MERGE로 넣어서 같은 메뉴나 재료가 두 번 생기지 않아요. 메뉴와 재료 이름은 $menu, $ingredient 자리에 따로 넘겨요. 4강에서 SQL의 %s 자리에 값을 따로 넘긴 것과 같은 까닭이에요. 관계 이름은 $로 넘길 수 없어서 REL 딕셔너리로 정해 둔 세 이름 중에서만 골라 f-string으로 넣어요. SET r.source로 선마다 어느 조각에서 뽑았는지 적어 둬요. 나중에 답의 출처로 써요. 같은 사실이 두 조각에서 나오면 source는 나중 조각으로 덮여요. 이 매뉴얼은 조각마다 사실이 달라서 괜찮아요. f-string 안에서 Cypher의 중괄호를 글자 그대로 쓰려고 두 번씩 적었어요.</aside>
 </section>

@@ -31,8 +31,8 @@ def run(args: list[str], cwd: Path = SRC) -> str:
 
 (SRC / "orders.json").unlink(missing_ok=True)
 save("155-01", run([sys.executable, "test_client.py"]))
-(SRC / "orders.json").unlink(missing_ok=True)
 
+# README 순서대로 이어서 주문해요. test_client.py가 A1을 저장해 둬서 A2가 나와요.
 save("155-02", run(INSPECT + ["--method", "tools/call", "--tool-name", "place_order",
                               "--tool-arg", "menu=레몬 에이드", "--tool-arg", "qty=3"]))
 save("155-03", run(INSPECT + ["--method", "tools/call", "--tool-name", "place_order",

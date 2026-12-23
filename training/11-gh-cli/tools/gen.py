@@ -3,7 +3,8 @@
 Story: kim installs gh, logs in with the browser code, clones team-intro (from 06),
 makes a new repo my-notes from a local folder, fails to delete it until the delete_repo
 scope is added with gh auth refresh, and ends with issue and PR commands on team-intro.
-Terminal output comes from tools/demo.sh (gh 2.89.0 and git 2.43 run for real against
+Login questions and gh --version come from gh 2.107.0 run in a terminal (2026-12-22).
+Other terminal output comes from tools/demo.sh (gh 2.89.0 and git 2.43 run for real against
 tools/mock_github.py, a small stand-in for github.com). The saved run is tools/demo-output.txt.
 
 Layout: the terminal is the one big object on most slides. It is sized to its lines, and what a line
@@ -265,12 +266,13 @@ def head_at(x, y, ang, color, size=18):
 
 # ---------- real output (tools/demo-output.txt) ----------
 CODE = "8F2A-71C4"
-VERSION = ["gh version 2.89.0 (2026-03-26)", "https://github.com/cli/cli/releases/tag/v2.89.0"]
+VERSION = ["gh version 2.107.0 (2026-12-10)", "https://github.com/cli/cli/releases/tag/v2.107.0"]
 NOT_LOGGED = "You are not logged into any GitHub hosts. To log in, run: gh auth login"
 Q_WHERE = "? Where do you use GitHub? GitHub.com"
 Q_PROTO = "? What is your preferred protocol for Git operations on this host? HTTPS"
 Q_GIT = "? Authenticate Git with your GitHub credentials? Yes"
 Q_HOW = "? How would you like to authenticate GitHub CLI? Login with a web browser"
+TIP = "! Did you know that expiring tokens can be requested with --expiring? …"  # gh prints it after the first answer; the URL is cut
 DEVICE = ["! First copy your one-time code: " + CODE, "Press Enter to open https://github.com/login/device in your browser..."]
 LOGIN_TAIL = ["✓ Authentication complete.", "- gh config set -h github.com git_protocol https", "✓ Configured git protocol",
               "! Authentication credentials saved in plain text", "✓ Logged in as kim"]
@@ -450,21 +452,29 @@ W("status0", o, "설치하자마자 gh auth status를 쳐 봐요. 아직 로그�
 # login questions, one per slide (magic move keeps the terminal and the answer slots in place)
 QS = [("login1", "질문 1 · 어떤 GitHub을 쓰나요?", "? Where do you use GitHub?  [Use arrows to move, type to filter]", ["> GitHub.com", "  Other"], "GitHub.com", "Enter",
        "github.com 웹사이트를 쓰니 고른 그대로 Enter예요. Other는 회사 전용 GitHub일 때 골라요.",
-       "gh auth login을 치면 질문이 네 개 나와요. 한 장에 하나씩 볼게요. 첫 질문은 어떤 GitHub을 쓰는지예요. 우리는 github.com을 쓰니 GitHub.com이 골라진 상태에서 Enter를 눌러요. 위아래 화살표로 고르고 Enter로 정해요. 질문 끝의 Use arrows to move가 그 뜻이에요. 아래 칸에 고른 답이 하나씩 쌓여요."),
-      ("login2", "질문 2 · git은 어떤 주소로 주고받을까요?", "? What is your preferred protocol for Git operations on this host?  [Use arrows to move, type to filter]", ["> HTTPS", "  SSH"], "HTTPS", "Enter",
-       "2강부터 써 온 https:// 주소 방식이에요. SSH는 열쇠 파일을 따로 만들어야 해서 이 과정에서는 쓰지 않아요.",
-       "두 번째 질문은 git이 GitHub과 주고받을 때 어떤 주소를 쓸지예요. 2강에서 git remote add origin https://github.com/... 처럼 https 주소를 썼어요. 그래서 HTTPS 그대로 Enter예요. SSH는 내 컴퓨터에 열쇠 파일을 만들어 등록하는 방식이라 이 과정에서는 다루지 않아요."),
-      ("login3", "질문 3 · git도 같이 로그인할까요?", "? Authenticate Git with your GitHub credentials? (Y/n)", [], "Yes", "Enter",
-       "Yes로 하면 git push 할 때도 gh 로그인을 써요. 대문자 Y가 기본값이라 Enter만 눌러도 Yes예요.",
-       "세 번째 질문이 오늘 가장 반가운 질문이에요. git도 gh의 로그인 정보를 쓰게 할지 물어요. (Y/n)에서 대문자 Y가 기본값이라 Enter만 눌러도 Yes예요. 2강의 첫 push에서 GitHub 로그인 창이나 토큰 입력 창이 떴던 것 기억나죠? Yes로 하면 그 창이 더는 뜨지 않아요."),
-      ("login4", "질문 4 · 어떻게 로그인할까요?", "? How would you like to authenticate GitHub CLI?  [Use arrows to move, type to filter]", ["> Login with a web browser", "  Paste an authentication token"], "Login with a web browser", "Enter",
+       "gh auth login을 치면 질문이 네 개 나와요. 한 장에 하나씩 볼게요. 첫 질문은 어떤 GitHub을 쓰는지예요. 우리는 github.com을 쓰니 GitHub.com이 골라진 상태에서 Enter를 눌러요. 위아래 화살표로 고르고 Enter로 정해요. 질문 끝의 Use arrows to move가 그 뜻이에요. 아래 칸에 고른 답이 하나씩 쌓여요. gh 2.102까지는 로그인 방법을 맨 마지막에 물었어요. 순서가 다르게 나오면 질문 글을 보고 같은 답을 골라요."),
+      ("login2", "질문 2 · 어떻게 로그인할까요?", "? How would you like to authenticate GitHub CLI?  [Use arrows to move, type to filter]", ["> Login with a web browser", "  Paste an authentication token"], "Login with a web browser", "Enter",
        "브라우저로 로그인해요. 토큰을 직접 만들어 붙여 넣는 방법은 쓰지 않아요.",
-       "마지막 질문은 로그인 방법이에요. Login with a web browser가 가장 쉬워요. 브라우저에서 GitHub에 이미 로그인돼 있으면 버튼 두 번이면 끝나요. Paste an authentication token은 GitHub 설정에서 토큰을 직접 만들어 붙이는 방법이에요. 이 과정에서는 쓰지 않아요.")]
-ANS = [Q_WHERE, Q_PROTO, Q_GIT, Q_HOW]
-SHORT = ["GitHub.com", "HTTPS", "Yes", "web browser"]
+       "두 번째 질문은 로그인 방법이에요. Login with a web browser가 가장 쉬워요. 브라우저에서 GitHub에 이미 로그인돼 있으면 버튼 두 번이면 끝나요. Paste an authentication token은 GitHub 설정에서 토큰을 직접 만들어 붙이는 방법이에요. 이 과정에서는 쓰지 않아요. 첫 답 아래 Did you know로 시작하는 줄은 기한이 있는 토큰도 있다는 안내예요. 답할 것이 없으니 지나가요. 화면에서는 끝을 …로 줄였어요."),
+      ("login3", "질문 3 · git은 어떤 주소로 주고받을까요?", "? What is your preferred protocol for Git operations on this host?  [Use arrows to move, type to filter]", ["> HTTPS", "  SSH"], "HTTPS", "Enter",
+       "2강부터 써 온 https:// 주소 방식이에요. SSH는 열쇠 파일을 따로 만들어야 해서 이 과정에서는 쓰지 않아요.",
+       "세 번째 질문은 git이 GitHub과 주고받을 때 어떤 주소를 쓸지예요. 2강에서 git remote add origin https://github.com/... 처럼 https 주소를 썼어요. 그래서 HTTPS 그대로 Enter예요. SSH는 내 컴퓨터에 열쇠 파일을 만들어 등록하는 방식이라 이 과정에서는 다루지 않아요."),
+      ("login4", "질문 4 · git도 같이 로그인할까요?", "? Authenticate Git with your GitHub credentials? (Y/n)", [], "Yes", "Enter",
+       "Yes로 하면 git push 할 때도 gh 로그인을 써요. 대문자 Y가 기본값이라 Enter만 눌러도 Yes예요.",
+       "마지막 질문이 오늘 가장 반가운 질문이에요. git도 gh의 로그인 정보를 쓰게 할지 물어요. (Y/n)에서 대문자 Y가 기본값이라 Enter만 눌러도 Yes예요. 2강의 첫 push에서 GitHub 로그인 창이나 토큰 입력 창이 떴던 것 기억나죠? Yes로 하면 그 창이 더는 뜨지 않아요.")]
+ANS = [Q_WHERE, Q_HOW, Q_PROTO, Q_GIT]
+SHORT = ["GitHub.com", "web browser", "HTTPS", "Yes"]
+
+
+def answered(n):
+    """The first n answered questions as they stay on screen, with gh's one-line tip after the first."""
+    rows = [("d", a) for a in ANS[:n]]
+    return rows[:1] + [("d", TIP)] + rows[1:] if n else rows
+
+
 for i, (sid, title, q, opts, pick, key, why, notes) in enumerate(QS):
     o = frame(sid, EB1, e(title), BL, "magic" if i else "fade")
-    lines = [("$", P_HOME, "gh auth login")] + [("d", a) for a in ANS[:i]] + [("y", q, {"(Y/n)": f"src{i}"} if not opts else {})]
+    lines = [("$", P_HOME, "gh auth login")] + answered(i) + [("y", q, {"(Y/n)": f"src{i}"} if not opts else {})]
     for x in opts:
         lines.append(("sel", x, {pick: f"src{i}"}) if x.startswith(">") else ("o", x))
     t = Term(lines, 96, 214, size=26, w=1728, lh=1.55)
@@ -498,8 +508,8 @@ for i, (sid, title, q, opts, pick, key, why, notes) in enumerate(QS):
     W(sid, o, notes, ("login", "로그인") if i == 0 else None)
 
 o = frame("code", EB1, "터미널에 나온 코드를 브라우저에 넣어요", BL, "magic")
-t = Term([("$", P_HOME, "gh auth login")] + [("d", a) for a in ANS] + [("o", ""), ("y", DEVICE[0], {CODE: "codesrc"}), ("o", DEVICE[1])], 96, 214, size=24)
-t.band(6, order=1)
+t = Term([("$", P_HOME, "gh auth login")] + answered(4) + [("o", ""), ("y", DEVICE[0], {CODE: "codesrc"}), ("o", DEVICE[1])], 96, 214, size=24)
+t.band(7, order=1)
 o.append(t.html())
 b1 = (p(f"font-size:30px;font-weight:700;color:{INK}", "Device Activation") + code_boxes(CODE, 34, "codedst", ' data-build-in="fly order 1" data-from="codesrc"') + gh_button("Continue", "btn-cont"))
 o.append(browser(1200, 330, 624, 400, "github.com/login/device", b1, "br1"))
@@ -510,15 +520,15 @@ o.append(cursor(3, target="btn-auth"))
 W("code", o, "질문이 끝나면 터미널에 여덟 글자 코드가 나와요. 코드는 로그인할 때마다 바뀌어요. Enter를 누르면 브라우저가 github.com/login/device를 열어요. 브라우저에서 코드를 넣고 Continue를 눌러요. 다음 화면에서 Authorize github를 누르면 허락이 끝나요. 브라우저가 저절로 안 열리면 주소를 직접 쳐서 들어가도 돼요. 브라우저 화면은 버튼 위치만 보이게 단순하게 그렸어요.")
 
 o = frame("logged", EB1, "Logged in as 다음에 내 아이디가 보이면 성공이에요", BL, "magic")
-t = Term([("$", P_HOME, "gh auth login")] + [("d", a) for a in ANS] + [("d", ""), ("d", DEVICE[0]), ("d", DEVICE[1]),
+t = Term([("$", P_HOME, "gh auth login")] + answered(4) + [("d", ""), ("d", DEVICE[0]), ("d", DEVICE[1]),
           ("g", LOGIN_TAIL[0]), ("o", LOGIN_TAIL[1]), ("g", LOGIN_TAIL[2]), ("d", LOGIN_TAIL[3]), ("g", LOGIN_TAIL[4], {"kim": "kimname"})], 96, 214, size=28, w=1728, lh=1.5)
 o.append(t.html())
-o += tag(t, 8, "브라우저 허락 끝", GR, 1)
-o += tag(t, 10, "HTTPS로 저장", GR, 1)
-o += tag(t, 11, "Mac, Windows에서는 보통 안 나와요", GRAY, 1)
-o += tag(t, 12, "내 GitHub 아이디", GR, 2)
-kx = t.sx(12, "kim")
-o.append(underline(2, round(kx - 2), round(kx + t.sw("kim") + 2), round(t.top(12) + t.lp - 2), GR))
+o += tag(t, 9, "브라우저 허락 끝", GR, 1)
+o += tag(t, 11, "HTTPS로 저장", GR, 1)
+o += tag(t, 12, "Mac, Windows에서는 보통 안 나와요", GRAY, 1)
+o += tag(t, 13, "내 GitHub 아이디", GR, 2)
+kx = t.sx(13, "kim")
+o.append(underline(2, round(kx - 2), round(kx + t.sw("kim") + 2), round(t.top(13) + t.lp - 2), GR))
 W("logged", o, "브라우저에서 Authorize를 누르면 터미널이 저절로 다음 줄을 출력해요. Authentication complete는 브라우저 허락이 끝났다는 뜻이에요. Configured git protocol은 앞에서 고른 HTTPS를 설정에 저장했다는 뜻이에요. 마지막 Logged in as kim에서 kim 자리에 내 GitHub 아이디가 보이면 성공이에요. 회색 saved in plain text 줄은 로그인 정보를 파일에 저장했다는 안내예요. 이 자료를 만든 환경에는 Mac의 키체인 같은 비밀 보관함이 없어서 나왔어요. Mac과 Windows는 보통 비밀 보관함에 저장해서 이 줄이 안 나와요.")
 
 o = frame("status1", EB1, "로그인하면 출입증(토큰)과 열 수 있는 문(권한) 목록이 생겨요", BL)
@@ -533,7 +543,7 @@ o.append(badge(96, 650, chips, attrs=' data-build-in="fly order 2" data-from="sc
 o.append(caption("이 목록에 없는 일은 못 해요. 4파트에서 여기에 한 칸이 늘어요.", 880, 2, size=30, color=SUB))
 W("status1", o, "로그인한 뒤 gh auth status를 다시 쳐요. 이번에는 kim 계정으로 로그인했다고 나와요. Token 줄은 GitHub이 gh에게 준 출입증이에요. 비밀번호 같은 거라 화면에는 앞 네 글자만 보여 줘요. Token scopes 줄은 이 출입증으로 할 수 있는 일의 목록이에요. repo는 레포 읽고 쓰기, read:org는 조직 보기, gist는 메모 조각, workflow는 Actions 설정이에요. 레포 지우기(delete_repo)는 목록에 없어요. 4파트에서 지우기를 시도하다가 이 목록 때문에 막혀요.")
 
-o = frame("gitcred", EB1, "질문 3의 Yes 덕분에 git push도 gh 로그인을 써요", BL)
+o = frame("gitcred", EB1, "Authenticate Git에 Yes라고 답해서 git push도 gh 로그인을 써요", BL)
 t = Term([("$", P_HOME, "cat ~/.gitconfig"), ("d", "…"), ("o", "[pull]"), ("o", "\trebase = false"), ("o", '[credential "https://github.com"]'),
           ("o", "\thelper ="), ("o", "\thelper = !/usr/local/bin/gh auth git-credential"), ("d", "…")], 96, 214, size=32, w=1728, lh=1.6)
 t.band(4, 6, order=1)
@@ -549,7 +559,7 @@ for k in range(2):
     x1, x2 = xs[k] + 520 + 10, xs[k + 1] - 12
     o.append(svg(arrow_path(f"M{x1},{fy + 55} L{x2},{fy + 55}", "#9AA3B5", 4) + head_at(x2 + 2, fy + 55, 0, "#9AA3B5", 14), 3 + k))
 o.append(caption("2강의 첫 push에서 뜨던 로그인 창이 이제 안 떠요.", 920, 4, size=30, color=SUB))
-W("gitcred", o, "질문 3에서 Yes를 고르면 gh가 git 설정 파일(~/.gitconfig)에 두 줄을 넣어요. credential은 로그인 정보라는 뜻이에요. github.com에 push 할 때 로그인 정보는 gh auth git-credential에게 물어보라는 설정이에요. 그래서 git push origin main을 치면 git이 gh에게 출입증을 받아서 바로 올려요. 위쪽 [pull] rebase = false는 6강에서 넣은 pull 설정이에요. helper = 처럼 빈 줄도 gh가 일부러 넣은 거라 지우지 않아요. 파일 내용은 tools/demo.sh에서 실제로 실행한 결과고, 위아래는 …로 줄였어요. Windows는 /usr/local/bin 자리의 설치 경로가 달라요.")
+W("gitcred", o, "Authenticate Git 질문에서 Yes를 고르면 gh가 git 설정 파일(~/.gitconfig)에 두 줄을 넣어요. credential은 로그인 정보라는 뜻이에요. github.com에 push 할 때 로그인 정보는 gh auth git-credential에게 물어보라는 설정이에요. 그래서 git push origin main을 치면 git이 gh에게 출입증을 받아서 바로 올려요. 위쪽 [pull] rebase = false는 6강에서 넣은 pull 설정이에요. helper = 처럼 빈 줄도 gh가 일부러 넣은 거라 지우지 않아요. 파일 내용은 tools/demo.sh에서 실제로 실행한 결과고, 위아래는 …로 줄였어요. Windows는 /usr/local/bin 자리의 설치 경로가 달라요.")
 
 # ---------- part 2: connect existing repos ----------
 EB2 = "2. 이미 있는 레포 연결하기"
@@ -649,8 +659,8 @@ o += tag(t, 6, "로그인 창 없이 올라갔어요", TEAL, 1)
 t2 = Term([("$", P_HOME, "gh repo list"), ("o", "NAME")] + [("o", l.split()[0]) for l in LIST3[4:]], 1240, 214, size=28, w=584, tid="t-list", attrs=bi("rise", 2))
 o.append(t2.html())
 o.append(pen_box(2, round(t2.tx - 12), round(t2.top(3) - 3), round(t2.sw("kim/my-notes") + 24), round(t2.lp + 6), TEAL))
-o.append(caption("질문 3에서 Yes를 고른 덕분이에요.", t.y + t.h + 44, 1, size=30, color=SUB, width=1100))
-W("create-push", o, "git remote -v로 origin이 https://github.com/kim/my-notes.git인지 보고, git push origin main으로 올려요. 비밀번호나 토큰을 묻지 않고 바로 올라가요. 1파트 질문 3에서 Yes를 골라 git이 gh 로그인을 쓰기 때문이에요. 오른쪽 gh repo list에 kim/my-notes가 한 줄 늘었어요. push 출력 가운데는 …로 줄였고, 오른쪽 목록은 화면에 맞추려고 뒤 칸을 잘랐어요.")
+o.append(caption("Authenticate Git 질문에서 Yes를 고른 덕분이에요.", t.y + t.h + 44, 1, size=30, color=SUB, width=1100))
+W("create-push", o, "git remote -v로 origin이 https://github.com/kim/my-notes.git인지 보고, git push origin main으로 올려요. 비밀번호나 토큰을 묻지 않고 바로 올라가요. 1파트의 Authenticate Git 질문에서 Yes를 골라 git이 gh 로그인을 쓰기 때문이에요. 오른쪽 gh repo list에 kim/my-notes가 한 줄 늘었어요. push 출력 가운데는 …로 줄였고, 오른쪽 목록은 화면에 맞추려고 뒤 칸을 잘랐어요.")
 
 o = frame("create-ask", EB3, "옵션이 생각나지 않으면 gh repo create만 쳐요", TEAL)
 t = Term([("$", P_PRAC, "gh repo create"), ("y", CREATE_Q[0]), ("sel", CREATE_Q[1]), ("o", CREATE_Q[2]), ("o", CREATE_Q[3])], 96, 214, size=32, w=1728, lh=1.6)
@@ -663,7 +673,7 @@ W("create-ask", o, "옵션이 기억나지 않으면 gh repo create만 쳐도 �
 
 # ---------- part 4: delete and scope ----------
 EB4 = "4. 레포 지우기와 권한 추가"
-o = frame("del-warn", EB4, "지운 레포는 되돌릴 수 없어요", RED)
+o = frame("del-warn", EB4, "지우면 레포 안의 것이 모두 사라져요", RED)
 ITEMS = (("Database", "커밋 기록과 README", "레포 안의 파일과 기록"), ("Chat", "이슈와 PR", "토론과 리뷰 기록"), ("Star", "스타와 포크 연결", "다른 사람이 누른 것"))
 RH, WY, WH = 116, 226, 52 + 84 + 3 * 116
 gin = "".join(f'<div style="display:flex;flex-direction:row;align-items:center;gap:22px;height:{RH}px;border-top:1px solid #E6E2D9;padding:0 36px">'
@@ -678,12 +688,14 @@ for k, (_, t_, _) in enumerate(ITEMS):
     y = WY + 52 + 84 + k * RH + RH // 2 + 2
     x0 = 96 + 36 + 34 + 22
     o.append(underline(1, x0 - 6, round(x0 + tw(t_, 36, mono=False) + 6), y, RED, 5))
-o.append(p(f"position:absolute;left:96px;top:{WY + WH + 30}px;font-size:32px;font-weight:700;color:{RED}", "모두 사라지고, GitHub에는 휴지통이 없어요.", bi("fade", 1)))
+o.append(p(f"position:absolute;left:96px;top:{WY + WH + 30}px;font-size:32px;font-weight:700;color:{RED}", "GitHub에서 모두 사라져요.", bi("fade", 1)))
 o.append(f'<div{bi("rise", 2)} style="position:absolute;left:1280px;top:{WY + 52 + 84}px;width:544px;height:{3 * RH}px;background:#E9F6EE;border-radius:20px;padding:34px 40px;display:flex;flex-direction:column;gap:18px">'
          f'<div style="display:flex;flex-direction:row;gap:14px;align-items:center"><x-icon name="Home" style="width:32px;height:32px;color:{GR}"></x-icon>' + p(f"font-size:28px;font-weight:700;color:#2D5E40", "내 컴퓨터") + '</div>'
          + p(f"font-family:{MONO};font-size:34px;font-weight:700;color:{INK}", "~/practice/my-notes") + p(f"font-size:32px;font-weight:700;color:{GR}", "폴더는 남아요") + '</div>')
-o.append(caption("연습용으로 만든 my-notes만 지워요. team-intro처럼 팀이 쓰는 레포는 지우지 않아요.", 900, 3, size=32))
-W("del-warn", o, "지우는 명령을 치기 전에 무엇이 사라지는지 먼저 봐요. GitHub에 있는 레포, 그 안의 이슈와 PR, 다른 사람이 누른 스타까지 모두 사라져요. 내 컴퓨터의 my-notes 폴더는 남아요. GitHub에는 휴지통이 없어서 지운 레포를 다시 꺼낼 수 없어요. 그래서 오늘은 방금 만든 연습용 my-notes만 지워요. 팀 레포는 절대 지우지 않아요.", ("delete", "레포 지우기"))
+o.append(caption("실수로 지웠다면 90일 안에 Settings, Repositories, Deleted repositories에서 되살려요.", 812, 3, size=30))
+o.append(caption("포크가 있으면 못 되살릴 수 있고 팀 권한은 돌아오지 않아요. (GitHub 공식 문서, 2026-12-22 확인)", 862, 3, size=26, color=SUB))
+o.append(caption("연습용으로 만든 my-notes만 지워요. team-intro처럼 팀이 쓰는 레포는 지우지 않아요.", 940, 4, size=30))
+W("del-warn", o, "지우는 명령을 치기 전에 무엇이 사라지는지 먼저 봐요. GitHub에 있는 레포, 그 안의 이슈와 PR, 다른 사람이 누른 스타까지 모두 사라져요. 내 컴퓨터의 my-notes 폴더는 남아요. 실수로 지웠다면 90일 안에 되살릴 수 있어요. GitHub 오른쪽 위 프로필 사진에서 Settings, Repositories, Deleted repositories를 차례로 누르고, 지운 레포 옆의 Restore를 눌러요. 지우고 나서 목록에 나올 때까지 한 시간쯤 걸리기도 해요. 포크가 있는 레포는 못 되살릴 수 있고, 되살려도 팀 권한은 돌아오지 않아요. 그래서 오늘은 방금 만든 연습용 my-notes만 지우고, 팀 레포는 지우지 않아요. 되살리는 방법은 GitHub 공식 문서에서 2026년 12월 22일에 확인했어요.", ("delete", "레포 지우기"))
 
 o = frame("del-try", EB4, "처음 gh repo delete는 권한이 없어서 막혀요", RED)
 t = Term([("$", P_HOME, "gh repo delete kim/my-notes"), ("o", ""), ("o", CONFIRM), ("e", DEL_403), ("o", DEL_HINT[0]), ("y", DEL_HINT[1])], 96, 214, size=24, w=1728, lh=1.8, tid="t-del")
@@ -854,7 +866,7 @@ for i, (t_, c, rows) in enumerate(groups):
         o.append(p(f"position:absolute;left:{x}px;top:{y}px;width:560px;font-family:{MONO};font-size:26px;font-weight:700;color:{INK};white-space:nowrap", e(k)))
         o.append(p(f"position:absolute;left:{x}px;top:{y + 42}px;width:540px;font-size:23px;color:{SUB}", e(d)))
 o.append(caption("커밋과 push는 git으로, 웹 버튼은 gh로 해요.", 860, None, size=32))
-o.append(caption("레포 지우기는 되돌릴 수 없어요. 지우기 전에 주인/이름을 한 번 더 확인해요.", 914, None, size=28, color=SUB))
+o.append(caption("지우기 전에 주인/이름을 한 번 더 확인해요. 실수로 지웠다면 90일 안에 GitHub 웹의 Deleted repositories에서 되살려요.", 914, None, size=28, color=SUB))
 W("cheatsheet", o, "오늘 쓴 명령을 세 묶음으로 모았어요. 로그인 세 개, 레포 다섯 개, 이슈와 PR 다섯 개예요. 커밋과 push, pull은 계속 git으로 하고, 웹사이트에서 누르던 버튼은 gh로 해요. 다음 수업부터 팀 레포를 만들 때 gh repo create로 시작해 봐요.")
 
 # ---------- toc ----------

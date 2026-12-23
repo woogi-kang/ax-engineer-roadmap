@@ -1,0 +1,7 @@
+$ uv run pytest -q
+.........                                                                [100%]
+9 passed in 0.01s
+$ uv run report.py tue.txt
+라떼 15000
+아메리카노 4500
+모카 11000

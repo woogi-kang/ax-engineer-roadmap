@@ -1,0 +1,140 @@
+{
+ "v": 1,
+ "kind": "python",
+ "source": "답, 토큰 수, 오류 문장은 Ollama 0.40.25와 qwen3:4b-instruct-2507-q4_K_M으로 받은 실제 기록이에요. 흉내 ollama 모듈이 기록을 돌려주고, 출력은 tools/practice.py의 맞는 답을 실제 파이썬(CPython 3.14)으로 실행한 값이에요.",
+ "cells": [
+  {
+   "id": "a0",
+   "chain": "a",
+   "page": 10,
+   "title": "기록한 응답을 돌려주는 흉내 ollama",
+   "part": "4 · 응답 꺼내기",
+   "code": "import sys\nimport types\n\n\nclass ResponseError(Exception):\n    def __init__(self, error, status_code=-1):\n        super().__init__(error)\n        self.error, self.status_code = error, status_code\n\n    def __str__(self):\n        return f\"{self.error} (status code: {self.status_code})\"\n\n\nclass Message:\n    def __init__(self, role, content):\n        self.role, self.content = role, content\n\n\nclass ChatResponse:\n    def __init__(self, content, n_in, n_out, ns, why):\n        self.message = Message(\"assistant\", content)\n        self.prompt_eval_count, self.eval_count = n_in, n_out\n        self.total_duration, self.done_reason = ns, why\n\n\nollama = types.ModuleType(\"ollama\")\nollama.ResponseError, ollama.on = ResponseError, True\n\n\ndef chat(model, messages, options=None):\n    if not ollama.on:\n        raise ConnectionError(\"Failed to connect to Ollama. Please check that Ollama is downloaded, running and accessible. https://ollama.com/download\")\n    if model != \"qwen3:4b-instruct-2507-q4_K_M\":\n        raise ResponseError(f\"model '{model}' not found\", 404)\n    for m in messages:\n        if set(m) != {\"role\", \"content\"} or m[\"role\"] not in (\"system\", \"user\", \"assistant\"):\n            raise ValueError(\"이 연습 칸에서는 role과 content를 담은 딕셔너리만 받아요\")\n    limit = (options or {}).get(\"num_predict\", 53)\n    if limit == 10:\n        return ChatResponse('라떼는 따뜻한 우유와', 20, 10, None, \"length\")\n    if limit < 53:\n        raise ValueError(\"이 연습 칸에는 10토큰에서 끊긴 답과 끝까지 쓴 답(53토큰)만 기록돼 있어요\")\n    return ChatResponse('라떼는 따뜻한 우유와 차의 향기를 만나는 우유 차, 부드러운 맛과 부드러운 풍미가 어우러져 편안한 경험을 선사합니다.', 20, 53, 23362810980, \"stop\")\n\n\nollama.chat = chat\nsys.modules[\"ollama\"] = ollama",
+   "hidden": true
+  },
+  {
+   "id": "a1",
+   "chain": "a",
+   "page": 8,
+   "title": "질문을 role과 content에 담기",
+   "part": "3 · messages",
+   "code": "import ollama\n\nMODEL = \"qwen3:4b-instruct-2507-q4_K_M\"\n\nresponse = ollama.chat(\n    model=MODEL,\n    messages=[\"라떼를 한 문장으로 소개해 주세요.\"],\n)\nprint(response.message.content)",
+   "expect": [
+    "라떼는 따뜻한 우유와 차의 향기를 만나는 우유 차, 부드러운 맛과 부드러운 풍미가 어우러져 편안한 경험을 선사합니다."
+   ],
+   "diff": "고쳐 보는 칸이에요. 리스트 안에 누가 한 말인지와 내용을 담은 딕셔너리를 넣어요. 답 문장이 나오면 돼요. 답은 수업 때 받은 응답을 그대로 돌려줘요."
+  },
+  {
+   "id": "b0",
+   "chain": "b",
+   "page": 10,
+   "title": "기록한 응답을 돌려주는 흉내 ollama",
+   "part": "4 · 응답 꺼내기",
+   "code": "import sys\nimport types\n\n\nclass ResponseError(Exception):\n    def __init__(self, error, status_code=-1):\n        super().__init__(error)\n        self.error, self.status_code = error, status_code\n\n    def __str__(self):\n        return f\"{self.error} (status code: {self.status_code})\"\n\n\nclass Message:\n    def __init__(self, role, content):\n        self.role, self.content = role, content\n\n\nclass ChatResponse:\n    def __init__(self, content, n_in, n_out, ns, why):\n        self.message = Message(\"assistant\", content)\n        self.prompt_eval_count, self.eval_count = n_in, n_out\n        self.total_duration, self.done_reason = ns, why\n\n\nollama = types.ModuleType(\"ollama\")\nollama.ResponseError, ollama.on = ResponseError, True\n\n\ndef chat(model, messages, options=None):\n    if not ollama.on:\n        raise ConnectionError(\"Failed to connect to Ollama. Please check that Ollama is downloaded, running and accessible. https://ollama.com/download\")\n    if model != \"qwen3:4b-instruct-2507-q4_K_M\":\n        raise ResponseError(f\"model '{model}' not found\", 404)\n    for m in messages:\n        if set(m) != {\"role\", \"content\"} or m[\"role\"] not in (\"system\", \"user\", \"assistant\"):\n            raise ValueError(\"이 연습 칸에서는 role과 content를 담은 딕셔너리만 받아요\")\n    limit = (options or {}).get(\"num_predict\", 53)\n    if limit == 10:\n        return ChatResponse('라떼는 따뜻한 우유와', 20, 10, None, \"length\")\n    if limit < 53:\n        raise ValueError(\"이 연습 칸에는 10토큰에서 끊긴 답과 끝까지 쓴 답(53토큰)만 기록돼 있어요\")\n    return ChatResponse('라떼는 따뜻한 우유와 차의 향기를 만나는 우유 차, 부드러운 맛과 부드러운 풍미가 어우러져 편안한 경험을 선사합니다.', 20, 53, 23362810980, \"stop\")\n\n\nollama.chat = chat\nsys.modules[\"ollama\"] = ollama",
+   "hidden": true
+  },
+  {
+   "id": "b1",
+   "chain": "b",
+   "page": 11,
+   "title": "토큰 수와 초를 제자리에 찍기",
+   "part": "4 · 응답 꺼내기",
+   "code": "import ollama\n\nMODEL = \"qwen3:4b-instruct-2507-q4_K_M\"\n\nresponse = ollama.chat(model=MODEL, messages=[{\"role\": \"user\", \"content\": \"라떼를 한 문장으로 소개해 주세요.\"}])\n\nprint(\"읽은 토큰\", response.eval_count)\nprint(\"쓴 토큰\", response.prompt_eval_count)\nprint(\"걸린 시간\", response.total_duration, \"초\")",
+   "expect": [
+    "읽은 토큰 20",
+    "쓴 토큰 53",
+    "걸린 시간 23.4 초"
+   ],
+   "diff": "고쳐 보는 칸이에요. 두 토큰 수가 뒤바뀌었고 시간은 나노초예요. 읽은 토큰 20, 쓴 토큰 53, 걸린 시간 23.4 초가 나오면 돼요."
+  },
+  {
+   "id": "b2",
+   "chain": "b",
+   "page": 12,
+   "title": "답 글자 꺼내기",
+   "part": "4 · 응답 꺼내기",
+   "code": "import ollama\n\nMODEL = \"qwen3:4b-instruct-2507-q4_K_M\"\n\nresponse = ollama.chat(model=MODEL, messages=[{\"role\": \"user\", \"content\": \"라떼를 한 문장으로 소개해 주세요.\"}])\n\nprint(response.content)",
+   "expect": [
+    "라떼는 따뜻한 우유와 차의 향기를 만나는 우유 차, 부드러운 맛과 부드러운 풍미가 어우러져 편안한 경험을 선사합니다."
+   ],
+   "diff": "고쳐 보는 칸이에요. AttributeError가 나요. 답 글자는 한 단계 더 안쪽에 있어요."
+  },
+  {
+   "id": "c0",
+   "chain": "c",
+   "page": 10,
+   "title": "기록한 응답을 돌려주는 흉내 ollama",
+   "part": "4 · 응답 꺼내기",
+   "code": "import sys\nimport types\n\n\nclass ResponseError(Exception):\n    def __init__(self, error, status_code=-1):\n        super().__init__(error)\n        self.error, self.status_code = error, status_code\n\n    def __str__(self):\n        return f\"{self.error} (status code: {self.status_code})\"\n\n\nclass Message:\n    def __init__(self, role, content):\n        self.role, self.content = role, content\n\n\nclass ChatResponse:\n    def __init__(self, content, n_in, n_out, ns, why):\n        self.message = Message(\"assistant\", content)\n        self.prompt_eval_count, self.eval_count = n_in, n_out\n        self.total_duration, self.done_reason = ns, why\n\n\nollama = types.ModuleType(\"ollama\")\nollama.ResponseError, ollama.on = ResponseError, True\n\n\ndef chat(model, messages, options=None):\n    if not ollama.on:\n        raise ConnectionError(\"Failed to connect to Ollama. Please check that Ollama is downloaded, running and accessible. https://ollama.com/download\")\n    if model != \"qwen3:4b-instruct-2507-q4_K_M\":\n        raise ResponseError(f\"model '{model}' not found\", 404)\n    for m in messages:\n        if set(m) != {\"role\", \"content\"} or m[\"role\"] not in (\"system\", \"user\", \"assistant\"):\n            raise ValueError(\"이 연습 칸에서는 role과 content를 담은 딕셔너리만 받아요\")\n    limit = (options or {}).get(\"num_predict\", 53)\n    if limit == 10:\n        return ChatResponse('라떼는 따뜻한 우유와', 20, 10, None, \"length\")\n    if limit < 53:\n        raise ValueError(\"이 연습 칸에는 10토큰에서 끊긴 답과 끝까지 쓴 답(53토큰)만 기록돼 있어요\")\n    return ChatResponse('라떼는 따뜻한 우유와 차의 향기를 만나는 우유 차, 부드러운 맛과 부드러운 풍미가 어우러져 편안한 경험을 선사합니다.', 20, 53, 23362810980, \"stop\")\n\n\nollama.chat = chat\nsys.modules[\"ollama\"] = ollama",
+   "hidden": true
+  },
+  {
+   "id": "c1",
+   "chain": "c",
+   "page": 14,
+   "title": "잘린 답을 알아채기",
+   "part": "5 · options",
+   "code": "import ollama\n\nMODEL = \"qwen3:4b-instruct-2507-q4_K_M\"\n\nresponse = ollama.chat(\n    model=MODEL,\n    messages=[{\"role\": \"user\", \"content\": \"라떼를 한 문장으로 소개해 주세요.\"}],\n    options={\"temperature\": 0, \"num_predict\": 10},\n)\nif response.done_reason == \"stop\":\n    print(\"답이 잘렸어요. num_predict를 늘려요\")\nprint(response.message.content)",
+   "expect": [
+    "답이 잘렸어요. num_predict를 늘려요",
+    "라떼는 따뜻한 우유와"
+   ],
+   "diff": "고쳐 보는 칸이에요. done_reason에 어떤 값이 오면 잘린 답인지 조건을 고쳐요. 안내 문장과 끊긴 답이 함께 나오면 돼요."
+  },
+  {
+   "id": "d0",
+   "chain": "d",
+   "page": 10,
+   "title": "기록한 응답을 돌려주는 흉내 ollama",
+   "part": "4 · 응답 꺼내기",
+   "code": "import sys\nimport types\n\n\nclass ResponseError(Exception):\n    def __init__(self, error, status_code=-1):\n        super().__init__(error)\n        self.error, self.status_code = error, status_code\n\n    def __str__(self):\n        return f\"{self.error} (status code: {self.status_code})\"\n\n\nclass Message:\n    def __init__(self, role, content):\n        self.role, self.content = role, content\n\n\nclass ChatResponse:\n    def __init__(self, content, n_in, n_out, ns, why):\n        self.message = Message(\"assistant\", content)\n        self.prompt_eval_count, self.eval_count = n_in, n_out\n        self.total_duration, self.done_reason = ns, why\n\n\nollama = types.ModuleType(\"ollama\")\nollama.ResponseError, ollama.on = ResponseError, True\n\n\ndef chat(model, messages, options=None):\n    if not ollama.on:\n        raise ConnectionError(\"Failed to connect to Ollama. Please check that Ollama is downloaded, running and accessible. https://ollama.com/download\")\n    if model != \"qwen3:4b-instruct-2507-q4_K_M\":\n        raise ResponseError(f\"model '{model}' not found\", 404)\n    for m in messages:\n        if set(m) != {\"role\", \"content\"} or m[\"role\"] not in (\"system\", \"user\", \"assistant\"):\n            raise ValueError(\"이 연습 칸에서는 role과 content를 담은 딕셔너리만 받아요\")\n    limit = (options or {}).get(\"num_predict\", 53)\n    if limit == 10:\n        return ChatResponse('라떼는 따뜻한 우유와', 20, 10, None, \"length\")\n    if limit < 53:\n        raise ValueError(\"이 연습 칸에는 10토큰에서 끊긴 답과 끝까지 쓴 답(53토큰)만 기록돼 있어요\")\n    return ChatResponse('라떼는 따뜻한 우유와 차의 향기를 만나는 우유 차, 부드러운 맛과 부드러운 풍미가 어우러져 편안한 경험을 선사합니다.', 20, 53, 23362810980, \"stop\")\n\n\nollama.chat = chat\nsys.modules[\"ollama\"] = ollama",
+   "hidden": true
+  },
+  {
+   "id": "d1",
+   "chain": "d",
+   "page": 17,
+   "title": "서버가 꺼져도 끝까지 돌게 하기",
+   "part": "6 · 함수와 오류",
+   "code": "import ollama\n\nollama.on = False   # 연습용 스위치: 서버가 꺼진 것처럼 해요\nMODEL = \"qwen3:4b-instruct-2507-q4_K_M\"\n\n\ndef ask(question):\n    try:\n        response = ollama.chat(model=MODEL, messages=[{\"role\": \"user\", \"content\": question}])\n    except ollama.ResponseError as error:\n        return f\"모델이 요청을 받지 못했어요: {error.error}\"\n    return response.message.content\n\n\nfor menu in [\"아메리카노\", \"바닐라 라떼\"]:\n    print(menu, \"|\", ask(f\"{menu}를 한 줄로 소개해 주세요.\"))",
+   "expect": [
+    "아메리카노 | Ollama 서버가 꺼져 있어요.",
+    "바닐라 라떼 | Ollama 서버가 꺼져 있어요."
+   ],
+   "diff": "고쳐 보는 칸이에요. 서버가 꺼졌을 때 나는 오류도 잡아 \"Ollama 서버가 꺼져 있어요.\"를 돌려줘요. 두 메뉴 모두 안내가 나오면 돼요."
+  },
+  {
+   "id": "e0",
+   "chain": "e",
+   "page": 10,
+   "title": "기록한 응답을 돌려주는 흉내 ollama",
+   "part": "4 · 응답 꺼내기",
+   "code": "import sys\nimport types\n\n\nclass ResponseError(Exception):\n    def __init__(self, error, status_code=-1):\n        super().__init__(error)\n        self.error, self.status_code = error, status_code\n\n    def __str__(self):\n        return f\"{self.error} (status code: {self.status_code})\"\n\n\nclass Message:\n    def __init__(self, role, content):\n        self.role, self.content = role, content\n\n\nclass ChatResponse:\n    def __init__(self, content, n_in, n_out, ns, why):\n        self.message = Message(\"assistant\", content)\n        self.prompt_eval_count, self.eval_count = n_in, n_out\n        self.total_duration, self.done_reason = ns, why\n\n\nollama = types.ModuleType(\"ollama\")\nollama.ResponseError, ollama.on = ResponseError, True\n\n\ndef chat(model, messages, options=None):\n    if not ollama.on:\n        raise ConnectionError(\"Failed to connect to Ollama. Please check that Ollama is downloaded, running and accessible. https://ollama.com/download\")\n    if model != \"qwen3:4b-instruct-2507-q4_K_M\":\n        raise ResponseError(f\"model '{model}' not found\", 404)\n    for m in messages:\n        if set(m) != {\"role\", \"content\"} or m[\"role\"] not in (\"system\", \"user\", \"assistant\"):\n            raise ValueError(\"이 연습 칸에서는 role과 content를 담은 딕셔너리만 받아요\")\n    limit = (options or {}).get(\"num_predict\", 53)\n    if limit == 10:\n        return ChatResponse('라떼는 따뜻한 우유와', 20, 10, None, \"length\")\n    if limit < 53:\n        raise ValueError(\"이 연습 칸에는 10토큰에서 끊긴 답과 끝까지 쓴 답(53토큰)만 기록돼 있어요\")\n    return ChatResponse('라떼는 따뜻한 우유와 차의 향기를 만나는 우유 차, 부드러운 맛과 부드러운 풍미가 어우러져 편안한 경험을 선사합니다.', 20, 53, 23362810980, \"stop\")\n\n\nollama.chat = chat\nsys.modules[\"ollama\"] = ollama",
+   "hidden": true
+  },
+  {
+   "id": "e1",
+   "chain": "e",
+   "page": 16,
+   "title": "틀린 모델 이름을 안내하기",
+   "part": "6 · 함수와 오류",
+   "code": "import ollama\n\nMODEL = \"qwen9:4b\"\n\ntry:\n    response = ollama.chat(model=MODEL, messages=[{\"role\": \"user\", \"content\": \"안녕\"}])\n    print(response.message.content)\nexcept ConnectionError:\n    print(\"서버를 켜 주세요\")\nexcept ollama.ResponseError as error:\n    print(response.error)",
+   "expect": [
+    "model 'qwen9:4b' not found"
+   ],
+   "diff": "고쳐 보는 칸이에요. chat()이 실패해서 response에는 아무것도 담기지 않았어요. model 'qwen9:4b' not found만 나오게 고쳐요."
+  },
+  {
+   "id": "f1",
+   "chain": "f",
+   "page": 20,
+   "title": "읽은 토큰까지 더한 영수증",
+   "part": "7 · 실제 상황",
+   "code": "# 수업에서 메뉴 세 개를 물었을 때의 [읽은 토큰, 쓴 토큰]이에요.\nused = {\"아메리카노\": [40, 22], \"바닐라 라떼\": [41, 17], \"레몬 에이드\": [40, 19]}\n\ntotal = 0\nfor menu, (n_in, n_out) in used.items():\n    total += n_out\nprint(\"모두\", total, \"토큰\")",
+   "expect": [
+    "모두 179 토큰"
+   ],
+   "diff": "고쳐 보는 칸이에요. 클라우드 모델은 읽은 토큰에도 돈을 받아요. 모두 179 토큰이 나오면 돼요."
+  }
+ ]
+}

@@ -248,8 +248,6 @@ def lockers(pairs, left, top, w=260, h=170, color=K1, bg=K1BG, attrs="", fs=36, 
     return "".join(o)
 
 
-
-
 def fly(order, src, extra=""):
     return f' data-build-in="fly order {order}" data-from="{src}"{extra}'
 
@@ -269,9 +267,6 @@ def label(x, y, text, color, size=28, attrs="", mono=False):
 def reading(x, y, text, color, order, size=32):
     """One plain line that says how to read an error. No box."""
     return p(f"position:absolute;left:{x}px;top:{y}px;width:1728px;font-size:{size}px;font-weight:700;line-height:1.4;color:{color}", e(text), rise(order))
-
-
-
 
 
 def cbot(top, n):
@@ -343,7 +338,6 @@ def tint(order, x, y, w, h, color):
     r, g, b = int(c[0:2], 16), int(c[2:4], 16), int(c[4:6], 16)
     at = f' data-build-in="fade order {order}"' if order else ""
     return f'<div{at} style="position:absolute;left:{x:.0f}px;top:{y:.0f}px;width:{w:.0f}px;height:{h:.0f}px;border-radius:6px;background:rgba({r},{g},{b},0.18);border-bottom:4px solid {color}"></div>'
-
 
 
 # ---------- this deck ----------
@@ -454,7 +448,7 @@ ORDER.append("toc")
 
 # ---------- setup ----------
 o = [sec("setup")] + head("들어가기", "ml-basics 프로젝트에 datasets 폴더를 만들어요", JP)
-TL = [("$", "cd ml-basics"), ("$", "mkdir datasets"), ("o", ""), ("$", "ls datasets"), ("o", "usa_housing.csv")]
+TL = [("$", "cd ml-basics"), ("$", "mkdir datasets"), ("o", "← 받은 usa_housing.csv를 이 폴더에 넣어요"), ("$", "ls datasets"), ("o", "usa_housing.csv")]
 o.append(term(96, 214, 860, TL, 32, tid="t-setup"))
 LHt = 32 * 1.55
 o.append(box(1, 96 + 34 - 10, 214 + 26 + 4 * LHt - 4, 32 * 0.6 * 15 + 20, LHt + 8, "#F2C46D", 4, 10))
@@ -470,7 +464,7 @@ for i, (n_, c_, d, folder) in enumerate(tree):
 o.append(tag(TX + 2 * 56 + 32 * 0.6 * 10 + 60, 290 + 3 * 80 + 32, "4파트에서 만들어요", GRAY, 2, 26))
 o.append(tag(TX + 56 + 32 * 0.6 * 11 + 50, 290 + 4 * 80 + 32, "오늘 노트북", JP, 2, 26))
 o.append(caption("노트북 커널은 .venv를 골라요(터미널과 Git 10강). 패키지는 uv add로만 넣어요.", 920, 3))
-W("setup", o, "1강과 2강에서 쓴 ml-basics 프로젝트를 이어서 써요. 터미널에서 ml-basics 폴더로 들어가 datasets 폴더를 만들어요. 수업에서 받은 usa_housing.csv를 이 폴더에 넣어요. 파일은 이 챕터 폴더의 datasets에도 있어요. 오른쪽은 폴더 모양이에요. VS Code에서 ml-basics 폴더를 열고 house.ipynb를 만든 뒤 커널은 .venv로 골라요. office.csv는 4파트에서 노트북이 직접 만들어요." + REAL)
+W("setup", o, "1강과 2강에서 쓴 ml-basics 프로젝트를 이어서 써요. 터미널에서 ml-basics 폴더로 들어가 datasets 폴더를 만들어요. 방금 만든 폴더는 비어 있어요. 수업에서 받은 usa_housing.csv를 이 폴더에 넣은 다음 ls로 확인해요. 파일은 이 챕터 폴더의 datasets에도 있어요. 오른쪽은 폴더 모양이에요. VS Code에서 ml-basics 폴더를 열고 house.ipynb를 만든 뒤 커널은 .venv로 골라요. office.csv는 4파트에서 노트북이 직접 만들어요." + REAL)
 
 # ---------- part 1 ----------
 o = [sec("why")] + head(EB1, "표 200줄로는 안 보이던 규칙이 점으로 찍으면 보여요", K1)
@@ -489,7 +483,7 @@ o.append(caption("머신러닝은 먼저 그려 보고 규칙이 있는지 확�
 W("why", o, "왼쪽은 오늘 만들 오피스텔 데이터의 앞 다섯 줄이에요. 면적과 가격이 200줄 있어요. 숫자만 봐서는 넓을수록 비싼지 한눈에 알기 어려워요. 같은 200줄을 점으로 찍으면 오른쪽처럼 점들이 오른쪽 위로 올라가요. 머신러닝 모델은 이런 규칙을 찾는 프로그램이에요. 그래서 모델에 넣기 전에 먼저 그려서 규칙이 있는지 봐요." + REAL, ("p1", "왜 필요한가"))
 
 o = [sec("big")] + head(EB1, "오늘은 그래프와 연습 데이터, 머신러닝 기초 1강은 학습과 채점이에요", K1)
-ST5 = [("표 준비", "pandas", "45, 46", K1, True), ("그래프로 보기", "matplotlib", "47", K2, True), ("연습 데이터", "NumPy 난수", "47", K4, True), ("학습하고 예측", "scikit-learn", "48", GRAY, False), ("채점", "scikit-learn", "48", GRAY, False)]
+ST5 = [("표 준비", "pandas", "1강, 2강", K1, True), ("그래프로 보기", "matplotlib", "3강", K2, True), ("연습 데이터", "NumPy 난수", "3강", K4, True), ("학습하고 예측", "scikit-learn", "머신러닝 기초 1강", GRAY, False), ("채점", "scikit-learn", "머신러닝 기초 1강", GRAY, False)]
 BW, GAP_, Y0 = 280, 77, 300
 BH5 = 430
 for i, (h_, lib, ch, c_, on) in enumerate(ST5):
@@ -505,7 +499,7 @@ for i, (h_, lib, ch, c_, on) in enumerate(ST5):
 o.append(f'<div data-build-in="fade order 3" style="position:absolute;left:{96 + BW + GAP_ - 20}px;top:{Y0 - 30}px;width:{2 * BW + GAP_ + 40}px;height:{BH5 + 110}px;border-radius:26px;border:4px solid {K2};"></div>')
 o.append(label(96 + BW + GAP_ - 20, Y0 - 76, "오늘", K2, 30, fade(3)))
 o.append(caption("4파트에서 만든 데이터가 머신러닝 기초 1강의 연습 문제가 돼요.", 920, 4))
-W("big", o, "머신러닝 기초 수업은 다섯 단계로 흘러가요. 1강과 2강에서 pandas로 표를 준비했어요. 오늘은 그 표를 matplotlib으로 그려 보고, NumPy 난수로 연습 데이터를 만들어요. 머신러닝 기초 1강에서는 scikit-learn으로 모델을 학습하고 예측한 뒤 얼마나 맞혔는지 채점해요. 오늘 만드는 데이터는 정답을 알고 만들기 때문에 머신러닝 기초 1강에서 모델이 정답을 잘 찾았는지 확인할 수 있어요.")
+W("big", o, "첫 모델을 만들기까지 다섯 단계예요. 1강과 2강에서 pandas로 표를 준비했어요. 오늘은 그 표를 matplotlib으로 그려 보고, NumPy 난수로 연습 데이터를 만들어요. 머신러닝 기초 1강에서는 scikit-learn으로 모델을 학습하고 예측한 뒤 얼마나 맞혔는지 채점해요. 오늘 만드는 데이터는 정답을 알고 만들기 때문에 머신러닝 기초 1강에서 모델이 정답을 잘 찾았는지 확인할 수 있어요.")
 
 o = [sec("libs")] + head(EB1, "오늘 쓰는 도구 셋: 표는 pandas, 그림은 matplotlib, 난수는 NumPy", K1)
 LIB = [("import pandas as pd", "pd", "표를 읽고 쓰고 골라요", "엑셀 표", "45", K1),
@@ -522,19 +516,6 @@ o.append(f'<div data-build-in="rise order 4" style="position:absolute;left:96px;
              + f'<span style="color:{GRAY}">np, pd, plt는 세계 어디서나 쓰는 약속이에요.</span>') + '</div>')
 W("libs", o, "오늘은 도구 세 개를 같이 써요. pandas는 1강에서 배운 표 도구예요. NumPy는 숫자 배열 도구인데, 오늘은 그 안의 난수 기능으로 연습 데이터를 만들어요. matplotlib은 그래프 도구예요. 정확히는 matplotlib 패키지 안의 pyplot 모듈을 불러와 plt라고 불러요. 점은 패키지 안의 모듈을 가리켜요. 파이썬 프로그래밍 17강에서 배운 import 모듈 as 별명과 같아요. np, pd, plt는 다른 사람 코드에서도 똑같이 쓰는 별명이라 그대로 쓰는 게 좋아요.")
 
-o = [sec("min")] + head(EB1, "가장 짧은 그래프: x 리스트와 y 리스트를 plt.plot에 넣어요", K1)
-CFS[0] = 28
-MN = ['months = ["1월", "2월", "3월", "4월", "5월", "6월"]', "sales = [120, 135, 120, 160, 170, 190]", "", "plt.plot(months, sales)", "plt.show()"]
-o += cell({"id": "c-min", "lines": MN, "n": 3}, 96, 200, 950, sel="c-min")
-o.append(tint(1, cx(96, "plt.plot(") - 4, ly(200, 3) - LH() / 2, tw("months") + 8, LH(), K1))
-o.append(tint(1, cx(96, "plt.plot(months, ") - 4, ly(200, 3) - LH() / 2, tw("sales") + 8, LH(), K4))
-o.append(tag(cx(96, MN[3]) + 40, ly(200, 3), "가로(x), 세로(y) 순서", INK, 1, 26))
-o.append(tag(cx(96, MN[4]) + 40, ly(200, 4), "셀 아래에 그림을 보여 줘요", GRAY, 2, 26))
-MW = 760
-o.append(img(1080, 196, 744, "min-1.png", rise(2), "min-img"))
-o.append(note(96 + 105, cbot(200, 5) + 50, 860, "months 6개와 sales 6개가 같은 자리끼리 짝이 돼요.<br>1월은 120, 2월은 135, … 6월은 190이에요.", INK, 28, fade(3)))
-o.append(note(96 + 105, cbot(200, 5) + 170, 860, "plt는 다음 장 셀 [1]에서 불러오는 matplotlib.pyplot이에요.", GRAY, 24, fade(3)))
-W("min", o, "가장 짧은 그래프부터 그려 봐요. 가로축에 놓을 값 리스트와 세로축에 놓을 값 리스트를 plt.plot에 차례로 넣어요. 순서가 중요해요. 앞이 가로 x, 뒤가 세로 y예요. 두 리스트는 같은 자리끼리 짝이 돼서 1월에 120, 2월에 135 자리에 점을 찍고 선으로 이어요. plt.show는 다 그린 그림을 셀 아래에 보여 줘요. 다음 파트에서 제목과 축 이름, 점 모양을 하나씩 붙여요." + NEW1 + REAL)
 
 # ---------- part 2 ----------
 o = [sec("cells12")] + head(EB2, "노트북 맨 위 두 셀: 불러오기와 한글 글꼴", K2)
@@ -555,6 +536,20 @@ o.append(lspot(1, 96 + 87, FT, 980 - 87, 10 + 7 * LH() + 8, FT + 10 + 2 * LH(), 
 o.append(lspot(2, 96 + 87, FT, 980 - 87, 10 + 7 * LH() + 8, FT + 10 + 3 * LH(), 4 * LH(), bar=K2))
 o.append(lspot_off(3))
 W("cells12", o, "노트북 맨 위에 두 셀을 먼저 실행해요. 첫 셀은 세 도구를 불러와요. 둘째 셀은 2강에서 본 한글 글꼴 설정이에요. platform.system은 지금 컴퓨터의 운영체제 이름을 글자로 돌려줘요. Windows면 Windows, Mac이면 Darwin이에요. plt.rcParams는 matplotlib의 설정 딕셔너리라서 font.family 키에 글꼴 이름을 넣으면 그 뒤 그래프에 한글이 나와요. 이 셀을 빼면 한글이 네모로 깨져요. 5파트에서 그 화면을 봐요.")
+
+o = [sec("min")] + head(EB2, "가장 짧은 그래프: x 리스트와 y 리스트를 plt.plot에 넣어요", K2)
+CFS[0] = 28
+MN = ['months = ["1월", "2월", "3월", "4월", "5월", "6월"]', "sales = [120, 135, 120, 160, 170, 190]", "", "plt.plot(months, sales)", "plt.show()"]
+o += cell({"id": "c-min", "lines": MN, "n": 3}, 96, 200, 950, sel="c-min")
+o.append(tint(1, cx(96, "plt.plot(") - 4, ly(200, 3) - LH() / 2, tw("months") + 8, LH(), K1))
+o.append(tint(1, cx(96, "plt.plot(months, ") - 4, ly(200, 3) - LH() / 2, tw("sales") + 8, LH(), K4))
+o.append(tag(cx(96, MN[3]) + 40, ly(200, 3), "가로(x), 세로(y) 순서", INK, 1, 26))
+o.append(tag(cx(96, MN[4]) + 40, ly(200, 4), "셀 아래에 그림을 보여 줘요", GRAY, 2, 26))
+MW = 760
+o.append(img(1080, 196, 744, "min-1.png", rise(2), "min-img"))
+o.append(note(96 + 105, cbot(200, 5) + 50, 860, "months 6개와 sales 6개가 같은 자리끼리 짝이 돼요.<br>1월은 120, 2월은 135, … 6월은 190이에요.", INK, 28, fade(3)))
+o.append(note(96 + 105, cbot(200, 5) + 170, 860, "plt는 앞 장 셀 [1]에서 불러온 matplotlib.pyplot이에요.", GRAY, 24, fade(3)))
+W("min", o, "가장 짧은 그래프부터 그려 봐요. 가로축에 놓을 값 리스트와 세로축에 놓을 값 리스트를 plt.plot에 차례로 넣어요. 순서가 중요해요. 앞이 가로 x, 뒤가 세로 y예요. 두 리스트는 같은 자리끼리 짝이 돼서 1월에 120, 2월에 135 자리에 점을 찍고 선으로 이어요. plt.show는 다 그린 그림을 셀 아래에 보여 줘요. 다음 장부터 제목과 축 이름, 점 모양을 하나씩 붙여요. 연습용 새 노트북에서 앞 장의 두 셀을 실행한 다음 친 셀이라 번호가 [3]이에요. 뒤에 나오는 수업 노트북의 셀 [3]은 제목과 범례까지 붙인 선 그래프예요." + REAL)
 
 o = [sec("anatomy")] + head(EB2, "그래프 한 장은 그림판 fig와 그래프 칸 ax로 되어 있어요", K2)
 AW = 760
@@ -585,8 +580,9 @@ for k, (w_, h_, t_, x0) in enumerate([(6, 5, "(6, 5) 선 그래프", 96), (8, 5,
     o.append(f'<div data-build-in="rise order 3"{DELAY(k * 120)} style="position:absolute;left:{x0}px;top:{y0}px;width:{w_ * S_}px;height:{h_ * S_}px;border-radius:8px;border:3px solid {K2 if k == 0 else "#C9CED8"};background:#FFFFFF">'
              + f'<div style="position:absolute;left:12%;top:10%;width:80%;height:76%;border:2px dashed {"#9AA0AB"}"></div></div>')
     o.append(p(f"position:absolute;left:{x0}px;top:{y0 + h_ * S_ + 16}px;width:{w_ * S_ + 60}px;font-family:{MONO};font-size:26px;font-weight:700;color:{K2 if k == 0 else GRAY};white-space:nowrap", e(t_), rise(3) + DELAY(k * 120)))
-o.append(note(96, 930, 1728, "바깥 실선이 fig, 안쪽 점선이 ax예요. 1인치가 100픽셀이라 (6, 5)는 600×500 그림이에요.", INK, 30, fade(4)))
-W("subplots", o, "plt.subplots는 그림판 fig와 그래프 칸 ax를 한 번에 만들어 두 개를 돌려줘요. 파이썬 프로그래밍 8강에서 배운 x, y = 함수()처럼 왼쪽에 이름 두 개를 적어 받아요. figsize는 그림 크기예요. 괄호 안 앞이 가로, 뒤가 세로이고 단위는 인치예요. 노트북은 1인치를 100픽셀로 그려서 (6, 5)는 가로 600, 세로 500 픽셀이에요. 수업 셀 출력의 Figure size 600x500이 이 숫자예요. 수업에서는 선 그래프에 (6, 5), 오피스텔 산점도에 (8, 5), 미국 집값에 (6, 3)을 썼어요. 크기는 보기 좋게 고르면 돼요.")
+o.append(note(96, 890, 1728, "바깥 실선이 fig, 안쪽 점선이 ax예요. 1인치가 100픽셀이라 (6, 5)는 600×500 그림이에요.", INK, 30, fade(4)))
+o.append(note(96, 955, 1728, "새 셀에 이 줄만 적어 두고 아직 실행하지 않아요. 11쪽과 12쪽의 줄을 바로 아래에 이어 적어요.", K2, 28))
+W("subplots", o, "plt.subplots는 그림판 fig와 그래프 칸 ax를 한 번에 만들어 두 개를 돌려줘요. 파이썬 프로그래밍 8강에서 배운 x, y = 함수()처럼 왼쪽에 이름 두 개를 적어 받아요. figsize는 그림 크기예요. 괄호 안 앞이 가로, 뒤가 세로이고 단위는 인치예요. 노트북은 1인치를 100픽셀로 그려서 (6, 5)는 가로 600, 세로 500 픽셀이에요. 수업 셀 출력의 Figure size 600x500이 이 숫자예요. 이 줄은 선 그래프 셀의 첫 줄이에요. 새 셀에 적어 두고, 11쪽과 12쪽의 줄까지 이어 적은 다음 한 번에 실행해요. 수업에서는 선 그래프에 (6, 5), 오피스텔 산점도에 (8, 5), 미국 집값에 (6, 3)을 썼어요. 크기는 보기 좋게 고르면 돼요.")
 
 o = [sec("plot")] + head(EB2, "ax.plot(x, y, marker, label): 자리마다 하는 일이 달라요", K2)
 o.append(strip_code(96, 200, 1728, 130, [("ax.plot(", W_, None), ("months", "#9DC3F2", None), (", ", W_, None), ("sales", "#F2A7CF", None), (", ", W_, None), ('marker="o"', CF, None), (", ", W_, None), ('label="매출"', "#F2C46D", None), (")", W_, None)], 44))
@@ -608,26 +604,30 @@ for k, (t_, kind) in enumerate(MK):
            "x": f'<p style="font-size:52px;font-weight:900;line-height:42px;color:{K3}">✕</p>'}[kind]
     o.append(f'<div data-build-in="rise order 3"{DELAY(k * 80)} style="position:absolute;left:{x}px;top:440px;width:130px;height:130px;border-radius:14px;border:2px solid {LINE};background:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px">{shp}'
              + p(f"font-family:{MONO};font-size:26px;font-weight:700;color:{INK}", e(t_)) + '</div>')
-o.append(note(MKX, 600, 640, "marker를 안 적으면 점 없이 선만 그려요(앞 파트의 가장 짧은 그래프).", GRAY, 24, rise(3)))
+o.append(note(MKX, 600, 640, "marker를 안 적으면 점 없이 선만 그려요(8쪽의 가장 짧은 그래프).", GRAY, 24, rise(3)))
 o.append(note(96, 850, 1728, "앞 두 자리는 이름 없이 순서로, 뒤 두 자리는 이름=값으로 넣어요(파이썬 프로그래밍 9강의 키워드 인자). 그래서 marker와 label은 순서를 바꿔 적어도 돼요.", INK, 28, fade(5)))
-W("plot", o, "ax.plot의 괄호 안 네 자리를 하나씩 봐요. 첫째 자리는 가로축에 놓을 값, 둘째 자리는 세로축에 놓을 값이에요. 이 둘은 이름 없이 순서로 넣어서 바꾸면 그래프가 옆으로 눕어요. marker는 점 모양이에요. 동그라미 o, 네모 s, 세모 ^, 엑스 x 같은 글자를 넣어요. label은 이 선의 이름이에요. 범례에 쓰려고 미리 붙여 두는 이름이라 legend를 부르기 전에는 화면에 안 나와요. 뒤 두 자리는 파이썬 프로그래밍 9강에서 배운 키워드 인자라서 서로 순서를 바꿔도 돼요.")
+o.append(note(96, 955, 1728, "10쪽 줄 바로 아래에 이어 적어요. months와 sales는 8쪽 셀에서 만들었어요. 실행은 12쪽에서 해요.", K2, 28))
+W("plot", o, "ax.plot의 괄호 안 네 자리를 하나씩 봐요. 첫째 자리는 가로축에 놓을 값, 둘째 자리는 세로축에 놓을 값이에요. 이 둘은 이름 없이 순서로 넣어서 바꾸면 그래프가 옆으로 누워요. marker는 점 모양이에요. 동그라미 o, 네모 s, 세모 ^, 엑스 x 같은 글자를 넣어요. label은 이 선의 이름이에요. 범례에 쓰려고 미리 붙여 두는 이름이라 legend를 부르기 전에는 화면에 안 나와요. 뒤 두 자리는 파이썬 프로그래밍 9강에서 배운 키워드 인자라서 서로 순서를 바꿔도 돼요. 이 줄은 10쪽 줄과 같은 셀에 이어 적어요. months와 sales는 8쪽 셀에서 만든 리스트예요.")
 
 o = [sec("legend")] + head(EB2, "set_으로 이름을 붙이고, legend()로 범례를 켜요", K2)
-CFS[0] = 28
-LG = ['ax.set_title("My Mall 월 매출")', 'ax.set_xlabel("월")', 'ax.set_ylabel("매출(만원)")', "ax.legend()", "plt.show()"]
-o += cell({"id": "c-lg", "lines": LG, "n": 3}, 96, 210, 860, sel="c-lg")
+CFS[0] = 26
+LG = ['fig, ax = plt.subplots(figsize=(6, 5))', 'ax.plot(months, sales, marker="o", label="매출")', 'ax.set_title("My Mall 월 매출")', 'ax.set_xlabel("월")', 'ax.set_ylabel("매출(만원)")', "ax.legend()", "plt.show()"]
+o += cell({"id": "c-lg", "lines": LG, "n": 3}, 96, 190, 1040, sel="c-lg")
+for i in range(2):
+    o.append(tag(cx(96, LG[i]) + 30, ly(190, i), f"{10 + i}쪽", GRAY, None, 24))
 for i, (t_, c_) in enumerate([("그래프 위 제목", K2), ("가로축 아래 이름", K1), ("세로축 왼쪽 이름", K1), ("label을 모아 범례 상자로", K4)]):
-    o.append(tag(cx(96, LG[i]) + 30, ly(210, i), t_, c_, 1 if i < 3 else 2, 24))
-IW2, IY2 = 520, 480
+    o.append(tag(cx(96, LG[i + 2]) + 30, ly(190, i + 2), t_, c_, 1 if i < 3 else 2, 24))
+o.append(note(1190, 200, 634, "10쪽과 11쪽의 줄까지 모두 한 셀이에요. 여기까지 적고 실행해요. months와 sales는 8쪽 셀에서 만들었어요.", INK, 28))
+IW2, IY2 = 480, 504
 o.append(img(96, IY2, IW2, "nolegend-1.png", rise(3), "lg-no"))
-o.append(img(676, IY2, IW2, "main-1.png", rise(3), "lg-yes"))
+o.append(img(636, IY2, IW2, "main-1.png", rise(3), "lg-yes"))
 o.append(p(f"position:absolute;left:96px;top:{IY2 + IW2 * 941 / 1079 + 14:.0f}px;width:{IW2}px;text-align:center;font-family:{MONO};font-size:26px;font-weight:700;color:{GRAY}", "legend() 없음", rise(3)))
-o.append(p(f"position:absolute;left:676px;top:{IY2 + IW2 * 941 / 1079 + 14:.0f}px;width:{IW2}px;text-align:center;font-family:{MONO};font-size:26px;font-weight:700;color:{K4}", "legend() 있음", rise(3)))
+o.append(p(f"position:absolute;left:636px;top:{IY2 + IW2 * 941 / 1079 + 14:.0f}px;width:{IW2}px;text-align:center;font-family:{MONO};font-size:26px;font-weight:700;color:{K4}", "legend() 있음", rise(3)))
 LS = IW2 / 1079
-o.append(ring(4, 676 + 135 * LS, IY2 + 70 * LS, 175 * LS, 70 * LS, K4, 5))
-o.append(note(1270, IY2 + 20, 554, "label을 적었는데 범례가 없다면 legend()를 빠뜨린 거예요.", INK, 32, fade(5)))
-o.append(note(1270, IY2 + 200, 554, "set_은 '정하다'라는 뜻이에요. 넣는 글자는 큰따옴표 안에 적어요.", GRAY, 26, fade(1)))
-W("legend", o, "그래프 칸 ax에 이름을 붙이는 명령은 set_으로 시작해요. set_title은 위 제목, set_xlabel은 가로축 이름, set_ylabel은 세로축 이름이에요. 넣는 값은 화면에 보일 글자라서 큰따옴표로 감싸요. legend는 앞에서 붙인 label들을 모아 범례 상자를 그려요. 아래 두 그림은 legend 한 줄만 다른 셀의 결과예요. label을 적어도 legend를 부르지 않으면 범례가 안 나와요. 선이 하나일 때는 범례를 빼도 되지만, 6파트처럼 선이 둘 이상이면 꼭 켜요." + REAL)
+o.append(ring(4, 636 + 135 * LS, IY2 + 70 * LS, 175 * LS, 70 * LS, K4, 5))
+o.append(note(1190, IY2 + 20, 634, "label을 적었는데 범례가 없다면 legend()를 빠뜨린 거예요.", INK, 32, fade(5)))
+o.append(note(1190, IY2 + 200, 634, "set_은 '정하다'라는 뜻이에요. 넣는 글자는 큰따옴표 안에 적어요.", GRAY, 26, fade(1)))
+W("legend", o, "10쪽의 fig, ax 줄부터 plt.show까지 모두 한 셀이에요. 셀을 셋으로 나눠 치면 10쪽 셀에서 빈 칸만 그려지고, 12쪽 셀에서는 그래프가 안 나와요. 그래프 칸 ax에 이름을 붙이는 명령은 set_으로 시작해요. set_title은 위 제목, set_xlabel은 가로축 이름, set_ylabel은 세로축 이름이에요. 넣는 값은 화면에 보일 글자라서 큰따옴표로 감싸요. legend는 앞에서 붙인 label들을 모아 범례 상자를 그려요. 아래 두 그림은 legend 한 줄만 다른 셀의 결과예요. label을 적어도 legend를 부르지 않으면 범례가 안 나와요. 선이 하나일 때는 범례를 빼도 되지만, 6파트처럼 선이 둘 이상이면 꼭 켜요." + REAL)
 
 o = [sec("styles")] + head(EB2, "plt.으로 바로 그리기와 ax.로 그리기, 두 방식은 결과가 같아요", K2)
 STY = [("plt.figure(figsize=(8, 5))", "fig, ax = plt.subplots(figsize=(8, 5))"), ("plt.scatter(x, y)", "ax.scatter(x, y)"), ("plt.plot(x, y)", "ax.plot(x, y)"),
@@ -653,8 +653,8 @@ HW = [170, 170, 180, 190, 170, 170, 200]
 cs = {(i, j): f"color:{K3};font-weight:700" for i in range(5) for j in (0, 3)}
 o.append(df("rc-df", 96 + 85, HT, HC, [tuple(f"{v:.2f}" if j == 5 else str(v) for j, v in enumerate(r)) for r in HR], HW, fs=26, rh=54, iw=40, cs=cs, attrs=rise(3)))
 MEAN = [("Price", "가격"), ("Bedrooms", "침실 수"), ("Bathrooms", "욕실 수"), ("SquareFeet", "면적"), ("YearBuilt", "지은 해"), ("CrimeRate", "범죄율"), ("SchoolRating", "학교 평점")]
-o.append(note(96 + 85, HT + 54 * 6 + 20, 1640, "열 10개 중 7개만 옮겼어요.<br>" + ", ".join(f'<span style="font-family:{MONO};font-weight:700">{a}</span> {b}' for a, b in MEAN), SUB, 24, rise(3)))
-W("readcsv", o, "산점도 연습에는 수업에서 받은 미국 집값 데이터를 써요. pd.read_csv에 파일 경로를 넣으면 표로 불러와요. 경로 datasets/usa_housing.csv는 노트북이 있는 폴더 안의 datasets 폴더 속 파일이라는 뜻이에요. shape를 찍어 보면 300채, 열 10개예요. 오늘은 가격 Price와 면적 SquareFeet 두 열을 주로 봐요. 면적 단위는 제곱피트예요. 경로를 틀리면 나는 오류는 5파트에서 봐요." + REAL)
+o.append(note(96 + 85, HT + 54 * 6 + 20, 1640, "실제 거래 기록이 아니라 연습용으로 만든 값이에요. 열 10개 중 7개만 옮겼어요.<br>" + ", ".join(f'<span style="font-family:{MONO};font-weight:700">{a}</span> {b}' for a, b in MEAN), SUB, 24, rise(3)))
+W("readcsv", o, "산점도 연습에는 수업에서 받은 미국 집값 데이터를 써요. pd.read_csv에 파일 경로를 넣으면 표로 불러와요. 경로 datasets/usa_housing.csv는 노트북이 있는 폴더 안의 datasets 폴더 속 파일이라는 뜻이에요. 실제 거래 기록이 아니라 연습용으로 만든 값이에요. shape를 찍어 보면 300채, 열 10개예요. 오늘은 가격 Price와 면적 SquareFeet 두 열을 주로 봐요. 면적 단위는 제곱피트예요. 경로를 틀리면 나는 오류는 5파트에서 봐요." + REAL)
 
 o = [sec("scatter")] + head(EB3, "plt.scatter는 행마다 점 하나를 찍어요. alpha는 점의 투명도예요", K3)
 o.append(strip_code(96, 196, 1728, 120, [("plt.scatter(", W_, None), ('house["SquareFeet"]', "#9DC3F2", None), (", ", W_, None), ('house["Price"]', "#F2A7CF", None), (", ", W_, None), ("alpha=0.4", CV, None), (", ", W_, None), ('label="전체 300채"', "#F2C46D", None), (")", W_, None)], 34))
@@ -680,7 +680,7 @@ S2 = ['small = house[(house["YearBuilt"] > 2015) & (house["CrimeRate"] < 45)]', 
 o += cell({"id": "c-sm", "lines": S2, "n": 5, "out": ["(10, 10)"]}, 96, 196, 1040)
 o.append(tag(cx(96, "(10, 10)", True) + 30, oy(196, 2, 0), "2015년 뒤에 짓고 범죄율 45 미만: 10채", GR, 1, 24))
 SC2 = ["plt.figure(figsize=(6, 3))", 'plt.scatter(house["SquareFeet"], house["Price"],', '            alpha=0.4, label="전체 300채")',
-       'plt.scatter(small["SquareFeet"], small["Price"],', '            alpha=0.4, color="red", s=50, label="2015 이후 건축")', 'plt.xlabel("면적")', 'plt.ylabel("가격")', "plt.legend()", "plt.show()"]
+       'plt.scatter(small["SquareFeet"], small["Price"],', '            alpha=0.4, color="red", s=50,', '            label="2015년 뒤, 범죄율 45 미만")', 'plt.xlabel("면적")', 'plt.ylabel("가격")', "plt.legend()", "plt.show()"]
 T2 = oy(196, 2, 0) + 60
 o += cell({"id": "c-s2", "lines": SC2, "n": 6}, 96, T2, 1040, sel="c-s2")
 o.append(tint(2, cx(96, '            alpha=0.4, ') - 4, ly(T2, 4) - LH() / 2, tw('color="red"') + 8, LH(), RED))
@@ -690,8 +690,8 @@ o.append(img(1184, 300, IW3, "main-2.png", rise(1), "s2-img"))
 o.append(note(1184, 300 + IW3 * 620 / 1070 + 20, 640, 'color="red": 점 색. 안 적으면 순서대로 파랑, 주황 …', RED, 24, fade(2)))
 o.append(note(1184, 300 + IW3 * 620 / 1070 + 90, 640, "s=50: 점 크기(넓이). 기본은 36이라 조금 크게 찍었어요.", OR, 24, fade(3)))
 o.append(note(1184, 300 + IW3 * 620 / 1070 + 160, 640, "왼쪽 위 1e6은 세로 숫자가 100만 단위라는 뜻이에요. 0.8은 80만이에요.", GRAY, 24, fade(3)))
-o.append(note(96 + 85, cbot(T2, 9) + 26, 960, "조건이 둘이면 (조건1) &amp; (조건2)처럼 괄호로 감싸요(1강).", GRAY, 24, fade(1)))
-W("scatter2", o, "300채 가운데 2015년 뒤에 짓고 범죄율이 45보다 낮은 집만 골랐어요. 1강에서 배운 조건 두 개를 & 로 잇는 방법이에요. 10채가 남아요. 같은 그림판에 scatter를 두 번 부르면 두 번째 점이 첫 번째 위에 겹쳐 찍혀요. 두 번째 scatter에는 color로 빨간색, s로 점 크기 50을 줬어요. s는 점의 넓이라서 기본 36보다 조금 커져요. 색을 안 적으면 matplotlib이 순서대로 파랑, 주황 같은 색을 골라요. 둘 다 label을 붙였으니 legend가 범례 두 줄을 그려요." + REAL)
+o.append(note(96 + 85, cbot(T2, 10) + 26, 960, "조건이 둘이면 (조건1) &amp; (조건2)처럼 괄호로 감싸요(1강).", GRAY, 24, fade(1)))
+W("scatter2", o, "300채 가운데 2015년 뒤에 짓고 범죄율이 45보다 낮은 집만 골랐어요. 1강에서 배운 조건 두 개를 & 로 잇는 방법이에요. 10채가 남아요. 같은 그림판에 scatter를 두 번 부르면 두 번째 점이 첫 번째 위에 겹쳐 찍혀요. 두 번째 scatter에는 color로 빨간색, s로 점 크기 50을 줬어요. s는 점의 넓이라서 기본 36보다 조금 커져요. 색을 안 적으면 matplotlib이 순서대로 파랑, 주황 같은 색을 골라요. 둘 다 label을 붙였으니 legend가 범례 두 줄을 그려요. 조건을 두 개 걸었으니 범례에도 두 조건을 다 적어요. 2015년 뒤에 지은 집만 세면 20채예요." + REAL)
 
 o = [sec("corr")] + head(EB3, "상관계수는 -1부터 1까지, 두 열이 같이 움직이는 정도예요", K3)
 CW_ = 1360
@@ -699,7 +699,7 @@ CX0 = 280
 o.append(f'<div data-build-in="wipe order 1" style="position:absolute;left:{CX0}px;top:640px;width:{CW_}px;height:16px;border-radius:8px;background:linear-gradient(90deg,{K4},#D7DAE0 50%,{K1})"></div>')
 rng_ = np.random.default_rng(3)
 xs = rng_.uniform(0.05, 0.95, 26)
-for k, (v, t_, c_) in enumerate([(-1, "-1: 한쪽이 늘면 다른 쪽은 줄어요", K4), (0, "0: 관계가 없어요", GRAY), (1, "1: 같이 늘어요", K1)]):
+for k, (v, t_, c_) in enumerate([(-1, "-1: 한쪽이 늘면 다른 쪽은 줄어요", K4), (0, "0: 직선 관계가 거의 없어요", GRAY), (1, "1: 같이 늘어요", K1)]):
     x = CX0 + (v + 1) / 2 * CW_
     o.append(p(f"position:absolute;left:{x - 60:.0f}px;top:676px;width:120px;text-align:center;font-family:{MONO};font-size:36px;font-weight:700;color:{c_}", f"{v:g}", rise(2) + DELAY(k * 120)))
     if v == 0:
@@ -707,19 +707,23 @@ for k, (v, t_, c_) in enumerate([(-1, "-1: 한쪽이 늘면 다른 쪽은 줄어
     else:
         noise = rng_.normal(0, 0.06, 26)
         pts = [(a, min(max((a if v > 0 else 1 - a) + n_, 0.03), 0.97)) for a, n_ in zip(xs, noise)]
-    bx = int(x - 170)
-    o.append(frame(bx, 260, 340, 300, rise(2) + DELAY(k * 120)))
-    o.append(dots_svg(bx, 260, 340, 300, pts, c_, 10, rise(2) + DELAY(k * 120), 0.7))
+    boxes = [(int(x - 170), 340, pts)]
+    if v == 0:   # 흩어진 점과 U자 점(x = -5..5, y = x의 제곱) 둘 다 0
+        boxes = [(int(x - 320), 300, pts), (int(x + 20), 300, [(0.05 + 0.09 * i, 0.05 + 0.9 * (i - 5) ** 2 / 25) for i in range(11)])]
+    for bx, bw, ps in boxes:
+        o.append(frame(bx, 260, bw, 300, rise(2) + DELAY(k * 120)))
+        o.append(dots_svg(bx, 260, bw, 300, ps, c_, 10, rise(2) + DELAY(k * 120), 0.7))
     o.append(p(f"position:absolute;left:{x - 220:.0f}px;top:744px;width:440px;text-align:center;font-size:26px;font-weight:700;line-height:1.4;color:{c_}", e(t_), rise(2) + DELAY(k * 120)))
-o.append(strip_code(96, 850, 1728, 110, [('house["SquareFeet"]', "#9DC3F2", None), (".corr(", W_, None), ('house["Price"]', "#F2A7CF", None), (")", W_, None), ("   두 Series 사이의 상관계수", "#9AA0AB", None)], 34, rise(3)))
-W("corr", o, "상관계수는 두 열이 얼마나 같이 움직이는지를 -1부터 1까지 숫자 하나로 알려 줘요. 1에 가까우면 한쪽이 늘 때 다른 쪽도 늘어서 점들이 오른쪽 위로 줄을 서요. -1에 가까우면 반대로 오른쪽 아래로 줄을 서요. 0 근처면 점이 흩어져 있어서 관계가 없다는 뜻이에요. pandas에서는 한 열에 .corr를 붙이고 괄호 안에 다른 열을 넣어요. 순서를 바꿔도 같은 값이에요. 그림의 점은 설명하려고 그린 예시예요.")
+o.append(note(560, 786, 800, "흩어져도 0 근처, U자로 휘어도 0이에요. 0이어도 먼저 그려 봐요.", INK, 26, rise(2)))
+o.append(strip_code(96, 860, 1728, 110, [('house["SquareFeet"]', "#9DC3F2", None), (".corr(", W_, None), ('house["Price"]', "#F2A7CF", None), (")", W_, None), ("   두 Series 사이의 상관계수", "#9AA0AB", None)], 34, rise(3)))
+W("corr", o, "상관계수는 두 열이 직선을 따라 얼마나 같이 움직이는지를 -1부터 1까지 숫자 하나로 알려 줘요. 1에 가까우면 한쪽이 늘 때 다른 쪽도 늘어서 점들이 오른쪽 위로 줄을 서요. -1에 가까우면 반대로 오른쪽 아래로 줄을 서요. 0 근처면 직선 관계가 거의 없다는 뜻이에요. 가운데 왼쪽처럼 점이 흩어져 있을 때도 0 근처이고, 오른쪽처럼 뚜렷한 U자여도 0이에요. U자 점은 x가 -5부터 5까지, y가 x의 제곱인 점 11개이고 corr로 재면 0.0이에요. 그래서 숫자가 0이어도 그려 보고 판단해요. pandas에서는 한 열에 .corr를 붙이고 괄호 안에 다른 열을 넣어요. 순서를 바꿔도 같은 값이에요. 나머지 점은 설명하려고 그린 예시예요.")
 
 o = [sec("corr-trap")] + head(EB3, "10채만 보면 0.89, 300채 전체는 0.08이에요", K3)
 CFS[0] = 26
-CT = ['print("전체 300채의 상관계수:", round(house["SquareFeet"].corr(house["Price"]), 2))', 'print("2015 이후 건축 상관계수:", round(small["SquareFeet"].corr(small["Price"]), 2))']
-o += cell({"id": "c-ct", "lines": CT, "n": 6, "out": ["전체 300채의 상관계수: 0.08", "2015 이후 건축 상관계수: 0.89"]}, 96, 196, 1728, sel="c-ct")
+CT = ['print("전체 300채의 상관계수:", round(house["SquareFeet"].corr(house["Price"]), 2))', 'print("고른 10채의 상관계수:", round(small["SquareFeet"].corr(small["Price"]), 2))']
+o += cell({"id": "c-ct", "lines": CT, "n": 6, "out": ["전체 300채의 상관계수: 0.08", "고른 10채의 상관계수: 0.89"]}, 96, 196, 1728, sel="c-ct")
 o.append(tag(cx(96, CT[0]) + 20, ly(196, 0), "앞 셀 아래쪽 두 줄", GRAY, None, 22))
-o.append(tag(cx(96, "2015 이후 건축 상관계수: 0.89", True) + 30, oy(196, 2, 1), "round(값, 2): 소수 둘째 자리까지", GRAY, 1, 24))
+o.append(tag(cx(96, "고른 10채의 상관계수: 0.89", True) + 30, oy(196, 2, 1), "round(값, 2): 소수 둘째 자리까지", GRAY, 1, 24))
 IW4 = 860
 IY4 = 420
 o.append(img(96, IY4, IW4, "main-2.png", "", "ct-img"))
@@ -732,11 +736,11 @@ o.append(p(f"position:absolute;left:{RX}px;top:590px;font-size:28px;color:{SUB}"
 o.append(p(f"position:absolute;left:{RX}px;top:670px;font-family:{MONO};font-size:120px;font-weight:700;line-height:1;color:{RED}", "0.89", rise(2)))
 o.append(p(f"position:absolute;left:{RX}px;top:810px;width:660px;font-size:28px;color:{SUB}", "빨간 점 10개: 우연히 줄을 섰어요", rise(2)))
 o.append(caption("골라낸 몇 개만 보면 없는 규칙이 보일 수 있어요. 전체로 판단해요.", 960, 4))
-W("corr-trap", o, "앞 셀 아래쪽 두 줄의 결과예요. 300채 전체로 계산하면 면적과 가격의 상관계수가 0.08이라 관계가 거의 없어요. 그런데 고른 10채만 보면 0.89로 아주 높게 나와요. 빨간 점 10개만 따로 보면 오른쪽 위로 줄을 선 것처럼 보이기 때문이에요. 점이 적으면 우연히 줄을 설 수 있어요. 몇 개만 골라 보고 면적이 넓으면 비싸다고 판단하면 틀려요. 그래서 데이터 전체를 보고, 개수가 적은 결과는 의심해요." + REAL)
+W("corr-trap", o, "앞 셀 아래쪽 두 줄의 결과예요. 300채 전체로 계산하면 면적과 가격의 상관계수가 0.08이라 관계가 거의 없어요. 그런데 고른 10채만 보면 0.89로 아주 높게 나와요. 빨간 점 10개만 따로 보면 오른쪽 위로 줄을 선 것처럼 보이기 때문이에요. 점이 적으면 우연히 줄을 설 수 있어요. 범죄율 조건을 빼고 2015년 뒤에 지은 20채로 늘리면 0.45로 내려가요. 몇 개만 골라 보고 면적이 넓으면 비싸다고 판단하면 틀려요. 그래서 데이터 전체를 보고, 개수가 적은 결과는 의심해요." + REAL)
 
 # ---------- part 4 ----------
 o = [sec("whymake")] + head(EB4, "정답을 알고 만든 데이터라야 모델이 맞혔는지 채점할 수 있어요", K4)
-FL = [("정답 규칙", "가격 =\n면적 × 450 + 5000", K4, "우리가 정해요"), ("흔들림 더하기", "잡음 ± 2500\n특이 매물 5건", K2, "실제 시세처럼"), ("데이터 200건", "area, price", K1, "office.csv"), ("모델이", "450과 5000을\n찾아낼까?", GRAY, "머신러닝 기초 1강에서 채점")]
+FL = [("정답 규칙", "가격 =\n면적 × 450 + 5000", K4, "우리가 정해요"), ("흔들림 더하기", "잡음(표준편차 2500)\n특이 매물 5건", K2, "실제 시세처럼"), ("데이터 200건", "area, price", K1, "office.csv"), ("모델이", "450과 5000을\n찾아낼까?", GRAY, "머신러닝 기초 1강에서 채점")]
 for i, (h_, b_, c_, s_) in enumerate(FL):
     x = 96 + i * 440
     o.append(f'<div data-build-in="rise order {i + 1}" style="position:absolute;left:{x}px;top:300px;width:380px;height:360px;border-radius:18px;border:3px {"dashed" if i == 3 else "solid"} {c_};background:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px">'
@@ -791,7 +795,7 @@ for i, v in enumerate(SQ):
     c_ = K4 if i < 3 else (K1 if i < 6 else GRAY)
     o.append(vbox(96 + i * 200, 640, 180, 90, v, c_, "#FFFFFF", 30, rise(3) + DELAY(i * 60)))
 o.append(note(96, 770, 1728, "셀을 다시 실행하면 첫 줄에서 rng를 새로 만들어서 70.31부터 다시 나와요.<br>그래서 시드는 데이터를 만드는 셀 맨 위에 한 번만 적어요.", INK, 30, fade(4)))
-W("seed-order", o, "시드가 같다고 부를 때마다 같은 숫자가 나오는 건 아니에요. rng는 순서표를 따라 숫자를 하나씩 꺼내요. 첫 번째 uniform이 1번부터 3번 숫자를 가져가면 두 번째 uniform은 4번부터 6번 숫자를 받아요. 셀을 처음부터 다시 실행하면 첫 줄에서 rng를 새로 만들어서 다시 70.31부터 나와요. 그래서 데이터를 만드는 셀은 위에서부터 한 번에 실행하고, 시드는 맨 위에 한 번만 적어요. 4파트 셀도 이 순서라서 수강생 모두 같은 200건을 얻어요." + NEW1 + REAL)
+W("seed-order", o, "시드가 같다고 부를 때마다 같은 숫자가 나오는 건 아니에요. rng는 순서표를 따라 숫자를 하나씩 꺼내요. 첫 번째 uniform이 1번부터 3번 숫자를 가져가면 두 번째 uniform은 4번부터 6번 숫자를 받아요. 셀을 처음부터 다시 실행하면 첫 줄에서 rng를 새로 만들어서 다시 70.31부터 나와요. 그래서 데이터를 만드는 셀은 위에서부터 한 번에 실행하고, 시드는 맨 위에 한 번만 적어요. 한 셀로 두면 몇 번을 실행해도 같고, 셀을 나눴다면 그중 하나만 다시 실행할 때 숫자가 달라져요. 4파트 셀도 이 순서라서 수강생 모두 같은 200건을 얻어요." + NEW1 + REAL)
 
 o = [sec("uniform")] + head(EB4, "uniform(20, 85, n): 20부터 85 사이에서 고르게 n개", K4)
 o.append(strip_code(96, 196, 1728, 120, [("area = rng.uniform(", W_, None), ("20", "#9DC3F2", None), (", ", W_, None), ("85", "#F2A7CF", None), (", ", W_, None), ("n", CV, None), (")", W_, None)], 44))
@@ -825,11 +829,11 @@ for v in (-5000, -2500, 0, 2500, 5000):
     o.append(p(f"position:absolute;left:{xx - 70:.0f}px;top:{BY + BH + 14}px;width:140px;text-align:center;font-family:{MONO};font-size:24px;color:{GRAY}", f"{v:+,}" if v else "0", rise(4)))
 o.append(p(f"position:absolute;left:{BX + BW_ / 2 - 200:.0f}px;top:{BY + BH - 90}px;width:400px;text-align:center;font-size:26px;font-weight:700;color:{K4}", "±5000 안: 94%", rise(4)))
 RX = 1260
-o.append(label(RX, 470, "시드 7로 rng.normal(0, 2500, 5) 뽑기", GRAY, 24, fade(5)))
+o.append(label(RX, 470, "시드 7로 rng.normal(0, 2500, 5).round(0)", GRAY, 24, fade(5)))
 o.append(mono(RX, 512, ["[    3.   747.  -685. -2226. -1137.]"], 24, 1.4, INK, fade(5)))
 o.append(note(RX, 580, 560, "+도 −도 나와요. 같은 면적이라도 시세가 위아래로 흔들리는 몫이에요.", INK, 28, fade(5)))
 o.append(note(RX, 750, 560, "200개를 뽑으면 평균 41, 표준편차 2538로 정한 값과 거의 같아요.", GRAY, 24, fade(5)))
-W("normal", o, "normal은 종 모양으로 퍼진 난수를 뽑아요. 가운데 값 근처가 가장 많이 나오고 멀어질수록 드물어요. 첫째 자리 0은 가운데 값, 즉 평균이에요. 둘째 자리 2500은 표준편차로 얼마나 넓게 퍼지는지예요. 셋째 자리는 개수예요. 평균이 0이라서 플러스도 마이너스도 나오고, 대부분 가운데 근처예요. 실제로 200개를 뽑아 보니 94%가 플러스마이너스 5000 안에 들었어요. 이 흔들림을 잡음이라고 불러요. 같은 면적이어도 층이나 위치에 따라 시세가 조금씩 다른 것을 흉내 낸 거예요. 오른쪽 위 줄은 시드 7로 다섯 개만 뽑아 본 예시예요." + NEW1 + REAL)
+W("normal", o, "normal은 종 모양으로 퍼진 난수를 뽑아요. 가운데 값 근처가 가장 많이 나오고 멀어질수록 드물어요. 첫째 자리 0은 가운데 값, 즉 평균이에요. 둘째 자리 2500은 표준편차로 얼마나 넓게 퍼지는지예요. 셋째 자리는 개수예요. 평균이 0이라서 플러스도 마이너스도 나오고, 대부분 가운데 근처예요. 실제로 200개를 뽑아 보니 94%가 플러스마이너스 5000 안에 들었어요. 이 흔들림을 잡음이라고 불러요. 같은 면적이어도 층이나 위치에 따라 시세가 조금씩 다른 것을 흉내 낸 거예요. 오른쪽 위 줄은 시드 7로 다섯 개만 뽑아 일의 자리로 반올림한 예시예요." + NEW1 + REAL)
 
 o = [sec("round")] + head(EB4, ".round(-1)은 10의 자리로 반올림해요", K4)
 CFS[0] = 32
@@ -891,7 +895,7 @@ S5 = IW5 / 1423
 for (px_, py_) in [(284, 451), (505, 375), (888, 269), (1232, 100), (308, 490)]:
     o.append(ring(4, 1004 + px_ * S5 - 18, 430 + py_ * S5 - 18, 36, 36, RED, 4))
 o.append(tag(1004 + 1232 * S5 - 110, 430 + 100 * S5, "178번", RED, 4, 24, lead=False))
-W("plus-eq", o, "특이 매물 다섯 채의 가격을 올리는 줄이에요. 대괄호 안에 번호 하나 대신 번호 배열 special을 넣으면 그 다섯 칸만 한꺼번에 골라요. += 는 파이썬 프로그래밍 7강에서 쓴 total += x처럼 지금 값에 더해서 다시 담는다는 뜻이에요. 더하는 값은 15000부터 25000 사이에서 다섯 개를 뽑아 10의 자리로 반올림했어요. 왼쪽 표는 만든 뒤에 그 다섯 행만 본 결과예요. 오른쪽 산점도에서 동그라미 친 점들이 직선 위로 붕 떠 있어요. 머신러닝 기초 1강에서 이 다섯 점이 채점 점수를 어떻게 흔드는지 봐요." + REAL)
+W("plus-eq", o, "특이 매물 다섯 채의 가격을 올리는 줄이에요. 대괄호 안에 번호 하나 대신 번호 배열 special을 넣으면 그 다섯 칸만 한꺼번에 골라요. += 는 파이썬 프로그래밍 1강에서 배운 대로 지금 값에 더해서 다시 담는다는 뜻이에요. 더하는 값은 15000부터 25000 사이에서 다섯 개를 뽑아 10의 자리로 반올림했어요. 왼쪽 표는 만든 뒤에 그 다섯 행만 본 결과예요. 오른쪽 산점도에서 동그라미 친 점들이 직선 위로 붕 떠 있어요. 머신러닝 기초 1강에서 이 다섯 점이 채점 점수를 어떻게 흔드는지 봐요." + REAL)
 
 o = [sec("describe")] + head(EB4, "딕셔너리로 DataFrame을 만들고 describe로 확인해요", K4)
 CFS[0] = 28
@@ -1021,8 +1025,8 @@ for i, (a, b) in enumerate(XO + [("오피스텔", 0.90)]):
     o.append(p(f"position:absolute;left:{BLX}px;top:{y}px;width:280px;font-family:{MONO};font-size:26px;font-weight:700;line-height:44px;color:{c_}", e(a), rise(1 if i < 6 else 2)))
     o.append(bar(BXX, y + 8, max(b * BWW, 6), 28, c_, WIPE(1 if i < 6 else 2) + DELAY(i * 60), 6))
     o.append(p(f"position:absolute;left:{BXX + max(b * BWW, 6) + 16:.0f}px;top:{y}px;font-family:{MONO};font-size:26px;font-weight:700;line-height:44px;color:{c_}", f"{b:.2f}", fade(1 if i < 6 else 2)))
-o.append(note(96, 960, 1728, "어느 열 하나로도 가격을 줄 세울 수 없어요. 그래서 4파트에서 규칙이 확실한 연습 데이터를 직접 만들었어요.", INK, 30, fade(3)))
-W("x-cols", o, "미국 집값 데이터에서 가격과 가장 관계가 깊은 열을 찾아봐요. 파이썬 프로그래밍 2강에서 배운 for 반복문으로 여섯 열의 상관계수를 차례로 찍었어요. 모두 0.1보다 작아요. 맨 아래 회색 막대는 비교하려고 넣은 오피스텔 데이터의 0.90이에요. 이 데이터는 어느 열 하나만으로는 가격을 맞힐 수 없다는 뜻이에요. 수업 데이터가 연습용으로 만든 값이라서 그래요. 그래서 처음 배우는 모델에는 규칙을 알고 만든 오피스텔 데이터를 써요." + NEW1 + REAL)
+o.append(note(96, 960, 1728, "연습용으로 만든 값이라 어느 열로도 가격을 줄 세울 수 없어요. 그래서 4파트에서 규칙이 있는 데이터를 만들었어요.", INK, 30, fade(3)))
+W("x-cols", o, "미국 집값 데이터에서 가격과 가장 관계가 깊은 열을 찾아봐요. 파이썬 프로그래밍 2강에서 배운 for 반복문으로 여섯 열의 상관계수를 차례로 찍었어요. 모두 0.1보다 작아요. 맨 아래 회색 막대는 비교하려고 넣은 오피스텔 데이터의 0.90이에요. 이 데이터는 어느 열 하나만으로는 가격을 맞힐 수 없다는 뜻이에요. 이 표가 연습용으로 만든 값이라서 그래요. 실제 미국 집값이 면적과 관계없다는 말은 아니에요. 그래서 처음 배우는 모델에는 규칙을 알고 만든 오피스텔 데이터를 써요." + NEW1 + REAL)
 
 # ---------- wrap up ----------
 o = [sec("trouble")] + head("정리", "막히면 출력의 마지막 줄을 봐요", RED)
@@ -1032,13 +1036,13 @@ TR = [("ModuleNotFoundError: No module named 'matplotlib'", "프로젝트에 안
       ("UserWarning: Glyph ... missing from font(s)", "한글 글꼴을 안 정했어요", "글꼴 셀 먼저 실행"),
       ("범례가 안 나와요", "label만 적고 legend()를 안 불렀어요", "ax.legend()"),
       ("선이 실타래처럼 엉켜요", "순서 없는 데이터를 plot으로 이었어요", "scatter로"),
-      ("친구와 난수가 달라요", "시드를 안 정했거나 셀을 나눠 실행했어요", "default_rng(42), 셀 처음부터")]
+      ("친구와 난수가 달라요", "시드를 안 정했거나, 나눈 셀 하나만 다시 실행했어요", "rng를 만드는 첫 줄부터 다시")]
 for i, (q, a_, cmd) in enumerate(TR):
     o.append(f'<div data-build-in="rise order {min(i + 1, 5)}" style="position:absolute;left:96px;top:{196 + i * 102}px;width:1728px;height:102px;display:flex;flex-direction:row;align-items:center;gap:26px;border-bottom:2px solid {LINE}">'
              + '<div style="flex:1;display:flex;flex-direction:column;gap:4px">' + p(f"{'font-family:' + MONO + ';' if q.isascii() else ''}font-size:25px;font-weight:700;color:{RED};white-space:nowrap", e(q)) + p(f"font-size:25px;color:{INK}", e(a_)) + '</div>'
              + p(f"width:560px;flex:none;font-size:27px;font-weight:700;color:{GR};white-space:pre", '✓ ' + e(cmd)) + '</div>')
 o.append(caption("셀은 위에서부터 차례로 실행해요. 노트북을 다시 열었다면 첫 셀부터예요.", 950))
-W("trouble", o, "막히면 셀 출력의 마지막 줄부터 읽어요. 위 넷은 오류나 경고 메시지가 나오는 경우이고, 아래 셋은 메시지 없이 그림이나 숫자가 이상한 경우예요. 메시지가 없는 경우가 더 찾기 어려워요. 범례가 없으면 legend, 선이 엉키면 plot과 scatter, 난수가 다르면 시드와 실행 순서를 확인해요.", ("trouble", "정리"))
+W("trouble", o, "막히면 셀 출력의 마지막 줄부터 읽어요. 위 넷은 오류나 경고 메시지가 나오는 경우이고, 아래 셋은 메시지 없이 그림이나 숫자가 이상한 경우예요. 메시지가 없는 경우가 더 찾기 어려워요. 범례가 없으면 legend, 선이 엉키면 plot과 scatter, 난수가 다르면 시드와 실행 순서를 확인해요. 셀 하나만 다시 실행하거나 순서를 바꾸면 숫자가 달라지니 rng를 만드는 첫 줄부터 차례로 다시 실행해요.", ("trouble", "정리"))
 
 o = [f'<section id="cheatsheet" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">한 장으로 보는 오늘의 코드</h2>']
@@ -1055,7 +1059,7 @@ W("cheatsheet", o, "오늘 쓴 코드를 한 장에 모았어요. 왼쪽은 그�
 
 # ---------- toc ----------
 page = {sid: i + 1 for i, sid in enumerate(ORDER)}
-parts_ = [("Lightbulb", K1, "왜 필요한가", "why", "min"), ("Tool", K2, "matplotlib 그림판", "cells12", "styles"), ("Activity", K3, "산점도와 상관계수", "readcsv", "corr-trap"),
+parts_ = [("Lightbulb", K1, "왜 필요한가", "why", "libs"), ("Tool", K2, "matplotlib 그림판", "cells12", "styles"), ("Activity", K3, "산점도와 상관계수", "readcsv", "corr-trap"),
           ("Settings", K4, "연습 데이터 만들기", "whymake", "tocsv"), ("Warning", K5, "오류와 함정", "e-font", "e-file"), ("Star", K6, "실제 상황", "x-two", "x-cols")]
 t = [f'<section id="toc" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">오늘의 순서</h2>']

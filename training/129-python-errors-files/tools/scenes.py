@@ -88,19 +88,26 @@ for name, q in orders:
 '''
 S("t-many", M(T_MANY), [RUN])
 
-T_FINALLY = '''def take(q):
+T_FINALLY = '''menu = {"라떼": 5000}
+
+
+def take(name, q):
     try:
-        print(int(q), "잔 접수")
+        print(menu[name] * int(q), "원")
     except ValueError:
         print("다시 적어 주세요:", q)
     finally:
         print("진동벨을 드려요")
 
 
-take("2")
-take("두 잔")
+take("라떼", "2")
+take("라떼", "두 잔")
+take("모카", "1")
 '''
 S("t-finally", M(T_FINALLY), [RUN])
+# the same print without finally, right after the try box: the last call stops before it
+T_FINALLY_OFF = T_FINALLY.replace("    finally:\n        print(\"진동벨을 드려요\")", "    print(\"진동벨을 드려요\")")
+S("t-finally-off", M(T_FINALLY_OFF), [RUN])
 
 T_RAISE = '''def check_qty(qty):
     if qty < 1:

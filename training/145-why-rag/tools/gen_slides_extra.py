@@ -5,7 +5,7 @@
     145-03  영업시간 질문: 그냥 묻기와 매뉴얼 통째로 붙이기 (src/common.py의 ask())
     145-04  낱말 검색 1등 파일(points.md) 하나만 붙여 묻기
     145-05  매뉴얼 여섯 파일을 열 벌 이어 붙여 묻기 (기본 컨텍스트 4096을 넘길 때)
-    145-06  낱말 검색 파일을 keyword.py로 지었을 때의 ImportError (/tmp/rag에서 실행, uv run keyword.py와 같은 출력)
+    145-06  낱말 검색 파일을 keyword.py로 지었을 때의 ImportError (/tmp/rag에서 실행, uv run src/keyword.py와 같은 출력)
 
 있는 파일은 덮지 않아요. 다시 받으려면 그 파일을 지우고 돌려요.
 """
@@ -81,5 +81,5 @@ if not (OUT / "145-06.txt").exists():
     (demo / "src").mkdir()
     shutil.copy(HERE.parent / "src" / "common.py", demo / "src" / "common.py")
     shutil.copy(HERE.parent / "src" / "keyword_search.py", demo / "src" / "keyword.py")
-    done = subprocess.run([sys.executable, "keyword.py"], capture_output=True, text=True, cwd=demo / "src")
+    done = subprocess.run([sys.executable, "src/keyword.py"], capture_output=True, text=True, cwd=demo)
     save("145-06", (done.stdout + done.stderr).strip())

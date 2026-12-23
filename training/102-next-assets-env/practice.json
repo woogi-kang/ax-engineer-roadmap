@@ -21,8 +21,8 @@
      "cwd": "~/next-cafe",
      "out": [
       "HTTP/1.1 200 OK",
-      "content-type: image/webp",
-      "content-length: 6252"
+      "Content-Type: image/webp",
+      "Content-Length: 6252"
      ]
     }
    ]
@@ -40,7 +40,17 @@
       "import type { NextConfig } from \"next\";",
       "",
       "const nextConfig: NextConfig = {",
+      "  /* config options here */",
       "  cacheComponents: true,",
+      "  partialPrefetching: true,",
+      "  turbopack: {",
+      "    rules: {",
+      "      \"*.css\": {",
+      "        loaders: [\"@tailwindcss/turbopack\"],",
+      "        as: \"*.css\",",
+      "      },",
+      "    },",
+      "  },",
       "  images: {",
       "    remotePatterns: [",
       "      {",
@@ -53,7 +63,8 @@
       "};",
       "",
       "export default nextConfig;"
-     ]
+     ],
+     "note": "images 칸만 더했어요. 있던 줄은 지우지 않아요."
     }
    ]
   },
@@ -64,13 +75,13 @@
    "part": "3. 글꼴",
    "steps": [
     {
-     "cmd": "grep -nE \"next/font|className\" app/page.tsx app/layout.tsx",
+     "cmd": "grep -nE \"next/font|\\.className\" app/page.tsx app/layout.tsx",
      "cwd": "~/next-cafe",
      "out": [
       "app/page.tsx:2:import { Jua } from \"next/font/google\";",
-      "app/page.tsx:12:      <h1 className={`text-4xl font-bold text-amber-900 ${jua.className}`}>",
+      "app/page.tsx:13:      <h1 className={`text-4xl font-bold text-amber-900 ${jua.className}`}>",
       "app/layout.tsx:2:import { Noto_Sans_KR } from \"next/font/google\";",
-      "app/layout.tsx:19:      <body className={`${notoSansKr.className} min-h-full flex flex-col`}>"
+      "app/layout.tsx:24:      <body className={`${notoSansKr.className} min-h-full flex flex-col`}>"
      ]
     }
    ]
@@ -93,10 +104,11 @@
      "cmd": "grep -rn \"process.env\" data/ components/",
      "cwd": "~/next-cafe",
      "out": [
-      "data/menus.ts:15:  const res = await fetch(`${process.env.MENU_API_URL}/api/menus.json`);",
-      "components/Notice.tsx:8:  const res = await fetch(`${process.env.MENU_API_URL}/api/notice.json`);",
-      "components/CallButton.tsx:6:  const phone = process.env.NEXT_PUBLIC_SHOP_PHONE;"
-     ]
+      "data/menus.ts:16:  const res = await fetch(`${process.env.MENU_API_URL}/api/menus.json`);",
+      "components/CallButton.tsx:18:          전화: {process.env.NEXT_PUBLIC_SHOP_PHONE}",
+      "components/Notice.tsx:8:  const res = await fetch(`${process.env.MENU_API_URL}/api/notice.json`);"
+     ],
+     "note": "실습을 다 마친 모양이에요. 사진을 붙이기 전이면 menus.ts의 줄 번호가 1 작아요. 파일 순서는 컴퓨터마다 달라요."
     }
    ]
   },
@@ -119,6 +131,45 @@
      "out": [
       "?? .env.example"
      ]
+    }
+   ]
+  },
+  {
+   "id": "s6-key-in-html",
+   "page": 21,
+   "title": "화면에 안 그린 가짜 키가 손님이 받는 HTML에 있는지 찾기",
+   "part": "4. 환경 변수",
+   "steps": [
+    {
+     "cmd": "grep -n \"PAY_API_KEY\" app/key-test/page.tsx",
+     "cwd": "~/next-cafe",
+     "out": [
+      "8:      <PayButton apiKey={process.env.PAY_API_KEY} />"
+     ],
+     "note": "키를 'use client' 버튼에 props로 넘겼어요. 화면에는 그리지 않아요."
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/key-test | grep -o \"demo-secret-123\"",
+     "cwd": "~/next-cafe",
+     "out": [
+      "demo-secret-123"
+     ],
+     "note": "손님이 받는 HTML에 키가 그대로 들어 있어요. page.tsx를 고쳐서 키가 있는지만 넘겨 봐요."
+    },
+    {
+     "cmd": "grep -n \"PAY_API_KEY\" app/key-test/page.tsx",
+     "cwd": "~/next-cafe",
+     "out": [
+      "5:  const ready = process.env.PAY_API_KEY !== undefined;"
+     ]
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/key-test | grep -c \"demo-secret-123\"",
+     "cwd": "~/next-cafe",
+     "out": [
+      "0"
+     ],
+     "note": "이제 HTML에 키가 없어요. 버튼에는 true만 갔어요."
     }
    ]
   }

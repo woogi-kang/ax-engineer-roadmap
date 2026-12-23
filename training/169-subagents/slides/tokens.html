@@ -1,13 +1,13 @@
 <section id="tokens" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
 <p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">3. 혼자와 맡기기</p>
 <h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">이번에는 맡긴 쪽 메인의 입력이 더 많았어요</h2>
-<p data-build-in="fade order 1" style="position:absolute;left:96px;top:250px;font-size:30px;font-weight:700;color:#1D2330">혼자 · 메인의 마지막 입력</p>
+<p data-build-in="fade order 1" style="position:absolute;left:96px;top:250px;font-size:30px;font-weight:700;color:#1D2330">혼자 · 메인의 입력 합계 (요청 두 번, 평균 2,709)</p>
 <div data-build-in="wipe order 1" style="position:absolute;left:96px;top:306px;width:770px;height:64px;border-radius:10px;background:#0F7C86"></div>
 <p data-build-in="count order 1" data-ms="1200" style="position:absolute;left:890px;top:314px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:36px;font-weight:700;color:#0F7C86">5,418</p>
-<p data-build-in="fade order 2" style="position:absolute;left:96px;top:440px;font-size:30px;font-weight:700;color:#1D2330">맡김 · 메인의 마지막 입력</p>
+<p data-build-in="fade order 2" style="position:absolute;left:96px;top:440px;font-size:30px;font-weight:700;color:#1D2330">맡김 · 메인의 입력 합계 (요청 두 번, 평균 4,221)</p>
 <div data-build-in="wipe order 2" style="position:absolute;left:96px;top:496px;width:1200px;height:64px;border-radius:10px;background:#3F5873"></div>
 <p data-build-in="count order 2" data-ms="1200" style="position:absolute;left:1320px;top:504px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:36px;font-weight:700;color:#3F5873">8,442</p>
 <p data-build-in="rise order 3" style="position:absolute;left:96px;top:700px;width:1728px;font-size:30px;line-height:1.5;font-weight:700;color:#1D2330;word-break:keep-all">파일이 작아서 아낀 양보다 Agent 도구 설명과 보고의 안내 글이 더 컸어요. 서브에이전트가 쓴 토큰은 이 숫자에 들어 있지도 않아요.</p>
 <p data-build-in="rise order 4" style="position:absolute;left:96px;top:860px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#3F5873;word-break:keep-all">서브에이전트는 수십 개 파일이나 긴 로그처럼 메인의 창을 지켜야 할 때 써요.</p>
-<aside>마지막 입력 토큰을 막대로 옮겼어요. 혼자 할 때 5,418, 맡길 때 8,442예요. 맡긴 쪽이 더 많아요. 메인이 두 파일을 읽지 않았는데도요. 오늘 파일은 몇 줄짜리라 아낀 양이 아주 작았어요. 그보다 Agent 도구의 설명과 서브에이전트 보고에 붙는 안내 글이 더 컸어요. 게다가 서브에이전트가 자기 창에서 쓴 토큰은 메인의 숫자에 들어 있지도 않아요. 클라우드 모델이라면 그만큼 비용이 따로 들어요. 그래서 서브에이전트는 파일 두세 개로 끝나는 일이 아니라, 수십 개 파일을 훑거나 긴 로그를 읽는 일처럼 메인의 창을 지켜야 할 때 써요. 출력은 Claude Code 2.1.353과 Ollama 0.40.25의 qwen3-4b-32k로, 계정과 API 키 없이 실제로 받은 결과예요. 작은 모델은 실행마다 다르게 움직여서 여러분 화면은 다를 수 있어요.</aside>
+<aside>메인의 입력 합계를 막대로 옮겼어요. 혼자 할 때 5,418, 맡길 때 8,442예요. 합계는 모델을 부를 때마다 보낸 입력을 더한 값이에요. 두 번 모두 메인은 모델을 두 번 불렀으니, 요청 하나는 평균 2,709토큰과 4,221토큰이에요. 맡긴 쪽이 더 많아요. 메인이 두 파일을 읽지 않았는데도요. 오늘 파일은 몇 줄짜리라 아낀 양이 아주 작았어요. 그보다 Agent 도구의 설명과 서브에이전트 보고에 붙는 안내 글이 더 컸어요. 게다가 서브에이전트가 자기 창에서 쓴 토큰은 메인의 숫자에 들어 있지도 않아요. 클라우드 모델이라면 그만큼 비용이 따로 들어요. 그래서 서브에이전트는 파일 두세 개로 끝나는 일이 아니라, 수십 개 파일을 훑거나 긴 로그를 읽는 일처럼 메인의 창을 지켜야 할 때 써요. 출력은 Claude Code 2.1.353과 Ollama 0.40.25의 qwen3-4b-32k로, 계정과 API 키 없이 실제로 받은 결과예요. 작은 모델은 실행마다 다르게 움직여서 여러분 화면은 다를 수 있어요.</aside>
 </section>

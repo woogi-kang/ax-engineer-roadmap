@@ -1,0 +1,14 @@
+$ uv run pytest -q
+.....F                                                                   [100%]
+=================================== FAILURES ===================================
+____________________________ test_minus_is_an_error ____________________________
+
+    def test_minus_is_an_error():
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+test_price.py:18: Failed
+=========================== short test summary info ============================
+FAILED test_price.py::test_minus_is_an_error - Failed: DID NOT RAISE ValueError
+1 failed, 5 passed in 0.01s

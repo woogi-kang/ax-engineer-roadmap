@@ -71,7 +71,7 @@ for i, (ic, c, h, sub, pg) in enumerate(parts, 1):
              f'<div style="display:flex;flex-direction:column;gap:8px"><h3 style="font-size:36px;font-weight:700;line-height:1.2;color:#1D2330">{h}</h3>'
              f'<p style="font-size:26px;line-height:1.4;color:#4A5262">{sub}</p><p style="font-size:24px;color:#9AA0AB">{pg}</p></div></div>')
 t += ['</div>', '<p style="font-size:26px;color:#4A5262">마지막 72쪽은 한 장 요약이에요.</p>',
-      '<aside>2강과 같은 hello-git 저장소로 이어서 실습해요. 2~6부는 커밋 그래프 하나가 계속 자라는 이야기예요. 7부는 충돌이 나는 다른 상황을 따로 모았어요.</aside>', '</section>']
+      '<aside>2강과 같은 hello-git 저장소로 이어서 실습해요. 2~6부는 커밋 그래프 하나가 계속 자라는 이야기예요. 8부는 충돌이 나는 다른 상황을 따로 모았어요. 시나리오 2, 3, 4는 README 실습 7에서 새 연습 폴더를 만들어 해 보고, 5와 6은 보기만 해요.</aside>', '</section>']
 W("toc", "\n".join(t))
 
 # ---------- why ----------
@@ -271,7 +271,7 @@ W("strategy", "\n".join(s))
 
 # ---------- errors ----------
 # (x, y, w, h) of each error block for the pen box, measured in the built HTML. Change the error text, measure again.
-ERR_BOX = {("err-name", 0): (154, 363, 764, 165), ("err-name", 1): (1002, 363, 764, 165),
+ERR_BOX = {("err-name", 0): (154, 363, 764, 241), ("err-name", 1): (1002, 363, 764, 165),
            ("err-dirty", 0): (154, 363, 1612, 214), ("err-unmerged", 0): (154, 363, 1612, 174)}
 
 
@@ -292,11 +292,11 @@ def errpage(i, eyebrow, title, panels, aside):
     W(i, "\n".join(o))
 
 errpage("err-name", "에러 1 · 브랜치 이름", "옮기려는데, 만들려는데 안 돼요",
-        [("Search", "없는 브랜치로 옮김", "$ git checkout feature/nope<br>error: pathspec 'feature/nope' did not match any file(s) known to git",
+        [("Search", "없는 브랜치로 옮김", "$ git checkout feature/nope<br>error: pathspec 'feature/nope' did not match any file(s) known to git<br>$ git switch feature/nope<br>fatal: invalid reference: feature/nope",
           "이름 오타이거나 아직 안 만든 브랜치예요", ["git branch", "git checkout -b feature/nope"]),
          ("Link", "이미 있는 이름으로 만듦", "$ git checkout -b feature/login<br>fatal: a branch named 'feature/login' already exists",
           "같은 이름이 벌써 있어요. -b 없이 옮겨 가요", ["git checkout feature/login"])],
-        "pathspec 에러는 Git이 브랜치도 파일도 못 찾았다는 뜻이에요. git branch로 목록을 보고 철자를 확인해요. 새로 만들 생각이었다면 -b를 붙여요. already exists는 반대로 이미 있는 이름에 -b를 붙였을 때 나요.")
+        "pathspec 에러는 Git이 브랜치도 파일도 못 찾았다는 뜻이에요. switch로 치면 같은 상황에서 invalid reference가 나와요. git branch로 목록을 보고 철자를 확인해요. 새로 만들 생각이었다면 -b를 붙여요. already exists는 반대로 이미 있는 이름에 -b를 붙였을 때 나요.")
 errpage("err-dirty", "에러 2 · 커밋 안 한 변경", "브랜치를 옮기려는데 막혀요",
         [("Warning", "고친 파일이 그대로 있음", "error: Your local changes to the following files would be overwritten by checkout:<br>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;login.md<br>Please commit your changes or stash them before you switch branches.<br>Aborting",
           "옮겨 가면 고친 내용이 덮어써져서 Git이 멈췄어요. 먼저 커밋하고 옮겨요", ["git add login.md", 'git commit -m "feat: ..."', "git checkout feature/login"])],
@@ -436,13 +436,19 @@ def takeaway(text, top=900, color="#1D2330", order=None):
     return f'<p data-build-in="rise{o}" style="position:absolute;left:96px;top:{top}px;width:1728px;font-size:34px;font-weight:700;line-height:1.4;color:{color}">{text}</p>'
 
 
+def hint(text, top):
+    """Small line under the takeaway: where to try the page, or that it is only for reading."""
+    return f'<p style="position:absolute;left:96px;top:{top}px;width:1728px;font-size:26px;line-height:1.4;color:#4A5262">{text}</p>'
+
+
 def page(i, eyebrow, title, body, aside, color=RED, bg="#F6F5F1"):
     W(i, "\n".join([sec(i, bg), head(eyebrow, title, color)] + body + [f'<aside>{aside}</aside></section>']))
 
 
-def scen(i, eyebrow, title, left, right, lines, take, aside, err=1, jolt=None):
+def scen(i, eyebrow, title, left, right, lines, take, aside, err=1, jolt=None, more=None):
     """Two file cards and the terminal, then the error line gets a red box, then the takeaway.
-    jolt: index of a failing line that shakes on the first click (shake: once a deck)."""
+    jolt: index of a failing line that shakes on the first click (shake: once a deck).
+    more: small line under the takeaway, on screen from the start."""
     t = term(96, 610, 1728, lines, build=1, ids={jolt: f"{i}-jolt"} if jolt is not None else None)
     n = term.last + 1
     body = [filecard(96, 250, 840, 320, *left), filecard(984, 250, 840, 320, *right), t]
@@ -450,6 +456,8 @@ def scen(i, eyebrow, title, left, right, lines, take, aside, err=1, jolt=None):
         body.append(shake(n, f"{i}-jolt"))
         n += 1
     body += [errbox(n, err), takeaway(take, order=n + 1)]
+    if more:
+        body.append(hint(more, 966))
     page(i, eyebrow, title, body, aside)
 
 
@@ -473,11 +481,12 @@ for k, (what, a, b) in enumerate([("브랜치로 옮겨 가기", "git checkout �
     for c in (a, b):
         sw.append(f'<p data-build-in="fade order {k+1}" style="font-family:{MONO};font-size:30px;font-weight:700;text-align:center;color:#1D2330;border-bottom:2px solid {HAIR};padding:22px 16px">{c}</p>')
 sw.append('</div>')
-sw.append(term(96, 560, 1728, [("$", "git switch feature/login"), ("o", "Switched to branch 'feature/login'"),
-                              ("$", "git switch -c feature/login-button"), ("o", "Switched to a new branch 'feature/login-button'")], ' data-build-in="fade order 3"'))
+sw.append(term(96, 560, 1728, [("$", "git switch -c feature/signup-form"), ("o", "Switched to a new branch 'feature/signup-form'"),
+                              ("$", "git switch main"), ("o", "Switched to branch 'main'"),
+                              ("$", "git branch -d feature/signup-form"), ("o", "Deleted branch feature/signup-form (was d6b044a).")], ' data-build-in="fade order 3"'))
 sw.append(takeaway("하는 일과 출력은 같아요. 이 덱은 checkout으로 보여 주고, switch로 쳐도 돼요.", 900))
 page("switch", "만들고 옮기기", "브랜치만 옮기는 명령, git switch", sw,
-     "git switch는 Git 2.23(2019년)에 생긴 명령이에요. checkout은 브랜치를 옮기는 일 말고 파일을 예전 모습으로 되돌리는 일도 해서 헷갈리기 쉬워요. 그래서 브랜치를 옮기는 일만 따로 떼어 switch를 만들었어요. -c는 create(만들기)의 첫 글자예요. 내 Git이 오래돼서 switch가 없다고 나오면 git --version으로 버전을 확인해요. 팀 자료나 인터넷 글에는 두 명령이 섞여 나오니 둘 다 읽을 수 있으면 돼요.",
+     "git switch는 Git 2.23(2019년)에 생긴 명령이에요. checkout은 브랜치를 옮기는 일 말고 파일을 예전 모습으로 되돌리는 일도 해서 헷갈리기 쉬워요. 그래서 브랜치를 옮기는 일만 따로 떼어 switch를 만들었어요. -c는 create(만들기)의 첫 글자예요. feature/signup-form은 switch를 써 보려고 만든 연습용 이름이라 main으로 돌아와 바로 지워요. 지우는 명령 git branch -d는 17쪽에서 배워요. 내 Git이 오래돼서 switch가 없다고 나오면 git --version으로 버전을 확인해요. 팀 자료나 인터넷 글에는 두 명령이 섞여 나오니 둘 다 읽을 수 있으면 돼요.",
      color="#2459C9")
 
 # ---------- conflict-when ----------
@@ -499,12 +508,12 @@ page("conflict-when", "충돌 풀기", "충돌은 언제 나요?", cw,
      "양쪽 브랜치가 같은 곳을 다르게 고쳤을 때만 충돌이 나요. 다른 파일이나 멀리 떨어진 줄은 Git이 알아서 합쳐요. 바로 옆 줄도 한 덩어리로 봐서 충돌이 나요(시나리오 2). 충돌은 고장이 아니에요.")
 
 # ---------- abort ----------
-ab = [term(96, 250, 1728, [("$", "git merge feature/login-email"), ("r", "CONFLICT (content): Merge conflict in login.md"),
-                           ("o", "Automatic merge failed; fix conflicts and then commit the result."),
-                           ("$", "git merge --abort"), ("$", "git status"), ("o", "On branch main"), ("g", "nothing to commit, working tree clean")], size=34, build=1)]
-ab += [errbox(term.last + 1, 6).replace(RED, GR), takeaway("merge --abort는 합치기 전 모습으로 돌려놔요. 천천히 다시 해도 돼요.", 916, order=term.last + 2)]
+ab = [term(96, 250, 1728, [("$", "git merge --abort"), ("$", "git status"), ("o", "On branch main"), ("g", "nothing to commit, working tree clean"),
+                           ("$", "git merge feature/login-title"), ("r", "CONFLICT (content): Merge conflict in login.md"),
+                           ("o", "Automatic merge failed; fix conflicts and then commit the result.")], size=34, build=1)]
+ab += [errbox(term.last + 1, 3).replace(RED, GR), takeaway("merge --abort는 합치기 전 모습으로 돌려놔요. 다시 합치면 같은 충돌이 나와요.", 916, order=term.last + 2)]
 page("abort", "충돌 풀기", "헷갈리면 merge 전으로 돌아가요", ab,
-     "충돌을 풀다 꼬였거나 지금 풀 시간이 없으면 git merge --abort를 쳐요. 출력은 없고, git status가 깨끗해져요. pull 하다 난 충돌도 똑같이 git merge --abort로 돌아가요. 이 화면은 시나리오 2의 충돌이에요. 출력 중 Auto-merging 줄은 뺐어요.")
+     "충돌을 풀다 꼬였거나 지금 풀 시간이 없으면 git merge --abort를 쳐요. 출력은 없고, git status가 깨끗해져요. pull 하다 난 충돌도 똑같이 git merge --abort로 돌아가요. 화면은 앞에서 멈춘 feature/login-title 충돌을 그만둔 모습이에요. 다음 장에서 풀 수 있게 다시 합쳐서 같은 충돌을 냈어요. 출력 중 Auto-merging 줄은 뺐어요.")
 
 # ---------- 시나리오 2: 바로 옆 줄 ----------
 EBS = "충돌 시나리오"
@@ -513,7 +522,8 @@ scen("sc-adjacent", EBS + " 2 · 바로 옆 줄", "다른 줄인데도 충돌이
      ("feature/login-email", "green", "login.md", [("이메일", "g"), ("비밀번호", "o")]),
      [("$", "git merge feature/login-email"), ("r", "CONFLICT (content): Merge conflict in login.md"), ("o", "Automatic merge failed; fix conflicts and then commit the result.")],
      "붙어 있는 줄을 각자 고치면 Git은 한 덩어리로 봐요.",
-     "main은 둘째 줄에 (8자 이상) 안내를 붙였고, feature/login-email은 첫째 줄 아이디를 이메일로 바꿨어요. 서로 다른 줄이지만 바로 붙어 있어서 Git이 어떻게 섞을지 정하지 못해요. 출력 중 Auto-merging 줄은 뺐어요.")
+     "main은 둘째 줄에 (8자 이상) 안내를 붙였고, feature/login-email은 첫째 줄 아이디를 이메일로 바꿨어요. 서로 다른 줄이지만 바로 붙어 있어서 Git이 어떻게 섞을지 정하지 못해요. 출력 중 Auto-merging 줄은 뺐어요. 시나리오 2, 3, 4(57–62쪽)는 README 실습 7에 준비부터 해결까지 명령이 있어요. hello-git에는 feature/login-email이 없어서, 화면의 merge만 치면 not something we can merge가 나와요.",
+     more="시나리오 2, 3, 4는 README 실습 7에서 새 연습 폴더를 만들어 직접 해 봐요.")
 page("rs-adjacent", EBS + " 2 · 바로 옆 줄", "둘 다 남기면 돼요", [
     markers(96, 250, 800, 440, "login.md (충돌 표시)", [("&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD", "m"), ("아이디", "b"), ("비밀번호 (8자 이상)", "b"), ("=======", "m"),
                                                     ("이메일", "g"), ("비밀번호", "g"), ("&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/login-email", "m")], size=32),
@@ -569,7 +579,8 @@ scen("sc-pull", EBP, "팀원이 먼저 같은 줄을 push했어요",
      [("$", "git push origin main"), ("r", " ! [rejected]        main -&gt; main (fetch first)"),
       ("$", "git pull origin main"), ("r", "fatal: Need to specify how to reconcile divergent branches.")],
      "갈라진 상태에서 pull하면 어떻게 합칠지 정해 달라며 멈춰요.",
-     "push가 거절돼서 pull했더니 fatal로 멈췄어요. 내 main과 GitHub main에 서로 모르는 커밋이 하나씩 있어서예요. 출력 중 error, hint 줄과 From 줄은 뺐어요. git 2.27부터 이렇게 물어봐요.", err=3, jolt=1)
+     "push가 거절돼서 pull했더니 fatal로 멈췄어요. 내 main과 GitHub main에 서로 모르는 커밋이 하나씩 있어서예요. 출력 중 error, hint 줄과 From 줄은 뺐어요. git 2.33.1부터 이렇게 멈춰요. 시나리오 5와 6(63–67쪽)은 보기만 하는 장이에요. 팀원이 GitHub에 먼저 올려야 나는 충돌이라 터미널과 Git 6강에서 팀 레포로 해 봐요. 다음 장의 설정만 지금 한 번 쳐 둬요.", err=3, jolt=1,
+     more="시나리오 5와 6은 보기만 해요. 터미널과 Git 6강에서 팀원과 직접 해 봐요.")
 page("pull-config", EBP, "처음 한 번만 설정해요", [
     f'<div style="position:absolute;left:96px;top:250px;width:1728px;height:180px;background:#1D2330;border-radius:24px;display:flex;flex-direction:row;align-items:center;padding:0 48px">'
     f'<p style="font-family:{MONO};font-size:48px;font-weight:700;color:#F2C46D">git config --global pull.rebase false</p></div>',
@@ -583,14 +594,14 @@ page("pull-config", EBP, "처음 한 번만 설정해요", [
     takeaway("pull.rebase false는 pull할 때 merge로 합치라는 뜻이에요. 설정한 뒤 다시 pull해요.", 916, order=3)],
     "출력은 없어요. --global이라 내 컴퓨터의 모든 저장소에 한 번에 적용돼요. rebase는 8강에서 다른 합치는 방법과 비교해 봐요. 2강의 처음 설정(user.name, user.email)과 같이 해 두면 좋아요.")
 page("rs-pull", EBP, "다시 pull하면 익숙한 충돌이에요", [
-    term(96, 250, 1060, [("$", "git pull origin main"), ("r", "CONFLICT (content): Merge conflict in login.md")], size=26),
-    markers(96, 400, 1060, 320, "login.md (충돌 표시)", [("&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD", "m"), ("# 로그인하기", "b"), ("=======", "m"), ("# Login", "g"),
+    term(96, 250, 860, [("$", "git pull origin main"), ("r", "CONFLICT (content): Merge conflict in login.md")], size=26),
+    markers(96, 400, 860, 320, "login.md (충돌 표시)", [("&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD", "m"), ("# 로그인하기", "b"), ("=======", "m"), ("# Login", "g"),
                                                     ("&gt;&gt;&gt;&gt;&gt;&gt;&gt; 82b872cd8ac7e79ce6c6eb09ee3531e9108dff77", "m")], size=26),
     underline(1, 132 + round(8 * 15.6), 132 + round(48 * 15.6), 400 + 28 + 34 + 6 + 4 * 42 + 38, OR),
-    term(1196, 250, 628, [("$", "git add login.md"), ("$", "git commit -m"), ("o", '  "fix: 팀원과 로그인 제목 충돌 해결"'), ("$", "git push origin main"),
+    term(980, 250, 844, [("$", 'printf "# 로그인하기\\n아이디\\n" &gt; login.md'), ("$", "git add login.md"), ("$", 'git commit -m "fix: 팀원과 로그인 제목 충돌 해결"'), ("$", "git push origin main"),
                           ("g", "   82b872c..1ebdd15  main -&gt; main")], size=26, build=2),
     takeaway("pull 충돌은 아래쪽 이름이 브랜치 대신 커밋 해시예요. 푸는 법은 같아요.", 780, order=3)],
-    "GitHub에서 받아 온 커밋은 브랜치 이름이 없어서 &gt;&gt;&gt;&gt;&gt;&gt;&gt; 뒤에 해시가 나와요. 위쪽 HEAD가 내 것, 아래쪽이 팀원 것이에요. 고치고 add, commit 한 다음 push하면 이번엔 올라가요. pull, commit, push 출력 일부는 뺐어요.")
+    "GitHub에서 받아 온 커밋은 브랜치 이름이 없어서 &gt;&gt;&gt;&gt;&gt;&gt;&gt; 뒤에 해시가 나와요. 위쪽 HEAD가 내 것, 아래쪽이 팀원 것이에요. printf는 충돌 표시를 지운 두 줄로 파일을 새로 쓰는 명령이고, 에디터로 고쳐도 돼요. 이어서 add, commit, push를 하면 이번엔 올라가요. pull, commit, push 출력 일부는 뺐어요.")
 
 # ---------- 시나리오 6: PR 충돌 ----------
 EBR = EBS + " 6 · Pull Request"
@@ -609,16 +620,17 @@ pr = ['<div style="position:absolute;left:96px;top:250px;width:1728px;height:600
       zoom(2, 144, 450, 1632, 340),
       underline(2, 252, 1044, 576, RED),
       zoom_off(3),
-      takeaway("내가 PR을 올린 사이 main이 같은 줄을 바꿨어요. Merge 버튼이 막혀요.", 916, order=3)]
+      takeaway("내가 PR을 올린 사이 main이 같은 줄을 바꿨어요. Merge 버튼이 막혀요.", 900, order=3),
+      hint("이 시나리오도 보기만 해요. 터미널과 Git 6강에서 팀원과 직접 해 봐요.", 966)]
 page("sc-pr", EBR, "PR 화면에 충돌이 떠요", pr,
-     "feature/login-title을 push하고 PR을 만들었는데, 그 사이 팀원이 main의 같은 줄을 # 로그인 페이지로 바꿔 합쳤어요. GitHub 화면 문구와 모양은 업데이트에 따라 조금 다를 수 있어요. GitHub에서 Resolve conflicts 버튼으로 웹에서 풀 수도 있지만, 수업에서는 내 컴퓨터에서 푸는 법을 써요.")
+     "feature/login-title을 push하고 PR을 만들었는데, 그 사이 팀원이 main의 같은 줄을 # 로그인 페이지로 바꿔 합쳤어요. GitHub 화면 문구와 모양은 업데이트에 따라 조금 다를 수 있어요. GitHub에서 Resolve conflicts 버튼으로 웹에서 풀 수도 있지만, 수업에서는 내 컴퓨터에서 푸는 법을 써요. feature/login-title은 6부에서 지웠고 PR도 없어서 67쪽 명령은 hello-git에서 되지 않아요. 순서만 보고, 터미널과 Git 6강에서 팀 레포로 해 봐요.")
 page("rs-pr", EBR, "내 브랜치에서 main을 받아 풀고, 다시 push", [
     term(96, 250, 1728, [("$", "git checkout feature/login-title"), ("$", "git pull origin main"), ("r", "CONFLICT (content): Merge conflict in login.md"),
-                         ("h", "# login.md 충돌 표시 지우고 저장"), ("$", "git add login.md"), ("$", 'git commit -m "fix: main과 로그인 제목 충돌 해결"'),
+                         ("$", 'printf "# 로그인하기\\n아이디\\n비밀번호\\n" &gt; login.md'), ("$", "git add login.md"), ("$", 'git commit -m "fix: main과 로그인 제목 충돌 해결"'),
                          ("$", "git push origin feature/login-title"), ("g", "   c7149cd..8feb440  feature/login-title -&gt; feature/login-title")], size=32, build=1),
     errbox(1, 2),
     takeaway("push하면 PR 화면이 다시 Merge 할 수 있는 상태로 바뀌어요.", 916, order=2)],
-    "main을 내 브랜치로 먼저 가져와서 충돌을 풀어요. 그래서 checkout feature/login-title 다음에 pull origin main이에요. 받는 쪽이 feature/login-title이라는 점이 merge와 같아요. checkout, pull, commit 출력 일부는 뺐어요.")
+    "main을 내 브랜치로 먼저 가져와서 충돌을 풀어요. 그래서 checkout feature/login-title 다음에 pull origin main이에요. 받는 쪽이 feature/login-title이라는 점이 merge와 같아요. printf는 충돌 표시를 지운 세 줄로 파일을 새로 쓰는 명령이고, 에디터로 고쳐도 돼요. checkout, pull, commit 출력 일부는 뺐어요.")
 
 # ---------- conflict-sum ----------
 rows = [("CONFLICT (content)", "같은 줄, 옆 줄", "고르고, 표시 지우고, add, commit"),
@@ -687,9 +699,9 @@ for k, (opt, col, cells) in enumerate(rows):
     for text, st in cells:
         rc.append(f'<p data-build-in="fade order {k+1}" style="{cell};{st}">{text}</p>')
 rc.append('</div>')
-rc.append(takeaway("--hard로 지운 변경은 일반 커밋이면 남는 곳이 없고, merge면 브랜치에 남아요.", 820))
+rc.append(takeaway("--hard로 지운 커밋은 reflog로 찾고, 지운 merge는 브랜치로 다시 합쳐요.", 820))
 page("reset-compare", EBU := "되돌리기 · 정리", "세 옵션, 무엇이 어디에 남을까?", rc,
-     "2강 되돌리기 파트의 reset 옵션 표와 같은 그림에 브랜치 칸을 하나 더했어요. 마지막 칸은 merge를 되돌릴 때만 해당해요. 어떤 옵션이든 docs/login-guide 이름표는 움직이지 않아서 브랜치에서 한 작업은 잃지 않아요. 일반 커밋은 그런 브랜치가 없으니 --hard를 더 조심해요.",
+     "2강 되돌리기 파트의 reset 옵션 표와 같은 그림에 브랜치 칸을 하나 더했어요. 마지막 칸은 merge를 되돌릴 때만 해당해요. 어떤 옵션이든 docs/login-guide 이름표는 움직이지 않아서 브랜치에서 한 작업은 잃지 않아요. 일반 커밋은 그런 브랜치가 없어서 2강에서 본 git reflog로 해시를 찾아야 해요. 커밋하지 않은 변경은 reflog에도 없으니 되찾을 수 없어요.",
      color=UC, bg="#ECEAE3")
 
 uw = [("충돌이 나서 merge가 멈췄어요", "git merge --abort", "합치기 전으로 돌아가요", "#3A4150"),

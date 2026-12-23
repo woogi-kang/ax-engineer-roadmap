@@ -5,15 +5,19 @@
       "questions": [
         {
           "id": "w1",
-          "q": "next-cafe에서 아메리카노 두 잔을 주문한 뒤 `git status --short`를 쳤더니 아래처럼 나왔어요. 이 모습이 왜 문제인가요?",
-          "code": " M data/orders.json",
+          "q": "내 노트북의 next-cafe에서 주문을 세 개 받았고 커밋은 하지 않았어요. 사장님이 같은 저장소를 받아 자기 노트북에서 `npm run dev`를 켜고 `/orders`를 열면 어떻게 되나요?",
           "choices": [
-            "주문 파일이 Git에 올라가서 GitHub에 그대로 공개돼요",
-            "주문이 내 노트북 파일에만 쌓여 다른 기기에서는 볼 수 없어요",
-            "`data/orders.json`이 지워져서 주문이 사라졌어요"
+            "주문 세 개가 똑같이 보여요",
+            "내가 받은 주문은 하나도 보이지 않아요",
+            "`data/orders.json`이 겹쳐서 오류 화면이 나와요"
           ],
-          "answer": 0,
-          "explain": "`M`은 파일이 바뀌었다는 표시예요. 주문이 내 노트북 안의 파일에만 적혀서 다른 컴퓨터와 같이 볼 수 없어요. 그래서 모두가 같이 보는 저장소인 Firestore가 필요해요.",
+          "answer": 1,
+          "notes": [
+            "주문은 내 노트북의 `data/orders.json`에만 적혔어요. 커밋하지 않은 파일의 내용은 저장소에 올라가지 않아요.",
+            "",
+            "사장님 노트북에도 자기 `data/orders.json`이 따로 있어요. 두 파일은 서로 모르니 겹칠 일이 없어요."
+          ],
+          "explain": "파일에 적은 주문은 그 컴퓨터에만 있어요. 모두가 같이 보려면 Firestore처럼 다 같이 쓰는 저장소가 필요해요.",
           "page": 3
         },
         {
@@ -25,6 +29,11 @@
             "브라우저가 바로 닿고, 막는 것은 따로 없어요"
           ],
           "answer": 0,
+          "notes": [
+            "",
+            "`pg`로 표를 읽던 Supabase 2강의 모습이에요. RLS는 Postgres의 규칙이라 Firestore에는 없어요.",
+            "막는 것이 없으면 누구나 고치고 지울 수 있어요. Firestore에서는 `firestore.rules`가 그 일을 해요."
+          ],
           "explain": "Firestore는 브라우저의 웹 SDK가 바로 문서를 읽고 써요. 그 대신 보안 규칙 `firestore.rules`가 요청을 하나씩 검사해요.",
           "page": 5
         },
@@ -37,6 +46,11 @@
             "Storage는 Blaze 요금제라 카드 없는 Spark에서는 못 써요"
           ],
           "answer": 2,
+          "notes": [
+            "진짜 프로젝트에도 Storage가 있어요. 요금제가 문제예요.",
+            "Storage를 쓰는 데 로그인은 꼭 필요하지 않아요. 요금제가 Blaze여야 해요.",
+            ""
+          ],
           "explain": "Storage, App Hosting, Functions는 Blaze 요금제가 있어야 해요. 이 과정은 카드를 등록하지 않아서 사진은 `public/images`에 둬요.",
           "page": 5
         }
@@ -54,6 +68,11 @@
             "브라우저 코드가 Firestore에 물을 때 쓰는 웹 SDK라서요"
           ],
           "answer": 1,
+          "notes": [
+            "`npx`는 dependencies에 있어도 devDependencies에 있어도 명령을 찾아요. `-D`와 상관없어요.",
+            "",
+            "브라우저가 쓰는 웹 SDK는 `firebase`예요. `firebase-tools`는 터미널에서만 써요."
+          ],
           "explain": "`firebase-tools`는 `firebase` 명령을 주는 개발용 도구라 devDependencies에 넣어요. 브라우저 코드가 쓰는 웹 SDK는 `firebase`예요.",
           "page": 6
         },
@@ -67,19 +86,30 @@
             "Emulator UI를 4000번 대신 8080번에서 열려고요"
           ],
           "answer": 0,
+          "notes": [
+            "",
+            "에뮬레이터는 요금제와 상관없이 내 컴퓨터에서 돌아요. 가입하거나 등록하는 일이 없어요.",
+            "`demo-` 프로젝트는 콘솔에 없는 이름이라 내려받을 데이터가 없어요.",
+            "포트는 `firebase.json`에 적은 대로예요. 프로젝트 ID는 포트를 바꾸지 않아요."
+          ],
           "explain": "`demo-`로 시작하면 CLI가 `Detected demo project ID`를 찍고 데모 설정으로 켜요. 콘솔 프로젝트가 없어도 되고 진짜 서비스에는 닿지 않아요.",
           "page": 7
         },
         {
           "id": "m3",
-          "q": "`node scripts/hello-firestore.mjs`를 두 번 실행했어요. 문서 ID 설명으로 맞는 것은 무엇인가요?",
+          "q": "`node scripts/hello-firestore.mjs \"커피\"`를 두 번 실행했어요. `reviews` 컬렉션은 어떻게 되나요?",
           "choices": [
-            "ID는 1, 2, 3처럼 차례로 하나씩 늘어나요",
-            "`addDoc`이 20글자 ID를 만들고, 매번 달라요",
-            "ID를 정해 주지 않으면 `addDoc`이 실패해요"
+            "같은 글이라 문서 하나를 덮어써요",
+            "두 번째 실행에서 이미 있다는 오류가 나요",
+            "`text`가 커피인 문서가 둘 생기고 ID가 서로 달라요"
           ],
-          "answer": 1,
-          "explain": "`addDoc`은 ID를 정하지 않으면 Firestore가 겹치지 않는 20글자 자동 ID를 만들어요. 그래서 실행할 때마다 달라요.",
+          "answer": 2,
+          "notes": [
+            "덮어쓰려면 문서 ID를 정해 줘야 해요. `addDoc`은 부를 때마다 새 ID를 만들어요.",
+            "Firestore는 필드 값이 같은지 보지 않아요. ID만 다르면 같은 글도 새 문서예요.",
+            ""
+          ],
+          "explain": "`addDoc`은 겹치지 않는 20글자 ID를 새로 만들어요. 그래서 글이 같아도 문서가 하나 더 생겨요.",
           "page": 8
         }
       ]
@@ -96,6 +126,11 @@
             "apiKey는 에뮬레이터에서만 쓰여서 진짜 프로젝트와 상관없어요"
           ],
           "answer": 1,
+          "notes": [
+            "`NEXT_PUBLIC_`은 값을 숨기지 않아요. 브라우저 코드에 그대로 들어가서 개발자 도구로 볼 수 있어요.",
+            "",
+            "진짜 프로젝트에도 똑같이 보내요. 콘솔에서 복사한 apiKey가 그 값이에요."
+          ],
           "explain": "`firebaseConfig`는 비밀이 아니라 프로젝트 주소 같은 값이에요. 데이터는 `firestore.rules`가 지켜요. 2강의 `FIREBASE_PRIVATE_KEY`는 진짜 비밀이라 서버에만 둬요.",
           "page": 14
         },
@@ -109,21 +144,32 @@
             "개발 서버가 파일을 다시 읽어도 에뮬레이터 연결을 한 번만 하려고요"
           ],
           "answer": 2,
+          "notes": [
+            "표시는 하나를 기억할 뿐이에요. `.env.local`의 값이 1이면 에뮬레이터에만 붙어요.",
+            "`.env.local`이 없으면 `NEXT_PUBLIC_FIREBASE_EMULATOR`가 비어서 `if` 안으로 들어가지 않아요.",
+            ""
+          ],
           "explain": "`globalThis`는 개발 서버가 파일을 다시 읽어도 남는 자리예요. 여기에 표시를 두어 `connectFirestoreEmulator`를 한 번만 불러요.",
           "page": 15
         },
         {
           "id": "s3",
-          "q": "아래 `firestore.rules`가 있을 때, 브라우저가 이미 있는 손님 한마디를 고치려고(update) 하면 어떻게 되나요?",
-          "code": "match /reviews/{id} {\n  allow read: if true;\n  allow create: if request.resource.data.text is string\n                && request.resource.data.text.size() > 0\n                && request.resource.data.text.size() <= 100;\n}",
+          "q": "`firestore.rules`의 `reviews`를 아래처럼 바꿨어요. 저장되는 것은 무엇인가요?",
+          "code": "match /reviews/{id} {\n  allow read: if true;\n  allow create: if request.resource.data.text is string\n                && request.resource.data.text.size() >= 2\n                && request.resource.data.text.size() <= 30;\n}",
           "choices": [
-            "`allow read: if true;` 덕분에 허락돼요",
-            "파일에 적지 않은 일이라 막혀요",
-            "100자 이하면 허락돼요",
-            "에뮬레이터에서만 허락돼요"
+            "`{ text: \"맛\" }`을 새로 쓰기",
+            "`{ text: \"또 올게요\", star: 5 }`를 새로 쓰기",
+            "이미 있는 문서의 `text`를 \"또 왔어요\"로 고치기",
+            "31자 글을 새로 쓰기"
           ],
           "answer": 1,
-          "explain": "규칙에 적지 않은 일은 모두 막혀요. 이 파일은 읽기와 새로 쓰기(create)만 허락해서 고치기와 지우기는 막혀요.",
+          "notes": [
+            "한 글자라서 `size() >= 2`가 거짓이에요.",
+            "",
+            "규칙에 `update`가 없어요. 적지 않은 일은 글자 수가 맞아도 막혀요.",
+            "`size() <= 30`이 거짓이에요."
+          ],
+          "explain": "이 규칙은 새로 쓰기에서 `text`만 봐요. `star`처럼 규칙에 없는 필드가 붙어도 통과해요. 고치기와 지우기는 적지 않아서 모두 막혀요.",
           "page": 18
         }
       ]
@@ -140,20 +186,29 @@
             "ID는 Supabase처럼 1, 2, 3으로 늘고, 순서는 SQL `order by`로 정해요"
           ],
           "answer": 1,
+          "notes": [
+            "Firestore에는 열을 정하는 단계가 없어요. 문서마다 필드가 달라도 써져요.",
+            "",
+            "`addDoc`의 ID는 20글자라 순서가 없어요. 순서는 `orderBy`로 정하고 SQL은 쓰지 않아요."
+          ],
           "explain": "Supabase는 표와 열을 먼저 만들고 `default now()`로 시각을 남겨요. Firestore는 컬렉션이 첫 문서와 함께 생기고, 순서는 `orderBy` 같은 SDK 함수로 정해요.",
           "page": 19
         },
         {
           "id": "c2",
-          "q": "Spark 요금제에서 쓸 수 있는 것은 무엇인가요?",
+          "q": "Spark 요금제예요. `/about`을 한 번 열 때마다 손님 한마디 문서를 다섯 개 읽어요. 다른 화면은 Firestore를 읽지 않는다면 하루에 몇 번까지 열 수 있나요?",
           "choices": [
-            "Storage",
-            "Functions",
-            "App Hosting",
-            "Authentication"
+            "10,000번",
+            "4,000번",
+            "50,000번"
           ],
-          "answer": 3,
-          "explain": "Authentication은 Spark에서 월 사용자 5만 명까지 돼요. Storage, Functions, App Hosting은 Blaze 요금제가 있어야 해요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "20,000을 5로 나눈 값이에요. 20,000번은 쓰기 한도이고, 읽기 한도는 50,000번이에요.",
+            "50,000번은 화면을 연 횟수가 아니라 읽은 문서 수의 한도예요. 한 번 열 때 다섯 개씩 세요."
+          ],
+          "explain": "Firestore는 읽은 문서 수로 세요. 하루 50,000개를 다섯 개씩 나누면 10,000번이에요.",
           "page": 21
         },
         {
@@ -165,6 +220,11 @@
             "402나 403 오류를 돌려줘요"
           ],
           "answer": 2,
+          "notes": [
+            "5 GB 같은 무료 사용량은 Blaze에 들어 있는 양이에요. Spark에는 Storage 칸이 없어요.",
+            "하루 2만 번은 Firestore의 쓰기 한도예요. Storage와는 상관없어요.",
+            ""
+          ],
           "explain": "2024년 9월에 발표된 변경으로 Storage는 Blaze 요금제가 있어야 해요. Spark 프로젝트는 기본 버킷을 만들 수 없고 버킷 API가 402나 403을 돌려줘요.",
           "page": 22
         }
@@ -183,20 +243,29 @@
             "`--project`를 `demo-`가 아닌 이름으로 바꿔요"
           ],
           "answer": 0,
+          "notes": [
+            "",
+            "`firebase-tools`는 이미 잘 깔려서 이 메시지를 찍었어요. 다시 설치해도 Java는 그대로예요.",
+            "`demo-`는 콘솔 프로젝트 없이 켜려고 붙인 이름이에요. Java 버전과 상관없어요."
+          ],
           "explain": "firebase-tools 16은 Java 25부터 받아요. `java -version`이 21이면 JDK 25 이상을 설치하고 새 터미널에서 다시 켜요.",
           "page": 23
         },
         {
           "id": "e2",
-          "q": "101자를 남겼더니 아래 오류가 나왔어요. `@ L7`은 무엇을 가리키나요?",
-          "code": "[FirebaseError: 7 PERMISSION_DENIED: \nfalse for 'create' @ L7] {\n  code: 'permission-denied',",
+          "q": "`firestore.rules` 맨 위에 주석 두 줄을 더하고 저장했어요. 101자를 남기면 오류 끝에 무엇이 나오나요? (더하기 전에는 `@ L7`이었어요)",
           "choices": [
-            "`Reviews.tsx` 7번째 줄의 `addDoc`에서 문법 오류가 났어요",
-            "오류 코드 7번으로, 에뮬레이터가 꺼졌다는 뜻이에요",
-            "`firestore.rules` 7번째 줄의 `allow create`가 거짓이 됐어요"
+            "`@ L7`",
+            "`@ L101`",
+            "`@ L9`"
           ],
           "answer": 2,
-          "explain": "`@ L7`은 `firestore.rules`의 7번째 줄이에요. 그 줄의 `allow create` 조건 중 100자 이하를 넘어서 거짓이 됐어요.",
+          "notes": [
+            "`L7`은 정해진 오류 번호가 아니라 줄 번호예요. 줄이 밀리면 같이 바뀌어요.",
+            "101은 내가 쓴 글자 수예요. `L` 뒤의 숫자는 규칙 파일의 줄 번호예요.",
+            ""
+          ],
+          "explain": "`@ L` 뒤의 숫자는 `firestore.rules`에서 거짓이 된 `allow`가 시작하는 줄이에요. 두 줄이 밀려서 9번째 줄이 됐어요.",
           "page": 24
         },
         {
@@ -208,6 +277,11 @@
             "규칙에 막혀서 `PERMISSION_DENIED`가 나요"
           ],
           "answer": 1,
+          "notes": [
+            "사람에게는 같은 컴퓨터지만 SDK는 글자가 다르면 다른 주소로 봐요. 같은 `127.0.0.1`로 다시 부르면 지나가요.",
+            "",
+            "규칙은 읽기와 쓰기를 검사해요. 여기서는 요청을 보내기도 전에 연결을 바꾸다 멈췄어요."
+          ],
           "explain": "`localhost`와 `127.0.0.1`은 같은 컴퓨터지만 SDK에는 다른 주소예요. 첫 요청 뒤라 설정을 바꿀 수 없어서 오류가 나요. 그래서 연결은 `client.ts` 한 곳에서만 해요.",
           "page": 27
         }
@@ -225,19 +299,29 @@
             "에뮬레이터만 켜면 개발 서버는 저절로 켜져요"
           ],
           "answer": 0,
+          "notes": [
+            "",
+            "같은 터미널에서는 `npm run dev`가 돌고 있어서 다음 명령을 칠 수 없어요.",
+            "에뮬레이터는 Next를 켜지 않아요. 개발 서버는 다른 터미널에서 따로 켜요."
+          ],
           "explain": "에뮬레이터 터미널은 켜 둔 채로 두고, 개발 서버는 다른 터미널에서 켜요. 끌 때는 둘 다 Ctrl+C예요.",
           "page": 28
         },
         {
           "id": "r2",
-          "q": "에뮬레이터를 그냥 껐다 켰더니 어제 쓴 손님 한마디가 없어요. 다음부터 남기려면 어떻게 하나요?",
+          "q": "어제 `--export-on-exit=./emulator-data`로 끄고, 오늘은 `--import=./emulator-data`만 붙여 켰어요. 한마디를 하나 더 남기고 껐어요. 내일 다시 `--import`로 켜면 무엇이 보이나요?",
           "choices": [
-            "`.env.local`에 `NEXT_PUBLIC_FIREBASE_EMULATOR=1`을 넣어요",
-            "`firestore.rules`에 `allow write: if true;`를 더해요",
-            "`--export-on-exit`로 켜고, 다음에는 `--import`로 읽어요"
+            "어제 것만 보여요",
+            "어제 것과 오늘 것이 다 보여요",
+            "아무것도 없어요"
           ],
-          "answer": 2,
-          "explain": "에뮬레이터는 데이터를 메모리에만 둬요. `--export-on-exit`로 끌 때 폴더에 써 두고, `--import`로 켤 때 다시 읽어요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "`--import`는 켤 때 읽기만 해요. 끌 때 폴더에 쓰는 일은 `--export-on-exit`가 해요.",
+            "`./emulator-data`에 어제 써 둔 데이터가 그대로 있어요."
+          ],
+          "explain": "오늘 `--export-on-exit`를 빼서 새 한마디는 폴더에 적히지 않았어요. 이어서 쓰려면 두 옵션을 같이 붙여요.",
           "page": 29
         },
         {
@@ -249,6 +333,11 @@
             "연습 데이터 폴더라 `.gitignore`에 `emulator-data/`를 더해요"
           ],
           "answer": 2,
+          "notes": [
+            "내 연습 데이터라 팀원에게 필요 없고, 켤 때마다 바뀌어서 커밋이 지저분해져요.",
+            "지우면 남겨 둔 한마디도 사라져요. 폴더는 두고 Git만 못 보게 해요.",
+            ""
+          ],
           "explain": "`emulator-data/`는 내 연습 데이터라 저장소에 올리지 않아요. `.gitignore`에 더해 둬요.",
           "page": 29
         }

@@ -8,7 +8,7 @@
       "page": 5,
       "part": "1. div와 이름 있는 태그",
       "title": "div로만 묶은 페이지",
-      "goal": "화면은 칸이 없어도 똑같아 보여요. 끝 태그가 전부 </div>라 읽기 어려워요.",
+      "goal": "닫는 줄이 모두 </div>예요. 안쪽 div 하나를 지워 보세요. 여는 줄과 닫는 줄을 같이 지우면 화면은 그대로예요.",
       "code": "<div>\n  <div>\n    <h1>김하늘</h1>\n  </div>\n  <div>\n    <p>본문</p>\n  </div>\n  <div>\n    <p>&copy; 2026 김하늘</p>\n  </div>\n</div>\n"
     },
     {
@@ -16,8 +16,8 @@
       "page": 11,
       "part": "1. div와 이름 있는 태그",
       "title": "가장 작은 칸 나누기",
-      "goal": "div를 header, main, footer로 바꿔 보세요. 화면은 그대로예요.",
-      "code": "<header>\n  <h1>김하늘</h1>\n</header>\n<main>\n  <p>본문</p>\n</main>\n<footer>\n  <p>&copy; 2026 김하늘</p>\n</footer>\n"
+      "goal": "div 세 개를 위에서부터 header, main, footer로 바꿔 보세요. 여는 태그와 닫는 태그를 같이 바꿔요. 화면은 그대로예요.",
+      "code": "<div>\n  <h1>김하늘</h1>\n</div>\n<div>\n  <p>안녕하세요. AI 엔지니어를 꿈꾸는 김하늘이에요.</p>\n</div>\n<div>\n  <p>&copy; 2026 김하늘</p>\n</div>\n"
     },
     {
       "id": "h59c",
@@ -31,25 +31,33 @@
       "id": "h59d",
       "page": 21,
       "part": "3. 속성",
-      "title": "id와 class",
-      "goal": "id는 페이지에서 하나, class는 여러 태그가 같이 써요. 이름 붙여 두기만 하고 화면은 안 바뀌어요.",
-      "code": "<h2 id=\"contact\">연락처</h2>\n<p class=\"note\">같은 class를 여러 곳에 쓸 수 있어요.</p>\n<p class=\"note\">두 번째 문단이에요.</p>\n"
+      "title": "id로 자리 찾아가기",
+      "goal": "맨 위 연락처로 가기를 눌러 보세요. 링크는 #contact를 찾는데 id가 달라서 움직이지 않아요. id를 contact로 고치고 다시 눌러 보세요.",
+      "code": "<p><a href=\"#contact\">연락처로 가기</a></p>\n<h2>공부 일기</h2>\n<p>월요일에는 제목과 문단을 배웠어요.</p>\n<p>화요일에는 링크와 사진을 배웠어요.</p>\n<p>수요일에는 목록과 표를 배웠어요.</p>\n<p>목요일에는 폼을 배웠어요.</p>\n<p>금요일에는 칸을 나눴어요.</p>\n<h2>좋아하는 말</h2>\n<p>천 리 길도 한 걸음부터.</p>\n<p>기록은 기억보다 오래가요.</p>\n<h2 id=\"contect\">연락처</h2>\n<p>haneul@example.com</p>\n"
     },
     {
       "id": "h59e",
       "page": 26,
       "part": "4. 오류",
       "title": "main을 두 번 쓰면",
-      "goal": "main을 하나만 남기세요. 화면은 같지만 검사기가 오류로 알려 줘요.",
+      "goal": "main은 한 페이지에 하나예요. 가운데 있는 </main>과 <main> 두 줄을 지워 하나로 합쳐 보세요. 화면은 같아요. 검사기에서는 more than one visible main Error가 사라져요.",
       "code": "<main>\n  <p>첫째 주인공 내용</p>\n</main>\n<main>\n  <p>둘째 주인공 내용</p>\n</main>\n"
+    },
+    {
+      "id": "h59g",
+      "page": 29,
+      "part": "4. 오류",
+      "title": "p 안의 div",
+      "goal": "한 문장인데 세 줄로 갈라져 보여요. div를 span으로 바꿔 한 줄로 이어 보세요. 여는 태그와 닫는 태그를 같이 바꿔요.",
+      "code": "<p>오늘은 <div>특별 할인</div> 날이에요.</p>\n"
     },
     {
       "id": "h59f",
       "page": 34,
       "part": "5. 실제 상황",
       "title": "카페 하루 첫 페이지",
-      "goal": "메뉴를 하나 더 article로 넣어 보세요.",
-      "code": "<header>\n  <h1>카페 하루</h1>\n</header>\n<main>\n  <section>\n    <h2>메뉴</h2>\n    <article>\n      <h3>라떼</h3>\n      <p>4,500원</p>\n    </article>\n    <article>\n      <h3>아메리카노</h3>\n      <p>3,500원</p>\n    </article>\n  </section>\n</main>\n<footer>\n  <p>&copy; 2026 카페 하루</p>\n</footer>\n"
+      "goal": "카페라테처럼 h3와 p를 묶어 녹차라테 5000원을 article 하나로 더해 보세요.",
+      "code": "<header>\n  <h1>카페 하루</h1>\n</header>\n<main>\n  <section>\n    <h2>메뉴</h2>\n    <article>\n      <h3>카페라테</h3>\n      <p>4500원</p>\n    </article>\n    <article>\n      <h3>아메리카노</h3>\n      <p>4000원</p>\n    </article>\n  </section>\n</main>\n<footer>\n  <p>&copy; 2026 카페 하루</p>\n</footer>\n"
     }
   ]
 }

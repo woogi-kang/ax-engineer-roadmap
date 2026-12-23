@@ -1,0 +1,315 @@
+{
+ "parts": [
+  {
+   "part": "상태와 노드",
+   "questions": [
+    {
+     "id": "s1",
+     "q": "`{\"menu\": \"라떼\", \"price\": 4500}`을 넣고 이 노드 하나만 지나면 상태는 어떻게 되나요?",
+     "code": "class OrderState(TypedDict):\n    menu: str\n    price: int\n    note: str\n\n\ndef new_price(state: OrderState) -> dict:\n    return {\"price\": 5000}",
+     "choices": [
+      "`{'price': 5000}`",
+      "`{'menu': '라떼', 'price': 5000}`",
+      "`{'menu': '라떼', 'price': 5000, 'note': ''}`"
+     ],
+     "answer": 1,
+     "notes": [
+      "노드가 돌려준 딕셔너리는 원래 상태에 합쳐져요. 넣어 둔 `menu`는 그대로 남아요.",
+      "",
+      "아무도 채우지 않은 `note`는 빈 글자로도 생기지 않아요. 클래스에 적어 둔 것은 있어도 되는 키의 이름이에요."
+     ],
+     "explain": "노드는 바꿀 키만 돌려주고, 그래프가 그 값을 원래 상태에 합쳐요. 같은 이름의 `price`만 5000으로 바뀌어요.",
+     "page": 9
+    },
+    {
+     "id": "s2",
+     "q": "상태 클래스에 `price: int`라고 적었어요. `graph.invoke({\"price\": \"비싸요\"})`를 부르면 어떻게 되나요?",
+     "choices": [
+      "오류 없이 글자를 그대로 들고 돌아요",
+      "타입이 달라서 `ValidationError`로 멈춰요",
+      "숫자로 바꿀 수 없어서 0을 넣고 돌아요"
+     ],
+     "answer": 0,
+     "notes": [
+      "",
+      "값을 검사해서 멈추는 쪽은 2강의 Pydantic 모델이에요. `TypedDict`는 검사하지 않아요.",
+      "값을 바꾸는 일도 하지 않아요. 넣은 값이 그대로 노드까지 가요."
+     ],
+     "explain": "`TypedDict`는 어떤 키가 어떤 타입인지 적어 두는 메모예요. 실행할 때 검사하지 않아서 틀린 값도 그대로 지나가요.",
+     "page": 6
+    },
+    {
+     "id": "s3",
+     "q": "리뷰 답글 그래프에 리뷰 100개를 넣어요. 좋음이 70개, 나쁨과 섞임이 30개라면 모델은 모두 몇 번 불리나요?",
+     "choices": [
+      "100번",
+      "170번",
+      "200번",
+      "130번"
+     ],
+     "answer": 3,
+     "notes": [
+      "분류만 센 수예요. 나쁨과 섞임 30개는 사과 답글을 쓸 때 한 번 더 불러요.",
+      "좋은 리뷰에 답글 호출을 더한 수예요. `thank`는 정해 둔 문장이라 모델을 부르지 않아요.",
+      "모든 리뷰가 답글까지 모델을 부를 때의 수예요.",
+      ""
+     ],
+     "explain": "분류에서 100번, `apologize`에서 30번이에요. 좋은 리뷰는 분류 한 번으로 끝나요.",
+     "page": 8
+    }
+   ]
+  },
+  {
+   "part": "엣지와 분기",
+   "questions": [
+    {
+     "id": "e1",
+     "q": "합계가 42000원인 주문을 넣으면 어느 노드를 차례로 지나가나요?",
+     "code": "def pick(state):\n    if state[\"total\"] >= 30000:\n        return \"coupon\"\n    return \"receipt\"\n\n\nbuilder.add_edge(START, \"sum_up\")\nbuilder.add_conditional_edges(\"sum_up\", pick, [\"coupon\", \"receipt\"])\nbuilder.add_edge(\"coupon\", \"receipt\")\nbuilder.add_edge(\"receipt\", END)",
+     "choices": [
+      "`sum_up` → `coupon`",
+      "`sum_up` → `receipt`",
+      "`sum_up` → `coupon` → `receipt`"
+     ],
+     "answer": 2,
+     "notes": [
+      "`coupon`에서 나가는 엣지가 `END`가 아니라 `receipt`를 가리켜요.",
+      "`receipt`로 바로 가는 것은 30000원보다 적을 때예요.",
+      ""
+     ],
+     "explain": "`pick`은 `sum_up` 다음 한 걸음만 골라요. `coupon`이 끝나면 그 노드에서 나가는 엣지를 따라 `receipt`로 가요.",
+     "page": 11
+    },
+    {
+     "id": "e2",
+     "q": "`route`가 `\"mixed\"`를 돌려주게 고치고 `add_node(\"mixed\", mixed)`도 넣었어요. 그런데 `KeyError: 'mixed'`가 나요. 어디에 이름이 빠졌나요?",
+     "choices": [
+      "`ReviewState` 클래스의 키",
+      "`add_conditional_edges`의 셋째 칸",
+      "`mixed`에서 `END`로 가는 `add_edge`"
+     ],
+     "answer": 1,
+     "notes": [
+      "상태의 키는 노드 이름과 상관없어요. 상태에 없는 키를 돌려주면 오류 없이 버려져요.",
+      "",
+      "나가는 엣지가 없는 노드는 오류 없이 거기서 끝나요."
+     ],
+     "explain": "고르는 함수가 돌려준 이름은 셋째 칸 목록에서 찾아요. 노드를 만들어 뒀어도 목록에 없으면 `KeyError`가 나요.",
+     "page": 11
+    },
+    {
+     "id": "e3",
+     "q": "문의 창구 그래프에는 분류 노드 하나와 담당 노드 셋이 있어요. `draw_mermaid()`로 그리면 점선 화살표는 몇 개인가요?",
+     "code": "builder.add_edge(START, \"sort_question\")\nbuilder.add_conditional_edges(\"sort_question\", pick_desk,\n                              [\"order_desk\", \"refund_desk\", \"other_desk\"])\nbuilder.add_edge(\"order_desk\", END)\nbuilder.add_edge(\"refund_desk\", END)\nbuilder.add_edge(\"other_desk\", END)",
+     "choices": [
+      "3개",
+      "4개",
+      "7개"
+     ],
+     "answer": 0,
+     "notes": [
+      "",
+      "`START`에서 나가는 화살표는 늘 가는 길이라 실선이에요.",
+      "화살표를 모두 센 수예요. `add_edge`로 이은 네 개는 실선이에요."
+     ],
+     "explain": "점선은 조건에 따라 고르는 길이에요. 셋째 칸 목록에 적은 이름마다 하나씩 그려요.",
+     "page": 13
+    }
+   ]
+  },
+  {
+   "part": "한 걸음씩 보기",
+   "questions": [
+    {
+     "id": "u1",
+     "q": "노드 셋을 한 줄로 이은 그래프예요. `stream(…, stream_mode=\"values\")`로 돌리면 값이 몇 번 오나요?",
+     "choices": [
+      "1번",
+      "3번",
+      "4번"
+     ],
+     "answer": 2,
+     "notes": [
+      "마지막 상태만 한 번 받는 것은 `invoke()`예요.",
+      "노드마다 한 번씩 오는 것은 `\"updates\"`예요. `\"values\"`는 처음 넣은 상태도 보내요.",
+      ""
+     ],
+     "explain": "처음 넣은 상태가 먼저 오고, 노드가 끝날 때마다 상태 전체가 와요. 1 더하기 3이라 네 번이에요.",
+     "page": 15
+    },
+    {
+     "id": "u2",
+     "q": "출력이 이렇게 나왔어요. 어떻게 부른 결과인가요?",
+     "code": "{'count': {'length': 16}}\n{'classify': {'label': '나쁨'}}",
+     "choices": [
+      "`graph.stream(상태, stream_mode=\"updates\")`",
+      "`graph.stream(상태, stream_mode=\"values\")`",
+      "`graph.invoke(상태)`를 두 번"
+     ],
+     "answer": 0,
+     "notes": [
+      "",
+      "`\"values\"`라면 노드 이름 없이 처음 넣은 값까지 담긴 상태 전체가 와요.",
+      "`invoke()`는 노드 이름을 알려 주지 않아요. 끝난 뒤의 상태만 돌려줘요."
+     ],
+     "explain": "키가 노드 이름이고 값이 그 노드가 돌려준 딕셔너리예요. 이 그래프는 `count`가 먼저 끝나고 `classify`가 다음에 끝났어요.",
+     "page": 14
+    }
+   ]
+  },
+  {
+   "part": "대화 기억",
+   "questions": [
+    {
+     "id": "m1",
+     "q": "같은 `thread_id`로 손님 말을 하나씩 세 번 넘겼어요. 부를 때마다 도우미가 한 번씩 답했다면 마지막 결과의 `messages`는 몇 개인가요?",
+     "choices": [
+      "2개",
+      "6개",
+      "3개"
+     ],
+     "answer": 1,
+     "notes": [
+      "세 번째에 오간 말만 센 수예요. 앞의 네 개도 체크포인터에 남아 있어요.",
+      "",
+      "손님 말만 센 수예요. `chat` 노드가 돌려준 답도 끝에 붙어요."
+     ],
+     "explain": "부를 때마다 손님 말과 도우미 말이 하나씩 쌓여요. 2개, 4개, 6개로 늘어요.",
+     "page": 18
+    },
+    {
+     "id": "m2",
+     "q": "손님이 나간 자리 `table-3`에 새 손님이 앉았어요. 앞 손님의 주문을 말하지 않게 하려면 무엇을 바꾸나요?",
+     "choices": [
+      "시스템 프롬프트에 \"앞 손님 이야기는 하지 말아요\"를 더해요",
+      "마지막 메시지 하나만 모델에 넘겨요",
+      "새 손님에게는 다른 `thread_id`를 써요"
+     ],
+     "answer": 2,
+     "notes": [
+      "기록은 그대로 모델에 들어가요. 말하지 말라는 부탁은 어겨질 수 있고, 앞 손님의 말도 계속 쌓여요.",
+      "새 손님이 방금 한 말까지 잊어요. 한 대화 안의 기억도 같이 사라져요.",
+      ""
+     ],
+     "explain": "체크포인터는 `thread_id`마다 기록을 따로 저장해요. `table-3-주문번호`처럼 손님마다 새 이름을 쓰면 빈 기록에서 시작해요.",
+     "page": 17
+    },
+    {
+     "id": "m3",
+     "q": "`InMemorySaver`를 쓰는 주문 도우미를 껐다가 다시 켰어요. 아까와 같은 `thread_id`로 \"방금 뭐 시켰죠?\"라고 물으면 어떻게 되나요?",
+     "choices": [
+      "기록이 비어 있어서 앞 주문을 몰라요",
+      "아까 기록에 이어서 앞 주문을 말해요",
+      "저장된 기록이 없다는 오류로 멈춰요"
+     ],
+     "answer": 0,
+     "notes": [
+      "",
+      "`thread_id`가 같아도 저장한 곳이 사라졌어요. 껐다 켜도 남기려면 6강처럼 DB에 저장해요.",
+      "처음 보는 `thread_id`는 오류가 아니에요. 빈 기록에서 새로 시작해요."
+     ],
+     "explain": "`InMemorySaver`는 파이썬 메모리에 저장해요. 프로그램이 끝나면 기록도 같이 사라져요.",
+     "page": 17
+    }
+   ]
+  },
+  {
+   "part": "비교와 오류",
+   "questions": [
+    {
+     "id": "c1",
+     "q": "`create_agent` 대신 `StateGraph`로 직접 그리는 편이 더 맞는 일은 무엇인가요?",
+     "choices": [
+      "손님 질문에 따라 도구 일곱 개 가운데 골라 쓰는 안내",
+      "무엇을 더 찾을지 모델이 정해 가며 모으는 시장 조사",
+      "영수증 확인, 금액 계산, 기록을 늘 이 순서로 하는 환불"
+     ],
+     "answer": 2,
+     "notes": [
+      "쓸 도구와 순서가 질문마다 달라요. 모델이 고르게 두는 `create_agent`가 맞아요.",
+      "다음 할 일을 모델이 정하는 일이에요. 순서를 미리 적기 어려워요.",
+      ""
+     ],
+     "explain": "순서가 정해져 있고 건너뛰면 안 되는 단계가 있는 일은 길을 코드로 적어 둬요. 길을 누가 고르는지로 둘을 나눠요.",
+     "page": 20
+    },
+    {
+     "id": "c2",
+     "q": "그래프가 오류 없이 끝났는데 결과에 `reply`가 없어요. 결과는 아래와 같아요. 무엇부터 보나요?",
+     "code": "{'review': '커피가 맛있어요', 'label': '좋음'}",
+     "choices": [
+      "모델이 빈 답글을 썼는지",
+      "답글 노드가 돌려준 키의 이름",
+      "`START`에서 나가는 엣지"
+     ],
+     "answer": 1,
+     "notes": [
+      "빈 답글이라면 `'reply': ''`처럼 키는 남아요. 여기에는 키가 아예 없어요.",
+      "",
+      "엣지가 없으면 `compile()`에서 `ValueError`가 나요. `label`이 채워졌으니 시작은 했어요."
+     ],
+     "explain": "상태에 없는 키를 돌려주면 오류 없이 버려져요. `replay`처럼 이름이 다르지 않은지 상태 클래스와 나란히 놓고 봐요.",
+     "page": 21
+    },
+    {
+     "id": "c3",
+     "q": "체크포인터를 붙인 그래프를 불렀더니 `ValueError: Checkpointer requires one or more of the following 'configurable' keys: thread_id, …`가 나요. 바르게 부른 것은 무엇인가요?",
+     "choices": [
+      "`graph.invoke({**상태, \"thread_id\": \"t1\"})`",
+      "`graph.invoke(상태, {\"configurable\": {\"thread_id\": \"t1\"}})`",
+      "`graph.invoke({**상태, \"configurable\": {\"thread_id\": \"t1\"}})`"
+     ],
+     "answer": 1,
+     "notes": [
+      "첫째 칸은 상태예요. 상태에 섞어 넣은 `thread_id`는 체크포인터가 보지 않아요.",
+      "",
+      "모양은 맞지만 자리가 틀렸어요. 설정은 상태와 섞지 않고 둘째 칸에 넘겨요."
+     ],
+     "explain": "`invoke`의 둘째 칸에 `configurable`을 키로 한 딕셔너리를 넘기고, 그 안에 `thread_id`를 적어요.",
+     "page": 23
+    }
+   ]
+  },
+  {
+   "part": "실제 상황",
+   "questions": [
+    {
+     "id": "r1",
+     "q": "\"케이크를 다른 맛으로 바꿀 수 있나요?\"는 기타로 가야 해요. 그런데 출력이 이래요. 어디를 고쳐요?",
+     "code": "[sort_question] {'topic': '환불'}\n[refund_desk] {'answer': '환불 담당: 영수증 사진을 보내 주시면 사장님이 확인해요.'}",
+     "choices": [
+      "`pick_desk`의 `if` 줄",
+      "`refund_desk`의 답 문장",
+      "`sort_question`의 분류 프롬프트"
+     ],
+     "answer": 2,
+     "notes": [
+      "`환불`이라는 값을 받아 `refund_desk`를 골랐으니 코드대로 갔어요.",
+      "맞는 담당이 아니에요. 답 문장을 고쳐도 다른 환불 문의만 이상해져요.",
+      ""
+     ],
+     "explain": "첫 줄에서 이미 `topic`이 환불로 왔어요. 길은 맞게 갔고 분류가 틀렸으니 기준이나 예시를 더하고 다시 재요.",
+     "page": 25
+    },
+    {
+     "id": "r2",
+     "q": "`Literal`에 `\"예약\"`을 더했지만 `pick_desk`와 노드는 그대로 뒀어요. 분류가 `예약`으로 오면 어디로 가나요?",
+     "code": "def pick_desk(state):\n    if state[\"topic\"] == \"주문\":\n        return \"order_desk\"\n    if state[\"topic\"] == \"환불\":\n        return \"refund_desk\"\n    return \"other_desk\"",
+     "choices": [
+      "`other_desk`로 가요",
+      "`order_desk`로 가요",
+      "`KeyError: '예약'`으로 멈춰요"
+     ],
+     "answer": 0,
+     "notes": [
+      "",
+      "첫 `if`는 `주문`일 때만 맞아요. `예약`은 두 `if`를 모두 지나쳐요.",
+      "목록에서 찾는 것은 분류 값이 아니라 `pick_desk`가 돌려준 노드 이름이에요."
+     ],
+     "explain": "두 `if`에 걸리지 않으면 마지막 줄이 `other_desk`를 돌려줘요. 오류가 나지 않아서 담당을 더할 때 빠뜨리기 쉬워요.",
+     "page": 24
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+$ echo "아메리카노 4500 2" > mon.txt
+$ echo "라떼 5000 1" >> mon.txt
+$ echo "아메리카노 4500 2" >> mon.txt
+$ echo "모카 5500 1" >> mon.txt
+$ echo "라떼 5000 3" > tue.txt
+$ echo "아메리카노 4500 1" >> tue.txt
+$ echo "모카 5500 2" >> tue.txt
+$ echo "아메리카노 4500 3" > wed.txt
+$ echo "모카 5500 두잔" >> wed.txt
+$ echo "라떼 5000 2" >> wed.txt
+$ cat mon.txt
+아메리카노 4500 2
+라떼 5000 1
+아메리카노 4500 2
+모카 5500 1

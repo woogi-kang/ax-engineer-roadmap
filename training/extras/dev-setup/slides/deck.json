@@ -1,0 +1,81 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-23T09:00:00Z"
+  },
+  "lists": "css",
+  "title": "개발 환경 한 번에 준비하기",
+  "order": [
+    "cover",
+    "toc",
+    "notfound",
+    "path",
+    "when",
+    "script",
+    "get",
+    "read",
+    "first",
+    "git-mac",
+    "git-win",
+    "vscode",
+    "again",
+    "denied",
+    "who",
+    "gcm",
+    "connect",
+    "pushed",
+    "zshrc",
+    "oldnew",
+    "nvm-read",
+    "pipe",
+    "touch",
+    "node",
+    "jdk",
+    "low",
+    "ready",
+    "trouble",
+    "cheatsheet"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "when": {
+      "description": "언제 무엇을 준비하나",
+      "start": "notfound"
+    },
+    "script": {
+      "description": "받은 스크립트를 읽고 실행하기",
+      "start": "script"
+    },
+    "dayone": {
+      "description": "첫날: Git과 VS Code",
+      "start": "git-mac"
+    },
+    "login": {
+      "description": "GitHub 첫 로그인",
+      "start": "denied"
+    },
+    "later": {
+      "description": "~/.zshrc, Node, JDK",
+      "start": "zshrc"
+    },
+    "trouble": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

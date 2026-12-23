@@ -1,0 +1,69 @@
+{
+  "chromium": "160.0.8195.19",
+  "node": "v26.14.0",
+  "plain": {
+    "attrs": "Path=/",
+    "screen": "[{\"id\":1,\"userId\":\"a\",\"menu\":\"라떼\",\"price\":5000},{\"id\":3,\"userId\":\"a\",\"menu\":\"녹차\",\"price\":4800}]",
+    "documentCookie": "session=a.만료.서명",
+    "jar": {
+      "httpOnly": false,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    "link": "GET /my-orders cookie=session=a.만료.서명",
+    "post": "POST /orders cookie=session=a.만료.서명",
+    "answer": "{\"id\":4,\"userId\":\"a\",\"menu\":\"모카\",\"price\":5500}"
+  },
+  "http": {
+    "attrs": "Path=/; HttpOnly",
+    "screen": "[{\"id\":1,\"userId\":\"a\",\"menu\":\"라떼\",\"price\":5000},{\"id\":3,\"userId\":\"a\",\"menu\":\"녹차\",\"price\":4800}]",
+    "documentCookie": "",
+    "jar": {
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    "link": "GET /my-orders cookie=session=a.만료.서명",
+    "post": "POST /orders cookie=session=a.만료.서명",
+    "answer": "{\"id\":4,\"userId\":\"a\",\"menu\":\"모카\",\"price\":5500}"
+  },
+  "lax": {
+    "attrs": "Path=/; HttpOnly; SameSite=Lax",
+    "screen": "[{\"id\":1,\"userId\":\"a\",\"menu\":\"라떼\",\"price\":5000},{\"id\":3,\"userId\":\"a\",\"menu\":\"녹차\",\"price\":4800}]",
+    "documentCookie": "",
+    "jar": {
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax"
+    },
+    "link": "GET /my-orders cookie=session=a.만료.서명",
+    "post": "POST /orders cookie=없음",
+    "answer": "{\"error\":\"로그인해 주세요\"}"
+  },
+  "none": {
+    "attrs": "Path=/; HttpOnly; SameSite=None; Secure",
+    "screen": "[{\"id\":1,\"userId\":\"a\",\"menu\":\"라떼\",\"price\":5000},{\"id\":3,\"userId\":\"a\",\"menu\":\"녹차\",\"price\":4800}]",
+    "documentCookie": "",
+    "jar": {
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    "link": "GET /my-orders cookie=session=a.만료.서명",
+    "post": "POST /orders cookie=session=a.만료.서명",
+    "answer": "{\"id\":4,\"userId\":\"a\",\"menu\":\"모카\",\"price\":5500}"
+  },
+  "strict": {
+    "attrs": "Path=/; HttpOnly; SameSite=Strict",
+    "screen": "[{\"id\":1,\"userId\":\"a\",\"menu\":\"라떼\",\"price\":5000},{\"id\":3,\"userId\":\"a\",\"menu\":\"녹차\",\"price\":4800}]",
+    "documentCookie": "",
+    "jar": {
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Strict"
+    },
+    "link": "GET /my-orders cookie=없음",
+    "post": "POST /orders cookie=없음",
+    "answer": "{\"error\":\"로그인해 주세요\"}"
+  }
+}

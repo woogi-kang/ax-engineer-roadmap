@@ -216,7 +216,7 @@ o.append(c.html())
 o.append(c.mark(1, c.find('"logprobs"'), '"logprobs": true', CH))
 o.append(c.mark(1, c.find('"top_logprobs"'), '"top_logprobs": 5', CH))
 ty = 200 + c.h + 30
-t = Term(96, ty, 700, [("cmd", "uv run src/top_tokens.py")] + out_rows(O("138-11")), fs=24, title="터미널", sid="candidates")
+t = Term(96, ty, 700, [("cmd", "uv run top_tokens.py")] + out_rows(O("138-11")), fs=24, title="터미널 · top_tokens.py 코드는 README 실습 3", sid="candidates")
 o.append(t.html())
 for k, (tk, pct) in enumerate((("'아'", 28.8), ("'라'", 28.7), ("'카'", 21.5), ("''", 8.2), ("'코'", 4.6))):
     y = ty + 20 + k * 62
@@ -224,14 +224,14 @@ for k, (tk, pct) in enumerate((("'아'", 28.8), ("'라'", 28.7), ("'카'", 21.5)
     o.append(f'<div{WIPE(2)}{DELAY(k * 100)} style="position:absolute;left:970px;top:{y + 6}px;width:{pct * 24:.0f}px;height:38px;border-radius:8px;background:{CH if k < 3 else "#C9C2E8"}"></div>')
     o.append(p(f"position:absolute;left:{990 + pct * 24:.0f}px;top:{y}px;font-family:{MONO};font-size:28px;font-weight:700;color:{CH}", f"{pct}%", fade(2)))
 o.append(p(f"position:absolute;left:860px;top:{ty + 20 + 5 * 62 + 10}px;width:964px;font-size:28px;font-weight:700;line-height:1.45;color:{CH};word-break:keep-all", "아메리카노, 라떼, 카페라떼의 첫 조각이 모두 20%대예요", rise(3)))
-d.save("candidates", o, "Ollama 서버에 curl로 직접 요청을 보내면 옵션을 더 줄 수 있어요. logprobs를 true로, top_logprobs를 5로 주면 답의 조각마다 후보 다섯 개와 그 확률을 같이 돌려줘요. 받은 JSON은 answer.json에 저장하고, src/top_tokens.py가 첫 조각의 후보만 뽑아 찍어요. logprob은 확률에 로그를 씌운 값이라 math.exp로 되돌려 퍼센트로 바꿨어요. 제일 많이 팔리는 음료를 물었더니 '아'와 '라'가 28.8퍼센트와 28.7퍼센트로 거의 같아요. '카'도 21.5퍼센트예요. 이번에는 temperature를 0으로 줘서 제일 높은 '아'를 골라 아메리카노가 됐어요. 빈 따옴표 후보는 한글 한 글자의 앞 반쪽이라 혼자서는 글자로 안 보여요." + RUNN)
+d.save("candidates", o, "Ollama 서버에 curl로 직접 요청을 보내면 옵션을 더 줄 수 있어요. logprobs를 true로, top_logprobs를 5로 주면 답의 조각마다 후보 다섯 개와 그 확률을 같이 돌려줘요. 받은 JSON은 answer.json에 저장하고, top_tokens.py가 첫 조각의 후보만 뽑아 찍어요. logprob은 확률에 로그를 씌운 값이라 math.exp로 되돌려 퍼센트로 바꿨어요. 제일 많이 팔리는 음료를 물었더니 '아'와 '라'가 28.8퍼센트와 28.7퍼센트로 거의 같아요. '카'도 21.5퍼센트예요. 이번에는 temperature를 0으로 줘서 제일 높은 '아'를 골라 아메리카노가 됐어요. 빈 따옴표 후보는 한글 한 글자의 앞 반쪽이라 혼자서는 글자로 안 보여요." + RUNN)
 
 CURL2 = '''curl -s http://localhost:11434/api/chat -d '{
   "model": "qwen3:4b-instruct-2507-q4_K_M",
   "messages": [{"role": "user", "content": "우리 카페 새 메뉴 이름을 하나만 지어 주세요. 이름만 답하세요."}],
   "stream": false,
   "options": {"temperature": 0, "seed": 7}
-}' | python3 -m json.tool --no-ensure-ascii'''
+}' | uv run python -m json.tool --no-ensure-ascii'''
 o = d.page("temp_json", "4. 다음 토큰 고르기", "options에 temperature를 적어 고르는 방법을 정해요")
 c = Code(96, 200, 1728, CURL2, title="요청", lang="sh", fs=22, sid="temp_json")
 o.append(c.html())
@@ -246,7 +246,7 @@ o.append(t.mark(3, t.find('"content"'), '"바닐리아"', A))
 o.append(t.mark(4, t.find('"eval_count"'), '5', TOK))
 o.append(note(96, ty + 10, 780, "<b style=\"color:#A23B72\">temperature 0</b><br>제일 높은 후보만 골라요<br><br><b style=\"color:#A23B72\">seed</b><br>무작위로 고를 때의 출발 번호예요. 같은 seed면 같은 순서로 골라요", INK, 30, rise(2)))
 o.append(why("ollama run에는 temperature를 바꾸는 옵션이 없어서 서버에 직접 보내요", 5))
-d.save("temp_json", o, "ollama run 명령에는 temperature를 바꾸는 옵션이 없어요. 그래서 Ollama 서버의 /api/chat 주소에 직접 보내요. Docker와 데이터베이스 3강에서 쓴 curl이고, 본문은 자바스크립트 7강에서 본 JSON이에요. options 안에 temperature를 0으로 주면 늘 제일 높은 후보를 골라요. seed는 무작위로 고를 때 쓰는 출발 번호예요. 같은 seed면 같은 순서로 골라서 temperature가 0이 아니어도 답이 같아져요. 응답의 content가 모델의 답 바닐리아, eval_count 5는 답이 5토큰이라는 뜻이에요. python3 -m json.tool은 한 줄로 온 JSON을 줄을 나눠 보여 줘요. 오른쪽은 시간 줄 몇 개를 줄였어요." + RUNN)
+d.save("temp_json", o, "ollama run 명령에는 temperature를 바꾸는 옵션이 없어요. 그래서 Ollama 서버의 /api/chat 주소에 직접 보내요. Docker와 데이터베이스 3강에서 쓴 curl이고, 본문은 자바스크립트 7강에서 본 JSON이에요. options 안에 temperature를 0으로 주면 늘 제일 높은 후보를 골라요. seed는 무작위로 고를 때 쓰는 출발 번호예요. 같은 seed면 같은 순서로 골라서 temperature가 0이 아니어도 답이 같아져요. 응답의 content가 모델의 답 바닐리아, eval_count 5는 답이 5토큰이라는 뜻이에요. uv run python -m json.tool은 한 줄로 온 JSON을 줄을 나눠 보여 줘요. 오른쪽은 시간 줄 몇 개를 줄였어요." + RUNN)
 
 o = d.page("temp_runs", "4. 다음 토큰 고르기", "temperature 0은 세 번 다 같고, 1.2는 세 번 다 달라요")
 runs = O("138-07").split("\n")
@@ -254,7 +254,7 @@ rows_ = [[r.split(" · ")[0].replace("temperature ", ""), r.split(" · ")[1].spl
 cols = {(i, 2): (A if i < 3 else SET) for i in range(6)}
 o.append(table(96, 210, 1728, [("temperature", 400), ("몇 번째", 400), ("모델이 지은 이름", 928)], rows_, fs=32, rowh=96, colors=cols, mono_cols=(0,), attrs=STAGGER(1, 80)))
 o.append(caption(210 + table_h(rows_, 96) + 50, "새 메뉴 이름처럼 여러 답이 다 괜찮은 일에는 높게, 정답이 하나인 일에는 0으로 둬요.", 2))
-d.save("temp_runs", o, "같은 요청을 temperature만 바꿔 세 번씩 보냈어요. seed는 주지 않았어요. 0으로 보내면 세 번 다 바닐리아예요. 매번 제일 높은 후보만 고르니까요. 1.2로 올리면 자몽시원, 바나나 브라운지, 라벤더 민트로 매번 달라요. 확률이 낮은 후보도 자주 고르게 되거든요. 첫 장에서 같은 명령의 답이 달랐던 것도 ollama run이 temperature를 0보다 큰 기본값으로 쓰기 때문이에요. 새 메뉴 이름이나 광고 문구처럼 여러 답 중에 고르고 싶은 일은 높게, 가격 계산처럼 답이 하나인 일은 0으로 둬요. 1.2보다 더 올리면 말이 안 되는 글이 나오기 시작해요." + RUNN)
+d.save("temp_runs", o, "앞 장의 요청에서 seed를 지우고, temperature만 바꿔 세 번씩 보냈어요. 0으로 보내면 세 번 다 바닐리아예요. 매번 제일 높은 후보만 고르니까요. 1.2로 올리면 자몽시원, 바나나 브라운지, 라벤더 민트로 매번 달라요. 확률이 낮은 후보도 자주 고르게 되거든요. seed 7을 남겨 두면 1.2여도 고르는 순서가 같아서 같은 이름이 나와요. 첫 장에서 같은 명령의 답이 달랐던 것도 ollama run이 temperature를 0보다 큰 기본값으로 쓰기 때문이에요. 새 메뉴 이름이나 광고 문구처럼 여러 답 중에 고르고 싶은 일은 높게, 가격 계산처럼 답이 하나인 일은 0으로 둬요. 1.2보다 더 올리면 말이 안 되는 글이 나오기 시작해요." + RUNN)
 
 o = d.page("sure", "4. 다음 토큰 고르기", "후보가 하나로 몰린 질문은 흔들어도 답이 같아요")
 rr = [("cmd", "# 라떼가 한 잔에 4500원이에요. 3잔이면 얼마예요? 숫자만 답하세요.")] + out_rows(O("138-17"))
@@ -285,8 +285,8 @@ wy = 200 + max(t1.h, t2.h) + 60
 o.append(f'<div{rise(3)} style="position:absolute;left:96px;top:{wy}px;width:1728px;height:110px;box-sizing:border-box;border-radius:16px;border:4px solid {SET};display:flex;flex-direction:row;overflow:hidden">'
          + "".join(f'<div style="width:{w}px;flex:none;height:100%;background:{bg};display:flex;align-items:center;justify-content:center"><p style="font-size:26px;font-weight:700;color:#FFFFFF;white-space:nowrap">{e(s)}</p></div>'
                    for s, w, bg in (("규칙", 260, SLATE), ("앞 대화", 420, GRAY), ("붙인 자료", 480, TOK), ("질문", 200, Q), ("답", 360, A))) + '</div>')
-o.append(p(f"position:absolute;left:96px;top:{wy + 126}px;width:1728px;font-size:28px;font-weight:700;color:{SET}", "이 모두가 4096토큰 안에 들어가야 해요. 넘치는 만큼은 모델이 보지 못해요.", rise(4)))
-d.save("context", o, "모델이 한 번에 볼 수 있는 토큰 수를 컨텍스트 창이라고 해요. ollama show의 context length 262144는 이 모델이 최대로 볼 수 있는 양이에요. 그런데 ollama ps의 CONTEXT 칸은 4096이에요. Ollama가 메모리를 아끼려고 기본으로 4096토큰만 열어 둔 거예요. 아래 띠처럼 규칙, 앞 대화, 붙인 자료, 질문, 그리고 모델이 쓸 답까지 모두 이 창 안에 들어가야 해요. 대화가 길어지거나 긴 문서를 붙이면 넘치는 만큼은 모델이 못 봐요. 3강에서 대화를 이어 갈 때, 2과목에서 자료를 붙일 때 이 한계를 다시 만나요. 아래 띠의 칸 크기는 비율을 보여 주려고 그린 그림이에요." + RUNN, part=("p5", "컨텍스트 창과 환각"))
+o.append(p(f"position:absolute;left:96px;top:{wy + 126}px;width:1728px;font-size:28px;font-weight:700;color:{SET}", "이 컴퓨터에서는 모두 합쳐 4096토큰까지예요. 넘치는 만큼은 모델이 보지 못해요.", rise(4)))
+d.save("context", o, "모델이 한 번에 볼 수 있는 토큰 수를 컨텍스트 창이라고 해요. ollama show의 context length 262144는 이 모델이 최대로 볼 수 있는 양이에요. 그런데 ollama ps의 CONTEXT 칸은 4096이에요. Ollama가 이 컴퓨터의 그래픽 메모리에 맞춰 4096토큰만 열어 둔 거예요. 그래픽 메모리가 24GB 이상이면 32768, 48GB 이상이면 262144로 더 크게 열려요. 내 값은 ollama ps로 봐요. 아래 띠처럼 규칙, 앞 대화, 붙인 자료, 질문, 그리고 모델이 쓸 답까지 모두 이 창 안에 들어가야 해요. 대화가 길어지거나 긴 문서를 붙이면 넘치는 만큼은 모델이 못 봐요. 3강에서 대화를 이어 갈 때, 2과목에서 자료를 붙일 때 이 한계를 다시 만나요. 아래 띠의 칸 크기는 비율을 보여 주려고 그린 그림이에요." + RUNN, part=("p5", "컨텍스트 창과 환각"))
 
 DK = f'ollama run {M} "합정동 우리 카페 영업시간이 몇 시부터 몇 시까지예요? 모르면 지어내지 말고 모른다고 답해 주세요."'
 o = d.page("dontknow", "5. 컨텍스트 창과 환각", "한 줄 덧붙이면 모른다고 답해요. 그래도 답을 알게 되지는 않아요")
@@ -308,13 +308,13 @@ d.save("dontknow", o, "같은 질문 끝에 모르면 지어내지 말고 모른
 # =====================================================================================================================
 o = d.page("compare", "6. 비교와 오류", "검색 엔진, 파이썬 함수와 무엇이 다른가요")
 rows_ = [["답은 어디서 와요?", "있는 웹 문서를 찾아 보여 줘요", "코드에 적은 계산", "학습한 글에서 배운 다음 조각 확률"],
-         ["같은 입력에 같은 답?", "거의 같아요", "늘 같아요", "temperature 0이면 같아요"],
+         ["같은 입력에 같은 답?", "거의 같아요", "늘 같아요", "0이면 거의 같아요"],
          ["모르는 것을 물으면?", "결과 없음", "오류", "그럴듯하게 지어내요"],
          ["잘하는 일", "출처가 있는 사실 찾기", "정확한 계산", "글 쓰기, 바꿔 말하기, 요약"]]
 o.append(table(96, 210, 1728, [("", 380), ("검색 엔진", 420), ("파이썬 함수", 360), ("LLM", 568)], rows_, fs=28, rowh=120,
                colors={(1, 3): A, (2, 3): ERR, (3, 3): A}, attrs=STAGGER(1, 90)))
 o.append(caption(210 + table_h(rows_, 120) + 40, "정확해야 하는 계산과 사실 확인은 코드와 검색에, 글은 모델에 맡겨요. 이 과목은 셋을 같이 써요.", 2))
-d.save("compare", o, "오늘 본 것을 이미 아는 두 가지와 비교해요. 검색 엔진은 있는 문서를 찾아서 보여 줘요. 그래서 출처가 있어요. 파이썬 함수는 코드에 적은 대로 계산해서 같은 입력에 늘 같은 답을 줘요. 모델은 학습한 글에서 배운 다음 조각의 확률로 글을 써요. temperature를 0으로 두면 같은 답이 나오지만, 모르는 것을 물으면 검색처럼 결과 없음이나 함수처럼 오류를 내지 않고 그럴듯하게 지어내요. 대신 글을 쓰고, 바꿔 말하고, 요약하는 일은 셋 중에 모델만 잘해요. 그래서 2과목에서는 검색으로 찾은 자료를 모델에 넣고, 3과목에서는 계산을 파이썬 함수에 맡기는 방법을 배워요.", part=("p6", "비교와 오류"))
+d.save("compare", o, "오늘 본 것을 이미 아는 두 가지와 비교해요. 검색 엔진은 있는 문서를 찾아서 보여 줘요. 그래서 출처가 있어요. 파이썬 함수는 코드에 적은 대로 계산해서 같은 입력에 늘 같은 답을 줘요. 모델은 학습한 글에서 배운 다음 조각의 확률로 글을 써요. temperature를 0으로 두면 거의 같은 답이 나와요. 내 컴퓨터에서는 세 번 다 같았는데, 클라우드 모델은 0이어도 조금 달라질 수 있어요. 그리고 모르는 것을 물으면 검색처럼 결과 없음이나 함수처럼 오류를 내지 않고 그럴듯하게 지어내요. 대신 글을 쓰고, 바꿔 말하고, 요약하는 일은 셋 중에 모델만 잘해요. 그래서 2과목에서는 검색으로 찾은 자료를 모델에 넣고, 3과목에서는 계산을 파이썬 함수에 맡기는 방법을 배워요.", part=("p6", "비교와 오류"))
 
 o = d.page("e_server", "6. 비교와 오류", "서버가 꺼져 있으면 could not connect가 나와요")
 t = Term(96, 200, 1728, [("cmd", f'ollama run {M} "안녕"')] + out_rows(O("138-09")), fs=34, title="터미널", sid="e_server")
@@ -359,10 +359,10 @@ d.save("x_exact", o, "오늘 본 것을 일에 맞춰 정리해요. 주문 금�
 # =====================================================================================================================
 d.trouble([["Error: could not connect to ollama server", "Ollama 서버가 꺼져 있어요", "macOS brew services start ollama, Windows 시작 메뉴에서 Ollama"],
            ["Error: pull model manifest: file does not exist", "모델 이름이 틀렸거나 받지 않았어요", "ollama list로 이름 확인, ollama pull로 받기"],
-           ["답이 아주 느려요", "메모리가 모자라 디스크를 같이 써요", "다른 프로그램을 닫거나 더 작은 모델 받기"],
+           ["답이 아주 느려요", "메모리가 모자라 디스크를 같이 써요", "다른 프로그램 닫기, 더 작은 모델 받기 (README 문제 해결 표)"],
            ["같은 질문에 답이 매번 달라요", "temperature가 0보다 커요", "curl의 options에 temperature 0, 필요하면 seed"],
            ["없는 사실을 자신 있게 답해요", "학습한 글에 없는 내용이에요", "\"모르면 모른다고\" 한 줄, 맞는 답은 자료를 같이 넣기 (RAG)"]],
-          "오늘 만난 오류와 이상한 답을 한 표에 모았어요. 위 두 줄은 실제 오류 메시지라 그대로 찾으면 돼요. 아래 세 줄은 오류는 아니지만 처음 쓰면 자주 묻는 증상이에요. 답이 아주 느리면 ollama ps의 PROCESSOR 칸을 보세요. CPU 비율이 높을수록 느려요.")
+          "오늘 만난 오류와 이상한 답을 한 표에 모았어요. 위 두 줄은 실제 오류 메시지라 그대로 찾으면 돼요. 아래 세 줄은 오류는 아니지만 처음 쓰면 자주 묻는 증상이에요. 답이 아주 느리면 ollama ps의 PROCESSOR 칸을 보세요. CPU 비율이 높을수록 느려요. 더 작은 qwen3:1.7b는 답하기 전에 생각 글을 쓰는 판이라 --think=false를 붙여 꺼요.")
 d.recap([("모델을 받아요", "ollama pull", "ollama pull qwen3:4b-instruct-2507-q4_K_M", TOK),
          ("한 번 물어봐요", "ollama run", 'ollama run 모델 "질문"', A),
          ("토큰 수를 봐요", "--verbose", 'ollama run 모델 --verbose "질문"', TOK),
@@ -375,7 +375,7 @@ d.cheatsheet("LLM이 답을 만드는 방법과 Ollama 명령",
              ("Ollama 명령", TOK, [("ollama pull 모델", "모델 파일 받기"), ("ollama run 모델 \"질문\"", "한 번 묻기 (빼면 대화 창, /bye)"), ("--verbose", "읽은 토큰, 쓴 토큰, 속도"),
                                   ("ollama list", "받아 둔 모델"), ("ollama ps", "메모리에 올라온 모델, CONTEXT"), ("ollama show 모델", "모델 크기, 최대 컨텍스트")]),
              ("낱말", CH, [("토큰", "모델이 글을 자르는 조각"), ("다음 토큰 확률표", "다음 조각 후보와 확률"), ("temperature", "0이면 늘 1등, 높을수록 모험"),
-                         ("seed", "같은 seed면 같은 순서로 골라요"), ("컨텍스트 창", "한 번에 보는 토큰 수 (기본 4096)"), ("환각", "모르는 사실을 그럴듯하게 지어냄")]),
+                         ("seed", "같은 seed면 같은 순서로 골라요"), ("컨텍스트 창", "한 번에 보는 토큰 수 (ollama ps로 봐요)"), ("환각", "모르는 사실을 그럴듯하게 지어냄")]),
              "왼쪽은 오늘 쓴 Ollama 명령, 오른쪽은 오늘 배운 낱말이에요. 다음 강의부터는 이 낱말들을 파이썬 코드의 옵션 이름으로 다시 만나요.", kw=(360, 330))
 
 PARTS = [("Lightbulb", Q, "들어가기", "twice", "big"), ("Code", TOK, "내 컴퓨터에서 묻기", "install", "list_ps"), ("Search", TOK, "토큰", "verbose", "pieces"),

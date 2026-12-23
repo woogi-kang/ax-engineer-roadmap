@@ -1,51 +1,70 @@
 {
-  "scene": "code",
-  "slide": 22,
-  "title": "복사한 표를 고쳤는데 원본도 바뀔까?",
-  "why": "copy()로 바깥 리스트를 복사해도 안쪽 리스트는 함께 가리킬 수 있어요.",
-  "lang": "python",
-  "code": ["a = [[1], [2]]", "b = a.copy()", "b[0][0] = 9", "b[1] = [7]"],
-  "intro": "행마다 숫자를 하나씩 넣은 작은 표 a를 복사해서 고쳐 봐요.",
-  "steps": [
-    { "line": 1, "rows": [{ "name": "a", "value": "[[1], [2]]" }], "note": "행이 두 개인 표 a를 만들었어요." },
+  "scenes": [
     {
-      "line": 2,
-      "rows": [{ "name": "a", "value": "[[1], [2]]" }, { "name": "b", "value": "[[1], [2]]" }],
-      "share": [["a[0]", "b[0]"], ["a[1]", "b[1]"]],
-      "apart": [["a", "b"]],
-      "note": "copy()는 바깥 리스트만 새로 만들어요. 두 표의 행은 같은 리스트를 함께 봐요."
+      "scene": "code",
+      "slide": 15,
+      "title": "안과 밖의 total은 같은 변수일까요?",
+      "why": "이름이 같은 변수가 함수 안과 밖에 하나씩 있을 때, 밖의 값이 언제 바뀌는지 한 줄씩 넘겨 봐요.",
+      "lang": "python",
+      "code": ["total = 0", "def calc():", "    total = 9000", "    return total", "", "calc()", "total = calc()", "print(\"밖:\", total)"],
+      "intro": "밖에 total = 0을 두고, calc 안에서도 total에 9000을 넣은 뒤 돌려줘요.",
+      "steps": [
+        { "line": 1, "rows": [{ "name": "total", "value": "0" }], "note": "함수 밖에서 total을 만들었어요. 다음 def 세 줄은 함수를 만들기만 하고, 안쪽 줄은 아직 실행하지 않아요." },
+        { "line": 6, "rows": [{ "name": "total", "value": "0" }], "note": "calc()를 부르면 안쪽 total이 따로 생겼다가 함수가 끝날 때 사라져요. 돌려준 9000을 받는 곳이 없어서 밖의 total은 0이에요." },
+        { "line": 7, "rows": [{ "name": "total", "value": "9000" }], "note": "이번에는 돌려받은 9000을 밖의 total에 담았어요." },
+        { "line": 8, "rows": [{ "name": "total", "value": "9000" }], "out": "밖: 9000", "note": "밖에서 찍으면 받아 담은 9000이 나와요." }
+      ],
+      "predict": {
+        "after": 2,
+        "ask": "calc()만 부른 뒤 밖의 total은 얼마일까요?",
+        "options": ["0", "9000"],
+        "answer": "0",
+        "expr": "total",
+        "why": "함수 안에서 =로 값을 넣으면 안쪽에 새 total이 생겨요. 밖의 total은 이름만 같은 다른 변수예요. return이 있어도 밖에서 받아 담지 않으면 바뀌지 않아요."
+      },
+      "again": {
+        "code": ["total = 0", "def calc():", "    total = 9000", "", "total = calc()", "print(\"밖:\", total)"],
+        "ask": "calc에서 return total을 빼고 total = calc()로 받으면, 밖의 total은 무엇이 될까요?",
+        "options": ["0", "9000", "None"],
+        "answer": "None",
+        "expr": "total",
+        "rows": [{ "name": "total", "value": "None" }],
+        "out": "밖: None",
+        "why": "return이 없는 함수는 None을 돌려줘요. 안쪽 9000은 사라지고, 밖의 total에는 None이 담겨요. return total과 total = calc()가 둘 다 있어야 해요."
+      }
     },
     {
-      "line": 3,
-      "rows": [{ "name": "a", "value": "[[9], [2]]" }, { "name": "b", "value": "[[9], [2]]" }],
-      "share": [["a[0]", "b[0]"], ["a[1]", "b[1]"]],
-      "apart": [["a", "b"]],
-      "note": "b의 첫 행을 고쳤는데, a의 첫 행도 같은 리스트라서 함께 바뀌어요."
-    },
-    {
-      "line": 4,
-      "rows": [{ "name": "a", "value": "[[9], [2]]" }, { "name": "b", "value": "[[9], [7]]" }],
-      "share": [["a[0]", "b[0]"]],
-      "apart": [["a", "b"], ["a[1]", "b[1]"]],
-      "note": "b[1]에 새 리스트를 넣었어요. 이제 둘째 행은 따로 봐요."
+      "scene": "code",
+      "slide": 20,
+      "title": "넘긴 리스트는 언제 바뀔까요?",
+      "why": "받은 리스트를 고치는 함수와, 받은 이름에 새 리스트를 넣는 함수를 차례로 불러 봐요.",
+      "lang": "python",
+      "code": ["def add(cart):", "    cart += [\"cake\"]", "", "def swap(cart):", "    cart = [\"tea\"]", "", "a = [\"coffee\"]", "add(a)", "swap(a)", "print(a)"],
+      "intro": "add와 swap은 둘 다 리스트를 cart라는 이름으로 받아요. 리스트에 쓰는 +=는 append처럼 뒤에 이어 붙여요.",
+      "steps": [
+        { "line": 7, "rows": [{ "name": "a", "value": "['coffee']" }], "note": "함수 두 개를 만든 다음, 밖에서 리스트 a를 만들었어요." },
+        { "line": 8, "rows": [{ "name": "a", "value": "['coffee', 'cake']" }], "note": "cart는 a와 같은 리스트를 가리켜요. +=가 그 리스트 뒤에 cake를 이어 붙여서 밖의 a도 바뀌었어요." },
+        { "line": 9, "rows": [{ "name": "a", "value": "['coffee', 'cake']" }], "note": "swap은 cart라는 이름에 새 리스트를 넣었어요. a가 가리키는 리스트는 건드리지 않았어요." },
+        { "line": 10, "rows": [{ "name": "a", "value": "['coffee', 'cake']" }], "out": "['coffee', 'cake']", "note": "밖의 a에는 add가 고친 것만 남아요." }
+      ],
+      "predict": {
+        "after": 3,
+        "ask": "swap(a)까지 부른 뒤 밖의 a는 무엇일까요?",
+        "options": ["['tea']", "['coffee', 'cake']"],
+        "answer": "['coffee', 'cake']",
+        "expr": "a",
+        "why": "+=는 받은 리스트를 고쳐서 밖에서도 보여요. =는 안쪽 이름 cart에 새 리스트를 넣을 뿐이라 밖의 a는 그대로예요."
+      },
+      "again": {
+        "code": ["def add(cart):", "    cart = cart.copy()", "    cart += [\"cake\"]", "", "a = [\"coffee\"]", "add(a)", "print(a)"],
+        "ask": "안에서 먼저 copy()로 복사하면, add(a) 뒤 밖의 a는 어떻게 될까요?",
+        "options": ["['coffee']", "['coffee', 'cake']"],
+        "answer": "['coffee']",
+        "expr": "a",
+        "rows": [{ "name": "a", "value": "['coffee']" }],
+        "out": "['coffee']",
+        "why": "cart에 복사본을 넣은 뒤라서 +=는 복사본만 고쳐요. 고친 리스트까지 받고 싶으면 함수 끝에 return cart를 적고 밖에서 받아 담아요."
+      }
     }
-  ],
-  "predict": {
-    "after": 3,
-    "ask": "b[0][0] = 9 직후 a[0][0]은 얼마일까요?",
-    "options": ["1", "9"],
-    "answer": "9",
-    "expr": "a[0][0]",
-    "why": "a.copy()는 바깥 리스트만 나눠요. a[0]과 b[0]이 같은 리스트라서 한쪽을 고치면 다른 쪽에도 보여요."
-  },
-  "again": {
-    "code": ["a = [[1], [2]]", "b = [row.copy() for row in a]", "b[0][0] = 9"],
-    "ask": "행까지 하나씩 복사했다면, b[0][0] = 9 뒤 a는 어떻게 될까요?",
-    "options": ["[[1], [2]]", "[[9], [2]]"],
-    "answer": "[[1], [2]]",
-    "expr": "a",
-    "rows": [{ "name": "a", "value": "[[1], [2]]" }, { "name": "b", "value": "[[9], [2]]" }],
-    "apart": [["a", "b"], ["a[0]", "b[0]"], ["a[1]", "b[1]"]],
-    "why": "행마다 copy()를 불러서 a와 b가 행까지 따로 가져요. 이 표의 행 안에는 정수만 있어서 여기까지면 충분해요."
-  }
+  ]
 }

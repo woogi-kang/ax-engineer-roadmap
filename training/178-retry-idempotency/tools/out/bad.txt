@@ -1,0 +1,3 @@
+$ uv run send_order.py
+키: 957edec0-0794-41dc-8eca-af1a6636c259
+  1번째: 400 {"error": "9번 메뉴는 없어요"}

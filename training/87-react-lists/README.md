@@ -22,7 +22,8 @@
 
 ## 시작하기 전에
 
-- 2강에서 만든 `~/my-cafe`(Vite, React, TypeScript)와 5강의 Tailwind 설정, 6강의 `components` 폴더(`Header`, `MenuList`, `Footer`, `OrderButton`), 7강의 `MenuCard`(props `name`, `price`)를 그대로 써요.
+- 2강에서 만든 `~/my-cafe`(Vite, React, TypeScript)와 5강의 Tailwind 설정, 6강의 `components` 폴더(`Header`, `MenuList`, `Footer`, `OrderButton`), 7강의 `MenuCard`(props `name`, `price`)를 그대로 써요. 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `my-cafe` 폴더에 덮어써요. `my-cafe`부터 새로 만든다면 [2강 실습 1~2번](../81-vite-react)을 하고 `npm install tailwindcss @tailwindcss/vite`를 친 다음에 덮어써요.
+- 7강에서 더한 사이즈와 커피 구역은 이번에 빼요. 3번과 4번 코드로 바꾸면 화면에서 사라져요. `MenuSection.tsx`는 쓰지 않지만 그대로 둬도 돼요.
 - VS Code에서 `my-cafe` 폴더를 열고 터미널에서 `npm run dev`를 켜 둔 채 `http://localhost:5173`을 브라우저로 봐요. Console은 F12(Mac `Cmd+Option+I`)로 열어요.
 - 파일은 저장할 때 Prettier가 정리해요(큰따옴표, 세미콜론, 긴 줄 나누기).
 - 자바스크립트 5강의 `map` `filter`와 객체 배열, 자바스크립트 4강의 화살표 함수, 자바스크립트 6강의 `reduce`, 자바스크립트 2강의 `&&`와 삼항 연산자, 4강의 `type`을 이어서 써요.
@@ -117,6 +118,8 @@ function MenuList() {
 export default MenuList;
 ```
 
+저장하면 카드가 네 장 나와요. `soldOut` 아래에 생기는 빨간 밑줄은 4번에서 `MenuCard`가 `soldOut`을 받으면 없어져요.
+
 ### 4. 품절 배지와 안내 글
 
 `src/components/MenuCard.tsx`의 props에 `soldOut: boolean`을 더하고, 이름 옆 배지는 `&&`, 버튼 자리는 삼항 연산자로 골라 그려요.
@@ -199,6 +202,48 @@ console.log(c);
 
 `c`는 `{ }`로 열고 `return`을 빼서 돌려준 값이 없어요.
 
+### 7. 더 해 보기: 디저트 목록
+
+31쪽의 디저트 목록이에요. `src/data/menu.ts` 맨 아래에 배열을 하나 더해요.
+
+```tsx
+export const desserts: Menu[] = [
+  { id: 101, name: "치즈케이크", price: 6000, soldOut: false },
+  { id: 102, name: "쿠키", price: 3000, soldOut: false },
+];
+```
+
+`src/components/DessertList.tsx`
+
+```tsx
+import MenuCard from "./MenuCard";
+import { desserts } from "../data/menu";
+
+function DessertList() {
+  return (
+    <section>
+      <h2 className="mt-10 text-center text-3xl font-bold text-amber-900">
+        디저트
+      </h2>
+      {desserts.map((m) => (
+        <MenuCard
+          key={m.id}
+          name={m.name}
+          price={m.price}
+          soldOut={m.soldOut}
+        />
+      ))}
+    </section>
+  );
+}
+
+export default DessertList;
+```
+
+`App.tsx`에 `import DessertList from "./components/DessertList";`를 더하고 `<MenuList />` 바로 아래에 `<DessertList />`를 놓아요. 메뉴 아래에 치즈케이크와 쿠키 카드가 나와요.
+
+9강은 4번까지 한 모양에서 시작해요. 해 봤으면 `App.tsx`에 더한 두 줄을 빼고 `DessertList.tsx`를 지워요. 남겨 두면 10강에서 카드에 새 props를 더한 뒤 `npm run build`가 이 파일 때문에 멈춰요. `desserts` 배열은 남겨도 돼요.
+
 ## 명령어 요약
 
 | 명령 | 하는 일 |
@@ -242,6 +287,7 @@ tools/
   gen.py           장 생성 (slides.py, slides2.py, slides_arrow.py, slides3.py를 차례로 실행)
 react-lists-slides.html   배포용 HTML
 react-lists-slides.pdf    슬라이드 PDF
+start/                    실습을 시작할 때의 my-cafe 파일 (7강 끝)
 ```
 
 - 화면 캡처, Console, Vite 빨간 화면, VS Code 빨간 밑줄 메시지는 모두 `demo.js`가 실제로 실행한 값이에요. Node.js v22.23.5, create-vite 9.4.0(Vite 8.4.1), React 19.3.1, TypeScript 7.0.2, Tailwind CSS 4.3.5, Prettier 3.8.1, Chromium 158을 썼어요. 수업은 Node.js 26을 쓰지만 화면에 나오는 결과는 같아요.

@@ -264,11 +264,11 @@ A92 = [tok("af", S("kw", "async") + " " + S("kw", "function")) + " " + tok("fn",
        "  " + tok("use", S("fn", "setMenus") + "(" + S("var", "data") + ")") + ";",
        "}", "", tok("fn2", S("fn", "loadMenus")) + "();"]
 o.append(p(f"position:absolute;left:96px;top:196px;font-size:30px;font-weight:900;color:{GRAY}", "자바스크립트 12강 동기와 비동기", ' data-pdf="hide"'))
-c78, h78, cy78 = code_card(96, 250, 1180, A78, 34, ' id="m78"' + MORPH_FROM(), title="main.js", path="78 · 진동벨 기다리기")
+c78, h78, cy78 = code_card(96, 250, 1180, A78, 34, ' id="m78"' + MORPH_FROM(), title="main.js", path="자바스크립트 12강 · 진동벨 기다리기")
 o.append(c78)
-c92, h92, cy92 = code_card(96, 250, 1180, A92, 34, MORPH(1, "m78"), title="MenuList.tsx", lang="TSX", path="92 · 메뉴 기다리기")
+c92, h92, cy92 = code_card(96, 250, 1180, A92, 34, MORPH(1, "m78"), title="MenuList.tsx", lang="TSX", path="13강 · 메뉴 기다리기")
 o.append(c92)
-o.append(p(f"position:absolute;left:96px;top:196px;font-size:30px;font-weight:900;color:{FETC};background:{CW};padding-right:20px", "13강 서버에서 받기", fade(1)))
+o.append(p(f"position:absolute;left:96px;top:196px;font-size:30px;font-weight:900;color:{FETC};background:{CW};width:560px", "13강 서버에서 받기", fade(1)))
 o.append(tag(1320, cy92(1), "기다리는 대상만 바뀌어요", FETC, 2, 28, w=500))
 o.append(tag(1320, cy92(2), "한 번 더 기다려요 (새로 나온 줄)", PYC, 3, 28, w=500))
 o.append(tag(1320, cy92(0), "async와 await는 그대로", BRW, 4, 28, w=500))

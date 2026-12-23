@@ -1,0 +1,186 @@
+{
+ "v": 1,
+ "kind": "python",
+ "source": "cafe_server.py의 처리 코드에 요청 글을 바로 넣어 실제 파이썬(CPython 3.14)으로 받은 응답이에요. Date와 Server 줄은 뺐어요.",
+ "cells": [
+  {
+   "id": "s0",
+   "chain": "s",
+   "page": 9,
+   "title": "준비",
+   "part": "2 · 요청과 응답 읽기",
+   "code": "import json\nimport re\nfrom http.server import BaseHTTPRequestHandler, ThreadingHTTPServer\nfrom urllib.parse import parse_qs, urlsplit\n\nMENUS = [\n    {\"id\": 1, \"name\": \"아메리카노\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"라떼\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"모카\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"녹차\", \"price\": 4800, \"soldOut\": False},\n]\nORDERS = []\nNEXT_ID = [1]\n\n\ndef to_json(data):\n    \"\"\"목록은 한 줄에 하나씩 적어서 터미널에서 읽기 쉽게 보내요(줄바꿈이 있어도 같은 JSON이에요).\"\"\"\n    one = lambda x: json.dumps(x, ensure_ascii=False)\n    if isinstance(data, list) and data:\n        return \"[\\n\" + \",\\n\".join(\"  \" + one(x) for x in data) + \"\\n]\\n\"\n    return one(data) + \"\\n\"\n\n\nclass Cafe(BaseHTTPRequestHandler):\n    protocol_version = \"HTTP/1.1\"\n\n    # ---------- 답 보내기 ----------\n    def send(self, status, data=None, headers=None):\n        body = b\"\" if data is None else to_json(data).encode(\"utf-8\")\n        self.send_response(status)\n        for k, v in (headers or {}).items():\n            self.send_header(k, v)\n        if data is not None:\n            self.send_header(\"Content-Type\", \"application/json; charset=utf-8\")\n            self.send_header(\"Content-Length\", str(len(body)))\n        self.end_headers()\n        self.wfile.write(body)\n\n    def error(self, status, message, headers=None):\n        self.send(status, {\"error\": message}, headers)\n\n    def read_json(self):\n        length = int(self.headers.get(\"Content-Length\") or 0)\n        raw = self.rfile.read(length)\n        kind = (self.headers.get(\"Content-Type\") or \"\").split(\";\")[0].strip()\n        if kind != \"application/json\":\n            self.error(415, \"Content-Type이 application/json이 아니에요\")\n            return None\n        try:\n            data = json.loads(raw.decode(\"utf-8\"))\n        except (ValueError, UnicodeDecodeError):\n            self.error(400, \"본문이 JSON 형식이 아니에요\")\n            return None\n        if not isinstance(data, dict):\n            self.error(400, \"본문은 { }로 감싼 객체여야 해요\")\n            return None\n        return data\n\n    # ---------- 주소 고르기 ----------\n    def route(self, method):\n        url = urlsplit(self.path)\n        path = url.path.rstrip(\"/\") or \"/\"\n        query = parse_qs(url.query)\n        m = re.fullmatch(r\"/(menus|orders)(?:/([^/]+))?\", path)\n        if not m:\n            return self.error(404, f\"{path} 주소가 없어요\")\n        name, key = m.group(1), m.group(2)\n        allowed = {(\"menus\", False): \"GET\", (\"menus\", True): \"GET\",\n                   (\"orders\", False): \"GET, POST\", (\"orders\", True): \"GET, PUT, PATCH, DELETE\"}[(name, key is not None)]\n        if method not in allowed.split(\", \"):\n            return self.error(405, f\"{path}에는 {method}를 쓸 수 없어요\", {\"Allow\": allowed})\n        if key is not None and not key.isdigit():\n            return self.error(404, f\"{key}번은 없어요\")\n        num = int(key) if key is not None else None\n        getattr(self, f\"{name}_{method.lower()}\")(num, query)\n\n    def do_GET(self):\n        self.route(\"GET\")\n\n    def do_POST(self):\n        self.route(\"POST\")\n\n    def do_PUT(self):\n        self.route(\"PUT\")\n\n    def do_PATCH(self):\n        self.route(\"PATCH\")\n\n    def do_DELETE(self):\n        self.route(\"DELETE\")\n\n    # ---------- 메뉴 ----------\n    def menus_get(self, num, query):\n        if num is None:\n            items = MENUS\n            if \"maxPrice\" in query:\n                text = query[\"maxPrice\"][0]\n                if not text.isdigit():\n                    return self.error(400, \"maxPrice는 숫자로 적어 주세요\")\n                items = [x for x in MENUS if x[\"price\"] <= int(text)]\n            return self.send(200, items)\n        hit = next((x for x in MENUS if x[\"id\"] == num), None)\n        if hit is None:\n            return self.error(404, f\"{num}번 메뉴는 없어요\")\n        self.send(200, hit)\n\n    # ---------- 주문 ----------\n    def find_order(self, num):\n        hit = next((x for x in ORDERS if x[\"id\"] == num), None)\n        if hit is None:\n            self.error(404, f\"{num}번 주문은 없어요\")\n        return hit\n\n    def check_order(self, data, need_all):\n        for key in (\"menuId\", \"qty\"):\n            if need_all and key not in data:\n                self.error(400, f\"{key}가 빠졌어요\")\n                return False\n        if \"menuId\" in data and not any(x[\"id\"] == data[\"menuId\"] for x in MENUS):\n            self.error(400, f\"{data['menuId']}번 메뉴는 없어요\")\n            return False\n        if \"qty\" in data and (not isinstance(data[\"qty\"], int) or data[\"qty\"] < 1):\n            self.error(400, \"qty는 1 이상의 숫자예요\")\n            return False\n        return True\n\n    def orders_get(self, num, query):\n        if num is None:\n            return self.send(200, ORDERS)\n        hit = self.find_order(num)\n        if hit:\n            self.send(200, hit)\n\n    def orders_post(self, num, query):\n        data = self.read_json()\n        if data is None or not self.check_order(data, True):\n            return\n        order = {\"id\": NEXT_ID[0], \"menuId\": data[\"menuId\"], \"qty\": data[\"qty\"], \"status\": \"접수\"}\n        NEXT_ID[0] += 1\n        ORDERS.append(order)\n        self.send(201, order, {\"Location\": f\"/orders/{order['id']}\"})\n\n    def orders_put(self, num, query):\n        hit = self.find_order(num)\n        if not hit:\n            return\n        data = self.read_json()\n        if data is None or not self.check_order(data, True):\n            return\n        hit.clear()\n        hit.update({\"id\": num, \"menuId\": data[\"menuId\"], \"qty\": data[\"qty\"], \"status\": data.get(\"status\", \"접수\")})\n        self.send(200, hit)\n\n    def orders_patch(self, num, query):\n        hit = self.find_order(num)\n        if not hit:\n            return\n        data = self.read_json()\n        if data is None or not self.check_order(data, False):\n            return\n        for key in (\"menuId\", \"qty\", \"status\"):\n            if key in data:\n                hit[key] = data[key]\n        self.send(200, hit)\n\n    def orders_delete(self, num, query):\n        hit = self.find_order(num)\n        if hit:\n            ORDERS.remove(hit)\n            self.send(204)\n\n\nimport io\n\n\nclass _Wire:\n    \"\"\"소켓 대신 쓰는 자리예요. 요청 글을 읽게 해 주고, 보낸 응답을 모아요.\"\"\"\n\n    def __init__(self, raw):\n        self.raw, self.out = io.BytesIO(raw), b\"\"\n\n    def makefile(self, *a):\n        return self.raw\n\n    def sendall(self, b):\n        self.out += bytes(b)\n\n\nclass _Quiet(Cafe):\n    def log_message(self, *a):\n        pass\n\n\ndef send(text):\n    head, _, body = text.strip(\"\\n\").partition(\"\\n\\n\")\n    lines, body = head.split(\"\\n\"), body.encode(\"utf-8\")\n    if body and not any(x.lower().startswith(\"content-length:\") for x in lines):\n        lines.append(f\"Content-Length: {len(body)}\")\n    lines.append(\"Connection: close\")\n    wire = _Wire(\"\\r\\n\".join(lines).encode(\"utf-8\") + b\"\\r\\n\\r\\n\" + body)\n    _Quiet(wire, (\"127.0.0.1\", 0), None)\n    top, _, rest = wire.out.decode(\"utf-8\").partition(\"\\r\\n\\r\\n\")\n    print(\"\\n\".join(x for x in top.split(\"\\r\\n\") if not x.startswith((\"Date:\", \"Server:\"))))\n    if rest:\n        print()\n        print(rest.rstrip(\"\\n\"))\n    print()",
+   "hidden": true
+  },
+  {
+   "id": "r1",
+   "chain": "s",
+   "page": 9,
+   "title": "요청 글을 보내 모카 정보 받기",
+   "part": "2 · 요청과 응답 읽기",
+   "code": "send(\"\"\"\nGET /menu/3 HTTP/1.1\nHost: localhost:8000\n\"\"\")",
+   "expect": [
+    "HTTP/1.1 200 OK",
+    "Content-Type: application/json; charset=utf-8",
+    "Content-Length: 61",
+    "",
+    "{\"id\": 3, \"name\": \"모카\", \"price\": 5500, \"soldOut\": false}"
+   ],
+   "diff": "고쳐 보는 칸이에요. 첫 줄의 주소를 고쳐 200 OK와 모카를 받아요. 브라우저에서는 서버를 켤 수 없어서 curl이 보내는 글을 cafe_server.py의 처리 코드에 바로 넣어요. 응답의 Date와 Server 줄은 뺐어요."
+  },
+  {
+   "id": "r2",
+   "chain": "s",
+   "page": 11,
+   "title": "모카 2잔 주문 만들기",
+   "part": "3 · 메서드로 할 일 말하기",
+   "code": "send(\"\"\"\nGET /orders HTTP/1.1\nContent-Type: application/json\n\n{\"menuId\": 3, \"qty\": 2}\n\"\"\")",
+   "expect": [
+    "HTTP/1.1 201 Created",
+    "Location: /orders/1",
+    "Content-Type: application/json; charset=utf-8",
+    "Content-Length: 53",
+    "",
+    "{\"id\": 1, \"menuId\": 3, \"qty\": 2, \"status\": \"접수\"}"
+   ],
+   "diff": "고쳐 보는 칸이에요. 첫 줄의 메서드를 바꿔 201 Created와 새 주문의 주소를 받아요. 본문 앞의 빈 줄을 지우면 어떻게 되는지도 보내 보세요."
+  },
+  {
+   "id": "s1",
+   "chain": "s",
+   "page": 9,
+   "title": "준비",
+   "part": "2 · 요청과 응답 읽기",
+   "code": "ORDERS.clear()\nNEXT_ID[0] = 1\nORDERS.append({\"id\": 1, \"menuId\": 1, \"qty\": 2, \"status\": \"접수\"})\nNEXT_ID[0] = 2",
+   "hidden": true
+  },
+  {
+   "id": "r3",
+   "chain": "s",
+   "page": 12,
+   "title": "1번 주문의 상태만 완료로 바꾸기",
+   "part": "3 · 메서드로 할 일 말하기",
+   "code": "send(\"\"\"\nPUT /orders/1 HTTP/1.1\nContent-Type: application/json\n\n{\"status\": \"완료\"}\n\"\"\")",
+   "expect": [
+    "HTTP/1.1 200 OK",
+    "Content-Type: application/json; charset=utf-8",
+    "Content-Length: 53",
+    "",
+    "{\"id\": 1, \"menuId\": 1, \"qty\": 2, \"status\": \"완료\"}"
+   ],
+   "diff": "고쳐 보는 칸이에요. 1번 주문은 아메리카노 2잔이고 접수 상태예요. 본문은 그대로 두고 메뉴와 잔 수가 남은 채 완료로 바뀌게 해요."
+  },
+  {
+   "id": "s2",
+   "chain": "s",
+   "page": 9,
+   "title": "준비",
+   "part": "2 · 요청과 응답 읽기",
+   "code": "ORDERS.clear()\nNEXT_ID[0] = 1",
+   "hidden": true
+  },
+  {
+   "id": "r4",
+   "chain": "s",
+   "page": 18,
+   "title": "본문이 JSON이라고 알려 주기",
+   "part": "5 · 헤더와 쿼리",
+   "code": "send(\"\"\"\nPOST /orders HTTP/1.1\nHost: localhost:8000\n\n{\"menuId\": 4, \"qty\": 1}\n\"\"\")",
+   "expect": [
+    "HTTP/1.1 201 Created",
+    "Location: /orders/1",
+    "Content-Type: application/json; charset=utf-8",
+    "Content-Length: 53",
+    "",
+    "{\"id\": 1, \"menuId\": 4, \"qty\": 1, \"status\": \"접수\"}"
+   ],
+   "diff": "고쳐 보는 칸이에요. 415가 201 Created로 바뀌게 헤더 한 줄을 더해요."
+  },
+  {
+   "id": "r5",
+   "chain": "s",
+   "page": 20,
+   "title": "4800원 이하 메뉴만 받기",
+   "part": "5 · 헤더와 쿼리",
+   "code": "send(\"\"\"\nGET /menus?price=4800 HTTP/1.1\n\"\"\")",
+   "expect": [
+    "HTTP/1.1 200 OK",
+    "Content-Type: application/json; charset=utf-8",
+    "Content-Length: 140",
+    "",
+    "[",
+    "  {\"id\": 1, \"name\": \"아메리카노\", \"price\": 4500, \"soldOut\": false},",
+    "  {\"id\": 4, \"name\": \"녹차\", \"price\": 4800, \"soldOut\": false}",
+    "]"
+   ],
+   "diff": "고쳐 보는 칸이에요. 이 서버는 모르는 쿼리 이름을 그냥 넘겨서 메뉴 네 개가 다 와요. 아메리카노와 녹차 두 개만 오게 해요."
+  },
+  {
+   "id": "s3",
+   "chain": "s",
+   "page": 9,
+   "title": "준비",
+   "part": "2 · 요청과 응답 읽기",
+   "code": "ORDERS.clear()\nNEXT_ID[0] = 1",
+   "hidden": true
+  },
+  {
+   "id": "r6",
+   "chain": "s",
+   "page": 26,
+   "title": "본문의 JSON 고치기",
+   "part": "8 · 자주 나는 오류",
+   "code": "send(\"\"\"\nPOST /orders HTTP/1.1\nContent-Type: application/json\n\n{\"menuId\": 1, 'qty': \"2\",}\n\"\"\")",
+   "expect": [
+    "HTTP/1.1 201 Created",
+    "Location: /orders/1",
+    "Content-Type: application/json; charset=utf-8",
+    "Content-Length: 53",
+    "",
+    "{\"id\": 1, \"menuId\": 1, \"qty\": 2, \"status\": \"접수\"}"
+   ],
+   "diff": "고쳐 보는 칸이에요. 본문에 틀린 곳이 세 군데 있어요. 하나씩 고치며 응답의 까닭이 어떻게 바뀌는지 읽고 201 Created까지 가요."
+  },
+  {
+   "id": "s4",
+   "chain": "s",
+   "page": 9,
+   "title": "준비",
+   "part": "2 · 요청과 응답 읽기",
+   "code": "ORDERS.clear()\nNEXT_ID[0] = 1",
+   "hidden": true
+  },
+  {
+   "id": "r7",
+   "chain": "s",
+   "page": 32,
+   "title": "같은 POST를 두 번 보내고 목록 보기",
+   "part": "9 · 실제 상황",
+   "code": "order = \"\"\"\nPOST /orders HTTP/1.1\nContent-Type: application/json\n\n{\"menuId\": 1, \"qty\": 2}\n\"\"\"\nsend(order)\nsend(order)\nsend(\"GET /orders HTTP/1.1\")",
+   "expect": [
+    "HTTP/1.1 201 Created",
+    "Location: /orders/1",
+    "Content-Type: application/json; charset=utf-8",
+    "Content-Length: 53",
+    "",
+    "{\"id\": 1, \"menuId\": 1, \"qty\": 2, \"status\": \"접수\"}",
+    "",
+    "HTTP/1.1 201 Created",
+    "Location: /orders/2",
+    "Content-Type: application/json; charset=utf-8",
+    "Content-Length: 53",
+    "",
+    "{\"id\": 2, \"menuId\": 1, \"qty\": 2, \"status\": \"접수\"}",
+    "",
+    "HTTP/1.1 200 OK",
+    "Content-Type: application/json; charset=utf-8",
+    "Content-Length: 115",
+    "",
+    "[",
+    "  {\"id\": 1, \"menuId\": 1, \"qty\": 2, \"status\": \"접수\"},",
+    "  {\"id\": 2, \"menuId\": 1, \"qty\": 2, \"status\": \"접수\"}",
+    "]"
+   ]
+  }
+ ]
+}

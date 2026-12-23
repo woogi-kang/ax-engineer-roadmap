@@ -72,11 +72,89 @@
      ]
     },
     {
-     "cmd": "curl -s http://localhost:3000/menu | grep -o \"4300원\"",
+     "cmd": "curl -s http://localhost:3000/menu | grep -oE \"4300(<!-- -->)?원\"",
      "cwd": "~/next-cafe",
      "out": [
-      "4300원"
+      "4300<!-- -->원"
+     ],
+     "note": "React가 {menu.price}와 원을 서버에서 따로 그려서 HTML에는 둘 사이에 <!-- -->가 들어가요. 브라우저 화면에는 4300원으로 보여요."
+    }
+   ]
+  },
+  {
+   "id": "s3b-max-or-expire",
+   "page": 13,
+   "title": "\"max\"와 { expire: 0 } 다음에 온 손님이 받는 가격 비교하기",
+   "part": "3. 하나씩 보기",
+   "steps": [
+    {
+     "cmd": "grep -n \"revalidateTag(\" app/api/revalidate/menus/route.ts",
+     "cwd": "~/next-cafe",
+     "out": [
+      "4:  revalidateTag(\"menus\", \"max\");"
      ]
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/menu | grep -oE \"4[0-9]00(<!-- -->)?원\" | head -1",
+     "cwd": "~/next-cafe",
+     "out": [
+      "4500<!-- -->원"
+     ],
+     "note": "메모에 적힌 가격이에요. 이제 menus.json의 아메리카노를 4300으로 고쳐 저장했어요."
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/api/revalidate/menus",
+     "cwd": "~/next-cafe",
+     "out": [
+      "{\"revalidated\":true}"
+     ],
+     "note": "다음 손님은 얼마를 받을까요? 먼저 맞혀 보고 쳐요."
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/menu | grep -oE \"4[0-9]00(<!-- -->)?원\" | head -1",
+     "cwd": "~/next-cafe",
+     "out": [
+      "4500<!-- -->원"
+     ],
+     "note": "옛 값을 바로 줬어요. 새 값은 이 손님에게 준 뒤에 받아 와요."
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/menu | grep -oE \"4[0-9]00(<!-- -->)?원\" | head -1",
+     "cwd": "~/next-cafe",
+     "out": [
+      "4300<!-- -->원"
+     ],
+     "note": "그다음 손님부터 새 값이에요. 이제 route.ts의 두 번째 칸을 { expire: 0 }으로 바꾸고 /menu를 한 번 열었어요. 그다음 아메리카노를 4700으로 고쳐 저장했어요."
+    },
+    {
+     "cmd": "grep -n \"revalidateTag(\" app/api/revalidate/menus/route.ts",
+     "cwd": "~/next-cafe",
+     "out": [
+      "4:  revalidateTag(\"menus\", { expire: 0 });"
+     ]
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/menu | grep -oE \"4[0-9]00(<!-- -->)?원\" | head -1",
+     "cwd": "~/next-cafe",
+     "out": [
+      "4300<!-- -->원"
+     ]
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/api/revalidate/menus",
+     "cwd": "~/next-cafe",
+     "out": [
+      "{\"revalidated\":true}"
+     ],
+     "note": "이번에는 다음 손님이 얼마를 받을까요?"
+    },
+    {
+     "cmd": "curl -s http://localhost:3000/menu | grep -oE \"4[0-9]00(<!-- -->)?원\" | head -1",
+     "cwd": "~/next-cafe",
+     "out": [
+      "4700<!-- -->원"
+     ],
+     "note": "메모를 버려서 이 손님은 파이썬 서버가 답할 때까지 기다렸다가 새 값을 받아요."
     }
    ]
   },
@@ -114,16 +192,22 @@
      "cwd": "~/next-cafe",
      "out": [
       "▲ Next.js 16.5.1 (Turbopack)",
-      "✓ Compiled successfully in 3.0s",
+      "…",
       "Route (app)                 Revalidate  Expire",
       "┌ ○ /",
+      "├ ○ /_not-found",
       "├ ○ /about",
+      "├ ○ /about/map",
       "├ ○ /api/menus                      1h      1d",
       "├ ƒ /api/revalidate/menus",
       "├ ƒ /api/revalidate/notice",
+      "├ ○ /kiosk",
       "├ ○ /menu                           1h      1d",
-      "└ ◐ /menu/[id]"
-     ]
+      "└   /menu/[id]",
+      "  └ ◐ /menu/[id]",
+      "…"
+     ],
+     "note": "…은 줄인 자리예요. /menu 줄의 1h와 1d가 cacheLife(\"hours\")의 1시간과 1일이에요."
     }
    ]
   }

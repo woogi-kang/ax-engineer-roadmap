@@ -5,5 +5,3 @@ CREATE EXTENSION
  allergy.md |  3 |  0.00
  allergy.md |  1 |  0.00
 (3 rows)
-
-NOTICE:  extension "pg_trgm" already exists, skipping

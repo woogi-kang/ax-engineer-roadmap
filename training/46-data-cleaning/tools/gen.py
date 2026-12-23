@@ -357,6 +357,7 @@ FONTC = ["import platform", "import matplotlib.pyplot as plt", "", "os_name = pl
          'elif os_name == "Darwin":', '    plt.rcParams["font.family"] = "AppleGothic"']
 HIST = ["fig, ax = plt.subplots(figsize=(6, 4))", 'ax.hist(df["age"], bins=20, color="blue", edgecolor="black")', 'ax.set_title("나이 분포")', 'ax.set_xlabel("나이(세)")']
 NEW1 = " 이 셀만 새 노트북에서 실행해서 셀 번호가 [1]부터예요."
+NEW2 = " 셀 첫 줄에서 표를 처음 상태로 다시 불러와요. 앞에서 정리한 표에는 빈칸이 없어서 그대로 이어 치면 이 오류와 숫자를 볼 수 없어요. 셀 번호는 새 노트북에서 첫 셀 다음에 실행한 번호예요."
 
 
 def mono(left, top, lines, fs=24, lh=1.4, color=INK, attrs="", w=None, tid=None, weight=400):
@@ -428,7 +429,7 @@ o.append(p(f"position:absolute;left:1180px;top:226px;font-size:32px;font-weight:
 for i, inner in enumerate(steps_):
     o.append(f'<div data-build-in="rise order 3"{DELAY(90 + i * 90)} style="position:absolute;left:1180px;top:{300 + i * 128}px;width:660px;height:110px;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:14px;border-bottom:2px solid {LINE}">' + num(i + 1, JP, 34) + inner + '</div>')
 o.append(caption("패키지는 늘 uv add로 넣어요. VS Code 알림의 Install 버튼은 누르지 않아요.", 900, 4))
-W("setup", o, "1강에서 만든 ml-basics 프로젝트를 그대로 써요. 1강을 안 했다면 uv init --no-package ml-basics로 만들어요. uv 0.12부터는 옵션 없이 치면 main.py 대신 src 폴더 구조가 생겨요. 터미널에서 uv add seaborn matplotlib을 치면 두 패키지와 그림 저장용 pillow 같은 도우미가 같이 들어와요. seaborn은 그래프 도구인데 연습용 데이터를 내려받는 load_dataset도 있어요. matplotlib은 6파트에서 나이 그래프를 그려요. VS Code에서 titanic.ipynb를 만들고 커널은 .venv로 골라요. 첫 셀이 데이터를 인터넷에서 받아 오니 연결된 채로 실행해요. 출력 가운데 줄은 줄였어요. 버전 숫자는 실행한 날에 따라 달라요." + REAL)
+W("setup", o, "1강에서 만든 ml-basics 프로젝트를 그대로 써요. 1강을 안 했다면 uv init --no-package ml-basics로 만들어요. uv 0.12부터는 옵션 없이 치면 main.py 대신 src 폴더 구조가 생겨요. 터미널에서 uv add seaborn matplotlib을 치면 두 패키지와 그림 저장용 pillow 같은 도우미가 같이 들어와요. seaborn은 그래프 도구인데 연습용 데이터를 내려받는 load_dataset도 있어요. matplotlib은 5파트에서 나이 그래프를 그려요. VS Code에서 titanic.ipynb를 만들고 커널은 .venv로 골라요. 첫 셀이 데이터를 인터넷에서 받아 오니 연결된 채로 실행해요. 출력 가운데 줄은 줄였어요. 버전 숫자는 실행한 날에 따라 달라요." + REAL)
 
 # ---------- part 1 ----------
 o = [sec("why")] + head(EB1, "실제 데이터에는 빈칸, 튀는 값, 겹친 행이 섞여 있어요", K1)
@@ -442,6 +443,7 @@ HR = [(0, 3, "male", "22.0", "7.2500", "Third", "NaN", "Southampton"), (1, 1, "f
 HW = [136, 116, 116, 92, 130, 104, 90, 196]
 TY = cbot(T, 1) + 20
 cs = {(i, 6): nan_style() for i in (0, 2, 4)}
+o.append(tag(cx(96, "df.head()") + 30, ly(T, 0), "df는 6쪽 셀에서 만들어요. 6쪽 셀을 먼저 실행해요", GRAY, None, 24))
 o.append(df("why-df", 96 + 85, TY, HC, HR, HW, fs=27, rh=74, iw=40, cs=cs))
 o.append(p(f"position:absolute;left:{96 + 85}px;top:{TY + 74 * 6 + 20}px;width:900px;font-size:24px;color:{GRAY}", "열 15개 중 8개만 옮겼어요. NaN은 값이 비어 있다는 표시예요."))
 DX = dfx(96 + 85, 40, HW, 6)
@@ -457,7 +459,7 @@ for i, (h_, n_, u_, d_, c_) in enumerate(PR):
              + p(f"font-family:{MONO};font-size:84px;font-weight:700;line-height:1.05;color:{INK}", e(n_) + (f'<span style="font-family:{SANS};font-size:34px;color:{SUB}"> {e(u_)}</span>' if u_ else ""))
              + p(f"font-size:26px;color:{SUB}", e(d_)) + '</div>')
 o.append(caption("이대로 머신러닝 모델에 넣으면 빈칸에서 멈추거나 튀는 값에 끌려가요.", 930, 3))
-W("why", o, "실제 데이터는 처음부터 깨끗하지 않아요. df.head()로 앞 다섯 줄만 봐도 deck 열에 NaN이 세 개 보여요. NaN은 값이 비어 있다는 표시예요. 표 전체로 넓히면 나이를 모르는 승객이 177명, 혼자 512를 낸 요금, 15칸이 모두 같은 행 107줄이 있어요. 다음 강의의 머신러닝 모델은 대부분 빈칸이 있으면 학습을 못 하고, 튀는 값이 있으면 그쪽으로 끌려가요. 그래서 넣기 전에 정리해요." + REAL, ("p1", "왜 필요한가"))
+W("why", o, "실제 데이터는 처음부터 깨끗하지 않아요. df.head()로 앞 다섯 줄만 봐도 deck 열에 NaN이 세 개 보여요. NaN은 값이 비어 있다는 표시예요. 표 이름 df는 6쪽 셀에서 만들어요. 따라 칠 때는 6쪽 셀을 먼저 실행하고 이 셀을 쳐요. 표 전체로 넓히면 나이를 모르는 승객이 177명, 혼자 512를 낸 요금, 15칸이 모두 같은 행 107줄이 있어요. 머신러닝 모델은 대부분 빈칸이 있으면 학습을 못 하고, 튀는 값이 있으면 그쪽으로 끌려가요. 그래서 넣기 전에 정리해요." + REAL, ("p1", "왜 필요한가"))
 
 o = [sec("big")] + head(EB1, "훑기, 빈칸, 튀는 값, 중복, 그래프 순서로 정리해요", K1)
 ST5 = [("훑어보기", "info()\ndescribe()", K2, "2"), ("빈칸 채우기", "isnull()\nfillna()", K3, "2, 3"), ("튀는 값", "quantile()\nIQR", K4, "4"), ("중복 찾기", "duplicated()", K5, "4"), ("그래프", "ax.hist()", K6, "5")]
@@ -473,7 +475,7 @@ for i, (h_, code, c_, part) in enumerate(ST5):
 o.append(f'<div data-build-in="fade order 6" style="position:absolute;left:96px;top:250px;width:1728px;height:8px;border-radius:4px;background:linear-gradient(90deg,{K2},{K6})"></div>')
 o.append(label(96, 196, "891행 × 15열", INK, 30, fade(6), True))
 o.append(p(f"position:absolute;left:1424px;top:196px;width:400px;text-align:right;font-family:{MONO};font-size:30px;font-weight:700;color:{INK}", "888행 × 15열", fade(6)))
-o.append(caption("정리한 표는 다음 강의에서 머신러닝 모델에 넣어요.", 900, 7))
+o.append(caption("이 순서로 891행이 섞인 표를 888행의 쓸 수 있는 표로 다듬어요.", 900, 7))
 W("big", o, "데이터 정리는 다섯 단계로 해요. 먼저 info와 describe로 표를 훑어요. isnull로 빈칸을 세고 fillna로 채워요. quantile과 IQR로 튀는 값을 찾아요. duplicated로 겹친 행을 세요. 마지막으로 그래프를 그려 눈으로 확인해요. 수업에서는 이 순서로 891행을 888행으로 다듬었어요. 줄어든 세 줄은 4파트에서 지운 요금 512인 승객이에요.")
 
 o = [sec("min")] + head(EB1, "가장 짧은 시작: 타이타닉 표를 불러와 크기를 봐요", K1)
@@ -710,7 +712,7 @@ CFS[0] = 28
 o += cell({"id": "c-emb0", "lines": ['df.loc[df["embark_town"].isnull(), ["embarked", "embark_town"]]'], "n": 11}, 96, T, 1728)
 ET = cbot(T, 1) + 16
 o.append(df("emb-df", 96 + 85, ET, ["embarked", "embark_town"], [("NaN", "NaN"), ("NaN", "NaN")], [170, 210], fs=28, rh=56, idx=[61, 829], iw=80, cs={(i, j): nan_style() for i in range(2) for j in range(2)}))
-o.append(tag(96 + 85 + 80 + 380 + 40, ET + 56 * 2, "빈칸이 같은 두 행이에요 (채우기 전)", GRAY, None, 26))
+o.append(tag(96 + 85 + 80 + 380 + 40, ET + 56 * 2, "14쪽에서 채우기 전에 본 두 행이에요. 지금 치면 빈 표가 나와요", GRAY, None, 26))
 T2 = 520
 EM = ['df.loc[:, "embarked"] = df["embark_town"].str[0]', 'df[["embarked", "embark_town"]].isnull().sum()']
 o += cell({"id": "c-emb", "lines": EM, "n": 14, "out": ["embarked       0", "embark_town    0", "dtype: int64"]}, 96, T2, 1000, sel="c-emb")
@@ -723,7 +725,7 @@ for k, (town, ch) in enumerate([("Southampton", "S"), ("Cherbourg", "C"), ("Quee
     o.append(arrow(60, "#C9CED8", fade(2), f"position:absolute;left:{LX + 300}px;top:{y + 30}px"))
     o.append(vbox(LX + 400, y, 90, 90, ch, K3, K3BG, 38, fly(2, f"ch-{k}", DELAY(k * 120))))
 o.append(label(LX, 500, ".str[0]: 글자마다 0번 칸", K3, 28, rise(2)))
-W("embarked", o, "embarked와 embark_town은 같은 정보를 다르게 적은 열이에요. 위 셀처럼 두 열은 61번과 829번 행이 똑같이 비어 있었어요. embark_town은 앞 장에서 채웠으니 그 첫 글자를 따오면 embarked도 채워져요. .str은 글자 열의 값마다 글자 기능을 쓰게 해 주고, [0]은 파이썬 프로그래밍 2강의 문자열 인덱스처럼 0번 글자예요. Southampton은 S, Cherbourg는 C, Queenstown은 Q가 돼요. 다시 세어 보면 두 열 모두 빈칸이 0이에요." + REAL)
+W("embarked", o, "embarked와 embark_town은 같은 정보를 다르게 적은 열이에요. 위 셀은 14쪽에서 채우기 전에 실행한 결과예요. 두 열은 61번과 829번 행이 똑같이 비어 있었어요. 14쪽 셀까지 실행한 노트북에서 치면 비어 있는 행이 없어서 빈 표가 나와요. embark_town은 앞 장에서 채웠으니 그 첫 글자를 따오면 embarked도 채워져요. .str은 글자 열의 값마다 글자 기능을 쓰게 해 주고, [0]은 파이썬 프로그래밍 2강의 문자열 인덱스처럼 0번 글자예요. Southampton은 S, Cherbourg는 C, Queenstown은 Q가 돼요. 다시 세어 보면 두 열 모두 빈칸이 0이에요." + REAL)
 
 o = [sec("deck")] + head(EB3, "category 열은 칸을 먼저 늘리고 채워요", K3)
 T = 196
@@ -811,7 +813,7 @@ OL = ['outliers = df[(df["fare"] < lower) | (df["fare"] > upper)]', 'print("튀�
 o += cell({"id": "c-ol", "lines": OL, "n": 19, "out": ["튀는 요금: 116 명"]}, 96, T, 1728, sel="c-ol")
 bx = cx(96, 'outliers = df[(df["fare"] < lower) ')
 o.append(box(1, bx - 8, ly(T, 0) - LH() / 2 - 2, tw("|") + 16, LH() + 4, K4, 4, 6))
-o.append(tag(cx(96, OL[0]) + 40, ly(T, 0), "둘 중 하나만 맞아도 골라요 (45는 &)", K4, 1, 26))
+o.append(tag(cx(96, OL[0]) + 40, ly(T, 0), "둘 중 하나만 맞아도 골라요 (1강은 &)", K4, 1, 26))
 OT = oy(T, 3, 0) + 60
 OW = [130, 230, 170]
 o.append(df("ol-df", 96 + 85, OT, ["pclass", "age", "fare"], [(1, "38.000000", "71.2833"), (1, "19.000000", "263.0000"), (1, "29.699118", "146.5208"), (1, "28.000000", "82.1708"), (1, "49.000000", "76.7292")],
@@ -836,7 +838,7 @@ o += cell({"id": "c-drop", "lines": DR, "n": 22, "out": ["891 => 888"]}, 96, T2,
 o.append(underline(2, cx(96, "df = "), cx(96, 'df = df[df["fare"] < 512]'), ly(T2, 1) + LH() / 2 - 4, K4, 5))
 o.append(tag(cx(96, DR[1]) + 40, ly(T2, 1), "512 미만만 남겨서 df에 다시 담아요", K4, 2, 26))
 o.append(tag(cx(96, "891 => 888", True) + 40, oy(T2, 3, 0), "세 줄이 빠졌어요", GR, 3, 26))
-o.append(p(f"position:absolute;left:1220px;top:290px;width:604px;font-size:28px;line-height:1.6;color:{INK}", "튀는 116명을 다 지우면<br>1등석 승객이 거의 사라져요.<br>수업에서는 혼자 동떨어진<br>512만 지웠어요.", rise(1)))
+o.append(p(f"position:absolute;left:1220px;top:290px;width:604px;font-size:28px;line-height:1.6;color:{INK}", "튀는 116명을 다 지우면<br>1등석 216명 중 104명,<br>거의 절반이 빠져요.<br>수업에서는 혼자 동떨어진<br>512만 지웠어요.", rise(1)))
 W("drop", o, "튀는 값이라고 다 지우지는 않아요. 116명 중 104명이 1등석이라 비싼 요금이 틀린 값이 아니에요. 6파트에서 다시 봐요. 요금을 큰 순서로 보면 512.33이 세 명이고 그다음은 263이라 512만 동떨어져 있어요. 그래서 수업에서는 512 미만인 행만 남겨서 df에 다시 담았어요. 지운다는 건 남길 행을 골라 다시 담는 거예요. 891행이 888행이 됐어요. 뒤의 .copy()는 고른 표를 새 표로 떼어 두는 메서드예요. pandas 3부터는 빼도 경고가 나지 않지만, 수업 코드처럼 붙여 두면 예전 버전에서도 안전해요." + REAL)
 
 o = [sec("dup")] + head(EB4, "duplicated()는 앞에 나온 행과 15칸이 모두 같은 행을 찾아요", K4)
@@ -923,56 +925,57 @@ W("c-sql", o, "오늘 한 정리는 SQL에서도 해 본 일이에요. 빈칸 �
 o = [sec("e-cat")] + head(EB5, "category 열에 없는 값을 바로 넣으면 TypeError", K5)
 T = 210
 CFS[0] = 30
-o += cell({"id": "c-ec", "lines": ['df["deck"] = df["deck"].fillna("Unknown")'], "n": 2, "out": ["TypeError: Cannot setitem on a Categorical with a new category (Unknown),", "set the categories first"], "err": True, "red": (1,)}, 96, T, 1728)
-o.append(underline(1, cx(96, "", True), cx(96, "TypeError: Cannot setitem on a Categorical with a new category (Unknown)", True), oy(T, 1, 0) + LH() / 2 - 2, RED, 5))
-o.append(reading(96 + 105, oy(T, 1, 1) + 56, "new category (Unknown): 칸 목록에 없는 값이에요. set the categories first: 칸부터 정하래요.", RED, 2, 28))
+o += cell({"id": "c-ec", "lines": ['df = sns.load_dataset("titanic")', 'df["deck"] = df["deck"].fillna("Unknown")'], "n": 2, "out": ["TypeError: Cannot setitem on a Categorical with a new category (Unknown),", "set the categories first"], "err": True, "red": (1,)}, 96, T, 1728)
+o.append(underline(1, cx(96, "", True), cx(96, "TypeError: Cannot setitem on a Categorical with a new category (Unknown)", True), oy(T, 2, 0) + LH() / 2 - 2, RED, 5))
+o.append(reading(96 + 105, oy(T, 2, 1) + 56, "new category (Unknown): 칸 목록에 없는 값이에요. set the categories first: 칸부터 정하래요.", RED, 2, 28))
 o.append(fix(96, 560, '.fillna("Unknown")', '.cat.add_categories("Unknown").fillna("Unknown")', 3, 30))
 for k, c in enumerate("ABCDEFG"):
     o.append(vbox(96 + k * 92, 720, 80, 80, c, K4, K4BG, 30, rise(4)))
 o.append(vbox(96 + 7 * 92, 720, 130, 80, "Unknown", K4, "#FFFFFF", 24, rise(4) + DELAY(200)))
 o.append(tag(96 + 7 * 92 + 160, 760, "칸을 먼저 늘리고 채워요 (3파트)", K4, 4, 28))
-W("e-cat", o, "category 열에 칸 목록에 없는 값을 바로 넣으면 TypeError가 나요. 오류 메시지는 Unknown이 새 카테고리라서 넣을 수 없으니 카테고리부터 정하라는 뜻이에요. 3파트처럼 cat.add_categories로 Unknown 칸을 먼저 늘리고 fillna를 붙여요. 문자열 열이나 숫자 열은 이 단계가 없어서 category 열에서만 만나요. 어떤 열이 category인지는 2파트 info의 Dtype에서 봐요." + NEW1 + REAL)
+o.append(caption("26~29쪽 셀은 첫 줄에서 표를 처음 상태로 다시 불러와요.", 900, 5))
+W("e-cat", o, "category 열에 칸 목록에 없는 값을 바로 넣으면 TypeError가 나요. 오류 메시지는 Unknown이 새 카테고리라서 넣을 수 없으니 카테고리부터 정하라는 뜻이에요. 3파트처럼 cat.add_categories로 Unknown 칸을 먼저 늘리고 fillna를 붙여요. 문자열 열이나 숫자 열은 이 단계가 없어서 category 열에서만 만나요. 어떤 열이 category인지는 2파트 info의 Dtype에서 봐요." + NEW2 + REAL)
 
 o = [sec("e-assign")] + head(EB5, "fillna 결과를 다시 담지 않으면 빈칸이 그대로예요", K5)
 T = 200
 CFS[0] = 28
 CFS[0] = 26
-o += cell({"id": "c-ea1", "lines": ['df["age"].fillna(29.7)', 'df["age"].isnull().sum()'], "n": 2, "out": ["np.int64(177)"]}, 96, T, 820)
-o.append(tag(cx(96, "np.int64(177)", True) + 30, oy(T, 2, 0), "그대로 177", RED, 1, 26))
-o += cell({"id": "c-ea2", "lines": ['df["age"].fillna(29.7, inplace=True)', 'df["age"].isnull().sum()'], "n": 3, "out": ["ChainedAssignmentError: A value is being set", "on a copy of a DataFrame or Series through", "chained assignment using an inplace method.", "np.int64(177)"], "err": True, "red": (1, 2)}, 1004, T, 820)
-o.append(tag(cx(1004, "np.int64(177)", True) + 30, oy(T, 2, 3), "여전히 177", RED, 2, 26))
+o += cell({"id": "c-ea1", "lines": ['df = sns.load_dataset("titanic")', 'df["age"].fillna(29.7)', 'df["age"].isnull().sum()'], "n": 2, "out": ["np.int64(177)"]}, 96, T, 820)
+o.append(tag(cx(96, "np.int64(177)", True) + 30, oy(T, 3, 0), "그대로 177", RED, 1, 26))
+o += cell({"id": "c-ea2", "lines": ['df = sns.load_dataset("titanic")', 'df["age"].fillna(29.7, inplace=True)', 'df["age"].isnull().sum()'], "n": 3, "out": ["ChainedAssignmentError: A value is being set", "on a copy of a DataFrame or Series through", "chained assignment using an inplace method.", "np.int64(177)"], "err": True, "red": (1, 2)}, 1004, T, 820)
+o.append(tag(cx(1004, "np.int64(177)", True) + 30, oy(T, 3, 3), "여전히 177", RED, 2, 26))
 o.append(reading(96, 640, "fillna는 새 열을 돌려줄 뿐이에요. inplace=True도 열 하나에 쓰면 원본을 못 바꿔요 (pandas 3).", RED, 2, 28))
 o.append(fix(96, 740, 'df["age"].fillna(29.7)', 'df["age"] = df["age"].fillna(29.7)', 3, 32))
 o.append(caption("고친 셀은 np.int64(0)이 나와요. 다시 세어서 확인해요.", 900, 4))
-W("e-assign", o, "가장 흔한 실수는 fillna만 치고 다시 담지 않는 거예요. fillna는 채운 새 열을 돌려줄 뿐이라 df는 그대로라서 빈칸이 177로 남아요. 인터넷 예제에 자주 나오는 inplace=True도 pandas 3에서는 열 하나에 쓰면 원본을 못 바꿔요. 셀 아래에 ChainedAssignmentError 경고가 나고 여전히 177이에요. 실제 경고는 더 길어서 첫 문장만 옮겼어요. 경고는 오류와 달리 셀이 멈추지 않아요. 왼쪽에 df[\"age\"] =를 붙여 다시 담으면 0이 돼요." + NEW1 + REAL)
+W("e-assign", o, "가장 흔한 실수는 fillna만 치고 다시 담지 않는 거예요. fillna는 채운 새 열을 돌려줄 뿐이라 df는 그대로라서 빈칸이 177로 남아요. 인터넷 예제에 자주 나오는 inplace=True도 pandas 3에서는 열 하나에 쓰면 원본을 못 바꿔요. 셀 아래에 ChainedAssignmentError 경고가 나고 여전히 177이에요. 실제 경고는 더 길어서 첫 문장만 옮겼어요. 경고는 오류와 달리 셀이 멈추지 않아요. 왼쪽에 df[\"age\"] =를 붙여 다시 담으면 0이 돼요." + NEW2 + REAL)
 
 o = [sec("e-mode")] + head(EB5, "mode()에 [0]을 빼면 오류 없이 빈칸이 남아요", K5)
 T = 200
 CFS[0] = 28
-EMD = ['df.loc[:, "embark_town"] = df["embark_town"].fillna(df["embark_town"].mode())', 'df["embark_town"].value_counts(dropna=False)']
+EMD = ['df = sns.load_dataset("titanic")', 'df.loc[:, "embark_town"] = df["embark_town"].fillna(df["embark_town"].mode())', 'df["embark_town"].value_counts(dropna=False)']
 o += cell({"id": "c-emd", "lines": EMD, "n": 2, "out": ["embark_town", "Southampton    644", "Cherbourg      168", "Queenstown      77", "NaN              2", "Name: count, dtype: int64"]}, 96, T, 1728)
-o.append(tint(1, cx(96, 'df.loc[:, "embark_town"] = df["embark_town"].fillna(') - 4, ly(T, 0) - LH() / 2, tw('df["embark_town"].mode()') + 8, LH(), RED))
-o.append(box(2, cx(96, "", True) - 10, oy(T, 2, 4) - LH() / 2 - 2, tw("NaN              2") + 20, LH() + 4, RED, 4, 8))
-o.append(tag(cx(96, "NaN              2", True) + 30, oy(T, 2, 4), "빈칸 2개가 그대로", RED, 2, 26))
-o.append(reading(1000, oy(T, 2, 1) - 20, "mode()는 0번 칸 하나짜리 Series예요.", INK, 3, 28))
-o.append(reading(1000, oy(T, 2, 1) + 34, "fillna는 Series를 받으면 같은 번호 칸끼리 채워요.", INK, 3, 28))
-o.append(reading(1000, oy(T, 2, 1) + 88, "0번 행만 채우는데 0번은 비어 있지 않아요.", INK, 3, 28))
+o.append(tint(1, cx(96, 'df.loc[:, "embark_town"] = df["embark_town"].fillna(') - 4, ly(T, 1) - LH() / 2, tw('df["embark_town"].mode()') + 8, LH(), RED))
+o.append(box(2, cx(96, "", True) - 10, oy(T, 3, 4) - LH() / 2 - 2, tw("NaN              2") + 20, LH() + 4, RED, 4, 8))
+o.append(tag(cx(96, "NaN              2", True) + 30, oy(T, 3, 4), "빈칸 2개가 그대로", RED, 2, 26))
+o.append(reading(1000, oy(T, 3, 1) - 20, "mode()는 0번 칸 하나짜리 Series예요.", INK, 3, 28))
+o.append(reading(1000, oy(T, 3, 1) + 34, "fillna는 Series를 받으면 같은 번호 칸끼리 채워요.", INK, 3, 28))
+o.append(reading(1000, oy(T, 3, 1) + 88, "0번 행만 채우는데 0번은 비어 있지 않아요.", INK, 3, 28))
 o.append(fix(96, 820, '.fillna(df["embark_town"].mode())', ".fillna(df[\"embark_town\"].mode()[0])", 4, 28))
-W("e-mode", o, "mode 뒤에 [0]을 빼면 오류도 경고도 없이 빈칸이 그대로 남아요. mode는 0번 칸에 Southampton이 든 Series를 돌려줘요. fillna에 값 대신 Series를 넣으면 행 번호가 같은 칸끼리 짝지어 채워요. 그래서 0번 행만 채우려고 하는데 0번 승객은 원래 Southampton이라 비어 있지 않아요. 비어 있는 61번과 829번은 짝이 없어서 그대로예요. 채운 뒤에는 꼭 value_counts(dropna=False)나 isnull().sum()으로 다시 세어요." + NEW1 + REAL)
+W("e-mode", o, "mode 뒤에 [0]을 빼면 오류도 경고도 없이 빈칸이 그대로 남아요. mode는 0번 칸에 Southampton이 든 Series를 돌려줘요. fillna에 값 대신 Series를 넣으면 행 번호가 같은 칸끼리 짝지어 채워요. 그래서 0번 행만 채우려고 하는데 0번 승객은 원래 Southampton이라 비어 있지 않아요. 비어 있는 61번과 829번은 짝이 없어서 그대로예요. 채운 뒤에는 꼭 value_counts(dropna=False)나 isnull().sum()으로 다시 세어요." + NEW2 + REAL)
 
 o = [sec("e-dup")] + head(EB5, "있는 값으로 채우면 중복이 늘 수 있어요", K5)
 T = 196
 CFS[0] = 26
-ED = ['print("채우기 전:", df.duplicated().sum())', "", "a = df.copy()", 'a["age"] = a["age"].fillna(a["age"].mean())', 'print("평균으로:", a.duplicated().sum())', "",
+ED = ['df = sns.load_dataset("titanic")', 'print("채우기 전:", df.duplicated().sum())', "", "a = df.copy()", 'a["age"] = a["age"].fillna(a["age"].mean())', 'print("평균으로:", a.duplicated().sum())', "",
       "b = df.copy()", 'b["age"] = b["age"].fillna(b["age"].median())', 'print("중앙값으로:", b.duplicated().sum())']
 o += cell({"id": "c-ed", "lines": ED, "n": 2, "out": ["채우기 전: 107", "평균으로: 107", "중앙값으로: 110"]}, 96, T, 1000, sel="c-ed")
-o.append(tag(cx(96, "중앙값으로: 110", True) + 30, oy(T, 9, 2), "3줄 늘었어요", RED, 1, 26))
-o.append(tag(cx(96, "채우기 전: 107", True) + 30, oy(T, 9, 0), "빈칸끼리도 같은 값으로 봐요", GRAY, 1, 24))
+o.append(tag(cx(96, "중앙값으로: 110", True) + 30, oy(T, 10, 2), "3줄 늘었어요", RED, 1, 26))
+o.append(tag(cx(96, "채우기 전: 107", True) + 30, oy(T, 10, 0), "빈칸끼리도 같은 값으로 봐요", GRAY, 1, 24))
 o.append(label(1180, 220, "새로 생긴 중복 3줄", RED, 28, rise(2)))
 o.append(df("ed-df", 1180, 270, ["pclass", "sex", "age", "fare"], [(3, "male", "28.0", "7.8958"), (3, "male", "28.0", "56.4958"), (3, "male", "28.0", "9.5000")], [110, 100, 90, 140], fs=28, rh=58, idx=[105, 826, 868], iw=80, attrs=rise(2), cs={(i, 2): f"color:{RED};font-weight:700" for i in range(3)}))
-o.append(p(f"position:absolute;left:1180px;top:540px;width:640px;font-size:26px;line-height:1.5;color:{INK}", "원래 28살인 승객과 15칸이 모두 같아졌어요.<br>평균 29.699…는 원래 없던 나이라서<br>중복이 늘지 않았어요.", rise(3)))
+o.append(p(f"position:absolute;left:1180px;top:540px;width:640px;font-size:26px;line-height:1.5;color:{INK}", "빈칸이 28로 채워지면서 28살 승객과<br>15칸이 모두 같은 행이 세 줄 늘었어요.<br>평균 29.699…는 원래 없던 나이라서<br>중복이 늘지 않았어요.", rise(3)))
 o.append(caption("빈칸을 채운 뒤에는 duplicated()를 다시 세어요.", 940, 4))
-W("e-dup", o, "채우는 값에 따라 중복 수가 달라져요. duplicated는 빈칸끼리도 같은 값으로 봐서 채우기 전에도 107이에요. 평균 29.699…는 원래 데이터에 없는 나이라서 채워도 107 그대로예요. 중앙값 28은 원래 28살인 승객이 있어서, 나이만 비어 있던 승객 세 명이 그 사람들과 15칸이 모두 같아졌어요. 그래서 110이 됐어요. copy로 원본 df를 남겨 두고 a와 b에 따로 채워 비교했어요. 채운 뒤에는 중복을 다시 세어 봐요." + NEW1 + REAL)
+W("e-dup", o, "채우는 값에 따라 중복 수가 달라져요. duplicated는 빈칸끼리도 같은 값으로 봐서 채우기 전에도 107이에요. 평균 29.699…는 원래 데이터에 없는 나이라서 채워도 107 그대로예요. 중앙값 28은 원래 있던 나이라서, 빈칸이 28로 채워지자 15칸이 모두 같은 행이 세 줄 늘어 110이 됐어요. 826번과 868번은 나이가 비어 있던 승객이에요. 105번은 원래 28살인데, 앞쪽에 있던 빈칸 행이 28이 되면서 뒤에 있는 105번이 중복으로 세어졌어요. copy로 원본 df를 남겨 두고 a와 b에 따로 채워 비교했어요. 채운 뒤에는 중복을 다시 세어 봐요." + NEW2 + REAL)
 
 # ---------- part 6 ----------
 o = [sec("x-fare")] + head(EB6, "튀는 요금 116명은 누구일까요", K6)
@@ -987,15 +990,15 @@ for k, (c, v, col) in enumerate([("1등석", 104, K4), ("3등석", 7, "#D9B3C7")
     o.append(p(f"position:absolute;left:{260 + v / 104 * 1300 + 20:.0f}px;top:{y}px;font-family:{MONO};font-size:34px;font-weight:700;line-height:80px;color:{INK}", f'<span{COUNT(1) if k == 0 else ""}>{v}</span>명', fade(1)))
 o.append(p(f"position:absolute;left:1080px;top:230px;width:744px;font-size:30px;line-height:1.6;color:{INK}", "4파트의 outliers에서 객실 등급을 세었어요.<br>비싼 1등석 표가 대부분이에요.", rise(2)))
 o.append(caption("튀는 값은 틀린 값이 아닐 수 있어요. 누구인지 보고 지울지 정해요.", 940, 3))
-W("x-fare", o, "4파트에서 고른 튀는 요금 116명을 객실 등급별로 세어 봐요. 1강의 value_counts를 outliers 표의 pclass 열에 썼어요. 104명이 1등석이에요. 1등석은 원래 비싸서 요금이 높은 게 자연스러워요. 이 사람들을 다 지우면 1등석 승객이 거의 사라져서 데이터가 한쪽으로 쏠려요. 그래서 수업에서는 혼자 동떨어진 512만 지웠어요. IQR은 살펴볼 후보를 알려 줄 뿐이고, 지울지는 사람이 정해요." + REAL, ("p6", "실제 상황"))
+W("x-fare", o, "4파트에서 고른 튀는 요금 116명을 객실 등급별로 세어 봐요. 1강의 value_counts를 outliers 표의 pclass 열에 썼어요. 104명이 1등석이에요. 1등석은 원래 비싸서 요금이 높은 게 자연스러워요. 이 사람들을 다 지우면 1등석 216명 중 104명, 거의 절반이 빠져서 데이터가 한쪽으로 쏠려요. 그래서 수업에서는 혼자 동떨어진 512만 지웠어요. IQR은 살펴볼 후보를 알려 줄 뿐이고, 지울지는 사람이 정해요." + REAL, ("p6", "실제 상황"))
 
 o = [sec("x-hist")] + head(EB6, "평균으로 채우면 29.7살에 177명이 몰려요", K6)
 T = 196
 CFS[0] = 26
-o += cell({"id": "c-xh", "lines": ['(df["age"].round(1) == 29.7).sum()'], "n": 4, "out": ["np.int64(0)"]}, 96, T, 820)
-o += cell({"id": "c-xh2", "lines": ['(df["age"].round(1) == 29.7).sum()'], "n": 6, "out": ["np.int64(177)"]}, 1004, T, 820, sel="c-xh2")
-o.append(label(96 + 105, oy(T, 1, 0) + 34, "채우기 전", GRAY, 24))
-o.append(label(1004 + 105, oy(T, 1, 0) + 34, "평균으로 채운 뒤", K6, 24))
+o += cell({"id": "c-xh", "lines": ['df = sns.load_dataset("titanic")', '(df["age"].round(1) == 29.7).sum()'], "n": 4, "out": ["np.int64(0)"]}, 96, T, 820)
+o += cell({"id": "c-xh2", "lines": ['df["age"] = df["age"].fillna(df["age"].mean())', '(df["age"].round(1) == 29.7).sum()'], "n": 5, "out": ["np.int64(177)"]}, 1004, T, 820, sel="c-xh2")
+o.append(label(cx(96, "np.int64(0)", True) + 30, oy(T, 2, 0) - 17, "채우기 전", GRAY, 24))
+o.append(label(cx(1004, "np.int64(177)", True) + 30, oy(T, 2, 0) - 17, "평균으로 채운 뒤", K6, 24))
 IWX = 760
 IHX = IWX * 787 / 1040
 SCX = IWX / 1040
@@ -1007,7 +1010,7 @@ for k, (name, x0, h, ymax, c_, t_) in enumerate([("xhist-1.png", 150, 84, 103.0,
     bx_, by_ = x0 + 429 * SCX - 2, IY + top * SCX - 8
     o.append(box(k + 1, bx_, by_, 42 * SCX + 12, (680 - top) * SCX + 16, RED if k else K6, 4, 6))
     o.append(tag(bx_ + 42 * SCX + 30, by_ + 30, t_, RED if k else K6, k + 1, 30, lead=True))
-W("x-hist", o, "5파트 그래프에서 30살 근처 막대가 유난히 높았던 이유를 봐요. 나이가 비어 있던 177명을 모두 평균 29.699…로 채웠기 때문이에요. 셀로 세어 보면 채우기 전에는 29.7살인 사람이 0명, 채운 뒤에는 177명이에요. round(1)은 소수 첫째 자리까지 반올림이에요. 왼쪽과 오른쪽 그래프에서 같은 구간을 표시했어요. 세로축 눈금이 달라서 높이 대신 숫자를 비교해요. 평균으로 채우면 빈칸은 없어지지만 분포가 가운데로 쏠려요. 그래서 채운 뒤에는 그래프로 다시 확인해요. 이 셀은 새 노트북에서 차례로 실행했어요. 셀 번호 사이의 [5]는 평균으로 채우고 그래프를 다시 그린 셀이에요. 막대 높이 84와 261은 그래프와 같은 구간으로 따로 세어 확인했어요." + REAL)
+W("x-hist", o, "5파트 그래프에서 30살 근처 막대가 유난히 높았던 이유를 봐요. 나이가 비어 있던 177명을 모두 평균 29.699…로 채웠기 때문이에요. 셀로 세어 보면 채우기 전에는 29.7살인 사람이 0명, 채운 뒤에는 177명이에요. round(1)은 소수 첫째 자리까지 반올림이에요. 왼쪽과 오른쪽 그래프에서 같은 구간을 표시했어요. 세로축 눈금이 달라서 높이 대신 숫자를 비교해요. 평균으로 채우면 빈칸은 없어지지만 분포가 가운데로 쏠려요. 그래서 채운 뒤에는 그래프로 다시 확인해요. 왼쪽 셀은 첫 줄에서 표를 처음 상태로 다시 불러와요. 그래서 앞에서 이어 온 노트북에서 쳐도 0이 나와요. 셀 번호는 새 노트북에서 실행한 번호예요. 막대 높이 84와 261은 그래프와 같은 구간으로 따로 세어 확인했어요." + REAL)
 
 o = [sec("x-pipe")] + head(EB6, "정리 순서를 한 셀에 모아 처음부터 다시 돌려요", K6)
 T = 196
@@ -1021,7 +1024,7 @@ for k, (i, t) in enumerate([(5, "숫자 빈칸: 평균"), (6, "글자 빈칸: �
     o.append(tag(96 + 1300 + 30, ly(T, i) if i != 6 else ly(T, 6) + LH() / 2, t, GR, k + 1, 26))
 o.append(run_off(6))
 o.append(tag(cx(96, "크기: (888, 15)", True) + 30, oy(T, 14, 1), "빈칸 0, 891행에서 888행", GR, 6, 26))
-W("x-pipe", o, "수업에서 셀마다 나눠 한 정리를 한 셀에 모았어요. 노트북을 새로 열어도 이 셀 하나로 같은 표를 다시 만들 수 있어요. 순서는 숫자 빈칸, 글자 빈칸, 다른 열에서 채우기, category, 튀는 값 지우기예요. 마지막 두 줄로 확인해요. isnull().sum()은 열마다 빈칸 수이고, 한 번 더 sum을 붙이면 표 전체의 빈칸 수예요. 0이고 크기는 888행 15열이에요. 다음 강의에서는 이 표를 모델에 넣어요." + NEW1 + REAL)
+W("x-pipe", o, "수업에서 셀마다 나눠 한 정리를 한 셀에 모았어요. 노트북을 새로 열어도 이 셀 하나로 같은 표를 다시 만들 수 있어요. 순서는 숫자 빈칸, 글자 빈칸, 다른 열에서 채우기, category, 튀는 값 지우기예요. 마지막 두 줄로 확인해요. isnull().sum()은 열마다 빈칸 수이고, 한 번 더 sum을 붙이면 표 전체의 빈칸 수예요. 0이고 크기는 888행 15열이에요. 다음 데이터 분석 3강에서는 그래프를 더 그려요." + NEW1 + REAL)
 
 # ---------- wrap up ----------
 o = [sec("trouble")] + head("정리", "막히면 출력의 마지막 줄을 봐요", RED)
@@ -1049,8 +1052,8 @@ for i, (k, d, c) in enumerate(CH):
     x, y = 96 + (i // 5) * 884, 190 + (i % 5) * 124
     o.append(f'<div style="position:absolute;left:{x}px;top:{y}px;width:844px;height:110px;display:flex;flex-direction:column;justify-content:center;gap:4px;border-bottom:2px solid {LINE}">'
              + p(f"font-size:26px;font-weight:700;color:{c}", e(k)) + p(f"font-family:{MONO};font-size:{24 if len(d) > 40 else 28}px;font-weight:700;color:{INK};white-space:pre", e(d)) + '</div>')
-o.append(p(f"position:absolute;left:96px;top:850px;width:1728px;font-size:32px;font-weight:700;line-height:1.5;color:{INK}", "채운 뒤에는 다시 세고, 지우기 전에는 누구인지 봐요.<br>" + f'<span style="color:{GRAY}">다음: 머신러닝 기초에서 정리한 표를 모델에 넣어요.</span>'))
-W("cheatsheet", o, "빈칸은 isnull().sum()으로 세고, 숫자는 평균이나 중앙값, 글자는 최빈값으로 채워요. 같은 정보가 다른 열에 있으면 거기서 가져오고, category 열은 칸을 먼저 늘려요. 튀는 값은 IQR 울타리로 후보를 찾은 뒤 누구인지 보고 정해요. 중복은 세어 보고 같은 기록인지 확인한 뒤 지워요. 마지막으로 그래프로 분포를 확인해요. 다음 머신러닝 수업에서 이 표를 모델에 넣어요.")
+o.append(p(f"position:absolute;left:96px;top:850px;width:1728px;font-size:32px;font-weight:700;line-height:1.5;color:{INK}", "채운 뒤에는 다시 세고, 지우기 전에는 누구인지 봐요.<br>" + f'<span style="color:{GRAY}">다음: 데이터 분석 3강에서 그래프를 그리고 연습 데이터를 만들어요.</span>'))
+W("cheatsheet", o, "빈칸은 isnull().sum()으로 세고, 숫자는 평균이나 중앙값, 글자는 최빈값으로 채워요. 같은 정보가 다른 열에 있으면 거기서 가져오고, category 열은 칸을 먼저 늘려요. 튀는 값은 IQR 울타리로 후보를 찾은 뒤 누구인지 보고 정해요. 중복은 세어 보고 같은 기록인지 확인한 뒤 지워요. 마지막으로 그래프로 분포를 확인해요. 다음 데이터 분석 3강에서는 선 그래프와 점 그래프를 그리고 연습 데이터를 만들어요.")
 
 # ---------- toc ----------
 page = {sid: i + 1 for i, sid in enumerate(ORDER)}

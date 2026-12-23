@@ -31,7 +31,7 @@ function BookList({ doneIds, onToggle }: BookListProps) {
       setLoading(true);
       setError(null);
       try {
-        const res = await fetch("/api/books.json");
+        const res = await fetch("/api/books.json", { cache: "no-cache" });
         if (!res.ok) {
           throw new Error(`서버 응답 오류: ${res.status}`);
         }

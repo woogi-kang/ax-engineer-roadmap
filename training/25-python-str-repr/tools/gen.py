@@ -232,7 +232,7 @@ def widest(lines, fs):
 
 # ---------- cover ----------
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
-       f'<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 보충 학습 자료</p>',
+       f'<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 파이썬 프로그래밍 14강</p>',
        f'<h1{SLAM(1)} style="font-size:76px;font-weight:900;line-height:1.1;color:#F6F5F1">객체를 글자로<br>보여 주기<br>__str__, __repr__</h1>',
        f'<p style="font-size:40px;line-height:1.4;color:#BFC6D4">print했을 때<br>붕어빵이 보이게 만들기</p>',
        '<div id="cov-code" style="position:absolute;left:900px;top:300px;width:900px;height:480px;background:#252B36;border-radius:24px;padding:44px 48px;display:flex;flex-direction:column;justify-content:center;gap:16px">']
@@ -418,7 +418,7 @@ W("r-basic", o, "__repr__을 더 만들어요. __repr__은 만든 사람이 보�
 # r-who: a plain table; the spotlight walks down the rows
 o = [sec("r-who")] + head(EB3, "print는 __str__, 셀과 리스트 안은 __repr__을 찾아요", K3)
 CW = [500, 380, 400, 388]
-rows_, ys = plain_rows(96, 196, 1728, [['Bread("팥", 1000)', "__init__", "찍기", "재료 없이 찍기"],
+rows_, ys = plain_rows(96, 196, 1728, [['Bread("팥", 1000)', "__init__", "찍기", "TypeError"],
                                        ["print(a), str(a), f\"{a}\"", "__str__", "팥 붕어빵 1,000원", "<... object at 0x...>"],
                                        ["셀 마지막 줄의 a", "__repr__", "Bread('팥', 1000)", "<... at 0x...>"],
                                        ["print([a, b])", "안의 값은 __repr__", "[Bread('팥', 1000), ...]", "[<... object ...>, ...]"],
@@ -429,7 +429,7 @@ for i, y in enumerate(ys):
     o.append(spot(i + 1, 96, y, 1728, 104, pad=6, r=12))
 o.append(spot_off(6))
 o.append(caption("손님에게 보여 줄 땐 __str__, 무엇이 들었는지 확인할 땐 __repr__이에요.", 840, 6))
-W("r-who", o, "세 메서드가 언제 불리는지 표로 모았어요. 한 줄씩 짚어 가며 봐요. 찍을 때는 __init__, print와 str과 f-string은 __str__, 셀 마지막 줄과 리스트 안의 값은 __repr__이에요. 오른쪽 두 칸은 메서드가 있을 때와 없을 때 무엇이 보이는지예요. intro처럼 우리가 이름을 지은 메서드는 우리가 부를 때만 실행돼요. 손님에게 보여 줄 땐 __str__, 개발하면서 무엇이 들었는지 확인할 땐 __repr__이라고 기억하면 돼요.")
+W("r-who", o, "세 메서드가 언제 불리는지 표로 모았어요. 한 줄씩 짚어 가며 봐요. 찍을 때는 __init__, print와 str과 f-string은 __str__, 셀 마지막 줄과 리스트 안의 값은 __repr__이에요. 오른쪽 두 칸은 메서드가 있을 때와 없을 때 무엇이 보이는지예요. __init__이 없는 틀에 재료를 넣으면 TypeError: Bread() takes no arguments가 나요. intro처럼 우리가 이름을 지은 메서드는 우리가 부를 때만 실행돼요. 손님에게 보여 줄 땐 __str__, 개발하면서 무엇이 들었는지 확인할 땐 __repr__이라고 기억하면 돼요.")
 
 # ---------- 누가 불릴까: a slide students press in the browser (tools/lab_who.js) ----------
 LW_CSS = ("<style>"
@@ -613,7 +613,7 @@ o.append(tag(cx(96, ct["out"][1], FS) + 60, ye, "글자 대신 None", RED, 2))
 o.append(shake(2, "tp-err"))     # the one shake of the deck: the moment print(a) fails
 o += morph_fix("tp-bad", 96, 860, [("p", "print("), ("f", "self.flavor"), ("c", ", "), ("q1", '"'), ("s", "붕어빵"), ("q2", '"'), ("e", ")")],
                [("r", "return "), ("o", 'f"{'), ("f", "self.flavor"), ("m", "} "), ("s", "붕어빵"), ("q2", '"')], 3, 4)
-W("t-print", o, "가장 많이 하는 실수예요. __str__ 안에서 return 대신 print를 썼어요. 출력을 보면 팥 붕어빵이 먼저 찍히고 바로 TypeError가 나요. __str__이 불려서 안의 print가 실행된 뒤, 돌려준 값이 글자가 아니라 None이었기 때문이에요. 8강에서 배운 대로 return이 없는 함수는 None을 돌려줘요. __str__과 __repr__은 꼭 글자를 return해요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p5", "오류와 함정"))
+W("t-print", o, "가장 많이 하는 실수예요. __str__ 안에서 return 대신 print를 썼어요. 출력을 보면 팥 붕어빵이 먼저 찍히고 바로 TypeError가 나요. __str__이 불려서 안의 print가 실행된 뒤, 돌려준 값이 글자가 아니라 None이었기 때문이에요. 8강에서 배운 대로 return이 없는 함수는 None을 돌려줘요. __str__과 __repr__은 꼭 글자를 return해요. 파이썬 3.15부터는 같은 오류가 Bread.__str__() must return a str, not NoneType으로 나와요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p5", "오류와 함정"))
 
 o = [sec("t-int")] + head(EB5, "숫자를 돌려줘도 returned non-string", K5)
 ct = {"id": "c-t2", "lines": B_INIT + ["", "    def __str__(self):", "        return self.price", ""] + AB + ["print(a)"], "n": 2, "out": ["TypeError: __str__ returned non-string (type int)"], "err": True}
@@ -711,7 +711,7 @@ for i, (q, a_, cmd) in enumerate(TR):
              + p(f"{'font-family:' + MONO + ';font-size:25px;' if cmd.isascii() else 'font-size:26px;'}font-weight:700;color:{GR};white-space:pre", e(cmd)) + '</div>')
 o += group(g, STAGGER(1, 90))
 o.append(caption("낯선 글자가 나오면 \"지금 파이썬이 어느 메서드를 찾았을까\"부터 생각해요.", 944, 2))
-W("trouble", o, "이번 챕터에서 자주 만나는 일을 모았어요. 1번과 2번은 어느 메서드가 불리는지와 관련돼요. print는 __str__, 리스트 안은 __repr__이에요. 3번부터 5번은 두 메서드가 꼭 글자를 돌려줘야 해서 생기는 오류예요. 6번은 11강의 key를, 7번은 6강의 if를 메서드 안에서 쓰면 해결돼요. 낯선 글자가 나오면 지금 파이썬이 어느 메서드를 찾았을지부터 생각해 보세요.", ("trouble", "정리"))
+W("trouble", o, "이번 챕터에서 자주 만나는 일을 모았어요. 1번과 2번은 어느 메서드가 불리는지와 관련돼요. print는 __str__, 리스트 안은 __repr__이에요. 1번에서 이름을 맞게 고쳤는데도 주소가 그대로면, 클래스 셀을 실행한 뒤 붕어빵을 다시 찍어요. 이미 찍어 둔 a는 고치기 전 틀로 만든 붕어빵이에요. 3번부터 5번은 두 메서드가 꼭 글자를 돌려줘야 해서 생기는 오류예요. 6번은 11강의 key를, 7번은 6강의 if를 메서드 안에서 쓰면 해결돼요. 낯선 글자가 나오면 지금 파이썬이 어느 메서드를 찾았을지부터 생각해 보세요.", ("trouble", "정리"))
 
 o = [sec("cheatsheet")] + [f'<h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">한 장 요약</h2>']
 CH = [("def __str__(self):", "print, str(), f-string에서 보일 글자", K2), ("def __repr__(self):", "셀 마지막 줄, 리스트 안에서 보일 글자", K3),
@@ -725,7 +725,7 @@ for i, (k, d, c) in enumerate(CH):
              + p(f"font-family:{MONO};font-size:34px;font-weight:700;color:{c};white-space:pre", e(k)) + p(f"font-size:28px;font-weight:500;color:{INK}", e(d)) + '</div>')
 o += group(g, STAGGER(1, 90))
 o.append(p(f"position:absolute;left:96px;top:830px;width:1728px;font-size:34px;font-weight:700;line-height:1.5;color:{INK}", "__str__은 손님용 메뉴판, __repr__은 만든 사람용 주문표예요.", ' data-build-in="rise order 2"'))
-o.append(p(f"position:absolute;left:96px;top:900px;width:1728px;font-size:30px;font-weight:500;line-height:1.5;color:{SUB}", "다음: 15강에서 틀을 물려받아 슈크림 붕어빵 틀을 만들어요."))
+o.append(p(f"position:absolute;left:96px;top:900px;width:1728px;font-size:30px;font-weight:500;line-height:1.5;color:{SUB}", "다음: 15강에서 틀을 물려받아 강아지와 고양이 틀을 만들어요."))
 W("cheatsheet", o, "이번 챕터에서 배운 것을 한 장에 모았어요. __str__과 __repr__은 파이썬이 정해진 순간에 알아서 부르는 메서드예요. print와 str과 f-string은 __str__을, 셀 마지막 줄과 리스트 안의 값은 __repr__을 찾아요. 둘 다 꼭 글자를 return해요. 하나만 만든다면 __repr__이에요. 붕어빵 여러 개는 11강의 key로 정렬하고, 메서드 안에서 재고 같은 상태를 바꿔요. 15강에서는 이 틀을 물려받아 새 틀을 만드는 상속을 배워요.")
 
 # ---------- toc: number, title, what is inside, pages; split by hairlines ----------

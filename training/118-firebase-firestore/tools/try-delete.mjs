@@ -1,5 +1,5 @@
 // 없는 문서를 지우면 어떻게 될까요?
-// 실행: node --env-file=.env.local try-delete.mjs
+// 실행: node --env-file=.env.local scripts/try-delete.mjs
 import { cert, initializeApp } from "firebase-admin/app";
 import { getFirestore } from "firebase-admin/firestore";
 

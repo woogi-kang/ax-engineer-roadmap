@@ -113,7 +113,7 @@ for k in range(3):
     o.append(node(x, 700, 270, 84, "OrderButton", BTN, 3, fs=24) if k == 0 else p(f"position:absolute;left:{x}px;top:700px;width:270px;height:84px;box-sizing:border-box;border-radius:14px;border:4px dashed {BTN};font-family:{MONO};font-size:24px;font-weight:700;color:{BTN};line-height:76px;padding-left:24px;white-space:nowrap", "&lt;OrderButton /&gt;", rise(3)))
 o.append(tag(TX + 1000 - 560 + 180, 742 - 120, "한 번 만들고 세 번 써요", BTN, 3, 26, lead=False))
 o.append(tag(TX, 960, "컴포넌트는 화면 조각 하나를 돌려주는 함수예요", INK, 5, 30, lead=False))
-W("big", o, "왼쪽은 오늘 끝에 만들 화면이에요. 모양은 지금과 같아요. 이 화면을 이름 붙은 조각으로 나눠 봐요. 맨 위 머리말은 Header, 카드 세 장이 든 메뉴 목록은 MenuList, 아래 가게 정보는 Footer예요. 담기 버튼은 OrderButton이라는 조각 하나를 만들어 카드마다 써요. 맨 위의 App이 이 조각들을 모아 한 화면을 만들어요. React에서는 이렇게 화면 조각 하나를 맡는 것을 컴포넌트라고 불러요. 컴포넌트는 화면 조각을 돌려주는 함수예요. 버튼 모양을 고칠 때는 OrderButton 한 곳만 고치면 세 버튼이 같이 바뀌어요." + SHOT)
+W("big", o, "왼쪽은 오늘 끝에 만들 화면이에요. 카드와 버튼은 지금과 같고, 영업시간과 꼬리말만 새로 생겨요. 이 화면을 이름 붙은 조각으로 나눠 봐요. 맨 위 머리말은 Header, 카드 세 장이 든 메뉴 목록은 MenuList, 아래 가게 정보는 Footer예요. 담기 버튼은 OrderButton이라는 조각 하나를 만들어 카드마다 써요. 맨 위의 App이 이 조각들을 모아 한 화면을 만들어요. React에서는 이렇게 화면 조각 하나를 맡는 것을 컴포넌트라고 불러요. 컴포넌트는 화면 조각을 돌려주는 함수예요. 버튼 모양을 고칠 때는 OrderButton 한 곳만 고치면 세 버튼이 같이 바뀌어요." + SHOT)
 
 # smallest component, in App.tsx
 o = [sec("smallest")] + head(P1, "화면 조각을 돌려주는 함수를 만들고, 태그처럼 불러요")
@@ -222,7 +222,7 @@ o.append(outline(1, *bp.rect(D["header"][0]["rect"], 5), HDR, 3))
 o.append(outline(2, *bp.rect(D["section"][0]["rect"], 5), MNU, 3))
 o.append(outline(3, *bp.rect(D["footer"][0]["rect"], 5), FTR, 3))
 o.append(tag(96, ep.top + ep.h + 50, f"App.tsx는 {len(ep.lines)}줄이 됐어요. 화면 순서가 한눈에 보여요", APP, 4, 28, lead=False))
-W("split", o, "같은 방법으로 머리말은 Header.tsx, 카드 세 장이 든 메뉴 목록은 MenuList.tsx, 가게 정보는 Footer.tsx로 옮겨요. 파일마다 함수를 하나 만들고 export default로 내보내요. App.tsx는 맨 위에서 셋을 import하고, return 안에는 <Header />, <MenuList />, <Footer /> 세 줄만 남아요. 이제 App.tsx만 봐도 화면이 위에서부터 머리말, 메뉴 목록, 꼬리말 순서라는 걸 알 수 있어요. 오른쪽 화면은 전과 똑같아요. 새 파일의 코드는 다음 장들에서 하나씩 봐요." + SHOT + PRET)
+W("split", o, "같은 방법으로 머리말은 Header.tsx, 카드 세 장이 든 메뉴 목록은 MenuList.tsx, 가게 정보는 Footer.tsx로 옮겨요. 파일마다 함수를 하나 만들고 export default로 내보내요. App.tsx는 맨 위에서 셋을 import하고, return 안에는 <Header />, <MenuList />, <Footer /> 세 줄만 남아요. 이제 App.tsx만 봐도 화면이 위에서부터 머리말, 메뉴 목록, 꼬리말 순서라는 걸 알 수 있어요. 오른쪽 화면에서 카드와 버튼은 그대로고, 영업시간과 꼬리말만 새로 생겼어요. 새 파일의 코드는 다음 장들에서 하나씩 봐요." + SHOT + PRET)
 
 # export default function
 o = [sec("exportfn")] + head(P2, "export default는 함수 앞에 붙여도 되고, 맨 아래에 따로 적어도 돼요")
@@ -278,7 +278,7 @@ TBL = [("", "export default", "이름 붙여 내보내기"),
        ("내보내기", "export default Footer;", "export function Footer() { … }"),
        ("가져오기", 'import Footer from "./components/Footer";', 'import { Footer } from "./components/Footer";'),
        ("파일 하나에", "하나만", "여러 개"),
-       ("가져올 때 이름", "중괄호 없이", "중괄호 안에, 내보낸 이름 그대로"),
+       ("가져올 때 이름", "마음대로 정해요 (파일 이름과 같게 맞춰요)", "내보낸 이름 그대로"),
        ("이 수업에서는", "컴포넌트 하나에 파일 하나, 이 방법", "모양만 알아 두기")]
 rows_ = []
 for k, (a_, b_, c_) in enumerate(TBL):
@@ -289,19 +289,19 @@ for k, (a_, b_, c_) in enumerate(TBL):
                  + p(f"width:300px;flex:none;font-size:28px;font-weight:700;color:{SUB}", e(a_)) + cell(b_, RC if hd else INK) + cell(c_, FTR if hd else INK) + '</div>')
 o.append(f'<div{STAGGER(1, 80)} style="position:absolute;left:96px;top:220px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
 o.append(tag(96, 860, "Vite가 만든 App.tsx도, 이 덱의 컴포넌트 파일도 export default예요", RC, 2, 30, lead=False))
-W("twoways", o, "두 방법을 나란히 놓았어요. export default는 파일의 대표 하나를 내보내요. 가져올 때 중괄호 없이 적어요. 이름 붙여 내보내기는 파일 하나에서 여러 개를 내보낼 수 있고, 가져올 때 중괄호 안에 내보낸 이름을 똑같이 적어요. 이 수업에서는 컴포넌트 하나에 파일 하나를 두고 export default로 내보내요. Vite가 만들어 준 App.tsx도 그 모양이에요. 이름 붙여 내보내기는 남의 코드나 라이브러리에서 자주 보이니 모양만 알아 둬요.")
+W("twoways", o, "두 방법을 나란히 놓았어요. export default는 파일의 대표 하나를 내보내요. 가져올 때 중괄호 없이 적고, 이름은 가져오는 쪽에서 마음대로 정할 수 있어요. 헷갈리지 않게 파일 이름과 같게 맞춰요. 이름 붙여 내보내기는 파일 하나에서 여러 개를 내보낼 수 있고, 가져올 때 중괄호 안에 내보낸 이름을 똑같이 적어요. 이 수업에서는 컴포넌트 하나에 파일 하나를 두고 export default로 내보내요. Vite가 만들어 준 App.tsx도 그 모양이에요. 이름 붙여 내보내기는 남의 코드나 라이브러리에서 자주 보이니 모양만 알아 둬요.")
 
 o = [sec("vs")] + head(P3, "앞에서 배운 것과 나란히 놓고 봐요")
-VS = [("28 파이썬 모듈", "from cart import Cart", 'import Footer from "./components/Footer";', "파일로 나누고 import로 가져와 써요"),
-      ("69 JS 함수", "function total() { return 9500; }", "function Footer() { return <footer>…</footer>; }", "컴포넌트도 함수예요. 돌려주는 값이 화면 조각이에요"),
-      ("59 HTML 태그", "<footer>…</footer>", "<Footer />", "대문자로 시작하면 내가 만든 컴포넌트예요"),
-      ("74 DOM", "menuList.append(li);", "<MenuList />", "화면에 붙이는 일은 React가 해요")]
+VS = [("파이썬 프로그래밍 17강 모듈", "from cart import Cart", 'import Footer from "./components/Footer";', "파일로 나누고 import로 가져와 써요"),
+      ("자바스크립트 4강 함수", "function total() { return 9500; }", "function Footer() { return <footer>…</footer>; }", "컴포넌트도 함수예요. 돌려주는 값이 화면 조각이에요"),
+      ("HTML과 CSS 6강 태그", "<footer>…</footer>", "<Footer />", "대문자로 시작하면 내가 만든 컴포넌트예요"),
+      ("자바스크립트 8강 DOM", "menuList.append(li);", "<MenuList />", "화면에 붙이는 일은 React가 해요")]
 rows_ = [f'<div style="height:66px;display:flex;flex-direction:row;align-items:center">' + p(f"width:240px;font-size:24px;font-weight:700;color:{GRAY}", "앞 챕터") + p(f"width:460px;font-size:24px;font-weight:700;color:{GRAY}", "그때 쓴 코드") + p(f"width:720px;font-size:24px;font-weight:700;color:{RC}", "오늘 코드") + p(f"flex:1;font-size:24px;font-weight:700;color:{GRAY}", "같은 점") + '</div>']
 for k, (a_, b_, c_, d_) in enumerate(VS):
     py = k == 0
     lb = (f'<span style="color:#AF00DB">from</span> cart <span style="color:#AF00DB">import</span> <span style="color:#267F99">Cart</span>' if py else light(b_))
     rows_.append(f'<div style="height:118px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
-                 + p(f"width:240px;flex:none;font-size:28px;font-weight:700;color:{INK}", e(a_))
+                 + p(f"width:240px;flex:none;font-size:26px;line-height:1.35;font-weight:700;color:{INK};word-break:keep-all", e(a_))
                  + p(f"width:460px;flex:none;padding-right:20px;box-sizing:border-box;font-family:{MONO};font-size:22px;white-space:pre", lb)
                  + p(f"width:720px;flex:none;padding-right:20px;box-sizing:border-box;font-family:{MONO};font-size:22px;white-space:pre", light(c_))
                  + p(f"flex:1;font-size:24px;line-height:1.4;color:{SUB};word-break:keep-all", e(d_)) + '</div>')

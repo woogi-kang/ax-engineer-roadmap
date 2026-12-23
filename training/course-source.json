@@ -173,6 +173,11 @@
     "171-tracing-logs": "2026-12-21",
     "172-eval-ci": "2026-12-21",
     "173-guardrails": "2026-12-21",
-    "174-versioning-deploy": "2026-12-21"
+    "174-versioning-deploy": "2026-12-21",
+    "175-python-cli": "2026-12-23",
+    "176-pytest": "2026-12-23",
+    "177-auth-session": "2026-12-23",
+    "178-retry-idempotency": "2026-12-23",
+    "179-classification-metrics": "2026-12-23"
   }
 }

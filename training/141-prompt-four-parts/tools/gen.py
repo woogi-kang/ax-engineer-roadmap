@@ -200,10 +200,10 @@ o.append(c.html())
 o.append(c.mark(1, c.find("분류:"), "분류:", FMT))
 o.append(c.mark(1, c.find("까닭:"), "까닭:", FMT))
 o.append(c.under(2, c.find("분류:"), "(좋음|나쁨|섞임)", lt(FMT)))
-rows = [("cmd", "uv run reviews.py   # 1번")]
+rows = [("cmd", "uv run reviews.py")]
 for rv, an in V1:
     rows += [("dim", "리뷰: " + rv)] + [("ai", l) for l in an]
-t = Term(924, 200, 900, rows, fs=fit_fs(rows, 900, 28), title="터미널", sid="format")
+t = Term(924, 200, 900, rows, fs=fit_fs(rows, 900, 28), title="터미널 · 1번 부분", sid="format")
 o.append(t.html())
 for k in range(5):
     o.append(t.mark(3, t.find("분류:", k), "분류:", FMT, alpha=0.45))
@@ -219,17 +219,17 @@ c = Code(96, 200, 1728, EXSRC, title="reviews.py", fs=26, sid="examples", path="
 o.append(c.html())
 e0 = c.find("[예시]")
 o.append(c.band(1, e0, e0 + 8, EX, 0.25))
-o.append(c.tag(1, c.find("분류: 섞임"), "답의 모양과 섞임의 기준을 보여 줘요", EX))
+o.append(c.tag(1, c.find("분류: 섞임"), "답의 모양을 그대로 보여 줘요", EX))
 o.append(c.mark(2, c.find("까닭: 맛, 가격"), "맛, 가격", EX))
 o.append(c.lsp(3, c.find("head, tail"), 2))
 o.append(lspot_off(4))
-d.save("examples", o, "2번 프롬프트는 1번에 예시 두 개를 더했어요. 예시는 리뷰와 그 리뷰의 정답을 같이 보여 주는 거예요. few-shot이라고도 불러요. 첫 예시는 맛있는데 비싼 커피라 섞임, 까닭은 맛, 가격이에요. 둘째는 의자가 불편한 리뷰라 나쁨이에요. 말로 설명하기 어려운 기준과 까닭을 쉼표로 나누는 모양을 보여 줘요. prompt_v2는 1번 프롬프트 글자를 [자료]에서 둘로 나누고 그 사이에 예시를 끼워 넣어요. 파이썬 프로그래밍 2강의 split과 꺼내 담기예요.", part=("p5", "예시 넣기"))
+d.save("examples", o, "2번 프롬프트는 1번에 예시 두 개를 더했어요. 예시는 리뷰와 그 리뷰의 정답을 같이 보여 주는 거예요. few-shot이라고도 불러요. 첫 예시는 맛있는데 비싼 커피라 섞임, 까닭은 맛, 가격이에요. 둘째는 의자가 불편한 리뷰라 나쁨이에요. 까닭을 쉼표로 나누는 모양을 말로 설명하지 않고 보여 줘요. 섞임의 기준을 알려 주려고 예시를 넣기도 하는데, 기준까지 맞춰지는지는 결과를 봐야 알아요. prompt_v2는 1번 프롬프트 글자를 [자료]에서 둘로 나누고 그 사이에 예시를 끼워 넣어요. 파이썬 프로그래밍 2강의 split과 꺼내 담기예요.", part=("p5", "예시 넣기"))
 
 o = d.page("v2_out", "5. 예시 넣기", "까닭 모양은 고르게 됐지만 리뷰에 없는 '가격'을 베꼈어요")
-rows = [("cmd", "uv run reviews.py   # 2번")]
+rows = [("cmd", "uv run reviews.py")]
 for rv, an in V2:
     rows += [("dim", "리뷰: " + rv)] + [("ai", l) for l in an]
-t = Term(96, 200, 1728, rows, fs=27, title="터미널", sid="v2_out")
+t = Term(96, 200, 1728, rows, fs=27, title="터미널 · 2번 부분", sid="v2_out")
 o.append(t.html())
 for k in range(5):
     o.append(t.mark(1, t.find("까닭:", k), "까닭:", EX, alpha=0.4))
@@ -266,7 +266,7 @@ cols[(3, 2)] = ERR
 cols[(4, 3)] = ERR
 o.append(table(96, 200, 1728, [("리뷰", 760), ("0번", 280), ("1번", 344), ("2번", 344)], rows_, fs=28, rowh=110, colors=cols, attrs=STAGGER(1, 90)))
 o.append(caption(200 + table_h(rows_, 110) + 40, "분류는 1번과 2번이 같아요. 달라진 것은 까닭의 모양과, 2번이 예시에서 베낀 낱말이에요.", 2))
-d.save("compare", o, "세 벌의 결과를 리뷰마다 한 줄씩 모았어요. 0번은 다섯 개 모두 분류 줄이 없어서 프로그램이 셀 수 없어요. 1번과 2번은 분류가 다섯 개 모두 같아요. 이 리뷰들로는 예시를 넣어도 분류가 나아지지 않았다는 뜻이에요. 달라진 건 까닭이에요. 1번의 무난 중립은 모양이 흔들렸고, 2번의 맛, 가격은 예시를 베꼈어요. 빨간 칸이 그 둘이에요. 이렇게 같은 입력으로 나란히 놓아야 무엇이 나아지고 무엇이 나빠졌는지 보여요. 6강에서는 이걸 숫자로 세요." + RUNN, part=("p6", "비교와 오류"))
+d.save("compare", o, "세 벌의 결과를 리뷰마다 한 줄씩 모았어요. 0번은 다섯 개 모두 분류 줄이 없어서 프로그램이 셀 수 없어요. 1번과 2번은 분류가 다섯 개 모두 같아요. 이 리뷰들로는 예시를 넣어도 분류가 달라지지 않았다는 뜻이에요. 그냥 무난했어요가 섞임인지 좋음인지도 프롬프트에 기준이 없어서 모델이 짐작했어요. 이런 리뷰는 사장님이 기준을 정해 지시 칸에 적어요. 달라진 건 까닭이에요. 1번의 무난 중립은 모양이 흔들렸고, 2번의 맛, 가격은 예시를 베꼈어요. 빨간 칸이 그 둘이에요. 이렇게 같은 입력으로 나란히 놓아야 무엇이 나아지고 무엇이 나빠졌는지 보여요. 6강에서는 이걸 숫자로 세요." + RUNN, part=("p6", "비교와 오류"))
 
 CL = fn_src("classify")
 o = d.page("fixed", "6. 비교와 오류", "프롬프트만 바꿔 비교하려고 temperature와 seed를 고정해요")
@@ -301,7 +301,9 @@ for k, (rv, an) in enumerate(X3):
         o.append(t.tag(2, i + 1, f"1번은 {v1lab}", FMT, size=20))
 d.save("no_format", o, "1번 프롬프트에서 출력 형식 칸만 잘라 내고 같은 리뷰 다섯 개를 보냈어요. 역할, 지시, 자료는 그대로예요. 답에서 분류:와 까닭: 이름이 사라지고 낱말만 두 줄 와요. 더 놀라운 건 값이에요. 1번이 섞임으로 고른 리뷰 세 개를 이번에는 모두 좋음이라고 했어요. 첫 리뷰는 좋음, 공간처럼 분류와 까닭이 한 줄에 섞였어요. 출력 형식 칸이 답의 모양만이 아니라 섞임이라는 값을 고를 자리도 보여 주고 있었던 거예요." + RUNN)
 
-COUNT_CODE = 'counts = {"좋음": 0, "나쁨": 0, "섞임": 0}\nfor line in answers.splitlines():\n    if line.startswith("분류:"):\n        counts[line[3:].strip()] += 1\nprint(counts)'
+# src/count.py에서 답을 세는 다섯 줄만 가져와요(위쪽 import와 모델을 부르는 줄은 빼요).
+with open(os.path.join(SRC, "count.py"), encoding="utf-8") as f:
+    COUNT_CODE = "counts = " + f.read().split("\ncounts = ")[1].rstrip("\n")
 
 
 def run_count(answer_lines):
@@ -315,9 +317,12 @@ def run_count(answer_lines):
 
 
 o = d.page("parse", "4. 출력 형식", "분류: 줄이 있어야 프로그램이 개수를 셀 수 있어요")
-c = Code(96, 200, 1728, COUNT_CODE, title="count.py", fs=30, sid="parse")
+c = Code(96, 200, 1728, COUNT_CODE, title="count.py · 뒷부분", fs=30, sid="parse", path="~/llm-cafe")
 o.append(c.html())
 o.append(c.mark(1, 2, 'line.startswith("분류:")', FMT))
+o.append(c.tag(1, 1, "답을 한 줄씩 나눈 리스트로 만들어요", A))
+o.append(c.tag(1, 2, "이 글자로 시작하는 줄이면 참이에요", FMT))
+o.append(c.tag(1, 3, "\"분류:\" 세 글자 뒤를 꺼내 그 칸을 1 올려요", EX))
 ty = 200 + c.h + 30
 rows = [("dim", "# answers = 1번 프롬프트의 답 다섯 개"), ("ok", run_count([l for _, an in V1 for l in an])),
         ("dim", "# answers = 출력 형식을 뺀 답 다섯 개"), ("err", run_count([l for _, an in X3 for l in an])),
@@ -325,7 +330,8 @@ rows = [("dim", "# answers = 1번 프롬프트의 답 다섯 개"), ("ok", run_c
 t = Term(96, ty, 1728, rows, fs=30, title="파이썬", sid="parse")
 o.append(f'<div{rise(2)}>' + t.html() + '</div>')
 o.append(t.box(3, 3, t.rows[3][1], ERR))
-d.save("parse", o, "사장님이 원한 건 좋은 리뷰가 몇 개인지였어요. 이 다섯 줄짜리 코드는 답에서 분류:로 시작하는 줄을 찾아 개수를 세요. 1번 프롬프트의 답을 넣으면 좋음 1, 나쁨 1, 섞임 3이 나와요. 출력 형식을 뺀 답이나 0번의 긴 답을 넣으면 분류: 줄이 없어서 모두 0이에요. 모델의 답은 사람이 아니라 프로그램이 읽을 때가 많아요. 그래서 출력 형식 칸은 프로그램이 읽을 모양을 정하는 칸이에요. 아래 결과는 이 코드를 실제 답에 돌려 찍은 거예요." + RUNN)
+o.append(p(f"position:absolute;left:96px;top:{t.top + t.h + 24}px;width:1728px;font-size:28px;color:{GRAY}", "answers를 만드는 앞의 두 줄까지 담은 전체 코드는 README 실습 5에 있어요."))
+d.save("parse", o, "사장님이 원한 건 좋은 리뷰가 몇 개인지였어요. count.py의 이 다섯 줄은 답에서 분류:로 시작하는 줄을 찾아 개수를 세요. splitlines는 여러 줄 글자를 한 줄씩 나눈 리스트로 만들고, startswith는 줄이 그 글자로 시작하면 True를 돌려줘요. 1번 프롬프트의 답을 넣으면 좋음 1, 나쁨 1, 섞임 3이 나와요. 출력 형식을 뺀 답이나 0번의 긴 답을 넣으면 분류: 줄이 없어서 모두 0이에요. 모델의 답은 사람이 아니라 프로그램이 읽을 때가 많아요. 그래서 출력 형식 칸은 프로그램이 읽을 모양을 정하는 칸이에요. 모델이 분류: 긍정처럼 정하지 않은 값을 쓰면 counts에 긍정 칸이 없어서 KeyError로 멈춰요. 값까지 검사하는 방법은 5강에서 배워요. 아래 결과는 이 코드를 실제 답에 돌려 찍은 거예요." + RUNN)
 
 # =====================================================================================================================
 # part 7: 실제 상황
@@ -335,7 +341,7 @@ MENU = GX.split('MENU = """')[1].split('"""')[0]
 NOTICE = GX.split('NOTICE = """')[1].split('"""')[0]
 
 
-def prompt_card(sid, title, text, out, eyebrow_part, note=None, note_color=A, out_title="모델의 답", fs=25):
+def prompt_card(sid, title, text, out, eyebrow_part, note=None, note_color=A, out_title="모델의 답", fs=25, bad=None):
     o = d.page(sid, eyebrow_part, title)
     c = Code(96, 200, 1100, text, title="프롬프트", lang="txt", fs=fs, sid=sid)
     o.append(c.html())
@@ -345,17 +351,20 @@ def prompt_card(sid, title, text, out, eyebrow_part, note=None, note_color=A, ou
             n += 1
         o.append(c.band(1, i, i + n - 1, PARTC[k], 0.28))
     o.append(p(f"position:absolute;left:1236px;top:210px;font-size:24px;font-weight:700;color:{GRAY}", e(out_title), fade(2)))
+    body = "<br>".join(e(l) for l in out.split("\n") if l.strip())
+    if bad:  # 자료에 없는 말에 빨간 밑줄
+        body = body.replace(e(bad), f'<span style="color:{ERR};border-bottom:5px solid {ERR}">{e(bad)}</span>')
     items = [f'<div{rise(2)} style="box-sizing:border-box;padding:24px 28px;border-radius:16px;background:#FFFFFF;border:3px solid {A}">'
-             + p(f"font-size:33px;line-height:1.5;font-weight:700;color:{INK};word-break:keep-all", "<br>".join(e(l) for l in out.split("\n") if l.strip())) + '</div>']
+             + p(f"font-size:33px;line-height:1.5;font-weight:700;color:{INK};word-break:keep-all", body) + '</div>']
     if note:
         items.append(para("← " + e(note), 4, color=note_color, size=28))
     o.append(stack(1236, 256, 588, items, 24))
     return o, c
 
 
-o, c = prompt_card("x_menu", "메뉴 소개 문구도 네 칸으로 쓰면 지어낸 맛을 막아요", MENU, O("141-04"), "7. 실제 상황", "재료 칸에 있는 흑임자와 라떼만 썼어요")
+o, c = prompt_card("x_menu", "메뉴 소개 문구를 네 칸으로 써도 자료에 없는 말이 나와요", MENU, O("141-04"), "7. 실제 상황", "자료에 없는 말이에요. 차가운 메뉴라면 틀린 문구예요", ERR, bad="따뜻한")
 o.append(c.mark(3, c.find("지어내지 말아요"), "재료에 없는 맛은 지어내지 말아요.", INST))
-d.save("x_menu", o, "네 칸은 분류 말고도 써요. 새 메뉴 흑임자 라떼의 메뉴판 문구를 부탁했어요. 역할은 메뉴판 문구 담당, 지시에는 처음 보는 손님에게 소개하고 재료에 없는 맛은 지어내지 말라고 적었어요. 자료 칸에는 이름, 재료, 가격을 <menu> 태그로 감쌌어요. 출력 형식은 해요체 한 문장, 30자 안이에요. 답은 한 문장으로 왔고, 재료에 없는 맛은 쓰지 않았어요. 복합된이라는 말은 조금 어색하니 사람이 다듬어요. 1강에서 본 것처럼 정답이 없는 문구는 여러 벌 받아 고르는 것도 좋아요." + RUNN, part=("p7", "실제 상황"))
+d.save("x_menu", o, "네 칸은 분류 말고도 써요. 새 메뉴 흑임자 라떼의 메뉴판 문구를 부탁했어요. 역할은 메뉴판 문구 담당, 지시에는 처음 보는 손님에게 소개하고 재료에 없는 맛은 지어내지 말라고 적었어요. 자료 칸에는 이름, 재료, 가격을 <menu> 태그로 감쌌어요. 출력 형식은 해요체 한 문장, 30자 안이에요. 답은 한 문장으로 왔고 흑임자와 라떼는 자료에 있는 말이에요. 그런데 따뜻한은 자료 어디에도 없어요. 지시에는 맛을 지어내지 말라고만 적었고, 온도는 자료에도 지시에도 없었어요. 차갑게 파는 메뉴라면 틀린 문구가 돼요. 모델이 쓴 글은 손님에게 보이기 전에 낱말마다 자료와 견줘 봐요. 복합된이라는 말도 어색하니 사람이 다듬어요. 1강에서 본 것처럼 정답이 없는 문구는 여러 벌 받아 고르는 것도 좋아요." + RUNN, part=("p7", "실제 상황"))
 
 o, c = prompt_card("x_notice", "사장님 메모를 손님 공지로 다듬을 때도 같은 네 칸이에요", NOTICE, O("141-05"), "7. 실제 상황", "\"제공됩니다\"는 해요체가 아니에요", ERR, fs=29)
 o.append(c.mark(3, c.find("그대로 둬요"), "날짜와 시간은 메모 그대로 둬요.", INST))
@@ -394,14 +403,14 @@ d.recap([("누구로서 답할지", "[역할]", "당신은 카페 사장님을 �
          ("할 일과 기준", "[지시]", "좋음, 나쁨, 섞임 중 하나로, 까닭은 낱말 두 개 안", INST),
          ("이번에 다룰 내용", "[자료]", "<review>{review}</review>", DATA),
          ("답의 모양", "[출력 형식]", "분류: (좋음|나쁨|섞임) / 까닭: …", FMT),
-         ("기준을 보여 줄 때", "[예시]", "자료와 겹치지 않게, 종류를 섞어서", EX),
+         ("답 모양을 보여 줄 때", "[예시]", "자료와 겹치지 않게, 종류를 섞어서", EX),
          ("비교할 때", "temperature 0", '"temperature": 0, "seed": 7', SET)],
-        "다음 강의에서는 출력 형식을 부탁이 아니라 Pydantic 클래스로 정해서 모델이 어기지 못하게 해요.",
-        "오늘 쓴 것을 언제 쓰는지로 정리해요. 역할은 누구로서 답할지, 지시는 할 일과 고를 값과 길이예요. 자료는 태그로 감싸서 지시와 나눠요. 출력 형식에는 프로그램이 읽을 칸 이름과 고를 값을 적어요. 말로 설명하기 어려운 기준은 예시로 보여 주되 자료와 겹치지 않게 골라요. 프롬프트끼리 비교할 때는 temperature 0과 같은 seed로 나머지를 고정해요. 다음 강의에서는 출력 형식을 코드로 정해서 모델이 어기지 못하게 해요.")
+        "다음 강의에서는 출력 형식을 부탁하지 않고 Pydantic 클래스로 정해서, 그 모양으로만 답하게 해요.",
+        "오늘 쓴 것을 언제 쓰는지로 정리해요. 역할은 누구로서 답할지, 지시는 할 일과 고를 값과 길이예요. 자료는 태그로 감싸서 지시와 나눠요. 출력 형식에는 프로그램이 읽을 칸 이름과 고를 값을 적어요. 답의 모양은 예시로 보여 주되 자료와 겹치지 않게 골라요. 프롬프트끼리 비교할 때는 temperature 0과 같은 seed로 나머지를 고정해요. 다음 강의에서는 출력 형식을 코드로 정해서 모델이 그 모양으로만 답하게 해요.")
 d.cheatsheet("프롬프트 네 칸과 예시",
              ("네 칸", INST, [("[역할]", "누구로서 답할지"), ("[지시]", "할 일, 고를 값, 길이"), ("[자료]", "이번에 다룰 내용, 태그로 감싸기"),
                             ("[출력 형식]", "칸 이름과 고를 값"), ("<review>…</review>", "자료의 시작과 끝"), ("f-string", "같은 틀에 자료만 바꿔 끼우기")]),
-             ("예시와 비교", EX, [("[예시]", "기준과 답 모양을 보여 줘요"), ("few-shot", "예시를 두세 개 넣는 방법"), ("겹치지 않게", "채점할 문장과 다른 문장으로"),
+             ("예시와 비교", EX, [("[예시]", "답 모양을 보여 줘요"), ("few-shot", "예시를 두세 개 넣는 방법"), ("겹치지 않게", "채점할 문장과 다른 문장으로"),
                                ("종류를 섞어", "좋음, 나쁨, 섞임을 고르게"), ("temperature 0, seed", "프롬프트만 바꿔 비교"), ("system으로 옮기기", "늘 같은 역할과 지시")]),
              "왼쪽은 네 칸과 자료를 감싸는 법, 오른쪽은 예시를 고르고 결과를 비교하는 법이에요. 5강에서는 출력 형식 칸을 코드로 바꿔요.", kw=(330, 330))
 

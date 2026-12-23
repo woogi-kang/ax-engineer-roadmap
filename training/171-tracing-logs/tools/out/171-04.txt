@@ -1,0 +1,10 @@
+== Answer.model_validate_json()
+ValidationError: 1 validation error for Answer
+sources
+  Field required [type=missing, input_value={'answer': '010-1234-5678로 연락드릴게요'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+전화번호가 구간에 남았어요
+
+== parse()
+ValueError: 답이 약속한 모양이 아니에요 (missing)
+전화번호가 구간에 없어요

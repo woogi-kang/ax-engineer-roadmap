@@ -23,7 +23,7 @@ footer {
   text-align: center;
 }
 
-/* 61: 상자 모델 */
+/* 8강: 상자 모델 */
 * {
   box-sizing: border-box;
 }
@@ -64,7 +64,7 @@ footer a {
   color: #ffffff;
 }
 
-/* 62: flex로 가로로 놓기, 63: .menu-list는 grid로 */
+/* 9강: flex로 가로로 놓기, 10강: .menu-list는 grid로 */
 header {
   display: flex;
   justify-content: space-between;
@@ -93,7 +93,7 @@ footer {
   justify-content: space-between;
 }
 
-/* 63: 오늘의 추천은 두 칸, 페이지 틀 */
+/* 10강: 오늘의 추천은 두 칸, 페이지 틀 */
 .pick {
   grid-column: span 2;
 }

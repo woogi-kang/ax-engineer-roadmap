@@ -1,0 +1,331 @@
+{
+  "scenes": [
+    {
+      "scene": "react",
+      "slide": 11,
+      "name": "클릭 한 번 안에서",
+      "title": "qty를 1 올리는 줄이 두 번이면 몇 잔이 될까요?",
+      "why": "버튼을 누른 순간부터 화면이 바뀔 때까지, 코드 한 줄마다 qty와 화면이 어떻게 달라지는지 넘겨 봐요.",
+      "intro": "+2 버튼은 qty를 1 올리는 줄을 두 번 실행해요.",
+      "file": "MenuCard.tsx",
+      "mount": "MenuCard",
+      "code": [
+        "function MenuCard() {",
+        "  const [qty, setQty] = useState(%start%);",
+        "",
+        "  function addTwo() {",
+        "    %add%;",
+        "    %add%;",
+        "    console.log(\"qty:\", qty);",
+        "  }",
+        "",
+        "  return (",
+        "    <div>",
+        "      <p>{qty}잔</p>",
+        "      <button onClick={addTwo}>+2</button>",
+        "    </div>",
+        "  );",
+        "}"
+      ],
+      "read": ["qty"],
+      "view": ["screen", "vars", "queue"],
+      "knobs": [
+        { "id": "add", "label": "두 줄에 적을 코드", "options": [{ "id": "now", "label": "setQty(qty + 1)" }, { "id": "prev", "label": "setQty((prev) => prev + 1)" }] },
+        { "id": "start", "label": "시작 수량", "options": [{ "id": "0", "label": "0잔", "code": "0" }, { "id": "3", "label": "3잔", "code": "3" }] }
+      ],
+      "steps": [
+        {
+          "do": [{ "click": "+2" }],
+          "at": "event",
+          "line": 4,
+          "label": "+2를 한 번 눌러요",
+          "note": "addTwo가 불려요. 이 함수가 보는 qty는 지금 화면을 그릴 때 받은 {qty}잔이에요."
+        },
+        {
+          "at": 5,
+          "label": "첫 번째 줄",
+          "note": { "by": "add", "now": "qty가 {qty}잔이니 거기에 1을 더한 값으로 바꿔 달라는 부탁이 쌓여요. qty는 아직 {qty}잔이에요.", "prev": "값 대신 ‘앞 값에 1을 더해 주세요’라는 계산을 넘겼어요. 부탁이 하나 쌓이고, qty는 아직 {qty}잔이에요." }
+        },
+        {
+          "at": 6,
+          "label": "두 번째 줄",
+          "note": { "by": "add", "now": "여기서 읽은 qty도 {qty}잔이에요. 첫 번째 줄과 똑같은 부탁이 하나 더 쌓였어요.", "prev": "같은 계산이 하나 더 쌓였어요. 이 계산은 첫 번째 계산의 결과를 이어받아요." }
+        },
+        {
+          "at": 7,
+          "label": "console.log",
+          "note": "바꿔 달라고 두 번 부탁한 다음인데 Console에는 {로그}이 찍혔어요. 이번 클릭이 끝날 때까지 qty는 옛값이에요."
+        },
+        {
+          "at": 2,
+          "label": "MenuCard를 다시 불러요",
+          "note": { "by": "add", "now": "클릭이 끝나자 React가 부탁을 차례로 처리해요. 둘 다 같은 값으로 바꿔 달라는 부탁이라 새 qty는 {qty}잔이에요.", "prev": "클릭이 끝나자 React가 계산을 차례로 해요. 앞의 결과를 다음 계산이 받아서 새 qty는 {qty}잔이에요." }
+        },
+        {
+          "at": "commit",
+          "line": 12,
+          "label": "화면이 바뀌어요",
+          "note": "새 qty로 그린 결과가 화면에 옮겨져요. 이제 {qty}잔이 보여요."
+        }
+      ],
+      "predict": { "after": 6 },
+      "cases": [
+        {
+          "set": { "add": "now", "start": "0" },
+          "ask": "두 줄 모두 setQty(qty + 1)이에요. 0잔에서 +2를 한 번 누르면 몇 잔이 보일까요?",
+          "options": ["0잔", "1잔", "2잔"],
+          "answer": "1잔",
+          "expect": { "screen": "1잔" },
+          "why": "두 줄 모두 같은 qty 0을 읽어서 ‘1로 바꿔 주세요’를 두 번 부탁했어요."
+        },
+        {
+          "set": { "add": "prev", "start": "0" },
+          "ask": "두 줄 모두 setQty((prev) => prev + 1)이에요. 0잔에서 +2를 한 번 누르면 몇 잔이 보일까요?",
+          "options": ["0잔", "1잔", "2잔"],
+          "answer": "2잔",
+          "expect": { "screen": "2잔" },
+          "why": "첫 번째 계산이 0을 받아 1을 돌려주고, 두 번째 계산이 그 1을 받아 2를 돌려줘요."
+        },
+        {
+          "set": { "add": "prev", "start": "3" },
+          "ask": "두 줄 모두 setQty((prev) => prev + 1)이에요. 3잔에서 +2를 한 번 누르면 몇 잔이 보일까요?",
+          "options": ["3잔", "4잔", "5잔"],
+          "answer": "5잔",
+          "expect": { "screen": "5잔" },
+          "why": "3을 받아 4, 그 4를 받아 5가 돼요. 시작 수량이 달라도 이어서 더해요."
+        },
+        {
+          "set": { "add": "now", "start": "3" },
+          "ask": "두 줄 모두 setQty(qty + 1)이에요. 3잔에서 +2를 한 번 누르면 몇 잔이 보일까요?",
+          "options": ["3잔", "4잔", "5잔"],
+          "answer": "4잔",
+          "expect": { "screen": "4잔" },
+          "why": "두 줄 모두 qty 3을 읽어서 ‘4로 바꿔 주세요’를 두 번 부탁했어요."
+        }
+      ]
+    },
+    {
+      "scene": "react",
+      "slide": 8,
+      "name": "다시 불리는 함수",
+      "title": "어느 함수가 다시 불리고, 수량은 언제 사라질까요?",
+      "why": "카드의 +를 누를 때와 검색창에 글자를 넣을 때, 어느 함수가 다시 불리는지 견줘 봐요.",
+      "intro": "수량 qty는 카드 네 장에 따로따로 있고, 검색어 keyword는 MenuList에 있어요. 아메리카노 +를 두 번, 모카 +를 한 번 누른 다음 검색해요.",
+      "file": "MenuList.tsx, MenuCard.tsx",
+      "mount": "MenuList",
+      "setup": [
+        "const menus = [{ id: 1, name: \"아메리카노\" }, { id: 2, name: \"라떼\" }, { id: 3, name: \"모카\" }, { id: 4, name: \"녹차\" }];",
+        "type MenuCardProps = { name: string };"
+      ],
+      "code": [
+        "function MenuList() {",
+        "  const [keyword, setKeyword] = useState(\"\");",
+        "  const shown = menus.filter((m) => m.name.includes(keyword));",
+        "",
+        "  return (",
+        "    <section>",
+        "      <input",
+        "        value={keyword}",
+        "        onChange={(e) => setKeyword(e.target.value)}",
+        "      />",
+        "      {shown.map((m) => (",
+        "        <MenuCard key={m.id} name={m.name} />",
+        "      ))}",
+        "    </section>",
+        "  );",
+        "}",
+        "",
+        "function MenuCard({ name }: MenuCardProps) {",
+        "  const [qty, setQty] = useState(0);",
+        "",
+        "  return (",
+        "    <div>",
+        "      {name} {qty}잔",
+        "      <button onClick={() => setQty(qty + 1)}>+</button>",
+        "    </div>",
+        "  );",
+        "}"
+      ],
+      "view": ["comps", "screen"],
+      "foot": "StrictMode를 끄고 센 횟수예요. 개발 서버에서는 StrictMode가 함수를 한 번씩 더 불러 봐서 Console에 같은 줄이 두 번 찍혀요.",
+      "knobs": [
+        { "id": "how", "label": "검색창에 ‘모’를 넣는 방법", "options": [{ "id": "paste", "label": "붙여 넣기" }, { "id": "keys", "label": "자판으로 치기" }] }
+      ],
+      "steps": [
+        {
+          "do": [{ "click": "+", "in": "아메리카노" }, { "click": "+", "in": "아메리카노" }],
+          "at": "end",
+          "line": 24,
+          "label": "아메리카노 +를 두 번 눌러요",
+          "note": "qty는 아메리카노 카드의 state예요. 누를 때마다 그 카드의 함수만 다시 불려요."
+        },
+        {
+          "do": [{ "click": "+", "in": "모카" }],
+          "at": "end",
+          "line": 24,
+          "label": "모카 +를 한 번 눌러요",
+          "note": "이번에는 모카 카드만 다시 불려요. MenuList와 다른 카드는 가만히 있어요."
+        },
+        {
+          "only": { "how": "paste" },
+          "do": [{ "type": "모" }],
+          "at": "end",
+          "line": 9,
+          "label": "‘모’를 붙여 넣어요",
+          "note": "keyword는 MenuList의 state라서 MenuList가 다시 불리고, 그 안에 남은 모카 카드도 같이 불려요. 모카의 수량은 그대로예요. 화면에서 빠진 세 카드는 수량까지 사라져요."
+        },
+        {
+          "only": { "how": "keys" },
+          "do": [{ "type": "ㅁ" }],
+          "at": "end",
+          "line": 11,
+          "label": "‘모’를 치려고 ‘ㅁ’을 눌러요",
+          "note": "이름에 낱글자 ‘ㅁ’이 든 메뉴는 없어요. 그래서 카드 네 장이 모두 화면에서 빠지고, 카드마다 있던 수량도 사라져요."
+        },
+        {
+          "only": { "how": "keys" },
+          "do": [{ "type": "모" }],
+          "at": "end",
+          "line": 11,
+          "label": "이어서 ‘ㅗ’를 눌러 ‘모’가 돼요",
+          "note": "이름에 ‘모’가 든 모카 카드가 다시 보여요. 아까 그 카드가 아니라 새로 만든 카드라서 0잔부터예요."
+        }
+      ],
+      "predict": { "after": 3 },
+      "again": {
+        "do": [{ "type": "" }],
+        "at": "end",
+        "line": 11,
+        "label": "검색어를 지워요",
+        "note": {
+          "by": "how",
+          "paste": "MenuList와 카드 네 장이 모두 불려요. 화면에 계속 있던 모카만 1잔이고, 빠졌다가 돌아온 카드는 새로 생겨서 0잔이에요.",
+          "keys": "네 카드가 다시 보이지만 모두 0잔이에요. 화면에서 빠졌다가 돌아온 카드는 처음 만든 카드와 같아요."
+        }
+      },
+      "cases": [
+        {
+          "set": { "how": "paste" },
+          "ask": "검색창에 ‘모’를 붙여 넣으면 어떤 함수가 다시 불릴까요?",
+          "options": ["MenuList만", "모카 카드만", "MenuList와 모카 카드"],
+          "answer": "MenuList와 모카 카드",
+          "expect": { "calls": { "MenuList만": ["MenuList"], "모카 카드만": ["MenuCard 모카"], "MenuList와 모카 카드": ["MenuList", "MenuCard 모카"] } },
+          "why": "state가 바뀐 MenuList가 다시 불리면 그 안에서 그리는 카드도 따라 불려요.",
+          "again": {
+            "ask": "검색어를 지우면 2잔이던 아메리카노는 몇 잔으로 보일까요?",
+            "options": ["0잔", "2잔"],
+            "answer": "0잔",
+            "expect": { "rows": { "0잔": ["아메리카노 0잔", "라떼 0잔", "모카 1잔", "녹차 0잔"], "2잔": ["아메리카노 2잔", "라떼 0잔", "모카 1잔", "녹차 0잔"] } },
+            "why": "카드가 화면에서 빠질 때 그 카드의 qty도 버려졌어요. 수량을 지키려면 qty를 카드가 아니라 부모에 둬야 해요. React 10강에서 옮겨요."
+          }
+        },
+        {
+          "set": { "how": "keys" },
+          "after": 4,
+          "ask": "검색창에 ‘모’를 자판으로 치면 1잔이던 모카는 몇 잔으로 보일까요?",
+          "options": ["0잔", "1잔"],
+          "answer": "0잔",
+          "expect": { "screen": "모카 0잔" },
+          "why": "‘ㅁ’이 들어간 순간 모카 카드도 화면에서 빠졌어요. 그때 1잔이 사라졌고, 돌아온 카드는 0잔에서 다시 시작해요.",
+          "again": {
+            "ask": "검색어를 지우면 네 카드의 수량은 어떻게 보일까요?",
+            "options": ["아메리카노만 2잔", "모두 0잔"],
+            "answer": "모두 0잔",
+            "expect": { "rows": { "아메리카노만 2잔": ["아메리카노 2잔", "라떼 0잔", "모카 0잔", "녹차 0잔"], "모두 0잔": ["아메리카노 0잔", "라떼 0잔", "모카 0잔", "녹차 0잔"] } },
+            "why": "네 카드 모두 화면에서 한 번 빠졌어요. 수량을 지키려면 qty를 부모에 둬야 해요. React 10강에서 옮겨요."
+          }
+        }
+      ]
+    },
+    {
+      "scene": "react",
+      "slide": 21,
+      "name": "useEffect의 차례",
+      "title": "검색 목록과 탭 제목은 어느 쪽이 먼저 바뀔까요?",
+      "why": "검색어 하나로 목록도 거르고 탭 제목도 바꾸는 코드예요. 무엇이 언제 바뀌는지 나눠서 봐요.",
+      "intro": "검색창이 비어 있어서 메뉴 네 개가 보이고, 탭 제목은 ‘우리 카페’예요. 이제 ‘모’를 붙여 넣어요.",
+      "file": "MenuList.tsx",
+      "mount": "MenuList",
+      "setup": [
+        "const menus = [{ id: 1, name: \"아메리카노\" }, { id: 2, name: \"라떼\" }, { id: 3, name: \"모카\" }, { id: 4, name: \"녹차\" }];"
+      ],
+      "code": [
+        "function MenuList() {",
+        "  const [keyword, setKeyword] = useState(\"\");",
+        "  const shown = menus.filter((m) => m.name.includes(keyword));",
+        "",
+        "  useEffect(() => {",
+        "    document.title = keyword ? `${keyword} 찾는 중 - 우리 카페` : \"우리 카페\";",
+        "  }, %deps%);",
+        "",
+        "  return (",
+        "    <section>",
+        "      <input",
+        "        value={keyword}",
+        "        onChange={(e) => setKeyword(e.target.value)}",
+        "      />",
+        "      {shown.map((m) => (",
+        "        <p key={m.id}>{m.name}</p>",
+        "      ))}",
+        "    </section>",
+        "  );",
+        "}"
+      ],
+      "read": ["keyword", "shown.length"],
+      "view": ["screen", "vars"],
+      "foot": "순서를 보려고 나눈 단계예요. 실제로는 목록과 탭 제목이 거의 동시에 바뀌어 보여요.",
+      "knobs": [
+        { "id": "deps", "label": "useEffect의 대괄호", "options": [{ "id": "keyword", "label": "[keyword]" }, { "id": "empty", "label": "[]" }] }
+      ],
+      "steps": [
+        {
+          "do": [{ "type": "모" }],
+          "at": 2,
+          "label": "검색창에 ‘모’를 붙여 넣어요",
+          "note": "onChange가 setKeyword를 불러서 MenuList가 다시 불려요. 새 keyword는 {keyword}예요."
+        },
+        {
+          "at": 3,
+          "label": "찾은 메뉴를 계산해요",
+          "note": "그리는 동안 filter가 바로 돌아요. 이름에 ‘모’가 든 메뉴는 {shown.length}개예요. 화면은 아직 그대로예요."
+        },
+        {
+          "at": "commit",
+          "line": 16,
+          "label": "화면이 바뀌어요",
+          "note": { "by": "deps", "keyword": "React가 화면에서 세 메뉴를 뺐어요. useEffect는 아직 돌지 않아서 탭 제목은 ‘우리 카페’예요.", "empty": "React가 화면에서 세 메뉴를 뺐어요. 탭 제목은 ‘우리 카페’예요." }
+        },
+        {
+          "at": "end",
+          "line": { "by": "deps", "keyword": 6, "empty": 7 },
+          "label": "useEffect 차례예요",
+          "note": {
+            "by": "deps",
+            "keyword": "화면을 고친 다음 useEffect가 돌아요. 대괄호의 keyword가 바뀌었으니 탭 제목도 바뀌어요.",
+            "empty": "대괄호가 비어 있어서 안의 코드가 다시 돌지 않아요. 처음 한 번 돈 것이 전부라 탭 제목이 그대로예요."
+          }
+        }
+      ],
+      "predict": { "after": 3 },
+      "cases": [
+        {
+          "set": { "deps": "keyword" },
+          "ask": "화면의 목록이 모카 하나로 바뀐 바로 그때, 탭 제목은 무엇일까요?",
+          "options": ["우리 카페", "모 찾는 중 - 우리 카페"],
+          "answer": "우리 카페",
+          "expect": { "title": "우리 카페" },
+          "why": "useEffect는 화면을 고친 다음에 돌아요. 목록이 먼저, 탭 제목이 나중이에요."
+        },
+        {
+          "set": { "deps": "empty" },
+          "after": 4,
+          "ask": "대괄호가 비어 있어요. ‘모’를 붙여 넣고 모두 끝난 뒤 탭 제목은 무엇일까요?",
+          "options": ["우리 카페", "모 찾는 중 - 우리 카페"],
+          "answer": "우리 카페",
+          "expect": { "title": "우리 카페" },
+          "why": "빈 대괄호는 처음 한 번만 돌아요. 목록은 바뀌어도 탭 제목은 처음 그대로예요."
+        }
+      ]
+    }
+  ]
+}

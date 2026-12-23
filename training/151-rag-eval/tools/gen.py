@@ -5,7 +5,7 @@ the measure in two (찾기, 답하기). Part 2 builds the eval set: customer wor
 manual wording (distance to the gold chunk), and gold chunks a person picks. Part 3 counts 1등 and 3등 안 for the
 vector and the mixed search, and shows that the same 16/17 hides different misses. Part 4 counts sources, "없음" and
 grounding with an LLM judge, opens the judge's own reasons and lays the 20 results out as tiles. Part 5 re-reads the
-judge's four "아니요", the two "found but 없음" and the five answers with "sources:" inside. Part 6 changes one line of
+judge's four "아니요", counts correctness apart from grounding (src/runs.py), then the two "found but 없음" and the five answers with "sources:" inside. Part 6 changes one line of
 the prompt and measures again: what got fixed, what stayed, where the judge wobbled. Part 7 grows the eval set from
 real misses and runs it before every release.
 
@@ -98,7 +98,7 @@ for k, (lab, val, col) in enumerate((("3등 안에 정답", "17/17", "#8FB3FF"),
     art.append(p(f"position:absolute;left:1120px;top:{y}px;width:300px;font-size:30px;font-weight:700;color:#BFC6D4;white-space:nowrap", e(lab), rise(1 + k // 2) + DELAY(k * 80)))
     art.append(p(f"position:absolute;left:1440px;top:{y - 10}px;font-family:{MONO};font-size:52px;font-weight:700;color:{col};white-space:nowrap", e(val), rise(1 + k // 2) + DELAY(k * 80)))
 d.cover(["질문 20개로", "RAG 재기"], ["찾기와 답하기를 따로 세고,", "한 줄 고친 뒤 다시 재요"], art,
-        "오늘은 RAG가 얼마나 잘 되는지 숫자로 재요. 5강과 6강에서는 질문 몇 개를 돌려 보고 잘 되네라고 했어요. 오른쪽 숫자 네 개가 질문 20개로 잰 실제 결과예요. 찾기는 17개 모두 3등 안에 정답 조각이 들었고, 출처는 17개 중 15개, 근거는 15개 중 11개가 맞았어요. 확인 필요가 걸린 답도 20개 중 5개예요. 오늘 이 숫자를 만드는 법과, 숫자를 보고 한 줄 고친 뒤 다시 재는 법을 배워요.")
+        "오늘은 RAG가 얼마나 잘 되는지 숫자로 재요. 5강과 6강에서는 질문 몇 개를 돌려 보고 잘 되네라고 했어요. 오른쪽 숫자 네 개가 질문 20개로 잰 실제 결과예요. 찾기는 17개 모두 3등 안에 정답 조각이 들었고, 출처는 17개 중 15개, 모델 심판은 15개 중 11개에 근거가 있다고 봤어요. 확인 필요가 걸린 답도 20개 중 5개예요. 오늘 이 숫자를 만드는 법과, 숫자를 보고 한 줄 고친 뒤 다시 재는 법을 배워요.")
 
 # =====================================================================================================================
 # part 1: 들어가기
@@ -123,11 +123,11 @@ o.append(nbox(936, 330, 380, 150, "answer()", A, "답과 출처", order=2, fs=32
 o.append(f'<div{rise(3)} style="position:absolute;left:476px;top:560px;width:380px;box-sizing:border-box;padding:20px 24px;border-radius:14px;border:3px dashed {SC}">'
          + p(f"font-size:28px;font-weight:700;color:{SC}", "찾기 재기") + p(f"margin-top:6px;font-size:24px;line-height:1.45;color:{INK};word-break:keep-all", "정답 조각이 1등인가, 3등 안인가") + '</div>')
 o.append(f'<div{rise(4)} style="position:absolute;left:936px;top:560px;width:888px;box-sizing:border-box;padding:20px 24px;border-radius:14px;border:3px dashed {SC}">'
-         + p(f"font-size:28px;font-weight:700;color:{SC}", "답하기 재기") + p(f"margin-top:6px;font-size:24px;line-height:1.45;color:{INK};word-break:keep-all", "출처에 정답 조각이 있나, 없는 질문에 '없음'이라 했나, 답의 내용이 자료에 있나") + '</div>')
+         + p(f"font-size:28px;font-weight:700;color:{SC}", "답하기 재기") + p(f"margin-top:6px;font-size:24px;line-height:1.45;color:{INK};word-break:keep-all", "출처에 정답 조각이 있나, 없는 질문에 '없음'이라 했나, 답의 내용이 자료에 있나, 질문의 정답인가") + '</div>')
 o.append(arrow(666, 486, 666, 552, SC, 3, 4, 14, dash=True))
 o.append(arrow(1126, 486, 1126, 552, SC, 4, 4, 14, dash=True))
 o.append(caption(800, "답이 틀렸을 때 조각을 못 찾아서인지, 찾았는데 잘못 썼는지에 따라 고칠 파일이 달라요.", 5))
-d.save("split", o, "RAG는 찾기와 답하기 두 단계예요. 그래서 재는 것도 둘로 나눠요. 찾기는 search()가 돌려준 조각 3개 안에 사람이 정한 정답 조각이 들었는지 세요. 답하기는 answer()의 결과가 정답 조각을 출처로 달았는지, 없는 질문에 없음이라고 했는지, 답의 내용이 자료에만 기댔는지 세요. 답이 틀렸을 때 찾기 숫자가 낮으면 6강의 검색 장치를, 찾기는 맞는데 답하기가 틀리면 5강의 프롬프트를 고쳐요. 하나로만 재면 어디를 고칠지 몰라요.")
+d.save("split", o, "RAG는 찾기와 답하기 두 단계예요. 그래서 재는 것도 둘로 나눠요. 찾기는 search()가 돌려준 조각 3개 안에 사람이 정한 정답 조각이 들었는지 세요. 답하기는 answer()의 결과가 정답 조각을 출처로 달았는지, 없는 질문에 없음이라고 했는지, 답의 내용이 자료에만 기댔는지, 질문의 정답이 맞는지 세요. 답이 틀렸을 때 찾기 숫자가 낮으면 6강의 검색 장치를, 찾기는 맞는데 답하기가 틀리면 5강의 프롬프트를 고쳐요. 하나로만 재면 어디를 고칠지 몰라요.")
 
 # =====================================================================================================================
 # part 2: 평가셋 만들기
@@ -185,7 +185,7 @@ o.append(lspot_off(5))
 d.save("search_code", o, "찾기 재기 함수예요. 정답이 빈 글자인 없는 질문 셋은 찾기에서 빼서 17개만 세요. 각 질문을 찾기 함수 find에 넣고, 돌려받은 조각 3개의 이름을 found 리스트로 만들어요. found의 첫 칸이 정답이면 1등, found 안에 정답이 있으면 3등 안이에요. 1등이 아닌 질문은 따로 모아 뒀다가 끝에 찍어요. 숫자만 보지 않고 틀린 질문을 꼭 열어 보려고요. find 자리에 4강의 뜻으로 찾기와 6강의 섞어 찾기를 번갈아 넣어요.", part=("p3", "찾기 재기"))
 
 o = d.page("search_run", "3. 찾기 재기", "두 방법 모두 1등 16/17, 3등 안 17/17이에요")
-t = Term(96, 200, 1728, [("cmd", "uv run eval_search.py")] + out_rows(O("151-01")), fs=28, lh=1.65, title="터미널", sid="search_run")
+t = Term(96, 200, 1728, [("cmd", "uv run src/eval_search.py")] + out_rows(O("151-01")), fs=28, lh=1.65, title="터미널", sid="search_run")
 o.append(t.html())
 for k in range(2):
     i = t.find("1등이 정답", k)
@@ -215,7 +215,7 @@ o.append(arrow(960, 398, 960, 490, A, 2, 5, 16))
 o.append(p(f"position:absolute;left:96px;top:506px;width:1728px;box-sizing:border-box;padding:32px 36px;border-radius:14px;background:#FFFFFF;border:3px solid {A};font-size:36px;line-height:1.5;color:{INK}",
            e("answer(): " + [r for r in R2 if r[0].startswith("도장")][0][1] + "  ·  " + [r for r in R2 if r[0].startswith("도장")][0][2]), rise(2)))
 o.append(caption(700, "answer()는 조각 3개를 모두 넘겨서, 2등에 있던 정답으로 맞게 답했어요. 그래서 3등 안 숫자가 더 중요해요.", 3))
-d.save("recall3", o, "뜻으로 찾기가 1등을 놓친 도장 질문을 따라가 봐요. 정답 points.md#1은 2등이었어요. 5강의 answer()는 조각 3개를 모두 프롬프트에 넣으니, 정답 조각도 모델에게 넘어가요. 실제로 답하기 평가에서 이 질문은 도장 10개를 모으면 아메리카노 한 잔을 무료로 드린다고 맞게 답하고 출처도 맞았어요. 그래서 RAG의 찾기에서는 1등보다 넘겨주는 개수 안에 드는지가 더 중요해요. 이 숫자를 recall@3이라고도 불러요." + RUNN)
+d.save("recall3", o, "뜻으로 찾기가 1등을 놓친 도장 질문을 따라가 봐요. 정답 points.md#1은 2등이었어요. 5강의 answer()는 조각 3개를 모두 프롬프트에 넣으니, 정답 조각도 모델에게 넘어가요. 실제로 답하기 평가에서 이 질문은 도장 10개를 모으면 아메리카노 한 잔을 무료로 드린다고 맞게 답하고 출처도 맞았어요. 그래서 RAG의 찾기에서는 1등보다 넘겨주는 개수 안에 드는지가 더 중요해요. 이 숫자를 recall@3이라고도 불러요. recall은 정답 조각들 가운데 찾은 비율이에요. 여기서는 정답 조각이 하나라 들었나와 같고, 정답이 둘인 질문에서 하나만 찾으면 0.5예요." + RUNN)
 
 # =====================================================================================================================
 # part 4: 답하기 재기
@@ -243,20 +243,20 @@ o.append(c.mark(2, c.find("아래 [답]의 내용이"), "자료에 없는 내용
 o.append(c.mark(3, c.find("말투나 표현이"), "말투나 표현이 달라도 뜻이 같으면", A))
 o.append(c.tag(3, c.find("말투나 표현이"), "너무 엄격하지 않게", A))
 o.append(why("답 20개를 사람이 매뉴얼과 하나하나 맞춰 보기 어려워서 판정을 모델에게 맡겨요", 4))
-d.save("judge_code", o, "근거 판정은 답의 뜻이 자료에 있는지 봐야 해서 check() 같은 규칙으로 적기 어려워요. 그래서 모델에게 맡겨요. 이걸 LLM 심판이라고 해요. judge()는 찾은 조각 3개를 자료로, 모델의 답을 답 칸에 넣고, 자료에 없는 내용이 하나라도 있으면 아니요로 판정하라고 해요. 둘째 줄은 말투만 다른 답까지 틀렸다고 하지 않게 넣었어요. 판정은 Literal로 예와 아니요 둘만 받고, reason 칸에 이유를 받아요. 답할 때와 같은 4B 모델을 심판으로 써요.")
+d.save("judge_code", o, "근거 판정은 답의 뜻이 자료에 있는지 봐야 해서 check() 같은 규칙으로 적기 어려워요. 그래서 모델에게 맡겨요. 이걸 LLM 심판이라고 해요. judge()는 찾은 조각 3개를 자료로, 모델의 답을 답 칸에 넣고, 자료에 없는 내용이 하나라도 있으면 아니요로 판정하라고 해요. 둘째 줄은 말투만 다른 답까지 틀렸다고 하지 않게 넣었어요. judge()는 질문을 받지 않아요. 그래서 자료에 적힌 말인지만 보고, 질문에 맞는 답인지는 몰라요. 판정은 Literal로 예와 아니요 둘만 받고, reason 칸에 이유를 받아요. 답할 때와 같은 4B 모델을 심판으로 써요.")
 
 o = d.page("judge_reason", "4. 답하기 재기", "이유를 읽어 보면 심판도 판정과 이유가 엇갈려요")
-t = Term(96, 196, 1728, out_rows(O("151-05")), fs=26, lh=1.6, title="출력 · 151-02의 두 답을 judge()에 다시 넘김", sid="judge_reason")
+t = Term(96, 196, 1728, out_rows(O("151-05")), fs=26, lh=1.6, title="출력 · 아니요를 받은 두 답을 judge()에 다시 넘김", sid="judge_reason")
 o.append(t.html())
 i = t.find("판정:", 0)
 o.append(t.mark(1, i, t.rows[i][1].split(": ")[1], ERR))
-o.append(t.tag(1, i, "151-02에서는 아니요였어요", ERR))
+o.append(t.tag(1, i, "첫 번째 평가에서는 아니요였어요", ERR))
 o.append(t.mark(2, t.find("의미가 같아"), "의미가 같아", ERR))
 i = t.find("판정:", 1)
 o.append(t.mark(3, i, t.rows[i][1].split(": ")[1], SC))
 o.append(t.box(4, t.find("'예'이어야"), "'예'이어야", ERR, pad=5, width=4))
 o.append(caption(196 + t.h + 40, "판정만 세면 이런 일이 안 보여요. 심판 숫자는 한 번 돌린 값으로 믿지 말고, 이유를 몇 개 읽어요.", 5))
-d.save("judge_reason", o, "151-02에서 아니요를 받은 두 답을 같은 judge()에 다시 넘기고 이유 칸까지 찍었어요. 첫째는 아침 10시에 연다는 답이에요. 평일은 8시라 틀린 답인데, 이번에는 예를 받았어요. 이유를 보면 주말 시간 10시와 의미가 같다고 하면서 평일이라는 점을 놓쳤어요. 둘째 답은 판정은 아니요인데, 이유의 끝에서는 정확한 판단은 예여야 한다고 스스로 말해요. 같은 설정으로 돌렸는데도 판정이 바뀌고, 판정과 이유가 엇갈렸어요. 4B 모델 심판이 이 정도로 흔들린다는 걸 알고 숫자를 봐야 해요." + RUNN)
+d.save("judge_reason", o, "첫 번째 평가에서 아니요를 받은 두 답을 같은 judge()에 다시 넘기고 이유 칸까지 찍었어요. 첫째는 아침 10시에 연다는 답이에요. 평일은 8시라 틀린 답인데, 이번에는 예를 받았어요. 이유를 보면 자료의 주말 시간 10시와 의미가 같다고 해요. judge()는 질문을 받지 않으니 평일 시간을 물었다는 것을 몰라요. 자료에 적힌 말인지만 보면 예라고 할 수 있어요. 그래서 질문의 정답인지는 다음 파트에서 따로 세요. 둘째 답은 판정은 아니요인데, 이유의 끝에서는 정확한 판단은 예여야 한다고 스스로 말해요. 같은 설정으로 돌렸는데도 판정이 바뀌고, 판정과 이유가 엇갈렸어요. 4B 모델 심판이 이 정도로 흔들린다는 걸 알고 숫자를 봐야 해요." + RUNN)
 
 o = d.page("ans_grid", "4. 답하기 재기", "20개 답을 한 판에 놓으면 실수가 어디 몰렸는지 보여요")
 for k, r in enumerate(R2):
@@ -268,20 +268,40 @@ for k, r in enumerate(R2):
                      f'font-size:22px;font-weight:700;color:{ERR if (("X" in m) or ("아니요" in m) or ("확인" in m)) else A};white-space:nowrap">{e(m.split("(")[0])}</span>' for m in marks_)
     o.append(f'<div{fade(1)}{DELAY(k * 30)} style="position:absolute;left:{x}px;top:{y}px;width:412px;height:136px;box-sizing:border-box;padding:0 14px;display:flex;flex-direction:column;justify-content:center;border-radius:12px;background:#FFFFFF;border:{3 if bad else 2}px solid {border}">'
              + p(f"font-size:23px;font-weight:700;line-height:1.35;color:{INK};white-space:nowrap;overflow:hidden;text-overflow:ellipsis", e(r[0])) + f'<div>{chips_}</div></div>')
-d.save("ans_grid", o, "151-02의 20개 결과를 질문 순서대로 한 칸씩 놓았어요. 빨간 테두리는 하나라도 문제가 있는 답이에요. 출처 X 둘은 노트북과 예약금 질문이에요. 근거 아니요 넷은 영업시간, 첫 월요일, 아몬드, 강아지 질문이에요. 확인 필요 다섯은 모두 답 글자에 sources가 섞인 답이에요. 매뉴얼에 없는 마지막 세 질문은 모두 통과했어요. 다음 파트에서 빨간 칸을 사람이 하나씩 다시 읽어요." + RUNN)
+d.save("ans_grid", o, "첫 번째 평가의 20개 결과를 질문 순서대로 한 칸씩 놓았어요. 빨간 테두리는 하나라도 문제가 있는 답이에요. 출처 X 둘은 노트북과 예약금 질문이에요. 근거 아니요 넷은 영업시간, 첫 월요일, 아몬드, 강아지 질문이에요. 확인 필요 다섯은 모두 답 글자에 sources가 섞인 답이에요. 매뉴얼에 없는 마지막 세 질문은 모두 통과했어요. 다음 파트에서 빨간 칸을 사람이 하나씩 다시 읽어요." + RUNN)
 
 # =====================================================================================================================
 # part 5: 심판 다시 보기
 # =====================================================================================================================
 o = d.page("judge_four", "5. 심판 다시 보기", "심판의 '아니요' 넷 중 진짜 틀린 답은 하나예요")
-rows_ = [["아침 몇 시에 열어요?", "아침 10시에 열어요", "심판이 맞아요. 평일은 8시예요"],
+rows_ = [["아침 몇 시에 열어요?", "아침 10시에 열어요", "틀린 답이에요. 평일은 8시, 10시는 주말이에요"],
          ["아몬드 들어간 메뉴 있어요?", "아몬드 쿠키에는 아몬드가 들어 있어요", "심판이 엄격했어요. 매뉴얼은 \"견과류\""],
-         ["강아지 데려가도 돼요?", "네, 강아지 데려가도 돼요. 1층 테라스에서만…", "반쯤 맞아요. \"네\"만 들으면 2층도 되는 줄 알아요"],
+         ["강아지 데려가도 돼요?", "네, 강아지 데려가도 돼요. 1층 테라스에서만…", "맞는 답이에요. \"네\"만 들으면 오해할 수 있어요"],
          ["이번 달 첫 월요일에 가도 돼요?", "아니요, 정기 휴무예요", "심판이 틀렸어요. 답 끝에 sources:가 섞였을 뿐"]]
 o.append(table(96, 200, 1728, [("질문", 480), ("답 (줄임)", 600), ("사람이 본 판정", 648)], rows_, fs=26, rowh=118,
                colors={(0, 2): ERR, (1, 2): SC, (2, 2): SC, (3, 2): A}, attrs=STAGGER(1, 100)))
-o.append(caption(200 + table_h(rows_, 118) + 40, "심판 숫자 11/15를 그대로 믿지 말고, 심판이 고른 몇 개만 사람이 읽어요. 20개를 다 읽는 것보다 훨씬 빨라요.", 2))
-d.save("judge_four", o, "심판이 근거 아니요라고 한 넷을 사람이 다시 읽었어요. 영업시간 답은 정말 틀렸어요. 모델이 주말 시간 10시를 평일처럼 말했어요. 아몬드 답은 매뉴얼이 견과류라고 쓴 걸 아몬드라고 바꿔 말했을 뿐이라 틀린 말은 아니에요. 강아지 답은 네로 시작해서 2층도 되는 줄 알 수 있으니 반쯤 맞아요. 첫 월요일 답은 내용이 맞는데 sources 글자가 섞여서 심판이 틀리게 본 것 같아요. 넷 중 하나는 진짜 틀림, 둘은 판단이 갈림, 하나는 심판의 실수예요. 표의 판정은 사람이 151-02를 읽고 쓴 거예요.", part=("p5", "심판 다시 보기"))
+o.append(caption(200 + table_h(rows_, 118) + 40, "'아니요'는 모두 읽고, '예'를 받은 답도 몇 개 섞어 읽어요. 심판이 놓친 틀린 답은 '예' 쪽에 숨어 있어요.", 2))
+d.save("judge_four", o, "심판이 근거 아니요라고 한 넷을 사람이 다시 읽었어요. 영업시간 답은 정말 틀렸어요. 모델이 주말 시간 10시를 평일처럼 말했어요. 아몬드 답은 매뉴얼이 견과류라고 쓴 걸 아몬드라고 바꿔 말했을 뿐이라 틀린 말은 아니에요. 강아지 답은 맞지만 네로 시작해서 2층도 되는 줄 알 수 있어요. 첫 월요일 답은 내용이 맞는데 sources 글자가 섞여서 심판이 틀리게 본 것 같아요. 넷 중 진짜 틀린 답은 하나예요. 아니요만 읽으면 심판이 예라고 잘못 본 답은 아무도 못 보니, 예를 받은 답도 몇 개는 섞어 읽어요. 표의 판정은 사람이 첫 번째 평가 결과를 읽고 쓴 거예요.", part=("p5", "심판 다시 보기"))
+
+o = d.page("right", "5. 심판 다시 보기", "자료에 적힌 말이어도 질문의 정답이 아닐 수 있어요")
+ANS = [l for l in src_lines("eval_set.py", "ANSWERS = {", "}").split("\n")[1:4]]
+c = Code(96, 196, 1728, "ANSWERS = {   # 사람이 적은 짧은 정답\n" + "\n".join(ANS) + "\n    ...", title="eval_set.py", fs=26, lh=1.6, sid="right")
+o.append(c.html())
+o.append(c.mark(1, 2, '"오전 8시", "아침 8시"', A))
+o.append(c.tag(1, 2, "\"8시\"만 적으면 \"오후 8시\"도 걸려요", ERR))
+R6 = O("151-06").split("\n")
+cell = lambda label, kind: next(l for l in R6 if l.startswith(f"근거 {label}")).split(f"정답 {kind} ")[1].split(",")[0]  # noqa: E731
+top = 196 + c.h + 56
+for k, (lab, col) in enumerate((("정답 O", A), ("정답 X", ERR))):
+    o.append(p(f"position:absolute;left:{560 + k * 420}px;top:{top}px;width:380px;text-align:center;font-size:32px;font-weight:700;color:{col}", e(lab)))
+for j, label in enumerate(("예", "아니요")):
+    y = top + 60 + j * 150
+    o.append(p(f"position:absolute;left:96px;top:{y + 42}px;width:430px;font-size:32px;font-weight:700;color:{INK}", e(f"심판이 근거 {label}")))
+    for k, kind in enumerate(("O", "X")):
+        danger = label == "예" and kind == "X"
+        o.append(f'<div{rise(2 if not danger else 3)} style="position:absolute;left:{560 + k * 420}px;top:{y}px;width:380px;height:130px;box-sizing:border-box;border-radius:14px;background:#FFFFFF;border:{4 if danger else 2}px solid {ERR if danger else LINE};display:flex;align-items:center;justify-content:center;font-family:{MONO};font-size:56px;font-weight:700;color:{ERR if kind == "X" else A}">{e(cell(label, kind))}</div>')
+o.append(p(f"position:absolute;left:1400px;top:{top + 70}px;width:424px;font-size:28px;line-height:1.5;font-weight:700;color:{ERR};word-break:keep-all", "심판이 통과시킨 틀린 답이 들어갈 칸이에요. '예'도 섞어 읽어야 보여요.", rise(3)))
+d.save("right", o, "근거와 정답은 다른 숫자예요. 근거는 자료에 적힌 말인지, 정답은 질문에 맞는 답인지예요. 아침 10시는 주말 시간으로 자료에 적혀 있지만, 평일 시간을 물은 질문에는 틀린 답이에요. 그래서 질문마다 사람이 짧은 정답을 적어 두고, 답에 그 말이 들었는지 세요. runs.py가 이 일을 해요. 8시만 적으면 오후 8시에도 걸리니 오전 8시처럼 길게 적어요. 아래 표는 심판과 짧은 정답을 맞춰 본 거예요. 없음이 아닌 답 15개 중 12개에서 둘이 같은 쪽을 가리켰어요. 근거 예, 정답 X 칸은 이번에 0개지만, 앞에서 본 것처럼 아침 10시가 예를 받으면 1개가 돼요. 심판이 통과시킨 틀린 답이라 가장 위험한 칸이에요." + RUNN)
 
 o = d.page("found_none", "5. 심판 다시 보기", "정답 조각을 찾았는데도 '없음'으로 답한 질문이 둘이에요")
 items = []
@@ -294,7 +314,7 @@ d.save("found_none", o, "출처 X를 받은 두 질문이에요. 찾기 평가�
 
 o = d.page("mixed", "5. 심판 다시 보기", "가장 많은 실수는 답 글자에 섞인 sources: 다섯 개예요")
 mix = [f"{r[0]} | {r[1]}" for r in R2 if "확인 필요" in r[2]]
-t = Term(96, 196, 1728, out_rows("\n".join(mix)), fs=25, lh=2.2, title="151-02에서 확인 필요가 붙은 줄", sid="mixed")
+t = Term(96, 196, 1728, out_rows("\n".join(mix)), fs=25, lh=2.2, title="첫 번째 평가에서 확인 필요가 붙은 줄", sid="mixed")
 o.append(t.html())
 for i in range(len(t.rows)):
     if "sources:" in t.rows[i][1]:
@@ -308,15 +328,15 @@ d.save("mixed", o, "check()가 확인 필요를 붙인 다섯 답을 모았어�
 # part 6: 고치고 다시 재기
 # =====================================================================================================================
 FIX = "- 답에 쓴 자료의 id를 sources에 모두 적어요.\n- 답에 쓴 자료의 id를 sources에 모두 적어요. answer에는 손님에게 할 말만 쓰고 id는 적지 않아요."
-o = d.page("fix", "6. 고치고 다시 재기", "지시 칸의 한 줄만 바꿔요")
+o = d.page("fix", "6. 고치고 다시 재기", "흔들리는 폭을 먼저 재고, 지시 칸의 한 줄만 바꿔요")
 c = Code(96, 230, 1728, FIX, title="rag.py [지시] · 바꾸기 전과 뒤", lang="txt", fs=32, lh=2.3, sid="fix", hl={0: ERR, 1: GR})
 o.append(c.html())
 o.append(c.mark(1, 1, "answer에는 손님에게 할 말만 쓰고 id는 적지 않아요.", SET))
 o.append(c.tag(1, 0, "전", ERR, size=30))
 o.append(c.tag(1, 1, "뒤", GR, size=30, gap=24))
-o.append(caption(230 + c.h + 60, "한 번에 한 줄만 바꿔야, 숫자가 바뀌었을 때 그 줄 때문이라고 말할 수 있어요.", 2))
+o.append(caption(230 + c.h + 60, "고치기 전 판을 두 번 돌려 숫자가 저절로 얼마나 바뀌는지 적어 둬요. 그보다 크게 바뀐 숫자만 이 줄 덕분이에요.", 2))
 o.append(why("평가셋이 있으니 고친 뒤에 감으로 말하지 않고 같은 시험지로 다시 재요", 3))
-d.save("fix", o, "rag.py의 지시 칸에서 출처 줄 하나만 바꿨어요. 원래는 답에 쓴 자료의 id를 sources에 적으라고만 했어요. 여기에 answer에는 손님에게 할 말만 쓰고 id는 적지 말라는 문장을 붙였어요. 모델이 출처를 어디에 적을지 헷갈려서 두 칸 모두에 적은 것 같아서요. 다른 줄은 하나도 안 바꿨어요. 여러 줄을 한꺼번에 바꾸면 숫자가 좋아져도 어느 줄 덕분인지 몰라요.", part=("p6", "고치고 다시 재기"))
+d.save("fix", o, "고치기 전에 할 일이 하나 있어요. 아무것도 바꾸지 않고 한 번 더 돌려서 숫자가 저절로 얼마나 바뀌는지 적어 둬요. temperature 0과 같은 seed를 줘도 판정이 바뀔 수 있어요. 그다음 rag.py의 지시 칸에서 출처 줄 하나만 바꿨어요. 원래는 답에 쓴 자료의 id를 sources에 적으라고만 했어요. 여기에 answer에는 손님에게 할 말만 쓰고 id는 적지 말라는 문장을 붙였어요. 모델이 출처를 어디에 적을지 헷갈려서 두 칸 모두에 적은 것 같아서요. 다른 줄은 하나도 안 바꿨어요. 여러 줄을 한꺼번에 바꾸면 숫자가 좋아져도 어느 줄 덕분인지 몰라요.", part=("p6", "고치고 다시 재기"))
 
 o = d.page("rerun", "6. 고치고 다시 재기", "확인 필요가 5개에서 0개가 됐어요")
 LAB2 = [("정답 조각을 출처로 단 답", SRC), ("없는 질문에 '없음'", A), ("심판이 근거 있다고 본 답", A), ("check()가 잡은 답", ERR)]
@@ -328,12 +348,12 @@ for k, ((lab, col), b_, a_) in enumerate(zip(LAB2, nums(S2), nums(S3))):
     changed = b_ != a_
     o.append(p(f"position:absolute;left:1110px;top:{y}px;width:300px;font-family:{MONO};font-size:60px;font-weight:700;color:{col if changed else GRAY};white-space:nowrap", e(a_), (COUNT(1) if k == 3 else rise(1))))
     if changed:
-        o.append(tag(1440, y + 42, "바뀜", col, 2))
-d.save("rerun", o, "같은 평가셋으로 다시 쟀어요. 왼쪽 회색이 바꾸기 전, 오른쪽이 바꾼 뒤예요. check()에 걸린 답이 5개에서 0개가 됐어요. 답 글자에 sources가 더는 섞이지 않아요. 심판이 근거 있다고 본 답도 11개에서 12개로 하나 늘었어요. 출처 15/17과 없음 3/3은 그대로예요. 이번에 고친 줄과 상관없는 숫자라서 그대로인 게 맞아요. 바뀌지 않아야 할 숫자가 그대로인지도 같이 봐요." + RUNN)
+        o.append(tag(1440, y + 42, "고친 줄 덕분" if k == 3 else "흔들리는 폭 안", col, 2))
+d.save("rerun", o, "같은 평가셋으로 다시 쟀어요. 왼쪽 회색이 바꾸기 전, 오른쪽이 바꾼 뒤예요. check()에 걸린 답이 5개에서 0개가 됐어요. 답 글자에 sources가 더는 섞이지 않아요. 심판이 근거 있다고 본 답은 11개에서 12개가 됐는데, 하나는 저절로 바뀔 수 있는 폭이라 고친 덕분이라고 하지 않아요. 출처 15/17과 없음 3/3은 그대로예요. 이번에 고친 줄과 상관없는 숫자라서 그대로인 게 맞아요. 바뀌지 않아야 할 숫자가 그대로인지도 같이 봐요." + RUNN)
 
 o = d.page("stayed", "6. 고치고 다시 재기", "고친 줄과 상관없는 실수는 그대로예요")
 st = [f"{r[0]} | {r[1]} | {r[2]}" for r in R3 if r[0] in ("아침 몇 시에 열어요?", "노트북 오래 써도 돼요?", "예약금 얼마예요?")]
-t = Term(96, 196, 1728, out_rows("\n".join(st)), fs=32, lh=2.4, title="151-03에서 고른 세 줄", sid="stayed")
+t = Term(96, 196, 1728, out_rows("\n".join(st)), fs=32, lh=2.4, title="고친 뒤 평가에서 고른 세 줄", sid="stayed")
 o.append(t.html())
 o.append(t.box(1, 0, "아침 10시에 열어요.", ERR, pad=7, width=4))
 o.append(t.rows_band(2, 1, len(t.rows) - 1, SRC, 0.18))
@@ -349,8 +369,8 @@ rows_ = [["아몬드 · 전", alm2[1], alm2[2].split(" · ")[1]], ["아몬드 ·
          ["20잔 · 전", grp2[1][:44] + "…", grp2[2].split(" · ")[1]], ["20잔 · 뒤", grp3[1], grp3[2].split(" · ")[1]]]
 cols = {(i, 2): (A if "예" in r[2] else ERR) for i, r in enumerate(rows_)}
 o.append(table(96, 200, 1728, [("질문", 260), ("답", 1140), ("심판", 328)], rows_, fs=26, rowh=104, colors=cols, attrs=STAGGER(1, 100)))
-o.append(caption(200 + table_h(rows_, 104) + 50, "심판 숫자가 1~2개 오르내리는 건 심판 탓일 수 있어요. 큰 변화만 믿고, 작은 변화는 줄을 열어 봐요.", 2))
-d.save("wobble", o, "판정이 바뀐 두 질문을 전과 뒤로 놓았어요. 아몬드 답은 들어 있어요가 들어가 있어요로 바뀐 것뿐인데, 전에는 아니요, 이번엔 예를 받았어요. 커피 20잔 답은 20잔은 이 조건에 맞아요라는 한 문장을 덧붙였더니 아니요를 받았어요. 앞 답은 줄여서 보여 줬어요. 같은 4B 모델이 심판이라 답이 조금 달라도 판정이 흔들려요. 그래서 심판 숫자가 11에서 12로 오른 걸 고친 줄 덕분이라고만 말하기는 어려워요. 확인 필요 5에서 0처럼 크게 바뀐 숫자를 믿어요." + RUNN)
+o.append(caption(200 + table_h(rows_, 104) + 50, "숫자는 11에서 12로 하나 늘었는데 판정은 세 질문에서 바뀌었어요. 큰 변화만 믿고, 작은 변화는 줄을 열어 봐요.", 2))
+d.save("wobble", o, "판정이 바뀐 두 질문을 전과 뒤로 놓았어요. 아몬드 답은 들어 있어요가 들어가 있어요로 바뀐 것뿐인데, 전에는 아니요, 이번엔 예를 받았어요. 커피 20잔 답은 20잔은 이 조건에 맞아요라는 한 문장을 덧붙였더니 아니요를 받았어요. 앞 답은 줄여서 보여 줬어요. 같은 4B 모델이 심판이라 답이 조금 달라도 판정이 흔들려요. 첫 월요일 질문까지 세 곳의 판정이 바뀌었는데 숫자는 하나만 늘었어요. 그래서 11에서 12는 고친 줄 덕분이라고 말할 수 없어요. 확인 필요 5에서 0처럼 크게 바뀐 숫자를 믿어요." + RUNN)
 
 # =====================================================================================================================
 # part 7: 실제 상황
@@ -369,18 +389,18 @@ d.save("x_grow", o, "평가셋은 한 번 만들고 끝나지 않아요. 서비�
 o = d.page("x_deploy", "7. 실제 상황", "프롬프트나 검색을 바꾸면 내보내기 전에 다시 재요")
 rows_ = [["1", "찾기 평가", "eval_search.py", "몇 초, 임베딩과 SQL만"],
          ["2", "답하기 평가", "eval_answer.py", "몇 분, 질문마다 모델 두 번"],
-         ["3", "심판이 아니요라 한 줄", "사람이 읽기", "넷이면 넷만"],
+         ["3", "틀린 줄 읽기", "runs.py와 사람", "아니요는 모두, 예는 몇 개"],
          ["4", "숫자를 남겨 두기", "날짜, 바꾼 줄, 네 숫자", "다음 번과 비교"]]
 o.append(table(96, 210, 1728, [("", 80), ("할 일", 520), ("무엇으로", 520), ("얼마나", 608)], rows_, fs=28, rowh=110,
                colors={(0, 1): SC, (1, 1): SC, (2, 1): A, (3, 1): SET}, mono_cols=(2,), attrs=STAGGER(1, 90)))
 o.append(caption(210 + table_h(rows_, 110) + 40, "이 일을 자동으로 돌리고 기록하는 도구는 LangChain과 LangGraph 과목의 LangSmith, LLM 운영 과목에서 다뤄요.", 2))
-d.save("x_deploy", o, "회사에서는 프롬프트 한 줄이나 검색 방법을 바꾸면 손님에게 내보내기 전에 평가셋을 다시 돌려요. 먼저 몇 초면 끝나는 찾기 평가로 검색이 망가지지 않았는지 봐요. 그다음 몇 분 걸리는 답하기 평가를 돌려요. 이 컴퓨터에서는 20개에 6분쯤 걸렸어요. 심판이 아니요라고 한 줄만 사람이 읽고, 날짜와 바꾼 줄과 네 숫자를 적어 둬요. 다음에 숫자가 떨어지면 언제 무엇을 바꿨을 때인지 찾을 수 있어요. 자동으로 돌리고 기록하는 도구는 뒤 과목에서 배워요.")
+d.save("x_deploy", o, "회사에서는 프롬프트 한 줄이나 검색 방법을 바꾸면 손님에게 내보내기 전에 평가셋을 다시 돌려요. 먼저 몇 초면 끝나는 찾기 평가로 검색이 망가지지 않았는지 봐요. 그다음 몇 분 걸리는 답하기 평가를 돌려요. 이 컴퓨터에서는 20개에 6분쯤 걸렸어요. 심판이 아니요라고 한 줄은 모두, 예라고 한 줄은 몇 개만 사람이 읽고, 날짜와 바꾼 줄과 네 숫자를 적어 둬요. 다음에 숫자가 떨어지면 언제 무엇을 바꿨을 때인지 찾을 수 있어요. 자동으로 돌리고 기록하는 도구는 뒤 과목에서 배워요.")
 
 # =====================================================================================================================
 # wrap
 # =====================================================================================================================
 d.trouble([["찾기 숫자가 처음부터 거의 만점", "질문을 매뉴얼 문장처럼 썼어요", "손님 말투와 줄임말로 바꾸기"],
-           ["숫자가 돌릴 때마다 조금씩 달라요", "temperature, seed를 고정하지 않았어요", "평가할 때는 temperature 0, 같은 seed"],
+           ["숫자가 돌릴 때마다 조금씩 달라요", "temperature 0, 같은 seed여도 조금은 흔들려요", "고치기 전 판을 두 번 돌려 폭 재기, 큰 변화만 믿기"],
            ["심판이 거의 다 아니요예요", "지시가 너무 엄격해요", "\"표현이 달라도 뜻이 같으면 있는 것\" 넣기, 판정 몇 개 사람이 확인"],
            ["찾았는데 없음이라고 해요", "답하기 문제예요 (또는 정답이 애매해요)", "프롬프트를 고치거나 평가셋의 정답을 다시 보기"],
            ["평가가 너무 오래 걸려요", "질문마다 모델을 두 번 불러요", "찾기 평가로 먼저 거르고, 답 평가는 바꾼 뒤에만"]],
@@ -390,20 +410,21 @@ d.recap([("정답을 붙인 질문 모음", "EVAL_SET", "[(\"와이파이 비번
          ("출처가 맞는지", "출처", "gold in result.sources", SRC),
          ("없는 질문에 없음인지", "없음", "result.answer == NOT_FOUND", A),
          ("내용이 자료에 있는지", "judge()", "judge(rows, reply).label", SC),
-         ("고친 뒤", "다시 재기", "uv run eval_search.py; uv run eval_answer.py", SET)],
+         ("질문의 정답인지", "runs.py", "ANSWERS의 짧은 정답이 답에 있나", A),
+         ("고친 뒤", "다시 재기", "uv run src/eval_search.py; uv run src/eval_answer.py", SET)],
         "8강에서는 \"모두 알려 주세요\" 같은 질문을 위해 사실을 그래프로 저장하는 그래프 RAG를 만들어요.",
-        "오늘 쓴 것을 언제 쓰는지로 모았어요. 평가셋은 손님 말투의 질문과 사람이 정한 정답 조각 묶음이에요. 찾기는 3등 안에 정답이 들었는지, 답하기는 출처와 없음과 근거를 따로 세요. 근거는 모델 심판에게 맡기되 아니요를 받은 줄은 사람이 읽어요. 한 줄 고칠 때마다 같은 평가셋으로 다시 재요. 다음 강의에서는 벡터 검색이 약한 모두 알려 주세요 질문을 그래프로 풀어요.")
+        "오늘 쓴 것을 언제 쓰는지로 모았어요. 평가셋은 손님 말투의 질문과 사람이 정한 정답 조각 묶음이에요. 찾기는 3등 안에 정답이 들었는지, 답하기는 출처와 없음과 근거와 정답을 따로 세요. 근거는 모델 심판에게 맡기되, 아니요를 받은 줄은 모두 읽고 예를 받은 줄도 몇 개 섞어 읽어요. 한 줄 고칠 때마다 같은 평가셋으로 다시 재요. 다음 강의에서는 벡터 검색이 약한 모두 알려 주세요 질문을 그래프로 풀어요.")
 d.cheatsheet("RAG 평가하기 한 장 요약",
-             ("재는 것", SC, [("1등이 정답", "found[0] == gold"), ("3등 안에 정답", "gold in found (recall@3)"), ("출처", "gold in result.sources"),
-                            ("없음", "answer == NOT_FOUND"), ("근거", "LLM 심판 judge()"), ("확인 필요", "check()의 문제 수")]),
+             ("재는 것", SC, [("1등이 정답", "found[0] == gold"), ("3등 안에 정답", "gold in found"), ("출처", "gold in result.sources"),
+                            ("없음", "answer == NOT_FOUND"), ("근거", "LLM 심판 judge()"), ("정답", "짧은 정답이 답에 있나"), ("확인 필요", "check()의 문제 수")]),
              ("지킬 것", A, [("손님 말투", "매뉴얼 문장을 베끼지 않기"), ("없는 질문 섞기", "정답 \"\""), ("찾기와 답하기 따로", "고칠 곳이 갈려요"),
-                           ("틀린 줄 열기", "숫자만 보지 않기"), ("심판도 틀려요", "아니요는 사람이 읽기"), ("한 번에 한 줄", "고치고 같은 시험지로")]),
-             "왼쪽은 오늘 센 여섯 가지, 오른쪽은 평가할 때 지킬 여섯 가지예요. 숫자가 바뀌면 오른쪽 목록부터 다시 봐요.", kw=(320, 300))
+                           ("틀린 줄 열기", "숫자만 보지 않기"), ("심판도 틀려요", "예도 몇 개 읽기"), ("흔들리는 폭 먼저", "고치기 전 두 번"), ("한 번에 한 줄", "고치고 같은 시험지로")]),
+             "왼쪽은 오늘 센 일곱 가지, 오른쪽은 평가할 때 지킬 일곱 가지예요. 3등 안에 정답은 정답 조각이 하나일 때 recall@3과 같아요. 숫자가 바뀌면 오른쪽 목록부터 다시 봐요.", kw=(320, 300))
 
 PARTS = [("Lightbulb", Q, "들어가기", "few", "split"), ("Book", SC, "평가셋 만들기", "set_code", "gold"), ("Search", SRC, "찾기 재기", "search_code", "recall3"),
          ("Chat", A, "답하기 재기", "ans_code", "ans_grid"), ("Activity", SC, "심판 다시 보기", "judge_four", "mixed"), ("Tool", SET, "고치고 다시 재기", "fix", "wobble"),
          ("Star", A, "실제 상황", "x_grow", "x_deploy")]
 WANT = ["cover", "toc", "few", "split", "set_code", "phrasing", "gold", "search_code", "search_run", "search_diff", "recall3",
-        "ans_code", "judge_code", "judge_reason", "ans_grid", "judge_four", "found_none", "mixed", "fix", "rerun", "stayed", "wobble",
+        "ans_code", "judge_code", "judge_reason", "ans_grid", "judge_four", "right", "found_none", "mixed", "fix", "rerun", "stayed", "wobble",
         "x_grow", "x_deploy", "trouble", "recap", "cheatsheet"]
-d.finish(WANT, PARTS, "1파트는 질문 20개로 잰 네 숫자와 찾기, 답하기를 나눠 재는 까닭이에요. 2파트는 평가셋 만들기, 3파트는 찾기 재기예요. 4파트는 답하기를 재고 모델 심판을 써요. 5파트는 심판의 판정과 실수를 사람이 다시 읽고, 6파트는 한 줄 고쳐 다시 재요. 7파트는 평가셋을 키우고 내보내기 전에 다시 재는 법이에요.")
+d.finish(WANT, PARTS, "1파트는 질문 20개로 잰 네 숫자와 찾기, 답하기를 나눠 재는 까닭이에요. 2파트는 평가셋 만들기, 3파트는 찾기 재기예요. 4파트는 답하기를 재고 모델 심판을 써요. 5파트는 심판의 판정을 사람이 다시 읽고 정답을 따로 세요. 6파트는 한 줄 고쳐 다시 재요. 7파트는 평가셋을 키우고 내보내기 전에 다시 재는 법이에요.")

@@ -24,6 +24,7 @@
 ## 시작하기 전에
 
 - 2강의 `~/next-cafe`(create-next-app 추천 기본값, Next.js 16.5.1, App Router, TypeScript, Tailwind)를 그대로 써요. `npm run dev`로 켜고 `http://localhost:3000`을 열어 둬요.
+- 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `next-cafe` 폴더에 덮어써요. `next-cafe` 폴더부터 없으면 2강의 `npx create-next-app@latest next-cafe`(추천 기본값)를 먼저 해요.
 - React 6강의 컴포넌트와 `export default`, React 8강의 `map`과 `key`, 자바스크립트 6강의 `find`와 자바스크립트 2강의 `if`, 자바스크립트 12강의 `async`와 `await`, 자바스크립트 6강의 구조 분해, HTML과 CSS 3강의 HTML 링크와 상대 경로를 배운 것으로 써요.
 - 1파트의 React 앱 장면은 React 6~10강의 `~/my-cafe`로 만든 화면이에요. 따라 칠 필요는 없어요.
 - 수업 기준은 Node.js 26이에요. 덱은 Node.js v26.14.0, Next.js 16.5.1, React 19.3.1로 실제로 실행해서 만들었어요.
@@ -201,7 +202,21 @@ export default async function MenuDetail({
 
 `/menu/1`은 아메리카노, `/menu/2`는 라떼와 "오늘은 품절이에요", `/menu/99`는 "없는 메뉴예요"가 나와요.
 
-화면이 맞게 나와도 왼쪽 아래에 빨간 `1 Issue`가 떠요. 눌러 보면 `Blocking Route`, `Next.js encountered runtime data during prerendering.`이 나와요. 주소 값을 기다리는 동안 보여 줄 화면이 없다는 뜻이고, 4강의 `loading.tsx`를 같은 폴더에 두면 사라져요.
+화면이 맞게 나와도 왼쪽 아래에 빨간 `1 Issue`가 떠요. 눌러 보면 `Blocking Route`, `Next.js encountered runtime data during prerendering.`이 나와요. 주소 값을 기다리는 동안 보여 줄 화면이 없다는 뜻이에요.
+
+개발 서버라서 화면이 나오는 거예요. 이대로 2강의 `npm run build`를 치면 이 페이지에서 멈춰요. 출력의 마지막 줄은 이래요.
+
+```
+Export encountered an error on /menu/[id]/page: /menu/[id], exiting the build.
+```
+
+4강에서 `loading.tsx`를 배우며 풀어요. 4강이 이 `1 Issue`에서 시작하니 지금은 그대로 두고 넘어가도 돼요. 완성본을 먼저 만들어 보고 싶으면 같은 `[id]` 폴더에 `loading.tsx`를 만들어요. `1 Issue`가 사라지고 `npm run build`도 끝까지 가요.
+
+```tsx
+export default function Loading() {
+  return <p className="p-10 text-xl text-amber-700">메뉴를 찾는 중이에요…</p>;
+}
+```
 
 ### 5. 메뉴 줄을 layout.tsx에 (3파트)
 
@@ -230,6 +245,8 @@ export default async function MenuDetail({
 
 ## 문제 해결
 
+오류 창의 버전 옆에 `(stale)`이 보이면 더 새 버전의 Next.js가 나왔다는 표시예요. 수업은 그대로 해도 돼요.
+
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
 | `404 \| This page could not be found.` | 주소에 맞는 `page.tsx`가 없어요. 파일이 없거나, `Page.tsx`처럼 대문자로 적었거나, `Link` 주소에 오타(`/menus`)가 있어요 | 주소와 `app`의 폴더 길을 한 글자씩 맞추고, 파일 이름은 소문자 `page.tsx`로 적어요 |
@@ -237,7 +254,8 @@ export default async function MenuDetail({
 | `Property 'id' does not exist on type 'Promise<{ id: string; }>'.` | `await` 없이 `params.id`를 썼어요. 화면은 "없는 메뉴예요"가 나와요 | `const { id } = await params;`로 먼저 꺼내요 |
 | `` Route "/menu/[id]" used `params.id`. `params` is a Promise and must be unwrapped with `await` or `React.use()` before accessing its properties. `` | 위와 같은 원인으로 터미널에 찍히는 문장이에요 | 위와 같아요 |
 | `This comparison appears to be unintentional because the types 'number' and 'string' have no overlap.` | 숫자 `m.id`와 글자 `id`를 `===`로 비교했어요. 모든 메뉴가 "없는 메뉴예요"가 돼요 | `m.id === Number(id)`로 비교해요 |
-| 왼쪽 아래 `1 Issue`, `Blocking Route` | `await params`를 기다리는 동안 보여 줄 화면이 없다는 알림이에요. 오류는 아니에요 | 4강에서 같은 폴더에 `loading.tsx`를 둬요 |
+| 왼쪽 아래 `1 Issue`, `Blocking Route` | `await params`를 기다리는 동안 보여 줄 화면이 없다는 알림이에요. 개발 서버에서는 화면이 나오지만 `npm run build`는 멈춰요 | 같은 폴더에 `loading.tsx`를 둬요(4강) |
+| `Export encountered an error on /menu/[id]/page: /menu/[id], exiting the build.` | 위와 같은 원인으로 `npm run build`가 멈췄어요 | 위와 같아요 |
 
 ## 강사용
 

@@ -5,26 +5,36 @@
       "questions": [
         {
           "id": "w1",
-          "q": "11강의 `/admin` 폼에 `required`와 `type=\"number\"`가 있는데도 서버 액션 안에서 값을 다시 검사해야 하는 까닭은 무엇인가요?",
+          "q": "예약 폼의 인원 칸에 `min=\"1\"`과 `required`를 적었어요. 서버 코드에는 검사가 없어요. 0명 예약이 저장될 수 있나요?",
           "choices": [
-            "Next.js 16은 HTML `required` 속성을 무시하기 때문이에요",
-            "브라우저 검사는 영어로만 메시지를 보여 주기 때문이에요",
-            "`required`와 `type=\"number\"`는 브라우저 화면에서만 막고, `curl` 같은 POST 요청은 이를 거치지 않아 빈 이름이나 `-500`, `null`이 그대로 저장돼요"
+            "저장될 수 없어요. `min`이 보내기 전에 막아요",
+            "저장될 수 있어요. curl은 `min`을 거치지 않아요",
+            "저장될 수 없어요. Server Action이 값을 확인해요"
           ],
-          "answer": 2,
-          "explain": "Server Action은 POST 한 번이면 누구나 부를 수 있어서 저장을 막는 검사는 반드시 서버에서 해야 해요.",
+          "answer": 1,
+          "notes": [
+            "`min`과 `required`는 브라우저에서 버튼을 누를 때만 봐요. 브라우저를 거치지 않은 요청에는 힘이 없어요.",
+            "",
+            "Server Action은 받은 값을 그대로 함수에 넘겨요. 검사는 우리가 함수 안에 적어야 해요."
+          ],
+          "explain": "Server Action은 POST 한 번으로 누구나 부를 수 있어요. 저장을 막는 검사는 서버의 액션 안에 둬요.",
           "page": 4
         },
         {
           "id": "w2",
-          "q": "`useActionState`를 쓸 때 브라우저(`MenuForm`)와 서버(`createMenu`) 사이의 흐름으로 맞는 것은 무엇인가요?",
+          "q": "폼 아래에 `입력한 내용을 확인해 주세요`가 떴어요. 이 문장은 어디에서 왔나요?",
           "choices": [
-            "`formAction`으로 POST를 보내면 서버의 `createMenu(prevState, formData)`가 검사 후 결과를 `return`하고, 그 값이 `MenuForm`의 `state`가 돼 화면을 다시 그려요",
-            "브라우저가 Zod로 검사한 뒤 통과한 값만 서버에 보내요",
-            "서버가 `alert()`를 띄워 브라우저에 오류를 알려 줘요"
+            "브라우저가 `required`를 보고 만든 안내예요",
+            "`page.tsx`가 `menus.json`에서 읽은 글이에요",
+            "서버의 액션이 `return`한 객체에 들어 있었어요"
           ],
-          "answer": 0,
-          "explain": "액션이 돌려준 객체(`message`, `errors`, `values`)가 `useActionState`의 `state`로 돌아와 화면에 그려져요.",
+          "answer": 2,
+          "notes": [
+            "브라우저의 안내는 보내기 전에 칸 옆에 떠요. 이 문장은 서버가 답한 뒤에 그려졌어요.",
+            "`menus.json`에는 메뉴만 있어요. 폼의 결과는 파일에 적지 않아요.",
+            ""
+          ],
+          "explain": "액션이 `return`한 객체가 브라우저의 `state`가 되고, 폼이 `state.message`를 그려요.",
           "page": 5
         }
       ]
@@ -34,27 +44,38 @@
       "questions": [
         {
           "id": "m1",
-          "q": "`useActionState`에 넘기기 위해 11강의 `createMenu(formData)`를 어떻게 고쳐야 하나요?",
-          "code": "export async function createMenu(\n  prevState: MenuFormState,\n  formData: FormData,\n): Promise<MenuFormState>",
+          "q": "11강의 액션을 `useActionState(createMenu, { message: \"\" })`에 넘기려고 해요. 어떻게 고치나요?",
+          "code": "export async function createMenu(formData: FormData) {\n  const name = String(formData.get(\"name\"));\n  const price = Number(formData.get(\"price\"));\n  await addMenu(name, price);\n  updateTag(\"menus\");\n}",
           "choices": [
-            "`formData` 하나만 받고 `void`를 돌려줘요",
-            "첫째 매개변수 `prevState`, 둘째 매개변수 `formData` 두 칸을 받고 새 `state` 객체를 `return`해요",
-            "`formData`를 첫째 칸, `prevState`를 둘째 칸으로 받아요"
+            "`createMenu(prevState, formData)`로 받고 `{ message }`를 `return`해요",
+            "`createMenu(formData, prevState)`로 받고 `{ message }`를 `return`해요",
+            "`createMenu(formData)`는 두고 `{ message }`만 `return`해요"
           ],
-          "answer": 1,
-          "explain": "`useActionState`는 첫째 인자로 지난번 `state`, 둘째 인자로 `formData`를 넣어 액션을 불러요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "순서가 바뀌었어요. `useActionState`는 지난번 state를 첫째로, 폼 내용을 둘째로 넘겨요.",
+            "첫째 자리에 state가 들어와서 `formData.get is not a function` 오류가 나요. 받는 자리를 하나 더 만들어야 해요."
+          ],
+          "explain": "`useActionState`에 넘긴 액션은 `(prevState, formData)`를 받아요. `return`한 객체가 다음 `state`예요.",
           "page": 6
         },
         {
           "id": "m2",
-          "q": "`useActionState`를 쓰는 폼을 `components/MenuForm.tsx`로 옮기고 맨 첫 줄에 `\"use client\";`를 적는 까닭은 무엇인가요?",
+          "q": "메뉴를 저장한 뒤 `return { message: \"\" };`로 끝나게 고쳤어요. 폼에는 이 줄이 있어요. 버튼 아래에는 무엇이 보이나요?",
+          "code": "{state.message && <p aria-live=\"polite\">{state.message}</p>}",
           "choices": [
-            "`<form>` 태그는 클라이언트 컴포넌트에만 쓸 수 있어요",
-            "`actions.ts`를 서버 컴포넌트에서는 `import`할 수 없어서예요",
-            "`useActionState`는 상태를 들고 있는 React 훅이라 클라이언트 컴포넌트에서만 쓸 수 있어요"
+            "`메뉴를 추가했어요`",
+            "아무것도 안 보여요",
+            "`undefined`"
           ],
-          "answer": 2,
-          "explain": "훅은 클라이언트 컴포넌트에서만 쓸 수 있고, `app/admin/page.tsx`는 `<MenuForm />` 한 줄만 그려요.",
+          "answer": 1,
+          "notes": [
+            "저절로 채워지는 문장은 없어요. 액션이 돌려준 `message`만 화면에 나와요.",
+            "",
+            "`message` 칸은 있고 값이 빈 글자예요. `undefined`는 그 칸이 아예 없을 때의 값이에요."
+          ],
+          "explain": "빈 글자는 거짓으로 봐요. 그래서 `&&` 뒤의 `<p>`를 그리지 않아요. 저장은 이미 끝났어요.",
           "page": 7
         }
       ]
@@ -64,39 +85,38 @@
       "questions": [
         {
           "id": "d1",
-          "q": "`const [state, formAction, pending] = useActionState(createMenu, initialState);`에서 세 값의 역할이 순서대로 맞는 것은 무엇인가요?",
+          "q": "아래처럼 이름을 바꿔 받았어요. 버튼을 막으려면 `disabled`에 무엇을 넣나요?",
+          "code": "const [result, send, busy] = useActionState(createReview, first);",
           "choices": [
-            "마지막 반환값(처음엔 `initialState`), `<form action={...}>`에 넣을 액션, 액션이 도는 동안 `true`인 값",
-            "폼 입력값, 취소 함수, 오류 개수",
-            "서버 주소, 제출 횟수, 성공 여부"
+            "`result`",
+            "`send`",
+            "`busy`"
           ],
-          "answer": 0,
-          "explain": "배열 구조 분해이므로 순서를 지켜 꺼내고, `<form>`에는 원래 `createMenu`가 아니라 감싼 `formAction`을 넣어야 해요.",
+          "answer": 2,
+          "notes": [
+            "첫째 자리는 액션이 돌려준 값이에요. 아직 안 보냈으면 처음 state예요.",
+            "둘째 자리는 `form`의 `action`에 넣을 액션이에요. 함수라서 `disabled`에 맞지 않아요.",
+            ""
+          ],
+          "explain": "배열에서 꺼내는 거라 이름은 마음대로 지어도 돼요. 순서가 뜻을 정해서 셋째가 보내는 중인지예요.",
           "page": 9
         },
         {
           "id": "d2",
-          "q": "`createMenu`에서 `prevState`를 출력한 채 바닐라라떼를 두 번 추가하면, 두 번째 실행 때 `prevState`에는 무엇이 들어오나요?",
+          "q": "처음 state는 `{ message: \"\" }`예요. 라떼를 넣고 이어서 모카를 넣었어요. 모카를 넣을 때 `prevState.message`는 무엇인가요?",
           "choices": [
-            "항상 `initialState`인 `{ message: \"\" }`",
-            "첫 번째 실행이 돌려준 `{ message: \"바닐라라떼 메뉴를 추가했어요\" }`",
-            "`undefined`"
+            "`라떼 메뉴를 추가했어요`",
+            "`모카 메뉴를 추가했어요`",
+            "빈 글자 `\"\"`"
           ],
-          "answer": 1,
-          "explain": "`prevState`에는 직전 실행이 `return`한 `state`가 들어와요. 첫 번째 실행에만 `initialState`가 들어와요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "모카의 메시지는 이번 액션이 끝나며 돌려줄 값이에요. 액션이 시작할 때는 아직 없어요.",
+            "빈 글자는 첫 번째로 보낼 때 들어와요. 두 번째부터는 지난번에 돌려준 값이 와요."
+          ],
+          "explain": "`prevState`는 바로 앞에 액션이 `return`한 객체예요. 맨 처음에만 `initialState`가 들어와요.",
           "page": 11
-        },
-        {
-          "id": "d3",
-          "q": "JavaScript가 꺼진 상태에서도 `useActionState`의 `prevState`와 새 `state`가 오갈 수 있는 까닭은 무엇인가요?",
-          "choices": [
-            "브라우저 `localStorage`에 자동 저장하기 때문이에요",
-            "쿠키에만 저장하기 때문이에요",
-            "Next.js가 폼 안에 `$ACTION_1:1` 같은 숨은 `<input type=\"hidden\">` 네 칸을 넣어 `state`를 실어 보내고 응답 HTML에 새 `state`를 실어 보내요"
-          ],
-          "answer": 2,
-          "explain": "JS가 없어도 숨은 칸에 지난번 `state`가 실려 가고, 서버가 새 `state`로 다시 그린 HTML을 돌려줘요.",
-          "page": 12
         }
       ]
     },
@@ -105,39 +125,56 @@
       "questions": [
         {
           "id": "z1",
-          "q": "`z.string().trim().min(1, \"메뉴 이름을 적어 주세요\")`에 `\" 바닐라라떼 \"`를 넣으면 어떤 결과가 나오나요?",
+          "q": "회원 폼의 전화번호를 이 규칙으로 검사했어요. `\"  010-1234-5678  \"`을 보내면 `result.data.phone`은 무엇인가요?",
+          "code": "phone: z.string().trim().min(1, \"전화번호를 적어 주세요\")",
           "choices": [
-            "앞뒤 빈칸이 잘린 `\"바닐라라떼\"`로 통과해요 (`trim()`은 검사뿐 아니라 값도 다듬어요)",
-            "빈칸이 들어 있어서 실패해요",
-            "앞뒤 빈칸이 그대로 남은 채 통과해요"
+            "`\"  010-1234-5678  \"`",
+            "`\"010-1234-5678\"`",
+            "`undefined`"
           ],
-          "answer": 0,
-          "explain": "공백만 넣은 `\" \"`는 `trim()` 뒤 빈 문자열이 돼 `min(1)`에서 막히고, 정상 이름은 빈칸이 잘린 채 통과해요.",
+          "answer": 1,
+          "notes": [
+            "`.trim()`은 길이만 재려고 자르는 것이 아니에요. 결과로 나오는 값도 잘린 글자로 바꿔요.",
+            "",
+            "앞뒤 빈칸을 빼면 한 글자가 넘어서 통과해요. 통과하면 `data`에 값이 있어요."
+          ],
+          "explain": "`.trim()`은 앞뒤 빈칸을 잘라 내고, `data`에는 자른 값이 들어요. 그래서 폼 값이 아니라 `result.data`를 저장해요.",
           "page": 15
         },
         {
           "id": "z2",
-          "q": "가격 규칙에 `z.number()` 대신 `z.coerce.number()`를 쓰는 까닭은 무엇인가요?",
+          "q": "주문 폼의 수량을 이 규칙으로 검사해요. `0.5`를 보내면 어떤 문구가 나오나요?",
+          "code": "count: z.coerce\n  .number({ error: \"수량은 숫자로 적어 주세요\" })\n  .int(\"수량은 정수로 적어 주세요\")\n  .min(1, \"한 잔부터 주문해요\")",
           "choices": [
-            "`z.number()`는 소수를 허용하지 않아서예요",
-            "폼에서 온 값은 `\"4500\"`처럼 늘 글자라서, `coerce`가 검사 전에 `Number()`로 숫자로 먼저 바꿔 줘야 해요",
-            "`z.coerce.number()`는 쉼표가 든 `\"4,500\"`도 숫자로 바꿔 줘서예요"
+            "`수량은 정수로 적어 주세요`",
+            "`한 잔부터 주문해요`",
+            "`수량은 숫자로 적어 주세요`"
           ],
-          "answer": 1,
-          "explain": "`z.number()`만 쓰면 `\"4500\"`도 문자열이라 막혀요. 참고로 빈칸 `\"\"`은 `Number(\"\")`가 `0`이라 `positive`에서 막혀요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "`.int()`가 앞에 있고 여기서 걸리면 뒤의 `.min(1)`은 보지 않아요. `0`을 보냈을 때 나오는 문구예요.",
+            "`Number(\"0.5\")`는 숫자 0.5예요. `두 잔`처럼 숫자로 못 바꿀 때 나오는 문구예요."
+          ],
+          "explain": "글자를 숫자로 바꾼 뒤 `.int()`, `.min(1)` 차례로 봐요. `0.5`는 숫자이지만 정수가 아니에요.",
           "page": 16
         },
         {
           "id": "z3",
-          "q": "Zod 4에서 `safeParse`가 실패했을 때 칸 이름별 오류 문구 배열(`{ name: [...], price: [...] }`)을 꺼내는 방법은 무엇인가요?",
+          "q": "이름은 맞고 가격만 틀렸어요. `z.flattenError(result.error).fieldErrors`는 어떤 모양인가요?",
           "choices": [
-            "`result.error.toString()`",
-            "`result.data.errors`",
-            "`z.flattenError(result.error).fieldErrors`"
+            "`{ name: [], price: [\"가격은 0원보다 커야 해요\"] }`",
+            "`[\"가격은 0원보다 커야 해요\"]`",
+            "`{ price: [\"가격은 0원보다 커야 해요\"] }`"
           ],
           "answer": 2,
-          "explain": "`safeParse`는 오류를 던지지 않고 `{ success, data | error }`를 돌려줘요. Zod 4에서는 `z.flattenError(result.error).fieldErrors`로 칸별 오류를 꺼내요.",
-          "page": 17
+          "notes": [
+            "맞은 칸은 빈 배열로도 들어 있지 않아요. 그래서 `errors.name[0]`으로 바로 읽으면 멈춰요.",
+            "문구만 모은 배열이 아니라 칸 이름이 붙은 객체예요. 그래서 어느 칸 아래에 그릴지 알 수 있어요.",
+            ""
+          ],
+          "explain": "틀린 칸만 칸 이름과 문구 배열로 들어 있어요. 화면에서는 `state.errors?.name &&`로 있는지 먼저 봐요.",
+          "page": 18
         }
       ]
     },
@@ -145,27 +182,38 @@
       "part": "제출 중 버튼 막기",
       "questions": [
         {
-          "id": "p1",
-          "q": "`SubmitButton.tsx`에서 `useFormStatus`를 가져오는 패키지와 하는 일로 맞는 것은 무엇인가요?",
+          "id": "b1",
+          "q": "저장에 2초가 걸리는 액션이에요. 막지 않은 폼 버튼을 0.5초 사이에 두 번 눌렀어요. 메뉴는 몇 개 늘어나나요?",
           "choices": [
-            "`\"react-dom\"`에서 가져오며, 자기를 감싼 `<form>`이 제출 중인 동안 `pending`이 `true`가 돼요",
-            "`\"react\"`에서 가져오며, 모든 폼의 제출 횟수를 세요",
-            "`\"next/cache\"`에서 가져오며, 캐시를 비워요"
-          ],
-          "answer": 0,
-          "explain": "`react`가 아니라 `react-dom`에서 가져와요. `disabled={pending}`으로 보내는 동안 중복 클릭을 막아요.",
-          "page": 20
-        },
-        {
-          "id": "p2",
-          "q": "`useFormStatus()`를 `MenuForm` 안에서 바로 부르지 않고 별도의 `SubmitButton` 컴포넌트로 나누는 까닭은 무엇인가요?",
-          "choices": [
-            "`MenuForm`에서는 훅을 두 개 이상 못 써서예요",
-            "`useFormStatus`는 자기보다 위쪽에 있는 `<form>`을 찾기 때문에, `<form>`을 그리는 `MenuForm` 안에서 부르면 `pending`이 늘 `false`예요",
-            "`SubmitButton`을 나누면 `\"use client\"`를 안 써도 돼서예요"
+            "한 개",
+            "두 개",
+            "늘지 않아요"
           ],
           "answer": 1,
-          "explain": "같은 컴포넌트(`MenuForm`) 안에서 막고 싶다면 `useActionState`의 셋째 값 `pending`을 쓰면 돼요.",
+          "notes": [
+            "서버는 같은 내용인지 비교하지 않아요. 요청이 두 번 오면 두 번 저장해요.",
+            "",
+            "두 요청 모두 맞는 값이에요. 오류가 아니라서 둘 다 저장돼요."
+          ],
+          "explain": "누를 때마다 POST가 가고 액션도 그만큼 돌아요. 보내는 동안 버튼에 `disabled`를 줘요.",
+          "page": 19
+        },
+        {
+          "id": "b2",
+          "q": "어느 버튼의 `useFormStatus()`가 보내는 중을 알아채나요?",
+          "code": "function SaveButton() {\n  const { pending } = useFormStatus();\n  return <button disabled={pending}>저장</button>;\n}\n\nexport default function MenuForm() {\n  const { pending } = useFormStatus();\n  return (\n    <form action={saveMenu}>\n      <p>{pending ? \"저장하는 중\" : \"\"}</p>\n      <SaveButton />\n    </form>\n  );\n}",
+          "choices": [
+            "`SaveButton`",
+            "`MenuForm`의 `pending`",
+            "둘 다"
+          ],
+          "answer": 0,
+          "notes": [
+            "",
+            "`MenuForm`에게 `<form>`은 자기가 그리는 아래쪽이에요. 위쪽에 `<form>`이 없어서 늘 `false`예요.",
+            "`useFormStatus`는 자기보다 위에 있는 `<form>`만 봐요. `MenuForm` 위에는 `<form>`이 없어요."
+          ],
+          "explain": "`SaveButton`은 `<form>` 안에 그려져서 위를 보면 `<form>`이 있어요. 그래서 버튼을 따로 나눠요.",
           "page": 21
         }
       ]
@@ -175,26 +223,36 @@
       "questions": [
         {
           "id": "c1",
-          "q": "11강 폼과 12강 폼을 비교할 때 가장 중요한 차이는 무엇인가요?",
+          "q": "서버에서 Zod로 모두 검사하고 있어요. 이름 칸의 `required`는 어떻게 하나요?",
           "choices": [
-            "12강에서는 `updateTag`를 더 이상 쓰지 않아요",
-            "12강에서는 JS를 끄면 폼이 동작하지 않아요",
-            "값 검사가 브라우저 `required`에서 서버의 Zod `safeParse`로 옮겨 가 어떤 경로로 온 요청도 막을 수 있어요"
+            "꼭 지워요. 두 곳에서 검사하면 오류가 나요",
+            "둬도 돼요. 빈칸을 보내기 전에 알려 줘요",
+            "Zod를 지워요. `required` 하나면 빈칸을 다 막아요"
           ],
-          "answer": 2,
-          "explain": "브라우저 검사는 편의 기능이고, 저장을 막는 진짜 검사는 서버의 Zod가 맡아요.",
-          "page": 22
+          "answer": 1,
+          "notes": [
+            "두 검사는 서로 부딪치지 않아요. 브라우저가 먼저 보고, 통과한 값을 서버가 다시 봐요.",
+            "",
+            "`required`는 브라우저에서만 막아요. curl로 보낸 빈 이름은 서버 검사가 있어야 막혀요."
+          ],
+          "explain": "브라우저 검사는 손님이 빨리 고치게 돕고, 서버 검사는 저장을 막아요. 둘을 같이 써도 돼요.",
+          "page": 23
         },
         {
           "id": "c2",
-          "q": "`useActionState`의 셋째 값 `pending`과 `useFormStatus().pending`의 쓰임새 차이는 무엇인가요?",
+          "q": "메뉴 추가 폼과 후기 폼에서 같은 '보내는 중' 버튼을 쓰려고 해요. 어느 쪽이 편한가요?",
           "choices": [
-            "`useActionState`의 `pending`은 `<form>`을 그리는 컴포넌트(`MenuForm`)에서, `useFormStatus().pending`은 `<form>` 안의 자식(`SubmitButton`)에서 써요",
-            "`useActionState`의 `pending`은 서버 컴포넌트에서 써요",
-            "`useFormStatus().pending`은 실패했을 때만 `true`예요"
+            "버튼 안에서 `useFormStatus()`를 불러요",
+            "버튼 안에서 `useActionState()`를 불러요",
+            "폼마다 `useState`로 보내는 중인지 적어요"
           ],
           "answer": 0,
-          "explain": "버튼을 다른 폼에서도 재사용하고 싶을 때는 `SubmitButton`처럼 자식 컴포넌트로 나눠 `useFormStatus`를 쓰는 쪽이 편해요.",
+          "notes": [
+            "",
+            "`useActionState`는 액션과 처음 state가 있어야 해요. 버튼이 폼마다 다른 액션을 알아야 해서 같이 쓰기 어려워요.",
+            "돌아가기는 하지만 폼마다 켜고 끄는 코드를 다시 적어야 해요."
+          ],
+          "explain": "`useFormStatus`는 자기를 감싼 `<form>`을 봐요. 버튼을 어느 폼에 넣어도 고칠 것이 없어요.",
           "page": 23
         }
       ]
@@ -204,38 +262,53 @@
       "questions": [
         {
           "id": "e1",
-          "q": "`createMenu(formData)` 모양을 바꾸지 않고 `useActionState(createMenu, initialState)`에 넘긴 뒤 실행하면 `TypeError: formData.get is not a function`이 나는 까닭은 무엇인가요?",
+          "q": "눌렀더니 서버 터미널에 `TypeError: formData.get is not a function`이 떴어요. 첫째 자리 `formData`에는 무엇이 들어 있나요?",
           "choices": [
-            "`FormData`에 `get` 메서드가 없어서예요",
-            "첫째 매개변수 자리에 `FormData`가 아니라 지난번 `state` 객체(`{ message: \"\" }`)가 들어왔기 때문이에요",
-            "`initialState`가 비어 있어서예요"
+            "지난번에 돌려준 state 객체",
+            "비어 있는 새 `FormData`",
+            "폼 값을 바꾼 JSON 글자"
           ],
-          "answer": 1,
-          "explain": "TypeScript도 `TS2769`로 미리 알려 줘요. `(prevState, formData)` 두 칸으로 고쳐야 해요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "비어 있어도 `FormData`라면 `get`을 부를 수 있어요. 이 오류는 `get`이 없는 값이라는 뜻이에요.",
+            "폼 값은 둘째 자리에 `FormData`로 와요. JSON 글자로 바꿔 넘기지 않아요."
+          ],
+          "explain": "`useActionState`는 첫째 자리에 state를 넣어 불러요. 액션을 `(prevState, formData)`로 고쳐요.",
           "page": 24
         },
         {
           "id": "e2",
-          "q": "Zod 4에서 `z.string({ invalid_type_error: \"...\" })`처럼 Zod 3 예제를 그대로 붙이면 어떻게 되나요?",
+          "q": "가격에 `4500`을 넣어도 `Invalid input: expected number, received string`이 나와요. 스키마는 `price: z.number()`예요. 왜일까요?",
           "choices": [
-            "경고 없이 그대로 동작해요",
-            "런타임에서만 오류가 나요",
-            "`'invalid_type_error' does not exist` 타입 오류(`TS2769`)가 나요. Zod 4에서는 `{ error: \"...\" }`로 적어야 해요"
+            "`4500`이 0보다 크지 않다고 봤어요",
+            "`.trim()`을 빼서 빈칸이 남았어요",
+            "폼에서 온 값이 글자 `\"4500\"`이에요"
           ],
           "answer": 2,
-          "explain": "Zod 4에서는 `{ error: \"문구\" }`와 `z.flattenError()`를 써요.",
+          "notes": [
+            "0보다 큰지는 `.positive()`가 봐요. 이 스키마에는 없고, 문구도 숫자가 아니라고 말해요.",
+            "빈칸이 없는 `4500`도 똑같이 막혀요. 글자인지 숫자인지가 문제예요.",
+            ""
+          ],
+          "explain": "폼 값은 늘 글자예요. `z.coerce.number()`로 바꾸면 `Number()`로 숫자를 만든 뒤 검사해요.",
           "page": 26
         },
         {
           "id": "e3",
-          "q": "검사에 실패해 오류 메시지가 떴는데 사용자가 입력했던 값이 폼 칸에서 다 사라지는 까닭과 해결법은 무엇인가요?",
+          "q": "오류가 나도 이름 칸에 적은 값이 남아야 해요. `defaultValue={state.values?.name}`은 적었는데 여전히 비어요. 무엇이 빠졌나요?",
           "choices": [
-            "React 19는 액션이 끝나면 칸을 `defaultValue`로 되돌려요. 실패 시 `values`를 돌려주고 `defaultValue={state.values?.name}`으로 채워요",
-            "Next.js가 실패 시 페이지를 강제 새로고침해서예요",
-            "`<input>`에 `required`를 빼서 그래요"
+            "입력칸의 `value`와 `onChange`",
+            "실패했을 때 돌려주는 객체의 `values`",
+            "실패했을 때 부르는 `updateTag(\"menus\")`"
           ],
-          "answer": 0,
-          "explain": "실패할 때만 `values`를 돌려주고 `defaultValue`에 연결하면, 오류 시에는 적은 값이 남고 성공 시에는 칸이 깔끔히 비어요.",
+          "answer": 1,
+          "notes": [
+            "그렇게 적으면 `useState`까지 더해야 해요. 지금은 `defaultValue`에 넣을 값이 없는 것이 문제예요.",
+            "",
+            "`updateTag`는 메뉴 메모를 버려요. 칸에 적은 글자와는 상관없어요."
+          ],
+          "explain": "React는 액션이 끝나면 칸을 `defaultValue`로 되돌려요. 실패할 때 `values`를 같이 `return`해야 넣을 값이 생겨요.",
           "page": 27
         }
       ]
@@ -245,26 +318,36 @@
       "questions": [
         {
           "id": "s1",
-          "q": "Zod 검사를 붙인 뒤 `curl`로 빈 이름과 `price=-500`을 보냈을 때 결과는 어떻게 달라졌나요?",
+          "q": "누군가 페이지 HTML에서 숨은 칸 네 개를 그대로 옮겨 적고, curl로 이름 `모카`와 가격 `0`을 보냈어요. 무엇이 저장을 막나요?",
           "choices": [
-            "`curl` 요청은 여전히 저장돼요",
-            "응답에 칸별 오류 문구 두 줄이 돌아오고, `data/menus.json`의 메뉴 수는 4개 그대로 저장되지 않아요",
-            "서버가 500 오류로 꺼져요"
+            "숨은 칸의 `$ACTION_KEY`",
+            "액션 안의 `safeParse`",
+            "`MenuForm`의 `defaultValue`"
           ],
           "answer": 1,
-          "explain": "브라우저를 거치지 않은 `curl` 요청도 서버의 Zod 검사를 반드시 거치므로 잘못된 값이 저장되지 않아요.",
+          "notes": [
+            "숨은 칸은 페이지 HTML에 그대로 있어요. 누구나 옮겨 적을 수 있어서 비밀번호처럼 막아 주지 못해요.",
+            "",
+            "`defaultValue`는 칸에 처음 넣는 값이에요. 들어온 값을 검사하지 않아요."
+          ],
+          "explain": "어떤 길로 와도 액션 안의 검사를 거쳐야 저장돼요. `0`은 `가격은 0원보다 커야 해요`에 걸려요.",
           "page": 30
         },
         {
           "id": "s2",
-          "q": "`\" 바닐라라떼 \"`와 `\"5200\"`을 보냈을 때 `addMenu`에 `values`가 아니라 `result.data.name`과 `result.data.price`를 넘기는 까닭은 무엇인가요?",
+          "q": "검사를 통과한 뒤 `addMenu(values.name, values.price)`로 저장했어요. 이름 `\" 모카 \"`와 가격 `5500`을 보내면 파일에 어떻게 들어가나요?",
           "choices": [
-            "`values`는 서버에서 읽을 수 없는 타입이기 때문이에요",
-            "`result.data`에만 `id`가 자동으로 생성되기 때문이에요",
-            "`result.data`에는 `trim()`으로 빈칸이 잘린 이름과 `coerce`로 숫자가 된 가격 `5200`이 들어 있기 때문이에요"
+            "`\"모카\"`와 숫자 `5500`",
+            "아무것도 들어가지 않아요",
+            "`\" 모카 \"`와 글자 `\"5500\"`"
           ],
           "answer": 2,
-          "explain": "검사와 다듬기를 마친 `result.data`를 저장해야 깔끔한 문자열과 숫자 가격으로 `menus.json`에 기록돼요.",
+          "notes": [
+            "빈칸을 자르고 숫자로 바꾼 값은 `result.data`에 있어요. `values`는 폼에서 꺼낸 그대로예요.",
+            "검사는 이미 통과했어요. 저장하는 줄까지 와서 파일에 써져요.",
+            ""
+          ],
+          "explain": "`safeParse`는 `values`를 고치지 않아요. 다듬은 값은 `result.data`에 있으니 그 값으로 저장해요.",
           "page": 31
         }
       ]

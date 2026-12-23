@@ -1,0 +1,11 @@
+$ uv run order_server.py slow 2
+주문 서버를 켰어요: http://localhost:8000/orders (멈추기: Ctrl+C)
+201 {"id": 1, "menuId": 1, "qty": 2}
+201 {"id": 1, "menuId": 1, "qty": 2}
+201 {"id": 1, "menuId": 1, "qty": 2}
+422 {"error": "이 키로 받은 주문과 내용이 달라요"}
+400 {"error": "Idempotency-Key가 빠졌어요"}
+    3초 뒤에 답하려고 보니 손님이 이미 끊었어요
+    3초 뒤에 답하려고 보니 손님이 이미 끊었어요
+^C
+서버를 껐어요.

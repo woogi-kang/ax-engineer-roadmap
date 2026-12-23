@@ -4,7 +4,7 @@ import { projects } from "@/lib/ax";
 import { chapterInfo } from "@/lib/chapter";
 import { deckUrl, pdfUrl, slidesOf, type ChapterRef } from "@/lib/content";
 import { rehypeLesson } from "@/lib/lesson";
-import { lessonFiles, rehypeSlideLinks, renderReadme } from "@/lib/markdown";
+import { lessonFiles, rehypeSlideLinks, renderReadme, zipName } from "@/lib/markdown";
 import { chapterTopics } from "@/lib/links";
 import { topicBySlug } from "@/lib/roadmap";
 import ChapterExperiment, { hasExperiment } from "./ChapterExperiment";
@@ -25,7 +25,7 @@ function Materials({ dir, files }: { dir: string; files: string[] }) {
       const name = file.replace(/^(examples?|datasets|tools)\//, "").replace(/^(samples|stages)\//, "");
       const loop = dir === "68-js-loops" && ["infinite.js", "e-wrong.js"].includes(name);
       return <li key={file}>
-        <a href={`/decks/${dir}/${encodeURI(file)}`} {...(page ? { target: "_blank", rel: "noopener" } : { download: true })}>
+        <a href={`/decks/${dir}/${encodeURI(file)}`} {...(page ? { target: "_blank", rel: "noopener" } : { download: file.endsWith(".zip") ? zipName(`/decks/${dir}/${file}`) : true })}>
           {page ? <ArrowUpRight aria-hidden size={16} /> : <Download aria-hidden size={15} />}
           <span className="sr-only">{page ? "예제 열기 " : "파일 받기 "}</span>
           {name}{loop && " (무한 반복 예제)"}
@@ -93,10 +93,10 @@ export default async function ChapterBody({
   const applied = projects.filter(project => project.basics.some(id => id === dir));
   const withNotes = slides.filter((s) => s.note);
   const files = lessonFiles(dir);
-  const practiceData = no ? practiceOf(dir) : null;
+  const practiceData = practiceOf(dir);
   const practiceCount = practiceData?.cells.filter((cell) => !cell.hidden).length ?? 0;
   const practice = practiceCount > 0;
-  const quizData = no ? loadQuiz(dir) : null;
+  const quizData = loadQuiz(dir);
   const quizCount = quizData?.parts.reduce((sum, part) => sum + part.questions.length, 0) ?? 0;
   const quiz = quizCount > 0;
   const interactive = hasExperiment(dir);
@@ -130,8 +130,8 @@ export default async function ChapterBody({
           </section>
         </div>
       )}
-      {no && practice && <div id="panel-practice" role="tabpanel" aria-labelledby="tab-practice" hidden><ChapterPractice dir={dir} no={no} /></div>}
-      {no && quiz && <div id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden><ChapterQuiz dir={dir} no={no} parts={chapterInfo(dir).parts} /></div>}
+      {practice && <div id="panel-practice" role="tabpanel" aria-labelledby="tab-practice" hidden><ChapterPractice dir={dir} no={no} /></div>}
+      {quiz && <div id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden><ChapterQuiz dir={dir} no={no} parts={chapterInfo(dir).parts} /></div>}
       {ref && (
         <div id="panel-ref" role="tabpanel" aria-labelledby="tab-ref" hidden>
           <section aria-label="찾아보기" className="lesson lesson-ref">

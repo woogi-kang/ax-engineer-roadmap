@@ -834,8 +834,8 @@ def logline(scene, word):
 
 
 o = frame("x-gw", EB3, "502, 504는 nginx가 뒤의 앱에 닿지 못했다는 뜻이에요", C3)
-cases = [("localhost를 적었어요", f"proxy_pass http://localhost:8001/;", "x-local", 0, "x-local-log", "connect() failed", "컨테이너 안의 localhost는 nginx 자신이에요", "proxy_pass http://menu/;"),
-         ("menu 앱이 꺼져 있어요", "docker compose stop menu", "x-502", 1, "x-502-log", "timed out", "1분쯤 기다린 뒤에 나와요", "docker compose start menu")]
+cases = [("localhost를 적었어요", f"proxy_pass http://localhost:8001/;", "x-local", 0, "x-local-log", "connect() failed", "컨테이너 안의 localhost는 nginx 자신이에요. 앱 포트를 잘못 적어도 같은 글이 나와요", "proxy_pass http://menu/;"),
+         ("menu 앱이 꺼져 있어요", "docker compose stop menu", "x-502", 1, "x-502-log", "timed out", "1분쯤 기다린 뒤에 나와요. 컴퓨터에 따라 No route to host와 502로 나오기도 해요", "docker compose start menu")]
 y = 214
 for k, (head, why_cmd, sc, ki, lsc, word, why_, fix) in enumerate(cases):
     a = bi("rise", 2 * k + 1)
@@ -852,7 +852,7 @@ for k, (head, why_cmd, sc, ki, lsc, word, why_, fix) in enumerate(cases):
     o.append(p(f"position:absolute;left:96px;top:{yy}px;font-size:26px;font-weight:700;color:{INK}", e(why_), bi("fade", 2 * k + 2)))
     o.append(pill(96 + tw(why_, 26, False) + 40, yy - 4, fix, GR, 2 * k + 2, size=22))
     y = yy + 90
-W("x-gw", o, "5로 시작하는 Gateway 오류는 nginx는 살아 있는데 뒤의 앱에 닿지 못했다는 뜻이에요. 첫 번째는 proxy_pass에 localhost:8001을 적었을 때예요. 컨테이너 안에서 localhost는 nginx 컨테이너 자신이라, 그 안에는 8001번에서 기다리는 앱이 없어요. 기록에 connect() failed, Connection refused가 남아요. 서비스 이름 menu로 적어요. 두 번째는 menu 앱이 꺼져 있을 때예요. nginx가 1분쯤 기다리다 504 Gateway Time-out을 돌려주고, 기록에 upstream timed out이 남아요. docker compose start menu로 다시 켜요. docker compose logs web은 compose의 web 서비스 기록을 보여 줘요. 1강의 docker logs와 같아요. HTML은 제목 줄, 기록은 마지막 오류 줄만 옮겼어요." + REAL, ("p3", "자주 나는 오류"))
+W("x-gw", o, "5로 시작하는 Gateway 오류는 nginx는 살아 있는데 뒤의 앱에 닿지 못했다는 뜻이에요. 첫 번째는 proxy_pass에 localhost:8001을 적었을 때예요. 컨테이너 안에서 localhost는 nginx 컨테이너 자신이라, 그 안에는 8001번에서 기다리는 앱이 없어요. 기록에 connect() failed, Connection refused가 남아요. 주소는 찾았는데 그 포트에서 기다리는 앱이 없다는 뜻이에요. 그래서 서비스 이름을 바르게 적어도 앱이 80번이 아닌 포트에서 기다리거나 앱이 오류로 죽었으면 같은 글이 나와요. 여기서는 서비스 이름 menu로 적으면 돼요. 두 번째는 menu 앱이 꺼져 있을 때예요. nginx가 1분쯤 기다리다 504 Gateway Time-out을 돌려주고, 기록에 upstream timed out이 남아요. 1분은 nginx가 앱에 연결되기를 기다리는 기본 시간이에요. 컴퓨터에 따라 더 빨리 502가 나오고 기록에 No route to host가 남기도 해요. 둘 다 앱 컨테이너가 꺼져 있다는 뜻이니 docker compose ps로 보고 docker compose start menu로 다시 켜요. docker compose logs web은 compose의 web 서비스 기록을 보여 줘요. 1강의 docker logs와 같아요. HTML은 제목 줄, 기록은 마지막 오류 줄만 옮겼어요." + REAL, ("p3", "자주 나는 오류"))
 
 o = frame("x-test", EB3, "nginx -t가 틀린 파일과 줄 번호를 알려 줘요", C3)
 semi = RA("x-semi")
@@ -904,9 +904,9 @@ xpl[3] = xpl[3].replace('"80:80"', '"8080:80"')
 ed, g = editor("xp-ed", "compose.yaml", [yaml_html(l, {"8080": f'style="background:#E4F3EA;border-radius:4px"{MARK(2)}'} if "8080" in l else None) for l in xpl], 96, yb, 760, fs=34, color=MAG, nums=False)
 o.append(ed)
 o.append(addr(920, yb + 30, "localhost:8080/menu/", NG, 3, size=34))
-o.append(p(f"position:absolute;left:920px;top:{yb + 130}px;width:904px;font-size:30px;font-weight:700;line-height:1.6;color:{INK}", "주소에 :8080만 붙이면 나머지는 그대로예요.", bi("fade", 3)))
+o.append(p(f"position:absolute;left:920px;top:{yb + 130}px;width:904px;font-size:30px;font-weight:700;line-height:1.6;color:{INK}", "주소에 :8080을 붙이고 끝의 /까지 적어요.", bi("fade", 3)))
 o.append(p(f"position:absolute;left:920px;top:{yb + 200}px;width:904px;font-size:27px;line-height:1.6;color:{SUB}", "Windows의 IIS나 Mac의 다른 웹 서버가 80번을 쓰고 있을 수 있어요.", bi("fade", 3)))
-W("x-port", o, "1강에서 본 포트 겹침 오류가 80번에서도 나요. 다른 컨테이너나 프로그램이 이미 80번을 쓰고 있으면 web만 켜지지 못하고 port is already allocated가 나와요. menu와 order는 켜졌는데 web만 Starting에서 멈췄어요. 먼저 docker ps로 80번을 쓰는 컨테이너가 있는지 보고 꺼요. 컨테이너가 아닌 프로그램이 쓰고 있으면 compose.yaml의 ports를 8080:80으로 바꾸고 다시 docker compose up -d를 쳐요. 주소에 :8080만 붙이면 /menu/, /order/는 그대로예요. 이 출력은 80번에 nginx 컨테이너 하나를 먼저 띄워서 만들었어요. 긴 오류 줄은 화면 폭에 맞춰 줄만 바꿨어요." + REAL)
+W("x-port", o, "1강에서 본 포트 겹침 오류가 80번에서도 나요. 다른 컨테이너나 프로그램이 이미 80번을 쓰고 있으면 web만 켜지지 못하고 port is already allocated가 나와요. menu와 order는 ✔로 켜졌고, web 줄만 ✘로 끝나고 오류가 나와요. 먼저 docker ps로 80번을 쓰는 컨테이너가 있는지 보고 꺼요. 컨테이너가 아닌 프로그램이 쓰고 있으면 compose.yaml의 ports를 8080:80으로 바꾸고 다시 docker compose up -d를 쳐요. 주소에 :8080을 붙이면 나머지 경로 /menu/, /order/는 그대로예요. 끝의 /까지 적어요. /를 빼고 localhost:8080/menu를 열면 nginx가 /menu/로 옮기라고 답하는데, 이때 자기가 기다리는 80번 주소를 알려 줘서 8080이 빠질 수 있어요. 이 출력은 80번에 nginx 컨테이너 하나를 먼저 띄워서 만들었어요. 긴 오류 줄은 화면 폭에 맞춰 줄만 바꿨어요." + REAL)
 
 # =====================================================================
 # part 4: real tasks
@@ -956,7 +956,7 @@ W("r-add", o, "이번 주 이벤트를 보여 줄 앱 하나를 새로 붙여요
 # =====================================================================
 o = frame("trouble", "정리", "막히면 이렇게 풀어요", RED)
 tr = [("404 Not Found", "그 경로에 파일이나 location이 없어요", "파일 이름, location, reload"),
-      ("502 Bad Gateway", "nginx가 앱에 연결하지 못했어요", "proxy_pass에 서비스 이름"),
+      ("502 Bad Gateway", "그 주소와 포트에서 기다리는 앱이 없어요", "서비스 이름과 앱 포트 보기"),
       ("504 Gateway Time-out", "앱이 꺼져 있거나 답이 없어요", "docker compose ps 뒤 start"),
       ("[emerg] unexpected \"}\"", "윗줄 끝에 ;가 빠졌어요", "알려 준 줄과 윗줄 보기"),
       ("host not found in upstream", "서비스 이름이 compose.yaml과 달라요", "이름을 똑같이"),

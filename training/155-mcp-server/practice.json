@@ -1,0 +1,130 @@
+{
+ "v": 1,
+ "kind": "python",
+ "packages": [
+  "pydantic"
+ ],
+ "source": "브라우저와 같은 Pyodide(파이썬 3.14, pydantic 2.12)에서 실제로 실행한 결과. 인자 검사 순서와 오류 글은 mcp 2.4.0 서버와 맞춰 봤어요",
+ "cells": [
+  {
+   "id": "h1",
+   "chain": "a",
+   "hidden": true,
+   "code": "import inspect, json, os, runpy, shlex, tempfile\nfrom pathlib import Path\nfrom typing import Annotated, Literal\nfrom pydantic import BaseModel, Field, ValidationError, create_model\n\nPRICES = {\"아메리카노\": 4000, \"라떼\": 4500, \"레몬 에이드\": 5000}\nHOURS = {\"평일\": \"오전 8시부터 오후 9시까지\", \"주말\": \"오전 10시부터 오후 8시까지\"}\nMenu = Literal[\"아메리카노\", \"라떼\", \"레몬 에이드\"]\n\nclass ToolError(Exception):\n    pass\n\ndef _model(fn):\n    fields = {n: (p.annotation, ...) for n, p in inspect.signature(fn).parameters.items()}\n    return create_model(fn.__name__ + \"Arguments\", **fields)\n\ndef show(fn):\n    for name, spec in _model(fn).model_json_schema()[\"properties\"].items():\n        spec.pop(\"title\", None)\n        print(f\"{name}: {json.dumps(spec, ensure_ascii=False)}\")\n\ndef call(fn, **args):\n    try:\n        ok = _model(fn).model_validate(args)\n    except ValidationError as e:\n        for err in e.errors():\n            print(f\"실행 전에 막음: {err['loc'][0]} = {args[err['loc'][0]]} · {err['msg']}\")\n        return\n    print(\"결과:\", fn(**{n: getattr(ok, n) for n in args}))\n\ndef answer(fn, **args):\n    head = f\"Error executing tool {fn.__name__}\"\n    try:\n        out = fn(**args)\n        bad = not isinstance(out, str)\n        text = head if bad else out\n    except ToolError as e:\n        bad, text = True, f\"{head}: {e}\"\n    except Exception:\n        bad, text = True, head\n    print(f\"isError: {bad} | {text}\")\n\ndef words(cmd):\n    parts = shlex.split(cmd.replace(\"\\\\\\n\", \" \"))\n    for w in parts[parts.index(\"--tool-name\"):]:\n        print(f\"[{w}]\")\n\ndef try_server(source):\n    here = os.getcwd()\n    for label, start in ((\"app의 바깥 폴더에서 켜면\", \".\"), (\"또 다른 폴더에서 켜면\", \"other\")):\n        with tempfile.TemporaryDirectory() as top:\n            top = Path(top)\n            (top / \"app\").mkdir()\n            (top / \"other\").mkdir()\n            (top / \"app\" / \"cafe_server.py\").write_text(source, encoding=\"utf-8\")\n            os.chdir(top / start)\n            try:\n                runpy.run_path(os.path.relpath(top / \"app\" / \"cafe_server.py\"))\n                found = sorted(str(p.relative_to(top)) for p in top.rglob(\"*.json\"))\n            finally:\n                os.chdir(here)\n        print(f\"{label} → {', '.join(found) or '파일 없음'}\")\n"
+  },
+  {
+   "id": "a1",
+   "chain": "a",
+   "page": 6,
+   "part": "2. 읽기 도구",
+   "title": "Literal로 요일을 둘만 받기",
+   "code": "# call()은 서버처럼 인자부터 검사하고, 맞을 때만 함수를 실행해요. Literal은 이미 불러와 뒀어요.\n# 지금은 day가 str이라 '토요일'도 함수 안까지 들어가요. \"평일\", \"주말\"만 받게 고치세요.\ndef get_hours(day: str) -> str:\n    \"\"\"평일 또는 주말의 영업시간을 알려 줘요.\"\"\"\n    print(\"함수 실행:\", day)\n    return HOURS.get(day, \"몰라요\")\n\nshow(get_hours)\ncall(get_hours, day=\"토요일\")\ncall(get_hours, day=\"주말\")",
+   "diff": "고쳐 보는 칸이에요. 처음 코드는 토요일에도 함수가 실행돼요. 맞게 고치면 enum이 생기고 '함수 실행'이 주말 한 번만 찍혀요.",
+   "expect": [
+    "day: {\"enum\": [\"평일\", \"주말\"], \"type\": \"string\"}",
+    "실행 전에 막음: day = 토요일 · Input should be '평일' or '주말'",
+    "함수 실행: 주말",
+    "결과: 오전 10시부터 오후 8시까지"
+   ]
+  },
+  {
+   "id": "b1",
+   "chain": "a",
+   "page": 7,
+   "part": "2. 읽기 도구",
+   "title": "어떤 도구에 사람 확인을 붙일까",
+   "code": "# 서버가 준 도구 목록에서 이름과 힌트만 추렸어요. delete_menu는 연습용으로 더한 도구예요.\ntools = [\n    {\"name\": \"get_price\", \"annotations\": {\"readOnlyHint\": True}},\n    {\"name\": \"place_order\"},\n    {\"name\": \"find_order\", \"annotations\": {\"readOnlyHint\": True}},\n    {\"name\": \"delete_menu\", \"annotations\": {\"readOnlyHint\": False}},\n]\n\nfor tool in tools:\n    hint = tool.get(\"annotations\", {}).get(\"readOnlyHint\")\n    ask = hint == False  # 힌트가 없는 도구도 사람에게 묻게 고치세요\n    print(tool[\"name\"], \"→\", \"사람에게 확인\" if ask else \"바로 실행\")",
+   "diff": "고쳐 보는 칸이에요. 처음 코드는 힌트가 없는 place_order를 바로 실행해요. 힌트가 True일 때만 바로 실행하면 돼요.",
+   "expect": [
+    "get_price → 바로 실행",
+    "place_order → 사람에게 확인",
+    "find_order → 바로 실행",
+    "delete_menu → 사람에게 확인"
+   ]
+  },
+  {
+   "id": "c1",
+   "chain": "a",
+   "page": 9,
+   "part": "3. 쓰기 도구",
+   "title": "Field로 30잔까지 받기",
+   "code": "# 단체 주문을 받게 됐어요. 30잔까지는 되고 31잔부터는 막히게 숫자 하나를 고치세요.\ndef place_order(menu: Menu, qty: Annotated[int, Field(ge=1, le=20, description=\"잔 수\")]) -> dict:\n    \"\"\"주문을 하나 받아 합계를 돌려줘요.\"\"\"\n    print(\"함수 실행:\", menu, qty)\n    return {\"menu\": menu, \"qty\": qty, \"total\": PRICES[menu] * qty}\n\nshow(place_order)\nfor qty in [0, 30, 31]:\n    call(place_order, menu=\"라떼\", qty=qty)",
+   "diff": "고쳐 보는 칸이에요. 처음 코드는 30잔도 막아요. le를 30으로 바꾸면 maximum도 30이 되고, 0잔과 31잔에서는 함수가 실행되지 않아요.",
+   "expect": [
+    "menu: {\"enum\": [\"아메리카노\", \"라떼\", \"레몬 에이드\"], \"type\": \"string\"}",
+    "qty: {\"description\": \"잔 수\", \"maximum\": 30, \"minimum\": 1, \"type\": \"integer\"}",
+    "실행 전에 막음: qty = 0 · Input should be greater than or equal to 1",
+    "함수 실행: 라떼 30",
+    "결과: {'menu': '라떼', 'qty': 30, 'total': 135000}",
+    "실행 전에 막음: qty = 31 · Input should be less than or equal to 30"
+   ]
+  },
+  {
+   "id": "d1",
+   "chain": "a",
+   "page": 10,
+   "part": "3. 쓰기 도구",
+   "title": "결과에서 합계만 꺼내기",
+   "code": "# Inspector로 레몬 에이드 세 잔을 주문하고 받은 결과예요. 같은 값이 글자와 JSON으로 두 번 들어 있어요.\nresult = {\n    \"content\": [{\"type\": \"text\", \"text\": '{\"order_id\":\"A2\",\"menu\":\"레몬 에이드\",\"qty\":3,\"total\":15000}'}],\n    \"structuredContent\": {\"order_id\": \"A2\", \"menu\": \"레몬 에이드\", \"qty\": 3, \"total\": 15000},\n    \"isError\": False,\n}\n# 영수증에 합계만 찍어요. 지금은 글자에서 바로 꺼내려다 오류가 나요. total을 찾는 길을 고치세요.\ntotal = result[\"content\"][0][\"text\"][\"total\"]\nprint(f\"합계 {total:,}원\")",
+   "diff": "고쳐 보는 칸이에요. 처음 코드는 글자(str)에 열쇠를 써서 오류가 나요. structuredContent는 딕셔너리라 total을 바로 꺼내요.",
+   "expect": [
+    "합계 15,000원"
+   ]
+  },
+  {
+   "id": "e1",
+   "chain": "a",
+   "page": 13,
+   "part": "4. 실패 알리기",
+   "title": "없는 메뉴를 실패로 알리기",
+   "code": "# answer()는 서버가 돌려줄 결과를 한 줄로 보여 줘요. ToolError는 이미 불러와 뒀어요.\n# 지금은 없는 메뉴도 isError가 False라 성공한 것처럼 보여요. 실패로 알리게 고치세요.\ndef get_price(menu: str) -> str:\n    \"\"\"메뉴 이름을 받아 가격을 알려 줘요.\"\"\"\n    if menu not in PRICES:\n        return f\"'{menu}'은(는) 메뉴에 없어요.\"\n    return f\"{menu}은(는) {PRICES[menu]}원이에요.\"\n\nanswer(get_price, menu=\"라떼\")\nanswer(get_price, menu=\"녹차 라떼\")",
+   "diff": "고쳐 보는 칸이에요. 처음 코드는 실패도 isError: False예요. ValueError를 던지면 True가 되지만, 까닭이 빠지고 Error executing tool get_price까지만 나와요.",
+   "expect": [
+    "isError: False | 라떼은(는) 4500원이에요.",
+    "isError: True | Error executing tool get_price: '녹차 라떼'은(는) 메뉴에 없어요."
+   ]
+  },
+  {
+   "id": "f1",
+   "chain": "a",
+   "page": 16,
+   "part": "5. Inspector로 불러 보기",
+   "title": "띄어쓰기가 든 인자 묶기",
+   "code": "# 터미널은 띄어쓰기마다 말을 끊어요. words()는 끊긴 조각을 하나씩 괄호에 넣어 보여 줘요.\n# 지금은 레몬과 에이드가 두 조각이에요. 따옴표를 넣어 menu 값을 한 조각으로 만드세요.\ncmd = r'''\nnpx -y @modelcontextprotocol/inspector --cli uv run cafe_server.py\n  --method tools/call --tool-name place_order --tool-arg menu=레몬 에이드 --tool-arg qty=3\n'''\nwords(cmd)",
+   "diff": "고쳐 보는 칸이에요. 처음 코드는 [menu=레몬]과 [에이드]로 갈라져요. 따옴표는 menu= 앞부터 감싸도, 값만 감싸도 돼요.",
+   "expect": [
+    "[--tool-name]",
+    "[place_order]",
+    "[--tool-arg]",
+    "[menu=레몬 에이드]",
+    "[--tool-arg]",
+    "[qty=3]"
+   ]
+  },
+  {
+   "id": "g1",
+   "chain": "a",
+   "page": 19,
+   "part": "6. Claude Code에 붙이기",
+   "title": "허락하기 전에 .mcp.json 읽기",
+   "code": "# 팀원이 Git에 올린 .mcp.json이에요. notes 서버와 그 패키지 이름은 연습용으로 지어냈어요.\n# 허락하기 전에 서버마다 내 컴퓨터에서 무슨 명령이 돌지 읽어 봐요.\ntext = '''\n{\"mcpServers\": {\n  \"cafe\":  {\"type\": \"stdio\", \"command\": \"uv\", \"args\": [\"run\", \"cafe_server.py\"]},\n  \"notes\": {\"type\": \"stdio\", \"command\": \"npx\", \"args\": [\"-y\", \"처음보는패키지@latest\"]}\n}}\n'''\nfor name, server in json.loads(text)[\"mcpServers\"].items():\n    print(name, \"→\", server[\"command\"], *server[\"args\"])\n# 하나는 우리 폴더의 파일을 켜고, 하나는 인터넷에서 그때그때 새 버전을 받아 실행해요. 어느 쪽을 먼저 살펴볼까요?",
+   "expect": [
+    "cafe → uv run cafe_server.py",
+    "notes → npx -y 처음보는패키지@latest"
+   ]
+  },
+  {
+   "id": "x1",
+   "chain": "a",
+   "page": 20,
+   "part": "7. 실제 상황",
+   "title": "어디서 켜도 서버 옆에 저장하기",
+   "code": "# 서버 파일은 app 폴더에 있는데, 켜는 폴더는 호스트가 정해요. try_server()가 두 폴더에서 켜 봐요.\n# 어디서 켜든 주문 파일이 app 안에 생기게 ORDERS_FILE 줄을 고치세요.\nsource = '''\nfrom pathlib import Path\n\nORDERS_FILE = Path(\"orders.json\")\nORDERS_FILE.write_text(\"{}\", encoding=\"utf-8\")\n'''\ntry_server(source)",
+   "diff": "고쳐 보는 칸이에요. 처음 코드는 켠 폴더마다 다른 곳에 파일이 생겨요. 서버 파일의 위치인 __file__에서 출발하면 두 번 모두 app/orders.json이에요.",
+   "expect": [
+    "app의 바깥 폴더에서 켜면 → app/orders.json",
+    "또 다른 폴더에서 켜면 → app/orders.json"
+   ]
+  }
+ ]
+}

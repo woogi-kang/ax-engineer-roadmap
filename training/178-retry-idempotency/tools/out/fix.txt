@@ -1,0 +1,9 @@
+shop_demo=# UPDATE dead_letter
+shop_demo-# SET body = '{"menuId": 4, "qty": 1}', idem_key = 'k1-0002-2'
+shop_demo-# WHERE id = 2 RETURNING idem_key, body;
+ idem_key  |          body
+-----------+-------------------------
+ k1-0002-2 | {"menuId": 4, "qty": 1}
+(1 row)
+
+UPDATE 1

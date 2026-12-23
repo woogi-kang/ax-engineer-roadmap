@@ -17,7 +17,7 @@
 - `app/layout.tsx`는 모든 페이지를 감싸는 틀이고, `app/page.tsx`는 주소 `/`의 화면이라는 것을 설명해요.
 - `npm run dev`로 개발 서버(`localhost:3000`)를 켜고, 저장하면 바로 바뀌는 것(Fast Refresh)을 확인해요.
 - Vite 프로젝트의 `index.html`, `App.tsx`, `dist`가 Next.js에서 어느 파일로 바뀌는지 짝지어요.
-- 자주 나는 오류 여섯 가지를 메시지로 알아보고 고쳐요.
+- 자주 나는 오류 일곱 가지를 메시지로 알아보고 고쳐요.
 
 ## 시작하기 전에
 
@@ -40,15 +40,6 @@
 | 정리 | 32~33 | 오늘 배운 것과 한 장 요약 |
 
 ## 핵심 개념
-
-```
-npx create-next-app@latest next-cafe
-   질문(추천 기본값 Yes)
-   틀 복사(app/, public/, 설정 파일)
-   npm install(next, react, react-dom 등 349개)
-npm run dev
-   http://localhost:3000
-```
 
 ```
 next-cafe/
@@ -120,26 +111,7 @@ create-next-app@16.5.1
 Ok to proceed? (y) y
 ✔ Would you like to use the recommended Next.js defaults? › Yes, use recommended defaults
 Creating a new Next.js app in /Users/haneul/next-cafe.
-
-Using npm.
-
 Initializing project with template: app-tw
-
-
-Installing dependencies:
-- next
-- react
-- react-dom
-
-Installing devDependencies:
-- @tailwindcss/turbopack
-- @types/node
-- @types/react
-- @types/react-dom
-- eslint
-- eslint-config-next
-- tailwindcss
-- typescript
 
 added 349 packages, and audited 350 packages in 19s
 
@@ -149,7 +121,7 @@ Generating route types...
 Success! Created next-cafe at /Users/haneul/next-cafe
 ```
 
-출력 중간의 `npm warn ERESOLVE` 경고 세 줄, 후원(funding) 안내, 맨 아래 안내 문단은 줄였어요. 경고가 나와도 만들기는 끝까지 돼요.
+출력 중간의 설치 목록과 `npm warn ERESOLVE` 경고 세 줄, 후원(funding) 안내, 맨 아래 안내 문단은 줄였어요. 경고가 나와도 만들기는 끝까지 돼요.
 
 3. 폴더에 들어가 개발 서버를 켜요. 브라우저로 `http://localhost:3000`을 열어요.
 
@@ -207,7 +179,85 @@ export const metadata: Metadata = {
       lang="ko"
 ```
 
-7. React 6강에서 만든 `src/components` 폴더를 `next-cafe` 맨 위에 `components`로 복사하고, `app/page.tsx`에서 `@/`로 불러요.
+7. `next-cafe` 맨 위에 `components` 폴더를 만들고, 아래 접은 칸의 파일 네 개를 그 안에 만들어요. React 6강에서 만든 메뉴판과 한 글자도 다르지 않아요. React 14강까지 고친 `my-cafe`의 `components`를 그대로 복사하면 `useState`와 `useEffect` 때문에 Build Error가 나요. 까닭은 5강에서 봐요.
+
+<details>
+<summary>components 폴더에 만들 파일 네 개</summary>
+
+```tsx
+// components/OrderButton.tsx
+function OrderButton() {
+  return (
+    <button className="mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white">
+      담기
+    </button>
+  );
+}
+
+export default OrderButton;
+```
+
+```tsx
+// components/Header.tsx
+export default function Header() {
+  return (
+    <header>
+      <h1 className="text-center text-4xl font-bold text-amber-900">
+        우리 카페 메뉴
+      </h1>
+      <p className="mt-2 text-center text-amber-700">
+        매일 9시부터 21시까지 열어요
+      </p>
+    </header>
+  );
+}
+```
+
+```tsx
+// components/MenuList.tsx
+import OrderButton from "./OrderButton";
+
+function MenuList() {
+  return (
+    <section>
+      <div className="mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100">
+        <h2 className="text-2xl font-bold text-amber-900">아메리카노</h2>
+        <p className="mt-2 text-lg text-amber-700">4500원</p>
+        <OrderButton />
+      </div>
+      <div className="mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100">
+        <h2 className="text-2xl font-bold text-amber-900">라떼</h2>
+        <p className="mt-2 text-lg text-amber-700">5000원</p>
+        <OrderButton />
+      </div>
+      <div className="mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100">
+        <h2 className="text-2xl font-bold text-amber-900">모카</h2>
+        <p className="mt-2 text-lg text-amber-700">5500원</p>
+        <OrderButton />
+      </div>
+    </section>
+  );
+}
+
+export default MenuList;
+```
+
+```tsx
+// components/Footer.tsx
+function Footer() {
+  return (
+    <footer className="mt-10 text-center text-sm text-amber-700">
+      우리구 커피로 1 · 전화 02-123-4567
+    </footer>
+  );
+}
+
+export default Footer;
+```
+
+</details>
+
+네 파일을 저장했으면 `app/page.tsx`에서 `@/`로 불러요.
 
 ```tsx
 import Header from "@/components/Header";
@@ -263,9 +313,11 @@ Route (app)
 
 ## 문제 해결
 
+오류 창의 버전 옆에 `(stale)`이 보이면 더 새 버전의 Next.js가 나왔다는 표시예요. 수업은 그대로 해도 돼요.
+
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
-| `You are using Node.js 18.20.8. For Next.js, Node.js version ">=20.9.0" is required.` | Node.js 18에서 `npm run dev`를 쳤어요. | `nvm use 26`(Windows는 관리자 Git Bash에서 `nvm use 26`) 뒤 다시 켜요. |
+| `You are using Node.js 18.20.8. For Next.js, Node.js version ">=20.9.0" is required.` | Node.js 18에서 `npm run dev`를 쳤어요. | `nvm use 26`으로 바꾼 뒤 다시 켜요. Windows도 같은 명령이고, 고른 버전이 새 터미널에도 남아요. |
 | `Could not create a project called "NextCafe" because of npm naming restrictions:` | 폴더 이름에 대문자를 썼어요. | `next-cafe`처럼 소문자와 줄표로 적어요. |
 | `The directory next-cafe contains files that could conflict:` | 같은 이름의 폴더가 이미 있어요. | 다른 이름을 쓰거나, 필요 없는 폴더면 지우고 다시 쳐요. |
 | `⨯ Another next dev server is already running.` | 같은 프로젝트에서 `npm run dev`를 한 번 더 쳤어요. | 이미 켠 서버(`localhost:3000`)를 그대로 쓰거나 그 터미널에서 `Ctrl+C`로 끄고 다시 켜요. |

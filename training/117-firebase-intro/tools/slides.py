@@ -3,9 +3,9 @@ P1, P2, P3, P4, P5, P6 = "1. 왜 필요한가", "2. 가장 작은 예제", "3. �
 F17 = RES["files"]["f117"]
 
 
-def termw(x, y, w, rows_, fs=20, title="터미널", attrs=""):
+def termw(x, y, w, rows_, fs=20, title="터미널", attrs="", n=0):
     """term() whose long lines wrap at the window's width, like a real terminal."""
-    n = int((w - 48 - mw("$ ", fs)) / round(fs * 0.6))
+    n = n or int((w - 48 - mw("$ ", fs)) / round(fs * 0.6))
     out = []
     for kind, l in rows_:
         if mw(l, fs) <= n * round(fs * 0.6):
@@ -71,7 +71,7 @@ for k, (need, c, prod, when) in enumerate(NEED):
     o.append(say(980, y0 + 42, 340, need, INK, 30, 2 + k, 900))
     o.append(arrow(1330, y0 + 64, 1400, y0 + 64, c, 2 + k, 5, 16))
     o.append(nbox(1410, y0 + 4, 414, 120, prod, c, when, 2 + k, fs=32, subfs=22, dash=(k == 2)))
-W("why2", o, "같은 앱의 가게 소개 화면이에요. 가게 설명과 라떼 사진이 있지만 손님이 한마디를 남길 칸은 없어요. 남기게 하려면 모든 손님이 같이 읽고 쓰는 저장소가 있어야 해요. Next.js 19강 앱에 더 필요한 것을 Firebase 제품으로 짝지으면 이래요. 같이 보는 저장소는 Firestore예요. 오늘 손님 한마디를, 2강에서 메뉴와 주문을 옮겨요. 손님과 사장님을 구분하는 로그인은 Authentication이고 3강에서 붙여요. 메뉴 사진을 올리는 Storage는 2024년 9월에 발표된 변경으로 이제 유료 Blaze 요금제에서만 쓸 수 있어서 이 과정에서는 쓰지 않아요. 사진은 public/images 폴더에 둬요." + APP + " 이 화면은 태그 f112예요.")
+W("why2", o, "같은 앱의 가게 소개 화면이에요. 가게 설명과 라떼 사진이 있지만 손님이 한마디를 남길 칸은 없어요. 남기게 하려면 모든 손님이 같이 읽고 쓰는 저장소가 있어야 해요. Next.js 19강 앱에 더 필요한 것을 Firebase 제품으로 짝지으면 이래요. 같이 보는 저장소는 Firestore예요. 오늘 손님 한마디를, 2강에서 메뉴를, 3강에서 주문을 옮겨요. 손님과 사장님을 구분하는 로그인은 Authentication이고 3강에서 붙여요. 메뉴 사진을 올리는 Storage는 2024년 9월에 발표된 변경으로 이제 유료 Blaze 요금제에서만 쓸 수 있어서 이 과정에서는 쓰지 않아요. 사진은 public/images 폴더에 둬요." + APP + " 이 화면은 태그 f112예요.")
 
 o = [sec("big")] + head(P1, "브라우저가 웹 SDK로 Firebase 프로젝트에 바로 물어요")
 o.append(nbox(96, 300, 420, 200, "브라우저", BRW, "next-cafe 화면 · 웹 SDK", fs=36))
@@ -134,8 +134,9 @@ o.append(box(3, 804, c2(i_ui) - 14, 560, 28, BRW, 3))
 i_tab = next(i for i, (k_, l) in enumerate(rows2) if "Authentication" in l and "9099" in l)
 o.append(box(4, 804, c2(i_tab) - 14, 1000, 24 * 2 + 4, BRW, 3))
 o.append(say(96, 196 + fj.h + 110, 640, "demo-로 시작하는 프로젝트 ID는 콘솔에 만들지 않아도 돼요. 에뮬레이터 밖의 진짜 서비스에는 닿지 않아요.", INK, 26, 2, 400))
+o.append(say(96, 196 + fj.h + 240, 1400, "firestore.rules(18쪽)를 먼저 만들고 켜요. 없으면 모든 읽기와 쓰기를 허락해요", FB, 26, 1))
 o.append(why("--project demo-next-cafe: 진짜 프로젝트 없이 연습용 이름으로 켜요"))
-W("min2", o, "에뮬레이터는 Firestore와 Authentication을 내 컴퓨터에서 흉내 내는 프로그램이에요. 켜는 명령은 npx firebase emulators:start --project demo-next-cafe예요. 켤 에뮬레이터와 포트는 firebase.json에 적어 두었어요. Authentication은 9099, Firestore는 8080, 화면으로 보는 Emulator UI는 4000번이에요. 프로젝트 ID를 demo-로 시작하게 주면 CLI가 데모 프로젝트로 알아봐요. 주황 줄에 적힌 대로 에뮬레이터는 데모 설정으로 돌고, 에뮬레이터가 없는 다른 서비스에 가려 하면 실패해요. 그래서 콘솔에 프로젝트를 만들지 않고, 로그인도 하지 않고 연습할 수 있어요. All emulators ready가 보이면 다 켜진 거예요. 이 터미널은 켜 둔 채로 두고, 다른 명령은 새 터미널에서 쳐요. 에뮬레이터는 Java로 돌아서 JDK가 있어야 해요. 버전 문제는 5파트에서 봐요." + TERM + " 강의 준비 컴퓨터에서만 나온 줄 세 종류는 뺐어요. 공지 문구를 받아 오지 못했다는 줄, IPv6(::1) 포트 경고, 같은 데모 ID로 다른 에뮬레이터가 떠 있다는 경고예요. 에뮬레이터 표의 테두리 선은 슬라이드 글꼴에서 폭이 달라 창 밖으로 넘쳐서 뺐어요.")
+W("min2", o, "에뮬레이터는 Firestore와 Authentication을 내 컴퓨터에서 흉내 내는 프로그램이에요. 켜는 명령은 npx firebase emulators:start --project demo-next-cafe예요. 켤 에뮬레이터와 포트는 firebase.json에 적어 두었어요. 맨 위 rules에는 보안 규칙 파일 이름을 적어요. 켜기 전에 18쪽의 firestore.rules를 먼저 만들어요. 그 파일이 없으면 에뮬레이터는 모든 읽기와 쓰기를 허락하고, 나중에 만들어도 다시 읽지 않아요. Authentication은 9099, Firestore는 8080, 화면으로 보는 Emulator UI는 4000번이에요. 프로젝트 ID를 demo-로 시작하게 주면 CLI가 데모 프로젝트로 알아봐요. 주황 줄에 적힌 대로 에뮬레이터는 데모 설정으로 돌고, 에뮬레이터가 없는 다른 서비스에 가려 하면 실패해요. 그래서 콘솔에 프로젝트를 만들지 않고, 로그인도 하지 않고 연습할 수 있어요. All emulators ready가 보이면 다 켜진 거예요. 이 터미널은 켜 둔 채로 두고, 다른 명령은 새 터미널에서 쳐요. 에뮬레이터는 Java로 돌아서 JDK가 있어야 해요. 버전 문제는 5파트에서 봐요." + TERM + " 강의 준비 컴퓨터에서만 나온 줄 세 종류는 뺐어요. 공지 문구를 받아 오지 못했다는 줄, IPv6(::1) 포트 경고, 같은 데모 ID로 다른 에뮬레이터가 떠 있다는 경고예요. 에뮬레이터 표의 테두리 선은 슬라이드 글꼴에서 폭이 달라 창 밖으로 넘쳐서 뺐어요.")
 
 o = [sec("min3")] + head(P2, "스크립트 하나로 첫 문서를 써요")
 hs = ed("f117", "scripts/hello-firestore.mjs", 96, 196, 1010, 20, 7, 20)
@@ -220,7 +221,7 @@ o.append(why("NEXT_PUBLIC_: 브라우저 코드가 읽어야 하는 값이라 �
 W("p3con2", o, "콘솔 프로젝트에 웹 앱을 등록하면 firebaseConfig라는 객체가 나와요. 프로젝트 설정의 내 앱에서 언제든 다시 볼 수 있어요. next-cafe는 그중 apiKey, authDomain, projectId, appId 넷을 써요. 콘솔에는 칸이 몇 개 더 보이는데 이 과정에서는 쓰지 않아요. 값은 .env.local에 NEXT_PUBLIC_FIREBASE_로 시작하는 이름으로 넣어요. 오른쪽은 f117의 .env.example이에요. 팀원에게 어떤 이름이 필요한지 알려 주려고 값 없이 이름만 적었어요. 맨 아래 NEXT_PUBLIC_FIREBASE_EMULATOR는 에뮬레이터로 연습할 때만 1을 넣어요. 진짜 프로젝트에 붙일 때는 비워 둬요. Next.js 9강에서 배운 대로 브라우저 코드가 읽는 값이라 NEXT_PUBLIC_을 붙여요." + CONSOLE)
 
 o = [sec("p3con3")] + head(P3, "Firestore 데이터베이스를 만들 때 규칙 모드를 골라요")
-o.append(console_slot(96, 200, 820, 640, "console-firestore-create", "데이터베이스 만들기 창: 위치를 고르고, 프로덕션 모드와 테스트 모드 중 하나를 고르는 단계", "빌드 > Firestore Database > 데이터베이스 만들기"))
+o.append(console_slot(96, 200, 820, 640, "console-firestore-create", "데이터베이스 만들기 창: 위치를 고르고, 프로덕션 모드와 테스트 모드 중 하나를 고르는 단계", "Databases & Storage > Firestore > Create database ([TK: 콘솔의 한국어 메뉴 이름])"))
 MD = [("프로덕션 모드", BRW, "Denies all reads and writes from mobile and web clients.", "브라우저의 읽기와 쓰기를 모두 막고 시작해요. 이 과정은 이쪽을 골라요"),
       ("테스트 모드", ERRC, "allows anyone to read and overwrite your data.", "누구나 읽고 덮어써요. 5파트에서 왜 위험한지 봐요")]
 for k, (t_, c, q, d_) in enumerate(MD):
@@ -230,7 +231,7 @@ for k, (t_, c, q, d_) in enumerate(MD):
              + p(f"margin-top:14px;font-family:{MONO};font-size:21px;line-height:1.5;color:{INK}", e('"' + q + '"'))
              + p(f"margin-top:14px;font-size:25px;line-height:1.5;color:{SUB};word-break:keep-all", e(d_)) + '</div>')
 o.append(say(980, 740, 844, "영어 문장은 Firebase 문서(Firestore 빠른 시작, 2026-12-16에 읽음)의 설명이에요", GRAY, 22, 2, 400))
-W("p3con3", o, "콘솔의 Firestore Database에서 데이터베이스 만들기를 누르면 위치를 고르고 규칙 모드를 골라요. 프로덕션 모드는 문서에 적힌 대로 모바일과 웹 클라이언트의 읽기와 쓰기를 모두 막고 시작해요. 테스트 모드는 누구나 데이터를 읽고 덮어쓸 수 있어요. 처음에는 테스트 모드가 편해 보이지만, 주소만 알면 아무나 손님 한마디를 지우거나 이상한 글을 넣을 수 있어요. 이 과정은 프로덕션 모드로 만들고, 허락할 일을 firestore.rules에 하나씩 적어요. 테스트 모드 규칙이 어떻게 생겼고 무슨 일이 나는지는 5파트에서 에뮬레이터로 직접 봐요. 영어 문장은 Firebase 문서의 Cloud Firestore 빠른 시작 페이지를 2026-12-16에 읽고 옮겼어요." + CONSOLE)
+W("p3con3", o, "콘솔 왼쪽 메뉴의 Databases & Storage에서 Firestore를 열고 Create database를 누르면 위치를 고르고 규칙 모드를 골라요. 영문 메뉴 이름은 Firestore 빠른 시작 문서를 2026-12-22에 보고 적었어요. 한국어 콘솔에서는 이름이 다를 수 있어요. 프로덕션 모드는 문서에 적힌 대로 모바일과 웹 클라이언트의 읽기와 쓰기를 모두 막고 시작해요. 테스트 모드는 누구나 데이터를 읽고 덮어쓸 수 있어요. 처음에는 테스트 모드가 편해 보이지만, 주소만 알면 아무나 손님 한마디를 지우거나 이상한 글을 넣을 수 있어요. 이 과정은 프로덕션 모드로 만들고, 허락할 일을 firestore.rules에 하나씩 적어요. 테스트 모드 규칙이 어떻게 생겼고 무슨 일이 나는지는 5파트에서 에뮬레이터로 직접 봐요. 영어 문장은 Firebase 문서의 Cloud Firestore 빠른 시작 페이지를 2026-12-16에 읽고 옮겼어요." + CONSOLE)
 
 o = [sec("p3cl1")] + head(P3, "client.ts ①: 설정 값은 비밀이 아니라 주소예요")
 cl = ed("f117", "lib/firebase/client.ts", 96, 196, 1180, 22, 0, 10)
@@ -309,7 +310,7 @@ o.append(f'<div{rise(4)} style="position:absolute;left:96px;top:{196 + ru.h + 40
          + p(f"font-size:30px;font-weight:900;color:{ERRC}", "적지 않은 일은 모두 막혀요")
          + p(f"margin-top:10px;font-size:26px;line-height:1.5;color:{INK};word-break:keep-all", "고치기(update), 지우기(delete), 다른 컬렉션 읽기와 쓰기는 이 파일에 없어서 허락되지 않아요") + '</div>')
 o.append(why("request.resource.data: 새로 쓰려는 문서의 필드예요. 쓰기 전에 검사해요"))
-W("p3rules", o, "브라우저가 Firestore에 바로 쓰니까 아무 글이나 들어오지 않게 막는 곳이 필요해요. firestore.rules가 그 일을 해요. 5번째 줄의 match /reviews/{id}는 reviews 컬렉션의 모든 문서에 아래 규칙을 붙여요. 6번째 줄은 읽기를 누구에게나 허락해요. 손님 한마디는 모두가 보는 글이라서요. 7번째 줄부터는 새로 쓰기 규칙이에요. request.resource.data는 브라우저가 쓰려는 문서의 필드예요. text가 글자이고, 0자보다 길고, 100자 이하일 때만 쓰기를 허락해요. 규칙에 적지 않은 일은 모두 막혀요. 그래서 남이 쓴 한마디를 고치거나 지울 수 없고, 다른 컬렉션에도 쓸 수 없어요. 에뮬레이터는 firebase.json에 적은 이 파일을 읽고, 파일을 저장하면 저절로 다시 읽어요. 진짜 프로젝트에 올리는 일은 2강에서 다뤄요.")
+W("p3rules", o, "브라우저가 Firestore에 바로 쓰니까 아무 글이나 들어오지 않게 막는 곳이 필요해요. firestore.rules가 그 일을 해요. 5번째 줄의 match /reviews/{id}는 reviews 컬렉션의 모든 문서에 아래 규칙을 붙여요. 6번째 줄은 읽기를 누구에게나 허락해요. 손님 한마디는 모두가 보는 글이라서요. 7번째 줄부터는 새로 쓰기 규칙이에요. request.resource.data는 브라우저가 쓰려는 문서의 필드예요. text가 글자이고, 0자보다 길고, 100자 이하일 때만 쓰기를 허락해요. 규칙에 적지 않은 일은 모두 막혀요. 그래서 남이 쓴 한마디를 고치거나 지울 수 없고, 다른 컬렉션에도 쓸 수 없어요. 에뮬레이터는 켤 때 firebase.json에 적은 이 파일을 읽고, 그 뒤로는 저장할 때마다 다시 읽어요. 켤 때 파일이 없었다면 모든 읽기와 쓰기를 허락하고, 나중에 만든 파일은 읽지 않아요. 그때는 에뮬레이터를 껐다 켜요. 진짜 프로젝트에 올리는 일은 4강에서 다뤄요.")
 
 # =====================================================================================================================
 # Part 4: comparisons
@@ -399,8 +400,12 @@ xs = tx(96, rows1[1][1], "21.0.13.1", 22, False)
 o.append(box(1, xs - 6, c1(1) - 18, mw("21.0.13.1", 22) + 12, 36, ERRC, 4))
 xs = tx(96, rows1[-1][1], "25.0.5.1", 22, False)
 o.append(box(2, xs - 6, c1(len(rows1) - 1) - 18, mw("25.0.5.1", 22) + 12, 36, BRW, 4))
-o.append(say(96, 196 + h1 + 40, 1728, 'Firebase 문서의 설치 안내에는 아직 "JDK version 11 or higher"라고 적혀 있어요(2026-12-14 갱신본). firebase-tools 16은 25부터 받아요.', INK, 27, 2, 400))
-W("er1", o, "에뮬레이터는 Java로 돌아요. 그래서 컴퓨터에 JDK가 있어야 해요. Java 21이 깔린 컴퓨터에서 에뮬레이터를 켜면 바로 꺼지면서 firebase-tools no longer supports Java version before 25라는 오류가 나와요. firebase-tools 16은 Java 25 이상만 받는다는 뜻이에요. JDK 25 이상을 설치하고 터미널을 새로 연 뒤 java -version으로 버전을 확인해요. 그러고 나서 같은 명령을 다시 치면 켜져요. Firebase 문서의 설치 안내 페이지에는 아직 JDK 11 이상이라고 적혀 있어요. 이럴 때는 지금 쓰는 도구가 내는 메시지를 따라요. 수업 전에 각자 java -version을 쳐서 25 이상인지 먼저 확인해 두면 좋아요." + TERM + " Java 21과 25가 같이 깔린 강의 준비 컴퓨터에서 JAVA_HOME만 바꿔 실행했어요.")
+o.append(say(96, 196 + h1 + 40, 1728, 'Firebase 문서의 설치 안내도 JDK 25 이상이라고 적어요(2026-12-18 갱신본).', INK, 27, 2, 400))
+for k, (os_, cmd_) in enumerate([("macOS", "brew install --cask temurin@25"), ("Windows", "winget install --id EclipseAdoptium.Temurin.25.JDK -e")]):
+    y0 = 728 + k * 58
+    o.append(p(f"position:absolute;left:96px;top:{y0}px;width:180px;font-size:26px;font-weight:900;color:{BRW}", e(os_), fade(2)))
+    o.append(p(f"position:absolute;left:290px;top:{y0}px;width:1500px;font-family:{MONO};font-size:26px;color:{INK}", e(cmd_), fade(2)))
+W("er1", o, "에뮬레이터는 Java로 돌아요. 그래서 컴퓨터에 JDK가 있어야 해요. Java 21이 깔린 컴퓨터에서 에뮬레이터를 켜면 바로 꺼지면서 firebase-tools no longer supports Java version before 25라는 오류가 나와요. firebase-tools 16은 Java 25 이상만 받는다는 뜻이에요. JDK 25 이상을 설치하고 터미널을 새로 연 뒤 java -version으로 버전을 확인해요. 그러고 나서 같은 명령을 다시 치면 켜져요. 설치 명령은 macOS가 brew install --cask temurin@25, Windows가 winget install --id EclipseAdoptium.Temurin.25.JDK -e예요. 패키지 이름은 2026-12-22에 Homebrew와 winget 공개 목록에서 확인했어요. 수업 전에 각자 java -version을 쳐서 25 이상인지 먼저 확인해 두면 좋아요." + TERM + " Java 21과 25가 같이 깔린 강의 준비 컴퓨터에서 JAVA_HOME만 바꿔 실행했어요.")
 
 o = [sec("er2")] + head(P5, "101자를 남기면 규칙이 막아요: PERMISSION_DENIED")
 we = Win(96, 196, 1000, "about-101", "localhost:3000/about", 610, 760)
@@ -446,7 +451,7 @@ CR = [("error", c.split(": ", 1)[1], "") for c in cons if c.startswith("error:")
 CR = [(k_, stamp(t_).split("\n")[0], s_) for k_, t_, s_ in CR][:3]
 o.append(console(1000, 196, 824, CR, 19, rise(2)))
 R = [("cmd", "node scripts/hello-firestore.mjs")] + [(k_, stamp(l).split(" Resolution note")[0]) for k_, l in rows("hello-noemu")[:1]] + [("dim", "(같은 줄이 20초 동안 7번 찍히고 끝나지 않아요)")]
-t4, h4, c4, rows4 = termw(96, 560, 1728, R, 19)
+t4, h4, c4, rows4 = termw(96, 560, 1728, R, 19, n=145)  # 19px 글꼴은 한 글자가 11.4px이라 145자까지 들어가요
 o.append(f'<div{rise(3)}>' + t4 + '</div>')
 xs = tx(96, rows4[1][1], "ECONNREFUSED 127.0.0.1:8080", 19, False) if "ECONNREFUSED" in rows4[1][1] else None
 if xs:
@@ -462,7 +467,7 @@ o.append(tw_.tint(2, 9, 2, BRW, 0.24))
 o.append(tw_.tint(3, 12, 2, ERRC, 0.26))
 R = [("cmd", "node scripts/hello-twice.mjs")] + err_rows("twice")
 R = [(k_, l) for k_, l in R if "Host has been set" not in l]
-t5, h5, c5, rows5 = termw(96, 196 + tw_.h + 24, 1728, R, 19)
+t5, h5, c5, rows5 = termw(96, 196 + tw_.h + 24, 1728, R, 19, n=145)
 o.append(f'<div{rise(2)}>' + t5 + '</div>')
 i_fe = next(i for i, (k_, l) in enumerate(rows5) if l.startswith("[FirebaseError"))
 o.append(tint(3, 112, c5(i_fe) - 14, 1696, 28 * 2 + 2, ERRC, 0.25, 4))

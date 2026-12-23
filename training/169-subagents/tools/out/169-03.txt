@@ -4,7 +4,7 @@
 [도구] Edit {"replace_all": false, "file_path": "~/cafe-app/menu.md", "old_string": "라떼 | 5,000원", "new_string": "라떼 | 4,500원"}
 [결과] The file ~/cafe-app/menu.md has been updated successfully. (file state is current in your context — no ne
 [답] 라떼 가격이 4,500원으로 성공적으로 변경되었습니다.
-[기록] 모델 호출 3번, 마지막 입력 13,288토큰
+[기록] 주고받기 3번, 입력 합계 13,288토큰
 $ cat menu.md
 # 메뉴판 (가게에 붙은 가격)
 

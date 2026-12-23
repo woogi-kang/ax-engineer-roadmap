@@ -1,0 +1,5 @@
+$ uv run resend.py
+dead_letter 2번 k1-0002-2 {"menuId": 4, "qty": 1}
+  1번째: 201 {"id": 7, "menuId": 4, "qty": 1}
+$ uv run resend.py
+다시 보낼 주문이 없어요

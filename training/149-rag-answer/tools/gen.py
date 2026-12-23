@@ -77,9 +77,9 @@ d.cover(["찾은 조각으로", "출처 달아 답하기"], ["조각마다 이�
 # =====================================================================================================================
 # part 1: 들어가기
 # =====================================================================================================================
-PEEK = 'rows = search(conn, "와이파이 비밀번호는 어디서 봐요?")\nfor source, no, content, distance in rows:\n    print(f"  {source}#{no}  {distance:.3f}  {content[:22]}")'
+PEEK = 'question = "와이파이 비밀번호는 어디서 봐요?"\nprint("질문:", question)\nrows = search(conn, question)\nfor source, no, content, distance in rows:\n    print(f"  {source}#{no}  {distance:.3f}  {content[:22]}")'
 o = d.page("search_only", "1. 들어가기", "search()는 조각 3개를 줄 뿐, 손님에게 할 말은 아니에요")
-c = Code(96, 200, 1728, PEEK, title="search.py로 찾기", fs=30, sid="search_only")
+c = Code(96, 200, 1728, PEEK, title="search()를 불러 짧게 찍는 코드", fs=28, sid="search_only")
 o.append(c.html())
 wifi = block(O("149-04"), "질문: 와이파이", "질문: 주차")
 t = Term(96, 200 + c.h + 30, 1728, out_rows(wifi), fs=36, lh=1.6, title="출력", sid="search_only")
@@ -90,7 +90,7 @@ o.append(t.tag(1, 1, "답이 든 조각이 1등", SRC))
 o.append(t.rows_band(2, 2, 3, GRAY, 0.25))
 o.append(t.tag(2, 3, "상관없는 조각도 같이 와요", GRAY))
 o.append(caption(200 + c.h + 30 + t.h + 44, "손님이 듣고 싶은 말은 \"영수증 아래쪽에 적혀 있어요\" 한 문장이에요. 조각을 그 문장으로 바꾸는 게 오늘 할 일이에요.", 3))
-d.save("search_only", o, "4강의 search()로 와이파이 질문을 찾아봤어요. 거리가 0.510으로 가장 가까운 seats.md#1이 1등이고, 그 안에 비밀번호가 영수증 아래쪽에 있다는 문장이 들어 있어요. 2등과 3등은 반려동물과 마지막 주문 조각이라 이 질문과는 상관없어요. 그런데 이 결과를 그대로 손님에게 보여 줄 수는 없어요. 손님은 조각 세 개가 아니라 답 한 문장을 원해요. 그래서 오늘은 이 조각들을 모델에게 넘겨 답을 쓰게 하고, 답에 쓴 조각의 이름도 같이 받아요." + RUNE, part=("p1", "들어가기"))
+d.save("search_only", o, "4강의 search()로 와이파이 질문을 찾아봤어요. uv run src/search.py와 같은 조각, 같은 거리인데, 화면에 맞게 이름과 거리와 글 앞부분만 찍었어요. 거리가 0.510으로 가장 가까운 seats.md#1이 1등이고, 그 안에 비밀번호가 영수증 아래쪽에 있다는 문장이 들어 있어요. 2등과 3등은 반려동물과 마지막 주문 조각이라 이 질문과는 상관없어요. 그런데 이 결과를 그대로 손님에게 보여 줄 수는 없어요. 손님은 조각 세 개가 아니라 답 한 문장을 원해요. 그래서 오늘은 이 조각들을 모델에게 넘겨 답을 쓰게 하고, 답에 쓴 조각의 이름도 같이 받아요." + RUNE, part=("p1", "들어가기"))
 
 o = d.page("loop", "1. 들어가기", "질문, 찾기, 붙이기, 답하기, 확인이 한 바퀴예요")
 NODES = [("질문", "손님이 친 글", Q), ("search()", "가까운 조각 3개", SRC), ("build_prompt()", "<doc id>로 감싸 넣기", SET),
@@ -141,7 +141,7 @@ for k, (a_, b_, col, lab) in enumerate(secs):
 d.save("prompt", o, "build_prompt()가 만든 글 전체를 그대로 찍었어요. LLM API와 프롬프팅 4강에서 배운 네 칸 프롬프트예요. 역할 칸은 우리 카페 안내 도우미라는 한 줄이에요. 지시 칸에 오늘 규칙 네 줄이 들어 있어요. 자료 칸에는 앞 장의 doc 세 개가, 질문 칸에는 손님 질문이 그대로 들어가요. 모델은 이 글 한 덩어리만 보고 답해요. 매뉴얼 파일 여섯 개를 다 넣지 않고 찾은 조각 3개만 넣어서 토큰도 적게 들어요." + RUNN)
 
 o = d.page("noid", "2. 자료 칸 만들기", "id를 빼면 모델이 출처 자리에 번호를 지어내요")
-c = Code(96, 200, 1728, 'prompt = prompt.replace(f\'<doc id="{source}#{no}">\', "<doc>")', title="id만 지운 실험", fs=30, sid="noid")
+c = Code(96, 200, 1728, 'for source, no, content, distance in rows:\n    # docs += f\'<doc id="{source}#{no}">\\n{content}\\n</doc>\\n\'\n    docs += f"<doc>\\n{content}\\n</doc>\\n"', title="rag.py · build_prompt()에서 id만 지운 실험", fs=30, sid="noid")
 o.append(c.html())
 t = Term(96, 200 + c.h + 30, 1728, out_rows(O("149-07")), fs=34, title="출력", sid="noid")
 o.append(t.html())
@@ -149,7 +149,7 @@ o.append(t.ring(1, t.find("출처: 2"), "2", ERR))
 o.append(t.ring(2, t.find("출처: 1"), "1", ERR))
 o.append(t.tag(2, t.find("출처: 1"), "몇 번째 <doc>인지 셌나 봐요", ERR))
 o.append(caption(200 + c.h + 30 + t.h + 44, "답은 그대로인데 출처가 \"2\"예요. 코드는 2가 어느 파일인지 알 수 없어서 원문으로 이어 줄 수 없어요.", 3))
-d.save("noid", o, "doc 태그에서 id만 지우고 같은 질문 두 개를 다시 물었어요. 답 글자는 id가 있을 때와 똑같아요. 그런데 출처 칸에 2와 1이 왔어요. 지시에 자료의 id를 적으라고 했는데 id가 없으니, 몇 번째 자료였는지 같은 번호를 스스로 지어낸 것 같아요. 와이파이 조각은 첫 번째였는데 2라고 적었으니 그 번호도 맞지 않아요. 출처는 사람이 원문을 찾아가는 주소라서, 모델이 지어낼 틈 없이 우리가 이름을 정해 줘야 해요." + RUNN)
+d.save("noid", o, "build_prompt()의 docs 줄에서 id만 지우고 같은 질문 두 개를 다시 물었어요. 따라 해 봤다면 원래 줄로 되돌려요. 답 글자는 id가 있을 때와 똑같아요. 그런데 출처 칸에 2와 1이 왔어요. 지시에 자료의 id를 적으라고 했는데 id가 없으니, 몇 번째 자료였는지 같은 번호를 스스로 지어낸 것 같아요. 와이파이 조각은 첫 번째였는데 2라고 적었으니 그 번호도 맞지 않아요. 출처는 사람이 원문을 찾아가는 주소라서, 모델이 지어낼 틈 없이 우리가 이름을 정해 줘야 해요." + RUNN)
 
 
 RULES = "\n".join(pr[pr.index("[지시]"):pr.index("[지시]") + 5])
@@ -214,10 +214,11 @@ o.append(t.rows_band(2, 4, 4, A, 0.25))
 o.append(t.rows_band(2, 6, 6, SRC, 0.25))
 o.append(t.tag(2, 6, "파이썬 리스트", SRC))
 o.append(caption(210 + t.h + 50, "model_validate_json()을 거쳐야 result.sources를 리스트로 꺼내 하나씩 확인할 수 있어요.", 3))
+o.append(p(f"position:absolute;left:96px;top:{210 + t.h + 122}px;width:1728px;font-size:28px;line-height:1.5;color:{GRAY};word-break:keep-all", "response는 answer() 안에서만 쓰는 이름이에요. 직접 보려면 rag.py의 result 줄 위에 print(response.message.content)를 잠깐 넣고 uv run src/rag.py를 쳐요."))
 d.save("raw", o, "와이파이 질문에 모델이 보낸 내용을 열어 봤어요. response.message.content는 작은따옴표로 감싼 글자예요. JSON 모양이지만 아직 파이썬에게는 글자 한 줄일 뿐이에요. Answer.model_validate_json()에 넣으면 두 칸을 검사해서 Answer 객체로 바꿔 줘요. 그다음부터 result.answer는 글자, result.sources는 리스트로 꺼내 써요. 칸 이름이 틀리거나 sources가 리스트가 아니면 여기서 오류가 나서 바로 알 수 있어요." + RUNN)
 
 o = d.page("four", "3. 답과 출처 받기", "네 질문 중 셋은 맞는 출처를, 하나는 없음 문장을 받았어요")
-r1 = [("cmd", "uv run rag.py")] + out_rows(O("149-01"))
+r1 = [("cmd", "uv run src/rag.py")] + out_rows(O("149-01"))
 t = Term(96, 196, 1728, r1, fs=24, title="터미널", sid="four")
 o.append(t.html())
 for nm in ("seats.md#1", "points.md#3", "refund.md#3"):
@@ -227,7 +228,7 @@ ip = t.find("질문: 주차")
 o.append(t.rows_band(2, ip, ip + 2, A, 0.2))
 o.append(t.tag(2, ip + 1, "정해 둔 문장 그대로", A))
 o.append(caption(196 + t.h + 36, "출처가 하나씩 붙어서, 답이 맞는지 매뉴얼 문단 하나만 열어 보면 돼요.", 3))
-d.save("four", o, "uv run rag.py로 README의 네 질문을 차례로 물었어요. 와이파이, 생일 할인, 케이크 교환 질문은 답과 함께 출처가 하나씩 붙었어요. search()는 조각 3개를 넘겼는데, 모델은 실제로 답에 쓴 조각 하나만 골라 적었어요. 매뉴얼에 주차 이야기는 없어서 마지막 질문에는 지시에 적은 문장이 글자 그대로 왔고 출처는 비었어요. 다음 장에서 출처를 열어 답과 맞춰 봐요." + RUNN)
+d.save("four", o, "uv run src/rag.py로 README의 네 질문을 차례로 물었어요. 와이파이, 생일 할인, 케이크 교환 질문은 답과 함께 출처가 하나씩 붙었어요. search()는 조각 3개를 넘겼는데, 모델은 실제로 답에 쓴 조각 하나만 골라 적었어요. 매뉴얼에 주차 이야기는 없어서 마지막 질문에는 지시에 적은 문장이 글자 그대로 왔고 출처는 비었어요. 다음 장에서 출처를 열어 답과 맞춰 봐요." + RUNN)
 
 o = d.page("four_check", "3. 답과 출처 받기", "출처 문단을 열어 답과 나란히 놓고 맞춰 봐요")
 a1 = O("149-01").split("\n")
@@ -258,13 +259,13 @@ o.append(t1.html())
 for k in range(1, 4):
     o.append(t1.mark(2, k, t1.rows[k][1].split()[1], DIST))
 o.append(t1.tag(2, 1, "가장 가까운 것도 0.694", DIST))
-t2 = Term(96, 196 + c.h + 28 + t1.h + 24, 1728, [("cmd", "uv run rag.py")] + out_rows(block(O("149-01"), "질문: 주차")), fs=28, title="터미널", sid="nf_const")
+t2 = Term(96, 196 + c.h + 28 + t1.h + 24, 1728, [("cmd", "uv run src/rag.py")] + out_rows(block(O("149-01"), "질문: 주차")), fs=28, title="터미널", sid="nf_const")
 o.append(t2.html())
 o.append(t2.mark(3, 2, NF, A))
 o.append(t2.tag(3, 3, "출처도 비웠어요", A))
 d.save("nf_const", o, "없을 때 쓸 문장은 코드 맨 위에 NOT_FOUND라는 이름으로 한 번만 적어 두고, build_prompt()의 지시에 그 문장을 끼워 넣어요. 주차 질문에 search()가 가져온 조각은 반려동물, 도장, 와이파이예요. 가장 가까운 것도 거리가 0.694로, 와이파이 질문의 1등 0.510보다 멀어요. 그래도 search()는 늘 3개를 넘겨요. 모델은 세 조각에 주차 이야기가 없다는 것을 알아보고 NOT_FOUND 문장을 글자 그대로 쓰고 출처를 비웠어요." + RUNN, part=("p4", "없을 때의 답"))
 
-o = d.page("nf_removed", "4. 없을 때의 답", "규칙 두 줄을 빼면 '모른다'를 매번 다르게 말해요")
+o = d.page("nf_removed", "4. 없을 때의 답", "규칙 두 가지를 빼면 '모른다'를 매번 다르게 말해요")
 DIFF = "- 아래 [자료]만 보고 손님 질문에 해요체 두 문장 안으로 답해요.\n- 자료에 답이 없으면 answer에 \"{NOT_FOUND}\"라고 쓰고 sources는 비워요."
 c = Code(96, 200, 1728, DIFF, title="[지시]에서 지운 곳", lang="txt", fs=28, sid="nf_removed")
 o.append(c.html())
@@ -272,7 +273,7 @@ x_, y_, w_, h_ = c.word(0, "아래 [자료]만 보고")
 o.append(f'<div{fade(1)} style="position:absolute;left:{x_:.0f}px;top:{y_ + h_ / 2 - 2:.0f}px;width:{w_:.0f}px;height:4px;background:#FF7B72"></div>')
 o.append(c.band(1, 1, 1, ERR, 0.3))
 o.append(c.tag(1, 0, "이 부분만 지움", ERR))
-t = Term(96, 200 + c.h + 40, 1728, [("cmd", "uv run rag.py")] + out_rows(O("149-02")), fs=36, title="터미널 · 주차 질문만", sid="nf_removed")
+t = Term(96, 200 + c.h + 40, 1728, [("cmd", "uv run src/rag.py")] + out_rows(O("149-02")), fs=36, title="터미널 · 주차 질문만", sid="nf_removed")
 o.append(t.html())
 o.append(t.box(2, 2, "주차 관련 정보가 제공되지 않았어요.", ERR, pad=8, width=4))
 o.append(t.tag(3, 4, "check()가 잡았어요", ERR))
@@ -318,7 +319,7 @@ o.append(why("스키마가 막지 못하는 실수를 손님에게 가기 전에
 d.save("check_code", o, "check()는 모델이 보낸 Answer와 우리가 넘긴 조각 이름 목록을 받아, 문제마다 한 줄씩 적은 리스트를 돌려줘요. 첫째, 출처에 우리가 넘기지 않은 이름이 있으면 모델이 지어낸 출처예요. 둘째, 답에 NOT_FOUND 문장이 들어 있는데 답 전체가 그 문장은 아니면, 없다고 하면서 다른 말도 한 거예요. 셋째, 없다는 답이 아닌데 출처가 비었으면 근거 없는 답이에요. 넷째, 답 글자 안에 sources라는 칸 이름이 보이면 칸이 섞인 거예요. 빈 리스트가 오면 통과예요.", part=("p5", "코드로 다시 보기"))
 
 o = d.page("cases", "5. 코드로 다시 보기", "까다로운 질문 셋 중 둘을 check()가 잡았어요")
-t = Term(96, 196, 1728, [("cmd", "uv run rag.py")] + out_rows(O("149-03")), fs=26, title="터미널 · questions만 바꿈", sid="cases")
+t = Term(96, 196, 1728, [("cmd", "uv run src/rag.py")] + out_rows(O("149-03")), fs=26, title="터미널 · questions만 바꿈", sid="cases")
 o.append(t.html())
 o.append(t.rows_band(1, 1, 3, A, 0.18))
 o.append(t.tag(1, 3, "통과", A))
@@ -401,8 +402,9 @@ o.append(c0.html())
 t = Term(96, 200 + c0.h + 24, 1728, out_rows(O("149-08")), fs=32, title="출력", sid="e_vec")
 o.append(t.html())
 o.append(t.box(1, 0, "vector type not found in the database", ERR, pad=8))
-fx = Code(96, 200 + c0.h + 24 + t.h + 44, 1728, "docker start vdb      # 4강 컨테이너를 켜요\nuv run store.py       # 확장, chunks 표, 조각 18개를 다시 넣어요\nuv run rag.py", title="고치기", lang="sh", fs=32, sid="e_vec")
+fx = Code(96, 200 + c0.h + 24 + t.h + 44, 1728, "docker start vdb\nuv run src/store.py\nuv run src/rag.py", title="고치기", lang="sh", fs=32, sid="e_vec")
 o.append(f'<div{rise(2)}>' + fx.html() + '</div>')
+o.append(caption(200 + c0.h + 24 + t.h + 44 + fx.h + 40, "4강 컨테이너를 켜고, store.py로 확장과 chunks 표와 조각 18개를 다시 넣은 뒤 rag.py를 돌려요.", 3))
 d.save("e_vec", o, "vdb 컨테이너를 지우고 새로 만들었거나, 다른 데이터베이스에 붙으면 이 오류가 나요. rag.py는 시작하자마자 register_vector()로 vector 타입을 찾는데, 새 데이터베이스에는 vector 확장도 chunks 표도 없어요. 그래서 표가 없다는 말보다 vector type not found가 먼저 나와요. 고치는 법은 4강에서 쓴 store.py를 한 번 더 돌리는 거예요. store.py가 확장을 켜고 표를 만들고 조각 18개를 넣어요. 이 출력은 확장이 없는 스키마로 붙여서 받았고, Traceback 앞줄은 뺐어요.")
 
 # =====================================================================================================================
@@ -441,11 +443,11 @@ d.save("x_handoff", o, "고객 상담 화면에 붙인다면 오늘 본 세 가�
 # =====================================================================================================================
 # wrap
 # =====================================================================================================================
-d.trouble([["출처에 \"2\", \"자리와 편의 시설\" 같은 이름", "&lt;doc&gt;에 id를 안 붙였어요", "&lt;doc id=\"파일#번호\"&gt;로 감싸고 지시에 id를 적으라고 써요"],
-           ["매뉴얼에 있는데 \"없다\"고 해요", "search()가 맞는 조각을 3등 안에 못 가져왔어요", "4강 search.py로 그 질문의 조각부터 봐요"],
+d.trouble([["출처에 \"2\", \"1\" 같은 번호만 와요", "&lt;doc&gt;에 id를 안 붙였어요", "&lt;doc id=\"파일#번호\"&gt;로 감싸고 지시에 id를 적으라고 써요"],
+           ["매뉴얼에 있는데 \"없다\"고 해요", "search()가 맞는 조각을 3등 안에 못 가져왔어요", "search.py의 questions에 그 질문을 적고 조각부터 봐요"],
            ["답에 원래 알던 내용이 섞여요", "지시에 \"자료만 보고\"가 없어요", "지시 칸 첫 줄에 넣어요"],
            ["답 글자에 sources: [...]가 보여요", "칸 안의 글자는 스키마가 못 막아요", "check()로 잡고, 7강처럼 지시 한 줄 더하기"],
-           ["psycopg.ProgrammingError: vector type not found in the database", "확장과 chunks 표가 없는 데이터베이스예요", "docker start vdb, uv run store.py"]],
+           ["psycopg.ProgrammingError: vector type not found in the database", "확장과 chunks 표가 없는 데이터베이스예요", "docker start vdb, uv run src/store.py"]],
           "오늘 만난 증상과 오류를 모았어요. 위 네 줄은 오류는 아니지만 답이 이상할 때 먼저 볼 곳이에요. 답이 이상하면 찾기 문제인지 답하기 문제인지부터 나눠요. search.py로 조각을 찍어 보면 바로 나뉘어요. 마지막 줄은 실제 오류 메시지라 그대로 찾으면 돼요.", cols=(("메시지·증상", 620), ("원인", 560), ("해결", 548)), fs=26, rowh=120)
 d.recap([("조각에 이름표를 붙여요", "<doc id>", "f'<doc id=\"{source}#{no}\">…</doc>'", SRC),
          ("답과 출처를 같이 받아요", "Answer", "class Answer(BaseModel): answer: str; sources: list[str]", A),

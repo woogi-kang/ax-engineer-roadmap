@@ -54,6 +54,18 @@
       ]
     },
     {
+      "id": "p2f1",
+      "chain": "p2f1",
+      "page": 13,
+      "title": "고쳐 보기: 두 잔 값에 배달비 3000원을 더해요",
+      "code": "function total(price, qty) {\n  console.log(price * qty);\n}\n\nconst sum = total(4500, 2);\nconsole.log(sum + 3000);",
+      "expect": [
+        "12000"
+      ],
+      "diff": "처음 코드는 9000과 NaN을 찍어요. 한 줄만 고쳐서 12000 하나만 나오게 해 보세요.",
+      "part": "2. 매개변수와 return"
+    },
+    {
       "id": "p3c1",
       "chain": "p3c1",
       "page": 16,
@@ -76,7 +88,8 @@
       "expect": [
         "3",
         "ReferenceError: Cannot access 'add2' before initialization"
-      ]
+      ],
+      "diff": "둘째 줄 오류 문구는 브라우저마다 조금 달라요. Safari는 문장 끝에 마침표를 붙여요."
     },
     {
       "id": "p4c1",
@@ -89,7 +102,8 @@
       "expect": [
         "감사합니다",
         "ReferenceError: message is not defined"
-      ]
+      ],
+      "diff": "둘째 줄 오류 문구는 브라우저마다 달라요. Safari에서는 \"ReferenceError: Can't find variable: message\"라고 나와요."
     },
     {
       "id": "p5c1",

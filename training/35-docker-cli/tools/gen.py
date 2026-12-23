@@ -800,7 +800,7 @@ for k, (a_, b_, x_) in enumerate(lab):
     o.append(p(f"position:absolute;left:{x_:.0f}px;top:{y}px;font-size:30px;font-weight:700;color:{C2};white-space:nowrap", e(a_), bi("rise", 3) + DELAY(k * 100)))
     o.append(p(f"position:absolute;left:{x_:.0f}px;top:{y + 46}px;font-size:26px;color:{SUB};white-space:nowrap", e(b_), bi("rise", 3) + DELAY(k * 100)))
 o.append(caption("ps는 켜진 것만, ps -a는 꺼진 것까지 보여 줘요.", t.y + t.h + 220, 4, size=30))
-W("i-run", o, "docker run으로 켜고 docker ps로 켜진 컨테이너를 봐요. 수업 명령 그대로 my-pg라는 이름으로 postgres:18을 켰어요. -d로 뒤에서 켜서 화면에는 긴 컨테이너 ID 한 줄만 나와요. docker ps를 치면 표가 나와요. 맨 앞은 컨테이너 ID 앞 12자리예요. STATUS가 Up이면 켜져 있다는 뜻이고, PORTS에 5432번이 이어져 있어요. 맨 끝 NAMES가 --name으로 붙인 이름이에요. 다른 명령에는 ID 대신 이 이름을 적으면 돼요. ps는 켜진 컨테이너만 보여 주고, 꺼진 것까지 보려면 ps -a를 쳐요." + REAL)
+W("i-run", o, "docker run으로 켜고 docker ps로 켜진 컨테이너를 봐요. 수업 명령 그대로 my-pg라는 이름으로 postgres:18을 켰어요. -d로 뒤에서 켜서 화면에는 긴 컨테이너 ID 한 줄만 나와요. docker ps를 치면 표가 나와요. 맨 앞은 컨테이너 ID 앞 12자리예요. STATUS가 Up이면 켜져 있다는 뜻이고, PORTS에 5432번이 이어져 있어요. 여럿이 쓰는 와이파이에서는 5강처럼 -p 127.0.0.1:5432:5432로 적어서 내 컴퓨터에서만 들어오게 해요. 맨 끝 NAMES가 --name으로 붙인 이름이에요. 다른 명령에는 ID 대신 이 이름을 적으면 돼요. ps는 켜진 컨테이너만 보여 주고, 꺼진 것까지 보려면 ps -a를 쳐요." + REAL)
 
 o = frame("i-state", EB2, "stop, start, restart는 상태만 바꾸고 rm이 지워요", C2)
 S_ = [("만들어짐", "docker run", 96), ("켜짐 Up", "", 556), ("꺼짐 Exited", "", 1076), ("없어짐", "", 1544)]
@@ -821,7 +821,8 @@ o.append(t.html())
 o.append(underline(2, t.sx(4, "Exited (0)"), t.sx(4, "Exited (0)") + t.sw("Exited (0)"), t.top(4) + t.lp - 2, GRAY))
 o.append(underline(3, t.sx(10, "Up Less"), t.sx(10, "Up Less") + t.sw("Up Less than a second"), t.top(10) + t.lp - 2, GR))
 o.append(caption("꺼져도 ps -a에 남아 있어요. 다시 켜면 안의 데이터도 그대로예요.", t.y + t.h + 26, 4, size=27))
-W("i-state", o, "stop, start, restart는 상태만 바꾸고, rm이 컨테이너를 지워요. 위 그림처럼 컨테이너는 켜짐과 꺼짐 사이를 오가요. docker stop으로 끄면 docker ps에서는 안 보이지만 ps -a에는 STATUS가 Exited로 남아 있어요. docker start로 다시 켜면 Up이 돼요. docker restart는 껐다가 바로 켜는 명령이에요. 설정을 바꾼 뒤에 다시 읽게 할 때 써요. 꺼졌다 켜져도 컨테이너 안에 만든 데이터는 그대로 있어요. 지우는 건 docker rm뿐이에요. rm으로 지운 컨테이너는 다시 켤 수 없고, 안의 데이터도 같이 사라져요." + REAL)
+o.append(caption("restart는 처음 run 할 때 적은 -p, -e를 그대로 써요. 바꾸려면 stop, rm 뒤에 run을 다시 쳐요.", t.y + t.h + 72, 4, size=25, color=SUB))
+W("i-state", o, "stop, start, restart는 상태만 바꾸고, rm이 컨테이너를 지워요. 위 그림처럼 컨테이너는 켜짐과 꺼짐 사이를 오가요. docker stop으로 끄면 docker ps에서는 안 보이지만 ps -a에는 STATUS가 Exited로 남아 있어요. docker start로 다시 켜면 Up이 돼요. docker restart는 껐다가 바로 켜는 명령이에요. 3강의 nginx.conf처럼 컨테이너가 읽는 설정 파일을 고쳤을 때 써요. 포트나 환경 변수처럼 docker run에 적은 값은 restart로 안 바뀌어요. 컨테이너를 stop, rm으로 지우고 새 값으로 다시 run 해야 해요. 꺼졌다 켜져도 컨테이너 안에 만든 데이터는 그대로 있어요. 지우는 건 docker rm뿐이에요. rm으로 지운 컨테이너는 다시 켤 수 없어요. 지금처럼 -v 없이 켠 my-pg라면 데이터베이스는 이름 없는 볼륨에 남고, 새로 켠 컨테이너는 그 볼륨을 쓰지 않아요." + REAL)
 
 o = frame("i-logs", EB2, "logs --tail은 마지막 몇 줄만, -f는 새 기록을 계속 보여 줘요", C2)
 lt = [short_log(l) for l in RA("logs-tail")]
@@ -876,7 +877,7 @@ for k, (i, n, a_, b_) in enumerate(notes_):
     o.append(p(f"position:absolute;left:{LX}px;top:{y - 36:.0f}px;width:674px;font-family:{MONO};font-size:26px;font-weight:700;color:{C3};white-space:nowrap", e(a_), bi("rise", od) + DIM("sql")))
     o.append(p(f"position:absolute;left:{LX}px;top:{y + 4:.0f}px;width:674px;font-size:23px;line-height:1.4;color:{SUB}", e(b_), bi("rise", od) + DIM("sql")))
 o.append(lspot_off(6))
-W("w-sql", o, "수업 파일 shop_demo.sql은 데이터베이스와 표를 만들고 상품 다섯 개를 넣어요. 하나씩 읽어 봐요. 하이픈 두 개로 시작하는 줄은 주석, 사람이 읽는 설명이라 실행하지 않아요. DROP DATABASE IF EXISTS는 shop_demo이 있으면 지우고, 없으면 그냥 넘어가요. 그래서 이 파일은 몇 번을 실행해도 같은 결과가 나와요. 백슬래시 c는 6강에서 본 psql 명령이에요. 방금 만든 shop_demo으로 옮겨 가요. 표 product의 id는 SERIAL이라 1, 2, 3처럼 번호가 자동으로 붙어요. NOT NULL은 그 칸을 비워 둘 수 없다는 뜻이에요. 마지막 INSERT는 상품 다섯 줄을 한 번에 넣어요. 이 파일을 컨테이너 안의 psql에게 건네는 방법을 다음 장부터 봐요.", ("p3", "컨테이너 안에서 작업하기"))
+W("w-sql", o, "수업 파일 shop_demo.sql은 데이터베이스와 표를 만들고 상품 다섯 개를 넣어요. 하나씩 읽어 봐요. 하이픈 두 개로 시작하는 줄은 주석, 사람이 읽는 설명이라 실행하지 않아요. DROP DATABASE IF EXISTS는 shop_demo가 있으면 지우고, 없으면 그냥 넘어가요. 그래서 이 파일은 몇 번을 실행해도 같은 결과가 나와요. 백슬래시 c는 6강에서 본 psql 명령이에요. 방금 만든 shop_demo로 옮겨 가요. 표 product의 id는 SERIAL이라 1, 2, 3처럼 번호가 자동으로 붙어요. NOT NULL은 그 칸을 비워 둘 수 없다는 뜻이에요. 마지막 INSERT는 상품 다섯 줄을 한 번에 넣어요. 이 파일을 컨테이너 안의 psql에게 건네는 방법을 다음 장부터 봐요.", ("p3", "컨테이너 안에서 작업하기"))
 
 o = frame("w-cp", EB3, "docker cp는 내 폴더와 컨테이너 사이에서 파일을 복사해요", C3)
 o.append(f'<div id="cp-dir" style="position:absolute;left:96px;top:226px;width:520px;height:220px;background:{CARD};border:3px solid {INK};border-radius:20px"></div>')
@@ -933,7 +934,7 @@ sel0 = next(i for i, r in enumerate(rows) if r[0] == "$" and r[2] == SEL)
 o.append(spot(2, x=t.x + 10, y=round(t.top(sel0 + 1) - 6), w=t.w - 20, h=round(8 * t.lp + 12)))
 o.append(spot_off(3))
 o.append(caption("-f 파일은 파일 안의 SQL을 위에서부터 차례로 실행해요. 파일은 컨테이너 안에 있어야 해요.", t.y + t.h + 30, 3, size=28))
-W("w-f", o, "방법 1은 수업 자료의 첫 번째 방법이에요. docker cp로 넣어 둔 /tmp/shop_demo.sql을 psql -f로 실행해요. -f는 file, 파일이라는 뜻이에요. 파일 안의 SQL을 위에서부터 차례로 실행하고, 문장마다 결과를 한 줄씩 보여 줘요. 첫 줄 NOTICE는 shop_demo이 아직 없어서 DROP을 건너뛰었다는 알림이에요. 오류가 아니에요. You are now connected는 백슬래시 c 줄의 결과이고, INSERT 0 5는 다섯 줄이 들어갔다는 뜻이에요. 아래는 -c로 SELECT 한 문장을 실행해서 상품 다섯 개를 확인한 화면이에요. 이 방법은 파일이 컨테이너 안에 있어야 해서, 먼저 docker cp를 해야 해요." + REAL)
+W("w-f", o, "방법 1은 수업 자료의 첫 번째 방법이에요. docker cp로 넣어 둔 /tmp/shop_demo.sql을 psql -f로 실행해요. -f는 file, 파일이라는 뜻이에요. 파일 안의 SQL을 위에서부터 차례로 실행하고, 문장마다 결과를 한 줄씩 보여 줘요. 첫 줄 NOTICE는 shop_demo가 아직 없어서 DROP을 건너뛰었다는 알림이에요. 오류가 아니에요. You are now connected는 백슬래시 c 줄의 결과이고, INSERT 0 5는 다섯 줄이 들어갔다는 뜻이에요. 아래는 -c로 SELECT 한 문장을 실행해서 상품 다섯 개를 확인한 화면이에요. 이 방법은 파일이 컨테이너 안에 있어야 해서, 먼저 docker cp를 해야 해요." + REAL)
 
 o = frame("w-redirect", EB3, "방법 2. 내 폴더의 파일을 < 로 바로 넘겨요", C3)
 rows = [("$", P_KS, C("i-redirect"), {"-i": f'style="color:{OR}"', "< shop_demo.sql": f'style="color:{OR}"'})] + out_rows("i-redirect")
@@ -955,7 +956,7 @@ o.append(p(f"position:absolute;left:540px;top:{LY2 - 58}px;width:790px;text-alig
 o.append(f'<div{PATH(2, "rd-path", 1300)} style="position:absolute;left:1310px;top:{LY2 - 14}px;width:28px;height:28px;border-radius:7px;background:{C3};box-shadow:0 0 0 5px #FFFFFF"></div>')
 o.append(chip(1350, LY2 - 26, "psql (컨테이너 안)", C3, CPBG, 1, size=24, mono=False))
 o.append(caption("&lt; 는 파일 내용을 명령에 흘려 넣어요. -i가 그 내용을 컨테이너 안까지 이어 줘요. 복사할 필요가 없어요.", LY2 + 70, 3, size=27))
-W("w-redirect", o, "방법 2는 수업 자료의 두 번째 방법이에요. docker cp 없이 내 폴더의 파일을 바로 넘겨요. 명령 끝의 꺾쇠 shop_demo.sql은 이 파일 내용을 키보드 대신 명령에 흘려 넣으라는 뜻이에요. 그런데 그 내용은 내 컴퓨터에 있고, psql은 컨테이너 안에 있어요. -i 옵션이 내 쪽 입력을 컨테이너 안의 psql까지 이어 줘요. 결과는 방법 1과 같아요. 이번에는 shop_demo이 이미 있어서 NOTICE 없이 지우고 다시 만들었어요. 아래 그림처럼 방법 1은 복사하고 실행하는 두 단계, 방법 2는 한 단계예요. 파일을 고쳐 가며 여러 번 실행할 때는 방법 2가 편해요." + REAL)
+W("w-redirect", o, "방법 2는 수업 자료의 두 번째 방법이에요. docker cp 없이 내 폴더의 파일을 바로 넘겨요. 명령 끝의 꺾쇠 shop_demo.sql은 이 파일 내용을 키보드 대신 명령에 흘려 넣으라는 뜻이에요. 그런데 그 내용은 내 컴퓨터에 있고, psql은 컨테이너 안에 있어요. -i 옵션이 내 쪽 입력을 컨테이너 안의 psql까지 이어 줘요. 결과는 방법 1과 같아요. 이번에는 shop_demo가 이미 있어서 NOTICE 없이 지우고 다시 만들었어요. 아래 그림처럼 방법 1은 복사하고 실행하는 두 단계, 방법 2는 한 단계예요. 파일을 고쳐 가며 여러 번 실행할 때는 방법 2가 편해요." + REAL)
 
 o = frame("w-trap", EB3, "< 로 넘길 때 -it를 쓰면 거절돼요", C3)
 rows = [("$", P_KS, C("it-redirect"), {"-it": 'id="tr-it"'})] + out_rows("it-redirect") + [("o", ""), ("$", P_KS, C("i-redirect"), {"-i": 'id="tr-i"'})] + out_rows("i-redirect")[:2] + [("d", "…")]
@@ -982,19 +983,22 @@ W("w-trap", o, "꺾쇠로 파일을 넘길 때 -it를 쓰면 거절돼요. 앞�
 # =====================================================================
 o = frame("v-cmds", EB4, "볼륨은 create로 만들고 ls로 보고 inspect로 자세히 봐요", C4)
 rows = [("$", P_KS, C("v-create"))] + out_rows("v-create") + [("$", P_KS, C("v-ls"))] + out_rows("v-ls") + [("$", P_KS, C("v-inspect"))] + out_rows("v-inspect")
-t = Term(rows, 96, 214, size=23, w=1100, lh=1.42, tid="t-vol")
+t = Term(rows, 96, 206, size=20, w=1100, lh=1.4, tid="t-vol")
 o.append(t.html())
+# the long names are the real `docker volume ls` recorded in chapter 34 (tools/out.json, v-anon)
+t2 = Term([("$", "~", "docker volume ls"), ("o", "DRIVER    VOLUME NAME"), ("o", "local     42de0b89b0e320580f4387ca7dc5ba483ac1a96c2e0675781975ac4527949d4d"), ("o", "local     44c84e23a79b5f1ac385335ef62982d2fb257a6f2c5e0db344e9f1b8454338a2"), ("d", "… 두 개 더 있어요 (모두 네 개)")], 96, t.y + t.h + 22, size=20, w=1100, lh=1.4, tid="t-anon", attrs=bi("rise", 3))
+o.append(t2.html())
 mpi = next(i for i, r in enumerate(rows) if "Mountpoint" in r[1])
 nmi = next(i for i, r in enumerate(rows) if '"Name"' in r[1])
 o.append(underline(1, t.sx(mpi, "/var/lib"), t.sx(mpi, "/var/lib") + t.sw("/var/lib/docker/volumes/pgdata/_data"), t.top(mpi) + t.lp - 2, OR))
 o += tag(t, nmi, "이름", C4, 1, gap=30)
 vc = [("docker volume create pgdata", "이름 붙여 만들기"), ("docker volume ls", "볼륨 목록"), ("docker volume inspect pgdata", "자세히 보기 (어디에 저장되는지)"), ("docker volume rm pgdata", "지우기 (쓰는 컨테이너가 없을 때)")]
 for k, (c_, d_) in enumerate(vc):
-    y = 230 + k * 150
+    y = 222 + k * 128
     o.append(p(f"position:absolute;left:1250px;top:{y}px;font-family:{MONO};font-size:25px;font-weight:700;color:{C4};white-space:nowrap", e(c_), bi("rise", 2) + DELAY(k * 90)))
     o.append(p(f"position:absolute;left:1250px;top:{y + 46}px;width:574px;font-size:24px;line-height:1.4;color:{SUB}", e(d_), bi("rise", 2) + DELAY(k * 90)))
-o.append(caption("Mountpoint는 Docker가 데이터를 두는 곳이에요. 직접 열지 않고 컨테이너로 읽어요.", t.y + t.h + 34, 3, size=27))
-W("v-cmds", o, "볼륨은 붕어빵 밖 보관함이에요. 2강에서는 docker run에 -v를 쓰면 볼륨이 저절로 생겼어요. 수업에서는 docker volume create pgdata로 먼저 만들어 두는 방법도 봤어요. 결과는 같아요. docker volume ls로 목록을 보면 pgdata가 보여요. docker volume inspect는 볼륨 하나를 자세히 보여 줘요. Name은 이름, Mountpoint는 Docker가 실제로 데이터를 두는 폴더예요. 이 폴더는 Docker가 관리하는 곳이라 직접 열어서 고치지 않고, 볼륨을 붙인 컨테이너로 읽고 써요. 지울 때는 docker volume rm이에요. 쓰는 컨테이너가 있으면 지워지지 않는데, 두 장 뒤에서 봐요." + REAL, ("p4", "볼륨"))
+o.append(caption("긴 이름은 -v 없이 켠 컨테이너가 남긴 볼륨이에요. docker volume rm 뒤에 그 이름을 적어 지워요.", t2.y + 14, 3, left=1250, width=574, size=27))
+W("v-cmds", o, "볼륨은 붕어빵 밖 보관함이에요. 2강에서는 docker run에 -v를 쓰면 볼륨이 저절로 생겼어요. 수업에서는 docker volume create pgdata로 먼저 만들어 두는 방법도 봤어요. 결과는 같아요. docker volume ls로 목록을 보면 pgdata가 보여요. docker volume inspect는 볼륨 하나를 자세히 보여 줘요. Name은 이름, Mountpoint는 Docker가 실제로 데이터를 두는 폴더예요. 이 폴더는 Docker가 관리하는 곳이라 직접 열어서 고치지 않고, 볼륨을 붙인 컨테이너로 읽고 써요. 지울 때는 docker volume rm이에요. 쓰는 컨테이너가 있으면 지워지지 않는데, 두 장 뒤에서 봐요. 내 화면에는 pgdata 말고 긴 이름도 섞여 있을 거예요. 아래 화면은 6강에서 -v 없이 연습한 뒤에 찍었어요. 이런 이름은 -v 없이 켠 컨테이너가 데이터를 둔 볼륨이에요. 컨테이너를 rm으로 지워도 남아요. 안 쓸 거면 docker volume rm 뒤에 그 이름을 적어 하나씩 지워요. cafe-data처럼 이름을 붙여 둔 볼륨은 5강의 데이터일 수 있으니 먼저 확인해요." + REAL, ("p4", "볼륨"))
 
 o = frame("v-keep", EB4, "볼륨을 붙이면 컨테이너를 지워도 상품이 남아요", C4)
 rows = [("$", P_KS, RUNV, {"-v pgdata:/var/lib/postgresql": f'style="color:{C4}"'})] + [("o", D["v-run"][0]["out"][0])] + [("$", P_KS, C("v-load"))] + [("d", "… 결과 6줄 줄임 (마지막 줄 INSERT 0 5)")] + [("$", P_KS, C("v-gone", 0)), ("o", "my-pg"), ("$", P_KS, C("v-gone", 1)), ("o", "my-pg"), ("$", P_KS, C("v-rerun"), {"-v pgdata:/var/lib/postgresql": f'style="color:{C4}"'}), ("o", D["v-rerun"][0]["out"][0]), ("$", P_KS, SEL)] + [("o", l) for l in RA("v-kept")]
@@ -1006,7 +1010,7 @@ sel0 = 10
 o.append(spot(3, x=t.x + 10, y=round(t.top(sel0 + 1) - 6), w=900, h=round(8 * t.lp + 12)))
 o.append(spot_off(4))
 o.append(caption("붕어빵(컨테이너)은 새로 찍었지만 보관함(pgdata)은 그대로라 상품 다섯 개가 다시 보여요.", t.y + t.h + 30, 4, size=28))
-W("v-keep", o, "볼륨을 붙이면 컨테이너를 지워도 상품이 남아요. 수업 명령에 -v pgdata:/var/lib/postgresql을 붙여 켰어요. 6강에서 본 것처럼 PostgreSQL 18은 데이터를 /var/lib/postgresql에 둬요. 그 자리에 pgdata 볼륨을 붙였어요. 상품 다섯 개를 넣은 뒤 stop과 rm으로 컨테이너를 지웠어요. 같은 -v로 새 컨테이너를 켜고 SELECT를 하면 상품 다섯 개가 그대로 나와요. 붕어빵은 새로 찍었지만 보관함은 그대로 있어서 그래요. 볼륨 없이 지우면 shop_demo 데이터베이스도 같이 사라져요." + REAL)
+W("v-keep", o, "볼륨을 붙이면 컨테이너를 지워도 상품이 남아요. 수업 명령에 -v pgdata:/var/lib/postgresql을 붙여 켰어요. 6강에서 본 것처럼 PostgreSQL 18은 데이터를 /var/lib/postgresql에 둬요. 그 자리에 pgdata 볼륨을 붙였어요. 상품 다섯 개를 넣은 뒤 stop과 rm으로 컨테이너를 지웠어요. 같은 -v로 새 컨테이너를 켜고 SELECT를 하면 상품 다섯 개가 그대로 나와요. 붕어빵은 새로 찍었지만 보관함은 그대로 있어서 그래요. -v 없이 켰다면 shop_demo는 이름 없는 볼륨에 남아요. 새로 켠 my-pg는 새 볼륨을 받아서 상품을 못 찾아요." + REAL)
 
 o = frame("v-rm", EB4, "쓰고 있는 볼륨은 지울 수 없어요", C4)
 rows = [("$", P_KS, C("v-rm-used"))] + out_rows("v-rm-used", rew=110) + [("o", ""), ("d", "… docker stop my-pg, docker rm my-pg 뒤"), ("$", P_KS, C("v-rm"))] + out_rows("v-rm") + [("$", P_KS, C("v-ls2"))] + out_rows("v-ls2")
@@ -1014,7 +1018,7 @@ t = Term(rows, 96, 214, size=24, w=1728, lh=1.5, tid="t-vrm")
 o.append(t.html())
 o.append(underline(1, t.sx(1, "volume is in use"), t.sx(1, "volume is in use") + t.sw("volume is in use"), t.top(1) + t.lp - 2, RED))
 TY = t.y + t.h + 56
-o.append(p(f"position:absolute;left:96px;top:{TY}px;font-size:26px;font-weight:700;color:{GRAY}", "-v 뒤에 오는 것 두 가지 (30에서 배웠어요)", bi("fade", 2)))
+o.append(p(f"position:absolute;left:96px;top:{TY}px;font-size:26px;font-weight:700;color:{GRAY}", "-v 뒤에 오는 것 두 가지 (2강에서 배웠어요)", bi("fade", 2)))
 cmp_ = [("-v pgdata:/var/lib/postgresql", "볼륨", "Docker가 관리하는 보관함, 데이터베이스 파일"), ("-v ./site:/usr/share/nginx/html", "내 폴더", "내가 직접 열어 고치는 파일, 웹 페이지")]
 for k, (a_, b_, c_) in enumerate(cmp_):
     y = TY + 56 + k * 90
@@ -1023,7 +1027,7 @@ for k, (a_, b_, c_) in enumerate(cmp_):
     o.append(p(f"position:absolute;left:820px;top:{y + 24}px;font-size:27px;font-weight:700;color:{INK}", e(b_), bi("rise", 2) + DELAY(k * 100)))
     o.append(p(f"position:absolute;left:1060px;top:{y + 25}px;font-size:25px;color:{SUB}", e(c_), bi("rise", 2) + DELAY(k * 100)))
 o.append(f'<div{bi("fade", 2)} style="position:absolute;left:96px;top:{TY + 56 + 180}px;width:1728px;height:1px;background:{LINE}"></div>')
-W("v-rm", o, "쓰고 있는 볼륨은 지울 수 없어요. my-pg가 pgdata를 붙인 채 켜져 있을 때 docker volume rm을 치면 volume is in use, 쓰는 중이라는 오류가 나요. 꺾쇠 안의 긴 글자는 그 볼륨을 쓰는 컨테이너 ID예요. 컨테이너를 끄고 지운 다음에 rm을 치면 지워져요. 볼륨을 지우면 안의 데이터도 사라지니, 다시 쓸 데이터라면 지우지 않아요. 아래 표는 2강에서 배운 -v의 두 가지 모양이에요. 이름을 쓰면 Docker가 관리하는 볼륨이고, 점과 슬래시로 시작하면 내 폴더를 그대로 연결해요. 데이터베이스 파일은 볼륨에, 내가 고치는 웹 페이지는 내 폴더에 둬요." + REAL)
+W("v-rm", o, "쓰고 있는 볼륨은 지울 수 없어요. my-pg가 pgdata를 붙인 채 켜져 있을 때 docker volume rm을 치면 volume is in use, 쓰는 중이라는 오류가 나요. 꺾쇠 안의 긴 글자는 그 볼륨을 쓰는 컨테이너 ID예요. 컨테이너를 끄고 지운 다음에 rm을 치면 지워져요. 볼륨을 지우면 안의 데이터도 사라지니, 다시 쓸 데이터라면 지우지 않아요. 마지막 volume ls에 긴 이름이 남아 있으면 앞에서 본 이름 없는 볼륨이에요. pgdata만 없어졌으면 맞게 지운 거예요. 아래 표는 2강에서 배운 -v의 두 가지 모양이에요. 이름을 쓰면 Docker가 관리하는 볼륨이고, 점과 슬래시로 시작하면 내 폴더를 그대로 연결해요. 데이터베이스 파일은 볼륨에, 내가 고치는 웹 페이지는 내 폴더에 둬요." + REAL)
 
 # =====================================================================
 # part 5: YAML and compose
@@ -1145,8 +1149,8 @@ o += tag(t, nm, "폴더 이름이 프로젝트 이름", C5, 1, gap=30)
 o += tag(t, cn, "내가 적은 칸", C5, 1, gap=30)
 o += tag(t, vn, "볼륨 이름 앞에 shop-demo_", OR, 2, gap=30)
 o.append(p(f"position:absolute;left:1260px;top:{t.y + 30}px;width:564px;font-size:30px;font-weight:700;line-height:1.45;color:{INK}", "up 하기 전에 쳐 봐요", bi("rise", 3)))
-o.append(p(f"position:absolute;left:1260px;top:{t.y + 110}px;width:564px;font-size:26px;line-height:1.6;color:{SUB}", "파일에 오류가 있으면 여기서 오류가 나요. 오류가 없으면 Docker가 알아들은 내용을 빠짐없이 펼쳐 보여 줘요. 순서가 바뀌고 안 적은 칸이 채워져 있어도 괜찮아요.", bi("rise", 3)))
-W("c-config", o, "docker compose config는 compose.yaml을 읽은 그대로 펼쳐 보여 줘요. 내가 적은 칸은 그대로 있고, 안 적은 칸은 Docker가 기본값으로 채워 넣어요. 순서도 이름순으로 바뀌어요. 눈여겨볼 곳이 두 군데 있어요. 맨 위 name: shop-demo은 폴더 이름이 프로젝트 이름이 된다는 뜻이에요. 맨 아래 볼륨 이름은 shop-demo_pgdata예요. compose로 만든 볼륨에는 앞에 프로젝트 이름이 붙어요. 4파트에서 docker volume create로 만든 pgdata와는 다른 볼륨이에요. compose.yaml을 고친 뒤 up 하기 전에 config를 쳐 보면, YAML 오류는 여기서 먼저 나와요." + REAL)
+o.append(p(f"position:absolute;left:1260px;top:{t.y + 110}px;width:564px;font-size:26px;line-height:1.6;color:{SUB}", "파일에 오류가 있으면 여기서 오류가 나요. 오류가 없으면 Docker가 알아들은 내용을 빠짐없이 펼쳐 보여 줘요. 적은 순서와 다르게 나올 수 있고, 짧게 적은 ports와 volumes는 펼쳐서 보여 줘요.", bi("rise", 3)))
+W("c-config", o, "docker compose config는 compose.yaml을 읽은 그대로 펼쳐 보여 줘요. 내가 적은 값이 다 들어 있고, 안 적은 칸은 Docker가 기본값으로 채워 넣어요. 적은 순서와 다르게 나올 수 있고, 한 줄로 짧게 적은 ports와 volumes는 여러 줄로 펼쳐서 보여 줘요. 눈여겨볼 곳이 두 군데 있어요. 맨 위 name: shop-demo은 폴더 이름이 프로젝트 이름이 된다는 뜻이에요. 맨 아래 볼륨 이름은 shop-demo_pgdata예요. compose로 만든 볼륨에는 앞에 프로젝트 이름이 붙어요. 4파트에서 docker volume create로 만든 pgdata와는 다른 볼륨이에요. compose.yaml을 고친 뒤 up 하기 전에 config를 쳐 보면, YAML 오류는 여기서 먼저 나와요." + REAL)
 
 o = frame("c-run", EB5, "up -d로 켜고 ps로 보고 exec로 들어가요", C5)
 rows = [("$", P_KS, C("c-up"))] + [("o", l) for l in RA("c-up")] + [("$", P_KS, C("c-ps"))] + [("o", l) for l in RA("c-ps")] + [("$", P_KS, C("c-load"))] + [("d", "… 결과 6줄 줄임 (마지막 줄 INSERT 0 5)")] + [("$", P_KS, C("c-exec"))] + [("o", l) for l in RA("c-exec")]
@@ -1159,7 +1163,7 @@ for k, i in enumerate(cm):
 o.append(spot_off(5))
 for k, i in enumerate(cm):
     o += tag(t, i, labs[k], C5, k + 1, gap=30)
-W("c-run", o, "docker compose up -d로 켜고, ps로 보고, exec로 들어가요. up -d는 compose.yaml을 읽어서 네트워크, 볼륨, 컨테이너를 한 번에 만들고 켜요. docker compose ps는 이 폴더의 compose.yaml로 켠 컨테이너만 보여 줘요. SERVICE 칸에 서비스 이름 db가 보여요. container_name을 my-pg로 적어서, 3파트의 docker exec -i my-pg 명령을 그대로 써도 돼요. docker compose exec도 있어요. 이건 컨테이너 이름이 아니라 서비스 이름 db를 적어요. compose exec는 -it를 안 붙여도 들어가서 칠 수 있어요." + REAL)
+W("c-run", o, "docker compose up -d로 켜고, ps로 보고, exec로 들어가요. up -d는 compose.yaml을 읽어서 네트워크, 볼륨, 컨테이너를 한 번에 만들고 켜요. docker compose ps는 이 폴더의 compose.yaml로 켠 컨테이너만 보여 줘요. SERVICE 칸에 서비스 이름 db가 보여요. 파일을 넘기기 전에는 docker compose logs로 ready 줄이 두 번 나왔는지 봐요. 준비가 덜 됐을 때 넘기면 접속 오류가 나요. container_name을 my-pg로 적어서, 3파트의 docker exec -i my-pg 명령을 그대로 써도 돼요. docker compose exec도 있어요. 이건 컨테이너 이름이 아니라 서비스 이름 db를 적어요. compose exec는 -it를 안 붙여도 들어가서 칠 수 있어요." + REAL)
 
 o = frame("c-life", EB5, "logs, stop, start, restart 앞에 compose만 붙여요", C5)
 rows = [("$", P_KS, C("c-logs"))] + [("o", short_log(l.replace("my-pg  | ", "my-pg  | "))) for l in RA("c-logs")] + [("$", P_KS, C("c-logs-f"))] + [("o" if l != "^C" else "y", l) for l in RA("c-logs-f")] + \
@@ -1173,7 +1177,8 @@ ex = next(i for i, r in enumerate(rows) if "Exited" in r[1])
 o.append(underline(2, t.sx(ex, "Exited"), t.sx(ex, "Exited") + t.sw("Exited (0)"), t.top(ex) + t.lp - 2, GRAY))
 o += tag(t, cm[3], "ps -a로 꺼진 것까지", C5, 2, gap=30)
 o += tag(t, cm[5], "껐다가 바로 켜요", C5, 3, gap=30)
-W("c-life", o, "logs, stop, start, restart는 2파트에서 본 명령 앞에 compose만 붙이면 돼요. 이름을 안 적어도 이 폴더의 compose.yaml에 있는 서비스 전부에 적용돼요. compose logs는 줄 앞에 컨테이너 이름이 붙어요. 서비스가 여러 개일 때 누가 남긴 기록인지 알 수 있어요. --tail과 -f도 똑같이 써요. compose stop으로 끄면 compose ps에는 안 보이고 ps -a에 Exited로 남아요. compose start로 다시 켜고, restart는 껐다가 바로 켜요. 컨테이너를 지우지 않으니 데이터는 그대로예요. 화면에서는 기록 줄 앞의 날짜와 번호를 줄였어요." + REAL)
+o.append(caption("compose.yaml을 고쳤으면 restart 말고 docker compose up -d를 쳐요. restart는 고친 내용을 안 읽어요.", t.y + t.h + 30, 4, size=28))
+W("c-life", o, "logs, stop, start, restart는 2파트에서 본 명령 앞에 compose만 붙이면 돼요. 이름을 안 적어도 이 폴더의 compose.yaml에 있는 서비스 전부에 적용돼요. compose logs는 줄 앞에 컨테이너 이름이 붙어요. 서비스가 여러 개일 때 누가 남긴 기록인지 알 수 있어요. --tail과 -f도 똑같이 써요. compose stop으로 끄면 compose ps에는 안 보이고 ps -a에 Exited로 남아요. compose start로 다시 켜고, restart는 껐다가 바로 켜요. 컨테이너를 지우지 않으니 데이터는 그대로예요. compose.yaml에서 포트 같은 값을 고쳤을 때는 restart를 쳐도 안 바뀌어요. docker compose up -d를 다시 치면 달라진 컨테이너만 새로 만들고, 볼륨은 그대로 붙여요. 화면에서는 기록 줄 앞의 날짜와 번호를 줄였어요." + REAL)
 
 o = frame("c-down", EB5, "down은 컨테이너를 지우고 볼륨은 남겨요. down -v는 볼륨까지 지워요", C5)
 rows = [("$", P_KS, C("c-down"))] + [("o", l) for l in RA("c-down")] + [("$", P_KS, C("c-vol"))] + [("o", l) for l in RA("c-vol")] + [("$", P_KS, C("c-up2"))] + [("o", l) for l in RA("c-up2")] + [("$", P_KS, C("c-kept"))] + [("o", l) for l in RA("c-kept")][:4] + [("d", "… (5 rows)")] + [("$", P_KS, C("c-downv"))] + [("o", l) for l in RA("c-downv")] + [("$", P_KS, C("c-vol2"))] + [("o", l) for l in RA("c-vol2")]
@@ -1187,7 +1192,7 @@ kp = next(i for i, r in enumerate(rows) if "무선 이어폰" in r[1])
 o += tag(t, kp, "다시 up 하면 상품이 그대로", GR, 3, gap=30)
 vr = next(i for i, r in enumerate(rows) if "Volume shop-demo_pgdata   Removed" in r[1])
 o += tag(t, vr, "-v는 볼륨까지 지워요", RED, 4, gap=30)
-W("c-down", o, "docker compose down은 컨테이너와 네트워크를 지우고 볼륨은 남겨요. 5강, 6강에서 본 그대로예요. down 뒤에 docker volume ls를 치면 shop-demo_pgdata가 남아 있어요. 그래서 다시 up -d로 켜면 shop_demo의 상품이 그대로 나와요. 수업이 끝나고 내일 다시 켤 때 이렇게 쓰면 돼요. down -v는 볼륨까지 지워요. Removed 줄에 Volume이 보이고, volume ls가 비어요. 데이터를 처음부터 다시 만들고 싶을 때만 -v를 붙여요." + REAL)
+W("c-down", o, "docker compose down은 컨테이너와 네트워크를 지우고 볼륨은 남겨요. 5강, 6강에서 본 그대로예요. down 뒤에 docker volume ls를 치면 shop-demo_pgdata가 남아 있어요. 그래서 다시 up -d로 켜면 shop_demo의 상품이 그대로 나와요. 수업이 끝나고 내일 다시 켤 때 이렇게 쓰면 돼요. down -v는 볼륨까지 지워요. Removed 줄에 Volume이 보이고, volume ls에서 shop-demo_pgdata가 없어져요. 긴 이름이 남아 있으면 예전에 -v 없이 켠 컨테이너의 볼륨이에요. 데이터를 처음부터 다시 만들고 싶을 때만 -v를 붙여요." + REAL)
 
 o = frame("c-name", EB5, "container_name을 빼면 이름이 \"폴더-서비스-1\"로 붙어요", C5)
 rows = [("$", P_KS, C("n-up"))] + [("o", l) for l in RA("n-up")] + [("$", P_KS, C("n-ps"))] + [("o", l) for l in RA("n-ps")] + [("$", P_KS, C("n-exec"))] + out_rows("n-exec")
@@ -1249,7 +1254,7 @@ rows = [("$", P_KS, SEL)] + [("o", l) for l in RA("sel")]
 t = Term(rows, 96, 476, size=25, w=1728, lh=1.5, tid="t-ec")
 o.append(f'<div{bi("rise", 4)}>' + t.html() + '</div>')
 o.append(caption("2, 3 대신 docker exec -i my-pg psql -U postgres &lt; shop_demo.sql 한 줄로 해도 돼요.", t.y + t.h + 26, 5, size=27))
-W("e-class", o, "예제 1은 오늘 수업 순서 그대로예요. 네 단계로 정리했어요. 첫째, docker run으로 my-pg를 켜요. 둘째, docker cp로 shop_demo.sql을 컨테이너의 /tmp에 넣어요. 셋째, psql -f로 그 파일을 실행해요. 넷째, -d shop_demo과 -c로 SELECT를 실행해서 상품 다섯 개가 들어갔는지 확인해요. 아래가 마지막 단계의 실제 결과예요. 둘째와 셋째 단계는 3파트에서 본 방법 2, docker exec -i와 꺾쇠로 한 번에 할 수도 있어요. 카드의 명령은 백슬래시로 줄을 나눠 적었어요. 그대로 복사해서 쳐도 돼요." + REAL)
+W("e-class", o, "예제 1은 오늘 수업 순서 그대로예요. 네 단계로 정리했어요. 첫째, docker run으로 my-pg를 켜요. docker logs my-pg에 ready 줄이 두 번 나오면 준비가 끝난 거예요. 둘째, docker cp로 shop_demo.sql을 컨테이너의 /tmp에 넣어요. 셋째, psql -f로 그 파일을 실행해요. 넷째, -d shop_demo와 -c로 SELECT를 실행해서 상품 다섯 개가 들어갔는지 확인해요. 아래가 마지막 단계의 실제 결과예요. 둘째와 셋째 단계는 3파트에서 본 방법 2, docker exec -i와 꺾쇠로 한 번에 할 수도 있어요. 카드의 명령은 백슬래시로 줄을 나눠 적었어요. 그대로 복사해서 쳐도 돼요." + REAL)
 
 o = frame("e-compose", EB6, "예제 2. compose로 같은 일을 해요: 파일 두 개, 명령 세 줄", C6)
 o.append(f'<div style="position:absolute;left:96px;top:214px;width:520px;height:620px;background:{CARD};border:3px solid {INK};border-radius:20px"></div>')
@@ -1276,8 +1281,9 @@ o.append(p(f"position:absolute;left:1190px;top:280px;font-family:{MONO};font-siz
 o.append(p(f"position:absolute;left:1190px;top:470px;font-size:28px;font-weight:700;color:{C2}", "docker run으로 켰다면", bi("rise", 2)))
 o.append(p(f"position:absolute;left:1190px;top:524px;font-family:{MONO};font-size:24px;font-weight:700;line-height:1.7;color:{INK};white-space:pre", "docker stop my-pg\ndocker rm my-pg\ndocker volume rm pgdata\ndocker rmi postgres:18", bi("rise", 2)))
 o.append(caption("빈 ps -a, 빈 volume ls, 빈 images가 다 지운 모습이에요.", t.y + t.h + 30, 3, size=27))
+o.append(caption("volume ls에 긴 이름이 남았으면 -v 없이 켰던 컨테이너의 볼륨이에요.<br>docker volume rm 뒤에 그 이름을 적어 지워요.", t.y + t.h + 80, 3, width=1040, size=24, color=SUB))
 o.append(caption("이미지는 다음 수업에 또 쓸 거라면 남겨 둬요. 지우면 다음에 pull부터 다시 해요.", 730, 3, left=1190, width=634, size=24, color=SUB))
-W("e-clean", o, "예제 3은 다 쓴 것을 정리하는 순서예요. 컨테이너, 볼륨, 이미지 순서로 지워요. compose로 켰다면 docker compose down -v 한 줄로 컨테이너와 볼륨, 네트워크까지 지워져요. 그다음 docker rmi로 이미지를 지워요. ps -a, volume ls, images가 모두 비면 다 지운 거예요. docker run으로 켰다면 stop, rm, volume rm, rmi를 차례로 쳐요. 순서를 바꾸면 2파트와 4파트에서 본 오류가 나요. 볼륨을 지우면 상품 데이터도 사라지니 다시 쓸 거라면 남겨요. 이미지도 다음 수업에 또 쓸 거라면 남겨 두는 게 좋아요." + REAL)
+W("e-clean", o, "예제 3은 다 쓴 것을 정리하는 순서예요. 컨테이너, 볼륨, 이미지 순서로 지워요. compose로 켰다면 docker compose down -v 한 줄로 컨테이너와 볼륨, 네트워크까지 지워져요. 그다음 docker rmi로 이미지를 지워요. ps -a, volume ls, images가 모두 비면 다 지운 거예요. volume ls에 긴 이름이 남아 있으면 덜 지운 게 아니라, 예전에 -v 없이 켰던 컨테이너의 볼륨이에요. 안 쓸 거면 docker volume rm 뒤에 이름을 적어 하나씩 지워요. cafe-data처럼 이름을 붙인 볼륨은 다른 강의의 데이터이니 확인하고 지워요. docker run으로 켰다면 stop, rm, volume rm, rmi를 차례로 쳐요. 순서를 바꾸면 2파트와 4파트에서 본 오류가 나요. 볼륨을 지우면 상품 데이터도 사라지니 다시 쓸 거라면 남겨요. 이미지도 다음 수업에 또 쓸 거라면 남겨 두는 게 좋아요." + REAL)
 
 # =====================================================================
 # wrap-up
@@ -1341,7 +1347,7 @@ def cheat(sid, title, groups, cols_w, notes, foot=None):
 
 cheat("cheat1", "docker 명령 한 장", [
     ("이미지", C2, [("docker pull postgres:18", "Docker Hub에서 받기"), ("docker images", "받은 이미지 목록"), ("docker rmi postgres:18", "지우기 (쓰는 컨테이너 먼저 지우기)")]),
-    ("컨테이너", C2, [("docker run -d --name my-pg \\\n  -e POSTGRES_PASSWORD=cafe1234 \\\n  -p 5432:5432 postgres:18", "뒤에서 켜기, 이름, 환경 변수, 포트"), ("docker ps / docker ps -a", "켜진 것 / 꺼진 것까지"), ("docker stop my-pg", "끄기"), ("docker start my-pg", "다시 켜기"), ("docker restart my-pg", "껐다가 바로 켜기"), ("docker logs --tail 3 my-pg", "마지막 3줄 (-f는 계속, Ctrl+C)"), ("docker rm my-pg", "지우기 (끈 다음에)")]),
+    ("컨테이너", C2, [("docker run -d --name my-pg \\\n  -e POSTGRES_PASSWORD=cafe1234 \\\n  -p 5432:5432 postgres:18", "뒤에서 켜기, 이름, 환경 변수, 포트"), ("docker ps / docker ps -a", "켜진 것 / 꺼진 것까지"), ("docker stop my-pg", "끄기"), ("docker start my-pg", "다시 켜기"), ("docker restart my-pg", "껐다가 바로 켜기 (-p, -e는 안 바뀌어요)"), ("docker logs --tail 3 my-pg", "마지막 3줄 (-f는 계속, Ctrl+C)"), ("docker rm my-pg", "지우기 (끈 다음에)")]),
     ("안에서 작업", C3, [("docker exec -it my-pg bash", "들어가기, exit로 나오기"), ("docker exec my-pg ls /tmp", "명령 하나만 실행"), ("docker exec -it my-pg \\\n  psql -U postgres -d shop_demo", "psql 열기, \\q로 나오기"), ("docker cp shop_demo.sql \\\n  my-pg:/tmp/shop_demo.sql", "내 파일을 컨테이너로"), ("docker exec -i my-pg \\\n  psql -U postgres < shop_demo.sql", "파일 내용 넘기기 (-it 말고 -i)")]),
     ("볼륨", C4, [("docker volume create pgdata", "만들기"), ("docker volume ls", "목록"), ("docker volume inspect pgdata", "자세히 보기"), ("-v pgdata:/var/lib/postgresql", "run에 붙여 연결"), ("docker volume rm pgdata", "지우기 (쓰는 컨테이너 먼저)")])],
     [330, 450, 450, 352],
@@ -1350,8 +1356,8 @@ cheat("cheat1", "docker 명령 한 장", [
 
 cheat("cheat2", "docker compose 명령 한 장", [
     ("compose.yaml", C5, []),
-    ("켜고 보기", C5, [("docker compose config", "파일을 읽은 그대로 보기, YAML 오류 확인"), ("docker compose up -d", "만들고 켜기 (뒤에서)"), ("docker compose ps", "이 폴더의 컨테이너"), ("docker compose ps -a", "꺼진 것까지"), ("docker compose ls", "compose 프로젝트 목록"), ("docker compose pull", "이미지 미리 받기")]),
-    ("다루고 끄기", C5, [("docker compose exec db \\\n  psql -U postgres -d shop_demo", "서비스 이름 db로 들어가기"), ("docker compose logs --tail 3", "마지막 3줄 (-f는 계속)"), ("docker compose stop", "끄기 (지우지 않아요)"), ("docker compose start", "다시 켜기"), ("docker compose restart", "껐다가 바로 켜기"), ("docker compose down", "지우기, 볼륨은 남아요"), ("docker compose down -v", "볼륨까지 지우기")])],
+    ("켜고 보기", C5, [("docker compose config", "파일을 읽은 그대로 보기, YAML 오류 확인"), ("docker compose up -d", "만들고 켜기 (compose.yaml을 고친 뒤에도 쳐요)"), ("docker compose ps", "이 폴더의 컨테이너"), ("docker compose ps -a", "꺼진 것까지"), ("docker compose ls", "compose 프로젝트 목록"), ("docker compose pull", "이미지 미리 받기")]),
+    ("다루고 끄기", C5, [("docker compose exec db \\\n  psql -U postgres -d shop_demo", "서비스 이름 db로 들어가기"), ("docker compose logs --tail 3", "마지막 3줄 (-f는 계속)"), ("docker compose stop", "끄기 (지우지 않아요)"), ("docker compose start", "다시 켜기"), ("docker compose restart", "껐다가 바로 켜기 (고친 compose.yaml은 안 읽어요)"), ("docker compose down", "지우기, 볼륨은 남아요"), ("docker compose down -v", "볼륨까지 지우기")])],
     [600, 500, 520],
     "docker compose 명령을 한 장에 모았어요. 왼쪽은 수업에서 쓰는 compose.yaml 모양이에요. 2칸 들여쓰기, 쌍점 뒤 한 칸이에요. 가운데는 켜고 보는 명령이에요. up 하기 전에 config로 파일을 먼저 확인하면 YAML 오류를 일찍 찾아요. 오른쪽은 다루고 끄는 명령이에요. compose exec 뒤에는 컨테이너 이름이 아니라 서비스 이름 db를 적어요. down은 볼륨을 남기고 down -v는 볼륨까지 지워요. 모든 compose 명령은 compose.yaml이 있는 폴더에서 쳐요.",
     "모든 compose 명령은 compose.yaml이 있는 폴더(~/shop-demo)에서 쳐요.")

@@ -12,6 +12,7 @@ import {
   makeSql,
   marks,
   norm,
+  results,
   preludeOf,
   splitSql,
 } from "./index.mjs";
@@ -43,6 +44,13 @@ test("compare normalizes trailing spaces, blank lines, and memory addresses", ()
     ma: [false, true],
     mb: [false, true, true],
   });
+
+test("results drops echoed psql statements so formatting does not matter", () => {
+  const mine = ["shop_demo=# SELECT name FROM members;", " name", "------", " kim", "(1 row)"];
+  const cls = ["shop_demo=# SELECT name", "shop_demo-# FROM members;", " name", "------", " kim", "(1 row)"];
+  assert.deepEqual(results(mine), results(cls));
+  assert.deepEqual(results(["shop_demo=*# SELECT 1;", " 1"]), [" 1"]);
+});
 });
 
 test("SQL display width accounts for Korean, CJK, emoji, and ASCII", () => {
@@ -187,6 +195,33 @@ test("JS engine runs prelude, async/await, and formats values/errors/circular ob
   assert.equal(formatValue(cyclic), "{ name: 'node', self: [Circular] }");
   assert.equal(formatValue(new Set([1, 2])), "Set(2) { 1, 2 }");
   assert.equal(formatValue(new Map([["a", 1]])), "Map(1) { 'a' => 1 }");
+});
+
+test("JS engine waits for leftover timers and stops at an error inside a timer", async () => {
+  const js = makeJs();
+  const run = (code) => js.run({ prelude: [], code });
+
+  const later = await run("setTimeout(() => console.log('B'), 0); Promise.resolve('p').then((v) => console.log(v)); console.log('A');");
+  assert.equal(later.status, "ok");
+  assert.deepEqual(later.out, ["A", "p", "B"]);
+
+  const cleared = await run("let n = 0; const id = setInterval(() => { n++; console.log(n); if (n === 2) clearInterval(id); }, 5);");
+  assert.deepEqual(cleared.out, ["1", "2"]);
+
+  // node:test fails on any unhandled rejection by itself, so only a thrown error is checked here.
+  const thrown = await run("setTimeout(() => { null.x; }, 5); setTimeout(() => console.log('late'), 50); console.log('first');");
+  assert.equal(thrown.status, "err");
+  assert.equal(thrown.out.length, 2);
+  assert.equal(thrown.out[0], "first");
+  assert.match(thrown.out[1], /^TypeError:/);
+
+  const flood = await run("setInterval(() => { for (let i = 0; i < 500; i++) console.log(i); }, 1);");
+  assert.equal(flood.status, "long");
+  assert.equal(flood.out.length, 3000);
+
+  const endless = await makeJs({ tailMs: 40 }).run({ prelude: [], code: "setInterval(() => {}, 5); console.log('A');" });
+  assert.equal(endless.status, "ok");
+  assert.deepEqual(endless.out, ["A", "(0.04초가 지나서 남은 타이머를 멈췄어요)"]);
 });
 
 test("makePython wires PYTHONHASHSEED, packages, streaming chunks, and prelude cleanup", async () => {

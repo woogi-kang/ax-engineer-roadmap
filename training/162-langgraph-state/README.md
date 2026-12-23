@@ -24,7 +24,8 @@
 
 | 할 일 | 강의 |
 | --- | :---: |
-| 함수와 타입 힌트 | 파이썬 8강 |
+| 함수 | 파이썬 8강 |
+| 타입 힌트 | FastAPI 1강 |
 | 리뷰 분류(좋음·나쁨·섞임), 예시를 넣은 프롬프트 | LLM API와 프롬프팅 4강 |
 | `with_structured_output`, `Literal` | 2강 |
 | `create_agent`, `checkpointer`, `thread_id` | 4강 |
@@ -59,7 +60,16 @@
 
 ## 실습
 
-이 강의 폴더의 [src](./src)를 프로젝트 폴더에 복사해요. 4강 프로젝트에서 그대로 이어 해도 돼요. `langgraph`는 `langchain`을 설치할 때 같이 설치돼요.
+4강에서 만든 `langchain-agent` 폴더에서 이어 해요. 이 강의 폴더의 [src](./src)에 든 파이썬 파일 다섯 개를 그 폴더에 바로 넣고, 명령도 모두 거기서 쳐요. `langgraph`는 `langchain`을 설치할 때 같이 설치돼서 더 넣을 것이 없어요.
+
+4강을 건너뛰었다면 폴더부터 만들어요.
+
+```bash
+cd ~
+uv init --no-package langchain-agent
+cd langchain-agent
+uv add "langchain==1.7.0" "langchain-ollama==1.2.0"
+```
 
 ### 1. 리뷰 답글 그래프
 
@@ -109,6 +119,12 @@ builder.add_edge("apologize", END)
 graph = builder.compile()
 ```
 
+`add_conditional_edges()`의 셋째 칸 `["thank", "apologize"]`는 `route()`가 돌려줘도 되는 이름이에요.
+
+- 여기에 없는 이름을 돌려주면 `KeyError`가 나요. 노드를 `add_node()`로 넣어 뒀어도 마찬가지예요. 그래서 노드를 새로 만들면 `add_node()`와 이 목록에 같은 이름을 적어요.
+- 목록을 빼면 이름에 오타가 나도 그래프가 멈추지 않아요. 경고 한 줄만 찍히고 답글 없이 끝나요.
+- 2절에서 보는 그림의 점선도 이 목록으로 그려요.
+
 ```bash
 uv run review_graph.py
 ```
@@ -130,7 +146,7 @@ uv run review_graph.py
 ```
 
 - 세 리뷰가 각각 맞는 길로 갔어요. 첫 리뷰는 모델을 한 번(분류)만, 나머지는 두 번(분류, 답글) 불렀어요.
-- 사과 답글 프롬프트에는 예시 답글 하나를 넣었어요. 예시 없이는 세 문장짜리 "~습니다" 답글이 나왔어요. 예시를 넣은 뒤에도 둘째 답글의 끝 문장은 "하겠습니다"로 해요체를 벗어났어요. 모델이 쓴 답글을 바로 올리지 말고 사람이 보거나(6강) 검사하는(6과목) 단계를 두는 까닭이에요.
+- 사과 답글 프롬프트에는 예시 답글 하나를 넣었어요. 예시 없이는 세 문장짜리 "~습니다" 답글이 나왔어요. 예시를 넣은 뒤에도 둘째 답글의 끝 문장은 "하겠습니다"로 해요체를 벗어났어요. 모델이 쓴 답글을 바로 올리지 말고 사람이 보거나(6강) 검사하는(LLM 운영 과목) 단계를 두는 까닭이에요.
 
 ### 2. 그래프 그림 보기
 
@@ -224,7 +240,91 @@ uv run memory_chat.py
 - `table-1`은 두 번째 질문에서 기록이 4개로 늘었고, 앞의 주문을 기억했어요. 매번 새 메시지 하나만 넘겼는데, 체크포인터가 저장해 둔 앞의 대화가 합쳐졌어요.
 - `table-2`는 같은 질문인데 기록이 2개뿐이에요. 다른 대화라서 `table-1`의 주문을 모르고, 시스템 프롬프트에 정해 둔 문장으로 답했어요.
 - `MessagesState`의 `messages`는 돌려준 값을 덮어쓰지 않고 끝에 붙이도록 정해져 있어요. 1절의 `label`, `reply`는 돌려준 값으로 덮어써요.
+- 자리 이름만 쓰면 손님이 바뀌어도 같은 대화가 이어져서, 다음 손님에게 앞 손님의 주문을 말해요. 실제 가게에 붙일 때는 `table-1-주문번호`처럼 손님마다 새 `thread_id`를 써요.
 - 처음 만든 시스템 프롬프트에는 기록이 없을 때의 문장이 없었어요. 그때 `table-2`는 "방금 라떼를 시켰어요"라고 지어냈어요. 기록이 비어 있어도 모델은 그럴듯하게 답하니, 없을 때 할 말을 정해 둬요.
+
+### 5. 문의를 담당 노드로 나누기
+
+[src/desk_graph.py](./src/desk_graph.py)는 배운 것을 섞은 카페 문의 창구예요. 분류 노드 하나가 손님 문의를 주문, 환불, 기타로 나누고, 담당 노드 셋이 정해 둔 문장으로 답해요. 모델은 분류할 때 한 번만 불러요.
+
+```python
+class Topic(BaseModel):
+    topic: Literal["주문", "환불", "기타"]
+
+
+def pick_desk(state: AskState) -> str:
+    if state["topic"] == "주문":
+        return "order_desk"
+    if state["topic"] == "환불":
+        return "refund_desk"
+    return "other_desk"
+
+
+builder.add_conditional_edges("sort_question", pick_desk,
+                              ["order_desk", "refund_desk", "other_desk"])
+```
+
+```bash
+uv run desk_graph.py
+```
+
+```
+문의: 아이스 라떼 두 잔 포장돼요?
+[sort_question] {'topic': '주문'}
+[order_desk] {'answer': '주문 담당: 메뉴와 수량을 확인하고 주문을 받을게요.'}
+
+문의: 어제 산 케이크가 상해서 돈을 돌려받고 싶어요.
+[sort_question] {'topic': '환불'}
+[refund_desk] {'answer': '환불 담당: 영수증 사진을 보내 주시면 사장님이 확인해요.'}
+
+문의: 가게 앞에 주차할 수 있나요?
+[sort_question] {'topic': '주문'}
+[order_desk] {'answer': '주문 담당: 메뉴와 수량을 확인하고 주문을 받을게요.'}
+```
+
+- 주차 문의는 기타로 가야 하는데 주문 담당이 답했어요. `pick_desk()`는 받은 값대로 길을 골랐고, 모델의 분류가 틀렸어요.
+- 분류 프롬프트에는 셋을 나누는 기준도 예시도 없어요. 예시를 더하면 나아지는지는 7강처럼 여러 문의로 다시 재 봐야 알아요.
+
+이제 담당을 하나 더해 봐요. 분실물 문의를 받는 `lost_desk`예요. `desk_graph.py`에서 이 순서로 고쳐요.
+
+1. `Topic`을 `Literal["주문", "환불", "분실물", "기타"]`로 바꾸고, 분류 프롬프트도 "주문, 환불, 분실물, 기타 중 하나로"로 고쳐요.
+2. 답 문장을 돌려주는 `lost_desk()` 함수를 만들어요.
+3. `pick_desk()`에 `topic`이 분실물이면 `"lost_desk"`를 돌려주는 두 줄을 더해요.
+4. `add_node()`, 셋째 칸 목록, `END`로 가는 `add_edge()`에 `"lost_desk"`를 적어요.
+
+모델을 부르기 전에 그림부터 확인해요.
+
+```bash
+uv run python -c "from desk_graph import graph; print(graph.get_graph().draw_mermaid())"
+```
+
+`sort_question -.->`로 시작하는 점선이 네 줄이고 그 가운데 `lost_desk`가 있으면 길이 맞아요. 그다음 문의 목록에 `"어제 우산을 두고 갔어요."`를 더해 돌려 봐요. 모델이 분실물로 나누는지는 출력의 `[sort_question]` 줄에서 봐요.
+
+<details>
+<summary>2~4번을 고친 모습</summary>
+
+```python
+def lost_desk(state: AskState) -> dict:
+    return {"answer": "분실물 담당: 두고 가신 날짜와 물건을 알려 주세요."}
+
+
+def pick_desk(state: AskState) -> str:
+    if state["topic"] == "주문":
+        return "order_desk"
+    if state["topic"] == "환불":
+        return "refund_desk"
+    if state["topic"] == "분실물":
+        return "lost_desk"
+    return "other_desk"
+
+
+builder.add_node("lost_desk", lost_desk)
+builder.add_conditional_edges("sort_question", pick_desk,
+                              ["order_desk", "refund_desk", "lost_desk", "other_desk"])
+builder.add_edge("lost_desk", END)
+```
+
+</details>
 
 ## 명령어 요약
 
@@ -244,8 +344,10 @@ uv run memory_chat.py
 
 | 메시지·증상 | 원인 | 해결 |
 | --- | --- | --- |
-| 노드가 값을 돌려줬는데 상태에 없어요 | 돌려준 키 이름이 상태에 없는 이름이에요(`lable`). 오류 없이 버려져요 | 상태의 키 이름과 맞춰요 |
-| `KeyError: 'thanks'` | 고르는 함수가 없는 노드 이름을 돌려줬어요 | `add_node`의 이름과 맞춰요 |
+| 노드가 값을 돌려줬는데 상태에 없어요 | 돌려준 키 이름이 상태에 없는 이름이에요(`lable`). 뒤에서 그 키를 읽는 곳이 없으면 오류 없이 버려져요 | 상태의 키 이름과 맞춰요 |
+| `KeyError: 'label'` | 앞 노드가 `lable`처럼 틀린 키를 돌려줘서 상태에 `label`이 없는데, 고르는 함수가 그 키를 읽었어요 | 고르는 함수가 아니라 앞 노드가 돌려준 키 이름을 상태 클래스와 맞춰요 |
+| `KeyError: 'thanks'` | 고르는 함수가 `add_conditional_edges` 셋째 칸 목록에 없는 이름을 돌려줬어요. 노드를 넣었어도 목록에 빠져 있으면 나요 | 고르는 함수, 셋째 칸 목록, `add_node` 세 곳에 같은 이름을 적어요 |
+| `wrote to unknown channel branch:to:thanks, ignoring it` 경고가 찍히고 `KeyError: 'reply'`가 나요 | 셋째 칸 목록 없이, 없는 노드 이름을 돌려줬어요. 그래프가 답글 노드를 건너뛰고 끝나서 결과에 `reply`가 없어요 | 셋째 칸 목록을 넣고 이름을 맞춰요 |
 | `ValueError: Graph must have an entrypoint: add at least one edge from START to another node` | `START`에서 나가는 엣지가 없어요 | `builder.add_edge(START, "첫 노드")` |
 | `ValueError: Checkpointer requires one or more of the following 'configurable' keys: thread_id, checkpoint_ns, checkpoint_id` | 체크포인터가 있는데 `thread_id` 없이 불렀어요 | `{"configurable": {"thread_id": …}}`를 넘겨요 |
 | 대화를 기억하지 못해요 | 부를 때마다 `thread_id`가 달라요 | 같은 대화는 같은 `thread_id`로 불러요 |
@@ -263,10 +365,12 @@ python3 ../tools/fill_llm_responses.py 162-langgraph-state
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너에서 받았어요. 모델 파일은 Docker Hub `ai/qwen3:4b-instruct-2507-q4_K_M`이에요. 같은 날 같은 설정으로 다시 돌렸을 때 둘째 사과 답글이 해요체로 나온 적도 있어요. 답글 글자는 매번 달라질 수 있다고 미리 말해 둬요.
 - 예시 없는 사과 프롬프트와 기록 없을 때 문장이 없던 시스템 프롬프트의 결과(4절 마지막 줄)는 같은 날 실제로 본 결과예요.
 - 문제 해결의 오류 문구는 같은 날 실제로 낸 문구예요. 틀린 키(`lable`)는 오류 없이 버려지는 것을 확인했어요.
+- 셋째 칸 목록에 이름을 빠뜨리거나 목록을 뺐을 때의 결과는 2026-12-22에 `langgraph` 1.3.5와 답을 고정한 가짜 모델로 확인했어요.
+- `desk_graph.py`의 출력 칸은 `tools/out/162-12.txt`와 같은 2026-12-21 응답이에요. 2026-12-22에는 4강의 끝 폴더에 파일 다섯 개를 넣고 답을 고정한 가짜 모델로 모두 돌려 봤어요(Python 3.14, `langchain` 1.7.0, `langgraph` 1.3.5). `lost_desk`를 더한 모습도 같은 방법으로 확인했고, 진짜 모델이 분실물을 어떻게 나누는지는 재지 않았어요.
 - 리듀서(`Annotated[list, add]`), 병렬 노드, 하위 그래프, `Send`는 다루지 않아요. `MessagesState`가 덧붙이는 방식으로 정해져 있다는 것만 말해요.
 - 그래프 그림을 PNG로 뽑는 `draw_mermaid_png()`는 바깥 서비스에 그림을 요청해서 쓰지 않았어요.
 
-슬라이드에만 쓰는 출력(4강 에이전트의 그래프, `invoke`와 `stream`의 상태, 오류 네 가지, 문의 나누기, 상담 기록)은 `tools/gen_slides_extra.py`가 `tools/out/162-05.txt`~`162-14.txt`로 받아요. 이미 받은 칸은 건너뛰어요. 4강 에이전트 그래프는 4강 폴더의 `src/cafe_tools.py` 도구를 불러와 그려요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
+슬라이드에만 쓰는 출력(4강 에이전트의 그래프, `invoke`와 `stream`의 상태, 오류 다섯 가지, 문의 나누기, 상담 기록)은 `tools/gen_slides_extra.py`가 `tools/out/162-05.txt`~`162-15.txt`로 받아요. 이미 받은 칸은 건너뛰어요. 4강 에이전트 그래프는 4강 폴더의 `src/cafe_tools.py` 도구를 불러와 그리고, 문의 나누기는 `src/desk_graph.py`를 불러와 돌려요. 슬라이드 원본은 `tools/gen.py`가 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`예요.
 
 ```bash
 uv run --with langchain==1.7.0 --with langchain-ollama==1.2.0 tools/gen_slides_extra.py
@@ -274,8 +378,10 @@ python3 tools/gen.py slides
 python3 ../tools/blindcheck.py slides   # 브라우저 없이 겹침을 어림으로 봐요
 node ../tools/build_player.js slides langgraph-state-slides.html
 node ../tools/export.js slides langgraph-state-slides.pdf
+uv run --with langchain==1.7.0 tools/gen_practice.py
 ```
 
+- 실습 칸(`practice.json`)은 `tools/gen_practice.py`가 만들어요. 처음 코드, 틀린 답, 맞는 답을 진짜 `langgraph`와 브라우저용 흉내(`tools/mini_langgraph.py`)로 모두 돌려 출력이 같은지 봐요. `langgraph` 버전을 올리면 다시 돌려요.
 - 슬라이드 출력은 2026-12-21 같은 작업 컴퓨터에서 받았어요. 문의 나누기(162-12)에서 주차 문의가 주문으로 분류된 것은 실제 결과이고, 덱은 이 틀린 분류를 7강 평가로 잇는 장면으로 써요.
 - 브라우저가 없는 컴퓨터에서 만들어서 `check.js`, `boxcheck.js`, 원본 크기 검수는 아직 하지 않았어요. 강사 Mac에서 플레이어와 PDF를 만들 때 해요.
 

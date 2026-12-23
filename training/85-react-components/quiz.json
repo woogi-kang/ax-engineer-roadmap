@@ -5,26 +5,54 @@
       "questions": [
         {
           "id": "w1",
-          "q": "메뉴 카드 세 장에 담기 버튼 코드를 그대로 복사해 두었을 때 생기는 문제로 맞는 것은 무엇인가요?",
+          "q": "페이지 위와 아래에 전화 주문 버튼을 같은 코드로 두 번 적어 두었어요. 위쪽 버튼의 전화번호만 고치고 저장하면 화면은 어떻게 되나요?",
           "choices": [
-            "Tailwind 클래스가 첫 번째 버튼에만 적용돼요",
-            "React에서는 한 파일에 `<button>`을 세 번 쓸 수 없어요",
-            "버튼 모양을 바꿀 때 세 곳을 모두 고쳐야 해서 한 곳을 빠뜨리기 쉬워요"
+            "두 버튼의 번호가 함께 바뀌어요",
+            "위쪽만 새 번호가 되고 아래쪽은 옛 번호예요",
+            "번호가 서로 달라서 오류 화면이 나와요"
           ],
-          "answer": 2,
-          "explain": "같은 코드를 여러 곳에 복사하면 수정할 때마다 빠뜨리기 쉬워요. `OrderButton` 컴포넌트로 한 번 만들면 함수 한 곳만 고쳐 세 버튼이 같이 바뀌어요.",
+          "answer": 1,
+          "notes": [
+            "글자가 같아도 따로 적은 코드예요. 컴포넌트 하나를 두 번 불러야 함께 바뀌어요.",
+            "",
+            "값이 서로 다르다고 오류가 나지는 않아요. 그래서 빠뜨린 줄도 모르고 넘어가기 쉬워요."
+          ],
+          "explain": "복사한 코드는 서로 이어져 있지 않아요. 한쪽을 고치면 그 자리만 바뀌어요. 버튼을 컴포넌트로 만들면 함수 한 곳만 고쳐 두 곳을 함께 바꿀 수 있어요.",
           "page": 4
         },
         {
           "id": "w2",
-          "q": "React에서 컴포넌트는 무엇이고, 화면에 놓을 때는 어떻게 부르나요?",
+          "q": "아래에서 `5000원`을 `5500원`으로 고치고 저장하면 화면에 `5500원`이 몇 번 나오나요?",
+          "code": "function Price() {\n  return <p>5000원</p>;\n}\n\nfunction App() {\n  return (\n    <div>\n      <Price />\n      <Price />\n    </div>\n  );\n}",
           "choices": [
-            "화면 조각(JSX)을 돌려주는 함수이고 `<OrderButton />`처럼 태그로 불러요",
-            "CSS 파일이고 `<link>`로 불러요",
-            "JSON 객체이고 `OrderButton()`처럼 함수로 직접 호출해요"
+            "한 번 나와요. 첫 번째 `<Price />`만 바뀌어요",
+            "나오지 않아요. `<Price />` 두 줄도 고쳐야 해요",
+            "두 번 나와요. 두 곳이 같은 함수를 불러요"
+          ],
+          "answer": 2,
+          "notes": [
+            "두 `<Price />` 모두 고친 함수가 돌려준 값을 그려요.",
+            "태그에는 값이 적혀 있지 않아요. 함수가 돌려주는 내용만 고치면 돼요.",
+            ""
+          ],
+          "explain": "`<Price />`를 놓은 자리마다 `Price` 함수가 돌려준 조각이 들어가요. 그래서 함수 한 곳을 고치면 부른 곳이 모두 바뀌어요.",
+          "page": 7
+        },
+        {
+          "id": "w3",
+          "q": "`OpenSign`이라는 컴포넌트를 만들었어요. `App`의 `<main>` 안에 이 조각을 보여 주려면 어떻게 적나요?",
+          "choices": [
+            "`<OpenSign />`",
+            "`<opensign />`",
+            "`OpenSign`"
           ],
           "answer": 0,
-          "explain": "컴포넌트는 JSX를 `return`하는 함수예요. 사용할 때는 `OrderButton()`이 아니라 `<OrderButton />`처럼 태그 모양으로 적어요.",
+          "notes": [
+            "",
+            "소문자로 시작하면 React가 HTML 태그로 읽어서 화면에 안 나와요.",
+            "태그 사이에 이름만 적으면 `OpenSign`이라는 글자가 그대로 보여요."
+          ],
+          "explain": "컴포넌트는 태그 모양으로 불러요. 이름은 만든 그대로 대문자로 시작하고, 닫는 태그 없이 끝에 `/`를 붙여요.",
           "page": 6
         }
       ]
@@ -34,27 +62,54 @@
       "questions": [
         {
           "id": "f1",
-          "q": "`src/components/OrderButton.tsx`에서 만든 컴포넌트를 다른 파일에서 쓰게 하려면 어떻게 내보내나요?",
+          "q": "`src/components/Clock.tsx`를 만들고 `App.tsx`에 `import Clock from \"./components/Clock\";`과 `<Clock />`을 적었어요. 그런데 import 줄에 `has no default export`라는 빨간 밑줄이 생겼어요. 어디를 고치나요?",
           "choices": [
-            "`package.json`의 `scripts`에 파일 이름을 적어요",
-            "파일 맨 아래에 `export default OrderButton;`을 적거나 `export default function OrderButton()`으로 적어요",
-            "`index.html`에 `<script>`로 추가해요"
+            "`App.tsx`의 `<Clock />`을 `Clock()`으로 바꿔요",
+            "`App.tsx`의 경로를 `\"./Clock\"`으로 바꿔요",
+            "`Clock.tsx` 맨 아래에 `export default Clock;`을 적어요"
           ],
-          "answer": 1,
-          "explain": "파일의 대표 컴포넌트를 내보낼 때는 맨 아래에 `export default OrderButton;`을 적거나 함수 선언 앞에 `export default`를 붙여요.",
-          "page": 12
+          "answer": 2,
+          "notes": [
+            "부르는 모양은 맞아요. 메시지는 가져올 파일에 대표로 내보낸 것이 없다는 뜻이에요.",
+            "경로가 틀렸다면 `Cannot find module`이라고 나와요.",
+            ""
+          ],
+          "explain": "`has no default export`는 파일은 찾았는데 그 안에 `export default`가 없다는 뜻이에요. 가져오는 쪽이 아니라 내보내는 파일을 고쳐요.",
+          "page": 9
         },
         {
           "id": "f2",
-          "q": "`src/components/MenuList.tsx` 안에서 같은 폴더의 `OrderButton.tsx`를 가져올 때 알맞은 `import` 줄은 무엇인가요?",
+          "q": "`src/pages/Home.tsx`에서 `src/components/Header.tsx`를 가져오려고 해요. 알맞은 경로는 무엇인가요?",
           "choices": [
-            "`import OrderButton from \"./components/OrderButton\";`",
-            "`import OrderButton from \"../OrderButton\";`",
-            "`import OrderButton from \"./OrderButton\";`"
+            "`\"../components/Header\"`",
+            "`\"./components/Header\"`",
+            "`\"../Header\"`"
           ],
-          "answer": 2,
-          "explain": "`import` 경로는 그 줄을 적은 파일이 있는 폴더에서 출발해요. `MenuList.tsx`와 `OrderButton.tsx`는 둘 다 `src/components/` 안에 있으므로 `\"./OrderButton\"`이에요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "`src/pages` 안에서 `components` 폴더를 찾게 돼요.",
+            "`src` 바로 아래에서 `Header`를 찾게 돼요. `components` 폴더가 빠졌어요."
+          ],
+          "explain": "경로는 import를 적은 파일의 폴더, 곧 `src/pages`에서 출발해요. `..`으로 `src`까지 올라간 다음 `components`로 들어가요.",
           "page": 13
+        },
+        {
+          "id": "f3",
+          "q": "`App.tsx`가 `Header`, `MenuList`, `Footer`를 차례로 보여 주고 있어요. 꼬리말을 메뉴 목록 위에 보이게 하려면 무엇을 바꾸나요?",
+          "choices": [
+            "`import` 줄의 순서",
+            "`return` 안에 적은 태그의 순서",
+            "`components` 폴더에 있는 파일의 순서"
+          ],
+          "answer": 1,
+          "notes": [
+            "import 줄은 가져오기만 해요. 순서를 바꿔도 화면은 그대로예요.",
+            "",
+            "탐색기에 보이는 순서는 이름순이에요. 화면과는 상관없어요."
+          ],
+          "explain": "화면에는 `return` 안에 적은 차례대로 나와요. `<Footer />` 줄을 `<MenuList />` 위로 옮기면 돼요.",
+          "page": 11
         }
       ]
     },
@@ -63,26 +118,36 @@
       "questions": [
         {
           "id": "e1",
-          "q": "`Footer.tsx`를 `export function Footer() { ... }`처럼 이름 붙여 내보냈어요. `App.tsx`에서 가져오는 바른 줄은 무엇인가요?",
+          "q": "`Banner.tsx`에 `export function TopBanner()`와 `export function EventBanner()`가 있어요. `App.tsx`에서 `EventBanner`만 가져오는 줄은 무엇인가요?",
           "choices": [
-            "`import { Footer } from \"./components/Footer\";`",
-            "`import Footer from \"./components/Footer\";`",
-            "`import default Footer from \"./components/Footer\";`"
+            "`import EventBanner from \"./components/Banner\";`",
+            "`import { EventBanner } from \"./components/Banner\";`",
+            "`import { EventBanner } from \"./components/EventBanner\";`"
           ],
-          "answer": 0,
-          "explain": "`default` 없이 이름 붙여 내보낸 것은 `import { Footer }`처럼 중괄호 안에 내보낸 이름 그대로 적어야 해요.",
+          "answer": 1,
+          "notes": [
+            "중괄호가 없으면 파일의 대표(default)를 찾아요. 이 파일에는 대표가 없어요.",
+            "",
+            "경로에는 파일 이름을 적어요. 파일은 `Banner.tsx` 하나예요."
+          ],
+          "explain": "이름 붙여 내보낸 것은 중괄호 안에 그 이름을 적어 가져와요. 파일 하나에서 여러 개를 내보낼 수 있고, 그중 필요한 것만 적어도 돼요.",
           "page": 14
         },
         {
           "id": "e2",
-          "q": "`export default`와 이름 붙여 내보내기(`export function`)의 차이를 바르게 설명한 것은 무엇인가요?",
+          "q": "`Footer.tsx`는 `export default Footer;`로 끝나요. `App.tsx`에 `import ShopInfo from \"./components/Footer\";`와 `<ShopInfo />`를 적으면 어떻게 되나요?",
           "choices": [
-            "`export default`만 `import`할 때 `.tsx`를 생략할 수 있어요",
-            "`export default`는 파일당 대표 하나를 중괄호 없이 가져오고, 이름 붙여 내보내기는 여러 개를 중괄호로 가져와요",
-            "이름 붙여 내보내기는 파일 하나에 한 번만 쓸 수 있어요"
+            "`Footer`라는 이름이 아니라서 import 줄에 오류가 나요",
+            "화면이 하얘지고 `ShopInfo is not defined`가 떠요",
+            "꼬리말이 제대로 나와요"
           ],
-          "answer": 1,
-          "explain": "`export default`는 파일의 대표 하나를 내보낼 때 쓰고, 이름 붙여 내보내기는 한 파일에서 여러 개를 내보낼 때 써요.",
+          "answer": 2,
+          "notes": [
+            "`export default`로 내보낸 것은 가져오는 쪽에서 이름을 정해요. 이름이 달라도 오류가 아니에요.",
+            "import 줄에서 `ShopInfo`라는 이름을 정했으니 없는 이름이 아니에요.",
+            ""
+          ],
+          "explain": "`export default`는 파일의 대표 하나를 내보내고, 가져올 때 이름은 마음대로 정해요. 그래도 어느 파일인지 바로 알 수 있게 파일 이름과 같게 맞추는 편이 좋아요.",
           "page": 15
         }
       ]
@@ -92,26 +157,36 @@
       "questions": [
         {
           "id": "d1",
-          "q": "화면을 컴포넌트로 나눌지 말지 결정할 때 수업에서 쓰는 두 가지 기준은 무엇인가요?",
+          "q": "머리말에 로고, 가게 이름, 영업시간이 있어요. 이 화면에서 한 번만 나와요. 수업의 기준대로 하면 어떻게 하나요?",
           "choices": [
-            "Tailwind 클래스가 붙은 태그는 모두 파일로 나눠요",
-            "코드가 3줄 이상이면 무조건 파일로 나눠요",
-            "두 번 이상 쓰는 조각이거나, 이름만 봐도 화면의 어느 구역인지 알 만한 덩어리이면 나눠요"
+            "`Header` 하나로 나눠요",
+            "한 번만 쓰니 `App.tsx`에 그대로 둬요",
+            "로고, 이름, 영업시간을 각각 파일로 나눠요"
           ],
-          "answer": 2,
-          "explain": "두 번 이상 쓰는 `OrderButton`이나, 이름 붙일 만한 구역인 `Header`, `MenuList`, `Footer`는 나눠요. 담기 두 글자나 주소 한 줄처럼 너무 잘게 나누면 오히려 읽기 어려워져요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "한 번만 써도 이름만 보고 화면 어디인지 알 만하면 나눠요.",
+            "조각이 너무 잘아요. 글자 하나를 고치려고 파일을 여러 개 열게 돼요."
+          ],
+          "explain": "두 번 이상 쓰거나, 이름만 봐도 무엇인지 알 만한 덩어리면 나눠요. 머리말은 두 번째 기준에 들어맞아요.",
           "page": 20
         },
         {
           "id": "d2",
-          "q": "메뉴판을 파일 13개로 너무 잘게 나누면 어떤 문제가 생기나요?",
+          "q": "같은 메뉴판을 파일 13개로 나눴어요. 동료가 버튼의 `담기`를 `주문`으로 바꾸려고 해요. 무엇이 불편한가요?",
           "choices": [
-            "담기 두 글자 하나를 확인하려고 파일 다섯 개를 열어 따라가야 해서 읽기 불편해져요",
-            "Vite가 빌드를 거부해요",
-            "화면 모양이 깨져요"
+            "버튼이 세 개라서 글자도 세 번 고쳐야 해요",
+            "글자가 든 파일을 찾으려고 여러 파일을 따라가야 해요",
+            "나눈 파일이 많아서 화면이 먼저 것과 달라졌어요"
           ],
-          "answer": 0,
-          "explain": "파일 1개, 5개, 13개 모두 화면 결과는 같지만, 너무 잘게 나누면 파일을 계속 오가야 해서 오히려 이해하기 어려워요.",
+          "answer": 1,
+          "notes": [
+            "세 번 고치는 것은 나누지 않고 복사했을 때의 불편이에요. 13개로 나눈 코드에서는 글자가 한 곳에만 있어요.",
+            "",
+            "몇 개로 나눠도 화면은 같아요. 달라지는 건 읽고 고치기 쉬운 정도예요."
+          ],
+          "explain": "`App.tsx`에서 `MenuList`, `AmericanoCard`, `OrderButton`을 거쳐 `ButtonText`까지 가야 글자가 나와요. 너무 잘게 나누면 고칠 곳을 찾는 데 시간이 걸려요.",
           "page": 18
         }
       ]
@@ -121,39 +196,54 @@
       "questions": [
         {
           "id": "err1",
-          "q": "`import orderButton from \"./OrderButton\";`처럼 소문자로 시작하는 이름 `<orderButton />`을 쓰면 왜 버튼이 사라지나요?",
+          "q": "개발 서버를 켜 둔 채 `OrderButton.tsx`의 `export default` 줄을 실수로 지우고 저장했어요. 그런데 화면은 그대로예요. 왜 그런가요?",
           "choices": [
-            "파일 이름에 대문자가 있어서 가져오지 못하기 때문이에요",
-            "React는 소문자로 시작하는 태그를 컴포넌트가 아니라 HTML 태그로 읽기 때문이에요",
-            "Tailwind가 소문자 태그를 숨기기 때문이에요"
+            "같은 폴더의 파일은 `export default`가 없어도 가져올 수 있어서예요",
+            "저장이 되지 않아서 파일이 고치기 전과 같아서예요",
+            "고친 파일을 읽지 못해 고치기 전 화면이 남아서예요"
           ],
-          "answer": 1,
-          "explain": "컴포넌트 이름은 반드시 대문자(PascalCase)로 시작해야 해요. 소문자로 시작하면 React가 없는 HTML 태그 `<orderbutton>`으로 처리해요.",
-          "page": 25
+          "answer": 2,
+          "notes": [
+            "같은 폴더여도 내보내지 않으면 가져올 수 없어요. 새로고침하면 화면이 하얘져요.",
+            "저장은 됐어요. Console을 열면 `Failed to reload`가 떠 있어요.",
+            ""
+          ],
+          "explain": "Vite가 고친 파일을 다시 읽다가 실패하면 고치기 전 화면을 그대로 둬요. 화면이 멀쩡해 보여도 Console을 열어 확인해요. 새로고침하면 화면이 하얘지고 `does not provide an export named 'default'`가 나와요.",
+          "page": 23
         },
         {
           "id": "err2",
-          "q": "`export default`로 내보낸 `Header`를 `import { Header } from \"./components/Header\";`처럼 중괄호로 가져오면 어떤 오류가 나나요?",
+          "q": "`App.tsx`에 `import menuList from \"./components/MenuList\";`와 `<menuList />`를 적었어요. 머리말과 꼬리말은 나오는데 메뉴만 안 보여요. 왜 그런가요?",
           "choices": [
-            "오류 없이 정상 동작해요",
-            "`Adjacent JSX elements must be wrapped` 오류가 나요",
-            "`does not provide an export named 'Header'` 오류가 나요"
+            "React가 `<menuList />`를 HTML 태그로 읽었어요",
+            "import 경로가 틀려서 파일을 찾지 못했어요",
+            "`MenuList.tsx`에 `export default`가 없어요"
           ],
-          "answer": 2,
-          "explain": "`export default`로 내보낸 것은 중괄호 없이 `import Header from ...`으로 가져와야 해요. 중괄호는 내보낸 방식과 짝을 맞춰야 해요.",
-          "page": 24
+          "answer": 0,
+          "notes": [
+            "",
+            "파일을 찾지 못하면 `Failed to resolve import`라고 적힌 빨간 화면이 나와요.",
+            "대표로 내보낸 것이 없으면 새로고침했을 때 화면 전체가 하얘져요."
+          ],
+          "explain": "소문자로 시작하는 태그는 HTML 태그로 읽어요. 브라우저에는 `menuList`라는 태그가 없으니 그 자리만 비어요. import 이름과 태그를 `MenuList`로 고쳐요.",
+          "page": 25
         },
         {
           "id": "err3",
-          "q": "아래 `Header.tsx`를 저장했는데 빨간 오류 화면은 안 뜨고 머리말만 화면에서 사라졌어요. 무엇이 빠졌나요?",
-          "code": "export default function Header() {\n  <header>\n    <h1>우리 카페 메뉴</h1>\n  </header>;\n}",
+          "q": "아래 `OpenBadge`를 머리말에 넣었는데 그 자리만 비어 있고 오류 화면은 안 나와요. 무엇을 고치나요?",
+          "code": "function OpenBadge() {\n  <p>영업 중</p>;\n}\n\nfunction Header() {\n  return (\n    <header>\n      <h1>우리 카페 메뉴</h1>\n      <OpenBadge />\n    </header>\n  );\n}",
           "choices": [
-            "JSX 앞에 `return`이 빠졌어요",
-            "`export default`가 빠졌어요",
-            "`<>` 빈 태그가 빠졌어요"
+            "`function` 앞에 `export default`를 적어요",
+            "`<p>` 앞에 `return`을 적어요",
+            "`<p>`를 빈 태그 `<> </>`로 감싸요"
           ],
-          "answer": 0,
-          "explain": "`return`을 빠뜨리면 함수가 아무것도 돌려주지 않아 머리말만 보이지 않아요. VS Code에서는 `<Header />` 아래에 빨간 밑줄이 생겨요.",
+          "answer": 1,
+          "notes": [
+            "같은 파일에서 쓰는 함수라 내보내지 않아도 돼요. 비어 있는 까닭은 따로 있어요.",
+            "",
+            "빈 태그는 태그가 둘 이상일 때 써요. 여기에는 `<p>` 하나뿐이에요."
+          ],
+          "explain": "`return`이 없으면 함수가 아무것도 돌려주지 않아서 그 자리만 비어요. 컴포넌트는 화면 조각을 `return`으로 돌려줘야 해요.",
           "page": 27
         }
       ]
@@ -163,27 +253,37 @@
       "questions": [
         {
           "id": "r1",
-          "q": "새로 만든 `DessertList.tsx`에서도 같은 담기 버튼을 쓰려고 해요. 가장 알맞은 방법은 무엇인가요?",
+          "q": "`DessertList.tsx`를 만들면서 담기 버튼 코드를 `OrderButton.tsx`에서 복사해 붙여 넣었어요. 그 뒤 `OrderButton.tsx`의 배경색을 갈색으로 바꾸면 화면은 어떻게 되나요?",
           "choices": [
-            "`DessertOrderButton.tsx`를 똑같이 복사해 만들어요",
-            "같은 폴더의 `OrderButton`을 `import OrderButton from \"./OrderButton\";`으로 가져와 `<OrderButton />`을 놓아요",
-            "`App.tsx`에 버튼 코드를 다시 적어요"
+            "음료 버튼만 갈색이 돼요",
+            "음료와 디저트 버튼이 모두 갈색이 돼요",
+            "버튼 코드가 서로 달라서 오류가 나요"
           ],
-          "answer": 1,
-          "explain": "이미 만든 `OrderButton` 컴포넌트를 `import`해서 쓰면 음료 목록과 디저트 목록이 같은 버튼을 함께 써요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "`DessertList.tsx`에는 복사한 버튼 코드가 따로 있어요. `<OrderButton />`으로 가져다 썼다면 함께 바뀌어요.",
+            "색이 달라도 오류는 나지 않아요. 디저트 버튼이 초록으로 남을 뿐이에요."
+          ],
+          "explain": "복사해 붙인 코드는 원래 파일과 이어져 있지 않아요. 디저트 목록에서도 `OrderButton`을 import해서 쓰면 파일 하나만 고쳐 모두 바꿀 수 있어요.",
           "page": 29
         },
         {
           "id": "r2",
-          "q": "음료 목록과 디저트 목록의 모든 담기 버튼 색과 글자를 `담기 +`로 바꾸라는 요청이 왔어요. 어느 파일을 고치나요?",
+          "q": "머리말 아래에 있는 오늘의 추천 띠를 꼬리말 바로 위로 옮겨 달래요. 어디를 고치나요?",
           "choices": [
-            "`App.tsx`, `MenuList.tsx`, `DessertList.tsx` 세 파일 모두 고쳐요",
-            "`src/index.css`만 고쳐요",
-            "`src/components/OrderButton.tsx` 파일 하나만 고쳐요"
+            "`TodayBanner.tsx`의 `className`에 위쪽 여백을 크게 줘요",
+            "`Footer.tsx` 안에 띠 코드를 복사해 넣어요",
+            "`App.tsx`에서 `<TodayBanner />` 줄을 `<Footer />` 위로 옮겨요"
           ],
           "answer": 2,
-          "explain": "버튼이 `OrderButton.tsx` 한 파일로 나뉘어 있으므로, 그 파일 한 곳만 고치면 모든 카드의 버튼이 한 번에 바뀌어요.",
-          "page": 30
+          "notes": [
+            "여백만 넓어지고 띠는 여전히 메뉴 위에 있어요.",
+            "띠 코드가 두 군데로 늘어나요. 다음에 추천 메뉴를 바꿀 때 한 곳을 빠뜨리기 쉬워요.",
+            ""
+          ],
+          "explain": "화면 순서는 `App.tsx`의 `return`에 적은 순서예요. 띠를 컴포넌트로 나눠 뒀으니 태그 한 줄만 옮기면 돼요.",
+          "page": 28
         }
       ]
     }

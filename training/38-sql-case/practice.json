@@ -1,7 +1,7 @@
 {
  "v": 1,
  "kind": "sql",
- "source": "38-sql-case/tools/demo.py가 실제 postgres:18 psql에서 실행한 화면",
+ "source": "38-sql-case/tools/demo.py가 실제 postgres:18 psql에서 실행한 화면. e-sms 칸은 PGlite 0.6.0에서 실행한 화면",
  "prompt": "shop_demo",
  "cells": [
   {
@@ -51,9 +51,9 @@
     " 테니스 중급 레슨 | 중급  | 07:30:00",
     "(7 rows)"
    ],
-   "page": 9,
-   "title": "OR를 괄호로 묶으면 수영 안에서만 골라요",
-   "part": "1. 조건 섞기"
+   "page": 3,
+   "title": "수영 강좌만 물었는데 헬스와 요가가 섞여 나왔어요",
+   "part": "들어가기"
   },
   {
    "id": "paren-or",
@@ -90,8 +90,8 @@
     " 수영 초급 아침반 | 초급  | 06:30:00",
     "(1 row)"
    ],
-   "page": 9,
-   "title": "OR를 괄호로 묶으면 수영 안에서만 골라요",
+   "page": 10,
+   "title": "괄호 안을 AND로 바꾸면 둘 다 맞는 1줄만 남아요",
    "part": "1. 조건 섞기"
   },
   {
@@ -225,8 +225,8 @@
     " 백준혁 |       2007 | 청소년",
     "(11 rows)"
    ],
-   "page": 14,
-   "title": "WHEN이 여러 개면 위에서부터 처음 맞는 하나만 골라요",
+   "page": 15,
+   "title": "넓은 조건을 먼저 쓰면 뒤의 WHEN까지 오지 않아요",
    "part": "2. CASE로 값 붙이기"
   },
   {
@@ -256,8 +256,8 @@
     " 백준혁 |       2007 | 청소년",
     "(11 rows)"
    ],
-   "page": 14,
-   "title": "WHEN이 여러 개면 위에서부터 처음 맞는 하나만 골라요",
+   "page": 16,
+   "title": "ELSE를 빼면 어느 WHEN에도 안 맞는 줄은 빈칸(NULL)이에요",
    "part": "2. CASE로 값 붙이기"
   },
   {
@@ -396,7 +396,9 @@
     " 테니스 고급 레슨 | 고급  | 130000",
     "(8 rows)"
    ],
-   "hidden": true
+   "page": 22,
+   "title": "난이도 순서는 CASE로 번호를 매겨서 세워요",
+   "part": "3. 여러 기준으로 줄 세우기"
   },
   {
    "id": "null-sort",
@@ -427,7 +429,9 @@
     " 김민준 | user01@gmail.com",
     "(7 rows)"
    ],
-   "hidden": true
+   "page": 23,
+   "title": "NULL은 가장 큰 값처럼 서요. DESC면 맨 앞이에요",
+   "part": "3. 여러 기준으로 줄 세우기"
   },
   {
    "id": "nulls-last",
@@ -458,7 +462,9 @@
     " 주경자 | user34@gmail.com",
     "(7 rows)"
    ],
-   "hidden": true
+   "page": 24,
+   "title": "NULLS LAST, NULLS FIRST로 빈칸이 설 자리를 정해요",
+   "part": "3. 여러 기준으로 줄 세우기"
   },
   {
    "id": "x-end",
@@ -630,30 +636,20 @@
   {
    "id": "e-sms",
    "chain": "psql",
-   "code": "SELECT name, birth_year, phone,\n       CASE WHEN birth_year <= 1960 THEN '할인' ELSE '청소년' END AS 안내\nFROM members\nWHERE (birth_year <= 1960 OR birth_year >= 2000)\n  AND phone IS NOT NULL\nORDER BY birth_year DESC, name;",
+   "code": "SELECT name, region, birth_year, phone,\n       CASE WHEN birth_year <= 1960 THEN '할인' ELSE '청소년' END AS 안내\nFROM members\nWHERE (birth_year <= 1960 OR birth_year >= 2000)\n  AND region = '마포구' AND phone IS NOT NULL\nORDER BY birth_year DESC, name;",
    "expect": [
-    "shop_demo=# SELECT name, birth_year, phone,",
+    "shop_demo=# SELECT name, region, birth_year, phone,",
     "shop_demo-#        CASE WHEN birth_year <= 1960 THEN '할인' ELSE '청소년' END AS 안내",
     "shop_demo-# FROM members",
     "shop_demo-# WHERE (birth_year <= 1960 OR birth_year >= 2000)",
-    "shop_demo-#   AND phone IS NOT NULL",
+    "shop_demo-#   AND region = '마포구' AND phone IS NOT NULL",
     "shop_demo-# ORDER BY birth_year DESC, name;",
-    "  name  | birth_year |     phone     |  안내",
-    "--------+------------+---------------+--------",
-    " 차영호 |       2008 | 010-4221-6749 | 청소년",
-    " 백준혁 |       2007 | 010-3999-6431 | 청소년",
-    " 류재원 |       2006 | 010-3703-6007 | 청소년",
-    " 윤지호 |       2005 | 010-3296-5424 | 청소년",
-    " 안태윤 |       2004 | 010-3629-5901 | 청소년",
-    " 홍승민 |       2003 | 010-3777-6113 | 청소년",
-    " 양다인 |       2002 | 010-3888-6272 | 청소년",
-    " 조서연 |       2000 | 010-3259-5371 | 청소년",
-    " 강시우 |       1960 | 010-3222-5318 | 할인",
-    " 한수아 |       1960 | 010-3407-5583 | 할인",
-    " 전소율 |       1958 | 010-3740-6060 | 할인",
-    " 장예린 |       1955 | 010-3333-5477 | 할인",
-    " 신유찬 |       1952 | 010-3518-5742 | 할인",
-    "(13 rows)"
+    "  name  | region | birth_year |     phone     |  안내",
+    "--------+--------+------------+---------------+--------",
+    " 백준혁 | 마포구 |       2007 | 010-3999-6431 | 청소년",
+    " 안태윤 | 마포구 |       2004 | 010-3629-5901 | 청소년",
+    " 전소율 | 마포구 |       1958 | 010-3740-6060 | 할인",
+    "(3 rows)"
    ],
    "page": 31,
    "title": "문자 보낼 명단: 할인이나 청소년 회원 중 전화번호가 있는 사람만",

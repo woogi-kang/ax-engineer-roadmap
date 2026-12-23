@@ -162,6 +162,7 @@ o.append(label(1112, dy + 18, "approved", ST, 2, size=26))
 o.append(nbox(1234, dy, 300, 100, "post", ST, order=1, fs=32))
 o.append(arrow(1542, dy + 50, 1706, dy + 50, ST, 2))
 o.append(pill(1766, dy + 50, "END", SLATE, 2, fs=28))
+o.append(p(f"position:absolute;left:96px;top:{dy + 140}px;width:1728px;font-size:30px;color:{GRAY}", "전체 코드는 이 강의 폴더의 src/reply_graph.py예요. 화면은 볼 부분만 옮겼어요."))
 d.save("build", o, "5강처럼 노드를 넣고 엣지로 이어요. draft, review_by_owner, post 순서이고, review_by_owner 뒤에는 조건부 엣지가 있어요. after_review가 승인이면 post로, 아니면 END로 보내요. 갈 곳 목록에 END를 그대로 넣을 수 있어요. 오늘 새로운 건 체크포인터를 함수 인자로 받는 것뿐이에요. 같은 그래프를 2절에서는 메모리 체크포인터로, 4파트에서는 DB 체크포인터로 만들려고 함수로 감쌌어요.", part=("p2", "멈추기"))
 
 REVIEW = '''def review_by_owner(state: ReplyState) -> dict:
@@ -185,13 +186,15 @@ o.append(why("사장님을 기다리는 동안 프로그램을 켜 둘 필요 �
 d.save("interrupt", o, "멈추는 노드예요. interrupt()에 딕셔너리를 넘기면 그래프가 바로 그 줄에서 멈춰요. 넘긴 딕셔너리에는 리뷰와 초안을 담았어요. 사장님 화면에 보여 줄 내용이에요. 멈출 때 체크포인터가 상태를 저장하고 invoke가 돌아와요. 나중에 이어 가면 같은 interrupt() 줄이 이번에는 멈추지 않고 사장님이 보낸 값을 돌려줘서 decision에 들어가요. 고치기면 사장님 글로 reply를 바꾸고, 아니면 승인인지만 기록해요. 4강의 HumanInTheLoopMiddleware도 안에서는 이 interrupt()를 써요.")
 
 o = d.page("raw", "2. 멈추기", "멈춘 결과의 __interrupt__에 넘긴 값이 담겨 와요")
-rows = [("py", 'result = graph.invoke({"review": "주문하고 20분을 기다렸어요."}, config)'), ("py", 'print(result["__interrupt__"])')] + out_rows(O("163-07"), "ai")
-t = Term(96, 200, 1728, rows, fs=30, title="파이썬 · 메모리 체크포인터, thread_id review-1", sid="raw")
+rows = [("py", "from langgraph.checkpoint.memory import InMemorySaver"), ("py", "from reply_graph import build"), ("py", "graph = build(InMemorySaver())"), ("py", 'config = {"configurable": {"thread_id": "review-1"}}'),
+        ("py", 'result = graph.invoke({"review": "주문하고 20분을 기다렸어요."}, config)'), ("py", 'print(result["__interrupt__"])')] + out_rows(O("163-07"), "ai")
+t = Term(96, 196, 1728, rows, fs=28, title="파이썬 · reply_graph.py가 있는 폴더에서 uv run python", sid="raw")
 o.append(t.html())
-o.append(t.mark(1, 2, "Interrupt(value=", SET))
-o.append(t.mark(2, 2, "'review': '주문하고 20분을 기다렸어요.'", Q))
+i_out = t.find("[Interrupt(")
+o.append(t.mark(1, i_out, "Interrupt(value=", SET))
+o.append(t.mark(2, i_out, "'review': '주문하고 20분을 기다렸어요.'", Q))
 o.append(t.mark(2, t.find("'draft'"), "'draft'", A))
-my = t.top + t.h + 50
+my = t.top + t.h + 36
 card = (f'<div{rise(3)} style="position:absolute;left:96px;top:{my}px;width:1100px;box-sizing:border-box;padding:26px 34px;border-radius:16px;background:#FFFFFF;border:3px solid {LINE}">'
         + p(f"font-size:26px;font-weight:700;color:{GRAY}", "사장님 화면 (그림)")
         + p(f"margin-top:10px;font-size:33px;color:{Q};font-weight:700", "리뷰: 주문하고 20분을 기다렸어요.")
@@ -269,11 +272,11 @@ saved = graph.get_state({"configurable": {"thread_id": "review-1"}})
 print("values:", saved.values)
 print("next:", saved.next)'''
 o = d.page("forget", "4. DB에 저장", "새 프로그램에서는 메모리 체크포인터가 비어 있어요")
-c = Code(96, 200, 1728, FORGET, title="tools/gen_slides_extra.py · forget()", fs=34, lh=1.7, sid="forget")
+c = Code(96, 200, 1728, FORGET, title="forget.py", fs=34, lh=1.7, sid="forget")
 o.append(c.html())
 o.append(c.mark(1, 0, "InMemorySaver()", SET))
 o.append(c.mark(1, 1, '"review-1"', SET))
-t = Term(96, c.top + c.h + 36, 1728, [("cmd", "uv run ../tools/gen_slides_extra.py forget")] + out_rows(O("163-09")), fs=36, title="터미널 · 새 프로그램", sid="forget")
+t = Term(96, c.top + c.h + 36, 1728, [("cmd", "uv run forget.py")] + out_rows(O("163-09")), fs=36, title="터미널 · 새 프로그램", sid="forget")
 o.append(f'<div{rise(2)}>' + t.html() + '</div>')
 o.append(t.box(3, 1, "{}", ERR))
 o.append(t.box(3, 2, "()", ERR))
@@ -408,7 +411,7 @@ t = Term(96, 200, 1728, rows, fs=34, lh=1.9, title="터미널 · 마지막 두 �
 o.append(t.html())
 o.append(t.box(1, t.find("Connection refused"), "Connection refused", ERR))
 o.append(t.mark(2, t.find("Is the server running"), "Is the server running", ERR))
-fx = Code(96, t.top + t.h + 50, 1728, "docker start vdb\ndocker ps   # vdb가 Up인지 확인해요", title="고치기", lang="sh", fs=36, lh=1.9, sid="e_db")
+fx = Code(96, t.top + t.h + 50, 1728, "docker start vdb\ndocker ps", title="고치기", lang="sh", fs=36, lh=1.9, sid="e_db")
 o.append(f'<div{rise(3)}>' + fx.html() + '</div>')
 d.save("e_db", o, "vdb 컨테이너가 꺼져 있으면 PostgresSaver가 연결하지 못하고 psycopg.OperationalError가 나요. Connection refused는 그 주소에서 아무도 연결을 받지 않는다는 뜻이에요. 메시지도 서버가 켜져 있는지 물어요. docker start vdb로 컨테이너를 켜고 docker ps로 Up인지 확인해요. 이 출력은 다른 수강생이 쓰는 vdb를 끄지 않으려고, 아무 서버도 없는 5433번 포트로 연결해서 받았어요. 그래서 포트 번호만 5432가 아니라 5433으로 찍혔어요." + RUN0)
 
@@ -431,7 +434,7 @@ def show_waiting(graph) -> None:
         if saved.next:
             print(f"대기 {thread_id}: {saved.values['order']} {saved.values['amount']:,}원 {saved.next}")'''
 o = d.page("refund_code", "7. 실제 상황", "환불 요청마다 thread_id를 따로 주고 사장님 승인을 기다려요")
-c = Code(96, 200, 1728, REF, title="tools/gen_slides_extra.py", fs=24, sid="refund_code")
+c = Code(96, 200, 1728, REF, title="refund_start.py · refund_inbox.py", fs=24, sid="refund_code")
 o.append(c.html())
 o.append(c.lsp(1, 0, 3))
 o.append(c.lsp(2, 5, 3))
@@ -439,11 +442,11 @@ o.append(c.lsp(3, 10, 5))
 o.append(c.mark(3, 13, "if saved.next:", SET))
 o.append(lspot_off(4))
 o.append(caption(c.top + c.h + 46, "next가 비어 있지 않은 대화가 아직 사장님을 기다리는 환불이에요.", 4))
-d.save("refund_code", o, "배운 것을 모아 환불 승인함을 만들어요. 환불 요청 하나가 대화 하나라서 refund-1, refund-2, refund-3처럼 thread_id를 따로 줘요. ask_owner가 주문과 금액을 넘기며 멈추고, 승인이면 refund 노드가 환불을 처리해요. 실제 환불 대신 print로 대신했어요. 환불처럼 돈이 오가는 일은 5파트에서 배운 대로 interrupt() 앞이 아니라 승인 뒤 노드에 뒀어요. show_waiting은 요청마다 get_state를 불러 next가 남은 것만 대기 중으로 찍어요. 모델은 쓰지 않아요.", part=("p7", "실제 상황"))
+d.save("refund_code", o, "배운 것을 모아 환불 승인함을 만들어요. 환불 요청 하나가 대화 하나라서 refund-1, refund-2, refund-3처럼 thread_id를 따로 줘요. ask_owner가 주문과 금액을 넘기며 멈추고, 승인이면 refund 노드가 환불을 처리해요. 실제 환불 대신 print로 대신했어요. 환불처럼 돈이 오가는 일은 5파트에서 배운 대로 interrupt() 앞이 아니라 승인 뒤 노드에 뒀어요. show_waiting은 요청마다 get_state를 불러 next가 남은 것만 대기 중으로 찍어요. 위 두 함수는 refund_start.py에, show_waiting은 refund_inbox.py에 있어요. 모델은 쓰지 않아요.", part=("p7", "실제 상황"))
 
 o = d.page("refund_run", "7. 실제 상황", "다른 프로그램이 대기 중인 환불을 찾아 하나만 승인해요")
-t1 = Term(96, 200, 1728, [("cmd", "uv run ../tools/gen_slides_extra.py refund-start")] + out_rows(O("163-12")), fs=24, title="터미널 · 첫째 프로그램, 요청 받기", sid="refund_run")
-t2 = Term(96, t1.top + t1.h + 28, 1728, [("cmd", "uv run ../tools/gen_slides_extra.py refund-inbox")] + out_rows(O("163-13")), fs=24, title="터미널 · 둘째 프로그램, 나중에 승인함 열기", sid="refund_run")
+t1 = Term(96, 200, 1728, [("cmd", "uv run refund_start.py")] + out_rows(O("163-12")), fs=24, title="터미널 · 첫째 프로그램, 요청 받기", sid="refund_run")
+t2 = Term(96, t1.top + t1.h + 28, 1728, [("cmd", "uv run refund_inbox.py")] + out_rows(O("163-13")), fs=24, title="터미널 · 둘째 프로그램, 나중에 승인함 열기", sid="refund_run")
 o += [t1.html(), f'<div{rise(1)}>' + t2.html() + '</div>']
 o.append(t2.rows_band(2, t2.find("refund-2 승인"), t2.find("환불 처리"), ST, 0.26))
 o.append(t2.rows_band(3, t2.find("남은 환불"), len(t2.rows) - 1, SET, 0.2))
@@ -456,8 +459,8 @@ d.trouble([["이어 갔더니 KeyError: 'review'", "멈춘 적 없는 thread_id�
            ["psycopg.OperationalError: … Connection refused", "vdb 컨테이너가 꺼져 있어요", "docker start vdb"],
            ["이어 갈 때 문자, 결제가 두 번 돼요", "interrupt() 앞의 코드가 다시 돌아요", "노드를 나눠 앞 노드나 승인 뒤 노드로"],
            ["새 프로그램에서 get_state가 비어 있어요", "InMemorySaver는 프로그램과 함께 사라져요", "PostgresSaver로 바꾸기"],
-           ["승인 화면에 낡은 초안이 보여요", "같은 thread_id를 다른 리뷰에도 썼어요", "리뷰마다 다른 thread_id"]],
-          "오늘 만난 오류와 증상을 모았어요. 위 두 줄은 실제 오류 메시지라 그대로 찾으면 돼요. 셋째 줄은 오류 없이 일이 두 번 되는 증상이라 더 조심해요. 마지막 줄은 README 문제 해결에 적은 증상으로, thread_id를 리뷰마다 따로 주면 생기지 않아요.",
+           ["기다리던 리뷰가 승인 대기에서 사라졌어요", "같은 thread_id로 다른 리뷰를 넣었어요", "리뷰마다 다른 thread_id"]],
+          "오늘 만난 오류와 증상을 모았어요. 위 두 줄은 실제 오류 메시지라 그대로 찾으면 돼요. 셋째 줄은 오류 없이 일이 두 번 되는 증상이라 더 조심해요. 마지막 줄도 오류가 나지 않아요. 기다리는 리뷰가 있는 thread_id로 다른 리뷰를 넣으면 앞 리뷰의 자리를 덮어서, 사장님은 앞 리뷰를 승인할 수 없어요. thread_id를 리뷰마다 따로 주면 생기지 않아요.",
           cols=(("메시지·증상", 620), ("원인", 550), ("해결", 558)), fs=25, rowh=112)
 d.recap([("노드 안에서 멈추기", "interrupt", 'interrupt({"review": …, "draft": …})', SET),
          ("멈춘 값 보기", "__interrupt__", 'result["__interrupt__"][0].value', ST),

@@ -1,0 +1,298 @@
+{
+  "parts": [
+    {
+      "part": "눈 대신 테스트로",
+      "questions": [
+        {
+          "id": "silent-assert",
+          "q": "배달비 약속은 \"5km 이상이면 3,000원, 아니면 2,000원\"이에요. 이 파일을 돌렸더니 아무것도 안 나왔어요. 무엇을 알 수 있나요?",
+          "code": "def fee(km):\n    if km > 5:\n        return 3000\n    return 2000\n\nassert fee(3) == 2000\nassert fee(8) == 3000",
+          "choices": [
+            "`assert` 두 줄이 실행되지 않았어요",
+            "5km 이상이면 언제나 3,000원이에요",
+            "3km와 8km에서는 약속대로 나와요"
+          ],
+          "answer": 2,
+          "notes": [
+            "`assert`는 맞으면 아무 말 없이 지나가요. 조용한 것이 통과예요.",
+            "딱 5km는 넣어 보지 않았어요. `km > 5`라서 `fee(5)`는 2000을 돌려줘요.",
+            ""
+          ],
+          "explain": "`assert`는 적어 둔 값만 확인해요. 넣어 보지 않은 5km에서는 틀린 값이 나오는데 화면은 조용해요.",
+          "page": 6
+        },
+        {
+          "id": "one-found",
+          "q": "`test_fee.py`에 함수가 두 개 있어요. 둘 다 맞는 값을 적었어요. `uv run pytest`의 마지막 줄에는 무엇이 나오나요?",
+          "code": "from fee import fee\n\n\ndef test_near():\n    assert fee(2) == 2000\n\n\ndef far_test():\n    assert fee(9) == 3000",
+          "choices": [
+            "`1 passed`",
+            "`2 passed`",
+            "`no tests ran`"
+          ],
+          "answer": 0,
+          "notes": [
+            "",
+            "`far_test`는 `test`로 끝나는 이름이에요. pytest는 `test`로 시작하는 함수만 찾아요.",
+            "`test_near`는 규칙에 맞아서 돌아가요. 하나도 못 찾았을 때만 이 글이 나와요."
+          ],
+          "explain": "`far_test`는 찾지 못해 돌지 않았어요. 오류도 안 나니, 적은 테스트 수와 `passed` 앞의 숫자가 같은지 봐요.",
+          "page": 9
+        },
+        {
+          "id": "stops-here",
+          "q": "이 파일을 `uv run`으로 돌리면 어떻게 되나요?",
+          "code": "def fee(km):\n    if km > 5:\n        return 3000\n    return 2000\n\nassert fee(1) == 2000\nprint(\"A\")\nassert fee(9) == 2000\nprint(\"B\")",
+          "choices": [
+            "`A`와 `B`를 모두 찍고 끝나요",
+            "`A`만 찍고 `AssertionError`로 멈춰요",
+            "아무것도 안 찍고 `AssertionError`로 멈춰요"
+          ],
+          "answer": 1,
+          "notes": [
+            "둘째 `assert`의 값이 틀렸어요. 틀린 `assert`에서 파일이 멈춰서 `B`까지 못 가요.",
+            "",
+            "첫째 `assert`는 맞아요. `fee(1)`은 2000이라 그대로 지나가고 `A`를 찍어요."
+          ],
+          "explain": "위에서부터 실행하다가 처음 틀린 `assert`에서 멈춰요. `fee(9)`는 3000인데 2000이라고 적었어요.",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "part": "실패 화면 읽기",
+      "questions": [
+        {
+          "id": "summary-count",
+          "q": "실패 화면의 끝부분이에요. 테스트는 모두 몇 개 돌았고, `test_vip`에서 함수가 돌려준 값은 얼마인가요?",
+          "code": "FAILED test_point.py::test_gold - assert 120 == 150\nFAILED test_point.py::test_vip - assert 300 == 500\n2 failed, 3 passed in 0.02s",
+          "choices": [
+            "2개가 돌았고 300이에요",
+            "5개가 돌았고 300이에요",
+            "5개가 돌았고 500이에요"
+          ],
+          "answer": 1,
+          "notes": [
+            "2는 실패한 수예요. 통과한 3개도 돌았어요.",
+            "",
+            "500은 테스트에 적은 값이에요. `==`의 왼쪽이 함수가 돌려준 값이에요."
+          ],
+          "explain": "마지막 줄의 실패와 통과를 더하면 5개예요. 테스트를 `assert point(...) == 500` 꼴로 적어서 왼쪽에 나온 값, 오른쪽에 적은 값이 보여요.",
+          "page": 10
+        },
+        {
+          "id": "fix-function",
+          "q": "배달비 약속은 \"5km 이상이면 3,000원\"이에요. 테스트가 이렇게 실패했어요. 어디를 고치나요?",
+          "code": ">       assert fee(5) == 3000\nE       assert 2000 == 3000\nE        +  where 2000 = fee(5)",
+          "choices": [
+            "함수의 `km > 5`를 `km >= 5`로 고쳐요",
+            "테스트의 `3000`을 `2000`으로 고쳐요",
+            "테스트의 `fee(5)`를 `fee(6)`으로 고쳐요"
+          ],
+          "answer": 0,
+          "notes": [
+            "",
+            "통과는 하지만 5km 손님은 계속 틀린 배달비를 봐요. 약속은 3,000원이에요.",
+            "6은 지금도 맞는 값이에요. 틀린 자리를 안 보게 될 뿐이에요."
+          ],
+          "explain": "약속과 견주면 적은 값 3000이 맞고 나온 값 2000이 틀렸어요. 그래서 함수를 고쳐요.",
+          "page": 12
+        },
+        {
+          "id": "fix-test",
+          "q": "포인트 약속은 \"산 금액의 1%\"예요. 테스트가 이렇게 실패했어요. 어디를 고치나요?",
+          "code": ">       assert point(20000) == 2000\nE       assert 200 == 2000\nE        +  where 200 = point(20000)",
+          "choices": [
+            "함수가 금액의 10%를 돌려주게 고쳐요",
+            "고칠 곳이 없어요. 테스트를 지워요",
+            "테스트의 `2000`을 `200`으로 고쳐요"
+          ],
+          "answer": 2,
+          "notes": [
+            "테스트는 통과하지만 약속의 열 배를 주게 돼요.",
+            "테스트를 지우면 나중에 함수가 정말 틀려도 몰라요.",
+            ""
+          ],
+          "explain": "20,000원의 1%는 200원이에요. 함수가 맞고, 테스트에 적은 값이 틀렸어요. 빨간 화면이 늘 함수 탓은 아니에요.",
+          "page": 13
+        }
+      ]
+    },
+    {
+      "part": "값만 바꿔 여러 번 (parametrize)",
+      "questions": [
+        {
+          "id": "pick-edge",
+          "q": "약속은 \"쿠키를 3개 이상 사면 한 개 값을 빼요\"예요. 누가 `count >= 3`을 `count > 3`으로 잘못 적었어요. 몇 개를 넣은 테스트가 실패하나요?",
+          "choices": [
+            "2개",
+            "3개",
+            "10개"
+          ],
+          "answer": 1,
+          "notes": [
+            "2는 두 조건에서 모두 거짓이에요. 결과가 같아서 테스트가 통과해요.",
+            "",
+            "10은 두 조건에서 모두 참이에요. 결과가 같아서 테스트가 통과해요."
+          ],
+          "explain": "`>=`와 `>`는 딱 3에서만 답이 달라요. 그래서 조건이 바뀌는 바로 그 값을 표에 넣어요.",
+          "page": 16
+        },
+        {
+          "id": "rows-run",
+          "q": "`fee`는 5km에서만 틀린 값을 돌려줘요. 이 테스트를 돌리면 마지막 줄에 무엇이 나오나요?",
+          "code": "@pytest.mark.parametrize(\"km, want\", [\n    (1, 2000),\n    (5, 3000),\n    (6, 3000),\n    (9, 3000),\n])\ndef test_fee(km, want):\n    assert fee(km) == want",
+          "choices": [
+            "`1 failed`",
+            "`1 failed, 1 passed`",
+            "`1 failed, 3 passed`"
+          ],
+          "answer": 2,
+          "notes": [
+            "함수는 하나지만 표의 줄마다 테스트 하나로 세요.",
+            "5km에서 멈추고 뒤를 건너뛴 것은 `for`로 돌렸을 때예요. `parametrize`는 줄마다 따로 돌아요.",
+            ""
+          ],
+          "explain": "표가 네 줄이라 테스트가 네 개예요. 둘째 줄이 실패해도 셋째와 넷째 줄은 그대로 돌아요.",
+          "page": 19
+        },
+        {
+          "id": "first-return",
+          "q": "무엇이 찍히나요?",
+          "code": "def grade(point):\n    if point >= 100:\n        return \"실버\"\n    if point >= 500:\n        return \"골드\"\n    return \"일반\"\n\nprint(grade(700))",
+          "choices": [
+            "`실버`",
+            "`골드`",
+            "`일반`"
+          ],
+          "answer": 0,
+          "notes": [
+            "",
+            "700은 500 이상이기도 하지만, 그 줄을 읽기 전에 첫째 `if`에서 `return`했어요.",
+            "맨 아래 `return`은 두 조건이 모두 거짓일 때만 만나요."
+          ],
+          "explain": "`return`을 만나면 함수가 끝나요. 500을 먼저 묻게 두 `if`의 자리를 바꾸면 `골드`가 나와요.",
+          "page": 20,
+          "verify": "py"
+        }
+      ]
+    },
+    {
+      "part": "오류가 나야 맞을 때 (pytest.raises)",
+      "questions": [
+        {
+          "id": "no-error",
+          "q": "이 테스트를 돌리면 어떻게 되나요?",
+          "code": "def seat(n):\n    if n < 1:\n        raise ValueError(\"자리는 1번부터예요\")\n    return n * 2\n\n\ndef test_seat():\n    with pytest.raises(ValueError):\n        seat(3)",
+          "choices": [
+            "실패해요. `DID NOT RAISE`가 나와요",
+            "통과해요. 오류 없이 6이 나왔어요",
+            "실패해요. `ValueError`가 나와요"
+          ],
+          "answer": 0,
+          "notes": [
+            "",
+            "`pytest.raises`는 거꾸로 봐요. 안쪽에서 오류가 나야 통과예요.",
+            "3은 1보다 작지 않아서 `raise` 줄에 가지 않아요."
+          ],
+          "explain": "`seat(3)`은 오류 없이 끝나요. `ValueError`를 기다렸는데 안 났으니 실패예요.",
+          "page": 25
+        },
+        {
+          "id": "wrap-it",
+          "q": "약속은 \"1보다 작은 번호는 `ValueError`로 멈춰요\"예요. 함수는 약속대로인데 이 테스트가 빨간색이에요. 어디를 고치나요?",
+          "code": "def seat(n):\n    if n < 1:\n        raise ValueError(\"자리는 1번부터예요\")\n    return n * 2\n\n\ndef test_zero():\n    seat(0)",
+          "choices": [
+            "함수에서 `raise` 줄을 지워요",
+            "테스트를 `assert seat(0) == 0`으로 바꿔요",
+            "`seat(0)`을 `with pytest.raises(ValueError):` 안에 넣어요"
+          ],
+          "answer": 2,
+          "notes": [
+            "테스트는 통과하지만 0번 자리가 그대로 들어와요. 약속을 어겨요.",
+            "`seat(0)`이 값을 돌려주기 전에 멈춰서 견줄 것이 없어요. 여전히 `ValueError`로 실패해요.",
+            ""
+          ],
+          "explain": "함수가 맞으니 테스트를 고쳐요. 오류가 나야 맞는 줄은 `pytest.raises`로 감싸요.",
+          "page": 24
+        },
+        {
+          "id": "typo-passes",
+          "q": "함수 이름을 `saet`로 잘못 적었어요. `saet`라는 함수는 없어요. 이 테스트를 돌리면 어떻게 되나요?",
+          "code": "def test_zero():\n    with pytest.raises(Exception):\n        saet(0)",
+          "choices": [
+            "실패해요. 없는 이름이라 `NameError`가 나와요",
+            "통과해요. `NameError`도 `Exception`에 들어가요",
+            "돌지 않아요. `no tests ran`이 나와요"
+          ],
+          "answer": 1,
+          "notes": [
+            "`NameError`가 나기는 해요. 그런데 `Exception`을 기다린다고 적어서 그것도 맞는 오류로 쳐요.",
+            "",
+            "함수 이름 `test_zero`는 규칙에 맞아서 찾아 돌려요."
+          ],
+          "explain": "`seat`는 한 번도 불리지 않았는데 초록이에요. `ValueError`로 좁혀 적으면 `NameError`가 실패로 드러나요.",
+          "page": 26
+        }
+      ]
+    },
+    {
+      "part": "고장 난 코드 찾기",
+      "questions": [
+        {
+          "id": "which-line",
+          "q": "쿠키 3개와 쿠키 4개, 주문 두 줄을 넣은 테스트가 이렇게 실패했어요. 함수의 어느 줄이 이런 결과를 만드나요?",
+          "code": "E         {'쿠키': 4} != {'쿠키': 7}",
+          "choices": [
+            "`count[name] = count.get(name, 0) + 1`",
+            "`count[name] = qty`",
+            "`count[name] = count.get(name, 0) + qty`"
+          ],
+          "answer": 1,
+          "notes": [
+            "주문 줄을 하나씩 세는 코드예요. 두 줄이니 2가 나와요.",
+            "",
+            "앞의 3에 4를 더해 7이 나와요. 이것이 맞는 코드예요."
+          ],
+          "explain": "7이어야 하는데 마지막 주문의 4만 남았어요. 앞의 값을 꺼내 더하지 않고 덮어썼다는 뜻이에요.",
+          "page": 30
+        },
+        {
+          "id": "not-covered",
+          "q": "`report.py`를 고친 뒤 `9 passed`가 나왔어요. 그런데 금요일 파일의 매출이 전보다 줄었고, 손으로 더해 보니 전의 값이 맞아요. 무엇부터 하나요?",
+          "choices": [
+            "금요일 파일의 주문을 넣은 테스트를 하나 더해요",
+            "`9 passed`를 믿고 그대로 커밋해요",
+            "테스트에 적은 값을 지금 나오는 값으로 바꿔요"
+          ],
+          "answer": 0,
+          "notes": [
+            "",
+            "테스트는 적어 둔 값만 봐요. 금요일 같은 주문은 아홉 개 안에 없었어요.",
+            "지금 있는 테스트는 약속대로예요. 바꾸면 맞던 것까지 확인하지 못해요."
+          ],
+          "explain": "빠진 경우를 테스트로 적으면 먼저 빨간 화면이 나와요. 그다음 함수를 고쳐 초록으로 만들면, 같은 일이 다시 생겨도 바로 알아요.",
+          "page": 28
+        },
+        {
+          "id": "gate-log",
+          "q": "이렇게 치고 나서 `git log --oneline`을 보면 무엇이 달라져 있나요?",
+          "code": "$ uv run pytest -q && git commit -q -m \"fix: 반올림\"\n...\n1 failed, 8 passed in 0.02s",
+          "choices": [
+            "통과한 8개만 담은 커밋이 생겨요",
+            "`fix: 반올림` 커밋이 생겨요",
+            "달라진 것이 없어요"
+          ],
+          "answer": 2,
+          "notes": [
+            "커밋은 파일을 담아요. 테스트 결과에 따라 나눠 담지 않아요.",
+            "`&&` 뒤의 명령은 앞 명령이 0으로 끝나야 실행돼요. 하나라도 실패하면 pytest는 1로 끝나요.",
+            ""
+          ],
+          "explain": "pytest가 1로 끝나서 `git commit`이 실행되지 않았어요. 고치고 같은 명령을 다시 치면 돼요.",
+          "page": 31
+        }
+      ]
+    }
+  ]
+}

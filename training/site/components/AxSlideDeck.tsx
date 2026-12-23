@@ -52,7 +52,7 @@ export default function AxSlideDeck({ slug, no, title, slides, cover }: Props) {
           </span>
         </div>
 
-        <div className={`ax-slide ax-slide-${current.kind}`}>
+        <div className={`ax-slide ax-slide-kind-${current.kind}`}>
           {current.kind === "cover" && (
             <div className="ax-slide-cover-grid">
               <div className="ax-slide-cover-text">

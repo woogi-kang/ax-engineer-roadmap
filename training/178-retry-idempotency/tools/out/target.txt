@@ -1,0 +1,4 @@
+shop_demo=# INSERT INTO cafe_order (idem_key, menu_id, qty)
+shop_demo-# VALUES ('k-4', 1, 2)
+shop_demo-# ON CONFLICT (menu_id) DO NOTHING;
+ERROR:  there is no unique or exclusion constraint matching the ON CONFLICT specification

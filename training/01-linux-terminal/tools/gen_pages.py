@@ -56,7 +56,7 @@ for i, (n, t, sub, pg, c) in enumerate(PARTS):
              + p(f"font-size:40px;font-weight:700;line-height:1.25;color:{INK}", e(t))
              + p(f"font-family:{MONO};font-size:26px;line-height:1.4;color:{GRAY}", e(sub)) + '</div>'
              + p(f"font-size:26px;font-weight:700;color:{GRAY};white-space:nowrap", pg) + '</div>')
-write("toc", o, "6~33쪽은 practice 폴더 하나로 이어지는 실습이에요. 오른쪽 폴더 지도와 파란 현재 위치 표시를 계속 따라가요.")
+write("toc", o, "6~29쪽은 practice 폴더 하나로 이어지는 실습이에요. 31~33쪽은 자주 나는 오류를 따로 모은 장이라 notes 폴더와 todo.md가 있는 practice에서 시작해요. 오른쪽 폴더 지도와 파란 현재 위치 표시를 계속 따라가요.")
 
 # ---------- why: the folder window and the terminal show the same two folders ----------
 o = light("why", "터미널은 글자로 다루는 폴더 창이에요")

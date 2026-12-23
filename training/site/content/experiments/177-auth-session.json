@@ -1,0 +1,422 @@
+{
+  "scenes": [
+    {
+      "scene": "react",
+      "slide": 23,
+      "name": "남의 주문 열기",
+      "title": "a로 로그인하고 b의 주문 주소를 열면?",
+      "why": "서버의 코드 한 줄을 바꿔 가며, 같은 주소를 연 사람마다 무엇이 돌아오는지 봐요. 주문 2번은 b의 것이에요.",
+      "intro": "브라우저에서 /orders/2를 열어요. 요청이 오면 서버에서 server.mjs의 코드가 위에서 아래로 돌아요.",
+      "file": "server.mjs",
+      "mount": "Browser",
+      "setup": [
+        "document.title = \"login-lab\";",
+        "const orders = [{ id: 1, userId: \"a\", menu: \"라떼\", price: 5000 }, { id: 2, userId: \"b\", menu: \"모카\", price: 5500 }, { id: 3, userId: \"a\", menu: \"녹차\", price: 4800 }];",
+        "const getUser = (req) => req.user;",
+        "const send = (res, status, data) => { res.show(status + \"\", JSON.stringify(data)); };",
+        "function Browser() {",
+        "  const [status, setStatus] = useState(\"아직 안 열었어요\");",
+        "  const [body, setBody] = useState(\"\");",
+        "  const open = (user) => handle({ url: \"/orders/2\", user }, { show: (s, b) => { setStatus(s); setBody(b); } });",
+        "  return (<div><p>localhost:4100/orders/2</p><button onClick={() => open(\"a\")}>a로 열기</button><button onClick={() => open(\"b\")}>b로 열기</button><button onClick={() => open(undefined)}>쿠키 없이 열기</button><p>{status}</p><p>{body}</p></div>);",
+        "}"
+      ],
+      "code": [
+        "function handle(req, res) {",
+        "  const user = getUser(req);",
+        "  if (!user) return send(res, 401, { error: \"로그인해 주세요\" });",
+        "  const id = Number(req.url.slice(\"/orders/\".length));",
+        "  const order = orders.find((o) => o.id === id);",
+        "  if (%check%) return send(res, 404, { error: \"없는 주문이에요\" });",
+        "  send(res, 200, order);",
+        "}"
+      ],
+      "read": [
+        "user",
+        "order"
+      ],
+      "view": [
+        "screen",
+        "vars"
+      ],
+      "foot": "실습의 server.mjs에서 이 주소에 필요한 줄만 모았어요. 쿠키의 서명은 이미 확인한 것으로 쳤어요.",
+      "knobs": [
+        {
+          "id": "who",
+          "label": "보낸 쿠키",
+          "options": [
+            {
+              "id": "a",
+              "label": "a로 로그인"
+            },
+            {
+              "id": "b",
+              "label": "b로 로그인"
+            },
+            {
+              "id": "none",
+              "label": "쿠키 없음"
+            }
+          ]
+        },
+        {
+          "id": "check",
+          "label": "6번째 줄에서 확인하는 것",
+          "options": [
+            {
+              "id": "exist",
+              "label": "주문이 있는지만",
+              "code": "!order"
+            },
+            {
+              "id": "mine",
+              "label": "주인이 맞는지도",
+              "code": "!order || order.userId !== user"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "do": {
+            "by": "who",
+            "a": [
+              {
+                "click": "a로 열기"
+              }
+            ],
+            "b": [
+              {
+                "click": "b로 열기"
+              }
+            ],
+            "none": [
+              {
+                "click": "쿠키 없이 열기"
+              }
+            ]
+          },
+          "at": "event",
+          "line": 1,
+          "label": "/orders/2를 열어요",
+          "note": {
+            "by": "who",
+            "a": "a의 쿠키를 실은 요청이 서버에 왔어요. handle 함수가 불려요.",
+            "b": "b의 쿠키를 실은 요청이 서버에 왔어요. handle 함수가 불려요.",
+            "none": "쿠키가 없는 요청이 서버에 왔어요. handle 함수가 불려요."
+          }
+        },
+        {
+          "at": 2,
+          "label": "누구인지 알아내요",
+          "note": {
+            "by": "who",
+            "a": "쿠키에서 꺼낸 user는 {user}예요. 첫째 문은 지나갔어요.",
+            "b": "쿠키에서 꺼낸 user는 {user}예요. 첫째 문은 지나갔어요.",
+            "none": "쿠키가 없어서 user가 {user}예요. 누구인지 몰라요."
+          }
+        },
+        {
+          "at": 5,
+          "only": {
+            "who": "a"
+          },
+          "label": "주문을 찾아요",
+          "note": "2번 주문을 찾았어요. order의 userId는 \"b\"이고 user는 {user}예요."
+        },
+        {
+          "at": 5,
+          "only": {
+            "who": "b"
+          },
+          "label": "주문을 찾아요",
+          "note": "2번 주문을 찾았어요. order의 userId도 \"b\", user도 {user}예요."
+        },
+        {
+          "at": "commit",
+          "only": {
+            "who": "a"
+          },
+          "line": {
+            "by": "check",
+            "exist": 7,
+            "mine": 6
+          },
+          "label": "답을 보내요",
+          "note": {
+            "by": "check",
+            "exist": "주문이 있으니 6번째 줄을 지나 b의 주문을 그대로 보냈어요. 주인을 묻는 줄이 없어요.",
+            "mine": "주인이 달라서 6번째 줄에서 404를 보내고 끝났어요. 7번째 줄까지 가지 않아요."
+          }
+        },
+        {
+          "at": "commit",
+          "only": {
+            "who": "b"
+          },
+          "line": 7,
+          "label": "답을 보내요",
+          "note": "b가 자기 주문을 열었어요. 막을 까닭이 없어서 200과 주문이 나와요."
+        },
+        {
+          "at": "commit",
+          "only": {
+            "who": "none"
+          },
+          "line": 3,
+          "label": "답을 보내요",
+          "note": "3번째 줄에서 401을 보내고 끝났어요. 주문은 찾아보지도 않아요."
+        }
+      ],
+      "predict": {
+        "after": 4
+      },
+      "cases": [
+        {
+          "set": {
+            "who": "a",
+            "check": "exist"
+          },
+          "ask": "6번째 줄이 주문이 있는지만 봐요. a로 로그인하고 /orders/2를 열면 상태 코드는 무엇일까요?",
+          "options": [
+            "200",
+            "401",
+            "404"
+          ],
+          "answer": "200",
+          "expect": {
+            "screen": "200"
+          },
+          "why": "2번 주문은 있어서 6번째 줄을 지나가요. 주인을 묻지 않으니 b의 주문이 a에게 가요."
+        },
+        {
+          "set": {
+            "who": "a",
+            "check": "mine"
+          },
+          "ask": "이제 6번째 줄이 주인도 확인해요. a로 /orders/2를 열면 상태 코드는 무엇일까요?",
+          "options": [
+            "200",
+            "401",
+            "404"
+          ],
+          "answer": "404",
+          "expect": {
+            "screen": "404"
+          },
+          "why": "order.userId는 b이고 user는 a라서 6번째 줄에 걸려요. a는 로그인했으니 401은 아니에요."
+        },
+        {
+          "set": {
+            "who": "b",
+            "check": "mine"
+          },
+          "ask": "주인도 확인하는 서버예요. b로 자기 주문 /orders/2를 열면 상태 코드는 무엇일까요?",
+          "options": [
+            "200",
+            "401",
+            "404"
+          ],
+          "answer": "200",
+          "expect": {
+            "screen": "200"
+          },
+          "why": "order.userId와 user가 모두 b라서 지나가요. 주인은 전과 똑같이 볼 수 있어요."
+        },
+        {
+          "set": {
+            "who": "b",
+            "check": "exist"
+          },
+          "ask": "주문이 있는지만 보는 서버예요. b로 /orders/2를 열면 상태 코드는 무엇일까요?",
+          "options": [
+            "200",
+            "401",
+            "404"
+          ],
+          "answer": "200",
+          "expect": {
+            "screen": "200"
+          },
+          "why": "b는 자기 주문을 봐요. 주인만 열어 보면 확인이 빠진 줄 알 수가 없어요. 다른 계정으로 열어 봐야 드러나요."
+        },
+        {
+          "set": {
+            "who": "none",
+            "check": "exist"
+          },
+          "after": 3,
+          "ask": "쿠키 없이 /orders/2를 열면 상태 코드는 무엇일까요?",
+          "options": [
+            "200",
+            "401",
+            "404"
+          ],
+          "answer": "401",
+          "expect": {
+            "screen": "401"
+          },
+          "why": "user가 undefined라서 3번째 줄에서 끝나요. 6번째 줄이 무엇이든 거기까지 가지 않아요."
+        },
+        {
+          "set": {
+            "who": "none",
+            "check": "mine"
+          },
+          "after": 3,
+          "ask": "주인도 확인하는 서버예요. 쿠키 없이 /orders/2를 열면 상태 코드는 무엇일까요?",
+          "options": [
+            "200",
+            "401",
+            "404"
+          ],
+          "answer": "401",
+          "expect": {
+            "screen": "401"
+          },
+          "why": "누구인지 모르면 주인인지 물을 수도 없어요. 3번째 줄에서 401을 보내고 끝나요."
+        }
+      ]
+    },
+    {
+      "scene": "table",
+      "lang": "sql",
+      "slide": 33,
+      "name": "로그아웃을 서버도 알게",
+      "title": "로그인 목록이 있으면 베껴 둔 쿠키는?",
+      "why": "33쪽에서는 로그아웃한 뒤에도 베껴 둔 쿠키가 통했어요. 서버가 로그인 목록을 표에 적어 두고 요청마다 찾아보면 어떻게 달라지는지 봐요.",
+      "setup": [
+        "CREATE TABLE sessions (id TEXT PRIMARY KEY, user_id TEXT)"
+      ],
+      "start": {
+        "sessions": {
+          "cols": [
+            "id",
+            "user_id"
+          ],
+          "rows": []
+        }
+      },
+      "intro": "이번에는 쿠키에 이름 대신 로그인 번호만 적어요. 연습이라 k1처럼 짧게 적었고, 실제로는 맞힐 수 없게 길고 무작위인 글자를 써요.",
+      "steps": [
+        {
+          "run": "INSERT INTO sessions VALUES ('k1', 'a');",
+          "note": "a가 로그인했어요. 표에 한 줄을 적고 쿠키에는 k1만 담아 보내요.",
+          "out": "INSERT 0 1",
+          "tables": {
+            "sessions": {
+              "cols": [
+                "id",
+                "user_id"
+              ],
+              "rows": [
+                [
+                  "k1",
+                  "a"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "run": "INSERT INTO sessions VALUES ('k2', 'b');",
+          "note": "b도 로그인했어요. 로그인할 때마다 한 줄씩 늘어요.",
+          "out": "INSERT 0 1",
+          "tables": {
+            "sessions": {
+              "cols": [
+                "id",
+                "user_id"
+              ],
+              "rows": [
+                [
+                  "k1",
+                  "a"
+                ],
+                [
+                  "k2",
+                  "b"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "run": "SELECT user_id FROM sessions WHERE id = 'k1';",
+          "note": "쿠키 k1을 실은 요청이 왔어요. 표에서 찾으니 a예요.",
+          "result": {
+            "cols": [
+              "user_id"
+            ],
+            "rows": [
+              [
+                "a"
+              ]
+            ]
+          }
+        },
+        {
+          "run": "DELETE FROM sessions WHERE id = 'k1';",
+          "note": "a가 로그아웃했어요. 쿠키를 지우라고 하면서 표의 줄도 지워요.",
+          "out": "DELETE 1",
+          "tables": {
+            "sessions": {
+              "cols": [
+                "id",
+                "user_id"
+              ],
+              "rows": [
+                [
+                  "k2",
+                  "b"
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "run": "SELECT user_id FROM sessions WHERE id = 'k1';",
+          "note": "베껴 둔 쿠키 k1로 다시 왔어요. 표에 없으니 401을 보내면 돼요.",
+          "result": {
+            "cols": [
+              "user_id"
+            ],
+            "rows": []
+          }
+        }
+      ],
+      "predict": {
+        "after": 5,
+        "ask": "a가 로그아웃한 다음, 미리 베껴 둔 쿠키 k1로 요청이 왔어요. 표에서 k1을 찾으면 몇 줄이 나올까요?",
+        "options": [
+          "0줄",
+          "1줄"
+        ],
+        "answer": "0줄",
+        "expr": "SELECT count(*) || '줄' FROM sessions WHERE id = 'k1'",
+        "why": "로그아웃할 때 표의 줄을 지웠어요. 쿠키를 베껴 갔어도 서버의 목록에 없으면 받지 않아요. 대신 요청마다 표를 한 번씩 찾아야 해요."
+      },
+      "again": {
+        "run": "DELETE FROM sessions WHERE user_id = 'b';",
+        "out": "DELETE 1",
+        "tables": {
+          "sessions": {
+            "cols": [
+              "id",
+              "user_id"
+            ],
+            "rows": []
+          }
+        },
+        "ask": "b가 휴대폰을 잃어버려서 b의 로그인을 모두 끊었어요. 표에 몇 줄이 남을까요?",
+        "options": [
+          "0줄",
+          "1줄"
+        ],
+        "answer": "0줄",
+        "expr": "SELECT count(*) || '줄' FROM sessions",
+        "why": "user_id로 지우면 그 사람의 로그인이 모두 끊겨요. 서명만 확인하던 우리 서버에서는 한 사람만 골라 끊을 수 없었어요."
+      }
+    }
+  ]
+}

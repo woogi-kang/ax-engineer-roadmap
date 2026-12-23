@@ -45,7 +45,7 @@
    11374
   ]
  },
- "curl119": "$ curl -s -o /dev/null -w '%{http_code}\\n' localhost:3000/api/orders\n200\n$ curl -s localhost:3000/api/orders | jq -c '.[] | {id, customer, total, status}'\n{\"id\":1,\"customer\":\"a@example.com\",\"total\":9000,\"status\":\"완료\"}\n{\"id\":2,\"customer\":\"a@example.com\",\"total\":5500,\"status\":\"준비 중\"}",
+ "curl119": "$ curl -s -o /dev/null -w '%{http_code}\\n' localhost:3000/api/orders\n200\n$ curl -s localhost:3000/api/orders\n[{\"id\":1,\"items\":[{\"menuId\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":2}],\"total\":9000,\"status\":\"완료\",\"createdAt\":\"2026-12-22T13:24:56.092Z\"},{\"id\":2,\"items\":[{\"menuId\":3,\"name\":\"모카\",\"price\":5500,\"qty\":1}],\"total\":5500,\"status\":\"준비 중\",\"createdAt\":\"2026-12-22T13:24:57.424Z\"}]",
  "curl120": "$ curl -s -o /dev/null -w '%{http_code}\\n' localhost:3000/api/orders\n405",
  "f119-get-orders": "200\n[{\"id\":1,\"userId\":\"69gwWZUU9fTBoOkW2zaZzMY2RxGF\",\"customer\":\"a@example.com\",\"items\":[{\"menuId\":1,\"name\":\"아메리카노\",\"price\":4500,\"qty\":2}],\"total\":9000,\"createdAt\":\"2026-12-17T06:29:46.325Z\",\"status\":\"완료\"},{\"id\":2,\"userId\":\"69gwWZUU9fTBoOkW2zaZzMY2RxGF\",\"customer\":\"a@example.com\",\"items\":[{\"menuId\":3,\"name\":\"모카\",\"price\":5500,\"qty\":1}],\"total\":5500,\"status\":\"준비 중\",\"createdAt\":\"2026-12-17T06:30:07.039Z\"}]",
  "f120": {

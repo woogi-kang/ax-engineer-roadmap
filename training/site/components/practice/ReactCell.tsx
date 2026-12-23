@@ -7,14 +7,17 @@ import Editor from "./Editor";
 
 export type ReactView = { id: string; page?: number; title?: string; goal?: string; code: string };
 
-let runtimePromise: Promise<string> | null = null;
+type Runtime = { js: string; css: string };
+let runtimePromise: Promise<Runtime> | null = null;
 function loadRuntime() {
   if (!runtimePromise) {
-    runtimePromise = fetch("/engines/react-runtime.js", { signal: AbortSignal.timeout(30_000) })
-      .then((r) => {
+    const get = (name: string) =>
+      fetch(`/engines/${name}`, { signal: AbortSignal.timeout(30_000) }).then((r) => {
         if (!r.ok) throw new Error("React 실행 런타임을 받지 못했어요.");
         return r.text();
-      })
+      });
+    runtimePromise = Promise.all([get("react-runtime.js"), get("practice-tailwind.css")])
+      .then(([js, css]) => ({ js, css }))
       .catch((err) => {
         runtimePromise = null;
         throw err;
@@ -47,28 +50,13 @@ function escapeScript(js: string) {
   return js.replace(/<\/script/gi, "<\\/script");
 }
 
-const MINI_UTILS = `
-body{font-family:system-ui,-apple-system,sans-serif;margin:12px;overflow-wrap:anywhere;line-height:1.5;color:#111827}
-button,input,select,textarea{font:inherit}
-.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.block{display:block}.hidden{display:none}
-.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-between{justify-content:space-between}.justify-center{justify-content:center}
-.gap-1{gap:4px}.gap-2{gap:8px}.gap-3{gap:12px}.gap-4{gap:16px}
-.p-2{padding:8px}.p-3{padding:12px}.p-4{padding:16px}.p-6{padding:24px}.px-2{padding-left:8px;padding-right:8px}.px-3{padding-left:12px;padding-right:12px}.px-4{padding-left:16px;padding-right:16px}.py-1{padding-top:4px;padding-bottom:4px}.py-2{padding-top:8px;padding-bottom:8px}
-.m-2{margin:8px}.mt-2{margin-top:8px}.mt-3{margin-top:12px}.mt-4{margin-top:16px}.mb-2{margin-bottom:8px}.mb-3{margin-bottom:12px}.mb-4{margin-bottom:16px}.mx-auto{margin-left:auto;margin-right:auto}
-.w-full{width:100%}.max-w-md{max-width:448px}.max-w-lg{max-width:512px}
-.text-xs{font-size:12px}.text-sm{font-size:14px}.text-base{font-size:16px}.text-lg{font-size:18px}.text-xl{font-size:20px}.text-2xl{font-size:24px}
-.font-medium{font-weight:500}.font-semibold{font-weight:600}.font-bold{font-weight:700}.line-through{text-decoration:line-through}
-.text-white{color:#fff}.text-gray-500{color:#6b7280}.text-gray-600{color:#4b5563}.text-gray-700{color:#374151}.text-gray-900{color:#111827}
-.text-blue-600{color:#2563eb}.text-red-600{color:#dc2626}.text-green-600{color:#16a34a}.text-amber-600{color:#d97706}
-.bg-white{background:#fff}.bg-gray-50{background:#f9fafb}.bg-gray-100{background:#f3f4f6}.bg-gray-200{background:#e5e7eb}
-.bg-blue-50{background:#eff6ff}.bg-blue-500{background:#3b82f6}.bg-blue-600{background:#2563eb}
-.bg-green-50{background:#f0fdf4}.bg-green-600{background:#16a34a}.bg-red-50{background:#fef2f2}.bg-red-500{background:#ef4444}.bg-amber-50{background:#fffbeb}
-.border{border:1px solid #d1d5db}.border-gray-200{border-color:#e5e7eb}.border-blue-500{border-color:#3b82f6}.border-red-300{border-color:#fca5a5}
-.rounded{border-radius:6px}.rounded-lg{border-radius:10px}.rounded-full{border-radius:9999px}
-.shadow{box-shadow:0 1px 3px rgba(0,0,0,.1)}.cursor-pointer{cursor:pointer}
-`;
+// 진짜 Tailwind로 만든 CSS라서 h1과 button의 기본 모양도 수강생의 앱처럼 사라져요(scripts/practice/tailwind.mjs). 여기서는 칸의 여백만 더해요.
+const CELL_CSS = "@layer base{body{padding:12px;overflow-wrap:anywhere}}";
+// className을 안 쓴 칸은 Tailwind가 없는 앱처럼 그려요. Tailwind를 넣으면 버튼과 입력칸이 보통 글자로 보여서 어디를 누를지 알 수 없어요.
+const PLAIN_CSS = "body{margin:12px;font-family:system-ui,-apple-system,sans-serif;line-height:1.5;overflow-wrap:anywhere}button,input,select,textarea{font:inherit}";
 
-function buildDoc(runtimeJs: string, userJs: string, hasApp: boolean, channel: string) {
+// allow-forms가 없으면 submit 이벤트와 입력 검사 말풍선까지 막혀요. 바깥 주소로 보내는 폼은 아래 CSP의 form-action 'none'이 막아요.
+function buildDoc(runtime: Runtime, userJs: string, hasApp: boolean, channel: string) {
   const safeChannel = JSON.stringify(channel);
   const bridge = `
 (function(){
@@ -77,6 +65,8 @@ function buildDoc(runtimeJs: string, userJs: string, hasApp: boolean, channel: s
     if (v === null) return "null";
     if (v === undefined) return "undefined";
     if (typeof v === "string") return v;
+    if (v instanceof Error) return v.name + ": " + v.message;
+    if (v instanceof Promise) return "Promise";
     try { return JSON.stringify(v); } catch(e) { return String(v); }
   }
   function send(kind, args){
@@ -93,7 +83,7 @@ function buildDoc(runtimeJs: string, userJs: string, hasApp: boolean, channel: s
     var r = ev.reason;
     send("err", [r && r.message ? (r.name ? r.name + ": " + r.message : r.message) : String(r || "Unhandled rejection")]);
   });
-  // sandbox="allow-scripts"에서는 localStorage 접근이 막히므로 메모리 저장소를 제공해요.
+  // allow-same-origin이 없는 프레임에서는 localStorage 접근이 막히므로 메모리 저장소를 제공해요.
   try { window.localStorage.getItem("__t"); } catch(e) {
     var store = Object.create(null);
     var mem = {
@@ -114,9 +104,9 @@ function buildDoc(runtimeJs: string, userJs: string, hasApp: boolean, channel: s
 
   return `<!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
-<style>${MINI_UTILS}</style>
+<style>${/\bclassName\b/.test(userJs) ? `${runtime.css}\n${CELL_CSS}` : PLAIN_CSS}</style>
 <script>${escapeScript(bridge)}</script>
-<script>${escapeScript(runtimeJs)}</script>
+<script>${escapeScript(runtime.js)}</script>
 </head><body><div id="root"></div>
 <script>
 try {
@@ -134,7 +124,7 @@ export default function ReactCell({ cell }: { cell: ReactView }) {
   const [code, setCode] = useState(cell.code);
   const [version, setVersion] = useState(0);
   const [runId, setRunId] = useState(0);
-  const [runtime, setRuntime] = useState<string | null>(null);
+  const [runtime, setRuntime] = useState<Runtime | null>(null);
   const [doc, setDoc] = useState("");
   const [hasApp, setHasApp] = useState(() => /\b(?:function|const|let|class)\s+App\b/.test(prepareSource(cell.code)));
   const [err, setErr] = useState("");
@@ -210,8 +200,8 @@ export default function ReactCell({ cell }: { cell: ReactView }) {
       {cell.goal && <p>{cell.goal}</p>}
       <div className={hasApp ? "pc-html" : ""}>
         <Editor lang="tsx" value={code} version={version} label={`${title} 코드`} onChange={setCode} onRun={run} />
-        {hasApp && doc && <iframe ref={frameRef} key={runId} sandbox="allow-scripts" referrerPolicy="no-referrer" title={`${title} 미리보기`} srcDoc={doc} />}
-        {!hasApp && doc && <iframe ref={frameRef} key={runId} sandbox="allow-scripts" referrerPolicy="no-referrer" title={`${title} 실행`} srcDoc={doc} hidden />}
+        {hasApp && doc && <iframe ref={frameRef} key={runId} sandbox="allow-scripts allow-forms" referrerPolicy="no-referrer" title={`${title} 미리보기`} srcDoc={doc} />}
+        {!hasApp && doc && <iframe ref={frameRef} key={runId} sandbox="allow-scripts allow-forms" referrerPolicy="no-referrer" title={`${title} 실행`} srcDoc={doc} hidden />}
       </div>
       <div className="pc-bar">
         <button type="button" className="btn pri" onClick={run} disabled={!runtime}>

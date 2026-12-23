@@ -702,12 +702,12 @@ o.append(line_arrow(TX1 + 10, 517, 1396, 440, C3, 2))
 o.append(line_arrow(522, 770, 648, 649, C4, 3))
 o.append(line_arrow(1398, 770, TX1 + 12, 715, C4, 4))
 o.append(caption("3파트에서 SELECT로 골라 보고, 4파트에서 UPDATE와 DELETE로 바꿔요. 그 전에 2파트에서 열마다 담을 값의 종류(자료형)를 정해요.", 900, 5, size=28))
-W("big", o, "오늘 쓰는 SQL 네 문장을 한 장에 그렸어요. 위쪽 줄은 지금 있는 곳이에요. Docker와 데이터베이스 7강 수업에서 켠 컨테이너 my-pg 안에, 데이터베이스 shop_demo이 있고, 그 안에 상품 표 product가 있어요. INSERT는 표에 줄을 넣는 문장이에요. Docker와 데이터베이스 6강에서 이미 해 봤어요. SELECT는 표에서 줄을 꺼내 보는 문장인데, 오늘은 WHERE로 고르고, ORDER BY로 줄 세우고, LIMIT로 잘라요. UPDATE는 이미 있는 줄의 값을 고치고, DELETE는 줄을 통째로 지워요. 이 네 가지를 묶어서 넣기, 읽기, 고치기, 지우기라고 해요. 표를 만들 때 열마다 자료형을 정해야 하니 그것부터 봐요.")
+W("big", o, "오늘 쓰는 SQL 네 문장을 한 장에 그렸어요. 위쪽 줄은 지금 있는 곳이에요. Docker와 데이터베이스 7강 수업에서 켠 컨테이너 my-pg 안에, 데이터베이스 shop_demo가 있고, 그 안에 상품 표 product가 있어요. INSERT는 표에 줄을 넣는 문장이에요. Docker와 데이터베이스 6강에서 이미 해 봤어요. SELECT는 표에서 줄을 꺼내 보는 문장인데, 오늘은 WHERE로 고르고, ORDER BY로 줄 세우고, LIMIT로 잘라요. UPDATE는 이미 있는 줄의 값을 고치고, DELETE는 줄을 통째로 지워요. 이 네 가지를 묶어서 넣기, 읽기, 고치기, 지우기라고 해요. 표를 만들 때 열마다 자료형을 정해야 하니 그것부터 봐요.")
 
 # =====================================================================
 # part 1: enter shop_demo
 # =====================================================================
-o = frame("s-enter", EB1, "지난 강의의 my-pg에 들어가서 shop_demo을 새로 만들어요", C1)
+o = frame("s-enter", EB1, "지난 강의의 my-pg에 들어가서 shop_demo를 새로 만들어요", C1)
 run_id = D["run"][0]["out"][0]
 lines = ["$ " + C("run"), run_id[:12] + "…", "$ " + C("enter")] + Q("enter")
 lines.append("shop_demo=# ")
@@ -722,7 +722,7 @@ y2 = t.y + t.h + 40
 o.append(p(f"position:absolute;left:96px;top:{y2}px;font-size:28px;font-weight:700;color:{INK}", "다음부터는 -d로 바로 들어가요", bi("rise", 3)))
 o.append(mono(96, y2 + 52, "$ " + KS, PG, 30, 3))
 o.append(note(96, y2 + 110, 1728, "my-pg가 꺼져 있으면 docker start my-pg로 켜요. 컨테이너가 아예 없으면 위의 docker run부터 쳐요.", SUB, 26, 3))
-W("s-enter", o, "Docker와 데이터베이스 7강의 my-pg에 들어가서 shop_demo을 새로 만들어요. Docker와 데이터베이스 7강 수업에서 켠 my-pg 컨테이너를 그대로 써요. 컨테이너가 없으면 첫 줄 docker run으로 켜요. 비밀번호는 cafe1234이고, pgdata 볼륨을 붙여서 지워도 데이터가 남아요. docker exec로 psql을 열고, 수업 파일 첫 줄처럼 DROP DATABASE IF EXISTS로 예전 shop_demo을 지운 뒤 새로 만들어요. 처음이라 없으면 does not exist, skipping이라는 알림만 나와요. IF EXISTS는 4파트에서 자세히 봐요. 백슬래시 c로 shop_demo에 옮겨 가면 프롬프트 앞 이름이 shop_demo으로 바뀌어요. 다음부터는 -d shop_demo을 붙여서 바로 들어가요." + REAL, ("p1", "shop_demo에 들어가기"))
+W("s-enter", o, "Docker와 데이터베이스 7강의 my-pg에 들어가서 shop_demo를 새로 만들어요. Docker와 데이터베이스 7강 수업에서 켠 my-pg 컨테이너를 그대로 써요. 컨테이너가 없으면 첫 줄 docker run으로 켜요. 비밀번호는 cafe1234이고, pgdata 볼륨을 붙여서 지워도 데이터가 남아요. docker exec로 psql을 열고, 수업 파일 첫 줄처럼 DROP DATABASE IF EXISTS로 예전 shop_demo를 지운 뒤 새로 만들어요. 처음이라 없으면 does not exist, skipping이라는 알림만 나와요. IF EXISTS는 4파트에서 자세히 봐요. 백슬래시 c로 shop_demo에 옮겨 가면 프롬프트 앞 이름이 shop_demo로 바뀌어요. 다음부터는 -d shop_demo를 붙여서 바로 들어가요." + REAL, ("p1", "shop_demo에 들어가기"))
 
 # =====================================================================
 # part 2: data types
@@ -891,13 +891,13 @@ o.append(note(RX, 290 + 2 * 190 + 30, 1824 - RX, "자동으로 늘어나는 번�
 W("t-bool", o, "BOOLEAN은 true와 false를 담고, psql은 t와 f로 보여 줘요. 상품이 지금 할인 중인지처럼 예, 아니요로 답하는 값에 써요. 넣을 때는 따옴표 없이 true, false로 적어요. 꺼내 보면 psql은 짧게 t와 f로 보여 줘요. WHERE on_sale = true로 할인 중인 상품만 고를 수 있어요. WHERE는 3파트에서 자세히 배워요. 오른쪽 두 가지는 이름만 알아 둬요. UUID는 겹치지 않게 만든 긴 아이디이고, JSON은 파이썬 프로그래밍 4강에서 배운 딕셔너리 모양 데이터를 그대로 담는 자료형이에요. 자동으로 1, 2, 3 늘어나는 번호는 2강에서 배워요." + REAL)
 
 # ---- date and time
-o = frame("t-time", EB2, "TIMESTAMPTZ는 시간대를 기억해서 보는 곳의 시각으로 바꿔 보여 줘요", C2)
+o = frame("t-time", EB2, "TIMESTAMPTZ는 순간을 저장하고, 보는 곳의 시각으로 바꿔 보여 줘요", C2)
 tm = [l for l in Q("t-time") if l.strip()]
 t = term_q(tm, 96, 206, size=19, tid="t-time", lh=1.42, w=1728)
 o.append(t.html())
 i_z = at(tm, "Etc/UTC")
 o.append(hbox(t, i_z, "Etc/UTC", OR, 1, which="box", pad=8))
-o += tag(t, i_z, "컨테이너는 영국 기준 시간(UTC)이에요", OR, 1)
+o += tag(t, i_z, "컨테이너는 세계 표준시(UTC)예요", OR, 1)
 i_s1 = at(tm, "+09")
 i_s2 = at(tm, "+00")
 o.append(hbox(t, i_s1, "2026-11-17 09:30:00+09", TEAL, 2, which="box", pad=8))
@@ -906,13 +906,14 @@ o.append(hbox(t, i_s2, "2026-11-17 00:30:00+00", TEAL, 3, which="box", pad=8))
 o += tag(t, i_s2, "같은 순간을 UTC로", TEAL, 3)
 o.append(hbox(t, i_s2, "2026-11-17 09:30:00 ", GRAY, 3, which="ul"))
 SY = t.y + t.h + 30
-kinds = [("DATE", "날짜만"), ("TIME", "시각만"), ("TIMESTAMP", "날짜와 시각"), ("TIMESTAMPTZ", "날짜와 시각, 시간대까지")]
+kinds = [("DATE", "날짜만"), ("TIME", "시각만"), ("TIMESTAMP", "날짜와 시각"), ("TIMESTAMPTZ", "일어난 순간, 보는 곳의 시각으로")]
 xk = 96
 for nm, ds in kinds:
     o.append(mono(xk, SY, nm, C2, 25, 4))
     o.append(p(f"position:absolute;left:{xk + tw(nm, 25) + 14}px;top:{SY + 2}px;font-size:24px;color:{SUB};white-space:nowrap", e(ds), bi("rise", 4)))
     xk += tw(nm, 25) + 14 + tw(ds, 24, mono=False) + 56
-W("t-time", o, "TIMESTAMPTZ는 시간대를 기억해서 보는 곳의 시각으로 바꿔 보여 줘요. 먼저 SHOW TIME ZONE을 치면 Etc/UTC가 나와요. 컨테이너는 영국 기준 시간인 UTC로 돌아가서, 한국보다 9시간 늦어요. SET TIME ZONE으로 서울 시간을 고르고 같은 9시 30분을 네 칸에 넣었어요. DATE는 날짜만, TIME은 시각만, TIMESTAMP는 날짜와 시각을, TIMESTAMPTZ는 시간대까지 담아요. 다시 UTC로 바꿔 보면 TIMESTAMP 칸은 그대로 9시 30분이고, TIMESTAMPTZ 칸은 0시 30분 플러스 00으로 바뀌어요. 같은 순간을 UTC 시각으로 보여 준 거예요. 주문 시각처럼 언제 일어났는지가 중요한 값은 TIMESTAMPTZ를 쓰고, 생일이나 가입일처럼 날짜만 있으면 DATE를 써요. SET TIME ZONE은 지금 접속에만 적용돼요." + REAL)
+o.append(p(f"position:absolute;left:96px;top:{SY + 50}px;font-size:24px;color:{SUB};white-space:nowrap", "입력한 시간대 이름은 남지 않아요. 어느 지역에서 넣었는지도 필요하면 열을 따로 둬요.", bi("rise", 5)))
+W("t-time", o, "TIMESTAMPTZ는 순간을 저장하고, 보는 곳의 시각으로 바꿔 보여 줘요. 먼저 SHOW TIME ZONE을 치면 Etc/UTC가 나와요. 컨테이너는 세계 표준시인 UTC로 돌아가서, 한국보다 9시간 늦어요. SET TIME ZONE으로 서울 시간을 고르고 같은 9시 30분을 네 칸에 넣었어요. DATE는 날짜만, TIME은 시각만, TIMESTAMP는 날짜와 시각을 적은 그대로 담아요. TIMESTAMPTZ는 적은 시각을 UTC로 바꿔서 그 순간만 저장해요. 다시 UTC로 바꿔 보면 TIMESTAMP 칸은 그대로 9시 30분이고, TIMESTAMPTZ 칸은 0시 30분 플러스 00으로 바뀌어요. 같은 순간을 UTC 시각으로 보여 준 거예요. 서울 시간대에서 넣었다는 것은 표에 남지 않아요. 어느 지역에서 넣었는지도 알아야 하면 지역 열을 따로 둬요. 주문 시각처럼 언제 일어났는지가 중요한 값은 TIMESTAMPTZ를 쓰고, 생일이나 가입일처럼 날짜만 있으면 DATE를 써요. SET TIME ZONE은 지금 접속에만 적용돼요." + REAL)
 
 # =====================================================================
 # part 3: product table, INSERT, SELECT
@@ -921,7 +922,7 @@ o = frame("p-create", EB3, "product 표를 만들 때 열 이름 옆에 자료�
 cl_ = Q("p-create")
 t = term_q(cl_, 96, 214, size=23, tid="t-create", lh=1.45)
 o.append(t.html())
-whys = {"id INTEGER PRIMARY KEY": ("겹치지 않는 번호, 기본 키(32)", PG),
+whys = {"id INTEGER PRIMARY KEY": ("겹치지 않는 번호, 기본 키", PG),
         "name VARCHAR(100)": ("상품 이름은 100자까지", BL),
         "category VARCHAR(20)": ("분류는 짧게 20자까지", BL),
         "price INTEGER": ("원 단위 가격이라 정수", GR),
@@ -1043,14 +1044,16 @@ def codecard(cid, y, l1, toks, attrs=""):
 T = lambda k, s, c=INK: tok(k, e(s), f"color:{c}")
 long_in = T("w", "WHERE ") + T("c1", "category") + T("eq1", " = ") + T("a", "'audio'", BL) + T("or", " OR category = ", RED) + T("b", "'input'", BL) + T("sc", ";")
 short_in = T("w", "WHERE ") + T("c1", "category") + T("in", " IN (", GR) + T("a", "'audio'", BL) + T("cm", ", ", GR) + T("b", "'input'", BL) + T("cl", ")", GR) + T("sc", ";")
-o.append(hd(96, 214, "긴 문장 · 결과 4줄", GRAY, 24))
+o.append(hd(96, 214, "긴 문장을 짧게 · 결과 4줄", GRAY, 24))
 o.append(codecard("in-long", 256, "SELECT name, category FROM product", long_in, MORPH_FROM()))
 o.append(codecard("in-short", 256, "SELECT name, category FROM product", short_in, MORPH(1, "in-long")))
+o.append(mono(96, 424, "줄이기 전  WHERE category = 'audio' OR category = 'input';", GRAY, 23, 1))
 long_bt = T("w", "WHERE ") + T("p1", "price") + T("ge", " >= ", RED) + T("lo", "20000", OR) + T("and", " AND ") + T("p2", "price <= ", RED) + T("hi", "40000", OR) + T("sc", ";")
 short_bt = T("w", "WHERE ") + T("p1", "price") + T("bt", " BETWEEN ", GR) + T("lo", "20000", OR) + T("and", " AND ") + T("hi", "40000", OR) + T("sc", ";")
-o.append(hd(96, 560, "긴 문장 · 결과 3줄", GRAY, 24))
+o.append(hd(96, 560, "긴 문장을 짧게 · 결과 3줄", GRAY, 24))
 o.append(codecard("bt-long", 602, "SELECT name, price FROM product", long_bt, MORPH_FROM()))
 o.append(codecard("bt-short", 602, "SELECT name, price FROM product", short_bt, MORPH(2, "bt-long")))
+o.append(mono(96, 770, "줄이기 전  WHERE price >= 20000 AND price <= 40000;", GRAY, 23, 2))
 r_in = wi[at(wi, "IN ('audio'") + 1:]
 r_in = r_in[:at(r_in, "(4 rows)") + 1]
 r_bt = wi[at(wi, "BETWEEN 20000") + 1:]
@@ -1111,8 +1114,8 @@ RX = t.x + t.w + 70
 o.append(f'<div{bi("pop", 1)} style="position:absolute;left:{RX}px;top:240px;width:150px;height:150px;border-radius:24px;background:{NLBG};border:3px dashed {NL};font-family:{MONO};font-size:64px;font-weight:700;line-height:144px;text-align:center;color:{NL}">?</div>')
 o.append(note(RX + 180, 250, 1824 - RX - 180, "NULL은 모르는 값이에요. 모르는 값과 같은지 물으면 답도 모름이라 어떤 줄도 안 골라요.", INK, 25, 1))
 o.append(note(RX, 470, 1824 - RX, "그래서 비어 있는지는 IS NULL, 값이 있는지는 IS NOT NULL로 물어요.", INK, 26, 2))
-o.append(note(RX, 640, 1824 - RX, "COUNT(*)는 줄 수를 세는 함수예요. 합계와 평균 같은 다른 함수는 다음 SQL 챕터에서 배워요.", SUB, 25, 3))
-W("w-null", o, "비어 있는 값은 등호 대신 IS NULL로 찾아요. 가격이 없는 상품을 찾으려고 price = NULL을 치면 오류도 안 나고 0줄이 나와요. 이게 함정이에요. NULL은 모르는 값이라서, 모르는 값과 같은지 물으면 답도 모름이 되고 어떤 줄도 골라지지 않아요. 비어 있는지 물을 때는 IS NULL을 써요. 그러면 무선 충전기가 나와요. 반대로 값이 있는 줄만 고를 때는 IS NOT NULL이에요. 파이썬에서 None을 is None으로 확인한 것과 같아요. 마지막 문장은 줄을 보여 주지 않고 몇 줄인지만 세요. COUNT 괄호 별표는 맞는 줄의 개수를 돌려줘요. 앞 장에서 배운 AS로 가격 미정이라는 이름을 붙였어요. 띄어쓰기가 있어서 큰따옴표로 감쌌어요. 오늘은 줄 수 세기만 보고, 합계나 평균은 다음 SQL 챕터에서 배워요." + REAL)
+o.append(note(RX, 640, 1824 - RX, "COUNT(*)는 줄 수를 세는 함수예요. 합계와 평균 같은 다른 함수는 SQL 4강에서 배워요.", SUB, 25, 3))
+W("w-null", o, "비어 있는 값은 등호 대신 IS NULL로 찾아요. 가격이 없는 상품을 찾으려고 price = NULL을 치면 오류도 안 나고 0줄이 나와요. 이게 함정이에요. NULL은 모르는 값이라서, 모르는 값과 같은지 물으면 답도 모름이 되고 어떤 줄도 골라지지 않아요. 비어 있는지 물을 때는 IS NULL을 써요. 그러면 무선 충전기가 나와요. 반대로 값이 있는 줄만 고를 때는 IS NOT NULL이에요. 파이썬에서 None을 is None으로 확인한 것과 같아요. 마지막 문장은 줄을 보여 주지 않고 몇 줄인지만 세요. COUNT 괄호 별표는 맞는 줄의 개수를 돌려줘요. 앞 장에서 배운 AS로 가격 미정이라는 이름을 붙였어요. 띄어쓰기가 있어서 큰따옴표로 감쌌어요. 오늘은 줄 수 세기만 보고, 합계나 평균은 SQL 4강에서 배워요." + REAL)
 
 # ---- ORDER BY
 o = frame("o-order", EB3, "ORDER BY로 줄을 세워요. DESC를 붙이면 큰 것부터예요", C3)
@@ -1280,8 +1283,8 @@ for k, (n_, c1, c2) in enumerate(habit):
     o.append(p(f"position:absolute;left:{RX}px;top:{y}px;width:52px;height:52px;border-radius:26px;background:{C3};font-size:28px;font-weight:900;line-height:52px;text-align:center;color:#FFFFFF", n_, bi("pop", 3) + DELAY(k * 150)))
     o.append(mono(RX + 72, y + 6, c1, INK, 24, 3, DELAY(k * 150)))
     o.append(p(f"position:absolute;left:{RX + 72}px;top:{y + 52}px;font-family:{MONO if k else SANS};font-size:24px;font-weight:{700 if k else 400};color:{INK if k else SUB};white-space:nowrap", e(c2), bi("rise", 3) + DELAY(k * 150)))
-o.append(note(RX, 680, 1824 - RX, "지운 데이터는 다시 INSERT해야 해요. 실습은 연습 데이터로만 해요.", RED, 25, 3))
-W("u-oops", o, "WHERE를 빼면 모든 줄이 바뀌고, 되돌리는 명령은 없어요. 모니터 가격만 바꾸려다 WHERE를 빼먹었어요. UPDATE 8, 여덟 줄 모두 0원이 됐어요. DELETE FROM product에서 WHERE를 빼면 표가 텅 비어요. psql은 정말 바꿀 거냐고 묻지 않아요. 지운 데이터는 다시 INSERT하는 수밖에 없어요. 그래서 UPDATE와 DELETE 전에는 같은 WHERE로 SELECT를 먼저 쳐서 몇 줄이 나오는지 봐요. 원하는 줄만 나오면 SELECT 별표 FROM 부분을 UPDATE나 DELETE로 바꿔서 실행해요. 6파트 예제에서 이 순서로 해요." + REAL)
+o.append(note(RX, 680, 1824 - RX, "지운 데이터는 다시 INSERT해야 해요. 실습은 연습 데이터로만 해요.<br>따라 쳤다면 DELETE까지 친 뒤 14쪽의 INSERT 두 문장을 다시 쳐요.<br>31쪽부터 같은 데이터를 써요.", RED, 25, 3))
+W("u-oops", o, "WHERE를 빼면 모든 줄이 바뀌고, 되돌리는 명령은 없어요. 모니터 가격만 바꾸려다 WHERE를 빼먹었어요. UPDATE 8, 여덟 줄 모두 0원이 됐어요. DELETE FROM product에서 WHERE를 빼면 표가 텅 비어요. psql은 정말 바꿀 거냐고 묻지 않아요. 지운 데이터는 다시 INSERT하는 수밖에 없어요. 따라 쳤다면 DELETE까지 친 뒤 14쪽의 INSERT 두 문장을 다시 쳐요. 31쪽부터 같은 데이터를 써요. 이런 일을 막으려고 UPDATE와 DELETE 전에는 같은 WHERE로 SELECT를 먼저 쳐서 몇 줄이 나오는지 봐요. 원하는 줄만 나오면 SELECT 별표 FROM 부분을 UPDATE나 DELETE로 바꿔서 실행해요. 6파트 예제에서 이 순서로 해요." + REAL)
 
 o = frame("d-drop", EB4, "DROP TABLE IF EXISTS는 표가 없어도 오류 없이 넘어가요", C4)
 dd = Q("d-drop", 1, 2, 3, 4, 5)
@@ -1301,7 +1304,7 @@ t2 = term_q(dbl, 96, ty_ - 6, size=18, tid="t-dropdb", lh=1.4)
 o.append(t2.html())
 RX = max(t.x + t.w, t2.x + t2.w) + 60
 o.append(note(RX, 240, 1824 - RX, "Docker와 데이터베이스 7강 수업 파일의 첫 줄 DROP DATABASE IF EXISTS shop_demo;도 같은 뜻이에요. 처음 실행해도 오류 없이 지나가요.", INK, 25, 4))
-W("d-drop", o, "DROP TABLE IF EXISTS는 표가 없어도 오류 없이 넘어가요. 자료형 연습 표 type_text를 지웠어요. 한 번 더 지우려고 하면 표가 없다는 ERROR가 나요. IF EXISTS를 붙이면 없으면 넘어간다는 NOTICE 알림만 나오고 오류가 아니에요. SQL 파일을 처음부터 다시 실행할 때 첫 줄에서 멈추지 않게 이렇게 써요. 표 여러 개는 쉼표로 이어 한 번에 지워요. 데이터베이스도 같아요. Docker와 데이터베이스 7강 수업 파일 첫 줄 DROP DATABASE IF EXISTS shop_demo이 이 뜻이었어요. DROP도 되돌릴 수 없으니 이름을 잘 보고 쳐요." + REAL)
+W("d-drop", o, "DROP TABLE IF EXISTS는 표가 없어도 오류 없이 넘어가요. 자료형 연습 표 type_text를 지웠어요. 한 번 더 지우려고 하면 표가 없다는 ERROR가 나요. IF EXISTS를 붙이면 없으면 넘어간다는 NOTICE 알림만 나오고 오류가 아니에요. SQL 파일을 처음부터 다시 실행할 때 첫 줄에서 멈추지 않게 이렇게 써요. 표 여러 개는 쉼표로 이어 한 번에 지워요. 데이터베이스도 같아요. Docker와 데이터베이스 7강 수업 파일 첫 줄 DROP DATABASE IF EXISTS shop_demo가 이 뜻이었어요. DROP도 되돌릴 수 없으니 이름을 잘 보고 쳐요." + REAL)
 
 # ---- compare with python
 o = frame("c-python", "4. 고치고 지우기 · 비교", "파이썬 프로그래밍에서 리스트로 하던 일을 SQL 한 문장으로 해요", C4)
@@ -1376,7 +1379,8 @@ o += tag(t, i_ok, "숫자만 있으면 따옴표가 있어도 들어가요", GR,
 o.append(hbox(t, at(xy, "date/time field value out of range"), 'ERROR:  date/time field value out of range: "2026-02-30"', RED, 4))
 i_d = at(xy, "type_time (d) VALUES")
 o.append(p(f"position:absolute;left:{t.x + t.w + 60}px;top:{t.cy(i_d) - 19:.0f}px;font-size:26px;font-weight:700;color:{RED};white-space:nowrap", "2월 30일은 없어요", bi("rise", 4)))
-W("x-type", o, "숫자나 날짜 칸에 형식이 다른 글자를 넣으면 invalid input 오류가 나요. 가격을 24,000처럼 쉼표를 넣어 적으면 INTEGER 칸이 읽지 못해서 오류가 나요. 숫자 칸과 글자를 비교해도 같은 오류예요. 그런데 따옴표 안에 숫자만 있는 '24000'은 PostgreSQL이 숫자로 바꿔서 넣어 줘요. 날짜 칸은 연도 네 자리, 월, 일을 빼기로 이어 적어요. 2월 30일처럼 없는 날짜는 out of range 오류가 나요. 오류 아래 LINE 줄과 화살표가 막힌 값을 가리켜요." + REAL)
+o.append(note(t.x + t.w + 60, t.cy(i_d) + 28, 1824 - t.x - t.w - 60, "type_time 표를 29쪽에서 지웠으면 먼저 다시 만들어요.<br>CREATE TABLE type_time (d DATE);", SUB, 25, 4))
+W("x-type", o, "숫자나 날짜 칸에 형식이 다른 글자를 넣으면 invalid input 오류가 나요. 가격을 24,000처럼 쉼표를 넣어 적으면 INTEGER 칸이 읽지 못해서 오류가 나요. 숫자 칸과 글자를 비교해도 같은 오류예요. 그런데 따옴표 안에 숫자만 있는 '24000'은 PostgreSQL이 숫자로 바꿔서 넣어 줘요. 날짜 칸은 연도 네 자리, 월, 일을 빼기로 이어 적어요. 2월 30일처럼 없는 날짜는 out of range 오류가 나요. type_time 표는 29쪽에서 지웠으니, 따라 치려면 CREATE TABLE type_time (d DATE)로 먼저 만들어요. 오류 아래 LINE 줄과 화살표가 막힌 값을 가리켜요." + REAL)
 
 # =====================================================================
 # part 6: member list
@@ -1392,8 +1396,8 @@ for nm in ("이도윤", "최지우"):
 o.append(t.html())
 o.append(hbox(t, i_f, "joined BETWEEN '2026-10-01' AND '2026-10-31'", C6, 1))
 o.append(hbox(t, i_f, "phone IS NULL", NL, 1))
-o.append(note(96, t.y + t.h + 34, 1728, "회원 표 member는 이번 강의에서 배운 자료형으로 만들었어요. 가입일 joined는 DATE, 포인트 points는 INTEGER, 이메일 email은 TEXT, 사는 구 region은 VARCHAR(10)이에요.", SUB, 25, 3))
-W("e-find", o, "10월에 가입했는데 전화번호가 없는 회원을 찾아요. 이제 실제 상황 예제예요. 회원 여섯 명이 든 member 표를 만들었어요. 가입일 joined는 DATE, 포인트는 INTEGER, 이메일은 TEXT, 전화번호는 VARCHAR 13, 사는 구는 VARCHAR 10이에요. 전화번호를 안 남긴 회원은 NULL이라 빈칸이에요. 10월 가입은 날짜도 BETWEEN으로 고를 수 있어요. 날짜는 작은따옴표로 감싸요. 전화번호가 없는 건 IS NULL이에요. 두 조건을 AND로 이으면 이도윤과 최지우 두 명이 나와요. 이 회원들에게 전화번호를 남겨 달라고 알림을 보낼 수 있어요." + REAL, ("p6", "실제 상황 예제"))
+o.append(note(96, t.y + t.h + 34, 1728, "회원 표 member를 만드는 문장은 README의 실습 5에 있어요. 가입일 joined는 DATE, 포인트 points는 INTEGER, 이메일 email은 TEXT, 사는 구 region은 VARCHAR(10)이에요.", SUB, 25, 3))
+W("e-find", o, "10월에 가입했는데 전화번호가 없는 회원을 찾아요. 이제 실제 상황 예제예요. 회원 여섯 명이 든 member 표를 써요. 표를 만들고 여섯 명을 넣는 문장은 README의 실습 5에 있어요. 먼저 그 문장을 쳐 두면 37쪽까지 따라 할 수 있어요. 가입일 joined는 DATE, 포인트는 INTEGER, 이메일은 TEXT, 전화번호는 VARCHAR 13, 사는 구는 VARCHAR 10이에요. 전화번호를 안 남긴 회원은 NULL이라 빈칸이에요. 10월 가입은 날짜도 BETWEEN으로 고를 수 있어요. 날짜는 작은따옴표로 감싸요. 전화번호가 없는 건 IS NULL이에요. 두 조건을 AND로 이으면 이도윤과 최지우 두 명이 나와요. 이 회원들에게 전화번호를 남겨 달라고 알림을 보낼 수 있어요." + REAL, ("p6", "실제 상황 예제"))
 
 o = frame("e-region", EB6, "DISTINCT를 붙이면 겹치는 줄을 하나만 남겨요", C6)
 rg = Q("m-region")
@@ -1486,7 +1490,7 @@ o.append(caption("오류 아래 LINE 줄의 화살표(^)가 막힌 자리를 가
 W("trouble", o, "막히면 이렇게 풀어요. 열이 없다는 오류인데 내가 적은 건 값이었다면 큰따옴표를 쓴 거예요. 작은따옴표로 바꿔요. 프롬프트가 작은따옴표 샵으로 바뀌면 따옴표를 안 닫은 거라 Ctrl+C로 지우고 다시 쳐요. value too long은 칸의 길이보다 긴 글자, out of range는 정수 칸이 담을 크기를 넘은 거예요. invalid input syntax는 숫자 칸에 쉼표나 글자를 넣었을 때 나요. 등호 NULL은 오류 없이 0줄이 나오니 IS NULL로 바꿔요. UPDATE나 DELETE 뒤 숫자가 생각보다 크면 WHERE를 빼먹은 거예요. 되돌릴 수 없으니 늘 SELECT로 먼저 확인해요. 어떤 오류든 LINE 줄의 화살표가 막힌 자리를 가리켜요.")
 
 o = frame("cheatsheet", "정리", "한 장 요약", INK)
-groups = [("자료형 고르기", C2, [("VARCHAR(n) · TEXT", "글자, 길이를 막을 때만 n"), ("INTEGER (SMALLINT · BIGINT)", "정수, 21억까지"), ("NUMERIC(p, s)", "돈처럼 정확해야 하는 소수"), ("BOOLEAN · DATE · TIMESTAMPTZ", "참거짓, 날짜, 시간대 있는 시각")]),
+groups = [("자료형 고르기", C2, [("VARCHAR(n) · TEXT", "글자, 길이를 막을 때만 n"), ("INTEGER (SMALLINT · BIGINT)", "정수, 21억까지"), ("NUMERIC(p, s)", "돈처럼 정확해야 하는 소수"), ("BOOLEAN · DATE · TIMESTAMPTZ", "참거짓, 날짜, 일어난 순간")]),
           ("골라 보기", C3, [("WHERE = <> < >= AND OR", "조건에 맞는 줄"), ("IN (...) · BETWEEN a AND b", "긴 조건 줄이기"), ("LIKE '%글자%' · ILIKE · IS NULL", "글자 찾기, 빈 값"), ("ORDER BY 열 DESC LIMIT 3 OFFSET 3", "줄 세우고 자르기"), ("AS 새이름 · DISTINCT · COUNT(*)", "열 이름 붙이기, 겹침 빼기, 줄 수 세기")]),
           ("고치고 지우기", C4, [("UPDATE 표 SET 열 = 값 WHERE ...", "값 바꾸기"), ("DELETE FROM 표 WHERE ...", "줄 지우기"), ("... RETURNING *", "바뀐 줄 바로 보기"), ("DROP TABLE IF EXISTS 표", "없어도 오류 없이")])]
 GW = [560, 560, 560]

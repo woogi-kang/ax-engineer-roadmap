@@ -1,12 +1,12 @@
 """Every file and command the deck shows, as scenes. tools/demo.sh runs them with uv and writes tools/out.json.
 tools/gen.py reads the same scenes, so the code on a slide and the code that produced its output are one text.
 
-Each scene starts from a fresh copy of the class project (tools/src/product.py and cart.py, as written in class,
+Each scene starts from a fresh copy of the class project (examples/shopping-cart/product.py and cart.py,
 with the test code at the bottom of cart.py) plus uv init's main.py, then applies its own files and runs its commands.
 """
 import os
 
-SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "src")
+SRC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "examples", "shopping-cart")
 PRODUCT = open(os.path.join(SRC, "product.py")).read()
 CART = open(os.path.join(SRC, "cart.py")).read()
 

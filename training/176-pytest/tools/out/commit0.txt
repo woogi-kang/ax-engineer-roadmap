@@ -1,0 +1,4 @@
+$ git add .
+$ git commit -q -m "test: 할인과 매출 계산 테스트 추가"
+$ git log --oneline
+ccb99ad (HEAD -> main) test: 할인과 매출 계산 테스트 추가

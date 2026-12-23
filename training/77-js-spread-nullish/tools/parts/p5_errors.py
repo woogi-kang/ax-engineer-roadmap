@@ -4,7 +4,7 @@
 P5 = "5. 오류와 함정"
 
 
-def err_slide(sid, name, title, ring, fix_lines, fix_note, notes, section=None, prettier=None, err_line=4, fs_ed=28):
+def err_slide(sid, name, title, ring, fix_lines, fix_note, notes, section=None, prettier=None, err_line=4, fs_ed=28, prettier_dy=150):
     fold_err(name)
     o = [sec(sid)] + head(P5, title, RED)
     ed = eds(name, 96, 196, 1000, fs_ed)
@@ -20,7 +20,7 @@ def err_slide(sid, name, title, ring, fix_lines, fix_note, notes, section=None, 
     y = fx.top + fx.h + 30
     o.append(note(1140, y, 684, fix_note, INK, 26, rise(3)))
     if prettier:
-        o.append(note(1140, y + 150, 684, prettier, GRAY, 22, rise(3)))
+        o.append(note(1140, y + prettier_dy, 684, prettier, GRAY, 22, rise(3)))
     W(sid, o, notes, section)
     return ed, fx
 
@@ -69,17 +69,18 @@ o.append(con.html())
 o.append(box(1, con.left + 10, con.ly(0) - 4, 200, con.lh + 8, GR, 4, 8))
 o.append(ed.ringw(2, 2, "console.log(sea?.address", ".city", RED))
 o.append(box(2, con.left + 10, con.ly(1, 4) - 4, con.w - 20, con.lh + 8, RED, 4, 8))
-RWS = [("sea?.address?.city", "address 뒤에도 ? 가 있어서 멈춰요", "undefined", GR, 1), ("sea?.address.city", "sea는 있어요. 없는 건 address예요", "TypeError", RED, 2)]
+RWS = [("sea?.address?.city", "address가 없으니 뒤의 .city를 건너뛰어요", "undefined", GR, 1), ("sea?.address.city", "sea는 있어요. 없는 건 address예요", "TypeError", RED, 2)]
 for k, (c_, m_, r_, col, od) in enumerate(RWS):
     y = 300 + k * 190
     o.append(f'<div{rise(od)} style="position:absolute;left:1140px;top:{y}px;width:684px;box-sizing:border-box;border-left:8px solid {col};padding:8px 0 8px 24px;display:flex;flex-direction:column;gap:8px">'
              + p(f"font-family:{MONO};font-size:30px;font-weight:700;color:{col}", e(c_)) + p(f"font-size:26px;color:{INK}", e(m_)) + p(f"font-family:{MONO};font-size:26px;font-weight:700;color:{col}", "→ " + e(r_)) + '</div>')
-o.append(note(1140, 720, 684, "?. 하나는 바로 뒤의 점 하나만 지켜요. 비어 있을 수 있는 값이 address라면, address 뒤에 ?.를 붙여요.", INK, 26, rise(3)))
-W("e-opt", o, "?.를 아무 데나 붙이면 안 돼요. sea?.address.city에서 물음표는 sea 뒤에 있어요. sea는 있으니 address까지 꺼내는데, address가 undefined라서 .city에서 다시 TypeError가 나요. 물음표 하나는 바로 뒤의 점 하나만 지켜요. 비어 있을 수 있는 건 address이니 address 뒤에 ?.를 붙여야 해요. 오류의 reading 'city'를 보면 어디 앞이 비었는지 알 수 있어요." + REAL + " 오류 아래 Node 안쪽 at 줄은 한 줄만 남기고 줄였어요." + PRET)
+o.append(note(1140, 720, 684, "?.는 바로 앞의 값이 없는지만 봐요. 없으면 뒤에 이어진 점을 모두 건너뛰어요. sea는 있어서 그냥 지나갔고, 없는 address 뒤에는 ?.가 없어서 TypeError가 났어요.", INK, 26, rise(3)))
+W("e-opt", o, "?.를 아무 데나 붙이면 안 돼요. sea?.address.city에서 물음표는 sea 뒤에 있어요. ?.는 바로 앞의 값이 없는지만 보고, 없을 때는 뒤에 이어진 점과 호출을 모두 건너뛰어요. 그런데 sea는 있으니 건너뛰지 않고 address까지 꺼내요. 그 address가 undefined라서 .city에서 TypeError가 나요. 비어 있을 수 있는 건 address이니 address 뒤에 ?.를 붙여야 해요. 오류의 reading 'city'를 보면 어디 앞이 비었는지 알 수 있어요. sea.address?.city.length처럼 점이 더 이어져도 address가 없으면 city도 length도 꺼내지 않아요. 그래서 오류 없이 undefined예요." + REAL + " 오류 아래 Node 안쪽 at 줄은 한 줄만 남기고 줄였어요." + PRET)
 
 # ---- e-mix
 err_slide("e-mix", "emix", "|| 와 ?? 를 괄호 없이 섞어 쓰면 SyntaxError예요", (1, "const qty = order.qty || order.count ", "??", RED),
-          ["const qty = order.qty ?? order.count ?? 1;", "// || 와 섞을 때는 괄호로 묶어요", 'const who = (m.nick || m.name) ?? "손님";'],
-          "어느 쪽을 먼저 계산할지 헷갈리는 식이라 JS가 막아요. ?? 끼리는 이어 써도 되고, || 와 섞을 때는 괄호로 묶어요.",
+          ["const order = { qty: 0 };", "const qty = order.qty ?? order.count ?? 1;", "console.log(qty);"],
+          "모두 ?? 로 이으면 0이 그대로 나와요. 괄호로 묶은 (order.qty || order.count) ?? 1은 오류는 없어도 0을 1로 바꿔요. 괄호는 빈 글자나 0도 버리고 싶어서 || 가 꼭 필요할 때만 써요.",
+          prettier_dy=200,
           prettier="저장할 때 Prettier도 Nullish coalescing operator(??) requires parens when mixing with logical operators를 띄워요.",
-          notes="|| 와 ?? 를 괄호 없이 한 식에 섞으면 SyntaxError: Unexpected token '??'가 나요. 어느 쪽을 먼저 계산할지 사람마다 다르게 읽을 수 있어서 JS가 아예 막아 둔 거예요. ?? 끼리는 왼쪽부터 차례로 이어 써도 돼요. order.qty가 없으면 order.count, 그것도 없으면 1이에요. || 와 섞어야 하면 괄호로 먼저 계산할 쪽을 묶어요. 저장할 때 Prettier도 괄호가 필요하다는 오류를 띄워요." + REAL + " 오류 아래 Node 안쪽 at 줄은 한 줄만 남기고 줄였어요. Prettier 메시지는 Prettier 3.8.1을 실제로 실행한 결과예요.")
+          notes="|| 와 ?? 를 괄호 없이 한 식에 섞으면 SyntaxError: Unexpected token '??'가 나요. 어느 쪽을 먼저 계산할지 사람마다 다르게 읽을 수 있어서 JS가 아예 막아 둔 거예요. 고칠 때는 먼저 모두 ?? 로 이어요. order.qty가 없으면 order.count, 그것도 없으면 1이에요. qty가 0이면 0이 그대로 나와요. 괄호로 묶기만 하면 오류는 사라지지만 || 가 0을 없는 값으로 봐서 1이 나와요. 4파트에서 본 그 함정이에요. 별명이 빈 글자일 때 이름을 쓰는 것처럼 || 가 꼭 필요하면 (m.nick || m.name) ?? \"손님\"처럼 괄호로 묶어요. 저장할 때 Prettier도 괄호가 필요하다는 오류를 띄워요." + REAL + " 오류 아래 Node 안쪽 at 줄은 한 줄만 남기고 줄였어요. Prettier 메시지는 Prettier 3.8.1을 실제로 실행한 결과예요.")

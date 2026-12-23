@@ -45,7 +45,12 @@ function retry(action: RetryAction, remember: boolean, online: boolean): Outcome
       steps.push({ text: "5초 뒤 K1 조회 → 점검 중" }, { text: "15초 뒤 K1 조회 → 점검 중" },
         { text: "결과 미확인 유지 · K1과 마지막 조회 시각을 담당자에게 넘겨요" });
       return { state: "결과 미확인 · 담당자 인계", ok: true, created: server.created.length, steps,
-        note: "주문 시스템이 중복을 막아 주는지 모르면 자동으로 다시 접수하지 않아요." };
+        note: "점검 중에는 접수됐는지 확인할 수 없어요. 조회가 될 때까지 새로 접수하지 않아요." };
+    }
+    if (action === "same" && server.remember) {
+      steps.push({ text: "K1 전송 → 점검 중이라 대기열에 남아요" });
+      return { state: "결과 미확인 · 중복 없음", ok: true, created: server.created.length, steps,
+        note: "점검이 끝나면 저장된 B-71이 돌아와 중복은 없어요. 다만 결과를 알기 전이니 고객에게 접수됐다고 안내하지 않아요." };
     }
     steps.push({ text: `${action === "same" ? "K1" : "K2"} 전송 → 점검 중이라 대기열에 남아요`, bad: true });
     return { state: "중복 위험", ok: false, created: server.created.length, steps,
@@ -125,7 +130,7 @@ RETURNING action_id;`;
   return (
     <section className={styles.lab} aria-label="승인 버전 대조 실습">
       <h3>승인한 뒤 고객이 주소를 바꾸면요?</h3>
-      <p className={styles.ask}>회수지 변경 요청 R06을 버전 1(강남구)로 승인했어요. 실행 직전에 상태를 바꾸는 조건부 UPDATE가 승인 버전과 요청 버전을 함께 확인해요.</p>
+      <p className={styles.ask}>회수지 변경 요청 R06(동작 번호 K3)을 버전 1(강남구)로 승인했어요. 실행 직전에 상태를 바꾸는 조건부 UPDATE가 승인 버전과 요청 버전을 함께 확인해요.</p>
       <fieldset className={styles.guards}>
         <legend>요청과 승인</legend>
         <label><input type="checkbox" checked={edited} onChange={(e) => { setEdited(e.target.checked); setReapproved(false); }} />실행 전에 고객이 주소를 마포구로 바꿨어요 (요청 버전 2)</label>
@@ -133,10 +138,10 @@ RETURNING action_id;`;
       </fieldset>
       <pre className={styles.sql}><code>{sql}</code></pre>
       <div className={styles.result} data-bad={rows === 0} role="status" aria-atomic="true">
-        <strong>{rows}행 · {rows ? "접수 진행" : "실행 차단 · PENDING_APPROVAL로 되돌림"}</strong>
+        <strong>{rows}행 · {rows ? "회수지 변경 진행" : "실행 차단 · PENDING_APPROVAL로 되돌림"}</strong>
         <span>{rows
-          ? `승인 버전 ${approvedVersion}과 요청 버전 ${requestVersion}이 같아요. 한 행을 돌려받은 호출자만 K1로 접수를 보내요.`
-          : "버전 1 승인으로는 바뀐 요청을 실행할 수 없어요. 접수 요청을 보내지 않고 다시 승인받아요."}</span>
+          ? `승인 버전과 요청 버전이 같아요(버전 ${requestVersion}). 한 행을 돌려받은 호출자만 이 요청의 동작 번호 K3으로 요청을 보내요.`
+          : "버전 1 승인으로는 바뀐 요청을 실행할 수 없어요. 주문 시스템에 보내지 않고 다시 승인받아요."}</span>
       </div>
     </section>
   );

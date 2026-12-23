@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { siHtml5, siReact, siNextdotjs, siSupabase, siFirebase, siFastapi } from "simple-icons";
+import { folderZip, linkedFolders, zipPath } from "./folder-zip.mjs";
 
 const SITE = path.resolve(import.meta.dirname, "..");
 const ROOT = path.resolve(SITE, "..");
@@ -47,7 +48,7 @@ function deck(srcDir, destDir, slides) {
   }
   // 예제끼리 참조하는 CSS·그림·스크립트도 같은 상대 경로로 옮겨요.
   const dir = path.basename(srcDir);
-  const materials = ["example", "examples", "datasets", "sports.sql"];
+  const materials = ["example", "examples", "datasets", "data", "sports.sql"];
   if (dir === "35-docker-cli") materials.push("tools/shop_demo.sql");
   if (dir === "61-css-box-model") materials.push("tools/stages");
   if (["62-css-flex", "63-css-grid", "64-css-responsive", "65-css-finish"].includes(dir)) materials.push("tools/stages");
@@ -72,11 +73,20 @@ function deck(srcDir, destDir, slides) {
     }
   }
   // 59~65강에서는 56강과 같은 예제의 첫 화면만 고쳐요. 기존 하위 페이지 링크를 유지해요.
+  // 프로필의 나머지 페이지(소개, 메시지 보내기, 블로그 글)는 그 강의의 시작 파일에서 먼저 채워요.
   if (["59-html-semantic", "60-css-basics", "61-css-box-model", "62-css-flex", "63-css-grid", "64-css-responsive", "65-css-finish"].includes(dir)) {
     for (const sub of ["cafe-site", "profile", "profile-start", "profile-div"]) {
       const project = path.join(destDir, "examples", sub);
       if (!fs.existsSync(path.join(project, "index.html"))) continue;
       const cafe = sub === "cafe-site";
+      const start = path.join(srcDir, "start");
+      if (sub === "profile" && fs.existsSync(start)) {
+        for (const file of fs.readdirSync(start, { recursive: true })) {
+          const from = path.join(start, file);
+          const to = path.join(project, file);
+          if (fs.statSync(from).isFile() && !fs.existsSync(to)) copy(from, to);
+        }
+      }
       for (const name of cafe ? ["menu.html", "location.html"] : ["about.html"]) {
         if (!fs.existsSync(path.join(project, name))) {
           copy(path.join(ROOT, "56-html-links-images", "example", cafe ? sub : "profile", name), path.join(project, name));
@@ -88,6 +98,14 @@ function deck(srcDir, destDir, slides) {
 
 for (const c of cur.chapters) deck(path.join(ROOT, c.dir), path.join(PUB, "decks", c.dir), c.slides);
 for (const e of cur.extras) deck(path.join(ROOT, "extras", e.dir), path.join(PUB, "decks", "extras", e.dir), e.slides);
+// 교안이 가리키는 start, src, data, project 폴더는 zip 하나로 받게 해요(scripts/folder-zip.mjs).
+const courses = [...cur.chapters.map((c) => c.dir), ...cur.extras.map((e) => `extras/${e.dir}`)];
+for (const rel of linkedFolders(ROOT, [...courses, ...(cur.projects ?? []).map((p) => `projects/${p.dir}`)])) {
+  const to = path.join(PUB, "decks", zipPath(rel));
+  fs.mkdirSync(path.dirname(to), { recursive: true });
+  fs.writeFileSync(to, folderZip(ROOT, rel));
+  files++;
+}
 for (const u of cur.updates) {
   const img = path.join(ROOT, "updates", u.dir, "img");
   if (!fs.existsSync(img)) continue;
@@ -126,11 +144,8 @@ for (const c of cur.chapters) if (!fs.existsSync(path.join(SITE, "assets", "cove
 // 미니 프로젝트의 시작 파일과 예시 답안을 내려받게 하고, README 그림(img/)도 함께 옮겨요(README와 제작 메모는 빼요).
 for (const p of cur.projects ?? []) {
   for (const kind of ["starter", "solution", "img"]) {
-    const from = path.join(ROOT, "projects", p.dir, kind);
-    if (!fs.existsSync(from)) continue;
-    for (const f of fs.readdirSync(from)) {
-      if (fs.statSync(path.join(from, f)).isFile()) copy(path.join(from, f), path.join(PUB, "projects", p.dir, kind, f));
-    }
+    // 예시 답안의 images/ 같은 하위 폴더도 그대로 옮겨야 HTML의 그림 주소가 맞아요.
+    copyTree(path.join(ROOT, "projects", p.dir, kind), path.join(PUB, "projects", p.dir, kind), (name) => name.startsWith(".") || name === "__pycache__");
   }
 }
 

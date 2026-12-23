@@ -24,9 +24,10 @@
 ```mermaid
 flowchart TD
     U["사용자 질문 + 도구 정의 목록"] --> M["모델 호출"]
-    M --> S{"응답에 도구 호출이 있나?"}
-    S -->|없음| A["최종 답변"]
-    S -->|있음| V["앱 코드: 인자 형식 검사 · 권한 검사"]
+    M --> S{"응답이 멈춘 까닭은?"}
+    S -->|답을 끝냄| A["최종 답변"]
+    S -->|잘림 · 거절| H
+    S -->|도구 호출| V["앱 코드: 인자 형식 검사 · 권한 검사"]
     V -->|형식 오류 · 없는 ID| E["오류 결과를 모델에 돌려줌\n(Anthropic is_error)"]
     V -->|권한 오류 · 쓰기 도구| H["루프를 멈추고 담당자 인계"]
     V -->|통과| X["도구 실행"]
@@ -41,10 +42,24 @@ flowchart TD
 | :--- | :--- | :--- |
 | 도구 정의 | `tools`에 `name`, `description`, `input_schema` | `tools`에 `type: "function"`, `name`, `description`, `parameters` |
 | 모델이 부를 때 | `stop_reason: "tool_use"`와 `tool_use` 블록(`id`, `name`, `input` 객체) | `function_call` 항목(`call_id`, `name`, `arguments` JSON 문자열) |
+| 답이 끝까지 오지 않았을 때 | `stop_reason`이 `max_tokens`(길이 한도에 걸려 잘림)나 `refusal`(거절) | 응답의 `status`가 `incomplete`이고 `incomplete_details.reason`에 까닭이 있어요 |
 | 결과 돌려주기 | 모델 응답을 그대로 붙인 뒤, 다음 `user` 메시지에 `tool_result`(`tool_use_id`, `content`), 실패면 `is_error: true` | 모델이 낸 `function_call` 항목을 다음 입력에 다시 넣고 그 뒤에 `function_call_output`(`call_id`, `output`) |
 | 도구 쓰기 강제 | `tool_choice`: `auto`, `any`, `tool`(이름 지정), `none` | `tool_choice`: `auto`, `required`, 이름 지정, `none` |
 | 병렬 호출 끄기 | `tool_choice` 안에 `disable_parallel_tool_use: true` | `parallel_tool_calls: false` |
 | 인자를 스키마에 맞추기 | 도구 정의에 `strict: true` | 도구 정의에 `strict: true`(Responses는 가능하면 기본으로 엄격 모드를 적용해요). 모든 객체에 `additionalProperties: false`, 모든 필드를 `required`에 넣고 선택값은 `null`을 허용해요 |
+
+### `tool_choice`는 언제 바꿀까요?
+
+도구를 넘기면 기본값은 `auto`예요. 대부분의 상담 루프는 이 값으로 충분해요.
+
+| 값 | 모델이 하는 일 | 반품 상담에서 쓰는 예 |
+| :--- | :--- | :--- |
+| `auto` | 도구를 부를지, 바로 답할지 스스로 골라요 | 인사말에는 바로 답하고, “언제 수거해요?”에는 조회 도구를 불러요 |
+| `any`(OpenAI는 `required`) | 도구를 하나 이상 꼭 불러요. 어느 도구인지는 모델이 골라요 | 첫 요청에서 반품 목록이나 규정 가운데 하나는 반드시 조회하게 해요 |
+| `tool`(이름 지정) | 적어 준 도구를 꼭 불러요 | 문의 글에서 주문 번호와 사유를 뽑아 정해진 도구의 인자로 받아요 |
+| `none` | 도구를 부르지 못하고 글로만 답해요 | 조회 횟수를 다 썼을 때, 지금까지 나온 결과로만 정리하게 해요 |
+
+`any`를 루프의 모든 요청에 걸면 조회가 끝나도 모델이 답을 쓰지 못해요. 첫 요청에만 걸고 그다음부터는 `auto`로 돌려놓아요.
 
 두 가지를 더 기억해요.
 
@@ -53,7 +68,7 @@ flowchart TD
 
 ### 직접 짠 루프 한 벌
 
-아래는 Anthropic Python SDK로 쓴 최소 루프예요. 문서의 루프 설명(`stop_reason`이 `tool_use`인 동안 도구를 실행하고, 응답 내용을 그대로 붙이고, 결과를 붙여 같은 `tools`로 다시 요청)을 그대로 옮겼어요. 이 강의에서 실제 API로 실행해 보지는 않았어요. `MODEL`은 공급사 문서에 있는 현재 모델 이름으로 바꿔요.
+아래는 Anthropic Python SDK로 쓴 최소 루프예요. 문서의 루프 설명(`stop_reason`이 `tool_use`인 동안 도구를 실행하고, 응답 내용을 그대로 붙이고, 결과를 붙여 같은 `tools`로 다시 요청)을 옮기고, 답으로 내보내도 되는 때를 `end_turn` 하나로 좁혔어요. 실제 API로 실행해 보지는 않았고, 바로 아래의 가짜 응답으로 돌려 확인했어요(`anthropic` 2.24.0, 2026-12-22). `MODEL`은 공급사 문서에 있는 현재 모델 이름으로 바꿔요. 파일 이름은 `loop.py`로 저장해요.
 
 ```python
 import json
@@ -69,8 +84,11 @@ def run(question: str, tools: list[dict], execute) -> str:
         resp = client.messages.create(
             model=MODEL, max_tokens=1024, tools=tools, messages=messages
         )
-        if resp.stop_reason != "tool_use":
+        if resp.stop_reason == "end_turn":
             return "".join(b.text for b in resp.content if b.type == "text")
+        if resp.stop_reason != "tool_use":
+            # 잘린 답(max_tokens)이나 거절(refusal)은 고객에게 보내지 않고 멈춰요
+            raise RuntimeError(f"stopped: {resp.stop_reason}")
         messages.append({"role": "assistant", "content": resp.content})
         results = []
         for block in resp.content:
@@ -86,6 +104,58 @@ def run(question: str, tools: list[dict], execute) -> str:
         messages.append({"role": "user", "content": results})
     raise RuntimeError("max_steps_reached")  # 실제로는 인계 요약을 만들어요
 ```
+
+### 답이 도중에 잘리면 어떻게 될까요?
+
+`max_tokens=1024`에 걸려 모델의 글이 “반품 C는 7월 4일에 수거하고, 시간은”에서 끊겼어요. 루프가 `stop_reason != "tool_use"`면 모두 답으로 본다면 고객은 무엇을 받을까요? 먼저 예상한 뒤, `loop.py` 옆에 아래 파일을 `try_loop.py`로 저장하고 `python3 try_loop.py`로 돌려 보세요. 정해 둔 응답을 차례로 내는 가짜 클라이언트를 끼워서 API 키가 없어도 돌아가요. `anthropic` 패키지는 가상 환경을 켠 터미널에서 `uv pip install anthropic`으로 설치해요. uv 없이 준비했다면 `python -m pip install anthropic`을 쳐요.
+
+```python
+from types import SimpleNamespace as Fake
+import loop
+
+def reply(stop_reason, *blocks):
+    return Fake(stop_reason=stop_reason, content=list(blocks))
+
+def text(value):
+    return Fake(type="text", text=value)
+
+def use(id, name, **args):
+    return Fake(type="tool_use", id=id, name=name, input=args)
+
+def execute(name, args):  # 도구 자리에 둔 가짜예요
+    return True, {"return_id": "C"} if name == "list_returns" else {"date": "7월 4일", "window": "오후 1시~4시"}
+
+def show(title, *replies):
+    queue = iter(replies)
+    loop.client = Fake(messages=Fake(create=lambda **request: next(queue)))
+    try:
+        print(title, "| 답:", repr(loop.run("O-22 반품은 언제 수거해요?", [], execute)))
+    except RuntimeError as error:
+        print(title, "| 멈춤:", error)
+
+show("정상",
+     reply("tool_use", use("t1", "list_returns", order_id="O-22")),
+     reply("tool_use", use("t2", "get_pickup_status", return_id="C")),
+     reply("end_turn", text("7월 4일 오후 1시~4시에 수거해요.")))
+show("잘림", reply("max_tokens", text("반품 C는 7월 4일에 수거하고, 시간은")))
+show("거절", reply("refusal"))
+```
+
+```
+정상 | 답: '7월 4일 오후 1시~4시에 수거해요.'
+잘림 | 멈춤: stopped: max_tokens
+거절 | 멈춤: stopped: refusal
+```
+
+이번에는 `loop.py`에서 `stop_reason`을 보는 두 `if`를 `if resp.stop_reason != "tool_use":` 하나로 바꾸고, 그때 글을 모아 `return`하게 해서 다시 돌려요.
+
+```
+정상 | 답: '7월 4일 오후 1시~4시에 수거해요.'
+잘림 | 답: '반품 C는 7월 4일에 수거하고, 시간은'
+거절 | 답: ''
+```
+
+쓰다 만 문장과 빈 글이 정상 답으로 나가요. 오류가 나지 않아서 로그만 봐서는 알기 어려워요. Anthropic 문서는 모델이 답을 쓰기 전에 생각하는 토큰(thinking)도 `max_tokens`에 들어간다고 적어요. 그래서 답이 짧아도 한도에 걸릴 수 있어요. 잘렸다면 `max_tokens`를 늘려 다시 부르고, 거절이면 담당자에게 넘겨요(확인일 2026-12-22).
 
 `execute`가 권한 오류를 만나면 `(False, ...)`를 돌려주지 말고 루프 밖으로 멈춰야 해요. 그 부분이 [AI 에이전트와 도구 호출](/ax/agents/)의 `ToolGuard`와 인계 요약이에요.
 
@@ -178,7 +248,58 @@ MCP 명세도 같은 구분을 둬요. 도구 실행 오류는 결과 안의 `is
    - 서버가 `-32003`을 돌려주면 `PermissionError`를 일으켜요.
 
 <details>
+<summary>1번 풀이 예시</summary>
+
+`inputSchema`는 이름만 `input_schema`로 바뀌고 안의 내용은 그대로예요. `labs/07-agents-and-mcp/solution/` 폴더에서 `to_anthropic.py`로 저장해 돌려요.
+
+```python
+import json
+from mcp_server import TOOL_DEFINITIONS
+
+tools = [
+    {"name": t["name"], "description": t["description"], "input_schema": t["inputSchema"]}
+    for t in TOOL_DEFINITIONS
+]
+print(json.dumps(tools[1], ensure_ascii=False, indent=2))
+```
+
+출력의 첫 네 줄이에요.
+
+```
+{
+  "name": "get_pickup_status",
+  "description": "Retrieve courier pickup schedule for a return request (read-only).",
+  "input_schema": {
+```
+
+설명이 한 문장뿐이에요. 3절의 기준으로 보면 언제 쓰지 않는지, `return_id`를 어디서 얻는지가 빠져 있으니 옮기면서 함께 고쳐요.
+
+</details>
+
+<details>
+<summary>2번 풀이 예시</summary>
+
+`execute(block.name, block.input)`을 부르는 줄 바로 앞이에요. 도구를 실행하기 전에 막아야 해요. 실행한 뒤에 검사하면 이미 취소된 반품을 되돌려야 해요.
+
+```python
+            if block.type == "tool_use":
+                call = ToolCallRequest(block.name, block.input)
+                allowed, reason = guard.validate(call, seen)
+                if not allowed:
+                    raise RuntimeError(reason)  # 실행하지 않고 인계해요
+                ok, payload = execute(block.name, block.input)
+                if ok:
+                    seen.add(guard.canonical_key(call))
+```
+
+`agent_loop.py`를 불러와야 하니 `loop.py`와 `try_loop.py`를 `labs/07-agents-and-mcp/solution/` 폴더에 복사해 거기서 고치고 돌려요. `loop.py` 맨 위에 `from agent_loop import ToolCallRequest, ToolGuard`를, `messages`를 만든 다음 줄에 `guard, seen = ToolGuard(), set()`을 더해요. `cancel_return`을 부르는 응답을 넣으면 `blocked_allowlist`, 같은 조회를 두 번 부르는 응답을 넣으면 `blocked_duplicate`로 멈춰요.
+
+</details>
+
+<details>
 <summary>3번 풀이 예시</summary>
+
+`labs/07-agents-and-mcp/solution/` 폴더 안에 `execute_demo.py`로 저장해요. `mcp_server.py`와 같은 폴더에 있어야 첫 줄의 `import`가 돼요. 다른 폴더에서 만들면 `ModuleNotFoundError: No module named 'mcp_server'`가 나요.
 
 ```python
 from mcp_server import MCPServer
@@ -202,6 +323,29 @@ def execute(name: str, args: dict, *, customer_id: str):
     if resp["result"].get("isError"):
         return False, resp["result"]
     return True, resp["result"]["structuredContent"]
+
+if __name__ == "__main__":
+    print(execute("cancel_return", {"return_id": "A"}, customer_id="C-100"))
+    print(execute("get_pickup_status", {"return_id": "O-22"}, customer_id="C-100"))
+    print(execute("get_pickup_status", {"return_id": "C"}, customer_id="C-100"))
+    try:
+        execute("list_returns", {"order_id": "O-99"}, customer_id="C-100")
+    except PermissionError as error:
+        print("멈춤:", error)
+```
+
+레포 맨 위 폴더에서 아래처럼 돌려요.
+
+```bash
+cd labs/07-agents-and-mcp/solution
+python3 execute_demo.py
+```
+
+```
+(False, {'error': 'unknown_tool'})
+(False, {'error': 'return_id에 주문 번호가 들어왔어요. list_returns 결과의 return_id를 넣어 주세요.'})
+(True, {'return_id': 'C', 'order_id': 'O-22', 'carrier': 'CJ대한통운', 'scheduled_date': '2026-07-04', 'window': '오후 1시~4시'})
+멈춤: forbidden
 ```
 
 `customer_id`는 키워드 인자로만 받아서 모델이 만든 `args`로는 바꿀 수 없어요. 2절의 루프는 `execute(block.name, block.input)`으로 부르니, `functools.partial(execute, customer_id=로그인한_고객_번호)`로 고객 번호를 묶어서 넘겨요.
@@ -214,6 +358,7 @@ def execute(name: str, args: dict, *, customer_id: str):
 
 - [Anthropic 도구 사용 개요 (tool_use, tool_result, 클라이언트·서버 도구)](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview)
 - [Anthropic 도구 정의와 tool_choice](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools)
+- [Anthropic 응답이 멈춘 까닭(stop_reason)](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons)
 - [Anthropic 도구 호출 결과 다루기](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls)
 - [Anthropic 병렬 도구 사용](https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use)
 - [Anthropic 엄격 도구 사용](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use)

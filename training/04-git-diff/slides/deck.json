@@ -20,6 +20,7 @@
     "d4b",
     "d5",
     "show",
+    "br0",
     "br1",
     "br2",
     "ig1",
@@ -29,6 +30,7 @@
     "t-empty",
     "t-pager",
     "ig4",
+    "br-main",
     "br3",
     "conflict",
     "resolve",
@@ -62,7 +64,7 @@
     },
     "real": {
       "description": "실제 상황",
-      "start": "br3"
+      "start": "br-main"
     },
     "summary": {
       "description": "한 장 요약",

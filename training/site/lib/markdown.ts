@@ -18,19 +18,24 @@ import { rehypeHighlight } from "./highlight";
 const courseDir = /^(?:\d+-[a-z0-9-]+|extras\/[a-z0-9-]+)$/;
 const decks = path.join(ROOT, "site/public/decks");
 
+// 폴더째 받는 zip이에요. 만드는 쪽(scripts/folder-zip.mjs)과 규칙이 같아야 해요.
+const folderLink = /^((?:\d+-[a-z0-9-]+|extras\/[a-z0-9-]+))\/(start|src|project|data(?:\/[a-z0-9-]+)?)$/;
+
 /** 빌드 전에 복사한 수업 자료만 노출해요. 제작용 slides와 tools 폴더는 탐색하지 않아요. */
 export function lessonFiles(dir: string) {
   const base = path.join(decks, dir);
   if (!courseDir.test(dir) || !fs.existsSync(base)) return [];
   return fs.readdirSync(base, { recursive: true, encoding: "utf8" })
-    .filter((name) => /\.(?:html|sql|csv|js|css|png|jpg|json|ipynb|py)$/i.test(name) && !/-slides\.html$/i.test(name))
     .map((name) => name.split(path.sep).join("/"))
-    .sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
+    .filter((name) => (/\.(?:html|sql|csv|js|css|png|jpg|json|ipynb|py|zip)$/i.test(name) || /^data\/.+\.md$/i.test(name)) && !/-slides\.html$/i.test(name))
+    // 한 번에 받는 zip을 맨 앞에 둬요
+    .sort((a, b) => Number(b.endsWith(".zip")) - Number(a.endsWith(".zip")) || a.localeCompare(b, "en", { numeric: true }));
 }
 
 /** 레포 안 경로(README가 있는 폴더 기준)를 사이트 주소로 바꿔요. */
 export function mapRepoLink(fromDir: string, href: string): string {
-  if (/^([a-z]+:|#|\/\/)/i.test(href)) return href;
+  // "/"로 시작하면 이미 사이트 주소예요(예: 미니 프로젝트 그림 /projects/...)
+  if (/^([a-z]+:|#|\/)/i.test(href)) return href;
   const [p, hash = ""] = href.split("#");
   const h = hash ? `#${hash}` : "";
   if (!p) return h;
@@ -43,13 +48,18 @@ export function mapRepoLink(fromDir: string, href: string): string {
   if ((m = rel.match(/^projects\/([a-z0-9-]+)(\/README\.md)?$/))) return `/lectures/projects/${m[1]}/${h}`;
   if (/^projects(\/README\.md)?$/.test(rel)) return `/lectures/projects/${h}`;
   // 미니 프로젝트의 시작 파일과 예시 답안은 빌드 전에 public/projects로 복사해요(scripts/copy-assets.mjs)
-  if (/^projects\/[a-z0-9-]+\/(starter|solution)(\/[^/]+)?$/.test(rel)) {
+  if (/^projects\/[a-z0-9-]+\/(starter|solution)(\/.+)?$/.test(rel)) {
     const stat = fs.statSync(path.join(ROOT, rel), { throwIfNoEntry: false });
     if (stat?.isFile()) return `/${encodeURI(rel)}${h}`;
   }
   if ((m = rel.match(/^updates\/([^/]+)(\/README\.md)?$/))) return `/updates/${m[1]}/${h}`;
   if (/^updates(\/README\.md)?$/.test(rel)) return `/updates/${h}`;
   if ((m = rel.match(/^updates\/([^/]+)\/img\/(.+)$/))) return `/updates/${m[1]}/img/${m[2]}`;
+  if ((m = rel.match(folderLink))) {
+    const zip = `${m[1]}/${m[2].replace("/", "-")}.zip`;
+    if (!fs.existsSync(path.join(decks, zip))) throw new Error(`${fromDir}/README.md: ${href}의 zip이 없어요. node scripts/copy-assets.mjs를 다시 돌려요`);
+    return `/decks/${zip}`;
+  }
   if (courseDir.test(fromDir) && rel.startsWith(fromDir + "/")) {
     const file = path.join(decks, rel);
     const stat = fs.statSync(file, { throwIfNoEntry: false });
@@ -62,6 +72,9 @@ export function mapRepoLink(fromDir: string, href: string): string {
   const isDir = fs.existsSync(path.join(ROOT, rel)) && fs.statSync(path.join(ROOT, rel)).isDirectory();
   return `${REPO_URL}/${isDir ? "tree" : "blob"}/main/training/${encodeURI(rel)}${h}`;
 }
+
+/** 강의마다 start.zip이라 받은 폴더에서 헷갈려요. 강의 이름을 앞에 붙여 저장해요. */
+export const zipName = (href: string) => href.replace(/^\/decks\//, "").replaceAll("/", "-").replace(/^extras-/, "");
 
 function cells(row: Element) {
   return row.children.filter((c): c is Element => c.type === "element" && (c.tagName === "td" || c.tagName === "th"));
@@ -121,6 +134,11 @@ function rewrite(map: Mapper) {
         el.properties.rel = ["noopener"];
       }
       if (el.tagName === "img") el.properties.loading = "lazy";
+      // 폴더 링크는 여는 대신 zip을 받으니, 받는 파일이라고 링크에 적어요
+      if (el.tagName === "a" && /^\/decks\/.+\.zip$/.test(nv)) {
+        el.properties.download = zipName(nv);
+        el.children.push({ type: "text", value: " " }, { type: "element", tagName: "span", properties: { className: ["zip-tag"] }, children: [{ type: "text", value: "zip 받기" }] });
+      }
     });
     // mermaid 코드 블록은 전용 도해 컨테이너로 바꿔요
     visit(tree, "element", (el: Element, i, parent) => {
@@ -180,7 +198,8 @@ export async function renderReadme(relDir: string, opts: ReadmeOpts = { dropTitl
 export async function renderMarkdown(md: string, map: Mapper = (h) => h, plugins: Plugin[] = []) {
   let u = unified()
     .use(remarkParse)
-    .use(remarkGfm)
+    // "1~5번, 6~8번"처럼 범위를 적은 물결표가 취소선이 되지 않게 해요. 취소선은 ~~두 개~~로만 그어요
+    .use(remarkGfm, { singleTilde: false })
     .use(remarkRehype, { allowDangerousHtml: true })
     .use(rehypeRaw)
     .use(rehypeSlug)

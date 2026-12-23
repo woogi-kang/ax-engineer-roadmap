@@ -17,6 +17,7 @@ sys.path.insert(0, str(SRC))
 from langchain.chat_models import init_chat_model  # noqa: E402
 from langchain.messages import HumanMessage, SystemMessage  # noqa: E402
 from langchain_core.prompts import ChatPromptTemplate  # noqa: E402
+from langchain_core.exceptions import OutputParserException  # noqa: E402
 from pydantic import ValidationError  # noqa: E402
 
 MODEL = "ollama:qwen3:4b-instruct-2507-q4_K_M"
@@ -79,11 +80,11 @@ exec((SRC / "structured.py").read_text(encoding="utf-8").split("order = ")[0], n
 try:
     order = ns["reader"].invoke("라떼 서른 잔 주세요.")
     save("159-10", f"{type(order).__name__} {order}")
-except ValidationError as err:
+except (OutputParserException, ValidationError) as err:
     save("159-10", "\n".join(str(err).splitlines()[:3]))
 
 # 11 회사 패키지를 안 넣고 다른 회사 모델을 만들 때
-save("159-11", last_line("from langchain.chat_models import init_chat_model\ninit_chat_model('openai:gpt-5-mini')"))
+save("159-11", last_line("from langchain.chat_models import init_chat_model\ninit_chat_model('openai:gpt-6.1-terra')"))
 
 # 12 prompt | model의 종류
 save("159-12", f">>> type(prompt | model).__name__\n'{type(prompt | model).__name__}'")
@@ -92,10 +93,10 @@ save("159-12", f">>> type(prompt | model).__name__\n'{type(prompt | model).__nam
 CONFIG = '''import os
 from langchain.chat_models import init_chat_model
 
-model = init_chat_model(os.environ["LLM_MODEL"], temperature=0)
+model = init_chat_model(os.environ["LLM_MODEL"])
 print(type(model).__name__, model.model)'''
 out = []
-for value in ("ollama:qwen3:4b-instruct-2507-q4_K_M", "anthropic:claude-sonnet-4-5"):
+for value in ("ollama:qwen3:4b-instruct-2507-q4_K_M", "anthropic:claude-sonnet-4-6"):
     done = subprocess.run([sys.executable, "-c", CONFIG], capture_output=True, text=True, cwd=SRC, timeout=120,
                           stdin=subprocess.DEVNULL, env={**__import__("os").environ, "LLM_MODEL": value})
     out.append(f"# LLM_MODEL={value}")

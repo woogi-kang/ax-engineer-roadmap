@@ -1,0 +1,84 @@
+{
+ "v": 1,
+ "kind": "python",
+ "source": "수업의 훅, 권한 규칙, 실행 기록을 옮긴 코드(브라우저 Python 3.14 실행)",
+ "cells": [
+  {
+   "id": "r167a",
+   "chain": "r167a",
+   "code": "import shlex\n\ndef block(command):\n    \"\"\"막을 명령이면 2, 그대로 실행할 명령이면 0을 돌려줘요.\"\"\"\n    if \"rm -rf\" in command:\n        return 2\n    return 0\n\ncommands = [\n    \"rm -rf build\",\n    \"rm -r build\",\n    \"rm -fr build\",\n    \"rm  -r -f build\",\n    \"git commit -m 'rm -rf 막기'\",\n    \"rm -f old.txt\",\n    \"ls -r build\",\n]\n\nfor command in commands:\n    print(block(command), command)",
+   "expect": [
+    "2 rm -rf build",
+    "2 rm -r build",
+    "2 rm -fr build",
+    "2 rm  -r -f build",
+    "0 git commit -m 'rm -rf 막기'",
+    "0 rm -f old.txt",
+    "0 ls -r build"
+   ],
+   "page": 8,
+   "title": "글자 대신 낱말로 rm 찾기",
+   "part": "2 · 훅",
+   "diff": "지금은 폴더를 지우는 셋을 놓치고 커밋 하나를 잘못 막아요. `shlex.split(command)`으로 낱말을 나눠, 첫 낱말이 `rm`이고 `r`이 든 옵션이 있을 때만 2를 돌려주게 고쳐 보세요. `rm -f old.txt`와 `ls -r build`는 0이어야 해요. 실행해서 \"수업 출력과 같아요\"가 나오면 맞아요."
+  },
+  {
+   "id": "r167b",
+   "chain": "r167b",
+   "code": "import json\n\ndef hook(text):\n    \"\"\"훅이에요. 표준 입력으로 받을 글을 넣으면 종료 코드를 돌려줘요.\"\"\"\n    try:\n        event = json.loads(text)\n    except ValueError:\n        return 1  # 진짜 훅도 JSON을 못 읽으면 오류로 멈추고 1로 끝나요\n    return 2 if \"rm -rf\" in event[\"tool_input\"][\"command\"] else 0\n\ndef claude_code(text, on_failure=\"continue\"):\n    \"\"\"훅의 종료 코드를 보고 도구를 실행할지 정해요.\"\"\"\n    code = hook(text)\n    if code == 2:\n        return \"막음\"\n    # 훅이 고장 났을 때 on_failure를 보고 막는 코드를 넣어 보세요\n    return \"실행\"\n\ninputs = {\n    \"uv run main.py\": '{\"tool_input\": {\"command\": \"uv run main.py\"}}',\n    \"rm -rf build\": '{\"tool_input\": {\"command\": \"rm -rf build\"}}',\n    \"깨진 JSON\": '{\"tool_input\": ',\n}\n\nfor name, text in inputs.items():\n    print(name, \"|\", claude_code(text), \"|\", claude_code(text, on_failure=\"block\"))",
+   "expect": [
+    "uv run main.py | 실행 | 실행",
+    "rm -rf build | 막음 | 막음",
+    "깨진 JSON | 실행 | 막음"
+   ],
+   "page": 7,
+   "title": "고장 난 훅이 막게 하기",
+   "part": "2 · 훅",
+   "diff": "둘째 칸은 `onFailure`를 적지 않았을 때, 셋째 칸은 `\"block\"`을 적었을 때예요. 깨진 JSON을 받은 줄이 `실행 | 막음`이 되도록 `claude_code`를 고쳐 보세요. 다른 두 줄은 그대로여야 해요. 실행해서 \"수업 출력과 같아요\"가 나오면 맞아요."
+  },
+  {
+   "id": "r167c",
+   "chain": "r167c",
+   "code": "from fnmatch import fnmatch\n\nrules = {\n    \"allow\": [\"Bash(uv run *)\", \"Bash(git *)\", \"mcp__cafe__get_price\"],\n    \"ask\": [],\n    \"deny\": [\"Bash(git push *)\"],\n}\n\ndef decide(call):\n    \"\"\"deny, ask, allow 순서로 보고 처음 맞은 규칙으로 정해요. 별표만 흉내 낸 작은 판이에요.\"\"\"\n    for kind in [\"deny\", \"ask\", \"allow\"]:\n        if any(fnmatch(call, rule) for rule in rules[kind]):\n            return kind\n    return \"사람에게 물어요\"\n\ncalls = [\n    \"Bash(uv run main.py)\",\n    \"Bash(uv run python -c print(open('.env').read()))\",\n    \"Bash(git status)\",\n    \"Bash(git push origin main)\",\n    \"Bash(git commit -m 메뉴)\",\n    \"mcp__cafe__get_price\",\n    \"mcp__cafe__set_price\",\n]\n\nfor call in calls:\n    print(f\"{decide(call):<8}\", call)",
+   "expect": [
+    "allow    Bash(uv run main.py)",
+    "사람에게 물어요 Bash(uv run python -c print(open('.env').read()))",
+    "allow    Bash(git status)",
+    "deny     Bash(git push origin main)",
+    "ask      Bash(git commit -m 메뉴)",
+    "allow    mcp__cafe__get_price",
+    "사람에게 물어요 mcp__cafe__set_price"
+   ],
+   "page": 14,
+   "title": "넓은 allow를 좁히기",
+   "part": "3 · 권한",
+   "diff": "`.env`를 읽는 명령이 `allow`로 나와요. `rules`만 고쳐서 `uv run main.py`와 `git status`만 묻지 않고 실행되고, 커밋은 `ask`로, `.env`를 읽는 명령은 규칙에 안 걸려 사람에게 묻게 해 보세요. 나머지 세 줄은 그대로예요. 실행해서 \"수업 출력과 같아요\"가 나오면 맞아요."
+  },
+  {
+   "id": "r167d",
+   "chain": "r167d",
+   "code": "# 실행 기록 세 개예요. 앞의 둘은 수업에서 /order-check로 받은 기록이고, 셋째는 지어낸 예예요.\nruns = [\n    [\"[도구] Skill order-check\", \"[결과] Launching skill: order-check\", \"[답] 주문 합계는 9,500원이에요.\"],\n    [\"[도구] Bash uv run main.py\", \"[결과] 13000\", \"[답] 주문 합계는 13,000원이에요.\"],\n    [\"[도구] Skill order-check\", \"[결과] Launching skill: order-check\", \"[답] 주문 합계는 13,000원이에요.\"],\n]\ntotal = 13000  # 검사 쪽에서 main.py를 따로 돌려 얻은 값이에요\n\ndef check(run):\n    problems = []\n    answer = run[-1]\n    if f\"{total:,}원\" not in answer:\n        problems.append(\"합계가 달라요\")\n    # 실행 기록에 uv run main.py가 없으면 \"실행하지 않았어요\"를 넣어 보세요\n    return problems or [\"통과\"]\n\nfor n, run in enumerate(runs, 1):\n    print(n, check(run))",
+   "expect": [
+    "1 ['합계가 달라요', '실행하지 않았어요']",
+    "2 ['통과']",
+    "3 ['실행하지 않았어요']"
+   ],
+   "page": 22,
+   "title": "건너뛴 단계를 실행 기록으로 잡기",
+   "part": "5 · 스킬",
+   "diff": "셋째 기록은 합계가 맞지만 `uv run main.py`를 돌리지 않았어요. 합계만 보면 통과해요. 기록의 어느 줄에도 그 명령이 없으면 `problems`에 \"실행하지 않았어요\"를 넣어 보세요. 첫째 기록에는 문제가 두 개 나와야 해요. 실행해서 \"수업 출력과 같아요\"가 나오면 맞아요."
+  },
+  {
+   "id": "r167e",
+   "chain": "r167e",
+   "code": "# 스킬과 규칙 파일이 창을 얼마나 차지하는지 글자 수로 견줘요. 숫자를 바꿔 봐요.\nskills = 10        # 스킬 개수\ndescription = 80   # 설명 하나의 글자 수\nbody = 3000        # 본문 하나의 글자 수\nrequests = 12      # 한 대화에서 모델을 부르는 횟수\nused = 1           # 이 대화에서 쓴 스킬 개수\n\nin_rules = skills * body * requests\nin_skills = (skills * description + used * body) * requests\n\nprint(f\"CLAUDE.md에 모두 적으면 {in_rules:>9,}자\")\nprint(f\"스킬로 나누면        {in_skills:>9,}자\")\nprint(f\"스킬 쪽이 {in_rules / in_skills:.1f}배 적어요\" if in_skills < in_rules else \"스킬로 나눠도 줄지 않아요\")",
+   "expect": [
+    "CLAUDE.md에 모두 적으면   360,000자",
+    "스킬로 나누면           45,600자",
+    "스킬 쪽이 7.9배 적어요"
+   ],
+   "page": 18,
+   "title": "스킬 개수를 바꾸며 창에 드는 글자 견주기",
+   "part": "5 · 스킬"
+  }
+ ]
+}

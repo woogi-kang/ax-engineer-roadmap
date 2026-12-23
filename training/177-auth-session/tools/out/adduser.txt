@@ -1,0 +1,6 @@
+$ node add-user.mjs a pw-a
+a 저장했어요
+$ node add-user.mjs b pw-b
+b 저장했어요
+$ node add-user.mjs boss pw-boss
+boss 저장했어요

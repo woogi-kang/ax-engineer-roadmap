@@ -1,0 +1,10 @@
+$ uv run report.py --help
+usage: report.py [-h] file
+
+주문 파일을 읽어 메뉴별 매출을 찍어요
+
+positional arguments:
+  file        주문 파일 이름
+
+options:
+  -h, --help  show this help message and exit

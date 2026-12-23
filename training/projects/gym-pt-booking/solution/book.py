@@ -4,10 +4,11 @@ from psycopg.rows import dict_row
 DSN = "host=localhost port=5432 dbname=gym_pt user=postgres password=cafe1234"
 
 CLASS_SQL = """
-SELECT c.title, c.capacity,
-       (SELECT COUNT(*) FROM bookings b WHERE b.class_id = c.class_id) AS booked
+SELECT c.title, c.capacity, COUNT(b.booking_id) AS booked
 FROM classes c
+LEFT JOIN bookings b ON b.class_id = c.class_id
 WHERE c.class_id = %s
+GROUP BY c.class_id, c.title, c.capacity
 """
 
 FOUND_SQL = "SELECT booking_id FROM bookings WHERE member_id = %s AND class_id = %s"

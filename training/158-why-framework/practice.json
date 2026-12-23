@@ -1,0 +1,118 @@
+{
+ "v": 1,
+ "kind": "python",
+ "source": "파이썬 3.14로 실행한 출력. 모델 대신 정해 둔 답을 쓰고, 도구 설명과 오류 문구는 langchain 1.7.0의 결과와 맞춰 봤어요(2026-12-22)",
+ "cells": [
+  {
+   "id": "r2a",
+   "chain": "loop",
+   "code": "# 모델 대신 질문의 낱말만 보고 답하는 가짜예요. 루프는 raw_loop.py와 같아요.\nPRICES = {\"아메리카노\": 4000, \"라떼\": 4500, \"레몬 에이드\": 5000}\nHOURS = {\"평일\": \"오전 8시부터 오후 9시까지\", \"주말\": \"오전 10시부터 오후 8시까지\"}\n\ndef get_price(menu):\n    return f\"{menu}은(는) {PRICES[menu]}원이에요.\"\n\ndef get_hours(day):\n    return HOURS[day]\n\nTOOLS = {\"get_price\": get_price, \"get_hours\": get_hours}\n\ndef fake_model(messages):\n    results = [m[\"content\"] for m in messages if m[\"type\"] == \"tool\"]\n    if results:  # 도구 결과를 받았으면 최종 답이에요\n        return {\"type\": \"ai\", \"content\": \" \".join(results), \"tool_calls\": []}\n    question = messages[0][\"content\"]\n    calls = [(\"get_price\", menu) for menu in PRICES if menu in question]\n    calls += [(\"get_hours\", day) for day in HOURS if day in question]\n    return {\"type\": \"ai\", \"content\": \"\" if calls else \"무엇을 도와드릴까요?\", \"tool_calls\": calls}\n\ndef run(question):\n    messages = [{\"type\": \"human\", \"content\": question}]\n    while True:\n        reply = fake_model(messages)\n        messages.append(reply)\n        if not reply[\"tool_calls\"]:\n            return messages\n        for name, value in reply[\"tool_calls\"]:\n            messages.append({\"type\": \"tool\", \"content\": TOOLS[name](value)})\n\n# 질문에 메뉴를 하나 더 넣거나 모두 빼 보세요. 몇 줄이 될지 먼저 맞혀 봐요\nfor m in run(\"주말에는 몇 시까지 해요? 라떼 가격도요.\"):\n    print(f\"[{m['type']}]\", m[\"content\"] or m[\"tool_calls\"])",
+   "expect": [
+    "[human] 주말에는 몇 시까지 해요? 라떼 가격도요.",
+    "[ai] [('get_price', '라떼'), ('get_hours', '주말')]",
+    "[tool] 라떼은(는) 4500원이에요.",
+    "[tool] 오전 10시부터 오후 8시까지",
+    "[ai] 라떼은(는) 4500원이에요. 오전 10시부터 오후 8시까지"
+   ],
+   "page": 6,
+   "title": "질문을 바꿔 메시지가 쌓이는 순서를 봐요",
+   "part": "2. 같은 일, 두 코드"
+  },
+  {
+   "id": "r3a",
+   "chain": "desc",
+   "code": "import inspect, json\n\nKINDS = {str: \"string\", int: \"integer\", float: \"number\", bool: \"boolean\"}\n\ndef describe(func):\n    \"\"\"LangChain처럼 함수 이름, docstring, 타입 힌트로 도구 설명을 만들어요.\"\"\"\n    lines = [line.strip() for line in inspect.getdoc(func).split(\"\\n\")]\n    notes = dict(line.split(\": \", 1) for line in lines if \": \" in line)\n    params = inspect.signature(func).parameters\n    for name in notes:\n        if name not in params:\n            raise ValueError(f\"Arg {name} in docstring not found in function signature.\")\n    properties = {}\n    for name, param in params.items():\n        properties[name] = {\"description\": notes[name]} if name in notes else {}\n        properties[name][\"type\"] = KINDS[param.annotation]\n    return {\"name\": func.__name__, \"description\": lines[0], \"properties\": properties}\n\ndef find_seat(people: int, window: bool) -> str:\n    \"\"\"빈자리를 찾아 자리 번호를 알려 줘요.\n\n    Args:\n        people: 앉을 사람 수\n        window: 창가면 True\n    \"\"\"\n\n# docstring이나 타입 힌트를 바꾸고, 모델이 읽는 글이 어떻게 달라지는지 봐요\nprint(json.dumps(describe(find_seat), ensure_ascii=False, indent=2))",
+   "expect": [
+    "{",
+    "  \"name\": \"find_seat\",",
+    "  \"description\": \"빈자리를 찾아 자리 번호를 알려 줘요.\",",
+    "  \"properties\": {",
+    "    \"people\": {",
+    "      \"description\": \"앉을 사람 수\",",
+    "      \"type\": \"integer\"",
+    "    },",
+    "    \"window\": {",
+    "      \"description\": \"창가면 True\",",
+    "      \"type\": \"boolean\"",
+    "    }",
+    "  }",
+    "}"
+   ],
+   "page": 10,
+   "title": "함수를 고쳐 모델이 읽는 도구 설명을 바꿔요",
+   "part": "3. 대신해 주는 것"
+  },
+  {
+   "id": "r3b",
+   "chain": "desc",
+   "code": "# describe()는 앞 칸의 것을 써요\ndef place_order(menu: str, qty: str) -> str:\n    \"\"\"주문을 받아 저장해요.\n\n    Args:\n        menu: 메뉴 이름\n        count: 잔 수. 1부터 20까지예요.\n    \"\"\"\n\nprint(json.dumps(describe(place_order), ensure_ascii=False, indent=2))",
+   "expect": [
+    "{",
+    "  \"name\": \"place_order\",",
+    "  \"description\": \"주문을 받아 저장해요.\",",
+    "  \"properties\": {",
+    "    \"menu\": {",
+    "      \"description\": \"메뉴 이름\",",
+    "      \"type\": \"string\"",
+    "    },",
+    "    \"qty\": {",
+    "      \"description\": \"잔 수. 1부터 20까지예요.\",",
+    "      \"type\": \"integer\"",
+    "    }",
+    "  }",
+    "}"
+   ],
+   "page": 10,
+   "title": "설명이 안 만들어지는 함수 고치기",
+   "part": "3. 대신해 주는 것",
+   "diff": "고쳐 보는 칸이에요. 그대로 실행하면 LangChain에서 나는 것과 같은 오류가 나요. Args에 적은 이름을 인자 이름 qty에 맞추고, 잔 수가 모델에게 integer로 보이게 타입 힌트도 고쳐 보세요."
+  },
+  {
+   "id": "r4a",
+   "chain": "count",
+   "code": "def count_calls(steps):\n    \"\"\"steps의 숫자는 모델이 그때 고른 도구 수예요. 0이면 최종 답이에요.\"\"\"\n    kinds = [\"human\"]\n    for n, tools in enumerate(steps, start=1):\n        print(f\"모델 호출 {n}: [{', '.join(kinds)}]\")\n        kinds += [\"ai\"] + [\"tool\"] * tools\n\nprint(\"도구 두 개를 한꺼번에\")\ncount_calls([2, 0])\nprint(\"도구 두 개를 하나씩 차례로\")\ncount_calls([1, 1, 0])  # 숫자를 바꿔 보세요",
+   "expect": [
+    "도구 두 개를 한꺼번에",
+    "모델 호출 1: [human]",
+    "모델 호출 2: [human, ai, tool, tool]",
+    "도구 두 개를 하나씩 차례로",
+    "모델 호출 1: [human]",
+    "모델 호출 2: [human, ai, tool]",
+    "모델 호출 3: [human, ai, tool, ai, tool]"
+   ],
+   "page": 14,
+   "title": "도구를 고르는 방식에 따라 모델 호출 수를 세요",
+   "part": "4. 가려지는 것"
+  },
+  {
+   "id": "r4b",
+   "chain": "loop",
+   "code": "# TOOLS와 두 함수는 이 강의 첫 칸의 것을 써요\nNO_TOOL = \"없는 도구예요. 쓸 수 있는 도구는 \" + \", \".join(TOOLS) + \"예요.\"\n\ndef call_tool(name, value):\n    return TOOLS[name](value)  # 이 줄을 고쳐요\n\nfor name, value in [(\"get_price\", \"라떼\"), (\"get_weather\", \"서울\"), (\"get_hours\", \"주말\")]:\n    print(\"[tool]\", call_tool(name, value))",
+   "expect": [
+    "[tool] 라떼은(는) 4500원이에요.",
+    "[tool] 없는 도구예요. 쓸 수 있는 도구는 get_price, get_hours예요.",
+    "[tool] 오전 10시부터 오후 8시까지"
+   ],
+   "page": 15,
+   "title": "없는 도구가 와도 멈추지 않게 고치기",
+   "part": "4. 가려지는 것",
+   "diff": "고쳐 보는 칸이에요. 모델이 없는 get_weather를 고르면 KeyError로 멈춰요. 이때는 NO_TOOL을 돌려줘서 세 줄이 모두 찍히게 해 보세요."
+  },
+  {
+   "id": "r6a",
+   "chain": "old",
+   "code": "OLD_NAMES = [\"langchain.chains\", \"langchain.llms\"]  # 이름을 더 넣어요\n\nexamples = [\n    \"from langchain.chains import RetrievalQA\",\n    \"from langchain.agents import create_agent\",\n    \"from langchain.agents import AgentExecutor\",\n    \"chain = LLMChain(llm=llm, prompt=prompt)\",\n    \"from langchain.messages import HumanMessage\",\n]\nfor line in examples:\n    old = any(name in line for name in OLD_NAMES)\n    print(\"1.0 전\" if old else \"1.0 뒤\", line)",
+   "expect": [
+    "1.0 전 from langchain.chains import RetrievalQA",
+    "1.0 뒤 from langchain.agents import create_agent",
+    "1.0 전 from langchain.agents import AgentExecutor",
+    "1.0 전 chain = LLMChain(llm=llm, prompt=prompt)",
+    "1.0 뒤 from langchain.messages import HumanMessage"
+   ],
+   "page": 21,
+   "title": "1.0 전 예제를 골라내는 이름 채우기",
+   "part": "6. 1.0에서 바뀐 것",
+   "diff": "고쳐 보는 칸이에요. 셋째와 넷째 줄도 1.0 전 예제인데 1.0 뒤로 나와요. OLD_NAMES에 이름 두 개를 더 넣어 보세요. 둘째 줄은 1.0 뒤로 남아야 해요."
+  }
+ ]
+}

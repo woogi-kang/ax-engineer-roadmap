@@ -51,6 +51,7 @@ def classify_ticket(
        ``RESPONSE_JSON_SCHEMA``, and ``timeout_s``.
     3. Handle ``resp.error`` and ``resp.refused`` by returning fail-closed ``검토``
        with ``fallback_reason="provider_error"`` or ``"model_refusal"``.
+       For errors, also pass ``fallback_detail=resp.error`` so the eval report can show it.
     4. Parse JSON strictly (check required keys, no extra keys, valid label enum,
        non-empty string evidence, numeric confidence in [0.0, 1.0]).
        On failure, return ``schema_valid=False`` and ``fallback_reason="invalid_json"``.

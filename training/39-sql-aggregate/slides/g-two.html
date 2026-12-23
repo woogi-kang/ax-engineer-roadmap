@@ -43,5 +43,5 @@
 <p data-build-in="pop order 2" style="position:absolute;left:1449px;top:474px;height:31px;padding:0 13px;border-radius:8px;background:#B26A00;font-family:'Noto Sans KR', Arial, sans-serif;font-size:19px;font-weight:700;line-height:31px;color:#FFFFFF;white-space:nowrap">9월 안에서 다시 나뉘어요</p>
 <div data-build-in="spot-off order 3" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
 <p data-build-in="rise order 3" style="position:absolute;left:96px;top:900px;width:1728px;font-size:26px;font-weight:700;line-height:1.45;color:#1D2330;text-align:left"><span style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-weight:700;color:#B26A00;white-space:nowrap">GROUP BY enroll_month, status</span>는 월이 같고 상태도 같은 줄만 한 묶음이에요. 9월 완료와 9월 취소는 다른 묶음이에요.</p>
-<aside>GROUP BY 뒤에 열을 두 개 적을 수 있어요. 그러면 두 값이 모두 같은 줄끼리 묶여요. 왼쪽 강좌 11번의 6줄을 월과 상태로 묶으면 다섯 묶음이에요. 9월 완료, 9월 취소, 10월 완료, 10월 취소, 11월 신청이에요. 11월 신청 2줄만 한 묶음이 됐어요. 오른쪽은 수업 코드로 신청 전체를 월과 상태로 묶은 결과예요. 9월이 완료 58건, 취소 6건으로 다시 나뉘었어요. psql 화면은 tools/demo.py로 실제 postgres:18 컨테이너에서 실행한 결과예요.</aside>
+<aside>GROUP BY 뒤에 열을 두 개 적을 수 있어요. 그러면 두 값이 모두 같은 줄끼리 묶여요. 왼쪽 강좌 11번의 6줄을 월과 상태로 묶으면 다섯 묶음이에요. 9월 완료, 9월 취소, 10월 완료, 10월 취소, 11월 신청이에요. 11월 신청 2줄만 한 묶음이 됐어요. 오른쪽은 신청 전체를 월과 상태로 묶은 결과예요. 9월이 완료 58건, 취소 6건으로 다시 나뉘었어요. psql 화면은 tools/demo.py로 실제 postgres:18 컨테이너에서 실행한 결과예요.</aside>
 </section>

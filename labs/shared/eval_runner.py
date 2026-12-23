@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import math
+from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable
@@ -34,6 +35,7 @@ class ClassificationOutcome:
     fallback_reason: str | None  # None when normal, else e.g. "invalid_json", "ungrounded_evidence", "timeout"
     latency_ms: float
     cost_usd: float
+    fallback_detail: str | None = None  # Upstream error text, when there is one
 
 
 @dataclass(frozen=True)
@@ -64,6 +66,7 @@ class EvalReport:
     estimated_agent_minutes: float
     baseline_agent_minutes: float
     failures: list[dict[str, str]] = field(default_factory=list)
+    fallback_reasons: dict[str, int] = field(default_factory=dict)  # "reason: detail" -> count
 
     @property
     def total_auto_guide(self) -> int:
@@ -153,6 +156,7 @@ def run_eval(
     latencies: list[float] = []
     total_cost = 0.0
     failures: list[dict[str, str]] = []
+    fallback_reasons: Counter[str] = Counter()
 
     for ticket in tickets:
         out = classify_fn(ticket)
@@ -164,6 +168,10 @@ def run_eval(
             grounded_ok += 1
         if out.fallback_reason is not None:
             fallbacks += 1
+            reason = out.fallback_reason
+            if out.fallback_detail:
+                reason = f"{reason}: {out.fallback_detail}"
+            fallback_reasons[reason] += 1
 
         if out.predicted_label == "안내" and ticket.expected_label == "안내":
             true_auto += 1
@@ -203,4 +211,5 @@ def run_eval(
         estimated_agent_minutes=round(agent_minutes, 1),
         baseline_agent_minutes=round(baseline_minutes, 1),
         failures=failures,
+        fallback_reasons=dict(fallback_reasons.most_common()),
     )

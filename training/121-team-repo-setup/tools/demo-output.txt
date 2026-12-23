@@ -208,7 +208,7 @@ $ [kim ~/practice/cafe-app] git status --short -uall
 $ [kim ~/practice/cafe-app] git add .
 [rc=0]
 $ [kim ~/practice/cafe-app] git commit -m "chore: 팀 프로젝트 첫 세팅"
-[main (root-commit) 9ae01b1] chore: 팀 프로젝트 첫 세팅
+[main (root-commit) 050759e] chore: 팀 프로젝트 첫 세팅
  8 files changed, 56 insertions(+)
  create mode 100644 .env.example
  create mode 100644 .github/pull_request_template.md
@@ -230,7 +230,7 @@ To https://github.com/kim/cafe-app.git
  * [new branch]      main -> main
 [rc=0]
 $ [kim ~/practice/cafe-app] git log --oneline origin/main
-9ae01b1 chore: 팀 프로젝트 첫 세팅
+050759e chore: 팀 프로젝트 첫 세팅
 [rc=0]
 == protect: main now needs a pull request with one approval
 $ [lee ~/practice] git clone https://github.com/kim/cafe-app.git
@@ -257,7 +257,7 @@ $ [lee ~/practice/cafe-app] echo 'export default function Menu() { return <h1>�
 $ [lee ~/practice/cafe-app] git add app/menu.tsx
 [rc=0]
 $ [lee ~/practice/cafe-app] git commit -m "feat: 메뉴 페이지 추가"
-[main db0e055] feat: 메뉴 페이지 추가
+[main 8055413] feat: 메뉴 페이지 추가
  1 file changed, 1 insertion(+)
  create mode 100644 app/menu.tsx
 [rc=0]
@@ -272,7 +272,7 @@ error: failed to push some refs to 'https://github.com/kim/cafe-app.git'
 $ [lee ~/practice/cafe-app] git branch feature/lee-menu
 [rc=0]
 $ [lee ~/practice/cafe-app] git reset --hard HEAD~1
-HEAD is now at 9ae01b1 chore: 팀 프로젝트 첫 세팅
+HEAD is now at 050759e chore: 팀 프로젝트 첫 세팅
 [rc=0]
 $ [lee ~/practice/cafe-app] git checkout feature/lee-menu
 Switched to branch 'feature/lee-menu'
@@ -282,8 +282,8 @@ To https://github.com/kim/cafe-app.git
  * [new branch]      feature/lee-menu -> feature/lee-menu
 [rc=0]
 $ [lee ~/practice/cafe-app] git log --oneline
-db0e055 feat: 메뉴 페이지 추가
-9ae01b1 chore: 팀 프로젝트 첫 세팅
+8055413 feat: 메뉴 페이지 추가
+050759e chore: 팀 프로젝트 첫 세팅
 [rc=0]
 == new-env: park adds a value the app needs
 $ [park ~/practice/cafe-app] git checkout -b feature/park-menu-api
@@ -307,7 +307,7 @@ index 6dbfc5d..46ac29f 100644
 $ [park ~/practice/cafe-app] git add .env.example
 [rc=0]
 $ [park ~/practice/cafe-app] git commit -m "chore: .env.example에 MENU_API_URL 추가"
-[feature/park-menu-api f38d0b2] chore: .env.example에 MENU_API_URL 추가
+[feature/park-menu-api 21a174d] chore: .env.example에 MENU_API_URL 추가
  1 file changed, 3 insertions(+)
 [rc=0]
 == readme-first: the repo was made on GitHub with a README

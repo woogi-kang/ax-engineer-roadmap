@@ -13,7 +13,13 @@
             "`git diff`는 GitHub에 올린 파일만 보여 줘요"
           ],
           "answer": 1,
-          "explain": "`git status`는 어느 파일이 바뀌었는지만 알려 줘요. 그 안의 어느 줄이 어떻게 바뀌었는지는 `git diff`가 `-`와 `+`로 보여 줘요.",
+          "notes": [
+            "거꾸로예요. `git status`에는 `modified:   login.md`처럼 파일 이름만 나와요.",
+            "",
+            "`git status`에는 파일 안의 내용이 나오지 않아요.",
+            "둘 다 내 컴퓨터 안에서 비교해요. GitHub은 보지 않아요."
+          ],
+          "explain": "`git status`로 어느 파일이 바뀌었는지 보고, 그 안의 어느 줄이 바뀌었는지는 `git diff`로 봐요. `-`는 지운 줄, `+`는 넣은 줄이에요.",
           "page": 3
         },
         {
@@ -21,12 +27,38 @@
           "q": "`git diff --staged`는 어느 두 칸을 비교하나요?",
           "choices": [
             "① 작업 폴더와 ② 대기실",
-            "① 작업 폴더와 ④ 원격 저장소",
+            "① 작업 폴더와 ④ GitHub",
             "② 대기실과 ③ 마지막 커밋",
             "두 브랜치의 마지막 커밋"
           ],
           "answer": 2,
-          "explain": "`git diff`는 ① 작업 폴더와 ② 대기실을, `git diff --staged`는 ② 대기실과 ③ 마지막 커밋을 비교해요. `--cached`라고 써도 같아요.",
+          "notes": [
+            "옵션 없는 `git diff`가 비교하는 두 칸이에요.",
+            "`git diff`는 GitHub까지 가지 않아요. 내 컴퓨터 안의 칸만 비교해요.",
+            "",
+            "`git diff main feature/login`처럼 브랜치 이름을 두 개 적을 때예요."
+          ],
+          "explain": "`git diff --staged`는 commit하면 들어갈 내용을 보여 줘요. 그래서 커밋을 기다리는 대기실과 마지막 커밋을 비교해요. `--cached`라고 써도 같아요.",
+          "page": 4
+        },
+        {
+          "id": "w3",
+          "q": "`git status`가 아래처럼 나왔어요. 옵션 없이 `git diff`를 치면 어느 파일의 줄이 나오나요?",
+          "code": "Changes to be committed:\n        modified:   menu.md\n\nChanges not staged for commit:\n        modified:   price.md",
+          "choices": [
+            "price.md만",
+            "menu.md만",
+            "menu.md와 price.md",
+            "아무것도 안 나와요"
+          ],
+          "answer": 0,
+          "notes": [
+            "",
+            "menu.md는 이미 대기실에 있고 그 뒤에 고치지 않았어요. `git diff --staged`로 봐요.",
+            "`git diff` 하나로 둘 다 보이지 않아요. 대기실에 올린 것은 `--staged`로 따로 봐요.",
+            "두 파일을 다 add했을 때 그래요. price.md는 아직 add 전이에요."
+          ],
+          "explain": "`Changes not staged for commit:` 아래가 작업 폴더에만 있는 변경이에요. `git diff`는 작업 폴더와 대기실을 비교해서 이쪽만 보여 줘요.",
           "page": 4
         }
       ]
@@ -36,42 +68,60 @@
       "questions": [
         {
           "id": "d1",
-          "q": "`git diff` 출력에서 줄 맨 앞의 `-`와 `+`는 무슨 뜻인가요?",
-          "code": "-비밀번호\n+비밀번호 (8자 이상)\n+로그인 버튼",
+          "q": "가격표를 고치고 `git diff`를 봤어요. 무엇을 고쳤나요?",
+          "code": " 아메리카노 4000원\n-라떼 4500원\n+라떼 4800원\n+바닐라라떼 5200원",
           "choices": [
-            "`-`는 지운 줄, `+`는 넣은 줄이에요",
-            "`-`는 넣은 줄, `+`는 지운 줄이에요",
-            "`-`는 오류가 난 줄, `+`는 고친 줄이에요",
-            "파일 안에 실제로 적힌 글자예요"
+            "라떼 값을 내리고 바닐라라떼를 지웠어요",
+            "아메리카노 줄을 새로 넣었어요",
+            "메뉴 세 줄을 모두 새로 넣었어요",
+            "라떼 값을 올리고 바닐라라떼를 넣었어요"
           ],
-          "answer": 0,
-          "explain": "줄 맨 앞의 기호 한 칸은 파일 내용이 아니라 diff가 붙인 표시예요. 한 줄을 고치면 예전 줄을 지운 `-` 한 줄과 새 줄을 넣은 `+` 한 줄이 짝으로 나와요.",
+          "answer": 3,
+          "notes": [
+            "`-`가 예전 줄이고 `+`가 지금 줄이에요. 기호를 거꾸로 읽었어요.",
+            "앞이 빈칸인 줄은 그대로인 줄이에요. 어디쯤인지 알려 주려고 같이 나와요.",
+            "`+`가 붙은 줄은 두 개뿐이에요.",
+            ""
+          ],
+          "explain": "한 줄을 고치면 예전 줄 `-` 하나와 새 줄 `+` 하나가 짝으로 나와요. 짝이 없는 `+` 줄은 새로 넣은 줄이에요.",
           "page": 6
         },
         {
           "id": "d2",
-          "q": "`@@ -1,3 +1,4 @@`에서 `+1,4`는 무슨 뜻인가요?",
+          "q": "`git diff`에 `@@ -12,8 +12,6 @@`이 나왔어요. 이 부분에서 파일은 어떻게 됐나요?",
           "choices": [
-            "1번 커밋에서 4줄을 고쳤어요",
-            "예전 파일의 1번째 줄부터 4줄이에요",
-            "줄이 1개 지워지고 4개 생겼어요",
-            "지금 파일의 1번째 줄부터 4줄이에요"
+            "8줄이 지워지고 6줄이 생겼어요",
+            "두 줄이 줄었어요",
+            "두 줄이 늘었어요",
+            "12번째 줄만 바뀌었어요"
           ],
-          "answer": 3,
-          "explain": "`-1,3`은 예전 파일의 1번째 줄부터 3줄, `+1,4`는 지금 파일의 1번째 줄부터 4줄을 보여 준다는 뜻이에요. 줄이 하나 늘어서 3이 4가 됐어요.",
+          "answer": 1,
+          "notes": [
+            "숫자는 바뀐 줄 수가 아니에요. 바뀐 곳의 앞뒤 줄까지 합쳐서 보여 주는 줄 수예요.",
+            "",
+            "`-` 뒤가 예전, `+` 뒤가 지금이에요. 8줄이던 곳이 6줄이 됐어요.",
+            "12는 보여 주기 시작하는 줄 번호예요. 바뀐 줄은 그 아래 어딘가에 있어요."
+          ],
+          "explain": "`-12,8`은 예전 파일의 12번째 줄부터 8줄, `+12,6`은 지금 파일의 12번째 줄부터 6줄이라는 뜻이에요. 같은 자리가 8줄에서 6줄이 됐으니 두 줄이 줄었어요.",
           "page": 7
         },
         {
           "id": "d3",
           "q": "`login.md`를 고친 뒤 `git add login.md`를 하고 `git diff`를 쳤더니 아무것도 안 나와요. 왜 그런가요?",
           "choices": [
-            "고친 내용이 지워졌어요",
             "작업 폴더와 대기실이 같아졌어요",
+            "고친 내용이 지워졌어요",
             "`git diff`는 한 번만 볼 수 있어요",
             "add하면 바로 커밋돼요"
           ],
-          "answer": 1,
-          "explain": "`git diff`는 ① 작업 폴더와 ② 대기실을 비교해요. add로 고친 내용이 대기실로 옮겨 가서 두 칸이 똑같아졌어요. 커밋될 내용은 `git diff --staged`로 봐요.",
+          "answer": 0,
+          "notes": [
+            "",
+            "파일을 열어 보면 고친 그대로 있어요. add는 내용을 지우지 않아요.",
+            "몇 번이든 칠 수 있어요. 비교할 두 칸이 같으면 빈 화면이 나올 뿐이에요.",
+            "add는 대기실에 올리기만 해요. 커밋은 `git commit`을 쳐야 생겨요."
+          ],
+          "explain": "`git diff`는 작업 폴더와 대기실을 비교해요. add로 고친 내용이 대기실에도 올라가서 두 칸이 똑같아졌어요. 커밋될 내용은 `git diff --staged`로 봐요.",
           "page": 8
         }
       ]
@@ -81,28 +131,41 @@
       "questions": [
         {
           "id": "s1",
-          "q": "add한 뒤에 커밋 메시지를 쓰기 전, 지금 commit하면 들어갈 줄을 보려면 무엇을 치나요?",
+          "q": "add한 뒤 커밋 메시지를 쓰기 전이에요. 지금 commit하면 들어갈 줄을 보려면 무엇을 치나요?",
           "choices": [
             "`git diff`",
             "`git show`",
             "`git diff --staged`",
-            "`git status`"
+            "`git log --oneline`"
           ],
           "answer": 2,
-          "explain": "`git diff --staged`는 대기실과 마지막 커밋을 비교해서 지금 commit하면 들어갈 내용을 보여 줘요.",
+          "notes": [
+            "add하지 않은 줄만 보여 줘요. 다 add했으면 빈 화면이에요.",
+            "이미 만든 마지막 커밋을 보여 줘요. 아직 커밋하지 않은 내용은 나오지 않아요.",
+            "",
+            "이미 만든 커밋의 번호와 메시지만 나와요."
+          ],
+          "explain": "`git diff --staged`는 대기실과 마지막 커밋을 비교해서 지금 commit하면 들어갈 줄을 보여 줘요.",
           "page": 9
         },
         {
           "id": "s2",
-          "q": "`git add login.md` 뒤에 `echo \"아이디 저장\" >> login.md`로 한 줄을 더 적었어요. 지금 바로 commit하면 어떻게 되나요?",
+          "q": "README.md를 고치고 두 비교를 봤더니 아래처럼 나왔어요. 지금 바로 commit하면 어느 줄이 들어가나요?",
+          "code": "$ git diff\n+문의는 카운터\n$ git diff --staged\n+영업시간 9시부터",
           "choices": [
-            "`아이디 저장` 줄은 빠지고 add할 때의 모습만 들어가요",
-            "`아이디 저장` 줄까지 모두 들어가요",
-            "오류가 나서 커밋이 안 돼요",
-            "`login.md`가 대기실에서 빠져요"
+            "`문의는 카운터`",
+            "`영업시간 9시부터`",
+            "두 줄 모두",
+            "한 줄도 안 들어가요"
           ],
-          "answer": 0,
-          "explain": "`git diff --staged`에 `아이디 저장` 줄이 없으니 지금 commit하면 그 줄은 빠져요. 한 번 더 `git add`를 해야 해요.",
+          "answer": 1,
+          "notes": [
+            "`git diff`에만 나온 줄이에요. add한 뒤에 적어서 대기실에 없어요.",
+            "",
+            "커밋은 대기실에 있는 모습만 기록해요. 뒤에 적은 줄까지 넣으려면 한 번 더 add해요.",
+            "`--staged`에 나온 줄이 있으니 커밋할 내용이 있어요."
+          ],
+          "explain": "commit하면 들어가는 것은 `git diff --staged`에 나온 줄이에요. 커밋하기 전에 두 비교를 다 보면 add를 빠뜨린 줄을 찾을 수 있어요.",
           "page": 11
         },
         {
@@ -115,7 +178,13 @@
             "diff의 `+` 줄 3개와 `-` 줄 1개"
           ],
           "answer": 3,
-          "explain": "`3 insertions(+), 1 deletion(-)`은 diff의 `+` 줄 3개, `-` 줄 1개와 같은 숫자예요. 커밋하고 나면 `git diff`와 `git diff --staged` 모두 빈 화면이에요.",
+          "notes": [
+            "커밋과 push 횟수는 이 줄에 나오지 않아요. 방금 만든 커밋 하나의 이야기예요.",
+            "파일 수는 맨 앞의 `1 file changed`예요.",
+            "`@@`의 숫자는 줄 위치와 보여 주는 줄 수예요.",
+            ""
+          ],
+          "explain": "insertion은 넣은 줄, deletion은 지운 줄이에요. diff에서 센 `+` 줄과 `-` 줄의 수와 같아요.",
           "page": 12
         }
       ]
@@ -127,12 +196,18 @@
           "id": "b1",
           "q": "번호 없이 `git show`만 치면 무엇을 보여 주나요?",
           "choices": [
-            "지금 브랜치의 마지막 커밋 정보와 바로 전 커밋과 비교한 diff",
+            "지금 브랜치의 마지막 커밋이 바꾼 것",
             "아직 add하지 않은 고친 줄",
-            "모든 커밋의 메시지 목록",
-            "GitHub에 올린 마지막 커밋"
+            "지금까지 한 모든 커밋의 메시지 목록",
+            "GitHub에 올린 마지막 커밋이 바꾼 것"
           ],
           "answer": 0,
+          "notes": [
+            "",
+            "`git diff`가 보여 주는 것이에요.",
+            "`git log --oneline`이 보여 주는 것이에요.",
+            "push했는지와는 상관없어요. 내 컴퓨터의 마지막 커밋을 보여 줘요."
+          ],
           "explain": "`git show`는 커밋 하나를 열어서 위에는 커밋 정보, 아래에는 바로 전 커밋과 비교한 diff를 보여 줘요. 다른 커밋은 `git show e12ffc2`처럼 번호를 붙여요.",
           "page": 13
         },
@@ -140,14 +215,40 @@
           "id": "b2",
           "q": "main에 서 있고 `feature/login`을 merge하기 전에, main에 들어올 변경을 미리 보려고 해요. 어떻게 치나요?",
           "choices": [
-            "`git diff feature/login main`",
+            "`git diff feature/login...main`",
             "`git diff --staged feature/login`",
-            "`git diff main feature/login`",
+            "`git diff main...feature/login`",
             "`git show feature/login main`"
           ],
           "answer": 2,
-          "explain": "`git diff A B`는 A를 B로 만들려면 무엇을 바꿔야 하는지 보여 줘요. merge 전에는 받을 쪽 main을 앞에 써요. 순서를 바꾸면 `+`와 `-`가 뒤집혀요.",
+          "notes": [
+            "점 세 개는 뒤에 쓴 쪽에서 바뀐 것을 보여 줘요. 이렇게 치면 main에서 바뀐 것이 나와요.",
+            "대기실과 feature/login을 비교해요. 갈라진 뒤에 바뀐 것만 골라 주지 않아요.",
+            "",
+            "두 브랜치의 마지막 커밋을 하나씩 보여 줄 뿐, 둘을 비교하지 않아요."
+          ],
+          "explain": "점 세 개는 두 브랜치가 갈라진 뒤 뒤에 쓴 feature/login에서 바뀐 것만 보여 줘요. merge 전에는 받을 쪽 main을 앞에 써요.",
           "page": 15
+        },
+        {
+          "id": "b3",
+          "q": "main에서 feature/menu를 merge하기 전에 두 가지로 비교했어요. merge하면 main의 파일은 어떻게 되나요?",
+          "code": "$ git diff --stat main...feature/menu\n menu.md | 2 ++\n$ git diff --stat main feature/menu\n hours.md | 4 ----\n menu.md  | 2 ++",
+          "choices": [
+            "hours.md가 지워져요",
+            "hours.md에 네 줄이 더 들어와요",
+            "아무것도 안 바뀌어요",
+            "menu.md에 두 줄이 들어와요"
+          ],
+          "answer": 3,
+          "notes": [
+            "hours.md는 갈라진 뒤 main에서 만든 파일이라 feature/menu에 없을 뿐이에요. merge가 지우지 않아요.",
+            "`-` 네 개는 main에만 있는 줄이에요. 이미 main에 있어서 들어올 것이 없어요.",
+            "점 세 개로 비교한 결과에 menu.md 두 줄이 있어요. 그만큼 들어와요.",
+            ""
+          ],
+          "explain": "merge로 들어올 변경은 점 세 개로 비교한 쪽이에요. 띄어 쓰면 두 브랜치의 지금 모습을 그대로 비교해서 main에서만 바뀐 것도 섞여 나와요.",
+          "page": 16
         }
       ]
     },
@@ -159,26 +260,39 @@
           "q": "`.env`를 GitHub에 올리면 안 되는 까닭은 무엇인가요?",
           "choices": [
             "파일이 너무 커서 push가 실패해요",
-            "API 키 같은 비밀 값이 들어 있어서 누구나 볼 수 있게 돼요",
+            "API 키 같은 비밀 값이 드러나요",
             "Git이 `.env`를 읽지 못해서 오류가 나요",
-            "팀원의 `.env`와 충돌이 나요"
+            "팀원의 `.env`와 자주 충돌이 나요"
           ],
           "answer": 1,
-          "explain": "`.env`는 API 키 같은 비밀 값을 적어 두는 파일이에요. GitHub에 올라간 키는 누구나 볼 수 있고, 지워도 기록에 남아서 키를 새로 발급받아야 해요.",
-          "page": 16
+          "notes": [
+            "몇 줄짜리 글 파일이라 크기는 문제가 아니에요.",
+            "",
+            "Git은 이 파일도 잘 읽어요. 그래서 `git add .`을 치면 같이 올라가요.",
+            "충돌보다 큰 문제가 있어요. 한 번 올라간 값은 지워도 기록에 남아요."
+          ],
+          "explain": "`.env`는 비밀 값을 적어 두는 파일이에요. GitHub에 올라간 키는 다른 사람도 볼 수 있고, 지워도 기록에 남아서 키를 새로 발급받아야 해요.",
+          "page": 17
         },
         {
           "id": "g2",
-          "q": "`.gitignore`에 적는 규칙으로 맞는 것은 무엇인가요?",
+          "q": "`.gitignore`를 아래처럼 적었어요. 새로 만든 파일 `run.log`, `temp/a.txt`, `notes.md` 가운데 `git status`에 나오는 것은 무엇인가요?",
+          "code": "*.log\ntemp/\n#notes.md",
           "choices": [
-            "한 줄에 여러 이름을 쉼표로 적어요",
-            "`.gitignore`에 적으면 그 파일이 폴더에서 지워져요",
-            "`.gitignore`는 커밋하지 않고 나만 써요",
-            "끝에 `/`를 붙이면 폴더, `*`는 아무 글자, `#`으로 시작하면 메모 줄이에요"
+            "`run.log`",
+            "`temp/a.txt`",
+            "`notes.md`",
+            "셋 다 안 나와요"
           ],
-          "answer": 3,
-          "explain": "한 줄에 하나씩 적고, 끝에 `/`는 폴더, `*`는 아무 글자, `#`은 메모예요. 파일 자체는 지워지지 않고 Git만 못 본 척해요. `.gitignore`는 커밋해서 팀원도 같은 규칙을 써요.",
-          "page": 18
+          "answer": 2,
+          "notes": [
+            "`*.log`에 걸려요. `*`는 아무 글자라서 run도 들어가요.",
+            "끝에 `/`가 붙은 temp/는 폴더 전체를 뜻해요. 안에 있는 파일도 빠져요.",
+            "",
+            "셋째 줄은 규칙이 아니에요. `#`으로 시작하면 메모라서 Git이 읽지 않아요."
+          ],
+          "explain": "`#notes.md`는 메모 줄이라 아무 파일도 가리지 않아요. 그래서 notes.md만 Untracked로 나와요.",
+          "page": 19
         }
       ]
     },
@@ -187,42 +301,61 @@
       "questions": [
         {
           "id": "t1",
-          "q": "`git status`를 봤더니 `nothing to commit`이에요. 방금 한 커밋이 무엇을 바꿨는지 보려면 무엇을 치나요?",
+          "q": "cart.md를 고쳤는데 `git diff`가 빈 화면이에요. `git status`는 아래처럼 나와요. 고친 줄을 보려면 무엇을 치나요?",
+          "code": "On branch main\nChanges to be committed:\n        modified:   cart.md",
           "choices": [
-            "`git diff`",
             "`git diff --staged`",
-            "`git add .`",
-            "`git show`"
+            "`git show`",
+            "`git add cart.md`",
+            "`git diff cart.md`"
           ],
-          "answer": 3,
-          "explain": "빨간 글씨면 `git diff`, 초록 글씨면 `git diff --staged`, 깨끗하면 `git show`를 써요. `git show`는 마지막 커밋과 바로 전 커밋을 비교해요.",
-          "page": 19
+          "answer": 0,
+          "notes": [
+            "",
+            "마지막 커밋이 바꾼 것이 나와요. cart.md는 아직 커밋하지 않았어요.",
+            "이미 대기실에 있어요. 다시 쳐도 화면에 나오는 것은 없어요.",
+            "파일 이름을 붙여도 비교하는 두 칸은 같아요. 작업 폴더와 대기실이 같아서 또 빈 화면이에요."
+          ],
+          "explain": "`Changes to be committed:` 아래에 있으면 대기실에 있는 거예요. 초록 글씨 파일은 `git diff --staged`로 봐요.",
+          "page": 20
         },
         {
           "id": "t2",
           "q": "새로 만든 `signup.md`가 `git diff`에 안 나와요. 왜 그런가요?",
           "choices": [
-            "Untracked 파일이라 비교할 예전 모습이 없어요",
-            "`.gitignore`에 자동으로 들어갔어요",
-            "파일 이름에 영어가 들어가서예요",
-            "이미 커밋됐어요"
+            "`.gitignore`에 저절로 들어갔어요",
+            "파일에 적은 글이 너무 짧아요",
+            "이미 커밋돼서 바뀐 것이 없어요",
+            "Git이 아직 모르는 파일이에요"
           ],
-          "answer": 0,
-          "explain": "Git이 아직 모르는 파일이라 비교할 예전 모습이 없어서 `git diff`에 안 나와요. `git add 파일`을 한 뒤 `git diff --staged`로 봐요.",
-          "page": 20
+          "answer": 3,
+          "notes": [
+            "`.gitignore`는 내가 적은 이름만 가려요. 저절로 늘어나지 않아요.",
+            "한 줄만 적어도 차이는 나와요. 길이와는 상관없어요.",
+            "새로 만들고 아무 명령도 치지 않았으면 커밋되지 않아요.",
+            ""
+          ],
+          "explain": "Untracked 파일은 비교할 예전 모습이 없어서 `git diff`에 나오지 않아요. `git add signup.md`를 한 뒤 `git diff --staged`로 봐요.",
+          "page": 21
         },
         {
           "id": "t3",
-          "q": "`app.log`를 먼저 커밋한 뒤에 `.gitignore`에 `*.log`를 적었는데 `git status`에 계속 `modified: app.log`가 나와요. 내 폴더의 파일은 두고 기록 대상에서만 빼려면 무엇을 치나요?",
+          "q": "memo.txt를 이미 커밋했어요. 뒤늦게 `.gitignore`에 `memo.txt`를 적었는데 `git status`에 계속 `modified: memo.txt`가 나와요. 파일은 두고 기록에서만 빼려면 무엇을 치나요?",
           "choices": [
-            "`git diff --stat app.log`",
-            "`git rm --cached app.log`",
-            "`git show app.log`",
-            "`.gitignore`에 `app.log`를 한 번 더 적어요"
+            "`rm memo.txt`",
+            "`git rm --cached memo.txt`",
+            "`git diff --staged memo.txt`",
+            "`git add .gitignore`만 하고 커밋해요"
           ],
           "answer": 1,
-          "explain": "`.gitignore`는 Git이 아직 모르는 파일에만 통해요. `git rm --cached`는 파일은 내 폴더에 두고 Git 기록에서만 빼요. 그다음 `.gitignore`와 같이 add, commit 해요.",
-          "page": 22
+          "notes": [
+            "내 폴더의 파일까지 지워져요.",
+            "",
+            "보여 주기만 하는 명령이에요. 기록 대상은 그대로예요.",
+            "`.gitignore`는 이미 커밋한 파일에 통하지 않아서 다음에도 계속 나와요."
+          ],
+          "explain": "`git rm --cached`는 파일을 내 폴더에 두고 Git 기록에서만 빼요. 그다음 `.gitignore`와 같이 커밋하면 더는 status에 나오지 않아요.",
+          "page": 23
         }
       ]
     },
@@ -231,44 +364,63 @@
       "questions": [
         {
           "id": "r1",
-          "q": "merge 전에 `git diff main feature/login`을 쳤더니 아래처럼 나왔어요. 이대로 merge하면 어떻게 될까요?",
-          "code": "-# 로그인 페이지\n+# 로그인하기",
+          "q": "merge 전에 두 방향으로 비교했더니 아래처럼 나왔어요. main에서 `git merge feature/price`를 치면 어떻게 될까요?",
+          "code": "$ git diff main...feature/price\n+++ b/price.md\n-아메리카노 4000원\n+아메리카노 4500원\n$ git diff feature/price...main\n+++ b/hours.md\n+월요일은 쉬어요",
           "choices": [
-            "main의 제목이 저절로 지워져요",
-            "아무 일도 안 일어나요",
-            "같은 줄이 양쪽에서 달라서 충돌이 날 수 있어요",
-            "feature/login이 지워져요"
+            "충돌이 나서 멈춰요",
+            "main에서 넣은 휴무 안내가 사라져요",
+            "충돌 없이 두 변경이 다 들어가요",
+            "아메리카노 값이 4000원으로 남아요"
           ],
           "answer": 2,
-          "explain": "`-` 줄과 `+` 줄이 같은 자리의 서로 다른 제목이에요. 양쪽에서 같은 줄을 고쳤으니 merge할 때 충돌이 날 수 있어요.",
-          "page": 23
-        },
-        {
-          "id": "r2",
-          "q": "충돌을 풀고 `git add login.md`를 했어요. 커밋 전에 `git diff --staged`로 한 번 더 볼 때 확인할 것이 아닌 것은 무엇인가요?",
-          "choices": [
-            "`<<<` 같은 충돌 표시가 남지 않았나",
-            "남긴 제목이 맞나",
-            "main에 들어올 줄이 이게 다인가",
-            "GitHub에 이미 올라갔나"
+          "notes": [
+            "충돌은 같은 줄을 양쪽에서 고쳤을 때 나요. 여기서는 서로 다른 파일을 고쳤어요.",
+            "merge는 양쪽에서 바뀐 것을 모두 남겨요.",
+            "",
+            "main은 값을 고치지 않았어요. feature/price에서 고친 값이 들어와요."
           ],
-          "answer": 3,
-          "explain": "커밋 전에는 충돌 표시가 남지 않았는지, 남긴 제목이 맞는지, main에 들어올 줄이 이게 다인지 봐요. 아직 commit 전이라 GitHub과는 상관없어요.",
+          "explain": "두 비교에서 같은 줄이 겹치지 않으면 Git이 알아서 합쳐요. price.md는 feature/price의 값으로, hours.md는 main의 안내가 든 모습으로 남아요.",
           "page": 25
         },
         {
+          "id": "r2",
+          "q": "main에서 `git merge feature/price`를 하다 충돌이 나서 `git diff`를 쳤어요. feature/price에서 적은 값은 얼마인가요?",
+          "code": "++<<<<<<< HEAD\n +라떼 4800원\n++=======\n+ 라떼 5000원\n++>>>>>>> feature/price",
+          "choices": [
+            "4800원",
+            "5000원",
+            "두 값 모두 feature/price에서 적었어요",
+            "이 화면만으로는 알 수 없어요"
+          ],
+          "answer": 1,
+          "notes": [
+            "`HEAD` 아래, `=======` 위는 지금 있는 main의 줄이에요.",
+            "",
+            "충돌 표시는 두 브랜치의 줄을 하나씩 나눠 보여 줘요.",
+            "`>>>>>>>` 뒤에 브랜치 이름이 적혀 있어요. 그 위의 줄이 그 브랜치 것이에요."
+          ],
+          "explain": "`=======`를 가운데 두고 위가 지금 있는 브랜치, 아래가 가져오려는 브랜치예요. `++`로 시작하는 세 줄은 Git이 넣은 충돌 표시예요.",
+          "page": 26
+        },
+        {
           "id": "r3",
-          "q": "`login.md`와 `signup.md` 두 파일을 만들었는데 `git diff --staged --stat`이 아래처럼 나왔어요. 무엇을 해야 하나요?",
+          "q": "`login.md`를 고치고 `signup.md`를 새로 만들었어요. 커밋 전에 `git diff --staged --stat`이 아래처럼 나왔어요. 무엇을 해야 하나요?",
           "code": "$ git diff --staged --stat\n login.md | 1 +\n 1 file changed, 1 insertion(+)",
           "choices": [
-            "`git add signup.md`를 한 뒤 다시 `--stat`으로 두 파일을 확인해요",
-            "그대로 commit해요",
+            "`git add signup.md`를 치고 다시 확인해요",
+            "`git commit`을 쳐서 마무리해요",
             "`git rm --cached login.md`를 쳐요",
             "`signup.md`를 `.gitignore`에 적어요"
           ],
           "answer": 0,
-          "explain": "파일 개수가 하나뿐이라 `signup.md`가 빠졌어요. 새 파일은 `git diff`에 안 나와서 놓치기 쉬워요. add한 뒤 `--stat`으로 두 파일을 확인하고 커밋해요.",
-          "page": 26
+          "notes": [
+            "",
+            "파일이 하나뿐이라 signup.md가 빠진 채로 커밋돼요.",
+            "잘 올라간 login.md를 기록에서 빼는 명령이에요.",
+            "커밋해야 할 파일을 Git이 못 보게 돼요."
+          ],
+          "explain": "고친 파일은 둘인데 `1 file changed`예요. 새 파일은 `git diff`에 안 나와서 놓치기 쉬우니 커밋 전에 파일 수를 세어 봐요.",
+          "page": 28
         }
       ]
     }

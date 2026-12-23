@@ -56,8 +56,8 @@ o.append(ew2.tint(2, 1, 1, EFF, 0.26))
 o.append(tag(96, 200 + ew.h + ew2.h + 124, "그릴 때마다 장바구니 잔 수를 찍어요", EFF, 2, 30, lead=False))
 LG = [c for c in SH["why_log"]["console"] if c["type"] in ("log", "reload")]
 k_r = [i for i, c in enumerate(LG) if c["type"] == "reload"][0]
-before = [("info", c["text"], "App.tsx:33") for c in LG[:k_r]]
-after = [("info", c["text"], "App.tsx:33") for c in LG[k_r + 1:]]
+before = [("info", c["text"], f"App.tsx:{i_cl + 1}") for c in LG[:k_r]]
+after = [("info", c["text"], f"App.tsx:{i_cl + 1}") for c in LG[k_r + 1:]]
 CX = 1080
 o.append(sat_label(CX, 196, "담는 동안", MEM, fade(3), 26))
 o.append(console(CX, 236, 744, before, 22, rise(3)))

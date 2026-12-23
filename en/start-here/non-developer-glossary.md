@@ -9,6 +9,7 @@ The goal is not memorizing technical terms. Understand the decision or risk each
 | Token | A unit used to process text and calculate model cost; not identical to characters. | How are long-input cost and latency bounded? |
 | Context | Instructions, documents, conversation, and state available to the current run. | Could stale or unauthorized information enter it? |
 | RAG | Retrieval of relevant documents before generation; retrieved content is not automatically the source of truth. | Are source, freshness, and missingness visible? |
+| Hallucination | An LLM stating unsupported content as if it were fact; fluent wording makes it hard to spot. | Can the supporting sentence be checked in the source? |
 | Agent | A system that chooses steps and calls tools toward a goal; autonomy depends on design. | Which actions and stop conditions are allowed? |
 | Agent Loop | Repeated observation, action selection, execution, and result review. | Where are step, cost, and permission limits enforced? |
 | Tool call | A model request to search, read, send, or modify data. | Are read and write permissions separated? |
@@ -19,6 +20,9 @@ The goal is not memorizing technical terms. Understand the decision or risk each
 | Regression evaluation | Retesting after model, prompt, or tool changes. | Are before and after results compared on the same criteria? |
 | Human approval | An authorized person allows a proposed action after reviewing evidence and criteria. | What does the approver inspect, and when must they reject? |
 | Least privilege | Granting only the read and write permissions required for the task. | Does a read-only step have modification rights? |
+| Prompt injection | An attempt to change the AI's rules by hiding instructions in a message or document. | If outside text is read as an instruction, are the available actions still limited? |
+| Personally identifiable information (PII) | Information that can identify a person, such as a name, phone number, or account number. | Where is it blocked or removed before leaving the organization? |
+| Fail-closed | Blocking instead of passing when a decision is unclear or a check fails. | Who picks up blocked items, and by when? |
 | Sandbox | An isolated environment that cannot affect customers, money, or live systems. | Are test and production data clearly separated? |
 | Log | A record of who ran what, with which versions, and what happened. | Can causes be traced without storing excessive personal data? |
 | Rollback | Returning to a prior version or procedure after failure. | Has the rollback actually been rehearsed? |

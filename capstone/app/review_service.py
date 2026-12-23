@@ -731,8 +731,8 @@ def run_cross_review(
 
     high_count = sum(1 for f in findings if f["severity"] == "HIGH")
     summary = (
-        f"역할 '{role}' 기준으로 최신 사내 문서 {len(doc_result.hits)}건"
-        f"(구버전 {doc_result.excluded_superseded}건 자동 제외, 권한 제한 {doc_result.excluded_by_acl}건 차단), "
+        f"역할 '{role}' 기준으로 최신 사내 조항 {len(doc_result.hits)}건"
+        f"(구버전 조항 {doc_result.excluded_superseded}건 자동 제외, 권한 제한 조항 {doc_result.excluded_by_acl}건 차단), "
         f"사내 PMS {len(pms_records)}건, 공공 API({g2b_res.mode} 모드) 4종을 교차 검토했습니다. "
         f"주요 고위험(HIGH) 항목은 {high_count}건입니다."
     )

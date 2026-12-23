@@ -99,7 +99,7 @@ s_ = 924 / (crop_[2] - crop_[0])
 o.append(box(2, 900 + (165 - crop_[0]) * s_, 210 + (344 - crop_[1]) * s_, 1640 * s_, 128 * s_, RED, 4, 8))
 o.append(p(f"position:absolute;left:96px;top:{eu.top + eu.h + 40}px;width:760px;font-size:28px;line-height:1.5;color:{INK};word-break:keep-all", "Next.js의 컴포넌트는 처음에 서버에서 돌아요. 누르면 바뀌는 부분은 따로 떼어 브라우저용으로 표시해요", rise(3)))
 o.append(p(f"position:absolute;left:96px;top:{eu.top + eu.h + 170}px;width:760px;font-size:26px;color:{NC};font-weight:700", "'use client'로 나누는 법은 5강에서 배워요", rise(3)))
-W("e_usestate", o, "React 9강에서 배운 useState를 page.tsx에 그대로 쓰면 Next.js가 빨간 화면을 띄워요. 메시지를 읽어 보면, useState를 쓰는 모듈을 React 서버 컴포넌트에 불러왔다고 해요. 이 기능은 클라이언트 컴포넌트에서만 쓸 수 있고, 고치려면 파일에 use client라고 표시하라고 알려 줘요. Next.js의 app 폴더에 있는 컴포넌트는 기본으로 서버에서 돌아요. 서버에는 손님의 클릭이 없으니 누를 때마다 바뀌는 state를 둘 수 없어요. 그래서 버튼처럼 브라우저에서 바뀌어야 하는 부분만 떼어 브라우저용이라고 표시해요. 어디를 떼어 내는지, 서버와 브라우저의 경계를 어디에 긋는지는 5강에서 자세히 배워요. 오늘은 오류가 나는 까닭만 알아 두면 돼요. 빨간 화면은 next dev가 실제로 띄운 화면을 찍은 그림이에요.")
+W("e_usestate", o, "React 9강에서 배운 useState를 page.tsx에 그대로 쓰면 Next.js가 빨간 화면을 띄워요. 메시지를 읽어 보면, useState를 쓰는 모듈을 React 서버 컴포넌트에 불러왔다고 해요. 이 기능은 클라이언트 컴포넌트에서만 쓸 수 있고, 고치려면 파일에 use client라고 표시하라고 알려 줘요. Next.js의 app 폴더에 있는 컴포넌트는 기본으로 서버에서 돌아요. 서버에는 손님의 클릭이 없으니 누를 때마다 바뀌는 state를 둘 수 없어요. 그래서 버튼처럼 브라우저에서 바뀌어야 하는 부분만 떼어 브라우저용이라고 표시해요. 어디를 떼어 내는지, 서버와 브라우저의 경계를 어디에 긋는지는 5강에서 자세히 배워요. 오늘은 오류가 나는 까닭만 알아 두면 돼요. 지금 열어 보면 오류 창의 버전 옆에 (stale)이 붙어 있을 수 있어요. 더 새 버전의 Next.js가 나왔다는 표시라서 수업은 그대로 해도 돼요. 빨간 화면은 next dev가 실제로 띄운 화면을 찍은 그림이에요.")
 
 # e_storage
 o = [sec("e_storage")] + head(P5, "React 12강의 localStorage도 page.tsx에서는 읽을 수 없어요", BL)
@@ -179,7 +179,7 @@ o.append(sat_label(1060, 500, "next-cafe의 /about을 붙이면", NC, fade(3), 2
 o.append(preview(1060, 540, 764, "localhost:3000/about", title_of(na), desc_of(na), NC, fade(3)))
 o.append(caption(860, "미리보기는 HTML의 title과 description을 읽어요. Vite 앱은 어느 주소든 같은 index.html이에요", 4, x=96, w=1728, size=28))
 o.append(why("페이지마다 metadata를 적으면, 서버가 그 제목을 HTML에 넣어서 보내요.", 5))
-W("x_share", o, "가게 정보 페이지 링크를 메신저에 붙였다고 해 봐요. 메신저는 JS를 실행하지 않고 HTML의 title과 description만 읽어서 미리보기를 만들어요. my-cafe는 어느 주소로 들어와도 서버가 같은 index.html을 보내요. 그래서 /about도 제목이 우리 카페이고 설명이 없어요. next-cafe는 about 폴더의 page.tsx에 metadata를 적어 두면, 서버가 그 제목과 설명을 HTML에 넣어서 보내요. 그래서 미리보기에 가게 정보와 영업시간이 나와요. 미리보기 카드는 실제 서버가 보낸 HTML의 title과 description 글자를 옮겨 그린 그림이에요. 메신저 화면은 아니에요. metadata를 쓰는 다른 방법은 4강의 layout과 함께 봐요." + RUN)
+W("x_share", o, "가게 정보 페이지 링크를 메신저에 붙였다고 해 봐요. 메신저는 JS를 실행하지 않고 HTML의 title과 description만 읽어서 미리보기를 만들어요. my-cafe는 어느 주소로 들어와도 서버가 같은 index.html을 보내요. 그래서 /about도 제목이 우리 카페이고 설명이 없어요. next-cafe는 about 폴더의 page.tsx에 metadata를 적어 두면, 서버가 그 제목과 설명을 HTML에 넣어서 보내요. 그래서 미리보기에 가게 정보와 영업시간이 나와요. 미리보기 카드는 실제 서버가 보낸 HTML의 title과 description 글자를 옮겨 그린 그림이에요. 메신저 화면은 아니에요. metadata는 8강에서 더 자세히 다뤄요." + RUN)
 
 # x_pick
 o = [sec("x_pick")] + head(P6, "우리 카페에서 만들 세 가지, 무엇으로 만들까요", BL)
@@ -197,7 +197,7 @@ W("x_pick", o, "앞에서 본 세 가지 질문을 우리 카페가 만들 세 �
 
 # x_move
 o = [sec("x_move")] + head(P6, "my-cafe를 Next.js로 옮기면, 조각마다 갈 곳이 정해져 있어요", BL)
-MOVE = [("index.html의 title, lang", "app/layout.tsx", "4강"),
+MOVE = [("index.html의 title, lang", "app/layout.tsx", "2강"),
         ("main.tsx의 createRoot", "없어요, Next.js가 해요", "2강"),
         ("App.tsx", "app/page.tsx", "2강, 3강"),
         ("components/MenuCard.tsx", "components/MenuCard.tsx 그대로", "오늘"),

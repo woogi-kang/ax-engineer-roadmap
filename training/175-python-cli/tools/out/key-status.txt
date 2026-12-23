@@ -1,0 +1,21 @@
+$ git check-ignore -v .env
+.gitignore:11:.env*	.env
+$ git status --short
+?? .env.example
+?? .gitignore
+?? .python-version
+?? README.md
+?? bars.py
+?? key_check.py
+?? main.py
+?? mon-report.txt
+?? mon.txt
+?? pyproject.toml
+?? report.py
+?? sun-report.txt
+?? try_min.py
+?? tue.txt
+?? uv.lock
+?? wed-report.txt
+?? wed-total.txt
+?? wed.txt

@@ -1,0 +1,6 @@
+shop_demo=# SELECT id, idem_key, reason, tries, resent_at IS NOT NULL AS done FROM dead_letter ORDER BY id;
+ id | idem_key |               reason               | tries | done
+----+----------+------------------------------------+-------+------
+  1 | k1-0001  | None 답을 못 받았어요: timed out   |     4 | t
+  2 | k1-0002  | 400 {"error": "9번 메뉴는 없어요"} |     2 | f
+(2 rows)

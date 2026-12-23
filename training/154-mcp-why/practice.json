@@ -1,0 +1,107 @@
+{
+ "v": 1,
+ "kind": "python",
+ "source": "tools/out의 실제 출력(mcp 2.4.0)을 브라우저와 같은 Pyodide(파이썬 3.14)에서 읽은 결과",
+ "cells": [
+  {
+   "id": "h1",
+   "chain": "a",
+   "hidden": true,
+   "code": "import json\n\n# tools/out의 spy.py 출력 여섯 줄 그대로예요.\nWIRE = [\n    '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"server/discover\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"mcp\",\"version\":\"0.1.0\"},\"io.modelcontextprotocol/clientCapabilities\":{}}}}',\n    '{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"cacheScope\":\"private\",\"capabilities\":{\"prompts\":{\"listChanged\":true},\"resources\":{\"listChanged\":true,\"subscribe\":true},\"tools\":{\"listChanged\":true}},\"resultType\":\"complete\",\"supportedVersions\":[\"2026-07-28\"],\"ttlMs\":0,\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"cafe\",\"version\":\"\"}}}}',\n    '{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\",\"params\":{\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"mcp\",\"version\":\"0.1.0\"},\"io.modelcontextprotocol/clientCapabilities\":{}}}}',\n    '{\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"cacheScope\":\"private\",\"resultType\":\"complete\",\"tools\":[{\"description\":\"메뉴 이름을 받아 가격을 알려 줘요.\",\"inputSchema\":{\"type\":\"object\",\"properties\":{\"menu\":{\"type\":\"string\"}},\"required\":[\"menu\"]},\"name\":\"get_price\",\"outputSchema\":{\"properties\":{\"result\":{\"type\":\"string\"}},\"required\":[\"result\"],\"type\":\"object\"}}],\"ttlMs\":0,\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"cafe\",\"version\":\"\"}}}}',\n    '{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/call\",\"params\":{\"name\":\"get_price\",\"arguments\":{\"menu\":\"라떼\"},\"_meta\":{\"io.modelcontextprotocol/protocolVersion\":\"2026-07-28\",\"io.modelcontextprotocol/clientInfo\":{\"name\":\"mcp\",\"version\":\"0.1.0\"},\"io.modelcontextprotocol/clientCapabilities\":{}}}}',\n    '{\"jsonrpc\":\"2.0\",\"id\":3,\"result\":{\"content\":[{\"text\":\"라떼은(는) 4500원이에요.\",\"type\":\"text\"}],\"isError\":false,\"resultType\":\"complete\",\"structuredContent\":{\"result\":\"라떼은(는) 4500원이에요.\"},\"_meta\":{\"io.modelcontextprotocol/serverInfo\":{\"name\":\"cafe\",\"version\":\"\"}}}}',\n]\nSHUFFLED = [WIRE[5], WIRE[1], WIRE[3]]\n\ndef what(ans):\n    r = ans[\"result\"]\n    if \"capabilities\" in r:\n        return \"줄 수 있는 것: \" + \", \".join(sorted(r[\"capabilities\"]))\n    if \"tools\" in r:\n        return \"도구 목록: \" + \", \".join(t[\"name\"] for t in r[\"tools\"])\n    return \"도구 결과: \" + r[\"content\"][0][\"text\"]\n\nclass MCPServer:\n    def __init__(self, name):\n        self.name, self._tools = name, []\n    def tool(self, name=None):\n        if callable(name):\n            raise TypeError(\"The @tool decorator was used incorrectly. Did you forget to call it? Use @tool() instead of @tool\")\n        def add(fn):\n            self._tools.append(fn)\n            return fn\n        return add\n    def show_tools(self):\n        print(f\"도구 {len(self._tools)}개\")\n        for fn in self._tools:\n            print(\"-\", fn.__name__)\n\ndef send(method, meta):\n    p = \"io.modelcontextprotocol/\"\n    if p + \"protocolVersion\" not in meta:\n        print(\"오류 -32602: Received request before initialization was complete\")\n    elif meta[p + \"protocolVersion\"] != \"2026-07-28\":\n        print(\"이 칸에는 2026-07-28판의 답만 있어요. 판 번호를 그대로 두세요.\")\n    elif p + \"clientCapabilities\" not in meta:\n        print(f\"오류 -32602: params._meta is missing the required envelope key(s): {p}clientCapabilities\")\n    elif not isinstance(meta[p + \"clientCapabilities\"], dict):\n        print(\"이 칸에는 clientCapabilities가 딕셔너리일 때의 답만 있어요. 빈 딕셔너리 {}를 넣으세요.\")\n    else:\n        print(what(json.loads(WIRE[3])))\n"
+  },
+  {
+   "id": "n1",
+   "chain": "a",
+   "page": 4,
+   "part": "1. 들어가기",
+   "title": "앱과 도구가 늘 때 연결 수 세기",
+   "code": "apps = 3\nservers = 3\nprint(f\"앱마다 따로 짜면 {apps * servers}벌\")\nprint(f\"MCP로 맞추면 {apps + servers}벌\")\n# 앱을 하나 늘려 다시 실행해 보세요. 두 수가 얼마씩 늘어나나요?",
+   "expect": [
+    "앱마다 따로 짜면 9벌",
+    "MCP로 맞추면 6벌"
+   ]
+  },
+  {
+   "id": "c1",
+   "chain": "a",
+   "page": 9,
+   "part": "3. 서버가 주는 세 가지",
+   "title": "첫 답에서 서버가 줄 수 있는 것 꺼내기",
+   "code": "# server/discover의 답을 읽어 봐요. WIRE에는 spy.py가 찍은 여섯 줄이 순서대로 들어 있어요.\nmsg = json.loads(WIRE[1])\nfor name, detail in msg[\"result\"][\"capabilities\"].items():\n    print(name, detail)\nprint(\"알아듣는 판:\", msg[\"result\"][\"supportedVersions\"])",
+   "expect": [
+    "prompts {'listChanged': True}",
+    "resources {'listChanged': True, 'subscribe': True}",
+    "tools {'listChanged': True}",
+    "알아듣는 판: ['2026-07-28']"
+   ]
+  },
+  {
+   "id": "d1",
+   "chain": "a",
+   "page": 10,
+   "part": "4. 열 줄짜리 서버",
+   "title": "두 번째 함수도 도구로 등록하기",
+   "code": "# 이 칸의 MCPServer는 등록한 함수 이름만 기억하는 연습용이에요. 적는 법은 진짜와 같아요.\n# get_hours도 도구 목록에 나오게 한 줄을 더하세요.\nmcp = MCPServer(\"cafe\")\n\n@mcp.tool()\ndef get_price(menu: str) -> str:\n    \"\"\"메뉴 이름을 받아 가격을 알려 줘요.\"\"\"\n    return \"4500원\"\n\ndef get_hours(day: str) -> str:\n    \"\"\"평일 또는 주말의 영업시간을 알려 줘요.\"\"\"\n    return \"오전 8시부터 오후 9시까지\"\n\nmcp.show_tools()",
+   "diff": "고쳐 보는 칸이에요. 처음 코드는 도구가 한 개만 나와요. @mcp.tool에서 괄호를 빼면 진짜 SDK와 같은 오류가 나요.",
+   "expect": [
+    "도구 2개",
+    "- get_price",
+    "- get_hours"
+   ]
+  },
+  {
+   "id": "w1",
+   "chain": "a",
+   "page": 14,
+   "part": "5. 오가는 말 보기",
+   "title": "오간 여섯 줄을 한 줄씩 읽기",
+   "code": "# spy.py가 찍은 여섯 줄을 한 줄씩 풀어 봐요. method가 있으면 요청, 없으면 답이에요.\nfor line in WIRE:\n    msg = json.loads(line)\n    if \"method\" in msg:\n        print(msg[\"id\"], \"요청\", msg[\"method\"])\n    else:\n        print(msg[\"id\"], \"답  \", what(msg))",
+   "expect": [
+    "1 요청 server/discover",
+    "1 답   줄 수 있는 것: prompts, resources, tools",
+    "2 요청 tools/list",
+    "2 답   도구 목록: get_price",
+    "3 요청 tools/call",
+    "3 답   도구 결과: 라떼은(는) 4500원이에요."
+   ]
+  },
+  {
+   "id": "w2",
+   "chain": "a",
+   "page": 14,
+   "part": "5. 오가는 말 보기",
+   "title": "순서가 섞인 답을 id로 짝짓기",
+   "code": "# 답 세 줄의 순서를 일부러 섞었어요. 지금은 온 순서대로 짝을 지어서 엉뚱한 답이 붙어요.\nrequests = [json.loads(line) for line in WIRE if \"method\" in json.loads(line)]\nanswers = [json.loads(line) for line in SHUFFLED]\n\nfor i, req in enumerate(requests):\n    ans = answers[i]  # 이 줄을 고쳐서 id가 같은 답을 고르세요\n    print(req[\"id\"], req[\"method\"], \"→\", what(ans))",
+   "diff": "고쳐 보는 칸이에요. 처음 코드는 server/discover에 도구 결과가 붙어요. id를 비교해 고르면 세 줄 모두 맞는 답이 붙어요.",
+   "expect": [
+    "1 server/discover → 줄 수 있는 것: prompts, resources, tools",
+    "2 tools/list → 도구 목록: get_price",
+    "3 tools/call → 도구 결과: 라떼은(는) 4500원이에요."
+   ]
+  },
+  {
+   "id": "w3",
+   "chain": "a",
+   "page": 17,
+   "part": "5. 오가는 말 보기",
+   "title": "답 한 줄에서 도구 결과 글자만 꺼내기",
+   "code": "# tools/call의 답이에요. 지금은 result를 통째로 찍어요.\nmsg = json.loads(WIRE[5])\ntext = msg[\"result\"]  # 이 줄을 고쳐서 모델이 읽을 글자만 꺼내세요\nprint(text)",
+   "diff": "고쳐 보는 칸이에요. 처음 코드는 딕셔너리를 통째로 찍어요. content는 리스트라서 첫 칸을 고른 다음 text를 꺼내요.",
+   "expect": [
+    "라떼은(는) 4500원이에요."
+   ]
+  },
+  {
+   "id": "v1",
+   "chain": "a",
+   "page": 19,
+   "part": "6. 2026-07-28판",
+   "title": "빠진 봉투 열쇠를 채워 도구 목록 받기",
+   "code": "# send()는 진짜 server.py가 이 요청에 돌려준 답을 보여 줘요. mcp 2.4.0으로 미리 받아 둔 답이에요.\n# 오류가 알려 주는 열쇠를 meta에 더해서 도구 목록을 받아 보세요. 할 수 있는 일이 없으면 빈 딕셔너리를 넣어요.\nmeta = {\n    \"io.modelcontextprotocol/protocolVersion\": \"2026-07-28\",\n}\nsend(\"tools/list\", meta)",
+   "diff": "고쳐 보는 칸이에요. 처음 코드는 19쪽과 같은 오류가 나와요. meta를 {}로 비우면 20쪽의 옛 방식 오류로 바뀌어요.",
+   "expect": [
+    "도구 목록: get_price"
+   ]
+  }
+ ]
+}

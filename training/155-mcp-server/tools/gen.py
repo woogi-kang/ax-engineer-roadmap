@@ -49,7 +49,7 @@ SRC = os.path.join(HERE, "..", "src")
 Q, A, CALL, RES, DESC, RPC, ERR, SET = OR, TEAL, PUR, GR, SLATE, BL, RED, MAG
 SRV = GR
 RUNM = " 출력은 모델 없이 mcp 2.4.0과 MCP Inspector 2.20.0으로 실제로 실행한 결과예요."
-INS = "npx -y @modelcontextprotocol/inspector --cli uv run cafe_server.py"
+INS = "npx -y @modelcontextprotocol/inspector --cli uv run cafe_server.py \\"
 
 
 def src(name):
@@ -226,7 +226,7 @@ d.save("field_schema", o, "같은 색끼리 짝이에요. Menu의 세 값은 enu
 o = d.page("output_schema", "3. 쓰기 도구", "Order를 돌려주면 결과가 글자와 JSON 두 가지로 가요")
 t1 = Term(96, 196, 700, out_rows("\n".join(pj(po["outputSchema"], width=44)), "json"), fs=21, lh=1.7, title="place_order의 outputSchema", sid="output_schema")
 o.append(t1.html())
-rows = [("cmd", INS), ("cmd2", "  --method tools/call --tool-name place_order"), ("cmd2", "  --tool-arg \"menu=레몬 에이드\" --tool-arg qty=3")] + out_rows(O("155-02"), "json")
+rows = [("cmd", INS), ("cmd2", "  --method tools/call --tool-name place_order \\"), ("cmd2", "  --tool-arg \"menu=레몬 에이드\" --tool-arg qty=3")] + out_rows(O("155-02"), "json")
 t2 = Term(836, 196, 988, rows, fs=fit_fs(rows, 988, 20), title="터미널", sid="output_schema", lh=1.7)
 o.append(t2.html())
 o.append(t1.mark(1, t1.find('"title"'), '"Order"', RES))
@@ -235,7 +235,7 @@ o.append(t2.tag(2, t2.find('"content"'), "사람과 모델이 읽는 글자", A,
 o.append(t2.rows_band(3, t2.find('"structuredContent"'), t2.find('"structuredContent"') + 5, RES, 0.25))
 o.append(t2.tag(3, t2.find('"structuredContent"'), "프로그램이 바로 쓰는 JSON", RES, size=22))
 o.append(caption(196 + max(t1.h, t2.h) + 40, "2강의 글자 도구는 result 칸 하나였어요. Order를 돌려주니 네 칸이 생겼어요.", 4))
-d.save("output_schema", o, "왼쪽은 place_order의 outputSchema예요. Order 모델의 네 칸이 그대로 들어갔어요. 오른쪽은 Inspector로 레몬 에이드 세 잔을 주문한 결과예요. 같은 결과가 두 번 들어 있어요. content의 text는 JSON을 글자로 만든 것이라 사람과 모델이 읽기 좋아요. structuredContent는 같은 값을 JSON 그대로 준 것이라, 받는 쪽 프로그램이 글자를 다시 읽지 않고 total 15000을 바로 꺼내 써요. 합계 15000도 서버가 계산했어요. 왼쪽 JSON은 Inspector의 tools/list 출력에서 이 칸만 꺼내 줄을 다시 나눴어요." + RUNM)
+d.save("output_schema", o, "왼쪽은 place_order의 outputSchema예요. Order 모델의 네 칸이 그대로 들어갔어요. 오른쪽은 Inspector로 레몬 에이드 세 잔을 주문한 결과예요. 앞에서 test_client.py가 A1을 저장해 둬서 번호가 A2예요. 같은 결과가 두 번 들어 있어요. content의 text는 JSON을 글자로 만든 것이라 사람과 모델이 읽기 좋아요. structuredContent는 같은 값을 JSON 그대로 준 것이라, 받는 쪽 프로그램이 글자를 다시 읽지 않고 total 15000을 바로 꺼내 써요. 합계 15000도 서버가 계산했어요. 왼쪽 JSON은 Inspector의 tools/list 출력에서 이 칸만 꺼내 줄을 다시 나눴어요." + RUNM)
 
 o7 = O("155-07").split("\n\n")
 o = d.page("orders_json", "3. 쓰기 도구", "주문은 서버 파일 옆 orders.json에 쌓이고 번호가 늘어요")
@@ -250,7 +250,7 @@ o.append(t2.mark(3, t2.find('"A1": {'), '"A1"', SET))
 o.append(t2.mark(3, t2.find('"A2": {'), '"A2"', SET))
 o.append(tag(96, 196 + t1.h + 60, "번호는 저장된 주문 수 + 1", SET, 3, w=1000, lead=False))
 o.append(caption(196 + t2.h + 40, "서버를 껐다 켜도 파일은 남아요. 그래서 다음 주문은 A3이에요.", 4))
-d.save("orders_json", o, "Inspector로 라떼 두 잔과 아메리카노 한 잔을 차례로 주문했어요. Inspector는 부를 때마다 서버를 새로 켜고 끄는데도 번호가 A1, A2로 늘었어요. 주문이 서버 파일 옆의 orders.json에 저장되기 때문이에요. 오른쪽이 두 번 주문한 뒤 파일 내용이에요. 주문 번호를 열쇠로 Order의 네 칸이 들어 있어요. 번호는 파일에 든 주문 수에 1을 더해 지어요. 이 출력은 src를 건드리지 않으려고 임시 폴더에 서버를 복사해서 받았어요. 왼쪽은 두 결과의 structuredContent만 한 줄씩 옮겼어요." + RUNM)
+d.save("orders_json", o, "Inspector로 라떼 두 잔과 아메리카노 한 잔을 차례로 주문했어요. Inspector는 부를 때마다 서버를 새로 켜고 끄는데도 번호가 A1, A2로 늘었어요. 주문이 서버 파일 옆의 orders.json에 저장되기 때문이에요. 오른쪽이 두 번 주문한 뒤 파일 내용이에요. 주문 번호를 열쇠로 Order의 네 칸이 들어 있어요. 번호는 파일에 든 주문 수에 1을 더해 지어요. 이 출력은 주문이 하나도 없는 임시 폴더에 서버를 복사해서 받았기 때문에 A1부터예요. 여러분 폴더에서는 이미 넣은 주문 다음 번호가 나와요. 왼쪽은 두 결과의 structuredContent만 한 줄씩 옮겼어요." + RUNM)
 
 o = d.page("find_order", "3. 쓰기 도구", "find_order는 저장된 주문을 번호로 찾아 Order로 돌려줘요")
 c = Code(96, 196, 780, L(60, 66), title="cafe_server.py", fs=20, lh=1.8, sid="find_order")
@@ -277,7 +277,7 @@ o.append(t.mark(2, t.find('"isError"'), '"isError": true', ERR))
 o.append(t.mark(3, t.find("Tool 'get_price' failed"), "Tool 'get_price' failed", GRAY))
 o.append(t.mark(4, t.find('{"error"'), '"tool_is_error"', GRAY))
 o.append(caption(196 + t.h + 40, "끝 두 줄은 서버 기록과 Inspector가 덧붙인 줄이에요. 모델에게 가는 건 위의 결과예요.", 4))
-d.save("tool_error", o, "없는 메뉴 녹차 라떼로 get_price를 불렀어요. 서버는 ToolError를 던졌지만 꺼지지 않고, isError가 true인 결과를 돌려줬어요. content의 글은 ToolError에 적은 문장이에요. 호스트는 이 결과를 1강의 role tool 메시지처럼 모델에게 넘기고, 모델은 이 글을 읽고 다른 메뉴를 묻거나 사과할 수 있어요. 아래 두 줄은 결과가 아니에요. Tool 'get_price' failed는 서버가 표준 오류에 남긴 기록이고, 맨 끝 error 줄은 Inspector가 도구가 실패했다고 덧붙인 거예요." + RUNM, part=("p4", "실패 알리기"))
+d.save("tool_error", o, "없는 메뉴 녹차 라떼로 get_price를 불렀어요. 서버는 ToolError를 던졌지만 꺼지지 않고, isError가 true인 결과를 돌려줬어요. content의 글은 ToolError에 적은 문장이에요. ValueError 같은 다른 오류를 던지면 isError는 true지만 SDK가 까닭을 가려서, 모델은 도구가 실패했다는 것만 알아요. 호스트는 이 결과를 1강의 role tool 메시지처럼 모델에게 넘기고, 모델은 이 글을 읽고 다른 메뉴를 묻거나 사과할 수 있어요. 아래 두 줄은 결과가 아니에요. Tool 'get_price' failed는 서버가 표준 오류에 남긴 기록이고, 맨 끝 error 줄은 Inspector가 도구가 실패했다고 덧붙인 거예요." + RUNM, part=("p4", "실패 알리기"))
 
 o = d.page("qty0", "4. 실패 알리기", "범위 밖 잔 수는 함수가 실행되기 전에 막혀요")
 rows = [("cmd", INS), ("cmd2", "  --method tools/call --tool-name place_order --tool-arg menu=라떼 --tool-arg qty=0")] + unwrap_n(out_rows(O("155-03"), "json"))
@@ -306,9 +306,9 @@ d.save("no_order", o, "두 실패를 나란히 봐요. 위는 1강에서 표에 
 # =====================================================================================================================
 # part 5: Inspector로 불러 보기
 # =====================================================================================================================
-CMD = ["npx -y @modelcontextprotocol/inspector --cli", "  uv run cafe_server.py", "  --method tools/call --tool-name place_order", '  --tool-arg "menu=레몬 에이드" --tool-arg qty=3']
+CMD = ["npx -y @modelcontextprotocol/inspector --cli \\", "  uv run cafe_server.py \\", "  --method tools/call --tool-name place_order \\", '  --tool-arg "menu=레몬 에이드" --tool-arg qty=3']
 o = d.page("inspector_cli", "5. Inspector로 불러 보기", "Inspector 명령은 세 덩어리예요: 도구, 서버 켜는 명령, 보낼 요청")
-c = Code(96, 210, 1240, "\n".join(CMD), title="터미널에 칠 명령 (한 줄로 쳐도 돼요)", lang="sh", fs=40, lh=1.9, sid="inspector_cli")
+c = Code(96, 210, 1240, "\n".join(CMD), title="터미널에 칠 명령 (\\를 빼고 한 줄로 이어 쳐도 돼요)", lang="sh", fs=40, lh=1.9, sid="inspector_cli")
 o.append(c.html())
 o.append(c.band(1, 0, 0, RPC, 0.30))
 o.append(side(c, 1, 0, "Inspector를 받아 터미널 모드로", RPC, w=460, size=26))
@@ -318,7 +318,7 @@ o.append(c.band(3, 2, 3, CALL, 0.30))
 o.append(side(c, 3, 2, "보낼 요청과 인자", CALL, w=460, size=26))
 o.append(caption(210 + c.h + 50, "--cli를 빼면 브라우저에 같은 일을 버튼으로 하는 화면이 열려요.", 4))
 o.append(why("클라이언트 코드를 짜기 전에 서버만 따로 확인할 수 있어요", 4))
-d.save("inspector_cli", o, "MCP Inspector는 MCP 서버를 시험하는 공식 도구예요. 첫 줄은 npx로 Inspector를 받아 실행하고, --cli로 터미널 모드를 골라요. -y는 처음 받을 때 묻지 말라는 뜻이에요. 둘째 줄은 Inspector가 서버를 켤 때 쓸 명령이에요. 2강에서 Client에 준 것과 같은 자리예요. 나머지는 보낼 요청이에요. --method에 tools/call, --tool-name에 도구 이름, --tool-arg에 인자를 이름=값으로 적어요. 메뉴처럼 띄어쓰기가 있으면 따옴표로 감싸요.", part=("p5", "Inspector로 불러 보기"))
+d.save("inspector_cli", o, "MCP Inspector는 MCP 서버를 시험하는 공식 도구예요. 첫 줄은 npx로 Inspector를 받아 실행하고, --cli로 터미널 모드를 골라요. -y는 처음 받을 때 묻지 말라는 뜻이에요. 둘째 줄은 Inspector가 서버를 켤 때 쓸 명령이에요. 2강에서 Client에 준 것과 같은 자리예요. 나머지는 보낼 요청이에요. --method에 tools/call, --tool-name에 도구 이름, --tool-arg에 인자를 이름=값으로 적어요. 메뉴처럼 띄어쓰기가 있으면 따옴표로 감싸요. 줄 끝의 역슬래시는 명령이 다음 줄로 이어진다는 표시라, 그 뒤에 빈칸을 두지 않아요.", part=("p5", "Inspector로 불러 보기"))
 
 rr = [["test_client.py (2강의 Client)", "여러 단계를 한 번에, 매번 같은 순서로", "코드를 짜야 해요"],
       ["Inspector --cli", "요청 한 번을 빠르게, 오류 글 확인", "부를 때마다 서버를 새로 켜요"],
@@ -368,7 +368,7 @@ o = d.page("x_path", "7. 실제 상황", "상대 경로로 저장하면 서버�
 c = Code(96, 196, 1728, 'ORDERS_FILE = Path("orders.json")                              # 고치기 전\nORDERS_FILE = Path(__file__).resolve().parent / "orders.json"  # 지금 코드',
          title="cafe_server.py의 한 줄", fs=30, sid="x_path", hl={0: ERR, 1: RES})
 o.append(c.html())
-rows = [("cmd", "npx -y @modelcontextprotocol/inspector --cli python app/cafe_server.py"), ("cmd2", "  --method tools/call --tool-name place_order --tool-arg menu=라떼 --tool-arg qty=1"),
+rows = [("cmd", "npx -y @modelcontextprotocol/inspector --cli python app/cafe_server.py \\"), ("cmd2", "  --method tools/call --tool-name place_order --tool-arg menu=라떼 --tool-arg qty=1"),
         ("cmd", "find . -type f | sort")] + out_rows(O("155-13"))
 t = Term(96, 196 + c.h + 30, 1728, rows, fs=30, lh=1.65, title="터미널 · 고치기 전 사본을 바깥 폴더에서 켰을 때", sid="x_path")
 o.append(f'<div{rise(1)}>' + t.html() + '</div>')

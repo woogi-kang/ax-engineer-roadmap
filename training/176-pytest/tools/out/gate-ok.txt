@@ -1,0 +1,7 @@
+$ git add report.py
+$ uv run pytest -q && git commit -q -m "docs: report.py에 주석 추가"
+.........                                                                [100%]
+9 passed in 0.01s
+$ git log --oneline
+c301f86 (HEAD -> main) docs: report.py에 주석 추가
+ccb99ad test: 할인과 매출 계산 테스트 추가

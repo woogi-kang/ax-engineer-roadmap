@@ -1,0 +1,17 @@
+$ uv run pytest -q
+.......F.                                                                [100%]
+=================================== FAILURES ===================================
+____________________________ test_same_amount_stays ____________________________
+
+    def test_same_amount_stays():
+>       assert at_least({"라떼": 5000, "모카": 5500}, 5500) == {"모카": 5500}
+E       AssertionError: assert {} == {'모카': 5500}
+E         
+E         Right contains 1 more item:
+E         {'모카': 5500}
+E         Use -v to get more diff
+
+test_report.py:10: AssertionError
+=========================== short test summary info ============================
+FAILED test_report.py::test_same_amount_stays - AssertionError: assert {} == {'모카': 5500}
+1 failed, 8 passed in 0.01s

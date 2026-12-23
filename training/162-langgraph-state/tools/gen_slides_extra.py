@@ -4,18 +4,19 @@
 
     uv run --with langchain==1.7.0 --with langchain-ollama==1.2.0 tools/gen_slides_extra.py
 
-결과는 tools/out/162-05.txt~162-14.txt에 저장돼요. 기존 162-01~04는 건드리지 않아요.
+결과는 tools/out/162-05.txt~162-15.txt에 저장돼요. 기존 162-01~04는 건드리지 않아요.
 
 - 162-05 4강 create_agent가 안에서 만든 그래프의 Mermaid 글자 (모델을 부르지 않아요)
 - 162-06 invoke가 돌려준 상태 딕셔너리 전체 (좋은 리뷰, 모델 1번)
 - 162-07 stream_mode="values"로 본 상태가 쌓이는 모습 (좋은 리뷰, 모델 1번)
 - 162-08 틀린 키 lable이 오류 없이 버려지는 장면 (모델 없이)
-- 162-09 고르는 함수가 없는 노드 이름을 돌려줄 때 (모델 없이)
+- 162-09 고르는 함수가 add_conditional_edges 목록에 없는 이름을 돌려줄 때 (모델 없이)
 - 162-10 START에서 나가는 엣지가 없을 때 (모델 없이)
 - 162-11 체크포인터가 있는데 thread_id 없이 부를 때 (README 4절과 같은 대화 그래프, 모델 없이)
 - 162-12 실제 상황: 문의를 분류해 담당 노드로 나누기 (모델 3번)
 - 162-13 실제 상황: table-1의 상담 기록 전체 (모델 2번)
 - 162-14 stream_mode="updates"로 본 좋은 리뷰 (모델 1번, 162-07과 같은 입력)
+- 162-15 틀린 키 lable을 고르는 함수가 읽으려다 멈출 때 (모델 없이)
 """
 
 import io
@@ -23,7 +24,7 @@ import sys
 import traceback
 from contextlib import redirect_stdout
 from pathlib import Path
-from typing import Literal, TypedDict
+from typing import TypedDict
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
@@ -34,7 +35,6 @@ from langchain.agents import create_agent  # noqa: E402
 from langchain.chat_models import init_chat_model  # noqa: E402
 from langgraph.checkpoint.memory import InMemorySaver  # noqa: E402
 from langgraph.graph import END, START, MessagesState, StateGraph  # noqa: E402
-from pydantic import BaseModel  # noqa: E402
 
 model = init_chat_model("ollama:qwen3:4b-instruct-2507-q4_K_M", temperature=0, seed=7)
 
@@ -98,7 +98,7 @@ if need("162-08"):
     save("162-08", repr(builder.compile().invoke({"review": "직원분이 친절해요!"})))
 
 
-# 162-09: 없는 노드 이름
+# 162-09: 목록에 없는 이름
 def classify(state: ReviewState) -> dict:
     return {"label": "좋음"}
 
@@ -131,6 +131,32 @@ except Exception as error:  # noqa: BLE001
     if need("162-09"):
         save("162-09", last_line(error))
 
+
+# 162-15: 틀린 키 lable 뒤에 갈림길이 있을 때
+def classify(state: ReviewState) -> dict:
+    return {"lable": "좋음"}
+
+
+def route(state: ReviewState) -> str:
+    if state["label"] == "좋음":
+        return "thank"
+    return "apologize"
+
+
+builder = StateGraph(ReviewState)
+builder.add_node("classify", classify)
+builder.add_node("thank", thank)
+builder.add_node("apologize", apologize)
+builder.add_edge(START, "classify")
+builder.add_conditional_edges("classify", route, ["thank", "apologize"])
+builder.add_edge("thank", END)
+builder.add_edge("apologize", END)
+try:
+    builder.compile().invoke({"review": "직원분이 친절해요!"})
+except Exception as error:  # noqa: BLE001
+    if need("162-15"):
+        save("162-15", last_line(error))
+
 # 162-10: START 엣지 빠짐
 builder = StateGraph(ReviewState)
 builder.add_node("classify", classify)
@@ -161,58 +187,10 @@ except Exception as error:  # noqa: BLE001
         save("162-11", last_line(error))
 
 
-# 162-12: 문의를 분류해 담당 노드로 나누기
-class AskState(TypedDict):
-    question: str
-    topic: str
-    answer: str
-
-
-class Topic(BaseModel):
-    topic: Literal["주문", "환불", "기타"]
-
-
-topic_classifier = model.with_structured_output(Topic)
-
-
-def sort_question(state: AskState) -> dict:
-    result = topic_classifier.invoke(f"카페 손님 문의를 주문, 환불, 기타 중 하나로 분류해요.\n\n<question>\n{state['question']}\n</question>")
-    return {"topic": result.topic}
-
-
-def order_desk(state: AskState) -> dict:
-    return {"answer": "주문 담당: 메뉴와 수량을 확인하고 주문을 받을게요."}
-
-
-def refund_desk(state: AskState) -> dict:
-    return {"answer": "환불 담당: 영수증 사진을 보내 주시면 사장님이 확인해요."}
-
-
-def other_desk(state: AskState) -> dict:
-    return {"answer": "기타: 매장 안내 페이지를 보내 드릴게요."}
-
-
-def pick_desk(state: AskState) -> str:
-    if state["topic"] == "주문":
-        return "order_desk"
-    if state["topic"] == "환불":
-        return "refund_desk"
-    return "other_desk"
-
-
-builder = StateGraph(AskState)
-builder.add_node("sort_question", sort_question)
-builder.add_node("order_desk", order_desk)
-builder.add_node("refund_desk", refund_desk)
-builder.add_node("other_desk", other_desk)
-builder.add_edge(START, "sort_question")
-builder.add_conditional_edges("sort_question", pick_desk,
-                        ["order_desk", "refund_desk", "other_desk"])
-for desk in ["order_desk", "refund_desk", "other_desk"]:
-    builder.add_edge(desk, END)
-desk_graph = builder.compile()
-
+# 162-12: 문의를 분류해 담당 노드로 나누기 (src/desk_graph.py)
 if need("162-12"):
+    from desk_graph import graph as desk_graph
+
     lines = []
     for question in ["아이스 라떼 두 잔 포장돼요?", "어제 산 케이크가 상해서 돈을 돌려받고 싶어요.", "가게 앞에 주차할 수 있나요?"]:
         lines.append(f"문의: {question}")

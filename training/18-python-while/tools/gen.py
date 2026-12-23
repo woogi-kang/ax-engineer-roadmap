@@ -205,20 +205,20 @@ def slots(items, left, top, w=170, h=96, idx=True, attrs="", fs=34, states=None,
     return "".join(o)
 
 
-def grid(rows, left, top, cw=150, ch=84, states=None, attrs="", fs=32, color=GR, rid=None):
-    """A list of lists as a table with row numbers left and column numbers on top.
+def grid(rows, left, top, cw=150, ch=84, states=None, attrs="", fs=32, color=GR, rid=None, cols=None, rnames=None, hw=56):
+    """A list of lists as a table with row numbers left and column numbers on top (or the given names).
     states: {(r, c): 'hit' | 'off' | 'on'}. rid: id prefix for each row (for spotlights)."""
     st = states or {}
     o = [f'<div{attrs} style="position:absolute;left:{left}px;top:{top}px;display:flex;flex-direction:column;gap:8px">']
-    o.append('<div style="display:flex;flex-direction:row;gap:8px"><div style="width:56px;flex:none"></div>'
-             + "".join(p(f"width:{cw}px;flex:none;text-align:center;font-family:{MONO};font-size:24px;font-weight:700;color:{GRAY}", str(j)) for j in range(len(rows[0]))) + '</div>')
+    o.append('<div style="display:flex;flex-direction:row;gap:8px"><div style="width:' + str(hw) + 'px;flex:none"></div>'
+             + "".join(p(f"width:{cw}px;flex:none;text-align:center;font-family:{MONO};font-size:24px;font-weight:700;color:{GRAY}", str(cols[j] if cols else j)) for j in range(len(rows[0]))) + '</div>')
     for i, r in enumerate(rows):
         cells_ = ""
         for j, v in enumerate(r):
             s = st.get((i, j), "plain")
             bc, fc, tc = {"plain": (LINE, CARD, INK), "on": (color, GRBG if color == GR else BLBG, INK), "hit": (RED, REDBG, INK), "off": ("#E4E5E8", "#F1F0EC", FAINT)}[s]
             cells_ += p(f"width:{cw}px;height:{ch}px;flex:none;border-radius:12px;border:3px solid {bc};background:{fc};font-family:{MONO};font-size:{fs}px;font-weight:700;line-height:{ch - 6}px;text-align:center;color:{tc};white-space:pre", e(str(v)), f' id="{rid}{i}-{j}"' if rid else "")
-        o.append(f'<div style="display:flex;flex-direction:row;gap:8px;align-items:center">' + p(f"width:56px;flex:none;text-align:right;padding-right:10px;font-family:{MONO};font-size:24px;font-weight:700;color:{GRAY}", str(i)) + cells_ + '</div>')
+        o.append(f'<div style="display:flex;flex-direction:row;gap:8px;align-items:center">' + p(f"width:{hw}px;flex:none;text-align:right;padding-right:10px;font-family:{MONO};font-size:24px;font-weight:700;color:{GRAY}", str(rnames[i] if rnames else i)) + cells_ + '</div>')
     o.append('</div>')
     return "".join(o)
 
@@ -364,7 +364,7 @@ ORDER.append("toc")
 
 # ---------- ready ----------
 o = [sec("ready")] + head("들어가기", "6강에서 이어서 해요", JP)
-done = [("hello-uv 노트북, 커널 .venv", "터미널과 Git 9강 · 25–27쪽"), ("+=, -=, //", "1강"), ("리스트, for, f-string, end=", "2강"), ("2차원 리스트 scores", "3강"), ("딕셔너리 items()", "4강"), ("if, elif, else, and, or", "6강")]
+done = [("hello-uv 노트북, 커널 .venv", "터미널과 Git 9강 · 25–27쪽"), ("+=, -=", "1강"), ("리스트, for, f-string, end=", "2강"), ("2차원 리스트 scores", "3강"), ("딕셔너리 stock[o] -= 1", "4강"), ("if, elif, else", "6강")]
 for i, (a_, b_) in enumerate(done):
     o.append(f'<div{bi("rise", 1)}{DELAY(i * 90)} style="position:absolute;left:96px;top:{T0 + i * 108}px;width:880px;height:96px;display:flex;flex-direction:row;gap:24px;align-items:center;border-bottom:2px solid {LINE}">'
              + f'<x-icon name="CheckCircle" style="width:44px;height:44px;color:{GR}"></x-icon>'
@@ -378,7 +378,7 @@ steps_ = [p(f"font-size:32px;color:{INK}", "VS Code로 hello-uv 폴더 열기"),
 for i, inner in enumerate(steps_):
     o.append(f'<div{bi("rise", 2)}{DELAY(90 + i * 90)} style="position:absolute;left:1000px;top:{T0 + 108 + i * 120}px;width:824px;height:104px;display:flex;flex-direction:row;gap:20px;align-items:center">' + num(i + 1, JP, 40) + inner + '</div>')
 o.append(caption("기억이 안 나면 왼쪽에 적힌 챕터를 먼저 다시 봐요.", 3, 900))
-W("ready", o, "1강부터 쓰던 basics.ipynb를 열고 시작해요. 터미널과 Git 9강에서 만든 hello-uv 폴더를 VS Code로 열어요. 1강의 +=와 -=, 2강의 for와 f-string, print의 end, 3강의 2차원 리스트, 4강의 items(), 6강의 if를 그대로 써요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 셀 번호는 파트마다 [1]부터 다시 셌어요.")
+W("ready", o, "1강부터 쓰던 basics.ipynb를 열고 시작해요. 터미널과 Git 9강에서 만든 hello-uv 폴더를 VS Code로 열어요. 1강의 +=와 -=, 2강의 for와 f-string, print의 end, 3강의 2차원 리스트, 4강의 딕셔너리 값 바꾸기, 6강의 if를 그대로 써요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 셀 번호는 파트마다 [1]부터 다시 셌어요.")
 
 # ---------- part 1 ----------
 FS[0] = 38
@@ -487,7 +487,7 @@ for k in range(3):
     o.append(ohl(96, T0, 4, k, tw("1번 손님") + 30, "mark", k + 2))
 o.append(tag(PX + 230, T0 + 335, "다음 숫자가 들어가요", BL, 2))
 o.append(hl(96, T0, cw, 2, 1, "note", 5))
-o.append(rtag(96, cw, ly(T0, 2), "사람에게 보일 번호는 1부터", OR, 5))
+o.append(rtag(96, cw, ly(T0, 2), "보일 번호는 1부터", OR, 5))
 o.append(caption("\"n번 반복\"은 for i in range(n): 이에요.", 5))
 W("r-for", o, "for 뒤에 리스트 대신 range를 넣으면 정한 횟수만큼 돌아요. range(3)은 0, 1, 2라서 세 번 돌고, i에는 차례로 0, 1, 2가 들어가요. 손님 번호처럼 사람에게 보일 번호는 1부터 세는 게 자연스러워서 range(1, 4)로 1, 2, 3을 만들어요. i는 정해진 이름이 아니에요. 번호라는 뜻의 index 앞 글자를 관례로 많이 쓰고, n이나 k로 적어도 돼요. 1파트의 [1, 2, 3] 리스트도 range(1, 4)로 바꿔 쓸 수 있어요." + REAL)
 
@@ -500,7 +500,7 @@ o += cell(c4, 96, T0, cw)
 o.append(hl(96, T0, cw, 1, 1, "mark", 1))
 o.append(rtag(96, cw, ly(T0, 1), "len(menus)는 3, 그래서 0, 1, 2", BL, 1))
 o.append(hl(96, T0, cw, 2, 1, "run", 2))
-o.append(rtag(96, cw, ly(T0, 2), "i번 칸을 꺼내요 (13)", GR, 2))
+o.append(rtag(96, cw, ly(T0, 2), "i번 칸을 꺼내요 (2강)", GR, 2))
 SL = 1180
 o.append(slots(["coffee", "latte", "cake"], SL, 720, 200, 90, fs=30, ids=["ri-s0", "ri-s1", "ri-s2"]))
 o.append(p(f"position:absolute;left:{SL}px;top:676px;font-family:{MONO};font-size:26px;font-weight:700;color:{GRAY}", "menus"))
@@ -607,13 +607,13 @@ o.append(rtag(96, cw, ly(T0, 0.5), "2줄", BL, 1))
 o.append(hl(96, T0, cw, 2, 4, "note", 2))
 o.append(rtag(96, cw, ly(T0, 3.5), "4줄", OR, 2))
 o += plain_rows(1000, T0, 824, [("언제", "횟수나 묶음이 정해졌을 때", "조건이 False가 될 때까지"), ("예", "메뉴 하나씩, 10번 반복", "돈이 남는 동안, 재고가 있는 동안"),
-                                 ("멈춤", "값이 떨어지면 저절로", "값 바꾸기를 직접 적어야"), ("실수", "거의 없어요", "무한 반복")],
+                                 ("멈춤", "값이 떨어지면 저절로", "값 바꾸기를 직접 적어야"), ("실수", "끝 숫자, 돌면서 지우기", "무한 반복")],
                 [90, 330, 340], 3, 112, ["", "for", "while"], 28, [GRAY, BL, OR], step=False)
 o.append(f'<div id="wv-stop" style="position:absolute;left:1000px;top:{T0 + 60 + 2 * 112}px;width:824px;height:112px"></div>')
 o.append(spot(4, target="wv-stop", pad=4, r=12))
 o.append(spot_off(5))
 o.append(caption("둘 다 쓸 수 있으면 for가 짧고 안전해요.", 5))
-W("w-vs", o, "횟수나 묶음이 정해져 있으면 for, 몇 번 돌지 모르면 while을 써요. 1부터 3까지 찍는 일은 for와 while 둘 다 할 수 있어요. for는 range가 숫자를 알아서 바꿔 줘서 두 줄이에요. while은 시작값과 값 바꾸기를 직접 적어서 네 줄이에요. 돈이 남는 동안, 재고가 있는 동안처럼 몇 번 돌지 모를 때 while을 써요. while은 값 바꾸기를 빼먹으면 앞 장처럼 끝나지 않으니 그 줄부터 확인해요." + REAL)
+W("w-vs", o, "횟수나 묶음이 정해져 있으면 for, 몇 번 돌지 모르면 while을 써요. 1부터 3까지 찍는 일은 for와 while 둘 다 할 수 있어요. for는 range가 숫자를 알아서 바꿔 줘서 두 줄이에요. while은 시작값과 값 바꾸기를 직접 적어서 네 줄이에요. 돈이 남는 동안, 재고가 있는 동안처럼 몇 번 돌지 모를 때 while을 써요. while은 값 바꾸기를 빼먹으면 앞 장처럼 끝나지 않으니 그 줄부터 확인해요. for에도 자주 하는 실수가 있어요. 끝 숫자를 하나 더 적거나 돌고 있는 리스트를 지우는 실수는 6파트에서 봐요." + REAL)
 
 # ---------- part 4 ----------
 ORD = ['orders = ["coffee", "cake", "latte", "tea", "cake"]', 'soldout = ["latte"]']
@@ -648,7 +648,7 @@ o += state_row(1234, T0 + 380, ORDERS, ["받음", "받음", "멈춤", "안 봄",
 o += state_row(1234, T0 + 590, ORDERS, ["받음", "받음", "건너뜀", "받음", "받음"], 4, "continue · 셀 [2]", OR)
 o.append(caption("continue는 \"이번만 넘기기\". 아래 줄을 건너뛰고 다음 차례로 가요.", 5))
 o = [x.replace(">        continue</p>", f'>        <span{MARK(1)} style="color:{OR};background:{ORBG};border-radius:6px">continue</span></p>', 1) if 'id="c-b2"' in x or ">        continue</p>" in x else x for x in o]
-W("b-continue", o, "continue를 만나면 아래 줄을 건너뛰고 다음 차례로 가요. 앞 장과 같은 주문 리스트에서 break만 continue로 바꿨어요. latte에서 품절이라고 찍은 뒤 continue를 만나요. continue는 주황 화살표처럼 for 줄로 돌아가 다음 주문을 꺼내요. 그래서 latte의 주문 받았어요만 빠지고 tea와 cake는 받아요. 오른쪽에 두 결과를 나란히 놓았어요. break는 latte에서 끝나서 셋만 봤고, continue는 다섯을 모두 봤어요. 셀 [2]는 셀 [1]의 orders와 soldout을 그대로 써요." + REAL)
+W("b-continue", o, "continue를 만나면 아래 줄을 건너뛰고 다음 차례로 가요. 앞 장과 같은 주문 리스트에서 break만 continue로 바꿨어요. latte에서 품절이라고 찍은 뒤 continue를 만나요. continue는 주황 화살표처럼 for 줄로 돌아가 다음 주문을 꺼내요. 그래서 latte의 주문 받았어요만 빠지고 tea와 cake는 받아요. 오른쪽에 두 결과를 나란히 놓았어요. break는 latte에서 끝나서 셋만 봤고, continue는 다섯을 모두 봤어요. for는 다음 값을 알아서 꺼내 주지만 while은 그렇지 않아요. while에서 continue를 쓸 땐 i += 1을 continue 위에 적어요. 아래에 있으면 그 줄까지 건너뛰어서 같은 차례만 되풀이해요. 셀 [2]는 셀 [1]의 orders와 soldout을 그대로 써요." + REAL)
 
 FS[0] = 30
 o = [sec("b-jump")] + head(EB4, "화살표로 보면 어디로 가는지 보여요", K4)
@@ -770,7 +770,7 @@ o.append(rtag(96, cw, ly(200, 0), "바깥 · dan = 2, 3", BL, 1))
 o.append(hl(96, 200, cw, 1, 2, "run", 2))
 o.append(rtag(96, cw, ly(200, 1.5), "안쪽 · i = 1, 2, 3", GR, 2))
 GX = 1180
-o.append(grid([[f"{d}x{i}" for i in range(1, 4)] for d in range(2, 4)], GX, 520, 170, 90, states={(0, j): "on" for j in range(3)}, attrs=STAGGER(3, 120), fs=30, color=GR))
+o.append(grid([[f"{d}x{i}" for i in range(1, 4)] for d in range(2, 4)], GX, 520, 170, 90, states={(0, j): "on" for j in range(3)}, attrs=STAGGER(3, 120), fs=30, color=GR, cols=["i=1", "i=2", "i=3"], rnames=["dan=2", "dan=3"], hw=96))
 o.append(tag(GX, 470, "바깥이 한 번 돌 때 안쪽은 세 번", GR, 3, 28, False))
 o.append(ohl(96, 200, 4, 0, tw("2 x 1 = 2") + 30, "run", 3, 3))
 o.append(hl(96, 200, cw, 3, 1, "note", 4))
@@ -824,16 +824,20 @@ o.append(hl(96, T0, cw, 3, 1, "err", 1))
 o.append(underline(2, cx(96, 11) - 2, cx(96, 16) + 2, oy(T0, 5, 0) + LH() / 2 - 2, RED))
 o.append(tag(cx(96, 0) + tw(c1["out"][0]) + 60, oy(T0, 5, 0), "tea가 하나 남았어요", RED, 2))
 PX = 1180
-o.append(p(f"position:absolute;left:{PX}px;top:{T0}px;font-size:26px;font-weight:700;color:{RED}", "0번 tea를 지우면 뒤가 한 칸씩 당겨져요", bi("fade", 3)))
-o.append(slots(["tea", "tea", "coffee", "tea", "cake"], PX, T0 + 44, 116, 70, attrs=bi("rise", 3), fs=24, states=[(RED, REDBG), "on", "on", "on", "on"], color=GRAY, bg="#FFFFFF"))
-o.append(slots(["tea", "coffee", "tea", "cake"], PX, T0 + 190, 116, 70, attrs=bi("rise", 3), fs=24, states=["on", (OR, ORBG), "on", "on"], color=GRAY, bg="#FFFFFF"))
-o.append(p(f"position:absolute;left:{PX}px;top:{T0 + 300}px;width:644px;font-size:26px;font-weight:700;line-height:1.5;color:{SUB}", "for는 다음 차례인 1번 coffee로 가서 당겨진 tea를 못 봐요", bi("fade", 3)))
+rounds = [("0번 tea를 지우면 뒤가 한 칸씩 당겨져요", RED, ["tea", "tea", "coffee", "tea", "cake"], {0: (RED, REDBG)}, 3),
+          ("다음 차례는 1번 coffee, 당겨진 tea는 못 봐요", OR, ["tea", "coffee", "tea", "cake"], {1: (OR, ORBG)}, 4),
+          ("2번 tea를 만났지만 remove는 맨 앞 tea를 지워요", RED, ["tea", "coffee", "tea", "cake"], {0: (RED, REDBG), 2: (OR, ORBG)}, 5),
+          ("그래서 뒤쪽 tea가 남아요", SUB, ["coffee", "tea", "cake"], {}, 5)]
+for k, (txt, col, items, mark_, b_) in enumerate(rounds):
+    y = T0 + k * 180
+    o.append(p(f"position:absolute;left:{PX}px;top:{y}px;font-size:26px;font-weight:700;color:{col}", txt, bi("fade", b_)))
+    o.append(slots(items, PX, y + 42, 116, 70, attrs=bi("rise", b_), fs=24, states=[mark_.get(i, "on") for i in range(len(items))], color=GRAY, bg="#FFFFFF"))
 T2 = 600
-o += cell(c2, 96, T2, cw, sel=False, attrs=bi("rise", 4))
-o.append(hl(96, T2, cw, 4, 1, "run", 4))
-o.append(tag(tx(96, ["        keep.append(o)"]), ly(T2, 4), "남길 것만 새 리스트에 (6강의 골라 담기)", GR, 4))
-o.append(caption("돌고 있는 리스트는 지우지 않아요. 새 리스트에 모아요.", 5, 960))
-W("t-remove", o, "돌고 있는 리스트를 지우면 당겨진 값을 건너뛰어서 하나를 놓쳐요. 주문에서 tea를 모두 지우려고 돌면서 remove했어요. 그런데 tea 하나가 남았어요. 0번 tea를 지우면 뒤의 값이 한 칸씩 앞으로 당겨져서 둘째 tea가 0번 자리로 와요. for는 이미 0번을 봤으니 다음 차례인 1번으로 넘어가요. 오류가 나지 않아서 놓치기 쉬워요. 원래 리스트는 그대로 두고 남길 것만 새 리스트에 모아요." + NEWK + REAL, ("p6", "함정과 실습"))
+o += cell(c2, 96, T2, cw, sel=False, attrs=bi("rise", 6))
+o.append(hl(96, T2, cw, 4, 1, "run", 6))
+o.append(tag(tx(96, ["        keep.append(o)"]), ly(T2, 4), "남길 것만 새 리스트에 (6강의 골라 담기)", GR, 6))
+o.append(caption("돌고 있는 리스트는 지우지 않아요. 새 리스트에 모아요.", 7, 960))
+W("t-remove", o, "돌고 있는 리스트를 지우면 당겨진 값을 건너뛰어서 하나를 놓쳐요. 주문에서 tea를 모두 지우려고 돌면서 remove했어요. 그런데 tea 하나가 남았어요. 0번 tea를 지우면 뒤의 값이 한 칸씩 앞으로 당겨져서 둘째 tea가 0번 자리로 와요. for는 이미 0번을 봤으니 다음 차례인 1번 coffee로 넘어가요. 셋째 차례에는 2번 칸에서 뒤쪽 tea를 만나요. 그런데 remove는 지금 보는 칸이 아니라 맨 앞의 tea를 지워요. 그래서 못 본 둘째 tea가 지워지고 뒤쪽 tea가 남아요. 오류가 나지 않아서 놓치기 쉬워요. 원래 리스트는 그대로 두고 남길 것만 새 리스트에 모아요." + NEWK + REAL, ("p6", "함정과 실습"))
 
 FS[0] = 26
 o = [sec("t-indent")] + head(EB6, "들여쓰기 한 단계 차이로 결과가 달라져요", RED)
@@ -887,7 +891,7 @@ o += trace(1290, 560, [("손님", 90), ("want", 90), ("stock", 110), ("", 110)],
 o.append(spot(4, target="xs-r2", pad=8, r=12))
 o.append(spot_off(5))
 o.append(caption("멈출 조건이 두 개면 하나는 while에, 하나는 if와 break로 적어요.", 5, 970))
-W("x-stock", o, "멈출 이유가 두 가지면 하나는 while 조건에, 하나는 if와 break로 적어요. 재고 5잔으로 손님 주문을 차례로 받아요. 손님이 원하는 잔 수는 orders 리스트에 있어요. while은 i가 손님 수보다 작은 동안 돌아요. 원하는 잔 수가 재고보다 많으면 재고가 모자란다고 알리고 break해요. 아니면 재고에서 빼고 판매에 더하고, i를 1 늘려 다음 손님으로 가요. 3번 손님은 3잔을 원하는데 2잔뿐이라 멈춰요. 번호 i는 0부터라 손님에게는 i + 1로 보여 줘요." + REAL)
+W("x-stock", o, "멈출 이유가 두 가지면 하나는 while 조건에, 하나는 if와 break로 적어요. 재고 5잔으로 손님 주문을 차례로 받아요. 손님이 원하는 잔 수는 orders 리스트에 있어요. while은 i가 손님 수보다 작은 동안 돌아요. 원하는 잔 수가 재고보다 많으면 재고가 모자란다고 알리고 break해요. 아니면 재고에서 빼고 판매에 더하고, i를 1 늘려 다음 손님으로 가요. 3번 손님은 3잔을 원하는데 2잔뿐이라 멈춰요. 번호 i는 0부터라 손님에게는 i + 1로 보여 줘요. 여기서 break만 continue로 바꾸면 맨 아래의 i += 1까지 건너뛰어서 3번 손님만 끝없이 되풀이해요. 건너뛰려면 continue 바로 위에 i += 1을 한 줄 더 적어요." + REAL)
 
 FS[0] = 28
 o = [sec("x-soldout")] + head(EB6, "처음 품절이 나오면 주문을 멈춰요", K6)
@@ -900,8 +904,8 @@ o.append(rtag(96, cw, ly(T0, 4), "품절이면 break", RED, 1))
 o.append(hl(96, T0, cw, 6, 1, "mark", 2))
 o.append(rtag(96, cw, ly(T0, 6), "4강처럼 값 바꾸기", BL, 2))
 o += state_row(1234, 640, ["coffee", "latte", "coffee", "latte", "cake"], ["나감", "나감", "나감", "멈춤", "안 봄"], 3, "다섯째 cake는 재고가 있어도 안 봐요", K6)
-o.append(caption("break를 continue로 바꾸면 품절만 건너뛰고 cake도 받아요.", 4, 960))
-W("x-soldout", o, "처음 품절이 나오면 break로 주문을 그만 받아요. 메뉴별 재고 딕셔너리와 주문 리스트가 있어요. 주문을 하나씩 꺼내 재고가 0인지 물어요. 0이 아니면 4강에서 배운 대로 stock[o] -= 1로 재고를 줄여요. latte는 둘째 주문에서 마지막 하나가 나가 0이 됐어요. 넷째 주문이 다시 latte라서 품절이에요를 찍고 break해요. 그래서 다섯째 cake는 재고가 있어도 받지 않았어요. break를 continue로 바꿔 실행해 보면 cake까지 받는 걸 확인할 수 있어요." + REAL)
+o.append(caption("break를 continue로, 멈춰요를 건너뛰어요로 바꾸면 cake도 받아요.", 4, 960))
+W("x-soldout", o, "처음 품절이 나오면 break로 주문을 그만 받아요. 메뉴별 재고 딕셔너리와 주문 리스트가 있어요. 주문을 하나씩 꺼내 재고가 0인지 물어요. 0이 아니면 4강에서 배운 대로 stock[o] -= 1로 재고를 줄여요. latte는 둘째 주문에서 마지막 하나가 나가 0이 됐어요. 넷째 주문이 다시 latte라서 품절이에요를 찍고 break해요. 그래서 다섯째 cake는 재고가 있어도 받지 않았어요. break를 continue로 바꿔 실행하면 cake까지 받아요. 이때 메시지의 주문을 멈춰요도 건너뛰어요로 같이 바꿔요. 안 바꾸면 멈춘다고 찍은 뒤에 cake를 받아서 출력이 어색해요." + REAL)
 
 FS[0] = 34
 o = [sec("x-gugu")] + head(EB6, "구구단 표를 한 번에 찍어요", K6)
@@ -909,7 +913,7 @@ c = {"id": "c-x3", "lines": ["for dan in range(2, 10):", '    print(f"{dan}단",
      "out": ["2단   2  4  6  8 10 12 14 16 18", "3단   3  6  9 12 15 18 21 24 27", "4단   4  8 12 16 20 24 28 32 36", "5단   5 10 15 20 25 30 35 40 45", "6단   6 12 18 24 30 36 42 48 54", "7단   7 14 21 28 35 42 49 56 63", "8단   8 16 24 32 40 48 56 64 72", "9단   9 18 27 36 45 54 63 72 81"], "wide": True}
 cw = cell_w(c["lines"])
 o += cell(c, 96, 196, cw)
-for k, (i, kind, t_, col) in enumerate([(1, "mark", 'end=" "로 줄을 안 바꿔요 (13)', BL), (3, "run", ">3은 3칸 오른쪽 맞춤 (13)", GR), (4, "note", "print()는 줄만 바꿔요", OR)]):
+for k, (i, kind, t_, col) in enumerate([(1, "mark", 'end=" "로 줄을 안 바꿔요 (2강)', BL), (3, "run", ">3은 3칸 오른쪽 맞춤 (2강)", GR), (4, "note", "print()는 줄만 바꿔요", OR)]):
     o.append(lspot(k + 1, 96 + 85, 196, cw - 85, 20 + 5 * LH(), 196 + 10 + i * LH(), LH(), bar=col))
     o.append(rtag(96, cw, ly(196, i), t_, col, k + 1))
 o.append(lspot_off(4))
@@ -937,7 +941,7 @@ W("x-guess", o, "6강의 elif로 힌트를 주고, 맞히면 break로 끝내요.
 # ---------- summary ----------
 o = [sec("trouble")] + head("정리", "막히면 오류의 마지막 줄을 봐요", RED)
 tr = [("셀이 끝나지 않고 출력이 계속 나와요", "while 조건이 늘 True예요", "■ 또는 Interrupt, 값 바꾸기 줄 넣기"),
-      ("KeyboardInterrupt", "직접 멈춘 표시라 오류가 아니에요", "값 바꾸기 줄 넣기"),
+      ("값 바꾸기 줄이 있는데도 안 끝나요", "while에서 continue가 i += 1을 건너뛰어요", "continue 위에 i += 1"),
       ("IndexError: list index out of range", "range(len(xs) + 1)처럼 칸을 넘었어요", "range(len(xs))"),
       ("1부터 5까지 도는데 4에서 끝나요", "range의 끝 숫자는 빠져요", "range(1, 6)"),
       ("지웠는데 하나가 남아요", "돌고 있는 리스트를 remove했어요", "새 리스트에 append"),
@@ -952,7 +956,7 @@ for i, (q, a_, cmd) in enumerate(tr):
              + p(f"width:600px;flex:none;font-size:25px;color:{SUB}", e(a_))
              + p(f"flex:1;{'font-family:' + MONO + ';font-size:24px;' if cmd.isascii() else 'font-size:25px;'}font-weight:700;color:{INK}", e(cmd)) + '</div>')
 o.append(caption("결과가 이상하면 반복 안에 print를 넣어 값이 어떻게 바뀌는지 찍어 봐요.", 4, 960))
-W("trouble", o, "결과가 이상하면 반복 안에 print를 넣어 값이 바뀌는 모습을 찍어 봐요. 1번과 2번은 무한 반복이에요. 정지 버튼으로 멈추고 값 바꾸기 줄을 넣어요. KeyboardInterrupt는 내가 멈춘 표시라 오류가 아니에요. 3번과 4번은 range의 끝 숫자 문제예요. 5번부터 7번은 오류 없이 결과만 이상한 경우예요. 반복 안에 print를 넣어 변수가 어떻게 바뀌는지 찍어 보면 원인이 보여요.", ("trouble", "정리"))
+W("trouble", o, "결과가 이상하면 반복 안에 print를 넣어 값이 바뀌는 모습을 찍어 봐요. 1번과 2번은 무한 반복이에요. 정지 버튼으로 멈추고 값 바꾸기 줄을 넣어요. 멈추면 나오는 KeyboardInterrupt는 내가 멈춘 표시라 오류가 아니에요. 값 바꾸기 줄이 있는데도 끝나지 않으면 continue가 그 줄을 건너뛰는지 봐요. 3번과 4번은 range의 끝 숫자 문제예요. 5번부터 7번은 오류 없이 결과만 이상한 경우예요. 반복 안에 print를 넣어 변수가 어떻게 바뀌는지 찍어 보면 원인이 보여요.", ("trouble", "정리"))
 
 o = [f'<section id="cheatsheet" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">한 장 요약</h2>']

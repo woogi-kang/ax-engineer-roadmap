@@ -1,0 +1,87 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-23T09:00:00Z"
+  },
+  "lists": "css",
+  "title": "파이썬 명령줄 도구",
+  "order": [
+    "cover",
+    "toc",
+    "prep",
+    "hard",
+    "forgot",
+    "doors",
+    "argv",
+    "argvuse",
+    "argvmiss",
+    "apfile",
+    "aphelp",
+    "apmin",
+    "apwrong",
+    "aptotal",
+    "trybad",
+    "main",
+    "pipe",
+    "stdin",
+    "bars",
+    "crash",
+    "read2",
+    "badout",
+    "stderr",
+    "paths",
+    "return",
+    "exitcode",
+    "exit",
+    "three",
+    "envone",
+    "export",
+    "secret",
+    "dotenv",
+    "final",
+    "trouble",
+    "cheatsheet"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "filename": {
+      "description": "파일 이름이 코드 안에 있으면",
+      "start": "hard"
+    },
+    "argparse": {
+      "description": "옵션과 도움말",
+      "start": "apfile"
+    },
+    "pipes": {
+      "description": "파이프와 표준 오류",
+      "start": "pipe"
+    },
+    "exitcode": {
+      "description": "종료 코드",
+      "start": "return"
+    },
+    "env": {
+      "description": "환경 변수와 비밀 값",
+      "start": "envone"
+    },
+    "trouble": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

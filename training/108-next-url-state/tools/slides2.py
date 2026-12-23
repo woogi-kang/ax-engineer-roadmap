@@ -188,12 +188,19 @@ ti2, ti2h, _ = term(980, 250, 844, DB, 20, "300ms 기다리기 · dev 터미널"
 o += [ti1, ti2]
 o.append(tag(96, 250 + ti1h + 40, f"GET {len(IM)}번", ERRC, 1, 30, lead=False))
 o.append(tag(980, 250 + ti1h + 40, f"GET {len(DB)}번", CLI, 3, 30, lead=False))
-DBF = F(E["debounce"]["files"], "components/MenuFilter.tsx")
-idb = next(i for i, l in enumerate(DBF) if "onChange={(e) => {" in l)
-eb = ed(["let timer = 0; // import 아래, 함수 밖", ""] + [l[6:] for l in DBF[idb:idb + 5]], "components/MenuFilter.tsx", left=96, top=250 + ti1h + 90, w=1728, fs=22, path="next-cafe › components › MenuFilter.tsx · 바뀐 곳만")
+eb = ed(["let timer = 0; // import 아래, 함수 밖", "", "onChange={(e) => { // 입력칸", "  const value = e.target.value;", "  window.clearTimeout(timer);", '  timer = window.setTimeout(() => update("q", value), 300);', "}}"],
+        "components/MenuFilter.tsx", left=96, top=250 + ti1h + 90, w=844, fs=21, path="바뀐 곳만")
+eb2 = ed(["useEffect(() => {", "  return () => window.clearTimeout(timer);", "}, []);", "", "function update(key: string, value: string) {", "  const params = new URLSearchParams(window.location.search);", "  …"],
+         "components/MenuFilter.tsx", left=980, top=250 + ti1h + 90, w=844, fs=21, path="바뀐 곳만")
 o.append(f'<div{rise(2)}>' + eb.html() + '</div>')
 o.append(eb.under(4, 4, "window.clearTimeout(timer);", CLI))
-W("er5", o, "한글은 글자를 조합하는 동안에도 onChange가 불려요. 아메를 치면 ㅇ, 아, 암, 아메가 차례로 들어와요. 바로 바꾸면 그때마다 주소가 바뀌고 서버에 한 번씩 물어서 dev 터미널에 GET이 네 줄 찍혀요. React 9강에서 clearInterval로 멈춘 것처럼, setTimeout으로 300ms 뒤에 바꾸도록 예약하고 다음 글자가 오면 clearTimeout으로 앞의 예약을 지워요. 그러면 마지막 아메 한 번만 주소를 바꿔요. 정렬 상자는 한 번 고르면 끝나니 바로 바꿔도 돼요." + TERM + TYPED + " 왼쪽과 오른쪽은 같은 값을 100ms 간격으로 넣고 각각 dev 터미널에서 받은 줄이에요. 줄 끝의 (next.js: …)는 줄였어요.")
+o.append(f'<div{rise(5)}>' + eb2.html() + '</div>')
+o.append(eb2.under(6, 1, "window.clearTimeout(timer);", CLI))
+o.append(eb2.under(6, 5, "window.location.search", CLI))
+yb = 250 + ti1h + 90 + max(eb.h, eb2.h) + 24
+o.append(p(f"position:absolute;left:96px;top:{yb}px;width:844px;font-size:26px;font-weight:700;color:{INK}", "다음 글자가 오면 앞의 예약을 지워요", fade(4)))
+o.append(p(f"position:absolute;left:980px;top:{yb}px;width:844px;font-size:26px;font-weight:700;color:{INK}", "떠나면 예약을 지우고, 실행될 때의 주소를 읽어요", fade(6)))
+W("er5", o, "한글은 글자를 조합하는 동안에도 onChange가 불려요. 아메를 치면 ㅇ, 아, 암, 아메가 차례로 들어와요. 바로 바꾸면 그때마다 주소가 바뀌고 서버에 한 번씩 물어서 dev 터미널에 GET이 네 줄 찍혀요. React 9강에서 clearInterval로 멈춘 것처럼, setTimeout으로 300ms 뒤에 바꾸도록 예약하고 다음 글자가 오면 clearTimeout으로 앞의 예약을 지워요. 그러면 마지막 아메 한 번만 주소를 바꿔요. 기다리는 0.3초 사이에 손님이 정렬을 고르거나 다른 페이지로 갈 수 있어요. 그래서 update는 글자를 친 순간의 searchParams 대신 window.location.search로 지금 주소를 다시 읽고, 페이지를 떠날 때는 useEffect의 정리 함수가 예약을 지워요. 정렬 상자는 한 번 고르면 끝나니 바로 바꿔도 돼요." + TERM + TYPED + " 왼쪽과 오른쪽은 같은 값을 100ms 간격으로 넣고 각각 dev 터미널에서 받은 줄이에요. 줄 끝의 (next.js: …)는 줄였어요.")
 
 # =====================================================================================================================
 # Part 8: real situations
@@ -257,7 +264,7 @@ o = [sec("recap")] + head("정리", "이럴 때 이렇게 해요")
 RCP = [("보내고 싶은 상태를 둬요", "주소 ?q=라&sort=price-asc", "useState, localStorage와 비교", URLC),
        ("서버에서 주소를 읽어요", "await searchParams", "typeof q === \"string\"로 거르기", SRV),
        ("입력이 주소를 바꾸게 해요", "router.replace", "\"use client\", URLSearchParams", CLI),
-       ("주소 값을 칸에 채워요", "defaultValue", "searchParams.get(\"q\") ?? \"\"", CLI),
+       ("주소 값을 칸에 채워요", "defaultValue, useEffect", "주소의 q가 바뀌면 칸에 다시 넣기", CLI),
        ("다른 페이지에서 보내요", "Link href={{ pathname, query }}", "한글을 알아서 %로", URLC),
        ("타자마다 묻지 않게 해요", "setTimeout 300ms", "clearTimeout으로 앞 예약 지우기", OR)]
 rows_ = []
@@ -267,7 +274,7 @@ for k, (when, what, code_, c) in enumerate(RCP):
                  + p(f"width:620px;font-family:{MONO};font-size:27px;font-weight:700;color:{c}", e(what))
                  + p(f"flex:1;font-size:24px;color:{SUB}", e(code_)) + '</div>')
 o.append(f'<div{STAGGER(1, 70)} style="position:absolute;left:96px;top:200px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 다른 사람에게 그대로 보여 주고 싶은 상태는 주소에 둬요. 서버 page는 await searchParams로 읽고 글자인지 확인해서 거르고 정렬해요. 브라우저의 MenuFilter는 'use client'와 세 hook, URLSearchParams로 주소를 고쳐 router.replace로 바꿔요. 주소 값은 defaultValue로 칸에 채우고, 다른 페이지에서는 Link로 보내요. 타자마다 서버에 묻지 않게 300ms 기다렸다 바꿔요. 다음 강의에서는 주소에 둘 수 없는 상태, 여러 컴포넌트가 같이 쓰는 상태를 다뤄요.")
+W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 다른 사람에게 그대로 보여 주고 싶은 상태는 주소에 둬요. 서버 page는 await searchParams로 읽고 글자인지 확인해서 거르고 정렬해요. 브라우저의 MenuFilter는 'use client'와 세 hook, URLSearchParams로 주소를 고쳐 router.replace로 바꿔요. 주소 값은 defaultValue로 칸에 채우고 주소가 바뀌면 useEffect로 다시 넣어요. 다른 페이지에서는 Link로 보내요. 타자마다 서버에 묻지 않게 300ms 기다렸다 바꿔요. 다음 강의에서는 주소에 둘 수 없는 상태, 여러 컴포넌트가 같이 쓰는 상태를 다뤄요.")
 
 o = [sec("cheatsheet", bg="#FFFFFF")] + head("한 장 요약", "주소에 상태를 둘 때 쓰는 줄")
 CA = [("page.tsx", 'export default async function MenuPage(\n  { searchParams }: PageProps<"/menu">) {\n  const { q, sort } = await searchParams;\n  const keyword = typeof q === "string" ? q : "";'),
@@ -277,7 +284,8 @@ CB = [("맨 위", '"use client";'),
       ("hook", "useSearchParams() usePathname() useRouter()"),
       ("고치기", "const params = new URLSearchParams(searchParams);\nparams.set(key, value)  /  params.delete(key)"),
       ("바꾸기", "const query = params.toString();\nrouter.replace(query ? `${pathname}?${query}` : pathname);"),
-      ("채우기", 'defaultValue={searchParams.get("q") ?? ""}')]
+      ("채우기", '<input ref={input} defaultValue={q} />\n<select value={searchParams.get("sort") ?? ""}>'),
+      ("따라가기", "useEffect(() => { … input.current.value = q; }, [q]);")]
 
 
 def sheet(x, title, color, rows, w=840, fs=20):
@@ -294,7 +302,7 @@ def sheet(x, title, color, rows, w=840, fs=20):
 
 o += sheet(96, "서버 · app/menu/page.tsx", SRV, CA, 790, 21)
 o += sheet(916, "브라우저 · components/MenuFilter.tsx", CLI, CB, 908, 21)
-W("cheatsheet", o, "주소에 상태를 둘 때 쓰는 줄을 한 장에 모았어요. 왼쪽은 서버 page예요. searchParams를 await로 꺼내고 글자인지 확인해요. loading.tsx는 지우지 않아요. 확인은 curl -G --data-urlencode로 해요. 오른쪽은 브라우저의 MenuFilter예요. 'use client', 세 hook, URLSearchParams로 고치고, 값이 다 비면 ? 없이 pathname만 넘겨요. 칸의 처음 값은 defaultValue로 채워요.")
+W("cheatsheet", o, "주소에 상태를 둘 때 쓰는 줄을 한 장에 모았어요. 왼쪽은 서버 page예요. searchParams를 await로 꺼내고 글자인지 확인해요. loading.tsx는 지우지 않아요. 확인은 curl -G --data-urlencode로 해요. 오른쪽은 브라우저의 MenuFilter예요. 'use client', 세 hook, URLSearchParams로 고치고, 값이 다 비면 ? 없이 pathname만 넘겨요. 입력칸의 처음 값은 defaultValue로 채우고, 주소의 q가 바뀌면 useEffect로 다시 넣어요. 정렬 상자는 value로 주소에 묶어요.")
 
 # ---------- order and toc ----------
 PARTS = [("Lightbulb", ERRC, "왜 필요한가", "why", "big"), ("Play", SRV, "가장 작은 예제", "min1", "min3"), ("Search", SRV, "하나씩 보기", "shape", "html"),

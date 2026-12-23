@@ -399,7 +399,9 @@
     "ZeroDivisionError: division by zero"
    ],
    "err": true,
-   "hidden": true
+   "page": 18,
+   "title": "0으로 나누면 ZeroDivisionError가 나요",
+   "part": "3. 사칙연산"
   },
   {
    "id": "r5c1",
@@ -408,7 +410,9 @@
    "expect": [
     "512"
    ],
-   "hidden": true
+   "page": 20,
+   "title": "거듭제곱끼리는 오른쪽부터 풀어요",
+   "part": "3. 사칙연산"
   },
   {
    "id": "r6c1",
@@ -613,6 +617,43 @@
    "page": 38,
    "title": "사이즈 업과 할인 조건을 and, or로 적어요",
    "part": "5. 카페 주문으로 풀어 보기"
+  },
+  {
+   "id": "r8c1",
+   "chain": "r8",
+   "code": "print(7 // 2)\nprint(-7 // 2)\nprint(7.0 // 2)",
+   "expect": [
+    "3",
+    "-4",
+    "3.0"
+   ],
+   "page": 18,
+   "title": "음수와 실수에 //를 쓰면",
+   "part": "3. 사칙연산"
+  },
+  {
+   "id": "r9c1",
+   "chain": "r9",
+   "code": "age = 25\nprint(age = 30)",
+   "expect": [
+    "TypeError: print() got an unexpected keyword argument 'age'"
+   ],
+   "err": true,
+   "page": 29,
+   "title": "print 괄호 안에 =를 하나만 쓰면",
+   "part": "4. 비교와 논리연산"
+  },
+  {
+   "id": "r10c1",
+   "chain": "r10",
+   "code": "americano = 4500\nlatte = 5000\ntotal = americano * 2 + latte\n\n# 가격이 올랐어요\namericano = 4800\nprint(\"합계:\", total)",
+   "expect": [
+    "합계: 14600"
+   ],
+   "page": 36,
+   "title": "직접 고치기 · 오른 가격으로 합계 다시 구하기",
+   "part": "5. 카페 주문으로 풀어 보기",
+   "diff": "가격을 4800원으로 바꿨는데 합계는 14000 그대로예요. 코드를 고쳐서 합계: 14600이 나오게 만들어 보세요. 비교를 누르면 고친 뒤에 나와야 할 출력이 보여요."
   }
  ]
 }

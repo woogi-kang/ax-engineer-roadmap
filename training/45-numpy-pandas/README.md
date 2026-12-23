@@ -1,6 +1,6 @@
 # 데이터 분석 1강 · NumPy와 pandas 시작하기
 
-> 머신러닝 기초 수업 전에 한 실습을 한 챕터로 정리했어요. 한 달 지출 12건을 리스트, NumPy 배열, pandas 표로 차례로 옮기면서 합계, 평균, 고르기, 정렬, 분류별 합계를 구해요. 터미널과 Git 9강의 uv, 10강의 VS Code 노트북, 파이썬 프로그래밍 2~12강, SQL 1~4강을 이어서 써요.
+> 머신러닝 기초 수업 전에 한 실습을 한 챕터로 정리했어요. 한 달 지출 12건을 리스트, NumPy 배열, pandas 표로 차례로 옮기면서 합계, 평균, 고르기, 정렬, 분류별 합계를 구해요. 터미널과 Git 9강의 uv, 10강의 VS Code 노트북, 파이썬 프로그래밍 2강부터 12강까지와 SQL 1~4강을 이어서 써요.
 
 <!-- curriculum:top -->
 
@@ -43,16 +43,15 @@
 | 3 · pandas 표 고르기 | 13~20 | DataFrame 만들기, `shape` `head`, 열 하나와 여러 개, 조건 필터, `&`, `sort_values` |
 | 4 · 열 더하고 묶기 | 21~25 | `/`와 `//`, 새 열, `loc`로 고치기, `groupby`, `value_counts` |
 | 5 · 비교와 오류 | 26~30 | 리스트, 배열, 표 비교표, SQL 비교표, `and`와 괄호 오류, `KeyError`, `ModuleNotFoundError` |
-| 6 · 실제 상황 | 31~33 | 가장 많이 쓴 곳 세 군데, 식비 예산 비교, 1만 원 넘는 지출 세기 |
+| 6 · 실제 상황 | 31~33 | 가장 많이 쓴 곳 세 군데, 식비 예산 비교, 1만 원 이상 쓴 지출 세기 |
 | 정리 | 34~35 | 막힐 때 보는 표, 한 장 요약 |
 
 ## 핵심 개념
 
-```
-파이썬 리스트        NumPy 배열              pandas DataFrame
-[3200, 1500]   ──▶  [3200 1500]       ──▶   열 이름이 붙은 표
-아무 값이나          숫자 칸을 한 번에 계산    숫자 열 하나하나가 배열
-```
+| 파이썬 리스트 | NumPy 배열 | pandas DataFrame |
+| --- | --- | --- |
+| `[3200, 1500]` | `[3200 1500]` | 열 이름이 붙은 표 |
+| 아무 값이나 담아요 | 숫자 칸을 한 번에 계산해요 | 숫자 열 하나하나가 배열이에요 |
 
 - 리스트 `* 2`는 같은 리스트를 이어 붙이고, 배열 `* 2`는 칸마다 2를 곱해요. 배열은 `+`, `-`, `/`, `//`도 칸마다 해요.
 - 배열에 비교를 하면 칸마다 True, False가 담긴 배열이 나와요. 그 배열을 대괄호에 넣으면 True 자리만 남아요.
@@ -209,7 +208,7 @@ Name: count, dtype: int64
 | `ModuleNotFoundError: No module named 'pandas'` | 프로젝트에 pandas를 넣지 않았거나 커널이 다른 파이썬이에요 | `uv add numpy pandas` 뒤 노트북 Restart, 커널이 `.venv`인지 확인 |
 | `AttributeError: 'list' object has no attribute 'mean'` | 리스트에 배열 메서드를 불렀어요 | `np.array(리스트)`로 바꾼 배열에 묻기 |
 | `TypeError: can only concatenate list (not "int") to list` | 리스트에 숫자를 더했어요 | 배열로 바꾸면 칸마다 더해져요 |
-| `ValueError: The truth value of a Series is ambiguous. ...` | 조건 두 개를 `and`로 이었어요 | `(조건1) & (조건2)` |
+| `ValueError: The truth value of a Series is ambiguous. ...` | 조건 두 개를 `and`로 이었어요. 숫자 조건 두 개를 괄호 없이 `&`로 이어도 나요 | `(조건1) & (조건2)` |
 | `TypeError: Cannot perform 'rand_' with a dtyped [int64] array and scalar of type [bool]` | `&` 양쪽 조건에 괄호가 없어요 | 조건마다 괄호로 감싸기 |
 | `KeyError: 'amout'` | 열 이름이 틀렸어요 | `spend.head()`로 머리글 확인 |
 | `KeyError: ('shop', 'amount')` | 열 두 개를 대괄호 한 겹에 적었어요 | `spend[["shop", "amount"]]` |

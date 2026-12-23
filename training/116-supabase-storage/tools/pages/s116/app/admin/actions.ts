@@ -43,7 +43,7 @@ export async function createMenu(
     };
   }
 
-  // 사진은 골랐을 때만 올려요. 안 고르면 112처럼 기본 사진을 써요.
+  // 사진은 골랐을 때만 올려요. 안 고르면 Next.js 19강처럼 기본 사진을 써요.
   let image: string | undefined;
   const photo = formData.get("photo");
   if (photo instanceof File && photo.size > 0) {

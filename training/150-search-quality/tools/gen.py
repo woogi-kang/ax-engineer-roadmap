@@ -130,7 +130,7 @@ o.append(why("앱이 손님이 어느 화면에서 물었는지 알면, 다른 �
 d.save("filter_code", o, "4강의 검색 함수에 source 매개변수를 더했어요. 기본값은 빈 글자라서, 아무것도 안 주면 4강과 똑같이 전체에서 찾아요. source를 주면 WHERE source = %s를 붙여요. 3강에서 조각마다 붙인 파일 이름 꼬리표가 여기서 쓰여요. 먼저 그 파일의 조각만 남기고, 남은 조각을 거리 순서로 줄 세워요. 값은 4강처럼 %s 자리에 따로 넘겨요. 질문 글을 SQL에 직접 끼우지 않아요.", part=("p2", "거르기"))
 
 o = d.page("filter_run", "2. 거르기", "알레르기 안내 안에서만 찾으면 맞는 조각이 1등이에요")
-t = Term(96, 200, 1728, [("cmd", "uv run filter.py")] + out_rows(O("150-01")), fs=34, lh=1.6, title="터미널 · 질문: 케이크 괜찮을까요?", sid="filter_run")
+t = Term(96, 200, 1728, [("cmd", "uv run src/filter.py")] + out_rows(O("150-01")), fs=34, lh=1.6, title="터미널 · 질문: 케이크 괜찮을까요?", sid="filter_run")
 o.append(t.html())
 o.append(t.mark(1, 2, "refund.md#3", ERR))
 o.append(t.tag(1, 2, "\"케이크\"에 끌렸어요", ERR))
@@ -173,7 +173,7 @@ o.append(t.mark(3, r, "0.67", SC))
 o.append(t.tag(3, r, "\"치즈 케이크와 스콘에는…\"", SRC))
 o.append(t.rows_band(4, r + 1, r + 2, GRAY, 0.25))
 o.append(t.tag(4, r + 2, "스콘이 없으면 0", GRAY))
-d.save("trgm_scone", o, "PostgreSQL에는 pg_trgm이라는 확장이 들어 있어요. CREATE EXTENSION으로 한 번 켜면 word_similarity() 함수를 쓸 수 있어요. 이 함수는 첫 글자가 둘째 글자 안 어딘가에 얼마나 비슷하게 들어 있는지를 0에서 1 사이로 알려 줘요. 스콘이 든 알레르기 둘째 조각만 0.67이고, 나머지는 0이에요. 뜻은 전혀 보지 않고 글자만 봐요. 맨 아래 NOTICE는 확장이 이미 켜져 있어서 건너뛰었다는 안내예요. 오류가 아니에요." + RUNE, part=("p3", "글자로 찾기"))
+d.save("trgm_scone", o, "PostgreSQL에는 pg_trgm이라는 확장이 들어 있어요. CREATE EXTENSION으로 한 번 켜면 word_similarity() 함수를 쓸 수 있어요. 이 함수는 첫 글자가 둘째 글자 안 어딘가에 얼마나 비슷하게 들어 있는지를 0에서 1 사이로 알려 줘요. 스콘이 든 알레르기 둘째 조각만 0.67이고, 나머지는 0이에요. 뜻은 전혀 보지 않고 글자만 봐요. 이미 확장을 켠 데이터베이스에서는 NOTICE로 시작하는 줄이 하나 더 나와요. 켜져 있어서 건너뛰었다는 안내라 그대로 두면 돼요." + RUNE, part=("p3", "글자로 찾기"))
 
 o = d.page("trgm_show", "3. 글자로 찾기", "pg_trgm은 낱말을 글자 세 개씩 묶어 비교해요")
 sh = O("150-05").split("\n")[:4]
@@ -222,7 +222,7 @@ d.save("keyword_code", o, "글자로 찾기를 함수로 만들었어요. WHERE�
 # part 4: 섞기
 # =====================================================================================================================
 o = d.page("compare", "4. 섞기", "두 검색의 1등이 다르면 섞은 결과는 어느 쪽일까요")
-t = Term(96, 200, 1728, [("cmd", "uv run compare.py")] + out_rows(O("150-03")), fs=30, lh=1.75, title="터미널", sid="compare")
+t = Term(96, 200, 1728, [("cmd", "uv run src/compare.py")] + out_rows(O("150-03")), fs=30, lh=1.75, title="터미널", sid="compare")
 o.append(t.html())
 for nm in ("스콘", "2만 원", "테라스"):
     i = t.find(nm + " |")
@@ -323,7 +323,7 @@ o.append(c.tag(3, isrt + 1, "점수 높은 keep개만", SC))
 d.save("rerank_code", o, "리랭크는 후보를 질문과 하나씩 짝지어 모델에게 다시 점수를 받는 거예요. 점수는 LLM API와 프롬프팅 5강의 Literal로 0, 1, 2, 3 네 값만 오게 막았어요. 지시에 점수마다 뜻을 적어 줘서 모델이 기준을 알고 매겨요. for 문이 후보마다 모델을 한 번씩 불러요. 후보가 5개면 5번이에요. 마지막에 점수가 높은 순서로 줄 세워 keep개, 기본 3개만 남겨요. 질문과 자료를 넣는 칸은 화면에서 줄였어요. 파일에는 질문 칸과 doc 칸이 있어요.", part=("p5", "다시 고르기"))
 
 o = d.page("rerank_run", "5. 다시 고르기", "모델이 매긴 점수로 세 질문 중 둘의 1등이 바뀌었어요")
-t = Term(96, 196, 1728, [("cmd", "uv run rerank_demo.py")] + out_rows(O("150-04")), fs=24, title="터미널", sid="rerank_run")
+t = Term(96, 196, 1728, [("cmd", "uv run src/rerank_demo.py")] + out_rows(O("150-04")), fs=24, title="터미널", sid="rerank_run")
 o.append(t.html())
 i = t.find("3점  refund.md#1")
 o.append(t.rows_band(1, i, i, A, 0.25))
@@ -363,12 +363,12 @@ for g, (lab, calls) in enumerate(CALLS):
             x += tw(nm, 30) + 32 + 24
 o.append(tag(1606, 480 + 30, "후보 수만큼", A, 2))
 o.append(caption(700, "모델 한 번이 임베딩이나 SQL보다 훨씬 오래 걸려요. 그래서 후보를 5개 안으로 줄이고, 리랭크는 그 몇 개에만 써요.", 3))
-d.save("rerank_cost", o, "10분 질문 하나를 처리할 때 부르는 것을 세어 봤어요. 찾고 섞는 데는 질문 임베딩 한 번과 SQL 두 번이면 돼요. 리랭크는 섞은 후보 5개마다 4B 모델을 한 번씩, 모두 다섯 번 불러요. 모델은 답을 글자로 써야 해서 한 번 부를 때마다 임베딩이나 SQL보다 훨씬 오래 걸려요. README를 만들 때 이 컴퓨터에서는 질문마다 몇 초씩 더 걸렸어요. 후보 수만큼 느려지니 후보를 늘리지 말고, 리랭크는 꼭 필요할 때만 써요.")
+d.save("rerank_cost", o, "10분 질문 하나를 처리할 때 부르는 것을 세어 봤어요. 찾고 섞는 데는 질문 임베딩 한 번과 SQL 두 번이면 돼요. 리랭크는 섞은 후보 5개마다 4B 모델을 한 번씩, 모두 다섯 번 불러요. 모델은 답을 글자로 써야 해서 한 번 부를 때마다 임베딩이나 SQL보다 훨씬 오래 걸려요. 후보 수만큼 느려지니 후보를 늘리지 말고, 리랭크는 꼭 필요할 때만 써요.")
 
 # =====================================================================================================================
 # part 6: 비교와 오류
 # =====================================================================================================================
-o = d.page("all_zero", "6. 비교와 오류", "후보가 모두 0점이면 '없음'으로 넘기는 코드를 쓸 수 있어요")
+o = d.page("all_zero", "6. 비교와 오류", "후보가 모두 0점이면 모델에게 묻지 않고 '없음'으로 답해요")
 rr4 = O("150-04").split("\n")
 ia = rr4.index("질문: 애기 데리고 가도 되나요?")
 t = Term(96, 196, 1728, out_rows("\n".join(rr4[ia:ia + 5])), fs=24, title="출력", sid="all_zero")
@@ -376,10 +376,10 @@ o.append(t.html())
 for k in range(3):
     o.append(t.mark(1, 2 + k, "0점", ERR))
 o.append(doc_card(96, 196 + t.h + 40, 1728, "seats.md#3 · 후보 1등", MAN["seats.md#3"], SRC, rise(2), fs=28, word="유모차는 1층 어디든 들어올 수 있어요.", order=2))
-ZERO = "if all(score == 0 for score, row in ranked):\n    return Answer(answer=NOT_FOUND, sources=[])   # 5강의 없음 문장"
-c = Code(96, 196 + t.h + 40 + 190, 1728, ZERO, title="이렇게 이어 붙일 수 있어요 (예시)", fs=26, sid="all_zero")
+ZERO = "return [(row[1], row[2], row[3], None) for score, row in ranked if score > 0]   # find()\n\nif not rows:                                            # answer()\n    return Answer(answer=NOT_FOUND, sources=[]), []     # 5강의 없음 문장"
+c = Code(96, 196 + t.h + 40 + 190, 1728, ZERO, title="hybrid_rag.py", fs=26, sid="all_zero")
 o.append(f'<div{rise(3)}>' + c.html() + '</div>')
-d.save("all_zero", o, "애기 데리고 가도 되냐는 질문에 모델은 후보 셋 모두 0점을 줬어요. 사실 1등 후보에는 유모차는 1층 어디든 들어올 수 있다는 문장이 있어요. 모델이 애기와 유모차를 잇지 못했어요. 그래도 이 점수는 쓸모가 있어요. 아래 코드처럼 모든 점수가 0이면 5강의 NOT_FOUND 문장으로 답하고 직원에게 넘길 수 있어요. 아래 코드는 오늘 실습 파일에는 없는 예시예요. 놓친 질문을 직원이 받으면, 그 질문을 7강의 평가셋에 넣어 다음에 고칠 수 있어요." + RUNN, part=("p6", "비교와 오류"))
+d.save("all_zero", o, "애기 데리고 가도 되냐는 질문에 모델은 후보 셋 모두 0점을 줬어요. 사실 1등 후보에는 유모차는 1층 어디든 들어올 수 있다는 문장이 있어요. 모델이 애기와 유모차를 잇지 못했어요. 그래도 이 점수는 쓸모가 있어요. 아래 코드는 hybrid_rag.py의 두 곳이에요. find()가 0점인 조각을 빼고, answer()는 남은 조각이 없으면 5강의 NOT_FOUND 문장으로 답해요. 이 답은 직원에게 넘겨요. 놓친 질문을 직원이 받으면, 그 질문을 7강의 평가셋에 넣어 다음에 고칠 수 있어요." + RUNN, part=("p6", "비교와 오류"))
 
 o = d.page("e_narrow", "6. 비교와 오류", "source 이름이 틀리면 오류 없이 빈 결과가 와요")
 c = Code(96, 196, 1728, 'vector_search(conn, "케이크 괜찮을까요?", k=3, source="allergy")', title="파이썬", fs=28, sid="e_narrow")

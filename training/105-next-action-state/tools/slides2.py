@@ -278,7 +278,7 @@ o = [sec("recap")] + head("정리", "이럴 때 이렇게 해요")
 RCP = [("액션의 결과를 화면에 보여 줘요", "useActionState(액션, 처음 state)", "[state, formAction, pending]", STC),
        ("useActionState에 액션을 넘겨요", "createMenu(prevState, formData)", "return한 값이 다음 state", AC),
        ("서버에서 값을 검사해요", "MenuSchema.safeParse(values)", "trim · min · coerce · int · positive", ZC),
-       ("칸마다 오류를 보여 줘요", "z.flattenError(error).fieldErrors", "state.errors?.name[0]", ERRC),
+       ("칸마다 오류를 보여 줘요", "z.flattenError(error).fieldErrors", "state.errors?.name?.[0]", ERRC),
        ("보내는 동안 버튼을 막아요", "useFormStatus() in SubmitButton", "form 안의 자식에서", FC),
        ("오류 뒤에도 적은 값을 남겨요", "values + defaultValue", "React 19는 칸을 되돌려요", STC)]
 rows_ = []
