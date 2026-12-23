@@ -471,7 +471,7 @@
     "htmlSha256": "d487332c4c16b3e942779cca68244e8c876e8ddd57f83e3b792e0b3ce4a64277"
   },
   "162-langgraph-state/langgraph-state-slides.pdf": {
-    "htmlSha256": "3fad6d769947c1ec680ba50b5b2b082ce2dce628ea3f8b2b9045bd21a2964d96"
+    "htmlSha256": "f1ab146dadf6c03ac0dd26bb3346b03b7bd63d70d0e986ffd555a890830ac40f"
   },
   "163-langgraph-interrupt/langgraph-interrupt-slides.pdf": {
     "htmlSha256": "050bb3e9b5c085c82785a5729876b6a8a658bbd3a73e557656ebeb3754803ecd"
@@ -483,31 +483,31 @@
     "htmlSha256": "61b089b10e617ead5d8b795d6167dde70bc89b7c5c8801d7fdc712b146c7e1b5"
   },
   "166-harness-rules/harness-rules-slides.pdf": {
-    "htmlSha256": "509230248bb8a5a4184a3b69266f9bbe11ef7066c2d28a492e48181c776a939a"
+    "htmlSha256": "93f4524b916f0f8f4399b3c88e714d2dce1ab16de3d9650eb7cb8d85c63554fc"
   },
   "167-harness-skills-hooks/harness-skills-hooks-slides.pdf": {
-    "htmlSha256": "499612e5487dc51d69f277fc3d5000b720ada575e5745428c7b343237765f92f"
+    "htmlSha256": "501ffe6c62bda78329d95061cc2ccba35293f7b597fdf12e201d373b9beee4ff"
   },
   "168-harness-in-code/harness-in-code-slides.pdf": {
     "htmlSha256": "a45528613bf99af16aea8bd008c50cca24beae9b35513670386ff87795a949a6"
   },
   "169-subagents/subagents-slides.pdf": {
-    "htmlSha256": "54585757ed6884be43c9f6fdbdf70c341ca6118cbdb385f647ce41fb0008f242"
+    "htmlSha256": "d64ad49faf9dc9de647327f80b74e74b38e6627f915288199b26052862a55896"
   },
   "170-llm-cost/llm-cost-slides.pdf": {
-    "htmlSha256": "132b9ea8f0e99bfa49a0baa23295ba4ed0cfea3ac69ccf256d64814440a0365c"
+    "htmlSha256": "669fee4cc0a78e59b611ebb591107b5504c465e22fff346d371e999b9745be2b"
   },
   "171-tracing-logs/tracing-logs-slides.pdf": {
-    "htmlSha256": "02562d6b32d381252109c3a92798334b982d6e75a046d7c015af9cbf0eb6f502"
+    "htmlSha256": "8800d410e4a06764c03b9fc86d1666e71e042ae24645485f23690ebb1046195f"
   },
   "172-eval-ci/eval-ci-slides.pdf": {
-    "htmlSha256": "934fbc8196e58b9b93b92e14405f9a77adc1bfdc3934757894c47f82da90bf38"
+    "htmlSha256": "cfb088050d13e5b19196298411dbceccbfd1c9b84d4e8205cef42a838ced9606"
   },
   "173-guardrails/guardrails-slides.pdf": {
-    "htmlSha256": "58f5a15c2e86de2dc2cccdaf39bec4d8667a1afc57d5b8bef588c5747694ca23"
+    "htmlSha256": "421c2c116823c3f2993ea556ab97a3eb15979f8a35c4db1c4268029cc9e2a2f1"
   },
   "174-versioning-deploy/versioning-deploy-slides.pdf": {
-    "htmlSha256": "681289539dac57634ae94986745a3a556ff7842c984cc5015b0a269a41414499"
+    "htmlSha256": "5ce14e5a4b0be36d01694d7fb4b535ace3490fe88760cd90ae0be6f638477d5b"
   },
   "extras/ai-branding/ai-branding-slides.pdf": {
     "htmlSha256": "e5e09972d734dfaee7d51d91a867bfba8e49516db5eb121c233ec360a16fda51"
@@ -534,7 +534,7 @@
     "htmlSha256": "de81e5c636a6bd0b1a9dc88bd86102bab8916b08167f2404aa407907e323977b"
   },
   "131-fastapi-first/fastapi-first-slides.pdf": {
-    "htmlSha256": "10cad07347232ac6b07b18a2fd56daab75ae234660284b94fa2477a86543e486"
+    "htmlSha256": "1d33aa90a5c477730478cd226a3da227f4c13e50a89a793deddd3ed62c09533d"
   },
   "132-fastapi-params/fastapi-params-slides.pdf": {
     "htmlSha256": "a619e84907799466d65eec0e324d1bc24f1e1b63d950b408fa15494732ce83b7"
@@ -543,13 +543,13 @@
     "htmlSha256": "0d24b067b9fd1fb26b31fea4cec00cc5cf23a2ad4a7f9bca0af57b0ed42ef503"
   },
   "136-fastapi-postgres/fastapi-postgres-slides.pdf": {
-    "htmlSha256": "76ecd9e5e7ff1a67ceb8f5faccb589a51ef94fb9f41d648162ff94edd04dc9e2"
+    "htmlSha256": "eae9dde38a129a7600f424b4f494b48d544513ef42997597cc20d31b76fad9b0"
   },
   "137-fastapi-frontend/fastapi-frontend-slides.pdf": {
-    "htmlSha256": "6215ed0db6f14cd0601e86c5ae373ece9c214161854bf7846eb67ebb50eff605"
+    "htmlSha256": "d8e7c14b08c87f19774032cefba9f4dced0e19c5d201a9ed0f3d2fb553c059b4"
   },
   "133-fastapi-body/fastapi-body-slides.pdf": {
-    "htmlSha256": "33194c017815018c7b37d082dd1d2c3136259adcad4a9a0fef69e6e316322e86"
+    "htmlSha256": "bc31eeba2c47cc22efcae824cf9a8952f5f2378d006a99704f9ce83a5e5b9332"
   },
   "134-fastapi-errors/fastapi-errors-slides.pdf": {
     "htmlSha256": "61f102b5aafaffb41768aab6e772f6d6a987167a3a2c6bea654c725225d26895"
