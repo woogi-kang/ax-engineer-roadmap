@@ -1,0 +1,11 @@
+내일은 가게가 쉬어요.
+
+total duration:       568.152708ms
+load duration:        738µs
+prompt eval count:    30 token(s)
+prompt eval cached:   29 token(s)
+prompt eval duration: 45.271ms
+prompt eval rate:     22.09 tokens/s
+eval count:           12 token(s)
+eval duration:        518.575ms
+eval rate:            23.14 tokens/s

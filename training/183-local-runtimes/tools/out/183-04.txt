@@ -1,0 +1,31 @@
+  Model
+    architecture        qwen3
+    parameters          4.0B
+    context length      262144
+    embedding length    2560
+    quantization        Q4_K_M
+    template source     gguf_chat_template
+
+  Capabilities
+    tools
+    thinking
+    completion
+
+  Parameters
+    temperature       0.2
+    top_k             20
+    top_p             0.8
+    num_ctx           4096
+    repeat_penalty    1
+    stop              "<|im_start|>"
+    stop              "<|im_end|>"
+
+  System
+    우리 카페의 안내 직원이에요. 아래 정보로만 두 문장 안에서 답해요.
+    영업시간: 화요일부터 일요일, 오전 10시부터 오후 8시까지. 월요일은 쉬어요.
+    ...
+
+  License
+    Apache License
+    Version 2.0, January 2004
+    ...

@@ -1,0 +1,14 @@
+{
+ "browser": "Chromium 160.0.8195.19",
+ "fake": null,
+ "serverRequests": [
+  "/classify"
+ ],
+ "steps": [
+  {
+   "status": "내장 모델이 이 기기나 한국어를 지원하지 않아요. 문의는 우리 서버로 보내요.",
+   "result": "",
+   "place": "서버 오류 503. Ollama 서버가 꺼져 있어요"
+  }
+ ]
+}

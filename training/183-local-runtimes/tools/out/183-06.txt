@@ -1,0 +1,25 @@
+{
+    "id": "chatcmpl-7YKHY5US23KS43AIJWZJ6H5WY6",
+    "object": "chat.completion",
+    "created": 1798002393,
+    "model": "cafe-guide",
+    "system_fingerprint": "fp_ollama",
+    "choices": [
+        {
+            "index": 0,
+            "message": {
+                "role": "assistant",
+                "content": "월요일은 쉬어요. 가도 안 됩니다."
+            },
+            "finish_reason": "stop"
+        }
+    ],
+    "usage": {
+        "prompt_tokens": 95,
+        "prompt_tokens_details": {
+            "cached_tokens": 94
+        },
+        "completion_tokens": 15,
+        "total_tokens": 110
+    }
+}

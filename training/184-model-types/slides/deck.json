@@ -1,0 +1,80 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-23T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "모델 종류와 멀티모달",
+  "order": [
+    "cover",
+    "toc",
+    "blind",
+    "sees",
+    "big",
+    "kinds",
+    "caps",
+    "embed",
+    "pull",
+    "path",
+    "shape",
+    "call",
+    "run",
+    "check",
+    "catch",
+    "typo",
+    "name",
+    "photo",
+    "j_receipt",
+    "j_search",
+    "j_call",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "들어가기",
+      "start": "blind"
+    },
+    "p2": {
+      "description": "모델 종류",
+      "start": "kinds"
+    },
+    "p3": {
+      "description": "터미널에서 사진 묻기",
+      "start": "pull"
+    },
+    "p4": {
+      "description": "파이썬으로 영수증 읽기",
+      "start": "shape"
+    },
+    "p5": {
+      "description": "오류와 함정",
+      "start": "typo"
+    },
+    "p6": {
+      "description": "실제 상황",
+      "start": "j_receipt"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

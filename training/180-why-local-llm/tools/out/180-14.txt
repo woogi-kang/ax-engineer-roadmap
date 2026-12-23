@@ -1,0 +1,1 @@
+Error: model 'qwen3:4c' not found

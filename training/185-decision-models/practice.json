@@ -1,0 +1,151 @@
+{
+ "v": 1,
+ "kind": "python",
+ "source": "tools/gen_responses.py로 d3:2b(Ollama 0.40.25)에서 받은 확률과 앞선 시험 기록 src/answers.json(2026-12-23). 실습 칸은 모델을 부르지 않아요",
+ "cells": [
+  {
+   "id": "a0",
+   "chain": "a",
+   "page": 11,
+   "title": "준비",
+   "part": "3 · 파이썬으로 분류하기",
+   "code": "import types\n\nRECORD = {'카드가 두 번 결제됐어요. 하나 취소해 주세요.': {'배송': 0.0, '교환': 0.0, '결제': 0.995, '기타': 0.005}, '라떼잔 시켰는데 에스프레소잔이 왔네요. 라떼잔으로 다시 주세요.': {'배송': 0.006, '교환': 0.714, '결제': 0.001, '기타': 0.28}, '배송이 너무 늦어서 그냥 취소하고 환불받을게요.': {'배송': 0.949, '교환': 0.005, '결제': 0.031, '기타': 0.015}, '무료 배송이라더니 배송비 3천 원이 청구됐네요.': {'배송': 0.553, '교환': 0.002, '결제': 0.034, '기타': 0.411}}\nREFUND = 0.5765638603922891\n\n\nclass Answer:\n    def __init__(self, **values):\n        self.__dict__.update(values)\n\n\ndef systemone(model, state, questions):\n    if state not in RECORD:\n        raise ValueError(\"이 칸에는 수업에서 받아 둔 문의만 있어요\")\n    answers = {}\n    for name, question in questions.items():\n        if question[\"type\"] == \"choice\":\n            probs = RECORD[state]\n            answers[name] = Answer(choice=max(probs, key=probs.get), probabilities=probs)\n        elif question[\"type\"] == \"noul\":\n            answers[name] = Answer(noul=REFUND)\n    return Answer(answers=answers)\n\n\nollama = types.ModuleType(\"ollama\")\nollama.systemone = systemone\nCARD = '카드가 두 번 결제됐어요. 하나 취소해 주세요.'\nSHIP = '무료 배송이라더니 배송비 3천 원이 청구됐네요.'\nLABELS = {\n    \"배송\": \"배송 상태, 도착 예정일, 배송지 변경, 배송 지연이나 분실\",\n    \"교환\": \"받은 물건을 다른 물건이나 새 물건으로 바꾸고 싶음\",\n    \"결제\": \"결제 오류, 이중 결제, 환불, 영수증, 할인과 쿠폰\",\n    \"기타\": \"위 셋에 해당하지 않는 문의\",\n}",
+   "hidden": true
+  },
+  {
+   "id": "a1",
+   "chain": "a",
+   "page": 11,
+   "title": "질문 이름으로 답을 꺼내요",
+   "part": "3 · 파이썬으로 분류하기",
+   "code": "response = ollama.systemone(\n    model=\"d3:2b\",\n    state=CARD,\n    questions={\n        \"label\": {\n            \"type\": \"choice\",\n            \"instructions\": \"이 손님 문의는 어느 분류에 맞나요?\",\n            \"criteria\": LABELS,\n        }\n    },\n)\nprint(response.answers[\"분류\"].choice)",
+   "expect": [
+    "결제"
+   ],
+   "diff": "고쳐 보는 칸이에요. questions에 적은 질문 이름과 answers에서 꺼내는 이름이 달라요. 꺼내는 이름을 고치세요."
+  },
+  {
+   "id": "a2",
+   "chain": "a",
+   "page": 12,
+   "title": "어느 선택지 사이에서 갈렸는지 봐요",
+   "part": "3 · 파이썬으로 분류하기",
+   "code": "answer = ollama.systemone(\n    model=\"d3:2b\",\n    state=SHIP,\n    questions={\"label\": {\"type\": \"choice\", \"instructions\": \"어느 분류에 맞나요?\", \"criteria\": LABELS}},\n).answers[\"label\"]\n\nfor name, p in answer.probabilities.items():\n    if p >= 0.0:\n        print(name, p)",
+   "expect": [
+    "배송 0.553",
+    "기타 0.411"
+   ],
+   "diff": "고쳐 보는 칸이에요. 배송비 문의의 확률 네 개가 다 나와요. 확률이 0.1 이상인 선택지 둘만 남게 기준을 고치세요."
+  },
+  {
+   "id": "a3",
+   "chain": "a",
+   "page": 13,
+   "title": "예, 아니요 질문의 확률을 꺼내요",
+   "part": "3 · 파이썬으로 분류하기",
+   "code": "response = ollama.systemone(\n    model=\"d3:2b\",\n    state=CARD,\n    questions={\n        \"label\": {\"type\": \"choice\", \"instructions\": \"어느 분류에 맞나요?\", \"criteria\": LABELS},\n        \"refund\": {\"type\": \"noul\", \"instructions\": \"손님이 돈을 돌려받고 싶어 하나요?\"},\n    },\n)\nprint(response.answers[\"label\"].choice)",
+   "expect": [
+    "0.58"
+   ],
+   "diff": "고쳐 보는 칸이에요. 분류 대신 refund 질문의 답을 찍으세요. noul 종류는 .noul로 꺼내요. round로 소수 둘째 자리까지 줄여요."
+  },
+  {
+   "id": "b0",
+   "chain": "b",
+   "page": 15,
+   "title": "준비",
+   "part": "4 · 확률로 넘기기",
+   "code": "import random\n\nrows = [\n    {'text': '주문한 원두가 아직도 안 왔어요. 언제 와요?', 'answer': '배송', 'model': '배송', 'p': 0.987},\n    {'text': '배송지를 회사로 바꿀 수 있을까요?', 'answer': '배송', 'model': '배송', 'p': 0.991},\n    {'text': '송장 번호가 조회가 안 돼요.', 'answer': '배송', 'model': '배송', 'p': 0.615},\n    {'text': '제주도는 며칠 걸리나요?', 'answer': '배송', 'model': '기타', 'p': 0.958},\n    {'text': '배송 완료라고 뜨는데 문 앞에 아무것도 없어요.', 'answer': '배송', 'model': '배송', 'p': 0.68},\n    {'text': '어제 받은 머그컵 손잡이가 깨져 있어요. 새 걸로 바꿔 주세요.', 'answer': '교환', 'model': '교환', 'p': 0.984},\n    {'text': 'M 사이즈를 시켰는데 작아요. L로 바꾸고 싶어요.', 'answer': '교환', 'model': '교환', 'p': 0.954},\n    {'text': '원두를 분쇄로 시켰는데 홀빈이 왔어요. 바꿔 주세요.', 'answer': '교환', 'model': '교환', 'p': 0.942},\n    {'text': '색상이 마음에 안 드는데 검정으로 교환되나요?', 'answer': '교환', 'model': '교환', 'p': 0.949},\n    {'text': '불량품이 온 것 같아요. 새 제품으로 다시 받고 싶어요.', 'answer': '교환', 'model': '교환', 'p': 0.987},\n    {'text': '카드가 두 번 결제됐어요. 하나 취소해 주세요.', 'answer': '결제', 'model': '결제', 'p': 0.995},\n    {'text': '환불은 언제 통장에 들어오나요?', 'answer': '결제', 'model': '결제', 'p': 0.961},\n    {'text': '쿠폰을 적용했는데 할인이 안 됐어요.', 'answer': '결제', 'model': '결제', 'p': 0.994},\n    {'text': '현금영수증 발급해 주세요.', 'answer': '결제', 'model': '결제', 'p': 0.903},\n    {'text': '결제 버튼을 누르면 오류가 나요.', 'answer': '결제', 'model': '결제', 'p': 0.977},\n    {'text': '영업시간이 몇 시까지예요?', 'answer': '기타', 'model': '기타', 'p': 0.998},\n    {'text': '매장에 주차할 수 있나요?', 'answer': '기타', 'model': '기타', 'p': 0.997},\n    {'text': '원두는 어떻게 보관하는 게 좋아요?', 'answer': '기타', 'model': '기타', 'p': 0.992},\n    {'text': '아르바이트 모집하나요?', 'answer': '기타', 'model': '기타', 'p': 0.998},\n    {'text': '비밀번호를 잊어버렸어요.', 'answer': '기타', 'model': '기타', 'p': 0.997},\n    {'text': '컵이 깨져서 왔는데 바꾸지 말고 돈으로 돌려주세요.', 'answer': '결제', 'model': '기타', 'p': 0.649},\n    {'text': '배송비가 왜 두 번 빠져나갔죠?', 'answer': '결제', 'model': '기타', 'p': 0.531},\n    {'text': '배송이 너무 늦어서 그냥 취소하고 환불받을게요.', 'answer': '결제', 'model': '배송', 'p': 0.949},\n    {'text': '교환하려다가 마음이 바뀌었어요. 환불로 해 주세요.', 'answer': '결제', 'model': '교환', 'p': 0.803},\n    {'text': '무료 배송이라더니 배송비 3천 원이 청구됐네요.', 'answer': '결제', 'model': '배송', 'p': 0.553},\n    {'text': '결제는 어제 했는데 아직 출발도 안 했네요.', 'answer': '배송', 'model': '결제', 'p': 0.366},\n    {'text': '교환 신청한 새 컵은 언제 도착해요?', 'answer': '배송', 'model': '배송', 'p': 0.63},\n    {'text': '돈은 다 냈는데 물건이 감감무소식이에요.', 'answer': '배송', 'model': '배송', 'p': 0.802},\n    {'text': '택배 기사님이 옆집에 두고 가셨대요. 제 물건 좀 찾아 주세요.', 'answer': '배송', 'model': '배송', 'p': 0.922},\n    {'text': '이사했는데 예전 주소로 주문해 버렸어요.', 'answer': '배송', 'model': '배송', 'p': 0.607},\n    {'text': '환불 말고요, 같은 걸로 새로 보내 주세요. 금이 갔어요.', 'answer': '교환', 'model': '교환', 'p': 0.879},\n    {'text': '라떼잔 시켰는데 에스프레소잔이 왔네요. 라떼잔으로 다시 주세요.', 'answer': '교환', 'model': '교환', 'p': 0.714},\n    {'text': '배송은 빨랐는데 뚜껑이 안 맞아요. 맞는 걸로 바꿔 주실 수 있죠?', 'answer': '교환', 'model': '교환', 'p': 0.946},\n    {'text': '선물받은 건데 이미 있는 거라 다른 디자인으로 받고 싶어요.', 'answer': '교환', 'model': '교환', 'p': 0.986},\n    {'text': '똑같은 값이면 큰 컵으로 바꿀 수 있나요?', 'answer': '교환', 'model': '교환', 'p': 0.894},\n    {'text': '배송 기사로 일하고 싶은데 어디에 지원해요?', 'answer': '기타', 'model': '기타', 'p': 0.928},\n    {'text': '이 컵 전자레인지에 돌려도 돼요?', 'answer': '기타', 'model': '기타', 'p': 0.939},\n    {'text': '사장님, 지난번 라떼 정말 맛있었어요.', 'answer': '기타', 'model': '기타', 'p': 0.945},\n    {'text': '카드 단말기 바꾸실 생각 없으세요? 싸게 해 드려요.', 'answer': '기타', 'model': '기타', 'p': 0.884},\n    {'text': '디카페인 원두도 파나요?', 'answer': '기타', 'model': '기타', 'p': 0.97},\n]",
+   "hidden": true
+  },
+  {
+   "id": "b1",
+   "chain": "b",
+   "page": 15,
+   "title": "기준을 0.8로 올려요",
+   "part": "4 · 확률로 넘기기",
+   "code": "cut = 0.0\nkept = [row for row in rows if row[\"p\"] >= cut]\nright = [row for row in kept if row[\"model\"] == row[\"answer\"]]\nprint(\"맡긴 문의\", len(kept))\nprint(\"맞힌 문의\", len(right))\nprint(\"직원에게\", len(rows) - len(kept))",
+   "expect": [
+    "맡긴 문의 31",
+    "맞힌 문의 28",
+    "직원에게 9"
+   ],
+   "diff": "고쳐 보는 칸이에요. 기준이 0이라 40개를 다 맡겨요. 0.8로 올리고 세 숫자가 어떻게 달라지는지 보세요."
+  },
+  {
+   "id": "b2",
+   "chain": "b",
+   "page": 15,
+   "title": "맡긴 문의 가운데 맞힌 비율을 구해요",
+   "part": "4 · 확률로 넘기기",
+   "code": "kept = [row for row in rows if row[\"p\"] >= 0.8]\nright = [row for row in kept if row[\"model\"] == row[\"answer\"]]\nprint(f\"맡긴 문의에서 맞힌 비율: {len(right) / len(rows):.1%}\")",
+   "expect": [
+    "맡긴 문의에서 맞힌 비율: 90.3%"
+   ],
+   "diff": "고쳐 보는 칸이에요. 지금은 직원에게 넘긴 9개까지 나눗셈에 들어가요. 맡긴 문의 수로 나누게 고치세요."
+  },
+  {
+   "id": "b3",
+   "chain": "b",
+   "page": 16,
+   "title": "목표에 맞는 가장 낮은 기준을 찾아요",
+   "part": "4 · 확률로 넘기기",
+   "code": "goal = 0.8\nfor cut in [0.0, 0.6, 0.8, 0.9, 0.95]:\n    kept = [row for row in rows if row[\"p\"] >= cut]\n    right = [row for row in kept if row[\"model\"] == row[\"answer\"]]\n    if len(right) / len(kept) >= goal:\n        print(\"고른 기준\", cut, \"직원에게\", len(rows) - len(kept))\n        break",
+   "expect": [
+    "고른 기준 0.8 직원에게 9"
+   ],
+   "diff": "고쳐 보는 칸이에요. 목표가 80%라 다 맡겨도 통과해요. 맡긴 문의의 90%를 맞히는 것으로 목표를 올리세요."
+  },
+  {
+   "id": "b4",
+   "chain": "b",
+   "page": 17,
+   "title": "낮은 확률만 직원에게 보내요",
+   "part": "4 · 확률로 넘기기",
+   "code": "CUT = 0.8\n\n\ndef route(label, p):\n    if p > CUT:\n        return \"직원 확인\"\n    return label\n\n\nprint(route(\"배송\", 0.987))\nprint(route(\"기타\", 0.649))\nprint(route(\"결제\", 0.366))",
+   "expect": [
+    "배송",
+    "직원 확인",
+    "직원 확인"
+   ],
+   "diff": "고쳐 보는 칸이에요. 확실한 문의가 직원에게 가고 애매한 문의가 그냥 지나가요. 비교 기호를 고치세요."
+  },
+  {
+   "id": "b5",
+   "chain": "b",
+   "page": 19,
+   "title": "기준을 고를 때 안 본 문의로 재요",
+   "part": "4 · 확률로 넘기기",
+   "code": "def rate(part, cut):\n    kept = [row for row in part if row[\"p\"] >= cut]\n    if not kept:\n        return None\n    return sum(row[\"model\"] == row[\"answer\"] for row in kept) / len(kept)\n\n\ngaps = []\nfor seed in range(200):\n    mixed = rows[:]\n    random.Random(seed).shuffle(mixed)\n    choose, check = mixed[:20], mixed[20:]\n    for cut in [0.0, 0.6, 0.8, 0.9, 0.95]:\n        score = rate(choose, cut)\n        if score and score >= 0.9:\n            again = rate(choose, cut)\n            if again is not None:\n                gaps.append(score - again)\n            break\nprint(f\"{len(gaps)}번 평균: 고른 쪽이 {sum(gaps) / len(gaps):.1%}p 높아요\")",
+   "expect": [
+    "164번 평균: 고른 쪽이 5.9%p 높아요"
+   ],
+   "diff": "고쳐 보는 칸이에요. choose로 기준을 고르고 choose로 다시 재서 차이가 0이에요. 남겨 둔 check로 재게 고치세요."
+  },
+  {
+   "id": "c1",
+   "chain": "c",
+   "page": 21,
+   "title": "예라고 볼 그림만 골라요",
+   "part": "5 · 그림에 묻기",
+   "code": "photos = [('box_ok.png', 0.001), ('box_torn.png', 0.952), ('receipt_cafe.png', 0.012), ('receipt_refund.png', 0.992)]\nfor name, p in photos:\n    if p >= 0.01:\n        print(name, p)",
+   "expect": [
+    "box_torn.png 0.952",
+    "receipt_refund.png 0.992"
+   ],
+   "diff": "고쳐 보는 칸이에요. 환불 표시가 없는 카페 영수증까지 나와요. 확률이 0.5 이상인 그림 둘만 나오게 고치세요."
+  },
+  {
+   "id": "d1",
+   "chain": "d",
+   "page": 25,
+   "title": "합계는 파이썬으로 셈해요",
+   "part": "6 · 비교와 함정",
+   "code": "coffee, cookie = 4500, 3000\nprint(f\"{coffee + cookie * 2:,}원\")",
+   "expect": [
+    "12,000원"
+   ],
+   "diff": "고쳐 보는 칸이에요. 커피가 두 잔, 쿠키가 한 개인데 거꾸로 곱했어요. 식을 고치세요."
+  }
+ ]
+}

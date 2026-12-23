@@ -1,0 +1,27 @@
+{
+ "browser": "Chromium 160.0.8195.19",
+ "fake": "downloadable",
+ "serverRequests": [],
+ "steps": [
+  {
+   "status": "모델을 받으면 내 기기에서 답해요. 그 전까지는 우리 서버로 보내요.",
+   "result": "",
+   "place": ""
+  },
+  {
+   "status": "모델을 받고 있어요. 50%",
+   "result": "",
+   "place": ""
+  },
+  {
+   "status": "내장 모델이 준비됐어요. 문의가 이 기기를 떠나지 않아요.",
+   "result": "",
+   "place": ""
+  },
+  {
+   "status": "내장 모델이 준비됐어요. 문의가 이 기기를 떠나지 않아요.",
+   "result": "배송",
+   "place": "내 기기에서 답했어요"
+  }
+ ]
+}

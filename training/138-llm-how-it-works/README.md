@@ -1,12 +1,12 @@
 # LLM API와 프롬프팅 1강 · LLM은 어떻게 답을 만드나요
 
-> 내 컴퓨터에 작은 언어 모델을 받아 터미널에서 직접 물어봐요. 같은 질문에 답이 매번 달라지는 까닭, 모르는 것도 그럴듯하게 답하는 까닭을 토큰과 다음 토큰 고르기로 설명해요. 터미널과 Git 1강의 터미널, Docker와 데이터베이스 3강의 `curl`을 이어서 써요.
+> 로컬 LLM 시작하기에서 받은 작은 언어 모델에 터미널로 다시 물어봐요. 같은 질문에 답이 매번 달라지는 까닭, 모르는 것도 그럴듯하게 답하는 까닭을 토큰과 다음 토큰 고르기로 설명해요. 터미널과 Git 1강의 터미널, Docker와 데이터베이스 3강의 `curl`을 이어서 써요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/138-llm-how-it-works/llm-how-it-works-slides.html) · [PDF 받기](https://axroadmap.com/decks/138-llm-how-it-works/llm-how-it-works-slides.pdf) | [FastAPI 10강 · 재시도와 중복 방지](../178-retry-idempotency) | [LLM API와 프롬프팅 2강 · 파이썬에서 모델 부르기](../139-llm-first-call) |
+| [브라우저로 열기](https://axroadmap.com/decks/138-llm-how-it-works/llm-how-it-works-slides.html) · [PDF 받기](https://axroadmap.com/decks/138-llm-how-it-works/llm-how-it-works-slides.pdf) | [로컬 LLM 시작하기 4강 · 실행 도구 고르기](../183-local-runtimes) | [LLM API와 프롬프팅 2강 · 파이썬에서 모델 부르기](../139-llm-first-call) |
 
 <!-- /curriculum:top -->
 
@@ -14,7 +14,7 @@
 
 ## 학습 목표
 
-- Ollama를 설치하고 작은 모델을 받아 `ollama run`으로 질문해요.
+- `ollama run`으로 같은 질문을 여러 번 하고 답이 달라지는 것을 봐요.
 - 글이 토큰으로 잘린다는 것을 `--verbose`의 토큰 수로 확인해요.
 - 모델은 다음 토큰을 하나씩 골라 이어 붙인다는 것과, `temperature`가 그 고르기를 얼마나 흔드는지 설명해요.
 - 컨텍스트 창이 한 번에 볼 수 있는 토큰 수의 한계라는 것을 말해요.
@@ -26,23 +26,13 @@
 | --- | :---: |
 | 터미널에서 명령 치기, 폴더 옮기기 | 터미널과 Git 1강 |
 | `curl 주소`로 요청 보내기 | Docker와 데이터베이스 3강 |
+| Ollama 설치, `pull`, `run`, `ls`, `ps` | 로컬 LLM 시작하기 1강 |
 | JSON 읽기 (`{ }`, `[ ]`, 이름과 값) | 자바스크립트 7강 |
 | `uv run 파일`로 파이썬 파일 실행하기 | 터미널과 Git 10강 |
 
-### Ollama 설치
+### Ollama 확인
 
-macOS는 Homebrew, Windows는 winget으로 설치해요.
-
-```bash
-# macOS
-brew install ollama
-brew services start ollama
-
-# Windows (PowerShell)
-winget install --id Ollama.Ollama -e
-```
-
-설치가 끝나면 모델을 받아요. 이 과목은 `qwen3:4b-instruct-2507-q4_K_M`(약 2.5GB)를 써요. 메모리 8GB 노트북에서도 돌아가는 크기예요.
+이 과목은 로컬 LLM 시작하기 1강에서 받은 `qwen3:4b-instruct-2507-q4_K_M`(약 2.5GB)을 계속 써요. 버전과 모델이 있는지 확인해요. 아직 설치하지 않았으면 [로컬 LLM 시작하기 1강](../180-why-local-llm)의 실습 1번을 먼저 해요.
 
 ```bash
 ollama --version
@@ -57,14 +47,14 @@ writing manifest
 success
 ```
 
-이미 받은 컴퓨터에서 다시 친 결과예요. 처음 받을 때는 2.5GB짜리 줄이 먼저 나오고 몇 분 걸려요.
+이미 받은 컴퓨터에서 다시 친 결과예요. `pull`은 받은 파일이 그대로인지 확인만 하고 `success`로 끝나요. 모델을 지웠다면 2.5GB를 다시 받느라 몇 분 걸려요.
 
 ## 구성
 
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
 | 1 · 들어가기 | 3~5 | 같은 명령에 다른 답, 처음 듣는 카페의 영업시간, 큰 그림 |
-| 2 · 내 컴퓨터에서 묻기 | 6~8 | Ollama 설치와 `pull`, `run`과 모델 이름 읽기, `list`와 `ps` |
+| 2 · 내 컴퓨터에서 묻기 | 6~8 | 설치와 모델 확인, `run`과 모델 이름 읽기, `list`와 `ps` |
 | 3 · 토큰 | 9~11 | `--verbose`의 토큰 수, 한국어와 영어 비교, 실제 답의 조각 |
 | 4 · 다음 토큰 고르기 | 12~16 | 자리마다 바뀌는 후보표, `logprobs`, `temperature`와 `seed`, 0과 1.2 비교, 후보가 몰린 질문 |
 | 5 · 컨텍스트 창과 환각 | 17~18 | `ollama show`와 `ps`의 컨텍스트 창, "모르면 모른다고" 한 줄 |
@@ -93,7 +83,7 @@ success
 - 모델은 답 전체를 한 번에 만들지 않아요. **다음 토큰 하나**를 고르고, 그 토큰을 붙인 글로 다시 다음 토큰을 골라요.
 - **temperature**는 확률표에서 고를 때 얼마나 모험할지예요. 0에 가까우면 가장 높은 것만, 1에 가까우면 낮은 것도 자주 골라요.
 - **컨텍스트 창**은 모델이 한 번에 볼 수 있는 토큰 수예요. 질문, 앞 대화, 붙인 자료, 답이 모두 이 안에 들어가야 해요.
-- 모델은 "모른다"보다 "그럴듯한 다음 토큰"을 먼저 골라요. 학습에 없는 우리 카페 메뉴를 물으면 있어 보이는 답을 지어내요. 이걸 **환각**이라고 불러요. 2과목 RAG가 이 문제를 푸는 방법이에요.
+- 모델은 "모른다"보다 "그럴듯한 다음 토큰"을 먼저 골라요. 학습에 없는 우리 카페 메뉴를 물으면 있어 보이는 답을 지어내요. 이걸 **환각**이라고 불러요. RAG 과목이 이 문제를 푸는 방법이에요.
 
 ## 실습
 
@@ -358,6 +348,6 @@ node ../tools/export.js slides llm-how-it-works-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: FastAPI 10강 · 재시도와 중복 방지](../178-retry-idempotency) · [커리큘럼](../README.md) · [다음: LLM API와 프롬프팅 2강 · 파이썬에서 모델 부르기 →](../139-llm-first-call)
+[← 이전: 로컬 LLM 시작하기 4강 · 실행 도구 고르기](../183-local-runtimes) · [커리큘럼](../README.md) · [다음: LLM API와 프롬프팅 2강 · 파이썬에서 모델 부르기 →](../139-llm-first-call)
 
 <!-- /curriculum:nav -->

@@ -2,7 +2,7 @@
 
 Story: the same question asked twice gets two different answers, and the model tells us opening hours of a cafe it has
 never heard of. Part 1 sets up the puzzle and the big picture (text, tokens, a table of next-token chances, a pick, append
-and repeat). Part 2 installs Ollama and asks from the terminal. Part 3 counts tokens with --verbose and shows the real
+and repeat). Part 2 checks the model pulled in 180 and asks from the terminal. Part 3 counts tokens with --verbose and shows the real
 pieces of one answer. Part 4 opens the candidates of one step (logprobs) and turns temperature. Part 5 is the context
 window (ollama show and ollama ps) and the made-up hours. Part 6 compares with a search engine and a function, then the
 two errors. Part 7 is two real jobs: three ad lines and a price that must be exact.
@@ -78,7 +78,7 @@ o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:{my}px;width:820
          + p(f"margin-top:10px;font-size:36px;font-weight:700;color:{INK}", "평일 오전 8시 ~ 오후 9시") + '</div>')
 o.append(tag(960, my + 72, "모델은 이 파일을 본 적이 없어요", GR, 2))
 o.append(caption(my + 230, "모르는 것을 물어도 \"모른다\"보다 있어 보이는 답이 먼저 나와요. 5파트에서 까닭을 봐요.", 3))
-d.save("hours", o, "이번에는 우리 카페 영업시간을 물어봤어요. 모델은 합정동 우리 카페를 알 수가 없어요. 이 모델이 학습한 글에 우리 카페 매뉴얼은 없으니까요. 그런데도 평일 11시부터 21시까지라고 자신 있게 답해요. 진짜 매뉴얼에는 오전 8시부터 오후 9시까지라고 적혀 있어요. 이 매뉴얼은 2과목 RAG에서 계속 써요. 이렇게 사실이 아닌 것을 그럴듯하게 지어내는 것을 환각이라고 불러요. 왜 이런 일이 생기는지도 답을 만드는 방법을 알면 풀려요." + RUNN)
+d.save("hours", o, "이번에는 우리 카페 영업시간을 물어봤어요. 모델은 합정동 우리 카페를 알 수가 없어요. 이 모델이 학습한 글에 우리 카페 매뉴얼은 없으니까요. 그런데도 평일 11시부터 21시까지라고 자신 있게 답해요. 진짜 매뉴얼에는 오전 8시부터 오후 9시까지라고 적혀 있어요. 이 매뉴얼은 RAG 과목에서 계속 써요. 이렇게 사실이 아닌 것을 그럴듯하게 지어내는 것을 환각이라고 불러요. 왜 이런 일이 생기는지도 답을 만드는 방법을 알면 풀려요." + RUNN)
 
 o = d.page("big", "1. 들어가기", "모델은 다음 토큰 하나를 고르고, 붙이고, 다시 골라요")
 NODES = [("질문 글", "라떼 한 잔 얼마예요?", Q, 96), ("토큰", "글을 자른 조각", TOK, 520), ("확률표", "다음 조각 후보와 확률", CH, 944), ("고르기", "temperature", SET, 1368)]
@@ -99,18 +99,18 @@ d.save("big", o, "오늘의 큰 그림이에요. 질문 글이 들어오면 모�
 # =====================================================================================================================
 # part 2: 내 컴퓨터에서 묻기
 # =====================================================================================================================
-o = d.page("install", "2. 내 컴퓨터에서 묻기", "Ollama를 설치하고 모델 파일을 받아요")
-c = Code(96, 200, 820, "# macOS\nbrew install ollama\nbrew services start ollama\n\n# Windows (PowerShell)\nwinget install --id Ollama.Ollama -e\n\n# 둘 다\nollama --version\nollama pull " + M,
-         title="설치", lang="sh", fs=22, sid="install")
+o = d.page("install", "2. 내 컴퓨터에서 묻기", "Ollama와 받아 둔 모델이 있는지 확인해요")
+c = Code(96, 200, 820, "# 버전이 나오면 설치돼 있어요\nollama --version\n\n# 받은 파일을 확인해요\nollama pull " + M + "\n\n# 설치가 안 돼 있으면\n# 로컬 LLM 시작하기 1강의\n# 실습 1번을 먼저 해요",
+         title="확인", lang="sh", fs=22, sid="install")
 o.append(c.html())
 v = [("cmd", "ollama --version")] + out_rows(O("138-01").split("\n")[0]) + [("cmd", "ollama pull " + M)] + out_rows("\n".join(O("138-01").split("\n")[1:]), "out")
 t = Term(956, 200, 868, v, fs=fit_fs(v, 868, 22), title="터미널 · Mac", sid="install")
 o.append(t.html())
 o.append(t.mark(1, 1, "0.40.25", TOK))
 o.append(t.mark(2, t.find("success"), "success", GR))
-o.append(caption(max(200 + c.h, 200 + t.h) + 50, "모델 파일은 약 2.5GB예요. 한 번 받아 두면 인터넷 없이도 물어볼 수 있어요.", 3))
+o.append(caption(max(200 + c.h, 200 + t.h) + 50, "이미 받은 모델이면 파일을 확인만 하고 success로 끝나요.", 3))
 o.append(why("내 컴퓨터에서 돌리면 API 키도 사용료도 없이 몇 번이든 실험해요", 4))
-d.save("install", o, "macOS는 Homebrew로 설치하고 brew services start로 Ollama 서버를 켜 둬요. Windows는 PowerShell에서 winget으로 설치하면 시작 메뉴에서 켜져요. ollama --version으로 0.40.25가 나오면 설치된 거예요. 그다음 ollama pull로 이 과목에서 쓸 모델을 받아요. 처음에는 2.5GB를 받느라 몇 분 걸리고, 이미 받았으면 오른쪽처럼 확인만 하고 success로 끝나요. 이 화면은 이미 받아 둔 Mac에서 다시 친 결과예요. 이 모델은 메모리 8GB 노트북에서도 돌아가는 작은 모델이에요. 회사에서는 클라우드 모델을 키로 부르는 일이 많은데, 원리는 같아서 이 과목은 내 컴퓨터에서 배워요." + RUNN)
+d.save("install", o, "Ollama와 모델은 로컬 LLM 시작하기 1강에서 설치하고 받아 뒀어요. ollama --version으로 0.40.25처럼 버전이 나오면 설치된 거예요. 숫자가 더 높아도 괜찮아요. ollama pull을 다시 치면 이미 받은 파일을 확인만 하고 success로 끝나요. 이 화면은 이미 받아 둔 Mac에서 다시 친 결과예요. 모델을 지웠다면 2.5GB를 다시 받느라 몇 분 걸려요. 회사에서는 클라우드 모델을 키로 부르는 일이 많은데, 원리는 같아서 이 과목은 내 컴퓨터에서 배워요." + RUNN)
 
 o = d.page("first", "2. 내 컴퓨터에서 묻기", "ollama run 뒤에 모델 이름과 질문을 적어요")
 t = Term(96, 200, 1728, [("cmd", ASK)], fs=30, title="터미널", sid="first")
@@ -154,7 +154,7 @@ o.append(t.rows_band(2, i_out, i_out, A, 0.30))
 o.append(t.tag(2, i_out, "답을 쓴 토큰 수", A))
 o.append(t.mark(3, [i for i, (_, s) in enumerate(t.rows) if s.startswith("eval rate")][0], "10.43 tokens/s", SET))
 o.append(why("토큰 수가 곧 걸리는 시간이고, 클라우드 모델에서는 곧 요금이에요", 4))
-d.save("verbose", o, "--verbose를 붙이면 답 아래에 숫자 몇 줄이 더 나와요. prompt eval count는 모델이 읽은 토큰 수, eval count는 답으로 쓴 토큰 수예요. 짧은 질문인데 26토큰이에요. 우리가 친 글 앞뒤에 대화라는 표시가 붙어서 그래요. eval rate는 1초에 쓴 토큰 수예요. 이 컴퓨터에서는 1초에 10토큰쯤 써서, 26토큰 답에 2.5초 걸렸어요. 토큰 수가 늘면 그만큼 느려지고, 6과목에서 볼 클라우드 모델은 토큰 수로 요금을 매겨요. 그래서 토큰을 세는 습관이 필요해요. 줄 맞춤이 들쭉날쭉한 것은 Ollama가 찍은 그대로예요." + RUNN, part=("p3", "토큰"))
+d.save("verbose", o, "--verbose를 붙이면 답 아래에 숫자 몇 줄이 더 나와요. prompt eval count는 모델이 읽은 토큰 수, eval count는 답으로 쓴 토큰 수예요. 짧은 질문인데 26토큰이에요. 우리가 친 글 앞뒤에 대화라는 표시가 붙어서 그래요. eval rate는 1초에 쓴 토큰 수예요. 이 컴퓨터에서는 1초에 10토큰쯤 써서, 26토큰 답에 2.5초 걸렸어요. 토큰 수가 늘면 그만큼 느려지고, LLM 운영 과목에서 볼 클라우드 모델은 토큰 수로 요금을 매겨요. 그래서 토큰을 세는 습관이 필요해요. 줄 맞춤이 들쭉날쭉한 것은 Ollama가 찍은 그대로예요." + RUNN, part=("p3", "토큰"))
 
 o = d.page("ko_en", "3. 토큰", "같은 뜻이면 한국어 질문이 영어보다 토큰이 조금 더 많아요")
 ko, en = O("138-04").split("\n")[0], O("138-05").split("\n")[0]
@@ -286,7 +286,7 @@ o.append(f'<div{rise(3)} style="position:absolute;left:96px;top:{wy}px;width:172
          + "".join(f'<div style="width:{w}px;flex:none;height:100%;background:{bg};display:flex;align-items:center;justify-content:center"><p style="font-size:26px;font-weight:700;color:#FFFFFF;white-space:nowrap">{e(s)}</p></div>'
                    for s, w, bg in (("규칙", 260, SLATE), ("앞 대화", 420, GRAY), ("붙인 자료", 480, TOK), ("질문", 200, Q), ("답", 360, A))) + '</div>')
 o.append(p(f"position:absolute;left:96px;top:{wy + 126}px;width:1728px;font-size:28px;font-weight:700;color:{SET}", "이 컴퓨터에서는 모두 합쳐 4096토큰까지예요. 넘치는 만큼은 모델이 보지 못해요.", rise(4)))
-d.save("context", o, "모델이 한 번에 볼 수 있는 토큰 수를 컨텍스트 창이라고 해요. ollama show의 context length 262144는 이 모델이 최대로 볼 수 있는 양이에요. 그런데 ollama ps의 CONTEXT 칸은 4096이에요. Ollama가 이 컴퓨터의 그래픽 메모리에 맞춰 4096토큰만 열어 둔 거예요. 그래픽 메모리가 24GB 이상이면 32768, 48GB 이상이면 262144로 더 크게 열려요. 내 값은 ollama ps로 봐요. 아래 띠처럼 규칙, 앞 대화, 붙인 자료, 질문, 그리고 모델이 쓸 답까지 모두 이 창 안에 들어가야 해요. 대화가 길어지거나 긴 문서를 붙이면 넘치는 만큼은 모델이 못 봐요. 3강에서 대화를 이어 갈 때, 2과목에서 자료를 붙일 때 이 한계를 다시 만나요. 아래 띠의 칸 크기는 비율을 보여 주려고 그린 그림이에요." + RUNN, part=("p5", "컨텍스트 창과 환각"))
+d.save("context", o, "모델이 한 번에 볼 수 있는 토큰 수를 컨텍스트 창이라고 해요. ollama show의 context length 262144는 이 모델이 최대로 볼 수 있는 양이에요. 그런데 ollama ps의 CONTEXT 칸은 4096이에요. Ollama가 이 컴퓨터의 그래픽 메모리에 맞춰 4096토큰만 열어 둔 거예요. 그래픽 메모리가 24GB 이상이면 32768, 48GB 이상이면 262144로 더 크게 열려요. 내 값은 ollama ps로 봐요. 아래 띠처럼 규칙, 앞 대화, 붙인 자료, 질문, 그리고 모델이 쓸 답까지 모두 이 창 안에 들어가야 해요. 대화가 길어지거나 긴 문서를 붙이면 넘치는 만큼은 모델이 못 봐요. 3강에서 대화를 이어 갈 때, RAG 과목에서 자료를 붙일 때 이 한계를 다시 만나요. 아래 띠의 칸 크기는 비율을 보여 주려고 그린 그림이에요." + RUNN, part=("p5", "컨텍스트 창과 환각"))
 
 DK = f'ollama run {M} "합정동 우리 카페 영업시간이 몇 시부터 몇 시까지예요? 모르면 지어내지 말고 모른다고 답해 주세요."'
 o = d.page("dontknow", "5. 컨텍스트 창과 환각", "한 줄 덧붙이면 모른다고 답해요. 그래도 답을 알게 되지는 않아요")
@@ -300,8 +300,8 @@ by = 200 + t1.h + 30 + t2.h + 50
 o.append(nbox(96, by, 520, 130, "모델이 아는 것", GRAY, "학습한 글", order=4, fs=30, mono=False))
 o.append(arrow(624, by + 65, 760, by + 65, TOK, 4))
 o.append(nbox(768, by, 520, 130, "+ 우리 매뉴얼", GR, "질문과 같이 넣어 줘요", order=4, fs=30, mono=False))
-o.append(tag(1320, by + 65, "2과목 RAG가 이 일을 해요", GR, 4))
-d.save("dontknow", o, "같은 질문 끝에 모르면 지어내지 말고 모른다고 답해 주세요를 붙였더니 모릅니다라고 답해요. 모델은 확률표에서 그럴듯한 다음 조각을 고를 뿐이라서, 우리 카페 영업시간처럼 학습한 글에 없는 사실도 영업시간 문장의 모양대로 이어 써요. 그게 환각이에요. 규칙 한 줄이 그 모양을 모른다는 쪽으로 바꿨어요. 하지만 그렇다고 맞는 답을 알게 되지는 않아요. 맞게 답하게 하려면 아래처럼 우리 매뉴얼을 찾아서 질문과 같이 넣어 줘야 해요. 2과목 RAG가 바로 그 방법이에요. 이런 규칙 줄은 4강에서 프롬프트의 한 칸으로 다시 배워요." + RUNN)
+o.append(tag(1320, by + 65, "RAG 과목에서 이 일을 해요", GR, 4))
+d.save("dontknow", o, "같은 질문 끝에 모르면 지어내지 말고 모른다고 답해 주세요를 붙였더니 모릅니다라고 답해요. 모델은 확률표에서 그럴듯한 다음 조각을 고를 뿐이라서, 우리 카페 영업시간처럼 학습한 글에 없는 사실도 영업시간 문장의 모양대로 이어 써요. 그게 환각이에요. 규칙 한 줄이 그 모양을 모른다는 쪽으로 바꿨어요. 하지만 그렇다고 맞는 답을 알게 되지는 않아요. 맞게 답하게 하려면 아래처럼 우리 매뉴얼을 찾아서 질문과 같이 넣어 줘야 해요. RAG 과목이 바로 그 방법이에요. 이런 규칙 줄은 4강에서 프롬프트의 한 칸으로 다시 배워요." + RUNN)
 
 # =====================================================================================================================
 # part 6: 비교와 오류
@@ -314,7 +314,7 @@ rows_ = [["답은 어디서 와요?", "있는 웹 문서를 찾아 보여 줘요
 o.append(table(96, 210, 1728, [("", 380), ("검색 엔진", 420), ("파이썬 함수", 360), ("LLM", 568)], rows_, fs=28, rowh=120,
                colors={(1, 3): A, (2, 3): ERR, (3, 3): A}, attrs=STAGGER(1, 90)))
 o.append(caption(210 + table_h(rows_, 120) + 40, "정확해야 하는 계산과 사실 확인은 코드와 검색에, 글은 모델에 맡겨요. 이 과목은 셋을 같이 써요.", 2))
-d.save("compare", o, "오늘 본 것을 이미 아는 두 가지와 비교해요. 검색 엔진은 있는 문서를 찾아서 보여 줘요. 그래서 출처가 있어요. 파이썬 함수는 코드에 적은 대로 계산해서 같은 입력에 늘 같은 답을 줘요. 모델은 학습한 글에서 배운 다음 조각의 확률로 글을 써요. temperature를 0으로 두면 거의 같은 답이 나와요. 내 컴퓨터에서는 세 번 다 같았는데, 클라우드 모델은 0이어도 조금 달라질 수 있어요. 그리고 모르는 것을 물으면 검색처럼 결과 없음이나 함수처럼 오류를 내지 않고 그럴듯하게 지어내요. 대신 글을 쓰고, 바꿔 말하고, 요약하는 일은 셋 중에 모델만 잘해요. 그래서 2과목에서는 검색으로 찾은 자료를 모델에 넣고, 3과목에서는 계산을 파이썬 함수에 맡기는 방법을 배워요.", part=("p6", "비교와 오류"))
+d.save("compare", o, "오늘 본 것을 이미 아는 두 가지와 비교해요. 검색 엔진은 있는 문서를 찾아서 보여 줘요. 그래서 출처가 있어요. 파이썬 함수는 코드에 적은 대로 계산해서 같은 입력에 늘 같은 답을 줘요. 모델은 학습한 글에서 배운 다음 조각의 확률로 글을 써요. temperature를 0으로 두면 거의 같은 답이 나와요. 내 컴퓨터에서는 세 번 다 같았는데, 클라우드 모델은 0이어도 조금 달라질 수 있어요. 그리고 모르는 것을 물으면 검색처럼 결과 없음이나 함수처럼 오류를 내지 않고 그럴듯하게 지어내요. 대신 글을 쓰고, 바꿔 말하고, 요약하는 일은 셋 중에 모델만 잘해요. 그래서 RAG 과목에서는 검색으로 찾은 자료를 모델에 넣고, 도구 호출과 MCP 과목에서는 계산을 파이썬 함수에 맡기는 방법을 배워요.", part=("p6", "비교와 오류"))
 
 o = d.page("e_server", "6. 비교와 오류", "서버가 꺼져 있으면 could not connect가 나와요")
 t = Term(96, 200, 1728, [("cmd", f'ollama run {M} "안녕"')] + out_rows(O("138-09")), fs=34, title="터미널", sid="e_server")
@@ -352,7 +352,7 @@ for k, (job, how, col) in enumerate(lt_):
              + p(f"width:760px;flex:none;font-size:36px;font-weight:700;color:{INK}", e(job))
              + p(f"flex:1;font-size:34px;font-weight:700;color:{col}", e("→ " + how)) + '</div>')
 o.append(caption(860, "13500을 세 번 다 맞혔어도, 계산은 2줄짜리 파이썬이 늘 맞아요.", 2))
-d.save("x_exact", o, "오늘 본 것을 일에 맞춰 정리해요. 주문 금액이나 재고 수처럼 틀리면 안 되는 값은 모델에게 묻지 않고 파이썬으로 계산해요. 앞에서 13500을 세 번 다 맞혔지만, 숫자를 한 자리씩 고르는 모델은 긴 계산에서 언제든 한 자리를 틀릴 수 있어요. 새 메뉴 이름이나 소개 문구처럼 여러 답이 괜찮은 일은 temperature를 1 안팎으로 두고 여러 벌 받아요. 리뷰를 좋음과 나쁨으로 나누는 것처럼 정해진 답 중에 고르는 일은 0으로 둬요. 영업시간처럼 우리 가게의 사실은 모델이 모르니 자료를 찾아 같이 넣어요. 3과목에서는 모델이 계산을 파이썬 함수에 맡기게 하는 방법도 배워요.")
+d.save("x_exact", o, "오늘 본 것을 일에 맞춰 정리해요. 주문 금액이나 재고 수처럼 틀리면 안 되는 값은 모델에게 묻지 않고 파이썬으로 계산해요. 앞에서 13500을 세 번 다 맞혔지만, 숫자를 한 자리씩 고르는 모델은 긴 계산에서 언제든 한 자리를 틀릴 수 있어요. 새 메뉴 이름이나 소개 문구처럼 여러 답이 괜찮은 일은 temperature를 1 안팎으로 두고 여러 벌 받아요. 리뷰를 좋음과 나쁨으로 나누는 것처럼 정해진 답 중에 고르는 일은 0으로 둬요. 영업시간처럼 우리 가게의 사실은 모델이 모르니 자료를 찾아 같이 넣어요. 도구 호출과 MCP 과목에서는 모델이 계산을 파이썬 함수에 맡기게 하는 방법도 배워요.")
 
 # =====================================================================================================================
 # wrap
@@ -383,4 +383,4 @@ PARTS = [("Lightbulb", Q, "들어가기", "twice", "big"), ("Code", TOK, "내 �
          ("Star", A, "실제 상황", "x_copy", "x_exact")]
 WANT = ["cover", "toc", "twice", "hours", "big", "install", "first", "list_ps", "verbose", "ko_en", "pieces", "loop", "candidates", "temp_json", "temp_runs", "sure",
         "context", "dontknow", "compare", "e_server", "e_model", "x_copy", "x_exact", "trouble", "recap", "cheatsheet"]
-d.finish(WANT, PARTS, "1파트는 같은 질문에 다른 답, 모르는 카페의 영업시간에서 시작해 큰 그림을 봐요. 2파트는 Ollama를 설치하고 터미널에서 물어봐요. 3파트는 토큰을 세고 실제 조각을 봐요. 4파트는 다음 조각의 후보표를 열고 temperature를 바꿔 봐요. 5파트는 컨텍스트 창과 환각, 6파트는 검색 엔진과 함수와의 비교, 자주 나는 오류예요. 7파트는 실제 일에 맞춰 어떻게 쓸지예요.")
+d.finish(WANT, PARTS, "1파트는 같은 질문에 다른 답, 모르는 카페의 영업시간에서 시작해 큰 그림을 봐요. 2파트는 받아 둔 모델을 확인하고 터미널에서 물어봐요. 3파트는 토큰을 세고 실제 조각을 봐요. 4파트는 다음 조각의 후보표를 열고 temperature를 바꿔 봐요. 5파트는 컨텍스트 창과 환각, 6파트는 검색 엔진과 함수와의 비교, 자주 나는 오류예요. 7파트는 실제 일에 맞춰 어떻게 쓸지예요.")

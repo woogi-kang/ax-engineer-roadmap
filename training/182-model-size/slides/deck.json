@@ -1,0 +1,82 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-23T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "내 컴퓨터에 맞는 크기",
+  "order": [
+    "cover",
+    "toc",
+    "big41",
+    "two",
+    "one_token",
+    "code_fn",
+    "code_run",
+    "ps_two",
+    "default",
+    "set_ctx",
+    "after",
+    "long",
+    "round",
+    "files",
+    "per_b",
+    "mine",
+    "pick",
+    "moe",
+    "verbose",
+    "monday",
+    "split",
+    "j_small",
+    "j_long",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "들어가기",
+      "start": "big41"
+    },
+    "p2": {
+      "description": "컨텍스트가 쓰는 메모리",
+      "start": "one_token"
+    },
+    "p3": {
+      "description": "num_ctx 바꾸기",
+      "start": "default"
+    },
+    "p4": {
+      "description": "양자화 Q4와 Q8",
+      "start": "round"
+    },
+    "p5": {
+      "description": "크기 고르기",
+      "start": "mine"
+    },
+    "p6": {
+      "description": "함정과 실제 상황",
+      "start": "monday"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

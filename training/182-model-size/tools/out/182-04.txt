@@ -1,0 +1,13 @@
+>>> /set parameter num_ctx 8192
+Set parameter 'num_ctx' to '8192'
+>>> /show parameters
+Model defined parameters:
+  repeat_penalty                 1
+  stop                           "<|im_start|>"
+  stop                           "<|im_end|>"
+  temperature                    0.7
+  top_k                          20
+  top_p                          0.8
+User defined parameters:
+  num_ctx                        8192
+>>> /bye

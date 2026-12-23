@@ -1,0 +1,21 @@
+  Model
+    architecture        qwen3_5
+    parameters          2.2B
+    context length      262144
+    embedding length    2048
+    quantization        mxfp8
+    requires            0.40.9
+    renderer            d3
+    template source     renderer
+
+  Capabilities
+    decision
+    vision
+
+  Parameters
+    num_ctx    262144
+
+  License
+    Apache License
+    Version 2.0, January 2004
+    ...

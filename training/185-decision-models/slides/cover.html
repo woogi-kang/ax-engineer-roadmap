@@ -1,0 +1,19 @@
+<section id="cover" data-transition="fade" style="background:#1D2330;color:#F6F5F1;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">
+<p style="font-size:28px;font-weight:700;color:#7FD3D9;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 로컬 모델 골라 쓰기 2강</p>
+<h1 id="cov-h1" data-build-in="slam order 1" style="max-width:900px;font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1;word-break:keep-all">고르기만 하는<br>decision 모델</h1>
+<p style="max-width:900px;font-size:38px;line-height:1.45;color:#BFC6D4;word-break:keep-all">답 대신 선택지마다 확률을 받아<br>자신 없는 문의는 사람에게 넘겨요</p>
+<p data-build-in="rise order 2" style="position:absolute;left:1090px;top:330px;font-size:34px;font-weight:700;color:#DCE6FF;white-space:nowrap">결제</p>
+<div data-build-in="wipe order 2" style="position:absolute;left:1190px;top:334px;width:437px;height:44px;border-radius:8px;background:#7EE787"></div>
+<p data-build-in="fade order 2" style="position:absolute;left:1645px;top:330px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;color:#7EE787;white-space:nowrap">0.995</p>
+<p data-build-in="rise order 2" style="position:absolute;left:1090px;top:422px;font-size:34px;font-weight:700;color:#DCE6FF;white-space:nowrap">기타</p>
+<div data-build-in="wipe order 2" style="position:absolute;left:1190px;top:426px;width:6px;height:44px;border-radius:8px;background:#8B93A5"></div>
+<p data-build-in="fade order 2" style="position:absolute;left:1214px;top:422px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;color:#8B93A5;white-space:nowrap">0.005</p>
+<p data-build-in="rise order 2" style="position:absolute;left:1090px;top:514px;font-size:34px;font-weight:700;color:#DCE6FF;white-space:nowrap">교환</p>
+<div data-build-in="wipe order 2" style="position:absolute;left:1190px;top:518px;width:6px;height:44px;border-radius:8px;background:#8B93A5"></div>
+<p data-build-in="fade order 2" style="position:absolute;left:1214px;top:514px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;color:#8B93A5;white-space:nowrap">0.000</p>
+<p data-build-in="rise order 2" style="position:absolute;left:1090px;top:606px;font-size:34px;font-weight:700;color:#DCE6FF;white-space:nowrap">배송</p>
+<div data-build-in="wipe order 2" style="position:absolute;left:1190px;top:610px;width:6px;height:44px;border-radius:8px;background:#8B93A5"></div>
+<p data-build-in="fade order 2" style="position:absolute;left:1214px;top:606px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;color:#8B93A5;white-space:nowrap">0.000</p>
+<p data-build-in="rise order 1" style="position:absolute;left:1090px;top:230px;font-size:30px;font-weight:700;color:#F2B66D;white-space:nowrap">“카드가 두 번 결제됐어요”</p>
+<aside>지금까지 쓴 모델은 글을 만들었어요. 오늘 쓰는 decision 모델은 글을 만들지 않아요. 상황과 질문과 선택지를 주면, 선택지마다 확률을 매겨서 돌려줘요. 오른쪽은 카드가 두 번 결제됐다는 문의를 넣고 실제로 받은 확률이에요. 확률이 있으면 자신 있는 답은 자동으로 처리하고, 애매한 답은 사람에게 넘기는 규칙을 만들 수 있어요. 가게 문의 분류기를 만들면서 배워요. 출력은 Ollama 0.40.25와 d3:2b로 실제로 받은 결과예요.</aside>
+</section>
