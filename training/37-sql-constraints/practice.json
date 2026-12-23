@@ -766,7 +766,7 @@
   {
    "id": "ex-data",
    "chain": "ex-data",
-   "code": "INSERT INTO member (name, email) VALUES ('kim', 'kim@mail.com'), ('lee', 'lee@mail.com');\nINSERT INTO product (name, price, stock) VALUES ('earphone', 89000, 3), ('tumbler', 15000, 10), ('battery', 32000, 5), ('mousepad', 9000, 0), ('usb\nSELECT * FROM product;",
+   "code": "INSERT INTO member (name, email) VALUES ('kim', 'kim@mail.com'), ('lee', 'lee@mail.com');\nINSERT INTO product (name, price, stock) VALUES ('earphone', 89000, 3), ('tumbler', 15000, 10), ('battery', 32000, 5), ('mousepad', 9000, 0), ('usb hub', 30000, 10);\nSELECT * FROM product;",
    "expect": [
     "shop_demo=# INSERT INTO member (name, email) VALUES ('kim', 'kim@mail.com'), ('lee', 'lee@mail.com');",
     "INSERT 0 2",
