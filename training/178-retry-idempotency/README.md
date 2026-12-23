@@ -1,4 +1,4 @@
-# FastAPI 3강 · 재시도와 중복 방지
+# FastAPI 10강 · 재시도와 중복 방지
 
 > 주문을 보냈는데 답이 오지 않아요. 다시 보냈더니 같은 주문이 두 건이에요. 첫 주문은 저장됐고 답만 사라진 거예요. 이 장면을 직접 만들어 본 다음, 몇 번을 다시 보내도 한 건만 남게 고쳐요. 그래도 안 된 주문은 표에 모아 두고 까닭을 고쳐 다시 보내요.
 
@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/178-retry-idempotency/retry-idempotency-slides.html) · [PDF 받기](https://axroadmap.com/decks/178-retry-idempotency/retry-idempotency-slides.pdf) | [FastAPI 2강 · HTTP와 REST 기초](../130-http-rest) | [LLM API와 프롬프팅 1강 · LLM은 어떻게 답을 만드나요](../138-llm-how-it-works) |
+| [브라우저로 열기](https://axroadmap.com/decks/178-retry-idempotency/retry-idempotency-slides.html) · [PDF 받기](https://axroadmap.com/decks/178-retry-idempotency/retry-idempotency-slides.pdf) | [FastAPI 9강 · React와 Next.js에 붙이기](../137-fastapi-frontend) | [LLM API와 프롬프팅 1강 · LLM은 어떻게 답을 만드나요](../138-llm-how-it-works) |
 
 <!-- /curriculum:top -->
 
@@ -22,12 +22,12 @@
 
 ## 시작하기 전에
 
-- FastAPI: `try`와 `except`, `json`([1강](../129-python-errors-files)), 메서드와 상태 코드, `curl`([2강](../130-http-rest))
+- FastAPI: `try`와 `except`, `json`([1강](../129-python-errors-files)), 메서드와 상태 코드, `curl`([2강](../130-http-rest)), 422([4강](../132-fastapi-params))
 - SQL: `RETURNING`([1강](../36-sql-basics)), `UNIQUE`([2강](../37-sql-constraints)), `BEGIN`과 `COMMIT`([8강](../43-sql-transaction)), psycopg([9강](../44-python-postgres))
 - 파이썬 프로그래밍: `import`와 `if __name__ == "__main__":`([17강](../28-python-modules))
 - 컨테이너 `my-pg`(비밀번호 `cafe1234`)와 데이터베이스 `shop_demo`([Docker와 데이터베이스 7강](../35-docker-cli), SQL 1강)
 
-SQL 9강의 `sports-app`과 FastAPI 2강의 `http-lab`은 건드리지 않아요. 새 폴더에서 해요. Windows는 Git Bash에서 명령을 쳐요.
+SQL 9강의 `sports-app`과 FastAPI 9강까지 만든 `cafe-api`는 건드리지 않아요. 새 폴더에서 해요. 이번 서버는 답을 일부러 늦추거나 끊을 수 있게 파이썬 표준 라이브러리로 미리 만들어 뒀어요. Windows는 Git Bash에서 명령을 쳐요.
 
 ## 구성
 
@@ -365,7 +365,7 @@ WHERE id = 2 RETURNING idem_key, body;
 | 키를 붙였는데 주문이 두 건이에요 | 다시 보낼 때마다 키를 새로 만들어요 | 키는 반복문 앞에서 한 번만 만들어요 |
 | `Connection refused` | 주문 서버가 꺼졌어요 | 서버 터미널을 봐요 |
 | 서버에 `500 OperationalError` | PostgreSQL에 접속하지 못했어요 | `docker start my-pg`를 쳐요 |
-| `Address already in use`. Windows는 오류 없이 켜지는데, 주문을 보내도 새 서버 터미널이 조용해요 | 8000번을 다른 서버가 쓰고 있어요 | FastAPI 2강의 서버처럼 먼저 켠 서버를 Ctrl+C로 꺼요 |
+| `Address already in use`. Windows는 오류 없이 켜지는데, 주문을 보내도 새 서버 터미널이 조용해요 | 8000번을 다른 서버가 쓰고 있어요 | `cafe-api`처럼 앞 강의에서 켠 서버를 Ctrl+C로 꺼요 |
 | psql 맨 아래에 `(END)`만 보이고 SQL이 안 쳐져요 | 표가 창보다 넓어서 psql이 `less` 화면으로 열었어요 | `q`를 누르면 돌아와요 |
 | psql의 `INSERT`가 답이 없어요 | 다른 창이 같은 키를 넣고 `COMMIT`을 안 했어요 | 그 창에서 `COMMIT;`이나 `ROLLBACK;`을 쳐요 |
 
@@ -394,6 +394,6 @@ node ../tools/build_player.js slides retry-idempotency-slides.html
 
 <!-- curriculum:nav -->
 
-[← 이전: FastAPI 2강 · HTTP와 REST 기초](../130-http-rest) · [커리큘럼](../README.md) · [다음: LLM API와 프롬프팅 1강 · LLM은 어떻게 답을 만드나요 →](../138-llm-how-it-works)
+[← 이전: FastAPI 9강 · React와 Next.js에 붙이기](../137-fastapi-frontend) · [커리큘럼](../README.md) · [다음: LLM API와 프롬프팅 1강 · LLM은 어떻게 답을 만드나요 →](../138-llm-how-it-works)
 
 <!-- /curriculum:nav -->

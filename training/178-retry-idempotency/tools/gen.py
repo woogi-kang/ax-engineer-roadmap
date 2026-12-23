@@ -407,7 +407,7 @@ def phone(x, y, w, h, title, inner, pid, order=None):
 
 # ---------- cover ----------
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px;overflow:hidden">',
-       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">FastAPI 3강</p>',
+       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">FastAPI 10강</p>',
        f'<h1{SLAM(1)} style="font-size:120px;font-weight:900;line-height:1.15;color:#F6F5F1">재시도와<br>중복 방지</h1>',
        '<p style="font-size:40px;line-height:1.4;color:#BFC6D4">답이 안 와서 다시 보낸 주문을<br>한 번만 저장해요</p>']
 c1, c2 = ses("lost-db"), ses("three-db")

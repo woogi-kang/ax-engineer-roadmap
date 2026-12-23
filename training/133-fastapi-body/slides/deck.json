@@ -1,0 +1,100 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-21T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "POST와 Pydantic으로 주문 받기",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "why_q",
+    "why_q2",
+    "addr",
+    "big",
+    "model",
+    "name",
+    "post_route",
+    "first_run",
+    "dot",
+    "get_orders",
+    "default",
+    "hole_qty",
+    "field",
+    "field_run",
+    "r422",
+    "e_types",
+    "e_ctype",
+    "conv",
+    "docs",
+    "schema",
+    "fetch",
+    "fetch422",
+    "cmp_param",
+    "cmp_manual",
+    "e_bracket",
+    "e_reload",
+    "e_holes",
+    "e_200",
+    "x_americano",
+    "x_default",
+    "x_many",
+    "trouble",
+    "recap"
+  ],
+  "sections": {
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "p1": {
+      "description": "왜 본문으로 받나요",
+      "start": "why"
+    },
+    "p2": {
+      "description": "BaseModel로 본문 받기",
+      "start": "model"
+    },
+    "p3": {
+      "description": "기본값과 Field",
+      "start": "default"
+    },
+    "p4": {
+      "description": "422 읽기",
+      "start": "r422"
+    },
+    "p5": {
+      "description": "/docs에서 본문 보기",
+      "start": "docs"
+    },
+    "p6": {
+      "description": "fetch와 앞 강의 비교",
+      "start": "fetch"
+    },
+    "p7": {
+      "description": "오류와 함정",
+      "start": "e_bracket"
+    },
+    "p8": {
+      "description": "실제 상황",
+      "start": "x_americano"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

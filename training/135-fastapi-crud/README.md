@@ -1,0 +1,374 @@
+# FastAPI 7강 · 메뉴 CRUD와 REST
+
+> 6강까지 우리 서버는 메뉴를 보여 주기만 했어요. 사장님이 유자차를 더하고 라떼 품절을 풀고 녹차를 내리려면 `main.py`의 메뉴 리스트를 직접 고쳐야 해요. 이번 강의는 `~/cafe-api`에 메뉴를 더하는 `POST /menus`, 통째로 바꾸는 `PUT /menus/{menu_id}`, 내리는 `DELETE /menus/{menu_id}`를 만들어요. 받는 모델 `MenuIn`과 돌려주는 모델 `Menu`를 나누고, 지운 뒤에도 번호가 겹치지 않게 `next_menu_id()`를 써요. 마지막에는 서버가 다시 켜지면 바꾼 메뉴가 모두 사라지는 장면을 보고, 8강의 PostgreSQL로 넘어가요.
+
+<!-- curriculum:top -->
+
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/135-fastapi-crud/fastapi-crud-slides.html) · [PDF 받기](https://axroadmap.com/decks/135-fastapi-crud/fastapi-crud-slides.pdf) | [FastAPI 6강 · 응답 모델과 상태 코드](../134-fastapi-errors) | [FastAPI 8강 · PostgreSQL에 저장하기](../136-fastapi-postgres) |
+
+<!-- /curriculum:top -->
+
+## 학습 목표
+
+- CRUD 네 글자를 HTTP 메서드(POST, GET, PUT, DELETE), SQL(INSERT, SELECT, UPDATE, DELETE), 우리 주소 `/menus`와 `/menus/{menu_id}`에 짝지어 말할 수 있어요.
+- 손님이 보내는 `MenuIn`(id 없음)과 서버가 돌려주는 `Menu`(id 있음)를 나누는 까닭을 설명해요.
+- `POST /menus`에서 `body.model_dump()`로 딕셔너리를 만들고 번호를 붙여 201로 돌려줘요.
+- `PUT /menus/{menu_id}`에서 `menu.update(...)`로 칸을 덮어쓰고, 칸이 빠지면 422가 오는 까닭을 PATCH와 비교해 말해요.
+- `DELETE /menus/{menu_id}`를 `status_code=204`로 만들고, 본문이 없다는 것을 `curl -i`로 확인해요.
+- `len(menus) + 1`이 지운 뒤에 번호를 겹치게 만드는 장면을 재현하고 `next_menu_id()`로 고쳐요.
+- 서버가 다시 켜지면 메모리 리스트가 처음으로 돌아간다는 것을 확인해요.
+
+## 시작하기 전에
+
+- 6강 끝 코드의 `~/cafe-api`에서 시작해요. `Menu`, `OrderIn`, `Order`, `find_menu`, `HTTPException`으로 404를 보내는 `read_menu`, 품절과 없는 메뉴를 400으로 막는 `create_order`가 있어야 해요.
+- 2강(HTTP와 REST)의 메서드 표, 201과 204, PUT과 PATCH, 같은 요청을 두 번 보내는 실험을 다시 써요. 5강의 `BaseModel`과 `Field`, 6강의 반환 타입과 `HTTPException`도 그대로 써요.
+- 파이썬은 파이썬 프로그래밍 2강의 리스트 `remove`, 4강의 딕셔너리, 7강의 반복문으로 최댓값 쌓기, 9강의 "넘겨 받은 딕셔너리를 고치면 원본이 바뀐다"를 써요.
+- 터미널은 두 개예요. 하나는 `uv run fastapi dev`로 서버를 켜 두고, 다른 하나에서 손님 역할로 curl을 쳐요. Windows는 Git Bash에서 쳐요.
+
+## 구성
+
+| 파트 | 쪽 | 내용 |
+| --- | --- | --- |
+| 들어가기 | 1~2 | 표지, 오늘의 순서 |
+| 1 · 왜 메뉴 API가 필요한가요 | 3~5 | `main.py`를 고쳐 저장하는 사장님 부탁 세 가지, 관리 화면과 서버 그림, CRUD와 메서드와 SQL 짝 맞추기 |
+| 2 · POST로 메뉴 더하기 | 6~11 | `MenuIn`과 `Menu`, `POST /menus` 다섯 줄, 201과 5번 메뉴, print로 본 `model_dump()`, 빼먹으면 500, 손님이 보낸 id는 버려짐 |
+| 3 · PUT으로 통째로 바꾸기 | 12~15 | `menu.update(...)`, 라떼 품절 풀기, 칸이 빠지면 422 missing, PATCH는 405 |
+| 4 · DELETE로 내리기 | 16~19 | `status_code=204`와 `remove`, 204와 두 번째 404, `len(menus) + 1`의 번호 겹침, `next_menu_id()` |
+| 5 · 주소표 한눈에 보기 | 20~21 | 읽기·바꾸기·지우기의 같은 세 줄, `/docs` |
+| 6 · 자주 나는 오류 | 22~26 | price 0의 422, 같은 POST 두 번, 없는 번호 404, 204에 본문 돌려주기, 번호 없는 DELETE와 주소창 |
+| 7 · 실제 상황 | 27~29 | 사장님 부탁을 요청 세 번으로, 내린 녹차 주문은 400, 다시 켜면 처음 메뉴로 |
+| 정리 | 30~32 | 막힐 때 보는 표, 다섯 길 정리, 오늘 더한 코드 |
+
+## 핵심 개념
+
+```
+관리 화면(손님)                                  서버(main.py)
+  더하기  ── POST   /menus          ──▶   create_menu   ─ menus.append(new)   ─▶ 201
+  바꾸기  ── PUT    /menus/2        ──▶   replace_menu  ─ menu.update(...)    ─▶ 200
+  내리기  ── DELETE /menus/4        ──▶   delete_menu   ─ menus.remove(menu)  ─▶ 204
+```
+
+### 메뉴를 바꿀 때마다 왜 코드를 고치면 안 되나요?
+
+지금은 `menus` 리스트가 `main.py` 안에 적혀 있어서, 유자차를 더하려면 개발자가 파일을 열고 줄을 적고 저장해야 해요. `uv run fastapi dev`가 저장을 알아채고 서버를 다시 켜 줘서 동작은 해요. 하지만 사장님은 코드를 열 수 없어요. 관리 화면의 버튼이 서버에 요청을 보내고, 서버가 리스트를 고치는 주소가 있어야 해요.
+
+### CRUD는 무엇과 짝을 이루나요?
+
+| CRUD | 하는 일 | 메서드 | SQL | 우리 주소 | 성공 |
+| --- | --- | --- | --- | --- | --- |
+| Create | 만들기 | POST | INSERT | `/menus` | 201 |
+| Read | 보기 | GET | SELECT | `/menus`, `/menus/{menu_id}` | 200 |
+| Update | 바꾸기 | PUT | UPDATE | `/menus/{menu_id}` | 200 |
+| Delete | 지우기 | DELETE | DELETE | `/menus/{menu_id}` | 204 |
+
+2강의 REST 규칙 그대로예요. 주소는 복수 명사 모음 `/menus`와 그중 하나 `/menus/{menu_id}` 두 개뿐이고, 할 일은 메서드가 말해요. `/addMenu` 같은 주소는 만들지 않아요.
+
+### 왜 받는 모델과 돌려주는 모델을 나누나요?
+
+```python
+class MenuIn(BaseModel):
+    name: str
+    price: int = Field(gt=0)
+    soldOut: bool = False
+```
+
+`MenuIn`에는 id가 없어요. 번호를 손님에게 맡기면 두 사람이 같은 번호를 보낼 수 있으니까요. 손님이 본문에 `"id": 99`를 넣어 보내도 Pydantic은 `MenuIn`에 적힌 칸만 꺼내고 나머지는 버려요(11쪽). `gt=0`은 0보다 커야 한다는 조건이에요. 5강의 `ge=1`(1 이상)과 한 글자 차이예요. `soldOut`은 기본값이 있어서 안 보내면 `False`예요. 돌려줄 때는 6강의 `Menu`(id, name, price, soldOut)를 반환 타입으로 써요.
+
+### `model_dump()`는 왜 필요한가요?
+
+`body`는 Pydantic 모델이라서 `body["id"] = 5`처럼 칸을 넣으면 `TypeError: 'MenuIn' object does not support item assignment`로 멈추고 손님은 500을 받아요(10쪽). `body.model_dump()`는 모델을 딕셔너리로 바꿔요. `menus` 리스트 안의 다른 메뉴와 같은 모양이 되고, `new["id"] = ...`로 번호를 넣을 수 있어요. 딕셔너리에서는 id가 맨 뒤에 붙지만, 반환 타입 `Menu`가 칸 순서를 id, name, price, soldOut으로 정리해서 응답에서는 id가 맨 앞이에요(9쪽).
+
+### PUT에 한 칸만 보내면 왜 422인가요?
+
+PUT은 2강에서 본 대로 통째로 바꾸는 메서드예요. 본문을 `MenuIn`으로 받기 때문에 `name`과 `price`가 빠지면 FastAPI가 `"type":"missing"`으로 막아요. 라떼 품절만 풀 때도 이름과 가격을 지금 값 그대로 같이 보내요. `soldOut`은 기본값이 있어서 빠져도 막히지 않고 `False`가 들어가요. 품절인 라떼의 가격만 바꾸려고 `{"name": "라떼", "price": 5300}`을 보내면 200이 오고 품절까지 풀려요. 일부만 바꾸는 PATCH는 이번 강의에서 만들지 않았어요. 그래서 PATCH를 보내면 405가 오고, `allow` 헤더에는 이 주소의 첫 번째 길인 GET만 적혀요(15쪽). 이 주소에 무엇이 있는지는 `/docs`가 정확해요.
+
+### `menu.update(...)`만 했는데 왜 리스트가 바뀌나요?
+
+`find_menu`가 돌려준 `menu`는 `menus` 리스트 안에 있는 바로 그 딕셔너리예요. `update`는 괄호 안 딕셔너리의 칸을 넣고 같은 키는 덮어써요. 그래서 리스트를 따로 고치지 않아도 2번 메뉴의 `soldOut`이 바뀌어요. 파이썬 프로그래밍 9강에서 함수에 넘긴 딕셔너리를 고치면 원본이 바뀐 것과 같아요.
+
+### DELETE는 왜 아무것도 돌려주지 않나요?
+
+`status_code=204`는 "지웠고, 돌려줄 본문은 없어요"라는 뜻이에요. 그래서 반환 타입도 `return`도 두지 않아요. 함수가 `None`으로 끝나면 FastAPI는 본문 없이 204를 보내요. 204 경로에 안내 글을 `return`하면 조용히 버려지고, `-> Menu`를 붙이면 서버가 `AssertionError: Status code 204 must not have a response body`로 켜지지 않아요(25쪽).
+
+### `len(menus) + 1`은 무엇이 문제인가요?
+
+5강의 주문 번호처럼 개수에 1을 더하면, 지운 뒤에 번호가 겹쳐요. 메뉴 넷에 유자차를 더하면 5번이에요. 녹차 4번을 지우면 다시 넷이라, 자몽에이드도 5번을 받아요. `GET /menus/5`는 앞의 유자차만 찾아서, 자몽에이드는 번호로 찾지도 지우지도 못해요(18쪽). 그래서 `next_menu_id()`는 반복문으로 가장 큰 id를 찾아 1을 더해요. 지금 있는 어떤 메뉴보다도 큰 번호라 겹치지 않아요. 다만 지운 번호를 기억하지는 않아서, 가장 큰 5번을 지우고 더하면 새 메뉴가 다시 5번을 받아요. 메뉴가 하나도 없으면 반복을 돌지 않고 1을 돌려줘요. 주문은 지우는 주소가 없어서 `len(orders) + 1`로 둬도 겹치지 않아요.
+
+### 왜 다시 켜면 메뉴가 처음으로 돌아가나요?
+
+`menus` 리스트는 서버 프로그램의 메모리에만 있어요. `main.py`를 저장해서 서버가 다시 켜지거나, `Ctrl+C`로 끄고 다시 켜면 `main.py`를 처음부터 실행해서 메뉴 네 개로 돌아가요(29쪽). 8강에서 메뉴를 PostgreSQL 표에 저장해서 이 문제를 풀어요.
+
+## 실습
+
+### 1. 서버 켜기 (서버 터미널)
+
+```bash
+cd ~/cafe-api
+uv run fastapi dev
+```
+
+서버 터미널은 켜 둔 채로 두고, 아래 curl은 새 터미널(손님)에서 쳐요. 코드를 고쳐 저장할 때마다 서버가 다시 켜지고 메뉴는 처음 네 개로 돌아가요.
+
+### 2. `MenuIn`과 `POST /menus` 더하기
+
+`main.py`의 `orders = []` 아래에 `MenuIn`을 더해요.
+
+```python
+class MenuIn(BaseModel):
+    name: str
+    price: int = Field(gt=0)
+    soldOut: bool = False
+```
+
+`read_menu` 아래에 만들기 길을 더해요. 번호는 일단 5강의 주문처럼 붙여요(4번에서 고쳐요).
+
+```python
+@app.post("/menus", status_code=201)
+def create_menu(body: MenuIn) -> Menu:
+    new = body.model_dump()
+    new["id"] = len(menus) + 1
+    menus.append(new)
+    return new
+```
+
+저장하고 유자차를 보내요.
+
+```bash
+curl -i -X POST localhost:8000/menus -H "Content-Type: application/json" -d '{"name": "유자차", "price": 5200}'
+```
+
+```
+HTTP/1.1 201 Created
+date: Mon, 21 Dec 2026 06:00:37 GMT
+server: uvicorn
+content-length: 56
+content-type: application/json
+
+{"id":5,"name":"유자차","price":5200,"soldOut":false}
+```
+
+`curl localhost:8000/menus`로 보면 다섯 번째에 유자차가 있어요. 한 줄로 오는 JSON을 메뉴마다 끊어서 적었어요.
+
+```
+[{"id":1,"name":"아메리카노","price":4500,"soldOut":false},
+{"id":2,"name":"라떼","price":5000,"soldOut":true},
+{"id":3,"name":"모카","price":5500,"soldOut":false},
+{"id":4,"name":"녹차","price":4800,"soldOut":false},
+{"id":5,"name":"유자차","price":5200,"soldOut":false}]
+```
+
+### 3. `PUT /menus/{menu_id}` 더하기
+
+```python
+@app.put("/menus/{menu_id}")
+def replace_menu(menu_id: int, body: MenuIn) -> Menu:
+    menu = find_menu(menu_id)
+    if menu is None:
+        raise HTTPException(status_code=404, detail=f"{menu_id}번 메뉴는 없어요")
+    menu.update(body.model_dump())
+    return menu
+```
+
+라떼 품절을 풀어요. 세 칸을 모두 보내요.
+
+```bash
+curl -i -X PUT localhost:8000/menus/2 -H "Content-Type: application/json" -d '{"name": "라떼", "price": 5000, "soldOut": false}'
+```
+
+```
+HTTP/1.1 200 OK
+date: Mon, 21 Dec 2026 06:00:42 GMT
+server: uvicorn
+content-length: 53
+content-type: application/json
+
+{"id":2,"name":"라떼","price":5000,"soldOut":false}
+```
+
+`soldOut` 하나만 보내면 422예요.
+
+```bash
+curl -i -X PUT localhost:8000/menus/2 -H "Content-Type: application/json" -d '{"soldOut": false}'
+```
+
+```
+HTTP/1.1 422 Unprocessable Content
+date: Mon, 21 Dec 2026 06:00:43 GMT
+server: uvicorn
+content-length: 193
+content-type: application/json
+
+{"detail":[{"type":"missing","loc":["body","name"],"msg":"Field required","input":{"soldOut":false}},{"type":"missing","loc":["body","price"],"msg":"Field required","input":{"soldOut":false}}]}
+```
+
+### 4. `DELETE /menus/{menu_id}` 더하고 번호 겹침 보기
+
+```python
+@app.delete("/menus/{menu_id}", status_code=204)
+def delete_menu(menu_id: int):
+    menu = find_menu(menu_id)
+    if menu is None:
+        raise HTTPException(status_code=404, detail=f"{menu_id}번 메뉴는 없어요")
+    menus.remove(menu)
+```
+
+```bash
+curl -i -X DELETE localhost:8000/menus/4
+```
+
+```
+HTTP/1.1 204 No Content
+date: Mon, 21 Dec 2026 06:00:46 GMT
+server: uvicorn
+content-type: application/json
+
+```
+
+같은 명령을 한 번 더 치면 `404 Not Found`와 `{"detail":"4번 메뉴는 없어요"}`가 와요.
+
+이제 저장해서 서버를 처음 메뉴로 되돌린 뒤, 유자차 더하기, 녹차 지우기, 자몽에이드 더하기를 차례로 보내요.
+
+```bash
+curl -X POST localhost:8000/menus -H "Content-Type: application/json" -d '{"name": "유자차", "price": 5200}'
+curl -X DELETE localhost:8000/menus/4
+curl -X POST localhost:8000/menus -H "Content-Type: application/json" -d '{"name": "자몽에이드", "price": 5500}'
+curl localhost:8000/menus
+```
+
+```
+{"id":5,"name":"유자차","price":5200,"soldOut":false}
+{"id":5,"name":"자몽에이드","price":5500,"soldOut":false}
+[{"id":1,"name":"아메리카노","price":4500,"soldOut":false},
+{"id":2,"name":"라떼","price":5000,"soldOut":true},
+{"id":3,"name":"모카","price":5500,"soldOut":false},
+{"id":5,"name":"유자차","price":5200,"soldOut":false},
+{"id":5,"name":"자몽에이드","price":5500,"soldOut":false}]
+```
+
+5번이 둘이에요. `find_menu` 아래에 `next_menu_id`를 더하고, `create_menu`의 번호 줄을 바꿔요.
+
+```python
+def next_menu_id() -> int:
+    biggest = 0
+    for m in menus:
+        if m["id"] > biggest:
+            biggest = m["id"]
+    return biggest + 1
+```
+
+```python
+    new["id"] = next_menu_id()
+```
+
+저장한 뒤 같은 네 줄을 다시 보내면 자몽에이드가 6번을 받아요.
+
+```
+{"id":5,"name":"유자차","price":5200,"soldOut":false}
+{"id":6,"name":"자몽에이드","price":5500,"soldOut":false}
+[{"id":1,"name":"아메리카노","price":4500,"soldOut":false},
+{"id":2,"name":"라떼","price":5000,"soldOut":true},
+{"id":3,"name":"모카","price":5500,"soldOut":false},
+{"id":5,"name":"유자차","price":5200,"soldOut":false},
+{"id":6,"name":"자몽에이드","price":5500,"soldOut":false}]
+```
+
+이것이 오늘의 끝 코드예요. 브라우저에서 `localhost:8000/docs`를 열면 POST /menus, PUT /menus/{menu_id}, DELETE /menus/{menu_id}가 더해져 있어요.
+
+### 5. 변형: 내린 메뉴를 주문해 보기
+
+4번에서 녹차를 지운 서버에 이어서 보내요. 그사이 저장하면서 라떼가 다시 품절이 됐으니 PUT으로 먼저 풀어요. 품절을 푼 라떼는 주문되고, 지운 녹차는 6강의 `create_order`가 그대로 막아요.
+
+```bash
+curl -X PUT localhost:8000/menus/2 -H "Content-Type: application/json" -d '{"name": "라떼", "price": 5000, "soldOut": false}'
+curl -X POST localhost:8000/orders -H "Content-Type: application/json" -d '{"menuId": 2, "qty": 1}'
+curl -X POST localhost:8000/orders -H "Content-Type: application/json" -d '{"menuId": 4, "qty": 1}'
+```
+
+```
+{"id":2,"name":"라떼","price":5000,"soldOut":false}
+{"id":1,"menuId":2,"qty":1,"status":"접수"}
+{"detail":"4번 메뉴는 없어요"}
+```
+
+마지막 줄의 상태 번호는 400이에요(서버 터미널의 줄 끝에 `400`). 그다음 `main.py`를 한 번 저장하고 `curl localhost:8000/menus`를 다시 쳐 보세요. 유자차와 자몽에이드는 사라지고 녹차가 돌아오고 라떼는 다시 품절이에요.
+
+## 명령어 요약
+
+| 명령 | 하는 일 |
+| --- | --- |
+| `uv run fastapi dev` | 서버 켜기(저장하면 다시 켜져요, 끄기는 `Ctrl+C`) |
+| `curl -X POST localhost:8000/menus -H "Content-Type: application/json" -d '{"name": "유자차", "price": 5200}'` | 메뉴 더하기(201) |
+| `curl -X PUT localhost:8000/menus/2 -H "Content-Type: application/json" -d '{"name": "라떼", "price": 5000, "soldOut": false}'` | 메뉴 통째로 바꾸기(200) |
+| `curl -i -X DELETE localhost:8000/menus/4` | 메뉴 내리기(204, 본문 없음) |
+| `curl localhost:8000/menus` | 지금 메뉴와 번호 보기 |
+| `@app.post("/menus", status_code=201)` | 만들기 길과 성공 번호 |
+| `@app.delete("/menus/{menu_id}", status_code=204)` | 지우기 길과 본문 없는 성공 |
+| `body.model_dump()` | 모델을 딕셔너리로 바꾸기 |
+| `menu.update(body.model_dump())` | 같은 키는 덮어쓰고 칸을 한 번에 넣기 |
+| `menus.remove(menu)` | 리스트에서 그 메뉴 빼기 |
+
+## 문제 해결
+
+| 메시지 | 원인 | 해결 |
+| --- | --- | --- |
+| `422` + `"type":"missing"` (PUT) | PUT 본문에 `name`이나 `price`가 없어요 | 세 칸을 모두 보내요 |
+| 가격만 바꿨는데 품절이 풀렸어요 | PUT 본문에 `soldOut`이 빠져서 기본값 `False`가 들어갔어요 | `"soldOut": true`까지 보내요 |
+| `422` + `"type":"greater_than"` | `price`가 0 이하예요 | 1원 이상으로 보내요 |
+| `404` + `{"detail":"9번 메뉴는 없어요"}` | 없는 번호를 바꾸거나 지웠어요 | `curl localhost:8000/menus`로 번호를 봐요 |
+| `405 Method Not Allowed` | PATCH를 보냈거나 DELETE에 번호를 빼먹었어요 | `/docs`에서 주소와 메서드를 봐요. `allow`에는 첫 번째 길만 적혀요 |
+| `500 Internal Server Error`, 서버에 `TypeError: 'MenuIn' object does not support item assignment` | 모델에 `["id"]`로 칸을 넣었어요 | `new = body.model_dump()`로 바꾼 뒤 넣어요 |
+| `AssertionError: Status code 204 must not have a response body` | 204 경로에 `-> Menu` 같은 반환 타입을 붙였어요 | 반환 타입과 `return`을 빼요 |
+| 204인데 `return`한 안내 글이 안 와요 | 204는 본문이 없다는 약속이라 버려져요 | 안내가 필요하면 화면 쪽에서 적어요 |
+| id가 같은 메뉴가 둘이에요 | `len(menus) + 1`로 번호를 붙였어요 | `next_menu_id()`로 바꿔요 |
+| 브라우저 주소창에 `/menus/4`를 넣었는데 안 지워져요 | 주소창은 늘 GET이에요 | `curl -X DELETE`나 `/docs`의 Try it out을 써요 |
+| 다시 켜니 메뉴가 처음으로 돌아갔어요 | 메뉴가 서버 메모리 리스트에만 있어요 | 8강에서 PostgreSQL에 저장해요 |
+
+## 강사용
+
+<details>
+<summary>파일 구조와 다시 만드는 법</summary>
+
+```
+slides/
+  deck.json             슬라이드 순서와 파트 구분
+  *.html                한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
+tools/
+  code/start.py         6강 끝 코드 (cafe-api 6강 끝 코드)
+  code/end.py           7강 끝 코드 (cafe-api 7강 끝 코드)
+  demo.py               서버를 uv run fastapi dev로 켜고 curl을 실제로 보내 out/res.json에 모아요
+  gen.py                장 생성(base.py, slides.py, slides2.py를 읽어요)
+  out/res.json          실제 출력, 단계별 코드, openapi.json
+fastapi-crud-slides.html  배포용 HTML
+fastapi-crud-slides.pdf   슬라이드 PDF
+```
+
+출력은 `tools/demo.py`가 임시 폴더에 `uv init --no-package cafe-api`와 `uv add "fastapi[standard]"`로 프로젝트를 만들고, FastAPI 0.168.3, fastapi-cli 0.0.34, Pydantic 2.14.4, Starlette 1.11.2, Uvicorn 0.58.0, Python 3.15.3, uv 0.14.0, curl 8.5.0으로 실제로 실행해서 모았어요. 경로는 `/Users/haneul/cafe-api`로 바꿔 적었어요. 중간 단계 코드(`len(menus) + 1`, print 세 줄, `model_dump()` 뺀 코드, 204에 본문을 돌려주는 두 가지, 사장님이 손으로 고친 메뉴 리스트)는 `demo.py`가 `end.py`에서 만들고 assert로 확인해요. 저장은 파일을 다시 쓰는 것으로, `Ctrl+C`는 서버 프로세스 묶음에 SIGINT를 보내는 것으로 했어요. 다시 찍기 전에 8000번을 쓰는 서버를 모두 꺼요.
+
+- 한 줄로 오는 JSON 응답은 슬라이드와 교안에서 메뉴마다 줄을 나눠 보여 줬어요(노트에 적었어요).
+- 응답 헤더나 Traceback의 FastAPI 안쪽 줄을 줄인 장은 노트에 적었어요.
+- 재구성 그림: 21쪽 `/docs`는 브라우저 화면을 찍지 못해서 실제 서버의 `openapi.json`의 paths로 다시 그렸어요(색은 Swagger UI의 색). 4쪽 관리 화면은 상상해서 그린 그림이에요. 편집기 창은 실제 코드로 그렸어요.
+- `gen.py`는 글자 폭(JetBrains Mono ASCII 0.6em, 한글 0.92em)으로 터미널, 편집기, 꼬리표가 상자 밖으로 넘치지 않는지 계산해요. 슬라이드를 고치면 아래 명령으로 HTML과 PDF를 다시 만들고 고친 장을 원본 크기로 봐요.
+- Windows 명령은 실행해 보지 않았어요.
+
+검사, HTML, PDF를 만드는 공용 도구(`check.js`, `build_player.js`, `export.js`)는 맨 위 [tools/](../tools)에 한 벌만 있어요. 명령은 이 폴더에서 쳐요.
+
+```bash
+python3 tools/demo.py
+python3 tools/gen.py slides
+node ../tools/check.js slides shots
+node ../tools/boxcheck.js slides
+node ../tools/build_player.js slides fastapi-crud-slides.html
+node ../tools/export.js slides fastapi-crud-slides.pdf
+```
+
+</details>
+
+---
+
+<!-- curriculum:nav -->
+
+[← 이전: FastAPI 6강 · 응답 모델과 상태 코드](../134-fastapi-errors) · [커리큘럼](../README.md) · [다음: FastAPI 8강 · PostgreSQL에 저장하기 →](../136-fastapi-postgres)
+
+<!-- /curriculum:nav -->

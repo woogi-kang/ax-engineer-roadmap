@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/130-http-rest/http-rest-slides.html) · [PDF 받기](https://axroadmap.com/decks/130-http-rest/http-rest-slides.pdf) | [FastAPI 1강 · 예외 처리, 파일, 타입 힌트](../129-python-errors-files) | [FastAPI 3강 · 재시도와 중복 방지](../178-retry-idempotency) |
+| [브라우저로 열기](https://axroadmap.com/decks/130-http-rest/http-rest-slides.html) · [PDF 받기](https://axroadmap.com/decks/130-http-rest/http-rest-slides.pdf) | [FastAPI 1강 · 예외 처리, 파일, 타입 힌트](../129-python-errors-files) | [FastAPI 3강 · 첫 FastAPI 서버](../131-fastapi-first) |
 
 <!-- /curriculum:top -->
 
@@ -272,6 +272,6 @@ node ../tools/export.js slides http-rest-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: FastAPI 1강 · 예외 처리, 파일, 타입 힌트](../129-python-errors-files) · [커리큘럼](../README.md) · [다음: FastAPI 3강 · 재시도와 중복 방지 →](../178-retry-idempotency)
+[← 이전: FastAPI 1강 · 예외 처리, 파일, 타입 힌트](../129-python-errors-files) · [커리큘럼](../README.md) · [다음: FastAPI 3강 · 첫 FastAPI 서버 →](../131-fastapi-first)
 
 <!-- /curriculum:nav -->
