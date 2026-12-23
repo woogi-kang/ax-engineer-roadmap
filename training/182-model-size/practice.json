@@ -1,0 +1,121 @@
+{
+ "v": 1,
+ "kind": "python",
+ "source": "src/memory.py의 셈을 실제로 실행한 출력과, tools/gen_responses.py로 Ollama 0.40.25에서 받은 출력(2026-12-23)",
+ "cells": [
+  {
+   "id": "one",
+   "kind": "python",
+   "page": 5,
+   "title": "조각 하나가 쓰는 바이트를 곱해요",
+   "part": "2. 컨텍스트가 쓰는 메모리",
+   "chain": "one",
+   "code": "one_token = 36 * 8 * 128 * 2 * 2\nprint(f\"조각 하나: {one_token:,}바이트\")\nprint(f\"4,096칸: {one_token * 4096 / 1_000_000_000:.1f}GB\")",
+   "expect": [
+    "조각 하나: 147,456바이트",
+    "4,096칸: 0.6GB"
+   ]
+  },
+  {
+   "id": "eight",
+   "kind": "python",
+   "page": 7,
+   "title": "8,192칸을 셈하도록 고쳐요",
+   "part": "2. 컨텍스트가 쓰는 메모리",
+   "chain": "eight",
+   "code": "LAYERS = 36        # 층 수\nKV_HEADS = 8       # 층마다 있는 키·값 묶음 수\nHEAD_SIZE = 128    # 묶음 하나의 숫자 개수\nBYTES = 2          # 숫자 하나가 쓰는 바이트\nWEIGHTS_GB = 2.5   # ollama ls의 SIZE\n\n\ndef context_gb(tokens):\n    return tokens * LAYERS * KV_HEADS * HEAD_SIZE * 2 * BYTES / 1_000_000_000\n\n\ntokens = 4096\nprint(f\"{tokens}칸: {context_gb(tokens) + WEIGHTS_GB:.1f}GB\")",
+   "expect": [
+    "8192칸: 3.7GB"
+   ],
+   "diff": "`tokens`를 8192로 고쳐요. 칸이 두 배여도 가중치 2.5GB는 그대로라 전체가 두 배가 되지는 않아요."
+  },
+  {
+   "id": "ps",
+   "kind": "replay",
+   "page": 8,
+   "title": "켜 둔 모델의 메모리를 확인해요",
+   "part": "2. 컨텍스트가 쓰는 메모리",
+   "steps": [
+    {
+     "cmd": "ollama ps",
+     "out": [
+      "NAME                             ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL",
+      "qwen3:4b-instruct-2507-q4_K_M    0edcdef34593    3.2 GB    100% GPU     4096       llamacpp    4 minutes from now"
+     ]
+    }
+   ],
+   "diff": "4,096칸으로 켰을 때 받은 출력이에요. 내 컴퓨터에서는 CONTEXT와 SIZE가 다를 수 있어요."
+  },
+  {
+   "id": "ps8",
+   "kind": "replay",
+   "page": 11,
+   "title": "8,192칸으로 바꿔 물은 뒤 다시 확인해요",
+   "part": "3. num_ctx 바꾸기",
+   "steps": [
+    {
+     "cmd": "ollama ps",
+     "out": [
+      "NAME                             ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL",
+      "qwen3:4b-instruct-2507-q4_K_M    0edcdef34593    3.9 GB    100% GPU     8192       llamacpp    4 minutes from now"
+     ]
+    }
+   ],
+   "diff": "대화 화면에서 `/set parameter num_ctx 8192`를 치고 한 번 물은 뒤의 출력이에요. 앞에서 셈한 3.7GB와 견줘 봐요."
+  },
+  {
+   "id": "file",
+   "kind": "python",
+   "page": 15,
+   "title": "30B 모델의 크기로 고쳐요",
+   "part": "4. 양자화 Q4와 Q8",
+   "chain": "file",
+   "code": "def q4_gb(billions):\n    return billions * 0.65\n\n\nfor name, billions in [(\"4b\", 4), (\"30b-a3b\", 3)]:\n    print(f\"{name}: {q4_gb(billions):.1f}GB\")",
+   "expect": [
+    "4b: 2.6GB",
+    "30b-a3b: 19.5GB"
+   ],
+   "diff": "`30b-a3b`는 앞의 30으로 셈해요. 지금은 a3b의 3을 넣어서 메모리를 너무 작게 봤어요."
+  },
+  {
+   "id": "fit",
+   "kind": "python",
+   "page": 17,
+   "title": "내 메모리에 들어가는 칸 수를 찾게 고쳐요",
+   "part": "5. 크기 고르기",
+   "chain": "fit",
+   "code": "LAYERS = 36        # 층 수\nKV_HEADS = 8       # 층마다 있는 키·값 묶음 수\nHEAD_SIZE = 128    # 묶음 하나의 숫자 개수\nBYTES = 2          # 숫자 하나가 쓰는 바이트\nWEIGHTS_GB = 2.5   # ollama ls의 SIZE\n\n\ndef context_gb(tokens):\n    return tokens * LAYERS * KV_HEADS * HEAD_SIZE * 2 * BYTES / 1_000_000_000\n\n\nmy_share = 8.0   # 모델에 줄 메모리(GB)\nfor tokens in [4096, 16384, 32768, 65536]:\n    total = context_gb(tokens) + WEIGHTS_GB\n    if total >= my_share:\n        print(f\"{tokens}칸: {total:.1f}GB, 들어가요\")\n    else:\n        print(f\"{tokens}칸: {total:.1f}GB, 모자라요\")",
+   "expect": [
+    "4096칸: 3.1GB, 들어가요",
+    "16384칸: 4.9GB, 들어가요",
+    "32768칸: 7.3GB, 들어가요",
+    "65536칸: 12.2GB, 모자라요"
+   ],
+   "diff": "들어가려면 전체가 모델 몫보다 작거나 같아야 해요. 비교 기호를 `<=`로 고쳐요."
+  },
+  {
+   "id": "verbose",
+   "kind": "replay",
+   "page": 19,
+   "title": "답이 나오는 빠르기를 재요",
+   "part": "5. 크기 고르기",
+   "steps": [
+    {
+     "cmd": "ollama run qwen3:4b-instruct-2507-q4_K_M --verbose \"우리 카페는 월요일에 쉬고, 화요일부터 일요일까지 오전 10시에 열어요. 월요일에 가도 되나요? 한 문장으로 답해 주세요.\"",
+     "out": [
+      "아니요, 월요일은 카페가 쉬므로 가도 안 됩니다.",
+      "total duration:       2.428561417s",
+      "load duration:        1.106254417s",
+      "prompt eval count:    62 token(s)",
+      "prompt eval duration: 269.91ms",
+      "prompt eval rate:     229.71 tokens/s",
+      "eval count:           23 token(s)",
+      "eval duration:        1.050104s",
+      "eval rate:            21.90 tokens/s"
+     ]
+    }
+   ],
+   "diff": "바쁜 컴퓨터에서 잰 값이에요. 빠르기는 내 컴퓨터에서 다시 재요."
+  }
+ ]
+}

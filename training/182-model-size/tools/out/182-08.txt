@@ -1,0 +1,10 @@
+아니요, 월요일은 카페가 쉬므로 가도 안 됩니다.
+
+             total duration:       2.428561417s
+load duration:        1.106254417s
+prompt eval count:    62 token(s)
+prompt eval duration: 269.91ms
+prompt eval rate:     229.71 tokens/s
+eval count:           23 token(s)
+eval duration:        1.050104s
+eval rate:            21.90 tokens/s

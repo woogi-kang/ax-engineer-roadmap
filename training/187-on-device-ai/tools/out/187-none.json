@@ -1,0 +1,14 @@
+{
+ "browser": "Firefox 162.0",
+ "fake": null,
+ "serverRequests": [
+  "/classify"
+ ],
+ "steps": [
+  {
+   "status": "이 브라우저에는 내장 모델 기능이 없어요. 문의는 우리 서버로 보내요.",
+   "result": "배송",
+   "place": "우리 서버에서 답했어요"
+  }
+ ]
+}

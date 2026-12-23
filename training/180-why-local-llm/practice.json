@@ -1,0 +1,132 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "tools/gen_responses.py로 Ollama 0.40.25에서 실제로 받은 출력(2026-12-23)",
+ "cells": [
+  {
+   "id": "a1",
+   "page": 6,
+   "title": "설치한 버전을 확인해요",
+   "part": "2. 설치하고 묻기",
+   "steps": [
+    {
+     "cmd": "ollama --version",
+     "out": [
+      "ollama version is 0.40.25"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a2",
+   "page": 7,
+   "title": "모델을 받아요",
+   "part": "2. 설치하고 묻기",
+   "steps": [
+    {
+     "cmd": "ollama pull qwen3:4b-instruct-2507-q4_K_M",
+     "out": [
+      "verifying sha256 digest",
+      "writing manifest",
+      "success"
+     ]
+    }
+   ],
+   "diff": "이미 받은 컴퓨터에서 다시 친 결과예요. 처음 받을 때는 진행 막대가 먼저 나와요."
+  },
+  {
+   "id": "a3",
+   "page": 8,
+   "title": "안내문을 부탁해요",
+   "part": "2. 설치하고 묻기",
+   "steps": [
+    {
+     "cmd": "ollama run qwen3:4b-instruct-2507-q4_K_M \"내일 가게가 쉰다는 안내문을 한 문장으로 써 주세요.\"",
+     "out": [
+      "내일은 가게가 쉰다는 안내문을 아래처럼 한 문장으로 쓸 수 있습니다:",
+      "\"내일은 가게가 쉬어요. 찾아오시면 감사하겠습니다.\""
+     ]
+    }
+   ],
+   "diff": "실제 모델은 칠 때마다 다른 문장을 써요. 여기서는 수업에서 받은 답을 보여 줘요."
+  },
+  {
+   "id": "a4",
+   "page": 9,
+   "title": "디스크와 메모리를 차례로 봐요",
+   "part": "2. 설치하고 묻기",
+   "steps": [
+    {
+     "cmd": "ollama ls",
+     "out": [
+      "NAME                             ID              SIZE      MODIFIED",
+      "qwen3:4b-instruct-2507-q4_K_M    0edcdef34593    2.5 GB    3 seconds ago"
+     ]
+    },
+    {
+     "cmd": "ollama ps",
+     "out": [
+      "NAME                             ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL",
+      "qwen3:4b-instruct-2507-q4_K_M    0edcdef34593    3.2 GB    100% GPU     4096       llamacpp    4 minutes from now"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "page": 10,
+   "title": "끊긴 것을 확인하고 다시 물어요",
+   "part": "3. 인터넷 없이 묻기",
+   "steps": [
+    {
+     "cmd": "curl -sS -m 5 -I https://ollama.com",
+     "out": [
+      "curl: (6) Could not resolve host: ollama.com"
+     ]
+    },
+    {
+     "cmd": "ollama run qwen3:4b-instruct-2507-q4_K_M \"내일 가게가 쉰다는 안내문을 한 문장으로 써 주세요.\"",
+     "out": [
+      "내일은 가게가 쉰다는 안내문입니다."
+     ]
+    }
+   ],
+   "diff": "바깥 연결을 막은 서버에서 받은 출력이에요."
+  },
+  {
+   "id": "b2",
+   "page": 11,
+   "title": "인터넷 없이 새 모델을 받아 봐요",
+   "part": "3. 인터넷 없이 묻기",
+   "steps": [
+    {
+     "cmd": "ollama pull qwen3:0.6b",
+     "out": [
+      "Error: pull model manifest: Get \"https://registry.ollama.ai/v2/library/qwen3/manifests/0.6b\": dial tcp: lookup registry.ollama.ai: no such host"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "page": 18,
+   "title": "틀린 이름으로 부르면 어떤 오류가 날까요",
+   "part": "5. 오류와 함정",
+   "steps": [
+    {
+     "cmd": "ollama run qwen3:4c 안녕",
+     "out": [
+      "Error: pull model manifest: file does not exist"
+     ]
+    },
+    {
+     "cmd": "ollama ls",
+     "out": [
+      "NAME                             ID              SIZE      MODIFIED",
+      "qwen3:4b-instruct-2507-q4_K_M    0edcdef34593    2.5 GB    3 seconds ago"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+  Model
+    architecture        qwen3
+    parameters          596M
+    context length      40960
+    embedding length    1024
+    quantization        Q8_0
+    template source     go_template
+
+  Capabilities
+    completion
+    tools
+    thinking
+        levels     true
+        default    true
+
+  Parameters
+    top_k               20
+    top_p               0.95
+    num_predict         32768
+    num_ctx             40960
+    stop                "<|im_start|>"
+    stop                "<|im_end|>"
+    temperature         0.6
+    min_p               0
+    repeat_penalty      1
+    presence_penalty    1.5
+
+  License
+    Apache License
+    Version 2.0, January 2004
+    ...

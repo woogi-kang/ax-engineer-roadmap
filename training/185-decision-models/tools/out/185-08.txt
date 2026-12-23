@@ -1,0 +1,4 @@
+0.001 img/box_ok.png · 상자가 찢어지거나 구멍이 났나요?
+0.952 img/box_torn.png · 상자가 찢어지거나 구멍이 났나요?
+0.012 img/receipt_cafe.png · 환불이 끝났다는 표시가 있나요?
+0.992 img/receipt_refund.png · 환불이 끝났다는 표시가 있나요?

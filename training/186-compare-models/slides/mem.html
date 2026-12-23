@@ -1,0 +1,22 @@
+<section id="mem" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">4. 결과 읽기</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">받는 크기가 작아도 메모리는 비슷할 수 있어요</h2>
+<p style="position:absolute;left:470px;top:206px;width:500px;font-size:26px;font-weight:700;line-height:1.45;color:#6A7180;text-align:left;word-break:keep-all">연한 막대 = 받는 크기, 진한 막대 = 메모리</p>
+<p data-build-in="rise order 1" style="position:absolute;left:96px;top:300px;width:360px;font-size:34px;font-weight:700;line-height:1.45;color:#0F7C86;text-align:left;word-break:keep-all">qwen3 4b</p>
+<div data-build-in="rise order 1" style="position:absolute;left:470px;top:270px;width:500px;height:52px;background:#0F7C86;opacity:0.35;border-radius:8px"></div>
+<p data-build-in="rise order 1" style="position:absolute;left:990px;top:268px;width:220px;font-size:34px;font-weight:800;line-height:1.45;color:#6A7180;text-align:left;word-break:keep-all">2.5GB</p>
+<div data-build-in="rise order 1" style="position:absolute;left:470px;top:334px;width:640px;height:52px;background:#0F7C86;opacity:1;border-radius:8px"></div>
+<p data-build-in="rise order 1" style="position:absolute;left:1130px;top:332px;width:220px;font-size:34px;font-weight:800;line-height:1.45;color:#0F7C86;text-align:left;word-break:keep-all">3.2GB</p>
+<p data-build-in="rise order 2" style="position:absolute;left:96px;top:490px;width:360px;font-size:34px;font-weight:700;line-height:1.45;color:#2459C9;text-align:left;word-break:keep-all">qwen3.5 2b</p>
+<div data-build-in="rise order 2" style="position:absolute;left:470px;top:460px;width:620px;height:52px;background:#2459C9;opacity:0.35;border-radius:8px"></div>
+<p data-build-in="rise order 2" style="position:absolute;left:1110px;top:458px;width:220px;font-size:34px;font-weight:800;line-height:1.45;color:#6A7180;text-align:left;word-break:keep-all">3.1GB</p>
+<div data-build-in="rise order 2" style="position:absolute;left:470px;top:524px;width:980px;height:52px;background:#2459C9;opacity:1;border-radius:8px"></div>
+<p data-build-in="rise order 2" style="position:absolute;left:1470px;top:522px;width:220px;font-size:34px;font-weight:800;line-height:1.45;color:#2459C9;text-align:left;word-break:keep-all">4.9GB</p>
+<p data-build-in="rise order 3" style="position:absolute;left:96px;top:680px;width:360px;font-size:34px;font-weight:700;line-height:1.45;color:#B26A00;text-align:left;word-break:keep-all">qwen3.5 0.8b</p>
+<div data-build-in="rise order 3" style="position:absolute;left:470px;top:650px;width:240px;height:52px;background:#B26A00;opacity:0.35;border-radius:8px"></div>
+<p data-build-in="rise order 3" style="position:absolute;left:730px;top:648px;width:220px;font-size:34px;font-weight:800;line-height:1.45;color:#6A7180;text-align:left;word-break:keep-all">1.2GB</p>
+<div data-build-in="rise order 3" style="position:absolute;left:470px;top:714px;width:600px;height:52px;background:#B26A00;opacity:1;border-radius:8px"></div>
+<p data-build-in="rise order 3" style="position:absolute;left:1090px;top:712px;width:220px;font-size:34px;font-weight:800;line-height:1.45;color:#B26A00;text-align:left;word-break:keep-all">3.0GB</p>
+<p data-build-in="rise order 4" style="position:absolute;left:96px;top:860px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">0.8b는 파일이 1.2GB인데 3.0GB를 써요. 메모리는 셈하지 말고 ollama ps로 재요.</p>
+<aside>파일 크기로 메모리를 짐작하면 틀려요. 0.8b는 받는 크기가 1.2GB로 4b의 절반도 안 돼요. 그런데 켜 두면 3.0GB라 4b의 3.2GB와 비슷해요. 2b는 4.9GB로 가장 많이 써요. 세 번 재면 2b는 4.7에서 4.9GB 사이에서 달라졌어요. 로컬 LLM 시작하기 3강의 곱셈은 qwen3 4b의 층 수로 한 셈이라 다른 모델에는 그대로 맞지 않아요. 그래서 실제로 켜고 ollama ps로 봐요. 숫자는 2026년 12월 23일에 M1 Max Mac의 Ollama 0.40.25로 실제로 잰 값이에요.</aside>
+</section>

@@ -1,0 +1,3 @@
+NAME                                    ID              SIZE      MODIFIED
+hf.co/Qwen/Qwen3-0.6B-GGUF:Q8_0         54d053a1b435    639 MB    6 seconds ago
+hf.co/unsloth/Qwen3-0.6B-GGUF:Q4_K_M    2c90981467c2    396 MB    30 seconds ago

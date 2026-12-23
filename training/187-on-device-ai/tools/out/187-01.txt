@@ -1,0 +1,16 @@
+ ⚡️ Starting FastAPI in development mode
+
+ 🐍 Using import string: server:app
+
+ 🌐 Server started at http://127.0.0.1:8000
+    Documentation at http://127.0.0.1:8000/docs
+
+  Logs:
+
+INFO:     Will watch for changes in these directories: ['~/practice/on-device']
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [57620] using WatchFiles
+INFO:     Started server process [57639]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:51088 - "GET / HTTP/1.1" 200 OK

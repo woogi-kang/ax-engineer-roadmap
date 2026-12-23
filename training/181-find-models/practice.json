@@ -1,0 +1,195 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "tools/gen_responses.py로 Ollama 0.40.25에서 실제로 받은 출력(2026-12-23)",
+ "cells": [
+  {
+   "id": "a1",
+   "page": 3,
+   "title": "원본 저장소를 그대로 받아 봐요",
+   "part": "1. 들어가기",
+   "steps": [
+    {
+     "cmd": "ollama pull hf.co/Qwen/Qwen3-0.6B",
+     "out": [
+      "Error: pull model manifest: 400: {\"error\":\"Repository is not GGUF or is not compatible with llama.cpp\"}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "page": 10,
+   "title": "GGUF 저장소에서 받고 목록을 봐요",
+   "part": "3. 받아서 실행하기",
+   "steps": [
+    {
+     "cmd": "ollama pull hf.co/Qwen/Qwen3-0.6B-GGUF:Q8_0",
+     "out": [
+      "verifying sha256 digest",
+      "writing manifest",
+      "success"
+     ]
+    },
+    {
+     "cmd": "ollama ls",
+     "out": [
+      "NAME                                    ID              SIZE      MODIFIED",
+      "hf.co/Qwen/Qwen3-0.6B-GGUF:Q8_0         54d053a1b435    639 MB    5 seconds ago",
+      "hf.co/unsloth/Qwen3-0.6B-GGUF:Q4_K_M    2c90981467c2    396 MB    30 seconds ago"
+     ]
+    }
+   ],
+   "diff": "이미 받은 컴퓨터에서 다시 친 결과예요. 목록에는 3강에서 견줄 Q4_K_M 파일도 들어 있어요."
+  },
+  {
+   "id": "b2",
+   "page": 11,
+   "title": "받은 모델에 라떼를 물어요",
+   "part": "3. 받아서 실행하기",
+   "steps": [
+    {
+     "cmd": "ollama run hf.co/Qwen/Qwen3-0.6B-GGUF:Q8_0 --think=false '라떼를 한 문장으로 소개해 주세요.'",
+     "out": [
+      "Okay, the user wants a sentence introducing \"Late\". Let me start by thinking about what \"Late\" typically refers to. It's a common term in both English and French, so maybe I should use one of them.",
+      "",
+      "In English, \"late\" could refer to something that's time after noon, like late afternoon or evening. In French, it's \"l'aube\". But the user might want a general introduction. Let me make sure to include context, like when they're talking about a movie or a book.",
+      "",
+      "I should check if there are any cultural nuances. Since \"late\" is a common term, using either language should be fine. Maybe start with \"Late...\" and then add some examples. Also, maybe mention the time of day for better clarity. Let me put it all together in a natural sentence.",
+      "</think>",
+      "",
+      "라테는 시각적으로 시간이 오래 지속되는 것을 나타내는 표현으로, 아침부터 오후까지 다양한 상황에서 사용됩니다."
+     ]
+    }
+   ],
+   "diff": "실제 모델은 칠 때마다 다른 글을 써요. 여기서는 수업에서 받은 답을 보여 줘요."
+  },
+  {
+   "id": "c1",
+   "page": 13,
+   "title": "1강에서 받은 모델의 정보를 읽어요",
+   "part": "4. 카드와 라이선스",
+   "steps": [
+    {
+     "cmd": "ollama show qwen3:4b-instruct-2507-q4_K_M",
+     "out": [
+      "  Model",
+      "    architecture        qwen3",
+      "    parameters          4.0B",
+      "    context length      262144",
+      "    embedding length    2560",
+      "    quantization        Q4_K_M",
+      "    template source     gguf_chat_template",
+      "",
+      "  Capabilities",
+      "    tools",
+      "    thinking",
+      "    completion",
+      "",
+      "  Parameters",
+      "    top_p             0.8",
+      "    repeat_penalty    1",
+      "    stop              \"<|im_start|>\"",
+      "    stop              \"<|im_end|>\"",
+      "    temperature       0.7",
+      "    top_k             20",
+      "",
+      "  License",
+      "    Apache License",
+      "    Version 2.0, January 2004",
+      "    ..."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "page": 13,
+   "title": "Hugging Face에서 받은 모델과 견줘요",
+   "part": "4. 카드와 라이선스",
+   "steps": [
+    {
+     "cmd": "ollama show hf.co/Qwen/Qwen3-0.6B-GGUF:Q8_0",
+     "out": [
+      "  Model",
+      "    architecture        qwen3",
+      "    parameters          596M",
+      "    context length      40960",
+      "    embedding length    1024",
+      "    quantization        Q8_0",
+      "    template source     go_template",
+      "",
+      "  Capabilities",
+      "    completion",
+      "    tools",
+      "    thinking",
+      "        levels     true",
+      "        default    true",
+      "",
+      "  Parameters",
+      "    top_k               20",
+      "    top_p               0.95",
+      "    num_predict         32768",
+      "    num_ctx             40960",
+      "    stop                \"<|im_start|>\"",
+      "    stop                \"<|im_end|>\"",
+      "    temperature         0.6",
+      "    min_p               0",
+      "    repeat_penalty      1",
+      "    presence_penalty    1.5",
+      "",
+      "  License",
+      "    Apache License",
+      "    Version 2.0, January 2004",
+      "    ..."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "page": 14,
+   "title": "라이선스 원문의 첫 세 줄을 봐요",
+   "part": "4. 카드와 라이선스",
+   "steps": [
+    {
+     "cmd": "ollama show qwen3:4b-instruct-2507-q4_K_M --license | head -3",
+     "out": [
+      "                                 Apache License",
+      "                           Version 2.0, January 2004",
+      "                        http://www.apache.org/licenses/"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d1",
+   "page": 16,
+   "title": "없는 압축 이름을 적으면 어떤 오류가 날까요",
+   "part": "5. 오류와 함정",
+   "steps": [
+    {
+     "cmd": "ollama pull hf.co/Qwen/Qwen3-0.6B-GGUF:Q9_9",
+     "out": [
+      "Error: pull model manifest: 400: {\"error\":\"The specified tag is not a valid quantization scheme. Please use another tag or \\\"latest\\\"\"}"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d2",
+   "page": 17,
+   "title": "동의가 필요한 저장소를 받아 봐요",
+   "part": "5. 오류와 함정",
+   "steps": [
+    {
+     "cmd": "ollama pull hf.co/google/gemma-3-1b-it-qat-q4_0-gguf",
+     "out": [
+      "Error: pull model manifest: realm host \"huggingface.co\" does not match original host \"hf.co\""
+     ]
+    }
+   ],
+   "diff": "로그인하지 않고 Ollama 0.40.25에서 받은 메시지예요. 버전이 다르면 문장이 달라질 수 있어요."
+  }
+ ]
+}

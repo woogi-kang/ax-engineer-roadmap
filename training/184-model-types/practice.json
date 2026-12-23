@@ -1,0 +1,92 @@
+{
+ "v": 1,
+ "kind": "python",
+ "source": "tools/gen_responses.py로 qwen3.5:2b(Ollama 0.40.25)에서 받은 답(2026-12-23). 실습 칸은 모델을 부르지 않아요",
+ "cells": [
+  {
+   "id": "k1",
+   "chain": "k",
+   "page": 7,
+   "title": "사진을 보고 글로 답하는 모델만 골라요",
+   "part": "2 · 모델 종류",
+   "code": "models = {'qwen3:4b': ['completion'], 'qwen3.5:2b': ['completion', 'vision'], 'qwen3-embedding:0.6b': ['embedding'], 'd3:2b': ['decision', 'vision']}\nfor name, can in models.items():\n    if \"vision\" in can:\n        print(name)",
+   "expect": [
+    "qwen3.5:2b"
+   ],
+   "diff": "고쳐 보는 칸이에요. d3:2b는 사진을 받지만 글을 쓰지 않아요. `completion`도 있는 모델만 남게 조건을 고치세요."
+  },
+  {
+   "id": "r0",
+   "chain": "r",
+   "page": 12,
+   "title": "준비",
+   "part": "4 · 파이썬으로 영수증 읽기",
+   "code": "import json\nimport types\n\nRECORD = {\n    \"img/receipt_cafe.png\": '{\"store\":\"우리 카페\",\"date\":\"\",\"items\":[{\"name\":\"아메리카노 2\",\"qty\":2,\"amount\":9000},{\"name\":\"라떼 1\",\"qty\":1,\"amount\":5000}],\"total\":14000}',\n    \"img/receipt_refund.png\": '{\"store\":\"우리 카페\",\"date\":\"\",\"items\":[{\"name\":\"원두 200g 1\",\"qty\":1,\"amount\":15000}],\"total\":15000}',\n    \"img/receipt_wrong.png\": '{\"store\":\"우리 카페\",\"date\":\"2026-12-19 14:20\",\"items\":[{\"name\":\"아메리카노 2\",\"qty\":2,\"amount\":9000},{\"name\":\"치즈케이크 1\",\"qty\":1,\"amount\":6500}],\"total\":16500}',\n}\n\n\ndef chat(model, messages, format=None, think=None, options=None):\n    images = messages[-1].get(\"images\")\n    if not images:\n        content = \"이미지가 없어서 읽을 수 없어요\"\n    elif images[0] not in RECORD:\n        raise ValueError(f\"File {images[0]} does not exist\")\n    else:\n        content = RECORD[images[0]]\n    return types.SimpleNamespace(message=types.SimpleNamespace(content=content))\n\n\nollama = types.ModuleType(\"ollama\")\nollama.chat = chat\nPROMPT = \"영수증에 적힌 가게 이름, 날짜, 품목, 합계를 그대로 옮겨 주세요.\"\n\n\ndef read(path):\n    message = {\"role\": \"user\", \"content\": PROMPT, \"images\": [path]}\n    return json.loads(ollama.chat(model=\"qwen3.5:2b\", messages=[message]).message.content)",
+   "hidden": true
+  },
+  {
+   "id": "r1",
+   "chain": "r",
+   "page": 12,
+   "title": "메시지에 사진을 넣어요",
+   "part": "4 · 파이썬으로 영수증 읽기",
+   "code": "path = \"img/receipt_cafe.png\"\nresponse = ollama.chat(\n    model=\"qwen3.5:2b\",\n    messages=[{\"role\": \"user\", \"content\": PROMPT}],\n    think=False,\n)\nprint(response.message.content)",
+   "expect": [
+    "{\"store\":\"우리 카페\",\"date\":\"\",\"items\":[{\"name\":\"아메리카노 2\",\"qty\":2,\"amount\":9000},{\"name\":\"라떼 1\",\"qty\":1,\"amount\":5000}],\"total\":14000}"
+   ],
+   "diff": "고쳐 보는 칸이에요. 부탁 글만 있고 사진이 없어요. 메시지에 `images`를 더하고 경로를 리스트로 넣으세요. 답은 수업에서 받아 둔 기록이에요."
+  },
+  {
+   "id": "r4",
+   "chain": "r",
+   "page": 13,
+   "title": "빈 날짜를 눈에 띄게 찍어요",
+   "part": "4 · 파이썬으로 영수증 읽기",
+   "code": "for name in [\"cafe\", \"wrong\"]:\n    receipt = read(f\"img/receipt_{name}.png\")\n    print(name, receipt[\"date\"])",
+   "expect": [
+    "cafe 날짜 없음",
+    "wrong 2026-12-19 14:20"
+   ],
+   "diff": "고쳐 보는 칸이에요. 날짜가 없는 영수증은 아무것도 안 찍혀요. 빈 글자이면 `날짜 없음`이 나오게 `or`를 붙이세요."
+  },
+  {
+   "id": "r2",
+   "chain": "r",
+   "page": 14,
+   "title": "품목 금액을 더해요",
+   "part": "4 · 파이썬으로 영수증 읽기",
+   "code": "for name in [\"cafe\", \"wrong\"]:\n    receipt = read(f\"img/receipt_{name}.png\")\n    added = sum(item[\"qty\"] for item in receipt[\"items\"])\n    print(name, \"적힌 합계\", receipt[\"total\"], \"더한 합계\", added)",
+   "expect": [
+    "cafe 적힌 합계 14000 더한 합계 14000",
+    "wrong 적힌 합계 16500 더한 합계 15500"
+   ],
+   "diff": "고쳐 보는 칸이에요. `read`는 사진 한 장을 읽어 딕셔너리로 돌려주는 함수예요. 지금은 수량을 더하고 있어요. 품목마다 금액을 더하게 고치세요."
+  },
+  {
+   "id": "r3",
+   "chain": "r",
+   "page": 15,
+   "title": "두 값이 다를 때만 사람에게 넘겨요",
+   "part": "4 · 파이썬으로 영수증 읽기",
+   "code": "for name in [\"cafe\", \"refund\", \"wrong\"]:\n    receipt = read(f\"img/receipt_{name}.png\")\n    added = sum(item[\"amount\"] for item in receipt[\"items\"])\n    if added != receipt[\"total\"]:\n        print(name, \"저장해요\")\n    else:\n        print(name, \"사람이 다시 봐요\")",
+   "expect": [
+    "cafe 저장해요",
+    "refund 저장해요",
+    "wrong 사람이 다시 봐요"
+   ],
+   "diff": "고쳐 보는 칸이에요. 맞는 영수증을 사람에게 넘기고 틀린 영수증을 저장해요. 비교 기호를 고치세요."
+  },
+  {
+   "id": "n1",
+   "chain": "n",
+   "page": 17,
+   "title": "이상한 수량을 잡는 검사를 더해요",
+   "part": "5 · 오류와 함정",
+   "code": "items = [{'name': '아메리카노', 'qty': 2}, {'name': '라떼', 'qty': 1}, {'name': '원두', 'qty': 200}]\nfor item in items:\n    if item[\"qty\"] < 20:\n        print(\"수량을 확인해요:\", item[\"name\"], item[\"qty\"])",
+   "expect": [
+    "수량을 확인해요: 원두 200"
+   ],
+   "diff": "고쳐 보는 칸이에요. 부탁 글을 고친 뒤 원두가 200개로 읽혔어요. 수량이 20보다 큰 품목만 나오게 고치세요. 20은 우리 가게에서 정한 예예요."
+  }
+ ]
+}

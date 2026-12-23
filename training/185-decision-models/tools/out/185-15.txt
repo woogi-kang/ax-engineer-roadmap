@@ -1,0 +1,1 @@
+ollama._types.ResponseError: model "qwen3:4b-instruct-2507-q4_K_M" is not a llama.cpp decision model (status code: 400)
