@@ -119,7 +119,7 @@ docker exec -it pg psql -U postgres
 
 ### 2. 데이터베이스와 표 만들기
 
-psql 안에서 차례로 쳐요.
+psql 안에서 차례로 쳐요. `\l`의 표가 창보다 넓으면 맨 아래에 `:`나 `(END)`가 나오고 명령이 안 쳐져요. `q`를 누르면 `postgres=#`로 돌아와요.
 
 ```sql
 CREATE DATABASE shop;
