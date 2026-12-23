@@ -29,7 +29,7 @@ cov.append(svgpath("cov-req", "M1330,450 L1450,450"))
 cov.append(svgpath("cov-res", "M1570,640 L1450,640"))
 cov.append(p(f"position:absolute;left:1325px;top:422px;width:250px;padding:8px 0;border-radius:12px;background:#E79A2C;text-align:center;font-family:{MONO};font-size:26px;font-weight:700;color:{INK}", "POST /orders", PATH(3, "cov-req", 1300)))
 cov.append(p(f"position:absolute;left:1325px;top:612px;width:250px;padding:8px 0;border-radius:12px;background:#4FC1C8;text-align:center;font-family:{MONO};font-size:26px;font-weight:700;color:{INK}", "201 Created", PATH(4, "cov-res", 1300)))
-W("cover", cov, "오늘은 손님과 서버가 주고받는 말, HTTP를 배워요. Docker와 데이터베이스 3강에서 curl로 nginx를 불렀고, React 13강에서 fetch로 menus.json을 받았고, Next.js 6강에서는 Next 서버가 파이썬 서버에 물었어요. 그때마다 오간 것이 HTTP 요청과 응답이에요. 오늘은 그 안을 열어서 메서드, 상태 코드, 헤더, 본문을 하나씩 읽고, 주소를 짜는 약속인 REST까지 봐요. 다음 챕터부터 FastAPI로 서버를 직접 만들 때 이 말들을 그대로 써요.")
+W("cover", cov, "오늘은 손님과 서버가 주고받는 말, HTTP를 배워요. Docker와 데이터베이스 3강에서 curl로 nginx를 불렀고, React 13강에서 fetch로 menus.json을 받았고, Next.js 6강에서는 Next 서버가 파이썬 서버에 물었어요. 그때마다 오간 것이 HTTP 요청과 응답이에요. 오늘은 그 안을 열어서 메서드, 상태 코드, 헤더, 본문을 하나씩 읽고, 주소를 짜는 약속인 REST까지 봐요. FastAPI로 서버를 직접 만들 때도 이 말들을 그대로 써요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
@@ -72,7 +72,7 @@ o.append(label(960, 312, "요청 (request)", REQ, 1, 26, mono=False))
 o.append(label(960, 512, "응답 (response)", RESP, 3, 26, mono=False))
 # what the two sides have been so far
 CL = [("Docker", "curl"), ("HTML", "브라우저 주소창과 form"), ("React·Next", "fetch")]
-SV = [("Docker", "nginx"), ("React", "파이썬 http.server"), ("Next.js", "Next 서버"), ("다음 강의", "FastAPI")]
+SV = [("Docker", "nginx"), ("React", "파이썬 http.server"), ("Next.js", "Next 서버")]
 o.append(p(f"position:absolute;left:96px;top:600px;font-size:28px;font-weight:900;color:{CLI}", "지금까지 만난 손님", fade(5)))
 o.append(p(f"position:absolute;left:1124px;top:600px;width:700px;text-align:right;font-size:28px;font-weight:900;color:{SRV}", "지금까지 만난 서버", fade(5)))
 o.append(f'<div{STAGGER(5, 90)} style="position:absolute;left:96px;top:660px;width:700px;display:flex;flex-direction:column">'
@@ -82,7 +82,7 @@ o.append(f'<div{STAGGER(5, 90)} style="position:absolute;left:1124px;top:660px;w
          + "".join(f'<div style="height:64px;display:flex;flex-direction:row;align-items:center;justify-content:flex-end;gap:20px;border-top:2px solid {LINE}">'
                    + p(f"font-size:28px;color:{INK}", e(t)) + p(f"width:110px;text-align:right;font-size:24px;font-weight:700;color:{GRAY}", e(n)) + '</div>' for n, t in SV) + '</div>')
 o.append(caption(920, "누가 보내고 누가 받든 오가는 말은 같아요. 그 약속 이름이 HTTP예요", 6, SUB, 28, x=96, w=1728))
-W("big", o, "오늘의 큰 그림이에요. 왼쪽 손님이 서버에 부탁을 보내요. 이것을 요청이라고 해요. 서버는 부탁 하나에 답 하나를 돌려줘요. 이것을 응답이라고 해요. 오늘 장에서는 요청은 주황 실선으로 오른쪽으로, 응답은 청록 점선으로 왼쪽으로 그려요. 손님은 지금까지 여러 모양으로 만났어요. Docker와 데이터베이스 3강의 curl, HTML과 CSS 1강과 5강의 브라우저 주소창과 form, React 13강과 Next.js 6강의 fetch예요. 서버도 Docker와 데이터베이스 3강의 nginx, React 13강의 http.server, Next.js 6강의 Next 서버를 만났고, 다음 챕터부터 FastAPI로 직접 만들어요. 손님과 서버가 무엇이든 오가는 말의 모양은 같아요. 그 약속이 HTTP, HyperText Transfer Protocol이에요.")
+W("big", o, "오늘의 큰 그림이에요. 왼쪽 손님이 서버에 부탁을 보내요. 이것을 요청이라고 해요. 서버는 부탁 하나에 답 하나를 돌려줘요. 이것을 응답이라고 해요. 오늘 장에서는 요청은 주황 실선으로 오른쪽으로, 응답은 청록 점선으로 왼쪽으로 그려요. 손님은 지금까지 여러 모양으로 만났어요. Docker와 데이터베이스 3강의 curl, HTML과 CSS 1강과 5강의 브라우저 주소창과 form, React 13강과 Next.js 6강의 fetch예요. 서버도 Docker와 데이터베이스 3강의 nginx, React 13강의 http.server, Next.js 6강의 Next 서버를 만났어요. 서버를 직접 만들 때는 FastAPI 같은 도구를 써요. 손님과 서버가 무엇이든 오가는 말의 모양은 같아요. 그 약속이 HTTP, HyperText Transfer Protocol이에요.")
 
 # the practice server
 o = [sec("start")] + head(P1, "3쪽에서 켠 서버를 끄고, 연습 서버를 받아서 켜요")
@@ -101,8 +101,8 @@ o.append(lspot_off(4))
 o.append(p(f"position:absolute;left:96px;top:{ts.top + ts.h + 40}px;width:1080px;font-size:28px;line-height:1.5;font-weight:700;color:{INK}", "이 터미널은 서버가 쓰고 있어요. 켜 둔 채로 새 터미널을 열어 손님 역할을 해요", fade(4)))
 o.append(p(f"position:absolute;left:1240px;top:{ts.top + ts.h + 44}px;font-size:26px;font-weight:700;color:{SUB}", "끌 때는 서버 터미널에서", fade(5)))
 o.append(keys(5, 1560, ts.top + ts.h + 30, "Ctrl+C", 28))
-o.append(why("서버 코드는 다음 챕터부터 FastAPI로 직접 짜요. 오늘은 미리 만든 서버로 요청과 응답만 봐요.", 6))
-W("start", o, "오늘 쓸 연습 서버를 받아서 켜요. 그 전에 3쪽에서 켠 http.server를 그 터미널에서 Ctrl+C로 꺼요. 둘 다 8000번을 써서, 켜 둔 채로는 연습 서버가 Address already in use 오류를 내고 켜지지 않아요. 홈 폴더에 http-lab 폴더를 만들고 들어가서, curl -O로 파일을 받아요. -O는 받은 내용을 주소 끝의 이름 그대로 파일로 저장하는 옵션이에요. ls로 cafe_server.py가 생긴 걸 보고, uv run cafe_server.py로 켜요. 파이썬 기본 기능만 써서 설치할 패키지는 없어요. 카페 연습 서버를 켰어요가 나오면 8000번에서 기다리는 중이에요. 이 터미널은 서버가 쓰고 있으니 그대로 두고, VS Code에서 터미널을 하나 더 열어 손님 역할을 해요. 끌 때는 서버 터미널에서 Ctrl+C를 눌러요. 서버 안의 코드는 읽지 않아도 돼요. 같은 일을 하는 서버를 FastAPI로 직접 만드는 게 다음 챕터예요. 받는 화면은 같은 파일을 연습용 서버에 올려 실제로 받은 결과예요." + CURLN)
+o.append(why("오늘은 서버 코드를 짜지 않아요. 미리 만든 서버로 요청과 응답만 봐요.", 6))
+W("start", o, "오늘 쓸 연습 서버를 받아서 켜요. 그 전에 3쪽에서 켠 http.server를 그 터미널에서 Ctrl+C로 꺼요. 둘 다 8000번을 써서, 켜 둔 채로는 연습 서버가 Address already in use 오류를 내고 켜지지 않아요. 홈 폴더에 http-lab 폴더를 만들고 들어가서, curl -O로 파일을 받아요. -O는 받은 내용을 주소 끝의 이름 그대로 파일로 저장하는 옵션이에요. ls로 cafe_server.py가 생긴 걸 보고, uv run cafe_server.py로 켜요. 파이썬 기본 기능만 써서 설치할 패키지는 없어요. 카페 연습 서버를 켰어요가 나오면 8000번에서 기다리는 중이에요. 이 터미널은 서버가 쓰고 있으니 그대로 두고, VS Code에서 터미널을 하나 더 열어 손님 역할을 해요. 끌 때는 서버 터미널에서 Ctrl+C를 눌러요. 서버 안의 코드는 읽지 않아도 돼요. 같은 일을 하는 서버를 FastAPI로 직접 만들 수도 있어요. 받는 화면은 같은 파일을 연습용 서버에 올려 실제로 받은 결과예요." + CURLN)
 
 # =====================================================================================================================
 # Part 2: reading a request and a response
@@ -311,7 +311,7 @@ for r in range(len(MR)):
     colors[(r, 3)] = RESP
 o.append(table(96, 200, 1728, cols, [[e(c) for c in r] for r in MR], 28, 88, attrs=STAGGER(1, 110), colors=colors, mono_cols=(0, 1, 3, 4)))
 o.append(caption(860, "주소는 무엇을, 메서드는 어떻게를 맡아요", 2))
-W("methods", o, "오늘 쓴 메서드를 표로 모았어요. 주소는 /orders와 /orders/1 두 가지뿐인데, 메서드를 바꿔서 여섯 가지 일을 해요. GET은 보기, POST는 만들기, PUT은 통째로 바꾸기, PATCH는 일부 바꾸기, DELETE는 지우기예요. SQL 1강에서 배운 SQL과 짝을 지어 보면 SELECT, INSERT, UPDATE, DELETE와 같은 일이에요. 성공했을 때 오는 번호도 일마다 달라요. 목록 전체에 POST, 주문 하나에 PUT, PATCH, DELETE를 보내는 짝을 기억해 두면 다음 챕터에서 FastAPI 코드를 짤 때 그대로 써요.")
+W("methods", o, "오늘 쓴 메서드를 표로 모았어요. 주소는 /orders와 /orders/1 두 가지뿐인데, 메서드를 바꿔서 여섯 가지 일을 해요. GET은 보기, POST는 만들기, PUT은 통째로 바꾸기, PATCH는 일부 바꾸기, DELETE는 지우기예요. SQL 1강에서 배운 SQL과 짝을 지어 보면 SELECT, INSERT, UPDATE, DELETE와 같은 일이에요. 성공했을 때 오는 번호도 일마다 달라요. 목록 전체에 POST, 주문 하나에 PUT, PATCH, DELETE를 보내는 짝을 기억해 두면 FastAPI로 서버 코드를 짤 때 그대로 써요.")
 
 # =====================================================================================================================
 # Part 4: status codes
@@ -320,10 +320,10 @@ P4 = "4. 상태 코드 읽기"
 
 o = [sec("codes")] + head(P4, "상태 코드는 앞자리 하나로 다섯 무리를 나눠요")
 CG = [("1xx", "잠깐만요", "기다리는 중이라는 알림. 직접 볼 일은 거의 없어요", GRAY, []),
-      ("2xx", "됐어요", "부탁을 잘 처리했어요", GR, [("200", "92, 오늘"), ("201", "오늘"), ("204", "오늘")]),
-      ("3xx", "다른 데 있어요", "다른 주소나 저장해 둔 것을 쓰라는 안내", PUR, [("304", "92 두 번째 요청")]),
-      ("4xx", "손님 실수예요", "보낸 요청에 문제가 있어요", OR, [("400", "오늘"), ("404", "56, 96"), ("405", "오늘"), ("415", "5파트")]),
-      ("5xx", "서버 문제예요", "요청은 맞는데 서버가 못 했어요", RED, [("500", "93"), ("501", "1쪽"), ("502", "31"), ("504", "31")])]
+      ("2xx", "됐어요", "부탁을 잘 처리했어요", GR, [("200", "React 13강, 오늘"), ("201", "오늘"), ("204", "오늘")]),
+      ("3xx", "다른 데 있어요", "다른 주소나 저장해 둔 것을 쓰라는 안내", PUR, [("304", "React 13강 두 번째 요청")]),
+      ("4xx", "손님 실수예요", "보낸 요청에 문제가 있어요", OR, [("400", "오늘"), ("404", "HTML과 CSS 3강, Next.js 3강"), ("405", "오늘"), ("415", "5파트")]),
+      ("5xx", "서버 문제예요", "요청은 맞는데 서버가 못 했어요", RED, [("500", "React 14강"), ("501", "1쪽"), ("502", "Docker 3강"), ("504", "Docker 3강")])]
 rows_ = []
 for k, (g, nm, desc, c, ex) in enumerate(CG):
     chips = "".join(f'<div style="display:flex;flex-direction:column;align-items:center;gap:2px;min-width:110px">'
@@ -333,7 +333,7 @@ for k, (g, nm, desc, c, ex) in enumerate(CG):
                  + f'<div style="width:560px;flex:none;display:flex;flex-direction:column;gap:4px">' + p(f"font-size:32px;font-weight:700;color:{INK}", e(nm)) + p(f"font-size:23px;color:{SUB};word-break:keep-all", e(desc)) + '</div>'
                  + f'<div style="display:flex;flex-direction:row;gap:18px">{chips}</div></div>')
 o.append(f'<div{STAGGER(1, 120)} style="position:absolute;left:96px;top:196px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
-o.append(caption(870, "번호 밑의 숫자는 그 번호를 처음 만난 챕터예요", 2, SUB, 26))
+o.append(caption(870, "번호 밑은 그 번호를 처음 만난 강의예요", 2, SUB, 26))
 W("codes", o, "응답의 첫 줄에 오는 세 자리 번호가 상태 코드예요. 앞자리 하나만 봐도 무슨 일인지 알 수 있어요. 2로 시작하면 잘 됐다는 뜻이에요. 오늘 본 200, 201, 204가 여기예요. 3으로 시작하면 다른 곳을 보라는 안내예요. React 13강에서 StrictMode가 두 번째로 보낸 요청에 온 304가 저장해 둔 걸 그대로 쓰라는 뜻이었어요. 4로 시작하면 손님이 보낸 요청에 문제가 있어요. HTML과 CSS 3강과 Next.js 3강에서 본 404가 대표예요. 5로 시작하면 요청은 맞는데 서버가 처리하지 못했어요. React 14강의 500, 첫 장의 501, Docker와 데이터베이스 3강에서 nginx가 낸 502와 504가 여기예요. 1로 시작하는 번호는 직접 볼 일이 거의 없어요.")
 
 # who fixes it
@@ -352,4 +352,4 @@ rows5 = "".join(f'<div style="height:118px;display:flex;flex-direction:row;align
 o.append(f'<div{STAGGER(3, 120)} style="position:absolute;left:1124px;top:260px;width:700px;display:flex;flex-direction:column">' + rows5 + '</div>')
 o.append(f'<div{fade(3)} style="position:absolute;left:1040px;top:200px;width:2px;height:720px;background:{LINE}"></div>')
 o.append(caption(880, "번호부터 보고, 내 요청을 고칠지 서버를 볼지 정해요", 4))
-W("who", o, "4로 시작하는 번호는 보낸 요청을 고치면 풀려요. 오늘 이 서버가 낸 400, 404, 405, 415를 모았어요. 본문을 채우고, 주소의 번호를 보고, 메서드를 바꾸고, Content-Type 헤더를 붙이면 돼요. 415는 5파트에서 직접 만나요. 5로 시작하는 번호는 서버 쪽에서 풀어야 해요. 500은 서버 코드를 고치기 전에는 다시 보내도 같을 때가 많아요. 503처럼 서버가 잠깐 바쁘거나 점검 중일 때 오는 번호는 조금 뒤에 다시 보내면 풀릴 수 있어요. 다음 챕터부터는 우리가 서버를 만드는 쪽이라, 우리 서버가 손님에게 알맞은 번호를 돌려주는 것도 우리 일이 돼요.")
+W("who", o, "4로 시작하는 번호는 보낸 요청을 고치면 풀려요. 오늘 이 서버가 낸 400, 404, 405, 415를 모았어요. 본문을 채우고, 주소의 번호를 보고, 메서드를 바꾸고, Content-Type 헤더를 붙이면 돼요. 415는 5파트에서 직접 만나요. 5로 시작하는 번호는 서버 쪽에서 풀어야 해요. 500은 서버 코드를 고치기 전에는 다시 보내도 같을 때가 많아요. 503처럼 서버가 잠깐 바쁘거나 점검 중일 때 오는 번호는 조금 뒤에 다시 보내면 풀릴 수 있어요. 서버를 직접 만들 때는 우리 서버가 손님에게 알맞은 번호를 돌려주는 것도 우리 일이 돼요.")
