@@ -68,6 +68,9 @@ class DurableWorkflowEngine:
        - If `action_key` already exists in SQLite, return the stored result with
          `replayed=True` without calling `create_return_fn` again. If the stored `ticket_id`
          differs from the new one, raise `ValueError` with "conflict" in the message.
+       - Two requests with the same key can both find no row. Let only one `INSERT` through
+         (`ON CONFLICT (action_key) DO NOTHING`, then check `rowcount`). The late one reads the
+         saved row and follows the same rule as above. The tests send two requests at once.
        - If `requires_approval=True`, persist a `PENDING_APPROVAL` checkpoint and return.
        - If `requires_approval=False`, execute immediately and persist `COMPLETED`
          (or `COMPENSATION_REQUIRED` / `COMPENSATED` on downstream failure).

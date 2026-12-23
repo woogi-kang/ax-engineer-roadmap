@@ -247,7 +247,7 @@ export default function AxDocOpsWorkbench() {
             {approver && <span>승인자: {approver}</span>}
           </div>
           <div className={styles.actions}>
-            {reportStatus === "NONE" ? (
+            {reportStatus !== "DRAFT" ? (
               <button
                 className={styles.btnPrimary}
                 type="button"
@@ -258,7 +258,7 @@ export default function AxDocOpsWorkbench() {
                   log(`[${role}] HWPX 검토 보고서 초안 생성 (고위험 ${review.riskCount}건)`);
                 }}
               >
-                <FileCheck2 size={15} aria-hidden="true" /> HWPX 초안 생성
+                <FileCheck2 size={15} aria-hidden="true" /> {reportStatus === "NONE" ? "HWPX 초안 생성" : "새 초안 만들기"}
               </button>
             ) : (
               <>

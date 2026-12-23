@@ -266,7 +266,7 @@ flowchart TD
 
 **4. 영향을 받을 시험**
 
-`registry.py`를 고치면 `test_list_connectors_contains_phase1_apis`부터 봐요. `skill_bridge.py`는 범위가 넓어요. `get_hwpx_tool()`이 실패하게 바꿔 돌리니 `test_workbench.py`의 시험 13개 중 10개가 실패했어요. 서버를 켤 때 샘플 문서를 만드는 코드도 이 함수를 불러서예요. 함수 이름을 직접 부르는 시험만 고르면 네 개라 나머지 여섯 개를 놓쳐요.
+`registry.py`를 고치면 `test_list_connectors_contains_phase1_apis`부터 봐요. `skill_bridge.py`는 범위가 넓어요. `get_hwpx_tool()`이 실패하게 바꿔 돌리니 `test_workbench.py`의 시험 19개 중 16개가 실패했어요. 서버를 켤 때 샘플 문서를 만드는 코드도 이 함수를 불러서예요. 함수 이름을 직접 부르는 시험만 고르면 여섯 개라 나머지 열 개를 놓쳐요.
 
 </details>
 

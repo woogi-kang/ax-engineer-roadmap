@@ -11,6 +11,8 @@ AX Desk 반품 대리 접수(`R05` · `K1` · `B-71`)를 처리하는 **SQLite �
 1. **멱등성 키(Idempotency Key) 영속화**
    - `submit_action(action_key, ticket_id, payload)`는 클라이언트 동작 번호(`action_key`, 예: `K1`)를 SQLite에 저장한다.
    - 서버가 `B-71`을 생성·커밋한 직후 네트워크 응답이 유실되더라도, 같은 `action_key`로 재시도하면 하위 반품 생성 함수를 다시 호출하지 않고 기존 `B-71`을 `replayed=True`로 반환한다.
+   - 같은 `action_key`로 두 요청이 동시에 와서 둘 다 기록이 없다고 읽어도 한 행만 저장한다. 저장한 쪽만 다음 단계로 가고, 늦은 쪽은 먼저 저장된 결과를 `replayed=True`로 받는다.
+   - 같은 `action_key`로 `ticket_id`가 다른 요청이 오면 `ValueError`로 거절한다. `ticket_id`가 같고 `payload`만 다르면 먼저 저장된 요청의 결과를 돌려준다. 두 요청이 동시에 와도 규칙은 같다.
    - 프로세스(엔진 인스턴스)가 재시작돼도 SQLite 상태를 읽어 동일하게 동작한다.
 2. **Interrupt / Resume 승인 체크포인트**
    - 고위험 작업(`requires_approval=True`)은 실행을 멈추고 `PENDING_APPROVAL` 상태로 체크포인트한다.
@@ -51,7 +53,7 @@ submit_action(K1, R05, payload)
 
 ## 실행 방법
 
-레퍼런스 구현(solution)을 검증한다. 테스트 9개가 통과한다.
+레퍼런스 구현(solution)을 검증한다. 테스트 11개가 통과한다.
 
 ```bash
 cd labs

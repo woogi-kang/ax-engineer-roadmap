@@ -123,7 +123,7 @@ RETURNING action_id;
 <details>
 <summary>풀이 확인하기</summary>
 
-B의 UPDATE도 1행을 돌려줘요. B도 자기가 실행권을 얻은 줄 알고 접수를 요청해서 접수 함수가 두 번 불려요. 랩 08의 답안에서 이 조건을 지우고 테스트하면 9개 가운데 두 워커를 겹쳐 돌리는 테스트 하나가 실패해요.
+B의 UPDATE도 1행을 돌려줘요. B도 자기가 실행권을 얻은 줄 알고 접수를 요청해서 접수 함수가 두 번 불려요. 랩 08의 답안에서 이 조건을 지우고 테스트하면 11개 가운데 두 워커가 같은 `APPROVED`를 실행하는 테스트 하나가 실패해요.
 
 </details>
 
@@ -160,7 +160,7 @@ B의 UPDATE도 1행을 돌려줘요. B도 자기가 실행권을 얻은 줄 알�
 
 ## 4. 실제 검증 결과 (`labs/08-hitl-workflows`)
 
-AX Desk `v0.8` 레퍼런스 엔진(`SQLite` 영속화)에 장애와 경합을 넣고 자동 테스트한 결과예요. 2026-12-22에 Python 3.14.1로 돌려 9개 테스트가 모두 통과했어요.
+AX Desk `v0.8` 레퍼런스 엔진(`SQLite` 영속화)에 장애와 경합을 넣고 자동 테스트한 결과예요. 2026-12-23에 Python 3.14.1로 돌려 11개 테스트가 모두 통과했어요.
 
 | 검증 시나리오 | 주입된 조건 | 확인한 결과 |
 | :--- | :--- | :--- |
@@ -199,11 +199,11 @@ AX Desk `v0.8` 레퍼런스 엔진(`SQLite` 영속화)에 장애와 경합을 �
 
 ## Tier 2 · 엔지니어링 트랙 (GitHub 코드 랩)
 
-개발자는 레포지토리의 `labs/08-hitl-workflows/`에서 **AX Desk `v0.8` SQLite 내구성 HITL 워크플로우 엔진**을 직접 구현하고 9개 자동 검증 테스트를 통과시켜요. Python 3.11+ 표준 라이브러리(`sqlite3`)만으로 동작해요.
+개발자는 레포지토리의 `labs/08-hitl-workflows/`에서 **AX Desk `v0.8` SQLite 내구성 HITL 워크플로우 엔진**을 직접 구현하고 11개 자동 검증 테스트를 통과시켜요. Python 3.11+ 표준 라이브러리(`sqlite3`)만으로 동작해요.
 
 ### 구현 과제 (`labs/08-hitl-workflows/starter/workflow_engine.py`)
 
-- `submit_action(action_key, ticket_id, payload)`에 SQLite 영속 멱등성 키 검사 구현 (`B-71` 커밋 후 응답 유실 재시도 시 `replayed=True`)
+- `submit_action(action_key, ticket_id, payload)`에 SQLite 영속 멱등성 키 검사 구현 (`B-71` 커밋 후 응답 유실 재시도 시 `replayed=True`). 같은 키로 두 요청이 동시에 와도 한 행만 저장
 - 고위험 작업의 `PENDING_APPROVAL` 체크포인트 저장 및 `record_decision(approve/reject, reviewer_id, expected_version)` 기록. `approver_ids`에 없는 검토자는 `ApprovalBoundaryError`로 차단하고, 본 버전이 지금 버전과 다르면 거절
 - `update_request_payload()`로 버전 증가 시 기존 승인을 무효화하고 `approved_version == request_version` 조건부 전이 강제. 수정은 `PENDING_APPROVAL`과 `APPROVED`에서만 허용
 - 두 워커가 같은 행을 읽어도 한쪽만 실행하도록 `resume_action()`과 `compensate()`의 상태 전이를 조건부 `UPDATE`로 구현
@@ -212,7 +212,7 @@ AX Desk `v0.8` 레퍼런스 엔진(`SQLite` 영속화)에 장애와 경합을 �
 
 ### 실행 및 검증 명령어
 
-직접 구현한 starter로 테스트 9개를 돌려요.
+직접 구현한 starter로 테스트 11개를 돌려요.
 
 ```bash
 cd labs

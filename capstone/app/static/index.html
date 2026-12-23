@@ -317,6 +317,7 @@
       if (!res.ok) {
         const err = await res.json();
         alert(err.detail || "승인 처리에 실패했습니다.");
+        await loadReports();
         return;
       }
       await Promise.all([loadReports(), loadAudit()]);
@@ -347,10 +348,10 @@
               <a class="dl" href="/api/reports/${safeId}/download?role=${encodeURIComponent(currentRole)}">⬇ HWPX 다운로드</a>
             </div>
             <div class="muted" style="margin-top:4px;">작성 역할: ${escapeHtml(r.reviewer_role)} · 승인자: ${escapeHtml(r.approved_by || "승인 대기")}</div>
-            <div style="margin-top:6px;">
+            ${r.status === "DRAFT" ? `<div style="margin-top:6px;">
               <button class="secondary" onclick="decideReport(${safeId}, 'APPROVED')">승인 (legal/exec)</button>
               <button class="secondary" onclick="decideReport(${safeId}, 'REJECTED')">반려 (legal/exec)</button>
-            </div>
+            </div>` : ""}
           </div>
         `;
       }).join("") || "<div class='muted'>아직 생성된 보고서가 없습니다. 위에서 'HWPX 검토 보고서 초안 생성'을 눌러보세요.</div>";

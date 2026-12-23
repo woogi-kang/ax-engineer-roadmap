@@ -107,7 +107,7 @@ cd ..`}</code>
             </pre>
           </li>
           <li>
-            <strong>테스트를 돌려요.</strong> 같은 폴더에서 쳐요. 마지막 줄에 <code>33 passed</code>가 나와야 해요.
+            <strong>테스트를 돌려요.</strong> 같은 폴더에서 쳐요. 마지막 줄에 <code>39 passed</code>가 나와야 해요.
             <pre className="ax-code-cmd">
               <code>{`pytest skills/tests capstone/tests`}</code>
             </pre>
