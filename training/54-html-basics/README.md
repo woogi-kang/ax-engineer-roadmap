@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/54-html-basics/html-basics-slides.html) · [PDF 받기](https://axroadmap.com/decks/54-html-basics/html-basics-slides.pdf) | [머신러닝 기초 6강 · 로지스틱 회귀](../53-logistic-regression) | [HTML과 CSS 2강 · 텍스트 태그](../55-html-text) |
+| [브라우저로 열기](https://axroadmap.com/decks/54-html-basics/html-basics-slides.html) · [PDF 받기](https://axroadmap.com/decks/54-html-basics/html-basics-slides.pdf) | [머신러닝 기초 7강 · 분류 모델 채점하기](../179-classification-metrics) | [HTML과 CSS 2강 · 텍스트 태그](../55-html-text) |
 
 <!-- /curriculum:top -->
 
@@ -242,6 +242,6 @@ node ../tools/export.js slides html-basics-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 머신러닝 기초 6강 · 로지스틱 회귀](../53-logistic-regression) · [커리큘럼](../README.md) · [다음: HTML과 CSS 2강 · 텍스트 태그 →](../55-html-text)
+[← 이전: 머신러닝 기초 7강 · 분류 모델 채점하기](../179-classification-metrics) · [커리큘럼](../README.md) · [다음: HTML과 CSS 2강 · 텍스트 태그 →](../55-html-text)
 
 <!-- /curriculum:nav -->

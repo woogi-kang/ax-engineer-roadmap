@@ -12,7 +12,7 @@
     {"title": "데이터 분석", "summary": "NumPy와 pandas로 표를 다루고, 빈칸과 튀는 값을 다듬고, 그래프로 살펴봐요.",
      "groups": [{"title": "표 다루기", "from": "45", "to": "46"}, {"title": "그래프", "from": "47", "to": "47"}]},
     {"title": "머신러닝 기초", "summary": "scikit-learn으로 선형 회귀, KNN, 로지스틱 회귀 모델을 학습하고, 처음 보는 데이터로 채점해요.",
-     "groups": [{"title": "회귀", "from": "48", "to": "50"}, {"title": "나누기와 분류", "from": "51", "to": "53"}]},
+     "groups": [{"title": "회귀", "from": "48", "to": "50"}, {"title": "나누기와 분류", "from": "51", "to": "53"}, {"title": "분류 채점", "from": "179", "to": "179"}]},
     {"title": "HTML과 CSS", "summary": "HTML 태그로 프로필 페이지의 뼈대를 만들고, CSS로 꾸미고 flex와 grid로 배치해 휴대폰과 컴퓨터 화면에 맞춰요.",
      "groups": [{"title": "HTML 기초", "from": "54", "to": "55"}, {"title": "링크, 목록, 표", "from": "56", "to": "57"}, {"title": "폼과 구조", "from": "58", "to": "59"}, {"title": "CSS", "from": "60", "to": "61"}, {"title": "레이아웃과 반응형", "from": "62", "to": "65"}]},
     {"title": "자바스크립트", "summary": "Node.js로 값, 조건, 반복, 함수, 배열과 객체를 익히고, 브라우저에서 DOM과 이벤트로 화면을 바꾸고, 오류와 비동기를 다뤄요.",
@@ -489,7 +489,10 @@
      "commands": "`Set-Cookie` `createHmac()` `node --env-file=.env` `curl -b a.txt` `401` `403` `404` `HttpOnly` `SameSite=Lax` `scryptSync()`", "slides": "auth-session-slides.html", "level": "응용", "keyword": "쿠키 · 권한"},
     {"dir": "178-retry-idempotency", "title": "재시도와 중복 방지", "short": "재시도와 중복 방지", "track": "파이썬",
      "goal": "답만 잃어버려 주문이 두 건 되는 장면을 만들어 보고, 멱등 키와 ON CONFLICT로 몇 번을 다시 보내도 한 건만 남긴 다음, 끝까지 안 된 주문을 표에 모아 다시 보내요",
-     "commands": "`INSERT ... ON CONFLICT (열) DO NOTHING` `DO UPDATE SET 열 = excluded.열` `curl --max-time 1` `-H 'Idempotency-Key: \"키\"'` `urlopen(req, timeout=1)` `random.uniform(0, wait)`", "slides": "retry-idempotency-slides.html", "level": "응용", "keyword": "ON CONFLICT"}
+     "commands": "`INSERT ... ON CONFLICT (열) DO NOTHING` `DO UPDATE SET 열 = excluded.열` `curl --max-time 1` `-H 'Idempotency-Key: \"키\"'` `urlopen(req, timeout=1)` `random.uniform(0, wait)`", "slides": "retry-idempotency-slides.html", "level": "응용", "keyword": "ON CONFLICT"},
+    {"dir": "179-classification-metrics", "title": "분류 모델 채점하기", "short": "분류 모델 채점하기", "track": "파이썬",
+     "goal": "정확도는 93%인데 찾아야 할 손님을 한 명도 못 찾은 모델을 가려내고, 혼동 행렬과 정밀도, 재현율로 다시 채점한 다음, 고르기용 데이터로 판단 기준을 정해요",
+     "commands": "`DummyClassifier(strategy=\"most_frequent\")` `confusion_matrix(y_val, pred)` `precision_score(y_val, pred)` `recall_score(y_val, pred)` `model.predict_proba(X)[:, 1] >= t`", "slides": "classification-metrics-slides.html", "level": "응용", "keyword": "confusion_matrix"}
   ],
   "extras": [
     {"dir": "terminal-path-help", "title": "터미널 환경에 적응하기", "related": ["01-linux-terminal", "02-git-basics", "09-python-uv"],
