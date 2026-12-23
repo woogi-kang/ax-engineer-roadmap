@@ -17,7 +17,7 @@
 - 집합이 중복 없고 순서 없는 주머니라는 것을 리스트, 튜플, 딕셔너리와 비교해 설명해요.
 - `{1, 2, 3}`으로 집합을 만들고, `set(orders)`로 리스트의 중복을 없애요.
 - 빈 집합은 `{}`가 아니라 `set()`으로 만들어요.
-- `print`한 순서가 실행할 때마다 다를 수 있다는 걸 알고, 순서가 필요하면 `sorted()`를 써요.
+- 커널을 다시 켜면 `print`한 순서가 다를 수 있다는 걸 알고, 순서가 필요하면 `sorted()`를 써요.
 - `set("banana")`가 글자로 쪼개진다는 것과 리스트는 집합에 못 담는다는 것을 알아요.
 - `add`, `remove`, `discard`, `update`, `pop`, `clear`로 값을 넣고 빼요.
 - `in`과 `not in`으로 값이 들어 있는지 묻고, 번호로는 꺼낼 수 없다는 걸 알아요.
@@ -259,7 +259,8 @@ print(f"합계 {total:,}원")
 | `TypeError: 'set' object is not subscriptable` | 집합에 번호를 붙였어요. `sorted(menus)[0]`처럼 리스트로 바꾼 뒤 꺼내요 |
 | `AttributeError: 'set' object has no attribute 'sort'` | 집합에 `sort()`를 썼어요. `sorted(menus)`로 줄 세운 리스트를 받아요 |
 | `KeyError: 'juice'` | 없는 값을 `remove`했어요. 있는지 모르면 `discard`를 써요 |
-| `TypeError: unhashable type: 'list'` | 집합이나 딕셔너리 키에 리스트를 넣었어요. 바뀌지 않는 튜플로 바꿔요 |
+| `TypeError: cannot use 'list' as a set element (unhashable type: 'list')` | 집합에 리스트를 넣었어요. 바뀌지 않는 튜플로 바꿔요. 딕셔너리 키에 넣으면 `set element` 자리에 `dict key`가 나와요. 파이썬 3.13까지는 `unhashable type: 'list'`만 나와요 |
+| `TypeError: unsupported operand type(s) for -: 'set' and 'list'` | `-`, `&`, `\|`의 한쪽이 집합이 아니에요. `set(orders) - set(menu)`처럼 양쪽을 `set()`으로 바꿔요 |
 | `{'b', 'a', 'n'}`처럼 글자만 나와요 | `set()`에 문자열을 넣었어요. 단어 하나는 `{"banana"}`로 적어요 |
 | `print` 순서가 슬라이드와 달라요 | 집합은 순서가 없어요. 틀린 게 아니에요. 순서가 필요하면 `sorted()`로 찍어요 |
 
@@ -294,7 +295,7 @@ node ../tools/export.js slides python-sets-slides.pdf
 
 셀 출력은 `tools/demo.sh`가 hello-uv를 만들고 `tools/run_nb.py`로 그 커널에서 실제로 실행한 결과예요. 파트마다 새 커널에서 위에서부터 차례로 실행해서, 셀 번호가 파트마다 [1]부터 시작해요. 오류는 Traceback 위쪽 줄을 빼고 마지막 줄만 옮겼어요.
 
-글자를 담은 집합은 커널마다 찍히는 순서가 달라요. 다시 만들어도 같은 출력이 나오도록 `run_nb.py`가 커널마다 `PYTHONHASHSEED`를 고정해요(파트 실행은 22, 8쪽의 다시 실행 예시는 13). 22는 순서가 abc 순서나 적은 순서와 다르게 나오는 값으로 골랐어요. 수업에서는 수강생 화면의 순서가 다르다고 질문이 나오면 8쪽을 보여 줘요. 16쪽 `pop()`의 결과도 실행할 때마다 달라요.
+글자를 담은 집합은 커널마다 찍히는 순서가 달라요. 다시 만들어도 같은 출력이 나오도록 `run_nb.py`가 커널마다 `PYTHONHASHSEED`를 고정해요(파트 실행은 22, 8쪽의 다시 실행 예시는 13). 22는 순서가 abc 순서나 적은 순서와 다르게 나오는 값으로 골랐어요. 수업에서는 수강생 화면의 순서가 다르다고 질문이 나오면 8쪽을 보여 줘요. 16쪽 `pop()`의 결과도 커널을 다시 켜면 달라질 수 있어요.
 
 10쪽과 26쪽, 14쪽 아래 칸은 줄여 쓴 기능을 원래 긴 코드와 나란히 보여 줘요. `if`가 없는 긴 코드(`for`와 `add`)는 셀로 실행하고, `if`가 필요한 코드는 점선 "참고" 칸에 넣어 읽기만 하게 했어요. 참고 코드도 `run_nb.py`의 마지막 실행에서 실제로 돌린 결과예요.
 

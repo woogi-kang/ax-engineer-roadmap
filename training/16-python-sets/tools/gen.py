@@ -99,7 +99,7 @@ def cell(c, left, top, w, sel=False, attrs=""):
     o.append(f'<div style="display:flex;flex-direction:row;gap:10px;align-items:stretch">{bar}{gutter}'
              f'<div style="flex:1;position:relative;background:#FFFFFF;border:2px solid {LINE};border-radius:10px;padding:8px 18px;display:flex;flex-direction:column">{txt}{tag_}</div></div>')
     for l in c.get("out", []):
-        col = RED if re.match(r"[A-Za-z]+Error", l) else INK
+        col = RED if re.match(r"[A-Za-z]+Error|\(unhashable", l) else INK
         wide = c.get("wide")
         t = re.sub(r"([가-힣])", r'<span style="display:inline-block;width:1.2em;text-align:center">\1</span>', e(l)) if wide else e(l)
         o.append(p(f"margin-left:85px;padding:0 20px;font-family:{MONO};font-size:{fs}px;line-height:1.45;white-space:pre;color:{col}", t))
@@ -435,7 +435,7 @@ o.append(underline(2, 972 + 105, int(972 + 105 + tw("{'coffee', 'cake', 'latte'}
 o.append(hlo(96, 268, LW, 3, 1, "run", 3, tw("['cake', 'coffee', 'latte']") + 30))
 o.append(hlo(972, 268, LW, 3, 1, "run", 3, tw("['cake', 'coffee', 'latte']") + 30))
 CF[0] = 30
-o.append(p(f"position:absolute;left:96px;top:560px;width:1728px;font-size:34px;font-weight:700;line-height:1.5;color:{RED}", "print(menus)는 실행할 때마다 순서가 바뀔 수 있어요", at("rise", 2)))
+o.append(p(f"position:absolute;left:96px;top:560px;width:1728px;font-size:34px;font-weight:700;line-height:1.5;color:{RED}", "커널을 다시 켜면 print(menus)의 순서가 바뀔 수 있어요", at("rise", 2)))
 o.append(p(f"position:absolute;left:96px;top:620px;width:1728px;font-size:30px;line-height:1.5;color:{SUB}", "내 화면이 슬라이드와 달라도 틀린 게 아니에요.", at("rise", 2)))
 o.append(p(f"position:absolute;left:96px;top:740px;width:1728px;font-size:34px;font-weight:700;line-height:1.5;color:{GR}", "sorted()에 넣으면 언제나 abc 순서 리스트예요", at("rise", 3)))
 o.append(p(f"position:absolute;left:96px;top:800px;width:1728px;font-size:30px;line-height:1.5;color:{SUB}", "2강에서 배운 그 sorted()예요. 결과는 리스트라 대괄호로 나와요.", at("rise", 3)))
@@ -506,22 +506,22 @@ W("s-empty", o, "빈 중괄호는 집합이 아니라 빈 딕셔너리예요. �
 o = [sec("s-hash")] + head(EB1, "숫자, 문자열, 튜플은 담고 리스트는 못 담아요", K1)
 CX, CW = 96, 1000
 c1 = {"id": "c-h1", "lines": ['ok = {1, "kim", (2, 3)}', "print(len(ok))"], "n": 9, "out": ["3"]}
-c2 = {"id": "c-h2", "lines": ["bad = {[1, 2], 3}"], "n": 10, "out": ["TypeError: unhashable type: 'list'"]}
-c3 = {"id": "c-h3", "lines": ['d = {[1, 2]: "a"}'], "n": 11, "out": ["TypeError: unhashable type: 'list'"]}
+c2 = {"id": "c-h2", "lines": ["bad = {[1, 2], 3}"], "n": 10, "out": ["TypeError: cannot use 'list' as a set element", "(unhashable type: 'list')"]}
+c3 = {"id": "c-h3", "lines": ['d = {[1, 2]: "a"}'], "n": 11, "out": ["TypeError: cannot use 'list' as a dict key", "(unhashable type: 'list')"]}
 y1 = 230
 o += cell(c1, CX, y1, CW, sel=True)
 y2 = y1 + cell_h(c1) + 40
 o += cell(c2, CX, y2, CW, attrs=at("rise", 2))
 y3 = y2 + cell_h(c2) + 40
 o += cell(c3, CX, y3, CW, attrs=at("rise", 3))
-ew = int(tw("TypeError: unhashable type: 'list'"))
-o.append(box(2, CX + 95, int(oy(y2, 1, 0) - 30), ew + 24, 60, RED, 5))
-o.append(tag(CX + 105 + 40, oy(y3, 1, 0) + 64, "4강의 딕셔너리 키도 같은 규칙, 같은 오류예요", K1, 3, 28, lead=False))
+ew = int(tw("TypeError: cannot use 'list' as a set element"))
+o.append(box(2, CX + 95, int(oy(y2, 1, 0) - 30), ew + 24, 114, RED, 5))
+o.append(tag(CX + 105 + 20, oy(y3, 1, 1) + 58, "4강의 딕셔너리 키도 같은 규칙이에요", K1, 3, 28, lead=False))
 o.append(bag(["1", '"kim"', "(2, 3)"], 1190, 300, 600, 380, GR, GRBG, fs=36, name="ok", pos=[(0.26, 0.40), (0.70, 0.36), (0.48, 0.74)], attrs=at("rise", 1)))
 o.append(f'<div{at("rise", 2)} style="position:absolute;left:1360px;top:760px;display:flex;flex-direction:row;align-items:center;gap:18px">'
          + chip("[1, 2]", RED, REDBG, 36) + p(f"font-size:30px;font-weight:700;color:{RED};white-space:nowrap", "✕ 못 들어가요") + '</div>')
 o.append(tag(1360, 870, "리스트는 append로 바뀔 수 있어서요", RED, 2, 26, lead=False))
-W("s-hash", o, "집합에는 바뀌지 않는 값만 넣을 수 있어요. 숫자, 문자열, 튜플을 넣을 수 있고 섞어 넣어도 돼요. 리스트를 넣으면 TypeError가 나요. 리스트는 append로 늘어나거나 값이 바뀔 수 있어서, 주머니가 같은 값인지 확인할 수가 없기 때문이에요. 튜플은 만든 뒤 바뀌지 않아서 넣을 수 있어요. 4강의 딕셔너리 키도 같은 규칙이라 리스트를 키로 쓰면 같은 오류가 나요. 오류 끝의 unhashable은 집합이나 키 자리에 넣을 수 없는 값이라는 뜻으로 읽으면 돼요." + REAL)
+W("s-hash", o, "집합에는 바뀌지 않는 값만 넣을 수 있어요. 숫자, 문자열, 튜플을 넣을 수 있고 섞어 넣어도 돼요. 리스트를 넣으면 TypeError가 나요. 리스트는 append로 늘어나거나 값이 바뀔 수 있어서, 주머니가 같은 값인지 확인할 수가 없기 때문이에요. 튜플은 만든 뒤 바뀌지 않아서 넣을 수 있어요. 4강의 딕셔너리 키도 같은 규칙이라 리스트를 키로 쓰면 역시 TypeError가 나요. 앞부분만 set element 대신 dict key로 나와요. 실제 화면에는 한 줄로 길게 나와서 여기서는 두 줄로 나눠 적었어요. 오류 끝의 unhashable은 집합이나 키 자리에 넣을 수 없는 값이라는 뜻으로 읽으면 돼요." + REAL)
 
 # ---------- part 2: change and check ----------
 o = [sec("s-add")] + head(EB2, "add로 하나 넣어요. 이미 있으면 그대로예요", K2)
@@ -602,7 +602,7 @@ o.append(bag(['"cake"', '"coffee"', '"juice"'], 1150, 260, 660, 400, K2, K2BG, f
 o.append(f'<div id="pop-one" style="position:absolute;left:1300px;top:740px;width:360px;height:130px;border:3px solid {K2};border-radius:18px;background:{CARD};display:flex;flex-direction:row;align-items:center;gap:20px;padding:0 26px">'
          + p(f"font-family:{MONO};font-size:30px;font-weight:700;color:{K2}", "one") + f'<div{at("fly", 1)} data-from="menus-pop-src">' + chip('"tea"', K2, K2BG, 32) + '</div></div>')
 o.append(marker("menus-pop-src", 1150 + 330 - 50, 260 + 200, 100, 40))
-W("s-pop", o, "집합에도 pop이 있지만, 순서가 없어서 어느 값이 나올지 정해져 있지 않아요. 이번에는 tea가 나왔지만 수강생 화면에서는 다른 값이 나올 수 있어요. 2강의 리스트 pop은 맨 뒤 값을 꺼냈어요. 집합에서 원하는 값을 빼려면 앞 장의 remove나 discard를 써요. clear는 값을 모두 비워요. 주머니는 그대로 남아서 set()으로 찍혀요. 출력은 실제로 실행한 결과이고, pop의 결과는 실행할 때마다 다를 수 있어요.")
+W("s-pop", o, "집합에도 pop이 있지만, 순서가 없어서 어느 값이 나올지 정해져 있지 않아요. 이번에는 tea가 나왔지만 수강생 화면에서는 다른 값이 나올 수 있어요. 2강의 리스트 pop은 맨 뒤 값을 꺼냈어요. 집합에서 원하는 값을 빼려면 앞 장의 remove나 discard를 써요. clear는 값을 모두 비워요. 주머니는 그대로 남아서 set()으로 찍혀요. 출력은 실제로 실행한 결과이고, pop의 결과는 커널을 다시 켜면 다를 수 있어요.")
 
 o = [sec("s-in")] + head(EB2, "in으로 들어 있는지 물어요", K2)
 CF[0] = 34
@@ -639,7 +639,7 @@ MS = f"position:absolute;left:96px;top:850px;font-family:{MONO};font-size:44px;f
 o.append(p(MS + f";color:{RED}", tok("m", "menus") + tok("i", "[0]"), ' id="ni-a"' + at("fade", 3) + MORPH_FROM()))
 o.append(p(MS + f";color:{GR}", "sorted(" + tok("m", "menus") + ")" + tok("i", "[0]"), MORPH(4, "ni-a")))
 o.append(p(f"position:absolute;left:{96 + int(tw('sorted(menus)[0]') * 44 / 30) + 50}px;top:866px;font-size:30px;font-weight:700;color:{SUB};white-space:nowrap", "4강의 list(menu.keys())처럼 리스트로 바꿔요", at("fade", 4)))
-W("s-noindex", o, "집합에는 칸 번호가 없어서 menus[0]처럼 꺼내면 TypeError가 나요. subscriptable은 대괄호로 꺼낼 수 있다는 뜻이에요. 꼭 번호로 꺼내야 하면 리스트로 바꿔요. sorted()는 abc 순서로 줄 세운 리스트를 줘서 [0]이 늘 cake예요. list()도 리스트를 주지만 집합이 찍히던 순서를 그대로 따라서 실행할 때마다 다를 수 있어요. 4강에서 keys()에 번호를 붙이려고 list()로 바꾼 것과 같은 방법이에요." + REAL)
+W("s-noindex", o, "집합에는 칸 번호가 없어서 menus[0]처럼 꺼내면 TypeError가 나요. subscriptable은 대괄호로 꺼낼 수 있다는 뜻이에요. 꼭 번호로 꺼내야 하면 리스트로 바꿔요. sorted()는 abc 순서로 줄 세운 리스트를 줘서 [0]이 늘 cake예요. list()도 리스트를 주지만 집합이 찍히던 순서를 그대로 따라서 커널을 다시 켜면 다를 수 있어요. 4강에서 keys()에 번호를 붙이려고 list()로 바꾼 것과 같은 방법이에요." + REAL)
 
 o = [sec("s-sort")] + head(EB2, "집합에는 sort()가 없어요. sorted()를 써요", K2)
 CF[0] = 26
@@ -797,7 +797,7 @@ o = [sec("trouble")] + head(EB4, "막히면 오류의 마지막 줄을 봐요", 
 tr = [("AttributeError: 'dict' object has no attribute 'add'", "빈 집합을 {}로 만들었어요", "cart = set()"),
       ("TypeError: 'set' object is not subscriptable", "집합에 번호를 붙였어요", "sorted(menus)[0]"),
       ("KeyError: 'juice'", "없는 값을 remove했어요", 'discard("juice")'),
-      ("TypeError: unhashable type: 'list'", "집합에 리스트를 넣었어요", "튜플로 바꾸기"),
+      ("TypeError: cannot use 'list' as a set element\n(unhashable type: 'list')", "집합에 리스트를 넣었어요", "튜플로 바꾸기"),
       ("{'b', 'a', 'n'}", "set()에 문자열을 넣었어요", '{"banana"}'),
       ("print 순서가 슬라이드와 달라요", "집합은 순서가 없어요", "sorted(menus)")]
 o.append(f'<div style="position:absolute;left:96px;top:214px;width:1728px;height:52px;display:flex;flex-direction:row;gap:24px;border-bottom:3px solid {INK}">'
@@ -806,7 +806,7 @@ for i, (q, a_, cmd) in enumerate(tr):
     y = 266 + i * 108
     qa = q.isascii()
     o.append(f'<div{at("rise", 1 if i < 4 else 2)}{DELAY((i % 4) * 120)} style="position:absolute;left:96px;top:{y}px;width:1728px;height:108px;display:flex;flex-direction:row;align-items:center;gap:24px;border-bottom:2px solid {LINE}">'
-             + p(f"width:870px;flex:none;{'font-family:' + MONO + ';font-size:26px;' if qa else 'font-size:28px;'}font-weight:700;color:{RED if 'Error' in q else INK};white-space:nowrap", e(q))
+             + p(f"width:870px;flex:none;{'font-family:' + MONO + ';font-size:26px;' if qa else 'font-size:28px;'}font-weight:700;color:{RED if 'Error' in q else INK};white-space:nowrap", e(q).replace("\n", "<br>"))
              + p(f"width:440px;flex:none;font-size:28px;color:{SUB}", e(a_))
              + p(f"width:370px;flex:none;{'font-family:' + MONO + ';font-size:26px;' if cmd.isascii() else 'font-size:28px;'}font-weight:700;color:{GR};white-space:pre", ("✓ " if True else "") + e(cmd)) + '</div>')
 o.append(caption("마지막 두 줄은 오류가 안 나지만 결과가 생각과 달라요.", 960, 2))
