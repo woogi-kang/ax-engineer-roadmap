@@ -209,6 +209,20 @@
    ]
   },
   {
+   "id": "d3-back-1",
+   "page": 22,
+   "title": "다시 main으로 돌아와요",
+   "part": "4. 갈라진 길",
+   "steps": [
+    {
+     "cmd": "git checkout main",
+     "out": [
+      "Switched to branch 'main'"
+     ]
+    }
+   ]
+  },
+  {
    "id": "d4-main-1",
    "page": 23,
    "title": "main에도 새 커밋: 길이 두 갈래가 됐어요",
@@ -391,11 +405,15 @@
    "steps": [
     {
      "cmd": "git reset --hard",
-     "out": []
+     "out": [
+      "HEAD is now at f0e6c3e feat: 반가움 인사 추가"
+     ]
     },
     {
      "cmd": "git merge docs/login-guide",
-     "out": []
+     "out": [
+      "Merge made by the 'ort' strategy."
+     ]
     }
    ]
   },
@@ -410,6 +428,26 @@
      "out": [
       "Unstaged changes after reset:",
       "M    README.md"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u3-mixed-2",
+   "page": 33,
+   "title": "--mixed (기본값): 변경이 작업 폴더에 남아요",
+   "part": "5. 되돌리기",
+   "steps": [
+    {
+     "cmd": "git reset --hard",
+     "out": [
+      "HEAD is now at f0e6c3e feat: 반가움 인사 추가"
+     ]
+    },
+    {
+     "cmd": "git merge docs/login-guide",
+     "out": [
+      "Merge made by the 'ort' strategy."
      ]
     }
    ]
@@ -430,6 +468,20 @@
      "cmd": "git status",
      "out": [
       "nothing to commit, working tree clean"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "u5-again-1",
+   "page": 35,
+   "title": "브랜치가 남아 있으면 다시 합칠 수 있어요",
+   "part": "5. 되돌리기",
+   "steps": [
+    {
+     "cmd": "git merge docs/login-guide",
+     "out": [
+      "Merge made by the 'ort' strategy."
      ]
     }
    ]

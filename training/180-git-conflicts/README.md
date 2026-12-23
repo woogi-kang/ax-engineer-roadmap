@@ -24,7 +24,7 @@
 
 브랜치를 만들고 merge로 합치는 법은 [3강](../03-git-branch)에서 배워요. 처음이면 3강부터 해요.
 
-3강 실습을 끝낸 `~/hello-git`을 이어서 써요. 먼저 상태를 봐요.
+3강 실습을 끝낸 `~/hello-git`을 이어서 써요. 3강을 `hello-git-3`에서 했으면 그 폴더에서 이어 해요. 먼저 상태를 봐요.
 
 ```bash
 cd ~/hello-git
@@ -132,6 +132,8 @@ cat login.md
 비밀번호
 ```
 
+두 제목 가운데 무엇을 남길지 헷갈리면, 커밋하기 전에 `git merge --abort`로 돌아가서 다시 합쳐요.
+
 `login.md`를 에디터로 열어 `# 로그인하기`, `아이디`, `비밀번호` 세 줄만 남기고 저장해요. 아래 첫 줄은 같은 세 줄로 파일을 새로 쓰는 명령이라, 에디터로 고쳤으면 빼고 쳐요.
 
 ```bash
@@ -140,8 +142,6 @@ git add login.md
 git commit -m "fix: 로그인 제목 충돌 해결"
 git branch -d feature/login-title
 ```
-
-세 줄 가운데 무엇을 고를지 헷갈리면 `git merge --abort`로 합치기 전으로 돌아가서 다시 합쳐요.
 
 ### 2. Pull Request로 합치기
 
@@ -156,7 +156,9 @@ git commit -m "feat: 로그인 버튼 추가"
 git push origin feature/login-button
 ```
 
-GitHub에서 Pull Request를 만들고 Merge 버튼으로 합쳐요. 그다음 합친 쪽 브랜치인 main으로 가서 내 컴퓨터도 맞춰요.
+Pull Request(PR)는 내 브랜치를 main에 합쳐 달라는 요청이에요. GitHub 저장소 화면에서 `Compare & pull request`를 누르고, 제목을 확인한 뒤 `Create pull request`를 눌러요. 이어서 `Merge pull request`와 `Confirm merge`를 차례로 눌러요. `Compare & pull request`가 안 보이면 `Pull requests` 탭의 `New pull request`에서 내 브랜치를 골라요.
+
+그다음 합친 쪽 브랜치인 main으로 가서 내 컴퓨터도 맞춰요.
 
 ```bash
 git checkout main
@@ -167,7 +169,7 @@ git branch -d feature/login-button
 git checkout -b feature/login-error
 ```
 
-`git log --oneline origin/main` 맨 위에 `Merge pull request`가 보이면 GitHub에서 잘 합쳐진 거예요.
+`git log --oneline origin/main` 맨 위에 `Merge pull request`가 보이면 GitHub에서 잘 합쳐진 거예요. 안 보이면 `Confirm merge`까지 눌렀는지 봐요.
 
 ### 3. 충돌 종류별로 만들어 보기
 
@@ -289,7 +291,9 @@ git status
 
 이 강의는 72장이던 [03-git-branch](../03-git-branch)에서 충돌부터 뒤쪽을 나눠 만들었어요. 그래프는 3강 덱의 마지막 모습에서 이어지고 해시, 이름, 색이 같아요. 강조는 [tools/HIGHLIGHT.md](../tools/HIGHLIGHT.md)의 기법을 써요. 라벨 글과 위치는 `gen_branch.py`의 `NOTE` 표에서 정해요. 충돌과 에러 메시지에는 빨간 펜 상자를 그려요. push가 거절되는 장 하나만 그 줄이 흔들리고, PR 충돌 장 하나만 경고 상자로 다가가요. 에러 장의 상자 위치(`gen_pages.py`의 `ERR_BOX`)는 만든 HTML에서 잰 값이라, 에러 문구를 고치면 다시 재요.
 
-터미널 출력은 git 2.43에서 실제로 실행해 확인했어요. 해시는 날짜를 고정해서 만든 값이라 내 화면과 달라요. 충돌 시나리오 2~6은 시나리오마다 저장소를 따로 만들어 실행했어요. 시작하기 전에의 준비 명령과 실습 1~3은 새 홈 폴더에서 zsh와 bash로 처음부터 끝까지 다시 쳤고, 3강 실습을 끝낸 저장소에서도 같은 결과가 나왔어요(git 2.54, macOS, 2026-12-23). GitHub 자리에는 내 컴퓨터의 연습용 저장소를 썼어요. 35쪽 메시지는 git 2.54의 모습이에요. 화면 폭 때문에 줄인 출력은 발표자 노트에 적어 두었어요.
+터미널 출력은 git 2.43에서 실제로 실행해 확인했어요. 해시는 날짜를 고정해서 만든 값이라 내 화면과 달라요. 충돌 시나리오 2~6은 시나리오마다 저장소를 따로 만들어 실행했어요. 시작하기 전에의 준비 명령과 실습 1~3은 새 홈 폴더에서 zsh와 bash로 처음부터 끝까지 다시 쳤고, 3강 실습을 끝낸 저장소에서도 같은 결과가 나왔어요(git 2.54, macOS, 2026-12-23). GitHub 자리에는 내 컴퓨터의 연습용 저장소를 썼어요. 17쪽 로그는 조금 달라요. git 2.54는 fetch할 때 `origin/HEAD`도 만들어서 `(origin/main, origin/HEAD)`로 나와요. 35쪽 메시지는 git 2.54의 모습이에요. 화면 폭 때문에 줄인 출력은 발표자 노트에 적어 두었어요.
+
+Pull Request를 만들고 합치는 버튼 이름과 순서는 GitHub 문서 [Creating a pull request](https://docs.github.com/en/pull-requests/how-tos/create-pull-requests/creating-a-pull-request), [Merging a pull request](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/merging-a-pull-request), [Hello World](https://docs.github.com/en/get-started/using-github/hello-world)에서 확인했어요(2026-12-23). GitHub에 로그인해서 눌러 보지는 않았어요.
 
 </details>
 

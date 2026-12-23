@@ -336,15 +336,16 @@ write("p1-push", o, f"보라색 origin/ 이름표는 GitHub에 있는 브랜치 
 n18 = dict(n17); n18[Q] = (10, "main", "main", "far")
 e18 = e17 + [(RZ, Q), (P, Q)]
 o = scene("p2-merged", EB6, "GitHub에서 Merge하면 GitHub에만 커밋이 생겨요", None,
-          "점선 커밋은 아직 GitHub에만 있어요. 내 컴퓨터는 몰라요.", eyebrow_color=PUR, start=1)
+          "점선 커밋은 아직 GitHub에만 있어요. 내 컴퓨터는 몰라요.", eyebrow_color=PUR, start=2)
 o.append(f'<div id="gh" style="position:absolute;left:96px;top:196px;width:1728px;height:200px;background:#FFFFFF;border:2px solid #D0D7DE;border-radius:20px;padding:28px 40px;display:flex;flex-direction:row;align-items:center;gap:40px">'
          f'<div style="flex:1;display:flex;flex-direction:column;gap:16px">' + p("font-size:36px;font-weight:700;color:#1D2330", 'feat: 로그인 버튼 추가 <span style="color:#6A7180">#1</span>')
          + f'<div style="display:flex;flex-direction:row;gap:12px;align-items:center">' + p(f"font-family:{MONO};font-size:26px;color:#1D2330;background:#DCE7FB;padding:2px 12px;border-radius:8px", "main")
          + p("font-size:28px;color:#6A7180", "←") + p(f"font-family:{MONO};font-size:26px;color:#1D2330;background:#FBEBD3;padding:2px 12px;border-radius:8px", e(FE)) + '</div></div>'
-         + p("font-size:30px;font-weight:700;color:#FFFFFF;background:#1F8A4C;padding:16px 32px;border-radius:12px", "Merge pull request", ' id="gh-merge"') + '</div>')
-o += [cursor(1, target="gh-merge"), cursor_off(2)]
+         + p("font-size:30px;font-weight:700;color:#FFFFFF;background:#1F8A4C;padding:16px 32px;border-radius:12px", "Merge pull request", ' id="gh-merge"') + p("font-size:30px;color:#6A7180", "→")
+         + p("font-size:30px;font-weight:700;color:#FFFFFF;background:#1F8A4C;padding:16px 32px;border-radius:12px", "Confirm merge", ' id="gh-confirm"') + '</div>')
+o += [cursor(1, target="gh-merge"), cursor(2, target="gh-confirm"), cursor_off(3)]
 o += graph(n18, e18, [("main", RZ, "main"), ("origin/main", RZ, "origin"), (FE, P, "orange"), ("origin/feature/login-button", P, "origin")], head=FE, off=5)
-write("p2-merged", o, f"Merge pull request를 누르면 GitHub 안에서 merge 커밋({Q})이 생겨요. 메시지는 Merge pull request #1 from kim/{FE}예요. 내 컴퓨터로 가져오려면 pull해야 해요.")
+write("p2-merged", o, f"Merge pull request를 누르면 Confirm merge 버튼이 나와요. Confirm merge까지 누르면 GitHub 안에서 merge 커밋({Q})이 생겨요. 메시지는 Merge pull request #1 from kim/{FE}예요. 내 컴퓨터로 가져오려면 pull해야 해요.")
 
 o = scene("p3-fetch", EB6, "main으로 가서 fetch로 받아만 와요", [("$", "git checkout main"), ("o", "Switched to branch 'main'"), ("$", "git fetch origin"),
           ("o", f"   {RZ}..{Q}  main       -> origin/main")], "origin/main만 앞으로 갔어요. 내 main은 아직 그대로예요.", eyebrow_color=PUR)
@@ -355,7 +356,7 @@ o = scene("p3-log", EB6, "GitHub 쪽 기록을 먼저 확인해요", [("$", "git
           ("o", f"{P} (origin/{FE}, {FE}) feat: 로그인 버튼 추가"), ("o", f"{RZ} (HEAD -> main) fix: 로그인 제목 충돌 해결")],
           "origin/main이 main보다 위에 있으면 pull할 차례예요.", eyebrow_color=PUR)
 o += graph(n18, e18, [("main", RZ, "main"), ("origin/main", Q, "origin"), (FE, P, "orange"), ("origin/feature/login-button", P, "origin")], head="main", off=5)
-write("p3-log", o, "2강에서 배운 비교 방법 그대로예요. git log --oneline origin/main은 GitHub 쪽 main 기록을 보여 줘요. 내 main(HEAD -> main)이 아래에 있으니 받아 올 커밋이 있다는 뜻이에요. 출력 아래쪽 줄은 뺐어요.")
+write("p3-log", o, "2강에서 배운 비교 방법 그대로예요. git log --oneline origin/main은 GitHub 쪽 main 기록을 보여 줘요. 내 main(HEAD -> main)이 아래에 있으니 받아 올 커밋이 있다는 뜻이에요. origin/HEAD가 같이 보이기도 해요. GitHub의 기본 브랜치 표시라 지금은 넘어가요. 출력 아래쪽 줄은 뺐어요.")
 
 n19 = dict(n18); n19[Q] = (10, "main", "main", "merge")
 o = scene("p3-pull", EB6, "pull로 내 main을 맞춰요", [("$", "git pull origin main"), ("o", f"Updating {RZ}..{Q}"), ("g", "Fast-forward")],
@@ -363,7 +364,7 @@ o = scene("p3-pull", EB6, "pull로 내 main을 맞춰요", [("$", "git pull orig
 o += graph(n19, e18, [("main", Q, "main"), ("origin/main", Q, "origin"), (FE, P, "orange"), ("origin/feature/login-button", P, "origin")], head="main", off=5)
 write("p3-pull", o, f"내 main에는 새 커밋이 없었으니 pull이 Fast-forward로 받아요. 작업 폴더의 login.md에도 로그인 버튼 줄이 생겨요. 출력의 From, FETCH_HEAD 줄과 파일 목록 줄은 뺐어요.")
 
-o = scene("p4-delete", EB6, f"합쳐진 {FE}는 지워요", [("$", f"git branch -d {FE}"), ("o", f"Deleted branch {FE} (was {P}).")],
+o = scene("p4-delete", EB6, f"합쳐진 {FE}은 지워요", [("$", f"git branch -d {FE}"), ("o", f"Deleted branch {FE} (was {P}).")],
           "커밋은 main 기록 안에 남아요.", eyebrow_color=PUR)
 o += graph(n19, e18, [("main", Q, "main"), ("origin/main", Q, "origin"), ("origin/feature/login-button", P, "origin")], head="main", off=5)
 write("p4-delete", o, f"main에 합쳐졌으니 -d로 지워져요. 보라색 origin/{FE} 이름표는 내 컴퓨터가 기억하는 GitHub 쪽 위치라서 남아 있어요. GitHub에서 Delete branch를 누른 뒤 git fetch origin --prune 하면 정리돼요.")
@@ -372,6 +373,6 @@ FL = "feature/login-error"
 o = scene("p5-next", EB6, "다음 일은 최신 main에서 새 브랜치로", [("$", f"git checkout -b {FL}"), ("o", f"Switched to a new branch '{FL}'")],
           "합치고, main으로 가서 받고, 새로 따요. 브랜치마다 이 순서를 반복해요.", eyebrow_color=PUR)
 o += graph(n19, e18, [(FL, Q, "green", 0, 0), ("main", Q, "main", 1, -150), ("origin/main", Q, "origin", 1, 70), ("origin/feature/login-button", P, "origin")], head=FL, off=5)
-write("p5-next", o, f"새 브랜치를 pull 하기 전의 main에서 따면 방금 합친 로그인 버튼 커밋이 없는 채로 시작해요. 그러면 나중에 충돌이 날 가능성이 커져요. 그래서 PR이 합쳐질 때마다 git checkout main, git fetch origin, git pull origin main 순서로 맞춘 뒤 다음 브랜치를 만들어요. 이 흐름이 그다음 장의 GitHub Flow예요.")
+write("p5-next", o, f"새 브랜치를 pull 하기 전의 main에서 따면 방금 합친 로그인 버튼 커밋이 없는 채로 시작해요. 그러면 나중에 충돌이 날 가능성이 커져요. 그래서 PR이 합쳐질 때마다 git checkout main, git fetch origin, git pull origin main 순서로 맞춘 뒤 다음 브랜치를 만들어요. 이 흐름이 다음 장의 GitHub Flow예요.")
 
 print("ok")

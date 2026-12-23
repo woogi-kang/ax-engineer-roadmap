@@ -311,7 +311,7 @@ LOG1 = [("$", "git log --oneline"), ("o", f"{C} (HEAD -> main, origin/main) docs
 o = scene("g1-dots", EB1, "점 하나가 커밋 하나예요", LOG1,
           "왼쪽이 먼저 한 커밋, 오른쪽이 최근 커밋이에요.")
 o += graph(base, base_e, [])
-write("g1-dots", o, "2강에서 만든 hello-git 저장소를 이어서 써요. git log는 최근 커밋이 위에 나오고, 그래프는 오래된 커밋이 왼쪽이에요. 점 아래 글자는 커밋 해시 앞 7자리예요. 괄호 안 origin/main은 GitHub에 올라간 위치예요. 다음 강의에서 다시 봐요.")
+write("g1-dots", o, "2강에서 만든 hello-git 저장소를 이어서 써요. git log는 최근 커밋이 위에 나오고, 그래프는 오래된 커밋이 왼쪽이에요. 점 아래 글자는 커밋 해시 앞 7자리예요. 괄호 안 origin/main은 GitHub에 올라간 위치예요. 다음 강의에서 다시 봐요. 커밋 수와 해시는 내 화면과 달라도 돼요. origin/HEAD가 같이 보이면 GitHub의 기본 브랜치 표시라 지금은 넘어가요.")
 
 def log_mark(a, b):
     """Pen underline under characters a..b of the first log line, so the word lines up with the graph."""
@@ -454,14 +454,14 @@ o = scene("u1-oops", EBU, "이번엔 merge 커밋을 되돌려요", [("$", "git 
           "merge 커밋도 같은 명령으로 한 칸 뒤로 가요.", eyebrow_color=UC)
 o += graph(nu, eu, [("main", M, "main"), (DU, F, "orange")], head="main", off=3)
 o += zones(0, CHG)
-write("u1-oops", o, f"케이스 1을 --hard로 끝내서 다시 merge 직후 모습이에요. 아직 push하지 않았으니 merge 커밋 {M}은 내 저장소에만 있어요. 오른쪽 세 칸은 2강에서 본 작업 폴더, 대기실, 내 저장소예요. merge로 들어온 README.md의 로그인 안내 줄이 지금 어느 칸에 있는지 봐요. 다음 세 장은 모두 이 상태에서 옵션만 바꿔 실행한 결과예요. 한 옵션을 해 본 뒤에는 화면 아래의 명령으로 처음 상태로 돌아가요. log 출력 아래쪽 줄은 뺐어요.")
+write("u1-oops", o, f"케이스 1을 --hard로 끝내서 다시 merge 직후 모습이에요. 아직 push하지 않았으니 merge 커밋 {M}는 내 저장소에만 있어요. 오른쪽 세 칸은 2강에서 본 작업 폴더, 대기실, 내 저장소예요. merge로 들어온 README.md의 로그인 안내 줄이 지금 어느 칸에 있는지 봐요. 다음 세 장은 모두 이 상태에서 옵션만 바꿔 실행한 결과예요. 한 옵션을 해 본 뒤에는 화면 아래의 명령으로 처음 상태로 돌아가요. log 출력 아래쪽 줄은 뺐어요.")
 
 o = scene("u2-soft", EBU, "--soft: 변경이 대기실에 남아요", [("$", "git reset --soft HEAD~1"), ("$", "git status"), ("g", "Changes to be committed:"), ("g", "\tmodified:   README.md")],
           "main은 merge 전 커밋으로 돌아가고, 합쳐 온 변경은 대기실에 있어요.", eyebrow_color=UC)
 o += graph(nu_gone, eu, [("main", G, "main"), (DU, F, "orange")], head="main", off=3)
 o += zones(1, CHG)
 o += again(["git reset --hard", f"git merge {DU}"])
-write("u2-soft", o, f"HEAD~1은 지금보다 한 칸 아래 커밋이에요. merge 커밋의 첫 번째 부모인 {G}로 main이 돌아가요. 점선 {M}은 이제 어느 이름표도 가리키지 않아요. 변경은 이미 add된 상태라 바로 커밋할 수 있어요. 하지만 그렇게 커밋하면 부모가 하나인 보통 커밋이 돼서 두 길이 이어지지 않아요. 처음 상태로 돌아가려면 git reset --hard로 남은 변경을 비우고 다시 합쳐요. git status 출력의 On branch main 줄과 괄호 안내 줄은 뺐어요.")
+write("u2-soft", o, f"HEAD~1은 지금보다 한 칸 아래 커밋이에요. merge 커밋의 첫 번째 부모인 {G}로 main이 돌아가요. 점선 {M}는 이제 어느 이름표도 가리키지 않아요. 변경은 이미 add된 상태라 바로 커밋할 수 있어요. 하지만 그렇게 커밋하면 부모가 하나인 보통 커밋이 돼서 두 길이 이어지지 않아요. 처음 상태로 돌아가려면 git reset --hard로 남은 변경을 비우고 다시 합쳐요. git status 출력의 On branch main 줄과 괄호 안내 줄은 뺐어요.")
 
 o = scene("u3-mixed", EBU, "--mixed (기본값): 변경이 작업 폴더에 남아요", [("$", "git reset HEAD~1"), ("o", "Unstaged changes after reset:"), ("r", "M\tREADME.md")],
           "옵션을 안 쓰면 --mixed예요. 고친 내용은 파일에 그대로 있어요.", eyebrow_color=UC)
@@ -481,7 +481,7 @@ o = scene("u5-again", EBU, "브랜치가 남아 있으면 다시 합칠 수 있�
           f"{DU}를 지우기 전이라 merge를 몇 번이든 다시 할 수 있어요.", eyebrow_color=UC)
 o += graph(nu_back, eu, [("main", M, "main"), (DU, F, "orange")], head="main", off=3)
 o += zones(0, CHG)
-write("u5-again", o, f"merge를 다시 하면 merge 커밋이 새로 만들어져요. 그래서 보통은 해시가 처음과 달라요. 이 덱은 날짜를 고정해서 같은 {M}이 나왔어요. 출력의 파일 목록 줄은 뺐어요.")
+write("u5-again", o, f"merge를 다시 하면 merge 커밋이 새로 만들어져요. 그래서 보통은 해시가 처음과 달라요. 이 덱은 날짜를 고정해서 같은 {M}가 나왔어요. 출력의 파일 목록 줄은 뺐어요.")
 
 o = scene("d6-delete", "되돌리기 · 정리", f"확인이 끝나면 {DU} 지우기", [("$", f"git branch -d {DU}"), ("o", f"Deleted branch {DU} (was {F}).")],
           "이름표만 사라지고 커밋은 main 기록 안에 남아요.", eyebrow_color=UC)

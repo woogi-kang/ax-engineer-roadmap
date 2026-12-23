@@ -68,7 +68,6 @@ GitHub 로그인이 안 되면 2강 실습 3을 봐요.
 | 흰 점 | 두 줄기를 합친 merge 커밋 |
 | 색 이름표 (`main`, `feature/login`) | 브랜치. 커밋 하나를 가리키는 이름표예요 |
 | 검은 `HEAD` | 지금 내가 있는 브랜치 |
-| 보라 이름표 (`origin/main`) | GitHub에 있는 브랜치 위치 |
 
 ### checkout과 switch
 
@@ -187,12 +186,13 @@ git branch -d docs/login-guide
 | `git branch 이름` | 브랜치 만들기 |
 | `git checkout 이름` | 브랜치로 옮겨 가기 |
 | `git checkout -b 이름` | 만들고 바로 옮겨 가기 |
-| `git switch 이름`, `git switch -c 이름` | checkout과 같은 일 (브랜치 전용) |
+| `git switch 이름` | 브랜치로 옮겨 가기 (`git checkout 이름`과 같은 일) |
+| `git switch -c 이름` | 만들고 바로 옮겨 가기 (`git checkout -b 이름`과 같은 일) |
 | `git merge 이름` | 지금 브랜치로 합치기 |
 | `git branch -d 이름` | 합친 브랜치 지우기 |
 | `git reset --soft HEAD~1` | push 전 커밋 취소, 변경은 대기실에 |
 | `git reset HEAD~1` | push 전 커밋 취소, 변경은 작업 폴더에 |
-| `git reset --hard HEAD~1` | push 전에 끝낸 merge 되돌리기 |
+| `git reset --hard HEAD~1` | push 전 커밋이나 merge 취소, 변경까지 지움 |
 | `git log --oneline` | 커밋 기록과 브랜치 이름표 보기 |
 
 ## 문제 해결
