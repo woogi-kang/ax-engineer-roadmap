@@ -22,8 +22,10 @@ def answer(question: str, rows: list[tuple]) -> tuple[Answer, list[str]]:
         model=MODEL,
         messages=[{"role": "user", "content": build_prompt(question, rows)}],
         format=Answer.model_json_schema(),
-        options={"temperature": 0, "seed": 7},
+        options={"temperature": 0, "seed": 7, "num_predict": 500},
     )
+    if response.done_reason == "length":  # 같은 글자를 되풀이하면 500토큰에서 잘려요
+        return Answer(answer=NOT_FOUND, sources=[]), ["답이 끝나지 않아 500토큰에서 잘랐어요"]
     result = Answer.model_validate_json(response.message.content)
     return result, check(result, names(rows))
 
@@ -33,7 +35,7 @@ def names(rows: list[tuple]) -> list[str]:
 
 
 if __name__ == "__main__":
-    questions = ["10분", "애기 데리고 가도 되나요?"]
+    questions = ["10분", "애기 데리고 가도 되나요?", "아이스크림 팔아요?"]
     with psycopg.connect(DSN) as conn:
         register_vector(conn)
         for question in questions:
