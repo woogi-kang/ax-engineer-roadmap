@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/180-git-conflicts/git-conflicts-slides.html) · [PDF 받기](https://axroadmap.com/decks/180-git-conflicts/git-conflicts-slides.pdf) | [터미널과 Git 3강 · 브랜치 만들고 합치기](../03-git-branch) | [터미널과 Git 5강 · 변경 내용 비교하기 (diff)](../04-git-diff) |
+| [브라우저로 열기](https://axroadmap.com/decks/188-git-conflicts/git-conflicts-slides.html) · [PDF 받기](https://axroadmap.com/decks/188-git-conflicts/git-conflicts-slides.pdf) | [터미널과 Git 3강 · 브랜치 만들고 합치기](../03-git-branch) | [터미널과 Git 5강 · 변경 내용 비교하기 (diff)](../04-git-diff) |
 
 <!-- /curriculum:top -->
 

@@ -1,7 +1,7 @@
 {
  "v": 1,
  "kind": "replay",
- "source": "180-git-conflicts 덱의 터미널 화면(챕터 도구로 실제 실행한 출력). 35쪽 칸은 git 2.54로 따로 실행한 출력",
+ "source": "188-git-conflicts 덱의 터미널 화면(챕터 도구로 실제 실행한 출력). 35쪽 칸은 git 2.54로 따로 실행한 출력",
  "cells": [
   {
    "id": "start-1",

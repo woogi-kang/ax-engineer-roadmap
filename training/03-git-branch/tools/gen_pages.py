@@ -1,5 +1,5 @@
 # Generates the hand-drawn pages of the branch deck (cover, toc, concept, reset, error pages).
-# The conflict and Pull Request pages moved to 180-git-conflicts/tools/gen_pages.py.
+# The conflict and Pull Request pages moved to 188-git-conflicts/tools/gen_pages.py.
 # Usage: python3 tools/gen_pages.py slides
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))

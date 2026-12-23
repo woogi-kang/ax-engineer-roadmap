@@ -1,12 +1,12 @@
 # 터미널과 Git 3강 · 브랜치 만들고 합치기
 
-> 커밋을 점으로, 브랜치를 그 점에 붙은 이름표로 그려서 명령마다 그래프가 어떻게 바뀌는지 봐요. 로그인 기능을 브랜치에서 만들고, main으로 합치고, 합친 것을 되돌려 보는 데까지 이어서 해요. 2강에서 만든 `hello-git` 저장소를 그대로 써요. 충돌과 Pull Request는 [다음 강의](../180-git-conflicts)에서 이어서 해요.
+> 커밋을 점으로, 브랜치를 그 점에 붙은 이름표로 그려서 명령마다 그래프가 어떻게 바뀌는지 봐요. 로그인 기능을 브랜치에서 만들고, main으로 합치고, 합친 것을 되돌려 보는 데까지 이어서 해요. 2강에서 만든 `hello-git` 저장소를 그대로 써요. 충돌과 Pull Request는 [다음 강의](../188-git-conflicts)에서 이어서 해요.
 
 <!-- curriculum:top -->
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/03-git-branch/git-branch-slides.html) · [PDF 받기](https://axroadmap.com/decks/03-git-branch/git-branch-slides.pdf) | [터미널과 Git 2강 · Git 시작하기](../02-git-basics) | [터미널과 Git 4강 · 충돌 풀고 Pull Request로 합치기](../180-git-conflicts) |
+| [브라우저로 열기](https://axroadmap.com/decks/03-git-branch/git-branch-slides.html) · [PDF 받기](https://axroadmap.com/decks/03-git-branch/git-branch-slides.pdf) | [터미널과 Git 2강 · Git 시작하기](../02-git-basics) | [터미널과 Git 4강 · 충돌 풀고 Pull Request로 합치기](../188-git-conflicts) |
 
 <!-- /curriculum:top -->
 
@@ -176,7 +176,7 @@ git merge docs/login-guide
 git branch -d docs/login-guide
 ```
 
-`git branch`를 쳐서 `* main`만 나오면 끝이에요. `hello-git`은 지우지 말고 그대로 둬요. [다음 강의](../180-git-conflicts)는 이 모습에서 시작해서, 두 브랜치가 같은 줄을 고쳤을 때 나는 충돌을 풀어요.
+`git branch`를 쳐서 `* main`만 나오면 끝이에요. `hello-git`은 지우지 말고 그대로 둬요. [다음 강의](../188-git-conflicts)는 이 모습에서 시작해서, 두 브랜치가 같은 줄을 고쳤을 때 나는 충돌을 풀어요.
 
 ## 명령어 요약
 
@@ -204,14 +204,14 @@ git branch -d docs/login-guide
 | `a branch named 'feature/login' already exists` | 이미 있어요. `-b`(switch는 `-c`) 없이 `git checkout feature/login` |
 | `would be overwritten by checkout` | 고친 내용이 남아 있어요. `git add`, `git commit` 뒤에 옮겨요 |
 | `is not fully merged` | 아직 합치지 않은 커밋이 있어요. `git checkout main`, `git merge 브랜치` 뒤에 지워요 |
-| `CONFLICT` | 두 브랜치가 같은 곳을 고쳤어요. `git merge --abort`로 합치기 전으로 돌아가고, 푸는 법은 [다음 강의](../180-git-conflicts)에서 봐요 |
+| `CONFLICT` | 두 브랜치가 같은 곳을 고쳤어요. `git merge --abort`로 합치기 전으로 돌아가고, 푸는 법은 [다음 강의](../188-git-conflicts)에서 봐요 |
 
 ## 강사용
 
 <details>
 <summary>파일 구조와 다시 만드는 법</summary>
 
-`slides/`에는 한 장에 한 파일이 있고, 순서와 파트는 `slides/deck.json`이 정해요. 슬라이드 HTML을 직접 고치지 말고 스크립트를 고친 뒤 다시 만들어요. `tools/gen_branch.py`는 커밋 그래프 장면(g, b, d, r, u로 시작하는 장)을, `tools/gen_pages.py`는 표지, 목차, 개념, 에러 장을 만들어요. 충돌과 Pull Request 장은 [180-git-conflicts](../180-git-conflicts)로 옮겼어요. 그 덱의 그래프는 이 덱의 마지막 모습에서 이어지니, 여기서 커밋이나 색을 바꾸면 그쪽도 같이 고쳐요. 명령은 이 폴더에서 쳐요. `python3 tools/gen_branch.py slides`와 `python3 tools/gen_pages.py slides`로 장을 만들고 `node ../tools/check.js slides shots`로 검사해요. HTML은 `node ../tools/build_player.js slides git-branch-slides.html`, PDF는 `node ../tools/export.js slides git-branch-slides.pdf`로 만들어요. 공용 도구는 맨 위 [tools/](../tools)에 한 벌만 있어요.
+`slides/`에는 한 장에 한 파일이 있고, 순서와 파트는 `slides/deck.json`이 정해요. 슬라이드 HTML을 직접 고치지 말고 스크립트를 고친 뒤 다시 만들어요. `tools/gen_branch.py`는 커밋 그래프 장면(g, b, d, r, u로 시작하는 장)을, `tools/gen_pages.py`는 표지, 목차, 개념, 에러 장을 만들어요. 충돌과 Pull Request 장은 [188-git-conflicts](../188-git-conflicts)로 옮겼어요. 그 덱의 그래프는 이 덱의 마지막 모습에서 이어지니, 여기서 커밋이나 색을 바꾸면 그쪽도 같이 고쳐요. 명령은 이 폴더에서 쳐요. `python3 tools/gen_branch.py slides`와 `python3 tools/gen_pages.py slides`로 장을 만들고 `node ../tools/check.js slides shots`로 검사해요. HTML은 `node ../tools/build_player.js slides git-branch-slides.html`, PDF는 `node ../tools/export.js slides git-branch-slides.pdf`로 만들어요. 공용 도구는 맨 위 [tools/](../tools)에 한 벌만 있어요.
 
 강조는 [tools/HIGHLIGHT.md](../tools/HIGHLIGHT.md)의 기법을 써요. 그래프 장면은 그래프 하나만 크게 두고, 터미널은 처음부터 보이고, 한 번 누르면 바뀐 이름표나 커밋 옆에 지시선과 짧은 라벨이 그려져요. 타자 애니메이션은 넘기는 횟수가 늘어서 쓰지 않아요. 라벨 글과 위치는 `gen_branch.py`의 `NOTE` 표에서 정해요. 설명 카드를 나란히 늘어놓지 않고 표, 타임라인, 구분선으로 묶어요. 에러 메시지에는 빨간 펜 상자를 그려요. 새 merge 커밋은 라벨과 함께 톡톡 튀고(펄스, `gen_branch.py`의 `PULSE`), 목차와 정리 표는 한 번 누르면 줄이 차례로 나와요. 에러 장의 상자 위치(`gen_pages.py`의 `ERR_BOX`)는 만든 HTML에서 잰 값이라, 에러 문구를 고치면 다시 재요.
 
@@ -223,6 +223,6 @@ git branch -d docs/login-guide
 
 <!-- curriculum:nav -->
 
-[← 이전: 터미널과 Git 2강 · Git 시작하기](../02-git-basics) · [커리큘럼](../README.md) · [다음: 터미널과 Git 4강 · 충돌 풀고 Pull Request로 합치기 →](../180-git-conflicts)
+[← 이전: 터미널과 Git 2강 · Git 시작하기](../02-git-basics) · [커리큘럼](../README.md) · [다음: 터미널과 Git 4강 · 충돌 풀고 Pull Request로 합치기 →](../188-git-conflicts)
 
 <!-- /curriculum:nav -->

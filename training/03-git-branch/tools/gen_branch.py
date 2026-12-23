@@ -6,7 +6,7 @@ itself, with no panel behind it. What changed gets one short label with a leader
 in place of a caption under the picture. Elements keep the same id across scenes so the magic
 transition animates only what the command changed. Design rules: tools/DESIGN.md (Stageshow).
 Terminal output was captured from git 2.43 (see README).
-The conflict and Pull Request scenes moved to 180-git-conflicts/tools/gen_branch.py.
+The conflict and Pull Request scenes moved to 188-git-conflicts/tools/gen_branch.py.
 Usage: python3 tools/gen_branch.py slides
 """
 import html, os, sys
