@@ -282,4 +282,4 @@ Runnable examples, design targets, and outside organizations' reports are distin
 
 [Contribute](CONTRIBUTING.md) · [Questions and support](SUPPORT.md) · [Source policy](research/source-policy.md) · [Governance](GOVERNANCE.md) · [Security](SECURITY.md) · [Code of conduct](CODE_OF_CONDUCT.md)
 
-Latest release: `v0.6.0` · Previous release: `v0.5.0` · [MIT License](../LICENSE)
+Latest release: `v0.7.0` · Previous release: `v0.6.0` · [MIT License](../LICENSE)
