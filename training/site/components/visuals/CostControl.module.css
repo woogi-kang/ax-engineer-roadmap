@@ -22,6 +22,9 @@
   font-weight: 600;
 }
 .fields label strong { color: var(--ac); }
+/* Firefox와 Safari는 숫자 칸의 기본 너비가 넓어서, 줄어들게 하지 않으면 좁은 화면에서 옆으로 넘쳐요 */
+.fields label { min-width: 0; }
+.fields input { box-sizing: border-box; width: 100%; min-width: 0; margin: 0; }
 .fields input[type=number] {
   min-height: 40px;
   padding: 0 10px;
@@ -32,7 +35,7 @@
   font: inherit;
 }
 .fields input[type=number]:disabled { opacity: 0.5; }
-.slider input { width: 100%; accent-color: var(--ac); min-height: 40px; }
+.slider input { accent-color: var(--ac); min-height: 40px; }
 
 .switch { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .switch button {
