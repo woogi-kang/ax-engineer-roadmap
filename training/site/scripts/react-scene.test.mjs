@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { test, after } from "node:test";
 import { record } from "./react-tape.mjs";
-import { fill, mismatch } from "../lib/react-scene.ts";
+import { fill, josa, mismatch } from "../lib/react-scene.ts";
 
 const scene = (code, steps, more = {}) => ({ scene: "react", knobs: [], view: ["screen", "vars", "queue", "comps"], mount: "App", code: code.trim().split("\n"), steps, cases: [{ set: {} }], ...more });
 const play = async (...a) => (await record(scene(...a)))[""];
@@ -121,4 +121,11 @@ test("{로그}는 그 단계에 찍힌 줄만 써요", () => {
   const f = (log) => ({ vars: [], queue: [], comps: [], screen: [], title: "", log });
   assert.equal(fill("{로그}", {}, f(["a", "b"]), f(["a"])), "b");
   assert.equal(fill("{로그}", {}, f(["a"]), f(["a"])), "{로그}");
+});
+
+test("조사는 끝소리를 읽는 대로 골라요", () => {
+  const end = (word) => josa(word, "이에요", "예요");
+  assert.deepEqual(["올라감", "안 생겨요", "6,000원", "0", "9999"].map(end), ["이에요", "예요", "이에요", "이에요", "예요"]);
+  assert.deepEqual(["100%, 50%", "None", "'--min'", "True", "hello"].map(end), ["예요", "이에요", "이에요", "예요", "예요"]);
+  assert.deepEqual(["3", "4", "1", "label", "min"].map((word) => josa(word, "으로", "로")), ["으로", "로", "로", "로", "으로"]);
 });

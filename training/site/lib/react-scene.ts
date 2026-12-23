@@ -158,13 +158,15 @@ export function mismatch(q: Pick<ReactCase, "options" | "answer" | "expect">, f:
   return "";
 }
 
-/** 낱말 끝소리에 맞춰 조사를 골라요. 숫자는 읽는 소리로 봐요(3으로, 4로). 따옴표 같은 기호는 건너뛰어요. */
+/** 낱말 끝소리에 맞춰 조사를 골라요. 숫자는 읽는 소리로 봐요(3으로, 4로, 30%예요). 따옴표 같은 기호는 건너뛰어요. */
 export function josa(word: string, withEnd: string, without: string): string {
-  const last = word.replace(/[^가-힣0-9A-Za-z]+$/u, "").at(-1) ?? "";
+  const said = word.replaceAll("%", "퍼센트").replace(/[^가-힣0-9A-Za-z]+$/u, "");
+  const last = said.at(-1) ?? "";
   const ro = without === "로";
   if (/[가-힣]/.test(last)) {
     const end = (last.charCodeAt(0) - 0xac00) % 28;
     return end === 0 || (ro && end === 8) ? without : withEnd;
   }
+  if (/(?:[lmn]|one)$/i.test(said)) return ro && /l$/i.test(said) ? without : withEnd; // 영어는 min, None처럼 받침이 확실한 끝만 봐요
   return (ro ? "036" : "013678").includes(last) && last ? withEnd : without;
 }

@@ -636,7 +636,7 @@ function Scene({ data, painted, recorded, done, onDone }: TryScene & { done: str
                   <Options q={againQ} pick={again} onPick={pickAgain} />
                   {again && (
                     <p role="status">
-                      {again === againQ.answer ? "맞아요. " : `실제로는 ${againQ.answer}${josa(againQ.answer, "이에요", "예요")}. `}
+                      {again === againQ.answer ? "맞아요. " : `실제로는 "${againQ.answer}"${josa(againQ.answer, "이에요", "예요")}. `}
                       {againQ.why}
                     </p>
                   )}
