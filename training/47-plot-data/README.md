@@ -25,8 +25,8 @@
 
 | 할 일 | 챕터 |
 | --- | :---: |
-| `uv add`, `uv add --dev` | 터미널과 Git 9강 |
-| VS Code 노트북, 커널 고르기 | 터미널과 Git 10강 |
+| `uv add`, `uv add --dev` | 터미널과 Git 10강 |
+| VS Code 노트북, 커널 고르기 | 터미널과 Git 11강 |
 | 리스트, `len()`, `for` | 파이썬 프로그래밍 2강 |
 | `if`, `elif` | 파이썬 프로그래밍 6강 |
 | `+=`로 더해서 다시 담기 | 파이썬 프로그래밍 1강 |
@@ -85,7 +85,7 @@ ml-basics/
 └── pyproject.toml
 ```
 
-1강, 2강을 안 했다면 먼저 `uv init --no-package ml-basics`, `cd ml-basics`, `uv add numpy pandas`, `uv add --dev ipykernel`, `uv add seaborn matplotlib`을 쳐요. VS Code로 `ml-basics` 폴더를 열고 `house.ipynb`를 만든 뒤, 오른쪽 위 커널에서 `.venv`를 골라요(터미널과 Git 10강).
+1강, 2강을 안 했다면 먼저 `uv init --no-package ml-basics`, `cd ml-basics`, `uv add numpy pandas`, `uv add --dev ipykernel`, `uv add seaborn matplotlib`을 쳐요. VS Code로 `ml-basics` 폴더를 열고 `house.ipynb`를 만든 뒤, 오른쪽 위 커널에서 `.venv`를 골라요(터미널과 Git 11강).
 
 ### 2. 첫 두 셀
 

@@ -24,7 +24,7 @@
 
 | 할 일 | 챕터 |
 | --- | :---: |
-| `uv add`, VS Code 노트북과 커널 고르기 | 터미널과 Git 9강, 10강 |
+| `uv add`, VS Code 노트북과 커널 고르기 | 터미널과 Git 10강, 11강 |
 | f-string 천 단위 쉼표 `:,.0f` | 파이썬 프로그래밍 2강 |
 | 위치 인자(순서대로 들어가기) | 파이썬 프로그래밍 8강, 9강 |
 | 클래스와 객체(붕어빵 틀과 붕어빵), `__repr__` | 파이썬 프로그래밍 13강, 14강 |
@@ -90,7 +90,7 @@ Installed 6 packages in 17ms
  + threadpoolctl==3.8.0
 ```
 
-시간과 버전 숫자는 컴퓨터마다 달라요. `datasets/office.csv`가 없으면 데이터 분석 3강의 저장 셀을 실행하거나 이 폴더의 [datasets](datasets)에서 받아 넣어요. VS Code에서 `model.ipynb`를 만들고 커널은 `.venv`를 골라요(터미널과 Git 10강).
+시간과 버전 숫자는 컴퓨터마다 달라요. `datasets/office.csv`가 없으면 데이터 분석 3강의 저장 셀을 실행하거나 이 폴더의 [datasets](datasets)에서 받아 넣어요. VS Code에서 `model.ipynb`를 만들고 커널은 `.venv`를 골라요(터미널과 Git 11강).
 
 ### 2. 불러오기와 학습
 

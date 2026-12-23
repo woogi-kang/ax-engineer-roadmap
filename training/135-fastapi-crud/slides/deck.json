@@ -1,0 +1,92 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-21T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "메뉴 CRUD와 REST",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "big",
+    "crud",
+    "models",
+    "post_code",
+    "post_run",
+    "peek",
+    "nodump",
+    "extra_id",
+    "put_code",
+    "put_run",
+    "put_missing",
+    "patch_405",
+    "delete_code",
+    "delete_run",
+    "dup",
+    "next_id",
+    "pattern",
+    "docs",
+    "e_price",
+    "e_twice",
+    "e_404",
+    "e_204",
+    "e_405",
+    "x_admin",
+    "x_order",
+    "x_restart",
+    "trouble",
+    "recap",
+    "code_sum"
+  ],
+  "sections": {
+    "p1": {
+      "description": "왜 메뉴 API가 필요한가요",
+      "start": "why"
+    },
+    "p2": {
+      "description": "POST로 메뉴 더하기",
+      "start": "models"
+    },
+    "p3": {
+      "description": "PUT으로 통째로 바꾸기",
+      "start": "put_code"
+    },
+    "p4": {
+      "description": "DELETE로 내리기",
+      "start": "delete_code"
+    },
+    "p5": {
+      "description": "주소표 한눈에 보기",
+      "start": "pattern"
+    },
+    "p6": {
+      "description": "자주 나는 오류",
+      "start": "e_price"
+    },
+    "p7": {
+      "description": "실제 상황",
+      "start": "x_admin"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

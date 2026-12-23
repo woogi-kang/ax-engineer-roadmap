@@ -139,8 +139,8 @@ for r in range(len(AR)):
     if AR[r][4]:
         colors[(r, 4)] = RED
 o.append(table(96, 196, 1728, cols, [[e(c) for c in r] for r in AR], 25, 74, attrs=STAGGER(1, 80), colors=colors, mono_cols=(0, 1, 2)))
-o.append(caption(880, "{id}는 번호가 들어갈 자리예요. 다음 챕터에서 이 표를 FastAPI 코드로 옮겨요", 2, SUB, 28))
-W("api", o, "연습 서버가 받는 요청을 표 하나로 정리했어요. 이런 표를 API 문서라고 해요. 손님 쪽을 만드는 사람은 서버 코드를 열지 않고 이 표만 보고 요청을 보내요. 주소의 중괄호 id는 번호가 들어갈 자리예요. Next.js 3강의 [id] 폴더와 같은 생각이에요. 성공하면 오는 번호와 실패하면 오는 번호까지 적어 두면, 화면을 만드는 사람이 오류 안내를 미리 준비할 수 있어요. 다음 챕터부터 FastAPI로 이 표를 한 줄씩 코드로 옮겨요.")
+o.append(caption(880, "{id}는 번호가 들어갈 자리예요. 서버를 만들 때는 이 표를 한 줄씩 코드로 옮겨요", 2, SUB, 28))
+W("api", o, "연습 서버가 받는 요청을 표 하나로 정리했어요. 이런 표를 API 문서라고 해요. 손님 쪽을 만드는 사람은 서버 코드를 열지 않고 이 표만 보고 요청을 보내요. 주소의 중괄호 id는 번호가 들어갈 자리예요. Next.js 3강의 [id] 폴더와 같은 생각이에요. 성공하면 오는 번호와 실패하면 오는 번호까지 적어 두면, 화면을 만드는 사람이 오류 안내를 미리 준비할 수 있어요. FastAPI로 서버를 만들 때도 이 표를 한 줄씩 코드로 옮겨요.")
 
 # =====================================================================================================================
 # Part 7: the same requests with fetch
@@ -348,9 +348,9 @@ for k, (when, what, code_, c) in enumerate(RCP):
                  + p(f"flex:1;font-family:{MONO};font-size:22px;color:{SUB};white-space:pre", e(code_)) + '</div>')
 o.append(f'<div{STAGGER(1, 70)} style="position:absolute;left:96px;top:200px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
 o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:760px;width:1728px;height:150px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:28px;padding:0 36px">'
-         + p(f"font-size:28px;font-weight:700;color:{RC};white-space:nowrap", "다음 챕터")
-         + p(f"font-size:28px;line-height:1.45;color:{INK}", "오늘은 손님 쪽에서 보냈어요. 다음 챕터부터 FastAPI로 이 요청을 받는 서버를 직접 만들어요.") + '</div>')
-W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 응답을 자세히 보고 싶으면 curl에 -i나 -v를 붙여요. 새로 만들 때는 POST이고 201이 와요. 일부만 바꿀 때는 PATCH, 지울 때는 DELETE이고 204가 와요. 조건은 쿼리로 붙이고 주소를 큰따옴표로 감싸요. 코드에서는 fetch의 두 번째 칸에 메서드, 헤더, 본문을 적어요. 다음 챕터부터는 반대쪽, 이 요청을 받는 서버를 FastAPI로 직접 만들어요.")
+         + p(f"font-size:28px;font-weight:700;color:{RC};white-space:nowrap", "서버 쪽")
+         + p(f"font-size:28px;line-height:1.45;color:{INK}", "오늘은 손님 쪽에서 보냈어요. 이 요청을 받는 서버는 FastAPI로 직접 만들 수 있어요.") + '</div>')
+W("recap", o, "오늘 배운 것을 언제 쓰는지로 정리해요. 응답을 자세히 보고 싶으면 curl에 -i나 -v를 붙여요. 새로 만들 때는 POST이고 201이 와요. 일부만 바꿀 때는 PATCH, 지울 때는 DELETE이고 204가 와요. 조건은 쿼리로 붙이고 주소를 큰따옴표로 감싸요. 코드에서는 fetch의 두 번째 칸에 메서드, 헤더, 본문을 적어요. 오늘은 보내는 쪽을 봤어요. 반대쪽, 이 요청을 받는 서버는 FastAPI로 직접 만들 수 있어요.")
 
 o = [sec("cheatsheet", bg="#FFFFFF")] + head("한 장 요약", "HTTP 요청을 보내고 읽을 때 쓰는 것")
 CA = [("-i", "응답의 상태 줄과 헤더까지"), ("-v", "보낸 요청(>)과 받은 응답(<)"), ("-X 메서드", "GET 말고 다른 메서드"), ('-H "이름: 값"', "헤더 하나 붙이기"),

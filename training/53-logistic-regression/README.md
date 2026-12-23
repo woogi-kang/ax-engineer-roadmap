@@ -25,7 +25,7 @@
 
 | 할 일 | 챕터 |
 | --- | :---: |
-| VS Code 노트북과 커널 고르기 | 터미널과 Git 10강 |
+| VS Code 노트북과 커널 고르기 | 터미널과 Git 11강 |
 | f-string 소수점 `:.2f`와 `:.2%`, `for` | 파이썬 프로그래밍 2강 |
 | 한 줄 `값1 if 조건 else 값2` | 파이썬 프로그래밍 6강 |
 | `range()` | 파이썬 프로그래밍 7강 |
@@ -69,7 +69,7 @@ X (세 열) ──▶ 표준화 ──▶ 가중치를 곱해 더한 합계 z �
 
 ### 1. 노트북 열기
 
-1강의 `ml-basics` 폴더를 그대로 써요. `LogisticRegression`은 1강에서 넣은 scikit-learn 안에 있어서 새로 넣을 패키지는 없어요. VS Code에서 `logistic.ipynb`를 만들고 커널은 `.venv`를 골라요(터미널과 Git 10강).
+1강의 `ml-basics` 폴더를 그대로 써요. `LogisticRegression`은 1강에서 넣은 scikit-learn 안에 있어서 새로 넣을 패키지는 없어요. VS Code에서 `logistic.ipynb`를 만들고 커널은 `.venv`를 골라요(터미널과 Git 11강).
 
 ### 2. 데이터와 정답 (수업 셀 1)
 

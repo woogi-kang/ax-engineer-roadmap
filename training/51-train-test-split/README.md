@@ -24,7 +24,7 @@
 
 | 할 일 | 챕터 |
 | --- | :---: |
-| VS Code 노트북과 커널 고르기 | 터미널과 Git 10강 |
+| VS Code 노트북과 커널 고르기 | 터미널과 Git 11강 |
 | f-string 소수점 `:.4f`, 칸 수 맞추기, `for` | 파이썬 프로그래밍 2강 |
 | `return a, b`와 `x, y = 함수()` | 파이썬 프로그래밍 8강 |
 | `import 모듈 as 별명`, `from 모듈 import 이름` | 파이썬 프로그래밍 17강 |
@@ -70,7 +70,7 @@ X, y (학생 10명)
 
 ### 1. 노트북 열기
 
-1강의 `ml-basics` 폴더를 그대로 써요. `train_test_split`과 `StandardScaler`는 1강에서 넣은 scikit-learn 안에 있어서 새로 넣을 패키지는 없어요. VS Code에서 `split.ipynb`를 만들고 커널은 `.venv`를 골라요(터미널과 Git 10강).
+1강의 `ml-basics` 폴더를 그대로 써요. `train_test_split`과 `StandardScaler`는 1강에서 넣은 scikit-learn 안에 있어서 새로 넣을 패키지는 없어요. VS Code에서 `split.ipynb`를 만들고 커널은 `.venv`를 골라요(터미널과 Git 11강).
 
 ### 2. 불러오기와 데이터
 

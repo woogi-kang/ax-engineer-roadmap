@@ -371,6 +371,7 @@ python3 ../tools/fill_llm_responses.py 163-langgraph-interrupt
 - 고친 답글 "다음 달부터 2층 자리를 넓혀요"는 예제로 지어낸 문장이에요.
 - 문제 해결의 오류 문구는 같은 날 실제로 낸 문구예요.
 - 2026-12-22에는 5강의 끝 폴더에서 1절부터 5절까지 차례로 돌려 봤어요(Python 3.14, `langchain` 1.7.0, `langgraph` 1.3.5, `langgraph-checkpoint-postgres` 3.3.0, `psycopg` 3.3.10). 답을 고정한 가짜 모델과 따로 띄운 PostgreSQL 17.8을 썼고, `docker` 명령은 돌리지 않았어요. `which_line.py`의 출력과 `UndefinedTable`은 이때 받은 결과예요. 2026-12-23에 4강부터 새로 만든 폴더(`langgraph` 1.3.6)에서도 출력이 같았어요.
+- 2026-12-23에 M1 Max에서 진짜 모델과 `pgvector/pgvector:pg18` 컨테이너로 1절부터 5절까지 다시 돌렸어요. 멈춘 자리와 결정별 게시 결과, 표 네 개, `review-42`의 저장 횟수 5가 모두 같았어요. 이 컴퓨터의 5432번에는 다른 PostgreSQL이 있어서 컨테이너를 54363번으로 띄우고 접속 주소도 바꿨어요.
 - 한 노드에 `interrupt()`를 여러 번 쓰는 경우, 비동기 `AsyncPostgresSaver`, 오래된 기록 지우기, 시간 되돌리기(`get_state_history`)는 다루지 않아요. 실제 승인 화면은 FastAPI 과목 뒤 미니 프로젝트에서 붙여요.
 - "현업에서는" 링크: /ax/workflow
 

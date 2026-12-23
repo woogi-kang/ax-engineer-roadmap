@@ -1,4 +1,4 @@
-# 터미널과 Git 5강 · 커밋 기록 한눈에 보기
+# 터미널과 Git 6강 · 커밋 기록 한눈에 보기
 
 > VS Code 확장 Git Graph를 설치해서 터미널로 만든 커밋과 브랜치를 그림으로 봐요. 명령은 지금처럼 터미널에서 치고, 친 결과를 Git Graph로 확인해요.
 
@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/05-git-graph/git-graph-slides.html) · [PDF 받기](https://axroadmap.com/decks/05-git-graph/git-graph-slides.pdf) | [터미널과 Git 4강 · 변경 내용 비교하기 (diff)](../04-git-diff) | [터미널과 Git 6강 · 함께 작업하고 충돌 해결하기](../06-team-repo) |
+| [브라우저로 열기](https://axroadmap.com/decks/05-git-graph/git-graph-slides.html) · [PDF 받기](https://axroadmap.com/decks/05-git-graph/git-graph-slides.pdf) | [터미널과 Git 5강 · 변경 내용 비교하기 (diff)](../04-git-diff) | [터미널과 Git 7강 · 함께 작업하고 충돌 해결하기](../06-team-repo) |
 
 <!-- /curriculum:top -->
 
@@ -23,7 +23,7 @@
 
 VS Code가 필요해요. 아직 없으면 [실습 1](#1-vs-code와-git-graph-설치하고-열기)에서 같이 설치해요.
 
-연습 저장소는 4강까지 쓴 `hello-git`을 이어서 써요. 먼저 상태를 봐요.
+연습 저장소는 5강까지 쓴 `hello-git`을 이어서 써요. 먼저 상태를 봐요.
 
 ```bash
 cd ~/hello-git
@@ -196,7 +196,7 @@ git branch -d feature/login
 
 ### 5. 커밋 하나 들여다보기
 
-Git Graph에서 `docs: README에 실행 방법 추가` 줄을 한 번 눌러요. 아래에 상세 정보와 바뀐 파일이 펼쳐지고, 파일 이름 옆에 `(+1|-0)`이 나와요. 한 줄 넣고 지운 줄은 없다는 뜻이에요. 파일 이름을 누르면 4강에서 본 diff 화면이 열려요.
+Git Graph에서 `docs: README에 실행 방법 추가` 줄을 한 번 눌러요. 아래에 상세 정보와 바뀐 파일이 펼쳐지고, 파일 이름 옆에 `(+1|-0)`이 나와요. 한 줄 넣고 지운 줄은 없다는 뜻이에요. 파일 이름을 누르면 5강에서 본 diff 화면이 열려요.
 
 같은 커밋을 터미널에서도 봐요. `HEAD~1`은 지금 커밋(merge 커밋)의 바로 앞 커밋이에요.
 
@@ -289,6 +289,6 @@ node ../tools/export.js slides git-graph-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: 터미널과 Git 4강 · 변경 내용 비교하기 (diff)](../04-git-diff) · [커리큘럼](../README.md) · [다음: 터미널과 Git 6강 · 함께 작업하고 충돌 해결하기 →](../06-team-repo)
+[← 이전: 터미널과 Git 5강 · 변경 내용 비교하기 (diff)](../04-git-diff) · [커리큘럼](../README.md) · [다음: 터미널과 Git 7강 · 함께 작업하고 충돌 해결하기 →](../06-team-repo)
 
 <!-- /curriculum:nav -->

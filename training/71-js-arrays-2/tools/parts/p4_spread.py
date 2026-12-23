@@ -103,7 +103,8 @@ RR = [(1, "first = 아메리카노,  second = 라떼", IDX), (2, "앞 두 칸은
 for k, (od, tx, c_) in enumerate(RR):
     o.append(p(f"position:absolute;left:{X0}px;top:{Y1 + 100 + k * 56}px;font-family:{MONO};font-size:28px;font-weight:700;color:{c_}", e(tx), fade(od)))
 o.append(pybox(1136, 700, 688, ["first, second, third, fourth = menus", "# 파이썬 프로그래밍 2강"], "파이썬 프로그래밍 2강에서 꺼내 담던 것과 같아요", 24, None, rise(4)))
-W("destr1", o, "구조 분해는 배열의 칸을 변수 여러 개에 한꺼번에 담는 문법이에요. const 뒤에 대괄호를 쓰고 이름을 적으면 앞 칸부터 차례로 담겨요. 2번 줄은 first에 아메리카노, second에 라떼가 담겨요. 쉼표만 적으면 그 칸은 건너뛰어서 3번 줄은 앞 두 칸을 건너뛰고 모카를 third에 담아요. 이름 앞에 점 세 개를 붙이면 나머지를 배열로 모아서 담아요. 4번 줄의 others는 라떼, 모카, 녹차가 든 배열이에요. 파이썬 프로그래밍 2강의 a, b, c = 튜플과 같은 일이에요." + REAL + PRET)
+o.append(note(1136, 868, 688, "파이썬은 칸 수와 이름 수가 같아야 해요. JS는 달라도 멈추지 않아요.", attrs=rise(4)))
+W("destr1", o, "구조 분해는 배열의 칸을 변수 여러 개에 한꺼번에 담는 문법이에요. const 뒤에 대괄호를 쓰고 이름을 적으면 앞 칸부터 차례로 담겨요. 2번 줄은 first에 아메리카노, second에 라떼가 담겨요. 쉼표만 적으면 그 칸은 건너뛰어서 3번 줄은 앞 두 칸을 건너뛰고 모카를 third에 담아요. 이름 앞에 점 세 개를 붙이면 나머지를 배열로 모아서 담아요. 4번 줄의 others는 라떼, 모카, 녹차가 든 배열이에요. 파이썬 프로그래밍 2강의 a, b, c = 튜플과 같은 일이에요. 다만 파이썬은 칸 수와 이름 수가 다르면 ValueError로 멈추고, JS는 멈추지 않아요. 이름이 남으면 undefined가 담겨요." + REAL + PRET)
 
 # ---- destr2
 o = [sec("destr2")] + head(P4, "객체는 중괄호로 키 이름을 맞춰 꺼내 담아요")
@@ -118,7 +119,7 @@ for k, (kk, vv, c_) in enumerate([("name", '"라떼"', KEY), ("price", "5000", K
     o.append(link(2, 660, y, 780, 580 + k * 120, KEY, 4))
     o.append(one(790, 560 + k * 120, 300, 80, f"{kk} = {vv}", KEY, 2, "fade", 26, bg="#EDE8F8"))
 o.append(tag(1110, 600, "키 이름과 같은 변수가 생겨요", KEY, 2, 28))
-o.append(tag(1110, 930, "hot은 안 꺼냈으니 변수가 없어요", GRAY, 2, 26))
+o.append(tag(672, 790, "hot은 안 꺼냈으니 변수가 없어요", GRAY, 2, 24))
 LONG = ["const name = latte.name;", "const price = latte.price;"]
 lg = Ed(1100, 710, 724, LONG, fs=26, attrs=rise(3), h=54 + 36 + 2 * 39 + 10)
 o.append(lg.html())
@@ -146,7 +147,7 @@ o = [sec("py")] + head(P4, "JS와 파이썬을 나란히 놓고 봐요")
 PYR = [("menus.slice(1, 3)", "menus[1:3]", "일부 뽑기 (2강)", IDX), ("menus.splice(1, 2)", "del menus[1:3]", "원본에서 빼기 (2강)", OR),
        ("prices.sort((a, b) => a - b)", "prices.sort()", "숫자 정렬 (11강)", TEAL), ("cart.find((m) => …)", "(없어요)", "첫 칸 찾기", GR),
        ("prices.reduce((s, p) => s + p, 0)", "sum(prices)", "합계 (2강)", OR), ("[...a, ...b]", "a + b", "이어 붙이기 (2강)", DOTS),
-       ("[...a]", "a.copy()", "복사 (9강)", DOTS), ("const [x, y] = xs", "x, y = xs", "꺼내 담기 (2강)", KEY)]
+       ("[...a]", "a.copy()", "복사 (9강)", DOTS), ("const [x, y] = xs", "x, y = xs   # 딱 두 칸", "꺼내 담기 (2강)", KEY)]
 o.append(p(f"position:absolute;left:96px;top:190px;width:760px;font-size:26px;font-weight:700;color:{JSC}", "JS"))
 o.append(p(f"position:absolute;left:860px;top:190px;width:520px;font-size:26px;font-weight:700;color:{PYC}", "파이썬"))
 rows_ = []
@@ -157,4 +158,4 @@ for k, (a_, b_, c_, col) in enumerate(PYR):
                  + p(f"flex:1;font-size:28px;font-weight:700;color:{col}", e(c_)) + '</div>')
 o.append(f'<div{STAGGER(1, 70)} style="position:absolute;left:96px;top:240px;width:1728px;display:flex;flex-direction:column">' + "".join(rows_) + '</div>')
 o.append(caption("모양은 달라도 하는 일은 같아요. 괄호 안은 파이썬 프로그래밍 강의 번호예요.", 990, 2))
-W("py", o, "지금까지 본 것을 파이썬과 나란히 놓았어요. slice는 파이썬의 슬라이싱, splice는 del과 슬라이싱, sort는 파이썬 프로그래밍 11강의 sort와 key, reduce의 합계는 sum이에요. find는 파이썬에 딱 맞는 짝이 없어서 비워 뒀어요. 펼치기는 리스트를 더하는 + 와 copy, 구조 분해는 파이썬 프로그래밍 2강에서 꺼내 담던 a, b = 튜플과 같은 일이에요. 하는 일은 같고 문법 모양이 다르니, 파이썬에서 하던 걸 떠올리면 JS 문법을 쉽게 찾아요.")
+W("py", o, "지금까지 본 것을 파이썬과 나란히 놓았어요. slice는 파이썬의 슬라이싱, splice는 del과 슬라이싱, sort는 파이썬 프로그래밍 11강의 sort와 key, reduce의 합계는 sum이에요. find는 파이썬에 딱 맞는 짝이 없어서 비워 뒀어요. 펼치기는 리스트를 더하는 + 와 copy, 구조 분해는 파이썬 프로그래밍 2강에서 꺼내 담던 a, b = 튜플과 같은 일이에요. 파이썬은 칸 수와 이름 수가 딱 맞아야 하고, JS는 달라도 멈추지 않아요. 하는 일은 같고 문법 모양이 다르니, 파이썬에서 하던 걸 떠올리면 JS 문법을 쉽게 찾아요.")

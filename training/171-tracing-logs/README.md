@@ -99,6 +99,7 @@ with tracer.start_as_current_span("rag.answer") as root:
 - `with tracer.start_as_current_span("이름")` 안에서 연 구간은 바깥 구간의 자식이 돼요.
 - `uuid.uuid4().hex[:8]`은 겹치지 않는 무작위 글자로 요청 번호를 만들어요.
 - 요청이 끝나면 `requests.jsonl`에 한 줄을 덧붙여요. 질문은 글자 수(`question_chars`)만 남겨요.
+- 모델은 가끔 같은 글자를 끝없이 되풀이해요. RAG 5강처럼 `num_predict`로 500토큰에서 자르고, 잘린 답은 읽지 않고 `problems`에 남겨요.
 
 질문 둘과, 받지 않은 모델 이름으로 보낸 요청 하나를 실행해요.
 
@@ -134,6 +135,20 @@ rag.answer 174ms  request.id=75cc7de0  [오류] ResponseError
 - 정상 요청은 4초 안팎인데, 거의 전부가 `llm.generate`예요. 찾기(`db.search`)는 몇 ms, 임베딩은 수십에서 수백 ms예요. "늦어요"를 고치려면 모델 쪽(답 길이, 모델 크기, 1강의 캐시)을 봐야 한다는 것이 숫자로 보여요.
 - 세 번째 요청은 `llm.generate`에서 실패했어요. 구간과 맨 위 구간에 `[오류]`가 붙었고, JSON 줄에 `status: error`와 까닭이 남았어요. `try`/`except`로 감싸지 않았다면 프로그램이 멈추고 기록도 남지 않았을 거예요.
 - 실패한 요청에서도 임베딩과 찾기는 돌았어요. 비용은 이미 썼다는 뜻이에요.
+- 시간과 답은 컴퓨터마다 달라요. M1 Max에서는 첫 요청이 986ms였고, 답에 `sources:`라는 글자가 섞여 `problems`가 1이었어요(2026-12-23). 거의 전부가 `llm.generate`인 것은 같아요.
+
+끝나지 않는 답도 기록에 남아요. `traced_rag.py`의 `answer()`에 "예약 당일에 취소하면 어떻게 돼요?"를 넣어 M1 Max에서 받은 결과예요. 다른 컴퓨터에서는 제대로 끝날 수도 있어요.
+
+```
+rag.answer 10,287ms  request.id=df869071
+  embed 37ms  
+  db.search 14ms  rows=3
+  llm.generate 10,235ms  tokens.input=315, tokens.output=500
+  validate 0ms  problems=1
+{"request_id": "df869071", "question_chars": 19, "model": "qwen3:4b-instruct-2507-q4_K_M", "status": "ok", "sources": [], "problems": ["답이 끝나지 않아 500토큰에서 잘랐어요"], "tokens_in": 315, "tokens_out": 500, "latency_ms": 10286, "trace_id": "581bfe3dc6ee"}
+```
+
+- `tokens.output`이 딱 500이에요. 상한이 없었다면 모델이 계속 써서, 요청이 끝난 뒤에 남기는 이 줄도 없었을 거예요.
 
 질문과 답 글자를 적지 않아도 오류 문장으로 새어 나갈 수 있어요. 모델이 약속한 모양과 다른 답을 주면 Pydantic은 오류 문장에 그 답을 옮겨 적고, `with` 블록은 오류 문장을 구간에 그대로 남겨요. [src/broken_answer.py](./src/broken_answer.py)로 확인해요. 모델은 부르지 않아요.
 
@@ -175,7 +190,7 @@ uv run analyze.py
 
 - 실패율, 가장 느린 요청, 가운데 값(절반이 이보다 빨라요)을 봐요. 평균은 아주 느린 몇 개에 끌려가서, 운영에서는 가운데 값과 느린 쪽 값을 함께 봐요.
 - 실패한 요청은 요청 번호로 1절의 나무를 찾아가요. 나무 첫 줄에 `request.id=75cc7de0`이 찍혀 있어요. 로그로 "몇 개가 왜 실패했나"를 보고, 추적으로 "그 하나에서 무슨 일이 있었나"를 봐요.
-- `check()`가 낸 문제가 있으면 "확인 필요"로 찍혀요. 이번 실행에서는 없었어요. RAG 7강처럼 이런 요청을 모아 평가 질문으로 옮겨요.
+- `check()`가 낸 문제가 있으면 "확인 필요"로 찍혀요. 이번 실행에서는 없었어요. M1 Max에서는 `확인 필요 dd5240a3: 답 글자에 sources가 섞였어요`가 찍혔어요. RAG 7강처럼 이런 요청을 모아 평가 질문으로 옮겨요.
 
 ### 3. 실제 서비스에서는
 
@@ -253,6 +268,7 @@ node ../tools/export.js slides tracing-logs-slides.pdf
 `blindcheck.py`는 브라우저 없이 글자 겹침을 어림으로 봐요.
 
 - 응답은 2026-12-21 클라우드 작업 컴퓨터의 Ollama 0.40.25 컨테이너와 `pgvector/pgvector:pg18` 컨테이너에서 받았어요. 앞선 시험에서는 첫 요청의 `embed`가 1,316ms였어요. 임베딩 모델을 메모리에 올리는 시간이에요.
+- `rag.py`와 `traced_rag.py`에 500토큰 상한을 넣은 것은 2026-12-23이에요. 171-01의 두 답은 33토큰과 30토큰이라 상한에 걸리지 않아서 받은 그대로 둬요. 같은 날 M1 Max에서 `pgvector/pgvector:pg18` 컨테이너와 진짜 모델로 이 강의 명령을 모두 돌렸어요. 끝나지 않는 답은 두 번 물었고 두 번 모두 500토큰에서 잘렸어요. 컨테이너는 `localhost:54363`으로 띄우고 `search.py`의 포트만 바꿨어요.
 - 처음에는 모델 이름을 "qwen3:없는-모델"로 줬는데 `invalid model name (status code: 400)`이 나왔어요. 실제로 자주 보는 "받지 않은 모델"(404)이 나오도록 `qwen3:14b`로 바꿨어요.
 - Jaeger로 보내는 실습, 지표(metric), 로그 수집기(Loki 등)는 다루지 않아요. 덱에는 Jaeger 화면 그림을 한 장 넣을 수 있어요. Jaeger 이미지는 Docker 공식 이미지가 아니라 Jaeger 프로젝트가 올린 이미지라서, 실습에 넣는다면 pgvector처럼 CLAUDE.md에 예외로 밝혀요.
 - "현업에서는" 링크: /ax/operations

@@ -287,7 +287,7 @@ ORDER.append("toc")   # written last, after page numbers are known
 
 # ---------- ready: what we carry over, and the notebook to open ----------
 o = [sec("ready")] + head("들어가기", "5강에서 쓰던 노트북에 이어서 적어요", JP)
-o += rows(96, 210, [370, 370], [["hello-uv 노트북, 커널 .venv", "터미널과 Git 9강 · 25–27쪽"], ["비교 ==, >=, and, or, not", "1강 · 3파트"], ["리스트, for, f-string", "2강"], ["in과 not in", "3강"], ["딕셔너리 menu와 get", "4강"], ["집합과 discard", "5강"]],
+o += rows(96, 210, [370, 370], [["hello-uv 노트북, 커널 .venv", "터미널과 Git 10강 · 25–27쪽"], ["비교 ==, >=, and, or, not", "1강 · 4파트"], ["리스트, for, f-string", "2강"], ["in과 not in", "3강"], ["딕셔너리 menu와 get", "4강"], ["집합과 discard", "5강"]],
           ["가져오는 것", "다시 볼 곳"], 1, 92, 28, 2, ["sans", GRAY])
 # a VS Code notebook header as the hero: file name, toolbar, kernel chip
 NBX, NBY, NBW = 960, 230, 864
@@ -308,7 +308,7 @@ o.append(cursor(4, NBX + NBW - 34, NBY + 58 + 42))
 o.append(tag(NBX, NBY + 520, "커널이 .venv인지 보고, 새 셀에서 Shift+Enter로 실행해요", JP, 4, 26, False))
 o.append(cursor_off(5))
 o.append(keys(5, NBX, NBY + 580, "Shift+Enter"))
-W("ready", o, "터미널과 Git 9강에서 만든 hello-uv 폴더를 VS Code로 열고 1강부터 쓰던 basics.ipynb에 이어서 적어요. 왼쪽은 이번 챕터에서 다시 쓰는 내용과 기억이 안 날 때 볼 곳이에요. 오른쪽 위 커널이 .venv인지 먼저 보고, 새 셀에 적은 뒤 Shift+Enter로 실행해요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 셀 번호는 파트마다 [1]부터 다시 셌어요.")
+W("ready", o, "터미널과 Git 10강에서 만든 hello-uv 폴더를 VS Code로 열고 1강부터 쓰던 basics.ipynb에 이어서 적어요. 왼쪽은 이번 챕터에서 다시 쓰는 내용과 기억이 안 날 때 볼 곳이에요. 오른쪽 위 커널이 .venv인지 먼저 보고, 새 셀에 적은 뒤 Shift+Enter로 실행해요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 셀 번호는 파트마다 [1]부터 다시 셌어요.")
 
 # ---------- part 1 ----------
 CFS[0] = 32
@@ -704,7 +704,7 @@ o.append(tag(TXG, ly(T, 1.5), "1 · if, else 4줄 · 이번 챕터", INK, 1))
 o.append(hl(96, T, 1180, 5, 1, "skip", 2))
 o.append(tag(TXG, ly(T, 5), "2 · 한 줄 if else · 4강 참고 칸", INK, 2))
 o.append(hl(96, T, 1180, 6, 1, "run", 3))
-o.append(tag(TXG, ly(T, 6), "3 · get · 15", K4, 3))
+o.append(tag(TXG, ly(T, 6), "3 · get · 4강", K4, 3))
 o.append(box(4, 96 + 95, oy(T, 7, 0) - LH() / 2 - 4, 124, 3 * LH() + 28, GR))
 o.append(tag(96 + 260, oy(T, 7, 1), "세 방법 모두 5000", GR, 4))
 o.append(caption("get은 위의 if, else를 대신해 주는 메서드예요. 실제로는 get을 써요.", 960, 5))
@@ -740,7 +740,7 @@ o.append(under_tok(2, 96, T, 1, "SyntaxError: invalid syntax. ", "Maybe you mean
 o.append(tag(cx(96, "SyntaxError: invalid syntax. "), oy(T, 3, 1) + 56, "\"== 를 쓰려던 거 아니에요?\" · := 는 배우지 않은 기호예요", GR, 2, 26, False))
 o.append(fix(96, 650, 'if order = "coffee":', 'if order == "coffee":', 3, 34,
              good_html='if order =<span' + MARK(4) + f' style="color:{GR};background:#BFE5CC;border-radius:4px">=</span> "coffee":'))
-o.append(p(f"position:absolute;left:96px;top:756px;width:1728px;font-size:30px;font-weight:700;color:{INK}", "= 하나는 넣기, == 두 개는 묻기 (12)", at(4)))
+o.append(p(f"position:absolute;left:96px;top:756px;width:1728px;font-size:30px;font-weight:700;color:{INK}", "= 하나는 넣기, == 두 개는 묻기 (1강)", at(4)))
 o.append(p(f"position:absolute;left:96px;top:816px;width:1728px;font-size:28px;color:{SUB}", "SyntaxError는 실행 전에 문법을 검사하다 나서, 셀의 어느 줄도 실행되지 않아요.", at(4)))
 o.append(caption("SyntaxError가 나면 line 숫자의 줄부터 봐요.", 960, 5))
 CFS[0] = 30
@@ -749,7 +749,7 @@ W("e-eq", o, "if 뒤에 = 하나를 쓰면 SyntaxError가 나고, == 두 개로 
 o = [sec("e-colon")] + head(EB5, "콜론과 들여쓰기를 빠뜨리면 실행 전에 멈춰요", K5)
 CFS[0] = 28
 errs = [("c-x2", ['if order == "coffee"', '    print("커피예요")'], 2, ["SyntaxError: expected ':'"], "콜론이 없어요", "if 줄 끝에 :"),
-        ("c-x3", ['if order == "coffee":', 'print("커피예요")'], 3, ["IndentationError: expected an indented block after 'if' statement on line 1"], "if 안에 들여쓴 줄이 없어요", "print 앞에 4칸"),
+        ("c-x3", ['if order == "coffee":', 'print("커피예요")'], 3, ["IndentationError: expected an indented block after 'if' statement on line 1"], "들여쓴 줄이 없어요", "print 앞에 4칸"),
         ("c-x4", ['if order == "coffee":', '    print("커피예요")', '      print("나왔어요")'], 4, ["IndentationError: unexpected indent"], "들여쓰기 칸 수가 달라요", "같은 칸(4칸)에 맞추기")]
 y = 206
 for i, (cid, lines, n_, out, why, fx) in enumerate(errs):
@@ -761,7 +761,7 @@ for i, (cid, lines, n_, out, why, fx) in enumerate(errs):
 o.append(ring(4, 96 + 105 + tw('if order == "coffee"') + 26, 206 + 10 + 4, 22, LH() - 8, RED))
 CFS[0] = 30
 o.append(caption("IndentationError는 들여쓰기 오류예요. 칸 수를 4칸에 맞춰요.", 960, 5))
-W("e-colon", o, "콜론을 빠뜨리면 SyntaxError, 들여쓰기가 틀리면 IndentationError가 나고 둘 다 실행 전에 멈춰요. 1번은 if 줄 끝의 콜론이 없어서 expected 콜론이라고 정확히 알려 줘요. 2번은 if 다음 줄을 들여쓰지 않았어요. if 안에 들여쓴 줄이 하나는 있어야 해요. 3번은 같은 if 안에서 칸 수가 4칸, 6칸으로 달라요. unexpected indent는 생각지 못한 들여쓰기라는 뜻이에요. 오류 위쪽의 Cell In 줄은 빼고 마지막 줄만 옮겼어요." + REAL)
+W("e-colon", o, "콜론을 빠뜨리면 SyntaxError, 들여쓰기가 틀리면 IndentationError가 나고 둘 다 실행 전에 멈춰요. 1번은 if 줄 끝의 콜론이 없어서 expected 콜론이라고 정확히 알려 줘요. 2번은 if 다음 줄을 들여쓰지 않았어요. if 안에 들여쓴 줄이 하나는 있어야 해요. 3번은 같은 if 안에서 칸 수가 4칸, 6칸으로 달라요. unexpected indent는 생각지 못한 들여쓰기라는 뜻이에요. 반대로 4칸보다 덜 들여쓰면 unindent does not match any outer indentation level이라고 나와요. 이때도 4칸에 맞춰요. 오류 위쪽의 Cell In 줄은 빼고 마지막 줄만 옮겼어요." + REAL)
 
 o = [sec("e-or")] + head(EB5, "or 뒤에도 비교를 다시 적어요", K5)
 T1, T2 = 210, 560
@@ -862,7 +862,7 @@ W("x-choose", o, "조건이 몇 개이고 몇 개를 실행할지에 따라 if �
 # ---------- summary ----------
 o = [sec("trouble")] + head("정리", "막히면 오류의 마지막 줄을 봐요", RED)
 tr = [["1", "SyntaxError: ... Maybe you meant '=='", "if 뒤에 = 하나를 썼어요", "=="],
-      ["2", "SyntaxError: expected ':'", "if, elif, else 줄 끝에 콜론이 없어요", "끝에 :"],
+      ["2", "SyntaxError: expected ':'", "줄 끝에 콜론이 없거나, else 뒤에 조건을 적었어요", "끝에 :  또는 elif"],
       ["3", "IndentationError: expected an indented block", "if 다음 줄을 들여쓰지 않았어요", "4칸 들여쓰기"],
       ["4", "IndentationError: unexpected indent", "들여쓰기 칸 수가 서로 달라요", "같은 칸에 맞추기"],
       ["5", "TypeError: '>=' not supported ... 'str' and 'int'", "글자와 숫자를 비교했어요", "int(price)"],
@@ -870,7 +870,7 @@ tr = [["1", "SyntaxError: ... Maybe you meant '=='", "if 뒤에 = 하나를 썼�
       ["7", "오류는 없는데 결과가 이상함", "elif 순서, 들여쓰기 범위를 봐요", "좁은 조건부터"]]
 o += rows(96, 200, [40, 740, 520, 340], tr, None, 1, 104, 24, 7, [RED, "code", "sans", "code"], delay=90)
 o.append(caption("오류가 안 나도 결과가 이상하면 if 안에 print를 넣어 어느 줄이 실행됐는지 봐요.", 960, 2))
-W("trouble", o, "SyntaxError와 IndentationError는 실행 전에 나서 셀의 어느 줄도 실행되지 않으니, line 숫자로 어느 줄인지 먼저 찾아요. 5번은 글자와 숫자를 비교해서 나요. 6번과 7번은 오류가 없는데 결과가 이상한 경우예요. or 뒤에 비교를 빼먹었거나, elif 순서나 들여쓰기 범위가 틀렸어요. 어느 줄이 실행됐는지 궁금하면 if 안에 print를 하나 넣어 확인해요.", ("trouble", "정리"))
+W("trouble", o, "SyntaxError와 IndentationError는 실행 전에 나서 셀의 어느 줄도 실행되지 않으니, line 숫자로 어느 줄인지 먼저 찾아요. 2번에서 콜론을 적었는데도 멈추면 else if로 적지 않았는지 봐요. 조건이 더 있으면 elif예요. 5번은 글자와 숫자를 비교해서 나요. 6번과 7번은 오류가 없는데 결과가 이상한 경우예요. or 뒤에 비교를 빼먹었거나, elif 순서나 들여쓰기 범위가 틀렸어요. 어느 줄이 실행됐는지 궁금하면 if 안에 print를 하나 넣어 확인해요.", ("trouble", "정리"))
 
 o = [f'<section id="cheatsheet" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">한 장 요약</h2>']

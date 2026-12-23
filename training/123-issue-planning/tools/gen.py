@@ -386,7 +386,7 @@ def checkbox(checked=False, size=26, color=GR, attrs=""):
 # cover
 # =====================================================================================
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px;overflow:hidden">',
-       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 터미널과 Git 14강</p>',
+       '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 터미널과 Git 15강</p>',
        f'<h1{SLAM(1)} style="font-size:108px;font-weight:900;line-height:1.15;color:#F6F5F1">이슈로<br>업무 나누기</h1>',
        '<p style="font-size:40px;line-height:1.4;color:#BFC6D4">누가 무엇을 하는지 이슈에 적고,<br>PR을 합치면 이슈가 닫혀요</p>']
 rows_c = [("8", "장바구니에 메뉴 담기", "kim"), ("9", "장바구니 수량 바꾸기", "lee"), ("10", "주문하기 버튼", "park"), ("6", "장바구니 합계가 0원으로 보여요", "park")]
@@ -402,7 +402,7 @@ for i, (n, t, u) in enumerate(rows_c):
 card.append('</div>')
 cov += card
 cov.append(shine(2, "cov-list"))
-W("cover", cov, "팀 프로젝트에서 누가 무엇을 하는지 정하는 법을 다루는 챕터예요. 6강에서 팀 레포를 만들고, 11강에서 gh issue create로 이슈를 한 번 만들어 봤어요. 이번에는 이슈를 할 일 목록으로 써요. 기능을 이슈로 쪼개고, 담당자를 정하고, 이름표(브랜치)와 PR에 이슈 번호를 적으면 PR을 합칠 때 이슈가 저절로 닫혀요. 예제는 kim, lee, park 셋이 만드는 우리 카페 주문 앱(cafe-app)이에요. PR 리뷰는 13강(코드 리뷰와 PR 병합)에서 따로 다뤄요. 오른쪽 목록은 GitHub 이슈 목록을 다시 그린 화면이에요.", ("intro", "들어가기"))
+W("cover", cov, "팀 프로젝트에서 누가 무엇을 하는지 정하는 법을 다루는 챕터예요. 7강에서 팀 레포를 만들고, 12강에서 gh issue create로 이슈를 한 번 만들어 봤어요. 이번에는 이슈를 할 일 목록으로 써요. 기능을 이슈로 쪼개고, 담당자를 정하고, 이름표(브랜치)와 PR에 이슈 번호를 적으면 PR을 합칠 때 이슈가 저절로 닫혀요. 예제는 kim, lee, park 셋이 만드는 우리 카페 주문 앱(cafe-app)이에요. PR 리뷰는 14강(코드 리뷰와 PR 병합)에서 따로 다뤄요. 오른쪽 목록은 GitHub 이슈 목록을 다시 그린 화면이에요.", ("intro", "들어가기"))
 
 ORDER.append("toc")   # written last, after page numbers are known
 
@@ -605,7 +605,7 @@ x, y, w, h = tspan(crl, CRX, CRY, CRS, "https://github.com/kim/cafe-app/issues/3
 o.append(run(4, CRX + 12, y, 1704, h))
 o.append(lab(x + w + 30, y, "#3이 만들어졌어요", T_OK, 28, order=4, extra=f"line-height:{h}px"))
 o.append(why("만들 때 담당자를 같이 적으면 이슈가 생기는 순간부터 누가 맡았는지 보여요."))
-W("create", o, "11강에서 쓴 gh issue create에 옵션 세 개를 더해요. --assignee는 이슈를 맡을 사람의 GitHub 아이디예요. --label은 이슈의 종류이고, 여기서는 기능이라는 뜻의 enhancement를 붙였어요. --body-file은 본문을 파일에서 읽어요. 앞 장에서 만든 menu-list.md의 할 일과 완료 조건이 그대로 본문이 돼요. 마지막 줄의 주소가 새 이슈예요. 이 레포에는 이슈 두 개가 먼저 있어서 #3이 됐어요. 담당자로 지정할 수 있는 사람은 레포에 쓰기 권한이 있는 사람, 즉 6강에서 Collaborators로 초대한 팀원이에요. 한 이슈에 여러 명을 넣을 수 있지만 한 명으로 정해야 누가 맡았는지 분명해요. 화면 폭 때문에 명령을 \\로 나눠 적었어요. 터미널에 이렇게 쳐도 한 줄로 실행돼요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.", ("assign", "담당자와 라벨"))
+W("create", o, "12강에서 쓴 gh issue create에 옵션 세 개를 더해요. --assignee는 이슈를 맡을 사람의 GitHub 아이디예요. --label은 이슈의 종류이고, 여기서는 기능이라는 뜻의 enhancement를 붙였어요. --body-file은 본문을 파일에서 읽어요. 앞 장에서 만든 menu-list.md의 할 일과 완료 조건이 그대로 본문이 돼요. 마지막 줄의 주소가 새 이슈예요. 이 레포에는 이슈 두 개가 먼저 있어서 #3이 됐어요. 담당자로 지정할 수 있는 사람은 레포에 쓰기 권한이 있는 사람, 즉 7강에서 Collaborators로 초대한 팀원이에요. 한 이슈에 여러 명을 넣을 수 있지만 한 명으로 정해야 누가 맡았는지 분명해요. 화면 폭 때문에 명령을 \\로 나눠 적었어요. 터미널에 이렇게 쳐도 한 줄로 실행돼요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.", ("assign", "담당자와 라벨"))
 
 # ---------- assignee filter ----------
 o = [sec("assignee")] + head(EB2, "내가 맡은 이슈만 보려면 --assignee @me", GR)
@@ -735,7 +735,7 @@ o.append(lab(NX, y2 - 34, "PR #4를 main에<br>합치면 #3이 닫혀요", PUR, 
 o.append(lab(NX, QY + 8, "kim이 PR을 열어 봤어요", SUB, 26, order=2))
 o.append(lab(NX, PY + 70, "이름표를 먼저 push", SUB, 26))
 o.append(why("Closes를 적어 두면 합친 뒤에 이슈를 따로 찾아서 닫지 않아도 돼요."))
-W("pr-closes", o, "11강에서처럼 이름표를 먼저 push하고 gh pr create를 쳐요. 이번에는 --body에 Closes #3을 적어요. Closes 뒤에 이슈 번호를 적으면 GitHub이 이 PR과 이슈 #3을 연결해요. 아래는 kim이 gh pr view 4로 PR을 연 모양이에요. lee wants to merge 1 commit into main이라고 PR이 main으로 간다는 걸 보여 줘요. PR과 이슈는 번호를 같이 써서 PR이 #4가 됐어요. 리뷰를 하고 합치는 과정은 13강(코드 리뷰와 PR 병합)에서 봐요. push 출력은 마지막 두 줄만 옮겼어요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
+W("pr-closes", o, "12강에서처럼 이름표를 먼저 push하고 gh pr create를 쳐요. 이번에는 --body에 Closes #3을 적어요. Closes 뒤에 이슈 번호를 적으면 GitHub이 이 PR과 이슈 #3을 연결해요. 아래는 kim이 gh pr view 4로 PR을 연 모양이에요. lee wants to merge 1 commit into main이라고 PR이 main으로 간다는 걸 보여 줘요. PR과 이슈는 번호를 같이 써서 PR이 #4가 됐어요. 리뷰를 하고 합치는 과정은 14강(코드 리뷰와 PR 병합)에서 봐요. push 출력은 마지막 두 줄만 옮겼어요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
 
 # ---------- merged: compare with 11 ----------
 o = [sec("merged")] + head(EB3, "합치면 이슈가 닫혀요. Closes가 없으면 그대로예요", PUR)
@@ -746,7 +746,7 @@ lw = twidth(lft, MS)
 rw = twidth(rgt, MS)
 MW = max(lw, rw)
 LXX, RXX, MYY = L, L + MW + 48, 290
-o.append(lab(LXX, MYY - 64, "본문에 Closes가 없을 때 (11강처럼)", RED, 28))
+o.append(lab(LXX, MYY - 64, "본문에 Closes가 없을 때 (12강처럼)", RED, 28))
 o.append(term(lft, LXX, MYY, MS, w=MW, tid="m-left", title=title_of("kim")))
 o.append(lab(RXX, MYY - 64, "본문에 Closes #3", GR, 28, order=2))
 o.append(term(rgt, RXX, MYY, MS, w=MW, tid="m-right", title=title_of("kim"), attrs=bi("rise", 2)))
@@ -759,7 +759,7 @@ o.append(spot(3, RXX + 12, y - 4 - lh(MS), MW - 24, 3 * lh(MS) + 8))
 o.append(lab(RXX, MYY + MH + 30, "#3이 목록에서 빠졌어요.<br>--state closed에서 보여요.", GR, 28, order=3, w=MW, at=DELAY(250)))
 o.append(spot_off(4))
 o.append(caption("두 터미널은 명령이 같아요. 다른 건 PR 본문 한 줄이에요.", 900, order=4))
-W("merged", o, "합칠 때 이슈가 닫히는지는 PR 본문에 Closes가 있는지로 갈려요. 왼쪽은 이슈를 쓰기 전 장면이에요. PR을 합쳤지만 본문에 Closes가 없어서 이슈 #1이 Open으로 남았어요. 11강에서 이슈 #1과 PR #2를 만들었을 때도 이랬어요. 오른쪽은 Closes #3을 적은 PR #4를 합친 뒤예요. gh issue list에 #3이 없어요. gh issue list --state closed로 보면 #3이 닫힌 이슈에 나와요. 두 터미널은 명령이 같고 PR 본문만 달라요. 두 쪽 모두 kim이 13강에서처럼 리뷰하고 승인한 뒤에 합쳐요. 12강에서 합치기 버튼을 Squash 하나만 켰으니 --squash를 붙여요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
+W("merged", o, "합칠 때 이슈가 닫히는지는 PR 본문에 Closes가 있는지로 갈려요. 왼쪽은 이슈를 쓰기 전 장면이에요. PR을 합쳤지만 본문에 Closes가 없어서 이슈 #1이 Open으로 남았어요. 12강에서 이슈 #1과 PR #2를 만들었을 때도 이랬어요. 오른쪽은 Closes #3을 적은 PR #4를 합친 뒤예요. gh issue list에 #3이 없어요. gh issue list --state closed로 보면 #3이 닫힌 이슈에 나와요. 두 터미널은 명령이 같고 PR 본문만 달라요. 두 쪽 모두 kim이 14강에서처럼 리뷰하고 승인한 뒤에 합쳐요. 13강에서 합치기 버튼을 Squash 하나만 켰으니 --squash를 붙여요. 출력은 tools/demo.sh에서 실제로 실행한 결과예요.")
 
 # ---------- keywords ----------
 o = [sec("keywords")] + head(EB3, "닫는 낱말은 close, fix, resolve 세 가지예요", PUR)

@@ -1,0 +1,341 @@
+{
+ "parts": [
+  {
+   "part": "왜 매개변수가 필요한가요",
+   "questions": [
+    {
+     "id": "list-only",
+     "q": "`/menus/1`과 `/menus/2` 함수를 하나씩 만들어 둔 서버예요. `menus` 리스트에 5번 유자차를 더하고 저장한 뒤 `/menus/5`를 부르면 무엇이 오나요?",
+     "choices": [
+      "5번 유자차",
+      "`{\"detail\":\"Not Found\"}`",
+      "메뉴 다섯 개"
+     ],
+     "answer": 1,
+     "notes": [
+      "리스트에는 있지만 `/menus/5`에 답할 함수가 없어요.",
+      "",
+      "전체 목록은 `/menus`로 불러야 와요."
+     ],
+     "explain": "번호마다 함수를 만들면 메뉴를 더할 때 함수도 더해야 해요. 그래서 바뀌는 칸을 매개변수로 받아요.",
+     "page": 3
+    },
+    {
+     "id": "split-address",
+     "q": "`localhost:8000/orders/12?status=ready`에서 쿼리로 받을 값은 무엇인가요?",
+     "choices": [
+      "`orders`",
+      "`12`",
+      "`ready`"
+     ],
+     "answer": 2,
+     "notes": [
+      "경로의 앞부분이에요. 바뀌지 않는 주소라 데코레이터에 그대로 적어요.",
+      "물음표 앞에 있으니 경로에서 꺼내는 값이에요.",
+      ""
+     ],
+     "explain": "물음표 뒤가 쿼리 칸이에요. 이름은 `status`, 값은 `ready`예요.",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "part": "경로 매개변수",
+   "questions": [
+    {
+     "id": "same-id",
+     "q": "실수로 녹차의 `id`도 3으로 적었어요. 모카(3번)가 녹차보다 위에 있어요. 4강 끝 코드에 `/menus/3`을 부르면 무엇이 오나요?",
+     "choices": [
+      "모카 하나",
+      "녹차 하나",
+      "모카와 녹차"
+     ],
+     "answer": 0,
+     "notes": [
+      "",
+      "아래에 있는 녹차까지 가기 전에 함수가 끝나요.",
+      "`return m`은 메뉴 하나를 돌려주고 함수를 끝내요. 모아서 주지 않아요."
+     ],
+     "explain": "위에서부터 보다가 처음 맞는 메뉴에서 `return m`으로 끝나요. 뒤의 메뉴는 보지 않아요.",
+     "page": 8
+    },
+    {
+     "id": "return-in-loop",
+     "q": "마지막 줄을 `for` 안으로 들여 썼어요. 2번 라떼는 리스트에 있어요. `/menus/2`를 부르면 무엇이 오나요?",
+     "code": "@app.get(\"/menus/{menu_id}\")\ndef read_menu(menu_id: int):\n    for m in menus:\n        if m[\"id\"] == menu_id:\n            return m\n        return {\"message\": f\"{menu_id}번 메뉴는 없어요\"}",
+     "choices": [
+      "2번 라떼",
+      "`{\"message\":\"2번 메뉴는 없어요\"}`",
+      "`{\"detail\":\"Not Found\"}`"
+     ],
+     "answer": 1,
+     "notes": [
+      "라떼까지 가지 못해요. 첫 메뉴 아메리카노에서 함수가 끝나요.",
+      "",
+      "주소에 맞는 함수는 있어요. FastAPI의 404가 아니라 함수가 만든 답이 와요."
+     ],
+     "explain": "첫 메뉴가 2번이 아니면 바로 아래 `return`을 만나 끝나요. 없다는 답은 `for` 밖에서, 다 본 다음에 돌려줘야 해요.",
+     "page": 8
+    }
+   ]
+  },
+  {
+   "part": "타입 힌트가 하는 일",
+   "questions": [
+    {
+     "id": "double-text",
+     "q": "힌트를 적지 않은 함수예요. `/double/5`를 부르면 무엇이 오나요?",
+     "code": "@app.get(\"/double/{num}\")\ndef double(num):\n    return {\"double\": num * 2}",
+     "choices": [
+      "`{\"double\":10}`",
+      "422 오류",
+      "`{\"double\":\"55\"}`"
+     ],
+     "answer": 2,
+     "notes": [
+      "`num: int`라고 적었을 때의 답이에요. 힌트가 없으면 숫자로 바꾸지 않아요.",
+      "힌트가 없으면 검사도 하지 않아요. 글자 그대로 함수에 들어가요.",
+      ""
+     ],
+     "explain": "주소에서 꺼낸 값은 글자 `\"5\"`예요. 글자에 2를 곱하면 두 번 이어 붙어 `\"55\"`가 돼요.",
+     "page": 10
+    },
+    {
+     "id": "compare-as-text",
+     "q": "힌트는 없고, 비교할 때 `m[\"id\"]`를 `str()`로 바꿨어요. `/menus/3`을 부르면 무엇이 오나요?",
+     "code": "@app.get(\"/menus/{menu_id}\")\ndef read_menu(menu_id):\n    for m in menus:\n        if str(m[\"id\"]) == menu_id:\n            return m\n    return {\"message\": f\"{menu_id}번 메뉴는 없어요\"}",
+     "choices": [
+      "3번 모카",
+      "3번 메뉴는 없다는 답",
+      "422 오류"
+     ],
+     "answer": 0,
+     "notes": [
+      "",
+      "`m[\"id\"] == menu_id`로 숫자와 글자를 비교할 때의 답이에요. 여기서는 양쪽이 글자예요.",
+      "422는 힌트에 맞게 바꾸지 못할 때 와요. 이 함수에는 힌트가 없어요."
+     ],
+     "explain": "양쪽이 글자 `\"3\"`이라 같아요. 다만 `/menus/abc`도 막지 못하니, `menu_id: int`로 숫자를 받는 편이 나아요.",
+     "page": 11
+    }
+   ]
+  },
+  {
+   "part": "422 읽기",
+   "questions": [
+    {
+     "id": "find-request",
+     "q": "응답에 이런 `detail`이 왔어요. 어떤 요청을 보냈을까요?",
+     "code": "{\"detail\":[{\"type\":\"int_parsing\",\n  \"loc\":[\"path\",\"order_id\"],\n  \"msg\":\"Input should be a valid integer, …\",\n  \"input\":\"seven\"}]}",
+     "choices": [
+      "`/orders?order_id=seven`",
+      "`/orders/seven`",
+      "`/orders/7?input=seven`"
+     ],
+     "answer": 1,
+     "notes": [
+      "쿼리로 보냈다면 `loc`의 첫 칸이 `query`예요.",
+      "",
+      "`input`은 쿼리 이름이 아니라 손님이 보낸 값을 적는 칸이에요. 7은 정수라 막히지도 않아요."
+     ],
+     "explain": "`loc`의 `path`는 경로에서 꺼냈다는 뜻이고, `input`은 그 자리에 온 글자예요. 경로의 `order_id` 자리에 `seven`이 왔어요.",
+     "page": 15
+    },
+    {
+     "id": "print-on-422",
+     "q": "`read_menu(menu_id: int)`의 첫 줄에 `print(\"불렸어요\")`를 넣었어요. `/menus/3`과 `/menus/abc`를 한 번씩 부르면 서버 터미널에 `불렸어요`가 몇 번 찍히나요?",
+     "choices": [
+      "한 번",
+      "두 번",
+      "한 번도 안 찍혀요"
+     ],
+     "answer": 0,
+     "notes": [
+      "",
+      "`abc`는 정수로 바꿀 수 없어서 함수까지 가지 못해요.",
+      "`3`은 정수로 바뀌어 함수가 불려요. `print`도 실행돼요."
+     ],
+     "explain": "422는 FastAPI가 함수를 부르기 전에 돌려줘요. 그래서 `/menus/3`에서만 찍혀요.",
+     "page": 14
+    }
+   ]
+  },
+  {
+   "part": "쿼리 매개변수",
+   "questions": [
+    {
+     "id": "default-number",
+     "q": "기본값을 4800으로 바꿨어요. 메뉴 가격은 4500, 5000, 5500, 4800원이에요. 쿼리 없이 `/menus`를 부르면 메뉴가 몇 개 오나요?",
+     "code": "@app.get(\"/menus\")\ndef read_menus(maxPrice: int = 4800):\n    return [m for m in menus if m[\"price\"] <= maxPrice]",
+     "choices": [
+      "4개",
+      "422라서 안 와요",
+      "2개"
+     ],
+     "answer": 2,
+     "notes": [
+      "기본값이 `None`이고 `None`이면 전체를 주는 코드일 때예요. 여기서는 4800으로 걸러요.",
+      "기본값이 없을 때의 답이에요. 기본값이 있으면 안 보내도 돼요.",
+      ""
+     ],
+     "explain": "안 보내면 `maxPrice`에 4800이 들어가요. 4500원 아메리카노와 4800원 녹차가 와요.",
+     "page": 20
+    },
+    {
+     "id": "less-than",
+     "q": "조건을 `<=`에서 `<`로 바꿨어요. 메뉴 가격은 아메리카노 4500, 라떼 5000, 모카 5500, 녹차 4800원이에요. `?maxPrice=4800`에 무엇이 오나요?",
+     "code": "return [m for m in menus if m[\"price\"] < maxPrice]",
+     "choices": [
+      "아메리카노와 녹차",
+      "아메리카노",
+      "녹차"
+     ],
+     "answer": 1,
+     "notes": [
+      "`<=`일 때의 답이에요. `<`는 딱 4800원인 녹차를 빼요.",
+      "",
+      "4800원과 같은 메뉴를 고르는 조건이 아니에요. 4800원보다 싼 메뉴를 골라요."
+     ],
+     "explain": "`4800 < 4800`은 False라 녹차가 빠지고 아메리카노만 남아요. '이하'로 거르려면 `<=`를 써요.",
+     "page": 19
+    }
+   ]
+  },
+  {
+   "part": "경로와 쿼리 나눠 쓰기",
+   "questions": [
+    {
+     "id": "design-address",
+     "q": "두 주소를 새로 만들어요. ㄱ은 12번 주문 하나 보기, ㄴ은 주문 목록에서 준비가 끝난 것만 보기예요. 어떻게 나누면 좋을까요?",
+     "choices": [
+      "ㄱ `/orders/12`, ㄴ `/orders?status=ready`",
+      "ㄱ `/orders?id=12`, ㄴ `/orders/ready`",
+      "ㄱ `/orders/12`, ㄴ `/orders/12/ready`"
+     ],
+     "answer": 0,
+     "notes": [
+      "",
+      "둘이 바뀌었어요. 하나를 가리키는 번호는 경로에, 목록을 거르는 조건은 쿼리에 둬요.",
+      "ㄴ은 12번 주문 하나가 아니라 목록 전체에서 골라요."
+     ],
+     "explain": "하나를 가리키면 경로, 고르는 조건이면 쿼리예요. 조건을 빼면 `/orders`로 전체 목록을 볼 수 있어요.",
+     "page": 22
+    },
+    {
+     "id": "docs-required",
+     "q": "아래 함수를 더하고 `/docs`를 열었어요. `status` 칸은 어떻게 보이나요?",
+     "code": "@app.get(\"/orders\")\ndef read_orders(status: str):\n    return []",
+     "choices": [
+      "`(path)`이고 `* required`가 붙어요",
+      "`(query)`이고 별표가 없어요",
+      "`(query)`이고 `* required`가 붙어요"
+     ],
+     "answer": 2,
+     "notes": [
+      "`/orders`에 `{status}` 칸이 없으니 경로가 아니에요.",
+      "별표가 없으려면 `= None` 같은 기본값이 있어야 해요.",
+      ""
+     ],
+     "explain": "주소에 없는 이름이라 쿼리, 기본값이 없어서 필수예요. 안 보내면 422가 와요.",
+     "page": 23
+    }
+   ]
+  },
+  {
+   "part": "자주 나는 오류와 함정",
+   "questions": [
+    {
+     "id": "name-pair",
+     "q": "아래 코드로 켠 서버에 `/tables/7`을 부르면 무엇이 오나요?",
+     "code": "@app.get(\"/tables/{table_id}\")\ndef read_table(tableId: int):\n    return {\"id\": tableId}",
+     "choices": [
+      "`{\"id\":7}`",
+      "422, `loc`은 `[\"path\",\"table_id\"]`",
+      "422, `loc`은 `[\"query\",\"tableId\"]`"
+     ],
+     "answer": 2,
+     "notes": [
+      "`table_id`와 `tableId`는 다른 이름이에요. 7이 함수에 들어가지 못해요.",
+      "7은 정수라 경로 값은 문제가 없어요. 빠졌다고 하는 쪽은 `tableId`예요.",
+      ""
+     ],
+     "explain": "주소에 `tableId`가 없으니 FastAPI는 쿼리에서 찾아요. `?tableId=`가 안 와서 빠졌다고 답해요.",
+     "page": 24
+    },
+    {
+     "id": "colon-query",
+     "q": "`=` 대신 `:`을 써서 `curl \"localhost:8000/menus?maxPrice:5000\"`을 보냈어요. 무엇이 오나요?",
+     "choices": [
+      "5000원 이하 메뉴 세 개",
+      "메뉴 네 개 전부",
+      "422 오류"
+     ],
+     "answer": 1,
+     "notes": [
+      "`=`이 없어서 `maxPrice`에 5000이 들어가지 않아요.",
+      "",
+      "`maxPrice`는 기본값이 있어서 안 온 것으로 보고 넘어가요."
+     ],
+     "explain": "`maxPrice:5000` 전체를 모르는 이름으로 읽고 버려요. `maxPrice`는 `None`이라 전체가 와요. 조건이 안 먹으면 쿼리를 한 글자씩 봐요.",
+     "page": 25
+    },
+    {
+     "id": "slash-one",
+     "q": "`curl localhost:8000/menus/3/`을 쳤더니 아무것도 안 나와요. `-i`를 붙이면 상태 줄에 무엇이 보이나요?",
+     "choices": [
+      "`307 Temporary Redirect`",
+      "`404 Not Found`",
+      "`200 OK`"
+     ],
+     "answer": 0,
+     "notes": [
+      "",
+      "404라면 `{\"detail\":\"Not Found\"}`가 나와서 빈 화면이 아니에요.",
+      "200이라면 모카가 나와요."
+     ],
+     "explain": "끝에 `/`가 붙어 데코레이터의 주소와 달라요. `location` 헤더가 `/menus/3`을 알려 주고, `-L`을 붙이면 따라가요.",
+     "page": 26
+    }
+   ]
+  },
+  {
+   "part": "실제 상황",
+   "questions": [
+    {
+     "id": "empty-list",
+     "q": "4강 끝 코드에 `?maxPrice=4000`을 보냈어요. 가장 싼 메뉴가 4500원이에요. 무엇이 오나요?",
+     "choices": [
+      "`404 Not Found`",
+      "`200 OK`와 `[]`",
+      "`200 OK`와 메뉴 네 개"
+     ],
+     "answer": 1,
+     "notes": [
+      "`/menus`에 맞는 함수가 있고 끝까지 실행돼요. 고른 메뉴가 없을 뿐이에요.",
+      "",
+      "전체가 오는 것은 `maxPrice`가 `None`일 때예요. 4000이 들어왔으니 걸러요."
+     ],
+     "explain": "조건에 맞는 메뉴가 없으면 빈 목록이에요. 화면에서는 목록이 비었는지 보고 안내 문구를 보여 줘요.",
+     "page": 28
+    },
+    {
+     "id": "ignored-bad-query",
+     "q": "4강 끝 코드에 `curl \"localhost:8000/menus/9?maxPrice=abc\"`를 보내면 무엇이 오나요?",
+     "choices": [
+      "422, `maxPrice`가 정수가 아니라는 답",
+      "메뉴 네 개 전부",
+      "`{\"message\":\"9번 메뉴는 없어요\"}`"
+     ],
+     "answer": 2,
+     "notes": [
+      "`maxPrice`를 검사하는 것은 그 이름을 받는 `read_menus`예요. 이 주소는 `read_menu`가 받아요.",
+      "`/menus/9`는 하나를 찾는 함수가 받아요. 목록을 주지 않아요.",
+      ""
+     ],
+     "explain": "`read_menu`는 `maxPrice`를 받지 않아서 값이 틀려도 검사하지 않고 버려요. 9번이 없다는 답만 와요.",
+     "page": 30
+    }
+   ]
+  }
+ ]
+}

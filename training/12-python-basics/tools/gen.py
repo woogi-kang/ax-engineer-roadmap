@@ -306,10 +306,10 @@ o.append(cursor(4, x=400, y=355))
 o.append(keys(4, 760, 770, "Shift+Enter", 26))
 o.append(cursor_off(5))
 o.append(p(f"position:absolute;left:1200px;top:462px;font-size:28px;font-weight:700;color:{GRAY}", "기억이 안 나면", bi("fade", 5)))
-for i, (a_, b_) in enumerate([("커널 .venv 고르기", "터미널과 Git 9강 · 25–27쪽"), ("변수 이름 규칙", "터미널과 Git 10강 · 24–26쪽"), ("자료형과 type()", "터미널과 Git 10강 · 27–28쪽")]):
+for i, (a_, b_) in enumerate([("커널 .venv 고르기", "터미널과 Git 10강 · 25–27쪽"), ("변수 이름 규칙", "터미널과 Git 11강 · 24–26쪽"), ("자료형과 type()", "터미널과 Git 11강 · 27–28쪽")]):
     o.append(f'<div{bi("fade", 5)} style="position:absolute;left:1200px;top:{520 + i * 84}px;width:624px;height:76px;display:flex;flex-direction:row;align-items:center;gap:20px;border-bottom:2px solid {LINE}">'
              + p(f"flex:1;font-size:28px;color:{INK}", e(a_)) + p(f"font-size:26px;font-weight:700;color:{GRAY};white-space:nowrap", e(b_)) + '</div>')
-W("ready", o, "터미널과 Git 9강에서 만든 hello-uv 폴더를 VS Code로 열고, 그 안에 basics.ipynb라는 새 노트북을 만들어요. 커널은 터미널과 Git 9강에서 고른 .venv예요. 셀에 코드를 적고 Shift+Enter를 누르면 실행되고 다음 셀로 내려가요. 터미널과 Git 10강에서 배운 변수 이름 규칙(스네이크 표기법)과 자료형을 그대로 써요. 기억이 안 나면 오른쪽에 적힌 쪽을 먼저 다시 봐요. 슬라이드의 셀 번호는 파트마다 [1]부터 다시 셌어요. 한 노트북에서 이어서 실행하면 번호가 계속 커져요.")
+W("ready", o, "터미널과 Git 10강에서 만든 hello-uv 폴더를 VS Code로 열고, 그 안에 basics.ipynb라는 새 노트북을 만들어요. 커널은 터미널과 Git 10강에서 고른 .venv예요. 셀에 코드를 적고 Shift+Enter를 누르면 실행되고 다음 셀로 내려가요. 터미널과 Git 11강에서 배운 변수 이름 규칙(스네이크 표기법)과 자료형을 그대로 써요. 기억이 안 나면 오른쪽에 적힌 쪽을 먼저 다시 봐요. 슬라이드의 셀 번호는 파트마다 [1]부터 다시 셌어요. 한 노트북에서 이어서 실행하면 번호가 계속 커져요.")
 
 # ---------- part 1: variables ----------
 EB1 = "1. 변수에 값 넣기"
@@ -333,7 +333,7 @@ o.append(var_box("box-age", "age", "", BX, BY, BL, BW, BH))
 o.append(f'<div id="v-age" data-build-in="fly order 2" data-from="tok-25" style="position:absolute;left:{BX + 3}px;top:{BY + 71}px;width:{BW - 6}px;height:{BH - 74}px;display:flex;align-items:center;justify-content:center">'
          + p(f"font-family:{MONO};font-size:{TS}px;font-weight:700;color:{INK}", "25") + '</div>')
 o.append(caption("수학의 '같다'와 뜻이 달라요. 25를 age라는 상자에 넣어요.", 3))
-W("assign", o, "등호 = 는 오른쪽 값을 왼쪽 이름에 넣으라는 명령이에요. 변수는 값에 붙인 이름이에요. age라는 이름의 상자에 25를 넣는다고 생각해요. 수학에서 = 는 양쪽이 같다는 뜻이지만 파이썬에서는 넣기라서 오른쪽에서 왼쪽으로 읽어요. 이름은 터미널과 Git 10강에서 정한 대로 스네이크 표기법으로 적어요. 이 셀은 넣기만 해서 출력이 없고, 실행 번호 [1]만 생겨요.", ("var", "변수에 값 넣기"))
+W("assign", o, "등호 = 는 오른쪽 값을 왼쪽 이름에 넣으라는 명령이에요. 변수는 값에 붙인 이름이에요. age라는 이름의 상자에 25를 넣는다고 생각해요. 수학에서 = 는 양쪽이 같다는 뜻이지만 파이썬에서는 넣기라서 오른쪽에서 왼쪽으로 읽어요. 이름은 터미널과 Git 11강에서 정한 대로 스네이크 표기법으로 적어요. 이 셀은 넣기만 해서 출력이 없고, 실행 번호 [1]만 생겨요.", ("var", "변수에 값 넣기"))
 
 o = [sec("show")] + head(EB1, "넣은 값은 두 가지 방법으로 봐요", BL)
 T = 300
@@ -382,8 +382,8 @@ LBY = UY + 160
 for k1, k2, lab, c, order in [(6, 9, "① 지금 값 26", BL, 1), (10, 13, "② 1을 더해 27", TEAL, 2), (0, 3, "③ 27을 넣어요", OR, 3)]:
     o.append(underline(order, ux(k1), ux(k2), UY + 138, c))
     o.append(p(f"position:absolute;left:{ux(k1):.0f}px;top:{LBY}px;font-size:32px;font-weight:700;color:{c};white-space:nowrap", lab, bi("fade", order)))
-o.append(caption("터미널과 Git 10강에서 실행한 x = x + 1도 같은 순서예요.", 4))
-W("update", o, "age = age + 1은 = 오른쪽을 먼저 계산하고 그 결과를 왼쪽에 넣어요. 수학이라면 말이 안 되는 식이에요. 1단계에서 지금 age에 든 26을 읽고, 2단계에서 1을 더해 27을 만들고, 3단계에서 그 27을 다시 age에 넣어요. 터미널과 Git 10강의 실행 번호 장에서 x = x + 1을 두 번 실행했을 때 11, 12로 바뀐 것도 같은 원리예요. 이 셀도 실행할 때마다 1씩 커져요.")
+o.append(caption("터미널과 Git 11강에서 실행한 x = x + 1도 같은 순서예요.", 4))
+W("update", o, "age = age + 1은 = 오른쪽을 먼저 계산하고 그 결과를 왼쪽에 넣어요. 수학이라면 말이 안 되는 식이에요. 1단계에서 지금 age에 든 26을 읽고, 2단계에서 1을 더해 27을 만들고, 3단계에서 그 27을 다시 age에 넣어요. 터미널과 Git 11강의 실행 번호 장에서 x = x + 1을 두 번 실행했을 때 11, 12로 바뀐 것도 같은 원리예요. 이 셀도 실행할 때마다 1씩 커져요.")
 
 o = [sec("last-line")] + head(EB1, "이름만 적으면 마지막 줄만 보여요", BL)
 T = 250
@@ -413,7 +413,7 @@ o.append(fix(96, 470, "Age", "age", 2, after=p(f"font-size:30px;font-weight:700;
 o.append(p(f"position:absolute;left:96px;top:640px;font-size:30px;font-weight:700;color:{INK}", "이럴 때도 같은 오류가 나요", bi("fade", 3)))
 o += rows(96, 700, 1728, [[txt("철자를 틀렸어요", INK, 30), code("agee", RED)], [txt("넣는 셀을 아직 실행하지 않았어요", INK, 30), txt("넣는 셀부터 실행", SUB, 28)],
                           [txt("Restart 뒤에 아래 셀만 실행했어요", INK, 30), txt("▷ Run All", SUB, 28, 700)]], [900, 780], 3, 76, step=0)
-W("name-err", o, "NameError는 파이썬이 모르는 이름을 썼다는 뜻이에요. 파이썬은 대문자와 소문자를 다른 글자로 봐서, age에 값을 넣었어도 Age는 모르는 이름이에요. 철자를 하나 틀려도 같은 오류가 나요. 터미널과 Git 10강에서 본 것처럼 Restart 뒤에 넣는 셀을 건너뛰고 아래 셀만 실행해도 나요. 그럴 땐 Run All로 위에서부터 다시 실행해요. 출력은 Traceback 위쪽 줄을 빼고 마지막 줄만 옮겼어요.")
+W("name-err", o, "NameError는 파이썬이 모르는 이름을 썼다는 뜻이에요. 파이썬은 대문자와 소문자를 다른 글자로 봐서, age에 값을 넣었어도 Age는 모르는 이름이에요. 철자를 하나 틀려도 같은 오류가 나요. 터미널과 Git 11강에서 본 것처럼 Restart 뒤에 넣는 셀을 건너뛰고 아래 셀만 실행해도 나요. 그럴 땐 Run All로 위에서부터 다시 실행해요. 출력은 Traceback 위쪽 줄을 빼고 마지막 줄만 옮겼어요.")
 
 # ---------- part 2: types ----------
 EBT = "2. 변수 타입"
@@ -427,8 +427,8 @@ for i, (t, d, c) in enumerate(TYPES4):
     o.append(lspot(i + 1, 96 + 85, T, 1100 - 85, 20 + LH * len(LT), T + 10 + i * LH, LH, bar=c))
     o.append(tag(tx(96, LT), ly(T, i), d, c, i + 1))
 o.append(lspot_off(5))
-o.append(caption("타입은 값의 종류예요. 터미널과 Git 10강에서 본 자료형과 같은 말이에요.", 5))
-W("types", o, "변수에 넣는 값에는 종류가 있고, 이 종류를 타입이라고 불러요. 터미널과 Git 10강의 27, 28쪽에서는 자료형이라는 말로 다섯 가지를 type()으로 확인했어요. 이번 챕터에서 계산과 비교에 쓰는 네 가지를 다시 봐요. 정수 int, 실수 float, 문자열 str, 불리언 bool이에요. 리스트는 2강에서 따로 배워요. 이 파트도 새 커널이라서 셀 번호가 [1]부터 시작해요. 출력은 hello-uv 커널에서 실제로 실행한 결과예요.", ("types", "변수 타입"))
+o.append(caption("타입은 값의 종류예요. 터미널과 Git 11강에서 본 자료형과 같은 말이에요.", 5))
+W("types", o, "변수에 넣는 값에는 종류가 있고, 이 종류를 타입이라고 불러요. 터미널과 Git 11강의 27, 28쪽에서는 자료형이라는 말로 다섯 가지를 type()으로 확인했어요. 이번 챕터에서 계산과 비교에 쓰는 네 가지를 다시 봐요. 정수 int, 실수 float, 문자열 str, 불리언 bool이에요. 리스트는 2강에서 따로 배워요. 이 파트도 새 커널이라서 셀 번호가 [1]부터 시작해요. 출력은 hello-uv 커널에서 실제로 실행한 결과예요.", ("types", "변수 타입"))
 
 o = [sec("type-follows")] + head(EBT, "타입은 이름이 아니라 값을 따라가요", TT)
 T = 340
@@ -680,7 +680,7 @@ o.append(f'<div{bi("rise", 1)} style="position:absolute;left:1060px;top:250px;di
          + p(f"font-family:{MONO};font-size:48px;font-weight:700;color:{INK};white-space:pre", "25 >= 20") + arrow(60) + f'<div id="tf-big">{tf("True", 52)}</div></div>')
 o.append(var_box("box-adult", "is_adult", "", 1060, 430, T3, 520, 280))
 o.append(f'<div data-build-in="fly order 2" data-from="tf-big" style="position:absolute;left:1063px;top:501px;width:514px;height:206px;display:flex;align-items:center;justify-content:center">{tf("True", 64)}</div>')
-o.append(p(f"position:absolute;left:96px;top:{T + cell_h({'lines': LBv, 'out': [1, 2]}) + 60:.0f}px;width:860px;font-size:30px;font-weight:700;line-height:1.5;color:{T3}", "True, False를 담는 이름은 is_로 시작하면<br>'~인가요?'로 읽혀요. 터미널과 Git 10강의 is_alive처럼요.", bi("fade", 3)))
+o.append(p(f"position:absolute;left:96px;top:{T + cell_h({'lines': LBv, 'out': [1, 2]}) + 60:.0f}px;width:860px;font-size:30px;font-weight:700;line-height:1.5;color:{T3}", "True, False를 담는 이름은 is_로 시작하면<br>'~인가요?'로 읽혀요. 터미널과 Git 11강의 is_alive처럼요.", bi("fade", 3)))
 o.append(caption("= 오른쪽을 먼저 계산한다는 규칙은 비교에서도 같아요.", 4))
 W("bool-var", o, "비교한 결과 True, False도 값이라서 변수에 넣을 수 있어요. is_adult = age >= 20은 1파트의 규칙대로 = 오른쪽을 먼저 계산해요. 25 >= 20은 True라서 is_adult에 True가 들어가요. type()으로 보면 bool이에요. True와 False를 담는 변수는 is_로 시작하면 '~인가요?'라고 읽혀서 뜻이 잘 보여요. age를 다시 25로 넣은 건 앞 장에서 30으로 바꿨기 때문이에요.")
 

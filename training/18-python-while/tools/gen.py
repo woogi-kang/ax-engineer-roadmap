@@ -364,7 +364,7 @@ ORDER.append("toc")
 
 # ---------- ready ----------
 o = [sec("ready")] + head("들어가기", "6강에서 이어서 해요", JP)
-done = [("hello-uv 노트북, 커널 .venv", "터미널과 Git 9강 · 25–27쪽"), ("+=, -=", "1강"), ("리스트, for, f-string, end=", "2강"), ("2차원 리스트 scores", "3강"), ("딕셔너리 stock[o] -= 1", "4강"), ("if, elif, else", "6강")]
+done = [("hello-uv 노트북, 커널 .venv", "터미널과 Git 10강 · 25–27쪽"), ("+=, -=", "1강"), ("리스트, for, f-string, end=", "2강"), ("2차원 리스트 scores", "3강"), ("딕셔너리 stock[o] -= 1", "4강"), ("if, elif, else", "6강")]
 for i, (a_, b_) in enumerate(done):
     o.append(f'<div{bi("rise", 1)}{DELAY(i * 90)} style="position:absolute;left:96px;top:{T0 + i * 108}px;width:880px;height:96px;display:flex;flex-direction:row;gap:24px;align-items:center;border-bottom:2px solid {LINE}">'
              + f'<x-icon name="CheckCircle" style="width:44px;height:44px;color:{GR}"></x-icon>'
@@ -378,7 +378,7 @@ steps_ = [p(f"font-size:32px;color:{INK}", "VS Code로 hello-uv 폴더 열기"),
 for i, inner in enumerate(steps_):
     o.append(f'<div{bi("rise", 2)}{DELAY(90 + i * 90)} style="position:absolute;left:1000px;top:{T0 + 108 + i * 120}px;width:824px;height:104px;display:flex;flex-direction:row;gap:20px;align-items:center">' + num(i + 1, JP, 40) + inner + '</div>')
 o.append(caption("기억이 안 나면 왼쪽에 적힌 챕터를 먼저 다시 봐요.", 3, 900))
-W("ready", o, "1강부터 쓰던 basics.ipynb를 열고 시작해요. 터미널과 Git 9강에서 만든 hello-uv 폴더를 VS Code로 열어요. 1강의 +=와 -=, 2강의 for와 f-string, print의 end, 3강의 2차원 리스트, 4강의 딕셔너리 값 바꾸기, 6강의 if를 그대로 써요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 셀 번호는 파트마다 [1]부터 다시 셌어요.")
+W("ready", o, "1강부터 쓰던 basics.ipynb를 열고 시작해요. 터미널과 Git 10강에서 만든 hello-uv 폴더를 VS Code로 열어요. 1강의 +=와 -=, 2강의 for와 f-string, print의 end, 3강의 2차원 리스트, 4강의 딕셔너리 값 바꾸기, 6강의 if를 그대로 써요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 셀 번호는 파트마다 [1]부터 다시 셌어요.")
 
 # ---------- part 1 ----------
 FS[0] = 38
@@ -595,7 +595,7 @@ for k, (lab, combo, col) in enumerate([("Windows", "Ctrl+C", WIN), ("Mac", "cont
     o.append(p(f"position:absolute;left:1300px;top:{708 + k * 96}px;width:140px;font-size:26px;font-weight:700;color:{col}", lab, bi("rise", 5)))
     o.append(keys(5, 1450, 694 + k * 96, combo, 26))
 o.append(caption("while 안에 조건을 바꾸는 줄이 있는지 먼저 봐요.", 5))
-W("w-inf", o, "while 안에서 조건의 값을 바꾸지 않으면 반복이 끝나지 않아요. 앞 장의 while에서 count += 1을 빼먹었어요. count가 계속 1이라 조건이 늘 True예요. 이걸 무한 반복이라고 해요. 노트북에서는 실행 중인 셀 왼쪽 버튼이 네모 정지 버튼으로 바뀌어요. 그 버튼이나 위쪽의 Interrupt를 누르면 멈추고 KeyboardInterrupt가 나와요. 터미널과 Git 9강처럼 터미널에서 uv run으로 실행했다면 Ctrl+C, Mac은 control+C를 눌러요. 출력이 너무 많으면 VS Code가 느려질 수 있으니 바로 멈춰요. 실제로 1초 만에 멈췄는데 1이 17만 줄 넘게 찍혔어요. 슬라이드에는 앞의 네 줄과 마지막 줄만 옮겼어요.")
+W("w-inf", o, "while 안에서 조건의 값을 바꾸지 않으면 반복이 끝나지 않아요. 앞 장의 while에서 count += 1을 빼먹었어요. count가 계속 1이라 조건이 늘 True예요. 이걸 무한 반복이라고 해요. 노트북에서는 실행 중인 셀 왼쪽 버튼이 네모 정지 버튼으로 바뀌어요. 그 버튼이나 위쪽의 Interrupt를 누르면 멈추고 KeyboardInterrupt가 나와요. 터미널과 Git 10강처럼 터미널에서 uv run으로 실행했다면 Ctrl+C, Mac은 control+C를 눌러요. 출력이 너무 많으면 VS Code가 느려질 수 있으니 바로 멈춰요. 실제로 1초 만에 멈췄는데 1이 17만 줄 넘게 찍혔어요. 슬라이드에는 앞의 네 줄과 마지막 줄만 옮겼어요.")
 
 FS[0] = 34
 o = [sec("w-vs")] + head(EB3, "for와 while은 이럴 때 써요", K3)

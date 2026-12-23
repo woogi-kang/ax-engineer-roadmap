@@ -139,7 +139,7 @@ o.append(why("구간을 어디로 보낼지는 내보내기 부품이 정해요.
 d.save("setup", o, "telemetry.py는 OpenTelemetry를 한 번 준비해요. OpenTelemetry는 구간과 추적을 만드는 표준 도구예요. 위의 MemoryExporter는 우리가 만든 내보내기 부품이에요. 끝난 구간을 받아 spans 목록에 모아 둬요. 아래 네 줄이 준비예요. TracerProvider를 만들고, 구간이 끝날 때마다 바로 exporter로 넘기는 SimpleSpanProcessor를 붙이고, 이 provider를 전체에 등록해요. 마지막 줄의 get_tracer로 구간을 열 도구를 받아요. 실무에서는 Jaeger나 Grafana로 보내는 부품을 하나 더 붙여요. 구간을 여는 코드는 그대로 둬요. MemoryExporter를 지우고 그 자리에 넣으면, 구간 나무를 찍는 show_trace가 spans 목록을 못 찾아서 멈춰요.", part=("p2", "구간 재기"))
 
 o = d.page("span_code", "2. 구간 재기", "with 블록 안에서 연 구간은 바깥 구간의 자식이 돼요")
-c = Code(96, 200, 1728, src("traced_rag.py", 24, 47), title="traced_rag.py", lang="py", fs=18, sid="span_code")
+c = Code(96, 200, 1728, src("traced_rag.py", 24, 50), title="traced_rag.py", lang="py", fs=17, sid="span_code")
 o.append(c.html())
 o.append(c.mark(1, 0, 'tracer.start_as_current_span("rag.answer")', TIME))
 o.append(c.tag(1, 0, "부모 구간", TIME))
@@ -150,7 +150,7 @@ o.append(c.tag(2, c.find('"embed"'), "자식 구간 넷", TIME))
 for n in ('"rows"', '"tokens.input"', '"tokens.output"', '"problems"'):
     i = c.find(n)
     o.append(c.under(3, i, c.lines[i].strip(), lt(TOK), width=3))
-d.save("span_code", o, "traced_rag.py의 answer는 RAG 5강의 answer를 그대로 두고 단계마다 with 블록으로 감쌌어요. 맨 바깥 with가 rag.answer 구간을 열어요. 그 안에서 연 embed, db.search, llm.generate, validate 구간은 저절로 rag.answer의 자식이 돼요. with 블록에 들어갈 때 구간이 시작하고, 나올 때 끝나요. 그래서 시간을 직접 빼서 셈할 필요가 없어요. validate 안의 parse는 답을 읽는 함수인데, 깨진 답의 오류 문장에서 답 글자를 빼요. 파란 밑줄은 구간에 값을 붙이는 set_attribute예요. 찾은 조각 수, 입력과 출력 토큰 수, 검사에서 나온 문제 수를 붙였어요. 오류 처리는 조금 뒤에 따로 봐요.")
+d.save("span_code", o, "traced_rag.py의 answer는 RAG 5강의 answer를 그대로 두고 단계마다 with 블록으로 감쌌어요. 맨 바깥 with가 rag.answer 구간을 열어요. 그 안에서 연 embed, db.search, llm.generate, validate 구간은 저절로 rag.answer의 자식이 돼요. with 블록에 들어갈 때 구간이 시작하고, 나올 때 끝나요. 그래서 시간을 직접 빼서 셈할 필요가 없어요. validate의 if는 5강에도 있는 줄이에요. 모델이 같은 글자를 되풀이하면 num_predict 500에서 잘리는데, 그 답은 읽지 않고 없음 문장으로 바꿔요. parse는 답을 읽는 함수인데, 깨진 답의 오류 문장에서 답 글자를 빼요. 파란 밑줄은 구간에 값을 붙이는 set_attribute예요. 찾은 조각 수, 입력과 출력 토큰 수, 검사에서 나온 문제 수를 붙였어요. 오류 처리는 조금 뒤에 따로 봐요.")
 
 o = d.page("tree", "2. 구간 재기", "모델 부르기가 4,143ms 중 4,103ms예요")
 rows = [("cmd", "uv run traced_rag.py")] + out_rows("\n".join(L[0:6]))
@@ -208,7 +208,7 @@ o.append(shake(1, "errterm"))
 o.append(t.mark(2, 1, "[오류] ResponseError", ERR))
 o.append(t.mark(3, 2, "168ms", TIME))
 o.append(t.mark(3, 3, "1ms", TIME))
-c = Code(96, 200 + t.h + 40, 1728, src("traced_rag.py", 50, 53), title="traced_rag.py", lang="py", fs=28, sid="error_span")
+c = Code(96, 200 + t.h + 40, 1728, src("traced_rag.py", 53, 56), title="traced_rag.py", lang="py", fs=28, sid="error_span")
 o.append(f'<div{rise(2)}>' + c.html() + '</div>')
 o.append(c.mark(2, 1, "root.record_exception(error)", ERR))
 o.append(c.mark(2, 2, "trace.StatusCode.ERROR", ERR))
@@ -236,7 +236,7 @@ d.save("no_try", o, "try/except가 없으면 어떻게 되는지 짧은 파일�
 # =====================================================================================================================
 o = d.page("record_code", "3. 요청 기록", "요청이 끝나면 JSON 한 줄을 파일 끝에 덧붙여요")
 c1 = Code(96, 200, 1728, src("traced_rag.py", 19, 23), title="traced_rag.py", lang="py", fs=20, sid="record_code")
-c2 = Code(96, 200 + c1.h + 20, 1728, src("traced_rag.py", 48, 59), title="traced_rag.py", lang="py", fs=20, sid="record_code")
+c2 = Code(96, 200 + c1.h + 20, 1728, src("traced_rag.py", 51, 62), title="traced_rag.py", lang="py", fs=20, sid="record_code")
 o += [c1.html(), c2.html()]
 o.append(c1.mark(1, 3, '"question_chars": len(question)', Q))
 o.append(c1.mark(1, 2, "uuid.uuid4().hex[:8]", SET))
@@ -309,7 +309,7 @@ o.append(t.mark(2, 2, "3,676ms", TIME))
 o.append(t.mark(3, 4, "trace ec1e64547ac0", SET))
 o.append(t.tag(3, len(t.rows) - 1, "확인 필요 줄은 이번엔 없어요", GRAY, size=32))
 o.append(caption(200 + t.h + 50, "로그로 몇 개가 왜 실패했는지 보고, 요청 번호로 그 하나를 자세히 봐요.", 4))
-d.save("analyze_out", o, "analyze.py를 돌리면 요청 3개 중 1개가 실패해서 실패율 33%예요. 가장 느린 요청은 4143ms, 가운데 값은 3676ms예요. 출력 토큰은 성공한 두 요청을 합쳐 63개예요. 실패한 요청은 요청 번호, 추적 번호, 까닭이 한 줄에 나와요. 2파트의 구간 나무 첫 줄에 같은 요청 번호가 찍혀 있으니 그 번호로 찾아가요. 추적 번호는 Jaeger 같은 추적 화면에서 찾을 때 써요. 검사에서 문제가 나온 요청이 있었다면 확인 필요 줄이 찍혔을 텐데, 이번에는 없었어요. 그런 요청은 RAG 7강처럼 평가 질문으로 옮기고, 다음 강의에서 그 평가를 자동으로 돌려요." + RUNN)
+d.save("analyze_out", o, "analyze.py를 돌리면 요청 3개 중 1개가 실패해서 실패율 33%예요. 가장 느린 요청은 4143ms, 가운데 값은 3676ms예요. 출력 토큰은 성공한 두 요청을 합쳐 63개예요. 실패한 요청은 요청 번호, 추적 번호, 까닭이 한 줄에 나와요. 2파트의 구간 나무 첫 줄에 같은 요청 번호가 찍혀 있으니 그 번호로 찾아가요. 추적 번호는 Jaeger 같은 추적 화면에서 찾을 때 써요. 검사에서 문제가 나온 요청이 있었다면 확인 필요 줄이 찍혔을 텐데, 이번에는 없었어요. M1 Max에서 2026년 12월 23일에 돌렸을 때는 와이파이 답에 sources라는 글자가 섞여서 확인 필요 줄이 하나 나왔어요. 그런 요청은 RAG 7강처럼 평가 질문으로 옮기고, 다음 강의에서 그 평가를 자동으로 돌려요." + RUNN)
 
 o = d.page("median", "4. 기록 읽기", "평균 2,664ms는 실제 손님이 기다린 시간과 멀어요")
 X0, SCL = 140, 1600 / 4500

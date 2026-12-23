@@ -1319,10 +1319,10 @@ rows_ = [["고치는 중", "파일을 고쳤지만 아직 커밋 전", "BEGIN �
          ["고친 것 버리기", kw("git restore 파일"), kw("ROLLBACK;")],
          ["다른 사람에게 보이는 때", kw("git push origin main") + " 뒤", kw("COMMIT;") + " 바로 뒤"],
          ["확정한 뒤 되돌리기", "커밋 기록이 남아 있어요", "기록이 없어요. 다시 UPDATE해요"]]
-tb, y0 = table(96, 220, ["", "Git (터미널과 Git 2, 7강)", "SQL 트랜잭션"], rows_, [470, 640, 618], "git-tb", size=30, rh=124, order=1, stagger=True)
+tb, y0 = table(96, 220, ["", "Git (터미널과 Git 2, 8강)", "SQL 트랜잭션"], rows_, [470, 640, 618], "git-tb", size=30, rh=124, order=1, stagger=True)
 o += tb
 o.append(f'<div{bi("fade", 5)} style="position:absolute;left:84px;top:{y0 + 4 * 124 + 6:.0f}px;width:1752px;height:{124 - 10}px;border:4px solid {RED};border-radius:12px"></div>')
-W("cmp-git", o, "터미널과 Git 2강과 7강에서 배운 Git과 나란히 놓아 봐요. 파일을 고쳤지만 커밋하기 전인 상태가 BEGIN 뒤에 UPDATE를 친 상태와 닮았어요. git commit이 COMMIT, git restore로 고친 것을 버리는 것이 ROLLBACK이에요. 다른 점도 있어요. Git은 git push를 해야 다른 사람에게 보이지만, 데이터베이스는 COMMIT하는 순간 다른 창에 보여요. 가장 큰 차이는 마지막 줄이에요. Git은 커밋 기록이 남아서 예전 커밋으로 돌아갈 수 있지만, 데이터베이스는 COMMIT한 뒤에 돌아갈 기록이 없어요. 원래 값을 알아서 다시 UPDATE해야 해요.", ("p5", "비교와 오류"))
+W("cmp-git", o, "터미널과 Git 2강과 8강에서 배운 Git과 나란히 놓아 봐요. 파일을 고쳤지만 커밋하기 전인 상태가 BEGIN 뒤에 UPDATE를 친 상태와 닮았어요. git commit이 COMMIT, git restore로 고친 것을 버리는 것이 ROLLBACK이에요. 다른 점도 있어요. Git은 git push를 해야 다른 사람에게 보이지만, 데이터베이스는 COMMIT하는 순간 다른 창에 보여요. 가장 큰 차이는 마지막 줄이에요. Git은 커밋 기록이 남아서 예전 커밋으로 돌아갈 수 있지만, 데이터베이스는 COMMIT한 뒤에 돌아갈 기록이 없어요. 원래 값을 알아서 다시 UPDATE해야 해요.", ("p5", "비교와 오류"))
 
 o = frame("x-warn", EB5, "BEGIN을 두 번 쳐도, BEGIN 없이 ROLLBACK해도 경고만 나와요", C5)
 L = P("begin2")

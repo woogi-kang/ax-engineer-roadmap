@@ -29,18 +29,18 @@ Every module shares the same workflow problem and architecture, branching by rol
 | 05 | `v0.5` | [`05-local-llm-serving/`](./05-local-llm-serving/) | 9 tests | VRAM & KV-cache capacity sizing, concurrency TTFT/TPOT SLA estimator, Build-vs-Buy TCO model |
 | 06 | `v0.6` | [`06-enterprise-rag/`](./06-enterprise-rag/) | 10 tests | 18-policy Hybrid Search (BM25 + sparse TF-IDF cosine + RRF), pre-retrieval ACL & effective-date filters, conflict-aware grounded abstention |
 | 07 | `v0.7` | [`07-agents-and-mcp/`](./07-agents-and-mcp/) | 9 tests | In-process MCP-style JSON-RPC 2.0 read-only harness (teaching subset), Tool Guard (allowlist, loop detection, step/cost budgets), human handoff |
-| 08 | `v0.8` | [`08-hitl-workflows/`](./08-hitl-workflows/) | 9 tests | SQLite Durable HITL engine, idempotency-key (`K1→B-71`) & crash recovery (`IN_PROGRESS` reconciliation), approval queue, optimistic versioning, compensating transactions |
+| 08 | `v0.8` | [`08-hitl-workflows/`](./08-hitl-workflows/) | 11 tests | SQLite Durable HITL engine, idempotency-key (`K1→B-71`) & crash recovery (`IN_PROGRESS` reconciliation), approval queue, optimistic versioning, compensating transactions |
 | 09 | `v0.9` | [`09-enterprise-security/`](./09-enterprise-security/) | 14 tests | AI Gateway: 5-type Korean PII redaction (incl. foreign RRN), prompt-injection blocking, URL-parsed dual-egress boundary, RBAC cache isolation, audit logging |
 | 10 | `v1.0` | [`10-llmops-operations/`](./10-llmops-operations/) | 13 tests | OTLP/JSON tracing (`resourceSpans`), explicit-denominator SLI/SLO, canary comparison, circuit breaker, automatic rollback & incident memo |
 
 ## Quickstart (Runs in Under 1 Minute — No API Keys or GPU Required)
 
-All 10 labs run with **Python 3.11+ standard library and `pytest` only** (zero third-party runtime dependencies). Lab 04 defaults to deterministic `mock` mode (with optional `ollama`, `openai`, `anthropic`, and `gemini` providers in `shared/providers.py`), so all **114 tests** run offline.
+All 10 labs run with **Python 3.11+ standard library and `pytest` only** (zero third-party runtime dependencies). Lab 04 defaults to deterministic `mock` mode (with optional `ollama`, `openai`, `anthropic`, and `gemini` providers in `shared/providers.py`), so all **116 tests** run offline.
 
 ```bash
 cd labs
 
-# 1) Verify all 10 reference solutions at once (114 tests)
+# 1) Verify all 10 reference solutions at once (116 tests)
 pytest
 
 # 2) Implement a lab yourself (starter mode: fill in TODOs to turn tests green)

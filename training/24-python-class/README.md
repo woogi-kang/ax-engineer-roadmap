@@ -27,7 +27,7 @@
 
 | 할 일 | 챕터 |
 | --- | :---: |
-| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 터미널과 Git 9, 10강 |
+| VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기 | 터미널과 Git 10, 11강 |
 | 변수, 타입, `type()` | 1강 |
 | 리스트, f-string, `for` | 2강 |
 | 딕셔너리 | 4강 |
@@ -61,14 +61,33 @@
 
 ### 함수에서 `__init__`으로
 
+8강의 함수로 붙이면 이렇게 적어요.
+
 ```python
-# 8강의 함수로 붙이기              # 틀 안의 __init__
-def setup(bread, flavor, price):    class Bread:
-    bread.flavor = flavor               def __init__(self, flavor, price):
-    bread.price = price                     self.flavor = flavor
-                                            self.price = price
+class Bread:
+    pass
+
+def setup(bread, flavor, price):
+    bread.flavor = flavor
+    bread.price = price
+
 a = Bread()
-setup(a, "팥", 1000)                a = Bread("팥", 1000)
+setup(a, "팥", 1000)
+print(a.flavor, a.price)
+# 팥 1000
+```
+
+같은 일을 틀 안의 `__init__`으로 옮기면 이렇게 돼요.
+
+```python
+class Bread:
+    def __init__(self, flavor, price):
+        self.flavor = flavor
+        self.price = price
+
+a = Bread("팥", 1000)
+print(a.flavor, a.price)
+# 팥 1000
 ```
 
 함수를 틀 안에 넣고 이름을 `__init__`으로 바꾸면, 찍을 때 파이썬이 저절로 불러요. 첫 칸 `bread`는 이름만 `self`로 바뀌었고, 파이썬이 방금 찍은 붕어빵을 넣어 줘요.
@@ -225,9 +244,11 @@ print(lee.name, lee.stamps)
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
 | `TypeError: Bread.__init__() missing 1 required positional argument: 'price'` | 찍을 때 재료가 모자라요 | `self` 뒤 칸 수만큼 재료를 넣어요 |
+| `TypeError: Bread.__init__() takes 3 positional arguments but 4 were given` | 재료를 하나 더 넣었어요. 3과 4는 `self`까지 센 수예요 | `self`를 뺀 칸 수만큼 재료를 넣어요 |
 | `TypeError: Bread.intro() takes 0 positional arguments but 1 was given` | 메서드에 `self`를 안 적었어요 | `def intro(self):` |
 | `TypeError: Bread() takes no arguments` | `_init_`, `__int__`처럼 이름이 틀렸어요 | 앞뒤 밑줄 두 개씩 `__init__` |
 | `AttributeError: 'Bread' object has no attribute 'flavor'` | 칸 이름 오타이거나 `__init__`에서 `self.`를 뺐어요 | `self.flavor = flavor` |
+| `AttributeError: 'Bread' object has no attribute 'intro'` | 틀에 메서드를 더했는데 그 전에 찍은 붕어빵을 썼어요 | 틀을 고쳤으면 `a = Bread("팥", 1000)`부터 다시 실행해요 |
 | `NameError: name 'flavor' is not defined` | 메서드 안에서 `self.flavor` 대신 `flavor`를 썼어요 | `self.flavor` |
 | `<__main__.Bread object at 0x...>` | 붕어빵을 통째로 print했어요. 오류는 아니에요 | 지금은 `a.flavor`로, 14강에서 `__str__` |
 | `TypeError: Bread.intro() missing 1 required positional argument: 'self'` | `a = Bread`처럼 괄호 없이 틀을 담았어요 | `Bread("팥", 1000)` |

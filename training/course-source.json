@@ -131,6 +131,13 @@
     "128-mixed-os-team": "2026-12-17",
     "129-python-errors-files": "2026-12-20",
     "130-http-rest": "2026-12-20",
+    "131-fastapi-first": "2026-12-21",
+    "132-fastapi-params": "2026-12-21",
+    "133-fastapi-body": "2026-12-21",
+    "134-fastapi-errors": "2026-12-21",
+    "135-fastapi-crud": "2026-12-21",
+    "136-fastapi-postgres": "2026-12-21",
+    "137-fastapi-frontend": "2026-12-21",
     "138-llm-how-it-works": "2026-12-21",
     "139-llm-first-call": "2026-12-21",
     "140-llm-conversation": "2026-12-21",
@@ -171,6 +178,7 @@
     "176-pytest": "2026-12-23",
     "177-auth-session": "2026-12-23",
     "178-retry-idempotency": "2026-12-23",
-    "179-classification-metrics": "2026-12-23"
+    "179-classification-metrics": "2026-12-23",
+    "188-git-conflicts": "2026-12-23"
   }
 }

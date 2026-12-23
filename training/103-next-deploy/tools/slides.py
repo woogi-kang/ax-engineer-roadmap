@@ -330,7 +330,7 @@ for k, (t, why_) in enumerate([(".env.local", "비밀 값 (.env*)"), (".next/", 
     o.append(chip(CX4, 590 + k * 80, t, MYC, fade(1), 22))
     o.append(p(f"position:absolute;left:{CX4 + 250}px;top:{598 + k * 80}px;font-size:24px;color:{SUB}", why_, fade(1)))
 o.append(why("GitHub에 올라간 코드가 배포의 출발점이에요. Vercel은 내 컴퓨터가 아니라 레포를 봐요", 3))
-W("push", o, "Vercel은 내 컴퓨터가 아니라 GitHub 레포에서 코드를 가져가요. 그래서 먼저 next-cafe를 GitHub에 올려요. git status로 보면 9강까지 만든 파일이 바뀌었거나 새로 생겼어요. 9강의 .env.example은 목록에 있고 .env.local, .next, node_modules는 없어요. git check-ignore -v로 물어보면 create-next-app이 만든 .gitignore의 .env*, /.next/, /node_modules 줄 때문이라고 알려 줘요. 비밀 값과 build 결과물, 설치한 패키지는 올리지 않아요. 9강에서 .gitignore에 더한 !.env.example 줄 덕분에 변수 이름만 적힌 .env.example은 올라가요. 그다음은 터미널과 Git 2강과 11강에서 배운 순서예요. git add로 파일과 폴더를 담고 commit한 뒤, gh repo create로 레포를 만들고 git push origin main으로 올려요. 레포는 수업처럼 public으로 만들었어요. Vercel 무료 요금제(Hobby)는 개인 계정의 레포를 연결할 수 있어요." + " git status와 git check-ignore 줄은 실제 출력이에요. 아래 네 명령은 터미널과 Git 11강에서 본 출력이라 줄였어요. git status의 새 파일 줄(??)은 .env.example만 남기고 한 줄로 줄였어요.")
+W("push", o, "Vercel은 내 컴퓨터가 아니라 GitHub 레포에서 코드를 가져가요. 그래서 먼저 next-cafe를 GitHub에 올려요. git status로 보면 9강까지 만든 파일이 바뀌었거나 새로 생겼어요. 9강의 .env.example은 목록에 있고 .env.local, .next, node_modules는 없어요. git check-ignore -v로 물어보면 create-next-app이 만든 .gitignore의 .env*, /.next/, /node_modules 줄 때문이라고 알려 줘요. 비밀 값과 build 결과물, 설치한 패키지는 올리지 않아요. 9강에서 .gitignore에 더한 !.env.example 줄 덕분에 변수 이름만 적힌 .env.example은 올라가요. 그다음은 터미널과 Git 2강과 12강에서 배운 순서예요. git add로 파일과 폴더를 담고 commit한 뒤, gh repo create로 레포를 만들고 git push origin main으로 올려요. 레포는 수업처럼 public으로 만들었어요. Vercel 무료 요금제(Hobby)는 개인 계정의 레포를 연결할 수 있어요." + " git status와 git check-ignore 줄은 실제 출력이에요. 아래 네 명령은 터미널과 Git 12강에서 본 출력이라 줄였어요. git status의 새 파일 줄(??)은 .env.example만 남기고 한 줄로 줄였어요.")
 
 # Import
 o = [sec("import")] + head(P4, "Vercel에서 GitHub 레포를 골라 Import해요")
@@ -438,7 +438,7 @@ side = "".join(p(f"height:52px;padding-left:20px;border-radius:8px;font-family:{
                for t in ("General", "Domains", "Environment Variables", "Git", "Deployment Protection"))
 form = p(f"font-family:{SANS};font-size:34px;font-weight:900;color:{VBLK}", "Environment Variables")
 for k, (key, val) in enumerate(ENVV):
-    form += f'<div style="display:flex;flex-direction:row;gap:16px;margin-top:{30 if k == 0 else 14}px">' + vfield("Key" if k == 0 else "", key, 300, tid=f"ek{k}", fs=19) + vfield("Value" if k == 0 else "", val, 560, tid=f"ev{k}", fs=15) + '</div>'
+    form += f'<div style="display:flex;flex-direction:row;gap:16px;margin-top:{30 if k == 0 else 14}px">' + vfield("Name" if k == 0 else "", key, 300, tid=f"ek{k}", fs=19) + vfield("Value" if k == 0 else "", val, 560, tid=f"ev{k}", fs=15) + '</div>'
 form += (p(f"margin-top:26px;font-family:{SANS};font-size:20px;font-weight:700;color:#666666", "Environments")
          + '<div style="display:flex;flex-direction:row;gap:30px;margin-top:10px">' + "".join(p(f"font-family:{SANS};font-size:22px;color:{VBLK}", f'<span style="display:inline-block;width:24px;height:24px;border-radius:5px;background:{VBLK};color:#FFFFFF;font-size:18px;line-height:24px;text-align:center;margin-right:10px">✓</span>{t}') for t in ("Production", "Preview", "Development")) + '</div>'
          + '<div style="margin-top:34px;width:160px">' + vbtn("Save", ' id="sv"', True, 160) + '</div>')
@@ -456,7 +456,7 @@ o.append(f'<div{rise(4)} style="position:absolute;left:{RX}px;top:250px;width:41
 o.append(cursor(5, RX + 200, 250 + 56 + 28))
 o.append(card(RX, 500, 414, 300, p(f"font-size:26px;font-weight:700;line-height:1.5;color:{INK};word-break:keep-all", "환경 변수는 새 배포부터 적용돼요")
               + p(f"margin-top:12px;font-size:24px;line-height:1.5;color:{SUB};word-break:keep-all", "저장만 하면 실패한 배포는 그대로예요. 한 번 다시 배포해요"), 6, VER))
-W("envvar", o, "프로젝트의 Settings에서 Environment Variables를 열어요. Key에는 코드에 적은 이름 그대로 MENU_API_URL, Value에는 menus.json이 있는 주소의 앞부분을 넣어요. 코드가 뒤에 /api/menus.json을 붙이니 끝에 /를 붙이지 않아요. " + ("9강에서 만든 NEXT_PUBLIC_SHOP_PHONE도 같이 넣어요. " if len(ENVV) > 1 else "") + "환경은 Production, Preview, Development 셋 다 골라 두고 Save를 눌러요. 공식 문서는 환경 변수를 바꾸면 새 배포부터 적용된다고 해요. 그래서 Deployments에서 실패한 배포 옆의 점 세 개를 눌러 Redeploy해요." + VDRAW)
+W("envvar", o, "프로젝트의 Settings에서 Environment Variables를 열어요. Name에는 코드에 적은 이름 그대로 MENU_API_URL, Value에는 menus.json이 있는 주소의 앞부분을 넣어요. 코드가 뒤에 /api/menus.json을 붙이니 끝에 /를 붙이지 않아요. " + ("9강에서 만든 NEXT_PUBLIC_SHOP_PHONE도 같이 넣어요. " if len(ENVV) > 1 else "") + "환경은 Production, Preview, Development 셋 다 골라 두고 Save를 눌러요. 공식 문서는 환경 변수를 바꾸면 새 배포부터 적용된다고 해요. 그래서 Deployments에서 실패한 배포 옆의 점 세 개를 눌러 Redeploy해요." + VDRAW)
 
 # build log, success
 o = [sec("vlog")] + head(P4, "다시 배포하면 Vercel이 npm install과 npm run build를 끝까지 쳐요")

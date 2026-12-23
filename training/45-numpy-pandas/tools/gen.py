@@ -385,16 +385,16 @@ LHt = FT * 1.55
 o.append(box(1, 96 + 34 - 10, TT_ + 26 + 5 * LHt - 4, FT * 0.6 * 17 + 20, 2 * LHt + 8, "#F2C46D", 4, 10))
 o.append(tag(96 + 34 + FT * 0.6 * 17 + 40, TT_ + 26 + 6 * LHt, "pandas 안에서 숫자 계산은 numpy가 맡아요", "#B26A00", 1, 26))
 o.append(box(2, 96 + 34 - 10, TT_ + 26 + 11 * LHt - 4, FT * 0.6 * 20 + 20, LHt + 8, "#9FD6F2", 4, 10))
-o.append(tag(96 + 34 + FT * 0.6 * 20 + 40, TT_ + 26 + 11.5 * LHt, "노트북 커널 (터미널과 Git 10강)", BL, 2, 26))
+o.append(tag(96 + 34 + FT * 0.6 * 20 + 40, TT_ + 26 + 11.5 * LHt, "노트북 커널 (터미널과 Git 11강)", BL, 2, 26))
 steps_ = [p(f"font-size:30px;color:{INK}", "VS Code로 ml-basics 폴더 열기"),
           p(f"font-size:30px;color:{INK}", "새 파일") + p(f"font-family:{MONO};font-size:28px;font-weight:700;color:{JP}", NB) + p(f"font-size:30px;color:{INK}", "만들기"),
           p(f"font-size:30px;color:{INK}", "오른쪽 위 커널에서 .venv 고르기"),
           p(f"font-size:30px;color:{INK}", "셀에 적고") + kbd("Shift+Enter", 24) + p(f"font-size:30px;color:{INK}", "로 실행")]
-o.append(p(f"position:absolute;left:1180px;top:226px;font-size:32px;font-weight:700;color:{JP}", "노트북 열기 (터미널과 Git 10강)", rise(3)))
+o.append(p(f"position:absolute;left:1180px;top:226px;font-size:32px;font-weight:700;color:{JP}", "노트북 열기 (터미널과 Git 11강)", rise(3)))
 for i, inner in enumerate(steps_):
     o.append(f'<div data-build-in="rise order 3"{DELAY(90 + i * 90)} style="position:absolute;left:1180px;top:{300 + i * 128}px;width:660px;height:110px;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:14px;border-bottom:2px solid {LINE}">' + num(i + 1, JP, 34) + inner + '</div>')
-o.append(caption("pip install은 쓰지 않아요. 터미널과 Git 9강처럼 uv add로 넣어요.", 880, 4))
-W("setup", o, "터미널과 Git 9강에서 배운 uv로 새 프로젝트 ml-basics를 만들고 numpy와 pandas를 넣어요. uv init 뒤의 --no-package는 노트북만 쓰는 이 프로젝트를 main.py 하나짜리 기본 모양으로 만들어요. uv 0.12부터는 이 옵션 없이 치면 main.py 대신 src 폴더가 생겨요. uv add 한 줄에 패키지 두 개를 띄어 적으면 같이 들어가요. pandas는 안에서 numpy로 숫자를 계산해서, pandas만 적어도 numpy가 따라 들어와요. 오늘은 numpy도 직접 쓰니까 이름을 같이 적었어요. 노트북을 쓰려고 터미널과 Git 10강처럼 ipykernel을 dev로 넣고, VS Code에서 pandas.ipynb를 만든 뒤 커널을 .venv로 골라요. 출력 가운데 줄은 줄였어요. 버전 숫자는 실행한 날에 따라 달라요." + REAL)
+o.append(caption("pip install은 쓰지 않아요. 터미널과 Git 10강처럼 uv add로 넣어요.", 880, 4))
+W("setup", o, "터미널과 Git 10강에서 배운 uv로 새 프로젝트 ml-basics를 만들고 numpy와 pandas를 넣어요. uv init 뒤의 --no-package는 노트북만 쓰는 이 프로젝트를 main.py 하나짜리 기본 모양으로 만들어요. uv 0.12부터는 이 옵션 없이 치면 main.py 대신 src 폴더가 생겨요. uv add 한 줄에 패키지 두 개를 띄어 적으면 같이 들어가요. pandas는 안에서 numpy로 숫자를 계산해서, pandas만 적어도 numpy가 따라 들어와요. 오늘은 numpy도 직접 쓰니까 이름을 같이 적었어요. 노트북을 쓰려고 터미널과 Git 11강처럼 ipykernel을 dev로 넣고, VS Code에서 pandas.ipynb를 만든 뒤 커널을 .venv로 골라요. 출력 가운데 줄은 줄였어요. 버전 숫자는 실행한 날에 따라 달라요." + REAL)
 
 # ---------- part 1 ----------
 o = [sec("why")] + head(EB1, "리스트로는 식비 합계 하나에 다섯 줄을 써요", K1)
@@ -575,7 +575,7 @@ o.append(box(2, dfx(TX0, 50, SW, 0), TY0 - 2, sum(SW) + 24, RH + 2, K3, 4, 8))
 o.append(tag(96 + 87 + 20, cbot(T, 9) + 50, "키 → 열 이름, 값 리스트 → 그 열의 12칸", K3, 2, 28, lead=False))
 o.append(box(3, TX0 - 6, dfy(TY0, RH, 0), 64, 12 * RH, OR, 4, 8))
 o.append(tag(96 + 87 + 20, cbot(T, 9) + 110, "왼쪽 0~11은 pandas가 붙인 행 번호(index)", OR, 3, 28, lead=False))
-o.append(tag(cx(96, "spend") + 30, ly(T, 8), "마지막 줄 이름은 표로 보여 줘요 (터미널과 Git 10강)", GRAY, 4, 26))
+o.append(tag(cx(96, "spend") + 30, ly(T, 8), "마지막 줄 이름은 표로 보여 줘요 (터미널과 Git 11강)", GRAY, 4, 26))
 W("d-make", o, "pd.DataFrame에 딕셔너리를 넣으면 키가 열 이름, 값 리스트가 그 열의 칸이 돼요. 파이썬 프로그래밍 4강에서 배운 딕셔너리 모양 그대로예요. day, shop, category, amount 네 키가 위쪽 머리글이 됐어요. 리스트 길이가 모두 12라서 행도 12개예요. 길이가 다르면 오류가 나요. 왼쪽 0부터 11은 pandas가 붙인 행 번호이고 index라고 불러요. 셀 마지막 줄에 spend만 적으면 VS Code가 표로 그려 줘요. 수업 코드는 shops와 categories를 두 번 적었는데 한 번만 적어도 돼요." + REAL, ("p3", "pandas 표 고르기"))
 
 o = [sec("d-look")] + head(EB3, "shape로 크기를, head로 앞 몇 줄만 봐요", K3)

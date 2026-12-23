@@ -297,8 +297,8 @@ o.append(keys(4, 1380, 380, "Shift+Enter"))
 o.append(f'<div data-build-in="cursor-off order 5" style="position:absolute;left:0;top:0;width:1px;height:1px"></div>')
 o.append(hair(96, 840, 1728))
 o.append(p(f"position:absolute;left:96px;top:868px;width:1728px;font-size:28px;line-height:1.6;color:{SUB}",
-           "기억이 안 나면 먼저 다시 봐요. &#160;노트북과 커널 <b style='color:" + INK + "'>터미널과 Git 9강 · 25–27쪽</b> &#160;·&#160; f-string, 리스트, for <b style='color:" + INK + "'>2강</b> &#160;·&#160; in, 2차원 리스트 <b style='color:" + INK + "'>3강</b>"))
-W("ready", o, "터미널과 Git 9강에서 만든 hello-uv 폴더를 열고 1~3강에서 쓰던 basics.ipynb에 이어서 적어요. 오른쪽 위 커널이 .venv인지 꼭 봐요. 2강의 f-string과 리스트, 튜플, for, 3강의 in을 그대로 써요. 셀 번호는 파트마다 [1]부터 다시 셌어요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요.")
+           "기억이 안 나면 먼저 다시 봐요. &#160;노트북과 커널 <b style='color:" + INK + "'>터미널과 Git 10강 · 25–27쪽</b> &#160;·&#160; f-string, 리스트, for <b style='color:" + INK + "'>2강</b> &#160;·&#160; in, 2차원 리스트 <b style='color:" + INK + "'>3강</b>"))
+W("ready", o, "터미널과 Git 10강에서 만든 hello-uv 폴더를 열고 1~3강에서 쓰던 basics.ipynb에 이어서 적어요. 오른쪽 위 커널이 .venv인지 꼭 봐요. 2강의 f-string과 리스트, 튜플, for, 3강의 in을 그대로 써요. 셀 번호는 파트마다 [1]부터 다시 셌어요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요.")
 
 # =====================================================================
 # part 1: make and read

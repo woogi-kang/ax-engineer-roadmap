@@ -244,9 +244,9 @@
     "TypeError: Bread.intro() missing 1 required positional argument: 'self'"
    ],
    "err": true,
-   "page": 21,
-   "title": "틀 안의 함수가 메서드예요",
-   "part": "4. 메서드"
+   "page": 32,
+   "title": "괄호 없이 틀을 담으면",
+   "part": "정리"
   },
   {
    "id": "r5c7",

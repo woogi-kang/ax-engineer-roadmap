@@ -1,0 +1,334 @@
+{
+ "parts": [
+  {
+   "part": "왜 본문으로 받나요",
+   "questions": [
+    {
+     "id": "query-wins",
+     "q": "쿼리로 받는 `create_order(menuId: int, qty: int = 1)`에 주소와 본문을 다르게 적어 보냈어요. 무엇이 주문되나요?",
+     "code": "curl -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 4, \"qty\": 5}' \"localhost:8000/orders?menuId=1&qty=2\"",
+     "choices": [
+      "메뉴 4번 5잔",
+      "메뉴 1번 2잔",
+      "두 값이 달라서 422"
+     ],
+     "answer": 1,
+     "notes": [
+      "이 함수는 본문을 읽지 않아요. `int` 매개변수는 주소의 쿼리에서 찾아요.",
+      "",
+      "둘을 견주어 보는 코드는 없어요. 쿼리에 필요한 값이 다 있어서 그대로 통과해요."
+     ],
+     "explain": "서버를 켜고 보내면 200과 `\"menuId\":1,\"qty\":2`가 와요. 본문은 아무도 읽지 않아서 오류도 나지 않아요.",
+     "page": 5
+    },
+    {
+     "id": "phone-in-url",
+     "q": "예약 요청을 `POST /reservations?phone=010-0000-0000`으로 받았더니 200이 왔어요. 그래도 전화번호를 본문으로 옮기는 까닭은 무엇인가요?",
+     "choices": [
+      "쿼리에는 숫자만 담을 수 있어서요",
+      "POST는 쿼리를 읽지 못해서요",
+      "서버 기록에 전화번호가 그대로 남아서요"
+     ],
+     "answer": 2,
+     "notes": [
+      "쿼리에도 글자를 담을 수 있어요. 이 요청도 200으로 들어갔어요.",
+      "POST도 쿼리를 읽어요. 그래서 4쪽의 주문도 만들어졌어요.",
+      ""
+     ],
+     "explain": "서버는 요청마다 주소를 한 줄로 찍어요. 본문에 담으면 기록에는 `POST /reservations`만 남아요.",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "part": "BaseModel로 본문 받기",
+   "questions": [
+    {
+     "id": "table-no",
+     "q": "`OrderIn`에 기본값 없이 `tableNo: int`를 더했어요. 손님이 `{\"menuId\": 1, \"qty\": 2, \"table_no\": 7}`을 보내면 어떻게 되나요?",
+     "choices": [
+      "422, `\"loc\":[\"body\",\"tableNo\"]`",
+      "422, `\"loc\":[\"body\",\"table_no\"]`",
+      "200, tableNo는 7"
+     ],
+     "answer": 0,
+     "notes": [
+      "",
+      "`loc`에는 모델이 찾던 칸 이름이 적혀요. 모르는 칸 `table_no`는 오류 없이 버려져요.",
+      "밑줄 이름을 대문자 이름으로 바꿔 주지 않아요. 글자 그대로 같아야 해요."
+     ],
+     "explain": "`tableNo`가 없으니 `missing`이에요. 손님이 `tableNo`로 보내거나, 서로 정한 이름으로 모델을 맞춰요.",
+     "page": 9
+    },
+    {
+     "id": "memo-param",
+     "q": "메모도 받으려고 `def create_order(order: OrderIn, memo: str):`로 바꿨어요. 본문에 `\"memo\": \"얼음 적게\"`를 넣어 보내면 어떻게 되나요?",
+     "choices": [
+      "memo에 얼음 적게가 들어와요",
+      "422, body에 memo가 없다고 해요",
+      "422, query에 memo가 없다고 해요"
+     ],
+     "answer": 2,
+     "notes": [
+      "`memo`의 타입은 모델이 아니라 `str`이에요. FastAPI는 이런 매개변수를 본문에서 찾지 않아요.",
+      "본문에는 `memo`가 있어요. FastAPI가 다른 곳에서 찾고 있어요.",
+      ""
+     ],
+     "explain": "`\"loc\":[\"query\",\"memo\"]`가 와요. 본문으로 받을 칸은 `OrderIn` 안에 적어요.",
+     "page": 10
+    }
+   ]
+  },
+  {
+   "part": "기본값과 Field",
+   "questions": [
+    {
+     "id": "field-no-default",
+     "q": "`qty: int = Field(ge=1, le=10)`처럼 `default=1`을 지웠어요. `{\"menuId\": 4}`를 보내면 어떻게 되나요?",
+     "choices": [
+      "422 missing이에요",
+      "가장 작은 값인 1잔으로 받아요",
+      "422 greater_than_equal이에요"
+     ],
+     "answer": 0,
+     "notes": [
+      "",
+      "`ge=1`은 받은 값을 검사하는 조건이에요. 빈칸을 채워 주지 않아요.",
+      "범위 검사는 값이 있을 때 해요. 지금은 칸이 아예 없어요."
+     ],
+     "explain": "기본값이 없으면 꼭 보내야 하는 칸이에요. 빼도 되게 하는 것은 `default`뿐이에요.",
+     "page": 16
+    },
+    {
+     "id": "last-id",
+     "q": "서버를 새로 켜고 `qty`를 3, 11, 10, 0으로 네 번 보낸 뒤, `qty` 없이 한 번 더 보냈어요. 마지막 주문의 id는 몇인가요?",
+     "choices": [
+      "5",
+      "3",
+      "2"
+     ],
+     "answer": 1,
+     "notes": [
+      "막힌 요청은 함수까지 오지 않아서 번호를 쓰지 않아요.",
+      "",
+      "`le=10`은 10도 받아요. 3잔과 10잔 주문이 이미 쌓여 있어요."
+     ],
+     "explain": "3잔과 10잔이 1번과 2번이에요. 11과 0은 막히고, `qty`를 뺀 주문은 1잔으로 들어가 3번이 돼요.",
+     "page": 17
+    }
+   ]
+  },
+  {
+   "part": "422 읽기",
+   "questions": [
+    {
+     "id": "two-errors",
+     "q": "`{\"qty\": 50}`을 보냈어요. 422의 `detail`에는 무엇이 들어 있나요?",
+     "choices": [
+      "`menuId`의 missing 하나",
+      "`qty`의 less_than_equal 하나",
+      "`menuId`의 missing과 `qty`의 less_than_equal 둘"
+     ],
+     "answer": 2,
+     "notes": [
+      "첫 오류에서 멈추지 않아요. 나머지 칸도 끝까지 검사해요.",
+      "`menuId`는 기본값이 없어요. 빠진 것도 따로 적혀요.",
+      ""
+     ],
+     "explain": "`detail`은 막힌 칸마다 하나씩 든 목록이에요. 한 번에 두 곳을 다 고칠 수 있어요.",
+     "page": 18
+    },
+    {
+     "id": "string-eleven",
+     "q": "`{\"menuId\": 1, \"qty\": \"11\"}`처럼 11을 따옴표로 감싸 보내면 `type`은 무엇인가요?",
+     "choices": [
+      "`int_parsing`",
+      "`less_than_equal`",
+      "오류 없이 11잔으로 받아요"
+     ],
+     "answer": 1,
+     "notes": [
+      "`\"11\"`은 숫자로 바꿀 수 있는 글자예요. `int_parsing`은 `\"두 잔\"`처럼 못 바꿀 때 나와요.",
+      "",
+      "숫자로 바꾼 뒤에 범위도 봐요. 11은 10보다 커요."
+     ],
+     "explain": "먼저 11로 바꾸고 범위를 검사해요. `input`에는 보낸 그대로 `\"11\"`이 적혀요.",
+     "page": 21
+    },
+    {
+     "id": "trailing-comma",
+     "q": "본문을 `{\"menuId\": 1, \"qty\": 2,}`로 보냈어요. 맨 끝에 쉼표가 하나 더 있어요. 무엇이 오나요?",
+     "choices": [
+      "`json_invalid`",
+      "`missing`",
+      "200, 쉼표는 무시해요"
+     ],
+     "answer": 0,
+     "notes": [
+      "",
+      "칸 검사까지 가지 못했어요. JSON을 읽는 데서 먼저 막혀요.",
+      "파이썬 딕셔너리는 끝 쉼표를 봐주지만 JSON은 틀린 모양이에요."
+     ],
+     "explain": "`ctx`의 `error`에 `Illegal trailing comma before end of object`가 적혀요. 끝 쉼표를 지우면 돼요.",
+     "page": 19
+    }
+   ]
+  },
+  {
+   "part": "/docs에서 본문 보기",
+   "questions": [
+    {
+     "id": "required-list",
+     "q": "`OrderIn`에 `memo: str`과 `size: str = \"M\"`을 더했어요. `openapi.json`의 `required`에는 무엇이 적히나요?",
+     "choices": [
+      "`menuId`만",
+      "`menuId`, `memo`, `size`",
+      "`menuId`, `memo`"
+     ],
+     "answer": 2,
+     "notes": [
+      "`memo`에도 기본값이 없어요. 꼭 보내야 하는 칸이에요.",
+      "`size`에는 기본값 `\"M\"`이 있어요. 빼도 돼서 `required`에 없어요.",
+      ""
+     ],
+     "explain": "기본값이 없는 칸만 `required`에 들어가요. `qty`와 `size`는 `default` 값이 따로 적혀요.",
+     "page": 23
+    },
+    {
+     "id": "docs-limit",
+     "q": "한 번에 20잔까지 받으려고 `le=10`을 `le=20`으로 고쳐 저장했어요. `/docs`의 최댓값은 어떻게 하나요?",
+     "choices": [
+      "새로 고치면 20으로 바뀌어 있어요",
+      "`openapi.json`을 열어 20으로 고쳐요",
+      "`create_order`의 설명을 고쳐요"
+     ],
+     "answer": 0,
+     "notes": [
+      "",
+      "그 파일은 폴더에 없어요. 요청이 올 때 서버가 클래스에서 만들어 보내요.",
+      "함수에는 잔 수 범위가 적혀 있지 않아요. 범위는 `OrderIn`에만 있어요."
+     ],
+     "explain": "`openapi.json`의 `maximum`이 20으로 나와요. 검사와 문서가 같은 클래스에서 나와서 한 곳만 고치면 돼요.",
+     "page": 23
+    }
+   ]
+  },
+  {
+   "part": "fetch와 앞 강의 비교",
+   "questions": [
+    {
+     "id": "fetch-no-header",
+     "q": "2강 `fetch` 코드에서 `headers` 줄을 지우고 `body: JSON.stringify({ menuId: 3, qty: 1 })`은 그대로 뒀어요. 무엇이 오나요?",
+     "choices": [
+      "200, 본문이 JSON 모양이라 괜찮아요",
+      "422 `model_attributes_type`",
+      "422 `json_invalid`"
+     ],
+     "answer": 1,
+     "notes": [
+      "모양이 맞아도 JSON이라고 알려 주지 않으면 FastAPI는 글자 한 줄로 봐요.",
+      "",
+      "JSON으로 읽다가 틀린 게 아니에요. 아예 JSON으로 읽지 않았어요."
+     ],
+     "explain": "curl에서 `-H`를 뺐을 때와 같아요. `Content-Type: application/json`이 있어야 본문을 JSON으로 읽어요.",
+     "page": 24
+    },
+    {
+     "id": "fetch-catch",
+     "q": "`try` 안에서 `fetch`로 `qty: 0` 주문을 보내고 다음 줄에서 `console.log(\"응답\", res.status)`를 해요. `catch`에서는 `실패`를 찍어요. 무엇이 찍히나요?",
+     "choices": [
+      "`실패`",
+      "아무것도 안 찍혀요",
+      "`응답 422`"
+     ],
+     "answer": 2,
+     "notes": [
+      "`fetch`는 서버가 답을 주면 번호가 무엇이든 오류를 던지지 않아요.",
+      "응답은 왔어요. 422도 서버가 보낸 답이에요.",
+      ""
+     ],
+     "explain": "`catch`는 서버에 닿지 못했을 때 가요. 422로 막혔는지는 `res.ok`나 `res.status`로 봐요.",
+     "page": 25
+    }
+   ]
+  },
+  {
+   "part": "오류와 함정",
+   "questions": [
+    {
+     "id": "quantity-typo",
+     "q": "함수에 `order.qty` 대신 `order.quantity`라고 잘못 적어 저장했어요. `{\"menuId\": 1, \"qty\": 2}`를 보내면 어떻게 되나요?",
+     "choices": [
+      "저장하자마자 서버가 꺼져요",
+      "422가 와요",
+      "500이 와요"
+     ],
+     "answer": 2,
+     "notes": [
+      "파이썬은 그 줄을 실행할 때 칸을 찾아요. 저장했을 때는 서버가 잘 켜져요.",
+      "본문은 `OrderIn`과 맞아요. 틀린 것은 서버 코드예요.",
+      ""
+     ],
+     "explain": "서버 터미널에 `AttributeError: 'OrderIn' object has no attribute 'quantity'`가 찍혀요. 보낸 본문이 아니라 `main.py`를 고쳐요.",
+     "page": 28
+    },
+    {
+     "id": "id-after-save",
+     "q": "주문 세 건을 넣고 `main.py`를 저장했어요. 그 뒤 처음 보낸 주문의 id는 몇인가요?",
+     "choices": [
+      "4",
+      "1",
+      "0"
+     ],
+     "answer": 1,
+     "notes": [
+      "앞의 세 건은 메모리에 있었어요. 서버가 다시 켜지면서 사라졌어요.",
+      "",
+      "빈 리스트의 개수는 0이지만 번호는 `len(orders) + 1`이에요."
+     ],
+     "explain": "다시 켜지면 `orders = []`부터 실행해요. 먼저 받은 1번과 번호가 같은 다른 주문이 생겨요.",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "part": "실제 상황",
+   "questions": [
+    {
+     "id": "capital-qty",
+     "q": "녹차 다섯 잔을 `curl --json '{\"menuId\": 4, \"Qty\": 5}' localhost:8000/orders`로 보냈어요. 어떤 주문이 들어가나요?",
+     "choices": [
+      "녹차 5잔",
+      "녹차 1잔",
+      "422로 막혀서 들어가지 않아요"
+     ],
+     "answer": 1,
+     "notes": [
+      "`Qty`와 `qty`는 다른 이름이에요. 대문자와 소문자를 나눠서 봐요.",
+      "",
+      "모르는 칸은 버리고, `qty`는 기본값이 있어서 빠져도 통과해요."
+     ],
+     "explain": "200이 와서 잘된 줄 알기 쉬워요. 돌려받은 주문의 `qty`를 보면 1이에요.",
+     "page": 33
+    },
+    {
+     "id": "list-body",
+     "q": "두 주문을 한 번에 넣으려고 `'[{\"menuId\": 1}, {\"menuId\": 3}]'`을 보냈어요. 어떻게 되나요?",
+     "choices": [
+      "422가 오고 주문은 쌓이지 않아요",
+      "주문 두 건이 차례로 쌓여요",
+      "첫 번째 주문만 쌓여요"
+     ],
+     "answer": 0,
+     "notes": [
+      "",
+      "`order: OrderIn`은 주문 하나만 받아요. 목록을 풀어 두 번 부르지 않아요.",
+      "목록에서 하나를 골라 주지 않아요. 본문 전체를 `OrderIn` 하나로 맞춰 봐요."
+     ],
+     "explain": "`model_attributes_type`이 와요. 지금 서버에는 주문을 하나씩 나눠 보내요.",
+     "page": 34
+    }
+   ]
+  }
+ ]
+}

@@ -549,7 +549,7 @@ for i, (n, where, what, c_, after) in enumerate(st):
         tt.PT = 14
         o.append(tt.html().replace(f"height:{tt.h}px", f"height:{tt.h - 20}px").replace("padding:24px", "padding:12px"))
     o.append(p(f"position:absolute;left:1290px;top:{y + (30 if i == 0 else 78)}px;width:500px;font-size:26px;font-weight:700;line-height:1.45;color:{TEAL}", e(after), bi("rise", i + 1)))
-W("win-install", o, "Windows 설치는 세 단계예요. 먼저 시작 메뉴에서 PowerShell을 오른쪽 클릭해 관리자 권한으로 열고 wsl --install을 쳐요. WSL과 기본 리눅스인 우분투가 설치되고, 끝나면 컴퓨터를 다시 시작해요. 우분투 창이 열리면 우분투에서 쓸 이름과 비밀번호를 새로 정해요. 비밀번호는 칠 때 화면에 아무것도 안 나와요. 고장이 아니니 그대로 치고 Enter를 눌러요. Windows 비밀번호와 달라도 돼요. 다음으로 winget install -e --id Docker.DockerDesktop을 쳐요. 터미널과 Git 9강에서 uv를 winget으로 설치한 것과 같은 방법이에요. 설치 창이 뜨면 OK를 누르고 끝나면 Close를 눌러요. docker.com에서 Download for Windows 버튼으로 설치 파일을 받아도 같아요. 한 번 더 다시 시작한 뒤 시작 메뉴에서 Docker Desktop을 열어요. docker 명령은 터미널과 Git 1강부터 써 온 Git Bash에서 쳐요. Windows 명령의 출력은 이 환경에서 실행할 수 없어서 옮기지 않았어요.")
+W("win-install", o, "Windows 설치는 세 단계예요. 먼저 시작 메뉴에서 PowerShell을 오른쪽 클릭해 관리자 권한으로 열고 wsl --install을 쳐요. WSL과 기본 리눅스인 우분투가 설치되고, 끝나면 컴퓨터를 다시 시작해요. 우분투 창이 열리면 우분투에서 쓸 이름과 비밀번호를 새로 정해요. 비밀번호는 칠 때 화면에 아무것도 안 나와요. 고장이 아니니 그대로 치고 Enter를 눌러요. Windows 비밀번호와 달라도 돼요. 다음으로 winget install -e --id Docker.DockerDesktop을 쳐요. 터미널과 Git 10강에서 uv를 winget으로 설치한 것과 같은 방법이에요. 설치 창이 뜨면 OK를 누르고 끝나면 Close를 눌러요. docker.com에서 Download for Windows 버튼으로 설치 파일을 받아도 같아요. 한 번 더 다시 시작한 뒤 시작 메뉴에서 Docker Desktop을 열어요. docker 명령은 터미널과 Git 1강부터 써 온 Git Bash에서 쳐요. Windows 명령의 출력은 이 환경에서 실행할 수 없어서 옮기지 않았어요.")
 
 o = frame("mac-chip", EB2, "Mac은 칩 종류를 보고 맞는 설치 파일을 골라요", TEAL)
 for i, (lab, val, dl) in enumerate([("칩", "Apple M2", "Apple Silicon"), ("프로세서", "2.4 GHz Intel Core i5", "Intel Chip")]):
@@ -582,7 +582,7 @@ o.append(cursor(3, 96 + 20 + 26 + 18 + 120, 480 + 54 + 22 + 64 + 32))
 o.append(f'<div{bi("rise", 4)} style="position:absolute;left:1080px;top:480px;width:744px;background:#FFFFFF;border:1px solid {LINE};border-radius:18px;padding:28px 34px">'
          + p(f"font-size:28px;font-weight:700;color:{INK}", "brew 없이 설치할 때") + p(f"font-size:25px;line-height:1.55;color:{SUB};margin-top:10px", "앞 장 버튼으로 Docker.dmg를 받아 열고, Docker 아이콘을 Applications 폴더로 끌어 놓아요.") + '</div>')
 o.append(cursor_off(4))
-W("mac-install", o, "Mac은 터미널과 Git 9강에서 uv를 설치한 것처럼 brew로 설치해요. brew install --cask docker-desktop을 쳐요. --cask는 터미널 명령이 아니라 창이 있는 앱을 설치한다는 뜻이에요. 설치가 끝나면 Finder의 Applications 폴더에서 Docker를 두 번 눌러 열어요. brew를 쓰지 않으면 앞 장의 버튼으로 Docker.dmg를 받고, 열린 창에서 Docker 아이콘을 Applications 폴더로 끌어 놓아요. brew 설치 출력은 이 환경에서 실행할 수 없어서 옮기지 않았어요.")
+W("mac-install", o, "Mac은 터미널과 Git 10강에서 uv를 설치한 것처럼 brew로 설치해요. brew install --cask docker-desktop을 쳐요. --cask는 터미널 명령이 아니라 창이 있는 앱을 설치한다는 뜻이에요. 설치가 끝나면 Finder의 Applications 폴더에서 Docker를 두 번 눌러 열어요. brew를 쓰지 않으면 앞 장의 버튼으로 Docker.dmg를 받고, 열린 창에서 Docker 아이콘을 Applications 폴더로 끌어 놓아요. brew 설치 출력은 이 환경에서 실행할 수 없어서 옮기지 않았어요.")
 
 o = frame("first-run", EB2, "처음 열면 약관에 Accept를 누르고 Engine running을 기다려요", TEAL)
 agree = (p(f"position:absolute;left:60px;top:50px;font-size:34px;font-weight:700;color:{INK}", "Docker Subscription Service Agreement")
@@ -681,7 +681,7 @@ for i, (b_, c_) in enumerate(maps):
     o.append(p(f"position:absolute;left:260px;top:{y}px;font-family:{MONO};font-size:28px;font-weight:700;color:{DK}", e(c_), bi("fade", i + 1)))
 o.append(p(f"position:absolute;left:1000px;top:830px;width:824px;font-size:30px;font-weight:700;line-height:1.5;color:{INK}", "버튼과 명령이 하는 일이 같아요.", bi("fade", 4)))
 o.append(p(f"position:absolute;left:1000px;top:886px;width:824px;font-size:26px;line-height:1.55;color:{SUB}", "수업에서는 터미널 명령으로 하고, 결과는 이 화면으로 확인해요.", bi("fade", 4)))
-W("desk-list", o, "Containers 화면에는 컨테이너마다 이름, 이미지, 상태, 포트가 한 줄씩 나와요. 초록 점은 켜짐, 회색 점은 꺼짐이에요. 줄 끝 버튼은 4파트에서 칠 명령과 같은 일을 해요. Stop은 docker stop, Start는 docker start, Delete는 docker rm이에요. 터미널과 Git 5강에서 Git Graph는 결과를 그림으로 확인할 때만 썼죠. Docker Desktop도 같아요. 명령은 터미널에서 치고 결과는 이 화면으로 확인해요. 실제 화면은 버튼이 아이콘으로 나와요. " + DESK_NOTE)
+W("desk-list", o, "Containers 화면에는 컨테이너마다 이름, 이미지, 상태, 포트가 한 줄씩 나와요. 초록 점은 켜짐, 회색 점은 꺼짐이에요. 줄 끝 버튼은 4파트에서 칠 명령과 같은 일을 해요. Stop은 docker stop, Start는 docker start, Delete는 docker rm이에요. 터미널과 Git 6강에서 Git Graph는 결과를 그림으로 확인할 때만 썼죠. Docker Desktop도 같아요. 명령은 터미널에서 치고 결과는 이 화면으로 확인해요. 실제 화면은 버튼이 아이콘으로 나와요. " + DESK_NOTE)
 
 o = frame("hub-search", EB3, "hub.docker.com에서 검색하면 같은 이름이 수십만 개 나와요", DK)
 crop = (20, 96, 1590, 700)

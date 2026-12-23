@@ -13,15 +13,28 @@
      "cmd": "npm create vite@latest my-cafe -- --template react-ts",
      "cwd": "~",
      "out": [
+      "Need to install the following packages:",
+      "create-vite@9.4.0",
+      "Ok to proceed? (y) y",
+      "",
+      "> npx",
+      "> 'cva' my-cafe --template react-ts",
+      "",
+      "",
       "create-vite v9.4.0",
       "",
+      "│",
       "◇  Which linter to use?",
       "│  Oxlint",
+      "│",
       "◇  Add Vite DevTools?",
       "│  No",
+      "│",
       "◇  Install with npm and start now?",
       "│  No",
+      "│",
       "◇  Scaffolding project in /Users/haneul/my-cafe...",
+      "│",
       "└  Done. Now run:",
       "",
       "  cd my-cafe",
@@ -33,9 +46,11 @@
      "cmd": "ls my-cafe",
      "cwd": "~",
      "out": [
-      ".gitignore  .oxlintrc.json  README.md  index.html  package.json",
-      "public  src  tsconfig.app.json  tsconfig.json  tsconfig.node.json  vite.config.ts"
-     ]
+      "README.md               public                  tsconfig.json",
+      "index.html              src                     tsconfig.node.json",
+      "package.json            tsconfig.app.json       vite.config.ts"
+     ],
+     "note": "점으로 시작하는 .gitignore와 .oxlintrc.json은 ls -a my-cafe로 봐야 보여요."
     }
    ]
   },
@@ -48,7 +63,8 @@
     {
      "cmd": "cd my-cafe",
      "cwd": "~",
-     "out": []
+     "out": [],
+     "note": "VS Code에서 File > Open Folder로 my-cafe를 열고 터미널을 새로 열었다면 cd는 안 쳐도 돼요."
     },
     {
      "cmd": "npm install",
@@ -92,13 +108,19 @@
       "> my-cafe@0.0.0 lint",
       "> oxlint",
       "",
-      "  ⚠ eslint(no-unused-vars): Variable 'price' is declared but never used.",
+      "",
+      "  ⚠ eslint(no-unused-vars): Variable 'price' is declared but never used. Unused variables should start with a '_'.",
       "   ╭─[src/App.tsx:8:9]",
+      " 7 │ function App() {",
       " 8 │   const price = 4500",
+      "   ·         ──┬──",
+      "   ·           ╰── 'price' is declared here",
+      " 9 │   const [count, setCount] = useState(0)",
       "   ╰────",
       "  help: Consider removing this declaration.",
       "",
-      "Found 1 warning and 0 errors."
+      "Found 1 warning and 0 errors.",
+      "Finished in 11ms on 3 files with 116 rules using 4 threads."
      ]
     },
     {
@@ -129,9 +151,13 @@
       "npm error code ENOENT",
       "npm error syscall open",
       "npm error path /Users/haneul/package.json",
-      "npm error Could not read package.json"
+      "npm error errno -2",
+      "npm error enoent Could not read package.json: Error: ENOENT: no such file or directory, open '/Users/haneul/package.json'",
+      "npm error enoent This is related to npm not being able to find a file.",
+      "npm error enoent",
+      "npm error A complete log of this run can be found in: /Users/haneul/.npm/_logs/2026-12-08T00_14_10_149Z-debug-0.log"
      ],
-     "note": "프로젝트 폴더 밖에서 치면 package.json을 찾지 못해요."
+     "note": "프로젝트 폴더 밖에서 치면 package.json을 찾지 못해요. 맨 아래 로그 파일 이름은 실행할 때마다 달라요."
     },
     {
      "cmd": "npm run dev",
@@ -141,9 +167,9 @@
       "> my-cafe@0.0.0 dev",
       "> vite",
       "",
-      "sh: 1: vite: not found"
+      "sh: vite: command not found"
      ],
-     "note": "npm install을 하기 전이라 node_modules가 비어 있어요."
+     "note": "npm install을 하기 전이라 node_modules가 없어요. 리눅스에서는 sh: 1: vite: not found, Windows에서는 'vite' is not recognized as an internal or external command로 나와요."
     }
    ]
   },
@@ -161,9 +187,12 @@
       "> npx",
       "> 'create-vite' admin-page --template react-ts --no-interactive",
       "",
+      "",
       "create-vite v9.4.0",
       "",
+      "│",
       "◇  Scaffolding project in /Users/haneul/admin-page...",
+      "│",
       "└  Done. Now run:",
       "",
       "  cd admin-page",

@@ -1,0 +1,106 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-21T06:28:53Z"
+  },
+  "lists": "js",
+  "title": "첫 FastAPI 서버",
+  "order": [
+    "cover",
+    "toc",
+    "why",
+    "why2",
+    "big",
+    "api",
+    "init",
+    "zsh",
+    "add",
+    "pyproject",
+    "code_app",
+    "code_home",
+    "dev",
+    "first_curl",
+    "stop",
+    "code_menus",
+    "code_route",
+    "curl_i",
+    "log",
+    "nf",
+    "na",
+    "reload",
+    "docs",
+    "openapi",
+    "tryit",
+    "cmp_table",
+    "cmp_roles",
+    "e_conn",
+    "e_port",
+    "e_find",
+    "e_null",
+    "e_syntax",
+    "x_same",
+    "x_change",
+    "x_react",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "왜 API 서버인가요",
+      "start": "why"
+    },
+    "p2": {
+      "description": "프로젝트 만들기",
+      "start": "init"
+    },
+    "p3": {
+      "description": "가장 작은 서버",
+      "start": "code_app"
+    },
+    "p4": {
+      "description": "메뉴 주소 더하기",
+      "start": "code_menus"
+    },
+    "p5": {
+      "description": "curl로 응답 읽기",
+      "start": "curl_i"
+    },
+    "p6": {
+      "description": "/docs와 openapi.json",
+      "start": "docs"
+    },
+    "p7": {
+      "description": "앞 강의와 비교",
+      "start": "cmp_table"
+    },
+    "p8": {
+      "description": "자주 나는 오류",
+      "start": "e_conn"
+    },
+    "p9": {
+      "description": "실제 상황",
+      "start": "x_same"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

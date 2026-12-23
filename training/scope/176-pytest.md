@@ -13,7 +13,7 @@
 
 ## 앞에서 배운 것
 
-- `if`와 비교(6강), 튜플을 도는 `for`(7강), 함수와 `return`(8강), 딕셔너리(4강), `@property`처럼 함수 위에 `@`를 붙이는 줄(16강), `from 파일 import 함수`(17강), `uv init --no-package`, `uv add`, `uv run`(터미널과 Git 9강), 커밋(터미널과 Git 2강).
+- `if`와 비교(6강), 튜플을 도는 `for`(7강), 함수와 `return`(8강), 딕셔너리(4강), `@property`처럼 함수 위에 `@`를 붙이는 줄(16강), `from 파일 import 함수`(17강), `uv init --no-package`, `uv add`, `uv run`(터미널과 Git 10강), 커밋(터미널과 Git 2강).
 - 18강에서 배운 것: `report.py`의 `read_orders`, `sales_by_menu`, `at_least`, 종료 코드와 `echo $?`, `&&`. 18강을 건너뛰었으면 `examples/start/`의 파일로 시작해요. 종료 코드와 `&&`는 여기서도 한 줄로 뜻을 적어요.
 - 여기서 처음 나와서 한 줄로 뜻을 적는 것: `raise ValueError("...")`(FastAPI 1강에서 `try`, `except`와 함께 배워요).
 
@@ -44,4 +44,4 @@
 - 터미널 출력은 2026-12-23 macOS에서 `tools/demo.py`로 uv 0.14.0, 파이썬 3.15.3, pytest 9.2.0에서 실제로 실행했어요. 파이썬 3.14.11에서도 돌렸고, 버전을 적은 줄, 파일 경로, 커밋 번호, `No module named 'price'` 뒤에 3.15가 붙이는 `Did you mean: 'trace'?`만 달랐어요.
 - 브라우저 실습 칸은 Pyodide(파이썬 3.14)에 들어 있는 pytest 9.0.2로 돌아요. 칸의 코드를 `test_price.py`로 저장하고 진짜 `pytest.main`을 불러요. 맞는 답과 틀린 답의 출력이 pytest 9.2.0을 명령으로 돌린 것과 같은지 `tools/practice.py`가 확인해요.
 - pytest의 이름 규칙, 종료 코드, `parametrize`, `raises`는 docs.pytest.org의 9.2 문서를, `--dev`는 docs.astral.sh/uv를 2026-12-23에 확인했어요.
-- Windows Git Bash에서는 돌려 보지 못했어요.
+- Windows는 2026-12-23에 영어 Windows Server 2025의 Git Bash에서 돌렸어요. 한국어 Windows에서는 돌려 보지 못했어요.

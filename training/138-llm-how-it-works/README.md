@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/138-llm-how-it-works/llm-how-it-works-slides.html) · [PDF 받기](https://axroadmap.com/decks/138-llm-how-it-works/llm-how-it-works-slides.pdf) | [FastAPI 3강 · 재시도와 중복 방지](../178-retry-idempotency) | [LLM API와 프롬프팅 2강 · 파이썬에서 모델 부르기](../139-llm-first-call) |
+| [브라우저로 열기](https://axroadmap.com/decks/138-llm-how-it-works/llm-how-it-works-slides.html) · [PDF 받기](https://axroadmap.com/decks/138-llm-how-it-works/llm-how-it-works-slides.pdf) | [FastAPI 10강 · 재시도와 중복 방지](../178-retry-idempotency) | [LLM API와 프롬프팅 2강 · 파이썬에서 모델 부르기](../139-llm-first-call) |
 
 <!-- /curriculum:top -->
 
@@ -27,7 +27,7 @@
 | 터미널에서 명령 치기, 폴더 옮기기 | 터미널과 Git 1강 |
 | `curl 주소`로 요청 보내기 | Docker와 데이터베이스 3강 |
 | JSON 읽기 (`{ }`, `[ ]`, 이름과 값) | 자바스크립트 7강 |
-| `uv run 파일`로 파이썬 파일 실행하기 | 터미널과 Git 9강 |
+| `uv run 파일`로 파이썬 파일 실행하기 | 터미널과 Git 10강 |
 
 ### Ollama 설치
 
@@ -358,6 +358,6 @@ node ../tools/export.js slides llm-how-it-works-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: FastAPI 3강 · 재시도와 중복 방지](../178-retry-idempotency) · [커리큘럼](../README.md) · [다음: LLM API와 프롬프팅 2강 · 파이썬에서 모델 부르기 →](../139-llm-first-call)
+[← 이전: FastAPI 10강 · 재시도와 중복 방지](../178-retry-idempotency) · [커리큘럼](../README.md) · [다음: LLM API와 프롬프팅 2강 · 파이썬에서 모델 부르기 →](../139-llm-first-call)
 
 <!-- /curriculum:nav -->

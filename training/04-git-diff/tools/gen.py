@@ -316,7 +316,7 @@ def scene(sid, eyebrow, title, term, cards, chips, notes, extra=(), transition="
 
 # ---------- cover ----------
 cov = [f'<section id="cover" data-transition="fade" style="background:#1D2330;color:#F6F5F1;font-family:{SANS}">',
-       p("position:absolute;left:128px;top:300px;width:900px;font-size:28px;font-weight:700;color:#8FB3FF", "풀스택 AI/AX 엔지니어 · 터미널과 Git 4강"),
+       p("position:absolute;left:128px;top:300px;width:900px;font-size:28px;font-weight:700;color:#8FB3FF", "풀스택 AI/AX 엔지니어 · 터미널과 Git 5강"),
        f'<h1{SLAM(1)} style="position:absolute;left:128px;top:356px;width:900px;font-size:108px;font-weight:900;line-height:1.1;color:#F6F5F1">변경 내용<br>비교하기 (diff)</h1>',
        p("position:absolute;left:128px;top:620px;width:900px;font-size:40px;line-height:1.4;color:#BFC6D4", "무엇이 바뀌었는지<br>커밋 전에 확인해요")]
 cov.append(f'<div id="cov-code" style="position:absolute;left:1080px;top:300px;width:900px;height:480px;background:#252B36;border-radius:24px 0 0 24px;padding:48px 56px;display:flex;flex-direction:column;gap:12px;font-family:{MONO}">')
@@ -324,7 +324,7 @@ for k, l in [("c", "@@ -1,3 +1,4 @@"), ("o", " # 로그인"), ("o", " 아이디"
     cov.append(p(f"font-size:38px;line-height:1.4;white-space:pre;font-weight:700;color:{TC[k]}", e(l)))
 cov.append('</div>')
 cov.append(shine(2, "cov-code"))
-W("cover", cov, "오늘은 새 명령을 많이 배우기보다 확인하는 습관을 만들어요. 3강에서 쓰던 hello-git 저장소와 login.md로 이어서 실습해요. add 전, commit 전, merge 전에 무엇이 바뀌는지 눈으로 보고 넘어가요.")
+W("cover", cov, "오늘은 새 명령을 많이 배우기보다 확인하는 습관을 만들어요. 4강에서 쓰던 hello-git 저장소와 login.md로 이어서 실습해요. add 전, commit 전, merge 전에 무엇이 바뀌는지 눈으로 보고 넘어가요.")
 
 # ---------- toc ----------
 PARTS = [("diff란?", "status와 diff, 비교하는 두 칸", "3–4"),
@@ -656,7 +656,7 @@ g.append(f'<div id="ig-file" style="position:absolute;left:1280px;top:236px;widt
 for i, (pat, _, _) in enumerate(ROWS):
     g.append(f'<p id="fl-{i}" data-build-in="fly order 1" data-from="pat-{i}" style="position:absolute;left:1320px;top:{236 + i * GH}px;width:460px;height:{GH}px;display:flex;align-items:center;font-family:{MONO};font-size:34px;font-weight:700;color:#D8DEE9">{e(pat)}</p>')
 g.append(cap(236 + GH * 6 + 40, "끝에 / 를 붙이면 폴더, * 는 아무 글자, # 으로 시작하면 메모 줄이에요.", size=30, attrs=' data-build-in="fade order 2"'))
-W("ig3", g, "프로젝트를 만들 때 처음부터 .gitignore에 이 이름들을 적어 두면 편해요. GitHub에서 새 저장소를 만들 때 Add .gitignore 메뉴로 Python 같은 템플릿을 고를 수도 있어요. .venv는 9강에서 uv가 만든 가상환경 폴더예요. 한 줄에 하나, 끝에 /는 폴더, *는 아무 글자, #은 메모라는 것만 알면 돼요.")
+W("ig3", g, "프로젝트를 만들 때 처음부터 .gitignore에 이 이름들을 적어 두면 편해요. GitHub에서 새 저장소를 만들 때 Add .gitignore 메뉴로 Python 같은 템플릿을 고를 수도 있어요. .venv는 10강에서 uv가 만든 가상환경 폴더예요. 한 줄에 하나, 끝에 /는 폴더, *는 아무 글자, #은 메모라는 것만 알면 돼요.")
 
 # ---------- part 6: compare and trouble ----------
 c = [sec("compare")] + head("한눈에 비교", "status를 보고 어떤 diff를 칠지 골라요")
@@ -771,7 +771,7 @@ c.append(CT.html())
 c.append(CT.pen(2))
 c.append(shake(1, "cf-line"))
 c.append(cap(CT.bottom + 28, "파일이 여러 개여도 git diff 하나로 충돌 표시가 남은 곳을 모두 찾아요.", size=30, color=INK, attrs=' data-build-in="fade order 3"'))
-W("conflict", c, "충돌 중에 git diff를 치면 충돌 난 부분만 diff --cc 모양으로 보여 줘요. 앞에 기호가 두 칸 붙는 건 두 브랜치와 각각 비교해서예요. 지금은 ++ 줄이 충돌 표시이고 그 사이 위아래가 양쪽 내용이라는 것만 기억하면 돼요. 푸는 순서는 3강과 같아요.")
+W("conflict", c, "충돌 중에 git diff를 치면 충돌 난 부분만 diff --cc 모양으로 보여 줘요. 앞에 기호가 두 칸 붙는 건 두 브랜치와 각각 비교해서예요. 지금은 ++ 줄이 충돌 표시이고 그 사이 위아래가 양쪽 내용이라는 것만 기억하면 돼요. 푸는 순서는 4강과 같아요.")
 
 o = [sec("resolve")] + head("실제 상황 1 · merge 전에 충돌 미리 보기", "고친 뒤 add하고, 커밋 전에 --staged로 한 번 더 봐요", RED, size=50)
 RL = Term([("$", 'printf "# 로그인하기\\n아이디\\n비밀번호 (8자 이상)\\n" > login.md'), ("$", 'printf "로그인 버튼\\n아이디 저장\\n비밀번호 찾기\\n" >> login.md'), ("$", "git add login.md"), ("$", "git diff --staged")] + diff_lines(DIFF_BR2)
@@ -825,6 +825,6 @@ ch.append('</div>')
 ch.append(f'<div data-build-in="rise order 2" style="position:absolute;left:96px;top:{224 + 5 * SH + 20}px;width:1728px;height:96px;background:#1B2029;border-radius:18px;padding:0 40px;display:flex;flex-direction:row;align-items:center;gap:56px;font-family:{MONO}">'
           + "".join(f'<p style="font-size:32px;font-weight:700;color:{c_}">{t_}<span style="font-family:{SANS};font-weight:400;color:#D8DEE9;margin-left:14px">{d_}</span></p>'
                     for t_, c_, d_ in [("-", "#F28B82", "지운 줄"), ("+", "#7FD18B", "넣은 줄"), ("@@", "#7CC7E8", "위치"), ("q", "#F2C46D", "나가기")]) + '</div>')
-ch.append(cap(224 + 5 * SH + 156, "다음 5강에서는 VS Code Git Graph로 이 기록을 그림으로 봐요.", size=30, color=INK, attrs=' data-build-in="fade order 2"'))
+ch.append(cap(224 + 5 * SH + 156, "다음 6강에서는 VS Code Git Graph로 이 기록을 그림으로 봐요.", size=30, color=INK, attrs=' data-build-in="fade order 2"'))
 W("cheatsheet", ch, "add, commit, merge 직전에는 status로 보고 diff로 확인한 다음 넘어가요. 수업 끝에 이 장을 띄워 두고 상황마다 무엇을 칠지 학생이 직접 말해 보게 하세요.")
 print("ok")

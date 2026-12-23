@@ -66,7 +66,7 @@
 
 ### 1. 노트북 만들기
 
-데이터 분석 1강부터 쓰는 `ml-basics` 폴더에서 VS Code로 `gd.ipynb`를 만들고 커널은 `.venv`를 골라요(터미널과 Git 10강). 1강에서 `uv add scikit-learn`을 했으면 새로 설치할 것은 없어요.
+데이터 분석 1강부터 쓰는 `ml-basics` 폴더에서 VS Code로 `gd.ipynb`를 만들고 커널은 `.venv`를 골라요(터미널과 Git 11강). 1강에서 `uv add scikit-learn`을 했으면 새로 설치할 것은 없어요.
 
 ```python
 import pandas as pd

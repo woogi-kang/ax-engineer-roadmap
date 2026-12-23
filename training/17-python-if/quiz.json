@@ -14,21 +14,33 @@
             "아무것도 찍히지 않아요"
           ],
           "answer": 1,
+          "notes": [
+            "조건이 False일 때의 결과예요. 5000은 4500보다 커서 True예요.",
+            "",
+            "들여쓰지 않은 `print(\"다음\")`은 if 밖이에요. 조건과 상관없이 찍혀요.",
+            "조건이 True라 들여쓴 줄을 실행해요. False였더라도 `다음`은 찍혀요."
+          ],
           "explain": "5000은 4500보다 크거나 같아서 조건이 True예요. 들여쓴 `print(\"주문\")`을 실행하고, 들여쓰지 않은 `print(\"다음\")`은 if 밖이라 늘 실행해요. 두 줄로 찍혀요.",
           "page": 6
         },
         {
           "id": "t2",
           "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "menu = {\"coffee\": 4500, \"latte\": 5000}\nprint(\"tea\" not in menu)",
+          "code": "age = 19\nprint(age > 19, age != 20)",
           "choices": [
-            "`False`",
-            "`tea`",
-            "`True`",
-            "`KeyError: 'tea'`"
+            "`True True`",
+            "`False False`",
+            "`False True`",
+            "`True False`"
           ],
           "answer": 2,
-          "explain": "메뉴판에 tea가 없으니 `\"tea\" in menu`는 False이고, `not in`으로 물으면 True예요. if 조건 자리에는 이렇게 True나 False가 나오는 식을 적어요.",
+          "notes": [
+            "`>`는 큰 값만 True예요. 19는 19보다 크지 않아요.",
+            "`!=`는 다르면 True예요. 19와 20은 달라요.",
+            "",
+            "앞뒤가 모두 반대예요. `>`는 같은 값을 빼고, `!=`는 다를 때 True예요."
+          ],
+          "explain": "비교식은 True나 False를 내놓아요. if의 조건 자리에는 이런 식을 적어요.",
           "page": 7,
           "verify": "py"
         },
@@ -42,6 +54,12 @@
             "다음 줄을 중괄호 `{ }`로 감싸요"
           ],
           "answer": 0,
+          "notes": [
+            "",
+            "들여쓴 줄이 하나도 없으면 `IndentationError`가 나요.",
+            "`then`은 파이썬에 없는 말이에요. 적으면 `SyntaxError`가 나요.",
+            "중괄호로 묶는 언어도 있지만 파이썬에서는 딕셔너리나 집합이에요. 범위는 들여쓰기로 정해요."
+          ],
           "explain": "if 뒤에 조건을 적고 콜론으로 끝낸 다음, 다음 줄을 4칸 들여쓰면 True일 때만 실행해요. 파이썬은 중괄호가 아니라 들여쓰기로 범위를 정해요.",
           "page": 6
         }
@@ -61,38 +79,57 @@
             "`커피 나왔어요`"
           ],
           "answer": 3,
+          "notes": [
+            "들여쓴 줄만 건너뛰어요. 마지막 `print`는 if 밖이라 실행해요.",
+            "3000은 4500보다 작아서 조건이 False예요. 이 줄은 건너뛰어요.",
+            "if 안에 들여쓴 줄이 하나 있어서 문법은 맞아요. 결과가 생각과 다를 뿐이에요.",
+            ""
+          ],
           "explain": "조건이 False라 들여쓴 줄은 건너뛰어요. `print(\"커피 나왔어요\")`는 들여쓰지 않아 if 밖이라 돈이 모자라도 실행해요. 오류 없이 결과만 틀려요.",
           "page": 9,
           "verify": "py"
         },
         {
           "id": "e2",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "total = 25000\nif total >= 10000:\n    print(\"5% 할인\")\nelif total >= 20000:\n    print(\"10% 할인\")\nelse:\n    print(\"할인 없음\")",
+          "q": "12kg짜리 택배의 요금을 정하는 코드예요. 무엇이 찍히나요?",
+          "code": "weight = 12\nif weight > 2:\n    fee = 3000\nelif weight > 10:\n    fee = 8000\nelse:\n    fee = 2000\nprint(fee)",
           "choices": [
-            "`10% 할인`",
-            "`5% 할인`",
-            "`5% 할인 10% 할인`",
-            "`할인 없음`"
+            "`8000`",
+            "`3000`",
+            "`11000`",
+            "`2000`"
           ],
           "answer": 1,
-          "explain": "elif는 위에서부터 묻고 처음 True 하나만 실행해요. 25000은 첫 조건 10000 이상에서 이미 True라 5% 할인을 찍고 아래는 묻지 않아요. 범위가 겹치는 조건은 좁은 쪽을 위에 둬요.",
+          "notes": [
+            "12는 10보다도 커요. 하지만 첫 조건이 True라서 `elif`는 묻지 않아요.",
+            "",
+            "조건 두 개에 다 맞아도 하나만 실행해요. `=`는 더하지 않고 새로 넣어요.",
+            "`else`는 위의 조건이 모두 False일 때만 실행해요."
+          ],
+          "explain": "위에서부터 묻고 처음 True에서 멈춰요. 10kg이 넘는 택배를 따로 받으려면 `weight > 10`을 맨 위에 적어요.",
           "page": 12,
           "verify": "py"
         },
         {
           "id": "e3",
-          "q": "아래 코드를 실행하면 몇 줄이 찍히나요?",
-          "code": "total = 25000\nif total >= 20000:\n    print(\"10% 할인\")\nif total >= 10000:\n    print(\"5% 할인\")",
+          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
+          "code": "age = 15\nn = 0\nif age >= 10:\n    n += 1\nif age >= 14:\n    n += 1\nelif age >= 12:\n    n += 1\nprint(n)",
           "choices": [
-            "한 줄, `10% 할인`만",
-            "한 줄, `5% 할인`만",
-            "두 줄, `10% 할인`과 `5% 할인`",
-            "아무것도 찍히지 않아요"
+            "`1`",
+            "`3`",
+            "`2`",
+            "`0`"
           ],
           "answer": 2,
-          "explain": "if를 따로 두 번 쓰면 갈림길이 두 개라 둘째 if도 다시 물어요. 25000은 두 조건 모두 True라 할인을 두 번 찍어요. 하나만 골라야 하면 elif를 써요.",
-          "page": 13
+          "notes": [
+            "첫 `if`에서 끝나지 않아요. 둘째 `if`는 새 갈림길이라 다시 물어요.",
+            "`elif`는 바로 위의 `if`가 False일 때만 물어요. 둘째 `if`가 True라 건너뛰어요.",
+            "",
+            "15는 10 이상이고 14 이상이에요. `if` 두 개가 모두 True예요."
+          ],
+          "explain": "갈림길이 두 개예요. 첫 `if`에서 1을 더하고, 둘째 `if`와 `elif` 중에서는 하나만 실행해서 1을 더해요.",
+          "page": 13,
+          "verify": "py"
         }
       ]
     },
@@ -101,30 +138,41 @@
       "questions": [
         {
           "id": "c1",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "height = 110\nage = 9\nif height >= 120 and age >= 7:\n    print(\"탈 수 있어요\")\nelse:\n    print(\"다음에 타요\")",
+          "q": "비가 안 오고 30도보다 낮으면 산책하려고 해요. 무엇이 찍히나요?",
+          "code": "rain = False\ntemp = 30\nif not rain and temp < 30:\n    print(\"산책해요\")\nelse:\n    print(\"집에 있어요\")",
           "choices": [
-            "`다음에 타요`",
-            "`탈 수 있어요`",
-            "`탈 수 있어요 다음에 타요`"
+            "`집에 있어요`",
+            "`산책해요`",
+            "아무것도 찍히지 않아요"
           ],
           "answer": 0,
-          "explain": "and는 두 조건이 모두 True일 때만 True예요. 나이는 True지만 키 110은 120 이상이 아니라 False라서 전체가 False고 else로 가요.",
+          "notes": [
+            "",
+            "`not rain`은 True지만 `30 < 30`은 False예요. `and`는 둘 다 True여야 해요.",
+            "`else`가 있어서 둘 중 하나는 꼭 찍혀요."
+          ],
+          "explain": "비는 안 오지만 30도는 30도보다 낮지 않아요. `and`의 한쪽이 False라 `else`로 가요.",
           "page": 14,
           "verify": "py"
         },
         {
           "id": "c2",
           "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "print(bool(0), bool(\"\"), bool([]), bool(\"tea\"))",
+          "code": "print(bool(\"0\"), bool([]), bool([0]))",
           "choices": [
-            "`True True True True`",
-            "`False False False False`",
-            "`False True False True`",
-            "`False False False True`"
+            "`False False False`",
+            "`False False True`",
+            "`True False False`",
+            "`True False True`"
           ],
           "answer": 3,
-          "explain": "0, 빈 문자열 `\"\"`, 빈 리스트 `[]`는 False로 봐요. 빈 문자열은 글자가 하나도 없어서 False예요. 글자가 있는 `\"tea\"`는 True예요.",
+          "notes": [
+            "숫자 0만 떠올렸어요. `\"0\"`은 글자 하나, `[0]`은 값 하나가 들어 있어서 비어 있지 않아요.",
+            "`\"0\"`은 따옴표가 있는 글자예요. 문자열은 `\"\"`처럼 비어 있을 때만 False예요.",
+            "`[0]`에는 값이 하나 들어 있어요. 리스트는 `[]`처럼 비어 있을 때만 False예요.",
+            ""
+          ],
+          "explain": "문자열과 리스트는 안에 무엇이 있는지가 아니라 비어 있는지를 봐요. 셋 가운데 빈 것은 `[]` 하나예요.",
           "page": 19,
           "verify": "py"
         },
@@ -138,7 +186,13 @@
             "`hour >= 9 or hour < 18`"
           ],
           "answer": 1,
-          "explain": "9는 들어가니 `<=`, 18은 빠지니 `<`예요. `hour >= 9 and hour < 18`과 같아요. or로 이으면 모든 시간이 True가 돼요.",
+          "notes": [
+            "등호가 서로 바뀌었어요. 9시에는 닫혀 있고 18시에는 열려 있다고 나와요.",
+            "",
+            "18시에도 열려 있다고 나와요. 18시 전까지면 18은 빼야 해요.",
+            "`or`는 하나만 맞아도 True예요. 20시도 9 이상이라 True가 돼요."
+          ],
+          "explain": "9는 들어가니 `<=`, 18은 빠지니 `<`예요. `hour >= 9 and hour < 18`과 같아요.",
           "page": 18
         }
       ]
@@ -148,31 +202,43 @@
       "questions": [
         {
           "id": "f1",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "prices = [4500, 5000, 6500, 4000]\ncheap = []\nfor p in prices:\n    if p <= 5000:\n        cheap.append(p)\nprint(cheap)",
+          "q": "설문에서 이름을 안 적은 칸은 빈 문자열로 남았어요. 무엇이 찍히나요?",
+          "code": "names = [\"kim\", \"\", \"lee\", \"\"]\nfilled = []\nfor x in names:\n    if x:\n        filled.append(x)\nprint(len(filled))",
           "choices": [
-            "`[4500, 4000]`",
-            "`[6500]`",
-            "`[4500, 5000, 4000]`",
-            "`[4500, 5000, 6500, 4000]`"
+            "`4`",
+            "`0`",
+            "`2`",
+            "`1`"
           ],
           "answer": 2,
-          "explain": "for로 하나씩 꺼내 if로 5000 이하인지 묻고 True일 때만 append해요. 5000도 `<=`라서 들어가고, 6500만 건너뛰어요.",
+          "notes": [
+            "빈 문자열까지 모두 담았어요. `if x:`가 False면 `append`를 건너뛰어요.",
+            "`if x:`에 비교 기호가 없어도 돼요. 글자가 있으면 True로 봐요.",
+            "",
+            "kim에서 끝나지 않아요. `for`는 마지막 칸까지 돌아서 lee도 담아요."
+          ],
+          "explain": "`if x:`는 글자가 있을 때만 True예요. kim과 lee만 담겨서 2예요.",
           "page": 21,
           "verify": "py"
         },
         {
           "id": "f2",
           "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "total = 12000\nmsg = \"5% 할인\" if total >= 10000 else \"할인 없음\"\nprint(msg)",
+          "code": "age = 7\nfee = 0 if age < 7 else 1500\nprint(fee)",
           "choices": [
-            "`5% 할인`",
-            "`할인 없음`",
-            "`True`",
-            "`SyntaxError`가 나요"
+            "`1500`",
+            "`0`",
+            "`False`",
+            "`7`"
           ],
           "answer": 0,
-          "explain": "`값1 if 조건 else 값2`는 조건이 True면 값1, 아니면 값2예요. 12000은 10000 이상이라 True고 `\"5% 할인\"`이 들어가요.",
+          "notes": [
+            "",
+            "조건이 True일 때 고르는 값이에요. 7은 7보다 작지 않아서 False예요.",
+            "조건의 답은 길을 고르는 데만 써요. `fee`에는 0이나 1500이 들어가요.",
+            "`age`에 든 값이에요. `fee`에는 `if` 앞이나 `else` 뒤의 값이 들어가요."
+          ],
+          "explain": "`값1 if 조건 else 값2`에서 조건이 False면 `else` 뒤의 값을 골라요.",
           "page": 24,
           "verify": "py"
         },
@@ -186,7 +252,13 @@
             "`if \"cakee\" not in menu:` 안에 `price = menu[\"cakee\"]`"
           ],
           "answer": 1,
-          "explain": "get은 키가 있으면 그 값, 없으면 기본값을 줘요. 먼저 `in`으로 키가 있는지 물어요. `if menu[\"cakee\"]:`처럼 바로 꺼내면 키가 없을 때 KeyError가 나요.",
+          "notes": [
+            "두 값의 자리가 바뀌었어요. 키가 없을 때 `menu[\"cakee\"]`를 꺼내서 `KeyError`가 나요.",
+            "",
+            "조건을 묻는 자리에서 먼저 꺼내요. 키가 없으면 여기서 `KeyError`가 나요.",
+            "없다는 걸 확인하고 나서 꺼내요. 그래서 `KeyError`가 나요."
+          ],
+          "explain": "get은 키가 있으면 그 값, 없으면 기본값을 줘요. 먼저 `in`으로 키가 있는지 묻고, 있을 때만 꺼내요.",
           "page": 25
         }
       ]
@@ -205,21 +277,33 @@
             "오류 없이 `커피예요`가 찍혀요"
           ],
           "answer": 2,
+          "notes": [
+            "콜론은 줄 끝에 있어요. 콜론이 빠졌을 때 나는 오류예요.",
+            "`print` 줄은 4칸으로 맞아요. 칸 수가 다를 때 나는 오류예요.",
+            "",
+            "실행하기 전에 문법 검사에서 멈춰서 아무것도 찍히지 않아요."
+          ],
           "explain": "if 뒤에 넣기 기호 `=` 하나를 써서 SyntaxError가 나요. 묻기는 `==` 두 개예요. 오류 메시지가 `==`를 쓰려던 거냐고 고칠 곳까지 알려 줘요.",
           "page": 27
         },
         {
           "id": "x2",
-          "q": "`order`가 `\"cake\"`인데 아래 코드는 `커피 종류예요`를 찍어요. 어떻게 고치나요?",
-          "code": "order = \"cake\"\nif order == \"coffee\" or \"latte\":\n    print(\"커피 종류예요\")",
+          "q": "신용카드(credit)와 체크카드(check)일 때만 찍으려던 코드인데, 현금(cash)일 때도 찍혀요. 어떻게 고치나요?",
+          "code": "pay = \"cash\"\nif pay == \"credit\" or \"check\":\n    print(\"카드로 계산해요\")",
           "choices": [
-            "`if order == \"coffee\" or order == \"latte\":`",
-            "`if order == \"coffee\" and \"latte\":`",
-            "`if order == (\"coffee\" or \"latte\"):`",
-            "`if order = \"coffee\" or \"latte\":`"
+            "`if pay == \"credit\" or pay == \"check\":`",
+            "`if pay == \"credit\" and \"check\":`",
+            "`if pay == (\"credit\" or \"check\"):`",
+            "`if pay = \"credit\" or \"check\":`"
           ],
           "answer": 0,
-          "explain": "or 뒤의 `\"latte\"`는 빈 글자가 아니라 True로 봐서 조건이 늘 True가 돼요. or 뒤에도 `order ==` 비교를 다시 적거나 `order in [\"coffee\", \"latte\"]`로 물어요.",
+          "notes": [
+            "",
+            "현금일 때는 안 찍히지만 체크카드도 놓쳐요. credit일 때만 True가 돼요.",
+            "괄호 안을 먼저 계산하면 `\"credit\"`만 남아요. 체크카드일 때 안 찍혀요.",
+            "`=` 하나는 넣기예요. 조건 자리에 쓰면 `SyntaxError`가 나요."
+          ],
+          "explain": "or 뒤의 `\"check\"`는 빈 글자가 아니라 True로 봐서 조건이 늘 True가 돼요. or 뒤에도 `pay ==` 비교를 다시 적거나 `pay in [\"credit\", \"check\"]`로 물어요.",
           "page": 29
         },
         {
@@ -232,7 +316,13 @@
             "`if int(price) >= 4000:`으로 바꿔요"
           ],
           "answer": 3,
-          "explain": "따옴표가 있는 `\"4500\"`은 글자라서 숫자와 크기를 비교할 수 없어요. `int()`로 숫자로 바꿔요. `==`로 바꾸면 오류 없이 False가 나와서 if가 조용히 건너뛰어요.",
+          "notes": [
+            "오류는 사라지지만 글자와 숫자는 같을 수 없어서 늘 False예요. if가 조용히 건너뛰어요.",
+            "`price`는 이미 글자예요. `str()`을 써도 글자라서 같은 오류가 나요.",
+            "따옴표를 붙이면 변수가 아니라 price라는 글자예요. 같은 오류가 나요.",
+            ""
+          ],
+          "explain": "따옴표가 있는 `\"4500\"`은 글자라서 숫자와 크기를 비교할 수 없어요. `int()`로 숫자로 바꿔요.",
           "page": 30
         }
       ]
@@ -242,17 +332,24 @@
       "questions": [
         {
           "id": "p1",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "scores = [[\"kim\", 92], [\"lee\", 78]]\nfor name, score in scores:\n    if score >= 90:\n        grade = \"A\"\n    elif score >= 80:\n        grade = \"B\"\n    elif score >= 70:\n        grade = \"C\"\n    else:\n        grade = \"F\"\n    print(name, grade)",
+          "q": "세 사람의 입장료를 더하는 코드예요. 무엇이 찍히나요?",
+          "code": "ages = [6, 13, 70]\ntotal = 0\nfor age in ages:\n    if age < 7:\n        total += 0\n    elif age < 19 or age >= 65:\n        total += 5000\n    else:\n        total += 12000\nprint(total)",
           "choices": [
-            "`kim A` 다음 줄에 `lee B`",
-            "`kim A` 다음 줄에 `lee F`",
-            "`kim A` 다음 줄에 `lee C`",
-            "`kim A`만 찍혀요"
+            "`17000`",
+            "`5000`",
+            "`10000`",
+            "`22000`"
           ],
           "answer": 2,
-          "explain": "높은 점수 조건부터 elif 계단을 내려가요. 78은 90 이상, 80 이상이 아니고 70 이상에서 처음 True라 C예요. print는 for 안, if 밖이라 한 명마다 한 줄씩 찍혀요.",
-          "page": 32
+          "notes": [
+            "70살을 `else`로 보냈어요. `or`의 뒤쪽 `age >= 65`가 True라 5000원이에요.",
+            "`total += 5000`은 넣기가 아니라 더하기예요. 13살과 70살이 5000원씩 내요.",
+            "",
+            "`elif` 하나에 True가 되면 `else`는 보지 않아요. 13살과 70살은 12000원을 내지 않아요."
+          ],
+          "explain": "6살은 0원, 13살은 5000원, 70살은 5000원이에요. 한 사람마다 갈림길에서 하나만 골라 더해요.",
+          "page": 31,
+          "verify": "py"
         },
         {
           "id": "p2",
@@ -264,7 +361,13 @@
             "`값1 if 조건 else 값2`"
           ],
           "answer": 1,
-          "explain": "셋 이상 중 하나만 고르면 if, elif, else예요. if 여러 개는 쿠폰 여러 장처럼 각각 따로 확인할 때 써서 둘 이상이 실행될 수 있어요.",
+          "notes": [
+            "하나씩 따로 물어서 둘 이상이 실행될 수 있어요. 쿠폰 여러 장처럼 각각 확인할 때 써요.",
+            "",
+            "갈림길이 둘뿐이에요. 셋째 길을 넣을 자리가 없어요.",
+            "값1과 값2 둘 중 하나만 골라요."
+          ],
+          "explain": "셋 이상 중 하나만 고르면 if, elif, else예요. 위에서부터 묻고 처음 True인 하나만 실행해요.",
           "page": 34
         }
       ]

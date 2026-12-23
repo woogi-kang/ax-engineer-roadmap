@@ -325,16 +325,16 @@ d.save("rerank_code", o, "리랭크는 후보를 질문과 하나씩 짝지어 �
 o = d.page("rerank_run", "5. 다시 고르기", "모델이 매긴 점수로 세 질문 중 둘의 1등이 바뀌었어요")
 t = Term(96, 196, 1728, [("cmd", "uv run src/rerank_demo.py")] + out_rows(O("150-04")), fs=24, title="터미널", sid="rerank_run")
 o.append(t.html())
-i = t.find("3점  refund.md#1")
+i = t.find("2점  refund.md#1")
 o.append(t.rows_band(1, i, i, A, 0.25))
 o.append(t.tag(1, i, "섞기에선 2등이었어요", A))
 i = t.find("2점  allergy.md#2")
 o.append(t.rows_band(2, i, i, A, 0.25))
 o.append(t.tag(2, i, "견과류가 든 조각", A))
-i = t.find("0점  seats.md#3")
-o.append(t.rows_band(3, i, i + 2, ERR, 0.2))
-o.append(t.tag(3, i, "셋 다 0점", ERR))
-d.save("rerank_run", o, "섞어 찾은 후보 5개를 모델에게 다시 매기게 했어요. 10분 질문은 섞기에서 2등이던 환불 조각이 3점을 받아 1등이 됐어요. 단체 주문 조각은 0점이에요. 견과류 알레르기 질문은 알레르기라는 낱말에 끌려 1등이던 조각 대신, 아몬드 쿠키에 견과류가 든다는 조각이 2점으로 올라왔어요. 애기 질문은 세 후보 모두 0점이에요. 이건 6파트에서 다시 봐요. 화면에는 남긴 3개만 찍었어요." + RUNN)
+i = t.find("1점  seats.md#3")
+o.append(t.rows_band(3, i, i, ERR, 0.2))
+o.append(t.tag(3, i, "겨우 1점", ERR))
+d.save("rerank_run", o, "섞어 찾은 후보 5개를 모델에게 다시 매기게 했어요. 10분 질문은 섞기에서 2등이던 환불 조각이 2점을 받아 1등이 됐어요. 단체 주문 조각은 0점이에요. 견과류 알레르기 질문은 알레르기라는 낱말에 끌려 1등이던 조각 대신, 아몬드 쿠키에 견과류가 든다는 조각이 2점으로 올라왔어요. 애기 질문은 유모차 문장이 든 조각이 1점으로 겨우 남았어요. 점수는 컴퓨터에 따라 달라서, 클라우드 컴퓨터에서 돌렸을 때는 이 조각도 0점이었어요. 0점이 되면 어떻게 되는지는 6파트에서 봐요. 화면에는 남긴 3개만 찍었어요." + RUNN)
 
 o = d.page("rerank_10", "5. 다시 고르기", "'10분'의 1등이 환불 조각으로 바뀌었어요")
 cand = O("150-04").split("\n")[1].split(": ")[1].split(", ")
@@ -345,11 +345,11 @@ for k, nm in enumerate(cand):
     o.append(chip(96, 260 + k * 104, f"{k + 1}  {nm}", SRC if nm == "refund.md#1" else GRAY, "", fs=32, tid=f"c{k}"))
 after = [nm for nm in ("refund.md#1", "groups.md#1", "hours.md#2")]
 for k, nm in enumerate(after):
-    col = A if sc[nm] == "3점" else GRAY
+    col = A if nm == "refund.md#1" else GRAY
     src_id = f"c{cand.index(nm)}"
     o.append(chip(1124, 260 + k * 104, f"{sc[nm]}  {nm}", col, f' data-build-in="fly order {1 + k}" data-from="{src_id}"', fs=32))
 o.append(doc_card(96, 820, 1728, "refund.md#1", MAN["refund.md#1"], A, rise(4), fs=28, word="10분 안에", order=4))
-d.save("rerank_10", o, "10분 질문의 후보가 리랭크로 어떻게 움직였는지 그렸어요. 왼쪽은 RRF가 섞은 5개, 오른쪽은 모델이 매긴 점수로 다시 줄 세운 3개예요. 한 번 누를 때마다 후보가 하나씩 오른쪽 자리로 날아가요. 2등이던 환불 조각이 3점으로 1등이 되고, 단체 주문과 마지막 주문 조각은 0점이에요. 아래 문단을 보면 10분 안에라는 말이 그대로 있어요. 모델은 조각을 질문과 나란히 읽어서, 10잔과 10분의 차이를 알아봐요." + RUNN)
+d.save("rerank_10", o, "10분 질문의 후보가 리랭크로 어떻게 움직였는지 그렸어요. 왼쪽은 RRF가 섞은 5개, 오른쪽은 모델이 매긴 점수로 다시 줄 세운 3개예요. 한 번 누를 때마다 후보가 하나씩 오른쪽 자리로 날아가요. 2등이던 환불 조각이 2점으로 1등이 되고, 단체 주문과 마지막 주문 조각은 0점이에요. 아래 문단을 보면 10분 안에라는 말이 그대로 있어요. 모델은 조각을 질문과 나란히 읽어서, 10잔과 10분의 차이를 알아봐요." + RUNN)
 
 o = d.page("rerank_cost", "5. 다시 고르기", "리랭크는 질문 하나에 모델을 다섯 번 더 불러요")
 CALLS = [("찾고 섞기", [("ollama.embed", 1, SRC), ("SELECT", 2, SET)]), ("리랭크", [("ollama.chat", 5, A)])]
@@ -369,17 +369,16 @@ d.save("rerank_cost", o, "10분 질문 하나를 처리할 때 부르는 것을 
 # part 6: 비교와 오류
 # =====================================================================================================================
 o = d.page("all_zero", "6. 비교와 오류", "후보가 모두 0점이면 모델에게 묻지 않고 '없음'으로 답해요")
-rr4 = O("150-04").split("\n")
-ia = rr4.index("질문: 애기 데리고 가도 되나요?")
-t = Term(96, 196, 1728, out_rows("\n".join(rr4[ia:ia + 5])), fs=24, title="출력", sid="all_zero")
+r12 = O("150-12")
+t = Term(96, 196, 1728, out_rows(r12[r12.index("질문: 애기"):].strip("\n")), fs=25, lh=1.6, title="uv run src/hybrid_rag.py (뒤의 두 질문)", sid="all_zero")
 o.append(t.html())
-for k in range(3):
-    o.append(t.mark(1, 2 + k, "0점", ERR))
-o.append(doc_card(96, 196 + t.h + 40, 1728, "seats.md#3 · 후보 1등", MAN["seats.md#3"], SRC, rise(2), fs=28, word="유모차는 1층 어디든 들어올 수 있어요.", order=2))
+o.append(t.mark(1, 2, "seats.md#3", A))
+o.append(t.mark(2, 8, "(없음)", ERR))
+o.append(t.mark(3, 9, "매뉴얼에 없는 내용이에요. 직원에게 여쭤봐 주세요.", ERR))
 ZERO = "return [(row[1], row[2], row[3], None) for score, row in ranked if score > 0]   # find()\n\nif not rows:                                            # answer()\n    return Answer(answer=NOT_FOUND, sources=[]), []     # 5강의 없음 문장"
-c = Code(96, 196 + t.h + 40 + 190, 1728, ZERO, title="hybrid_rag.py", fs=26, sid="all_zero")
-o.append(f'<div{rise(3)}>' + c.html() + '</div>')
-d.save("all_zero", o, "애기 데리고 가도 되냐는 질문에 모델은 후보 셋 모두 0점을 줬어요. 사실 1등 후보에는 유모차는 1층 어디든 들어올 수 있다는 문장이 있어요. 모델이 애기와 유모차를 잇지 못했어요. 그래도 이 점수는 쓸모가 있어요. 아래 코드는 hybrid_rag.py의 두 곳이에요. find()가 0점인 조각을 빼고, answer()는 남은 조각이 없으면 5강의 NOT_FOUND 문장으로 답해요. 이 답은 직원에게 넘겨요. 놓친 질문을 직원이 받으면, 그 질문을 7강의 평가셋에 넣어 다음에 고칠 수 있어요." + RUNN, part=("p6", "비교와 오류"))
+c = Code(96, 196 + t.h + 36, 1728, ZERO, title="hybrid_rag.py", fs=26, sid="all_zero")
+o.append(f'<div{rise(4)}>' + c.html() + '</div>')
+d.save("all_zero", o, "찾기를 이어 붙인 hybrid_rag.py의 출력에서 뒤의 두 질문이에요. 애기 질문은 유모차 문장이 든 조각만 1점을 받아 넘어갔고, 답도 맞게 왔어요. 아이스크림은 매뉴얼에 없는 메뉴예요. 후보가 모두 0점이라 넘긴 조각이 없고, 모델에게 답을 시키지 않고 없음 문장으로 답해요. 5강에서는 상관없는 조각 셋이 그대로 넘어갔어요. 아래 코드는 hybrid_rag.py의 두 곳이에요. find()가 0점인 조각을 빼고, answer()는 남은 조각이 없으면 5강의 NOT_FOUND 문장으로 답해요. 애기 질문도 1점이 0점으로 바뀌면 없음이 돼요. 이렇게 아슬아슬한 질문은 7강의 평가셋에 넣어 두고 지켜봐요." + RUNN, part=("p6", "비교와 오류"))
 
 o = d.page("e_narrow", "6. 비교와 오류", "source 이름이 틀리면 오류 없이 빈 결과가 와요")
 c = Code(96, 196, 1728, 'vector_search(conn, "케이크 괜찮을까요?", k=3, source="allergy")', title="파이썬", fs=28, sid="e_narrow")

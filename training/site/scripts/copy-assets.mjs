@@ -54,6 +54,7 @@ function deck(srcDir, destDir, slides) {
   if (["62-css-flex", "63-css-grid", "64-css-responsive", "65-css-finish"].includes(dir)) materials.push("tools/stages");
   if (["62-css-flex", "63-css-grid"].includes(dir)) materials.push("tools/samples");
   if (dir === "130-http-rest") materials.push("cafe_server.py");
+  if (dir === "136-fastapi-postgres") materials.push("cafe.sql");
   if (dir === "68-js-loops") materials.push("tools/samples");
   for (const name of materials) {
     const from = path.join(srcDir, name);
@@ -97,10 +98,10 @@ function deck(srcDir, destDir, slides) {
 
 for (const c of cur.chapters) deck(path.join(ROOT, c.dir), path.join(PUB, "decks", c.dir), c.slides);
 for (const e of cur.extras) deck(path.join(ROOT, "extras", e.dir), path.join(PUB, "decks", "extras", e.dir), e.slides);
-// 교안이 가리키는 start, src, data, project 폴더는 zip 하나로 받게 해요(scripts/folder-zip.mjs).
+// 교안이 가리키는 start, src, data, project 폴더와 미니 프로젝트의 starter 폴더는 zip 하나로 받게 해요(scripts/folder-zip.mjs).
 const courses = [...cur.chapters.map((c) => c.dir), ...cur.extras.map((e) => `extras/${e.dir}`)];
 for (const rel of linkedFolders(ROOT, [...courses, ...(cur.projects ?? []).map((p) => `projects/${p.dir}`)])) {
-  const to = path.join(PUB, "decks", zipPath(rel));
+  const to = path.join(PUB, rel.startsWith("projects/") ? "" : "decks", zipPath(rel));
   fs.mkdirSync(path.dirname(to), { recursive: true });
   fs.writeFileSync(to, folderZip(ROOT, rel));
   files++;

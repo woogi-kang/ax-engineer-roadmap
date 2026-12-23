@@ -131,7 +131,7 @@ o.append(t.tag(2, t.find("+ ollama=="), "오늘 쓰는 패키지", A, size=22))
 o.append(t.mark(3, t.find("+ pydantic=="), "+ pydantic==2.14.4", GRAY))
 o.append(t.tag(3, t.find("+ pydantic=="), "같이 들어온 패키지, 5강에서 직접 써요", GRAY, size=22))
 o.append(why("uv add로 넣으면 pyproject.toml에 적혀서 다른 컴퓨터에서도 같은 판을 받아요", 4))
-d.save("install", o, "터미널과 Git 9강에서 배운 uv로 연습 프로젝트를 만들어요. uv init --no-package로 llm-cafe 폴더를 만들고 들어가서 uv add ollama를 쳐요. 12개가 설치되는데, 우리가 부탁한 건 ollama 하나예요. 나머지는 ollama가 쓰는 패키지예요. httpx는 HTTP 요청을 보내고, pydantic은 받은 JSON을 파이썬 객체로 바꿔요. pydantic은 5강에서 우리가 직접 써요. 이 버전 번호들은 pyproject.toml과 uv.lock에 적혀서 친구 컴퓨터에서도 같은 판이 깔려요. 가운데 다섯 줄은 줄여서 보여 줬어요." + RUNN.replace("ollama 파이썬 패키지 0.6.5와 Ollama 0.40.25, qwen3:4b-instruct-2507-q4_K_M으로 실제로 받은 결과예요. 같은 모델이라도 컴퓨터에 따라 답 글자는 조금 달라요.", "uv로 실제로 설치한 결과예요. 받는 시간과 버전은 그날그날 조금 달라요."), part=("p2", "준비"))
+d.save("install", o, "터미널과 Git 10강에서 배운 uv로 연습 프로젝트를 만들어요. uv init --no-package로 llm-cafe 폴더를 만들고 들어가서 uv add ollama를 쳐요. 12개가 설치되는데, 우리가 부탁한 건 ollama 하나예요. 나머지는 ollama가 쓰는 패키지예요. httpx는 HTTP 요청을 보내고, pydantic은 받은 JSON을 파이썬 객체로 바꿔요. pydantic은 5강에서 우리가 직접 써요. 이 버전 번호들은 pyproject.toml과 uv.lock에 적혀서 친구 컴퓨터에서도 같은 판이 깔려요. 가운데 다섯 줄은 줄여서 보여 줬어요." + RUNN.replace("ollama 파이썬 패키지 0.6.5와 Ollama 0.40.25, qwen3:4b-instruct-2507-q4_K_M으로 실제로 받은 결과예요. 같은 모델이라도 컴퓨터에 따라 답 글자는 조금 달라요.", "uv로 실제로 설치한 결과예요. 받는 시간과 버전은 그날그날 조금 달라요."), part=("p2", "준비"))
 
 o = d.page("server", "2. 준비", "패키지는 localhost:11434의 서버에 요청을 보내요")
 t = Term(96, 200, 1000, [("cmd", "curl http://localhost:11434"), ("ok", O("139-07"))], fs=40, title="터미널", sid="server")
@@ -318,7 +318,7 @@ t2 = Term(96, 200 + t.h + 50, 1728, [("cmd", "uv run main.py"), ("ai", O("139-02
 o.append(f'<div{rise(2)}>' + t2.html() + '</div>')
 o.append(t2.mark(3, 0, "uv run", GR))
 o.append(t2.tag(3, 0, ".venv의 파이썬과 패키지로 실행해요", GR))
-d.save("e_module", o, "패키지를 넣었는데 ModuleNotFoundError가 나는 일이 있어요. python3 main.py로 실행하면 컴퓨터에 원래 깔린 파이썬이 돌아요. uv add ollama는 프로젝트 폴더의 .venv에만 패키지를 넣었으니 그 파이썬은 ollama를 몰라요. uv run main.py로 실행하면 .venv의 파이썬으로 돌아서 바로 답이 나와요. 다른 폴더에서 uv run을 쳐도 같은 오류가 나니, 터미널 위치가 llm-cafe인지도 확인해요. 터미널과 Git 9강에서 본 것과 같은 상황이에요." + RUNN)
+d.save("e_module", o, "패키지를 넣었는데 ModuleNotFoundError가 나는 일이 있어요. python3 main.py로 실행하면 컴퓨터에 원래 깔린 파이썬이 돌아요. uv add ollama는 프로젝트 폴더의 .venv에만 패키지를 넣었으니 그 파이썬은 ollama를 몰라요. uv run main.py로 실행하면 .venv의 파이썬으로 돌아서 바로 답이 나와요. 다른 폴더에서 uv run을 쳐도 같은 오류가 나니, 터미널 위치가 llm-cafe인지도 확인해요. 터미널과 Git 10강에서 본 것과 같은 상황이에요." + RUNN)
 
 # =====================================================================================================================
 # part 7: 실제 상황

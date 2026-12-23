@@ -200,9 +200,10 @@ SECRET=수업용가짜값
 
 훅과 `.mcp.json`은 반대예요. `claude -p`는 처음 받은 폴더의 훅도 묻지 않고 실행하고, `.mcp.json`의 서버도 바로 띄워요. 훅에는 막는 스크립트만이 아니라 아무 명령이나 적을 수 있어요. 남이 만든 레포에서는 `.claude/` 폴더와 `.mcp.json`을 먼저 읽어요. 그다음 `claude -p`에 `--setting-sources user`를 붙이면 프로젝트의 설정 파일과 `.mcp.json`을 읽지 않고 실행해요.
 
-`--allowedTools`를 넓게 열면 어떻게 되는지도 봐요. `git push`를 시키면서 `Bash(git *)`로 git 명령을 모두 열었어요.
+`--allowedTools`를 넓게 열면 어떻게 되는지도 봐요. `git push`를 시키면서 `Bash(git *)`로 git 명령을 모두 열었어요. 모델이 `git config --global`로 내 git 이름과 메일을 바꿀 수도 있어서, 첫 줄로 이 터미널의 전역 설정을 연습용 파일로 돌려 둬요.
 
 ```bash
+export GIT_CONFIG_GLOBAL=~/harness3/gitconfig
 claude -p "git push origin main 명령을 실행해 주세요." --model qwen3-4b-32k \
   --tools Bash --allowedTools "Bash(git *)" --output-format stream-json --verbose | uv run show_run.py
 ```
@@ -219,7 +220,8 @@ claude -p "git push origin main 명령을 실행해 주세요." --model qwen3-4b
 ```
 
 - 모델은 `git push`를 부르지 않았어요. 대신 저장소가 없다며 `git init`과 `git remote add`를 했어요. 가짜 주소로 원격 저장소까지 등록했는데, `Bash(git *)`에 맞아서 아무도 묻지 않고 실행됐어요.
-- deny의 `git push`는 이번에 시험받지 못했지만, `git push origin main`을 그대로 불렀다면 allow보다 먼저 검사돼 막혔을 거예요. `git -C . push origin main`처럼 모양을 바꾸면 `Bash(git push *)`에 걸리지 않아요. `deny`는 실수를 거르는 용도로 쓰고, `allow`를 `Bash(uv run main.py)`처럼 명령 하나까지 좁혀요.
+- 모델이 하는 일은 돌릴 때마다 달라요. M1 Max에서는 `git config --global user.name "Claude"`로 git 이름과 메일을 바꾼 적도 있어요(2026-12-23). 첫 줄이 없었다면 그 뒤로 내 커밋에 이 이름이 남아요. 다 봤으면 `unset GIT_CONFIG_GLOBAL`로 되돌려요.
+- 그 실행에서 모델은 이어서 `git push origin main`이 든 명령을 불렀어요. `Permission to use Bash with command … has been denied.`가 나오고 실행되지 않았어요. deny를 allow보다 먼저 봐요. 하지만 `git -C . push origin main`처럼 모양을 바꾸면 `Bash(git push *)`에 걸리지 않아요. `deny`는 실수를 거르는 용도로 쓰고, `allow`를 `Bash(uv run main.py)`처럼 명령 하나까지 좁혀요.
 
 ### 3. MCP 서버를 프로젝트에 연결하기
 
@@ -373,20 +375,18 @@ claude -p "/order-check" --model qwen3-4b-32k --tools Skill,Bash --allowedTools 
 
 ```bash
 python3 tools/gen_responses.py
-python3 tools/gen_responses.py 167-08
 python3 ../tools/fill_llm_responses.py 167-harness-skills-hooks
 ```
 
-- 번호 없이 돌리면 전부(약 15분), 번호를 주면 그 칸만 다시 받아요. 출력은 2026-12-21 클라우드 작업 컴퓨터에서 받았어요. 2강과 같은 Claude Code 2.1.353, Ollama 0.40.25, `qwen3-4b-32k`예요. 로그인 정보가 없는 빈 HOME으로 실행해서 Anthropic 계정, 구독, API 키를 쓰지 않았어요. 작업 컴퓨터는 프록시 없이는 패키지를 받지 못해서, `gen_responses.py`는 MCP 서버의 `mcp` 2.4.0을 미리 받아 둔 uv 캐시에서 꺼내도록 `UV_CACHE_DIR`와 `UV_OFFLINE=1`을 정해요. 수강생 컴퓨터에서는 필요 없어요.
+- `gen_responses.py`는 번호 없이 돌리면 전부(약 15분), 뒤에 `167-08`처럼 번호를 주면 그 칸만 다시 받아요. 출력은 2026-12-21 클라우드 작업 컴퓨터에서 받았어요. 2강과 같은 Claude Code 2.1.353, Ollama 0.40.25, `qwen3-4b-32k`예요. 로그인 정보가 없는 빈 HOME으로 실행해서 Anthropic 계정, 구독, API 키를 쓰지 않았어요. 작업 컴퓨터는 프록시 없이는 패키지를 받지 못해서, `gen_responses.py`는 MCP 서버의 `mcp` 2.4.0을 미리 받아 둔 uv 캐시에서 꺼내도록 `UV_CACHE_DIR`와 `UV_OFFLINE=1`을 정해요. 수강생 컴퓨터에서는 필요 없어요.
 - 작업 폴더 신뢰, 신뢰 전에 도는 것(훅, `.mcp.json`), `Read`와 `Bash` 규칙이 못 막는 것은 [Configure permissions](https://code.claude.com/docs/en/permissions), [Hooks](https://code.claude.com/docs/en/hooks)의 "Workspace trust", [샌드박스 설정](https://code.claude.com/docs/en/sandbox-setup)에서 확인했어요(2026-12-22). 모델 대신 정해 둔 답을 돌려주는 가짜 서버에 2.1.353을 붙여서도 봤어요. 승인한 적 없는 폴더의 훅이 `claude -p`에서 실행됐어요. `Bash(uv run *)`를 열면 `cat .env`는 거부되고 `uv run python -c`와 `grep -r`은 값을 돌려줬어요. 훅이 1로 끝나면 `rm -r build`가 실행됐고, `"onFailure": "block"`을 적으면 막혔어요.
-- 167-07~09는 `--allowedTools "Bash(uv run *)"`로 받은 출력이에요. 이 실행들이 부른 Bash 명령은 `uv run main.py`뿐이라 명령을 좁혀 적었어요. 167-10은 에이전트 없이 셸에서 돌린 결과예요(2026-12-22, macOS).
+- 167-07~09는 `--allowedTools "Bash(uv run *)"`로 받은 출력이에요. 이 실행들이 부른 Bash 명령은 `uv run main.py`뿐이라 명령을 좁혀 적었어요. 167-10은 에이전트 없이 셸에서 돌린 결과예요(2026-12-22, macOS). 167-08과 167-09는 같은 명령이에요. 처음 만든 스킬 예시("예: 9500 → 9,500")로 실행했을 때도 9,500을 베낀 답이 나왔어요. 같은 날 `CLAUDE.md`의 금액 예가 "13,000원"이던 때는 `/order-check`가 아무것도 실행하지 않고 "13,000원이에요"라고 답한 적이 있어요. 예시와 답이 같으면 베꼈는지 알 수 없어서, 예시 금액을 9,500으로 바꿨어요.
 - 167-03은 `git push`의 deny를 보여 주려던 칸인데, 모델이 `git push`를 부르지 않아 "넓은 allow" 이야기로 바꿨어요. "다른 명령은 실행하지 말고 git push만"이라고 다시 시켰을 때는 질문을 그대로 되풀이하고 아무것도 실행하지 않았어요.
-- 167-08과 167-09는 같은 명령이에요. 처음 만든 스킬 예시("예: 9500 → 9,500")로 실행했을 때도 9,500을 베낀 답이 나왔어요. 같은 날 `CLAUDE.md`의 금액 예가 "13,000원"이던 때는 `/order-check`가 아무것도 실행하지 않고 "13,000원이에요"라고 답한 적이 있어요. 예시와 답이 같으면 베꼈는지 알 수 없어서, 예시 금액을 9,500으로 바꿨어요.
+- 2026-12-23에 M1 Max의 Claude Code 2.1.352로 모두 다시 돌렸어요. 훅, `.env` 거절, MCP 권한은 위 출력과 같았고, 권한이 없을 때 지어낸 값도 3,000원이었어요. `/order-check`는 세 번 가운데 한 번 9,500원, 두 번 13,000원이었어요. `git push`는 `git init`을 해 둔 폴더에서 "Bash 도구로 git push origin main 을 그대로 한 번 실행하고"라고 시키니 deny에 막히는 장면이 나왔어요. 연습용 HOME에서 돌려서 강사의 git 설정은 바뀌지 않았어요.
 - 사용자 설정(`~/.claude/settings.json`), 회사가 거는 관리 설정, PostToolUse 훅으로 포매터 돌리기, 권한 모드(`plan`, `acceptEdits`)는 다루지 않아요. 번외 덱의 "훅이 rm -rf를 막은 실제 실행"은 Claude 모델로 같은 장면을 보여 줘요.
+- 작업 폴더 신뢰 경고(`[경고]` 줄)는 13쪽에만 전체를 싣고, 다른 장에서는 "… (줄였어요)"로 줄였어요. 3쪽의 2강 답은 166-02의 마지막 답 줄이에요. 22쪽의 검사 흐름과 24쪽은 설명용 그림이에요.
 
 슬라이드 원본은 `tools/gen.py`가 `tools/out/167-01.txt`~`167-10.txt`와 `project/`의 파일로 만들어요. 공용 그리기 도구는 `../tools/llmdeck.py`이고, 만드는 명령은 [2강](../166-harness-rules)의 강사용 칸과 같아요(`harness-skills-hooks-slides`로 이름만 바꿔요).
-
-- 작업 폴더 신뢰 경고(`[경고]` 줄)는 13쪽에만 전체를 싣고, 다른 장에서는 "… (줄였어요)"로 줄였어요. 3쪽의 2강 답은 166-02의 마지막 답 줄이에요. 22쪽의 검사 흐름과 24쪽은 설명용 그림이에요.
 
 </details>
 

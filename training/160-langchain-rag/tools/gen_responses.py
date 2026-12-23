@@ -31,3 +31,4 @@ save("160-01", run([sys.executable, "load.py"]))
 save("160-02", run(["docker", "exec", "vdb", "psql", "-U", "postgres", "-c", r"\d lc_chunks"]))
 save("160-03", run([sys.executable, "search.py"]))
 save("160-04", run([sys.executable, "rag_chain.py"]))
+save("160-12", run([sys.executable, "rag_safe.py"]))   # 05~11은 gen_slides_extra.py가 만들어요

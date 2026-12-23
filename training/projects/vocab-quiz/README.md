@@ -77,7 +77,7 @@ promise ← promise 맞음
 - Node.js: [자바스크립트 시작하기](../../66-js-values)에서 설치했어요. `node -v`가 `v22` 이상이면 돼요.
 - VS Code와 Live Preview, Prettier: [HTML 문서 구조](../../54-html-basics)에서 설치하고 설정한 그대로 써요.
 - 폴더: `mkdir ~/vocab-quiz`로 만들고 VS Code에서 File > Open Folder로 열어요.
-- 시작 파일 다섯 개를 받아 폴더에 넣어요.
+- [시작 파일](./starter/) 다섯 개를 받아 폴더에 넣어요.
   - [practice.js](./starter/practice.js): 1~2단계에서 터미널로 돌리는 연습 파일이에요. 단어 배열과 할 일 주석이 들어 있어요.
   - [words.js](./starter/words.js): 브라우저에서 쓰는 단어장이에요. 고치지 않아요.
   - [index.html](./starter/index.html), [style.css](./starter/style.css): 퀴즈 페이지의 뼈대와 모양이에요. 고치지 않아도 돼요.
@@ -111,7 +111,9 @@ promise ← promise 맞음
 
 <details><summary>힌트</summary>
 
-`sort`는 원본을 바꿔요. `WORDS.slice().sort((a, b) => a.en.length - b.en.length)`처럼 복사본을 줄 세워요. 맞힌 수는 `reduce((sum, r) => (r.correct ? sum + 1 : sum), 0)`으로 세요. 처음 값 `0`을 빼면 빈 배열에서 오류가 나요.
+`원래 순서 그대로` 줄이 `book, apple`로 나오면 `sort`가 원본을 바꾼 거예요. 가격 배열이라면 `prices.slice().sort((a, b) => a - b)`처럼 복사본을 줄 세워요. 단어는 객체라서 `a`와 `b`에서 무엇을 꺼내 빼야 짧은 순서가 될지 생각해 봐요.
+
+맞힌 수는 `reduce`로 세요. 가격 합계는 `prices.reduce((sum, p) => sum + p, 0)`이에요. 여기서는 맞은 답일 때만 1을 더하고, 틀린 답이면 `sum`을 그대로 돌려줘요. 처음 값 `0`을 빼면 첫 칸의 객체에 1을 더해서 점수에 `[object Object]1`이 나와요.
 
 </details>
 
@@ -165,7 +167,7 @@ promise ← promise 맞음
 
 **완료 기준**
 - 카드에 `1 / 4`, `사과`, `예문: I eat an _____ every morning.` 세 줄이 보여요.
-- F12 Console에 빨간 줄이 없어요.
+- F12 Console에 빨간 줄이 없어요. `favicon.ico` 404 한 줄은 떠도 괜찮아요. Chrome이 탭에 그릴 작은 그림을 찾다가 못 찾은 거예요.
 
 ![index.html이 words.js 다음 main.js를 읽어 WORDS를 나눠 쓰는 구조](./img/vocab-quiz-scripts.png)
 
@@ -190,7 +192,7 @@ promise ← promise 맞음
 6. `answered`가 이미 `true`면 submit에서 바로 `return`해서 두 번 채점하지 않게 해요.
 7. 다음 카드 버튼에 `click`을 걸어요. 답을 안 냈으면 `#result`에 `먼저 답을 적고 확인을 눌러요`만 적고 끝내요.
 8. 답을 냈고 마지막 카드가 아니면 `index`를 1 올려 `showCard`를 불러요. `showCard` 안에서 `right`와 `wrong` class를 떼고, `#result`와 칸을 비우고, `answered`를 `false`로 돌려요.
-9. 마지막 카드면 카드 자리에 `점수: 맞힌 수 / 전체`와 `scoreMessage`의 글을 그리고, `#result`에 `다시 볼 단어: ...`를 적어요. 다 맞혔으면 `틀린 단어가 없어요`예요.
+9. 마지막 카드면 `right`와 `wrong` class를 떼고, 카드 자리에 `점수: 맞힌 수 / 전체`와 `scoreMessage`의 글을 그려요. 그리고 `#result`에 `다시 볼 단어: ...`를 적어요. 다 맞혔으면 `틀린 단어가 없어요`예요.
 
 **꼭 지킬 것**
 - 색은 `style.css`에 있는 `right`, `wrong` class로만 칠해요.
@@ -226,7 +228,7 @@ promise ← promise 맞음
 
 **완료 기준**
 - 새로고침하면 `단어장을 불러오는 중이에요...`가 1초 보이다가 `단어 8개 중 4개로 퀴즈를 내요`로 바뀌고 `1 / 4` `사과` 카드가 나와요.
-- 불러오는 1초 안에 칸에 글을 적고 확인을 눌러도 카드는 비어 있고 Console에 빨간 줄이 없어요.
+- 불러오는 1초 안에 칸에 글을 적고 확인을 눌러도 카드는 비어 있고 Console에 `favicon.ico` 404 말고는 빨간 줄이 없어요.
 - `failLoad`가 `true`면 1초 뒤 `단어장을 불러오지 못했어요. 새로고침해서 다시 해 봐요`가 나오고 카드는 그려지지 않아요.
 
 ![start()가 1초 기다린 뒤 첫 카드나 실패 안내로 갈리는 흐름](./img/vocab-quiz-loading.png)

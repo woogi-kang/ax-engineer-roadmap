@@ -231,7 +231,7 @@ o.append(nbox(1300, 432, 524, 140, "LangChainTracer", SET, "환경 변수를 보
 o.append(arrow(1562, 580, 1562, 636, SET, 4, dash=True))
 o.append(nbox(1300, 644, 524, 140, "cafe-review 프로젝트", GRAY, "smith.langchain.com", order=4, fs=28, mono=False))
 o.append(caption(cmd.top + cmd.h + 50, ".gitignore에 .env를 먼저 적고, 키는 .env에만 둬요.", 4, w=1100))
-d.save("env", o, "계정이 있으면 LangSmith 화면에서 API 키를 만들고, 환경 변수 넷을 .env에 적어요. uv init이 만든 .gitignore에는 .env가 없으니, 터미널과 Git 4강에서 한 것처럼 .env를 먼저 적어요. LANGSMITH_TRACING이 켜져 있으면 LangChain이 LangChainTracer를 콜백으로 저절로 붙여서, 코드는 한 줄도 바꾸지 않아요. PROJECT는 기록을 모아 둘 프로젝트 이름이에요. 없으면 기본 프로젝트에 쌓여서 찾기 어려워요. uv run --env-file .env로 .env를 읽어 실행하면 cafe-review 프로젝트에 2파트와 같은 나무가 두 개 생기고, 실행을 누르면 프롬프트와 답, 토큰, 시간이 보여요. 키 없이 켜면 나무는 그대로 찍히고, 뒤에 LangSmithAuthError로 기록을 못 보냈다는 메시지가 붙어요. 공식 문서에 나오는 LANGSMITH_AGENT_ID는 LANGSMITH_PROJECT와 같이 켜지 않아요. 같이 켜면 기록이 하나도 안 가요." + NOACC, part=("p3", "LangSmith로 보내기"))
+d.save("env", o, "계정이 있으면 LangSmith 화면에서 API 키를 만들고, 환경 변수 넷을 .env에 적어요. uv init이 만든 .gitignore에는 .env가 없으니, 터미널과 Git 5강에서 한 것처럼 .env를 먼저 적어요. LANGSMITH_TRACING이 켜져 있으면 LangChain이 LangChainTracer를 콜백으로 저절로 붙여서, 코드는 한 줄도 바꾸지 않아요. PROJECT는 기록을 모아 둘 프로젝트 이름이에요. 없으면 기본 프로젝트에 쌓여서 찾기 어려워요. uv run --env-file .env로 .env를 읽어 실행하면 cafe-review 프로젝트에 2파트와 같은 나무가 두 개 생기고, 실행을 누르면 프롬프트와 답, 토큰, 시간이 보여요. 키 없이 켜면 나무는 그대로 찍히고, 뒤에 LangSmithAuthError로 기록을 못 보냈다는 메시지가 붙어요. 공식 문서에 나오는 LANGSMITH_AGENT_ID는 LANGSMITH_PROJECT와 같이 켜지 않아요. 같이 켜면 기록이 하나도 안 가요." + NOACC, part=("p3", "LangSmith로 보내기"))
 
 # =====================================================================================================================
 # part 4: 평가
