@@ -223,7 +223,8 @@ print(pay(22000))
 | `TypeError: order() missing 1 required positional argument: 'qty'` | 인자를 덜 넣었어요. `def` 줄의 칸 수만큼 넣어요 |
 | `TypeError: order() takes 2 positional arguments but 3 were given` | 인자를 더 넣었어요 |
 | `NameError: name 'welcome' is not defined` | `def` 셀보다 먼저 불렀어요. `def` 셀을 먼저 실행해요 |
-| 돌려받은 값이 `None`이에요 | 함수에 `return`이 없어요. `print` 대신 `return`을 써요 |
+| 돌려받은 값이 `None`이에요 | 함수에 `return`이 없어요. `print` 대신 `return`을 써요. `return`이 `if` 안에만 있으면 조건이 False일 때 `None`이 돌아와요. 맨 아래에 나머지 경우의 `return`을 적어요 |
+| 합계가 첫 값만 나와요 | `return total`이 `for` 안에 있어서 첫 바퀴에 함수가 끝났어요. `return`을 `for`와 같은 칸으로 내어 써요 |
 | `TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'` | `None`으로 계산했어요. 함수에 `return`을 넣어요 |
 | `return` 아래 `print`가 안 찍혀요 | `return`에서 함수가 끝났어요. `print`를 `return` 위로 옮겨요 |
 | 순서가 이상하게 찍혀요 | 인자 순서가 `def` 줄과 달라요 |
