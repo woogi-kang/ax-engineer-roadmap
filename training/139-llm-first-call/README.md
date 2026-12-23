@@ -28,7 +28,8 @@
 | 딕셔너리, 딕셔너리 리스트 | 파이썬 프로그래밍 4강 |
 | 함수와 기본값 | 파이썬 프로그래밍 8~9강 |
 | `try`/`except`, 타입 힌트 | FastAPI 1강 |
-| Ollama 설치, `qwen3:4b-instruct-2507-q4_K_M` 받기, 토큰과 `temperature` | 1강 |
+| Ollama 설치, `qwen3:4b-instruct-2507-q4_K_M` 받기 | 로컬 LLM 시작하기 1강 |
+| 토큰과 `temperature` | 1강 |
 
 ## 구성
 
