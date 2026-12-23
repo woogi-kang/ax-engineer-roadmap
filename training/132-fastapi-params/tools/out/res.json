@@ -1,0 +1,915 @@
+{
+ "versions": {
+  "uv": "uv 0.14.0 (x86_64-unknown-linux-gnu)",
+  "python": "Python 3.15.3",
+  "curl": "curl 8.5.0 (x86_64-pc-linux-gnu) libcurl/8.5.0 OpenSSL/3.5.10 zlib/1.3 brotli/1.1.0 zstd/1.5.5 libidn2/2.3.7 libpsl/0.21.2 (+libidn2/2.3.7) libssh/0.10.6/openssl/zlib nghttp2/1.59.0 librtmp/2.3 OpenLDAP/2.6.10",
+  "zsh": "zsh 5.9 (x86_64-ubuntu-linux-gnu)",
+  "packages": [
+   "fastapi                                  0.168.3",
+   "fastapi-cli                              0.0.34",
+   "pydantic                                 2.14.4",
+   "starlette                                1.11.2",
+   "uvicorn                                  0.58.0"
+  ]
+ },
+ "code": {
+  "s131": "from fastapi import FastAPI\n\napp = FastAPI()\n\nmenus = [\n    {\"id\": 1, \"name\": \"아메리카노\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"라떼\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"모카\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"녹차\", \"price\": 4800, \"soldOut\": False},\n]\n\n\n@app.get(\"/\")\ndef home():\n    return {\"message\": \"우리 카페 API예요\"}\n\n\n@app.get(\"/menus\")\ndef read_menus():\n    return menus\n",
+  "why": "from fastapi import FastAPI\n\napp = FastAPI()\n\nmenus = [\n    {\"id\": 1, \"name\": \"아메리카노\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"라떼\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"모카\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"녹차\", \"price\": 4800, \"soldOut\": False},\n]\n\n\n@app.get(\"/\")\ndef home():\n    return {\"message\": \"우리 카페 API예요\"}\n\n\n@app.get(\"/menus\")\ndef read_menus():\n    return menus\n\n\n@app.get(\"/menus/1\")\ndef read_menu_1():\n    return menus[0]\n\n\n@app.get(\"/menus/2\")\ndef read_menu_2():\n    return menus[1]\n",
+  "nohint_print": "from fastapi import FastAPI\n\napp = FastAPI()\n\nmenus = [\n    {\"id\": 1, \"name\": \"아메리카노\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"라떼\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"모카\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"녹차\", \"price\": 4800, \"soldOut\": False},\n]\n\n\n@app.get(\"/\")\ndef home():\n    return {\"message\": \"우리 카페 API예요\"}\n\n\n@app.get(\"/menus\")\ndef read_menus():\n    return menus\n\n\n@app.get(\"/menus/{menu_id}\")\ndef read_menu(menu_id):\n    print(\"menu_id:\", menu_id, type(menu_id))\n    for m in menus:\n        if m[\"id\"] == menu_id:\n            return m\n    return {\"message\": f\"{menu_id}번 메뉴는 없어요\"}\n",
+  "int_print": "from fastapi import FastAPI\n\napp = FastAPI()\n\nmenus = [\n    {\"id\": 1, \"name\": \"아메리카노\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"라떼\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"모카\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"녹차\", \"price\": 4800, \"soldOut\": False},\n]\n\n\n@app.get(\"/\")\ndef home():\n    return {\"message\": \"우리 카페 API예요\"}\n\n\n@app.get(\"/menus\")\ndef read_menus():\n    return menus\n\n\n@app.get(\"/menus/{menu_id}\")\ndef read_menu(menu_id: int):\n    print(\"menu_id:\", menu_id, type(menu_id))\n    for m in menus:\n        if m[\"id\"] == menu_id:\n            return m\n    return {\"message\": f\"{menu_id}번 메뉴는 없어요\"}\n",
+  "path": "from fastapi import FastAPI\n\napp = FastAPI()\n\nmenus = [\n    {\"id\": 1, \"name\": \"아메리카노\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"라떼\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"모카\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"녹차\", \"price\": 4800, \"soldOut\": False},\n]\n\n\n@app.get(\"/\")\ndef home():\n    return {\"message\": \"우리 카페 API예요\"}\n\n\n@app.get(\"/menus\")\ndef read_menus():\n    return menus\n\n\n@app.get(\"/menus/{menu_id}\")\ndef read_menu(menu_id: int):\n    for m in menus:\n        if m[\"id\"] == menu_id:\n            return m\n    return {\"message\": f\"{menu_id}번 메뉴는 없어요\"}\n",
+  "required": "from fastapi import FastAPI\n\napp = FastAPI()\n\nmenus = [\n    {\"id\": 1, \"name\": \"아메리카노\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"라떼\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"모카\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"녹차\", \"price\": 4800, \"soldOut\": False},\n]\n\n\n@app.get(\"/\")\ndef home():\n    return {\"message\": \"우리 카페 API예요\"}\n\n\n@app.get(\"/menus\")\ndef read_menus(maxPrice: int):\n    return [m for m in menus if m[\"price\"] <= maxPrice]\n\n\n@app.get(\"/menus/{menu_id}\")\ndef read_menu(menu_id: int):\n    for m in menus:\n        if m[\"id\"] == menu_id:\n            return m\n    return {\"message\": f\"{menu_id}번 메뉴는 없어요\"}\n",
+  "falsy": "from fastapi import FastAPI\n\napp = FastAPI()\n\nmenus = [\n    {\"id\": 1, \"name\": \"아메리카노\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"라떼\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"모카\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"녹차\", \"price\": 4800, \"soldOut\": False},\n]\n\n\n@app.get(\"/\")\ndef home():\n    return {\"message\": \"우리 카페 API예요\"}\n\n\n@app.get(\"/menus\")\ndef read_menus(maxPrice: int | None = None):\n    if not maxPrice:\n        return menus\n    return [m for m in menus if m[\"price\"] <= maxPrice]\n\n\n@app.get(\"/menus/{menu_id}\")\ndef read_menu(menu_id: int):\n    for m in menus:\n        if m[\"id\"] == menu_id:\n            return m\n    return {\"message\": f\"{menu_id}번 메뉴는 없어요\"}\n",
+  "mismatch": "from fastapi import FastAPI\n\napp = FastAPI()\n\nmenus = [\n    {\"id\": 1, \"name\": \"아메리카노\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"라떼\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"모카\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"녹차\", \"price\": 4800, \"soldOut\": False},\n]\n\n\n@app.get(\"/\")\ndef home():\n    return {\"message\": \"우리 카페 API예요\"}\n\n\n@app.get(\"/menus\")\ndef read_menus(maxPrice: int | None = None):\n    if maxPrice is None:\n        return menus\n    return [m for m in menus if m[\"price\"] <= maxPrice]\n\n\n@app.get(\"/menus/{id}\")\ndef read_menu(menu_id: int):\n    for m in menus:\n        if m[\"id\"] == menu_id:\n            return m\n    return {\"message\": f\"{menu_id}번 메뉴는 없어요\"}\n",
+  "s132": "from fastapi import FastAPI\n\napp = FastAPI()\n\nmenus = [\n    {\"id\": 1, \"name\": \"아메리카노\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"라떼\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"모카\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"녹차\", \"price\": 4800, \"soldOut\": False},\n]\n\n\n@app.get(\"/\")\ndef home():\n    return {\"message\": \"우리 카페 API예요\"}\n\n\n@app.get(\"/menus\")\ndef read_menus(maxPrice: int | None = None):\n    if maxPrice is None:\n        return menus\n    return [m for m in menus if m[\"price\"] <= maxPrice]\n\n\n@app.get(\"/menus/{menu_id}\")\ndef read_menu(menu_id: int):\n    for m in menus:\n        if m[\"id\"] == menu_id:\n            return m\n    return {\"message\": f\"{menu_id}번 메뉴는 없어요\"}\n"
+ },
+ "scenes": {
+  "why": [
+   {
+    "start": "s131",
+    "server": [
+     " ⚡️ Starting FastAPI in development mode",
+     " 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)",
+     " 💡 You can configure an entrypoint in pyproject.toml for this app with:",
+     "    [tool.fastapi]",
+     "    entrypoint = \"main:app\"",
+     " 🌐 Server started at http://127.0.0.1:8000",
+     "    Documentation at http://127.0.0.1:8000/docs",
+     "  Logs:",
+     " ▕  Will watch for changes in these directories:",
+     "    ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [54404] using WatchFiles",
+     " ▕  Started server process [54613]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/menus/1",
+    "out": "{\"detail\":\"Not Found\"}",
+    "server": [
+     " ▕  127.0.0.1:49647 - \"GET /menus/1 HTTP/1.1\" 404"
+    ]
+   },
+   {
+    "code": "why",
+    "server": [
+     " ▕  WatchFiles detected changes in 'main.py'. Reloading...",
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [54613]",
+     " ▕  Started server process [54786]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/menus/1",
+    "out": "{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false}",
+    "server": [
+     " ▕  127.0.0.1:49717 - \"GET /menus/1 HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/menus/2",
+    "out": "{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true}",
+    "server": [
+     " ▕  127.0.0.1:49721 - \"GET /menus/2 HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/menus/3",
+    "out": "{\"detail\":\"Not Found\"}",
+    "server": [
+     " ▕  127.0.0.1:49745 - \"GET /menus/3 HTTP/1.1\" 404"
+    ]
+   },
+   {
+    "cmd": "curl -i localhost:8000/menus/3",
+    "out": "HTTP/1.1 404 Not Found\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:16:36 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 22\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"Not Found\"}",
+    "server": [
+     " ▕  127.0.0.1:49754 - \"GET /menus/3 HTTP/1.1\" 404"
+    ]
+   },
+   {
+    "stopped": [
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [54786]",
+     " ▕  Stopping reloader process [54404]"
+    ]
+   }
+  ],
+  "hint": [
+   {
+    "start": "nohint_print",
+    "server": [
+     " ⚡️ Starting FastAPI in development mode",
+     " 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)",
+     " 💡 You can configure an entrypoint in pyproject.toml for this app with:",
+     "    [tool.fastapi]",
+     "    entrypoint = \"main:app\"",
+     " 🌐 Server started at http://127.0.0.1:8000",
+     "    Documentation at http://127.0.0.1:8000/docs",
+     "  Logs:",
+     " ▕  Will watch for changes in these directories:",
+     "    ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [55039] using WatchFiles",
+     " ▕  Started server process [55188]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/menus/3",
+    "out": "{\"message\":\"3번 메뉴는 없어요\"}",
+    "server": [
+     "menu_id: 3 <class 'str'>",
+     " ▕  127.0.0.1:49872 - \"GET /menus/3 HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/menus/1",
+    "out": "{\"message\":\"1번 메뉴는 없어요\"}",
+    "server": [
+     "menu_id: 1 <class 'str'>",
+     " ▕  127.0.0.1:49881 - \"GET /menus/1 HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "code": "int_print",
+    "server": [
+     " ▕  WatchFiles detected changes in 'main.py'. Reloading...",
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [55188]",
+     " ▕  Started server process [55360]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/menus/3",
+    "out": "{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false}",
+    "server": [
+     "menu_id: 3 <class 'int'>",
+     " ▕  127.0.0.1:49960 - \"GET /menus/3 HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/menus/9",
+    "out": "{\"message\":\"9번 메뉴는 없어요\"}",
+    "server": [
+     "menu_id: 9 <class 'int'>",
+     " ▕  127.0.0.1:49974 - \"GET /menus/9 HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/menus/abc",
+    "out": "{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"path\",\"menu_id\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"abc\"}]}",
+    "server": [
+     " ▕  127.0.0.1:49987 - \"GET /menus/abc HTTP/1.1\" 422"
+    ]
+   },
+   {
+    "code": "path",
+    "server": [
+     " ▕  WatchFiles detected changes in 'main.py'. Reloading...",
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [55360]",
+     " ▕  Started server process [55602]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/menus/3",
+    "out": "{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false}",
+    "server": [
+     " ▕  127.0.0.1:50022 - \"GET /menus/3 HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "cmd": "curl -i localhost:8000/menus/9",
+    "out": "HTTP/1.1 200 OK\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:16:43 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 38\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"message\":\"9번 메뉴는 없어요\"}",
+    "server": [
+     " ▕  127.0.0.1:50037 - \"GET /menus/9 HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "cmd": "curl -i localhost:8000/menus/abc",
+    "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:16:44 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 152\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"path\",\"menu_id\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"abc\"}]}",
+    "server": [
+     " ▕  127.0.0.1:50048 - \"GET /menus/abc HTTP/1.1\" 422"
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/menus/abc",
+    "out": "{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"path\",\"menu_id\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"abc\"}]}",
+    "server": [
+     " ▕  127.0.0.1:50056 - \"GET /menus/abc HTTP/1.1\" 422"
+    ]
+   },
+   {
+    "cmd": "curl -i localhost:8000/menus/2.5",
+    "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:16:45 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 152\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"path\",\"menu_id\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"2.5\"}]}",
+    "server": [
+     " ▕  127.0.0.1:50063 - \"GET /menus/2.5 HTTP/1.1\" 422"
+    ]
+   },
+   {
+    "stopped": [
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [55602]",
+     " ▕  Stopping reloader process [55039]"
+    ]
+   }
+  ],
+  "query": [
+   {
+    "start": "path",
+    "server": [
+     " ⚡️ Starting FastAPI in development mode",
+     " 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)",
+     " 💡 You can configure an entrypoint in pyproject.toml for this app with:",
+     "    [tool.fastapi]",
+     "    entrypoint = \"main:app\"",
+     " 🌐 Server started at http://127.0.0.1:8000",
+     "    Documentation at http://127.0.0.1:8000/docs",
+     "  Logs:",
+     " ▕  Will watch for changes in these directories:",
+     "    ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [55997] using WatchFiles",
+     " ▕  Started server process [56180]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
+    ]
+   },
+   {
+    "code": "s132",
+    "server": [
+     " ▕  WatchFiles detected changes in 'main.py'. Reloading...",
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [56180]",
+     " ▕  Started server process [56333]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/menus",
+    "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
+    "server": [
+     " ▕  127.0.0.1:50237 - \"GET /menus HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "cmd": "curl \"localhost:8000/menus?maxPrice=5000\"",
+    "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
+    "server": [
+     " ▕  127.0.0.1:50248 - \"GET /menus?maxPrice=5000 HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "cmd": "curl \"localhost:8000/menus?maxPrice=4500\"",
+    "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false}]",
+    "server": [
+     " ▕  127.0.0.1:50259 - \"GET /menus?maxPrice=4500 HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "cmd": "curl -i \"localhost:8000/menus?maxPrice=abc\"",
+    "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:16:49 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 154\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"query\",\"maxPrice\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"abc\"}]}",
+    "server": [
+     " ▕  127.0.0.1:50271 - \"GET /menus?maxPrice=abc HTTP/1.1\" 422"
+    ]
+   },
+   {
+    "cmd": "curl \"localhost:8000/menus?maxPrice=abc\"",
+    "out": "{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"query\",\"maxPrice\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"abc\"}]}",
+    "server": [
+     " ▕  127.0.0.1:50285 - \"GET /menus?maxPrice=abc HTTP/1.1\" 422"
+    ]
+   },
+   {
+    "cmd": "curl \"localhost:8000/menus?maxprice=5000\"",
+    "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
+    "server": [
+     " ▕  127.0.0.1:50302 - \"GET /menus?maxprice=5000 HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "cmd": "curl \"localhost:8000/menus/3?maxPrice=5000\"",
+    "out": "{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false}",
+    "server": [
+     " ▕  127.0.0.1:50310 - \"GET /menus/3?maxPrice=5000 HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/menus/4",
+    "out": "{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}",
+    "server": [
+     " ▕  127.0.0.1:50319 - \"GET /menus/4 HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "cmd": "curl \"localhost:8000/menus?maxPrice=5000&maxPrice=4500\"",
+    "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false}]",
+    "server": [
+     " ▕  127.0.0.1:50347 - \"GET /menus?maxPrice=5000&maxPrice=4500 HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "cmd": "curl -i localhost:8000/menus/",
+    "out": "HTTP/1.1 307 Temporary Redirect\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:16:52 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 0\r\n\u001b[1mlocation\u001b[0m: \u001b]8;;http://localhost:8000/menus\u001b\\http://localhost:8000/menus\r\n\u001b]8;;\u001b\\\r",
+    "server": [
+     " ▕  127.0.0.1:50468 - \"GET /menus/ HTTP/1.1\" 307"
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/menus/",
+    "out": "",
+    "server": [
+     " ▕  127.0.0.1:50476 - \"GET /menus/ HTTP/1.1\" 307"
+    ]
+   },
+   {
+    "cmd": "curl -L localhost:8000/menus/",
+    "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
+    "server": [
+     " ▕  127.0.0.1:50491 - \"GET /menus/ HTTP/1.1\" 307",
+     " ▕  127.0.0.1:50491 - \"GET /menus HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "cmd": "curl -i localhost:8000/menus/9",
+    "out": "HTTP/1.1 200 OK\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:16:53 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 38\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"message\":\"9번 메뉴는 없어요\"}",
+    "server": [
+     " ▕  127.0.0.1:50500 - \"GET /menus/9 HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "cmd": "curl -i localhost:8000/menus/2",
+    "out": "HTTP/1.1 200 OK\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:16:54 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 52\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true}",
+    "server": [
+     " ▕  127.0.0.1:50509 - \"GET /menus/2 HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "cmd": "curl \"localhost:8000/menus?maxPrice=0\"",
+    "out": "[]",
+    "server": [
+     " ▕  127.0.0.1:50521 - \"GET /menus?maxPrice=0 HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "code": "falsy",
+    "server": [
+     " ▕  WatchFiles detected changes in 'main.py'. Reloading...",
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [56333]",
+     " ▕  Started server process [57168]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
+    ]
+   },
+   {
+    "cmd": "curl \"localhost:8000/menus?maxPrice=0\"",
+    "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
+    "server": [
+     " ▕  127.0.0.1:50587 - \"GET /menus?maxPrice=0 HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "code": "s132",
+    "server": [
+     " ▕  WatchFiles detected changes in 'main.py'. Reloading...",
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [57168]",
+     " ▕  Started server process [57418]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
+    ]
+   },
+   {
+    "stopped": [
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [57418]",
+     " ▕  Stopping reloader process [55997]"
+    ]
+   }
+  ],
+  "required": [
+   {
+    "start": "required",
+    "server": [
+     " ⚡️ Starting FastAPI in development mode",
+     " 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)",
+     " 💡 You can configure an entrypoint in pyproject.toml for this app with:",
+     "    [tool.fastapi]",
+     "    entrypoint = \"main:app\"",
+     " 🌐 Server started at http://127.0.0.1:8000",
+     "    Documentation at http://127.0.0.1:8000/docs",
+     "  Logs:",
+     " ▕  Will watch for changes in these directories:",
+     "    ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [58367] using WatchFiles",
+     " ▕  Started server process [58777]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
+    ]
+   },
+   {
+    "cmd": "curl -i localhost:8000/menus",
+    "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:17:00 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 94\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"maxPrice\"],\"msg\":\"Field required\",\"input\":null}]}",
+    "server": [
+     " ▕  127.0.0.1:50829 - \"GET /menus HTTP/1.1\" 422"
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/menus",
+    "out": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"maxPrice\"],\"msg\":\"Field required\",\"input\":null}]}",
+    "server": [
+     " ▕  127.0.0.1:50838 - \"GET /menus HTTP/1.1\" 422"
+    ]
+   },
+   {
+    "cmd": "curl \"localhost:8000/menus?maxPrice=5000\"",
+    "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
+    "server": [
+     " ▕  127.0.0.1:50842 - \"GET /menus?maxPrice=5000 HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "code": "s132",
+    "server": [
+     " ▕  WatchFiles detected changes in 'main.py'. Reloading...",
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [58777]",
+     " ▕  Started server process [59235]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/menus",
+    "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
+    "server": [
+     " ▕  127.0.0.1:50899 - \"GET /menus HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "stopped": [
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [59235]",
+     " ▕  Stopping reloader process [58367]"
+    ]
+   }
+  ],
+  "mismatch": [
+   {
+    "start": "mismatch",
+    "server": [
+     " ⚡️ Starting FastAPI in development mode",
+     " 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)",
+     " 💡 You can configure an entrypoint in pyproject.toml for this app with:",
+     "    [tool.fastapi]",
+     "    entrypoint = \"main:app\"",
+     " 🌐 Server started at http://127.0.0.1:8000",
+     "    Documentation at http://127.0.0.1:8000/docs",
+     "  Logs:",
+     " ▕  Will watch for changes in these directories:",
+     "    ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [59547] using WatchFiles",
+     " ▕  Started server process [59744]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
+    ]
+   },
+   {
+    "cmd": "curl -i localhost:8000/menus/3",
+    "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:17:04 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 93\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"menu_id\"],\"msg\":\"Field required\",\"input\":null}]}",
+    "server": [
+     " ▕  127.0.0.1:51006 - \"GET /menus/3 HTTP/1.1\" 422"
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/menus/3",
+    "out": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"menu_id\"],\"msg\":\"Field required\",\"input\":null}]}",
+    "server": [
+     " ▕  127.0.0.1:51013 - \"GET /menus/3 HTTP/1.1\" 422"
+    ]
+   },
+   {
+    "cmd": "curl \"localhost:8000/menus/3?menu_id=3\"",
+    "out": "{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false}",
+    "server": [
+     " ▕  127.0.0.1:51017 - \"GET /menus/3?menu_id=3 HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "code": "s132",
+    "server": [
+     " ▕  WatchFiles detected changes in 'main.py'. Reloading...",
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [59744]",
+     " ▕  Started server process [60237]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/menus/3",
+    "out": "{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false}",
+    "server": [
+     " ▕  127.0.0.1:51072 - \"GET /menus/3 HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "stopped": [
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [60237]",
+     " ▕  Stopping reloader process [59547]"
+    ]
+   }
+  ],
+  "zsh": {
+   "rows": [
+    {
+     "cmd": "curl localhost:8000/menus?maxPrice=5000",
+     "out": "zsh: no matches found: localhost:8000/menus?maxPrice=5000"
+    },
+    {
+     "cmd": "curl \"localhost:8000/menus?maxPrice=5000\"",
+     "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]"
+    }
+   ],
+   "server": [
+    " ▕  127.0.0.1:51154 - \"GET /menus?maxPrice=5000 HTTP/1.1\" 200"
+   ]
+  }
+ },
+ "setup": {
+  "init": "Initialized project `cafe-api` at `/Users/haneul/cafe-api`",
+  "add_tail": [
+   " + uvloop==0.24.0",
+   " + watchfiles==1.3.0",
+   " + websockets==17.4"
+  ]
+ },
+ "openapi": {
+  "openapi": "3.1.0",
+  "info": {
+   "title": "FastAPI",
+   "version": "0.1.0"
+  },
+  "paths": {
+   "/": {
+    "get": {
+     "summary": "Home",
+     "operationId": "home__get",
+     "responses": {
+      "200": {
+       "description": "Successful Response",
+       "content": {
+        "application/json": {
+         "schema": {}
+        }
+       }
+      }
+     }
+    }
+   },
+   "/menus": {
+    "get": {
+     "summary": "Read Menus",
+     "operationId": "read_menus_menus_get",
+     "parameters": [
+      {
+       "name": "maxPrice",
+       "in": "query",
+       "required": false,
+       "schema": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Maxprice"
+       }
+      }
+     ],
+     "responses": {
+      "200": {
+       "description": "Successful Response",
+       "content": {
+        "application/json": {
+         "schema": {}
+        }
+       }
+      },
+      "422": {
+       "description": "Validation Error",
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/HTTPValidationError"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "/menus/{menu_id}": {
+    "get": {
+     "summary": "Read Menu",
+     "operationId": "read_menu_menus__menu_id__get",
+     "parameters": [
+      {
+       "name": "menu_id",
+       "in": "path",
+       "required": true,
+       "schema": {
+        "type": "integer",
+        "title": "Menu Id"
+       }
+      }
+     ],
+     "responses": {
+      "200": {
+       "description": "Successful Response",
+       "content": {
+        "application/json": {
+         "schema": {}
+        }
+       }
+      },
+      "422": {
+       "description": "Validation Error",
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/HTTPValidationError"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "components": {
+   "schemas": {
+    "HTTPValidationError": {
+     "properties": {
+      "detail": {
+       "items": {
+        "$ref": "#/components/schemas/ValidationError"
+       },
+       "type": "array",
+       "title": "Detail"
+      }
+     },
+     "type": "object",
+     "title": "HTTPValidationError"
+    },
+    "ValidationError": {
+     "properties": {
+      "loc": {
+       "items": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "integer"
+         }
+        ]
+       },
+       "type": "array",
+       "title": "Location"
+      },
+      "msg": {
+       "type": "string",
+       "title": "Message"
+      },
+      "type": {
+       "type": "string",
+       "title": "Error Type"
+      },
+      "input": {
+       "title": "Input"
+      },
+      "ctx": {
+       "type": "object",
+       "title": "Context"
+      }
+     },
+     "type": "object",
+     "required": [
+      "loc",
+      "msg",
+      "type"
+     ],
+     "title": "ValidationError"
+    }
+   }
+  }
+ },
+ "openapi_mismatch": {
+  "openapi": "3.1.0",
+  "info": {
+   "title": "FastAPI",
+   "version": "0.1.0"
+  },
+  "paths": {
+   "/": {
+    "get": {
+     "summary": "Home",
+     "operationId": "home__get",
+     "responses": {
+      "200": {
+       "description": "Successful Response",
+       "content": {
+        "application/json": {
+         "schema": {}
+        }
+       }
+      }
+     }
+    }
+   },
+   "/menus": {
+    "get": {
+     "summary": "Read Menus",
+     "operationId": "read_menus_menus_get",
+     "parameters": [
+      {
+       "name": "maxPrice",
+       "in": "query",
+       "required": false,
+       "schema": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Maxprice"
+       }
+      }
+     ],
+     "responses": {
+      "200": {
+       "description": "Successful Response",
+       "content": {
+        "application/json": {
+         "schema": {}
+        }
+       }
+      },
+      "422": {
+       "description": "Validation Error",
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/HTTPValidationError"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "/menus/{id}": {
+    "get": {
+     "summary": "Read Menu",
+     "operationId": "read_menu_menus__id__get",
+     "parameters": [
+      {
+       "name": "menu_id",
+       "in": "query",
+       "required": true,
+       "schema": {
+        "type": "integer",
+        "title": "Menu Id"
+       }
+      }
+     ],
+     "responses": {
+      "200": {
+       "description": "Successful Response",
+       "content": {
+        "application/json": {
+         "schema": {}
+        }
+       }
+      },
+      "422": {
+       "description": "Validation Error",
+       "content": {
+        "application/json": {
+         "schema": {
+          "$ref": "#/components/schemas/HTTPValidationError"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "components": {
+   "schemas": {
+    "HTTPValidationError": {
+     "properties": {
+      "detail": {
+       "items": {
+        "$ref": "#/components/schemas/ValidationError"
+       },
+       "type": "array",
+       "title": "Detail"
+      }
+     },
+     "type": "object",
+     "title": "HTTPValidationError"
+    },
+    "ValidationError": {
+     "properties": {
+      "loc": {
+       "items": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "integer"
+         }
+        ]
+       },
+       "type": "array",
+       "title": "Location"
+      },
+      "msg": {
+       "type": "string",
+       "title": "Message"
+      },
+      "type": {
+       "type": "string",
+       "title": "Error Type"
+      },
+      "input": {
+       "title": "Input"
+      },
+      "ctx": {
+       "type": "object",
+       "title": "Context"
+      }
+     },
+     "type": "object",
+     "required": [
+      "loc",
+      "msg",
+      "type"
+     ],
+     "title": "ValidationError"
+    }
+   }
+  }
+ },
+ "end_matches_s132": true
+}
