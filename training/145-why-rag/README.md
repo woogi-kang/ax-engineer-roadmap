@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/145-why-rag/why-rag-slides.html) · [PDF 받기](https://axroadmap.com/decks/145-why-rag/why-rag-slides.pdf) | [LLM API와 프롬프팅 6강 · 프롬프트 평가와 인젝션](../143-prompt-eval-injection) | [RAG 2강 · 임베딩과 유사도](../146-embeddings) |
+| [브라우저로 열기](https://axroadmap.com/decks/145-why-rag/why-rag-slides.html) · [PDF 받기](https://axroadmap.com/decks/145-why-rag/why-rag-slides.pdf) | [로컬 모델 골라 쓰기 4강 · 온디바이스 AI](../187-on-device-ai) | [RAG 2강 · 임베딩과 유사도](../146-embeddings) |
 
 <!-- /curriculum:top -->
 
@@ -277,6 +277,6 @@ node ../tools/export.js slides why-rag-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: LLM API와 프롬프팅 6강 · 프롬프트 평가와 인젝션](../143-prompt-eval-injection) · [커리큘럼](../README.md) · [다음: RAG 2강 · 임베딩과 유사도 →](../146-embeddings)
+[← 이전: 로컬 모델 골라 쓰기 4강 · 온디바이스 AI](../187-on-device-ai) · [커리큘럼](../README.md) · [다음: RAG 2강 · 임베딩과 유사도 →](../146-embeddings)
 
 <!-- /curriculum:nav -->

@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/143-prompt-eval-injection/prompt-eval-injection-slides.html) · [PDF 받기](https://axroadmap.com/decks/143-prompt-eval-injection/prompt-eval-injection-slides.pdf) | [LLM API와 프롬프팅 5강 · 구조화 출력](../142-structured-output) | [RAG 1강 · 왜 RAG인가](../145-why-rag) |
+| [브라우저로 열기](https://axroadmap.com/decks/143-prompt-eval-injection/prompt-eval-injection-slides.html) · [PDF 받기](https://axroadmap.com/decks/143-prompt-eval-injection/prompt-eval-injection-slides.pdf) | [LLM API와 프롬프팅 5강 · 구조화 출력](../142-structured-output) | [로컬 모델 골라 쓰기 1강 · 모델 종류와 멀티모달](../184-model-types) |
 
 <!-- /curriculum:top -->
 
@@ -357,6 +357,6 @@ node ../tools/export.js slides prompt-eval-injection-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: LLM API와 프롬프팅 5강 · 구조화 출력](../142-structured-output) · [커리큘럼](../README.md) · [다음: RAG 1강 · 왜 RAG인가 →](../145-why-rag)
+[← 이전: LLM API와 프롬프팅 5강 · 구조화 출력](../142-structured-output) · [커리큘럼](../README.md) · [다음: 로컬 모델 골라 쓰기 1강 · 모델 종류와 멀티모달 →](../184-model-types)
 
 <!-- /curriculum:nav -->

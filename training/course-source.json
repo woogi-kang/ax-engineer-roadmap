@@ -171,6 +171,14 @@
     "176-pytest": "2026-12-23",
     "177-auth-session": "2026-12-23",
     "178-retry-idempotency": "2026-12-23",
-    "179-classification-metrics": "2026-12-23"
+    "179-classification-metrics": "2026-12-23",
+    "180-why-local-llm": "2026-12-23",
+    "181-find-models": "2026-12-23",
+    "182-model-size": "2026-12-23",
+    "183-local-runtimes": "2026-12-23",
+    "184-model-types": "2026-12-23",
+    "185-decision-models": "2026-12-23",
+    "186-compare-models": "2026-12-23",
+    "187-on-device-ai": "2026-12-23"
   }
 }

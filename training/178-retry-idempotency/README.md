@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/178-retry-idempotency/retry-idempotency-slides.html) · [PDF 받기](https://axroadmap.com/decks/178-retry-idempotency/retry-idempotency-slides.pdf) | [FastAPI 2강 · HTTP와 REST 기초](../130-http-rest) | [LLM API와 프롬프팅 1강 · LLM은 어떻게 답을 만드나요](../138-llm-how-it-works) |
+| [브라우저로 열기](https://axroadmap.com/decks/178-retry-idempotency/retry-idempotency-slides.html) · [PDF 받기](https://axroadmap.com/decks/178-retry-idempotency/retry-idempotency-slides.pdf) | [FastAPI 2강 · HTTP와 REST 기초](../130-http-rest) | [로컬 LLM 시작하기 1강 · 로컬 LLM은 언제 쓰나요](../180-why-local-llm) |
 
 <!-- /curriculum:top -->
 
@@ -393,6 +393,6 @@ node ../tools/build_player.js slides retry-idempotency-slides.html
 
 <!-- curriculum:nav -->
 
-[← 이전: FastAPI 2강 · HTTP와 REST 기초](../130-http-rest) · [커리큘럼](../README.md) · [다음: LLM API와 프롬프팅 1강 · LLM은 어떻게 답을 만드나요 →](../138-llm-how-it-works)
+[← 이전: FastAPI 2강 · HTTP와 REST 기초](../130-http-rest) · [커리큘럼](../README.md) · [다음: 로컬 LLM 시작하기 1강 · 로컬 LLM은 언제 쓰나요 →](../180-why-local-llm)
 
 <!-- /curriculum:nav -->
