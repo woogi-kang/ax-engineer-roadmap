@@ -29,252 +29,252 @@
  "scenes": {
   "start": [
    {
-    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \nINFO:     Will watch for changes in these directories: ['/Users/haneul/cafe-api']\nINFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\nINFO:     Started reloader process [19084] using WatchFiles\nINFO:     Started server process [19086]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\n"
+    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [95584] using WatchFiles\n ▕  Started server process [96508]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
    },
    {
     "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 99, \"qty\": 1}' localhost:8000/orders",
     "out": "HTTP/1.1 200 OK\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:17:51 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 46\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":1,\"menuId\":99,\"qty\":1,\"status\":\"접수\"}",
     "server": [
-     "INFO:     127.0.0.1:42020 - \"POST /orders HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:54456 - \"POST /orders HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 2, \"qty\": 1}' localhost:8000/orders",
     "out": "HTTP/1.1 200 OK\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:17:52 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 45\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":2,\"menuId\":2,\"qty\":1,\"status\":\"접수\"}",
     "server": [
-     "INFO:     127.0.0.1:42032 - \"POST /orders HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:54464 - \"POST /orders HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl -i localhost:8000/menus/9",
     "out": "HTTP/1.1 200 OK\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:17:52 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 38\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"message\":\"9번 메뉴는 없어요\"}",
     "server": [
-     "INFO:     127.0.0.1:42034 - \"GET /menus/9 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:54469 - \"GET /menus/9 HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}' localhost:8000/orders",
     "out": "HTTP/1.1 200 OK\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:17:53 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 45\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":3,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}",
     "server": [
-     "INFO:     127.0.0.1:42036 - \"POST /orders HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:54472 - \"POST /orders HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl localhost:8000/orders",
     "out": "[{\"id\":1,\"menuId\":99,\"qty\":1,\"status\":\"접수\"},{\"id\":2,\"menuId\":2,\"qty\":1,\"status\":\"접수\"},{\"id\":3,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}]",
     "server": [
-     "INFO:     127.0.0.1:42040 - \"GET /orders HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:54477 - \"GET /orders HTTP/1.1\" 200"
     ]
    },
    {
     "openapi": "start",
     "server": [
-     "INFO:     127.0.0.1:42042 - \"GET /openapi.json HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:54482 - \"GET /openapi.json HTTP/1.1\" 200"
     ]
    },
    {
     "stopped": [
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [19086]",
-     "INFO:     Stopping reloader process [19084]"
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [96508]",
+     " ▕  Stopping reloader process [95584]"
     ]
    }
   ],
   "find": [
    {
-    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \nINFO:     Will watch for changes in these directories: ['/Users/haneul/cafe-api']\nINFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\nINFO:     Started reloader process [19206] using WatchFiles\nINFO:     Started server process [19211]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\n"
+    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [98716] using WatchFiles\n ▕  Started server process [99257]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
    },
    {
     "cmd": "curl -i localhost:8000/menus/9",
     "out": "HTTP/1.1 404 Not Found\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:18:00 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 37\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"9번 메뉴는 없어요\"}",
     "server": [
-     "INFO:     127.0.0.1:52050 - \"GET /menus/9 HTTP/1.1\" 404 Not Found"
+     " ▕  127.0.0.1:54648 - \"GET /menus/9 HTTP/1.1\" 404"
     ]
    },
    {
     "cmd": "curl -i localhost:8000/menus/2",
     "out": "HTTP/1.1 200 OK\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:18:00 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 52\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true}",
     "server": [
-     "INFO:     127.0.0.1:52058 - \"GET /menus/2 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:54654 - \"GET /menus/2 HTTP/1.1\" 200"
     ]
    },
    {
     "stopped": [
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [19211]",
-     "INFO:     Stopping reloader process [19206]"
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [99257]",
+     " ▕  Stopping reloader process [98716]"
     ]
    }
   ],
   "after": [
    {
-    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \nINFO:     Will watch for changes in these directories: ['/Users/haneul/cafe-api']\nINFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\nINFO:     Started reloader process [19228] using WatchFiles\nINFO:     Started server process [19230]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\n"
+    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [99959] using WatchFiles\n ▕  Started server process [1180]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
    },
    {
     "cmd": "curl -i localhost:8000/menus/9",
     "out": "HTTP/1.1 404 Not Found\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:18:03 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 37\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"9번 메뉴는 없어요\"}",
     "server": [
      "없는 번호: 9",
-     "INFO:     127.0.0.1:52088 - \"GET /menus/9 HTTP/1.1\" 404 Not Found"
+     " ▕  127.0.0.1:54839 - \"GET /menus/9 HTTP/1.1\" 404"
     ]
    },
    {
     "cmd": "curl -i localhost:8000/menus/1",
     "out": "HTTP/1.1 200 OK\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:18:04 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 62\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false}",
     "server": [
-     "INFO:     127.0.0.1:52100 - \"GET /menus/1 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:54849 - \"GET /menus/1 HTTP/1.1\" 200"
     ]
    },
    {
     "stopped": [
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [19230]",
-     "INFO:     Stopping reloader process [19228]"
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [1180]",
+     " ▕  Stopping reloader process [99959]"
     ]
    }
   ],
   "body400": [
    {
-    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \nINFO:     Will watch for changes in these directories: ['/Users/haneul/cafe-api']\nINFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\nINFO:     Started reloader process [19244] using WatchFiles\nINFO:     Started server process [19246]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\n"
+    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [2759] using WatchFiles\n ▕  Started server process [3826]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
    },
    {
     "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 99, \"qty\": 1}' localhost:8000/orders",
     "out": "HTTP/1.1 400 Bad Request\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:18:06 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 38\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"99번 메뉴는 없어요\"}",
     "server": [
-     "INFO:     127.0.0.1:52108 - \"POST /orders HTTP/1.1\" 400 Bad Request"
+     " ▕  127.0.0.1:55027 - \"POST /orders HTTP/1.1\" 400"
     ]
    },
    {
     "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 2, \"qty\": 1}' localhost:8000/orders",
     "out": "HTTP/1.1 400 Bad Request\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:18:07 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 38\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"라떼는 품절이에요\"}",
     "server": [
-     "INFO:     127.0.0.1:52112 - \"POST /orders HTTP/1.1\" 400 Bad Request"
+     " ▕  127.0.0.1:55035 - \"POST /orders HTTP/1.1\" 400"
     ]
    },
    {
     "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}' localhost:8000/orders",
     "out": "HTTP/1.1 200 OK\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:18:07 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 45\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}",
     "server": [
-     "INFO:     127.0.0.1:52128 - \"POST /orders HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:55042 - \"POST /orders HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 0}' localhost:8000/orders",
     "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:18:08 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 139\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"greater_than_equal\",\"loc\":[\"body\",\"qty\"],\"msg\":\"Input should be greater than or equal to 1\",\"input\":0,\"ctx\":{\"ge\":1}}]}",
     "server": [
-     "INFO:     127.0.0.1:51282 - \"POST /orders HTTP/1.1\" 422 Unprocessable Content"
+     " ▕  127.0.0.1:55048 - \"POST /orders HTTP/1.1\" 422"
     ]
    },
    {
     "stopped": [
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [19246]",
-     "INFO:     Stopping reloader process [19244]"
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [3826]",
+     " ▕  Stopping reloader process [2759]"
     ]
    }
   ],
   "s201": [
    {
-    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \nINFO:     Will watch for changes in these directories: ['/Users/haneul/cafe-api']\nINFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\nINFO:     Started reloader process [19264] using WatchFiles\nINFO:     Started server process [19266]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\n"
+    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [5207] using WatchFiles\n ▕  Started server process [5615]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
    },
    {
     "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}' localhost:8000/orders",
     "out": "HTTP/1.1 201 Created\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:18:09 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 45\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}",
     "server": [
-     "INFO:     127.0.0.1:51310 - \"POST /orders HTTP/1.1\" 201 Created"
+     " ▕  127.0.0.1:55140 - \"POST /orders HTTP/1.1\" 201"
     ]
    },
    {
     "cmd": "curl localhost:8000/orders",
     "out": "[{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}]",
     "server": [
-     "INFO:     127.0.0.1:51322 - \"GET /orders HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:55149 - \"GET /orders HTTP/1.1\" 200"
     ]
    },
    {
     "stopped": [
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [19266]",
-     "INFO:     Stopping reloader process [19264]"
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [5615]",
+     " ▕  Stopping reloader process [5207]"
     ]
    }
   ],
   "memo_no": [
    {
-    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \nINFO:     Will watch for changes in these directories: ['/Users/haneul/cafe-api']\nINFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\nINFO:     Started reloader process [19282] using WatchFiles\nINFO:     Started server process [19284]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\n"
+    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [6321] using WatchFiles\n ▕  Started server process [6673]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
    },
    {
     "cmd": "curl localhost:8000/menus/1",
     "out": "{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false,\"memo\":\"원두 주문하기\"}",
     "server": [
-     "INFO:     127.0.0.1:51340 - \"GET /menus/1 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:55251 - \"GET /menus/1 HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl localhost:8000/menus",
     "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false,\"memo\":\"원두 주문하기\"},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
     "server": [
-     "INFO:     127.0.0.1:51354 - \"GET /menus HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:55260 - \"GET /menus HTTP/1.1\" 200"
     ]
    },
    {
     "stopped": [
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [19284]",
-     "INFO:     Stopping reloader process [19282]"
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [6673]",
+     " ▕  Stopping reloader process [6321]"
     ]
    }
   ],
   "memo_yes": [
    {
-    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \nINFO:     Will watch for changes in these directories: ['/Users/haneul/cafe-api']\nINFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\nINFO:     Started reloader process [19299] using WatchFiles\nINFO:     Started server process [19301]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\n"
+    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [7454] using WatchFiles\n ▕  Started server process [7840]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
    },
    {
     "cmd": "curl localhost:8000/menus/1",
     "out": "{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false}",
     "server": [
-     "INFO:     127.0.0.1:51376 - \"GET /menus/1 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:55346 - \"GET /menus/1 HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl localhost:8000/menus",
     "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
     "server": [
-     "INFO:     127.0.0.1:51388 - \"GET /menus HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:55349 - \"GET /menus HTTP/1.1\" 200"
     ]
    },
    {
     "stopped": [
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [19301]",
-     "INFO:     Stopping reloader process [19299]"
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [7840]",
+     " ▕  Stopping reloader process [7454]"
     ]
    }
   ],
   "prise": [
    {
-    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \nINFO:     Will watch for changes in these directories: ['/Users/haneul/cafe-api']\nINFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\nINFO:     Started reloader process [19320] using WatchFiles\nINFO:     Started server process [19322]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\n"
+    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [8520] using WatchFiles\n ▕  Started server process [9180]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
    },
    {
     "cmd": "curl -i localhost:8000/menus/3",
     "out": "HTTP/1.1 500 Internal Server Error\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:18:18 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 21\r\n\u001b[1mcontent-type\u001b[0m: text/plain; charset=utf-8\r\n\r\nInternal Server Error",
     "server": [
-     "INFO:     127.0.0.1:38770 - \"GET /menus/3 HTTP/1.1\" 500 Internal Server Error",
-     "ERROR:    Exception in ASGI application",
+     " ▕  127.0.0.1:55545 - \"GET /menus/3 HTTP/1.1\" 500",
+     " ▕  Exception in ASGI application",
      "Traceback (most recent call last):",
      "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/protocols/http/httptools_impl.py\", line 437, in run_asgi",
      "    result = await app(  # type: ignore[func-returns-value]",
@@ -343,15 +343,15 @@
     "cmd": "curl -i localhost:8000/menus/1",
     "out": "HTTP/1.1 200 OK\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:18:19 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 62\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false}",
     "server": [
-     "INFO:     127.0.0.1:38782 - \"GET /menus/1 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:55556 - \"GET /menus/1 HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl -i localhost:8000/menus",
     "out": "HTTP/1.1 500 Internal Server Error\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:18:19 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 21\r\n\u001b[1mcontent-type\u001b[0m: text/plain; charset=utf-8\r\n\r\nInternal Server Error",
     "server": [
-     "INFO:     127.0.0.1:38792 - \"GET /menus HTTP/1.1\" 500 Internal Server Error",
-     "ERROR:    Exception in ASGI application",
+     " ▕  127.0.0.1:55563 - \"GET /menus HTTP/1.1\" 500",
+     " ▕  Exception in ASGI application",
      "Traceback (most recent call last):",
      "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/protocols/http/httptools_impl.py\", line 437, in run_asgi",
      "    result = await app(  # type: ignore[func-returns-value]",
@@ -418,149 +418,149 @@
    },
    {
     "stopped": [
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [19322]",
-     "INFO:     Stopping reloader process [19320]"
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [9180]",
+     " ▕  Stopping reloader process [8520]"
     ]
    }
   ],
   "final": [
    {
-    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \nINFO:     Will watch for changes in these directories: ['/Users/haneul/cafe-api']\nINFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\nINFO:     Started reloader process [19342] using WatchFiles\nINFO:     Started server process [19344]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\n"
+    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [11029] using WatchFiles\n ▕  Started server process [11469]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
    },
    {
     "cmd": "curl -i localhost:8000/menus/9",
     "out": "HTTP/1.1 404 Not Found\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:18:21 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 37\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"9번 메뉴는 없어요\"}",
     "server": [
-     "INFO:     127.0.0.1:38820 - \"GET /menus/9 HTTP/1.1\" 404 Not Found"
+     " ▕  127.0.0.1:55669 - \"GET /menus/9 HTTP/1.1\" 404"
     ]
    },
    {
     "cmd": "curl -i localhost:8000/menus/2",
     "out": "HTTP/1.1 200 OK\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:18:21 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 52\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true}",
     "server": [
-     "INFO:     127.0.0.1:38826 - \"GET /menus/2 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:55673 - \"GET /menus/2 HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl -i localhost:8000/menus/abc",
     "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:18:22 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 152\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"path\",\"menu_id\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"abc\"}]}",
     "server": [
-     "INFO:     127.0.0.1:38836 - \"GET /menus/abc HTTP/1.1\" 422 Unprocessable Content"
+     " ▕  127.0.0.1:55682 - \"GET /menus/abc HTTP/1.1\" 422"
     ]
    },
    {
     "cmd": "curl -i localhost:8000/menu/9",
     "out": "HTTP/1.1 404 Not Found\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:18:23 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 22\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"Not Found\"}",
     "server": [
-     "INFO:     127.0.0.1:38852 - \"GET /menu/9 HTTP/1.1\" 404 Not Found"
+     " ▕  127.0.0.1:55686 - \"GET /menu/9 HTTP/1.1\" 404"
     ]
    },
    {
     "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 99, \"qty\": 1}' localhost:8000/orders",
     "out": "HTTP/1.1 400 Bad Request\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:18:23 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 38\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"99번 메뉴는 없어요\"}",
     "server": [
-     "INFO:     127.0.0.1:38858 - \"POST /orders HTTP/1.1\" 400 Bad Request"
+     " ▕  127.0.0.1:55695 - \"POST /orders HTTP/1.1\" 400"
     ]
    },
    {
     "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 2, \"qty\": 1}' localhost:8000/orders",
     "out": "HTTP/1.1 400 Bad Request\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:18:24 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 38\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"라떼는 품절이에요\"}",
     "server": [
-     "INFO:     127.0.0.1:38866 - \"POST /orders HTTP/1.1\" 400 Bad Request"
+     " ▕  127.0.0.1:55700 - \"POST /orders HTTP/1.1\" 400"
     ]
    },
    {
     "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}' localhost:8000/orders",
     "out": "HTTP/1.1 201 Created\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:18:24 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 45\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}",
     "server": [
-     "INFO:     127.0.0.1:38874 - \"POST /orders HTTP/1.1\" 201 Created"
+     " ▕  127.0.0.1:55711 - \"POST /orders HTTP/1.1\" 201"
     ]
    },
    {
     "cmd": "curl -i -X POST -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 0}' localhost:8000/orders",
     "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:18:25 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 139\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"greater_than_equal\",\"loc\":[\"body\",\"qty\"],\"msg\":\"Input should be greater than or equal to 1\",\"input\":0,\"ctx\":{\"ge\":1}}]}",
     "server": [
-     "INFO:     127.0.0.1:38888 - \"POST /orders HTTP/1.1\" 422 Unprocessable Content"
+     " ▕  127.0.0.1:55718 - \"POST /orders HTTP/1.1\" 422"
     ]
    },
    {
     "cmd": "curl localhost:8000/orders",
     "out": "[{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}]",
     "server": [
-     "INFO:     127.0.0.1:38892 - \"GET /orders HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:55728 - \"GET /orders HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl \"localhost:8000/menus?maxPrice=5000\"",
     "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
     "server": [
-     "INFO:     127.0.0.1:38902 - \"GET /menus?maxPrice=5000 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:55736 - \"GET /menus?maxPrice=5000 HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl -i -X DELETE localhost:8000/menus/1",
     "out": "HTTP/1.1 405 Method Not Allowed\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:18:26 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mallow\u001b[0m: GET\r\n\u001b[1mcontent-length\u001b[0m: 31\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"Method Not Allowed\"}",
     "server": [
-     "INFO:     127.0.0.1:38908 - \"DELETE /menus/1 HTTP/1.1\" 405 Method Not Allowed"
+     " ▕  127.0.0.1:55748 - \"DELETE /menus/1 HTTP/1.1\" 405"
     ]
    },
    {
     "cmd": "curl -i -X POST -d '{\"menuId\": 1, \"qty\": 2}' localhost:8000/orders",
     "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:18:27 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 174\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":\"{\\\"menuId\\\": 1, \\\"qty\\\": 2}\"}]}",
     "server": [
-     "INFO:     127.0.0.1:56386 - \"POST /orders HTTP/1.1\" 422 Unprocessable Content"
+     " ▕  127.0.0.1:55753 - \"POST /orders HTTP/1.1\" 422"
     ]
    },
    {
     "openapi": "final",
     "server": [
-     "INFO:     127.0.0.1:56396 - \"GET /openapi.json HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:55762 - \"GET /openapi.json HTTP/1.1\" 200"
     ]
    },
    {
     "stopped": [
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [19344]",
-     "INFO:     Stopping reloader process [19342]"
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [11469]",
+     " ▕  Stopping reloader process [11029]"
     ]
    }
   ],
   "ret_no": [
    {
-    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \nINFO:     Will watch for changes in these directories: ['/Users/haneul/cafe-api']\nINFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\nINFO:     Started reloader process [19529] using WatchFiles\nINFO:     Started server process [19531]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\n"
+    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [14407] using WatchFiles\n ▕  Started server process [14899]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
    },
    {
     "cmd": "curl -i localhost:8000/menus/9",
     "out": "HTTP/1.1 200 OK\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:18:34 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 70\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"status_code\":404,\"detail\":\"9번 메뉴는 없어요\",\"headers\":null}",
     "server": [
-     "INFO:     127.0.0.1:56476 - \"GET /menus/9 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:56007 - \"GET /menus/9 HTTP/1.1\" 200"
     ]
    },
    {
     "stopped": [
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [19531]",
-     "INFO:     Stopping reloader process [19529]"
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [14899]",
+     " ▕  Stopping reloader process [14407]"
     ]
    }
   ],
   "ret_yes": [
    {
-    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \nINFO:     Will watch for changes in these directories: ['/Users/haneul/cafe-api']\nINFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\nINFO:     Started reloader process [19547] using WatchFiles\nINFO:     Started server process [19549]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\n"
+    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [15637] using WatchFiles\n ▕  Started server process [16397]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
    },
    {
     "cmd": "curl -i localhost:8000/menus/9",
     "out": "HTTP/1.1 500 Internal Server Error\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:18:36 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 21\r\n\u001b[1mcontent-type\u001b[0m: text/plain; charset=utf-8\r\n\r\nInternal Server Error",
     "server": [
-     "INFO:     127.0.0.1:56488 - \"GET /menus/9 HTTP/1.1\" 500 Internal Server Error",
-     "ERROR:    Exception in ASGI application",
+     " ▕  127.0.0.1:56140 - \"GET /menus/9 HTTP/1.1\" 500",
+     " ▕  Exception in ASGI application",
      "Traceback (most recent call last):",
      "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/protocols/http/httptools_impl.py\", line 437, in run_asgi",
      "    result = await app(  # type: ignore[func-returns-value]",
@@ -630,24 +630,24 @@
    },
    {
     "stopped": [
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [19549]",
-     "INFO:     Stopping reloader process [19547]"
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [16397]",
+     " ▕  Stopping reloader process [15637]"
     ]
    }
   ],
   "strcode": [
    {
-    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \nINFO:     Will watch for changes in these directories: ['/Users/haneul/cafe-api']\nINFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\nINFO:     Started reloader process [19573] using WatchFiles\nINFO:     Started server process [19575]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\n"
+    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [17087] using WatchFiles\n ▕  Started server process [17462]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
    },
    {
     "cmd": "curl -i localhost:8000/menus/9",
     "out": "HTTP/1.1 500 Internal Server Error\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:18:39 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 21\r\n\u001b[1mcontent-type\u001b[0m: text/plain; charset=utf-8\r\n\r\nInternal Server Error",
     "server": [
-     "INFO:     127.0.0.1:60784 - \"GET /menus/9 HTTP/1.1\" 500 Internal Server Error",
-     "ERROR:    Exception in ASGI application",
+     " ▕  127.0.0.1:56248 - \"GET /menus/9 HTTP/1.1\" 500",
+     " ▕  Exception in ASGI application",
      "Traceback (most recent call last):",
      "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
      "    await app(scope, receive, sender)",
@@ -752,29 +752,29 @@
     "cmd": "curl -i localhost:8000/menus/1",
     "out": "HTTP/1.1 200 OK\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:18:39 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 62\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false}",
     "server": [
-     "INFO:     127.0.0.1:60794 - \"GET /menus/1 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:56252 - \"GET /menus/1 HTTP/1.1\" 200"
     ]
    },
    {
     "stopped": [
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [19575]",
-     "INFO:     Stopping reloader process [19573]"
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [17462]",
+     " ▕  Stopping reloader process [17087]"
     ]
    }
   ],
   "noimport": [
    {
-    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \nINFO:     Will watch for changes in these directories: ['/Users/haneul/cafe-api']\nINFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\nINFO:     Started reloader process [19593] using WatchFiles\nINFO:     Started server process [19595]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\n"
+    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [18296] using WatchFiles\n ▕  Started server process [19043]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
    },
    {
     "cmd": "curl -i localhost:8000/menus/9",
     "out": "HTTP/1.1 500 Internal Server Error\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:18:41 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 21\r\n\u001b[1mcontent-type\u001b[0m: text/plain; charset=utf-8\r\n\r\nInternal Server Error",
     "server": [
-     "INFO:     127.0.0.1:60816 - \"GET /menus/9 HTTP/1.1\" 500 Internal Server Error",
-     "ERROR:    Exception in ASGI application",
+     " ▕  127.0.0.1:56389 - \"GET /menus/9 HTTP/1.1\" 500",
+     " ▕  Exception in ASGI application",
      "Traceback (most recent call last):",
      "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/protocols/http/httptools_impl.py\", line 437, in run_asgi",
      "    result = await app(  # type: ignore[func-returns-value]",
@@ -863,16 +863,16 @@
     "cmd": "curl -i localhost:8000/menus/1",
     "out": "HTTP/1.1 200 OK\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:18:41 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 62\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false}",
     "server": [
-     "INFO:     127.0.0.1:60818 - \"GET /menus/1 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:56398 - \"GET /menus/1 HTTP/1.1\" 200"
     ]
    },
    {
     "stopped": [
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [19595]",
-     "INFO:     Stopping reloader process [19593]"
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [19043]",
+     " ▕  Stopping reloader process [18296]"
     ]
    }
   ],
@@ -909,66 +909,66 @@
   ],
   "start_js": [
    {
-    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \nINFO:     Will watch for changes in these directories: ['/Users/haneul/cafe-api']\nINFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\nINFO:     Started reloader process [19137] using WatchFiles\nINFO:     Started server process [19139]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\n"
+    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [97606] using WatchFiles\n ▕  Started server process [98029]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
    },
    {
     "node": "menu9_start",
     "server": [
-     "INFO:     127.0.0.1:42054 - \"GET /menus/9 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:54553 - \"GET /menus/9 HTTP/1.1\" 200"
     ]
    },
    {
     "node": "order_start",
     "server": [
-     "INFO:     127.0.0.1:52022 - \"POST /orders HTTP/1.1\" 200 OK",
-     "INFO:     127.0.0.1:52038 - \"POST /orders HTTP/1.1\" 200 OK",
-     "INFO:     127.0.0.1:52022 - \"POST /orders HTTP/1.1\" 200 OK",
-     "INFO:     127.0.0.1:52038 - \"POST /orders HTTP/1.1\" 422 Unprocessable Content"
+     " ▕  127.0.0.1:54557 - \"POST /orders HTTP/1.1\" 200",
+     " ▕  127.0.0.1:54559 - \"POST /orders HTTP/1.1\" 200",
+     " ▕  127.0.0.1:54557 - \"POST /orders HTTP/1.1\" 200",
+     " ▕  127.0.0.1:54559 - \"POST /orders HTTP/1.1\" 422"
     ]
    },
    {
     "stopped": [
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [19139]",
-     "INFO:     Stopping reloader process [19137]"
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [98029]",
+     " ▕  Stopping reloader process [97606]"
     ]
    }
   ],
   "final_js": [
    {
-    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \nINFO:     Will watch for changes in these directories: ['/Users/haneul/cafe-api']\nINFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\nINFO:     Started reloader process [19402] using WatchFiles\nINFO:     Started server process [19404]\nINFO:     Waiting for application startup.\nINFO:     Application startup complete.\n"
+    "start": "\n ⚡️ Starting FastAPI in development mode\n \n 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)\n \n 💡 You can configure an entrypoint in pyproject.toml for this app with:\n \n    [tool.fastapi]\n    entrypoint = \"main:app\"\n \n 🌐 Server started at http://127.0.0.1:8000\n    Documentation at http://127.0.0.1:8000/docs\n \n  Logs:\n \n ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']\n ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)\n ▕  Started reloader process [12859] using WatchFiles\n ▕  Started server process [13573]\n ▕  Waiting for application startup.\n ▕  Application startup complete.\n"
    },
    {
     "node": "menu9_final",
     "server": [
-     "INFO:     127.0.0.1:56416 - \"GET /menus/9 HTTP/1.1\" 404 Not Found"
+     " ▕  127.0.0.1:55916 - \"GET /menus/9 HTTP/1.1\" 404"
     ]
    },
    {
     "node": "order_final",
     "server": [
-     "INFO:     127.0.0.1:56432 - \"POST /orders HTTP/1.1\" 201 Created",
-     "INFO:     127.0.0.1:56444 - \"POST /orders HTTP/1.1\" 400 Bad Request",
-     "INFO:     127.0.0.1:56432 - \"POST /orders HTTP/1.1\" 400 Bad Request",
-     "INFO:     127.0.0.1:56444 - \"POST /orders HTTP/1.1\" 422 Unprocessable Content"
+     " ▕  127.0.0.1:55926 - \"POST /orders HTTP/1.1\" 201",
+     " ▕  127.0.0.1:55928 - \"POST /orders HTTP/1.1\" 400",
+     " ▕  127.0.0.1:55926 - \"POST /orders HTTP/1.1\" 400",
+     " ▕  127.0.0.1:55928 - \"POST /orders HTTP/1.1\" 422"
     ]
    },
    {
     "cmd": "curl localhost:8000/orders",
     "out": "[{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}]",
     "server": [
-     "INFO:     127.0.0.1:56448 - \"GET /orders HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:55938 - \"GET /orders HTTP/1.1\" 200"
     ]
    },
    {
     "stopped": [
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [19404]",
-     "INFO:     Stopping reloader process [19402]"
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [13573]",
+     " ▕  Stopping reloader process [12859]"
     ]
    }
   ]
@@ -978,34 +978,34 @@
    "code": "async function main() {\n  const res = await fetch(\"http://localhost:8000/menus/9\");\n  console.log(res.status, res.ok);\n  const data = await res.json();\n  console.log(data);\n}\n\nmain();\n",
    "out": "200 true\n{ message: '9번 메뉴는 없어요' }",
    "server": [
-    "INFO:     127.0.0.1:42054 - \"GET /menus/9 HTTP/1.1\" 200 OK"
+    " ▕  127.0.0.1:54553 - \"GET /menus/9 HTTP/1.1\" 200"
    ]
   },
   "order_start": {
    "code": "async function order(menuId, qty) {\n  const res = await fetch(\"http://localhost:8000/orders\", {\n    method: \"POST\",\n    headers: { \"Content-Type\": \"application/json\" },\n    body: JSON.stringify({ menuId: menuId, qty: qty }),\n  });\n  const data = await res.json();\n  if (res.ok) {\n    console.log(res.status, \"주문 번호\", data.id);\n  } else if (res.status === 400) {\n    console.log(res.status, data.detail);\n  } else {\n    console.log(res.status, \"수량을 다시 봐 주세요\");\n  }\n}\n\nasync function main() {\n  await order(1, 2);\n  await order(2, 1);\n  await order(99, 1);\n  await order(1, 0);\n}\n\nmain();\n",
    "out": "200 주문 번호 1\n200 주문 번호 2\n200 주문 번호 3\n422 수량을 다시 봐 주세요",
    "server": [
-    "INFO:     127.0.0.1:52022 - \"POST /orders HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:52038 - \"POST /orders HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:52022 - \"POST /orders HTTP/1.1\" 200 OK",
-    "INFO:     127.0.0.1:52038 - \"POST /orders HTTP/1.1\" 422 Unprocessable Content"
+    " ▕  127.0.0.1:54557 - \"POST /orders HTTP/1.1\" 200",
+    " ▕  127.0.0.1:54559 - \"POST /orders HTTP/1.1\" 200",
+    " ▕  127.0.0.1:54557 - \"POST /orders HTTP/1.1\" 200",
+    " ▕  127.0.0.1:54559 - \"POST /orders HTTP/1.1\" 422"
    ]
   },
   "menu9_final": {
    "code": "async function main() {\n  const res = await fetch(\"http://localhost:8000/menus/9\");\n  console.log(res.status, res.ok);\n  const data = await res.json();\n  console.log(data);\n}\n\nmain();\n",
    "out": "404 false\n{ detail: '9번 메뉴는 없어요' }",
    "server": [
-    "INFO:     127.0.0.1:56416 - \"GET /menus/9 HTTP/1.1\" 404 Not Found"
+    " ▕  127.0.0.1:55916 - \"GET /menus/9 HTTP/1.1\" 404"
    ]
   },
   "order_final": {
    "code": "async function order(menuId, qty) {\n  const res = await fetch(\"http://localhost:8000/orders\", {\n    method: \"POST\",\n    headers: { \"Content-Type\": \"application/json\" },\n    body: JSON.stringify({ menuId: menuId, qty: qty }),\n  });\n  const data = await res.json();\n  if (res.ok) {\n    console.log(res.status, \"주문 번호\", data.id);\n  } else if (res.status === 400) {\n    console.log(res.status, data.detail);\n  } else {\n    console.log(res.status, \"수량을 다시 봐 주세요\");\n  }\n}\n\nasync function main() {\n  await order(1, 2);\n  await order(2, 1);\n  await order(99, 1);\n  await order(1, 0);\n}\n\nmain();\n",
    "out": "201 주문 번호 1\n400 라떼는 품절이에요\n400 99번 메뉴는 없어요\n422 수량을 다시 봐 주세요",
    "server": [
-    "INFO:     127.0.0.1:56432 - \"POST /orders HTTP/1.1\" 201 Created",
-    "INFO:     127.0.0.1:56444 - \"POST /orders HTTP/1.1\" 400 Bad Request",
-    "INFO:     127.0.0.1:56432 - \"POST /orders HTTP/1.1\" 400 Bad Request",
-    "INFO:     127.0.0.1:56444 - \"POST /orders HTTP/1.1\" 422 Unprocessable Content"
+    " ▕  127.0.0.1:55926 - \"POST /orders HTTP/1.1\" 201",
+    " ▕  127.0.0.1:55928 - \"POST /orders HTTP/1.1\" 400",
+    " ▕  127.0.0.1:55926 - \"POST /orders HTTP/1.1\" 400",
+    " ▕  127.0.0.1:55928 - \"POST /orders HTTP/1.1\" 422"
    ]
   }
  },

@@ -51,7 +51,7 @@
 4강에서 배운 쿼리로도 주문을 받을 수는 있어요. `def create_order(menuId: int, qty: int = 1):`로 만들면 `curl -X POST "localhost:8000/orders?menuId=1&qty=2"`가 들어와요. 그런데 서버 기록을 보면 주문 내용이 주소째 남아요.
 
 ```
-INFO:     127.0.0.1:52590 - "POST /orders?menuId=1&qty=2 HTTP/1.1" 200 OK
+ ▕  127.0.0.1:54523 - "POST /orders?menuId=1&qty=2 HTTP/1.1" 200
 ```
 
 2강처럼 본문에 담아 보낸 요청은 이 서버에서 막혀요. 서버는 쿼리에서 `menuId`를 찾았는데 주문은 본문에 있으니까요.
@@ -240,7 +240,7 @@ content-type: application/json
 서버 터미널에는 한 줄이 찍혀요. `127.0.0.1:` 뒤의 번호(손님 쪽 포트)와 `date`는 화면마다 달라요.
 
 ```
-INFO:     127.0.0.1:53686 - "POST /orders HTTP/1.1" 200 OK
+ ▕  127.0.0.1:54615 - "POST /orders HTTP/1.1" 200
 ```
 
 ### 3. 주문 목록 보기와 잔 수 빼고 주문하기
@@ -360,15 +360,15 @@ fastapi-body-slides.pdf     슬라이드 PDF
 
 시작 코드는 4강 끝 코드, 끝 코드는 5강 끝 코드의 `main.py`예요. `demo.py`는 중간 단계(쿼리로 받는 코드, `qty: int`, `qty: int = 1`, `order["menuId"]`, `menu_id` 칸)를 5강 끝 코드에서 글자를 바꿔 만들고, 마지막에 끝 코드가 5강 끝 코드와 글자 하나까지 같은지 확인해요. 정답 저장소 위치는 `CAFE_REF` 환경 변수로 바꿀 수 있어요.
 
-출력은 uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, fastapi-cli 0.0.34, Pydantic 2.14.4, Starlette 1.11.2, Uvicorn 0.58.0, curl 8.5.0으로 2026-12-21에 실제로 실행했어요. 경로는 `/Users/haneul/cafe-api`로 맞췄어요. fetch는 Node v22.24.0과 Prettier 3.8.1로 실행했어요(수업 기준은 Node 26이고 fetch 결과는 같아요). 2강 연습 서버와 비교한 화면(415, 400, 201)은 2강 `tools/out/res.json`의 실제 출력을 옮겼어요. 저장으로 서버가 다시 켜지는 장면은 스크립트가 같은 내용으로 `main.py`를 다시 써서 재현했어요. 제작 환경에서는 8000번 포트를 다른 작업과 같이 써서 서버를 켜는 단계를 `flock /tmp/cafe-8000.lock`으로 감쌌어요. 다시 찍기 전에 8000번을 쓰는 서버를 모두 꺼 둬요.
+출력은 uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, fastapi-cli 0.0.34, Pydantic 2.14.4, Starlette 1.11.2, Uvicorn 0.58.0, curl 8.5.0으로 2026-12-21에 실제로 실행했어요. 경로는 `/Users/haneul/cafe-api`로 맞췄어요. fetch는 Node v22.24.0과 Prettier 3.8.1로 실행했어요(수업 기준은 Node 26이고 fetch 결과는 같아요). 2강 연습 서버와 비교한 화면(415, 400, 201)은 2강 `tools/out/res.json`의 실제 출력을 옮겼어요. 저장으로 서버가 다시 켜지는 장면은 스크립트가 같은 내용으로 `main.py`를 다시 써서 재현했어요. 다시 찍기 전에 8000번을 쓰는 서버를 모두 꺼 둬요.
 
 재구성 그림: 22쪽 `/docs`(Swagger UI)는 브라우저로 찍지 않고 실제 서버의 `openapi.json`(OAS 3.1.0, 경로와 요약)으로 모양을 다시 그렸어요. 예시 값 `{"menuId": 0, "qty": 1}`은 Swagger UI가 스키마에서 예시를 만드는 규칙(정수는 0, 기본값이 있으면 기본값)을 따라 적었어요. 23쪽 오른쪽 JSON은 실제 `openapi.json`의 `components.schemas.OrderIn`이고 짧은 칸은 한 줄로 모았어요. 터미널과 편집기 창은 그림으로 그렸어요.
 
-Mac에서 남은 일: 이 환경에는 브라우저가 없어서 `build_player.js`, `export.js`, `check.js`, `boxcheck.js`, `playshots.js`, 표지와 파트 촬영을 실행하지 않았어요. 레이아웃은 글자 폭 계산으로만 검산했어요. Mac에서 아래 명령으로 HTML과 PDF를 만들고 모든 장을 원본 크기로 봐야 해요. 22쪽은 실제 Swagger UI 화면과 대조해 보면 좋아요.
+슬라이드를 고치면 아래 명령으로 HTML과 PDF를 다시 만들고, 고친 장을 원본 크기로 봐요.
 
 ```bash
 python3 tools/demo.py setup
-flock /tmp/cafe-8000.lock python3 tools/demo.py run   # flock이 없는 Mac에서는 python3 tools/demo.py run
+python3 tools/demo.py run
 python3 tools/gen.py slides
 node ../tools/check.js slides shots
 node ../tools/boxcheck.js slides

@@ -27,7 +27,7 @@
 - 터미널과 Git 9강의 uv, 파이썬 프로그래밍 4강의 딕셔너리 리스트, 8강의 `return`과 `None`, 13강의 클래스로 객체 만들기, 16강의 `@property`, 17강의 `from 모듈 import 이름`을 이어서 써요.
 - React 13강의 `~/cafe-server`와 `uv run python -m http.server 8000`, 자바스크립트 7강의 JSON, Docker와 데이터베이스 3강의 웹 서버와 앱 서버(nginx)를 비교에 써요.
 - 시작 코드는 없어요. 홈 폴더에서 새 프로젝트 `~/cafe-api`를 만들어요. 이 폴더를 이번 과목 9강까지 계속 키워요.
-- 터미널은 두 개를 써요. 하나는 서버를 켜 두고, 다른 하나에서 손님 역할로 curl을 쳐요. 2강의 연습 서버가 켜져 있으면 먼저 `Ctrl+C`로 꺼요(같은 8000번을 써요).
+- 터미널은 두 개를 써요. 하나는 서버를 켜 두고, 다른 하나에서 손님 역할로 curl을 쳐요. React 13강의 `http.server`나 2강의 연습 서버가 켜져 있으면 먼저 `Ctrl+C`로 꺼요. 같은 8000번이라, Mac에서는 오류 없이 같이 켜져서 엉뚱한 서버가 답할 수 있어요.
 - Windows는 Git Bash에서 쳐요. PowerShell의 `curl`은 다른 명령이라 옵션이 달라요.
 
 ## 구성
@@ -337,7 +337,8 @@ curl localhost:8000/menus
 | --- | --- | --- |
 | `zsh: no matches found: fastapi[standard]` | zsh가 대괄호를 파일 이름 패턴으로 읽어요 | `uv add "fastapi[standard]"`처럼 큰따옴표로 감싸요 |
 | `curl: (7) Failed to connect to localhost port 8000 after 0 ms: Couldn't connect to server` | 서버가 꺼져 있어요 | 터미널 1에서 `uv run fastapi dev`를 치고 `Application startup complete.`를 본 뒤 보내요 |
-| `[Errno 98] Address already in use` (Mac은 `[Errno 48]`) | 8000번에 서버가 이미 켜져 있어요(2강 연습 서버 포함) | 먼저 켠 터미널에서 `Ctrl+C`로 끄고 다시 켜요 |
+| `[Errno 98] Address already in use` (Mac은 `[Errno 48]`) | 다른 터미널에서 `fastapi dev`를 이미 켰어요 | 먼저 켠 터미널에서 `Ctrl+C`로 끄고 다시 켜요 |
+| 오류 없이 켰는데 `curl -i localhost:8000/menus`가 `404 File not found`이고 `Server: SimpleHTTP`예요 | React 13강의 `http.server`가 같이 켜져 있어요(Mac) | `http.server`를 켠 터미널에서 `Ctrl+C`로 꺼요. `server: uvicorn`이 나오면 우리 서버예요 |
 | `Could not find a default file to run, please provide an explicit path` | 폴더에 `main.py`(또는 `app.py`, `api.py`)가 없어요 | 파일 이름을 `main.py`로 두거나 `uv run fastapi dev 파일이름.py`로 켜요 |
 | `{"detail":"Not Found"}` (404) | 함수를 달지 않은 주소예요 | `@app.get`의 주소와 curl의 주소를 한 글자씩 비교해요 |
 | `{"detail":"Method Not Allowed"}` (405) | 그 주소에 없는 메서드예요 | 응답의 `allow` 헤더를 봐요 |
@@ -361,8 +362,8 @@ tools/
   demo.py             모든 장면을 실제로 실행해 out/res.json에 모아요
   out/res.json        실제 출력
   gen.py              장 생성과 배치 검사(base.py, slides.py, slides2.py를 읽어요)
-fastapi-first-slides.html  배포용 HTML (Mac에서 만들어요)
-fastapi-first-slides.pdf   슬라이드 PDF (Mac에서 만들어요)
+fastapi-first-slides.html  배포용 HTML
+fastapi-first-slides.pdf   슬라이드 PDF
 ```
 
 출력은 `tools/demo.py`가 가상 터미널(100칸, 색 켬)에서 실제로 실행해서 모아요. uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, fastapi-cli 0.0.34, Uvicorn 0.58.0, Starlette 1.11.2, Pydantic 2.14.4, curl 8.5.0, zsh 5.9예요. 홈 폴더는 같은 길이의 임시 경로에서 실행하고 `/Users/haneul`로 바꿔 적었어요. 끝 코드는 3강 끝 코드(`main.py`, `pyproject.toml`, `.python-version`)과 글자까지 같은지 스크립트가 확인해요. 8000번은 다른 강의 스크립트와 같이 쓰니 락으로 감싸서 돌려요.
@@ -381,8 +382,8 @@ node ../tools/export.js slides fastapi-first-slides.pdf
 - 3쪽의 501 응답 아래 HTML 18줄, `uv add`의 설치 목록(59줄 중 6줄만), `fastapi dev` 출력의 빈 줄, 문법 오류 Traceback의 가운데 줄은 줄였고, 줄인 곳마다 장에 적었어요.
 - 연습 서버 출력은 2강의 `cafe_server.py`를 이번에 같은 방법으로 켜서 받았어요.
 - 문법 오류 장의 curl은 4초 기다린 뒤 `Ctrl+C`로 멈췄어요. `curl -m 5`로 보내면 `curl: (28) Operation timed out after 5002 milliseconds with 0 bytes received`가 나와요(노트에 적었어요).
-- 재구성 그림: 23쪽 `/docs`, 25쪽 Try it out(이 환경에 브라우저가 없어서 실제 `/openapi.json`, curl로 받은 본문과 헤더, 서버 로그로 다시 그렸어요. Curl 칸은 Swagger UI의 형식을 따라 적었어요), 27쪽 웹 서버와 앱 서버 그림, 35쪽 9강 예고 그림(실행 결과 아님).
-- Mac에서 남은 일: `build_player.js`, `export.js`, `check.js`, `boxcheck.js`, `playshots.js`로 HTML·PDF 만들기와 전 장 화면 검수, 표지와 파트 첫 장 촬영, `/docs` 실제 화면과 재구성 그림 대조. 이 환경에서는 글자 폭 계산으로 상자 넘침과 겹침만 검사했어요(`gen.py`의 배치 검사).
+- 재구성 그림: 23쪽 `/docs`, 25쪽 Try it out(실제 `/openapi.json`, curl로 받은 본문과 헤더, 서버 로그로 다시 그렸어요. 주소 목록과 Curl 칸은 Mac 브라우저의 실제 `/docs`와 맞춰 봤어요), 27쪽 웹 서버와 앱 서버 그림, 35쪽 9강 예고 그림(실행 결과 아님).
+- Mac에서 2강 연습 서버나 `http.server`를 켜 둔 채 `fastapi dev`를 켜면 `[Errno 48]` 없이 같이 켜져요. 앞의 둘은 모든 주소에서, uvicorn은 `127.0.0.1`에서만 기다려서예요. `http.server`는 IPv6 주소에서도 기다려서 `curl localhost`에 먼저 답했고, 연습 서버일 때는 uvicorn이 답했어요.
 
 </details>
 

@@ -4,12 +4,14 @@
   then main.py starts as tag s131 of the answer repo and ends as tag s132 (checked byte for byte at the end).
 - One `uv run fastapi dev` server runs per scene. Between steps main.py is rewritten and the scene waits for the
   dev server's reload ("Application startup complete."), the way a student saves the file in VS Code.
+- The dev server runs in a pseudo terminal too: fastapi-cli prints its level bar (▕) only on a terminal and falls back to
+  "INFO:     ..." when its output is a file.
 - curl runs in a pseudo terminal (script), as in 2강. The zsh scene feeds an interactive zsh 5.9 its line.
 - The project lives in a temporary folder; every path in the saved text is changed to /Users/haneul/cafe-api.
 - Port 8000 is shared with other jobs: run the whole script under the lock, `flock /tmp/cafe-8000.lock python3 tools/demo.py`.
 Usage: flock /tmp/cafe-8000.lock python3 tools/demo.py   (CAFE_API=/path/to/cafe-api repo, UV=/path/to/uv override)
 """
-import json, os, re, shutil, signal, subprocess, tempfile, time
+import json, os, pty, re, shutil, signal, subprocess, tempfile, threading, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 UV = os.environ.get("UV", "/usr/local/bin/uv")
@@ -106,12 +108,16 @@ def port_free():
 
 
 class Server:
-    """`uv run fastapi dev` in the project, its log in a file. new_lines() gives the lines since the last call."""
+    """`uv run fastapi dev` in the project, on a pseudo terminal whose output is copied to a file. new_lines() gives the lines since the last call."""
     def __init__(self):
         assert port_free(), "port 8000 is busy: run under flock /tmp/cafe-8000.lock and wait for the other job"
         self.log = os.path.join(TMP, "server.log")
-        self.f = open(self.log, "w")
-        self.p = subprocess.Popen([UV, "run", "fastapi", "dev"], cwd=PROJ, env=ENV, stdout=self.f, stderr=subprocess.STDOUT, start_new_session=True)
+        self.f = open(self.log, "wb")
+        self.m, s = pty.openpty()
+        self.p = subprocess.Popen([UV, "run", "fastapi", "dev"], cwd=PROJ, env=ENV, stdin=s, stdout=s, stderr=s, start_new_session=True)
+        os.close(s)
+        self.t = threading.Thread(target=self.copy, daemon=True)
+        self.t.start()
         for _ in range(120):
             time.sleep(0.25)
             if "Application startup complete." in self.text():
@@ -119,8 +125,20 @@ class Server:
         self.pos = 0
         self.first = self.new_lines(0)
 
+    def copy(self):
+        while True:
+            try:
+                b = os.read(self.m, 65536)
+            except OSError:
+                return
+            if not b:
+                return
+            self.f.write(b)
+            self.f.flush()
+
     def text(self):
-        return show(open(self.log, encoding="utf-8").read())
+        t = open(self.log, encoding="utf-8", errors="replace").read().replace("\r", "")
+        return show(re.sub(r"\x1b\][^\x1b\x07]*(?:\x1b\\|\x07)|\x1b\[[0-9;?]*[A-Za-z]", "", t))
 
     def new_lines(self, wait=0.4):
         time.sleep(wait)
@@ -150,8 +168,10 @@ class Server:
             if port_free():
                 break
             time.sleep(0.25)
+        self.t.join(5)
+        lines = self.new_lines(0.2)
         self.f.close()
-        return self.new_lines(0.2)
+        return lines
 
 
 def scene(name, start, steps):

@@ -1,24 +1,23 @@
 #!/usr/bin/env bash
 # Makes the three projects tools/demo.py runs, in $WORK (default /tmp/l137). Run once; demo.py reuses them.
-#   cafe-api   uv init --no-package, uv add "fastapi[standard]" "psycopg[binary]" (the backbone's s136 pyproject)
+#   cafe-api   s136 of 131's cafe-api-steps (pyproject.toml, uv.lock), uv sync
 #   my-cafe    create-vite 9.4.0 react-ts (React 2강), Tailwind 4.3 (React 5강), src = React 14강's last shape
-#              (tools/front/start/my-cafe, copied from 93's tools/out/res.json state "retry" after Prettier)
+#              (tools/front/start/my-cafe: 93-react-loading-error/start with its README's steps 1~6 applied)
 #   next-cafe  create-next-app 16.5.1 with the recommended defaults (Next.js 2강), app/components/data = Next.js 6강's
 #              last shape (tools/front/start/next-cafe, copied from 99's tools/pages/route)
-# Node.js 26 comes from $NODEBIN (an extracted node-v26 tarball, or `npm i node@26` in an empty folder and its
-# node_modules/node/bin). uv is /usr/local/bin/uv 0.14.0.
+# Needs Node.js 26 and uv on PATH (UV overrides uv).
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 WORK="${WORK:-/tmp/l137}"
-NODEBIN="${NODEBIN:-/tmp/node-v26.15.1-linux-x64/bin}"
-UV="${UV:-/usr/local/bin/uv}"
-export PATH="$NODEBIN:$PATH" NEXT_TELEMETRY_DISABLED=1
+UV="${UV:-uv}"
+export NEXT_TELEMETRY_DISABLED=1
 mkdir -p "$WORK"
 cd "$WORK"
 
 if [ ! -d cafe-api ]; then
-  "$UV" init --no-package cafe-api
-  (cd cafe-api && "$UV" add "fastapi[standard]" "psycopg[binary]")
+  cp -r "$HERE/../../131-fastapi-first/tools/cafe-api-steps/s136" cafe-api
+  touch cafe-api/README.md
+  (cd cafe-api && "$UV" sync)
 fi
 
 if [ ! -d my-cafe ]; then

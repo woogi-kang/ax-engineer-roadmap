@@ -81,7 +81,7 @@ o.append(sat_label(96, ta.top + ta.h + 26, "-> Menu가 있을 때 (6강 끝 코�
 tb2 = cterm(96, ta.top + ta.h + 62, 840, "ret_yes", 0, 22, keep=short_i, attrs=fade(3), lh=1.65)
 o.append(tb2.html())
 o.append(tb2.box(3, status_line(tb2.lines), "500 Internal Server Error", RED))
-lgr = lterm(960, ta.top + ta.h + 62, 864, [l for l in tb_short(slog("ret_yes", 0)) if not l.startswith(("INFO", "ERROR", "Traceback", "  (", "  File"))], 18, attrs=fade(3))
+lgr = lterm(960, ta.top + ta.h + 62, 864, [l for l in tb_short(slog("ret_yes", 0)) if not l.startswith((" ▕", "Traceback", "  (", "  File"))], 18, attrs=fade(3))
 o.append(lgr.html())
 o.append(tag(960, max(tb2.top + tb2.h, lgr.top + lgr.h) + 34, "고치기: return을 raise로 바꿔요", GR, 4, 28, lead=False))
 need("e_return", "bottom", max(tb2.top + tb2.h, lgr.top + lgr.h) + 34 + 30, 1030)

@@ -1,32 +1,38 @@
 """Runs every command of FastAPI 8강 (PostgreSQL에 저장하기) for real and saves the outputs to tools/out/res.json.
 
-- The project is built in a scratch folder the way a student builds ~/cafe-api: `uv init --no-package cafe-api`,
-  `uv add "fastapi[standard]"`, then 7강's main.py (tag s135). `uv add "psycopg[binary]"` and 8강's main.py (tag s136)
-  come next. Paths in the outputs are rewritten to /Users/haneul (the home the other decks show).
-- PostgreSQL: Docker Hub is closed here, so the `my-pg` container (postgres:18) cannot start. A local PostgreSQL 16 server
-  listens on localhost:5432 with the same password (cafe1234) and database (shop_demo). Every psql line is run against it;
-  the slides show the student's `docker exec ... psql` command. Each scene loads ../cafe.sql first, so the rows and the
-  id numbers are always the same.
-- The server is `uv run fastapi dev` on port 8000. Port 8000 and the database are shared with other decks, so run the
-  whole script under the lock:   flock /tmp/cafe-8000.lock python3 tools/demo.py
-- The cafe.sql download is served from a local copy on port 8000 (the site file does not exist before the merge); curl's
-  progress table does not show the host, so the output is the same.
+- The project starts in a scratch folder as ~/cafe-api stands at the end of 7강 (s135 of 131's cafe-api-steps, uv.lock too).
+  `uv add "psycopg[binary]"` and 8강's main.py (s136) come next. Paths are rewritten to /Users/haneul.
+- PostgreSQL is a running postgres:18 container (PG_CONTAINER, PG_PORT; user postgres, password cafe1234, database shop_demo).
+  psql lines really run as `docker exec -it <container> psql ...`; the container's name is written as my-pg.
+  Each scene loads ../cafe.sql first (it DROPS the tables menus and orders), so the rows and the ids are always the same.
+- The server is `uv run fastapi dev` in a pseudo terminal: fastapi-cli prints its level bar (▕) only on a terminal and falls
+  back to "INFO:     ..." when its output is a file. curl and psql get a pseudo terminal too.
+- With API_PORT or PG_PORT set, those ports are used for real and written as 8000 and 5432.
+- The cafe.sql download is served from a local copy (curl's progress table does not show the host).
+Usage: python3 tools/demo.py
+  env: API_PORT (8000), PG_PORT (5432), PG_CONTAINER (my-pg), UV, UV_PYTHON, CAFE_REPO (a repo made by make_repo.sh)
 """
-import json, os, re, shutil, signal, subprocess, time
+import fcntl, json, os, pty, re, select, shutil, signal, struct, subprocess, tempfile, termios, threading, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CH = os.path.dirname(HERE)
-UV = os.environ.get("UV", "/usr/local/bin/uv")
-GIT_SRC = os.environ.get("CAFE_REPO", "/home/claude/w/cafe-api")
-WORK = "/tmp/l136w"
+UV = os.environ.get("UV") or shutil.which("uv")
+API_PORT = os.environ.get("API_PORT", "8000")
+PG_PORT = os.environ.get("PG_PORT", "5432")
+PG = os.environ.get("PG_CONTAINER", "my-pg")
+WORK = os.path.realpath(tempfile.mkdtemp(prefix="l136-"))
 PROJ = os.path.join(WORK, "cafe-api")
+GIT_SRC = os.environ.get("CAFE_REPO")
+if not GIT_SRC:
+    GIT_SRC = os.path.join(WORK, "steps")
+    subprocess.run(["bash", os.path.join(CH, "..", "131-fastapi-first", "tools", "cafe-api-steps", "make_repo.sh"), GIT_SRC], check=True, capture_output=True)
 HOME_SHOW = "/Users/haneul"
-ENV = {**os.environ, "NO_COLOR": "1", "PGPASSWORD": "cafe1234", "PSQL_PAGER": "cat", "PAGER": "cat", "COLUMNS": "120"}
+ENV = {**os.environ, "NO_COLOR": "1", "TERM": "xterm-256color"}
 ENV.pop("UV_NATIVE_TLS", None)
 for k in list(ENV):
     if "proxy" in k.lower():
         ENV.pop(k)
-PSQL = "psql -h localhost -U postgres -d shop_demo"
+PSQL = f"docker exec -i {PG} psql -U postgres -d shop_demo"
 DOCKER_PSQL = "docker exec -it my-pg psql -U postgres -d shop_demo"
 RES = {"versions": {}, "scenes": {}, "code": {}}
 
@@ -34,8 +40,43 @@ RES = {"versions": {}, "scenes": {}, "code": {}}
 def show(t):
     """Paths as a student on a Mac sees them."""
     t = t.replace(PROJ, HOME_SHOW + "/cafe-api").replace(WORK, HOME_SHOW)
+    t = re.sub(r'(File ")/\S+?(/cpython-3)', r"\1" + HOME_SHOW + r"/.local/share/uv/python\2", t)
     t = t.replace(os.path.expanduser("~"), HOME_SHOW)
-    return t
+    t = t.replace(f"docker exec -it {PG} ", "docker exec -it my-pg ")
+    return re.sub(rf"(?<=[:\s]){API_PORT}\b", "8000", re.sub(rf"(?<=[\s'])" + PG_PORT + r"\b", "5432", t))
+
+
+def real(t):
+    """The ports this run uses, in a command or a file the lesson writes with 8000 and 5432."""
+    return t.replace("localhost:8000", "localhost:" + API_PORT).replace("port=5432", "port=" + PG_PORT)
+
+
+def tty():
+    m, s = pty.openpty()
+    fcntl.ioctl(s, termios.TIOCSWINSZ, struct.pack("HHHH", 50, 200, 0, 0))
+    return m, s
+
+
+def run_tty(cmd, cwd):
+    """Runs cmd in a pseudo terminal of 200 columns and returns what the terminal received."""
+    m, s = tty()
+    p = subprocess.Popen(["bash", "-c", cmd], cwd=cwd, env=ENV, stdin=s, stdout=s, stderr=s, start_new_session=True)
+    os.close(s)
+    out = b""
+    while True:
+        if select.select([m], [], [], 0.2)[0]:
+            try:
+                d = os.read(m, 65536)
+            except OSError:
+                break
+            if not d:
+                break
+            out += d
+        elif p.poll() is not None:
+            break
+    p.wait()
+    os.close(m)
+    return out
 
 
 def git_show(ref):
@@ -43,51 +84,79 @@ def git_show(ref):
 
 
 def sh(cmd, cwd=PROJ):
-    """Runs cmd in a pseudo terminal (script), the way a student's terminal shows it."""
-    r = subprocess.run(["script", "-qfec", cmd, "/dev/null"], cwd=cwd, env=ENV, capture_output=True)
-    return show(r.stdout.decode().replace("\r\n", "\n").rstrip("\n"))
+    """Runs cmd in a pseudo terminal, the way a student's terminal shows it."""
+    return show(run_tty(real(cmd), cwd).decode().replace("\r\n", "\n").rstrip("\n"))
 
 
 def psql(sql_or_flags, shown=None):
-    """A psql line against the local server; shown is the docker exec line the student types."""
-    out = sh(f"{PSQL} {sql_or_flags}")
+    """A psql line in the container, on a terminal (-it) as the student types it."""
+    out = sh(f"{PSQL.replace(' -i ', ' -it ')} {sql_or_flags}")
     return {"cmd": shown or f"{DOCKER_PSQL} {sql_or_flags}", "out": out}
 
 
 def load_sql():
-    r = subprocess.run(f"{PSQL} -q -f {os.path.join(CH, 'cafe.sql')}", shell=True, env=ENV, capture_output=True, text=True)
+    r = subprocess.run(f"{PSQL} -q < '{os.path.join(CH, 'cafe.sql')}'", shell=True, env=ENV, capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
 
 
 def write_main(code):
     with open(os.path.join(PROJ, "main.py"), "w") as f:
-        f.write(code)
+        f.write(real(code))
 
 
 def port_free():
-    return subprocess.run("curl -s -o /dev/null localhost:8000/", shell=True).returncode == 7
+    return subprocess.run(f"curl -s -o /dev/null localhost:{API_PORT}/", shell=True).returncode == 7
 
 
 class Server:
     """uv run fastapi dev in the project. new_lines() returns the log lines written since the last call."""
     def __init__(self, cmd="uv run fastapi dev", cwd=PROJ):
-        assert port_free(), "port 8000 is busy"
+        assert port_free(), f"port {API_PORT} is busy"
         self.path = os.path.join(WORK, "srv.log")
-        self.log = open(self.path, "w+")
-        real = cmd.replace("uv ", UV + " ", 1) if cmd.startswith("uv ") else cmd
-        self.p = subprocess.Popen(real, cwd=cwd, shell=True, env=ENV, stdout=self.log, stderr=subprocess.STDOUT, start_new_session=True)
+        self.log = open(self.path, "wb")
+        if cmd.startswith("uv "):
+            cmd = cmd.replace("uv ", UV + " ", 1) + ("" if API_PORT == "8000" else f" --port {API_PORT}")
+        self.m, s = tty()
+        self.p = subprocess.Popen(cmd, cwd=cwd, shell=True, env=ENV, stdin=s, stdout=s, stderr=s, start_new_session=True)
+        os.close(s)
+        self.t = threading.Thread(target=self.copy, daemon=True)
+        self.t.start()
         for _ in range(80):
             time.sleep(0.25)
             if not port_free():
                 break
-        time.sleep(0.6)
+        if "fastapi" in cmd:
+            self.started(1)
+        time.sleep(0.5)
         self.pos = 0
         self.first = self.new_lines(wait=0)
 
-    def new_lines(self, wait=0.6):
+    def copy(self):
+        while True:
+            try:
+                b = os.read(self.m, 65536)
+            except OSError:
+                return
+            if not b:
+                return
+            self.log.write(b)
+            self.log.flush()
+
+    def text(self):
+        txt = open(self.path, encoding="utf-8", errors="replace").read().replace("\r", "")
+        return re.sub(r"\x1b\][^\x1b\x07]*(?:\x1b\\|\x07)|\x1b\[[0-9;?]*[A-Za-z]", "", txt)
+
+    def started(self, n):
+        """Waits until the app has started n times in all (a saved main.py starts it once more)."""
+        for _ in range(120):
+            if self.text().count("Application startup complete") >= n:
+                return
+            time.sleep(0.25)
+        raise RuntimeError(self.text()[-800:])
+
+    def new_lines(self, wait=1.0):
         time.sleep(wait)
-        self.log.flush()
-        txt = open(self.path, encoding="utf-8", errors="replace").read()
+        txt = self.text()
         out = txt[self.pos:]
         self.pos = len(txt)
         return [show(l.rstrip()) for l in out.split("\n") if l.strip() and '"GET / HTTP' not in l]
@@ -141,18 +210,18 @@ YUJA = '{"name": "유자차", "price": 5200}'
 
 
 def main():
-    shutil.rmtree(WORK, ignore_errors=True)
-    os.makedirs(WORK)
     s135, s136 = git_show("s135:main.py"), git_show("s136:main.py")
     RES["code"] = {"s135": s135, "s136": s136, "cafe_sql": open(os.path.join(CH, "cafe.sql")).read()}
 
     # ---- project as 7강 left it ----
-    subprocess.run([UV, "init", "--no-package", "cafe-api"], cwd=WORK, env=ENV, capture_output=True, check=True)
-    subprocess.run([UV, "add", "fastapi[standard]"], cwd=PROJ, env=ENV, capture_output=True, check=True)
-    os.remove(os.path.join(PROJ, "main.py"))
+    os.makedirs(PROJ)
+    for f in ("pyproject.toml", "uv.lock"):
+        open(os.path.join(PROJ, f), "w").write(git_show("s135:" + f))
+    open(os.path.join(PROJ, "README.md"), "w").close()
+    subprocess.run([UV, "sync"], cwd=PROJ, env=ENV, capture_output=True, check=True)
     write_main(s135)
     RES["versions"] = {"uv": sh(f"{UV} --version"), "python": sh(f"{UV} run python --version"), "curl": sh("curl --version").splitlines()[0],
-                       "psql": sh("psql --version"), "server": sh(f"{PSQL} -tA -c 'SHOW server_version'")}
+                       "psql": sh(f"docker exec {PG} psql --version"), "server": sh(f"{PSQL} -tA -c 'SHOW server_version'")}
     pk = subprocess.run([UV, "pip", "list"], cwd=PROJ, env=ENV, capture_output=True, text=True).stdout
     RES["versions"]["packages"] = {m.group(1): m.group(2) for m in re.finditer(r"^(fastapi|fastapi-cli|pydantic|starlette|uvicorn)\s+(\S+)", pk, re.M)}
 
@@ -165,7 +234,8 @@ def main():
               "curl localhost:8000/menus"]:
         rows.append({"cmd": c, "out": sh(c), "server": srv.new_lines()})
     write_main(s135)            # saving main.py (same text) is enough for the reloader
-    time.sleep(2.5)
+    time.sleep(4)
+    srv.started(2)
     rows.append({"cmd": "(main.py 저장)", "out": "", "server": srv.new_lines()})
     for c in ["curl localhost:8000/menus", "curl localhost:8000/orders"]:
         rows.append({"cmd": c, "out": sh(c), "server": srv.new_lines()})
@@ -178,7 +248,7 @@ def main():
     pub = os.path.join(WORK, "pub")
     os.makedirs(os.path.join(pub, "136-fastapi-postgres"))
     shutil.copy(os.path.join(CH, "cafe.sql"), os.path.join(pub, "136-fastapi-postgres"))
-    files = Server(f"python3 -m http.server 8000 --directory {pub}", pub)
+    files = Server(f"python3 -m http.server {API_PORT} --directory {pub}", pub)
     dl = sh("curl -O http://localhost:8000/136-fastapi-postgres/cafe.sql")
     files.stop()
     subprocess.run(f"{PSQL} -q -c 'DROP TABLE IF EXISTS orders; DROP TABLE IF EXISTS menus;'", shell=True, env=ENV, capture_output=True)
@@ -283,9 +353,10 @@ def main():
         "curl -i -X POST localhost:8000/orders -d '{\"menuId\": 1, \"qty\": 2}'",
     ])
 
-    load_sql()  # leave the shared database as cafe.sql makes it
+    load_sql()  # leave the database as cafe.sql makes it
     os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
     json.dump(RES, open(os.path.join(HERE, "out", "res.json"), "w"), ensure_ascii=False, indent=1)
+    shutil.rmtree(WORK, ignore_errors=True)
     print("saved", RES["versions"])
 
 

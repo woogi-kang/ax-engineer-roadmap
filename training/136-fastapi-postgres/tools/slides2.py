@@ -243,7 +243,7 @@ ts = S_(96, tc.top + tc.h + 20, 1728, lines[-2:], 21, attrs=fade(3))
 o.append(ts.html())
 o.append(ts.under(3, 0, "psycopg.errors.ForeignKeyViolation", RED))
 o.append(ts.box(4, 1 if len(ts.lines) > 1 else 0, 'Key (id)=(1) is still referenced from table "orders".', RED) if any("Key (id)" in t for _, t in ts.lines) else "")
-W("fk500", o, "아메리카노를 한 잔 주문한 뒤 아메리카노 메뉴를 지워 봐요. 손님은 500을 받아요. 서버 기록 맨 아래가 psycopg.errors.ForeignKeyViolation이에요. 주문 표가 1번 메뉴를 가리키고 있어서 지울 수 없다는 뜻이에요. 3파트에서 본 REFERENCES가 지켜 준 거예요. 데이터베이스는 할 일을 했지만, 손님은 무엇이 잘못됐는지 모르는 500을 받아요. 500은 서버 문제라는 번호인데, 이번 일은 손님이 고칠 수 있는 요청이라 4xx가 맞아요. 서버 기록은 마지막 두 줄만 옮겼어요." + REALN)
+W("fk500", o, "아메리카노를 두 잔 주문한 뒤 아메리카노 메뉴를 지워 봐요. 손님은 500을 받아요. 서버 기록 맨 아래가 psycopg.errors.ForeignKeyViolation이에요. 주문 표가 1번 메뉴를 가리키고 있어서 지울 수 없다는 뜻이에요. 3파트에서 본 REFERENCES가 지켜 준 거예요. 데이터베이스는 할 일을 했지만, 손님은 무엇이 잘못됐는지 모르는 500을 받아요. 500은 서버 문제라는 번호인데, 이번 일은 손님이 고칠 수 있는 요청이라 4xx가 맞아요. 서버 기록은 마지막 두 줄만 옮겼어요." + REALN)
 
 # FK -> 400 with try/except
 o = [sec("fk400")] + head(P6, "1강의 try와 except로 잡아서, 400과 할 일을 알려 줘요")
@@ -275,8 +275,7 @@ def err_slide(sid, title, code_lines, start, mark, scene, tail, ring_text, fix, 
     cc, co, cs = cmdout(scene, "curl -i localhost:8000/menus")
     tc = T(96, ee.top + ee.h + 28, 1728, no_headers([("cmd", cc)] + kinds(co)), 28, "터미널 · 손님", fade(2))
     o.append(tc.html())
-    lines, cut = tb(cs, tail)
-    ts = S_(96, tc.top + tc.h + 28, 1728, lines[-tail:], 28, attrs=fade(3))
+    ts = S_(96, tc.top + tc.h + 28, 1728, err_tail(cs, tail), 28, attrs=fade(3))
     o.append(ts.html())
     i_r = ts.find(ring_text)
     o.append(ts.box(4, i_r, ring_text, RED))
@@ -288,10 +287,10 @@ def err_slide(sid, title, code_lines, start, mark, scene, tail, ring_text, fix, 
 
 err_slide("e_conn", "데이터베이스가 꺼져 있거나 포트가 다르면 Connection refused", [S136[5].replace("port=5432", "port=5433")], 6, (0, "port=5433"), "e_port", 2,
           "Connection refused", "docker start my-pg로 켜고, DSN의 port를 docker run의 -p와 맞춰요",
-          "my-pg가 꺼져 있으면 서버는 켜지지만 요청마다 500이에요. 연결은 요청이 올 때 여니까요. 서버 기록 끝에 Connection refused와, 서버가 그 주소에서 받고 있느냐는 물음이 찍혀요. 수업에서는 같은 데이터베이스를 여러 사람이 쓰는 중이라 끄지 않고, DSN의 포트를 아무도 받지 않는 5433으로 바꿔서 같은 문구를 얻었어요. 포트를 잘못 적어도 똑같이 나요. docker ps로 my-pg가 켜져 있는지, DSN의 port가 docker run의 -p와 같은지 봐요." + REALN)
-err_slide("e_pw", "비밀번호가 다르면 password authentication failed", [S136[5].replace("password=cafe1234", "password=cafe")], 6, (0, "password=cafe"), "e_pw", 2,
+          "my-pg가 꺼져 있으면 서버는 켜지지만 요청마다 500이에요. 연결은 요청이 올 때 여니까요. 서버 기록 끝에 Connection refused와, 서버가 그 주소에서 받고 있느냐는 물음이 찍혀요. localhost는 ::1과 127.0.0.1 두 주소라서, 그 아래에 주소마다 실패한 까닭이 더 붙어요. psycopg.로 시작하는 줄을 찾으면 돼요. 이 장은 데이터베이스를 끄지 않고, DSN의 포트를 아무도 받지 않는 5433으로 바꿔서 같은 문구를 얻었어요. 포트를 잘못 적어도 똑같이 나요. docker ps로 my-pg가 켜져 있는지, DSN의 port가 docker run의 -p와 같은지 봐요." + REALN)
+err_slide("e_pw", "비밀번호가 다르면 password authentication failed", [S136[5].replace("password=cafe1234", "password=cafe")], 6, (0, "password=cafe"), "e_pw", 1,
           "password authentication failed", "DSN의 password를 docker run의 POSTGRES_PASSWORD와 같게 적어요",
-          "DSN의 비밀번호가 컨테이너를 만들 때 적은 POSTGRES_PASSWORD와 다르면, 데이터베이스가 연결을 거절해요. 문구는 password authentication failed for user postgres예요. 이번에도 연결은 요청마다 여니까 서버는 켜지고 요청이 500이에요. docker run 명령의 -e POSTGRES_PASSWORD 값을 DSN에 그대로 적어요. 볼륨에 이미 데이터가 있는 컨테이너는 처음 만들 때의 비밀번호를 계속 써요." + REALN)
+          "DSN의 비밀번호가 컨테이너를 만들 때 적은 POSTGRES_PASSWORD와 다르면, 데이터베이스가 연결을 거절해요. 문구는 password authentication failed for user postgres예요. 이번에도 연결은 요청마다 여니까 서버는 켜지고 요청이 500이에요. docker run 명령의 -e POSTGRES_PASSWORD 값을 DSN에 그대로 적어요. 볼륨에 이미 데이터가 있는 컨테이너는 처음 만들 때의 비밀번호를 계속 써요. 주소마다 실패한 까닭을 적은 아래 줄은 줄였어요." + REALN)
 
 
 def _dt(ts):
@@ -331,12 +330,12 @@ t1 = T(96, 196, 1728, rows, 22, "터미널 · 손님")
 o.append(t1.html())
 stop1 = RS[3]["stopped"]
 start2 = RS[4]["start"]
-sl = [("out", "^C" + stop1[0])] + [("out", l) for l in stop1[3:4]] + [("cmd", "uv run fastapi dev"), ("dim", "(시작 안내 줄은 줄였어요)")] + [("out", l) for l in start2 if "Started server process" in l or "startup complete" in l]
+sl = [("out", "^C"), ("info", stop1[0]), ("info", stop1[3])] + [("cmd", "uv run fastapi dev"), ("dim", "(시작 안내 줄은 줄였어요)")] + [("info", l) for l in start2 if "Started server process" in l or "startup complete" in l]
 ts = T(96, t1.top + t1.h + 20, 1728, sl, 22, "서버 터미널", fade(2))
 o.append(ts.html())
 o.append(ts.box(2, 0, "^C", OR, pad=2))
 o.append(tag(ts.xs(0, ts.lines[0][1]) + 30, ts.y(0), "Ctrl+C로 끄고", lt(OR), 2, 24))
-o.append(tag(ts.xs(2, ts.lines[2][1]) + 30, ts.y(2), "다시 켜요", lt(SRV), 2, 24))
+o.append(tag(ts.xs(3, ts.lines[3][1]) + 30, ts.y(3), "다시 켜요", lt(SRV), 2, 24))
 rows = [("cmd", cmds[2]["cmd"]), ("out", clean(cmds[2]["out"])), ("cmd", cmds[3]["cmd"]), ("out", clean(cmds[3]["out"]))]
 t2 = T(96, ts.top + ts.h + 20, 1728, rows, 22, "터미널 · 손님", fade(3))
 o.append(t2.html())
@@ -407,7 +406,7 @@ W("x_lesson2", o, "2강에서 연습 서버에 보낸 curl을 우리 서버에 �
 # =====================================================================================================================
 PW = "정리"
 o = [sec("trouble")] + head(PW, "막힐 때 보는 표")
-cols = [("서버 기록의 마지막 줄", 700), ("원인", 520), ("해결", 508)]
+cols = [("서버 기록의 오류 줄", 700), ("원인", 520), ("해결", 508)]
 TRB = [("OperationalError … Connection refused", "my-pg가 꺼졌거나 포트가 달라요", "docker start my-pg, DSN의 port"),
        ("password authentication failed", "DSN 비밀번호가 달라요", "POSTGRES_PASSWORD와 같게"),
        ('UndefinedTable: relation "menus" …', "cafe.sql을 안 넣었어요", "docker exec -i … < cafe.sql"),
@@ -416,7 +415,7 @@ TRB = [("OperationalError … Connection refused", "my-pg가 꺼졌거나 포트
        ("ForeignKeyViolation", "주문이 있는 메뉴를 지웠어요", "try/except로 400, 품절로 바꾸기"),
        ("SyntaxError at or near …", "값을 f-string으로 끼웠어요", "%s와 튜플로 넘기기")]
 o.append(table(96, 196, 1728, cols, [[e(c) for c in r] for r in TRB], 23, 92, colors={(r, 0): RED for r in range(len(TRB))}, mono_cols=(0, 2)))
-W("trouble", o, "오늘 만난 오류를 한 표에 모았어요. 손님 쪽에는 500만 보이니, 서버 터미널의 마지막 줄로 찾아요. 위 세 줄은 데이터베이스에 붙기 전의 준비 문제, 가운데 두 줄은 코드의 이름과 yield 문제, 아래 두 줄은 데이터베이스 규칙과 값을 넣는 방법 문제예요.")
+W("trouble", o, "오늘 만난 오류를 한 표에 모았어요. 손님 쪽에는 500만 보이니, 서버 터미널에서 psycopg.나 fastapi.로 시작하는 줄로 찾아요. 위 세 줄은 데이터베이스 준비 문제, 가운데 두 줄은 코드의 이름과 yield 문제, 아래 두 줄은 데이터베이스 규칙과 값을 넣는 방법 문제예요.")
 
 o = [sec("recap")] + head(PW, "7강의 리스트 자리에 SQL이 들어갔어요")
 cols = [("할 일", 300), ("7강: 파이썬 리스트", 640), ("8강: PostgreSQL", 788)]

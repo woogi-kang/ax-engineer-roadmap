@@ -2,13 +2,13 @@
 the README's main.py blocks are the s136 code line for line, cafe.sql is the s136 file, and the shared-list fragments
 (curriculum.json, experiments.json) have the keys and shapes the site expects.
 Usage: python3 tools/verify.py [path to the fragments folder]"""
-import json, os, re, subprocess, sys
+import json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CH = os.path.dirname(HERE)
 ROOT = os.path.dirname(CH)
 FRAG = sys.argv[1] if len(sys.argv) > 1 else None
-REPO = os.environ.get("CAFE_REPO", "/home/claude/w/cafe-api")
+S136 = os.path.join(ROOT, "131-fastapi-first", "tools", "cafe-api-steps", "s136")
 bad = []
 
 deck = json.load(open(os.path.join(CH, "slides", "deck.json")))
@@ -44,12 +44,12 @@ if got and (got[0][1] != 1 or got[-1][2] != len(order)):
     bad.append("README 구성 does not run from the cover to the last slide")
 
 # README code equals s136
-s136 = subprocess.run(["git", "-C", REPO, "show", "s136:main.py"], capture_output=True, text=True).stdout
+s136 = open(os.path.join(S136, "main.py")).read()
 blocks = re.findall(r"```python\n(.*?)```", readme.split("## 실습")[1].split("### 4.")[0], re.S)
 for b in blocks:
     if b not in s136:
         bad.append("README main.py block is not a slice of s136:main.py:\n" + b[:200])
-sql = subprocess.run(["git", "-C", REPO, "show", "s136:cafe.sql"], capture_output=True, text=True).stdout
+sql = open(os.path.join(S136, "cafe.sql")).read()
 if open(os.path.join(CH, "cafe.sql")).read() != sql:
     bad.append("cafe.sql differs from s136:cafe.sql")
 

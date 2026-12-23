@@ -368,16 +368,17 @@ fastapi-errors-slides.html  배포용 HTML
 fastapi-errors-slides.pdf   슬라이드 PDF
 ```
 
-`tools/demo.py`는 임시 폴더에서 `uv init --no-package cafe-api`와 `uv add "fastapi[standard]"`로 프로젝트를 만들고, 장면마다 `main.py`를 바꿔 `uv run fastapi dev`로 서버를 새로 켠 뒤 curl과 node를 보내요. 시작 코드는 5강 끝 코드, 끝 코드는 6강 끝 코드이고, 중간 단계는 끝 코드에서 줄을 빼서 만들어요. 스크립트 끝에서 끝 코드가 6강 끝 코드와 글자 하나까지 같은지 확인해요(`end_matches_s134`). 2강 연습 서버(`../130-http-rest/cafe_server.py`)도 같은 방법으로 켜서 error와 detail 비교, 400 비교를 찍었어요. 8000번 포트는 다른 작업과 같이 써서 서버를 켜는 단계 전체를 `flock`으로 감싸요.
+`tools/demo.py`는 임시 폴더에서 `uv init --no-package cafe-api`와 `uv add "fastapi[standard]"`로 프로젝트를 만들고, 장면마다 `main.py`를 바꿔 `uv run fastapi dev`로 서버를 새로 켠 뒤 curl과 node를 보내요. 시작 코드는 5강 끝 코드, 끝 코드는 6강 끝 코드이고, 중간 단계는 끝 코드에서 줄을 빼서 만들어요. 스크립트 끝에서 끝 코드가 6강 끝 코드와 글자 하나까지 같은지 확인해요(`end_matches_s134`). 2강 연습 서버(`../130-http-rest/cafe_server.py`)도 같은 방법으로 켜서 error와 detail 비교, 400 비교를 찍었어요. 다시 찍기 전에 8000번을 쓰는 서버를 모두 꺼요.
 
 쓴 버전은 FastAPI 0.168.3, fastapi-cli 0.0.34, Pydantic 2.14.4, Starlette 1.11.2, Uvicorn 0.58.0, Python 3.15.3(uv가 받은 것), uv 0.14.0, curl 8.5.0, Node.js v26.15.1, Prettier 3.8.1이에요. 터미널 경로는 `/Users/haneul/cafe-api`로 맞췄고, date 헤더는 찍은 시각이에요. 서버 로그의 traceback은 라이브러리 안쪽 줄을 줄였다고 노트에 밝혔어요.
 
 재구성 그림: 17쪽 오른쪽 /docs(Swagger UI) 화면은 브라우저 없이 실제 openapi.json 내용으로 다시 그렸어요. 27쪽 오른쪽 아래 "손님 앱 화면"은 이해를 돕는 그림이에요.
 
-Mac에서 남은 일: `build_player.js`, `export.js`, `check.js`, `boxcheck.js`, `playshots.js`와 표지·파트 촬영은 이 환경에 브라우저가 없어서 돌리지 못했어요. 레이아웃은 `gen.py`가 글자 폭 계산(`tw`, `sw`)으로 넘침과 상자 겹침을 검사했어요(끝에 "0 over"). Mac에서 아래 명령으로 만들고 모든 장을 1920×1080으로 봐 주세요. /docs 재구성 그림은 실제 화면 캡처로 바꿔도 돼요.
+`gen.py`는 글자 폭 계산(`tw`, `sw`)으로 넘침과 상자 겹침을 검사해요(끝에 "0 over"). 슬라이드를 고치면 아래 명령으로 HTML과 PDF를 다시 만들고, 고친 장을 1920×1080으로 봐요.
 
 ```bash
-flock /tmp/cafe-8000.lock python3 tools/demo.py run
+python3 tools/demo.py setup
+python3 tools/demo.py run
 python3 tools/gen.py slides
 python3 tools/check_deck.py
 node ../tools/check.js slides shots
@@ -385,8 +386,6 @@ node ../tools/boxcheck.js slides
 node ../tools/build_player.js slides fastapi-errors-slides.html
 node ../tools/export.js slides fastapi-errors-slides.pdf
 ```
-
-처음 한 번은 `python3 tools/demo.py setup`으로 임시 프로젝트를 만들어요.
 
 </details>
 

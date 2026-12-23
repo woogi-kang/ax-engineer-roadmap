@@ -117,8 +117,9 @@ def kinds(out):
     return rows
 
 
-TC = {"cmd": "#FFFFFF", "out": "#C9D1D9", "ok": "#7EE787", "err": "#FF7B72", "dim": "#8B949E", "warn": "#E3B341", "hdr": "#C9D1D9",
+TC = {"cmd": "#FFFFFF", "out": "#C9D1D9", "ok": "#7EE787", "err": "#FF7B72", "dim": "#8B949E", "warn": "#E3B341", "info": "#C9D1D9", "lwarn": "#C9D1D9", "hdr": "#C9D1D9",
       "log": "#7EE787", "pr": "#F2C94C"}
+BAR = {"info": "#39C5CF", "lwarn": "#E3B341"}      # the color of fastapi dev's level bar (INFO cyan, WARNING yellow)
 
 
 def split_json(line, room, fs):
@@ -198,6 +199,9 @@ class Term:
         for kind, text in self.lines:
             pre = p(f"font-family:{MONO};font-size:{self.fs}px;color:#8B949E;white-space:pre", "$&#160;") if kind == "cmd" else ""
             body = e(text).replace(" ", "&#160;")
+            if kind in BAR:
+                a, b = text.split("▕", 1)
+                body = e(a).replace(" ", "&#160;") + f'<span style="color:{BAR[kind]}">▕</span>' + e(b).replace(" ", "&#160;")
             if kind == "hdr":
                 nm, rest = text.split(":", 1)
                 body = f'<b style="color:#FFFFFF">{e(nm)}</b>:' + e(rest).replace(" ", "&#160;")
@@ -247,12 +251,8 @@ def cterm(x, y, w, scene, cmd, fs=24, title="터미널 · 손님", attrs="", tid
 def server_rows(lines):
     rows = []
     for l in lines:
-        if re.search(r'" 2\d\d ', l):
-            rows.append(("log", l))
-        elif re.search(r'" [345]\d\d ', l):
-            rows.append(("err", l) if re.search(r'" [45]', l) else ("warn", l))
-        elif l.startswith("WARNING"):
-            rows.append(("warn", l))
+        if "▕" in l:
+            rows.append(("lwarn" if "WatchFiles detected changes" in l else "info", l))
         elif l.startswith("menu_id:"):
             rows.append(("pr", l))
         else:

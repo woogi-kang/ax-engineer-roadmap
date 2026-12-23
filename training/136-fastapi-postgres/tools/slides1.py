@@ -165,10 +165,12 @@ W("borrow", o, "서버는 연결 하나를 계속 붙잡고 있지 않아요. �
 P3 = "3. 데이터베이스 준비하기"
 o = [sec("prep")] + head(P3, "my-pg를 켜고, cafe.sql을 받아 shop_demo에 넣어요")
 DRUN = "docker run -d --name my-pg -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 postgres:18"
-t1 = T(96, 196, 1728, [("cmd", DRUN), ("cmd", "docker start my-pg")], 24, "터미널 · Docker와 데이터베이스 7강의 컨테이너")
+MKDB = 'docker exec -it my-pg psql -U postgres -c "CREATE DATABASE shop_demo"'
+t1 = T(96, 196, 1728, [("cmd", DRUN), ("cmd", MKDB), ("cmd", "docker start my-pg")], 24, "터미널 · Docker와 데이터베이스 7강의 컨테이너")
 o.append(t1.html())
-o.append(tag(t1.xs(0, DRUN) + 30, t1.y(0), "처음이면", lt(SUB), 1, 24))
-o.append(tag(t1.xs(1, "docker start my-pg") + 30, t1.y(1), "이미 만들어 둔 my-pg가 있으면 이것만", lt(SUB), 1, 24))
+o.append(tag(t1.xs(0, DRUN) + 30, t1.y(0), "처음이면 만들고", lt(SUB), 1, 24))
+o.append(tag(t1.xs(1, MKDB) + 30, t1.y(1), "데이터베이스도 만들어요", lt(SUB), 1, 24))
+o.append(tag(t1.xs(2, "docker start my-pg") + 30, t1.y(2), "이미 만들어 둔 my-pg가 있으면 이것만", lt(SUB), 1, 24))
 L_ = SC["load"]
 d_cmd, d_out = L_[0]["cmd"], clean(L_[0]["out"])
 ls_out = clean(L_[1]["out"]).replace("\t", "  ")
@@ -187,7 +189,7 @@ o.append(tag(t2.xs(i_n, t2.lines[i_n][1]) + 30, t2.y(i_n), "처음 넣을 때만
 i_i = t2.find("INSERT 0 4")
 o.append(t2.box(5, i_i, "INSERT 0 4", SRV))
 o.append(tag(t2.xs(i_i, "INSERT 0 4") + 30, t2.y(i_i), "메뉴 4줄", lt(SRV), 5, 22))
-W("prep", o, "데이터베이스부터 준비해요. Docker와 데이터베이스 7강에서 만든 my-pg 컨테이너가 있으면 docker start my-pg로 켜고, 없으면 그때와 같은 docker run으로 만들어요. 비밀번호 cafe1234와 5432번 포트를 기억해 둬요. 다음은 오늘 쓸 표를 만드는 SQL 파일 cafe.sql이에요. 2강에서 연습 서버를 받을 때처럼 curl -O로 받아요. docker exec -i로 psql을 켜고 꺾쇠로 파일 내용을 흘려 넣는 방법은 Docker와 데이터베이스 7강에서 본 그대로예요. 처음 넣으면 지울 표가 없다는 NOTICE가 두 번 나오고, 표 두 개를 만든 뒤 메뉴 네 줄을 넣어요. 다시 넣으면 NOTICE 없이 표를 지우고 새로 만들어서, 언제든 처음 상태로 돌아갈 수 있어요. docker run이 찍는 컨테이너 ID 한 줄은 실행할 수 없어서 보여 주지 않았어요. 받는 화면은 같은 파일을 연습용 서버에 올려 실제로 받은 결과예요." + PSQLN)
+W("prep", o, "데이터베이스부터 준비해요. Docker와 데이터베이스 7강에서 만든 my-pg 컨테이너가 있으면 docker start my-pg로 켜고, 없으면 그때와 같은 docker run으로 만들어요. 새 컨테이너에는 shop_demo가 없으니, 데이터베이스가 다 켜진 뒤 CREATE DATABASE도 한 번 쳐요. 비밀번호 cafe1234와 5432번 포트를 기억해 둬요. 다음은 오늘 쓸 표를 만드는 SQL 파일 cafe.sql이에요. 2강에서 연습 서버를 받을 때처럼 curl -O로 받아요. docker exec -i로 psql을 켜고 꺾쇠로 파일 내용을 흘려 넣는 방법은 Docker와 데이터베이스 7강에서 본 그대로예요. 처음 넣으면 지울 표가 없다는 NOTICE가 두 번 나오고, 표 두 개를 만든 뒤 메뉴 네 줄을 넣어요. NOTICE와 DROP TABLE은 순서가 섞여 찍히기도 해요. 다시 넣으면 NOTICE 없이 표를 지우고 새로 만들어서, 언제든 처음 상태로 돌아갈 수 있어요. 맨 위 창은 칠 명령만 적었고 출력은 뺐어요. 받는 화면은 같은 파일을 연습용 서버에 올려 실제로 받은 결과예요." + PSQLN)
 
 # the two tables
 o = [sec("tables")] + head(P3, "메뉴 표와 주문 표, 주문은 메뉴 번호로 이어져요")

@@ -13,7 +13,7 @@ Two steps, because port 8000 is shared with other work:
   string replacement, so the end code stays the tag's code letter for letter (checked below).
 - fetch runs with the node found on PATH (Node v22.24.0 here, the class uses 26), after Prettier 3.8.1.
 """
-import json, os, re, shutil, signal, subprocess, sys, time
+import fcntl, json, os, pty, re, shutil, signal, struct, subprocess, sys, termios, threading, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REF = os.environ.get("CAFE_REF", "/home/claude/w/cafe-api")
@@ -88,25 +88,47 @@ def shown(t):
 
 
 class Server:
+    """The server runs in a pseudo terminal: fastapi-cli prints its level bar (▕) only on a terminal, "INFO:     ..." in a file."""
     def __init__(self, code):
         open(os.path.join(PROJ, "main.py"), "w").write(code)
         for d in ("__pycache__",):
             shutil.rmtree(os.path.join(PROJ, d), ignore_errors=True)
         self.logf = os.path.join(TMP, "server.log")
-        self.log = open(self.logf, "w")
-        self.p = subprocess.Popen([UV, "run", "fastapi", "dev"], cwd=PROJ, env=LOCAL, stdout=self.log, stderr=subprocess.STDOUT,
+        self.log = open(self.logf, "wb")
+        self.m, s = pty.openpty()
+        fcntl.ioctl(s, termios.TIOCSWINSZ, struct.pack("HHHH", 40, 120, 0, 0))
+        self.p = subprocess.Popen([UV, "run", "fastapi", "dev"], cwd=PROJ, env=LOCAL, stdin=s, stdout=s, stderr=s,
                                   start_new_session=True)
+        os.close(s)
+        self.t = threading.Thread(target=self.copy, daemon=True)
+        self.t.start()
         for _ in range(80):
             time.sleep(0.25)
-            if "Application startup complete" in open(self.logf).read():
+            if "Application startup complete" in self.text():
                 break
         time.sleep(0.3)
-        self.pos = len(open(self.logf).read())
-        self.first = shown(open(self.logf).read())
+        self.pos = len(self.text())
+        self.first = shown(self.text())
+
+    def copy(self):
+        """Copies what the server prints on its terminal to the log file."""
+        while True:
+            try:
+                b = os.read(self.m, 65536)
+            except OSError:
+                return
+            if not b:
+                return
+            self.log.write(b)
+            self.log.flush()
+
+    def text(self):
+        t = open(self.logf, encoding="utf-8", errors="replace").read().replace("\r", "")
+        return re.sub(r"\x1b\][^\x1b\x07]*(?:\x1b\\|\x07)|\x1b\[[0-9;?]*[A-Za-z]", "", t)
 
     def new_lines(self):
         time.sleep(0.4)
-        txt = open(self.logf).read()
+        txt = self.text()
         out = txt[self.pos:]
         self.pos = len(txt)
         return [shown(l.rstrip()) for l in out.splitlines() if l.strip()]
@@ -128,7 +150,8 @@ class Server:
             os.killpg(self.p.pid, signal.SIGKILL)
         except ProcessLookupError:
             pass
-        return [shown(l.rstrip()) for l in open(self.logf).read()[self.pos:].splitlines() if l.strip()]
+        self.t.join(5)
+        return [shown(l.rstrip()) for l in self.text()[self.pos:].splitlines() if l.strip()]
 
 
 def sh(cmd, cwd=PROJ, env=LOCAL):

@@ -1,11 +1,12 @@
 type MenuCardProps = {
+  id: number;
   name: string;
   price: number;
   soldOut: boolean;
-  onAdd: () => void;
+  onAdd: (id: number) => void;
 };
 
-function MenuCard({ name, price, soldOut, onAdd }: MenuCardProps) {
+function MenuCard({ id, name, price, soldOut, onAdd }: MenuCardProps) {
   return (
     <div className="mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100">
       <h2 className="text-2xl font-bold text-amber-900">
@@ -22,7 +23,7 @@ function MenuCard({ name, price, soldOut, onAdd }: MenuCardProps) {
       ) : (
         <button
           className="mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white"
-          onClick={onAdd}
+          onClick={() => onAdd(id)}
         >
           담기
         </button>

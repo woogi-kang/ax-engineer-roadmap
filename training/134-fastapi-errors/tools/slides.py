@@ -63,7 +63,7 @@ def status_line(rows, nth=0):
     return [k for k, r in enumerate(rows) if r[1].startswith("HTTP/1.1")][nth]
 
 
-TB_KEEP = ("ERROR:", "Traceback", "fastapi.exceptions", "  {'type'", '  File "/Users/haneul/cafe-api/main.py"', "During handling",
+TB_KEEP = ("Traceback", "fastapi.exceptions", "  {'type'", '  File "/Users/haneul/cafe-api/main.py"', "During handling",
            "TypeError", "NameError")
 
 
@@ -72,7 +72,7 @@ def tb_short(lines, cut="  (라이브러리 안쪽 줄은 줄였어요)"):
     Library frames in between become one gray line (the notes say so)."""
     out, cutting = [], False
     for l in lines:
-        if l.startswith("INFO:") or any(l.startswith(k) for k in TB_KEEP):
+        if "▕" in l or any(l.startswith(k) for k in TB_KEEP):
             if l.startswith("  {'type'") and out and out[-1].startswith("  {'type'"):
                 continue  # one validation error line is enough when they repeat
             out.append(l); cutting = False
@@ -319,7 +319,7 @@ o.append(tb.box(3, b1[1], '{"detail":"라떼는 품절이에요"}', BODY))
 o.append(tag(tb.xs(b1[0], tb.lines[b1[0]][1]) + 40, tb.y(b1[0]), "find_menu가 None이에요", lt(OR), 2, 26))
 o.append(tag(tb.xs(b1[1], tb.lines[b1[1]][1]) + 40, tb.y(b1[1]), 'menu["soldOut"]이 True예요', lt(MAG), 3, 26))
 need("body400", "bottom", tb.top + tb.h, 1030)
-W("body400", o, "주문 받기에도 같은 일을 해요. create_order는 먼저 find_menu로 본문의 menuId를 찾아요. None이면 그 번호의 메뉴가 없다고 400으로 돌려보내요. 메뉴가 있어도 soldOut이 True면 품절이라고 400으로 돌려보내요. 두 if를 모두 지나야 주문을 만들어요. 실제로 99번과 라떼를 보내면 둘 다 400 Bad Request이고, detail에 이유가 다르게 적혀 와요. 서버 터미널에도 400 Bad Request가 두 줄 찍혀요. 이유 문장의 라떼는 메뉴 딕셔너리의 name에서 꺼냈어요. 응답의 헤더 줄은 줄여서 보여 줬어요." + CURLN)
+W("body400", o, "주문 받기에도 같은 일을 해요. create_order는 먼저 find_menu로 본문의 menuId를 찾아요. None이면 그 번호의 메뉴가 없다고 400으로 돌려보내요. 메뉴가 있어도 soldOut이 True면 품절이라고 400으로 돌려보내요. 두 if를 모두 지나야 주문을 만들어요. 실제로 99번과 라떼를 보내면 둘 다 400 Bad Request이고, detail에 이유가 다르게 적혀 와요. 서버 터미널에도 400으로 끝나는 줄이 두 개 찍혀요. 이유 문장의 라떼는 메뉴 딕셔너리의 name에서 꺼냈어요. 응답의 헤더 줄은 줄여서 보여 줬어요." + CURLN)
 
 # 404 or 400
 o = H("why400", P2, "주소가 가리키는 게 없으면 404, 본문이 틀리면 400이에요")

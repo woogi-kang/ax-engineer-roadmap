@@ -37,9 +37,9 @@ if [(d, s, e) for d, s, e in ranges] != got:
 if got and (got[0][1] != 1 or got[-1][2] != len(order)):
     problems.append("README 구성 does not run from the cover to the last slide")
 
-for key in ("<!-- curriculum:top -->\n<!-- /curriculum:top -->", "<!-- curriculum:nav -->\n<!-- /curriculum:nav -->"):
-    if key not in readme:
-        problems.append("README lacks the empty block " + key.split("\n")[0])
+for name in ("top", "nav"):
+    if f"<!-- curriculum:{name} -->" not in readme or f"<!-- /curriculum:{name} -->" not in readme:
+        problems.append("README lacks the curriculum block " + name)
 
 # the files gen.py drew from (out/res.json) are the end files
 res = json.load(open(os.path.join(CH, "tools", "out", "res.json")))

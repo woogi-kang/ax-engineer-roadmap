@@ -153,7 +153,7 @@ def sw_op(y, path, summary, params, order, open_=True):
             + head_ + body + '</div>'), h
 
 
-typ_m = " | ".join(x["type"] for x in pm["schema"]["anyOf"])
+typ_m = "{0} | ({0} | {1})".format(*(x["type"] for x in pm["schema"]["anyOf"]))      # what Swagger UI prints for int | None
 typ_p = pp["schema"]["type"]
 y0 = 196 + 56 + 92
 br = [f'<div style="position:absolute;left:96px;top:196px;width:1728px;height:754px;border-radius:14px;overflow:hidden;background:#FFFFFF;box-shadow:0 2px 0 #D9D6CE, 0 18px 40px rgba(29,35,48,0.10)">'
@@ -176,7 +176,7 @@ ybC = y0 + hA + 14 + hB + 14 + 56 + 44 + 38
 o.append(T(860, ybB + 54, "(query): 쿼리 칸, 별표가 없어서 선택", QRYC, 1, 26))
 o.append(T(860, ybC + 54, "(path): 경로 칸, * required는 꼭 넣어야 해요", PATHC, 2, 26))
 o.append(p(f"position:absolute;left:96px;top:970px;width:1728px;font-size:24px;color:{GRAY}", "재구성 그림: 실제 /openapi.json의 parameters를 Swagger UI 모양으로 그렸어요", fade(3)))
-W("docs", o, "3강에서 본 /docs를 다시 열어 봐요. 매개변수를 적었더니 칸이 생겼어요. GET /menus에는 maxPrice 칸이 있고 (query)라고 적혀 있어요. 별표가 없어서 비워 둬도 돼요. GET /menus/{menu_id}에는 menu_id 칸이 있고 (path), 빨간 별표와 required가 붙어요. 경로 칸은 꼭 채워야 하니까요. 타입 힌트에서 온 integer도 보여요. Try it out을 누르면 이 칸에 값을 넣어 직접 요청을 보낼 수 있어요. 이 환경에서는 브라우저를 띄울 수 없어서, 서버가 실제로 돌려준 /openapi.json의 parameters(이름, in, required, schema)를 Swagger UI 모양으로 다시 그렸어요. 실제 화면과 글꼴과 간격이 조금 달라요. maxPrice의 integer | null은 openapi.json의 anyOf 두 칸을 이어 적은 거예요.")
+W("docs", o, "3강에서 본 /docs를 다시 열어 봐요. 매개변수를 적었더니 칸이 생겼어요. GET /menus에는 maxPrice 칸이 있고 (query)라고 적혀 있어요. 별표가 없어서 비워 둬도 돼요. GET /menus/{menu_id}에는 menu_id 칸이 있고 (path), 빨간 별표와 required가 붙어요. 경로 칸은 꼭 채워야 하니까요. 타입 힌트에서 온 integer도 보여요. Try it out을 누르면 이 칸에 값을 넣어 직접 요청을 보낼 수 있어요. 이 장은 서버가 실제로 돌려준 /openapi.json의 parameters(이름, in, required, schema)를 Swagger UI 모양으로 다시 그린 그림이에요. 실제 화면과 글꼴과 간격이 조금 달라요. maxPrice의 integer | (integer | null)은 Swagger UI가 int | None을 적는 모양이에요. 숫자이거나 없음으로 읽어요.")
 
 # =====================================================================================================================
 # Part 7: errors and traps

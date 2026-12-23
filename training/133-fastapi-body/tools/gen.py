@@ -99,7 +99,14 @@ def kinds(out):
 
 
 TC = {"cmd": "#FFFFFF", "cmdc": "#FFFFFF", "out": "#C9D1D9", "ok": "#7EE787", "err": "#FF7B72", "dim": "#8B949E", "warn": "#E3B341",
-      "hdr": "#C9D1D9", "req": "#F2B66D", "log": "#7EE787", "elog": "#FF7B72", "wlog": "#E3B341"}
+      "hdr": "#C9D1D9", "req": "#F2B66D", "elog": "#FF7B72", "info": "#C9D1D9", "lwarn": "#C9D1D9", "lerr": "#C9D1D9"}
+# fastapi dev draws a colored bar in front of each server log line (the level), the text itself keeps the terminal's color
+BAR = {"info": "#39C5CF", "lwarn": "#E3B341", "lerr": "#FF7B72"}
+
+
+def barkind(l):
+    """The level of a log line, as the bar's color was in the real terminal (4xx and 5xx request lines are info too)."""
+    return "lerr" if "Exception in ASGI application" in l else "lwarn" if "WatchFiles detected changes" in l else "info"
 
 
 def wrap(rows, w, fs):
@@ -176,6 +183,9 @@ class Term:
             if kind == "hdr":
                 nm, rest = text.split(":", 1)
                 body = f'<b style="color:#FFFFFF">{e(nm)}</b>:' + e(rest).replace(" ", "&#160;")
+            if kind in BAR and "▕" in text:
+                a, b = text.split("▕", 1)
+                body = e(a).replace(" ", "&#160;") + f'<span style="color:{BAR[kind]}">▕</span>' + e(b).replace(" ", "&#160;")
             rows.append(f'<div style="display:flex;flex-direction:row;height:{lh:.1f}px;align-items:center">' + pre
                         + p(f"font-family:{MONO};font-size:{self.fs}px;line-height:{lh:.1f}px;white-space:pre;color:{TC[kind]}", body or "&#160;") + "</div>")
         return (f'<div{idt}{self.attrs} style="position:absolute;left:{self.x}px;top:{self.top}px;width:{self.w}px;height:{self.h}px;background:{TERM_BG};border-radius:16px;overflow:hidden">'
@@ -209,11 +219,9 @@ def multi(x, y, w, items, fs=22, title="터미널 · 손님", attrs="", tid=None
 
 
 def logkind(l):
-    if re.search(r'" [45]\d\d ', l) or l.startswith(("ERROR", "TypeError", "Traceback")):
-        return "elog"
-    if l.startswith("WARNING"):
-        return "wlog"
-    return "log" if '" 2' in l else "out"
+    if "▕" in l:
+        return barkind(l)
+    return "elog" if l.startswith(("TypeError", "Traceback")) else "out"
 
 
 def sterm(x, y, w, lines, fs=22, title="서버 터미널 · uv run fastapi dev", attrs="", tid=None, lh=1.5):

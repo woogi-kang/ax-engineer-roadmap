@@ -11,9 +11,10 @@ and not for others, the preflight OPTIONS. Part 5: the two paths side by side. P
 FastAPI with no CORS at all. Part 8: errors. Part 9: real situations. Then trouble, recap and the subject map.
 
 Every terminal line is real: tools/demo.py ran FastAPI 0.168.3 (uv run fastapi dev, Uvicorn 0.58.0, Python 3.15.3,
-uv 0.14.0) on PostgreSQL 16, Vite 8.4.4 (Node v26.15.1) and Next.js 16.5.1, and sent curl 8.5.0 requests; it saved
-tools/out/res.json. There is no browser in the build machine: the browser windows and Chrome's Console are drawn here
-from the real responses and the React code (they say "재구성 그림" in the notes).
+uv 0.14.0) on a postgres:18 container (PostgreSQL 18.6), Vite 8.4.5 (Node v26.14.0) and Next.js 16.5.1, and sent curl
+8.7.1 requests; it saved tools/out/res.json. The servers ran in pseudo terminals, so FastAPI's log has fastapi dev's level
+bar (▕). The browser windows and Chrome's Console are drawn here from the real responses and the React code (they say
+"재구성 그림" in the notes).
 
 Layout rules (Stageshow skill, github.com/benjitaylor/skills, the same as 130):
 1. one focal object per slide: the diagram, the terminal or the code; everything else is a satellite
@@ -51,11 +52,11 @@ RC = SLATE         # backend chapters' eyebrow color
 CLI, SRV, MID, REQ, RESP, HDR, BODY = BL, GR, BRN, OR, TEAL, PUR, MAG   # one color per role on every slide
 CW = "#F6F5F1"
 V = RES["versions"]
-CURLN = (" 출력은 tools/demo.py로 FastAPI 0.168.3(uv run fastapi dev, Uvicorn 0.58.0, Python 3.15.3, uv 0.14.0)를 켜고 curl 8.5.0으로 실제로 보낸 결과예요."
-         " 데이터베이스는 Docker와 데이터베이스 7강의 my-pg 대신 PostgreSQL 16 로컬 서버로 찍었고, 경로는 /Users/haneul로 맞췄어요.")
-VITEN = " Vite 쪽은 Vite 8.4.4를 Node.js v26.15.1에서 실제로 켜고 5173번으로 보낸 결과예요."
-NEXTN = " Next 쪽은 Next.js 16.5.1(Turbopack)을 Node.js v26.15.1에서 실제로 켜고 3000번에 보낸 결과예요."
-DRAWN = " 브라우저 창과 Console은 이 환경에 브라우저가 없어서, 실제 응답과 코드로 다시 그린 재구성 그림이에요."
+CURLN = (" 출력은 tools/demo.py로 FastAPI 0.168.3(uv run fastapi dev, Uvicorn 0.58.0, Python 3.15.3, uv 0.14.0)를 켜고 curl 8.7.1로 실제로 보낸 결과예요."
+         " 데이터베이스는 postgres:18 컨테이너(PostgreSQL 18.6)이고, 경로는 /Users/haneul로 맞췄어요.")
+VITEN = " Vite 쪽은 Vite 8.4.5를 Node.js v26.14.0에서 실제로 켜고 5173번으로 보낸 결과예요."
+NEXTN = " Next 쪽은 Next.js 16.5.1(Turbopack)을 Node.js v26.14.0에서 실제로 켜고 3000번에 보낸 결과예요."
+DRAWN = " 브라우저 창과 Console은 실제 응답과 코드로 다시 그린 재구성 그림이에요. 고르기 버튼과 장바구니 목록은 빼고 그렸어요."
 
 exec(open(os.path.join(HERE, "base.py")).read())
 
@@ -108,7 +109,8 @@ def kinds(out):
 
 
 TC = {"cmd": "#FFFFFF", "out": "#C9D1D9", "ok": "#7EE787", "err": "#FF7B72", "dim": "#8B949E", "warn": "#E3B341", "hdr": "#C9D1D9",
-      "req": "#F2B66D", "log": "#7EE787", "logerr": "#FF7B72", "info": "#C9D1D9"}
+      "req": "#F2B66D", "info": "#C9D1D9", "lwarn": "#C9D1D9", "lerr": "#C9D1D9"}
+LOGBAR = {"info": "#39C5CF", "lwarn": "#E3B341", "lerr": "#FF7B72"}   # fastapi dev's level bar: INFO cyan, WARNING yellow, ERROR red
 
 
 def wrap(rows, w, fs):
@@ -198,6 +200,9 @@ class Term:
             k = kind.rstrip("+")
             pre = p(f"font-family:{MONO};font-size:{self.fs}px;color:#8B949E;white-space:pre", "$&#160;") if kind == "cmd" else ""
             body = e(text).replace(" ", "&#160;")
+            if k in LOGBAR and "▕" in text:
+                a, b = text.split("▕", 1)
+                body = e(a).replace(" ", "&#160;") + f'<span style="color:{LOGBAR[k]}">▕</span>' + e(b).replace(" ", "&#160;")
             if kind == "hdr":
                 nm, rest = text.split(":", 1)
                 body = f'<b style="color:#FFFFFF">{e(nm)}</b>:' + e(rest).replace(" ", "&#160;")
@@ -250,23 +255,14 @@ def short(rows):
 
 
 def logrow(l):
-    m = re.search(r'" (\d\d\d) ', l + " ")
-    if m:
-        return ("log" if m.group(1)[0] in "23" else "logerr", l)
-    if l.startswith("WARNING") or "ERROR" in l or "error" in l:
-        return ("warn", l)
-    return ("info", l)
+    """A line of the FastAPI terminal: the level shows only in the color of the bar."""
+    return ("lwarn" if "WatchFiles detected changes" in l else "lerr" if "Exception in ASGI" in l else "info", l)
 
 
 def sterm(x, y, w, lines, fs=22, title="서버 터미널 · uv run fastapi dev", attrs="", tid=None, min_fs=16):
     """The FastAPI terminal: each request shows up as one log line."""
     rows = [logrow(l) for l in lines]
     return T(x, y, w, rows, fs, title, attrs, tid, min_fs)
-
-
-def short_log(l):
-    """INFO:     127.0.0.1:52422 - "GET /menus HTTP/1.1" 200 OK  (the port number after the colon changes every run)."""
-    return l
 
 
 def nbox(x, y, w, h, title, color, sub=None, order=None, tid=None, fs=30, attrs="", fill="#FFFFFF", subc=None, mono=True):

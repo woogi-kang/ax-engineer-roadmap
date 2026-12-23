@@ -94,7 +94,7 @@ cols = [("메서드", 220), ("같은 요청을 두 번", 760), ("2강에서", 74
 TT = [("POST", "새 메뉴가 두 번 생겨요", "같은 주문 POST도 두 개였어요"), ("PUT", "두 번 다 같은 값이라 결과가 같아요", "통째로 바꾸기")]
 o.append(table(96, t2.bottom + 30, 1728, cols, [[e(c) for c in r] for r in TT], 26, 70, attrs=STAGGER(4, 120), colors={(0, 0): REQ, (1, 0): REQ, (0, 1): RED}, mono_cols=(0,)))
 room("e_twice", t2.bottom + 30 + 60 + 140, 1040)
-W("e_twice", o, "같은 POST를 두 번 보내면 메뉴도 두 번 생겨요. 결과를 보여 주기 전에 몇 개가 될지 물어봐요. 사장님이 더하기 버튼을 두 번 누르면 같은 POST가 두 번 가요. 서버는 받을 때마다 새 메뉴를 만들어서 5번과 6번, 똑같은 유자차가 둘이 돼요. 오류는 아니에요. 서버는 시킨 대로 했어요. 2강에서 같은 주문 POST를 두 번 보냈을 때와 같아요. PUT은 같은 값으로 두 번 보내도 결과가 한 번 보낸 것과 같아요. 그래서 POST를 보내는 버튼은 요청이 끝날 때까지 다시 못 누르게 막아 둬요." + REALN + SPLITN)
+W("e_twice", o, "같은 POST를 두 번 보내면 메뉴도 두 번 생겨요. 결과를 보여 주기 전에 몇 개가 될지 물어봐요. 사장님이 더하기 버튼을 두 번 누르면 같은 POST가 두 번 가요. 서버는 받을 때마다 새 메뉴를 만들어서 5번과 6번, 똑같은 유자차가 둘이 돼요. 오류는 아니에요. 서버는 시킨 대로 했어요. 2강에서 같은 주문 POST를 두 번 보냈을 때와 같아요. PUT은 같은 값으로 두 번 보내도 결과가 한 번 보낸 것과 같아요. 그래서 POST를 보내는 버튼은 요청이 끝날 때까지 다시 못 누르게 막아 둬요. 답이 끊겨 다시 보내도 한 건만 남기는 방법은 10강에서 다뤄요." + REALN + SPLITN)
 
 o = [sec("e_404")] + head(P6, "없는 번호를 바꾸거나 지우면 404예요")
 t1 = cterm(96, 196, 1728, "errors", 4, 24, keep=headless)
@@ -241,10 +241,10 @@ W("trouble", o, "오늘 만난 오류와 함정을 한 표에 모았어요. 422�
 o = [sec("recap")] + head(PW, "메뉴 API 다섯 길을 한 표로 정리해요")
 cols = [("메서드", 220), ("주소", 420), ("성공", 300), ("실패", 300), ("함수", 488)]
 RCP = [("GET", "/menus", "200", "422", "read_menus"),
-       ("GET", "/menus/{menu_id}", "200", "404", "read_menu"),
+       ("GET", "/menus/{menu_id}", "200", "404 · 422", "read_menu"),
        ("POST", "/menus", "201", "422", "create_menu"),
        ("PUT", "/menus/{menu_id}", "200", "404 · 422", "replace_menu"),
-       ("DELETE", "/menus/{menu_id}", "204", "404", "delete_menu")]
+       ("DELETE", "/menus/{menu_id}", "204", "404 · 422", "delete_menu")]
 colors = {}
 for r in range(5):
     colors[(r, 0)] = REQ
@@ -256,7 +256,7 @@ o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:760px;width:1728
          + f'<div style="display:flex;flex-direction:column;gap:10px">'
          + p(f"font-size:28px;line-height:1.45;color:{INK};word-break:keep-all", "8강에서는 메뉴를 PostgreSQL 표에 저장해서 서버를 다시 켜도 남게 해요.")
          + p(f"font-size:24px;line-height:1.45;color:{SUB};word-break:keep-all", "사장님만 메뉴를 고치게 막는 로그인은 이 과목에서 다루지 않고 나중에 봐요.") + '</div></div>')
-W("recap", o, "오늘까지 메뉴 주소는 다섯 길이에요. 회색 두 줄은 3강과 4강에서 만들고 6강에서 다듬은 보기 길이고, 아래 세 줄이 오늘 더한 길이에요. 만들기는 POST /menus에 201, 바꾸기는 PUT /menus/{menu_id}에 200, 지우기는 DELETE /menus/{menu_id}에 204예요. 번호가 없으면 404, 본문이 MenuIn과 맞지 않으면 422예요. GET /menus의 422는 4강에서 maxPrice에 글자를 보냈을 때예요. 다음 강의에서는 이 메뉴를 PostgreSQL 표에 저장해서 서버를 다시 켜도 남게 해요. 아무나 메뉴를 바꾸지 못하게 하는 로그인은 이 과목 범위 밖이라 나중에 다뤄요.")
+W("recap", o, "오늘까지 메뉴 주소는 다섯 길이에요. 회색 두 줄은 3강과 4강에서 만들고 6강에서 다듬은 보기 길이고, 아래 세 줄이 오늘 더한 길이에요. 만들기는 POST /menus에 201, 바꾸기는 PUT /menus/{menu_id}에 200, 지우기는 DELETE /menus/{menu_id}에 204예요. 번호가 없으면 404, 본문이 MenuIn과 맞지 않으면 422예요. GET과 DELETE의 422는 4강처럼 maxPrice나 menu_id 자리에 글자를 보냈을 때예요. 다음 강의에서는 이 메뉴를 PostgreSQL 표에 저장해서 서버를 다시 켜도 남게 해요. 아무나 메뉴를 바꾸지 못하게 하는 로그인은 이 과목 범위 밖이라 나중에 다뤄요.")
 
 o = [sec("code_sum", bg="#FFFFFF")] + head("한 장 요약", "오늘 main.py에 더한 코드")
 e1 = PyEd(96, 196, 720, "end", "class MenuIn(BaseModel):", fs=24)

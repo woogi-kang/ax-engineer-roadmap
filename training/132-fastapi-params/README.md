@@ -74,7 +74,7 @@ def read_menu(menu_id: int):
 
 ```
 menu_id: 3 <class 'str'>
-INFO:     127.0.0.1:37622 - "GET /menus/3 HTTP/1.1" 200 OK
+ ▕  127.0.0.1:49872 - "GET /menus/3 HTTP/1.1" 200
 ```
 
 menus의 id는 숫자 `3`이고 menu_id는 글자 `"3"`이라서 `==`가 늘 False예요. 오류 없이 틀린 답이 와서 찾기 어려워요. `menu_id: int`를 붙이고 저장하면 같은 요청에 모카가 오고, 서버 터미널은 `menu_id: 3 <class 'int'>`로 바뀌어요.
@@ -151,7 +151,7 @@ def read_menu(menu_id: int):
     return {"message": f"{menu_id}번 메뉴는 없어요"}
 ```
 
-저장하면 서버 터미널에 `WARNING:  WatchFiles detected changes in 'main.py'. Reloading...`이 찍히고 다시 켜져요.
+저장하면 서버 터미널에 노란 막대와 `WatchFiles detected changes in 'main.py'. Reloading...`이 찍히고 다시 켜져요.
 
 ```bash
 curl localhost:8000/menus/3
@@ -296,9 +296,9 @@ node ../tools/export.js slides fastapi-params-slides.pdf
 - 15쪽 `detail` 카드는 실제 응답 한 줄을 들여쓰기만 해서 펼친 거예요.
 - 9쪽 두 터미널은 헤더 줄을 빼고 상태 줄과 본문만 남겼어요.
 - 9, 16, 21, 28, 29쪽의 2강 연습 서버 출력은 2강 덱을 만들 때 실제로 실행한 `../130-http-rest/tools/out/res.json`에서 가져왔어요.
-- 재구성 그림: 23쪽 `/docs`는 이 환경에 브라우저가 없어서, 서버가 실제로 돌려준 `/openapi.json`의 `parameters`(이름, `in`, `required`, `schema`)를 Swagger UI 모양으로 다시 그렸어요. 4, 8, 11, 19쪽은 코드가 도는 순서를 그린 그림이고 실행 결과는 옆 장의 터미널이에요.
+- 재구성 그림: 23쪽 `/docs`는 서버가 실제로 돌려준 `/openapi.json`의 `parameters`(이름, `in`, `required`, `schema`)를 Swagger UI 모양으로 다시 그렸어요. 칸 이름과 타입 글자는 Mac 브라우저의 실제 `/docs`와 맞춰 봤어요. 4, 8, 11, 19쪽은 코드가 도는 순서를 그린 그림이고 실행 결과는 옆 장의 터미널이에요.
 - 24쪽 `{id}` 장의 `"in": "query"`는 그 코드로 켠 서버의 실제 `/openapi.json`에서 옮겼어요.
-- Mac에서 남은 일: `build_player.js`, `export.js`, `check.js`, `boxcheck.js`, `playshots.js` 실행과 1920×1080 화면 검수, 표지와 파트 첫 장 촬영. 이 환경에서는 글자 폭 계산(`gen.py`의 `tw`, `sw`, `room_check`, 상자 겹침 검사)으로만 확인했어요. Windows 명령은 실행해 보지 않았어요.
+- 서버 터미널의 줄은 Mac에서 `fastapi dev`를 가상 터미널에 붙여 다시 받았어요. 출력을 파일로 받으면 색 막대(`▕`) 대신 `INFO:`가 찍혀서 수강생 화면과 달라요. Windows 명령은 실행해 보지 않았어요.
 
 </details>
 

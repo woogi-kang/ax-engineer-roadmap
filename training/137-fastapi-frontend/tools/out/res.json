@@ -1,18 +1,18 @@
 {
  "versions": {
-  "uv": "uv 0.14.0 (x86_64-unknown-linux-gnu)",
+  "uv": "uv 0.14.0 (5fa93ac02 2026-12-17 aarch64-apple-darwin)",
   "python": "Python 3.15.3",
-  "curl": "curl 8.5.0 (x86_64-pc-linux-gnu) libcurl/8.5.0 OpenSSL/3.5.10 zlib/1.3 brotli/1.1.0 zstd/1.5.5 libidn2/2.3.7 libpsl/0.21.2 (+libidn2/2.3.7) libssh/0.10.6/openssl/zlib nghttp2/1.59.0 librtmp/2.3 OpenLDAP/2.6.10",
-  "node": "v26.15.1",
+  "curl": "curl 8.7.1 (x86_64-apple-darwin25.0) libcurl/8.7.1 (SecureTransport) LibreSSL/3.3.6 zlib/1.2.12 nghttp2/1.68.1",
+  "node": "v26.14.0",
   "packages": "0.168.3 2.14.4 1.11.2 0.58.0 3.3.10",
   "fastapi_cli": "FastAPI CLI version: 0.0.34\nFastAPI Cloud CLI version: 0.29.3",
-  "vite": "8.4.4",
+  "vite": "8.4.5",
   "react": "19.3.1",
   "tailwind": "4.3.5",
   "typescript_vite": "7.0.2",
   "next": "16.5.1",
   "typescript_next": "5.9.3",
-  "postgres": "16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)"
+  "postgres": "18.6 (Debian 18.6-1.pgdg13+2)"
  },
  "scenes": {
   "api_start_136": [
@@ -24,36 +24,36 @@
    " 🌐 Server started at http://127.0.0.1:8000",
    "    Documentation at http://127.0.0.1:8000/docs",
    "  Logs:",
-   "INFO:     Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
-   "INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
-   "INFO:     Started reloader process [16205] using WatchFiles",
-   "INFO:     Started server process [16211]",
-   "INFO:     Waiting for application startup.",
-   "INFO:     Application startup complete.",
-   "INFO:     127.0.0.1:50536 - \"GET / HTTP/1.1\" 200 OK"
+   " ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
+   " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+   " ▕  Started reloader process [74669] using WatchFiles",
+   " ▕  Started server process [76299]",
+   " ▕  Waiting for application startup.",
+   " ▕  Application startup complete."
   ],
   "why": [
    {
     "cmd": "curl -i localhost:8000/menus -H 'Origin: http://localhost:5173'",
-    "out": "HTTP/1.1 200 OK\ndate: Mon, 21 Dec 2026 06:13:04 GMT\nserver: uvicorn\ncontent-length: 225\ncontent-type: application/json\n\n[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
+    "out": "HTTP/1.1 200 OK\ndate: Wed, 23 Dec 2026 04:28:03 GMT\nserver: uvicorn\ncontent-length: 225\ncontent-type: application/json\n\n[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
     "api": [
-     "INFO:     127.0.0.1:50542 - \"GET /menus HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:59581 - \"GET /menus HTTP/1.1\" 200"
     ]
    }
   ],
   "vite_start": [
    "> my-cafe@0.0.0 dev",
    "> vite",
-   "  VITE v8.4.4  ready in 284 ms",
+   "  VITE v8.4.5  ready in 680 ms",
    "  ➜  Local:   http://localhost:5173/",
-   "  ➜  Network: use --host to expose"
+   "  ➜  Network: use --host to expose",
+   "  ➜  press h + enter to show help"
   ],
   "e_rewrite": [
    {
     "cmd": "curl -i localhost:5173/api/menus",
-    "out": "HTTP/1.1 404 Not Found\nVary: Origin\ndate: Mon, 21 Dec 2026 06:13:06 GMT\nserver: uvicorn\ncontent-length: 22\ncontent-type: application/json\nconnection: close\n\n{\"detail\":\"Not Found\"}",
+    "out": "HTTP/1.1 404 Not Found\nVary: Origin\ndate: Wed, 23 Dec 2026 04:28:08 GMT\nserver: uvicorn\ncontent-length: 22\ncontent-type: application/json\nconnection: close\n\n{\"detail\":\"Not Found\"}",
     "api": [
-     "INFO:     127.0.0.1:50558 - \"GET /api/menus HTTP/1.1\" 404 Not Found"
+     " ▕  127.0.0.1:59607 - \"GET /api/menus HTTP/1.1\" 404"
     ],
     "vite": []
    }
@@ -63,23 +63,23 @@
     "do": "vite.config.ts: rewrite",
     "api": [],
     "vite": [
-     "6:13:07 AM [vite] vite.config.ts changed, restarting server...",
-     "6:13:07 AM [vite] server restarted."
+     "1:28:11 PM [vite] vite.config.ts changed, restarting server...",
+     "1:28:11 PM [vite] server restarted."
     ]
    },
    {
     "cmd": "curl localhost:5173/api/menus",
     "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
     "api": [
-     "INFO:     127.0.0.1:55476 - \"GET /menus HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:59639 - \"GET /menus HTTP/1.1\" 200"
     ],
     "vite": []
    },
    {
     "cmd": "curl -i localhost:5173/api/menus",
-    "out": "HTTP/1.1 200 OK\nVary: Origin\ndate: Mon, 21 Dec 2026 06:13:13 GMT\nserver: uvicorn\ncontent-length: 225\ncontent-type: application/json\nconnection: close\n\n[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
+    "out": "HTTP/1.1 200 OK\nVary: Origin\ndate: Wed, 23 Dec 2026 04:28:17 GMT\nserver: uvicorn\ncontent-length: 225\ncontent-type: application/json\nconnection: close\n\n[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
     "api": [
-     "INFO:     127.0.0.1:55478 - \"GET /menus HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:59655 - \"GET /menus HTTP/1.1\" 200"
     ],
     "vite": []
    }
@@ -89,34 +89,33 @@
    "> next dev",
    "▲ Next.js 16.5.1 (Turbopack)",
    "- Local:         http://localhost:3000",
-   "- Network:       http://192.0.2.2:3000",
-   "✓ Ready in 333ms",
-   "✓ Running next.config.ts took 69ms",
+   "✓ Ready in 1683ms",
+   "✓ Running next.config.ts took 1174ms",
    "- Cache Components enabled",
    "- Partial Prefetching enabled",
-   " GET / 200 in 269ms (next.js: 112ms, application-code: 157ms)"
+   " GET / 200 in 390ms (next.js: 163ms, application-code: 227ms)"
   ],
   "next": [
    {
     "cmd": "curl -s localhost:3000/menu | grep -o \"녹차\"",
     "out": "녹차\n녹차",
     "api": [
-     "INFO:     127.0.0.1:55490 - \"GET /menus HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:59719 - \"GET /menus HTTP/1.1\" 200"
     ],
     "vite": [],
     "next": [
-     " GET /menu 200 in 102ms (next.js: 6ms, application-code: 96ms)"
+     " GET /menu 200 in 210ms (next.js: 7ms, application-code: 204ms)"
     ]
    },
    {
     "cmd": "curl -s localhost:3000/menu | grep -o \"아메리카노\"",
     "out": "아메리카노\n아메리카노",
     "api": [
-     "INFO:     127.0.0.1:55490 - \"GET /menus HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:59719 - \"GET /menus HTTP/1.1\" 200"
     ],
     "vite": [],
     "next": [
-     " GET /menu 200 in 72ms (next.js: 1.0ms, application-code: 71ms)"
+     " GET /menu 200 in 609ms (next.js: 8ms, application-code: 601ms)"
     ]
    }
   ],
@@ -124,77 +123,77 @@
    {
     "do": "main.py: s137",
     "api": [
-     "WARNING:  WatchFiles detected changes in 'main.py'. Reloading...",
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [16211]",
-     "INFO:     Started server process [16361]",
-     "INFO:     Waiting for application startup.",
-     "INFO:     Application startup complete."
+     " ▕  WatchFiles detected changes in 'main.py'. Reloading...",
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [76299]",
+     " ▕  Started server process [83376]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
     ],
     "vite": [],
     "next": []
    },
    {
     "cmd": "curl -i localhost:8000/menus -H 'Origin: http://localhost:5173'",
-    "out": "HTTP/1.1 200 OK\ndate: Mon, 21 Dec 2026 06:13:26 GMT\nserver: uvicorn\ncontent-length: 225\ncontent-type: application/json\naccess-control-allow-origin: http://localhost:5173\nvary: Origin\n\n[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
+    "out": "HTTP/1.1 200 OK\ndate: Wed, 23 Dec 2026 04:28:49 GMT\nserver: uvicorn\ncontent-length: 225\ncontent-type: application/json\naccess-control-allow-origin: http://localhost:5173\nvary: Origin\n\n[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
     "api": [
-     "INFO:     127.0.0.1:40814 - \"GET /menus HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:59799 - \"GET /menus HTTP/1.1\" 200"
     ],
     "vite": [],
     "next": []
    },
    {
     "cmd": "curl -i localhost:8000/menus -H 'Origin: http://localhost:3000'",
-    "out": "HTTP/1.1 200 OK\ndate: Mon, 21 Dec 2026 06:13:27 GMT\nserver: uvicorn\ncontent-length: 225\ncontent-type: application/json\nvary: Origin\n\n[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
+    "out": "HTTP/1.1 200 OK\ndate: Wed, 23 Dec 2026 04:28:53 GMT\nserver: uvicorn\ncontent-length: 225\ncontent-type: application/json\nvary: Origin\n\n[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
     "api": [
-     "INFO:     127.0.0.1:58690 - \"GET /menus HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:59815 - \"GET /menus HTTP/1.1\" 200"
     ],
     "vite": [],
     "next": []
    },
    {
     "cmd": "curl -i localhost:8000/menus",
-    "out": "HTTP/1.1 200 OK\ndate: Mon, 21 Dec 2026 06:13:29 GMT\nserver: uvicorn\ncontent-length: 225\ncontent-type: application/json\nvary: Origin\n\n[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
+    "out": "HTTP/1.1 200 OK\ndate: Wed, 23 Dec 2026 04:28:56 GMT\nserver: uvicorn\ncontent-length: 225\ncontent-type: application/json\nvary: Origin\n\n[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
     "api": [
-     "INFO:     127.0.0.1:58692 - \"GET /menus HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:59826 - \"GET /menus HTTP/1.1\" 200"
     ],
     "vite": [],
     "next": []
    },
    {
     "cmd": "curl -i -X OPTIONS localhost:8000/orders -H 'Origin: http://localhost:5173' -H 'Access-Control-Request-Method: POST' -H 'Access-Control-Request-Headers: content-type'",
-    "out": "HTTP/1.1 200 OK\ndate: Mon, 21 Dec 2026 06:13:30 GMT\nserver: uvicorn\nvary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network\naccess-control-allow-methods: DELETE, GET, HEAD, OPTIONS, PATCH, POST, PUT, QUERY\naccess-control-max-age: 600\naccess-control-allow-origin: http://localhost:5173\naccess-control-allow-headers: content-type\ncontent-length: 2\ncontent-type: text/plain; charset=utf-8\n\nOK",
+    "out": "HTTP/1.1 200 OK\ndate: Wed, 23 Dec 2026 04:28:59 GMT\nserver: uvicorn\nvary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network\naccess-control-allow-methods: DELETE, GET, HEAD, OPTIONS, PATCH, POST, PUT, QUERY\naccess-control-max-age: 600\naccess-control-allow-origin: http://localhost:5173\naccess-control-allow-headers: content-type\ncontent-length: 2\ncontent-type: text/plain; charset=utf-8\n\nOK",
     "api": [
-     "INFO:     127.0.0.1:58698 - \"OPTIONS /orders HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:59843 - \"OPTIONS /orders HTTP/1.1\" 200"
     ],
     "vite": [],
     "next": []
    },
    {
     "cmd": "curl -i -X OPTIONS localhost:8000/orders -H 'Origin: http://localhost:3000' -H 'Access-Control-Request-Method: POST' -H 'Access-Control-Request-Headers: content-type'",
-    "out": "HTTP/1.1 400 Bad Request\ndate: Mon, 21 Dec 2026 06:13:31 GMT\nserver: uvicorn\nvary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network\naccess-control-allow-methods: DELETE, GET, HEAD, OPTIONS, PATCH, POST, PUT, QUERY\naccess-control-max-age: 600\naccess-control-allow-headers: content-type\ncontent-length: 22\ncontent-type: text/plain; charset=utf-8\n\nDisallowed CORS origin",
+    "out": "HTTP/1.1 400 Bad Request\ndate: Wed, 23 Dec 2026 04:29:02 GMT\nserver: uvicorn\nvary: Origin, Access-Control-Request-Method, Access-Control-Request-Headers, Access-Control-Request-Private-Network\naccess-control-allow-methods: DELETE, GET, HEAD, OPTIONS, PATCH, POST, PUT, QUERY\naccess-control-max-age: 600\naccess-control-allow-headers: content-type\ncontent-length: 22\ncontent-type: text/plain; charset=utf-8\n\nDisallowed CORS origin",
     "api": [
-     "INFO:     127.0.0.1:58700 - \"OPTIONS /orders HTTP/1.1\" 400 Bad Request"
+     " ▕  127.0.0.1:59853 - \"OPTIONS /orders HTTP/1.1\" 400"
     ],
     "vite": [],
     "next": []
    },
    {
     "cmd": "curl -i -X POST localhost:8000/orders -H 'Origin: http://localhost:5173' -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 1}'",
-    "out": "HTTP/1.1 201 Created\ndate: Mon, 21 Dec 2026 06:13:32 GMT\nserver: uvicorn\ncontent-length: 45\ncontent-type: application/json\naccess-control-allow-origin: http://localhost:5173\nvary: Origin\n\n{\"id\":1,\"menuId\":1,\"qty\":1,\"status\":\"접수\"}",
+    "out": "HTTP/1.1 201 Created\ndate: Wed, 23 Dec 2026 04:29:05 GMT\nserver: uvicorn\ncontent-length: 45\ncontent-type: application/json\naccess-control-allow-origin: http://localhost:5173\nvary: Origin\n\n{\"id\":1,\"menuId\":1,\"qty\":1,\"status\":\"접수\"}",
     "api": [
-     "INFO:     127.0.0.1:58708 - \"POST /orders HTTP/1.1\" 201 Created"
+     " ▕  127.0.0.1:59865 - \"POST /orders HTTP/1.1\" 201"
     ],
     "vite": [],
     "next": []
    },
    {
     "cmd": "curl -i localhost:8000/menus -H 'Origin: http://127.0.0.1:5173'",
-    "out": "HTTP/1.1 200 OK\ndate: Mon, 21 Dec 2026 06:13:33 GMT\nserver: uvicorn\ncontent-length: 225\ncontent-type: application/json\nvary: Origin\n\n[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
+    "out": "HTTP/1.1 200 OK\ndate: Wed, 23 Dec 2026 04:29:08 GMT\nserver: uvicorn\ncontent-length: 225\ncontent-type: application/json\nvary: Origin\n\n[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
     "api": [
-     "INFO:     127.0.0.1:58718 - \"GET /menus HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:59870 - \"GET /menus HTTP/1.1\" 200"
     ],
     "vite": [],
     "next": []
@@ -203,36 +202,36 @@
   "order": [
    {
     "cmd": "curl -i -X POST localhost:5173/api/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 1}'",
-    "out": "HTTP/1.1 201 Created\nvary: Origin\ndate: Mon, 21 Dec 2026 06:13:35 GMT\nserver: uvicorn\ncontent-length: 45\ncontent-type: application/json\nconnection: close\n\n{\"id\":1,\"menuId\":1,\"qty\":1,\"status\":\"접수\"}",
+    "out": "HTTP/1.1 201 Created\nvary: Origin\ndate: Wed, 23 Dec 2026 04:29:12 GMT\nserver: uvicorn\ncontent-length: 45\ncontent-type: application/json\nconnection: close\n\n{\"id\":1,\"menuId\":1,\"qty\":1,\"status\":\"접수\"}",
     "api": [
-     "INFO:     127.0.0.1:58730 - \"POST /orders HTTP/1.1\" 201 Created"
+     " ▕  127.0.0.1:59882 - \"POST /orders HTTP/1.1\" 201"
     ],
     "vite": [],
     "next": []
    },
    {
     "cmd": "curl -i -X POST localhost:5173/api/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 2, \"qty\": 1}'",
-    "out": "HTTP/1.1 400 Bad Request\nvary: Origin\ndate: Mon, 21 Dec 2026 06:13:36 GMT\nserver: uvicorn\ncontent-length: 38\ncontent-type: application/json\nconnection: close\n\n{\"detail\":\"라떼는 품절이에요\"}",
+    "out": "HTTP/1.1 400 Bad Request\nvary: Origin\ndate: Wed, 23 Dec 2026 04:29:15 GMT\nserver: uvicorn\ncontent-length: 38\ncontent-type: application/json\nconnection: close\n\n{\"detail\":\"라떼는 품절이에요\"}",
     "api": [
-     "INFO:     127.0.0.1:58736 - \"POST /orders HTTP/1.1\" 400 Bad Request"
+     " ▕  127.0.0.1:59899 - \"POST /orders HTTP/1.1\" 400"
     ],
     "vite": [],
     "next": []
    },
    {
     "cmd": "curl -i -X POST localhost:5173/api/orders -d '{\"menuId\": 1, \"qty\": 1}'",
-    "out": "HTTP/1.1 422 Unprocessable Content\nvary: Origin\ndate: Mon, 21 Dec 2026 06:13:38 GMT\nserver: uvicorn\ncontent-length: 174\ncontent-type: application/json\nconnection: close\n\n{\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":\"{\\\"menuId\\\": 1, \\\"qty\\\": 1}\"}]}",
+    "out": "HTTP/1.1 422 Unprocessable Content\nvary: Origin\ndate: Wed, 23 Dec 2026 04:29:18 GMT\nserver: uvicorn\ncontent-length: 174\ncontent-type: application/json\nconnection: close\n\n{\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":\"{\\\"menuId\\\": 1, \\\"qty\\\": 1}\"}]}",
     "api": [
-     "INFO:     127.0.0.1:60404 - \"POST /orders HTTP/1.1\" 422 Unprocessable Content"
+     " ▕  127.0.0.1:59920 - \"POST /orders HTTP/1.1\" 422"
     ],
     "vite": [],
     "next": []
    },
    {
     "cmd": "curl -i -X POST localhost:5173/api/orders -H \"Content-Type: text/plain;charset=UTF-8\" -d '{\"menuId\": 1, \"qty\": 1}'",
-    "out": "HTTP/1.1 422 Unprocessable Content\nvary: Origin\ndate: Mon, 21 Dec 2026 06:13:39 GMT\nserver: uvicorn\ncontent-length: 174\ncontent-type: application/json\nconnection: close\n\n{\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":\"{\\\"menuId\\\": 1, \\\"qty\\\": 1}\"}]}",
+    "out": "HTTP/1.1 422 Unprocessable Content\nvary: Origin\ndate: Wed, 23 Dec 2026 04:29:21 GMT\nserver: uvicorn\ncontent-length: 174\ncontent-type: application/json\nconnection: close\n\n{\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":\"{\\\"menuId\\\": 1, \\\"qty\\\": 1}\"}]}",
     "api": [
-     "INFO:     127.0.0.1:60410 - \"POST /orders HTTP/1.1\" 422 Unprocessable Content"
+     " ▕  127.0.0.1:59925 - \"POST /orders HTTP/1.1\" 422"
     ],
     "vite": [],
     "next": []
@@ -241,7 +240,7 @@
     "cmd": "curl localhost:5173/api/orders",
     "out": "[{\"id\":1,\"menuId\":1,\"qty\":1,\"status\":\"접수\"}]",
     "api": [
-     "INFO:     127.0.0.1:60420 - \"GET /orders HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:59936 - \"GET /orders HTTP/1.1\" 200"
     ],
     "vite": [],
     "next": []
@@ -250,9 +249,9 @@
   "x_yuja": [
    {
     "cmd": "curl -i -X POST localhost:8000/menus -H \"Content-Type: application/json\" -d '{\"name\": \"유자차\", \"price\": 5200}'",
-    "out": "HTTP/1.1 201 Created\ndate: Mon, 21 Dec 2026 06:13:42 GMT\nserver: uvicorn\ncontent-length: 56\ncontent-type: application/json\nvary: Origin\n\n{\"id\":5,\"name\":\"유자차\",\"price\":5200,\"soldOut\":false}",
+    "out": "HTTP/1.1 201 Created\ndate: Wed, 23 Dec 2026 04:29:27 GMT\nserver: uvicorn\ncontent-length: 56\ncontent-type: application/json\nvary: Origin\n\n{\"id\":5,\"name\":\"유자차\",\"price\":5200,\"soldOut\":false}",
     "api": [
-     "INFO:     127.0.0.1:60436 - \"POST /menus HTTP/1.1\" 201 Created"
+     " ▕  127.0.0.1:59948 - \"POST /menus HTTP/1.1\" 201"
     ],
     "vite": [],
     "next": []
@@ -261,7 +260,7 @@
     "cmd": "curl localhost:5173/api/menus",
     "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false},{\"id\":5,\"name\":\"유자차\",\"price\":5200,\"soldOut\":false}]",
     "api": [
-     "INFO:     127.0.0.1:60438 - \"GET /menus HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:59959 - \"GET /menus HTTP/1.1\" 200"
     ],
     "vite": [],
     "next": []
@@ -270,9 +269,9 @@
   "x_latte": [
    {
     "cmd": "curl -i -X PUT localhost:8000/menus/2 -H \"Content-Type: application/json\" -d '{\"name\": \"라떼\", \"price\": 5000, \"soldOut\": false}'",
-    "out": "HTTP/1.1 200 OK\ndate: Mon, 21 Dec 2026 06:13:44 GMT\nserver: uvicorn\ncontent-length: 53\ncontent-type: application/json\nvary: Origin\n\n{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":false}",
+    "out": "HTTP/1.1 200 OK\ndate: Wed, 23 Dec 2026 04:29:33 GMT\nserver: uvicorn\ncontent-length: 53\ncontent-type: application/json\nvary: Origin\n\n{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":false}",
     "api": [
-     "INFO:     127.0.0.1:60444 - \"PUT /menus/2 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:59966 - \"PUT /menus/2 HTTP/1.1\" 200"
     ],
     "vite": [],
     "next": []
@@ -281,25 +280,25 @@
     "cmd": "curl localhost:5173/api/menus",
     "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":false},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false},{\"id\":5,\"name\":\"유자차\",\"price\":5200,\"soldOut\":false}]",
     "api": [
-     "INFO:     127.0.0.1:60448 - \"GET /menus HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:59984 - \"GET /menus HTTP/1.1\" 200"
     ],
     "vite": [],
     "next": []
    },
    {
     "cmd": "curl -i -X POST localhost:5173/api/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 2, \"qty\": 1}'",
-    "out": "HTTP/1.1 201 Created\nvary: Origin\ndate: Mon, 21 Dec 2026 06:13:47 GMT\nserver: uvicorn\ncontent-length: 45\ncontent-type: application/json\nconnection: close\n\n{\"id\":1,\"menuId\":2,\"qty\":1,\"status\":\"접수\"}",
+    "out": "HTTP/1.1 201 Created\nvary: Origin\ndate: Wed, 23 Dec 2026 04:29:39 GMT\nserver: uvicorn\ncontent-length: 45\ncontent-type: application/json\nconnection: close\n\n{\"id\":1,\"menuId\":2,\"qty\":1,\"status\":\"접수\"}",
     "api": [
-     "INFO:     127.0.0.1:60452 - \"POST /orders HTTP/1.1\" 201 Created"
+     " ▕  127.0.0.1:59998 - \"POST /orders HTTP/1.1\" 201"
     ],
     "vite": [],
     "next": []
    },
    {
     "cmd": "curl -i -X POST localhost:5173/api/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 5, \"qty\": 1}'",
-    "out": "HTTP/1.1 201 Created\nvary: Origin\ndate: Mon, 21 Dec 2026 06:13:48 GMT\nserver: uvicorn\ncontent-length: 45\ncontent-type: application/json\nconnection: close\n\n{\"id\":2,\"menuId\":5,\"qty\":1,\"status\":\"접수\"}",
+    "out": "HTTP/1.1 201 Created\nvary: Origin\ndate: Wed, 23 Dec 2026 04:29:42 GMT\nserver: uvicorn\ncontent-length: 45\ncontent-type: application/json\nconnection: close\n\n{\"id\":2,\"menuId\":5,\"qty\":1,\"status\":\"접수\"}",
     "api": [
-     "INFO:     127.0.0.1:46518 - \"POST /orders HTTP/1.1\" 201 Created"
+     " ▕  127.0.0.1:60009 - \"POST /orders HTTP/1.1\" 201"
     ],
     "vite": [],
     "next": []
@@ -308,7 +307,7 @@
     "cmd": "curl localhost:8000/orders",
     "out": "[{\"id\":1,\"menuId\":2,\"qty\":1,\"status\":\"접수\"},{\"id\":2,\"menuId\":5,\"qty\":1,\"status\":\"접수\"}]",
     "api": [
-     "INFO:     127.0.0.1:46524 - \"GET /orders HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:60021 - \"GET /orders HTTP/1.1\" 200"
     ],
     "vite": [],
     "next": []
@@ -319,16 +318,16 @@
     "cmd": "curl -X PUT localhost:8000/menus/2 -H \"Content-Type: application/json\" -d '{\"name\": \"라떼\", \"price\": 5000, \"soldOut\": true}'",
     "out": "{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true}",
     "api": [
-     "INFO:     127.0.0.1:46540 - \"PUT /menus/2 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:60033 - \"PUT /menus/2 HTTP/1.1\" 200"
     ],
     "vite": [],
     "next": []
    },
    {
     "cmd": "curl -i -X POST localhost:5173/api/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 2, \"qty\": 1}'",
-    "out": "HTTP/1.1 400 Bad Request\nvary: Origin\ndate: Mon, 21 Dec 2026 06:13:52 GMT\nserver: uvicorn\ncontent-length: 38\ncontent-type: application/json\nconnection: close\n\n{\"detail\":\"라떼는 품절이에요\"}",
+    "out": "HTTP/1.1 400 Bad Request\nvary: Origin\ndate: Wed, 23 Dec 2026 04:29:52 GMT\nserver: uvicorn\ncontent-length: 38\ncontent-type: application/json\nconnection: close\n\n{\"detail\":\"라떼는 품절이에요\"}",
     "api": [
-     "INFO:     127.0.0.1:46556 - \"POST /orders HTTP/1.1\" 400 Bad Request"
+     " ▕  127.0.0.1:60043 - \"POST /orders HTTP/1.1\" 400"
     ],
     "vite": [],
     "next": []
@@ -337,45 +336,46 @@
     "cmd": "curl localhost:8000/orders",
     "out": "[{\"id\":1,\"menuId\":2,\"qty\":1,\"status\":\"접수\"},{\"id\":2,\"menuId\":5,\"qty\":1,\"status\":\"접수\"}]",
     "api": [
-     "INFO:     127.0.0.1:46562 - \"GET /orders HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:60253 - \"GET /orders HTTP/1.1\" 200"
     ],
     "vite": [],
     "next": []
    }
   ],
   "api_stop_137": [
-   "INFO:     Shutting down",
-   "INFO:     Waiting for application shutdown.",
-   "INFO:     Application shutdown complete.",
-   "INFO:     Finished server process [16361]",
-   "INFO:     Stopping reloader process [16205]"
+   " ▕  Shutting down",
+   " ▕  Waiting for application shutdown.",
+   " ▕  Application shutdown complete.",
+   " ▕  Finished server process [83376]",
+   " ▕  Stopping reloader process [74669]"
   ],
   "e_slash": [
    {
     "cmd": "curl -i localhost:8000/menus -H 'Origin: http://localhost:5173'",
-    "out": "HTTP/1.1 200 OK\ndate: Mon, 21 Dec 2026 06:13:57 GMT\nserver: uvicorn\ncontent-length: 225\ncontent-type: application/json\nvary: Origin\n\n[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
+    "out": "HTTP/1.1 200 OK\ndate: Wed, 23 Dec 2026 04:30:15 GMT\nserver: uvicorn\ncontent-length: 225\ncontent-type: application/json\nvary: Origin\n\n[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
     "api": [
-     "INFO:     127.0.0.1:46320 - \"GET /menus HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:60571 - \"GET /menus HTTP/1.1\" 200"
     ]
    }
   ],
   "e_bottom": [
    {
     "cmd": "curl -i localhost:8000/menus -H 'Origin: http://localhost:5173'",
-    "out": "HTTP/1.1 200 OK\ndate: Mon, 21 Dec 2026 06:14:01 GMT\nserver: uvicorn\ncontent-length: 225\ncontent-type: application/json\naccess-control-allow-origin: http://localhost:5173\nvary: Origin\n\n[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
+    "out": "HTTP/1.1 200 OK\ndate: Wed, 23 Dec 2026 04:30:34 GMT\nserver: uvicorn\ncontent-length: 225\ncontent-type: application/json\naccess-control-allow-origin: http://localhost:5173\nvary: Origin\n\n[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
     "api": [
-     "INFO:     127.0.0.1:46372 - \"GET /menus HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:60878 - \"GET /menus HTTP/1.1\" 200"
     ]
    }
   ],
   "e_off": [
    {
     "cmd": "curl -i localhost:5173/api/menus",
-    "out": "HTTP/1.1 502 Bad Gateway\nVary: Origin\nContent-Type: text/plain\nDate: Mon, 21 Dec 2026 06:14:02 GMT\nConnection: keep-alive\nKeep-Alive: timeout=5\nTransfer-Encoding: chunked",
+    "out": "HTTP/1.1 502 Bad Gateway\nVary: Origin\nContent-Type: text/plain\nDate: Wed, 23 Dec 2026 04:30:36 GMT\nConnection: keep-alive\nKeep-Alive: timeout=5\nTransfer-Encoding: chunked",
     "vite": [
-     "6:14:02 AM [vite] http proxy error: /menus",
-     "Error: connect ECONNREFUSED 127.0.0.1:8000",
-     "    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:2085:16)"
+     "1:30:36 PM [vite] http proxy error: /menus",
+     "AggregateError [ECONNREFUSED]: ",
+     "    at internalConnectMultiple (node:net:1492:18)",
+     "    at afterConnectMultiple (node:net:2162:7)"
     ],
     "next": []
    },
@@ -392,16 +392,30 @@
     "next": [
      "⨯ [TypeError: fetch failed] {",
      "  digest: '3227098399',",
-     "  [cause]: Error: connect ECONNREFUSED 127.0.0.1:8000",
+     "  [cause]: AggregateError: ",
      "      at ignore-listed frames {",
-     "    errno: -111,",
      "    code: 'ECONNREFUSED',",
-     "    syscall: 'connect',",
-     "    address: '127.0.0.1',",
-     "    port: 8000",
+     "    [errors]: [",
+     "      Error: connect ECONNREFUSED ::1:8000",
+     "          at ignore-listed frames {",
+     "        errno: -61,",
+     "        code: 'ECONNREFUSED',",
+     "        syscall: 'connect',",
+     "        address: '::1',",
+     "        port: 8000",
+     "      },",
+     "      Error: connect ECONNREFUSED 127.0.0.1:8000",
+     "          at ignore-listed frames {",
+     "        errno: -61,",
+     "        code: 'ECONNREFUSED',",
+     "        syscall: 'connect',",
+     "        address: '127.0.0.1',",
+     "        port: 8000",
+     "      }",
+     "    ]",
      "  }",
      "}",
-     " GET /menu 200 in 67ms (next.js: 1.4ms, application-code: 66ms)"
+     " GET /menu 200 in 98ms (next.js: 5ms, application-code: 93ms)"
     ]
    }
   ],
@@ -410,13 +424,13 @@
  },
  "files": {
   "my-cafe/vite.config.ts": "import { defineConfig } from \"vite\";\nimport react from \"@vitejs/plugin-react\";\nimport tailwindcss from \"@tailwindcss/vite\";\n\nexport default defineConfig({\n  plugins: [react(), tailwindcss()],\n  server: {\n    proxy: {\n      \"/api\": {\n        target: \"http://localhost:8000\",\n        rewrite: (path) => path.replace(\"/api\", \"\"),\n      },\n    },\n  },\n});\n",
-  "my-cafe/src/components/MenuList.tsx": "import { useEffect, useState } from \"react\";\nimport MenuCard from \"./MenuCard\";\nimport type { Menu } from \"../data/menu\";\n\ntype MenuListProps = {\n  onAdd: () => void;\n};\n\nfunction MenuList({ onAdd }: MenuListProps) {\n  const [menus, setMenus] = useState<Menu[]>([]);\n  const [keyword, setKeyword] = useState(\"\");\n  const [loading, setLoading] = useState(true);\n  const [error, setError] = useState<string | null>(null);\n  const [tryCount, setTryCount] = useState(0);\n  const shown = menus.filter((m) => m.name.includes(keyword));\n\n  useEffect(() => {\n    async function loadMenus() {\n      setLoading(true);\n      setError(null);\n      try {\n        const res = await fetch(\"/api/menus\");\n        if (!res.ok) {\n          throw new Error(`서버 응답 오류: ${res.status}`);\n        }\n        const data = await res.json();\n        setMenus(data);\n      } catch (err) {\n        console.error(err);\n        setError(\"메뉴를 불러오지 못했어요\");\n      } finally {\n        setLoading(false);\n      }\n    }\n\n    loadMenus();\n  }, [tryCount]);\n\n  useEffect(() => {\n    document.title = keyword ? `${keyword} 찾는 중 - 우리 카페` : \"우리 카페\";\n  }, [keyword]);\n\n  return (\n    <section>\n      <input\n        className=\"mx-auto mt-6 block w-full max-w-sm rounded-lg border border-amber-300 bg-white px-4 py-2\"\n        placeholder=\"메뉴 찾기\"\n        value={keyword}\n        onChange={(e) => setKeyword(e.target.value)}\n      />\n      {loading && (\n        <p className=\"mt-6 text-center text-lg text-amber-700\">\n          메뉴를 불러오는 중이에요…\n        </p>\n      )}\n      {error && (\n        <div className=\"mx-auto mt-6 max-w-sm rounded-xl bg-red-50 p-4 text-center font-bold text-red-700\">\n          <p>{error}</p>\n          <button\n            className=\"mt-3 rounded-full bg-red-700 px-5 py-2 text-white\"\n            onClick={() => setTryCount(tryCount + 1)}\n          >\n            다시 시도\n          </button>\n        </div>\n      )}\n      {!loading && !error && shown.length === 0 && (\n        <p className=\"mt-4 text-center text-amber-700\">찾는 메뉴가 없어요</p>\n      )}\n      {shown.map((m) => (\n        <MenuCard\n          key={m.id}\n          id={m.id}\n          name={m.name}\n          price={m.price}\n          soldOut={m.soldOut}\n          onAdd={onAdd}\n        />\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
-  "my-cafe/src/components/MenuCard.tsx": "import { useState } from \"react\";\n\ntype MenuCardProps = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n  onAdd: () => void;\n};\n\nfunction MenuCard({ id, name, price, soldOut, onAdd }: MenuCardProps) {\n  const [message, setMessage] = useState<string | null>(null);\n  const [error, setError] = useState<string | null>(null);\n\n  async function handleOrder() {\n    setMessage(null);\n    setError(null);\n    try {\n      const res = await fetch(\"/api/orders\", {\n        method: \"POST\",\n        headers: { \"Content-Type\": \"application/json\" },\n        body: JSON.stringify({ menuId: id, qty: 1 }),\n      });\n      const data = await res.json();\n      if (!res.ok) {\n        setError(data.detail);\n        return;\n      }\n      setMessage(`${data.id}번 주문을 받았어요`);\n      onAdd();\n    } catch (err) {\n      console.error(err);\n      setError(\"주문을 보내지 못했어요\");\n    }\n  }\n\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">\n        {name}\n        {soldOut && (\n          <span className=\"ml-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700\">\n            품절\n          </span>\n        )}\n      </h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      {soldOut ? (\n        <p className=\"mt-4 font-bold text-gray-400\">오늘은 품절이에요</p>\n      ) : (\n        <button\n          className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\"\n          onClick={handleOrder}\n        >\n          주문\n        </button>\n      )}\n      {message && <p className=\"mt-3 font-bold text-green-700\">{message}</p>}\n      {error && (\n        <p className=\"mt-3 rounded-xl bg-red-50 p-3 font-bold text-red-700\">\n          {error}\n        </p>\n      )}\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
+  "my-cafe/src/components/MenuList.tsx": "import { useEffect, useState } from \"react\";\nimport MenuCard from \"./MenuCard\";\nimport SearchBox from \"./SearchBox\";\nimport type { Menu } from \"../data/menu\";\n\nconst categories = [\"전체\", \"커피\", \"차\", \"디저트\"];\nconst activeBtn = \"rounded-full bg-amber-700 px-4 py-1 font-bold text-white\";\nconst idleBtn = \"rounded-full bg-amber-200 px-4 py-1 font-bold text-amber-900\";\n\ntype MenuListProps = {\n  onAdd: (menu: Menu) => void;\n};\n\nfunction MenuList({ onAdd }: MenuListProps) {\n  const [menus, setMenus] = useState<Menu[]>([]);\n  const [keyword, setKeyword] = useState(\"\");\n  const [category, setCategory] = useState(\"전체\");\n  const [hideSold, setHideSold] = useState(false);\n  const [maxPrice, setMaxPrice] = useState(10000);\n  const [loading, setLoading] = useState(true);\n  const [error, setError] = useState<string | null>(null);\n  const [tryCount, setTryCount] = useState(0);\n\n  const shown = menus.filter((m) => {\n    const matchName = m.name.includes(keyword.trim());\n    const matchCategory = category === \"전체\" || m.category === category;\n    const matchSold = !hideSold || !m.soldOut;\n    const matchPrice = m.price <= maxPrice;\n    return matchName && matchCategory && matchSold && matchPrice;\n  });\n  const picks = menus.filter((m) => !m.soldOut && m.price <= 4500);\n\n  function reset() {\n    setKeyword(\"\");\n    setCategory(\"전체\");\n    setHideSold(false);\n    setMaxPrice(10000);\n  }\n\n  useEffect(() => {\n    async function loadMenus() {\n      setLoading(true);\n      setError(null);\n      try {\n        const res = await fetch(\"/api/menus\");\n        if (!res.ok) {\n          throw new Error(`서버 응답 오류: ${res.status}`);\n        }\n        const data = await res.json();\n        setMenus(data);\n      } catch (err) {\n        console.error(err);\n        setError(\"메뉴를 불러오지 못했어요\");\n      } finally {\n        setLoading(false);\n      }\n    }\n\n    loadMenus();\n  }, [tryCount]);\n\n  useEffect(() => {\n    document.title = keyword ? `${keyword} 찾는 중 - 우리 카페` : \"우리 카페\";\n  }, [keyword]);\n\n  return (\n    <section>\n      <p className=\"mx-auto mt-4 max-w-sm rounded-xl bg-amber-100 px-4 py-2 text-center font-bold text-amber-900\">\n        오늘의 추천: {picks.map((m) => m.name).join(\", \")}\n      </p>\n      <SearchBox keyword={keyword} onSearch={setKeyword} />\n      <div className=\"mt-4 flex justify-center gap-2\">\n        {categories.map((c) => (\n          <button\n            key={c}\n            className={category === c ? activeBtn : idleBtn}\n            onClick={() => setCategory(c)}\n          >\n            {c}\n          </button>\n        ))}\n      </div>\n      <div className=\"mt-3 flex justify-center gap-2\">\n        <button\n          className={maxPrice === 10000 ? activeBtn : idleBtn}\n          onClick={() => setMaxPrice(10000)}\n        >\n          전체 가격\n        </button>\n        <button\n          className={maxPrice === 5000 ? activeBtn : idleBtn}\n          onClick={() => setMaxPrice(5000)}\n        >\n          5000원 이하\n        </button>\n      </div>\n      <label className=\"mt-4 flex items-center justify-center gap-2 text-amber-900\">\n        <input\n          type=\"checkbox\"\n          checked={hideSold}\n          onChange={(e) => setHideSold(e.target.checked)}\n        />\n        품절 빼기\n      </label>\n      <p className=\"mt-4 text-center text-amber-700\">{shown.length}개</p>\n      <button\n        className=\"mx-auto mt-4 block rounded-lg border border-amber-300 px-4 py-1 text-amber-900\"\n        onClick={reset}\n      >\n        조건 지우기\n      </button>\n      {loading && (\n        <p className=\"mt-6 text-center text-lg text-amber-700\">\n          메뉴를 불러오는 중이에요…\n        </p>\n      )}\n      {error && (\n        <div className=\"mx-auto mt-6 max-w-sm rounded-xl bg-red-50 p-4 text-center font-bold text-red-700\">\n          <p>{error}</p>\n          <button\n            className=\"mt-3 rounded-full bg-red-700 px-5 py-2 text-white\"\n            onClick={() => setTryCount(tryCount + 1)}\n          >\n            다시 시도\n          </button>\n        </div>\n      )}\n      {!loading && !error && shown.length === 0 && (\n        <p className=\"mt-4 text-center text-amber-700\">찾는 메뉴가 없어요</p>\n      )}\n      {shown.map((m) => (\n        <MenuCard\n          key={m.id}\n          id={m.id}\n          name={m.name}\n          price={m.price}\n          soldOut={m.soldOut}\n          onAdd={() => onAdd(m)}\n        />\n      ))}\n    </section>\n  );\n}\n\nexport default MenuList;\n",
+  "my-cafe/src/components/MenuCard.tsx": "import { useState } from \"react\";\n\ntype MenuCardProps = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n  onAdd: (id: number) => void;\n};\n\nfunction MenuCard({ id, name, price, soldOut, onAdd }: MenuCardProps) {\n  const [message, setMessage] = useState<string | null>(null);\n  const [error, setError] = useState<string | null>(null);\n\n  async function handleOrder() {\n    setMessage(null);\n    setError(null);\n    try {\n      const res = await fetch(\"/api/orders\", {\n        method: \"POST\",\n        headers: { \"Content-Type\": \"application/json\" },\n        body: JSON.stringify({ menuId: id, qty: 1 }),\n      });\n      const data = await res.json();\n      if (!res.ok) {\n        setError(data.detail);\n        return;\n      }\n      setMessage(`${data.id}번 주문을 받았어요`);\n      onAdd(id);\n    } catch (err) {\n      console.error(err);\n      setError(\"주문을 보내지 못했어요\");\n    }\n  }\n\n  return (\n    <div className=\"mx-auto mt-6 max-w-sm rounded-2xl border border-amber-200 bg-white p-6 shadow-md hover:bg-amber-100\">\n      <h2 className=\"text-2xl font-bold text-amber-900\">\n        {name}\n        {soldOut && (\n          <span className=\"ml-2 rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-700\">\n            품절\n          </span>\n        )}\n      </h2>\n      <p className=\"mt-2 text-lg text-amber-700\">{price}원</p>\n      {soldOut ? (\n        <p className=\"mt-4 font-bold text-gray-400\">오늘은 품절이에요</p>\n      ) : (\n        <button\n          className=\"mt-4 rounded-full bg-green-700 px-5 py-2 font-bold text-white\"\n          onClick={handleOrder}\n        >\n          주문\n        </button>\n      )}\n      {message && <p className=\"mt-3 font-bold text-green-700\">{message}</p>}\n      {error && (\n        <p className=\"mt-3 rounded-xl bg-red-50 p-3 font-bold text-red-700\">\n          {error}\n        </p>\n      )}\n    </div>\n  );\n}\n\nexport default MenuCard;\n",
   "next-cafe/data/menus.ts": "export type Menu = {\n  id: number;\n  name: string;\n  price: number;\n  soldOut: boolean;\n};\n\nexport async function getMenus(): Promise<Menu[]> {\n  const res = await fetch(\"http://localhost:8000/menus\");\n  if (!res.ok) {\n    throw new Error(`메뉴 서버 응답 오류: ${res.status}`);\n  }\n  return res.json();\n}\n"
  },
  "checks": {
   "my_cafe_tsc": "exit=0",
-  "my_cafe_build": "\n> my-cafe@0.0.0 build\n> tsc -b && vite build\n\nvite v8.4.4 building client environment for production...\ntransforming (16) node_modules/react-dom/index.js✓ 20 modules transformed.\nrendering chunks (1)...computing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-ClDkXwCM.css   11.02 kB │ gzip:  2.88 kB\ndist/assets/index-CylXBNJq.js   221.83 kB │ gzip: 69.57 kB\n\n✓ built in 335ms\nexit=0",
+  "my_cafe_build": "\n> my-cafe@0.0.0 build\n> tsc -b && vite build\n\nvite v8.4.5 building client environment for production...\ntransforming (22) src/index.css✓ 22 modules transformed.\nrendering chunks (1)...computing gzip size...\ndist/index.html                   0.45 kB │ gzip:  0.29 kB\ndist/assets/index-Lr4DVigb.css   11.51 kB │ gzip:  2.96 kB\ndist/assets/index-BKjKqt38.js   224.60 kB │ gzip: 70.40 kB\n\n✓ built in 219ms\nexit=0",
   "next_tsc": "exit=0"
  },
  "main": {

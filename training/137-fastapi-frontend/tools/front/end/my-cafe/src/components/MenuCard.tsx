@@ -5,7 +5,7 @@ type MenuCardProps = {
   name: string;
   price: number;
   soldOut: boolean;
-  onAdd: () => void;
+  onAdd: (id: number) => void;
 };
 
 function MenuCard({ id, name, price, soldOut, onAdd }: MenuCardProps) {
@@ -27,7 +27,7 @@ function MenuCard({ id, name, price, soldOut, onAdd }: MenuCardProps) {
         return;
       }
       setMessage(`${data.id}번 주문을 받았어요`);
-      onAdd();
+      onAdd(id);
     } catch (err) {
       console.error(err);
       setError("주문을 보내지 못했어요");

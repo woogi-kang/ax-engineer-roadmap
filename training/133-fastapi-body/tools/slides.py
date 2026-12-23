@@ -60,7 +60,7 @@ o.append(tag(tc.xs(i_b, '{"detail":"Not Found"}') + 30, tc.y(i_b), "그런 길�
 o.append(shake(1, "whyterm"))
 ts = sterm(96, tc.top + tc.h + 28, 1728, slog("why", 0), 22, "서버 터미널 · uv run fastapi dev", fade(2))
 o.append(ts.html())
-o.append(ts.box(2, 0, '"POST /orders HTTP/1.1" 404 Not Found', RED))
+o.append(ts.box(2, 0, '"POST /orders HTTP/1.1" 404', RED))
 yy = ts.top + ts.h + 44
 o.append(p(f"position:absolute;left:96px;top:{yy}px;font-size:28px;font-weight:700;color:{SUB}", "4강 끝 코드에 있는 길", fade(3)))
 x_ = 420
@@ -231,7 +231,7 @@ o.append(tc.mark(2, i_b, tc.lines[i_b][1], SRV, 0, 0.3))
 o.append(tag(tc.xs(i_b, tc.lines[i_b][1]) + 30, tc.y(i_b), "함수가 돌려준 new", lt(SRV), 2, 28))
 ts = sterm(96, tc.top + tc.h + 36, 1728, slog("a", 0), 26, "서버 터미널 · uv run fastapi dev", fade(3), lh=1.6)
 o.append(ts.html())
-o.append(ts.box(3, 0, '"POST /orders HTTP/1.1" 200 OK', SRV))
+o.append(ts.box(3, 0, '"POST /orders HTTP/1.1" 200', SRV))
 o.append(caption(ts.top + ts.h + 44, "1파트에서 404였던 요청과 글자 하나 다르지 않아요. 서버에 길이 생겼을 뿐이에요", 4, size=30))
 W("first_run", o, "코드를 저장하면 fastapi dev가 서버를 알아서 다시 켜요. 1파트에서 404였던 요청을 글자 하나 바꾸지 않고 다시 보내 봐요. 이번에는 200 OK와 새 주문이 와요. id 1, menuId 1, qty 2, status 접수예요. 2강 연습 서버가 돌려준 주문과 같은 모양이에요. 다만 FastAPI는 JSON을 띄어쓰기 없이 붙여서 보내요. 뜻은 같아요. 헤더 이름이 소문자인 것도 Uvicorn이 그렇게 적을 뿐 같은 헤더예요. 상태 번호가 2강의 201이 아니라 200인 건 7파트에서 봐요." + CURLN)
 

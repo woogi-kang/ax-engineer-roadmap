@@ -10,9 +10,9 @@ RETURNING, fetchone/fetchall) and %s against an f-string. Part 6: one request = 
 foreign key error caught with 1강's try/except. Part 7: errors. Part 8: real situations. Then trouble and recap.
 
 Every terminal line is real: tools/demo.py ran uv 0.14.0, Python 3.15.3, FastAPI 0.168.3 (fastapi dev), psycopg 3.3.10
-and curl 8.5.0 against a local PostgreSQL 16 server (Docker Hub is closed in the build environment, so the my-pg
-container could not start) and saved tools/out/res.json. psql lines ran against that server; the slides show the
-student's `docker exec ... psql` line. Paths were rewritten to /Users/haneul. The Date header is the time of that run.
+and curl 8.7.1 against a postgres:18 container (PostgreSQL 18.6) and saved tools/out/res.json. The server ran in a pseudo
+terminal, so its log has fastapi dev's level bar (▕). Ports, the container's name and paths are written as the student's
+(8000, 5432, my-pg, /Users/haneul).
 
 Layout rules (Stageshow, as in 130's gen.py):
 1. one focal object per slide: the code, the terminal or the diagram; everything else is a satellite
@@ -50,12 +50,11 @@ CLI, SRV, REQ, RESP, HDR, BODY = BL, GR, OR, TEAL, PUR, MAG   # one color per ro
 CONN, DB = "#56657A", "#8C5A2B"                               # new in this deck: the psycopg connection, the database and SQL
 CW = "#F6F5F1"
 V = RES["versions"]
-REALN = (" 출력은 uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, psycopg 3.3.10으로 서버를 켜고 curl 8.5.0으로 실제로 보낸 결과예요."
-         " 이 환경에서는 Docker 이미지를 받을 수 없어서 my-pg 컨테이너 대신 같은 비밀번호와 데이터베이스를 쓰는 PostgreSQL 16 로컬 서버에 붙였어요."
-         " 경로는 /Users/haneul로 바꿔 적었어요.")
-REAL7 = " 출력은 7강 코드를 uv 0.14.0, Python 3.15.3, FastAPI 0.168.3으로 켜고 curl 8.5.0으로 실제로 보낸 결과예요. 경로는 /Users/haneul로 바꿔 적었어요."
+REALN = (" 출력은 uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, psycopg 3.3.10으로 서버를 켜고 curl 8.7.1로 실제로 보낸 결과예요."
+         " 데이터베이스는 postgres:18 컨테이너(PostgreSQL 18.6)예요. 경로는 /Users/haneul로 바꿔 적었어요.")
+REAL7 = " 출력은 7강 코드를 uv 0.14.0, Python 3.15.3, FastAPI 0.168.3으로 켜고 curl 8.7.1로 실제로 보낸 결과예요. 경로는 /Users/haneul로 바꿔 적었어요."
 UVN = " 출력은 uv 0.14.0으로 실제로 실행한 결과예요. 경로는 /Users/haneul로 바꿔 적었어요."
-PSQLN = " psql 출력은 PostgreSQL 16 로컬 서버에서 psql 16으로 실제로 실행한 결과이고, 수강생이 칠 docker exec 명령으로 바꿔 적었어요. postgres:18도 같은 모양으로 찍혀요."
+PSQLN = " psql 출력은 postgres:18 컨테이너(PostgreSQL 18.6)에서 docker exec으로 실제로 실행한 결과예요."
 
 exec(open(os.path.join(HERE, "base.py")).read())
 
@@ -108,7 +107,9 @@ def no_headers(rows, keep=()):
 
 
 TC = {"cmd": "#FFFFFF", "out": "#C9D1D9", "ok": "#7EE787", "err": "#FF7B72", "dim": "#8B949E", "warn": "#E3B341", "hdr": "#C9D1D9",
-      "req": "#F2B66D", "log": "#7EE787", "file": "#8B949E", "code": "#E6E6E6", "wrap": "#C9D1D9", "werr": "#FF7B72"}
+      "req": "#F2B66D", "log": "#7EE787", "file": "#8B949E", "code": "#E6E6E6", "wrap": "#C9D1D9", "werr": "#FF7B72",
+      "info": "#C9D1D9", "lwarn": "#C9D1D9", "lerr": "#C9D1D9"}
+BAR = {"info": "#39C5CF", "lwarn": "#E3B341", "lerr": "#FF7B72"}   # fastapi dev's level bar: INFO cyan, WARNING yellow, ERROR red
 
 
 def wrap(rows, w, fs):
@@ -194,6 +195,9 @@ class Term:
             body = e(text).replace(" ", "&#160;")
             if PSQLROW.match(text):
                 body = re.sub("[가-힣]+", lambda m: f'<span style="letter-spacing:{0.28 * self.fs:.2f}px">{m.group(0)}</span>', body)
+            if kind in BAR and "▕" in text:
+                a, b = text.split("▕", 1)
+                body = e(a).replace(" ", "&#160;") + f'<span style="color:{BAR[kind]}">▕</span>' + e(b).replace(" ", "&#160;")
             if kind == "hdr":
                 nm, rest = text.split(":", 1)
                 body = f'<b style="color:#FFFFFF">{e(nm)}</b>:' + e(rest).replace(" ", "&#160;")
@@ -223,17 +227,23 @@ def crows(scene, cmd_start, nth=0, heads=False, keep=()):
 
 
 def logkind(l):
-    if re.search(r'" [45]\d\d ', l) or l.startswith(("ERROR", "psycopg.", "fastapi.exceptions", "KeyError", "DETAIL", "LINE ")) or l.lstrip().startswith(("^", "{'type'")):
+    if "▕" in l:
+        return "lwarn" if "WatchFiles detected changes" in l else "lerr" if "Exception in ASGI" in l else "info"
+    if l.startswith(("psycopg.", "fastapi.exceptions", "KeyError", "DETAIL", "LINE ")) or l.lstrip().startswith(("^", "{'type'")):
         return "err"
-    if '" 2' in l:
-        return "log"
-    if l.startswith("WARNING"):
-        return "warn"
     if l.lstrip().startswith("File "):
         return "file"
     if l.startswith("    ") or l.startswith("\t"):
         return "code" if not l.strip().startswith(("~", "^")) else "err"
     return "out"
+
+
+def err_tail(lines, n):
+    """n lines from the last psycopg. line on. A failed connect adds a line per address of localhost below it: they become
+    one gray line that says how many were left out."""
+    k = max(i for i, l in enumerate(lines) if l.startswith("psycopg."))
+    rest = len(lines) - k - n
+    return lines[k:k + n] + ([f"(아래 {rest}줄은 줄였어요)"] if rest > 0 else [])
 
 
 def tb(lines, tail):
@@ -246,7 +256,7 @@ def tb(lines, tail):
 
 def S_(x, y, w, lines, fs=22, title="서버 터미널 · uv run fastapi dev", attrs="", tid=None, min_fs=16):
     """The server's terminal; each request shows up as one log line, an error as a traceback."""
-    rows = [("dim" if l.startswith("(중간") else logkind(l), l) for l in lines]
+    rows = [("dim" if l.startswith(("(중간", "(아래")) else logkind(l), l) for l in lines]
     return T(x, y, w, rows, fs, title, attrs, tid, min_fs)
 
 

@@ -228,7 +228,7 @@ o.append(tc.html())
 o.append(tc.box(1, 0, '"id": 99', RED))
 o.append(label(tc.xs(0, tc.lines[0][1][:tc.lines[0][1].index('"id": 99')]) + tw('"id": 99', tc.fs) / 2, tc.top - 26, "손님이 정한 번호", RED, 1, 26, mono=False))
 _, _, slog = R("peek", 1)
-pr = [l for l in slog if l.startswith(("body:", "dict:"))] + [l for l in slog if l.startswith("INFO")]
+pr = [l for l in slog if l.startswith(("body:", "dict:"))] + [l for l in slog if "▕" in l]
 ts = sterm(96, tc.bottom + 30, 1728, pr, 32, attrs=fade(2))
 ts.stretch(ts.h + 50)
 o.append(ts.html())
@@ -301,7 +301,7 @@ o.append(caption(t3.bottom + 20, "바꾸지 않을 이름과 가격도 같이 �
 W("put_run", o, "먼저 2번 라떼를 보면 soldOut이 true예요. PUT으로 바꿀 때는 주소에 번호 2를 넣고, 본문에는 MenuIn의 세 칸을 모두 보내요. 바꾸려는 건 soldOut 하나지만, 이름과 가격도 지금 값 그대로 적어요. PUT은 2강에서 본 대로 통째로 바꾸는 메서드라서요. 200 OK와 바뀐 메뉴가 와요. 다시 GET으로 보면 soldOut이 false예요." + REALN + CUTN)
 
 # PUT missing fields
-o = [sec("put_missing")] + head(P3, "PUT에 칸을 빼먹으면 422 missing이에요")
+o = [sec("put_missing")] + head(P3, "PUT에 이름이나 가격을 빼먹으면 422 missing이에요")
 tc = cterm(96, 196, 1728, "put", 3, 24)
 o.append(tc.html())
 o.append(tc.under(1, 0, "-d '{\"soldOut\": false}'", BODY))
@@ -313,10 +313,10 @@ o.append(tc.box(3, ib + 1, '"missing"', RED, nth=0))
 o.append(tc.box(3, ib + 1, '"price"', RED))
 y0 = tc.bottom + 40
 cols = [("", 260), ("보낸 칸만 받나요?", 520), ("빠진 칸은", 520), ("이번 강의", 428)]
-PP = [("PUT", "아니요, 모든 칸", "422 missing으로 막아요", "만들어요"), ("PATCH", "네, 보낸 칸만", "그대로 둬요", "만들지 않아요")]
+PP = [("PUT", "아니요, 모든 칸", "422, 기본값이 있으면 그 값", "만들어요"), ("PATCH", "네, 보낸 칸만", "그대로 둬요", "만들지 않아요")]
 o.append(table(96, y0, 1728, cols, [[e(c) for c in r] for r in PP], 28, 84, attrs=STAGGER(4, 120), colors={(0, 0): REQ, (1, 0): REQ}, mono_cols=(0,)))
 room("put_missing", y0 + 60 + 2 * 84)
-W("put_missing", o, "soldOut 하나만 보내 봤어요. 422 Unprocessable Content가 와요. 4강에서 본 422처럼 FastAPI가 본문을 MenuIn에 맞춰 보다가 막은 거예요. detail 목록에 두 줄이 있어요. type이 missing이고 loc가 body의 name, body의 price예요. 이름과 가격 칸이 빠졌다는 뜻이에요. soldOut은 기본값이 있어서 빠져도 괜찮아요. 2강에서 PUT은 통째로, PATCH는 일부만 바꾼다고 했어요. 연습 서버는 PUT에서 빠진 칸을 400으로 막았는데, FastAPI는 같은 일을 422로 해요. 일부만 바꾸는 PATCH는 이번 강의에서 만들지 않아요." + REALN + SPLITN)
+W("put_missing", o, "soldOut 하나만 보내 봤어요. 422 Unprocessable Content가 와요. 4강에서 본 422처럼 FastAPI가 본문을 MenuIn에 맞춰 보다가 막은 거예요. detail 목록에 두 줄이 있어요. type이 missing이고 loc가 body의 name, body의 price예요. 이름과 가격 칸이 빠졌다는 뜻이에요. soldOut은 기본값이 있어서 빠져도 422가 아니에요. 대신 False가 들어가요. 품절인 라떼의 가격만 바꾸려고 이름과 가격만 보내면 200이 오고 품절까지 풀려요. 그래서 PUT에는 세 칸을 모두 보내요. 2강에서 PUT은 통째로, PATCH는 일부만 바꾼다고 했어요. 연습 서버는 PUT에서 빠진 칸을 400으로 막았는데, FastAPI는 같은 일을 422로 해요. 일부만 바꾸는 PATCH는 이번 강의에서 만들지 않아요." + REALN + SPLITN)
 
 # PATCH not built
 o = [sec("patch_405")] + head(P3, "PATCH는 아직 없어서 405가 와요")
@@ -331,7 +331,7 @@ _, _, slog = R("put", 4)
 ts = sterm(96, tc.bottom + 24, 1728, slog, 26, attrs=fade(4))
 o.append(ts.html())
 o.append(card_note(96, ts.bottom + 36, 1728, 110,
-                   p(f"font-size:28px;color:{INK};word-break:keep-all", f'<span style="font-family:{MONO};font-size:30px;font-weight:700;color:{REQ}">PUT · DELETE</span>도 이 주소에 있어요. 모두 보려면 5파트의 /docs를 봐요'), attrs=rise(5)))
+                   p(f"font-size:28px;color:{INK};word-break:keep-all", f'<span style="font-family:{MONO};font-size:30px;font-weight:700;color:{REQ}">PUT</span>도 이 주소에 있어요. 모두 보려면 5파트의 /docs를 봐요'), attrs=rise(5)))
 room("patch_405", ts.bottom + 146)
 W("patch_405", o, "PATCH로 soldOut 하나만 보내 봤어요. 405 Method Not Allowed예요. 이 주소에는 PATCH 길을 만들지 않았으니까요. 2강의 연습 서버처럼 allow 헤더가 붙는데, 적힌 것은 GET 하나예요. 이 주소에는 GET과 PUT이 있는데, FastAPI는 메서드마다 길을 따로 등록하고, 주소가 맞은 첫 번째 길인 GET이 405를 대신 답해서 그래요. 그래서 allow만 보고 이 주소에 GET만 있다고 믿으면 안 돼요. 다음 파트의 /docs가 정확해요. 일부만 바꾸는 기능은 이번 강의에서 만들지 않으니, 라떼처럼 한 칸만 바꿀 때도 PUT으로 세 칸을 보내요." + REALN)
 
@@ -425,5 +425,5 @@ o.append(tc.html())
 o.append(tc.box(5, 1, '"id":6', MID))
 o.append(note(96, ed.top + ed.h + 16, 960, 'create_menu 안은 new["id"] = next_menu_id()로 바꿔요', SUB, 24, fade(5)))
 room("next_id", tc.bottom)
-o.append(why("개수는 지우면 줄지만, 가장 큰 번호는 줄지 않아요.", 6))
-W("next_id", o, "번호는 메뉴 개수가 아니라 지금 있는 가장 큰 번호로 정해요. next_menu_id는 biggest를 0에서 시작해서 menus를 하나씩 보며, 더 큰 id를 만나면 biggest를 바꿔요. 파이썬 프로그래밍 7강에서 반복문으로 최댓값을 쌓던 모양이에요. id가 1, 2, 3, 5면 biggest는 5가 되고, 1을 더한 6을 돌려줘요. create_menu 안의 len(menus) + 1을 next_menu_id()로 바꿔 저장하고, 앞 장과 같은 순서로 다시 보냈어요. 자몽에이드가 6번을 받아요. 메뉴가 하나도 없을 때도 반복을 한 번도 돌지 않고 1을 돌려줘서 안전해요. max()로 줄여 쓸 수도 있지만, 빈 리스트에서는 오류가 나서 이번에는 반복문으로 적었어요. 이 함수와 바꾼 한 줄까지 넣으면 오늘의 끝 코드예요." + REALN)
+o.append(why("가장 큰 번호보다 1 큰 번호는 지금 있는 메뉴 중에 없어요.", 6))
+W("next_id", o, "번호는 메뉴 개수가 아니라 지금 있는 가장 큰 번호로 정해요. next_menu_id는 biggest를 0에서 시작해서 menus를 하나씩 보며, 더 큰 id를 만나면 biggest를 바꿔요. 파이썬 프로그래밍 7강에서 반복문으로 최댓값을 쌓던 모양이에요. id가 1, 2, 3, 5면 biggest는 5가 되고, 1을 더한 6을 돌려줘요. create_menu 안의 len(menus) + 1을 next_menu_id()로 바꿔 저장하고, 앞 장과 같은 순서로 다시 보냈어요. 자몽에이드가 6번을 받아요. 겹치지 않는 건 지금 있는 메뉴끼리예요. 가장 큰 5번을 지우고 더하면 새 메뉴가 다시 5번을 받아요. 메뉴가 하나도 없을 때도 반복을 한 번도 돌지 않고 1을 돌려줘서 안전해요. max()로 줄여 쓸 수도 있지만, 빈 리스트에서는 오류가 나서 이번에는 반복문으로 적었어요. 이 함수와 바꾼 한 줄까지 넣으면 오늘의 끝 코드예요." + REALN)

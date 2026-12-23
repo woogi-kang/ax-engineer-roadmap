@@ -82,7 +82,7 @@ class MenuIn(BaseModel):
 
 ### PUT에 한 칸만 보내면 왜 422인가요?
 
-PUT은 2강에서 본 대로 통째로 바꾸는 메서드예요. 본문을 `MenuIn`으로 받기 때문에 `name`과 `price`가 빠지면 FastAPI가 `"type":"missing"`으로 막아요. 라떼 품절만 풀 때도 이름과 가격을 지금 값 그대로 같이 보내요. 일부만 바꾸는 PATCH는 이번 강의에서 만들지 않았어요. 그래서 PATCH를 보내면 405가 오고, `allow` 헤더에는 이 주소의 첫 번째 길인 GET만 적혀요(15쪽). 이 주소에 무엇이 있는지는 `/docs`가 정확해요.
+PUT은 2강에서 본 대로 통째로 바꾸는 메서드예요. 본문을 `MenuIn`으로 받기 때문에 `name`과 `price`가 빠지면 FastAPI가 `"type":"missing"`으로 막아요. 라떼 품절만 풀 때도 이름과 가격을 지금 값 그대로 같이 보내요. `soldOut`은 기본값이 있어서 빠져도 막히지 않고 `False`가 들어가요. 품절인 라떼의 가격만 바꾸려고 `{"name": "라떼", "price": 5300}`을 보내면 200이 오고 품절까지 풀려요. 일부만 바꾸는 PATCH는 이번 강의에서 만들지 않았어요. 그래서 PATCH를 보내면 405가 오고, `allow` 헤더에는 이 주소의 첫 번째 길인 GET만 적혀요(15쪽). 이 주소에 무엇이 있는지는 `/docs`가 정확해요.
 
 ### `menu.update(...)`만 했는데 왜 리스트가 바뀌나요?
 
@@ -94,7 +94,7 @@ PUT은 2강에서 본 대로 통째로 바꾸는 메서드예요. 본문을 `Men
 
 ### `len(menus) + 1`은 무엇이 문제인가요?
 
-5강의 주문 번호처럼 개수에 1을 더하면, 지운 뒤에 번호가 겹쳐요. 메뉴 넷에 유자차를 더하면 5번이에요. 녹차 4번을 지우면 다시 넷이라, 자몽에이드도 5번을 받아요. `GET /menus/5`는 앞의 유자차만 찾아서, 자몽에이드는 번호로 찾지도 지우지도 못해요(18쪽). 개수는 지우면 줄지만 가장 큰 번호는 줄지 않아요. 그래서 `next_menu_id()`는 반복문으로 가장 큰 id를 찾아 1을 더해요. 메뉴가 하나도 없으면 반복을 돌지 않고 1을 돌려줘요. 주문은 지우는 주소가 없어서 `len(orders) + 1`로 둬도 겹치지 않아요.
+5강의 주문 번호처럼 개수에 1을 더하면, 지운 뒤에 번호가 겹쳐요. 메뉴 넷에 유자차를 더하면 5번이에요. 녹차 4번을 지우면 다시 넷이라, 자몽에이드도 5번을 받아요. `GET /menus/5`는 앞의 유자차만 찾아서, 자몽에이드는 번호로 찾지도 지우지도 못해요(18쪽). 그래서 `next_menu_id()`는 반복문으로 가장 큰 id를 찾아 1을 더해요. 지금 있는 어떤 메뉴보다도 큰 번호라 겹치지 않아요. 다만 지운 번호를 기억하지는 않아서, 가장 큰 5번을 지우고 더하면 새 메뉴가 다시 5번을 받아요. 메뉴가 하나도 없으면 반복을 돌지 않고 1을 돌려줘요. 주문은 지우는 주소가 없어서 `len(orders) + 1`로 둬도 겹치지 않아요.
 
 ### 왜 다시 켜면 메뉴가 처음으로 돌아가나요?
 
@@ -278,19 +278,21 @@ def next_menu_id() -> int:
 
 ### 5. 변형: 내린 메뉴를 주문해 보기
 
-녹차를 지운 뒤 녹차를 주문하면 6강의 `create_order`가 그대로 막아요. 반대로 PUT으로 품절을 푼 라떼는 주문돼요.
+4번에서 녹차를 지운 서버에 이어서 보내요. 그사이 저장하면서 라떼가 다시 품절이 됐으니 PUT으로 먼저 풀어요. 품절을 푼 라떼는 주문되고, 지운 녹차는 6강의 `create_order`가 그대로 막아요.
 
 ```bash
+curl -X PUT localhost:8000/menus/2 -H "Content-Type: application/json" -d '{"name": "라떼", "price": 5000, "soldOut": false}'
 curl -X POST localhost:8000/orders -H "Content-Type: application/json" -d '{"menuId": 2, "qty": 1}'
 curl -X POST localhost:8000/orders -H "Content-Type: application/json" -d '{"menuId": 4, "qty": 1}'
 ```
 
 ```
+{"id":2,"name":"라떼","price":5000,"soldOut":false}
 {"id":1,"menuId":2,"qty":1,"status":"접수"}
 {"detail":"4번 메뉴는 없어요"}
 ```
 
-두 번째 줄의 상태 번호는 400이에요(서버 터미널에 `400 Bad Request`). 그다음 `main.py`를 한 번 저장하고 `curl localhost:8000/menus`를 다시 쳐 보세요. 유자차는 사라지고 녹차가 돌아오고 라떼는 다시 품절이에요.
+마지막 줄의 상태 번호는 400이에요(서버 터미널의 줄 끝에 `400`). 그다음 `main.py`를 한 번 저장하고 `curl localhost:8000/menus`를 다시 쳐 보세요. 유자차와 자몽에이드는 사라지고 녹차가 돌아오고 라떼는 다시 품절이에요.
 
 ## 명령어 요약
 
@@ -312,6 +314,7 @@ curl -X POST localhost:8000/orders -H "Content-Type: application/json" -d '{"men
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
 | `422` + `"type":"missing"` (PUT) | PUT 본문에 `name`이나 `price`가 없어요 | 세 칸을 모두 보내요 |
+| 가격만 바꿨는데 품절이 풀렸어요 | PUT 본문에 `soldOut`이 빠져서 기본값 `False`가 들어갔어요 | `"soldOut": true`까지 보내요 |
 | `422` + `"type":"greater_than"` | `price`가 0 이하예요 | 1원 이상으로 보내요 |
 | `404` + `{"detail":"9번 메뉴는 없어요"}` | 없는 번호를 바꾸거나 지웠어요 | `curl localhost:8000/menus`로 번호를 봐요 |
 | `405 Method Not Allowed` | PATCH를 보냈거나 DELETE에 번호를 빼먹었어요 | `/docs`에서 주소와 메서드를 봐요. `allow`에는 첫 번째 길만 적혀요 |
@@ -337,22 +340,22 @@ tools/
   demo.py               서버를 uv run fastapi dev로 켜고 curl을 실제로 보내 out/res.json에 모아요
   gen.py                장 생성(base.py, slides.py, slides2.py를 읽어요)
   out/res.json          실제 출력, 단계별 코드, openapi.json
-fastapi-crud-slides.html  배포용 HTML (Mac에서 만들어요)
-fastapi-crud-slides.pdf   슬라이드 PDF (Mac에서 만들어요)
+fastapi-crud-slides.html  배포용 HTML
+fastapi-crud-slides.pdf   슬라이드 PDF
 ```
 
-출력은 `tools/demo.py`가 임시 폴더에 `uv init --no-package cafe-api`와 `uv add "fastapi[standard]"`로 프로젝트를 만들고, FastAPI 0.168.3, fastapi-cli 0.0.34, Pydantic 2.14.4, Starlette 1.11.2, Uvicorn 0.58.0, Python 3.15.3, uv 0.14.0, curl 8.5.0으로 실제로 실행해서 모았어요. 경로는 `/Users/haneul/cafe-api`로 바꿔 적었어요. 중간 단계 코드(`len(menus) + 1`, print 세 줄, `model_dump()` 뺀 코드, 204에 본문을 돌려주는 두 가지, 사장님이 손으로 고친 메뉴 리스트)는 `demo.py`가 `end.py`에서 만들고 assert로 확인해요. 저장은 파일을 다시 쓰는 것으로, `Ctrl+C`는 서버 프로세스 묶음에 SIGINT를 보내는 것으로 했어요. 포트 8000을 다른 작업과 같이 쓰는 환경이라 `flock`으로 감싸서 실행했어요.
+출력은 `tools/demo.py`가 임시 폴더에 `uv init --no-package cafe-api`와 `uv add "fastapi[standard]"`로 프로젝트를 만들고, FastAPI 0.168.3, fastapi-cli 0.0.34, Pydantic 2.14.4, Starlette 1.11.2, Uvicorn 0.58.0, Python 3.15.3, uv 0.14.0, curl 8.5.0으로 실제로 실행해서 모았어요. 경로는 `/Users/haneul/cafe-api`로 바꿔 적었어요. 중간 단계 코드(`len(menus) + 1`, print 세 줄, `model_dump()` 뺀 코드, 204에 본문을 돌려주는 두 가지, 사장님이 손으로 고친 메뉴 리스트)는 `demo.py`가 `end.py`에서 만들고 assert로 확인해요. 저장은 파일을 다시 쓰는 것으로, `Ctrl+C`는 서버 프로세스 묶음에 SIGINT를 보내는 것으로 했어요. 다시 찍기 전에 8000번을 쓰는 서버를 모두 꺼요.
 
 - 한 줄로 오는 JSON 응답은 슬라이드와 교안에서 메뉴마다 줄을 나눠 보여 줬어요(노트에 적었어요).
 - 응답 헤더나 Traceback의 FastAPI 안쪽 줄을 줄인 장은 노트에 적었어요.
 - 재구성 그림: 21쪽 `/docs`는 브라우저 화면을 찍지 못해서 실제 서버의 `openapi.json`의 paths로 다시 그렸어요(색은 Swagger UI의 색). 4쪽 관리 화면은 상상해서 그린 그림이에요. 편집기 창은 실제 코드로 그렸어요.
-- 이 환경에는 브라우저가 없어서 `build_player.js`, `export.js`, `check.js`, `boxcheck.js`, `playshots.js`, 표지·파트 촬영을 돌리지 못했어요. 레이아웃은 `gen.py`가 글자 폭(JetBrains Mono ASCII 0.6em, 한글 0.92em)으로 터미널, 편집기, 꼬리표가 상자 밖으로 넘치지 않는지 계산해서 확인했어요. Mac에서 아래 명령으로 HTML, PDF를 만들고 모든 장을 원본 크기로 봐야 해요.
+- `gen.py`는 글자 폭(JetBrains Mono ASCII 0.6em, 한글 0.92em)으로 터미널, 편집기, 꼬리표가 상자 밖으로 넘치지 않는지 계산해요. 슬라이드를 고치면 아래 명령으로 HTML과 PDF를 다시 만들고 고친 장을 원본 크기로 봐요.
 - Windows 명령은 실행해 보지 않았어요.
 
 검사, HTML, PDF를 만드는 공용 도구(`check.js`, `build_player.js`, `export.js`)는 맨 위 [tools/](../tools)에 한 벌만 있어요. 명령은 이 폴더에서 쳐요.
 
 ```bash
-flock /tmp/cafe-8000.lock python3 tools/demo.py
+python3 tools/demo.py
 python3 tools/gen.py slides
 node ../tools/check.js slides shots
 node ../tools/boxcheck.js slides

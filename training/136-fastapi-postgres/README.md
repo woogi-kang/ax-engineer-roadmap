@@ -61,8 +61,8 @@ curl ──HTTP──▶ FastAPI(main.py) ──conn.execute──▶ psycopg �
 
 1. 요청이 오면 FastAPI가 `get_conn()`을 `yield`까지 돌려 연결을 열어요.
 2. 그 연결을 `conn=Depends(get_conn)` 칸에 넣어 경로 함수를 불러요.
-3. 경로 함수가 끝나면 `yield` 다음으로 가서 `with` 블록이 끝나요. 오류가 없으면 commit, 있으면 rollback하고 연결을 닫아요.
-4. 응답이 손님에게 가요.
+3. 경로 함수가 `return`하면 응답이 손님에게 가요.
+4. 그다음 `yield` 뒤가 돌아 `with` 블록이 끝나요. commit하고 연결을 닫아요. 경로 함수에서 오류가 났으면 commit 대신 rollback이에요.
 
 `yield`를 `return`으로 바꾸면 함수가 끝나며 `with` 블록도 끝나서, 닫힌 연결이 넘어가요. 그러면 `psycopg.OperationalError: the connection is closed`로 500이 나요(15쪽). `yield`가 든 함수의 원리는 다루지 않고, 연결을 빌려주는 모양으로만 기억해요.
 
@@ -88,7 +88,14 @@ curl ──HTTP──▶ FastAPI(main.py) ──conn.execute──▶ psycopg �
 
 ### 1. my-pg 켜고 cafe.sql 넣기
 
-Docker와 데이터베이스 7강에서 만든 컨테이너가 있으면 `docker start my-pg`로 켜요. 없으면 그때처럼 `docker run -d --name my-pg -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 postgres:18`로 만들어요.
+Docker와 데이터베이스 7강에서 만든 컨테이너가 있으면 `docker start my-pg`로 켜요. 없으면 새로 만들어요. 새 컨테이너에는 `shop_demo`가 없어서, 만들지 않고 `cafe.sql`을 넣으면 `database "shop_demo" does not exist`가 나요. `docker logs my-pg`에 `ready to accept connections`가 두 번 보이면 데이터베이스도 만들어요.
+
+```bash
+docker run -d --name my-pg -e POSTGRES_PASSWORD=cafe1234 -p 5432:5432 postgres:18
+docker exec -it my-pg psql -U postgres -c "CREATE DATABASE shop_demo"
+```
+
+이제 `cafe.sql`을 받아 넣어요. `menus`와 `orders` 표를 지우고 새로 만드는 파일이에요.
 
 ```bash
 cd ~/cafe-api
@@ -106,7 +113,7 @@ CREATE TABLE
 INSERT 0 4
 ```
 
-같은 명령을 다시 치면 NOTICE 없이 표를 지우고 새로 만들어요. 데이터를 처음 상태로 돌리고 싶을 때 쳐요. [cafe.sql](cafe.sql)은 이 폴더에 있어요.
+`NOTICE`와 `DROP TABLE` 네 줄은 순서가 섞여 나오기도 해요. 같은 명령을 다시 치면 NOTICE 없이 표를 지우고 새로 만들어요. 데이터를 처음 상태로 돌리고 싶을 때 쳐요. [cafe.sql](cafe.sql)은 이 폴더에 있어요.
 
 ```bash
 docker exec -it my-pg psql -U postgres -d shop_demo -c "SELECT * FROM menus"
@@ -129,8 +136,8 @@ uv add "psycopg[binary]"
 ```
 
 ```
-Resolved 65 packages in 171ms
-Installed 2 packages in 3ms
+Resolved 65 packages in 103ms
+Installed 2 packages in 4ms
  + psycopg==3.3.10
  + psycopg-binary==3.3.10
 ```
@@ -233,15 +240,7 @@ def create_order(order: OrderIn, conn=Depends(get_conn)) -> Order:
 
 ### 4. 서버를 켜고 보내 보기
 
-서버 터미널에서 `uv run fastapi dev`로 켜고, 손님 터미널에서 보내요. 목록은 7강과 글자 하나까지 같아요.
-
-```bash
-curl localhost:8000/menus
-```
-
-```
-[{"id":1,"name":"아메리카노","price":4500,"soldOut":false},{"id":2,"name":"라떼","price":5000,"soldOut":true},{"id":3,"name":"모카","price":5500,"soldOut":false},{"id":4,"name":"녹차","price":4800,"soldOut":false}]
-```
+서버 터미널에서 `uv run fastapi dev`로 켜고, 손님 터미널에서 보내요. `curl localhost:8000/menus`로 받은 목록은 7강과 글자 하나까지 같아요. 이어서 유자차를 등록해요.
 
 ```bash
 curl -i -X POST localhost:8000/menus -H "Content-Type: application/json" -d '{"name": "유자차", "price": 5200}'
@@ -249,7 +248,7 @@ curl -i -X POST localhost:8000/menus -H "Content-Type: application/json" -d '{"n
 
 ```
 HTTP/1.1 201 Created
-date: Mon, 21 Dec 2026 06:14:26 GMT
+date: Wed, 23 Dec 2026 04:32:00 GMT
 server: uvicorn
 content-length: 56
 content-type: application/json
@@ -287,7 +286,7 @@ curl -i -X DELETE localhost:8000/menus/1
 ```
 {"id":1,"menuId":1,"qty":2,"status":"접수"}
 HTTP/1.1 400 Bad Request
-date: Mon, 21 Dec 2026 06:14:30 GMT
+date: Wed, 23 Dec 2026 04:32:07 GMT
 server: uvicorn
 content-length: 88
 content-type: application/json
@@ -329,22 +328,21 @@ docker exec -it my-pg psql -U postgres -d shop_demo -c 'SELECT * FROM orders'
 | `curl -O https://axroadmap.com/decks/136-fastapi-postgres/cafe.sql` | 표 두 개를 만드는 SQL 파일 받기 |
 | `docker exec -i my-pg psql -U postgres -d shop_demo < cafe.sql` | `cafe.sql`을 넣어 표를 처음 상태로 만들기 |
 | `uv add "psycopg[binary]"` | psycopg를 프로젝트에 넣기 |
-| `with psycopg.connect(DSN, row_factory=dict_row) as conn:` | 연결을 열고, 블록이 끝나면 commit하고 닫기 |
 | `yield conn` | 연결을 연 채로 빌려주기(`get_conn` 안) |
 | `conn=Depends(get_conn)` | 경로 함수가 연결을 받는 칸 |
 | `conn.execute(sql, (값,)).fetchall()` | 여러 줄 받기 |
 | `conn.execute(sql, (값,)).fetchone()` | 한 줄 받기, 없으면 None |
 | `INSERT … RETURNING {MENU_COLS}` | 넣은 줄을 번호까지 돌려받기 |
-| `docker exec -it my-pg psql -U postgres -d shop_demo -c "SELECT * FROM menus"` | 표에 들어간 줄 보기 |
 
 ## 문제 해결
 
-손님 쪽에는 `Internal Server Error`만 보여요. 원인은 서버 터미널 마지막 줄에서 찾아요.
+손님 쪽에는 `Internal Server Error`만 보여요. 원인은 서버 터미널 끝부분의 `psycopg.`나 `fastapi.`로 시작하는 줄에서 찾아요. `localhost`는 `::1`과 `127.0.0.1` 두 주소라서, 연결 오류면 그 아래에 `Multiple connection attempts failed`와 주소마다 한 번씩 적은 줄이 더 붙기도 해요.
 
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
-| `psycopg.OperationalError: connection failed: connection to server at "127.0.0.1", port 5433 failed: Connection refused` | `my-pg`가 꺼졌거나 DSN의 포트가 달라요 | `docker start my-pg`, DSN의 `port`를 `-p`와 맞춰요. 고치면 다음 요청부터 200이에요 |
+| `psycopg.OperationalError: connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused` | `my-pg`가 꺼졌거나 DSN의 포트가 달라요 | `docker start my-pg`, DSN의 `port`를 `-p`와 맞춰요. 고치면 다음 요청부터 200이에요 |
 | `FATAL:  password authentication failed for user "postgres"` | DSN의 비밀번호가 `POSTGRES_PASSWORD`와 달라요 | DSN에 `password=cafe1234`처럼 같은 값을 적어요 |
+| `FATAL:  database "shop_demo" does not exist` | 컨테이너를 새로 만들어 `shop_demo`가 없어요 | 실습 1의 `CREATE DATABASE shop_demo`를 치고 `cafe.sql`을 넣어요 |
 | `psycopg.errors.UndefinedTable: relation "menus" does not exist` | `cafe.sql`을 안 넣었거나 `dbname`이 달라요 | `docker exec -i … < cafe.sql`로 넣어요. psql `\dt`에 두 표가 보이면 돼요 |
 | `fastapi.exceptions.ResponseValidationError: 4 validation errors` (`'soldout': False`) | `AS soldOut`에 큰따옴표가 없어 `soldout`이 됐어요 | `'id, name, price, sold_out AS "soldOut"'`처럼 감싸요 |
 | `psycopg.OperationalError: the connection is closed` | `get_conn`에서 `yield` 대신 `return`을 썼어요 | `yield conn`으로 고쳐요 |
@@ -366,31 +364,27 @@ tools/
   demo.py                 서버와 psql 장면을 실제로 실행해 out/res.json에 모아요
   gen.py                  장 생성(base.py, slides1.py, slides2.py를 읽어요)
   base.py                 130에서 복사한 그리기 도구 + 파이썬·SQL 문법 색
-fastapi-postgres-slides.html   배포용 HTML (Mac에서 만들어요)
-fastapi-postgres-slides.pdf    슬라이드 PDF (Mac에서 만들어요)
+fastapi-postgres-slides.html   배포용 HTML
+fastapi-postgres-slides.pdf    슬라이드 PDF
 ```
 
-- 기준 버전: FastAPI 0.168.3, fastapi-cli 0.0.34, Pydantic 2.14.4, Starlette 1.11.2, Uvicorn 0.58.0, psycopg 3.3.10, uv 0.14.0, Python 3.15.3, curl 8.5.0 (2026-12-21 실제 설치).
-- 시작 코드는 `cafe-api` 7강 끝 코드, 끝 코드는 8강 끝 코드(`main.py`, `cafe.sql`, `pyproject.toml`)이에요. `demo.py`는 임시 폴더에서 `uv init --no-package cafe-api`, `uv add "fastapi[standard]"`로 7강 상태를 만든 뒤 `uv add "psycopg[binary]"`부터 실제로 쳐요. 경로는 `/Users/haneul/cafe-api`로 바꿔 적었어요.
-- 빌드 환경에서는 Docker 허브가 막혀서 `postgres:18` 컨테이너를 켜지 못했어요. 출력은 같은 비밀번호(`cafe1234`)와 데이터베이스(`shop_demo`)를 쓰는 PostgreSQL 16 로컬 서버(psql 16.16)로 찍고, 화면에는 수강생이 칠 `docker exec` 명령으로 바꿔 적었어요. `docker run`과 `docker start` 자체의 출력(컨테이너 ID)은 덱에 넣지 않았어요.
-- `cafe.sql` 받기는 같은 파일을 로컬 연습용 서버에 올려 실제로 받은 결과예요(curl의 진행 표에는 주소가 나오지 않아요).
-- `demo.py`는 장면마다 `psql -f cafe.sql`로 표를 새로 만들어 출력이 늘 같게 해요. 포트 8000과 데이터베이스는 다른 강의 작업과 같이 써서 전체를 락으로 감싸 실행해요.
-- 중간 코드(덱 15·22·24·26·27·29~32쪽)는 8강 끝 코드의 한두 줄만 바꿔 `demo.py` 안에서 만들어요. DB가 꺼진 장면(29쪽)은 공유 DB를 끄지 않고 DSN 포트를 5433으로 바꿔 같은 문구를 얻었어요. 표가 없는 장면(31쪽)은 두 표를 지운 뒤 찍고 다시 넣었어요.
-- 재구성 그림(실행 결과가 아닌 설명 그림): 5쪽 파일에 둘이 동시에 쓰는 그림, 6쪽 큰 그림, 7쪽 요청마다 연결 빌리기, 9쪽 오른쪽 표 두 개 그림, 25쪽 SQL 8강과 with 블록 짝.
-- 35쪽 왼쪽 칸은 2강 덱의 `130-http-rest/tools/out/res.json`에 저장된 연습 서버 응답을 그대로 읽어 와요.
-- 브라우저가 없는 환경이라 `check.js`, `boxcheck.js`, `playshots.js`, `build_player.js`, `export.js`, 표지·파트 촬영은 실행하지 않았어요. `gen.py` 끝의 자리 검사(상자, 코드 줄, 꼬리표가 무대 밖으로 나가는지 글자 폭으로 계산)만 돌렸어요. Mac에서 아래 명령으로 마저 만들고 모든 장을 원본 크기로 봐요.
+- 기준 버전: FastAPI 0.168.3, fastapi-cli 0.0.34, Pydantic 2.14.4, Starlette 1.11.2, Uvicorn 0.58.0, psycopg 3.3.10, uv 0.14.0, Python 3.15.3, PostgreSQL 18.6, curl 8.7.1.
+- 2026-12-23에 `postgres:18` 컨테이너(PostgreSQL 18.6)로 모든 장면을 다시 실행했어요. psql도 `docker exec`으로 쳤어요. 컨테이너를 새로 만들거나 끄지는 않아서 `docker run`과 `docker start`의 출력은 덱에 없어요. 실제 포트는 8031과 55480, 컨테이너 이름은 `fastapi-lab-pg`였고 덱에는 8000, 5432, `my-pg`로 바꿔 적었어요. 경로는 `/Users/haneul/cafe-api`예요.
+- 시작 코드는 131강 `tools/cafe-api-steps`의 `s135`, 끝 코드는 `s136`이에요. `demo.py`가 임시 폴더에서 `uv add "psycopg[binary]"`부터 실제로 쳐요.
+- `demo.py`는 장면마다 `cafe.sql`을 다시 넣어서 `menus`와 `orders` 표를 지워요. 수업용 데이터가 든 데이터베이스에서는 돌리지 않아요. `cafe.sql` 받기는 같은 파일을 로컬 서버에 올려 받은 결과예요.
+- 중간 코드(덱 15·22·24·26·27·29~32쪽)는 끝 코드의 한두 줄만 바꿔 만들어요. 29쪽은 DB를 끄지 않고 DSN 포트를 5433으로 바꿔 찍었고, 31쪽은 두 표를 지운 뒤 찍었어요. 35쪽 왼쪽 칸은 `130-http-rest/tools/out/res.json`에서 읽어요.
+- 설명 그림(실행 결과가 아닌 것): 5쪽 파일에 둘이 동시에 쓰는 그림, 6쪽 큰 그림, 7쪽 연결 빌리기, 9쪽 표 두 개, 25쪽 SQL 8강과 `with` 블록 짝.
 
 ```bash
-flock /tmp/cafe-8000.lock python3 tools/demo.py
+python3 tools/demo.py
 python3 tools/gen.py slides
 node ../tools/check.js slides shots
 node ../tools/boxcheck.js slides
 node ../tools/build_player.js slides fastapi-postgres-slides.html
 node ../tools/export.js slides fastapi-postgres-slides.pdf
-node ../tools/playshots.js fastapi-postgres-slides.html played
 ```
 
-Mac에서 `flock`이 없으면 다른 작업이 8000번과 `shop_demo`를 쓰지 않을 때 `python3 tools/demo.py`만 쳐요. `demo.py`는 `CAFE_REPO`(정답 코드 저장소 위치)와 `UV`(uv 경로) 환경 변수를 읽어요.
+포트나 컨테이너가 다르면 `API_PORT`, `PG_PORT`, `PG_CONTAINER`로 바꿔요.
 
 </details>
 

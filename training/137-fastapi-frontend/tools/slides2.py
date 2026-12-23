@@ -23,10 +23,10 @@ o.append(ed.lsp(3, i_msg, 2, GR))
 o.append(tag(1240, ed.cy(i_msg), "201이면 몇 번 주문인지 보여 주고 머리말 잔 수 +1", GR, 3, 24, lead=False, w=580))
 i_c = ed.find("} catch (err) {")
 o.append(ed.lsp(4, i_c, 3, GRAY))
-o.append(tag(1240, ed.cy(i_c + 1), "서버에 닿지도 못했을 때", GRAY, 4, 24, lead=False, w=580))
+o.append(tag(1240, ed.cy(i_c + 1), "답을 JSON으로 읽지 못했을 때", GRAY, 4, 24, lead=False, w=580))
 o.append(lspot_off(5))
 o.append(why("if 안의 return은 함수를 거기서 끝내서, 아래 성공 줄(setMessage)로 내려가지 않아요.", 5))
-W("order_code", o, "이제 주문을 보내요. React 14강의 MenuCard에 있던 담기 버튼을 주문 버튼으로 바꾸고, 누르면 handleOrder가 돌아요. fetch의 두 번째 칸은 2강에서 node로 보낸 것과 같아요. method는 POST, headers에 Content-Type, body에는 JSON.stringify로 만든 글자를 넣어요. 주소는 /api/orders라서 3파트의 proxy를 타고 FastAPI의 /orders로 가요. 답은 성공이든 실패든 JSON이라 먼저 res.json()으로 읽어요. res.ok가 false면, 그러니까 400이나 422면 서버가 보낸 detail 글자를 error state에 넣고 return으로 함수를 끝내요. 성공이면 몇 번 주문인지 message에 넣고, App에서 받은 onAdd로 머리말의 잔 수를 하나 올려요. 서버가 꺼져서 닿지도 못하면 fetch가 실패해서 catch로 가요. React 14강의 try, catch 모양 그대로예요. MenuCard는 id도 props로 받아서 menuId로 보내요. 그래서 MenuList에서 id={m.id}를 하나 더 넘겨요. 코드는 저장할 때 Prettier가 정리한 모양이고, npx tsc --noEmit과 npm run build를 실제로 돌려 통과한 끝 코드예요.")
+W("order_code", o, "이제 주문을 보내요. React 14강의 MenuCard에 있던 담기 버튼을 주문 버튼으로 바꾸고, 누르면 handleOrder가 돌아요. fetch의 두 번째 칸은 2강에서 node로 보낸 것과 같아요. method는 POST, headers에 Content-Type, body에는 JSON.stringify로 만든 글자를 넣어요. 주소는 /api/orders라서 3파트의 proxy를 타고 FastAPI의 /orders로 가요. 답은 성공이든 실패든 JSON이라 먼저 res.json()으로 읽어요. res.ok가 false면, 품절 같은 400이면 서버가 보낸 detail 글자를 error state에 넣고 return으로 함수를 끝내요. 성공이면 몇 번 주문인지 message에 넣고, 위에서 받은 onAdd로 머리말의 잔 수를 하나 올려요. FastAPI가 꺼져 있으면 Vite가 본문이 빈 502를 돌려줘서, res.json()이 실패하고 catch로 가요. React 14강의 try, catch 모양 그대로예요. MenuCard가 props로 받던 id를 menuId로 보내요. MenuList는 fetch 주소 말고는 고칠 곳이 없어요. 코드는 저장할 때 Prettier가 정리한 모양이고, npx tsc --noEmit과 npm run build를 실제로 돌려 통과한 끝 코드예요.")
 
 o = [sec("order_ok")] + H(P6, "아메리카노의 주문을 누르면 201과 주문 번호가 와요")
 pg = Page(cards(MENUS4, msgs={"아메리카노": "1번 주문을 받았어요"}), count=1)
@@ -49,7 +49,7 @@ st = sterm(780, tc.top + tc.h + 26, 1044, api_lines("order", 0), 26, attrs=fade(
 st.stretch(st.h + 20)
 o.append(st.html())
 o.append(caption(st.top + st.h + 30, "화면의 한 번 누름이 서버 터미널의 POST 한 줄이에요", 6, SUB, 26, x=780, w=1044))
-W("order_ok", o, "아메리카노 카드의 주문을 누르면 카드 아래에 1번 주문을 받았어요가 뜨고, 머리말의 장바구니가 1잔이 돼요. 오른쪽은 버튼이 보내는 것과 같은 요청을 curl로 5173번에 보낸 결과예요. proxy를 거쳐 FastAPI에 닿고, 201 Created와 새 주문이 와요. 화면의 1번은 이 응답의 id예요. FastAPI 터미널에는 POST /orders 201 Created가 찍혀요. 데이터베이스의 orders 표에도 한 줄이 생겼어요. 응답 헤더는 상태 줄만 남기고 줄였어요." + DRAWN + CURLN + VITEN)
+W("order_ok", o, "아메리카노 카드의 주문을 누르면 카드 아래에 1번 주문을 받았어요가 뜨고, 머리말의 장바구니가 1잔이 돼요. 오른쪽은 버튼이 보내는 것과 같은 요청을 curl로 5173번에 보낸 결과예요. proxy를 거쳐 FastAPI에 닿고, 201 Created와 새 주문이 와요. 화면의 1번은 이 응답의 id예요. FastAPI 터미널에는 POST /orders 201이 찍혀요. 데이터베이스의 orders 표에도 한 줄이 생겼어요. 응답 헤더는 상태 줄만 남기고 줄였어요." + DRAWN + CURLN + VITEN)
 
 o = [sec("order_400")] + H(P6, "서버가 거절하면, detail 글자를 그대로 빨간 칸에 보여 줘요")
 tc = cterm(96, 196, 1728, "order", 1, 26, "터미널 · 손님 · 라떼(2번) 주문", keep=lambda r: short(no_date(r)))
@@ -114,10 +114,10 @@ o.append(t2.html())
 t3 = sterm(96, t2.top + t2.h + 28, 1728, api_lines("next", 0), 28, attrs=fade(3))
 t3.stretch(t3.h + 16)
 o.append(t3.html())
-o.append(t3.box(4, 0, '"GET /menus HTTP/1.1" 200 OK', GR))
+o.append(t3.box(4, 0, '"GET /menus HTTP/1.1" 200', GR))
 o.append(tag(t3.xs(0, t3.lines[0][1]) + 30, t3.y(0), "Origin 없는 요청", lt(SRV), 4, 24))
 o.append(caption(t3.top + t3.h + 30, "같은 8000번인데, 브라우저가 아니라서 허락 표시가 없어도 받아요", 5, SUB, 28))
-W("next_curl", o, "next-cafe를 npm run dev로 켜고 3000번의 /menu를 curl로 불러요. 받은 HTML에서 녹차를 찾으면 두 번 나와요. 하나는 화면에 그린 글자이고, 하나는 브라우저가 이어받을 데이터 안에 있어요. Next.js 6강에서 소스 보기로 본 것과 같아요. Next 터미널에는 GET /menu 200이, FastAPI 터미널에는 GET /menus 200 OK가 찍혀요. 이 장은 일부러 CORSMiddleware를 달기 전, 8강의 서버로 찍었어요. 허락 표시가 없어도 Next 서버는 받아요. Next 서버의 fetch는 Origin 헤더를 붙이지 않고, 받은 답을 검사하지도 않아요. 아메리카노로 찾아도 두 번 나와요." + CURLN + NEXTN)
+W("next_curl", o, "next-cafe를 npm run dev로 켜고 3000번의 /menu를 curl로 불러요. 받은 HTML에서 녹차를 찾으면 두 번 나와요. 하나는 화면에 그린 글자이고, 하나는 브라우저가 이어받을 데이터 안에 있어요. Next.js 6강에서 소스 보기로 본 것과 같아요. Next 터미널에는 GET /menu 200이, FastAPI 터미널에는 GET /menus 200이 찍혀요. 이 장은 일부러 CORSMiddleware를 달기 전, 8강의 서버로 찍었어요. 허락 표시가 없어도 Next 서버는 받아요. Next 서버의 fetch는 Origin 헤더를 붙이지 않고, 받은 답을 검사하지도 않아요. 아메리카노로 찾아도 두 번 나와요." + CURLN + NEXTN)
 
 o = [sec("next_table")] + H(P7, "어디서 fetch하느냐가 CORS를 정해요")
 cols = [("", 360), ("서버 컴포넌트 (Next 서버)", 660), ("브라우저 코드 (Vite 앱, 'use client')", 708)]
@@ -175,7 +175,8 @@ o.append(tl.html())
 o.append(tl.box(1, 1, "502 Bad Gateway", RED))
 vt = T(96, tl.top + tl.h + 24, 850, [("warn" if "proxy error" in l else ("err" if "ECONNREFUSED" in l else "dim"), l) for l in logs("e_off", 0, "vite")], 22, "터미널 · my-cafe · npm run dev", fade(2), min_fs=22)
 nl = logs("e_off", 2, "next")
-nt = T(974, 196, 850, [("err" if ("⨯" in l or "ECONNREFUSED" in l) else ("dim" if l.startswith(" GET") else "out"), l) for l in nl], 20, "터미널 · next-cafe · npm run dev", fade(3), min_fs=16)
+nl = nl[:5] + [f"(중간 {len(nl) - 6}줄은 줄였어요)"] + nl[-1:]
+nt = T(974, 196, 850, [("err" if ("⨯" in l or "ECONNREFUSED" in l) else ("dim" if l.startswith((" GET", "(중간")) else "out"), l) for l in nl], 20, "터미널 · next-cafe · npm run dev", fade(3), min_fs=16)
 vt.stretch(max(vt.h, nt.top + nt.h - vt.top))
 o.append(vt.html())
 o.append(vt.under(2, vt.find("ECONNREFUSED"), "ECONNREFUSED", RED))
@@ -185,7 +186,7 @@ cy2 = max(vt.top + vt.h, nt.top + nt.h) + 30
 o.append(console(974, cy2, 850, [("error", "Failed to load resource: net::ERR_CONNECTION_REFUSED", ""), ("error", "TypeError: Failed to fetch", "")], 19, rise(4)))
 o.append(drawn(974, cy2 + 160, "CORS 길(8000번을 바로 부를 때)의 Console · 재구성 그림"))
 o.append(caption(cy2 + 10, "고치기: 서버 터미널에서 uv run fastapi dev", 5, GR, 26, x=96, w=850))
-W("e_off", o, "FastAPI를 Ctrl+C로 끈 채 화면을 열면 길마다 모양이 달라요. Vite proxy 길에서는 Vite가 8000번에 다녀오려다 연결을 거절당해서, 5173번이 502 Bad Gateway를 돌려줘요. npm run dev 터미널에는 http proxy error와 ECONNREFUSED가 찍혀요. 이때 경로가 /menus로 찍히는 건 rewrite가 이미 고친 뒤라서예요. Next 쪽은 서버 컴포넌트의 fetch가 TypeError: fetch failed로 실패하고 원인에 ECONNREFUSED가 있어요. Next.js 6강처럼 error.tsx 화면이 떠요. 8000번을 바로 부르는 CORS 길에서는 브라우저 Console에 연결 거절과 React 14강의 catch가 찍은 TypeError: Failed to fetch가 보여요. 모두 서버를 다시 켜면 고쳐져요. Console 그림은 재구성이고, 나머지는 실제로 서버를 끄고 찍은 출력이에요." + CURLN + VITEN + NEXTN)
+W("e_off", o, "FastAPI를 Ctrl+C로 끈 채 화면을 열면 길마다 모양이 달라요. Vite proxy 길에서는 Vite가 8000번에 다녀오려다 연결을 거절당해서, 5173번이 502 Bad Gateway를 돌려줘요. npm run dev 터미널에는 http proxy error와 ECONNREFUSED가 찍혀요. 이때 경로가 /menus로 찍히는 건 rewrite가 이미 고친 뒤라서예요. Next 쪽은 서버 컴포넌트의 fetch가 TypeError: fetch failed로 실패하고 원인에 ECONNREFUSED가 있어요. AggregateError는 localhost의 두 주소 ::1과 127.0.0.1에 모두 붙지 못했다는 묶음이에요. Next.js 6강처럼 error.tsx 화면이 떠요. 8000번을 바로 부르는 CORS 길에서는 브라우저 Console에 연결 거절과 React 14강의 catch가 찍은 TypeError: Failed to fetch가 보여요. 모두 서버를 다시 켜면 고쳐져요. Console 그림은 재구성이고, 나머지는 실제로 서버를 끄고 찍은 출력이에요." + CURLN + VITEN + NEXTN)
 
 o = [sec("e_422")] + H(P8, "headers를 빼먹고 보내면 FastAPI는 422를 줘요")
 bad = ['      const res = await fetch("/api/orders", {', '        method: "POST",', "        body: JSON.stringify({ menuId: id, qty: 1 }),", "      });"]
@@ -200,7 +201,7 @@ o.append(tc.box(3, tc.find("422"), "422 Unprocessable Content", RED))
 il = tc.find("Input should be")
 o.append(tc.mark(3, il, "Input should be a valid dictionary", RED, 0, 0.3))
 o.append(caption(tc.top + tc.h + 30, "고치기: headers: { \"Content-Type\": \"application/json\" }", 4, GR, 28))
-W("e_422", o, "주문 fetch에서 headers 줄을 빼먹으면 어떻게 될까요? fetch는 글자 본문에 text/plain;charset=UTF-8이라는 Content-Type을 붙여 보내요. 2강에서 본 것과 같아요. FastAPI는 본문을 JSON으로 읽지 않고 글자 한 덩어리로 봐서, OrderIn 모양의 객체를 만들 수 없다는 422를 줘요. 2강의 연습 서버는 같은 실수에 415를 줬어요. 서버마다 번호는 달라도 원인은 같아요. 화면에는 detail이 글자가 아니라 목록이라서 빨간 칸에 제대로 된 문장이 안 나와요. headers를 다시 넣으면 201이 와요. 터미널은 fetch가 붙이는 Content-Type을 그대로 붙여 curl로 보낸 결과이고, 헤더 줄은 줄였어요." + CURLN)
+W("e_422", o, "주문 fetch에서 headers 줄을 빼먹으면 어떻게 될까요? fetch는 글자 본문에 text/plain;charset=UTF-8이라는 Content-Type을 붙여 보내요. 2강에서 본 것과 같아요. FastAPI는 본문을 JSON으로 읽지 않고 글자 한 덩어리로 봐서, OrderIn 모양의 객체를 만들 수 없다는 422를 줘요. 2강의 연습 서버는 같은 실수에 415를 줬어요. 서버마다 번호는 달라도 원인은 같아요. 이때 detail은 글자가 아니라 목록이에요. 목록을 error state에 넣으면 React가 그리지 못해서 화면 전체가 하얘지고, Console에 Objects are not valid as a React child가 떠요. headers를 다시 넣으면 201이 와요. 터미널은 fetch가 붙이는 Content-Type을 그대로 붙여 curl로 보낸 결과이고, 헤더 줄은 줄였어요." + CURLN)
 
 o = [sec("e_bottom")] + H(P8, "add_middleware를 파일 맨 아래에 둬도 허락 표시는 붙어요")
 LB = RES["main"]["bottom"].rstrip("\n").split("\n")
@@ -329,8 +330,8 @@ for k, (nm, rng, items, c) in enumerate(STG):
         o.append(arrow(x + bx_w + 8, 470, x + bx_w + gap - 8, 470, SUB, 1, 4, 14))
 o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:780px;width:1728px;height:150px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:28px;padding:0 36px">'
          + p(f"font-size:28px;font-weight:700;color:{RC};white-space:nowrap", "다음에 배울 것")
-         + p(f"font-size:27px;line-height:1.45;color:{INK};word-break:keep-all", "오늘 뺀 로그인(쿠키와 인증)과 배포는 뒤 과목에서 다뤄요. ~/cafe-api는 그때도 이어서 써요.") + '</div>')
-W("map", o, "FastAPI 과목을 한 장으로 정리해요. 1강에서 파이썬으로 파일에 주문을 저장했고, 2강에서 손님과 서버가 주고받는 HTTP를 curl로 읽었어요. 3강부터 7강까지 FastAPI로 그 서버를 직접 만들었어요. 경로와 쿼리, POST와 BaseModel, 상태 코드와 HTTPException, 메뉴 CRUD 순서였어요. 8강에서 메모리 대신 PostgreSQL에 저장해서 서버를 다시 켜도 주문이 남게 했고, 오늘 9강에서 그 API를 React와 Next.js 화면에 붙였어요. 메뉴판은 파일에서 시작해 데이터베이스까지 왔고, 화면은 같은 메뉴를 API로 받아요. 오늘 다루지 않은 쿠키, 로그인, credentials, 배포와 환경 변수는 뒤 과목에서 다뤄요.")
+         + p(f"font-size:27px;line-height:1.45;color:{INK};word-break:keep-all", "10강에서는 답이 오지 않아 다시 보낸 주문이 두 건이 되지 않게 막아요. 로그인(쿠키와 인증)과 배포는 뒤 과목에서 다뤄요.") + '</div>')
+W("map", o, "1강부터 오늘까지를 한 장으로 정리해요. 1강에서 파이썬으로 파일에 주문을 저장했고, 2강에서 손님과 서버가 주고받는 HTTP를 curl로 읽었어요. 3강부터 7강까지 FastAPI로 그 서버를 직접 만들었어요. 경로와 쿼리, POST와 BaseModel, 상태 코드와 HTTPException, 메뉴 CRUD 순서였어요. 8강에서 메모리 대신 PostgreSQL에 저장해서 서버를 다시 켜도 주문이 남게 했고, 오늘 9강에서 그 API를 React와 Next.js 화면에 붙였어요. 메뉴판은 파일에서 시작해 데이터베이스까지 왔고, 화면은 같은 메뉴를 API로 받아요. 다음 10강에서는 주문을 다시 보내도 한 건만 남게 고쳐요. 오늘 다루지 않은 쿠키, 로그인, credentials, 배포와 환경 변수는 뒤 과목에서 다뤄요.")
 
 # ---------- order and toc ----------
 PARTS = [("Warning", RED, "왜 막히나요", "why", "why_log"), ("Lightbulb", CLI, "큰 그림", "big", "allow"),

@@ -1,17 +1,11 @@
 {
  "versions": {
-  "uv": "uv 0.14.0 (x86_64-unknown-linux-gnu)",
+  "uv": "uv 0.14.0 (5fa93ac02 2026-12-17 aarch64-apple-darwin)",
   "python": "Python 3.15.3",
-  "curl": "curl 8.5.0 (x86_64-pc-linux-gnu) libcurl/8.5.0 OpenSSL/3.5.10 zlib/1.3 brotli/1.1.0 zstd/1.5.5 libidn2/2.3.7 libpsl/0.21.2 (+libidn2/2.3.7) libssh/0.10.6/openssl/zlib nghttp2/1.59.0 librtmp/2.3 OpenLDAP/2.6.10",
-  "psql": "psql (PostgreSQL) 16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)",
-  "server": "16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)",
-  "packages": {
-   "fastapi": "0.168.3",
-   "fastapi-cli": "0.0.34",
-   "pydantic": "2.14.4",
-   "starlette": "1.11.2",
-   "uvicorn": "0.58.0"
-  }
+  "curl": "curl 8.7.1 (x86_64-apple-darwin25.0) libcurl/8.7.1 (SecureTransport) LibreSSL/3.3.6 zlib/1.2.12 nghttp2/1.68.1",
+  "psql": "psql (PostgreSQL) 18.6 (Debian 18.6-1.pgdg13+2)",
+  "server": "18.6 (Debian 18.6-1.pgdg13+2)",
+  "packages": {}
  },
  "scenes": {
   "why": [
@@ -25,77 +19,77 @@
      " 🌐 Server started at http://127.0.0.1:8000",
      "    Documentation at http://127.0.0.1:8000/docs",
      "  Logs:",
-     "INFO:     Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
-     "INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
-     "INFO:     Started reloader process [16840] using WatchFiles",
-     "INFO:     Started server process [16863]",
-     "INFO:     Waiting for application startup.",
-     "INFO:     Application startup complete."
+     " ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [7364] using WatchFiles",
+     " ▕  Started server process [8687]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
     ]
    },
    {
     "cmd": "curl -i -X POST localhost:8000/menus -H \"Content-Type: application/json\" -d '{\"name\": \"유자차\", \"price\": 5200}'",
-    "out": "HTTP/1.1 201 Created\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:14:12 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 56\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":5,\"name\":\"유자차\",\"price\":5200,\"soldOut\":false}",
+    "out": "HTTP/1.1 201 Created\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:31:09 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 56\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":5,\"name\":\"유자차\",\"price\":5200,\"soldOut\":false}",
     "server": [
-     "INFO:     127.0.0.1:34980 - \"POST /menus HTTP/1.1\" 201 Created"
+     " ▕  127.0.0.1:61157 - \"POST /menus HTTP/1.1\" 201"
     ]
    },
    {
     "cmd": "curl -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 5, \"qty\": 1}'",
     "out": "{\"id\":1,\"menuId\":5,\"qty\":1,\"status\":\"접수\"}",
     "server": [
-     "INFO:     127.0.0.1:34996 - \"POST /orders HTTP/1.1\" 201 Created"
+     " ▕  127.0.0.1:61159 - \"POST /orders HTTP/1.1\" 201"
     ]
    },
    {
     "cmd": "curl localhost:8000/menus",
     "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false},{\"id\":5,\"name\":\"유자차\",\"price\":5200,\"soldOut\":false}]",
     "server": [
-     "INFO:     127.0.0.1:35006 - \"GET /menus HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:61163 - \"GET /menus HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "(main.py 저장)",
     "out": "",
     "server": [
-     "WARNING:  WatchFiles detected changes in 'main.py'. Reloading...",
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [16863]",
-     "INFO:     Started server process [16891]",
-     "INFO:     Waiting for application startup.",
-     "INFO:     Application startup complete."
+     " ▕  WatchFiles detected changes in 'main.py'. Reloading...",
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [8687]",
+     " ▕  Started server process [10433]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
     ]
    },
    {
     "cmd": "curl localhost:8000/menus",
     "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
     "server": [
-     "INFO:     127.0.0.1:53708 - \"GET /menus HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:61186 - \"GET /menus HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl localhost:8000/orders",
     "out": "[]",
     "server": [
-     "INFO:     127.0.0.1:53714 - \"GET /orders HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:61188 - \"GET /orders HTTP/1.1\" 200"
     ]
    },
    {
     "stopped": [
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [16891]",
-     "INFO:     Stopping reloader process [16840]"
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [10433]",
+     " ▕  Stopping reloader process [7364]"
     ]
    }
   ],
   "uv_add": [
    {
     "cmd": "uv add \"psycopg[binary]\"",
-    "out": "⠋ Resolving dependencies...                                                     \r\u001b[2K⠙ Resolving dependencies...                                                     \r\u001b[2K⠋ Resolving dependencies...                                                     \r\u001b[2K⠙ Resolving dependencies...                                                     \r\u001b[2K⠋ Resolving dependencies...                                                     \r\u001b[2K⠙ Resolving dependencies...                                                     \r\u001b[2K⠙ cafe-api==0.1.0                                                               \r\u001b[2K⠙ fastapi==0.168.3                                                              \r\u001b[2K⠙ fastapi==0.168.3                                                              \r\u001b[2K⠙ psycopg==3.3.10                                                               \r\u001b[2K⠙ psycopg==3.3.10                                                               \r\u001b[2K⠙ psycopg-binary==3.3.10                                                        \r\u001b[2K⠙ psycopg-binary==3.3.10                                                        \r\u001b[2K⠙ annotated-doc==0.0.7                                                          \r\u001b[2K⠙ anyio==4.16.0                                                                 \r\u001b[2K⠙ opentelemetry-api==1.46.2                                                     \r\u001b[2K⠙ pydantic==2.14.4                                                              \r\u001b[2K⠙ pydantic-core==2.50.5                                                         \r\u001b[2K⠙ starlette==1.11.2                                                             \r\u001b[2K⠙ typing-extensions==4.16.0                                                     \r\u001b[2K⠙ typing-inspection==0.4.5                                                      \r\u001b[2K⠙ email-validator==2.4.0                                                        \r\u001b[2K⠙ fastapi-cli==0.0.34                                                           \r\u001b[2K⠙ fastapi-cli==0.0.34                                                           \r\u001b[2K⠙ fastar==0.12.0                                                                \r\u001b[2K⠙ httpx==0.29.0                                                                 \r\u001b[2K⠙ httpx2==2.18.1                                                                \r\u001b[2KResolved 65 packages in 171ms\n⠋ Resolving dependencies...                                                     \r\u001b[2K⠙ Resolving dependencies...                                                     \r\u001b[2K⠋ Resolving dependencies...                                                     \r\u001b[2K⠋ Resolving dependencies...                                                     \r\u001b[2K⠙ Resolving dependencies...                                                     \r\u001b[2K⠙ cafe-api==0.1.0                                                               \r\u001b[2K⠙ fastapi==0.168.3                                                              \r\u001b[2K⠙ fastapi==0.168.3                                                              \r\u001b[2K⠙ psycopg==3.3.10                                                               \r\u001b[2K⠙ psycopg==3.3.10                                                               \r\u001b[2K⠙ psycopg-binary==3.3.10                                                        \r\u001b[2K⠙ psycopg-binary==3.3.10                                                        \r\u001b[2K⠙ annotated-doc==0.0.7                                                          \r\u001b[2K⠙ anyio==4.16.0                                                                 \r\u001b[2K⠙ opentelemetry-api==1.46.2                                                     \r\u001b[2K⠙ pydantic==2.14.4                                                              \r\u001b[2K⠙ pydantic-core==2.50.5                                                         \r\u001b[2K⠙ starlette==1.11.2                                                             \r\u001b[2K⠙ typing-extensions==4.16.0                                                     \r\u001b[2K⠙ typing-inspection==0.4.5                                                      \r\u001b[2K⠙ email-validator==2.4.0                                                        \r\u001b[2K⠙ fastapi-cli==0.0.34                                                           \r\u001b[2K⠙ fastapi-cli==0.0.34                                                           \r\u001b[2K░░░░░░░░░░░░░░░░░░░░ [0/0] Installing wheels...                                 \r\u001b[2K░░░░░░░░░░░░░░░░░░░░ [0/2] Installing wheels...                                 \r\u001b[2K░░░░░░░░░░░░░░░░░░░░ [0/2] psycopg-binary==3.3.10                               \r\u001b[2K██████████░░░░░░░░░░ [1/2] psycopg-binary==3.3.10                               \r\u001b[2K██████████░░░░░░░░░░ [1/2] psycopg==3.3.10                                      \r\u001b[2K████████████████████ [2/2] psycopg==3.3.10                                      \r\u001b[2KInstalled 2 packages in 3ms\n + psycopg==3.3.10\n + psycopg-binary==3.3.10"
+    "out": "⠋ Resolving dependencies...                                                                                                                                                                             \r\u001b[2K⠙ Resolving dependencies...                                                                                                                                                                             \r\u001b[2K⠋ Resolving dependencies...                                                                                                                                                                             \r\u001b[2K⠙ Resolving dependencies...                                                                                                                                                                             \r\u001b[2K⠋ Resolving dependencies...                                                                                                                                                                             \r\u001b[2K⠙ Resolving dependencies...                                                                                                                                                                             \r\u001b[2K⠙ cafe-api==0.1.0                                                                                                                                                                                       \r\u001b[2K⠙ fastapi==0.168.3                                                                                                                                                                                      \r\u001b[2K⠙ fastapi==0.168.3                                                                                                                                                                                      \r\u001b[2K⠙ psycopg==3.3.10                                                                                                                                                                                       \r\u001b[2K⠙ psycopg==3.3.10                                                                                                                                                                                       \r\u001b[2K⠙ psycopg-binary==3.3.10                                                                                                                                                                                \r\u001b[2K⠙ psycopg-binary==3.3.10                                                                                                                                                                                \r\u001b[2K⠙ annotated-doc==0.0.7                                                                                                                                                                                  \r\u001b[2K⠙ anyio==4.16.0                                                                                                                                                                                         \r\u001b[2K⠙ opentelemetry-api==1.46.2                                                                                                                                                                             \r\u001b[2K⠙ pydantic==2.14.4                                                                                                                                                                                      \r\u001b[2K⠙ pydantic-core==2.50.5                                                                                                                                                                                 \r\u001b[2K⠙ starlette==1.11.2                                                                                                                                                                                     \r\u001b[2K⠙ typing-extensions==4.16.0                                                                                                                                                                             \r\u001b[2K⠙ typing-inspection==0.4.5                                                                                                                                                                              \r\u001b[2K⠙ email-validator==2.4.0                                                                                                                                                                                \r\u001b[2K⠙ fastapi-cli==0.0.34                                                                                                                                                                                   \r\u001b[2K⠙ fastapi-cli==0.0.34                                                                                                                                                                                   \r\u001b[2K⠙ fastar==0.12.0                                                                                                                                                                                        \r\u001b[2KResolved 65 packages in 103ms\n⠋ Resolving dependencies...                                                                                                                                                                             \r\u001b[2K⠙ Resolving dependencies...                                                                                                                                                                             \r\u001b[2K⠋ Resolving dependencies...                                                                                                                                                                             \r\u001b[2K⠙ Resolving dependencies...                                                                                                                                                                             \r\u001b[2K⠋ Resolving dependencies...                                                                                                                                                                             \r\u001b[2K⠙ Resolving dependencies...                                                                                                                                                                             \r\u001b[2K⠙ cafe-api==0.1.0                                                                                                                                                                                       \r\u001b[2K⠙ fastapi==0.168.3                                                                                                                                                                                      \r\u001b[2K⠙ fastapi==0.168.3                                                                                                                                                                                      \r\u001b[2K⠙ psycopg==3.3.10                                                                                                                                                                                       \r\u001b[2K⠙ psycopg==3.3.10                                                                                                                                                                                       \r\u001b[2K⠙ psycopg-binary==3.3.10                                                                                                                                                                                \r\u001b[2K⠙ psycopg-binary==3.3.10                                                                                                                                                                                \r\u001b[2K⠙ annotated-doc==0.0.7                                                                                                                                                                                  \r\u001b[2K⠙ anyio==4.16.0                                                                                                                                                                                         \r\u001b[2K⠙ opentelemetry-api==1.46.2                                                                                                                                                                             \r\u001b[2K⠙ pydantic==2.14.4                                                                                                                                                                                      \r\u001b[2K⠙ pydantic-core==2.50.5                                                                                                                                                                                 \r\u001b[2K⠙ starlette==1.11.2                                                                                                                                                                                     \r\u001b[2K⠙ typing-extensions==4.16.0                                                                                                                                                                             \r\u001b[2K⠙ typing-inspection==0.4.5                                                                                                                                                                              \r\u001b[2K⠙ email-validator==2.4.0                                                                                                                                                                                \r\u001b[2K⠙ fastapi-cli==0.0.34                                                                                                                                                                                   \r\u001b[2K⠙ fastapi-cli==0.0.34                                                                                                                                                                                   \r\u001b[2K░░░░░░░░░░░░░░░░░░░░ [0/0] Installing wheels...                                                                                                                                                         \r\u001b[2K░░░░░░░░░░░░░░░░░░░░ [0/2] Installing wheels...                                                                                                                                                         \r\u001b[2K░░░░░░░░░░░░░░░░░░░░ [0/2] psycopg-binary==3.3.10                                                                                                                                                       \r\u001b[2K██████████░░░░░░░░░░ [1/2] psycopg-binary==3.3.10                                                                                                                                                       \r\u001b[2K██████████░░░░░░░░░░ [1/2] psycopg==3.3.10                                                                                                                                                              \r\u001b[2K████████████████████ [2/2] psycopg==3.3.10                                                                                                                                                              \r\u001b[2KInstalled 2 packages in 4ms\n + psycopg==3.3.10\n + psycopg-binary==3.3.10"
    },
    {
     "cmd": "cat pyproject.toml",
@@ -105,15 +99,15 @@
   "load": [
    {
     "cmd": "curl -O https://axroadmap.com/decks/136-fastapi-postgres/cafe.sql",
-    "out": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\r100   635  100   635    0     0   129k      0 --:--:-- --:--:-- --:--:--  155k"
+    "out": "  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current\n                                 Dload  Upload   Total   Spent    Left  Speed\n\r  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0\r100   635  100   635    0     0   133k      0 --:--:-- --:--:-- --:--:--  155k"
    },
    {
     "cmd": "ls",
-    "out": "README.md  __pycache__\tcafe.sql  main.py  pyproject.toml  uv.lock"
+    "out": "README.md\tcafe.sql\tmain.py\t\tpyproject.toml\tuv.lock"
    },
    {
     "cmd": "docker exec -i my-pg psql -U postgres -d shop_demo < cafe.sql",
-    "out": "NOTICE:  table \"orders\" does not exist, skipping\nDROP TABLE\nNOTICE:  table \"menus\" does not exist, skipping\nDROP TABLE\nCREATE TABLE\nCREATE TABLE\nINSERT 0 4"
+    "out": "DROP TABLE\nDROP TABLE\nNOTICE:  table \"orders\" does not exist, skipping\nNOTICE:  table \"menus\" does not exist, skipping\nCREATE TABLE\nCREATE TABLE\nINSERT 0 4"
    },
    {
     "cmd": "docker exec -i my-pg psql -U postgres -d shop_demo < cafe.sql",
@@ -148,105 +142,105 @@
      " 🌐 Server started at http://127.0.0.1:8000",
      "    Documentation at http://127.0.0.1:8000/docs",
      "  Logs:",
-     "INFO:     Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
-     "INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
-     "INFO:     Started reloader process [16983] using WatchFiles",
-     "INFO:     Started server process [16991]",
-     "INFO:     Waiting for application startup.",
-     "INFO:     Application startup complete."
+     " ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [13043] using WatchFiles",
+     " ▕  Started server process [14615]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
     ]
    },
    {
     "cmd": "curl localhost:8000/menus",
     "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
     "server": [
-     "INFO:     127.0.0.1:53832 - \"GET /menus HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:61446 - \"GET /menus HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl localhost:8000/menus/2",
     "out": "{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true}",
     "server": [
-     "INFO:     127.0.0.1:53848 - \"GET /menus/2 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:61452 - \"GET /menus/2 HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl -i localhost:8000/menus/9",
-    "out": "HTTP/1.1 404 Not Found\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:14:25 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 37\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"9번 메뉴는 없어요\"}",
+    "out": "HTTP/1.1 404 Not Found\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:31:58 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 37\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"9번 메뉴는 없어요\"}",
     "server": [
-     "INFO:     127.0.0.1:53860 - \"GET /menus/9 HTTP/1.1\" 404 Not Found"
+     " ▕  127.0.0.1:61464 - \"GET /menus/9 HTTP/1.1\" 404"
     ]
    },
    {
     "cmd": "curl \"localhost:8000/menus?maxPrice=5000\"",
     "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
     "server": [
-     "INFO:     127.0.0.1:53876 - \"GET /menus?maxPrice=5000 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:61476 - \"GET /menus?maxPrice=5000 HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl -i -X POST localhost:8000/menus -H \"Content-Type: application/json\" -d '{\"name\": \"유자차\", \"price\": 5200}'",
-    "out": "HTTP/1.1 201 Created\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:14:26 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 56\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":5,\"name\":\"유자차\",\"price\":5200,\"soldOut\":false}",
+    "out": "HTTP/1.1 201 Created\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:32:00 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 56\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":5,\"name\":\"유자차\",\"price\":5200,\"soldOut\":false}",
     "server": [
-     "INFO:     127.0.0.1:53890 - \"POST /menus HTTP/1.1\" 201 Created"
+     " ▕  127.0.0.1:61489 - \"POST /menus HTTP/1.1\" 201"
     ]
    },
    {
     "cmd": "curl -X PUT localhost:8000/menus/5 -H \"Content-Type: application/json\" -d '{\"name\": \"유자차\", \"price\": 5500}'",
     "out": "{\"id\":5,\"name\":\"유자차\",\"price\":5500,\"soldOut\":false}",
     "server": [
-     "INFO:     127.0.0.1:39698 - \"PUT /menus/5 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:61496 - \"PUT /menus/5 HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl -i -X PUT localhost:8000/menus/9 -H \"Content-Type: application/json\" -d '{\"name\": \"유자차\", \"price\": 5500}'",
-    "out": "HTTP/1.1 404 Not Found\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:14:27 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 37\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"9번 메뉴는 없어요\"}",
+    "out": "HTTP/1.1 404 Not Found\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:32:02 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 37\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"9번 메뉴는 없어요\"}",
     "server": [
-     "INFO:     127.0.0.1:39708 - \"PUT /menus/9 HTTP/1.1\" 404 Not Found"
+     " ▕  127.0.0.1:61500 - \"PUT /menus/9 HTTP/1.1\" 404"
     ]
    },
    {
     "cmd": "curl -i -X DELETE localhost:8000/menus/5",
-    "out": "HTTP/1.1 204 No Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:14:28 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r",
+    "out": "HTTP/1.1 204 No Content\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:32:03 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r",
     "server": [
-     "INFO:     127.0.0.1:39722 - \"DELETE /menus/5 HTTP/1.1\" 204 No Content"
+     " ▕  127.0.0.1:61512 - \"DELETE /menus/5 HTTP/1.1\" 204"
     ]
    },
    {
     "cmd": "curl -i -X DELETE localhost:8000/menus/5",
-    "out": "HTTP/1.1 404 Not Found\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:14:28 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 37\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"5번 메뉴는 없어요\"}",
+    "out": "HTTP/1.1 404 Not Found\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:32:05 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 37\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"5번 메뉴는 없어요\"}",
     "server": [
-     "INFO:     127.0.0.1:39738 - \"DELETE /menus/5 HTTP/1.1\" 404 Not Found"
+     " ▕  127.0.0.1:61516 - \"DELETE /menus/5 HTTP/1.1\" 404"
     ]
    },
    {
     "cmd": "curl -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}'",
     "out": "{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}",
     "server": [
-     "INFO:     127.0.0.1:39740 - \"POST /orders HTTP/1.1\" 201 Created"
+     " ▕  127.0.0.1:61528 - \"POST /orders HTTP/1.1\" 201"
     ]
    },
    {
     "cmd": "curl -i -X DELETE localhost:8000/menus/1",
-    "out": "HTTP/1.1 400 Bad Request\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:14:30 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 88\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"주문이 있는 메뉴는 지울 수 없어요. 품절로 바꿔 주세요\"}",
+    "out": "HTTP/1.1 400 Bad Request\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:32:07 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 88\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"주문이 있는 메뉴는 지울 수 없어요. 품절로 바꿔 주세요\"}",
     "server": [
-     "INFO:     127.0.0.1:39756 - \"DELETE /menus/1 HTTP/1.1\" 400 Bad Request"
+     " ▕  127.0.0.1:61539 - \"DELETE /menus/1 HTTP/1.1\" 400"
     ]
    },
    {
     "cmd": "curl localhost:8000/orders",
     "out": "[{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}]",
     "server": [
-     "INFO:     127.0.0.1:39764 - \"GET /orders HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:61551 - \"GET /orders HTTP/1.1\" 200"
     ]
    },
    {
     "stopped": [
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [16991]",
-     "INFO:     Stopping reloader process [16983]"
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [14615]",
+     " ▕  Stopping reloader process [13043]"
     ]
    }
   ],
@@ -261,20 +255,20 @@
      " 🌐 Server started at http://127.0.0.1:8000",
      "    Documentation at http://127.0.0.1:8000/docs",
      "  Logs:",
-     "INFO:     Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
-     "INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
-     "INFO:     Started reloader process [17052] using WatchFiles",
-     "INFO:     Started server process [17058]",
-     "INFO:     Waiting for application startup.",
-     "INFO:     Application startup complete."
+     " ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [17919] using WatchFiles",
+     " ▕  Started server process [19302]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
     ]
    },
    {
     "cmd": "curl -i localhost:8000/menus",
-    "out": "HTTP/1.1 500 Internal Server Error\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:14:34 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 21\r\n\u001b[1mcontent-type\u001b[0m: text/plain; charset=utf-8\r\n\r\nInternal Server Error",
+    "out": "HTTP/1.1 500 Internal Server Error\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:32:27 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 21\r\n\u001b[1mcontent-type\u001b[0m: text/plain; charset=utf-8\r\n\r\nInternal Server Error",
     "server": [
-     "INFO:     127.0.0.1:39858 - \"GET /menus HTTP/1.1\" 500 Internal Server Error",
-     "ERROR:    Exception in ASGI application",
+     " ▕  127.0.0.1:61721 - \"GET /menus HTTP/1.1\" 500",
+     " ▕  Exception in ASGI application",
      "Traceback (most recent call last):",
      "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/protocols/http/httptools_impl.py\", line 437, in run_asgi",
      "    result = await app(  # type: ignore[func-returns-value]",
@@ -363,11 +357,11 @@
    },
    {
     "stopped": [
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [17058]",
-     "INFO:     Stopping reloader process [17052]"
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [19302]",
+     " ▕  Stopping reloader process [17919]"
     ]
    }
   ],
@@ -382,20 +376,20 @@
      " 🌐 Server started at http://127.0.0.1:8000",
      "    Documentation at http://127.0.0.1:8000/docs",
      "  Logs:",
-     "INFO:     Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
-     "INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
-     "INFO:     Started reloader process [17087] using WatchFiles",
-     "INFO:     Started server process [17093]",
-     "INFO:     Waiting for application startup.",
-     "INFO:     Application startup complete."
+     " ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [20775] using WatchFiles",
+     " ▕  Started server process [21830]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
     ]
    },
    {
     "cmd": "curl -i localhost:8000/menus",
-    "out": "HTTP/1.1 500 Internal Server Error\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:14:37 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 21\r\n\u001b[1mcontent-type\u001b[0m: text/plain; charset=utf-8\r\n\r\nInternal Server Error",
+    "out": "HTTP/1.1 500 Internal Server Error\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:32:46 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 21\r\n\u001b[1mcontent-type\u001b[0m: text/plain; charset=utf-8\r\n\r\nInternal Server Error",
     "server": [
-     "INFO:     127.0.0.1:36928 - \"GET /menus HTTP/1.1\" 500 Internal Server Error",
-     "ERROR:    Exception in ASGI application",
+     " ▕  127.0.0.1:61817 - \"GET /menus HTTP/1.1\" 500",
+     " ▕  Exception in ASGI application",
      "Traceback (most recent call last):",
      "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/protocols/http/httptools_impl.py\", line 437, in run_asgi",
      "    result = await app(  # type: ignore[func-returns-value]",
@@ -465,11 +459,11 @@
    },
    {
     "stopped": [
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [17093]",
-     "INFO:     Stopping reloader process [17087]"
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [21830]",
+     " ▕  Stopping reloader process [20775]"
     ]
    }
   ],
@@ -490,27 +484,27 @@
      " 🌐 Server started at http://127.0.0.1:8000",
      "    Documentation at http://127.0.0.1:8000/docs",
      "  Logs:",
-     "INFO:     Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
-     "INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
-     "INFO:     Started reloader process [17123] using WatchFiles",
-     "INFO:     Started server process [17129]",
-     "INFO:     Waiting for application startup.",
-     "INFO:     Application startup complete."
+     " ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [23186] using WatchFiles",
+     " ▕  Started server process [24032]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
     ]
    },
    {
     "cmd": "curl -i -X POST localhost:8000/menus -H \"Content-Type: application/json\" -d '{\"name\": \"유자차\", \"price\": 5200}'",
-    "out": "HTTP/1.1 201 Created\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:14:41 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 56\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":5,\"name\":\"유자차\",\"price\":5200,\"soldOut\":false}",
+    "out": "HTTP/1.1 201 Created\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:33:06 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 56\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":5,\"name\":\"유자차\",\"price\":5200,\"soldOut\":false}",
     "server": [
-     "INFO:     127.0.0.1:37004 - \"POST /menus HTTP/1.1\" 201 Created"
+     " ▕  127.0.0.1:61994 - \"POST /menus HTTP/1.1\" 201"
     ]
    },
    {
     "cmd": "curl -i -X POST localhost:8000/menus -H \"Content-Type: application/json\" -d '{\"name\": \"유자\\u0027차\", \"price\": 5200}'",
-    "out": "HTTP/1.1 500 Internal Server Error\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:14:42 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 21\r\n\u001b[1mcontent-type\u001b[0m: text/plain; charset=utf-8\r\n\r\nInternal Server Error",
+    "out": "HTTP/1.1 500 Internal Server Error\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:33:07 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 21\r\n\u001b[1mcontent-type\u001b[0m: text/plain; charset=utf-8\r\n\r\nInternal Server Error",
     "server": [
-     "INFO:     127.0.0.1:37018 - \"POST /menus HTTP/1.1\" 500 Internal Server Error",
-     "ERROR:    Exception in ASGI application",
+     " ▕  127.0.0.1:61998 - \"POST /menus HTTP/1.1\" 500",
+     " ▕  Exception in ASGI application",
      "Traceback (most recent call last):",
      "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/protocols/http/httptools_impl.py\", line 437, in run_asgi",
      "    result = await app(  # type: ignore[func-returns-value]",
@@ -601,11 +595,11 @@
    },
    {
     "stopped": [
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [17129]",
-     "INFO:     Stopping reloader process [17123]"
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [24032]",
+     " ▕  Stopping reloader process [23186]"
     ]
    }
   ],
@@ -620,19 +614,19 @@
      " 🌐 Server started at http://127.0.0.1:8000",
      "    Documentation at http://127.0.0.1:8000/docs",
      "  Logs:",
-     "INFO:     Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
-     "INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
-     "INFO:     Started reloader process [17160] using WatchFiles",
-     "INFO:     Started server process [17166]",
-     "INFO:     Waiting for application startup.",
-     "INFO:     Application startup complete."
+     " ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [25219] using WatchFiles",
+     " ▕  Started server process [26108]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
     ]
    },
    {
     "cmd": "curl -i -X POST localhost:8000/menus -H \"Content-Type: application/json\" -d '{\"name\": \"유자\\u0027차\", \"price\": 5200}'",
-    "out": "HTTP/1.1 201 Created\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:14:44 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 57\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":5,\"name\":\"유자'차\",\"price\":5200,\"soldOut\":false}",
+    "out": "HTTP/1.1 201 Created\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:33:25 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 57\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":5,\"name\":\"유자'차\",\"price\":5200,\"soldOut\":false}",
     "server": [
-     "INFO:     127.0.0.1:37082 - \"POST /menus HTTP/1.1\" 201 Created"
+     " ▕  127.0.0.1:62147 - \"POST /menus HTTP/1.1\" 201"
     ]
    },
    {
@@ -642,11 +636,11 @@
    },
    {
     "stopped": [
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [17166]",
-     "INFO:     Stopping reloader process [17160]"
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [26108]",
+     " ▕  Stopping reloader process [25219]"
     ]
    }
   ],
@@ -661,20 +655,20 @@
      " 🌐 Server started at http://127.0.0.1:8000",
      "    Documentation at http://127.0.0.1:8000/docs",
      "  Logs:",
-     "INFO:     Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
-     "INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
-     "INFO:     Started reloader process [17194] using WatchFiles",
-     "INFO:     Started server process [17203]",
-     "INFO:     Waiting for application startup.",
-     "INFO:     Application startup complete."
+     " ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [27057] using WatchFiles",
+     " ▕  Started server process [27845]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
     ]
    },
    {
     "cmd": "curl -i -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}'",
-    "out": "HTTP/1.1 500 Internal Server Error\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:14:48 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 21\r\n\u001b[1mcontent-type\u001b[0m: text/plain; charset=utf-8\r\n\r\nInternal Server Error",
+    "out": "HTTP/1.1 500 Internal Server Error\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:33:42 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 21\r\n\u001b[1mcontent-type\u001b[0m: text/plain; charset=utf-8\r\n\r\nInternal Server Error",
     "server": [
-     "INFO:     127.0.0.1:37724 - \"POST /orders HTTP/1.1\" 500 Internal Server Error",
-     "ERROR:    Exception in ASGI application",
+     " ▕  127.0.0.1:62283 - \"POST /orders HTTP/1.1\" 500",
+     " ▕  Exception in ASGI application",
      "Traceback (most recent call last):",
      "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/protocols/http/httptools_impl.py\", line 437, in run_asgi",
      "    result = await app(  # type: ignore[func-returns-value]",
@@ -766,11 +760,11 @@
    },
    {
     "stopped": [
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [17203]",
-     "INFO:     Stopping reloader process [17194]"
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [27845]",
+     " ▕  Stopping reloader process [27057]"
     ]
    }
   ],
@@ -785,19 +779,19 @@
      " 🌐 Server started at http://127.0.0.1:8000",
      "    Documentation at http://127.0.0.1:8000/docs",
      "  Logs:",
-     "INFO:     Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
-     "INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
-     "INFO:     Started reloader process [17230] using WatchFiles",
-     "INFO:     Started server process [17238]",
-     "INFO:     Waiting for application startup.",
-     "INFO:     Application startup complete."
+     " ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [28651] using WatchFiles",
+     " ▕  Started server process [29409]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
     ]
    },
    {
     "cmd": "curl -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}'",
     "out": "{\"id\":2,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}",
     "server": [
-     "INFO:     127.0.0.1:37786 - \"POST /orders HTTP/1.1\" 201 Created"
+     " ▕  127.0.0.1:62404 - \"POST /orders HTTP/1.1\" 201"
     ]
    },
    {
@@ -807,11 +801,11 @@
    },
    {
     "stopped": [
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [17238]",
-     "INFO:     Stopping reloader process [17230]"
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [29409]",
+     " ▕  Stopping reloader process [28651]"
     ]
    }
   ],
@@ -826,48 +820,48 @@
      " 🌐 Server started at http://127.0.0.1:8000",
      "    Documentation at http://127.0.0.1:8000/docs",
      "  Logs:",
-     "INFO:     Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
-     "INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
-     "INFO:     Started reloader process [17266] using WatchFiles",
-     "INFO:     Started server process [17272]",
-     "INFO:     Waiting for application startup.",
-     "INFO:     Application startup complete."
+     " ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [30442] using WatchFiles",
+     " ▕  Started server process [31219]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
     ]
    },
    {
     "cmd": "curl -X POST localhost:8000/menus -H \"Content-Type: application/json\" -d '{\"name\": \"유자차\", \"price\": 5200}'",
     "out": "{\"id\":5,\"name\":\"유자차\",\"price\":5200,\"soldOut\":false}",
     "server": [
-     "INFO:     127.0.0.1:37842 - \"POST /menus HTTP/1.1\" 201 Created"
+     " ▕  127.0.0.1:62551 - \"POST /menus HTTP/1.1\" 201"
     ]
    },
    {
     "cmd": "curl -i -X DELETE localhost:8000/menus/5",
-    "out": "HTTP/1.1 204 No Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:14:56 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r",
+    "out": "HTTP/1.1 204 No Content\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:34:17 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r",
     "server": [
-     "INFO:     127.0.0.1:37850 - \"DELETE /menus/5 HTTP/1.1\" 204 No Content"
+     " ▕  127.0.0.1:62555 - \"DELETE /menus/5 HTTP/1.1\" 204"
     ]
    },
    {
     "cmd": "curl -i -X DELETE localhost:8000/menus/5",
-    "out": "HTTP/1.1 404 Not Found\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:14:56 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 37\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"5번 메뉴는 없어요\"}",
+    "out": "HTTP/1.1 404 Not Found\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:34:18 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 37\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"5번 메뉴는 없어요\"}",
     "server": [
-     "INFO:     127.0.0.1:37854 - \"DELETE /menus/5 HTTP/1.1\" 404 Not Found"
+     " ▕  127.0.0.1:62567 - \"DELETE /menus/5 HTTP/1.1\" 404"
     ]
    },
    {
     "cmd": "curl -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}'",
     "out": "{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}",
     "server": [
-     "INFO:     127.0.0.1:57512 - \"POST /orders HTTP/1.1\" 201 Created"
+     " ▕  127.0.0.1:62579 - \"POST /orders HTTP/1.1\" 201"
     ]
    },
    {
     "cmd": "curl -i -X DELETE localhost:8000/menus/1",
-    "out": "HTTP/1.1 500 Internal Server Error\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:14:58 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 21\r\n\u001b[1mcontent-type\u001b[0m: text/plain; charset=utf-8\r\n\r\nInternal Server Error",
+    "out": "HTTP/1.1 500 Internal Server Error\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:34:20 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 21\r\n\u001b[1mcontent-type\u001b[0m: text/plain; charset=utf-8\r\n\r\nInternal Server Error",
     "server": [
-     "INFO:     127.0.0.1:57520 - \"DELETE /menus/1 HTTP/1.1\" 500 Internal Server Error",
-     "ERROR:    Exception in ASGI application",
+     " ▕  127.0.0.1:62590 - \"DELETE /menus/1 HTTP/1.1\" 500",
+     " ▕  Exception in ASGI application",
      "Traceback (most recent call last):",
      "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/protocols/http/httptools_impl.py\", line 437, in run_asgi",
      "    result = await app(  # type: ignore[func-returns-value]",
@@ -957,11 +951,11 @@
    },
    {
     "stopped": [
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [17272]",
-     "INFO:     Stopping reloader process [17266]"
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [31219]",
+     " ▕  Stopping reloader process [30442]"
     ]
    }
   ],
@@ -976,42 +970,42 @@
      " 🌐 Server started at http://127.0.0.1:8000",
      "    Documentation at http://127.0.0.1:8000/docs",
      "  Logs:",
-     "INFO:     Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
-     "INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
-     "INFO:     Started reloader process [17307] using WatchFiles",
-     "INFO:     Started server process [17313]",
-     "INFO:     Waiting for application startup.",
-     "INFO:     Application startup complete."
+     " ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [32396] using WatchFiles",
+     " ▕  Started server process [33146]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
     ]
    },
    {
     "cmd": "curl -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}'",
     "out": "{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}",
     "server": [
-     "INFO:     127.0.0.1:57574 - \"POST /orders HTTP/1.1\" 201 Created"
+     " ▕  127.0.0.1:62748 - \"POST /orders HTTP/1.1\" 201"
     ]
    },
    {
     "cmd": "curl -i -X DELETE localhost:8000/menus/1",
-    "out": "HTTP/1.1 400 Bad Request\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:15:02 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 88\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"주문이 있는 메뉴는 지울 수 없어요. 품절로 바꿔 주세요\"}",
+    "out": "HTTP/1.1 400 Bad Request\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:34:41 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 88\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"주문이 있는 메뉴는 지울 수 없어요. 품절로 바꿔 주세요\"}",
     "server": [
-     "INFO:     127.0.0.1:57580 - \"DELETE /menus/1 HTTP/1.1\" 400 Bad Request"
+     " ▕  127.0.0.1:62756 - \"DELETE /menus/1 HTTP/1.1\" 400"
     ]
    },
    {
     "cmd": "curl -X PUT localhost:8000/menus/1 -H \"Content-Type: application/json\" -d '{\"name\": \"아메리카노\", \"price\": 4500, \"soldOut\": true}'",
     "out": "{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":true}",
     "server": [
-     "INFO:     127.0.0.1:57586 - \"PUT /menus/1 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:62770 - \"PUT /menus/1 HTTP/1.1\" 200"
     ]
    },
    {
     "stopped": [
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [17313]",
-     "INFO:     Stopping reloader process [17307]"
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [33146]",
+     " ▕  Stopping reloader process [32396]"
     ]
    }
   ],
@@ -1026,20 +1020,20 @@
      " 🌐 Server started at http://127.0.0.1:8000",
      "    Documentation at http://127.0.0.1:8000/docs",
      "  Logs:",
-     "INFO:     Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
-     "INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
-     "INFO:     Started reloader process [17343] using WatchFiles",
-     "INFO:     Started server process [17349]",
-     "INFO:     Waiting for application startup.",
-     "INFO:     Application startup complete."
+     " ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [34243] using WatchFiles",
+     " ▕  Started server process [34974]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
     ]
    },
    {
     "cmd": "curl -i localhost:8000/menus",
-    "out": "HTTP/1.1 500 Internal Server Error\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:15:05 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 21\r\n\u001b[1mcontent-type\u001b[0m: text/plain; charset=utf-8\r\n\r\nInternal Server Error",
+    "out": "HTTP/1.1 500 Internal Server Error\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:35:01 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 21\r\n\u001b[1mcontent-type\u001b[0m: text/plain; charset=utf-8\r\n\r\nInternal Server Error",
     "server": [
-     "INFO:     127.0.0.1:57682 - \"GET /menus HTTP/1.1\" 500 Internal Server Error",
-     "ERROR:    Exception in ASGI application",
+     " ▕  127.0.0.1:62923 - \"GET /menus HTTP/1.1\" 500",
+     " ▕  Exception in ASGI application",
      "Traceback (most recent call last):",
      "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/protocols/http/httptools_impl.py\", line 437, in run_asgi",
      "    result = await app(  # type: ignore[func-returns-value]",
@@ -1103,10 +1097,10 @@
      "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/dependencies/utils.py\", line 730, in _solve_generator",
      "    return await stack.enter_async_context(cm)",
      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-     "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/contextlib.py\", line 725, in enter_async_context",
+     "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-macos-aarch64-none/lib/python3.15/contextlib.py\", line 725, in enter_async_context",
      "    result = await _enter()",
      "             ^^^^^^^^^^^^^^",
-     "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/contextlib.py\", line 276, in __aenter__",
+     "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-macos-aarch64-none/lib/python3.15/contextlib.py\", line 276, in __aenter__",
      "    return await anext(self.gen)",
      "           ^^^^^^^^^^^^^^^^^^^^^",
      "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/concurrency.py\", line 45, in contextmanager_in_threadpool",
@@ -1127,24 +1121,29 @@
      "           ^^^^^^^^^^^^",
      "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py\", line 1124, in run",
      "    result = context.run(func, *args)",
-     "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/contextlib.py\", line 203, in __enter__",
+     "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-macos-aarch64-none/lib/python3.15/contextlib.py\", line 203, in __enter__",
      "    return next(self.gen)",
      "  File \"/Users/haneul/cafe-api/main.py\", line 15, in get_conn",
      "    with psycopg.connect(DSN, row_factory=dict_row) as conn:",
      "         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/psycopg/connection.py\", line 126, in connect",
-     "    raise last_ex.with_traceback(None)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/psycopg/connection.py\", line 134, in connect",
+     "    raise new_ex.with_traceback(None)",
      "psycopg.OperationalError: connection failed: connection to server at \"127.0.0.1\", port 5433 failed: Connection refused",
+     "\tIs the server running on that host and accepting TCP/IP connections?",
+     "Multiple connection attempts failed. All failures were:",
+     "- host: 'localhost', port: '5433', hostaddr: '::1': connection failed: connection to server at \"::1\", port 5433 failed: Connection refused",
+     "\tIs the server running on that host and accepting TCP/IP connections?",
+     "- host: 'localhost', port: '5433', hostaddr: '127.0.0.1': connection failed: connection to server at \"127.0.0.1\", port 5433 failed: Connection refused",
      "\tIs the server running on that host and accepting TCP/IP connections?"
     ]
    },
    {
     "stopped": [
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [17349]",
-     "INFO:     Stopping reloader process [17343]"
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [34974]",
+     " ▕  Stopping reloader process [34243]"
     ]
    }
   ],
@@ -1159,20 +1158,20 @@
      " 🌐 Server started at http://127.0.0.1:8000",
      "    Documentation at http://127.0.0.1:8000/docs",
      "  Logs:",
-     "INFO:     Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
-     "INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
-     "INFO:     Started reloader process [17373] using WatchFiles",
-     "INFO:     Started server process [17382]",
-     "INFO:     Waiting for application startup.",
-     "INFO:     Application startup complete."
+     " ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [35993] using WatchFiles",
+     " ▕  Started server process [36693]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
     ]
    },
    {
     "cmd": "curl -i localhost:8000/menus",
-    "out": "HTTP/1.1 500 Internal Server Error\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:15:09 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 21\r\n\u001b[1mcontent-type\u001b[0m: text/plain; charset=utf-8\r\n\r\nInternal Server Error",
+    "out": "HTTP/1.1 500 Internal Server Error\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:35:19 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 21\r\n\u001b[1mcontent-type\u001b[0m: text/plain; charset=utf-8\r\n\r\nInternal Server Error",
     "server": [
-     "INFO:     127.0.0.1:52146 - \"GET /menus HTTP/1.1\" 500 Internal Server Error",
-     "ERROR:    Exception in ASGI application",
+     " ▕  127.0.0.1:63099 - \"GET /menus HTTP/1.1\" 500",
+     " ▕  Exception in ASGI application",
      "Traceback (most recent call last):",
      "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/protocols/http/httptools_impl.py\", line 437, in run_asgi",
      "    result = await app(  # type: ignore[func-returns-value]",
@@ -1236,10 +1235,10 @@
      "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/dependencies/utils.py\", line 730, in _solve_generator",
      "    return await stack.enter_async_context(cm)",
      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-     "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/contextlib.py\", line 725, in enter_async_context",
+     "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-macos-aarch64-none/lib/python3.15/contextlib.py\", line 725, in enter_async_context",
      "    result = await _enter()",
      "             ^^^^^^^^^^^^^^",
-     "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/contextlib.py\", line 276, in __aenter__",
+     "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-macos-aarch64-none/lib/python3.15/contextlib.py\", line 276, in __aenter__",
      "    return await anext(self.gen)",
      "           ^^^^^^^^^^^^^^^^^^^^^",
      "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/concurrency.py\", line 45, in contextmanager_in_threadpool",
@@ -1260,24 +1259,27 @@
      "           ^^^^^^^^^^^^",
      "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py\", line 1124, in run",
      "    result = context.run(func, *args)",
-     "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/contextlib.py\", line 203, in __enter__",
+     "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-macos-aarch64-none/lib/python3.15/contextlib.py\", line 203, in __enter__",
      "    return next(self.gen)",
      "  File \"/Users/haneul/cafe-api/main.py\", line 15, in get_conn",
      "    with psycopg.connect(DSN, row_factory=dict_row) as conn:",
      "         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^",
-     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/psycopg/connection.py\", line 126, in connect",
-     "    raise last_ex.with_traceback(None)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/psycopg/connection.py\", line 134, in connect",
+     "    raise new_ex.with_traceback(None)",
      "psycopg.OperationalError: connection failed: connection to server at \"127.0.0.1\", port 5432 failed: FATAL:  password authentication failed for user \"postgres\"",
-     "connection to server at \"127.0.0.1\", port 5432 failed: FATAL:  password authentication failed for user \"postgres\""
+     "Multiple connection attempts failed. All failures were:",
+     "- host: 'localhost', port: '5432', hostaddr: '::1': connection failed: connection to server at \"::1\", port 5432 failed: Connection refused",
+     "\tIs the server running on that host and accepting TCP/IP connections?",
+     "- host: 'localhost', port: '5432', hostaddr: '127.0.0.1': connection failed: connection to server at \"127.0.0.1\", port 5432 failed: FATAL:  password authentication failed for user \"postgres\""
     ]
    },
    {
     "stopped": [
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [17382]",
-     "INFO:     Stopping reloader process [17373]"
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [36693]",
+     " ▕  Stopping reloader process [35993]"
     ]
    }
   ],
@@ -1292,20 +1294,20 @@
      " 🌐 Server started at http://127.0.0.1:8000",
      "    Documentation at http://127.0.0.1:8000/docs",
      "  Logs:",
-     "INFO:     Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
-     "INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
-     "INFO:     Started reloader process [17415] using WatchFiles",
-     "INFO:     Started server process [17421]",
-     "INFO:     Waiting for application startup.",
-     "INFO:     Application startup complete."
+     " ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [37842] using WatchFiles",
+     " ▕  Started server process [38707]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
     ]
    },
    {
     "cmd": "curl -i localhost:8000/menus",
-    "out": "HTTP/1.1 500 Internal Server Error\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:15:12 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 21\r\n\u001b[1mcontent-type\u001b[0m: text/plain; charset=utf-8\r\n\r\nInternal Server Error",
+    "out": "HTTP/1.1 500 Internal Server Error\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:35:38 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 21\r\n\u001b[1mcontent-type\u001b[0m: text/plain; charset=utf-8\r\n\r\nInternal Server Error",
     "server": [
-     "INFO:     127.0.0.1:52228 - \"GET /menus HTTP/1.1\" 500 Internal Server Error",
-     "ERROR:    Exception in ASGI application",
+     " ▕  127.0.0.1:63251 - \"GET /menus HTTP/1.1\" 500",
+     " ▕  Exception in ASGI application",
      "Traceback (most recent call last):",
      "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/protocols/http/httptools_impl.py\", line 437, in run_asgi",
      "    result = await app(  # type: ignore[func-returns-value]",
@@ -1396,16 +1398,16 @@
    },
    {
     "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo -c '\\dt'",
-    "out": "Did not find any relations.",
+    "out": "Did not find any tables.",
     "server": []
    },
    {
     "stopped": [
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [17421]",
-     "INFO:     Stopping reloader process [17415]"
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [38707]",
+     " ▕  Stopping reloader process [37842]"
     ]
    }
   ],
@@ -1420,35 +1422,35 @@
      " 🌐 Server started at http://127.0.0.1:8000",
      "    Documentation at http://127.0.0.1:8000/docs",
      "  Logs:",
-     "INFO:     Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
-     "INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
-     "INFO:     Started reloader process [17455] using WatchFiles",
-     "INFO:     Started server process [17461]",
-     "INFO:     Waiting for application startup.",
-     "INFO:     Application startup complete."
+     " ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [39804] using WatchFiles",
+     " ▕  Started server process [41020]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
     ]
    },
    {
     "cmd": "curl -X POST localhost:8000/menus -H \"Content-Type: application/json\" -d '{\"name\": \"유자차\", \"price\": 5200}'",
     "out": "{\"id\":5,\"name\":\"유자차\",\"price\":5200,\"soldOut\":false}",
     "server": [
-     "INFO:     127.0.0.1:52272 - \"POST /menus HTTP/1.1\" 201 Created"
+     " ▕  127.0.0.1:63453 - \"POST /menus HTTP/1.1\" 201"
     ]
    },
    {
     "cmd": "curl -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 5, \"qty\": 1}'",
     "out": "{\"id\":1,\"menuId\":5,\"qty\":1,\"status\":\"접수\"}",
     "server": [
-     "INFO:     127.0.0.1:52286 - \"POST /orders HTTP/1.1\" 201 Created"
+     " ▕  127.0.0.1:63462 - \"POST /orders HTTP/1.1\" 201"
     ]
    },
    {
     "stopped": [
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [17461]",
-     "INFO:     Stopping reloader process [17455]"
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [41020]",
+     " ▕  Stopping reloader process [39804]"
     ]
    },
    {
@@ -1461,35 +1463,35 @@
      " 🌐 Server started at http://127.0.0.1:8000",
      "    Documentation at http://127.0.0.1:8000/docs",
      "  Logs:",
-     "INFO:     Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
-     "INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
-     "INFO:     Started reloader process [17484] using WatchFiles",
-     "INFO:     Started server process [17490]",
-     "INFO:     Waiting for application startup.",
-     "INFO:     Application startup complete."
+     " ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [42325] using WatchFiles",
+     " ▕  Started server process [43333]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
     ]
    },
    {
     "cmd": "curl localhost:8000/menus",
     "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false},{\"id\":5,\"name\":\"유자차\",\"price\":5200,\"soldOut\":false}]",
     "server": [
-     "INFO:     127.0.0.1:45726 - \"GET /menus HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:63658 - \"GET /menus HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl localhost:8000/orders",
     "out": "[{\"id\":1,\"menuId\":5,\"qty\":1,\"status\":\"접수\"}]",
     "server": [
-     "INFO:     127.0.0.1:45728 - \"GET /orders HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:63666 - \"GET /orders HTTP/1.1\" 200"
     ]
    },
    {
     "stopped": [
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [17490]",
-     "INFO:     Stopping reloader process [17484]"
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [43333]",
+     " ▕  Stopping reloader process [42325]"
     ]
    },
    {
@@ -1512,70 +1514,70 @@
      " 🌐 Server started at http://127.0.0.1:8000",
      "    Documentation at http://127.0.0.1:8000/docs",
      "  Logs:",
-     "INFO:     Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
-     "INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
-     "INFO:     Started reloader process [17527] using WatchFiles",
-     "INFO:     Started server process [17533]",
-     "INFO:     Waiting for application startup.",
-     "INFO:     Application startup complete."
+     " ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [44518] using WatchFiles",
+     " ▕  Started server process [45271]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
     ]
    },
    {
     "cmd": "curl localhost:8000/menus/2",
     "out": "{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true}",
     "server": [
-     "INFO:     127.0.0.1:45814 - \"GET /menus/2 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:63858 - \"GET /menus/2 HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl -i localhost:8000/menus/9",
-    "out": "HTTP/1.1 404 Not Found\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:15:24 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 37\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"9번 메뉴는 없어요\"}",
+    "out": "HTTP/1.1 404 Not Found\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:36:46 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 37\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"9번 메뉴는 없어요\"}",
     "server": [
-     "INFO:     127.0.0.1:45820 - \"GET /menus/9 HTTP/1.1\" 404 Not Found"
+     " ▕  127.0.0.1:63866 - \"GET /menus/9 HTTP/1.1\" 404"
     ]
    },
    {
     "cmd": "curl -i \"localhost:8000/menus?maxPrice=abc\"",
-    "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:15:25 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 154\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"query\",\"maxPrice\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"abc\"}]}",
+    "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:36:47 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 154\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"query\",\"maxPrice\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"abc\"}]}",
     "server": [
-     "INFO:     127.0.0.1:45824 - \"GET /menus?maxPrice=abc HTTP/1.1\" 422 Unprocessable Content"
+     " ▕  127.0.0.1:63871 - \"GET /menus?maxPrice=abc HTTP/1.1\" 422"
     ]
    },
    {
     "cmd": "curl -i -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}'",
-    "out": "HTTP/1.1 201 Created\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:15:25 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 45\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}",
+    "out": "HTTP/1.1 201 Created\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:36:49 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 45\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}",
     "server": [
-     "INFO:     127.0.0.1:45836 - \"POST /orders HTTP/1.1\" 201 Created"
+     " ▕  127.0.0.1:63892 - \"POST /orders HTTP/1.1\" 201"
     ]
    },
    {
     "cmd": "curl -i -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 2, \"qty\": 1}'",
-    "out": "HTTP/1.1 400 Bad Request\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:15:26 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 38\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"라떼는 품절이에요\"}",
+    "out": "HTTP/1.1 400 Bad Request\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:36:50 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 38\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"라떼는 품절이에요\"}",
     "server": [
-     "INFO:     127.0.0.1:45852 - \"POST /orders HTTP/1.1\" 400 Bad Request"
+     " ▕  127.0.0.1:63909 - \"POST /orders HTTP/1.1\" 400"
     ]
    },
    {
     "cmd": "curl -i -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 9, \"qty\": 2}'",
-    "out": "HTTP/1.1 400 Bad Request\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:15:27 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 37\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"9번 메뉴는 없어요\"}",
+    "out": "HTTP/1.1 400 Bad Request\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:36:51 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 37\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"9번 메뉴는 없어요\"}",
     "server": [
-     "INFO:     127.0.0.1:45858 - \"POST /orders HTTP/1.1\" 400 Bad Request"
+     " ▕  127.0.0.1:63928 - \"POST /orders HTTP/1.1\" 400"
     ]
    },
    {
     "cmd": "curl -i -X POST localhost:8000/orders -d '{\"menuId\": 1, \"qty\": 2}'",
-    "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:15:27 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 174\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":\"{\\\"menuId\\\": 1, \\\"qty\\\": 2}\"}]}",
+    "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Wed, 23 Dec 2026 04:36:52 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 174\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"model_attributes_type\",\"loc\":[\"body\"],\"msg\":\"Input should be a valid dictionary or object to extract fields from\",\"input\":\"{\\\"menuId\\\": 1, \\\"qty\\\": 2}\"}]}",
     "server": [
-     "INFO:     127.0.0.1:52556 - \"POST /orders HTTP/1.1\" 422 Unprocessable Content"
+     " ▕  127.0.0.1:64001 - \"POST /orders HTTP/1.1\" 422"
     ]
    },
    {
     "stopped": [
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [17533]",
-     "INFO:     Stopping reloader process [17527]"
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [45271]",
+     " ▕  Stopping reloader process [44518]"
     ]
    }
   ]

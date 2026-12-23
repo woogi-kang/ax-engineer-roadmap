@@ -188,7 +188,7 @@ for k, (fn_, deco) in enumerate([("home", '@app.get("/")'), ("read_menus", '@app
 o.append(tag(fx_, 722, "함수 이름이 설명 글자가 돼요", FN, 2, 26, lead=False))
 o.append(caption(838, "브라우저 주소창에 127.0.0.1:8000/docs를 열면, 서버가 이 문서 화면을 내줘요", 3))
 o.append(why("코드에 주소를 달기만 하면 문서가 저절로 생겨서, 화면을 만드는 사람이 따로 묻지 않아도 돼요.", 4))
-W("docs", o, "서버를 켠 채로 브라우저에서 http://127.0.0.1:8000/docs를 열어요. fastapi dev가 Documentation at으로 알려 준 주소예요. Swagger UI라는 문서 화면이 열리고, 우리가 단 두 주소가 GET 상자 두 개로 보여요. 오른쪽 글자 Home과 Read Menus는 함수 이름 home과 read_menus에서 왔어요. 밑줄을 띄어쓰기로, 첫 글자를 대문자로 바꿨어요. 코드에 주소를 하나 더 달면 이 화면에도 저절로 한 줄이 늘어요. 2강에서 손으로 쓴 API 표가 여기서는 코드에서 바로 만들어져요. 이 환경에는 브라우저가 없어서, 화면은 이 서버의 실제 openapi.json으로 다시 그린 재구성 그림이에요. 실제 화면은 색과 간격이 조금 달라요.")
+W("docs", o, "서버를 켠 채로 브라우저에서 http://127.0.0.1:8000/docs를 열어요. fastapi dev가 Documentation at으로 알려 준 주소예요. Swagger UI라는 문서 화면이 열리고, 우리가 단 두 주소가 GET 상자 두 개로 보여요. 오른쪽 글자 Home과 Read Menus는 함수 이름 home과 read_menus에서 왔어요. 밑줄을 띄어쓰기로, 첫 글자를 대문자로 바꿨어요. 코드에 주소를 하나 더 달면 이 화면에도 저절로 한 줄이 늘어요. 2강에서 손으로 쓴 API 표가 여기서는 코드에서 바로 만들어져요. 화면은 이 서버의 실제 openapi.json으로 다시 그린 재구성 그림이에요. 실제 화면은 색과 간격이 조금 달라요.")
 
 # openapi.json
 o = [sec("openapi")] + H(P6, "/docs 화면은 /openapi.json이라는 JSON을 읽어서 그려요")
@@ -228,7 +228,7 @@ inner += p(f"position:absolute;left:56px;top:150px;font-family:{SANS};font-size:
 inner += p(f"position:absolute;left:56px;top:196px;width:{BW - 112}px;height:44px;border-radius:4px;background:#4990E2;text-align:center;line-height:44px;font-family:{SANS};font-size:22px;font-weight:700;color:#FFFFFF", "Execute", ' id="btn-exec"')
 res_html = (p(f"position:absolute;left:56px;top:262px;font-family:{SANS};font-size:20px;font-weight:700;color:{SW_INK}", "Curl")
             + f'<div style="position:absolute;left:56px;top:292px;width:{BW - 112}px;height:92px;border-radius:4px;background:#333333;padding:8px 16px;box-sizing:border-box">'
-            + "".join(p(f"font-family:{MONO};font-size:18px;line-height:25px;color:#FFFFFF;white-space:pre", e(l)) for l in ["curl -X 'GET' \\", "  'http://127.0.0.1:8000/menus' \\", "  -H 'accept: application/json'"]) + '</div>'
+            + "".join(p(f"font-family:{MONO};font-size:18px;line-height:25px;color:#FFFFFF;white-space:pre", e(l)) for l in ["curl -X 'GET' \\", "  'http://127.0.0.1:8000/menus' \\", "  -H 'accept: */*'"]) + '</div>'
             + p(f"position:absolute;left:56px;top:396px;font-family:{SANS};font-size:20px;font-weight:700;color:{SW_INK}", "Request URL")
             + p(f"position:absolute;left:56px;top:426px;width:{BW - 112}px;height:36px;box-sizing:border-box;border-radius:4px;background:#333333;padding:0 16px;line-height:36px;font-family:{MONO};font-size:18px;color:#FFFFFF", "http://127.0.0.1:8000/menus")
             + p(f"position:absolute;left:56px;top:478px;font-family:{SANS};font-size:20px;font-weight:700;color:{SW_INK}", "Server response")
@@ -251,7 +251,7 @@ o.append(tl2.html())
 o.append(p(f"position:absolute;left:1260px;top:{300 + tl2.h + 20}px;width:564px;font-size:24px;line-height:1.5;color:{SUB}", "서버 터미널에 curl로 보낼 때와 같은 줄이 찍혀요", fade(3)))
 o.append(p(f"position:absolute;left:1260px;top:560px;width:564px;font-size:24px;line-height:1.5;color:{SUB}", "Curl 칸은 같은 요청을 curl 명령으로 적은 모양이에요", fade(3)))
 o.append(note(1260, 900, 564, "재구성 그림: 응답 본문과 헤더, 서버 줄은 같은 서버에서 받은 실제 값이에요", GRAY, 20))
-W("tryit", o, "GET /menus 상자를 누르면 펼쳐져요. 오른쪽 Try it out을 누르고, 파란 Execute를 누르면 브라우저가 진짜로 GET /menus를 보내요. 아래에 Curl 칸에는 같은 요청을 curl 명령으로 적은 모양이, Request URL에는 보낸 주소가 나와요. Server response의 200이 상태 코드이고, 왼쪽 검은 칸이 응답 본문, 오른쪽이 응답 헤더예요. 본문은 Swagger UI가 보기 좋게 줄을 나눠 보여 줘요. 서버 터미널에도 GET /menus 200 줄이 쌓여요. 4강부터 쿼리와 본문을 보낼 때 이 화면에서 칸을 채워 바로 보내 볼 수 있어요. 이 장은 재구성 그림이에요. 이 환경에 브라우저가 없어서 Swagger UI 화면을 그렸고, 본문과 헤더, 서버 줄은 같은 서버에 curl로 받은 실제 값이에요. Curl 칸의 모양은 Swagger UI가 만드는 형식을 따라 적었어요. 실제 화면에서는 응답 본문이 길어 칸 안에서 스크롤돼요.")
+W("tryit", o, "GET /menus 상자를 누르면 펼쳐져요. 오른쪽 Try it out을 누르고, 파란 Execute를 누르면 브라우저가 진짜로 GET /menus를 보내요. 아래에 Curl 칸에는 같은 요청을 curl 명령으로 적은 모양이, Request URL에는 보낸 주소가 나와요. Server response의 200이 상태 코드이고, 왼쪽 검은 칸이 응답 본문, 오른쪽이 응답 헤더예요. 본문은 Swagger UI가 보기 좋게 줄을 나눠 보여 줘요. 서버 터미널에도 GET /menus 200 줄이 쌓여요. 4강부터 쿼리와 본문을 보낼 때 이 화면에서 칸을 채워 바로 보내 볼 수 있어요. 이 장은 재구성 그림이에요. Swagger UI 화면을 다시 그렸고, 본문과 헤더, 서버 줄은 같은 서버에 curl로 받은 실제 값이에요. Curl 칸은 Mac의 브라우저에서 실제로 Execute를 눌러 나온 글자예요. 'accept: */*'는 어떤 모양의 답이든 받겠다는 뜻이에요. 실제 화면에서는 응답 본문이 길어 칸 안에서 스크롤돼요.")
 
 # =====================================================================================================================
 # Part 7: the earlier servers
@@ -330,8 +330,8 @@ o.append(tag(t2.xs(i_e, rows[i_e][1]) + 40, t2.y(i_e), "8000번은 이미 쓰고
 i_s = next(k for k, r in enumerate(rows) if "Server started at" in r[1])
 o.append(t2.mark(2, i_s, "Server started at", GRAY, 0, 0.3))
 o.append(tag(t2.x + 1000, t2.y(i_s), "이 줄이 보여도 켜지지 않았어요", lt(SUB), 2, 24, lead=False))
-o.append(caption(t2.top + t2.h + 34, "8000번은 한 번에 서버 하나만 써요. 먼저 켠 터미널을 찾아 Ctrl+C로 끄고 다시 켜요", 3, size=28))
-W("e_port", o, "터미널 1에서 서버를 켜 둔 것을 잊고, 다른 터미널에서 uv run fastapi dev를 또 치면 이렇게 나와요. 앞쪽 안내는 평소처럼 나와서 켜진 것 같지만, 마지막 빨간 막대 줄이 [Errno 98] Address already in use예요. 8000번 문을 이미 다른 서버가 쓰고 있다는 뜻이에요. 번호 98은 Linux에서 찍은 값이고, Mac에서는 같은 오류가 [Errno 48]로 나와요. 한 포트에는 서버 하나만 붙을 수 있어요. 먼저 켠 터미널을 찾아 Ctrl+C로 끄고 다시 켜요. 2강의 연습 서버를 켜 둔 채여도 같은 오류가 나요. 빨간 막대는 ERROR 등급이에요. 빈 줄은 줄였어요." + DEVN)
+o.append(caption(t2.top + t2.h + 34, "먼저 켠 터미널에서 Ctrl+C로 꺼요. 앞 강의의 서버는 이 오류 없이 같이 켜지기도 하니 모두 끄고 시작해요", 3, size=28))
+W("e_port", o, "터미널 1에서 서버를 켜 둔 것을 잊고, 다른 터미널에서 uv run fastapi dev를 또 치면 이렇게 나와요. 앞쪽 안내는 평소처럼 나와서 켜진 것 같지만, 마지막 빨간 막대 줄이 [Errno 98] Address already in use예요. 8000번 문을 이미 다른 서버가 쓰고 있다는 뜻이에요. 번호 98은 Linux에서 찍은 값이고, Mac에서는 같은 오류가 [Errno 48]로 나와요. 먼저 켠 터미널을 찾아 Ctrl+C로 끄고 다시 켜요. Mac에서 앞 강의의 서버를 켜 둔 채면 더 헷갈려요. 2강 연습 서버나 React 13강의 http.server가 켜져 있어도 fastapi dev가 이 오류 없이 켜졌어요. http.server와 같이 켰을 때는 curl localhost:8000/menus에 http.server가 404 File not found로 답했어요. 누가 답했는지는 curl -i의 server 줄로 알 수 있어요. uvicorn이 아니면 앞 강의의 서버를 꺼요. 빨간 막대는 ERROR 등급이에요. 빈 줄은 줄였어요." + DEVN)
 
 o = [sec("e_find")] + H(P8, "main.py가 아니면 fastapi dev가 파일을 못 찾아요")
 nm = srv_lines(SC["no_main"]["out"])

@@ -93,7 +93,7 @@ ts = Term(96, tc.top + tc.h + 24, 1728, [("out", sl[0])] + [("err" if "501" in l
 check_fit(ts, "why server")
 o.append(ts.html())
 o.append(caption(ts.top + ts.h + 22, "이 서버는 폴더의 파일을 내주기만 해요. 주문을 받으려면 답을 만드는 서버가 있어야 해요", 5, size=28))
-W("why", o, "React 13강에서 menus.json을 내주던 파이썬 서버를 다시 켰어요. 메뉴를 가져가는 GET은 잘 돼요. 이번에는 2강에서 연습 서버에 보낸 주문을 똑같이 보내 봐요. 서버는 501 Unsupported method, 그 일은 할 줄 모른다고 답해요. 서버 터미널에도 code 501 줄이 찍혀요. http.server는 폴더에 있는 파일을 찾아 그대로 내주는 서버라서, 주문처럼 받은 내용을 보고 답을 만들어야 하는 일은 못 해요. 아래 HTML " + str(N_HTML) + "줄은 501을 설명하는 기본 페이지라서 줄였어요." + CURLN.replace(f"{VER}을 uv 0.14.0과 Python 3.15.3으로 켜고", "React 13강의 http.server를 uv 0.14.0과 Python 3.15.3으로 켜고"))
+W("why", o, "React 13강에서 menus.json을 내주던 파이썬 서버를 다시 켰어요. 메뉴를 가져가는 GET은 잘 돼요. 이번에는 2강에서 연습 서버에 보낸 주문을 똑같이 보내 봐요. 서버는 501 Unsupported method, 그 일은 할 줄 모른다고 답해요. 서버 터미널에도 code 501 줄이 찍혀요. http.server는 폴더에 있는 파일을 찾아 그대로 내주는 서버라서, 주문처럼 받은 내용을 보고 답을 만들어야 하는 일은 못 해요. 아래 HTML " + str(N_HTML) + "줄은 501을 설명하는 기본 페이지라서 줄였어요. 봤으면 이 서버는 Ctrl+C로 꺼요. 켜 둔 채로 오늘 서버를 켜면 엉뚱한 서버가 답할 수 있어요." + CURLN.replace(f"{VER}을 uv 0.14.0과 Python 3.15.3으로 켜고", "React 13강의 http.server를 uv 0.14.0과 Python 3.15.3으로 켜고"))
 
 # the practice server works, but nobody read it
 o = [sec("why2")] + H(P1, "2강 연습 서버는 주문을 받지만, 그 191줄은 읽은 적이 없어요")
@@ -120,7 +120,7 @@ tw_ = Term(1224, by + 140, 600, [("cmd", SC["wc_main"]["cmd"]), ("out", scene_ou
 check_fit(tw_, "wc main")
 o.append(tw_.html())
 o.append(caption(by + 330, "같은 메뉴와 같은 약속을, 읽을 수 있는 20줄로 직접 만들어요", 5))
-W("why2", o, "2강의 연습 서버는 주문을 받아요. 같은 POST에 201 Created가 왔어요. 그런데 이 서버는 받아서 켜기만 했지, 안을 읽지는 않았어요. wc -l은 파일의 줄 수를 세는 명령이에요. cafe_server.py는 191줄이에요. 주소를 나누고, 본문을 읽고, 헤더를 붙이는 일을 파이썬 표준 라이브러리로 하나하나 짜서 길어요. 오늘 만들 main.py는 20줄이에요. 주소를 나누고 JSON으로 바꾸는 일은 FastAPI가 맡고, 우리는 어떤 주소에 무엇을 돌려줄지만 적어요. 아래 오른쪽 터미널은 오늘 수업이 끝났을 때의 main.py를 센 결과예요." + CURLN)
+W("why2", o, "2강의 연습 서버는 주문을 받아요. 같은 POST에 201 Created가 왔어요. 그런데 이 서버는 받아서 켜기만 했지, 안을 읽지는 않았어요. wc -l은 파일의 줄 수를 세는 명령이에요. cafe_server.py는 191줄이에요. 주소를 나누고, 본문을 읽고, 헤더를 붙이는 일을 파이썬 표준 라이브러리로 하나하나 짜서 길어요. 오늘 만들 main.py는 20줄이에요. 주소를 나누고 JSON으로 바꾸는 일은 FastAPI가 맡고, 우리는 어떤 주소에 무엇을 돌려줄지만 적어요. 아래 오른쪽 터미널은 오늘 수업이 끝났을 때의 main.py를 센 결과예요. 연습 서버도 확인했으면 Ctrl+C로 꺼요." + CURLN)
 
 # big picture
 o = [sec("big")] + H(P1, "uvicorn이 요청을 받고, FastAPI가 고른 함수가 답을 만들어요")

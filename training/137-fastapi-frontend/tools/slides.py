@@ -39,7 +39,7 @@ cov.append(svgpath("cov-req", "M1260,340 L1260,520"))
 cov.append(svgpath("cov-res", "M1640,750 L1640,600"))
 cov.append(p(f"position:absolute;left:1100px;top:500px;width:320px;padding:8px 0;border-radius:12px;background:#E79A2C;text-align:center;font-family:{MONO};font-size:26px;font-weight:700;color:{INK}", "GET /menus", PATH(3, "cov-req", 1300)))
 cov.append(p(f"position:absolute;left:1480px;top:580px;width:320px;padding:8px 0;border-radius:12px;background:#4FC1C8;text-align:center;font-family:{MONO};font-size:26px;font-weight:700;color:{INK}", "200 + 허락 표시", PATH(4, "cov-res", 1300)))
-W("cover", cov, "FastAPI의 마지막 강의예요. 8강까지 FastAPI와 PostgreSQL로 카페 API를 만들었어요. 오늘은 그 API를 React 13강과 14강의 메뉴판 앱, Next.js 6강의 서버 컴포넌트에 붙여요. 주소만 바꾸면 될 것 같지만 브라우저에서 CORS라는 검사에 막혀요. 서버는 답했는데 브라우저가 코드에 넘기지 않는 거예요. 화면 서버가 대신 다녀오는 길(Vite proxy)과 서버가 허락 표시를 다는 길(CORSMiddleware) 두 가지로 풀고, 주문 버튼까지 붙여요.")
+W("cover", cov, "FastAPI 9강이에요. 8강까지 FastAPI와 PostgreSQL로 카페 API를 만들었어요. 오늘은 그 API를 React 13강과 14강의 메뉴판 앱, Next.js 6강의 서버 컴포넌트에 붙여요. 주소만 바꾸면 될 것 같지만 브라우저에서 CORS라는 검사에 막혀요. 서버는 답했는데 브라우저가 코드에 넘기지 않는 거예요. 화면 서버가 대신 다녀오는 길(Vite proxy)과 서버가 허락 표시를 다는 길(CORSMiddleware) 두 가지로 풀고, 주문 버튼까지 붙여요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
@@ -51,7 +51,7 @@ o = [sec("why")] + H(P1, "React 앱의 주소를 FastAPI로 바꾸면, 메뉴 �
 ml = src_lines("my-cafe/src/components/MenuList.tsx", "start")
 k0 = ml.index("  useEffect(() => {")
 seg = ml[k0:k0 + 9]
-seg = [l.replace('fetch("/api/menus.json")', 'fetch("http://localhost:8000/menus")') for l in seg]
+seg = [l.replace('fetch("/api/menus.json", { cache: "no-cache" })', 'fetch("http://localhost:8000/menus")') for l in seg]
 ed = Ed(96, 196, 1000, seg, "MenuList.tsx", 23, start=k0 + 1, path="my-cafe/src/components")
 o.append(ed.html())
 i_f = ed.find("fetch(")
@@ -65,12 +65,12 @@ o.append(drawn(1140, 196 + bw.h + 10, "브라우저 화면과 Console · 재구�
 cy = 196 + ed.h + 62
 CORS_MSG = "Access to fetch at 'http://localhost:8000/menus' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
 o.append(console(96, cy, 1000, [("error", CORS_MSG, ""), ("error", "Failed to load resource: net::ERR_FAILED", ""), ("error", "TypeError: Failed to fetch", "")], 19, rise(3)))
-W("why", o, "8강의 cafe-api를 켜 두고, React 14강의 my-cafe에서 fetch 주소 한 줄을 우리 FastAPI 주소로 바꿔요. 메뉴 파일 대신 데이터베이스의 메뉴를 받으려는 거예요. 저장하고 브라우저를 보면 카드 대신 React 14강에서 만든 빨간 안내, 메뉴를 불러오지 못했어요가 떠요. F12의 Console에는 긴 빨간 줄이 있어요. 끝부분을 읽으면 Access-Control-Allow-Origin 헤더가 없어서 CORS 정책으로 막았다는 말이에요. React 13강에서 한 장으로 본 그 오류예요. 그 아래 TypeError: Failed to fetch는 React 14강의 catch에서 console.error가 찍은 줄이에요. 개발 중에는 StrictMode 때문에 같은 줄이 두 번씩 보일 수 있어요." + DRAWN + " Console 문장은 React 13강에서 실제 Chromium으로 찍은 CORS 오류와 같은 문장이고, 주소만 오늘 주소로 바꿨어요.")
+W("why", o, "8강의 cafe-api를 켜 두고, React 14강의 my-cafe에서 fetch 주소 한 줄을 우리 FastAPI 주소로 바꿔요. 메뉴 파일 대신 데이터베이스의 메뉴를 받으려는 거예요. 저장하고 브라우저를 보면 카드 대신 React 14강에서 만든 빨간 안내, 메뉴를 불러오지 못했어요가 떠요. F12의 Console에는 긴 빨간 줄이 있어요. 끝부분을 읽으면 Access-Control-Allow-Origin 헤더가 없어서 CORS 정책으로 막았다는 말이에요. React 13강에서 한 장으로 본 그 오류예요. 그 아래 TypeError: Failed to fetch는 React 14강의 catch에서 console.error가 찍은 줄이에요. 개발 중에는 StrictMode 때문에 같은 줄이 두 번씩 보일 수 있어요." + DRAWN + " Console의 CORS 문장은 실제 Chromium에서 이 화면을 열어 확인한 문장이에요.")
 
 o = [sec("why_log")] + H(P1, "그런데 서버 터미널에는 200이 찍혀 있어요")
 st = sterm(96, 196, 1728, [l for l in SC["api_start_136"] if "Application startup" in l] + api_lines("why", 0), 24, tid="whylog")
 o.append(st.html())
-o.append(st.box(1, 1, '"GET /menus HTTP/1.1" 200 OK', GR))
+o.append(st.box(1, 1, '"GET /menus HTTP/1.1" 200', GR))
 o.append(tag(st.xs(1, st.lines[1][1]) + 30, st.y(1), "서버는 답했어요", lt(GR), 1, 26))
 tc = cterm(96, st.top + st.h + 32, 1728, "why", 0, 24, "터미널 · 손님 (브라우저처럼 Origin을 붙여 보내기)", fade(2), min_fs=24)
 o.append(tc.html())
@@ -81,7 +81,7 @@ x0, y0_, _, hh = tc.word(i_ct, tc.lines[i_ct][1])
 o.append(outline(3, tc.x + 14, tc.ly(2) - 1, 700, (i_ct - 1) * tc.fs * tc.lh + 6, lt(HDR), 3, 10, dash=True))
 o.append(tag(tc.x + 740, tc.y(3), "응답 헤더에 access-control-allow-origin이 없어요", lt(HDR), 3, 26))
 o.append(caption(tc.top + tc.h + 30, "서버는 메뉴를 보냈어요. 받은 답을 코드에 넘기지 않은 쪽은 브라우저예요", 4))
-W("why_log", o, "FastAPI를 켠 터미널을 보면 GET /menus 200 OK가 찍혀 있어요. 요청은 서버에 닿았고 서버는 메뉴를 돌려줬어요. 브라우저가 보낸 요청을 curl로 똑같이 보내 봐요. 브라우저는 fetch를 보낼 때 Origin 헤더에 지금 화면의 출처, http://localhost:5173을 적어서 보내요. -H로 같은 헤더를 붙였어요. 응답은 200이고 본문에 메뉴 네 개가 다 있어요. 헤더를 보면 access-control-allow-origin이라는 줄이 없어요. 브라우저는 이 줄을 보고 다른 출처의 화면에 답을 넘겨도 되는지 정해요. 이 줄이 없으니 받은 답을 버리고 fetch를 실패로 끝냈어요. curl은 브라우저가 아니라서 이 검사를 하지 않고 다 보여 줘요." + CURLN)
+W("why_log", o, "FastAPI를 켠 터미널을 보면 GET /menus 200이 찍혀 있어요. 요청은 서버에 닿았고 서버는 메뉴를 돌려줬어요. 브라우저가 보낸 요청을 curl로 똑같이 보내 봐요. 브라우저는 fetch를 보낼 때 Origin 헤더에 지금 화면의 출처, http://localhost:5173을 적어서 보내요. -H로 같은 헤더를 붙였어요. 응답은 200이고 본문에 메뉴 네 개가 다 있어요. 헤더를 보면 access-control-allow-origin이라는 줄이 없어요. 브라우저는 이 줄을 보고 다른 출처의 화면에 답을 넘겨도 되는지 정해요. 이 줄이 없으니 받은 답을 버리고 fetch를 실패로 끝냈어요. curl은 브라우저가 아니라서 이 검사를 하지 않고 다 보여 줘요." + CURLN)
 
 # =====================================================================================================================
 # Part 2: the big picture
@@ -198,7 +198,7 @@ o.append(small_label(1626, tc.top + tc.h + 32, "Vite가 대신", MID, 2, 24))
 o.append(st.box(3, 0, "GET /menus", REQ))
 o.append(tag(st.xs(0, st.lines[0][1]) + 30, st.y(0), "/api가 떨어진 주소", lt(REQ), 3, 26))
 o.append(caption(st.top + st.h + 36, "브라우저는 5173번하고만 얘기해서, 고칠 서버 코드가 없어요", 4))
-W("proxy_curl", o, "MenuList.tsx의 fetch 주소를 /api/menus로 바꾸고, 브라우저가 보낼 요청을 curl로 똑같이 보내 봐요. 5173번에 /api/menus를 물었는데 FastAPI의 메뉴 네 개가 와요. FastAPI 터미널에는 GET /menus 200 OK가 찍혀요. /api가 떨어진 주소예요. Vite가 rewrite대로 고쳐서 넘긴 거예요. 브라우저를 새로고침하면 데이터베이스의 메뉴 네 장이 그려져요. 브라우저는 처음부터 끝까지 5173번하고만 얘기해서 CORS 검사가 없어요. 그래서 이 길은 서버 코드를 바꾸지 않아요. 터미널에서는 응답 JSON이 한 줄로 길어서 창 끝에서 다음 줄로 넘어가요." + CURLN + VITEN)
+W("proxy_curl", o, "MenuList.tsx의 fetch 주소를 /api/menus로 바꾸고, 브라우저가 보낼 요청을 curl로 똑같이 보내 봐요. 5173번에 /api/menus를 물었는데 FastAPI의 메뉴 네 개가 와요. FastAPI 터미널에는 GET /menus 200이 찍혀요. /api가 떨어진 주소예요. Vite가 rewrite대로 고쳐서 넘긴 거예요. 브라우저를 새로고침하면 데이터베이스의 메뉴 네 장이 그려져요. 데이터베이스의 메뉴에는 category가 없어서 커피, 차, 디저트 버튼을 누르면 0개로 보여요. 오늘은 전체로 두고 봐요. 브라우저는 처음부터 끝까지 5173번하고만 얘기해서 CORS 검사가 없어요. 그래서 이 길은 서버 코드를 바꾸지 않아요. 터미널에서는 응답 JSON이 한 줄로 길어서 창 끝에서 다음 줄로 넘어가요." + CURLN + VITEN)
 
 # =====================================================================================================================
 # Part 4: CORSMiddleware

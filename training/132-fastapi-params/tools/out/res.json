@@ -36,69 +36,70 @@
      " 🌐 Server started at http://127.0.0.1:8000",
      "    Documentation at http://127.0.0.1:8000/docs",
      "  Logs:",
-     "INFO:     Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
-     "INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
-     "INFO:     Started reloader process [18338] using WatchFiles",
-     "INFO:     Started server process [18352]",
-     "INFO:     Waiting for application startup.",
-     "INFO:     Application startup complete."
+     " ▕  Will watch for changes in these directories:",
+     "    ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [54404] using WatchFiles",
+     " ▕  Started server process [54613]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
     ]
    },
    {
     "cmd": "curl localhost:8000/menus/1",
     "out": "{\"detail\":\"Not Found\"}",
     "server": [
-     "INFO:     127.0.0.1:37820 - \"GET /menus/1 HTTP/1.1\" 404 Not Found"
+     " ▕  127.0.0.1:49647 - \"GET /menus/1 HTTP/1.1\" 404"
     ]
    },
    {
     "code": "why",
     "server": [
-     "WARNING:  WatchFiles detected changes in 'main.py'. Reloading...",
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [18352]",
-     "INFO:     Started server process [18357]",
-     "INFO:     Waiting for application startup.",
-     "INFO:     Application startup complete."
+     " ▕  WatchFiles detected changes in 'main.py'. Reloading...",
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [54613]",
+     " ▕  Started server process [54786]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
     ]
    },
    {
     "cmd": "curl localhost:8000/menus/1",
     "out": "{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false}",
     "server": [
-     "INFO:     127.0.0.1:37830 - \"GET /menus/1 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:49717 - \"GET /menus/1 HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl localhost:8000/menus/2",
     "out": "{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true}",
     "server": [
-     "INFO:     127.0.0.1:37832 - \"GET /menus/2 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:49721 - \"GET /menus/2 HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl localhost:8000/menus/3",
     "out": "{\"detail\":\"Not Found\"}",
     "server": [
-     "INFO:     127.0.0.1:37842 - \"GET /menus/3 HTTP/1.1\" 404 Not Found"
+     " ▕  127.0.0.1:49745 - \"GET /menus/3 HTTP/1.1\" 404"
     ]
    },
    {
     "cmd": "curl -i localhost:8000/menus/3",
     "out": "HTTP/1.1 404 Not Found\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:16:36 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 22\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":\"Not Found\"}",
     "server": [
-     "INFO:     127.0.0.1:37852 - \"GET /menus/3 HTTP/1.1\" 404 Not Found"
+     " ▕  127.0.0.1:49754 - \"GET /menus/3 HTTP/1.1\" 404"
     ]
    },
    {
     "stopped": [
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [18357]",
-     "INFO:     Stopping reloader process [18338]"
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [54786]",
+     " ▕  Stopping reloader process [54404]"
     ]
    }
   ],
@@ -114,12 +115,13 @@
      " 🌐 Server started at http://127.0.0.1:8000",
      "    Documentation at http://127.0.0.1:8000/docs",
      "  Logs:",
-     "INFO:     Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
-     "INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
-     "INFO:     Started reloader process [18382] using WatchFiles",
-     "INFO:     Started server process [18384]",
-     "INFO:     Waiting for application startup.",
-     "INFO:     Application startup complete."
+     " ▕  Will watch for changes in these directories:",
+     "    ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [55039] using WatchFiles",
+     " ▕  Started server process [55188]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
     ]
    },
    {
@@ -127,7 +129,7 @@
     "out": "{\"message\":\"3번 메뉴는 없어요\"}",
     "server": [
      "menu_id: 3 <class 'str'>",
-     "INFO:     127.0.0.1:37622 - \"GET /menus/3 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:49872 - \"GET /menus/3 HTTP/1.1\" 200"
     ]
    },
    {
@@ -135,20 +137,20 @@
     "out": "{\"message\":\"1번 메뉴는 없어요\"}",
     "server": [
      "menu_id: 1 <class 'str'>",
-     "INFO:     127.0.0.1:37626 - \"GET /menus/1 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:49881 - \"GET /menus/1 HTTP/1.1\" 200"
     ]
    },
    {
     "code": "int_print",
     "server": [
-     "WARNING:  WatchFiles detected changes in 'main.py'. Reloading...",
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [18384]",
-     "INFO:     Started server process [18395]",
-     "INFO:     Waiting for application startup.",
-     "INFO:     Application startup complete."
+     " ▕  WatchFiles detected changes in 'main.py'. Reloading...",
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [55188]",
+     " ▕  Started server process [55360]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
     ]
    },
    {
@@ -156,7 +158,7 @@
     "out": "{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false}",
     "server": [
      "menu_id: 3 <class 'int'>",
-     "INFO:     127.0.0.1:37638 - \"GET /menus/3 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:49960 - \"GET /menus/3 HTTP/1.1\" 200"
     ]
    },
    {
@@ -164,71 +166,71 @@
     "out": "{\"message\":\"9번 메뉴는 없어요\"}",
     "server": [
      "menu_id: 9 <class 'int'>",
-     "INFO:     127.0.0.1:37654 - \"GET /menus/9 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:49974 - \"GET /menus/9 HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl localhost:8000/menus/abc",
     "out": "{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"path\",\"menu_id\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"abc\"}]}",
     "server": [
-     "INFO:     127.0.0.1:37664 - \"GET /menus/abc HTTP/1.1\" 422 Unprocessable Content"
+     " ▕  127.0.0.1:49987 - \"GET /menus/abc HTTP/1.1\" 422"
     ]
    },
    {
     "code": "path",
     "server": [
-     "WARNING:  WatchFiles detected changes in 'main.py'. Reloading...",
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [18395]",
-     "INFO:     Started server process [18404]",
-     "INFO:     Waiting for application startup.",
-     "INFO:     Application startup complete."
+     " ▕  WatchFiles detected changes in 'main.py'. Reloading...",
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [55360]",
+     " ▕  Started server process [55602]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
     ]
    },
    {
     "cmd": "curl localhost:8000/menus/3",
     "out": "{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false}",
     "server": [
-     "INFO:     127.0.0.1:37680 - \"GET /menus/3 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:50022 - \"GET /menus/3 HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl -i localhost:8000/menus/9",
     "out": "HTTP/1.1 200 OK\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:16:43 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 38\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"message\":\"9번 메뉴는 없어요\"}",
     "server": [
-     "INFO:     127.0.0.1:37694 - \"GET /menus/9 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:50037 - \"GET /menus/9 HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl -i localhost:8000/menus/abc",
     "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:16:44 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 152\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"path\",\"menu_id\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"abc\"}]}",
     "server": [
-     "INFO:     127.0.0.1:37698 - \"GET /menus/abc HTTP/1.1\" 422 Unprocessable Content"
+     " ▕  127.0.0.1:50048 - \"GET /menus/abc HTTP/1.1\" 422"
     ]
    },
    {
     "cmd": "curl localhost:8000/menus/abc",
     "out": "{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"path\",\"menu_id\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"abc\"}]}",
     "server": [
-     "INFO:     127.0.0.1:37714 - \"GET /menus/abc HTTP/1.1\" 422 Unprocessable Content"
+     " ▕  127.0.0.1:50056 - \"GET /menus/abc HTTP/1.1\" 422"
     ]
    },
    {
     "cmd": "curl -i localhost:8000/menus/2.5",
     "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:16:45 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 152\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"path\",\"menu_id\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"2.5\"}]}",
     "server": [
-     "INFO:     127.0.0.1:37730 - \"GET /menus/2.5 HTTP/1.1\" 422 Unprocessable Content"
+     " ▕  127.0.0.1:50063 - \"GET /menus/2.5 HTTP/1.1\" 422"
     ]
    },
    {
     "stopped": [
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [18404]",
-     "INFO:     Stopping reloader process [18382]"
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [55602]",
+     " ▕  Stopping reloader process [55039]"
     ]
    }
   ],
@@ -244,173 +246,174 @@
      " 🌐 Server started at http://127.0.0.1:8000",
      "    Documentation at http://127.0.0.1:8000/docs",
      "  Logs:",
-     "INFO:     Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
-     "INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
-     "INFO:     Started reloader process [18508] using WatchFiles",
-     "INFO:     Started server process [18510]",
-     "INFO:     Waiting for application startup.",
-     "INFO:     Application startup complete."
+     " ▕  Will watch for changes in these directories:",
+     "    ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [55997] using WatchFiles",
+     " ▕  Started server process [56180]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
     ]
    },
    {
     "code": "s132",
     "server": [
-     "WARNING:  WatchFiles detected changes in 'main.py'. Reloading...",
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [18510]",
-     "INFO:     Started server process [18512]",
-     "INFO:     Waiting for application startup.",
-     "INFO:     Application startup complete."
+     " ▕  WatchFiles detected changes in 'main.py'. Reloading...",
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [56180]",
+     " ▕  Started server process [56333]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
     ]
    },
    {
     "cmd": "curl localhost:8000/menus",
     "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
     "server": [
-     "INFO:     127.0.0.1:40224 - \"GET /menus HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:50237 - \"GET /menus HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl \"localhost:8000/menus?maxPrice=5000\"",
     "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
     "server": [
-     "INFO:     127.0.0.1:40236 - \"GET /menus?maxPrice=5000 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:50248 - \"GET /menus?maxPrice=5000 HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl \"localhost:8000/menus?maxPrice=4500\"",
     "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false}]",
     "server": [
-     "INFO:     127.0.0.1:40248 - \"GET /menus?maxPrice=4500 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:50259 - \"GET /menus?maxPrice=4500 HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl -i \"localhost:8000/menus?maxPrice=abc\"",
     "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:16:49 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 154\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"query\",\"maxPrice\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"abc\"}]}",
     "server": [
-     "INFO:     127.0.0.1:40250 - \"GET /menus?maxPrice=abc HTTP/1.1\" 422 Unprocessable Content"
+     " ▕  127.0.0.1:50271 - \"GET /menus?maxPrice=abc HTTP/1.1\" 422"
     ]
    },
    {
     "cmd": "curl \"localhost:8000/menus?maxPrice=abc\"",
     "out": "{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"query\",\"maxPrice\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"abc\"}]}",
     "server": [
-     "INFO:     127.0.0.1:40256 - \"GET /menus?maxPrice=abc HTTP/1.1\" 422 Unprocessable Content"
+     " ▕  127.0.0.1:50285 - \"GET /menus?maxPrice=abc HTTP/1.1\" 422"
     ]
    },
    {
     "cmd": "curl \"localhost:8000/menus?maxprice=5000\"",
     "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
     "server": [
-     "INFO:     127.0.0.1:40268 - \"GET /menus?maxprice=5000 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:50302 - \"GET /menus?maxprice=5000 HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl \"localhost:8000/menus/3?maxPrice=5000\"",
     "out": "{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false}",
     "server": [
-     "INFO:     127.0.0.1:40276 - \"GET /menus/3?maxPrice=5000 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:50310 - \"GET /menus/3?maxPrice=5000 HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl localhost:8000/menus/4",
     "out": "{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}",
     "server": [
-     "INFO:     127.0.0.1:40278 - \"GET /menus/4 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:50319 - \"GET /menus/4 HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl \"localhost:8000/menus?maxPrice=5000&maxPrice=4500\"",
     "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false}]",
     "server": [
-     "INFO:     127.0.0.1:40292 - \"GET /menus?maxPrice=5000&maxPrice=4500 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:50347 - \"GET /menus?maxPrice=5000&maxPrice=4500 HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl -i localhost:8000/menus/",
     "out": "HTTP/1.1 307 Temporary Redirect\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:16:52 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 0\r\n\u001b[1mlocation\u001b[0m: \u001b]8;;http://localhost:8000/menus\u001b\\http://localhost:8000/menus\r\n\u001b]8;;\u001b\\\r",
     "server": [
-     "INFO:     127.0.0.1:40300 - \"GET /menus/ HTTP/1.1\" 307 Temporary Redirect"
+     " ▕  127.0.0.1:50468 - \"GET /menus/ HTTP/1.1\" 307"
     ]
    },
    {
     "cmd": "curl localhost:8000/menus/",
     "out": "",
     "server": [
-     "INFO:     127.0.0.1:40316 - \"GET /menus/ HTTP/1.1\" 307 Temporary Redirect"
+     " ▕  127.0.0.1:50476 - \"GET /menus/ HTTP/1.1\" 307"
     ]
    },
    {
     "cmd": "curl -L localhost:8000/menus/",
     "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
     "server": [
-     "INFO:     127.0.0.1:40324 - \"GET /menus/ HTTP/1.1\" 307 Temporary Redirect",
-     "INFO:     127.0.0.1:40324 - \"GET /menus HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:50491 - \"GET /menus/ HTTP/1.1\" 307",
+     " ▕  127.0.0.1:50491 - \"GET /menus HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl -i localhost:8000/menus/9",
     "out": "HTTP/1.1 200 OK\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:16:53 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 38\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"message\":\"9번 메뉴는 없어요\"}",
     "server": [
-     "INFO:     127.0.0.1:40330 - \"GET /menus/9 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:50500 - \"GET /menus/9 HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl -i localhost:8000/menus/2",
     "out": "HTTP/1.1 200 OK\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:16:54 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 52\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true}",
     "server": [
-     "INFO:     127.0.0.1:40332 - \"GET /menus/2 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:50509 - \"GET /menus/2 HTTP/1.1\" 200"
     ]
    },
    {
     "cmd": "curl \"localhost:8000/menus?maxPrice=0\"",
     "out": "[]",
     "server": [
-     "INFO:     127.0.0.1:40344 - \"GET /menus?maxPrice=0 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:50521 - \"GET /menus?maxPrice=0 HTTP/1.1\" 200"
     ]
    },
    {
     "code": "falsy",
     "server": [
-     "WARNING:  WatchFiles detected changes in 'main.py'. Reloading...",
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [18512]",
-     "INFO:     Started server process [18566]",
-     "INFO:     Waiting for application startup.",
-     "INFO:     Application startup complete."
+     " ▕  WatchFiles detected changes in 'main.py'. Reloading...",
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [56333]",
+     " ▕  Started server process [57168]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
     ]
    },
    {
     "cmd": "curl \"localhost:8000/menus?maxPrice=0\"",
     "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
     "server": [
-     "INFO:     127.0.0.1:40356 - \"GET /menus?maxPrice=0 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:50587 - \"GET /menus?maxPrice=0 HTTP/1.1\" 200"
     ]
    },
    {
     "code": "s132",
     "server": [
-     "WARNING:  WatchFiles detected changes in 'main.py'. Reloading...",
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [18566]",
-     "INFO:     Started server process [18574]",
-     "INFO:     Waiting for application startup.",
-     "INFO:     Application startup complete."
+     " ▕  WatchFiles detected changes in 'main.py'. Reloading...",
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [57168]",
+     " ▕  Started server process [57418]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
     ]
    },
    {
     "stopped": [
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [18574]",
-     "INFO:     Stopping reloader process [18508]"
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [57418]",
+     " ▕  Stopping reloader process [55997]"
     ]
    }
   ],
@@ -426,62 +429,63 @@
      " 🌐 Server started at http://127.0.0.1:8000",
      "    Documentation at http://127.0.0.1:8000/docs",
      "  Logs:",
-     "INFO:     Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
-     "INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
-     "INFO:     Started reloader process [18582] using WatchFiles",
-     "INFO:     Started server process [18584]",
-     "INFO:     Waiting for application startup.",
-     "INFO:     Application startup complete."
+     " ▕  Will watch for changes in these directories:",
+     "    ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [58367] using WatchFiles",
+     " ▕  Started server process [58777]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
     ]
    },
    {
     "cmd": "curl -i localhost:8000/menus",
     "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:17:00 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 94\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"maxPrice\"],\"msg\":\"Field required\",\"input\":null}]}",
     "server": [
-     "INFO:     127.0.0.1:60034 - \"GET /menus HTTP/1.1\" 422 Unprocessable Content"
+     " ▕  127.0.0.1:50829 - \"GET /menus HTTP/1.1\" 422"
     ]
    },
    {
     "cmd": "curl localhost:8000/menus",
     "out": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"maxPrice\"],\"msg\":\"Field required\",\"input\":null}]}",
     "server": [
-     "INFO:     127.0.0.1:60044 - \"GET /menus HTTP/1.1\" 422 Unprocessable Content"
+     " ▕  127.0.0.1:50838 - \"GET /menus HTTP/1.1\" 422"
     ]
    },
    {
     "cmd": "curl \"localhost:8000/menus?maxPrice=5000\"",
     "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
     "server": [
-     "INFO:     127.0.0.1:60046 - \"GET /menus?maxPrice=5000 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:50842 - \"GET /menus?maxPrice=5000 HTTP/1.1\" 200"
     ]
    },
    {
     "code": "s132",
     "server": [
-     "WARNING:  WatchFiles detected changes in 'main.py'. Reloading...",
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [18584]",
-     "INFO:     Started server process [18593]",
-     "INFO:     Waiting for application startup.",
-     "INFO:     Application startup complete."
+     " ▕  WatchFiles detected changes in 'main.py'. Reloading...",
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [58777]",
+     " ▕  Started server process [59235]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
     ]
    },
    {
     "cmd": "curl localhost:8000/menus",
     "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
     "server": [
-     "INFO:     127.0.0.1:60056 - \"GET /menus HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:50899 - \"GET /menus HTTP/1.1\" 200"
     ]
    },
    {
     "stopped": [
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [18593]",
-     "INFO:     Stopping reloader process [18582]"
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [59235]",
+     " ▕  Stopping reloader process [58367]"
     ]
    }
   ],
@@ -497,62 +501,63 @@
      " 🌐 Server started at http://127.0.0.1:8000",
      "    Documentation at http://127.0.0.1:8000/docs",
      "  Logs:",
-     "INFO:     Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
-     "INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
-     "INFO:     Started reloader process [18612] using WatchFiles",
-     "INFO:     Started server process [18614]",
-     "INFO:     Waiting for application startup.",
-     "INFO:     Application startup complete."
+     " ▕  Will watch for changes in these directories:",
+     "    ['/Users/haneul/cafe-api']",
+     " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+     " ▕  Started reloader process [59547] using WatchFiles",
+     " ▕  Started server process [59744]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
     ]
    },
    {
     "cmd": "curl -i localhost:8000/menus/3",
     "out": "HTTP/1.1 422 Unprocessable Content\r\n\u001b[1mdate\u001b[0m: Mon, 21 Dec 2026 06:17:04 GMT\r\n\u001b[1mserver\u001b[0m: uvicorn\r\n\u001b[1mcontent-length\u001b[0m: 93\r\n\u001b[1mcontent-type\u001b[0m: application/json\r\n\r\n{\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"menu_id\"],\"msg\":\"Field required\",\"input\":null}]}",
     "server": [
-     "INFO:     127.0.0.1:60094 - \"GET /menus/3 HTTP/1.1\" 422 Unprocessable Content"
+     " ▕  127.0.0.1:51006 - \"GET /menus/3 HTTP/1.1\" 422"
     ]
    },
    {
     "cmd": "curl localhost:8000/menus/3",
     "out": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"menu_id\"],\"msg\":\"Field required\",\"input\":null}]}",
     "server": [
-     "INFO:     127.0.0.1:60110 - \"GET /menus/3 HTTP/1.1\" 422 Unprocessable Content"
+     " ▕  127.0.0.1:51013 - \"GET /menus/3 HTTP/1.1\" 422"
     ]
    },
    {
     "cmd": "curl \"localhost:8000/menus/3?menu_id=3\"",
     "out": "{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false}",
     "server": [
-     "INFO:     127.0.0.1:60112 - \"GET /menus/3?menu_id=3 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:51017 - \"GET /menus/3?menu_id=3 HTTP/1.1\" 200"
     ]
    },
    {
     "code": "s132",
     "server": [
-     "WARNING:  WatchFiles detected changes in 'main.py'. Reloading...",
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [18614]",
-     "INFO:     Started server process [18626]",
-     "INFO:     Waiting for application startup.",
-     "INFO:     Application startup complete."
+     " ▕  WatchFiles detected changes in 'main.py'. Reloading...",
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [59744]",
+     " ▕  Started server process [60237]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
     ]
    },
    {
     "cmd": "curl localhost:8000/menus/3",
     "out": "{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false}",
     "server": [
-     "INFO:     127.0.0.1:60120 - \"GET /menus/3 HTTP/1.1\" 200 OK"
+     " ▕  127.0.0.1:51072 - \"GET /menus/3 HTTP/1.1\" 200"
     ]
    },
    {
     "stopped": [
-     "INFO:     Shutting down",
-     "INFO:     Waiting for application shutdown.",
-     "INFO:     Application shutdown complete.",
-     "INFO:     Finished server process [18626]",
-     "INFO:     Stopping reloader process [18612]"
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [60237]",
+     " ▕  Stopping reloader process [59547]"
     ]
    }
   ],
@@ -568,7 +573,7 @@
     }
    ],
    "server": [
-    "INFO:     127.0.0.1:54178 - \"GET /menus?maxPrice=5000 HTTP/1.1\" 200 OK"
+    " ▕  127.0.0.1:51154 - \"GET /menus?maxPrice=5000 HTTP/1.1\" 200"
    ]
   }
  },

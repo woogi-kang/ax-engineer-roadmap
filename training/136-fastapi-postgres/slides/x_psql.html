@@ -8,5 +8,5 @@
 <p data-build-in="fade order 3" style="position:absolute;left:563px;top:735px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:24px;font-weight:700;line-height:1.45;color:#E0A872">← API에서는 "menuId"</p>
 <p data-build-in="fade order 4" style="position:absolute;left:534px;top:807px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:24px;font-weight:700;line-height:1.45;color:#7EE787">← 5번 메뉴 = 유자차</p>
 <p data-build-in="rise order 5" style="position:absolute;left:96px;top:926px;width:1728px;font-size:28px;line-height:1.45;font-weight:700;color:#4A5262;word-break:keep-all">API로 넣은 줄을 psql에서, psql로 고친 줄을 API에서 볼 수 있어요. 같은 표를 보고 있으니까요</p>
-<aside>다른 터미널에서 psql로 같은 표를 열어 봐요. API로 등록한 유자차가 5번 줄에 있고, 주문 표에는 5번 메뉴를 한 잔 주문한 줄이 있어요. 이름만 SQL 이름 menu_id와 sold_out이에요. 반대로 psql에서 UPDATE로 값을 바꾸면 API로 받을 때도 바뀐 값이 와요. 서버와 psql이 같은 데이터베이스를 보고 있어서예요. 데이터가 이상할 때 psql로 표를 직접 보는 습관을 들여요. psql 출력은 PostgreSQL 16 로컬 서버에서 psql 16으로 실제로 실행한 결과이고, 수강생이 칠 docker exec 명령으로 바꿔 적었어요. postgres:18도 같은 모양으로 찍혀요.</aside>
+<aside>다른 터미널에서 psql로 같은 표를 열어 봐요. API로 등록한 유자차가 5번 줄에 있고, 주문 표에는 5번 메뉴를 한 잔 주문한 줄이 있어요. 이름만 SQL 이름 menu_id와 sold_out이에요. 반대로 psql에서 UPDATE로 값을 바꾸면 API로 받을 때도 바뀐 값이 와요. 서버와 psql이 같은 데이터베이스를 보고 있어서예요. 데이터가 이상할 때 psql로 표를 직접 보는 습관을 들여요. psql 출력은 postgres:18 컨테이너(PostgreSQL 18.6)에서 docker exec으로 실제로 실행한 결과예요.</aside>
 </section>
