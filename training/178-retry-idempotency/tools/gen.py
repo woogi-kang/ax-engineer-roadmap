@@ -923,7 +923,7 @@ tr = [("null value in column \"idem_key\"", "save.py가 옛 코드예요", "고�
 o += [lab(L, 212, "보이는 것", GRAY, 26), lab(L + 770, 212, "까닭", GRAY, 26), lab(L + 1260, 212, "할 일", GRAY, 26)]
 data = [[(f'<span style="font-size:32px;font-weight:700;color:{INK}">{e(q_)}</span>' if ord(q_[0]) > 0x1100 else m(q_, RED, 28)), e(a_), e(c_)] for q_, a_, c_ in tr]
 o += rows(L, 260, 1728, data, [(0, 760, ""), (770, 480, f"font-size:30px;color:{SUB}"), (1260, 468, f"font-size:30px;font-weight:700;color:{INK}")], 112, order_of=lambda i: 1, at_of=lambda i: DELAY(i * 100), kind="rise")
-W("trouble", o, "막혔을 때 화면에 나온 글을 왼쪽 칸에서 찾아요. 첫 줄은 서버 터미널에 나오고, 손님 쪽에는 500과 저장하다가 오류가 났다는 글만 보여요. 서버는 켤 때 save.py를 읽으니까 고친 뒤에는 꼭 껐다 켜요. 셋째 줄은 오류 글이 없어서 찾기 어려워요. 서버 터미널에 다른 주문 번호가 두 번 찍히면 키부터 봐요. 마지막 줄은 고장이 아니에요. 앞 창이 끝나기를 기다리는 거예요.", ("trouble", "정리"))
+W("trouble", o, "막혔을 때 화면에 나온 글을 왼쪽 칸에서 찾아요. 첫 줄은 서버 터미널에 나오고, 손님 쪽에는 500과 저장하다가 오류가 났다는 글만 보여요. 서버는 켤 때 save.py를 읽으니까 고친 뒤에는 꼭 껐다 켜요. 셋째 줄은 오류 글이 없어서 찾기 어려워요. 서버 터미널에 다른 주문 번호가 두 번 찍히면 키부터 봐요. 다섯째 줄의 글은 Windows에서는 안 나오고 서버가 그냥 켜져요. 주문을 보내도 새 서버 터미널이 조용하면, 먼저 켠 서버를 찾아 꺼요. 마지막 줄은 고장이 아니에요. 앞 창이 끝나기를 기다리는 거예요.", ("trouble", "정리"))
 
 o = [f'<section id="cheatsheet" data-transition="fade" style="background:{BG};color:{INK};font-family:{SANS};font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:{L}px;top:72px;font-size:60px;font-weight:700;line-height:1.15;color:{INK}">한 장 요약</h2>']

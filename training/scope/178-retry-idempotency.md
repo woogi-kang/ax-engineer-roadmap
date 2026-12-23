@@ -53,4 +53,4 @@
 - 기다리는 시간을 늘리고 흔드는 방법은 AWS Builders' Library의 "Timeouts, retries, and backoff with jitter"와 AWS Architecture Blog의 "Exponential Backoff And Jitter"를 읽었어요. 키를 얼마나 두는지는 Stripe API 문서를 예로 들었어요.
 - 해설을 빈 폴더에서 그대로 따라 하는 검사는 Python 3.14.1과 3.15.3에서 했어요.
 - 실습 칸은 SQL, 파이썬, 터미널 재생을 섞어요. 칸마다 종류를 다르게 적을 수 있게 사이트의 실습 칸을 조금 고쳤어요.
-- Windows Git Bash와 `postgres:18` 컨테이너에서는 돌려 보지 못했어요.
+- Windows는 2026-12-23에 영어 Windows Server 2025의 Git Bash와 PostgreSQL 17로 돌렸어요. 한국어 Windows와 `postgres:18` 컨테이너에서는 돌려 보지 못했어요.
