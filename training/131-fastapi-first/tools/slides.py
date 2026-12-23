@@ -225,7 +225,7 @@ for k, (pkg, what, c) in enumerate(KEEP):
     i = 5 + k
     o.append(tag(ta.x + 720, ta.y(i), what, lt(c), 2, 26))
 o.append(caption(ta.top + ta.h + 30, f"FastAPI 하나를 넣으면, FastAPI가 쓰는 패키지까지 {len(plus)}개가 같이 들어와요", 3))
-W("add", o, f"큰따옴표로 감싼 이름으로 설치해요. uv가 Python 3.15.3으로 .venv 가상환경을 만들고, 필요한 패키지를 찾아 {len(plus)}개를 설치해요. 목록은 길어서 오늘 볼 여섯 줄만 남겼어요. fastapi는 주소와 함수를 잇는 틀이에요. fastapi-cli는 곧 쓸 fastapi dev 명령이에요. uvicorn은 8000번에서 요청을 받는 서버 프로그램이에요. pydantic은 5강에서 손님이 보낸 값을 검사할 때 써요. starlette은 FastAPI가 밑바탕으로 쓰는 패키지이고, watchfiles는 파일을 저장하면 서버를 다시 켜 주는 일을 해요. 다 standard 묶음 덕분에 같이 들어온 거예요. 쓴 버전은 FastAPI 0.168.3, fastapi-cli 0.0.34, Uvicorn 0.58.0, Starlette 1.11.2, Pydantic 2.14.4예요. 이 화면은 받아 둔 캐시가 있어서 1초 안에 끝났어요. 처음 설치할 때는 내려받는 시간이 더 걸려요." + UVN)
+W("add", o, f"큰따옴표로 감싼 이름으로 설치해요. uv가 Python 3.15.3으로 .venv 가상환경을 만들고, 필요한 패키지를 찾아 {len(plus)}개를 설치해요. 목록은 길어서 오늘 볼 여섯 줄만 남겼어요. fastapi는 주소와 함수를 잇는 틀이에요. fastapi-cli는 곧 쓸 fastapi dev 명령이에요. uvicorn은 8000번에서 요청을 받는 서버 프로그램이에요. pydantic은 5강에서 손님이 보낸 값을 검사할 때 써요. starlette은 FastAPI가 밑바탕으로 쓰는 패키지이고, watchfiles는 파일을 저장하면 서버를 다시 켜 주는 일을 해요. fastapi-cli, uvicorn, watchfiles는 standard 묶음 덕분에 들어왔고, pydantic과 starlette은 묶음 없이 fastapi만 설치해도 같이 들어와요. 쓴 버전은 FastAPI 0.168.3, fastapi-cli 0.0.34, Uvicorn 0.58.0, Starlette 1.11.2, Pydantic 2.14.4예요. 이 화면은 받아 둔 캐시가 있어서 1초 안에 끝났어요. 처음 설치할 때는 내려받는 시간이 더 걸려요." + UVN)
 
 # pyproject.toml and uv.lock
 o = [sec("pyproject")] + H(P2, "pyproject.toml에 한 줄이 생기고, uv.lock에 버전이 적혀요")
@@ -322,7 +322,8 @@ o.append(ts.box(3, 1, '"GET / HTTP/1.1"', REQ))
 o.append(ts.box(3, 1, "200", SRV, nth=0 if srows[1][1].count("200") == 1 else 1))
 o.append(tag(ts.xs(1, srows[1][1]) + 40, ts.y(1), "받은 요청과 돌려준 번호", lt(SUB), 3, 28))
 o.append(caption(ts.top + ts.h + 40, "서버 터미널은 켜 둔 채로 두고, 손님 역할은 VS Code에서 터미널을 하나 더 열어서 해요", 4, size=28))
-W("first_curl", o, "서버를 켠 터미널은 요청을 기다리느라 다른 명령을 받지 않아요. VS Code 터미널 창의 + 버튼으로 터미널을 하나 더 열어 손님 역할을 해요. curl localhost:8000/을 치면 home 함수가 return한 딕셔너리가 JSON으로 와요. 서버 터미널에는 한 줄이 새로 찍혀요. 따옴표 안의 GET / HTTP/1.1은 받은 요청이고, 끝의 200은 잘 처리했다는 상태 코드예요. 2강에서 연습 서버 터미널에 쌓이던 줄과 같은 역할이에요. 요청을 보낼 때마다 이렇게 한 줄씩 쌓여요." + CURLN)
+o.append(caption(ts.top + ts.h + 96, "Mac에서는 본문 끝에 %가 붙어 보여요. 줄바꿈 없이 끝났다는 zsh의 표시이고, 응답에는 없는 글자예요", 4, size=28))
+W("first_curl", o, "서버를 켠 터미널은 요청을 기다리느라 다른 명령을 받지 않아요. VS Code 터미널 창의 + 버튼으로 터미널을 하나 더 열어 손님 역할을 해요. curl localhost:8000/을 치면 home 함수가 return한 딕셔너리가 JSON으로 와요. Mac의 zsh에서는 본문 바로 뒤에 색이 뒤집힌 %가 하나 붙어 보여요. FastAPI는 본문 끝에 줄바꿈을 넣지 않고, zsh는 줄바꿈 없이 끝난 출력 뒤에 이 표시를 붙여요. 응답에 든 글자가 아니에요. 서버 터미널에는 한 줄이 새로 찍혀요. 따옴표 안의 GET / HTTP/1.1은 받은 요청이고, 끝의 200은 잘 처리했다는 상태 코드예요. 2강에서 연습 서버 터미널에 쌓이던 줄과 같은 역할이에요. 요청을 보낼 때마다 이렇게 한 줄씩 쌓여요." + CURLN)
 
 # Ctrl+C
 o = [sec("stop")] + H(P3, "서버는 서버 터미널에서 Ctrl+C로 꺼요")

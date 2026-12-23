@@ -1,0 +1,312 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "131-fastapi-first/tools/out/res.json(tools/demo.py로 실제 실행한 화면). 파이썬 칸은 맞는 답을 파이썬 3.14로 실행한 출력이에요.",
+ "cells": [
+  {
+   "id": "files",
+   "kind": "replay",
+   "page": 3,
+   "part": "1 · 왜 API 서버인가요",
+   "title": "파일을 주는 서버에 주문 보내기",
+   "steps": [
+    {
+     "cmd": "curl localhost:8000/api/menus.json",
+     "out": [
+      "[",
+      "  { \"id\": 1, \"name\": \"아메리카노\", \"price\": 4500, \"soldOut\": false },",
+      "  { \"id\": 2, \"name\": \"라떼\", \"price\": 5000, \"soldOut\": true },",
+      "  { \"id\": 3, \"name\": \"모카\", \"price\": 5500, \"soldOut\": false },",
+      "  { \"id\": 4, \"name\": \"녹차\", \"price\": 4800, \"soldOut\": false }",
+      "]"
+     ],
+     "cwd": "~",
+     "note": "React 13강의 http.server예요. 폴더에 있는 파일은 그대로 줘요."
+    },
+    {
+     "cmd": "curl -i -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}'",
+     "out": [
+      "HTTP/1.0 501 Unsupported method ('POST')",
+      "Server: SimpleHTTP Python/3.15.3",
+      "Date: Mon, 21 Dec 2026 06:26:35 GMT",
+      "Connection: close",
+      "Content-Type: text/html;charset=utf-8",
+      "Content-Length: 482"
+     ],
+     "cwd": "~",
+     "note": "주문은 받을 줄 몰라요. 아래에 이어지는 HTML 본문은 줄였어요."
+    }
+   ]
+  },
+  {
+   "id": "install",
+   "kind": "replay",
+   "page": 8,
+   "part": "2 · 프로젝트 만들기",
+   "title": "대괄호가 든 이름 설치하기",
+   "steps": [
+    {
+     "cmd": "uv init --no-package cafe-api",
+     "out": [
+      "Initialized project `cafe-api` at `/Users/haneul/cafe-api`"
+     ],
+     "cwd": "~"
+    },
+    {
+     "cmd": "cd cafe-api",
+     "out": [],
+     "cwd": "~"
+    },
+    {
+     "cmd": "uv add fastapi[standard]",
+     "out": [
+      "zsh: no matches found: fastapi[standard]"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "Mac의 zsh가 막았어요. uv는 실행되지도 않았어요. 따옴표로 감싸서 다시 쳐요."
+    },
+    {
+     "cmd": "uv add \"fastapi[standard]\"",
+     "out": [
+      "Using CPython 3.15.3",
+      "Creating virtual environment at: .venv",
+      "Resolved 62 packages in 395ms",
+      "Installed 59 packages in 18ms",
+      " + fastapi==0.168.3",
+      " + fastapi-cli==0.0.34",
+      " + uvicorn==0.58.0",
+      " + watchfiles==1.3.0"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "설치 목록 59줄 가운데 네 줄만 남겼어요."
+    },
+    {
+     "cmd": "cat pyproject.toml",
+     "out": [
+      "[project]",
+      "name = \"cafe-api\"",
+      "version = \"0.1.0\"",
+      "description = \"Add your description here\"",
+      "readme = \"README.md\"",
+      "requires-python = \">=3.15\"",
+      "dependencies = [",
+      "    \"fastapi[standard]>=0.168.3\",",
+      "]"
+     ],
+     "cwd": "~/cafe-api"
+    }
+   ]
+  },
+  {
+   "id": "dev",
+   "kind": "replay",
+   "page": 14,
+   "part": "3 · 가장 작은 서버",
+   "title": "서버를 켜고 첫 요청 보내기",
+   "steps": [
+    {
+     "cmd": "uv run fastapi dev",
+     "out": [
+      " ⚡️ Starting FastAPI in development mode",
+      "",
+      " 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)",
+      "",
+      " 💡 You can configure an entrypoint in pyproject.toml for this app with:",
+      "",
+      "    [tool.fastapi]",
+      "    entrypoint = \"main:app\"",
+      "",
+      " 🌐 Server started at http://127.0.0.1:8000",
+      "    Documentation at http://127.0.0.1:8000/docs",
+      "",
+      "  Logs:",
+      "",
+      " ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
+      " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+      " ▕  Started reloader process [21789] using WatchFiles",
+      " ▕  Started server process [21791]",
+      " ▕  Waiting for application startup.",
+      " ▕  Application startup complete."
+     ],
+     "cwd": "~/cafe-api",
+     "note": "여기까지 터미널 1이에요. 다음 명령은 터미널을 하나 더 열어서 쳐요."
+    },
+    {
+     "cmd": "curl localhost:8000/",
+     "out": [
+      "{\"message\":\"우리 카페 API예요\"}"
+     ],
+     "cwd": "~",
+     "note": "터미널 1에는 \"GET / HTTP/1.1\" 200 줄이 쌓여요."
+    },
+    {
+     "cmd": "curl -i localhost:8000/",
+     "out": [
+      "HTTP/1.1 200 OK",
+      "date: Mon, 21 Dec 2026 06:27:01 GMT",
+      "server: uvicorn",
+      "content-length: 37",
+      "content-type: application/json",
+      "",
+      "{\"message\":\"우리 카페 API예요\"}"
+     ],
+     "cwd": "~"
+    }
+   ]
+  },
+  {
+   "id": "json",
+   "kind": "python",
+   "chain": "json",
+   "page": 17,
+   "part": "4 · 메뉴 주소 더하기",
+   "title": "원하는 JSON이 나오게 파이썬 값 고치기",
+   "code": "import json\n\ncafe = {\n    \"name\": \"우리 카페\",\n    \"openNow\": \"true\",\n    \"holiday\": \"null\",\n    \"seats\": \"[2, 4, 4]\",\n}\n\nprint(json.dumps(cafe, ensure_ascii=False))",
+   "expect": [
+    "{\"name\": \"우리 카페\", \"openNow\": true, \"holiday\": null, \"seats\": [2, 4, 4]}"
+   ],
+   "diff": "고쳐 보는 칸이에요. 지금은 세 값이 모두 따옴표에 싸인 글자로 나가요. 앱이 참과 거짓, 빈 값, 목록으로 받도록 파이썬 값을 바꿔요. FastAPI는 `return`한 딕셔너리를 이렇게 바꿔 보내요."
+  },
+  {
+   "id": "log",
+   "kind": "python",
+   "chain": "log",
+   "page": 19,
+   "part": "5 · curl로 응답 읽기",
+   "title": "서버 로그에서 실패한 요청만 고르기",
+   "code": "logs = [\n    '127.0.0.1:50416 - \"GET /menus HTTP/1.1\" 200',\n    '127.0.0.1:50436 - \"GET /menus/2 HTTP/1.1\" 404',\n    '127.0.0.1:50450 - \"POST /menus HTTP/1.1\" 405',\n    '127.0.0.1:50458 - \"GET /menus?maxPrice=5000 HTTP/1.1\" 200',\n]\n\nfor line in logs:\n    parts = line.split('\"')\n    request = parts[1]\n    status = parts[2].strip()\n    if status != 200:\n        print(status, request)",
+   "expect": [
+    "404 GET /menus/2 HTTP/1.1",
+    "405 POST /menus HTTP/1.1"
+   ],
+   "diff": "고쳐 보는 칸이에요. 지금은 200인 줄도 나와요. `if` 줄을 고쳐 실패한 두 줄만 남겨요. `status`가 글자인지 숫자인지 보세요. 네 줄은 수업 서버가 실제로 남긴 로그예요."
+  },
+  {
+   "id": "route",
+   "kind": "python",
+   "chain": "route",
+   "page": 21,
+   "part": "5 · curl로 응답 읽기",
+   "title": "주소가 없을 때와 메서드가 없을 때 가르기",
+   "code": "routes = {\n    \"/\": {\"GET\": \"home\"},\n    \"/menus\": {\"GET\": \"read_menus\"},\n}\n\n\ndef answer(method, path):\n    if path not in routes or method not in routes[path]:\n        return \"404 Not Found\"\n    return \"200 \" + routes[path][method]\n\n\nprint(answer(\"GET\", \"/menus\"))\nprint(answer(\"GET\", \"/menu\"))\nprint(answer(\"POST\", \"/menus\"))\nprint(answer(\"POST\", \"/menu\"))",
+   "expect": [
+    "200 read_menus",
+    "404 Not Found",
+    "405 Method Not Allowed",
+    "404 Not Found"
+   ],
+   "diff": "고쳐 보는 칸이에요. FastAPI가 요청마다 하는 일을 딕셔너리로 줄여 봤어요. 주소는 있는데 메서드만 없는 요청에는 405가 나가게 해요. 어느 쪽을 먼저 볼지도 정해야 해요."
+  },
+  {
+   "id": "docs",
+   "kind": "python",
+   "chain": "docs",
+   "page": 24,
+   "part": "6 · /docs와 openapi.json",
+   "title": "openapi.json으로 /docs의 목록 만들기",
+   "code": "import json\n\ntext = '''{\"openapi\":\"3.1.0\",\"info\":{\"title\":\"FastAPI\",\"version\":\"0.1.0\"},\n\"paths\":{\n\"/\":{\"get\":{\"summary\":\"Home\",\"operationId\":\"home__get\",\n  \"responses\":{\"200\":{\"description\":\"Successful Response\",\"content\":{\"application/json\":{\"schema\":{}}}}}}},\n\"/menus\":{\"get\":{\"summary\":\"Read Menus\",\"operationId\":\"read_menus_menus_get\",\n  \"responses\":{\"200\":{\"description\":\"Successful Response\",\"content\":{\"application/json\":{\"schema\":{}}}}}}}}}'''\nspec = json.loads(text)\n\nfor path, methods in spec[\"paths\"].items():\n    for method, info in methods.items():\n        print(method, path, info[\"operationId\"])",
+   "expect": [
+    "GET / Home",
+    "GET /menus Read Menus"
+   ],
+   "diff": "고쳐 보는 칸이에요. /docs에서 본 것처럼 메서드는 대문자로, 설명은 `Home`과 `Read Menus`로 나오게 해요. `text`는 수업 서버가 준 `openapi.json`이고, 읽기 좋게 줄만 나눴어요."
+  },
+  {
+   "id": "conn",
+   "kind": "replay",
+   "page": 28,
+   "part": "8 · 자주 나는 오류",
+   "title": "연결부터 안 될 때",
+   "steps": [
+    {
+     "cmd": "curl localhost:8000/menus",
+     "out": [
+      "curl: (7) Failed to connect to localhost port 8000 after 0 ms: Couldn't connect to server"
+     ],
+     "cwd": "~",
+     "note": "상태 코드가 없어요. 요청이 서버까지 가지 못했어요. 서버를 켜고 다시 보내요."
+    },
+    {
+     "cmd": "uv run fastapi dev",
+     "out": [
+      " ⚡️ Starting FastAPI in development mode",
+      "",
+      " 🐍 Using import string: main:app (auto-discovered, use --verbose to learn more)",
+      "",
+      " 💡 You can configure an entrypoint in pyproject.toml for this app with:",
+      "",
+      "    [tool.fastapi]",
+      "    entrypoint = \"main:app\"",
+      "",
+      " 🌐 Server started at http://127.0.0.1:8000",
+      "    Documentation at http://127.0.0.1:8000/docs",
+      "",
+      "  Logs:",
+      "",
+      " ▕  Will watch for changes in these directories: ['/Users/haneul/cafe-api']",
+      " ▕  Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)",
+      " ▕  Started reloader process [21789] using WatchFiles",
+      " ▕  Started server process [21791]",
+      " ▕  Waiting for application startup.",
+      " ▕  Application startup complete."
+     ],
+     "cwd": "~/cafe-api",
+     "note": "여기까지 터미널 1이에요. 다음 명령은 터미널 2에서 쳐요."
+    },
+    {
+     "cmd": "curl localhost:8000/menus",
+     "out": [
+      "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]"
+     ],
+     "cwd": "~"
+    }
+   ]
+  },
+  {
+   "id": "null",
+   "kind": "python",
+   "chain": "null",
+   "page": 31,
+   "part": "8 · 자주 나는 오류",
+   "title": "손님에게 null이 가는 함수 고치기",
+   "code": "import json\n\nmenus = [\n    {\"id\": 1, \"name\": \"아메리카노\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"라떼\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"모카\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"녹차\", \"price\": 4800, \"soldOut\": False},\n]\n\n\ndef read_names():\n    names = [m[\"name\"] for m in menus if not m[\"soldOut\"]]\n    print(names)\n\n\nbody = read_names()\nprint(\"응답 본문:\", json.dumps(body, ensure_ascii=False))",
+   "expect": [
+    "응답 본문: [\"아메리카노\", \"모카\", \"녹차\"]"
+   ],
+   "diff": "고쳐 보는 칸이에요. 첫 줄은 서버 터미널에, 응답 본문은 손님에게 가는 글이에요. 손님이 목록을 받게 한 줄을 고쳐요."
+  },
+  {
+   "id": "same",
+   "kind": "replay",
+   "page": 33,
+   "part": "9 · 실제 상황",
+   "title": "2강의 요청을 우리 서버에 그대로 보내기",
+   "steps": [
+    {
+     "cmd": "curl \"localhost:8000/menus?maxPrice=5000\"",
+     "out": [
+      "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]"
+     ],
+     "cwd": "~",
+     "note": "5500원 모카도 왔어요. 함수가 받겠다고 적지 않은 쿼리라서 그냥 지나쳤어요."
+    },
+    {
+     "cmd": "curl localhost:8000/menus/2",
+     "out": [
+      "{\"detail\":\"Not Found\"}"
+     ],
+     "cwd": "~",
+     "note": "4강에서 채울 주소예요."
+    },
+    {
+     "cmd": "curl -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}'",
+     "out": [
+      "{\"detail\":\"Not Found\"}"
+     ],
+     "cwd": "~",
+     "note": "5강에서 채울 주소예요."
+    }
+   ]
+  }
+ ]
+}

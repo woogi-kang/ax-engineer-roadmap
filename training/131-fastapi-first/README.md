@@ -217,6 +217,8 @@ curl localhost:8000/
 {"message":"우리 카페 API예요"}
 ```
 
+Mac에서는 본문 끝에 색이 뒤집힌 `%`가 하나 붙어 보여요. FastAPI는 본문 끝에 줄바꿈을 넣지 않고, zsh는 줄바꿈 없이 끝난 출력 뒤에 이 표시를 붙여요. 응답에 든 글자가 아니에요.
+
 터미널 1에는 이 줄이 쌓여요.
 
 ```
@@ -342,6 +344,7 @@ curl localhost:8000/menus
 | `Could not find a default file to run, please provide an explicit path` | 폴더에 `main.py`(또는 `app.py`, `api.py`)가 없어요 | 파일 이름을 `main.py`로 두거나 `uv run fastapi dev 파일이름.py`로 켜요 |
 | `{"detail":"Not Found"}` (404) | 함수를 달지 않은 주소예요 | `@app.get`의 주소와 curl의 주소를 한 글자씩 비교해요 |
 | `{"detail":"Method Not Allowed"}` (405) | 그 주소에 없는 메서드예요 | 응답의 `allow` 헤더를 봐요 |
+| curl 본문 끝에 `%`가 붙어 보여요(Mac) | 본문이 줄바꿈 없이 끝나서 zsh가 붙인 표시예요 | 고칠 것이 없어요. 응답에 든 글자가 아니에요 |
 | 200인데 본문이 `null` | 함수에 `return`이 없어서 `None`이 갔어요 | `return menus`처럼 돌려줄 값을 적어요 |
 | `SyntaxError: expected ':'`, curl이 답 없이 멈춰요 | 문법 오류로 앱이 다시 뜨지 못했어요 | 서버 터미널 맨 아래 줄과 줄 번호를 보고 고친 뒤 저장해요. curl은 `Ctrl+C`로 멈춰요 |
 
