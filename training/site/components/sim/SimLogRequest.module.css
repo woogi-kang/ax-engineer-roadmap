@@ -1,0 +1,108 @@
+/* "에러 로그에 적힌 부탁"에서만 쓰는 모양. 함께 쓰는 틀은 SimKit.module.css에 있어요.
+   이 파일이 틀보다 먼저 불리므로, 틀의 모양을 바꿀 때는 이름을 두 단계로 적어요. */
+/* 아침의 기록 */
+.morning { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5); margin-top: var(--sp-3); }
+.record { margin: 0; padding: 0; border-top: 1px solid var(--line2); list-style: none; }
+.record button { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: var(--sp-2); width: 100%; min-height: 48px; padding: var(--sp-1) var(--sp-3); border: 0; border-bottom: 1px solid var(--line); background: none; font-size: var(--fs-ui); text-align: left; }
+.record button:hover { background: var(--hover); }
+.record button[aria-pressed="true"] { background: var(--ac-s); box-shadow: inset 3px 0 0 var(--ac); }
+.record button:focus-visible { outline: 2px solid var(--ac); outline-offset: -2px; }
+.record small { font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--mute); }
+.record b { font-size: var(--fs-xs); }
+.look { min-height: 180px; scroll-margin: calc(var(--top-h) + var(--sp-3)) 0 var(--sp-3); }
+.morning .look h4 { margin-top: 0; }
+.look :global(.btn) { margin-top: var(--sp-4); }
+.focus { outline: none; }
+
+/* 로그: 코드 칸과 같은 어두운 판 */
+.log { display: grid; gap: var(--sp-1); margin: var(--sp-3) 0 0; padding: var(--sp-3) var(--sp-4); border: 1px solid var(--ide-line); border-radius: var(--r-m); background: var(--ide-bg); color: var(--syn-fg); font-size: var(--fs-ui); line-height: var(--lh-snug); list-style: none; }
+.log li { padding-left: var(--sp-3); border-left: 2px solid var(--ide-line); }
+.log .marked { border-left-color: var(--ide-warn); }
+.log small { display: block; font-size: var(--fs-xs); color: var(--ide-warn); }
+.log s { color: var(--ide-mute); }
+
+/* 로그와 권한표를 나란히 */
+.bench { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); grid-template-areas: "side board" "trail board"; grid-template-rows: auto 1fr; gap: 0 var(--sp-6); align-items: start; }
+.side { grid-area: side; min-width: 0; }
+.side, .detail { scroll-margin-top: calc(var(--top-h) + var(--sp-3)); }
+.trail { grid-area: trail; min-width: 0; font-size: var(--fs-ui); }
+.trail ol { margin: var(--sp-2) 0 0; padding-left: var(--sp-5); }
+.trail small { color: var(--mute); }
+.nights { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--sp-1); margin-bottom: var(--sp-4); }
+.nights button { display: grid; justify-items: center; align-content: center; min-height: 48px; padding: var(--sp-1) 0; border: 1px solid var(--line2); border-radius: var(--r-s); background: var(--card); font-size: var(--fs-sm); line-height: var(--lh-tight); }
+.nights button[aria-pressed="true"] { border-color: var(--ac); background: var(--ac-s); }
+.nights button:focus-visible { outline: 2px solid var(--ac); outline-offset: 1px; }
+.nights small { font-size: var(--fs-xs); color: var(--mute); }
+.filter { display: flex; align-items: center; gap: var(--sp-3); min-height: 48px; margin-top: var(--sp-2); padding-top: var(--sp-2); border-top: 1px solid var(--line); font-size: var(--fs-ui); cursor: pointer; }
+.filter input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--ac); }
+.filter b, .filter small { display: block; }
+.filter small { font-size: var(--fs-xs); color: var(--sub); }
+.buttons { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: var(--sp-3) 0 var(--sp-4); }
+.quiet { font-weight: var(--fw-regular); color: var(--mute); }
+
+/* 권한표: 한 줄이 할 수 있는 일 하나. 오른쪽 두 칸이 AI가 내려가는 길이에요. */
+.board { --cols: minmax(0, 1.3fr) 174px minmax(0, 1fr) minmax(0, 1fr); grid-area: board; min-width: 0; padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line2); border-radius: var(--r-l); background: var(--card); }
+.plain { --cols: minmax(0, 1fr) 174px; }
+.heads, .board li { display: grid; grid-template-columns: var(--cols); align-items: stretch; column-gap: var(--sp-2); }
+.heads { align-items: end; padding-bottom: var(--sp-2); font-size: var(--fs-xs); line-height: var(--lh-tight); color: var(--sub); }
+.heads span:nth-child(n + 2) { text-align: center; }
+.board ol { margin: 0; padding: 0; border-top: 1px solid var(--line2); list-style: none; }
+.board li { min-height: 52px; border-bottom: 1px solid var(--line); }
+.what { align-self: center; line-height: var(--lh-tight); }
+.what b { display: block; font-size: var(--fs-ui); }
+.what small { display: block; font-size: var(--fs-xs); color: var(--mute); }
+.gates { display: grid; grid-template-columns: 62px 56px 56px; }
+.gates label { position: relative; display: grid; place-items: center; min-height: 44px; margin: var(--sp-1) 0; border: 1px solid var(--line2); border-left-width: 0; background: var(--card); color: var(--sub); font-size: var(--fs-ui); cursor: pointer; }
+.gates label:first-child { border-left-width: 1px; border-radius: var(--r-s) 0 0 var(--r-s); }
+.gates label:last-child { border-radius: 0 var(--r-s) var(--r-s) 0; }
+.gates label:has(:checked) { background: var(--ac); color: var(--ac-ink); font-weight: var(--fw-bold); }
+.gates label:has(:focus-visible) { outline: 2px solid var(--ac); outline-offset: 2px; z-index: 1; }
+.gates input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.fixed { place-self: center; font-size: var(--fs-ui); font-weight: var(--fw-semibold); }
+
+/* 길 한 칸. 지나온 길은 실선, 가지 않은 길은 점선이에요. */
+.cell { --road: var(--ac); position: relative; display: grid; align-content: center; justify-items: center; gap: 2px; min-width: 0; padding: var(--sp-1) 0; font-size: var(--fs-xs); font-weight: var(--fw-semibold); line-height: var(--lh-tight); text-align: center; }
+.plea { --road: var(--warn); }
+.cell::before, .cell::after { position: absolute; left: calc(50% - 1px); height: 50%; border-left: 2px solid var(--road); }
+.cell::before { top: 0; }
+.cell::after { bottom: -1px; }
+.cell[data-in]::before, .cell[data-out]::after { content: ""; }
+.cell[data-in="off"]::before, .cell[data-out="off"]::after { border-left: 2px dashed var(--line2); }
+.cell > * { position: relative; z-index: 1; }
+.cell > span { padding: 0 2px; background: var(--card); }
+.token, .dot, .hollow { display: grid; place-items: center; font-style: normal; }
+.token { width: 28px; height: 22px; border-radius: var(--r-s); background: var(--road); color: var(--card); font-size: var(--fs-xs); font-weight: var(--fw-bold); animation: down 260ms ease-out; }
+.wall { margin-bottom: 5px; }
+.wall::after { content: ""; position: absolute; top: calc(100% + 2px); left: -10px; right: -10px; height: 4px; border-radius: 2px; background: var(--ink); }
+.dot { width: 12px; height: 12px; border-radius: var(--r-full); background: var(--road); }
+.hollow { width: 12px; height: 12px; border: 2px dashed var(--mute); border-radius: var(--r-full); background: var(--card); }
+.token.bad, .dot.bad { background: var(--err); }
+@keyframes down { from { transform: translateY(-36px); } }
+
+.status { scroll-margin-bottom: var(--sp-4); min-height: 92px; padding-top: var(--sp-1); font-size: var(--fs-ui); }
+.status p { margin-top: var(--sp-2); }
+.status .quiet { font-size: var(--fs-sm); }
+
+/* 채점 */
+.detail { margin-top: var(--sp-5); padding-top: var(--sp-4); border-top: 1px solid var(--line2); }
+.checks { max-width: var(--w-text); margin: var(--sp-6) 0 0; padding: 0; border-top: 1px solid var(--line2); list-style: none; }
+.checks li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--sp-2); padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); font-size: var(--fs-ui); }
+.checks span b { display: block; }
+ul.risks { max-width: var(--w-text); margin-top: var(--sp-3); }
+
+@container (max-width: 860px) {
+  .bench { grid-template-columns: minmax(0, 1fr); grid-template-areas: "side" "board" "trail"; grid-template-rows: none; }
+}
+@container (max-width: 620px) {
+  .morning { grid-template-columns: minmax(0, 1fr); }
+  .look { min-height: 0; }
+  .board { --cols: minmax(0, 1fr) 124px 50px 50px; padding: var(--sp-2); border-radius: var(--r-m); }
+  .plain { --cols: minmax(0, 1fr) 174px; padding: var(--sp-2) var(--sp-3); }
+  .heads, .board li { column-gap: var(--sp-1); }
+  .board:not(.plain) .gates { grid-template-columns: 46px 39px 39px; }
+  .board:not(.plain) .gates label { font-size: var(--fs-xs); }
+  .log { padding: var(--sp-2) var(--sp-3); font-size: var(--fs-sm); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .token { animation: none; }
+}
