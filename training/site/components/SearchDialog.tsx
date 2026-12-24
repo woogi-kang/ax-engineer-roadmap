@@ -133,8 +133,9 @@ export default function SearchDialog() {
               } else if (e.key === "Enter" && hits[on]) go(hits[on].h);
             }}
           />
-          <kbd>Esc</kbd>
+          <button type="button" className="dlg-x" tabIndex={-1} onClick={dismiss}>닫기</button>
         </div>
+        <p className="sr-only" role="status">{q && items ? `${hits.length}개 찾았어요` : ""}</p>
         <div className="dlg-list" id="dlg-list" ref={list} role="listbox">
           {!items && <p className="dlg-empty">목록을 불러오고 있어요</p>}
           {items && !hits.length && <p className="dlg-empty">찾는 내용이 없어요. 다른 말로 찾아 보세요.</p>}

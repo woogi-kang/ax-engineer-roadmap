@@ -44,7 +44,7 @@ export default function TemplatesPage() {
           <SecHead
             title={
               <>
-                <span className="lb-wn">{k + 1}</span>
+                {w && <span className="lb-wn">{k + 1}</span>}
                 {w || "그 밖의 양식"}
               </>
             }

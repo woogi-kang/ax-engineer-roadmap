@@ -156,11 +156,7 @@
 /* 실행하는 곳: 실제 터미널 창처럼 위 띠와 점 세 개 */
 #interactive .tt-term { background: var(--ide-bg); color: var(--syn-fg); border: 1px solid var(--ide-line); border-radius: var(--r-m); overflow: hidden; min-width: 0; display: flex; flex-direction: column; }
 #interactive .tt-bar { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 14px; background: var(--ide-head); border-bottom: 1px solid var(--ide-line); font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--ide-mute); }
-#interactive .tt-dots { display: inline-flex; gap: 6px; }
-#interactive .tt-dots i { width: 10px; height: 10px; border-radius: var(--r-full); background: var(--ide-line); opacity: 0.85; }
-#interactive .tt-dots i:nth-child(1) { background: var(--ide-dot-r); }
-#interactive .tt-dots i:nth-child(2) { background: var(--ide-dot-y); }
-#interactive .tt-dots i:nth-child(3) { background: var(--ide-dot-g); }
+#interactive .tt-dots { display: none; }
 #interactive .tt-term pre { padding: 12px 0 14px; font-family: var(--font-mono); font-size: var(--fs-ui); line-height: 1.65; flex: 1; }
 #interactive .tt-line, #interactive .tt-row { display: block; padding: 0 14px; border-left: 3px solid transparent; }
 #interactive .tt-line.now, #interactive .tt-row.now { background: var(--ide-now); border-left-color: var(--ide-prompt); }

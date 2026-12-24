@@ -1,4 +1,5 @@
 "use client";
+import { tabKeys } from "@/lib/tab-keys";
 import { useState } from "react";
 import PracticeCell, { type ViewCell } from "./PracticeCell";
 import ReplayCell, { type ReplayView } from "./ReplayCell";
@@ -26,7 +27,7 @@ export default function PracticeBox({ dir, parts }: { dir: string; parts: PartVi
   return (
     <>
       {parts.length > 1 && (
-        <div className="fchips pc-parts" role="tablist" aria-label="파트 고르기">
+        <div className="fchips pc-parts" role="tablist" onKeyDown={tabKeys} aria-label="파트 고르기">
           {parts.map((p, i) => (
             <button key={p.name} type="button" role="tab" aria-selected={i === pick} aria-pressed={i === pick} onClick={() => {
                 setPick(i);

@@ -7,9 +7,10 @@ import { autonomyLevels, autonomyRange, caseDetail, library, projectStages } fro
 import { Diff, More, PageHead, SecHead } from "@/components/ui";
 import CopyText from "@/components/CopyText";
 import JsonLd from "@/components/JsonLd";
-import OrgMark from "@/components/OrgMark";
 import { articleJsonLd, breadcrumbJsonLd, pageMeta } from "@/lib/seo";
 import "../../library.css";
+
+import plain from "@/content/case-plain.json";
 
 type Params = { params: Promise<{ id: string }> };
 export const dynamicParams = false;
@@ -45,7 +46,18 @@ function Cmd({ code }: { code: string }) {
   );
 }
 
+/** 사례 문서의 목표 흐름 코드 칸에서 단계를 뽑아요. 현재와 목표가 같이 있으면 목표만 써요. */
+function flowOf(rest: { title: string; body: string }[]) {
+  const body = rest.find((s) => /목표 흐름|설계한 전체 흐름/.test(s.title))?.body ?? "";
+  const last = [...body.matchAll(/```text\n([\s\S]*?)```/g)].map((m) => m[1]).filter((t) => t.includes("→")).at(-1) ?? "";
+  return (last.split(/^목표\s*$/m).at(-1) ?? "").split(/\n\s*→|\n/).map((x) => x.replace(/^→\s*/, "").trim()).filter(Boolean);
+}
+
+const STATUS: Record<string, string> = { ready: "바로 처리", review_required: "사람 확인 필요", invalid: "입력 오류", duplicate: "중복", spam: "스팸" };
 const riskTone = (r: string) => (r === "높음" ? "err" : r === "보통" ? "warn" : "ok");
+
+/** workflow-proposals.json의 주제 이름 */
+const TOPIC: Record<string, string> = { irritation: "피부 자극", packaging: "포장", scent: "향", delivery: "배송" };
 
 export default async function CasePage({ params }: Params) {
   const c = caseDetail((await params).id);
@@ -67,8 +79,11 @@ export default async function CasePage({ params }: Params) {
   const pubs = c.publicIds.map((id) => lib.pub.find((p) => p.id === id)!);
   const fails = c.failureIds.map((id) => lib.fails.find((f) => f.id === id)!);
   const [introHtml, failHtml, limitsHtml] = await Promise.all([md(c.intro), md(c.failureNote.replace(/^> ?/gm, "")), c.limits ? md(c.limits.body) : ""]);
-  const restHtml = await Promise.all(c.rest.map((s) => md(s.body)));
+  // 대시보드 캡처는 지금 실행 결과와 숫자가 달라서 빼고, 위에서 원본 데이터로 만든 표를 보여 줘요.
+  const restHtml = (await Promise.all(c.rest.map((s) => md(s.body)))).map((h) => h.replace(/<p><img[^>]*-dashboard\.png[^>]*><\/p>/g, ""));
   const rbHtml = c.runbook ? await Promise.all(c.runbook.rest.map((s) => renderRoadmapMd(c.runbook!.path, s.body))) : [];
+
+  const flow = flowOf(c.rest);
 
   return (
     <>
@@ -93,7 +108,7 @@ export default async function CasePage({ params }: Params) {
       <PageHead
         crumb={[["사례·자료", "/cases/"], ["업무 사례", "/library/"], [c.t]]}
         title={c.t}
-        lede={c.runnable ? "내 컴퓨터에서 그대로 돌려 볼 수 있는 사례예요." : undefined}
+        lede={`${plain[c.id as keyof typeof plain]}. ${c.runnable ? "내 컴퓨터에서 그대로 돌려 볼 수 있어요." : "가상의 자료로 연습하는 설계 사례예요."}`}
       />
 
       <dl className="lb-sum">
@@ -117,10 +132,22 @@ export default async function CasePage({ params }: Params) {
         </div>
       </dl>
 
+      {flow.length > 1 && (
+        <section className="sec">
+          <SecHead title="업무 흐름" />
+          <ol className="line lb-steps-line">
+            {flow.map((x) => (
+              <li key={x} className={/사람|담당자|승인|책임자|전문가|검토자|정비자|심사자|매니저/.test(x) ? "is-human" : undefined}>{x}</li>
+            ))}
+          </ol>
+          <p className="lb-note">마름모는 사람이 확인하거나 승인하는 단계예요. 설계 목표라서 아직 만들지 않은 단계도 있어요.</p>
+        </section>
+      )}
+
       {c.runbook && (
         <section className="sec">
           <SecHead title="따라 해 보기" right={<a href={ghBlob(c.runbook.path)}>실행 안내 원문</a>} />
-          <p className="lb-note lb-lead">파이썬 표준 라이브러리만 써요. 외부 API, 모델, 계정, 네트워크가 없어도 돼요. 명령은 레포 맨 위 폴더에서 쳐요.</p>
+          <p className="lb-note lb-lead">외부 API나 계정 없이 파이썬만으로 돌아가요. 명령은 레포 맨 위 폴더에서 쳐요.</p>
           <ol className="lb-steps">
             <li>
               <b>로드맵 레포 받기</b>
@@ -154,12 +181,12 @@ export default async function CasePage({ params }: Params) {
                 합성 입력 {c.summary.input}건을 넣어 업무 제안 {c.summary.proposals}건을 만들었고,{" "}
                 {c.summary.passed ? <b className="lb-ok">평가를 통과했어요.</b> : <b className="lb-err">평가를 통과하지 못했어요.</b>}
               </p>
-              <div className="lb-bars" role="img" aria-label={`처리 상태: ${Object.entries(c.summary.status).map(([s, n]) => `${s} ${n}건`).join(", ")}`}>
+              <div className="lb-bars" role="img" aria-label={`처리 상태: ${Object.entries(c.summary.status).map(([s, n]) => `${STATUS[s] ?? s} ${n}건`).join(", ")}`}>
                 {Object.entries(c.summary.status)
                   .sort((a, b) => b[1] - a[1])
                   .map(([s, n]) => (
                     <div key={s} className="lb-bar">
-                      <code>{s}</code>
+                      <span>{STATUS[s] ?? s}</span>
                       <span className="lb-track">
                         <i style={{ width: `${(n / c.summary!.input) * 100}%` }} />
                       </span>
@@ -168,14 +195,18 @@ export default async function CasePage({ params }: Params) {
                   ))}
               </div>
               <p className="lb-note">레포의 artifacts/run-summary.json 값이에요. 합성 입력이라 실제 업무 데이터의 분포를 뜻하지 않아요.</p>
-              {c.dashboard && (
-                <More label="결과 대시보드 보기">
-                  <figure className="lb-fig">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={c.dashboard} alt="실행 결과 대시보드 화면" loading="lazy" />
-                    <figcaption>레포에 올라간 결과 대시보드(artifacts/dashboard.png)</figcaption>
-                  </figure>
-                </More>
+              {c.proposals && (
+                <div className="tw lb-prop">
+                  <h3>사람이 검토할 업무 제안 {c.proposals.length}건</h3>
+                  <table>
+                    <thead><tr><th>주제</th><th>근거 문의</th><th>시장</th></tr></thead>
+                    <tbody>
+                      {c.proposals.map((p) => (
+                        <tr key={p.topic}><th scope="row">{TOPIC[p.topic] ?? p.topic}</th><td>{p.evidence_refs.join(", ")}</td><td>{p.markets.join(", ")}</td></tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               )}
             </div>
           )}
@@ -195,8 +226,24 @@ export default async function CasePage({ params }: Params) {
         </section>
       )}
 
+      {c.runbook && <p className="lb-end">실습은 여기까지예요. 아래는 이 설계의 범위와 비슷한 기록이에요.</p>}
+
       <section className="sec">
         <SecHead title="AI가 어디까지 하나요" />
+        {cur && goal && (
+          <dl className="lb-sum">
+            <div>
+              <dt>{cur.label}</dt>
+              <dd>{cur.write}</dd>
+            </div>
+            <div>
+              <dt>{goal.label}</dt>
+              <dd>{goal.write}</dd>
+            </div>
+          </dl>
+        )}
+        <More label="자율성 수준과 프로젝트 단계 자세히 보기">
+          <div className="lb-levels">
         <ol className="lb-track5" aria-label="자율성 수준">
           {A.map((a) => {
             const n = +a.lv.slice(1);
@@ -215,18 +262,6 @@ export default async function CasePage({ params }: Params) {
             );
           })}
         </ol>
-        {cur && goal && (
-          <dl className="lb-sum">
-            <div>
-              <dt>{cur.label}</dt>
-              <dd>{cur.write}</dd>
-            </div>
-            <div>
-              <dt>{goal.label}</dt>
-              <dd>{goal.write}</dd>
-            </div>
-          </dl>
-        )}
         <SecHead title="프로젝트 단계" as="h3" />
         <ol className="lb-track5" aria-label="프로젝트 단계">
           {P.map((p) => {
@@ -262,6 +297,8 @@ export default async function CasePage({ params }: Params) {
             </span>
           ))}
         </div>
+          </div>
+        </More>
         {before.length > 0 && (
           <>
             <SecHead title="먼저 볼 사례" as="h3" />
@@ -314,7 +351,6 @@ export default async function CasePage({ params }: Params) {
                       <span>{f.domain}</span>
                     </span>
                     <span className="meta">
-                      <OrgMark id={f.id} org={f.org} />
                       {f.outcome.map((o) => (
                         <span key={o} className="badge err">
                           {lib.outShort(o)}
@@ -339,9 +375,6 @@ export default async function CasePage({ params }: Params) {
                       <b>{p.org}</b>
                       <span>{p.w}</span>
                     </span>
-                    <span className="meta">
-                      <OrgMark id={p.id} org={p.org} />
-                    </span>
                     <ChevronRight className="go" aria-hidden="true" />
                   </Link>
                 </li>
@@ -358,9 +391,10 @@ export default async function CasePage({ params }: Params) {
 
       <section className="sec">
         <SecHead title="사례 문서" right={<a href={ghBlob(c.path)}>원문</a>} />
+        <More label={`설계 문서 ${c.rest.length + (c.intro ? 1 : 0)}개 항목 보기`}>
         {c.intro && (
           <div className="doc">
-            <details open>
+            <details>
               <summary>
                 사례 소개
                 <ChevronDown aria-hidden="true" />
@@ -380,6 +414,7 @@ export default async function CasePage({ params }: Params) {
             </details>
           ))}
         </div>
+        </More>
         <p className="lb-note">
           로드맵 레포 문서를 그대로 옮겼어요. 고칠 곳은 <a className="lk" href={`${ROADMAP_URL}/issues`}>로드맵 레포 이슈</a>로 알려 주세요.
         </p>

@@ -14,7 +14,7 @@
 
 노트북 `bike.ipynb`가 `bike_rentals.csv`(370행)에서 겹친 행, 빈칸, 튀는 값을 정리해 `bike_clean.csv`(362행)로 넘기고, 정리한 표로 월별·요일별 합계와 그래프 두 장을 만들어요.
 
-![정리 흐름: 370행에서 겹친 행을 지워 365행, 빈칸 16개를 채워 0개, 9999 세 줄을 지워 362행이 되고 bike_clean.csv로 저장](./img/bike-rentals-clean-flow.png)
+![정리 흐름: 370행에서 2단계에 겹친 행을 지워 365행, 빈칸 16개를 채워도 365행, 3단계에 9999 세 줄을 지워 362행이 되고 bike_clean.csv로 저장](./img/bike-rentals-clean-flow.png)
 
 **기대 결과**
 - Restart 뒤 Run All을 누르면 위에서부터 끝까지 오류 없이 돌아가요.

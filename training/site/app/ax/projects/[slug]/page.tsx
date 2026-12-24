@@ -3,12 +3,13 @@ import { readFile } from "node:fs/promises";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight, Download } from "lucide-react";
-import { PageHead, SecHead } from "@/components/ui";
+import { More, PageHead, SecHead } from "@/components/ui";
 import AxReportLab from "@/components/AxReportLab";
 import AxSupportLab from "@/components/AxSupportLab";
 import AxIntranetLab from "@/components/AxIntranetLab";
 import AxAgentLab from "@/components/AxAgentLab";
 import AxWorkflowLab from "@/components/AxWorkflowLab";
+import { RetrySequence } from "@/components/StudyFigures";
 import JsonLd from "@/components/JsonLd";
 import { projects, lessons, axNumber } from "@/lib/ax";
 import { getChapter } from "@/lib/content";
@@ -75,7 +76,10 @@ export default async function Project({params}: Props) {
       <article className="ax-project">
         <div className="prose" dangerouslySetInnerHTML={{__html: intro}} />
         <div id="practice">{await experiment(slug)}</div>
-        <div className="prose" dangerouslySetInnerHTML={{__html: solution}} />
+        <More label="실습 풀이 보기">
+          {slug === "approval" && <RetrySequence />}
+          <div className="prose" dangerouslySetInnerHTML={{__html: solution}} />
+        </More>
       </article>
       <section className="sec" id="files">
         <SecHead title="실습 파일" />

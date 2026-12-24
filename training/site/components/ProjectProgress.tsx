@@ -1,6 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
-import { Download } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 const EVT = "project-steps";
 const keyOf = (dir: string) => `project-steps:${dir}`;
@@ -45,8 +44,11 @@ export function StepDone({ dir, n, total }: { dir: string; n: number; total: num
 type Item = { id: string; label: string; step?: number };
 
 /** 오른쪽 진행 패널. 지금 보는 칸을 켜 주고, 마친 단계 수를 막대로 보여 줘요. */
-export default function ProjectProgress({ dir, items, total, starter }: { dir: string; items: Item[]; total: number; starter: { href: string; name: string } | null }) {
+export default function ProjectProgress({ dir, items, total }: { dir: string; items: Item[]; total: number }) {
   const [done, setDone] = useState<number[]>([]);
+  const nav = useRef<HTMLDetailsElement>(null);
+  // 좁은 화면에서는 접어 두고, 필요할 때 펼쳐요
+  useEffect(() => { if (matchMedia("(max-width: 900px)").matches && nav.current) nav.current.open = false; }, []);
   const [cur, setCur] = useState(items[0]?.id ?? "");
   useEffect(() => {
     const sync = () => setDone(read(dir, total));
@@ -87,6 +89,8 @@ export default function ProjectProgress({ dir, items, total, starter }: { dir: s
         <small>
           {total}단계 중 {done.length}단계 마쳤어요 · 이 브라우저에만 남아요
         </small>
+        <details className="proj-nav" ref={nav} open>
+          <summary>단계 목록</summary>
         <ol className="proj-toc">
           {items.map((i) => (
             <li key={i.id} className={[i.step && done.includes(i.step) ? "d" : "", cur === i.id ? "cur" : ""].join(" ").trim() || undefined}>
@@ -96,12 +100,7 @@ export default function ProjectProgress({ dir, items, total, starter }: { dir: s
             </li>
           ))}
         </ol>
-        {starter && (
-          <a className="btn" href={starter.href} download={starter.name}>
-            <Download aria-hidden />
-            시작 파일 받기
-          </a>
-        )}
+        </details>
       </div>
     </aside>
   );

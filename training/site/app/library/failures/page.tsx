@@ -9,7 +9,6 @@ import CopyText from "@/components/CopyText";
 import JsonLd from "@/components/JsonLd";
 import LibTiles from "@/components/LibTiles";
 import LibFilter from "@/components/LibFilter";
-import OrgMark from "@/components/OrgMark";
 import { breadcrumbJsonLd, collectionPageJsonLd, pageMeta } from "@/lib/seo";
 import "../library.css";
 
@@ -28,6 +27,7 @@ export default async function FailuresPage() {
   const src = "research/ax-failure-cases.md";
   const outs = [...new Set(F.flatMap((f) => f.outcome))].map((o) => ({ o, n: F.filter((f) => f.outcome.includes(o)).length })).sort((a, b) => b.n - a.n);
   const max = Math.max(...lib.causes.map((c) => c.n));
+  const [often, rare] = [lib.causes.filter((c) => c.n > 1), lib.causes.filter((c) => c.n < 2)];
   const causeKo = (c: string) => lib.causes.find((x) => x.code === c)?.ko ?? c;
   const patternsHtml = await renderRoadmapMd(src, lib.failMeta.patterns);
   const checklistMd = [
@@ -35,6 +35,19 @@ export default async function FailuresPage() {
     "",
     ...lib.capstone.map((c, n) => `- [ ] ${n + 1}. ${c.q}${c.ids.length ? ` (${c.ids.join(", ")})` : ""}`),
   ].join("\n");
+
+  const bar = (c: (typeof lib.causes)[number]) => (
+    <a key={c.code} className="lb-bar" href={`?cause=${c.code}#fail-list`} data-filter-key="cause" data-filter-value={c.code}>
+      <span className="lb-bl">
+        {c.ko}
+        {c.mean && <small>{c.mean}</small>}
+      </span>
+      <span className="lb-track">
+        <i style={{ width: `${(c.n / max) * 100}%` }} />
+      </span>
+      <b>{c.n}개</b>
+    </a>
+  );
 
   return (
     <>
@@ -55,6 +68,14 @@ export default async function FailuresPage() {
       <PageHead crumb={[["사례·자료", "/cases/"], ["실패·중단 사례"]]} title="실패·중단 사례" lede="AI를 도입했다가 멈추거나 되돌린 공개 기록이에요. 사례를 누르면 무슨 일이 있었고 무엇을 점검할지 볼 수 있어요." />
       <LibTiles on="failures" />
 
+      <section className="lb-why">
+        <h2>왜 멈췄나</h2>
+        <p className="lb-note lb-lead">원인을 누르면 그 원인의 사례만 보여요. 한 사례에 원인이 여럿일 수 있어요.</p>
+        <div className="lb-bars lb-causes">{often.map(bar)}</div>
+        <More label={`한 번씩 나온 원인 ${rare.length}개`}>
+          <div className="lb-bars">{rare.map(bar)}</div>
+        </More>
+      </section>
       <LibFilter
         target="#fail-list"
         search="조직, 업무 찾기"
@@ -78,9 +99,8 @@ export default async function FailuresPage() {
                 </small>
               </span>
               <span className="meta">
-                <OrgMark id={f.id} org={f.org} />
                 {f.outcome.map((o) => (
-                  <span key={o} className="badge err">
+                  <span key={o} className={/중단|제재|금지/.test(lib.outShort(o)) ? "badge err" : "badge"}>
                     {lib.outShort(o)}
                   </span>
                 ))}
@@ -93,22 +113,7 @@ export default async function FailuresPage() {
       <p className="lb-note">{lib.failMeta.checked}에 확인한 기록이에요.</p>
 
       <section className="sec">
-        <SecHead title="반복되는 실패 원인" />
-        <p className="lb-note lb-lead">한 사례에 원인을 여럿 붙였어요. 원인을 누르면 그 원인의 사례만 보여요.</p>
-        <div className="lb-bars lb-causes">
-          {lib.causes.map((c) => (
-            <a key={c.code} className="lb-bar" href={`?cause=${c.code}#fail-list`} data-filter-key="cause" data-filter-value={c.code}>
-              <span className="lb-bl">
-                {c.ko}
-                {c.mean && <span className="sr-only"> — {c.mean}</span>}
-              </span>
-              <span className="lb-track">
-                <i style={{ width: `${(c.n / max) * 100}%` }} />
-              </span>
-              <b>{c.n}개</b>
-            </a>
-          ))}
-        </div>
+        <SecHead title="원인 더 알아보기" />
         <More label="원인별 설명 보기">
           <dl className="lb-sum">
             {lib.causes.map((c) => (
@@ -136,8 +141,9 @@ export default async function FailuresPage() {
           <Link className="lk" href="/library/templates/experiment-card/">
             실험 카드
           </Link>
-          에 옮겨요. 질문 아래 번호는 근거가 된 사례예요.
+          에 옮겨요. 질문 아래 이름은 근거가 된 사례예요.
         </p>
+        <More label="여덟 질문 보기">
         <div className="acts" style={{ marginBottom: "var(--sp-4)" }}>
           <CopyText text={checklistMd} label="점검표 마크다운 복사" done="복사했어요" />
         </div>
@@ -150,7 +156,7 @@ export default async function FailuresPage() {
                 <span className="chips">
                   {c.ids.map((id) => (
                     <Link key={id} className="chip lb-id" href={`/library/failures/${id}/`}>
-                      {id}
+                      {F.find((f) => f.id === id)?.org ?? id}
                     </Link>
                   ))}
                 </span>
@@ -158,6 +164,7 @@ export default async function FailuresPage() {
             </li>
           ))}
         </ol>
+        </More>
       </section>
 
       <p className="lb-note">

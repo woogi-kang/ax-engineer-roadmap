@@ -1,0 +1,46 @@
+/* "고객 대신 AI가 전화했어요"에서만 쓰는 모양. 함께 쓰는 틀은 sim/SimKit.module.css에 있어요. */
+/* 통화 시간 */
+.timer { max-width: var(--w-text); }
+.timerHead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-4); font-size: var(--fs-ui); color: var(--sub); }
+.timerHead b { color: var(--ink); }
+.timerHead .over { color: var(--warn); }
+.bar { position: relative; height: 8px; margin: var(--sp-2) 0 var(--sp-1); border-radius: var(--r-full); background: var(--line2); }
+.bar span { display: block; height: 100%; border-radius: inherit; background: var(--ac); transition: width 500ms ease-out, background-color var(--t-ui); }
+.bar .barOver { background: var(--warn); }
+.bar i { position: absolute; top: -4px; width: 2px; height: 16px; background: var(--ink); }
+
+.call { max-width: var(--w-text); max-height: min(380px, 48vh); padding: 0 0 var(--sp-4); overflow-y: auto; border-block: 1px solid var(--line); }
+
+/* 규칙 편집 */
+.rules { display: grid; gap: var(--sp-2); margin: 0 0 var(--sp-3); padding: 0; list-style: none; }
+.rules li { display: grid; grid-template-columns: 28px minmax(0, 1fr) 144px; align-items: center; gap: var(--sp-2) var(--sp-3); padding: var(--sp-3); border: 1px solid var(--line); border-radius: var(--r-m); background: var(--card); }
+.no { font-family: var(--font-mono); font-size: var(--fs-ui); color: var(--mute); text-align: center; }
+.selects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); align-items: center; }
+.rest { grid-column: span 2; }
+.selects select { width: 100%; min-width: 0; min-height: 44px; padding: var(--sp-1) var(--sp-2); border: 1px solid var(--ctl); border-radius: var(--r-s); background: var(--card); color: var(--ink); font-size: var(--fs-ui); text-overflow: ellipsis; }
+.moves { display: flex; }
+.moves button { min-width: 44px; min-height: 44px; padding: 0 var(--sp-1); border: 0; border-radius: var(--r-s); background: none; color: var(--sub); font-size: var(--fs-sm); }
+.moves button:not(:disabled):hover { background: var(--ac-s); color: var(--ac); }
+.moves button:disabled { opacity: 0.4; }
+
+/* 연습 전화 미리 보기 */
+.practice { max-width: var(--w-text); margin: 0; padding: 0; list-style: none; }
+.practice li { display: grid; grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-2); padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); font-size: var(--fs-ui); }
+.practice small { font-size: var(--fs-sm); color: var(--sub); }
+
+@container (max-width: 860px) {
+  .rules li { grid-template-columns: 28px minmax(0, 1fr); }
+  .moves { grid-column: 2; }
+}
+@container (max-width: 620px) {
+  .selects { grid-template-columns: minmax(0, 1fr); }
+  .rest { grid-column: auto; }
+  .practice li { grid-template-columns: 44px minmax(0, 1fr); }
+  .practice small { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar span { transition: none; }
+}
+
+.axis { position: relative; display: flex; justify-content: space-between; max-width: var(--w-text); margin-bottom: var(--sp-5); font-size: var(--fs-sm); color: var(--mute); }
+.axis span:nth-child(2) { position: absolute; transform: translateX(-50%); color: var(--ink); }

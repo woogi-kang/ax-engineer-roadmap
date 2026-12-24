@@ -4,10 +4,10 @@ import { ChevronDown } from "lucide-react";
 import { ghBlob } from "@/lib/roadmap";
 import { renderRoadmapMd } from "@/lib/markdown";
 import { library } from "@/lib/library";
+import { PageHead } from "@/components/ui";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, collectionPageJsonLd, pageMeta } from "@/lib/seo";
 import Jobs from "./Jobs";
-import styles from "./jobs.module.css";
 import "../library.css";
 
 const DESC = "국내외 AX 엔지니어·AI 엔지니어·AI 자동화 직무 채용 공고를 확인일순으로 정리하고 직무별 요구 기술과 동향을 분석해요.";
@@ -32,7 +32,6 @@ export default async function JobsPage() {
     ...m,
     source: ghBlob(`research/hiring-monthly/${m.month}.md`),
   }));
-  const latest = months[0];
   return (
     <>
       <JsonLd
@@ -45,22 +44,7 @@ export default async function JobsPage() {
           }),
         ]}
       />
-      <header className={styles.hero}>
-        <div className={styles.heroBadge}>
-          <span className={styles.heroDot} aria-hidden="true" />
-          <span>
-            {latest
-              ? `최신 월간 관측: ${latest.from} ~ ${latest.to} · 확인일 기준 공개 공고 집계`
-              : "국내외 공개 채용 공고 확인일 기준 집계"}
-          </span>
-        </div>
-        <h1>
-          월별 국내외 <span className={styles.heroKey}>AX 채용 현황</span>
-        </h1>
-        <p className="lede">
-          AX 엔지니어, AI Agent 개발, Forward Deployed Engineer(FDE) 공개 채용 공고를 같은 기준으로 집계해 직무 수요와 경력 요건 변화를 추적해요.
-        </p>
-      </header>
+      <PageHead title="채용 현황" lede="AX 엔지니어, AI 에이전트 개발, FDE(고객사에 들어가 시스템을 만드는 엔지니어) 공고를 달마다 모았어요. 막대를 누르면 아래 목록이 걸러져요." />
       {hiringTotal > 0 ? (
         <Jobs
           months={months}

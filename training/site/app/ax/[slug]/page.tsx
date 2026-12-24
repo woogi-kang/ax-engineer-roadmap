@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
-import { PageHead, SecHead } from "@/components/ui";
+import { More, PageHead, SecHead } from "@/components/ui";
 import AxQuiz from "@/components/AxQuiz";
 import AxSlideDeck from "@/components/AxSlideDeck";
 import ChapterTabs, { type ChapterTab } from "@/components/ChapterTabs";
@@ -80,7 +80,7 @@ export default async function Lesson({params}: Props) {
   // 강의 사이에 끼는 실습 페이지: local 다음에 설계 시뮬레이터, evidence 앞에 캡스톤 워크벤치
   const between: Record<string, {href: string; title: string}> = {
     "local>cost-control": {href: "/ax/lab/", title: "우리 회사에 맞는 AI 설계하기"},
-    "org-model>evidence": {href: "/ax/workbench/", title: "한국형 AX 문서·공공 API 워크벤치"},
+    "org-model>evidence": {href: "/ax/workbench/", title: "계약 전에 입찰 서류 검토하기"},
   };
   const stopBefore = i ? between[`${lessons[i - 1].slug}>${lesson.slug}`] : undefined;
   const stopAfter = i + 1 < lessons.length ? between[`${lesson.slug}>${lessons[i + 1].slug}`] : undefined;
@@ -123,11 +123,13 @@ export default async function Lesson({params}: Props) {
       <PageHead
         crumb={[["AX 엔지니어링", `/ax/#part-${part.id}`], [`${no}강`]]}
         title={lesson.title}
-        lede={lesson.adds}
+        lede={lesson.summary}
       />
 
       {slides.length > 0 && (
-        <AxSlideDeck slug={lesson.slug} no={no} title={lesson.title} slides={slides} cover={coverOf(lesson)} />
+        <More label={`슬라이드 ${slides.length}장으로 먼저 훑어보기`}>
+          <AxSlideDeck slug={lesson.slug} title={lesson.title} slides={slides} />
+        </More>
       )}
 
       <ChapterTabs tabs={tabs} />

@@ -1,0 +1,36 @@
+/* 노선도: 왼쪽 세로줄에서 과정마다 노선이 갈라져 나와요. 역 간격은 폭에 맞춰 고르게 나눠요. */
+.rmap { position: relative; display: grid; gap: var(--sp-10); padding-left: 40px; }
+.rmap::before { content: ""; position: absolute; left: 6px; top: 12px; bottom: 98px; width: 6px; border-radius: 3px; background: var(--ink); }
+.rmap-route { position: relative; }
+.rmap-route h2 { font-size: var(--fs-h2); }
+.rmap-route h2 a:hover { color: var(--rt); }
+.rmap-route > p { margin-top: 2px; color: var(--sub); font-size: var(--fs-ui); }
+.rmap-route ol { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); list-style: none; margin: var(--sp-5) 0 0; padding: 0; }
+/* 노선: 세로줄에서 꺾여 나와 마지막 역에서 끝나요 */
+.rmap-route ol::before { content: ""; position: absolute; left: -34px; right: calc(100% / var(--n) - 10px); top: -13px; height: 26px; border: solid var(--rt); border-width: 0 0 6px 6px; border-bottom-left-radius: 24px; }
+.rmap-route li { position: relative; }
+.rmap-route li::before { content: ""; position: absolute; left: 0; top: 0; width: 20px; height: 20px; border: 5px solid var(--rt); border-radius: var(--r-full); background: var(--bg); transition: background-color var(--t-fast); }
+.rmap-route li:hover::before, .rmap-route li:focus-within::before { background: var(--rt); }
+.rmap-route li a { display: grid; gap: 2px; align-content: start; min-height: 88px; padding: 30px var(--sp-3) var(--sp-2) 0; }
+.rmap-route li b { font-weight: var(--fw-semibold); line-height: var(--lh-snug); }
+.rmap-route li a:hover b { color: var(--rt); }
+.rmap-route li span { color: var(--mute); font-size: var(--fs-sm); line-height: var(--lh-snug); }
+
+/* 노선이 왼쪽부터 그려지고 역이 뒤따라 나타나요. 한 번만 움직여요. */
+@media (prefers-reduced-motion: no-preference) {
+  .rmap-route ol::before { animation: rmap-draw 900ms cubic-bezier(.3, .7, .2, 1) backwards; }
+  .rmap-route li::before { animation: rmap-stop 220ms ease-out calc(120ms + var(--k) * 90ms) backwards; }
+}
+@keyframes rmap-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes rmap-stop { from { transform: scale(0); } }
+
+@media (max-width: 860px) {
+  .rmap { padding-left: 0; gap: var(--sp-8); }
+  .rmap::before { display: none; }
+  .rmap-route ol { display: block; }
+  .rmap-route ol::before { left: 7px; right: auto; top: 20px; bottom: 30px; height: auto; width: 6px; border: 0; border-radius: 0; background: var(--rt); }
+  .rmap-route li a { min-height: 48px; padding: 0 0 var(--sp-3) 36px; }
+  .rmap-route li::before { top: 2px; z-index: 1; }
+  .rmap-route li:last-child::after { content: ""; position: absolute; left: 6px; top: 20px; bottom: 0; width: 8px; background: var(--bg); }
+  @keyframes rmap-draw { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+}

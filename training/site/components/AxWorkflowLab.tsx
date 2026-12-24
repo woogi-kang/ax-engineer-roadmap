@@ -88,7 +88,7 @@ function RetryLab() {
   const out = action ? retry(action, remember, online) : undefined;
   return (
     <section className={styles.lab} aria-label="응답 유실과 재시도 실습">
-      <h3>응답이 끊긴 뒤 다시 눌러도 될까요?</h3>
+      <h3>실습 1. 응답이 끊긴 뒤 다시 눌러도 될까요?</h3>
       <p className={styles.ask}>대리 반품 요청 R05를 승인하고 동작 번호 K1로 접수를 보냈어요. 주문 시스템은 접수 번호 B-71을 저장했지만 응답이 끊겼어요.</p>
       <fieldset className={styles.guards}>
         <legend>주문 시스템 상태</legend>
@@ -129,7 +129,7 @@ WHERE ticket_id = 'R06' AND state = 'APPROVED'
 RETURNING action_id;`;
   return (
     <section className={styles.lab} aria-label="승인 버전 대조 실습">
-      <h3>승인한 뒤 고객이 주소를 바꾸면요?</h3>
+      <h3>실습 2. 승인한 뒤 고객이 주소를 바꾸면요?</h3>
       <p className={styles.ask}>회수지 변경 요청 R06(동작 번호 K3)을 버전 1(강남구)로 승인했어요. 실행 직전에 상태를 바꾸는 조건부 UPDATE가 승인 버전과 요청 버전을 함께 확인해요.</p>
       <fieldset className={styles.guards}>
         <legend>요청과 승인</legend>
@@ -177,14 +177,14 @@ function SnapshotLab() {
         : "승인한 수신 대상과 문구가 현재 초안과 같아요.";
   return (
     <section className={styles.lab} aria-label="승인 기록 대조 실습">
-      <h3>검토가 끝난 뒤 초안이 바뀌면요?</h3>
+      <h3>실습 3. 검토가 끝난 뒤 초안이 바뀌면요?</h3>
       <p className={styles.ask}>문의 R08에 보낼 반품 안내 초안이에요. 발송 직전에 분류와 문구, 승인 기록, 발송 이력을 차례로 확인해요.</p>
       <fieldset className={styles.guards}>
         <legend>초안 R08의 상태</legend>
         <label><input type="checkbox" checked={approved} onChange={(e) => setApproved(e.target.checked)} />상담원이 초안을 승인했어요</label>
         <label><input type="checkbox" checked={changed} onChange={(e) => setChanged(e.target.checked)} />승인 뒤 모델이 문장을 바꿨어요</label>
         <label><input type="checkbox" checked={sent} onChange={(e) => setSent(e.target.checked)} />R08 안내를 이미 발송했어요</label>
-        <label><input type="checkbox" checked={copied} disabled={!approved} onChange={(e) => setCopied(e.target.checked)} />승인 시점 값을 복사해 저장했어요 (<code>draft.copy()</code>)</label>
+        <label><input type="checkbox" checked={copied} disabled={!approved} onChange={(e) => setCopied(e.target.checked)} /><span>승인 시점 값을 복사해 저장했어요 (<code>draft.copy()</code>)</span></label>
       </fieldset>
       <div className={styles.result} data-bad={result !== "발송 조건 충족" || trap} role="status" aria-atomic="true">
         <strong>check() → {result}</strong>

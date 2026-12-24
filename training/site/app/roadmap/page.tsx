@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { load } from "@/lib/content";
 import { roadmap } from "@/lib/roadmap";
-import { topicChapters, links } from "@/lib/links";
-import { chapterLogo, type LogoKey } from "@/lib/logos";
 import JsonLd from "@/components/JsonLd";
+import Link from "next/link";
+import { PageHead } from "@/components/ui";
 import { breadcrumbJsonLd, courseJsonLd, pageMeta } from "@/lib/seo";
 import RoadmapExplorer, { type RoadmapStageView } from "./RoadmapExplorer";
 import "./roadmap.css";
@@ -24,12 +22,14 @@ export const metadata: Metadata = pageMeta({
   ],
 });
 
+/** README의 표 설명 가운데 처음 온 사람이 읽기 어려운 것만 풀어 써요. */
+const DESC_KO: Record<string, string> = {
+  "proficiency-levels": "입문부터 팀을 이끄는 수준까지 네 단계를 가르는 기준",
+  "competency-map": "맡은 일을 해내는 데 필요한 능력 여덟 가지",
+};
+
 export default function RoadmapPage() {
   const r = roadmap();
-  const allChapters = load().chapters;
-  const byNo = new Map(allChapters.map((c) => [c.no, c]));
-  const logos = (nos: string[]): LogoKey[] => [...new Set(nos.map((n) => chapterLogo(n, byNo.get(n)!.track)))];
-  const linkIndex = links();
 
   const stages: RoadmapStageView[] = r.stages.map((s) => ({
     no: s.no,
@@ -41,9 +41,7 @@ export default function RoadmapPage() {
       n: t.n,
       kind: t.kind,
       title: t.t,
-      desc: t.q,
-      logos: logos(topicChapters(t.slug)),
-      soon: linkIndex.byTopic[t.slug]?.soon,
+      desc: DESC_KO[t.slug] ?? t.q,
     })),
   }));
 
@@ -70,26 +68,7 @@ export default function RoadmapPage() {
           }),
         ]}
       />
-      <header className="rm-head">
-        <div>
-          <span className="eyebrow">5-STAGE LEARNING ROADMAP</span>
-          <h1>내 목표에 맞춰 읽는 5단계 로드맵</h1>
-          <p className="rm-sub">
-            위에서 내 상황을 고르면 왼쪽 5단계 중 꼭 봐야 할 단계가 표시되고, 오른쪽에서 바로 실행할 순서로 정리돼요.
-          </p>
-        </div>
-        <nav className="rm-head-pills" aria-label="관련 안내">
-          <Link className="badge" href="/start/">
-            시작 안내
-          </Link>
-          <Link className="badge" href="/ax/">
-            AX 허브
-          </Link>
-          <Link className="badge" href="/lectures/">
-            기초 {allChapters.length}강 연결
-          </Link>
-        </nav>
-      </header>
+      <PageHead title="로드맵" lede={<>AX 엔지니어가 단계마다 할 수 있어야 하는 일을 정리한 기준이에요. 강의를 듣는 순서는 <Link href="/start/">시작하기</Link>에 있어요.</>} acts={<Link className="btn pri" href="/start/">개발이 처음이면 시작하기로</Link>} />
 
       <RoadmapExplorer stages={stages} cases={cases} />
     </div>

@@ -122,6 +122,18 @@ export default async function FailurePage({ params }: Params) {
           ))}
         </ul>
         <h3 className="lb-h3">판단 지표</h3>
+        {f.id === "FG01" && (
+          <figure className="lb-goal">
+            <figcaption>주문 정확도</figcaption>
+            <div role="img" aria-label="증권사 보고서가 본 정확도는 80% 초반이고 확대 목표는 95% 이상이었어요.">
+              <i style={{ width: "82%" }} />
+              <span className="now" style={{ left: "82%" }}>증권사 보고서 80% 초반</span>
+              <u style={{ left: "95%" }} />
+              <span style={{ left: "100%" }}>확대 목표 95% 이상</span>
+            </div>
+            <p>보고서는 정확한 값을 밝히지 않아 막대 끝은 어림한 위치예요.</p>
+          </figure>
+        )}
         <p className="lb-p">{f.metric}</p>
       </section>
 

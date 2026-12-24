@@ -114,6 +114,8 @@ async function walk(p, w, errs) {
       }
       if (btns.length) await btns[0].click();
     }
+    // 접어 둔 고르기 상자는 먼저 펼쳐요.
+    for (const fold of await p.$$("main .lf-fold:not([open]) > summary")) await fold.click();
     for (const select of await p.$$("main select")) {
       const options = await select.$$eval("option", (xs) => xs.map((x) => ({ value: x.value, label: x.textContent })));
       for (const { value, label } of options.slice(1)) {

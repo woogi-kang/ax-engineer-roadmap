@@ -1,0 +1,119 @@
+/* "10월에 예산이 떨어졌어요"에서만 쓰는 모양. 함께 쓰는 틀은 SimKit.module.css에 있어요.
+   이 파일이 틀보다 먼저 불리므로, 틀의 모양을 바꿀 때는 이름을 두 단계로 적어요. */
+/* 첫 화면 */
+p.zero { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sp-3); font-size: var(--fs-ui); color: var(--sub); }
+.zero b { font-size: var(--fs-display); line-height: var(--lh-tight); color: var(--err); font-variant-numeric: proportional-nums; }
+.show { scroll-margin: calc(var(--top-h) + var(--sp-4)) 0 var(--sp-4); }
+.spent { margin-top: var(--sp-2); }
+.bars { margin: 0; padding: 0; list-style: none; }
+.bars li { border-bottom: 1px solid var(--line); }
+.bars button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-1) var(--sp-3); width: 100%; min-height: 56px; padding: var(--sp-2) 0; border: 0; background: none; font-size: var(--fs-ui); text-align: left; cursor: pointer; }
+.bars button:hover span { color: var(--ac); text-decoration: underline; text-underline-offset: 3px; }
+.bars button > i { grid-column: 1 / -1; display: block; height: 12px; }
+.bars button > i > i { display: block; height: 100%; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--ac); }
+.bars [aria-expanded="true"] span { font-weight: var(--fw-bold); }
+.bars li p { margin: 0 0 var(--sp-3); font-size: var(--fs-ui); color: var(--sub); }
+.alone { max-width: var(--w-text); margin-top: var(--sp-6); }
+
+/* 그래프와 설정 */
+.studio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 380px); gap: var(--sp-6); margin-top: var(--sp-4); }
+.board { position: sticky; top: calc(var(--top-h) + var(--sp-3)); z-index: 2; align-self: start; padding: var(--sp-4); border: 1px solid var(--line2); border-radius: var(--r-m); background: var(--card); }
+.checks { margin: var(--sp-3) 0 0; padding: 0; border-top: 1px solid var(--line); list-style: none; font-size: var(--fs-ui); }
+.checks li { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: baseline; gap: var(--sp-2); padding-top: var(--sp-2); }
+.checks small { font-size: var(--fs-sm); color: var(--sub); text-align: right; }
+
+/* 남은 돈의 선. 선은 늘어나는 SVG에, 글자는 그 위의 HTML에 둬서 좁은 화면에서도 글자 크기가 그대로예요. */
+.chart { min-width: 0; margin: 0; }
+.chart figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--sp-3); font-size: var(--fs-ui); }
+.chart figcaption > span { color: var(--sub); }
+.chart figcaption > span b { color: var(--ink); }
+.chart figcaption small { width: 100%; font-size: var(--fs-xs); color: var(--mute); text-align: right; }
+.frame { display: grid; grid-template-columns: 44px minmax(0, 1fr) 40px; margin-top: var(--sp-4); }
+.named { grid-template-columns: 44px minmax(0, 1fr) 68px; }
+.plot { position: relative; height: 240px; border-radius: 2px; }
+.plot:has(:focus-visible) { outline: 2px solid var(--ac); outline-offset: 3px; }
+.plot > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.plot path, .plot line, .names line, .years path { fill: none; vector-effect: non-scaling-stroke; }
+.rule { stroke: var(--line); stroke-width: 1px; }
+.main { stroke: var(--ac); stroke-width: 2.5px; stroke-linejoin: round; stroke-linecap: round; }
+.side { stroke: var(--mute); stroke-width: 1.5px; stroke-linejoin: round; }
+.lead { stroke: var(--line2); stroke-width: 1px; }
+.plot .exam { position: absolute; inset-block: 0; background: var(--surface-subtle); }
+.plot .warned { position: absolute; top: 0; height: 5px; background: var(--warn); }
+.cursor { position: absolute; inset-block: 0; width: 1px; background: var(--line2); pointer-events: none; }
+.dot { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: var(--r-full); background: var(--ac); box-shadow: 0 0 0 2px var(--card); pointer-events: none; }
+/* 돈이 떨어진 날. 선은 갈수록 내려가서 오른쪽 위가 비어 있어요. */
+.stop { position: absolute; inset-block: 0; width: 1px; background: var(--err); pointer-events: none; }
+.out { position: absolute; top: var(--sp-2); padding: 0 var(--sp-1); color: var(--err); font-size: var(--fs-xs); font-weight: var(--fw-bold); line-height: 1.2; white-space: nowrap; pointer-events: none; }
+/* 그래프 전체가 날짜를 옮기는 손잡이예요. 끌거나 화살표 키로 옮겨요. */
+.plot input { position: absolute; inset: 0 auto 0 -8px; width: calc(100% + 16px); height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.ys, .names { position: relative; font-size: var(--fs-xs); line-height: 1; color: var(--mute); }
+.ys span { position: absolute; right: var(--sp-2); transform: translateY(-50%); white-space: nowrap; }
+.names svg { position: absolute; inset: 0 auto 0 0; width: 10px; height: 100%; }
+.names span { position: absolute; left: 14px; transform: translateY(-50%); color: var(--sub); white-space: nowrap; }
+.names .now { font-weight: var(--fw-bold); color: var(--ink); }
+.xs { position: relative; grid-column: 2; height: 22px; font-size: var(--fs-xs); line-height: 1; color: var(--mute); }
+.xs span { position: absolute; top: var(--sp-2); white-space: nowrap; }
+.legend { display: flex; flex-wrap: wrap; gap: 0 var(--sp-4); margin: var(--sp-1) 0 0; padding: 0; list-style: none; font-size: var(--fs-xs); color: var(--sub); }
+.legend li { display: flex; align-items: center; gap: var(--sp-2); }
+.legend i { width: 14px; height: 12px; border: 1px solid var(--line2); background: var(--surface-subtle); }
+.legend .warned { height: 5px; border: 0; background: var(--warn); }
+
+/* 설정 */
+.editor { display: grid; align-content: start; gap: var(--sp-3); min-width: 0; }
+div.editor > p { margin: 0; font-size: var(--fs-sm); color: var(--sub); }
+.seg { display: grid; grid-template-columns: 9em minmax(0, 1fr); align-items: center; gap: var(--sp-1) var(--sp-2); font-size: var(--fs-ui); color: var(--sub); }
+.seg > div { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
+.many { grid-template-columns: minmax(0, 1fr); }
+.seg label { display: flex; flex: 1 1 auto; align-items: center; justify-content: center; gap: var(--sp-1); min-width: 0; min-height: 44px; padding: 0 var(--sp-2); border: 1px solid var(--ctl); border-radius: var(--r-s); background: var(--card); color: var(--ink); white-space: nowrap; cursor: pointer; }
+.seg label:has(:checked) { border-color: var(--ac); background: var(--ac-s); font-weight: var(--fw-semibold); }
+.seg label:has(:focus-visible) { outline: 2px solid var(--ac); outline-offset: 2px; }
+.seg label:has(:disabled) { color: var(--mute); cursor: default; }
+.seg input { flex: none; width: 16px; height: 16px; margin: 0; accent-color: var(--ac); }
+.pick { display: grid; gap: var(--sp-1); font-size: var(--fs-ui); color: var(--sub); }
+.pick select { width: 100%; min-width: 0; min-height: 44px; padding: 0 var(--sp-3); border: 1px solid var(--ctl); border-radius: var(--r-s); background: var(--card); color: var(--ink); font-size: var(--fs-ui); }
+.fold > summary { min-height: 44px; }
+.fold ul { margin-top: var(--sp-3); }
+
+/* 채점한 열두 해 */
+ul.goal { max-width: var(--w-text); }
+.years { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2); margin: var(--sp-4) 0; }
+.years > * { display: grid; align-content: start; gap: var(--sp-1); min-width: 0; min-height: 124px; padding: var(--sp-3); border: 1px solid var(--line); border-radius: var(--r-m); background: var(--surface-subtle); font-size: var(--fs-ui); text-align: left; }
+.years > span { color: var(--mute); }
+.years button { border-color: currentColor; background: var(--card); animation: rise 180ms ease-out; }
+.years button:not(:disabled) { cursor: pointer; }
+.years button[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 1px; }
+.years svg { width: 100%; height: 36px; border-bottom: 1px solid var(--line2); }
+.years path { stroke: currentColor; stroke-width: 2px; stroke-linejoin: round; }
+.years button > span { font-size: var(--fs-sm); line-height: var(--lh-snug); color: var(--ink); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+
+@container (max-width: 860px) {
+  /* 붙여 둔 그래프가 설정을 따라 내려오려면 바깥이 격자가 아니어야 해요. */
+  .studio { display: block; }
+  .board { top: var(--top-h); margin-bottom: var(--sp-4); }
+  .editor :is(input, select) { scroll-margin-top: 420px; }
+}
+@container (max-width: 620px) {
+  .board { padding: var(--sp-2) var(--sp-3); }
+  .plot { height: 132px; }
+  .frame { grid-template-columns: 42px minmax(0, 1fr) 40px; margin-top: var(--sp-3); }
+  .named { grid-template-columns: 42px minmax(0, 1fr) 62px; }
+  .xs span:not(:nth-child(3n + 1)) { display: none; }
+  .checks { margin-top: var(--sp-2); font-size: var(--fs-sm); }
+  .checks li { grid-template-columns: 44px minmax(0, 1fr) auto; padding-top: var(--sp-1); }
+  .checks small { font-size: var(--fs-xs); }
+  .seg label { padding: 0 var(--sp-1); }
+  .years { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .years > * { padding: var(--sp-2); }
+}
+/* 낮은 휴대폰 화면에서는 붙여 둔 그래프를 줄여서 설정이 보일 자리를 남겨요. */
+@media (max-width: 640px) and (max-height: 740px) {
+  .board .plot { height: 96px; }
+  .board .legend, .board figcaption small { display: none; }
+  .editor :is(input, select) { scroll-margin-top: 340px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .years button { animation: none; }
+}
