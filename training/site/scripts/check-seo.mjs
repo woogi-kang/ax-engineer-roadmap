@@ -6,7 +6,10 @@ const SITE = path.resolve(import.meta.dirname, "..");
 const OUT = path.join(SITE, "out");
 const ORIGIN = "https://axroadmap.com";
 // 도입 시뮬레이션은 학습자가 써 보기 전이라 모두 noindex예요.
-const SIMS = ["ai-call", "review-reply", "silent-job", "gauge", "data-path", "consent", "report-number"];
+const SIMS = [
+  "ai-call", "review-reply", "silent-job", "gauge", "data-path", "consent", "report-number",
+  "tool-usage", "call-queue", "budget-year", "coa-check", "acceptance", "log-request", "order-count",
+];
 const NOINDEX_ROUTES = new Set(["/tips/harness/", "/ax/sim/", ...SIMS.map((s) => `/ax/sim/${s}/`)]);
 const SKIP_DIRS = new Set(["404", "_not-found", "decks", "projects"]);
 

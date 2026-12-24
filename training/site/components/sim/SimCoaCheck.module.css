@@ -1,0 +1,160 @@
+/* "서명란에 누구 이름을 쓰나"에서만 쓰는 모양. 함께 쓰는 틀은 SimKit.module.css에 있어요.
+   이 파일이 틀보다 먼저 불리므로, 틀의 모양을 바꿀 때는 이름을 두 단계로 적어요. */
+.focus { outline: none; scroll-margin-top: calc(var(--top-h) + var(--sp-5)); }
+
+/* 종이 성적서. 종이는 어두운 화면에서도 흰색이라 화면과 상관없이 같은 값을 쓰는 이름만 골랐어요. */
+.sheet {
+  --side: 380px;
+  --paper: var(--play-bg);
+  --print: var(--play-ink);
+  --faint: color-mix(in srgb, var(--print) 68%, var(--paper));
+  --rule: color-mix(in srgb, var(--print) 20%, var(--paper));
+  max-width: var(--w-text); margin-top: var(--sp-4);
+}
+.withSide { max-width: none; }
+.head, .print, .tail { border: 0 solid var(--rule); border-inline-width: 1px; background: var(--paper); color: var(--print); }
+.head { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: var(--sp-1) var(--sp-4); padding: var(--sp-5) var(--sp-5) var(--sp-3); border-top-width: 1px; font-size: var(--fs-sm); color: var(--faint); }
+.head b { grid-column: 1 / -1; margin-bottom: var(--sp-2); font-size: var(--fs-h3); color: var(--print); }
+.line { display: grid; }
+.withSide .line { grid-template-columns: minmax(0, 1fr) var(--side); }
+.withSide :is(.head, .tail) { margin-right: var(--side); }
+.print { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); align-items: center; gap: var(--sp-3); min-width: 0; min-height: 48px; padding: var(--sp-2) var(--sp-5); border-top-width: 1px; }
+.print > :first-child { font-size: var(--fs-sm); color: var(--faint); }
+.tail { display: flex; align-items: center; justify-content: space-between; min-height: 72px; padding: var(--sp-2) var(--sp-5); border-block-width: 1px; font-size: var(--fs-ui); }
+.tail i { display: grid; place-items: center; width: 52px; height: 52px; border: 2px solid var(--lab-pt); border-radius: var(--r-full); color: var(--lab-pt); font-size: var(--fs-xs); font-style: normal; font-weight: var(--fw-bold); transform: rotate(-14deg); }
+.scrap .print { border-block: 1px dashed var(--faint); }
+
+/* 공급사마다 다른 종이 */
+.ga .head b { text-align: center; }
+.na { font-family: var(--font-mono); }
+.na .print { border-top-style: dotted; }
+.c { font-family: Georgia, "Times New Roman", serif; }
+.c .head b { padding-bottom: var(--sp-2); border-bottom: 3px double var(--faint); text-align: center; text-transform: uppercase; }
+.d { font-family: var(--font-mono); }
+.d .print { border-top-color: transparent; }
+.d .head { border-bottom: 2px solid var(--print); }
+.side { font-family: var(--font-sans); }
+
+/* 근거로 삼은 글자. 색과 함께 밑줄 모양으로도 구별해요. */
+.sheet mark { --pen: color-mix(in srgb, var(--lab-pad) 75%, var(--paper)); padding: 2px 1px; background: linear-gradient(var(--pen), var(--pen)) 0 0 / 100% 100% no-repeat; color: inherit; -webkit-box-decoration-break: clone; box-decoration-break: clone; animation: sweep 260ms ease-out; }
+.sheet mark.unfit { --pen: color-mix(in srgb, var(--lab-pt) 26%, var(--paper)); border-bottom: 3px double var(--lab-pt); }
+.sheet mark.person { --pen: color-mix(in srgb, var(--lab-margin) 14%, var(--paper)); border-bottom: 2px dashed var(--lab-margin); }
+.sheet mark.hole { display: inline-block; width: 5em; height: 1.5em; border: 2px dashed var(--lab-margin); background: none; vertical-align: middle; }
+@keyframes sweep { from { background-size: 0 100%; } }
+
+/* 종이 옆에 붙는 칸 */
+.side { min-width: 0; padding: var(--sp-2) 0 var(--sp-2) var(--sp-4); border-top: 1px solid var(--line); }
+.told { display: block; font-size: var(--fs-sm); line-height: var(--lh-snug); color: var(--sub); }
+.told b { color: var(--ink); }
+.by { font-size: var(--fs-ui); }
+.pick { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--sp-1); min-width: 0; margin: 0 0 var(--sp-1); padding: 0; border: 0; }
+.pick label { position: relative; display: grid; place-items: center; min-height: 44px; border: 1px solid var(--line2); border-radius: var(--r-s); background: var(--card); color: var(--sub); font-size: var(--fs-ui); }
+.pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pick label:has(:checked) { border: 2px solid var(--ac); background: var(--ac-s); color: var(--ink); font-weight: var(--fw-bold); }
+.pick label:has(:focus-visible) { outline: 2px solid var(--ac); outline-offset: 2px; }
+
+/* 결과 글자의 색 */
+.told .t_fit, .now .t_fit { color: var(--ok); }
+.told .t_unfit, .now .t_unfit { color: var(--ink); }
+.told .t_person, .now .t_person { color: var(--ac); }
+.told .gap, .now .t_wrong { color: var(--warn); }
+.now .t_never { color: var(--err); }
+
+/* AI가 만든 대조표 */
+.ledger { border: 1px solid var(--line2); border-radius: var(--r-m); background: var(--card); }
+.ledgerHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--sp-4); padding: var(--sp-4); font-size: var(--fs-sm); color: var(--sub); }
+.ledgerHead b { font-size: var(--fs-h3); color: var(--ink); }
+.ledger ol { margin: 0; padding: 0; list-style: none; }
+.ledger li { border-top: 1px solid var(--line); }
+.cols { display: grid; grid-template-columns: 24px 60px repeat(4, minmax(0, 1fr)) 64px 40px; align-items: center; gap: 0 var(--sp-3); width: 100%; padding: 0 var(--sp-4); border: 0; background: none; font-size: var(--fs-ui); text-align: left; }
+.ledger button.cols { min-height: 44px; }
+.ledger button.cols:hover { background: var(--hover); }
+.ledger button.cols:focus-visible { outline: 2px solid var(--ac); outline-offset: -2px; }
+.cols > :first-child { color: var(--mute); }
+.colHead { padding-block: var(--sp-1); border-top: 1px solid var(--line); background: var(--tbl-head); font-size: var(--fs-xs); color: var(--mute); }
+.passed, .flagged { justify-self: start; padding: 0 var(--sp-2); border: 1px solid var(--ok-line); border-radius: var(--r-s); color: var(--ok); font-weight: var(--fw-semibold); white-space: nowrap; }
+.flagged { border: 1px dashed var(--err); color: var(--err); }
+.look { color: var(--ac); text-decoration: underline; text-underline-offset: 3px; }
+.origin { scroll-margin: calc(var(--top-h) + 56px) 0 var(--sp-5); padding: 0 var(--sp-4) var(--sp-4); background: var(--surface-subtle); }
+.origin > :last-child { margin-top: var(--sp-3); }
+.ledgerFoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-4); border-top: 1px solid var(--line2); font-size: var(--fs-ui); }
+.scraps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); margin-top: var(--sp-3); }
+.scraps .sheet { margin-top: var(--sp-2); }
+.scraps h4 b { margin-left: var(--sp-2); }
+
+/* 결재란 */
+.signs { display: flex; margin: 0; }
+.signs > div { min-width: 132px; border: 1px solid var(--line2); background: var(--card); text-align: center; }
+.signs > div + div { border-left: 0; }
+.signs dt { padding: var(--sp-1) var(--sp-3); border-bottom: 1px solid var(--line2); background: var(--tbl-head); font-size: var(--fs-xs); color: var(--sub); }
+.signs dd { display: grid; place-items: center; min-height: 56px; margin: var(--sp-1); padding: var(--sp-1); font-size: var(--fs-ui); font-weight: var(--fw-bold); }
+.signs dd:not(.empty) > span { animation: stamp 200ms ease-out; }
+.signs .empty { position: relative; border: 1px dashed var(--line2); }
+@keyframes stamp { from { opacity: 0; transform: scale(1.4); } }
+
+/* 성적서 더미와 합계. 아래로 내려 읽는 동안에도 결과가 화면 위에 남아요. */
+.dock { position: sticky; top: var(--top-h); z-index: 2; padding: var(--sp-2) 0; border-bottom: 1px solid var(--line2); background: var(--bg); }
+.stack { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--sp-1); }
+.big { grid-template-columns: repeat(10, minmax(0, 1fr)); margin: var(--sp-4) 0; }
+.stack > * { display: grid; align-content: center; justify-items: center; min-width: 0; min-height: 44px; padding: 0; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--surface-subtle); font-size: var(--fs-sm); line-height: 1.3; }
+.stack small { font-size: var(--fs-xs); color: var(--mute); }
+.stack .s_fit { border-color: var(--ok-line); background: var(--card); color: var(--ok); }
+.stack .s_unfit { border-color: var(--ink); background: var(--card); color: var(--ink); }
+.stack .s_person { border: 1px dashed var(--ac); background: var(--card); color: var(--ac); }
+.stack .s_wrong { border: 2px solid var(--warn); background: var(--warn-s); color: var(--warn); }
+.stack .s_never { border: 2px solid var(--err); background: var(--err-s); color: var(--err); }
+.stack button[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 1px; }
+.dock .tally { display: flex; flex-wrap: wrap; gap: 0 var(--sp-5); max-width: none; margin-top: var(--sp-2); font-size: var(--fs-ui); color: var(--sub); }
+
+/* 규칙이 글자를 읽는 방법 */
+.opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--sp-4); min-width: 0; margin: var(--sp-4) 0 0; padding: 0; border: 0; }
+.opts legend { padding: 0; font-weight: var(--fw-bold); }
+.opts small { display: block; font-size: var(--fs-sm); font-weight: var(--fw-regular); color: var(--mute); }
+.opts legend small { display: inline; }
+.opts label { display: flex; align-items: center; gap: var(--sp-3); min-height: 48px; font-size: var(--fs-ui); line-height: 1.4; cursor: pointer; }
+.opts input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--ac); }
+.opts:disabled label { opacity: 0.6; cursor: default; }
+.now { margin-top: var(--sp-6); scroll-margin: calc(var(--top-h) + 150px) 0 300px; }
+.now h3 b { font-size: var(--fs-ui); }
+
+/* 채점할 방식과 서명한 사람 */
+.plan { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; font-size: var(--fs-ui); }
+.plan li { padding: var(--sp-1) var(--sp-3); border: 1px solid var(--line2); border-radius: var(--r-s); background: var(--card); }
+.roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-6); margin-top: var(--sp-6); }
+
+@container (max-width: 860px) {
+  .sheet { --side: 300px; }
+  .roles { grid-template-columns: minmax(0, 1fr); }
+}
+@container (max-width: 620px) {
+  .withSide .line { grid-template-columns: minmax(0, 1fr); }
+  .withSide :is(.head, .tail) { margin-right: 0; }
+  .head { grid-template-columns: repeat(2, auto); padding: var(--sp-3) var(--sp-4); }
+  .print { grid-template-columns: 6.5em minmax(0, 1fr); min-height: 44px; padding-inline: var(--sp-4); }
+  .side { padding: var(--sp-2); border: 1px solid var(--line2); border-bottom: 0; background: var(--card); }
+  .tail { min-height: 64px; padding-inline: var(--sp-4); }
+  .origin { padding: 0 var(--sp-2) var(--sp-3); }
+  .cols { grid-template-columns: 18px repeat(3, minmax(0, 1fr)) minmax(0, 1.5fr); gap: 0 var(--sp-2); padding: var(--sp-1) var(--sp-3); font-size: var(--fs-sm); }
+  .cols > :nth-child(2) { grid-column: 2 / 4; }
+  .cols > :nth-child(n + 3):nth-child(-n + 6) { grid-row: 2; }
+  .cols > :nth-child(3) { grid-column: 2; }
+  .cols > :nth-child(4) { grid-column: 3; }
+  .cols > :nth-child(5) { grid-column: 4; }
+  .cols > :nth-child(6) { grid-column: 5; }
+  .cols > :nth-child(7) { grid-area: 1 / 4; }
+  .cols > :nth-child(8) { grid-area: 1 / 5; justify-self: end; }
+  .colHead { font-size: var(--fs-xs); }
+  .scraps { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }
+  .stack { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .big { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .opts { grid-template-columns: minmax(0, 1fr); }
+  .opts legend small { display: block; }
+  .signs > div { min-width: 0; }
+}
+/* 옆으로 눕힌 휴대폰에서는 붙박이 칸이 성적서를 다 가려요 */
+@media (max-height: 480px) {
+  .dock { position: static; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet mark, .signs dd:not(.empty) > span { animation: none; }
+}
