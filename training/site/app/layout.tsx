@@ -5,6 +5,7 @@ import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./tokens.css";
 import "./globals.css";
 import "./navigation.css";
+import JumpMenu from "@/components/JumpMenu";
 import SideNav from "@/components/SideNav";
 import TopMenu from "@/components/TopMenu";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -129,6 +130,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <main className="main" id="main">
               {children}
             </main>
+            <JumpMenu />
             <Footer />
           </div>
         </div>

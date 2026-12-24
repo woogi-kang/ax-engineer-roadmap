@@ -28,6 +28,7 @@
 
 @media (max-width: 760px) {
   .gl-list { grid-template-columns: minmax(0, 1fr); }
+  .gl-tools { position: static; }
   .gl-tools .search-in { flex-basis: 100%; }
   .gl-item { padding-block: var(--sp-4); scroll-margin-top: 118px; }
 }
@@ -35,3 +36,7 @@
   .gl-tools { position: static; }
   .gl-item { scroll-margin-top: 0; }
 }
+
+.gl-q { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; font-size: var(--fs-ui); cursor: pointer; }
+.gl-q input { width: 18px; height: 18px; accent-color: var(--ac); }
+.glossary-guide:not(:has(.gl-q input:checked)) .gl-ask { display: none; }

@@ -4,12 +4,12 @@
 .timerHead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-4); font-size: var(--fs-ui); color: var(--sub); }
 .timerHead b { color: var(--ink); }
 .timerHead .over { color: var(--warn); }
-.bar { position: relative; height: 8px; margin: var(--sp-2) 0 var(--sp-5); border-radius: var(--r-full); background: var(--line2); }
+.bar { position: relative; height: 8px; margin: var(--sp-2) 0 var(--sp-1); border-radius: var(--r-full); background: var(--line2); }
 .bar span { display: block; height: 100%; border-radius: inherit; background: var(--ac); transition: width 500ms ease-out, background-color var(--t-ui); }
 .bar .barOver { background: var(--warn); }
 .bar i { position: absolute; top: -4px; width: 2px; height: 16px; background: var(--ink); }
 
-.call { max-width: var(--w-text); height: min(380px, 48vh); padding: 0 var(--sp-4) var(--sp-4); overflow-y: auto; border: 1px solid var(--line); border-radius: var(--r-l); background: var(--surface-subtle); }
+.call { max-width: var(--w-text); max-height: min(380px, 48vh); padding: 0 0 var(--sp-4); overflow-y: auto; border-block: 1px solid var(--line); }
 
 /* 규칙 편집 */
 .rules { display: grid; gap: var(--sp-2); margin: 0 0 var(--sp-3); padding: 0; list-style: none; }
@@ -17,7 +17,7 @@
 .no { font-family: var(--font-mono); font-size: var(--fs-ui); color: var(--mute); text-align: center; }
 .selects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); align-items: center; }
 .rest { grid-column: span 2; }
-.selects select { width: 100%; min-width: 0; min-height: 44px; padding: var(--sp-1) var(--sp-2); border: 1px solid var(--line2); border-radius: var(--r-s); background: var(--card); color: var(--ink); font-size: var(--fs-ui); text-overflow: ellipsis; }
+.selects select { width: 100%; min-width: 0; min-height: 44px; padding: var(--sp-1) var(--sp-2); border: 1px solid var(--ctl); border-radius: var(--r-s); background: var(--card); color: var(--ink); font-size: var(--fs-ui); text-overflow: ellipsis; }
 .moves { display: flex; }
 .moves button { min-width: 44px; min-height: 44px; padding: 0 var(--sp-1); border: 0; border-radius: var(--r-s); background: none; color: var(--sub); font-size: var(--fs-sm); }
 .moves button:not(:disabled):hover { background: var(--ac-s); color: var(--ac); }
@@ -41,3 +41,6 @@
 @media (prefers-reduced-motion: reduce) {
   .bar span { transition: none; }
 }
+
+.axis { position: relative; display: flex; justify-content: space-between; max-width: var(--w-text); margin-bottom: var(--sp-5); font-size: var(--fs-sm); color: var(--mute); }
+.axis span:nth-child(2) { position: absolute; transform: translateX(-50%); color: var(--ink); }

@@ -57,7 +57,7 @@
   min-height: 44px;
   margin-top: 5px;
   padding: 6px 8px;
-  border: 1px solid var(--line2);
+  border: 1px solid var(--ctl);
   border-radius: var(--r-s);
   font: inherit;
   font-size: var(--fs-body);
@@ -138,7 +138,7 @@
 
 .routes > div {
   display: grid;
-  grid-template-columns: 92px 176px minmax(0, 1fr);
+  grid-template-columns: 80px minmax(0, 3fr) minmax(0, 2fr);
   gap: 2px 12px;
   align-items: baseline;
   border-bottom: 1px solid var(--line);
@@ -160,7 +160,7 @@
   .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .checks { column-gap: 16px; }
   .result { padding: 16px; }
-  .routes > div { grid-template-columns: 1fr auto; }
+  .routes > div { grid-template-columns: 1fr; }
   .routes dd:last-child { grid-column: 1 / -1; }
 }
 
@@ -184,3 +184,13 @@
 @keyframes enter {
   from { opacity: 0; transform: translateY(4px); }
 }
+
+.checks small { display: block; color: var(--mute); font-size: var(--fs-sm); }
+.gauges { display: grid; gap: 6px; }
+.gauge { display: grid; grid-template-columns: 52px minmax(0, 1fr) 76px; gap: 10px; align-items: center; font-size: var(--fs-sm); }
+.gauge > i { position: relative; height: 8px; background: var(--line); }
+.gauge > i > i { display: block; height: 100%; background: var(--ac); transition: width var(--t-ui); }
+.gauge[data-over="true"] > i > i { background: var(--err); }
+.gauge u { position: absolute; top: -4px; width: 2px; height: 16px; background: var(--ink); }
+.gauge b { color: var(--ink); font-weight: var(--fw-semibold); text-align: right; }
+.lab .key { margin: 8px 0 0; color: var(--mute); font-size: var(--fs-sm); }

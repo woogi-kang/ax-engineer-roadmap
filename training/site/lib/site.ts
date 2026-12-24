@@ -54,6 +54,6 @@ export const CASE_IC: Record<string, string> = { "고객·매출": "messages-squ
 export const caseIcon = (area: string) => CASE_IC[area] ?? "briefcase";
 
 /** 로드맵 단계 이름 줄이기: "직무 이해하기" → "직무" */
-export const stageShort = (t: string) => t.replace(/ 익히기| 이해하기| 넓히기| 만들기/, "");
+export const stageShort = (t: string) => ({ "프로젝트로 결과물 만들기": "프로젝트 만들기", "사례로 적용 범위 넓히기": "사례 비교하기" })[t] ?? t.replace(/ 익히기| 이해하기| 넓히기| 만들기/, "");
 /** 챕터 이름의 괄호 풀이 빼기 */
 export const shortTitle = (t: string) => t.replace(/\s*\(.*\)$/, "");

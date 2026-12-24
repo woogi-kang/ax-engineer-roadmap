@@ -6,9 +6,9 @@ import { renderRoadmapMd } from "@/lib/markdown";
 import { library, homeOf, regionKo, stageTone, verifyTone, IND_KO } from "@/lib/library";
 import { More, PageHead } from "@/components/ui";
 import JsonLd from "@/components/JsonLd";
+import CaseMatrix from "@/components/CaseMatrix";
 import LibTiles from "@/components/LibTiles";
 import LibFilter from "@/components/LibFilter";
-import OrgMark from "@/components/OrgMark";
 import { breadcrumbJsonLd, collectionPageJsonLd, pageMeta } from "@/lib/seo";
 import "../library.css";
 
@@ -63,6 +63,12 @@ export default async function PublicPage() {
       <PageHead crumb={[["사례·자료", "/cases/"], ["공개 AX 사례"]]} title="공개 AX 사례" lede="회사와 기관이 직접 공개한 AX 업무 사례예요. 사례를 누르면 업무 흐름과 근거를 볼 수 있어요." />
       <LibTiles on="public" />
 
+      <div className="lb-pub">
+      <div className="lb-map">
+        <h2>어디까지 도입했고, 성과를 어떻게 확인했나</h2>
+        <CaseMatrix />
+      </div>
+
       <LibFilter
         target="#pub-list"
         search="회사, 업무 찾기"
@@ -70,9 +76,9 @@ export default async function PublicPage() {
         groups={[
           { key: "home", label: "국내/해외", options: [{ value: "kr", label: "국내" }, { value: "abroad", label: "해외" }] },
           { key: "ind", label: "산업", kind: "select", options: inds.map(([i]) => ({ value: i, label: IND_KO[i] ?? i })) },
-          { key: "stage", label: "도입 단계", kind: "select", options: stages.map(([s]) => ({ value: s, label: lib.stageKo(s) })) },
-          { key: "verify", label: "성과 검증", kind: "select", options: verifies.map(([v]) => ({ value: v, label: lib.verifyKo(v) })) },
-          { key: "source", label: "출처 유형", kind: "select", options: sources.map(([s]) => ({ value: s, label: lib.sourceKo(s) })) },
+          { key: "stage", label: "도입 단계", kind: "fold", options: stages.map(([s]) => ({ value: s, label: lib.stageKo(s) })) },
+          { key: "verify", label: "성과 검증", kind: "fold", options: verifies.map(([v]) => ({ value: v, label: lib.verifyKo(v) })) },
+          { key: "source", label: "출처 유형", kind: "fold", options: sources.map(([s]) => ({ value: s, label: lib.sourceKo(s) })) },
         ]}
       />
 
@@ -94,15 +100,15 @@ export default async function PublicPage() {
                 </small>
               </span>
               <span className="meta">
-                <OrgMark id={p.id} org={p.org} />
-                <span className={`badge ${stageTone(p.stage)}`}>{lib.stageKo(p.stage)}</span>
-                <span className={`badge ${verifyTone(p.verify)}`}>{lib.verifyKo(p.verify)}</span>
+                <span className={`badge lb-c ${stageTone(p.stage)}`}>{lib.stageKo(p.stage)}</span>
+                <span className={`badge lb-c ${verifyTone(p.verify)}`}>{lib.verifyKo(p.verify)}</span>
               </span>
               <ChevronRight className="go" aria-hidden="true" />
             </Link>
           </li>
         ))}
       </ul>
+      </div>
       <p className="lb-note">
         확인 {lib.pubMeta.verified} · 업데이트 {lib.pubMeta.updated}. 성과는 회사가 직접 밝힌 내용이고 독립 검증이 아니에요. 상표는 각 회사의 것이에요(<Link className="lk" href="/legal/">이용 안내</Link>). 원본: <a className="lk" href={ghBlob(src)}>research/public-ax-cases.md</a>
       </p>

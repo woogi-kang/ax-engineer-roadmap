@@ -6,7 +6,7 @@
 /* 자료: 왼쪽은 고르는 줄, 오른쪽은 펼친 종이 */
 .desk { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: start; gap: var(--sp-4); }
 .folders { display: grid; gap: var(--sp-2); }
-.folders button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-2); min-height: 44px; padding: var(--sp-2) var(--sp-3); border: 1px solid var(--line2); border-radius: var(--r-m); background: var(--card); text-align: left; cursor: pointer; }
+.folders button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--sp-2); min-height: 44px; padding: var(--sp-2) var(--sp-3); border: 1px solid var(--ctl); border-radius: var(--r-m); background: var(--card); text-align: left; cursor: pointer; }
 .folders b { grid-column: 1 / -1; font-size: var(--fs-ui); }
 .folders small { font-size: var(--fs-xs); color: var(--mute); }
 .folders button[aria-pressed="true"] { border-color: var(--ac); background: var(--ac-s); }
@@ -62,12 +62,12 @@
 .questions legend { display: flex; gap: var(--sp-3); padding: 0; font-weight: var(--fw-semibold); }
 .questions legend small { flex: none; min-width: 1.5em; font-family: var(--font-mono); font-size: var(--fs-ui); font-weight: var(--fw-regular); color: var(--mute); }
 .seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); margin-top: var(--sp-3); }
-.seg label { display: flex; align-items: center; gap: var(--sp-2); min-height: 44px; padding: var(--sp-2) var(--sp-3); border: 1px solid var(--line2); border-radius: var(--r-s); background: var(--card); font-size: var(--fs-ui); cursor: pointer; }
+.seg label { display: flex; align-items: center; gap: var(--sp-2); min-height: 44px; padding: var(--sp-2) var(--sp-3); border: 1px solid var(--ctl); border-radius: var(--r-s); background: var(--card); font-size: var(--fs-ui); cursor: pointer; }
 .seg label:has(:checked) { border-color: var(--ac); background: var(--ac-s); }
 .seg label:has(:focus-visible) { outline: 2px solid var(--ac); outline-offset: 2px; }
 .seg input { flex: none; width: 16px; height: 16px; margin: 0; accent-color: var(--ac); }
 .cite { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1) var(--sp-3); margin-top: var(--sp-3); font-size: var(--fs-ui); color: var(--sub); }
-.cite select { flex: 1 1 200px; min-width: 0; min-height: 44px; padding: var(--sp-1) var(--sp-2); border: 1px solid var(--line2); border-radius: var(--r-s); background: var(--card); color: var(--ink); font-size: var(--fs-ui); }
+.cite select { flex: 1 1 200px; min-width: 0; min-height: 44px; padding: var(--sp-1) var(--sp-2); border: 1px solid var(--ctl); border-radius: var(--r-s); background: var(--card); color: var(--ink); font-size: var(--fs-ui); }
 
 @keyframes ride { from { transform: translate(var(--x1), var(--y1)); } }
 @keyframes arrive { from { transform: translate(var(--x1), var(--y1)); opacity: 1; } 90% { opacity: 1; } }

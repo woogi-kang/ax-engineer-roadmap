@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ChevronRight } from "lucide-react";
 import { PageHead } from "@/components/ui";
 import { pageMeta } from "@/lib/seo";
 import "../study.css";
@@ -27,16 +28,17 @@ export default function SimList() {
     <div className="ax-study">
       <PageHead crumb={[["AX 엔지니어링", "/ax/"], ["도입 시뮬레이션"]]} title="도입 시뮬레이션"
         lede="가상 조직의 담당자가 되어 결정하고 채점받아요. 마치면 실제로 있었던 사건과 출처를 볼 수 있어요." />
-      <div className="table-wrap">
-        <table>
-          <thead><tr><th>제목</th><th>조직</th><th>하는 일</th></tr></thead>
-          <tbody>
-            {SIMS.map(([path, title, org, what]) => (
-              <tr key={path}><td><Link href={`/ax/sim/${path}/`}>{title}</Link></td><td>{org}</td><td>{what}</td></tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <ul className="rows">
+        {SIMS.map(([path, title, org, what]) => (
+          <li key={path}>
+            <Link className="row" href={`/ax/sim/${path}/`}>
+              <span className="tx"><b>{title}</b><span>{what}</span></span>
+              <span className="meta">{org}</span>
+              <ChevronRight className="go" aria-hidden />
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

@@ -1,18 +1,16 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight, Layers } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { AxSlide } from "@/lib/ax-slides";
 
 type Props = {
   slug: string;
-  no: string;
   title: string;
   slides: AxSlide[];
-  cover?: string;
 };
 
-export default function AxSlideDeck({ slug, no, title, slides, cover }: Props) {
+export default function AxSlideDeck({ slug, title, slides }: Props) {
   const [index, setIndex] = useState(0);
   const total = slides.length;
   const current = slides[index] ?? slides[0];
@@ -42,36 +40,16 @@ export default function AxSlideDeck({ slug, no, title, slides, cover }: Props) {
       onKeyDown={onKeyDown}
     >
       <div className="ax-deck-stage">
-        <div className="ax-deck-top">
-          <span className="ax-deck-badge">
-            <Layers aria-hidden />
-            {no}강 · {current.kind === "cover" ? "강의 개요" : current.kicker}
-          </span>
-          <span className="ax-deck-count" aria-live="polite">
-            {index + 1} / {total}
-          </span>
-        </div>
-
         <div className={`ax-slide ax-slide-kind-${current.kind}`}>
           {current.kind === "cover" && (
-            <div className="ax-slide-cover-grid">
-              <div className="ax-slide-cover-text">
-                <h2>{current.title}</h2>
-                <p>{current.subtitle}</p>
-                <ul className="ax-slide-pills">
-                  {current.points.map((pt) => (
-                    <li key={pt}>{pt}</li>
-                  ))}
-                </ul>
-              </div>
-              <div className="ax-slide-cover-art">
-                <img
-                  src={cover ?? `/ax/covers/${slug}.jpg`}
-                  alt={`${current.title} 개념 일러스트`}
-                  loading="eager"
-                />
-              </div>
-            </div>
+            <>
+              <h2>{current.subtitle}</h2>
+              <ol className="ax-slide-points">
+                {current.points.map((pt) => (
+                  <li key={pt}>{pt}</li>
+                ))}
+              </ol>
+            </>
           )}
 
           {current.kind === "cards" && (
@@ -145,9 +123,6 @@ export default function AxSlideDeck({ slug, no, title, slides, cover }: Props) {
           )}
         </div>
 
-        <div className="ax-deck-progress" aria-hidden>
-          <span style={{ width: `${((index + 1) / total) * 100}%` }} />
-        </div>
       </div>
 
       <div className="ax-deck-bar">
@@ -156,6 +131,7 @@ export default function AxSlideDeck({ slug, no, title, slides, cover }: Props) {
             <ChevronLeft aria-hidden />
             이전
           </button>
+          <span className="ax-deck-count" aria-live="polite">{index + 1} / {total}</span>
           <button type="button" onClick={next} disabled={index === total - 1} aria-label="다음 슬라이드">
             다음
             <ChevronRight aria-hidden />

@@ -54,7 +54,7 @@ ul.notes { margin-top: var(--sp-2); }
 .jobs fieldset > div:not(.about) { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--sp-2); }
 .jobs label { display: flex; flex: 1 1 auto; align-items: center; gap: var(--sp-2); min-height: 44px; font-size: var(--fs-ui); cursor: pointer; }
 .jobs input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--ac); }
-.jobs select { min-height: 44px; padding: 0 var(--sp-2); border: 1px solid var(--line2); border-radius: var(--r-s); background: var(--card); color: var(--ink); font-size: var(--fs-ui); }
+.jobs select { min-height: 44px; padding: 0 var(--sp-2); border: 1px solid var(--ctl); border-radius: var(--r-s); background: var(--card); color: var(--ink); font-size: var(--fs-ui); }
 .jobs select:disabled { opacity: 0.5; }
 ul.rules { max-width: var(--w-text); margin-top: var(--sp-4); }
 .axis { scroll-margin-top: calc(var(--top-h) + var(--sp-3)); }

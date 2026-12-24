@@ -1,5 +1,6 @@
 "use client";
 
+import { tabKeys } from "@/lib/tab-keys";
 import { useEffect, useState } from "react";
 import "./chapter-tabs.css";
 
@@ -60,11 +61,19 @@ export default function ChapterTabs({ tabs }: { tabs: ChapterTab[] }) {
     setActive(tab.id);
     if (typeof window !== "undefined") {
       history.replaceState(null, "", `#${tab.hash}`);
+      // 읽던 자리가 탭 줄보다 아래면 새 영역의 처음이 보이게 올려요
+      requestAnimationFrame(() => {
+        const bar = document.getElementById("study");
+        const panel = document.getElementById(`panel-${tab.id}`);
+        if (!bar || !panel) return;
+        const over = panel.getBoundingClientRect().top - bar.getBoundingClientRect().bottom;
+        if (over < 0) window.scrollBy({ top: over - 16, behavior: "instant" });
+      });
     }
   };
 
   return (
-    <nav id="study" className="tabs lesson-links" role="tablist" aria-label="수업 영역 선택">
+    <nav id="study" className="tabs lesson-links" role="tablist" onKeyDown={tabKeys} aria-label="수업 영역 선택">
       {tabs.map((tab) => {
         const selected = !showAll && active === tab.id;
         return (

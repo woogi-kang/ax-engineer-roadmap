@@ -260,6 +260,7 @@ function plainKind(code: Element | undefined): { label: string; cls: string[]; c
   if (sessionLang(text)) return { label: "터미널 기록", cls: ["cb", "term"], copy: true };
   if (/(?:^|\n)\s*[├└]──\s+\S/.test(text)) return { label: "폴더 구조", cls: ["cb", "out", "fig"], copy: false };
   if (/[┌┐┘┬┴┼▶▼◀▲━┃╭╮╰╯]|──+/.test(text)) return { label: "흐름도", cls: ["cb", "out", "fig"], copy: false };
+  if ((text.match(/\[[^\]\n]*나요\]/g) ?? []).length > 1) return { label: "채울 칸", cls: ["cb", "out"], copy: true };
   return { label: "출력", cls: ["cb", "out"], copy: false };
 }
 

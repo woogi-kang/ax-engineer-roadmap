@@ -46,7 +46,7 @@ export default async function GlossaryPage() {
         link: gl.terms[x.term] ?? {},
       })),
     )
-  ).sort((a, b) => (a.g === b.g ? a.plain.localeCompare(b.plain, a.g === "ko" ? "ko" : "en") : a.g === "ko" ? -1 : 1));
+  ).sort((a, b) => Number(b.plain === "AX") - Number(a.plain === "AX") || (a.g === b.g ? a.plain.localeCompare(b.plain, a.g === "ko" ? "ko" : "en") : a.g === "ko" ? -1 : 1));
 
   /* 로드맵 코드: 원문 절 "로드맵 코드 한눈에 보기"에서 읽어요 */
   const md = readRm(SRC);
@@ -83,7 +83,7 @@ export default async function GlossaryPage() {
           }),
         ]}
       />
-      <PageHead title="용어 사전" lede="기술 용어를 외우기보다 어떤 결정과 위험을 가리키는지 봐요." />
+      <PageHead title="용어 사전" lede="강의와 자료에 나오는 말을 풀어 썼어요." />
       <GlossaryTools total={rows.length} />
       <dl className="gl-list" id="glo">
         {rows.map((x) => (
@@ -91,7 +91,7 @@ export default async function GlossaryPage() {
             <dt dangerouslySetInnerHTML={{ __html: x.termH }} />
             <dd className="gl-mean" dangerouslySetInnerHTML={{ __html: x.meanH }} />
             <dd className="gl-ask">
-              <small>꼭 물을 질문</small>
+              <span className="sr-only">꼭 물을 질문: </span>
               <span dangerouslySetInnerHTML={{ __html: x.askH }} />
             </dd>
             {(x.link.topics?.length || x.link.chapters?.length) && (

@@ -2,10 +2,8 @@
   container-type: inline-size;
   min-width: 0;
   margin-block: 28px;
-  padding: clamp(14px, 3vw, 22px);
-  border: 1px solid var(--line);
-  border-radius: var(--r-m);
-  background: var(--card);
+  padding-top: 22px;
+  border-top: 1px solid var(--line2);
   color: var(--ink);
   line-height: 1.55;
   font-variant-numeric: tabular-nums;
@@ -73,7 +71,7 @@
 
 .controls select {
   padding: 6px 8px;
-  border: 1px solid var(--line2);
+  border: 1px solid var(--ctl);
   border-radius: var(--r-s);
   font: inherit;
   font-size: var(--fs-body);

@@ -1,4 +1,5 @@
 "use client";
+import { tabKeys } from "@/lib/tab-keys";
 import { useEffect, useRef, useState } from "react";
 import "./study.css";
 
@@ -42,7 +43,7 @@ export default function StudyTabs({ tabs, children }: { tabs: StudyTab[]; childr
   };
   return (
     <div className="study" data-active={active} ref={root} id="study">
-      <div className="study-bar" role="tablist" aria-label="공부 칸">
+      <div className="study-bar" role="tablist" onKeyDown={tabKeys} aria-label="공부 칸">
         {tabs.map((t) => (
           <button key={t.id} type="button" role="tab" id={`tab-${t.id}`} aria-selected={active === t.id} aria-controls={`panel-${t.id}`} onClick={() => choose(t.id)}>
             {t.label}

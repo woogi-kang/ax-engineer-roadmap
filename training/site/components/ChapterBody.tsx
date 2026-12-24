@@ -80,9 +80,12 @@ function splitLesson(html: string) {
 export default async function ChapterBody({
   chapter,
   related,
+  inset,
 }: {
   chapter: { dir: string; title: string; slides: string; no?: string };
   related?: ChapterRef[];
+  /** 이 id의 제목 바로 뒤에 넣을 그림 */
+  inset?: { after: string; node: React.ReactNode };
 }) {
   const { no, slides: file, title } = chapter;
   const extra = !no;
@@ -101,6 +104,8 @@ export default async function ChapterBody({
   const quiz = quizCount > 0;
   const interactive = hasExperiment(dir);
   const { concept, stepsHead, steps, ref } = splitLesson(html);
+  const at = inset ? concept.indexOf(`id="${inset.after}"`) : -1;
+  const split = at < 0 ? 0 : concept.indexOf("</h3>", at) + 5;
   const hasSteps = !!(stepsHead || steps);
   const refFirst = /^<h2 id="([^"]+)"/.exec(ref)?.[1];
   const tabs: ChapterTab[] = [
@@ -117,7 +122,15 @@ export default async function ChapterBody({
       <ChapterTabs tabs={tabs} />
       <div id="panel-lesson" role="tabpanel" aria-labelledby="tab-lesson">
         <article id="lesson" aria-label="개념" className="lesson">
-          <div id="overview" className="prose" dangerouslySetInnerHTML={{ __html: concept }} />
+          {split > 0 ? (
+            <>
+              <div id="overview" className="prose" dangerouslySetInnerHTML={{ __html: concept.slice(0, split) }} />
+              {inset!.node}
+              <div className="prose" dangerouslySetInnerHTML={{ __html: concept.slice(split) }} />
+            </>
+          ) : (
+            <div id="overview" className="prose" dangerouslySetInnerHTML={{ __html: concept }} />
+          )}
         </article>
       </div>
       {interactive && <div id="panel-interactive" role="tabpanel" aria-labelledby="tab-interactive" hidden><ChapterExperiment dir={dir} /></div>}
