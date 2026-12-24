@@ -5,10 +5,11 @@
 
 /* 슬라이드 아래 한 줄: 왼쪽 슬라이드 목차, 오른쪽 새 창·PDF 링크 */
 .chapter-reading .deck-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0 var(--sp-5); padding-block: var(--sp-1); }
-.chapter-reading .deck-actions > a,
+.chapter-reading .deck-actions > :is(a, .deck-full),
 .chapter-reading .slide-index summary { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 44px; font-size: var(--fs-ui); font-weight: var(--fw-semibold); }
-.chapter-reading .deck-actions > a { color: var(--sub); }
-.chapter-reading .deck-actions > a:hover { color: var(--ac); }
+.chapter-reading .deck-full { border: 0; padding-inline: 0; background: none; cursor: pointer; }
+.chapter-reading .deck-actions > :is(a, .deck-full) { color: var(--sub); }
+.chapter-reading .deck-actions > :is(a, .deck-full):hover { color: var(--ac); }
 .chapter-reading .slide-index { flex: 1; min-width: min(172px, 100%); }
 .chapter-reading .slide-index summary { cursor: pointer; list-style: none; }
 .chapter-reading .slide-index summary::-webkit-details-marker { display: none; }
@@ -93,3 +94,5 @@
 .lesson-ref { border-top: 1px solid var(--line); padding-top: var(--sp-6); }
 .ref-k { margin: 0; font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--mute); letter-spacing: 0.04em; }
 .lesson-ref .prose { margin-top: var(--sp-2); }
+
+@media (max-width: 720px) { .lesson .lesson-reference td[data-label]:first-child::before { display: none; } }

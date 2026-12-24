@@ -79,7 +79,7 @@ export type CaseDetail = RoadmapCase & {
   rest: { title: string; body: string }[];
   runbook?: { path: string; run: string[]; test: string[]; rest: { title: string; body: string }[] };
   summary?: { input: number; proposals: number; passed: boolean; status: Record<string, number>; topics: Record<string, number>; asOf: string };
-  dashboard?: string;
+  proposals?: { topic: string; evidence_refs: string[]; markets: string[] }[];
   publicIds: string[];
   failureIds: string[];
 };
@@ -139,9 +139,8 @@ export function caseDetail(id: string): CaseDetail {
     const s = readRmJson<{ input_count: number; proposal_count: number; evaluation_passed: boolean; status_counts: Record<string, number>; topic_counts: Record<string, number>; as_of: string }>(`${dir}/artifacts/run-summary.json`);
     summary = { input: s.input_count, proposals: s.proposal_count, passed: s.evaluation_passed, status: s.status_counts, topics: s.topic_counts, asOf: s.as_of.slice(0, 10) };
   }
-  let dashboard: string | undefined;
-  const png = path.join(RM, dir, "artifacts/dashboard.png");
-  if (fs.existsSync(png)) dashboard = `/img/cases/${id}-dashboard.png`;
+  const props = path.join(RM, dir, "artifacts/workflow-proposals.json");
+  const proposals = fs.existsSync(props) ? JSON.parse(fs.readFileSync(props, "utf8")) : undefined;
 
   const lib = library();
   return {
@@ -154,7 +153,7 @@ export function caseDetail(id: string): CaseDetail {
     rest,
     runbook,
     summary,
-    dashboard,
+    proposals,
     publicIds: lib.pub.filter((p) => p.related.includes(id)).map((p) => p.id),
     failureIds: lib.fails.filter((f) => f.related.includes(id)).map((f) => f.id),
   };
@@ -269,7 +268,7 @@ export const ORG_NAME: Record<string, string> = { "kr-gov.svg": "대한민국 �
 /** 도입 단계 배지 색: 운영은 초록, 제한 운영·시범은 파랑, 그 밖은 회색 */
 export const stageTone = (s: string) => (s === "operation" ? "ok" : s === "limited-operation" || s === "pilot" ? "ac" : "");
 /** 성과 검증 배지 색 */
-export const verifyTone = (v: string) => (v === "cross-checked" ? "ok" : v === "self-reported" ? "warn" : "");
+export const verifyTone = (v: string) => (v === "cross-checked" ? "ok" : "");
 export type FailCase = {
   id: string;
   region: string;

@@ -34,8 +34,12 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function UpdatePage({ params }: Params) {
   const u = get((await params).dir);
   const { html } = await renderReadme(`updates/${u.dir}`);
-  // 이전은 더 오래된 소식, 다음은 더 새 소식이에요.
-  const all = [...load().updates].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+  // 그림은 누르면 원래 크기로 열리고, 강사용 절은 접어 둬요.
+  const body = html
+    .replace(/<img [^>]*src="([^"]+)"[^>]*>/g, (img, src: string) => `<a class="up-img" href="${src}" target="_blank" rel="noopener">${img}<span>크게 보기</span></a>`)
+    .replace(/<h2 id="강사용">[\s\S]*?<\/h2>([\s\S]*?)(?=<h2|$)/, (_, rest: string) => `<details><summary>강사용 안내</summary>${rest}</details>`);
+  // 이전은 더 오래된 소식, 다음은 더 새 소식이에요. 날짜가 같으면 curriculum.json에서 위에 적은 소식이 더 새것이에요.
+  const all = [...load().updates].reverse().sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
   const i = all.indexOf(u);
   const prev = all[i - 1];
   const next = all[i + 1];
@@ -58,7 +62,7 @@ export default async function UpdatePage({ params }: Params) {
         ]}
       />
       <PageHead crumb={[["소식", "/updates/"], [u.title]]} eyebrow={<time dateTime={u.date}>{u.date}</time>} title={u.title} lede={u.summary} />
-      <article className="prose" dangerouslySetInnerHTML={{ __html: html }} />
+      <article className="prose up-doc" dangerouslySetInnerHTML={{ __html: body }} />
       {(prev || next) && (
         <nav className="pn" aria-label="이전, 다음 소식">
           {prev ? (

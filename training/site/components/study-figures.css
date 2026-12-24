@@ -1,0 +1,67 @@
+/* 수업 안의 작은 비교 그림: 지체상금률, 담당자 시간, 재전송 순서 */
+.fg { margin: var(--sp-6) 0; max-width: var(--w-text); }
+.fg > figcaption { margin-bottom: var(--sp-3); font-weight: var(--fw-semibold); }
+.fg-note { margin-top: var(--sp-3); color: var(--sub); font-size: var(--fs-ui); }
+
+/* 막대 비교 */
+.fg-bars { position: relative; display: grid; gap: var(--sp-3); }
+.fg-row { display: grid; grid-template-columns: 132px minmax(0, 1fr) 68px; gap: var(--sp-3); align-items: center; font-size: var(--fs-ui); }
+.fg-row > b { text-align: right; font-variant-numeric: tabular-nums; }
+.fg-track { position: relative; display: flex; height: 24px; background: var(--surface-subtle); }
+.fg-track i { display: grid; place-items: center; min-width: 0; font-style: normal; font-size: var(--fs-sm); color: var(--bg); background: var(--rt, var(--rt-1)); transition: width var(--t-fast); white-space: nowrap; overflow: hidden; }
+.fg-track i + i { border-left: 2px solid var(--bg); }
+.fg-track .q { background: var(--mute); }
+.fg-track .bad { background: var(--err); }
+.fg-limit { position: absolute; inset-block: -6px; width: 2px; background: var(--ink); }
+
+/* 요청과 응답 순서 */
+.fg-seq { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6) var(--sp-10); max-width: none; }
+.fg-seq > figcaption { grid-column: 1 / -1; margin: 0; }
+.fg-seq h3 { font-size: var(--fs-ui); }
+.fg-seq svg { display: block; width: 100%; height: auto; margin-top: var(--sp-2); }
+.fg-seq svg text { font-family: var(--font-sans); font-size: 14px; fill: var(--ink); }
+.fg-seq .pole { stroke: var(--line2); stroke-width: 2; }
+.fg-seq .go { stroke: var(--rt-1); stroke-width: 3; fill: none; }
+.fg-seq .gone { stroke: var(--err); stroke-width: 3; stroke-dasharray: 5 5; fill: none; }
+.fg-seq .back { stroke: var(--rt-2); stroke-width: 3; fill: none; }
+.fg-seq .m1 { fill: var(--rt-1); } .fg-seq .m2 { fill: var(--rt-2); }
+.fg-seq .err { fill: var(--err); }
+.fg-seq p b { font-size: var(--fs-h3); }
+@media (max-width: 720px) {
+  .fg-row { grid-template-columns: minmax(0, 1fr) auto; gap: var(--sp-1) var(--sp-3); }
+  .fg-row > .fg-track { grid-column: 1 / -1; grid-row: 2; }
+  .fg-seq { grid-template-columns: minmax(0, 1fr); }
+}
+
+.fg .fg-none { background: none; border: 1px dashed var(--line2); }
+
+/* 사고 시간선 */
+.fg-time ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 2fr 1.4fr 1fr; border-top: 4px solid var(--rt-1); }
+.fg-time li { position: relative; display: grid; align-content: start; gap: 2px; padding: var(--sp-4) var(--sp-3) 0 0; font-size: var(--fs-ui); }
+.fg-time li::before { content: ""; position: absolute; top: -10px; left: 0; width: 14px; height: 14px; border: 3px solid var(--rt-1); border-radius: 50%; background: var(--bg); }
+.fg-time .many::before { display: none; }
+.fg-time .bad::before { border-color: var(--err); background: var(--err); }
+.fg-time .dots { display: flex; flex-wrap: wrap; gap: 5px; margin-top: var(--sp-2); }
+.fg-time .dots i { width: 12px; height: 12px; border: 2px solid var(--rt-1); border-radius: 50%; background: var(--rt-1); }
+.fg-time .wait .dots i { background: none; }
+/* 넓어지는 범위 */
+.fg-nest div { border: 2px solid var(--line2); padding: var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-4); }
+.fg-nest > div { border-color: var(--rt-3); }
+.fg-nest .in { margin-top: var(--sp-3); }
+.fg-nest p { font-size: var(--fs-ui); color: var(--sub); }
+.fg-nest p b { color: var(--ink); margin-right: var(--sp-2); }
+/* 메타데이터 자리 */
+.fg-meta pre { margin: 0 0 var(--sp-4); padding: var(--sp-4); background: var(--surface-subtle); font-size: var(--fs-ui); overflow-x: auto; }
+.fg-meta mark { color: inherit; background: none; border-bottom: 3px solid var(--rt-1); }
+.fg-meta mark.d { border-color: var(--rt-3); }
+.fg-meta dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5); margin: 0; }
+.fg-meta dt { color: var(--mute); font-size: var(--fs-sm); }
+.fg-meta dd { margin: var(--sp-1) 0 0; font-size: var(--fs-ui); line-height: 1.9; }
+.fg-now { grid-template-columns: 220px minmax(0, 1fr) 56px; }
+@media (max-width: 720px) {
+  .fg-now { grid-template-columns: minmax(0, 1fr) auto; }
+  .fg-meta dl { grid-template-columns: minmax(0, 1fr); }
+  .fg-time ol { grid-template-columns: minmax(0, 1fr); border-top: 0; border-left: 4px solid var(--rt-1); margin-left: 6px; gap: var(--sp-4); }
+  .fg-time li { padding: 0 0 0 var(--sp-5); }
+  .fg-time li::before { top: 3px; left: -10px; }
+}

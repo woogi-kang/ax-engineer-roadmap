@@ -10,6 +10,8 @@ import OrgMark from "@/components/OrgMark";
 import { articleJsonLd, breadcrumbJsonLd, pageMeta } from "@/lib/seo";
 import "../../library.css";
 
+import flows from "@/content/public-flows.json";
+
 type Params = { params: Promise<{ id: string }> };
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -53,12 +55,14 @@ export default async function PublicCasePage({ params }: Params) {
   const p = lib.pub[k];
   const prev = lib.pub[k - 1];
   const next = lib.pub[k + 1];
+  const flow = (flows as Record<string, string[][]>)[id];
   const src = "research/public-ax-cases.md";
   const md = (s: string) => renderRoadmapMd(src, s);
   const steps = p.parts.filter((x) => ![...RESULT, ...LEARN, ...EVID].includes(x.label));
   const results = p.parts.filter((x) => RESULT.includes(x.label));
   const learns = p.parts.filter((x) => LEARN.includes(x.label));
-  const evid = p.parts.filter((x) => EVID.includes(x.label));
+  // 근거 코드 문장은 위 표의 도입 단계와 성과가 같은 뜻을 한국어로 보여 줘서 빼요
+  const evid = p.parts.filter((x) => EVID.includes(x.label)).map((x) => ({ ...x, md: x.md.replace(/\s*근거 코드는 `[^`]+`(이?다)\./, "") }));
   const [stepsH, resultsH, learnsH, evidH, notesH] = await Promise.all([steps, results, learns, evid, p.notes].map((xs) => Promise.all(xs.map((x) => md(x.md)))));
   const related = p.related.map((cid) => r.cases.find((x) => x.id === cid)).filter((x) => !!x);
   const same = lib.pub.filter((x) => x.ind === p.ind && x.id !== p.id).slice(0, 4);
@@ -89,7 +93,7 @@ export default async function PublicCasePage({ params }: Params) {
         <div>
           <dt>분류</dt>
           <dd>
-            <span className="mono">{p.id}</span> · {regionKo(p.region)} · {IND_KO[p.ind] ?? p.ind}
+            {regionKo(p.region)} · {IND_KO[p.ind] ?? p.ind}
           </dd>
         </div>
         <div>
@@ -107,18 +111,25 @@ export default async function PublicCasePage({ params }: Params) {
       </dl>
 
       <section className="sec">
-        <SecHead title="업무는 이렇게 흘러가요" />
-        <ol className="lb-flow">
+        <SecHead title="업무와 역할" />
+        {flow && (
+          <>
+            <ol className="line lb-steps-line">
+              {flow.map(([t, who]) => (
+                <li key={t} className={who ? "is-human" : undefined}>{t}</li>
+              ))}
+            </ol>
+            <p className="lb-note lb-lead">마름모는 사람이 하는 일이에요. 아래 공개 기록을 순서대로 옮겼어요.</p>
+          </>
+        )}
+        <dl className="lb-sum lb-roles">
           {steps.map((s, n) => (
-            <li key={s.label}>
-              <span className="lb-wn">{n + 1}</span>
-              <div>
-                <b>{s.label}</b>
-                <div className="prose" dangerouslySetInnerHTML={{ __html: stepsH[n] }} />
-              </div>
-            </li>
+            <div key={s.label}>
+              <dt>{s.label}</dt>
+              <dd className="prose" dangerouslySetInnerHTML={{ __html: stepsH[n] }} />
+            </div>
           ))}
-        </ol>
+        </dl>
       </section>
 
       {results.length > 0 && (
@@ -150,10 +161,10 @@ export default async function PublicCasePage({ params }: Params) {
       </section>
 
       {learns.length > 0 && (
-        <section className="callout lb-callout">
-          <b>내 설계에서 볼 것</b>
+        <section className="sec">
+          <SecHead title="내 설계에서 볼 것" />
           {learnsH.map((h, n) => (
-            <div key={n} className="prose" dangerouslySetInnerHTML={{ __html: h }} />
+            <div key={n} className="prose lb-body" dangerouslySetInnerHTML={{ __html: h }} />
           ))}
         </section>
       )}
@@ -207,9 +218,6 @@ export default async function PublicCasePage({ params }: Params) {
                   <span className="tx">
                     <b>{x.org}</b>
                     <span>{x.w}</span>
-                  </span>
-                  <span className="meta">
-                    <OrgMark id={x.id} org={x.org} />
                   </span>
                   <ChevronRight className="go" aria-hidden="true" />
                 </Link>

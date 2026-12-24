@@ -22,6 +22,7 @@ export default function UpdatesPage() {
   // 새 강의는 단계 안 순서("파이썬 프로그래밍 1") 대신 강의 제목과 과목 배지를 보여 줘요.
   const byHref = new Map(load().chapters.map((c) => [`/chapters/${c.dir}/`, c]));
   const updateItems = items.filter((n) => n.kind === "update");
+  const months = [...Map.groupBy(updateItems, (n) => n.date.slice(0, 7))];
   const chapterItems = items.filter((n) => n.kind === "chapter");
   const latestChapterDate = chapterItems[0]?.date;
   const recentChapters = latestChapterDate ? chapterItems.filter((n) => n.date === latestChapterDate) : [];
@@ -29,17 +30,19 @@ export default function UpdatesPage() {
   const oldestEarlierDate = earlierChapters.at(-1)?.date;
   const newestEarlierDate = earlierChapters[0]?.date;
 
+  const big = new Set(updateItems.slice(0, 3));
+
   const renderChapterRow = (n: NewsItem) => {
     const c = byHref.get(n.href);
     return (
       <li key={n.href}>
-        <Link className="row" href={n.href}>
+        <Link className="row nw" href={n.href}>
           <time className="no" dateTime={n.date}>{n.date}</time>
           <span className="tx">
             <b>{c ? plainInline(c.title) : n.title}</b>
             <span>{plainInline(n.summary)}</span>
           </span>
-          <span className="meta"><span className="badge">{c?.stageTitle ?? "새 강의"}</span></span>
+          <span className="meta">{c?.stageTitle ?? "새 강의"}</span>
           <ChevronRight className="go" aria-hidden />
         </Link>
       </li>
@@ -59,7 +62,7 @@ export default function UpdatesPage() {
           }),
         ]}
       />
-      <PageHead title="소식" lede="사이트 기능과 커리큘럼 변경 사항, 날짜별 새 강의 공개 내역을 남겨요." />
+      <PageHead title="소식" lede="새로 올라온 강의와 사이트에서 달라진 점이에요." />
       <div className="filters">
         <FilterChips
           target="#news-list"
@@ -70,50 +73,63 @@ export default function UpdatesPage() {
             { value: "chapter", label: "새 강의", count: chapterItems.length },
           ]}
         />
-        <span className="count">업데이트 {updateItems.length}건 · 새 강의 {chapterItems.length}강</span>
       </div>
       <div id="news-list">
         <section data-f="update" aria-labelledby="updates-heading">
           <SecHead
             title={<span id="updates-heading">주요 업데이트</span>}
-            right={<span className="cnt">{updateItems.length}건</span>}
           />
-          <ul className="rows">
-            {updateItems.map((n) => (
-              <li key={n.href}>
-                <Link className="row" href={n.href}>
-                  <time className="no" dateTime={n.date}>{n.date}</time>
-                  <span className="tx">
-                    <b>{plainInline(n.title)}</b>
-                    <span>{plainInline(n.summary)}</span>
-                  </span>
-                  <span className="meta"><span className="badge ac">업데이트</span></span>
-                  <ChevronRight className="go" aria-hidden />
-                </Link>
-              </li>
-            ))}
-          </ul>
+          {months.map(([month, list]) => (
+            <div className="up-month" key={month}>
+              <h3>{`${month.slice(0, 4)}년 ${Number(month.slice(5))}월`}</h3>
+              <ul className="rows">
+                {list.map((n) => (
+                  <li key={n.href}>
+                    <Link className="row nw" href={n.href}>
+                      <time className="no" dateTime={n.date}>{n.date}</time>
+                      <span className="tx">
+                        <b>{plainInline(n.title)}</b>
+                        {big.has(n) && <span>{plainInline(n.summary)}</span>}
+                      </span>
+                      <ChevronRight className="go" aria-hidden />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </section>
 
         <section className="sec" data-f="chapter" aria-labelledby="chapters-heading">
           <SecHead
-            title={<span id="chapters-heading">새 강의</span>}
-            right={<span className="cnt">{chapterItems.length}강</span>}
+            title={<span id="chapters-heading">{latestChapterDate ? `최근 공개한 강의 ${recentChapters.length}강` : "최근 공개한 강의"}</span>}
           />
-          <ul className="rows">
-            {recentChapters.map(renderChapterRow)}
-          </ul>
+          <p className="up-date">{latestChapterDate}</p>
+          {[...Map.groupBy(recentChapters, (n) => byHref.get(n.href)?.stageTitle ?? "그 밖의 강의")].map(([subject, list]) => (
+            <div className="up-new" key={subject}>
+              <h3>{subject} <span>{list.length}강</span></h3>
+              <ul className="rows up-same">{list.map(renderChapterRow)}</ul>
+            </div>
+          ))}
           {earlierChapters.length > 0 && (
             <details className="more" style={{ maxWidth: "none" }}>
               <summary>
                 <ChevronRight aria-hidden="true" />
-                이전 새 강의 {earlierChapters.length}강 더 보기
+                그 전에 공개한 강의 {earlierChapters.length}강
                 {oldestEarlierDate && newestEarlierDate ? ` (${oldestEarlierDate} ~ ${newestEarlierDate})` : ""}
               </summary>
               <div>
-                <ul className="rows">
-                  {earlierChapters.map(renderChapterRow)}
-                </ul>
+                {[...Map.groupBy(earlierChapters, (n) => byHref.get(n.href)?.stageTitle ?? "그 밖의 강의")].map(([subject, list]) => (
+                  <details className="more up-subject" key={subject}>
+                    <summary>
+                      <ChevronRight aria-hidden="true" />
+                      {subject} {list.length}강
+                    </summary>
+                    <div>
+                      <ul className="rows">{list.map(renderChapterRow)}</ul>
+                    </div>
+                  </details>
+                ))}
               </div>
             </details>
           )}

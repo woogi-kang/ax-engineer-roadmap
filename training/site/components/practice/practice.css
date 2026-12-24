@@ -78,11 +78,7 @@
 /* 재생형 칸: 터미널 창 하나. 위 띠(점 세 개, 위치, 친 수), 화면(기록 + 프롬프트 뒤 입력), 아래 띠(도움말, 조용한 버튼) */
 .rp-win { border-radius: var(--r-m); background: var(--ide-bg); border: 1px solid var(--ide-line); overflow: hidden; color: var(--syn-fg); }
 .rp-top { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 14px; background: var(--ide-head); border-bottom: 1px solid var(--ide-line); font-size: var(--fs-xs); color: var(--ide-mute); }
-.rp-dots { display: inline-flex; gap: 6px; }
-.rp-dots i { width: 10px; height: 10px; border-radius: var(--r-full); background: var(--ide-line); opacity: 0.85; }
-.rp-dots i:nth-child(1) { background: var(--ide-dot-r); }
-.rp-dots i:nth-child(2) { background: var(--ide-dot-y); }
-.rp-dots i:nth-child(3) { background: var(--ide-dot-g); }
+.rp-dots { display: none; }
 .rp-where { flex: 1; min-width: 0; font-family: var(--font-mono); font-weight: var(--fw-semibold); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; }
 .rp-n { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 .rp-body { padding: 14px 16px; font-family: var(--font-mono); font-size: var(--fs-ui); line-height: 1.65; max-height: 440px; min-height: 104px; overflow: auto; cursor: text; -webkit-overflow-scrolling: touch; scrollbar-color: var(--ide-line) transparent; }

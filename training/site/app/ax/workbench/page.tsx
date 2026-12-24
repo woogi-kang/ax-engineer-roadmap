@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import AxDocOpsWorkbench from "@/components/AxDocOpsWorkbench";
 import JsonLd from "@/components/JsonLd";
-import { PageHead } from "@/components/ui";
+import { More, PageHead } from "@/components/ui";
 import { lessons } from "@/lib/ax";
 import { REPO_URL, breadcrumbJsonLd, pageMeta, webAppJsonLd } from "@/lib/seo";
 import "../study.css";
@@ -47,53 +47,35 @@ export default function WorkbenchPage() {
         ]}
       />
       <PageHead
-        crumb={[
-          ["AX 엔지니어링", "/ax/"],
-          ["준서비스 캡스톤"],
-        ]}
-        title="한국형 AX 문서·공공 API 워크벤치"
-        lede="입찰 서류를 계약 전에 검토하는 흐름을 브라우저에서 눌러 보고, 같은 일을 하는 서버를 내 컴퓨터에서 실행해요."
+        crumb={[["AX 엔지니어링", "/ax/"], ["캡스톤 실습"]]}
+        title="계약 전에 입찰 서류 검토하기"
+        lede="공공 사업에 입찰하려는 회사의 담당자가 되어 두 가지를 확인해요. 늦으면 무는 돈의 비율이 회사 상한을 넘는지, 협력사가 지금도 영업하는지예요."
       />
 
-      <section className="ax-guide" aria-labelledby="wb-scene">
-        <h2 id="wb-scene">어떤 일을 하는 화면인가요</h2>
-        <p>
-          한 회사가 공공기관의 문서 포털을 만드는 사업에 입찰하려고 해요. 담당자는 발주처(일을 맡긴 기관)가 준 시방서(만들 것과 계약 조건을 적은 문서)를 계약 전에 검토해요. 걱정은 두 가지예요. 지체상금률(약속한 날보다 늦으면 하루마다 무는 돈의 비율)이 회사가 정한 상한을 넘는지, 같이 일할 협력사가 지금도 영업 중인지예요.
-        </p>
-        <p>
-          지체상금률이 하루 0.15%면 계약 금액 1억 원에 하루 15만 원이에요. 회사 상한인 0.10%라면 하루 10만 원이고요. 열흘 늦으면 150만 원과 100만 원으로 벌어져요.
-        </p>
-        <p>
-          문서마다 볼 수 있는 역할이 정해져 있어요(ACL). 검토 결과에는 근거가 인용으로 붙어요. <code>[시방서 v2.0 · C03]</code>은 시방서 v2.0의 세 번째 조항이라는 뜻이에요.
-        </p>
-      </section>
+      <div className="ax-bench">
+        <section className="ax-guide" aria-labelledby="wb-guide">
+          <h2 id="wb-guide">확인해 볼 순서</h2>
+          <ol>
+            <li>결과 맨 위의 <strong>위험</strong> 줄에서 계약을 미뤄야 하는 까닭을 읽어요.</li>
+            <li>역할을 <strong>법무팀</strong>으로 바꾸고 새로 생긴 위험을 봐요.</li>
+            <li><strong>개정 시방서 v2.1</strong>을 체크하고 어떤 위험이 사라지는지 봐요.</li>
+            <li><strong>초기화</strong>한 뒤 <strong>HWPX 초안 생성</strong>을 누르고, 누가 승인할 수 있는지 역할을 바꿔 가며 눌러 봐요.</li>
+            <li>승인한 뒤 협력사를 바꿔요. 보고서 상태가 실제 업무에서도 그대로여도 될지 적어 두세요. 다음 강의에서 써요.</li>
+          </ol>
+          <More label="화면에 나오는 말">
+            <p>시방서는 만들 것과 계약 조건을 적은 문서예요. 지체상금률은 약속한 날보다 늦을 때 하루마다 무는 돈의 비율이에요. 0.15%면 계약 금액 1억 원에 하루 15만 원, 0.10%면 10만 원이에요.</p>
+            <p>문서마다 볼 수 있는 역할이 정해져 있어요(ACL). <code>[시방서 v2.0 · C03]</code>은 시방서 v2.0의 세 번째 조항을 근거로 썼다는 뜻이에요.</p>
+          </More>
+        </section>
+        <AxDocOpsWorkbench />
+      </div>
 
-      <AxDocOpsWorkbench />
-
-      <section className="ax-guide" aria-labelledby="wb-guide">
-        <h2 id="wb-guide">확인해 볼 순서</h2>
-        <p>
-          화면 값과 감사 로그는 동작할 때마다 옮겨 적어요. 적은 기록은 다음 강의 <Link href="/ax/evidence/">캡스톤 증거 패키지 작성</Link>에서 P단계 기준에 맞춘 증거 문서로 묶어요.
-        </p>
-        <p className="ax-note">위 화면은 결과가 코드에 정해져 있는 시뮬레이션이에요. 파일을 읽고, 검색하고, HWPX 보고서를 만드는 일은 아래 로컬 서버에서 해요. 역할도 버튼으로 고를 뿐이에요. 실제 서비스라면 서버가 로그인한 사람을 확인하고, 승인자 목록에 있는 사람인지 맞춰 봐야 해요.</p>
-        <ol>
-          <li>
-            처음 화면은 <strong>일반 담당자</strong>이고 고위험은 폐업한 협력사 1건이에요. <strong>법무팀</strong>으로 바꾸면 가려졌던 사내 계약 기준이 열리고, 지체상금률이 상한을 넘는다는 위험(<code>0.15% &gt; 0.10%</code>)이 더해져 2건이 돼요.
-          </li>
-          <li>
-            <strong>개정 시방서 v2.1</strong>을 체크하면 구버전 <code>v2.0</code>이 빠지고 지체상금률 위험이 사라져요. 폐업한 협력사 위험 1건은 남아요. 협력사를 <strong>(주)한빛시스템즈</strong>로 바꾸면 0건이 돼요.
-          </li>
-          <li>
-            <strong>초기화</strong>를 누르고 <strong>HWPX 초안 생성</strong>을 눌러요. 일반 담당자로는 승인이 막히고, 법무팀이나 임원으로 바꾸면 승인되는지 봐요.
-          </li>
-          <li>
-            승인한 상태에서 시방서 버전이나 협력사를 바꿔 봐요. 보고서 상태가 어떻게 되는지, 실제 업무에서 그래도 되는지 적어 두세요. 다음 강의에서 써요.
-          </li>
-        </ol>
-      </section>
+      <p className="ax-note">이 화면은 결과가 코드에 정해져 있는 시뮬레이션이고, 역할도 버튼으로 고를 뿐이에요. 실제 서비스라면 서버가 로그인한 사람과 승인자 목록을 맞춰 봐야 해요. 화면 값과 감사 로그는 옮겨 적어 두었다가 <Link href="/ax/evidence/">캡스톤 증거 패키지 작성</Link>에서 써요.</p>
 
       <section className="ax-guide" id="capstone-run" aria-labelledby="wb-run">
-        <h2 id="wb-run">내 컴퓨터에서 서버로 실행하기</h2>
+        <h2 id="wb-run">더 해 보기</h2>
+        <p>화면 실습은 여기까지예요. 개발 환경이 있다면 같은 검토를 내 컴퓨터의 서버로도 돌려 볼 수 있어요.</p>
+        <More label="내 컴퓨터에서 서버로 실행하기">
         <p>
           서버는 HWPX 파일을 실제로 읽고 검색해서 검토 보고서를 <code>.hwpx</code> 파일로 만들어요. API 키는 없어도 돼요. 공공 API는 저장해 둔 응답을 쓰는 Replay 모드로 돌아가요. 코드는 <a href={`${REPO_URL}/tree/main/capstone`} target="_blank" rel="noopener"><code>capstone/</code></a>과 <a href={`${REPO_URL}/tree/main/skills`} target="_blank" rel="noopener"><code>skills/</code></a> 폴더에 있어요.
         </p>
@@ -126,6 +108,7 @@ uvicorn app.main:app --port 8000`}</code>
             <strong>서버를 꺼요.</strong> 서버를 켠 터미널에서 <kbd>Ctrl</kbd>+<kbd>C</kbd>를 눌러요. 만든 보고서와 감사 로그는 <code>capstone/.runtime</code> 폴더에 남아요. 처음 상태로 돌아가려면 서버를 끈 뒤 이 폴더를 지워요.
           </li>
         </ol>
+        </More>
       </section>
 
       <nav className="pn ax-pager" aria-label="이전, 다음 학습">

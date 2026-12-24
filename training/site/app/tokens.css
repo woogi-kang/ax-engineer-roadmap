@@ -1,32 +1,33 @@
-/* 디자인 토큰: Concept 04 v2 (Luminous Craft · Calm Single-Key).
-   기본은 밝은 화면(#F7F8FA 캔버스 + #FFFFFF 카드 + 단일 키컬러 Royal Blue #2563EB)이고,
+/* 디자인 토큰: 디자인 시스템 v3(노선도).
+   기본은 밝은 화면(흰 바탕, 검은 글, 파란 링크)이고,
    오른쪽 위 버튼으로 어두운 화면(data-theme="dark")으로 바꿔요. */
 :root {
-  --bg: #f7f8fa;
+  --bg: #ffffff;
   --side: #ffffff;
   --card: #ffffff;
-  --surface-subtle: #f1f5f9;
-  --hover: #f8fafc;
-  --nav-bg: rgba(255, 255, 255, 0.88);
-  --code: #f1f5f9;
-  --inline-code-bg: #eff6ff;
-  --inline-code-ink: #1d4ed8;
-  --inline-code-line: #dbeafe;
-  --tbl-head: #f8fafc;
-  --tbl-row: #fafbfc;
+  --surface-subtle: #f3f4f6;
+  --hover: #f6f7f9;
+  --nav-bg: #ffffff;
+  --code: #f3f4f6;
+  --inline-code-bg: #f3f4f6;
+  --inline-code-ink: #16181d;
+  --inline-code-line: transparent;
+  --tbl-head: #f6f7f9;
+  --tbl-row: #ffffff;
   --tbl-line: rgba(15, 23, 42, 0.08);
-  --ink: #0f172a;
-  --sub: #334155;
-  --mute: #64748b;
-  --subtle-ink: #94a3b8;
-  --line: rgba(15, 23, 42, 0.09);
-  --line2: rgba(15, 23, 42, 0.15);
+  --ink: #16181d;
+  --sub: #434853;
+  --mute: #646b78;
+  --subtle-ink: #8a919e;
+  --line: #e4e6ea;
+  --line2: #c3c7cf;
+  --ctl: #858b98;
   /* 단일 주 키컬러 (Royal Blue) */
-  --ac: #2563eb;
-  --ac-hover: #1d4ed8;
+  --ac: #1d4fd7;
+  --ac-hover: #173fae;
   --ac-ink: #ffffff;
-  --ac-s: #eff6ff;
-  --ac-line: #dbeafe;
+  --ac-s: #eef3ff;
+  --ac-line: #b9cbf8;
   /* 의미 상태 색 (장식 금지, 상태 표시에만 사용) */
   --ok: #047857;
   --ok-s: #ecfdf5;
@@ -34,45 +35,46 @@
   --warn: #b45309;
   --warn-s: #fffbeb;
   --warn-line: #fde68a;
-  --err: #dc2626;
+  --err: #c81e1e;
   --err-s: #fef2f2;
   --err-line: #fecaca;
   --cover-bg: #0f172a;
   --logo-bg: #ffffff;
   --scrim: rgba(15, 23, 42, 0.42);
   --shadow: 0 20px 50px rgba(15, 23, 42, 0.16);
-  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-card: 0 2px 12px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
-  --shadow-card-hover: 0 10px 26px -6px rgba(15, 23, 42, 0.08), 0 3px 8px -2px rgba(15, 23, 42, 0.04);
-  --shadow-elevated: 0 18px 42px -12px rgba(15, 23, 42, 0.12), 0 4px 12px -4px rgba(15, 23, 42, 0.06);
-  --shadow-pill: 0 8px 24px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-cta: 0 6px 16px -4px rgba(37, 99, 235, 0.34);
+  --shadow-xs: none;
+  --shadow-card: none;
+  --shadow-card-hover: none;
+  --shadow-elevated: none;
+  --shadow-pill: none;
+  --shadow-cta: none;
   --font-sans: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --font-mono: "D2Coding", ui-monospace, Menlo, Consolas, monospace;
-  --top-h: 64px;
+  --top-h: 60px;
   --side-w: 264px;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --bg: #0b0f19;
-  --side: #0f1523;
-  --card: #131a29;
-  --surface-subtle: #1a2336;
-  --hover: #1b2438;
-  --nav-bg: rgba(15, 21, 35, 0.88);
-  --code: #1a2336;
-  --inline-code-bg: rgba(59, 130, 246, 0.16);
-  --inline-code-ink: #93c5fd;
-  --inline-code-line: rgba(96, 165, 250, 0.32);
-  --tbl-head: #182133;
-  --tbl-row: #101725;
+  --bg: #101216;
+  --side: #101216;
+  --card: #101216;
+  --surface-subtle: #1c1f26;
+  --hover: #181b21;
+  --nav-bg: #101216;
+  --code: #1c1f26;
+  --inline-code-bg: #22262e;
+  --inline-code-ink: #e8eaee;
+  --inline-code-line: transparent;
+  --tbl-head: #181b21;
+  --tbl-row: #101216;
   --tbl-line: rgba(148, 163, 184, 0.14);
-  --ink: #f1f5f9;
-  --sub: #cbd5e1;
-  --mute: #94a3b8;
-  --subtle-ink: #64748b;
-  --line: rgba(148, 163, 184, 0.14);
-  --line2: rgba(148, 163, 184, 0.24);
+  --ink: #eef0f3;
+  --sub: #c2c7d0;
+  --mute: #969dab;
+  --subtle-ink: #7b8290;
+  --line: #2a2e37;
+  --line2: #474d59;
+  --ctl: #737a88;
   --ac: #60a5fa;
   --ac-hover: #93c5fd;
   --ac-ink: #09111f;
@@ -91,12 +93,12 @@
   --logo-bg: #f1f5f9;
   --scrim: rgba(0, 0, 0, 0.6);
   --shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.32), 0 1px 2px rgba(0, 0, 0, 0.24);
-  --shadow-card-hover: 0 14px 32px -6px rgba(0, 0, 0, 0.45);
-  --shadow-elevated: 0 22px 48px -12px rgba(0, 0, 0, 0.58), 0 4px 14px -4px rgba(0, 0, 0, 0.35);
-  --shadow-pill: 0 10px 28px rgba(0, 0, 0, 0.42), 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-cta: 0 6px 18px -4px rgba(59, 130, 246, 0.38);
+  --shadow-xs: none;
+  --shadow-card: none;
+  --shadow-card-hover: none;
+  --shadow-elevated: none;
+  --shadow-pill: none;
+  --shadow-cta: none;
   color-scheme: dark;
 }
 
@@ -114,9 +116,6 @@
   --ide-prompt: #4ec9b0;
   --ide-warn: #fbbf24;
   --ide-err: #f48771;
-  --ide-dot-r: #ff5f56;
-  --ide-dot-y: #ffbd2e;
-  --ide-dot-g: #27c93f;
   --syn-fg: #e2e8f0;
   --syn-kw: #93c5fd;
   --syn-ctl: #c586c0;
@@ -141,7 +140,7 @@
   --lab-core-bg: #c9eee1;
 }
 
-/* ===== 디자인 시스템 v2 (DESIGN.md) =====
+/* ===== 디자인 시스템 v3 (DESIGN.md) =====
    색 말고도 글자 크기, 굵기, 간격, 모서리, 폭을 여기서만 정해요.
    화면 CSS에는 숫자 대신 이 이름을 써요. 도해(components/visuals)와 실습 칸 안쪽 그림은 예외예요. */
 :root {
@@ -153,8 +152,8 @@
   --fs-lede: 17px; /* 화면 머리 한 줄 설명 */
   --fs-h3: 18px;   /* 항목 제목 */
   --fs-h2: clamp(21px, 2.1vw, 24px); /* 절 제목 */
-  --fs-h1: clamp(28px, 3.2vw, 36px);
-  --fs-display: clamp(32px, 4.2vw, 48px); /* 첫 화면 머리에만 */
+  --fs-h1: clamp(28px, 3.4vw, 38px);
+  --fs-display: clamp(32px, 4.6vw, 54px); /* 첫 화면 머리에만 */
   --fs-mono: 0.9em;
   /* 굵기 */
   --fw-regular: 400;
@@ -178,10 +177,10 @@
   --sp-14: 56px;
   --sp-20: 80px;
   /* 모서리 */
-  --r-s: 8px;    /* 표시, 칩, 코드 */
-  --r-m: 12px;   /* 버튼, 입력 칸, 작은 카드 */
-  --r-l: 18px;   /* 카드, 목록 패널, 슬라이드 */
-  --r-xl: 22px;  /* 주요 워크스페이스 카드 */
+  --r-s: 4px;    /* 표시, 칩, 코드 */
+  --r-m: 6px;   /* 버튼, 입력 칸, 작은 카드 */
+  --r-l: 8px;   /* 카드, 목록 패널, 슬라이드 */
+  --r-xl: 8px;  /* 주요 워크스페이스 카드 */
   --r-full: 999px;
   /* 폭: 화면 틀은 하나, 글 줄 길이는 하나 */
   --w-page: 1140px;   /* 강의 본문을 뺀 모든 화면의 틀 */
@@ -191,4 +190,24 @@
   /* 움직임 */
   --t-fast: 140ms;
   --t-ui: 200ms;
+}
+
+/* 노선 색: 과정과 분야를 가를 때만 써요. 버튼이나 절 제목에는 쓰지 않아요. */
+:root {
+  --rt-1: #1d4fd7;
+  --rt-2: #00805a;
+  --rt-3: #c2410c;
+  --rt-4: #7a3fc4;
+  --rt-5: #b3186d;
+  --rt-6: #0b7285;
+  --rt-7: #8a6100;
+}
+:root[data-theme="dark"] {
+  --rt-1: #7ea6ff;
+  --rt-2: #3fc797;
+  --rt-3: #ff9360;
+  --rt-4: #b995f5;
+  --rt-5: #f285bb;
+  --rt-6: #55c3d6;
+  --rt-7: #dcb04a;
 }

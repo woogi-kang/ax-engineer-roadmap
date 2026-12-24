@@ -1,11 +1,11 @@
-.lab { margin: var(--sp-5) 0; padding: var(--sp-5); border: 1px solid var(--line); border-radius: var(--r-l); background: var(--card); box-shadow: var(--shadow-card); }
+.lab { margin: var(--sp-8) 0; padding-top: var(--sp-5); border-top: 1px solid var(--line2); }
 .lab h3 { margin: 0; font-size: var(--fs-h3); }
 .lab small { display: block; margin-top: var(--sp-3); color: var(--mute); font-size: 13px; }
 .ask { margin: var(--sp-3) 0 0; color: var(--ink); }
-.guards { margin: var(--sp-3) 0 0; padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line2); border-radius: var(--r-m); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2) var(--sp-4); }
-.guards legend { padding: 0 6px; color: var(--sub); font-size: 14px; }
-.guards label { display: flex; gap: 8px; align-items: flex-start; font-size: 15px; color: var(--ink); }
-.guards input { margin-top: 4px; accent-color: var(--ac); }
+.guards { min-width: 0; margin: var(--sp-3) 0 0; padding: 0; border: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--sp-6); }
+.guards legend { padding: 0; color: var(--sub); font-size: 14px; }
+.guards label { display: flex; gap: 10px; align-items: center; min-height: 44px; font-size: 15px; color: var(--ink); }
+.guards input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--ac); }
 .result { margin-top: var(--sp-4); padding: var(--sp-3) var(--sp-4); border: 1px solid var(--ac-line); border-radius: var(--r-m); background: var(--ac-s); display: grid; gap: 4px; }
 .result strong { color: var(--ac); }
 .result[data-bad=true] { border-color: var(--err); background: var(--err-s); }
@@ -24,3 +24,4 @@
   .guards { grid-template-columns: 1fr; }
   .handoff div { grid-template-columns: 1fr; gap: 2px; }
 }
+@media (max-width: 720px) { .sql, .sql code { white-space: pre-wrap; overflow-wrap: anywhere; } }

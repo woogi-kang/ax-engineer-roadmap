@@ -41,7 +41,7 @@ export function searchItems(): SearchItem[] {
     ...FOOTER_LINKS.map(([t, h]) => ({ t, h, s: "이용 정보" })),
     { t: "AX 엔지니어링", s: "AX 실무", h: "/ax/" },
     { t: "우리 회사에 맞는 AI 설계하기", s: "AX 설계 실습", h: "/ax/lab/", k: "예산 내부망 GPU" },
-    { t: "한국형 AX 문서·공공 API 워크벤치", s: "AX 준서비스 캡스톤", h: "/ax/workbench/", k: "HWPX ACL HITL 나라장터 국세청 법제처 기업마당 FastAPI" },
+    { t: "계약 전에 입찰 서류 검토하기", s: "AX 준서비스 캡스톤", h: "/ax/workbench/", k: "HWPX ACL HITL 나라장터 국세청 법제처 기업마당 FastAPI" },
     { t: "에이전트 심화", s: "실전 심화", h: "/tips/#harness" },
     ...lessons.map((l) => ({ t: l.title, s: "AX 엔지니어링", h: `/ax/${l.slug}/`, k: l.summary })),
     ...projects.map((p) => ({ t: p.title, s: "AX 실무 프로젝트", h: `/ax/projects/${p.slug}/`, k: p.summary })),

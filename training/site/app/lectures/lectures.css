@@ -27,48 +27,41 @@
   }
 }
 .catalog-area + .catalog-area { margin-top: var(--sp-4); }
-.catalog-nav h2 { font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--mute); margin: 0 0 var(--sp-1); }
+.catalog-nav h2 { font-size: var(--fs-sm); font-weight: var(--fw-bold); color: var(--rt); margin: 0 0 var(--sp-1); }
 .catalog-nav a { display: flex; align-items: center; gap: var(--sp-2); min-height: 34px; font-size: var(--fs-ui); color: var(--sub); line-height: var(--lh-snug); }
 .catalog-nav a .lg { flex: none; }
 .catalog-nav a:hover { color: var(--ac); }
 .catalog-nav a[aria-current] { color: var(--ac); font-weight: var(--fw-semibold); }
 .catalog-nav .catalog-extra { margin-top: var(--sp-4); }
 .catalog-nav a:focus-visible { outline-offset: -2px; }
-.catalog-subtopics { margin: 0 0 var(--sp-2) 7px; padding-left: var(--sp-4); border-left: 1px solid var(--line2); }
+.catalog-subtopics { margin: 0 0 var(--sp-2) 7px; padding-left: var(--sp-4); border-left: 2px solid var(--rt); }
 .catalog-subtopics a { min-height: 32px; font-size: var(--fs-sm); }
 .catalog-nav .catalog-next { margin-top: var(--sp-3); padding-top: var(--sp-3); border-top: 1px solid var(--line); color: var(--ac); gap: var(--sp-1); }
 .catalog-nav .catalog-next svg { width: 16px; height: 16px; }
 
-/* 분야: 이름과 한 줄 설명. 그 아래 과목 절이 이어져요. 번호(단계)는 쓰지 않고 위에서 아래가 듣는 순서예요. */
+/* 분야: 노선 하나. 과목 안의 강의가 역이에요. */
 .catalog-results .area { scroll-margin-top: calc(var(--top-h) + var(--sp-4)); }
-.catalog-results .area + .area, .catalog-results .area + .stage { margin-top: var(--sp-14); }
-.area-h { padding-bottom: var(--sp-3); border-bottom: 1px solid var(--line); }
-.area-h h2 { margin: 0; font-size: var(--fs-h2); }
-.area-h p { margin: var(--sp-1) 0 0; color: var(--sub); font-size: var(--fs-ui); }
-
-/* 과목 절: 로고와 이름, 한 줄 설명. 개수는 넣지 않아요. */
+.catalog-results .area + .area, .catalog-results .area + .stage { margin-top: var(--sp-20); }
+.area-h h2 { margin: 0; font-size: var(--fs-h1); color: var(--rt); }
 .catalog-results .stage { scroll-margin-top: calc(var(--top-h) + var(--sp-4)); margin-top: var(--sp-6); }
-.catalog-results .stage h3 { margin: 0; font-size: var(--fs-h3); }
-.catalog-results #extras h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-h2); }
+.catalog-results .stage h3 { margin: 0; font-size: var(--fs-h2); }
+.catalog-results #extras h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-h1); }
+.catalog-results h4 { margin: 0; padding: var(--sp-3) 0 0; font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--rt); }
+.catalog-results li:has(> h4)::after { top: 47px; }
+.catalog-results li:first-child:has(> h4)::before { top: 54px; }
 .stage-tg { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
 .stage-tg .lg { flex: none; }
-.stage-sum { margin: 0 0 var(--sp-2) calc(24px + var(--sp-3)); color: var(--sub); font-size: var(--fs-ui); max-width: var(--w-text); }
 .stage-tg svg { width: 20px; height: 20px; margin-left: auto; color: var(--mute); flex: none; }
 .stage-tg[aria-expanded="false"] svg { transform: rotate(-90deg); }
 .stage-tg:hover svg { color: var(--ac); }
 .catalog-results [id^="group-"] { scroll-margin-top: calc(var(--top-h) + var(--sp-4)); }
-
-/* 강의 줄: 번호, 제목과 한 줄 설명, 로고와 난이도 */
-.catalog-results .row .tx b .badge { margin-left: var(--sp-2); vertical-align: 2px; }
-.catalog-results .row .no:empty { visibility: hidden; }
-.catalog-results .row .meta { gap: var(--sp-3); }
-.catalog-results .row .lgs { gap: var(--sp-1); }
+.catalog-results .stop b .badge { margin-left: var(--sp-2); }
 .catalog-empty { padding-block: var(--sp-8); color: var(--sub); display: grid; gap: var(--sp-3); justify-items: start; }
 
 @media (prefers-reduced-motion: no-preference) {
   .stage-tg svg { transition: transform var(--t-ui) ease-out; }
 }
 
-/* 과목 끝의 미니 프로젝트 줄. 강의 줄과 구별되게 옅은 강조 배경을 깔아요. */
-.proj-row { background: var(--ac-s); }
-.proj-row .no { color: var(--ac); }
+.pj-h { width: 90px; height: 6px; background: var(--line); }
+.pj-h i { display: block; height: 100%; background: var(--rt-1); }
+.pj-n { min-width: 4em; text-align: right; }

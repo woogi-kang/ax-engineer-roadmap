@@ -1,0 +1,24 @@
+/* 첫 화면: 머리 → 노선도 → 실무 과제 → 소식과 자료 */
+.home-head { margin-bottom: var(--sp-14); }
+.home-head h1 { font-size: var(--fs-display); max-width: 15em; letter-spacing: -.035em; }
+.home-head .lede { max-width: 34em; }
+.home-go { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-6); margin-top: var(--sp-6); }
+.home-try { font-weight: var(--fw-semibold); text-decoration: underline; text-decoration-color: var(--line2); text-underline-offset: 5px; min-height: 42px; display: inline-flex; align-items: center; }
+.home-try:hover { color: var(--ac); text-decoration-color: currentColor; }
+.home-task { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr) auto; }
+.home-task > span { color: var(--sub); font-size: var(--fs-ui); }
+.home-task:hover b { color: var(--ac); }
+.home-end { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--sp-14); margin-top: var(--sp-14); }
+.home-end .sh { min-height: 28px; }
+.home-refs { list-style: none; margin: 0; padding: 0; }
+.home-refs li { border-top: 1px solid var(--line); }
+.home-refs a { display: grid; padding: 9px 0; }
+.home-refs b { font-weight: var(--fw-semibold); }
+.home-refs span { font-size: var(--fs-sm); color: var(--mute); }
+.home-refs a:hover b { color: var(--ac); }
+@media (max-width: 860px) {
+  .home-head { margin-bottom: var(--sp-10); }
+  .home-task { grid-template-columns: minmax(0, 1fr) auto; row-gap: 2px; }
+  .home-task > span { grid-row: 2; grid-column: 1; }
+  .home-end { grid-template-columns: minmax(0, 1fr); gap: var(--sp-10); }
+}

@@ -31,9 +31,9 @@ const sameInput = (a: Input, b: Input) =>
   a.draft === b.draft && a.budget === b.budget && a.daily === b.daily &&
   a.seconds === b.seconds && a.personal === b.personal && a.api === b.api && a.gpu === b.gpu;
 const switches = [
-  ["personal", "개인정보 포함"],
-  ["api", "외부 API 허용"],
-  ["gpu", "사내 GPU 보유"],
+  ["personal", "개인정보 포함", "질문에 이름이나 전화번호가 들어가요"],
+  ["api", "외부 API 허용", "다른 회사의 AI에 질문을 보내요"],
+  ["gpu", "사내 GPU 보유", "회사 컴퓨터로 AI를 돌려요"],
 ] as const;
 
 const limits = [
@@ -98,6 +98,17 @@ function simulate(input: typeof initial) {
   return { routes, selected, reason };
 }
 
+/** 값 막대와 한도 선. 선을 넘으면 붉은색이에요. */
+function Gauge({ label, text, value, limit, max }: { label: string; text: string; value: number; limit: number; max: number }) {
+  return (
+    <span className={styles.gauge} data-over={value > limit}>
+      <span>{label}</span>
+      <i aria-hidden="true"><i style={{ width: `${(value / max) * 100}%` }} /><u style={{ left: `${(limit / max) * 100}%` }} /></i>
+      <b>{text}</b>
+    </span>
+  );
+}
+
 export default function AxDesignLab() {
   const [input, setInput] = useState(initial);
   const { routes, selected, reason } = simulate(input);
@@ -111,6 +122,9 @@ export default function AxDesignLab() {
     }
   }
   if (!selected || (input.draft && selected.id === "search")) steps.push({ icon: UserRound, text: "담당자 처리" });
+
+  const maxCost = Math.max(input.budget * 10_000, ...routes.map((r) => r.cost)) * 1.05;
+  const maxSec = Math.max(input.seconds, ...routes.map((r) => r.seconds)) * 1.05;
 
   return (
     <div className={styles.lab}>
@@ -151,11 +165,11 @@ export default function AxDesignLab() {
         ))}
       </div>
       <div className={styles.checks}>
-        {switches.map(([name, label]) => (
+        {switches.map(([name, label, hint]) => (
           <label key={name}>
             <input type="checkbox" checked={input[name]} disabled={!input.draft}
               onChange={(e) => setInput({ ...input, [name]: e.target.checked })} />
-            {label}
+            <span>{label}<small>{hint}</small></span>
           </label>
         ))}
       </div>
@@ -182,7 +196,10 @@ export default function AxDesignLab() {
         {routes.map((route) => (
           <div key={route.id}>
             <dt>{route.label}</dt>
-            <dd>{estimate(route)}</dd>
+            <dd className={styles.gauges}>
+              <Gauge label="월 비용" text={`${format(route.cost / 10_000)}만 원`} value={route.cost} limit={input.budget * 10_000} max={maxCost} />
+              <Gauge label="응답" text={`${route.seconds}초`} value={route.seconds} limit={input.seconds} max={maxSec} />
+            </dd>
             <dd className={route.reasons.length ? styles.blocked : undefined}>
               {route.reasons.length ? `제외 · ${route.reasons.join(", ")}`
                 : route === selected ? "선택" : route.id === "search" ? "원문만 제공" : "대안"}
@@ -190,6 +207,7 @@ export default function AxDesignLab() {
           </div>
         ))}
       </dl>}
+      {(input.draft || !selected) && <p className={styles.key}>검은 선이 위에서 고른 월 예산과 최대 응답 시간이에요.</p>}
       <details className={styles.assumptions}>
         <summary>비용과 응답 시간은 실습용 가정이에요</summary>
         <p>사내 검색은 월 5만 원이에요. 외부 API를 쓰면 한 달 30일 동안 요청당 10원을 더해요.

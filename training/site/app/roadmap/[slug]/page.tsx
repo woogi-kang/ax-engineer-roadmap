@@ -9,6 +9,7 @@ import { chapterLogo } from "@/lib/logos";
 import { stageShort } from "@/lib/site";
 import { topicSections, findSec, listOf, firstPara, secHtml, firstFlow, flowMarkup, templateLinks, docCards, type Sec } from "@/lib/topic";
 import { ChevronRight } from "lucide-react";
+import { CurrentFlow } from "@/components/StudyFigures";
 import { Logo, More, PageHead, SecHead } from "@/components/ui";
 import JsonLd from "@/components/JsonLd";
 import LecCard from "@/components/LecCard";
@@ -110,6 +111,7 @@ export default async function TopicPage({ params }: Params) {
   let ask = t.q ?? "";
   let lead: { label: string; md: string } | null = intro ? { label: "이 문서는", md: intro } : null;
   let know: { items: string[]; sec: Sec } | null = null;
+  let tasks: string[] = [];
   let outputs: string[] = [];
   let outputsTitle = "";
   let pass: Sec | undefined, stop: Sec | undefined;
@@ -134,6 +136,7 @@ export default async function TopicPage({ params }: Params) {
       const rest = [more, ...goal.md.split("\n\n").slice(1)].join("\n\n").trim();
       lead = rest ? { label: "목적 자세히", md: rest } : null;
     }
+    tasks = listOf(take(/^주요 작업/)?.md);
     const out = take(/^산출물/);
     outputs = listOf(out?.md);
     outputsTitle = "만들 산출물";
@@ -223,6 +226,23 @@ export default async function TopicPage({ params }: Params) {
           </Link>
         ))}
       </nav>
+
+      {tasks.length > 0 && (
+        <section className="sec">
+          <SecHead title="이 순서로 해요" />
+          <ol className="line tp-tasks">
+            {tasks.map((x, n) => (
+              <li key={x}>
+                <div className="stop">
+                  <span className="no">{n + 1}</span>
+                  <b>{x}</b>
+                </div>
+              </li>
+            ))}
+          </ol>
+          {t.slug === "02-workflow-discovery" && <CurrentFlow />}
+        </section>
+      )}
 
       {t.kind === "project" && (
         <section className="sec">

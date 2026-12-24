@@ -1,0 +1,6 @@
+.jump-btn { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 20; min-height: 44px; padding: 0 var(--sp-4); border: 1px solid var(--ink); border-radius: var(--r-s); background: var(--bg); color: var(--ink); font-size: var(--fs-ui); font-weight: var(--fw-semibold); cursor: pointer; }
+.jump-dlg { width: 100%; max-width: none; max-height: 70dvh; margin: auto 0 0; padding: 0; border: 0; border-top: 2px solid var(--ink); background: var(--bg); color: var(--ink); overflow-y: auto; }
+.jump-dlg::backdrop { background: rgb(0 0 0 / .4); }
+.jump-dlg > div { display: grid; padding: var(--sp-2) var(--sp-4) calc(var(--sp-4) + env(safe-area-inset-bottom)); }
+.jump-dlg button { min-height: 48px; border: 0; border-bottom: 1px solid var(--line); background: none; color: inherit; font-size: var(--fs-body); text-align: left; cursor: pointer; }
+.jump-dlg .x { position: sticky; bottom: 0; border: 0; background: var(--bg); color: var(--ac); font-weight: var(--fw-semibold); }

@@ -263,7 +263,7 @@ export function news(): NewsItem[] {
         tag: "새 챕터",
       })),
   ];
-  return items.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.kind === b.kind ? b.href.localeCompare(a.href, "en", { numeric: true }) : a.kind === "update" ? -1 : 1));
+  return items.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.kind === "update" && b.kind === "update" ? 0 : a.kind === b.kind ? b.href.localeCompare(a.href, "en", { numeric: true }) : a.kind === "update" ? -1 : 1));
 }
 
 /** 빌드한 날 기준 7일 안에 처음 올라온 챕터에 "새 챕터" 표시를 달아요. */

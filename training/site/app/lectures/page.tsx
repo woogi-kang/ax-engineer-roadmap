@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CurriculumList from "@/components/CurriculumList";
+import Link from "next/link";
 import { PageHead } from "@/components/ui";
 import JsonLd from "@/components/JsonLd";
 import { isNew, load } from "@/lib/content";
@@ -29,7 +30,7 @@ export default function LecturesPage() {
           }),
         ]}
       />
-      <PageHead title="개발 기초" lede="분야별로 과목을 나눠 두었어요. 위에서부터 차례로 들으면 되고, 기술이나 강의 이름으로 찾을 수도 있어요." />
+      <PageHead title="개발 기초" lede={<>위에서부터 차례로 들으면 돼요. 꼭 필요한 강의만 먼저 보려면 <Link href="/start/">시작하기</Link>의 순서를 따라요. 막대 세 칸은 난이도예요.</>} />
       <CurriculumList areas={areas} extras={extras} fresh={fresh} />
     </>
   );

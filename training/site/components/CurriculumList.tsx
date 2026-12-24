@@ -8,7 +8,7 @@ import { useLectureFilter } from "@/app/lectures/LectureFilter";
 import type { Area, Extra, Stage } from "@/lib/content";
 import { plainInline, renderInline } from "@/lib/inline";
 import { matchesChapter, matchesExtra, subjects } from "@/lib/catalog";
-import { chapterLogos, extraLogos, LOGOS, logoSrc, type LogoKey } from "@/lib/logos";
+import { LOGOS, logoSrc, type LogoKey } from "@/lib/logos";
 
 type Props = { areas: Area[]; extras: Extra[]; fresh: string[] };
 
@@ -23,9 +23,6 @@ function Mark({ k, size, decorative }: { k: LogoKey; size: number; decorative?: 
       width={size} height={size} style={{ "--s": `${size}px` } as React.CSSProperties} />
   );
 }
-function Marks({ ks }: { ks: LogoKey[] }) {
-  return <span className="lgs">{ks.slice(0, 3).map((k) => <Mark key={k} k={k} size={20} />)}</span>;
-}
 
 /** 난이도 막대. components/ui.tsx의 Diff와 같은 모양이에요. */
 function Level({ name }: { name: keyof typeof LEVELS }) {
@@ -36,6 +33,9 @@ function Level({ name }: { name: keyof typeof LEVELS }) {
     </span>
   );
 }
+
+/** 홈 노선도에서 개발 기초가 쓰는 색 */
+const rt = { "--rt": "var(--rt-1)" } as React.CSSProperties;
 
 /** 넓은 화면에서 목록 옆에 붙는 목차예요. 분야 아래 과목을 로고와 함께 두고, 스크롤 중인 과목의 묶음만 펼쳐요. */
 function StageNav({ areas, hasExtras, jump }: {
@@ -84,7 +84,7 @@ function StageNav({ areas, hasExtras, jump }: {
   return (
     <nav ref={nav} id="stage-links" className="catalog-nav" aria-label="분야와 과목">
       {areas.map((a) => (
-        <div className="catalog-area" key={a.id}>
+        <div className="catalog-area" key={a.id} style={rt}>
           <h2>{a.title}</h2>
           {a.stages.map((s) => {
             const id = `stage-${s.no}`;
@@ -92,7 +92,7 @@ function StageNav({ areas, hasExtras, jump }: {
             return (
               <div key={id}>
                 <a href={`#${id}`} onClick={jump} aria-current={active ? "location" : undefined}>
-                  <Mark k={s.logo} size={16} decorative />{s.title}
+                  {s.title}
                 </a>
                 {active && s.groups.length > 1 && <div className="catalog-subtopics">
                   {s.groups.map((g) => <a key={g.from} href={`#group-${g.from}`} onClick={jump}>{g.title}</a>)}
@@ -111,6 +111,11 @@ function StageNav({ areas, hasExtras, jump }: {
 export default function CurriculumList({ areas, extras, fresh }: Props) {
   const { subject, level, search, apply, reset: clearFilters } = useLectureFilter();
   const [closed, setClosed] = useState<number[]>([]);
+  // 처음에는 첫 과목만 펼쳐 과목 이름부터 훑게 해요. 특정 강의로 온 주소나 거르기가 있으면 모두 펼쳐요.
+  useEffect(() => {
+    if (location.hash || location.search) return;
+    setClosed(areas.flatMap((a) => a.stages.map((s) => s.no)).slice(1));
+  }, [areas]);
   const input = useRef<HTMLInputElement>(null);
   const query = search.trim().toLowerCase();
   const filterStage = (stage: Stage) => {
@@ -166,48 +171,43 @@ export default function CurriculumList({ areas, extras, fresh }: Props) {
         <StageNav areas={areas} hasExtras={extras.length > 0} jump={jump} />
         <div className="catalog-results" id="lec-list">
           {visible.map((a) => (
-            <div className="area" id={`area-${a.id}`} key={a.id}>
+            <div className="area" id={`area-${a.id}`} key={a.id} style={rt}>
               <header className="area-h">
                 <h2>{a.title}</h2>
-                <p>{a.summary}</p>
               </header>
           {a.stages.map((s) => {
             const isClosed = closed.includes(s.no);
+            const all = s.groups.flatMap((g) => g.chapters);
             return (
               <section className="stage" data-stage={s.no} id={`stage-${s.no}`} key={s.no}>
                 <h3>
                   <button className="stage-tg" type="button" aria-expanded={!isClosed} aria-controls={`chapters-${s.no}`}
                     onClick={() => setClosed(isClosed ? closed.filter((n) => n !== s.no) : [...closed, s.no])}>
-                    <Mark k={s.logo} size={24} decorative />
+                    {!(s.logo === "python" && !/파이썬/.test(s.title)) && <Mark k={s.logo} size={24} decorative />}
                     <span className="stage-t">{s.title}</span>
+                    <span className="stage-n">{all.length}강{isClosed && all.length > 1 && <span> · {plainInline(all[0].title)}부터 {plainInline(all.at(-1)!.title)}까지</span>}</span>
                     <ChevronDown aria-hidden />
                   </button>
                 </h3>
-                {!isClosed && <p className="stage-sum">{s.summary}</p>}
-                <ul className="rows" id={`chapters-${s.no}`} hidden={isClosed}>
+                <ul className="line" id={`chapters-${s.no}`} hidden={isClosed}>
                   {s.groups.flatMap((g) => g.chapters.map((c, k) => (
                     <li key={c.dir} id={k === 0 ? `group-${g.from}` : undefined}>
-                      <Link className="row ch-row" data-track={c.trackKey} data-level={LEVELS[c.level]} href={`/chapters/${c.dir}/`}>
+                      {k === 0 && s.groups.length > 1 && <h4>{g.title}</h4>}
+                      <Link className="stop ch-row" data-track={c.trackKey} data-level={LEVELS[c.level]} href={`/chapters/${c.dir}/`}>
                         <span className="no">{c.seq}</span>
-                        <span className="tx">
-                          <b>{plainInline(c.title)}{fresh.includes(c.dir) && <span className="badge ok">새 강의</span>}</b>
-                          <span dangerouslySetInnerHTML={{ __html: renderInline(c.shortGoal ?? c.goal) }} />
-                        </span>
-                        <span className="meta"><Marks ks={chapterLogos(c.no, c.track, c.dir)} /><Level name={c.level} /></span>
-                        <ChevronRight className="go" aria-hidden />
+                        <b>{plainInline(c.title)}{fresh.includes(c.dir) && <span className="badge ok">새 강의</span>}</b>
+                        <span className="ds" dangerouslySetInnerHTML={{ __html: renderInline(c.shortGoal ?? c.goal) }} />
+                        <Level name={c.level} />
                       </Link>
                     </li>
                   )))}
                   {s.project && (
-                    <li>
-                      <Link className="row ch-row proj-row" href={`/lectures/projects/${s.project.dir}/`}>
-                        <span className="no" aria-hidden>✦</span>
-                        <span className="tx">
-                          <b>미니 프로젝트 · {s.project.title}</b>
-                          <span dangerouslySetInnerHTML={{ __html: renderInline(s.project.goal) }} />
-                        </span>
-                        <span className="meta"><span className="badge ac">복습 프로젝트</span></span>
-                        <ChevronRight className="go" aria-hidden />
+                    <li className="is-proj">
+                      <Link className="stop ch-row proj-row" href={`/lectures/projects/${s.project.dir}/`}>
+                        <span className="no" aria-hidden />
+                        <b>{s.project.title}</b>
+                        <span className="ds" dangerouslySetInnerHTML={{ __html: renderInline(s.project.goal) }} />
+                        <span className="badge">미니 프로젝트</span>
                       </Link>
                     </li>
                   )}
@@ -223,17 +223,13 @@ export default function CurriculumList({ areas, extras, fresh }: Props) {
           </div>}
           {supplements.length > 0 && <section className="stage" id="extras">
             <h2 id="tips">번외 강의</h2>
-            <ul className="rows">
+            <ul className="line is-list">
               {supplements.map((e) => (
                 <li key={e.dir}>
-                  <Link className="row" href={`/extras/${e.dir}/`}>
+                  <Link className="stop" href={`/extras/${e.dir}/`}>
                     <span className="no" aria-hidden />
-                    <span className="tx">
-                      <b>{e.title}</b>
-                      <span>관련 강의 {e.relatedChapters.map((r) => r.no + "강").join(", ")}</span>
-                    </span>
-                    <span className="meta"><Marks ks={extraLogos(e.dir)} /></span>
-                    <ChevronRight className="go" aria-hidden />
+                    <b>{e.title}</b>
+                    <span className="ds">관련 강의 {e.relatedChapters.map((r) => r.label).join(", ")}</span>
                   </Link>
                 </li>
               ))}
