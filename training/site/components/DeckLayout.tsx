@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Download, ExternalLink } from "lucide-react";
+import { Download, ExternalLink, Maximize2 } from "lucide-react";
 
 type Props = {
   src: string;
@@ -49,6 +49,7 @@ export default function DeckLayout({ src, pdf, title, slides, children }: Props)
   }, [slides.length, src]);
 
   useEffect(() => {
+    try { sessionStorage.setItem("slides-fs-tip", "1"); } catch { /* 저장소를 막은 브라우저 */ }
     showCoverTitle(frame.current);
     const fromHash = () => {
       const hit = /^#slide-(\d+)$/.exec(location.hash);
@@ -94,6 +95,8 @@ export default function DeckLayout({ src, pdf, title, slides, children }: Props)
       history.replaceState(history.state, "", link.hash);
       go(Number(link.hash.slice("#slide-".length)));
     }}>
+      {/* 플레이어의 "전체 화면(F)" 안내가 표지 제목을 가려서, 이미 본 것으로 적어 두고 아래에 단추를 둬요. */}
+      <script dangerouslySetInnerHTML={{ __html: 'try{sessionStorage.setItem("slides-fs-tip","1")}catch(e){}' }} />
       <div className="player slide-box" id="player">
         <iframe ref={frame} src={src} title={title + " 슬라이드"} allow="fullscreen; clipboard-write" allowFullScreen
           onLoad={e => {
@@ -116,6 +119,11 @@ export default function DeckLayout({ src, pdf, title, slides, children }: Props)
             </li>)}
           </ol>
         </details>
+        <button type="button" className="deck-full" title="키보드에서는 F" onClick={() => {
+          const el = frame.current;
+          if (el?.requestFullscreen) void el.requestFullscreen().then(() => el.contentWindow?.focus()).catch(() => window.open(src, "_blank", "noopener"));
+          else window.open(src, "_blank", "noopener");
+        }}><Maximize2 size={16} aria-hidden />크게 보기</button>
         <a href={src} target="_blank" rel="noopener"><ExternalLink size={16} aria-hidden />새 창으로 보기</a>
         <a href={pdf} target="_blank" rel="noopener"><Download size={16} aria-hidden />PDF 받기</a>
       </div>

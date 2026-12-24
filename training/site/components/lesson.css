@@ -66,11 +66,7 @@
   .lesson .cb-flow:not(.cb-flow-v) .cb-farr svg { transform: rotate(90deg); }
 }
 /* 셸 칸과 터미널 기록: 실제 터미널 창처럼. 위 띠에 점 세 개, 명령 줄 앞에 프롬프트(복사에는 안 들어가요) */
-.lesson .cb-dots { display: inline-flex; gap: 6px; margin-right: 10px; }
-.lesson .cb-dots i { width: 10px; height: 10px; border-radius: var(--r-full); background: var(--ide-line); opacity: 0.85; }
-.lesson .cb-dots i:nth-child(1) { background: var(--ide-dot-r); }
-.lesson .cb-dots i:nth-child(2) { background: var(--ide-dot-y); }
-.lesson .cb-dots i:nth-child(3) { background: var(--ide-dot-g); }
+.lesson .cb-dots { display: none; }
 .lesson .cb-dots + .cb-l { flex: 1; }
 .lesson .cb.cb-shell pre .line.ln-cmd::before { content: "$ "; color: var(--ide-prompt); font-weight: var(--fw-semibold); user-select: none; }
 .lesson .cb.cb-shell code[class*="language-powershell"] .line.ln-cmd::before { content: "PS> "; }

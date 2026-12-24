@@ -33,6 +33,32 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   });
 }
 
+/** 사례 양식의 빈칸 예시. 화면에만 보이고 복사하는 원문에는 들어가지 않아요. */
+const EG: Record<string, string> = {
+  "실제 / 익명화 / 시뮬레이션": "시뮬레이션",
+  "공개 가능한 범위": "처리 건수와 시간만, 고객 이름은 빼고",
+  "확인한 사실": "반품 문의가 하루 40건 들어온다",
+  "가설·미확인": "절반은 정해진 답으로 끝날 것 같다",
+  "문제": "주문을 찾느라 답이 늦다",
+  "주요 사용자": "상담원 5명",
+  "업무 책임자": "고객지원 팀장",
+  "현재 기준선": "하루 40건, 건당 12분",
+  "실패 시 예상 피해": "잘못 안내한 고객이 반품 기한을 넘긴다",
+  "데이터 계약": "주문 번호와 접수일은 비어 있으면 안 된다",
+  "업무 실행 규칙": "AI는 초안만 쓰고 발송하지 않는다",
+  "시스템 통합": "주문 조회만 연결",
+  "자율성": "제안까지만",
+  "권한·승인": "환불은 팀장이 승인",
+  "평가": "지난 문의 60건으로 채점",
+  "관측성": "입력, 결과, 승인한 사람을 기록",
+  "복구": "오안내가 1건 나오면 자동 안내를 끈다",
+  "사용자 검수": "상담원 2명이 일주일 사용",
+  "교육·지원": "30분 설명과 질문 채널",
+  "수정 부담": "초안 10개 중 3개를 고쳤다",
+  "기존 절차": "한 달 동안 함께 유지",
+  "운영 책임": "고객지원 팀장",
+};
+
 export default async function TemplatePage({ params }: Params) {
   const t = get((await params).slug);
   const all = roadmap().templates;
@@ -41,8 +67,16 @@ export default async function TemplatePage({ params }: Params) {
   const next = all[k + 1];
   const raw = readRm(t.path);
   // 양식 원문은 제목 줄만 빼고 그대로 보여 줘요(원문 첫 문단도 양식의 일부예요).
-  const html = await renderRoadmapMd(t.path, raw.replace(/^# .+\n+/m, ""));
-  const heads = sections(raw).map((s) => s.title);
+  // 빈 코드 칸과 빈 표 줄은 화면에서만 채워 넣을 자리로 바꿔 보여 줘요. 복사하는 원문은 그대로예요.
+  // 사례 양식의 0번은 저장소에 올릴 때만 써서 화면에서는 맨 뒤로 보내요.
+  const zero = t.slug === "case-study-template" ? (/## 0\.[\s\S]*?(?=\n## 1\.)/.exec(raw)?.[0] ?? "") : "";
+  const shown = zero ? `${raw.replace(zero, "")}\n\n${zero}` : raw;
+  const html = (await renderRoadmapMd(t.path, shown.replace(/^# .+\n+/m, "").replace(/```text\n([^`]*?→[^`]*?)```/g, (_, x: string) =>
+    `<ol class="lb-blankflow">${x.trim().split("\n").map((l) => `<li>${l.replace("→", "").trim() || "<i>할 일</i>"}</li>`).join("")}</ol>`)))
+    .replace(/<li>\s*<\/li>/g, '<li class="lb-blank"></li>')
+    .replace(/<li>([^<:]+):\s*<\/li>/g, (all, k: string) => (zero && EG[k] ? `<li>${k}:<i class="lb-eg">예: ${EG[k]}</i></li>` : all))
+    .replace(/(<h2 id="0-[^"]*">)([\s\S]*)$/, (all, h: string, body: string) => (zero ? `<details class="lb-zero"><summary>이 저장소에 사례를 올릴 때만 채우는 항목</summary>${h}${body}</details>` : all));
+  const heads = sections(shown).map((s) => s.title);
   const slugOf = (h: string) =>
     h
       .toLowerCase()
@@ -75,7 +109,7 @@ export default async function TemplatePage({ params }: Params) {
         lede={TEMPLATE_DESC[t.slug]}
         acts={
           <>
-            <CopyText text={raw} label="마크다운 복사" className="btn pri" />
+            <CopyText text={raw} label="양식 복사" className="btn pri" />
             <a className="btn" href={`data:text/markdown;charset=utf-8,${encodeURIComponent(raw)}`} download={`${t.slug}.md`}>
               <Download aria-hidden="true" />
               .md 파일 받기
@@ -107,15 +141,21 @@ export default async function TemplatePage({ params }: Params) {
         )}
       </dl>
       <section className="sec">
-        <SecHead title="양식" right={<a href={ghBlob(t.path)}>원문</a>} />
-        <nav className="chips lb-toc" aria-label="양식 항목">
-          {heads.map((h) => (
-            <a key={h} className="chip lb-chip" href={`#${slugOf(h)}`}>
-              {h}
-            </a>
-          ))}
-        </nav>
-        <article className="prose lb-body" dangerouslySetInnerHTML={{ __html: html }} />
+        <SecHead title="채울 항목" right={<a href={ghBlob(t.path)}>원문</a>} />
+        <p className="lb-note lb-lead">
+          복사한 글은 노션이나 깃허브처럼 마크다운을 읽는 곳에 붙여 넣어 채워요.
+          {t.slug === "case-study-template" && <> 맨 뒤의 0번은 이 저장소에 사례를 올릴 때만 채워요. 완성한 모습은 <Link className="lk" href="/library/cases/beauty-d2c-voc/">업무 사례</Link>에서 봐요.</>}
+        </p>
+        <div className="lb-form">
+          <nav className="lb-toc" aria-label="양식 항목">
+            {heads.map((h) => (
+              <a key={h} href={`#${slugOf(h)}`}>
+                {h}
+              </a>
+            ))}
+          </nav>
+          <article className="prose lb-body lb-sheet" dangerouslySetInnerHTML={{ __html: html }} />
+        </div>
       </section>
       <nav className="pn" aria-label="이전, 다음 양식">
         {prev ? (

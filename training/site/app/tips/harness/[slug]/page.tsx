@@ -4,6 +4,7 @@ import path from "node:path";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
+import { IncidentTimeline, ReviewTime } from "@/components/StudyFigures";
 import JsonLd from "@/components/JsonLd";
 import LessonTools from "@/components/LessonTools";
 import { PageHead, SecHead } from "@/components/ui";
@@ -39,6 +40,13 @@ export default async function Deep({params}: Props) {
   const related = lessons.map((l, j) => ({...l, no: axNumber(j)})).filter(l => l.extra === lesson.slug);
   const md = await readFile(path.join(process.cwd(), "content", "harness", `${lesson.slug}.md`), "utf8");
   const html = await renderMarkdown(md, (h) => h, [rehypeLesson]);
+  const cut = lesson.slug === "operations" ? html.indexOf("</table>") : -1;
+  const end = cut < 0 ? html.length : html.indexOf("</div>", cut) + 6;
+  const rest = html.slice(end);
+  // 중단과 복구의 상황을 적은 둘째 문단 바로 뒤에 시간선을 놓아요
+  const at = rest.indexOf("중단과 복구</");
+  const stop = at < 0 ? rest.length : rest.indexOf("</p>", rest.indexOf("</p>", at) + 4) + 4;
+  const [head, tail, after] = [html.slice(0, end), rest.slice(0, stop), rest.slice(stop)];
   return (
     <>
       <JsonLd
@@ -60,11 +68,17 @@ export default async function Deep({params}: Props) {
       />
       <PageHead
         crumb={[["실전 심화", "/tips/"], ["에이전트 심화", "/tips/#harness"]]}
-        eyebrow={axNumber(i)}
         title={lesson.title}
         lede={lesson.summary}
       />
-      <article className="prose lesson harness-text" dangerouslySetInnerHTML={{__html: html}}/>
+      <article className="harness-text">
+        {/* 첫 표 바로 뒤에 두 버전의 시간을 막대로 견줘요 */}
+        <div className="prose lesson" dangerouslySetInnerHTML={{__html: head}}/>
+        {tail && <ReviewTime />}
+        {tail && <div className="prose lesson" dangerouslySetInnerHTML={{__html: tail}}/>}
+        {after && <IncidentTimeline />}
+        {after && <div className="prose lesson" dangerouslySetInnerHTML={{__html: after}}/>}
+      </article>
       <LessonTools />
       <section className="sec">
         <SecHead title="관련 AX 수업" />

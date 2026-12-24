@@ -55,7 +55,9 @@ export default function QuizBox({ parts }: { parts: ViewPart[] }) {
     if (r.top < 60 || r.top > innerHeight * 0.6) el.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [pos, round]);
   useEffect(() => {
-    if (answered) next.current?.focus({ preventScroll: true });
+    if (!answered || !next.current) return;
+    next.current.focus({ preventScroll: true });
+    next.current.scrollIntoView({ block: "nearest" });
   }, [answered]);
 
   const digit = useRef<(e: KeyboardEvent) => void>(() => {});

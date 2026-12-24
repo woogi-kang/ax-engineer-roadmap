@@ -1,5 +1,5 @@
 /* 사례·자료 영역(/library/)에서만 쓰는 모양이에요. 줄 목록, 탭, 거르기 줄, 알림 상자는 globals.css 공통 조각을 써요.
-   값은 tokens.css의 디자인 시스템 v1 이름만 써요. 폭은 .main이 정해요. */
+   값은 tokens.css의 디자인 시스템 v3 이름만 써요. 폭은 .main이 정해요. */
 
 .lk { color: var(--ac); text-decoration: underline; text-underline-offset: 3px; }
 .lb-note { color: var(--mute); font-size: var(--fs-sm); margin-top: var(--sp-3); max-width: var(--w-text); }
@@ -56,7 +56,7 @@ li.row { align-items: flex-start; }
 .lb-steps small { color: var(--sub); font-size: var(--fs-ui); }
 .lb-cmd { position: relative; background: var(--ide-bg); color: var(--syn-fg); border: 1px solid var(--ide-line); border-radius: var(--r-m); min-width: 0; }
 .lb-cmd pre { margin: 0; padding: var(--sp-3) 104px var(--sp-3) var(--sp-4); overflow-x: auto; font-size: var(--fs-ui); line-height: 1.65; color: var(--syn-fg); scrollbar-color: var(--ide-line) transparent; }
-.lb-cmd code { background: none; border: 0; padding: 0; font-size: inherit; color: inherit; white-space: pre; }
+.lb-cmd code { background: none; border: 0; padding: 0; font-size: inherit; color: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
 .lb-cp { position: absolute; top: 8px; right: 8px; display: inline-flex; gap: 5px; align-items: center; height: 30px; padding: 0 var(--sp-3); border: 1px solid var(--ide-line); border-radius: var(--r-s); background: var(--ide-head); color: var(--ide-mute); font-size: var(--fs-xs); font-weight: var(--fw-semibold); cursor: pointer; white-space: nowrap; }
 .lb-cp:hover { border-color: var(--ide-mute); color: var(--syn-fg); background: var(--ide-line); }
 .lb-cp svg { width: 14px; height: 14px; }
@@ -113,13 +113,18 @@ a.lb-bar:hover .lb-track i { background: var(--ac); }
 .lb-id { padding: 0 var(--sp-2); font-size: var(--fs-xs); }
 .lb-id:hover { border-color: var(--ac); color: var(--ac); }
 
-/* 업무 흐름: 번호와 본문 */
-.lb-flow { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-6); max-width: var(--w-text); }
-.lb-flow li { display: grid; grid-template-columns: 2.5ch minmax(0, 1fr); gap: var(--sp-3); }
-.lb-flow li > div { min-width: 0; }
-.lb-flow b { font-size: var(--fs-body); font-weight: var(--fw-semibold); }
-.lb-flow .prose { color: var(--sub); }
-.lb-flow .prose p:first-child { margin-top: var(--sp-1); }
+/* 업무 흐름: 노선. 네모는 사람이 맡는 단계예요. */
+/* 사람이 확인하는 역: 마름모. 네모는 실습에만 써요. */
+.line > li.is-human::after { border-radius: 0; background: var(--rt); transform: rotate(45deg); }
+.lb-steps-line, .lb-flowline { --rt: var(--rt-2); max-width: var(--w-text); }
+.lb-steps-line > li { padding-block: 7px; }
+.lb-flowline > li { padding-block: var(--sp-3); }
+.lb-flowline .prose { color: var(--sub); }
+.lb-flowline .prose p:first-child { margin-top: 2px; }
+.lb-why { margin-bottom: var(--sp-10); }
+.lb-why .lb-bars { max-width: var(--w-text); gap: 0; }
+.lb-why a.lb-bar { min-height: 40px; }
+.lb-why .lb-bl { color: var(--ac); font-weight: var(--fw-semibold); }
 .lb-wn { font-family: var(--font-mono); font-size: var(--fs-sm); color: var(--mute); font-variant-numeric: tabular-nums; line-height: var(--lh-snug); padding-top: 3px; }
 .sh .lb-wn { margin-right: var(--sp-3); }
 
@@ -134,4 +139,63 @@ a.lb-bar:hover .lb-track i { background: var(--ac); }
 
 /* 실무 템플릿 */
 .lb-when + .lb-when { margin-top: var(--sp-10); }
-.lb-toc { margin: 0 0 var(--sp-4); }
+.lb-form { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--sp-6) var(--sp-14); align-items: start; }
+.lb-toc { position: sticky; top: calc(var(--top-h) + var(--sp-5)); display: grid; border-top: 1px solid var(--line2); }
+.lb-toc a { padding: 9px 0; border-bottom: 1px solid var(--line); color: var(--sub); font-size: var(--fs-ui); line-height: var(--lh-snug); }
+.lb-toc a:hover { color: var(--ac); }
+/* 콜론으로 끝나는 빈 항목은 적는 칸처럼 밑줄을 그어요 */
+.lb-sheet > :first-child { margin-top: 0; }
+.lb-sheet ul { list-style: none; padding-left: 0; }
+.lb-sheet ul > li { padding: 8px 0; border-bottom: 1px solid var(--line2); }
+@media (max-width: 860px) { .lb-form { grid-template-columns: minmax(0, 1fr); } .lb-toc { position: static; } .lb-toc a { min-height: 44px; display: flex; align-items: center; } }
+
+.lb-map { margin-bottom: var(--sp-10); }
+.lb-map h2 { margin-bottom: var(--sp-4); font-size: var(--fs-h3); }
+/* 줄 오른쪽 값은 칸을 맞춰 세로로 비교해요 */
+.lb-c { width: 104px; }
+@media (max-width: 560px) { .lb-c { width: auto; } }
+
+/* 양식: 채워 넣을 자리 */
+.lb-blankflow { display: flex; flex-wrap: wrap; gap: var(--sp-2) 0; list-style: none; margin: 0; padding: 0; }
+.lb-blankflow li { display: flex; align-items: center; margin: 0; }
+.lb-blankflow li + li::before { content: "→"; margin: 0 var(--sp-3); color: var(--mute); }
+.lb-blankflow i { display: inline-block; min-width: 96px; border-bottom: 1px solid var(--line2); color: var(--mute); font-style: normal; font-size: var(--fs-ui); }
+.lb-sheet .lb-blank { min-height: 40px; }
+.lf-fold > summary { min-height: 40px; display: flex; align-items: center; color: var(--ac); font-size: var(--fs-ui); cursor: pointer; }
+.lf-fold > div { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+/* 난이도별 묶음: 찾기 결과가 없는 묶음은 숨겨요 */
+.lb-diff:not(:has([data-item]:not([hidden]))) { display: none; }
+.lb-diff + .lb-diff { margin-top: var(--sp-8); }
+.lb-diff > h2 { display: flex; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-2); font-size: var(--fs-h3); }
+/* 0~100% 축 위의 목표와 실제 */
+.lb-goal { max-width: var(--w-text); margin: var(--sp-5) 0; }
+.lb-goal figcaption { font-weight: var(--fw-semibold); margin-bottom: 34px; }
+.lb-goal > div { position: relative; height: 12px; background: var(--line); }
+.lb-goal i { display: block; height: 100%; background: var(--err); }
+.lb-goal u { position: absolute; top: -8px; width: 3px; height: 28px; background: var(--ink); }
+.lb-goal span { position: absolute; bottom: 24px; transform: translateX(-100%); font-size: var(--fs-sm); white-space: nowrap; }
+.lb-goal .now { top: 20px; bottom: auto; color: var(--err); font-weight: var(--fw-semibold); }
+.lb-goal p { margin-top: 34px; font-size: var(--fs-sm); color: var(--mute); }
+
+
+.lb-steps-line > li, .lb-res .lb-bar > span:first-child { font-size: var(--fs-ui); }
+/* 공개 사례 분포 */
+.lb-pub .meta .lb-c:not(.ok) { color: var(--mute); }
+.lb-pub .lb-c { width: 128px; }
+@media (max-width: 720px) { .lb-pub .lb-c { width: auto; } }
+
+.lb-why .lb-bar { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr) 40px; padding-block: 6px; }
+.lb-why .lb-bl small { display: block; color: var(--mute); font-size: var(--fs-sm); font-weight: var(--fw-regular); }
+
+.lb-id { min-height: 32px; font-family: var(--font-sans); }
+@media (max-width: 720px) { .lb-id { min-height: 44px; } }
+
+.lb-end { margin-top: var(--sp-8); padding: var(--sp-3) 0; border-block: 2px solid var(--ink); font-weight: var(--fw-semibold); }
+.lb-eg { margin-left: var(--sp-2); color: var(--mute); font-style: normal; font-size: var(--fs-ui); }
+.lb-zero { margin-top: var(--sp-8); }
+.lb-pub .cmx small { display: block; color: var(--mute); font-size: var(--fs-sm); font-weight: var(--fw-regular); }
+
+.lb-bar[data-dim] .lb-track i { background: var(--line2); }
+.lb-bar[data-dim] { color: var(--mute); }
+.lb-prop { margin-top: var(--sp-6); max-width: var(--w-text); }
+.lb-prop h3 { margin-bottom: var(--sp-2); }

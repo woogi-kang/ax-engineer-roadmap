@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getChapter, load } from "@/lib/content";
 import { chapterLogos } from "@/lib/logos";
 import { renderInline, plainInline } from "@/lib/inline";
+import { MetadataPlaces } from "@/components/StudyFigures";
 import { PageHead, coverSrc } from "@/components/ui";
 import ChapterBody from "@/components/ChapterBody";
 import JsonLd from "@/components/JsonLd";
@@ -67,6 +68,7 @@ export default async function ChapterPage({ params }: Params) {
         title={c.title}
         lede={<span dangerouslySetInnerHTML={{ __html: renderInline(c.goal) }} />}
       />
+      {c.dir === "101-next-metadata" && <MetadataPlaces />}
       <ChapterBody chapter={c} />
       <nav className="pn chapter-pager" aria-label="이전, 다음 강의">
         {c.prevProject ? (

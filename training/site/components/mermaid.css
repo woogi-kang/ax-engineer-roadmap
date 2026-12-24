@@ -1,6 +1,10 @@
 /* Mermaid 도해 칸. AX 강의와 로드맵 문서가 같이 써요. */
-.ax-mermaid { margin: var(--sp-5) 0; padding: clamp(14px, 2.5vw, 24px); border: 1px solid var(--line); border-radius: var(--r-l); background: var(--card); overflow-x: auto; text-align: center; }
+.ax-mermaid { margin: var(--sp-5) 0; padding: clamp(14px, 2.5vw, 24px); border-block: 1px solid var(--line2); overflow-x: auto; text-align: center; }
 .ax-mermaid svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
 /* 글자가 원래 크기의 75%보다 작아지지 않게 하고, 넘치면 가로로 밀어 봐요. */
-.ax-mermaid svg { min-width: calc(var(--natural, 0px) * .75); }
+.ax-mermaid svg { min-width: calc(var(--natural, 0px) * .6); }
 .ax-mermaid .mermaid-fallback { margin: 0; text-align: left; font-size: var(--fs-sm); color: var(--sub); background: transparent; border: none; padding: 0; white-space: pre; }
+
+/* 도구 기본 모양의 그림자와 하늘색 바탕을 빼요 */
+.ax-mermaid svg :is(.node, .state, .statediagram-state) :is(rect, path, polygon) { filter: none !important; }
+.ax-mermaid svg [style*="drop-shadow"], .ax-mermaid svg [filter] { filter: none !important; }

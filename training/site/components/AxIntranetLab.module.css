@@ -39,7 +39,7 @@
   min-height: 44px;
   margin-top: 4px;
   padding: 6px 8px;
-  border: 1px solid var(--line2);
+  border: 1px solid var(--ctl);
   border-radius: var(--r-s);
   background: var(--card);
   color: var(--ink);

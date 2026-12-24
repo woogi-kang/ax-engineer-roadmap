@@ -1,0 +1,16 @@
+/* 공개 사례 분포: 네모 하나가 사례 하나 */
+.cmx ul { display: flex; flex-wrap: wrap; gap: var(--sp-5) var(--sp-8); list-style: none; margin: 0; padding: 0; }
+.cmx h3 { margin-bottom: var(--sp-2); font-size: var(--fs-ui); font-weight: var(--fw-medium); color: var(--sub); }
+.cmx h3 span { color: var(--ink); font-weight: var(--fw-bold); }
+.cmx div { display: grid; grid-template-columns: repeat(6, 24px); gap: 4px; }
+.cmx a { position: relative; height: 24px; }
+.cmx a, .cmx i { background: color-mix(in srgb, var(--rt-2) 50%, var(--bg)); }
+.cmx [data-v="cross-checked"] { background: var(--rt-2); }
+.cmx [data-v="none"] { background: none; border: 2px solid var(--rt-2); }
+.cmx a:hover, .cmx a:focus-visible { background: var(--ink); }
+.cmx a:hover::after, .cmx a:focus-visible::after { content: attr(data-tip); position: absolute; z-index: 2; top: 28px; left: 0; padding: 3px 8px; background: var(--ink); color: var(--bg); font-size: var(--fs-sm); white-space: nowrap; }
+.cmx p { display: flex; flex-wrap: wrap; gap: 4px var(--sp-4); margin-top: var(--sp-4); font-size: var(--fs-sm); color: var(--mute); }
+.cmx p span { display: inline-flex; align-items: center; gap: 6px; }
+.cmx i { width: 14px; height: 14px; }
+
+.cmx a[data-dim] { opacity: .18; }

@@ -9,9 +9,9 @@
 
 ---
 
-## 1. 프로세스 재설계 없이 자동화할 때 터지는 4가지 실패 모드
+## 1. 자동화해도 끝나는 시각이 그대로인 까닭
 
-기존 수동 절차를 그대로 코드로 옮기기만 하면 아래 네 가지 문제가 반복돼요.
+사람이 하던 순서를 그대로 코드로 옮기면 아래 네 가지 문제가 생겨요.
 
 1. **고정 승인 시각 병목 무시** · 담당자 작업을 25분에서 10분으로 줄여 9시 12분에 보고서를 올렸다고 해 볼게요. 팀장이 매일 9시 40분에만 확인한다면 최종 완료 시각은 1분도 당겨지지 않아요.
 2. **암묵적 예외 규칙 누락** · “중복을 빼 주세요”라는 말만 듣고 금액이 같은 행을 지우면 서로 다른 7천 원짜리 주문까지 지워져요. 실제로 제외할 행의 기준(주문 번호 일치 여부, 금액 충돌 시 중단 규칙)을 문서와 코드로 고정해야 해요.
@@ -20,12 +20,19 @@
 
 ---
 
-## 2. 아키텍처와 트레이드오프: 명시적 상태 머신 + HITL 승인 경계
+## 2. 승인을 건너뛰지 못하게 단계를 정해요
 
 AX Desk `v0.2`는 모든 티켓과 보고서 흐름을 **유한 상태 머신**(Finite State Machine, 정해진 상태와 허용된 이동만 있는 모델)으로 모델링해요. 코드는 세 가지를 막아요. 허용되지 않은 상태 이동, 위험 등급(`risk_tier`)이 `low`가 아닌 건의 자동 안내, 승인자 목록(`approver_ids`)에 없는 계정의 승인과 반려예요. 등급을 적지 않은 건은 `high`로 봐요. 승인과 반려를 사람만 하도록 두는 이 경계를 HITL(Human-in-the-Loop, 사람이 판단 단계에 들어가는 방식)이라고 불러요.
 
 ```mermaid
 stateDiagram-v2
+    state "접수<br/>RECEIVED" as RECEIVED
+    state "분류됨<br/>TRIAGED" as TRIAGED
+    state "자동 안내<br/>AUTO_GUIDED" as AUTO_GUIDED
+    state "사람 승인 대기<br/>PENDING_APPROVAL" as PENDING_APPROVAL
+    state "승인됨<br/>APPROVED" as APPROVED
+    state "반려됨<br/>REJECTED" as REJECTED
+    state "완료<br/>COMPLETED" as COMPLETED
     [*] --> RECEIVED
     RECEIVED --> TRIAGED: 분류 완료
     TRIAGED --> AUTO_GUIDED: 단순 절차 안내 (위험 등급 low)
@@ -36,7 +43,11 @@ stateDiagram-v2
     APPROVED --> COMPLETED
     REJECTED --> COMPLETED
     COMPLETED --> [*]
+    classDef human stroke:#c2410c,stroke-width:3px
+    class PENDING_APPROVAL,APPROVED,REJECTED human
 ```
+
+주황 테두리는 사람이 판단하는 단계예요.
 
 ### 이름만 보고 사람인지 정하면 뚫려요
 
@@ -54,7 +65,7 @@ stateDiagram-v2
 
 이 랩을 실제 서비스에 그대로 옮기면 안 돼요. `actor`는 부르는 쪽이 넘긴 글자라서, 누구든 `ops-manager-kim`이라고 적으면 통과해요. 실제 서비스에서는 서버가 로그인 정보로 누구인지 확인하고, 그 사람에게 승인 권한이 있는지 권한 표에서 찾아요. 호출한 쪽이 적어 낸 이름을 믿으면 생기는 문제는 「[시스템 통합: 인증·권한·시크릿](/ax/integration/)」에서, 검토자와 승인한 버전을 기록하는 법은 「[워크플로우 설계](/ax/workflow/)」에서 봐요.
 
-### 프로세스 개선 방식별 트레이드오프
+### 줄이는 방식 비교
 
 | 개선 방식 | 담당자 작업 시간 | 전체 경과 시간 | 주요 리스크 | 적합한 상황 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -66,7 +77,7 @@ stateDiagram-v2
 
 ---
 
-## 3. 프로덕션 스펙: 상태 전이 규칙과 감사 로그
+## 3. 단계를 바꾸는 규칙과 남길 기록
 
 상태 머신은 단순 문자열 필드가 아니에요. **허용 전이 테이블 + 권한 경계 + 불변 감사 로그**로 구현해요.
 
@@ -81,7 +92,7 @@ stateDiagram-v2
 
 ---
 
-## 4. 실제 AS-IS vs TO-BE 병목 분석 검증 수치
+## 4. 자동화 전과 후의 시간
 
 아래 수치는 `labs/02-process-redesign/solution/run_redesign.py`로 일일 결제 보고서(월 20일, 초기 개발 12시간, 시급 3만 원, 월 도구비 2만 원)의 4가지 시나리오를 실행한 결과예요. 정상은 승인 대기 15분에 월 점검 60분이에요. 고정 승인은 팀장이 09:40에만 확인해 대기가 28분으로 늘어난 경우이고, 나머지 둘은 월 점검만 280분과 300분으로 늘렸어요.
 

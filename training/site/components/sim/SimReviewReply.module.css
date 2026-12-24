@@ -33,7 +33,7 @@
 .stars { min-width: 0; max-width: var(--w-text); margin: 0; padding: 0; border: 0; }
 .stars legend, .wordsHead { padding: 0; font-size: var(--fs-body); font-weight: var(--fw-bold); }
 .stars > div { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--sp-1); margin-top: var(--sp-2); }
-.stars label { position: relative; display: grid; place-items: center; min-height: 44px; border: 1px solid var(--line2); border-radius: var(--r-s); background: var(--card); color: var(--sub); font-size: var(--fs-ui); cursor: pointer; }
+.stars label { position: relative; display: grid; place-items: center; min-height: 44px; border: 1px solid var(--ctl); border-radius: var(--r-s); background: var(--card); color: var(--sub); font-size: var(--fs-ui); cursor: pointer; }
 .stars label:has(:checked) { border: 2px solid var(--ac); background: var(--ac-s); color: var(--ink); font-weight: var(--fw-bold); }
 .stars label:has(:focus-visible) { outline: 2px solid var(--ac); outline-offset: 2px; }
 .stars + .wordsHead { margin: var(--sp-6) 0 0; font-size: var(--fs-body); }
@@ -46,7 +46,7 @@
 /* 답글을 내려 읽는 동안에도 낱말 칸이 화면 위에 남아요 */
 .dock { position: sticky; top: var(--top-h); z-index: 2; margin-top: var(--sp-3); padding: var(--sp-2) 0 var(--sp-3); border-bottom: 1px solid var(--line2); background: var(--bg); }
 .add { display: flex; gap: var(--sp-2); max-width: var(--w-text); }
-.add .input { flex: 1; min-width: 0; min-height: 44px; padding: 0 var(--sp-4); border: 1px solid var(--line2); border-radius: var(--r-m); background: var(--card); color: var(--ink); font-size: var(--fs-body); }
+.add .input { flex: 1; min-width: 0; min-height: 44px; padding: 0 var(--sp-4); border: 1px solid var(--ctl); border-radius: var(--r-m); background: var(--card); color: var(--ink); font-size: var(--fs-body); }
 .add .input::placeholder { color: var(--mute); }
 .say { max-width: var(--w-text); min-height: 1.66em; margin-top: var(--sp-1); font-size: var(--fs-sm); color: var(--sub); }
 .dock .leak { margin-top: var(--sp-2); font-size: var(--fs-ui); font-weight: var(--fw-semibold); }

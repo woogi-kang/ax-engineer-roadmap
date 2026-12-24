@@ -4,6 +4,12 @@ The goal is not memorizing technical terms. Understand the decision or risk each
 
 | Term | Meaning in a workflow | Question to ask |
 |---|---|---|
+| AX | Short for AI Transformation: applying AI to company workflows and changing how the work is done. | Which workflow must change, and how, to count as success? |
+| AX engineer | A person who finds work AI can support, connects it to existing systems, evaluates results, and operates it; titles and scope vary by company. | What is automated, and where does the person in charge decide? |
+| FDE (Forward Deployed Engineer) | An engineer who works alongside customers or business teams to fit a product to real work. | Who takes over and operates what was built on site? |
+| Terminal | A screen for controlling a computer by typing commands. | Which files does this command change or delete? |
+| Git | A tool that records how files change and can restore an earlier state. | Can the record show who changed what, and why? |
+| Capstone | The final exercise that combines what was learned into one complete piece of work. | Are the completion criteria and required evidence defined? |
 | LLM | A model that reads and generates language; output can vary for the same input. | Who detects an incorrect result, and how? |
 | Prompt | Instructions and context sent to a model; not a replacement for the entire workflow policy. | Who updates and tests it when rules change? |
 | Token | A unit used to process text and calculate model cost; not identical to characters. | How are long-input cost and latency bounded? |

@@ -103,8 +103,9 @@ function Read({ mine, setMine, onDone }: { mine: string[]; setMine: (m: string[]
           <h3>{photo.title}</h3>
           <label className={styles.field}>
             <span>바늘이 가리키는 값</span>
-            <input ref={box} type="number" inputMode="decimal" min={0} max={100} step="any" value={mine[at]} onChange={(e) => setMine(mine.map((m, i) => (i === at ? e.target.value : m)))} />
+            <input ref={box} type="number" inputMode="decimal" min={0} max={100} step="any" aria-describedby="gauge-hint" aria-invalid={mine[at] !== "" && !valid(mine[at])} value={mine[at]} onChange={(e) => setMine(mine.map((m, i) => (i === at ? e.target.value : m)))} />
           </label>
+          <p id="gauge-hint" role="status" className={mine[at] !== "" && !valid(mine[at]) ? "field-err" : undefined}>{mine[at] !== "" && !valid(mine[at]) ? "0부터 100 사이의 숫자로 적어 주세요." : "숫자를 적으면 다음으로 넘어갈 수 있어요."}</p>
           <p>눈금은 0부터 100까지예요. 짙은 띠를 두른 {DANGER}부터가 위험 구역이에요.</p>
           <div className={kit.foot}>
             <button type="button" className="btn" disabled={at === 0} onClick={() => move(at - 1)}>이전 사진</button>
@@ -137,6 +138,9 @@ function Machine({ mine, pick, setPick, play, setPlay, onDone }: {
 }) {
   const [open, setOpen] = useState(pick !== null && pick >= 0 ? pick : 0);
   const done = pick !== null, photo = FIRST[open], { px, reading } = look(photo), truth = photo.shot.value;
+  const result = useRef<HTMLDivElement>(null), before = useRef(done);
+  // 결과가 나오면 사라진 버튼 대신 결과 첫 문장으로 초점을 옮겨요.
+  useEffect(() => { if (done && !before.current) result.current?.focus(); before.current = done; }, [done]);
   const tone = check(reading.value, truth), read = FIRST.map((_, i) => i).filter((i) => valid(mine[i]));
   return (
     <>
@@ -158,7 +162,7 @@ function Machine({ mine, pick, setPick, play, setPlay, onDone }: {
           );
         })}
       </div>
-      <div role="status">
+      <div role="status" ref={result} tabIndex={-1}>
         {done && <p>{pickText(pick)}</p>}
         {done && read.length > 0 && (
           <p>내 눈은 실제 값과 평균 {mean(read.map((i) => Math.abs(Number(mine[i]) - FIRST[i].shot.value)))}, 판독기는 평균 {mean(read.map(gap))}만큼 달랐어요. 사람도 조금씩 다르게 읽어요.</p>

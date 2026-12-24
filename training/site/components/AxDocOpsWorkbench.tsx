@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { CheckCircle2, ChevronRight, FileCheck2, RotateCcw, XCircle } from "lucide-react";
+import { RateBars } from "./StudyFigures";
 import styles from "./AxDocOpsWorkbench.module.css";
 
 type Role = "staff" | "legal" | "exec";
@@ -27,6 +28,8 @@ const VENDORS = [
   { bizNo: "120-81-98765", name: "(주)세움데이터", status: "휴업자", active: false, note: "휴업 상태 · 계약 전 소명 필요" },
   { bizNo: "211-88-12345", name: "(주)한빛시스템즈", status: "계속사업자", active: true, note: "부가가치세 일반과세자 · 정상" },
 ];
+
+const ORDER = ["위험", "주의", "정상", "참고"];
 
 export default function AxDocOpsWorkbench() {
   const [role, setRole] = useState<Role>("staff");
@@ -148,6 +151,18 @@ export default function AxDocOpsWorkbench() {
           ? styles.tagOk
           : styles.tagAc;
 
+  const sorted = [...review.findings].sort((a, b) => ORDER.indexOf(a.level) - ORDER.indexOf(b.level));
+  const row = (f: Finding) => (
+            <li className={styles.row} key={f.title}>
+              <span className={`${styles.tag} ${toneClass(f.tone)}`}>{f.level}</span>
+              <div className={styles.rowBody}>
+                <strong>{f.title}</strong>
+                <p>{f.detail}</p>
+                <span className={styles.cite}>{f.citation}</span>
+              </div>
+            </li>
+  );
+
   return (
     <div className={styles.wb}>
       <div className={styles.heading}>
@@ -211,39 +226,31 @@ export default function AxDocOpsWorkbench() {
         </label>
       </div>
 
-      <section className={styles.result} aria-live="polite">
+      <section className={styles.result}>
         <div className={styles.summaryHead}>
-          <strong>
-            교차 검토 결과 · 고위험 {review.riskCount}건
+          <strong role="status">
+            {review.riskCount ? `계약 전에 해결할 위험이 ${review.riskCount}건 있어요` : "위험으로 볼 항목이 없어요"}
           </strong>
           <span className={styles.govMeta}>
             최신본 {review.specVersion} · 구버전 문서 {review.excludedSuperseded}건 제외 · 권한 없는 문서 {review.excludedAcl}건 차단
           </span>
         </div>
-        <p className={styles.summaryText}>
-          사내 문서, 프로젝트 관리 시스템(PMS)의 과거 기록, 공공 API 네 곳(나라장터, 국세청, 법제처, 기업마당)의 저장된 응답을 대조한 결과예요. ‘위험’은 계약 전에 꼭 풀어야 할 항목이고, 위의 고위험 건수가 그 수예요. ‘주의’는 근거를 한 번 더 볼 항목이에요. 회사, 사업자등록번호, 공고, 지원사업, 금액은 모두 지어낸 예시이고 법령 조항만 실제 내용이에요.
-        </p>
 
-        <ul className={styles.list}>
-          {review.findings.map((f) => (
-            <li className={styles.row} key={f.title}>
-              <span className={`${styles.tag} ${toneClass(f.tone)}`}>{f.level}</span>
-              <div className={styles.rowBody}>
-                <strong>{f.title}</strong>
-                <p>{f.detail}</p>
-                <span className={styles.cite}>{f.citation}</span>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <ul className={styles.list}>{sorted.filter((f) => f.level !== "참고").map(row)}</ul>
+        <details className="more">
+          <summary><ChevronRight aria-hidden="true" />참고 {sorted.filter((f) => f.level === "참고").length}건 보기</summary>
+          <ul className={styles.list}>{sorted.filter((f) => f.level === "참고").map(row)}</ul>
+        </details>
+        <RateBars spec={review.specVersion} rate={useV21 ? 0.09 : 0.15} limit={role === "staff" ? null : 0.1} />
 
         <div className={styles.hitl}>
-          <div className={styles.hitlStatus}>
-            <strong>HWPX 보고서 상태:</strong>{" "}
+          <div className={styles.hitlStatus} role="status">
+            <strong>보고서(HWPX, 한글 파일) 상태:</strong>{" "}
             {reportStatus === "NONE" && "미생성"}
-            {reportStatus === "DRAFT" && "초안 (HITL 승인 대기)"}
+            {reportStatus === "DRAFT" && "초안 (담당자 승인 대기)"}
             {reportStatus === "APPROVED" && "승인 완료 (최종본)"}
             {reportStatus === "REJECTED" && "반려 (재검토 필요)"}
+            <span>지금 역할: {ROLES.find((r) => r.id === role)?.label}</span>
             {approver && <span>승인자: {approver}</span>}
           </div>
           <div className={styles.actions}>
@@ -283,9 +290,12 @@ export default function AxDocOpsWorkbench() {
       <details className={`more ${styles.details}`}>
         <summary>
           <ChevronRight aria-hidden="true" />
-          감사 로그 보기 ({audits.length}건)
+          감사 로그와 자료 출처 ({audits.length}건)
         </summary>
         <div>
+          <p className={styles.summaryText}>
+            사내 문서, 프로젝트 관리 시스템(PMS) 기록, 공공 API 네 곳(나라장터, 국세청, 법제처, 기업마당)의 저장된 응답을 대조했어요. 회사, 사업자등록번호, 공고, 지원사업, 금액은 지어낸 예시이고 법령 조항만 실제 내용이에요.
+          </p>
           <ul className={styles.auditList}>
             {audits.map((entry, idx) => (
               <li key={`${idx}-${entry}`}>{entry}</li>

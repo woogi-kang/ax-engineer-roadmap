@@ -68,3 +68,8 @@
   .tpc .tiles.t4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
   .tpc .prose .table-wrap table { min-width: 560px; }
 }
+
+/* 주요 작업: 누르는 줄이 아니라 읽는 순서예요 */
+.tp-tasks .stop { grid-template-columns: 30px minmax(0, 1fr); }
+.tp-tasks .stop b { font-weight: var(--fw-medium); }
+.tp-tasks .stop:hover b { color: inherit; }

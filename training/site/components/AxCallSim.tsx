@@ -58,6 +58,16 @@ function Listen({ onDone }: { onDone: () => void }) {
     return () => { synth.removeEventListener("voiceschanged", find); synth.cancel(); };
   }, []);
 
+  // 질문이 나오면 ‘다음’이 사라지니 초점을 질문으로 옮겨요.
+  const question = useRef<HTMLHeadingElement>(null);
+  const why = useRef<HTMLParagraphElement>(null);
+  const wasAsking = useRef(asking);
+  useEffect(() => {
+    if (asking) question.current?.focus();
+    else if (wasAsking.current) why.current?.focus();
+    wasAsking.current = asking;
+  }, [asking]);
+
   const go = (d: number) => {
     if (d > 0 && asking) return;
     window.speechSynthesis?.cancel();
@@ -91,13 +101,14 @@ function Listen({ onDone }: { onDone: () => void }) {
           <i style={{ left: `${(USUAL_SECONDS / total) * 100}%` }} />
         </div>
       </div>
+      <div className={styles.axis} aria-hidden="true"><span>0:00</span><span style={{ left: `${(USUAL_SECONDS / total) * 100}%` }}>평소 {clock(USUAL_SECONDS)}</span><span>{clock(total)}</span></div>
       <div ref={call} className={styles.call} role="region" aria-label="통화 내용" tabIndex={0}>
         <Lines me="상담사" lines={OPENING.slice(0, n).map((l) => [l.who, l.text] as const)} />
       </div>
       <p className="sr-only" aria-live="polite">{`${now.who}: ${now.text}`}</p>
       {n === PREDICT_AFTER && (
         <div className={kit.panel}>
-          <h3>{PREDICT.question}</h3>
+          <h3 ref={question} tabIndex={-1}>{PREDICT.question}</h3>
           <div className={kit.answers}>
             {PREDICT.options.map((o, i) => (
               <button key={o} type="button" className="btn" disabled={guess !== null} aria-pressed={guess === i} onClick={() => setGuess(i)}>{o}</button>
@@ -105,14 +116,14 @@ function Listen({ onDone }: { onDone: () => void }) {
           </div>
           {guess === null
             ? <button type="button" className={kit.text} onClick={() => setGuess(-1)}>예측 없이 이어서 들을게요</button>
-            : <p role="status">{guess === PREDICT.answer ? "예측이 맞았어요. " : guess < 0 ? "" : "예측과 달랐어요. 개인정보가 필요 없는 질문을 시작해요. "}{PREDICT.why}</p>}
+            : <p role="status" ref={why} tabIndex={-1}>{guess === PREDICT.answer ? "예측이 맞았어요. " : guess < 0 ? "" : "예측과 달랐어요. 개인정보가 필요 없는 질문을 시작해요. "}{PREDICT.why}</p>}
         </div>
       )}
       <div className={kit.foot}>
         <button type="button" className="btn" onClick={() => go(-1)} disabled={n === 1}>이전</button>
         {last
           ? <button type="button" className="btn pri" onClick={onDone}>임시 지침 정하러 가기</button>
-          : <button type="button" className="btn pri" onClick={() => go(1)} disabled={asking}>다음</button>}
+          : !asking && <button type="button" className="btn pri" onClick={() => go(1)}>다음</button>}
         {voice && said && <button type="button" className="btn" onClick={speak}>업무비서 말 듣기</button>}
       </div>
       <p className={kit.small}>보도에 나온 특징을 바탕으로 새로 쓴 대화예요. 실제 통화 기록이 아니고, 시간은 가정이에요.</p>
@@ -411,6 +422,25 @@ export default function AxCallSim() {
   const [general, setGeneral] = useState(8);
   const [review, setReview] = useState<Review | null>(null);
   const [owner, setOwner] = useState<Owner | null>(null);
+  // 새로고침해도 이 탭에서는 하던 단계부터 이어서 해요
+  const ready = useRef(false);
+  useEffect(() => {
+    try {
+      const s = JSON.parse(sessionStorage.getItem("ax-call-sim") ?? "null");
+      if (s) {
+        setGuide(s.guide); setHeard(s.heard); setActs(s.acts); setSet(s.set); setFirst(s.first); setLast(s.last);
+        setAttempts(s.attempts); setPerDay(s.perDay); setGeneral(s.general); setReview(s.review); setOwner(s.owner);
+        if (s.step) go(s.step);
+      }
+    } catch { /* 저장한 값을 읽지 못하면 처음부터 시작해요 */ }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    if (!ready.current) { ready.current = true; return; }
+    try {
+      sessionStorage.setItem("ax-call-sim", JSON.stringify({ step, guide, heard, acts, set, first, last, attempts, perDay, general, review, owner }));
+    } catch { /* 저장할 수 없는 브라우저예요 */ }
+  }, [step, guide, heard, acts, set, first, last, attempts, perDay, general, review, owner]);
   const pickGuide = (g: GuideId) => {
     setGuide(g);
     setHeard([]);

@@ -42,7 +42,7 @@ export default function Analysis() {
 
   return (
     <div className={styles.visual}>
-      <label className={styles.control}>
+      <label className={styles.control} style={{ maxWidth: `${maxWait / before * 100}%` }}>
         <span className={styles.heading}>자동화 후 승인 대기 <strong>{wait}분</strong></span>
         <input type="range" min={0} max={maxWait} value={wait}
           aria-label="자동화 후 승인 대기 시간" aria-valuetext={`${wait}분`}

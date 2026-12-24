@@ -55,6 +55,9 @@ export default function GlossaryTools({ total }: { total: number }) {
           </button>
         ))}
       </div>
+      <label className="gl-q">
+        <input type="checkbox" /> 업무에 쓰기 전 질문도 보기
+      </label>
       <p className="count" aria-live="polite">
         {shown === 0 ? "맞는 용어가 없어요. 다른 말로 찾아 보세요." : `${shown}개`}
       </p>

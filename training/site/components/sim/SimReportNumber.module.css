@@ -5,7 +5,7 @@
 .board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-3); margin: 0; padding: 0; list-style: none; }
 .board button {
   display: flex; flex-direction: column; gap: var(--sp-1);
-  width: 100%; height: 100%; min-height: 140px; padding: var(--sp-4); border: 1px solid var(--line2); border-radius: var(--r-m);
+  width: 100%; height: 100%; min-height: 140px; padding: var(--sp-4); border: 1px solid var(--ctl); border-radius: var(--r-m);
   background: var(--card); color: var(--sub); font-size: var(--fs-ui); text-align: left;
 }
 .board button:not(:disabled):hover { border-color: var(--ac); }

@@ -21,7 +21,7 @@
 .split .count { margin: 0; font-size: var(--fs-sm); color: var(--mute); }
 .field { display: block; margin-top: var(--sp-4); font-size: var(--fs-ui); color: var(--sub); }
 .field span { display: block; }
-.field input { width: 128px; min-height: 52px; margin-top: var(--sp-1); padding: 0 var(--sp-3); border: 1px solid var(--line2); border-radius: var(--r-m); background: var(--card); color: var(--ink); font-size: var(--fs-h2); font-variant-numeric: tabular-nums; }
+.field input { width: 128px; min-height: 52px; margin-top: var(--sp-1); padding: 0 var(--sp-3); border: 1px solid var(--ctl); border-radius: var(--r-m); background: var(--card); color: var(--ink); font-size: var(--fs-h2); font-variant-numeric: tabular-nums; }
 .field input:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
 
 /* 판독기가 읽은 다섯 장 */

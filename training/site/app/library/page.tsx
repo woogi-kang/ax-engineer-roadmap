@@ -7,6 +7,7 @@ import JsonLd from "@/components/JsonLd";
 import LibTiles from "@/components/LibTiles";
 import LibFilter from "@/components/LibFilter";
 import { breadcrumbJsonLd, collectionPageJsonLd, pageMeta } from "@/lib/seo";
+import plain from "@/content/case-plain.json";
 import "./library.css";
 
 const DESC = "고객·매출, 사람·협업, 재무·구매, 데이터·운영 등 15개 업무를 처음부터 끝까지 AI로 설계해 본 AX 연습 사례와 실행 예제예요.";
@@ -41,7 +42,7 @@ export default function LibraryPage() {
           }),
         ]}
       />
-      <PageHead crumb={[["사례·자료", "/cases/"], ["업무 사례"]]} title="업무 사례" lede="업무 하나를 처음부터 끝까지 설계해 본 사례예요. 실제 회사의 성과가 아니라 연습용 설계예요." />
+      <PageHead crumb={[["사례·자료", "/cases/"], ["업무 사례"]]} title="업무 사례" lede="업무 하나를 처음부터 끝까지 설계해 본 사례예요. 실제 회사의 성과가 아니라 연습용 설계예요. 쉬운 것부터 순서대로 뒀고, 막대 다섯 칸은 난이도예요." />
       <LibTiles on="cases" />
       <LibFilter
         target="#case-list"
@@ -49,31 +50,36 @@ export default function LibraryPage() {
         groups={[
           { key: "area", label: "업무 분야", options: areas.map((a) => ({ value: aKey(a), label: a })) },
           { key: "run", label: "실행 예제", kind: "toggle", options: [{ value: "yes", label: "실행 예제만" }] },
-          { key: "diff", label: "난이도", kind: "select", options: diffs.map((d) => ({ value: String(d), label: `난이도 ${d}` })) },
         ]}
       />
-      <ul className="rows" id="case-list">
-        {cases.map((c) => (
-          <li key={c.id} data-item="" data-area={aKey(c.area)} data-diff={String(c.diff)} data-run={c.runnable ? "yes" : "no"}>
-            <Link className="row" href={`/library/cases/${c.id}/`}>
-              <span className="no">{String(order.get(c.id)).padStart(2, "0")}</span>
-              <span className="tx">
-                <b>{c.t}</b>
-                <span>
-                  {c.area} · {c.industry} · 위험 {c.risk}
-                </span>
-              </span>
-              <span className="meta">
-                {c.runnable && <span className="badge ok">실행 예제</span>}
-                <Diff v={c.diff} />
-              </span>
-              <ChevronRight className="go" aria-hidden="true" />
-            </Link>
-          </li>
+      <div id="case-list">
+        {diffs.map((d) => (
+          <section className="lb-diff" key={d}>
+            <h2>
+              난이도 {d} <Diff v={d} />
+            </h2>
+          <ul className="rows">
+            {cases.filter((c) => c.diff === d).map((c) => (
+              <li key={c.id} data-item="" data-area={aKey(c.area)} data-diff={String(c.diff)} data-run={c.runnable ? "yes" : "no"}>
+                <Link className="row" href={`/library/cases/${c.id}/`}>
+                  <span className="tx">
+                    <b>{c.t}</b>
+                    <span>{plain[c.id as keyof typeof plain]}</span>
+                      <small>{c.area}</small>
+                  </span>
+                  <span className="meta">
+                    {c.runnable && <span className="badge ok">실행 예제</span>}
+                  </span>
+                  <ChevronRight className="go" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+          </section>
         ))}
-      </ul>
+      </div>
       <p className="lb-note">
-        번호는 추천 학습 순서예요. 뒤로 갈수록 AI에 맡기는 책임이 커져요. 원문: <a className="lk" href={ghBlob("case-studies/README.md")}>case-studies/README.md</a>
+        원문: <a className="lk" href={ghBlob("case-studies/README.md")}>case-studies/README.md</a>
       </p>
     </>
   );

@@ -29,7 +29,7 @@
 .trail ol { margin: var(--sp-2) 0 0; padding-left: var(--sp-5); }
 .trail small { color: var(--mute); }
 .nights { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--sp-1); margin-bottom: var(--sp-4); }
-.nights button { display: grid; justify-items: center; align-content: center; min-height: 48px; padding: var(--sp-1) 0; border: 1px solid var(--line2); border-radius: var(--r-s); background: var(--card); font-size: var(--fs-sm); line-height: var(--lh-tight); }
+.nights button { display: grid; justify-items: center; align-content: center; min-height: 48px; padding: var(--sp-1) 0; border: 1px solid var(--ctl); border-radius: var(--r-s); background: var(--card); font-size: var(--fs-sm); line-height: var(--lh-tight); }
 .nights button[aria-pressed="true"] { border-color: var(--ac); background: var(--ac-s); }
 .nights button:focus-visible { outline: 2px solid var(--ac); outline-offset: 1px; }
 .nights small { font-size: var(--fs-xs); color: var(--mute); }
@@ -52,7 +52,7 @@
 .what b { display: block; font-size: var(--fs-ui); }
 .what small { display: block; font-size: var(--fs-xs); color: var(--mute); }
 .gates { display: grid; grid-template-columns: 62px 56px 56px; }
-.gates label { position: relative; display: grid; place-items: center; min-height: 44px; margin: var(--sp-1) 0; border: 1px solid var(--line2); border-left-width: 0; background: var(--card); color: var(--sub); font-size: var(--fs-ui); cursor: pointer; }
+.gates label { position: relative; display: grid; place-items: center; min-height: 44px; margin: var(--sp-1) 0; border: 1px solid var(--ctl); border-left-width: 0; background: var(--card); color: var(--sub); font-size: var(--fs-ui); cursor: pointer; }
 .gates label:first-child { border-left-width: 1px; border-radius: var(--r-s) 0 0 var(--r-s); }
 .gates label:last-child { border-radius: 0 var(--r-s) var(--r-s) 0; }
 .gates label:has(:checked) { background: var(--ac); color: var(--ac-ink); font-weight: var(--fw-bold); }

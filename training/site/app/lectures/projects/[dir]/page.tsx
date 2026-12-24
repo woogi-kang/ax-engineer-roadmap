@@ -4,7 +4,7 @@ import { Download } from "lucide-react";
 import { getProject, load } from "@/lib/content";
 import { plainInline, renderInline } from "@/lib/inline";
 import { projectFiles, projectText, starterDownload } from "@/lib/project";
-import { PageHead, SecHead } from "@/components/ui";
+import { More, PageHead, SecHead } from "@/components/ui";
 import TechnologyMark from "@/components/TechnologyMark";
 import ProjectChecklist from "@/components/ProjectChecklist";
 import ProjectProgress, { StepDone } from "@/components/ProjectProgress";
@@ -82,7 +82,6 @@ export default async function ProjectPage({ params }: Params) {
         <PageHead
           crumb={[["개발 기초", "/lectures/"], [p.stageTitle, `/lectures/#stage-${p.stageNo}`], ["미니 프로젝트", "/lectures/projects/"]]}
           icon={<TechnologyMark tools={[stage.logo]} />}
-          eyebrow={`${p.stageTitle} 미니 프로젝트 · ${p.level}`}
           title={p.title}
           lede={<span dangerouslySetInnerHTML={{ __html: t.lede.replace(/^<p>|<\/p>\s*$/g, "") }} />}
           acts={
@@ -92,20 +91,9 @@ export default async function ProjectPage({ params }: Params) {
             </>
           }
         />
-        <dl className="proj-meta">
-          <div><dt>예상 시간</dt><dd>{p.hours}시간</dd></div>
-          <div><dt>복습 범위</dt><dd>{p.stageTitle} {p.range}</dd></div>
-          <div><dt>단계</dt><dd>{total}단계</dd></div>
-          <div><dt>난이도</dt><dd>{p.level}</dd></div>
-        </dl>
+        <p className="proj-meta">{p.level} · {p.stageTitle} {p.range} 복습 · {total}단계 · 약 {p.hours}시간</p>
         {t.hero && <div className="proj-hero-fig" dangerouslySetInnerHTML={{ __html: t.hero.html }} />}
       </div>
-
-      <ul className="proj-sum">
-        <li><small>만드는 것</small><p dangerouslySetInnerHTML={{ __html: renderInline(p.goal) }} /></li>
-        <li><small>다시 써 보는 것</small><p>{p.stageTitle} {p.range}, 강의 {p.reviewed.length}개 <a href="#review">목록 보기</a></p></li>
-        <li><small>다 하면 확인할 것</small><p>단계마다 완료 기준, 끝에서 체크리스트 {t.checklist.length}개로 확인해요. <a href="#check">체크리스트</a></p></li>
-      </ul>
 
       <div className="proj-body">
         <div className="proj-main">
@@ -113,16 +101,14 @@ export default async function ProjectPage({ params }: Params) {
             <SecHead title="완성하면" />
             {t.doneIntro && <div className="prose proj-intro" dangerouslySetInnerHTML={{ __html: t.doneIntro }} />}
             {t.expect && (
-              <div className="proj-expect">
-                <h3>기대 결과</h3>
+              <More label="기대 결과 숫자 미리 보기">
                 <div className="prose" dangerouslySetInnerHTML={{ __html: t.expect }} />
-              </div>
+              </More>
             )}
             {t.outputs && (
-              <div className="proj-outputs">
-                <h3>결과물</h3>
+              <More label="만들 파일 목록">
                 <div className="prose" dangerouslySetInnerHTML={{ __html: t.outputs }} />
-              </div>
+              </More>
             )}
             {!t.doneIntro && !t.expect && !t.outputs && <div className="prose" dangerouslySetInnerHTML={{ __html: t.done }} />}
           </section>
@@ -135,7 +121,6 @@ export default async function ProjectPage({ params }: Params) {
 
           <section className="sec" id="steps">
             <SecHead title="단계" />
-            <p className="proj-steps-sub">단계마다 완료 기준을 맞추고 다음으로 넘어가요.</p>
             <ol className="proj-steps">
               {t.steps.map((s, i) => (
                 <li key={i} id={`step-${i + 1}`} className={s.figs.length ? "has-fig" : undefined}>
@@ -198,7 +183,7 @@ export default async function ProjectPage({ params }: Params) {
             </ul>
           </section>
         </div>
-        <ProjectProgress dir={p.dir} items={railItems} total={total} starter={starter} />
+        <ProjectProgress dir={p.dir} items={railItems} total={total} />
       </div>
 
       <nav className="pn chapter-pager" aria-label="이전, 다음">

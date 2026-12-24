@@ -207,6 +207,8 @@ export function mapRoadmapLink(fromFile: string, href: string): string {
   if (rel === "toolkit/README.md" || rel === "toolkit") return `/library/templates/${h}`;
   if (rel.startsWith("research/hiring-monthly")) return `/library/jobs/${h}`;
   if (rel === "README.md" || rel === "README.ko.md") return `/roadmap/${h}`;
+  const shot = /^case-studies\/([^/]+)\/artifacts\/dashboard\.png$/.exec(rel);
+  if (shot) return `/img/cases/${shot[1]}-dashboard.png`;
   const isDir = fs.existsSync(path.join(RM, rel)) && fs.statSync(path.join(RM, rel)).isDirectory();
   return `${ROADMAP_URL}/${isDir ? "tree" : "blob"}/main/${encodeURI(rel)}${h}`;
 }
