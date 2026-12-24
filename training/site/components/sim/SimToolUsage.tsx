@@ -413,14 +413,14 @@ const NEXT_AFTER: Record<Next, string> = {
 function UsageCase() {
   return (
     <RealCase>
-      <p>한 마케터가 자기 에이전트의 사용 기록을 직접 적은 글을 바탕으로 만들었어요. 대기업이 아니라 개인의 기록이에요.</p>
+      <p>사실상 대표 한 사람이 AI와 일하는 회사가 자기 에이전트의 사용 기록을 공개한 글을 바탕으로 만들었어요. 대기업의 기록이 아니에요.</p>
       <ol>
         <li>에이전트 33개 가운데 20개를 쓰지 않았어요. 고쳐 만든 5종은 2회에서 28회로, 손대지 않은 8종도 3회에서 31회로 늘었어요. 그래서 효과를 증명하지 못했다고 적었어요. <a href="https://www.kimjamae.com/blog/ai-adoption-not-used">자체 기록 2026-08-12</a></li>
-        <li>GS칼텍스는 직원들이 만든 에이전트가 563개이고, 100회 이상 대화한 것은 55개라고 발표했어요. <a href="https://story.52g.gs/gscaltex">52g 인터뷰</a>, <a href="https://gscaltexmediahub.com/future/digital-transformation/dbr-2025/">DBR 전재 2025-11-17</a></li>
+        <li>GS칼텍스는 직원들이 만든 에이전트가 563개이고, 100회 이상 대화한 것은 55개라고 밝혔어요. <a href="https://story.52g.gs/gscaltex">52g 인터뷰</a></li>
         <li>Microsoft는 사내에 Copilot Cowork를 열기 전에 기준값을 재 두지 않았어요. 그래서 사내 홍보가 어떤 지표를 움직였는지 확인하지 못했다고 스스로 적었어요. 도구의 효과를 두고 한 말은 아니에요. <a href="https://www.microsoft.com/insidetrack/blog/making-ai-adoption-stick-what-we-learned-after-launching-copilot-cowork-at-microsoft/">Inside Track 2026-11-12</a></li>
       </ol>
       <h4>아직 모르는 것</h4>
-      <p>숫자는 모두 본인이나 회사가 직접 낸 값이고, 다른 곳에서 확인하지 못했어요. 마케터의 기록에서 두 묶음이 함께 늘어난 까닭도 알 수 없어요. GS칼텍스가 대화 100회를 어느 기간에 셌는지도 확인하지 못했어요.</p>
+      <p>숫자는 모두 본인이나 회사가 직접 낸 값이고, 다른 곳에서 확인하지 못했어요. 첫 번째 기록에서 두 묶음이 함께 늘어난 까닭도 알 수 없어요. GS칼텍스가 대화 100회를 어느 기간에 셌는지도 확인하지 못했어요.</p>
       <p>이 연습의 도구, 사용 횟수, 통과 기준은 세 곳의 기록과 관계없이 지어냈어요.</p>
     </RealCase>
   );
