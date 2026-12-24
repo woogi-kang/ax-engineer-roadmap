@@ -1,0 +1,125 @@
+/* "고쳐서 늘어난 걸까요?"에서만 쓰는 모양. 함께 쓰는 틀은 SimKit.module.css에 있어요.
+   이 파일이 틀보다 먼저 불리므로, 틀의 모양을 바꿀 때는 이름을 두 단계로 적어요. */
+.jump { outline: none; scroll-margin-top: calc(var(--top-h) + var(--sp-4)); }
+
+/* 그래프. 왼쪽은 눈금 숫자, 오른쪽은 선 이름 자리예요. */
+.figure { min-width: 0; margin: 0; }
+.figure figcaption { font-size: var(--fs-ui); font-weight: var(--fw-semibold); }
+.figure figcaption small { display: block; margin-top: var(--sp-1); font-size: var(--fs-xs); font-weight: var(--fw-regular); color: var(--mute); }
+.frame { position: relative; margin: var(--sp-3) 0 0 40px; }
+.frame.named { margin-right: 60px; }
+.tick { position: absolute; right: 100%; padding-right: var(--sp-2); transform: translateY(50%); font-size: var(--fs-xs); line-height: 1; color: var(--mute); white-space: nowrap; }
+.weeks { position: relative; height: 20px; margin: var(--sp-1) 0 0 40px; font-size: var(--fs-xs); color: var(--mute); }
+.weeks.named { margin-right: 60px; }
+.weeks span { position: absolute; white-space: nowrap; }
+.weeks .mid { transform: translateX(-50%); }
+.weeks .end { right: 0; }
+.figure .read { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sp-4); margin: var(--sp-1) 0 0 40px; font-size: var(--fs-ui); color: var(--sub); }
+.read b { color: var(--ink); }
+.ownKey::before, .otherKey::before { content: ""; display: inline-block; width: 14px; height: 0; margin-right: var(--sp-1); border-top: 2px solid var(--ac); vertical-align: middle; }
+.otherKey::before { border-color: var(--sub); }
+
+/* 주마다 막대 */
+.bars { display: flex; align-items: flex-end; gap: 2px; height: 100%; border-bottom: 1px solid var(--line2); }
+.bars i { flex: 1; min-width: 0; max-width: 24px; margin-inline: auto; border-radius: 4px 4px 0 0; background: var(--subtle-ink); }
+.bars i.after { background: var(--ac); }
+.bars i.on { outline: 2px solid var(--ink); outline-offset: 1px; }
+.pairBars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5) var(--sp-8); margin-top: var(--sp-4); }
+
+/* 겹친 선 */
+.plot { position: absolute; inset: 0; border-bottom: 1px solid var(--line2); cursor: crosshair; }
+.plot svg { display: block; width: 100%; height: 100%; }
+.drag { cursor: ew-resize; touch-action: pan-y; user-select: none; }
+.before { fill: var(--surface-subtle); }
+.window { fill: var(--ac-s); }
+.effect { fill: var(--ac); opacity: 0.22; }
+.rule, .fix, .cross, .own, .other { fill: none; vector-effect: non-scaling-stroke; }
+.rule { stroke: var(--line); }
+.fix { stroke: var(--mute); }
+.cross { stroke: var(--ink); }
+.own, .other { stroke: var(--sub); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.own { stroke: var(--ac); }
+.faint { opacity: 0.4; }
+.mean { stroke-width: 1.5; stroke-dasharray: 6 4; stroke-linecap: butt; }
+.grip { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--ac); pointer-events: none; }
+.grip::after { content: ""; position: absolute; bottom: 8px; left: -9px; width: 20px; height: 20px; border: 2px solid var(--ac); border-radius: var(--r-full); background: var(--card); }
+.diff { position: absolute; padding: 0 var(--sp-1); transform: translate(-50%, -50%); border-radius: var(--r-s); background: var(--card); color: var(--ink); font-size: var(--fs-ui); line-height: 20px; pointer-events: none; }
+.name { position: absolute; left: calc(100% + var(--sp-1)); transform: translateY(-50%); font-size: var(--fs-xs); line-height: 1; color: var(--sub); white-space: nowrap; }
+.ownName { font-weight: var(--fw-bold); color: var(--ink); }
+
+/* 숫자 표 */
+.numbers { margin-top: var(--sp-1); }
+.numbers summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--sub); font-size: var(--fs-ui); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; list-style: none; }
+.numbers summary::-webkit-details-marker { display: none; }
+.numbers :global(.table-wrap) { max-height: 260px; margin-top: 0; overflow-y: auto; }
+
+/* 짝 고르기 */
+.split { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; gap: var(--sp-6) var(--sp-8); margin-top: var(--sp-4); }
+.split > div { min-width: 0; }
+.pool, .pick { min-width: 0; margin: 0; padding: 0; border: 0; }
+.pool { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); }
+.pool legend, .pick legend { margin-bottom: var(--sp-2); padding: 0; font-size: var(--fs-ui); font-weight: var(--fw-bold); }
+.pool label, .pick label { position: relative; display: flex; align-items: center; min-width: 0; min-height: 44px; padding: var(--sp-2) var(--sp-3); border: 1px solid var(--line2); border-radius: var(--r-m); background: var(--card); font-size: var(--fs-ui); line-height: var(--lh-snug); cursor: pointer; }
+.pool label { gap: var(--sp-2); }
+.pool input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--ac); }
+.pool small { display: block; font-size: var(--fs-xs); color: var(--sub); }
+.pool label:has(:checked), .pick label:has(:checked) { border-color: var(--ac); background: var(--ac-s); }
+.pool label:has(:focus-visible), .pick label:has(:focus-visible) { outline: 2px solid var(--ac); outline-offset: 2px; }
+.sum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2); margin: 0; }
+.sum div { min-width: 0; }
+.sum dt { font-size: var(--fs-xs); color: var(--sub); }
+.sum dd { margin: 0; font-size: var(--fs-h3); font-weight: var(--fw-bold); line-height: var(--lh-snug); }
+.ranks td:last-child { min-width: 180px; }
+.ranks i { display: inline-block; height: 12px; margin-right: var(--sp-2); border-radius: 0 4px 4px 0; background: var(--ac); vertical-align: middle; }
+
+/* 재는 방법. 고른 칸은 색과 굵은 글자로 함께 알려요. */
+.knobs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3) var(--sp-5); }
+.knobs > fieldset, .knobs > .how, .knobs > label:nth-of-type(3) { grid-column: 1 / -1; }
+.knobs .how { margin: 0; font-size: var(--fs-ui); color: var(--sub); }
+.pick { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.pick legend { margin-bottom: var(--sp-1); }
+.pick label { flex: 1 1 0; justify-content: center; padding-inline: var(--sp-2); text-align: center; }
+.pick label:has(:checked) { font-weight: var(--fw-bold); }
+.pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.board { margin-top: var(--sp-4); }
+.board .count { font-size: var(--fs-ui); }
+.case { scroll-margin: calc(var(--top-h) + var(--sp-4)) 0 var(--sp-4); }
+
+/* 개선 한 건이 한 칸 */
+.tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--sp-2); }
+.tiles.many { grid-template-columns: repeat(8, minmax(0, 1fr)); margin: var(--sp-4) 0; }
+.tiles > * { display: grid; align-content: start; gap: 2px; min-width: 0; min-height: 56px; padding: var(--sp-2); border: 1px solid var(--line2); border-radius: var(--r-s); background: var(--card); color: var(--ink); font-size: var(--fs-ui); line-height: var(--lh-snug); text-align: left; }
+.tiles.many > * { min-height: 124px; }
+.tiles > span { color: var(--mute); background: var(--surface-subtle); }
+.tiles button[data-tone="ok"] { border-color: var(--ok-line); }
+.tiles button[data-tone="wrong"] { border-color: var(--warn); background: var(--warn-s); }
+.tiles button[data-tone="never"] { border-color: var(--err); background: var(--err-s); }
+.tiles button:not(:disabled) { cursor: pointer; }
+.tiles button small { font-size: var(--fs-xs); color: var(--sub); }
+.tiles button svg { width: 100%; height: 32px; }
+.tiles button :is(.own, .other) { stroke-width: 1.5; }
+.tiles button[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+/* 통과 기준 */
+.checks { max-width: var(--w-text); margin: var(--sp-4) 0 0; padding: 0; list-style: none; }
+.checks li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--sp-2); padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); font-size: var(--fs-ui); }
+.checks span b { display: block; }
+.quote { margin: var(--sp-3) 0 0; padding-left: var(--sp-4); border-left: 3px solid var(--line2); }
+
+@container (max-width: 860px) {
+  .tiles.many { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .split { grid-template-columns: minmax(0, 1fr); }
+}
+@container (max-width: 620px) {
+  .pairBars { grid-template-columns: minmax(0, 1fr); }
+  .pool label { padding: var(--sp-1) var(--sp-2); }
+  .split { gap: var(--sp-4); }
+  /* 설정을 바꾸는 동안에도 여섯 건의 결정이 보이게 붙여 둬요. */
+  .board { position: sticky; top: var(--top-h); z-index: 2; margin-inline: calc(var(--sp-1) * -1); padding: var(--sp-2) var(--sp-1); border-bottom: 1px solid var(--line2); background: var(--bg); }
+  .board .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-1); }
+  .board .tiles button { gap: 0; padding: var(--sp-1) var(--sp-2); }
+  .board .tiles svg { display: none; }
+  .board .count { margin-top: var(--sp-1); font-size: var(--fs-sm); }
+  .case { scroll-margin-top: 290px; }
+  .ranks td:last-child { min-width: 130px; }
+}
