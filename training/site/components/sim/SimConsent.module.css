@@ -1,0 +1,87 @@
+/* "93%가 동의한 카메라"에서만 쓰는 모양. 함께 쓰는 틀은 SimKit.module.css에 있어요. */
+
+/* 종이 서식. 모서리를 둥글리지 않고 겹선을 둘러 사이트의 카드와 구별해요. */
+.paper { max-width: var(--w-text); margin-top: var(--sp-5); padding: var(--sp-6) var(--sp-8) var(--sp-8); border: 3px double var(--line2); background: var(--card); }
+.paper header { padding-bottom: var(--sp-4); border-bottom: 2px solid var(--ink); text-align: center; }
+.paper header small { display: block; font-size: var(--fs-xs); color: var(--sub); }
+.paper header h3 { margin-top: var(--sp-2); font-size: var(--fs-h2); letter-spacing: 0.12em; }
+.paper > div h4 { margin: var(--sp-5) 0 0; }
+.signRow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); margin-top: var(--sp-8); font-size: var(--fs-sm); color: var(--sub); }
+.signRow span { padding-bottom: var(--sp-6); border-bottom: 1px solid var(--line2); }
+
+/* 결과 제목으로 옮겨 갈 때 위쪽 메뉴에 가리지 않게 해요. */
+.head { scroll-margin-top: calc(var(--top-h) + var(--sp-5)); outline: none; }
+
+/* 1. 서명표 */
+.rate { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sp-3); margin-top: var(--sp-4); font-size: var(--fs-ui); color: var(--sub); }
+.rate strong { font-size: var(--fs-display); line-height: var(--lh-tight); color: var(--ink); }
+.sheets { display: grid; gap: var(--sp-4); margin-top: var(--sp-3); }
+.sheets figure { margin: 0; }
+.sheets figcaption { margin-bottom: var(--sp-1); font-size: var(--fs-ui); font-weight: var(--fw-semibold); }
+.sheets svg { display: block; width: 100%; height: auto; }
+.cell { fill: none; stroke: var(--line2); stroke-width: 1; }
+.told { fill: var(--warn-s); stroke: var(--warn); stroke-width: 2; }
+.ink { fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-linecap: round; }
+
+/* 2. 문장에 줄 긋기 */
+.lines { margin: 0; padding: 0; list-style: none; }
+.lines li { border-bottom: 1px solid var(--line); }
+.line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-1) var(--sp-3); width: 100%; min-height: 44px; padding: var(--sp-2) 0; border: 0; border-radius: 0; background: none; color: var(--ink); font: inherit; text-align: left; }
+button.line:hover { background: var(--hover); }
+button.line:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+.words { flex: 1 1 16em; min-width: 0; }
+/* 한 가지 색의 굵은 줄이에요. 글이 두 줄이면 줄을 따라 차례로 그어져요. */
+.words span { padding-bottom: 2px; background: linear-gradient(var(--err), var(--err)) no-repeat 0 100% / 0 2px; transition: background-size 420ms ease-out; }
+.marked .words span { background-size: 100% 2px; }
+.missed .words span { text-decoration: underline dashed var(--warn) 2px; text-underline-offset: 4px; }
+.note { flex: none; padding: 0 var(--sp-2); border: 1px solid var(--err); color: var(--err); font-size: var(--fs-sm); font-weight: var(--fw-semibold); transform: rotate(-1.5deg); }
+.state { flex: none; font-size: var(--fs-sm); font-weight: var(--fw-bold); }
+.pens { padding: 0 0 var(--sp-4); }
+.paper .why { margin: 0 0 var(--sp-3); font-size: var(--fs-ui); color: var(--sub); }
+
+/* 3. 고쳐 쓰기 */
+.clause { padding: var(--sp-5) 0; border-bottom: 1px solid var(--line); }
+.clause fieldset label { border-radius: 0; }
+.practice { max-width: var(--w-text); margin: var(--sp-3) 0 0; padding: 0; list-style: none; }
+.practice li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 0 var(--sp-3); padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); }
+.practice small { grid-column: 2; font-size: var(--fs-sm); color: var(--sub); }
+.practice b { font-size: var(--fs-ui); }
+
+/* 4. 요청과 도장 */
+.give { color: var(--ac); }
+.deny { color: var(--ink); }
+.gap { color: var(--warn); }
+.desk { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; gap: var(--sp-6); margin-top: var(--sp-5); }
+.memo { padding: var(--sp-5); border: 1px solid var(--line2); border-top: 6px solid var(--line2); background: var(--card); animation: arrive 260ms ease-out; }
+.memo header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-3); margin-bottom: var(--sp-2); font-size: var(--fs-ui); color: var(--sub); }
+.facts { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-4); margin: var(--sp-3) 0 0; padding: 0; list-style: none; font-size: var(--fs-sm); color: var(--sub); }
+.reply { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--sp-4); margin-top: var(--sp-5); }
+.memo .reply p { margin: 0; }
+.stamp { padding: var(--sp-2) var(--sp-3); border: 3px solid currentColor; border-radius: var(--r-s); font-size: var(--fs-h3); font-weight: var(--fw-extra); white-space: nowrap; transform: rotate(-7deg); animation: press 220ms 260ms ease-in backwards; }
+.gap.stamp { border-style: dashed; }
+.sheet { padding: var(--sp-4) var(--sp-5); border: 3px double var(--line2); background: var(--card); font-size: var(--fs-ui); }
+.sheet ol { margin: var(--sp-2) 0 0; padding: 0; list-style: none; }
+.sheet li { padding: var(--sp-3); border-left: 3px solid transparent; border-bottom: 1px solid var(--line); }
+.sheet li[aria-current] { border-left-color: var(--ac); background: var(--ac-s); }
+.sheet li b { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-2); }
+.sheet li small { font-size: var(--fs-sm); color: var(--warn); }
+
+/* 5. 실제 사건: 주장과 회사의 말을 나란히 */
+.sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5); margin: var(--sp-3) 0; }
+.sides > div { padding-top: var(--sp-2); border-top: 2px solid var(--line2); }
+
+@keyframes arrive { from { opacity: 0; transform: translateY(-14px); } }
+@keyframes press { from { opacity: 0; transform: rotate(-7deg) scale(1.9); } }
+
+@container (max-width: 860px) {
+  .desk { grid-template-columns: minmax(0, 1fr); }
+}
+@container (max-width: 620px) {
+  .paper { padding: var(--sp-4); }
+  .sides { grid-template-columns: minmax(0, 1fr); }
+  .reply { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .words span { transition: none; }
+  .memo, .stamp { animation: none; }
+}
