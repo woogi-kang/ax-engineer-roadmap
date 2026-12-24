@@ -4,7 +4,7 @@
 /* 넘길 전화 고르기 */
 .kinds { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-3); min-width: 0; margin: 0; padding: 0; border: 0; }
 .kinds legend { margin-bottom: var(--sp-3); padding: 0; font-size: var(--fs-h3); font-weight: var(--fw-bold); }
-.kinds label { display: flex; align-items: flex-start; gap: var(--sp-3); min-height: 44px; padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line2); border-radius: var(--r-m); background: var(--card); cursor: pointer; }
+.kinds label { display: flex; align-items: flex-start; gap: var(--sp-3); min-height: 44px; padding: var(--sp-3) var(--sp-4); border: 1px solid var(--ctl); border-radius: var(--r-m); background: var(--card); cursor: pointer; }
 .kinds label:has(:checked), .editor label:has(input:checked) { border-color: var(--ac); background: var(--ac-s); }
 .kinds label:has(:focus-visible), .editor fieldset label:has(:focus-visible) { outline: 2px solid var(--ac); outline-offset: 2px; }
 .kinds input, .editor input[type="checkbox"] { flex: none; width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--ac); }
@@ -95,10 +95,10 @@ table.pairs :is(th, td) { white-space: normal; }
 .editor { display: grid; gap: var(--sp-2); }
 .editor fieldset { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); min-width: 0; margin: 0; padding: 0; border: 0; }
 .editor legend { margin-bottom: var(--sp-2); padding: 0; font-weight: var(--fw-bold); }
-.editor fieldset label { display: flex; align-items: flex-start; gap: var(--sp-2); min-height: 44px; padding: var(--sp-1) var(--sp-3); border: 1px solid var(--line2); border-radius: var(--r-s); background: var(--card); font-size: var(--fs-ui); line-height: var(--lh-snug); cursor: pointer; }
+.editor fieldset label { display: flex; align-items: flex-start; gap: var(--sp-2); min-height: 44px; padding: var(--sp-1) var(--sp-3); border: 1px solid var(--ctl); border-radius: var(--r-s); background: var(--card); font-size: var(--fs-ui); line-height: var(--lh-snug); cursor: pointer; }
 .editor fieldset small { display: block; font-size: var(--fs-xs); color: var(--mute); }
 .pick { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: var(--sp-2); font-size: var(--fs-ui); color: var(--sub); }
-.pick select { width: 100%; min-width: 0; min-height: 44px; padding: 0 var(--sp-2); border: 1px solid var(--line2); border-radius: var(--r-s); background: var(--card); color: var(--ink); font-size: var(--fs-ui); }
+.pick select { width: 100%; min-width: 0; min-height: 44px; padding: 0 var(--sp-2); border: 1px solid var(--ctl); border-radius: var(--r-s); background: var(--card); color: var(--ink); font-size: var(--fs-ui); }
 .work .hint { margin-top: var(--sp-2); font-size: var(--fs-sm); color: var(--mute); }
 .checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--sp-5); margin: var(--sp-2) 0 0; padding: 0; list-style: none; }
 .checks li { display: grid; grid-template-columns: 3.6em minmax(0, 1fr); gap: var(--sp-1); padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); font-size: var(--fs-sm); line-height: var(--lh-snug); color: var(--sub); }

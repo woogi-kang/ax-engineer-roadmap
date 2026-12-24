@@ -65,13 +65,13 @@ div.editor > p { margin: 0; font-size: var(--fs-sm); color: var(--sub); }
 .seg { display: grid; grid-template-columns: 9em minmax(0, 1fr); align-items: center; gap: var(--sp-1) var(--sp-2); font-size: var(--fs-ui); color: var(--sub); }
 .seg > div { display: flex; flex-wrap: wrap; gap: var(--sp-1); }
 .many { grid-template-columns: minmax(0, 1fr); }
-.seg label { display: flex; flex: 1 1 auto; align-items: center; justify-content: center; gap: var(--sp-1); min-width: 0; min-height: 44px; padding: 0 var(--sp-2); border: 1px solid var(--line2); border-radius: var(--r-s); background: var(--card); color: var(--ink); white-space: nowrap; cursor: pointer; }
+.seg label { display: flex; flex: 1 1 auto; align-items: center; justify-content: center; gap: var(--sp-1); min-width: 0; min-height: 44px; padding: 0 var(--sp-2); border: 1px solid var(--ctl); border-radius: var(--r-s); background: var(--card); color: var(--ink); white-space: nowrap; cursor: pointer; }
 .seg label:has(:checked) { border-color: var(--ac); background: var(--ac-s); font-weight: var(--fw-semibold); }
 .seg label:has(:focus-visible) { outline: 2px solid var(--ac); outline-offset: 2px; }
 .seg label:has(:disabled) { color: var(--mute); cursor: default; }
 .seg input { flex: none; width: 16px; height: 16px; margin: 0; accent-color: var(--ac); }
 .pick { display: grid; gap: var(--sp-1); font-size: var(--fs-ui); color: var(--sub); }
-.pick select { width: 100%; min-width: 0; min-height: 44px; padding: 0 var(--sp-3); border: 1px solid var(--line2); border-radius: var(--r-s); background: var(--card); color: var(--ink); font-size: var(--fs-ui); }
+.pick select { width: 100%; min-width: 0; min-height: 44px; padding: 0 var(--sp-3); border: 1px solid var(--ctl); border-radius: var(--r-s); background: var(--card); color: var(--ink); font-size: var(--fs-ui); }
 .fold > summary { min-height: 44px; }
 .fold ul { margin-top: var(--sp-3); }
 
