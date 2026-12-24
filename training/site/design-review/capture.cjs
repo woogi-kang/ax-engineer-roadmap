@@ -12,7 +12,19 @@ const pages = ["/", "/start/", "/roadmap/", first("roadmap", 3), "/lectures/", "
   "/library/templates/", first("library/templates"), "/library/jobs/", "/glossary/", "/legal/", "/tips/", first("tips/harness"), "/updates/", first("updates", 1)]
   .map((p) => (fs.existsSync(path.join(OUT, p)) ? p : first(p.split("/")[1], 11))).filter((p) => p && (!only || p.includes(only)));
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".wasm": "application/wasm" };
-const server = http.createServer((q, s) => { let f = path.join(OUT, decodeURIComponent(q.url.split("?")[0])); if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, "index.html"); if (!fs.existsSync(f)) { s.writeHead(404); return s.end(); } s.writeHead(200, { "content-type": TYPES[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(s); });
+// out/ 안의 파일만 내보내요. ../가 든 주소는 404로 막아요.
+const server = http.createServer((q, s) => {
+  const miss = () => { s.writeHead(404); s.end(); };
+  let name;
+  try { name = decodeURIComponent(q.url.split("?")[0]); } catch { return miss(); }
+  const file = path.resolve(OUT, `.${name.endsWith("/") ? `${name}index.html` : name}`);
+  if (!file.startsWith(OUT + path.sep)) return miss();
+  fs.readFile(file, (err, body) => {
+    if (err) return miss();
+    s.writeHead(200, { "content-type": TYPES[path.extname(file)] || "application/octet-stream" });
+    s.end(body);
+  });
+});
 const measure = () => {
   const main = document.querySelector("main") || document.body, seen = [...main.querySelectorAll("*")].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; });
   const own = (e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()), cs = new Map(seen.map((e) => [e, getComputedStyle(e)])), px = (v) => parseFloat(v) || 0;
@@ -24,7 +36,7 @@ const measure = () => {
     smallTargets: innerWidth < 500 ? seen.filter((e) => e.matches("button,select,input:not([type=hidden]),nav a,.btn") && e.getBoundingClientRect().height < 32).length : undefined };
 };
 (async () => {
-  fs.mkdirSync(DIR, { recursive: true }); await new Promise((r) => server.listen(0, r)); const base = `http://127.0.0.1:${server.address().port}`, b = await chromium.launch(), metrics = {}, errors = [];
+  fs.mkdirSync(DIR, { recursive: true }); await new Promise((r) => server.listen(0, "127.0.0.1", r)); const base = `http://127.0.0.1:${server.address().port}`, b = await chromium.launch(), metrics = {}, errors = [];
   const jobs = pages.flatMap((p) => [[p, 1440], [p, 390]]);
   await Promise.all(Array.from({ length: 4 }, async () => { for (let j; (j = jobs.shift());) { const [p, w] = j, h = w > 500 ? 1000 : 844, name = p.replace(/^\/|\/$/g, "").replaceAll("/", "_") || "home";
     const ctx = await b.newContext({ viewport: { width: w, height: h }, reducedMotion: "reduce" }); if (dark) await ctx.addInitScript(() => localStorage.setItem("theme", "dark"));
