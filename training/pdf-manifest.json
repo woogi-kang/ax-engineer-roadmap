@@ -534,19 +534,19 @@
     "htmlSha256": "de81e5c636a6bd0b1a9dc88bd86102bab8916b08167f2404aa407907e323977b"
   },
   "131-fastapi-first/fastapi-first-slides.pdf": {
-    "htmlSha256": "1d33aa90a5c477730478cd226a3da227f4c13e50a89a793deddd3ed62c09533d"
+    "htmlSha256": "660d31ff7486a3b0b0b7ef79c41370e6d575dec94e2752987d8b4c9bf6ed0822"
   },
   "132-fastapi-params/fastapi-params-slides.pdf": {
     "htmlSha256": "a619e84907799466d65eec0e324d1bc24f1e1b63d950b408fa15494732ce83b7"
   },
   "135-fastapi-crud/fastapi-crud-slides.pdf": {
-    "htmlSha256": "0d24b067b9fd1fb26b31fea4cec00cc5cf23a2ad4a7f9bca0af57b0ed42ef503"
+    "htmlSha256": "35f6bd47b801bdea3ce976d139c0e3b91a416918efe1a5e8df5a273e48abbbd0"
   },
   "136-fastapi-postgres/fastapi-postgres-slides.pdf": {
     "htmlSha256": "eae9dde38a129a7600f424b4f494b48d544513ef42997597cc20d31b76fad9b0"
   },
   "137-fastapi-frontend/fastapi-frontend-slides.pdf": {
-    "htmlSha256": "d8e7c14b08c87f19774032cefba9f4dced0e19c5d201a9ed0f3d2fb553c059b4"
+    "htmlSha256": "5c428b2a5e85bf0bd4df5fc38dfdd1fdbc68dbbc220cf9f831842c0476afef6d"
   },
   "133-fastapi-body/fastapi-body-slides.pdf": {
     "htmlSha256": "bc31eeba2c47cc22efcae824cf9a8952f5f2378d006a99704f9ce83a5e5b9332"
@@ -577,5 +577,14 @@
   },
   "187-on-device-ai/on-device-ai-slides.pdf": {
     "htmlSha256": "9c5a1143a4ae7d2d1a86bf718de1679c26cfbc0197cfa548a15311a07debd712"
+  },
+  "189-fastapi-structure/fastapi-structure-slides.pdf": {
+    "htmlSha256": "62d8f818e39269db385257d6e3fedb25cc45600e139ac759b9f4365c0a470334"
+  },
+  "190-fastapi-testing/fastapi-testing-slides.pdf": {
+    "htmlSha256": "d1119dd20c1d78624fa0a5482c7b2f21f48b4169afca459da8be7072fc9e0567"
+  },
+  "191-fastapi-auth/fastapi-auth-slides.pdf": {
+    "htmlSha256": "fb5f6d5fe07d2dd69f1beacbc10fde0274df807adeb5463255d32f4cf1e7d790"
   }
 }

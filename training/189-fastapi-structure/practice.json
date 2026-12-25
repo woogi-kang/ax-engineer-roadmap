@@ -1,0 +1,179 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "189-fastapi-structure/tools/demo.py가 실제로 실행한 출력이에요(tools/out/res.json).",
+ "cells": [
+  {
+   "id": "base",
+   "page": 7,
+   "part": "큰 그림",
+   "title": "옮기기 전의 답 받아 두기",
+   "steps": [
+    {
+     "cmd": "curl localhost:8000/menus",
+     "out": [
+      "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]"
+     ],
+     "cwd": "~/cafe-api"
+    },
+    {
+     "cmd": "curl localhost:8000/menus/9",
+     "out": [
+      "{\"detail\":\"9번 메뉴는 없어요\"}"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "메뉴 함수가 보내는 404예요."
+    },
+    {
+     "cmd": "curl -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 2, \"qty\": 1}'",
+     "out": [
+      "{\"detail\":\"라떼는 품절이에요\"}"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "주문 함수가 보내는 400이에요. 표에는 아무것도 들어가지 않아요."
+    }
+   ]
+  },
+  {
+   "id": "uvadd",
+   "page": 19,
+   "part": "비밀번호를 .env로",
+   "title": "pydantic-settings를 프로젝트에 적어 두기",
+   "steps": [
+    {
+     "cmd": "uv add pydantic-settings",
+     "out": [
+      "Resolved 65 packages in 375ms",
+      "Checked 61 packages in 14ms"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "+로 시작하는 줄이 없어요. 새로 설치한 패키지가 없다는 뜻이에요."
+    }
+   ]
+  },
+  {
+   "id": "override",
+   "page": 24,
+   "part": "비밀번호를 .env로",
+   "title": "환경 변수와 .env 가운데 누가 이길까요",
+   "steps": [
+    {
+     "cmd": "uv run python -c \"from settings import settings; print(settings.allow_origin)\"",
+     "out": [
+      "http://localhost:5173"
+     ],
+     "cwd": "~/cafe-api",
+     "note": ".env에 적은 5173이에요. 같은 명령 앞에 환경 변수를 붙이면 무엇이 나올지 먼저 예상해 봐요."
+    },
+    {
+     "cmd": "ALLOW_ORIGIN=http://localhost:3000 uv run python -c \"from settings import settings; print(settings.allow_origin)\"",
+     "out": [
+      "http://localhost:3000"
+     ],
+     "cwd": "~/cafe-api"
+    }
+   ]
+  },
+  {
+   "id": "status",
+   "page": 25,
+   "part": "비밀번호를 .env로",
+   "title": ".env가 Git 목록에서 사라지는지 보기",
+   "steps": [
+    {
+     "cmd": "git status --short",
+     "out": [
+      " M main.py",
+      " M pyproject.toml",
+      " M uv.lock",
+      "?? .env",
+      "?? .env.example",
+      "?? db.py",
+      "?? menus.py",
+      "?? models.py",
+      "?? orders.py",
+      "?? settings.py"
+     ],
+     "cwd": "~/cafe-api",
+     "note": ".env가 보여요. 여기서 .gitignore에 .env 한 줄을 더했다고 생각하고 같은 명령을 다시 쳐요."
+    },
+    {
+     "cmd": "git status --short",
+     "out": [
+      " M .gitignore",
+      " M main.py",
+      " M pyproject.toml",
+      " M uv.lock",
+      "?? .env.example",
+      "?? db.py",
+      "?? menus.py",
+      "?? models.py",
+      "?? orders.py",
+      "?? settings.py"
+     ],
+     "cwd": "~/cafe-api"
+    }
+   ]
+  },
+  {
+   "id": "lee",
+   "page": 30,
+   "part": "실제 상황",
+   "title": "받은 레포에 .env 만들기",
+   "steps": [
+    {
+     "cmd": "ls -a",
+     "out": [
+      ".   .env.example   .gitignore   db.py   menus.py   orders.py   settings.py",
+      "..   .git   .python-version   main.py   models.py   pyproject.toml   uv.lock"
+     ],
+     "cwd": "~/cafe-api",
+     "note": ".env.example은 있고 .env는 없어요."
+    },
+    {
+     "cmd": "cp .env.example .env",
+     "out": [],
+     "cwd": "~/cafe-api",
+     "note": "이제 .env를 열어 비밀번호를 적고 서버를 켜요."
+    },
+    {
+     "cmd": "curl localhost:8000/menus/1",
+     "out": [
+      "{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false}"
+     ],
+     "cwd": "~/cafe-api"
+    }
+   ]
+  },
+  {
+   "id": "history",
+   "page": 32,
+   "part": "실제 상황",
+   "title": "지난 커밋에 남은 비밀번호 찾기",
+   "steps": [
+    {
+     "cmd": "git log --oneline",
+     "out": [
+      "0ddcb2a refactor: 파일을 나누고 비밀번호를 .env로 옮기기",
+      "27a4191 feat: 메뉴와 주문 API"
+     ],
+     "cwd": "~/cafe-api"
+    },
+    {
+     "cmd": "grep cafe1234 *.py",
+     "out": [],
+     "cwd": "~/cafe-api",
+     "note": "아무것도 안 나와요. 지금 파이썬 파일에는 비밀번호가 없어요."
+    },
+    {
+     "cmd": "git show 27a4191 | grep cafe1234",
+     "out": [
+      "+DSN = \"host=localhost port=5432 dbname=shop_demo user=postgres password=cafe1234\""
+     ],
+     "cwd": "~/cafe-api",
+     "note": "첫 커밋에는 그대로 있어요."
+    }
+   ]
+  }
+ ]
+}

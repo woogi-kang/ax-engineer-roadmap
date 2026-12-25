@@ -255,8 +255,8 @@ o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:760px;width:1728
          + p(f"font-size:28px;font-weight:700;color:{RC};white-space:nowrap", "다음 강의")
          + f'<div style="display:flex;flex-direction:column;gap:10px">'
          + p(f"font-size:28px;line-height:1.45;color:{INK};word-break:keep-all", "8강에서는 메뉴를 PostgreSQL 표에 저장해서 서버를 다시 켜도 남게 해요.")
-         + p(f"font-size:24px;line-height:1.45;color:{SUB};word-break:keep-all", "사장님만 메뉴를 고치게 막는 로그인은 이 과목에서 다루지 않고 나중에 봐요.") + '</div></div>')
-W("recap", o, "오늘까지 메뉴 주소는 다섯 길이에요. 회색 두 줄은 3강과 4강에서 만들고 6강에서 다듬은 보기 길이고, 아래 세 줄이 오늘 더한 길이에요. 만들기는 POST /menus에 201, 바꾸기는 PUT /menus/{menu_id}에 200, 지우기는 DELETE /menus/{menu_id}에 204예요. 번호가 없으면 404, 본문이 MenuIn과 맞지 않으면 422예요. GET과 DELETE의 422는 4강처럼 maxPrice나 menu_id 자리에 글자를 보냈을 때예요. 다음 강의에서는 이 메뉴를 PostgreSQL 표에 저장해서 서버를 다시 켜도 남게 해요. 아무나 메뉴를 바꾸지 못하게 하는 로그인은 이 과목 범위 밖이라 나중에 다뤄요.")
+         + p(f"font-size:24px;line-height:1.45;color:{SUB};word-break:keep-all", "사장님만 메뉴를 고치게 막는 로그인은 13강에서 붙여요.") + '</div></div>')
+W("recap", o, "오늘까지 메뉴 주소는 다섯 길이에요. 회색 두 줄은 3강과 4강에서 만들고 6강에서 다듬은 보기 길이고, 아래 세 줄이 오늘 더한 길이에요. 만들기는 POST /menus에 201, 바꾸기는 PUT /menus/{menu_id}에 200, 지우기는 DELETE /menus/{menu_id}에 204예요. 번호가 없으면 404, 본문이 MenuIn과 맞지 않으면 422예요. GET과 DELETE의 422는 4강처럼 maxPrice나 menu_id 자리에 글자를 보냈을 때예요. 다음 강의에서는 이 메뉴를 PostgreSQL 표에 저장해서 서버를 다시 켜도 남게 해요. 아무나 메뉴를 바꾸지 못하게 하는 로그인은 13강에서 붙여요.")
 
 o = [sec("code_sum", bg="#FFFFFF")] + head("한 장 요약", "오늘 main.py에 더한 코드")
 e1 = PyEd(96, 196, 720, "end", "class MenuIn(BaseModel):", fs=24)

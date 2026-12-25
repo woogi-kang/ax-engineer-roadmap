@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/180-why-local-llm/why-local-llm-slides.html) · [PDF 받기](https://axroadmap.com/decks/180-why-local-llm/why-local-llm-slides.pdf) | [FastAPI 10강 · 재시도와 중복 방지](../178-retry-idempotency) | [로컬 LLM 시작하기 2강 · 모델은 어디서 찾나요](../181-find-models) |
+| [브라우저로 열기](https://axroadmap.com/decks/180-why-local-llm/why-local-llm-slides.html) · [PDF 받기](https://axroadmap.com/decks/180-why-local-llm/why-local-llm-slides.pdf) | [FastAPI 13강 · 로그인과 권한](../191-fastapi-auth) | [로컬 LLM 시작하기 2강 · 모델은 어디서 찾나요](../181-find-models) |
 
 <!-- /curriculum:top -->
 
@@ -270,6 +270,6 @@ node ../tools/export.js slides why-local-llm-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: FastAPI 10강 · 재시도와 중복 방지](../178-retry-idempotency) · [커리큘럼](../README.md) · [다음: 로컬 LLM 시작하기 2강 · 모델은 어디서 찾나요 →](../181-find-models)
+[← 이전: FastAPI 13강 · 로그인과 권한](../191-fastapi-auth) · [커리큘럼](../README.md) · [다음: 로컬 LLM 시작하기 2강 · 모델은 어디서 찾나요 →](../181-find-models)
 
 <!-- /curriculum:nav -->

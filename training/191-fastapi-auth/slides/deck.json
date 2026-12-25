@@ -1,0 +1,101 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-23T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "로그인과 권한",
+  "order": [
+    "cover",
+    "toc",
+    "open",
+    "who",
+    "flow",
+    "tables",
+    "load",
+    "plain",
+    "hash",
+    "anatomy",
+    "signup",
+    "secret",
+    "make_token",
+    "jwt",
+    "login",
+    "same",
+    "form",
+    "get_user",
+    "chain",
+    "tries",
+    "docs",
+    "get_admin",
+    "boss",
+    "orders",
+    "mine",
+    "broken",
+    "conftest",
+    "newtests",
+    "hole",
+    "e_key",
+    "e_bearer",
+    "e_sql",
+    "brute",
+    "stolen",
+    "missing",
+    "trouble",
+    "recap"
+  ],
+  "sections": {
+    "p1": {
+      "description": "누구나 메뉴를 지워요",
+      "start": "open"
+    },
+    "p2": {
+      "description": "비밀번호를 해시로 저장하기",
+      "start": "tables"
+    },
+    "p3": {
+      "description": "로그인하면 토큰 주기",
+      "start": "secret"
+    },
+    "p4": {
+      "description": "토큰으로 손님 찾기",
+      "start": "get_user"
+    },
+    "p5": {
+      "description": "사장님만, 내 주문만",
+      "start": "get_admin"
+    },
+    "p6": {
+      "description": "깨진 테스트 고치기",
+      "start": "broken"
+    },
+    "p7": {
+      "description": "자주 나는 오류",
+      "start": "e_key"
+    },
+    "p8": {
+      "description": "운영에 쓰기 전에",
+      "start": "brute"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

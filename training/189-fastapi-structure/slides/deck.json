@@ -1,0 +1,95 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-23T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "파일 나누기와 설정",
+  "order": [
+    "cover",
+    "toc",
+    "onefile",
+    "move",
+    "circular",
+    "six",
+    "check",
+    "models",
+    "order",
+    "db",
+    "router",
+    "prefix",
+    "slash",
+    "menus",
+    "include",
+    "orders",
+    "docs",
+    "secret",
+    "uv_add",
+    "settings",
+    "dotenv",
+    "use",
+    "start",
+    "override",
+    "ignore",
+    "e_include",
+    "e_prefix",
+    "e_name",
+    "e_folder",
+    "x_lee",
+    "x_origin",
+    "x_history",
+    "x_rotate",
+    "trouble",
+    "recap"
+  ],
+  "sections": {
+    "p1": {
+      "description": "왜 파일을 나누나요",
+      "start": "onefile"
+    },
+    "p2": {
+      "description": "큰 그림",
+      "start": "six"
+    },
+    "p3": {
+      "description": "모델과 연결 옮기기",
+      "start": "models"
+    },
+    "p4": {
+      "description": "라우터로 함수 옮기기",
+      "start": "router"
+    },
+    "p5": {
+      "description": "비밀번호를 .env로",
+      "start": "secret"
+    },
+    "p6": {
+      "description": "자주 나는 오류",
+      "start": "e_include"
+    },
+    "p7": {
+      "description": "실제 상황",
+      "start": "x_lee"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}
