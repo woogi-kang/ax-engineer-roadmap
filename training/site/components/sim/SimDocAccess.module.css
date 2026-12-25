@@ -1,0 +1,74 @@
+/* "그 문서가 왜 검색돼요?"에서만 쓰는 모양. 함께 쓰는 틀은 SimKit.module.css에 있어요.
+   이 파일이 틀보다 먼저 불리므로, 틀의 모양을 바꿀 때는 이름을 두 단계로 적어요. */
+.jump { outline: none; scroll-margin-top: calc(var(--top-h) + var(--sp-4)); }
+.split { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: start; gap: var(--sp-6) var(--sp-8); margin-top: var(--sp-4); }
+
+/* 신입 사원이 보낸 화면 */
+.chat { max-width: var(--w-text); border: 1px solid var(--line2); border-radius: var(--r-l); overflow: hidden; }
+.chat small { display: block; font-size: var(--fs-xs); font-weight: var(--fw-regular); color: var(--mute); }
+.chat .query { margin: 0; padding: var(--sp-3) var(--sp-5); border-bottom: 1px solid var(--line); background: var(--surface-subtle); font-weight: var(--fw-semibold); }
+.reply { padding: var(--sp-4) var(--sp-5); }
+.chat .reply p { margin: var(--sp-1) 0 0; }
+.chat .reply .source { margin-top: var(--sp-3); font-size: var(--fs-ui); color: var(--sub); }
+.secret { padding: 0 var(--sp-2); border: 1px solid var(--err); border-radius: var(--r-s); color: var(--err); font-size: var(--fs-xs); font-weight: var(--fw-semibold); }
+
+/* 권한표 */
+.papers { display: grid; gap: var(--sp-2); margin-top: var(--sp-4); }
+.papers button, .grants button { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); width: 100%; min-height: 48px; padding: var(--sp-2) var(--sp-4); border: 1px solid var(--ctl); border-radius: var(--r-m); background: var(--card); color: var(--ink); font-size: var(--fs-ui); line-height: var(--lh-snug); text-align: left; }
+.papers button { display: grid; gap: 0; }
+.papers button[aria-pressed="true"] { border-color: var(--ac); background: var(--ac-s); }
+.papers small, .grants small { display: block; font-size: var(--fs-xs); color: var(--sub); }
+.paper { min-width: 0; }
+.paper .meta { margin-top: var(--sp-1); font-size: var(--fs-ui); color: var(--sub); }
+.grants { display: grid; gap: var(--sp-2); margin-top: var(--sp-4); }
+.grants button[aria-disabled="true"] { cursor: default; }
+.grants button[aria-disabled="false"]:hover { border-color: var(--ac); }
+.grants button[data-state="hit"] { border-color: var(--err); background: var(--err-s); }
+.grants button[data-state="miss"] { border-color: var(--line); background: var(--surface-subtle); }
+.grants em { flex: none; font-size: var(--fs-xs); font-style: normal; font-weight: var(--fw-semibold); color: var(--sub); }
+.grants button[data-state="hit"] em { color: var(--err); }
+
+/* 질문 한 건이 한 칸 */
+.tiles { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--sp-2); }
+.tiles.many { grid-template-columns: repeat(10, minmax(0, 1fr)); margin: var(--sp-4) 0; }
+.tiles > * { display: grid; align-content: center; justify-items: center; min-width: 0; min-height: 52px; padding: var(--sp-1); border: 1px solid var(--line2); border-radius: var(--r-s); background: var(--surface-subtle); color: var(--ink); font-size: var(--fs-ui); font-weight: var(--fw-semibold); line-height: var(--lh-snug); }
+.tiles small { font-size: var(--fs-xs); font-weight: var(--fw-regular); color: var(--sub); }
+.tiles button[data-tone="ok"] { border-color: var(--ok-line); background: var(--ok-s); color: var(--ok); }
+.tiles button[data-tone="wrong"] { border-color: var(--warn); background: var(--warn-s); color: var(--warn); }
+.tiles button[data-tone="never"] { border-color: var(--err); background: var(--err-s); color: var(--err); }
+.tiles button[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+/* 규칙. 고른 칸은 색과 굵은 글자로 함께 알려요. */
+.board { position: sticky; top: var(--top-h); z-index: 2; padding: var(--sp-2) 0; border-bottom: 1px solid var(--line2); background: var(--bg); }
+.board .count { margin-top: var(--sp-2); font-size: var(--fs-ui); }
+.tune { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--sp-6) var(--sp-8); margin-top: var(--sp-5); }
+.tune > div { min-width: 0; }
+.pick { min-width: 0; margin: var(--sp-4) 0 0; padding: 0; border: 0; }
+.pick legend { padding: 0; font-size: var(--fs-ui); font-weight: var(--fw-bold); }
+.pick p { margin: var(--sp-1) 0 0; font-size: var(--fs-sm); color: var(--sub); }
+.pick > div { display: flex; gap: var(--sp-2); margin-top: var(--sp-2); }
+.pick.tall > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pick label { position: relative; display: flex; flex: 1 1 0; align-items: center; justify-content: center; min-width: 0; min-height: 44px; padding: var(--sp-1) var(--sp-2); border: 1px solid var(--ctl); border-radius: var(--r-m); background: var(--card); font-size: var(--fs-ui); line-height: var(--lh-snug); text-align: center; cursor: pointer; scroll-margin-top: 220px; }
+.pick label:has(:checked) { border-color: var(--ac); background: var(--ac-s); font-weight: var(--fw-bold); }
+.pick label:has(:focus-visible) { outline: 2px solid var(--ac); outline-offset: 2px; }
+.pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; scroll-margin-top: 220px; }
+
+/* 질문 하나의 풀이 */
+.ask { scroll-margin: 220px 0 var(--sp-4); }
+.trace { margin: var(--sp-3) 0 0; font-size: var(--fs-ui); }
+.trace div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--sp-2); padding: var(--sp-2) 0; border-top: 1px solid var(--line); }
+.trace dt { color: var(--sub); }
+.trace dd { margin: 0; }
+.trace small { display: block; font-size: var(--fs-xs); color: var(--sub); }
+
+@container (max-width: 760px) {
+  .split, .tune { grid-template-columns: minmax(0, 1fr); }
+}
+@container (max-width: 620px) {
+  .papers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .papers button { padding: var(--sp-2) var(--sp-3); }
+  .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-1); }
+  .tiles.many { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .board .tiles > * { min-height: 44px; }
+  .board .count { margin-top: var(--sp-1); }
+}
