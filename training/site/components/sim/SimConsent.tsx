@@ -354,7 +354,7 @@ function ConsentCase() {
           <p>노조 간부들이 기기를 뜯어내자 회사는 정직 처분을 내리고 업무방해와 재물손괴로 고소했어요. 2025년 12월 보도에 따르면 회사는 사원증으로 출퇴근만 관리하고 동선 추적 기능을 없앴어요. <a href="https://newstomato.com/ReadNews.aspx?no=1284579">뉴스토마토</a>, <a href="https://biz.heraldcorp.com/article/10696270">헤럴드경제</a></p>
         </div>
       </div>
-      <p>노동위원회는 정직 처분을 부당징계로 판정했고, 회사가 낸 가처분은 법원에서 기각됐어요. 2026년 1월에는 고소 사건의 1심 법원이 노조의 손을 들어줬다고 헤럴드경제가 보도했어요. 2월에는 <a href="https://www.yna.co.kr/view/AKR20260211046100057">노사 공동협의체</a>가 출범했고, 10월에는 <a href="https://www.yna.co.kr/view/AKR20261028155300057">산업전환 특별 협약</a>을 맺었어요.</p>
+      <p>노동위원회는 정직 처분을 부당징계로 판정했고, 회사가 낸 가처분은 법원에서 기각됐어요. 2026년 1월에는 고소 사건의 1심 법원이 노조의 손을 들어줬다고 헤럴드경제가 보도했어요. 2월에는 <a href="https://www.seoul.co.kr/news/society/2026/02/11/20260211500180">노사 공동협의체</a>가 출범했고, 10월에는 <a href="https://www.etoday.co.kr/news/view/2641295">산업전환 특별 협약</a>을 맺었어요.</p>
       <h4>한화오션의 안전 장비 협의</h4>
       <div className={styles.sides}>
         <div>
@@ -368,7 +368,7 @@ function ConsentCase() {
       </div>
       <p>2026년 3월 보도 때까지 협의는 3년째 멈춰 있었어요. <a href="https://biz.heraldcorp.com/article/10696270">헤럴드경제</a></p>
       <h4>조선 3사 공통기준의 서명 연기</h4>
-      <p>2026년 12월 15일 오후, 노사정이 AI 안전관리 공통기준에 서명했다는 <a href="https://www.electimes.com/news/articleView.html?idxno=376067">전기신문</a> 보도가 먼저 나왔어요. 두 시간쯤 뒤 <a href="https://www.yna.co.kr/view/AKR20261215075600530">연합뉴스</a>는 서명이 미뤄졌다고 전했어요. 노동부는 현장 의견을 더 듣고 고친 뒤에 확정하겠다고 했어요. 하청노동자의 의견이 충분히 담기지 않았다는 하청노조의 지적이 영향을 준 것으로 알려졌다고 <a href="https://www.newsdream.kr/news/articleView.html?idxno=124570">뉴스드림</a>이 전했어요.</p>
+      <p>2026년 12월 15일 오후, 노사정이 AI 안전관리 공통기준에 서명했다는 <a href="https://www.electimes.com/news/articleView.html?idxno=376067">전기신문</a> 보도가 먼저 나왔어요. 그날 저녁 <a href="https://www.dailian.co.kr/news/view/1727778/">데일리안</a>은 서명이 미뤄졌다고 전했어요. 노동부는 현장 의견을 더 듣고 고친 뒤에 확정하겠다고 했어요. 하청노동자의 의견이 충분히 담기지 않았다는 하청노조의 지적이 영향을 준 것으로 알려졌다고 <a href="https://www.newsdream.kr/news/articleView.html?idxno=124570">뉴스드림</a>이 전했어요.</p>
       <p>먼저 보도된 기준에는 인사평가와 징계에 쓰지 않기, 생체정보를 모으지 않기, 사고와 무관한 영상을 30일 안에 지우기가 들어 있었어요. 이 연습의 30일도 여기서 가져왔지만 확정된 기준은 아니에요.</p>
       <h4>아직 모르는 것</h4>
       <p>1심 판결문은 보지 못했어요. 특별 협약에 들어간 AI 조항은 공개되지 않았어요. HD현대중공업이 노조의 주장 하나하나에 뭐라고 답했는지도 확인하지 못했어요. 공통기준이 언제 어떤 문장으로 확정될지도 몰라요.</p>
