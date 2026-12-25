@@ -1,0 +1,58 @@
+/* "떨어진 이유를 알려 주세요"에서만 쓰는 모양. 함께 쓰는 틀은 SimKit.module.css에 있어요.
+   이 파일이 틀보다 먼저 불리므로, 틀의 모양을 바꿀 때는 이름을 두 단계로 적어요. */
+.jump { outline: none; scroll-margin-top: calc(var(--top-h) + var(--sp-4)); }
+
+/* 자료 찾기 */
+.ask small { display: block; margin-bottom: var(--sp-1); font-size: var(--fs-sm); font-weight: var(--fw-regular); color: var(--sub); }
+.docs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-3); margin-top: var(--sp-4); }
+.docs button { min-height: 44px; padding: var(--sp-3) var(--sp-4); border: 1px solid var(--ctl); border-radius: var(--r-m); background: var(--card); color: var(--sub); font-size: var(--fs-ui); line-height: var(--lh-body); text-align: left; cursor: pointer; }
+.docs button b { display: block; color: var(--ink); font-size: var(--fs-body); }
+.docs button:hover:not(:disabled) { border-color: var(--ac); }
+.docs button:disabled { opacity: 0.6; cursor: default; }
+.docs button[aria-pressed="true"] { border-color: var(--ac); background: var(--ac-s); cursor: default; }
+.asked td:first-child { min-width: 14em; }
+
+/* 계약과 기록 */
+.board { margin-bottom: var(--sp-6); }
+.hours p { margin: 0; font-size: var(--fs-ui); }
+.track { position: relative; height: 14px; margin-top: var(--sp-2); border-radius: var(--r-s); background: var(--surface-subtle); }
+.track i { display: block; height: 100%; border-radius: 0 var(--r-s) var(--r-s) 0; background: var(--ac); }
+.track i[data-over="true"] { background: var(--err); }
+.track span { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--ink); }
+.six { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--sp-2); margin: var(--sp-3) 0 0; padding: 0; list-style: none; }
+.six li { padding: var(--sp-2); border: 1px solid var(--line2); border-radius: var(--r-s); background: var(--card); font-size: var(--fs-ui); line-height: var(--lh-snug); }
+.six span { display: block; font-size: var(--fs-xs); color: var(--sub); }
+.six li[data-tone="ok"] { border-color: var(--ok-line); }
+.six li[data-tone="wrong"] { border-color: var(--warn-line); background: var(--warn-s); }
+.six li[data-tone="never"] { border-color: var(--err); background: var(--err-s); }
+.items { display: grid; align-content: start; gap: var(--sp-1); min-width: 0; margin: 0; padding: 0; border: 0; }
+.items legend { margin-bottom: var(--sp-3); padding: 0; font-size: var(--fs-h3); font-weight: var(--fw-bold); }
+.items > p { margin: 0 0 var(--sp-2); font-size: var(--fs-ui); color: var(--sub); }
+.items label { display: flex; align-items: center; gap: var(--sp-3); min-height: 44px; padding: var(--sp-2) var(--sp-4); border: 1px solid var(--ctl); border-radius: var(--r-m); background: var(--card); line-height: var(--lh-snug); cursor: pointer; }
+.items label:has(:checked) { border-color: var(--ac); background: var(--ac-s); }
+.items label:has(:focus-visible) { outline: 2px solid var(--ac); outline-offset: 2px; }
+.items input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--ac); }
+.items label span { flex: 1; min-width: 0; }
+.items small { flex: none; font-size: var(--fs-sm); color: var(--sub); }
+.stack { display: grid; align-content: start; gap: var(--sp-6); min-width: 0; }
+.now summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--sub); font-size: var(--fs-ui); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; list-style: none; }
+.now summary::-webkit-details-marker { display: none; }
+
+/* 채점 */
+.marks > div { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.meta { font-size: var(--fs-sm); color: var(--sub); }
+.missed { max-width: var(--w-text); margin: var(--sp-2) 0 0; padding: 0; list-style: none; }
+.missed li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--sp-2); padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); font-size: var(--fs-ui); }
+.missed span b { display: block; }
+
+@container (max-width: 860px) {
+  .docs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@container (max-width: 620px) {
+  .docs { grid-template-columns: minmax(0, 1fr); gap: var(--sp-2); }
+  .marks > div { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* 고르는 동안에도 시간과 여섯 물음이 보이게 붙여 둬요. */
+  .board { position: sticky; top: var(--top-h); z-index: 2; margin-inline: calc(var(--sp-1) * -1); padding: var(--sp-2) var(--sp-1); border-bottom: 1px solid var(--line2); background: var(--bg); }
+  .six { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-1); margin-top: var(--sp-2); }
+  .six li { padding: var(--sp-1) var(--sp-2); }
+}
