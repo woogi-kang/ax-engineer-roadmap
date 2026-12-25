@@ -9,6 +9,7 @@ const ORIGIN = "https://axroadmap.com";
 const SIMS = [
   "ai-call", "review-reply", "silent-job", "gauge", "data-path", "consent", "report-number",
   "tool-usage", "call-queue", "budget-year", "coa-check", "acceptance", "log-request", "order-count",
+  "doc-access", "ai-interview", "fake-ruling", "auto-order", "work-order", "restore-drill", "ad-face",
 ];
 const NOINDEX_ROUTES = new Set(["/tips/harness/", "/ax/sim/", ...SIMS.map((s) => `/ax/sim/${s}/`)]);
 const SKIP_DIRS = new Set(["404", "_not-found", "decks", "projects"]);

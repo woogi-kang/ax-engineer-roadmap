@@ -1,0 +1,73 @@
+/* 네 나라 말로 보낸 작업 지시. 공통 모양은 SimKit.module.css에 있고, 여기에는 이 편만 쓰는 화면을 둬요. */
+.jump { scroll-margin-top: calc(var(--top-h) + var(--sp-5)); outline: none; }
+.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-8); align-items: start; margin-top: var(--sp-5); }
+
+/* 보낸 말과 되돌린 말 */
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); max-width: var(--w-text); margin: var(--sp-4) 0; }
+.pair > div { padding: var(--sp-4); border: 1px solid var(--line2); border-radius: var(--r-m); }
+.pair dt { font-size: var(--fs-sm); color: var(--sub); }
+.pair dd { margin: var(--sp-1) 0 0; }
+
+/* 문장 고치기 */
+.tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-2); }
+.tabs button { display: grid; align-content: center; min-height: 56px; padding: var(--sp-2) var(--sp-3); border: 1px solid var(--line2); border-radius: var(--r-s); background: var(--card); color: var(--ink); font-size: var(--fs-ui); text-align: left; }
+.tabs button[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 1px; }
+.tabs small { font-size: var(--fs-xs); color: var(--mute); }
+.tabs button[data-state="전해짐"] { border-color: var(--ok-line); background: var(--ok-s); }
+.tabs button[data-state="다르게 전해짐"] { border-color: var(--warn-line); background: var(--warn-s); }
+.tabs button[data-state="전해짐"] small { color: var(--ok); }
+.tabs button[data-state="다르게 전해짐"] small { color: var(--warn); }
+.edit { display: grid; gap: var(--sp-3); }
+.edit .fixed { margin: 0; font-weight: var(--fw-semibold); }
+.was { display: block; font-size: var(--fs-xs); color: var(--mute); }
+.out { min-height: 240px; }
+.out h4:first-child { margin-top: 0; }
+.wait { padding: var(--sp-5); border: 1px dashed var(--line2); border-radius: var(--r-m); color: var(--mute); font-size: var(--fs-ui); }
+.backs { display: grid; gap: var(--sp-2); margin: 0; padding: 0; list-style: none; }
+.backs li { padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-m); }
+.backs li[data-same="false"] { border-color: var(--warn-line); background: var(--warn-s); }
+.backs small { display: block; font-size: var(--fs-xs); color: var(--sub); }
+.said { padding-left: var(--sp-4); border-left: 3px solid var(--line2); }
+
+/* 확인 방법 */
+.board { margin-top: var(--sp-5); }
+.tiles { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--sp-2); }
+.tiles button { display: grid; align-content: space-between; gap: var(--sp-1); min-height: 64px; padding: var(--sp-2); border: 1px solid var(--line2); border-radius: var(--r-s); font-size: var(--fs-ui); text-align: left; color: var(--ink); }
+.tiles small { font-size: var(--fs-xs); }
+.tiles button[data-tone="ok"] { border-color: var(--ok-line); background: var(--ok-s); }
+.tiles button[data-tone="wrong"] { border-color: var(--warn-line); background: var(--warn-s); }
+.tiles button[data-tone="never"] { border-color: var(--err-line); background: var(--err-s); }
+.tiles button[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 1px; }
+.rules label span { font-size: var(--fs-ui); color: var(--sub); }
+.rules label b { display: block; color: var(--ink); }
+.rules label:has(:disabled) { border-color: var(--line); cursor: not-allowed; }
+.rules label:has(:disabled) b { color: var(--mute); }
+.ways { margin-top: var(--sp-3); border-top: 1px solid var(--line2); }
+.ways label { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: center; gap: var(--sp-3); padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); font-size: var(--fs-ui); }
+.ways label b, .ways label small { display: block; }
+.ways label small { font-size: var(--fs-xs); }
+.ways select { width: 100%; min-height: 44px; padding: 0 var(--sp-3); border: 1px solid var(--ctl); border-radius: var(--r-m); background: var(--card); color: var(--ink); font: inherit; }
+.case h3 { font-size: var(--fs-h3); }
+.kind { font-size: var(--fs-sm); color: var(--mute); }
+.how td:first-child, .how td:nth-child(2) { white-space: nowrap; }
+
+/* 통과 기준 */
+.checks { max-width: var(--w-text); margin: var(--sp-4) 0 0; padding: 0; list-style: none; }
+.checks li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--sp-2); padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); font-size: var(--fs-ui); }
+.checks span b { display: block; }
+
+@container (max-width: 860px) {
+  .split { grid-template-columns: minmax(0, 1fr); gap: var(--sp-5); }
+  .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@container (max-width: 620px) {
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .out { min-height: 0; }
+  /* 방법을 고르는 동안에도 여덟 건의 결과가 보이게 붙여 둬요. */
+  .board { position: sticky; top: var(--top-h); z-index: 2; margin-inline: calc(var(--sp-1) * -1); padding: var(--sp-2) var(--sp-1); border-bottom: 1px solid var(--line2); background: var(--bg); }
+  .tiles { gap: var(--sp-1); }
+  .tiles button { min-height: 52px; gap: 0; padding: var(--sp-1) var(--sp-2); }
+  .count { font-size: var(--fs-sm); }
+  .case { scroll-margin-top: 230px; }
+}

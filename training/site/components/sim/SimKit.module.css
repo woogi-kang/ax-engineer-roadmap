@@ -104,3 +104,8 @@
 @media (prefers-reduced-motion: reduce) {
   .grid button { animation: none; }
 }
+
+/* 좁은 화면에서는 상단 메뉴가 고정되지 않아요(navigation.css). 붙는 칸과 스크롤 여백이 메뉴 높이만큼 비지 않게 해요. */
+@media (max-width: 720px) {
+  .sim { --top-h: 0px; }
+}
