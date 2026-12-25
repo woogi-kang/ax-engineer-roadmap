@@ -1,0 +1,91 @@
+/* "백업은 있다고 했잖아요"에서만 쓰는 모양. 함께 쓰는 틀은 SimKit.module.css에 있어요.
+   이 파일이 틀보다 먼저 불리므로, 틀의 모양을 바꿀 때는 이름을 두 단계로 적어요. */
+.jump { scroll-margin: calc(var(--top-h) + var(--sp-4)) 0 var(--sp-4); }
+
+/* 백업 다섯 줄 */
+.copies + .end { scroll-margin-top: calc(var(--top-h) + var(--sp-10)); outline: none; }
+p.clock.clock { position: sticky; top: var(--top-h); z-index: 2; max-width: none; margin-top: var(--sp-3); padding: var(--sp-2) 0; border-bottom: 1px solid var(--line2); background: var(--bg); }
+.clock b { font-family: var(--font-mono); font-size: var(--fs-h3); }
+.clock span { margin-left: var(--sp-3); color: var(--sub); font-size: var(--fs-ui); }
+.copies { margin: 0; padding: 0; list-style: none; }
+.copies > li { padding: var(--sp-4) 0; border-bottom: 1px solid var(--line); }
+.copies > li, .quiet { outline: none; }
+.copies > li:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+.copyHead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--sp-4); font-size: var(--fs-ui); color: var(--sub); }
+.copies .copyHead h4 { margin: 0; font-size: var(--fs-body); color: var(--ink); }
+.acts { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
+
+/* 준비 고르기. 고른 칸은 색과 굵은 글자로 함께 알려요. */
+.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--sp-6) var(--sp-8); margin-top: var(--sp-5); }
+.split > div { min-width: 0; }
+.knobs { display: grid; gap: var(--sp-4); }
+.knobs .how { margin: 0; font-size: var(--fs-ui); color: var(--sub); }
+.pick { display: flex; flex-wrap: wrap; gap: var(--sp-2); min-width: 0; margin: 0; padding: 0; border: 0; }
+.pick legend { margin-bottom: var(--sp-1); padding: 0; font-size: var(--fs-ui); font-weight: var(--fw-bold); }
+.pick label { position: relative; display: flex; flex: 1 1 auto; align-items: center; justify-content: center; min-height: 44px; padding: var(--sp-2) var(--sp-3); border: 1px solid var(--ctl); border-radius: var(--r-m); background: var(--card); font-size: var(--fs-ui); line-height: var(--lh-snug); text-align: center; cursor: pointer; }
+.pick label:has(:checked) { border-color: var(--ac); background: var(--ac-s); font-weight: var(--fw-bold); }
+.pick label:has(:focus-visible) { outline: 2px solid var(--ac); outline-offset: 2px; }
+.pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.case { scroll-margin: calc(var(--top-h) + var(--sp-4)) 0 var(--sp-4); }
+
+/* 비용 막대. 세로 선이 예산이에요. */
+.money { max-width: var(--w-text); margin-top: var(--sp-3); font-size: var(--fs-ui); }
+.money p { margin: 0; }
+.bar { position: relative; height: 10px; margin: var(--sp-1) 0; border-radius: var(--r-s); background: var(--surface-subtle); }
+.bar i { display: block; height: 100%; border-radius: var(--r-s); background: var(--ac); }
+.bar i[data-over] { background: var(--err); }
+.bar s { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -2px; background: var(--ink); }
+.money .parts { font-size: var(--fs-sm); color: var(--sub); }
+
+/* 사고 한 건이 한 칸 */
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2); }
+.tiles.many { margin: var(--sp-4) 0; }
+.tiles > * { display: grid; align-content: space-between; gap: 2px; min-width: 0; min-height: 60px; padding: var(--sp-2) var(--sp-3); border: 1px solid var(--line2); border-radius: var(--r-s); background: var(--card); color: var(--ink); font-size: var(--fs-ui); line-height: var(--lh-snug); text-align: left; }
+.tiles.many > * { min-height: 76px; }
+.tiles > span { color: var(--mute); background: var(--surface-subtle); }
+.tiles button[data-tone="ok"] { border-color: var(--ok-line); }
+.tiles button[data-tone="wrong"] { border-color: var(--warn); background: var(--warn-s); }
+.tiles button[data-tone="never"] { border-color: var(--err); background: var(--err-s); }
+.tiles button:not(:disabled) { cursor: pointer; }
+.tiles button[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 1px; }
+
+/* 35일 달력 */
+.calendar { min-width: 0; margin: var(--sp-4) 0 0; }
+.calendar figcaption { font-size: var(--fs-ui); font-weight: var(--fw-semibold); }
+.days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--sp-1); margin-top: var(--sp-2); }
+.days > span { display: grid; align-content: start; min-height: 58px; padding: 2px; border: 1px solid var(--line); border-radius: var(--r-s); font-size: var(--fs-xs); line-height: var(--lh-snug); text-align: center; }
+.days small { font-size: inherit; color: var(--mute); }
+.days em { font-style: normal; font-weight: var(--fw-bold); color: var(--ac); }
+.days [data-state="good"] { border-color: var(--ok-line); background: var(--ok-s); color: var(--ok); }
+.days [data-state="bad"] { border-color: var(--warn-line); background: var(--warn-s); color: var(--warn); }
+.days [data-state="gone"] { border-color: var(--err-line); background: var(--err-s); color: var(--err); }
+.days [data-state="old"] { color: var(--mute); }
+.days .used { outline: 2px solid var(--ink); font-weight: var(--fw-bold); }
+.calendar .legend { margin-top: var(--sp-2); font-size: var(--fs-sm); color: var(--sub); }
+
+/* 통과 기준 */
+.checks { max-width: var(--w-text); margin: var(--sp-4) 0 0; padding: 0; list-style: none; }
+.checks li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--sp-2); padding: var(--sp-3) 0; border-bottom: 1px solid var(--line); font-size: var(--fs-ui); }
+.checks span b { display: block; }
+
+@container (max-width: 860px) {
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .tiles.many { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@container (max-width: 620px) {
+  .tiles, .tiles.many { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* 준비를 바꾸는 동안에도 사고 네 건의 결과와 비용이 보이게 붙여 둬요. */
+  .board { position: sticky; top: var(--top-h); z-index: 2; margin-inline: calc(var(--sp-1) * -1); padding: var(--sp-2) var(--sp-1); border-bottom: 1px solid var(--line2); background: var(--bg); }
+  .board .tiles { gap: var(--sp-1); }
+  .board .tiles button { gap: 0; padding: var(--sp-1) var(--sp-2); }
+  .board .money { margin-top: var(--sp-2); }
+  .board .parts { display: none; }
+  .case { scroll-margin-top: 280px; }
+  .days small span { display: none; }
+}
+/* 휴대폰에서는 상단 메뉴가 함께 올라가서 맨 위에 붙여요. */
+@media (max-width: 720px) {
+  p.clock.clock, .board.board { top: 0; }
+  .copies + .end.end { scroll-margin-top: var(--sp-14); }
+  .case.case { scroll-margin-top: 200px; }
+}
