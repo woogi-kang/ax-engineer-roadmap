@@ -8,6 +8,7 @@ This project follows the intent of [Semantic Versioning](https://semver.org/) to
 
 - Added 8 lessons in two new subjects on local LLMs: Getting Started with Local LLMs (when to use them, finding models, sizing for your computer, runtimes) and Choosing Local Models (multimodal models, decision models, comparing models, on-device AI). The regular course grows from 177 to 185 lessons, with 94 more review questions and 64 more practice cells
 - Added the mini project "An inbox that works offline" (`offline-inbox`), bringing the total from 13 to 14
+- Added the December 2026 monthly hiring snapshot: 181 Korean AX, AI Agent, and FDE postings that opened 2026-11-28 to 2026-12-27 (AX 73, AI Agent 66, FDE 42), with 109 excluded. Includes 23 reposts with the same company and title as November
 
 ### Changed
 

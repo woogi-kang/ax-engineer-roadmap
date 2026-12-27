@@ -6,6 +6,7 @@ Postings are collected the same way each month. Monthly lists, criteria, and pro
 
 ## Monthly lists
 
+- [December 2026](2026-12.md): applications opened 2026-11-28 to 2026-12-27, checked 2026-12-27, 181 JobKorea postings (4 same-month possible duplicates in `possible_duplicate_of`; 23 cross-month reposts with the same company and title as November annotated in `note` as `재게시(2026-11 목록 ...)`).
 - [November 2026](2026-11.md): applications opened 2026-10-28 to 2026-11-27, checked 2026-11-27, 156 JobKorea postings (2 same-month possible duplicates in `possible_duplicate_of`; 17 cross-month reposts with the same company and title as October annotated in `note` as `재게시(2026-10 목록 ...)`).
 - [October 2026](2026-10.md): applications opened 2026-09-27 to 2026-10-27, checked 2026-10-27, 138 JobKorea postings (two had their links dropped after their pages were found removed: `M2610-131` checked 2026-11-27, `M2610-096` checked 2026-12-14).
 
@@ -49,14 +50,14 @@ Borderline postings stay in the excluded list with their reason so the next mont
 
 ## Platform methods
 
-| Platform | Method | October 2026 result | November 2026 result |
-| --- | --- | --- | --- |
-| JobKorea | Search `https://www.jobkorea.co.kr/Search/?stext=<query>&tabType=recruit&Page_No=<n>`, detail `https://www.jobkorea.co.kr/Recruit/GI_Read/<number>` | Collected | Collected |
-| Saramin | Detail pages and search lists attempted | Metadata only, not collected | Lists show no posting numbers or links and stale dates, not collected |
-| Wanted | Posting pages attempted | Client error, not collected | Client error, not collected |
-| LinkedIn | Not attempted | Robots rules, not collected | Robots rules, not collected |
+| Platform | Method | October 2026 result | November 2026 result | December 2026 result |
+| --- | --- | --- | --- | --- |
+| JobKorea | Search `https://www.jobkorea.co.kr/Search/?stext=<query>&tabType=recruit&Page_No=<n>`, detail `https://www.jobkorea.co.kr/Recruit/GI_Read/<number>` | Collected | Collected | Collected |
+| Saramin | Detail pages and search lists attempted | Metadata only, not collected | Lists show no posting numbers or links and stale dates, not collected | Lists load with current deadlines but show no posting numbers or links, not collected |
+| Wanted | Posting pages attempted | Client error, not collected | Client error, not collected | Robots rules, not collected |
+| LinkedIn | Not attempted | Robots rules, not collected | Robots rules, not collected | Robots rules, not collected |
 
-JobKorea search results are sorted by relevance and show no dates. Posting numbers increase over time, so candidates are first filtered by number. In October 2026, numbers from 50053000 opened on or after 2026-09-27, and postings opened on 2026-10-27 were around 50250000. Next month, recalibrate the starting number near the last number in the previous list (50252108 for October 2026, 50441743 for November 2026). Some postings above the lower bound still opened before the window (3 in November 2026), so filter again by the start date on the detail page. New postings are scattered deep in relevance-sorted results, so read every query to its last results page.
+JobKorea search results are sorted by relevance and show no dates. Posting numbers increase over time, so candidates are first filtered by number. In October 2026, numbers from 50053000 opened on or after 2026-09-27, and postings opened on 2026-10-27 were around 50250000. Next month, recalibrate the starting number near the last number in the previous list (50252108 for October 2026, 50441743 for November 2026, 50600149 for December 2026). Some postings above the lower bound still opened before the window (3 in November 2026), so filter again by the start date on the detail page. New postings are scattered deep in relevance-sorted results, so read every query to its last results page. In December 2026 many plain search URLs returned a stored copy one or two months old. Appending `&Ord=RegDtDesc` opened the current list (still sorted by relevance). Page 1 of the AX and AX 엔지니어 queries still returned only a stored copy and could not be read.
 
 The queries are AX, AX 엔지니어, AX 개발자, AI 전환, AI Agent, AI 에이전트, 에이전트, Agentic, FDE, and Forward Deployed. If Saramin, Wanted, or LinkedIn become readable, use the same queries and add their postings to the same file with a different `platform` value.
 
