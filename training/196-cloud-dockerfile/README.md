@@ -125,9 +125,6 @@ docker logs cafe
 
 ```
 Internal Server Error
-```
-
-```
 psycopg.OperationalError: connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused
 ```
 
@@ -313,7 +310,7 @@ M 시리즈 Mac에서는 `linux/arm64`가 나와요. Cloud Run은 `linux/amd64`�
 | 이미지 저장소 | ECR | Artifact Registry |
 | 올리는 명령 | `docker push` | `docker push` |
 
-이름만 다르고 하는 일은 같아요. 올리는 것은 6강에서 해요.
+이름만 달라요. 올리는 것은 6강에서 해요.
 
 ### 7. 같은 일을 에이전트에게
 
@@ -327,16 +324,19 @@ claude -p "이 폴더의 FastAPI 앱을 이미지로 만들 Dockerfile을 규칙
 cat Dockerfile
 ```
 
-```
-FROM astral/uv:python3.13-trixie-slim
+```dockerfile
+FROM astral/uv:python3.15-trixie-slim
 WORKDIR /app
-COPY pyproject.toml uv.lock .
-RUN uv sync --locked
+# Copy pyproject.toml and uv.lock first, then sync
+COPY pyproject.toml uv.lock /app/
+RUN uv sync --locked --no-dev
+# Copy the rest of the code
 COPY . .
-CMD ["uv", "run", "fastapi", "run", "main.py", "--port", "8000"]
+# Start the app
+CMD ["uv", "run", "--no-dev", "fastapi", "run", "main.py"]
 ```
 
-규칙을 적어 주고 세 번 돌렸더니 세 번 모두 빌드됐고 `/menus`가 답했어요. 규칙 없이 부탁했을 때는 uv가 없는 이미지에서 `uv sync`를 부르는 Dockerfile을 썼고, 빌드가 멈췄어요. 에이전트는 두 번 다 "만들었다"고 답했어요. 그래서 사람이 세 가지를 직접 확인해요.
+규칙을 적어 주고 세 번 돌렸더니 세 번 모두 빌드됐고 첫 주소가 답했어요. 규칙 없이 부탁했을 때는 uv가 없는 이미지에서 `uv sync`를 부르는 Dockerfile을 썼고, 빌드가 멈췄어요. 에이전트는 두 번 다 "만들었다"고 답했어요. 그래서 사람이 세 가지를 직접 확인해요.
 
 1. **빌드가 되나요?** `docker build -t cafe-api .`
 2. **밖에서 답하나요?** 켜고 `curl http://localhost:8000/`
@@ -385,7 +385,7 @@ python3 tools/demo.py
 - `start/`는 FastAPI 13강 끝 코드(`131-fastapi-first/tools/cafe-api-steps/s191`)이고, `project/`는 이 강의의 끝 모습이에요.
 - 1~6절의 출력을 `tools/out/196-NN.txt`에 다시 받아요. 1분쯤 걸리고, 만든 이미지와 컨테이너는 지워요. README의 빌드 화면은 줄 끝의 빈칸을 줄이고 필요한 줄만 옮겼어요.
 - 2026-12-28 클라우드 작업 컴퓨터(linux/amd64)에서 받았어요. Docker 29.10.2, Compose 5.8.1, 이미지 안 uv 0.14.0이에요. `linux/arm64`와 `--platform` 빌드는 여기서 돌려 보지 않았어요. 강사 Mac에서 확인해요.
-- 7절은 Claude Code 2.1.358과 `qwen3-4b-32k`로 파이썬 3.13 앱을 두고 받았어요. 그래서 출력의 `FROM`이 3.13이에요. 덱을 만들 때 이 폴더로 다시 받아요.
+- 7절은 Claude Code 2.1.358과 `qwen3-4b-32k`로 이 폴더의 `start/`를 두고 세 번 받았어요. 규칙 없이 부탁한 시험은 작은 연습 앱으로 한 번 했어요.
 - `port is already allocated`와 `uv: not found`는 재현 출력을 남기지 않은 표준 문구예요.
 - 설정을 코드 밖으로 빼는 일은 FastAPI 11강이 맡고, 여기서는 앱 코드를 고치지 않아요. 상태 확인 주소처럼 앱에 더할 것이 생기면 FastAPI 쪽에 둬요.
 - 6절은 문서로 확인했어요(2026-12-28). [Cloud Run 문제 해결](https://docs.cloud.google.com/run/docs/troubleshooting)(`0.0.0.0`, `PORT`, `linux/amd64`), [ECS의 ARM 지정](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-arm-specifying.html)
