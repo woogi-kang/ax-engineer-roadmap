@@ -93,7 +93,8 @@ MODEL_NAME=qwen3:4b-instruct-2507-q4_K_M
 ```
 
 ```
-@@LOCAL@@
+모집은 3월 13일까지예요.
+57 15
 ```
 
 ### 2. 클라우드로 바꾸면
@@ -129,7 +130,7 @@ uv run --env-file wrong.env ask.py
 ```
 
 ```
-@@WRONG@@
+openai.NotFoundError: Error code: 404 - model 'openai.gpt-oss-120b-1:0' not found
 ```
 
 서버에 닿았는데 그런 모델이 없다는 답이에요. 모델마다 이름 짓는 법이 달라요. Ollama는 `이름:크기`, Bedrock은 `회사.이름-버전`, Gemini platform은 `회사/이름`이에요.
@@ -160,7 +161,7 @@ uv run --env-file bedrock.env ask.py
 
 ### 5. 같은 일을 에이전트에게
 
-주소와 키가 코드에 박힌 옛 `ask.py`를 Bedrock으로 바꾸게 했어요. 부탁에 주소, 모델 이름, 환경 변수 이름을 모두 적어 줬어요. 세 번 돌렸고, 첫 번째 결과예요.
+주소와 키가 코드에 박힌 옛 `ask.py`를 Bedrock으로 바꾸게 했어요. 부탁에 주소, 모델 이름, 환경 변수 이름을 모두 적어 줬어요. 세 번 돌렸고, 그중 첫 번째 결과예요.
 
 ```python
 from openai import OpenAI
@@ -179,9 +180,21 @@ print(answer.choices[0].message.content)
 1. `api_key`에 환경 변수의 값이 아니라 `${AWS_BEARER_TOKEN_BEDROCK}`이라는 글자가 그대로 들어가요. 파이썬 문자열은 이것을 풀어 주지 않아요.
 2. `model`이 로컬 모델 이름 그대로예요. 부탁했는데 빠뜨렸고, 빠뜨렸다고 말하지도 않았어요.
 
-@@GOOD_TEXT@@
+나머지 두 번도 `model`을 안 바꿨고, 환경 변수를 읽는 코드를 쓰지 못했어요. 그래서 바꿀 줄 세 개를 글자까지 적어 `CLAUDE.md`에 넣고 다시 시켰어요. 세 번 모두 주소, 키, 모델 이름을 맞게 바꿨어요. 그런데 맨 위가 이렇게 됐어요.
 
-나머지 두 번도 `model`을 안 바꿨고, 환경 변수를 읽는 코드를 쓰지 못했어요.
+```python
+import os
+
+client = OpenAI(base_url="https://bedrock-runtime.ap-northeast-2.amazonaws.com/openai/v1", api_key=os.environ["AWS_BEARER_TOKEN_BEDROCK"])
+```
+
+돌려 보면 바로 멈춰요.
+
+```
+NameError: name 'OpenAI' is not defined
+```
+
+`import os`를 넣어 달라고 했더니, 원래 있던 `from openai import OpenAI`를 지우고 그 자리에 넣었어요. 세 번 모두 그랬고, 세 번 모두 다 고쳤다고 답했어요.
 
 사람은 고친 줄을 `git diff`로 보고, 실제로 한 번 불러 봐요. 이 강의처럼 바뀌는 값을 처음부터 코드 밖에 두면, 에이전트가 코드를 고칠 일도 없어요.
 

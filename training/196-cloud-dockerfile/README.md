@@ -27,6 +27,18 @@
 
 8000번 포트를 써요. 켜 둔 `fastapi dev`가 있으면 먼저 `Ctrl+C`로 꺼요.
 
+## 구성
+
+| 파트 | 쪽 | 내용 |
+| --- | :---: | --- |
+| 1 · 들어가기 | 3~4 | 새 서버에 없는 다섯 가지, Dockerfile의 줄이 실행되는 때 |
+| 2 · 첫 이미지 | 5~9 | 가장 짧은 Dockerfile, `127.0.0.1`과 `0.0.0.0` |
+| 3 · 비밀 값과 데이터베이스 | 10~15 | 딸려 간 `.env`, `.dockerignore`, 켤 때 주는 값, compose |
+| 4 · 빠르게 다시 만들기 | 16~18 | 층과 `CACHED`, 복사하는 순서 |
+| 5 · 올리기 전에 | 19~21 | `PORT`, CPU 종류, 이미지 저장소 |
+| 6 · 에이전트에게 맡기면 | 22~23 | 규칙이 없을 때와 있을 때, 확인할 세 가지 |
+| 정리 | 24~26 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
+
 ## 핵심 개념
 
 | 줄 | 하는 일 | 언제 |
@@ -97,9 +109,6 @@ docker logs cafe
 
 ```
 curl: (56) Recv failure: Connection reset by peer
-```
-
-```
 INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
 ```
 
@@ -162,7 +171,7 @@ docker run --rm cafe-api ls -A
 docker run --rm cafe-api
 ```
 
-파일 목록에서 `.env`가 없어졌어요. `.venv`는 이미지 안에서 `uv sync`가 새로 만든 거예요. 그리고 앱은 켜지지 않아요.
+목록에서 `.env`가 없어졌어요. 보이는 `.venv`는 이미지 안에서 `uv sync`가 새로 만든 거예요. 앱은 켜지지 않아요.
 
 ```
 ValidationError: 2 validation errors for Settings
@@ -231,9 +240,6 @@ curl http://localhost:8000/menus
 SERVICE   STATUS                   PORTS
 api       Up Less than a second    0.0.0.0:8000->8000/tcp
 db        Up 3 seconds (healthy)   5432/tcp
-```
-
-```
 [{"id":1,"name":"아메리카노","price":4500,"soldOut":false},{"id":2,"name":"라떼","price":5000,"soldOut":true},{"id":3,"name":"모카","price":5500,"soldOut":false},{"id":4,"name":"녹차","price":4800,"soldOut":false}]
 ```
 
@@ -263,7 +269,6 @@ CMD ["uv", "run", "--no-dev", "fastapi", "run", "main.py"]
 한 번 만들고, 인사말을 다시 고쳐서 또 만들어요.
 
 ```
-[+] Building 0.3s (10/10) FINISHED
  => CACHED [2/5] WORKDIR /app    0.0s
  => CACHED [3/5] COPY pyproject.toml uv.lock .    0.0s
  => CACHED [4/5] RUN uv sync --locked --no-dev    0.0s
@@ -285,9 +290,6 @@ curl http://localhost:9000/
 
 ```
 INFO:     Uvicorn running on http://0.0.0.0:8080 (Press CTRL+C to quit)
-```
-
-```
 {"message":"우리 카페 API예요"}
 ```
 
@@ -305,12 +307,7 @@ M 시리즈 Mac에서는 `linux/arm64`가 나와요. Cloud Run은 `linux/amd64`�
 
 **이미지를 두는 곳.** 내 컴퓨터의 이미지를 클라우드가 가져가려면 저장소에 올려야 해요.
 
-| 하는 일 | AWS | GCP |
-| --- | --- | --- |
-| 이미지 저장소 | ECR | Artifact Registry |
-| 올리는 명령 | `docker push` | `docker push` |
-
-이름만 달라요. 올리는 것은 6강에서 해요.
+AWS에서는 ECR, GCP에서는 Artifact Registry예요. 이름만 다르고 둘 다 `docker push`로 올려요. 6강에서 해요.
 
 ### 7. 같은 일을 에이전트에게
 
@@ -336,7 +333,7 @@ COPY . .
 CMD ["uv", "run", "--no-dev", "fastapi", "run", "main.py"]
 ```
 
-규칙을 적어 주고 세 번 돌렸더니 세 번 모두 빌드됐고 첫 주소가 답했어요. 규칙 없이 부탁했을 때는 uv가 없는 이미지에서 `uv sync`를 부르는 Dockerfile을 썼고, 빌드가 멈췄어요. 에이전트는 두 번 다 "만들었다"고 답했어요. 그래서 사람이 세 가지를 직접 확인해요.
+규칙을 적어 주고 세 번 돌렸더니 세 번 모두 빌드됐고 첫 주소가 답했어요. 규칙 없이 부탁했을 때는 uv가 없는 이미지에서 `uv sync`를 부르는 Dockerfile을 썼고, 빌드가 멈췄어요. 에이전트는 두 경우 모두 "만들었다"고 답했어요. 그래서 사람이 세 가지를 직접 확인해요.
 
 1. **빌드가 되나요?** `docker build -t cafe-api .`
 2. **밖에서 답하나요?** 켜고 `curl http://localhost:8000/`
@@ -380,12 +377,14 @@ docker compose down
 
 ```bash
 python3 tools/demo.py
+python3 tools/gen.py slides
+node ../tools/build_player.js slides cloud-dockerfile-slides.html
 ```
 
 - `start/`는 FastAPI 13강 끝 코드(`131-fastapi-first/tools/cafe-api-steps/s191`)이고, `project/`는 이 강의의 끝 모습이에요.
 - 1~6절의 출력을 `tools/out/196-NN.txt`에 다시 받아요. 1분쯤 걸리고, 만든 이미지와 컨테이너는 지워요. README의 빌드 화면은 줄 끝의 빈칸을 줄이고 필요한 줄만 옮겼어요.
 - 2026-12-28 클라우드 작업 컴퓨터(linux/amd64)에서 받았어요. Docker 29.10.2, Compose 5.8.1, 이미지 안 uv 0.14.0이에요. `linux/arm64`와 `--platform` 빌드는 여기서 돌려 보지 않았어요. 강사 Mac에서 확인해요.
-- 7절은 Claude Code 2.1.358과 `qwen3-4b-32k`로 이 폴더의 `start/`를 두고 세 번 받았어요. 규칙 없이 부탁한 시험은 작은 연습 앱으로 한 번 했어요.
+- 7절은 Claude Code 2.1.358과 `qwen3-4b-32k`로 이 폴더의 `start/`를 두고 세 번 받았어요. 규칙 없이 부탁한 시험은 작은 연습 앱으로 한 번 했어요. 옮긴 결과는 `tools/out/196-15`, `196-16`에 있어요.
 - `port is already allocated`와 `uv: not found`는 재현 출력을 남기지 않은 표준 문구예요.
 - 설정을 코드 밖으로 빼는 일은 FastAPI 11강이 맡고, 여기서는 앱 코드를 고치지 않아요. 상태 확인 주소처럼 앱에 더할 것이 생기면 FastAPI 쪽에 둬요.
 - 6절은 문서로 확인했어요(2026-12-28). [Cloud Run 문제 해결](https://docs.cloud.google.com/run/docs/troubleshooting)(`0.0.0.0`, `PORT`, `linux/amd64`), [ECS의 ARM 지정](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-arm-specifying.html)

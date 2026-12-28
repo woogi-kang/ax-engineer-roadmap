@@ -1,0 +1,170 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "tools/demo.sh로 흉내 AWS(Moto)에 보내고 실제로 받은 출력(2026-12-28)",
+ "cells": [
+  {
+   "id": "f1",
+   "page": 5,
+   "title": "명령이 내 컴퓨터로 가는지 설정을 봐요",
+   "part": "2. 흉내 AWS에서 켜기",
+   "steps": [
+    {
+     "cmd": "cat ~/.aws/config",
+     "out": [
+      "[profile lab]",
+      "region = ap-northeast-2",
+      "endpoint_url = http://localhost:5055"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f2",
+   "page": 7,
+   "title": "서버를 켜고 상태를 확인해요",
+   "part": "2. 흉내 AWS에서 켜기",
+   "steps": [
+    {
+     "cmd": "aws ec2 run-instances --image-id ami-03104fb5221da4a51 --instance-type t3.micro --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=club-web}]' --query 'Instances[0].[InstanceId,State.Name]' --output text",
+     "out": [
+      "i-8e0aeb66a734b4cd0     pending"
+     ]
+    },
+    {
+     "cmd": "aws ec2 describe-instances --query 'Reservations[].Instances[].[InstanceId,InstanceType,State.Name,PublicIpAddress]' --output table",
+     "out": [
+      "-----------------------------------------------------------------",
+      "|                       DescribeInstances                       |",
+      "+----------------------+-----------+----------+-----------------+",
+      "|  i-8e0aeb66a734b4cd0 |  t3.micro |  running |  54.214.197.47  |",
+      "+----------------------+-----------+----------+-----------------+"
+     ]
+    }
+   ],
+   "diff": "번호는 켤 때마다 달라요. 여기서는 수업에서 받은 번호를 보여 줘요."
+  },
+  {
+   "id": "g1",
+   "page": 9,
+   "title": "80번을 여는 규칙을 만들고 서버에 붙여요",
+   "part": "3. 방화벽과 주소",
+   "steps": [
+    {
+     "cmd": "aws ec2 create-security-group --group-name club-web --description 'club web' --query GroupId --output text",
+     "out": [
+      "sg-c3d88ae1a0a024459"
+     ]
+    },
+    {
+     "cmd": "aws ec2 authorize-security-group-ingress --group-id sg-c3d88ae1a0a024459 --protocol tcp --port 80 --cidr 0.0.0.0/0 --query Return",
+     "out": [
+      "true"
+     ]
+    },
+    {
+     "cmd": "aws ec2 describe-security-groups --group-ids sg-c3d88ae1a0a024459 --query 'SecurityGroups[0].IpPermissions[].[FromPort,IpRanges[0].CidrIp]' --output text",
+     "out": [
+      "80      0.0.0.0/0"
+     ]
+    },
+    {
+     "cmd": "aws ec2 modify-instance-attribute --instance-id i-8e0aeb66a734b4cd0 --groups sg-c3d88ae1a0a024459",
+     "out": []
+    }
+   ],
+   "diff": "번호는 켤 때마다 달라요. 여기서는 수업에서 받은 번호를 보여 줘요."
+  },
+  {
+   "id": "g2",
+   "page": 10,
+   "title": "바뀌지 않는 주소를 빌려 붙여요",
+   "part": "3. 방화벽과 주소",
+   "steps": [
+    {
+     "cmd": "aws ec2 allocate-address --query '[PublicIp,AllocationId]' --output text",
+     "out": [
+      "127.48.49.125   eipalloc-04ac4bc2acde19509"
+     ]
+    },
+    {
+     "cmd": "aws ec2 associate-address --instance-id i-8e0aeb66a734b4cd0 --allocation-id eipalloc-04ac4bc2acde19509 --query AssociationId --output text",
+     "out": [
+      "eipassoc-6e7a9c7c096d80970"
+     ]
+    },
+    {
+     "cmd": "aws ec2 describe-instances --query 'Reservations[].Instances[].[InstanceId,InstanceType,State.Name,PublicIpAddress]' --output table",
+     "out": [
+      "-----------------------------------------------------------------",
+      "|                       DescribeInstances                       |",
+      "+----------------------+-----------+----------+-----------------+",
+      "|  i-8e0aeb66a734b4cd0 |  t3.micro |  running |  127.48.49.125  |",
+      "+----------------------+-----------+----------+-----------------+"
+     ]
+    }
+   ],
+   "diff": "번호는 켤 때마다 달라요. 여기서는 수업에서 받은 번호를 보여 줘요."
+  },
+  {
+   "id": "t1",
+   "page": 11,
+   "title": "끄고, 지우고, 남은 것을 조회해요",
+   "part": "4. 끄기와 지우기",
+   "steps": [
+    {
+     "cmd": "aws ec2 stop-instances --instance-ids i-8e0aeb66a734b4cd0 --query 'StoppingInstances[0].CurrentState.Name' --output text",
+     "out": [
+      "stopping"
+     ]
+    },
+    {
+     "cmd": "aws ec2 describe-volumes --query 'Volumes[].[VolumeId,Size,State]' --output text",
+     "out": [
+      "vol-e11e79db83fb094ed   8       in-use"
+     ]
+    },
+    {
+     "cmd": "aws ec2 describe-addresses --query 'Addresses[].[PublicIp,AllocationId]' --output text",
+     "out": [
+      "127.48.49.125   eipalloc-04ac4bc2acde19509"
+     ]
+    },
+    {
+     "cmd": "aws ec2 terminate-instances --instance-ids i-8e0aeb66a734b4cd0 --query 'TerminatingInstances[0].CurrentState.Name' --output text",
+     "out": [
+      "shutting-down"
+     ]
+    },
+    {
+     "cmd": "aws ec2 describe-volumes --query 'Volumes[].[VolumeId,Size,State]' --output text",
+     "out": []
+    },
+    {
+     "cmd": "aws ec2 describe-addresses --query 'Addresses[].[PublicIp,AllocationId]' --output text",
+     "out": [
+      "127.48.49.125   eipalloc-04ac4bc2acde19509"
+     ]
+    }
+   ],
+   "diff": "치기 전에 무엇이 남을지 먼저 말해 봐요. 번호는 켤 때마다 달라요. 여기서는 수업에서 받은 번호를 보여 줘요."
+  },
+  {
+   "id": "t2",
+   "page": 13,
+   "title": "주소를 돌려주고 목록이 비었는지 봐요",
+   "part": "4. 끄기와 지우기",
+   "steps": [
+    {
+     "cmd": "aws ec2 release-address --allocation-id eipalloc-04ac4bc2acde19509",
+     "out": []
+    },
+    {
+     "cmd": "aws ec2 describe-addresses --query 'Addresses[].[PublicIp,AllocationId]' --output text",
+     "out": []
+    }
+   ],
+   "diff": "번호는 켤 때마다 달라요. 여기서는 수업에서 받은 번호를 보여 줘요."
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-28T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "SSH로 서버에 들어가기",
+  "order": [
+    "cover",
+    "toc",
+    "hook",
+    "checks",
+    "keygen",
+    "where",
+    "servers",
+    "first",
+    "login",
+    "perm",
+    "config",
+    "scp",
+    "tunnel",
+    "blocked",
+    "opened",
+    "changed",
+    "cloud",
+    "door",
+    "agent_wide",
+    "narrow",
+    "agent_ok",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "들어가기",
+      "start": "hook"
+    },
+    "p2": {
+      "description": "키로 들어가기",
+      "start": "keygen"
+    },
+    "p3": {
+      "description": "이름과 파일",
+      "start": "config"
+    },
+    "p4": {
+      "description": "터널",
+      "start": "tunnel"
+    },
+    "p5": {
+      "description": "바뀐 서버, 닫은 문",
+      "start": "changed"
+    },
+    "p6": {
+      "description": "에이전트에게 맡기면",
+      "start": "agent_wide"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

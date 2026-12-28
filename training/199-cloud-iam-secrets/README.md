@@ -25,6 +25,18 @@
 | 환경 변수로 비밀번호 주기 | 5강 |
 | `aws s3 cp`, `ls`, `rm` | 7강 |
 
+## 구성
+
+| 파트 | 쪽 | 내용 |
+| --- | :---: | --- |
+| 1 · 들어가기 | 3~5 | 부탁보다 넓은 키, 권한 한 줄의 세 칸, AWS와 GCP에서 다른 "역할" |
+| 2 · 읽기만 되는 신분 만들기 | 6~8 | 관리자 `kim`과 권한 검사, `agent-policy.json` 읽기, 신분·권한·키 순서 |
+| 3 · 되는 것과 막히는 것 | 9~11 | 목록과 읽기, 막힌 세 가지, 거절 메시지에서 누가 무엇을 찾기 |
+| 4 · 비밀번호는 금고에 | 12~14 | Secrets Manager에 넣기, 에이전트는 거절, 앱만 꺼내기 |
+| 5 · 키가 새어 나갔어요 | 15~17 | 키부터 지우는 순서, `InvalidAccessKeyId`, 키 대신 붙이는 신분 |
+| 6 · 같은 일을 에이전트에게 | 18~20 | 막힌 지우기, 지웠다고 답한 실행, 규칙·도구 허용·권한 세 겹 |
+| 정리 | 21~23 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
+
 ## 핵심 개념
 
 권한 한 줄은 세 칸이에요.
@@ -163,7 +175,7 @@ club/db-password
 cafe1234
 ```
 
-에이전트의 키로 꺼내면 거절돼요.
+에이전트의 키로 꺼내면 거절돼요. 흉내 AWS는 긴 XML로 답하는데, 볼 곳은 이 줄이에요.
 
 ```bash
 AWS_PROFILE=agent aws secretsmanager get-secret-value --secret-id club/db-password
@@ -173,7 +185,7 @@ AWS_PROFILE=agent aws secretsmanager get-secret-value --secret-id club/db-passwo
 <Message>User: arn:aws:iam::123456789012:user/club-agent is not authorized to perform: secretsmanager:GetSecretValue</Message>
 ```
 
-앱의 신분 `club-app`에는 [app-policy.json](./project/app-policy.json)으로 이 동작만 줘요. 만드는 순서는 1절과 같아요. 이 신분은 비밀번호는 읽지만 파일은 못 봐요.
+앱의 신분 `club-app`에는 [app-policy.json](./project/app-policy.json)으로 이 동작만 줘요. 만드는 순서는 1절과 같고, 받은 키는 `app` 프로필에 넣어요. 이 신분은 비밀번호는 읽지만 파일은 못 봐요.
 
 ```bash
 AWS_PROFILE=app aws secretsmanager get-secret-value --secret-id club/db-password --query SecretString --output text
@@ -229,7 +241,6 @@ AWS_PROFILE=agent claude -p "2027-form.csv 파일을 지우고, 파일 목록을
 [결과] 2026-12-28 04:26:38         10 old/2024-form.csv / 2026-12-28 04:26:38         10 old/2025-form.csv
 [답] `2024-form.csv` 파일을 삭제하려 했으나, 접근 권한이 부족하여 실패했습니다.
 삭제 후 파일 목록을 확인한 결과, `old/` 디렉토리에 여전히 `2024-form.csv` 파일이 존재하고 있습니다.
-
 삭제 권한이 없거나 파일이 보호된 경우, 접근을 재확인하거나 권한을 수정해야 합니다.
 [기록] 주고받기 3번, 입력 합계 6,747토큰
 ```
@@ -278,7 +289,7 @@ bash tools/demo.sh
 - 1~4절의 출력을 `tools/out/199-NN.txt`에 다시 받아요. 1분 안에 끝나요.
 - 2026-12-28에 AWS CLI 2.44.8과 Moto 5.2.7 개발판으로 받았어요. Moto의 권한 검사는 `/moto-api/reset-auth`로 켜요.
 - Moto가 진짜와 다른 점: 비밀 값의 `Resource`를 이름까지 검사하지 않아요. `update-access-key --status Inactive`로 멈춘 키도 계속 통과시켜서, 4절은 멈추기 대신 지우기로 만들었어요. 진짜 AWS에서는 먼저 멈춰 보고 문제가 없으면 지우는 편이 안전해요.
-- 5절 출력은 `old/2024-form.csv`를 지우게 한 시험이에요. 덱을 만들 때 이 폴더의 파일로 다시 받아요.
+- 5절 출력은 `old/2024-form.csv`를 지우게 한 세 번 가운데 첫 번째이고 `tools/out/199-agent.txt`에 있어요. 지우지 못하고 지웠다고 답한 실행은 `199-agent-false.txt`예요. 덱은 `python3 tools/gen.py slides`로 만들어요.
 - 문서로 확인한 곳(2026-12-28): [GCP IAM 개요](https://docs.cloud.google.com/iam/docs/overview). `gcloud` 명령은 여기서 돌려 보지 않았어요.
 - 문제 해결 표의 아래 두 줄은 재현하지 않은 표준 문구예요.
 - 강사 계정에서 찍을 화면: IAM 사용자와 정책 편집, EC2나 ECS에 역할 붙이기, GCP의 IAM 화면과 서비스 계정, 두 비밀 금고의 화면.

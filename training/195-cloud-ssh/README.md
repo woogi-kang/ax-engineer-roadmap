@@ -27,6 +27,18 @@
 
 Windows에서는 Git Bash에서 따라 해요. `ssh`, `scp`, `ssh-keygen`이 들어 있어요.
 
+## 구성
+
+| 파트 | 쪽 | 내용 |
+| --- | :---: | --- |
+| 1 · 들어가기 | 3~4 | 모니터 없는 서버, 지문과 키로 하는 두 번의 확인 |
+| 2 · 키로 들어가기 | 5~10 | 키 한 쌍 만들기, 서버에 둘 키, `Permission denied`, 키로 접속하기, 권한 644 오류 |
+| 3 · 이름과 파일 | 11~12 | `~/.ssh/config`에 이름 붙이기, `scp`로 보내고 실행하기 |
+| 4 · 터널 | 13~15 | `ssh -L`의 세 자리, 거절된 터널, 설정을 열고 다시 보기 |
+| 5 · 바뀐 서버, 닫은 문 | 16~18 | 지문이 바뀐 경고, AWS와 GCP의 접속 명령, Session Manager와 IAP |
+| 6 · 에이전트에게 맡기면 | 19~21 | 지어낸 디스크 숫자, 스크립트 하나로 좁히기, 결과와 답 맞춰 보기 |
+| 정리 | 22~24 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
+
 ## 핵심 개념
 
 | 말 | 하는 일 | 어디에 있나요 |
@@ -62,6 +74,9 @@ cat ~/.ssh/club-key.pub
 ```
 Your identification has been saved in /Users/kim/.ssh/club-key
 Your public key has been saved in /Users/kim/.ssh/club-key.pub
+…
+-rw------- 1 kim staff 387 Dec 28 04:19 .ssh/club-key
+-rw-r--r-- 1 kim staff  86 Dec 28 04:19 .ssh/club-key.pub
 ```
 
 - `club-key`가 개인 키, `club-key.pub`이 공개 키예요. `-rw-------`는 나만 읽을 수 있다는 뜻이에요.
@@ -335,11 +350,13 @@ docker compose down
 
 ```bash
 bash tools/demo.sh
+python3 tools/gen.py slides
+node ../tools/build_player.js slides cloud-ssh-slides.html
 ```
 
 - 1~5절의 출력을 `tools/out/195-NN.txt`에 다시 받아요. 30초쯤 걸리고, 빈 HOME에서 돌아서 내 `~/.ssh`는 건드리지 않아요. 경로는 `/Users/kim`으로 바꿔 적어요.
 - 2026-12-28 클라우드 작업 컴퓨터에서 받았어요. OpenSSH 9.6p1, Docker Compose 5.8.1, `linuxserver/openssh-server`와 `nginx:alpine`의 그날 latest예요.
-- 7절은 Claude Code 2.1.358, Ollama 0.40.26, `qwen3-4b-32k`로 받았어요. 같은 부탁을 세 번씩 돌렸어요.
+- 7절은 Claude Code 2.1.358, Ollama 0.40.26, `qwen3-4b-32k`로 받았어요. 같은 부탁을 세 번씩 돌렸고, 옮긴 두 결과는 `tools/out/195-13`, `195-14`에 있어요.
 - 문제 해결 표의 `Connection refused`, `Connection timed out`, `Address already in use` 세 줄은 이 실습에서 재현하지 않았어요. OpenSSH의 표준 문구예요.
 - 6절은 문서로만 확인했어요(2026-12-28). [EC2 접속 방법](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect.html), [EC2 기본 사용자 이름](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/managing-users.html), [Session Manager 시작](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-sessions-start.html), [Compute Engine SSH](https://docs.cloud.google.com/compute/docs/instances/ssh), [IAP로 접속](https://docs.cloud.google.com/compute/docs/connect/ssh-using-iap), [SSH 네트워크 권장 사항](https://docs.cloud.google.com/compute/docs/connect/ssh-best-practices/network-access)
 - 강사 계정에서 찍을 화면: EC2 키 페어 고르기, 보안 그룹의 22번 규칙, Session Manager 접속 화면, Compute Engine의 브라우저 SSH, IAP로 접속한 `gcloud` 출력.

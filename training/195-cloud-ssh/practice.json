@@ -1,0 +1,181 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "tools/demo.sh로 OpenSSH 9.6과 linuxserver/openssh-server 컨테이너에서 실제로 받은 출력(2026-12-28)",
+ "cells": [
+  {
+   "id": "a1",
+   "page": 5,
+   "title": "키 한 쌍을 만들고 권한을 봐요",
+   "part": "2. 키로 들어가기",
+   "steps": [
+    {
+     "cmd": "ssh-keygen -t ed25519 -f ~/.ssh/club-key -N \"\" -C \"club\"",
+     "out": [
+      "Generating public/private ed25519 key pair.",
+      "Your identification has been saved in /Users/kim/.ssh/club-key",
+      "Your public key has been saved in /Users/kim/.ssh/club-key.pub",
+      "The key fingerprint is:",
+      "SHA256:cKN9PdxlznquPyhFdrcdS67QBcimrFjMDpQFu/p9jsE club",
+      "The key's randomart image is:",
+      "+--[ED25519 256]--+",
+      "|     .+.  . .    |",
+      "|     o.    + .   |",
+      "|    ..+ + o   . o|",
+      "|     ..O + o + X.|",
+      "|     .* S . B * O|",
+      "|    ...o . . + =.|",
+      "|   .   E    o + .|",
+      "|    . . o. . o + |",
+      "|     . oo.  . .o+|",
+      "+----[SHA256]-----+"
+     ]
+    },
+    {
+     "cmd": "ls -l ~/.ssh/club-key ~/.ssh/club-key.pub",
+     "out": [
+      "-rw------- 1 kim staff 387 Dec 28 04:19 .ssh/club-key",
+      "-rw-r--r-- 1 kim staff  86 Dec 28 04:19 .ssh/club-key.pub"
+     ]
+    }
+   ],
+   "diff": "지문과 그림은 만들 때마다 달라요."
+  },
+  {
+   "id": "a2",
+   "page": 7,
+   "title": "연습 서버의 열린 포트를 봐요",
+   "part": "2. 키로 들어가기",
+   "steps": [
+    {
+     "cmd": "docker compose ps --format 'table {{.Name}}\\t{{.Ports}}'",
+     "out": [
+      "NAME          PORTS",
+      "club-server   127.0.0.1:2222->2222/tcp",
+      "club-web      80/tcp"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a3",
+   "page": 9,
+   "title": "키를 알려 주고 들어가요",
+   "part": "2. 키로 들어가기",
+   "steps": [
+    {
+     "cmd": "ssh -p 2222 -i ~/.ssh/club-key student@localhost whoami",
+     "out": [
+      "student"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a4",
+   "page": 10,
+   "title": "키 파일을 남도 읽게 바꿔 봐요",
+   "part": "2. 키로 들어가기",
+   "steps": [
+    {
+     "cmd": "chmod 644 ~/.ssh/club-key",
+     "out": []
+    },
+    {
+     "cmd": "ssh -p 2222 -i ~/.ssh/club-key student@localhost whoami",
+     "out": [
+      "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@",
+      "@         WARNING: UNPROTECTED PRIVATE KEY FILE!          @",
+      "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@",
+      "Permissions 0644 for '/Users/kim/.ssh/club-key' are too open.",
+      "It is required that your private key files are NOT accessible by others.",
+      "This private key will be ignored.",
+      "Load key \"/Users/kim/.ssh/club-key\": bad permissions",
+      "student@localhost: Permission denied (publickey,keyboard-interactive)."
+     ]
+    },
+    {
+     "cmd": "chmod 600 ~/.ssh/club-key",
+     "out": []
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "page": 12,
+   "title": "파일을 보내고 서버에서 실행해요",
+   "part": "3. 이름과 파일",
+   "steps": [
+    {
+     "cmd": "ssh club hostname",
+     "out": [
+      "6327c4da8245"
+     ]
+    },
+    {
+     "cmd": "scp status.sh club:status.sh",
+     "out": []
+    },
+    {
+     "cmd": "ssh club sh status.sh",
+     "out": [
+      "디스크: 40% 사용",
+      "켜진 시간: 45 min"
+     ]
+    }
+   ],
+   "diff": "컨테이너 이름과 디스크 값은 컴퓨터마다 달라요."
+  },
+  {
+   "id": "c1",
+   "page": 14,
+   "title": "터널이 막혔을 때의 메시지를 봐요",
+   "part": "4. 터널",
+   "steps": [
+    {
+     "cmd": "curl http://localhost:8080",
+     "out": [
+      "curl: (56) Recv failure: Connection reset by peer"
+     ]
+    }
+   ],
+   "diff": "터널을 연 터미널에는 channel 1: open failed: administratively prohibited: open failed가 나와요."
+  },
+  {
+   "id": "d1",
+   "page": 16,
+   "title": "서버를 새로 만든 뒤 옛 지문을 지워요",
+   "part": "5. 바뀐 서버, 닫은 문",
+   "steps": [
+    {
+     "cmd": "ssh club whoami",
+     "out": [
+      "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@",
+      "@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @",
+      "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@",
+      "IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!",
+      "Someone could be eavesdropping on you right now (man-in-the-middle attack)!",
+      "It is also possible that a host key has just been changed.",
+      "The fingerprint for the ED25519 key sent by the remote host is",
+      "SHA256:/ecBhEliIcXfecVWjYDuf1LXFatxohglXCwnDFQtmNE.",
+      "Please contact your system administrator.",
+      "Add correct host key in /Users/kim/.ssh/known_hosts to get rid of this message.",
+      "Offending ED25519 key in /Users/kim/.ssh/known_hosts:1",
+      "  remove with:",
+      "  ssh-keygen -f '/Users/kim/.ssh/known_hosts' -R '[localhost]:2222'",
+      "Host key for [localhost]:2222 has changed and you have requested strict checking.",
+      "Host key verification failed."
+     ]
+    },
+    {
+     "cmd": "ssh-keygen -R \"[localhost]:2222\"",
+     "out": [
+      "# Host [localhost]:2222 found: line 1",
+      "/Users/kim/.ssh/known_hosts updated.",
+      "Original contents retained as /Users/kim/.ssh/known_hosts.old"
+     ]
+    }
+   ]
+  }
+ ]
+}

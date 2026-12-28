@@ -86,7 +86,7 @@ MODEL_NAME=qwen3:4b-instruct-2507-q4_K_M
 ```
 
 ```
-@@PING@@
+{"status":"Healthy"}
 ```
 
 `curl`이 모델에 닿지 못하면 Ollama가 바깥 요청도 받게 켜져 있는지 봐요. Mac과 Windows의 Docker Desktop에서는 그대로 돼요.
@@ -102,10 +102,14 @@ curl -X POST http://localhost:8080/invocations -H "Content-Type: application/jso
 ```
 
 ```
-@@TWO@@
+{"response":"회비는 한 학기 3만 원입니다.","status":"success","used":["회비"]}
+{"response":"한 학기 회비가 3만 원이라면, 1년(학기 2개)은 3만 원 × 2 = 6만 원입니다.","status":"success","used":[]}
+{"response":"한 학기 회비는 3만 원입니다. 따라서 1년에 걸쳐 4학기 기준으로 12만 원이 됩니다.","status":"success","used":["회비"]}
 ```
 
-@@TWO_TEXT@@
+- `kim`의 두 번째 답은 앞의 3만 원을 이어받았어요. `used`가 비어 있으니 공고를 다시 찾지도 않았어요.
+- `lee`에게는 앞의 대화가 없어요. 그래서 "그럼"이 무엇인지 몰라 회비를 새로 찾았어요. 두 손님의 대화가 섞이지 않았어요.
+- 그런데 `lee`의 답은 틀렸어요. 1년을 4학기로 셈해 12만 원이라고 했어요. 세션을 나누는 것은 자리를 나눌 뿐이고, 답이 맞는지는 따로 확인해야 해요(RAG 5강).
 
 ### 4. 다시 켜면 잊어요
 
@@ -115,10 +119,10 @@ curl -X POST http://localhost:8080/invocations -H "Content-Type: application/jso
 ```
 
 ```
-@@FORGET@@
+{"response":"제가 방금 물어본 것은 동아리 모집 안내에 대한 정보를 찾는 것이에요. 구체적으로는 모집 기간, 회비, 또는 모임 관련 내용을 찾아야 했어요.","status":"success","used":[]}
 ```
 
-@@FORGET_TEXT@@ 6강의 방문 횟수와 같은 일이에요. 게다가 이 앱은 서버를 여러 대로 늘리면 손님이 매번 다른 서버를 만나 대화가 끊겨요. 방법은 세 가지예요.
+회비를 물었다는 것을 잊었어요. 더 나쁜 것은 "기억나지 않는다"고 하지 않고 그럴듯한 말을 지어낸 거예요. 6강의 방문 횟수와 같은 일이에요. 게다가 이 앱은 서버를 여러 대로 늘리면 손님이 매번 다른 서버를 만나 대화가 끊겨요. 방법은 세 가지예요.
 
 1. 대화를 데이터베이스에 저장해요. LangGraph의 체크포인터가 하던 일이에요.
 2. AgentCore Runtime이나 Agent runtime에 맡겨요. 같은 세션을 같은 자리로 보내 줘요.

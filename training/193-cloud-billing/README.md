@@ -22,6 +22,17 @@
 | 맡기는 일과 서비스 이름 | 1강 |
 | 무료 요금제와 쓴 만큼 내는 요금제 | Firebase 1강 |
 
+## 구성
+
+| 파트 | 쪽 | 내용 |
+| --- | :---: | --- |
+| 1 · 들어가기 | 3~4 | 창을 닫았는데 온 청구서, 계정과 카드 없이 하는 기본 실습 |
+| 2 · 돈이 새는 다섯 곳 | 5~7 | 잊기 쉬운 다섯 곳, 있는 동안 붙는 요금, 서버를 꺼도 남는 것 |
+| 3 · 청구서에서 찾기 | 8~11 | 가상의 청구서 읽기, 지울 다섯 줄, 지운 뒤의 합계, 디스크를 지우기 전에 볼 것 |
+| 4 · 알림과 한도 | 12~14 | 메일만 보내는 알림과 멈추는 한도, 한도를 못 거는 곳, 무료 제공이 끝나는 방식 |
+| 5 · 시작할 때와 끝낼 때 | 15~17 | 계정을 만드는 순서, 끝낼 때 하는 네 줄, 못 지우고 지웠다고 답한 에이전트 |
+| 정리 | 18~20 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
+
 ## 핵심 개념
 
 ### 돈이 새는 다섯 곳
@@ -128,7 +139,7 @@ $ 14.55  old-test, 이름 없음, first-try, tutorial-vpc을(를) 지운 뒤
 
 ### 3. 끝낼 때 하는 일
 
-3강부터 모든 강의가 같은 자리에서 이 네 줄로 끝나요.
+3강부터 진짜 계정으로 하는 실습은 이 네 줄로 끝내요.
 
 1. 만든 것의 목록을 조회해요.
 2. 지워요. 컴퓨터, 디스크, 공인 IP를 따로 확인해요.
@@ -153,8 +164,10 @@ $ 14.55  old-test, 이름 없음, first-try, tutorial-vpc을(를) 지운 뒤
 
 ```bash
 bash tools/demo.sh
+python3 tools/gen.py slides
 ```
 
+- 덱 17쪽의 에이전트 출력(`tools/out/193-agent.txt`)은 2026-12-28에 Claude Code와 `qwen3-4b-32k`로 흉내 AWS에서 한 번 돌린 결과예요. 쓸 명령을 적어 주지 않은 부탁이었고, 긴 답은 첫 줄만 옮겼어요.
 - `bill.csv`의 단가는 12강 `prices.json`과 같은 날(2026-12-28) 서울 리전 가격 파일에서 읽었어요. `t3.large`는 사용량이 0이라 금액에 들어가지 않고, 단가는 `t3.micro`의 8배로 적었어요. 남는 $14.55는 12강 첫 견적의 AWS 합계와 같아요.
 - 과목의 금액은 12강에만 두지만, 이 청구서와 무료 제공 조건은 예외예요. 수업 전에 함께 확인해요.
 - 출처(2026-12-28 확인): [AWS 무료 제공](https://aws.amazon.com/free/free-tier-faqs/), [AWS 지출 한도](https://docs.aws.amazon.com/accounts/latest/reference/create-spend-limit.html), [GCP 무료 체험](https://docs.cloud.google.com/free/docs/free-cloud-features), [GCP 지출 상한](https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps), [GCP 예산 알림](https://docs.cloud.google.com/billing/docs/how-to/budgets)

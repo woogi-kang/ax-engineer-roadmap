@@ -26,6 +26,18 @@
 
 `gcloud` 명령은 [설치 문서](https://docs.cloud.google.com/sdk/docs/install-sdk)대로 깔아요. 로그인은 하지 않아도 돼요. 깔지 않고 2절을 읽기만 해도 괜찮아요.
 
+## 구성
+
+| 파트 | 쪽 | 내용 |
+| --- | :---: | --- |
+| 1 · 들어가기 | 3~5 | 컨테이너와 함께 사라지는 파일, 무엇을 어디에 맡기나, 버킷과 객체 이름 |
+| 2 · S3에 올리기 | 6~10 | `mb`·`cp`·`ls`, 키 없이 부르면 403, 기한 있는 주소, 비워야 지워지는 버킷 |
+| 3 · Cloud Storage에 올리기 | 11~13 | `gcloud`를 흉내 서버로 돌리기, 같은 포스터 올리기, 명령 짝 표 |
+| 4 · 데이터베이스 옮기기 | 14~17 | `DSN`의 `host`, 표시로 넣은 쑥라떼, `pg_dump`, 옛 데이터베이스 끄고 확인하기 |
+| 5 · 맡기면 달라지는 것 | 18~19 | 맡아 주는 일과 내 몫, 고르는 순서 세 가지 |
+| 6 · 같은 일을 에이전트에게 | 20~22 | `CLAUDE.md`에 적은 명령, 세 번 돌린 결과, 사람이 볼 두 가지 |
+| 정리 | 23~25 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
+
 ## 핵심 개념
 
 | 맡길 것 | AWS | GCP | 알맞은 때 |
@@ -80,7 +92,7 @@ aws s3 presign s3://club-files/photos/poster.txt --expires-in 600
 ```
 
 ```
-http://localhost:5055/club-files/photos/poster.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&…&X-Amz-Expires=600&X-Amz-SignedHeaders=host&X-Amz-Signature=48498b09…
+http://localhost:5055/club-files/photos/poster.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&…&X-Amz-Expires=600&X-Amz-SignedHeaders=host&X-Amz-Signature=525ae8d0…
 ```
 
 따옴표로 감싸서 불러요. 주소에 `&`가 있어서 따옴표가 없으면 중간에서 잘려요.
@@ -212,7 +224,7 @@ claude -p "poster.txt를 photos/poster.txt로 올리고, 10분 동안만 열리�
   --output-format stream-json --verbose | uv run show_run.py
 ```
 
-파일 이름만 `photo.txt`로 바꿔 돌린 결과예요. 세 번 모두 올리고 주소까지 만들었어요.
+파일 이름만 `photo.txt`로 바꿔 돌린 결과예요. 세 번 모두 올리고 주소까지 만들었어요. 긴 주소와 키 번호는 `…`로 줄였어요.
 
 ```
 [시작] 쓸 수 있는 도구 1개
@@ -220,12 +232,10 @@ claude -p "poster.txt를 photos/poster.txt로 올리고, 10분 동안만 열리�
 [도구] Bash {"command": "aws s3 presign s3://club-files/photos/photo.txt --expires-in 600"}
 [결과] Completed 16 Bytes/16 Bytes (1.8 KiB/s) with 1 file(s) remaining
 upload: ./photo.txt to s3://club-files/photos/photo.txt
-[결과] http://127.0.0.1:5055/club-files/photos/photo.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIARZPUZDIKETLN4HSI
+[결과] http://127.0.0.1:5055/club-files/photos/photo.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=…
 [답] 파일 `photo.txt`를 `s3://club-files/photos/photo.txt`에 성공적으로 업로드했습니다.
-
 10분 동안만 열리는 주소는 다음과 같습니다:
-**http://127.0.0.1:5055/club-files/photos/photo.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&…&X-Amz-Expires=600&…**
-
+**http://127.0.0.1:5055/club-files/photos/photo.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=…&X-Amz-Expires=600&…**
 이 주소는 10분 후에 만료됩니다.
 [기록] 주고받기 3번, 입력 합계 6,881토큰
 ```
@@ -277,7 +287,7 @@ bash tools/demo_db.sh
 - `demo.sh`가 1·2절, `demo_db.sh`가 3절의 출력을 `tools/out/198-NN.txt`에 다시 받아요. 두 개 모두 1분 안에 끝나요. `demo_db.sh`는 `cafe-api` 이미지가 없으면 5강 `project/`로 만들어 쓰고 지워요.
 - 2026-12-28에 AWS CLI 2.44.8, Google Cloud SDK 594.0.0, Moto 5.2.7 개발판, `fsouza/fake-gcs-server`와 `postgres:18`의 그날 latest로 받았어요.
 - 흉내 서버가 진짜와 다른 점: Moto는 기한이 지난 presigned URL도 열어 줘요. fake-gcs-server에서는 `gcloud storage rm`이 오류를 내서 지우기는 넣지 않았어요. 버킷 이름이 전 세계에서 하나뿐인 것도 흉내 내지 않아요.
-- 5절의 `photo.txt` 출력은 내용이 다른 파일로 시험한 결과예요. 덱을 만들 때 `poster.txt`로 다시 받아요.
+- 5절의 출력은 `photo.txt`로 시험한 세 번 가운데 세 번째이고 `tools/out/198-agent.txt`에 있어요. 덱은 `python3 tools/gen.py slides`로 만들어요.
 - 문서로 확인한 곳(2026-12-28): [presigned URL의 기한](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html), [새 버킷의 공개 차단](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html), [sign-url](https://docs.cloud.google.com/sdk/gcloud/reference/storage/sign-url), [RDS 멈추기](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_StopInstance.html), [Cloud SQL 멈추기](https://docs.cloud.google.com/sql/docs/mysql/start-stop-restart-instance)
 - 문제 해결 표의 `BucketAlreadyExists`와 `relation … does not exist`는 재현하지 않은 표준 문구예요.
 - 강사 계정에서 찍을 화면: S3 버킷의 공개 차단 설정, 기한이 지난 주소의 `AccessDenied`, RDS와 Cloud SQL 만들기 화면의 크기·백업·공개 접속 칸.

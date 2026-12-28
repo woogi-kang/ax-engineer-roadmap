@@ -1,0 +1,168 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "tools/demo.sh와 tools/demo_db.sh로 흉내 AWS, 흉내 GCP, PostgreSQL 18에서 실제로 받은 출력(2026-12-28)",
+ "cells": [
+  {
+   "id": "a1",
+   "page": 6,
+   "title": "버킷을 만들고 포스터를 올려요",
+   "part": "2. S3에 올리기",
+   "steps": [
+    {
+     "cmd": "aws s3 mb s3://club-files",
+     "out": [
+      "make_bucket: club-files"
+     ]
+    },
+    {
+     "cmd": "aws s3 cp poster.txt s3://club-files/photos/poster.txt --no-progress",
+     "out": [
+      "upload: ./poster.txt to s3://club-files/photos/poster.txt"
+     ]
+    },
+    {
+     "cmd": "aws s3 ls s3://club-files --recursive",
+     "out": [
+      "2026-12-28 04:40:04         27 photos/poster.txt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a2",
+   "page": 7,
+   "title": "키 없이 주소를 불러요",
+   "part": "2. S3에 올리기",
+   "steps": [
+    {
+     "cmd": "curl -s -o /dev/null -w '%{http_code}\\n' http://localhost:5055/club-files/photos/poster.txt",
+     "out": [
+      "403"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a3",
+   "page": 8,
+   "title": "10분짜리 주소를 만들어요",
+   "part": "2. S3에 올리기",
+   "steps": [
+    {
+     "cmd": "aws s3 presign s3://club-files/photos/poster.txt --expires-in 600",
+     "out": [
+      "http://localhost:5055/club-files/photos/poster.txt?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=test%2F20261228%2Fap-northeast-2%2Fs3%2Faws4_request&X-Amz-Date=20261228T044005Z&X-Amz-Expires=600&X-Amz-SignedHeaders=host&X-Amz-Signature=525ae8d0…"
+     ]
+    }
+   ],
+   "diff": "주소의 날짜와 서명은 칠 때마다 달라요. 긴 서명은 …로 줄였어요."
+  },
+  {
+   "id": "a4",
+   "page": 10,
+   "title": "안에 파일이 있는 버킷을 지워 봐요",
+   "part": "2. S3에 올리기",
+   "steps": [
+    {
+     "cmd": "aws s3 rb s3://club-files",
+     "out": [
+      "remove_bucket failed: s3://club-files An error occurred (BucketNotEmpty) when calling the DeleteBucket operation: The bucket you tried to delete is not empty"
+     ]
+    },
+    {
+     "cmd": "aws s3 rm s3://club-files/photos/poster.txt",
+     "out": [
+      "delete: s3://club-files/photos/poster.txt"
+     ]
+    },
+    {
+     "cmd": "aws s3 rb s3://club-files",
+     "out": [
+      "remove_bucket: club-files"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b1",
+   "page": 12,
+   "title": "같은 포스터를 Cloud Storage에 올려요",
+   "part": "3. Cloud Storage에 올리기",
+   "steps": [
+    {
+     "cmd": "gcloud storage buckets create gs://club-files --location=asia-northeast3",
+     "out": [
+      "Creating gs://club-files/..."
+     ]
+    },
+    {
+     "cmd": "gcloud storage cp poster.txt gs://club-files/photos/poster.txt",
+     "out": [
+      "Copying file://poster.txt to gs://club-files/photos/poster.txt"
+     ]
+    },
+    {
+     "cmd": "gcloud storage ls gs://club-files/photos/",
+     "out": [
+      "gs://club-files/photos/poster.txt"
+     ]
+    },
+    {
+     "cmd": "gcloud storage cat gs://club-files/photos/poster.txt",
+     "out": [
+      "동아리 모집 포스터"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c1",
+   "page": 16,
+   "title": "표와 데이터를 뽑아 새 데이터베이스에 넣어요",
+   "part": "4. 데이터베이스 옮기기",
+   "steps": [
+    {
+     "cmd": "docker compose -f compose.db.yaml exec -T local-db pg_dump -U postgres shop_demo > backup.sql",
+     "out": []
+    },
+    {
+     "cmd": "docker compose -f compose.db.yaml exec -T cloud-db psql -q -U postgres -d shop_demo < backup.sql >/dev/null",
+     "out": []
+    },
+    {
+     "cmd": "docker compose -f compose.db.yaml exec -T cloud-db psql -U postgres -d shop_demo -c 'SELECT count(*) FROM menus'",
+     "out": [
+      " count",
+      "-------",
+      "     5",
+      "(1 row)"
+     ]
+    }
+   ],
+   "diff": "docker compose 명령이 길면 복사해 붙여 넣어도 돼요."
+  },
+  {
+   "id": "c2",
+   "page": 17,
+   "title": "앱을 새 데이터베이스에 붙이고 옛것을 꺼요",
+   "part": "4. 데이터베이스 옮기기",
+   "steps": [
+    {
+     "cmd": "DB_HOST=cloud-db docker compose -f compose.db.yaml up -d --wait",
+     "out": []
+    },
+    {
+     "cmd": "docker compose -f compose.db.yaml stop local-db",
+     "out": []
+    },
+    {
+     "cmd": "curl -s http://localhost:8000/menus",
+     "out": [
+      "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false},{\"id\":5,\"name\":\"쑥라떼\",\"price\":5800,\"soldOut\":false}]"
+     ]
+    }
+   ]
+  }
+ ]
+}

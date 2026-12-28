@@ -1,0 +1,73 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-28T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "클라우드는 무엇을 빌려주나요",
+  "order": [
+    "cover",
+    "toc",
+    "hook",
+    "laptop",
+    "used",
+    "jobs1",
+    "jobs2",
+    "friends",
+    "firewall",
+    "region",
+    "pick",
+    "wrongregion",
+    "stack",
+    "mine",
+    "labels",
+    "iamtrap",
+    "renamed",
+    "find",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "들어가기",
+      "start": "hook"
+    },
+    "p2": {
+      "description": "무슨 일을 맡기나요",
+      "start": "jobs1"
+    },
+    "p3": {
+      "description": "리전과 영역",
+      "start": "region"
+    },
+    "p4": {
+      "description": "어디까지 맡기나요",
+      "start": "stack"
+    },
+    "p5": {
+      "description": "이름표 붙이기",
+      "start": "labels"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}
