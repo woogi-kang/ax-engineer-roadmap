@@ -313,7 +313,7 @@ async def talk(socket: WebSocket, guest_id: int):
         people.discard(socket)
 ```
 
-`main.py`에는 `import auth` 아래에 `import chat`을, `app.include_router(kitchen.router)` 아래에 `app.include_router(chat.router)`를 더하고 `uv run fastapi dev`로 켜요. 내 번호를 보고, 그 번호의 방에 들어가요. 두 번째 터미널은 손님, 세 번째 터미널은 사장님이에요. 잇기 전에 손님은 `echo $TOKEN`, 사장님은 `echo $BOSS`로 토큰을 다시 보고 복사해 둬요. 이어지면 첫 줄에 붙여 넣고 Enter를 눌러요. 그다음부터는 하고 싶은 말을 쳐요.
+`main.py`에는 `import auth` 아래에 `import chat`을, `app.include_router(kitchen.router)` 아래에 `app.include_router(chat.router)`를 더하고 `uv run fastapi dev`로 켜요. 내 번호를 보고, 그 번호의 방에 들어가요. 두 번째 터미널은 손님, 세 번째 터미널은 사장님이에요. 잇기 전에 손님은 `echo $TOKEN`, 사장님은 `echo $BOSS`를 쳐서 토큰을 화면에 띄워 둬요. 이어지면 위에 보이는 토큰을 복사해 첫 줄에 붙여 넣고 Enter를 눌러요. 그다음부터는 하고 싶은 말을 쳐요.
 
 ```bash
 curl localhost:8000/users/me -H "Authorization: Bearer $TOKEN"
