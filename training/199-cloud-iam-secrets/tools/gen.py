@@ -221,7 +221,7 @@ o.append(t.mark(1, None, "delete-access-key", ERR))
 t2 = term([r for r in rows_of(O("10")) if r[1].strip()], y=200 + t.h + 40, max_h=480, hi=40, keep=["(InvalidAccessKeyId)", "does not exist in our records."], title="AWS_PROFILE=agent", sid="key_dead")
 o.append(f'<div{rise(2)}>' + t2.html() + '</div>')
 o.append(t2.box(3, None, "InvalidAccessKeyId", ERR))
-o.append(t2.mark(3, None, "does not exist in our records.", OK))
+o.append(t2.mark(3, None, "does not exist in our records.", ERR))
 o.append(caption(200 + t.h + 40 + t2.h + 45, "AccessDenied는 권한이 없다는 말, InvalidAccessKeyId는 그런 키가 없다는 말이에요.", 4, size=34))
 d.save("key_dead", o, "관리자 kim으로 에이전트의 키를 지웠어요. 키 번호는 화면에서 줄여 적었어요. 실습에서는 list-access-keys로 번호를 찾아요. 그다음 에이전트 프로필로 목록을 불러 봤어요. 조금 전까지 되던 명령인데 InvalidAccessKeyId가 나왔어요. 앞에서 본 AccessDenied와 달라요. AccessDenied는 누구인지는 아는데 권한이 없다는 뜻이고, 이번 것은 그런 키 자체가 없다는 뜻이에요. 키를 잘못 붙여 넣었을 때도 이 메시지가 나와요." + FAKE)
 

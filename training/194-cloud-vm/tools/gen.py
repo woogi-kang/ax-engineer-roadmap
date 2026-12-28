@@ -104,14 +104,14 @@ d.save("fake", o, "실습 준비예요. docker compose up으로 흉내 AWS를 �
 
 o = d.page("ami", "2. 흉내 AWS에서 켜기", "먼저 시작할 운영체제 이미지를 찾아요")
 rows = grid(O("194-02"))
-t = term(rows, 200, 30, "터미널", "ami", ["--filters 'Name=name,Values=al2023-ami-2023*x86_64'", "--query 'Images[].[ImageId,Name]'"])
+t = term(rows, 200, 30, "터미널", "ami", ["--owners amazon", "--filters 'Name=name,Values=al2023-ami-2023*x86_64'", "--query 'Images[].[ImageId,Name]'"])
 o.append(t.html())
 o.append(t.mark(1, None, "al2023-ami-2023*x86_64", PUR))
 o.append(t.mark(2, None, "ami-03104fb5221da4a51", AWS, alpha=0.39))
 y = 200 + t.h + 50
-o.append(note(96, y, 1728, f'<b style="color:{PUR}">--filters</b> 이름이 이 모양인 것만 &#160;·&#160; <b style="color:{INK}">--query</b> 여러 칸 가운데 볼 칸만', INK, 36, rise(1)))
+o.append(note(96, y, 1728, f'<b style="color:{PUR}">--filters</b> 이름이 이 모양인 것만 &#160;·&#160; <b>--owners amazon</b> 아마존이 올린 것만 &#160;·&#160; <b style="color:{INK}">--query</b> 여러 칸 가운데 볼 칸만', INK, 36, rise(1)))
 o.append(caption(y + 80, "이 번호가 켤 때 쓸 운영체제예요. al2023은 Amazon Linux 2023이에요.", 2, size=36))
-d.save("ami", o, "서버를 켜려면 어떤 운영체제로 시작할지 정해야 해요. AWS에서는 그 이미지를 AMI라고 불러요. describe-images로 찾는데, 그냥 치면 수백 개가 나와요. filters로 이름이 al2023으로 시작하는 것만 고르고, query로 번호와 이름 두 칸만 봐요. AWS 명령은 거의 모두 이 두 옵션을 써요. filters는 줄을 고르고 query는 칸을 골라요. 세 개가 나왔는데 리눅스 커널 버전이 달라요. 첫 번째 번호를 써요. 표의 위쪽 제목 줄은 자리가 모자라 뺐어요." + RUNN)
+d.save("ami", o, "서버를 켜려면 어떤 운영체제로 시작할지 정해야 해요. AWS에서는 그 이미지를 AMI라고 불러요. describe-images로 찾는데, 그냥 치면 천 개가 넘게 나와요. owners amazon은 아마존이 올린 것만 보겠다는 뜻이에요. 빼면 누군가 비슷한 이름으로 올린 이미지가 섞일 수 있어요. filters로 이름이 al2023으로 시작하는 것만 고르고, query로 번호와 이름 두 칸만 봐요. AWS 명령은 거의 모두 이 두 옵션을 써요. filters는 줄을 고르고 query는 칸을 골라요. 세 개가 나왔는데 리눅스 커널 버전이 달라요. 첫 번째 번호를 써요. 표의 위쪽 제목 줄은 자리가 모자라 뺐어요." + RUNN)
 
 o = d.page("run", "2. 흉내 AWS에서 켜기", "run-instances로 켜고 describe-instances로 확인해요")
 rows = O("194-03") + grid(O("194-04"))

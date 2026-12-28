@@ -109,7 +109,7 @@ curl "여기에_나온_주소"
 동아리 모집 포스터
 ```
 
-`--expires-in 600`은 600초예요. 명령으로 만들면 길어도 7일이에요. 주소를 받은 사람은 누구에게나 다시 넘길 수 있으니 기한은 짧게 줘요. 흉내 서버는 기한이 지난 주소도 열어 줘요. 기한이 지나 막히는 화면은 진짜 계정에서만 볼 수 있어요.
+`--expires-in 600`은 600초예요. 명령으로 만들면 길어도 7일이에요. 임시 키로 만든 주소는 그 키가 끝날 때 함께 끝나요. 주소를 받은 사람은 누구에게나 다시 넘길 수 있으니 기한은 짧게 줘요. 흉내 서버는 기한이 지난 주소도 열어 줘요. 기한이 지나 막히는 화면은 진짜 계정에서만 볼 수 있어요.
 
 버킷은 비워야 지워져요.
 
@@ -250,7 +250,7 @@ upload: ./photo.txt to s3://club-files/photos/photo.txt
 aws s3 ls s3://club-files --recursive
 ```
 
-주소에서 `X-Amz-Expires=600`을 찾아요. `aws s3 *`를 열어 주면 지우기까지 할 수 있어요. 8강에서 올리기만 되는 키로 바꿔요.
+주소에서 `X-Amz-Expires=600`을 찾아요. `aws s3 *`를 열어 주면 지우기까지 할 수 있어요. 8강에서 못 지우는 키로 바꿔요.
 
 다 했으면 모두 지워요.
 
@@ -292,7 +292,7 @@ bash tools/demo_db.sh
 - `demo.sh`가 1·2절, `demo_db.sh`가 3절의 출력을 `tools/out/198-NN.txt`에 다시 받아요. 두 개 모두 1분 안에 끝나요. `demo_db.sh`는 `cafe-api` 이미지가 없으면 5강 `project/`로 만들어 쓰고 지워요.
 - 2026-12-28에 AWS CLI 2.44.8, Google Cloud SDK 594.0.0, Moto 5.2.7 개발판, `fsouza/fake-gcs-server`와 `postgres:18`의 그날 latest로 받았어요.
 - 흉내 서버가 진짜와 다른 점: Moto는 기한이 지난 presigned URL도 열어 줘요. fake-gcs-server에서는 `gcloud storage rm`이 오류를 내서 지우기는 넣지 않았어요. 버킷 이름이 전 세계에서 하나뿐인 것도 흉내 내지 않아요.
-- 5절의 출력은 `photo.txt`로 시험한 세 번 가운데 세 번째이고 `tools/out/198-agent.txt`에 있어요. 덱은 `python3 tools/gen.py slides`로 만들어요.
+- 5절의 출력은 `photo.txt`로 시험한 세 번 가운데 세 번째이고 `tools/out/198-agent.txt`에, 세 번 모두의 기록은 `198-agent-runs.txt`에 있어요. 덱은 `python3 tools/gen.py slides`로 만들어요.
 - 문서로 확인한 곳(2026-12-28): [presigned URL의 기한](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html), [새 버킷의 공개 차단](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html), [sign-url](https://docs.cloud.google.com/sdk/gcloud/reference/storage/sign-url), [RDS 멈추기](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_StopInstance.html), [Cloud SQL 멈추기](https://docs.cloud.google.com/sql/docs/mysql/start-stop-restart-instance)
 - 문제 해결 표의 `BucketAlreadyExists`와 `relation … does not exist`는 재현하지 않은 표준 문구예요.
 - 강사 계정에서 찍을 화면: S3 버킷의 공개 차단 설정, 기한이 지난 주소의 `AccessDenied`, RDS와 Cloud SQL 만들기 화면의 크기·백업·공개 접속 칸.

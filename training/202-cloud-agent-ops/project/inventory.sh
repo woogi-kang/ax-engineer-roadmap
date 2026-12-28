@@ -4,4 +4,4 @@ aws ec2 describe-instances --filters Name=instance-state-name,Values=stopped --q
 echo "[안 붙은 디스크]"
 aws ec2 describe-volumes --filters Name=status,Values=available --query "Volumes[].[VolumeId,Size]" --output text
 echo "[안 붙은 공인 IP]"
-aws ec2 describe-addresses --query "Addresses[?!InstanceId].[AllocationId,PublicIp]" --output text
+aws ec2 describe-addresses --query "Addresses[?!AssociationId].[AllocationId,PublicIp]" --output text

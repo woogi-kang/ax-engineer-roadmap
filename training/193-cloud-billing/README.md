@@ -58,8 +58,9 @@
 | 예산 알림 | 정한 금액에 가까워지면 메일을 보내요 | **안 멈춰요** |
 | 지출 한도 | 정한 금액에 닿으면 자원을 멈춰요 | 멈춰요. 조건이 있어요 |
 
-- **AWS 지출 한도**: 유료 플랜에서 프로젝트마다 걸어요. 한 달에 $20부터 정할 수 있고, 이미 켜 둔 것이 많으면 최소 금액이 더 커요. 닿으면 프로젝트를 통째로 멈춰요. 90일 동안 그대로 두면 데이터를 지워요.
-- **GCP 지출 상한**: Gemini API, Gemini platform, Cloud Run, Cloud Run functions 네 가지에만 걸려요. 가상 컴퓨터와 Cloud SQL에는 못 걸어요. 멈추기까지 시간이 걸려서 조금 넘은 금액은 내야 하니, 정말 안 넘기고 싶은 금액보다 낮게 정해요.
+- **AWS 지출 한도**: 새 시작 화면으로 만든 계정의 유료 플랜에서 프로젝트마다 걸어요. 한 달에 $20부터 정할 수 있고, 이미 켜 둔 것이 많으면 최소 금액이 더 커요. 닿으면 프로젝트를 통째로 멈춰요. 90일 동안 그대로 두면 데이터를 지워요.
+- **AWS에서는 지출 한도와 서울 리전을 함께 쓸 수 없어요.** 한도는 새 시작 화면으로 만든 계정에만 있어요. 그 계정은 리전을 고를 수 없고, 주소가 한국이면 시드니(`ap-southeast-2`)에 만들어져요. 서울을 쓰려면 고급(advanced) 가입을 하거나 고급 기능을 켜요. 그러면 한도가 없어지고 되돌릴 수 없어요. 서울이 필요하면 예산 알림을 걸고, 끝날 때 목록을 보며 직접 지워요.
+- **GCP 지출 상한**: Gemini API, Gemini platform, Cloud Run, Cloud Run functions 네 가지에만 걸려요. 프로젝트 하나의 서비스 하나마다 걸어요. 가상 컴퓨터와 Cloud SQL에는 못 걸어요. 닿으면 새 요청만 막아요. 켜 둔 자원의 요금은 계속 나가고, 다음 달이 되면 저절로 풀려요. 멈추기까지 시간이 걸려서 조금 넘은 금액은 내야 하니, 정말 안 넘기고 싶은 금액보다 낮게 정해요.
 
 ### 무료 제공은 이렇게 끝나요
 
@@ -176,7 +177,7 @@ python3 tools/gen.py slides
 - `bill.csv`의 단가는 12강 `prices.json`과 같은 날(2026-12-28) 서울 리전 가격 파일에서 읽었어요. `t3.large`는 사용량이 0이라 금액에 들어가지 않고, 단가는 `t3.micro`의 8배로 적었어요. 남는 $14.55는 12강 첫 견적의 AWS 합계와 같아요.
 - 과목의 금액은 12강에만 두지만, 이 청구서와 무료 제공 조건은 예외예요. 수업 전에 함께 확인해요.
 - 출처(2026-12-28 확인): [AWS 무료 제공](https://aws.amazon.com/free/free-tier-faqs/), [AWS 지출 한도](https://docs.aws.amazon.com/accounts/latest/reference/create-spend-limit.html), [GCP 무료 체험](https://docs.cloud.google.com/free/docs/free-cloud-features), [GCP 지출 상한](https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps), [GCP 예산 알림](https://docs.cloud.google.com/billing/docs/how-to/budgets)
-- 강사 계정에서 찍을 화면: AWS 가입에서 플랜 고르기, AWS 지출 한도 화면, GCP 예산 만들기와 상한, 두 콘솔의 청구 화면.
+- 강사 계정에서 찍을 화면: AWS 가입에서 플랜 고르기, AWS 지출 한도 화면, GCP 예산 만들기와 상한, 두 콘솔의 청구 화면. 지출 한도와 리전 고르는 곳은 한 계정에서 같이 찍을 수 없어요. [가입 방법 비교](https://docs.aws.amazon.com/accounts/latest/reference/sign-up-for-aws.html), [나라별 리전](https://docs.aws.amazon.com/accounts/latest/reference/project-regions.html), [고급 기능](https://docs.aws.amazon.com/accounts/latest/reference/activate-advanced-features.html), [GCP 지출 상한](https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps) 문서로 확인했어요(2026-12-28).
 
 </details>
 

@@ -6,6 +6,6 @@
 <div data-build-in="fade order 2" style="position:absolute;left:812px;top:474px;width:464px;height:62px;border-radius:6px;background:rgba(36,89,201,0.38);mix-blend-mode:screen"></div>
 <div data-build-in="fade order 3" style="position:absolute;left:692px;top:610px;width:104px;height:62px;border-radius:6px;background:rgba(15,124,134,0.38);mix-blend-mode:screen"></div>
 <p data-build-in="rise order 4" style="position:absolute;left:96px;top:810px;width:1728px;font-size:38px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">Cloud Run이 이렇게 알려 줘요. fastapi run은 이 값을 스스로 읽어요.</p>
-<p data-build-in="rise order 4" style="position:absolute;left:96px;top:896px;width:1700px;font-size:34px;line-height:1.5;color:#4A5262;word-break:keep-all">포트를 코드에 8000으로 박아 두면 Cloud Run에서 켜지지 않아요.</p>
+<p data-build-in="rise order 4" style="position:absolute;left:96px;top:896px;width:1700px;font-size:34px;line-height:1.5;color:#4A5262;word-break:keep-all">포트를 코드에 8000으로 박아 두면 Cloud Run의 기본 설정으로는 켜지지 않아요.</p>
 <aside>올리기 전에 볼 것이 세 가지 있어요. 첫째는 포트예요. Cloud Run은 컨테이너에게 몇 번에서 들을지를 PORT라는 환경 변수로 알려 줘요. 우리가 정하는 게 아니라 받아 쓰는 거예요. 내 컴퓨터에서 흉내 내 봤어요. PORT를 8080으로 줬더니 서버가 8080번에서 들어요. 코드는 고치지 않았어요. fastapi run이 이 변수를 읽어 주기 때문이에요. 바깥 포트는 9000으로 줬어요. p 옵션은 앞이 내 컴퓨터, 뒤가 컨테이너예요. 이 순서를 헷갈리는 사람이 많으니 한 번 더 짚어요. 출력은 Docker 29.10.2로 실제로 받은 결과예요. 걸린 시간과 이미지 ID는 컴퓨터마다 달라요.</aside>
 </section>

@@ -158,8 +158,9 @@ for k, (q_, a_) in enumerate((("손님과 가까운가요", "손님이 한국에
     o.append(badge(96, y + 18, k + 1, NET, k + 1, 76))
     o.append(p(f"position:absolute;left:210px;top:{y}px;width:1600px;font-size:52px;font-weight:700;color:{INK}", q_, rise(k + 1) + DIM("pick")))
     o.append(p(f"position:absolute;left:210px;top:{y + 80}px;width:1600px;font-size:38px;color:{SUB}", a_, rise(k + 1) + DIM("pick")))
-o.append(tag(96, 890, "GCP의 무료 가상 컴퓨터는 미국 리전에서만 돼요", GCP, 4, 34, lead=False))
-d.save("pick", o, "리전을 고를 때는 세 가지를 봐요. 첫째, 손님과 가까운지예요. 멀수록 답이 늦게 와요. 손님이 한국에 있으면 서울부터 골라요. 둘째, 쓰려는 기능이 그 리전에 있는지예요. 같은 회사라도 리전마다 쓸 수 있는 기능이 달라요. 새로 나온 모델은 서울에 없을 때가 있어요. 9강에서 서울 안에서만 처리하는 모델을 찾아봐요. 셋째, 데이터를 한국 안에 둬야 하는지예요. 병원이나 관공서 일이라면 이 조건이 가장 먼저예요. 무료 등급도 리전을 가려요. GCP의 무료 가상 컴퓨터는 미국 리전에서만 돼요.")
+o.append(tag(96, 850, "AWS의 새 시작 화면은 리전을 못 골라요. 주소가 한국이면 시드니예요", AWS, 4, 34, lead=False))
+o.append(tag(96, 915, "GCP의 무료 가상 컴퓨터는 미국 리전에서만 돼요", GCP, 4, 34, lead=False))
+d.save("pick", o, "리전을 고를 때는 세 가지를 봐요. 첫째, 손님과 가까운지예요. 멀수록 답이 늦게 와요. 손님이 한국에 있으면 서울부터 골라요. 둘째, 쓰려는 기능이 그 리전에 있는지예요. 같은 회사라도 리전마다 쓸 수 있는 기능이 달라요. 새로 나온 모델은 서울에 없을 때가 있어요. 9강에서 서울 안에서만 처리하는 모델을 찾아봐요. 셋째, 데이터를 한국 안에 둬야 하는지예요. 병원이나 관공서 일이라면 이 조건이 가장 먼저예요. 가입 방법도 리전을 가려요. AWS는 새 시작 화면으로 가입하면 리전을 고르는 곳이 없고, 주소가 한국이면 시드니로 정해져요. 서울을 쓰려면 고급 가입을 해요. 2강에서 지출 한도와 함께 다시 봐요. 무료 등급도 리전을 가려요. GCP의 무료 가상 컴퓨터는 미국 리전에서만 돼요.")
 
 o = d.page("wrongregion", "3. 리전과 영역", "만든 서버가 안 보이면 리전부터 확인해요")
 o.append(region(96, 250, 800, 500, AWS))
@@ -234,7 +235,7 @@ RN = [["Vertex AI", "Gemini platform", "중간에 Gemini Enterprise Agent Platfo
       ["Agents for Amazon Bedrock", "Bedrock Agents Classic", "새 고객은 못 써요"], ["AWS App Runner", "ECS Express Mode를 권해요", "새 고객은 못 써요"]]
 o.append(table(96, 220, 1728, [("예전 이름", 560), ("지금", 560), ("알아 둘 것", 608)], RN, fs=34, rowh=128,
                colors={(0, 1): GCP, (1, 1): GCP, (2, 1): AWS, (3, 1): AWS}, attrs=STAGGER(1, 80)))
-o.append(caption(890, "맡기는 일은 그대로인데 이름표만 바뀌었어요.", 2, size=36))
+o.append(caption(890, "이름만 바뀐 것도 있고, 새 고객을 안 받는 것도 있어요.", 2, size=36))
 d.save("renamed", o, "블로그에서 Vertex AI의 Agent Engine에 배포했다는 글을 보고 콘솔을 열었더니 그 이름이 없어요. 구글이 2026년에 이름을 두 번 바꿨기 때문이에요. Vertex AI는 Gemini Enterprise Agent Platform을 거쳐 Gemini platform이 됐고, Agent Engine은 Agent runtime이 됐어요. AWS도 마찬가지예요. Agents for Amazon Bedrock은 Bedrock Agents Classic이라는 이름으로 남아서 새 고객을 받지 않고, App Runner도 새 고객을 받지 않아요. AWS는 대신 ECS Express Mode를 권해요. 이 표는 2026년 12월 28일에 공식 문서에서 확인했어요. 여러분이 볼 때는 또 바뀌었을 수 있어요. 그래서 다음 장의 순서가 필요해요.")
 
 o = d.page("find", "5. 이름표 붙이기", "처음 보는 이름은 이 순서로 확인해요")

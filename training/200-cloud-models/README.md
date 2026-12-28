@@ -155,9 +155,9 @@ openai.NotFoundError: Error code: 404 - model 'openai.gpt-oss-120b-1:0' not foun
 
 ### 3. 계정이 있다면 (선택)
 
-시작하기 전에 2강의 한도부터 걸어요. 값은 `bedrock.env.example`과 `gcp.env.example`을 복사해 채워요.
+시작하기 전에 2강의 한도나 예산 알림부터 걸어요. AWS에서 서울 주소를 쓰려면 고급(advanced) 가입 계정이어야 해서, 지출 한도 대신 예산 알림을 걸어요. 값은 `bedrock.env.example`과 `gcp.env.example`을 복사해 채워요.
 
-- **Bedrock**: 콘솔에서 Bedrock API 키를 짧은 기한으로 만들어요. 가장 작은 권한은 그 모델을 부르는 `bedrock:InvokeModel` 하나예요.
+- **Bedrock**: 콘솔에서 Bedrock API 키를 짧은 기한으로 만들어요. API 키로 부르려면 `bedrock:CallWithBearerToken`과 `bedrock:InvokeModel`이 필요해요. 서버에 붙인 역할로 부르면 `bedrock:InvokeModel`만 있으면 돼요.
 - **Gemini platform**: `gcloud auth print-access-token`이 한 시간짜리 토큰을 보여 줘요.
 
 ```bash
@@ -231,7 +231,7 @@ NameError: name 'OpenAI' is not defined
 | `model … not found` | 모델 이름이 그 서버의 것이 아니에요 | `MODEL_NAME`을 그 서버의 이름으로 바꿔요 |
 | `NameError: name 'OpenAI' is not defined` | `from openai import OpenAI` 줄이 지워졌어요 | 그 줄을 되살려요 |
 | `401` | 키가 틀렸거나 GCP 토큰이 한 시간을 넘겼어요 | 새 토큰을 만들어요 |
-| `403`, `AccessDeniedException` | 신분에 그 모델을 부를 권한이 없어요 | `bedrock:InvokeModel`처럼 필요한 동작만 더해요 |
+| `403`, `AccessDeniedException` | 신분에 그 모델을 부를 권한이 없어요 | `bedrock:InvokeModel`을 더해요. API 키로 부르면 `bedrock:CallWithBearerToken`도 더해요 |
 
 ## 강사용
 

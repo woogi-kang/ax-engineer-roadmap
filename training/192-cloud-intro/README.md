@@ -70,7 +70,7 @@ Azure도 같은 일을 해요. 컴퓨터는 Virtual Machines, 컨테이너는 Co
 - **리전**은 데이터센터가 모인 지역이에요. 서울은 AWS에서 `ap-northeast-2`, GCP에서 `asia-northeast3`이에요.
 - **영역**은 리전 안에서 전기와 네트워크가 나뉜 데이터센터 묶음이에요. `ap-northeast-2a`, `asia-northeast3-a`처럼 끝에 글자가 붙어요. AWS는 가용 영역이라고 불러요.
 
-리전을 고를 때는 손님과 가까운지, 쓰려는 기능이 그 리전에 있는지, 데이터를 한국 안에 둬야 하는지를 봐요. 손님이 한국에 있으면 서울부터 골라요. 새 모델이나 무료 등급은 서울에 없을 때가 있어요. GCP의 무료 가상 컴퓨터는 미국 리전에서만 돼요.
+리전을 고를 때는 손님과 가까운지, 쓰려는 기능이 그 리전에 있는지, 데이터를 한국 안에 둬야 하는지를 봐요. 손님이 한국에 있으면 서울부터 골라요. AWS는 새 시작 화면으로 가입하면 리전을 고르는 곳이 없고, 주소가 한국이면 시드니(`ap-southeast-2`)로 정해져요. 서울을 쓰려면 고급(advanced) 가입을 해요. 지출 한도와 이어지는 이야기라 2강에서 다시 봐요. 새 모델이나 무료 등급은 서울에 없을 때가 있어요. GCP의 무료 가상 컴퓨터는 미국 리전에서만 돼요.
 
 ### 어디까지 맡기나요
 
@@ -143,6 +143,7 @@ Azure도 같은 일을 해요. 컴퓨터는 Virtual Machines, 컨테이너는 Co
 | --- | --- | --- |
 | 콘솔에 만든 자원이 안 보여요 | 다른 리전이나 다른 프로젝트를 보고 있어요 | 화면 위쪽의 리전(AWS)과 프로젝트(GCP)를 확인해요 |
 | 글에 나온 서비스가 콘솔에 없어요 | 이름이 바뀌었거나 새 고객을 안 받아요 | 공식 문서에서 지금 이름을 찾아요 |
+| AWS 콘솔에 리전을 고르는 곳이 없어요 | 새 시작 화면으로 만든 계정이에요 | 2강의 "알림과 한도는 달라요"를 읽고 가입 방법을 정해요 |
 | 원하는 모델이나 사양이 목록에 없어요 | 그 리전에 아직 없어요 | 지원 리전 표를 보고 리전을 바꿀지 정해요 |
 
 ## 강사용
@@ -153,7 +154,7 @@ Azure도 같은 일을 해요. 컴퓨터는 Virtual Machines, 컨테이너는 Co
 - 덱은 `python3 tools/gen.py slides`로 다시 만들어요.
 - 이름은 2026-12-28에 확인했어요. [서비스 비교표](https://docs.cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison), [Vertex AI에서 바뀐 이름](https://docs.cloud.google.com/gemini-enterprise-agent-platform/vertex-ai-name-changes), [Bedrock Agents Classic 안내](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html), [App Runner 안내](https://docs.aws.amazon.com/apprunner/latest/dg/apprunner-availability-change.html), [AWS 서브넷](https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html), [GCP VPC](https://docs.cloud.google.com/vpc/docs/vpc)
 - 이 강의에는 명령이 없어요. 에이전트 실습은 3강부터예요.
-- 강사 계정에서 찍을 화면: 두 콘솔의 첫 화면, 리전 고르는 곳, GCP의 프로젝트 고르는 곳.
+- 강사 계정에서 찍을 화면: 두 콘솔의 첫 화면, 리전 고르는 곳(고급 가입 계정에서만 보여요), GCP의 프로젝트 고르는 곳.
 
 </details>
 

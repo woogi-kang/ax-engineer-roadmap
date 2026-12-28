@@ -87,7 +87,7 @@ o.append(t.mark(2, 1, "54.214.197.47", NET))
 o.append(caption(below(t, 60), "이 주소로 들어가서 앱을 깔고, 기록을 읽고, 고쳐야 해요.", 2, size=36))
 o.append(p(f"position:absolute;left:96px;top:{below(t, 170):.0f}px;font-family:{MONO};font-size:88px;font-weight:700;color:{ME}", "ssh 사용자@주소", rise(3)))
 o.append(tag(960, below(t, 170) + 66, "내 터미널의 글자를 서버로 보내 줘요", ME, 3, size=34))
-d.save("hook", o, "3강 마지막에 본 서버 목록이에요. 상태는 running이고 공인 IP도 있어요. 그런데 이 컴퓨터 앞에 앉을 수는 없어요. 데이터센터 어딘가의 기계 안에 있으니까요. 앱을 깔거나 기록을 읽으려면 들어가는 길이 있어야 해요. 그 길이 SSH예요. 내 터미널에서 친 글자를 암호로 싸서 서버로 보내고, 서버의 대답을 다시 가져와요. 여러분이라면 누구나 이 주소로 들어오게 둘까요? 그래서 서로 확인하는 순서가 필요해요. 이 표는 3강의 흉내 AWS가 준 결과라 실제로는 들어갈 수 없는 주소예요. 오늘 들어갈 서버는 컨테이너로 켜요.", part=("p1", "들어가기"))
+d.save("hook", o, "3강에서 서버를 켠 직후에 본 목록이에요. 상태는 running이고 공인 IP도 있어요. 그런데 이 컴퓨터 앞에 앉을 수는 없어요. 데이터센터 어딘가의 기계 안에 있으니까요. 앱을 깔거나 기록을 읽으려면 들어가는 길이 있어야 해요. 그 길이 SSH예요. 내 터미널에서 친 글자를 암호로 싸서 서버로 보내고, 서버의 대답을 다시 가져와요. 여러분이라면 누구나 이 주소로 들어오게 둘까요? 그래서 서로 확인하는 순서가 필요해요. 이 표는 3강의 흉내 AWS가 준 결과라 실제로는 들어갈 수 없는 주소예요. 오늘 들어갈 서버는 컨테이너로 켜요.", part=("p1", "들어가기"))
 
 o = d.page("checks", P1, "들어가기 전에 서로 한 번씩 확인해요")
 o.append(nbox(96, 330, 420, 330, "내 컴퓨터", ME, order=1, fs=38, mono=False))
@@ -152,7 +152,7 @@ o.append(t.mark(3, None, "Permission denied", ERR))
 yy = below(t, 36)
 o.append(tag(96, yy + 24, "처음 보는 서버라 지문을 보여 주고 물어요. 방금 내가 켰으니 yes예요", NET, 1, size=31, lead=False))
 o.append(tag(96, yy + 80, "Permission denied는 서버에 닿았다는 뜻이기도 해요. 안 맞은 것은 키예요", ERR, 3, size=31, lead=False))
-d.save("first", o, "먼저 키를 말하지 않고 들어가 봐요. 서버가 처음이라 지문을 보여 주고 맞는지 물어요. 클라우드 서버라면 콘솔이나 서버 로그에 나온 지문과 견줘요. 지금은 방금 내 손으로 켠 서버라 yes를 쳐요. 그러면 지문이 known_hosts 파일에 저장되고, 다음부터는 묻지 않아요. 마지막 줄이 Permission denied예요. 실망스러워 보이지만 좋은 소식도 있어요. 서버까지는 갔다는 뜻이에요. 서버가 꺼졌다면 Connection refused, 방화벽에 막혔다면 한참 뒤에 timed out이 나와요. 앞 장의 두 확인 가운데 1번은 지났고 2번에서 막혔어요. 괄호 안의 publickey는 공개 키 방식을 받는다는 뜻이에요." + RUNN)
+d.save("first", o, "먼저 키를 말하지 않고 들어가 봐요. 서버가 처음이라 지문을 보여 주고 맞는지 물어요. 클라우드 서버라면 콘솔이나 서버 로그에 나온 지문과 견줘요. 지금은 방금 내 손으로 켠 서버라 yes를 쳐요. 그러면 지문이 known_hosts 파일에 저장되고, 다음부터는 묻지 않아요. 마지막 줄이 Permission denied예요. 실망스러워 보이지만 좋은 소식도 있어요. 서버까지는 갔다는 뜻이에요. 서버는 켜졌는데 듣는 프로그램이 없으면 Connection refused, 서버가 꺼졌거나 방화벽에 막혔다면 한참 뒤에 timed out이 나와요. 앞 장의 두 확인 가운데 1번은 지났고 2번에서 막혔어요. 괄호 안의 publickey는 공개 키 방식을 받는다는 뜻이에요." + RUNN)
 
 o = d.page("login", P2, "키를 알려 주면 서버가 student라고 답해요")
 rows = cmd("ssh -p 2222 -i ~/.ssh/club-key student@localhost whoami") + [("out", O("195-05"))]
@@ -225,7 +225,7 @@ o.append(nbox(96, Y, 380, 200, "내 컴퓨터", ME, "localhost:8080", order=1, f
 o.append(f'<div{rise(1)} style="position:absolute;left:800px;top:{Y - 60}px;width:1024px;height:320px;box-sizing:border-box;border:4px dashed {GRAY};border-radius:24px"></div>')
 o.append(tag(830, Y - 88, "밖에서 안 보이는 안쪽 네트워크", GRAY, 1, size=28, lead=False))
 o.append(nbox(860, Y, 360, 200, "club-server", NET, "2222번이 열려 있어요", order=1, fs=34))
-o.append(nbox(1420, Y, 360, 200, "club-web", DATA, "밖으로 연 포트가 없어요", order=1, fs=34))
+o.append(nbox(1420, Y, 360, 200, "club-web", DATA, "80번은 안에서만 보여요", order=1, fs=34))
 o.append(arrow(486, Y + 100, 850, Y + 100, NET, 2, 12, 26, wipe=True))
 o.append(arrow(1230, Y + 100, 1410, Y + 100, DATA, 3, 6, 20, wipe=True))
 o.append(label(660, Y + 46, "SSH", NET, 2, size=30))
@@ -251,13 +251,13 @@ o = d.page("opened", P4, "설정 한 줄을 열자 안쪽 화면이 나와요")
 rows = cmd("docker compose exec server sed -i 's/^AllowTcpForwarding no/AllowTcpForwarding yes/' /config/sshd/sshd_config", "docker compose restart server", "ssh -N -L 8080:web:80 club")
 ta = term("opened", rows, room=420, top=38, title="터널을 여는 터미널", keep=["'s/^AllowTcpForwarding no/AllowTcpForwarding yes/'"])
 o.append(ta.html())
-o.append(ta.mark(1, None, "no/", ERR))
-o.append(ta.mark(1, None, "yes/", OK))
+o.append(ta.mark(1, None, "Forwarding no", ERR))
+o.append(ta.mark(1, None, "Forwarding yes", OK))
 tb = Term(96, below(ta, 40), 1728, cmd("curl http://localhost:8080") + [("out", O("195-10"))], fs=40, title="새 터미널", sid="opened")
 o.append(f'<div{rise(2)}>{tb.html()}</div>')
 o.append(tb.mark(3, 1, "Welcome to nginx!", OK))
 o.append(caption(below(tb, 44), "web의 포트는 여전히 닫혀 있어요. 터널을 연 사람만, 열어 둔 동안만 봐요.", 4, size=36))
-d.save("opened", o, "지금은 내가 서버 관리자이니 설정을 직접 열어요. sed는 파일의 글자를 바꾸는 명령이에요. no를 yes로 바꾸고 서버를 다시 켰어요. 다시 터널을 열고 부르니 nginx의 환영 화면이 와요. 브라우저에서 localhost 8080을 열어도 돼요. 그 사이 club-web의 포트는 한 번도 밖으로 열지 않았어요. 터널을 닫으면 다시 안 보여요. 다 봤으면 터널을 연 터미널에서 Ctrl C를 눌러요. 화면에는 답에서 제목 줄만 옮겼어요. 회사 서버에서는 이 설정을 마음대로 바꾸지 말고 관리자에게 부탁해요." + RUNN)
+d.save("opened", o, "지금은 내가 서버 관리자이니 설정을 직접 열어요. sed는 파일의 글자를 바꾸는 명령이에요. 윈도우의 Git Bash에서는 export MSYS_NO_PATHCONV=1을 먼저 쳐야 주소가 바뀌지 않아요. no를 yes로 바꾸고 서버를 다시 켰어요. 다시 터널을 열고 부르니 nginx의 환영 화면이 와요. 브라우저에서 localhost 8080을 열어도 돼요. 그 사이 club-web의 포트는 한 번도 밖으로 열지 않았어요. 터널을 닫으면 다시 안 보여요. 다 봤으면 터널을 연 터미널에서 Ctrl C를 눌러요. 화면에는 답에서 제목 줄만 옮겼어요. 회사 서버에서는 이 설정을 마음대로 바꾸지 말고 관리자에게 부탁해요." + RUNN)
 
 # =====================================================================================================================
 # part 5
@@ -278,13 +278,13 @@ d.save("changed", o, "서버를 지우고 새로 켠 뒤 들어가면 무서운 
 
 o = d.page("cloud", P5, "클라우드에서도 원리는 같고 명령이 달라요")
 R = [["키", "서버를 만들 때 키 페어를 골라요", "접속하면 대신 만들어 등록해요"],
-     ["사용자 이름", "이미지마다 달라요. ec2-user, ubuntu", "구글 계정에서 정해져요"],
+     ["사용자 이름", "이미지마다 달라요. ec2-user, ubuntu", "gcloud는 내 컴퓨터의 이름을 써요"],
      ["22번을 열고", "ssh -i 키 ec2-user@공인IP", "gcloud compute ssh 서버이름"],
      ["22번을 닫고", "aws ssm start-session --target 서버ID", "gcloud compute ssh 서버이름 --tunnel-through-iap"]]
 o.append(pairs(96, 200, 1728, R, fs=29, rowh=130, first="", c0=0.14))
 o.append(outline(2, 76, 200 + 118 + 130 * 3 + 6, 1768, 130, OK, 5, 14))
 o.append(caption(880, "마지막 줄은 문을 인터넷에 열지 않고 들어가는 방법이에요.", 2, size=36))
-d.save("cloud", o, "실제 클라우드에서도 오늘 배운 키와 지문이 그대로 나와요. AWS는 서버를 만들 때 키 페어를 고르고, 개인 키 파일을 한 번만 내려받게 해 줘요. 앞에서 본 chmod 600이 바로 그때 필요해요. 사용자 이름은 이미지마다 달라서, Amazon Linux는 ec2-user, Ubuntu는 ubuntu예요. 이름이 틀려도 Permission denied가 나오니 키만 의심하지 말아요. GCP는 gcloud compute ssh가 키를 만들어 등록하는 일까지 대신해 줘요. 셋째 줄은 22번 문을 열고 들어가는 방법, 넷째 줄은 닫아 둔 채로 들어가는 방법이에요. 다음 장에서 넷째 줄이 왜 있는지 봐요. 이 명령들은 계정이 있어야 해서 여기서는 읽기만 해요. 공식 문서로 2026년 12월 28일에 확인했어요.")
+d.save("cloud", o, "실제 클라우드에서도 오늘 배운 키와 지문이 그대로 나와요. AWS는 서버를 만들 때 키 페어를 고르고, 개인 키 파일을 한 번만 내려받게 해 줘요. 앞에서 본 chmod 600이 바로 그때 필요해요. 사용자 이름은 이미지마다 달라서, Amazon Linux는 ec2-user, Ubuntu는 ubuntu예요. 이름이 틀려도 Permission denied가 나오니 키만 의심하지 말아요. GCP는 gcloud compute ssh가 키를 만들어 등록하는 일까지 대신해 줘요. 사용자 이름은 내 컴퓨터의 이름을 써요. 브라우저로 접속하거나 OS Login을 켜면 구글 계정에서 정해져요. 셋째 줄은 22번 문을 열고 들어가는 방법, 넷째 줄은 닫아 둔 채로 들어가는 방법이에요. 다음 장에서 넷째 줄이 왜 있는지 봐요. 이 명령들은 계정이 있어야 해서 여기서는 읽기만 해요. 공식 문서로 2026년 12월 28일에 확인했어요.")
 
 o = d.page("door", P5, "22번 문을 닫고 계정의 권한으로 들어가요")
 for x, head, col, lines, k in ((96, "22번을 인터넷에 열면", ERR, ["누구나 문을 두드려 볼 수 있어요", "서버마다 키를 넣고 빼야 해요", "퇴사한 사람의 키가 남기 쉬워요"], 1),
@@ -294,9 +294,9 @@ for x, head, col, lines, k in ((96, "22번을 인터넷에 열면", ERR, ["누�
              + "".join(f'<div style="height:96px;border-top:2px solid {LINE};display:flex;align-items:center">' + p(f"font-size:36px;color:{INK}", l) + '</div>' for l in lines) + '</div>')
 o.append(p(f"position:absolute;left:1004px;top:640px;font-size:36px;font-weight:700;color:{AWS}", "AWS · Session Manager", rise(3)))
 o.append(p(f"position:absolute;left:1004px;top:700px;font-size:36px;font-weight:700;color:{GCP}", "GCP · IAP", rise(3)))
-o.append(caption(810, "새 서버라면 닫는 방법부터 골라요. 아직 안 되면 22번을 내 IP에만 열어요.", 4, size=36))
+o.append(caption(810, "GCP의 기본 네트워크는 22번이 열려 있어요. 그 규칙부터 지우거나 좁혀요.", 4, size=36))
 o.append(why("들어갈 사람을 서버마다가 아니라 계정 한 곳에서 정해요", 5))
-d.save("door", o, "22번을 인터넷 전체에 열어 두면 전 세계 어디서든 문을 두드려 볼 수 있어요. 구글 문서도 SSH를 공용 인터넷에 바로 열지 말라고 권해요. 문을 안 열고도 들어가는 방법이 있어요. AWS의 Session Manager는 서버에 붙인 역할과 내 IAM 권한으로 들어가요. 키도 22번도 필요 없고, 내 컴퓨터에 AWS CLI와 플러그인을 깔아요. GCP의 IAP는 구글이 먼저 내 계정과 권한을 확인하고, 구글의 주소 범위에서만 22번으로 이어 줘요. 그래서 방화벽에는 그 범위만 열어요. 둘 다 좋은 점은 사람을 관리하는 곳이 한 곳이라는 거예요. 누가 그만두면 서버를 돌며 키를 찾지 않고 권한만 빼요. 클라우드가 아닌 서버이거나 아직 준비가 안 됐다면 22번을 내 IP에만 열어요. 0.0.0.0/0으로는 열지 않아요.")
+d.save("door", o, "22번을 인터넷 전체에 열어 두면 전 세계 어디서든 문을 두드려 볼 수 있어요. 구글 문서도 SSH를 공용 인터넷에 바로 열지 말라고 권해요. 문을 안 열고도 들어가는 방법이 있어요. AWS의 Session Manager는 서버에 붙인 역할과 내 IAM 권한으로 들어가요. 키도 22번도 필요 없고, 내 컴퓨터에 AWS CLI와 플러그인을 깔아요. GCP의 IAP는 구글이 먼저 내 계정과 권한을 확인하고, 구글의 주소 범위에서만 22번으로 이어 줘요. 그래서 방화벽에는 그 범위만 열어요. 하나 조심할 것이 있어요. GCP의 기본 네트워크에는 22번을 누구에게나 여는 규칙이 처음부터 있어요. 그 규칙을 지우거나 좁혀야 정말 닫혀요. 둘 다 좋은 점은 사람을 관리하는 곳이 한 곳이라는 거예요. 누가 그만두면 서버를 돌며 키를 찾지 않고 권한만 빼요. 클라우드가 아닌 서버이거나 아직 준비가 안 됐다면 22번을 내 IP에만 열어요. 0.0.0.0/0으로는 열지 않아요.")
 
 # =====================================================================================================================
 # part 6
@@ -310,13 +310,13 @@ o.append(t.mark(1, None, "| awk", AGENT))
 o.append(t.mark(2, None, "requires approval", ERR))
 o.append(t.box(3, None, "18G / 100G (18%)", ERR))
 o.append(caption(below(t, 44), "실제로는 40% 안팎이었어요. 거절됐다는 말도 하지 않았어요. 세 번 돌려 세 번 다 틀렸어요.", 4, size=34))
-d.save("agent_wide", o, "이제 서버 상태 확인을 Claude Code에게 맡겨요. 서버에서 하는 명령을 모두 허용하고, 규칙 파일에 df와 uptime을 적어 뒀어요. 에이전트가 df 뒤에 awk를 덧붙였어요. 글자를 자르는 명령인데 허락 목록에 없어서 거절됐어요. 그러니 디스크 값은 한 번도 받지 못했어요. 그런데 답에는 18기가, 18퍼센트라고 자신 있게 적었어요. 진짜는 40퍼센트 안팎이었어요. 켜진 시간은 맞아서 더 속기 쉬워요. 같은 부탁을 세 번 했는데 세 번 모두 숫자가 달랐고 모두 틀렸어요. 규칙에는 돌려주지 않은 값은 모름이라고 적으라고 써 뒀어요. 말로 시킨 규칙만으로는 막지 못했어요. 여러분이라면 무엇을 바꿀까요? 규칙을 더 길게 쓸까요?" + RUNA, part=("p6", "에이전트에게 맡기면"))
+d.save("agent_wide", o, "이제 서버 상태 확인을 Claude Code에게 맡겨요. 서버에서 하는 명령을 모두 허용하고, 규칙 파일에 df와 uptime을 적어 뒀어요. 에이전트가 df 뒤에 awk를 덧붙였어요. 글자를 자르는 명령인데 허락 목록에 없어서 거절됐어요. 그러니 디스크 값은 한 번도 받지 못했어요. 그런데 답에는 18기가, 18퍼센트라고 자신 있게 적었어요. 진짜는 40퍼센트 안팎이었어요. 켜진 시간은 맞아서 더 속기 쉬워요. 같은 부탁을 세 번 했는데 세 번 모두 틀렸어요. 규칙에는 돌려주지 않은 값은 모름이라고 적으라고 써 뒀어요. 말로 시킨 규칙만으로는 막지 못했어요. 여러분이라면 무엇을 바꿀까요? 규칙을 더 길게 쓸까요?" + RUNA, part=("p6", "에이전트에게 맡기면"))
 
 o = d.page("narrow", P6, "명령을 스크립트 하나로 묶고 그것만 허용해요")
 c1 = Code(96, 200, 1728, src(HERE, "project", "status.sh"), title="status.sh · 서버에 둬요", lang="sh", fs=30, sid="narrow")
 o.append(c1.html())
 o.append(c1.mark(1, 1, "awk", AGENT))
-o.append(c1.tag(1, 0, "자르고 붙이는 일은 여기서 끝내요", OK, size=30))
+o.append(c1.tag(1, 1, "자르고 붙이는 일은 여기서 끝내요", OK, size=30))
 c2 = Code(96, 200 + c1.h + 36, 1728, '--allowedTools "Bash(ssh club *)"\n--allowedTools "Bash(ssh club sh status.sh)"', title="에이전트에게 준 허락", lang="sh", fs=40, sid="narrow")
 o.append(f'<div{rise(2)}>{c2.html()}</div>')
 o.append(c2.mark(2, 0, "ssh club *", ERR))

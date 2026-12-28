@@ -18,7 +18,7 @@ new() {
 }
 login lab test test
 export AWS_PROFILE=lab
-AMI=$(aws ec2 describe-images --filters "Name=name,Values=al2023-ami-2023*x86_64" --query "Images[0].ImageId" --output text)
+AMI=$(aws ec2 describe-images --owners amazon --filters "Name=name,Values=al2023-ami-2023*x86_64" --query "Images[0].ImageId" --output text)
 WEB=$(new club-web)
 OLD=$(new old-test)
 aws ec2 stop-instances --instance-ids "$OLD" > /dev/null

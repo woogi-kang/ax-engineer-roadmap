@@ -206,19 +206,21 @@ o.append(caption(800, "ECS Express Mode는 처음부터 오른쪽이에요. 그�
 d.save("min", o, "해결은 간단해요. 한 대를 늘 켜 두면 돼요. Cloud Run에서는 배포할 때 min-instances 1을 적어요. 대신 손님이 없어도 요금이 나가요. 그러니 어느 쪽이 맞는지는 서비스마다 달라요. 동아리 모집 페이지처럼 가끔 오는 곳이라면 첫 손님이 몇 초 기다리게 두고 요금을 아껴요. 결제 화면처럼 늦으면 손님이 떠나는 곳이라면 한 대를 켜 둬요. ECS Express Mode는 기본으로 한 대가 켜져 있으니 처음부터 오른쪽이에요. 이 차이가 12강 견적에서 금액으로 보여요.")
 
 # part 4 --------------------------------------------------------------------------------------------------------------
-GCMD = "gcloud run deploy cafe-api \\\n  --image asia-northeast3-docker.pkg.dev/프로젝트_ID/cafe/cafe-api:1 \\\n  --region asia-northeast3 \\\n  --allow-unauthenticated"
-o = d.page("gcloud", "4. 진짜 배포 명령", "Cloud Run은 이미지와 리전, 누가 부를지만 정해요")
+GCMD = "gcloud run deploy cafe-api \\\n  --image asia-northeast3-docker.pkg.dev/프로젝트_ID/cafe/cafe-api:1 \\\n  --region asia-northeast3 \\\n  --set-secrets DSN=cafe-dsn:1,SECRET_KEY=cafe-key:1 \\\n  --allow-unauthenticated"
+o = d.page("gcloud", "4. 진짜 배포 명령", "Cloud Run은 이미지, 리전, 비밀 값, 부를 사람을 정해요")
 c = Code(96, 200, 1728, GCMD, title="GCP Cloud Run", lang="sh", fs=40, sid="gcloud")
 o.append(c.html())
 o.append(c.mark(1, 1, "asia-northeast3-docker.pkg.dev/프로젝트_ID/cafe/cafe-api:1", ME))
 o.append(c.mark(2, 2, "asia-northeast3", NET))
-o.append(c.mark(3, 3, "--allow-unauthenticated", ERR))
-y = 200 + c.h + 50
+o.append(c.mark(3, 3, "--set-secrets", DATA))
+o.append(c.mark(4, 4, "--allow-unauthenticated", ERR))
+y = 200 + c.h + 44
 o.append(big(96, y, f'<span style="color:{ME}">이미지 주소</span> 리전 / 프로젝트 / 저장소 / 이름:버전', INK, 1, 38))
 o.append(big(96, y + 76, f'<span style="color:{NET}">리전</span> 서울. 손님과 가까운 곳이에요', INK, 2, 38))
-o.append(big(96, y + 152, f'<span style="color:{ERR}">누구나 부르기</span> 빼면 구글 계정의 권한이 있는 사람만 불러요', INK, 3, 38))
-o.append(caption(y + 252, "관리용 API라면 마지막 줄을 빼요.", 4, color=ERR, size=40))
-d.save("gcloud", o, "이제 진짜 배포 명령을 읽어요. 계정이 있어야 해서 오늘은 치지 않아요. gcloud run deploy 다음에 서비스 이름을 적고, 이미지 주소를 줘요. 주소는 리전, 프로젝트, 저장소, 이름과 버전 순서예요. 5강에서 이미지에 붙인 번호 1이 끝에 있어요. 리전은 서울이에요. 마지막 줄이 중요해요. allow-unauthenticated는 로그인하지 않은 사람도 부를 수 있게 열어요. 손님이 보는 서비스라면 필요하지만, 튜토리얼을 따라 붙여 넣다가 관리용 API까지 열어 버리는 일이 많아요. 빼면 구글 계정에 권한이 있는 사람만 부를 수 있어요." + DOCS, part=("p4", "진짜 배포 명령"))
+o.append(big(96, y + 152, f'<span style="color:{DATA}">비밀 값</span> 금고에서 꺼내 환경 변수로 넣어요. 없으면 5강의 이미지는 안 켜져요', INK, 3, 38))
+o.append(big(96, y + 228, f'<span style="color:{ERR}">누구나 부르기</span> 빼면 구글 계정의 권한이 있는 사람만 불러요', INK, 4, 38))
+o.append(caption(y + 318, "관리용 API라면 마지막 줄을 빼요.", 5, color=ERR, size=40))
+d.save("gcloud", o, "이제 진짜 배포 명령을 읽어요. 계정이 있어야 해서 오늘은 치지 않아요. gcloud run deploy 다음에 서비스 이름을 적고, 이미지 주소를 줘요. 주소는 리전, 프로젝트, 저장소, 이름과 버전 순서예요. 끝의 1은 저장소에 올릴 때 붙이는 버전 번호예요. 리전은 서울이에요. 그다음 줄은 비밀 값이에요. 5강의 이미지는 DSN과 SECRET_KEY가 없으면 켜지지 않게 만들었죠. 비밀 금고에 넣어 둔 값을 환경 변수로 넣어 줘요. 금고는 8강에서 배워요. 마지막 줄이 중요해요. allow-unauthenticated는 로그인하지 않은 사람도 부를 수 있게 열어요. 손님이 보는 서비스라면 필요하지만, 튜토리얼을 따라 붙여 넣다가 관리용 API까지 열어 버리는 일이 많아요. 빼면 구글 계정에 권한이 있는 사람만 부를 수 있어요." + DOCS, part=("p4", "진짜 배포 명령"))
 
 ACMD = """aws ecs create-express-gateway-service \\
   --service-name cafe-api \\
@@ -235,10 +237,11 @@ o.append(c.mark(2, 4, "--execution-role-arn", AWS))
 o.append(c.mark(2, 5, "--infrastructure-role-arn", AWS))
 o.append(c.mark(3, 6, "--health-check-path /", NET))
 y = 200 + c.h + 46
-o.append(big(96, y, f'<span style="color:{AWS}">역할 두 개</span> 이미지를 가져올 권한, 로드 밸런서를 만들 권한을 ECS에 빌려줘요', INK, 2, 36))
+o.append(big(96, y, f'<span style="color:{AWS}">역할 두 개</span> 이미지와 비밀 값을 가져올 권한, 로드 밸런서를 만들 권한을 ECS에 빌려줘요', INK, 2, 36))
 o.append(big(96, y + 78, f'<span style="color:{NET}">살아 있는지 묻는 주소</span> ECS가 여기를 불러서 200이 오면 살아 있다고 봐요', INK, 3, 36))
-o.append(caption(y + 186, "로그인해야 열리는 주소를 적으면, 멀쩡한 서버가 죽은 줄 알고 계속 다시 켜요.", 4, color=ERR, size=38))
-d.save("aws", o, "같은 일을 ECS Express Mode에서 하면 이래요. 길어 보이지만 이미지 주소와 이름은 방금과 같아요. 다른 것은 두 가지예요. 하나는 역할 두 개예요. 1강에서 AWS의 역할은 잠깐 빌려 쓰는 신분이라고 했죠. 첫째 역할은 저장소에서 이미지를 가져올 권한, 둘째 역할은 로드 밸런서를 만들 권한이에요. 내가 할 일을 ECS가 대신하니까 그 권한을 빌려주는 거예요. 다른 하나는 health check path예요. ECS는 정한 주소를 계속 불러 보고 200이 오면 살아 있다고 봐요. 여기에 로그인이 필요한 주소를 적으면 401이 돌아가고, ECS는 멀쩡한 서버를 죽었다고 생각해서 계속 다시 켜요. 배포가 안 끝날 때 자주 보는 까닭이에요." + DOCS)
+o.append(big(96, y + 156, f'<span style="color:{DATA}">비밀 값</span> primary-container의 중괄호 안에 secrets로 더 적어요', INK, 4, 36))
+o.append(caption(y + 256, "로그인해야 열리는 주소를 적으면, 멀쩡한 서버가 죽은 줄 알고 계속 다시 켜요.", 5, color=ERR, size=38))
+d.save("aws", o, "같은 일을 ECS Express Mode에서 하면 이래요. 길어 보이지만 이미지 주소와 이름은 방금과 같아요. 다른 것은 두 가지예요. 하나는 역할 두 개예요. 1강에서 AWS의 역할은 잠깐 빌려 쓰는 신분이라고 했죠. 첫째 역할은 저장소의 이미지와 금고의 비밀 값을 가져올 권한, 둘째 역할은 로드 밸런서를 만들 권한이에요. 내가 할 일을 ECS가 대신하니까 그 권한을 빌려주는 거예요. 다른 하나는 health check path예요. ECS는 정한 주소를 계속 불러 보고 200이 오면 살아 있다고 봐요. 여기에 로그인이 필요한 주소를 적으면 401이 돌아가고, ECS는 멀쩡한 서버를 죽었다고 생각해서 계속 다시 켜요. 배포가 안 끝날 때 자주 보는 까닭이에요. 비밀 값도 줘야 해요. 화면에는 길어서 뺐고, 교안의 명령에는 secrets까지 적혀 있어요. 비밀 값을 꺼낼 권한은 기본 정책에 없어서 첫째 역할에 직접 더해요." + DOCS)
 
 o = d.page("match", "4. 진짜 배포 명령", "길이는 달라도 정하는 것은 거의 같아요")
 M = [["이미지", '--primary-container', "--image"], ["앱이 듣는 포트", "containerPort", "PORT로 알려 줘요"], ["리전", "aws 프로필의 region", "--region"], ["누가 부를 수 있나", "앱이나 로드 밸런서에서", "--allow-unauthenticated"],
@@ -318,9 +321,9 @@ o.append(caption(880, "세 번 모두 16번 줄은 짚었지만, count까지 줄
 d.save("check", o, "첫 문장은 세 대로 늘린 화면이 반박해요. 302a의 파일은 5인데 02d4의 파일은 2였어요. 같은 파일이라면 숫자가 같았겠죠. 둘째 문장은 다시 켠 화면이 반박해요. 메모리도 1로 돌아갔어요. 정답은 15번 줄의 count와 16번 줄의 saved, 두 개예요. 세 번 돌렸을 때 16번 줄은 세 번 모두 짚었지만, count까지 줄 번호로 짚은 것은 한 번이었어요. 그러니 에이전트의 점검은 볼 곳을 좁혀 주는 데까지만 써요. 맞는지는 scale app=3으로 직접 돌려서 확인해요. 명령 한 줄이면 되는 확인이에요.")
 
 # wrap ----------------------------------------------------------------------------------------------------------------
-d.trouble([["Container failed to start", "앱이 PORT나 0.0.0.0에서 안 들어요", "5강의 fastapi run과 PORT를 봐요"], ["exec format error", "이미지의 CPU 종류가 달라요", "--platform linux/amd64로 다시 만들어요"],
+d.trouble([["Container failed to start", "PORT에서 안 듣거나 비밀 값이 없어요", "기록을 보고 PORT와 환경 변수를 봐요"], ["exec format error", "이미지의 CPU 종류가 달라요", "--platform linux/amd64로 다시 만들어요"],
            ["켜졌다 꺼지기를 되풀이해요", "묻는 주소가 200을 안 줘요", "로그인 없이 답하는 주소로 바꿔요"], ["새로고침하면 로그인이 풀려요", "로그인이 한 서버의 메모리에 있어요", "토큰이나 데이터베이스로 옮겨요"]],
-          "배포에서 가장 많이 만나는 네 가지예요. 첫 줄은 Cloud Run이 컨테이너를 켰는데 정한 포트에서 답이 없을 때 나와요. 5강의 두 가지를 다시 봐요. 둘째 줄은 Apple 칩 Mac에서 만든 이미지를 그대로 올렸을 때예요. 셋째 줄은 health check 주소를 의심해요. 넷째 줄은 오늘 내내 본 문제예요. 한 대일 때는 안 보이다가 서버가 늘어나는 날 나타나요.",
+          "배포에서 가장 많이 만나는 네 가지예요. 첫 줄은 Cloud Run이 컨테이너를 켰는데 정한 포트에서 답이 없을 때 나와요. 까닭은 두 가지예요. 정한 포트에서 안 듣거나, DSN 같은 값을 안 줘서 앱이 켜지다 멈춘 거예요. 기록을 열면 어느 쪽인지 나와요. 둘째 줄은 Apple 칩 Mac에서 만든 이미지를 그대로 올렸을 때예요. 셋째 줄은 health check 주소를 의심해요. 넷째 줄은 오늘 내내 본 문제예요. 한 대일 때는 안 보이다가 서버가 늘어나는 날 나타나요.",
           cols=(("메시지·증상", 600), ("원인", 560), ("해결", 568)), fs=30, rowh=140)
 d.recap([("여러 대로 늘려 볼 때", "--scale", "docker compose up -d --scale app=3", ME), ("값을 둘 곳을 정할 때", "서버 밖", "데이터베이스, 객체 저장소, 토큰", DATA), ("첫 답이 늦을 때", "한 대 켜 두기", "gcloud run deploy … --min-instances 1", GCP),
          ("손님이 가끔 올 때", "Cloud Run", "gcloud run deploy 이름 --image 이미지", GCP), ("회사가 AWS를 쓸 때", "ECS Express Mode", "aws ecs create-express-gateway-service", AWS), ("배포하기 전에", "읽기만 하는 점검", "claude -p … --tools Read", AGENT)],

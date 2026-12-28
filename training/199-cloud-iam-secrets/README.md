@@ -293,8 +293,8 @@ bash tools/demo.sh
 
 - 1~4절의 출력을 `tools/out/199-NN.txt`에 다시 받아요. 1분 안에 끝나요.
 - 2026-12-28에 AWS CLI 2.44.8과 Moto 5.2.7 개발판으로 받았어요. Moto의 권한 검사는 `/moto-api/reset-auth`로 켜요.
-- Moto가 진짜와 다른 점: 비밀 값의 `Resource`를 이름까지 검사하지 않아요. `update-access-key --status Inactive`로 멈춘 키도 계속 통과시켜서, 4절은 멈추기 대신 지우기로 만들었어요. 진짜 AWS에서는 먼저 멈춰 보고 문제가 없으면 지우는 편이 안전해요.
-- 5절 출력은 `old/2024-form.csv`를 지우게 한 세 번 가운데 첫 번째이고 `tools/out/199-agent.txt`에 있어요. 지우지 못하고 지웠다고 답한 실행은 `199-agent-false.txt`예요. 덱은 `python3 tools/gen.py slides`로 만들어요.
+- Moto가 진짜와 다른 점: 비밀 값의 `Resource`를 이름으로 좁히면 맞는 이름이어도 거절해요. 그래서 `*`로 뒀어요. `update-access-key --status Inactive`로 멈춘 키도 계속 통과시켜서, 4절은 멈추기 대신 지우기로 만들었어요. 진짜 AWS에서는 먼저 멈춰 보고 문제가 없으면 지우는 편이 안전해요.
+- 5절 출력은 `old/2024-form.csv`를 지우게 한 세 번 가운데 첫 번째이고 `tools/out/199-agent.txt`에, 세 번 모두의 기록은 `199-agent-runs.txt`에 있어요. 지우지 못하고 지웠다고 답한 실행은 `199-agent-false.txt`예요. 덱은 `python3 tools/gen.py slides`로 만들어요.
 - 문서로 확인한 곳(2026-12-28): [GCP IAM 개요](https://docs.cloud.google.com/iam/docs/overview). `gcloud` 명령은 여기서 돌려 보지 않았어요.
 - 문제 해결 표의 아래 두 줄은 재현하지 않은 표준 문구예요.
 - 강사 계정에서 찍을 화면: IAM 사용자와 정책 편집, EC2나 ECS에 역할 붙이기, GCP의 IAM 화면과 서비스 계정, 두 비밀 금고의 화면.

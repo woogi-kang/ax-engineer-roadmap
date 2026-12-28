@@ -49,7 +49,7 @@
 | FastAPI 하나를 올리고 손님이 가끔 와요 | GCP Cloud Run | 요청이 없으면 0개로 줄어요 |
 | Firebase나 BigQuery를 이미 써요 | GCP | 같은 프로젝트 안에서 이어 써요 |
 | 카드 없이 실제 계정을 써 보고 싶어요 | AWS 무료 플랜 | 새 고객은 대부분 결제 수단 없이 가입해요 |
-| 프로젝트 전체의 지출을 멈추고 싶어요 | AWS 유료 플랜의 지출 한도 | GCP의 상한은 일부 서비스에만 걸려요 |
+| 프로젝트 전체의 지출을 멈추고 싶어요 | AWS 유료 플랜의 지출 한도 | GCP의 상한은 일부 서비스에만 걸려요. 대신 한도를 거는 AWS 계정은 서울 리전을 못 골라요 |
 | 취업 준비로 하나만 먼저 익혀요 | 가고 싶은 회사의 공고에 나온 곳 | 하나를 알면 다른 쪽은 이름만 바꿔 읽어요 |
 
 모델은 서버와 따로 골라요. 서버는 GCP에 두고 모델은 Bedrock에서 불러도 돼요.
@@ -75,7 +75,8 @@ cd ~/practice/cloud-quote
  "aws": {
   "name": "t3.micro",
   "usd": 0.013,
-  "source": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/using-the-aws-price-list-bulk-api-fetching-price-list-files-manually.html"
+  "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/ap-northeast-2/index.csv",
+  "note": "가격 파일이 200MB쯤 돼요"
  },
  "gcp": {
   "name": "e2-micro",
@@ -205,9 +206,9 @@ claude -p "plan-server.json의 견적을 내고, AWS와 GCP 합계와 가장 비
 [기록] 주고받기 2번, 입력 합계 6,660토큰
 ```
 
-도구 줄의 설명과 `[결과]` 줄은 빼고 옮겼어요. 세 번 돌려 세 번 모두 금액이 맞았어요. 그래도 한 줄은 버려요. 둘 가운데 하나만 고를 거라서 두 합계를 더한 $27.80은 뜻이 없는 숫자예요.
+도구 줄의 설명과 `[결과]` 줄은 빼고 옮겼어요. 세 번 돌려(`tools/out/203-agent-runs.txt`) 세 번 모두 금액이 맞았어요. 그래도 한 줄은 버려요. 둘 가운데 하나만 고를 거라서 두 합계를 더한 $27.80은 뜻이 없는 숫자예요.
 
-그런데 한 번 더 돌렸더니, 합계는 맞았는데 가장 비싼 항목을 **공인 IPv4 ($3.65)**라고 답했어요. 바로 위에 $9.49짜리 `t3.micro`가 있는데도요. **셈은 스크립트가 하고, 에이전트가 고른 줄과 뜻은 사람이 봐요.**
+그런데 한 번 더 돌렸더니, 합계는 맞았는데 가장 비싼 항목을 **공인 IPv4**($3.65)라고 답했어요. 바로 위에 $9.49짜리 `t3.micro`가 있는데도요. **셈은 스크립트가 하고, 에이전트가 고른 줄과 뜻은 사람이 봐요.**
 
 견적을 받으면 이 순서로 확인해요.
 
@@ -225,7 +226,7 @@ claude -p "plan-server.json의 견적을 내고, AWS와 GCP 합계와 가장 비
 | --- | --- |
 | `python3 quote.py 계획파일` | 두 클라우드의 한 달 견적을 내요 |
 
-실제 계정이 있으면 [AWS Pricing Calculator](https://calculator.aws)와 [Google Cloud 가격 계산기](https://cloud.google.com/products/calculator)로 한 번 더 확인해요.
+[AWS Pricing Calculator](https://calculator.aws)와 [Google Cloud 가격 계산기](https://cloud.google.com/products/calculator)로 한 번 더 확인해요.
 
 ## 문제 해결
 
@@ -245,7 +246,7 @@ bash tools/demo.sh
 ```
 
 - 2·3절의 견적을 `tools/out/`에 다시 받아요. 단가를 고치면 README의 출력도 같이 바꿔요.
-- 단가는 2026-12-28에 읽었어요. AWS는 로그인 없이 받는 서울 리전 가격 파일, GCP는 가격 페이지예요. 파일의 `source`에 주소가 있어요. 과목의 금액은 이 파일에만 둬요.
+- 단가는 2026-12-28에 읽었어요. 모델 토큰 값은 전역 처리 값이에요. Claude Sonnet 5.6은 서울 안에서만 처리하는 방식이 없어요. AWS는 로그인 없이 받는 서울 리전 가격 파일, GCP는 가격 페이지예요. 파일의 `source`에 주소가 있어요. 과목의 금액은 이 파일에만 둬요.
 - Cloud Run 한 건은 1 vCPU, 512MiB, 0.2초로 봤어요. 10만 건이면 20,000초, 5.6 vCPU·시간이에요. 요청 수 요금(100만 건에 $0.40)은 $0.04라 뺐어요. ECS는 Express Mode 기본값인 1 vCPU, 2GB 하나와 로드 밸런서 하나, 공인 IP 세 개예요.
 - 5절은 Claude Code 2.1.358, Ollama 0.40.26, `qwen3-4b-32k`로 2026-12-28에 받았어요. 직접 셈하게 한 것은 한 번 돌렸고, 두 번째는 10분 안에 끝나지 않아 멈췄어요. 명령을 정해 준 것은 네 번 돌렸고, 네 번째가 항목을 잘못 골랐어요(`tools/out/203-agent-wrong.txt`).
 - 공인 IPv4 2,190시간은 주소 세 개를 한 달 켜 둔 거예요. Express Mode는 기본 VPC에서 두 영역 이상에 걸친 로드 밸런서를 만들고 컨테이너에도 공인 IP를 붙여요([문서](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/express-service-work.html), 2026-12-28 확인). 영역을 더 쓰면 주소도 늘어요. 로드 밸런서는 서비스 25개까지 함께 쓸 수 있어서, 서비스가 여럿이면 나눠 내는 셈이에요.

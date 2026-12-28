@@ -94,10 +94,10 @@ export AWS_PROFILE=lab
 
 ### 2. 서버 켜기
 
-운영체제 이미지를 찾아요. `al2023`은 Amazon Linux 2023이에요. 표 맨 위의 제목 칸은 빼고 옮겼어요.
+운영체제 이미지를 찾아요. `al2023`은 Amazon Linux 2023이에요. `--owners amazon`은 아마존이 올린 것만 보여 줘요. 빼면 누구나 올린 비슷한 이름의 이미지가 섞일 수 있어요. 표 맨 위의 제목 칸은 빼고 옮겼어요.
 
 ```bash
-aws ec2 describe-images --filters 'Name=name,Values=al2023-ami-2023*x86_64' --query 'Images[].[ImageId,Name]' --output table
+aws ec2 describe-images --owners amazon --filters 'Name=name,Values=al2023-ami-2023*x86_64' --query 'Images[].[ImageId,Name]' --output table
 ```
 
 ```
@@ -246,7 +246,7 @@ claude -p "서버 목록과 공인 IP 목록을 조회해서, 꺼진 서버의 �
 [기록] 주고받기 3번, 입력 합계 6,862토큰
 ```
 
-세 번 돌려 세 번 모두 맞았어요. 쓸 명령을 적지 않고 부탁했을 때는 명령을 한 번도 치지 않고 치는 방법만 설명했어요. 답이 맞는지는 사람이 같은 명령을 쳐서 확인하고, 지우는 명령도 사람이 쳐요.
+세 번 돌려 세 번 모두 맞았어요(`tools/out/194-20-agent-runs.txt`). 쓸 명령을 적지 않고 부탁했을 때는 명령을 한 번도 치지 않고 치는 방법만 설명했어요. 답이 맞는지는 사람이 같은 명령을 쳐서 확인하고, 지우는 명령도 사람이 쳐요.
 
 다 했으면 흉내 AWS를 꺼요. 안에 만든 것도 모두 사라져요.
 
@@ -261,8 +261,10 @@ docker compose down
 | `aws ec2 run-instances --image-id … --instance-type …` | 서버를 켜요 |
 | `aws ec2 describe-instances` | 서버 목록과 상태를 봐요 |
 | `aws ec2 authorize-security-group-ingress` | 방화벽에 들어오는 규칙을 더해요 |
-| `aws ec2 allocate-address`, `release-address` | 고정 IP를 빌리고 돌려줘요 |
-| `aws ec2 stop-instances`, `terminate-instances` | 끄고, 지워요 |
+| `aws ec2 allocate-address` | 고정 IP를 빌려요 |
+| `aws ec2 release-address --allocation-id …` | 고정 IP를 돌려줘요 |
+| `aws ec2 stop-instances --instance-ids …` | 서버를 꺼요 |
+| `aws ec2 terminate-instances --instance-ids …` | 서버를 지워요 |
 
 ## 문제 해결
 

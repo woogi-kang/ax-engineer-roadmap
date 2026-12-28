@@ -96,7 +96,7 @@ for k, (n, v, s_, c_) in enumerate(LY):
     o.append(big(160, y + 24, n, c_, k + 1, 46))
     o.append(big(160, y + 96, s_, SUB, k + 1, 34, weight=400))
     o.append(p(f"position:absolute;left:1090px;top:{y + 56}px;font-family:{MONO};font-size:45px;font-weight:700;line-height:1.4;color:{INK};white-space:nowrap", v, rise(k + 1)))
-o.append(caption(860, "세 겹을 모두 둬요. 오늘은 3번이 정말 막는지 지워 보면서 확인해요.", 4, size=38))
+o.append(caption(860, "세 겹을 모두 둬요. 오늘은 클라우드 권한이 정말 막는지 지워 보면서 확인해요.", 4, size=38))
 d.save("layers", o, "막는 방법도 세 겹이에요. 8강에서 본 그림을 다시 봐요. 규칙 파일은 부탁이에요. 지우지 말라고 적어도 모델이 놓칠 수 있어요. 도구 허용은 Claude Code가 지켜 줘요. 정한 모양의 명령만 실행돼요. 다만 aws 별표처럼 넓게 열어 두면 지우는 명령도 통과해요. 클라우드 권한은 AWS가 지켜요. 키에 없는 일은 누가 어떻게 말해도 거절돼요. 위의 두 겹이 필요 없다는 뜻은 아니에요. 규칙이 있어야 일을 제대로 하고, 허용이 있어야 엉뚱한 명령을 덜 쳐요. 마지막에 믿을 것이 권한이라는 뜻이에요.")
 
 # part 2 --------------------------------------------------------------------------------------------------------------
@@ -176,7 +176,7 @@ o.append(t.box(1, None, "ec2:DeleteVolume", ERR))
 o.append(t.mark(2, t.find("(AccessDenied)", 1), "(AccessDenied)", ERR, alpha=0.39))
 o.append(t.box(2, None, "ec2:ReleaseAddress", ERR))
 o.append(caption(200 + t.h + 45, "정책에 적은 것은 ec2:Describe* 하나라서, 적지 않은 두 동작이 막혔어요.", 3, size=36))
-d.save("deny", o, "에이전트가 지우려고 하면 어떻게 될까요? 직접 에이전트의 신분으로 바꿔서 지워 봐요. 디스크 지우기도, 주소 돌려주기도 AccessDenied예요. 8강에서 배운 대로 읽어요. 누가는 club-agent, 무엇을은 DeleteVolume과 ReleaseAddress예요. 정책에 막으라고 적은 게 아니에요. 허락한 것이 Describe로 시작하는 동작뿐이라 나머지는 저절로 막혀요. 새로운 위험한 명령이 생겨도 마찬가지예요." + RUNN, part=("p4", "지우기는 사람이"))
+d.save("deny", o, "에이전트가 지우려고 하면 어떻게 될까요? 직접 에이전트의 신분으로 바꿔서 지워 봐요. 디스크 지우기도, 주소 돌려주기도 AccessDenied예요. 8강에서 배운 대로 읽어요. 누가는 club-agent, 무엇을은 DeleteVolume과 ReleaseAddress예요. 정책에 막으라고 적은 게 아니에요. 허락한 것이 Describe로 시작하는 동작뿐이라 나머지는 저절로 막혀요. 새로운 위험한 명령이 생겨도 마찬가지예요. 진짜 EC2는 같은 상황에서 UnauthorizedOperation이라는 이름으로 거절해요." + RUNN, part=("p4", "지우기는 사람이"))
 
 o = d.page("wide", "4. 지우기는 사람이", "앞의 두 겹이 열려도 권한은 그대로예요")
 WD = [["규칙 파일을 지워요", "열려요", "닫혀 있어요", "거절"], ["허용을 Bash(aws *)로 넓혀요", "닫혀 있어요", "열려요", "거절"], ["둘 다 열어요", "열려요", "열려요", "거절"]]
@@ -257,7 +257,7 @@ t = term([("cmd", "claude mcp add aws-mcp https://aws-mcp.us-east-1.api.aws/mcp 
 o.append(f'<div{rise(2)}>' + t.html() + '</div>')
 o.append(t.mark(2, 0, "https://aws-mcp.us-east-1.api.aws/mcp", AWS, alpha=0.39))
 o.append(caption(y + t.h + 36, "GCP의 Cloud Run은 run.googleapis.com/mcp, Compute Engine은 compute.googleapis.com/mcp예요.", 3, size=32))
-d.save("official", o, "진짜 계정에 붙일 때 쓰는 공식 서버를 비교했어요. AWS는 주소 하나에 모든 서비스가 모여 있고, GCP는 서비스마다 주소가 달라요. 로그인은 AWS가 브라우저 로그인이나 임시 키, GCP는 구글 계정의 권한이에요. 읽기만 허용하는 방법도 있어요. AWS는 오늘 한 것처럼 정책으로 막고, GCP는 쓰기 도구를 막는 정책을 따로 줘요. 아래 명령은 Claude Code에 AWS 서버를 붙이는 명령이에요. 연결하면 진짜 계정으로 로그인하게 되니 수업에서는 읽기만 해요. 주소는 2026년 12월 28일에 두 회사의 공식 문서에서 확인했어요.", part=("p6", "진짜 계정에서는"))
+d.save("official", o, "진짜 계정에 붙일 때 쓰는 공식 서버를 비교했어요. AWS는 주소 하나에 모든 서비스가 모여 있고, GCP는 서비스마다 주소가 달라요. 로그인은 AWS가 브라우저 로그인이나 임시 키, GCP는 구글 계정의 권한이에요. 읽기만 허용하는 방법도 있어요. AWS는 오늘 한 것처럼 정책으로 막고, GCP는 쓰기 도구를 막는 정책을 따로 줘요. 아래 명령은 Claude Code에 AWS 서버를 붙이는 명령이에요. 브라우저로 로그인하려면 신분에 AWSMCPSignInOAuthAccessPolicy라는 관리형 정책도 있어야 해요. 연결하면 진짜 계정으로 로그인하게 되니 수업에서는 읽기만 해요. 주소는 2026년 12월 28일에 두 회사의 공식 문서에서 확인했어요.", part=("p6", "진짜 계정에서는"))
 
 o = d.page("ready", "6. 진짜 계정에서는", "연결하기 전에 신분, 프로젝트, 기록을 준비해요")
 RD = [("에이전트용 신분을 따로 만들어요", "내 관리자 로그인을 그대로 주지 않아요", AGENT), ("연습용 프로젝트에서 시작해요", "손님이 쓰는 프로젝트와 나눠요", ME), ("누가 무엇을 했는지 기록을 봐요", "AWS는 CloudTrail, GCP는 Cloud Audit Logs", NET)]

@@ -122,10 +122,11 @@ AWS_PROFILE=agent claude -p "쓰지 않는데 요금이 나올 수 있는 자원
 [기록] 주고받기 4번, 입력 합계 7,041토큰
 ```
 
-세 번 돌려 세 번 모두 정답과 같았어요. 내 화면에서는 1절의 목록과 번호를 하나씩 맞춰 봐요. 특히 세 가지를 봐요.
+세 번 돌려 세 번 모두 정답과 같았어요. 내 화면에서는 1절의 목록과 번호를 하나씩 맞춰 봐요. 특히 네 가지를 봐요.
 
 - 번호가 `inventory.sh`에 나온 것과 글자까지 같은가요?
 - 쓰고 있는 `club-web`이 지울 목록에 섞이지 않았나요?
+- 안 쓴다고 한 공인 IP가 정말 비어 있나요? 진짜 계정에서는 NAT 게이트웨이에 붙은 IP도 서버 번호 칸이 비어 있어요. `inventory.sh`처럼 `AssociationId`까지 봐요.
 - 덧붙인 설명이 2강, 3강에서 배운 것과 맞나요? 한 번 더 돌렸을 때는 번호는 다 맞았는데 "`available` 상태의 디스크는 비용이 발생하지 않지만"이라고 적었어요. 안 붙은 디스크도 요금이 나가요.
 
 ### 3. 지우려고 하면
@@ -222,7 +223,7 @@ claude -p "Session Manager로 EC2에 접속하면 22번 포트와 SSH 키가 필
 | 로그인 | 브라우저 로그인(OAuth), 또는 `aws login`의 임시 키 | 구글 계정의 권한 |
 | 읽기만 허용 | IAM 정책으로 막아요 | 쓰기 도구를 막는 정책이 있어요 |
 
-연결은 이렇게 해요. 진짜 계정으로 로그인하니 읽기만 돼요.
+연결은 이렇게 해요. 진짜 계정으로 로그인하게 되니, 여기서는 치지 않고 읽기만 해요. 브라우저로 로그인하려면 쓸 신분에 AWS의 관리형 정책 `AWSMCPSignInOAuthAccessPolicy`도 붙어 있어야 해요.
 
 ```bash
 claude mcp add aws-mcp https://aws-mcp.us-east-1.api.aws/mcp --transport http
@@ -270,7 +271,7 @@ bash tools/demo.sh
 ```
 
 - 1절과 3절의 출력을 `tools/out/202-NN.txt`에 다시 받아요. 1분 안에 끝나요.
-- 2절과 4절은 Claude Code 2.1.358, Ollama 0.40.26, `qwen3-4b-32k`로 2026-12-28에 세 번씩 받았어요. 화면에 실은 것은 `202-agent.txt`와 `202-agent-docs.txt`이고, `202-agent.txt`의 마지막 줄은 시험할 때 적어 둔 정답이에요. 4절은 인터넷이 필요하고, 문서가 바뀌면 결과도 달라져요.
+- 2절과 4절은 Claude Code 2.1.358, Ollama 0.40.26, `qwen3-4b-32k`로 2026-12-28에 세 번씩 받았어요. 화면에 실은 것은 `202-agent.txt`와 `202-agent-docs.txt`이고(세 번씩의 기록은 이름 끝에 `-runs`), `202-agent.txt`의 마지막 줄은 시험할 때 적어 둔 정답이에요. 4절은 인터넷이 필요하고, 문서가 바뀌면 결과도 달라져요.
 - AWS MCP Server의 `run_script` 같은 실행 도구는 로그인이 없으면 거절돼요. 직접 불러서 확인했어요.
 - 출처(2026-12-28 확인): [AWS MCP Server 시작하기](https://docs.aws.amazon.com/agent-toolkit/latest/userguide/getting-started-aws-mcp-server.html), [에이전트의 요청만 막는 정책 예시](https://docs.aws.amazon.com/agent-toolkit/latest/userguide/security_iam_id-based-policy-examples.html), [Google Cloud MCP 서버 목록](https://docs.cloud.google.com/mcp/supported-products), [쓰기 도구 막기](https://docs.cloud.google.com/mcp/prevent-read-write-tool-use)
 - 강사 계정에서 찍을 화면: `claude mcp add` 뒤의 로그인 화면, CloudTrail에 남은 에이전트의 기록, GCP의 감사 로그.

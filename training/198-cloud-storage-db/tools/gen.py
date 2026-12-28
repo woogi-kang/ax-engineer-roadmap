@@ -309,7 +309,7 @@ o = d.page("agent_check", "6. 같은 일을 에이전트에게", "사람은 파�
 t = term([("cmd", "aws s3 ls s3://club-files --recursive"), ("out", O("01").split("\n")[-1])], max_h=230, hi=50, sid="agent_check")
 o.append(t.html())
 o.append(t.mark(1, 1, "photos/poster.txt", OK))
-o.append(caption(200 + t.h + 40, "1. 정말 올라갔나요? 목록에서 봐요.", 1, color=OK, size=36))
+o.append(caption(200 + t.h + 40, "1. 정말 올라갔나요? 목록에서 봐요. 이 목록은 1절에서 받은 화면이에요.", 1, color=OK, size=36))
 y = 200 + t.h + 120
 o.append(caption(y, "2. 기한이 맞나요? 주소에서 X-Amz-Expires=600을 찾아요.", 2, color=OK, size=36))
 y += 100

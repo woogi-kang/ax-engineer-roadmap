@@ -308,7 +308,7 @@ o.append(t.mark(1, None, "PORT=8080", GCP))
 o.append(t.mark(2, None, "http://0.0.0.0:8080", GCP))
 o.append(t.mark(3, t.find("9000/"), "9000", ME))
 o.append(caption(below(t, 50), "Cloud Run이 이렇게 알려 줘요. fastapi run은 이 값을 스스로 읽어요.", 4, size=38))
-o.append(note(96, below(t, 50) + 86, 1700, "포트를 코드에 8000으로 박아 두면 Cloud Run에서 켜지지 않아요.", SUB, 34, rise(4)))
+o.append(note(96, below(t, 50) + 86, 1700, "포트를 코드에 8000으로 박아 두면 Cloud Run의 기본 설정으로는 켜지지 않아요.", SUB, 34, rise(4)))
 d.save("port", o, "올리기 전에 볼 것이 세 가지 있어요. 첫째는 포트예요. Cloud Run은 컨테이너에게 몇 번에서 들을지를 PORT라는 환경 변수로 알려 줘요. 우리가 정하는 게 아니라 받아 쓰는 거예요. 내 컴퓨터에서 흉내 내 봤어요. PORT를 8080으로 줬더니 서버가 8080번에서 들어요. 코드는 고치지 않았어요. fastapi run이 이 변수를 읽어 주기 때문이에요. 바깥 포트는 9000으로 줬어요. p 옵션은 앞이 내 컴퓨터, 뒤가 컨테이너예요. 이 순서를 헷갈리는 사람이 많으니 한 번 더 짚어요." + RUNN, part=("p5", "올리기 전에"))
 
 o = d.page("arch", P5, "이미지는 만든 컴퓨터의 CPU에 맞춰져요")
@@ -333,9 +333,9 @@ o.append(label(628, Y + 60, "docker push", ME, 2, size=28))
 o.append(label(1292, Y + 60, "가져가기", NET, 3, size=28, mono=False))
 o.append(p(f"position:absolute;left:96px;top:610px;font-size:46px;font-weight:700;color:{AWS}", "AWS · ECR", rise(4)))
 o.append(p(f"position:absolute;left:760px;top:610px;font-size:46px;font-weight:700;color:{GCP}", "GCP · Artifact Registry", rise(4)))
-o.append(caption(740, "이름만 다르고 올리는 명령은 같아요. 올리는 것은 6강에서 해요.", 4, size=38))
+o.append(caption(740, "이름만 다르고 올리는 명령은 같아요. 명령은 6강에서 읽어 봐요.", 4, size=38))
 o.append(why("서버마다 파일을 보내지 않고 이름 하나로 같은 이미지를 켜요", 5))
-d.save("registry", o, "셋째는 이미지를 두는 곳이에요. 지금 이미지는 내 컴퓨터에만 있어요. 클라우드가 가져가려면 중간에 저장소가 필요해요. 코드를 GitHub에 올리는 것과 같은 자리예요. AWS에서는 ECR, GCP에서는 Artifact Registry라고 불러요. 하는 일은 같고 올리는 명령도 docker push로 같아요. 여기서 .dockerignore를 왜 먼저 했는지 다시 떠올려요. 저장소에 올린 이미지는 권한이 있는 사람이 모두 받을 수 있어요. 올리기 전에 안에 무엇이 들었는지 보는 습관이 여기서 값을 해요. 실제로 올리는 것은 다음 강의예요.")
+d.save("registry", o, "셋째는 이미지를 두는 곳이에요. 지금 이미지는 내 컴퓨터에만 있어요. 클라우드가 가져가려면 중간에 저장소가 필요해요. 코드를 GitHub에 올리는 것과 같은 자리예요. AWS에서는 ECR, GCP에서는 Artifact Registry라고 불러요. 하는 일은 같고 올리는 명령도 docker push로 같아요. 여기서 .dockerignore를 왜 먼저 했는지 다시 떠올려요. 저장소에 올린 이미지는 권한이 있는 사람이 모두 받을 수 있어요. 올리기 전에 안에 무엇이 들었는지 보는 습관이 여기서 값을 해요. 올리는 명령은 다음 강의에서 읽어 봐요.")
 
 # =====================================================================================================================
 # part 6
@@ -388,8 +388,8 @@ d.recap([("앱을 묶을 때", "docker build", "docker build -t cafe-api .", DAT
          ("값을 켤 때 줄 때", "env_file", "docker run --env-file api.env", ME),
          ("다시 만들기가 느릴 때", "목록 먼저 COPY", "COPY pyproject.toml uv.lock .", OK),
          ("Mac에서 올릴 때", "--platform", "docker build --platform linux/amd64 …", GCP)],
-        "다음 강의에서는 이 이미지를 Cloud Run과 ECS에 올리고, 여러 개로 늘려요.",
-        "오늘 쓴 것을 언제 쓰는지로 봐요. 이미지에는 어디서나 같아야 하는 것만 넣고, 달라지는 값은 켤 때 줘요. 이 한 가지를 지키면 같은 이미지를 내 컴퓨터, 동료의 컴퓨터, 클라우드에서 켤 수 있어요. 다음 강의에서는 이 이미지를 클라우드에 올려요. 그런데 컨테이너를 여러 개로 늘리면 메모리에 적어 둔 값이 서로 달라지는 일이 생겨요. 그 문제부터 봐요. 끝나면 docker rm과 docker compose down으로 지워요.")
+        "다음 강의에서는 서버를 여러 개로 늘려 보고, Cloud Run과 ECS의 배포 명령을 읽어요.",
+        "오늘 쓴 것을 언제 쓰는지로 봐요. 이미지에는 어디서나 같아야 하는 것만 넣고, 달라지는 값은 켤 때 줘요. 이 한 가지를 지키면 같은 이미지를 내 컴퓨터, 동료의 컴퓨터, 클라우드에서 켤 수 있어요. 다음 강의에서는 클라우드에 올리는 명령을 읽어요. 그런데 컨테이너를 여러 개로 늘리면 메모리에 적어 둔 값이 서로 달라지는 일이 생겨요. 그 문제부터 봐요. 끝나면 docker rm과 docker compose down으로 지워요.")
 d.cheatsheet("Dockerfile과 이미지 명령",
              ("Dockerfile", DATA, [("FROM", "시작할 이미지"), ("WORKDIR", "이미지 안의 작업 폴더"), ("COPY 내것 이미지것", "만들 때 파일을 넣어요"), ("RUN", "만들 때 실행하고 결과를 남겨요"),
                                    ("CMD", "켤 때 실행할 명령"), (".dockerignore", "넣지 않을 파일 목록")]),

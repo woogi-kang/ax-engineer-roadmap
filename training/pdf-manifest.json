@@ -594,39 +594,39 @@
     "htmlSha256": "3e5482d3621c087127f53c64c27185516ec827d4059130d6e5dbfed1a632148e"
   },
   "192-cloud-intro/cloud-intro-slides.pdf": {
-    "htmlSha256": "b7d1993e10af9d28e628e0ba720a85d1f52b1f8f631818f03ad0a77a0413fcd3"
+    "htmlSha256": "075850817628d2555f23be19aecae72356026af0bc34d78324d9f693e089d5b7"
   },
   "193-cloud-billing/cloud-billing-slides.pdf": {
-    "htmlSha256": "9b42b5237ca7b51a0630d02bef846910f617613c7447eb816ca4e5b1d47a8e9b"
+    "htmlSha256": "b75f42a32112ccc27e26b1d77dc804b87e64a0787b6e1125d4443f12814c3d68"
   },
   "194-cloud-vm/cloud-vm-slides.pdf": {
-    "htmlSha256": "7b2a0075ae316e6f2eff381c3a01f0e64cfd90e9428f0b5b9624c0af137d14bb"
+    "htmlSha256": "c16f74a2a0fd5caefe968534942723df32089cce7ecb9aa273357893c9069ade"
   },
   "195-cloud-ssh/cloud-ssh-slides.pdf": {
-    "htmlSha256": "bedb8aa697b1618856ce8ef29a970d08a5d4c8326329cc889aecc6156736b672"
+    "htmlSha256": "2de318034fa3d17b82687a07fec83a66083ccca2165907204e1147d969b90073"
   },
   "196-cloud-dockerfile/cloud-dockerfile-slides.pdf": {
-    "htmlSha256": "b560390580aa0e45cf16db601e35ad5fe923c9734736e4daed5804cfb055dd9f"
+    "htmlSha256": "17b8542d65fa94f4083b952c6ac0b7a839646a5acfccb0c689d565c6a57cbe0d"
   },
   "197-cloud-deploy/cloud-deploy-slides.pdf": {
-    "htmlSha256": "2c98a5461bb8e6bd6f5fa006ee25b887390610794ec0181723bb129c3d2aa9a0"
+    "htmlSha256": "99a71ede54adad3e0e7d2773fe5ead03c141eddb91e157a8ecc8b142f42f50ab"
   },
   "198-cloud-storage-db/cloud-storage-db-slides.pdf": {
-    "htmlSha256": "495d920ef3cb02c3751ed35eade912c4a74ea8040780ec11259262a8d9dee6be"
+    "htmlSha256": "25ad1ac7ba30a500847ce6eb2add266c8845dbbe88a40f0d43e278c20c7cac66"
   },
   "199-cloud-iam-secrets/cloud-iam-secrets-slides.pdf": {
-    "htmlSha256": "980efd1fd6e699c5d9b7ff63d9d3ca18a13741a076b42ae6eeb932a43082e5e4"
+    "htmlSha256": "d407cd792bf2000f4e8eda8b4f53de9457daee6d8254a4f42c86e4215aed8fb8"
   },
   "200-cloud-models/cloud-models-slides.pdf": {
-    "htmlSha256": "2337655593e8b95da49a4de131ed35865aebe6db3d1ec3c3521be3ae8ac2a4ac"
+    "htmlSha256": "604cc030b8378c1ee2659825ecc0b9da58fbc0bd27d76c2e298eae7295724258"
   },
   "201-cloud-agents/cloud-agents-slides.pdf": {
-    "htmlSha256": "d64765e9372117d8292ade52d8b52c464fea7637b6e0b6f63b370f2454c3da37"
+    "htmlSha256": "77d25926318e51230ed8aa69fa4b363e4ace6aaa5b5240564237b7b65a6283cd"
   },
   "202-cloud-agent-ops/cloud-agent-ops-slides.pdf": {
-    "htmlSha256": "e675229dcbf4bd0a9f5202b6833f835241812b90dcbc45fee87c6ce227b283d7"
+    "htmlSha256": "1342232a848b292fbabdccfed3c308683c8c9c8d5782ae3a239d6eed0fa30dd9"
   },
   "203-cloud-choose/cloud-choose-slides.pdf": {
-    "htmlSha256": "f0400e44f24b88f06b204e83aa3317b7e7861990a86b7f6caba582687c7b32b9"
+    "htmlSha256": "3094397f916d077be50661073a4938a269a9cc42053e0de9f307e68eb4fb6776"
   }
 }

@@ -29,7 +29,7 @@
 | `docker compose up -d`로 컨테이너 켜기 | Docker와 데이터베이스 2강 |
 | Claude Code를 로컬 모델로 띄우기, `show_run.py` | AI 에이전트와 하네스 2강 |
 
-Windows에서는 Git Bash에서 따라 해요. `ssh`, `scp`, `ssh-keygen`이 들어 있어요.
+Windows에서는 Git Bash에서 따라 해요. `ssh`, `scp`, `ssh-keygen`이 들어 있어요. 새 창을 열 때마다 `export MSYS_NO_PATHCONV=1`을 먼저 쳐요. 안 치면 Git Bash가 컨테이너 안의 주소를 윈도우 주소로 바꿔서 4절의 `sed`가 파일을 못 찾아요.
 
 ## 구성
 
@@ -220,6 +220,8 @@ curl: (56) Recv failure: Connection reset by peer
 channel 1: open failed: administratively prohibited: open failed
 ```
 
+번호와 `curl`의 문구는 컴퓨터마다 조금 다를 수 있어요.
+
 이 서버는 터널을 막아 두고 켜져요. 서버 관리자가 설정 `AllowTcpForwarding`을 열어야 해요. 터널을 연 터미널에서 `Ctrl+C`를 누르고, 지금은 내가 관리자이니 직접 열어요.
 
 ```bash
@@ -273,14 +275,14 @@ ssh club whoami
 | | AWS EC2 | GCP Compute Engine |
 | --- | --- | --- |
 | 키 | 서버를 만들 때 키 페어를 골라요 | 브라우저나 `gcloud`로 접속하면 대신 만들어 등록해요 |
-| 사용자 이름 | 서버 이미지마다 달라요. Amazon Linux는 `ec2-user`, Ubuntu는 `ubuntu` | 구글 계정에서 정해져요 |
+| 사용자 이름 | 서버 이미지마다 달라요. Amazon Linux는 `ec2-user`, Ubuntu는 `ubuntu` | `gcloud`는 내 컴퓨터의 사용자 이름을 써요. 브라우저 SSH와 OS Login은 구글 계정에서 정해져요 |
 | 22번을 열고 접속 | `ssh -i 키 ec2-user@공인IP` | `gcloud compute ssh 서버이름` |
 | 22번을 닫고 접속 | `aws ssm start-session --target 서버ID` | `gcloud compute ssh 서버이름 --tunnel-through-iap` |
 
 22번을 인터넷 전체에 열면 누구나 문을 두드려 볼 수 있어요. 구글 문서도 SSH를 공용 인터넷에 바로 열지 말라고 권해요. 아래 줄의 두 방법은 문을 열지 않고, 클라우드 계정의 권한으로 들어갈 사람을 정해요. 회사를 그만둔 사람의 키를 서버마다 찾아 지우지 않아도 돼요.
 
 - **Session Manager**: 서버에 붙인 역할과 내 IAM 권한으로 들어가요. 키도 22번도 필요 없어요. 내 컴퓨터에는 AWS CLI와 플러그인을 깔아요.
-- **IAP**: 구글이 먼저 내 계정과 권한을 확인하고, 구글의 주소 범위에서만 22번으로 이어 줘요. 그 범위만 방화벽에서 열어요.
+- **IAP**: 구글이 먼저 내 계정과 권한을 확인하고, 구글의 주소 범위에서만 22번으로 이어 줘요. 그 범위만 방화벽에서 열어요. GCP의 기본 네트워크에는 22번을 누구에게나 여는 규칙이 처음부터 있어요. 그 규칙을 지우거나 좁혀야 정말 닫혀요.
 
 새 서버라면 22번을 닫는 방법부터 골라요. 클라우드가 아닌 서버이거나 아직 준비가 안 됐으면, 22번을 내 IP에만 열어요.
 
@@ -367,7 +369,7 @@ node ../tools/build_player.js slides cloud-ssh-slides.html
 
 - 1~5절의 출력을 `tools/out/195-NN.txt`에 다시 받아요. 30초쯤 걸리고, 빈 HOME에서 돌아서 내 `~/.ssh`는 건드리지 않아요. 경로는 `/Users/kim`으로 바꿔 적어요.
 - 2026-12-28 클라우드 작업 컴퓨터에서 받았어요. OpenSSH 9.6p1, Docker Compose 5.8.1, `linuxserver/openssh-server`와 `nginx:alpine`의 그날 latest예요.
-- 7절은 Claude Code 2.1.358, Ollama 0.40.26, `qwen3-4b-32k`로 받았어요. 같은 부탁을 세 번씩 돌렸고, 옮긴 두 결과는 `tools/out/195-13`, `195-14`에 있어요.
+- 7절은 Claude Code 2.1.358, Ollama 0.40.26, `qwen3-4b-32k`로 받았어요. 같은 부탁을 세 번씩 돌렸고, 옮긴 두 결과는 `tools/out/195-13`, `195-14`에, 세 번 모두의 기록은 이름 끝에 `-runs`가 붙은 파일에 있어요.
 - 문제 해결 표의 `Connection refused`, `Connection timed out`, `Address already in use` 세 줄은 이 실습에서 재현하지 않았어요. OpenSSH의 표준 문구예요.
 - 6절은 문서로만 확인했어요(2026-12-28). [EC2 접속 방법](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect.html), [EC2 기본 사용자 이름](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/managing-users.html), [Session Manager 시작](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-sessions-start.html), [Compute Engine SSH](https://docs.cloud.google.com/compute/docs/instances/ssh), [IAP로 접속](https://docs.cloud.google.com/compute/docs/connect/ssh-using-iap), [SSH 네트워크 권장 사항](https://docs.cloud.google.com/compute/docs/connect/ssh-best-practices/network-access)
 - 강사 계정에서 찍을 화면: EC2 키 페어 고르기, 보안 그룹의 22번 규칙, Session Manager 접속 화면, Compute Engine의 브라우저 SSH, IAP로 접속한 `gcloud` 출력.

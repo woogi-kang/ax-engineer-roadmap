@@ -10,7 +10,7 @@
 
 <!-- /curriculum:top -->
 
-> 실습은 내 컴퓨터의 Docker로 배포 환경과 비슷한 조건을 만들어요. 진짜 배포 명령은 읽기만 하고, 계정이 있으면 선택으로 해 봐요.
+> 실습은 내 컴퓨터의 Docker로 배포 환경과 비슷한 조건을 만들어요. 진짜 배포 명령은 읽기만 해요.
 
 ## 학습 목표
 
@@ -77,7 +77,7 @@ curl http://localhost:8000/
 {"server":"302a","memory":3,"file":3}
 ```
 
-`server`는 답한 컨테이너 이름의 앞 네 글자예요. 메모리로 세든 파일로 세든 맞아요.
+`server`는 답한 컨테이너 ID의 앞 네 글자예요. 메모리로 세든 파일로 세든 맞아요.
 
 ### 2. 세 대로 늘리면
 
@@ -145,7 +145,7 @@ bash first.sh
 
 ### 5. 진짜 배포 명령
 
-계정이 있어야 해서 읽기만 해요. 먼저 5강의 이미지를 저장소에 올려요. 저장소 주소를 넣은 이름을 붙이고, 로그인하고, 올려요.
+계정이 있어야 해서 읽기만 해요. 먼저 5강의 이미지를 저장소에 올려요. 저장소는 콘솔에서 미리 만들어 둬야 해요. Artifact Registry는 `cafe`, ECR은 `cafe-api`라는 이름으로 만들어요. 저장소 주소를 넣은 이름을 붙이고, 로그인하고, 올려요.
 
 ```bash
 docker tag cafe-api asia-northeast3-docker.pkg.dev/프로젝트_ID/cafe/cafe-api:1
@@ -165,23 +165,26 @@ aws ecr get-login-password | docker login --username AWS --password-stdin 계정
 gcloud run deploy cafe-api \
   --image asia-northeast3-docker.pkg.dev/프로젝트_ID/cafe/cafe-api:1 \
   --region asia-northeast3 \
+  --set-secrets DSN=cafe-dsn:1,SECRET_KEY=cafe-key:1 \
   --allow-unauthenticated
 ```
 
 ```bash
 aws ecs create-express-gateway-service \
   --service-name cafe-api \
-  --primary-container '{"image":"계정번호.dkr.ecr.ap-northeast-2.amazonaws.com/cafe-api:1","containerPort":8000}' \
+  --primary-container '{"image":"계정번호.dkr.ecr.ap-northeast-2.amazonaws.com/cafe-api:1","containerPort":8000,"secrets":[{"name":"DSN","valueFrom":"DSN_비밀값_ARN"},{"name":"SECRET_KEY","valueFrom":"SECRET_KEY_비밀값_ARN"}]}' \
   --execution-role-arn arn:aws:iam::계정번호:role/ecsTaskExecutionRole \
   --infrastructure-role-arn arn:aws:iam::계정번호:role/ecsInfrastructureRoleForExpressServices \
   --health-check-path /
 ```
 
 - 이미지 주소는 둘 다 `리전과 계정 / 저장소 / 이름:버전` 모양이에요.
-- AWS의 역할 두 개는 "이미지를 가져올 권한"과 "로드 밸런서를 만들 권한"을 ECS에 빌려주는 거예요.
+- `--set-secrets`와 `secrets`는 비밀 금고의 값을 환경 변수로 넣어 줘요. 이름 뒤의 `1`은 비밀 값의 버전이에요. 5강의 이미지는 `DSN`과 `SECRET_KEY`가 없으면 켜지지 않게 만들었으니 꼭 필요해요. 비밀 금고는 8강에서 배워요.
+- 비밀 값을 꺼낼 권한도 줘야 해요. Cloud Run은 서비스 계정에 `roles/secretmanager.secretAccessor`를, ECS는 첫째 역할에 `secretsmanager:GetSecretValue`를 더해요. 빼먹으면 서비스가 안 켜져요.
+- AWS의 역할 두 개는 "이미지와 비밀 값을 가져올 권한"과 "로드 밸런서를 만들 권한"을 ECS에 빌려주는 거예요.
 - `--allow-unauthenticated`는 누구나 부를 수 있게 열어요. 빼면 구글 계정의 권한이 있는 사람만 불러요. 관리용 API라면 빼요.
 - `--health-check-path`는 ECS가 앱이 살아 있는지 물어볼 주소예요. 로그인해야 열리는 주소를 적으면 서버가 계속 다시 켜져요.
-- 끝나면 서비스를 지우고, AWS에서는 로드 밸런서까지 없어졌는지 봐요.
+- 끝나면 `gcloud run services delete cafe-api --region asia-northeast3`이나 `aws ecs delete-express-gateway-service --service-arn 서비스_ARN`으로 지우고, AWS에서는 로드 밸런서까지 없어졌는지 봐요. 저장소의 이미지도 따로 지워요.
 
 **Lambda는 언제 쓰나요?** 파일이 올라오면 작게 줄이기, 매일 밤 한 번 정리하기처럼 짧고 가끔 도는 일 하나에 맞아요. 여러 주소를 가진 웹 API는 컨테이너가 편해요. 2026년 10월에 웹 서버를 그대로 올리는 Lambda Web Functions가 나왔지만, 나올 때는 Node.js만 됐어요.
 
@@ -227,7 +230,7 @@ claude -p "visits.py를 읽고, 서버가 여러 대로 늘거나 다시 켜지�
 
 </details>
 
-세 번 돌려 세 번 모두 16번 줄은 짚었지만, `count`까지 줄 번호로 짚은 것은 한 번이었어요. 에이전트의 점검은 볼 곳을 좁혀 주는 데까지만 써요. 맞는지는 `--scale app=3`으로 직접 돌려 봐요.
+세 번 돌려(`tools/out/197-agent-runs.txt`) 세 번 모두 16번 줄은 짚었지만, `count`까지 줄 번호로 짚은 것은 한 번이었어요. 에이전트의 점검은 볼 곳을 좁혀 주는 데까지만 써요. 맞는지는 `--scale app=3`으로 직접 돌려 봐요.
 
 ## 명령어 요약
 
@@ -243,6 +246,7 @@ claude -p "visits.py를 읽고, 서버가 여러 대로 늘거나 다시 켜지�
 | 증상 | 원인 | 해결 |
 | --- | --- | --- |
 | `Container failed to start` (Cloud Run) | 앱이 `PORT`나 `0.0.0.0`에서 안 들어요 | 5강의 `fastapi run`과 `PORT`를 확인해요 |
+| 배포한 앱만 켜지다 멈춰요. 기록에 `validation errors for Settings` | `DSN`이나 `SECRET_KEY`를 안 줬어요 | 비밀 값을 환경 변수로 넣어요 |
 | `502 Bad Gateway`, `Connection reset by peer` | 앱이 아직 켜지는 중이에요 | 5초쯤 뒤에 다시 불러요 |
 | `exec format error` | 이미지의 CPU 종류가 달라요 | `--platform linux/amd64`로 다시 만들어요 |
 | 서버가 켜졌다 꺼지기를 되풀이해요 | 살아 있는지 묻는 주소가 200을 안 줘요 | 로그인 없이 답하는 주소로 바꿔요 |

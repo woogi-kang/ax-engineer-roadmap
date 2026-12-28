@@ -11,7 +11,8 @@
    "aws": {
     "name": "t3.micro",
     "usd": 0.013,
-    "source": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/using-the-aws-price-list-bulk-api-fetching-price-list-files-manually.html"
+    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/ap-northeast-2/index.csv",
+    "note": "가격 파일이 200MB쯤 돼요"
    },
    "gcp": {
     "name": "e2-micro",
@@ -26,7 +27,8 @@
    "aws": {
     "name": "gp3",
     "usd": 0.0912,
-    "source": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/using-the-aws-price-list-bulk-api-fetching-price-list-files-manually.html"
+    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/ap-northeast-2/index.csv",
+    "note": "가격 파일이 200MB쯤 돼요"
    },
    "gcp": {
     "name": "Balanced PD",
@@ -41,7 +43,7 @@
    "aws": {
     "name": "공인 IPv4",
     "usd": 0.005,
-    "source": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/using-the-aws-price-list-bulk-api-fetching-price-list-files-manually.html"
+    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonVPC/current/ap-northeast-2/index.csv"
    },
    "gcp": {
     "name": "외부 IPv4",
@@ -56,7 +58,7 @@
    "aws": {
     "name": "S3 Standard",
     "usd": 0.025,
-    "source": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/using-the-aws-price-list-bulk-api-fetching-price-list-files-manually.html"
+    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/ap-northeast-2/index.csv"
    },
    "gcp": {
     "name": "Cloud Storage Standard",
@@ -71,7 +73,7 @@
    "aws": {
     "name": "db.t4g.micro (1GiB)",
     "usd": 0.025,
-    "source": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/using-the-aws-price-list-bulk-api-fetching-price-list-files-manually.html"
+    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/current/ap-northeast-2/index.csv"
    },
    "gcp": {
     "name": "db-f1-micro (0.6GiB)",
@@ -87,7 +89,7 @@
    "aws": {
     "name": "RDS gp3",
     "usd": 0.131,
-    "source": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/using-the-aws-price-list-bulk-api-fetching-price-list-files-manually.html"
+    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/current/ap-northeast-2/index.csv"
    },
    "gcp": {
     "name": "Cloud SQL SSD",
@@ -102,7 +104,7 @@
    "aws": {
     "name": "Secrets Manager",
     "usd": 0.4,
-    "source": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/using-the-aws-price-list-bulk-api-fetching-price-list-files-manually.html"
+    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSSecretsManager/current/ap-northeast-2/index.csv"
    },
    "gcp": {
     "name": "Secret Manager",
@@ -118,7 +120,7 @@
    "aws": {
     "name": "ALB",
     "usd": 0.0225,
-    "source": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/using-the-aws-price-list-bulk-api-fetching-price-list-files-manually.html",
+    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSELB/current/ap-northeast-2/index.csv",
     "note": "사용량(LCU) 요금은 따로예요"
    },
    "gcp": null
@@ -130,7 +132,7 @@
    "aws": {
     "name": "Fargate",
     "usd": 0.04656,
-    "source": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/using-the-aws-price-list-bulk-api-fetching-price-list-files-manually.html"
+    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonECS/current/ap-northeast-2/index.csv"
    },
    "gcp": {
     "name": "Cloud Run",
@@ -146,7 +148,7 @@
    "aws": {
     "name": "Fargate",
     "usd": 0.00511,
-    "source": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/using-the-aws-price-list-bulk-api-fetching-price-list-files-manually.html"
+    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonECS/current/ap-northeast-2/index.csv"
    },
    "gcp": {
     "name": "Cloud Run",
@@ -162,12 +164,14 @@
    "aws": {
     "name": "Bedrock Claude Sonnet 5.6",
     "usd": 2.0,
-    "source": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/using-the-aws-price-list-bulk-api-fetching-price-list-files-manually.html"
+    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/ap-northeast-2/index.csv",
+    "note": "전역 처리 값이에요. 질문이 서울 밖에서 처리될 수 있어요"
    },
    "gcp": {
     "name": "Gemini platform Claude Sonnet 5.6",
     "usd": 2.0,
-    "source": "https://cloud.google.com/model-garden/partner-models/pricing"
+    "source": "https://cloud.google.com/model-garden/partner-models/pricing",
+    "note": "전역 처리 값이에요. 질문이 서울 밖에서 처리될 수 있어요"
    }
   },
   {
@@ -177,12 +181,14 @@
    "aws": {
     "name": "Bedrock Claude Sonnet 5.6",
     "usd": 10.0,
-    "source": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/using-the-aws-price-list-bulk-api-fetching-price-list-files-manually.html"
+    "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/ap-northeast-2/index.csv",
+    "note": "전역 처리 값이에요. 질문이 서울 밖에서 처리될 수 있어요"
    },
    "gcp": {
     "name": "Gemini platform Claude Sonnet 5.6",
     "usd": 10.0,
-    "source": "https://cloud.google.com/model-garden/partner-models/pricing"
+    "source": "https://cloud.google.com/model-garden/partner-models/pricing",
+    "note": "전역 처리 값이에요. 질문이 서울 밖에서 처리될 수 있어요"
    }
   }
  ]

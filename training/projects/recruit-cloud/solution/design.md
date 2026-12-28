@@ -5,11 +5,11 @@
 | 하는 일 | AWS | GCP |
 | --- | --- | --- |
 | 신청 API를 컨테이너로 켜기 | ECS Express Mode | Cloud Run |
+| 에이전트가 도는 자리 | AgentCore Runtime | Agent runtime |
 | 포스터와 첨부 파일 보관 | S3 | Cloud Storage |
 | 신청자 명단 PostgreSQL | RDS | Cloud SQL |
 | 데이터베이스 비밀번호 | Secrets Manager | Secret Manager |
 | 모집 질문에 답하는 모델 | Bedrock | Gemini platform |
-| 에이전트가 도는 자리 | AgentCore Runtime | Agent runtime |
 
 에이전트는 질문 하나에 답 하나로 끝나서, 신청 API와 같은 컨테이너에 두기로 했어요.
 
@@ -25,7 +25,7 @@
 
 GCP를 골랐어요. 3월 두 주를 빼면 손님이 거의 없어서, 요청이 없을 때 0대로 줄어드는 쪽이 맞아요. 신청이 일 년 내내 이어지거나 학교가 AWS를 쓴다면 AWS로 바꿔요.
 
-신청자의 이름과 연락처는 한국 안에 두기로 해서 모델에 보내지 않아요. 질문만 보내고, 그 모델이 어느 나라에서 처리되는지 모델 목록에서 확인해 적어요.
+신청자의 이름과 연락처는 한국 안에 두기로 해서 모델에 보내지 않아요. 질문만 보내요. 견적에 넣은 모델은 전역 처리라서 질문이 한국 밖에서 처리될 수 있어요. 질문까지 한국 안에 둬야 하면 서울 리전 안에서 처리되는 모델로 바꿔요.
 
 ## 4. 요금 사고 막기
 

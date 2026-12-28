@@ -22,7 +22,7 @@ export function guessLang(code: string): string | null {
   if (/^<[A-Za-z>/!]/.test(s)) return "tsx";
   if (/^(export\s+(default\s+|function\s+|const\s+|let\s+|type\s+|interface\s+|class\s+|async\s+|\{)|import\s+(type\s+)?[\w{*"']|const\s+|let\s+|var\s+|function\s+|async\s+function\b|interface\s+|type\s+\w+\s*=|console\.|document\.|window\.|fetch\(|useState|useEffect|useRef|useMemo|return\s+<)/.test(s)) return "tsx";
   if (/^([.#@:][\w-]+\s*\{|@media\b|@keyframes\b|@import\b|(display|flex|grid|background|color|padding|margin|position)\s*:)/.test(s)) return "css";
-  if (/^(\$ |git |gh |docker |uv |cd |ls\b|pwd\b|mkdir |touch |cat |rm |cp |mv |echo |curl |brew |winget |wsl |npm |npx |pnpm |yarn |nvm |node |psql |mysql |source |deactivate\b|export [A-Z_]|code |open |start |explorer|nano |vim |clear\b|exit\b|chmod |which |where |history\b|tree\b|python3? |pip |pytest |uvicorn |fastapi )/.test(s)) return "bash";
+  if (/^(\$ |git |gh |docker |uv |cd |ls\b|pwd\b|mkdir |touch |cat |rm |cp |mv |echo |curl |brew |winget |wsl |npm |npx |pnpm |yarn |nvm |node |psql |mysql |source |deactivate\b|export [A-Z_]|code |open |start |explorer|nano |vim |clear\b|exit\b|chmod |which |where |history\b|tree\b|python3? |pip |pytest |uvicorn |fastapi |aws |gcloud |ssh |scp |ssh-keygen |pg_dump |claude )/.test(s)) return "bash";
   if (/^(SELECT|INSERT|UPDATE|DELETE|CREATE|DROP|ALTER|TRUNCATE|BEGIN|COMMIT|ROLLBACK|WITH|SHOW|USE|DESCRIBE|GRANT|EXPLAIN|FROM|WHERE|GROUP BY|ORDER BY|HAVING|LIMIT|JOIN|LEFT JOIN|UNION|CASE|SET)\b/i.test(s)) return "sql";
   if (/^(def |class |for |while |if |elif |else:|import |from \w+ import |return\b|print\(|lambda |with |try:|except\b|@)/.test(s) || /^[A-Za-z_][\w.]*\s*(\(|=[^=]|\[)/.test(s)) return "python";
   return null;

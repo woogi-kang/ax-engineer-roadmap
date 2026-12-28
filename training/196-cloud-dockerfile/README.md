@@ -344,7 +344,7 @@ CMD ["uv", "run", "--no-dev", "fastapi", "run", "main.py"]
 2. **밖에서 답하나요?** `docker rm -f cafe` 뒤에 `docker run -d --name cafe -p 8000:8000 --env-file api.env cafe-api`로 켜고 `curl http://localhost:8000/`
 3. **들어가면 안 되는 파일이 있나요?** `docker run --rm cafe-api ls -A`
 
-에이전트에게 Bash를 주지 않아서, 파일은 쓰지만 이미지를 만들거나 올리지는 못해요. 올리는 권한은 11강에서 다뤄요.
+에이전트에게 Bash를 주지 않아서, 파일은 쓰지만 이미지를 만들거나 올리지는 못해요.
 
 다 했으면 지워요.
 
@@ -383,7 +383,7 @@ docker compose down
 - `start/`는 FastAPI 13강 끝 코드(`131-fastapi-first/tools/cafe-api-steps/s191`)이고, `project/`는 이 강의의 끝 모습이에요.
 - `python3 tools/demo.py`가 1~6절의 출력을 `tools/out/196-NN.txt`에 다시 받아요. 1분쯤 걸리고, 만든 이미지와 컨테이너는 지워요. README의 빌드 화면은 줄 끝의 빈칸을 줄이고 필요한 줄만 옮겼어요.
 - 2026-12-28 클라우드 작업 컴퓨터(linux/amd64)에서 받았어요. Docker 29.10.2, Compose 5.8.1, 이미지 안 uv 0.14.0이에요. `linux/arm64`와 `--platform` 빌드는 여기서 돌려 보지 않았어요. 강사 Mac에서 확인해요.
-- 7절은 Claude Code 2.1.358과 `qwen3-4b-32k`로 이 폴더의 `start/`를 두고 세 번 받았어요. 규칙 없이 부탁한 시험은 작은 연습 앱으로 한 번 했어요. 옮긴 결과는 `tools/out/196-15`, `196-16`에 있어요.
+- 7절은 Claude Code 2.1.358과 `qwen3-4b-32k`로 이 폴더의 `start/`를 두고 세 번 받았어요. 규칙 없이 부탁한 시험은 작은 연습 앱으로 한 번 했어요. 옮긴 결과는 `tools/out/196-15`, `196-16`에, 에이전트의 답까지 담은 기록은 이름 끝에 `-runs`가 붙은 파일에 있어요.
 - `port is already allocated`와 `uv: not found`는 표준 문구예요. 설정과 상태 확인 주소처럼 앱 코드를 고치는 일은 FastAPI 과목이 맡아요.
 - 6절은 문서로 확인했어요(2026-12-28). [Cloud Run 문제 해결](https://docs.cloud.google.com/run/docs/troubleshooting)(`0.0.0.0`, `PORT`, `linux/amd64`), [ECS의 ARM 지정](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-arm-specifying.html)
 

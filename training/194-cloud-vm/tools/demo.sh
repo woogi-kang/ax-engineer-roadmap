@@ -5,8 +5,8 @@ docker compose up -d >/dev/null 2>&1; wait_url http://localhost:5055/
 run 'aws configure set aws_access_key_id test --profile lab; aws configure set aws_secret_access_key test --profile lab; aws configure set region ap-northeast-2 --profile lab; aws configure set endpoint_url http://localhost:5055 --profile lab'
 rec 194-01 'cat ~/.aws/config'
 LABENV="AWS_PROFILE=lab"
-rec 194-02 "aws ec2 describe-images --filters 'Name=name,Values=al2023-ami-2023*x86_64' --query 'Images[].[ImageId,Name]' --output table"
-AMI=$(run "aws ec2 describe-images --filters 'Name=name,Values=al2023-ami-2023*x86_64' --query 'Images[0].ImageId' --output text")
+rec 194-02 "aws ec2 describe-images --owners amazon --filters 'Name=name,Values=al2023-ami-2023*x86_64' --query 'Images[].[ImageId,Name]' --output table"
+AMI=$(run "aws ec2 describe-images --owners amazon --filters 'Name=name,Values=al2023-ami-2023*x86_64' --query 'Images[0].ImageId' --output text")
 rec 194-03 "aws ec2 run-instances --image-id $AMI --instance-type t3.micro --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=club-web}]' --query 'Instances[0].[InstanceId,State.Name]' --output text"
 L="aws ec2 describe-instances --query 'Reservations[].Instances[].[InstanceId,InstanceType,State.Name,PublicIpAddress]' --output table"
 rec 194-04 "$L"
