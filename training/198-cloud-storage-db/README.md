@@ -257,6 +257,7 @@ aws s3 ls s3://club-files --recursive
 ```bash
 docker compose down
 docker compose -f compose.db.yaml down
+rm backup.sql
 ```
 
 ## 명령어 요약

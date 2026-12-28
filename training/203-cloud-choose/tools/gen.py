@@ -1,6 +1,6 @@
 """Generates every slide of "어느 클라우드를 고를까요" (AWS와 GCP 12강) and slides/deck.json.
 
-Story: one service, two quotes, $97.64 and $33.65. Part 1 asks whether that means GCP is cheaper. Part 2 chooses by the
+Story: one service, two quotes, $108.59 and $33.65. Part 1 asks whether that means GCP is cheaper. Part 2 chooses by the
 situation first. Part 3 reads one price with its unit, source and date. Part 4 makes two quotes, finds the lines that make
 the difference, and shows when the difference turns around. Part 5 compares an agent that invents prices with an agent that
 only runs quote.py, and gives the order in which a person checks a quote.
@@ -74,12 +74,12 @@ d.cover(["어느 클라우드를", "고를까요"], ["상황으로 먼저 고르
         "마지막 강의예요. 열한 강 동안 같은 일을 AWS 이름과 GCP 이름으로 나란히 배웠어요. 오늘은 하나를 골라요. 어디가 더 좋은가를 묻지 않고, 지금 내 상황에서 무엇이 먼저인가를 물어요. 순서는 오른쪽과 같아요. 이미 쓰는 곳이 있는지, 손님이 어떻게 오는지, 그다음이 값이에요. 값은 같은 서비스를 두 클라우드의 단가로 셈해서 견줘 봐요. 계정은 필요 없고 파이썬만 있으면 돼요.")
 
 # part 1 --------------------------------------------------------------------------------------------------------------
-o = d.page("hook", "1. 들어가기", "같은 서비스인데 한 달 견적이 세 배 가까이 달라요")
+o = d.page("hook", "1. 들어가기", "같은 서비스인데 한 달 견적이 세 배 넘게 달라요")
 for k, (c_, col, n_) in enumerate((("aws", AWS, "AWS"), ("gcp", GCP, "GCP"))):
     o += hbar(300, 260 + k * 190, 1180 * TOT[c_] / TOT["aws"], 130, col, 1, f"${TOT[c_]:.2f}", n_, 56)
 o.append(caption(690, "동아리 모집 신청 서비스. 컨테이너, 데이터베이스, 파일, 모델까지 똑같이 맡겼어요.", 2, size=38))
 o.append(big(96, 790, "그럼 GCP가 싼 걸까요?", ERR, 3, 60))
-d.save("hook", o, f"동아리 모집 신청 서비스를 두 클라우드에 맡긴다고 치고 한 달 견적을 냈어요. 앱은 컨테이너로, 데이터베이스는 관리형으로, 파일 보관과 질문에 답하는 모델까지 붙였어요. AWS는 {TOT['aws']:.2f}달러, GCP는 {TOT['gcp']:.2f}달러예요. 세 배 가까이 차이가 나요. 이 그림을 보고 GCP가 싸다고 결론 내리면 될까요? 블로그에는 이런 비교가 많아요. 오늘 이 두 막대가 어디서 갈라졌는지 한 줄씩 뜯어 보고, 언제 결론이 뒤집히는지도 셈해 봐요." + DATE, part=("p1", "들어가기"))
+d.save("hook", o, f"동아리 모집 신청 서비스를 두 클라우드에 맡긴다고 치고 한 달 견적을 냈어요. 앱은 컨테이너로, 데이터베이스는 관리형으로, 파일 보관과 질문에 답하는 모델까지 붙였어요. AWS는 {TOT['aws']:.2f}달러, GCP는 {TOT['gcp']:.2f}달러예요. 세 배 넘게 차이가 나요. 이 그림을 보고 GCP가 싸다고 결론 내리면 될까요? 블로그에는 이런 비교가 많아요. 오늘 이 두 막대가 어디서 갈라졌는지 한 줄씩 뜯어 보고, 언제 결론이 뒤집히는지도 셈해 봐요." + DATE, part=("p1", "들어가기"))
 
 o = d.page("question", "1. 들어가기", "\"어디가 더 좋아요?\"에는 답이 없어요")
 o.append(big(96, 240, "어디가 더 좋은가요?", GRAY, None, 60))
@@ -155,7 +155,7 @@ for k, (key, a_, s_) in enumerate(U):
                f'${r_["aws"]["usd"]} <span style="color:{OR}">/ {r_["unit"]}</span> x {a_:,}', rise(k + 1)))
     o.append(p(f"position:absolute;left:1070px;top:{y + 56}px;font-family:{MONO};font-size:50px;font-weight:900;color:{OK};white-space:nowrap", f'${r_["aws"]["usd"] * a_:.2f}', fade(k + 1)))
     o.append(p(f"position:absolute;left:1290px;top:{y + 66}px;width:534px;font-size:32px;line-height:1.35;color:{SUB};word-break:keep-all", s_, fade(k + 1)))
-o.append(caption(850, "시간 단가에 1을 곱하면 한 달 값이 730배 작게 나와요. 가장 흔한 실수예요.", 4, color=ERR, size=40))
+o.append(caption(850, "시간 단가에 1을 곱하면 그 줄이 730배 작게 나와요. 가장 흔한 실수예요.", 4, color=ERR, size=40))
 d.save("unit", o, "단위마다 곱하는 수가 달라요. 시간 단가면 켜 둔 시간을 곱해요. 한 달은 730시간으로 셈해요. 365일을 12로 나누고 24를 곱한 수예요. GB·월은 1기가바이트를 한 달 두는 값이라 용량만 곱해요. 여기에 또 730을 곱하면 안 돼요. 토큰은 100만 개가 한 단위예요. 4백만 토큰이면 4를 곱해요. 4백만을 그대로 곱하면 800만 달러가 나와요. 견적이 이상하게 크거나 작으면 단위부터 다시 봐요." + DATE)
 
 # part 4 --------------------------------------------------------------------------------------------------------------
@@ -180,11 +180,11 @@ for k, (a_, b_, col, n_) in enumerate(((ia, ig - 1, AWS, "AWS · 토큰은 Bedro
     o.append(t.html())
     o.append(t.mark(2, None, "합계", col))
     o.append(t.mark(2, None, MG[b_ - 1][3:] if MG[b_ - 1].startswith("합계") else "합계", col))
-o.append(caption(790, "요청은 한 달 10만 건, 질문은 2천 번으로 봤어요. 모델은 입력 4백만, 출력 1백만 토큰이에요.", 1, size=34))
-o.append(caption(870, "넘기기 전에, 값을 가장 크게 가른 줄을 세 개만 짚어 봐요.", 3, color=ERR, size=40))
-d.save("managed", o, "둘째 견적은 맡기는 방법이에요. 앱은 컨테이너로, 데이터베이스는 관리형으로 맡기고 모델을 붙였어요. 왼쪽이 AWS, 오른쪽이 GCP예요. 화면이 좁아서 모델 이름 앞의 서비스 이름은 제목으로 옮겼어요. 첫 장에서 본 97.64달러와 33.65달러가 여기서 나왔어요. 요청은 한 달에 10만 건이고 한 건에 0.2초로 봤어요. 다 더하면 5.6시간이에요. 질문은 2천 번, 한 번에 입력 2천 토큰, 출력 500토큰이에요. 표에서 값을 가장 크게 가른 줄을 세 개만 찾아봐요. 답은 다음 장에 있어요." + DATE)
+o.append(caption(835, "요청은 한 달 10만 건, 질문은 2천 번으로 봤어요. 모델은 입력 4백만, 출력 1백만 토큰이에요.", 1, size=34))
+o.append(caption(905, "넘기기 전에, 값을 가장 크게 가른 줄을 세 개만 짚어 봐요.", 3, color=ERR, size=40))
+d.save("managed", o, "둘째 견적은 맡기는 방법이에요. 앱은 컨테이너로, 데이터베이스는 관리형으로 맡기고 모델을 붙였어요. 왼쪽이 AWS, 오른쪽이 GCP예요. 화면이 좁아서 모델 이름 앞의 서비스 이름은 제목으로 옮겼어요. 첫 장에서 본 108.59달러와 33.65달러가 여기서 나왔어요. 컨테이너 하나는 Cloud Run이 1 vCPU와 0.5기가, ECS는 기본값인 1 vCPU와 2기가예요. 요청은 한 달에 10만 건이고 한 건에 0.2초로 봤어요. 다 더하면 5.6시간이에요. 질문은 2천 번, 한 번에 입력 2천 토큰, 출력 500토큰이에요. 표에서 값을 가장 크게 가른 줄을 세 개만 찾아봐요. 답은 다음 장에 있어요." + DATE)
 
-GP = [("컨테이너", ("cpu", "mem", "lb")), ("데이터베이스", ("db", "db_disk")), ("모델", ("tok_in", "tok_out")), ("파일과 비밀 값", ("file", "secret"))]
+GP = [("컨테이너", ("cpu", "mem", "lb", "ip")), ("데이터베이스", ("db", "db_disk")), ("모델", ("tok_in", "tok_out")), ("파일과 비밀 값", ("file", "secret"))]
 o = d.page("split", "4. 견적 내기", "차이의 거의 전부가 컨테이너 줄에서 나왔어요")
 mx = max(cost("aws", *k_) for _, k_ in GP)
 for i, (n_, k_) in enumerate(GP):
@@ -194,11 +194,11 @@ for i, (n_, k_) in enumerate(GP):
         o += hbar(460, y + j * 58, 1000 * v_ / mx, 50, col, i + 1, f"${v_:.2f}", None, 32)
     o.append(p(f"position:absolute;left:96px;top:{y + 24}px;font-size:40px;font-weight:700;color:{INK};white-space:nowrap", n_))
 gap, box_ = TOT["aws"] - TOT["gcp"], cost("aws", *GP[0][1]) - cost("gcp", *GP[0][1])
-o.append(caption(850, f"${gap:.2f} 차이 가운데 ${box_:.2f}예요. AWS는 한 대와 로드 밸런서를 늘 켜 두고, GCP는 요청이 온 시간만 내요.", 5, size=36))
-d.save("split", o, f"줄을 네 묶음으로 나눠서 견줬어요. 주황이 AWS, 파랑이 GCP예요. 컨테이너 묶음이 {cost('aws', *GP[0][1]):.2f}달러와 {cost('gcp', *GP[0][1]):.2f}달러예요. 전체 차이 {gap:.2f}달러 가운데 {box_:.2f}달러가 여기서 나왔어요. 6강에서 본 그 차이예요. ECS Express Mode는 손님이 없어도 한 대가 켜져 있고 로드 밸런서도 있어요. Cloud Run은 요청을 처리한 5.6시간만 내요. 데이터베이스는 조금 차이가 나고, 모델은 아예 같아요. 그러니 이 견적이 말하는 것은 GCP가 싸다가 아니에요. 손님이 가끔 오면 0개로 줄어드는 쪽이 싸다예요." + DATE)
+o.append(caption(850, f"${gap:.2f} 차이 가운데 ${box_:.2f}예요. AWS는 한 대, 로드 밸런서, 공인 IP를 늘 켜 두고, GCP는 요청이 온 시간만 내요.", 5, size=36))
+d.save("split", o, f"줄을 네 묶음으로 나눠서 견줬어요. 주황이 AWS, 파랑이 GCP예요. 컨테이너 묶음이 {cost('aws', *GP[0][1]):.2f}달러와 {cost('gcp', *GP[0][1]):.2f}달러예요. 전체 차이 {gap:.2f}달러 가운데 {box_:.2f}달러가 여기서 나왔어요. 6강에서 본 그 차이예요. ECS Express Mode는 손님이 없어도 한 대가 켜져 있고, 로드 밸런서와 공인 IP 세 개도 있어요. Cloud Run은 요청을 처리한 5.6시간만 내요. 데이터베이스는 조금 차이가 나고, 모델은 아예 같아요. 그러니 이 견적이 말하는 것은 GCP가 싸다가 아니에요. 손님이 가끔 오면 0개로 줄어드는 쪽이 싸다예요." + DATE)
 
 RATE = P["cpu"]["gcp"]["usd"] + 0.5 * P["mem"]["gcp"]["usd"]
-FIX = cost("aws", "cpu", "mem", "lb")
+FIX = cost("aws", "cpu", "mem", "lb", "ip")
 HOURS = FIX / RATE
 o = d.page("flip", "4. 견적 내기", "쉬지 않고 바쁜 서비스라면 결론이 뒤집혀요")
 X0, Y0, XW, YH, YM = 260, 780, 1300, 520, 100
@@ -214,7 +214,7 @@ for h_, l_ in ((5.6, "5.6시간, 우리 견적"), (HOURS, f"약 {HOURS:.0f}시�
     o.append(p(f"position:absolute;left:{px(h_) - (130 if h_ > 100 else 8):.0f}px;top:{Y0 + 18}px;width:{260 if h_ > 100 else 340}px;text-align:{"center" if h_ > 100 else "left"};font-size:32px;font-weight:700;color:{INK}", l_))
 o.append(line([(px(0), py(FIX)), (px(730), py(FIX))], AWS, 1))
 o.append(line([(px(0), py(0)), (px(730), py(730 * RATE))], GCP, 2))
-o.append(p(f"position:absolute;left:{px(20):.0f}px;top:{py(FIX) - 62:.0f}px;font-size:36px;font-weight:900;color:{AWS};white-space:nowrap", f"AWS 늘 켜 둔 한 대와 로드 밸런서 ${FIX:.2f}", fade(1)))
+o.append(p(f"position:absolute;left:{px(20):.0f}px;top:{py(FIX) - 62:.0f}px;font-size:36px;font-weight:900;color:{AWS};white-space:nowrap", f"AWS 늘 켜 둔 한 대, 로드 밸런서, 공인 IP ${FIX:.2f}", fade(1)))
 o.append(p(f"position:absolute;left:{px(730) + 24:.0f}px;top:{py(730 * RATE) - 30:.0f}px;font-size:36px;font-weight:900;line-height:1.35;color:{GCP};white-space:nowrap", f"Cloud Run<br>${730 * RATE:.2f}", fade(2)))
 o.append(f'<div{fade(3)} style="position:absolute;left:{px(HOURS) - 17:.0f}px;top:{py(FIX) - 17:.0f}px;width:34px;height:34px;border-radius:50%;background:{ERR}"></div>')
 o.append(p(f"position:absolute;left:{px(HOURS) + 40:.0f}px;top:{py(FIX) + 26:.0f}px;font-size:36px;font-weight:900;color:{ERR};white-space:nowrap", f"하루 {HOURS / 730 * 24:.0f}시간쯤", fade(3)))
@@ -263,20 +263,20 @@ o.append(t.mark(2, None, "$13.25", OK))
 o.append(t.box(3, None, "$27.80", ERR))
 o.append(t.tag(3, t.find("$27.80"), "뜻이 없는 숫자예요", ERR, size=30))
 o.append(caption(200 + t.h + 36, "하나만 고를 거라서 둘을 더할 까닭이 없어요. 시키지 않은 줄이 끼어들었어요.", 4, size=38))
-d.save("script", o, "이번에는 방법을 바꿨어요. CLAUDE.md에 셈은 직접 하지 않고 명령이 돌려준 금액만 옮긴다고 적고, 쓸 명령으로 quote.py를 적어 줬어요. 도구도 그 명령만 열었어요. 세 번 돌려 세 번 모두 금액이 맞았어요. 도구 줄의 설명 글은 길어서 뺐어요. 그래도 한 줄은 버려야 해요. AWS와 GCP의 합계를 더한 27.80달러예요. 둘 가운데 하나만 고를 거라서 둘을 더하면 아무 뜻이 없어요. 부탁하지도 않은 줄이에요. 셈은 스크립트가 하고, 읽는 것은 에이전트가 하고, 뜻이 있는지는 사람이 봐요.")
+d.save("script", o, "이번에는 방법을 바꿨어요. CLAUDE.md에 셈은 직접 하지 않고 명령이 돌려준 금액만 옮긴다고 적고, 쓸 명령으로 quote.py를 적어 줬어요. 도구도 그 명령만 열었어요. 세 번 돌려 세 번 모두 금액이 맞았어요. 도구 줄의 설명 글은 길어서 뺐어요. 그래도 한 줄은 버려야 해요. AWS와 GCP의 합계를 더한 27.80달러예요. 둘 가운데 하나만 고를 거라서 둘을 더하면 아무 뜻이 없어요. 부탁하지도 않은 줄이에요. 셈은 스크립트가 하고, 에이전트가 고른 줄과 뜻은 사람이 봐요.")
 
-o = d.page("verify", "5. 에이전트에게 견적 맡기기", "견적을 받으면 네 가지를 차례로 확인해요")
-VF = [("단위", "시간 단가에 730을 곱했나요? 2천만 토큰을 20으로 바꿨나요?", OR), ("빠진 줄", "부탁한 항목 수와 답의 줄 수가 같나요?", DATA), ("합계", "줄을 직접 더해 봐요", OK), ("출처", "prices.json의 값인가요, 모델이 기억에서 꺼낸 값인가요?", ERR)]
+o = d.page("verify", "5. 에이전트에게 견적 맡기기", "견적을 받으면 다섯 가지를 차례로 확인해요")
+VF = [("단위", "시간 단가에 730을 곱했나요? 2천만 토큰을 20으로 바꿨나요?", OR), ("빠진 줄", "부탁한 항목 수와 답의 줄 수가 같나요?", DATA), ("합계", "줄을 직접 더해 봐요", OK), ("고른 줄", "가장 비싼 항목을 에이전트가 골랐다면 직접 찾아봐요", AGENT), ("출처", "prices.json의 값인가요, 모델이 기억에서 꺼낸 값인가요?", ERR)]
 for k, (h_, s_, c_) in enumerate(VF):
-    y = 220 + k * 156
+    y = 210 + k * 140
     o.append(badge(96, y, k + 1, c_, k + 1, 80))
     o.append(big(215, y + 4, h_, c_, k + 1, 50, attrs=DIM("vf")))
     o.append(p(f"position:absolute;left:520px;top:{y + 12}px;font-size:40px;color:{INK};white-space:nowrap", s_, rise(k + 1) + DIM("vf")))
-o.append(why("모델은 예전 값을 자신 있게 말해요. 가격은 배운 뒤에도 계속 바뀌어요", 5))
-d.save("verify", o, "에이전트든 사람이든, 견적을 받으면 이 순서로 확인해요. 단위가 먼저예요. 시간 단가에 730을 곱했는지, 2천만 토큰을 20으로 바꿨는지 봐요. 둘째는 빠진 줄이에요. 여섯 항목을 부탁했으면 답도 여섯 줄이어야 해요. 셋째는 합계예요. 계산기로 더해 봐요. 넷째는 출처예요. 단가가 파일에 있는 값인지, 모델이 기억에서 꺼낸 값인지 봐요. 에이전트가 웹에서 단가를 찾아왔다면 넷째가 가장 중요해요. 실제 계정이 있다면 AWS Pricing Calculator와 Google Cloud 가격 계산기로 한 번 더 확인해요.")
+o.append(why("모델은 예전 값을 자신 있게 말해요. 가격은 배운 뒤에도 계속 바뀌어요", 6))
+d.save("verify", o, "에이전트든 사람이든, 견적을 받으면 이 순서로 확인해요. 단위가 먼저예요. 시간 단가에 730을 곱했는지, 2천만 토큰을 20으로 바꿨는지 봐요. 둘째는 빠진 줄이에요. 여섯 항목을 부탁했으면 답도 여섯 줄이어야 해요. 셋째는 합계예요. 계산기로 더해 봐요. 넷째는 고른 줄이에요. 한 번 더 돌린 실행에서 합계는 맞았는데 가장 비싼 항목을 공인 IP라고 골랐어요. 9.49달러짜리 서버가 바로 위에 있었는데도요. 다섯째는 출처예요. 단가가 파일에 있는 값인지, 모델이 기억에서 꺼낸 값인지 봐요. 에이전트가 웹에서 단가를 찾아왔다면 다섯째가 가장 중요해요. 실제 계정이 있다면 AWS Pricing Calculator와 Google Cloud 가격 계산기로 한 번 더 확인해요.")
 
 # wrap ----------------------------------------------------------------------------------------------------------------
-d.trouble([["총액이 730배쯤 작아요", "시간 단가에 1을 곱했어요", "한 달 내내 켜면 730을 넣어요"], ["KeyError", "계획 파일의 이름이 단가표에 없어요", "prices.json의 key를 봐요"], ["확인한 지 …일이 지났어요", "단가를 본 지 90일이 넘었어요", "출처를 다시 읽고 값과 checked를 고쳐요"],
+d.trouble([["서버 줄이 1센트예요", "시간 단가에 1을 곱했어요", "한 달 내내 켜면 730을 넣어요"], ["KeyError", "계획 파일의 이름이 단가표에 없어요", "prices.json의 key를 봐요"], ["확인한 지 …일이 지났어요", "단가를 본 지 90일이 넘었어요", "출처를 다시 읽고 값과 checked를 고쳐요"],
            ["두 견적의 차이가 너무 커요", "켜 두는 시간이나 사양이 달라요", "묶음별로 나눠 조건부터 맞춰요"]],
           "견적을 내다 막히면 이 표를 봐요. 총액이 이상하게 작으면 단위예요. KeyError는 계획 파일에 적은 이름이 prices.json에 없다는 뜻이에요. 셋째 줄은 quote.py가 알려 줘요. 단가를 확인한 지 90일이 넘으면 다시 읽으라고 해요. 넷째 줄은 오늘 배운 거예요. 차이가 크면 결론을 내리기 전에 묶음별로 나눠서 어디서 갈렸는지 봐요.",
           cols=(("메시지·증상", 560), ("원인", 560), ("해결", 608)), fs=30, rowh=140)
@@ -291,4 +291,4 @@ d.cheatsheet("어느 클라우드를 고를까요 한 장", ("고르기", ME, [(
 
 PARTS = [("Lightbulb", OR, "들어가기", "hook", "question"), ("Search", ME, "상황으로 고르기", "ladder1", "mix"), ("Database", DATA, "단가표 읽기", "price", "unit"), ("Activity", GCP, "견적 내기", "server", "missing"), ("Chat", AGENT, "에이전트에게 견적 맡기기", "free", "verify")]
 d.finish(["cover", "toc", "hook", "question", "ladder1", "ladder2", "mix", "price", "unit", "server", "managed", "split", "flip", "cond", "missing", "free", "script", "verify", "trouble", "recap", "cheatsheet"], PARTS,
-         "1파트에서 세 배 가까이 다른 두 견적을 봐요. 2파트에서 상황으로 먼저 고르고, 3파트에서 단가 한 줄을 읽는 법을 익혀요. 4파트에서 견적을 두 번 내고, 어느 줄이 값을 갈랐는지, 언제 결론이 뒤집히는지 봐요. 5파트는 에이전트에게 견적을 맡겼을 때 생긴 일과 사람이 확인하는 순서예요.")
+         "1파트에서 세 배 넘게 다른 두 견적을 봐요. 2파트에서 상황으로 먼저 고르고, 3파트에서 단가 한 줄을 읽는 법을 익혀요. 4파트에서 견적을 두 번 내고, 어느 줄이 값을 갈랐는지, 언제 결론이 뒤집히는지 봐요. 5파트는 에이전트에게 견적을 맡겼을 때 생긴 일과 사람이 확인하는 순서예요.")

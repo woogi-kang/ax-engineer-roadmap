@@ -107,7 +107,7 @@ d.save("checks", o, "접속할 때 확인은 두 번 해요. 먼저 내가 서�
 o = d.page("keygen", P2, "명령 한 번에 파일 두 개가 생겨요")
 L1, L2 = O("195-01").split("\n"), O("195-02").split("\n")
 rows = cmd('ssh-keygen -t ed25519 -f ~/.ssh/club-key -N "" -C "club"') + [("out", l) for l in L1[1:3]] + cmd("ls -l ~/.ssh/club-key ~/.ssh/club-key.pub") + [("out", l) for l in L2[:2]]
-t = term("keygen", rows, top=42)
+t = term("keygen", rows, top=35)
 o.append(t.html())
 i1, i2 = t.find("kim staff 387"), t.find("kim staff  86")
 o.append(t.mark(1, i1, "club-key", ERR))

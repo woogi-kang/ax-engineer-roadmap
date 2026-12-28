@@ -21,10 +21,10 @@
   {
    "id": "e1",
    "chain": "e1",
-   "code": "AWS = {\"컨테이너\": 57.87, \"데이터베이스\": 20.87, \"모델\": 18.00, \"파일과 비밀 값\": 0.90}\nGCP = {\"컨테이너\": 0.71, \"데이터베이스\": 14.42, \"모델\": 18.00, \"파일과 비밀 값\": 0.52}\n\ngaps = {name: AWS[name] - GCP[name] for name in AWS}\ntotal = sum(gaps.values())\nfor name, gap in sorted(gaps.items(), key=lambda pair: -pair[1]):\n    print(f\"{name}: ${gap:.2f} ({gap / total:.0%})\")",
+   "code": "AWS = {\"컨테이너\": 68.82, \"데이터베이스\": 20.87, \"모델\": 18.00, \"파일과 비밀 값\": 0.90}\nGCP = {\"컨테이너\": 0.71, \"데이터베이스\": 14.42, \"모델\": 18.00, \"파일과 비밀 값\": 0.52}\n\ngaps = {name: AWS[name] - GCP[name] for name in AWS}\ntotal = sum(gaps.values())\nfor name, gap in sorted(gaps.items(), key=lambda pair: -pair[1]):\n    print(f\"{name}: ${gap:.2f} ({gap / total:.0%})\")",
    "expect": [
-    "컨테이너: $57.16 (89%)",
-    "데이터베이스: $6.45 (10%)",
+    "컨테이너: $68.11 (91%)",
+    "데이터베이스: $6.45 (9%)",
     "파일과 비밀 값: $0.38 (1%)",
     "모델: $0.00 (0%)"
    ],
@@ -35,12 +35,12 @@
   {
    "id": "e2",
    "chain": "e2",
-   "code": "ALWAYS_ON = 57.87               # AWS: 한 대와 로드 밸런서를 한 달 내내\nPER_HOUR = 0.12096 + 0.5 * 0.0126  # Cloud Run: 1 vCPU와 0.5GB로 한 시간 일할 때\n\nfor hours in [0.2, 4, 12, 15, 24]:  # 하루에 요청을 처리하는 시간. 바꿔 봐요\n    cost = PER_HOUR * hours * 730 / 24\n    winner = \"Cloud Run\" if cost < ALWAYS_ON else \"AWS\"\n    print(f\"하루 {hours}시간: ${cost:.2f}, 싼 쪽은 {winner}\")",
+   "code": "ALWAYS_ON = 68.82               # AWS: 한 대, 로드 밸런서, 공인 IP를 한 달 내내\nPER_HOUR = 0.12096 + 0.5 * 0.0126  # Cloud Run: 1 vCPU와 0.5GB로 한 시간 일할 때\n\nfor hours in [0.2, 4, 12, 18, 24]:  # 하루에 요청을 처리하는 시간. 바꿔 봐요\n    cost = PER_HOUR * hours * 730 / 24\n    winner = \"Cloud Run\" if cost < ALWAYS_ON else \"AWS\"\n    print(f\"하루 {hours}시간: ${cost:.2f}, 싼 쪽은 {winner}\")",
    "expect": [
     "하루 0.2시간: $0.77, 싼 쪽은 Cloud Run",
     "하루 4시간: $15.48, 싼 쪽은 Cloud Run",
     "하루 12시간: $46.45, 싼 쪽은 Cloud Run",
-    "하루 15시간: $58.06, 싼 쪽은 AWS",
+    "하루 18시간: $69.67, 싼 쪽은 AWS",
     "하루 24시간: $92.90, 싼 쪽은 AWS"
    ],
    "page": 13,

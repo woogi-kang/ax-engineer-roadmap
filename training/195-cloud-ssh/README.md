@@ -79,8 +79,9 @@ cat ~/.ssh/club-key.pub
 Your identification has been saved in /Users/kim/.ssh/club-key
 Your public key has been saved in /Users/kim/.ssh/club-key.pub
 …
--rw------- 1 kim staff 387 Dec 28 04:19 .ssh/club-key
--rw-r--r-- 1 kim staff  86 Dec 28 04:19 .ssh/club-key.pub
+-rw------- 1 kim staff 387 Dec 28 04:19 /Users/kim/.ssh/club-key
+-rw-r--r-- 1 kim staff  86 Dec 28 04:19 /Users/kim/.ssh/club-key.pub
+…
 ```
 
 - `club-key`가 개인 키, `club-key.pub`이 공개 키예요. `-rw-------`는 나만 읽을 수 있다는 뜻이에요.
@@ -227,6 +228,8 @@ docker compose restart server
 ssh -N -L 8080:web:80 club
 ```
 
+서버가 다시 켜지는 데 몇 초 걸려요. `kex_exchange_identification`이 나오면 아직 켜지는 중이니 잠깐 뒤에 마지막 줄을 다시 쳐요.
+
 브라우저에서 `http://localhost:8080`을 열거나 새 터미널에서 다시 불러요.
 
 ```
@@ -237,7 +240,7 @@ ssh -N -L 8080:web:80 club
 
 ### 5. 서버가 바뀌면
 
-서버를 지우고 새로 켠 뒤 다시 들어가요.
+서버를 지우고 새로 켠 뒤, 5초쯤 기다렸다가 다시 들어가요.
 
 ```bash
 docker compose rm -sf server
@@ -258,7 +261,10 @@ Host key verification failed.
 
 ```bash
 ssh-keygen -R "[localhost]:2222"
+ssh club whoami
 ```
+
+새 지문을 저장할지 물으면 `yes`를 쳐요.
 
 ### 6. 클라우드에서는
 
@@ -343,6 +349,7 @@ docker compose down
 | `Permissions 0644 … are too open` | 개인 키를 남도 읽을 수 있어요 | `chmod 600 키파일` |
 | `REMOTE HOST IDENTIFICATION HAS CHANGED!` | 저장한 지문과 서버 지문이 달라요 | 서버를 새로 만든 것이 맞을 때만 `ssh-keygen -R` |
 | `administratively prohibited: open failed` | 서버가 터널을 막아 뒀어요 | 서버의 `AllowTcpForwarding`을 관리자가 열어요 |
+| `kex_exchange_identification: … Connection reset by peer` | 서버가 아직 켜지는 중이에요 | 몇 초 뒤에 다시 쳐요 |
 | `Connection refused` | 그 포트에서 듣는 프로그램이 없어요 | 서버가 켜졌는지, 포트 번호가 맞는지 봐요 |
 | `Connection timed out` | 방화벽이나 주소에서 막혀 답이 없어요 | 3강의 방화벽 규칙과 공인 IP를 봐요 |
 | `bind [127.0.0.1]:8080: Address already in use` | 내 8080번을 다른 프로그램이 써요 | `-L 8081:web:80`처럼 앞 번호를 바꿔요 |

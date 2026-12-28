@@ -94,7 +94,7 @@ export AWS_PROFILE=lab
 
 ### 2. 서버 켜기
 
-운영체제 이미지를 찾아요. `al2023`은 Amazon Linux 2023이에요.
+운영체제 이미지를 찾아요. `al2023`은 Amazon Linux 2023이에요. 표 맨 위의 제목 칸은 빼고 옮겼어요.
 
 ```bash
 aws ec2 describe-images --filters 'Name=name,Values=al2023-ami-2023*x86_64' --query 'Images[].[ImageId,Name]' --output table
@@ -108,7 +108,7 @@ aws ec2 describe-images --filters 'Name=name,Values=al2023-ami-2023*x86_64' --qu
 +------------------------+----------------------------------------------------+
 ```
 
-첫 이미지로 가장 작은 축의 서버를 켜고 `club-web`이라고 이름 붙여요.
+첫 줄의 이미지로 가장 작은 축의 서버를 켜고 `club-web`이라고 이름 붙여요.
 
 ```bash
 aws ec2 run-instances --image-id ami-03104fb5221da4a51 --instance-type t3.micro --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=club-web}]' --query 'Instances[0].[InstanceId,State.Name]' --output text
@@ -125,7 +125,7 @@ i-8e0aeb66a734b4cd0	pending
 +----------------------+-----------+----------+-----------------+
 ```
 
-`pending`은 켜는 중, `running`은 켜졌다는 뜻이에요. 아래 명령의 `i-…`, `sg-…`, `eipalloc-…`는 여러분 화면에 나온 번호로 바꿔 쳐요.
+`pending`은 켜는 중, `running`은 켜졌다는 뜻이에요. `ami-…` 번호가 위와 다르면 내 화면의 첫 줄을 써요. 아래 명령의 `i-…`, `sg-…`, `eipalloc-…`도 여러분 화면에 나온 번호로 바꿔 쳐요.
 
 ### 3. 방화벽 열기
 
@@ -269,7 +269,7 @@ docker compose down
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
 | `Could not connect to the endpoint URL: "http://localhost:5055/"` | 흉내 AWS가 꺼졌어요 | `docker compose up -d` |
-| `Unable to locate credentials` | 새 터미널이라 `lab` 프로필이 빠졌어요 | `export AWS_PROFILE=lab` |
+| `You must specify a region`, `Unable to locate credentials` | 새 터미널이라 `lab` 프로필이 빠졌어요 | `export AWS_PROFILE=lab` |
 | `The instance ID … does not exist` | 번호를 README에서 그대로 옮겼거나 컨테이너를 다시 켰어요 | `describe-instances`로 내 번호를 봐요 |
 
 ## 강사용

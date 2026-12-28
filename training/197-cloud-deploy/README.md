@@ -26,6 +26,7 @@
 | --- | :---: |
 | 이미지 만들기, `PORT`, `linux/amd64` | 5강 |
 | nginx가 요청을 넘겨주기 | Docker와 데이터베이스 3강 |
+| 로컬 모델로 도는 Claude Code, `show_run.py` | AI 에이전트와 하네스 2강 |
 
 ## 구성
 
@@ -64,7 +65,7 @@ docker compose up -d --build
 
 ### 1. 한 대일 때
 
-같은 명령을 세 번 쳐요.
+앱이 켜지는 데 5초쯤 걸려요. 이 강의에서 `Connection reset`이나 `502 Bad Gateway`가 나오면 잠깐 뒤에 다시 쳐요. 같은 명령을 세 번 쳐요.
 
 ```bash
 curl http://localhost:8000/
@@ -80,11 +81,11 @@ curl http://localhost:8000/
 
 ### 2. 세 대로 늘리면
 
-손님이 몰려 클라우드가 서버를 늘렸다고 쳐요. `curl`을 여섯 번 치면 숫자가 어떻게 나올까요?
+손님이 몰려 클라우드가 서버를 늘렸다고 쳐요. 여섯 번 부르면 숫자가 어떻게 나올까요? 서버를 늘리고 5초쯤 기다렸다가 둘째 줄을 쳐요. 2초씩 쉬면서 여섯 번 부르는 명령이에요.
 
 ```bash
 docker compose up -d --scale app=3
-curl http://localhost:8000/
+for i in 1 2 3 4 5 6; do curl -s http://localhost:8000/; echo; sleep 2; done
 ```
 
 ```
@@ -95,6 +96,8 @@ curl http://localhost:8000/
 {"server":"02d4","memory":2,"file":2}
 {"server":"b357","memory":2,"file":2}
 ```
+
+어느 서버가 답할지는 그때그때 달라요. 서버 이름이 하나만 나오면 둘째 줄을 한 번 더 쳐요.
 
 서버마다 따로 세고 있어요. 파일도 컨테이너마다 따로라서 소용없어요. 로그인 정보나 장바구니를 이렇게 저장하면, 손님은 새로고침할 때마다 로그인이 풀렸다 붙었다 해요.
 
@@ -142,7 +145,21 @@ bash first.sh
 
 ### 5. 진짜 배포 명령
 
-계정이 있어야 해서 읽기만 해요. 두 명령에서 짝이 되는 곳을 찾아봐요.
+계정이 있어야 해서 읽기만 해요. 먼저 5강의 이미지를 저장소에 올려요. 저장소 주소를 넣은 이름을 붙이고, 로그인하고, 올려요.
+
+```bash
+docker tag cafe-api asia-northeast3-docker.pkg.dev/프로젝트_ID/cafe/cafe-api:1
+gcloud auth configure-docker asia-northeast3-docker.pkg.dev
+docker push asia-northeast3-docker.pkg.dev/프로젝트_ID/cafe/cafe-api:1
+```
+
+AWS는 주소가 `계정번호.dkr.ecr.ap-northeast-2.amazonaws.com/cafe-api:1`이고, 로그인을 이렇게 해요. 나머지 두 줄은 같아요.
+
+```bash
+aws ecr get-login-password | docker login --username AWS --password-stdin 계정번호.dkr.ecr.ap-northeast-2.amazonaws.com
+```
+
+그다음이 배포예요. 두 명령에서 짝이 되는 곳을 찾아봐요.
 
 ```bash
 gcloud run deploy cafe-api \
@@ -226,6 +243,7 @@ claude -p "visits.py를 읽고, 서버가 여러 대로 늘거나 다시 켜지�
 | 증상 | 원인 | 해결 |
 | --- | --- | --- |
 | `Container failed to start` (Cloud Run) | 앱이 `PORT`나 `0.0.0.0`에서 안 들어요 | 5강의 `fastapi run`과 `PORT`를 확인해요 |
+| `502 Bad Gateway`, `Connection reset by peer` | 앱이 아직 켜지는 중이에요 | 5초쯤 뒤에 다시 불러요 |
 | `exec format error` | 이미지의 CPU 종류가 달라요 | `--platform linux/amd64`로 다시 만들어요 |
 | 서버가 켜졌다 꺼지기를 되풀이해요 | 살아 있는지 묻는 주소가 200을 안 줘요 | 로그인 없이 답하는 주소로 바꿔요 |
 | 새로고침하면 로그인이 풀려요 | 로그인 정보가 한 서버의 메모리에 있어요 | 토큰이나 데이터베이스로 옮겨요 |
@@ -240,7 +258,7 @@ bash tools/demo.sh
 ```
 
 - 1~4절의 출력을 `tools/out/197-NN.txt`에 다시 받아요. 1분 안에 끝나요. 첫 답의 시간은 컴퓨터마다 달라요.
-- nginx는 이름을 1초마다 다시 찾아 여러 서버로 나눠 보내요. 그래서 어느 서버가 답할지는 그때그때 달라요.
+- nginx는 서버 목록을 1초마다 다시 찾아요. 쉬지 않고 부르면 한 서버만 답해서, 2절의 명령은 2초씩 쉬어요.
 - 5절의 명령은 여기서 돌려 보지 않았어요. 문서로 확인했어요(2026-12-28). [ECS Express Mode 시작하기](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/express-service-getting-started.html), [만들어지는 자원과 기본값](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/express-service-work.html), [gcloud run deploy](https://docs.cloud.google.com/sdk/gcloud/reference/run/deploy), [최소 인스턴스](https://docs.cloud.google.com/run/docs/configuring/min-instances), [Cloud Run 문제 해결](https://docs.cloud.google.com/run/docs/troubleshooting), [Lambda Web Functions](https://aws.amazon.com/blogs/aws/announcing-aws-lambda-web-functions-for-fast-consistent-web-app-performance-anywhere/)
 - 강사 계정에서 찍을 화면: Cloud Run 배포 결과와 주소, ECS Express Mode 서비스와 같이 생긴 로드 밸런서, 두 곳의 이미지 저장소.
 

@@ -145,6 +145,8 @@ MODEL_NAME=openai.gpt-oss-120b-1:0
 uv run --env-file wrong.env ask.py
 ```
 
+긴 오류의 마지막 줄이에요.
+
 ```
 openai.NotFoundError: Error code: 404 - model 'openai.gpt-oss-120b-1:0' not found
 ```

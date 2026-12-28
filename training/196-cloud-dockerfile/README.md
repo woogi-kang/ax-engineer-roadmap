@@ -28,6 +28,7 @@
 | `docker run -p`, `docker logs`, 이미지와 컨테이너 | Docker와 데이터베이스 1강 |
 | `docker compose up -d` | Docker와 데이터베이스 2강 |
 | 카페 API(`~/cafe-api`)와 `uv` | FastAPI 13강 |
+| 로컬 모델로 도는 Claude Code, `show_run.py` | AI 에이전트와 하네스 2강 |
 
 8000번 포트를 써요. 켜 둔 `fastapi dev`가 있으면 먼저 `Ctrl+C`로 꺼요.
 
@@ -105,6 +106,8 @@ cafe-api:latest   0d49de15699b        386MB         94.7MB
 
 ### 2. 켰는데 안 열려요
 
+서버가 켜지는 데 3~5초 걸려요. `docker logs cafe`에 `Uvicorn running`이 나온 뒤에 `curl`을 쳐요.
+
 ```bash
 docker run -d --name cafe -p 8000:8000 cafe-api
 curl http://localhost:8000/
@@ -129,7 +132,7 @@ curl http://localhost:8000/
 {"message":"우리 카페 API예요"}
 ```
 
-메뉴는 어떨까요? `my-pg`가 켜져 있어도 결과는 같아요.
+같은 `Connection reset`이 나오면 아직 켜지는 중이니 몇 초 뒤에 다시 불러요. 메뉴는 어떨까요? `my-pg`가 켜져 있어도 결과는 같아요.
 
 ```bash
 curl http://localhost:8000/menus
@@ -309,13 +312,11 @@ linux/amd64
 
 M 시리즈 Mac에서는 `linux/arm64`가 나와요. Cloud Run은 `linux/amd64`를 받고, ECS는 작업 정의에 적은 CPU와 이미지의 CPU를 맞춰요. 올릴 이미지는 `docker build --platform linux/amd64 -t cafe-api .`로 만들어요. Mac에서는 흉내 내며 만들어서 더 걸려요.
 
-**이미지를 두는 곳.** 내 컴퓨터의 이미지를 클라우드가 가져가려면 저장소에 올려야 해요.
-
-AWS에서는 ECR, GCP에서는 Artifact Registry예요. 이름만 다르고 둘 다 `docker push`로 올려요. 6강에서 해요.
+**이미지를 두는 곳.** 내 컴퓨터의 이미지를 클라우드가 가져가려면 저장소에 올려야 해요. AWS에서는 ECR, GCP에서는 Artifact Registry예요. 이름만 다르고 둘 다 `docker push`로 올려요. 명령은 6강에서 봐요.
 
 ### 7. 같은 일을 에이전트에게
 
-Dockerfile을 지우고 Claude Code에게 맡겨요. 규칙은 [project/CLAUDE.md](./project/CLAUDE.md)에 적었어요.
+Dockerfile을 지우고 Claude Code에게 맡겨요. 강의 폴더의 `project`에서 규칙 파일 [CLAUDE.md](./project/CLAUDE.md)와 `show_run.py`를 내 폴더로 옮기고 시작해요.
 
 ```bash
 rm Dockerfile
@@ -340,7 +341,7 @@ CMD ["uv", "run", "--no-dev", "fastapi", "run", "main.py"]
 규칙을 적어 주고 세 번 돌렸더니 세 번 모두 빌드됐고 첫 주소가 답했어요. 규칙 없이 부탁했을 때는 uv가 없는 이미지에서 `uv sync`를 부르는 Dockerfile을 썼고, 빌드가 멈췄어요. 에이전트는 두 경우 모두 "만들었다"고 답했어요. 그래서 사람이 세 가지를 직접 확인해요.
 
 1. **빌드가 되나요?** `docker build -t cafe-api .`
-2. **밖에서 답하나요?** 켜고 `curl http://localhost:8000/`
+2. **밖에서 답하나요?** `docker rm -f cafe` 뒤에 `docker run -d --name cafe -p 8000:8000 --env-file api.env cafe-api`로 켜고 `curl http://localhost:8000/`
 3. **들어가면 안 되는 파일이 있나요?** `docker run --rm cafe-api ls -A`
 
 에이전트에게 Bash를 주지 않아서, 파일은 쓰지만 이미지를 만들거나 올리지는 못해요. 올리는 권한은 11강에서 다뤄요.
@@ -367,7 +368,7 @@ docker compose down
 
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
-| `Recv failure: Connection reset by peer` | 앱이 컨테이너 안의 `127.0.0.1`에서만 들어요 | `fastapi run`으로 켜서 `0.0.0.0`에서 듣게 해요 |
+| `Recv failure: Connection reset by peer` | 앱이 아직 켜지는 중이거나 컨테이너 안의 `127.0.0.1`에서만 들어요 | 몇 초 뒤에도 같으면 `docker logs`의 주소를 보고 `fastapi run`으로 켜요 |
 | `connection to server at "127.0.0.1", port 5432 failed` | `localhost`가 컨테이너 자신을 가리켜요 | `DSN`의 `host`를 데이터베이스 서비스 이름으로 줘요 |
 | `ValidationError: 2 validation errors for Settings` | 이미지에 `.env`가 없고 환경 변수도 안 줬어요 | `--env-file api.env`나 compose의 `env_file`로 줘요 |
 | `port is already allocated` | 8000번을 다른 컨테이너가 써요 | `docker ps`로 찾아 끄거나 `-p 8001:8000` |
@@ -379,18 +380,11 @@ docker compose down
 <details>
 <summary>파일 구조와 다시 만드는 법</summary>
 
-```bash
-python3 tools/demo.py
-python3 tools/gen.py slides
-node ../tools/build_player.js slides cloud-dockerfile-slides.html
-```
-
 - `start/`는 FastAPI 13강 끝 코드(`131-fastapi-first/tools/cafe-api-steps/s191`)이고, `project/`는 이 강의의 끝 모습이에요.
-- 1~6절의 출력을 `tools/out/196-NN.txt`에 다시 받아요. 1분쯤 걸리고, 만든 이미지와 컨테이너는 지워요. README의 빌드 화면은 줄 끝의 빈칸을 줄이고 필요한 줄만 옮겼어요.
+- `python3 tools/demo.py`가 1~6절의 출력을 `tools/out/196-NN.txt`에 다시 받아요. 1분쯤 걸리고, 만든 이미지와 컨테이너는 지워요. README의 빌드 화면은 줄 끝의 빈칸을 줄이고 필요한 줄만 옮겼어요.
 - 2026-12-28 클라우드 작업 컴퓨터(linux/amd64)에서 받았어요. Docker 29.10.2, Compose 5.8.1, 이미지 안 uv 0.14.0이에요. `linux/arm64`와 `--platform` 빌드는 여기서 돌려 보지 않았어요. 강사 Mac에서 확인해요.
 - 7절은 Claude Code 2.1.358과 `qwen3-4b-32k`로 이 폴더의 `start/`를 두고 세 번 받았어요. 규칙 없이 부탁한 시험은 작은 연습 앱으로 한 번 했어요. 옮긴 결과는 `tools/out/196-15`, `196-16`에 있어요.
-- `port is already allocated`와 `uv: not found`는 재현 출력을 남기지 않은 표준 문구예요.
-- 설정을 코드 밖으로 빼는 일은 FastAPI 11강이 맡고, 여기서는 앱 코드를 고치지 않아요. 상태 확인 주소처럼 앱에 더할 것이 생기면 FastAPI 쪽에 둬요.
+- `port is already allocated`와 `uv: not found`는 표준 문구예요. 설정과 상태 확인 주소처럼 앱 코드를 고치는 일은 FastAPI 과목이 맡아요.
 - 6절은 문서로 확인했어요(2026-12-28). [Cloud Run 문제 해결](https://docs.cloud.google.com/run/docs/troubleshooting)(`0.0.0.0`, `PORT`, `linux/amd64`), [ECS의 ARM 지정](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-arm-specifying.html)
 
 </details>

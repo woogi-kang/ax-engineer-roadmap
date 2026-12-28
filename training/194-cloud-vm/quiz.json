@@ -5,7 +5,7 @@
       "questions": [
         {
           "id": "f1",
-          "q": "새 터미널을 열고 바로 `aws ec2 describe-instances`를 쳤더니 `Unable to locate credentials`가 나왔어요. 무엇을 빠뜨렸나요?",
+          "q": "새 터미널을 열고 바로 `aws ec2 describe-instances`를 쳤더니 `You must specify a region`이 나왔어요. 무엇을 빠뜨렸나요?",
           "choices": [
             "`docker compose up -d`",
             "`export AWS_PROFILE=lab`",

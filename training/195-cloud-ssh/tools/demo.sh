@@ -1,5 +1,5 @@
 #!/bin/bash
-# 192강 README와 덱의 출력 칸을 실제로 실행해서 만들어요. Docker와 OpenSSH 클라이언트가 필요해요.
+# 4강 README와 덱의 출력 칸을 실제로 실행해서 만들어요. Docker와 OpenSSH 클라이언트가 필요해요.
 #
 #     bash tools/demo.sh
 #
@@ -19,11 +19,11 @@ C="docker compose -p club-lab -f $LESSON/project/compose.yaml"
 clean() { $C down >/dev/null 2>&1; }
 wait_ssh() { for _ in $(seq 40); do docker logs club-server 2>&1 | grep -q '\[ls.io-init\] done' && break; sleep 0.5; done; sleep 1; }
 serve() { $C up -d >/dev/null 2>&1; wait_ssh; }
-save() { sed -e "s#$HOME#/Users/kim#g" > "$OUT/192-$1.txt"; echo "저장 192-$1"; }
+save() { sed -e "s#$HOME#/Users/kim#g" > "$OUT/195-$1.txt"; echo "저장 195-$1"; }
 clean
 
 ssh-keygen -t ed25519 -f ~/.ssh/club-key -N "" -C "club" 2>&1 | save 01
-{ ls -l ~/.ssh/club-key ~/.ssh/club-key.pub | sed "s#$(id -un) $(id -gn)#kim staff#; s#$HOME/##"; echo; cat ~/.ssh/club-key.pub; } | save 02
+{ ls -l ~/.ssh/club-key ~/.ssh/club-key.pub | sed "s#$(id -un) $(id -gn)#kim staff#"; echo; cat ~/.ssh/club-key.pub; } | save 02
 serve
 $C ps --format 'table {{.Name}}\t{{.Ports}}' | save 03
 

@@ -202,7 +202,7 @@ cafe1234
 aws: [ERROR]: An error occurred (AccessDenied) when calling the ListObjectsV2 operation: Access Denied
 ```
 
-`app-policy.json`의 `Resource`는 `*`예요. 흉내 AWS가 비밀 값의 이름까지는 검사하지 못해서 그래요. 진짜 계정에서는 `arn:aws:secretsmanager:리전:계정번호:secret:club/db-password-*`처럼 그 비밀 하나로 좁혀요.
+`app-policy.json`의 `Resource`는 `*`예요. 흉내 AWS는 비밀 값을 이름으로 좁히면 맞는 이름이어도 거절해서 그래요. 진짜 계정에서는 `arn:aws:secretsmanager:리전:계정번호:secret:club/db-password-*`처럼 그 비밀 하나로 좁혀요.
 
 **파일에 적는 것과 무엇이 다른가요?** 누가 언제 꺼냈는지 기록이 남고, 바꿀 때 한 곳만 바꾸면 되고, 이미지와 Git에 들어갈 일이 없어요. 대신 비밀 하나마다 요금이 있으니, 혼자 연습하는 동안은 `.env`와 `.dockerignore`로 충분해요.
 
@@ -277,9 +277,10 @@ docker compose down
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
 | `AccessDenied` | 정책에 그 동작이나 자원이 없어요 | `when calling the` 뒤의 동작을 보고 그것만 더해요 |
-| `InvalidAccessKeyId` | 지웠거나 잘못 붙여 넣은 키예요 | 새 키를 만들어 프로필에 넣어요 |
+| `InvalidAccessKeyId` | 키 번호가 지워졌거나 잘못 붙여 넣은 거예요 | 새 키를 만들어 프로필에 넣어요 |
+| `SignatureDoesNotMatch` | 번호는 맞는데 뒤의 비밀 키를 잘못 붙여 넣었어요 | 비밀 키를 다시 붙여 넣어요 |
 | `Unable to load paramfile file://agent-policy.json` | 다른 폴더에서 쳤어요 | `cd ~/practice/cloud-iam` |
-| `make_bucket failed … BucketAlreadyOwnedByYou` | `setup.sh`를 두 번 실행했어요 | `docker compose down` 뒤에 다시 켜요 |
+| `make_bucket failed … InvalidAccessKeyId` | `setup.sh`를 두 번 실행했어요 | `docker compose down` 뒤에 다시 켜요 |
 
 ## 강사용
 

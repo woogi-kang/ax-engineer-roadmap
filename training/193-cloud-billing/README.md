@@ -116,6 +116,7 @@ python3 bill.py old-test "이름 없음" first-try tutorial-vpc
 ```
 
 ```
+…
 $ 91.38  합계
 $ 14.55  old-test, 이름 없음, first-try, tutorial-vpc을(를) 지운 뒤
 ```

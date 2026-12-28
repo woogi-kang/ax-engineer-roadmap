@@ -278,7 +278,7 @@ d.save("walls", o, "에이전트를 막는 방법은 세 겹이에요. 규칙 �
 d.trouble([["AccessDenied", "정책에 그 동작이나 자원이 없어요", "when calling the 뒤를 보고 그것만 더해요"], ["InvalidAccessKeyId", "지웠거나 잘못 붙여 넣은 키예요", "새 키를 프로필에 넣어요"],
            ["되던 명령이 갑자기 거절돼요", "다른 프로필로 치고 있어요", "get-caller-identity로 누구인지 봐요"],
            ["Unable to load paramfile", "정책 파일이 없는 폴더에서 쳤어요", "cd ~/practice/cloud-iam"],
-           ["BucketAlreadyOwnedByYou", "setup.sh를 두 번 실행했어요", "docker compose down 뒤에 다시 켜요"]],
+           ["make_bucket failed", "setup.sh를 두 번 실행했어요", "docker compose down 뒤에 다시 켜요"]],
           "오늘 가장 많이 볼 것은 위의 두 줄이에요. AccessDenied면 막힌 동작을 읽고, InvalidAccessKeyId면 키를 다시 봐요. 세 번째는 실습 중에 자주 생겨요. 프로필을 kim과 agent로 오가다 보면 지금 누구인지 잊기 쉬워요. 새 터미널을 열면 AWS_PROFILE도 비어 있어요. 아래 두 줄은 실습 폴더와 setup.sh 때문에 나는 오류예요.",
           cols=(("메시지·증상", 600), ("원인", 560), ("해결", 568)), fs=30, rowh=124)
 d.recap([("지금 누구인지 헷갈릴 때", "get-caller-identity", "aws sts get-caller-identity", ME), ("에이전트에게 키를 줄 때", "읽기만 되는 신분", "put-user-policy … agent-policy.json", AGENT),

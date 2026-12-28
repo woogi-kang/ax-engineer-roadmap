@@ -34,8 +34,8 @@
     {
      "cmd": "ls -l ~/.ssh/club-key ~/.ssh/club-key.pub",
      "out": [
-      "-rw------- 1 kim staff 387 Dec 28 04:19 .ssh/club-key",
-      "-rw-r--r-- 1 kim staff  86 Dec 28 04:19 .ssh/club-key.pub"
+      "-rw------- 1 kim staff 387 Dec 28 04:19 /Users/kim/.ssh/club-key",
+      "-rw-r--r-- 1 kim staff  86 Dec 28 04:19 /Users/kim/.ssh/club-key.pub"
      ]
     }
    ],

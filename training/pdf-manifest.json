@@ -600,22 +600,22 @@
     "htmlSha256": "9b42b5237ca7b51a0630d02bef846910f617613c7447eb816ca4e5b1d47a8e9b"
   },
   "194-cloud-vm/cloud-vm-slides.pdf": {
-    "htmlSha256": "42fb0c437fb17328a1d27acaf54cfdd13fa977f1035c20d6544e2f192d835fea"
+    "htmlSha256": "7b2a0075ae316e6f2eff381c3a01f0e64cfd90e9428f0b5b9624c0af137d14bb"
   },
   "195-cloud-ssh/cloud-ssh-slides.pdf": {
-    "htmlSha256": "18d7d628b3804bbde0590225484eaa74ca0a5df0a51c6319a68e293f9d6fcfde"
+    "htmlSha256": "bedb8aa697b1618856ce8ef29a970d08a5d4c8326329cc889aecc6156736b672"
   },
   "196-cloud-dockerfile/cloud-dockerfile-slides.pdf": {
     "htmlSha256": "b560390580aa0e45cf16db601e35ad5fe923c9734736e4daed5804cfb055dd9f"
   },
   "197-cloud-deploy/cloud-deploy-slides.pdf": {
-    "htmlSha256": "e850f139d759e2d0b142236d4667e495261ea6597707271e2620567bd92364a9"
+    "htmlSha256": "2c98a5461bb8e6bd6f5fa006ee25b887390610794ec0181723bb129c3d2aa9a0"
   },
   "198-cloud-storage-db/cloud-storage-db-slides.pdf": {
     "htmlSha256": "495d920ef3cb02c3751ed35eade912c4a74ea8040780ec11259262a8d9dee6be"
   },
   "199-cloud-iam-secrets/cloud-iam-secrets-slides.pdf": {
-    "htmlSha256": "58347d5b04b3fb746696ee54bd773fa7b31cc9ccfe678da881163c13d6b23b28"
+    "htmlSha256": "980efd1fd6e699c5d9b7ff63d9d3ca18a13741a076b42ae6eeb932a43082e5e4"
   },
   "200-cloud-models/cloud-models-slides.pdf": {
     "htmlSha256": "2337655593e8b95da49a4de131ed35865aebe6db3d1ec3c3521be3ae8ac2a4ac"
@@ -627,6 +627,6 @@
     "htmlSha256": "e675229dcbf4bd0a9f5202b6833f835241812b90dcbc45fee87c6ce227b283d7"
   },
   "203-cloud-choose/cloud-choose-slides.pdf": {
-    "htmlSha256": "276c1f9e028a833202c1e00691fe8c2041526a013f5bb1fabb3bc0d00ca241fa"
+    "htmlSha256": "f0400e44f24b88f06b204e83aa3317b7e7861990a86b7f6caba582687c7b32b9"
   }
 }

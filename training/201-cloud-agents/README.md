@@ -74,7 +74,7 @@ cd ~/practice/cloud-agent
 [agent.py](./project/agent.py)는 주소가 두 개예요.
 
 - `GET /ping`: 살아 있는지 물어보는 곳이에요. `{"status":"Healthy"}`로 답해요.
-- `POST /invocations`: 질문을 받아 답해요. `find_notice` 도구로 모집 공고를 찾아봐요. 도구를 네 번 넘게 부르면 멈춰요.
+- `POST /invocations`: 질문을 받아 답해요. `find_notice` 도구로 모집 공고를 찾아봐요. 질문 하나에 모델을 네 번까지만 불러요.
 
 두 주소와 8080번 포트는 AgentCore Runtime이 정해 둔 약속이에요. 약속만 지키면 안에서 무엇으로 만들었는지는 묻지 않아요.
 
@@ -95,6 +95,8 @@ docker run -d --name agent -p 8080:8080 --env-file local.env recruit-agent
 curl http://localhost:8080/ping
 ```
 
+켜지는 데 5초쯤 걸려요. `Connection reset by peer`가 나오면 마지막 줄을 다시 쳐요.
+
 ```
 MODEL_URL=http://host.docker.internal:11434/v1
 MODEL_KEY=ollama
@@ -105,7 +107,7 @@ MODEL_NAME=qwen3:4b-instruct-2507-q4_K_M
 {"status":"Healthy"}
 ```
 
-`curl`이 모델에 닿지 못하면 Ollama가 바깥 요청도 받게 켜져 있는지 봐요. Mac과 Windows의 Docker Desktop에서는 그대로 돼요.
+다음 절의 질문에 `Internal Server Error`가 오면 모델에 닿지 못한 거예요. `docker logs agent`에 `Connection error`가 있는지 봐요. Mac과 Windows의 Docker Desktop에서는 그대로 돼요. 리눅스에서는 `docker run`에 `--add-host host.docker.internal:host-gateway`를 더하고, Ollama가 바깥 요청도 받게 켜요.
 
 ### 3. 두 손님이 따로 물으면
 
@@ -128,6 +130,8 @@ curl -X POST http://localhost:8080/invocations -H "Content-Type: application/jso
 - 그런데 `lee`의 답은 틀렸어요. 1년을 4학기로 셈해 12만 원이라고 했어요. 세션을 나누는 것은 자리를 나눌 뿐이고, 답이 맞는지는 따로 확인해야 해요(RAG 5강).
 
 ### 4. 다시 켜면 잊어요
+
+다시 켜고 5초쯤 기다렸다가 물어요.
 
 ```bash
 docker restart agent
@@ -157,6 +161,7 @@ curl -X POST http://localhost:8080/invocations -H "Content-Type: application/jso
 
 **올리기 전에 볼 것**
 
+- 세션 이름: AgentCore Runtime은 33글자부터 256글자까지 받아요. 실습의 `kim`은 짧아서 안 돼요. 손님마다 긴 무작위 이름을 만들어 써요.
 - 이미지의 CPU 종류: AgentCore Runtime은 기본이 ARM이에요. 이미지와 실행 환경을 같은 것으로 맞춰요.
 - 신분: 에이전트에게 역할이나 서비스 계정을 따로 주고, 도구가 쓰는 권한만 붙여요.
 - 끝: 도구를 부르는 횟수와 시간에 한도를 둬요. 끝나면 지우고, 지워졌는지 봐요.
@@ -193,7 +198,8 @@ docker rm -f agent
 
 | 증상 | 원인 | 해결 |
 | --- | --- | --- |
-| `Internal Server Error`와 `Connection error` | 컨테이너가 Ollama에 닿지 못해요 | `MODEL_URL`이 `localhost`가 아니라 `host.docker.internal`인지 봐요 |
+| `Connection reset by peer` | 에이전트가 아직 켜지는 중이에요 | 몇 초 뒤에 다시 쳐요 |
+| `Internal Server Error`, `docker logs agent`에 `Connection error` | 컨테이너가 Ollama에 닿지 못해요 | `MODEL_URL`이 `localhost`가 아니라 `host.docker.internal`인지 봐요 |
 | 앞에서 한 말을 몰라요 | 세션 이름이 다르거나 서버가 다시 켜졌어요 | 같은 세션 이름을 보내고, 대화를 밖에 저장해요 |
 | 공고에 없는 내용을 답해요 | 모델이 빈 곳을 지어냈어요 | `used`가 비었는지 보고, 차 있어도 공고와 견줘요. 없는 내용은 운영진에게 넘겨요 |
 

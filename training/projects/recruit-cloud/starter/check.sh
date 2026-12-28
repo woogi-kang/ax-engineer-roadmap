@@ -14,6 +14,12 @@ user() {
 }
 post() { curl -s -X POST -H "Content-Type: text/plain" -d "$2" "http://localhost:5055/moto-api/$1" > /dev/null; }
 OK=0
+tries=0
+until curl -s -o /dev/null http://localhost:5055/moto-api/; do
+  tries=$((tries + 1))
+  if [ "$tries" -gt 20 ]; then echo "흉내 AWS가 꺼졌어요. docker compose up -d 뒤에 다시 쳐요."; exit 1; fi
+  sleep 0.5
+done
 try() {
   want=$1 who=$2 what=$3
   shift 3

@@ -278,7 +278,7 @@ d.save("check", o, "에이전트의 답이 맞는지 사람이 같은 목록을 
 # =====================================================================================================================
 # wrap
 # =====================================================================================================================
-d.trouble([["Could not connect to the endpoint URL: …", "흉내 AWS가 꺼졌어요", "docker compose up -d로 다시 켜요"], ["Unable to locate credentials", "새 터미널이라 lab 프로필이 빠졌어요", "export AWS_PROFILE=lab을 다시 쳐요"],
+d.trouble([["Could not connect to the endpoint URL: …", "흉내 AWS가 꺼졌어요", "docker compose up -d로 다시 켜요"], ["You must specify a region", "새 터미널이라 lab 프로필이 빠졌어요", "export AWS_PROFILE=lab을 다시 쳐요"],
            ["The instance ID … does not exist", "교안의 번호를 그대로 쳤거나 컨테이너를 다시 켰어요", "describe-instances로 내 번호를 봐요"]],
           "막히면 이 세 줄부터 봐요. 첫 줄은 흉내 AWS가 꺼져 있을 때예요. 둘째 줄은 새 터미널을 열었을 때 가장 많이 만나요. export는 그 터미널에서만 살아 있어요. 셋째 줄은 화면의 번호를 그대로 옮겨 쳤을 때 나와요. 서버 번호와 주소 번호는 켤 때마다 새로 정해져요. 메시지의 말줄임표 자리에는 주소나 번호가 나와요. 세 메시지는 AWS CLI의 표준 문구이고, 이 덱에서 따로 재현하지는 않았어요.",
           cols=(("메시지", 720), ("원인", 500), ("해결", 508)), fs=28, rowh=160)

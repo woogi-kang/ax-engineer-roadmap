@@ -156,7 +156,7 @@
         },
         {
           "id": "k2",
-          "q": "프로필에 키를 붙여 넣다가 한 글자를 빠뜨렸어요. 어떤 오류가 날까요?",
+          "q": "프로필에 키 번호(`AccessKeyId`)를 붙여 넣다가 한 글자를 빠뜨렸어요. 어떤 오류가 날까요?",
           "choices": [
             "`InvalidAccessKeyId`",
             "`AccessDenied`",
