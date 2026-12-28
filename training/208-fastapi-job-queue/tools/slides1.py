@@ -274,7 +274,7 @@ o.append(table(96, 192, 1728, [("맡길 일", 600), ("사라지거나 길어지�
 o.append(p(f"position:absolute;left:96px;top:640px;width:1728px;font-size:31px;font-weight:700;color:{INK}", "손님 60명이 한꺼번에 주문하면 BackgroundTasks도 줄을 서요", fade(2)))
 o.append(big(96, 700, 520, f"{rb_[-1]:.1f}", "초", "BackgroundTasks로 메일을 보낼 때 가장 늦은 답", RED, 2, size=76))
 o.append(big(660, 700, 520, f"{rq_[-1]:.1f}", "초", "할 일을 줄에 적기만 할 때 가장 늦은 답", SRV, 2, size=76))
-o.append(note_box(1240, 710, 584, b("일꾼 40명을 같이 써요", RED) + "<br>주문을 받는 일꾼이 답을 보낸 뒤 메일까지 붙들고 있어서, 다음 손님이 자리를 기다려요", RED, 3, 27))
+o.append(note_box(1240, 710, 584, b("일꾼 40명을 같이 써요", RED) + "<br>메일 보내기도 같은 일꾼이 맡아요. 메일에 붙들린 일꾼이 많으면 다음 손님이 자리를 기다려요", RED, 3, 27))
 W("enough", o, "맡긴 일이 사라졌을 때 누가 곤란한지 물어보면 고르기 쉬워요. 방문 기록처럼 하나쯤 빠져도 되는 짧은 일은 BackgroundTasks가 가장 간단해요. FastAPI 공식 문서도 작은 일에는 이 도구를, 무거운 계산에는 큐를 쓰는 도구를 권해요. 영수증처럼 꼭 가야 하는 일과 오래 걸리는 일은 큐에 맡겨요. 숫자는 60명이 같은 순간에 주문했을 때 가장 늦게 답을 받은 손님의 시간이에요. 15강에서 본 것처럼 def 함수는 스레드 40개가 나눠 맡아요. add_task로 맡긴 def 함수도 같은 40개를 써요. 40명이 메일을 보내느라 3초씩 붙들려 있으면 다음 손님은 자리가 날 때까지 기다려요. 오른쪽 숫자는 오늘 만들 끝 코드로 잰 값이에요." + TIMEN)
 
 # =====================================================================================================================
@@ -297,7 +297,7 @@ o.append(label(494, 330, "넣기", SRV, 1, 25, mono=False)); o.append(label(1352
 STP = [("작업", "할 일 하나예요. 번호, 종류, 상태를 적어 둬요", RDS), ("큐(queue)", "먼저 들어온 것부터 나가는 줄이에요. 음료 주문표를 꽂아 두는 줄과 같아요", RDS), ("작업자(worker)", "줄에서 하나씩 꺼내 처리하는 프로그램이에요. 서버와 따로 켜요", WK)]
 o.append(f'<div style="position:absolute;left:96px;top:676px;width:1728px;display:flex;flex-direction:column">'
          + "".join(f'<div{rise(4)} style="height:86px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">' + p(f"width:330px;flex:none;font-size:31px;font-weight:700;color:{c}", t) + p(f"flex:1;font-size:29px;line-height:1.4;color:{INK};word-break:keep-all", d) + '</div>' for t, d, c in STP) + '</div>')
-W("idea", o, "카페의 주문표를 떠올리면 쉬워요. 계산대 직원은 주문표를 꽂고 바로 다음 손님을 받아요. 안쪽 직원은 먼저 꽂힌 주문표부터 하나씩 가져가서 만들어요. 계산대가 카페 서버, 주문표 줄이 Redis, 안쪽 직원이 작업자예요. 줄을 두 개 두는 점이 중요해요. 꺼낸 작업을 그냥 지우지 않고 하는 중인 줄로 옮겨 둬요. 그래야 작업자가 하다가 꺼져도 무엇을 하던 중이었는지 남아요. 이 줄은 6파트에서 쓰여요. Redis는 17강에서 캐시로 썼던 그 컨테이너를 그대로 써요.")
+W("idea", o, "카페의 주문표를 떠올리면 쉬워요. 계산대 직원은 주문표를 꽂고 바로 다음 손님을 받아요. 안쪽 직원은 먼저 꽂힌 주문표부터 하나씩 가져가서 만들어요. 계산대가 카페 서버, 주문표 줄이 Redis, 안쪽 직원이 작업자예요. 줄을 두 개 두는 점이 중요해요. 꺼낸 작업을 그냥 지우지 않고 하는 중인 줄로 옮겨 둬요. 그래야 작업자가 하다가 꺼져도 무엇을 하던 중이었는지 남아요. 이 줄은 6파트에서 쓰여요. Redis는 17강에서 캐시로 썼던 그 컨테이너를 그대로 써요. 17강에서는 사라져도 되는 것만 두라고 했어요. 작업은 사라지면 안 되니, 진짜 서비스에서는 Redis가 디스크에 바로 적게 하는 설정도 켜요. 7파트의 남은 일에서 봐요.")
 
 hd = {i: SC["hand"][i] for i in range(len(SC["hand"]))}
 o = [sec("hand")] + head(P3, "Redis의 목록에 왼쪽으로 넣고 오른쪽에서 꺼내요")
@@ -324,14 +324,14 @@ W("hand", o, "목록은 값을 순서대로 담는 Redis의 자료형이에요. 
 o = [sec("jobs")] + head(P3, "jobs.py는 작업을 적고 번호를 줄에 세워요")
 ed = part(JOBS, 1, len(JOBS), y=190, w=1060, fs=24, fname="jobs.py")
 o.append(ed.html())
-K = [ed.find(x) for x in ("store.incr", "job = {", "store.hset", "store.expire", "store.lpush", "store.hgetall")]
-o.append(ed.lsp(1, K[0], 1, DB)); o.append(ed.lsp(2, K[1], 3, DB)); o.append(ed.lsp(3, K[4], 1, SRV)); o.append(ed.lsp(4, ed.find("def find_job"), 2, TEAL)); o.append(lspot_off(5))
-RT = [(1, m("incr", DB), "작업 번호를 1씩 올려요. 17강에서 로그인 횟수를 센 명령이에요", DB), (2, m("hset", DB), "<b>job:7</b> 같은 이름 아래에 번호, 종류, 대상, 상태를 적어요. 파이썬의 사전 모양이에요. 하루가 지나면 지워요", DB),
+K = [ed.find(x) for x in ("store.incr", "job = {", "store.hset", "store.lpush", "store.hgetall")]
+o.append(ed.lsp(1, K[0], 1, DB)); o.append(ed.lsp(2, K[1], 3, DB)); o.append(ed.lsp(3, K[3], 1, SRV)); o.append(ed.lsp(4, ed.find("def find_job"), 2, TEAL)); o.append(lspot_off(5))
+RT = [(1, m("incr", DB), "작업 번호를 1씩 올려요. 17강에서 로그인 횟수를 센 명령이에요", DB), (2, m("hset", DB), "<b>job:7</b> 같은 이름 아래에 번호, 종류, 대상, 상태를 적어요. 파이썬의 사전 모양이에요", DB),
       (3, m("lpush", SRV), "기다리는 줄에는 번호만 넣어요. 자세한 내용은 번호로 찾아요", SRV), (4, m("hgetall", TEAL), "번호로 적어 둔 것을 모두 읽어요. 없으면 빈 사전이에요", TEAL)]
 yy = 200
 for od, t_, d_, c_ in RT:
     o.append(note_box(1210, yy, 614, t_ + "<br>" + d_, c_, od, 27)); yy += 168 if od != 2 else 208
-W("jobs", o, "작업 하나를 적는 일은 세 단계예요. 번호를 받고, 내용을 적고, 번호를 줄에 세워요. hset은 해시라는 자료형에 써요. 이름 하나 아래에 칸을 여러 개 두는 모양이라, 상태 칸 하나만 바꾸기 쉬워요. 내용을 먼저 적고 줄에는 마지막에 세워요. 순서가 반대면 작업자가 번호를 꺼냈는데 내용이 아직 없을 수 있어요. ONE_DAY는 적어 둔 결과를 하루만 두려고 정한 초예요. 지우지 않으면 작업이 끝없이 쌓여요. kind는 일의 종류예요. 영수증은 receipt이고 target에 주문 번호가 들어가요. 5파트의 매출 보고서는 report이고 target이 비어 있어요. incr과 expire는 17강에서 썼고, 해시와 목록은 오늘 처음이에요.")
+W("jobs", o, "작업 하나를 적는 일은 세 단계예요. 번호를 받고, 내용을 적고, 번호를 줄에 세워요. hset은 해시라는 자료형에 써요. 이름 하나 아래에 칸을 여러 개 두는 모양이라, 상태 칸 하나만 바꾸기 쉬워요. 내용을 먼저 적고 줄에는 마지막에 세워요. 순서가 반대면 작업자가 번호를 꺼냈는데 내용이 아직 없을 수 있어요. kind는 일의 종류예요. 영수증은 receipt이고 target에 주문 번호가 들어가요. 5파트의 매출 보고서는 report이고 target이 비어 있어요. incr은 17강에서 썼고, 해시와 목록은 오늘 처음이에요.")
 
 tq = secs("q_order", 0)[0]
 o = [sec("add")] + head(P3, "orders.py는 메일을 보내지 않고 할 일만 적어요")
@@ -385,16 +385,16 @@ e0 = part(W1, a_ + 1, a_ + 4, y=184, w=1100, fs=22, fname="worker.py")
 ed = part(W1, b_ + 1, c0 - 2, y=e0.top + e0.h + 14, w=1100, fs=22, fname="worker.py", lh=1.45)
 e3 = part(W1, c0 + 1, len(W1), x=1230, y=652, w=594, fs=20, fname="worker.py", lh=1.4)
 o.append(e0.html()); o.append(ed.html()); o.append(e3.html())
-o.append(ed.lsp(1, ed.find("blmove"), 1, WK)); o.append(ed.lsp(2, ed.find('"하는 중"'), 1, DB)); o.append(ed.lsp(3, ed.find("try:"), 4, SRV)); o.append(ed.lsp(4, ed.find("lrem") - 1, 2, WK)); o.append(lspot_off(5))
+o.append(ed.lsp(1, ed.find("blmove"), 1, WK)); o.append(ed.lsp(2, ed.find('"하는 중"'), 1, DB)); o.append(ed.lsp(3, ed.find("try:"), 4, SRV)); o.append(ed.lsp(4, ed.find("mapping=done"), 3, WK)); o.append(lspot_off(5))
 o.append(e3.lsp(5, e3.find("while True"), 2, OR)); o.append(lspot_off(6))
 ST = [("꺼내요", "하는 중인 줄로 옮겨요. 1초까지 기다려요", WK), ("표시해요", "상태를 하는 중으로 바꿔요", DB), ("일해요", m("run", SRV) + "이 종류를 보고 맡아요. 실패하면 이유를 적어요", SRV),
-      ("마쳐요", "결과를 적고 하는 중인 줄에서 지워요", WK), ("되풀이해요", "끄기 전까지 다음 작업을 기다려요", OR)]
+      ("마쳐요", "결과를 적고 하루 뒤 지워지게 해요. 하는 중인 줄에서도 지워요", WK), ("되풀이해요", "끄기 전까지 다음 작업을 기다려요", OR)]
 yy = 190
 for k, (t_, d_, c_) in enumerate(ST):
     o.append(badge(1230, yy + 4, k + 1, c_, k + 1, 44))
     o.append(p(f"position:absolute;left:1292px;top:{yy}px;width:540px;font-size:25px;line-height:1.4;color:{INK};word-break:keep-all", b(t_, c_) + " " + d_, fade(k + 1)))
     yy += 90
-W("worker", o, "작업자는 다섯 단계를 끝없이 되풀이하는 짧은 프로그램이에요. FastAPI도, 주소도 없어요. blmove는 앞에서 redis-cli로 해 본 BLMOVE예요. 파이썬에서는 기다릴 초가 줄 이름 바로 뒤에 와요. run은 kind를 보고 할 일을 고르는 함수예요. 영수증이면 1파트에서 만든 send_receipt를 그대로 불러요. 주문 번호만 받게 만들어 둔 덕분이에요. except Exception은 어떤 오류든 잡아서 상태에 실패라고 적어요. 여기서 안 잡으면 작업 하나가 틀렸을 때 작업자가 꺼지고 뒤의 작업이 모두 멈춰요. if __name__ 아래에 while을 둔 것은 테스트에서 이 파일을 import할 때 되풀이가 시작되지 않게 하려는 거예요. 화면에는 맨 위의 import 세 줄을 뺐어요. 파일 하나를 세 창에 나눠 보여 줬고, 줄 번호가 이어져요.")
+W("worker", o, "작업자는 다섯 단계를 끝없이 되풀이하는 짧은 프로그램이에요. FastAPI도, 주소도 없어요. blmove는 앞에서 redis-cli로 해 본 BLMOVE예요. 파이썬에서는 기다릴 초가 줄 이름 바로 뒤에 와요. run은 kind를 보고 할 일을 고르는 함수예요. 영수증이면 1파트에서 만든 send_receipt를 그대로 불러요. 주문 번호만 받게 만들어 둔 덕분이에요. except Exception은 어떤 오류든 잡아서 상태에 실패라고 적어요. 여기서 안 잡으면 작업 하나가 틀렸을 때 작업자가 꺼지고 뒤의 작업이 모두 멈춰요. if __name__ 아래에 while을 둔 것은 테스트에서 이 파일을 import할 때 되풀이가 시작되지 않게 하려는 거예요. ONE_DAY는 끝난 작업의 결과를 하루만 두려고 정한 초예요. 수명은 끝난 다음에 붙여요. 줄에 세울 때 붙이면, 작업자가 하루 넘게 꺼져 있을 때 하지도 않은 일의 내용이 먼저 지워져요. 화면에는 맨 위의 import 세 줄과 ONE_DAY 줄을 뺐어요. 파일 하나를 세 창에 나눠 보여 줬고, 줄 번호가 이어져요.")
 
 o = [sec("four")] + head(P4, "터미널은 네 개예요. 하는 일이 하나씩이에요")
 BX = [(96, 196, "1", "카페 서버", "uv run fastapi dev", "주문을 받고 할 일을 적어요. 파일을 저장하면 스스로 다시 켜져요", SRV), (976, 196, "2", "메일 서버", "uv run mail_server.py", "메일 회사 흉내예요. 보낸 메일이 여기에 찍혀요", OR),
@@ -441,7 +441,7 @@ yy = t1.top + t1.h + 34
 o.append(note_box(96, yy, 840, b("Redis에게 0은 끝없이 기다리라는 뜻이에요", DB) + "<br>줄이 비어 있으면 몇 시간이고 답하지 않아요", DB, 2, 29))
 o.append(note_box(984, yy, 840, b("redis-py는 5초까지만 기다려요", RED) + "<br>답이 없으면 연결이 끊긴 줄 알고 오류를 내요. 8판부터 이 시간이 기본으로 들어 있어요", RED, 2, 29))
 o.append(caption(yy + 170, "1초씩 기다리고 없으면 다시 묻는 지금 코드가 안전해요", 3, color=SRV, size=34))
-o.append(why("1초마다 돌아오니 Ctrl+C에도 바로 답하고, 연결이 끊겨도 금방 알아채요.", 4))
+o.append(why("redis-py가 포기하는 5초보다 먼저 돌아와서, 주문이 없는 시간에도 꺼지지 않아요.", 4))
 W("zero", o, "인터넷 예제에는 기다릴 시간을 0으로 적은 코드가 많은데, 지금의 redis-py에서는 한가할 때마다 작업자가 꺼져요. Redis의 규칙으로 0은 끝없이 기다리라는 뜻이에요. 그런데 파이썬 쪽의 redis-py 8은 답을 5초까지만 기다려요. 새벽처럼 주문이 없는 시간에 5초가 지나면 TimeoutError가 나면서 작업자가 끝나 버려요. 바쁜 낮에 시험하면 못 찾는 문제예요. 그래서 1초만 기다리고, 없으면 None을 받아 return하고, while이 다시 부르게 했어요. 5초보다 짧으면 되고 꼭 1초일 필요는 없어요." + REALN)
 
 o = [sec("failed")] + head(P4, "실패한 작업에는 이유가 남아요")

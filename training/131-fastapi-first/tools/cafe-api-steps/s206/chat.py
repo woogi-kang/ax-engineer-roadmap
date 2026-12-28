@@ -31,12 +31,13 @@ def show_chat():
 @router.websocket("/{guest_id}")
 async def talk(socket: WebSocket, guest_id: int):
     await socket.accept()
-    people = rooms.setdefault(guest_id, set())
+    people = set()
     try:
         user = await asyncio.to_thread(find_user, await socket.receive_text())
         if not user["isAdmin"] and user["id"] != guest_id:
             await socket.close(1008, "내 대화방이 아니에요")
             return
+        people = rooms.setdefault(guest_id, set())
         people.add(socket)
         while True:
             text = await socket.receive_text()

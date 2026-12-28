@@ -13,7 +13,7 @@
 
 ## 앞에서 배운 것
 
-- 컨테이너와 `docker exec`, `yield` 의존성과 `with`(136), `Settings`와 `.env`(189), `conftest.py`와 `monkeypatch`(190), 로그인과 `get_admin`(191), `scope="function"`(204), `async`, `await`, `gather`(205), WebSocket 대화방(16강, s206의 `chat.py`).
+- 컨테이너와 `docker exec`, `yield` 의존성과 `with`(136), `Settings`와 `.env`(189), `conftest.py`와 `monkeypatch`(190), 로그인과 `get_admin`(191), `async`, `await`, `gather`(205), `scope="function"`(206), WebSocket 대화방(16강, s206의 `chat.py`).
 - 여기서 처음 나오는 것: Redis와 `redis-cli`, 키와 수명, `redis` 패키지, `json.dumps`와 `json.loads`로 담기, cache-aside, `pipeline`, 429와 `Retry-After`, pub/sub, `asyncio.create_task`와 `cancel`, `async for`, `redis.asyncio`, Redis의 번호 붙은 칸.
 
 ## 다루는 것
@@ -29,7 +29,7 @@
 ## 다루지 않는 것
 
 - 목록, 해시 같은 다른 자료형(18강에서 필요한 것만), 영구 저장 설정, 클러스터, Lua 스크립트, 스트림.
-- IP로 세기와 프록시 뒤의 손님 주소(19강), 기록 남기기와 `/health`(19강), 작업 큐(18강). 38쪽에서 이름만 적어요.
+- IP로 세기와 프록시 뒤의 손님 주소(19강), except에 기록 남기기(19강), 작업 큐(18강). 38쪽에서 이름만 적어요.
 
 ## 다음 강의로 넘기는 모양
 

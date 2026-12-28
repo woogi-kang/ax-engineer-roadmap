@@ -54,7 +54,7 @@
 
 ### 작업 큐와 작업자는 무엇인가요? (11~18쪽)
 
-큐는 먼저 들어온 것부터 나가는 줄이에요. 서버는 할 일을 줄에 적고 바로 답해요. 작업자는 줄에서 하나씩 꺼내 처리하는, 따로 켠 프로그램이에요. 꺼낼 때 `BLMOVE`로 하는 중인 줄에 옮겨 두면, 하다가 꺼져도 무엇을 하던 중이었는지 남아요.
+큐는 먼저 들어온 것부터 나가는 줄이에요. 서버는 할 일을 줄에 적고 바로 답해요. 작업자는 줄에서 하나씩 꺼내 처리하는, 따로 켠 프로그램이에요. 꺼낼 때 `BLMOVE`로 하는 중인 줄에 옮겨 두면, 하다가 꺼져도 무엇을 하던 중이었는지 남아요. Redis는 처음 설정으로는 가끔만 디스크에 적어서, Redis까지 갑자기 꺼지면 최근 작업이 사라져요. 진짜 서비스라면 `--appendonly yes`로 켜요.
 
 ### 되살린 작업은 왜 두 번 할 수 있나요? (28~29쪽)
 
@@ -105,7 +105,7 @@ def send_receipt(order_id):
     return text
 ```
 
-`orders.py`에서 `from models import …` 줄 아래에 `from receipt import send_receipt`를 더해요. `create_order`의 마지막 `return` 줄을 네 줄로 바꿔요. 메일 함수는 새 연결로 주문을 읽으니 먼저 `commit`으로 저장을 끝내요.
+`orders.py`에서 `from models import …` 줄 아래에 `from receipt import send_receipt`를 더해요. `create_order`의 마지막 `return` 줄을 네 줄로 바꿔요. 메일 함수는 새 연결로 주문을 읽으니 먼저 `commit`으로 저장을 끝내요. 이 단계에서는 `uv run pytest`를 돌리지 않아요. `commit`이 테스트용 회원까지 저장해요.
 
 ```python
     saved = conn.execute(sql, (order.menuId, user["id"], order.qty)).fetchone()
@@ -176,14 +176,12 @@ from settings import settings
 store = Redis.from_url(settings.redis_url, decode_responses=True)
 WAITING = "jobs:waiting"
 WORKING = "jobs:working"
-ONE_DAY = 60 * 60 * 24
 
 
 def add_job(kind, target=""):
     job_id = store.incr("jobs:last")
     job = {"id": job_id, "kind": kind, "target": target, "status": "기다리는 중"}
     store.hset(f"job:{job_id}", mapping=job)
-    store.expire(f"job:{job_id}", ONE_DAY)
     store.lpush(WAITING, job_id)
     return job
 
@@ -214,6 +212,8 @@ import jobs
 from receipt import send_receipt
 from sales import ORDER_COUNTS, total_sales
 
+ONE_DAY = 60 * 60 * 24
+
 
 def run(job):
     if job["kind"] == "receipt":
@@ -232,6 +232,7 @@ def work_once():
     except Exception as error:
         done = {"status": "실패", "result": str(error)}
     jobs.store.hset(name, mapping=done)
+    jobs.store.expire(name, ONE_DAY)
     jobs.store.lrem(jobs.WORKING, 1, job_id)
     print(f"{job_id}번 작업 {done['status']}: {done['result']}", flush=True)
 
@@ -363,10 +364,11 @@ uv run pytest
 | --- | --- | --- |
 | 상태가 계속 `기다리는 중`이에요 | 작업자가 꺼져 있어요 | 4번에서 `uv run worker.py` |
 | 고쳤는데 결과가 그대로예요 | 작업자는 저장해도 다시 켜지지 않아요 | `Ctrl+C`로 끄고 다시 켜기 |
-| `Timeout reading from localhost:6379` | `blmove`의 기다릴 시간이 0이거나 5초를 넘어요 | 1로 고치기 |
+| `Timeout reading from localhost:6379` | `blmove`의 기다릴 시간이 0이거나 5초 이상이에요 | 1로 고치기 |
 | `'NoneType' object is not subscriptable` | 저장되기 전에 주문을 읽었어요 | `Depends(get_conn, scope="function")`인지 보기 |
-| `Connection refused` | 메일 서버나 Redis가 꺼져 있어요 | 2번 터미널과 `docker start my-redis` 확인 |
-| 갑자기 껐는데 메일이 나갔어요 | 2초가 지난 뒤에 껐어요 | 주문과 `crash.py` 두 줄을 한꺼번에 붙여 넣기 |
+| `Connection refused` | 메일 서버나 Redis가 꺼져 있어요 | 2번 터미널과 `docker start my-redis` 확인. Redis가 꺼지면 작업자도 꺼지니 다시 켜기 |
+| `InFailedSqlTransaction`이 잔뜩 나와요 | 1단계 코드로 테스트를 돌려서 회원이 저장됐어요 | `docker exec -i my-pg psql -U postgres -d shop_test < cafe.sql` |
+| 갑자기 껐는데 메일이 나갔어요 | 2초가 지난 뒤에 껐어요 | 주문과 `crash.py` 두 줄을 한꺼번에 붙여 넣기. Windows에서 `crash.py`가 못 찾으면 작업 관리자에서 `python.exe` 끝내기 |
 | 주문이 `401`이에요 | 토큰이 30분을 지났어요 | 다시 로그인해서 `AUTH=`에 넣기 |
 
 <details>
@@ -383,10 +385,8 @@ python3 tools/gen.py slides && python3 tools/practice.py && python3 tools/verify
 node ../tools/build_player.js slides fastapi-job-queue-slides.html
 ```
 
-- `demo.py`는 두 컨테이너의 내용을 지우고 다시 만들어요. 수업에 쓰는 `my-pg`, `my-redis` 말고 새 컨테이너로 돌려요. 포트가 겹치면 `API_PORT`, `PG_PORT`, `REDIS_PORT`, `MAIL_PORT`로 바꿔요. 화면에는 8000, 5432, 6379, 9100으로 적혀요.
-- 버전: uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, httpx2 2.18.1, redis-py 8.2.1, pytest 9.2.0, PostgreSQL 18.7, Redis 8.12.2. 2026년 12월 28일에 코어 네 개짜리 Linux에서 실행했어요. 시간은 세 번 재서 가운데 값을 썼어요. 세 번의 값은 `tools/out/res.json`의 `facts.runs`에 있어요. 60명이 한꺼번에 주문한 값은 `rush_bg`와 `rush_queue`예요.
-- `mail_server.py`는 메일을 만드는 2초 사이에 연결이 끊기면 보내지 않게 만들었어요. 진짜 메일 회사는 요청을 받은 순간부터 끝까지 보내기도 해요. 그런 곳이라면 2파트에서 사라지는 것은 아직 보내지 못한 요청이에요. `crash.py`의 Windows 쪽(PowerShell로 프로그램 목록 읽기)은 돌려 보지 못했어요. 안 되면 작업 관리자에서 `python.exe`를 끝내요. Linux에서는 카페 서버와 작업자를 모두 꺼 봤어요.
-- RQ와 Celery는 돌려 보지 않고 공식 문서와 PyPI에서 확인했어요. 근거: FastAPI의 [Background Tasks](https://fastapi.tiangolo.com/tutorial/background-tasks/)와 [Dependencies with yield](https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-with-yield/), Redis의 [BLMOVE](https://redis.io/docs/latest/commands/blmove/)와 [LMOVE](https://redis.io/docs/latest/commands/lmove/), RQ의 [Workers](https://python-rq.org/docs/workers/)와 [Exceptions & Retries](https://python-rq.org/docs/exceptions/), Celery의 [Introduction](https://docs.celeryq.dev/en/stable/getting-started/introduction.html), [Tasks](https://docs.celeryq.dev/en/stable/userguide/tasks.html), [FAQ](https://docs.celeryq.dev/en/stable/faq.html)를 2026년 12월 28일에 확인했어요.
+- `demo.py`는 두 컨테이너의 내용을 지우고 다시 만들어요. 수업에 쓰는 `my-pg`, `my-redis` 말고 새 컨테이너로 돌려요. 포트가 겹치면 `API_PORT`, `PG_PORT`, `REDIS_PORT`, `MAIL_PORT`로 바꿔요. 화면에는 8000, 5432, 6379, 9100으로 적혀요. 버전: uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, httpx2 2.18.1, redis-py 8.2.1, pytest 9.2.0, PostgreSQL 18.7, Redis 8.12.2. 2026년 12월 28일에 코어 네 개짜리 Linux에서 실행했어요. 시간은 세 번 재서 가운데 값을 썼어요. 세 번의 값은 `tools/out/res.json`의 `facts.runs`에 있어요. 60명이 한꺼번에 주문한 값은 `rush_bg`와 `rush_queue`예요.
+- `mail_server.py`는 메일을 만드는 2초 사이에 연결이 끊기면 보내지 않게 만들었어요. 진짜 메일 회사는 요청을 받은 순간부터 끝까지 보내기도 해요. 그런 곳이라면 2파트에서 사라지는 것은 아직 보내지 못한 요청이에요. `crash.py`의 Windows 쪽(PowerShell로 프로그램 목록 읽기)은 돌려 보지 못했어요. Linux에서는 카페 서버와 작업자를 모두 꺼 봤어요. RQ와 Celery는 돌려 보지 않고 공식 문서와 PyPI에서 확인했어요. 근거: FastAPI의 [Background Tasks](https://fastapi.tiangolo.com/tutorial/background-tasks/)와 [Dependencies with yield](https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-with-yield/), Redis의 [BLMOVE](https://redis.io/docs/latest/commands/blmove/)와 [LMOVE](https://redis.io/docs/latest/commands/lmove/), RQ의 [Workers](https://python-rq.org/docs/workers/)와 [Exceptions & Retries](https://python-rq.org/docs/exceptions/), Celery의 [Introduction](https://docs.celeryq.dev/en/stable/getting-started/introduction.html), [Tasks](https://docs.celeryq.dev/en/stable/userguide/tasks.html), [FAQ](https://docs.celeryq.dev/en/stable/faq.html)를 2026년 12월 28일에 확인했어요.
 
 </details>
 

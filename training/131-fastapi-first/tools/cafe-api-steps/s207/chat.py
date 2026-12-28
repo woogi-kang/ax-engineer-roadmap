@@ -4,6 +4,7 @@ import json
 from fastapi import APIRouter, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse
 from redis.asyncio import Redis
+from redis.exceptions import RedisError
 
 from auth import get_user
 from db import connect
@@ -18,9 +19,12 @@ def find_user(token):
 
 
 async def pass_on(channel, socket):
-    async for message in channel.listen():
-        if message["type"] == "message":
-            await socket.send_text(message["data"])
+    try:
+        async for message in channel.listen():
+            if message["type"] == "message":
+                await socket.send_text(message["data"])
+    except RedisError:
+        await socket.close(1011, "잠시 뒤에 다시 들어와 주세요")
 
 
 @router.get("")

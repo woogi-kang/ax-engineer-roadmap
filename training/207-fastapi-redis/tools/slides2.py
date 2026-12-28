@@ -45,8 +45,8 @@ for k, (t_, d_, c_) in enumerate(((m("pipeline", RDC), "명령을 모아 뒀다�
     o.append(note_box(x_, 200 + k * 118, 674, t_ + "<br>" + d_, c_, k + 1, 27))
 yy = 690
 o.append(table(96, yy, 1728, [("이렇게 쓰면", 720), ("생기는 일", 1008)],
-               [["incr만 하고 expire 전에 서버가 꺼지면", "수명이 없는 횟수가 남아서 그 이름은 영원히 막혀요"], ["nx=True를 빼면", "시도할 때마다 60초가 새로 시작해서, 계속 두드리면 끝나지 않아요"]], 29, 78, attrs=fade(5), colors={(0, 1): RED, (1, 1): RED}))
-W("countup", o, "cache.py에 횟수를 세는 함수를 더해요. incr로 1을 늘리고 expire로 수명을 붙이는데, 두 명령을 pipeline으로 묶어요. pipeline은 명령을 모아 두었다가 execute에서 한꺼번에 보내요. redis 패키지의 pipeline은 기본으로 두 명령을 함께 처리해서 중간에 끊기지 않아요. 따로 보내면 incr만 되고 expire 전에 서버가 꺼질 수 있어요. 그러면 수명이 없는 숫자가 남아서 그 손님은 계속 로그인하지 못해요. nx=True는 수명이 아직 없을 때만 붙이라는 뜻이에요. 첫 시도에서 60초가 정해지고, 그 뒤로는 늘어나지 않아요. 그래서 60초가 지나면 저절로 0부터 다시 세요. execute는 명령마다 답을 하나씩 담은 목록을 줘요. 첫째가 incr의 답이에요.")
+               [["incr만 하고 expire 전에 서버가 꺼지면", "수명이 없는 횟수가 남아요. 다음 시도가 올 때까지 지워지지 않아요"], ["nx=True를 빼면", "시도할 때마다 60초가 새로 시작해서, 계속 두드리면 끝나지 않아요"]], 29, 78, attrs=fade(5), colors={(0, 1): RED, (1, 1): RED}))
+W("countup", o, "cache.py에 횟수를 세는 함수를 더해요. incr로 1을 늘리고 expire로 수명을 붙이는데, 두 명령을 pipeline으로 묶어요. pipeline은 명령을 모아 두었다가 execute에서 한꺼번에 보내요. redis 패키지의 pipeline은 기본으로 두 명령을 함께 처리해서 중간에 끊기지 않아요. 따로 보내면 incr만 되고 expire 전에 서버가 꺼질 수 있어요. 그러면 수명이 없는 숫자가 남아요. 우리 코드는 다음 시도에서 nx=True가 수명을 붙여 주지만, 첫 번째일 때만 expire를 부르는 코드였다면 그 손님은 계속 막혀요. 묶어 보내면 그런 틈이 처음부터 없어요. nx=True는 수명이 아직 없을 때만 붙이라는 뜻이에요. 첫 시도에서 60초가 정해지고, 그 뒤로는 늘어나지 않아요. 그래서 60초가 지나면 저절로 0부터 다시 세요. execute는 명령마다 답을 하나씩 담은 목록을 줘요. 첫째가 incr의 답이에요.")
 
 o = [sec("login")] + head(P5, "비밀번호를 확인하기 전에 세고, 맞으면 지워요")
 AU = AUTH
@@ -134,7 +134,7 @@ o.append(t1.box(3, t1.find("200  "), "200", SRV))
 o.append(note_box(1240, yy + 10, 584, m("redis.RedisError", OR) + "<br>연결 실패와 늦은 답을 모두 묶는 이름이에요. 이것만 잡아요", OR, 1, 27))
 o.append(note_box(1240, yy + 150, 584, b("일곱 번 모두 401", RED) + "<br>꺼진 동안에는 429가 없어요. 알고 정한 일이에요", RED, 3, 27))
 o.append(caption(yy + t1.h + 26, m("save", RDC) + "와 " + m("forget", RDC) + "도 같은 모양이고, 오류가 나면 아무것도 하지 않아요", 4, size=30))
-W("guard", o, "cache.py의 네 함수에 try와 except를 더해요. load는 오류가 나면 None을 돌려줘요. 캐시에 없는 것과 똑같으니 메뉴 코드는 그대로 두면 돼요. 데이터베이스로 가서 답해요. count_up은 0을 돌려줘서 제한이 걸리지 않아요. redis.RedisError는 redis 패키지의 오류를 모두 묶는 이름이에요. except만 적으면 우리 코드의 실수까지 숨겨서 이 이름만 잡아요. 끈 채로 메뉴판을 열면 200이고 100분의 1초쯤이에요. 틀린 비밀번호 일곱 번은 모두 401이에요. 꺼진 동안에는 제한이 없다는 뜻이고, 우리가 고른 결과예요. 조용히 넘어간 만큼 아무도 모를 수 있어요. 꺼졌다는 기록을 남기는 일은 19강에서 해요. forget도 조용히 넘어가요. Redis가 잠깐 끊긴 사이에 가격을 바꾸면 최대 60초 옛 가격이 보일 수 있어요." + REALN + TIMEN)
+W("guard", o, "cache.py의 네 함수에 try와 except를 더해요. load는 오류가 나면 None을 돌려줘요. 캐시에 없는 것과 똑같으니 메뉴 코드는 그대로 두면 돼요. 데이터베이스로 가서 답해요. count_up은 0을 돌려줘서 제한이 걸리지 않아요. redis.RedisError는 redis 패키지의 오류를 모두 묶는 이름이에요. except만 적으면 Redis와 상관없는 실수까지 숨겨서 이 이름만 잡아요. 다만 앞에서 본 DataError도 이 이름에 묶여요. 목록을 그대로 넣는 실수를 하면 오류 없이 접속만 100번이 돼요. 끈 채로 메뉴판을 열면 200이고 100분의 1초쯤이에요. 틀린 비밀번호 일곱 번은 모두 401이에요. 꺼진 동안에는 제한이 없다는 뜻이고, 우리가 고른 결과예요. 조용히 넘어간 만큼 아무도 모를 수 있어요. 오류를 기록으로 남기는 일은 19강에서 해요. forget도 조용히 넘어가요. Redis가 잠깐 끊긴 사이에 가격을 바꾸면 최대 60초 옛 가격이 보일 수 있어요." + REALN + TIMEN)
 
 rd, rn = FACTS["retry_default"], FACTS["retry_none"]
 pd_, po_ = float(re.search(r"([\d.]+)초", clean(SC["pause_default"][0]["out"])).group(1)), float(re.search(r"([\d.]+)초", clean(SC["pause_ours"][0]["out"])).group(1))
@@ -235,15 +235,16 @@ o.append(caption(yy + 146, "서버는 자기 소켓만 챙기고, 서버 사이�
 W("pubsub", o, "Redis에는 말을 전하는 기능도 있어요. subscribe는 이 이름을 듣겠다는 뜻이고, publish는 이 이름으로 말하겠다는 뜻이에요. 이름은 채널이라고 불러요. 방송 채널과 비슷해요. redis-cli를 두 개 켜고 해 보면, 한쪽에서 publish한 말이 다른 쪽에 바로 떠요. publish의 답은 들은 사람 수예요. 아무도 안 듣는 chat:2에 말하니 0이고, 그 말은 어디에도 남지 않아요. 나중에 들어온 사람은 못 들어요. set과 다른 점이에요. 대화방에서는 서버마다 방 이름을 subscribe해 두고, 손님의 말을 받은 서버가 publish해요. 그러면 모든 서버가 듣고 각자 자기 소켓에 보내요. 읽기를 안내하는 Reading messages 줄은 줄였어요." + REALN)
 
 o = [sec("passon")] + head(P7, "듣는 일과 받는 일을 create_task로 함께 돌려요")
-a_, z_ = rng(CHAT, "async def pass_on", "            await socket.send_text")
-ed = PYED(96, 184, 1080, CHAT, a_, z_, 27, fname="chat.py")
+a_, z_ = rng(CHAT, "async def pass_on", "        await socket.close(1011")
+ed = PYED(96, 180, 1080, CHAT, a_, z_, 23, fname="chat.py")
 o.append(ed.html())
 i_ = next(k for k, l in enumerate(CHAT) if "create_task" in l)
-e2 = PYED(96, ed.top + ed.h + 20, 1080, CHAT, i_ + 1, i_ + 1, 27, fname="chat.py", attrs=fade(2))
+e2 = PYED(96, ed.top + ed.h + 16, 1080, CHAT, i_ + 1, i_ + 1, 25, fname="chat.py", attrs=fade(2))
 o.append(e2.html())
-o.append(ed.boxw(1, 1, "channel.listen()", RDC))
+o.append(ed.boxw(1, ed.find("listen()"), "channel.listen()", RDC))
 o.append(e2.boxw(2, 0, "asyncio.create_task", CLI))
-o.append(note_box(1220, 196, 604, b("Redis에서 들은 말을 소켓으로", RDC) + "<br>말이 올 때까지 기다렸다가 오면 보내요. 끝나지 않는 일이에요", RDC, 1, 28))
+o.append(ed.boxw(1, ed.find("except"), "except RedisError", RED))
+o.append(note_box(1220, 190, 604, b("Redis에서 들은 말을 소켓으로", RDC) + "<br>말이 올 때까지 기다렸다가 오면 보내요. Redis가 끊기면 소켓도 닫아서 손님에게 알려요", RDC, 1, 28))
 o.append(note_box(1220, e2.top + 4, 604, m("create_task", CLI) + "<br>시작만 해 두고 바로 다음 줄로 가요. 끝나기를 기다리지 않아요", CLI, 2, 28))
 yy = e2.top + e2.h + 50
 L0, LW = 96, 1728
@@ -255,8 +256,8 @@ for k, (nm, c, words) in enumerate((("pass_on", RDC, ["사장님 말을 기다�
         o.append(f'<div{fade(3)} style="position:absolute;left:{334 + sx}px;top:{y_}px;width:{sw - 6}px;height:68px;box-sizing:border-box;border-radius:10px;{"background:" + c if on else "background:#E9EBF0;border:2px dashed #9AA3B2"};display:flex;align-items:center;justify-content:center">'
                  + p(f"font-size:24px;font-weight:700;color:{'#FFFFFF' if on else SUB};white-space:nowrap", words[j]) + '</div>')
 o.append(p(f"position:absolute;left:96px;top:{yy}px;font-size:29px;font-weight:700;color:{INK}", "한 소켓에서 두 가지를 함께 기다려요", fade(3)))
-o.append(note_box(96, yy + 270, 1728, b("await만 쓰면 둘 중 하나밖에 못 기다려요. ", RED) + "손님 말을 기다리는 동안 사장님 말이 와도 못 전해요. " + m("gather", SUB) + "는 다 끝나야 다음 줄로 가니 여기에 안 맞아요", RED, 4, 30))
-W("passon", o, "대화방의 서버는 두 가지를 함께 기다려야 해요. 손님이 소켓으로 보내는 말과, Redis로 들어오는 다른 사람의 말이에요. 어느 쪽이 먼저 올지 몰라요. pass_on은 Redis를 듣다가 말이 오면 소켓으로 보내는 함수예요. listen은 말이 올 때마다 하나씩 주고, 스스로 끝나지 않아요. 첫 답은 듣기 시작했다는 알림이라 type이 message인 것만 보내요. async for는 기다리면서 하나씩 꺼내는 for예요. 이 함수를 그냥 await하면 그 자리에서 영원히 멈춰요. 그래서 asyncio.create_task로 시작만 해 둬요. 이 줄은 처음 나와요. 일을 이벤트 루프에 올려놓고 바로 다음 줄로 가요. 15강의 gather는 여러 일이 다 끝나기를 기다렸다가 답을 모으는 도구라 끝나지 않는 일에는 맞지 않아요. 돌려받은 값은 변수에 담아 둬요. 나중에 멈출 때 쓰고, 담지 않으면 파이썬이 중간에 치워 버릴 수도 있어요. 막대는 설명용이에요.")
+o.append(note_box(96, yy + 266, 1728, b("await만 쓰면 둘 중 하나밖에 못 기다려요. ", RED) + m("gather", SUB) + "는 다 끝나야 다음 줄로 가니 여기에 안 맞아요", RED, 4, 30))
+W("passon", o, "대화방의 서버는 두 가지를 함께 기다려야 해요. 손님이 소켓으로 보내는 말과, Redis로 들어오는 다른 사람의 말이에요. 어느 쪽이 먼저 올지 몰라요. pass_on은 Redis를 듣다가 말이 오면 소켓으로 보내는 함수예요. listen은 말이 올 때마다 하나씩 주고, 스스로 끝나지 않아요. 첫 답은 듣기 시작했다는 알림이라 type이 message인 것만 보내요. async for는 기다리면서 하나씩 꺼내는 for예요. Redis와의 연결이 끊기면 RedisError가 나요. 잡지 않으면 이 함수만 조용히 끝나서, 대화방은 열려 있는데 아무 말도 안 들려요. 그래서 소켓을 닫아 손님이 다시 들어오게 해요. 1011은 서버 쪽에 문제가 생겼다는 번호예요. 이 함수를 그냥 await하면 그 자리에서 영원히 멈춰요. 손님 말을 기다리는 동안 사장님 말이 와도 못 전해요. 그래서 asyncio.create_task로 시작만 해 둬요. 이 줄은 처음 나와요. 일을 이벤트 루프에 올려놓고 바로 다음 줄로 가요. 15강의 gather는 여러 일이 다 끝나기를 기다렸다가 답을 모으는 도구라 끝나지 않는 일에는 맞지 않아요. 돌려받은 값은 변수에 담아 둬요. 나중에 멈출 때 쓰고, 담지 않으면 파이썬이 중간에 치워 버릴 수도 있어요. 막대는 설명용이에요.")
 
 o = [sec("talk")] + head(P7, "받은 말은 publish하고, 나갈 때 듣던 일을 멈춰요")
 i_ = next(k for k, l in enumerate(CHAT) if l.startswith('    room = f"chat:'))
@@ -270,7 +271,7 @@ for od_, i_, w_, c_, t_ in ((1, i1, "channel.subscribe(room)", RDC, "먼저 듣�
 yy = ed.top + ed.h + 26
 o.append(note_box(96, yy, 830, m("redis.asyncio", CLI) + "의 Redis를 써요. 이름은 같고 앞에 " + m("await", CLI) + "를 붙여요. " + m("async def", OR) + " 안이라서요", CLI, 2, 28))
 o.append(note_box(990, yy, 834, "소켓에 직접 보내던 " + m("rooms", RED) + "와 " + m("send_all", RED) + "은 지웠어요. 내 말도 Redis를 거쳐 돌아와요", RED, 3, 28))
-W("talk", o, "chat.py의 뒷부분이에요. 토큰을 확인하는 앞부분은 16강과 같아요. 방 이름은 chat:에 손님 번호를 붙여요. 먼저 subscribe로 듣기 시작하고, pass_on을 create_task로 옆에서 돌려요. 그다음에는 손님의 말을 기다렸다가 publish하기를 되풀이해요. 받은 서버가 직접 소켓에 보내지 않아요. 내 서버도 같은 방을 듣고 있으니 내 말도 Redis를 거쳐 돌아와요. 그래서 rooms와 send_all이 필요 없어졌어요. 손님이 나가면 WebSocketDisconnect가 나고, finally에서 듣던 일을 cancel로 멈춰요. 안 멈추면 닫힌 소켓에 계속 보내려 해요. 메뉴의 cache.py는 def에서 쓰는 보통 redis이고, 여기는 async def라서 redis.asyncio를 써요. 15강에서 본 것처럼 async def 안에서 비켜 주지 않는 도구를 쓰면 모두가 멈춰요. 소켓마다 Redis 연결을 하나씩 써요. 수천 명이 함께 들어오는 방이라면 서버마다 하나만 듣고 나눠 보내는 방식으로 바꿔요. Redis가 꺼져 있으면 이 방은 열리지 않아요.")
+W("talk", o, "chat.py의 뒷부분이에요. 토큰을 확인하는 앞부분은 16강과 같아요. 방 이름은 chat:에 손님 번호를 붙여요. 먼저 subscribe로 듣기 시작하고, pass_on을 create_task로 옆에서 돌려요. 그다음에는 손님의 말을 기다렸다가 publish하기를 되풀이해요. 받은 서버가 직접 소켓에 보내지 않아요. 내 서버도 같은 방을 듣고 있으니 내 말도 Redis를 거쳐 돌아와요. 그래서 rooms와 send_all이 필요 없어졌어요. 손님이 나가면 WebSocketDisconnect가 나고, finally에서 듣던 일을 cancel로 멈춰요. 안 멈추면 닫힌 소켓에 계속 보내려 해요. 메뉴의 cache.py는 def에서 쓰는 보통 redis이고, 여기는 async def라서 redis.asyncio를 써요. 15강에서 본 것처럼 async def 안에서 비켜 주지 않는 도구를 쓰면 모두가 멈춰요. 소켓마다 Redis 연결을 많으면 두 개 써요. 듣는 것 하나, 말할 때 하나예요. 수천 명이 함께 들어오는 방이라면 서버마다 하나만 듣고 나눠 보내는 방식으로 바꿔요. Redis가 꺼져 있으면 이 방은 열리지 않아요.")
 
 o = [sec("joined")] + head(P7, "손님은 8000번, 사장님은 8001번인데 대화가 이어져요")
 t1 = T(96, 196, 1728, tr_("two_new"), 30, "다른 터미널 · 두 서버를 켠 채로")
@@ -308,13 +309,13 @@ o.append(t2.box(4, 1, "41 passed", SRV))
 W("tests", o, "Redis 하나에는 번호가 붙은 칸이 16개 있고, 주소 끝의 숫자로 골라요. 우리 앱은 0번, 테스트는 1번을 써요. 데이터베이스를 shop_demo와 shop_test로 나눈 것과 같아요. 테스트마다 시작할 때 flushdb로 1번 칸을 비워요. 안 비우면 앞 테스트에서 센 로그인 횟수가 남아서 다음 테스트가 429를 받아요. flushall은 모든 칸을 비우니 쓰지 않아요. 첫 테스트는 메뉴판을 한 번 연 다음 데이터베이스의 가격을 직접 고쳐요. 그래도 처음 가격이 나오면 캐시에서 온 답이에요. 세 번째 테스트는 Redis가 꺼진 상황을 흉내 내려고 아무도 듣지 않는 포트 번호 1로 연결해요. 16강까지의 36개에 5개를 더해 41개예요. clear_menus에서 지우는 줄을 빼면 test_change_clears_cache가 바로 실패해요. 다만 이 테스트들은 저장보다 먼저 지우는 실수를 잡지 못해요. 테스트에서는 연결 하나를 같이 쓰고 저장하지 않아서예요. 그건 race.py로 확인했어요." + TESTN)
 
 o = [sec("left")] + head(P7, "Redis로 다 된 것 같아도 아직 남은 일이 있어요")
-LF = [["영수증을 보내느라 주문이 3초 걸려요", "손님이 다 보낼 때까지 기다려요", "18강 작업 큐. 오늘의 Redis를 그대로 써요"],
+LF = [["영수증을 보내느라 주문이 3초 걸려요", "주문 안에서 보내면 손님이 기다려요", "18강 작업 큐. 오늘의 Redis를 그대로 써요"],
       ["나갔다 들어오면 앞의 대화가 없어요", "publish한 말은 남지 않아요", "8강처럼 messages 표를 만들어요"],
-      ["Redis가 꺼져도 아무도 몰라요", "except가 조용히 넘어가요", "19강 배포 준비. 기록과 /health"],
+      ["Redis가 꺼져도 아무도 몰라요", "except가 조용히 넘어가요", "19강 배포 준비. except에 기록 남기기"],
       ["손님 150명이 한꺼번에 와요", "캐시가 비면 모두 데이터베이스로 가요", "19강의 연결 풀"]]
 o.append(table(96, 196, 1728, [("이런 때", 560), ("지금 코드는", 620), ("어떻게", 548)], [[e(c) for c in r] for r in LF], 29, 116, attrs=STAGGER(1, 130), colors={(r, 2): SRV for r in range(4)}))
 o.append(note_box(96, 790, 1728, b("Redis에는 비밀번호를 걸고 밖에서 못 들어오게 해요. ", RED) + "내 컴퓨터에서 연습할 때는 없이 켰지만, 인터넷에 열린 Redis는 금방 누군가 들어와요. 배포할 때는 주소에 비밀번호를 넣어 " + m("REDIS_URL", RDC) + "로 받아요.", RED, 2, 31))
-W("left", o, "오늘 배운 것으로 풀리지 않는 일들이에요. 영수증 보내기처럼 오래 걸리는 일은 적어 두고 나중에 처리하는 작업 큐가 맞아요. 18강에서 오늘 켠 Redis로 직접 만들어요. 대화방의 말은 그 순간 듣는 사람에게만 가요. 지난 대화를 보여 주려면 PostgreSQL에 저장해야 해요. except로 조용히 넘긴 일은 기록이 없으면 며칠이 지나도 몰라요. 기록과 상태 확인은 19강에서 해요. 캐시가 막 지워진 순간에 손님이 몰리면 모두 함께 데이터베이스로 가요. 카페에서는 괜찮지만 큰 곳에서는 한 명만 가게 하는 방법을 더 써요. 마지막으로 보안이에요. 비밀번호 없는 Redis를 인터넷에 열어 두면 안 돼요. 클라우드에서는 같은 네트워크 안에서만 닿게 두고 비밀번호를 걸어요.")
+W("left", o, "오늘 배운 것으로 풀리지 않는 일들이에요. 영수증 보내기처럼 오래 걸리는 일은 적어 두고 나중에 처리하는 작업 큐가 맞아요. 18강에서 오늘 켠 Redis로 직접 만들어요. 대화방의 말은 그 순간 듣는 사람에게만 가요. 지난 대화를 보여 주려면 PostgreSQL에 저장해야 해요. except로 조용히 넘긴 일은 기록이 없으면 며칠이 지나도 몰라요. 19강에서 기록 남기는 법을 배우면 이 except에도 한 줄씩 넣어요. 캐시가 막 지워진 순간에 손님이 몰리면 모두 함께 데이터베이스로 가요. 카페에서는 괜찮지만 큰 곳에서는 한 명만 가게 하는 방법을 더 써요. 마지막으로 보안이에요. 비밀번호 없는 Redis를 인터넷에 열어 두면 안 돼요. 클라우드에서는 같은 네트워크 안에서만 닿게 두고 비밀번호를 걸어요.")
 
 # =====================================================================================================================
 # wrap-up

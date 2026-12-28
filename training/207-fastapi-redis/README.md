@@ -37,7 +37,7 @@
 | 3 · 메뉴를 60초 담아 두기 | 12~16 | 순서, `cache.py`, `read_menus`, 접속 1번, 남겨 두면 안 되는 `Depends` |
 | 4 · 고친 가격이 안 보여요 | 17~21 | 옛 가격, 너무 일찍 지우기, 의존성이 끝나는 순서, 남는 틈 |
 | 5 · 로그인 횟수 세기 | 22~26 | 끝없는 시도, `count_up`, 429와 `Retry-After`, 못 막는 것 |
-| 6 · Redis가 꺼졌을 때와 흔한 실수 | 27~31 | 500을 막는 `except`, 7초에서 9초 기다림, 옛 모양의 목록, 담으면 안 되는 것 |
+| 6 · Redis가 꺼졌을 때와 흔한 실수 | 27~31 | 500을 막는 `except`, 7초에서 8초 기다림, 옛 모양의 목록, 담으면 안 되는 것 |
 | 7 · 서버가 두 개일 때 | 32~38 | 갈라진 대화방, pub/sub, `create_task`, 테스트, 남은 일 |
 | 정리 | 39~40 | 막힐 때 보는 표, 오늘 쓴 명령 |
 
@@ -51,7 +51,6 @@
 ### 왜 저장한 다음에 지우나요? (17~21쪽)
 
 데이터베이스는 저장(commit)되지 않은 값을 다른 접속에 보여 주지 않아요. 저장하기 전에 캐시를 지우면, 그 사이에 온 손님이 옛 가격을 읽어서 다시 담아요.
-
 FastAPI에서 `yield`가 있는 의존성은 나중에 시작한 것부터 끝나요. `clear_menus`를 맨 앞에 적으면 가장 먼저 시작해서, 저장하는 `get_conn`보다 늦게 끝나요. 두 의존성의 순서를 바꾸면 문제가 되살아나요.
 아주 좁은 틈은 남아요. 저장 직전에 옛 가격을 읽은 손님이 지운 다음에야 담는 경우예요. 그때도 60초 뒤에는 사라져요.
 
@@ -62,7 +61,7 @@ FastAPI에서 `yield`가 있는 의존성은 나중에 시작한 것부터 끝�
 ### Redis가 꺼지면 어떻게 하나요? (27~29쪽)
 
 메뉴 목록은 데이터베이스에서 읽고, 로그인은 횟수 제한 없이 받아요. 문의 대화방은 말을 전할 길이 없어서 열리지 않아요.
-`redis.Redis(host=…)`로 연결하면 실패했을 때 10번 더 시도하느라 메뉴판 하나에 7초에서 9초가 걸렸어요. 우리가 쓰는 `from_url`은 redis 8.2.1에서 다시 시도하지 않지만, 어느 판에서나 같도록 `retry=None`을 적어요.
+`redis.Redis(host=…)`로 연결하면 실패했을 때 10번 더 시도하느라 메뉴판 하나에 7초에서 8초가 걸렸어요. 우리가 쓰는 `from_url`은 redis 8.2.1에서 다시 시도하지 않지만, 어느 판에서나 같도록 `retry=None`을 적어요.
 
 ### pub/sub와 create_task는 무엇인가요? (33~35쪽)
 
@@ -90,7 +89,6 @@ docker exec -it my-redis redis-cli
 ```
 
 이 Redis에는 비밀번호가 없어요. 카페 와이파이처럼 남과 함께 쓰는 곳이라면 `-p 127.0.0.1:6379:6379`로 켜요. 컴퓨터를 껐다 켰으면 `docker start my-redis`를 쳐요.
-
 `127.0.0.1:6379>`가 보이면 한 줄씩 쳐요. 5초 뒤에 `(nil)`이 되는지 봐요.
 
 ```text
@@ -284,6 +282,7 @@ import json
 from fastapi import APIRouter, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse
 from redis.asyncio import Redis
+from redis.exceptions import RedisError
 
 from auth import get_user
 from db import connect
@@ -293,9 +292,12 @@ router = APIRouter(prefix="/chat", tags=["문의"])
 
 
 async def pass_on(channel, socket):
-    async for message in channel.listen():
-        if message["type"] == "message":
-            await socket.send_text(message["data"])
+    try:
+        async for message in channel.listen():
+            if message["type"] == "message":
+                await socket.send_text(message["data"])
+    except RedisError:
+        await socket.close(1011, "잠시 뒤에 다시 들어와 주세요")
 ```
 
 `talk` 함수의 안쪽은 이렇게 바꿔요.
@@ -366,7 +368,7 @@ uv run pytest
 | 바꾼 가격이 안 보여요 | 안 지웠거나 저장보다 먼저 지웠어요 | `clear_menus`를 맨 앞에 적기 |
 | 담았는데 접속이 100번이에요 | `Depends(get_conn)`이 남아 있어요 | 함수 안에서 `with connect() as conn:` |
 | `DataError: Invalid input of type: 'list'` | 목록을 그대로 넣었어요 | `json.dumps(menus)` |
-| `race.py`가 `HTTP Error 401`이에요 | 토큰이 비었거나 30분이 지났어요 | `boss`로 다시 로그인하고 `export TOKEN=$BOSS` |
+| `race.py`가 `HTTP Error 401`, `two_rooms.py`가 `1008`이에요 | 토큰이 비었거나 30분이 지났어요 | 다시 로그인해 `BOSS`와 `GUEST`를 받고 `export TOKEN=$BOSS` |
 | 로그인과 주문이 1초씩 느려졌어요 | `db.py`에 `time.sleep(1)`이 남아 있어요 | 확인한 뒤 지우기 |
 
 <details>
@@ -383,9 +385,7 @@ python3 tools/gen.py slides && python3 tools/practice.py && python3 tools/verify
 node ../tools/build_player.js slides fastapi-redis-slides.html
 ```
 
-- 버전: uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, redis(파이썬) 8.2.1, Redis 8.12.2, pytest 9.2.0, PostgreSQL 18.7. 2026년 12월 28일에 코어 네 개짜리 Linux에서 실행했어요. 화면에는 8000, 8001, 5432, 6379와 `my-pg`, `my-redis`로 바꿔 적었어요.
-- 시간은 세 번 재서 가운데 값을 썼어요. 29쪽의 다시 시도하는 시간은 쉬는 시간이 매번 달라서 다섯 번 재고 모두 그렸어요. 전체 값은 `tools/out/res.json`의 `facts`에 있어요.
-- 18쪽과 21쪽은 `db.py`에서 저장을 1초 늦추고 돌렸어요. 늦추지 않으면 600번에 0번이거나 1번이었어요. 4쪽과 34쪽의 그림은 설명용이에요.
+- 버전: uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, redis(파이썬) 8.2.1, Redis 8.12.2, pytest 9.2.0, PostgreSQL 18.7. 2026년 12월 28일에 코어 네 개짜리 Linux에서 실행했어요. 화면에는 8000, 8001, 5432, 6379와 `my-pg`, `my-redis`로 바꿔 적었어요. 시간은 세 번 재서 가운데 값을 썼어요. 29쪽의 다시 시도하는 시간은 쉬는 시간이 매번 달라서 다섯 번 재고 모두 그렸어요. 전체 값은 `tools/out/res.json`의 `facts`에 있어요. 18쪽과 21쪽은 `db.py`에서 저장을 1초 늦추고 돌렸어요. 늦추지 않으면 600번에 0번이거나 1번이었어요. 4쪽과 34쪽의 그림은 설명용이에요.
 - 근거: [FastAPI의 yield 의존성](https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-with-yield/), Redis의 [EXPIRE](https://redis.io/docs/latest/commands/expire/)와 [Pub/Sub](https://redis.io/docs/latest/develop/pubsub/), 파이썬의 [create_task](https://docs.python.org/3/library/asyncio-task.html)를 공식 GitHub 저장소의 원문으로 2026년 12월 28일에 확인했어요. 서로 기대지 않는 두 의존성이 끝나는 순서는 문서에 따로 적혀 있지 않아서 직접 찍어 봤어요.
 
 </details>

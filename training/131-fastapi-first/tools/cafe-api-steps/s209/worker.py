@@ -3,6 +3,8 @@ from db import pool
 from receipt import send_receipt
 from sales import ORDER_COUNTS, total_sales
 
+ONE_DAY = 60 * 60 * 24
+
 
 def run(job):
     if job["kind"] == "receipt":
@@ -21,6 +23,7 @@ def work_once():
     except Exception as error:
         done = {"status": "실패", "result": str(error)}
     jobs.store.hset(name, mapping=done)
+    jobs.store.expire(name, ONE_DAY)
     jobs.store.lrem(jobs.WORKING, 1, job_id)
     print(f"{job_id}번 작업 {done['status']}: {done['result']}", flush=True)
 

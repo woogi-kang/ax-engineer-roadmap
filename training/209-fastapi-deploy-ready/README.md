@@ -21,7 +21,7 @@
 
 ## 시작하기 전에
 
-- FastAPI 18강 끝의 `~/cafe-api`에서 이어 해요. 테스트 46개가 통과하는 상태면 돼요. 15강에서 받은 `ask.py`와 `fee_server.py`도 써요.
+- FastAPI 18강 끝의 `~/cafe-api`에서 이어 해요. 테스트 46개가 통과하는 상태면 돼요. 15강에서 받은 `ask.py`와 `fee_server.py`도 써요. Mac은 새 창을 열 때마다 `ulimit -n 1024`를 먼저 쳐요. 한꺼번에 여는 연결 수를 늘리는 명령이에요.
 - `my-pg`와 `my-redis` 컨테이너가 켜져 있어야 해요. 꺼져 있으면 `docker start my-pg my-redis`를 쳐요.
 - 터미널을 세 개 써요. 하나는 카페 서버, 하나는 배달 요금 서버, 하나는 요청을 보내는 곳이에요. Windows는 Git Bash에서 치고, 새 창을 열 때마다 `export MSYS_NO_PATHCONV=1`을 먼저 쳐요. 이 줄이 없으면 `/menus/1`이 Windows 경로로 바뀌어요.
 - 부하 시험은 내 컴퓨터에서 켠 서버에만 해요. 남의 서버에 하면 공격이에요.
@@ -61,7 +61,7 @@ psycopg의 풀은 한 번 닫으면 다시 열 수 없어요. 테스트는 켜�
 
 ### 켜져 있는 것과 일할 수 있는 것 (23~26쪽)
 
-데이터베이스가 꺼져도 서버는 켜져 있어요. `/health`가 `SELECT 1`을 보내 보고 200이나 503으로 답하면, 클라우드가 몇 초마다 물어보고 손님을 보낼지 정해요. 풀의 `check`는 데이터베이스가 다시 켜졌을 때 끊긴 연결을 걸러요.
+데이터베이스가 꺼져도 서버는 켜져 있어요. `/health`가 `SELECT 1`을 보내 보고 200이나 503으로 답하면, 클라우드가 몇 초마다 물어보고 손님을 보낼지 정해요. 풀의 `check`는 데이터베이스가 다시 켜졌을 때 끊긴 연결을 걸러요. 손님이 몰릴 때는 모르고 지나가고, 한 명씩 올 때는 처음 몇 명이 기다리다 실패해요.
 
 ### 배포한 곳에서 달라지는 것 (27~33쪽)
 
@@ -268,6 +268,7 @@ app.middleware("http")(write_log)
         return None
 ```
 
+17강의 `cache.py`에도 남겨요. `from settings` 줄 위에 같은 `import`를 더하고, 네 곳의 `except redis.RedisError`에 `as error`를 붙인 뒤 바로 아래에 `log.warning("Redis에 닿지 않아요 %r", error)`를 적어요. `pass`는 지워요.
 배달 요금 서버를 `Ctrl+C`로 끄고, 카페 서버를 다시 켠 뒤 요청을 보내요.
 
 ```bash
@@ -384,8 +385,7 @@ node ../tools/build_player.js slides fastapi-deploy-ready-slides.html
 
 - 버전: uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, uvicorn 0.58.0, psycopg 3.3.10, psycopg-pool 3.3.4, httpx2 2.18.1, pytest 9.2.0, PostgreSQL 18.7. 2026년 12월 28일에 코어 네 개짜리 Linux에서 실행했어요. 화면에는 8000, 5432, 6379, 9000과 `/Users/haneul`로 바꿔 적었어요.
 - 부하 시험의 숫자는 컴퓨터와 그때 도는 다른 프로그램에 따라 크게 달라요. 수업에서는 숫자보다 500이 없어졌는지, 앞뒤가 몇 배인지를 봐요. 세 번 돌려 가운데 값을 썼고, 전체 값은 `tools/out/res.json`의 `facts.runs`에 있어요. `DEMO=load,workers`를 앞에 붙이면 그 부분만 다시 재요. 14쪽의 막대는 자리 수로 계산한 설명 그림이에요. 오른쪽 숫자는 잰 값이에요.
-- Ctrl+C, SIGTERM, SIGKILL을 모두 보내 봤어요. Windows에는 뒤의 두 신호가 없어서 Ctrl+C로만 확인해요.
-- 데이터베이스를 다시 켠 직후 손님이 한 명뿐이면 끊긴 연결을 차례로 만나 몇 초 기다리다 500을 받을 때가 있었어요. 잠시 뒤에 돌아와요.
+- Ctrl+C, SIGTERM, SIGKILL을 모두 보내 봤어요. Windows에는 뒤의 두 신호가 없어서 Ctrl+C로만 확인해요. 데이터베이스를 다시 켠 직후 손님이 한 명씩 오면 끊긴 연결을 차례로 만나요. 재 보니 처음 두 명은 5초 뒤 500을 받고 세 번째부터 돌아왔어요. `/health`는 503이 세 번 나온 뒤 200이었어요.
 - 근거: 설치된 FastAPI, uvicorn, psycopg-pool, httpx2의 코드와 실행 결과, 공식 저장소에 있는 [docker stop 설명서](https://github.com/docker/cli/blob/master/docs/reference/commandline/container_stop.md)와 [psycopg의 연결 풀 문서](https://github.com/psycopg/psycopg/blob/master/docs/advanced/pool.rst)를 2026년 12월 28일에 봤어요.
 
 </details>

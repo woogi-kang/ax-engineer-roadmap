@@ -12,7 +12,7 @@
     {
      "cmd": "uv run count.py 100",
      "out": [
-      "메뉴판 100번  1.03초",
+      "메뉴판 100번  1.23초",
       "데이터베이스 접속 100번"
      ],
      "cwd": "~/cafe-api",
@@ -99,15 +99,24 @@
    "id": "hit",
    "page": 15,
    "part": "메뉴를 60초 담아 두기",
-   "title": "담긴 목록을 보고 다시 세기",
+   "title": "다시 세고 담긴 목록 보기",
    "steps": [
+    {
+     "cmd": "uv run count.py 100",
+     "out": [
+      "메뉴판 100번  0.29초",
+      "데이터베이스 접속 1번"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "캐시가 빈 채로 시작했어요. 100번이 1번이 됐어요."
+    },
     {
      "cmd": "curl localhost:8000/menus",
      "out": [
       "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]"
      ],
      "cwd": "~/cafe-api",
-     "note": "첫 손님이 열면 Redis에 담겨요."
+     "note": "이번에는 Redis에 담긴 목록이 와요."
     },
     {
      "cmd": "ttl menus",
@@ -116,15 +125,6 @@
      ],
      "cwd": "redis-cli",
      "note": "60초에서 줄어드는 중이에요."
-    },
-    {
-     "cmd": "uv run count.py 100",
-     "out": [
-      "메뉴판 100번  0.24초",
-      "데이터베이스 접속 1번"
-     ],
-     "cwd": "~/cafe-api",
-     "note": "100번이 1번이 됐어요."
     }
    ]
   },
@@ -216,7 +216,7 @@
      "cmd": "curl -i -X POST localhost:8000/token -d \"username=haneul\" -d \"password=cafe-pass-1\"",
      "out": [
       "HTTP/1.1 429 Too Many Requests",
-      "date: Mon, 28 Dec 2026 07:20:35 GMT",
+      "date: Mon, 28 Dec 2026 08:17:09 GMT",
       "server: uvicorn",
       "retry-after: 60",
       "content-length: 56",
@@ -240,7 +240,7 @@
      "cmd": "curl -i localhost:8000/menus",
      "out": [
       "HTTP/1.1 500 Internal Server Error",
-      "date: Mon, 28 Dec 2026 07:20:42 GMT",
+      "date: Mon, 28 Dec 2026 08:17:17 GMT",
       "server: uvicorn",
       "content-length: 21",
       "content-type: text/plain; charset=utf-8",
@@ -253,7 +253,7 @@
     {
      "cmd": "curl -s -o /dev/null -w \"%{http_code}  %{time_total}초\\n\" localhost:8000/menus",
      "out": [
-      "200  0.012759초"
+      "200  0.012798초"
      ],
      "cwd": "~/cafe-api",
      "note": "except를 더한 뒤예요. 데이터베이스가 답해요."

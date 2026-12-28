@@ -207,8 +207,8 @@
       "date: Mon, 28 Dec 2026 07:30:34 GMT",
       "server: uvicorn",
       "content-length: 0",
-      "location: \u001b]8;;http://localhost:8000/menus\u001b\\http://localhost:8000/menus",
-      "\u001b]8;;\u001b\\x-request-id: e2baea0d",
+      "location: http://localhost:8000/menus",
+      "x-request-id: e2baea0d",
       "vary: Origin",
       ""
      ],
@@ -222,8 +222,8 @@
       "date: Mon, 28 Dec 2026 07:30:35 GMT",
       "server: uvicorn",
       "content-length: 0",
-      "location: \u001b]8;;https://localhost:8000/menus\u001b\\https://localhost:8000/menus",
-      "\u001b]8;;\u001b\\x-request-id: e6e18217",
+      "location: https://localhost:8000/menus",
+      "x-request-id: e6e18217",
       "vary: Origin",
       ""
      ],

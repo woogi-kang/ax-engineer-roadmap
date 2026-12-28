@@ -98,6 +98,11 @@ def sh(cmd, cwd=PROJ, cols=200):
     return show(run_tty(c, cwd, cols).decode().replace("\r\n", "\n").rstrip("\n"))
 
 
+def raw(cmd):
+    """What cmd printed, with nothing hidden: show() would mask the token we need."""
+    return subprocess.run(["bash", "-c", real(cmd)], cwd=PROJ, env=ENV, capture_output=True, text=True).stdout
+
+
 def step_file(step, name):
     return open(os.path.join(STEPS, step, name), encoding="utf-8").read()
 
@@ -397,7 +402,7 @@ def loop(n):
 
 
 def token(name):
-    return json.loads(sh(f'curl -s -X POST localhost:8000/token -d "username={name}" -d "password=cafe-pass-1"'))["access_token"]
+    return json.loads(raw(f'curl -s -X POST localhost:8000/token -d "username={name}" -d "password=cafe-pass-1"'))["access_token"]
 
 
 def main():

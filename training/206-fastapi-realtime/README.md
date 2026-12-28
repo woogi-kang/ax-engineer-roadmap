@@ -209,7 +209,7 @@ def change_status(
     return order
 ```
 
-`Ctrl+C`로 이어 둔 `curl`을 끊고 주방 화면을 새로 고쳐요. 로그인하고 완료를 누르면 줄이 사라져요. 번호는 여러분의 주문 번호로 바꿔서 상태 세 가지를 견줘 봐요. 200, 422, 403이에요.
+`Ctrl+C`로 이어 둔 `curl`을 끊고 주방 화면을 새로 고쳐요. 로그인하고 완료를 누르면 줄이 사라져요. 번호는 여러분의 주문 번호로 바꿔서 상태 세 가지를 견줘 봐요. 서버 터미널에 200, 422, 403이 차례로 보여요.
 
 ```bash
 curl -X PATCH localhost:8000/orders/1 -H "Authorization: Bearer $BOSS" -H "Content-Type: application/json" -d '{"status": "완료"}'
@@ -221,16 +221,17 @@ curl -X PATCH localhost:8000/orders/1 -H "Authorization: Bearer $TOKEN" -H "Cont
 
 ### 5. 오래 열린 화면 고치기
 
-화면 20개를 30초 동안 열어 두고, 그사이에 데이터베이스의 연결을 세요. `idle in transaction`이 20개쯤이에요.
+화면 20개를 30초 동안 열어 두고, 3초쯤 뒤에 데이터베이스의 연결을 세요. `idle in transaction`이 20개쯤이에요.
 
 ```bash
 for i in {1..20}; do curl -s -N -m 30 -o /dev/null localhost:8000/kitchen/orders -H "Authorization: Bearer $BOSS" & done
+sleep 3
 docker exec -it my-pg psql -U postgres -c "SELECT state, count(*) FROM pg_stat_activity WHERE datname = 'shop_demo' GROUP BY state"
 ```
 
 `auth.py`, `menus.py`, `orders.py`에서 `Depends(get_conn)`을 모두 `Depends(get_conn, scope="function")`으로 바꿔요. 편집기의 모두 바꾸기를 쓰면 빨라요.
 
-서버가 안 켜지면 `Ctrl+C`로 끄고 다시 켜요. 위의 두 줄을 다시 치면 `idle in transaction`이 없거나 한두 개예요.
+서버가 안 켜지면 `Ctrl+C`로 끄고 다시 켜요. 위의 세 줄을 다시 치면 `idle in transaction`이 없거나 한두 개예요.
 
 이제 답을 10초마다 끝내요. `kitchen.py`의 `router` 줄 아래에 `SECONDS = 10`을 더하고, `while True:`를 `for _ in range(SECONDS):`로 바꿔요.
 
@@ -257,7 +258,7 @@ async def echo(socket: WebSocket):
         print("손님이 나갔어요")
 ```
 
-`uv run fastapi dev echo.py`로 켜고 두 번째 터미널에서 `uv run websockets ws://localhost:8000/echo`로 이어요. 말을 치고 Enter를 눌러요. 끝낼 때는 `Ctrl+D`예요. 봤으면 서버를 끄고 `echo.py`는 지워요. 대화방 `chat.py`를 만들어요.
+`uv run fastapi dev echo.py`로 켜고 두 번째 터미널에서 `uv run websockets ws://localhost:8000/echo`로 이어요. 말을 치고 Enter를 눌러요. 끝낼 때는 `Ctrl+C`예요. 봤으면 서버를 끄고 `echo.py`는 지워요. 대화방 `chat.py`를 만들어요.
 
 ```python
 import asyncio
@@ -293,12 +294,13 @@ def show_chat():
 @router.websocket("/{guest_id}")
 async def talk(socket: WebSocket, guest_id: int):
     await socket.accept()
-    people = rooms.setdefault(guest_id, set())
+    people = set()
     try:
         user = await asyncio.to_thread(find_user, await socket.receive_text())
         if not user["isAdmin"] and user["id"] != guest_id:
             await socket.close(1008, "내 대화방이 아니에요")
             return
+        people = rooms.setdefault(guest_id, set())
         people.add(socket)
         while True:
             text = await socket.receive_text()
@@ -311,7 +313,7 @@ async def talk(socket: WebSocket, guest_id: int):
         people.discard(socket)
 ```
 
-`main.py`에는 `import auth` 아래에 `import chat`을, `app.include_router(kitchen.router)` 아래에 `app.include_router(chat.router)`를 더하고 `uv run fastapi dev`로 켜요. 내 번호를 보고, 그 번호의 방에 들어가요. 두 번째 터미널은 손님, 세 번째 터미널은 사장님이에요. 이어지면 첫 줄에 자기 토큰을 붙여 넣고 Enter를 눌러요. 그다음부터는 하고 싶은 말을 쳐요.
+`main.py`에는 `import auth` 아래에 `import chat`을, `app.include_router(kitchen.router)` 아래에 `app.include_router(chat.router)`를 더하고 `uv run fastapi dev`로 켜요. 내 번호를 보고, 그 번호의 방에 들어가요. 두 번째 터미널은 손님, 세 번째 터미널은 사장님이에요. 이어지면 첫 줄에 자기 토큰을 붙여 넣고(`echo $BOSS`를 치면 다시 보여요) Enter를 눌러요. 그다음부터는 하고 싶은 말을 쳐요.
 
 ```bash
 curl localhost:8000/users/me -H "Authorization: Bearer $TOKEN"

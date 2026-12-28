@@ -94,6 +94,11 @@ def sh(cmd, cwd=PROJ, cols=200):
     return show(run_tty(c, cwd, cols).decode().replace("\r\n", "\n").rstrip("\n"))
 
 
+def raw(cmd):
+    """What cmd printed, with nothing hidden: show() would mask the token we need."""
+    return subprocess.run(["bash", "-c", real(cmd)], cwd=PROJ, env=ENV, capture_output=True, text=True).stdout
+
+
 def step_file(step, name):
     return open(os.path.join(STEPS, step, name), encoding="utf-8").read()
 
@@ -348,7 +353,7 @@ def main():
     api = Server()
     sh("curl -s localhost:8000/users " + """--json '{"name": "boss", "password": "cafe-pass-1"}'""")
     subprocess.run(PSQL + " -c \"UPDATE users SET is_admin = true WHERE name = 'boss'\"", shell=True, check=True, capture_output=True)
-    ENV["AUTH"] = "Authorization: Bearer " + json.loads(sh('curl -s localhost:8000/token -d "username=boss" -d "password=cafe-pass-1"'))["access_token"]
+    ENV["AUTH"] = "Authorization: Bearer " + json.loads(raw('curl -s localhost:8000/token -d "username=boss" -d "password=cafe-pass-1"'))["access_token"]
     timed("old_sales", ["""curl -w '\\n%{time_total}초\\n' localhost:8000/reports/sales -H "$AUTH\""""])
     api.stop()
 

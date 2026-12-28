@@ -2,6 +2,7 @@ import json
 
 import redis
 
+from logs import log
 from settings import settings
 
 store = redis.Redis.from_url(
@@ -12,7 +13,8 @@ store = redis.Redis.from_url(
 def load(key):
     try:
         saved = store.get(key)
-    except redis.RedisError:
+    except redis.RedisError as error:
+        log.warning("Redis에 닿지 않아요 %r", error)
         return None
     return None if saved is None else json.loads(saved)
 
@@ -20,15 +22,15 @@ def load(key):
 def save(key, value, seconds):
     try:
         store.set(key, json.dumps(value), ex=seconds)
-    except redis.RedisError:
-        pass
+    except redis.RedisError as error:
+        log.warning("Redis에 닿지 않아요 %r", error)
 
 
 def forget(key):
     try:
         store.delete(key)
-    except redis.RedisError:
-        pass
+    except redis.RedisError as error:
+        log.warning("Redis에 닿지 않아요 %r", error)
 
 
 def count_up(key, seconds):
@@ -37,5 +39,6 @@ def count_up(key, seconds):
             pipe.incr(key)
             pipe.expire(key, seconds, nx=True)
             return pipe.execute()[0]
-    except redis.RedisError:
+    except redis.RedisError as error:
+        log.warning("Redis에 닿지 않아요 %r", error)
         return 0

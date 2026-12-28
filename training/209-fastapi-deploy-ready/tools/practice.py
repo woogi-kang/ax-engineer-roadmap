@@ -13,7 +13,7 @@ STARTS = sorted((PAGE[v["start"]], v["description"]) for v in D["sections"].valu
 def step(scene, cmd, note=None, nth=0):
     """The step whose command is cmd: named, not counted, so a changed demo.py cannot put another command here."""
     r = [r for r in SC[scene] if r["cmd"] == cmd][nth]
-    out = re.sub(r"\x1b\[[0-9;]*m", "", r["out"]).split("\n")
+    out = re.sub(r"\x1b\[[0-9;]*m|\x1b\]8;;[^\x1b]*\x1b\\", "", r["out"]).split("\n")
     d = {"cmd": r["cmd"], "out": [l.rstrip() for l in out], "cwd": "~/cafe-api"}
     if note:
         d["note"] = note
