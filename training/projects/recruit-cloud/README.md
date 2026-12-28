@@ -43,7 +43,7 @@
 
 ## 준비
 
-- AWS CLI와 Docker: [3강](../../203-cloud-vm)에서 깔았어요. 켜 둔 흉내 AWS가 있으면 먼저 꺼요.
+- AWS CLI와 Docker: [3강](../../194-cloud-vm)에서 깔았어요. 켜 둔 흉내 AWS가 있으면 먼저 꺼요.
 - [시작 파일](./starter)을 `~/recruit-cloud`에 넣어요.
 
 ```bash
@@ -73,7 +73,7 @@ docker compose up -d
 **완료 기준**
 - 표를 가리고 친구가 "포스터는 어디에 둬요?"라고 물으면 두 이름으로 답해요.
 
-다시 볼 강의: [1강](../../201-cloud-intro), [6강](../../206-cloud-deploy), [7강](../../207-cloud-storage-db)
+다시 볼 강의: [1강](../../192-cloud-intro), [6강](../../197-cloud-deploy), [7강](../../198-cloud-storage-db)
 
 ### 2. 견적을 내요
 
@@ -95,7 +95,7 @@ docker compose up -d
 
 </details>
 
-다시 볼 강의: [2강](../../202-cloud-billing), [12강](../../212-cloud-choose)
+다시 볼 강의: [2강](../../193-cloud-billing), [12강](../../203-cloud-choose)
 
 ### 3. 권한을 좁혀요
 
@@ -135,7 +135,7 @@ docker compose up -d
 
 </details>
 
-다시 볼 강의: [8강](../../208-cloud-iam-secrets), [11강](../../211-cloud-agent-ops)
+다시 볼 강의: [8강](../../199-cloud-iam-secrets), [11강](../../202-cloud-agent-ops)
 
 ### 4. 에이전트의 초안을 고쳐요
 
@@ -173,7 +173,7 @@ docker compose down
 
 - 3월에만 켜고 나머지 달에는 데이터베이스를 백업해 지우는 견적을 내 봐요.
 - 신청이 열 배로 늘면 어느 줄이 가장 크게 커지는지 봐요.
-- [10강](../../210-cloud-agents)의 에이전트에 우리 동아리의 공고를 넣고, 공고에 없는 질문 다섯 개를 물어봐요.
+- [10강](../../201-cloud-agents)의 에이전트에 우리 동아리의 공고를 넣고, 공고에 없는 질문 다섯 개를 물어봐요.
 
 ## 예시 답안
 
