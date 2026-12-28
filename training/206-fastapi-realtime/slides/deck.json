@@ -1,0 +1,98 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-28T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "실시간으로 주고받기",
+  "order": [
+    "cover",
+    "toc",
+    "still",
+    "poll",
+    "flow",
+    "tiny",
+    "wire",
+    "kitchen_code",
+    "kitchen_run",
+    "connect",
+    "eventsource",
+    "reader",
+    "screen",
+    "patch",
+    "resume",
+    "held",
+    "scope",
+    "commit",
+    "reload",
+    "ten",
+    "defstream",
+    "ws_why",
+    "echo",
+    "talk1",
+    "talk2",
+    "talk",
+    "closed",
+    "chat_screen",
+    "e_200",
+    "e_path",
+    "e_plain",
+    "choose",
+    "tests",
+    "tests2",
+    "mutate",
+    "left",
+    "trouble",
+    "recap"
+  ],
+  "sections": {
+    "p1": {
+      "description": "새 주문이 와도 화면은 그대로예요",
+      "start": "still"
+    },
+    "p2": {
+      "description": "서버가 계속 보내게 하기",
+      "start": "tiny"
+    },
+    "p3": {
+      "description": "주방 화면 붙이기",
+      "start": "eventsource"
+    },
+    "p4": {
+      "description": "화면이 열려 있는 동안 생기는 일",
+      "start": "held"
+    },
+    "p5": {
+      "description": "손님과 매장이 대화하기",
+      "start": "ws_why"
+    },
+    "p6": {
+      "description": "자주 나는 오류",
+      "start": "e_200"
+    },
+    "p7": {
+      "description": "실제 상황",
+      "start": "choose"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

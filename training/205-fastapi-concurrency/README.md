@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/205-fastapi-concurrency/fastapi-concurrency-slides.html) · [PDF 받기](https://axroadmap.com/decks/205-fastapi-concurrency/fastapi-concurrency-slides.pdf) | [FastAPI 14강 · 표 변경 기록과 ORM](../204-fastapi-orm) | [로컬 LLM 시작하기 1강 · 로컬 LLM은 언제 쓰나요](../180-why-local-llm) |
+| [브라우저로 열기](https://axroadmap.com/decks/205-fastapi-concurrency/fastapi-concurrency-slides.html) · [PDF 받기](https://axroadmap.com/decks/205-fastapi-concurrency/fastapi-concurrency-slides.pdf) | [FastAPI 14강 · 표 변경 기록과 ORM](../204-fastapi-orm) | [FastAPI 16강 · 실시간으로 주고받기](../206-fastapi-realtime) |
 
 <!-- /curriculum:top -->
 
@@ -376,6 +376,6 @@ node ../tools/build_player.js slides fastapi-concurrency-slides.html
 
 <!-- curriculum:nav -->
 
-[← 이전: FastAPI 14강 · 표 변경 기록과 ORM](../204-fastapi-orm) · [커리큘럼](../README.md) · [다음: 로컬 LLM 시작하기 1강 · 로컬 LLM은 언제 쓰나요 →](../180-why-local-llm)
+[← 이전: FastAPI 14강 · 표 변경 기록과 ORM](../204-fastapi-orm) · [커리큘럼](../README.md) · [다음: FastAPI 16강 · 실시간으로 주고받기 →](../206-fastapi-realtime)
 
 <!-- /curriculum:nav -->

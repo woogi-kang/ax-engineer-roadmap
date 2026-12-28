@@ -58,6 +58,10 @@ function deck(srcDir, destDir, slides) {
   if (dir === "191-fastapi-auth") materials.push("cafe.sql", "test_auth.py");
   if (dir === "204-fastapi-orm") materials.push("orm.sql", "menus.sql", "tables.py", "auth.py", "conftest.py", "test_auth.py", "try_orm.py", "env.py");
   if (dir === "205-fastapi-concurrency") materials.push("ask.py", "fee_server.py", "compare.py", "test_delivery.py", "test_report.py");
+  if (dir === "206-fastapi-realtime") materials.push("kitchen.html", "chat.html", "conftest.py", "test_kitchen.py", "test_chat.py");
+  if (dir === "207-fastapi-redis") materials.push("count.py", "race.py", "two_rooms.py", "conftest.py", "test_cache.py");
+  if (dir === "208-fastapi-job-queue") materials.push("mail_server.py", "crash.py", "conftest.py", "test_jobs.py", "test_report.py");
+  if (dir === "209-fastapi-deploy-ready") materials.push("load.py", "conftest.py", "test_delivery.py", "test_health.py");
   if (dir === "68-js-loops") materials.push("tools/samples");
   for (const name of materials) {
     const from = path.join(srcDir, name);

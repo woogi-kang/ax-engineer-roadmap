@@ -1,0 +1,33 @@
+import asyncio
+
+import httpx2
+from fastapi import APIRouter, Depends
+
+from models import Fee
+from settings import settings
+
+router = APIRouter(prefix="/delivery-fees", tags=["배달"])
+
+
+async def get_client():
+    async with httpx2.AsyncClient(base_url=settings.fee_url, timeout=2) as client:
+        yield client
+
+
+async def ask(client, path):
+    try:
+        res = await client.get(path)
+        res.raise_for_status()
+    except httpx2.HTTPError:
+        return None
+    return res.json()
+
+
+@router.get("")
+async def read_fees(client=Depends(get_client)) -> list[Fee]:
+    answers = await asyncio.gather(
+        ask(client, "/quick"),
+        ask(client, "/town"),
+        ask(client, "/dawn"),
+    )
+    return [answer for answer in answers if answer is not None]
