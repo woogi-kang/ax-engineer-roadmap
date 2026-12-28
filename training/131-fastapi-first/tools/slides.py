@@ -64,7 +64,7 @@ cov.append(f'<div{rise(3)} style="position:absolute;left:1120px;top:380px;width:
 cov.append(p(f"position:absolute;left:1120px;top:724px;width:660px;height:96px;box-sizing:border-box;border-radius:16px;border:4px dashed #4FC1C8;background:#252C3A;text-align:center;line-height:88px;font-family:{MONO};font-size:28px;font-weight:700;color:#5FD3D9", '[{"id":1,"name":"아메리카노",…}]', rise(4)))
 cov.append(arrow(1450, 272, 1450, 372, "#E79A2C", 3, 5, 18))
 cov.append(arrow(1450, 616, 1450, 716, "#4FC1C8", 4, 5, 18, dash=True))
-W("cover", cov, "오늘은 2강에서 손님 쪽으로 보낸 요청을 받는 서버를 직접 만들어요. 주소와 메서드를 함수 바로 위에 적어 두면, 그 요청이 올 때 FastAPI가 그 함수를 불러요. 함수가 돌려준 파이썬 리스트는 JSON이 되어 손님에게 가요. 오른쪽 세 칸이 오늘 배울 전부예요. 요청 GET /menus, 그 요청에 답할 함수, 그리고 JSON 응답이에요. 프로젝트는 ~/cafe-api 하나이고, 이번 과목 9강까지 이 폴더를 계속 키워요.")
+W("cover", cov, "오늘은 2강에서 손님 쪽으로 보낸 요청을 받는 서버를 직접 만들어요. 주소와 메서드를 함수 바로 위에 적어 두면, 그 요청이 올 때 FastAPI가 그 함수를 불러요. 함수가 돌려준 파이썬 리스트는 JSON이 되어 손님에게 가요. 오른쪽 세 칸이 오늘 배울 전부예요. 요청 GET /menus, 그 요청에 답할 함수, 그리고 JSON 응답이에요. 프로젝트는 ~/cafe-api 하나이고, 이번 과목 13강까지 이 폴더를 계속 키워요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
@@ -183,8 +183,8 @@ o.append(ti.mark(2, 5, "main.py", SRV))
 o.append(ti.mark(2, 5, "pyproject.toml", SRV))
 o.append(tint(3, ti.x + 16, ti.ly(7), ti.w - 32, len(m0) * ti.fs * ti.lh, "#FFFFFF", 0.06, dark=True))
 o.append(tag(ti.x + 760, ti.y(9), "uv가 넣어 둔 연습 코드예요. 지우고 FastAPI 코드를 써요", lt(SUB), 3, 26, w=900))
-o.append(caption(ti.top + ti.h + 36, "cafe-api는 이번 과목 9강까지 계속 키우는 프로젝트예요", 4))
-W("init", o, "FastAPI 1강에서 cafe-orders를 만든 것과 같은 방법으로 시작해요. 홈 폴더에서 uv init --no-package cafe-api를 치면 cafe-api 폴더가 생겨요. uv 0.12부터는 그냥 uv init이 src 폴더가 있는 패키지 모양을 만들어서, main.py 하나로 시작하려고 --no-package를 붙여요. 폴더로 들어가 ls를 치면 README.md, main.py, pyproject.toml이 보여요. .python-version과 .gitignore, .git은 이름이 점으로 시작해서 ls에 안 보여요. main.py에는 uv가 넣어 둔 연습 코드가 있는데, 오늘은 이 내용을 지우고 FastAPI 코드를 써요. 이 폴더를 이번 과목 9강까지 계속 키워요." + UVN)
+o.append(caption(ti.top + ti.h + 36, "cafe-api는 이번 과목 13강까지 계속 키우는 프로젝트예요", 4))
+W("init", o, "FastAPI 1강에서 cafe-orders를 만든 것과 같은 방법으로 시작해요. 홈 폴더에서 uv init --no-package cafe-api를 치면 cafe-api 폴더가 생겨요. uv 0.12부터는 그냥 uv init이 src 폴더가 있는 패키지 모양을 만들어서, main.py 하나로 시작하려고 --no-package를 붙여요. 폴더로 들어가 ls를 치면 README.md, main.py, pyproject.toml이 보여요. .python-version과 .gitignore, .git은 이름이 점으로 시작해서 ls에 안 보여요. main.py에는 uv가 넣어 둔 연습 코드가 있는데, 오늘은 이 내용을 지우고 FastAPI 코드를 써요. 이 폴더를 이번 과목 13강까지 계속 키워요." + UVN)
 
 # zsh and the brackets
 o = [sec("zsh")] + H(P2, "대괄호가 든 이름은 큰따옴표로 감싸서 설치해요")

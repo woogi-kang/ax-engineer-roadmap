@@ -55,6 +55,7 @@ function deck(srcDir, destDir, slides) {
   if (["62-css-flex", "63-css-grid"].includes(dir)) materials.push("tools/samples");
   if (dir === "130-http-rest") materials.push("cafe_server.py");
   if (dir === "136-fastapi-postgres") materials.push("cafe.sql");
+  if (dir === "191-fastapi-auth") materials.push("cafe.sql", "test_auth.py");
   if (dir === "68-js-loops") materials.push("tools/samples");
   for (const name of materials) {
     const from = path.join(srcDir, name);

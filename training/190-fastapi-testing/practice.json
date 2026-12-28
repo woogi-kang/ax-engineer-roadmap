@@ -1,0 +1,360 @@
+{
+  "v": 1,
+  "kind": "replay",
+  "source": "190-fastapi-testing/tools/practice.py. 화면은 tools/demo.py가 pytest 9.2.0, FastAPI 0.168.3, PostgreSQL 18.6에서 실행한 것이에요.",
+  "cells": [
+    {
+      "id": "twice",
+      "kind": "replay",
+      "page": 5,
+      "part": "두 번 돌리면 깨지는 테스트",
+      "title": "같은 테스트를 두 번 돌리기",
+      "steps": [
+        {
+          "cmd": "uv run pytest -q",
+          "out": [
+            "..                                                                               [100%]",
+            "2 passed in 0.72s"
+          ],
+          "cwd": "~/cafe-api",
+          "note": "둘 다 통과했어요. 코드를 그대로 두고 한 번 더 돌려요."
+        },
+        {
+          "cmd": "uv run pytest -q",
+          "out": [
+            "E       AssertionError: assert 5 == 4",
+            "E        +  where 5 = len([{'id': 1, 'name': '아메리카노', 'price': 4500, 'soldOut': False}, {'id': 2, 'name': '라떼', 'price': 5000, 'soldOut': True},...}, {'id': 4, 'name': '녹차', 'price': 4800, 'soldOut': False}, {'id': 5, 'name': '유자차', 'price': 5200, 'soldOut': False}])",
+            "E        +    where [{'id': 1, 'name': '아메리카노', 'price': 4500, 'soldOut': False}, {'id': 2, 'name': '라떼', 'price': 5000, 'soldOut': True},...}, {'id': 4, 'name': '녹차', 'price': 4800, 'soldOut': False}, {'id': 5, 'name': '유자차', 'price': 5200, 'soldOut': False}] = json()",
+            "E        +      where json = <Response [200 OK]>.json",
+            "FAILED test_first.py::test_read_menus - AssertionError: assert 5 == 4",
+            "1 failed, 1 passed in 0.73s"
+          ],
+          "cwd": "~/cafe-api",
+          "note": "목록 테스트가 다섯 개를 받았어요. 실패 화면은 E 줄과 요약만 옮겼어요."
+        },
+        {
+          "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo -c \"SELECT * FROM menus\"",
+          "out": [
+            " id |    name    | price | sold_out",
+            "----+------------+-------+----------",
+            "  1 | 아메리카노 |  4500 | f",
+            "  2 | 라떼       |  5000 | t",
+            "  3 | 모카       |  5500 | f",
+            "  4 | 녹차       |  4800 | f",
+            "  5 | 유자차     |  5200 | f",
+            "  6 | 유자차     |  5200 | f",
+            "(6 rows)"
+          ],
+          "cwd": "~/cafe-api",
+          "note": "테스트가 넣은 유자차가 진짜 메뉴 표에 남아 있어요."
+        }
+      ]
+    },
+    {
+      "id": "swap",
+      "kind": "replay",
+      "page": 13,
+      "part": "연습용 데이터베이스로 바꿔 끼우기",
+      "title": "연습용으로 바꾼 뒤 두 번 돌리기",
+      "steps": [
+        {
+          "cmd": "docker exec -it my-pg psql -U postgres -c \"CREATE DATABASE shop_test\"",
+          "out": [
+            "CREATE DATABASE"
+          ],
+          "cwd": "~/cafe-api"
+        },
+        {
+          "cmd": "docker exec -i my-pg psql -U postgres -d shop_test < cafe.sql",
+          "out": [
+            "DROP TABLE",
+            "NOTICE:  table \"orders\" does not exist, skipping",
+            "NOTICE:  table \"menus\" does not exist, skipping",
+            "DROP TABLE",
+            "CREATE TABLE",
+            "CREATE TABLE",
+            "INSERT 0 4"
+          ],
+          "cwd": "~/cafe-api",
+          "note": "CREATE TABLE 앞의 NOTICE는 처음이라 지울 표가 없다는 말이에요."
+        },
+        {
+          "cmd": "uv run pytest -q",
+          "out": [
+            "..                                                                               [100%]",
+            "2 passed in 0.72s"
+          ],
+          "cwd": "~/cafe-api",
+          "note": "get_conn 자리에 shop_test로 연결하는 함수를 끼웠어요."
+        },
+        {
+          "cmd": "uv run pytest -q",
+          "out": [
+            "E       AssertionError: assert 5 == 4",
+            "E        +  where 5 = len([{'id': 1, 'name': '아메리카노', 'price': 4500, 'soldOut': False}, {'id': 2, 'name': '라떼', 'price': 5000, 'soldOut': True},...}, {'id': 4, 'name': '녹차', 'price': 4800, 'soldOut': False}, {'id': 5, 'name': '유자차', 'price': 5200, 'soldOut': False}])",
+            "E        +    where [{'id': 1, 'name': '아메리카노', 'price': 4500, 'soldOut': False}, {'id': 2, 'name': '라떼', 'price': 5000, 'soldOut': True},...}, {'id': 4, 'name': '녹차', 'price': 4800, 'soldOut': False}, {'id': 5, 'name': '유자차', 'price': 5200, 'soldOut': False}] = json()",
+            "E        +      where json = <Response [200 OK]>.json",
+            "FAILED test_first.py::test_read_menus - AssertionError: assert 5 == 4",
+            "1 failed, 1 passed in 0.74s"
+          ],
+          "cwd": "~/cafe-api",
+          "note": "두 번째는 아직 실패해요."
+        },
+        {
+          "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo -c \"SELECT count(*) FROM menus\"",
+          "out": [
+            " count",
+            "-------",
+            "     4",
+            "(1 row)"
+          ],
+          "cwd": "~/cafe-api",
+          "note": "진짜 메뉴는 그대로예요."
+        },
+        {
+          "cmd": "docker exec -it my-pg psql -U postgres -d shop_test -c \"SELECT count(*) FROM menus\"",
+          "out": [
+            " count",
+            "-------",
+            "     6",
+            "(1 row)"
+          ],
+          "cwd": "~/cafe-api",
+          "note": "유자차 두 줄은 여기에 쌓였어요."
+        }
+      ]
+    },
+    {
+      "id": "rollback",
+      "kind": "replay",
+      "page": 16,
+      "part": "끝나면 ROLLBACK",
+      "title": "되돌리는 테스트를 세 번 돌리기",
+      "steps": [
+        {
+          "cmd": "uv run pytest -q",
+          "out": [
+            "..                                                                               [100%]",
+            "2 passed in 0.75s"
+          ],
+          "cwd": "~/cafe-api"
+        },
+        {
+          "cmd": "uv run pytest -q",
+          "out": [
+            "..                                                                               [100%]",
+            "2 passed in 0.75s"
+          ],
+          "cwd": "~/cafe-api"
+        },
+        {
+          "cmd": "uv run pytest -q",
+          "out": [
+            "..                                                                               [100%]",
+            "2 passed in 0.73s"
+          ],
+          "cwd": "~/cafe-api",
+          "note": "세 번 다 통과해요."
+        },
+        {
+          "cmd": "docker exec -it my-pg psql -U postgres -d shop_test -c \"SELECT count(*) FROM menus\"",
+          "out": [
+            " count",
+            "-------",
+            "     4",
+            "(1 row)"
+          ],
+          "cwd": "~/cafe-api",
+          "note": "등록 테스트를 세 번 돌렸는데 네 줄이에요."
+        }
+      ]
+    },
+    {
+      "id": "setup",
+      "kind": "replay",
+      "page": 21,
+      "part": "fixture로 준비와 정리 묶기",
+      "title": "준비와 정리가 도는 순서 보기",
+      "steps": [
+        {
+          "cmd": "uv run pytest -q --setup-show test_menus.py::test_create_menu",
+          "out": [
+            "        SETUP    F conn",
+            "        SETUP    F client (fixtures used: conn)",
+            "        test_menus.py::test_create_menu (fixtures used: client, conn) .",
+            "        TEARDOWN F client",
+            "        TEARDOWN F conn",
+            "1 passed in 0.04s"
+          ],
+          "cwd": "~/cafe-api",
+          "note": "conn, client 순서로 준비하고 반대로 정리해요."
+        },
+        {
+          "cmd": "uv run pytest -q --setup-show test_menus.py::test_create_menu",
+          "out": [
+            "        SETUP    F conn",
+            "        SETUP    F client (fixtures used: conn)",
+            "        test_menus.py::test_create_menu (fixtures used: client, conn) F",
+            "        TEARDOWN F client",
+            "        TEARDOWN F conn",
+            "E       assert 201 == 200",
+            "1 failed in 0.05s"
+          ],
+          "cwd": "~/cafe-api",
+          "note": "기대값을 200으로 틀리게 적었어요. 실패해도 TEARDOWN 두 줄이 있어요. 필요한 줄만 옮겼어요."
+        }
+      ]
+    },
+    {
+      "id": "all",
+      "kind": "replay",
+      "page": 25,
+      "part": "테스트 14개로 늘리기",
+      "title": "14개를 모두 돌리고 표 세어 보기",
+      "steps": [
+        {
+          "cmd": "uv run pytest -q test_menus.py",
+          "out": [
+            ".......                                                                          [100%]",
+            "7 passed in 0.11s"
+          ],
+          "cwd": "~/cafe-api"
+        },
+        {
+          "cmd": "uv run pytest -q test_orders.py",
+          "out": [
+            ".......                                                                          [100%]",
+            "7 passed in 0.11s"
+          ],
+          "cwd": "~/cafe-api"
+        },
+        {
+          "cmd": "uv run pytest -q",
+          "out": [
+            "..............                                                                   [100%]",
+            "14 passed in 0.20s"
+          ],
+          "cwd": "~/cafe-api",
+          "note": "메뉴 7개와 주문 7개예요."
+        },
+        {
+          "cmd": "uv run pytest -q",
+          "out": [
+            "..............                                                                   [100%]",
+            "14 passed in 0.19s"
+          ],
+          "cwd": "~/cafe-api"
+        },
+        {
+          "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo -c \"SELECT count(*) FROM menus\"",
+          "out": [
+            " count",
+            "-------",
+            "     4",
+            "(1 row)"
+          ],
+          "cwd": "~/cafe-api"
+        },
+        {
+          "cmd": "docker exec -it my-pg psql -U postgres -d shop_test -c \"SELECT count(*) FROM menus\"",
+          "out": [
+            " count",
+            "-------",
+            "     4",
+            "(1 row)"
+          ],
+          "cwd": "~/cafe-api",
+          "note": "두 데이터베이스가 모두 네 줄이에요."
+        }
+      ]
+    },
+    {
+      "id": "find",
+      "kind": "replay",
+      "page": 32,
+      "part": "실제 상황",
+      "title": "동료가 고친 코드에서 고장 찾기",
+      "steps": [
+        {
+          "cmd": "curl \"localhost:8000/menus?maxPrice=4900\"",
+          "out": [
+            "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]"
+          ],
+          "cwd": "~/cafe-api",
+          "note": "4900원 이하는 멀쩡해 보여요."
+        },
+        {
+          "cmd": "uv run pytest -q",
+          "out": [
+            "E       AssertionError: assert ['아메리카노'] == ['아메리카노', '녹차']",
+            "E         Right contains one more item: '녹차'",
+            "E         Use -v to get more diff",
+            "E       AssertionError: assert '2번 메뉴는 없어요' == '라떼는 품절이에요'",
+            "E         - 라떼는 품절이에요",
+            "E         + 2번 메뉴는 없어요",
+            "FAILED test_menus.py::test_read_menus_max_price - AssertionError: assert ['아메리카노...",
+            "FAILED test_orders.py::test_sold_out_is_400 - AssertionError: assert '2번 메뉴는 없어...",
+            "2 failed, 12 passed in 0.30s"
+          ],
+          "cwd": "~/cafe-api",
+          "note": "녹차가 빠졌고, 품절 문구가 달라졌어요. E 줄과 요약만 옮겼어요."
+        },
+        {
+          "cmd": "uv run pytest -q",
+          "out": [
+            "E       AssertionError: assert '2번 메뉴는 없어요' == '라떼는 품절이에요'",
+            "E         - 라떼는 품절이에요",
+            "E         + 2번 메뉴는 없어요",
+            "FAILED test_orders.py::test_sold_out_is_400 - AssertionError: assert '2번 메뉴는 없어...",
+            "1 failed, 13 passed in 0.25s"
+          ],
+          "cwd": "~/cafe-api",
+          "note": "menus.py의 <를 <=로 되돌리고 다시 돌렸어요."
+        },
+        {
+          "cmd": "uv run pytest -q",
+          "out": [
+            "..............                                                                   [100%]",
+            "14 passed in 0.27s"
+          ],
+          "cwd": "~/cafe-api",
+          "note": "orders.py의 if를 둘로 나눴어요."
+        }
+      ]
+    },
+    {
+      "id": "commit",
+      "kind": "replay",
+      "page": 35,
+      "part": "실제 상황",
+      "title": "테스트는 통과하는데 저장이 안 되는 서버",
+      "steps": [
+        {
+          "cmd": "uv run pytest -q",
+          "out": [
+            "..............                                                                   [100%]",
+            "14 passed in 0.24s"
+          ],
+          "cwd": "~/cafe-api",
+          "note": "get_conn이 COMMIT하지 않게 바뀌었는데 14개가 통과해요."
+        },
+        {
+          "cmd": "curl -X POST localhost:8000/menus -H \"Content-Type: application/json\" -d '{\"name\": \"유자차\", \"price\": 5200}'",
+          "out": [
+            "{\"id\":5,\"name\":\"유자차\",\"price\":5200,\"soldOut\":false}"
+          ],
+          "cwd": "~/cafe-api",
+          "note": "등록됐다고 5번을 돌려줘요."
+        },
+        {
+          "cmd": "curl localhost:8000/menus/5",
+          "out": [
+            "{\"detail\":\"5번 메뉴는 없어요\"}"
+          ],
+          "cwd": "~/cafe-api",
+          "note": "바로 물었는데 없어요. 저장되지 않았어요."
+        }
+      ]
+    }
+  ]
+}

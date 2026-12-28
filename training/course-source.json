@@ -187,6 +187,9 @@
     "185-decision-models": "2026-12-23",
     "186-compare-models": "2026-12-23",
     "187-on-device-ai": "2026-12-23",
-    "188-git-conflicts": "2026-12-23"
+    "188-git-conflicts": "2026-12-23",
+    "189-fastapi-structure": "2026-12-23",
+    "190-fastapi-testing": "2026-12-23",
+    "191-fastapi-auth": "2026-12-23"
   }
 }
