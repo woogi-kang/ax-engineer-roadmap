@@ -81,7 +81,7 @@ docker image ls cafe-api
 ```
  => CACHED [2/4] WORKDIR /app    0.0s
  => [3/4] COPY . .    0.0s
- => [4/4] RUN uv sync --locked --no-dev    1.4s
+ => [4/4] RUN uv sync --locked --no-dev    1.3s
 …
 IMAGE             ID             DISK USAGE   CONTENT SIZE   EXTRA
 cafe-api:latest   0d49de15699b        386MB         94.7MB
@@ -249,7 +249,7 @@ db        Up 3 seconds (healthy)   5432/tcp
 ```
  => CACHED [2/4] WORKDIR /app    0.0s
  => [3/4] COPY . .    0.0s
- => [4/4] RUN uv sync --locked --no-dev    1.1s
+ => [4/4] RUN uv sync --locked --no-dev    0.7s
 ```
 
 `COPY . .`가 바뀌어서 그 아래를 모두 다시 했어요. 거의 안 바뀌는 목록을 먼저 복사하고, 자주 바뀌는 코드는 나중에 복사해요.
