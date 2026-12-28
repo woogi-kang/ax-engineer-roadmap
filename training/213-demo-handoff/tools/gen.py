@@ -234,7 +234,7 @@ o.append(c.tag(4, i, "그대로 쓴 접수만 제빵 목록으로", OK))
 o.append(why("고른 번호를 남기지 않으면 초안이 쓸 만했는지 기억으로 말하게 돼요", 5))
 d.save("demo_code", o, "demo.py에서 글 하나를 처리하는 부분이에요. 글과 판정을 보여 주고, 사람이 답할 글이면 초안 자리에 할 일을 적어요. 그 밖의 글은 그대로 쓸지, 고쳐 쓸지, 직접 쓸지 번호로 물어요. while 덕분에 다른 글자를 치면 다시 물어요. 고른 번호와 걸린 초는 log에 쌓였다가 끝날 때 demo_log.csv로 저장돼요. 접수이고 그대로 쓴 글만 제빵 담당에게 줄 목록에 들어가요. 보내는 줄은 어디에도 없어요. 화면에 넣으려고 앞쪽 들여쓰기 여덟 칸을 빼고 보여 줘요.")
 
-o = d.page("demo_out1", P2, "세 글에는 바로 복사해 쓸 초안이 나왔어요")
+o = d.page("demo_out1", P2, "세 글에는 답장 초안이 나왔어요")
 rows = [("cmd", "uv run demo.py"), ("dim", O("213-01").split("\n")[0])]
 at = {}
 for n in (1, 2, 3):
@@ -348,7 +348,7 @@ o.append(line(1000, 530, "그대로 쓴 초안 ÷ 초안 전체", INK, 2, 36))
 o.append(line(1000, 584, f'<span style="color:{OK}">{len(used)}</span> ÷ {len(drafts)}', INK, 2, 88, 900, mono=True))
 o.append(line(1000, 724, "'사람' 네 줄은 초안이 없어서 빼고 세요.", SUB, 2, 30, 500))
 o.append(caption(200 + c.h + 34, "실습용 번호를 미리 넣어 돌려서 초가 모두 0이에요. 사람이 쓰면 그 칸에 고민한 시간이 남아요.", 3, size=32))
-o.append(line(96, 200 + c.h + 92, f'<span style="font-family:{MONO}">고쳐서</span>라고만 남은 8번이 왜 고쳐졌는지는 observe.md에서 찾아요.', HUM, 4, 32))
+o.append(line(96, 200 + c.h + 92, f'<span style="font-family:{MONO}">고쳐서</span>라고만 적힌 8번을 왜 고쳤는지는 observe.md에서 찾아요.', HUM, 4, 32))
 d.save("read_log", o, "demo_log.csv는 줄마다 글 번호, 판정, 고른 것, 걸린 초를 적어요. 볼 숫자는 그대로 쓴 초안을 초안 전체로 나눈 값이에요. 3강 실행 계약에 분모까지 적어 둔 목표가 바로 이거예요. 사람 네 줄은 초안이 없었으니 빼고 세면 넷 가운데 셋이에요. 사람 줄의 직접 씀은 Enter만 쳐도 저절로 남는 값이에요. 번호는 미리 정해 파이프로 넣은 실습용이라 매니저의 답이 아니고, 걸린 초도 모두 0이에요. 기록에는 고친 까닭이 없어서 observe.md와 같이 읽어요. 이 표는 213-01 출력의 판정과 번호를 demo.py가 저장하는 모양으로 옮긴 거예요.")
 
 # =====================================================================================================================
@@ -374,7 +374,7 @@ o.append(arrow(bx + TW / 2, 724, bx + TW / 2, 642, INK, 4, 5, 18))
 o.append(p(f"position:absolute;left:{bx + 40}px;top:736px;font-size:40px;font-weight:700;line-height:1.5;color:{INK};white-space:nowrap", "16일부터 배달을 적은 손님에게는?", fade(4)))
 o.append(line(bx + 40, 802, "찾으러 올 수 있는지 되물어요", ASK, 4, 56, 900))
 o.append(why("정하지 않고 코드부터 열면 만드는 사람이 사장님 대신 정하게 돼요", 5))
-d.save("new_rule", o, "만드는 동안 사장님이 지나가며 한마디 해요. 3월 16일부터 배달은 안 한다는 말이에요. 바로 코드를 열고 싶지만 이 말에는 비어 있는 곳이 두 군데 있어요. 첫째, 하루 전인 15일 배달은 되는지예요. 3강에서 30개와 31개를 나눠 본 것처럼 경계의 양쪽을 물어요. 둘째, 16일부터 배달을 적은 손님에게 뭐라고 답할지예요. 여기서는 15일까지 받고, 그 뒤로는 찾으러 올 수 있는지 되묻기로 정했어요. 실제로는 사장님께 확인하고 정한 사람을 적어요.", part=("p4", "조건이 바뀌면"))
+d.save("new_rule", o, "만드는 동안 사장님이 지나가며 한마디 해요. 3월 16일부터 배달은 안 한다는 말이에요. 바로 코드를 열고 싶지만 이 말에는 비어 있는 곳이 두 군데 있어요. 첫째, 하루 전인 15일 배달은 되는지예요. 3강에서 30개와 31개를 나눠 본 것처럼 경계의 양쪽을 물어요. 둘째, 16일부터 배달을 적은 손님에게 뭐라고 답할지예요. 사장님께 여쭤봤더니 15일까지는 받고, 그 뒤로는 찾으러 올 수 있는지 물어봐 달라고 했다고 쳐요. 조건 6의 정한 사람은 사장님이에요.", part=("p4", "조건이 바뀌면"))
 
 
 def pairs(folder):
@@ -398,7 +398,7 @@ for y1, y2, a_, b_, col, order in ((222, 588, "정답 먼저", "무엇이 맞는
     o.append(line(1552, (y1 + y2) / 2 - 48, a_, col, order, 36, 900))
     o.append(line(1552, (y1 + y2) / 2 + 4, b_, SUB, order, 26, 500))
 o.append(caption(896, "코드부터 고치면 무엇이 맞는 답인지 없이 고치게 돼요.", 3, size=34))
-d.save("five", o, "사장님의 한마디가 바꾸는 곳은 다섯 군데예요. 업무 카드에 한 줄을 적고, 정답표 messages.py에서 16일부터의 배달 다섯 개를 되묻기로 바꾸고, 테스트를 더해요. 여기까지가 무엇이 맞는 답인지 정하는 일이에요. 그다음에 코드와 답장 문구가 따라가요. 코드부터 고치면 정답 없이 고치게 되고, 다 고쳤는지도 알 수 없어요. 실습에서도 정답표를 먼저 고치고 테스트를 적어요. 정답표를 그대로 두면 맞게 고친 코드가 틀렸다고 나와요. 실행 계약에도 같은 줄을 더해 둬요.")
+d.save("five", o, "사장님의 한마디가 바꾸는 곳은 다섯 군데예요. 업무 카드에 한 줄을 적고, 정답표 messages.py에서 16일부터의 배달 다섯 개를 되묻기로 바꾸고, 테스트를 더해요. 여기까지가 무엇이 맞는 답인지 정하는 일이에요. 그다음에 코드와 답장 문구가 따라가요. 코드부터 고치면 정답 없이 고치게 되고, 다 고쳤는지도 알 수 없어요. 실습도 이 순서로 해요. 정답표를 그대로 두면 맞게 고친 코드가 틀렸다고 나와요. 실행 계약에도 같은 줄을 더해 둬요.")
 
 L4 = O("213-04").split("\n")
 E1 = next(x for x in L4 if "assert '접수' == '되묻기'" in x)
@@ -433,11 +433,12 @@ o.append(cL.mark(2, 6, "day = to_date(order.day, today)", GRAY))
 o.append(link(2, 96 + 36 + tw(cL.lines[6], 21) + 14, cL.y(6), 820 + 36 + 40, cR.y(3), CODE))
 o.append(cR.mark(3, 4, "DELIVERY_ENDS", RULE))
 o.append(cR.mark(3, 5, "NO_DELIVERY", RULE))
-P5T = O("213-05").split("\n")[-1]
-t = Term(96, yb + cL.h + 24, 700, [("cmd", "uv run pytest -q"), ("ok", P5T)], fs=28, title="터미널", sid="fix_code", attrs=fade(4))
+P5T = O("213-07").split("\n")[-1]
+assert "1 failed, 10 passed" in P5T
+t = Term(96, yb + cL.h + 24, 700, [("cmd", "uv run pytest -q"), ("err", P5T)], fs=28, title="터미널 · 답장 문구가 아직 옛말이에요", sid="fix_code", attrs=fade(4))
 o.append(t.html())
-o.append(why("배달을 못 하는데 시각부터 물으면 손님이 두 번 답하게 돼요", 5))
-d.save("fix_code", o, "이제 코드가 따라가요. 맨 위에 배달을 그만두는 날짜와 까닭을 이름으로 둬요. 날짜가 또 바뀌면 여기와 답장 문구의 날짜를 같이 고쳐요. decide 안에서는 아래쪽에 있던 to_date 줄을 위로 옮기고, 배달이면서 16일부터면 바로 되묻기를 돌려줘요. 이 자리여야 해요. 빠진 것을 먼저 물으면 손님이 시각을 알려 준 뒤에야 배달이 안 된다는 말을 들어요. day가 None일 수 있어서 비교하기 전에 day가 있는지도 봐요. 다음 장의 문구 두 줄까지 더하면 테스트 열한 개가 모두 통과해요.")
+o.append(why("시각부터 물으면 손님은 시각을 알려 준 뒤에야 배달이 안 된다는 말을 들어요", 5))
+d.save("fix_code", o, "이제 코드가 따라가요. 맨 위에 배달을 그만두는 날짜와 까닭을 이름으로 둬요. 날짜가 또 바뀌면 여기와 답장 문구의 날짜를 같이 고쳐요. decide 안에서는 아래쪽에 있던 to_date 줄을 위로 옮기고, 배달이면서 16일부터면 바로 되묻기를 돌려줘요. 이 자리여야 해요. 빠진 것을 먼저 물으면 손님이 시각을 알려 준 뒤에야 배달이 안 된다는 말을 들어요. day가 None일 수 있어서 비교하기 전에 day가 있는지도 봐요. 여기까지 고치면 열한 개 가운데 하나가 아직 실패해요. 판정은 맞는데 답장 문구가 옛말이라서예요. 다음 장에서 두 줄을 더해요.")
 
 o = d.page("demo_after", P4, "같은 3번 글인데 초안이 찾으러 올 수 있는지 물어요")
 t1 = Term(96, 196, 1728, demo_rows(B1[3][:3]), fs=34, title="고치기 전", sid="demo_after")
@@ -450,10 +451,10 @@ t2 = Term(96, 196 + t1.h + 22 + c.h + 22, 1728, demo_rows(B6[3][:3]), fs=34, tit
 o.append(t2.html())
 o.append(verdict_mark(t2, 3, 1))
 o.append(t2.mark(4, 2, "매장으로 찾으러 오실 수 있을까요?", ASK))
-o.append(caption(196 + t1.h + c.h + t2.h + 44 + 20, "나머지 일곱 글의 판정과 초안은 그대로예요.", 4, size=32))
+o.append(caption(196 + t1.h + c.h + t2.h + 44 + 20, "이제 11 passed예요. 나머지 일곱 글의 판정과 초안은 그대로예요.", 4, size=32))
 same = all(B1[n] == B6[n] for n in range(1, 9) if n != 3)
 assert same
-d.save("demo_after", o, "시연을 다시 켜면 세 번째 글이 달라져요. 전에는 배달 맞으실까요라고 물었는데, 이제는 배달을 하지 않으니 찾으러 올 수 있는지 물어요. 가운데 두 줄이 replies.py에 더한 문구예요. 나머지 일곱 글은 판정도 초안도 바뀌지 않았어요. 배달을 받지 않으니 2파트에서 찾은 배달할 곳 빈칸은 15일까지만 문제가 돼요. 며칠을 위해 칸을 더할지, 매니저가 손으로 적을지 이야기해 봐요." + TYPED + RUNN)
+d.save("demo_after", o, "시연을 다시 켜면 세 번째 글이 달라져요. 전에는 배달 맞으실까요라고 물었는데, 이제는 배달을 하지 않으니 찾으러 올 수 있는지 물어요. 가운데 두 줄이 replies.py에 더한 문구예요. 두 줄을 더하면 테스트 열한 개가 모두 통과해요. 나머지 일곱 글은 판정도 초안도 바뀌지 않았어요. 배달을 받지 않으니 2파트에서 찾은 배달할 곳 빈칸은 15일까지만 문제가 돼요. 며칠을 위해 칸을 더할지, 매니저가 손으로 적을지 이야기해 봐요." + TYPED + RUNN)
 
 # =====================================================================================================================
 # part 5: 넘기기
@@ -479,24 +480,25 @@ for k, (lab, second, total, col) in enumerate((("지난 4주에 물은 횟수", 
     o.append(f'<div{WIPE(1 + k)} style="position:absolute;left:{bx + once * S + 4:.0f}px;top:{y}px;width:{second * S:.0f}px;height:112px;border-radius:0 10px 10px 0;background:{col};display:flex;align-items:center;justify-content:center">'
              + p("font-size:28px;font-weight:700;color:#FFFFFF;white-space:nowrap", f"여러 번 물은 {many}건: {second}번" if k == 0 else f"{many}건: {second}번") + '</div>')
     o.append(line(bx + (once + second) * S + 24, y + 18, f"{total}번", col, 1 + k, 52, 900))
-o.append(caption(by + 306, "손님이 한 번에 다 답해 준다고 친 값이에요. 2주 써 본 뒤 같은 칸을 다시 세서 바꿔 적어요.", 4, size=32))
+o.append(caption(by + 306, "17건 모두 한 번에 묻고 답을 받았다고 친 값이에요. 2주 써 본 뒤 같은 칸을 다시 세서 바꿔 적어요.", 4, size=32))
 d.save("effect", o, "제안서에 넣을 숫자가 필요해요. 아직 손님에게 써 보지 않았으니 지난 4주 기록에 새 방법을 대어 봐요. 다시 물은 횟수는 모두 68번이에요. 한 번만 물은 주문이 29건이고, 두 번 이상 나눠 물은 17건에서 39번을 물었어요. 그 17건을 한 번씩만 물었다면 46번이에요. 손님이 한 번에 다 답해 준다고 친 값이라 실제로는 덜 줄 수 있어요. 그래서 제안서에도 어림이라고 써요. 막대는 data/orders.csv의 asked_again 칸을 센 값이에요.", part=("p5", "넘기기"))
 
 PROP = read("example", "proposal.md")
-ROWS = [[x.strip() for x in r_.strip("|").split("|")] for r_ in PROP.split("\n") if re.match(r"\| [가나]\.", r_)]
+ROWS = [[x.strip() for x in r_.strip("|").split("|")] for r_ in PROP.split("\n") if re.match(r"\| [12]안\.", r_)]
+assert len(ROWS) == 2
 o = d.page("not_build", P5, "만들지 않는 안을 첫 줄에 두고 싼 것부터 해 봐요")
-o.append(table(96, 192, 1728, [("안", 350), ("좋아지는 것", 540), ("드는 것", 370), ("남는 위험", 468)], [[e(x) for x in r_] for r_ in ROWS], fs=31, rowh=136,
+o.append(table(96, 192, 1728, [("안", 392), ("좋아지는 것", 498), ("드는 것", 370), ("남는 위험", 468)], [[e(x) for x in r_] for r_ in ROWS], fs=31, rowh=136,
                colors={(0, 0): HUM, (1, 0): CODE}, attrs=STAGGER(1, 120)))
 FY = 652
-o.append(nbox(96, FY, 420, 170, "가부터 2주", HUM, "안내문을 내일 걸어요", order=2, fs=38, mono=False))
+o.append(nbox(96, FY, 420, 170, "1안부터 2주", HUM, "안내문을 내일 걸어요", order=2, fs=38, mono=False))
 o.append(arrow(526, FY + 85, 606, FY + 85, INK, 2, 5, 18))
-o.append(nbox(616, FY, 420, 170, "다시 세기", INK, "다시 물은 주문 수", order=2, fs=38, mono=False))
+o.append(nbox(616, FY, 420, 170, "다시 세기", INK, "다시 물은 주문 수와 횟수", order=2, fs=38, mono=False))
 o.append(arrow(1046, FY + 70, 1136, FY + 30, OK, 3, 5, 18))
 o.append(arrow(1046, FY + 100, 1136, FY + 140, CODE, 3, 5, 18))
 o.append(line(1156, FY + 2, f'<span style="color:{OK}">크게 줄었으면</span> 도우미를 만들지 않아요', INK, 3, 36))
-o.append(line(1156, FY + 114, f'<span style="color:{CODE}">여전히 많으면</span> 나를 해요', INK, 3, 36))
+o.append(line(1156, FY + 114, f'<span style="color:{CODE}">여전히 많으면</span> 2안을 해요', INK, 3, 36))
 o.append(caption(884, "만들지 않기로 끝나도 숫자를 다시 재자고 하면 좋은 제안이에요.", 4, size=36))
-d.save("not_build", o, "제안서에는 안을 두 개 이상 적어요. 하나는 만들지 않는 안이에요. 가는 채널 첫인사에 안내문 한 줄을 거는 거예요. 돈이 들지 않고 내일 할 수 있지만, 안 읽는 손님은 그대로예요. 나는 우리가 만든 초안 도우미이고, 글을 잘못 읽을 수 있어 매니저가 늘 봐야 해요. 싼 것부터 해 보고 같은 숫자를 다시 세요. 크게 줄었으면 도우미는 만들지 않아도 돼요. 표의 글은 example/proposal.md에서 가져왔어요.")
+d.save("not_build", o, "제안서에는 안을 두 개 이상 적어요. 하나는 만들지 않는 안이에요. 1안은 채널 첫인사에 안내문 한 줄을 거는 거예요. 돈이 들지 않고 내일 할 수 있지만, 안 읽는 손님은 그대로예요. 2안은 우리가 만든 초안 도우미이고, 글을 잘못 읽을 수 있어 매니저가 늘 봐야 해요. 싼 것부터 해 보고 같은 숫자를 다시 세요. 크게 줄었으면 도우미는 만들지 않아도 돼요. 표의 글은 example/proposal.md에서 가져왔어요.")
 
 SEC = {}
 key = None
@@ -537,13 +539,13 @@ o.append(f'<div{rise(1)} style="position:absolute;left:96px;top:190px;width:1728
 o.append(p(f"position:absolute;left:136px;top:208px;font-size:34px;font-weight:900;color:{INK};white-space:nowrap", "제안서: 우리 카페 단체 주문", fade(1)))
 o.append(p(f"position:absolute;left:136px;top:262px;width:1648px;font-size:30px;font-weight:700;line-height:1.45;color:{HUM};white-space:nowrap", "정해 주실 것&#160;&#160;" + e(ASKLINE), fade(1)))
 o.append(f'<div{fade(1)} style="position:absolute;left:136px;top:308px;width:800px;display:flex;flex-direction:column">' + sec("지금") + sec("써 본 것과 결과")
-         + ph("고르실 수 있는 안") + pt("앞 장의 표. 가. 만들지 않고 안내문만 / 나. 초안 도우미") + '</div>')
+         + ph("고르실 수 있는 안") + pt("앞 장의 표. 1안 만들지 않고 안내문만, 2안 초안 도우미") + '</div>')
 o.append(f'<div{fade(1)} style="position:absolute;left:984px;top:308px;width:800px;display:flex;flex-direction:column">' + sec("추천과 까닭") + sec("아직 모르는 것", HUM) + sec("다음 2주") + '</div>')
-o.append(line(96, 950, f'<span style="color:{OK}">초록</span>은 숫자의 출처, <span style="color:{RULE}">자주</span>는 실제와 다를 수 있다는 말이에요.', INK, 2, 32))
+o.append(line(96, 950, f'<span style="color:{OK}">초록색</span>은 숫자의 출처, <span style="color:{RULE}">자주색</span>은 실제와 다를 수 있다는 말이에요.', INK, 2, 32))
 d.save("proposal", o, "example/proposal.md에 있는 채운 예시예요. 맨 위에 사장님이 정해 주실 것을 한 문장으로 적었어요. 읽는 사람이 무엇을 골라야 하는지 알고 나머지를 읽게 하려는 거예요. 숫자 옆에는 주문 기록이라고 출처를 적고, 시연에 쓴 글은 우리가 지은 거라 실제와 다를 수 있다고 밝혔어요. 아직 모르는 것도 숨기지 않고 한 칸을 따로 뒀어요. 매니저가 써 본 결과는 비어 있고, observe.md에서 옮겨 적는 자리예요. 안을 고르는 표는 앞 장에 있어서 이름만 적었어요. 먼저 내 것을 쓰고 나서 예시와 견줘요.")
 
 o = d.page("three_min", P5, "3분 가운데 80초는 시연으로 글 두 개를 보여 줘요")
-PARTS3 = [(20, "정해 주실 것", "한 문장", HUM), (30, "지금 불편한 것", "숫자 하나로", ASK), (80, "시연으로 글 두 개", "초안이 나온 글 하나, 사람에게 넘긴 글 하나", CODE), (30, "두 안과 추천", "가부터 해 봐요", HUM), (20, "모르는 것", "숨기지 않아요", RULE)]
+PARTS3 = [(20, "정해 주실 것", "한 문장", HUM), (30, "지금 불편한 것", "숫자 하나로", ASK), (80, "시연으로 글 두 개", "초안이 나온 글 하나, 사람에게 넘긴 글 하나", CODE), (30, "두 안과 추천", "1안부터 해 봐요", HUM), (20, "모르는 것", "숨기지 않아요", RULE)]
 assert sum(q[0] for q in PARTS3) == 180
 x, S = 96, 1728 / 180
 for k, (sec_, a_, b_, col) in enumerate(PARTS3):
@@ -582,9 +584,9 @@ d.save("mine", o, "카페 대신 내 주변의 일로 한 번 더 해요. 동아
 d.trouble([["FileNotFoundError: … 'data/inbox.txt'", "data 폴더에 복사하지 않았어요", "강의 폴더에서 README의 cp data/* 줄을 다시 쳐요"],
            ["NameError: name 'draft' is not defined", "테스트 맨 위의 import를 빼먹었어요", "from replies import draft를 더해요"],
            ["ImportError: cannot import name 'NO_DELIVERY'", "decide.py에 까닭 이름이 없어요", "17쪽 맨 위의 두 줄을 먼저 더해요"],
-           ["테스트는 통과, compare.py 점수는 하락", "정답표가 옛 조건이에요", "messages.py의 다섯 개를 되묻기로 고쳐요"],
+           ["테스트는 통과, compare.py 점수는 하락", "정답표가 옛 조건이에요", "messages.py를 고치고 마지막 방법의 점수만 봐요"],
            ["시연에서 '못 읽음'", "모델 답이 검사를 통과하지 못했어요", "정상이에요. 그 글은 사람이 답해요"]],
-          "실습에서 만날 수 있는 다섯 가지예요. 위의 세 개는 오류 메시지의 첫 줄로 찾아요. 파일을 못 찾으면 data 폴더를 복사했는지 보고, 이름을 못 찾으면 import 줄을 봐요. 네 번째는 오류가 나지 않아서 놓치기 쉬워요. 코드는 새 조건을 따르는데 정답표가 옛 조건이면 맞게 고친 코드가 틀렸다고 나와요. 마지막 못 읽음은 모델 답이 정해 둔 모양에 맞지 않았다는 뜻이고, 그 글은 사람이 답해요.",
+          "실습에서 만날 수 있는 다섯 가지예요. 위의 세 개는 오류 메시지의 첫 줄로 찾아요. 파일을 못 찾으면 data 폴더를 복사했는지 보고, 이름을 못 찾으면 import 줄을 봐요. 네 번째는 오류가 나지 않아서 놓치기 쉬워요. 코드는 새 조건을 따르는데 정답표가 옛 조건이면 맞게 고친 코드가 틀렸다고 나와요. 낱말 규칙과 모델 판정은 새 조건을 몰라서 점수가 낮아지니 마지막 방법만 봐요. 마지막 못 읽음은 모델 답이 정해 둔 모양에 맞지 않았다는 뜻이고, 그 글은 사람이 답해요.",
           cols=(("메시지·증상", 760), ("원인", 460), ("해결", 508)), fs=27, rowh=130)
 d.cheatsheet("시연, 바뀐 조건, 제안서를 한 장에서 찾아요",
              ("명령과 파일", CODE, [("uv run demo.py", "초안을 보고 고르는 시연 켜기"), ("cat bakery.txt", "제빵 담당에게 줄 목록"), ("cat demo_log.csv", "고른 것과 걸린 초"),

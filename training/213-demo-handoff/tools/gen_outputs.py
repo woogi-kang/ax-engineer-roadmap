@@ -56,6 +56,8 @@ typed("213-01")
 run("213-03", box, "effect.py")
 shutil.copy(LESSON / "src" / "test_decide.py", box)
 run("213-04", box, "-m", "pytest", "-p", "no:cacheprovider", "-q")
+shutil.copy(LESSON / "src" / "decide.py", box)  # the code follows, the reply does not yet
+run("213-07", box, "-m", "pytest", "-p", "no:cacheprovider", "-q")
 new = work("src")
 run("213-05", new, "-m", "pytest", "-p", "no:cacheprovider", "-q")
 run("213-06", new, "demo.py", stdin=CHOICES)

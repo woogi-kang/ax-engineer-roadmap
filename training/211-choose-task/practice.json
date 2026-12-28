@@ -35,7 +35,7 @@
   {
    "id": "r3b",
    "chain": "r3b",
-   "code": "import re\n\nNUMBERS = {\"한\": 1, \"두\": 2, \"세\": 3, \"여덟\": 8}\n\ndef count(text):\n    # 이 자리에 한 줄을 넣어, \"여덟 잔\"을 \"8 잔\"으로 바꾼 뒤에 세게 해요\n    return sum(int(n) for n in re.findall(r\"(\\d+) ?(?:잔|개)\", text))\n\nfor text in [\"카페라떼 여덟 잔입니다.\", \"딸기 케이크 한 개요.\", \"라떼 10잔, 쿠키 두 개요.\", \"아메리카노 20잔이요.\"]:\n    print(count(text), \"|\", text)",
+   "code": "import re\n\nNUMBERS = {\"한\": 1, \"두\": 2, \"세\": 3, \"여덟\": 8}\n\ndef count(text):\n    # 이 자리에서 for로 NUMBERS를 돌며 \"여덟 잔\"을 \"8 잔\"으로 바꾼 뒤에 세게 해요\n    return sum(int(n) for n in re.findall(r\"(\\d+) ?(?:잔|개)\", text))\n\nfor text in [\"카페라떼 여덟 잔입니다.\", \"딸기 케이크 한 개요.\", \"라떼 10잔, 쿠키 두 개요.\", \"아메리카노 20잔이요.\"]:\n    print(count(text), \"|\", text)",
    "expect": [
     "8 | 카페라떼 여덟 잔입니다.",
     "1 | 딸기 케이크 한 개요.",

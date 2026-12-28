@@ -25,6 +25,7 @@ def work(*folders):
                 shutil.copy(f, box / f.name)
     if (LESSON / "data").exists():
         shutil.copytree(LESSON / "data", box / "data")
+    (box / "pyproject.toml").write_text('[project]\nname = "cafe-orders"\nversion = "0.1.0"\n', encoding="utf-8")  # what uv init --bare leaves
     return box
 
 
@@ -46,5 +47,5 @@ code = (fixed / "decide.py").read_text(encoding="utf-8")
 run("212-03", fixed, "-m", "pytest", "-p", "no:cacheprovider", "-q")
 shutil.copy(LESSON.parent / "210-work-interview" / "src" / "manager.py", fixed)
 shutil.copy(LESSON.parent / "210-work-interview" / "src" / "manager_card.md", fixed)
-run("212-04", fixed, "manager.py", stdin="40개 주문에 시각이 빠져 있으면 누구에게 먼저 물어요?\n날짜가 이미 지난 주문이 오면 어떻게 해요?\n\n")
+run("212-04", fixed, "manager.py", stdin="친절한 답장은 어떤 답장이에요?\n40개 주문에 시각이 빠져 있으면 누구에게 먼저 물어요?\n날짜가 이미 지난 주문이 오면 어떻게 해요?\n\n")
 (OUT / "212-04.txt").write_text((fixed / "interview.md").read_text(encoding="utf-8").rstrip() + "\n", encoding="utf-8")
