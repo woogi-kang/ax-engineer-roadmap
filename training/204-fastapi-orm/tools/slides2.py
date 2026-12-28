@@ -257,7 +257,7 @@ o.append(t1.mark(1, i_ + 1, "add memo", MIG))
 o.append(tag(t1.xs(i_ + 1, t1.lines[i_ + 1][1]) + 40, t1.y(i_ + 1), "우리가 겪은 순서 그대로", lt(MIG), 1, 26))
 yy = t1.top + t1.h + 40
 o.append(table(96, yy, 1728, [("", 300), ("cafe.sql 하나로 할 때", 700), ("변경 파일로 할 때", 728)], [["새 DB", "파일을 넣으면 돼요", "upgrade head"], ["쓰던 DB", "다시 넣으면 주문이 사라져요", "upgrade head. 남은 파일만 실행해요"]], 29, 78, attrs=STAGGER(2, 110), colors={(1, 1): RED, (0, 2): GR, (1, 2): GR}))
-W("fresh", o, "새 동료의 DB는 비어 있어요. 코드를 받고 upgrade head를 치면 두 파일이 차례로 실행돼서 우리와 같은 표가 돼요. 이미 쓰던 DB에서는 같은 명령이 남은 파일만 실행해요. 상태가 달라도 치는 명령이 같아요. 그래서 다음부터 cafe.sql은 표를 만드는 데 쓰지 않아요. 둘 다 고치면 언젠가 어긋나거든요. 처음에 넣을 메뉴처럼 데이터만 담은 파일은 따로 둬요. 두 사람이 같은 날 변경 파일을 하나씩 만들면 끝이 두 개가 돼서 upgrade head가 거절해요. alembic heads로 보고 alembic merge로 합치거나, 한쪽 파일을 다시 만들어요. 위 화면의 alembic 출력은 빈 DB orm_new에서 얻었고, git pull origin main과 uv sync는 순서를 보여 주려고 적었어요." + ALEMN + PSQLN)
+W("fresh", o, "새 동료의 DB는 비어 있어요. 코드를 받고 upgrade head를 치면 두 파일이 차례로 실행돼서 우리와 같은 표가 돼요. 이미 쓰던 DB에서는 같은 명령이 남은 파일만 실행해요. 상태가 달라도 치는 명령이 같아요. 그래서 다음부터 cafe.sql은 표를 만드는 데 쓰지 않아요. 둘 다 고치면 언젠가 어긋나거든요. 처음에 넣을 메뉴처럼 데이터만 담은 파일은 따로 둬요. 두 사람이 같은 날 변경 파일을 하나씩 만들면 끝이 두 개가 돼서 upgrade head가 거절해요. alembic heads로 보고 alembic merge로 합치거나, 한쪽 파일을 다시 만들어요. 위 화면의 alembic 출력은 빈 DB orm_new에서 얻었고, git pull origin main과 uv sync는 순서를 보여 주려고 적었어요. pull이 Need to specify how to reconcile divergent branches로 멈추면 git config --global pull.rebase false를 한 번 치고 다시 받아요." + ALEMN + PSQLN)
 
 o = [sec("deploy")] + head(P8, "배포할 때는 표를 먼저 올리고, 그다음 새 코드를 켜요")
 ST_ = [("1", "백업", "서비스 DB를 따로 저장해요", GRAY), ("2", "alembic upgrade head", "한 번만 실행해요", MIG), ("3", "새 코드로 서버 켜기", "memo를 읽고 써요", GR)]
