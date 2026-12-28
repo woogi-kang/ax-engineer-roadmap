@@ -1,0 +1,77 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-28T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "작은 시연으로 확인받고 넘기기",
+  "order": [
+    "cover",
+    "toc",
+    "unseen",
+    "smallest",
+    "big",
+    "reply_code",
+    "demo_code",
+    "demo_out1",
+    "demo_out2",
+    "bakery",
+    "silent",
+    "observe",
+    "read_log",
+    "new_rule",
+    "five",
+    "test_first",
+    "fix_code",
+    "demo_after",
+    "effect",
+    "not_build",
+    "proposal",
+    "three_min",
+    "mine",
+    "trouble",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "들어가기",
+      "start": "unseen"
+    },
+    "p2": {
+      "description": "시연 만들기",
+      "start": "reply_code"
+    },
+    "p3": {
+      "description": "써 보게 하기",
+      "start": "silent"
+    },
+    "p4": {
+      "description": "조건이 바뀌면",
+      "start": "new_rule"
+    },
+    "p5": {
+      "description": "넘기기",
+      "start": "effect"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

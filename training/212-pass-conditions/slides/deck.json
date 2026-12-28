@@ -1,0 +1,76 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-28T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "요구사항을 통과 조건으로 바꾸기",
+  "order": [
+    "cover",
+    "toc",
+    "vague",
+    "three_ways",
+    "big",
+    "boundary",
+    "four",
+    "ask_back",
+    "conditions",
+    "make_code",
+    "test_code",
+    "run_fail",
+    "blind",
+    "fix_code",
+    "run_ok",
+    "break_it",
+    "goal",
+    "not_do",
+    "stop",
+    "contract",
+    "hole",
+    "agent",
+    "trouble",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "들어가기",
+      "start": "vague"
+    },
+    "p2": {
+      "description": "조건 쓰기",
+      "start": "boundary"
+    },
+    "p3": {
+      "description": "테스트로 옮기기",
+      "start": "make_code"
+    },
+    "p4": {
+      "description": "실행 계약",
+      "start": "goal"
+    },
+    "p5": {
+      "description": "실제 상황",
+      "start": "hole"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

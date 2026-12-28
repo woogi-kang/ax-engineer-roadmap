@@ -1,0 +1,94 @@
+{
+ "v": 1,
+ "kind": "python",
+ "source": "파이썬 3.13으로 실행한 출력. 세 방법의 답은 2026-12-28에 Ollama 0.40.26과 qwen3:4b-instruct-2507-q4_K_M으로 받은 기록(tools/out/211-02.txt)이고, 나머지 칸의 값은 실습용으로 적은 것이에요",
+ "cells": [
+  {
+   "id": "r2a",
+   "chain": "r2a",
+   "code": "# 앞에서부터 묻고, 처음으로 \"예\"가 나온 곳에서 멈춰요\nORDER = [\"에이전트\", \"모델 한 번\", \"규칙\", \"안내문\", \"없애기\"]  # 이 줄을 고쳐요\n\nsteps = {\n    \"수첩 사진 보내기\": [\"모델 한 번\", \"없애기\"],  # 이 단계에서 \"예\"가 나온 것들\n    \"빠진 것 다시 묻기\": [\"모델 한 번\", \"안내문\"],\n    \"개수가 넘는지 보기\": [\"모델 한 번\", \"규칙\"],\n    \"주문 글 읽기\": [\"에이전트\", \"모델 한 번\"],\n}\n\nfor step, can in steps.items():\n    pick = next((way for way in ORDER if way in can), \"사람\")\n    print(f\"{step}: {pick}\")",
+   "expect": [
+    "수첩 사진 보내기: 없애기",
+    "빠진 것 다시 묻기: 안내문",
+    "개수가 넘는지 보기: 규칙",
+    "주문 글 읽기: 모델 한 번"
+   ],
+   "page": 4,
+   "title": "만들 것이 적은 쪽부터 묻게 순서를 고쳐요",
+   "part": "1. 들어가기",
+   "diff": "고쳐 보는 칸이에요. 되는 방법이 둘이면 만들 것이 적은 쪽을 골라야 해요. 4쪽의 계단처럼 `ORDER`의 순서를 바꿔 보세요."
+  },
+  {
+   "id": "r3a",
+   "chain": "r3a",
+   "code": "import re\n\ndef by_rule(text):\n    if re.search(\"알레르기|못 먹|취소|환불|바꿔|변경|상했|책임자\", text):\n        return \"사람\"\n    counts = [int(n) for n in re.findall(r\"(\\d+) ?(?:잔|개)\", text)]\n    if sum(counts) > 30:\n        return \"사람\"\n    if \"케이크\" in text and re.search(\"오늘|내일\", text):\n        return \"사람\"\n    has_day = re.search(r\"\\d+일|\\d+/\\d+|내일\", text)\n    has_time = re.search(r\"\\d+시\", text)\n    has_way = re.search(\"찾|가지러|픽업|포장|배달\", text)\n    if counts and has_day and has_time and has_way:\n        return \"접수\"\n    return \"되묻기\"\n\ntexts = [  # 글을 바꾸거나 더해 보세요\n    \"3월 14일 토요일 오후 2시에 아메리카노 20잔 찾으러 갈게요.\",\n    \"아메리카노 20잔 주문하고 싶어요.\",\n    \"13일 오전 11시에 라떼 20잔, 아메리카노 25잔 가지러 갈게요.\",\n    \"안녕하세요 12일 저녁 6시에 픽업할게요. 카페라떼 여덟 잔입니다.\",\n]\nfor text in texts:\n    print(by_rule(text), \"|\", text)",
+   "expect": [
+    "접수 | 3월 14일 토요일 오후 2시에 아메리카노 20잔 찾으러 갈게요.",
+    "되묻기 | 아메리카노 20잔 주문하고 싶어요.",
+    "사람 | 13일 오전 11시에 라떼 20잔, 아메리카노 25잔 가지러 갈게요.",
+    "되묻기 | 안녕하세요 12일 저녁 6시에 픽업할게요. 카페라떼 여덟 잔입니다."
+   ],
+   "page": 11,
+   "title": "낱말 규칙에 주문 글을 넣어 봐요",
+   "part": "3. 주문 글 나누기"
+  },
+  {
+   "id": "r3b",
+   "chain": "r3b",
+   "code": "import re\n\nNUMBERS = {\"한\": 1, \"두\": 2, \"세\": 3, \"여덟\": 8}\n\ndef count(text):\n    # 이 자리에서 for로 NUMBERS를 돌며 \"여덟 잔\"을 \"8 잔\"으로 바꾼 뒤에 세게 해요\n    return sum(int(n) for n in re.findall(r\"(\\d+) ?(?:잔|개)\", text))\n\nfor text in [\"카페라떼 여덟 잔입니다.\", \"딸기 케이크 한 개요.\", \"라떼 10잔, 쿠키 두 개요.\", \"아메리카노 20잔이요.\"]:\n    print(count(text), \"|\", text)",
+   "expect": [
+    "8 | 카페라떼 여덟 잔입니다.",
+    "1 | 딸기 케이크 한 개요.",
+    "12 | 라떼 10잔, 쿠키 두 개요.",
+    "20 | 아메리카노 20잔이요."
+   ],
+   "page": 12,
+   "title": "한글로 적은 개수를 세게 고쳐요",
+   "part": "3. 주문 글 나누기",
+   "diff": "고쳐 보는 칸이에요. `re.findall()`을 부르기 전에 `NUMBERS`의 말을 숫자로 바꿔 8, 1, 12, 20이 나오게 해 보세요. '열두 잔'처럼 적어 두지 않은 말은 그래도 못 세요."
+  },
+  {
+   "id": "r3c",
+   "chain": "r3c",
+   "code": "from datetime import date\n\nLIMIT = 30\nCAKE_DAYS = 2\nTODAY = date(2026, 3, 10)\n\ndef decide(order):\n    if order[\"change\"]:\n        return \"사람\", \"변경·취소·불만\"\n    if order[\"diet\"]:\n        return \"사람\", \"못 먹는 음식\"\n    lost = [name for name in [\"날짜\", \"시각\", \"받는 방법\"] if order[name] == \"없음\"]\n    if lost:\n        return \"되묻기\", \", \".join(lost)\n    total = sum(order[\"메뉴\"].values())\n    if total >= LIMIT:\n        return \"사람\", f\"{total}개\"\n    if \"케이크\" in order[\"메뉴\"] and (order[\"날짜\"] - TODAY).days < CAKE_DAYS:\n        return \"사람\", \"케이크 이틀 전 지남\"\n    return \"접수\", \"\"\n\n# 모델이 채웠다고 치고 손으로 적은 칸이에요. 값을 바꿔 보세요\norder = {\"change\": False, \"diet\": False, \"메뉴\": {\"라떼\": 20, \"아메리카노\": 25},\n         \"날짜\": date(2026, 3, 13), \"시각\": \"오전 11시\", \"받는 방법\": \"찾으러 감\"}\n\nprint(decide(order))\nprint(decide(order | {\"메뉴\": {\"라떼\": 20}}))\nprint(decide(order | {\"메뉴\": {\"라떼\": 20}, \"시각\": \"없음\"}))\nprint(decide(order | {\"메뉴\": {\"케이크\": 1}, \"날짜\": date(2026, 3, 11)}))",
+   "expect": [
+    "('사람', '45개')",
+    "('접수', '')",
+    "('되묻기', '시각')",
+    "('사람', '케이크 이틀 전 지남')"
+   ],
+   "page": 15,
+   "title": "채워진 칸을 바꿔 판정과 까닭을 봐요",
+   "part": "3. 주문 글 나누기"
+  },
+  {
+   "id": "r4a",
+   "chain": "r4a",
+   "code": "# 처음 보는 글 12개의 정답과, 세 방법이 실제로 낸 답이에요\nanswers = \"접수 접수 접수 접수 되묻기 되묻기 되묻기 되묻기 사람 사람 사람 사람\".split()\nresults = {\n    \"낱말 규칙\": \"되묻기 되묻기 접수 되묻기 되묻기 되묻기 되묻기 되묻기 되묻기 접수 되묻기 되묻기\".split(),\n    \"모델이 판정까지\": \"접수 접수 접수 접수 접수 접수 접수 접수 접수 접수 사람 사람\".split(),\n    \"모델은 뽑고 코드가 판정\": \"접수 접수 접수 접수 접수 되묻기 되묻기 되묻기 사람 사람 사람 사람\".split(),\n}\n\nfor name, outs in results.items():\n    right = wrong_accept = 0\n    for out, answer in zip(outs, answers):\n        if out == answer:\n            right += 1\n        else:  # 이 줄을 고쳐요\n            wrong_accept += 1\n    print(f\"{name}: 맞음 {right}/{len(answers)}, 잘못 접수 {wrong_accept}건\")",
+   "expect": [
+    "낱말 규칙: 맞음 5/12, 잘못 접수 1건",
+    "모델이 판정까지: 맞음 6/12, 잘못 접수 6건",
+    "모델은 뽑고 코드가 판정: 맞음 11/12, 잘못 접수 1건"
+   ],
+   "page": 17,
+   "title": "맞은 개수와 잘못 접수를 따로 세요",
+   "part": "4. 처음 보는 글",
+   "diff": "고쳐 보는 칸이에요. 지금은 틀린 답을 모두 잘못 접수로 세요. 접수라고 잘못 나온 것만 세게 한 줄을 고쳐 보세요."
+  },
+  {
+   "id": "r5a",
+   "chain": "r5a",
+   "code": "LIMIT = 30     # 매니저가 혼자 정하는 개수\nCAKE_DAYS = 2  # 케이크는 며칠 전까지 받는지\n\ndef decide(menu, qty, days_left):\n    if qty >= LIMIT:\n        return \"사람\"\n    if menu == \"케이크\" and days_left < CAKE_DAYS:\n        return \"사람\"\n    return \"접수\"\n\nprint(\"라떼 35잔, 사흘 뒤:\", decide(\"라떼\", 35, 3))\nprint(\"라떼 60잔, 사흘 뒤:\", decide(\"라떼\", 60, 3))\nprint(\"케이크 1개, 이틀 뒤:\", decide(\"케이크\", 1, 2))\nprint(\"케이크 1개, 나흘 뒤:\", decide(\"케이크\", 1, 4))",
+   "expect": [
+    "라떼 35잔, 사흘 뒤: 접수",
+    "라떼 60잔, 사흘 뒤: 사람",
+    "케이크 1개, 이틀 뒤: 사람",
+    "케이크 1개, 나흘 뒤: 접수"
+   ],
+   "page": 22,
+   "title": "기준이 바뀌면 숫자만 고쳐요",
+   "part": "5. 실제 상황",
+   "diff": "고쳐 보는 칸이에요. 사장님이 매니저가 혼자 정하는 기준을 40으로 올리고, 케이크는 사흘 전까지만 받기로 했어요. `decide()`는 그대로 두고 맨 위 숫자 두 개만 고쳐 보세요."
+  }
+ ]
+}

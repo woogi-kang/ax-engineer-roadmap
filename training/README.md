@@ -202,6 +202,10 @@
 | [LLM 운영 3강 · 평가를 자동으로](./172-eval-ci) | A&#8288;I | 평가셋 점수가 기준이나 지난 판보다 낮으면 sys.exit(1)로 실패하게 하고, GitHub Actions에 걸어 프롬프트를 바꾸는 PR마다 돌려요 | [열&#8288;기](https://axroadmap.com/decks/172-eval-ci/eval-ci-slides.html) | [받&#8288;기](https://axroadmap.com/decks/172-eval-ci/eval-ci-slides.pdf) |
 | [LLM 운영 4강 · 가드레일과 보안](./173-guardrails) | A&#8288;I | 개인정보를 가리고, 인젝션 문장을 거르고, 서버가 권한을 확인하는 도구와 사람 확인으로 LLM 서비스를 겹겹이 지켜요 | [열&#8288;기](https://axroadmap.com/decks/173-guardrails/guardrails-slides.html) | [받&#8288;기](https://axroadmap.com/decks/173-guardrails/guardrails-slides.pdf) |
 | [LLM 운영 5강 · 버전과 배포](./174-versioning-deploy) | A&#8288;I | 모델 ID와 프롬프트 판을 고정하고, 모델이 없거나 느릴 때 대비책으로 넘기고, 새 판을 일부 손님에게 먼저 내보냈다가 되돌려요 | [열&#8288;기](https://axroadmap.com/decks/174-versioning-deploy/versioning-deploy-slides.html) | [받&#8288;기](https://axroadmap.com/decks/174-versioning-deploy/versioning-deploy-slides.pdf) |
+| [AI 에이전트 실무 1강 · 담당자에게 묻고 일 적기](./210-work-interview) | A&#8288;I | 챗봇을 부탁받고 매니저에게 먼저 물은 다음, 들은 말을 4주 기록과 견줘 업무 카드 한 장을 써요 | [열&#8288;기](https://axroadmap.com/decks/210-work-interview/work-interview-slides.html) | [받&#8288;기](https://axroadmap.com/decks/210-work-interview/work-interview-slides.pdf) |
+| [AI 에이전트 실무 2강 · 맡길 일과 맡기지 않을 일 고르기](./211-choose-task) | A&#8288;I | 업무를 단계로 나눠 없앨지, 규칙이나 모델, 사람에게 맡길지 고르고, 주문 글 나누기를 세 방법으로 만들어 재요 | [열&#8288;기](https://axroadmap.com/decks/211-choose-task/choose-task-slides.html) | [받&#8288;기](https://axroadmap.com/decks/211-choose-task/choose-task-slides.pdf) |
+| [AI 에이전트 실무 3강 · 요구사항을 통과 조건으로 바꾸기](./212-pass-conditions) | A&#8288;I | "실수 없이 친절하게"를 넣을 것과 나와야 할 것이 있는 조건으로 바꾸고, pytest와 실행 계약 한 장으로 옮겨요 | [열&#8288;기](https://axroadmap.com/decks/212-pass-conditions/pass-conditions-slides.html) | [받&#8288;기](https://axroadmap.com/decks/212-pass-conditions/pass-conditions-slides.pdf) |
+| [AI 에이전트 실무 4강 · 작은 시연으로 확인받고 넘기기](./213-demo-handoff) | A&#8288;I | 답장 초안만 보여 주는 시연을 써 보게 하고, 바뀐 조건을 테스트부터 따라간 다음, 제안서 한 장으로 넘겨요 | [열&#8288;기](https://axroadmap.com/decks/213-demo-handoff/demo-handoff-slides.html) | [받&#8288;기](https://axroadmap.com/decks/213-demo-handoff/demo-handoff-slides.pdf) |
 
 <!-- /curriculum:chapters -->
 
