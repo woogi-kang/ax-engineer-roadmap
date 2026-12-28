@@ -1,0 +1,27 @@
+$ python3 quote.py plan-managed.json
+동아리 모집 신청 서비스, 컨테이너와 관리형 데이터베이스
+
+[AWS]
+Fargate: 730 vCPU·시간 x $0.04656 = $33.99
+Fargate: 1,460 GB·시간 x $0.00511 = $7.46
+ALB: 730 시간 x $0.0225 = $16.43
+db.t4g.micro (1GiB): 730 시간 x $0.025 = $18.25
+RDS gp3: 20 GB·월 x $0.131 = $2.62
+S3 Standard: 20 GB·월 x $0.025 = $0.50
+Secrets Manager: 1 개·월 x $0.4 = $0.40
+Bedrock Claude Sonnet 5.6: 4 100만 토큰 x $2.0 = $8.00
+Bedrock Claude Sonnet 5.6: 1 100만 토큰 x $10.0 = $10.00
+합계 $97.64
+
+[GCP]
+Cloud Run: 5.6 vCPU·시간 x $0.12096 = $0.68
+Cloud Run: 2.8 GB·시간 x $0.0126 = $0.04
+db-f1-micro (0.6GiB): 730 시간 x $0.0137 = $10.00
+Cloud SQL SSD: 20 GB·월 x $0.221 = $4.42
+Cloud Storage Standard: 20 GB·월 x $0.023 = $0.46
+Secret Manager: 1 개·월 x $0.06 = $0.06
+Gemini platform Claude Sonnet 5.6: 4 100만 토큰 x $2.0 = $8.00
+Gemini platform Claude Sonnet 5.6: 1 100만 토큰 x $10.0 = $10.00
+합계 $33.65
+
+단가 확인한 날 2026-12-28, 서울 (ap-northeast-2, asia-northeast3)
