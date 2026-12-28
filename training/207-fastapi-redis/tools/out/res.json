@@ -1,0 +1,1372 @@
+{
+ "versions": {
+  "redis": "8.12.2",
+  "uv": "uv 0.14.0 (x86_64-unknown-linux-gnu)",
+  "python": "Python 3.15.3",
+  "server": "18.7 (Debian 18.7-1.pgdg13+5)",
+  "packages": {
+   "fastapi": "0.168.3",
+   "psycopg": "3.3.10",
+   "pytest": "9.2.0",
+   "redis": "8.2.1",
+   "starlette": "1.11.2",
+   "uvicorn": "0.58.0",
+   "websockets": "17.4"
+  }
+ },
+ "scenes": {
+  "count_db": [
+   {
+    "cmd": "uv run count.py 100",
+    "out": "메뉴판 100번  1.03초\n데이터베이스 접속 100번",
+    "server": []
+   }
+  ],
+  "guess_free": [
+   {
+    "cmd": "for n in $(seq 10); do curl -s -o /dev/null -w \"%{http_code}\\n\" -X POST localhost:8000/token -d \"username=haneul\" -d \"password=wrong\"; done",
+    "out": "401\n401\n401\n401\n401\n401\n401\n401\n401\n401",
+    "server": [
+     " ▕  127.0.0.1:59366 - \"POST /users HTTP/1.1\" 201",
+     " ▕  127.0.0.1:59380 - \"POST /users HTTP/1.1\" 201",
+     " ▕  127.0.0.1:59388 - \"POST /token HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59396 - \"POST /token HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59410 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59420 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59426 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59428 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59430 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59438 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59452 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59466 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59472 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59486 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59490 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59498 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59508 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59524 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59528 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59542 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59556 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59566 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59574 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59578 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59592 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59606 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59620 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59628 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59632 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59634 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59646 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59660 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59670 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59682 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59692 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59696 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59708 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59718 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59726 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59734 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59742 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59750 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59766 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59778 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59788 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59796 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59802 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59808 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59820 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59836 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59844 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59848 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59860 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59874 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59878 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59880 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59888 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59902 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59912 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59916 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59924 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59926 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59932 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59936 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59940 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59950 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59952 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59954 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59964 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59972 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59980 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59990 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59992 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:59998 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:60014 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:60020 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:60036 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:60046 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:60052 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:60066 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:60074 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:60082 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:60098 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:60114 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:60122 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:60138 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:60152 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:60156 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:60162 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:60170 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:60174 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:60180 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:60194 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:60202 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:60212 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:60226 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:60240 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:60254 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:60258 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:60262 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:60266 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:60270 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:60272 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:60280 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41536 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41542 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41552 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41568 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41572 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41584 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41588 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41604 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41618 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41632 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41646 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41658 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41664 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41672 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41680 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41692 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41708 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41722 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41734 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41748 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41760 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41766 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41774 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41790 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41806 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41808 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41814 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41830 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41840 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41842 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41846 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41862 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41872 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41874 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41880 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41882 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41892 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41894 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41902 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41912 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41924 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41926 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41932 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41942 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41958 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41970 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41986 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41992 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41994 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42006 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42020 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42026 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42030 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42042 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42046 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42050 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42058 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42060 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42066 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42080 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42082 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42084 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42100 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42102 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42110 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42116 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42128 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42142 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42158 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42166 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42176 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42178 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42190 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42192 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42198 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42202 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42214 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42220 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42236 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42238 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42248 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42260 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42276 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42288 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42292 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42302 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42312 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42320 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42322 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42330 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42346 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42358 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42360 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42372 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42374 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42380 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42386 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42396 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42398 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42410 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42426 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42428 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42430 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42442 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42446 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42450 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42462 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42472 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42478 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42490 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42494 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42504 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42514 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42526 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42532 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42542 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42558 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42572 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42588 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42590 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42598 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42606 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42608 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42614 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42628 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42640 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42654 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42656 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42662 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42666 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42672 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42674 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42682 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42698 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42706 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42720 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42724 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42738 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42744 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42758 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42762 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42776 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42788 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42790 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42804 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42808 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42816 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42820 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42832 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42846 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42848 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42854 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42866 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42874 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42882 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42892 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42896 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42898 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42902 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42916 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42928 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42940 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42956 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42958 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42966 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42974 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42978 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42988 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43004 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43014 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43030 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43042 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43048 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43062 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43068 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43076 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43080 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43094 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43102 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43116 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43128 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43142 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43158 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43174 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43188 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43202 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43218 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43234 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43236 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43240 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43252 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43266 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43276 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43278 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43288 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43302 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43318 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43320 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43326 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43332 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:39720 - \"POST /token HTTP/1.1\" 401",
+     " ▕  127.0.0.1:39724 - \"POST /token HTTP/1.1\" 401",
+     " ▕  127.0.0.1:39738 - \"POST /token HTTP/1.1\" 401",
+     " ▕  127.0.0.1:39740 - \"POST /token HTTP/1.1\" 401",
+     " ▕  127.0.0.1:39748 - \"POST /token HTTP/1.1\" 401",
+     " ▕  127.0.0.1:39760 - \"POST /token HTTP/1.1\" 401",
+     " ▕  127.0.0.1:39770 - \"POST /token HTTP/1.1\" 401",
+     " ▕  127.0.0.1:39784 - \"POST /token HTTP/1.1\" 401",
+     " ▕  127.0.0.1:39788 - \"POST /token HTTP/1.1\" 401",
+     " ▕  127.0.0.1:39800 - \"POST /token HTTP/1.1\" 401"
+    ]
+   }
+  ],
+  "two_old": [
+   {
+    "cmd": "uv run two_rooms.py $GUEST $BOSS",
+    "out": "8000번 손님이 들은 말 | haneul: 지금 가도 돼요?\n8001번 사장님이 들은 말 | 없음. 2초를 기다렸어요",
+    "server": []
+   }
+  ],
+  "var": [
+   {
+    "cmd": "curl -X PUT localhost:8000/menus/1 -H \"Authorization: Bearer $BOSS\" -H \"Content-Type: application/json\" -d '{\"name\": \"아메리카노\", \"price\": 4900}'",
+    "out": "{\"id\":1,\"name\":\"아메리카노\",\"price\":4900,\"soldOut\":false}",
+    "server": []
+   },
+   {
+    "cmd": "curl localhost:8000/menus",
+    "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4900,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
+    "server": []
+   },
+   {
+    "cmd": "curl localhost:8001/menus",
+    "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
+    "server": []
+   }
+  ],
+  "run": [
+   {
+    "cmd": "docker run --name my-redis -p 6379:6379 -d redis:8",
+    "out": "bf2053ff600617e6f43b9b6b2a68b135416802da3d717c6c26d9c2788438bd1e",
+    "server": []
+   },
+   {
+    "cmd": "docker exec my-redis redis-cli ping",
+    "out": "PONG",
+    "server": []
+   }
+  ],
+  "hello": [
+   {
+    "cmd": "set coffee 4500",
+    "out": "OK",
+    "server": [],
+    "redis": true
+   },
+   {
+    "cmd": "get coffee",
+    "out": "\"4500\"",
+    "server": [],
+    "redis": true
+   },
+   {
+    "cmd": "set coffee 4900",
+    "out": "OK",
+    "server": [],
+    "redis": true
+   },
+   {
+    "cmd": "get coffee",
+    "out": "\"4900\"",
+    "server": [],
+    "redis": true
+   },
+   {
+    "cmd": "del coffee",
+    "out": "(integer) 1",
+    "server": [],
+    "redis": true
+   },
+   {
+    "cmd": "get coffee",
+    "out": "(nil)",
+    "server": [],
+    "redis": true
+   }
+  ],
+  "life": [
+   {
+    "cmd": "set coffee 4500 ex 5",
+    "out": "OK",
+    "server": [],
+    "redis": true
+   },
+   {
+    "cmd": "ttl coffee",
+    "out": "(integer) 5",
+    "server": [],
+    "redis": true
+   },
+   {
+    "cmd": "ttl coffee",
+    "out": "(integer) 2",
+    "server": [],
+    "redis": true
+   },
+   {
+    "cmd": "get coffee",
+    "out": "(nil)",
+    "server": [],
+    "redis": true
+   }
+  ],
+  "incr": [
+   {
+    "cmd": "incr visits",
+    "out": "(integer) 1",
+    "server": [],
+    "redis": true
+   },
+   {
+    "cmd": "incr visits",
+    "out": "(integer) 2",
+    "server": [],
+    "redis": true
+   },
+   {
+    "cmd": "incr visits",
+    "out": "(integer) 3",
+    "server": [],
+    "redis": true
+   },
+   {
+    "cmd": "expire visits 60",
+    "out": "(integer) 1",
+    "server": [],
+    "redis": true
+   },
+   {
+    "cmd": "ttl visits",
+    "out": "(integer) 60",
+    "server": [],
+    "redis": true
+   }
+  ],
+  "uv_add": [
+   {
+    "cmd": "uv add redis",
+    "out": "Resolved 76 packages in 544ms\nInstalled 1 package in 6ms\n + redis==8.2.1",
+    "server": []
+   }
+  ],
+  "try_redis": [
+   {
+    "cmd": "uv run try_redis.py",
+    "out": "'4500'\n60",
+    "server": []
+   }
+  ],
+  "try_list_bad": [
+   {
+    "cmd": "uv run try_list.py",
+    "out": "Traceback (most recent call last):\n  File \"/Users/haneul/cafe-api/try_list.py\", line 5, in <module>\n    store.set(\"menus\", menus, ex=60)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/utils.py\", line 765, in wrapper\n    return func(*args, **kwargs)\n  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/commands/core.py\", line 4720, in set\n    return self.execute_command(\"SET\", *pieces, **options)\n           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/client.py\", line 957, in execute_command\n    return self._execute_command(*args, **options)\n           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/client.py\", line 979, in _execute_command\n    result = conn.retry.call_with_retry(\n        lambda: self._send_command_parse_response(\n    ...<3 lines>...\n        with_failure_count=True,\n    )\n  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/retry.py\", line 142, in call_with_retry\n    return do()\n  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/client.py\", line 980, in <lambda>\n    lambda: self._send_command_parse_response(\n            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        conn, command_name, *args, **options\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ),\n    ^\n  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/client.py\", line 908, in _send_command_parse_response\n    conn.send_command(*args, **options)\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/connection.py\", line 1728, in send_command\n    self._command_packer.pack(*args),\n    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^\n  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/connection.py\", line 238, in pack\n    for arg in map(self.encode, args):\n               ~~~^^^^^^^^^^^^^^^^^^^\n  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/_parsers/encoders.py\", line 29, in encode\n    raise DataError(\n    ...<2 lines>...\n    )\nredis.exceptions.DataError: Invalid input of type: 'list'. Convert to a bytes, string, int or float first.",
+    "server": []
+   }
+  ],
+  "try_list": [
+   {
+    "cmd": "uv run try_list.py",
+    "out": "[{'name': '아메리카노', 'price': 4500}]",
+    "server": []
+   }
+  ],
+  "hit": [
+   {
+    "cmd": "curl localhost:8000/menus",
+    "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
+    "server": [
+     " ▕  Started server process [31546]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete.",
+     " ▕  127.0.0.1:33734 - \"GET /menus HTTP/1.1\" 200"
+    ]
+   }
+  ],
+  "hit_redis": [
+   {
+    "cmd": "ttl menus",
+    "out": "(integer) 57",
+    "server": [],
+    "redis": true
+   },
+   {
+    "cmd": "get menus",
+    "out": "\"[{\\\"id\\\": 1, \\\"name\\\": \\\"\\\\uc544\\\\uba54\\\\ub9ac\\\\uce74\\\\ub178\\\", \\\"price\\\": 4500, \\\"soldOut\\\": false}, {\\\"id\\\": 2, \\\"name\\\": \\\"\\\\ub77c\\\\ub5bc\\\", \\\"price\\\": 5000, \\\"soldOut\\\": true}, {\\\"id\\\": 3, \\\"name\\\": \\\"\\\\ubaa8\\\\uce74\\\", \\\"price\\\": 5500, \\\"soldOut\\\": false}, {\\\"id\\\": 4, \\\"name\\\": \\\"\\\\ub179\\\\ucc28\\\", \\\"price\\\": 4800, \\\"soldOut\\\": false}]\"",
+    "server": [],
+    "redis": true
+   }
+  ],
+  "count_redis": [
+   {
+    "cmd": "uv run count.py 100",
+    "out": "메뉴판 100번  0.24초\n데이터베이스 접속 1번",
+    "server": []
+   }
+  ],
+  "count_conn": [
+   {
+    "cmd": "uv run count.py 100",
+    "out": "메뉴판 100번  1.02초\n데이터베이스 접속 100번",
+    "server": []
+   }
+  ],
+  "stale": [
+   {
+    "cmd": "curl -X PUT localhost:8000/menus/1 -H \"Authorization: Bearer $BOSS\" -H \"Content-Type: application/json\" -d '{\"name\": \"아메리카노\", \"price\": 4900}'",
+    "out": "{\"id\":1,\"name\":\"아메리카노\",\"price\":4900,\"soldOut\":false}",
+    "server": [
+     " ▕  127.0.0.1:36152 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:51146 - \"PUT /menus/1 HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/menus",
+    "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
+    "server": [
+     " ▕  127.0.0.1:51160 - \"GET /menus HTTP/1.1\" 200"
+    ]
+   }
+  ],
+  "stale_redis": [
+   {
+    "cmd": "ttl menus",
+    "out": "(integer) 48",
+    "server": [],
+    "redis": true
+   }
+  ],
+  "race_early": [
+   {
+    "cmd": "TOKEN=$BOSS uv run race.py 200",
+    "out": "가격을 바꾼 횟수  200번\n옛 가격이 남은 횟수  0번",
+    "server": []
+   }
+  ],
+  "race_early_slow": [
+   {
+    "cmd": "TOKEN=$BOSS uv run race.py 5",
+    "out": "가격을 바꾼 횟수  5번\n옛 가격이 남은 횟수  5번",
+    "server": []
+   }
+  ],
+  "race_swapped": [
+   {
+    "cmd": "TOKEN=$BOSS uv run race.py 5",
+    "out": "가격을 바꾼 횟수  5번\n옛 가격이 남은 횟수  5번",
+    "server": []
+   }
+  ],
+  "race_end_slow": [
+   {
+    "cmd": "TOKEN=$BOSS uv run race.py 5",
+    "out": "가격을 바꾼 횟수  5번\n옛 가격이 남은 횟수  0번",
+    "server": []
+   }
+  ],
+  "fresh": [
+   {
+    "cmd": "curl -X PUT localhost:8000/menus/1 -H \"Authorization: Bearer $BOSS\" -H \"Content-Type: application/json\" -d '{\"name\": \"아메리카노\", \"price\": 4900}'",
+    "out": "{\"id\":1,\"name\":\"아메리카노\",\"price\":4900,\"soldOut\":false}",
+    "server": [
+     " ▕  127.0.0.1:42378 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42384 - \"PUT /menus/1 HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/menus",
+    "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4900,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
+    "server": [
+     " ▕  127.0.0.1:42400 - \"GET /menus HTTP/1.1\" 200"
+    ]
+   }
+  ],
+  "limit": [
+   {
+    "cmd": "for n in $(seq 7); do curl -s -o /dev/null -w \"%{http_code}\\n\" -X POST localhost:8000/token -d \"username=haneul\" -d \"password=wrong\"; done",
+    "out": "401\n401\n401\n401\n401\n429\n429",
+    "server": [
+     " ▕  127.0.0.1:42410 - \"POST /token HTTP/1.1\" 401",
+     " ▕  127.0.0.1:42424 - \"POST /token HTTP/1.1\" 401",
+     " ▕  127.0.0.1:42430 - \"POST /token HTTP/1.1\" 401",
+     " ▕  127.0.0.1:42442 - \"POST /token HTTP/1.1\" 401",
+     " ▕  127.0.0.1:42446 - \"POST /token HTTP/1.1\" 401",
+     " ▕  127.0.0.1:42448 - \"POST /token HTTP/1.1\" 429",
+     " ▕  127.0.0.1:42460 - \"POST /token HTTP/1.1\" 429"
+    ]
+   }
+  ],
+  "limit_redis": [
+   {
+    "cmd": "get login:haneul",
+    "out": "\"7\"",
+    "server": [],
+    "redis": true
+   },
+   {
+    "cmd": "ttl login:haneul",
+    "out": "(integer) 57",
+    "server": [],
+    "redis": true
+   }
+  ],
+  "limit_right": [
+   {
+    "cmd": "curl -i -X POST localhost:8000/token -d \"username=haneul\" -d \"password=cafe-pass-1\"",
+    "out": "HTTP/1.1 429 Too Many Requests\n\u001b[1mdate\u001b[0m: Mon, 28 Dec 2026 07:20:35 GMT\n\u001b[1mserver\u001b[0m: uvicorn\n\u001b[1mretry-after\u001b[0m: 60\n\u001b[1mcontent-length\u001b[0m: 56\n\u001b[1mcontent-type\u001b[0m: application/json\n\u001b[1mvary\u001b[0m: Origin\n\n{\"detail\":\"잠시 뒤에 다시 로그인해 주세요\"}",
+    "server": [
+     " ▕  127.0.0.1:42462 - \"POST /token HTTP/1.1\" 429"
+    ]
+   }
+  ],
+  "reset": [
+   {
+    "cmd": "for n in $(seq 4); do curl -s -o /dev/null -w \"%{http_code}\\n\" -X POST localhost:8000/token -d \"username=haneul\" -d \"password=wrong\"; done",
+    "out": "401\n401\n401\n401",
+    "server": [
+     " ▕  127.0.0.1:42474 - \"POST /token HTTP/1.1\" 401",
+     " ▕  127.0.0.1:42482 - \"POST /token HTTP/1.1\" 401",
+     " ▕  127.0.0.1:42498 - \"POST /token HTTP/1.1\" 401",
+     " ▕  127.0.0.1:42504 - \"POST /token HTTP/1.1\" 401"
+    ]
+   },
+   {
+    "cmd": "curl -s -o /dev/null -w \"%{http_code}\\n\" -X POST localhost:8000/token -d \"username=haneul\" -d \"password=cafe-pass-1\"",
+    "out": "200",
+    "server": [
+     " ▕  127.0.0.1:42516 - \"POST /token HTTP/1.1\" 200"
+    ]
+   }
+  ],
+  "reset_redis": [
+   {
+    "cmd": "get login:haneul",
+    "out": "(nil)",
+    "server": [],
+    "redis": true
+   }
+  ],
+  "off500": [
+   {
+    "cmd": "curl -i localhost:8000/menus",
+    "out": "HTTP/1.1 500 Internal Server Error\n\u001b[1mdate\u001b[0m: Mon, 28 Dec 2026 07:20:42 GMT\n\u001b[1mserver\u001b[0m: uvicorn\n\u001b[1mcontent-length\u001b[0m: 21\n\u001b[1mcontent-type\u001b[0m: text/plain; charset=utf-8\n\nInternal Server Error",
+    "server": [
+     " ▕  127.0.0.1:55194 - \"GET /menus HTTP/1.1\" 500",
+     " ▕  Exception in ASGI application",
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/connection.py\", line 4440, in ensure_connection",
+     "    if connection.can_read():",
+     "       ~~~~~~~~~~~~~~~~~~~^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/connection.py\", line 1743, in can_read",
+     "    return self._parser.can_read(timeout)",
+     "           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/_parsers/base.py\", line 225, in can_read",
+     "    return self._buffer.can_read(timeout)",
+     "           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/_parsers/socket.py\", line 152, in can_read",
+     "    return bool(self.unread_bytes()) or self._read_from_socket(",
+     "                                        ~~~~~~~~~~~~~~~~~~~~~~^",
+     "        timeout=timeout, raise_on_timeout=False",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/_parsers/socket.py\", line 101, in _read_from_socket",
+     "    raise ConnectionError(SERVER_CLOSED_CONNECTION_ERROR)",
+     "redis.exceptions.ConnectionError: Connection closed by server.",
+     "During handling of the above exception, another exception occurred:",
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/connection.py\", line 1315, in connect_check_health",
+     "    sock = self._connect()",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/connection.py\", line 2068, in _connect",
+     "    raise err",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/connection.py\", line 2047, in _connect",
+     "    sock.connect(socket_address)",
+     "    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^",
+     "ConnectionRefusedError: [Errno 111] Connection refused",
+     "The above exception was the direct cause of the following exception:",
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/protocols/http/httptools_impl.py\", line 437, in run_asgi",
+     "    result = await app(  # type: ignore[func-returns-value]",
+     "             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "        self.scope, self.receive, self.send",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/middleware/proxy_headers.py\", line 63, in __call__",
+     "    return await self.app(scope, receive, send)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/applications.py\", line 1222, in __call__",
+     "    await super().__call__(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/applications.py\", line 96, in __call__",
+     "    await self.middleware_stack(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 186, in __call__",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 164, in __call__",
+     "    await self.app(scope, receive, _send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/telemetry/_asgi.py\", line 164, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/_body_limit.py\", line 80, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/cors.py\", line 91, in __call__",
+     "    await self.simple_response(scope, receive, send, request_headers=headers)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/cors.py\", line 149, in simple_response",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/exceptions.py\", line 63, in __call__",
+     "    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "    await app(scope, receive, sender)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/middleware/asyncexitstack.py\", line 18, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/routing.py\", line 697, in __call__",
+     "    await self.middleware_stack(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 2965, in app",
+     "    await route.handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1922, in handle",
+     "    await self.original_router.handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 3051, in handle",
+     "    await included_router._handle_selected(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1951, in _handle_selected",
+     "    await original_route.handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1379, in handle",
+     "    await effective_context.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 179, in app",
+     "    await wrap_app_handling_exceptions(app, request)(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "    await app(scope, receive, sender)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 165, in app",
+     "    response = await f(request)",
+     "               ^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 769, in app",
+     "    raw_response = await run_endpoint_function(",
+     "                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    ...<3 lines>...",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 390, in run_endpoint_function",
+     "    return await run_in_threadpool(",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^",
+     "        _run_sync_endpoint, function=dependant.call, arguments=values",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/concurrency.py\", line 34, in run_in_threadpool",
+     "    return await anyio.to_thread.run_sync(func)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/to_thread.py\", line 65, in run_sync",
+     "    return await get_async_backend().run_sync_in_worker_thread(",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py\", line 2779, in run_sync_in_worker_thread",
+     "    return await future",
+     "           ^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py\", line 1124, in run",
+     "    result = context.run(func, *args)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/telemetry/_api.py\", line 251, in _run_sync_endpoint",
+     "    return function(**arguments)",
+     "  File \"/Users/haneul/cafe-api/menus.py\", line 26, in read_menus",
+     "    menus = load(\"menus\")",
+     "  File \"/Users/haneul/cafe-api/cache.py\", line 11, in load",
+     "    saved = store.get(key)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/commands/core.py\", line 3451, in get",
+     "    return self.execute_command(\"GET\", name, keys=[name])",
+     "           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/client.py\", line 957, in execute_command",
+     "    return self._execute_command(*args, **options)",
+     "           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/client.py\", line 963, in _execute_command",
+     "    conn = self.connection or pool.get_connection()",
+     "                              ~~~~~~~~~~~~~~~~~~~^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/utils.py\", line 377, in wrapper",
+     "    return func(*args, **kwargs)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/connection.py\", line 4413, in get_connection",
+     "    self.ensure_connection(connection)",
+     "    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/connection.py\", line 4447, in ensure_connection",
+     "    connection.connect()",
+     "    ~~~~~~~~~~~~~~~~~~^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/connection.py\", line 1288, in connect",
+     "    self.retry.call_with_retry(",
+     "    ~~~~~~~~~~~~~~~~~~~~~~~~~~^",
+     "        lambda: self.connect_check_health(",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    ...<2 lines>...",
+     "        lambda error: self.disconnect(error),",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/retry.py\", line 162, in call_with_retry",
+     "    raise error",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/retry.py\", line 142, in call_with_retry",
+     "    return do()",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/connection.py\", line 1289, in <lambda>",
+     "    lambda: self.connect_check_health(",
+     "            ~~~~~~~~~~~~~~~~~~~~~~~~~^",
+     "        check_health=True, retry_socket_connect=False",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    ),",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/connection.py\", line 1342, in connect_check_health",
+     "    raise conn_error from e",
+     "redis.exceptions.ConnectionError: Error 111 connecting to localhost:6379. Connection refused."
+    ]
+   },
+   {
+    "cmd": "curl -s -o /dev/null -w \"%{http_code}\\n\" -X POST localhost:8000/token -d \"username=haneul\" -d \"password=cafe-pass-1\"",
+    "out": "500",
+    "server": [
+     " ▕  127.0.0.1:55200 - \"POST /token HTTP/1.1\" 500",
+     " ▕  Exception in ASGI application",
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/connection.py\", line 1315, in connect_check_health",
+     "    sock = self._connect()",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/connection.py\", line 2068, in _connect",
+     "    raise err",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/connection.py\", line 2047, in _connect",
+     "    sock.connect(socket_address)",
+     "    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^",
+     "ConnectionRefusedError: [Errno 111] Connection refused",
+     "The above exception was the direct cause of the following exception:",
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/protocols/http/httptools_impl.py\", line 437, in run_asgi",
+     "    result = await app(  # type: ignore[func-returns-value]",
+     "             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "        self.scope, self.receive, self.send",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/middleware/proxy_headers.py\", line 63, in __call__",
+     "    return await self.app(scope, receive, send)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/applications.py\", line 1222, in __call__",
+     "    await super().__call__(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/applications.py\", line 96, in __call__",
+     "    await self.middleware_stack(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 186, in __call__",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 164, in __call__",
+     "    await self.app(scope, receive, _send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/telemetry/_asgi.py\", line 164, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/_body_limit.py\", line 80, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/cors.py\", line 91, in __call__",
+     "    await self.simple_response(scope, receive, send, request_headers=headers)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/cors.py\", line 149, in simple_response",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/exceptions.py\", line 63, in __call__",
+     "    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "    await app(scope, receive, sender)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/middleware/asyncexitstack.py\", line 18, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/routing.py\", line 697, in __call__",
+     "    await self.middleware_stack(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 2965, in app",
+     "    await route.handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1922, in handle",
+     "    await self.original_router.handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 3051, in handle",
+     "    await included_router._handle_selected(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1951, in _handle_selected",
+     "    await original_route.handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1379, in handle",
+     "    await effective_context.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 179, in app",
+     "    await wrap_app_handling_exceptions(app, request)(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "    await app(scope, receive, sender)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 165, in app",
+     "    response = await f(request)",
+     "               ^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 769, in app",
+     "    raw_response = await run_endpoint_function(",
+     "                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    ...<3 lines>...",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 390, in run_endpoint_function",
+     "    return await run_in_threadpool(",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^",
+     "        _run_sync_endpoint, function=dependant.call, arguments=values",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/concurrency.py\", line 34, in run_in_threadpool",
+     "    return await anyio.to_thread.run_sync(func)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/to_thread.py\", line 65, in run_sync",
+     "    return await get_async_backend().run_sync_in_worker_thread(",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py\", line 2779, in run_sync_in_worker_thread",
+     "    return await future",
+     "           ^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py\", line 1124, in run",
+     "    result = context.run(func, *args)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/telemetry/_api.py\", line 251, in _run_sync_endpoint",
+     "    return function(**arguments)",
+     "  File \"/Users/haneul/cafe-api/auth.py\", line 66, in login",
+     "    if count_up(tries, 60) > 5:",
+     "       ~~~~~~~~^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/cache.py\", line 27, in count_up",
+     "    return pipe.execute()[0]",
+     "           ~~~~~~~~~~~~^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/client.py\", line 2426, in execute",
+     "    conn = self.connection_pool.get_connection()",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/utils.py\", line 377, in wrapper",
+     "    return func(*args, **kwargs)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/connection.py\", line 4413, in get_connection",
+     "    self.ensure_connection(connection)",
+     "    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/connection.py\", line 4430, in ensure_connection",
+     "    connection.connect()",
+     "    ~~~~~~~~~~~~~~~~~~^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/connection.py\", line 1288, in connect",
+     "    self.retry.call_with_retry(",
+     "    ~~~~~~~~~~~~~~~~~~~~~~~~~~^",
+     "        lambda: self.connect_check_health(",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    ...<2 lines>...",
+     "        lambda error: self.disconnect(error),",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/retry.py\", line 162, in call_with_retry",
+     "    raise error",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/retry.py\", line 142, in call_with_retry",
+     "    return do()",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/connection.py\", line 1289, in <lambda>",
+     "    lambda: self.connect_check_health(",
+     "            ~~~~~~~~~~~~~~~~~~~~~~~~~^",
+     "        check_health=True, retry_socket_connect=False",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    ),",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/redis/connection.py\", line 1342, in connect_check_health",
+     "    raise conn_error from e",
+     "redis.exceptions.ConnectionError: Error 111 connecting to localhost:6379. Connection refused."
+    ]
+   }
+  ],
+  "retry": [
+   {
+    "cmd": "curl -s -o /dev/null -w \"%{http_code}  %{time_total}초\\n\" localhost:8000/menus",
+    "out": "200  7.853290초",
+    "server": []
+   },
+   {
+    "cmd": "curl -s -o /dev/null -w \"%{http_code}  %{time_total}초\\n\" localhost:8000/menus",
+    "out": "200  9.425809초",
+    "server": []
+   },
+   {
+    "cmd": "curl -s -o /dev/null -w \"%{http_code}  %{time_total}초\\n\" localhost:8000/menus",
+    "out": "200  7.934967초",
+    "server": []
+   },
+   {
+    "cmd": "curl -s -o /dev/null -w \"%{http_code}  %{time_total}초\\n\" localhost:8000/menus",
+    "out": "200  9.107592초",
+    "server": []
+   },
+   {
+    "cmd": "curl -s -o /dev/null -w \"%{http_code}  %{time_total}초\\n\" localhost:8000/menus",
+    "out": "200  8.331075초",
+    "server": []
+   }
+  ],
+  "guard": [
+   {
+    "cmd": "curl -s -o /dev/null -w \"%{http_code}  %{time_total}초\\n\" localhost:8000/menus",
+    "out": "200  0.039910초",
+    "server": []
+   },
+   {
+    "cmd": "curl -s -o /dev/null -w \"%{http_code}  %{time_total}초\\n\" localhost:8000/menus",
+    "out": "200  0.013335초",
+    "server": []
+   },
+   {
+    "cmd": "curl -s -o /dev/null -w \"%{http_code}  %{time_total}초\\n\" localhost:8000/menus",
+    "out": "200  0.012759초",
+    "server": []
+   },
+   {
+    "cmd": "curl -s -o /dev/null -w \"%{http_code}  %{time_total}초\\n\" localhost:8000/menus",
+    "out": "200  0.013788초",
+    "server": []
+   },
+   {
+    "cmd": "curl -s -o /dev/null -w \"%{http_code}  %{time_total}초\\n\" localhost:8000/menus",
+    "out": "200  0.011158초",
+    "server": []
+   },
+   {
+    "cmd": "curl -s -o /dev/null -w \"%{http_code}\\n\" -X POST localhost:8000/token -d \"username=haneul\" -d \"password=cafe-pass-1\"",
+    "out": "200",
+    "server": [
+     " ▕  127.0.0.1:56134 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:56150 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:56160 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:56166 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:56176 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:56180 - \"POST /token HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "cmd": "for n in $(seq 7); do curl -s -o /dev/null -w \"%{http_code}\\n\" -X POST localhost:8000/token -d \"username=haneul\" -d \"password=wrong\"; done",
+    "out": "401\n401\n401\n401\n401\n401\n401",
+    "server": [
+     " ▕  127.0.0.1:56182 - \"POST /token HTTP/1.1\" 401",
+     " ▕  127.0.0.1:56196 - \"POST /token HTTP/1.1\" 401",
+     " ▕  127.0.0.1:56212 - \"POST /token HTTP/1.1\" 401",
+     " ▕  127.0.0.1:56216 - \"POST /token HTTP/1.1\" 401",
+     " ▕  127.0.0.1:56226 - \"POST /token HTTP/1.1\" 401",
+     " ▕  127.0.0.1:56240 - \"POST /token HTTP/1.1\" 401",
+     " ▕  127.0.0.1:56256 - \"POST /token HTTP/1.1\" 401"
+    ]
+   }
+  ],
+  "pause_default": [
+   {
+    "cmd": "curl -s -o /dev/null -w \"%{http_code}  %{time_total}초\\n\" localhost:8000/menus",
+    "out": "200  10.052151초",
+    "server": []
+   }
+  ],
+  "pause_ours": [
+   {
+    "cmd": "curl -s -o /dev/null -w \"%{http_code}  %{time_total}초\\n\" localhost:8000/menus",
+    "out": "200  2.056519초",
+    "server": []
+   }
+  ],
+  "shape": [
+   {
+    "cmd": "curl -i localhost:8000/menus",
+    "out": "HTTP/1.1 500 Internal Server Error\n\u001b[1mdate\u001b[0m: Mon, 28 Dec 2026 07:21:56 GMT\n\u001b[1mserver\u001b[0m: uvicorn\n\u001b[1mcontent-length\u001b[0m: 21\n\u001b[1mcontent-type\u001b[0m: text/plain; charset=utf-8\n\nInternal Server Error",
+    "server": [
+     " ▕  127.0.0.1:40610 - \"GET /menus HTTP/1.1\" 500",
+     " ▕  Exception in ASGI application",
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/protocols/http/httptools_impl.py\", line 437, in run_asgi",
+     "    result = await app(  # type: ignore[func-returns-value]",
+     "             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "        self.scope, self.receive, self.send",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/middleware/proxy_headers.py\", line 63, in __call__",
+     "    return await self.app(scope, receive, send)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/applications.py\", line 1222, in __call__",
+     "    await super().__call__(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/applications.py\", line 96, in __call__",
+     "    await self.middleware_stack(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 186, in __call__",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 164, in __call__",
+     "    await self.app(scope, receive, _send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/telemetry/_asgi.py\", line 164, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/_body_limit.py\", line 80, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/cors.py\", line 91, in __call__",
+     "    await self.simple_response(scope, receive, send, request_headers=headers)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/cors.py\", line 149, in simple_response",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/exceptions.py\", line 63, in __call__",
+     "    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "    await app(scope, receive, sender)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/middleware/asyncexitstack.py\", line 18, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/routing.py\", line 697, in __call__",
+     "    await self.middleware_stack(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 2965, in app",
+     "    await route.handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1922, in handle",
+     "    await self.original_router.handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 3051, in handle",
+     "    await included_router._handle_selected(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1951, in _handle_selected",
+     "    await original_route.handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1379, in handle",
+     "    await effective_context.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 179, in app",
+     "    await wrap_app_handling_exceptions(app, request)(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "    await app(scope, receive, sender)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 165, in app",
+     "    response = await f(request)",
+     "               ^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 791, in app",
+     "    content = await serialize_response(",
+     "              ^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    ...<11 lines>...",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 359, in serialize_response",
+     "    raise ResponseValidationError(",
+     "    ...<3 lines>...",
+     "    )",
+     "fastapi.exceptions.ResponseValidationError: 4 validation errors:",
+     "  {'type': 'missing', 'loc': ('response', 0, 'isNew'), 'msg': 'Field required', 'input': {'id': 1, 'name': '아메리카노', 'price': 4500, 'soldOut': False}}",
+     "  {'type': 'missing', 'loc': ('response', 1, 'isNew'), 'msg': 'Field required', 'input': {'id': 2, 'name': '라떼', 'price': 5000, 'soldOut': True}}",
+     "  {'type': 'missing', 'loc': ('response', 2, 'isNew'), 'msg': 'Field required', 'input': {'id': 3, 'name': '모카', 'price': 5500, 'soldOut': False}}",
+     "  {'type': 'missing', 'loc': ('response', 3, 'isNew'), 'msg': 'Field required', 'input': {'id': 4, 'name': '녹차', 'price': 4800, 'soldOut': False}}",
+     "  File \"/Users/haneul/cafe-api/menus.py\", line 20, in read_menus",
+     "    GET /menus"
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/menus",
+    "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false,\"isNew\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true,\"isNew\":false},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false,\"isNew\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false,\"isNew\":true}]",
+    "server": [
+     " ▕  127.0.0.1:40622 - \"GET /menus HTTP/1.1\" 200"
+    ]
+   }
+  ],
+  "shape_redis": [
+   {
+    "cmd": "del menus",
+    "out": "(integer) 1",
+    "server": [],
+    "redis": true
+   }
+  ],
+  "pubsub": [
+   {
+    "cmd": "subscribe chat:1",
+    "out": "1) \"subscribe\"\n2) \"chat:1\"\n3) (integer) 1\nReading messages... (press Ctrl-C to quit or any key to type command)",
+    "heard": "\u001b[K1) \"message\"\n2) \"chat:1\"\n3) \"hello\"\nReading messages... (press Ctrl-C to quit or any key to type command)",
+    "server": []
+   },
+   {
+    "cmd": "publish chat:1 hello",
+    "out": "(integer) 1",
+    "server": []
+   },
+   {
+    "cmd": "publish chat:2 hello",
+    "out": "(integer) 0",
+    "server": []
+   }
+  ],
+  "two_new": [
+   {
+    "cmd": "uv run two_rooms.py $GUEST $BOSS",
+    "out": "8000번 손님이 들은 말 | haneul: 지금 가도 돼요?\n8001번 사장님이 들은 말 | haneul: 지금 가도 돼요?",
+    "server": []
+   }
+  ],
+  "two_menu": [
+   {
+    "cmd": "curl -X PUT localhost:8000/menus/1 -H \"Authorization: Bearer $BOSS\" -H \"Content-Type: application/json\" -d '{\"name\": \"아메리카노\", \"price\": 4900}'",
+    "out": "{\"id\":1,\"name\":\"아메리카노\",\"price\":4900,\"soldOut\":false}",
+    "server": []
+   },
+   {
+    "cmd": "curl localhost:8000/menus",
+    "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4900,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
+    "server": []
+   },
+   {
+    "cmd": "curl localhost:8001/menus",
+    "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4900,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]",
+    "server": []
+   }
+  ],
+  "t_new": [
+   {
+    "cmd": "uv run pytest test_cache.py -v",
+    "out": "======================================= test session starts ========================================\nplatform linux -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0 -- /Users/haneul/cafe-api/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /Users/haneul/cafe-api\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0\ncollecting ... \rcollected 5 items\n\ntest_cache.py::test_second_read_uses_cache PASSED                                            [ 20%]\ntest_cache.py::test_change_clears_cache PASSED                                               [ 40%]\ntest_cache.py::test_menus_without_redis PASSED                                               [ 60%]\ntest_cache.py::test_sixth_login_is_429 PASSED                                                [ 80%]\ntest_cache.py::test_right_password_resets_count PASSED                                       [100%]\n\n======================================== 5 passed in 1.44s =========================================",
+    "server": []
+   }
+  ],
+  "t_all": [
+   {
+    "cmd": "uv run pytest",
+    "out": "======================================= test session starts ========================================\nplatform linux -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0\nrootdir: /Users/haneul/cafe-api\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0\ncollecting ... \rcollected 41 items\n\ntest_auth.py .........                                                                       [ 21%]\ntest_cache.py .....                                                                          [ 34%]\ntest_chat.py ...                                                                             [ 41%]\ntest_delivery.py ....                                                                        [ 51%]\ntest_kitchen.py ....                                                                         [ 60%]\ntest_menus.py .......                                                                        [ 78%]\ntest_orders.py .......                                                                       [ 95%]\ntest_report.py ..                                                                            [100%]\n\n======================================= 41 passed in 10.75s ========================================",
+    "server": []
+   }
+  ],
+  "t_mut": [
+   {
+    "cmd": "uv run pytest",
+    "out": "======================================= test session starts ========================================\nplatform linux -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0\nrootdir: /Users/haneul/cafe-api\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0\ncollecting ... \rcollected 41 items\n\ntest_auth.py .........                                                                       [ 21%]\ntest_cache.py .F...                                                                          [ 34%]\ntest_chat.py ...                                                                             [ 41%]\ntest_delivery.py ....                                                                        [ 51%]\ntest_kitchen.py ....                                                                         [ 60%]\ntest_menus.py .......                                                                        [ 78%]\ntest_orders.py .......                                                                       [ 95%]\ntest_report.py ..                                                                            [100%]\n\n============================================= FAILURES =============================================\n_____________________________________ test_change_clears_cache _____________________________________\n\nclient = <starlette.testclient.TestClient object at 0x7f84c59e7bd0>\nowner = {'Authorization': 'Bearer (가려 둔 출입증)'}\n\n    def test_change_clears_cache(client, owner):\n        client.get(\"/menus\")\n        body = {\"name\": \"아메리카노\", \"price\": 4900}\n        client.put(\"/menus/1\", json=body, headers=owner)\n>       assert client.get(\"/menus\").json()[0][\"price\"] == 4900\nE       assert 4500 == 4900\n\ntest_cache.py:14: AssertionError\n===================================== short test summary info ======================================\nFAILED test_cache.py::test_change_clears_cache - assert 4500 == 4900\n================================== 1 failed, 40 passed in 13.57s ===================================",
+    "server": []
+   }
+  ]
+ },
+ "code": {
+  "count.py": "\"\"\"메뉴판을 여러 번 열고, 그동안 데이터베이스에 몇 번 접속했는지 세요. 코드는 읽지 않아도 돼요.\n\n쓰기: uv run count.py 100\n\"\"\"\n\nimport sys\nimport time\nimport urllib.request\n\nimport psycopg\n\nfrom settings import settings\n\ntimes = int(sys.argv[1])\nSESSIONS = \"SELECT sessions FROM pg_stat_database WHERE datname = current_database()\"\n\nwith psycopg.connect(settings.dsn, autocommit=True) as conn:\n    time.sleep(1.5)\n    before = conn.execute(SESSIONS).fetchone()[0]\n    start = time.perf_counter()\n    for _ in range(times):\n        urllib.request.urlopen(\"http://127.0.0.1:8000/menus\").read()\n    seconds = time.perf_counter() - start\n    time.sleep(1.5)\n    after = conn.execute(SESSIONS).fetchone()[0]\n\nprint(f\"메뉴판 {times}번  {seconds:.2f}초\")\nprint(f\"데이터베이스 접속 {after - before}번\")\n",
+  "race.py": "\"\"\"사장님이 아메리카노 가격을 여러 번 바꾸는 동안 손님 셋이 메뉴판을 계속 열어요. 코드는 읽지 않아도 돼요.\n\n쓰기: TOKEN=$BOSS uv run race.py 5\n가격을 바꾼 다음 메뉴판을 다시 열어서 옛 가격이 나오면 세요. 끝나면 4500원으로 돌려놔요.\n\"\"\"\n\nimport json\nimport os\nimport sys\nimport threading\nimport urllib.request\n\nURL = \"http://127.0.0.1:8000/menus\"\nHEADERS = {\"Authorization\": \"Bearer \" + os.environ[\"TOKEN\"], \"Content-Type\": \"application/json\"}\n\n\ndef read_price():\n    return json.loads(urllib.request.urlopen(URL).read())[0][\"price\"]\n\n\ndef change_price(price):\n    body = json.dumps({\"name\": \"아메리카노\", \"price\": price}).encode()\n    urllib.request.urlopen(urllib.request.Request(URL + \"/1\", body, HEADERS, method=\"PUT\")).read()\n\n\ndef keep_reading(stop):\n    while not stop.is_set():\n        read_price()\n\n\ntimes = int(sys.argv[1])\nold = 0\nfor number in range(times):\n    stop = threading.Event()\n    guests = [threading.Thread(target=keep_reading, args=(stop,)) for _ in range(3)]\n    for guest in guests:\n        guest.start()\n    change_price(4600 + number)\n    stop.set()\n    for guest in guests:\n        guest.join()\n    if read_price() != 4600 + number:\n        old += 1\nchange_price(4500)\nprint(f\"가격을 바꾼 횟수  {times}번\")\nprint(f\"옛 가격이 남은 횟수  {old}번\")\n",
+  "two_rooms.py": "\"\"\"손님은 8000번, 사장님은 8001번 서버로 같은 대화방에 들어가요. 코드는 읽지 않아도 돼요.\n\n쓰기: uv run two_rooms.py $GUEST $BOSS       로그인하고 받은 토큰 두 개\n\"\"\"\n\nimport asyncio\nimport json\nimport sys\nimport urllib.request\n\nimport websockets\n\nguest, boss = sys.argv[1:3]\n\n\ndef my_room():\n    headers = {\"Authorization\": \"Bearer \" + guest}\n    request = urllib.request.Request(\"http://127.0.0.1:8000/users/me\", headers=headers)\n    return json.loads(urllib.request.urlopen(request).read())[\"id\"]\n\n\nasync def hear(name, socket):\n    try:\n        message = json.loads(await asyncio.wait_for(socket.recv(), 2))\n        print(f\"{name} 들은 말 | {message['name']}: {message['text']}\")\n    except TimeoutError:\n        print(f\"{name} 들은 말 | 없음. 2초를 기다렸어요\")\n\n\nasync def main():\n    room = my_room()\n    async with websockets.connect(f\"ws://127.0.0.1:8000/chat/{room}\") as mine:\n        async with websockets.connect(f\"ws://127.0.0.1:8001/chat/{room}\") as shop:\n            await mine.send(guest)\n            await shop.send(boss)\n            await asyncio.sleep(1)\n            await mine.send(\"지금 가도 돼요?\")\n            await hear(\"8000번 손님이\", mine)\n            await hear(\"8001번 사장님이\", shop)\n\n\nasyncio.run(main())\n",
+  "s207/cache.py": "import json\n\nimport redis\n\nfrom settings import settings\n\nstore = redis.Redis.from_url(\n    settings.redis_url, decode_responses=True, socket_timeout=1, retry=None\n)\n\n\ndef load(key):\n    try:\n        saved = store.get(key)\n    except redis.RedisError:\n        return None\n    return None if saved is None else json.loads(saved)\n\n\ndef save(key, value, seconds):\n    try:\n        store.set(key, json.dumps(value), ex=seconds)\n    except redis.RedisError:\n        pass\n\n\ndef forget(key):\n    try:\n        store.delete(key)\n    except redis.RedisError:\n        pass\n\n\ndef count_up(key, seconds):\n    try:\n        with store.pipeline() as pipe:\n            pipe.incr(key)\n            pipe.expire(key, seconds, nx=True)\n            return pipe.execute()[0]\n    except redis.RedisError:\n        return 0\n",
+  "s207/menus.py": "import psycopg\nfrom fastapi import APIRouter, Depends, HTTPException\n\nfrom auth import get_admin\nfrom cache import forget, load, save\nfrom db import MENU_COLS, connect, get_conn\nfrom models import Menu, MenuIn\n\nrouter = APIRouter(prefix=\"/menus\", tags=[\"메뉴\"])\n\n\ndef clear_menus():\n    yield\n    forget(\"menus\")\n\n\nchange = [Depends(clear_menus, scope=\"function\"), Depends(get_admin)]\n\n\n@router.get(\"\")\ndef read_menus(maxPrice: int | None = None) -> list[Menu]:\n    if maxPrice is not None:\n        sql = f\"SELECT {MENU_COLS} FROM menus WHERE price <= %s ORDER BY id\"\n        with connect() as conn:\n            return conn.execute(sql, (maxPrice,)).fetchall()\n    menus = load(\"menus\")\n    if menus is None:\n        with connect() as conn:\n            menus = conn.execute(f\"SELECT {MENU_COLS} FROM menus ORDER BY id\").fetchall()\n        save(\"menus\", menus, 60)\n    return menus\n\n\n@router.get(\"/{menu_id}\")\ndef read_menu(menu_id: int, conn=Depends(get_conn, scope=\"function\")) -> Menu:\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE id = %s\"\n    menu = conn.execute(sql, (menu_id,)).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n    return menu\n\n\n@router.post(\"\", status_code=201, dependencies=change)\ndef create_menu(body: MenuIn, conn=Depends(get_conn, scope=\"function\")) -> Menu:\n    sql = f\"\"\"\n    INSERT INTO menus (name, price, sold_out) VALUES (%s, %s, %s)\n    RETURNING {MENU_COLS}\n    \"\"\"\n    return conn.execute(sql, (body.name, body.price, body.soldOut)).fetchone()\n\n\n@router.put(\"/{menu_id}\", dependencies=change)\ndef replace_menu(menu_id: int, body: MenuIn, conn=Depends(get_conn, scope=\"function\")) -> Menu:\n    sql = f\"\"\"\n    UPDATE menus SET name = %s, price = %s, sold_out = %s WHERE id = %s\n    RETURNING {MENU_COLS}\n    \"\"\"\n    values = (body.name, body.price, body.soldOut, menu_id)\n    menu = conn.execute(sql, values).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n    return menu\n\n\n@router.delete(\"/{menu_id}\", status_code=204, dependencies=change)\ndef delete_menu(menu_id: int, conn=Depends(get_conn, scope=\"function\")):\n    sql = \"DELETE FROM menus WHERE id = %s RETURNING id\"\n    try:\n        row = conn.execute(sql, (menu_id,)).fetchone()\n    except psycopg.errors.ForeignKeyViolation:\n        raise HTTPException(\n            status_code=400, detail=\"주문이 있는 메뉴는 지울 수 없어요. 품절로 바꿔 주세요\"\n        )\n    if row is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n",
+  "s207/auth.py": "from datetime import datetime, timedelta, timezone\n\nimport jwt\nfrom fastapi import APIRouter, Depends, HTTPException\nfrom fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm\nfrom psycopg.errors import UniqueViolation\nfrom pwdlib import PasswordHash\n\nfrom cache import count_up, forget\nfrom db import USER_COLS, get_conn\nfrom models import Token, User, UserIn\nfrom settings import settings\n\nrouter = APIRouter(tags=[\"로그인\"])\npassword_hash = PasswordHash.recommended()\nDUMMY_HASH = password_hash.hash(\"없는 손님에게도 같은 시간을 써요\")\nget_token = OAuth2PasswordBearer(tokenUrl=\"token\")\nLOGIN_AGAIN = HTTPException(\n    status_code=401,\n    detail=\"다시 로그인해 주세요\",\n    headers={\"WWW-Authenticate\": \"Bearer\"},\n)\n\n\ndef make_token(user_id: int) -> str:\n    end = datetime.now(timezone.utc) + timedelta(minutes=30)\n    payload = {\"sub\": str(user_id), \"exp\": end}\n    return jwt.encode(payload, settings.secret_key, algorithm=\"HS256\")\n\n\ndef get_user(token=Depends(get_token), conn=Depends(get_conn, scope=\"function\")):\n    try:\n        payload = jwt.decode(\n            token, settings.secret_key, algorithms=[\"HS256\"], options={\"require\": [\"exp\", \"sub\"]}\n        )\n    except jwt.InvalidTokenError:\n        raise LOGIN_AGAIN\n    sql = f\"SELECT {USER_COLS} FROM users WHERE id = %s\"\n    user = conn.execute(sql, (payload[\"sub\"],)).fetchone()\n    if user is None:\n        raise LOGIN_AGAIN\n    return user\n\n\ndef get_admin(user=Depends(get_user)):\n    if not user[\"isAdmin\"]:\n        raise HTTPException(status_code=403, detail=\"사장님만 할 수 있어요\")\n    return user\n\n\n@router.post(\"/users\", status_code=201)\ndef create_user(body: UserIn, conn=Depends(get_conn, scope=\"function\")) -> User:\n    sql = f\"\"\"\n    INSERT INTO users (name, password_hash) VALUES (%s, %s)\n    RETURNING {USER_COLS}\n    \"\"\"\n    try:\n        return conn.execute(sql, (body.name, password_hash.hash(body.password))).fetchone()\n    except UniqueViolation:\n        raise HTTPException(status_code=400, detail=\"이미 있는 이름이에요\")\n\n\n@router.post(\"/token\")\ndef login(form: OAuth2PasswordRequestForm = Depends(), conn=Depends(get_conn, scope=\"function\")) -> Token:\n    tries = f\"login:{form.username}\"\n    if count_up(tries, 60) > 5:\n        raise HTTPException(\n            status_code=429,\n            detail=\"잠시 뒤에 다시 로그인해 주세요\",\n            headers={\"Retry-After\": \"60\"},\n        )\n    sql = \"SELECT id, password_hash FROM users WHERE name = %s\"\n    row = conn.execute(sql, (form.username,)).fetchone()\n    saved = DUMMY_HASH if row is None else row[\"password_hash\"]\n    ok = password_hash.verify(form.password, saved)\n    if row is None or not ok:\n        raise HTTPException(\n            status_code=401,\n            detail=\"이름이나 비밀번호가 달라요\",\n            headers={\"WWW-Authenticate\": \"Bearer\"},\n        )\n    forget(tries)\n    return {\"access_token\": make_token(row[\"id\"]), \"token_type\": \"bearer\"}\n\n\n@router.get(\"/users/me\")\ndef read_me(user=Depends(get_user)) -> User:\n    return user\n",
+  "s207/chat.py": "import asyncio\nimport json\n\nfrom fastapi import APIRouter, HTTPException, WebSocket, WebSocketDisconnect\nfrom fastapi.responses import FileResponse\nfrom redis.asyncio import Redis\n\nfrom auth import get_user\nfrom db import connect\nfrom settings import settings\n\nrouter = APIRouter(prefix=\"/chat\", tags=[\"문의\"])\n\n\ndef find_user(token):\n    with connect() as conn:\n        return get_user(token, conn)\n\n\nasync def pass_on(channel, socket):\n    async for message in channel.listen():\n        if message[\"type\"] == \"message\":\n            await socket.send_text(message[\"data\"])\n\n\n@router.get(\"\")\ndef show_chat():\n    return FileResponse(\"chat.html\")\n\n\n@router.websocket(\"/{guest_id}\")\nasync def talk(socket: WebSocket, guest_id: int):\n    await socket.accept()\n    try:\n        user = await asyncio.to_thread(find_user, await socket.receive_text())\n    except HTTPException as error:\n        await socket.close(1008, error.detail)\n        return\n    except WebSocketDisconnect:\n        return\n    if not user[\"isAdmin\"] and user[\"id\"] != guest_id:\n        await socket.close(1008, \"내 대화방이 아니에요\")\n        return\n    room = f\"chat:{guest_id}\"\n    async with Redis.from_url(settings.redis_url, decode_responses=True) as store:\n        async with store.pubsub() as channel:\n            await channel.subscribe(room)\n            hearing = asyncio.create_task(pass_on(channel, socket))\n            try:\n                while True:\n                    text = await socket.receive_text()\n                    message = {\"name\": user[\"name\"], \"text\": text}\n                    await store.publish(room, json.dumps(message, ensure_ascii=False))\n            except WebSocketDisconnect:\n                pass\n            finally:\n                hearing.cancel()\n",
+  "s207/settings.py": "from pydantic import Field\nfrom pydantic_settings import BaseSettings, SettingsConfigDict\n\n\nclass Settings(BaseSettings):\n    model_config = SettingsConfigDict(env_file=\".env\")\n\n    dsn: str\n    secret_key: str = Field(min_length=32)\n    allow_origin: str = \"http://localhost:5173\"\n    fee_url: str = \"http://127.0.0.1:9000\"\n    redis_url: str = \"redis://localhost:6379/0\"\n\n\nsettings = Settings()\n",
+  "s207/conftest.py": "from contextlib import nullcontext\n\nimport psycopg\nimport pytest\nimport redis\nfrom fastapi.testclient import TestClient\nfrom psycopg.rows import dict_row\n\nimport cache\nimport chat\nimport kitchen\nimport menus\nfrom db import get_conn\nfrom main import app\nfrom settings import settings\n\n\n@pytest.fixture\ndef conn():\n    dsn = settings.dsn.replace(\"dbname=shop_demo\", \"dbname=shop_test\")\n    with psycopg.connect(dsn, row_factory=dict_row) as conn:\n        yield conn\n        conn.rollback()\n\n\n@pytest.fixture\ndef client(conn, monkeypatch):\n    def get_test_conn():\n        return conn\n\n    monkeypatch.setattr(settings, \"redis_url\", \"redis://localhost:6379/1\")\n    store = redis.Redis.from_url(settings.redis_url, decode_responses=True)\n    store.flushdb()\n    monkeypatch.setattr(cache, \"store\", store)\n    app.dependency_overrides[get_conn] = get_test_conn\n    monkeypatch.setattr(menus, \"connect\", lambda: nullcontext(conn))\n    monkeypatch.setattr(kitchen, \"connect\", lambda: nullcontext(conn))\n    monkeypatch.setattr(chat, \"connect\", lambda: nullcontext(conn))\n    monkeypatch.setattr(kitchen, \"SECONDS\", 1)\n    yield TestClient(app)\n    app.dependency_overrides.clear()\n\n\ndef login(client, name):\n    client.post(\"/users\", json={\"name\": name, \"password\": \"cafe-pass-1\"})\n    res = client.post(\"/token\", data={\"username\": name, \"password\": \"cafe-pass-1\"})\n    return {\"Authorization\": f\"Bearer {res.json()['access_token']}\"}\n\n\n@pytest.fixture\ndef guest(client):\n    return login(client, \"하늘\")\n\n\n@pytest.fixture\ndef owner(client, conn):\n    headers = login(client, \"사장님\")\n    conn.execute(\"UPDATE users SET is_admin = true WHERE name = %s\", (\"사장님\",))\n    return headers\n",
+  "s207/test_cache.py": "import cache\n\n\ndef test_second_read_uses_cache(client, conn):\n    client.get(\"/menus\")\n    conn.execute(\"UPDATE menus SET price = 100 WHERE id = 1\")\n    assert client.get(\"/menus\").json()[0][\"price\"] == 4500\n\n\ndef test_change_clears_cache(client, owner):\n    client.get(\"/menus\")\n    body = {\"name\": \"아메리카노\", \"price\": 4900}\n    client.put(\"/menus/1\", json=body, headers=owner)\n    assert client.get(\"/menus\").json()[0][\"price\"] == 4900\n\n\ndef test_menus_without_redis(client, monkeypatch):\n    broken = cache.redis.Redis(host=\"localhost\", port=1, retry=None)\n    monkeypatch.setattr(cache, \"store\", broken)\n    assert len(client.get(\"/menus\").json()) == 4\n\n\ndef test_sixth_login_is_429(client, guest):\n    form = {\"username\": \"하늘\", \"password\": \"틀린 비밀번호\"}\n    codes = [client.post(\"/token\", data=form).status_code for _ in range(6)]\n    assert codes == [401, 401, 401, 401, 401, 429]\n\n\ndef test_right_password_resets_count(client, guest):\n    wrong = {\"username\": \"하늘\", \"password\": \"틀린 비밀번호\"}\n    right = {\"username\": \"하늘\", \"password\": \"cafe-pass-1\"}\n    for _ in range(4):\n        client.post(\"/token\", data=wrong)\n    assert client.post(\"/token\", data=right).status_code == 200\n    assert client.post(\"/token\", data=wrong).status_code == 401\n",
+  "s206/menus.py": "import psycopg\nfrom fastapi import APIRouter, Depends, HTTPException\n\nfrom auth import get_admin\nfrom db import MENU_COLS, get_conn\nfrom models import Menu, MenuIn\n\nrouter = APIRouter(prefix=\"/menus\", tags=[\"메뉴\"])\n\n\n@router.get(\"\")\ndef read_menus(maxPrice: int | None = None, conn=Depends(get_conn, scope=\"function\")) -> list[Menu]:\n    if maxPrice is None:\n        return conn.execute(f\"SELECT {MENU_COLS} FROM menus ORDER BY id\").fetchall()\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE price <= %s ORDER BY id\"\n    return conn.execute(sql, (maxPrice,)).fetchall()\n\n\n@router.get(\"/{menu_id}\")\ndef read_menu(menu_id: int, conn=Depends(get_conn, scope=\"function\")) -> Menu:\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE id = %s\"\n    menu = conn.execute(sql, (menu_id,)).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n    return menu\n\n\n@router.post(\"\", status_code=201, dependencies=[Depends(get_admin)])\ndef create_menu(body: MenuIn, conn=Depends(get_conn, scope=\"function\")) -> Menu:\n    sql = f\"\"\"\n    INSERT INTO menus (name, price, sold_out) VALUES (%s, %s, %s)\n    RETURNING {MENU_COLS}\n    \"\"\"\n    return conn.execute(sql, (body.name, body.price, body.soldOut)).fetchone()\n\n\n@router.put(\"/{menu_id}\", dependencies=[Depends(get_admin)])\ndef replace_menu(menu_id: int, body: MenuIn, conn=Depends(get_conn, scope=\"function\")) -> Menu:\n    sql = f\"\"\"\n    UPDATE menus SET name = %s, price = %s, sold_out = %s WHERE id = %s\n    RETURNING {MENU_COLS}\n    \"\"\"\n    values = (body.name, body.price, body.soldOut, menu_id)\n    menu = conn.execute(sql, values).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n    return menu\n\n\n@router.delete(\"/{menu_id}\", status_code=204, dependencies=[Depends(get_admin)])\ndef delete_menu(menu_id: int, conn=Depends(get_conn, scope=\"function\")):\n    sql = \"DELETE FROM menus WHERE id = %s RETURNING id\"\n    try:\n        row = conn.execute(sql, (menu_id,)).fetchone()\n    except psycopg.errors.ForeignKeyViolation:\n        raise HTTPException(\n            status_code=400, detail=\"주문이 있는 메뉴는 지울 수 없어요. 품절로 바꿔 주세요\"\n        )\n    if row is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n",
+  "s206/auth.py": "from datetime import datetime, timedelta, timezone\n\nimport jwt\nfrom fastapi import APIRouter, Depends, HTTPException\nfrom fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm\nfrom psycopg.errors import UniqueViolation\nfrom pwdlib import PasswordHash\n\nfrom db import USER_COLS, get_conn\nfrom models import Token, User, UserIn\nfrom settings import settings\n\nrouter = APIRouter(tags=[\"로그인\"])\npassword_hash = PasswordHash.recommended()\nDUMMY_HASH = password_hash.hash(\"없는 손님에게도 같은 시간을 써요\")\nget_token = OAuth2PasswordBearer(tokenUrl=\"token\")\nLOGIN_AGAIN = HTTPException(\n    status_code=401,\n    detail=\"다시 로그인해 주세요\",\n    headers={\"WWW-Authenticate\": \"Bearer\"},\n)\n\n\ndef make_token(user_id: int) -> str:\n    end = datetime.now(timezone.utc) + timedelta(minutes=30)\n    payload = {\"sub\": str(user_id), \"exp\": end}\n    return jwt.encode(payload, settings.secret_key, algorithm=\"HS256\")\n\n\ndef get_user(token=Depends(get_token), conn=Depends(get_conn, scope=\"function\")):\n    try:\n        payload = jwt.decode(\n            token, settings.secret_key, algorithms=[\"HS256\"], options={\"require\": [\"exp\", \"sub\"]}\n        )\n    except jwt.InvalidTokenError:\n        raise LOGIN_AGAIN\n    sql = f\"SELECT {USER_COLS} FROM users WHERE id = %s\"\n    user = conn.execute(sql, (payload[\"sub\"],)).fetchone()\n    if user is None:\n        raise LOGIN_AGAIN\n    return user\n\n\ndef get_admin(user=Depends(get_user)):\n    if not user[\"isAdmin\"]:\n        raise HTTPException(status_code=403, detail=\"사장님만 할 수 있어요\")\n    return user\n\n\n@router.post(\"/users\", status_code=201)\ndef create_user(body: UserIn, conn=Depends(get_conn, scope=\"function\")) -> User:\n    sql = f\"\"\"\n    INSERT INTO users (name, password_hash) VALUES (%s, %s)\n    RETURNING {USER_COLS}\n    \"\"\"\n    try:\n        return conn.execute(sql, (body.name, password_hash.hash(body.password))).fetchone()\n    except UniqueViolation:\n        raise HTTPException(status_code=400, detail=\"이미 있는 이름이에요\")\n\n\n@router.post(\"/token\")\ndef login(form: OAuth2PasswordRequestForm = Depends(), conn=Depends(get_conn, scope=\"function\")) -> Token:\n    sql = \"SELECT id, password_hash FROM users WHERE name = %s\"\n    row = conn.execute(sql, (form.username,)).fetchone()\n    saved = DUMMY_HASH if row is None else row[\"password_hash\"]\n    ok = password_hash.verify(form.password, saved)\n    if row is None or not ok:\n        raise HTTPException(\n            status_code=401,\n            detail=\"이름이나 비밀번호가 달라요\",\n            headers={\"WWW-Authenticate\": \"Bearer\"},\n        )\n    return {\"access_token\": make_token(row[\"id\"]), \"token_type\": \"bearer\"}\n\n\n@router.get(\"/users/me\")\ndef read_me(user=Depends(get_user)) -> User:\n    return user\n",
+  "s206/chat.py": "import asyncio\n\nfrom fastapi import APIRouter, HTTPException, WebSocket, WebSocketDisconnect\nfrom fastapi.responses import FileResponse\n\nfrom auth import get_user\nfrom db import connect\n\nrouter = APIRouter(prefix=\"/chat\", tags=[\"문의\"])\nrooms = {}\n\n\ndef find_user(token):\n    with connect() as conn:\n        return get_user(token, conn)\n\n\nasync def send_all(people, message):\n    for person in list(people):\n        try:\n            await person.send_json(message)\n        except (RuntimeError, WebSocketDisconnect):\n            people.discard(person)\n\n\n@router.get(\"\")\ndef show_chat():\n    return FileResponse(\"chat.html\")\n\n\n@router.websocket(\"/{guest_id}\")\nasync def talk(socket: WebSocket, guest_id: int):\n    await socket.accept()\n    people = rooms.setdefault(guest_id, set())\n    try:\n        user = await asyncio.to_thread(find_user, await socket.receive_text())\n        if not user[\"isAdmin\"] and user[\"id\"] != guest_id:\n            await socket.close(1008, \"내 대화방이 아니에요\")\n            return\n        people.add(socket)\n        while True:\n            text = await socket.receive_text()\n            await send_all(people, {\"name\": user[\"name\"], \"text\": text})\n    except HTTPException as error:\n        await socket.close(1008, error.detail)\n    except WebSocketDisconnect:\n        pass\n    finally:\n        people.discard(socket)\n",
+  "v/cache1": "import json\n\nimport redis\n\nfrom settings import settings\n\nstore = redis.Redis.from_url(settings.redis_url, decode_responses=True)\n\n\ndef load(key):\n    saved = store.get(key)\n    return None if saved is None else json.loads(saved)\n\n\ndef save(key, value, seconds):\n    store.set(key, json.dumps(value), ex=seconds)\n\n\ndef forget(key):\n    store.delete(key)\n",
+  "v/cache2": "import json\n\nimport redis\n\nfrom settings import settings\n\nstore = redis.Redis.from_url(settings.redis_url, decode_responses=True)\n\n\ndef load(key):\n    saved = store.get(key)\n    return None if saved is None else json.loads(saved)\n\n\ndef save(key, value, seconds):\n    store.set(key, json.dumps(value), ex=seconds)\n\n\ndef forget(key):\n    store.delete(key)\n\n\ndef count_up(key, seconds):\n    with store.pipeline() as pipe:\n        pipe.incr(key)\n        pipe.expire(key, seconds, nx=True)\n        return pipe.execute()[0]\n",
+  "v/cache_slow": "import json\n\nimport redis\n\nfrom settings import settings\n\nstore = redis.Redis(host=\"localhost\", port=6379, decode_responses=True)\n\n\ndef load(key):\n    try:\n        saved = store.get(key)\n    except redis.RedisError:\n        return None\n    return None if saved is None else json.loads(saved)\n\n\ndef save(key, value, seconds):\n    try:\n        store.set(key, json.dumps(value), ex=seconds)\n    except redis.RedisError:\n        pass\n\n\ndef forget(key):\n    try:\n        store.delete(key)\n    except redis.RedisError:\n        pass\n\n\ndef count_up(key, seconds):\n    try:\n        with store.pipeline() as pipe:\n            pipe.incr(key)\n            pipe.expire(key, seconds, nx=True)\n            return pipe.execute()[0]\n    except redis.RedisError:\n        return 0\n",
+  "v/cache_wait": "import json\n\nimport redis\n\nfrom settings import settings\n\nstore = redis.Redis.from_url(\n    settings.redis_url, decode_responses=True, retry=None\n)\n\n\ndef load(key):\n    try:\n        saved = store.get(key)\n    except redis.RedisError:\n        return None\n    return None if saved is None else json.loads(saved)\n\n\ndef save(key, value, seconds):\n    try:\n        store.set(key, json.dumps(value), ex=seconds)\n    except redis.RedisError:\n        pass\n\n\ndef forget(key):\n    try:\n        store.delete(key)\n    except redis.RedisError:\n        pass\n\n\ndef count_up(key, seconds):\n    try:\n        with store.pipeline() as pipe:\n            pipe.incr(key)\n            pipe.expire(key, seconds, nx=True)\n            return pipe.execute()[0]\n    except redis.RedisError:\n        return 0\n",
+  "v/menus_keep": "import psycopg\nfrom fastapi import APIRouter, Depends, HTTPException\n\nfrom auth import get_admin\nfrom cache import load, save\nfrom db import MENU_COLS, connect, get_conn\nfrom models import Menu, MenuIn\n\nrouter = APIRouter(prefix=\"/menus\", tags=[\"메뉴\"])\n\n\n@router.get(\"\")\ndef read_menus(maxPrice: int | None = None) -> list[Menu]:\n    if maxPrice is not None:\n        sql = f\"SELECT {MENU_COLS} FROM menus WHERE price <= %s ORDER BY id\"\n        with connect() as conn:\n            return conn.execute(sql, (maxPrice,)).fetchall()\n    menus = load(\"menus\")\n    if menus is None:\n        with connect() as conn:\n            menus = conn.execute(f\"SELECT {MENU_COLS} FROM menus ORDER BY id\").fetchall()\n        save(\"menus\", menus, 60)\n    return menus\n\n\n@router.get(\"/{menu_id}\")\ndef read_menu(menu_id: int, conn=Depends(get_conn, scope=\"function\")) -> Menu:\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE id = %s\"\n    menu = conn.execute(sql, (menu_id,)).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n    return menu\n\n\n@router.post(\"\", status_code=201, dependencies=[Depends(get_admin)])\ndef create_menu(body: MenuIn, conn=Depends(get_conn, scope=\"function\")) -> Menu:\n    sql = f\"\"\"\n    INSERT INTO menus (name, price, sold_out) VALUES (%s, %s, %s)\n    RETURNING {MENU_COLS}\n    \"\"\"\n    return conn.execute(sql, (body.name, body.price, body.soldOut)).fetchone()\n\n\n@router.put(\"/{menu_id}\", dependencies=[Depends(get_admin)])\ndef replace_menu(menu_id: int, body: MenuIn, conn=Depends(get_conn, scope=\"function\")) -> Menu:\n    sql = f\"\"\"\n    UPDATE menus SET name = %s, price = %s, sold_out = %s WHERE id = %s\n    RETURNING {MENU_COLS}\n    \"\"\"\n    values = (body.name, body.price, body.soldOut, menu_id)\n    menu = conn.execute(sql, values).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n    return menu\n\n\n@router.delete(\"/{menu_id}\", status_code=204, dependencies=[Depends(get_admin)])\ndef delete_menu(menu_id: int, conn=Depends(get_conn, scope=\"function\")):\n    sql = \"DELETE FROM menus WHERE id = %s RETURNING id\"\n    try:\n        row = conn.execute(sql, (menu_id,)).fetchone()\n    except psycopg.errors.ForeignKeyViolation:\n        raise HTTPException(\n            status_code=400, detail=\"주문이 있는 메뉴는 지울 수 없어요. 품절로 바꿔 주세요\"\n        )\n    if row is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n",
+  "v/menus_early": "import psycopg\nfrom fastapi import APIRouter, Depends, HTTPException\n\nfrom auth import get_admin\nfrom cache import forget, load, save\nfrom db import MENU_COLS, connect, get_conn\nfrom models import Menu, MenuIn\n\nrouter = APIRouter(prefix=\"/menus\", tags=[\"메뉴\"])\n\n\n@router.get(\"\")\ndef read_menus(maxPrice: int | None = None) -> list[Menu]:\n    if maxPrice is not None:\n        sql = f\"SELECT {MENU_COLS} FROM menus WHERE price <= %s ORDER BY id\"\n        with connect() as conn:\n            return conn.execute(sql, (maxPrice,)).fetchall()\n    menus = load(\"menus\")\n    if menus is None:\n        with connect() as conn:\n            menus = conn.execute(f\"SELECT {MENU_COLS} FROM menus ORDER BY id\").fetchall()\n        save(\"menus\", menus, 60)\n    return menus\n\n\n@router.get(\"/{menu_id}\")\ndef read_menu(menu_id: int, conn=Depends(get_conn, scope=\"function\")) -> Menu:\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE id = %s\"\n    menu = conn.execute(sql, (menu_id,)).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n    return menu\n\n\n@router.post(\"\", status_code=201, dependencies=[Depends(get_admin)])\ndef create_menu(body: MenuIn, conn=Depends(get_conn, scope=\"function\")) -> Menu:\n    sql = f\"\"\"\n    INSERT INTO menus (name, price, sold_out) VALUES (%s, %s, %s)\n    RETURNING {MENU_COLS}\n    \"\"\"\n    return conn.execute(sql, (body.name, body.price, body.soldOut)).fetchone()\n\n\n@router.put(\"/{menu_id}\", dependencies=[Depends(get_admin)])\ndef replace_menu(menu_id: int, body: MenuIn, conn=Depends(get_conn, scope=\"function\")) -> Menu:\n    sql = f\"\"\"\n    UPDATE menus SET name = %s, price = %s, sold_out = %s WHERE id = %s\n    RETURNING {MENU_COLS}\n    \"\"\"\n    values = (body.name, body.price, body.soldOut, menu_id)\n    menu = conn.execute(sql, values).fetchone()\n    forget(\"menus\")\n    if menu is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n    return menu\n\n\n@router.delete(\"/{menu_id}\", status_code=204, dependencies=[Depends(get_admin)])\ndef delete_menu(menu_id: int, conn=Depends(get_conn, scope=\"function\")):\n    sql = \"DELETE FROM menus WHERE id = %s RETURNING id\"\n    try:\n        row = conn.execute(sql, (menu_id,)).fetchone()\n    except psycopg.errors.ForeignKeyViolation:\n        raise HTTPException(\n            status_code=400, detail=\"주문이 있는 메뉴는 지울 수 없어요. 품절로 바꿔 주세요\"\n        )\n    if row is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n",
+  "v/menus_swapped": "import psycopg\nfrom fastapi import APIRouter, Depends, HTTPException\n\nfrom auth import get_admin\nfrom cache import forget, load, save\nfrom db import MENU_COLS, connect, get_conn\nfrom models import Menu, MenuIn\n\nrouter = APIRouter(prefix=\"/menus\", tags=[\"메뉴\"])\n\n\ndef clear_menus():\n    yield\n    forget(\"menus\")\n\n\nchange = [Depends(get_admin), Depends(clear_menus, scope=\"function\")]\n\n\n@router.get(\"\")\ndef read_menus(maxPrice: int | None = None) -> list[Menu]:\n    if maxPrice is not None:\n        sql = f\"SELECT {MENU_COLS} FROM menus WHERE price <= %s ORDER BY id\"\n        with connect() as conn:\n            return conn.execute(sql, (maxPrice,)).fetchall()\n    menus = load(\"menus\")\n    if menus is None:\n        with connect() as conn:\n            menus = conn.execute(f\"SELECT {MENU_COLS} FROM menus ORDER BY id\").fetchall()\n        save(\"menus\", menus, 60)\n    return menus\n\n\n@router.get(\"/{menu_id}\")\ndef read_menu(menu_id: int, conn=Depends(get_conn, scope=\"function\")) -> Menu:\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE id = %s\"\n    menu = conn.execute(sql, (menu_id,)).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n    return menu\n\n\n@router.post(\"\", status_code=201, dependencies=change)\ndef create_menu(body: MenuIn, conn=Depends(get_conn, scope=\"function\")) -> Menu:\n    sql = f\"\"\"\n    INSERT INTO menus (name, price, sold_out) VALUES (%s, %s, %s)\n    RETURNING {MENU_COLS}\n    \"\"\"\n    return conn.execute(sql, (body.name, body.price, body.soldOut)).fetchone()\n\n\n@router.put(\"/{menu_id}\", dependencies=change)\ndef replace_menu(menu_id: int, body: MenuIn, conn=Depends(get_conn, scope=\"function\")) -> Menu:\n    sql = f\"\"\"\n    UPDATE menus SET name = %s, price = %s, sold_out = %s WHERE id = %s\n    RETURNING {MENU_COLS}\n    \"\"\"\n    values = (body.name, body.price, body.soldOut, menu_id)\n    menu = conn.execute(sql, values).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n    return menu\n\n\n@router.delete(\"/{menu_id}\", status_code=204, dependencies=change)\ndef delete_menu(menu_id: int, conn=Depends(get_conn, scope=\"function\")):\n    sql = \"DELETE FROM menus WHERE id = %s RETURNING id\"\n    try:\n        row = conn.execute(sql, (menu_id,)).fetchone()\n    except psycopg.errors.ForeignKeyViolation:\n        raise HTTPException(\n            status_code=400, detail=\"주문이 있는 메뉴는 지울 수 없어요. 품절로 바꿔 주세요\"\n        )\n    if row is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n",
+  "v/db_slow": "import time\n\nimport psycopg\nfrom psycopg.rows import dict_row\n\nfrom settings import settings\n\nMENU_COLS = 'id, name, price, sold_out AS \"soldOut\"'\nORDER_COLS = 'id, menu_id AS \"menuId\", qty, status'\nUSER_COLS = 'id, name, is_admin AS \"isAdmin\"'\n\n\ndef connect():\n    return psycopg.connect(settings.dsn, row_factory=dict_row)\n\n\ndef get_conn():\n    with connect() as conn:\n        yield conn\n        time.sleep(1)\n",
+  "v/menus_conn": "import psycopg\nfrom fastapi import APIRouter, Depends, HTTPException\n\nfrom auth import get_admin\nfrom cache import load, save\nfrom db import MENU_COLS, connect, get_conn\nfrom models import Menu, MenuIn\n\nrouter = APIRouter(prefix=\"/menus\", tags=[\"메뉴\"])\n\n\n@router.get(\"\")\ndef read_menus(maxPrice: int | None = None, conn=Depends(get_conn, scope=\"function\")) -> list[Menu]:\n    if maxPrice is not None:\n        sql = f\"SELECT {MENU_COLS} FROM menus WHERE price <= %s ORDER BY id\"\n        with connect() as conn:\n            return conn.execute(sql, (maxPrice,)).fetchall()\n    menus = load(\"menus\")\n    if menus is None:\n        menus = conn.execute(f\"SELECT {MENU_COLS} FROM menus ORDER BY id\").fetchall()\n        save(\"menus\", menus, 60)\n    return menus\n\n\n@router.get(\"/{menu_id}\")\ndef read_menu(menu_id: int, conn=Depends(get_conn, scope=\"function\")) -> Menu:\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE id = %s\"\n    menu = conn.execute(sql, (menu_id,)).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n    return menu\n\n\n@router.post(\"\", status_code=201, dependencies=[Depends(get_admin)])\ndef create_menu(body: MenuIn, conn=Depends(get_conn, scope=\"function\")) -> Menu:\n    sql = f\"\"\"\n    INSERT INTO menus (name, price, sold_out) VALUES (%s, %s, %s)\n    RETURNING {MENU_COLS}\n    \"\"\"\n    return conn.execute(sql, (body.name, body.price, body.soldOut)).fetchone()\n\n\n@router.put(\"/{menu_id}\", dependencies=[Depends(get_admin)])\ndef replace_menu(menu_id: int, body: MenuIn, conn=Depends(get_conn, scope=\"function\")) -> Menu:\n    sql = f\"\"\"\n    UPDATE menus SET name = %s, price = %s, sold_out = %s WHERE id = %s\n    RETURNING {MENU_COLS}\n    \"\"\"\n    values = (body.name, body.price, body.soldOut, menu_id)\n    menu = conn.execute(sql, values).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n    return menu\n\n\n@router.delete(\"/{menu_id}\", status_code=204, dependencies=[Depends(get_admin)])\ndef delete_menu(menu_id: int, conn=Depends(get_conn, scope=\"function\")):\n    sql = \"DELETE FROM menus WHERE id = %s RETURNING id\"\n    try:\n        row = conn.execute(sql, (menu_id,)).fetchone()\n    except psycopg.errors.ForeignKeyViolation:\n        raise HTTPException(\n            status_code=400, detail=\"주문이 있는 메뉴는 지울 수 없어요. 품절로 바꿔 주세요\"\n        )\n    if row is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n",
+  "v/menus_var": "import psycopg\nfrom fastapi import APIRouter, Depends, HTTPException\n\nfrom auth import get_admin\nfrom db import MENU_COLS, get_conn\nfrom models import Menu, MenuIn\n\nrouter = APIRouter(prefix=\"/menus\", tags=[\"메뉴\"])\nsaved = {}\n\n\n@router.get(\"\")\ndef read_menus(maxPrice: int | None = None, conn=Depends(get_conn, scope=\"function\")) -> list[Menu]:\n    if maxPrice is None:\n        if \"menus\" not in saved:\n            saved[\"menus\"] = conn.execute(f\"SELECT {MENU_COLS} FROM menus ORDER BY id\").fetchall()\n        return saved[\"menus\"]\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE price <= %s ORDER BY id\"\n    return conn.execute(sql, (maxPrice,)).fetchall()\n\n\n@router.get(\"/{menu_id}\")\ndef read_menu(menu_id: int, conn=Depends(get_conn, scope=\"function\")) -> Menu:\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE id = %s\"\n    menu = conn.execute(sql, (menu_id,)).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n    return menu\n\n\n@router.post(\"\", status_code=201, dependencies=[Depends(get_admin)])\ndef create_menu(body: MenuIn, conn=Depends(get_conn, scope=\"function\")) -> Menu:\n    sql = f\"\"\"\n    INSERT INTO menus (name, price, sold_out) VALUES (%s, %s, %s)\n    RETURNING {MENU_COLS}\n    \"\"\"\n    return conn.execute(sql, (body.name, body.price, body.soldOut)).fetchone()\n\n\n@router.put(\"/{menu_id}\", dependencies=[Depends(get_admin)])\ndef replace_menu(menu_id: int, body: MenuIn, conn=Depends(get_conn, scope=\"function\")) -> Menu:\n    sql = f\"\"\"\n    UPDATE menus SET name = %s, price = %s, sold_out = %s WHERE id = %s\n    RETURNING {MENU_COLS}\n    \"\"\"\n    values = (body.name, body.price, body.soldOut, menu_id)\n    menu = conn.execute(sql, values).fetchone()\n    saved.clear()\n    if menu is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n    return menu\n\n\n@router.delete(\"/{menu_id}\", status_code=204, dependencies=[Depends(get_admin)])\ndef delete_menu(menu_id: int, conn=Depends(get_conn, scope=\"function\")):\n    sql = \"DELETE FROM menus WHERE id = %s RETURNING id\"\n    try:\n        row = conn.execute(sql, (menu_id,)).fetchone()\n    except psycopg.errors.ForeignKeyViolation:\n        raise HTTPException(\n            status_code=400, detail=\"주문이 있는 메뉴는 지울 수 없어요. 품절로 바꿔 주세요\"\n        )\n    if row is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n",
+  "v/try_redis": "import redis\n\nstore = redis.Redis(decode_responses=True)\nstore.set(\"coffee\", 4500, ex=60)\nprint(repr(store.get(\"coffee\")))\nprint(store.ttl(\"coffee\"))\n",
+  "v/try_list": "import json\n\nimport redis\n\nmenus = [{\"name\": \"아메리카노\", \"price\": 4500}]\nstore = redis.Redis(decode_responses=True)\nstore.set(\"menus\", json.dumps(menus), ex=60)\nprint(json.loads(store.get(\"menus\")))\n",
+  "v/try_list_bad": "import redis\n\nmenus = [{\"name\": \"아메리카노\", \"price\": 4500}]\nstore = redis.Redis(decode_responses=True)\nstore.set(\"menus\", menus, ex=60)\n",
+  "versions": {},
+  "v/models_new": "from typing import Literal\n\nfrom pydantic import BaseModel, Field\n\n\nclass MenuIn(BaseModel):\n    name: str\n    price: int = Field(gt=0)\n    soldOut: bool = False\n\n\nclass Menu(BaseModel):\n    id: int\n    name: str\n    price: int\n    soldOut: bool\n    isNew: bool\n\n\nclass OrderIn(BaseModel):\n    menuId: int\n    qty: int = Field(default=1, ge=1, le=10)\n\n\nclass Order(BaseModel):\n    id: int\n    menuId: int\n    qty: int\n    status: str\n\n\nclass OrderPatch(BaseModel):\n    status: Literal[\"접수\", \"완료\"]\n\n\nclass UserIn(BaseModel):\n    name: str = Field(min_length=1)\n    password: str = Field(min_length=8, max_length=128)\n\n\nclass User(BaseModel):\n    id: int\n    name: str\n    isAdmin: bool\n\n\nclass Token(BaseModel):\n    access_token: str\n    token_type: str\n\n\nclass Fee(BaseModel):\n    company: str\n    fee: int\n",
+  "v/db_new": "import psycopg\nfrom psycopg.rows import dict_row\n\nfrom settings import settings\n\nMENU_COLS = 'id, name, price, sold_out AS \"soldOut\", id > 3 AS \"isNew\"'\nORDER_COLS = 'id, menu_id AS \"menuId\", qty, status'\nUSER_COLS = 'id, name, is_admin AS \"isAdmin\"'\n\n\ndef connect():\n    return psycopg.connect(settings.dsn, row_factory=dict_row)\n\n\ndef get_conn():\n    with connect() as conn:\n        yield conn\n"
+ },
+ "facts": {
+  "runs": {
+   "count_db: uv run count.py 100": [
+    [
+     1.02
+    ],
+    [
+     1.1
+    ],
+    [
+     1.03
+    ]
+   ],
+   "count_redis: uv run count.py 100": [
+    [
+     0.19
+    ],
+    [
+     0.25
+    ],
+    [
+     0.24
+    ]
+   ],
+   "count_conn: uv run count.py 100": [
+    [
+     0.97
+    ],
+    [
+     1.06
+    ],
+    [
+     1.02
+    ]
+   ]
+  },
+  "race_early": [
+   0,
+   0,
+   0
+  ],
+  "race_early_slow": [
+   5,
+   5,
+   5
+  ],
+  "race_swapped": [
+   5,
+   5,
+   5
+  ],
+  "race_end_slow": [
+   0,
+   0,
+   0
+  ],
+  "order": {
+   "right": [
+    "clear_menus 시작",
+    "get_conn 시작",
+    "get_conn 저장",
+    "clear_menus 지움"
+   ],
+   "swapped": [
+    "get_conn 시작",
+    "clear_menus 시작",
+    "clear_menus 지움",
+    "get_conn 저장"
+   ]
+  },
+  "retry_default": [
+   7.85329,
+   9.425809,
+   7.934967,
+   9.107592,
+   8.331075
+  ],
+  "retry_none": [
+   0.03991,
+   0.013335,
+   0.012759,
+   0.013788,
+   0.011158
+  ],
+  "retries": 10,
+  "two_login": "5",
+  "db0_after_tests": "me"
+ }
+}
