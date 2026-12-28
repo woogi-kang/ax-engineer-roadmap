@@ -4,6 +4,10 @@
 
 <!-- curriculum:top -->
 
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/201-cloud-agents/cloud-agents-slides.html) · [PDF 받기](https://axroadmap.com/decks/201-cloud-agents/cloud-agents-slides.pdf) | [AWS와 GCP 9강 · 모델 빌려 쓰기](../200-cloud-models) | [AWS와 GCP 11강 · 에이전트에게 클라우드 맡기기](../202-cloud-agent-ops) |
+
 <!-- /curriculum:top -->
 
 > 실습은 로컬 모델과 Docker로 해요. 클라우드에 진짜로 올리는 것은 계정이 있는 사람의 선택이에요.
@@ -213,5 +217,7 @@ python3 tools/gen.py slides
 ---
 
 <!-- curriculum:nav -->
+
+[← 이전: AWS와 GCP 9강 · 모델 빌려 쓰기](../200-cloud-models) · [커리큘럼](../README.md) · [다음: AWS와 GCP 11강 · 에이전트에게 클라우드 맡기기 →](../202-cloud-agent-ops)
 
 <!-- /curriculum:nav -->

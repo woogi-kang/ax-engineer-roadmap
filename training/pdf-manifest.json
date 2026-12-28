@@ -592,5 +592,41 @@
   },
   "205-fastapi-concurrency/fastapi-concurrency-slides.pdf": {
     "htmlSha256": "3e5482d3621c087127f53c64c27185516ec827d4059130d6e5dbfed1a632148e"
+  },
+  "192-cloud-intro/cloud-intro-slides.pdf": {
+    "htmlSha256": "b7d1993e10af9d28e628e0ba720a85d1f52b1f8f631818f03ad0a77a0413fcd3"
+  },
+  "193-cloud-billing/cloud-billing-slides.pdf": {
+    "htmlSha256": "9b42b5237ca7b51a0630d02bef846910f617613c7447eb816ca4e5b1d47a8e9b"
+  },
+  "194-cloud-vm/cloud-vm-slides.pdf": {
+    "htmlSha256": "42fb0c437fb17328a1d27acaf54cfdd13fa977f1035c20d6544e2f192d835fea"
+  },
+  "195-cloud-ssh/cloud-ssh-slides.pdf": {
+    "htmlSha256": "18d7d628b3804bbde0590225484eaa74ca0a5df0a51c6319a68e293f9d6fcfde"
+  },
+  "196-cloud-dockerfile/cloud-dockerfile-slides.pdf": {
+    "htmlSha256": "b560390580aa0e45cf16db601e35ad5fe923c9734736e4daed5804cfb055dd9f"
+  },
+  "197-cloud-deploy/cloud-deploy-slides.pdf": {
+    "htmlSha256": "e850f139d759e2d0b142236d4667e495261ea6597707271e2620567bd92364a9"
+  },
+  "198-cloud-storage-db/cloud-storage-db-slides.pdf": {
+    "htmlSha256": "495d920ef3cb02c3751ed35eade912c4a74ea8040780ec11259262a8d9dee6be"
+  },
+  "199-cloud-iam-secrets/cloud-iam-secrets-slides.pdf": {
+    "htmlSha256": "58347d5b04b3fb746696ee54bd773fa7b31cc9ccfe678da881163c13d6b23b28"
+  },
+  "200-cloud-models/cloud-models-slides.pdf": {
+    "htmlSha256": "2337655593e8b95da49a4de131ed35865aebe6db3d1ec3c3521be3ae8ac2a4ac"
+  },
+  "201-cloud-agents/cloud-agents-slides.pdf": {
+    "htmlSha256": "d64765e9372117d8292ade52d8b52c464fea7637b6e0b6f63b370f2454c3da37"
+  },
+  "202-cloud-agent-ops/cloud-agent-ops-slides.pdf": {
+    "htmlSha256": "e675229dcbf4bd0a9f5202b6833f835241812b90dcbc45fee87c6ce227b283d7"
+  },
+  "203-cloud-choose/cloud-choose-slides.pdf": {
+    "htmlSha256": "276c1f9e028a833202c1e00691fe8c2041526a013f5bb1fabb3bc0d00ca241fa"
   }
 }

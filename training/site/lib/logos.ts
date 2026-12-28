@@ -1,5 +1,5 @@
 // 챕터마다 다루는 도구의 로고를 정해요. 브라우저 쪽 컴포넌트도 쓰니 node 모듈을 쓰지 않아요.
-// assets/logos/ 원본은 devicon(MIT), uv는 Simple Icons(CC0), 데이터베이스는 Lucide(ISC)예요.
+// assets/logos/ 원본은 devicon(MIT), uv는 Simple Icons(CC0), 데이터베이스와 클라우드는 Lucide(ISC)예요.
 // scripts/copy-assets.mjs에서 HTML5, React, Next.js, Supabase, Firebase, FastAPI 로고도 Simple Icons로 만들어요.
 // 도구를 가리키는 데만 쓰고 모양과 색을 바꾸지 않아요(이용 안내에 적어 둬요).
 
@@ -35,6 +35,7 @@ export const LOGOS = {
   firebase: { title: "Firebase", file: "firebase" },
   fastapi: { title: "FastAPI", file: "fastapi" },
   claude: { title: "Claude Code", file: "claude" },
+  cloud: { title: "클라우드", file: "cloud" },
 } as const;
 export type LogoKey = keyof typeof LOGOS;
 export const logoSrc = (k: LogoKey) => `/img/logos/${LOGOS[k].file}.svg`;
@@ -99,6 +100,7 @@ const BY_TRACK: Record<TrackName, LogoKey> = {
   Firebase: "firebase",
   FastAPI: "fastapi",
   AI: "python",
+  클라우드: "cloud",
 };
 
 /** 챕터의 로고(대표 하나, 있으면 둘째) */

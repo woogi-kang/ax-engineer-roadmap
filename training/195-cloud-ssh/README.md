@@ -4,6 +4,10 @@
 
 <!-- curriculum:top -->
 
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/195-cloud-ssh/cloud-ssh-slides.html) · [PDF 받기](https://axroadmap.com/decks/195-cloud-ssh/cloud-ssh-slides.pdf) | [AWS와 GCP 3강 · 가상 컴퓨터 빌리기](../194-cloud-vm) | [AWS와 GCP 5강 · 앱을 이미지로 묶기](../196-cloud-dockerfile) |
+
 <!-- /curriculum:top -->
 
 > 출력 칸은 OpenSSH 9.6 클라이언트와 `linuxserver/openssh-server` 컨테이너로 실제로 받은 결과예요. 지문, 키, 컨테이너 이름은 켤 때마다 달라서 여러분 화면과 달라요.
@@ -366,5 +370,7 @@ node ../tools/build_player.js slides cloud-ssh-slides.html
 ---
 
 <!-- curriculum:nav -->
+
+[← 이전: AWS와 GCP 3강 · 가상 컴퓨터 빌리기](../194-cloud-vm) · [커리큘럼](../README.md) · [다음: AWS와 GCP 5강 · 앱을 이미지로 묶기 →](../196-cloud-dockerfile)
 
 <!-- /curriculum:nav -->

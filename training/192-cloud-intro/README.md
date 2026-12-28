@@ -4,6 +4,10 @@
 
 <!-- curriculum:top -->
 
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/192-cloud-intro/cloud-intro-slides.html) · [PDF 받기](https://axroadmap.com/decks/192-cloud-intro/cloud-intro-slides.pdf) | [LLM 운영 5강 · 버전과 배포](../174-versioning-deploy) | [AWS와 GCP 2강 · 계정과 요금 사고 막기](../193-cloud-billing) |
+
 <!-- /curriculum:top -->
 
 ## 학습 목표
@@ -156,5 +160,7 @@ Azure도 같은 일을 해요. 컴퓨터는 Virtual Machines, 컨테이너는 Co
 ---
 
 <!-- curriculum:nav -->
+
+[← 이전: LLM 운영 5강 · 버전과 배포](../174-versioning-deploy) · [커리큘럼](../README.md) · [다음: AWS와 GCP 2강 · 계정과 요금 사고 막기 →](../193-cloud-billing)
 
 <!-- /curriculum:nav -->

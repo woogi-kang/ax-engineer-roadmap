@@ -4,6 +4,10 @@
 
 <!-- curriculum:top -->
 
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/194-cloud-vm/cloud-vm-slides.html) · [PDF 받기](https://axroadmap.com/decks/194-cloud-vm/cloud-vm-slides.pdf) | [AWS와 GCP 2강 · 계정과 요금 사고 막기](../193-cloud-billing) | [AWS와 GCP 4강 · SSH로 서버에 들어가기](../195-cloud-ssh) |
+
 <!-- /curriculum:top -->
 
 > 흉내 AWS(Moto)는 진짜 `aws` 명령에 진짜와 같은 모양으로 답하지만, 컴퓨터를 실제로 켜지는 않아요. 그래서 이 강의에서 만든 서버에는 접속할 수 없어요. 접속은 4강에서 해요.
@@ -290,5 +294,7 @@ python3 tools/gen.py slides
 ---
 
 <!-- curriculum:nav -->
+
+[← 이전: AWS와 GCP 2강 · 계정과 요금 사고 막기](../193-cloud-billing) · [커리큘럼](../README.md) · [다음: AWS와 GCP 4강 · SSH로 서버에 들어가기 →](../195-cloud-ssh)
 
 <!-- /curriculum:nav -->

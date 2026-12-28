@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/174-versioning-deploy/versioning-deploy-slides.html) · [PDF 받기](https://axroadmap.com/decks/174-versioning-deploy/versioning-deploy-slides.pdf) | [LLM 운영 4강 · 가드레일과 보안](../173-guardrails) | 준비 중 |
+| [브라우저로 열기](https://axroadmap.com/decks/174-versioning-deploy/versioning-deploy-slides.html) · [PDF 받기](https://axroadmap.com/decks/174-versioning-deploy/versioning-deploy-slides.pdf) | [LLM 운영 4강 · 가드레일과 보안](../173-guardrails) | [AWS와 GCP 1강 · 클라우드는 무엇을 빌려주나요](../192-cloud-intro) |
 
 <!-- /curriculum:top -->
 
@@ -365,6 +365,6 @@ node ../tools/export.js slides versioning-deploy-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: LLM 운영 4강 · 가드레일과 보안](../173-guardrails) · [커리큘럼](../README.md)
+[← 이전: LLM 운영 4강 · 가드레일과 보안](../173-guardrails) · [커리큘럼](../README.md) · [다음: AWS와 GCP 1강 · 클라우드는 무엇을 빌려주나요 →](../192-cloud-intro)
 
 <!-- /curriculum:nav -->

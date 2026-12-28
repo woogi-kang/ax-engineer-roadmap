@@ -4,6 +4,10 @@
 
 <!-- curriculum:top -->
 
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/202-cloud-agent-ops/cloud-agent-ops-slides.html) · [PDF 받기](https://axroadmap.com/decks/202-cloud-agent-ops/cloud-agent-ops-slides.pdf) | [AWS와 GCP 10강 · 에이전트를 클라우드에 올리기](../201-cloud-agents) | [AWS와 GCP 12강 · 어느 클라우드를 고를까요](../203-cloud-choose) |
+
 <!-- /curriculum:top -->
 
 ## 학습 목표
@@ -275,5 +279,7 @@ bash tools/demo.sh
 ---
 
 <!-- curriculum:nav -->
+
+[← 이전: AWS와 GCP 10강 · 에이전트를 클라우드에 올리기](../201-cloud-agents) · [커리큘럼](../README.md) · [다음: AWS와 GCP 12강 · 어느 클라우드를 고를까요 →](../203-cloud-choose)
 
 <!-- /curriculum:nav -->

@@ -192,6 +192,18 @@
     "190-fastapi-testing": "2026-12-23",
     "191-fastapi-auth": "2026-12-23",
     "204-fastapi-orm": "2026-12-28",
-    "205-fastapi-concurrency": "2026-12-28"
+    "205-fastapi-concurrency": "2026-12-28",
+    "192-cloud-intro": "2026-12-28",
+    "193-cloud-billing": "2026-12-28",
+    "194-cloud-vm": "2026-12-28",
+    "195-cloud-ssh": "2026-12-28",
+    "196-cloud-dockerfile": "2026-12-28",
+    "197-cloud-deploy": "2026-12-28",
+    "198-cloud-storage-db": "2026-12-28",
+    "199-cloud-iam-secrets": "2026-12-28",
+    "200-cloud-models": "2026-12-28",
+    "201-cloud-agents": "2026-12-28",
+    "202-cloud-agent-ops": "2026-12-28",
+    "203-cloud-choose": "2026-12-28"
   }
 }

@@ -4,6 +4,10 @@
 
 <!-- curriculum:top -->
 
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/197-cloud-deploy/cloud-deploy-slides.html) · [PDF 받기](https://axroadmap.com/decks/197-cloud-deploy/cloud-deploy-slides.pdf) | [AWS와 GCP 5강 · 앱을 이미지로 묶기](../196-cloud-dockerfile) | [AWS와 GCP 7강 · 파일과 데이터베이스 맡기기](../198-cloud-storage-db) |
+
 <!-- /curriculum:top -->
 
 > 실습은 내 컴퓨터의 Docker로 배포 환경과 비슷한 조건을 만들어요. 진짜 배포 명령은 읽기만 하고, 계정이 있으면 선택으로 해 봐요.
@@ -245,5 +249,7 @@ bash tools/demo.sh
 ---
 
 <!-- curriculum:nav -->
+
+[← 이전: AWS와 GCP 5강 · 앱을 이미지로 묶기](../196-cloud-dockerfile) · [커리큘럼](../README.md) · [다음: AWS와 GCP 7강 · 파일과 데이터베이스 맡기기 →](../198-cloud-storage-db)
 
 <!-- /curriculum:nav -->

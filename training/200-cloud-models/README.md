@@ -4,6 +4,10 @@
 
 <!-- curriculum:top -->
 
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/200-cloud-models/cloud-models-slides.html) · [PDF 받기](https://axroadmap.com/decks/200-cloud-models/cloud-models-slides.pdf) | [AWS와 GCP 8강 · 권한과 비밀 값](../199-cloud-iam-secrets) | [AWS와 GCP 10강 · 에이전트를 클라우드에 올리기](../201-cloud-agents) |
+
 <!-- /curriculum:top -->
 
 > 기본 실습은 로컬 모델로 해요. Bedrock과 Gemini platform을 실제로 부르는 것은 계정이 있는 사람의 선택이에요. Anthropic API 키는 쓰지 않아요.
@@ -247,5 +251,7 @@ python3 tools/gen.py slides
 ---
 
 <!-- curriculum:nav -->
+
+[← 이전: AWS와 GCP 8강 · 권한과 비밀 값](../199-cloud-iam-secrets) · [커리큘럼](../README.md) · [다음: AWS와 GCP 10강 · 에이전트를 클라우드에 올리기 →](../201-cloud-agents)
 
 <!-- /curriculum:nav -->

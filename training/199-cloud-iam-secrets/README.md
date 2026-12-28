@@ -4,6 +4,10 @@
 
 <!-- curriculum:top -->
 
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/199-cloud-iam-secrets/cloud-iam-secrets-slides.html) · [PDF 받기](https://axroadmap.com/decks/199-cloud-iam-secrets/cloud-iam-secrets-slides.pdf) | [AWS와 GCP 7강 · 파일과 데이터베이스 맡기기](../198-cloud-storage-db) | [AWS와 GCP 9강 · 모델 빌려 쓰기](../200-cloud-models) |
+
 <!-- /curriculum:top -->
 
 > 출력 칸은 권한 검사를 켠 흉내 AWS(Moto)에서 받은 결과예요. 권한을 판단하는 순서는 진짜와 같지만, 몇 가지는 덜 꼼꼼해요. 다른 점은 본문에 적었어요.
@@ -299,5 +303,7 @@ bash tools/demo.sh
 ---
 
 <!-- curriculum:nav -->
+
+[← 이전: AWS와 GCP 7강 · 파일과 데이터베이스 맡기기](../198-cloud-storage-db) · [커리큘럼](../README.md) · [다음: AWS와 GCP 9강 · 모델 빌려 쓰기 →](../200-cloud-models)
 
 <!-- /curriculum:nav -->

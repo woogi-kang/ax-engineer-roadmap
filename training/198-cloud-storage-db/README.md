@@ -4,6 +4,10 @@
 
 <!-- curriculum:top -->
 
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/198-cloud-storage-db/cloud-storage-db-slides.html) · [PDF 받기](https://axroadmap.com/decks/198-cloud-storage-db/cloud-storage-db-slides.pdf) | [AWS와 GCP 6강 · 컨테이너로 배포하기](../197-cloud-deploy) | [AWS와 GCP 8강 · 권한과 비밀 값](../199-cloud-iam-secrets) |
+
 <!-- /curriculum:top -->
 
 > 출력 칸은 진짜 `aws`와 `gcloud` 명령을 흉내 서버(Moto, fake-gcs-server)에 보내 받은 결과예요. 데이터베이스는 PostgreSQL 18 컨테이너예요.
@@ -297,5 +301,7 @@ bash tools/demo_db.sh
 ---
 
 <!-- curriculum:nav -->
+
+[← 이전: AWS와 GCP 6강 · 컨테이너로 배포하기](../197-cloud-deploy) · [커리큘럼](../README.md) · [다음: AWS와 GCP 8강 · 권한과 비밀 값 →](../199-cloud-iam-secrets)
 
 <!-- /curriculum:nav -->

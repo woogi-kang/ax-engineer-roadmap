@@ -4,6 +4,10 @@
 
 <!-- curriculum:top -->
 
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/193-cloud-billing/cloud-billing-slides.html) · [PDF 받기](https://axroadmap.com/decks/193-cloud-billing/cloud-billing-slides.pdf) | [AWS와 GCP 1강 · 클라우드는 무엇을 빌려주나요](../192-cloud-intro) | [AWS와 GCP 3강 · 가상 컴퓨터 빌리기](../194-cloud-vm) |
+
 <!-- /curriculum:top -->
 
 > 이 과목의 기본 실습은 모두 계정과 카드 없이 해요. 계정은 선택 실습을 할 때만 만들어요. 계정을 만드는 것도, 카드를 등록하는 것도 여러분이 직접 정해요.
@@ -178,5 +182,7 @@ python3 tools/gen.py slides
 ---
 
 <!-- curriculum:nav -->
+
+[← 이전: AWS와 GCP 1강 · 클라우드는 무엇을 빌려주나요](../192-cloud-intro) · [커리큘럼](../README.md) · [다음: AWS와 GCP 3강 · 가상 컴퓨터 빌리기 →](../194-cloud-vm)
 
 <!-- /curriculum:nav -->

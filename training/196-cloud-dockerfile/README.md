@@ -4,6 +4,10 @@
 
 <!-- curriculum:top -->
 
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/196-cloud-dockerfile/cloud-dockerfile-slides.html) · [PDF 받기](https://axroadmap.com/decks/196-cloud-dockerfile/cloud-dockerfile-slides.pdf) | [AWS와 GCP 4강 · SSH로 서버에 들어가기](../195-cloud-ssh) | [AWS와 GCP 6강 · 컨테이너로 배포하기](../197-cloud-deploy) |
+
 <!-- /curriculum:top -->
 
 > 출력 칸은 Docker 29.10.2로 실제로 받은 결과예요. 이미지 ID, 걸린 시간, 크기는 컴퓨터마다 달라요.
@@ -394,5 +398,7 @@ node ../tools/build_player.js slides cloud-dockerfile-slides.html
 ---
 
 <!-- curriculum:nav -->
+
+[← 이전: AWS와 GCP 4강 · SSH로 서버에 들어가기](../195-cloud-ssh) · [커리큘럼](../README.md) · [다음: AWS와 GCP 6강 · 컨테이너로 배포하기 →](../197-cloud-deploy)
 
 <!-- /curriculum:nav -->
