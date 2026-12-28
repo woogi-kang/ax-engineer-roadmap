@@ -1,0 +1,89 @@
+{
+ "v": 1,
+ "kind": "python",
+ "source": "파이썬 3.13으로 실행한 출력. 코드는 이 강의의 src/decide.py와 src/test_decide.py를 딕셔너리로 줄여 옮겼고, 주문과 한 주 기록은 실습용으로 지은 값이에요. 모델은 부르지 않아요",
+ "cells": [
+  {
+   "id": "r2a",
+   "chain": "r2a",
+   "code": "def over(total):\n    return \"사람\" if total > 30 else \"접수\"   # 30개가 넘으면\n\ndef from_30(total):\n    return \"사람\" if total >= 30 else \"접수\"  # 30개부터\n\nfor total in [10, 29, 30, 31, 60]:  # 다른 숫자도 넣어 봐요\n    a, b = over(total), from_30(total)\n    mark = \"\" if a == b else \"  <- 갈려요\"\n    print(f\"{total}개  {a}  {b}{mark}\")",
+   "expect": [
+    "10개  접수  접수",
+    "29개  접수  접수",
+    "30개  접수  사람  <- 갈려요",
+    "31개  사람  사람",
+    "60개  사람  사람"
+   ],
+   "page": 6,
+   "title": "30개에서만 갈리는 두 문장을 견줘요",
+   "part": "2. 조건 쓰기"
+  },
+  {
+   "id": "r3a",
+   "chain": "r3a",
+   "code": "def make(menu=\"라떼\", qty=10, day=\"14일\", time=\"오후 2시\", way=\"찾으러 감\"):\n    \"\"\"빠진 것이 없는 주문이에요. 시험할 칸만 바꿔서 불러요.\"\"\"\n    return {\"menu\": menu, \"qty\": qty, \"day\": day, \"time\": time, \"way\": way}\n\nbase = make()\norders = [make(qty=31), make(day=\"없음\", time=\"없음\"), make(menu=\"딸기 케이크\", qty=1, day=\"11일\")]\n\nfor order in orders:\n    changed = {name: value for name, value in order.items() if value != base[name]}\n    print(changed)",
+   "expect": [
+    "{'qty': 31}",
+    "{'day': '없음', 'time': '없음'}",
+    "{'menu': '딸기 케이크', 'qty': 1, 'day': '11일'}"
+   ],
+   "page": 10,
+   "title": "make()로 시험할 칸만 바꾼 주문을 만들어요",
+   "part": "3. 테스트로 옮기기"
+  },
+  {
+   "id": "r3b",
+   "chain": "r3b",
+   "code": "LIMIT = 30\n\ndef decide(order):\n    lost = [name for name in [\"날짜\", \"시각\"] if order[name] == \"없음\"]\n    if lost:\n        return \"되묻기\"\n    if order[\"개수\"] >= LIMIT:\n        return \"사람\"\n    return \"접수\"\n\ndef make(qty=10, day=\"14일\", time=\"오후 2시\"):\n    return {\"개수\": qty, \"날짜\": day, \"시각\": time}\n\nchecks = [  # 매니저가 정한 답이에요. 여기는 고치지 않아요\n    (make(qty=29), \"접수\"),\n    (make(qty=30), \"접수\"),\n    (make(qty=31), \"사람\"),\n    (make(qty=40, time=\"없음\"), \"사람\"),\n    (make(day=\"없음\", time=\"없음\"), \"되묻기\"),\n]\nfailed = 0\nfor order, want in checks:\n    got = decide(order)\n    if got != want:\n        failed += 1\n        print(f\"실패: {order} 코드 {got}, 조건 {want}\")\nprint(f\"{failed} failed, {len(checks) - failed} passed\")",
+   "expect": [
+    "0 failed, 5 passed"
+   ],
+   "page": 14,
+   "title": "두 군데를 고쳐 다섯 번 모두 통과시켜요",
+   "part": "3. 테스트로 옮기기",
+   "diff": "고쳐 보는 칸이에요. 지금은 두 번 실패해요. `checks`는 그대로 두고 `decide()`의 순서와 부호를 고쳐 `0 failed, 5 passed`가 나오게 해 보세요."
+  },
+  {
+   "id": "r3c",
+   "chain": "r3c",
+   "code": "def decide(total):\n    return \"사람\" if total >= 30 else \"접수\"  # 일부러 틀리게 둔 코드예요. 고치지 않아요\n\nchecks = [(29, \"접수\"), (31, \"사람\")]  # 여기에 하나를 더해요\n\nfailed = 0\nfor total, want in checks:\n    got = decide(total)\n    if got != want:\n        failed += 1\n        print(f\"{total}개: 코드 {got}, 조건 {want}\")\nprint(f\"{failed} failed, {len(checks) - failed} passed\")",
+   "expect": [
+    "30개: 코드 사람, 조건 접수",
+    "1 failed, 2 passed"
+   ],
+   "page": 16,
+   "title": "고장 난 코드를 잡는 값을 더해요",
+   "part": "3. 테스트로 옮기기",
+   "diff": "고쳐 보는 칸이에요. 코드가 틀렸는데 지금은 `0 failed`예요. `checks`에 값과 매니저의 답을 하나 더해 `1 failed`가 나오게 해 보세요. 29와 31 사이에 넣어요."
+  },
+  {
+   "id": "r4a",
+   "chain": "r4a",
+   "code": "# 한 주에 들어온 글 열 개. 초안이 없으면 None, 있으면 매니저가 어떻게 썼는지예요\nweek = [\"그대로\", \"그대로\", \"고침\", None, \"그대로\", None, \"그대로\", \"고침\", None, \"그대로\"]\n\ndrafts = [w for w in week if w is not None]\nsame = week.count(\"그대로\")\n\nprint(f\"그대로 쓴 초안 {same}개\")\nprint(f\"초안 전체로 나누면 {same / len(week):.0%}\")  # 이 줄을 고쳐요\nprint(f\"들어온 글로 나누면 {same / len(week):.0%}\")",
+   "expect": [
+    "그대로 쓴 초안 5개",
+    "초안 전체로 나누면 71%",
+    "들어온 글로 나누면 50%"
+   ],
+   "page": 17,
+   "title": "분모를 바꿔 초안을 쓴 비율을 셈해요",
+   "part": "4. 실행 계약",
+   "diff": "고쳐 보는 칸이에요. 두 줄이 같은 값으로 나눠서 답이 똑같아요. 한 줄을 고쳐 초안 전체로 나눈 값이 71%로 나오게 해 보세요."
+  },
+  {
+   "id": "r5a",
+   "chain": "r5a",
+   "code": "from datetime import date\n\nTODAY = date(2026, 3, 10)\n\ndef missing(day, time):\n    lost = []\n    if day is None:  # 이 줄을 고쳐요\n        lost.append(\"날짜\")\n    if time == \"없음\":\n        lost.append(\"시각\")\n    return lost\n\norders = [(date(2026, 3, 14), \"오후 2시\"), (date(2026, 3, 10), \"오후 5시\"),\n          (date(2026, 3, 5), \"오후 2시\"), (None, \"없음\")]\nfor day, time in orders:\n    lost = missing(day, time)\n    print(day, \"되묻기 \" + \", \".join(lost) if lost else \"접수\")",
+   "expect": [
+    "2026-03-14 접수",
+    "2026-03-10 접수",
+    "2026-03-05 되묻기 날짜",
+    "None 되묻기 날짜, 시각"
+   ],
+   "page": 21,
+   "title": "지난 날짜를 되묻게 고쳐요",
+   "part": "5. 실제 상황",
+   "diff": "고쳐 보는 칸이에요. 지금은 3월 5일도 접수해요. 한 줄을 고쳐 지난 날짜도 되묻게 해 보세요. 오늘(3월 10일)은 접수여야 해요. 되묻기가 맞는지는 사장님께 확인할 일이라, 여기서는 그렇다고 치고 해요."
+  }
+ ]
+}
