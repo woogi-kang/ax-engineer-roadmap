@@ -59,7 +59,7 @@
 
 ## 실습
 
-[start](./start)의 앱은 FastAPI 13강 끝의 카페 API예요. 새 폴더에 옮기고 `.env`를 만들어요. FastAPI 과목에서 쓰던 `.env`를 복사해도 돼요.
+[start](./start)의 앱은 FastAPI 13강 끝의 카페 API예요. 새 폴더에 옮기고 `.env`를 만들어요. FastAPI 과목에서 쓰던 `.env`를 복사해도 돼요. 19강까지 마친 코드로 해도 같은 Dockerfile과 compose로 켜져요. 이 강의에는 Redis가 없어서 기록에 Redis 경고가 남고, Redis를 쓰는 기능만 안 돼요.
 
 ```bash
 mkdir -p ~/practice && cp -r start ~/practice/cafe-api
@@ -380,7 +380,7 @@ docker compose down
 <details>
 <summary>파일 구조와 다시 만드는 법</summary>
 
-- `start/`는 FastAPI 13강 끝 코드(`131-fastapi-first/tools/cafe-api-steps/s191`)이고, `project/`는 이 강의의 끝 모습이에요.
+- `start/`는 FastAPI 13강 끝 코드(`131-fastapi-first/tools/cafe-api-steps/s191`)이고, `project/`는 이 강의의 끝 모습이에요. FastAPI 19강 끝 코드(`s209`)도 같은 Dockerfile과 compose로 켜서 `/`, `/menus`, `/health`가 200으로 답하는 것을 확인했어요(2026-12-28).
 - `python3 tools/demo.py`가 1~6절의 출력을 `tools/out/196-NN.txt`에 다시 받아요. 1분쯤 걸리고, 만든 이미지와 컨테이너는 지워요. README의 빌드 화면은 줄 끝의 빈칸을 줄이고 필요한 줄만 옮겼어요.
 - 2026-12-28 클라우드 작업 컴퓨터(linux/amd64)에서 받았어요. Docker 29.10.2, Compose 5.8.1, 이미지 안 uv 0.14.0이에요. `linux/arm64`와 `--platform` 빌드는 여기서 돌려 보지 않았어요. 강사 Mac에서 확인해요.
 - 7절은 Claude Code 2.1.358과 `qwen3-4b-32k`로 이 폴더의 `start/`를 두고 세 번 받았어요. 규칙 없이 부탁한 시험은 작은 연습 앱으로 한 번 했어요. 옮긴 결과는 `tools/out/196-15`, `196-16`에, 에이전트의 답까지 담은 기록은 이름 끝에 `-runs`가 붙은 파일에 있어요.
