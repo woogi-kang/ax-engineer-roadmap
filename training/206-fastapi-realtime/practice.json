@@ -1,0 +1,269 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "206-fastapi-realtime/tools/practice.py. 출력은 tools/demo.py가 Linux에서 FastAPI 서버에 실제로 보낸 결과예요. 토큰은 손님_토큰으로 바꿔 적었어요.",
+ "cells": [
+  {
+   "id": "still",
+   "page": 3,
+   "part": "새 주문이 와도 화면은 그대로예요",
+   "title": "주문 앞뒤로 목록 읽어 보기",
+   "steps": [
+    {
+     "cmd": "curl localhost:8000/orders -H \"Authorization: Bearer $BOSS\"",
+     "out": [
+      "[]"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "처음에는 비어 있어요."
+    },
+    {
+     "cmd": "curl -X POST localhost:8000/orders -H \"Authorization: Bearer $TOKEN\" -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}'",
+     "out": [
+      "{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "손님이 주문했어요. 화면은 아직 몰라요."
+    },
+    {
+     "cmd": "curl localhost:8000/orders -H \"Authorization: Bearer $BOSS\"",
+     "out": [
+      "[{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}]"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "다시 물어야 보여요."
+    }
+   ]
+  },
+  {
+   "id": "tick",
+   "page": 6,
+   "part": "서버가 계속 보내게 하기",
+   "title": "1초마다 한 줄씩 받기",
+   "steps": [
+    {
+     "cmd": "curl -N localhost:8000/tick",
+     "out": [
+      "data: {\"number\": 1}",
+      "",
+      "data: {\"number\": 2}",
+      "",
+      "data: {\"number\": 3}"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "실제로는 1초 간격으로 한 줄씩 와요."
+    },
+    {
+     "cmd": "curl -i -N localhost:8000/tick",
+     "out": [
+      "HTTP/1.1 200 OK",
+      "date: Mon, 28 Dec 2026 07:18:55 GMT",
+      "server: uvicorn",
+      "content-type: text/event-stream; charset=utf-8",
+      "cache-control: no-cache",
+      "x-accel-buffering: no",
+      "transfer-encoding: chunked",
+      "",
+      "data: {\"number\": 1}",
+      "",
+      "data: {\"number\": 2}",
+      "",
+      "data: {\"number\": 3}"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "content-type이 text/event-stream이에요."
+    }
+   ]
+  },
+  {
+   "id": "kitchen",
+   "page": 9,
+   "part": "서버가 계속 보내게 하기",
+   "title": "이어 둔 주방에 새 주문 받기",
+   "steps": [
+    {
+     "cmd": "curl -N localhost:8000/kitchen/orders -H \"Authorization: Bearer $BOSS\"",
+     "out": [
+      "data: {\"id\": 2, \"menuId\": 1, \"qty\": 2, \"status\": \"\\uc811\\uc218\"}",
+      "id: 2"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "이어 둔 채 다른 터미널에서 주문했어요. \\uc811\\uc218는 접수예요."
+    },
+    {
+     "cmd": "curl -X POST localhost:8000/orders -H \"Authorization: Bearer $TOKEN\" -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}'",
+     "out": [
+      "{\"id\":2,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "그 주문을 넣은 손님의 터미널이에요."
+    }
+   ]
+  },
+  {
+   "id": "patch",
+   "page": 14,
+   "part": "주방 화면 붙이기",
+   "title": "상태 바꾸기: 200, 422, 403",
+   "steps": [
+    {
+     "cmd": "curl -X PATCH localhost:8000/orders/2 -H \"Authorization: Bearer $BOSS\" -H \"Content-Type: application/json\" -d '{\"status\": \"완료\"}'",
+     "out": [
+      "{\"id\":2,\"menuId\":1,\"qty\":2,\"status\":\"완료\"}"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "사장님이 완료로 바꿨어요."
+    },
+    {
+     "cmd": "curl -X PATCH localhost:8000/orders/2 -H \"Authorization: Bearer $BOSS\" -H \"Content-Type: application/json\" -d '{\"status\": \"다 됨\"}'",
+     "out": [
+      "{\"detail\":[{\"type\":\"literal_error\",\"loc\":[\"body\",\"status\"],\"msg\":\"Input should be '접수' or '완료'\",\"input\":\"다 됨\",\"ctx\":{\"expected\":\"'접수' or '완료'\"}}]}"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "적어 두지 않은 글자는 422예요."
+    },
+    {
+     "cmd": "curl -X PATCH localhost:8000/orders/2 -H \"Authorization: Bearer $TOKEN\" -H \"Content-Type: application/json\" -d '{\"status\": \"완료\"}'",
+     "out": [
+      "{\"detail\":\"사장님만 할 수 있어요\"}"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "손님은 403이에요."
+    }
+   ]
+  },
+  {
+   "id": "resume",
+   "page": 15,
+   "part": "주방 화면 붙이기",
+   "title": "마지막 번호부터 이어 받기",
+   "steps": [
+    {
+     "cmd": "curl -N localhost:8000/kitchen/orders -H \"Authorization: Bearer $BOSS\"",
+     "out": [
+      "data: {\"id\": 3, \"menuId\": 1, \"qty\": 2, \"status\": \"\\uc811\\uc218\"}",
+      "id: 3",
+      "",
+      "data: {\"id\": 4, \"menuId\": 3, \"qty\": 1, \"status\": \"\\uc811\\uc218\"}",
+      "id: 4",
+      "",
+      "data: {\"id\": 5, \"menuId\": 4, \"qty\": 1, \"status\": \"\\uc811\\uc218\"}",
+      "id: 5"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "번호가 없으면 모두 와요."
+    },
+    {
+     "cmd": "curl -N localhost:8000/kitchen/orders -H \"Authorization: Bearer $BOSS\" -H \"Last-Event-ID: 3\"",
+     "out": [
+      "data: {\"id\": 4, \"menuId\": 3, \"qty\": 1, \"status\": \"\\uc811\\uc218\"}",
+      "id: 4",
+      "",
+      "data: {\"id\": 5, \"menuId\": 4, \"qty\": 1, \"status\": \"\\uc811\\uc218\"}",
+      "id: 5"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "그 번호 다음부터 와요."
+    }
+   ]
+  },
+  {
+   "id": "held",
+   "page": 17,
+   "part": "화면이 열려 있는 동안 생기는 일",
+   "title": "화면 20개와 데이터베이스 연결",
+   "steps": [
+    {
+     "cmd": "docker exec -it my-pg psql -U postgres -c \"SELECT state, count(*) FROM pg_stat_activity WHERE datname = 'shop_demo' GROUP BY state\"",
+     "out": [
+      "        state        | count",
+      "---------------------+-------",
+      " idle in transaction |    20",
+      "(1 row)"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "scope를 적기 전이에요."
+    },
+    {
+     "cmd": "docker exec -it my-pg psql -U postgres -c \"SELECT state, count(*) FROM pg_stat_activity WHERE datname = 'shop_demo' GROUP BY state\"",
+     "out": [
+      " state | count",
+      "-------+-------",
+      "(0 rows)"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "scope=\"function\"을 적은 뒤예요."
+    }
+   ]
+  },
+  {
+   "id": "closed",
+   "page": 27,
+   "part": "손님과 매장이 대화하기",
+   "title": "남의 방과 틀린 토큰",
+   "steps": [
+    {
+     "cmd": "uv run websockets ws://localhost:8000/chat/2",
+     "out": [
+      "Connected to ws://localhost:8000/chat/2.",
+      "> 손님_토큰",
+      "Connection closed: 1008 (policy violation) 내 대화방이 아니에요."
+     ],
+     "cwd": "~/cafe-api",
+     "note": "손님이 옆 번호의 방에 들어갔어요."
+    },
+    {
+     "cmd": "uv run websockets ws://localhost:8000/chat/1",
+     "out": [
+      "Connected to ws://localhost:8000/chat/1.",
+      "> 틀린 토큰",
+      "Connection closed: 1008 (policy violation) 다시 로그인해 주세요."
+     ],
+     "cwd": "~/cafe-api",
+     "note": "첫 말이 토큰이 아니었어요."
+    }
+   ]
+  },
+  {
+   "id": "inside",
+   "page": 29,
+   "part": "자주 나는 오류",
+   "title": "yield 함수 안에서 낸 401",
+   "steps": [
+    {
+     "cmd": "curl -i -N localhost:8000/kitchen/orders",
+     "out": [
+      "HTTP/1.1 200 OK",
+      "date: Mon, 28 Dec 2026 07:23:59 GMT",
+      "server: uvicorn",
+      "content-type: text/event-stream; charset=utf-8",
+      "cache-control: no-cache",
+      "x-accel-buffering: no",
+      "vary: Origin",
+      "transfer-encoding: chunked",
+      "",
+      "curl: (18) transfer closed with outstanding read data remaining"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "함수 안에서 401을 냈는데 200이 왔어요."
+    },
+    {
+     "cmd": "curl -i -N localhost:8000/kitchen/orders",
+     "out": [
+      "HTTP/1.1 401 Unauthorized",
+      "date: Mon, 28 Dec 2026 07:24:01 GMT",
+      "server: uvicorn",
+      "www-authenticate: Bearer",
+      "content-length: 30",
+      "content-type: application/json",
+      "vary: Origin",
+      "",
+      "{\"detail\":\"Not authenticated\"}"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "Depends(get_admin)으로 확인하면 401이에요."
+    }
+   ]
+  }
+ ]
+}

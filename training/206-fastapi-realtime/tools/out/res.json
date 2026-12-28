@@ -1,0 +1,856 @@
+{
+ "versions": {
+  "uv": "uv 0.14.0 (x86_64-unknown-linux-gnu)",
+  "python": "Python 3.15.3",
+  "curl": "curl 8.5.0 (x86_64-pc-linux-gnu) libcurl/8.5.0 OpenSSL/3.5.10 zlib/1.3 brotli/1.1.0 zstd/1.5.5 libidn2/2.3.7 libpsl/0.21.2 (+libidn2/2.3.7) libssh/0.10.6/openssl/zlib nghttp2/1.59.0 librtmp/2.3 OpenLDAP/2.6.10",
+  "server": "18.7 (Debian 18.7-1.pgdg13+5)",
+  "packages": {
+   "anyio": "4.16.0",
+   "fastapi": "0.168.3",
+   "psycopg": "3.3.10",
+   "pytest": "9.2.0",
+   "starlette": "1.11.2",
+   "uvicorn": "0.58.0",
+   "websockets": "17.4"
+  }
+ },
+ "scenes": {
+  "still": [
+   {
+    "cmd": "curl localhost:8000/orders -H \"Authorization: Bearer $BOSS\"",
+    "out": "[]",
+    "server": []
+   },
+   {
+    "cmd": "curl -X POST localhost:8000/orders -H \"Authorization: Bearer $TOKEN\" -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}'",
+    "out": "{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}",
+    "server": []
+   },
+   {
+    "cmd": "curl localhost:8000/orders -H \"Authorization: Bearer $BOSS\"",
+    "out": "[{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}]",
+    "server": []
+   }
+  ],
+  "poll": [
+   {
+    "cmd": "for i in {1..10}; do curl -s -o /dev/null localhost:8000/orders -H \"Authorization: Bearer $BOSS\"; sleep 1; done",
+    "out": "",
+    "server": [
+     " ▕  127.0.0.1:60758 - \"GET /orders HTTP/1.1\" 200",
+     " ▕  127.0.0.1:60760 - \"GET /orders HTTP/1.1\" 200",
+     " ▕  127.0.0.1:60770 - \"GET /orders HTTP/1.1\" 200",
+     " ▕  127.0.0.1:60786 - \"GET /orders HTTP/1.1\" 200",
+     " ▕  127.0.0.1:60788 - \"GET /orders HTTP/1.1\" 200",
+     " ▕  127.0.0.1:60796 - \"GET /orders HTTP/1.1\" 200",
+     " ▕  127.0.0.1:60800 - \"GET /orders HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43722 - \"GET /orders HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43724 - \"GET /orders HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43738 - \"GET /orders HTTP/1.1\" 200"
+    ]
+   }
+  ],
+  "tick": [
+   {
+    "cmd": "curl -N localhost:8000/tick",
+    "out": "data: {\"number\": 1}\n\ndata: {\"number\": 2}\n\ndata: {\"number\": 3}",
+    "server": []
+   },
+   {
+    "cmd": "curl -i -N localhost:8000/tick",
+    "out": "HTTP/1.1 200 OK\n\u001b[1mdate\u001b[0m: Mon, 28 Dec 2026 07:18:55 GMT\n\u001b[1mserver\u001b[0m: uvicorn\n\u001b[1mcontent-type\u001b[0m: text/event-stream; charset=utf-8\n\u001b[1mcache-control\u001b[0m: no-cache\n\u001b[1mx-accel-buffering\u001b[0m: no\n\u001b[1mtransfer-encoding\u001b[0m: chunked\n\ndata: {\"number\": 1}\n\ndata: {\"number\": 2}\n\ndata: {\"number\": 3}",
+    "server": []
+   }
+  ],
+  "kitchen_order": [
+   {
+    "cmd": "curl -X POST localhost:8000/orders -H \"Authorization: Bearer $TOKEN\" -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}'",
+    "out": "{\"id\":2,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}",
+    "server": []
+   }
+  ],
+  "kitchen": [
+   {
+    "cmd": "curl -N localhost:8000/kitchen/orders -H \"Authorization: Bearer $BOSS\"",
+    "out": "data: {\"id\": 2, \"menuId\": 1, \"qty\": 2, \"status\": \"\\uc811\\uc218\"}\nid: 2\n",
+    "server": []
+   }
+  ],
+  "no_token": [
+   {
+    "cmd": "curl -i localhost:8000/kitchen/orders",
+    "out": "HTTP/1.1 401 Unauthorized\n\u001b[1mdate\u001b[0m: Mon, 28 Dec 2026 07:19:06 GMT\n\u001b[1mserver\u001b[0m: uvicorn\n\u001b[1mwww-authenticate\u001b[0m: Bearer\n\u001b[1mcontent-length\u001b[0m: 30\n\u001b[1mcontent-type\u001b[0m: application/json\n\u001b[1mvary\u001b[0m: Origin\n\n{\"detail\":\"Not authenticated\"}",
+    "server": [
+     " ▕  127.0.0.1:36958 - \"GET /kitchen/orders HTTP/1.1\" 200",
+     " ▕  127.0.0.1:35804 - \"POST /orders HTTP/1.1\" 201",
+     " ▕  127.0.0.1:35820 - \"GET /kitchen/orders HTTP/1.1\" 401"
+    ]
+   }
+  ],
+  "guest_watch": [
+   {
+    "cmd": "curl -i localhost:8000/kitchen/orders -H \"Authorization: Bearer $TOKEN\"",
+    "out": "HTTP/1.1 403 Forbidden\n\u001b[1mdate\u001b[0m: Mon, 28 Dec 2026 07:19:07 GMT\n\u001b[1mserver\u001b[0m: uvicorn\n\u001b[1mcontent-length\u001b[0m: 43\n\u001b[1mcontent-type\u001b[0m: application/json\n\u001b[1mvary\u001b[0m: Origin\n\n{\"detail\":\"사장님만 할 수 있어요\"}",
+    "server": [
+     " ▕  127.0.0.1:35832 - \"GET /kitchen/orders HTTP/1.1\" 403"
+    ]
+   }
+  ],
+  "patch": [
+   {
+    "cmd": "curl -X PATCH localhost:8000/orders/2 -H \"Authorization: Bearer $BOSS\" -H \"Content-Type: application/json\" -d '{\"status\": \"완료\"}'",
+    "out": "{\"id\":2,\"menuId\":1,\"qty\":2,\"status\":\"완료\"}",
+    "server": [
+     " ▕  127.0.0.1:35836 - \"PATCH /orders/2 HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "cmd": "curl -X PATCH localhost:8000/orders/2 -H \"Authorization: Bearer $BOSS\" -H \"Content-Type: application/json\" -d '{\"status\": \"다 됨\"}'",
+    "out": "{\"detail\":[{\"type\":\"literal_error\",\"loc\":[\"body\",\"status\"],\"msg\":\"Input should be '접수' or '완료'\",\"input\":\"다 됨\",\"ctx\":{\"expected\":\"'접수' or '완료'\"}}]}",
+    "server": [
+     " ▕  127.0.0.1:35852 - \"PATCH /orders/2 HTTP/1.1\" 422"
+    ]
+   },
+   {
+    "cmd": "curl -X PATCH localhost:8000/orders/2 -H \"Authorization: Bearer $TOKEN\" -H \"Content-Type: application/json\" -d '{\"status\": \"완료\"}'",
+    "out": "{\"detail\":\"사장님만 할 수 있어요\"}",
+    "server": [
+     " ▕  127.0.0.1:35862 - \"PATCH /orders/2 HTTP/1.1\" 403"
+    ]
+   }
+  ],
+  "resume_orders": [
+   {
+    "cmd": "curl -X POST localhost:8000/orders -H \"Authorization: Bearer $TOKEN\" -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}'",
+    "out": "{\"id\":3,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}",
+    "server": []
+   },
+   {
+    "cmd": "curl -X POST localhost:8000/orders -H \"Authorization: Bearer $TOKEN\" -H \"Content-Type: application/json\" -d '{\"menuId\": 3}'",
+    "out": "{\"id\":4,\"menuId\":3,\"qty\":1,\"status\":\"접수\"}",
+    "server": []
+   },
+   {
+    "cmd": "curl -X POST localhost:8000/orders -H \"Authorization: Bearer $TOKEN\" -H \"Content-Type: application/json\" -d '{\"menuId\": 4}'",
+    "out": "{\"id\":5,\"menuId\":4,\"qty\":1,\"status\":\"접수\"}",
+    "server": []
+   }
+  ],
+  "resume_all": [
+   {
+    "cmd": "curl -N localhost:8000/kitchen/orders -H \"Authorization: Bearer $BOSS\"",
+    "out": "data: {\"id\": 3, \"menuId\": 1, \"qty\": 2, \"status\": \"\\uc811\\uc218\"}\nid: 3\n\ndata: {\"id\": 4, \"menuId\": 3, \"qty\": 1, \"status\": \"\\uc811\\uc218\"}\nid: 4\n\ndata: {\"id\": 5, \"menuId\": 4, \"qty\": 1, \"status\": \"\\uc811\\uc218\"}\nid: 5\n",
+    "server": []
+   }
+  ],
+  "resume_last": [
+   {
+    "cmd": "curl -N localhost:8000/kitchen/orders -H \"Authorization: Bearer $BOSS\" -H \"Last-Event-ID: 3\"",
+    "out": "data: {\"id\": 4, \"menuId\": 3, \"qty\": 1, \"status\": \"\\uc811\\uc218\"}\nid: 4\n\ndata: {\"id\": 5, \"menuId\": 4, \"qty\": 1, \"status\": \"\\uc811\\uc218\"}\nid: 5\n",
+    "server": []
+   }
+  ],
+  "held": [
+   {
+    "cmd": "docker exec -it my-pg psql -U postgres -c \"SELECT state, count(*) FROM pg_stat_activity WHERE datname = 'shop_demo' GROUP BY state\"",
+    "out": "        state        | count\n---------------------+-------\n idle in transaction |    20\n(1 row)",
+    "server": []
+   }
+  ],
+  "held100": [
+   {
+    "cmd": "docker exec -it my-pg psql -U postgres -c \"SELECT state, count(*) FROM pg_stat_activity WHERE datname = 'shop_demo' GROUP BY state\"",
+    "out": "        state        | count\n---------------------+-------\n idle in transaction |    76\n(1 row)",
+    "server": []
+   }
+  ],
+  "held100_log": [
+   {
+    "cmd": "uv run fastapi dev",
+    "out": "",
+    "server": [
+     "    | psycopg.OperationalError: connection failed: connection to server at \"127.0.0.1\", port 5432 failed: FATAL:  sorry, too many clients already",
+     "    | psycopg.OperationalError: connection failed: connection to server at \"127.0.0.1\", port 5432 failed: FATAL:  sorry, too many clients already",
+     "    | psycopg.OperationalError: connection failed: connection to server at \"127.0.0.1\", port 5432 failed: FATAL:  sorry, too many clients already"
+    ]
+   }
+  ],
+  "commit_before": [
+   {
+    "cmd": "curl -i -X POST localhost:8000/orders -H \"Authorization: Bearer $TOKEN\" -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}'",
+    "out": "HTTP/1.1 201 Created\n\u001b[1mdate\u001b[0m: Mon, 28 Dec 2026 07:19:51 GMT\n\u001b[1mserver\u001b[0m: uvicorn\n\u001b[1mcontent-length\u001b[0m: 45\n\u001b[1mcontent-type\u001b[0m: application/json\n\u001b[1mvary\u001b[0m: Origin\n\n{\"id\":6,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}",
+    "server": [
+     " ▕  127.0.0.1:57914 - \"POST /orders HTTP/1.1\" 201",
+     " ▕  Exception in ASGI application",
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/protocols/http/httptools_impl.py\", line 437, in run_asgi",
+     "    result = await app(  # type: ignore[func-returns-value]",
+     "             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "        self.scope, self.receive, self.send",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/middleware/proxy_headers.py\", line 63, in __call__",
+     "    return await self.app(scope, receive, send)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/applications.py\", line 1222, in __call__",
+     "    await super().__call__(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/applications.py\", line 96, in __call__",
+     "    await self.middleware_stack(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 186, in __call__",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 164, in __call__",
+     "    await self.app(scope, receive, _send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/telemetry/_asgi.py\", line 164, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/_body_limit.py\", line 80, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/cors.py\", line 91, in __call__",
+     "    await self.simple_response(scope, receive, send, request_headers=headers)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/cors.py\", line 149, in simple_response",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/exceptions.py\", line 63, in __call__",
+     "    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "    await app(scope, receive, sender)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/middleware/asyncexitstack.py\", line 18, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/routing.py\", line 697, in __call__",
+     "    await self.middleware_stack(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 2965, in app",
+     "    await route.handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1922, in handle",
+     "    await self.original_router.handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 3051, in handle",
+     "    await included_router._handle_selected(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1951, in _handle_selected",
+     "    await original_route.handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1379, in handle",
+     "    await effective_context.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 179, in app",
+     "    await wrap_app_handling_exceptions(app, request)(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "    await app(scope, receive, sender)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 161, in app",
+     "    async with AsyncExitStack() as request_stack:",
+     "               ~~~~~~~~~~~~~~^^",
+     "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/contextlib.py\", line 813, in __aexit__",
+     "    raise exc",
+     "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/contextlib.py\", line 796, in __aexit__",
+     "    cb_suppress = await cb(*exc_details)",
+     "                  ^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/contextlib.py\", line 283, in __aexit__",
+     "    await anext(self.gen)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/concurrency.py\", line 59, in contextmanager_in_threadpool",
+     "    await anyio.to_thread.run_sync(",
+     "        cm.__exit__, None, None, None, limiter=exit_limiter",
+     "    )",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/to_thread.py\", line 65, in run_sync",
+     "    return await get_async_backend().run_sync_in_worker_thread(",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py\", line 2779, in run_sync_in_worker_thread",
+     "    return await future",
+     "           ^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py\", line 1124, in run",
+     "    result = context.run(func, *args)",
+     "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/contextlib.py\", line 210, in __exit__",
+     "    next(self.gen)",
+     "    ~~~~^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/db.py\", line 16, in get_conn",
+     "    with connect() as conn:",
+     "         ~~~~~~~^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/psycopg/connection.py\", line 188, in __exit__",
+     "    self.commit()",
+     "    ~~~~~~~~~~~^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/psycopg/connection.py\", line 321, in commit",
+     "    self.wait(self._commit_gen())",
+     "    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/psycopg/connection.py\", line 506, in wait",
+     "    return waiting.wait(",
+     "           ~~~~~~~~~~~~^",
+     "        gen, self.pgconn.socket, interval=interval, timeout=timeout",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"psycopg_binary/_psycopg/waiting.pyx\", line 416, in psycopg_binary._psycopg.wait_c",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/psycopg/_connection_base.py\", line 581, in _commit_gen",
+     "    yield from self._exec_command(b\"COMMIT\")",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/psycopg/_connection_base.py\", line 476, in _exec_command",
+     "    raise e.error_from_result(result, encoding=self.pgconn._encoding)",
+     "psycopg.errors.RaiseException: 저장을 막았어요",
+     "CONTEXT:  PL/pgSQL function stop_save() line 1 at RAISE"
+    ]
+   },
+   {
+    "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo -c 'SELECT count(*) FROM orders'",
+    "out": " count\n-------\n     0\n(1 row)",
+    "server": []
+   }
+  ],
+  "commit_after": [
+   {
+    "cmd": "curl -i -X POST localhost:8000/orders -H \"Authorization: Bearer $TOKEN\" -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}'",
+    "out": "HTTP/1.1 500 Internal Server Error\n\u001b[1mdate\u001b[0m: Mon, 28 Dec 2026 07:19:56 GMT\n\u001b[1mserver\u001b[0m: uvicorn\n\u001b[1mcontent-length\u001b[0m: 21\n\u001b[1mcontent-type\u001b[0m: text/plain; charset=utf-8\n\nInternal Server Error",
+    "server": [
+     " ▕  127.0.0.1:57968 - \"POST /orders HTTP/1.1\" 500",
+     " ▕  Exception in ASGI application",
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/protocols/http/httptools_impl.py\", line 437, in run_asgi",
+     "    result = await app(  # type: ignore[func-returns-value]",
+     "             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "        self.scope, self.receive, self.send",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/middleware/proxy_headers.py\", line 63, in __call__",
+     "    return await self.app(scope, receive, send)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/applications.py\", line 1222, in __call__",
+     "    await super().__call__(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/applications.py\", line 96, in __call__",
+     "    await self.middleware_stack(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 186, in __call__",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 164, in __call__",
+     "    await self.app(scope, receive, _send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/telemetry/_asgi.py\", line 164, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/_body_limit.py\", line 80, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/cors.py\", line 91, in __call__",
+     "    await self.simple_response(scope, receive, send, request_headers=headers)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/cors.py\", line 149, in simple_response",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/exceptions.py\", line 63, in __call__",
+     "    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "    await app(scope, receive, sender)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/middleware/asyncexitstack.py\", line 18, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/routing.py\", line 697, in __call__",
+     "    await self.middleware_stack(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 2965, in app",
+     "    await route.handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1922, in handle",
+     "    await self.original_router.handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 3051, in handle",
+     "    await included_router._handle_selected(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1951, in _handle_selected",
+     "    await original_route.handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1379, in handle",
+     "    await effective_context.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 179, in app",
+     "    await wrap_app_handling_exceptions(app, request)(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "    await app(scope, receive, sender)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 163, in app",
+     "    async with AsyncExitStack() as function_stack:",
+     "               ~~~~~~~~~~~~~~^^",
+     "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/contextlib.py\", line 813, in __aexit__",
+     "    raise exc",
+     "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/contextlib.py\", line 796, in __aexit__",
+     "    cb_suppress = await cb(*exc_details)",
+     "                  ^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/contextlib.py\", line 283, in __aexit__",
+     "    await anext(self.gen)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/concurrency.py\", line 59, in contextmanager_in_threadpool",
+     "    await anyio.to_thread.run_sync(",
+     "        cm.__exit__, None, None, None, limiter=exit_limiter",
+     "    )",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/to_thread.py\", line 65, in run_sync",
+     "    return await get_async_backend().run_sync_in_worker_thread(",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py\", line 2779, in run_sync_in_worker_thread",
+     "    return await future",
+     "           ^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py\", line 1124, in run",
+     "    result = context.run(func, *args)",
+     "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/contextlib.py\", line 210, in __exit__",
+     "    next(self.gen)",
+     "    ~~~~^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/db.py\", line 16, in get_conn",
+     "    with connect() as conn:",
+     "         ~~~~~~~^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/psycopg/connection.py\", line 188, in __exit__",
+     "    self.commit()",
+     "    ~~~~~~~~~~~^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/psycopg/connection.py\", line 321, in commit",
+     "    self.wait(self._commit_gen())",
+     "    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/psycopg/connection.py\", line 506, in wait",
+     "    return waiting.wait(",
+     "           ~~~~~~~~~~~~^",
+     "        gen, self.pgconn.socket, interval=interval, timeout=timeout",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"psycopg_binary/_psycopg/waiting.pyx\", line 416, in psycopg_binary._psycopg.wait_c",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/psycopg/_connection_base.py\", line 581, in _commit_gen",
+     "    yield from self._exec_command(b\"COMMIT\")",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/psycopg/_connection_base.py\", line 476, in _exec_command",
+     "    raise e.error_from_result(result, encoding=self.pgconn._encoding)",
+     "psycopg.errors.RaiseException: 저장을 막았어요",
+     "CONTEXT:  PL/pgSQL function stop_save() line 1 at RAISE"
+    ]
+   }
+  ],
+  "freed": [
+   {
+    "cmd": "docker exec -it my-pg psql -U postgres -c \"SELECT state, count(*) FROM pg_stat_activity WHERE datname = 'shop_demo' GROUP BY state\"",
+    "out": " state | count\n-------+-------\n(0 rows)",
+    "server": []
+   }
+  ],
+  "freed100": [
+   {
+    "cmd": "docker exec -it my-pg psql -U postgres -c \"SELECT state, count(*) FROM pg_stat_activity WHERE datname = 'shop_demo' GROUP BY state\"",
+    "out": " state | count\n-------+-------\n(0 rows)",
+    "server": []
+   }
+  ],
+  "freed100_log": [
+   {
+    "cmd": "uv run fastapi dev",
+    "out": "",
+    "server": []
+   }
+  ],
+  "reload_forever": [
+   {
+    "cmd": "uv run fastapi dev",
+    "out": "",
+    "server": [
+     " ▕  WatchFiles detected changes in 'menus.py'. Reloading...",
+     " ▕  Shutting down",
+     " ▕  Waiting for connections to close. (CTRL+C to force quit)"
+    ]
+   }
+  ],
+  "reload_ten": [
+   {
+    "cmd": "uv run fastapi dev",
+    "out": "",
+    "server": [
+     " ▕  WatchFiles detected changes in 'menus.py'. Reloading...",
+     " ▕  Shutting down",
+     " ▕  Waiting for connections to close. (CTRL+C to force quit)",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [13762]",
+     " ▕  Started server process [14505]",
+     " ▕  Waiting for application startup.",
+     " ▕  Application startup complete."
+    ]
+   }
+  ],
+  "talk": [
+   {
+    "cmd": "uv run websockets ws://localhost:8000/chat/1",
+    "out": "Connected to ws://localhost:8000/chat/1.\n> 손님_토큰\n> 몇 시까지 해요?\n> \u001b7\n\u001b[A\u001b[L< {\"name\":\"haneul\",\"text\":\"몇 시까지 해요?\"}\n\u001b8\u001b[B\u001b7\n\u001b[A\u001b[L< {\"name\":\"boss\",\"text\":\"9시까지요\"}\n\u001b8\u001b[B\r\u001b[KConnection closed: 1000 (OK).\n",
+    "server": [
+     " ▕  127.0.0.1:41022 - \"GET /users/me HTTP/1.1\" 200",
+     " ▕  127.0.0.1:41036 - \"WebSocket /chat/1\"",
+     " ▕  connection open",
+     " ▕  127.0.0.1:41038 - \"WebSocket /chat/1\"",
+     " ▕  connection open"
+    ]
+   },
+   {
+    "cmd": "uv run websockets ws://localhost:8000/chat/1",
+    "out": "Connected to ws://localhost:8000/chat/1.\n> 사장님_토큰\n> \u001b7\n\u001b[A\u001b[L< {\"name\":\"haneul\",\"text\":\"몇 시까지 해요?\"}\n\u001b8\u001b[B9시까지요\n> \u001b7\n\u001b[A\u001b[L< {\"name\":\"boss\",\"text\":\"9시까지요\"}\n\u001b8\u001b[B\r\u001b[KConnection closed: 1000 (OK).\n",
+    "server": []
+   }
+  ],
+  "closed_other": [
+   {
+    "cmd": "uv run websockets ws://localhost:8000/chat/2",
+    "out": "Connected to ws://localhost:8000/chat/2.\n> 손님_토큰\n> \r\u001b[KConnection closed: 1008 (policy violation) 내 대화방이 아니에요.\n",
+    "server": [
+     " ▕  127.0.0.1:40710 - \"WebSocket /chat/2\"",
+     " ▕  connection open"
+    ]
+   }
+  ],
+  "closed_wrong": [
+   {
+    "cmd": "uv run websockets ws://localhost:8000/chat/1",
+    "out": "Connected to ws://localhost:8000/chat/1.\n> 틀린 토큰\n> \r\u001b[KConnection closed: 1008 (policy violation) 다시 로그인해 주세요.\n",
+    "server": [
+     " ▕  127.0.0.1:40726 - \"WebSocket /chat/1\"",
+     " ▕  connection open"
+    ]
+   }
+  ],
+  "e_path": [
+   {
+    "cmd": "uv run websockets ws://localhost:8000/chats/1",
+    "out": "Failed to connect to ws://localhost:8000/chats/1: server rejected WebSocket connection: HTTP 403.\n",
+    "server": [
+     " ▕  127.0.0.1:54288 - \"WebSocket /chats/1\" 403",
+     " ▕  connection rejected (403 Forbidden)"
+    ]
+   }
+  ],
+  "e_setup": [
+   {
+    "cmd": "curl -X POST localhost:8000/orders -H \"Authorization: Bearer $TOKEN\" -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}'",
+    "out": "{\"id\":11,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}",
+    "server": []
+   }
+  ],
+  "e_inside": [
+   {
+    "cmd": "curl -i -N localhost:8000/kitchen/orders",
+    "out": "HTTP/1.1 200 OK\n\u001b[1mdate\u001b[0m: Mon, 28 Dec 2026 07:23:59 GMT\n\u001b[1mserver\u001b[0m: uvicorn\n\u001b[1mcontent-type\u001b[0m: text/event-stream; charset=utf-8\n\u001b[1mcache-control\u001b[0m: no-cache\n\u001b[1mx-accel-buffering\u001b[0m: no\n\u001b[1mvary\u001b[0m: Origin\n\u001b[1mtransfer-encoding\u001b[0m: chunked\n\ncurl: (18) transfer closed with outstanding read data remaining",
+    "server": [
+     " ▕  127.0.0.1:54318 - \"GET /kitchen/orders HTTP/1.1\" 200",
+     " ▕  Exception in ASGI application",
+     "  + Exception Group Traceback (most recent call last):",
+     "  |   File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/protocols/http/httptools_impl.py\", line 437, in run_asgi",
+     "  |     result = await app(  # type: ignore[func-returns-value]",
+     "  |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  |         self.scope, self.receive, self.send",
+     "  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  |     )",
+     "  |     ^",
+     "  |   File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/middleware/proxy_headers.py\", line 63, in __call__",
+     "  |     return await self.app(scope, receive, send)",
+     "  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  |   File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/applications.py\", line 1222, in __call__",
+     "  |     await super().__call__(scope, receive, send)",
+     "  |   File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/applications.py\", line 96, in __call__",
+     "  |     await self.middleware_stack(scope, receive, send)",
+     "  |   File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 186, in __call__",
+     "  |     raise exc",
+     "  |   File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 164, in __call__",
+     "  |     await self.app(scope, receive, _send)",
+     "  |   File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/telemetry/_asgi.py\", line 164, in __call__",
+     "  |     await self.app(scope, receive, send)",
+     "  |   File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/_body_limit.py\", line 80, in __call__",
+     "  |     await self.app(scope, receive, send)",
+     "  |   File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/cors.py\", line 91, in __call__",
+     "  |     await self.simple_response(scope, receive, send, request_headers=headers)",
+     "  |   File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/cors.py\", line 149, in simple_response",
+     "  |     await self.app(scope, receive, send)",
+     "  |   File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/exceptions.py\", line 63, in __call__",
+     "  |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)",
+     "  |   File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "  |     raise exc",
+     "  |   File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "  |     await app(scope, receive, sender)",
+     "  |   File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/middleware/asyncexitstack.py\", line 18, in __call__",
+     "  |     await self.app(scope, receive, send)",
+     "  |   File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/routing.py\", line 697, in __call__",
+     "  |     await self.middleware_stack(scope, receive, send)",
+     "  |   File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 2965, in app",
+     "  |     await route.handle(scope, receive, send)",
+     "  |   File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1922, in handle",
+     "  |     await self.original_router.handle(scope, receive, send)",
+     "  |   File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 3051, in handle",
+     "  |     await included_router._handle_selected(scope, receive, send)",
+     "  |   File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1951, in _handle_selected",
+     "  |     await original_route.handle(scope, receive, send)",
+     "  |   File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1379, in handle",
+     "  |     await effective_context.app(scope, receive, send)",
+     "  |   File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 179, in app",
+     "  |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)",
+     "  |   File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "  |     raise exc",
+     "  |   File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "  |     await app(scope, receive, sender)",
+     "  |   File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 161, in app",
+     "  |     async with AsyncExitStack() as request_stack:",
+     "  |                ~~~~~~~~~~~~~~^^",
+     "  |   File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/contextlib.py\", line 813, in __aexit__",
+     "  |     raise exc",
+     "  |   File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/contextlib.py\", line 796, in __aexit__",
+     "  |     cb_suppress = await cb(*exc_details)",
+     "  |                   ^^^^^^^^^^^^^^^^^^^^^^",
+     "  |   File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/contextlib.py\", line 297, in __aexit__",
+     "  |     await self.gen.athrow(value)",
+     "  |   File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 667, in _sse_producer_cm",
+     "  |     async with anyio.create_task_group() as tg:",
+     "  |                ~~~~~~~~~~~~~~~~~~~~~~~^^",
+     "  |   File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/_backends/_asyncio.py\", line 871, in __aexit__",
+     "  |     raise BaseExceptionGroup(",
+     "  |         \"unhandled errors in a TaskGroup\", self._exceptions",
+     "  |     ) from None",
+     "  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)",
+     "  +-+---------------- 1 ----------------",
+     "    | Traceback (most recent call last):",
+     "    |   File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/anyio/_core/_tasks.py\", line 327, in _run_coro",
+     "    |     retval = await self._coro",
+     "    |              ^^^^^^^^^^^^^^^^",
+     "    |   File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 645, in _producer",
+     "    |     async for raw_item in sse_aiter:",
+     "    |         await send_stream.send(_serialize_sse_item(raw_item))",
+     "    |   File \"/Users/haneul/cafe-api/kitchen.py\", line 29, in watch_orders",
+     "    |     raise HTTPException(status_code=401, detail=\"로그인해 주세요\")",
+     "    | fastapi.exceptions.HTTPException: 401: 로그인해 주세요",
+     "    +------------------------------------"
+    ]
+   }
+  ],
+  "e_outside": [
+   {
+    "cmd": "curl -i -N localhost:8000/kitchen/orders",
+    "out": "HTTP/1.1 401 Unauthorized\n\u001b[1mdate\u001b[0m: Mon, 28 Dec 2026 07:24:01 GMT\n\u001b[1mserver\u001b[0m: uvicorn\n\u001b[1mwww-authenticate\u001b[0m: Bearer\n\u001b[1mcontent-length\u001b[0m: 30\n\u001b[1mcontent-type\u001b[0m: application/json\n\u001b[1mvary\u001b[0m: Origin\n\n{\"detail\":\"Not authenticated\"}",
+    "server": [
+     " ▕  127.0.0.1:59712 - \"GET /kitchen/orders HTTP/1.1\" 401"
+    ]
+   }
+  ],
+  "e_plain": [
+   {
+    "cmd": "curl -i -N localhost:8000/kitchen/orders -H \"Authorization: Bearer $BOSS\"",
+    "out": "HTTP/1.1 200 OK\n\u001b[1mdate\u001b[0m: Mon, 28 Dec 2026 07:24:04 GMT\n\u001b[1mserver\u001b[0m: uvicorn\n\u001b[1mcontent-type\u001b[0m: application/jsonl\n\u001b[1mvary\u001b[0m: Origin\n\u001b[1mtransfer-encoding\u001b[0m: chunked\n\n{\"data\": {\"id\": 11, \"menuId\": 1, \"qty\": 2, \"status\": \"\\uc811\\uc218\"}, \"raw_data\": null, \"event\": null, \"id\": \"11\", \"retry\": null, \"comment\": null}",
+    "server": [
+     " ▕  127.0.0.1:59728 - \"GET /kitchen/orders HTTP/1.1\" 200"
+    ]
+   }
+  ],
+  "echo": [
+   {
+    "cmd": "uv run websockets ws://localhost:8000/echo",
+    "out": "Connected to ws://localhost:8000/echo.\n> 안녕하세요\n> \u001b7\n\u001b[A\u001b[L< 안녕하세요 잘 들었어요\n\u001b8\u001b[B여기 와이파이 있어요?\n> \u001b7\n\u001b[A\u001b[L< 여기 와이파이 있어요? 잘 들었어요\n\u001b8\u001b[B\r\u001b[KConnection closed: 1000 (OK).\n",
+    "server": [
+     " ▕  127.0.0.1:45804 - \"WebSocket /echo\"",
+     " ▕  connection open",
+     "손님이 나갔어요"
+    ]
+   }
+  ],
+  "t_all": [
+   {
+    "cmd": "uv run pytest",
+    "out": "======================================= test session starts ========================================\nplatform linux -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0\nrootdir: /Users/haneul/cafe-api\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0\ncollecting ... \rcollected 36 items\n\ntest_auth.py .........                                                                       [ 25%]\ntest_chat.py ...                                                                             [ 33%]\ntest_delivery.py ....                                                                        [ 44%]\ntest_kitchen.py ....                                                                         [ 55%]\ntest_menus.py .......                                                                        [ 75%]\ntest_orders.py .......                                                                       [ 94%]\ntest_report.py ..                                                                            [100%]\n\n======================================= 36 passed in 10.37s ========================================",
+    "server": []
+   }
+  ],
+  "t_new": [
+   {
+    "cmd": "uv run pytest test_kitchen.py test_chat.py -v",
+    "out": "======================================= test session starts ========================================\nplatform linux -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0 -- /Users/haneul/cafe-api/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /Users/haneul/cafe-api\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0\ncollecting ... \rcollected 7 items\n\ntest_kitchen.py::test_done_order_leaves_kitchen PASSED                                       [ 14%]\ntest_kitchen.py::test_resume_after_last_order PASSED                                         [ 28%]\ntest_kitchen.py::test_guest_cannot_watch_or_change PASSED                                    [ 42%]\ntest_kitchen.py::test_unknown_status_is_422 PASSED                                           [ 57%]\ntest_chat.py::test_guest_and_owner_talk PASSED                                               [ 71%]\ntest_chat.py::test_strangers_are_closed[guest-\\ub0b4 \\ub300\\ud654\\ubc29\\uc774 \\uc544\\ub2c8\\uc5d0\\uc694] PASSED [ 85%]\ntest_chat.py::test_strangers_are_closed[nobody-\\ub2e4\\uc2dc \\ub85c\\uadf8\\uc778\\ud574 \\uc8fc\\uc138\\uc694] PASSED [100%]\n\n======================================== 7 passed in 4.04s =========================================",
+    "server": []
+   }
+  ],
+  "t_mut": [
+   {
+    "cmd": "uv run pytest",
+    "out": "======================================= test session starts ========================================\nplatform linux -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0\nrootdir: /Users/haneul/cafe-api\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0\ncollecting ... \rcollected 36 items\n\ntest_auth.py .........                                                                       [ 25%]\ntest_chat.py ...                                                                             [ 33%]\ntest_delivery.py ....                                                                        [ 44%]\ntest_kitchen.py F...                                                                         [ 55%]\ntest_menus.py .......                                                                        [ 75%]\ntest_orders.py .......                                                                       [ 94%]\ntest_report.py ..                                                                            [100%]\n\n============================================= FAILURES =============================================\n__________________________________ test_done_order_leaves_kitchen __________________________________\n\nclient = <starlette.testclient.TestClient object at 0x7f6a23e6b350>\nguest = {'Authorization': 'Bearer 테스트_토큰'}\nowner = {'Authorization': 'Bearer 테스트_토큰'}\n\n    def test_done_order_leaves_kitchen(client, guest, owner):\n        first = client.post(\"/orders\", json={\"menuId\": 1}, headers=guest).json()\n        second = client.post(\"/orders\", json={\"menuId\": 3}, headers=guest).json()\n        res = client.patch(f\"/orders/{first['id']}\", json={\"status\": \"완료\"}, headers=owner)\n        assert res.json()[\"status\"] == \"완료\"\n        events = read_events(client.get(\"/kitchen/orders\", headers=owner))\n>       assert [order[\"id\"] for order in events] == [second[\"id\"]]\nE       assert [17, 18] == [18]\nE\nE         At index 0 diff: 17 != 18\nE         Left contains one more item: 18\nE         Use -v to get more diff\n\ntest_kitchen.py:17: AssertionError\n===================================== short test summary info ======================================\nFAILED test_kitchen.py::test_done_order_leaves_kitchen - assert [17, 18] == [18]\n=================================== 1 failed, 35 passed in 7.75s ===================================",
+    "server": []
+   }
+  ]
+ },
+ "code": {
+  "s206/kitchen.py": "import asyncio\n\nfrom fastapi import APIRouter, Depends, Header\nfrom fastapi.responses import FileResponse\nfrom fastapi.sse import EventSourceResponse, ServerSentEvent\n\nfrom auth import get_admin\nfrom db import ORDER_COLS, connect\n\nrouter = APIRouter(prefix=\"/kitchen\", tags=[\"주방\"])\nSECONDS = 10\n\n\ndef find_new_orders(last_id):\n    sql = f\"SELECT {ORDER_COLS} FROM orders WHERE id > %s AND status = '접수' ORDER BY id\"\n    with connect() as conn:\n        return conn.execute(sql, (last_id,)).fetchall()\n\n\n@router.get(\"\")\ndef show_kitchen():\n    return FileResponse(\"kitchen.html\")\n\n\n@router.get(\n    \"/orders\", response_class=EventSourceResponse, dependencies=[Depends(get_admin)]\n)\nasync def watch_orders(last_event_id: int = Header(default=0)):\n    last_id = last_event_id\n    for _ in range(SECONDS):\n        for order in await asyncio.to_thread(find_new_orders, last_id):\n            last_id = order[\"id\"]\n            yield ServerSentEvent(data=order, id=str(last_id))\n        await asyncio.sleep(1)\n",
+  "s206/chat.py": "import asyncio\n\nfrom fastapi import APIRouter, HTTPException, WebSocket, WebSocketDisconnect\nfrom fastapi.responses import FileResponse\n\nfrom auth import get_user\nfrom db import connect\n\nrouter = APIRouter(prefix=\"/chat\", tags=[\"문의\"])\nrooms = {}\n\n\ndef find_user(token):\n    with connect() as conn:\n        return get_user(token, conn)\n\n\nasync def send_all(people, message):\n    for person in list(people):\n        try:\n            await person.send_json(message)\n        except (RuntimeError, WebSocketDisconnect):\n            people.discard(person)\n\n\n@router.get(\"\")\ndef show_chat():\n    return FileResponse(\"chat.html\")\n\n\n@router.websocket(\"/{guest_id}\")\nasync def talk(socket: WebSocket, guest_id: int):\n    await socket.accept()\n    people = set()\n    try:\n        user = await asyncio.to_thread(find_user, await socket.receive_text())\n        if not user[\"isAdmin\"] and user[\"id\"] != guest_id:\n            await socket.close(1008, \"내 대화방이 아니에요\")\n            return\n        people = rooms.setdefault(guest_id, set())\n        people.add(socket)\n        while True:\n            text = await socket.receive_text()\n            await send_all(people, {\"name\": user[\"name\"], \"text\": text})\n    except HTTPException as error:\n        await socket.close(1008, error.detail)\n    except WebSocketDisconnect:\n        pass\n    finally:\n        people.discard(socket)\n",
+  "s206/db.py": "import psycopg\nfrom psycopg.rows import dict_row\n\nfrom settings import settings\n\nMENU_COLS = 'id, name, price, sold_out AS \"soldOut\"'\nORDER_COLS = 'id, menu_id AS \"menuId\", qty, status'\nUSER_COLS = 'id, name, is_admin AS \"isAdmin\"'\n\n\ndef connect():\n    return psycopg.connect(settings.dsn, row_factory=dict_row)\n\n\ndef get_conn():\n    with connect() as conn:\n        yield conn\n",
+  "s206/models.py": "from typing import Literal\n\nfrom pydantic import BaseModel, Field\n\n\nclass MenuIn(BaseModel):\n    name: str\n    price: int = Field(gt=0)\n    soldOut: bool = False\n\n\nclass Menu(BaseModel):\n    id: int\n    name: str\n    price: int\n    soldOut: bool\n\n\nclass OrderIn(BaseModel):\n    menuId: int\n    qty: int = Field(default=1, ge=1, le=10)\n\n\nclass Order(BaseModel):\n    id: int\n    menuId: int\n    qty: int\n    status: str\n\n\nclass OrderPatch(BaseModel):\n    status: Literal[\"접수\", \"완료\"]\n\n\nclass UserIn(BaseModel):\n    name: str = Field(min_length=1)\n    password: str = Field(min_length=8, max_length=128)\n\n\nclass User(BaseModel):\n    id: int\n    name: str\n    isAdmin: bool\n\n\nclass Token(BaseModel):\n    access_token: str\n    token_type: str\n\n\nclass Fee(BaseModel):\n    company: str\n    fee: int\n",
+  "s206/orders.py": "from fastapi import APIRouter, Depends, HTTPException\n\nfrom auth import get_admin, get_user\nfrom db import MENU_COLS, ORDER_COLS, get_conn\nfrom models import Order, OrderIn, OrderPatch\n\nrouter = APIRouter(prefix=\"/orders\", tags=[\"주문\"])\n\n\n@router.get(\"\")\ndef read_orders(user=Depends(get_user), conn=Depends(get_conn, scope=\"function\")) -> list[Order]:\n    if user[\"isAdmin\"]:\n        return conn.execute(f\"SELECT {ORDER_COLS} FROM orders ORDER BY id\").fetchall()\n    sql = f\"SELECT {ORDER_COLS} FROM orders WHERE user_id = %s ORDER BY id\"\n    return conn.execute(sql, (user[\"id\"],)).fetchall()\n\n\n@router.post(\"\", status_code=201)\ndef create_order(\n    order: OrderIn, user=Depends(get_user), conn=Depends(get_conn, scope=\"function\")\n) -> Order:\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE id = %s\"\n    menu = conn.execute(sql, (order.menuId,)).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=400, detail=f\"{order.menuId}번 메뉴는 없어요\")\n    if menu[\"soldOut\"]:\n        raise HTTPException(status_code=400, detail=f\"{menu['name']}는 품절이에요\")\n    sql = f\"\"\"\n    INSERT INTO orders (menu_id, user_id, qty) VALUES (%s, %s, %s)\n    RETURNING {ORDER_COLS}\n    \"\"\"\n    return conn.execute(sql, (order.menuId, user[\"id\"], order.qty)).fetchone()\n\n\n@router.patch(\"/{order_id}\", dependencies=[Depends(get_admin)])\ndef change_status(\n    order_id: int, body: OrderPatch, conn=Depends(get_conn, scope=\"function\")\n) -> Order:\n    sql = f\"UPDATE orders SET status = %s WHERE id = %s RETURNING {ORDER_COLS}\"\n    order = conn.execute(sql, (body.status, order_id)).fetchone()\n    if order is None:\n        raise HTTPException(status_code=404, detail=f\"{order_id}번 주문은 없어요\")\n    return order\n",
+  "s206/main.py": "from fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\n\nimport auth\nimport chat\nimport delivery\nimport kitchen\nimport menus\nimport orders\nimport report\nfrom settings import settings\n\napp = FastAPI()\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[settings.allow_origin],\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\"],\n)\n\napp.include_router(auth.router)\napp.include_router(menus.router)\napp.include_router(orders.router)\napp.include_router(delivery.router)\napp.include_router(report.router)\napp.include_router(kitchen.router)\napp.include_router(chat.router)\n\n\n@app.get(\"/\")\ndef home():\n    return {\"message\": \"우리 카페 API예요\"}\n",
+  "s206/auth.py": "from datetime import datetime, timedelta, timezone\n\nimport jwt\nfrom fastapi import APIRouter, Depends, HTTPException\nfrom fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm\nfrom psycopg.errors import UniqueViolation\nfrom pwdlib import PasswordHash\n\nfrom db import USER_COLS, get_conn\nfrom models import Token, User, UserIn\nfrom settings import settings\n\nrouter = APIRouter(tags=[\"로그인\"])\npassword_hash = PasswordHash.recommended()\nDUMMY_HASH = password_hash.hash(\"없는 손님에게도 같은 시간을 써요\")\nget_token = OAuth2PasswordBearer(tokenUrl=\"token\")\nLOGIN_AGAIN = HTTPException(\n    status_code=401,\n    detail=\"다시 로그인해 주세요\",\n    headers={\"WWW-Authenticate\": \"Bearer\"},\n)\n\n\ndef make_token(user_id: int) -> str:\n    end = datetime.now(timezone.utc) + timedelta(minutes=30)\n    payload = {\"sub\": str(user_id), \"exp\": end}\n    return jwt.encode(payload, settings.secret_key, algorithm=\"HS256\")\n\n\ndef get_user(token=Depends(get_token), conn=Depends(get_conn, scope=\"function\")):\n    try:\n        payload = jwt.decode(\n            token, settings.secret_key, algorithms=[\"HS256\"], options={\"require\": [\"exp\", \"sub\"]}\n        )\n    except jwt.InvalidTokenError:\n        raise LOGIN_AGAIN\n    sql = f\"SELECT {USER_COLS} FROM users WHERE id = %s\"\n    user = conn.execute(sql, (payload[\"sub\"],)).fetchone()\n    if user is None:\n        raise LOGIN_AGAIN\n    return user\n\n\ndef get_admin(user=Depends(get_user)):\n    if not user[\"isAdmin\"]:\n        raise HTTPException(status_code=403, detail=\"사장님만 할 수 있어요\")\n    return user\n\n\n@router.post(\"/users\", status_code=201)\ndef create_user(body: UserIn, conn=Depends(get_conn, scope=\"function\")) -> User:\n    sql = f\"\"\"\n    INSERT INTO users (name, password_hash) VALUES (%s, %s)\n    RETURNING {USER_COLS}\n    \"\"\"\n    try:\n        return conn.execute(sql, (body.name, password_hash.hash(body.password))).fetchone()\n    except UniqueViolation:\n        raise HTTPException(status_code=400, detail=\"이미 있는 이름이에요\")\n\n\n@router.post(\"/token\")\ndef login(form: OAuth2PasswordRequestForm = Depends(), conn=Depends(get_conn, scope=\"function\")) -> Token:\n    sql = \"SELECT id, password_hash FROM users WHERE name = %s\"\n    row = conn.execute(sql, (form.username,)).fetchone()\n    saved = DUMMY_HASH if row is None else row[\"password_hash\"]\n    ok = password_hash.verify(form.password, saved)\n    if row is None or not ok:\n        raise HTTPException(\n            status_code=401,\n            detail=\"이름이나 비밀번호가 달라요\",\n            headers={\"WWW-Authenticate\": \"Bearer\"},\n        )\n    return {\"access_token\": make_token(row[\"id\"]), \"token_type\": \"bearer\"}\n\n\n@router.get(\"/users/me\")\ndef read_me(user=Depends(get_user)) -> User:\n    return user\n",
+  "s206/menus.py": "import psycopg\nfrom fastapi import APIRouter, Depends, HTTPException\n\nfrom auth import get_admin\nfrom db import MENU_COLS, get_conn\nfrom models import Menu, MenuIn\n\nrouter = APIRouter(prefix=\"/menus\", tags=[\"메뉴\"])\n\n\n@router.get(\"\")\ndef read_menus(maxPrice: int | None = None, conn=Depends(get_conn, scope=\"function\")) -> list[Menu]:\n    if maxPrice is None:\n        return conn.execute(f\"SELECT {MENU_COLS} FROM menus ORDER BY id\").fetchall()\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE price <= %s ORDER BY id\"\n    return conn.execute(sql, (maxPrice,)).fetchall()\n\n\n@router.get(\"/{menu_id}\")\ndef read_menu(menu_id: int, conn=Depends(get_conn, scope=\"function\")) -> Menu:\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE id = %s\"\n    menu = conn.execute(sql, (menu_id,)).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n    return menu\n\n\n@router.post(\"\", status_code=201, dependencies=[Depends(get_admin)])\ndef create_menu(body: MenuIn, conn=Depends(get_conn, scope=\"function\")) -> Menu:\n    sql = f\"\"\"\n    INSERT INTO menus (name, price, sold_out) VALUES (%s, %s, %s)\n    RETURNING {MENU_COLS}\n    \"\"\"\n    return conn.execute(sql, (body.name, body.price, body.soldOut)).fetchone()\n\n\n@router.put(\"/{menu_id}\", dependencies=[Depends(get_admin)])\ndef replace_menu(menu_id: int, body: MenuIn, conn=Depends(get_conn, scope=\"function\")) -> Menu:\n    sql = f\"\"\"\n    UPDATE menus SET name = %s, price = %s, sold_out = %s WHERE id = %s\n    RETURNING {MENU_COLS}\n    \"\"\"\n    values = (body.name, body.price, body.soldOut, menu_id)\n    menu = conn.execute(sql, values).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n    return menu\n\n\n@router.delete(\"/{menu_id}\", status_code=204, dependencies=[Depends(get_admin)])\ndef delete_menu(menu_id: int, conn=Depends(get_conn, scope=\"function\")):\n    sql = \"DELETE FROM menus WHERE id = %s RETURNING id\"\n    try:\n        row = conn.execute(sql, (menu_id,)).fetchone()\n    except psycopg.errors.ForeignKeyViolation:\n        raise HTTPException(\n            status_code=400, detail=\"주문이 있는 메뉴는 지울 수 없어요. 품절로 바꿔 주세요\"\n        )\n    if row is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n",
+  "s206/conftest.py": "from contextlib import nullcontext\n\nimport psycopg\nimport pytest\nfrom fastapi.testclient import TestClient\nfrom psycopg.rows import dict_row\n\nimport chat\nimport kitchen\nfrom db import get_conn\nfrom main import app\nfrom settings import settings\n\n\n@pytest.fixture\ndef conn():\n    dsn = settings.dsn.replace(\"dbname=shop_demo\", \"dbname=shop_test\")\n    with psycopg.connect(dsn, row_factory=dict_row) as conn:\n        yield conn\n        conn.rollback()\n\n\n@pytest.fixture\ndef client(conn, monkeypatch):\n    def get_test_conn():\n        return conn\n\n    app.dependency_overrides[get_conn] = get_test_conn\n    monkeypatch.setattr(kitchen, \"connect\", lambda: nullcontext(conn))\n    monkeypatch.setattr(chat, \"connect\", lambda: nullcontext(conn))\n    monkeypatch.setattr(kitchen, \"SECONDS\", 1)\n    with TestClient(app) as client:\n        yield client\n    app.dependency_overrides.clear()\n\n\ndef login(client, name):\n    client.post(\"/users\", json={\"name\": name, \"password\": \"cafe-pass-1\"})\n    res = client.post(\"/token\", data={\"username\": name, \"password\": \"cafe-pass-1\"})\n    return {\"Authorization\": f\"Bearer {res.json()['access_token']}\"}\n\n\n@pytest.fixture\ndef guest(client):\n    return login(client, \"하늘\")\n\n\n@pytest.fixture\ndef owner(client, conn):\n    headers = login(client, \"사장님\")\n    conn.execute(\"UPDATE users SET is_admin = true WHERE name = %s\", (\"사장님\",))\n    return headers\n",
+  "s206/test_kitchen.py": "import json\n\nimport kitchen\n\n\ndef read_events(res):\n    lines = [line for line in res.text.split(\"\\n\") if line.startswith(\"data: \")]\n    return [json.loads(line[6:]) for line in lines]\n\n\ndef test_done_order_leaves_kitchen(client, guest, owner):\n    first = client.post(\"/orders\", json={\"menuId\": 1}, headers=guest).json()\n    second = client.post(\"/orders\", json={\"menuId\": 3}, headers=guest).json()\n    res = client.patch(f\"/orders/{first['id']}\", json={\"status\": \"완료\"}, headers=owner)\n    assert res.json()[\"status\"] == \"완료\"\n    events = read_events(client.get(\"/kitchen/orders\", headers=owner))\n    assert [order[\"id\"] for order in events] == [second[\"id\"]]\n\n\ndef test_resume_after_last_order(client, guest, owner):\n    first = client.post(\"/orders\", json={\"menuId\": 1}, headers=guest).json()\n    second = client.post(\"/orders\", json={\"menuId\": 3}, headers=guest).json()\n    headers = {**owner, \"Last-Event-ID\": str(first[\"id\"])}\n    events = read_events(client.get(\"/kitchen/orders\", headers=headers))\n    assert [order[\"id\"] for order in events] == [second[\"id\"]]\n\n\ndef test_guest_cannot_watch_or_change(client, guest):\n    assert client.get(\"/kitchen/orders\", headers=guest).status_code == 403\n    assert client.patch(\"/orders/1\", json={\"status\": \"완료\"}, headers=guest).status_code == 403\n\n\ndef test_unknown_status_is_422(client, owner):\n    res = client.patch(\"/orders/1\", json={\"status\": \"몰라요\"}, headers=owner)\n    assert res.status_code == 422\n",
+  "s206/test_chat.py": "import pytest\nfrom starlette.websockets import WebSocketDisconnect\n\n\ndef token_of(headers):\n    return headers[\"Authorization\"].removeprefix(\"Bearer \")\n\n\ndef test_guest_and_owner_talk(client, guest, owner):\n    room = client.get(\"/users/me\", headers=guest).json()[\"id\"]\n    with client.websocket_connect(f\"/chat/{room}\") as mine:\n        with client.websocket_connect(f\"/chat/{room}\") as shop:\n            mine.send_text(token_of(guest))\n            shop.send_text(token_of(owner))\n            shop.send_text(\"무엇을 도와드릴까요?\")\n            assert shop.receive_json()[\"text\"] == \"무엇을 도와드릴까요?\"\n            mine.send_text(\"몇 시까지 해요?\")\n            assert shop.receive_json() == {\"name\": \"하늘\", \"text\": \"몇 시까지 해요?\"}\n\n\n@pytest.mark.parametrize(\"who, reason\", [(\"guest\", \"내 대화방이 아니에요\"), (\"nobody\", \"다시 로그인해 주세요\")])\ndef test_strangers_are_closed(client, guest, who, reason):\n    with client.websocket_connect(\"/chat/0\") as socket:\n        socket.send_text(token_of(guest) if who == \"guest\" else \"틀린 토큰\")\n        with pytest.raises(WebSocketDisconnect) as error:\n            socket.receive_text()\n    assert (error.value.code, error.value.reason) == (1008, reason)\n",
+  "s206/kitchen.html": "<!doctype html>\n<html lang=\"ko\">\n<meta charset=\"utf-8\">\n<title>주방 화면</title>\n<style>\n  body { font: 18px/1.5 sans-serif; max-width: 640px; margin: 40px auto; }\n  li { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #ddd; }\n  input, button { font: inherit; padding: 6px 12px; }\n</style>\n<h1>주방 화면</h1>\n<form id=\"login\">\n  <input name=\"username\" placeholder=\"이름\" value=\"boss\">\n  <input name=\"password\" type=\"password\" placeholder=\"비밀번호\">\n  <button>로그인</button>\n</form>\n<p id=\"state\">로그인하면 새 주문이 여기에 떠요</p>\n<ul id=\"orders\"></ul>\n<script>\n  const state = document.querySelector(\"#state\");\n  const list = document.querySelector(\"#orders\");\n  let token = \"\";\n  let lastId = \"0\";\n\n  const wait = (ms) => new Promise((done) => setTimeout(done, ms));\n\n  function show(order) {\n    const item = document.createElement(\"li\");\n    const text = document.createElement(\"span\");\n    text.textContent = `${order.id}번 주문 · 메뉴 ${order.menuId}번 ${order.qty}잔`;\n    const button = document.createElement(\"button\");\n    button.textContent = \"완료\";\n    button.onclick = async () => {\n      const res = await fetch(`/orders/${order.id}`, {\n        method: \"PATCH\",\n        headers: { Authorization: `Bearer ${token}`, \"Content-Type\": \"application/json\" },\n        body: JSON.stringify({ status: \"완료\" }),\n      });\n      if (res.ok) item.remove();\n    };\n    item.append(text, button);\n    list.append(item);\n  }\n\n  async function read(res) {\n    const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();\n    let rest = \"\";\n    while (true) {\n      const { value, done } = await reader.read();\n      if (done) return;\n      const events = (rest + value).split(\"\\n\\n\");\n      rest = events.pop();\n      for (const event of events) {\n        for (const line of event.split(\"\\n\")) {\n          if (line.startsWith(\"id: \")) lastId = line.slice(4);\n          if (line.startsWith(\"data: \")) show(JSON.parse(line.slice(6)));\n        }\n      }\n    }\n  }\n\n  async function watch() {\n    while (true) {\n      try {\n        const res = await fetch(\"/kitchen/orders\", {\n          headers: { Authorization: `Bearer ${token}`, \"Last-Event-ID\": lastId },\n        });\n        if (!res.ok) {\n          state.textContent = (await res.json()).detail;\n          return;\n        }\n        state.textContent = \"새 주문을 기다려요\";\n        await read(res);\n      } catch {\n        state.textContent = \"끊겼어요. 다시 이어요\";\n      }\n      await wait(1000);\n    }\n  }\n\n  document.querySelector(\"#login\").onsubmit = async (event) => {\n    event.preventDefault();\n    const res = await fetch(\"/token\", { method: \"POST\", body: new URLSearchParams(new FormData(event.target)) });\n    const body = await res.json();\n    if (!res.ok) {\n      state.textContent = body.detail;\n      return;\n    }\n    token = body.access_token;\n    event.target.remove();\n    watch();\n  };\n</script>\n</html>\n",
+  "s206/chat.html": "<!doctype html>\n<html lang=\"ko\">\n<meta charset=\"utf-8\">\n<title>문의 대화방</title>\n<style>\n  body { font: 18px/1.5 sans-serif; max-width: 640px; margin: 40px auto; }\n  input, button { font: inherit; padding: 6px 12px; }\n</style>\n<h1>문의 대화방</h1>\n<form id=\"login\">\n  <input name=\"username\" placeholder=\"이름\" value=\"haneul\">\n  <input name=\"password\" type=\"password\" placeholder=\"비밀번호\">\n  <input name=\"room\" placeholder=\"방 번호(비우면 내 방)\" size=\"18\">\n  <button>들어가기</button>\n</form>\n<p id=\"state\"></p>\n<ul id=\"messages\"></ul>\n<form id=\"talk\" hidden>\n  <input name=\"text\" autocomplete=\"off\">\n  <button>보내기</button>\n</form>\n<script>\n  const state = document.querySelector(\"#state\");\n  const talk = document.querySelector(\"#talk\");\n\n  document.querySelector(\"#login\").onsubmit = async (event) => {\n    event.preventDefault();\n    const form = new FormData(event.target);\n    const res = await fetch(\"/token\", { method: \"POST\", body: new URLSearchParams(form) });\n    const body = await res.json();\n    if (!res.ok) {\n      state.textContent = body.detail;\n      return;\n    }\n    const token = body.access_token;\n    const me = await (await fetch(\"/users/me\", { headers: { Authorization: `Bearer ${token}` } })).json();\n    const room = form.get(\"room\") || me.id;\n\n    const protocol = location.protocol === \"https:\" ? \"wss\" : \"ws\";\n    const socket = new WebSocket(`${protocol}://${location.host}/chat/${room}`);\n    socket.onopen = () => {\n      socket.send(token);\n      state.textContent = `${room}번 방에 들어왔어요`;\n      talk.hidden = false;\n    };\n    socket.onmessage = (event) => {\n      const { name, text } = JSON.parse(event.data);\n      const item = document.createElement(\"li\");\n      item.textContent = `${name}: ${text}`;\n      document.querySelector(\"#messages\").append(item);\n    };\n    socket.onclose = (event) => {\n      state.textContent = event.reason || \"끊겼어요. 새로 고쳐서 다시 들어와요\";\n      talk.hidden = true;\n    };\n    talk.onsubmit = (event) => {\n      event.preventDefault();\n      socket.send(talk.elements.text.value);\n      talk.reset();\n    };\n  };\n</script>\n</html>\n",
+  "s205/orders.py": "from fastapi import APIRouter, Depends, HTTPException\n\nfrom auth import get_user\nfrom db import MENU_COLS, ORDER_COLS, get_conn\nfrom models import Order, OrderIn\n\nrouter = APIRouter(prefix=\"/orders\", tags=[\"주문\"])\n\n\n@router.get(\"\")\ndef read_orders(user=Depends(get_user), conn=Depends(get_conn)) -> list[Order]:\n    if user[\"isAdmin\"]:\n        return conn.execute(f\"SELECT {ORDER_COLS} FROM orders ORDER BY id\").fetchall()\n    sql = f\"SELECT {ORDER_COLS} FROM orders WHERE user_id = %s ORDER BY id\"\n    return conn.execute(sql, (user[\"id\"],)).fetchall()\n\n\n@router.post(\"\", status_code=201)\ndef create_order(\n    order: OrderIn, user=Depends(get_user), conn=Depends(get_conn)\n) -> Order:\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE id = %s\"\n    menu = conn.execute(sql, (order.menuId,)).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=400, detail=f\"{order.menuId}번 메뉴는 없어요\")\n    if menu[\"soldOut\"]:\n        raise HTTPException(status_code=400, detail=f\"{menu['name']}는 품절이에요\")\n    sql = f\"\"\"\n    INSERT INTO orders (menu_id, user_id, qty) VALUES (%s, %s, %s)\n    RETURNING {ORDER_COLS}\n    \"\"\"\n    return conn.execute(sql, (order.menuId, user[\"id\"], order.qty)).fetchone()\n",
+  "s205/db.py": "import psycopg\nfrom psycopg.rows import dict_row\n\nfrom settings import settings\n\nMENU_COLS = 'id, name, price, sold_out AS \"soldOut\"'\nORDER_COLS = 'id, menu_id AS \"menuId\", qty, status'\nUSER_COLS = 'id, name, is_admin AS \"isAdmin\"'\n\n\ndef get_conn():\n    with psycopg.connect(settings.dsn, row_factory=dict_row) as conn:\n        yield conn\n",
+  "s205/conftest.py": "import psycopg\nimport pytest\nfrom fastapi.testclient import TestClient\nfrom psycopg.rows import dict_row\n\nfrom db import get_conn\nfrom main import app\nfrom settings import settings\n\n\n@pytest.fixture\ndef conn():\n    dsn = settings.dsn.replace(\"dbname=shop_demo\", \"dbname=shop_test\")\n    with psycopg.connect(dsn, row_factory=dict_row) as conn:\n        yield conn\n        conn.rollback()\n\n\n@pytest.fixture\ndef client(conn):\n    def get_test_conn():\n        return conn\n\n    app.dependency_overrides[get_conn] = get_test_conn\n    yield TestClient(app)\n    app.dependency_overrides.clear()\n\n\ndef login(client, name):\n    client.post(\"/users\", json={\"name\": name, \"password\": \"cafe-pass-1\"})\n    res = client.post(\"/token\", data={\"username\": name, \"password\": \"cafe-pass-1\"})\n    return {\"Authorization\": f\"Bearer {res.json()['access_token']}\"}\n\n\n@pytest.fixture\ndef guest(client):\n    return login(client, \"하늘\")\n\n\n@pytest.fixture\ndef owner(client, conn):\n    headers = login(client, \"사장님\")\n    conn.execute(\"UPDATE users SET is_admin = true WHERE name = %s\", (\"사장님\",))\n    return headers\n",
+  "k/end": "import asyncio\n\nfrom fastapi import APIRouter, Depends, Header\nfrom fastapi.responses import FileResponse\nfrom fastapi.sse import EventSourceResponse, ServerSentEvent\n\nfrom auth import get_admin\nfrom db import ORDER_COLS, connect\n\nrouter = APIRouter(prefix=\"/kitchen\", tags=[\"주방\"])\nSECONDS = 10\n\n\ndef find_new_orders(last_id):\n    sql = f\"SELECT {ORDER_COLS} FROM orders WHERE id > %s AND status = '접수' ORDER BY id\"\n    with connect() as conn:\n        return conn.execute(sql, (last_id,)).fetchall()\n\n\n@router.get(\"\")\ndef show_kitchen():\n    return FileResponse(\"kitchen.html\")\n\n\n@router.get(\n    \"/orders\", response_class=EventSourceResponse, dependencies=[Depends(get_admin)]\n)\nasync def watch_orders(last_event_id: int = Header(default=0)):\n    last_id = last_event_id\n    for _ in range(SECONDS):\n        for order in await asyncio.to_thread(find_new_orders, last_id):\n            last_id = order[\"id\"]\n            yield ServerSentEvent(data=order, id=str(last_id))\n        await asyncio.sleep(1)\n",
+  "k/forever": "import asyncio\n\nfrom fastapi import APIRouter, Depends, Header\nfrom fastapi.responses import FileResponse\nfrom fastapi.sse import EventSourceResponse, ServerSentEvent\n\nfrom auth import get_admin\nfrom db import ORDER_COLS, connect\n\nrouter = APIRouter(prefix=\"/kitchen\", tags=[\"주방\"])\n\n\ndef find_new_orders(last_id):\n    sql = f\"SELECT {ORDER_COLS} FROM orders WHERE id > %s AND status = '접수' ORDER BY id\"\n    with connect() as conn:\n        return conn.execute(sql, (last_id,)).fetchall()\n\n\n@router.get(\"\")\ndef show_kitchen():\n    return FileResponse(\"kitchen.html\")\n\n\n@router.get(\n    \"/orders\", response_class=EventSourceResponse, dependencies=[Depends(get_admin)]\n)\nasync def watch_orders(last_event_id: int = Header(default=0)):\n    last_id = last_event_id\n    while True:\n        for order in await asyncio.to_thread(find_new_orders, last_id):\n            last_id = order[\"id\"]\n            yield ServerSentEvent(data=order, id=str(last_id))\n        await asyncio.sleep(1)\n",
+  "k/blocking": "import time\n\nfrom fastapi import APIRouter, Depends, Header\nfrom fastapi.responses import FileResponse\nfrom fastapi.sse import EventSourceResponse, ServerSentEvent\n\nfrom auth import get_admin\nfrom db import ORDER_COLS, connect\n\nrouter = APIRouter(prefix=\"/kitchen\", tags=[\"주방\"])\n\n\ndef find_new_orders(last_id):\n    sql = f\"SELECT {ORDER_COLS} FROM orders WHERE id > %s AND status = '접수' ORDER BY id\"\n    with connect() as conn:\n        return conn.execute(sql, (last_id,)).fetchall()\n\n\n@router.get(\"\")\ndef show_kitchen():\n    return FileResponse(\"kitchen.html\")\n\n\n@router.get(\n    \"/orders\", response_class=EventSourceResponse, dependencies=[Depends(get_admin)]\n)\ndef watch_orders(last_event_id: int = Header(default=0)):\n    last_id = last_event_id\n    while True:\n        for order in find_new_orders(last_id):\n            last_id = order[\"id\"]\n            yield ServerSentEvent(data=order, id=str(last_id))\n        time.sleep(1)\n",
+  "k/inside": "import asyncio\n\nfrom fastapi import APIRouter, Header, HTTPException\nfrom fastapi.responses import FileResponse\nfrom fastapi.sse import EventSourceResponse, ServerSentEvent\n\nfrom db import ORDER_COLS, connect\n\nrouter = APIRouter(prefix=\"/kitchen\", tags=[\"주방\"])\nSECONDS = 10\n\n\ndef find_new_orders(last_id):\n    sql = f\"SELECT {ORDER_COLS} FROM orders WHERE id > %s AND status = '접수' ORDER BY id\"\n    with connect() as conn:\n        return conn.execute(sql, (last_id,)).fetchall()\n\n\n@router.get(\"\")\ndef show_kitchen():\n    return FileResponse(\"kitchen.html\")\n\n\n@router.get(\"/orders\", response_class=EventSourceResponse)\nasync def watch_orders(\n    last_event_id: int = Header(default=0), authorization: str = Header(default=\"\")\n):\n    if not authorization:\n        raise HTTPException(status_code=401, detail=\"로그인해 주세요\")\n    last_id = last_event_id\n    for _ in range(SECONDS):\n        for order in await asyncio.to_thread(find_new_orders, last_id):\n            last_id = order[\"id\"]\n            yield ServerSentEvent(data=order, id=str(last_id))\n        await asyncio.sleep(1)\n",
+  "k/plain": "import asyncio\n\nfrom fastapi import APIRouter, Depends, Header\nfrom fastapi.responses import FileResponse\nfrom fastapi.sse import EventSourceResponse, ServerSentEvent\n\nfrom auth import get_admin\nfrom db import ORDER_COLS, connect\n\nrouter = APIRouter(prefix=\"/kitchen\", tags=[\"주방\"])\nSECONDS = 10\n\n\ndef find_new_orders(last_id):\n    sql = f\"SELECT {ORDER_COLS} FROM orders WHERE id > %s AND status = '접수' ORDER BY id\"\n    with connect() as conn:\n        return conn.execute(sql, (last_id,)).fetchall()\n\n\n@router.get(\"\")\ndef show_kitchen():\n    return FileResponse(\"kitchen.html\")\n\n\n@router.get(\n    \"/orders\", dependencies=[Depends(get_admin)]\n)\nasync def watch_orders(last_event_id: int = Header(default=0)):\n    last_id = last_event_id\n    for _ in range(SECONDS):\n        for order in await asyncio.to_thread(find_new_orders, last_id):\n            last_id = order[\"id\"]\n            yield ServerSentEvent(data=order, id=str(last_id))\n        await asyncio.sleep(1)\n",
+  "tick.py": "import asyncio\n\nfrom fastapi import FastAPI\nfrom fastapi.sse import EventSourceResponse\n\napp = FastAPI()\n\n\n@app.get(\"/tick\", response_class=EventSourceResponse)\nasync def tick():\n    for number in range(1, 4):\n        yield {\"number\": number}\n        await asyncio.sleep(1)\n",
+  "echo.py": "from fastapi import FastAPI, WebSocket, WebSocketDisconnect\n\napp = FastAPI()\n\n\n@app.websocket(\"/echo\")\nasync def echo(socket: WebSocket):\n    await socket.accept()\n    try:\n        while True:\n            text = await socket.receive_text()\n            await socket.send_text(f\"{text} 잘 들었어요\")\n    except WebSocketDisconnect:\n        print(\"손님이 나갔어요\")\n",
+  "o/patch": "from fastapi import APIRouter, Depends, HTTPException\n\nfrom auth import get_admin, get_user\nfrom db import MENU_COLS, ORDER_COLS, get_conn\nfrom models import Order, OrderIn, OrderPatch\n\nrouter = APIRouter(prefix=\"/orders\", tags=[\"주문\"])\n\n\n@router.get(\"\")\ndef read_orders(user=Depends(get_user), conn=Depends(get_conn)) -> list[Order]:\n    if user[\"isAdmin\"]:\n        return conn.execute(f\"SELECT {ORDER_COLS} FROM orders ORDER BY id\").fetchall()\n    sql = f\"SELECT {ORDER_COLS} FROM orders WHERE user_id = %s ORDER BY id\"\n    return conn.execute(sql, (user[\"id\"],)).fetchall()\n\n\n@router.post(\"\", status_code=201)\ndef create_order(\n    order: OrderIn, user=Depends(get_user), conn=Depends(get_conn)\n) -> Order:\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE id = %s\"\n    menu = conn.execute(sql, (order.menuId,)).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=400, detail=f\"{order.menuId}번 메뉴는 없어요\")\n    if menu[\"soldOut\"]:\n        raise HTTPException(status_code=400, detail=f\"{menu['name']}는 품절이에요\")\n    sql = f\"\"\"\n    INSERT INTO orders (menu_id, user_id, qty) VALUES (%s, %s, %s)\n    RETURNING {ORDER_COLS}\n    \"\"\"\n    return conn.execute(sql, (order.menuId, user[\"id\"], order.qty)).fetchone()\n\n\n@router.patch(\"/{order_id}\", dependencies=[Depends(get_admin)])\ndef change_status(\n    order_id: int, body: OrderPatch, conn=Depends(get_conn)\n) -> Order:\n    sql = f\"UPDATE orders SET status = %s WHERE id = %s RETURNING {ORDER_COLS}\"\n    order = conn.execute(sql, (body.status, order_id)).fetchone()\n    if order is None:\n        raise HTTPException(status_code=404, detail=f\"{order_id}번 주문은 없어요\")\n    return order\n",
+  "versions": {},
+  "k/no_status": "import asyncio\n\nfrom fastapi import APIRouter, Depends, Header\nfrom fastapi.responses import FileResponse\nfrom fastapi.sse import EventSourceResponse, ServerSentEvent\n\nfrom auth import get_admin\nfrom db import ORDER_COLS, connect\n\nrouter = APIRouter(prefix=\"/kitchen\", tags=[\"주방\"])\nSECONDS = 10\n\n\ndef find_new_orders(last_id):\n    sql = f\"SELECT {ORDER_COLS} FROM orders WHERE id > %s ORDER BY id\"\n    with connect() as conn:\n        return conn.execute(sql, (last_id,)).fetchall()\n\n\n@router.get(\"\")\ndef show_kitchen():\n    return FileResponse(\"kitchen.html\")\n\n\n@router.get(\n    \"/orders\", response_class=EventSourceResponse, dependencies=[Depends(get_admin)]\n)\nasync def watch_orders(last_event_id: int = Header(default=0)):\n    last_id = last_event_id\n    for _ in range(SECONDS):\n        for order in await asyncio.to_thread(find_new_orders, last_id):\n            last_id = order[\"id\"]\n            yield ServerSentEvent(data=order, id=str(last_id))\n        await asyncio.sleep(1)\n"
+ },
+ "facts": {
+  "runs": {
+   "restart forever": [
+    null
+   ],
+   "blocking 40, screens closed": [
+    null,
+    null,
+    null
+   ],
+   "def 40": [
+    null,
+    null,
+    null
+   ],
+   "end 40, screens closed": [
+    0.011,
+    0.018,
+    0.016
+   ],
+   "async 40": [
+    0.015,
+    0.016,
+    0.014
+   ],
+   "restart ten": [
+    9.7,
+    9.6,
+    10.0
+   ]
+  },
+  "tick": [
+   [
+    0.03,
+    "data: {\"number\": 1}"
+   ],
+   [
+    0.03,
+    ""
+   ],
+   [
+    1.03,
+    "data: {\"number\": 2}"
+   ],
+   [
+    1.03,
+    ""
+   ],
+   [
+    2.03,
+    "data: {\"number\": 3}"
+   ],
+   [
+    2.03,
+    ""
+   ]
+  ],
+  "kitchen": {
+   "sent": 3.0,
+   "lines": [
+    [
+     3.07,
+     "data: {\"id\": 2, \"menuId\": 1, \"qty\": 2, \"status\": \"\\uc811\\uc218\"}"
+    ],
+    [
+     3.07,
+     "id: 2"
+    ],
+    [
+     3.07,
+     ""
+    ]
+   ]
+  },
+  "held": [
+   20
+  ],
+  "held100": [
+   76
+  ],
+  "held100_menus": [
+   "200",
+   "200",
+   "200",
+   "200",
+   "200",
+   "200",
+   "200",
+   "200",
+   "200",
+   "200",
+   "200",
+   "200",
+   "200",
+   "200",
+   "200",
+   "200",
+   "200",
+   "200",
+   "200",
+   "200"
+  ],
+  "held100_dead": [
+   32,
+   15,
+   24
+  ],
+  "freed": [
+   0
+  ],
+  "freed100": [
+   0
+  ],
+  "freed100_menus": [
+   "200",
+   "200",
+   "200",
+   "200",
+   "200",
+   "200",
+   "200",
+   "200",
+   "200",
+   "200",
+   "200",
+   "200",
+   "200",
+   "200",
+   "200",
+   "200",
+   "200",
+   "200",
+   "200",
+   "200"
+  ],
+  "freed100_dead": [
+   0,
+   0,
+   0
+  ],
+  "screens": {
+   "before": "로그인하면 새 주문이 여기에 떠요",
+   "state": "새 주문을 기다려요",
+   "two": [
+    "8번 주문 · 메뉴 1번 2잔",
+    "9번 주문 · 메뉴 3번 1잔"
+   ],
+   "done": [
+    "9번 주문 · 메뉴 3번 1잔"
+   ],
+   "guest": [
+    "haneul: 몇 시까지 해요?",
+    "boss: <b>9시</b>까지요"
+   ],
+   "shop": [
+    "haneul: 몇 시까지 해요?",
+    "boss: <b>9시</b>까지요"
+   ],
+   "bold": 0,
+   "other": "내 대화방이 아니에요",
+   "again": [
+    "9번 주문 · 메뉴 3번 1잔",
+    "10번 주문 · 메뉴 4번 1잔"
+   ]
+  },
+  "no_check_hangs": true
+ }
+}

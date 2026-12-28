@@ -1,0 +1,99 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-28T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "배포 준비",
+  "order": [
+    "cover",
+    "toc",
+    "crowd",
+    "rundev",
+    "clients",
+    "each",
+    "pool",
+    "once",
+    "stuck",
+    "lock",
+    "turn",
+    "fixed",
+    "shared",
+    "limits",
+    "three_ways",
+    "oldtests",
+    "newtests",
+    "line",
+    "logs",
+    "order",
+    "warn",
+    "inquiry",
+    "off",
+    "health",
+    "ask_health",
+    "back",
+    "proxy",
+    "forwarded",
+    "trust",
+    "graceful",
+    "signals",
+    "workers",
+    "four",
+    "closed",
+    "size",
+    "checklist",
+    "next",
+    "trouble",
+    "recap"
+  ],
+  "sections": {
+    "p1": {
+      "description": "손님 150명이 오자 500이 나가요",
+      "start": "crowd"
+    },
+    "p2": {
+      "description": "연결을 미리 열어 돌려 쓰기",
+      "start": "pool"
+    },
+    "p3": {
+      "description": "켜질 때 한 번 만들어 같이 쓰기",
+      "start": "shared"
+    },
+    "p4": {
+      "description": "서버에 기록 남기기",
+      "start": "line"
+    },
+    "p5": {
+      "description": "데이터베이스가 꺼진 날",
+      "start": "off"
+    },
+    "p6": {
+      "description": "배포한 곳에서 달라지는 것",
+      "start": "proxy"
+    },
+    "p7": {
+      "description": "실제 상황",
+      "start": "closed"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

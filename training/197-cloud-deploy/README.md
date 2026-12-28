@@ -183,7 +183,7 @@ aws ecs create-express-gateway-service \
 - 비밀 값을 꺼낼 권한도 줘야 해요. Cloud Run은 서비스 계정에 `roles/secretmanager.secretAccessor`를, ECS는 첫째 역할에 `secretsmanager:GetSecretValue`를 더해요. 빼먹으면 서비스가 안 켜져요.
 - AWS의 역할 두 개는 "이미지와 비밀 값을 가져올 권한"과 "로드 밸런서를 만들 권한"을 ECS에 빌려주는 거예요.
 - `--allow-unauthenticated`는 누구나 부를 수 있게 열어요. 빼면 구글 계정의 권한이 있는 사람만 불러요. 관리용 API라면 빼요.
-- `--health-check-path`는 ECS가 앱이 살아 있는지 물어볼 주소예요. 로그인해야 열리는 주소를 적으면 서버가 계속 다시 켜져요.
+- `--health-check-path`는 ECS가 앱이 살아 있는지 물어볼 주소예요. 로그인해야 열리는 주소를 적으면 서버가 계속 다시 켜져요. 5강의 이미지에는 `/health`가 없어서 첫 주소 `/`를 적었어요. FastAPI 19강의 `/health`를 넣은 앱이라면 그 주소로 바꿔요.
 - 끝나면 `gcloud run services delete cafe-api --region asia-northeast3`이나 `aws ecs delete-express-gateway-service --service-arn 서비스_ARN`으로 지우고, AWS에서는 로드 밸런서까지 없어졌는지 봐요. 저장소의 이미지도 따로 지워요.
 
 **Lambda는 언제 쓰나요?** 파일이 올라오면 작게 줄이기, 매일 밤 한 번 정리하기처럼 짧고 가끔 도는 일 하나에 맞아요. 여러 주소를 가진 웹 API는 컨테이너가 편해요. 2026년 10월에 웹 서버를 그대로 올리는 Lambda Web Functions가 나왔지만, 나올 때는 Node.js만 됐어요.
