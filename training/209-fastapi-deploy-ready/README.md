@@ -268,7 +268,7 @@ app.middleware("http")(write_log)
         return None
 ```
 
-17강의 `cache.py`에도 남겨요. `from settings` 줄 위에 같은 `import`를 더하고, 네 곳의 `except redis.RedisError`에 `as error`를 붙인 뒤 바로 아래에 `log.warning("Redis에 닿지 않아요 %r", error)`를 적어요. `pass`는 지워요.
+17강의 `cache.py`에도 남겨요. `from settings` 줄 위에 같은 `import`를 더하고, 네 곳의 `except redis.RedisError`에 `as error`를 붙인 뒤 바로 아래에 `log.warning("Redis에서 오류가 났어요 %s", error)`를 적어요. `pass`는 지워요.
 배달 요금 서버를 `Ctrl+C`로 끄고, 카페 서버를 다시 켠 뒤 요청을 보내요.
 
 ```bash

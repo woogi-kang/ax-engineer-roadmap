@@ -14,7 +14,7 @@ def load(key):
     try:
         saved = store.get(key)
     except redis.RedisError as error:
-        log.warning("Redis에 닿지 않아요 %r", error)
+        log.warning("Redis에서 오류가 났어요 %s", error)
         return None
     return None if saved is None else json.loads(saved)
 
@@ -23,14 +23,14 @@ def save(key, value, seconds):
     try:
         store.set(key, json.dumps(value), ex=seconds)
     except redis.RedisError as error:
-        log.warning("Redis에 닿지 않아요 %r", error)
+        log.warning("Redis에서 오류가 났어요 %s", error)
 
 
 def forget(key):
     try:
         store.delete(key)
     except redis.RedisError as error:
-        log.warning("Redis에 닿지 않아요 %r", error)
+        log.warning("Redis에서 오류가 났어요 %s", error)
 
 
 def count_up(key, seconds):
@@ -40,5 +40,5 @@ def count_up(key, seconds):
             pipe.expire(key, seconds, nx=True)
             return pipe.execute()[0]
     except redis.RedisError as error:
-        log.warning("Redis에 닿지 않아요 %r", error)
+        log.warning("Redis에서 오류가 났어요 %s", error)
         return 0

@@ -236,7 +236,7 @@ curl -i -X POST localhost:8000/token -d "username=haneul" -d "password=cafe-pass
 
 ### 6. Redis가 꺼져도 답하기
 
-`docker stop my-redis`로 끄고 `curl -i localhost:8000/menus`를 쳐요. 로그인은 `count_up`의 `except` 덕분에 되는데 메뉴판은 `500`이에요. `cache.py`의 `store`와 `load`를 바꿔요.
+`docker stop my-redis`로 끄고 `curl -i localhost:8000/menus`를 쳐요. 메뉴판이 `500`이에요. 로그인도 횟수를 세는 줄은 지나가는데 `forget`에서 멈춰 `500`이에요. `cache.py`의 `store`와 `load`를 바꿔요.
 
 ```python
 store = redis.Redis.from_url(
