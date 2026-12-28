@@ -1,0 +1,37 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: ~/cafe-orders
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collected 8 items
+
+test_decide.py .F.F....                                                  [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_limit[30-\uc811\uc218] __________________________
+
+qty = 30, want = '접수'
+
+    @pytest.mark.parametrize("qty, want", [(29, "접수"), (30, "접수"), (31, "사람")])
+    def test_limit(qty, want):
+>       assert decide(make(qty=qty), TODAY)[0] == want
+E       AssertionError: assert '사람' == '접수'
+E         
+E         - 접수
+E         + 사람
+
+test_decide.py:19: AssertionError
+__________________________ test_big_order_goes_first ___________________________
+
+    def test_big_order_goes_first():
+>       assert decide(make(qty=40, time="없음"), TODAY)[0] == "사람"
+E       AssertionError: assert '되묻기' == '사람'
+E         
+E         - 사람
+E         + 되묻기
+
+test_decide.py:24: AssertionError
+=========================== short test summary info ============================
+FAILED test_decide.py::test_limit[30-\uc811\uc218] - AssertionError: assert '...
+FAILED test_decide.py::test_big_order_goes_first - AssertionError: assert '되...
+========================= 2 failed, 6 passed in 0.17s ==========================

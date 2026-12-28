@@ -42,7 +42,9 @@
     {"title": "AI 에이전트와 하네스", "summary": "워크플로와 에이전트를 비교하고, Claude Code를 로컬 모델로 돌려 규칙, 훅, 권한, 스킬, 서브에이전트로 에이전트를 묶어요.",
      "groups": [{"title": "워크플로와 에이전트", "from": "165", "to": "165"}, {"title": "하네스", "from": "166", "to": "169"}]},
     {"title": "LLM 운영", "summary": "LLM 서비스의 비용을 세고, 요청을 추적하고, 평가를 자동으로 돌리고, 가드레일을 두고, 판을 고정해 나눠 내보내요.",
-     "groups": [{"title": "운영", "from": "170", "to": "174"}]}
+     "groups": [{"title": "운영", "from": "170", "to": "174"}]},
+    {"title": "AI 에이전트 실무", "summary": "남이 맡긴 일을 담당자에게 묻고, 맡길 단계를 고르고, 통과 조건으로 적고, 작은 시연으로 확인받아 넘겨요.",
+     "groups": [{"title": "현업 문제를 에이전트 과제로 바꾸기", "from": "210", "to": "213"}]}
   ],
   "chapters": [
     {"dir": "01-linux-terminal", "title": "터미널 기본 명령어", "short": "터미널 기본 명령어", "track": "터미널",
@@ -559,7 +561,19 @@
      "commands": "`uv run compare.py 모델` `uv run diff.py 결과1 결과2` `ollama.ps()` `response.eval_count`", "slides": "compare-models-slides.html", "level": "응용", "keyword": "평가셋 · 선택 기록"},
     {"dir": "187-on-device-ai", "title": "온디바이스 AI", "short": "온디바이스 AI", "track": "AI",
      "goal": "휴대폰과 브라우저에 들어 있는 모델을 견주고, 내장 모델이 없으면 우리 서버로 넘기는 페이지를 만들어요",
-     "commands": "`LanguageModel.availability()` `LanguageModel.create()` `uv run fastapi dev`", "slides": "on-device-ai-slides.html", "level": "응용", "keyword": "Prompt API · 대비책"}
+     "commands": "`LanguageModel.availability()` `LanguageModel.create()` `uv run fastapi dev`", "slides": "on-device-ai-slides.html", "level": "응용", "keyword": "Prompt API · 대비책"},
+    {"dir": "210-work-interview", "title": "담당자에게 묻고 일 적기", "short": "묻고 일 적기", "track": "AI",
+     "goal": "챗봇을 부탁받고 매니저에게 먼저 물은 다음, 들은 말을 4주 기록과 견줘 업무 카드 한 장을 써요",
+     "commands": "`uv run manager.py` `uv run baseline.py` `orders[orders[\"asked_again\"] >= 1]` `missing[\"confirm_min\"].median()`", "slides": "work-interview-slides.html", "level": "응용", "keyword": "업무 카드 · 문제 정의"},
+    {"dir": "211-choose-task", "title": "맡길 일과 맡기지 않을 일 고르기", "short": "맡길 일 고르기", "track": "AI",
+     "goal": "업무를 단계로 나눠 없앨지, 규칙이나 모델, 사람에게 맡길지 고르고, 주문 글 나누기를 세 방법으로 만들어 재요",
+     "commands": "`uv run compare.py` `uv run compare.py new` `read_order(text)` `decide(order, TODAY)`", "slides": "choose-task-slides.html", "level": "응용", "keyword": "자동화 범위 · 규칙과 모델"},
+    {"dir": "212-pass-conditions", "title": "요구사항을 통과 조건으로 바꾸기", "short": "통과 조건 쓰기", "track": "AI",
+     "goal": "\"실수 없이 친절하게\"를 넣을 것과 나와야 할 것이 있는 조건으로 바꾸고, pytest와 실행 계약 한 장으로 옮겨요",
+     "commands": "`uv add --dev pytest` `uv run pytest` `uv run pytest -q` `decide(make(qty=31), TODAY)`", "slides": "pass-conditions-slides.html", "level": "응용", "keyword": "통과 조건 · 실행 계약"},
+    {"dir": "213-demo-handoff", "title": "작은 시연으로 확인받고 넘기기", "short": "시연하고 넘기기", "track": "AI",
+     "goal": "답장 초안만 보여 주는 시연을 써 보게 하고, 바뀐 조건을 테스트부터 따라간 다음, 제안서 한 장으로 넘겨요",
+     "commands": "`uv run demo.py` `cat bakery.txt` `uv run pytest -q` `uv run effect.py`", "slides": "demo-handoff-slides.html", "level": "응용", "keyword": "시연 · 제안서"}
   ],
   "extras": [
     {"dir": "dev-setup", "title": "개발 환경 한 번에 준비하기", "related": ["01-linux-terminal", "02-git-basics", "05-git-graph", "80-nvm-npm", "117-firebase-intro"],
