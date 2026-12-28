@@ -264,9 +264,9 @@ def main():
     # ---- ~/cafe-api as it stands after 13강, with its own .venv ----
     shutil.copytree(os.path.join(STEPS, "s191"), API)
     open(os.path.join(API, "README.md"), "w").close()
-    secret = subprocess.run(["openssl", "rand", "-hex", "32"], capture_output=True, text=True).stdout.strip()
+    ENV["SECRET_KEY"] = subprocess.run(["openssl", "rand", "-hex", "32"], capture_output=True, text=True).stdout.strip()   # only in this process, never in a file
     with open(os.path.join(API, ".env"), "w") as f:
-        f.write(f'DSN="host=localhost port={PG_PORT} dbname=shop_demo user=postgres password=cafe1234"\nSECRET_KEY={secret}\nALLOW_ORIGIN=http://localhost:5173\n')
+        f.write(f'DSN="host=localhost port={PG_PORT} dbname=shop_demo user=postgres password=cafe1234"\nALLOW_ORIGIN=http://localhost:5173\n')
     subprocess.run([UV, "sync"], cwd=API, env=ENV, capture_output=True, check=True)
 
     # ---- why: cafe.sql again wipes the orders; ALTER TABLE by hand reaches one database only ----
@@ -299,7 +299,7 @@ def main():
     RES["versions"] = {"uv": sh(f"{UV} --version"), "python": sh(f"{UV} run python --version"), "curl": sh("curl --version").splitlines()[0],
                        "server": sh(f"{PSQL} -tA -c 'SHOW server_version'"),
                        "packages": {m.group(1): m.group(2) for m in re.finditer(r"^(fastapi|pydantic|starlette|uvicorn|psycopg|sqlmodel|sqlalchemy|alembic|pytest)\s+(\S+)", pk, re.M)}}
-    env = real(f"DSN={DSN}orm_demo\nSECRET_KEY={secret}\nALLOW_ORIGIN=http://localhost:5173\n")
+    env = real(f"DSN={DSN}orm_demo\nALLOW_ORIGIN=http://localhost:5173\n")
     write(".env", env)
 
     # ---- the smallest ORM program ----

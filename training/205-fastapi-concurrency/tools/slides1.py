@@ -109,7 +109,7 @@ o.append(t1.box(3, i_, "3.0초", RED))
 o.append(tag(t1.xs(i_, t1.lines[i_][1]) + 40, t1.y(i_), "같이 물었는데 앞의 두 명을 기다렸어요", lt(RED), 3, 26))
 o.append(note_box(1200, 210, 624, b("배달비를 알려 주는 새 주소") + "<br>" + m("GET /delivery-fees", REQ) + "예요. 배달 회사에 물어보는 시간을 우선 1초 쉬기로 흉내 내요", REQ, 1, 28))
 o.append(note_box(1200, 420, 624, m("ask.py", CLI) + "<br>받아서 쓰는 파일이에요. 손님 여러 명이 동시에 요청하고 답이 온 시간을 적어요", CLI, 2, 28))
-W("three", o, "배달비를 알려 주는 주소를 만들었더니, 셋이 함께 물었을 때 셋째 손님이 3초를 기다려요. 실제로는 배달 회사에 물어보느라 걸리는 시간인데, 먼저 time.sleep(1)로 1초 쉬게 해서 흉내 냈어요. 함수 앞의 async는 뒤에서 배워요. 공식 문서의 예제에도 자주 보여서 그대로 따라 붙이기 쉬운 단어예요. ask.py는 나눠 드리는 파일이에요. 숫자 3은 손님 수, 그 뒤는 주소예요. 세 요청을 거의 같은 순간에 보내고 답이 온 시간을 찍어요. 혼자 물으면 1초, 셋이 물으면 1초, 2초, 3초예요." + REALN + TIMEN)
+W("three", o, "배달비를 알려 주는 주소를 만들었더니, 셋이 함께 물었을 때 셋째 손님이 3초를 기다려요. 실제로는 배달 회사에 물어보느라 걸리는 시간인데, 먼저 time.sleep(1)로 1초 쉬게 해서 흉내 냈어요. 함수 앞의 async는 뒤에서 배워요. 공식 문서의 예제에도 자주 보여서 그대로 따라 붙이기 쉬운 단어예요. ask.py는 나눠 드리는 파일이에요. 숫자 3은 손님 수, 그 뒤는 주소예요. Windows Git Bash에서는 새 창마다 export MSYS_NO_PATHCONV=1을 먼저 쳐요. 안 그러면 주소 앞에 C:/Program Files/Git이 붙어요. 세 요청을 거의 같은 순간에 보내고 답이 온 시간을 찍어요. 혼자 물으면 1초, 셋이 물으면 1초, 2초, 3초예요." + REALN + TIMEN)
 
 s3 = secs("sleep_async", 2)
 o = [sec("queue")] + head(P1, "서버가 쉬는 동안 다음 손님은 줄을 서요")
@@ -329,7 +329,7 @@ for k, (pt_, a, z) in enumerate(sq):
     o.append(L1.bar(k, a - base_, z - base_, NM[pt_][1], "1초", 1, delay=k * 400))
 o.append(L1.end(2, sq[2][2] - base_, "3초", RED, 1, size=40))
 o.append(p(f"position:absolute;left:96px;top:574px;font-size:31px;font-weight:700;color:{SRV}", "한꺼번에 · asyncio.gather", fade(2)))
-L2 = Line(96, 628, 1660, 3.5, 3, labw=330, rowh=78)
+L2 = Line(96, 636, 1660, 3.5, 3, labw=330, rowh=78)
 o.append(L2.grid())
 gb = min(a for _, a, _ in ga)
 for k, pt_ in enumerate(("/quick", "/town", "/dawn")):
@@ -414,7 +414,7 @@ lr = SC["limit"]
 t1 = T(96, 530, 1728, ask_rows("limit", 0) + [("cmd", lr[1]["cmd"]), ("out", clean(lr[1]["out"]))], 28, "다른 터미널 · cafe-api", fade(3))
 o.append(t1.html())
 o.append(t1.box(3, 1, f"200  {secs('limit', 0)[0]:.1f}초", SRV))
-o.append(table(96, t1.top + t1.h + 26, 1728, [("새벽배달이 느린 날", 560), ("기다린 시간", 420), ("손님이 본 것", 748)], [["제한과 except가 없을 때", "5초", "Internal Server Error"], ["timeout=2와 except", "2초", "빠른배달 3,500원, 동네배달 3,000원"]], 28, 66, attrs=fade(4), colors={(0, 2): RED, (1, 2): SRV, (0, 1): RED, (1, 1): SRV}))
+o.append(table(96, t1.top + t1.h + 26, 1728, [("새벽배달이 느린 날", 560), ("기다린 시간", 420), ("손님이 본 것", 748)], [["timeout과 except를 안 적었을 때", "5초", "Internal Server Error"], ["timeout=2와 except", "2초", "빠른배달 3,500원, 동네배달 3,000원"]], 28, 66, attrs=fade(4), colors={(0, 2): RED, (1, 2): SRV, (0, 1): RED, (1, 1): SRV}))
 W("two_fees", o, "제한 시간을 정했더니 손님은 2초 만에 두 곳의 배달비를 봐요. 새벽배달은 아직 답하지 않았지만 우리는 떠났어요. 2초는 우리가 고른 숫자예요. 평소에 1초 걸리는 일이라 조금 여유를 뒀어요. 너무 짧으면 멀쩡한 답도 버리고, 너무 길면 손님이 떠나요. 배달비처럼 없어도 다른 답을 보여 줄 수 있는 값에는 이렇게 빼는 방법이 맞아요. 결제처럼 빠지면 안 되는 요청은 몰래 빼지 말고 실패했다고 알려야 해요. 막대는 배달 요금 서버와 ask.py가 잰 시간으로 그렸어요." + REALN + TIMEN)
 
 nb = SC["nobody"][0]

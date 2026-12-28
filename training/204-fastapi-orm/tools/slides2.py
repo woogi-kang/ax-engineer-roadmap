@@ -159,14 +159,14 @@ yy = t_.top + t_.h + 34
 o.append(note_box(96, yy, 848, "주문 4개는 남았지만 손님이 적은 말은 모두 빈 글자가 됐어요. 오류도 나지 않아요.", RED, 1, 30))
 o.append(note_box(976, yy, 848, "이름만 바뀌고 내용은 그대로예요. 내리는 쪽도 이름을 되돌리는 한 줄로 고쳐요.", GR, 2, 30))
 o.append(caption(yy + 130, "줄 수가 같아서 더 늦게 알아채요. 그래서 실행하기 전에 파일을 읽어요", 3, size=33))
-W("lost", o, "만들어진 파일을 그대로 실행하면 요청 사항이 모두 빈 글자가 돼요. 오류도 없고 주문 수도 4개 그대로라, 손님이 얼음을 빼 달라고 한 것을 아무도 모른 채 지나가요. 오른쪽은 두 줄을 op.alter_column 한 줄로 바꾼 파일이에요. 이름만 바뀌고 내용은 남았어요. downgrade도 이름을 거꾸로 바꾸는 한 줄로 고쳐요. 두 결과는 같은 데이터를 담은 복사본 두 개에서 하나씩 실행해서 얻었어요. 서비스 중인 앱에서 이름을 바꾸면 옛 코드가 잠깐 memo를 찾다가 실패할 수 있어요. 이름은 꼭 필요할 때만 바꿔요. 왼쪽 파일은 화면에 맞추려고 괄호 안을 줄였고 psql 명령의 앞부분도 줄였어요." + ALEMN + PSQLN)
+W("lost", o, "만들어진 파일을 그대로 실행하면 요청 사항이 모두 빈 글자가 돼요. 오류도 없고 주문 수도 4개 그대로라, 손님이 얼음을 빼 달라고 한 것을 아무도 모른 채 지나가요. 2번 주문에는 견줘 보려고 요청 사항을 미리 적어 뒀어요. 오른쪽은 두 줄을 op.alter_column 한 줄로 바꾼 파일이에요. 이름만 바뀌고 내용은 남았어요. downgrade도 이름을 거꾸로 바꾸는 한 줄로 고쳐요. 두 결과는 같은 데이터를 담은 복사본 두 개에서 하나씩 실행해서 얻었어요. 서비스 중인 앱에서 이름을 바꾸면 옛 코드가 잠깐 memo를 찾다가 실패할 수 있어요. 이름은 꼭 필요할 때만 바꿔요. 왼쪽 파일은 화면에 맞추려고 괄호 안을 줄였고 psql 명령의 앞부분도 줄였어요." + ALEMN + PSQLN)
 
 o = [sec("review")] + head(P6, "자동으로 만든 파일이 놓치는 것은 내가 채워요")
 RV = [("표와 열을 더하고 지우기", "알아채요", "drop이 보이면 정말 지울 것인지 확인해요", GR), ("비워도 되는지 (nullable)", "알아채요", "있던 줄에 빈 값이 없는지 먼저 봐요", GR), ("이름 바꾸기", "더하기와 지우기로 나와요", "op.alter_column이나 op.rename_table로 고쳐요", RED),
-      ("server_default", "처음 설정에서는 안 봐요", "파일과 클래스에 함께 적어요", RED), ("CHECK 조건", "못 알아채요", "op.create_check_constraint를 직접 적어요", RED), ("있던 줄의 값 바꾸기", "하지 않아요", "op.execute로 UPDATE를 적어요", RED)]
+      ("server_default", "처음 설정에서는 안 봐요", "파일과 클래스에 함께 적어요", RED), ("CHECK 조건", "처음 설정에서는 못 알아채요", "op.create_check_constraint를 직접 적어요", RED), ("있던 줄의 값 바꾸기", "하지 않아요", "op.execute로 UPDATE를 적어요", RED)]
 o.append(table(96, 190, 1728, [("바꾼 것", 480), ("--autogenerate는", 520), ("내가 할 일", 728)], [[e(c) for c in r[:3]] for r in RV], 28, 94, attrs=STAGGER(1, 100), colors={(r, 1): RV[r][3] for r in range(6)}))
 o.append(note_box(96, 880, 1728, b("자동으로 만든 파일은 초안이에요. ", MIG) + "읽고, 테스트용 DB에 먼저 올리고, 테스트를 돌린 다음 다른 DB에 올려요.", MIG, 2, 31))
-W("review", o, "autogenerate가 잘하는 것과 못하는 것을 나눠 두면 읽을 곳이 정해져요. 표와 열이 생기고 없어지는 것, 비워도 되는지는 알아채요. 이름 바꾸기는 더하기와 지우기로 나오고, 기본값은 처음 설정에서는 비교하지 않아요. CHECK 조건을 새로 넣거나 바꾼 것도 알아채지 못해서 손으로 적어요. 이미 들어 있는 값을 바꾸는 일은 아예 하지 않아요. AI에게 변경 파일을 맡겨도 확인할 곳은 같아요. drop이 있는지, 있던 줄은 어떻게 되는지를 봐요. 기준은 Alembic 1.20 문서의 Auto Generating Migrations이고 2026년 12월 28일에 확인했어요. CHECK와 기본값은 우리 카페에서도 바꿔 보고 check가 아무 말도 하지 않는 것을 봤어요.")
+W("review", o, "autogenerate가 잘하는 것과 못하는 것을 나눠 두면 읽을 곳이 정해져요. 표와 열이 생기고 없어지는 것, 비워도 되는지는 알아채요. 이름 바꾸기는 더하기와 지우기로 나오고, 기본값은 처음 설정에서는 비교하지 않아요. CHECK 조건을 새로 넣거나 바꾼 것도 알아채지 못해서 손으로 적어요. 이름을 붙인 CHECK가 생기고 없어지는 것은 설정을 더하면 찾아 주지만, 조건의 내용이 바뀐 것은 그래도 몰라요. 이미 들어 있는 값을 바꾸는 일은 아예 하지 않아요. AI에게 변경 파일을 맡겨도 확인할 곳은 같아요. drop이 있는지, 있던 줄은 어떻게 되는지를 봐요. 기준은 Alembic 1.20 문서의 Auto Generating Migrations이고 2026년 12월 28일에 확인했어요. CHECK와 기본값은 우리 카페에서도 바꿔 보고 check가 아무 말도 하지 않는 것을 봤어요.")
 
 # =====================================================================================================================
 # Part 7
@@ -186,7 +186,7 @@ yy = t2.top + t2.h + 46
 o.append(fix(yy, m("uv run alembic upgrade head", SRV) + "로 표를 올려요. 변경 파일을 아직 안 만들었으면 " + m("revision", SRV) + "부터 해요", 3))
 o.append(note_box(96, yy + 90, 1728, "ORM은 클래스에 적힌 열을 모두 SELECT해요. 그래서 " + m("memo", OR) + "를 쓰지 않는 주소라도 orders를 읽으면 모두 실패해요.", OR, 4, 30))
 o.append(caption(yy + 190, "Git에서 동료의 코드를 받은 다음에도 upgrade head를 쳐요", 5, size=34))
-W("e_behind", o, "tables.py에 memo를 더하고 표를 안 올리면 주문을 읽는 모든 요청이 500이에요. 서버 터미널의 UndefinedColumn이 orders.memo가 없다고 알려 줘요. 13강에서 본 표와 코드가 어긋난 오류와 같은 종류예요. 이번에는 고치는 방법이 명령 한 줄이에요. 동료가 변경 파일을 더한 코드를 git pull로 받았을 때도 같은 오류가 나요. 코드를 받은 다음에는 uv sync와 alembic upgrade head를 함께 치는 습관을 들여요. 헤더와 긴 오류의 가운데는 줄였어요." + REALN)
+W("e_behind", o, "tables.py에 memo를 더하고 표를 안 올리면 주문을 읽는 모든 요청이 500이에요. 서버 터미널의 UndefinedColumn이 orders.memo가 없다고 알려 줘요. 13강에서 본 표와 코드가 어긋난 오류와 같은 종류예요. 이번에는 고치는 방법이 명령 한 줄이에요. 동료가 변경 파일을 더한 코드를 git pull origin main으로 받았을 때도 같은 오류가 나요. 코드를 받은 다음에는 uv sync와 alembic upgrade head를 함께 치는 습관을 들여요. 헤더와 긴 오류의 가운데는 줄였어요." + REALN)
 
 TG, LO = SC["behind_rev"][0], SC["lost"][0]
 o = [sec("e_target")] + head(P7, "Alembic이 거절할 때는 DB의 번호와 파일을 견줘요")
@@ -249,7 +249,7 @@ W("e_venv", o, "2파트에서 .venv를 지운 까닭이 이 화면이에요. 복
 P8 = "8. 함께 쓰고 배포할 때"
 FR = SC["fresh"]
 o = [sec("fresh")] + head(P8, "새 동료는 빈 데이터베이스에서 한 줄로 같은 표를 만들어요")
-t1 = T(96, 190, 1728, [("cmd", "git pull"), ("cmd", "uv sync"), ("cmd", "uv run alembic upgrade head")] + runs(alem("fresh"))[1:] + [("cmd", SC["fresh_dt"][0]["cmd"])] + [r for r in kinds(clean(SC["fresh_dt"][0]["out"]))[1:] if "rows)" not in r[1]], 26, "터미널 · 새 동료의 컴퓨터")
+t1 = T(96, 190, 1728, [("cmd", "git pull origin main"), ("cmd", "uv sync"), ("cmd", "uv run alembic upgrade head")] + runs(alem("fresh"))[1:] + [("cmd", SC["fresh_dt"][0]["cmd"])] + [r for r in kinds(clean(SC["fresh_dt"][0]["out"]))[1:] if "rows)" not in r[1]], 26, "터미널 · 새 동료의 컴퓨터")
 o.append(t1.html())
 i_ = t1.find("Running upgrade")
 o.append(t1.mark(1, i_, "create tables", MIG))
@@ -257,7 +257,7 @@ o.append(t1.mark(1, i_ + 1, "add memo", MIG))
 o.append(tag(t1.xs(i_ + 1, t1.lines[i_ + 1][1]) + 40, t1.y(i_ + 1), "우리가 겪은 순서 그대로", lt(MIG), 1, 26))
 yy = t1.top + t1.h + 40
 o.append(table(96, yy, 1728, [("", 300), ("cafe.sql 하나로 할 때", 700), ("변경 파일로 할 때", 728)], [["새 DB", "파일을 넣으면 돼요", "upgrade head"], ["쓰던 DB", "다시 넣으면 주문이 사라져요", "upgrade head. 남은 파일만 실행해요"]], 29, 78, attrs=STAGGER(2, 110), colors={(1, 1): RED, (0, 2): GR, (1, 2): GR}))
-W("fresh", o, "새 동료의 DB는 비어 있어요. 코드를 받고 upgrade head를 치면 두 파일이 차례로 실행돼서 우리와 같은 표가 돼요. 이미 쓰던 DB에서는 같은 명령이 남은 파일만 실행해요. 상태가 달라도 치는 명령이 같아요. 그래서 다음부터 cafe.sql은 표를 만드는 데 쓰지 않아요. 둘 다 고치면 언젠가 어긋나거든요. 처음에 넣을 메뉴처럼 데이터만 담은 파일은 따로 둬요. 두 사람이 같은 날 변경 파일을 하나씩 만들면 끝이 두 개가 돼서 upgrade head가 거절해요. alembic heads로 보고 alembic merge로 합치거나, 한쪽 파일을 다시 만들어요. 위 화면의 alembic 출력은 빈 DB orm_new에서 얻었고, git pull과 uv sync는 순서를 보여 주려고 적었어요." + ALEMN + PSQLN)
+W("fresh", o, "새 동료의 DB는 비어 있어요. 코드를 받고 upgrade head를 치면 두 파일이 차례로 실행돼서 우리와 같은 표가 돼요. 이미 쓰던 DB에서는 같은 명령이 남은 파일만 실행해요. 상태가 달라도 치는 명령이 같아요. 그래서 다음부터 cafe.sql은 표를 만드는 데 쓰지 않아요. 둘 다 고치면 언젠가 어긋나거든요. 처음에 넣을 메뉴처럼 데이터만 담은 파일은 따로 둬요. 두 사람이 같은 날 변경 파일을 하나씩 만들면 끝이 두 개가 돼서 upgrade head가 거절해요. alembic heads로 보고 alembic merge로 합치거나, 한쪽 파일을 다시 만들어요. 위 화면의 alembic 출력은 빈 DB orm_new에서 얻었고, git pull origin main과 uv sync는 순서를 보여 주려고 적었어요." + ALEMN + PSQLN)
 
 o = [sec("deploy")] + head(P8, "배포할 때는 표를 먼저 올리고, 그다음 새 코드를 켜요")
 ST_ = [("1", "백업", "서비스 DB를 따로 저장해요", GRAY), ("2", "alembic upgrade head", "한 번만 실행해요", MIG), ("3", "새 코드로 서버 켜기", "memo를 읽고 써요", GR)]

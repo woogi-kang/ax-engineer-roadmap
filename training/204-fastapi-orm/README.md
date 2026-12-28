@@ -344,7 +344,7 @@ uv run alembic check
 
 ### 변형: 비워도 되는 열 더하기
 
-`UserRow` 맨 아래에 `phone: str | None = Field(default=None, sa_type=Text)`를 더해요. `orm_demo`에는 손님이 두 명 있어요. `server_default` 없이 올리면 실패할지 먼저 적고, `revision`과 `upgrade head`를 해 봐요. 이번에는 통과하고, 있던 두 사람의 `phone`은 NULL이에요. 되돌리려면 `uv run alembic downgrade -1`로 내린 다음 파일과 `phone` 줄을 지워요. 순서를 바꾸면 32쪽의 `Can't locate revision`을 만나요.
+`UserRow` 맨 아래에 `phone: str | None = Field(default=None, sa_type=Text)`를 더해요. `orm_demo`에는 손님이 두 명 있어요. `server_default` 없이 올리면 실패할지 먼저 적고, `revision`과 `upgrade head`를 해 봐요. 이번에는 통과하고, 있던 두 사람의 `phone`은 NULL이에요. `orm_test`에는 올리지 않았으니 이 상태로 `uv run pytest`를 돌리면 실패해요. 되돌리려면 `uv run alembic downgrade -1`로 내린 다음 파일과 `phone` 줄을 지워요. 순서를 바꾸면 32쪽의 `Can't locate revision`을 만나요.
 
 ## 명령어 요약
 

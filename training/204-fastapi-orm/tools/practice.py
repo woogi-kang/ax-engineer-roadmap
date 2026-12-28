@@ -31,7 +31,7 @@ CELLS = [
     cell("stamp", "stamp", "이미 표가 있는 데이터베이스에 번호만 적기", [step("stamp", 0, "표는 건드리지 않아요."), step("stamp", 1, "끝까지 한 것으로 돼 있어요.")]),
     cell("memo", "apply", "주문을 남긴 채로 열 더하기", [step("up_both", 0, "테스트용 DB에 먼저 올려요."), step("up_both", 1, "주문이 있는 orm_demo에도 올려요."), step("rows", 0, "주문 3개가 그대로 있고 memo가 생겼어요.")]),
     cell("history", "history", "변경 파일의 순서와 지금 자리 보기", [step("history", 0, "위가 최근 파일이에요."), step("history", 1, "이 DB는 끝까지 왔어요."), step("history", 2, "클래스에 파일로 안 만든 변경이 없어요.")]),
-    cell("lost", "lost", "만들어진 파일을 그대로 실행하면 사라지는 것", [step("rename_lost2", 0, "그대로 실행한 복사본이에요. request가 모두 비었어요."), step("rename_ok2", 0, "alter_column으로 고친 복사본이에요. 요청 사항이 남아 있어요.")]),
+    cell("lost", "lost", "만들어진 파일을 그대로 실행하면 사라지는 것", [step("rename_lost2", 0, "그대로 실행한 복사본이에요. 2번과 4번 주문에 요청 사항이 있었는데 request가 모두 비었어요."), step("rename_ok2", 0, "alter_column으로 고친 복사본이에요. 요청 사항이 남아 있어요.")]),
 ]
 ver = json.load(open(os.path.join(HERE, "out", "res.json")))["versions"]
 json.dump({"v": 1, "kind": "replay", "source": "204-fastapi-orm/tools/practice.py. 출력은 tools/demo.py가 PostgreSQL 18.7과 Alembic 1.20.1로 실제로 실행한 결과예요.", "cells": CELLS},

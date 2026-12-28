@@ -68,7 +68,7 @@ o.append(t2.box(2, t2.find("does not exist"), 'column "memo" does not exist', RE
 o.append(tag(t2.xs(1, t2.lines[1][1]) + 40, t2.y(1), "테스트용 DB에는 열이 없어요", lt(RED), 2, 26))
 yy = t2.top + t2.h + 40
 o.append(note_box(96, yy, 1728, b("손으로 친 명령은 어디에도 남지 않아요. ", RED) + "동료의 컴퓨터, 테스트용 DB, 서비스 서버의 DB에 누가 무엇을 쳤는지 알 수 없어요.", RED, 3, 32))
-W("alter", o, "SQL 과목에서 배운 ALTER TABLE을 쓰면 주문을 남긴 채로 열을 더해요. 문제는 그다음이에요. 데이터베이스는 하나가 아니에요. 서버가 쓰는 것, 테스트가 쓰는 것, 동료 컴퓨터에 있는 것, 서비스 서버에 있는 것이 따로예요. 터미널에 한 번 치고 지나간 명령은 기록이 없어서, 어느 DB에 무엇을 했는지 곧 헷갈려요. 코드는 Git으로 바뀐 기록이 남는데 표는 그렇지 않은 거예요." + PSQLN)
+W("alter", o, "SQL 과목에서 배운 ALTER TABLE을 쓰면 주문을 남긴 채로 열을 더해요. 문제는 그다음이에요. 데이터베이스는 하나가 아니에요. 서버가 쓰는 것, 테스트가 쓰는 것, 동료 컴퓨터에 있는 것, 서비스 서버에 있는 것이 따로예요. 터미널에 한 번 치고 지나간 명령은 기록이 없어서, 어느 DB에 무엇을 했는지 곧 헷갈려요. 코드는 Git으로 바뀐 기록이 남는데 표는 그렇지 않은 거예요. 이 ALTER TABLE을 따라 쳤다면 orm.sql을 다시 넣고 다음으로 가요. 열이 남아 있으면 뒤에서 클래스와 표가 다르다고 나와요." + PSQLN)
 
 o = [sec("plan")] + head(P1, "표를 바꾸는 순서도 코드처럼 파일로 남겨요")
 for k, (x, t_, s_, c_) in enumerate(((96, "tables.py", "표를 파이썬 클래스로 적어요", GR), (700, "versions/", "표를 바꾸는 파일이 차례로 쌓여요", MIG))):
@@ -149,7 +149,7 @@ yy = t1.top + t1.h + 40
 o.append(note_box(960, yy, 864, m("menu.name", GR) + "처럼 점으로 읽어요. 앞에서는 " + m('menu["name"]') + "으로 읽었어요.", GR, 2, 29))
 o.append(note_box(960, yy + 130, 864, m("echo=True", OR) + "를 적으면 보낸 SQL이 터미널에 나와요. 배울 때와 이상할 때만 켜요.", OR, 3, 29))
 o.append(caption(890, "ORM을 써도 데이터베이스가 받는 것은 SQL이에요", 4, size=34))
-W("try", o, "session.get에 클래스와 번호를 주면 그 줄이 객체로 돌아와요. 오른쪽이 실제로 보낸 SQL이에요. 우리가 쓰던 SELECT와 WHERE가 그대로 있어요. 값 1은 SQL에 붙이지 않고 따로 보내요. 7강에서 %s로 하던 일을 SQLModel이 대신해요. 그래서 SQL 인젝션 걱정도 같은 방법으로 막아져요. ORM을 써도 데이터베이스가 받는 것은 SQL이에요. echo=True를 켜 두면 언제든 확인할 수 있어요. 화면에서는 줄마다 앞에 붙는 날짜와 이름을 줄였고, 위쪽의 접속 준비 줄도 줄였어요. try_orm.py는 보고 나서 지워요." + REALN)
+W("try", o, "session.get에 클래스와 번호를 주면 그 줄이 객체로 돌아와요. 오른쪽이 실제로 보낸 SQL이에요. 우리가 쓰던 SELECT와 WHERE가 그대로 있어요. 값 1은 SQL에 붙이지 않고 따로 보내요. 8강에서 %s로 하던 일을 SQLModel이 대신해요. 그래서 SQL 인젝션 걱정도 같은 방법으로 막아져요. ORM을 써도 데이터베이스가 받는 것은 SQL이에요. echo=True를 켜 두면 언제든 확인할 수 있어요. 화면에서는 줄마다 앞에 붙는 날짜와 이름을 줄였고, 위쪽의 접속 준비 줄도 줄였어요. try_orm.py는 보고 나서 지워요." + REALN)
 
 FT = F["first/tables.py"]
 o = [sec("tables")] + head(P2, "cafe.sql의 약속을 빠짐없이 옮기면 표가 똑같아져요")
@@ -243,7 +243,7 @@ o.append(tag(e2.end(1) + 40, e2.cy(1), "응답은 Menu 모양으로 나가요", 
 t1 = T(96, e2.top + e2.h + 24, 1728, [("cmd", AP[2]["cmd"])] + kinds(clean(AP[2]["out"])) + [("cmd", AP[3]["cmd"])] + no_headers(kinds(clean(AP[3]["out"]))), 26, "터미널 · 손님", attrs=fade(5))
 t1 = T(96, e2.top + e2.h + 24, 1728, [r for r in t1.lines if r[1].strip()], 26, "터미널 · 손님", attrs=fade(5)); BOXES.pop(-2)
 o.append(t1.html())
-W("get", o, "session.get은 기본 키로 한 줄을 찾아 주고, 없으면 None을 돌려줘요. 404를 보내는 코드는 우리가 적어요. 보기, 고치기, 지우기 세 곳에서 똑같이 쓰니까 find_menu라는 함수로 뺐어요. 앞에 밑줄이나 데코레이터가 없는 보통 함수예요. read_menu는 MenuRow 객체를 그대로 돌려주는데, 반환 타입이 Menu라서 FastAPI가 속성을 읽어 Menu 모양의 JSON으로 바꿔요. 11강에서 배운 응답 모델이 여기서도 나갈 칸을 정해요. users 표를 돌려줄 때 password_hash가 새지 않는 것도 이 덕분이에요. 404 응답의 헤더는 줄였어요." + REALN)
+W("get", o, "session.get은 기본 키로 한 줄을 찾아 주고, 없으면 None을 돌려줘요. 404를 보내는 코드는 우리가 적어요. 보기, 고치기, 지우기 세 곳에서 똑같이 쓰니까 find_menu라는 함수로 뺐어요. 앞에 밑줄이나 데코레이터가 없는 보통 함수예요. read_menu는 MenuRow 객체를 그대로 돌려주는데, 반환 타입이 Menu라서 FastAPI가 속성을 읽어 Menu 모양의 JSON으로 바꿔요. 6강에서 배운 응답 모델이 여기서도 나갈 칸을 정해요. users 표를 돌려줄 때 password_hash가 새지 않는 것도 이 덕분이에요. 404 응답의 헤더는 줄였어요." + REALN)
 
 o, ea, eb, t1 = pair("insert", "add로 올리고, commit으로 저장하고, refresh로 다시 읽어요", "create_menu", 4, log_fs=22, clip=(20, None), split=(780, 924))
 for od, w_, needle, c_ in ((1, "session.add(menu)", None, GRAY), (2, "session.commit()", "INSERT INTO", OR), (3, "session.refresh(menu)", "SELECT menus.id", CLI)):
@@ -327,7 +327,7 @@ o.append(tag(t2.xs(i_, t2.lines[i_][1]) + 60, t2.y(i_ + 1), "클래스에는 있
 yy = t2.top + t2.h + 40
 o.append(note_box(96, yy, 830, "앞에 " + m("DSN=…", OR) + "을 붙이면 그 명령 한 번만 다른 DB를 봐요. 11강에서 배운 대로 환경 변수가 " + m(".env") + "를 이겨요.", OR, 3, 29))
 o.append(note_box(960, yy, 864, "따옴표 안의 " + m("create tables", MIG) + "는 파일 이름에 붙어요. 무엇을 바꾸는지 짧은 영어로 적어요.", MIG, 4, 29))
-W("rev1", o, "alembic check는 클래스와 실제 표가 같은지 비교해 줘요. orm_demo는 다를 것이 없다고 나와요. 클래스를 cafe.sql대로 잘 적었다는 확인이에요. 첫 파일은 표가 없는 orm_test와 비교해서 만들어요. 지금 orm_demo와 비교하면 다른 곳이 없어서 빈 파일이 나와요. revision은 변경 파일 하나를 만들라는 말이고, --autogenerate는 비교해서 내용을 채우라는 말이에요. 이 명령은 파일만 만들어요. 표는 아직 바뀌지 않았어요. TEST_DSN은 이 터미널에서만 쓰는 이름이라 새로 열면 다시 적어요. INFO로 시작하는 준비 줄은 줄였어요." + ALEMN)
+W("rev1", o, "alembic check는 클래스와 실제 표가 같은지 비교해 줘요. orm_demo는 다를 것이 없다고 나와요. 클래스를 cafe.sql대로 잘 적었다는 확인이에요. 첫 파일은 표가 없는 orm_test와 비교해서 만들어요. 지금 orm_demo와 비교하면 다른 곳이 없어서 빈 파일이 나와요. revision은 변경 파일 하나를 만들라는 말이고, --autogenerate는 비교해서 내용을 채우라는 말이에요. 이 명령은 파일만 만들어요. 표는 아직 바뀌지 않았어요. TEST_DSN은 이 터미널에서만 쓰는 이름이라 새로 열면 다시 적어요. INFO로 시작하는 준비 줄은 줄였어요. 남은 줄도 앞의 INFO와 대괄호는 뺐어요. 여러분 화면에는 함께 보여요." + ALEMN)
 
 M1 = F["s204/migrations/versions/86887ad32c57_create_tables.py"]
 o = [sec("file")] + head(P4, "실행하기 전에 파일을 읽어요. 올리기와 내리기가 짝이에요")

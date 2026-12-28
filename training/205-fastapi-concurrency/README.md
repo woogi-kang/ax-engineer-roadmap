@@ -24,7 +24,7 @@
 - [FastAPI 13강](../191-fastapi-auth) 끝의 `~/cafe-api`에서 이어 해요. 14강에서 만든 폴더가 아니에요. 테스트 23개가 통과하는 상태면 돼요.
 - `my-pg` 컨테이너가 켜져 있어야 해요. 꺼져 있으면 `docker start my-pg`를 쳐요.
 - `await`를 [자바스크립트 12강](../78-js-async)에서 봤다면 더 쉬워요. 안 봤어도 괜찮아요.
-- 터미널을 세 개 써요. 하나는 카페 서버, 하나는 배달 요금 서버, 하나는 요청을 보내는 곳이에요. Windows는 Git Bash에서 쳐요.
+- 터미널을 세 개 써요. 하나는 카페 서버, 하나는 배달 요금 서버, 하나는 요청을 보내는 곳이에요. Windows는 Git Bash에서 치고, 새 창을 열 때마다 `export MSYS_NO_PATHCONV=1`을 먼저 쳐요. 이 줄이 없으면 Git Bash가 `/delivery-fees` 앞에 `C:/Program Files/Git`을 붙여서 `ask.py`가 멈춰요.
 - 이 교안의 화면은 코어 네 개짜리 Linux에서 실행한 결과예요. Mac과 Windows에서는 직접 돌려 보지 못했어요. 시간은 컴퓨터마다 조금씩 달라요.
 
 ## 구성
@@ -70,7 +70,7 @@
 
 ### 스레드로는 왜 계산이 안 빨라지나요? (22~25쪽)
 
-파이썬 하나 안에서는 한 번에 한 스레드만 계산해요. GIL이라는 규칙이에요. 프로세스는 파이썬을 따로 켜는 거라 코어 수만큼 같은 순간에 계산해요. 대신 켜고 값을 주고받는 데 0.1초쯤 들어서, 금방 끝나는 계산은 나누면 오히려 느려요. 합계나 개수처럼 SQL로 되는 계산은 데이터베이스에 맡겨요.
+파이썬 하나 안에서는 한 번에 한 스레드만 계산해요. GIL이라는 규칙이에요. 프로세스는 파이썬을 따로 켜는 거라 코어 수만큼 같은 순간에 계산해요. 대신 켜고 값을 주고받는 시간이 들어요. `compare.py`에서는 0.1초쯤, 서버 안에서는 `fastapi` 명령을 다시 읽느라 0.6초쯤이에요. 그래서 1초 안에 끝나는 계산은 나누면 오히려 느려질 수 있어요. 합계나 개수처럼 SQL로 되는 계산은 데이터베이스에 맡겨요.
 
 프로세스에 넘기는 함수는 파일 맨 바깥에 적은 함수여야 해요. 새 파이썬이 그 파일을 읽어서 같은 이름을 찾아요. 그래서 계산 함수를 다른 것을 불러오지 않는 `sales.py`에 따로 둬요.
 
@@ -308,7 +308,7 @@ BOSS=복사한_토큰
 TOKEN=$BOSS uv run ask.py 1 /reports/sales /menus
 ```
 
-매출은 2초 안에 나오고 메뉴판은 바로 열려요. 마지막 두 줄을 `return list(map(total_sales, ORDER_COUNTS))` 한 줄로 바꾸면 3초가 넘어요. 거기에 `def` 앞의 `async`까지 붙이면 메뉴판도 함께 멈춰요. 재 봤으면 되돌려요.
+매출은 2초 안팎이고 메뉴판은 바로 열려요. 마지막 두 줄을 `return list(map(total_sales, ORDER_COUNTS))` 한 줄로 바꾸면 3초가 넘어요. 거기에 `def` 앞의 `async`까지 붙이면 메뉴판도 함께 멈춰요. 재 봤으면 되돌려요.
 
 ### 6. 가짜 배달 회사로 테스트하기
 
@@ -344,6 +344,7 @@ uv run pytest
 | 혼자면 빠른데 여럿이면 줄을 서요 | `async def` 안에서 `await` 없이 기다려요 | `def`로 바꾸거나 `await` 되는 도구 쓰기 |
 | `'coroutine' object has no attribute 'json'` | `await`를 빼먹었어요 | `res = await client.get(path)` |
 | `SyntaxError: 'async with' outside async function` | `def` 앞에 `async`가 없어요 | `async def`로 고치기 |
+| `InvalidURL: URL can't contain control characters`와 `Program Files/Git` | Git Bash가 `/delivery-fees`를 Windows 경로로 바꿨어요 | `export MSYS_NO_PATHCONV=1` |
 | `httpx2.ConnectError` | 배달 요금 서버가 꺼져 있어요 | 세 번째 터미널에서 `uv run fee_server.py` |
 | 배달비가 `[]`예요 | 세 곳이 모두 꺼졌거나 `FEE_URL`이 달라요 | `curl http://127.0.0.1:9000/quick`부터 확인 |
 | 매출이 `401`이에요 | 토큰이 비었거나 30분이 지났어요 | `boss`로 다시 로그인하고 `BOSS=`에 넣기 |

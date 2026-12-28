@@ -588,9 +588,9 @@
     "htmlSha256": "3f1be3dc160b789a96e523f57f1191e8cd49012fa5788268c71d68dde83a458f"
   },
   "204-fastapi-orm/fastapi-orm-slides.pdf": {
-    "htmlSha256": "d42a1f7a80069579a412d613e02536936e8858aade88c05e67543d048ec12770"
+    "htmlSha256": "3c934ed64bfa52f9a2bff324d6157f4019675d520b690066426a92c7ca28c9ee"
   },
   "205-fastapi-concurrency/fastapi-concurrency-slides.pdf": {
-    "htmlSha256": "1e041eff02ef5118212a101b1619e7873065451268284a5c86743ec074e941d9"
+    "htmlSha256": "0d67e32caa6e670626a7166dd3949c7cb79cfd8f78492b7d7b3433e780eb795a"
   }
 }
