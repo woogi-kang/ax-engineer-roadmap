@@ -192,6 +192,10 @@
     "190-fastapi-testing": "2026-12-23",
     "191-fastapi-auth": "2026-12-23",
     "204-fastapi-orm": "2026-12-28",
-    "205-fastapi-concurrency": "2026-12-28"
+    "205-fastapi-concurrency": "2026-12-28",
+    "210-work-interview": "2026-12-28",
+    "211-choose-task": "2026-12-28",
+    "212-pass-conditions": "2026-12-28",
+    "213-demo-handoff": "2026-12-28"
   }
 }

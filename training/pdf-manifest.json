@@ -592,5 +592,17 @@
   },
   "205-fastapi-concurrency/fastapi-concurrency-slides.pdf": {
     "htmlSha256": "3e5482d3621c087127f53c64c27185516ec827d4059130d6e5dbfed1a632148e"
+  },
+  "210-work-interview/work-interview-slides.pdf": {
+    "htmlSha256": "7401da93b4d7b94e71d15741578b25c892487a24f2d32327a568510a39a35d18"
+  },
+  "211-choose-task/choose-task-slides.pdf": {
+    "htmlSha256": "e52322289123a98299b2ec1e66242e2c204dee1238d625c7b9009f7de9bf49f9"
+  },
+  "212-pass-conditions/pass-conditions-slides.pdf": {
+    "htmlSha256": "26217280fdeea0b04e3ab6bf1aad8355b48b18148b0c11809c80e2709afb406e"
+  },
+  "213-demo-handoff/demo-handoff-slides.pdf": {
+    "htmlSha256": "a8f16d8c8db00dc318353acde03f01993be34c159958bd9f9833accd77276dea"
   }
 }
