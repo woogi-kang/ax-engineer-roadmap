@@ -280,7 +280,7 @@ o.append(table(96, 196, 1728, [("", 560), ("12강", 340), ("13강", 828)], [[e(c
 o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:790px;width:1728px;height:170px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:28px;padding:0 36px">'
          + p(f"font-size:28px;font-weight:700;color:{RC};white-space:nowrap", "해 보기")
          + p(f"font-size:28px;line-height:1.5;color:{INK};word-break:keep-all", "손님이 주문 하나를 보는 GET /orders/{order_id}를 더해 보세요. 남의 주문 번호면 404를 보내고, 막히는지 확인하는 테스트도 하나 적어요.") + '</div>')
-W("recap", o, "12강과 나란히 놓아 봤어요. 메뉴판을 보는 요청은 그대로이고, 나머지는 누구인지와 해도 되는지를 묻게 됐어요. 비밀번호는 해시만 남기고, 테스트는 막혀야 할 요청까지 적어 23개가 됐어요. 이것으로 카페 API가 끝나요. 혼자 해 볼 거리도 하나 남겨요. 주문 하나를 보는 주소를 더해 보세요. 남의 번호면 403 대신 404를 보내면, 그 번호의 주문이 있다는 것도 알려 주지 않아요. 테스트를 먼저 적고 시작하면 더 좋아요.")
+W("recap", o, "12강과 나란히 놓아 봤어요. 메뉴판을 보는 요청은 그대로이고, 나머지는 누구인지와 해도 되는지를 묻게 됐어요. 비밀번호는 해시만 남기고, 테스트는 막혀야 할 요청까지 적어 23개가 됐어요. 14강에서는 주문을 지우지 않고 표를 바꾸는 방법을 배워요. 혼자 해 볼 거리도 하나 남겨요. 주문 하나를 보는 주소를 더해 보세요. 남의 번호면 403 대신 404를 보내면, 그 번호의 주문이 있다는 것도 알려 주지 않아요. 테스트를 먼저 적고 시작하면 더 좋아요.")
 
 # ---------- order and toc ----------
 PARTS = [("Warning", RED, "누구나 메뉴를 지워요", "open", "flow"), ("Settings", MAG, "비밀번호를 해시로 저장하기", "tables", "signup"),
