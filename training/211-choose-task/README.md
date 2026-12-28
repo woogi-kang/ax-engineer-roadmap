@@ -67,7 +67,7 @@
 
 ## 실습
 
-1강의 `~/cafe-orders`에 이 강의의 [src](./src) 파일을 더해요. 강의 폴더나 zip을 푼 폴더에서 쳐요. Windows에서는 Git Bash에서 쳐요. 1강을 건너뛰었다면 먼저 `mkdir ~/cafe-orders`로 폴더를 만들고, `cd ~/cafe-orders`를 친 다음 `uv add`보다 먼저 `uv init --bare`를 쳐요.
+1강의 `~/cafe-orders`에 이 강의의 [src](./src) 파일을 더해요. 강의 폴더나 zip을 푼 폴더에서 쳐요. Windows에서는 Git Bash에서 쳐요. 1강을 건너뛰었다면 첫 줄 앞에 `mkdir ~/cafe-orders`를, 둘째 줄(`cd`) 뒤에 `uv init --bare`를 더 쳐요.
 
 ```bash
 cp src/* ~/cafe-orders/
