@@ -1,0 +1,102 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-23T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "API 테스트",
+  "order": [
+    "cover",
+    "toc",
+    "curls",
+    "first",
+    "second",
+    "left",
+    "tc_big",
+    "tc_map",
+    "tc_404",
+    "mkdb",
+    "swap_pic",
+    "swap_code",
+    "still",
+    "commit_when",
+    "rb_code",
+    "rb_see",
+    "repeat",
+    "fx_first",
+    "twin",
+    "fx_client",
+    "setup_show",
+    "conftest",
+    "t_menus",
+    "t_orders",
+    "all14",
+    "id_trap",
+    "e_name",
+    "e_typo",
+    "e_nodb",
+    "e_clear",
+    "x_change",
+    "x_red",
+    "x_fix",
+    "x_put",
+    "x_commit",
+    "limits",
+    "trouble",
+    "recap"
+  ],
+  "sections": {
+    "p1": {
+      "description": "두 번 돌리면 깨지는 테스트",
+      "start": "curls"
+    },
+    "p2": {
+      "description": "TestClient로 요청 보내기",
+      "start": "tc_big"
+    },
+    "p3": {
+      "description": "연습용 데이터베이스로 바꿔 끼우기",
+      "start": "mkdb"
+    },
+    "p4": {
+      "description": "끝나면 ROLLBACK",
+      "start": "commit_when"
+    },
+    "p5": {
+      "description": "fixture로 준비와 정리 묶기",
+      "start": "repeat"
+    },
+    "p6": {
+      "description": "테스트 14개로 늘리기",
+      "start": "t_menus"
+    },
+    "p7": {
+      "description": "자주 나는 오류",
+      "start": "e_name"
+    },
+    "p8": {
+      "description": "실제 상황",
+      "start": "x_change"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

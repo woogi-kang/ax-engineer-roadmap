@@ -1,0 +1,12 @@
+import psycopg
+from psycopg.rows import dict_row
+
+from settings import settings
+
+MENU_COLS = 'id, name, price, sold_out AS "soldOut"'
+ORDER_COLS = 'id, menu_id AS "menuId", qty, status'
+
+
+def get_conn():
+    with psycopg.connect(settings.dsn, row_factory=dict_row) as conn:
+        yield conn

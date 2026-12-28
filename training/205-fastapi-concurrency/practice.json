@@ -1,0 +1,224 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "205-fastapi-concurrency/tools/practice.py. 출력은 tools/demo.py가 코어 네 개짜리 Linux에서 FastAPI 서버에 실제로 보낸 결과예요.",
+ "cells": [
+  {
+   "id": "three",
+   "page": 3,
+   "part": "셋째 손님은 3초를 기다려요",
+   "title": "async def에서 1초 쉬면 셋이 줄을 서요",
+   "steps": [
+    {
+     "cmd": "uv run ask.py 1 /delivery-fees",
+     "out": [
+      "1번째 답  200  1.0초"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "혼자면 1초예요."
+    },
+    {
+     "cmd": "uv run ask.py 3 /delivery-fees",
+     "out": [
+      "1번째 답  200  1.0초",
+      "2번째 답  200  2.0초",
+      "3번째 답  200  3.0초"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "셋이 함께 물으면 셋째는 3초예요."
+    },
+    {
+     "cmd": "uv run ask.py 3 /delivery-fees /menus",
+     "out": [
+      "1번째 답  200  1.0초",
+      "2번째 답  200  2.0초",
+      "3번째 답  200  3.0초",
+      "/menus  200  2.94초"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "배달비를 묻지 않은 메뉴판도 3초 가까이 기다려요."
+    }
+   ]
+  },
+  {
+   "id": "remove",
+   "page": 5,
+   "part": "셋째 손님은 3초를 기다려요",
+   "title": "async를 지운 뒤 같은 요청 보내기",
+   "steps": [
+    {
+     "cmd": "uv run ask.py 3 /delivery-fees /menus",
+     "out": [
+      "1번째 답  200  1.0초",
+      "2번째 답  200  1.0초",
+      "3번째 답  200  1.0초",
+      "/menus  200  0.02초"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "셋 다 1초이고 메뉴판은 바로 열려요."
+    }
+   ]
+  },
+  {
+   "id": "forty",
+   "page": 8,
+   "part": "기다리기와 계산하기",
+   "title": "손님 40명과 50명 견주기",
+   "steps": [
+    {
+     "cmd": "uv run ask.py 40 /delivery-fees",
+     "out": [
+      "가장 빠른 답  200  1.0초",
+      "가장 늦은 답  200  1.0초"
+     ],
+     "cwd": "~/cafe-api"
+    },
+    {
+     "cmd": "uv run ask.py 50 /delivery-fees",
+     "out": [
+      "가장 빠른 답  200  1.0초",
+      "가장 늦은 답  200  1.9초"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "41번째부터는 앞의 40명이 끝나야 시작해요."
+    }
+   ]
+  },
+  {
+   "id": "still",
+   "page": 12,
+   "part": "다른 회사에 배달비 물어보기",
+   "title": "await로 세 회사에 차례로 묻기",
+   "steps": [
+    {
+     "cmd": "uv run ask.py 1 /delivery-fees",
+     "out": [
+      "1번째 답  200  3.0초"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "세 곳에 1초씩, 3초예요."
+    },
+    {
+     "cmd": "uv run ask.py 3 /delivery-fees /menus",
+     "out": [
+      "1번째 답  200  3.0초",
+      "2번째 답  200  3.0초",
+      "3번째 답  200  3.0초",
+      "/menus  200  0.02초"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "메뉴판은 막히지 않지만 배달비는 그대로 3초예요."
+    }
+   ]
+  },
+  {
+   "id": "gather",
+   "page": 13,
+   "part": "세 회사에 한꺼번에 묻기",
+   "title": "gather로 세 회사에 한꺼번에 묻기",
+   "steps": [
+    {
+     "cmd": "uv run ask.py 1 /delivery-fees",
+     "out": [
+      "1번째 답  200  1.0초"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "3초가 1초가 됐어요."
+    },
+    {
+     "cmd": "curl localhost:8000/delivery-fees",
+     "out": [
+      "[{\"company\":\"빠른배달\",\"fee\":3500},{\"company\":\"동네배달\",\"fee\":3000},{\"company\":\"새벽배달\",\"fee\":2500}]"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "적은 순서대로 나와요."
+    }
+   ]
+  },
+  {
+   "id": "limit",
+   "page": 18,
+   "part": "세 회사에 한꺼번에 묻기",
+   "title": "새벽배달이 10초 걸리는 날",
+   "steps": [
+    {
+     "cmd": "uv run ask.py 1 /delivery-fees",
+     "out": [
+      "1번째 답  500  5.0초"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "제한 시간을 정하기 전이에요. 5초를 기다리고 500이에요."
+    },
+    {
+     "cmd": "uv run ask.py 1 /delivery-fees",
+     "out": [
+      "1번째 답  200  2.0초"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "timeout=2와 except를 넣은 뒤예요."
+    },
+    {
+     "cmd": "curl localhost:8000/delivery-fees",
+     "out": [
+      "[{\"company\":\"빠른배달\",\"fee\":3500},{\"company\":\"동네배달\",\"fee\":3000}]"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "답한 두 곳만 보여요."
+    }
+   ]
+  },
+  {
+   "id": "compare",
+   "page": 22,
+   "part": "계산은 프로세스로 나누기",
+   "title": "차례로, 스레드, 프로세스로 같은 계산하기",
+   "steps": [
+    {
+     "cmd": "uv run compare.py",
+     "out": [
+      "차례로       3.320초",
+      "스레드 4개   3.480초",
+      "프로세스 4개 0.969초"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "지점마다 2천만 개예요. 프로세스만 짧아졌어요."
+    },
+    {
+     "cmd": "uv run compare.py 1000",
+     "out": [
+      "차례로       0.000초",
+      "스레드 4개   0.002초",
+      "프로세스 4개 0.072초"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "지점마다 1,000개면 프로세스가 가장 느려요."
+    }
+   ]
+  },
+  {
+   "id": "sales",
+   "page": 24,
+   "part": "계산은 프로세스로 나누기",
+   "title": "프로세스에 나눈 매출과 메뉴판 함께 열기",
+   "steps": [
+    {
+     "cmd": "TOKEN=$BOSS uv run ask.py 1 /reports/sales /menus",
+     "out": [
+      "1번째 답  200  1.6초",
+      "/menus  200  0.02초"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "매출을 계산하는 동안에도 메뉴판이 바로 열려요."
+    },
+    {
+     "cmd": "curl localhost:8000/reports/sales",
+     "out": [
+      "{\"detail\":\"Not authenticated\"}"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "토큰이 없으면 401이에요. 사장님만 보는 주소예요."
+    }
+   ]
+  }
+ ]
+}
