@@ -25,7 +25,7 @@ def cell(cid, slide, title, steps):
 
 
 CELLS = [
-    cell("open", "open", "로그인 없이 메뉴를 지워 보기", [step("open", 0, "204예요. 서버가 누구인지 묻지 않았어요."), step("open", 2, "녹차가 없어졌어요.")]),
+    cell("open", "open", "로그인 없이 메뉴를 지워 보기", [step("open", 1, "204예요. 서버가 누구인지 묻지 않았어요."), step("open", 3, "녹차가 없어졌어요.")]),
     cell("hash", "hash", "같은 비밀번호로 해시를 두 번 만들기", [step("hash", 0, "앞의 두 줄은 달라요. 아래 셋은 두 해시가 같은지, 맞는 비밀번호, 틀린 비밀번호예요.")]),
     cell("login", "same", "틀린 비밀번호와 없는 이름의 답을 견주기", [step("login", 1), step("login", 2, "상태 코드와 문구가 앞의 답과 같아요.")]),
     cell("me", "tries", "토큰 네 가지로 누구인지 묻기", [step("me", 0), step("me", 1), step("me", 2, "FAKE는 sub만 2로 고친 토큰이에요."), step("me", 3, "OLD는 기한이 1분 지난 토큰이에요.")]),

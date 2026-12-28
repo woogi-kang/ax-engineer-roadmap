@@ -10,17 +10,22 @@
    "title": "로그인 없이 메뉴를 지워 보기",
    "steps": [
     {
-     "cmd": "curl -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 1, \"qty\": 2}'",
+     "cmd": "curl -i -X DELETE localhost:8000/menus/4",
      "out": [
-      "{\"id\":1,\"menuId\":1,\"qty\":2,\"status\":\"접수\"}"
+      "HTTP/1.1 204 No Content",
+      "date: Wed, 23 Dec 2026 07:07:01 GMT",
+      "server: uvicorn",
+      "content-type: application/json",
+      "vary: Origin",
+      ""
      ],
      "cwd": "~/cafe-api",
      "note": "204예요. 서버가 누구인지 묻지 않았어요."
     },
     {
-     "cmd": "curl -X PUT localhost:8000/menus/1 -H \"Content-Type: application/json\" -d '{\"name\": \"아메리카노\", \"price\": 100}'",
+     "cmd": "curl localhost:8000/menus",
      "out": [
-      "{\"id\":1,\"name\":\"아메리카노\",\"price\":100,\"soldOut\":false}"
+      "[{\"id\":1,\"name\":\"아메리카노\",\"price\":100,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false}]"
      ],
      "cwd": "~/cafe-api",
      "note": "녹차가 없어졌어요."

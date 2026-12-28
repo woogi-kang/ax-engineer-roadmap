@@ -8,9 +8,9 @@ def vline(lines):
     return next(k for k, l in enumerate(lines) if l.startswith("ValidationError"))
 
 
-def ENV_ED(x, y, w, lines, fs=26, fname=".env", attrs=""):
+def ENV_ED(x, y, w, lines, fs=26, fname=".env", attrs="", start=1):
     """The .env file in the editor: names light blue, values orange like a string."""
-    ed = Ed(x, y, w, lines, fname, fs, 1, None, attrs, folder="cafe-api", lang="ENV", min_fs=16)
+    ed = Ed(x, y, w, lines, fname, fs, start, None, attrs, folder="cafe-api", lang="ENV", min_fs=16)
     return ed
 
 
@@ -247,7 +247,7 @@ CC = q[1]["cmd"]
 tA = T(96, 196, 1728, [("cmd", CC)] + acao(q[1]), 25, "터미널 · 손님 · 고치기 전")
 o.append(tA.html())
 o.append(tag(tA.xs(1, tA.lines[1][1]) + 30, tA.y(1), "허락 표시가 없어요", lt(RED), 1, 25))
-e1 = ENV_ED(96, tA.top + tA.h + 24, 1728, ["ALLOW_ORIGIN=http://localhost:5174"], 26, ".env", fade(2))
+e1 = ENV_ED(96, tA.top + tA.h + 24, 1728, ["ALLOW_ORIGIN=http://localhost:5174"], 26, ".env", fade(2), start=2)
 o.append(e1.html())
 o.append(e1.boxw(2, 0, "5174", PUR, 4))
 tB = T(96, e1.top + e1.h + 24, 849, [("cmd", CC)] + acao(q[2]), 21, "저장만 했을 때", fade(3))

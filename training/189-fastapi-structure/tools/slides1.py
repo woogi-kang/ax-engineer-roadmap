@@ -372,5 +372,5 @@ DH = 750
 DW = int(DH * 900 / 830)
 for x, name, t_, c, od in ((96, "docs137.png", "나누기 전", GRAY, None), (976, "docs189.png", "나눈 뒤", GR, 1)):
     o.append(p(f"position:absolute;left:{x}px;top:184px;font-size:28px;font-weight:700;color:{c}", t_, fade(od) if od else ""))
-    o.append(f'<div{fade(od) if od else ""} style="position:absolute;left:{x}px;top:236px;width:848px;height:{DH}px;border-radius:14px;overflow:hidden;background:#FFFFFF;border:3px solid {LINE};box-sizing:border-box"><img src="{shot(name, (60, 0, 1740, int(1680 * DH / 848)))}" style="width:842px"></div>')
+    o.append(f'<div{fade(od) if od else ""} style="position:absolute;left:{x}px;top:236px;width:848px;height:{DH}px;border-radius:14px;overflow:hidden;background:#FFFFFF;border:3px solid {LINE};box-sizing:border-box"><img src="{shot(name, (30, 90, 1770, 90 + int(1740 * (DH - 6) / 842)))}" style="width:842px"></div>')
 W("docs", o, "브라우저에서 localhost:8000/docs를 열어 봐요. 나누기 전에는 모든 경로가 default 한 묶음에 있었어요. 지금은 tags에 적은 메뉴와 주문으로 묶이고, tags가 없는 home만 default에 남아요. 경로의 수와 주소는 그대로예요. 화면은 두 서버의 /docs를 실제 Chromium으로 찍은 거예요. 프론트엔드를 맡은 팀원이 볼 문서라서, 이름은 팀이 알아볼 말로 적어요." + REALN)
