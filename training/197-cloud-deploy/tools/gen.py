@@ -222,6 +222,17 @@ o.append(big(96, y + 228, f'<span style="color:{ERR}">누구나 부르기</span>
 o.append(caption(y + 318, "관리용 API라면 마지막 줄을 빼요.", 5, color=ERR, size=40))
 d.save("gcloud", o, "이제 진짜 배포 명령을 읽어요. 계정이 있어야 해서 오늘은 치지 않아요. gcloud run deploy 다음에 서비스 이름을 적고, 이미지 주소를 줘요. 주소는 리전, 프로젝트, 저장소, 이름과 버전 순서예요. 끝의 1은 저장소에 올릴 때 붙이는 버전 번호예요. 리전은 서울이에요. 그다음 줄은 비밀 값이에요. 5강의 이미지는 DSN과 SECRET_KEY가 없으면 켜지지 않게 만들었죠. 비밀 금고에 넣어 둔 값을 환경 변수로 넣어 줘요. 금고는 8강에서 배워요. 마지막 줄이 중요해요. allow-unauthenticated는 로그인하지 않은 사람도 부를 수 있게 열어요. 손님이 보는 서비스라면 필요하지만, 튜토리얼을 따라 붙여 넣다가 관리용 API까지 열어 버리는 일이 많아요. 빼면 구글 계정에 권한이 있는 사람만 부를 수 있어요." + DOCS, part=("p4", "진짜 배포 명령"))
 
+o = d.page("runscr", "4. 진짜 배포 명령", "화면에서 배포해도 이미지, 이름, 리전을 물어요")
+s = Pic(HERE, "gcp-run-form", 96, 180, 1020, "GCP · Cloud Run 컨테이너 배포", GCP)
+g = Pic(HERE, "gcp-run-config", 1220, 180, 520, "GCP · 처음 구성", GCP)
+o += [s.html(), g.html()]
+o.append(s.box(1, 6, 184, 542, 234, ERR))
+o.append(g.box(2, 6, 160, 302, 187, NET))
+o.append(g.box(2, 6, 216, 302, 243, NET))
+o.append(points(96, 740, 1020, [("처음 리전은 벨기에였어요. 서울로 바꿔요", "asia-northeast3을 고르지 않으면 손님의 요청이 유럽까지 다녀와요.", ERR)], 1, 42, 34))
+o.append(caption(912, "쉬는 동안 0대까지 줄고, 컨테이너는 8080번에서 요청을 기다려야 해요.", 2, color=NET, size=34))
+d.save("runscr", o, "같은 배포를 콘솔에서 하면 이 화면이에요. 이미지 주소, 서비스 이름, 리전을 물어요. 방금 명령에 적은 것과 같아요. 리전 칸을 봐요. 처음에 벨기에가 골라져 있었어요. 그냥 넘어가면 서울 손님의 요청이 유럽까지 다녀와요. 오른쪽은 아무것도 안 바꿨을 때의 구성이에요. 자동 확장이 0에서 20개까지예요. 3파트에서 본 첫 손님이 기다리는 까닭이 이 0이에요. 포트는 8080이라 컨테이너도 8080번에서 기다려야 해요. 여기까지는 만들기 전이라 요금이 없어요." + SEEN)
+
 ACMD = """aws ecs create-express-gateway-service \\
   --service-name cafe-api \\
   --primary-container \\
@@ -242,6 +253,24 @@ o.append(big(96, y + 78, f'<span style="color:{NET}">살아 있는지 묻는 주
 o.append(big(96, y + 156, f'<span style="color:{DATA}">비밀 값</span> primary-container의 중괄호 안에 secrets로 더 적어요', INK, 4, 36))
 o.append(caption(y + 256, "로그인해야 열리는 주소를 적으면, 멀쩡한 서버가 죽은 줄 알고 계속 다시 켜요.", 5, color=ERR, size=38))
 d.save("aws", o, "같은 일을 ECS Express Mode에서 하면 이래요. 길어 보이지만 이미지 주소와 이름은 방금과 같아요. 다른 것은 두 가지예요. 하나는 역할 두 개예요. 1강에서 AWS의 역할은 잠깐 빌려 쓰는 신분이라고 했죠. 첫째 역할은 저장소의 이미지와 금고의 비밀 값을 가져올 권한, 둘째 역할은 로드 밸런서를 만들 권한이에요. 내가 할 일을 ECS가 대신하니까 그 권한을 빌려주는 거예요. 다른 하나는 health check path예요. ECS는 정한 주소를 계속 불러 보고 200이 오면 살아 있다고 봐요. 여기에 로그인이 필요한 주소를 적으면 401이 돌아가고, ECS는 멀쩡한 서버를 죽었다고 생각해서 계속 다시 켜요. 배포가 안 끝날 때 자주 보는 까닭이에요. 비밀 값도 줘야 해요. 화면에는 길어서 뺐고, 교안의 명령에는 secrets까지 적혀 있어요. 비밀 값을 꺼낼 권한은 기본 정책에 없어서 첫째 역할에 직접 더해요." + DOCS)
+
+o = d.page("ecsscr", "4. 진짜 배포 명령", "ECS 화면에서는 역할 두 개를 새로 만들 수 있어요")
+s = Pic(HERE, "aws-ecs", 96, 180, 1180, "AWS · ECS Express Mode", AWS)
+o.append(s.html())
+o.append(s.box(1, 4, 194, 526, 298, AWS))
+o.append(s.box(2, 4, 302, 664, 395, AWS))
+o.append(points(1330, 260, 494, [("Task execution role", "이미지와 비밀 값을 가져올 권한이에요.", AWS), ("Infrastructure role", "로드 밸런서를 만들 권한이에요.", AWS), ("CPU는 x86_64", "5강처럼 linux/amd64로 만든 이미지를 넣어요.", INK)], 1, 40, 34, 52))
+d.save("ecsscr", o, "ECS Express Mode를 콘솔에서 열면 이 화면이에요. 맨 위에 이미지 주소가 있고, 아래에 역할 두 개가 있어요. 방금 명령에서 본 그 두 역할이에요. Task execution role은 이미지를 가져오는 권한, Infrastructure role은 로드 밸런서를 만드는 권한이에요. 콘솔에서는 새 역할 만들기를 고르면 이름까지 알아서 지어 줘요. CPU 종류는 x86_64가 기본이에요. 이대로 두고 맥에서 만든 ARM 이미지를 넣으면 안 켜지니 5강에서 배운 대로 amd64로 만들어요." + SEEN)
+
+o = d.page("regscr", "4. 진짜 배포 명령", "이미지를 두는 곳은 ECR과 Artifact Registry예요")
+s = Pic(HERE, "aws-ecr", 96, 180, 840, "AWS · ECR의 Create private repository", AWS)
+g = Pic(HERE, "gcp-artifact", 984, 180, 840, "GCP · Artifact Registry의 저장소 만들기", GCP)
+o += [s.html(), g.html()]
+o.append(s.box(1, 12, 80, 366, 114, ERR))
+o.append(g.box(2, 6, 56, 526, 106, GCP))
+o.append(caption(836, "ECR 주소의 맨 앞은 내 계정 번호예요. 질문 글에 화면을 올릴 때 가려요.", 1, color=ERR, size=36))
+o.append(caption(900, "Artifact Registry는 Docker 말고 다른 꾸러미도 담아서 형식부터 골라요.", 2, size=36))
+d.save("regscr", o, "배포 명령에 적은 이미지 주소가 어디서 나오는지 봐요. 왼쪽은 AWS의 이미지 저장소 ECR이에요. 저장소 이름 앞에 붙은 긴 주소가 있죠. 회색으로 가린 맨 앞자리가 계정 번호예요. 비밀번호는 아니지만 아무 데나 올릴 것도 아니라서, 질문 글에 화면을 올릴 때는 가려요. 오른쪽은 GCP의 Artifact Registry예요. Docker 이미지 말고도 파이썬이나 npm 꾸러미를 담을 수 있어서 형식을 먼저 골라요. 그 아래에서 리전을 정하는데, 배포할 곳과 같은 리전으로 해요." + SEEN)
 
 o = d.page("match", "4. 진짜 배포 명령", "길이는 달라도 정하는 것은 거의 같아요")
 M = [["이미지", '--primary-container', "--image"], ["앱이 듣는 포트", "containerPort", "PORT로 알려 줘요"], ["리전", "aws 프로필의 region", "--region"], ["누가 부를 수 있나", "앱이나 로드 밸런서에서", "--allow-unauthenticated"],
@@ -337,5 +366,5 @@ d.cheatsheet("컨테이너로 배포하기 한 장", ("명령", ME, [("--scale a
 
 PARTS = [("Lightbulb", OR, "들어가기", "hook", "contract"), ("Activity", ERR, "서버가 여러 대로 늘면", "code", "where"), ("Search", NET, "첫 손님은 기다려요", "cold", "min"), ("Cloud", GCP, "진짜 배포 명령", "gcloud", "match"),
          ("Settings", AWS, "무엇을 고르나요", "choose", "lambda"), ("Chat", AGENT, "에이전트에게 점검 맡기기", "ask", "check")]
-d.finish(["cover", "toc", "hook", "give", "contract", "code", "one", "three", "restart", "where", "cold", "min", "gcloud", "aws", "match", "choose", "lambda", "ask", "answer", "check", "trouble", "recap", "cheatsheet"], PARTS,
+d.finish(["cover", "toc", "hook", "give", "contract", "code", "one", "three", "restart", "where", "cold", "min", "gcloud", "runscr", "aws", "ecsscr", "regscr", "match", "choose", "lambda", "ask", "answer", "check", "trouble", "recap", "cheatsheet"], PARTS,
          "1파트에서 왔다 갔다 하는 방문 횟수와 컨테이너 서비스가 해 주는 일을 봐요. 2파트에서 서버를 세 대로 늘리고 다시 켜면서 까닭을 찾아요. 3파트는 첫 손님이 기다리는 시간을 재요. 4파트에서 두 회사의 배포 명령을 나란히 읽고, 5파트에서 골라요. 6파트는 배포 전 점검을 에이전트에게 맡기고, 그 답을 우리가 돌려 본 결과로 확인해요.")

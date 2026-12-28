@@ -278,6 +278,16 @@ for k, (h, s_, c_) in enumerate(B3):
 o.append(caption(850, "Cloud Run에 올릴 때는 5강처럼 linux/amd64예요. 자리마다 물어봐요.", 4, size=36))
 d.save("before", o, "올리기 전에 세 가지를 봐요. 첫째는 이미지의 CPU 종류예요. 5강에서 클라우드에 올릴 이미지는 amd64로 만들라고 했죠. AgentCore Runtime은 기본이 ARM이라 반대예요. 맥에서 그냥 만든 이미지가 여기서는 맞을 수 있어요. 외우지 말고 올릴 곳의 문서에서 확인해요. 둘째는 신분이에요. 사람의 관리자 키를 주지 않고 에이전트만의 신분을 만들어요. 8강 그대로예요. 셋째는 끝이에요. 도구를 네 번까지만 부르게 한 것처럼 횟수와 시간에 한도를 둬요. 실습이 끝나면 지우고, 지워졌는지 목록을 다시 조회해요. 하나 더 있어요. AgentCore의 세션 이름은 33글자 이상이어야 해요. kim처럼 짧은 이름은 거절해요.")
 
+o = d.page("runtimescr", "5. 어디에 둘까요", "두 콘솔 모두 에이전트를 올리는 칸이 따로 있어요")
+s = Pic(HERE, "aws-agentcore", 96, 180, 840, "AWS · Bedrock AgentCore", AWS)
+g = Pic(HERE, "gcp-agent", 984, 180, 840, "GCP · Agent runtime의 배포 화면", GCP)
+o += [s.html(), g.html()]
+o.append(s.box(1, 4, 160, 561, 298, AWS))
+o.append(g.box(2, 256, 4, 390, 40, GCP))
+o.append(points(96, 720, 800, [("Create a runtime agent", "오늘 만든 것처럼 내가 짠 에이전트를 올리는 곳이에요.", AWS)], 1, 44, 36))
+o.append(points(984, 720, 800, [("에이전트 배포", "지원하는 프레임워크로 만든 에이전트를 올려요. 목록을 먼저 확인해요.", GCP)], 2, 44, 36))
+d.save("runtimescr", o, "올리는 화면이 어디 있는지만 봐요. AWS는 Bedrock AgentCore의 첫 화면이에요. 위의 harness agent는 AWS가 준비한 틀로 만드는 것이고, 아래 runtime agent가 오늘처럼 내가 짠 코드를 올리는 곳이에요. GCP는 Gemini platform의 배포 화면이에요. 위쪽의 에이전트 배포를 눌러 올려요. 지원하는 프레임워크 목록을 먼저 확인하라고 적혀 있어요. 아직 아무것도 올리지 않은 화면이라 요금이 없어요. 올리면 쓴 만큼 나가니 실습 뒤에는 지우고 목록이 비었는지 봐요." + SEEN)
+
 # part 6 --------------------------------------------------------------------------------------------------------------
 o = d.page("script", "6. 같은 일을 에이전트에게", "답이 정해진 확인은 에이전트에게 맡기지 않아요")
 for k, (h, c_, its, tail) in enumerate((("답이 정해진 일", OK, ("ping이 Healthy인가요?", "질문에 답이 오나요?", "포트가 8080인가요?"), "명령 두 줄짜리 스크립트"), ("답이 정해지지 않은 일", AGENT, ("공고에 없는 질문 열 개를 만들어요", "답 가운데 어색한 말을 찾아요", "손님이 헷갈릴 말을 골라요"), "에이전트에게"))):
@@ -316,6 +326,6 @@ d.cheatsheet("에이전트 올리기 한 장", ("명령과 약속", AGENT, [("GE
              "왼쪽은 약속과 명령이에요. 머리의 정확한 이름은 X Amzn Bedrock AgentCore Runtime Session Id로 길어서 줄여 적었어요. README의 명령에서 복사해요. 오른쪽은 낱말이에요. 세션은 이번 대화의 기억이고, 기억 서비스는 다음에 또 쓸 기억이라는 차이만 구분하면 돼요.", kw=(350, 330))
 
 PARTS = [("Lightbulb", OR, "들어가기", "hook", "pair"), ("Code", AGENT, "에이전트 읽기", "contract", "loop"), ("Tool", ME, "묶어서 켜기", "image", "conn"), ("Chat", LEE, "두 손님과 기억", "two", "forget"),
-         ("Database", DATA, "어디에 둘까요", "many", "before"), ("Search", AGENT, "같은 일을 에이전트에게", "script", "unknown")]
-d.finish(["cover", "toc", "hook", "four", "pair", "contract", "session", "loop", "image", "host", "conn", "two", "wrong", "forget", "many", "memory", "pick", "before", "script", "unknown", "trouble", "recap", "cheatsheet"], PARTS,
+         ("Database", DATA, "어디에 둘까요", "many", "runtimescr"), ("Search", AGENT, "같은 일을 에이전트에게", "script", "unknown")]
+d.finish(["cover", "toc", "hook", "four", "pair", "contract", "session", "loop", "image", "host", "conn", "two", "wrong", "forget", "many", "memory", "pick", "before", "runtimescr", "script", "unknown", "trouble", "recap", "cheatsheet"], PARTS,
          "1파트에서 에이전트가 웹 API와 다른 점을 봐요. 2파트에서 작은 에이전트의 코드를 읽고, 3파트에서 이미지로 묶어 켜요. 4파트가 오늘의 가운데예요. 두 손님이 같은 말을 하고, 서버를 다시 켜면 무슨 일이 생기는지 봐요. 5파트에서 대화를 어디에 둘지 고르고, 6파트에서 공고에 없는 것을 물어 지어내는지 확인해요.")

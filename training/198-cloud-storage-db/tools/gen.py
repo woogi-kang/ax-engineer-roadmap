@@ -129,6 +129,13 @@ o.append(nbox(1004, y, 820, 190, "기한이 있는 주소", OK, "받은 사람�
 o.append(caption(y + 240, "새 버킷은 비공개로 만들어져요. 그대로 두고 필요한 사람에게만 열어요.", 3, size=32))
 d.save("s3_403", o, "파일 주소를 키 없이 불러 봤어요. curl의 -w는 상태 코드만 찍어 달라는 뜻이에요. 403, 권한이 없다는 답이 왔어요. 새 버킷은 공개되지 않은 채로 만들어져요. 이때 버킷을 통째로 공개로 바꾸는 사람이 많은데, 그러면 앞으로 올릴 신청자 명단까지 누구나 볼 수 있어요. 대신 볼 사람에게 기한이 있는 주소를 만들어 줘요. 파일 하나만, 정한 시간까지만 열려요." + FAKE)
 
+o = d.page("s3scr", "2. S3에 올리기", "버킷을 만들 때 공개 막기가 처음부터 켜져 있어요")
+s = Pic(HERE, "aws-s3-block", 96, 180, 1728, "AWS · Create bucket의 Block Public Access", AWS)
+o.append(s.html())
+o.append(s.box(1, 5, 4, 196, 28, OK))
+o.append(points(96, 760, 1728, [("이 체크를 풀고 싶어지면 먼저 멈춰요", "포스터 한 장을 보여 주려고 버킷을 통째로 열 필요는 없어요. 다음 장의 기한 있는 주소를 써요.", ERR)], 2, 46, 38))
+d.save("s3scr", o, "버킷을 콘솔에서 만들 때 나오는 칸이에요. Block all public access, 공개 접근 모두 막기가 처음부터 켜져 있어요. 아래 네 줄은 막는 방법을 넷으로 나눈 것인데, 맨 위를 켜 두면 모두 켜져요. 403을 없애려고 이 체크를 풀고 싶어질 때가 있어요. 풀면 앞으로 올릴 파일까지 공개될 길이 열려요. 신청자 명단이 있는 버킷이라면 큰일이에요. 한 사람에게 파일 하나를 보여 주는 일은 다음 장의 기한 있는 주소로 해요." + SEEN)
+
 pre = O("03").split("\n")[1].split("?")[0] + "?…"
 o = d.page("presign", "2. S3에 올리기", "presign은 600초 동안만 열리는 주소를 만들어요")
 sig = [("cmd", O("03").split("\n")[0][2:]), ("out", O("03").split("\n")[1])]
@@ -271,6 +278,15 @@ o.append(caption(y, "꺼 둬도 디스크 값은 나가요. RDS는 7일이 지�
 o.append(note(96, y + 62, 1700, "연습으로 만들었다면 끄지 말고 지워요. Cloud SQL은 꺼 둔 동안 디스크와 IP 값이 나가요.", size=32, attrs=rise(2)))
 d.save("managed", o, "관리형 데이터베이스라고 다 해 주는 것은 아니에요. 백업과 보안 업데이트는 맡아 줘요. 하지만 표를 어떻게 나눌지, 느린 쿼리를 어떻게 고칠지, 누가 접속할 수 있는지는 그대로 내 몫이에요. 1강에서 데이터와 권한은 어느 칸에서나 내 몫이라고 했던 것과 같아요. 요금은 켜 둔 시간만큼 나가요. 2강에서 본 새는 돈이 여기에도 있어요. RDS를 꺼 두면 컴퓨터 값은 멈추지만 디스크 값은 나가고, 7일이 지나면 저절로 다시 켜져요. 그래서 연습이 끝나면 끄지 말고 지워요.", part=("p5", "맡기면 달라지는 것"))
 
+o = d.page("dbscr", "5. 맡기면 달라지는 것", "AWS 화면에는 Aurora가 먼저 골라져 있어요")
+s = Pic(HERE, "aws-rds", 96, 180, 1240, "AWS · Create database", AWS)
+g = Pic(HERE, "gcp-sql", 96, 520, 1240, "GCP · Cloud SQL 인스턴스 만들기", GCP)
+o += [s.html(), g.html()]
+o.append(s.box(1, 502, 6, 756, 154, OK))
+o.append(g.box(2, 292, 42, 584, 204, OK))
+o.append(points(1392, 240, 432, [("PostgreSQL을 다시 골라요", "Aurora는 요금 계산이 다른 엔진이에요.", OK), ("GCP는 엔진 셋이에요", "버전도 바로 보여요. 내 컴퓨터에서 쓴 버전과 맞춰요.", GCP), ("고르기만 해요", "만들면 켜 둔 시간만큼 요금이 나가요.", ERR)], 1, 38, 32, 50))
+d.save("dbscr", o, "관리형 데이터베이스를 만드는 첫 화면이에요. AWS는 Aurora PostgreSQL이 먼저 골라져 있어요. Aurora는 AWS가 따로 만든 엔진이에요. PostgreSQL처럼 쓰지만 요금 계산이 달라요. 우리가 이야기한 RDS PostgreSQL을 쓰려면 오른쪽의 PostgreSQL을 다시 골라요. GCP의 Cloud SQL은 엔진이 셋이고 쓸 수 있는 버전이 같이 나와요. 내 컴퓨터에서 쓰던 버전과 맞추면 옮길 때 문제가 적어요. 서비스를 만들면 켜 둔 시간만큼 요금이 나가니 여기서는 고르는 화면까지만 봐요." + SEEN)
+
 o = d.page("choose", "5. 맡기면 달라지는 것", "파일은 저장소에, 표는 PostgreSQL부터, 둘은 가까이에")
 C3 = [("1", "사진은 데이터베이스에 넣지 않아요", "객체 저장소에 두고, 표에는 파일 이름만 적어요.", DATA),
       ("2", "표가 서로 이어지면 PostgreSQL부터 골라요", "RDS로도 Cloud SQL로도 옮길 수 있어요. DynamoDB와 Firestore는 옮기려면 앱을 고쳐야 해요.", ME),
@@ -340,6 +356,6 @@ d.cheatsheet("파일과 데이터베이스 명령", ("파일", DATA, [("aws s3 m
 
 PARTS = [("Lightbulb", OR, "들어가기", "hook", "bucket"), ("Cloud", AWS, "S3에 올리기", "s3_up", "s3_rb"), ("Cloud", GCP, "Cloud Storage에 올리기", "gcs_env", "pair_cmd"),
          ("Database", ME, "데이터베이스 옮기기", "db_two", "db_switch"), ("Settings", NET, "맡기면 달라지는 것", "managed", "choose"), ("Chat", AGENT, "같은 일을 에이전트에게", "agent_rules", "agent_check")]
-d.finish(["cover", "toc", "hook", "where", "bucket", "s3_up", "s3_403", "presign", "presign_open", "s3_rb", "gcs_env", "gcs_up", "pair_cmd", "db_two", "db_empty", "db_dump", "db_switch",
-          "managed", "choose", "agent_rules", "agent_out", "agent_check", "trouble", "recap", "cheatsheet"], PARTS,
+d.finish(["cover", "toc", "hook", "where", "bucket", "s3_up", "s3_403", "s3scr", "presign", "presign_open", "s3_rb", "gcs_env", "gcs_up", "pair_cmd", "db_two", "db_empty", "db_dump", "db_switch",
+          "managed", "dbscr", "choose", "agent_rules", "agent_out", "agent_check", "trouble", "recap", "cheatsheet"], PARTS,
          "1파트는 컨테이너 안의 파일이 사라지는 장면과, 무엇을 어디에 맡기는지예요. 2파트는 S3에 포스터를 올리고 기한 있는 주소로 열어요. 3파트는 같은 일을 Cloud Storage에 해요. 4파트는 앱을 그대로 둔 채 데이터베이스만 옮겨요. 5파트는 맡겨도 내 몫인 일이고, 6파트는 올리기를 에이전트에게 맡기고 사람이 확인해요.")

@@ -35,8 +35,8 @@
 | 3 · 에이전트에게 찾게 하기 | 8~10 | `describe`만 여는 명령과 규칙, 세 번의 조회, 번호 맞춰 보기 |
 | 4 · 지우기는 사람이 | 11~13 | 거절된 지우기, 두 겹이 열려도 남는 권한, 사람이 지우고 다시 조회하기 |
 | 5 · 문서를 찾아오게 | 14~17 | AWS MCP 서버의 주소, 찾아온 답, 근거 문장 찾기, 검색어에 따라 달라진 결과 |
-| 6 · 진짜 계정에서는 | 18~19 | AWS와 GCP의 공식 MCP 서버, 신분·프로젝트·기록 준비 |
-| 정리 | 20~22 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
+| 6 · 진짜 계정에서는 | 18~20 | AWS와 GCP의 공식 MCP 서버, 신분·프로젝트·기록 준비, 기록을 보는 화면 |
+| 정리 | 21~23 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -274,7 +274,7 @@ bash tools/demo.sh
 - 2절과 4절은 Claude Code 2.1.358, Ollama 0.40.26, `qwen3-4b-32k`로 2026-12-28에 세 번씩 받았어요. 화면에 실은 것은 `202-agent.txt`와 `202-agent-docs.txt`이고(세 번씩의 기록은 이름 끝에 `-runs`), `202-agent.txt`의 마지막 줄은 시험할 때 적어 둔 정답이에요. 4절은 인터넷이 필요하고, 문서가 바뀌면 결과도 달라져요.
 - AWS MCP Server의 `run_script` 같은 실행 도구는 로그인이 없으면 거절돼요. 직접 불러서 확인했어요.
 - 출처(2026-12-28 확인): [AWS MCP Server 시작하기](https://docs.aws.amazon.com/agent-toolkit/latest/userguide/getting-started-aws-mcp-server.html), [에이전트의 요청만 막는 정책 예시](https://docs.aws.amazon.com/agent-toolkit/latest/userguide/security_iam_id-based-policy-examples.html), [Google Cloud MCP 서버 목록](https://docs.cloud.google.com/mcp/supported-products), [쓰기 도구 막기](https://docs.cloud.google.com/mcp/prevent-read-write-tool-use)
-- 강사 계정에서 찍을 화면: `claude mcp add` 뒤의 로그인 화면, CloudTrail에 남은 에이전트의 기록, GCP의 감사 로그.
+- 덱의 콘솔 화면은 2026-12-28에 강사 계정에서 찍었어요. 계정 번호와 프로젝트 이름은 자르거나 가렸고, 자른 그림은 `tools/out/shots/`에 있어요. `claude mcp add` 뒤의 로그인 화면과 에이전트가 남긴 기록은 아직 없어요.
 
 </details>
 

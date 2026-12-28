@@ -35,12 +35,12 @@
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
 | 1 · 들어가기 | 3~5 | 컨테이너와 함께 사라지는 파일, 무엇을 어디에 맡기나, 버킷과 객체 이름 |
-| 2 · S3에 올리기 | 6~10 | `mb`·`cp`·`ls`, 키 없이 부르면 403, 기한 있는 주소, 비워야 지워지는 버킷 |
-| 3 · Cloud Storage에 올리기 | 11~13 | `gcloud`를 흉내 서버로 돌리기, 같은 포스터 올리기, 명령 짝 표 |
-| 4 · 데이터베이스 옮기기 | 14~17 | `DSN`의 `host`, 표시로 넣은 쑥라떼, `pg_dump`, 옛 데이터베이스 끄고 확인하기 |
-| 5 · 맡기면 달라지는 것 | 18~19 | 맡아 주는 일과 내 몫, 고르는 순서 세 가지 |
-| 6 · 같은 일을 에이전트에게 | 20~22 | `CLAUDE.md`에 적은 명령, 세 번 돌린 결과, 사람이 볼 두 가지 |
-| 정리 | 23~25 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
+| 2 · S3에 올리기 | 6~11 | `mb`·`cp`·`ls`, 키 없이 부르면 403, 기한 있는 주소, 비워야 지워지는 버킷, 공개 막기 화면 |
+| 3 · Cloud Storage에 올리기 | 12~14 | `gcloud`를 흉내 서버로 돌리기, 같은 포스터 올리기, 명령 짝 표 |
+| 4 · 데이터베이스 옮기기 | 15~18 | `DSN`의 `host`, 표시로 넣은 쑥라떼, `pg_dump`, 옛 데이터베이스 끄고 확인하기 |
+| 5 · 맡기면 달라지는 것 | 19~21 | 맡아 주는 일과 내 몫, 고르는 순서 세 가지, 두 콘솔의 만들기 화면 |
+| 6 · 같은 일을 에이전트에게 | 22~24 | `CLAUDE.md`에 적은 명령, 세 번 돌린 결과, 사람이 볼 두 가지 |
+| 정리 | 25~27 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -209,6 +209,8 @@ curl http://localhost:8000/menus
 | 표 설계, 느린 쿼리 | 내가 해요 | **내가 해요** |
 | 누가 접속하나 | 내가 정해요 | **내가 정해요** |
 
+AWS 콘솔의 만들기 화면에는 Aurora가 먼저 골라져 있어요. RDS PostgreSQL을 쓰려면 엔진을 다시 골라요.
+
 값은 켜 둔 시간만큼 나가요. 연습용으로 만들었다면 끝나고 지워요. RDS는 꺼 둬도 디스크 값이 나가고, 7일이 지나면 저절로 다시 켜져요. Cloud SQL도 꺼 둔 동안 디스크와 IP 값이 나가요.
 
 **무엇을 고르나요?**
@@ -295,7 +297,7 @@ bash tools/demo_db.sh
 - 5절의 출력은 `photo.txt`로 시험한 세 번 가운데 세 번째이고 `tools/out/198-agent.txt`에, 세 번 모두의 기록은 `198-agent-runs.txt`에 있어요. 덱은 `python3 tools/gen.py slides`로 만들어요.
 - 문서로 확인한 곳(2026-12-28): [presigned URL의 기한](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html), [새 버킷의 공개 차단](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html), [sign-url](https://docs.cloud.google.com/sdk/gcloud/reference/storage/sign-url), [RDS 멈추기](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_StopInstance.html), [Cloud SQL 멈추기](https://docs.cloud.google.com/sql/docs/mysql/start-stop-restart-instance)
 - 문제 해결 표의 `BucketAlreadyExists`와 `relation … does not exist`는 재현하지 않은 표준 문구예요.
-- 강사 계정에서 찍을 화면: S3 버킷의 공개 차단 설정, 기한이 지난 주소의 `AccessDenied`, RDS와 Cloud SQL 만들기 화면의 크기·백업·공개 접속 칸.
+- 덱의 콘솔 화면은 2026-12-28에 강사 계정에서 찍었어요. 계정 번호와 프로젝트 이름은 자르거나 가렸고, 자른 그림은 `tools/out/shots/`에 있어요. 기한이 지난 주소의 `AccessDenied`와 크기·백업·공개 접속 칸은 아직 없어요.
 
 </details>
 

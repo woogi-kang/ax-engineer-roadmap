@@ -24,7 +24,7 @@
     "ap-northeast-2c 의 리전은 ap-northeast-2",
     "asia-northeast3-a 의 리전은 asia-northeast3"
    ],
-   "page": 10,
+   "page": 11,
    "title": "영역 이름에서 리전 이름을 뽑아요",
    "part": "3. 리전과 영역",
    "diff": "고쳐 보는 칸이에요. AWS는 영역 글자를 바로 붙이고, GCP는 하이픈을 넣고 붙여요. asia-northeast3-a의 리전이 asia-northeast3으로 나오게 해 보세요."
@@ -36,7 +36,7 @@
    "expect": [
     "고를 수 있는 리전: []"
    ],
-   "page": 11,
+   "page": 12,
    "title": "조건이 두 개면 고를 리전이 없을 수도 있어요",
    "part": "3. 리전과 영역",
    "diff": "리전과 모델은 지어낸 자료예요. 조건을 바꾸면 고를 수 있는 리전이 달라져요."

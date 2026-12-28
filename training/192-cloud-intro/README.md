@@ -32,11 +32,11 @@
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
 | 1 · 들어가기 | 3~5 | 이름만 다르고 같은 일, 컴퓨터를 빌리는 까닭, 이미 써 본 Vercel과 Supabase |
-| 2 · 무슨 일을 맡기나요 | 6~9 | 맡기는 일 아홉 가지의 짝, 말은 같은데 뜻이 다른 네 가지, 방화벽을 두는 곳 |
-| 3 · 리전과 영역 | 10~12 | 서울 리전의 이름과 영역, 리전을 고르는 세 가지, 만든 서버가 안 보일 때 |
-| 4 · 어디까지 맡기나요 | 13~14 | 클라우드가 할 일과 내가 할 일, 언제나 내 몫인 데이터와 권한 |
-| 5 · 이름표 붙이기 | 15~18 | 동아리 신청 서비스의 이름표, IAM의 일이 아닌 것, 바뀐 이름, 처음 보는 이름 확인하기 |
-| 정리 | 19~21 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
+| 2 · 무슨 일을 맡기나요 | 6~10 | 맡기는 일 아홉 가지의 짝, 말은 같은데 뜻이 다른 네 가지, 방화벽을 두는 곳, 콘솔에서 프로젝트 고르기 |
+| 3 · 리전과 영역 | 11~14 | 서울 리전의 이름과 영역, 리전을 고르는 세 가지, 만든 서버가 안 보일 때, 콘솔에서 리전 고르기 |
+| 4 · 어디까지 맡기나요 | 15~16 | 클라우드가 할 일과 내가 할 일, 언제나 내 몫인 데이터와 권한 |
+| 5 · 이름표 붙이기 | 17~20 | 동아리 신청 서비스의 이름표, IAM의 일이 아닌 것, 바뀐 이름, 처음 보는 이름 확인하기 |
+| 정리 | 21~23 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -154,7 +154,7 @@ Azure도 같은 일을 해요. 컴퓨터는 Virtual Machines, 컨테이너는 Co
 - 덱은 `python3 tools/gen.py slides`로 다시 만들어요.
 - 이름은 2026-12-28에 확인했어요. [서비스 비교표](https://docs.cloud.google.com/docs/get-started/aws-azure-gcp-service-comparison), [Vertex AI에서 바뀐 이름](https://docs.cloud.google.com/gemini-enterprise-agent-platform/vertex-ai-name-changes), [Bedrock Agents Classic 안내](https://docs.aws.amazon.com/bedrock/latest/userguide/agents-classic-maintenance-mode.html), [App Runner 안내](https://docs.aws.amazon.com/apprunner/latest/dg/apprunner-availability-change.html), [AWS 서브넷](https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html), [GCP VPC](https://docs.cloud.google.com/vpc/docs/vpc)
 - 이 강의에는 명령이 없어요. 에이전트 실습은 3강부터예요.
-- 강사 계정에서 찍을 화면: 두 콘솔의 첫 화면, 리전 고르는 곳(고급 가입 계정에서만 보여요), GCP의 프로젝트 고르는 곳.
+- 덱의 콘솔 화면은 2026-12-28에 강사 계정에서 찍었어요. 계정 번호와 프로젝트 이름은 자르거나 가렸고, 자른 그림은 `tools/out/shots/`에 있어요.
 
 </details>
 

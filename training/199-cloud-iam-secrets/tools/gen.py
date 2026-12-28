@@ -120,6 +120,14 @@ o.append(c.mark(2, i2 + 1, "club-files/*", DATA))
 o.append(c.tag(2, i2 + 1, "버킷 안의 파일", DATA, size=30))
 d.save("policy", o, "에이전트에게 줄 권한이에요. 덩어리가 두 개예요. 첫째는 ListBucket, 목록 보기이고 대상은 버킷 club-files예요. 둘째는 GetObject, 파일 읽기이고 대상은 club-files 빗금 별표, 버킷 안의 모든 파일이에요. 목록은 버킷에 하는 일이고 읽기는 파일에 하는 일이라 대상이 달라요. 둘을 바꿔 적으면 목록이나 읽기가 거절돼요. 처음 정책을 쓰는 사람이 가장 많이 틀리는 곳이에요. 지우기인 DeleteObject는 어디에도 없어요. 없으니까 거절이에요. Version의 2012-10-17은 정책 문법의 판이에요. 오늘 날짜로 바꾸면 안 돼요.")
 
+o = d.page("polscr", "2. 읽기만 되는 신분 만들기", "콘솔의 정책 편집기도 같은 JSON이에요")
+s = Pic(HERE, "aws-policy", 96, 180, 1680, "AWS · Create policy에서 JSON을 골랐어요", AWS)
+o.append(s.html())
+o.append(s.box(1, 54, 145, 290, 178, ERR))
+o.append(caption(830, "처음에는 Action과 Resource가 비어 있어요. 앞 장의 두 덩어리를 여기에 넣어요.", 1, size=38))
+o.append(caption(900, "오른쪽에서 서비스를 고르면 쓸 수 있는 Action 이름을 보여 줘요.", 2, color=SUB, size=34))
+d.save("polscr", o, "콘솔에서 정책을 만들 때 JSON을 고르면 이 편집기가 나와요. 방금 읽은 것과 같은 모양이에요. Version이 2012-10-17이고, Statement 안에 Effect, Action, Resource가 있어요. 처음에는 Action과 Resource가 빈 목록이에요. 앞 장에서 만든 두 덩어리를 여기에 넣으면 돼요. 지금은 덩어리가 하나라서 하나를 더 만들어요. 이름을 외울 필요는 없어요. 오른쪽에서 서비스를 고르면 쓸 수 있는 동작을 목록으로 보여 줘요. 급하다고 별표를 넣지 말고 목록에서 필요한 것만 골라요." + SEEN)
+
 o = d.page("create", "2. 읽기만 되는 신분 만들기", "신분을 만들고, 권한을 붙이고, 키를 받아요")
 CR = [("1", "create-user", "신분을 만들어요. 아직 아무것도 못 해요", AGENT), ("2", "put-user-policy", "agent-policy.json을 붙여요", OK), ("3", "create-access-key", "키 두 개를 받아 agent 프로필에 넣어요", AWS)]
 for k, (n, cmd, s_, c_) in enumerate(CR):
@@ -179,6 +187,16 @@ V = [["누가 꺼냈는지", "알 수 없어요", "기록이 남아요"], ["비�
 o.append(table(96, y, 1728, [("", 480), (".env 파일", 560), ("비밀 금고", 688)], V, fs=32, rowh=76, attrs=STAGGER(3, 80), colors={(0, 2): OK, (1, 2): OK, (2, 1): OK}))
 d.save("secret_put", o, "관리자 kim으로 돌아와서 데이터베이스 비밀번호를 금고에 넣어요. 이름은 club 빗금 db-password예요. 코드에는 이 이름만 적고, 값은 앱이 켜질 때 꺼내요. 5강에서 만든 env 파일과 무엇이 다를까요? 누가 언제 꺼냈는지 기록이 남고, 비밀번호를 바꿀 때 한 곳만 바꾸면 되고, 이미지와 Git에 들어갈 일이 없어요. 대신 비밀 하나마다 요금이 있어요. 혼자 연습하는 동안은 env 파일과 dockerignore로 충분해요. create-secret처럼 비밀번호를 명령에 적으면 터미널 기록에 남는 점도 알아 둬요. 실제로는 콘솔에서 넣거나 파일로 줘요.", part=("p4", "비밀번호는 금고에"))
 
+o = d.page("vaultscr", "4. 비밀번호는 금고에", "콘솔에서 넣으면 터미널 기록에 남지 않아요")
+s = Pic(HERE, "aws-secret", 96, 180, 840, "AWS · Secrets Manager", AWS)
+g = Pic(HERE, "gcp-secret", 984, 180, 840, "GCP · Secret Manager", GCP)
+o += [s.html(), g.html()]
+o.append(s.box(1, 244, 74, 482, 182, AWS))
+o.append(g.box(2, 8, 170, 526, 254, GCP))
+o.append(points(96, 700, 800, [("종류부터 골라요", "직접 정한 값은 Other type of secret이에요. RDS 비밀번호를 넣는 칸은 따로 있어요.", AWS)], 1, 44, 36))
+o.append(points(984, 700, 800, [("값을 그대로 넣어요", "글자를 붙여 넣거나 파일을 올려요. 한 번에 64KiB까지예요.", GCP)], 2, 44, 36))
+d.save("vaultscr", o, "방금 명령으로 넣은 값을 콘솔에서 넣으면 이런 화면이에요. AWS는 비밀의 종류부터 물어요. API 키처럼 직접 정한 값은 Other type of secret을 골라요. RDS 비밀번호를 넣는 칸은 따로 있는데, 화면에서는 잘라 냈어요. GCP는 종류를 고르지 않아도 되고 값을 그대로 붙여 넣거나 파일을 올려요. 콘솔에서 넣으면 명령에 비밀번호를 적지 않으니 터미널 기록에 안 남아요. 다만 화면을 찍거나 공유할 때는 값이 보이지 않게 조심해요." + SEEN)
+
 o = d.page("secret_deny", "4. 비밀번호는 금고에", "에이전트의 키로는 금고가 열리지 않아요")
 t = term([r for r in rows_of(O("07")) if r[1].strip()], max_h=600, hi=40, keep=["secretsmanager:GetSecretValue", "arn:aws:iam::123456789012:user/club-agent"], title="AWS_PROFILE=agent", sid="secret_deny")
 o.append(t.html())
@@ -237,6 +255,16 @@ o.append(f'<div{STAGGER(3, 120)} style="position:absolute;left:420px;top:{y + 98
 o.append(caption(y + 190, "몇 시간마다 새 임시 키를 저절로 받아요. 새어 나가도 곧 끝나요.", 4, color=OK, size=36))
 d.save("temp", o, "이런 일을 줄이는 가장 좋은 방법은 오래가는 키를 만들지 않는 거예요. 클라우드 안에서 도는 앱에는 키를 넣지 말고 신분을 붙여요. AWS는 서버나 컨테이너에 역할을 붙이고, GCP는 서비스 계정을 붙여요. 그러면 앱은 몇 시간 뒤 끝나는 임시 키를 저절로 받아 써요. 코드에도 이미지에도 키가 없어요. 사람도 마찬가지예요. aws login이나 gcloud auth login을 치면 브라우저에서 로그인하고 임시로 쓸 자격을 받아요. 오늘 키를 직접 만든 것은 신분과 권한을 눈으로 보려고 한 거예요. 아래 막대의 길이는 비교를 위한 그림이에요.")
 
+o = d.page("rolescr", "5. 키가 새어 나갔어요", "앱에 붙일 신분은 콘솔에서 이렇게 시작해요")
+s = Pic(HERE, "aws-role", 96, 180, 840, "AWS · Create role", AWS)
+g = Pic(HERE, "gcp-sa", 984, 180, 840, "GCP · 서비스 계정 만들기", GCP)
+o += [s.html(), g.html()]
+o.append(s.box(1, 4, 10, 480, 74, AWS))
+o.append(g.box(2, 38, 124, 526, 202, GCP))
+o.append(points(96, 720, 800, [("누가 쓸 역할인지 골라요", "EC2를 고르면 EC2 서버가 이 역할을 빌려 쓸 수 있어요.", AWS)], 1, 44, 36))
+o.append(points(984, 720, 800, [("메일 주소처럼 생긴 이름이 생겨요", "배포할 때 이 주소를 적으면 앱이 그 신분으로 움직여요.", GCP)], 2, 44, 36))
+d.save("rolescr", o, "키 대신 붙일 신분을 콘솔에서 만드는 첫 화면이에요. AWS는 역할을 누가 쓸지부터 골라요. EC2를 고르면 EC2 서버가 이 역할을 빌려 쓸 수 있어요. 어떤 권한을 줄지는 다음 단계에서 정해요. GCP는 서비스 계정을 만들어요. ID를 지으면 메일 주소처럼 생긴 이름이 나와요. 회색으로 가린 곳에는 프로젝트 ID가 들어가요. Cloud Run에 배포할 때 이 주소를 적으면 앱이 그 신분으로 움직여요. 어느 쪽에서도 키 파일을 내려받지 않았어요." + SEEN)
+
 # part 6 --------------------------------------------------------------------------------------------------------------
 kinds = lambda l: "dim" if l.startswith(("[시작]", "[기록]")) else "err" if "AccessDenied" in l else "out"  # noqa: E731
 o = d.page("agent_out", "6. 같은 일을 에이전트에게", "지우라고 시켰더니 막혔고, 못 지웠다고 답했어요")
@@ -293,7 +321,7 @@ d.cheatsheet("권한과 비밀 값 한 장", ("AWS 명령", AWS, [("sts get-call
              "왼쪽은 오늘 친 명령이에요. 앞에 aws를 붙여요. 오른쪽은 낱말이에요. AWS 역할과 GCP 역할이 서로 다른 말이라는 것만은 꼭 기억해요. GCP에서 권한을 붙이는 명령은 gcloud projects add-iam-policy-binding이고, 금고에서 꺼내는 명령은 gcloud secrets versions access예요.", kw=(370, 320))
 
 PARTS = [("Lightbulb", OR, "들어가기", "hook", "words"), ("Key", OK, "읽기만 되는 신분 만들기", "setup", "create"), ("Search", ERR, "되는 것과 막히는 것", "allowed", "read_err"),
-         ("Lock", DATA, "비밀번호는 금고에", "secret_put", "secret_app"), ("Warning", ERR, "키가 새어 나갔어요", "leak", "temp"), ("Chat", AGENT, "같은 일을 에이전트에게", "agent_out", "walls")]
-d.finish(["cover", "toc", "hook", "three", "words", "setup", "policy", "create", "allowed", "denied", "read_err", "secret_put", "secret_deny", "secret_app", "leak", "key_dead", "temp",
+         ("Lock", DATA, "비밀번호는 금고에", "secret_put", "secret_app"), ("Warning", ERR, "키가 새어 나갔어요", "leak", "rolescr"), ("Chat", AGENT, "같은 일을 에이전트에게", "agent_out", "walls")]
+d.finish(["cover", "toc", "hook", "three", "words", "setup", "policy", "polscr", "create", "allowed", "denied", "read_err", "secret_put", "vaultscr", "secret_deny", "secret_app", "leak", "key_dead", "temp", "rolescr",
           "agent_out", "agent_false", "walls", "trouble", "recap", "cheatsheet"], PARTS,
          "1파트는 부탁보다 넓은 키와 권한 한 줄 읽는 법이에요. 2파트에서 읽기만 되는 신분을 만들고, 3파트에서 되는 것과 막히는 것을 해 보며 거절 메시지를 읽어요. 4파트는 비밀번호를 금고에 넣고 앱만 꺼내게 해요. 5파트는 키가 새어 나갔을 때의 순서이고, 6파트는 에이전트에게 지우기를 시켜 정말 막히는지 봐요.")

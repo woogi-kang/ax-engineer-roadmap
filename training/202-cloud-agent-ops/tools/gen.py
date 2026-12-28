@@ -269,6 +269,16 @@ for k, (h_, s_, c_) in enumerate(RD):
 o.append(caption(830, "신분이 따로 있어야 기록에서 사람이 한 일과 에이전트가 한 일이 갈려요.", 4, size=38))
 d.save("ready", o, "진짜 계정에 연결하기 전에 세 가지를 준비해요. 첫째, 에이전트용 신분이에요. 내 관리자 로그인을 그대로 주면 오늘 만든 세 번째 겹이 없어져요. 둘째, 연습용 프로젝트예요. 손님이 쓰는 프로젝트와 나눠 두면 실수해도 서비스는 멈추지 않아요. 셋째, 기록이에요. AWS는 CloudTrail, GCP는 Cloud Audit Logs에 누가 무엇을 했는지 남아요. 첫째를 해 둬야 셋째가 쓸모 있어요. 같은 신분을 쓰면 기록에 모두 내 이름으로 남아서 누가 지웠는지 알 수 없어요. 다 했으면 docker compose down으로 흉내 AWS를 꺼요.")
 
+o = d.page("logscr", "6. 진짜 계정에서는", "누가 했는지 보는 칸을 미리 찾아 둬요")
+s = Pic(HERE, "aws-trail", 96, 180, 1240, "AWS · CloudTrail Event history", AWS)
+g = Pic(HERE, "gcp-audit", 96, 560, 600, "GCP · 감사 로그", GCP)
+o += [s.html(), g.html()]
+o.append(s.box(1, 505, 10, 650, 196, AWS))
+o.append(g.box(2, 160, 14, 440, 90, ERR))
+o.append(points(1390, 240, 434, [("User name을 봐요", "에이전트의 신분이 여기에 남아요. 이 네 줄은 AWS가 저절로 한 일이라 비어 있어요.", AWS)], 1, 40, 32))
+o.append(points(760, 640, 1064, [("데이터를 읽은 기록은 처음에 꺼져 있어요", "GCP에서 자원을 만들고 지운 기록은 늘 남아요. 에이전트가 무엇을 읽었는지도 보려면 켜야 하고, 켜면 로그 요금이 들 수 있어요.", ERR)], 2, 42, 34))
+d.save("logscr", o, "기록을 보는 화면이에요. 위는 AWS의 CloudTrail이에요. 무엇을 했는지, 언제 했는지, 누가 했는지가 한 줄에 나와요. User name 칸에 에이전트의 신분이 남아요. 이 네 줄은 사람이 한 게 아니에요. 이 계정에서 서버 만들기 화면을 처음 열었더니 AWS가 기본 네트워크를 저절로 만들었고, 그래서 이름이 비어 있어요. 화면만 열어도 무언가 생길 수 있다는 것도 기억해 둬요. 아래는 GCP의 감사 로그 설정이에요. 자원을 만들고 지운 기록은 늘 남지만, 데이터를 읽고 쓴 기록은 처음에 꺼져 있어요. 에이전트가 무엇을 읽었는지까지 보려면 켜야 해요. AWS도 S3 파일을 읽은 기록 같은 것은 따로 켜야 남아요." + SEEN)
+
 # wrap ----------------------------------------------------------------------------------------------------------------
 d.trouble([["에이전트가 명령을 설명만 해요", "규칙에 \"바로 실행해요\"가 없어요", "CLAUDE.md에 쓸 명령을 그대로 적어요"], ["This Bash command contains multiple operations", "에이전트가 파이프를 덧붙였어요", "여러 단계는 스크립트 하나로 만들어요"],
            ["번호가 내 목록에 없어요", "모델이 지어냈어요", "inventory.sh와 맞춰 보고 버려요"], ["MCP 도구가 안 보여요", "mcp.json이 없는 폴더예요", "cd docs를 했는지 봐요"]],
@@ -284,6 +294,6 @@ d.cheatsheet("에이전트에게 클라우드를 맡기는 순서",
              "왼쪽은 오늘 한 순서, 오른쪽은 오늘 쓴 명령과 옵션이에요. 조회까지는 에이전트가, 번호를 맞추고 지우는 일은 사람이 해요.", kw=(200, 330))
 
 PARTS = [("Lightbulb", OR, "들어가기", "hook", "layers"), ("Search", ME, "답을 먼저 만들기", "seed", "inventory"), ("Tool", AGENT, "에이전트에게 찾게 하기", "ask", "match"),
-         ("Lock", RED, "지우기는 사람이", "deny", "human"), ("Link", AWS, "문서를 찾아오게", "mcp", "words"), ("Key", NET, "진짜 계정에서는", "official", "ready")]
-WANT = ["cover", "toc", "hook", "stages", "layers", "seed", "inventory", "ask", "calls", "match", "deny", "wide", "human", "mcp", "docs_run", "source", "words", "official", "ready", "trouble", "recap", "cheatsheet"]
+         ("Lock", RED, "지우기는 사람이", "deny", "human"), ("Link", AWS, "문서를 찾아오게", "mcp", "words"), ("Key", NET, "진짜 계정에서는", "official", "logscr")]
+WANT = ["cover", "toc", "hook", "stages", "layers", "seed", "inventory", "ask", "calls", "match", "deny", "wide", "human", "mcp", "docs_run", "source", "words", "official", "ready", "logscr", "trouble", "recap", "cheatsheet"]
 d.finish(WANT, PARTS, "1파트에서 맡기는 정도와 막는 곳을 각각 셋으로 나눠요. 2파트에서 흉내 AWS를 채우고 답을 먼저 만들고, 3파트에서 에이전트의 답과 맞춰 봐요. 4파트에서는 에이전트의 키로 지워 보고, 막히는 것을 본 다음 사람이 지워요. 5파트는 AWS의 문서 검색을 붙이는 방법, 6파트는 진짜 계정에 붙이기 전에 준비할 것이에요.")

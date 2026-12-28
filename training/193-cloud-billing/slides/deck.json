@@ -20,6 +20,8 @@
     "disk",
     "alert",
     "limits",
+    "capscr",
+    "zeroscr",
     "free",
     "setup",
     "done",

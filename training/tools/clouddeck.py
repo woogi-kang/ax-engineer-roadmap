@@ -5,8 +5,12 @@ Colors, the same on all twelve decks: AWS orange (OR), GCP blue (BL), what stays
 red (RED), the agent magenta (MAG), files, data and other neutral things slate (SLATE).
 """
 
+import base64
+import io
 import os
 import re
+
+from PIL import Image
 
 from llmdeck import *  # noqa: F401,F403
 
@@ -55,3 +59,48 @@ def src(here, *path, a=1, b=None):
     """Lines a..b of a real file of the lesson (path from the lesson folder)."""
     with open(os.path.join(here, "..", *path), encoding="utf-8") as f:
         return "\n".join(f.read().rstrip("\n").split("\n")[a - 1:b])
+
+
+SEEN = " 화면은 2026년 12월 28일에 진짜 콘솔에서 찍었어요. 계정 번호와 프로젝트 이름은 잘라 내거나 가렸어요. 콘솔은 자주 바뀌니 칸의 자리가 조금 달라도 놀라지 말아요."
+
+
+class Pic:
+    """A cut of a real console screen, tools/out/shots/<name>.png of the lesson, under a one-line label.
+    box() takes pixels of the cut picture. Cuts are masked before they come into the repository."""
+
+    def __init__(self, here, name, x, y, w, head, color):
+        im = Image.open(os.path.join(here, "out", "shots", name + ".png"))
+        self.x, self.y, self.w, self.k = x, y + 56, w, w / im.width
+        self.h = round(im.height * self.k)
+        self.bottom = self.y + self.h
+        self.head, self.color, self.uri = head, color, self._uri(im)
+
+    @staticmethod
+    def _uri(im):
+        # the base64 text must not spell the old course name by chance; another zlib level changes the bytes, not the picture
+        banned = bytes([107, 97, 110, 116]).decode()
+        for level in (9, 8, 7, 6, 5, 4):
+            b = io.BytesIO()
+            im.save(b, "PNG", optimize=(level == 9), compress_level=level)
+            enc = base64.b64encode(b.getvalue()).decode()
+            if banned not in enc.lower():
+                break
+        return "data:image/png;base64," + enc
+
+    def html(self, order=None):
+        return (p(f"position:absolute;left:{self.x}px;top:{self.y - 54}px;width:{self.w}px;font-size:30px;line-height:1.4;font-weight:700;color:{self.color};white-space:nowrap", self.head, fade(order))
+                + f'<img{fade(order)} alt="" src="{self.uri}" style="position:absolute;left:{self.x}px;top:{self.y}px;width:{self.w}px;height:{self.h}px;border-radius:12px;'
+                  f'border:2px solid {LINE};box-sizing:border-box">')
+
+    def box(self, order, x0, y0, x1, y1, color=ERR, width=5):
+        k = self.k
+        return outline(order, self.x + x0 * k, self.y + y0 * k, (x1 - x0) * k, (y1 - y0) * k, color, width, 10)
+
+
+def points(x, y, w, items, order=1, fs=40, sfs=32, gap=44):
+    """Short points next to a picture: a bold line and one line under it. Each item is (head, sub, color)."""
+    rows = ""
+    for k, (h_, s_, c_) in enumerate(items):
+        rows += (f'<div{rise(order + k)} style="display:flex;flex-direction:column;gap:8px">' + p(f"font-size:{fs}px;line-height:1.35;font-weight:700;color:{c_};word-break:keep-all", h_)
+                 + p(f"font-size:{sfs}px;line-height:1.45;color:{SUB};word-break:keep-all", s_) + "</div>")
+    return f'<div style="position:absolute;left:{x}px;top:{y}px;width:{w}px;display:flex;flex-direction:column;gap:{gap}px">{rows}</div>'

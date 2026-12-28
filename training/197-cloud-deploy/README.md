@@ -35,10 +35,10 @@
 | 1 · 들어가기 | 3~5 | 왔다 갔다 하는 방문 횟수, 컨테이너 서비스가 해 주는 일, 앱이 지킬 약속 세 가지 |
 | 2 · 서버가 여러 대로 늘면 | 6~10 | 메모리와 파일에 세는 앱, 한 대일 때, 세 대로 늘렸을 때, 다시 켰을 때, 값을 둘 곳 |
 | 3 · 첫 손님은 기다려요 | 11~12 | 첫 답과 두 번째 답의 시간, 한 대를 늘 켜 둘지 정하기 |
-| 4 · 진짜 배포 명령 | 13~15 | `gcloud run deploy`, ECS Express Mode의 역할과 살아 있는지 묻는 주소, 두 명령의 짝 |
-| 5 · 무엇을 고르나요 | 16~17 | 상황별로 고르기, Lambda에 맞는 일 |
-| 6 · 에이전트에게 점검 맡기기 | 18~20 | 읽기만 열기, 에이전트의 답, 돌려 본 결과로 확인하기 |
-| 정리 | 21~23 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
+| 4 · 진짜 배포 명령 | 13~18 | `gcloud run deploy`, ECS Express Mode의 역할과 살아 있는지 묻는 주소, 두 명령의 짝, 두 콘솔의 배포 화면과 이미지 저장소 |
+| 5 · 무엇을 고르나요 | 19~20 | 상황별로 고르기, Lambda에 맞는 일 |
+| 6 · 에이전트에게 점검 맡기기 | 21~23 | 읽기만 열기, 에이전트의 답, 돌려 본 결과로 확인하기 |
+| 정리 | 24~26 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -264,7 +264,7 @@ bash tools/demo.sh
 - 1~4절의 출력을 `tools/out/197-NN.txt`에 다시 받아요. 1분 안에 끝나요. 첫 답의 시간은 컴퓨터마다 달라요.
 - nginx는 서버 목록을 1초마다 다시 찾아요. 쉬지 않고 부르면 한 서버만 답해서, 2절의 명령은 2초씩 쉬어요.
 - 5절의 명령은 여기서 돌려 보지 않았어요. 문서로 확인했어요(2026-12-28). [ECS Express Mode 시작하기](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/express-service-getting-started.html), [만들어지는 자원과 기본값](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/express-service-work.html), [gcloud run deploy](https://docs.cloud.google.com/sdk/gcloud/reference/run/deploy), [최소 인스턴스](https://docs.cloud.google.com/run/docs/configuring/min-instances), [Cloud Run 문제 해결](https://docs.cloud.google.com/run/docs/troubleshooting), [Lambda Web Functions](https://aws.amazon.com/blogs/aws/announcing-aws-lambda-web-functions-for-fast-consistent-web-app-performance-anywhere/)
-- 강사 계정에서 찍을 화면: Cloud Run 배포 결과와 주소, ECS Express Mode 서비스와 같이 생긴 로드 밸런서, 두 곳의 이미지 저장소.
+- 덱의 콘솔 화면은 2026-12-28에 강사 계정에서 찍었어요. 계정 번호와 프로젝트 이름은 자르거나 가렸고, 자른 그림은 `tools/out/shots/`에 있어요. 배포가 끝난 화면은 서비스를 켜야 보여서 아직 없어요.
 
 </details>
 

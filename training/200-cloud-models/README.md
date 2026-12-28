@@ -34,11 +34,11 @@
 | --- | :---: | --- |
 | 1 · 들어가기 | 3~5 | 옛 코드에서 바뀌는 세 곳, Bedrock과 Gemini platform, 모델 회사와 직접 계약하는 것과의 차이 |
 | 2 · 세 가지를 코드 밖으로 | 6~8 | 환경 변수로 바꾼 `ask.py`, `local.env`로 실행, 파일을 안 줬을 때 |
-| 3 · 클라우드로 바꾸면 | 9~11 | 파일 세 개 견주기, 모델 이름만 틀렸을 때, 이름 짓는 법 |
-| 4 · 어느 나라에서 처리되나요 | 12~14 | 리전 안과 지역 묶음과 전역, 보내는 글로 방식 정하기, 고르는 표 |
-| 5 · 키와 권한 | 15~16 | 키 대신 붙이는 신분, 오류 번호로 막힌 곳 찾기 |
-| 6 · 같은 일을 에이전트에게 | 17~20 | 틀린 두 곳, 글자 그대로 들어간 키, 지워진 import, 사람이 하는 두 가지 |
-| 정리 | 21~23 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
+| 3 · 클라우드로 바꾸면 | 9~12 | 파일 세 개 견주기, 모델 이름만 틀렸을 때, 이름 짓는 법, 모델 목록 화면과 사용 목적 내기 |
+| 4 · 어느 나라에서 처리되나요 | 13~15 | 리전 안과 지역 묶음과 전역, 보내는 글로 방식 정하기, 고르는 표 |
+| 5 · 키와 권한 | 16~18 | 키 대신 붙이는 신분, 오류 번호로 막힌 곳 찾기, 짧은 키와 긴 키 |
+| 6 · 같은 일을 에이전트에게 | 19~22 | 틀린 두 곳, 글자 그대로 들어간 키, 지워진 import, 사람이 하는 두 가지 |
+| 정리 | 23~25 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
 ## 핵심 개념
 
@@ -158,6 +158,7 @@ openai.NotFoundError: Error code: 404 - model 'openai.gpt-oss-120b-1:0' not foun
 시작하기 전에 2강의 한도나 예산 알림부터 걸어요. AWS에서 서울 주소를 쓰려면 고급(advanced) 가입 계정이어야 해서, 지출 한도 대신 예산 알림을 걸어요. 값은 `bedrock.env.example`과 `gcp.env.example`을 복사해 채워요.
 
 - **Bedrock**: 콘솔에서 Bedrock API 키를 짧은 기한으로 만들어요. API 키로 부르려면 `bedrock:CallWithBearerToken`과 `bedrock:InvokeModel`이 필요해요. 서버에 붙인 역할로 부르면 `bedrock:InvokeModel`만 있으면 돼요.
+- **Bedrock의 Claude**: Claude Opus 4.7보다 먼저 나온 모델(Sonnet 4.6, Haiku 4.5 등)은 모델 목록 화면의 `Submit use case details`에서 사용 목적을 계정마다 한 번 내야 부를 수 있어요. 적은 내용은 Anthropic에도 전해져요([모델 접근 안내](https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html), 2026-12-28 확인).
 - **Gemini platform**: `gcloud auth print-access-token`이 한 시간짜리 토큰을 보여 줘요.
 
 ```bash
@@ -246,7 +247,7 @@ python3 tools/gen.py slides
 - `demo.sh`는 1절, 2절, 5절의 출력을 `tools/out/200-NN.txt`에 다시 받아요. Ollama가 켜져 있고 모델이 있어야 해요. 에이전트가 고친 기록은 `200-agent-short.txt`(짧은 부탁)와 `200-agent.txt`(줄을 적어 준 부탁)에 있고, 덱의 코드는 이 기록에서 와요. Ollama 0.40.26, `qwen3:4b-instruct-2507-q4_K_M`으로 2026-12-28에 받았어요. 이 컴퓨터에서는 `num_ctx`를 32768로 둔 같은 모델을 썼어요.
 - 3절은 계정이 없어서 돌려 보지 않았어요. 주소와 모델 이름은 문서로 확인했어요(2026-12-28). [Bedrock의 주소와 API](https://docs.aws.amazon.com/bedrock/latest/userguide/endpoints.html), [gpt-oss-120b](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-oss-120b.html), [Gemini platform의 OpenAI 호환 주소](https://docs.cloud.google.com/gemini/platform/models/start/openai), [인증](https://docs.cloud.google.com/gemini/platform/models/migrate/openai/auth-and-credentials)
 - 모델 목록은 몇 달 만에 바뀌어요. 수업 전에 `gemini-3.5-flash`와 `gpt-oss-120b`가 아직 있는지 봐요.
-- 강사 계정에서 찍을 화면: Bedrock 모델 목록과 서울 리전 처리 표시, Bedrock API 키 만들기, Gemini platform 모델 목록, 두 곳에서 `ask.py`를 돌린 출력.
+- 덱의 콘솔 화면은 2026-12-28에 강사 계정에서 찍었어요. 계정 번호와 프로젝트 이름은 자르거나 가렸고, 자른 그림은 `tools/out/shots/`에 있어요. 두 곳에서 `ask.py`를 돌린 출력은 모델을 불러야 해서 아직 없어요.
 
 </details>
 

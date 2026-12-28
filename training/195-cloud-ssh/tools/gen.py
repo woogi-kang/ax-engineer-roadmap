@@ -286,6 +286,17 @@ o.append(outline(2, 76, 200 + 118 + 130 * 3 + 6, 1768, 130, OK, 5, 14))
 o.append(caption(880, "마지막 줄은 문을 인터넷에 열지 않고 들어가는 방법이에요.", 2, size=36))
 d.save("cloud", o, "실제 클라우드에서도 오늘 배운 키와 지문이 그대로 나와요. AWS는 서버를 만들 때 키 페어를 고르고, 개인 키 파일을 한 번만 내려받게 해 줘요. 앞에서 본 chmod 600이 바로 그때 필요해요. 사용자 이름은 이미지마다 달라서, Amazon Linux는 ec2-user, Ubuntu는 ubuntu예요. 이름이 틀려도 Permission denied가 나오니 키만 의심하지 말아요. GCP는 gcloud compute ssh가 키를 만들어 등록하는 일까지 대신해 줘요. 사용자 이름은 내 컴퓨터의 이름을 써요. 브라우저로 접속하거나 OS Login을 켜면 구글 계정에서 정해져요. 셋째 줄은 22번 문을 열고 들어가는 방법, 넷째 줄은 닫아 둔 채로 들어가는 방법이에요. 다음 장에서 넷째 줄이 왜 있는지 봐요. 이 명령들은 계정이 있어야 해서 여기서는 읽기만 해요. 공식 문서로 2026년 12월 28일에 확인했어요.")
 
+o = d.page("keyscr", P5, "콘솔의 기본값 두 개는 바꾸고 만들어요")
+s = Pic(HERE, "aws-key", 96, 180, 1080, "AWS · Create key pair", AWS)
+o.append(s.html())
+o.append(s.box(1, 300, 24, 578, 102, OK))
+g = Pic(HERE, "aws-ssh-open", 96, 680, 1080, "AWS · Network settings", AWS)
+o.append(g.html(2))
+o.append(g.box(2, 298, 32, 582, 84, ERR))
+o.append(points(1240, 270, 584, [("ED25519로 바꿔요", "처음에는 RSA가 골라져 있어요. 오늘 만든 키는 ED25519예요.", OK)], 1, 44, 34))
+o.append(points(1240, 700, 584, [("Anywhere를 내 IP로 좁혀요", "처음에는 22번이 누구에게나 열린 채로 만들어져요.", ERR)], 2, 44, 34))
+d.save("keyscr", o, "EC2에서 서버를 만들 때 나오는 두 칸이에요. 위는 키 페어를 만드는 창이에요. 처음에는 RSA가 골라져 있어요. 우리가 만든 것과 같은 ED25519로 바꿔요. 파일 형식은 맥, 리눅스, 윈도우의 기본 ssh에서 쓰는 pem 그대로 두면 돼요. 아래는 네트워크 설정이에요. SSH를 허용하는 칸이 이미 켜져 있고, 주소는 Anywhere, 0.0.0.0/0이에요. 그대로 만들면 전 세계에 22번이 열려요. 3강에서 직접 만든 보안 그룹은 비어 있었죠. 이 화면이 대신 만들어 주는 그룹에는 SSH 규칙이 처음부터 들어가요. My IP로 바꾸면 지금 내 주소에서만 들어올 수 있어요. 카페에 가거나 이사하면 주소가 바뀌니 그때는 다시 고쳐요." + SEEN)
+
 o = d.page("door", P5, "22번 문을 닫고 계정의 권한으로 들어가요")
 for x, head, col, lines, k in ((96, "22번을 인터넷에 열면", ERR, ["누구나 문을 두드려 볼 수 있어요", "서버마다 키를 넣고 빼야 해요", "퇴사한 사람의 키가 남기 쉬워요"], 1),
                                (1004, "닫고 권한으로 들어가면", OK, ["문이 인터넷에 안 보여요", "계정의 권한 한 곳에서 정해요", "권한을 빼면 모든 서버에 못 들어가요"], 2)):
@@ -368,5 +379,5 @@ d.cheatsheet("SSH 명령과 낱말",
 PARTS = [("Lightbulb", NET, "들어가기", "hook", "checks"), ("Key", ME, "키로 들어가기", "keygen", "perm"), ("Settings", ME, "이름과 파일", "config", "scp"),
          ("Link", NET, "터널", "tunnel", "opened"), ("Lock", OK, "바뀐 서버, 닫은 문", "changed", "door"), ("Tool", AGENT, "에이전트에게 맡기면", "agent_wide", "agent_ok")]
 WANT = ["cover", "toc", "hook", "checks", "keygen", "where", "servers", "first", "login", "perm", "config", "scp", "tunnel", "blocked", "opened",
-        "changed", "cloud", "door", "agent_wide", "narrow", "agent_ok", "trouble", "recap", "cheatsheet"]
+        "changed", "cloud", "keyscr", "door", "agent_wide", "narrow", "agent_ok", "trouble", "recap", "cheatsheet"]
 d.finish(WANT, PARTS, "1파트는 모니터 없는 서버와 두 번의 확인이에요. 2파트는 키를 만들어 들어가고, 일부러 고장 내 봐요. 3파트는 접속에 이름을 붙이고 파일을 보내요. 4파트는 밖에서 안 보이는 화면을 터널로 열어요. 5파트는 서버를 새로 만들었을 때의 경고와, 22번 문을 닫는 방법이에요. 6파트는 에이전트에게 서버 상태를 물었다가 지어낸 숫자를 받고, 고쳐서 다시 묻는 이야기예요.")
