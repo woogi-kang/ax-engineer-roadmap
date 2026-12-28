@@ -15,14 +15,14 @@ from settings import settings
 
 app = FastAPI(dependencies=[Depends(open_pool, scope="lifespan")])
 
+app.middleware("http")(write_log)
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[settings.allow_origin],
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-app.middleware("http")(write_log)
 
 app.include_router(auth.router)
 app.include_router(menus.router)

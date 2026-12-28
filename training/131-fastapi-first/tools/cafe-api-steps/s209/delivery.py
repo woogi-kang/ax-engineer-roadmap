@@ -11,7 +11,10 @@ router = APIRouter(prefix="/delivery-fees", tags=["배달"])
 
 
 async def get_client():
-    async with httpx2.AsyncClient(base_url=settings.fee_url, timeout=2) as client:
+    limits = httpx2.Limits(max_connections=300)
+    async with httpx2.AsyncClient(
+        base_url=settings.fee_url, timeout=2, limits=limits
+    ) as client:
         yield client
 
 
