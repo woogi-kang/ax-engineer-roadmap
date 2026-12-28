@@ -1,0 +1,6 @@
+$ aws sts get-caller-identity --query Arn --output text
+arn:aws:iam::123456789012:user/club-agent
+$ aws s3 ls s3://club-files
+2026-12-28 04:37:59         17 2027-form.csv
+$ aws s3 cp s3://club-files/2027-form.csv -
+이름,연락처

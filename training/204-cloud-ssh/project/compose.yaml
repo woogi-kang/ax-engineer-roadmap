@@ -1,0 +1,14 @@
+services:
+  server:
+    image: linuxserver/openssh-server:latest
+    container_name: club-server
+    ports:
+      - "127.0.0.1:2222:2222"
+    environment:
+      USER_NAME: student
+      PUBLIC_KEY_FILE: /club-key.pub
+    volumes:
+      - ~/.ssh/club-key.pub:/club-key.pub:ro
+  web:
+    image: nginx:alpine
+    container_name: club-web

@@ -1,0 +1,4 @@
+$ aws --version
+aws-cli/2.44.8 Python/3.14.10 Linux/6.18.44-fc-v5796 exe/x86_64.ubuntu.24
+$ gcloud --version | head -1
+Google Cloud SDK 594.0.0

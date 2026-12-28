@@ -1,0 +1,2 @@
+$ aws ec2 allocate-address --query '[PublicIp,AllocationId]' --output text
+127.48.49.125	eipalloc-04ac4bc2acde19509

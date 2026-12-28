@@ -1,0 +1,4 @@
+$ aws secretsmanager create-secret --name club/db-password --secret-string cafe1234 --query Name --output text
+club/db-password
+$ aws secretsmanager get-secret-value --secret-id club/db-password --query SecretString --output text
+cafe1234
