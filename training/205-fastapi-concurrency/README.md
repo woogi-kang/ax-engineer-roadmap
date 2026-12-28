@@ -3,6 +3,11 @@
 > 1초 걸리는 배달비를 손님 셋이 함께 물었더니 셋째 손님이 3초를 기다려요. 왜 줄을 서는지 재 보고, 기다리는 일과 계산하는 일을 나눠서 고쳐요. 배달 회사 세 곳에는 `asyncio.gather`로 한꺼번에 묻고, 느린 회사는 2초에서 끊어요. 오래 걸리는 매출 계산은 프로세스 네 개에 나눠요. `async`와 `await`를 처음 보는 사람도 따라올 수 있게 한 단어씩 붙여요.
 
 <!-- curriculum:top -->
+
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/205-fastapi-concurrency/fastapi-concurrency-slides.html) · [PDF 받기](https://axroadmap.com/decks/205-fastapi-concurrency/fastapi-concurrency-slides.pdf) | [FastAPI 14강 · 표 변경 기록과 ORM](../204-fastapi-orm) | [로컬 LLM 시작하기 1강 · 로컬 LLM은 언제 쓰나요](../180-why-local-llm) |
+
 <!-- /curriculum:top -->
 
 ## 학습 목표
@@ -303,7 +308,7 @@ BOSS=복사한_토큰
 TOKEN=$BOSS uv run ask.py 1 /reports/sales /menus
 ```
 
-매출은 2초 안팎이고 메뉴판은 바로 열려요. 마지막 두 줄을 `return list(map(total_sales, ORDER_COUNTS))` 한 줄로 바꾸면 3초가 넘어요. 거기에 `def` 앞의 `async`까지 붙이면 메뉴판도 함께 멈춰요. 재 봤으면 되돌려요.
+매출은 2초 안에 나오고 메뉴판은 바로 열려요. 마지막 두 줄을 `return list(map(total_sales, ORDER_COUNTS))` 한 줄로 바꾸면 3초가 넘어요. 거기에 `def` 앞의 `async`까지 붙이면 메뉴판도 함께 멈춰요. 재 봤으면 되돌려요.
 
 ### 6. 가짜 배달 회사로 테스트하기
 
@@ -369,4 +374,7 @@ node ../tools/build_player.js slides fastapi-concurrency-slides.html
 ---
 
 <!-- curriculum:nav -->
+
+[← 이전: FastAPI 14강 · 표 변경 기록과 ORM](../204-fastapi-orm) · [커리큘럼](../README.md) · [다음: 로컬 LLM 시작하기 1강 · 로컬 LLM은 언제 쓰나요 →](../180-why-local-llm)
+
 <!-- /curriculum:nav -->

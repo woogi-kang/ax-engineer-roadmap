@@ -190,6 +190,8 @@
     "188-git-conflicts": "2026-12-23",
     "189-fastapi-structure": "2026-12-23",
     "190-fastapi-testing": "2026-12-23",
-    "191-fastapi-auth": "2026-12-23"
+    "191-fastapi-auth": "2026-12-23",
+    "204-fastapi-orm": "2026-12-28",
+    "205-fastapi-concurrency": "2026-12-28"
   }
 }

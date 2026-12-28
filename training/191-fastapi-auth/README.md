@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/191-fastapi-auth/fastapi-auth-slides.html) · [PDF 받기](https://axroadmap.com/decks/191-fastapi-auth/fastapi-auth-slides.pdf) | [FastAPI 12강 · API 테스트](../190-fastapi-testing) | [로컬 LLM 시작하기 1강 · 로컬 LLM은 언제 쓰나요](../180-why-local-llm) |
+| [브라우저로 열기](https://axroadmap.com/decks/191-fastapi-auth/fastapi-auth-slides.html) · [PDF 받기](https://axroadmap.com/decks/191-fastapi-auth/fastapi-auth-slides.pdf) | [FastAPI 12강 · API 테스트](../190-fastapi-testing) | [FastAPI 14강 · 표 변경 기록과 ORM](../204-fastapi-orm) |
 
 <!-- /curriculum:top -->
 
@@ -394,6 +394,6 @@ python3 tools/gen.py slides && python3 tools/verify.py && node ../tools/build_pl
 
 <!-- curriculum:nav -->
 
-[← 이전: FastAPI 12강 · API 테스트](../190-fastapi-testing) · [커리큘럼](../README.md) · [다음: 로컬 LLM 시작하기 1강 · 로컬 LLM은 언제 쓰나요 →](../180-why-local-llm)
+[← 이전: FastAPI 12강 · API 테스트](../190-fastapi-testing) · [커리큘럼](../README.md) · [다음: FastAPI 14강 · 표 변경 기록과 ORM →](../204-fastapi-orm)
 
 <!-- /curriculum:nav -->

@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/204-fastapi-orm/fastapi-orm-slides.html) · [PDF 받기](https://axroadmap.com/decks/204-fastapi-orm/fastapi-orm-slides.pdf) | [FastAPI 13강 · 로그인과 권한](../191-fastapi-auth) | [로컬 LLM 시작하기 1강 · 로컬 LLM은 언제 쓰나요](../180-why-local-llm) |
+| [브라우저로 열기](https://axroadmap.com/decks/204-fastapi-orm/fastapi-orm-slides.html) · [PDF 받기](https://axroadmap.com/decks/204-fastapi-orm/fastapi-orm-slides.pdf) | [FastAPI 13강 · 로그인과 권한](../191-fastapi-auth) | [FastAPI 15강 · 동시 처리와 병렬 처리](../205-fastapi-concurrency) |
 
 <!-- /curriculum:top -->
 
@@ -394,6 +394,6 @@ python3 tools/gen.py slides && python3 tools/practice.py && python3 tools/verify
 
 <!-- curriculum:nav -->
 
-[← 이전: FastAPI 13강 · 로그인과 권한](../191-fastapi-auth) · [커리큘럼](../README.md) · [다음: 로컬 LLM 시작하기 1강 · 로컬 LLM은 언제 쓰나요 →](../180-why-local-llm)
+[← 이전: FastAPI 13강 · 로그인과 권한](../191-fastapi-auth) · [커리큘럼](../README.md) · [다음: FastAPI 15강 · 동시 처리와 병렬 처리 →](../205-fastapi-concurrency)
 
 <!-- /curriculum:nav -->

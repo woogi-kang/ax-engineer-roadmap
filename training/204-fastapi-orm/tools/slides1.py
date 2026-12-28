@@ -159,7 +159,7 @@ o.append(e1.html())
 for od, w_, tx, c_ in ((1, "CheckConstraint(\"price > 0\")", "CHECK (price > 0)", MAG), (2, "Identity(always=True)", "GENERATED ALWAYS AS IDENTITY", MIG), (3, "sa_type=Text", "text 형식. 안 적으면 varchar가 돼요", CLI)):
     i_ = e1.find(w_)
     o.append(e1.boxw(od, i_, w_, c_))
-    o.append(tag(e1.end(i_) + 36, e1.cy(i_), tx, lt(c_), od, 25))
+    o.append(tag(e1.end(i_) + (20 if od == 2 else 36), e1.cy(i_), tx, lt(c_), od, 23 if od == 2 else 25))
 i_ = e1.find('"sold_out"')
 o.append(e1.under(4, i_, '"name": "sold_out"', OR))
 o.append(e1.under(4, i_, '"server_default": text("false")', GR))
