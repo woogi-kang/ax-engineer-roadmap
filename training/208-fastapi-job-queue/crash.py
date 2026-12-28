@@ -15,7 +15,7 @@ name = sys.argv[1]
 if sys.platform == "win32":
     ask = "[Console]::OutputEncoding=[Text.Encoding]::UTF8; Get-CimInstance Win32_Process | Select-Object ProcessId,ParentProcessId,CommandLine | ConvertTo-Json"
     out = subprocess.run(["powershell", "-NoProfile", "-Command", ask], capture_output=True).stdout
-    rows = json.loads(out.decode(errors="replace"))
+    rows = json.loads(out.decode("utf-8-sig", errors="replace"))
     programs = [(r["ProcessId"], r["ParentProcessId"], r["CommandLine"] or "") for r in rows]
 else:
     out = subprocess.run(["ps", "-axo", "pid=,ppid=,command="], capture_output=True, text=True).stdout

@@ -89,6 +89,7 @@ docker exec -it my-redis redis-cli
 ```
 
 이 Redis에는 비밀번호가 없어요. 카페 와이파이처럼 남과 함께 쓰는 곳이라면 `-p 127.0.0.1:6379:6379`로 켜요. 컴퓨터를 껐다 켰으면 `docker start my-redis`를 쳐요.
+
 `127.0.0.1:6379>`가 보이면 한 줄씩 쳐요. 5초 뒤에 `(nil)`이 되는지 봐요.
 
 ```text
@@ -385,8 +386,7 @@ python3 tools/gen.py slides && python3 tools/practice.py && python3 tools/verify
 node ../tools/build_player.js slides fastapi-redis-slides.html
 ```
 
-- 버전: uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, redis(파이썬) 8.2.1, Redis 8.12.2, pytest 9.2.0, PostgreSQL 18.7. 2026년 12월 28일에 코어 네 개짜리 Linux에서 실행했어요. 화면에는 8000, 8001, 5432, 6379와 `my-pg`, `my-redis`로 바꿔 적었어요. 시간은 세 번 재서 가운데 값을 썼어요. 29쪽의 다시 시도하는 시간은 쉬는 시간이 매번 달라서 다섯 번 재고 모두 그렸어요. 전체 값은 `tools/out/res.json`의 `facts`에 있어요. 18쪽과 21쪽은 `db.py`에서 저장을 1초 늦추고 돌렸어요. 늦추지 않으면 600번에 0번이거나 1번이었어요. 4쪽과 34쪽의 그림은 설명용이에요.
-- 근거: [FastAPI의 yield 의존성](https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-with-yield/), Redis의 [EXPIRE](https://redis.io/docs/latest/commands/expire/)와 [Pub/Sub](https://redis.io/docs/latest/develop/pubsub/), 파이썬의 [create_task](https://docs.python.org/3/library/asyncio-task.html)를 공식 GitHub 저장소의 원문으로 2026년 12월 28일에 확인했어요. 서로 기대지 않는 두 의존성이 끝나는 순서는 문서에 따로 적혀 있지 않아서 직접 찍어 봤어요.
+- 버전: uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, redis(파이썬) 8.2.1, Redis 8.12.2, pytest 9.2.0, PostgreSQL 18.7. 2026년 12월 28일에 코어 네 개짜리 Linux에서 실행했어요. 화면에는 8000, 8001, 5432, 6379와 `my-pg`, `my-redis`로 바꿔 적었어요. 시간은 세 번 재서 가운데 값을 썼어요. 29쪽의 다시 시도하는 시간은 쉬는 시간이 매번 달라서 다섯 번 재고 모두 그렸어요. 전체 값은 `tools/out/res.json`의 `facts`에 있어요. 18쪽과 21쪽은 `db.py`에서 저장을 1초 늦추고 돌렸어요. 늦추지 않으면 600번에 0번이거나 1번이었어요. 4쪽과 34쪽의 그림은 설명용이에요. 근거: [FastAPI의 yield 의존성](https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-with-yield/), Redis의 [EXPIRE](https://redis.io/docs/latest/commands/expire/)와 [Pub/Sub](https://redis.io/docs/latest/develop/pubsub/), 파이썬의 [create_task](https://docs.python.org/3/library/asyncio-task.html)를 공식 GitHub 저장소의 원문으로 2026년 12월 28일에 확인했어요. 서로 기대지 않는 두 의존성이 끝나는 순서는 문서에 따로 적혀 있지 않아서 직접 찍어 봤어요.
 
 </details>
 

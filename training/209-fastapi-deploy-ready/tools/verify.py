@@ -62,7 +62,7 @@ for f in ("logs.py", "health.py"):
         bad.append(f"README has no whole {f} of s209")
     if whole["s209/" + f] != read(f):
         bad.append(f"res.json was made with another {f}: run demo.py again")
-for f in ("db.py", "main.py", "delivery.py", "menus.py", "worker.py"):
+for f in ("cache.py", "db.py", "main.py", "delivery.py", "menus.py", "worker.py"):
     if whole["s209/" + f] != read(f):
         bad.append(f"res.json was made with another {f}: run demo.py again")
 for f in ("conftest.py", "test_delivery.py", "test_health.py"):

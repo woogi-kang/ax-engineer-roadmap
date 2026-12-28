@@ -105,7 +105,7 @@ def send_receipt(order_id):
     return text
 ```
 
-`orders.py`에서 `from models import …` 줄 아래에 `from receipt import send_receipt`를 더해요. `create_order`의 마지막 `return` 줄을 네 줄로 바꿔요. 메일 함수는 새 연결로 주문을 읽으니 먼저 `commit`으로 저장을 끝내요. 이 단계에서는 `uv run pytest`를 돌리지 않아요. `commit`이 테스트용 회원까지 저장해요.
+`orders.py`에서 `from models import …` 줄 아래에 `from receipt import send_receipt`를 더해요. `create_order`의 마지막 `return` 줄을 네 줄로 바꿔요. 메일 함수는 새 연결로 주문을 읽으니 먼저 `commit`으로 저장을 끝내요. `uv run pytest`는 7단계에서 새 테스트 파일을 받은 뒤에 돌려요. 그 전에 돌리면 테스트용 회원이 저장되거나, 테스트 주문의 영수증이 진짜 줄에 쌓여요.
 
 ```python
     saved = conn.execute(sql, (order.menuId, user["id"], order.qty)).fetchone()
@@ -367,7 +367,7 @@ uv run pytest
 | `Timeout reading from localhost:6379` | `blmove`의 기다릴 시간이 0이거나 5초 이상이에요 | 1로 고치기 |
 | `'NoneType' object is not subscriptable` | 저장되기 전에 주문을 읽었어요 | `Depends(get_conn, scope="function")`인지 보기 |
 | `Connection refused` | 메일 서버나 Redis가 꺼져 있어요 | 2번 터미널과 `docker start my-redis` 확인. Redis가 꺼지면 작업자도 꺼지니 다시 켜기 |
-| `InFailedSqlTransaction`이 잔뜩 나와요 | 1단계 코드로 테스트를 돌려서 회원이 저장됐어요 | `docker exec -i my-pg psql -U postgres -d shop_test < cafe.sql` |
+| `InFailedSqlTransaction`이 잔뜩 나와요 | 7단계 전에 테스트를 돌려서 회원이 저장됐어요 | `docker exec -i my-pg psql -U postgres -d shop_test < cafe.sql` |
 | 갑자기 껐는데 메일이 나갔어요 | 2초가 지난 뒤에 껐어요 | 주문과 `crash.py` 두 줄을 한꺼번에 붙여 넣기. Windows에서 `crash.py`가 못 찾으면 작업 관리자에서 `python.exe` 끝내기 |
 | 주문이 `401`이에요 | 토큰이 30분을 지났어요 | 다시 로그인해서 `AUTH=`에 넣기 |
 

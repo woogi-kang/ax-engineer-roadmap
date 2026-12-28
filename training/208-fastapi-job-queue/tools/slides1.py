@@ -297,7 +297,7 @@ o.append(label(494, 330, "넣기", SRV, 1, 25, mono=False)); o.append(label(1352
 STP = [("작업", "할 일 하나예요. 번호, 종류, 상태를 적어 둬요", RDS), ("큐(queue)", "먼저 들어온 것부터 나가는 줄이에요. 음료 주문표를 꽂아 두는 줄과 같아요", RDS), ("작업자(worker)", "줄에서 하나씩 꺼내 처리하는 프로그램이에요. 서버와 따로 켜요", WK)]
 o.append(f'<div style="position:absolute;left:96px;top:676px;width:1728px;display:flex;flex-direction:column">'
          + "".join(f'<div{rise(4)} style="height:86px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">' + p(f"width:330px;flex:none;font-size:31px;font-weight:700;color:{c}", t) + p(f"flex:1;font-size:29px;line-height:1.4;color:{INK};word-break:keep-all", d) + '</div>' for t, d, c in STP) + '</div>')
-W("idea", o, "카페의 주문표를 떠올리면 쉬워요. 계산대 직원은 주문표를 꽂고 바로 다음 손님을 받아요. 안쪽 직원은 먼저 꽂힌 주문표부터 하나씩 가져가서 만들어요. 계산대가 카페 서버, 주문표 줄이 Redis, 안쪽 직원이 작업자예요. 줄을 두 개 두는 점이 중요해요. 꺼낸 작업을 그냥 지우지 않고 하는 중인 줄로 옮겨 둬요. 그래야 작업자가 하다가 꺼져도 무엇을 하던 중이었는지 남아요. 이 줄은 6파트에서 쓰여요. Redis는 17강에서 캐시로 썼던 그 컨테이너를 그대로 써요. 17강에서는 사라져도 되는 것만 두라고 했어요. 작업은 사라지면 안 되니, 진짜 서비스에서는 Redis가 디스크에 바로 적게 하는 설정도 켜요. 7파트의 남은 일에서 봐요.")
+W("idea", o, "카페의 주문표를 떠올리면 쉬워요. 계산대 직원은 주문표를 꽂고 바로 다음 손님을 받아요. 안쪽 직원은 먼저 꽂힌 주문표부터 하나씩 가져가서 만들어요. 계산대가 카페 서버, 주문표 줄이 Redis, 안쪽 직원이 작업자예요. 줄을 두 개 두는 점이 중요해요. 꺼낸 작업을 그냥 지우지 않고 하는 중인 줄로 옮겨 둬요. 그래야 작업자가 하다가 꺼져도 무엇을 하던 중이었는지 남아요. 이 줄은 6파트에서 쓰여요. Redis는 17강에서 캐시로 썼던 그 컨테이너를 그대로 써요. 17강에서는 사라져도 되는 것만 두라고 했어요. 작업은 사라지면 안 되니, 진짜 서비스에서는 Redis가 1초마다 디스크에 적게 하는 설정도 켜요. 7파트의 남은 일에서 봐요.")
 
 hd = {i: SC["hand"][i] for i in range(len(SC["hand"]))}
 o = [sec("hand")] + head(P3, "Redis의 목록에 왼쪽으로 넣고 오른쪽에서 꺼내요")

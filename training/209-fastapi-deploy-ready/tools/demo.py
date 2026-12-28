@@ -248,7 +248,7 @@ D["main_outside"] = MAIN9.replace('app.middleware("http")(write_log)\n\n', "").r
 D["delivery_default"] = step_file("s209", "delivery.py").replace("    limits = httpx2.Limits(max_connections=300)\n", "").replace(
     "httpx2.AsyncClient(\n        base_url=settings.fee_url, timeout=2, limits=limits\n    ) as client", "httpx2.AsyncClient(base_url=settings.fee_url, timeout=2) as client")
 D["delivery_old"] = D["delivery_default"].replace('Depends(get_client, scope="lifespan")', "Depends(get_client)")
-CHANGED = ("conftest.py", "db.py", "delivery.py", "health.py", "logs.py", "main.py", "menus.py", "test_delivery.py", "test_health.py", "worker.py")
+CHANGED = ("cache.py", "conftest.py", "db.py", "delivery.py", "health.py", "logs.py", "main.py", "menus.py", "test_delivery.py", "test_health.py", "worker.py")
 COUNT = "docker exec my-pg psql -U postgres -c 'SHOW max_connections'"
 
 
@@ -271,7 +271,7 @@ def main():
     write("load.py", RES["code"]["load.py"])
     for f in CHANGED:
         RES["code"]["s209/" + f] = step_file("s209", f)
-    for f in ("db.py", "main.py", "conftest.py", "menus.py", "worker.py"):
+    for f in ("cache.py", "db.py", "main.py", "conftest.py", "menus.py", "worker.py"):
         RES["code"]["s208/" + f] = step_file("s208", f)
     RES["code"].update({"d/" + k: v for k, v in D.items()})
     load_sql()
@@ -343,7 +343,7 @@ def main():
         pg("start")
         srv.stop()
 
-    put("s209", ("health.py", "main.py", "worker.py"))
+    put("s209", ("health.py", "main.py", "worker.py", "cache.py"))
     if want("health"):
         # ---- part 5: /health, and a database that comes back ----
         srv = Server()
