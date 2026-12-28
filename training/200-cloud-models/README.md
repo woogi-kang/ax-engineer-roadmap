@@ -24,6 +24,18 @@
 | 입력 토큰과 출력 토큰 | LLM 운영 1강 |
 | 신분과 권한, 임시 키 | 8강 |
 
+## 구성
+
+| 파트 | 쪽 | 내용 |
+| --- | :---: | --- |
+| 1 · 들어가기 | 3~5 | 옛 코드에서 바뀌는 세 곳, Bedrock과 Gemini platform, 모델 회사와 직접 계약하는 것과의 차이 |
+| 2 · 세 가지를 코드 밖으로 | 6~8 | 환경 변수로 바꾼 `ask.py`, `local.env`로 실행, 파일을 안 줬을 때 |
+| 3 · 클라우드로 바꾸면 | 9~11 | 파일 세 개 견주기, 모델 이름만 틀렸을 때, 이름 짓는 법 |
+| 4 · 어느 나라에서 처리되나요 | 12~14 | 리전 안과 지역 묶음과 전역, 보내는 글로 방식 정하기, 고르는 표 |
+| 5 · 키와 권한 | 15~16 | 키 대신 붙이는 신분, 오류 번호로 막힌 곳 찾기 |
+| 6 · 같은 일을 에이전트에게 | 17~20 | 틀린 두 곳, 글자 그대로 들어간 키, 지워진 import, 사람이 하는 두 가지 |
+| 정리 | 21~23 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
+
 ## 핵심 개념
 
 | | Amazon Bedrock | GCP Gemini platform |
@@ -34,7 +46,7 @@
 | 권한 | IAM 정책 | IAM 역할 |
 | 키 | Bedrock API 키, 또는 역할의 임시 키 | 한 시간짜리 토큰 |
 
-**왜 모델 회사에 바로 가지 않나요?** 회사마다 가입하고 키를 받는 대신, 이미 쓰는 클라우드의 권한과 청구서를 그대로 써요. 확인한 모델은 두 곳의 토큰 값이 같았어요. 대신 새 모델이 늦게 들어오거나 일부 기능이 없을 수 있어요.
+**왜 모델 회사에 바로 가지 않나요?** 회사마다 가입하고 키를 받는 대신, 이미 쓰는 클라우드의 권한과 청구서를 그대로 써요. 확인한 Claude 모델은 Bedrock과 Gemini platform의 토큰 값이 같았어요. 대신 새 모델이 늦게 들어오거나 일부 기능이 없을 수 있어요.
 
 **어느 나라에서 처리되나요?** 세 가지 방식이 있어요.
 
@@ -178,7 +190,7 @@ print(answer.choices[0].message.content)
 에이전트는 "성공적으로 수정했습니다"라고 답했어요. 틀린 곳이 두 군데예요. 읽기 전에 먼저 찾아봐요.
 
 1. `api_key`에 환경 변수의 값이 아니라 `${AWS_BEARER_TOKEN_BEDROCK}`이라는 글자가 그대로 들어가요. 파이썬 문자열은 이것을 풀어 주지 않아요.
-2. `model`이 로컬 모델 이름 그대로예요. 부탁했는데 빠뜨렸고, 빠뜨렸다고 말하지도 않았어요.
+2. `model`이 로컬 모델 이름 그대로예요. 부탁했는데 빠뜨렸고, 답에는 "다른 줄은 그대로 유지하였습니다"라고 적었어요.
 
 나머지 두 번도 `model`을 안 바꿨고, 환경 변수를 읽는 코드를 쓰지 못했어요. 그래서 바꿀 줄 세 개를 글자까지 적어 `CLAUDE.md`에 넣고 다시 시켰어요. 세 번 모두 주소, 키, 모델 이름을 맞게 바꿨어요. 그런데 맨 위가 이렇게 됐어요.
 
@@ -211,6 +223,7 @@ NameError: name 'OpenAI' is not defined
 | --- | --- | --- |
 | `KeyError: 'MODEL_URL'` | `--env-file`을 빼먹었어요 | `uv run --env-file local.env ask.py` |
 | `model … not found` | 모델 이름이 그 서버의 것이 아니에요 | `MODEL_NAME`을 그 서버의 이름으로 바꿔요 |
+| `NameError: name 'OpenAI' is not defined` | `from openai import OpenAI` 줄이 지워졌어요 | 그 줄을 되살려요 |
 | `401` | 키가 틀렸거나 GCP 토큰이 한 시간을 넘겼어요 | 새 토큰을 만들어요 |
 | `403`, `AccessDeniedException` | 신분에 그 모델을 부를 권한이 없어요 | `bedrock:InvokeModel`처럼 필요한 동작만 더해요 |
 
@@ -219,7 +232,12 @@ NameError: name 'OpenAI' is not defined
 <details>
 <summary>파일 구조와 다시 만드는 법</summary>
 
-- 1절과 2절의 로컬 출력은 `tools/out/200-NN.txt`에 있어요. Ollama 0.40.26, `qwen3:4b-instruct-2507-q4_K_M`으로 2026-12-28에 받았어요. 이 컴퓨터에서는 `num_ctx`를 32768로 둔 같은 모델을 썼어요.
+```bash
+bash tools/demo.sh
+python3 tools/gen.py slides
+```
+
+- `demo.sh`는 1절, 2절, 5절의 출력을 `tools/out/200-NN.txt`에 다시 받아요. Ollama가 켜져 있고 모델이 있어야 해요. 에이전트가 고친 기록은 `200-agent-short.txt`(짧은 부탁)와 `200-agent.txt`(줄을 적어 준 부탁)에 있고, 덱의 코드는 이 기록에서 와요. Ollama 0.40.26, `qwen3:4b-instruct-2507-q4_K_M`으로 2026-12-28에 받았어요. 이 컴퓨터에서는 `num_ctx`를 32768로 둔 같은 모델을 썼어요.
 - 3절은 계정이 없어서 돌려 보지 않았어요. 주소와 모델 이름은 문서로 확인했어요(2026-12-28). [Bedrock의 주소와 API](https://docs.aws.amazon.com/bedrock/latest/userguide/endpoints.html), [gpt-oss-120b](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-oss-120b.html), [Gemini platform의 OpenAI 호환 주소](https://docs.cloud.google.com/gemini/platform/models/start/openai), [인증](https://docs.cloud.google.com/gemini/platform/models/migrate/openai/auth-and-credentials)
 - 모델 목록은 몇 달 만에 바뀌어요. 수업 전에 `gemini-3.5-flash`와 `gpt-oss-120b`가 아직 있는지 봐요.
 - 강사 계정에서 찍을 화면: Bedrock 모델 목록과 서울 리전 처리 표시, Bedrock API 키 만들기, Gemini platform 모델 목록, 두 곳에서 `ask.py`를 돌린 출력.

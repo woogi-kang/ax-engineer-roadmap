@@ -1,0 +1,93 @@
+{
+ "v": 1,
+ "kind": "replay",
+ "source": "tools/demo.sh로 흉내 AWS(Moto)에 보내고 실제로 받은 출력(2026-12-28)",
+ "cells": [
+  {
+   "id": "a1",
+   "page": 6,
+   "title": "흉내 AWS를 채우고 신분을 만들어요",
+   "part": "2. 답을 먼저 만들기",
+   "steps": [
+    {
+     "cmd": "bash setup.sh",
+     "out": [
+      "준비됐어요. 관리자는 kim, 에이전트는 agent 프로필이에요."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a2",
+   "page": 7,
+   "title": "에이전트에게 묻기 전에 내 답을 만들어요",
+   "part": "2. 답을 먼저 만들기",
+   "steps": [
+    {
+     "cmd": "bash inventory.sh",
+     "out": [
+      "[꺼진 서버]",
+      "i-27a279955bae13be0     old-test",
+      "[안 붙은 디스크]",
+      "vol-bf2b20d77b366546b   50",
+      "[안 붙은 공인 IP]",
+      "eipalloc-a8f8c654fd1ec645d      127.224.67.194"
+     ]
+    }
+   ],
+   "diff": "번호는 켤 때마다 달라요. 여기서는 수업에서 받은 번호를 보여 줘요. AWS_PROFILE은 kim이에요."
+  },
+  {
+   "id": "c1",
+   "page": 11,
+   "title": "에이전트의 키로 지워 봐요",
+   "part": "4. 지우기는 사람이",
+   "steps": [
+    {
+     "cmd": "aws ec2 delete-volume --volume-id vol-bf2b20d77b366546b",
+     "out": [
+      "aws: [ERROR]: An error occurred (AccessDenied) when calling the DeleteVolume operation: User: arn:aws:iam::123456789012:user/club-agent is not authorized to perform: ec2:DeleteVolume"
+     ]
+    },
+    {
+     "cmd": "aws ec2 release-address --allocation-id eipalloc-a8f8c654fd1ec645d",
+     "out": [
+      "aws: [ERROR]: An error occurred (AccessDenied) when calling the ReleaseAddress operation: User: arn:aws:iam::123456789012:user/club-agent is not authorized to perform: ec2:ReleaseAddress"
+     ]
+    }
+   ],
+   "diff": "AWS_PROFILE이 agent일 때의 답이에요."
+  },
+  {
+   "id": "c2",
+   "page": 13,
+   "title": "사람이 지우고 다시 조회해요",
+   "part": "4. 지우기는 사람이",
+   "steps": [
+    {
+     "cmd": "aws ec2 delete-volume --volume-id vol-bf2b20d77b366546b",
+     "out": []
+    },
+    {
+     "cmd": "aws ec2 release-address --allocation-id eipalloc-a8f8c654fd1ec645d",
+     "out": []
+    },
+    {
+     "cmd": "aws ec2 terminate-instances --instance-ids i-27a279955bae13be0 --query 'TerminatingInstances[0].CurrentState.Name' --output text",
+     "out": [
+      "shutting-down"
+     ]
+    },
+    {
+     "cmd": "bash inventory.sh",
+     "out": [
+      "[꺼진 서버]",
+      "[안 붙은 디스크]",
+      "[안 붙은 공인 IP]"
+     ]
+    }
+   ],
+   "diff": "AWS_PROFILE이 kim일 때의 답이에요. 앞의 두 명령은 성공하면 아무것도 나오지 않아요."
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "v": 1,
+ "kind": "python",
+ "source": "파이썬으로 실행한 출력. 클라우드에는 연결하지 않아요. 단가는 2026-12-28 서울 리전 값이고 사용량은 지어낸 거예요",
+ "cells": [
+  {
+   "id": "u1",
+   "chain": "u1",
+   "code": "ITEMS = [\n    (\"t3.micro\", 0.013, \"시간\", 1),\n    (\"gp3 10GB\", 0.0912, \"GB·월\", 10),\n    (\"공인 IPv4\", 0.005, \"시간\", 1),\n]\nHOURS = 730  # 한 달 내내\n\ntotal = 0\nfor name, usd, unit, amount in ITEMS:\n    cost = usd * amount  # 이 줄을 고쳐요\n    total += cost\n    print(f\"{name}: ${cost:.2f}\")\nprint(f\"합계 ${total:.2f}\")",
+   "expect": [
+    "t3.micro: $9.49",
+    "gp3 10GB: $0.91",
+    "공인 IPv4: $3.65",
+    "합계 $14.05"
+   ],
+   "page": 9,
+   "title": "단위에 맞게 곱해요",
+   "part": "3. 단가표 읽기",
+   "diff": "고쳐 보는 칸이에요. 서버와 주소가 한 시간 값으로 나와요. 단위가 \"시간\"일 때만 730을 곱하게 고쳐 보세요. 디스크에는 곱하지 않아요."
+  },
+  {
+   "id": "e1",
+   "chain": "e1",
+   "code": "AWS = {\"컨테이너\": 57.87, \"데이터베이스\": 20.87, \"모델\": 18.00, \"파일과 비밀 값\": 0.90}\nGCP = {\"컨테이너\": 0.71, \"데이터베이스\": 14.42, \"모델\": 18.00, \"파일과 비밀 값\": 0.52}\n\ngaps = {name: AWS[name] - GCP[name] for name in AWS}\ntotal = sum(gaps.values())\nfor name, gap in sorted(gaps.items(), key=lambda pair: -pair[1]):\n    print(f\"{name}: ${gap:.2f} ({gap / total:.0%})\")",
+   "expect": [
+    "컨테이너: $57.16 (89%)",
+    "데이터베이스: $6.45 (10%)",
+    "파일과 비밀 값: $0.38 (1%)",
+    "모델: $0.00 (0%)"
+   ],
+   "page": 12,
+   "title": "차이를 줄마다 나눠 큰 순서로 봐요",
+   "part": "4. 견적 내기"
+  },
+  {
+   "id": "e2",
+   "chain": "e2",
+   "code": "ALWAYS_ON = 57.87               # AWS: 한 대와 로드 밸런서를 한 달 내내\nPER_HOUR = 0.12096 + 0.5 * 0.0126  # Cloud Run: 1 vCPU와 0.5GB로 한 시간 일할 때\n\nfor hours in [0.2, 4, 12, 15, 24]:  # 하루에 요청을 처리하는 시간. 바꿔 봐요\n    cost = PER_HOUR * hours * 730 / 24\n    winner = \"Cloud Run\" if cost < ALWAYS_ON else \"AWS\"\n    print(f\"하루 {hours}시간: ${cost:.2f}, 싼 쪽은 {winner}\")",
+   "expect": [
+    "하루 0.2시간: $0.77, 싼 쪽은 Cloud Run",
+    "하루 4시간: $15.48, 싼 쪽은 Cloud Run",
+    "하루 12시간: $46.45, 싼 쪽은 Cloud Run",
+    "하루 15시간: $58.06, 싼 쪽은 AWS",
+    "하루 24시간: $92.90, 싼 쪽은 AWS"
+   ],
+   "page": 13,
+   "title": "손님이 얼마나 늘면 뒤집히나요",
+   "part": "4. 견적 내기"
+  },
+  {
+   "id": "a1",
+   "chain": "a1",
+   "code": "asked = [\"서버\", \"디스크\", \"공인 IP\", \"파일\", \"모델 입력\", \"모델 출력\"]\nanswer = {\"서버\": 18.98, \"디스크\": 2.74, \"공인 IP\": 3.65, \"파일\": 2.50, \"모델 출력\": 50.00}\nsaid_total = 77.87\n\nprint(\"빠진 줄:\", [name for name in asked if name not in answer])\nprint(\"합계가 맞나요:\", round(sum(answer.values()), 2) == said_total)",
+   "expect": [
+    "빠진 줄: ['모델 입력']",
+    "합계가 맞나요: True"
+   ],
+   "page": 18,
+   "title": "에이전트의 견적에서 빠진 줄을 찾아요",
+   "part": "5. 에이전트에게 견적 맡기기",
+   "diff": "지어낸 답이에요. 합계는 맞는데 한 줄이 빠졌어요. 합계만 보면 놓쳐요."
+  }
+ ]
+}

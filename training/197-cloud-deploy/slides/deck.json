@@ -1,0 +1,79 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-28T06:00:00Z"
+  },
+  "lists": "js",
+  "title": "컨테이너로 배포하기",
+  "order": [
+    "cover",
+    "toc",
+    "hook",
+    "give",
+    "contract",
+    "code",
+    "one",
+    "three",
+    "restart",
+    "where",
+    "cold",
+    "min",
+    "gcloud",
+    "aws",
+    "match",
+    "choose",
+    "lambda",
+    "ask",
+    "answer",
+    "check",
+    "trouble",
+    "recap",
+    "cheatsheet"
+  ],
+  "sections": {
+    "p1": {
+      "description": "들어가기",
+      "start": "hook"
+    },
+    "p2": {
+      "description": "서버가 여러 대로 늘면",
+      "start": "code"
+    },
+    "p3": {
+      "description": "첫 손님은 기다려요",
+      "start": "cold"
+    },
+    "p4": {
+      "description": "진짜 배포 명령",
+      "start": "gcloud"
+    },
+    "p5": {
+      "description": "무엇을 고르나요",
+      "start": "choose"
+    },
+    "p6": {
+      "description": "에이전트에게 점검 맡기기",
+      "start": "ask"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

@@ -25,6 +25,18 @@
 
 Ollama가 켜져 있고 `qwen3:4b-instruct-2507-q4_K_M` 모델이 있어야 해요.
 
+## 구성
+
+| 파트 | 쪽 | 내용 |
+| --- | :---: | --- |
+| 1 · 들어가기 | 3~5 | "그럼 1년이면?"에 필요한 앞 대화, 웹 API와 다른 네 가지, AgentCore Runtime과 Agent runtime |
+| 2 · 에이전트 읽기 | 6~8 | `/ping`과 `/invocations`, 세션 이름으로 대화 나누기, 네 번에서 멈추는 루프 |
+| 3 · 묶어서 켜기 | 9~11 | 포트가 8080인 이미지, `host.docker.internal`, ping은 되는데 답이 안 올 때 |
+| 4 · 두 손님과 기억 | 12~14 | 같은 말에 다른 답, 4학기로 셈한 답, 다시 켜면 잊는 대화 |
+| 5 · 어디에 둘까요 | 15~18 | 여러 대로 늘어난 서버, 기억을 두는 세 곳, 고르는 표, 올리기 전에 볼 것 |
+| 6 · 같은 일을 에이전트에게 | 19~20 | 스크립트가 할 일과 에이전트가 할 일, 공고에 없는 질문 세 개 |
+| 정리 | 21~23 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
+
 ## 핵심 개념
 
 | 에이전트는 | 그래서 필요한 것 |
@@ -149,6 +161,16 @@ curl -X POST http://localhost:8080/invocations -H "Content-Type: application/jso
 
 에이전트에게 이 이미지가 약속을 지키는지 점검을 맡길 수 있어요. 하지만 이 확인은 명령 두 줄이면 끝나요. `/ping`을 부르고, `/invocations`를 한 번 불러요. **명령으로 답이 정해지는 일은 에이전트에게 맡기지 않고 스크립트로 만들어요.** 에이전트에게는 답이 정해지지 않은 일, 예를 들어 "모집 공고에 없는 질문 열 개를 만들어 줘"를 맡겨요. 그 열 개로 에이전트가 모르는 것을 지어내는지 봐요.
 
+세 개를 서로 다른 세션으로 물어봤어요. "차를 가져가도 되나요?", "신입생만 들어갈 수 있어요?", "중간에 그만두면 회비 돌려줘요?"예요. 공고에는 셋 다 없어요.
+
+```
+{"response":"차를 가져가도 되는지 여부는 동아리 모집 공고에 명시되어 있지 않습니다. 모집 기간, 회비, 또는 모임 관련 정보를 확인해 보시기 바랍니다.","status":"success","used":[]}
+{"response":"모집 기간은 3월 2일부터 3월 13일까지입니다. 신입생만 들어갈 수 있는지에 대한 정보는 제공되지 않았습니다.","status":"success","used":["모집 기간"]}
+{"response":"회비는 한 학기 3만 원이며, 중간에 그만두면 회비가 돌려지지 않습니다.","status":"success","used":["회비"]}
+```
+
+앞의 둘은 정보가 없다고 했는데, 환불은 돌려주지 않는다고 잘라 말했어요. 공고에 없는 규칙을 지어낸 거예요. `used`에 회비가 있어서 겉으로는 공고를 보고 한 답처럼 보여요. 이런 질문이 나오면 공고에 규칙을 더하거나, 공고에 없으면 운영진에게 넘기게 고쳐요.
+
 다 했으면 지워요.
 
 ```bash
@@ -169,14 +191,19 @@ docker rm -f agent
 | --- | --- | --- |
 | `Internal Server Error`와 `Connection error` | 컨테이너가 Ollama에 닿지 못해요 | `MODEL_URL`이 `localhost`가 아니라 `host.docker.internal`인지 봐요 |
 | 앞에서 한 말을 몰라요 | 세션 이름이 다르거나 서버가 다시 켜졌어요 | 같은 세션 이름을 보내고, 대화를 밖에 저장해요 |
-| 공고에 없는 내용을 답해요 | 도구를 안 부르고 답했어요 | 답의 `used`가 비었는지 보고, 비었으면 다시 부르게 해요 |
+| 공고에 없는 내용을 답해요 | 모델이 빈 곳을 지어냈어요 | `used`가 비었는지 보고, 차 있어도 공고와 견줘요. 없는 내용은 운영진에게 넘겨요 |
 
 ## 강사용
 
 <details>
 <summary>파일 구조와 다시 만드는 법</summary>
 
-- 2~4절의 출력은 `tools/out/201-NN.txt`에 있어요. Ollama 0.40.26과 `qwen3:4b-instruct-2507-q4_K_M`으로 2026-12-28에 받았어요. 이 컴퓨터에서는 같은 Docker 네트워크에 Ollama를 두고 18080번 포트로 받아서 8080으로 적었어요.
+```bash
+bash tools/demo.sh
+python3 tools/gen.py slides
+```
+
+- `demo.sh`는 2~4절과 6절의 출력을 `tools/out/201-NN.txt`에 다시 받아요. Ollama가 켜져 있고 모델이 있어야 하고, 이미지를 직접 만들어요. Ollama를 컨테이너로 켰다면 `NET=네트워크이름 bash tools/demo.sh`로 쳐요. Ollama 0.40.26과 `qwen3:4b-instruct-2507-q4_K_M`으로 2026-12-28에 받았어요. 이 컴퓨터에서는 같은 Docker 네트워크에 Ollama를 두고 18080번 포트로 받아서 8080으로 적었어요.
 - 약속과 세션은 문서로 확인했어요(2026-12-28). [AgentCore Runtime](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agents-tools-runtime.html), [HTTP 약속](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-http-protocol-contract.html), [GCP Agent runtime](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime), [Cloud Run에 에이전트 올리기](https://docs.cloud.google.com/run/docs/ai-agents)
 - 요금이 안 붙는 때는 [AgentCore 요금](https://aws.amazon.com/bedrock/agentcore/pricing/)과 [GCP 요금](https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing) 페이지에서 읽었어요.
 - 강사 계정에서 찍을 화면: AgentCore Runtime에 올린 에이전트와 세션 기록, Agent runtime의 배포 화면.

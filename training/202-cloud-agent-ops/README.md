@@ -22,6 +22,18 @@
 | MCP 서버를 Claude Code에 연결하기 | 도구 호출과 MCP |
 | `--allowedTools`, 규칙 파일 | AI 에이전트와 하네스 2강 |
 
+## 구성
+
+| 파트 | 쪽 | 내용 |
+| --- | :---: | --- |
+| 1 · 들어가기 | 3~5 | 명령 세 번으로 끝나는 일, 조회·제안·실행, 막는 곳 세 겹 |
+| 2 · 답을 먼저 만들기 | 6~7 | 섞어 둔 자원과 읽기 전용 정책, `inventory.sh`로 만든 내 답 |
+| 3 · 에이전트에게 찾게 하기 | 8~10 | `describe`만 여는 명령과 규칙, 세 번의 조회, 번호 맞춰 보기 |
+| 4 · 지우기는 사람이 | 11~13 | 거절된 지우기, 두 겹이 열려도 남는 권한, 사람이 지우고 다시 조회하기 |
+| 5 · 문서를 찾아오게 | 14~17 | AWS MCP 서버의 주소, 찾아온 답, 근거 문장 찾기, 검색어에 따라 달라진 결과 |
+| 6 · 진짜 계정에서는 | 18~19 | AWS와 GCP의 공식 MCP 서버, 신분·프로젝트·기록 준비 |
+| 정리 | 20~22 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
+
 ## 핵심 개념
 
 막는 곳이 세 겹이에요.
@@ -159,19 +171,43 @@ shutting-down
 
 ```bash
 cd docs
-claude -p "Session Manager로 EC2에 접속하면 22번 포트와 SSH 키가 필요한지 AWS 문서에서 찾아 알려 주세요." \
+claude -p "Session Manager로 EC2에 접속하면 22번 포트와 SSH 키가 필요한가요? 검색어: Session Manager no open inbound ports no SSH keys" \
   --model qwen3-4b-32k --tools "" --mcp-config mcp.json --strict-mcp-config \
   --allowedTools "mcp__aws__aws___search_documentation" \
   --output-format stream-json --verbose | uv run show_run.py
 ```
 
 ```
-@@DOCS@@
+[시작] 쓸 수 있는 도구 8개
+[도구] mcp__aws__aws___search_documentation {"search_phrase": "Session Manager no open inbound ports no SSH keys", "topics": ["general"]}
+[결과] {"content":{"result":[{"rank_order":1,"title":"How can I use an SSH tunnel through Systems Manager to access my private 
+[답] Session Manager를 사용하면 EC2 인스턴스에 SSH 키나 22번 포트를 열 필요가 없습니다. Session Manager는 인스턴스와의 보안된 연결을 관리하여, 인스턴스에 들어가는 데 있어서 외부 포트를 열거나 SSH 키를 유지할 필요가 없습니다.
+
+문서에서 못 찾았어요
+
+- 제목: How can I use an SSH tunnel through Systems Manager to access my private VPC resources?
+- 주소: https://repost.aws/knowledge-center/systems-manager-ssh-vpc-resources
+[기록] 주고받기 2번, 입력 합계 12,574토큰
 ```
 
-@@DOCS_TEXT@@
+둘 다 필요 없다는 답은 맞아요. 4강에서 배운 그대로예요. 그런데 끝이 이상해요. 문서에서 못 찾았다고 해 놓고 문서 주소를 적었어요. 규칙에는 근거 문장을 그대로 옮기라고 했는데 옮기지도 않았어요. [그 문서](https://repost.aws/knowledge-center/systems-manager-ssh-vpc-resources)를 열어서 답을 뒷받침하는 문장을 직접 찾아봐요.
 
-질문을 바꿔서도 돌려 봤어요. 서비스 이름 없이 "22번 포트를 열지 않고 접속하는 방법"을 물었더니, 세 번 가운데 두 번은 EC2 Instance Connect를 권했고, 한 번은 접속 문제 해결 문서를 가져와 "방법이 없다"고 답했어요. 둘 다 틀렸거나 모자라요. EC2 Instance Connect는 그냥 쓰면 22번을 열어야 하고, 4강에서 배운 Session Manager는 한 번도 나오지 않았어요. 근거 문서가 붙어 있다고 답이 맞는 것은 아니에요. **문서를 열어서 그 문장이 정말 있는지 봐요.**
+<details>
+<summary>답 보기</summary>
+
+첫 문단에 있어요. "It doesn't require SSH keys, open inbound ports, or a bastion host configuration." SSH 키도, 들어오는 포트도 필요 없다는 말이에요. 에이전트가 받은 검색 결과에도 이 문장이 들어 있었어요.
+
+</details>
+
+세 번 돌려 세 번 모두 답은 맞았고, 근거 문장을 옮긴 적은 한 번도 없었어요. 답이 맞기까지는 검색어가 중요했어요. 같은 모델과 같은 도구로 부탁만 바꿔 세 번씩 돌렸어요.
+
+| 부탁 | 맞은 답 | 틀렸을 때 |
+| --- | :---: | --- |
+| 서비스 이름 없이 "22번 포트를 열지 않고 접속하는 방법" | 3번 중 0번 | EC2 Instance Connect를 권하거나 "방법이 없다"고 했어요 |
+| Session Manager라고 적고, 검색어는 에이전트가 정하게 | 3번 중 1번 | 검색어에서 Session Manager를 빼먹고, 22번 포트를 열어야 한다고 했어요 |
+| 위처럼 검색어까지 적어 주기 | 3번 중 3번 | |
+
+틀린 답에도 AWS의 진짜 문서가 근거로 붙어 있었어요. 근거 문서가 붙어 있다고 답이 맞는 것은 아니에요. **문서를 열어서 그 문장이 정말 있는지 봐요.**
 
 ### 5. 진짜 계정에서는
 
@@ -229,7 +265,7 @@ bash tools/demo.sh
 ```
 
 - 1절과 3절의 출력을 `tools/out/202-NN.txt`에 다시 받아요. 1분 안에 끝나요.
-- 2절과 4절은 Claude Code 2.1.358, Ollama 0.40.26, `qwen3-4b-32k`로 2026-12-28에 세 번씩 받았어요. 4절은 인터넷이 필요하고, 문서가 바뀌면 결과도 달라져요.
+- 2절과 4절은 Claude Code 2.1.358, Ollama 0.40.26, `qwen3-4b-32k`로 2026-12-28에 세 번씩 받았어요. 화면에 실은 것은 `202-agent.txt`와 `202-agent-docs.txt`이고, `202-agent.txt`의 마지막 줄은 시험할 때 적어 둔 정답이에요. 4절은 인터넷이 필요하고, 문서가 바뀌면 결과도 달라져요.
 - AWS MCP Server의 `run_script` 같은 실행 도구는 로그인이 없으면 거절돼요. 직접 불러서 확인했어요.
 - 출처(2026-12-28 확인): [AWS MCP Server 시작하기](https://docs.aws.amazon.com/agent-toolkit/latest/userguide/getting-started-aws-mcp-server.html), [에이전트의 요청만 막는 정책 예시](https://docs.aws.amazon.com/agent-toolkit/latest/userguide/security_iam_id-based-policy-examples.html), [Google Cloud MCP 서버 목록](https://docs.cloud.google.com/mcp/supported-products), [쓰기 도구 막기](https://docs.cloud.google.com/mcp/prevent-read-write-tool-use)
 - 강사 계정에서 찍을 화면: `claude mcp add` 뒤의 로그인 화면, CloudTrail에 남은 에이전트의 기록, GCP의 감사 로그.
