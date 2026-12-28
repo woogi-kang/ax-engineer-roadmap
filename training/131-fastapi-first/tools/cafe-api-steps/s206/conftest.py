@@ -29,7 +29,8 @@ def client(conn, monkeypatch):
     monkeypatch.setattr(kitchen, "connect", lambda: nullcontext(conn))
     monkeypatch.setattr(chat, "connect", lambda: nullcontext(conn))
     monkeypatch.setattr(kitchen, "SECONDS", 1)
-    yield TestClient(app)
+    with TestClient(app) as client:
+        yield client
     app.dependency_overrides.clear()
 
 
