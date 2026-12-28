@@ -60,7 +60,7 @@ aws s3 ls s3://club-files --recursive
 ```
 make_bucket: club-files
 upload: ./poster.txt to s3://club-files/photos/poster.txt
-2026-12-28 04:36:32         27 photos/poster.txt
+2026-12-28 04:40:04         27 photos/poster.txt
 ```
 
 주소를 알면 누구나 볼 수 있을까요? 키 없이 불러요.

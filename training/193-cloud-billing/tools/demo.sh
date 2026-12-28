@@ -4,4 +4,4 @@ set -e
 cd "$(dirname "$0")/../project"
 python3 bill.py > ../tools/out/193-01.txt
 python3 bill.py old-test "이름 없음" first-try tutorial-vpc | tail -2 > ../tools/out/193-02.txt
-cat ../tools/out/202-0?.txt
+cat ../tools/out/193-0?.txt

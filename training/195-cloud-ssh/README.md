@@ -92,7 +92,7 @@ ssh -p 2222 student@localhost whoami
 
 ```
 The authenticity of host '[localhost]:2222 ([127.0.0.1]:2222)' can't be established.
-ED25519 key fingerprint is SHA256:FzN7UKjKWFE4a7ejs+c3CbsfJV/SMbigKF7zhTxKJJI.
+ED25519 key fingerprint is SHA256:1+q2uOYTiYEfG5BZuitLp2NTzYbcqFMGU9o9aSbIOvw.
 This key is not known by any other names.
 Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
 Warning: Permanently added '[localhost]:2222' (ED25519) to the list of known hosts.
