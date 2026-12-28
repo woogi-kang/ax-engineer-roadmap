@@ -1,0 +1,1391 @@
+{
+ "versions": {
+  "uv": "uv 0.14.0 (x86_64-unknown-linux-gnu)",
+  "python": "Python 3.15.3",
+  "curl": "curl 8.5.0 (x86_64-pc-linux-gnu) libcurl/8.5.0 OpenSSL/3.5.10 zlib/1.3 brotli/1.1.0 zstd/1.5.5 libidn2/2.3.7 libpsl/0.21.2 (+libidn2/2.3.7) libssh/0.10.6/openssl/zlib nghttp2/1.59.0 librtmp/2.3 OpenLDAP/2.6.10",
+  "server": "18.7 (Debian 18.7-1.pgdg13+5)",
+  "cpus": "4",
+  "gil": "True",
+  "start": "forkserver",
+  "packages": {
+   "anyio": "4.16.0",
+   "fastapi": "0.168.3",
+   "httpx2": "2.18.1",
+   "psycopg": "3.3.10",
+   "pytest": "9.2.0",
+   "starlette": "1.11.2",
+   "uvicorn": "0.58.0"
+  }
+ },
+ "scenes": {
+  "uv_add": [
+   {
+    "cmd": "uv add httpx2",
+    "out": "Resolved 75 packages in 47ms\nChecked 67 packages in 1ms",
+    "server": []
+   }
+  ],
+  "sleep_async": [
+   {
+    "cmd": "uv run ask.py 1 /delivery-fees",
+    "out": "1번째 답  200  1.0초",
+    "server": []
+   },
+   {
+    "cmd": "uv run ask.py 3 /delivery-fees",
+    "out": "1번째 답  200  1.0초\n2번째 답  200  2.0초\n3번째 답  200  3.0초",
+    "server": []
+   },
+   {
+    "cmd": "uv run ask.py 3 /delivery-fees /menus",
+    "out": "1번째 답  200  1.0초\n2번째 답  200  2.0초\n3번째 답  200  3.0초\n/menus  200  2.94초",
+    "server": []
+   }
+  ],
+  "sleep_def": [
+   {
+    "cmd": "uv run ask.py 3 /delivery-fees",
+    "out": "1번째 답  200  1.0초\n2번째 답  200  1.0초\n3번째 답  200  1.0초",
+    "server": []
+   },
+   {
+    "cmd": "uv run ask.py 3 /delivery-fees /menus",
+    "out": "1번째 답  200  1.0초\n2번째 답  200  1.0초\n3번째 답  200  1.0초\n/menus  200  0.02초",
+    "server": []
+   },
+   {
+    "cmd": "uv run ask.py 40 /delivery-fees",
+    "out": "가장 빠른 답  200  1.0초\n가장 늦은 답  200  1.0초",
+    "server": []
+   },
+   {
+    "cmd": "uv run ask.py 50 /delivery-fees",
+    "out": "가장 빠른 답  200  1.0초\n가장 늦은 답  200  1.9초",
+    "server": []
+   }
+  ],
+  "fee_on": [
+   {
+    "cmd": "uv run fee_server.py",
+    "out": "배달 요금 서버를 켰어요. http://127.0.0.1:9000",
+    "server": []
+   }
+  ],
+  "fee_curl": [
+   {
+    "cmd": "curl http://127.0.0.1:9000/quick",
+    "out": "{\"company\": \"빠른배달\", \"fee\": 3500}",
+    "server": []
+   },
+   {
+    "cmd": "curl http://127.0.0.1:9000/town",
+    "out": "{\"company\": \"동네배달\", \"fee\": 3000}",
+    "server": []
+   },
+   {
+    "cmd": "curl http://127.0.0.1:9000/dawn",
+    "out": "{\"company\": \"새벽배달\", \"fee\": 2500}",
+    "server": []
+   }
+  ],
+  "seq_def": [
+   {
+    "cmd": "uv run ask.py 1 /delivery-fees",
+    "out": "1번째 답  200  3.0초",
+    "server": []
+   },
+   {
+    "cmd": "uv run ask.py 50 /delivery-fees",
+    "out": "가장 빠른 답  200  3.0초\n가장 늦은 답  200  6.1초",
+    "server": []
+   }
+  ],
+  "seq_async": [
+   {
+    "cmd": "uv run ask.py 1 /delivery-fees",
+    "out": "1번째 답  200  3.0초",
+    "server": []
+   },
+   {
+    "cmd": "uv run ask.py 3 /delivery-fees /menus",
+    "out": "1번째 답  200  3.0초\n2번째 답  200  3.0초\n3번째 답  200  3.0초\n/menus  200  0.02초",
+    "server": []
+   }
+  ],
+  "sync_in_async": [
+   {
+    "cmd": "uv run ask.py 1 /delivery-fees",
+    "out": "1번째 답  200  3.0초",
+    "server": []
+   },
+   {
+    "cmd": "uv run ask.py 3 /delivery-fees /menus",
+    "out": "1번째 답  200  3.0초\n2번째 답  200  6.1초\n3번째 답  200  9.1초\n/menus  200  9.01초",
+    "server": []
+   }
+  ],
+  "gather": [
+   {
+    "cmd": "uv run ask.py 1 /delivery-fees",
+    "out": "1번째 답  200  1.0초",
+    "server": []
+   },
+   {
+    "cmd": "uv run ask.py 3 /delivery-fees",
+    "out": "1번째 답  200  1.0초\n2번째 답  200  1.0초\n3번째 답  200  1.0초",
+    "server": []
+   },
+   {
+    "cmd": "curl localhost:8000/delivery-fees",
+    "out": "[{\"company\":\"빠른배달\",\"fee\":3500},{\"company\":\"동네배달\",\"fee\":3000},{\"company\":\"새벽배달\",\"fee\":2500}]",
+    "server": [
+     " ▕  127.0.0.1:34058 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:34074 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:34080 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:34102 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:34090 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:34118 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:34124 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:34136 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:34130 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:34142 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:34154 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:34144 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:34162 - \"GET /delivery-fees HTTP/1.1\" 200"
+    ]
+   }
+  ],
+  "slow": [
+   {
+    "cmd": "uv run ask.py 1 /delivery-fees",
+    "out": "1번째 답  500  5.0초",
+    "server": []
+   },
+   {
+    "cmd": "curl -i localhost:8000/delivery-fees",
+    "out": "HTTP/1.1 500 Internal Server Error\n\u001b[1mdate\u001b[0m: Mon, 28 Dec 2026 06:06:19 GMT\n\u001b[1mserver\u001b[0m: uvicorn\n\u001b[1mcontent-length\u001b[0m: 21\n\u001b[1mcontent-type\u001b[0m: text/plain; charset=utf-8\n\nInternal Server Error",
+    "server": [
+     " ▕  127.0.0.1:44234 - \"GET /delivery-fees HTTP/1.1\" 500",
+     " ▕  Exception in ASGI application",
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/httpx2/_transports/default.py\", line 95, in map_httpcore_exceptions",
+     "    yield",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/httpx2/_transports/default.py\", line 393, in handle_async_request",
+     "    resp = await self._pool.handle_async_request(req)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/httpcore2/_async/connection_pool.py\", line 251, in handle_async_request",
+     "    raise exc from None",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/httpcore2/_async/connection_pool.py\", line 233, in handle_async_request",
+     "    response = await connection.handle_async_request(pool_request.request)",
+     "               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/httpcore2/_async/connection.py\", line 98, in handle_async_request",
+     "    return await self._connection.handle_async_request(request)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/httpcore2/_async/http11.py\", line 131, in handle_async_request",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/httpcore2/_async/http11.py\", line 103, in handle_async_request",
+     "    ) = await self._receive_response_headers(**kwargs)",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/httpcore2/_async/http11.py\", line 173, in _receive_response_headers",
+     "    event = await self._receive_event(timeout=timeout)",
+     "            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/httpcore2/_async/http11.py\", line 206, in _receive_event",
+     "    data = await self._network_stream.read(self.READ_NUM_BYTES, timeout=timeout)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/httpcore2/_backends/anyio.py\", line 38, in read",
+     "    with map_exceptions(exc_map):",
+     "         ~~~~~~~~~~~~~~^^^^^^^^^",
+     "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/contextlib.py\", line 224, in __exit__",
+     "    self.gen.throw(value)",
+     "    ~~~~~~~~~~~~~~^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/httpcore2/_exceptions.py\", line 16, in map_exceptions",
+     "    raise to_exc(exc) from exc",
+     "httpcore2.ReadTimeout",
+     "The above exception was the direct cause of the following exception:",
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/protocols/http/httptools_impl.py\", line 437, in run_asgi",
+     "    result = await app(  # type: ignore[func-returns-value]",
+     "             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "        self.scope, self.receive, self.send",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/middleware/proxy_headers.py\", line 63, in __call__",
+     "    return await self.app(scope, receive, send)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/applications.py\", line 1222, in __call__",
+     "    await super().__call__(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/applications.py\", line 96, in __call__",
+     "    await self.middleware_stack(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 186, in __call__",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 164, in __call__",
+     "    await self.app(scope, receive, _send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/telemetry/_asgi.py\", line 164, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/_body_limit.py\", line 80, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/cors.py\", line 91, in __call__",
+     "    await self.simple_response(scope, receive, send, request_headers=headers)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/cors.py\", line 149, in simple_response",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/exceptions.py\", line 63, in __call__",
+     "    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "    await app(scope, receive, sender)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/middleware/asyncexitstack.py\", line 18, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/routing.py\", line 697, in __call__",
+     "    await self.middleware_stack(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 2965, in app",
+     "    await route.handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1922, in handle",
+     "    await self.original_router.handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 3051, in handle",
+     "    await included_router._handle_selected(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1951, in _handle_selected",
+     "    await original_route.handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1379, in handle",
+     "    await effective_context.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 179, in app",
+     "    await wrap_app_handling_exceptions(app, request)(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "    await app(scope, receive, sender)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 165, in app",
+     "    response = await f(request)",
+     "               ^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 769, in app",
+     "    raw_response = await run_endpoint_function(",
+     "                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    ...<3 lines>...",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 388, in run_endpoint_function",
+     "    return await dependant.call(**values)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/delivery.py\", line 19, in read_fees",
+     "    return await asyncio.gather(",
+     "           ^^^^^^^^^^^^^^^^^^^^^",
+     "    ...<3 lines>...",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/delivery.py\", line 12, in ask",
+     "    res = await client.get(path)",
+     "          ^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/httpx2/_client.py\", line 1954, in get",
+     "    return await self.request(",
+     "           ^^^^^^^^^^^^^^^^^^^",
+     "    ...<9 lines>...",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/httpx2/_client.py\", line 1635, in request",
+     "    return await self.send(request, auth=auth, follow_redirects=follow_redirects)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/httpx2/_client.py\", line 1818, in send",
+     "    response = await self._send_handling_auth(",
+     "               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    ...<4 lines>...",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/httpx2/_client.py\", line 1846, in _send_handling_auth",
+     "    response = await self._send_handling_redirects(",
+     "               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    ...<3 lines>...",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/httpx2/_client.py\", line 1881, in _send_handling_redirects",
+     "    response = await self._send_single_request(request)",
+     "               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/httpx2/_client.py\", line 1915, in _send_single_request",
+     "    response = await transport.handle_async_request(request)",
+     "               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/httpx2/_transports/default.py\", line 392, in handle_async_request",
+     "    with map_httpcore_exceptions():",
+     "         ~~~~~~~~~~~~~~~~~~~~~~~^^",
+     "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/contextlib.py\", line 224, in __exit__",
+     "    self.gen.throw(value)",
+     "    ~~~~~~~~~~~~~~^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/httpx2/_transports/default.py\", line 112, in map_httpcore_exceptions",
+     "    raise mapped_exc(message) from exc",
+     "httpx2.ReadTimeout"
+    ]
+   }
+  ],
+  "limit": [
+   {
+    "cmd": "uv run ask.py 1 /delivery-fees",
+    "out": "1번째 답  200  2.0초",
+    "server": []
+   },
+   {
+    "cmd": "curl localhost:8000/delivery-fees",
+    "out": "[{\"company\":\"빠른배달\",\"fee\":3500},{\"company\":\"동네배달\",\"fee\":3000}]",
+    "server": [
+     " ▕  127.0.0.1:60512 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:60526 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:60990 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:32772 - \"GET /delivery-fees HTTP/1.1\" 200"
+    ]
+   }
+  ],
+  "nobody": [
+   {
+    "cmd": "curl -i localhost:8000/delivery-fees",
+    "out": "HTTP/1.1 200 OK\n\u001b[1mdate\u001b[0m: Mon, 28 Dec 2026 06:06:36 GMT\n\u001b[1mserver\u001b[0m: uvicorn\n\u001b[1mcontent-length\u001b[0m: 2\n\u001b[1mcontent-type\u001b[0m: application/json\n\u001b[1mvary\u001b[0m: Origin\n\n[]",
+    "server": [
+     " ▕  127.0.0.1:32782 - \"GET /delivery-fees HTTP/1.1\" 200"
+    ]
+   }
+  ],
+  "e_connect": [
+   {
+    "cmd": "curl -i localhost:8000/delivery-fees",
+    "out": "HTTP/1.1 500 Internal Server Error\n\u001b[1mdate\u001b[0m: Mon, 28 Dec 2026 06:06:39 GMT\n\u001b[1mserver\u001b[0m: uvicorn\n\u001b[1mcontent-length\u001b[0m: 21\n\u001b[1mcontent-type\u001b[0m: text/plain; charset=utf-8\n\nInternal Server Error",
+    "server": [
+     " ▕  127.0.0.1:32792 - \"GET /delivery-fees HTTP/1.1\" 500",
+     " ▕  Exception in ASGI application",
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/httpx2/_transports/default.py\", line 95, in map_httpcore_exceptions",
+     "    yield",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/httpx2/_transports/default.py\", line 393, in handle_async_request",
+     "    resp = await self._pool.handle_async_request(req)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/httpcore2/_async/connection_pool.py\", line 251, in handle_async_request",
+     "    raise exc from None",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/httpcore2/_async/connection_pool.py\", line 233, in handle_async_request",
+     "    response = await connection.handle_async_request(pool_request.request)",
+     "               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/httpcore2/_async/connection.py\", line 96, in handle_async_request",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/httpcore2/_async/connection.py\", line 76, in handle_async_request",
+     "    stream = await self._connect(request)",
+     "             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/httpcore2/_async/connection.py\", line 119, in _connect",
+     "    stream = await self._network_backend.connect_tcp(**kwargs)",
+     "             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/httpcore2/_backends/auto.py\", line 32, in connect_tcp",
+     "    return await self._backend.connect_tcp(",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    ...<5 lines>...",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/httpcore2/_backends/anyio.py\", line 120, in connect_tcp",
+     "    with map_exceptions(exc_map):",
+     "         ~~~~~~~~~~~~~~^^^^^^^^^",
+     "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/contextlib.py\", line 224, in __exit__",
+     "    self.gen.throw(value)",
+     "    ~~~~~~~~~~~~~~^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/httpcore2/_exceptions.py\", line 16, in map_exceptions",
+     "    raise to_exc(exc) from exc",
+     "httpcore2.ConnectError: All connection attempts failed",
+     "The above exception was the direct cause of the following exception:",
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/protocols/http/httptools_impl.py\", line 437, in run_asgi",
+     "    result = await app(  # type: ignore[func-returns-value]",
+     "             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "        self.scope, self.receive, self.send",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/middleware/proxy_headers.py\", line 63, in __call__",
+     "    return await self.app(scope, receive, send)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/applications.py\", line 1222, in __call__",
+     "    await super().__call__(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/applications.py\", line 96, in __call__",
+     "    await self.middleware_stack(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 186, in __call__",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 164, in __call__",
+     "    await self.app(scope, receive, _send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/telemetry/_asgi.py\", line 164, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/_body_limit.py\", line 80, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/cors.py\", line 91, in __call__",
+     "    await self.simple_response(scope, receive, send, request_headers=headers)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/cors.py\", line 149, in simple_response",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/exceptions.py\", line 63, in __call__",
+     "    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "    await app(scope, receive, sender)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/middleware/asyncexitstack.py\", line 18, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/routing.py\", line 697, in __call__",
+     "    await self.middleware_stack(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 2965, in app",
+     "    await route.handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1922, in handle",
+     "    await self.original_router.handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 3051, in handle",
+     "    await included_router._handle_selected(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1951, in _handle_selected",
+     "    await original_route.handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1379, in handle",
+     "    await effective_context.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 179, in app",
+     "    await wrap_app_handling_exceptions(app, request)(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "    await app(scope, receive, sender)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 165, in app",
+     "    response = await f(request)",
+     "               ^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 769, in app",
+     "    raw_response = await run_endpoint_function(",
+     "                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    ...<3 lines>...",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 388, in run_endpoint_function",
+     "    return await dependant.call(**values)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/delivery.py\", line 19, in read_fees",
+     "    return await asyncio.gather(",
+     "           ^^^^^^^^^^^^^^^^^^^^^",
+     "    ...<3 lines>...",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/delivery.py\", line 12, in ask",
+     "    res = await client.get(path)",
+     "          ^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/httpx2/_client.py\", line 1954, in get",
+     "    return await self.request(",
+     "           ^^^^^^^^^^^^^^^^^^^",
+     "    ...<9 lines>...",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/httpx2/_client.py\", line 1635, in request",
+     "    return await self.send(request, auth=auth, follow_redirects=follow_redirects)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/httpx2/_client.py\", line 1818, in send",
+     "    response = await self._send_handling_auth(",
+     "               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    ...<4 lines>...",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/httpx2/_client.py\", line 1846, in _send_handling_auth",
+     "    response = await self._send_handling_redirects(",
+     "               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    ...<3 lines>...",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/httpx2/_client.py\", line 1881, in _send_handling_redirects",
+     "    response = await self._send_single_request(request)",
+     "               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/httpx2/_client.py\", line 1915, in _send_single_request",
+     "    response = await transport.handle_async_request(request)",
+     "               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/httpx2/_transports/default.py\", line 392, in handle_async_request",
+     "    with map_httpcore_exceptions():",
+     "         ~~~~~~~~~~~~~~~~~~~~~~~^^",
+     "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/contextlib.py\", line 224, in __exit__",
+     "    self.gen.throw(value)",
+     "    ~~~~~~~~~~~~~~^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/httpx2/_transports/default.py\", line 112, in map_httpcore_exceptions",
+     "    raise mapped_exc(message) from exc",
+     "httpx2.ConnectError: All connection attempts failed"
+    ]
+   }
+  ],
+  "done": [
+   {
+    "cmd": "uv run ask.py 1 /delivery-fees",
+    "out": "1번째 답  200  1.0초",
+    "server": []
+   },
+   {
+    "cmd": "uv run ask.py 50 /delivery-fees",
+    "out": "가장 빠른 답  200  1.1초\n가장 늦은 답  200  1.3초",
+    "server": []
+   },
+   {
+    "cmd": "curl localhost:8000/delivery-fees",
+    "out": "[{\"company\":\"빠른배달\",\"fee\":3500},{\"company\":\"동네배달\",\"fee\":3000},{\"company\":\"새벽배달\",\"fee\":2500}]",
+    "server": [
+     " ▕  127.0.0.1:44392 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44406 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44418 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44448 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44444 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44430 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44450 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44458 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44472 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44476 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44478 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44482 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44496 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44506 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44516 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44518 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44532 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44538 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44548 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44550 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44562 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44566 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44580 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44582 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44600 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44594 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44622 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44606 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44634 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44644 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44658 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44672 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44676 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44690 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44706 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44714 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44724 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44740 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44742 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44758 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44764 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44778 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44782 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44784 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44794 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44820 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44808 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44828 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44834 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44840 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44844 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44856 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44868 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44880 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44892 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44904 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44906 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44916 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44924 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44930 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44938 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44950 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44964 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44976 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44984 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44988 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:44996 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:45010 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:45024 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:45038 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:45052 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:45056 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:45066 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:45074 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:45088 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:45098 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:45104 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:45114 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:45120 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:45132 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:45142 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:45150 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:45162 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:45174 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:45186 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:45198 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:45208 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:45222 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:45236 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:45242 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:45248 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:45250 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:45266 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:45282 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:45288 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:45300 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:45312 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:45316 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:45330 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:45346 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:45348 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:45358 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:45366 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42846 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42844 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42878 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42862 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42880 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42886 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42892 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42906 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42922 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42934 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42946 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42958 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42960 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42974 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42978 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42986 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:42998 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43000 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43004 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43012 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43014 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43028 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43042 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43058 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43068 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43070 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43074 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43088 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43096 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43104 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43106 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43116 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43126 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43132 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43144 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43160 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43170 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43172 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43188 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43194 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43206 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43216 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43210 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43220 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43234 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43236 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43246 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43254 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43270 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43284 - \"GET /delivery-fees HTTP/1.1\" 200",
+     " ▕  127.0.0.1:43298 - \"GET /delivery-fees HTTP/1.1\" 200"
+    ]
+   }
+  ],
+  "e_await": [
+   {
+    "cmd": "curl -i localhost:8000/delivery-fees",
+    "out": "HTTP/1.1 500 Internal Server Error\n\u001b[1mdate\u001b[0m: Mon, 28 Dec 2026 06:07:17 GMT\n\u001b[1mserver\u001b[0m: uvicorn\n\u001b[1mcontent-length\u001b[0m: 21\n\u001b[1mcontent-type\u001b[0m: text/plain; charset=utf-8\n\nInternal Server Error",
+    "server": [
+     " ▕  127.0.0.1:43310 - \"GET /delivery-fees HTTP/1.1\" 500",
+     " ▕  Exception in ASGI application",
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/protocols/http/httptools_impl.py\", line 437, in run_asgi",
+     "    result = await app(  # type: ignore[func-returns-value]",
+     "             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "        self.scope, self.receive, self.send",
+     "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/middleware/proxy_headers.py\", line 63, in __call__",
+     "    return await self.app(scope, receive, send)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/applications.py\", line 1222, in __call__",
+     "    await super().__call__(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/applications.py\", line 96, in __call__",
+     "    await self.middleware_stack(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 186, in __call__",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/errors.py\", line 164, in __call__",
+     "    await self.app(scope, receive, _send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/telemetry/_asgi.py\", line 164, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/_body_limit.py\", line 80, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/cors.py\", line 91, in __call__",
+     "    await self.simple_response(scope, receive, send, request_headers=headers)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/cors.py\", line 149, in simple_response",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/middleware/exceptions.py\", line 63, in __call__",
+     "    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "    await app(scope, receive, sender)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/middleware/asyncexitstack.py\", line 18, in __call__",
+     "    await self.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/routing.py\", line 697, in __call__",
+     "    await self.middleware_stack(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 2965, in app",
+     "    await route.handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1922, in handle",
+     "    await self.original_router.handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 3051, in handle",
+     "    await included_router._handle_selected(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1951, in _handle_selected",
+     "    await original_route.handle(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 1379, in handle",
+     "    await effective_context.app(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 179, in app",
+     "    await wrap_app_handling_exceptions(app, request)(scope, receive, send)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 53, in wrapped_app",
+     "    raise exc",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/starlette/_exception_handler.py\", line 42, in wrapped_app",
+     "    await app(scope, receive, sender)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 165, in app",
+     "    response = await f(request)",
+     "               ^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 769, in app",
+     "    raw_response = await run_endpoint_function(",
+     "                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "    ...<3 lines>...",
+     "    )",
+     "    ^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/fastapi/routing.py\", line 388, in run_endpoint_function",
+     "    return await dependant.call(**values)",
+     "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/delivery.py\", line 15, in read_fees",
+     "    fees.append(res.json())",
+     "                ^^^^^^^^",
+     "AttributeError: 'coroutine' object has no attribute 'json'",
+     "/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/protocols/http/httptools_impl.py:446: RuntimeWarning: coroutine 'AsyncClient.get' was never awaited",
+     "  self.transport.close()",
+     "RuntimeWarning: Enable tracemalloc to get the object allocation traceback"
+    ]
+   }
+  ],
+  "e_def": [
+   {
+    "cmd": "uv run fastapi dev",
+    "out": "",
+    "server": [
+     " ▕  WatchFiles detected changes in 'delivery.py'. Reloading...",
+     " ▕  Shutting down",
+     " ▕  Waiting for application shutdown.",
+     " ▕  Application shutdown complete.",
+     " ▕  Finished server process [5496]",
+     "Process SpawnProcess-16:",
+     "Traceback (most recent call last):",
+     "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/multiprocessing/process.py\", line 320, in _bootstrap",
+     "    self.run()",
+     "    ~~~~~~~~^^",
+     "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/multiprocessing/process.py\", line 108, in run",
+     "    self._target(*self._args, **self._kwargs)",
+     "    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/_subprocess.py\", line 80, in subprocess_started",
+     "    target(sockets=sockets)",
+     "    ~~~~~~^^^^^^^^^^^^^^^^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/server.py\", line 87, in run",
+     "    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())",
+     "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/asyncio/runners.py\", line 205, in run",
+     "    return runner.run(main)",
+     "           ~~~~~~~~~~^^^^^^",
+     "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/asyncio/runners.py\", line 128, in run",
+     "    return self._loop.run_until_complete(task)",
+     "           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^",
+     "  File \"uvloop/loop.pyx\", line 1514, in uvloop.loop.Loop.run_until_complete",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/server.py\", line 91, in serve",
+     "    await self._serve(sockets)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/server.py\", line 98, in _serve",
+     "    config.load()",
+     "    ~~~~~~~~~~~^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/config.py\", line 514, in load",
+     "    self.loaded_app = self.load_app()",
+     "                      ~~~~~~~~~~~~~^^",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/config.py\", line 437, in load_app",
+     "    return import_from_string(self.app)",
+     "  File \"/Users/haneul/cafe-api/.venv/lib/python3.15/site-packages/uvicorn/importer.py\", line 19, in import_from_string",
+     "    module = importlib.import_module(module_str)",
+     "  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/importlib/__init__.py\", line 88, in import_module",
+     "    return _bootstrap._gcd_import(name[level:], package, level)",
+     "           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "  File \"<frozen importlib._bootstrap>\", line 1394, in _gcd_import",
+     "  File \"<frozen importlib._bootstrap>\", line 1358, in _find_and_load",
+     "  File \"<frozen importlib._bootstrap>\", line 1254, in _find_and_load_unlocked",
+     "  File \"<frozen importlib._bootstrap>\", line 862, in _load_unlocked",
+     "  File \"<frozen importlib._bootstrap_external>\", line 751, in exec_module",
+     "  File \"<frozen importlib._bootstrap>\", line 496, in _call_with_frames_removed",
+     "  File \"/Users/haneul/cafe-api/main.py\", line 5, in <module>",
+     "    import delivery",
+     "  File \"/Users/haneul/cafe-api/delivery.py\", line 12",
+     "    async with httpx2.AsyncClient(base_url=settings.fee_url) as client:",
+     "    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "SyntaxError: 'async with' outside async function"
+    ]
+   }
+  ],
+  "compare": [
+   {
+    "cmd": "uv run compare.py",
+    "out": "차례로       3.404초\n스레드 4개   4.044초\n프로세스 4개 1.335초",
+    "server": []
+   },
+   {
+    "cmd": "uv run compare.py 1000",
+    "out": "차례로       0.000초\n스레드 4개   0.002초\n프로세스 4개 0.072초",
+    "server": []
+   }
+  ],
+  "e_guard": [
+   {
+    "cmd": "uv run compare_bad.py",
+    "out": "Traceback (most recent call last):\n  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/multiprocessing/forkserver.py\", line 417, in main\n    code = _serve_one(child_r, fds,\n                      unused_fds,\n                      old_handlers)\n  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/multiprocessing/forkserver.py\", line 457, in _serve_one\n    code = spawn._main(child_r, parent_sentinel)\n  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/multiprocessing/spawn.py\", line 131, in _main\n    prepare(preparation_data)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^\n  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/multiprocessing/spawn.py\", line 246, in prepare\n    _fixup_main_from_path(data['init_main_from_path'])\n    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/multiprocessing/spawn.py\", line 297, in _fixup_main_from_path\n    main_content = runpy.run_path(main_path,\n                                  run_name=\"__mp_main__\")\n  File \"<frozen runpy>\", line 292, in run_path\n  File \"<frozen runpy>\", line 97, in _run_module_code\n  File \"<frozen runpy>\", line 87, in _run_code\n  File \"/Users/haneul/cafe-api/compare_bad.py\", line 11, in <module>\n    print(list(pool.map(total_sales, [1000] * 4)))\n               ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/concurrent/futures/process.py\", line 963, in map\n    results = super().map(partial(_process_chunk, fn),\n                          itertools.batched(zip(*iterables), chunksize),\n                          timeout=timeout,\n                          buffersize=buffersize)\n  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/concurrent/futures/_base.py\", line 651, in map\n    fs = [self.submit(fn, *args) for args in zipped_iterables]\n          ~~~~~~~~~~~^^^^^^^^^^^\n  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/concurrent/futures/process.py\", line 928, in submit\n    self._adjust_process_count()\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/concurrent/futures/process.py\", line 892, in _adjust_process_count\n    self._spawn_process()\n    ~~~~~~~~~~~~~~~~~~~^^\n  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/concurrent/futures/process.py\", line 903, in _spawn_process\n    _spawn_worker(self._mp_context, self._call_queue,\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                  self._result_queue, self._initializer,\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                  self._initargs, self._max_tasks_per_child,\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                  self._processes)\n                  ^^^^^^^^^^^^^^^^\n  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/concurrent/futures/process.py\", line 283, in _spawn_worker\n    p.start()\n    ~~~~~~~^^\n  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/multiprocessing/process.py\", line 121, in start\n    self._popen = self._Popen(self)\n                  ~~~~~~~~~~~^^^^^^\n  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/multiprocessing/context.py\", line 319, in _Popen\n    return Popen(process_obj)\n  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/multiprocessing/popen_forkserver.py\", line 35, in __init__\n    super().__init__(process_obj)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/multiprocessing/popen_fork.py\", line 20, in __init__\n    self._launch(process_obj)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/multiprocessing/popen_forkserver.py\", line 42, in _launch\n    prep_data = spawn.get_preparation_data(process_obj._name)\n  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/multiprocessing/spawn.py\", line 164, in get_preparation_data\n    _check_not_importing_main()\n    ~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/multiprocessing/spawn.py\", line 140, in _check_not_importing_main\n    raise RuntimeError('''\n    ...<16 lines>...\n    ''')\nRuntimeError:\n        An attempt has been made to start a new process before the\n        current process has finished its bootstrapping phase.\n\n        This probably means that you are not using fork to start your\n        child processes and you have forgotten to use the proper idiom\n        in the main module:\n\n            if __name__ == '__main__':\n                freeze_support()\n                ...\n\n        The \"freeze_support()\" line can be omitted if the program\n        is not going to be frozen to produce an executable.\n\n        To fix this issue, refer to the \"Safe importing of main module\"\n        section in https://docs.python.org/3/library/multiprocessing.html\n\nTraceback (most recent call last):\nconcurrent.futures.process._RemoteTraceback:\n'''\nProcess 7129 terminated abruptly with exit code 1'''\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/Users/haneul/cafe-api/compare_bad.py\", line 11, in <module>\n    print(list(pool.map(total_sales, [1000] * 4)))\n          ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/concurrent/futures/process.py\", line 726, in _chain_from_iterable_of_lists\n    for element in iterable:\n                   ^^^^^^^^\n  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/concurrent/futures/_base.py\", line 672, in result_iterator\n    yield _result_or_cancel(fs.pop())\n          ~~~~~~~~~~~~~~~~~^^^^^^^^^^\n  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/concurrent/futures/_base.py\", line 312, in _result_or_cancel\n    return fut.result(timeout)\n           ~~~~~~~~~~^^^^^^^^^\n  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/concurrent/futures/_base.py\", line 454, in result\n    return self.__get_result()\n           ~~~~~~~~~~~~~~~~~^^\n  File \"/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/concurrent/futures/_base.py\", line 396, in __get_result\n    raise self._exception\nconcurrent.futures.process.BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.\n/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 15 leaked semaphore objects to clean up at shutdown: {'/mp-l3pgkcf7', '/mp-zm02oip7', '/mp-q9fwbl42', '/mp-9jjux4ir', '/mp-kmusvxvy', '/mp-nqy1gdca', '/mp-e5pg810u', '/mp-fy29g7xp', '/mp-dnjv7ud6', '/mp-ca859dmy', '/mp-o9sjqyi6', '/mp-28wuu4ms', '/mp-gzf4xx02', '/mp-hgc8u04m', '/mp-s6t9hoia'}\n  warnings.warn(",
+    "server": []
+   }
+  ],
+  "r_block": [
+   {
+    "cmd": "TOKEN=$BOSS uv run ask.py 1 /reports/sales /menus",
+    "out": "1번째 답  200  3.5초\n/menus  200  3.44초",
+    "server": []
+   }
+  ],
+  "r_thread": [
+   {
+    "cmd": "TOKEN=$BOSS uv run ask.py 1 /reports/sales /menus",
+    "out": "1번째 답  200  3.5초\n/menus  200  0.14초",
+    "server": []
+   }
+  ],
+  "r_process": [
+   {
+    "cmd": "TOKEN=$BOSS uv run ask.py 1 /reports/sales /menus",
+    "out": "1번째 답  200  1.6초\n/menus  200  0.02초",
+    "server": []
+   },
+   {
+    "cmd": "curl localhost:8000/reports/sales -H \"Authorization: Bearer $BOSS\"",
+    "out": "[99000000000,99000000000,99000000000,99000000000]",
+    "server": [
+     " ▕  127.0.0.1:49664 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:49652 - \"GET /reports/sales HTTP/1.1\" 200",
+     " ▕  127.0.0.1:49686 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:49674 - \"GET /reports/sales HTTP/1.1\" 200",
+     " ▕  127.0.0.1:58910 - \"GET /menus HTTP/1.1\" 200",
+     " ▕  127.0.0.1:58908 - \"GET /reports/sales HTTP/1.1\" 200",
+     " ▕  127.0.0.1:58920 - \"GET /reports/sales HTTP/1.1\" 200"
+    ]
+   },
+   {
+    "cmd": "curl localhost:8000/reports/sales",
+    "out": "{\"detail\":\"Not authenticated\"}",
+    "server": [
+     " ▕  127.0.0.1:58922 - \"GET /reports/sales HTTP/1.1\" 401"
+    ]
+   }
+  ],
+  "r_spawn": [
+   {
+    "cmd": "TOKEN=$BOSS uv run ask.py 1 /reports/sales /menus",
+    "out": "1번째 답  200  1.7초\n/menus  200  0.03초",
+    "server": []
+   }
+  ],
+  "r_again": [
+   {
+    "cmd": "TOKEN=$BOSS uv run ask.py 1 /reports/sales /menus",
+    "out": "1번째 답  200  1.7초\n/menus  200  0.02초",
+    "server": []
+   }
+  ],
+  "t_all": [
+   {
+    "cmd": "uv run pytest",
+    "out": "======================================= test session starts ========================================\nplatform linux -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0\nrootdir: /Users/haneul/cafe-api\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0\ncollecting ... \rcollected 29 items\n\ntest_auth.py .........                                                                       [ 31%]\ntest_delivery.py ....                                                                        [ 44%]\ntest_menus.py .......                                                                        [ 68%]\ntest_orders.py .......                                                                       [ 93%]\ntest_report.py ..                                                                            [100%]\n\n======================================== 29 passed in 3.42s ========================================",
+    "server": []
+   }
+  ],
+  "t_new": [
+   {
+    "cmd": "uv run pytest test_delivery.py test_report.py -v",
+    "out": "======================================= test session starts ========================================\nplatform linux -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0 -- /Users/haneul/cafe-api/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /Users/haneul/cafe-api\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0\ncollecting ... \rcollected 6 items\n\ntest_delivery.py::test_only_answered_fees[answer-fees0] PASSED                               [ 16%]\ntest_delivery.py::test_only_answered_fees[dawn_is_late-fees1] PASSED                         [ 33%]\ntest_delivery.py::test_only_answered_fees[dawn_is_broken-fees2] PASSED                       [ 50%]\ntest_delivery.py::test_only_answered_fees[everyone_is_off-fees3] PASSED                      [ 66%]\ntest_report.py::test_guest_cannot_read_sales PASSED                                          [ 83%]\ntest_report.py::test_total_sales_counts_every_order PASSED                                   [100%]\n\n======================================== 6 passed in 0.22s =========================================",
+    "server": []
+   }
+  ],
+  "t_mut": [
+   {
+    "cmd": "uv run pytest",
+    "out": "======================================= test session starts ========================================\nplatform linux -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0\nrootdir: /Users/haneul/cafe-api\nconfigfile: pyproject.toml\nplugins: anyio-4.16.0\ncollecting ... \rcollected 29 items\n\ntest_auth.py .........                                                                       [ 31%]\ntest_delivery.py .FFF                                                                        [ 44%]\ntest_menus.py .......                                                                        [ 68%]\ntest_orders.py .......                                                                       [ 93%]\ntest_report.py ..                                                                            [100%]\n\n============================================= FAILURES =============================================\n___________________________ test_only_answered_fees[dawn_is_late-fees1] ____________________________\n\nclient = <starlette.testclient.TestClient object at 0x7efd1d70b9b0>\ncompany = <function dawn_is_late at 0x7efd1d6a6090>, fees = [3500, 3000]\n\n    @pytest.mark.parametrize(\n        \"company, fees\",\n        [\n            (answer, [3500, 3000, 2500]),\n            (dawn_is_late, [3500, 3000]),\n            (dawn_is_broken, [3500, 3000]),\n            (everyone_is_off, []),\n        ],\n    )\n    def test_only_answered_fees(client, company, fees):\n        async def get_fake_client():\n            transport = httpx2.MockTransport(company)\n            async with httpx2.AsyncClient(transport=transport, base_url=\"http://fee\") as fake:\n                yield fake\n\n        app.dependency_overrides[get_client] = get_fake_client\n>       res = client.get(\"/delivery-fees\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntest_delivery.py:47:\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n.venv/lib/python3.15/site-packages/httpx2/_client.py:1113: in get\n    return self.request(\n.venv/lib/python3.15/site-packages/starlette/testclient.py:518: in request\n    return super().request(\n.venv/lib/python3.15/site-packages/httpx2/_client.py:794: in request\n    return self.send(request, auth=auth, follow_redirects=follow_redirects)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n.venv/lib/python3.15/site-packages/httpx2/_client.py:991: in send\n    raise exc\n.venv/lib/python3.15/site-packages/httpx2/_client.py:985: in send\n    response.read()\n.venv/lib/python3.15/site-packages/httpx2/_models.py:891: in read\n    self._content = b\"\".join(self.iter_bytes())\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n.venv/lib/python3.15/site-packages/httpx2/_models.py:907: in iter_bytes\n    for raw_bytes in self.iter_raw():\n                     ^^^^^^^^^^^^^^^\n.venv/lib/python3.15/site-packages/httpx2/_models.py:962: in iter_raw\n    for raw_stream_bytes in self.stream:\n                            ^^^^^^^^^^^\n.venv/lib/python3.15/site-packages/httpx2/_client.py:138: in __iter__\n    yield from self._stream\n.venv/lib/python3.15/site-packages/starlette/testclient.py:384: in iter_body\n    exit_stack.close()\n/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/contextlib.py:686: in close\n    self.__exit__(None, None, None)\n/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/contextlib.py:678: in __exit__\n    raise exc\n/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/contextlib.py:663: in __exit__\n    if cb(*exc_details):\n       ^^^^^^^^^^^^^^^^\n.venv/lib/python3.15/site-packages/starlette/testclient.py:399: in close_app\n    raise exception\n.venv/lib/python3.15/site-packages/anyio/from_thread.py:272: in _call_func\n    retval = await retval_or_awaitable\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n.venv/lib/python3.15/site-packages/starlette/testclient.py:366: in run_app\n    await self.app(scope, receive, send)\n.venv/lib/python3.15/site-packages/fastapi/applications.py:1222: in __call__\n    await super().__call__(scope, receive, send)\n.venv/lib/python3.15/site-packages/starlette/applications.py:96: in __call__\n    await self.middleware_stack(scope, receive, send)\n.venv/lib/python3.15/site-packages/starlette/middleware/errors.py:186: in __call__\n    raise exc\n.venv/lib/python3.15/site-packages/starlette/middleware/errors.py:164: in __call__\n    await self.app(scope, receive, _send)\n.venv/lib/python3.15/site-packages/fastapi/telemetry/_asgi.py:164: in __call__\n    await self.app(scope, receive, send)\n.venv/lib/python3.15/site-packages/fastapi/_body_limit.py:80: in __call__\n    await self.app(scope, receive, send)\n.venv/lib/python3.15/site-packages/starlette/middleware/cors.py:91: in __call__\n    await self.simple_response(scope, receive, send, request_headers=headers)\n.venv/lib/python3.15/site-packages/starlette/middleware/cors.py:149: in simple_response\n    await self.app(scope, receive, send)\n.venv/lib/python3.15/site-packages/starlette/middleware/exceptions.py:63: in __call__\n    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)\n.venv/lib/python3.15/site-packages/starlette/_exception_handler.py:53: in wrapped_app\n    raise exc\n.venv/lib/python3.15/site-packages/starlette/_exception_handler.py:42: in wrapped_app\n    await app(scope, receive, sender)\n.venv/lib/python3.15/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__\n    await self.app(scope, receive, send)\n.venv/lib/python3.15/site-packages/starlette/routing.py:697: in __call__\n    await self.middleware_stack(scope, receive, send)\n.venv/lib/python3.15/site-packages/fastapi/routing.py:2965: in app\n    await route.handle(scope, receive, send)\n.venv/lib/python3.15/site-packages/fastapi/routing.py:1922: in handle\n    await self.original_router.handle(scope, receive, send)\n.venv/lib/python3.15/site-packages/fastapi/routing.py:3051: in handle\n    await included_router._handle_selected(scope, receive, send)\n.venv/lib/python3.15/site-packages/fastapi/routing.py:1951: in _handle_selected\n    await original_route.handle(scope, receive, send)\n.venv/lib/python3.15/site-packages/fastapi/routing.py:1379: in handle\n    await effective_context.app(scope, receive, send)\n.venv/lib/python3.15/site-packages/fastapi/routing.py:179: in app\n    await wrap_app_handling_exceptions(app, request)(scope, receive, send)\n.venv/lib/python3.15/site-packages/starlette/_exception_handler.py:53: in wrapped_app\n    raise exc\n.venv/lib/python3.15/site-packages/starlette/_exception_handler.py:42: in wrapped_app\n    await app(scope, receive, sender)\n.venv/lib/python3.15/site-packages/fastapi/routing.py:165: in app\n    response = await f(request)\n               ^^^^^^^^^^^^^^^^\n.venv/lib/python3.15/site-packages/fastapi/routing.py:769: in app\n    raw_response = await run_endpoint_function(\n.venv/lib/python3.15/site-packages/fastapi/routing.py:388: in run_endpoint_function\n    return await dependant.call(**values)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ndelivery.py:25: in read_fees\n    answers = await asyncio.gather(\ndelivery.py:18: in ask\n    res = await client.get(path)\n          ^^^^^^^^^^^^^^^^^^^^^^\n.venv/lib/python3.15/site-packages/httpx2/_client.py:1954: in get\n    return await self.request(\n.venv/lib/python3.15/site-packages/httpx2/_client.py:1635: in request\n    return await self.send(request, auth=auth, follow_redirects=follow_redirects)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n.venv/lib/python3.15/site-packages/httpx2/_client.py:1818: in send\n    response = await self._send_handling_auth(\n.venv/lib/python3.15/site-packages/httpx2/_client.py:1846: in _send_handling_auth\n    response = await self._send_handling_redirects(\n.venv/lib/python3.15/site-packages/httpx2/_client.py:1881: in _send_handling_redirects\n    response = await self._send_single_request(request)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n.venv/lib/python3.15/site-packages/httpx2/_client.py:1915: in _send_single_request\n    response = await transport.handle_async_request(request)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n.venv/lib/python3.15/site-packages/httpx2/_transports/mock.py:31: in handle_async_request\n    response = self.handler(request)\n               ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nrequest = <Request('GET', 'http://fee/dawn')>\n\n    def dawn_is_late(request):\n        if request.url.path == \"/dawn\":\n>           raise httpx2.ReadTimeout(\"2초가 지났어요\")\nE           httpx2.ReadTimeout: 2초가 지났어요\n\ntest_delivery.py:17: ReadTimeout\n__________________________ test_only_answered_fees[dawn_is_broken-fees2] ___________________________\n\nclient = <starlette.testclient.TestClient object at 0x7efd1d70bdf0>\ncompany = <function dawn_is_broken at 0x7efd1d6a6140>, fees = [3500, 3000]\n\n    @pytest.mark.parametrize(\n        \"company, fees\",\n        [\n            (answer, [3500, 3000, 2500]),\n            (dawn_is_late, [3500, 3000]),\n            (dawn_is_broken, [3500, 3000]),\n            (everyone_is_off, []),\n        ],\n    )\n    def test_only_answered_fees(client, company, fees):\n        async def get_fake_client():\n            transport = httpx2.MockTransport(company)\n            async with httpx2.AsyncClient(transport=transport, base_url=\"http://fee\") as fake:\n                yield fake\n\n        app.dependency_overrides[get_client] = get_fake_client\n>       res = client.get(\"/delivery-fees\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntest_delivery.py:47:\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n.venv/lib/python3.15/site-packages/httpx2/_client.py:1113: in get\n    return self.request(\n.venv/lib/python3.15/site-packages/starlette/testclient.py:518: in request\n    return super().request(\n.venv/lib/python3.15/site-packages/httpx2/_client.py:794: in request\n    return self.send(request, auth=auth, follow_redirects=follow_redirects)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n.venv/lib/python3.15/site-packages/httpx2/_client.py:991: in send\n    raise exc\n.venv/lib/python3.15/site-packages/httpx2/_client.py:985: in send\n    response.read()\n.venv/lib/python3.15/site-packages/httpx2/_models.py:891: in read\n    self._content = b\"\".join(self.iter_bytes())\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n.venv/lib/python3.15/site-packages/httpx2/_models.py:907: in iter_bytes\n    for raw_bytes in self.iter_raw():\n                     ^^^^^^^^^^^^^^^\n.venv/lib/python3.15/site-packages/httpx2/_models.py:962: in iter_raw\n    for raw_stream_bytes in self.stream:\n                            ^^^^^^^^^^^\n.venv/lib/python3.15/site-packages/httpx2/_client.py:138: in __iter__\n    yield from self._stream\n.venv/lib/python3.15/site-packages/starlette/testclient.py:384: in iter_body\n    exit_stack.close()\n/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/contextlib.py:686: in close\n    self.__exit__(None, None, None)\n/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/contextlib.py:678: in __exit__\n    raise exc\n/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/contextlib.py:663: in __exit__\n    if cb(*exc_details):\n       ^^^^^^^^^^^^^^^^\n.venv/lib/python3.15/site-packages/starlette/testclient.py:399: in close_app\n    raise exception\n.venv/lib/python3.15/site-packages/anyio/from_thread.py:272: in _call_func\n    retval = await retval_or_awaitable\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n.venv/lib/python3.15/site-packages/starlette/testclient.py:366: in run_app\n    await self.app(scope, receive, send)\n.venv/lib/python3.15/site-packages/fastapi/applications.py:1222: in __call__\n    await super().__call__(scope, receive, send)\n.venv/lib/python3.15/site-packages/starlette/applications.py:96: in __call__\n    await self.middleware_stack(scope, receive, send)\n.venv/lib/python3.15/site-packages/starlette/middleware/errors.py:186: in __call__\n    raise exc\n.venv/lib/python3.15/site-packages/starlette/middleware/errors.py:164: in __call__\n    await self.app(scope, receive, _send)\n.venv/lib/python3.15/site-packages/fastapi/telemetry/_asgi.py:164: in __call__\n    await self.app(scope, receive, send)\n.venv/lib/python3.15/site-packages/fastapi/_body_limit.py:80: in __call__\n    await self.app(scope, receive, send)\n.venv/lib/python3.15/site-packages/starlette/middleware/cors.py:91: in __call__\n    await self.simple_response(scope, receive, send, request_headers=headers)\n.venv/lib/python3.15/site-packages/starlette/middleware/cors.py:149: in simple_response\n    await self.app(scope, receive, send)\n.venv/lib/python3.15/site-packages/starlette/middleware/exceptions.py:63: in __call__\n    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)\n.venv/lib/python3.15/site-packages/starlette/_exception_handler.py:53: in wrapped_app\n    raise exc\n.venv/lib/python3.15/site-packages/starlette/_exception_handler.py:42: in wrapped_app\n    await app(scope, receive, sender)\n.venv/lib/python3.15/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__\n    await self.app(scope, receive, send)\n.venv/lib/python3.15/site-packages/starlette/routing.py:697: in __call__\n    await self.middleware_stack(scope, receive, send)\n.venv/lib/python3.15/site-packages/fastapi/routing.py:2965: in app\n    await route.handle(scope, receive, send)\n.venv/lib/python3.15/site-packages/fastapi/routing.py:1922: in handle\n    await self.original_router.handle(scope, receive, send)\n.venv/lib/python3.15/site-packages/fastapi/routing.py:3051: in handle\n    await included_router._handle_selected(scope, receive, send)\n.venv/lib/python3.15/site-packages/fastapi/routing.py:1951: in _handle_selected\n    await original_route.handle(scope, receive, send)\n.venv/lib/python3.15/site-packages/fastapi/routing.py:1379: in handle\n    await effective_context.app(scope, receive, send)\n.venv/lib/python3.15/site-packages/fastapi/routing.py:179: in app\n    await wrap_app_handling_exceptions(app, request)(scope, receive, send)\n.venv/lib/python3.15/site-packages/starlette/_exception_handler.py:53: in wrapped_app\n    raise exc\n.venv/lib/python3.15/site-packages/starlette/_exception_handler.py:42: in wrapped_app\n    await app(scope, receive, sender)\n.venv/lib/python3.15/site-packages/fastapi/routing.py:165: in app\n    response = await f(request)\n               ^^^^^^^^^^^^^^^^\n.venv/lib/python3.15/site-packages/fastapi/routing.py:769: in app\n    raw_response = await run_endpoint_function(\n.venv/lib/python3.15/site-packages/fastapi/routing.py:388: in run_endpoint_function\n    return await dependant.call(**values)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ndelivery.py:25: in read_fees\n    answers = await asyncio.gather(\ndelivery.py:19: in ask\n    res.raise_for_status()\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nself = <Response [500 Internal Server Error]>\n\n    def raise_for_status(self) -> Response:\n        \"\"\"\n        Raise the `HTTPStatusError` if one occurred.\n        \"\"\"\n        request = self._request\n        if request is None:\n            raise RuntimeError(\n                \"Cannot call `raise_for_status` as the request instance has not been set on this response.\"\n            )\n\n        if self.is_success:\n            return self\n\n        if self.has_redirect_location:\n            message = (\n                \"{error_type} '{0.status_code} {0.reason_phrase}' for url '{0.url}'\\n\"\n                \"Redirect location: '{0.headers[location]}'\\n\"\n                \"For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/{0.status_code}\"\n            )\n        else:\n            message = (\n                \"{error_type} '{0.status_code} {0.reason_phrase}' for url '{0.url}'\\n\"\n                \"For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/{0.status_code}\"\n            )\n\n        status_class = self.status_code // 100\n        error_types = {\n            1: \"Informational response\",\n            3: \"Redirect response\",\n            4: \"Client error\",\n            5: \"Server error\",\n        }\n        error_type = error_types.get(status_class, \"Invalid status code\")\n        message = message.format(self, error_type=error_type)\n>       raise HTTPStatusError(message, request=request, response=self)\nE       httpx2.HTTPStatusError: Server error '500 Internal Server Error' for url 'http://fee/dawn'\nE       For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500\n\n.venv/lib/python3.15/site-packages/httpx2/_models.py:842: HTTPStatusError\n__________________________ test_only_answered_fees[everyone_is_off-fees3] __________________________\n\nclient = <starlette.testclient.TestClient object at 0x7efd1d55b460>\ncompany = <function everyone_is_off at 0x7efd1d6a61f0>, fees = []\n\n    @pytest.mark.parametrize(\n        \"company, fees\",\n        [\n            (answer, [3500, 3000, 2500]),\n            (dawn_is_late, [3500, 3000]),\n            (dawn_is_broken, [3500, 3000]),\n            (everyone_is_off, []),\n        ],\n    )\n    def test_only_answered_fees(client, company, fees):\n        async def get_fake_client():\n            transport = httpx2.MockTransport(company)\n            async with httpx2.AsyncClient(transport=transport, base_url=\"http://fee\") as fake:\n                yield fake\n\n        app.dependency_overrides[get_client] = get_fake_client\n>       res = client.get(\"/delivery-fees\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntest_delivery.py:47:\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n.venv/lib/python3.15/site-packages/httpx2/_client.py:1113: in get\n    return self.request(\n.venv/lib/python3.15/site-packages/starlette/testclient.py:518: in request\n    return super().request(\n.venv/lib/python3.15/site-packages/httpx2/_client.py:794: in request\n    return self.send(request, auth=auth, follow_redirects=follow_redirects)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n.venv/lib/python3.15/site-packages/httpx2/_client.py:991: in send\n    raise exc\n.venv/lib/python3.15/site-packages/httpx2/_client.py:985: in send\n    response.read()\n.venv/lib/python3.15/site-packages/httpx2/_models.py:891: in read\n    self._content = b\"\".join(self.iter_bytes())\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n.venv/lib/python3.15/site-packages/httpx2/_models.py:907: in iter_bytes\n    for raw_bytes in self.iter_raw():\n                     ^^^^^^^^^^^^^^^\n.venv/lib/python3.15/site-packages/httpx2/_models.py:962: in iter_raw\n    for raw_stream_bytes in self.stream:\n                            ^^^^^^^^^^^\n.venv/lib/python3.15/site-packages/httpx2/_client.py:138: in __iter__\n    yield from self._stream\n.venv/lib/python3.15/site-packages/starlette/testclient.py:384: in iter_body\n    exit_stack.close()\n/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/contextlib.py:686: in close\n    self.__exit__(None, None, None)\n/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/contextlib.py:678: in __exit__\n    raise exc\n/Users/haneul/.local/share/uv/python/cpython-3.15.3-linux-x86_64-gnu/lib/python3.15/contextlib.py:663: in __exit__\n    if cb(*exc_details):\n       ^^^^^^^^^^^^^^^^\n.venv/lib/python3.15/site-packages/starlette/testclient.py:399: in close_app\n    raise exception\n.venv/lib/python3.15/site-packages/anyio/from_thread.py:272: in _call_func\n    retval = await retval_or_awaitable\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n.venv/lib/python3.15/site-packages/starlette/testclient.py:366: in run_app\n    await self.app(scope, receive, send)\n.venv/lib/python3.15/site-packages/fastapi/applications.py:1222: in __call__\n    await super().__call__(scope, receive, send)\n.venv/lib/python3.15/site-packages/starlette/applications.py:96: in __call__\n    await self.middleware_stack(scope, receive, send)\n.venv/lib/python3.15/site-packages/starlette/middleware/errors.py:186: in __call__\n    raise exc\n.venv/lib/python3.15/site-packages/starlette/middleware/errors.py:164: in __call__\n    await self.app(scope, receive, _send)\n.venv/lib/python3.15/site-packages/fastapi/telemetry/_asgi.py:164: in __call__\n    await self.app(scope, receive, send)\n.venv/lib/python3.15/site-packages/fastapi/_body_limit.py:80: in __call__\n    await self.app(scope, receive, send)\n.venv/lib/python3.15/site-packages/starlette/middleware/cors.py:91: in __call__\n    await self.simple_response(scope, receive, send, request_headers=headers)\n.venv/lib/python3.15/site-packages/starlette/middleware/cors.py:149: in simple_response\n    await self.app(scope, receive, send)\n.venv/lib/python3.15/site-packages/starlette/middleware/exceptions.py:63: in __call__\n    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)\n.venv/lib/python3.15/site-packages/starlette/_exception_handler.py:53: in wrapped_app\n    raise exc\n.venv/lib/python3.15/site-packages/starlette/_exception_handler.py:42: in wrapped_app\n    await app(scope, receive, sender)\n.venv/lib/python3.15/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__\n    await self.app(scope, receive, send)\n.venv/lib/python3.15/site-packages/starlette/routing.py:697: in __call__\n    await self.middleware_stack(scope, receive, send)\n.venv/lib/python3.15/site-packages/fastapi/routing.py:2965: in app\n    await route.handle(scope, receive, send)\n.venv/lib/python3.15/site-packages/fastapi/routing.py:1922: in handle\n    await self.original_router.handle(scope, receive, send)\n.venv/lib/python3.15/site-packages/fastapi/routing.py:3051: in handle\n    await included_router._handle_selected(scope, receive, send)\n.venv/lib/python3.15/site-packages/fastapi/routing.py:1951: in _handle_selected\n    await original_route.handle(scope, receive, send)\n.venv/lib/python3.15/site-packages/fastapi/routing.py:1379: in handle\n    await effective_context.app(scope, receive, send)\n.venv/lib/python3.15/site-packages/fastapi/routing.py:179: in app\n    await wrap_app_handling_exceptions(app, request)(scope, receive, send)\n.venv/lib/python3.15/site-packages/starlette/_exception_handler.py:53: in wrapped_app\n    raise exc\n.venv/lib/python3.15/site-packages/starlette/_exception_handler.py:42: in wrapped_app\n    await app(scope, receive, sender)\n.venv/lib/python3.15/site-packages/fastapi/routing.py:165: in app\n    response = await f(request)\n               ^^^^^^^^^^^^^^^^\n.venv/lib/python3.15/site-packages/fastapi/routing.py:769: in app\n    raw_response = await run_endpoint_function(\n.venv/lib/python3.15/site-packages/fastapi/routing.py:388: in run_endpoint_function\n    return await dependant.call(**values)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ndelivery.py:25: in read_fees\n    answers = await asyncio.gather(\ndelivery.py:18: in ask\n    res = await client.get(path)\n          ^^^^^^^^^^^^^^^^^^^^^^\n.venv/lib/python3.15/site-packages/httpx2/_client.py:1954: in get\n    return await self.request(\n.venv/lib/python3.15/site-packages/httpx2/_client.py:1635: in request\n    return await self.send(request, auth=auth, follow_redirects=follow_redirects)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n.venv/lib/python3.15/site-packages/httpx2/_client.py:1818: in send\n    response = await self._send_handling_auth(\n.venv/lib/python3.15/site-packages/httpx2/_client.py:1846: in _send_handling_auth\n    response = await self._send_handling_redirects(\n.venv/lib/python3.15/site-packages/httpx2/_client.py:1881: in _send_handling_redirects\n    response = await self._send_single_request(request)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n.venv/lib/python3.15/site-packages/httpx2/_client.py:1915: in _send_single_request\n    response = await transport.handle_async_request(request)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n.venv/lib/python3.15/site-packages/httpx2/_transports/mock.py:31: in handle_async_request\n    response = self.handler(request)\n               ^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nrequest = <Request('GET', 'http://fee/quick')>\n\n    def everyone_is_off(request):\n>       raise httpx2.ConnectError(\"서버가 꺼졌어요\")\nE       httpx2.ConnectError: 서버가 꺼졌어요\n\ntest_delivery.py:28: ConnectError\n===================================== short test summary info ======================================\nFAILED test_delivery.py::test_only_answered_fees[dawn_is_late-fees1] - httpx2.ReadTimeout: 2초가 ...\nFAILED test_delivery.py::test_only_answered_fees[dawn_is_broken-fees2] - httpx2.HTTPStatusError: ...\nFAILED test_delivery.py::test_only_answered_fees[everyone_is_off-fees3] - httpx2.ConnectError: 서...\n=================================== 3 failed, 26 passed in 3.89s ===================================",
+    "server": []
+   }
+  ]
+ },
+ "code": {
+  "s205/delivery.py": "import asyncio\n\nimport httpx2\nfrom fastapi import APIRouter, Depends\n\nfrom models import Fee\nfrom settings import settings\n\nrouter = APIRouter(prefix=\"/delivery-fees\", tags=[\"배달\"])\n\n\nasync def get_client():\n    async with httpx2.AsyncClient(base_url=settings.fee_url, timeout=2) as client:\n        yield client\n\n\nasync def ask(client, path):\n    try:\n        res = await client.get(path)\n        res.raise_for_status()\n    except httpx2.HTTPError:\n        return None\n    return res.json()\n\n\n@router.get(\"\")\nasync def read_fees(client=Depends(get_client)) -> list[Fee]:\n    answers = await asyncio.gather(\n        ask(client, \"/quick\"),\n        ask(client, \"/town\"),\n        ask(client, \"/dawn\"),\n    )\n    return [answer for answer in answers if answer is not None]\n",
+  "s205/report.py": "from concurrent.futures import ProcessPoolExecutor\n\nfrom fastapi import APIRouter, Depends\n\nfrom auth import get_admin\nfrom sales import ORDER_COUNTS, total_sales\n\nrouter = APIRouter(prefix=\"/reports\", tags=[\"매출\"])\n\n\n@router.get(\"/sales\", dependencies=[Depends(get_admin)])\ndef read_sales() -> list[int]:\n    with ProcessPoolExecutor(max_workers=4) as pool:\n        return list(pool.map(total_sales, ORDER_COUNTS))\n",
+  "s205/sales.py": "PRICES = [4500, 5000, 5500, 4800]\nORDER_COUNTS = [20_000_000, 20_000_000, 20_000_000, 20_000_000]\n\n\ndef total_sales(count: int) -> int:\n    total = 0\n    for number in range(count):\n        total += PRICES[number % 4]\n    return total\n",
+  "s205/main.py": "from fastapi import FastAPI\nfrom fastapi.middleware.cors import CORSMiddleware\n\nimport auth\nimport delivery\nimport menus\nimport orders\nimport report\nfrom settings import settings\n\napp = FastAPI()\n\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=[settings.allow_origin],\n    allow_methods=[\"*\"],\n    allow_headers=[\"*\"],\n)\n\napp.include_router(auth.router)\napp.include_router(menus.router)\napp.include_router(orders.router)\napp.include_router(delivery.router)\napp.include_router(report.router)\n\n\n@app.get(\"/\")\ndef home():\n    return {\"message\": \"우리 카페 API예요\"}\n",
+  "s205/models.py": "from pydantic import BaseModel, Field\n\n\nclass MenuIn(BaseModel):\n    name: str\n    price: int = Field(gt=0)\n    soldOut: bool = False\n\n\nclass Menu(BaseModel):\n    id: int\n    name: str\n    price: int\n    soldOut: bool\n\n\nclass OrderIn(BaseModel):\n    menuId: int\n    qty: int = Field(default=1, ge=1, le=10)\n\n\nclass Order(BaseModel):\n    id: int\n    menuId: int\n    qty: int\n    status: str\n\n\nclass UserIn(BaseModel):\n    name: str = Field(min_length=1)\n    password: str = Field(min_length=8, max_length=128)\n\n\nclass User(BaseModel):\n    id: int\n    name: str\n    isAdmin: bool\n\n\nclass Token(BaseModel):\n    access_token: str\n    token_type: str\n\n\nclass Fee(BaseModel):\n    company: str\n    fee: int\n",
+  "s205/settings.py": "from pydantic import Field\nfrom pydantic_settings import BaseSettings, SettingsConfigDict\n\n\nclass Settings(BaseSettings):\n    model_config = SettingsConfigDict(env_file=\".env\")\n\n    dsn: str\n    secret_key: str = Field(min_length=32)\n    allow_origin: str = \"http://localhost:5173\"\n    fee_url: str = \"http://127.0.0.1:9000\"\n\n\nsettings = Settings()\n",
+  "s205/test_delivery.py": "import httpx2\nimport pytest\n\nfrom delivery import get_client\nfrom main import app\n\nFEES = {\"/quick\": 3500, \"/town\": 3000, \"/dawn\": 2500}\n\n\ndef answer(request):\n    path = request.url.path\n    return httpx2.Response(200, json={\"company\": path, \"fee\": FEES[path]})\n\n\ndef dawn_is_late(request):\n    if request.url.path == \"/dawn\":\n        raise httpx2.ReadTimeout(\"2초가 지났어요\")\n    return answer(request)\n\n\ndef dawn_is_broken(request):\n    if request.url.path == \"/dawn\":\n        return httpx2.Response(500)\n    return answer(request)\n\n\ndef everyone_is_off(request):\n    raise httpx2.ConnectError(\"서버가 꺼졌어요\")\n\n\n@pytest.mark.parametrize(\n    \"company, fees\",\n    [\n        (answer, [3500, 3000, 2500]),\n        (dawn_is_late, [3500, 3000]),\n        (dawn_is_broken, [3500, 3000]),\n        (everyone_is_off, []),\n    ],\n)\ndef test_only_answered_fees(client, company, fees):\n    async def get_fake_client():\n        transport = httpx2.MockTransport(company)\n        async with httpx2.AsyncClient(transport=transport, base_url=\"http://fee\") as fake:\n            yield fake\n\n    app.dependency_overrides[get_client] = get_fake_client\n    res = client.get(\"/delivery-fees\")\n    assert res.status_code == 200\n    assert [f[\"fee\"] for f in res.json()] == fees\n",
+  "s205/test_report.py": "from sales import total_sales\n\n\ndef test_guest_cannot_read_sales(client, guest):\n    assert client.get(\"/reports/sales\", headers=guest).status_code == 403\n\n\ndef test_total_sales_counts_every_order():\n    assert total_sales(6) == 4500 + 5000 + 5500 + 4800 + 4500 + 5000\n",
+  "fee_server.py": "\"\"\"배달 회사 세 곳을 흉내 내는 서버예요. 코드는 읽지 않아도 돼요.\n\n켜기: uv run fee_server.py        세 회사 모두 1초 뒤에 답해요\n      uv run fee_server.py 10     새벽배달만 10초 뒤에 답해요\n끄기: Ctrl+C\n\"\"\"\n\nimport json\nimport sys\nimport time\nfrom http.server import BaseHTTPRequestHandler, ThreadingHTTPServer\n\nFEES = {\"/quick\": (\"빠른배달\", 3500), \"/town\": (\"동네배달\", 3000), \"/dawn\": (\"새벽배달\", 2500)}\nDAWN_WAIT = float(sys.argv[1]) if len(sys.argv) > 1 else 1\n\n\nclass FeeHandler(BaseHTTPRequestHandler):\n    def do_GET(self):\n        if self.path not in FEES:\n            self.answer(404, {\"detail\": \"없는 배달 회사예요\"})\n            return\n        time.sleep(DAWN_WAIT if self.path == \"/dawn\" else 1)\n        company, fee = FEES[self.path]\n        self.answer(200, {\"company\": company, \"fee\": fee})\n\n    def answer(self, status, data):\n        body = json.dumps(data, ensure_ascii=False).encode()\n        try:\n            self.send_response(status)\n            self.send_header(\"Content-Type\", \"application/json\")\n            self.send_header(\"Content-Length\", str(len(body)))\n            self.end_headers()\n            self.wfile.write(body)\n        except ConnectionError:\n            pass\n\n\nclass FeeServer(ThreadingHTTPServer):\n    request_queue_size = 200\n\n\nif __name__ == \"__main__\":\n    print(\"배달 요금 서버를 켰어요. http://127.0.0.1:9000\", flush=True)\n    try:\n        FeeServer((\"127.0.0.1\", 9000), FeeHandler).serve_forever()\n    except KeyboardInterrupt:\n        print(\"배달 요금 서버를 껐어요\")\n",
+  "ask.py": "\"\"\"손님 여러 명이 동시에 요청을 보내는 흉내를 내고, 답이 온 시각을 재요. 코드는 읽지 않아도 돼요.\n\n쓰기: uv run ask.py 3 /delivery-fees            손님 3명이 동시에\n      uv run ask.py 3 /delivery-fees /menus     0.1초 뒤에 다른 손님이 /menus도 물어요\n로그인이 필요한 주소는 앞에 토큰을 붙여요: TOKEN=$BOSS uv run ask.py 1 /reports/sales\n\"\"\"\n\nimport os\nimport sys\nimport threading\nimport time\nimport urllib.error\nimport urllib.request\n\nSERVER = \"http://127.0.0.1:8000\"\ncount, path = int(sys.argv[1]), sys.argv[2]\nother = sys.argv[3] if len(sys.argv) > 3 else None\nheaders = {\"Authorization\": \"Bearer \" + os.environ[\"TOKEN\"]} if os.environ.get(\"TOKEN\") else {}\nanswers = []\n\n\ndef ask(name, url):\n    start = time.perf_counter()\n    try:\n        with urllib.request.urlopen(urllib.request.Request(SERVER + url, headers=headers), timeout=60) as res:\n            res.read()\n            status = res.status\n    except urllib.error.HTTPError as error:\n        status = error.code\n    except OSError:\n        status = \"연결 안 됨\"\n    answers.append((name, status, time.perf_counter() - start))\n\n\nguests = [threading.Thread(target=ask, args=(path, path)) for _ in range(count)]\nfor guest in guests:\n    guest.start()\nif other:\n    time.sleep(0.1)\n    guests.append(threading.Thread(target=ask, args=(other, other)))\n    guests[-1].start()\nfor guest in guests:\n    guest.join()\n\nmine = [a for a in answers if a[0] == path]\nif count > 10:\n    print(f\"가장 빠른 답  {mine[0][1]}  {mine[0][2]:.1f}초\")\n    print(f\"가장 늦은 답  {mine[-1][1]}  {mine[-1][2]:.1f}초\")\nelse:\n    for number, (_, status, seconds) in enumerate(mine, 1):\n        print(f\"{number}번째 답  {status}  {seconds:.1f}초\")\nfor name, status, seconds in answers:\n    if name == other and other != path:\n        print(f\"{name}  {status}  {seconds:.2f}초\")\n",
+  "compare.py": "\"\"\"같은 계산을 세 가지 방법으로 하고 걸린 시간을 재요.\"\"\"\n\nimport sys\nimport time\nfrom concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor\n\nfrom sales import ORDER_COUNTS, total_sales\n\n\ndef one_by_one(counts):\n    return list(map(total_sales, counts))\n\n\ndef with_threads(counts):\n    with ThreadPoolExecutor(max_workers=4) as pool:\n        return list(pool.map(total_sales, counts))\n\n\ndef with_processes(counts):\n    with ProcessPoolExecutor(max_workers=4) as pool:\n        return list(pool.map(total_sales, counts))\n\n\ndef measure(name, work, counts):\n    start = time.perf_counter()\n    work(counts)\n    print(f\"{name} {time.perf_counter() - start:.3f}초\")\n\n\nif __name__ == \"__main__\":\n    counts = [int(sys.argv[1])] * 4 if len(sys.argv) > 1 else ORDER_COUNTS\n    measure(\"차례로      \", one_by_one, counts)\n    measure(\"스레드 4개  \", with_threads, counts)\n    measure(\"프로세스 4개\", with_processes, counts)\n",
+  "d/sleep_async": "import time\n\nfrom fastapi import APIRouter\n\nrouter = APIRouter(prefix=\"/delivery-fees\", tags=[\"배달\"])\n\n\n@router.get(\"\")\nasync def read_fees():\n    time.sleep(1)\n    return [{\"company\": \"빠른배달\", \"fee\": 3500}]\n",
+  "d/sleep_def": "import time\n\nfrom fastapi import APIRouter\n\nrouter = APIRouter(prefix=\"/delivery-fees\", tags=[\"배달\"])\n\n\n@router.get(\"\")\ndef read_fees():\n    time.sleep(1)\n    return [{\"company\": \"빠른배달\", \"fee\": 3500}]\n",
+  "d/seq_def": "import httpx2\nfrom fastapi import APIRouter\n\nfrom settings import settings\n\nrouter = APIRouter(prefix=\"/delivery-fees\", tags=[\"배달\"])\n\n\n@router.get(\"\")\ndef read_fees():\n    fees = []\n    for path in [\"/quick\", \"/town\", \"/dawn\"]:\n        res = httpx2.get(settings.fee_url + path)\n        fees.append(res.json())\n    return fees\n",
+  "d/seq_async": "import httpx2\nfrom fastapi import APIRouter\n\nfrom settings import settings\n\nrouter = APIRouter(prefix=\"/delivery-fees\", tags=[\"배달\"])\n\n\n@router.get(\"\")\nasync def read_fees():\n    fees = []\n    async with httpx2.AsyncClient(base_url=settings.fee_url) as client:\n        for path in [\"/quick\", \"/town\", \"/dawn\"]:\n            res = await client.get(path)\n            fees.append(res.json())\n    return fees\n",
+  "d/gather": "import asyncio\n\nimport httpx2\nfrom fastapi import APIRouter\n\nfrom settings import settings\n\nrouter = APIRouter(prefix=\"/delivery-fees\", tags=[\"배달\"])\n\n\nasync def ask(client, path):\n    res = await client.get(path)\n    return res.json()\n\n\n@router.get(\"\")\nasync def read_fees():\n    async with httpx2.AsyncClient(base_url=settings.fee_url) as client:\n        return await asyncio.gather(\n            ask(client, \"/quick\"),\n            ask(client, \"/town\"),\n            ask(client, \"/dawn\"),\n        )\n",
+  "d/no_await": "import httpx2\nfrom fastapi import APIRouter\n\nfrom settings import settings\n\nrouter = APIRouter(prefix=\"/delivery-fees\", tags=[\"배달\"])\n\n\n@router.get(\"\")\nasync def read_fees():\n    fees = []\n    async with httpx2.AsyncClient(base_url=settings.fee_url) as client:\n        for path in [\"/quick\", \"/town\", \"/dawn\"]:\n            res = client.get(path)\n            fees.append(res.json())\n    return fees\n",
+  "d/await_in_def": "import httpx2\nfrom fastapi import APIRouter\n\nfrom settings import settings\n\nrouter = APIRouter(prefix=\"/delivery-fees\", tags=[\"배달\"])\n\n\n@router.get(\"\")\ndef read_fees():\n    fees = []\n    async with httpx2.AsyncClient(base_url=settings.fee_url) as client:\n        for path in [\"/quick\", \"/town\", \"/dawn\"]:\n            res = await client.get(path)\n            fees.append(res.json())\n    return fees\n",
+  "d/sync_in_async": "import httpx2\nfrom fastapi import APIRouter\n\nfrom settings import settings\n\nrouter = APIRouter(prefix=\"/delivery-fees\", tags=[\"배달\"])\n\n\n@router.get(\"\")\nasync def read_fees():\n    fees = []\n    for path in [\"/quick\", \"/town\", \"/dawn\"]:\n        res = httpx2.get(settings.fee_url + path)\n        fees.append(res.json())\n    return fees\n",
+  "r/block": "from fastapi import APIRouter, Depends\n\nfrom auth import get_admin\nfrom sales import ORDER_COUNTS, total_sales\n\nrouter = APIRouter(prefix=\"/reports\", tags=[\"매출\"])\n\n\n@router.get(\"/sales\", dependencies=[Depends(get_admin)])\nasync def read_sales() -> list[int]:\n    return list(map(total_sales, ORDER_COUNTS))\n",
+  "r/thread": "from fastapi import APIRouter, Depends\n\nfrom auth import get_admin\nfrom sales import ORDER_COUNTS, total_sales\n\nrouter = APIRouter(prefix=\"/reports\", tags=[\"매출\"])\n\n\n@router.get(\"/sales\", dependencies=[Depends(get_admin)])\ndef read_sales() -> list[int]:\n    return list(map(total_sales, ORDER_COUNTS))\n",
+  "versions": {},
+  "compare_bad.py": "\"\"\"같은 계산을 세 가지 방법으로 하고 걸린 시간을 재요.\"\"\"\n\nimport sys\nimport time\nfrom concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor\n\nfrom sales import ORDER_COUNTS, total_sales\n\n\nwith ProcessPoolExecutor(max_workers=4) as pool:\n    print(list(pool.map(total_sales, [1000] * 4)))\n",
+  "d/no_try": "import asyncio\n\nimport httpx2\nfrom fastapi import APIRouter, Depends\n\nfrom models import Fee\nfrom settings import settings\n\nrouter = APIRouter(prefix=\"/delivery-fees\", tags=[\"배달\"])\n\n\nasync def get_client():\n    async with httpx2.AsyncClient(base_url=settings.fee_url, timeout=2) as client:\n        yield client\n\n\nasync def ask(client, path):\n    res = await client.get(path)\n    res.raise_for_status()\n    return res.json()\n\n\n@router.get(\"\")\nasync def read_fees(client=Depends(get_client)) -> list[Fee]:\n    answers = await asyncio.gather(\n        ask(client, \"/quick\"),\n        ask(client, \"/town\"),\n        ask(client, \"/dawn\"),\n    )\n    return [answer for answer in answers if answer is not None]\n"
+ },
+ "facts": {
+  "runs": {
+   "sleep_async: uv run ask.py 1 /delivery-fees": [
+    [
+     1.0
+    ],
+    [
+     1.0
+    ],
+    [
+     1.0
+    ]
+   ],
+   "sleep_async: uv run ask.py 3 /delivery-fees": [
+    [
+     1.0,
+     2.0,
+     3.0
+    ],
+    [
+     1.0,
+     2.0,
+     3.0
+    ],
+    [
+     1.0,
+     2.0,
+     3.0
+    ]
+   ],
+   "sleep_async: uv run ask.py 3 /delivery-fees /menus": [
+    [
+     1.0,
+     2.0,
+     3.0,
+     2.94
+    ],
+    [
+     1.0,
+     2.0,
+     3.0,
+     2.93
+    ],
+    [
+     1.0,
+     2.0,
+     3.0,
+     2.92
+    ]
+   ],
+   "sleep_def: uv run ask.py 3 /delivery-fees": [
+    [
+     1.0,
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0,
+     1.0
+    ]
+   ],
+   "sleep_def: uv run ask.py 3 /delivery-fees /menus": [
+    [
+     1.0,
+     1.0,
+     1.0,
+     0.02
+    ],
+    [
+     1.0,
+     1.0,
+     1.0,
+     0.01
+    ],
+    [
+     1.0,
+     1.0,
+     1.0,
+     0.01
+    ]
+   ],
+   "sleep_def: uv run ask.py 40 /delivery-fees": [
+    [
+     1.0,
+     1.1
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "sleep_def: uv run ask.py 50 /delivery-fees": [
+    [
+     1.0,
+     1.9
+    ],
+    [
+     1.0,
+     1.9
+    ],
+    [
+     1.0,
+     1.9
+    ]
+   ],
+   "seq_def: uv run ask.py 1 /delivery-fees": [
+    [
+     3.2
+    ],
+    [
+     3.0
+    ],
+    [
+     3.0
+    ]
+   ],
+   "seq_def: uv run ask.py 50 /delivery-fees": [
+    [
+     3.0,
+     6.1
+    ],
+    [
+     3.0,
+     6.1
+    ],
+    [
+     3.0,
+     6.1
+    ]
+   ],
+   "seq_async: uv run ask.py 1 /delivery-fees": [
+    [
+     3.1
+    ],
+    [
+     3.0
+    ],
+    [
+     3.0
+    ]
+   ],
+   "seq_async: uv run ask.py 3 /delivery-fees /menus": [
+    [
+     3.0,
+     3.0,
+     3.0,
+     0.02
+    ],
+    [
+     3.0,
+     3.0,
+     3.0,
+     0.01
+    ],
+    [
+     3.0,
+     3.0,
+     3.0,
+     0.02
+    ]
+   ],
+   "sync_in_async: uv run ask.py 1 /delivery-fees": [
+    [
+     3.1
+    ],
+    [
+     3.0
+    ],
+    [
+     3.0
+    ]
+   ],
+   "sync_in_async: uv run ask.py 3 /delivery-fees /menus": [
+    [
+     3.0,
+     6.1,
+     9.1,
+     9.01
+    ],
+    [
+     3.0,
+     6.1,
+     9.1,
+     9.0
+    ],
+    [
+     3.0,
+     6.1,
+     9.1,
+     9.0
+    ]
+   ],
+   "gather: uv run ask.py 1 /delivery-fees": [
+    [
+     1.1
+    ],
+    [
+     1.0
+    ],
+    [
+     1.0
+    ]
+   ],
+   "gather: uv run ask.py 3 /delivery-fees": [
+    [
+     1.0,
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0,
+     1.0
+    ]
+   ],
+   "slow: uv run ask.py 1 /delivery-fees": [
+    [
+     5.0
+    ],
+    [
+     5.0
+    ],
+    [
+     5.0
+    ]
+   ],
+   "limit: uv run ask.py 1 /delivery-fees": [
+    [
+     2.1
+    ],
+    [
+     2.0
+    ],
+    [
+     2.0
+    ]
+   ],
+   "done: uv run ask.py 1 /delivery-fees": [
+    [
+     1.1
+    ],
+    [
+     1.0
+    ],
+    [
+     1.0
+    ]
+   ],
+   "done: uv run ask.py 50 /delivery-fees": [
+    [
+     1.1,
+     1.3
+    ],
+    [
+     1.0,
+     1.3
+    ],
+    [
+     1.1,
+     1.4
+    ]
+   ],
+   "compare: uv run compare.py": [
+    [
+     3.429,
+     4.115,
+     1.947
+    ],
+    [
+     3.404,
+     4.044,
+     1.335
+    ],
+    [
+     3.401,
+     3.562,
+     0.97
+    ]
+   ],
+   "compare: uv run compare.py 1000": [
+    [
+     0.0,
+     0.002,
+     0.071
+    ],
+    [
+     0.0,
+     0.002,
+     0.072
+    ],
+    [
+     0.0,
+     0.002,
+     0.081
+    ]
+   ],
+   "r_block: TOKEN=$BOSS uv run ask.py 1 /reports/sales /menus": [
+    [
+     3.5,
+     3.44
+    ],
+    [
+     3.4,
+     3.35
+    ],
+    [
+     3.5,
+     3.4
+    ]
+   ],
+   "r_thread: TOKEN=$BOSS uv run ask.py 1 /reports/sales /menus": [
+    [
+     3.6,
+     0.14
+    ],
+    [
+     3.4,
+     0.16
+    ],
+    [
+     3.5,
+     0.14
+    ]
+   ],
+   "r_process: TOKEN=$BOSS uv run ask.py 1 /reports/sales /menus": [
+    [
+     1.6,
+     0.02
+    ],
+    [
+     1.6,
+     0.02
+    ],
+    [
+     1.6,
+     0.02
+    ]
+   ],
+   "r_spawn: TOKEN=$BOSS uv run ask.py 1 /reports/sales /menus": [
+    [
+     1.7,
+     0.03
+    ],
+    [
+     1.6,
+     0.02
+    ],
+    [
+     1.7,
+     0.02
+    ]
+   ],
+   "r_again: TOKEN=$BOSS uv run ask.py 1 /reports/sales /menus": [
+    [
+     1.6,
+     0.02
+    ],
+    [
+     1.7,
+     0.02
+    ],
+    [
+     1.7,
+     0.02
+    ]
+   ]
+  },
+  "lines": {
+   "seq": {
+    "end": 3.23,
+    "asks": [
+     [
+      "/quick",
+      0.21,
+      1.22
+     ],
+     [
+      "/town",
+      1.22,
+      2.22
+     ],
+     [
+      "/dawn",
+      2.22,
+      3.22
+     ]
+    ]
+   },
+   "gather": {
+    "end": 1.06,
+    "asks": [
+     [
+      "/dawn",
+      0.05,
+      1.05
+     ],
+     [
+      "/town",
+      0.05,
+      1.05
+     ],
+     [
+      "/quick",
+      0.05,
+      1.05
+     ]
+    ]
+   },
+   "slow": {
+    "end": 5.07,
+    "asks": [
+     [
+      "/quick",
+      0.07,
+      1.07
+     ],
+     [
+      "/town",
+      0.07,
+      1.07
+     ]
+    ]
+   },
+   "limit": {
+    "end": 2.07,
+    "asks": [
+     [
+      "/quick",
+      0.07,
+      1.07
+     ],
+     [
+      "/town",
+      0.07,
+      1.07
+     ]
+    ]
+   }
+  },
+  "client_ms": 4.3
+ }
+}
