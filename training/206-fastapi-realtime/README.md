@@ -3,6 +3,11 @@
 > 새 주문이 들어와도 주방 화면은 그대로예요. 1초마다 다시 물으면 바뀐 게 없어도 요청이 쌓여요. 서버가 새 주문을 먼저 보내게 만들고(SSE), 화면을 오래 열어 두면 생기는 일을 하나씩 재서 고쳐요. 마지막에는 손님과 매장이 양쪽으로 말하는 대화방(WebSocket)을 만들어요. 화면 파일은 나눠 드려서 파이썬만 써요.
 
 <!-- curriculum:top -->
+
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/206-fastapi-realtime/fastapi-realtime-slides.html) · [PDF 받기](https://axroadmap.com/decks/206-fastapi-realtime/fastapi-realtime-slides.pdf) | [FastAPI 15강 · 동시 처리와 병렬 처리](../205-fastapi-concurrency) | [FastAPI 17강 · Redis로 캐시와 요청 제한](../207-fastapi-redis) |
+
 <!-- /curriculum:top -->
 
 ## 학습 목표
@@ -381,4 +386,7 @@ node ../tools/build_player.js slides fastapi-realtime-slides.html
 ---
 
 <!-- curriculum:nav -->
+
+[← 이전: FastAPI 15강 · 동시 처리와 병렬 처리](../205-fastapi-concurrency) · [커리큘럼](../README.md) · [다음: FastAPI 17강 · Redis로 캐시와 요청 제한 →](../207-fastapi-redis)
+
 <!-- /curriculum:nav -->

@@ -3,6 +3,11 @@
 > 메뉴는 하루에 한두 번 바뀌는데 손님이 메뉴판을 열 때마다 데이터베이스에 새로 접속해요. 답을 Redis에 60초만 담아 두면 100번이 1번이 돼요. 대신 가격을 고쳤는데 옛 가격이 다시 담기는 문제가 생겨요. 크게 만들어 놓고 고쳐요. 로그인은 1분에 다섯 번까지만 받고, 서버를 두 개 켜면 갈라지는 문의 대화방도 Redis로 다시 이어요.
 
 <!-- curriculum:top -->
+
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/207-fastapi-redis/fastapi-redis-slides.html) · [PDF 받기](https://axroadmap.com/decks/207-fastapi-redis/fastapi-redis-slides.pdf) | [FastAPI 16강 · 실시간으로 주고받기](../206-fastapi-realtime) | [FastAPI 18강 · 오래 걸리는 일 맡기기](../208-fastapi-job-queue) |
+
 <!-- /curriculum:top -->
 
 ## 학습 목표
@@ -41,7 +46,6 @@
 ### 캐시에는 무엇을 담나요? (4쪽, 31쪽)
 
 모두에게 같은 답이고, 잠깐 옛 답이어도 되고, 자주 묻는 것이요. 메뉴 목록은 셋 다 맞아요. 내 주문 목록은 사람마다 달라서 담지 않아요. 이름 하나에 담으면 먼저 연 손님의 주문이 다른 손님에게 보여요. 주문을 받는 순간의 가격과 재고도 데이터베이스에서 읽어요.
-
 진짜 값은 늘 데이터베이스에 있어요. Redis에는 사라져도 다시 만들 수 있는 것만 두고, 언제나 수명을 정해요.
 
 ### 왜 저장한 다음에 지우나요? (17~21쪽)
@@ -49,7 +53,6 @@
 데이터베이스는 저장(commit)되지 않은 값을 다른 접속에 보여 주지 않아요. 저장하기 전에 캐시를 지우면, 그 사이에 온 손님이 옛 가격을 읽어서 다시 담아요.
 
 FastAPI에서 `yield`가 있는 의존성은 나중에 시작한 것부터 끝나요. `clear_menus`를 맨 앞에 적으면 가장 먼저 시작해서, 저장하는 `get_conn`보다 늦게 끝나요. 두 의존성의 순서를 바꾸면 문제가 되살아나요.
-
 아주 좁은 틈은 남아요. 저장 직전에 옛 가격을 읽은 손님이 지운 다음에야 담는 경우예요. 그때도 60초 뒤에는 사라져요.
 
 ### 로그인 제한은 무엇을 못 막나요? (26쪽)
@@ -59,7 +62,6 @@ FastAPI에서 `yield`가 있는 의존성은 나중에 시작한 것부터 끝�
 ### Redis가 꺼지면 어떻게 하나요? (27~29쪽)
 
 메뉴 목록은 데이터베이스에서 읽고, 로그인은 횟수 제한 없이 받아요. 문의 대화방은 말을 전할 길이 없어서 열리지 않아요.
-
 `redis.Redis(host=…)`로 연결하면 실패했을 때 10번 더 시도하느라 메뉴판 하나에 7초에서 9초가 걸렸어요. 우리가 쓰는 `from_url`은 redis 8.2.1에서 다시 시도하지 않지만, 어느 판에서나 같도록 `retry=None`을 적어요.
 
 ### pub/sub와 create_task는 무엇인가요? (33~35쪽)
@@ -74,9 +76,7 @@ FastAPI에서 `yield`가 있는 의존성은 나중에 시작한 것부터 끝�
 
 ```bash
 cd ~/cafe-api
-curl -O https://axroadmap.com/decks/207-fastapi-redis/count.py
-curl -O https://axroadmap.com/decks/207-fastapi-redis/race.py
-curl -O https://axroadmap.com/decks/207-fastapi-redis/two_rooms.py
+curl -O "https://axroadmap.com/decks/207-fastapi-redis/{count.py,race.py,two_rooms.py}"
 uv run count.py 100
 ```
 
@@ -335,8 +335,7 @@ async def pass_on(channel, socket):
 `conftest.py`는 새 파일로 덮어써요.
 
 ```bash
-curl -O https://axroadmap.com/decks/207-fastapi-redis/conftest.py
-curl -O https://axroadmap.com/decks/207-fastapi-redis/test_cache.py
+curl -O "https://axroadmap.com/decks/207-fastapi-redis/{conftest.py,test_cache.py}"
 uv run pytest
 ```
 
@@ -362,8 +361,7 @@ uv run pytest
 
 | 보이는 것 | 원인 | 해결 |
 | --- | --- | --- |
-| `redis.exceptions.ConnectionError` | Redis가 꺼져 있어요 | `docker start my-redis` |
-| `Conflict. The container name "/my-redis" is already in use` | 이미 만들어 둔 컨테이너가 있어요 | `docker start my-redis` |
+| `redis.exceptions.ConnectionError`, `The container name "/my-redis" is already in use` | Redis가 꺼져 있거나, 이미 만든 컨테이너가 있어요 | `docker start my-redis` |
 | `redis_url`과 `Extra inputs are not permitted` | `.env`에 적었는데 `settings.py`에 칸이 없어요 | `settings.py`부터 고치기 |
 | 바꾼 가격이 안 보여요 | 안 지웠거나 저장보다 먼저 지웠어요 | `clear_menus`를 맨 앞에 적기 |
 | 담았는데 접속이 100번이에요 | `Depends(get_conn)`이 남아 있어요 | 함수 안에서 `with connect() as conn:` |
@@ -379,8 +377,7 @@ uv run pytest
 ```bash
 docker run --name fastapi-lab-207 -e POSTGRES_PASSWORD=cafe1234 -p 127.0.0.1:55497:5432 -d postgres:18
 docker run --name fastapi-redis-207 -p 127.0.0.1:56397:6379 -d redis:8
-docker exec fastapi-lab-207 createdb -U postgres shop_demo
-docker exec fastapi-lab-207 createdb -U postgres shop_test
+for db in shop_demo shop_test; do docker exec fastapi-lab-207 createdb -U postgres $db; done
 API_PORT=8057 API2_PORT=8157 PG_PORT=55497 REDIS_PORT=56397 PG_CONTAINER=fastapi-lab-207 REDIS_CONTAINER=fastapi-redis-207 python3 tools/demo.py
 python3 tools/gen.py slides && python3 tools/practice.py && python3 tools/verify.py
 node ../tools/build_player.js slides fastapi-redis-slides.html
@@ -396,4 +393,7 @@ node ../tools/build_player.js slides fastapi-redis-slides.html
 ---
 
 <!-- curriculum:nav -->
+
+[← 이전: FastAPI 16강 · 실시간으로 주고받기](../206-fastapi-realtime) · [커리큘럼](../README.md) · [다음: FastAPI 18강 · 오래 걸리는 일 맡기기 →](../208-fastapi-job-queue)
+
 <!-- /curriculum:nav -->

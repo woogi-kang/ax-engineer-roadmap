@@ -592,5 +592,17 @@
   },
   "205-fastapi-concurrency/fastapi-concurrency-slides.pdf": {
     "htmlSha256": "3e5482d3621c087127f53c64c27185516ec827d4059130d6e5dbfed1a632148e"
+  },
+  "206-fastapi-realtime/fastapi-realtime-slides.pdf": {
+    "htmlSha256": "e10b6393fd92e417af51f6418a1060fe85eba9f12742a27b85b29c35685f067d"
+  },
+  "207-fastapi-redis/fastapi-redis-slides.pdf": {
+    "htmlSha256": "9c66f8d07d05f8c267cc726c6173763b7d6bdc29943a8ba051bf23e4d256b9ca"
+  },
+  "208-fastapi-job-queue/fastapi-job-queue-slides.pdf": {
+    "htmlSha256": "3d30603eb30f9b71ac5a1776a7e0d60a1fa43b43018cab788e0b6c8992ab184e"
+  },
+  "209-fastapi-deploy-ready/fastapi-deploy-ready-slides.pdf": {
+    "htmlSha256": "052e1eeab43c2ed9741c07890d46fb7d7ca7b0af7df27928148de773f15ccd79"
   }
 }

@@ -414,10 +414,9 @@ def main():
             RES["scenes"][name] = [{"cmd": c, "out": sh(c, cols=100), "server": []}]
             print(name, "|", RES["scenes"][name][0]["out"].splitlines()[-1], flush=True)
         pyt("t_old")
-        put("s209", ("conftest.py", "test_delivery.py", "test_health.py"))
-        write("conftest.py", step_file("s209", "conftest.py").replace("    app.dependency_overrides[open_pool] = lambda: None\n", ""))
-        pyt("t_twice", " -q test_menus.py")
         put("s209", ("conftest.py",))
+        pyt("t_late", " -q test_delivery.py")
+        put("s209", ("test_delivery.py", "test_health.py"))
         pyt("t_all")
         pyt("t_new", " test_health.py test_delivery.py -v")
     pk = subprocess.run([UV, "pip", "list"], cwd=PROJ, env=ENV, capture_output=True, text=True).stdout

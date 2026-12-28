@@ -387,39 +387,37 @@ o.append(card(96, 690, 844, 190, CONN, "오늘 같이 쓰게 된 것 두 가지"
 o.append(card(980, 690, 844, 190, OR, "같이 쓰면 꼭 볼 것 두 가지", "몇 개까지인가요? 모자라면 누가, 얼마나 기다리나요?", 3))
 W("three_ways", o, f"세 방법을 나란히 놓았어요. 하나를 같이 쓰고 자리를 맞춘 마지막 줄이 가장 빨라요. 100명이 물어도 {co[1]:.1f}초예요. 가운데 줄처럼 같이 쓰기만 하면 손님이 늘수록 느려져요. 데이터베이스 풀과 똑같은 이야기예요. 무언가를 같이 쓰게 만들면 두 가지를 물어요. 몇 개까지인가요? 모자라면 누가 얼마나 기다리나요? 데이터베이스 쪽은 열 개이고 번호표로 기다려요. 배달비 쪽은 300개이고, 넘으면 요청 도구 안에서 2초까지 기다리다 포기해요. timeout=2가 자리를 기다리는 시간에도 적용되거든요." + TIMEN)
 
-to = SC["t_old"][0]
-dep = "fastapi.exceptions.DependencyScopeError: Lifespan dependency <function open_pool> was not initialized. … In tests, use TestClient as a context manager."
-o = [sec("oldtests")] + head(P3, "그대로 테스트하면 46개 중 1개만 통과해요")
-t1 = T(96, 196, 1728, [("cmd", "uv run pytest"), ("dim", "(위쪽 화면은 줄였어요)")] + trows([tlines("t_old")[-1].strip("= ")]), 28, "다른 터미널 · cafe-api")
+o = [sec("oldtests")] + head(P3, "그대로 테스트하면 46개 중 2개만 통과해요")
+t1 = T(96, 196, 1728, [("cmd", "uv run pytest"), ("dim", "(위쪽 화면은 줄였어요)")] + [("err", tlines("t_old")[-1].strip("= "))], 28, "다른 터미널 · cafe-api")
 o.append(t1.html())
-o.append(t1.box(1, 2, "12 failed, 1 passed, 33 errors", RED))
-eline = next(l for l in tlines("t_old") if "DependencyScopeError" in l and "Lifespan" in l)
-eline = re.sub(r"^E\s+", "", re.sub(r" at 0x[0-9a-f]+", "", eline)).strip()
-t2 = S_(96, t1.top + t1.h + 28, 1728, [eline], 26, "오류의 마지막 줄", fade(2), min_fs=24)
+o.append(t1.box(1, 2, "2 passed, 44 errors", RED))
+pc = re.sub(r"^E\s+", "", next(l for l in tlines("t_old") if "PoolClosed" in l and l.startswith("E ")))
+t2 = S_(96, t1.top + t1.h + 28, 1728, [pc], 26, "오류의 마지막 줄", fade(2), min_fs=24)
 o.append(t2.html())
-i_ = next(k for k, (_, l) in enumerate(t2.lines) if "TestClient" in l)
-o.append(note_box(96, t2.top + t2.h + 40, 1728, b("테스트가 서버를 켜지 않아요", RED) + "<br>12강의 " + m("TestClient(app)", RED) + "은 요청만 보내고, 켜질 때 할 일은 건너뛰어요. 풀도 요청 도구도 만들어지지 않았어요.", RED, 3, 31))
-o.append(note_box(96, t2.top + t2.h + 200, 1728, b("오류가 고치는 방법도 알려 줘요", SRV) + "<br>TestClient를 " + m("with", SRV) + "와 함께 쓰라고 적혀 있어요. " + m("with", SRV) + "로 열면 서버가 켜지고, 끝나면 꺼져요.", SRV, 4, 31))
-W("oldtests", o, "코드를 고쳤으니 테스트도 돌려 봐요. 46개 가운데 하나만 통과해요. 놀랄 만한 숫자지만 이유는 하나예요. 12강에서 만든 TestClient(app)은 서버를 켜는 과정을 거치지 않아요. 지금까지는 켜질 때 할 일이 없어서 괜찮았어요. 이제는 풀과 요청 도구를 켜질 때 만드니, 만들어지지 않은 것을 쓰려다 멈춰요. 오류 문구의 마지막 문장이 답이에요. 테스트에서는 TestClient를 컨텍스트 매니저로, 그러니까 with와 함께 쓰라는 말이에요. 화면에서는 함수의 메모리 주소를 뺐어요." + TESTN)
+o.append(t2.under(2, 0, "cannot be reused", RED))
+o.append(note_box(96, t2.top + t2.h + 40, 1728, b("테스트마다 서버를 켜고 꺼요", RED) + "<br>16강부터 " + m("with TestClient(app)", RED) + "으로 열었어요. 테스트가 끝날 때마다 서버가 꺼지고 풀도 닫혀요.", RED, 3, 31))
+o.append(note_box(96, t2.top + t2.h + 200, 1728, b("풀은 한 번 닫히면 다시 열 수 없어요", SRV) + "<br>첫 테스트가 풀을 닫아서 둘째 테스트부터 빌릴 연결이 없어요.", SRV, 4, 31))
+W("oldtests", o, "코드를 고쳤으니 테스트도 돌려 봐요. 46개 가운데 둘만 통과해요. 놀랄 만한 숫자지만 이유는 하나예요. 16강에서 conftest.py의 TestClient를 with로 열게 바꿨어요. with로 열면 서버가 켜지고, 블록이 끝나면 꺼져요. 지금까지는 켜질 때 할 일이 없어서 표가 안 났어요. 이제는 켜질 때 풀을 열고 꺼질 때 닫아요. 풀은 한 번 닫히면 다시 열 수 없는 물건이라, 첫 테스트가 끝나면 나머지는 빈손이에요. 통과한 둘 가운데 하나는 처음 돈 테스트이고, 하나는 서버를 안 쓰는 계산 테스트예요." + TESTN)
 
-o = [sec("newtests")] + head(P3, "테스트에서는 서버를 켜되, 진짜 풀은 열지 않아요")
+o = [sec("newtests")] + head(P3, "테스트에서는 진짜 풀을 열지 않고, 가짜는 켜기 전에 끼워요")
 a_ = next(k for k, l in enumerate(CONF) if "dependency_overrides[get_conn]" in l) + 1
 c1 = PYED(96, 190, 1080, CONF, a_, a_ + 1, 27, fname="conftest.py")
-z_ = next(k for k, l in enumerate(CONF) if "with TestClient(app)" in l) + 1
-c2 = PYED(96, c1.top + c1.h + 16, 1080, CONF, z_, z_ + 2, 27, fname="conftest.py")
+TD = F["s209/test_delivery.py"]
+z_ = next(k for k, l in enumerate(TD) if "app.dependency_overrides = {" in l) + 1
+c2 = PYED(96, c1.top + c1.h + 16, 1080, TD, z_, z_ + 2, 27, fname="test_delivery.py")
 o.append(c1.html()); o.append(c2.html())
 o.append(c1.boxw(1, 1, "app.dependency_overrides[open_pool] = lambda: None", PUR))
-o.append(c2.boxw(2, 0, "with", SRV))
+o.append(c2.boxw(2, 1, "with", SRV))
 o.append(note_box(1220, 200, 604, b("풀을 여는 일만 빼요", PUR) + "<br>테스트는 12강부터 쓴 " + m("shop_test", DB) + " 연결 하나를 빌려 써요", PUR, 1, 28))
-o.append(note_box(1220, 380, 604, b("테스트마다 켜고 꺼요", SRV) + "<br>요청 도구처럼 켜질 때 만드는 다른 것은 진짜로 만들어져요", SRV, 2, 28))
-tw_ = tlines("t_twice")
-pc = next(l for l in tw_ if "PoolClosed" in l and l.startswith("E "))
-t1 = T(96, c2.top + c2.h + 24, 1728, [("cmd", SC["t_twice"][0]["cmd"]), ("err", re.sub(r"^E\s+", "", pc)), ("err", tw_[-1])], 26, "둘째 줄을 빼먹으면", fade(3))
+o.append(note_box(1220, 380, 604, b("가짜 요청 도구는 with보다 먼저", SRV) + "<br>켜질 때 만드는 것이라, 켠 다음에 바꾸면 늦어요", SRV, 2, 28))
+lt_ = tlines("t_late")
+fl = next(l for l in lt_ if l.startswith("FAILED"))
+t1 = T(96, c2.top + c2.h + 24, 1728, [("cmd", SC["t_late"][0]["cmd"]), ("err", fl), ("err", lt_[-1])], 26, "conftest.py만 고치고 배달비 테스트를 돌리면", fade(3))
 o.append(t1.html())
-o.append(t1.under(3, 1, "cannot be reused", RED))
+o.append(t1.under(3, 1, "assert [] == [3500, 3000, 2500]", RED))
 t2 = T(96, t1.top + t1.h + 24, 1728, [("cmd", "uv run pytest")] + trows([tlines("t_all")[-1].strip("= ")]), 26, "둘 다 고친 뒤", fade(4))
 o.append(t2.html())
-W("newtests", o, "conftest.py에서 두 곳을 고쳐요. 첫째는 TestClient를 with로 여는 거예요. 테스트마다 서버가 켜지고 꺼져요. 둘째는 open_pool을 아무 일도 안 하는 함수로 바꾸는 거예요. 이 줄을 빼먹으면 첫 테스트만 통과하고 둘째부터 PoolClosed예요. 풀은 한 번 닫히면 다시 열 수 없는데 테스트마다 열고 닫으니까요. 테스트는 진짜 풀이 필요 없어요. 12강부터 shop_test에 연결 하나를 열고, 끝나면 되돌리는 방법을 써 왔으니까요. 배달비 테스트는 가짜 요청 도구를 with보다 먼저 끼워야 해서, conftest의 client를 쓰지 않고 테스트 안에서 직접 열어요. 고친 conftest.py와 테스트 파일은 나눠 드려요. 48개에는 4파트와 5파트에서 만들 기록과 상태 확인의 테스트 두 개가 들어 있어요." + TESTN)
+W("newtests", o, "고칠 곳은 둘이에요. 첫째는 conftest.py에서 open_pool을 아무 일도 안 하는 함수로 바꾸는 거예요. 테스트는 진짜 풀이 필요 없어요. 12강부터 shop_test에 연결 하나를 열고, 끝나면 되돌리는 방법을 써 왔으니까요. 둘째는 배달비 테스트예요. 요청 도구도 이제 켜질 때 한 번 만들어요. 서버를 켠 다음에 가짜로 바꾸면 이미 만든 진짜 도구를 계속 써요. 그래서 배달 요금 서버가 꺼진 컴퓨터에서는 빈 목록이 와요. 가짜를 먼저 끼우고 with로 켜야 해서, conftest의 client를 쓰지 않고 테스트 안에서 직접 열어요. 고친 conftest.py와 테스트 파일은 나눠 드려요. 48개에는 4파트와 5파트에서 만들 기록과 상태 확인의 테스트 두 개가 들어 있어요." + TESTN)
 
 # =====================================================================================================================
 # Part 4: logs

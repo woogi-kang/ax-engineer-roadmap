@@ -249,7 +249,7 @@ TRB = [("too many clients already", "요청마다 연결을 새로 열어요", "
        ("couldn't get a connection after 5.00 sec", "번호표가 없거나 데이터베이스가 꺼졌어요", "Depends(wait_turn), /health 보기"),
        ("cannot be reused", "풀을 두 번 열었어요", 'scope="lifespan", open_pool 바꾸기'),
        ("is not open yet", "아무도 풀을 열지 않았어요", "main.py의 dependencies"),
-       ("Lifespan dependency … was not initialized", "테스트가 서버를 켜지 않아요", "with TestClient(app)"),
+       ("PoolClosed … cannot be reused", "테스트마다 풀을 열고 닫아요", "테스트에서 open_pool 바꾸기"),
        ("고쳤는데 그대로예요", "fastapi run은 다시 켜지지 않아요", "Ctrl+C로 끄고 다시 켜기"),
        ("location이 http://로 시작해요", "문지기의 쪽지를 안 읽어요", "--forwarded-allow-ips")]
 o.append(table(96, 196, 1728, [("보이는 것", 660), ("원인", 540), ("해결", 528)], [[e(c) for c in r] for r in TRB], 26, 94, colors={(r, 0): RED for r in range(len(TRB))}, mono_cols=(0, 2)))

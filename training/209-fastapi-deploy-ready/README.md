@@ -3,6 +3,11 @@
 > 혼자 쓸 때는 멀쩡하던 카페 API에 손님 150명이 한꺼번에 오면 셋 중 하나가 답을 못 받아요. 연결 열 개를 돌려 쓰고 차례를 기다리게 해서 1,500번 모두 답하게 고쳐요. 이어서 요청마다 기록을 남기고, 데이터베이스가 꺼지면 스스로 알리고, 꺼질 때는 하던 요청을 마치게 해요. 오늘 끝나는 코드가 클라우드 과목의 출발점이에요.
 
 <!-- curriculum:top -->
+
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/209-fastapi-deploy-ready/fastapi-deploy-ready-slides.html) · [PDF 받기](https://axroadmap.com/decks/209-fastapi-deploy-ready/fastapi-deploy-ready-slides.pdf) | [FastAPI 18강 · 오래 걸리는 일 맡기기](../208-fastapi-job-queue) | [로컬 LLM 시작하기 1강 · 로컬 LLM은 언제 쓰나요](../180-why-local-llm) |
+
 <!-- /curriculum:top -->
 
 ## 학습 목표
@@ -29,7 +34,7 @@
 | 들어가기 | 1~2 | 표지, 오늘의 순서 |
 | 1 · 손님 150명이 오자 500이 나가요 | 3~6 | 부하 시험, `fastapi run`, `too many clients`, 연결을 여는 시간 |
 | 2 · 연결을 미리 열어 돌려 쓰기 | 7~12 | 연결 풀, 켜질 때 열기, 60명에서 멈추는 까닭, 번호표 |
-| 3 · 켜질 때 한 번 만들어 같이 쓰기 | 13~17 | 요청 도구 하나와 자리 수, `with TestClient(app)` |
+| 3 · 켜질 때 한 번 만들어 같이 쓰기 | 13~17 | 요청 도구 하나와 자리 수, 테스트에서 풀 빼기 |
 | 4 · 서버에 기록 남기기 | 18~22 | `logs.py`, 미들웨어 순서, 배달비 경고, 문의 번호 |
 | 5 · 데이터베이스가 꺼진 날 | 23~26 | `/health`, 503을 보는 쪽, 다시 켜진 데이터베이스 |
 | 6 · 배포한 곳에서 달라지는 것 | 27~33 | 프록시와 헤더, 하던 일 마치기, `--workers`와 연결 수 |
@@ -47,13 +52,11 @@
 ### 서버가 켜질 때 한 번 만들기 (8쪽, 13~17쪽)
 
 `Depends(open_pool, scope="lifespan")`은 `yield` 앞을 켜질 때, 뒤를 꺼질 때 한 번씩 돌려요. 배달비를 묻는 요청 도구도 이렇게 하나만 만들어요. 같이 쓰는 것에는 늘 개수가 있어요. `httpx2`의 처음 값은 연결 100개라, 손님 100명이 세 회사에 물으면 세 번에 나뉘어 3초가 걸려요. `Limits(max_connections=300)`으로 맞춰요.
-
 psycopg의 풀은 한 번 닫으면 다시 열 수 없어요. 테스트는 켜고 끄기를 되풀이하니 `open_pool`을 아무 일도 안 하는 함수로 바꿔 끼워요.
 
 ### 기록에는 무엇을 남기나요? (18~22쪽)
 
 시각, 요청 번호, 손님 주소, 무엇을 했는지, 걸린 시간을 남겨요. uvicorn이 원래 남기는 줄에는 시각과 걸린 시간과 번호가 없어서 한 줄을 더해요. 원래 줄은 그대로 둬요. 비밀번호, 토큰, 요청 본문은 적지 않아요.
-
 미들웨어는 나중에 단 것이 바깥이에요. 기록을 `CORSMiddleware`보다 먼저 달아야 500 답에도 허락 표시가 붙어서 화면이 문의 번호를 읽어요.
 
 ### 켜져 있는 것과 일할 수 있는 것 (23~26쪽)
@@ -314,12 +317,10 @@ docker start my-pg
 
 ### 7. 테스트 고치기
 
-`uv run pytest`를 먼저 돌려 봐요. 46개 가운데 하나만 통과해요. 서버를 켜지 않고 테스트해서예요. 고친 파일 세 개를 받아요.
+`uv run pytest`를 먼저 돌려 봐요. 46개 가운데 둘만 통과해요. 테스트마다 서버를 켜고 끄는데, 풀은 한 번 닫히면 다시 열 수 없어서예요. 고친 파일 세 개를 받아요.
 
 ```bash
-curl -O https://axroadmap.com/decks/209-fastapi-deploy-ready/conftest.py
-curl -O https://axroadmap.com/decks/209-fastapi-deploy-ready/test_delivery.py
-curl -O https://axroadmap.com/decks/209-fastapi-deploy-ready/test_health.py
+curl -O "https://axroadmap.com/decks/209-fastapi-deploy-ready/{conftest.py,test_delivery.py,test_health.py}"
 uv run pytest
 ```
 
@@ -351,7 +352,7 @@ docker exec my-pg psql -U postgres -c "SELECT count(*) FROM pg_stat_activity WHE
 | `uv add "psycopg[binary,pool]"` | psycopg에 연결 풀 더하기 |
 | `Depends(open_pool, scope="lifespan")` | 켜질 때 한 번 준비하고 꺼질 때 치우기 |
 | `asyncio.Semaphore(10)` | 한꺼번에 열 명만 들여보내기 |
-| `with TestClient(app) as client:` | 서버를 켜고 끄며 테스트하기 |
+| `app.dependency_overrides[open_pool] = lambda: None` | 테스트에서는 진짜 풀을 열지 않기 |
 | `uv run fastapi run --workers 4` | 같은 서버를 네 개 켜기 |
 | `uv run fastapi run --forwarded-allow-ips 10.0.0.9` | 이 주소의 프록시가 붙인 헤더만 믿기 |
 
@@ -361,9 +362,8 @@ docker exec my-pg psql -U postgres -c "SELECT count(*) FROM pg_stat_activity WHE
 | --- | --- | --- |
 | `too many clients already` | 요청마다 연결을 새로 열거나 서버 수 × 풀 크기가 100을 넘어요 | 풀 쓰기, 풀 크기 줄이기 |
 | `couldn't get a connection after 5.00 sec` | 번호표를 빼먹었거나 데이터베이스가 꺼졌어요 | `/health`가 503이면 `docker start my-pg` |
-| `pool has already been opened/closed` | 풀을 두 번 열었어요 | `scope="lifespan"` 적기. 테스트라면 `open_pool` 바꿔 끼우기 |
+| `PoolClosed: pool has already been opened/closed` | 닫힌 풀을 다시 열었어요 | `scope="lifespan"` 적기. 테스트라면 `conftest.py`에서 `open_pool` 바꾸기 |
 | `the pool 'pool-1' is not open yet` | 아무도 풀을 열지 않았어요 | `main.py`의 `dependencies`, `worker.py`의 `with pool:` |
-| `Lifespan dependency … was not initialized` | 테스트가 서버를 켜지 않아요 | `with TestClient(app)` |
 | 고쳤는데 그대로예요 | `fastapi run`은 저장해도 다시 켜지지 않아요 | `Ctrl+C`로 끄고 다시 켜기 |
 | `Address already in use` | 앞에서 켠 서버가 아직 있어요 | 그 터미널에서 `Ctrl+C` |
 | `InvalidURL`과 `Program Files/Git` | Git Bash가 `/menus/1`을 Windows 경로로 바꿨어요 | `export MSYS_NO_PATHCONV=1` |
@@ -376,16 +376,14 @@ docker exec my-pg psql -U postgres -c "SELECT count(*) FROM pg_stat_activity WHE
 ```bash
 docker run --name fastapi-lab-209 -e POSTGRES_PASSWORD=cafe1234 -p 127.0.0.1:55499:5432 -d postgres:18
 docker run --name fastapi-redis-209 -p 127.0.0.1:56399:6379 -d redis:8
-docker exec fastapi-lab-209 createdb -U postgres shop_demo
-docker exec fastapi-lab-209 createdb -U postgres shop_test
+for db in shop_demo shop_test; do docker exec fastapi-lab-209 createdb -U postgres $db; done
 API_PORT=8059 PG_PORT=55499 REDIS_PORT=56399 FEE_PORT=9059 PG_CONTAINER=fastapi-lab-209 python3 tools/demo.py
 python3 tools/gen.py slides && python3 tools/practice.py && python3 tools/verify.py
 node ../tools/build_player.js slides fastapi-deploy-ready-slides.html
 ```
 
 - 버전: uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, uvicorn 0.58.0, psycopg 3.3.10, psycopg-pool 3.3.4, httpx2 2.18.1, pytest 9.2.0, PostgreSQL 18.7. 2026년 12월 28일에 코어 네 개짜리 Linux에서 실행했어요. 화면에는 8000, 5432, 6379, 9000과 `/Users/haneul`로 바꿔 적었어요.
-- 부하 시험의 숫자는 컴퓨터와 그때 도는 다른 프로그램에 따라 크게 달라요. 수업에서는 숫자보다 500이 없어졌는지, 앞뒤가 몇 배인지를 봐요. 세 번 돌려 가운데 값을 썼고, 전체 값은 `tools/out/res.json`의 `facts.runs`에 있어요. `DEMO=load,workers`를 앞에 붙이면 그 부분만 다시 재요.
-- 14쪽의 막대는 자리 수로 계산한 설명 그림이에요. 오른쪽 숫자는 잰 값이에요.
+- 부하 시험의 숫자는 컴퓨터와 그때 도는 다른 프로그램에 따라 크게 달라요. 수업에서는 숫자보다 500이 없어졌는지, 앞뒤가 몇 배인지를 봐요. 세 번 돌려 가운데 값을 썼고, 전체 값은 `tools/out/res.json`의 `facts.runs`에 있어요. `DEMO=load,workers`를 앞에 붙이면 그 부분만 다시 재요. 14쪽의 막대는 자리 수로 계산한 설명 그림이에요. 오른쪽 숫자는 잰 값이에요.
 - Ctrl+C, SIGTERM, SIGKILL을 모두 보내 봤어요. Windows에는 뒤의 두 신호가 없어서 Ctrl+C로만 확인해요.
 - 데이터베이스를 다시 켠 직후 손님이 한 명뿐이면 끊긴 연결을 차례로 만나 몇 초 기다리다 500을 받을 때가 있었어요. 잠시 뒤에 돌아와요.
 - 근거: 설치된 FastAPI, uvicorn, psycopg-pool, httpx2의 코드와 실행 결과, 공식 저장소에 있는 [docker stop 설명서](https://github.com/docker/cli/blob/master/docs/reference/commandline/container_stop.md)와 [psycopg의 연결 풀 문서](https://github.com/psycopg/psycopg/blob/master/docs/advanced/pool.rst)를 2026년 12월 28일에 봤어요.
@@ -395,4 +393,7 @@ node ../tools/build_player.js slides fastapi-deploy-ready-slides.html
 ---
 
 <!-- curriculum:nav -->
+
+[← 이전: FastAPI 18강 · 오래 걸리는 일 맡기기](../208-fastapi-job-queue) · [커리큘럼](../README.md) · [다음: 로컬 LLM 시작하기 1강 · 로컬 LLM은 언제 쓰나요 →](../180-why-local-llm)
+
 <!-- /curriculum:nav -->

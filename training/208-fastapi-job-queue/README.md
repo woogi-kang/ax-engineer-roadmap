@@ -3,6 +3,11 @@
 > 주문이 들어올 때마다 영수증 메일을 보내느라 손님이 3초를 기다려요. 답을 먼저 보내고, 메일은 뒤에서 보내게 고쳐요. `BackgroundTasks`로 시작해서 서버가 갑자기 꺼지면 메일이 사라지는 것을 보고, 할 일을 Redis의 줄에 적어 작업자가 꺼내서 하게 만들어요. 작업자를 일부러 꺼 보면서, 하다 만 일을 되살리고 메일이 두 번 가지 않게 막아요.
 
 <!-- curriculum:top -->
+
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/208-fastapi-job-queue/fastapi-job-queue-slides.html) · [PDF 받기](https://axroadmap.com/decks/208-fastapi-job-queue/fastapi-job-queue-slides.pdf) | [FastAPI 17강 · Redis로 캐시와 요청 제한](../207-fastapi-redis) | [FastAPI 19강 · 배포 준비](../209-fastapi-deploy-ready) |
+
 <!-- /curriculum:top -->
 
 ## 학습 목표
@@ -16,7 +21,7 @@
 ## 시작하기 전에
 
 - FastAPI 17강 끝의 `~/cafe-api`에서 이어 해요. `uv run pytest`를 쳐서 41개가 통과하는 상태면 돼요.
-- `my-pg`와 `my-redis` 컨테이너가 켜져 있어야 해요. 꺼져 있으면 `docker start my-pg my-redis`를 쳐요.
+- `my-pg`와 `my-redis` 컨테이너가 켜져 있어야 해요. 꺼져 있으면 `docker start my-pg my-redis`를 쳐요. 교안의 화면은 Linux에서 실행한 결과이고, Mac과 Windows에서는 돌려 보지 못했어요.
 - [FastAPI 10강](../178-retry-idempotency)의 멱등 키와 [15강](../205-fastapi-concurrency)의 `httpx2`를 다시 써요.
 - 터미널을 네 개 써요. 모두 `~/cafe-api`에서 켜고, 자리를 정해 두면 헷갈리지 않아요. Windows는 Git Bash 창 네 개를 써요.
 
@@ -26,8 +31,6 @@
 | 2번 | 메일 서버 | `uv run mail_server.py` |
 | 3번 | 요청 보내는 곳 | `curl …` |
 | 4번 | 작업자 (4단계부터) | `uv run worker.py` |
-
-- 화면은 Linux에서 실행한 결과예요. Mac과 Windows에서는 직접 돌려 보지 못했어요.
 
 ## 구성
 
@@ -69,8 +72,7 @@
 
 ```bash
 cd ~/cafe-api
-curl -O https://axroadmap.com/decks/208-fastapi-job-queue/mail_server.py
-curl -O https://axroadmap.com/decks/208-fastapi-job-queue/crash.py
+curl -O "https://axroadmap.com/decks/208-fastapi-job-queue/{mail_server.py,crash.py}"
 ```
 
 `settings.py`의 `redis_url` 아래에 `mail_url: str = "http://127.0.0.1:9100"`을 더해요. `.env.example`의 맨 아래에도 `MAIL_URL=http://127.0.0.1:9100`을 적어 둬요. `.env`에는 안 적어도 이 값이 쓰여요.
@@ -331,14 +333,12 @@ if __name__ == "__main__":
 
 ### 7. 테스트하기
 
-테스트는 Redis의 다른 칸을 써서, 작업자를 켜 둔 채로 돌려도 돼요.
-
 ```bash
-for f in conftest.py test_jobs.py test_report.py; do curl -O https://axroadmap.com/decks/208-fastapi-job-queue/$f; done
+curl -O "https://axroadmap.com/decks/208-fastapi-job-queue/{conftest.py,test_jobs.py,test_report.py}"
 uv run pytest
 ```
 
-`46 passed`가 나오면 끝이에요.
+`46 passed`가 나오면 끝이에요. 테스트는 Redis의 다른 칸을 써서, 작업자를 켜 둔 채로 돌려도 돼요.
 
 ### 변형: 실패한 작업 다시 하기
 
@@ -384,8 +384,7 @@ node ../tools/build_player.js slides fastapi-job-queue-slides.html
 ```
 
 - `demo.py`는 두 컨테이너의 내용을 지우고 다시 만들어요. 수업에 쓰는 `my-pg`, `my-redis` 말고 새 컨테이너로 돌려요. 포트가 겹치면 `API_PORT`, `PG_PORT`, `REDIS_PORT`, `MAIL_PORT`로 바꿔요. 화면에는 8000, 5432, 6379, 9100으로 적혀요.
-- 버전: uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, httpx2 2.18.1, redis-py 8.2.1, pytest 9.2.0, PostgreSQL 18.7, Redis 8.12.2. 2026년 12월 28일에 코어 네 개짜리 Linux에서 실행했어요.
-- 시간은 세 번 재서 가운데 값을 썼어요. 세 번의 값은 `tools/out/res.json`의 `facts.runs`에 있어요. 60명이 한꺼번에 주문한 값은 `rush_bg`와 `rush_queue`예요.
+- 버전: uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, httpx2 2.18.1, redis-py 8.2.1, pytest 9.2.0, PostgreSQL 18.7, Redis 8.12.2. 2026년 12월 28일에 코어 네 개짜리 Linux에서 실행했어요. 시간은 세 번 재서 가운데 값을 썼어요. 세 번의 값은 `tools/out/res.json`의 `facts.runs`에 있어요. 60명이 한꺼번에 주문한 값은 `rush_bg`와 `rush_queue`예요.
 - `mail_server.py`는 메일을 만드는 2초 사이에 연결이 끊기면 보내지 않게 만들었어요. 진짜 메일 회사는 요청을 받은 순간부터 끝까지 보내기도 해요. 그런 곳이라면 2파트에서 사라지는 것은 아직 보내지 못한 요청이에요. `crash.py`의 Windows 쪽(PowerShell로 프로그램 목록 읽기)은 돌려 보지 못했어요. 안 되면 작업 관리자에서 `python.exe`를 끝내요. Linux에서는 카페 서버와 작업자를 모두 꺼 봤어요.
 - RQ와 Celery는 돌려 보지 않고 공식 문서와 PyPI에서 확인했어요. 근거: FastAPI의 [Background Tasks](https://fastapi.tiangolo.com/tutorial/background-tasks/)와 [Dependencies with yield](https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-with-yield/), Redis의 [BLMOVE](https://redis.io/docs/latest/commands/blmove/)와 [LMOVE](https://redis.io/docs/latest/commands/lmove/), RQ의 [Workers](https://python-rq.org/docs/workers/)와 [Exceptions & Retries](https://python-rq.org/docs/exceptions/), Celery의 [Introduction](https://docs.celeryq.dev/en/stable/getting-started/introduction.html), [Tasks](https://docs.celeryq.dev/en/stable/userguide/tasks.html), [FAQ](https://docs.celeryq.dev/en/stable/faq.html)를 2026년 12월 28일에 확인했어요.
 
@@ -394,4 +393,7 @@ node ../tools/build_player.js slides fastapi-job-queue-slides.html
 ---
 
 <!-- curriculum:nav -->
+
+[← 이전: FastAPI 17강 · Redis로 캐시와 요청 제한](../207-fastapi-redis) · [커리큘럼](../README.md) · [다음: FastAPI 19강 · 배포 준비 →](../209-fastapi-deploy-ready)
+
 <!-- /curriculum:nav -->
