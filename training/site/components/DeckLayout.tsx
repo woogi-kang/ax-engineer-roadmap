@@ -8,6 +8,10 @@ type Props = {
   pdf: string;
   title: string;
   slides: { n: number; title: string }[];
+  /** 제목 바로 아래의 탭 줄. 슬라이드도 탭 하나예요. */
+  tabs: React.ReactNode;
+  /** 슬라이드 아래에 접어 두는 발표자 노트 */
+  notes?: React.ReactNode;
   children: React.ReactNode;
 };
 
@@ -21,7 +25,7 @@ function showCoverTitle(frame: HTMLIFrameElement | null) {
   doc.head.appendChild(style);
 }
 
-export default function DeckLayout({ src, pdf, title, slides, children }: Props) {
+export default function DeckLayout({ src, pdf, title, slides, tabs, notes, children }: Props) {
   const frame = useRef<HTMLIFrameElement>(null);
   const menu = useRef<HTMLDetailsElement>(null);
   const pending = useRef<number | null>(null);
@@ -44,8 +48,12 @@ export default function DeckLayout({ src, pdf, title, slides, children }: Props)
     }
     setCurrent(n);
     if (menu.current) menu.current.open = false;
-    el.scrollIntoView({ block: "center" });
-    el.focus({ preventScroll: true });
+    // 슬라이드 탭이 닫혀 있으면 먼저 열어요. 덱은 탭이 처음 보일 때 받아요(loading="lazy").
+    window.dispatchEvent(new CustomEvent("chapter-tab", { detail: "slides" }));
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      el.scrollIntoView({ block: "center" });
+      el.focus({ preventScroll: true });
+    }));
   }, [slides.length, src]);
 
   useEffect(() => {
@@ -97,35 +105,39 @@ export default function DeckLayout({ src, pdf, title, slides, children }: Props)
     }}>
       {/* 플레이어의 "전체 화면(F)" 안내가 표지 제목을 가려서, 이미 본 것으로 적어 두고 아래에 단추를 둬요. */}
       <script dangerouslySetInnerHTML={{ __html: 'try{sessionStorage.setItem("slides-fs-tip","1")}catch(e){}' }} />
-      <div className="player slide-box" id="player">
-        <iframe ref={frame} src={src} title={title + " 슬라이드"} allow="fullscreen; clipboard-write" allowFullScreen
-          onLoad={e => {
-            showCoverTitle(e.currentTarget);
-            if (pending.current !== null) go(pending.current);
-          }} />
-      </div>
-      <div className="deck-actions">
-        <details className="slide-index" ref={menu} onToggle={e => {
-          if (!e.currentTarget.open) return;
-          const active = e.currentTarget.querySelector<HTMLElement>('a[aria-current="true"]');
-          if (active?.parentElement?.parentElement) active.parentElement.parentElement.scrollTop = active.offsetTop;
-        }}>
-          <summary>슬라이드 목차 <small>{current} / {slides.length}</small></summary>
-          <ol className="slides" aria-label="슬라이드 목차">
-            {slides.map(s => <li key={s.n}>
-              <a href={"#slide-" + s.n} data-n={s.n} aria-current={current === s.n || undefined}>
-                <span>{s.n}</span>{s.title}
-              </a>
-            </li>)}
-          </ol>
-        </details>
-        <button type="button" className="deck-full" title="키보드에서는 F" onClick={() => {
-          const el = frame.current;
-          if (el?.requestFullscreen) void el.requestFullscreen().then(() => el.contentWindow?.focus()).catch(() => window.open(src, "_blank", "noopener"));
-          else window.open(src, "_blank", "noopener");
-        }}><Maximize2 size={16} aria-hidden />크게 보기</button>
-        <a href={src} target="_blank" rel="noopener"><ExternalLink size={16} aria-hidden />새 창으로 보기</a>
-        <a href={pdf} target="_blank" rel="noopener"><Download size={16} aria-hidden />PDF 받기</a>
+      {tabs}
+      <div id="panel-slides" role="tabpanel" aria-labelledby="tab-slides" hidden>
+        <div className="player slide-box" id="player">
+          <iframe ref={frame} src={src} loading="lazy" title={title + " 슬라이드"} allow="fullscreen; clipboard-write" allowFullScreen
+            onLoad={e => {
+              showCoverTitle(e.currentTarget);
+              if (pending.current !== null) go(pending.current);
+            }} />
+        </div>
+        <div className="deck-actions">
+          <details className="slide-index" ref={menu} onToggle={e => {
+            if (!e.currentTarget.open) return;
+            const active = e.currentTarget.querySelector<HTMLElement>('a[aria-current="true"]');
+            if (active?.parentElement?.parentElement) active.parentElement.parentElement.scrollTop = active.offsetTop;
+          }}>
+            <summary>슬라이드 목차 <small>{current} / {slides.length}</small></summary>
+            <ol className="slides" aria-label="슬라이드 목차">
+              {slides.map(s => <li key={s.n}>
+                <a href={"#slide-" + s.n} data-n={s.n} aria-current={current === s.n || undefined}>
+                  <span>{s.n}</span>{s.title}
+                </a>
+              </li>)}
+            </ol>
+          </details>
+          <button type="button" className="deck-full" title="키보드에서는 F" onClick={() => {
+            const el = frame.current;
+            if (el?.requestFullscreen) void el.requestFullscreen().then(() => el.contentWindow?.focus()).catch(() => window.open(src, "_blank", "noopener"));
+            else window.open(src, "_blank", "noopener");
+          }}><Maximize2 size={16} aria-hidden />크게 보기</button>
+          <a href={src} target="_blank" rel="noopener"><ExternalLink size={16} aria-hidden />새 창으로 보기</a>
+          <a href={pdf} target="_blank" rel="noopener"><Download size={16} aria-hidden />PDF 받기</a>
+        </div>
+        {notes}
       </div>
       {children}
     </div>

@@ -1,0 +1,94 @@
+/* 강의 화면의 틀(components/ReadingFrame.tsx): 짙은 띠, 과목 목차, 글, 이 글의 차례 */
+html:has(.rd) { --top-h: 52px; }
+body:has(.rd) > .top { display: none; }
+body:has(.rd) .shell { padding-top: var(--top-h); }
+.main:has(.rd) { width: 100%; padding: 0; }
+
+/* 강의 띠 */
+.rd-bar { position: fixed; inset: 0 0 auto; z-index: 30; display: flex; align-items: center; gap: var(--sp-3); height: 52px; padding: 0 var(--sp-6) 0 var(--sp-3); background: var(--bar-bg); color: var(--bar-ink); }
+.rd-bar .side-tg { display: none; width: 40px; height: 40px; color: var(--bar-mute); }
+.rd-bar .side-tg:hover { background: var(--bar-btn); color: var(--bar-ink); }
+.rd-bar .side-tg svg { width: 20px; height: 20px; }
+.rd-home { display: flex; align-items: center; min-height: 44px; }
+.rd-home span { width: 36px; height: 24px; background: url("/brand/header-dark.svg") center / contain no-repeat; }
+.rd-crumb { flex: 1; min-width: 0; white-space: nowrap; display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-ui); color: var(--bar-mute); }
+.rd-crumb span { display: inline-flex; align-items: center; gap: var(--sp-2); flex: none; }
+.rd-crumb svg { width: 14px; height: 14px; }
+.rd-crumb a:hover { color: var(--bar-ink); }
+.rd-crumb b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--fw-semibold); color: var(--bar-ink); }
+.rd-go { display: flex; align-items: center; gap: var(--sp-2); flex: none; }
+.rd-go a { display: inline-flex; align-items: center; justify-content: center; height: 32px; padding: 0 var(--sp-3); border-radius: var(--r-s); background: var(--bar-btn); font-size: var(--fs-ui); font-weight: var(--fw-medium); white-space: nowrap; }
+.rd-go a:hover { background: var(--pri); color: var(--pri-ink); }
+.rd-go a svg { display: none; }
+.rd-search { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 0; border-radius: var(--r-s); background: none; color: var(--bar-ink); cursor: pointer; }
+.rd-search:hover { background: var(--bar-btn); }
+.rd-search svg { width: 20px; height: 20px; }
+.rd-bar :focus-visible { outline-color: var(--bar-ink); }
+
+/* 세 칸: 과목 목차, 글, 이 글의 차례 */
+.rd { display: grid; grid-template-columns: minmax(0, 1fr); }
+.rd-main { width: min(var(--w-text), 100% - 40px); margin-inline: auto; padding: var(--sp-6) 0 var(--sp-14); min-width: 0; }
+.rd-side, .rd-toc { display: none; }
+
+@media (min-width: 961px) {
+  .rd-bar .side-tg { display: inline-flex; }
+  :root:not([data-side="closed"]) .rd { grid-template-columns: var(--side-w) minmax(0, 1fr); }
+  :root:not([data-side="closed"]) .rd-side { display: block; }
+  .rd-main { padding-top: 44px; padding-bottom: var(--sp-20); }
+}
+@media (min-width: 1280px) {
+  .rd { grid-template-columns: minmax(0, 1fr) 240px; }
+  :root:not([data-side="closed"]) .rd { grid-template-columns: var(--side-w) minmax(0, 1fr) 240px; }
+  .rd-toc { display: block; }
+}
+
+/* 과목 목차 */
+.rd-side { position: sticky; top: var(--top-h); align-self: start; height: calc(100vh - var(--top-h)); height: calc(100dvh - var(--top-h)); overflow-y: auto; overscroll-behavior: contain; padding: var(--sp-6) var(--sp-4) var(--sp-10); border-right: 1px solid var(--line); font-size: var(--fs-ui); }
+.rd-course { display: flex; align-items: center; gap: 10px; padding: 0 var(--sp-3); margin-bottom: var(--sp-4); }
+.rd-course b { flex: 1; min-width: 0; font-size: var(--fs-h3); font-weight: var(--fw-bold); line-height: 1.4; }
+.rd-side small { flex: none; font-size: var(--fs-ui); font-weight: var(--fw-regular); color: var(--mute); font-variant-numeric: tabular-nums; }
+.rd-side ul { list-style: none; margin: 0; padding: 0; }
+.rd-side li a { display: block; padding: 9px var(--sp-3); border-radius: var(--r-m); line-height: 1.5; color: var(--sub); }
+.rd-side li a:hover { background: var(--hover); }
+.rd-side li a[aria-current] { background: var(--ac-s); color: var(--ac); font-weight: var(--fw-semibold); }
+.rd-side summary, .rd-project { display: flex; align-items: center; gap: var(--sp-2); min-height: 44px; padding: 0 var(--sp-2) 0 var(--sp-3); border-radius: var(--r-m); font-weight: var(--fw-semibold); cursor: pointer; }
+.rd-side summary:hover, .rd-project:hover { background: var(--hover); }
+.rd-side summary span { flex: 1; min-width: 0; line-height: 1.4; }
+.rd-side summary svg, .rd-project svg { width: 16px; height: 16px; flex: none; color: var(--mute); }
+.rd-side summary svg { transform: rotate(-90deg); transition: transform var(--t-fast); }
+.rd-side details[open] > summary svg { transform: none; }
+.rd-project { justify-content: space-between; }
+
+/* 이 글의 차례 */
+.rd-toc nav { position: sticky; top: calc(var(--top-h) + 48px); max-height: calc(100vh - var(--top-h) - 80px); overflow-y: auto; display: grid; padding: 0 var(--sp-6) var(--sp-6) 0; font-size: var(--fs-ui); line-height: 1.5; }
+.rd-toc { padding-top: 48px; }
+.rd-toc b { margin-bottom: var(--sp-2); font-weight: var(--fw-semibold); }
+.rd-toc a { padding: 6px 0; color: var(--mute); }
+.rd-toc a.sub { padding-left: var(--sp-3); }
+.rd-toc a:hover { color: var(--ink); }
+.rd-toc a[aria-current] { color: var(--ac); font-weight: var(--fw-semibold); }
+
+/* 강의 제목 */
+.rd-head { --mark-size: 48px; display: flex; align-items: flex-start; gap: var(--sp-4); margin-bottom: var(--sp-4); }
+.rd-head > div { min-width: 0; flex: 1; }
+.rd-head h1 { display: inline; margin-right: var(--sp-3); }
+.lv { font-size: var(--fs-ui); font-weight: var(--fw-bold); color: var(--ac); white-space: nowrap; }
+.lv[data-lv="입문"] { color: var(--ok); }
+.lv[data-lv="응용"] { color: var(--warn); }
+
+@media (max-width: 960px) {
+  /* 휴대폰에서는 화살표 대신 다음 강의만 둬요. 이전 강의는 글 끝에 있어요. */
+  .rd-bar { gap: var(--sp-2); padding: 0 var(--sp-2) 0 var(--sp-4); }
+  .rd-crumb span { display: none; }
+  .rd-go { gap: 0; }
+  .rd-go a { height: 44px; min-width: 44px; padding: 0; background: none; }
+  .rd-go a:hover { background: none; color: var(--bar-mute); }
+  .rd-go a:has(.lucide-arrow-left) { display: none; }
+  .rd-go a svg { display: block; width: 20px; height: 20px; }
+  .rd-go a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .rd-search { width: 44px; height: 44px; }
+  .rd-head { --mark-size: 36px; gap: var(--sp-3); }
+}
+@media (max-width: 720px) {
+  .rd-bar { position: absolute; }
+}

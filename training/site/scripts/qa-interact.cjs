@@ -42,8 +42,12 @@ async function walk(p, w, errs) {
 
   // 1. 찾기
   await open(BASE + "/");
-  ok(w, "학습 메뉴", await p.locator(".tn a:visible").count() === 6);
-  await p.click('.tn a[href="/cases/"]');
+  // 넓은 화면은 머리글에, 좁은 화면은 메뉴 단추 안에 같은 메뉴가 있어요.
+  const phone = w <= 960;
+  const menu = phone ? ".mm-main" : ".tn";
+  if (phone) await p.click(".mm-open");
+  ok(w, "학습 메뉴", await p.locator(menu + " a:visible").count() === 6);
+  await p.click(menu + ' a[href="/cases/"]');
   await p.waitForURL(BASE + "/cases/");
   ok(w, "사례·자료 열기", await p.locator('main a[href^="/ax/projects/"]').count() >= 3);
   await p.click(".brand");
@@ -155,12 +159,13 @@ async function walk(p, w, errs) {
   await p.waitForURL(BASE + dest);
   ok(w, "실무 템플릿 열기", await p.locator("main h1").isVisible());
 
-  // 3. 슬라이드는 처음부터 보여요. 목차와 교안에서 고른 쪽은 덱 내부 주소로 확인해요.
+  // 3. 강의가 먼저 보이고 슬라이드는 탭 안에 있어요. 목차와 교안에서 고른 쪽은 덱 내부 주소로 확인해요.
   await open(BASE + "/chapters/36-sql-basics/");
+  ok(w, "강의 탭부터 보임", await p.locator("#lesson").isVisible() && !(await p.locator("#player").isVisible()));
+  await p.click("#tab-slides");
   const sheet = p.frameLocator("#player iframe");
   const sections = await sheet.locator("section").count();
-  const beforeLesson = await p.evaluate(() => document.querySelector("#player").getBoundingClientRect().bottom <= document.querySelector("#lesson").getBoundingClientRect().top);
-  ok(w, "교안 위에 슬라이드 표시", beforeLesson && sections > 10 && sections === await p.locator(".slide-index [data-n]").count(), `${sections}장`);
+  ok(w, "탭을 누르면 슬라이드 표시", await p.locator("#player").isVisible() && sections > 10 && sections === await p.locator(".slide-index [data-n]").count(), `${sections}장`);
   ok(w, "플레이어: 덱 첫 화면에 옛 과정 이름이 없어요", !(await sheet.locator("body").innerText()).includes("K" + "ANT"));
   const checkPage = async (button, page, label) => {
     await button.click();
@@ -182,9 +187,9 @@ async function walk(p, w, errs) {
     await openTab(id);
     if ((await shown()).join() !== id || await p.getAttribute("#tab-" + id, "aria-selected") !== "true") wrongTab.push(id);
   }
-  ok(w, "탭을 누르면 그 내용만 보임", tabs.join() === "lesson,interactive,steps,practice,quiz,ref" && !wrongTab.length, `${tabs.length}개 ${wrongTab.join(", ")}`);
+  ok(w, "탭을 누르면 그 내용만 보임", tabs.join() === "lesson,slides,interactive,steps,practice,quiz,ref" && !wrongTab.length, `${tabs.length}개 ${wrongTab.join(", ")}`);
   await p.click(".lesson-tab-all");
-  ok(w, "전체 펼치기", (await shown()).join() === tabs.join(), `${(await shown()).length}개`);
+  ok(w, "전체 펼치기", (await shown()).sort().join() === [...tabs].sort().join(), `${(await shown()).length}개`);
   await open(BASE + "/chapters/36-sql-basics/#quiz");
   ok(w, "주소로 확인 문제 탭 열기", (await shown()).join() === "quiz");
   await openTab("interactive");
@@ -311,12 +316,12 @@ async function walk(p, w, errs) {
 
   // 6. 테마
   await open(BASE + "/");
-  await p.click('button[aria-label*="어두운"]');
+  await p.click('.ft button[aria-label*="어두운"]');
   await p.waitForTimeout(150);
   ok(w, "테마: 어두운 화면으로", (await p.evaluate(() => document.documentElement.dataset.theme)) === "dark");
   await p.reload();
   await idle();
   ok(w, "테마: 새로 열어도 남아요", (await p.evaluate(() => document.documentElement.dataset.theme)) === "dark");
-  await p.click('button[aria-label*="밝은"]');
+  await p.click('.ft button[aria-label*="밝은"]');
   ok(w, "화면 오류 없음", errs.length === 0, errs.slice(0, 2).join(" / "));
 }

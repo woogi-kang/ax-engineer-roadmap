@@ -1,4 +1,5 @@
-/* 강의 화면(/chapters/, /extras/): 슬라이드 → 바로가기 줄 → 교안 → 실습 파일 → 코드 실습 → 확인 문제 → 이어서 볼 것.
+/* 강의 화면(/chapters/, /extras/)의 탭 안쪽: 강의, 슬라이드, 직접 해 보기, 실습, 바로 쳐 보기, 확인 문제, 찾아보기.
+   틀(띠, 과목 목차, 차례)은 reading-frame.css, 탭 줄은 chapter-tabs.css에 있어요.
    값은 tokens.css 이름만 써요. 글로 읽는 부분은 같은 폭(--w-text)과 같은 왼쪽 선에 맞춰요. */
 .chapter-reading { min-width: 0; overflow-wrap: anywhere; }
 .chapter-reading > :is(#panel-lesson, #panel-steps, #panel-ref, .notes, .lesson-related) { max-width: var(--w-text); }
@@ -6,7 +7,7 @@
 /* 슬라이드 아래 한 줄: 왼쪽 슬라이드 목차, 오른쪽 새 창·PDF 링크 */
 .chapter-reading .deck-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 0 var(--sp-5); padding-block: var(--sp-1); }
 .chapter-reading .deck-actions > :is(a, .deck-full),
-.chapter-reading .slide-index summary { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 44px; font-size: var(--fs-ui); font-weight: var(--fw-semibold); }
+.chapter-reading .slide-index summary { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 44px; font-size: var(--fs-ui); font-weight: var(--fw-semibold); white-space: nowrap; }
 .chapter-reading .deck-full { border: 0; padding-inline: 0; background: none; cursor: pointer; }
 .chapter-reading .deck-actions > :is(a, .deck-full) { color: var(--sub); }
 .chapter-reading .deck-actions > :is(a, .deck-full):hover { color: var(--ac); }
@@ -28,10 +29,26 @@
 .chapter-reading [role="tabpanel"][hidden] { display: none; }
 
 /* 교안 본문 */
-.lesson .prose { margin-top: var(--sp-6); font-size: var(--fs-body); line-height: var(--lh-body); }
+.lesson .prose { margin-top: var(--sp-6); font-size: var(--fs-read); line-height: var(--lh-read); color: var(--sub); }
+.lesson .prose :is(h2, h3, h4, strong, b, th) { color: var(--ink); }
+.lesson .prose p { margin: 0 0 var(--sp-4); }
+.lesson .prose li { margin: 6px 0; }
+.lesson .prose .table-wrap { margin: var(--sp-4) 0 var(--sp-6); }
+.lesson .prose .table-wrap td { color: var(--sub); line-height: 1.55; }
+/* 접어 둔 학습 목표와 준비 */
+.lesson-intro { margin-top: var(--sp-5); border-radius: var(--r-l); background: var(--surface-subtle); }
+.lesson-intro > summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 var(--sp-5); font-weight: var(--fw-semibold); cursor: pointer; }
+.lesson-intro > summary svg { width: 18px; height: 18px; color: var(--mute); transition: transform var(--t-fast); }
+.lesson-intro[open] > summary svg { transform: rotate(90deg); }
+.lesson-intro > .prose { margin: 0; padding: 0 var(--sp-5) var(--sp-4); font-size: var(--fs-body); line-height: var(--lh-body); }
+.lesson-intro > .prose h2 { margin-top: var(--sp-5); font-size: var(--fs-h3); }
+.lesson-intro .prose .table-wrap { background: var(--card); }
+.lesson .prose .lesson-hide { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
 .lesson .prose blockquote { border-radius: 0; border-left: 3px solid var(--line2); margin-inline: 0; padding: 0 0 0 var(--sp-4); }
-.lesson .prose h2 { font-size: var(--fs-h2); margin-top: var(--sp-10); }
-.lesson .prose h3 { font-size: var(--fs-h3); margin-top: var(--sp-6); }
+.lesson .prose h2 { font-size: var(--fs-h2); margin: var(--sp-14) 0 var(--sp-3); }
+.lesson .prose h3 { font-size: var(--fs-h2); font-weight: var(--fw-bold); line-height: 1.4; margin: 48px 0 var(--sp-3); }
+.lesson .prose .lesson-hide + h3 { margin-top: var(--sp-8); }
+@media (max-width: 720px) { .lesson .prose h3 { margin-top: 40px; } }
 .lesson .prose .table-wrap { max-width: 100%; }
 .lesson .prose td { min-width: 4.5em; }
 .lesson .slide-ranges td:nth-child(2) { white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -39,7 +56,7 @@
 .lesson .prose td a { color: var(--ac); text-decoration: underline; text-underline-offset: 3px; }
 .lesson .slide-ranges a { display: inline-block; min-width: 42px; padding-block: 6px; margin-block: -6px; }
 /* 바로가기 줄이 위에 붙어 있어서 그만큼 띄워서 멈춰요. */
-.chapter-reading :is(#lesson, #interactive, #materials, #practice, #quiz, .prose h2) { scroll-margin-top: calc(var(--top-h) + var(--sp-14)); }
+.chapter-reading :is(#lesson, #player, #interactive, #materials, #practice, #quiz, .prose h2, .prose h3) { scroll-margin-top: calc(var(--top-h) + var(--sp-14)); }
 
 /* 실습 파일: 이름만 늘어놓고, 여는 것과 받는 것을 아이콘 하나로 구분해요. */
 .lesson-files { margin-top: var(--sp-5); }
@@ -53,7 +70,7 @@
 .lesson-files summary { font-size: var(--fs-ui); }
 
 /* 발표자 노트: 접어 둔 절 하나 */
-.chapter-reading .notes { margin-top: var(--sp-6); background: var(--card); border: 1px solid var(--line); border-radius: var(--r-l); padding: var(--sp-1) var(--sp-5); box-shadow: var(--shadow-xs); }
+.chapter-reading .notes { margin-top: var(--sp-6); background: var(--card); border: 1px solid var(--line); border-radius: var(--r-l); padding: var(--sp-1) var(--sp-5); }
 .chapter-reading .notes summary { font-size: var(--fs-body); }
 .chapter-reading .notes li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: var(--sp-2); align-items: baseline; padding-block: var(--sp-2); }
 .chapter-reading .notes li + li { border-top: 1px solid var(--line); }
@@ -91,8 +108,9 @@
 .chapter-reading :is(#panel-interactive, #panel-steps, #panel-practice, #panel-quiz, #panel-ref) { margin-top: var(--sp-6); }
 .chapter-reading [role="tabpanel"]:not([hidden]) ~ [role="tabpanel"]:not([hidden]) { margin-top: var(--sp-10); padding-top: var(--sp-6); border-top: 1px solid var(--line); }
 .lesson-steps > .prose:first-child, .lesson-steps > .prose:first-child h2, .lesson-ref .prose > h2:first-child { margin-top: 0; }
-.lesson-ref { border-top: 1px solid var(--line); padding-top: var(--sp-6); }
-.ref-k { margin: 0; font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--mute); letter-spacing: 0.04em; }
+/* 탭 이름이 곧 제목이라, 하나씩 볼 때는 탭과 이름이 같은 큰 제목을 숨겨요. 전체를 펼치면 보여요. */
+.chapter-reading:not([data-all]) :is(#panel-practice .practice > .sh, #panel-quiz .quiz > .sh, .lesson-steps > .prose:first-child > h2:first-child) { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+.chapter-reading [role="tabpanel"] > .sec { margin-top: 0; }
 .lesson-ref .prose { margin-top: var(--sp-2); }
 
 @media (max-width: 720px) { .lesson .lesson-reference td[data-label]:first-child::before { display: none; } }

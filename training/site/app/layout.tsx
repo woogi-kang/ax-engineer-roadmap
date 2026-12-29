@@ -8,8 +8,7 @@ import "./navigation.css";
 import JumpMenu from "@/components/JumpMenu";
 import SideNav from "@/components/SideNav";
 import TopMenu from "@/components/TopMenu";
-import ThemeToggle from "@/components/ThemeToggle";
-import GitHubStars from "@/components/GitHubStars";
+import MobileMenu from "@/components/MobileMenu";
 import SideToggle from "@/components/SideToggle";
 import MermaidRenderer from "@/components/MermaidRenderer";
 import SearchDialog from "@/components/SearchDialog";
@@ -86,12 +85,12 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f8fa" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0f19" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#1b2536" },
   ],
 };
 
-// 처음에는 밝은 화면이에요. 오른쪽 위 버튼으로 고른 화면은 이 브라우저에 남겨 둬요.
+// 처음에는 밝은 화면이에요. 바닥글이나 메뉴에서 고른 화면은 이 브라우저에 남겨 둬요.
 const boot = `try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t==='dark'?'dark':'light'}catch(e){}try{if(localStorage.getItem('side-closed')==='1')document.documentElement.dataset.side='closed'}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -108,20 +107,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="top">
           <Link className="brand" href="/" aria-label={`${NAME} 홈`}>
             <span className="mk" aria-hidden="true" />
-            <b>풀스택 AI/AX <span>엔지니어</span></b>
+            <b><span className="brand-long">AI/AX 엔지니어 </span>로드맵</b>
           </Link>
           <nav className="tn" aria-label="학습 메뉴">
             <TopMenu />
           </nav>
           <div className="top-tools">
+            <SideToggle />
             <button className="icon-btn sf" type="button" data-search aria-label="찾기" title="찾기 (/)">
               <Search aria-hidden="true" />
-              <span className="sf-label">검색</span>
-              <kbd className="sf-kbd" aria-hidden="true">/</kbd>
             </button>
-            <GitHubStars />
-            <ThemeToggle />
-            <SideToggle />
+            <MobileMenu />
           </div>
         </header>
         <div className="shell">

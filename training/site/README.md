@@ -76,12 +76,12 @@ npm run qa:click # 찾기, 거르기, 플레이어, 탭, 실습 칸, 확인 문�
 
 | 폴더 | 내용 |
 | --- | --- |
-| `app/layout.tsx` | 상단 메뉴, 검색, 테마 전환, 목차, 바닥글 |
+| `app/layout.tsx` | 상단 메뉴, 검색, 휴대폰 메뉴, 목차, 바닥글(테마 전환과 GitHub 링크) |
 | `app/navigation.css` | 화면 너비에 따른 메뉴와 강의 목차 배치 |
 | `app/tokens.css` | 색 토큰. 밝은 화면과 어두운 화면(`[data-theme="dark"]`) 두 벌 |
 | `app/globals.css` | 여러 화면이 같이 쓰는 모양(타일, 표지 카드, 펼쳐 보기, 거르기 버튼, 찾기 창) |
 | `components/ui.tsx` | `Ic`(lucide 아이콘 이름으로), `Ict`(아이콘 칸), `Logo`, `Cover`, `More`(펼쳐 보기), `Crumb`, `PageHead`, `SecHead`, `Diff` |
-| `components/` | `Lesson`(교안 절, `lib/lesson.ts`가 명령 카드, 문제 해결 카드, 코드 복사 버튼을 만들어요), `SideNav`, `SearchDialog`, `FilterChips`(거르기), `DeckLayout`(슬라이드와 목차), `ChapterBody`(스크롤 교안과 실습), `LecCard`, `LibTiles` |
+| `components/` | `Lesson`(교안 절, `lib/lesson.ts`가 명령 카드, 문제 해결 카드, 코드 복사 버튼을 만들어요), `ReadingFrame`(강의 화면의 띠, 과목 목차, 제목, 이전·다음), `LessonToc`(이 글의 차례), `MobileMenu`, `SideNav`(미니 프로젝트 화면의 목차), `SearchDialog`, `FilterChips`(거르기), `DeckLayout`(슬라이드와 목차), `ChapterBody`(강의 탭), `LecCard`, `LibTiles` |
 | `lib/` | `content.ts`(강의), `roadmap.ts`(로드맵 레포), `links.ts`, `chapter.ts`, `markdown.ts`, `search.ts`, `site.ts`(이름, 메뉴, 아이콘), `logos.ts` |
 | `scripts/` | `copy-assets.mjs`, `copy-engines.mjs`, `check-build.mjs`, `practice-check.mjs`, `shoot-covers.mjs`, `shoot-parts.mjs`, `project-figures/`(미니 프로젝트 그림), `check-markdown.mjs`, `qa.cjs`, `practice/`(실습 칸 데이터 만들기) |
 | `engines/` | 실습 칸 엔진 코드(파이썬 Pyodide, SQL PGlite, psql 화면 모양). 브라우저 워커와 `scripts/practice-check.mjs`가 같이 써요. `scripts/copy-engines.mjs`가 빌드 전에 `public/engines/`로 복사해요 |
@@ -96,12 +96,12 @@ npm run qa:click # 찾기, 거르기, 플레이어, 탭, 실습 칸, 확인 문�
 - 작업 브랜치를 최신 main과 동기화한 뒤 변경 사항을 확인해요.
 - 아이콘은 뜻이 있는 자리(단계, 기술 영역, 자료 묶음, 업무 분야)에만 써요. 색은 강조 파랑과 도구 로고 고유색만 써요.
 - 숫자와 사례는 저장소에 있는 값만 써요. 지어낸 숫자, 점검 질문, 출력은 넣지 않아요. 사이트에는 옛 과정 이름을 쓰지 않아요.
-- `components/ChapterBody.tsx`는 슬라이드와 교안을 먼저 보여 줘요. 실습 파일과 예측 문제는 본문에서 열고, 코드 실습과 확인 문제는 데이터가 있는 강의에서 본문 아래에 표시해요.
+- `components/ChapterBody.tsx`는 교안을 먼저 보여 주고 슬라이드, 직접 해 보기, 실습, 확인 문제는 탭으로 나눠요. 바로 쳐 보기와 확인 문제 탭은 데이터가 있는 강의에만 나와요.
 - 올리기 전에 `npm run build`와 `npm run qa`가 문제 0건으로 끝나는지 보고, 고친 화면은 1440과 390 폭 스크린샷을 직접 열어 봐요(밝은 화면, 어두운 화면 모두).
 
 ## 확인 문제
 
-챕터 화면의 "확인 문제"는 챕터 폴더의 `quiz.json`에서 와요(`components/quiz/`). 파트마다 2~3문제를 두고, 틀리면 "다시 보기" 버튼이 위 슬라이드를 그 내용이 있는 쪽으로 열어요(`deck-go`). 고른 답은 화면에만 있고 저장하지 않아요.
+챕터 화면의 "확인 문제"는 챕터 폴더의 `quiz.json`에서 와요(`components/quiz/`). 파트마다 2~3문제를 두고, 틀리면 "다시 보기" 버튼이 슬라이드 탭을 그 내용이 있는 쪽으로 열어요(`deck-go`). 고른 답은 화면에만 있고 저장하지 않아요.
 
 ```json
 {

@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { getChapter, load } from "@/lib/content";
 import { chapterLogos } from "@/lib/logos";
 import { renderInline, plainInline } from "@/lib/inline";
 import { MetadataPlaces } from "@/components/StudyFigures";
-import { PageHead, coverSrc } from "@/components/ui";
+import { coverSrc } from "@/components/ui";
+import ReadingFrame, { LessonHead, LessonPager, type ReadingLink } from "@/components/ReadingFrame";
 import ChapterBody from "@/components/ChapterBody";
 import JsonLd from "@/components/JsonLd";
 import TechnologyMark from "@/components/TechnologyMark";
 import { breadcrumbJsonLd, learningResourceJsonLd, pageMeta } from "@/lib/seo";
-import "./chapter.css";
 
 type Params = { params: Promise<{ dir: string }> };
 export const dynamicParams = false;
@@ -38,8 +37,30 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function ChapterPage({ params }: Params) {
   const c = getChapter((await params).dir);
+  const stage = load().stages[c.stageNo - 1];
+  const list = `/lectures/#stage-${c.stageNo}`;
+  // 과목 마지막 강의의 다음과 첫 강의의 이전은 미니 프로젝트예요.
+  const prev: ReadingLink | undefined = c.prevProject
+    ? { href: `/lectures/projects/${c.prevProject.dir}/`, title: `미니 프로젝트: ${c.prevProject.title}` }
+    : c.prev ? { href: `/chapters/${c.prev.dir}/`, title: c.prev.title } : undefined;
+  const next: ReadingLink | undefined = c.nextProject
+    ? { href: `/lectures/projects/${c.nextProject.dir}/`, title: `미니 프로젝트: ${c.nextProject.title}` }
+    : c.next ? { href: `/chapters/${c.next.dir}/`, title: c.next.title } : undefined;
   return (
-    <>
+    <ReadingFrame
+      here={`/chapters/${c.dir}/`}
+      short={`${c.seq}강 ${c.title}`}
+      crumb={[{ href: "/lectures/", title: "개발 기초" }, { href: list, title: c.stageTitle }]}
+      list={list}
+      prev={prev}
+      next={next}
+      course={{
+        title: stage.title,
+        logo: stage.logo,
+        groups: stage.groups.map((g) => ({ title: g.title, items: g.chapters.map((x) => ({ href: `/chapters/${x.dir}/`, title: x.title })) })),
+        project: stage.project ? { href: `/lectures/projects/${stage.project.dir}/`, title: stage.project.title } : undefined,
+      }}
+    >
       <JsonLd
         data={[
           breadcrumbJsonLd([
@@ -61,35 +82,15 @@ export default async function ChapterPage({ params }: Params) {
           }),
         ]}
       />
-      <PageHead
-        crumb={[["개발 기초", "/lectures/"], [c.stageTitle, `/lectures/#stage-${c.stageNo}`], [c.groupTitle]]}
+      <LessonHead
         icon={<TechnologyMark tools={chapterLogos(c.no, c.track, c.dir)} />}
-        eyebrow={`${c.label} · ${c.level}`}
         title={c.title}
+        level={c.level}
         lede={<span dangerouslySetInnerHTML={{ __html: renderInline(c.goal) }} />}
       />
       {c.dir === "101-next-metadata" && <MetadataPlaces />}
       <ChapterBody chapter={c} />
-      <nav className="pn chapter-pager" aria-label="이전, 다음 강의">
-        {c.prevProject ? (
-          <Link href={`/lectures/projects/${c.prevProject.dir}/`}>
-            <span><small>이전</small><b>{c.prevProject.stageTitle} 미니 프로젝트 · {c.prevProject.title}</b></span>
-          </Link>
-        ) : c.prev ? (
-          <Link href={`/chapters/${c.prev.dir}/`}>
-            <span><small>이전</small><b>{c.prev.label} · {c.prev.title}</b></span>
-          </Link>
-        ) : <span className="empty" />}
-        {c.nextProject ? (
-          <Link className="r" href={`/lectures/projects/${c.nextProject.dir}/`}>
-            <span><small>다음</small><b>{c.nextProject.stageTitle} 미니 프로젝트 · {c.nextProject.title}</b></span>
-          </Link>
-        ) : c.next && (
-          <Link className="r" href={`/chapters/${c.next.dir}/`}>
-            <span><small>다음</small><b>{c.next.label} · {c.next.title}</b></span>
-          </Link>
-        )}
-      </nav>
-    </>
+      <LessonPager prev={prev} next={next} />
+    </ReadingFrame>
   );
 }

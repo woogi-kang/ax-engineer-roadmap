@@ -9,10 +9,13 @@ export type ChapterTab = {
   label: string;
   hash: string;
   count?: number;
+  /** 개수 뒤에 붙는 말(예: 쪽) */
+  unit?: string;
   matchHashes: string[];
 };
 
-/** 슬라이드 아래 탭 버튼별로 수업 영역(#panel-*)을 전환해 보여 줘요.
+/** 강의 제목 아래 탭 버튼별로 수업 영역(#panel-*)을 전환해 보여 줘요.
+ *  다른 조각이 "chapter-tab" 이벤트로 탭 이름을 보내면 그 탭을 열어요(예: 확인 문제에서 슬라이드 쪽으로 갈 때).
  *  해시(#practice, #quiz 등)로 들어오거나 본문 앵커를 누르면 해당 탭이 자동으로 열려요. */
 export default function ChapterTabs({ tabs }: { tabs: ChapterTab[] }) {
   const [active, setActive] = useState(tabs[0]?.id ?? "lesson");
@@ -54,7 +57,18 @@ export default function ChapterTabs({ tabs }: { tabs: ChapterTab[] }) {
       if (!el) continue;
       el.hidden = !showAll && tab.id !== active;
     }
+    document.querySelector(".chapter-reading")?.toggleAttribute("data-all", showAll);
+    window.dispatchEvent(new Event("chapter-tab-shown"));
   }, [active, showAll, tabs]);
+
+  useEffect(() => {
+    const open = (event: Event) => {
+      const id = (event as CustomEvent<string>).detail;
+      if (tabs.some((t) => t.id === id)) setActive(id);
+    };
+    window.addEventListener("chapter-tab", open);
+    return () => window.removeEventListener("chapter-tab", open);
+  }, [tabs]);
 
   const select = (tab: ChapterTab) => {
     setShowAll(false);
@@ -88,7 +102,7 @@ export default function ChapterTabs({ tabs }: { tabs: ChapterTab[] }) {
             onClick={() => select(tab)}
           >
             <span>{tab.label}</span>
-            {typeof tab.count === "number" && <small className="lesson-tab-n">{tab.count}</small>}
+            {typeof tab.count === "number" && <small className="lesson-tab-n">{tab.count}{tab.unit}</small>}
           </button>
         );
       })}

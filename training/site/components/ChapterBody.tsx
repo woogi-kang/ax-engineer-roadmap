@@ -73,10 +73,15 @@ function splitLesson(html: string) {
   }
   const s = steps.join("");
   const cut = s.indexOf("</h2>");
-  return { concept: concept.join(""), stepsHead: cut === -1 ? "" : s.slice(0, cut + 5), steps: cut === -1 ? s : s.slice(cut + 5), ref: ref.join("") };
+  // "핵심 개념" 앞에 있는 학습 목표와 준비는 접어 두고, 개념부터 읽게 해요.
+  const all = concept.join("");
+  const start = all.indexOf('<h2 id="핵심-개념"');
+  const intro = start > 0 ? all.slice(0, start) : "";
+  const core = (start > 0 ? all.slice(start) : all).replace('<h2 id="핵심-개념"', '<h2 class="lesson-hide" id="핵심-개념"');
+  return { intro, core, stepsHead: cut === -1 ? "" : s.slice(0, cut + 5), steps: cut === -1 ? s : s.slice(cut + 5), ref: ref.join("") };
 }
 
-/** 슬라이드 아래는 배우는 순서예요. 개념 → 직접 해 보기 → 실습(파일, 따라 하기, 바로 쳐 보기) → 확인 문제 → 찾아보기. */
+/** 탭은 배우는 순서예요. 강의 → 슬라이드 → 직접 해 보기 → 실습(파일, 따라 하기, 바로 쳐 보기) → 확인 문제 → 찾아보기. */
 export default async function ChapterBody({
   chapter,
   related,
@@ -103,33 +108,58 @@ export default async function ChapterBody({
   const quizCount = quizData?.parts.reduce((sum, part) => sum + part.questions.length, 0) ?? 0;
   const quiz = quizCount > 0;
   const interactive = hasExperiment(dir);
-  const { concept, stepsHead, steps, ref } = splitLesson(html);
-  const at = inset ? concept.indexOf(`id="${inset.after}"`) : -1;
-  const split = at < 0 ? 0 : concept.indexOf("</h3>", at) + 5;
+  const { intro, core, stepsHead, steps, ref } = splitLesson(html);
+  const at = inset ? core.indexOf(`id="${inset.after}"`) : -1;
+  const split = at < 0 ? 0 : core.indexOf("</h3>", at) + 5;
   const hasSteps = !!(stepsHead || steps);
   const refFirst = /^<h2 id="([^"]+)"/.exec(ref)?.[1];
   const tabs: ChapterTab[] = [
-    { id: "lesson", label: "개념", hash: "lesson", matchHashes: ["lesson", "overview"] },
+    { id: "lesson", label: "강의", hash: "lesson", matchHashes: ["lesson", "overview"] },
+    { id: "slides", label: "슬라이드", hash: "player", count: slides.length, unit: "쪽", matchHashes: ["player"] },
     ...(interactive ? [{ id: "interactive", label: "직접 해 보기", hash: "interactive", matchHashes: ["interactive"] }] : []),
     ...(hasSteps || !!files.length ? [{ id: "steps", label: "실습", hash: hasSteps ? "실습" : "materials", matchHashes: ["실습", "materials"] }] : []),
-    ...(practice ? [{ id: "practice", label: "바로 쳐 보기", hash: "practice", count: practiceCount, matchHashes: ["practice"] }] : []),
+    ...(practice ? [{ id: "practice", label: "바로 쳐 보기", hash: "practice", matchHashes: ["practice"] }] : []),
     ...(quiz ? [{ id: "quiz", label: "확인 문제", hash: "quiz", count: quizCount, matchHashes: ["quiz"] }] : []),
     ...(refFirst ? [{ id: "ref", label: "찾아보기", hash: refFirst, matchHashes: [refFirst, "명령어-요약", "단축키-요약", "문제-해결"] }] : []),
   ];
+  const notes = withNotes.length > 0 && (
+    <details className="notes">
+      <summary>
+        발표자 노트<small>{withNotes.length}장</small>
+      </summary>
+      <ol>
+        {withNotes.map((s) => (
+          <li key={s.n}>
+            <a className="s" aria-label={`슬라이드 ${s.n}쪽 보기`} href={`#slide-${s.n}`}>{s.n}</a>
+            <div>
+              <b>{s.title}</b>
+              <p>{s.note}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </details>
+  );
   return (
     <DeckLayout key={dir} title={title} slides={slides.map(({n, title}) => ({n, title}))}
-      src={deckUrl(chapter.dir, file, extra)} pdf={pdfUrl(chapter.dir, file, extra)}>
-      <ChapterTabs tabs={tabs} />
+      src={deckUrl(chapter.dir, file, extra)} pdf={pdfUrl(chapter.dir, file, extra)}
+      tabs={<ChapterTabs tabs={tabs} />} notes={notes}>
       <div id="panel-lesson" role="tabpanel" aria-labelledby="tab-lesson">
-        <article id="lesson" aria-label="개념" className="lesson">
+        <article id="lesson" aria-label="강의" className="lesson">
+          {intro && (
+            <details className="lesson-intro">
+              <summary>학습 목표와 준비<ChevronRight aria-hidden /></summary>
+              <div className="prose" dangerouslySetInnerHTML={{ __html: intro }} />
+            </details>
+          )}
           {split > 0 ? (
             <>
-              <div id="overview" className="prose" dangerouslySetInnerHTML={{ __html: concept.slice(0, split) }} />
+              <div id="overview" className="prose" dangerouslySetInnerHTML={{ __html: core.slice(0, split) }} />
               {inset!.node}
-              <div className="prose" dangerouslySetInnerHTML={{ __html: concept.slice(split) }} />
+              <div className="prose" dangerouslySetInnerHTML={{ __html: core.slice(split) }} />
             </>
           ) : (
-            <div id="overview" className="prose" dangerouslySetInnerHTML={{ __html: concept }} />
+            <div id="overview" className="prose" dangerouslySetInnerHTML={{ __html: core }} />
           )}
         </article>
       </div>
@@ -148,30 +178,11 @@ export default async function ChapterBody({
       {ref && (
         <div id="panel-ref" role="tabpanel" aria-labelledby="tab-ref" hidden>
           <section aria-label="찾아보기" className="lesson lesson-ref">
-            <p className="ref-k">찾아보기</p>
             <div className="prose" dangerouslySetInnerHTML={{ __html: ref }} />
           </section>
         </div>
       )}
       <LessonTools />
-      {withNotes.length > 0 && (
-        <details className="sec notes">
-          <summary>
-            발표자 노트<small>{withNotes.length}장</small>
-          </summary>
-          <ol>
-            {withNotes.map((s) => (
-              <li key={s.n}>
-                <a className="s" aria-label={`슬라이드 ${s.n}쪽 보기`} href={`#slide-${s.n}`}>{s.n}</a>
-                <div>
-                  <b>{s.title}</b>
-                  <p>{s.note}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </details>
-      )}
       {(!!related?.length || topics.length > 0 || applied.length > 0) && (
         <nav className="sec lesson-related" aria-labelledby="related-h">
           <h2 id="related-h">이어서 볼 것</h2>
