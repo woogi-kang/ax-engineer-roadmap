@@ -2,7 +2,8 @@
 import { useEffect, useState } from "react";
 
 type Item = { id: string; text: string; sub: boolean };
-const SHOWN = ".chapter-reading [role='tabpanel']:not([hidden])";
+// 개발 기초는 열린 탭의 제목을, 탭이 없는 AX 강의(.ax-lesson)는 큰 제목만 모아요
+const HEADS = ".chapter-reading [role='tabpanel']:not([hidden]) :is(h2, h3)[id], .ax-lesson h2[id]";
 
 /** 실습 제목은 번호 칸(.step-n)과 글이 붙어 있어서 "1. 제목"으로 떼어 적어요. */
 const label = (h: HTMLElement) => {
@@ -18,7 +19,7 @@ export default function LessonToc() {
 
   useEffect(() => {
     const collect = () => {
-      const heads = [...document.querySelectorAll<HTMLElement>(`${SHOWN} :is(h2, h3)[id]`)]
+      const heads = [...document.querySelectorAll<HTMLElement>(HEADS)]
         // 접어 두는 칸 안의 제목은 빼요
         .filter((h) => !h.closest("details"));
       // 큰 제목(h2) 아래의 작은 제목만 들여 써요. 숨긴 "핵심 개념" 아래는 그대로 둬요.
@@ -30,7 +31,7 @@ export default function LessonToc() {
       }));
     };
     const mark = () => {
-      const heads = [...document.querySelectorAll<HTMLElement>(`${SHOWN} :is(h2, h3)[id]`)].filter((h) => h.offsetParent && !h.closest("details") && !h.matches(".lesson-hide, [data-toc=off]"));
+      const heads = [...document.querySelectorAll<HTMLElement>(HEADS)].filter((h) => h.offsetParent && !h.closest("details") && !h.matches(".lesson-hide, [data-toc=off]"));
       let id = heads[0]?.id ?? "";
       for (const h of heads) if (h.getBoundingClientRect().top < 160) id = h.id;
       setOn(id);

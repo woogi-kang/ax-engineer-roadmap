@@ -11,6 +11,10 @@ export type ReadingLink = { href: string; title: string };
 export type ReadingCourse = {
   title: string;
   logo?: LogoKey;
+  /** 로고가 없는 과정(AX 엔지니어링)의 선 그림. 이걸 쓰면 강의 수를 적지 않아요 */
+  icon?: React.ReactNode;
+  /** 목차 아래에 따로 묶는 링크(실무 과제) */
+  more?: { title: string; items: ReadingLink[] };
   /** 묶음이 하나뿐이거나 강의가 열 편보다 적으면 접지 않고 바로 늘어놓아요 */
   groups: { title: string; items: ReadingLink[] }[];
 };
@@ -114,8 +118,9 @@ export default function ReadingFrame({ here, short, mini, crumb, list, prev, nex
       <nav className="rd-side" id="side-course" aria-label={`${course.title} 목차`}>
         <div className="rd-course">
           {course.logo && <Logo k={course.logo} size={28} />}
+          {course.icon}
           <b>{course.title}</b>
-          <small>{count}강</small>
+          {course.icon ? null : <small>{count}강</small>}
         </div>
         {course.groups.length === 1 || count < 10 ? (
           <Items items={course.groups.flatMap((g) => g.items)} here={here} />
@@ -130,6 +135,12 @@ export default function ReadingFrame({ here, short, mini, crumb, list, prev, nex
               <Items items={g.items} here={here} />
             </details>
           ))
+        )}
+        {course.more && course.more.items.length > 0 && (
+          <div className="rd-more">
+            <b>{course.more.title}</b>
+            <Items items={course.more.items} here={here} />
+          </div>
         )}
       </nav>
       <div className="rd-main">{children}</div>

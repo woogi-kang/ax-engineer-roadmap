@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import SimAutoOrder from "@/components/sim/SimAutoOrder";
-import { PageHead } from "@/components/ui";
+import SimHead from "@/components/sim/SimHead";
 import { pageMeta } from "@/lib/seo";
 import "../../study.css";
 
@@ -15,8 +15,7 @@ export const metadata: Metadata = pageMeta({
 export default function AutoOrderSim() {
   return (
     <div className="ax-study">
-      <PageHead crumb={[["AX 엔지니어링", "/ax/"], ["도입 시뮬레이션"]]} title="추천대로 시켰더니"
-        lede="가상의 중견 식품 유통사 D푸드에서 매점 발주를 맡아 보세요. 추천 수량을 고칠 날과 그대로 둘 날을 정하고, 처음 보는 4주로 확인해요." />
+      <SimHead slug="auto-order" />
       <SimAutoOrder />
     </div>
   );

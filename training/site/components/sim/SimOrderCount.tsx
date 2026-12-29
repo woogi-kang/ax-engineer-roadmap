@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import Fold from "../ax/Fold";
 import styles from "./SimOrderCount.module.css";
 import { Choice, PassBadge, RealCase, SaveDoc, ScoreGrid, SimFrame, Tag, Verdict, calm, kit, useReveal, useSteps } from "./SimKit";
 import {
@@ -9,7 +10,8 @@ import {
   type Field, type Form, type Grade, type Line, type Message, type Prompt, type Row, type Talk, type Tone, type When,
 } from "@/lib/sim/order-count";
 
-const STEPS = ["표와 대화", "지시 고치기", "채점", "픽업하는 날", "가져가기"] as const;
+const STEPS = ["대화 보기", "지시 고치기", "채점", "픽업하는 날", "가져가기"] as const;
+const SHORT = ["대화", "지시", "채점", "픽업", "가져가기"] as const;
 const opening = grade(OPENING, START);
 const base = grade(HIDDEN, START);
 const ALL_FIELDS = Object.keys(FIELDS) as Field[];
@@ -17,26 +19,34 @@ type Graded = { g: Grade; prompt: Prompt };
 type Touched = { line: Line; before: Prompt; after: Prompt };
 
 // ───────── 표와 대화 ─────────
+/** 가게에서 말하듯 적은 시각: 15:00 → 3시 */
+const say = (t: number) => `${((Math.floor(t / 60) + 11) % 12) + 1}시${t % 60 === 30 ? " 반" : t % 60 ? ` ${t % 60}분` : ""}`;
+
 /** AI가 돌려준 표. 어느 말에서 왔는지는 적혀 있지 않아요. */
 function OrderTable({ g, prompt, fresh }: { g: Grade; prompt: Prompt; fresh?: ReadonlySet<number> }) {
-  const line = (r: Row) => (
-    <tr key={`${r.from[0]}${r.who}`} data-new={r.from.some((n) => fresh?.has(n)) ? "" : undefined}>
-      <td>{r.who}</td>
-      <td>{r.items.map(itemText).join(", ") || "빈칸"}</td>
-      <td>{r.day} {r.time === null ? "빈칸" : clock(r.time)}</td>
-      <td>{r.kind === "check" ? `모름: ${r.missing.map((f) => FIELDS[f]).join(", ")}` : [r.pack, ...r.notes].filter(Boolean).join(", ")}</td>
-    </tr>
-  );
+  const line = (r: Row) => {
+    const more = r.kind === "check" ? `모름: ${r.missing.map((f) => FIELDS[f]).join(", ")}` : [r.pack, ...r.notes].filter(Boolean).join(", ");
+    return (
+      <tr key={`${r.from[0]}${r.who}`} data-new={r.from.some((n) => fresh?.has(n)) ? "" : undefined}>
+        <td>{r.who}</td>
+        <td>{r.items.map((i) => i.name).join(", ") || "빈칸"}{more && <small>{more}</small>}</td>
+        <td>{r.items.map((i) => i.qty ?? "빈칸").join(", ") || "빈칸"}</td>
+        <td>{r.day} {r.time === null ? "빈칸" : say(r.time)}</td>
+      </tr>
+    );
+  };
   const checks = checksOf(g.sheet);
   return (
-    <div className={styles.sheet} role="region" aria-label="AI가 만든 표" tabIndex={0}>
-      <table>
-        <thead><tr><th>이름</th><th>물건</th><th>받는 때</th><th>요청</th></tr></thead>
-        <tbody>{ordersOf(g.sheet).map(line)}</tbody>
-        {checks.length > 0 && <tbody><tr><th colSpan={4}>확인 필요</th></tr>{checks.map(line)}</tbody>}
-      </table>
-      <p className={styles.closing}><b>AI</b> {closing(g.sheet, prompt)}</p>
-    </div>
+    <>
+      <div className={styles.sheet} role="region" aria-label="AI가 만든 표" tabIndex={0}>
+        <table>
+          <thead><tr><th>누가</th><th>무엇을</th><th>개수</th><th>언제</th></tr></thead>
+          <tbody>{ordersOf(g.sheet).map(line)}</tbody>
+          {checks.length > 0 && <tbody><tr><th colSpan={4}>확인 필요</th></tr>{checks.map(line)}</tbody>}
+        </table>
+      </div>
+      <p className={styles.closing}>AI가 덧붙인 말: {closing(g.sheet, prompt)}</p>
+    </>
   );
 }
 
@@ -44,8 +54,8 @@ function OrderTable({ g, prompt, fresh }: { g: Grade; prompt: Prompt; fresh?: Re
 function Pair({ table, children }: { table: ReactNode; children: ReactNode }) {
   return (
     <div className={styles.pair}>
-      <div className={styles.pin} data-pin=""><h4>AI가 만든 표</h4>{table}</div>
-      <div><h4>카톡 대화</h4><ol className={styles.chat}>{children}</ol></div>
+      <div className={styles.pin} data-pin=""><h3>AI가 만든 표</h3>{table}</div>
+      <div className={styles.talk}><h3>카톡 대화</h3><ol className={styles.chat}>{children}</ol></div>
     </div>
   );
 }
@@ -53,12 +63,7 @@ function Pair({ table, children }: { table: ReactNode; children: ReactNode }) {
 function Look({ picks, setPicks, checked, onCheck, onDone }: {
   picks: readonly number[]; setPicks: (p: number[]) => void; checked: boolean; onCheck: () => void; onDone: () => void;
 }) {
-  const box = useRef<HTMLDivElement>(null);
-  const just = useRef(false);
-  useEffect(() => {
-    if (checked && just.current) box.current?.scrollIntoView({ block: "nearest", behavior: calm() ? "auto" : "smooth" });
-    just.current = false;
-  }, [checked]);
+  const id = useId();
   const { hit, missed, other } = review(OPENING, opening, picks);
   const lost = new Set([...hit, ...missed].flatMap((m) => m.truth.from));
   const said = (from: readonly number[]) => OPENING.messages.filter((m) => from.includes(m.n)).map((m) => m.text).join(" ");
@@ -66,42 +71,51 @@ function Look({ picks, setPicks, checked, onCheck, onDone }: {
   const toggle = (n: number) => setPicks(picks.includes(n) ? picks.filter((p) => p !== n) : [...picks, n]);
   return (
     <>
-      <p className={kit.lede}>
-        G디저트는 사장 혼자 굽고 파는 가게예요. 주문은 하루 40건쯤이에요. <Tag level="가정" /> 어제 온 카톡을 AI가 표로 옮겨 줬어요.
-        아래는 아침 한 시간 치예요. 표에 없는 주문을 대화에서 눌러 보세요. 몇 건인지는 맞춰 본 뒤에 알려 줄게요.
-      </p>
-      <Pair table={<OrderTable g={opening} prompt={START} />}>
-        {OPENING.messages.map((m) => (
-          <li key={m.n}>
-            <label className={styles.pick} data-lost={checked && lost.has(m.n) ? "" : undefined}>
-              <input type="checkbox" checked={picks.includes(m.n)} disabled={checked} onChange={() => toggle(m.n)} />
-              <span>
-                <small>{clock(m.at)} <b>{m.who}</b></small>
-                {m.text}
-                {checked && lost.has(m.n) && <em className={kit.never}>표에 없는 주문</em>}
-              </span>
-            </label>
-          </li>
-        ))}
-      </Pair>
-      <div role="status" ref={box}>
-        {checked && (
-          <div className={kit.panel}>
-            <h3>사라진 주문 {hit.length + missed.length}건 중 {hit.length}건을 찾았어요</h3>
-            {missed.map((m) => <p key={m.truth.id}><b>놓친 {m.truth.who}</b> “{said(m.truth.from)}” {m.truth.note}</p>)}
-            {hit.map((m) => <p key={m.truth.id}><b>찾은 {m.truth.who}</b> “{said(m.truth.from)}” {m.truth.note}</p>)}
-            {other.map((o) => <p key={o.m.n}><b>{o.m.who}</b> “{o.m.text}” {o.why}</p>)}
-            <p className={kit.verdict}>AI가 말한 {opening.orders}건은 자기가 만든 줄을 센 숫자예요. 넘긴 말이 있다는 이야기는 표 어디에도 없어요. 어제 하루로 넓히면 주문 40건이 37줄이 됐어요. <Tag level="가정" /></p>
-            {shaky.map((m) => <p key={m.truth.id}>표에 있는 줄도 틀릴 수 있어요. {m.truth.who} 줄을 다시 보세요. {m.truth.note}</p>)}
-          </div>
-        )}
+      <div className={styles.look}>
+        <section className={styles.talk} aria-labelledby={`${id}-talk`}>
+          <h3 id={`${id}-talk`}>카톡 {OPENING.messages.length}개</h3>
+          <ol className={styles.chat}>
+            {OPENING.messages.map((m) => {
+              const gone = checked && lost.has(m.n);
+              return (
+                <li key={m.n} data-lost={gone ? "" : undefined}>
+                  <label>
+                    <b>{m.who}</b>
+                    <input type="checkbox" className="sr-only" checked={picks.includes(m.n)} disabled={checked} onChange={() => toggle(m.n)} />
+                    <span>{m.text}</span>
+                  </label>
+                  {gone && <em>표에 없어요</em>}
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+        <section className={styles.made} aria-labelledby={`${id}-made`}>
+          <h3 id={`${id}-made`}>AI가 만든 표 {opening.orders}줄</h3>
+          <OrderTable g={opening} prompt={START} />
+          <p className={styles.stat} role="status"><span>{checked ? `없어진 주문 가운데 ${hit.length}건을 찾았어요` : "없어진 주문"}</span><b>{opening.lost}건</b></p>
+        </section>
       </div>
       <div className={kit.foot}>
         {checked
           ? <button type="button" className="btn pri" onClick={onDone}>지시 고치러 가기</button>
-          : <button type="button" className="btn pri" onClick={() => { just.current = true; onCheck(); }}>{picks.length ? `${picks.length}개 골랐어요. 맞춰 보기` : "빠진 주문이 없어요"}</button>}
+          : <button type="button" className="btn pri" onClick={onCheck}>{picks.length ? `${picks.length}개 골랐어요. 맞춰 보기` : "모르겠어요. 답 보기"}</button>}
       </div>
-      <p className={kit.small}>가게와 손님, 대화는 모두 지어낸 거예요. 여러 손님의 말을 온 순서대로 놓았어요.</p>
+      <div className="ax-folds">
+        {checked && (
+          <Fold title="왜 빠졌나요?" open>
+            {missed.map((m) => <p key={m.truth.id}><b>놓친 {m.truth.who}</b> “{said(m.truth.from)}” {m.truth.note}</p>)}
+            {hit.map((m) => <p key={m.truth.id}><b>찾은 {m.truth.who}</b> “{said(m.truth.from)}” {m.truth.note}</p>)}
+            {other.map((o) => <p key={o.m.n}><b>{o.m.who}</b> “{o.m.text}” {o.why}</p>)}
+            <p>AI가 말한 {opening.orders}건은 자기가 만든 줄을 센 숫자예요. 넘긴 말이 있다는 이야기는 표 어디에도 없어요. 어제 하루로 넓히면 주문 40건이 37줄이 됐어요. <Tag level="가정" /></p>
+            {shaky.map((m) => <p key={m.truth.id}>표에 있는 줄도 틀릴 수 있어요. {m.truth.who} 줄을 다시 보세요. {m.truth.note}</p>)}
+          </Fold>
+        )}
+        <Fold title="어떤 가게인가요?">
+          <p>G디저트는 사장 혼자 굽고 파는 가게예요. 주문은 하루 40건쯤이에요. <Tag level="가정" /> 어제 온 카톡을 AI가 표로 옮겨 줬어요. 위는 아침 한 시간 치예요. 표에 없는 주문을 대화에서 눌러 보세요.</p>
+          <p>가게와 손님, 대화는 모두 지어낸 거예요. 여러 손님의 말을 온 순서대로 놓았어요.</p>
+        </Fold>
+      </div>
     </>
   );
 }
@@ -497,7 +511,7 @@ export default function SimOrderCount() {
     steps.reset();
   };
   return (
-    <SimFrame names={STEPS} steps={steps}>
+    <SimFrame names={STEPS} short={SHORT} steps={steps}>
       {step === 0 && <Look picks={picks} setPicks={setPicks} checked={checked} onCheck={() => setChecked(true)} onDone={() => go(1)} />}
       {step === 1 && <Practice prompt={prompt} setPrompt={setPrompt} onDone={() => go(2)} />}
       {step === 2 && <Score prompt={prompt} setPrompt={setPrompt} first={first} last={last} attempts={attempts} onGrade={score} onBack={() => go(1)} onDone={() => go(3)} />}

@@ -1,9 +1,10 @@
 // 배포본에는 슬라이드 HTML과 정적 자료를 넣어요. PDF는 개발 서버에서만 복사해요.
 import fs from "node:fs";
+import { createRequire } from "node:module";
 import path from "node:path";
 import { siOllama, siModelcontextprotocol, siLangchain } from "simple-icons";
 import { lessonThumbs } from "./lesson-thumbs.mjs";
-import { folderZip, linkedFolders, zipPath } from "./folder-zip.mjs";
+import { folderZip, linkedFolders, zip, zipPath } from "./folder-zip.mjs";
 
 const SITE = path.resolve(import.meta.dirname, "..");
 const ROOT = path.resolve(SITE, "..");
@@ -112,6 +113,13 @@ for (const rel of linkedFolders(ROOT, [...courses, ...(cur.projects ?? []).map((
   const to = path.join(PUB, rel.startsWith("projects/") ? "" : "decks", zipPath(rel));
   fs.mkdirSync(path.dirname(to), { recursive: true });
   fs.writeFileSync(to, folderZip(ROOT, rel));
+  files++;
+}
+// AX 실무 과제의 실습 파일도 한 번에 받게 해요. 파일이 하나뿐인 과제는 그 파일을 바로 받아요
+for (const { slug, files: names } of createRequire(import.meta.url)("../lib/ax.ts").projects) {
+  if (names.length < 2) continue;
+  fs.mkdirSync(path.join(PUB, "decks/ax"), { recursive: true });
+  fs.writeFileSync(path.join(PUB, "decks/ax", `${slug}.zip`), zip(names.map((name) => ({ name, exec: false, data: fs.readFileSync(path.join(PUB, "ax", slug, name)) }))));
   files++;
 }
 for (const u of cur.updates) {

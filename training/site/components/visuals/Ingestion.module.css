@@ -1,7 +1,7 @@
 .visual {
   min-width: 0;
   color: var(--ink);
-  font-size: 15px;
+  font-size: var(--fs-ui);
   line-height: 1.55;
   overflow-wrap: anywhere;
   container-type: inline-size;
@@ -14,37 +14,37 @@
   cursor: pointer;
   background: var(--card);
   color: var(--sub);
-  font-size: 14px;
+  font-size: var(--fs-sm);
   text-align: left;
   padding: 9px 12px;
-  border: 1px solid var(--line2);
+  border: 1px solid var(--line);
   border-radius: var(--r-m);
 }
-.buttons button:hover { border-color: var(--ac); }
-.buttons button[aria-pressed="true"] { border-color: var(--ac); background: var(--ac-s); color: var(--ink); }
-.keys { margin: 8px 0 0; color: var(--sub); font-size: 13px; }
+.buttons button:hover { border-color: var(--pri); }
+.buttons button[aria-pressed="true"] { border-color: var(--pri); background: var(--ac-s); color: var(--ink); }
+.keys { margin: 8px 0 0; color: var(--sub); font-size: var(--fs-sm); }
 
 .chunks { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 8px; }
 .chunks li {
   padding: 10px 12px;
-  border: 1px solid var(--line2);
+  border: 1px solid var(--line);
   border-radius: var(--r-m);
   background: var(--card);
 }
-.chunks li[data-top="true"] { border-color: var(--ac); background: var(--ac-s); }
+.chunks li[data-top="true"] { border-color: var(--pri); background: var(--ac-s); }
 .head {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   flex-wrap: wrap;
   gap: 2px 10px;
-  font-size: 14px;
+  font-size: var(--fs-sm);
 }
 .head span { color: var(--sub); font-variant-numeric: tabular-nums; }
 .chunks li[data-top="true"] .head span { color: var(--ac); font-weight: 650; }
 .text { margin: 6px 0 4px; }
 .text mark { background: var(--warn-s); color: var(--ink); border-bottom: 2px solid var(--warn-line); padding: 0 1px; }
-.meta { display: block; color: var(--sub); font-size: 13px; }
+.meta { display: block; color: var(--sub); font-size: var(--fs-sm); }
 
 .outcome {
   margin-top: 16px;
@@ -58,7 +58,7 @@
 .outcome[data-ok="true"] strong { color: var(--ok); }
 .outcome p { margin: 6px 0 0; color: var(--sub); }
 
-.foot { display: block; margin-top: 12px; color: var(--sub); font-size: 13px; }
+.foot { display: block; margin-top: 12px; color: var(--sub); font-size: var(--fs-sm); }
 
 @media (prefers-reduced-motion: no-preference) {
   .buttons button, .chunks li { transition: background-color var(--t-ui), border-color var(--t-ui), color var(--t-ui); }
@@ -67,5 +67,5 @@
 @container (max-width: 510px) {
   .buttons { display: grid; }
   .chunks li { padding: 8px 10px; }
-  .outcome { padding: 12px; font-size: 14px; }
+  .outcome { padding: 12px; font-size: var(--fs-sm); }
 }

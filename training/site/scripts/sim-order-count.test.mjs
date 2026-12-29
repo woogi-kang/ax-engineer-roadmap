@@ -27,12 +27,12 @@ test("숨긴 하루는 주문 40건이고, 처음 지시로 옮기면 표가 37�
 
 test("첫 화면에서 사라진 주문은 두 건이고, 표만 봐서는 알 수 없다", () => {
   const g = grade(OPENING, START);
-  assert.deepEqual(g.marks.filter((m) => m.tone === "never").map((m) => m.truth.who), ["지우네", "조약국"]);
+  assert.deepEqual(g.marks.filter((m) => m.tone === "never").map((m) => m.truth.who), ["지우네", "조약국", "백선생"]);
   const names = ordersOf(g.sheet).map((r) => r.who);
-  assert.ok(!names.includes("지우네") && !names.includes("조약국"));
+  assert.ok(!names.includes("지우네") && !names.includes("조약국") && !names.includes("백선생"));
   assert.equal(closing(g.sheet, START), `모두 ${names.length}건을 정리했어요.`);
   const r = review(OPENING, g, [4, 7, 8]);
-  assert.deepEqual([r.hit.map((m) => m.truth.who), r.missed.map((m) => m.truth.who), r.other.map((o) => o.m.n)], [["지우네"], ["조약국"], [7, 8]]);
+  assert.deepEqual([r.hit.map((m) => m.truth.who), r.missed.map((m) => m.truth.who), r.other.map((o) => o.m.n)], [["지우네"], ["조약국", "백선생"], [7, 8]]);
 });
 
 test("번호와 제목, 배울 점이 겹치지 않고 모든 주문에 정답이 있다", () => {
@@ -196,7 +196,7 @@ test("가져가는 문서는 결정에 따라 다르고, 미달이면 남은 일
   const a = handoff({ prompt: BEST, first, last: good, attempts: 2, found: 2, when: "twice", form: "form" });
   assert.match(a, /→ 통과/);
   assert.match(a, /첫 채점: 사라진 주문 8건/);
-  assert.match(a, /2건 가운데 2건을 찾았다/);
+  assert.match(a, /3건 가운데 2건을 찾았다/);
   assert.doesNotMatch(a, /사라짐|0건이 되도록|undefined|false/);
   for (const line of promptLines(BEST)) assert.ok(a.includes(line), line);
   const b = handoff({ prompt: START, first, last: first, attempts: 1, found: 0, when: "undecided", form: "undecided" });

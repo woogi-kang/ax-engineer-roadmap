@@ -53,6 +53,13 @@ body:has(.rd) .ft { display: none; }
 .rd-side summary svg { width: 16px; height: 16px; flex: none; color: var(--mute); transform: rotate(-90deg); transition: transform var(--t-fast); }
 .rd-side details[open] > summary svg { transform: none; }
 
+/* 선 그림을 쓰는 과정(AX 엔지니어링): 이름을 한 단계 작게 적고, 아래에 실무 과제를 따로 묶어요 */
+.rd-course > svg { flex: none; width: 26px; height: 26px; color: var(--ac); }
+.rd-course:has(> svg) { margin-bottom: 14px; }
+.rd-course:has(> svg) b { font-size: var(--fs-title); }
+.rd-more > b { display: block; margin: var(--sp-5) 0 6px var(--sp-3); font-size: var(--fs-sm); font-weight: var(--fw-semibold); line-height: 1.5; color: var(--mute); }
+.rd-more li a { margin: 0; }
+
 /* 이 글의 차례 */
 .rd-toc { padding: 60px var(--sp-6) 0 0; }
 .rd-toc nav { position: sticky; top: calc(var(--top-h) + 60px); max-height: calc(100vh - var(--top-h) - 80px); overflow-y: auto; display: grid; padding-bottom: var(--sp-6); font-size: var(--fs-ui); line-height: 22px; }

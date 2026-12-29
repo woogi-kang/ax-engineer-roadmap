@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import SimDocAccess from "@/components/sim/SimDocAccess";
-import { PageHead } from "@/components/ui";
+import SimHead from "@/components/sim/SimHead";
 import { pageMeta } from "@/lib/seo";
 import "../../study.css";
 
@@ -15,8 +15,7 @@ export const metadata: Metadata = pageMeta({
 export default function DocAccessSim() {
   return (
     <div className="ax-study">
-      <PageHead crumb={[["AX 엔지니어링", "/ax/"], ["도입 시뮬레이션"]]} title="그 문서가 왜 검색돼요?"
-        lede="가상의 대기업에서 사내 AI 검색을 맡은 담당자가 되어 보세요. 보이면 안 되는 문서가 왜 나왔는지 찾고, 무엇을 검색에 남길지 직접 정해요." />
+      <SimHead slug="doc-access" />
       <SimDocAccess />
     </div>
   );
