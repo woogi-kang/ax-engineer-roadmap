@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import styles from "./AxAgentLab.module.css";
+import { Switch, labStyles as styles } from "./ax/controls";
 
 // 「워크플로우 설계」 강의 Tier 1 세 상황을 작은 가상 주문 시스템으로 계산해요. 결과는 고정 문구가 아니라 아래 규칙에서 나와요.
 type Server = { remember: boolean; online: boolean; created: string[]; keys: Map<string, string> };
@@ -88,28 +88,26 @@ function RetryLab() {
   const out = action ? retry(action, remember, online) : undefined;
   return (
     <section className={styles.lab} aria-label="응답 유실과 재시도 실습">
-      <h3>실습 1. 응답이 끊긴 뒤 다시 눌러도 될까요?</h3>
-      <p className={styles.ask}>대리 반품 요청 R05를 승인하고 동작 번호 K1로 접수를 보냈어요. 주문 시스템은 접수 번호 B-71을 저장했지만 응답이 끊겼어요.</p>
-      <fieldset className={styles.guards}>
-        <legend>주문 시스템 상태</legend>
-        <label><input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} />서버가 K1과 결과(B-71)를 함께 저장해요</label>
-        <label><input type="checkbox" checked={!online} onChange={(e) => setOnline(!e.target.checked)} />지금 주문 시스템이 점검 중이에요</label>
-      </fieldset>
-      <div className="ax-presets" role="group" aria-label="다음 행동">
+      <p className={styles.lead}>대리 반품 요청 R05를 승인하고 동작 번호 K1로 접수를 보냈어요. 주문 시스템은 접수 번호 B-71을 저장했지만 응답이 끊겼어요.</p>
+      <div className={styles.form} role="group" aria-label="주문 시스템 상태">
+        <Switch label={<>서버가 K1과 결과(B-71)를 함께 저장해요</>} on={remember} onChange={(v) => setRemember(v)} />
+        <Switch label={<>지금 주문 시스템이 점검 중이에요</>} on={!online} onChange={(v) => setOnline(!v)} />
+      </div>
+      <div className={`fchips ${styles.chips}`} role="group" aria-label="다음 행동">
         {retryActions.map((a) => (
           <button key={a.id} type="button" aria-pressed={a.id === action} onClick={() => setAction(a.id)}>{a.label}</button>
         ))}
       </div>
-      <div className={styles.result} data-bad={out ? !out.ok : false} role="status" aria-atomic="true">
+      <div className={styles.card} data-tone={out ? (out.ok ? "ok" : "bad") : undefined} role="status" aria-atomic="true">
         {out ? (
-          <><strong>{out.state} · 접수 생성 {out.created}회</strong><span>{out.note}</span></>
+          <><div className={styles.top}><strong>{out.state}</strong><span>접수 {out.created}번</span></div><p>{out.note}</p></>
         ) : (
-          <><strong>다음 행동을 골라 보세요.</strong><span>고르기 전에 현재 상태, 다음 행동, 판단 근거를 한 줄씩 적어 봐요.</span></>
+          <><div className={styles.top}><strong>다음 행동을 골라 보세요</strong></div><p>고르기 전에 현재 상태, 다음 행동, 판단 근거를 한 줄씩 적어 봐요.</p></>
         )}
       </div>
       {out && (
         <ol className={styles.log} aria-label="처리 기록">
-          {out.steps.map((s, i) => <li key={i} data-bad={!!s.bad}>{s.text}</li>)}
+          {out.steps.map((s, i) => <li key={i} data-bad={!!s.bad}><span>{s.text}</span></li>)}
         </ol>
       )}
     </section>
@@ -129,19 +127,18 @@ WHERE ticket_id = 'R06' AND state = 'APPROVED'
 RETURNING action_id;`;
   return (
     <section className={styles.lab} aria-label="승인 버전 대조 실습">
-      <h3>실습 2. 승인한 뒤 고객이 주소를 바꾸면요?</h3>
-      <p className={styles.ask}>회수지 변경 요청 R06(동작 번호 K3)을 버전 1(강남구)로 승인했어요. 실행 직전에 상태를 바꾸는 조건부 UPDATE가 승인 버전과 요청 버전을 함께 확인해요.</p>
-      <fieldset className={styles.guards}>
-        <legend>요청과 승인</legend>
-        <label><input type="checkbox" checked={edited} onChange={(e) => { setEdited(e.target.checked); setReapproved(false); }} />실행 전에 고객이 주소를 마포구로 바꿨어요 (요청 버전 2)</label>
-        <label><input type="checkbox" checked={reapproved} disabled={!edited} onChange={(e) => setReapproved(e.target.checked)} />상담원이 새 주소를 확인하고 다시 승인했어요</label>
-      </fieldset>
+      <h2>승인한 뒤 고객이 주소를 바꾸면요?</h2>
+      <p className={styles.lead}>회수지 변경 요청 R06(동작 번호 K3)을 버전 1(강남구)로 승인했어요. 실행 직전에 상태를 바꾸는 조건부 UPDATE가 승인 버전과 요청 버전을 함께 확인해요.</p>
+      <div className={styles.form} role="group" aria-label="요청과 승인">
+        <Switch label={<>실행 전에 고객이 주소를 마포구로 바꿨어요 (요청 버전 2)</>} on={edited} onChange={(v) => { setEdited(v); setReapproved(false); }} />
+        <Switch label={<>상담원이 새 주소를 확인하고 다시 승인했어요</>} on={reapproved} disabled={!edited} onChange={(v) => setReapproved(v)} />
+      </div>
       <pre className={styles.sql}><code>{sql}</code></pre>
-      <div className={styles.result} data-bad={rows === 0} role="status" aria-atomic="true">
-        <strong>{rows}행 · {rows ? "회수지 변경 진행" : "실행 차단 · PENDING_APPROVAL로 되돌림"}</strong>
-        <span>{rows
+      <div className={styles.card} data-tone={rows ? "ok" : "bad"} role="status" aria-atomic="true">
+        <div className={styles.top}><strong>{rows ? "회수지 변경 진행" : "실행 차단, 검토 대기로 되돌림"}</strong><span>{rows}행</span></div>
+        <p>{rows
           ? `승인 버전과 요청 버전이 같아요(버전 ${requestVersion}). 한 행을 돌려받은 호출자만 이 요청의 동작 번호 K3으로 요청을 보내요.`
-          : "버전 1 승인으로는 바뀐 요청을 실행할 수 없어요. 주문 시스템에 보내지 않고 다시 승인받아요."}</span>
+          : "버전 1 승인으로는 바뀐 요청을 실행할 수 없어요. 주문 시스템에 보내지 않고 다시 승인받아요."}</p>
       </div>
     </section>
   );
@@ -177,20 +174,19 @@ function SnapshotLab() {
         : "승인한 수신 대상과 문구가 현재 초안과 같아요.";
   return (
     <section className={styles.lab} aria-label="승인 기록 대조 실습">
-      <h3>실습 3. 검토가 끝난 뒤 초안이 바뀌면요?</h3>
-      <p className={styles.ask}>문의 R08에 보낼 반품 안내 초안이에요. 발송 직전에 분류와 문구, 승인 기록, 발송 이력을 차례로 확인해요.</p>
-      <fieldset className={styles.guards}>
-        <legend>초안 R08의 상태</legend>
-        <label><input type="checkbox" checked={approved} onChange={(e) => setApproved(e.target.checked)} />상담원이 초안을 승인했어요</label>
-        <label><input type="checkbox" checked={changed} onChange={(e) => setChanged(e.target.checked)} />승인 뒤 모델이 문장을 바꿨어요</label>
-        <label><input type="checkbox" checked={sent} onChange={(e) => setSent(e.target.checked)} />R08 안내를 이미 발송했어요</label>
-        <label><input type="checkbox" checked={copied} disabled={!approved} onChange={(e) => setCopied(e.target.checked)} /><span>승인 시점 값을 복사해 저장했어요 (<code>draft.copy()</code>)</span></label>
-      </fieldset>
-      <div className={styles.result} data-bad={result !== "발송 조건 충족" || trap} role="status" aria-atomic="true">
-        <strong>check() → {result}</strong>
-        <span>{note}</span>
+      <h2>검토가 끝난 뒤 초안이 바뀌면요?</h2>
+      <p className={styles.lead}>문의 R08에 보낼 반품 안내 초안이에요. 발송 직전에 분류와 문구, 승인 기록, 발송 이력을 차례로 확인해요.</p>
+      <div className={styles.form} role="group" aria-label="초안 R08의 상태">
+        <Switch label={<>상담원이 초안을 승인했어요</>} on={approved} onChange={(v) => setApproved(v)} />
+        <Switch label={<>승인 뒤 모델이 문장을 바꿨어요</>} on={changed} onChange={(v) => setChanged(v)} />
+        <Switch label={<>R08 안내를 이미 발송했어요</>} on={sent} onChange={(v) => setSent(v)} />
+        <Switch label={<><span>승인 시점 값을 복사해 저장했어요 (<code>draft.copy()</code>)</span></>} on={copied} disabled={!approved} onChange={(v) => setCopied(v)} />
       </div>
-      <dl className={styles.handoff} aria-label="초안과 승인 기록">
+      <div className={styles.card} data-tone={result !== "발송 조건 충족" || trap ? "bad" : "ok"} role="status" aria-atomic="true">
+        <div className={styles.top}><strong>{result}</strong><span><code>check()</code></span></div>
+        <p>{note}</p>
+      </div>
+      <dl className={styles.pairs} aria-label="초안과 승인 기록">
         <div><dt>현재 초안</dt><dd>revision {draft.revision} · {draft.text}</dd></div>
         <div><dt>승인 기록</dt><dd>{record ? `revision ${record.revision} · ${record.text}${copied ? "" : " (초안과 같은 객체)"}` : "없음"}</dd></div>
       </dl>
@@ -204,7 +200,7 @@ export default function AxWorkflowLab() {
       <RetryLab />
       <VersionLab />
       <SnapshotLab />
-      <p className="ax-note">가상 주문 시스템과 승인 기록으로 연습해요. 실제 주문 시스템에 연결하거나 메시지를 보내지 않아요.</p>
+      <p className={styles.note}>가상 주문 시스템과 승인 기록으로 연습해요. 실제 주문 시스템에 연결하거나 메시지를 보내지 않아요.</p>
     </div>
   );
 }

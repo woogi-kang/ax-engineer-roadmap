@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import SimAiInterview from "@/components/sim/SimAiInterview";
-import { PageHead } from "@/components/ui";
+import SimHead from "@/components/sim/SimHead";
 import { pageMeta } from "@/lib/seo";
 import "../../study.css";
 
@@ -15,8 +15,7 @@ export const metadata: Metadata = pageMeta({
 export default function AiInterviewSim() {
   return (
     <div className="ax-study">
-      <PageHead crumb={[["AX 엔지니어링", "/ax/"], ["도입 시뮬레이션"]]} title="떨어진 이유를 알려 주세요"
-        lede="가상의 B공사에서 채용을 맡은 담당자가 되어 보세요. AI 면접에서 떨어진 지원자에게 답하고, 업체와 맺을 계약과 남길 기록을 직접 정해요." />
+      <SimHead slug="ai-interview" />
       <SimAiInterview />
     </div>
   );

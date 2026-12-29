@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import styles from "./AxSupportLab.module.css";
+import { Field, labStyles as styles } from "./ax/controls";
 
 const modes = ["규칙만 사용", "외부 모델 추가", "사내 모델 추가"] as const;
 type Mode = (typeof modes)[number];
@@ -81,7 +81,7 @@ export default function AxSupportLab() {
     return (
       <div className={styles.lab} role="alert">
         실습 자료를 읽지 못했어요.{" "}
-        <button className={styles.retry} type="button" onClick={() => {
+        <button className={styles.link} type="button" onClick={() => {
           setFailed(false);
           setAttempt((n) => n + 1);
         }}>다시 불러오기</button>
@@ -95,41 +95,31 @@ export default function AxSupportLab() {
 
   return (
     <section className={styles.lab} aria-label="반품 문의 분류 실습">
-      <h3>오안내 없이 40분 안에 끝낼 수 있을까요?</h3>
-      <div className={styles.controls}>
-        <label>
-          처리 방식
-          <select value={mode} onChange={(event) => setMode(event.target.value as Mode)}>
-            {modes.map((name) => <option key={name}>{name}</option>)}
-          </select>
-        </label>
-        <div className={styles.threshold}>
-          자동 안내 기준 <b>{rulesOnly ? "적용 안 함" : `${threshold}점 이상`}</b>
-          <div className={styles.slider}>
-            <button type="button" disabled={rulesOnly || threshold === 0} aria-label="기준 1점 낮추기"
-              onClick={() => setThreshold(threshold - 1)}>−</button>
-            <input type="range" min="0" max="100" disabled={rulesOnly}
-              aria-label="자동 안내 기준" aria-valuetext={`${threshold}점 이상`}
-              value={threshold} onChange={(event) => setThreshold(Number(event.target.value))} />
-            <button type="button" disabled={rulesOnly || threshold === 100} aria-label="기준 1점 올리기"
-              onClick={() => setThreshold(threshold + 1)}>+</button>
-          </div>
+      <div className={styles.form}>
+        <Field label="처리 방식" value={mode} options={modes.map((name) => [name, name] as const)} onChange={setMode} wide />
+        <div className={styles.rangeHead}><span>자동 안내 기준</span><b>{rulesOnly ? "적용 안 함" : `${threshold}점 이상`}</b></div>
+        <div className={styles.range}>
+          <button type="button" disabled={rulesOnly || threshold === 0} aria-label="기준 1점 낮추기"
+            onClick={() => setThreshold(threshold - 1)}>−</button>
+          <input type="range" min="0" max="100" disabled={rulesOnly}
+            aria-label="자동 안내 기준" aria-valuetext={`${threshold}점 이상`}
+            value={threshold} onChange={(event) => setThreshold(Number(event.target.value))} />
+          <button type="button" disabled={rulesOnly || threshold === 100} aria-label="기준 1점 올리기"
+            onClick={() => setThreshold(threshold + 1)}>+</button>
         </div>
       </div>
-      <div className={styles.result} role="status" aria-atomic="true">
-        <div className={styles.summary}>
-          <strong>{minutes}분 · 오안내 {errors.length}건</strong>
-          <b className={success ? styles.success : undefined}>{success ? "목표 달성" : "목표 미달"}</b>
-        </div>
-        <p>가상 문의 {tickets.length}건 중 모델 대상 {modelCases}건 · 자동 안내 {automatic}건</p>
+      <div className={styles.card} data-tone={success ? "ok" : "bad"} role="status" aria-atomic="true">
+        <div className={styles.top}><strong>{minutes}분, 오안내 {errors.length}건</strong><span>{success ? "목표 달성" : "목표 미달"}</span></div>
+        <p>문의 {tickets.length}건 가운데 모델이 {modelCases}건을 읽고 {automatic}건을 자동으로 안내했어요.</p>
         <p>담당자 검토 {reviews}건 × 3분 + 정정 {errors.length}건 × 6분</p>
       </div>
-      {errors.map((ticket) => (
-        <div key={ticket.id} className={styles.error}>
-          <b>{ticket.id} · {ticket.score}점</b> {ticket.message}
-          <p>{ticket.reason}</p>
-        </div>
-      ))}
+      {errors.length > 0 && (
+        <dl className={styles.pairs} aria-label="잘못 안내한 문의">
+          {errors.map((ticket) => (
+            <div key={ticket.id}><dt>{ticket.id}, {ticket.score}점</dt><dd>“{ticket.message}” {ticket.reason}</dd></div>
+          ))}
+        </dl>
+      )}
     </section>
   );
 }

@@ -24,7 +24,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   text-align: center;
-  font-size: 15px;
+  font-size: var(--fs-ui);
 }
 
 .zones b:first-child { color: var(--ac); }
@@ -37,7 +37,7 @@
   justify-content: center;
   align-items: center;
   gap: 6px;
-  font-size: 15px;
+  font-size: var(--fs-ui);
 }
 
 .source { width: 50%; text-align: center; }
@@ -55,7 +55,7 @@
 .route button {
   width: min(80%, 174px);
   min-height: 46px;
-  border: 1px solid var(--line2);
+  border: 1px solid var(--line);
   background: var(--card);
   border-radius: var(--r-s);
   color: var(--sub);
@@ -108,11 +108,11 @@
   display: grid;
   gap: 4px;
   margin-top: 16px;
-  font-size: 15px;
+  font-size: var(--fs-ui);
   color: var(--sub);
 }
 
-.diagnosis strong { color: var(--ink); font-size: 16px; }
+.diagnosis strong { color: var(--ink); font-size: var(--fs-body); }
 .diagnosis .warning { color: var(--err); }
 
 .filter {
@@ -120,36 +120,36 @@
   gap: 10px;
   margin-top: 24px;
   padding-top: 20px;
-  border-top: 1px solid var(--line2);
-  font-size: 15px;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-ui);
   color: var(--ink);
 }
 
 .filter p { margin: 0; color: var(--sub); }
-.filter small { color: var(--sub); font-size: 14px; }
+.filter small { color: var(--sub); font-size: var(--fs-sm); }
 .samples { display: flex; flex-wrap: wrap; gap: 8px; }
 
 .samples button {
   min-height: 44px;
   padding: 8px 12px;
-  border: 1px solid var(--line2);
+  border: 1px solid var(--line);
   border-radius: var(--r-s);
   background: var(--card);
   color: var(--sub);
-  font-size: 14px;
+  font-size: var(--fs-sm);
   cursor: pointer;
 }
 
-.samples button:hover { border-color: var(--ac); }
-.samples button[aria-pressed="true"] { border-color: var(--ac); background: var(--ac-s); color: var(--ink); }
+.samples button:hover { border-color: var(--pri); }
+.samples button[aria-pressed="true"] { border-color: var(--pri); background: var(--ac-s); color: var(--ink); }
 .field { display: grid; gap: 6px; }
-.field span { font-size: 14px; color: var(--sub); }
+.field span { font-size: var(--fs-sm); color: var(--sub); }
 
 .field input {
   width: 100%;
   min-height: 44px;
   padding: 8px 12px;
-  border: 1px solid var(--line2);
+  border: 1px solid var(--line);
   border-radius: var(--r-s);
   background: var(--card);
   color: var(--ink);
@@ -168,10 +168,10 @@
 .passed strong { color: var(--err); }
 .passed[data-masked="true"] { border-color: var(--ok-line); background: var(--ok-s); }
 .passed[data-masked="true"] strong { color: var(--ok); }
-.passed code { font-family: var(--font-mono); font-size: 14px; }
+.passed code { font-family: var(--font-mono); font-size: var(--fs-sm); }
 
 @container (max-width: 24rem) {
-  .source, .route button { font-size: 14px; gap: 4px; }
+  .source, .route button { font-size: var(--fs-sm); gap: 4px; }
   .route button { width: 88%; padding: 4px; }
   .source { flex-direction: column; }
 }

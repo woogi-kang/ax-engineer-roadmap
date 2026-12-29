@@ -2,17 +2,23 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
-import { More, PageHead, SecHead } from "@/components/ui";
+import { Ic } from "@/components/ui";
 import AxQuiz from "@/components/AxQuiz";
 import AxSlideDeck from "@/components/AxSlideDeck";
-import ChapterTabs, { type ChapterTab } from "@/components/ChapterTabs";
 import JsonLd from "@/components/JsonLd";
-import { advanced, axNumber, coverOf, lessons, parts, projects } from "@/lib/ax";
+import LessonTools from "@/components/LessonTools";
+import ReadingFrame, { LessonPager, type ReadingLink } from "@/components/ReadingFrame";
+import Fold from "@/components/ax/Fold";
+import HashFold from "@/components/ax/HashFold";
+import { LostReply, StudyHtml } from "@/components/ax/figures";
+import { advanced, axNumber, coverOf, lessons, parts, projects, shortName } from "@/lib/ax";
 import { axSlides } from "@/lib/ax-slides";
 import { REPO_URL, breadcrumbJsonLd, learningResourceJsonLd, pageMeta } from "@/lib/seo";
 import { lessonText } from "@/lib/study";
 import LessonGraphic from "@/components/visuals/LessonGraphic";
+import Workflow from "@/components/visuals/Workflow";
 import "@/components/lesson.css";
+import "@/components/chapter-reading.css";
 import "../study.css";
 
 type Props = { params: Promise<{slug: string}> };
@@ -67,41 +73,43 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
   });
 }
 
+/** "멀티 에이전트: 나눌 때와 나누지 않을 때"처럼 긴 이름은 이전, 다음 강의에 앞부분만 적어요 */
+const link = (n: number): ReadingLink | undefined => lessons[n] && { href: `/ax/${lessons[n].slug}/`, title: lessons[n].title.split(":")[0] };
+
 export default async function Lesson({params}: Props) {
   const lesson = find((await params).slug);
   const i = lessons.indexOf(lesson);
   const no = axNumber(i);
-  const [intro, theoryHtml, practiceHtml] = await lessonText(lesson.slug);
+  const { intro, bridge, main, more, practice } = await lessonText(lesson.slug);
   const slides = axSlides[lesson.slug] ?? [];
   const project = projects.find(p => p.slug === lesson.project);
   const part = parts.find(p => p.id === lesson.part)!;
   const extra = advanced.find(h => h.slug === lesson.extra);
-  const to = (n: number) => ({href: `/ax/${lessons[n].slug}/`, title: `${axNumber(n)} · ${lessons[n].title}`});
-  // 강의 사이에 끼는 실습 페이지: local 다음에 설계 시뮬레이터, evidence 앞에 캡스톤 워크벤치
-  const between: Record<string, {href: string; title: string}> = {
-    "local>cost-control": {href: "/ax/lab/", title: "우리 회사에 맞는 AI 설계하기"},
-    "org-model>evidence": {href: "/ax/workbench/", title: "계약 전에 입찰 서류 검토하기"},
-  };
-  const stopBefore = i ? between[`${lessons[i - 1].slug}>${lesson.slug}`] : undefined;
-  const stopAfter = i + 1 < lessons.length ? between[`${lesson.slug}>${lessons[i + 1].slug}`] : undefined;
-  const prev = stopBefore ? {label: "이전 실습", ...stopBefore}
-    : i ? {label: "이전 강의", ...to(i - 1)} : {label: "이전", href: "/ax/", title: "강의 목록"};
-  const next = stopAfter ? {label: "다음 실습", ...stopAfter}
-    : i + 1 < lessons.length ? {label: "다음 강의", ...to(i + 1)} : {label: "다음", href: "/ax/", title: "AX 엔지니어링 허브"};
+  const mates = lessons.filter(l => l.part === part.id);
   const practiceLinks = [
-    ...(["local", "enterprise"].includes(lesson.slug) ? [{href: "/ax/lab/", title: "우리 회사에 맞는 AI 설계하기", meta: "설계 시뮬레이터"}] : []),
-    ...(project ? [{href: `/ax/projects/${project.slug}/`, title: project.title, meta: "브라우저 실무 실습"}] : []),
+    ...(["local", "enterprise", "cost-control"].includes(lesson.slug) ? [{href: "/ax/lab/", title: "우리 회사에 맞는 AI 고르기", meta: "예산과 요청 수를 바꾸며 견줘요"}] : []),
+    ...(["org-model", "evidence"].includes(lesson.slug) ? [{href: "/ax/workbench/", title: "계약 전에 입찰 서류 검토하기", meta: "역할마다 보이는 위험이 달라요"}] : []),
+    ...(project ? [{href: `/ax/projects/${project.slug}/`, title: project.title, meta: "실무 과제"}] : []),
     ...(extra ? [{href: `/tips/harness/${extra.slug}/`, title: extra.title, meta: "실전 심화"}] : []),
   ];
-
-  const tabs: ChapterTab[] = [
-    { id: "theory", label: "이론 정리", hash: "theory", matchHashes: ["theory", "lesson"] },
-    { id: "practice", label: "실무 · 실습", hash: "practice", matchHashes: ["practice", "practice-next"] },
-    { id: "quiz", label: "확인 문제", hash: "check", count: lesson.quizzes.length, matchHashes: ["check", "quiz"] },
-  ];
+  const partProjects = projects.filter(p => part.projects.includes(p.slug));
 
   return (
-    <div className="ax-study">
+    <ReadingFrame
+      here={`/ax/${lesson.slug}/`}
+      short={shortName(lesson)}
+      mini={shortName(lesson)}
+      crumb={[{ href: "/ax/", title: "AX 엔지니어링" }, { href: `/ax/#part-${part.id}`, title: part.title }]}
+      list="/ax/"
+      prev={link(i - 1)}
+      next={link(i + 1)}
+      course={{
+        title: part.title,
+        icon: <Ic n={part.icon} />,
+        groups: [{ title: part.title, items: mates.map(l => ({ href: `/ax/${l.slug}/`, title: shortName(l) })) }],
+        more: { title: "실무 과제", items: partProjects.map(p => ({ href: `/ax/projects/${p.slug}/`, title: p.title })) },
+      }}
+    >
       <JsonLd
         data={[
           breadcrumbJsonLd([
@@ -120,62 +128,70 @@ export default async function Lesson({params}: Props) {
           }),
         ]}
       />
-      <PageHead
-        crumb={[["AX 엔지니어링", `/ax/#part-${part.id}`], [`${no}강`]]}
-        title={lesson.title}
-        lede={lesson.summary}
-      />
+      <div className="ax-lesson ax-study">
+        <header className="ax-head">
+          <h1>{lesson.title}</h1>
+          <p>{lesson.summary}</p>
+        </header>
 
-      {slides.length > 0 && (
-        <More label={`슬라이드 ${slides.length}장으로 먼저 훑어보기`}>
-          <AxSlideDeck slug={lesson.slug} title={lesson.title} slides={slides} />
-        </More>
-      )}
-
-      <ChapterTabs tabs={tabs} />
-
-      <div id="panel-theory" role="tabpanel" aria-labelledby="tab-theory">
-        <article className="ax-reading" id="theory">
-          <div className="ax-intro" dangerouslySetInnerHTML={{ __html: intro }}/>
-          <LessonGraphic slug={lesson.slug} />
-          <div className="prose" dangerouslySetInnerHTML={{ __html: theoryHtml }}/>
-        </article>
-      </div>
-
-      <div id="panel-practice" role="tabpanel" aria-labelledby="tab-practice">
-        <section className="sec ax-practice-panel" id="practice-next">
-          <SecHead title="바로 해 보는 실무 실습" />
-          {(practiceLinks.length > 0 || lesson.lab) && <nav className="rows" aria-label="이어서 실습하기">
-            {practiceLinks.map(p => (
-              <Link className="row" key={p.href} href={p.href}>
-                <span className="tx"><strong>{p.title}</strong><span>{p.meta}</span></span>
-                <ChevronRight className="go" aria-hidden />
-              </Link>
-            ))}
-            {lesson.lab && (
-              <a className="row" href={`${REPO_URL}/tree/main/labs/${lesson.lab}`} target="_blank" rel="noopener">
-                <span className="tx">
-                  <strong>GitHub Python 코드 랩 · <code>labs/{lesson.lab}</code></strong>
-                  <span>로컬 실행 · <code>cd labs &amp;&amp; pytest {lesson.lab}/tests</code></span>
-                </span>
-                <ChevronRight className="go" aria-hidden />
-              </a>
-            )}
-          </nav>}
-          {practiceHtml && (
-            <div className="prose ax-practice-prose" dangerouslySetInnerHTML={{ __html: practiceHtml }} />
-          )}
+        <section className="ax-sec lesson" id="theory">
+          <h2 className="sub" id={intro.id} dangerouslySetInnerHTML={{ __html: intro.title }} />
+          <StudyHtml html={intro.html} />
+          {lesson.slug === "workflow" ? <figure className="ax-graphic"><LostReply /></figure> : <LessonGraphic slug={lesson.slug} />}
+          <StudyHtml html={bridge} />
         </section>
-      </div>
 
-      <div id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz">
+        {main.map(s => (
+          <section className="ax-sec lesson" key={s.id}>
+            <h2 className={s.html.startsWith("<p>") ? "sub" : undefined} id={s.id} dangerouslySetInnerHTML={{ __html: s.title }} />
+            <StudyHtml html={s.html} />
+          </section>
+        ))}
+
         <AxQuiz key={lesson.slug} quizzes={lesson.quizzes}/>
-      </div>
 
-      <nav className="pn ax-pager" aria-label="이전, 다음 강의">
-        <Link href={prev.href}><span><small>{prev.label}</small><b>{prev.title}</b></span></Link>
-        <Link className="r" href={next.href}><span><small>{next.label}</small><b>{next.title}</b></span></Link>
-      </nav>
-    </div>
+        <section className="ax-sec">
+          <h2 id="more">더 알아보기</h2>
+          {slides.length > 0 && (
+            <Fold title={`슬라이드 ${slides.length}장으로 훑어보기`}>
+              <AxSlideDeck slug={lesson.slug} title={lesson.title} slides={slides} />
+            </Fold>
+          )}
+          {lesson.slug === "workflow" && <Fold title="세 가지 방법을 눌러 견줘 보기"><div className="ax-graphic"><Workflow /></div></Fold>}
+          {more.map(s => (
+            <Fold key={s.id} id={s.id} html={s.title}><div className="lesson"><StudyHtml html={s.html} /></div></Fold>
+          ))}
+        </section>
+
+        {(practiceLinks.length > 0 || lesson.lab || practice.length > 0) && (
+          <section className="ax-sec" id="practice">
+            <h2 id="practice-next">직접 해 보기</h2>
+            <nav className="rows" aria-label="이어서 실습하기">
+              {practiceLinks.map(p => (
+                <Link className="row" key={p.href} href={p.href}>
+                  <span className="tx"><strong>{p.title}</strong><span>{p.meta}</span></span>
+                  <ChevronRight className="go" aria-hidden />
+                </Link>
+              ))}
+              {lesson.lab && (
+                <a className="row" href={`${REPO_URL}/tree/main/labs/${lesson.lab}`} target="_blank" rel="noopener">
+                  <span className="tx">
+                    <strong>내 컴퓨터에서 하는 코드 랩</strong>
+                    <span><code>cd labs &amp;&amp; pytest {lesson.lab}/tests</code></span>
+                  </span>
+                  <ChevronRight className="go" aria-hidden />
+                </a>
+              )}
+            </nav>
+            {practice.map(s => (
+              <Fold key={s.id} id={s.id} html={s.title}><div className="lesson"><StudyHtml html={s.html} /></div></Fold>
+            ))}
+          </section>
+        )}
+      </div>
+      <LessonPager prev={link(i - 1)} next={link(i + 1)} />
+      <LessonTools />
+      <HashFold />
+    </ReadingFrame>
   );
 }

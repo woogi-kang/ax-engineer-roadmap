@@ -21,53 +21,53 @@
 .split .count { margin: 0; font-size: var(--fs-sm); color: var(--mute); }
 .field { display: block; margin-top: var(--sp-4); font-size: var(--fs-ui); color: var(--sub); }
 .field span { display: block; }
-.field input { width: 128px; min-height: 52px; margin-top: var(--sp-1); padding: 0 var(--sp-3); border: 1px solid var(--ctl); border-radius: var(--r-m); background: var(--card); color: var(--ink); font-size: var(--fs-h2); font-variant-numeric: tabular-nums; }
+.field input { width: 128px; min-height: 52px; margin-top: var(--sp-1); padding: 0 var(--sp-3); border: 1px solid var(--line); border-radius: var(--r-m); background: var(--card); color: var(--ink); font-size: var(--fs-h2); font-variant-numeric: tabular-nums; }
 .field input:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
 
 /* 판독기가 읽은 다섯 장 */
 .five { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-3); max-width: var(--w-text); margin-bottom: var(--sp-4); }
 .five button { display: grid; gap: 0; align-content: start; min-width: 0; padding: var(--sp-2); border: 2px solid var(--line); border-radius: var(--r-m); background: var(--card); color: var(--sub); font-size: var(--fs-sm); text-align: left; }
 .five button:hover { border-color: var(--ac-line); }
-.five button[aria-pressed="true"] { border-color: var(--ac); background: var(--ac-s); }
-.five small { margin-top: var(--sp-2); font-size: var(--fs-xs); color: var(--mute); }
+.five button[aria-pressed="true"] { border-color: var(--pri); background: var(--ac-s); }
+.five small { margin-top: var(--sp-2); font-size: var(--fs-sm); color: var(--mute); }
 .five b { font-size: var(--fs-ui); color: var(--ink); }
 
 /* 방향마다 잰 또렷한 정도 */
 .profile { margin: var(--sp-4) 0 0; }
-.profile svg { display: block; width: 100%; height: 64px; border-bottom: 1px solid var(--line2); }
+.profile svg { display: block; width: 100%; height: 64px; border-bottom: 1px solid var(--line); }
 .profile path { fill: none; stroke: var(--ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
-.profile div { position: relative; height: 20px; font-size: var(--fs-xs); }
+.profile div { position: relative; height: 20px; font-size: var(--fs-sm); }
 .profile div > * { position: absolute; transform: translateX(-50%); color: var(--mute); }
 .profile div b { color: var(--ink); }
 .profile figcaption { font-size: var(--fs-sm); color: var(--mute); }
 .knobs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-1) var(--sp-5); }
 
 /* 기준판. 사진 벽을 내려 보는 동안에도 숫자와 막대가 보이게 붙여 둬요. */
-.board { position: sticky; top: var(--top-h); z-index: 2; padding: var(--sp-3) var(--sp-4) 0; border: 1px solid var(--line2); border-radius: var(--r-m); background: var(--card); }
+.board { position: sticky; top: var(--top-h); z-index: 2; padding: var(--sp-3) var(--sp-4) 0; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--card); }
 .board > label { display: block; }
 .tally { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-5); margin: 0; padding: 0; list-style: none; font-size: var(--fs-ui); color: var(--mute); }
 .tally li { display: flex; align-items: center; gap: var(--sp-1); }
 .tally b { min-width: 2.6em; text-align: right; }
-.tally small { font-size: var(--fs-xs); color: var(--mute); }
+.tally small { font-size: var(--fs-sm); color: var(--mute); }
 .tally .over { color: var(--warn); font-weight: var(--fw-bold); }
-.strip { position: relative; margin: var(--sp-2) 8px 0; border-bottom: 1px solid var(--line2); cursor: ew-resize; touch-action: pan-y; user-select: none; }
+.strip { position: relative; margin: var(--sp-2) 8px 0; border-bottom: 1px solid var(--line); cursor: ew-resize; touch-action: pan-y; user-select: none; }
 .shade { position: absolute; inset: 0 auto 0 0; background: var(--surface-subtle); }
 .dot { position: absolute; display: block; height: 12px; transform: translateX(-50%); line-height: 0; pointer-events: none; }
 .dot .person { opacity: 0.6; }
-.strip i { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--ac); pointer-events: none; }
+.strip i { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--pri); pointer-events: none; }
 
 .extras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--sp-1) var(--sp-6); margin-top: var(--sp-3); }
 .extra { min-width: 0; }
 .extra > label:first-child { display: flex; align-items: center; gap: var(--sp-3); min-height: 44px; cursor: pointer; }
-.extra input[type="checkbox"] { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--ac); }
+.extra input[type="checkbox"] { flex: none; width: 18px; height: 18px; margin: 0; accent-color: var(--pri); }
 .extras + .advice { max-width: none; min-height: 3.4em; margin-top: var(--sp-3); }
 
 /* 사진 벽 */
 .wall { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: var(--sp-2); margin-top: var(--sp-3); }
-.wall button { display: grid; align-content: start; justify-items: start; gap: 2px; min-width: 0; min-height: 44px; padding: 3px; border: 2px solid var(--line); border-radius: var(--r-s); background: var(--card); font-size: var(--fs-xs); scroll-margin-top: 300px; }
+.wall button { display: grid; align-content: start; justify-items: start; gap: 2px; min-width: 0; min-height: 44px; padding: 3px; border: 2px solid var(--line); border-radius: var(--r-s); background: var(--card); font-size: var(--fs-sm); scroll-margin-top: 300px; }
 .wall button > span:first-child { width: 100%; transition: opacity 160ms ease-out; }
 .wall button > span:not(:first-child) { display: flex; align-items: center; gap: var(--sp-1); font-weight: var(--fw-semibold); }
-.wall small { font-size: var(--fs-xs); color: var(--mute); }
+.wall small { font-size: var(--fs-sm); color: var(--mute); }
 .wall button.person > span:first-child { opacity: 0.35; }
 .wall button.wrong { border-color: var(--warn); background: var(--warn-s); }
 .wall button.never { border-color: var(--err); background: var(--err-s); box-shadow: 0 0 0 1px var(--err); }
@@ -79,7 +79,7 @@
 .detail .split { grid-template-columns: minmax(0, 240px) minmax(0, 1fr); margin-top: 0; }
 .detail .verdict { display: flex; align-items: center; gap: var(--sp-2); }
 .nums { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); margin: var(--sp-3) 0 0; }
-.nums dt { font-size: var(--fs-xs); color: var(--mute); }
+.nums dt { font-size: var(--fs-sm); color: var(--mute); }
 .nums dd { margin: 0; font-size: var(--fs-h3); font-weight: var(--fw-bold); }
 
 @container (max-width: 860px) {

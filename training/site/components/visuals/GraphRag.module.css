@@ -1,7 +1,7 @@
 .visual {
   min-width: 0;
   color: var(--ink);
-  font-size: 15px;
+  font-size: var(--fs-ui);
   line-height: 1.55;
   overflow-wrap: anywhere;
   container-type: inline-size;
@@ -14,43 +14,43 @@
   cursor: pointer;
   background: var(--card);
   color: var(--sub);
-  font-size: 14px;
+  font-size: var(--fs-sm);
   text-align: left;
   padding: 9px 12px;
-  border: 1px solid var(--line2);
+  border: 1px solid var(--line);
   border-radius: var(--r-m);
 }
-.buttons button:hover { border-color: var(--ac); }
-.buttons button[aria-pressed="true"] { border-color: var(--ac); background: var(--ac-s); color: var(--ink); }
-.kind { margin: 8px 0 0; color: var(--sub); font-size: 13px; }
+.buttons button:hover { border-color: var(--pri); }
+.buttons button[aria-pressed="true"] { border-color: var(--pri); background: var(--ac-s); color: var(--ink); }
+.kind { margin: 8px 0 0; color: var(--sub); font-size: var(--fs-sm); }
 
 .graph { display: block; width: 100%; max-width: 600px; height: auto; margin: 18px auto 0; }
 .graphTall { display: none; width: 100%; max-width: 420px; height: auto; margin: 18px auto 0; }
 .graphTall .node text, .graphTall .community text { font-size: 11.5px; }
-.community rect { fill: var(--card); stroke: var(--line2); stroke-dasharray: 4 3; }
+.community rect { fill: var(--card); stroke: var(--line); stroke-dasharray: 4 3; }
 .community text { font-size: 10px; fill: var(--mute); font-weight: 650; }
 .community[data-on="true"] rect { fill: var(--ac-s); stroke: var(--ac); stroke-dasharray: none; }
 .community[data-on="true"] text { fill: var(--ac); }
-.edge { stroke: var(--line2); stroke-width: 1.2; }
+.edge { stroke: var(--line); stroke-width: 1.2; }
 .edge[data-on="true"] { stroke: var(--ac); stroke-width: 2.2; }
-.node circle { fill: var(--line2); }
+.node circle { fill: var(--line); }
 .node text { font-size: 9px; fill: var(--sub); }
 .node[data-on="true"] circle { fill: var(--ac); }
 .node[data-on="true"] text { fill: var(--ink); font-weight: 650; }
 .node[data-start="true"] circle { fill: var(--warn); r: 7; }
 
 .steps { margin: 14px 0 0; display: grid; gap: 6px; }
-.steps div { display: grid; grid-template-columns: 72px 1fr; gap: 8px; font-size: 14px; }
+.steps div { display: grid; grid-template-columns: 72px 1fr; gap: 8px; font-size: var(--fs-sm); }
 .steps dt { font-weight: 650; }
 .steps dd { margin: 0; color: var(--sub); }
 
 .picked {
   margin-top: 14px;
   padding: 10px 12px;
-  border: 1px solid var(--line2);
+  border: 1px solid var(--line);
   border-radius: var(--r-m);
   background: var(--card);
-  font-size: 14px;
+  font-size: var(--fs-sm);
 }
 .picked ul { margin: 6px 0 0; padding-left: 18px; }
 .picked li + li { margin-top: 4px; }
@@ -68,7 +68,7 @@
 .outcome[data-ok="true"] strong { color: var(--ok); }
 .outcome p { margin: 6px 0 0; color: var(--sub); }
 
-.foot { display: block; margin-top: 12px; color: var(--sub); font-size: 13px; }
+.foot { display: block; margin-top: 12px; color: var(--sub); font-size: var(--fs-sm); }
 
 @media (prefers-reduced-motion: no-preference) {
   .buttons button { transition: background-color var(--t-ui), border-color var(--t-ui), color var(--t-ui); }
@@ -81,5 +81,5 @@
   .graph { display: none; }
   .graphTall { display: block; }
   .steps div { grid-template-columns: 1fr; gap: 0; }
-  .outcome { padding: 12px; font-size: 14px; }
+  .outcome { padding: 12px; font-size: var(--fs-sm); }
 }
