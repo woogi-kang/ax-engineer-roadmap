@@ -14,7 +14,9 @@ import ChapterExperiment, { hasExperiment } from "./ChapterExperiment";
 import ChapterTabs, { type ChapterTab } from "./ChapterTabs";
 import DeckLayout from "./DeckLayout";
 import LessonTools from "./LessonTools";
-import ChapterPractice, { practiceOf } from "./practice/ChapterPractice";
+import ChapterPractice, { hasPracticeScreen, practiceOf, practiceParts } from "./practice/ChapterPractice";
+import PracticeOpen from "./practice/PracticeOpen";
+import PracticeScreen from "./practice/PracticeScreen";
 import ChapterQuiz from "./quiz/ChapterQuiz";
 import { loadQuiz } from "./quiz/data";
 import "./lesson.css";
@@ -91,13 +93,16 @@ export default async function ChapterBody({
   related,
   project,
   inset,
+  bar,
 }: {
-  chapter: { dir: string; title: string; slides: string; no?: string };
+  chapter: { dir: string; title: string; slides: string; no?: string; level?: string };
   related?: ChapterRef[];
   /** 과목을 마치고 하는 미니 프로젝트 */
   project?: { dir: string; title: string; logo: LogoKey };
   /** 이 id의 제목 바로 뒤에 넣을 그림 */
   inset?: { after: string; node: React.ReactNode };
+  /** 전체 화면 직접 해 보기 위에 놓을 강의 띠 */
+  bar?: React.ReactNode;
 }) {
   const { no, slides: file, title } = chapter;
   const extra = !no;
@@ -174,7 +179,11 @@ export default async function ChapterBody({
           </section>
         </div>
       )}
-      {practice && <div id="panel-practice" role="tabpanel" aria-labelledby="tab-practice" hidden><ChapterPractice dir={dir} no={no} /></div>}
+      {practice && <div id="panel-practice" role="tabpanel" aria-labelledby="tab-practice" hidden>
+        {hasPracticeScreen(dir) && <PracticeOpen className="btn practice-full">전체 화면으로 풀기</PracticeOpen>}
+        <ChapterPractice dir={dir} no={no} />
+      </div>}
+      {hasPracticeScreen(dir) && <PracticeScreen dir={dir} level={chapter.level} parts={practiceParts(dir)} bar={bar} />}
       {quiz && <div id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden><ChapterQuiz dir={dir} no={no} parts={parts} /></div>}
       {ref && (
         <div id="panel-ref" role="tabpanel" aria-labelledby="tab-ref" hidden>

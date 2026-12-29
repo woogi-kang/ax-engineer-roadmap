@@ -4,7 +4,7 @@ import { extraLogos } from "@/lib/logos";
 import { plainInline, renderInline } from "@/lib/inline";
 import { HarnessScope } from "@/components/StudyFigures";
 import { extraCoverSrc } from "@/components/ui";
-import ReadingFrame, { LessonHead, LessonPager } from "@/components/ReadingFrame";
+import ReadingFrame, { LessonBar, LessonHead, LessonPager } from "@/components/ReadingFrame";
 import ChapterBody from "@/components/ChapterBody";
 import JsonLd from "@/components/JsonLd";
 import TechnologyMark from "@/components/TechnologyMark";
@@ -41,15 +41,18 @@ export default async function ExtraPage({ params }: Params) {
   const prev = all[i - 1];
   const next = all[i + 1];
   const link = (x: { dir: string; title: string }) => ({ href: `/extras/${x.dir}/`, title: x.title });
+  const bar = {
+    short: e.title,
+    mini: e.title,
+    crumb: [{ href: "/tips/", title: "실전 심화" }, { href: "/tips/#extras", title: "번외 강의" }],
+    list: "/tips/#extras",
+    prev: prev && link(prev),
+    next: next && link(next),
+  };
   return (
     <ReadingFrame
       here={`/extras/${e.dir}/`}
-      short={e.title}
-      mini={e.title}
-      crumb={[{ href: "/tips/", title: "실전 심화" }, { href: "/tips/#extras", title: "번외 강의" }]}
-      list="/tips/#extras"
-      prev={prev && link(prev)}
-      next={next && link(next)}
+      {...bar}
       course={{ title: "번외 강의", groups: [{ title: "번외 강의", items: all.map(link) }] }}
     >
       <JsonLd
@@ -75,7 +78,7 @@ export default async function ExtraPage({ params }: Params) {
         title={e.title}
       />
       <p className="lede rd-lede">{e.dir === "agent-harness" ? "하네스는 AI 코딩 도구에 붙이는 규칙, 권한, 검사예요. AI가 파일을 함부로 지우지 못하게 막고, 고친 코드를 스스로 검사하게 하는 법을 봐요." : <span dangerouslySetInnerHTML={{ __html: renderInline(e.summary) }} />}</p>
-      <ChapterBody chapter={e} related={e.relatedChapters} inset={e.dir === "agent-harness" ? { after: "프롬프트에서-하네스까지", node: <HarnessScope /> } : undefined} />
+      <ChapterBody chapter={e} bar={<LessonBar {...bar} back />} related={e.relatedChapters} inset={e.dir === "agent-harness" ? { after: "프롬프트에서-하네스까지", node: <HarnessScope /> } : undefined} />
       <LessonPager prev={prev && link(prev)} next={next && link(next)} />
     </ReadingFrame>
   );
