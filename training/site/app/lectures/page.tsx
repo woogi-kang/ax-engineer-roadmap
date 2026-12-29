@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import CurriculumList from "@/components/CurriculumList";
 import JsonLd from "@/components/JsonLd";
 import { load } from "@/lib/content";
-import { chapterLogo } from "@/lib/logos";
-import startPaths from "@/content/start-paths.json";
 import { breadcrumbJsonLd, courseJsonLd, pageMeta } from "@/lib/seo";
 import "./lectures.css";
 
@@ -15,11 +13,7 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default function LecturesPage() {
-  const { areas, chapters, extras, projects } = load();
-  const path = startPaths.paths.new.chapters.map((no) => {
-    const c = chapters.find((x) => x.no === no)!;
-    return { dir: c.dir, title: c.title.replace(/ \([^()]*\)$/, ""), logo: chapterLogo(c.no, c.track, c.dir), stageNo: c.stageNo };
-  });
+  const { areas, stages, extras, projects } = load();
   return (
     <>
       <JsonLd
@@ -29,12 +23,12 @@ export default function LecturesPage() {
             name: "개발 기초 무료 강의 커리큘럼",
             description: "터미널, Git, 파이썬, Docker, 데이터베이스, 데이터 분석, React, Next.js를 슬라이드와 브라우저 실습으로 익히는 무료 강의예요.",
             path: "/lectures/",
-            items: chapters.map((c) => ({ name: `${c.label} · ${c.title}`, path: `/chapters/${c.dir}/` })),
+            items: stages.map((s) => ({ name: s.title, path: s.href })),
           }),
         ]}
       />
       <noscript><style>{`.catalog-results .stage[hidden] { display: grid !important; }`}</style></noscript>
-      <CurriculumList areas={areas} extras={extras} path={path} projects={projects.length} />
+      <CurriculumList areas={areas} extras={extras} projects={projects.length} />
     </>
   );
 }

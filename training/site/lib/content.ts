@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { parseFragment, type DefaultTreeAdapterTypes } from "parse5";
 import display from "../content/course-display.json";
+import intros from "../content/course-intro.json";
 
 export const ROOT = path.resolve(process.cwd(), "..");
 export const REPO_URL = "https://github.com/woogi-kang/ax-engineer-roadmap";
@@ -68,6 +69,8 @@ export type Group = { title: string; from: string; to: string; chapters: Chapter
 export type Stage = {
   no: number; title: string; summary: string; groups: Group[]; from: string; to: string; range: string; count: number;
   logo: LogoKey; areaId: string; areaTitle: string;
+  /** 과목 화면 주소, "/lectures/python/" */
+  href: string;
   /** 과목 띠와 첫 화면에 쓰는 짧은 이름 */
   short: string;
   /** 과목 화면 제목 아래 한 줄 */
@@ -132,6 +135,8 @@ export function load() {
 
   const stages: Stage[] = raw.stages.map((stage, si) => {
     const s = display.stages[si] ?? stage;
+    const slug = (intros as unknown as Record<string, { slug: string } | undefined>)[stage.title]?.slug;
+    if (!slug) throw new Error(`과목 ${stage.title}: 소개가 없어요. content/course-intro.json에 한 칸 더해 주세요`);
     let seq = 0;
     const groups = s.groups.map((g) => {
       const list = chapters.filter((c) => (Number(c.no) >= Number(g.from) && Number(c.no) <= Number(g.to)) || g.also?.includes(c.no));
@@ -167,6 +172,7 @@ export function load() {
       range,
       count: groups.reduce((n, g) => n + g.chapters.length, 0),
       logo: "git" as LogoKey,
+      href: `/lectures/${slug}/`,
       areaId: "",
       areaTitle: "",
       short: s.title,

@@ -9,6 +9,11 @@
 .tips-flow .is-human b { font-weight: var(--fw-semibold); color: var(--ac); }
 .tips-key { display: flex; align-items: center; gap: 6px; margin-top: 18px; font-size: var(--fs-ui); font-weight: var(--fw-medium); line-height: 1.5; color: var(--mute); }
 .tips-key svg { width: 18px; height: 18px; color: var(--ac); }
+/* 하네스 설명과 질문은 글 폭으로 */
+.tips-what { max-width: var(--w-read); }
+.tips-what .ptable b { font-weight: var(--fw-semibold); color: var(--ink); }
+.tips-what .folds p { max-width: none; line-height: var(--lh-read); color: var(--sub); }
+.tips-what .ptable a { color: var(--ac); text-decoration: underline; text-underline-offset: 3px; }
 .tips-page .rows { list-style: none; }
 .tips-no { flex: none; width: 24px; text-align: center; font-size: var(--fs-step); font-weight: var(--fw-bold); color: var(--ac); }
 @media (max-width: 640px) {

@@ -19,6 +19,7 @@ export type MenuKey = (typeof MENU)[number][0];
 /** 휴대폰 메뉴와 찾기 창에 머리글 메뉴와 함께 보이는 화면 */
 export const MORE_LINKS = [
   ["시작하기", "/start/"],
+  ["AX 엔지니어란?", "/ax-engineer/"],
   ["용어 사전", "/glossary/"],
   ["소식", "/updates/"],
   ["이용 안내", "/legal/"],
@@ -32,6 +33,7 @@ export const FOOTER_PATH = [
   ["tips", "실전 심화", "/tips/"],
 ] as const;
 export const FOOTER_FIND = [
+  ["AX 엔지니어란?", "/ax-engineer/"],
   ["전체 로드맵", "/roadmap/"],
   ["사례·자료", "/cases/"],
   ["채용 현황", "/library/jobs/"],
@@ -45,7 +47,7 @@ export function menuOf(path: string): MenuKey | "" {
   if (section === "cases") return "library";
   if (section === "chapters" || section === "lectures") return "lectures";
   if (section === "extras" || section === "tips") return "tips";
-  if (section === "start") return "roadmap";
+  if (section === "start" || section === "ax-engineer") return "roadmap";
   if (section === "ax" || section === "roadmap") return section;
   return "";
 }

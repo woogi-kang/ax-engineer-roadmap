@@ -36,7 +36,7 @@ export function homeNews(limit = 3): HomeNews[] {
   const added = stages.flatMap((s) => {
     const days = new Map<string, number>();
     for (const c of s.groups.flatMap((g) => g.chapters)) if (c.added && !written.has(c.added)) days.set(c.added, (days.get(c.added) ?? 0) + 1);
-    return [...days].map(([date, n]): HomeNews & { no: number } => ({ href: `/lectures/#stage-${s.no}`, date, title: `${s.title} 강의 ${COUNT[n] ? COUNT[n] + " " : n}편`, logo: s.logo, no: s.no }));
+    return [...days].map(([date, n]): HomeNews & { no: number } => ({ href: s.href, date, title: `${s.title} 강의 ${COUNT[n] ? COUNT[n] + " " : n}편`, logo: s.logo, no: s.no }));
   });
   return [...added.sort((a, b) => b.no - a.no), ...notes].sort((a, b) => b.date.localeCompare(a.date)).slice(0, limit).map(({ href, date, title, logo }) => ({ href, date, title, logo }));
 }

@@ -65,7 +65,7 @@ npm run qa:click # 찾기, 거르기, 플레이어, 탭, 실습 칸, 확인 문�
 | `/start/`, `/glossary/` | 이 사이트가 누구를 위한 곳인지와 시작점, 용어 사전 | 공통 |
 | `/roadmap/`, `/roadmap/<주제>/` | 상황별 학습 경로 네 가지, 로드맵 5단계와 주제 | 로드맵 |
 | `/ax/`, `/ax/<주제>/`, `/ax/projects/<프로젝트>/`, `/ax/lab/` | 도해와 퀴즈가 있는 강의, 실무 프로젝트, 설계 실습 | AX 실무 |
-| `/lectures/`, `/chapters/<폴더>/`, `/tips/`, `/extras/<폴더>/`, `/tips/harness/<주제>/` | 개발 기초 목록과 강의, 실전 심화(번외 강의와 에이전트 심화 목록), 번외 강의, 에이전트 심화 강의. `/tips/harness/`는 `/tips/#harness`로 보내요 | 강의 |
+| `/lectures/`, `/lectures/<과목>/`, `/chapters/<폴더>/`, `/tips/`, `/extras/<폴더>/`, `/tips/harness/<주제>/` | 개발 기초 목록과 과목 소개(`content/course-intro.json`), 강의, 실전 심화(번외 강의와 에이전트 심화 목록), 번외 강의, 에이전트 심화 강의. `/tips/harness/`는 `/tips/#harness`로 보내요 | 강의 |
 | `/cases/` | 실무 프로젝트, 업무 사례와 양식을 한곳에서 보는 첫 화면 | 사례와 자료 |
 | `/library/`, `/library/cases/<id>/` | 업무 사례 목록과 상세 | 사례와 자료 |
 | `/library/public/`, `/library/failures/`, `/library/templates/`(+`<양식>/`) | 공개 사례, 실패·중단, 템플릿 | 사례와 자료 |

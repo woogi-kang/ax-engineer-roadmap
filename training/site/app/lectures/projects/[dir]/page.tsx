@@ -90,7 +90,7 @@ export default async function ProjectPage({ params }: Params) {
         data={[
           breadcrumbJsonLd([
             ["개발 기초", "/lectures/"],
-            [p.stageTitle, `/lectures/#stage-${p.stageNo}`],
+            [p.stageTitle, stage.href],
             [p.title, `/lectures/projects/${p.dir}/`],
           ]),
           learningResourceJsonLd({
@@ -99,8 +99,8 @@ export default async function ProjectPage({ params }: Params) {
             path: `/lectures/projects/${p.dir}/`,
             educationalLevel: p.level,
             teaches: plainInline(p.goal),
-            isPartOfName: `개발 기초 · ${p.stageTitle}`,
-            isPartOfPath: "/lectures/",
+            isPartOfName: p.stageTitle,
+            isPartOfPath: stage.href,
             keywords: [p.stageTitle, "미니 프로젝트", p.title],
           }),
         ]}
@@ -121,7 +121,7 @@ export default async function ProjectPage({ params }: Params) {
           <dl>
             <div><dt>난이도</dt><dd className="lv" data-lv={p.level}>{p.level}</dd></div>
             <div><dt>예상 시간</dt><dd>{p.hours}시간</dd></div>
-            <div><dt>복습</dt><dd><Link href={`/lectures/#stage-${p.stageNo}`}>{stage.short} {p.range}</Link></dd></div>
+            <div><dt>복습</dt><dd><Link href={stage.href}>{stage.short} {p.range}</Link></dd></div>
           </dl>
           <ul>
             {show.files.map((f) => {

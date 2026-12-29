@@ -9,6 +9,8 @@ const cur = JSON.parse(fs.readFileSync(path.join(SITE, "..", "curriculum.json"),
 const published = JSON.parse(fs.readFileSync(path.join(SITE, "..", "course-source.json"), "utf8")).published;
 const pdfs = JSON.parse(fs.readFileSync(path.join(SITE, "..", "pdf-manifest.json"), "utf8"));
 const names = new Set(cur.chapters.map(c => c.dir));
+const intros = JSON.parse(fs.readFileSync(path.join(SITE, "content/course-intro.json"), "utf8"));
+const courses = cur.stages.map((s) => `lectures/${intros[s.title].slug}`);
 const foldersOnDisk = fs.readdirSync(path.join(SITE, ".."), {withFileTypes:true})
   .filter(dir => dir.isDirectory() && /^\d{2,}-/.test(dir.name)).map(dir => dir.name);
 if (names.size !== cur.chapters.length || foldersOnDisk.length !== names.size ||
@@ -33,6 +35,8 @@ const need = [
   ...cur.extras.map((e) => `decks/extras/${e.dir}/${e.slides}`),
   ...cur.updates.map((u) => `updates/${u.dir}/index.html`),
   ...cur.projects.map((p) => `lectures/projects/${p.dir}/index.html`),
+  ...courses.map((d) => `${d}/index.html`),
+  "ax-engineer/index.html",
 ];
 const missing = need.filter((p) => !fs.existsSync(path.join(OUT, p)));
 if (missing.length) {
@@ -86,6 +90,13 @@ const routes = slidesByRoute.map(([route]) => route);
 if (links.length !== routes.length || routes.some(route => !links.includes(route))) {
   throw new Error("개발 기초 목록과 커리큘럼의 주소가 다르거나 중복됐어요.");
 }
+// 강의는 과목 화면 한 곳에만 있어야 하고, 목록에서 모든 과목으로 갈 수 있어야 해요.
+const inCourses = courses.flatMap((d) => Array.from(content(d).matchAll(/class="ch-row"[^>]*href="\/chapters\/([^"/]+)\/"/g), (m) => m[1]));
+if (inCourses.length !== cur.chapters.length || cur.chapters.some((c) => !inCourses.includes(c.dir))) {
+  throw new Error("과목 화면에 빠지거나 겹친 강의가 있어요.");
+}
+const away = courses.filter((d) => !listing.includes(`href="/${d}/"`));
+if (away.length) throw new Error("개발 기초 목록에서 갈 수 없는 과목: " + away.join(", "));
 // 미니 프로젝트는 단계와 마무리를 접어 두니, 예전 주소(#prep, #step-2, #answer 등)가 모두 남아 있는지 봐요.
 for (const p of cur.projects) {
   const html = content(`lectures/projects/${p.dir}`);
@@ -110,7 +121,7 @@ for (const name of fs.readdirSync(OUT, { recursive: true })) {
 }
 const news = content("updates");
 const indexed = new Set(JSON.parse(fs.readFileSync(path.join(OUT, "search.json"), "utf8")).map(item => item.h));
-for (const route of [...routes, ...collections, "lectures", "start", "glossary", "updates", "legal"]) {
+for (const route of [...routes, ...collections, ...courses, "ax-engineer", "lectures", "start", "glossary", "updates", "legal"]) {
   if (!indexed.has("/" + route + "/")) throw new Error(route + " 검색 색인 누락");
 }
 for (const { dir } of cur.chapters) {

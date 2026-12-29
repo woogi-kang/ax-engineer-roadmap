@@ -1,4 +1,4 @@
-/* 개발 기초(/lectures/): 과목 고르기 → 과목 하나의 강의 줄. 어떤 화면을 보일지는 components/CurriculumList.tsx가 주소의 # 뒤로 정해요. */
+/* 개발 기초(/lectures/)의 과목 고르기와 찾기, 과목 화면(/lectures/<과목>/)의 강의 줄과 소개. 두 화면이 같은 강의 줄을 써요. */
 .lecture-catalog .filters { margin-bottom: var(--sp-3); }
 .lecture-catalog .search-in { flex: 1 1 320px; }
 .lecture-catalog .search-in input::-webkit-search-cancel-button { display: none; }
@@ -36,13 +36,13 @@
 .course-strip a:focus-visible { outline-offset: -2px; }
 
 /* 과목 하나 */
-.catalog-results .stage { display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: 56px; align-items: start; margin: 0; padding: 0; border: 0; }
+:is(.catalog-results .stage, .course-two) { display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: 56px; align-items: start; margin: 0; padding: 0; border: 0; }
 .stage-h { display: flex; align-items: center; gap: 18px; margin: 36px 0 12px; }
 .stage-t { font-size: clamp(26px, 2.4vw, 34px); line-height: 1.3; letter-spacing: -.02em; }
 .lecture-catalog :is(h1, .stage-t):focus:not(:focus-visible) { outline: none; }
 .stage-h p { font-size: var(--fs-title); line-height: 1.5; color: var(--mute); }
 .ch-group { margin-top: 26px; scroll-margin-top: var(--sp-6); }
-.ch-group h3 { margin-bottom: 6px; font-weight: var(--fw-bold); line-height: 1.4; }
+.ch-group h2 { margin-bottom: 6px; font-size: var(--fs-group); letter-spacing: 0; font-weight: var(--fw-bold); line-height: 1.4; }
 .ch-group ul { list-style: none; margin: 0; padding: 0; }
 .ch-row { display: flex; align-items: center; gap: 18px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .ch-pic { flex: none; width: 72px; height: 48px; border-radius: var(--r-b); background: var(--surface-subtle); }
@@ -52,6 +52,13 @@
 .ch-row .kw { margin-left: auto; font-family: var(--font-mono); font-size: var(--fs-ui); line-height: 1.4; color: var(--mute); white-space: nowrap; }
 .ch-row .lv { flex: none; width: 56px; text-align: right; }
 .ch-row:hover b { color: var(--ac); }
+
+/* 과목 소개: 강의 줄 위의 두 문장, 아래의 할 수 있는 일, 미니 프로젝트, 먼저 들을 과목, 질문 */
+.course-intro { max-width: var(--w-read); margin: var(--sp-5) 0 0; font-size: var(--fs-lede); line-height: var(--lh-read); color: var(--sub); }
+.course-two .ch-group { scroll-margin-top: calc(var(--top-h) + var(--sp-4)); }
+.course-two .rows .lv { flex: none; }
+.course-faq p { max-width: none; line-height: var(--lh-read); color: var(--sub); }
+.course-faq a { display: inline-block; margin-top: var(--sp-2); color: var(--ac); text-decoration: underline; text-underline-offset: 3px; }
 
 /* 옆 칸 */
 .stage-side { display: grid; gap: var(--sp-5); padding-top: 52px; }
@@ -75,7 +82,7 @@
 @media (max-width: 1000px) {
   .area { grid-template-columns: 180px minmax(0, 1fr); }
   .area ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .catalog-results .stage { grid-template-columns: minmax(0, 1fr); gap: var(--sp-10); }
+  :is(.catalog-results .stage, .course-two) { grid-template-columns: minmax(0, 1fr); gap: var(--sp-10); }
   .stage-side { padding-top: 0; }
 }
 @media (max-width: 640px) {
@@ -92,7 +99,7 @@
   .stage-h { gap: 14px; margin: 24px 0 8px; }
   .stage-h .lg { --s: 44px !important; }
   .stage-h p { font-size: var(--fs-body); }
-  .ch-group h3 { font-size: var(--fs-title); }
+  .ch-group h2 { font-size: var(--fs-title); }
   .ch-row { gap: 14px; padding: 9px 0; }
   .ch-t { display: block; }
   .ch-row b { display: block; }
