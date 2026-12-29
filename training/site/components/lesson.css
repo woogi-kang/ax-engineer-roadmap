@@ -5,7 +5,7 @@
 .lesson .prose > *:first-child { margin-top: 4px; }
 
 /* 복사 버튼 */
-.lesson .copy { all: unset; box-sizing: border-box; flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px; width: 32px; height: 32px; border-radius: var(--r-s); color: var(--mute); cursor: pointer; font-size: var(--fs-xs); font-weight: var(--fw-semibold); }
+.lesson .copy { all: unset; box-sizing: border-box; flex: none; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 5px; width: 32px; height: 32px; border-radius: var(--r-s); color: var(--mute); cursor: pointer; font-size: var(--fs-xs); font-weight: var(--fw-semibold); }
 .lesson .copy.copy-tx { width: auto; height: 28px; padding: 0 9px; }
 .lesson .copy:hover { background: var(--hover); color: var(--ink); }
 .lesson .copy:focus-visible { outline: 2px solid var(--ac); outline-offset: 1px; }
@@ -17,13 +17,13 @@
 
 /* 코드 칸 */
 /* 코드 칸: 언제나 어두운 IDE 판. 위 띠에 언어 이름과 복사 버튼 */
-.lesson .cb { margin: 16px 0; border-radius: var(--r-m); background: var(--ide-bg); overflow: hidden; border: 1px solid var(--ide-line); }
-.lesson .cb-h { display: flex; align-items: center; justify-content: space-between; min-height: 36px; padding: 4px 8px 4px 14px; background: var(--ide-head); border-bottom: 1px solid var(--ide-line); }
-.lesson .cb-l { font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--ide-mute); letter-spacing: 0.02em; }
+.lesson .cb { margin: var(--sp-5) 0 var(--sp-6); border-radius: var(--r-l); background: var(--ide-bg); overflow: hidden; border: 1px solid var(--ide-line); }
+.lesson .cb-h { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 4px 8px 4px 20px; background: var(--ide-head); border-bottom: 1px solid var(--ide-line); }
+.lesson .cb-l { font-family: var(--font-sans); font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--ide-mute); }
 .lesson .cb-h .copy { color: var(--ide-mute); }
 .lesson .cb-h .copy:hover { color: var(--syn-fg); background: var(--ide-line); }
 .lesson .cb-h .copy.done { color: var(--ide-prompt); }
-.lesson .cb pre { margin: 0; border-radius: 0; padding: 14px 16px; font-family: var(--font-mono); font-size: var(--fs-ui); line-height: 1.65; background: var(--ide-bg); color: var(--syn-fg); scrollbar-color: var(--ide-line) transparent; }
+.lesson .cb pre { margin: 0; border-radius: 0; padding: 16px 20px 18px; font-family: var(--font-mono); font-size: var(--fs-body); line-height: 1.65; background: var(--ide-bg); color: var(--syn-fg); scrollbar-color: var(--ide-line) transparent; }
 .lesson .cb pre code { display: block; font-size: inherit; }
 .lesson .cb pre::selection, .lesson .cb pre *::selection { background: var(--ide-sel); }
 /* 여러 줄 코드 칸: VS Code처럼 줄 번호(복사에는 안 들어가요) */
@@ -96,8 +96,8 @@
 .lesson .fix dd { margin: 0; overflow-wrap: anywhere; }
 
 /* 실습 단계 번호 */
-.lesson h3.step { display: flex; align-items: center; gap: 10px; margin-top: 26px; font-size: var(--fs-h3); }
-.lesson h3.step:first-of-type { margin-top: 10px; }
+.lesson .prose h3.step { display: flex; align-items: center; gap: 10px; }
+.lesson .prose h3.step:first-of-type { margin-top: var(--sp-4); }
 .step-n { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ac-s); color: var(--ac); font-size: var(--fs-sm); font-weight: var(--fw-bold); font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
 
 /* 표: 한글은 낱말 중간에서 줄을 바꾸지 않아요. 칸이 좁으면 표가 넓어지고 가로로 밀어 봐요 */
@@ -108,7 +108,8 @@
   .lesson .cmds, .lesson .fixes { grid-template-columns: minmax(0, 1fr); }
   .lesson .fix dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .lesson .fix dd + dt { margin-top: 6px; }
-  .lesson .cb pre { font-size: var(--fs-sm); }
+  .lesson .cb pre { font-size: var(--fs-ui); padding: 14px 16px 16px; }
+  .lesson .cb-h { padding-left: 16px; }
 }
 
 /* 교안: 왼쪽 절 목록 + 고른 절 하나 */
