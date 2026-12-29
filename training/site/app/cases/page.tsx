@@ -16,7 +16,7 @@ const DESC =
 
 export const metadata: Metadata = pageMeta({
   path: "/cases/",
-  title: "사례·자료",
+  title: "AI 도입 사례와 AX 실무 자료",
   description: DESC,
   keywords: ["AX 도입 사례", "AI 업무 자동화 사례", "AI 실패 사례", "AX 실무 템플릿", "엔터프라이즈 AI 사례"],
 });

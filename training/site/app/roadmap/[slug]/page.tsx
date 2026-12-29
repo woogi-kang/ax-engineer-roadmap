@@ -14,6 +14,8 @@ import { Logo, More, PageHead, SecHead } from "@/components/ui";
 import JsonLd from "@/components/JsonLd";
 import LecCard from "@/components/LecCard";
 import { articleJsonLd, breadcrumbJsonLd, pageMeta } from "@/lib/seo";
+import { joinDescription } from "@/lib/seo-text";
+import { changedOn } from "@/lib/lastmod";
 import OpenOnHash from "./OpenOnHash";
 import "./topic.css";
 
@@ -25,11 +27,20 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const t = topicBySlug((await params).slug);
   const stage = roadmap().stages[t.stage - 1];
-  const fallbackDesc = `AX 엔지니어 로드맵 ${t.stage}단계(${stage.title})의 '${t.t}' 주제 기준 문서, 산출물과 통과 기준을 정리해요.`;
+  // "P1 · 안전한 보조 도구"는 검색 결과에서 뜻이 통하게 이름을 앞에 둬요
+  const [, code, bare] = /^(P\d) · (.+)$/.exec(t.t) ?? [];
+  const goal = t.kind === "step" ? firstPara(findSec(topicSections(t).secs, /^목적/)?.md).split(/(?<=[.?!]) /)[0] : t.q;
+  const about = {
+    doc: `AX 엔지니어 로드맵 ${t.stage}단계 문서 '${t.t}'의 내용을 옮겼어요.`,
+    area: `AX 엔지니어 로드맵 ${t.stage}단계 '${t.t}'에서 알아야 할 것과 그 까닭을 정리했어요.`,
+    step: `AX 엔지니어 로드맵 ${t.stage}단계 '${t.t}'의 할 일, 산출물, 통과 기준을 정리했어요.`,
+    project: `AX 엔지니어 로드맵 ${t.stage}단계 프로젝트의 확인할 결과, 통과 기준, 중단 조건을 정리했어요.`,
+  }[t.kind];
   return pageMeta({
     path: `/roadmap/${t.slug}/`,
-    title: `${t.t} · 로드맵`,
-    description: t.q || fallbackDesc,
+    title: `${bare ? `${bare} 프로젝트(${code})` : t.t} · AX 엔지니어 로드맵`,
+    description: joinDescription([goal || about, goal && about]),
+    modifiedTime: changedOn(t.path),
     type: "article",
     section: `로드맵 ${t.stage}단계`,
     keywords: [t.t, "AX 엔지니어 로드맵", stage.title, "AI 업무 전환"],
@@ -205,7 +216,7 @@ export default async function TopicPage({ params }: Params) {
             headline: t.t,
             description: ask || `AX 엔지니어 로드맵 ${t.stage}단계(${stage.title})의 '${t.t}' 기준 문서예요.`,
             path: `/roadmap/${t.slug}/`,
-            dateModified: r.date || undefined,
+            dateModified: changedOn(t.path),
             section: `${t.stage}단계 · ${stage.title}`,
             keywords: [t.t, stage.title, "AX 엔지니어 로드맵"],
           }),

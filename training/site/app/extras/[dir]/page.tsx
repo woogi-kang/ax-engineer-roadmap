@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const e = get((await params).dir);
   return pageMeta({
     path: `/extras/${e.dir}/`,
-    title: `번외 ${e.title}`,
+    title: `${e.title} · 번외 강의`,
     description: plainInline(e.summary),
     image: extraCoverSrc(e.dir),
     imageAlt: `번외 강의 ${e.title} 표지`,

@@ -14,6 +14,7 @@ import { visit } from "unist-util-visit";
 import type { Root, Element } from "hast";
 import { ROOT, REPO_URL } from "./content";
 import { rehypeHighlight } from "./highlight";
+import { publicImageSize } from "./image-size";
 
 const courseDir = /^(?:\d+-[a-z0-9-]+|extras\/[a-z0-9-]+)$/;
 const decks = path.join(ROOT, "site/public/decks");
@@ -134,7 +135,11 @@ function rewrite(map: Mapper) {
         el.properties.target = "_blank";
         el.properties.rel = ["noopener"];
       }
-      if (el.tagName === "img") el.properties.loading = "lazy";
+      if (el.tagName === "img") {
+        el.properties.loading = "lazy";
+        const size = publicImageSize(nv);
+        if (size) Object.assign(el.properties, size);
+      }
       // 폴더 링크는 여는 대신 zip을 받으니, 받는 파일이라고 링크에 적어요
       if (el.tagName === "a" && /^\/(?:decks|projects)\/.+\.zip$/.test(nv)) {
         el.properties.download = zipName(nv);

@@ -8,6 +8,7 @@ import { More, PageHead, SecHead } from "@/components/ui";
 import JsonLd from "@/components/JsonLd";
 import OrgMark from "@/components/OrgMark";
 import { articleJsonLd, breadcrumbJsonLd, pageMeta } from "@/lib/seo";
+import { fitTitle } from "@/lib/seo-text";
 import "../../library.css";
 
 import flows from "@/content/public-flows.json";
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     : undefined;
   return pageMeta({
     path: `/library/public/${id}/`,
-    title: `${p?.org ?? ""}: ${p?.w ?? ""} · 공개 AX 사례`,
+    title: p && fitTitle([`${p.org} AI 도입 사례: ${p.w}`, `${p.org}: ${p.w}`]),
     description: desc,
     type: "article",
     modifiedTime: p?.checked,
