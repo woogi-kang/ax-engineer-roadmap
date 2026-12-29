@@ -12,7 +12,7 @@ const DESC = "사이트와 커리큘럼의 주요 업데이트 노트와 날짜�
 
 export const metadata: Metadata = pageMeta({
   path: "/updates/",
-  title: "소식",
+  title: "새 강의와 업데이트 소식",
   description: DESC,
   keywords: ["AX Engineer Roadmap 업데이트", "릴리스 노트", "새 강의 공개", "커리큘럼 변경 사항"],
 });

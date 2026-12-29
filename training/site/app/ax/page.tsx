@@ -8,7 +8,7 @@ import "./study.css";
 
 export const metadata: Metadata = pageMeta({
   path: "/ax/",
-  title: "AX 엔지니어링",
+  title: `AX 엔지니어링 무료 강의 ${lessons.length}강`,
   description:
     `오리엔테이션부터 운영과 정착까지 여섯 파트로 AX 엔지니어링 ${lessons.length}강과 브라우저 실습, 로컬 코드 랩을 익혀요.`,
   keywords: ["AX 엔지니어링", "AI 업무 자동화 강의", "RAG 실습", "LLM 평가 Eval", "로컬 LLM", "AI 에이전트 MCP"],

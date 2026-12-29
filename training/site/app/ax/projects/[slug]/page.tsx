@@ -14,6 +14,7 @@ import JsonLd from "@/components/JsonLd";
 import { projects, lessons, axNumber } from "@/lib/ax";
 import { getChapter } from "@/lib/content";
 import { breadcrumbJsonLd, learningResourceJsonLd, pageMeta } from "@/lib/seo";
+import { joinDescription } from "@/lib/seo-text";
 import { projectText } from "@/lib/study";
 import "../../study.css";
 
@@ -26,7 +27,7 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
   return pageMeta({
     path: `/ax/projects/${slug}/`,
     title: `${title} · AX 실습 프로젝트`,
-    description: summary,
+    description: joinDescription([summary, "실습 파일을 내려받아 따라 해 보는 무료 AX 실습 프로젝트예요."]),
     type: "article",
     section: "AX 실무 실습",
     keywords: [title, "AX 실습 프로젝트", "브라우저 AI 실습", "업무 자동화 예제"],

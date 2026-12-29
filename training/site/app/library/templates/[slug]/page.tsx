@@ -7,6 +7,8 @@ import { PageHead, SecHead } from "@/components/ui";
 import CopyText from "@/components/CopyText";
 import JsonLd from "@/components/JsonLd";
 import { articleJsonLd, breadcrumbJsonLd, pageMeta } from "@/lib/seo";
+import { joinDescription } from "@/lib/seo-text";
+import { changedOn } from "@/lib/lastmod";
 import { TEMPLATE_DESC } from "../desc";
 import "../../library.css";
 
@@ -25,8 +27,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const desc = TEMPLATE_DESC[t.slug] || `AX 프로젝트 실무에서 바로 복사해 쓸 수 있는 '${t.t}' 마크다운 양식이에요.`;
   return pageMeta({
     path: `/library/templates/${t.slug}/`,
-    title: `${t.t} · 실무 템플릿`,
-    description: desc,
+    title: `${t.t} · AX 실무 템플릿`,
+    description: joinDescription([desc, "AX 프로젝트에서 복사해 쓰는 무료 마크다운 양식이에요."]),
+    modifiedTime: changedOn(t.path),
     type: "article",
     section: "실무 템플릿",
     keywords: [t.t, "AX 실무 템플릿", "마크다운 양식", "AI 업무 설계"],
@@ -98,6 +101,7 @@ export default async function TemplatePage({ params }: Params) {
             headline: t.t,
             description: TEMPLATE_DESC[t.slug] || `AX 실무용 '${t.t}' 양식이에요.`,
             path: `/library/templates/${t.slug}/`,
+            dateModified: changedOn(t.path),
             section: "실무 템플릿",
             keywords: [t.t, "AX 템플릿", "실무 양식"],
           }),

@@ -7,6 +7,7 @@ import { PageHead, SecHead } from "@/components/ui";
 import JsonLd from "@/components/JsonLd";
 import OrgMark from "@/components/OrgMark";
 import { articleJsonLd, breadcrumbJsonLd, pageMeta } from "@/lib/seo";
+import { fitTitle } from "@/lib/seo-text";
 import "../../library.css";
 
 type Params = { params: Promise<{ id: string }> };
@@ -19,11 +20,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const lib = library();
   const f = lib.fails.find((x) => x.id === id);
   const desc = f
-    ? `${f.org}(${f.domain})의 AI 도입 실패·중단 공개 기록이에요. ${f.change} — ${f.happened}`
+    ? `${f.org}의 AI 실패·중단 공개 기록이에요. ${f.change} ${f.happened}`
     : undefined;
   return pageMeta({
     path: `/library/failures/${id}/`,
-    title: `${f?.org ?? ""} · 실패·중단 사례`,
+    title: f && fitTitle([`${f.org} AI 실패·중단 사례: ${f.domain}`, `${f.org} AI 실패·중단 사례`]),
     description: desc,
     type: "article",
     modifiedTime: lib.failMeta.checked,
@@ -63,7 +64,7 @@ export default async function FailurePage({ params }: Params) {
           articleJsonLd({
             type: "Article",
             headline: `${f.org} · ${f.domain} (실패·중단 사례)`,
-            description: `${f.change} — ${f.happened}`,
+            description: `${f.change} ${f.happened}`,
             path: `/library/failures/${f.id}/`,
             dateModified: lib.failMeta.checked,
             section: "실패·중단 사례",

@@ -14,7 +14,7 @@ const DESC = "고객·매출, 사람·협업, 재무·구매, 데이터·운영 
 
 export const metadata: Metadata = pageMeta({
   path: "/library/",
-  title: "AX 업무 설계 사례",
+  title: "AX 업무 설계 사례 · 업무별 AI 자동화",
   description: DESC,
   keywords: ["AX 업무 설계 사례", "AI 자동화 설계", "VOC 자동화", "업무별 AI 도입", "실행 예제"],
 });
