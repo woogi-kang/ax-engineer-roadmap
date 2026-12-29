@@ -1,33 +1,38 @@
 {
-  "_설명": "시작하기 화면(/start/)의 길마다 이어서 볼 로드맵 주제와 강의 챕터예요. 키는 홈 시작 타일과 같아요(#new #dev #biz #run). 근거는 로드맵 레포 README '나에게 맞는 시작점'과 learning-paths/entry-routes.md예요. route는 entry-routes.md '내 경험과 가까운 경로' 표의 줄 번호(0부터), start는 README 표의 줄 번호예요.",
+  "_설명": "시작하기 화면(/start/)의 길마다 이어서 볼 로드맵 주제와 강의 챕터예요. 키는 홈 시작 타일과 같아요(#new #dev #biz #run). 근거는 로드맵 레포 README '나에게 맞는 시작점'과 learning-paths/entry-routes.md예요. lessons는 강의 번호마다 화면에 쓰는 짧은 이름과 한 줄 설명, result는 길 끝의 첫 결과물이에요.",
+  "lessons": {
+    "01": ["터미널 기본 명령어", "글자로 컴퓨터 다루기"],
+    "09": ["파이썬 개발 환경 만들기", "내 컴퓨터에 준비하기"],
+    "12": ["변수와 자료형, 연산자", "값을 담고 계산하기"],
+    "19": ["함수 정의와 반환값", "코드를 묶어 다시 쓰기"],
+    "36": ["데이터 조회와 수정", "표에서 필요한 줄 꺼내기"],
+    "29": ["컨테이너 실행하기", "실행 환경을 통째로 띄우기"],
+    "43": ["트랜잭션", "한꺼번에 저장하고 되돌리기"],
+    "45": ["NumPy와 pandas 시작하기", "업무 표를 코드로 다루기"],
+    "99": ["서버에서 데이터 가져오기", "화면에 실제 데이터 잇기"],
+    "107": ["HTTP 요청과 API 만들기", "쓰기 요청을 받는 주소 만들기"]
+  },
   "paths": {
     "new": {
-      "start": 0,
-      "route": 0,
       "topics": ["software-and-api", "01-safe-assistant", "02-human-approved-workflow"],
       "chapters": ["01", "09", "12", "19", "36"],
-      "chaptersWhy": "터미널 실행, 파이썬 기본 문법과 함수, SQL 조회부터 차례로 익혀요"
+      "result": "공개 매뉴얼에 출처를 붙여 답하는 도우미"
     },
     "dev": {
-      "start": 1,
-      "route": 1,
       "topics": ["01-outcomes-and-boundaries", "evaluation-and-testing", "01-safe-assistant", "02-human-approved-workflow", "03-sandbox-integration"],
       "chapters": ["29", "43", "45", "99", "107"],
-      "chaptersWhy": "이미 코드를 쓸 줄 안다면 컨테이너 격리, 트랜잭션, 데이터 집계, 서버 API와 쓰기 요청 강의를 골라 봐요"
+      "result": "요청을 분류하는 서비스와 평가, 승인 시험"
     },
     "biz": {
-      "start": 2,
-      "route": 2,
       "topics": ["01-outcomes-and-boundaries", "02-workflow-discovery", "01-safe-assistant", "02-human-approved-workflow"],
       "chapters": ["01", "09", "12", "36", "45"],
-      "chaptersWhy": "코드 실행과 파이썬 기초를 익힌 뒤, 업무 표를 다루는 SQL과 pandas로 이어가요"
+      "result": "정산 요청에서 빠진 증빙을 찾는 근거표"
     },
     "run": {
-      "start": 4,
       "case": "beauty-d2c-voc",
       "topics": ["01-safe-assistant"],
       "chapters": ["01", "09", "29"],
-      "chaptersWhy": "터미널에서 파이썬과 Docker 컨테이너를 바로 실행하는 법이에요"
+      "result": "내 컴퓨터에서 다시 만든 업무 사례 결과"
     }
   }
 }

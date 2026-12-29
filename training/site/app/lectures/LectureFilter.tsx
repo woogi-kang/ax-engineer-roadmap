@@ -32,5 +32,6 @@ export function useLectureFilter() {
     }
     history.replaceState(history.state, "", url);
   }
-  return { ...filter, apply, reset: () => apply(defaults) };
+  const on = filter.subject !== "all" || filter.level !== "all" || filter.search.trim() !== "";
+  return { ...filter, on, apply, reset: () => apply(defaults) };
 }

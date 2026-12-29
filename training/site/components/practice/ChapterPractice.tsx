@@ -4,6 +4,7 @@
 // practice.json 형식과 만드는 법은 site/scripts/practice/README.md에 있어요.
 import fs from "node:fs";
 import path from "node:path";
+import { cache } from "react";
 import { ROOT } from "@/lib/content";
 import { SecHead } from "@/components/ui";
 import PracticeBox, { type PartView } from "./PracticeBox";
@@ -47,19 +48,17 @@ export function practiceOf(dir: string): Data | null {
   return JSON.parse(fs.readFileSync(p, "utf8"));
 }
 
-export default function ChapterPractice({ dir, no }: { dir: string; no?: string }) {
-  void no;
+/** 화면에 보일 실습 칸을 파트로 묶어요. 교안 안의 칸과 전체 화면이 같은 값을 받아서 페이지에 한 번만 실려요. */
+export const practiceParts = cache((dir: string): PartView[] => {
   const data = practiceOf(dir);
-  if (!data) return null;
   const parts: PartView[] = [];
-  const kinds = new Set<AnyKind>();
+  if (!data) return parts;
   for (const c of data.cells) {
     if (c.hidden) continue;
     const name = (c.part || "실습").replace(/^\d+\.\s*/, "");
     let pt = parts.find((p) => p.name === name);
     if (!pt) parts.push((pt = { name, cells: [] }));
     const kind = c.kind ?? data.kind;
-    kinds.add(kind);
     if (kind === "html" || kind === "dom" || kind === "react") {
       pt.cells.push({ kind, id: c.id, code: c.code ?? "", page: c.page, title: c.title, goal: c.goal });
     } else if (kind === "replay") {
@@ -80,12 +79,25 @@ export default function ChapterPractice({ dir, no }: { dir: string; no?: string 
       });
     }
   }
-  if (!kinds.size) return null;
-  const count = parts.reduce((n, pt) => n + pt.cells.length, 0);
   // 데이터 순서(실행 흐름)와 상관없이 화면은 덱 쪽 순서로 보여 줘요.
   const first = (pt: PartView) => Math.min(...pt.cells.map((c) => c.page ?? 9999));
   for (const pt of parts) pt.cells.sort((a, b) => (a.page ?? 9999) - (b.page ?? 9999));
   parts.sort((a, b) => first(a) - first(b));
+  return parts;
+});
+
+/** 브라우저에서 돌리는 코드 칸(파이썬, SQL, 자바스크립트)이 있으면 전체 화면으로도 열 수 있어요. */
+export function hasPracticeScreen(dir: string) {
+  return practiceParts(dir).some((part) => part.cells.some((c) => c.kind === "python" || c.kind === "sql" || c.kind === "js"));
+}
+
+export default function ChapterPractice({ dir, no }: { dir: string; no?: string }) {
+  void no;
+  const data = practiceOf(dir);
+  const parts = practiceParts(dir);
+  if (!data || !parts.length) return null;
+  const kinds = new Set<AnyKind>(parts.flatMap((part) => part.cells.map((c) => c.kind)));
+  const count = parts.reduce((n, pt) => n + pt.cells.length, 0);
   return (
     <section className="sec practice" id="practice" aria-labelledby="practice-h">
       <SecHead title={<span id="practice-h">바로 쳐 보기</span>} right={<span className="cnt">실습 칸 {count}개</span>} />

@@ -19,13 +19,18 @@ export default function LessonToc() {
   useEffect(() => {
     const collect = () => {
       const heads = [...document.querySelectorAll<HTMLElement>(`${SHOWN} :is(h2, h3)[id]`)]
-        // 접힌 칸 안의 제목과 화면에서 숨긴 제목은 빼요
-        .filter((h) => !h.closest("details:not([open])") && !h.matches(".lesson-hide"));
-      const mixed = heads.some((h) => h.tagName === "H2");
-      setItems(heads.map((h) => ({ id: h.id, text: label(h), sub: mixed && h.tagName === "H3" })));
+        // 접어 두는 칸 안의 제목은 빼요
+        .filter((h) => !h.closest("details"));
+      // 큰 제목(h2) 아래의 작은 제목만 들여 써요. 숨긴 "핵심 개념" 아래는 그대로 둬요.
+      let inside = false;
+      setItems(heads.flatMap((h) => {
+        const hidden = h.matches(".lesson-hide, [data-toc=off]");
+        if (h.tagName === "H2") inside = !hidden;
+        return hidden ? [] : [{ id: h.id, text: label(h), sub: inside && h.tagName === "H3" }];
+      }));
     };
     const mark = () => {
-      const heads = [...document.querySelectorAll<HTMLElement>(`${SHOWN} :is(h2, h3)[id]`)].filter((h) => h.offsetParent);
+      const heads = [...document.querySelectorAll<HTMLElement>(`${SHOWN} :is(h2, h3)[id]`)].filter((h) => h.offsetParent && !h.closest("details") && !h.matches(".lesson-hide, [data-toc=off]"));
       let id = heads[0]?.id ?? "";
       for (const h of heads) if (h.getBoundingClientRect().top < 160) id = h.id;
       setOn(id);

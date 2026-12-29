@@ -18,7 +18,7 @@ if (names.size !== cur.chapters.length || foldersOnDisk.length !== names.size ||
 }
 const need = [
   "index.html", "_routes.json", "robots.txt", "legal/index.html",
-  "favicon.svg", "site.webmanifest", "favicon.ico", "brand/header.svg", "brand/header-dark.svg",
+  "favicon.svg", "site.webmanifest", "favicon.ico", "brand/header.svg", "brand/header-dark.svg", "brand/header-bar.svg",
   "apple-touch-icon.png", "brand/icon-192.png", "brand/icon-512.png",
   "decks/fonts/noto-sans-kr.css", "decks/fonts/jetbrains-mono.css",
   "404.html",
@@ -32,6 +32,7 @@ const need = [
   ...cur.extras.map((e) => `extras/${e.dir}/index.html`),
   ...cur.extras.map((e) => `decks/extras/${e.dir}/${e.slides}`),
   ...cur.updates.map((u) => `updates/${u.dir}/index.html`),
+  ...cur.projects.map((p) => `lectures/projects/${p.dir}/index.html`),
 ];
 const missing = need.filter((p) => !fs.existsSync(path.join(OUT, p)));
 if (missing.length) {
@@ -71,9 +72,9 @@ for (const route of ["cases", ...collections]) {
   }
 }
 if (/<nav class="tabs"/.test(content("library/jobs"))) throw new Error("/library/jobs/에는 사례·자료 탭을 두지 않아요.");
-if ((content("roadmap").match(/class="[^"]*\bstudy-path\b[^"]*"/g) ?? []).length !== 4 ||
-    !content("").includes('href="/cases/"')) {
-  throw new Error("상황별 학습 경로와 홈의 사례·자료 링크를 확인하세요.");
+if ((content("roadmap").match(/id="personas"[^>]*>(.*?)<\/div>/s)?.[1].match(/<button/g) ?? []).length !== 4 ||
+    !fs.readFileSync(path.join(OUT, "index.html"), "utf8").includes('href="/cases/"')) {
+  throw new Error("로드맵의 내 상황 고르기와 머리글의 사례·자료 링크를 확인하세요.");
 }
 if (!content("legal").includes('id="terms"')) throw new Error("Missing /legal/#terms");
 const links = Array.from(listing.matchAll(/href="\/(chapters|extras)\/([^"/]+)\/"/g), m => m[1] + "/" + m[2]);
@@ -84,6 +85,14 @@ const slidesByRoute = [
 const routes = slidesByRoute.map(([route]) => route);
 if (links.length !== routes.length || routes.some(route => !links.includes(route))) {
   throw new Error("개발 기초 목록과 커리큘럼의 주소가 다르거나 중복됐어요.");
+}
+// 미니 프로젝트는 단계와 마무리를 접어 두니, 예전 주소(#prep, #step-2, #answer 등)가 모두 남아 있는지 봐요.
+for (const p of cur.projects) {
+  const html = content(`lectures/projects/${p.dir}`);
+  const steps = fs.readFileSync(path.join(SITE, "..", "projects", p.dir, "README.md"), "utf8").match(/^### \d+\. /gm).length;
+  const ids = ["steps", "prep", "done", "check", "more", "answer", "review", ...Array.from({ length: steps }, (_, i) => `step-${i + 1}`)];
+  const lost = ids.filter((id) => html.split(`id="${id}"`).length !== 2);
+  if (lost.length) throw new Error(`/lectures/projects/${p.dir}/에 한 번씩 있어야 하는 자리: ${lost.join(", ")}`);
 }
 // 로드맵의 접힌 절도 원문에서 연결한 제목 주소로 열려야 해요.
 for (const name of fs.readdirSync(OUT, { recursive: true })) {
@@ -137,7 +146,7 @@ for (const [route, slides] of slidesByRoute) {
   const deck = fs.readFileSync(path.join(OUT, "decks", dir, slides), "utf8");
   if (!deck.includes("const PDF_NAME=" + JSON.stringify(pdf))) throw new Error(route + " 플레이어 PDF 이름이 달라요.");
   const experiment = experiments[dir];
-  if (!experiment || !html.includes('id="interactive"') || !html.includes(`data-n="${experiment.page}"`)) {
+  if (!experiment || !html.includes('id="interactive"') || !html.includes(`href="#slide-${experiment.page}"`)) {
     throw new Error(route + " 실험 또는 연결된 슬라이드가 없어요.");
   }
   if (!html.includes("<article") || !html.includes("<iframe")) throw new Error(route + " 교안 또는 슬라이드가 없어요.");

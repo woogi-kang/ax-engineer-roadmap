@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { getChapter, load } from "@/lib/content";
+import { shortTitle } from "@/lib/site";
 import { chapterLogos } from "@/lib/logos";
-import { renderInline, plainInline } from "@/lib/inline";
+import { plainInline } from "@/lib/inline";
 import { MetadataPlaces } from "@/components/StudyFigures";
 import { coverSrc } from "@/components/ui";
-import ReadingFrame, { LessonHead, LessonPager, type ReadingLink } from "@/components/ReadingFrame";
+import ReadingFrame, { LessonBar, LessonHead, LessonPager, type ReadingLink } from "@/components/ReadingFrame";
+import thumbs from "@/content/lesson-thumbs.json";
 import ChapterBody from "@/components/ChapterBody";
 import JsonLd from "@/components/JsonLd";
 import TechnologyMark from "@/components/TechnologyMark";
@@ -50,19 +52,24 @@ export default async function ChapterPage({ params }: Params) {
   const next: ReadingLink | undefined = c.nextProject
     ? { href: `/lectures/projects/${c.nextProject.dir}/`, title: `미니 프로젝트: ${c.nextProject.title}` }
     : c.next ? { href: `/chapters/${c.next.dir}/`, title: c.next.title } : undefined;
+  // 다음 강의에 직접 그린 그림이 있으면(파이썬) 글 끝에 그 그림을 함께 보여요
+  const pic = !c.nextProject && c.next && (thumbs as Record<string, string>)[c.next.dir]?.startsWith("<") ? c.next.dir : undefined;
+  const bar = {
+    short: `${c.seq}강 ${shortTitle(c.title)}`,
+    mini: `${stage.short} ${c.seq}강`,
+    crumb: [{ href: "/lectures/", title: "개발 기초" }, { href: list, title: c.stageTitle }],
+    list,
+    prev,
+    next,
+  };
   return (
     <ReadingFrame
       here={`/chapters/${c.dir}/`}
-      short={`${c.seq}강 ${c.title}`}
-      crumb={[{ href: "/lectures/", title: "개발 기초" }, { href: list, title: c.stageTitle }]}
-      list={list}
-      prev={prev}
-      next={next}
+      {...bar}
       course={{
-        title: stage.title,
+        title: stage.short,
         logo: stage.logo,
-        groups: stage.groups.map((g) => ({ title: g.title, items: g.chapters.map((x) => ({ href: `/chapters/${x.dir}/`, title: x.title })) })),
-        project: stage.project ? { href: `/lectures/projects/${stage.project.dir}/`, title: stage.project.title } : undefined,
+        groups: stage.groups.map((g) => ({ title: g.title, items: g.chapters.map((x) => ({ href: `/chapters/${x.dir}/`, title: shortTitle(x.title) })) })),
       }}
     >
       <JsonLd
@@ -89,13 +96,10 @@ export default async function ChapterPage({ params }: Params) {
       />
       <LessonHead
         icon={<TechnologyMark tools={chapterLogos(c.no, c.track, c.dir)} />}
-        title={c.title}
-        level={c.level}
-        lede={<span dangerouslySetInnerHTML={{ __html: renderInline(c.goal) }} />}
+        title={shortTitle(c.title)}
       />
       {c.dir === "101-next-metadata" && <MetadataPlaces />}
-      <ChapterBody chapter={c} />
-      <LessonPager prev={prev} next={next} />
+      <ChapterBody chapter={c} bar={<LessonBar {...bar} back />} pager={<LessonPager prev={prev} next={next} pic={pic} />} project={stage.project ? { dir: stage.project.dir, title: stage.project.title, logo: stage.logo } : undefined} />
     </ReadingFrame>
   );
 }

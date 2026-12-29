@@ -11,15 +11,15 @@
   border-bottom: 1px solid var(--line);
 }
 .brand { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
-.brand b { font-size: var(--fs-lede); font-weight: var(--fw-bold); letter-spacing: -.01em; color: var(--ink); }
-.brand .mk { width: 40px; height: 26px; background: url("/brand/header.svg") center / contain no-repeat; flex: none; }
+.brand b { font-size: var(--fs-title); font-weight: var(--fw-bold); color: var(--ink); }
+.brand .mk { width: 40px; height: 22px; background: url("/brand/header.svg") center / contain no-repeat; flex: none; }
 :root[data-theme="dark"] .brand .mk { background-image: url("/brand/header-dark.svg"); }
 .tn { display: flex; align-items: center; gap: clamp(14px, 1.95vw, 28px); margin-left: clamp(16px, 2.5vw, 36px); }
 .tn a {
   position: relative;
   display: inline-flex;
   align-items: center;
-  height: var(--top-h);
+  height: calc(var(--top-h) - 1px);
   white-space: nowrap;
   color: var(--mute);
   font-size: var(--fs-body);
@@ -27,40 +27,37 @@
 }
 .tn a:hover { color: var(--ink); }
 .tn a[aria-current] { color: var(--ink); font-weight: var(--fw-bold); }
-.tn a[aria-current]::after { content: ""; position: absolute; inset: auto 0 -1px; height: 3px; background: var(--ink); }
-.top-tools { display: flex; align-items: center; gap: 4px; margin-left: auto; margin-right: -10px; }
+.tn a[aria-current]::after { content: ""; position: absolute; inset: auto 0 0; height: 3px; background: var(--ink); }
+.top-tools { display: flex; align-items: center; gap: 4px; margin-left: auto; margin-right: -12px; }
 .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--r-m); background: none; color: var(--ink); cursor: pointer; flex: none; transition: background-color var(--t-fast), color var(--t-fast); }
 .icon-btn:hover { background: var(--surface-subtle); }
 .icon-btn svg { width: 22px; height: 22px; flex: none; }
+.top-tools .sf svg { width: 20px; height: 20px; stroke-width: 2.2; }
+.top-tools .mm-open svg { width: 24px; height: 24px; }
 .icon-btn.mm-open, .icon-btn.side-tg { display: none; }
 .shell > .side { display: none; }
 
 /* 휴대폰과 태블릿의 전체 메뉴(components/MobileMenu.tsx) */
 .mm { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--bg); color: var(--ink); overflow-y: auto; }
-.mm-top { display: flex; justify-content: flex-end; gap: 4px; height: 56px; align-items: center; padding: 0 10px; }
+.mm-top { display: flex; justify-content: flex-end; height: 56px; align-items: center; padding-right: 10px; }
+.mm-top [data-search] { margin-right: -7px; }
+.mm-top [data-search] svg { width: 20px; height: 20px; stroke-width: 2.2; }
+.mm-top .icon-btn:last-child svg { width: 24px; height: 24px; }
 .mm ul { list-style: none; margin: 0; padding: 0; }
-.mm-main a { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 var(--sp-5); font-size: var(--fs-h3); font-weight: var(--fw-semibold); }
+.mm-main a { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 var(--sp-5); font-size: var(--fs-step); font-weight: var(--fw-semibold); }
 .mm-main a svg { width: 18px; height: 18px; color: var(--subtle-ink); }
 .mm-main a[aria-current] { color: var(--ac); font-weight: var(--fw-bold); }
-.mm-sub { margin-top: var(--sp-2); padding: var(--sp-3) var(--sp-5); border-top: 1px solid var(--line); }
-.mm-sub a { display: flex; align-items: center; min-height: 44px; font-weight: var(--fw-medium); color: var(--sub); }
-.mm .th-tg { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 56px; padding: 0 var(--sp-5); border-top: 1px solid var(--line); font-weight: var(--fw-medium); color: var(--sub); }
+.mm .mm-sub { margin-top: 10px; padding: 14px var(--sp-5) 0; border-top: 1px solid var(--line); }
+.mm-sub a { display: block; padding: 9px 0; font-weight: var(--fw-medium); line-height: 19px; color: var(--sub); }
+.mm .th-tg { display: flex; align-items: center; gap: var(--sp-3); width: 100%; height: 56px; margin-top: 14px; padding: 0 var(--sp-5); border-top: 1px solid var(--line); font-size: var(--fs-body); font-weight: var(--fw-medium); text-align: left; color: var(--sub); }
+.mm .th-tg svg { width: 22px; height: 22px; }
+.mm .th-tg span { flex: 1; }
+/* 켜고 끄는 단추 */
+.mm .th-tg i { position: relative; width: 44px; height: 26px; border-radius: var(--r-full); background: var(--node); }
+.mm .th-tg i::before { content: ""; position: absolute; left: 2px; top: 2px; width: 22px; height: 22px; border-radius: 50%; background: var(--pri-ink); transition: transform var(--t-fast); }
+.mm .th-tg[aria-checked="true"] i { background: var(--pri); }
+.mm .th-tg[aria-checked="true"] i::before { transform: translateX(18px); }
 
-/* 미니 프로젝트에서는 전체 목차를 본문 옆에 고정해 둘 수 있어요. 강의 화면은 과목 목차(components/ReadingFrame.tsx)를 써요. */
-@media (min-width: 961px) {
-  body:has(.proj-page) .top .side-tg { display: inline-flex; }
-  :root:not([data-side="closed"]) .shell:has(.proj-page) {
-    display: grid;
-    grid-template-columns: var(--side-w) minmax(0, 1fr);
-  }
-  :root:not([data-side="closed"]) .shell:has(.proj-page) > .side {
-    display: block;
-    position: sticky;
-    width: auto;
-    z-index: 10;
-    box-shadow: none;
-  }
-}
 @media (max-width: 960px) {
   :root { --top-h: 56px; }
   .tn { display: none; }
@@ -69,7 +66,10 @@
 
 /* 휴대폰에서는 상단 메뉴가 함께 올라가서 본문을 가리지 않아요 */
 @media (max-width: 720px) {
-  .top { position: static; }
+  .top { position: static; height: 56px; border-bottom: 0; }
+  .brand .mk { width: 34px; height: 19px; }
+  .top-tools { margin-right: -10px; }
+  .top-tools .sf { margin-right: -15px; }
   .brand-long { display: none; }
   html { scroll-padding-top: 16px; }
   html:has(.tabs.lesson-links) { scroll-padding-top: 64px; }

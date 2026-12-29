@@ -1,0 +1,140 @@
+{
+  "git-study-notes": {
+    "lede": "레포 하나를 처음부터 만들어 이슈부터 되돌리기까지 한 번씩 해 봐요.",
+    "run": {
+      "cmd": "git log --oneline",
+      "outLabel": "나오는 글 일부",
+      "out": "a01fe6b Merge pull request #7 from kim/docs/meeting-time-lee\n46dd145 fix: 모임 시간 충돌 해결\n2c966a4 Merge pull request #6 from kim/docs/meeting-time-kim\n869bb55 docs: 모임 시간 추가\n52d10bb docs: 모이는 시간 적기"
+    },
+    "steps": ["git과 python 두 폴더", "chore: 첫 설정 파일 추가", "열린 이슈가 3개", "PR 2개가 보여요", "fix: 모임 시간 충돌 해결", "Revert \"docs: 모임 장소 적기\""],
+    "files": [["README.md", "새로 써요"], [".gitignore", "새로 써요"], [".env.example", "새로 써요"], ["python/note.md", "새로 써요"], ["git/note.md", "새로 써요"]]
+  },
+  "library-loans": {
+    "lede": "책과 회원을 클래스로 만들어 하루 대출을 처리해요.",
+    "run": {
+      "cmd": "uv run main.py",
+      "out": "== 인기 책 3권 ==\n1위 어린 왕자 3번\n2위 데미안 2번\n3위 동물농장 2번\n가장 많이 빌린 회원: 지민 4번"
+    },
+    "steps": ["12 권", "[B01] 어린 왕자 (생텍쥐페리) 남은 2권", "남은 0권", "서준 님은 3권까지만 빌릴 수 있어요", "모두 8권이고, 그중 소설은 이래요", "1위 어린 왕자 3번"],
+    "files": ["books.py", "main.py", "models.py"]
+  },
+  "docker-dev-server": {
+    "lede": "웹 서버와 데이터베이스를 한 번에 켜고, 지웠다 켜도 데이터가 남게 해요.",
+    "run": {
+      "cmd": "docker compose up -d\ncurl localhost",
+      "outLabel": "curl이 돌려주는 글",
+      "out": "<meta charset=\"utf-8\">\n<h1>주말 등산 모임</h1>\n<p>매달 첫째 주 토요일 아침 7시에 모여요</p>\n<p><a href=\"http://localhost:8081/\">산행 기록 관리 화면</a></p>"
+    },
+    "steps": ["Welcome to nginx!", "<h1>주말 등산 모임</h1>", "(3 rows)", "test is successful", "ERROR: relation \"trips\" does not exist", "명령 17개가 하나도 빠지지 않았어요"],
+    "files": ["index.html", "compose.yaml", "default.conf", "cheatsheet.md"]
+  },
+  "gym-pt-booking": {
+    "lede": "표 네 개를 설계하고 운영자의 질문 10개에 SQL로 답해요.",
+    "run": {
+      "cmd": "uv run book.py",
+      "out": "3번 회원이 「어깨 재활」을(를) 예약했어요 (2/2명)\n3번 회원은 이미 「어깨 재활」을(를) 예약했어요\n「어깨 재활」은(는) 정원 2명이 다 찼어요\n99번 수업은 없어요"
+    },
+    "steps": ["INSERT 0 25", "violates check constraint \"classes_capacity_check\"", "허리 재활 | 280000 | 2", "서하늘 | 9", "김하준 | 1 | 8", "INSERT 0 4", "3번 회원이 「어깨 재활」을(를) 예약했어요 (2/2명)"],
+    "files": ["seed.sql", "questions.sql", "schema.sql", "manage.sql", "book.py"]
+  },
+  "bike-rentals": {
+    "lede": "1년 치 대여 기록을 다듬어 요일과 기온에 따라 견줘요.",
+    "run": {
+      "label": "노트북 셀",
+      "cmd": "check = pd.read_csv(\"datasets/bike_clean.csv\")\nprint(check.shape)\ncheck.isnull().sum().sum()",
+      "out": "(362, 7)\nnp.int64(0)"
+    },
+    "steps": ["(370, 7)", "370 => 365", "365 => 362", "일 51718", "상관계수: 0.66", "(362, 7)"],
+    "files": ["bike_rentals.csv", "bike.ipynb"]
+  },
+  "used-car-ml": {
+    "lede": "중고차 가격을 맞히고, 30일 안에 팔릴 차를 골라요.",
+    "run": {
+      "label": "노트북 셀",
+      "cmd": "scores",
+      "outLabel": "나오는 표",
+      "out": "       할 일                  모델   점수       값\n0    가격 예측    LinearRegression  MAE  149만 원\n1    가격 예측    LinearRegression   R2   0.953\n2  빨리 팔릴 차            KNN(K=7)  정확도  93.33%\n3  빨리 팔릴 차  LogisticRegression  정확도  96.67%"
+    },
+    "steps": ["(120, 7)", "학습용: (90, 4) 채점용: (30, 4)", "예상 가격: 1,848만 원", "0.0001은 0.149, 0.001은 0.953, 0.01은 0.954", "30일 안에 팔릴 확률: 68.27%", "빨리 팔릴 차 LogisticRegression 정확도 96.67%"],
+    "files": ["used_cars.csv", "used_cars.ipynb"]
+  },
+  "flea-market": {
+    "lede": "행사 소개와 참가 신청서가 있는 두 쪽짜리 페이지를 만들어요.",
+    "run": null,
+    "steps": ["골목 플리마켓", "index.html#schedule", "A1 할머니 손뜨개", "rent=table&rent=chair", "Document checking completed. No errors or warnings to show.", "B1 카드만 바탕색이 달라요", "판매자 카드가 한 줄에 1장, 2장, 3장"],
+    "files": ["info.txt", "market.png", "map.png", "index.html", "apply.html", "style.css"]
+  },
+  "vocab-quiz": {
+    "lede": "단어 카드를 그리고 적은 답을 채점해 점수를 매겨요.",
+    "run": {
+      "cmd": "node practice.js",
+      "outLabel": "나오는 글 일부",
+      "out": "== 채점 ==\napple ← Apple 맞음\nriver ← rivr 틀림\npromise ← promise 맞음\n점수: 2 / 3 잘했어요"
+    },
+    "steps": ["점수: 2 / 3 잘했어요", "오답 노트 1개: river", "1 / 4, 사과, 예문: I eat an _____ every morning.", "맞았어요!", "단어 8개 중 4개로 퀴즈를 내요", "예문: 아직 없어요"],
+    "files": ["words.js", "index.html", "style.css", "practice.js", "main.js"]
+  },
+  "reading-log": {
+    "lede": "읽은 책을 카드로 그리고 검색과 별점으로 걸러요.",
+    "run": {
+      "cmd": "npm run dev",
+      "outLabel": "localhost:5173에 나오는 글",
+      "out": "내 독서 기록\n다 읽은 책 0권\n10권"
+    },
+    "steps": ["내 독서 기록", "별점 4점", "첫 카드는 어린 왕자, 마지막 카드는 운수 좋은 날", "다 읽은 책 1권", "오웰을 치면 2권(동물농장, 1984)", "다 읽은 책 2권", "10권과 카드 10장"],
+    "files": ["books.json", "App.tsx", "Header.tsx", "BookList.tsx", "BookCard.tsx", "book.ts", "vite.config.ts"]
+  },
+  "study-board": {
+    "lede": "모집 글을 쓰고 찾는 게시판을 만들어 Vercel에 올려요.",
+    "run": {
+      "cmd": "npm run build",
+      "outLabel": "나오는 글 일부",
+      "out": "Route (app)\n┌ ◐ /\n├ ○ /_not-found\n├ ○ /new\n└   /posts/[id]\n  └ ◐ /posts/[id]"
+    },
+    "steps": ["p3번 글", "모집 글을 불러오는 중이에요…", "파이썬 · 강남역 · 6/6명 · 마감", "/posts/p7로 가요", "모집이 끝났어요", "/?q=파이썬", "Next.js 처음부터 같이 읽기 | 스터디 모집"],
+    "files": ["posts.json", "posts.ts", "actions.ts", "PostForm.tsx", "PostFilter.tsx", "JoinButton.tsx", "CloseButton.tsx"],
+    "more": true
+  },
+  "study-board-supabase": {
+    "lede": "게시판 글을 Supabase로 옮기고 로그인한 사람만 쓰게 해요.",
+    "run": {
+      "cmd": "curl -si http://localhost:3000/new | head -2",
+      "out": "HTTP/1.1 307 Temporary Redirect\nlocation: /login"
+    },
+    "steps": ["Transaction pooler 연결 문자열(6543번 포트)", "posts 표에 6개가 있어요", "DB에서 글을 읽어요", "location: /login", "글쓴이 메뉴", "/storage/v1/object/public/post-images/", "옮겨 온 글 6개가 나와요"],
+    "files": ["posts.sql", "storage.sql", "move-posts.mjs", "db.ts", ["posts.ts", "고쳐요"], ["actions.ts", "고쳐요"], ["page.tsx", "고쳐요"]],
+    "more": true
+  },
+  "queue-ticket": {
+    "lede": "손님은 번호표를 뽑고, 가게는 다음 번호를 불러요.",
+    "run": {
+      "cmd": "TEST_PW=비밀번호 node scripts/check-rules.mjs",
+      "outLabel": "나오는 글 일부",
+      "out": "# owner@example.com (admin: true)\n  내 번호표 읽기: 성공 (0장)\n  모든 번호표 읽기: 성공 (2장)\n  지금 부르는 번호 읽기: 성공 (2번)\n  번호표 직접 쓰기: 막힘 (permission-denied)"
+    },
+    "steps": ["새 번호표 ID", "PERMISSION_DENIED", "2번 번호표를 뽑았어요", "내 번호 1번", "1번 손님을 불렀어요", "2번, 내 차례예요. 카운터로 와 주세요"],
+    "files": ["LoginForm.tsx", "check-rules.mjs", "firestore.rules", "tickets.ts", "actions.ts", "StoreBoard.tsx", "MyTicket.tsx"],
+    "more": true
+  },
+  "offline-inbox": {
+    "lede": "꽃집 문의를 내 컴퓨터의 모델로 나누고, 자신 없는 답은 직원에게 넘겨요.",
+    "run": {
+      "cmd": "uv run src/route.py",
+      "out": "자동 7개, 직원 확인 13개\n  0.503 기타 매주 월요일마다 사무실에 놓을 꽃을 맡기고 싶어요.\n  0.602 배송 송장 번호로 찾아봐도 안 나와요.\n  0.620 환불 받은 꽃이 사진과 너무 달라요. 환불해 주세요."
+    },
+    "steps": ["맞힌 문의 15/20", "CUT = 0.9", "채점용 20개, 기준 0.9: 맡김 7, 틀림 0, 직원에게 13", "자동 7개, 직원 확인 13개", "box1, box3, box5는 멀쩡함, box2, box4, box6은 직원 확인", "채점 20개: d3 16개, qwen3 19개", "자동 7개, 직원 확인 13개"],
+    "files": ["data/", "model.py", "sort_inbox.py", "cut.py", "route.py", "photos.py", "compare.py", "card.md"],
+    "more": true
+  },
+  "cafe-manual-bot": {
+    "lede": "공방 매뉴얼에서 답을 찾아 출처와 함께 알려 주는 봇을 만들어요.",
+    "run": {
+      "cmd": "uv run src/eval_bot.py",
+      "outLabel": "나오는 글 일부",
+      "out": "O 주차할 곳 있어요? | 매뉴얼에 없는 내용이에요. 직원에게 여쭤봐 주세요. | 찾은 조각: (없음)\nX 유약만 따로 살 수 있어요? | 네, 유약은 한 병에 8,000원이에요. | 찾은 조각: studio.md#3\n찾기 7/8 · 없음 1/2 · 답하기 8/10"
+    },
+    "steps": ["문단: 조각 15개, 통째로 든 문장 29/29", "저장한 줄: 16", "refund.md#3, classes.md#3, firing.md#2", "시험 7/7", "찾기 5/8 · 없음 0/2 · 답하기 5/10", "찾기 5/8 · 없음 2/2 · 답하기 7/10", "찾기 7/8 · 없음 1/2 · 답하기 8/10", "찾기 8/8 · 없음 2/2 · 답하기 9/10"],
+    "files": ["data/manual/", "eval_set.py", "fake_model.py", "chunks.py", "store.py", "search.py", "rag.py", "eval_bot.py"],
+    "more": true
+  }
+}

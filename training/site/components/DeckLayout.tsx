@@ -1,17 +1,17 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Download, ExternalLink, Maximize2 } from "lucide-react";
+import { ChevronDown, Download, Expand, ExternalLink } from "lucide-react";
 
 type Props = {
   src: string;
   pdf: string;
   title: string;
-  slides: { n: number; title: string }[];
+  slides: { n: number; title: string; note?: string }[];
+  /** 구성 표의 묶음. 목차는 묶음의 첫 쪽으로 가요 */
+  parts: { name: string; from: number; to: number }[];
   /** 제목 바로 아래의 탭 줄. 슬라이드도 탭 하나예요. */
   tabs: React.ReactNode;
-  /** 슬라이드 아래에 접어 두는 발표자 노트 */
-  notes?: React.ReactNode;
   children: React.ReactNode;
 };
 
@@ -25,13 +25,12 @@ function showCoverTitle(frame: HTMLIFrameElement | null) {
   doc.head.appendChild(style);
 }
 
-export default function DeckLayout({ src, pdf, title, slides, tabs, notes, children }: Props) {
+export default function DeckLayout({ src, pdf, title, slides, parts, tabs, children }: Props) {
   const frame = useRef<HTMLIFrameElement>(null);
-  const menu = useRef<HTMLDetailsElement>(null);
   const pending = useRef<number | null>(null);
   const [current, setCurrent] = useState(1);
 
-  const go = useCallback((n: number) => {
+  const go = useCallback((n: number, stay = false) => {
     const el = frame.current;
     if (!el?.contentWindow || !Number.isInteger(n) || n < 1 || n > slides.length) return;
     // 로딩 중에 고른 쪽도 플레이어가 준비되면 열어요.
@@ -47,7 +46,7 @@ export default function DeckLayout({ src, pdf, title, slides, tabs, notes, child
       el.src = src + "#" + n;
     }
     setCurrent(n);
-    if (menu.current) menu.current.open = false;
+    if (stay) return;
     // 슬라이드 탭이 닫혀 있으면 먼저 열어요. 덱은 탭이 처음 보일 때 받아요(loading="lazy").
     window.dispatchEvent(new CustomEvent("chapter-tab", { detail: "slides" }));
     requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -114,30 +113,45 @@ export default function DeckLayout({ src, pdf, title, slides, tabs, notes, child
               if (pending.current !== null) go(pending.current);
             }} />
         </div>
+        <div className="deck-nav">
+          <button type="button" className="btn" disabled={current === 1} onClick={() => go(current - 1, true)}>이전</button>
+          <span aria-live="polite">{current} / {slides.length}</span>
+          <button type="button" className="btn pri" disabled={current === slides.length} onClick={() => go(current + 1, true)}>다음</button>
+        </div>
         <div className="deck-actions">
-          <details className="slide-index" ref={menu} onToggle={e => {
-            if (!e.currentTarget.open) return;
-            const active = e.currentTarget.querySelector<HTMLElement>('a[aria-current="true"]');
-            if (active?.parentElement?.parentElement) active.parentElement.parentElement.scrollTop = active.offsetTop;
-          }}>
-            <summary>슬라이드 목차 <small>{current} / {slides.length}</small></summary>
-            <ol className="slides" aria-label="슬라이드 목차">
-              {slides.map(s => <li key={s.n}>
-                <a href={"#slide-" + s.n} data-n={s.n} aria-current={current === s.n || undefined}>
-                  <span>{s.n}</span>{s.title}
-                </a>
-              </li>)}
-            </ol>
-          </details>
-          <button type="button" className="deck-full" title="키보드에서는 F" onClick={() => {
+          <button type="button" title="키보드에서는 F" onClick={() => {
             const el = frame.current;
             if (el?.requestFullscreen) void el.requestFullscreen().then(() => el.contentWindow?.focus()).catch(() => window.open(src, "_blank", "noopener"));
             else window.open(src, "_blank", "noopener");
-          }}><Maximize2 size={16} aria-hidden />크게 보기</button>
-          <a href={src} target="_blank" rel="noopener"><ExternalLink size={16} aria-hidden />새 창으로 보기</a>
-          <a href={pdf} target="_blank" rel="noopener"><Download size={16} aria-hidden />PDF 받기</a>
+          }}><Expand aria-hidden />크게 보기</button>
+          <a href={src} target="_blank" rel="noopener"><ExternalLink aria-hidden />새 창</a>
+          <a href={pdf} target="_blank" rel="noopener"><Download aria-hidden />PDF 받기</a>
         </div>
-        {notes}
+        {slides.some((s) => s.note) && (
+          <details className="deck-notes" open>
+            <summary>발표자 노트<ChevronDown aria-hidden /></summary>
+            <p>{slides[current - 1]?.note || "이 쪽에는 노트가 없어요."}</p>
+          </details>
+        )}
+        {parts.length > 0 && (
+          <nav className="deck-toc" aria-label="슬라이드 목차">
+            <h2>목차</h2>
+            <ul className="rows">
+              {parts.map((s) => {
+                const on = current >= s.from && current <= s.to;
+                return (
+                  <li key={s.from}>
+                    <a className="row" href={"#slide-" + s.from} data-n={s.from} aria-current={on || undefined}>
+                      <span className="n">{s.from}</span>
+                      <b>{s.name}</b>
+                      {on && <span className="now">보는 중</span>}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        )}
       </div>
       {children}
     </div>

@@ -83,16 +83,15 @@ async function walk(p, w, errs) {
 
   // 2. 거르기. 목차에 숨겨 둔 링크는 세지 않아요.
   for (const [u, rows] of [
-    ["/lectures/", "#lec-list .ch-row"], ["/library/", "#case-list [data-item]"],
+    ["/library/", "#case-list [data-item]"],
     ["/library/public/", "#pub-list [data-item]"], ["/library/failures/", "#fail-list [data-item]"],
     ["/updates/", "#news-list [data-f]"], ["/glossary/", "#glo [data-g]"],
     ["/library/jobs/", "#job-list li[data-id]"],
   ]) {
     await open(BASE + u);
-    const groups = await p.$$('main .fchips, main .catalog-topics, main [aria-label="수집 월과 범위"]');
+    const groups = await p.$$('main .fchips, main [aria-label="수집 월과 범위"]');
     const count = () => p.locator(rows + ":visible").count();
     const jobs = u === "/library/jobs/";
-    const lectures = u === "/lectures/";
     let n = 0;
     const bad = [];
     const check = async (label, pressed = true) => {
@@ -105,8 +104,6 @@ async function walk(p, w, errs) {
         const total = parseInt(await p.locator('main [role="status"]').innerText(), 10);
         right = right && vis === Math.min(50, total) && (Number.isNaN(expected) || total === expected);
       } else if (!Number.isNaN(expected)) right = right && vis === expected;
-      // 강의 목록은 위에 적힌 강의 수와 보이는 줄 수가 같아야 해요. 미니 프로젝트 줄은 세지 않아요.
-      if (lectures) right = right && await p.locator(rows + ":not(.proj-row):visible").count() === parseInt(await p.locator('.filters [role="status"]').innerText(), 10);
       if (!right) bad.push(`${label}(${vis}줄)`);
     };
     if (jobs) await check("처음 화면");
@@ -129,11 +126,6 @@ async function walk(p, w, errs) {
       await select.selectOption(options[0].value);
     }
     ok(w, `거르기 ${u}`, n > 0 && !bad.length, `조건 ${n}개 ${bad.join(", ")}`);
-    if (lectures) {
-      await p.locator(".catalog-topics").getByRole("button", { name: "FastAPI", exact: true }).click();
-      const picked = await p.$$eval(rows + ":not(.proj-row)", (xs) => xs.map((x) => x.closest(".stage")?.querySelector(".stage-t")?.textContent ?? ""));
-      ok(w, "강의 거르기: FastAPI를 고르면 FastAPI 과목만", picked.length > 0 && picked.every((t) => t.includes("FastAPI")), `${picked.length}편`);
-    }
     if (jobs) {
       const total = parseInt(await p.locator('main [role="status"]').innerText(), 10);
       await p.getByRole("button", { name: /건 더 보기/ }).click();
@@ -159,13 +151,39 @@ async function walk(p, w, errs) {
   await p.waitForURL(BASE + dest);
   ok(w, "실무 템플릿 열기", await p.locator("main h1").isVisible());
 
+  // 강의 목록: 과목을 고르면 그 과목만, 찾으면 맞는 강의만 보여요. 미니 프로젝트 줄은 세지 않아요.
+  await open(BASE + "/lectures/");
+  const lessons = p.locator("#lec-list .ch-row:not(.proj-row):visible");
+  ok(w, "강의 목록: 처음에는 과목만", await p.locator(".catalog-topics .course:visible").count() > 10 && await lessons.count() === 0);
+  const wrongCourse = [];
+  for (const [href, n] of await p.$$eval(".catalog-topics .course", (xs) => xs.map((x) => [x.getAttribute("href"), parseInt(x.querySelector("small").textContent, 10)]))) {
+    await p.locator(`.catalog-topics a[href="${href}"]`).click();
+    await p.waitForSelector(`${href}:not([hidden])`);
+    if (await lessons.count() !== n || await p.locator(".stage:visible").count() !== 1) wrongCourse.push(href);
+    await p.goBack();
+    await p.waitForSelector(".catalog-topics:not([hidden])");
+  }
+  ok(w, "강의 목록: 과목을 고르면 그 과목만", !wrongCourse.length, wrongCourse.join(", "));
+  await p.fill(".lecture-catalog .search-in input", "FastAPI");
+  await p.waitForSelector("#lec-list .ch-row:visible");
+  const found = await lessons.count();
+  ok(w, "강의 목록: 찾은 줄 수와 적힌 강의 수가 같음", found > 5 && found === parseInt(await p.locator('.filters [role="status"]').innerText(), 10), `${found}강`);
+  await p.locator(".stage-t a:visible").first().click();
+  await p.waitForSelector(".course-strip");
+  ok(w, "강의 목록: 결과에서 과목 열기", await p.locator(".course-strip [aria-current]").count() === 1);
+  await open(BASE + "/");
+  const line = () => p.locator(".ct li[aria-current]").innerText();
+  const at = await line();
+  await p.locator(".ct .btn.pri").click();
+  ok(w, "첫 화면: 다음 줄 실행", await line() !== at);
+
   // 3. 강의가 먼저 보이고 슬라이드는 탭 안에 있어요. 목차와 교안에서 고른 쪽은 덱 내부 주소로 확인해요.
   await open(BASE + "/chapters/36-sql-basics/");
   ok(w, "강의 탭부터 보임", await p.locator("#lesson").isVisible() && !(await p.locator("#player").isVisible()));
   await p.click("#tab-slides");
   const sheet = p.frameLocator("#player iframe");
   const sections = await sheet.locator("section").count();
-  ok(w, "탭을 누르면 슬라이드 표시", await p.locator("#player").isVisible() && sections > 10 && sections === await p.locator(".slide-index [data-n]").count(), `${sections}장`);
+  ok(w, "탭을 누르면 슬라이드 표시", await p.locator("#player").isVisible() && sections > 10, `${sections}장`);
   ok(w, "플레이어: 덱 첫 화면에 옛 과정 이름이 없어요", !(await sheet.locator("body").innerText()).includes("K" + "ANT"));
   const checkPage = async (button, page, label) => {
     await button.click();
@@ -173,8 +191,9 @@ async function walk(p, w, errs) {
       page, { timeout: 5000 }).then(() => true, () => false);
     ok(w, label, opened, `${page}쪽`);
   };
-  await p.click(".slide-index summary");
-  await checkPage(p.locator('.slide-index [data-n="4"]'), "4", "슬라이드 목차에서 이동");
+  await checkPage(p.locator(".deck-toc [data-n]").nth(1), await p.locator(".deck-toc [data-n]").nth(1).getAttribute("data-n"), "슬라이드 목차에서 이동");
+  const beforeNext = Number(await p.locator(".deck-nav span").innerText().then((t) => t.split(" / ")[0]));
+  await checkPage(p.locator(".deck-nav .btn.pri"), String(beforeNext + 1), "다음 단추로 넘기기");
   // 탭을 누르면 그 내용만 보여요. 실습 칸과 확인 문제도 탭 안에 있어요.
   const shown = () => p.$$eval('[role="tabpanel"][id^="panel-"]', (xs) => xs.filter((x) => x.offsetParent).map((x) => x.id.slice(6)));
   const openTab = async (id) => {
@@ -187,22 +206,29 @@ async function walk(p, w, errs) {
     await openTab(id);
     if ((await shown()).join() !== id || await p.getAttribute("#tab-" + id, "aria-selected") !== "true") wrongTab.push(id);
   }
-  ok(w, "탭을 누르면 그 내용만 보임", tabs.join() === "lesson,slides,interactive,steps,practice,quiz,ref" && !wrongTab.length, `${tabs.length}개 ${wrongTab.join(", ")}`);
-  await p.click(".lesson-tab-all");
-  ok(w, "전체 펼치기", (await shown()).sort().join() === [...tabs].sort().join(), `${(await shown()).length}개`);
+  ok(w, "탭을 누르면 그 내용만 보임", tabs.join() === "lesson,slides,steps,quiz" && !wrongTab.length, `${tabs.length}개 ${wrongTab.join(", ")}`);
   await open(BASE + "/chapters/36-sql-basics/#quiz");
   ok(w, "주소로 확인 문제 탭 열기", (await shown()).join() === "quiz");
-  await openTab("interactive");
-  const scene = p.locator('#panel-interactive a[href^="#slide-"]').first();
-  await checkPage(scene, (await scene.getAttribute("href")).slice(7), "직접 해 보기에서 해당 쪽으로 이동");
-  await openTab("practice");
-  const pg = p.locator("#panel-practice .pc-pg").first();
+  await open(BASE + "/chapters/36-sql-basics/#interactive");
+  const scene = p.locator('#interactive a[href^="#slide-"]').first();
+  ok(w, "주소로 접어 둔 칸 펼치기", await scene.isVisible());
+  await checkPage(scene, (await scene.getAttribute("href")).slice(7), "한 줄씩 해 보기에서 해당 쪽으로 이동");
+  await openTab("steps");
+  const pg = p.locator("#panel-steps .pc-pg").first();
   await checkPage(pg, String(parseInt(await pg.textContent(), 10)), "실습 칸에서 해당 쪽으로 이동");
 
-  // 4. 실습 칸: 파이썬(13), SQL(36)
-  for (const [u, name] of [["/chapters/13-python-strings-lists/", "파이썬"], ["/chapters/36-sql-basics/", "SQL"]]) {
+  // 파이썬 강의는 탭을 누르면 전체 화면이 열리고, 뒤로 가면 닫혀요.
+  await open(BASE + "/chapters/12-python-basics/");
+  await p.click("#tab-practice");
+  const full = p.locator(".ps").first();
+  ok(w, "직접 해 보기: 전체 화면 열기", await full.isVisible() && p.url().endsWith("#practice"));
+  await p.goBack();
+  ok(w, "직접 해 보기: 뒤로 가면 닫힘", !(await full.isVisible()) && await p.locator("#lesson").isVisible());
+
+  // 4. 실습 칸: 파이썬(45), SQL(36)
+  for (const [u, name] of [["/chapters/45-numpy-pandas/", "파이썬"], ["/chapters/36-sql-basics/", "SQL"]]) {
     await open(BASE + u);
-    await openTab("practice");
+    await openTab("steps");
     const cell = await p.$("article.pc:has(.pc-bar .btn.pri)");
     if (!cell) {
       ok(w, `실습 칸 ${name}`, false, "칸이 없어요");
@@ -236,7 +262,7 @@ async function walk(p, w, errs) {
 
   // 재생형(02)
   await open(BASE + "/chapters/02-git-basics/");
-  await openTab("practice");
+  await openTab("steps");
   const rin = await p.$(".rp-in input");
   if (rin) {
     await rin.scrollIntoViewIfNeeded();
@@ -291,7 +317,7 @@ async function walk(p, w, errs) {
   // 미니 프로젝트의 시작 파일 받기: 파일이 여럿이면 zip, 하나면 그 파일이에요.
   for (const [dir, want] of [["vocab-quiz", "vocab-quiz-starter.zip"], ["reading-log", "books.json"]]) {
     await open(BASE + `/lectures/projects/${dir}/`);
-    const got = await Promise.all([p.waitForEvent("download", { timeout: 10000 }), p.locator(".ph").getByRole("link", { name: "시작 파일 받기" }).click()])
+    const got = await Promise.all([p.waitForEvent("download", { timeout: 10000 }), p.locator(".proj-card").getByRole("link", { name: "시작 파일 받기" }).click()])
       .then(async ([d]) => (await d.failure()) ?? d.suggestedFilename(), (e) => e.message.split("\n")[0]);
     ok(w, `시작 파일 받기: ${dir}`, got === want, got);
   }

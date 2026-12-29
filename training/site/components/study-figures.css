@@ -1,5 +1,5 @@
 /* 수업 안의 작은 비교 그림: 지체상금률, 담당자 시간, 재전송 순서 */
-.fg { margin: var(--sp-6) 0; max-width: var(--w-text); }
+.fg { margin: var(--sp-6) 0; max-width: var(--w-read); }
 .fg > figcaption { margin-bottom: var(--sp-3); font-weight: var(--fw-semibold); }
 .fg-note { margin-top: var(--sp-3); color: var(--sub); font-size: var(--fs-ui); }
 

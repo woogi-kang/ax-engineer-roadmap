@@ -1,241 +1,258 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { ChevronDown, ChevronRight, Search, X } from "lucide-react";
+import { ChevronRight, Flag, Plug, Search, X } from "lucide-react";
 import { LEVELS } from "@/lib/meta";
 import { useLectureFilter } from "@/app/lectures/LectureFilter";
-import type { Area, Extra, Stage } from "@/lib/content";
-import { plainInline, renderInline } from "@/lib/inline";
+import type { Area, Chapter, Extra, Stage } from "@/lib/content";
+import { plainInline } from "@/lib/inline";
 import { matchesChapter, matchesExtra, subjects } from "@/lib/catalog";
-import { LOGOS, logoSrc, type LogoKey } from "@/lib/logos";
+import { DARK_LOGOS, LOGOS, logoSrc, type LogoKey } from "@/lib/logos";
 
-type Props = { areas: Area[]; extras: Extra[]; fresh: string[] };
+/** 처음 온 사람에게 권하는 순서(content/start-paths.json의 new) */
+export type PathStop = { dir: string; title: string; logo: LogoKey; stageNo: number };
+type Props = { areas: Area[]; extras: Extra[]; path: PathStop[]; projects: number };
 
-// scripts/check-build.mjs와 qa-interact.cjs가 catalog-topics, ch-row 이름으로 찾아요.
-// components/ui.tsx의 Logo와 같은 모양이에요. ui.tsx는 아이콘 전체를 불러서 브라우저 쪽에서는 따로 그려요.
-// 어두운 화면에서 바탕과 대비가 낮은 로고만 밝은 바탕을 깔아요(ui.tsx의 DARK와 같은 목록).
-const DARK: LogoKey[] = ["nextjs", "github", "terminal", "mysql", "postgresql", "pandas", "nginx"];
-function Mark({ k, size, decorative }: { k: LogoKey; size: number; decorative?: boolean }) {
+// 화면은 네 가지예요. 과목 고르기(all), 과목 하나(#stage-N), 번외 강의(#extras), 찾은 결과(results).
+// 강의 줄은 모두 HTML에 넣어 두고 지금 화면에 맞는 것만 보여요.
+// scripts/check-build.mjs와 qa-interact.cjs가 catalog-topics, ch-row, stage, stage-t 이름으로 찾아요.
+type View = { kind: "all" | "results" | "extras" } | { kind: "course"; no: number };
+
+/** components/ui.tsx의 Logo와 같은 모양이에요. ui.tsx는 아이콘 전체를 불러서 브라우저 쪽에서는 따로 그려요. 옆에 이름이 있어서 대체 글은 비워요. */
+function Mark({ k, size }: { k: LogoKey; size: number }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img className={`lg${DARK.includes(k) ? " dk" : ""} lg-${k}`} src={logoSrc(k)} alt={decorative ? "" : LOGOS[k].title} title={decorative ? undefined : LOGOS[k].title}
+    <img className={`lg${DARK_LOGOS.includes(k) ? " dk" : ""} lg-${k}`} src={logoSrc(k)} alt="" title={LOGOS[k].title}
       width={size} height={size} style={{ "--s": `${size}px` } as React.CSSProperties} />
   );
 }
 
-/** 난이도 막대. components/ui.tsx의 Diff와 같은 모양이에요. */
-function Level({ name }: { name: keyof typeof LEVELS }) {
-  const v = LEVELS[name];
-  return (
-    <span className="diff" title={`난이도 ${name}`} aria-label={`난이도 ${name}`}>
-      {[1, 2, 3].map((k) => <i key={k} className={k <= v ? "on" : ""} />)}
-    </span>
-  );
-}
-
-/** 홈 노선도에서 개발 기초가 쓰는 색 */
-const rt = { "--rt": "var(--rt-1)" } as React.CSSProperties;
-
-/** 넓은 화면에서 목록 옆에 붙는 목차예요. 분야 아래 과목을 로고와 함께 두고, 스크롤 중인 과목의 묶음만 펼쳐요. */
-function StageNav({ areas, hasExtras, jump }: {
-  areas: Area[]; hasExtras: boolean; jump: React.MouseEventHandler<HTMLAnchorElement>;
-}) {
-  const [current, setCurrent] = useState("stage-1");
-  const nav = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const menu = nav.current;
-    const active = menu?.querySelector<HTMLElement>("[aria-current]");
-    if (!menu || !active || menu.scrollHeight <= menu.clientHeight) return;
-    // 작은 데스크톱에서도 마지막 단계로 가면 해당 목차가 보이도록 메뉴 안에서만 이동해요.
-    const parent = menu.getBoundingClientRect();
-    const item = active.getBoundingClientRect();
-    if (item.bottom > parent.bottom) menu.scrollTop += item.bottom - parent.bottom;
-    if (item.top < parent.top) menu.scrollTop -= parent.top - item.top;
-  }, [current]);
-  useEffect(() => {
-    const results = document.querySelector<HTMLElement>(".catalog-results");
-    if (!results) return;
-    const sections = results.getElementsByClassName("stage");
-    const update = () => {
-      let active = sections[0]?.id ?? "";
-      for (const section of sections) {
-        if (section.getBoundingClientRect().top > window.innerHeight * 0.35) break;
-        active = section.id;
-      }
-      // 끝부분의 짧은 단락은 화면 위까지 스크롤되지 않을 수도 있어요.
-      if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1) {
-        const target = results.querySelector(":target")?.closest(".stage");
-        active = target && target.getBoundingClientRect().bottom > 100 ? target.id : sections[sections.length - 1]?.id ?? "";
-      }
-      setCurrent(active);
-    };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    const observer = new ResizeObserver(update);
-    observer.observe(results);
-    window.addEventListener("hashchange", update);
+/** 주소의 # 뒤를 읽어요. 뒤로 가기는 popstate로, 머리글 메뉴의 이동은 navigation으로 알아채요. */
+function useHash() {
+  const [hash, setHash] = useState("");
+  useLayoutEffect(() => {
+    const read = () => setHash(decodeURIComponent(location.hash.slice(1)));
+    read();
+    const nav = (window as unknown as { navigation?: EventTarget }).navigation;
+    addEventListener("hashchange", read);
+    addEventListener("popstate", read);
+    nav?.addEventListener("currententrychange", read);
     return () => {
-      window.removeEventListener("scroll", update);
-      observer.disconnect();
-      window.removeEventListener("hashchange", update);
+      removeEventListener("hashchange", read);
+      removeEventListener("popstate", read);
+      nav?.removeEventListener("currententrychange", read);
     };
   }, []);
+  return [hash, setHash] as const;
+}
+
+/** 과목을 바꾸는 띠. 과목이 많은 분야(tab이 있는 분야)는 칸 하나로 묶어요. */
+function CourseStrip({ areas, no }: { areas: Area[]; no: number }) {
+  const nav = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const now = nav.current?.querySelector<HTMLElement>("[aria-current]");
+    if (now && nav.current) nav.current.scrollLeft = now.offsetLeft - (nav.current.clientWidth - now.offsetWidth) / 2;
+  }, [no]);
+  const tabs = areas.flatMap((a) => a.tab
+    ? [{ ...a.tab, no: a.stages[0].no, on: a.stages.some((s) => s.no === no) }]
+    : a.stages.map((s) => ({ short: s.short, logo: s.logo, no: s.no, on: s.no === no })));
   return (
-    <nav ref={nav} id="stage-links" className="catalog-nav" aria-label="분야와 과목">
-      {areas.map((a) => (
-        <div className="catalog-area" key={a.id} style={rt}>
-          <h2>{a.title}</h2>
-          {a.stages.map((s) => {
-            const id = `stage-${s.no}`;
-            const active = current === id;
-            return (
-              <div key={id}>
-                <a href={`#${id}`} onClick={jump} aria-current={active ? "location" : undefined}>
-                  {s.title}
-                </a>
-                {active && s.groups.length > 1 && <div className="catalog-subtopics">
-                  {s.groups.map((g) => <a key={g.from} href={`#group-${g.from}`} onClick={jump}>{g.title}</a>)}
-                </div>}
-              </div>
-            );
-          })}
-        </div>
+    <nav className="course-strip" ref={nav} aria-label="과목 바꾸기">
+      {tabs.map((t) => (
+        <a key={t.no} href={`#stage-${t.no}`} aria-current={t.on ? "true" : undefined}>
+          <Mark k={t.logo} size={30} />
+          {t.short}
+        </a>
       ))}
-      {hasExtras && <a className="catalog-extra" href="#extras" onClick={jump} aria-current={current === "extras" ? "location" : undefined}>번외 강의</a>}
-      <Link className="catalog-next" href="/ax/">AX 엔지니어링 <ChevronRight aria-hidden /></Link>
     </nav>
   );
 }
 
-export default function CurriculumList({ areas, extras, fresh }: Props) {
-  const { subject, level, search, apply, reset: clearFilters } = useLectureFilter();
-  const [closed, setClosed] = useState<number[]>([]);
-  // 처음에는 첫 과목만 펼쳐 과목 이름부터 훑게 해요. 특정 강의로 온 주소나 거르기가 있으면 모두 펼쳐요.
-  useEffect(() => {
-    if (location.hash || location.search) return;
-    setClosed(areas.flatMap((a) => a.stages.map((s) => s.no)).slice(1));
-  }, [areas]);
-  const input = useRef<HTMLInputElement>(null);
-  const query = search.trim().toLowerCase();
-  const filterStage = (stage: Stage) => {
-    const groups = stage.groups.map((g) => ({
-      ...g,
-      chapters: g.chapters.filter((c) =>
-        (level === "all" || String(LEVELS[c.level]) === level) && matchesChapter(c, subject, query)
-      ),
-    })).filter((g) => g.chapters.length);
-    return { ...stage, groups, count: groups.reduce((n, g) => n + g.chapters.length, 0) };
-  };
-  const visible = areas.map((a) => {
-    const list = a.stages.map(filterStage).filter((stage) => stage.count);
-    return { ...a, stages: list, count: list.reduce((n, stage) => n + stage.count, 0) };
-  }).filter((a) => a.count);
-  const supplements = level === "all" ? extras.filter((e) => matchesExtra(e, subject, query)) : [];
-  const count = visible.reduce((n, stage) => n + stage.count, 0);
+/** 강의 줄. 앞의 작은 그림은 scripts/lesson-thumbs.mjs가 한 파일에 모아 둬요. */
+function Row({ c }: { c: Chapter }) {
+  return (
+    <Link className="ch-row" data-track={c.trackKey} data-level={LEVELS[c.level]} href={`/chapters/${c.dir}/`}>
+      <svg className="ch-pic" width="72" height="48" viewBox="0 0 72 48" aria-hidden="true"><use href={`/img/lesson-thumbs.svg#${c.dir}`} /></svg>
+      <span className="ch-t">
+        <b>{plainInline(c.title).replace("미니 프로젝트: ", "").replace(/ \(__.*__\)$/, "")}</b>
+        {c.keyword && <span className="kw">{c.keyword}</span>}
+      </span>
+      <span className="lv" data-lv={c.level}>{c.level}</span>
+    </Link>
+  );
+}
 
-  function reset() {
-    clearFilters();
-    setClosed([]);
+/** 과목 옆 칸. 이 과목이 처음 순서에 있으면 그 순서를, 같은 분야에 과목이 더 있으면 그 과목들을 보여요. */
+function Beside({ s, area, path }: { s: Stage; area: Area; path: PathStop[] }) {
+  const here = path.find((p) => p.stageNo === s.no);
+  return (
+    <aside className="stage-side">
+      {here && (
+        <nav className="side-card" aria-label="처음이라면 이 순서로">
+          <b>처음이라면 이 순서로</b>
+          <ol className="side-path">
+            {path.map((p) => (
+              <li key={p.dir}><Link href={`/chapters/${p.dir}/`} className={p === here ? "on" : undefined}><Mark k={p.logo} size={30} />{p.title}</Link></li>
+            ))}
+          </ol>
+        </nav>
+      )}
+      {area.stages.length > 1 && (
+        <nav className="side-card" aria-label={`${area.title} 과목`}>
+          <b>{area.title}</b>
+          <ul>
+            {area.stages.map((x) => (
+              <li key={x.no}><a href={`#stage-${x.no}`} aria-current={x.no === s.no ? "true" : undefined}><Mark k={x.logo} size={24} />{x.title}</a></li>
+            ))}
+          </ul>
+        </nav>
+      )}
+    </aside>
+  );
+}
+
+export default function CurriculumList({ areas, extras, path, projects }: Props) {
+  const { subject, level, search, on, apply, reset } = useLectureFilter();
+  const [hash, setHash] = useHash();
+  const input = useRef<HTMLInputElement>(null);
+  const stages = areas.flatMap((a) => a.stages);
+  const group = /^group-/.test(hash) ? stages.find((s) => s.groups.some((g) => `group-${g.from}` === hash)) : undefined;
+  const course = group ?? stages.find((s) => `stage-${s.no}` === hash);
+  const view: View = course ? { kind: "course", no: course.no }
+    : hash === "extras" || hash === "tips" ? { kind: "extras" }
+    : { kind: on ? "results" : "all" };
+
+  useEffect(() => {
+    if (/^group-/.test(hash)) document.getElementById(hash)?.scrollIntoView();
+  }, [hash]);
+
+  /** 이 화면 안의 # 링크. 브라우저에 맡기면 Next.js가 모르는 기록이 남아서, 강의를 열었다가 뒤로 올 때 화면이 안 바뀌어요. */
+  function go(event: React.MouseEvent) {
+    const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+    if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const to = link.getAttribute("href")!.slice(1);
+    history.pushState(null, "", to ? `#${to}` : location.pathname);
+    flushSync(() => {
+      setHash(to);
+      if (!to) reset();
+    });
+    scrollTo({ top: 0 });
+    // 누른 링크가 숨으니 새 화면의 제목으로 초점을 옮겨요
+    document.querySelector<HTMLElement>(to ? `#${to} .stage-t` : ".lecture-catalog h1")?.focus({ preventScroll: true });
   }
-  function jump(event: React.MouseEvent<HTMLAnchorElement>) {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    // 브라우저가 앵커로 이동하기 전에 대상 강의를 다시 표시해요.
-    flushSync(reset);
-  }
+
+  const query = search.trim().toLowerCase();
+  const hit = (c: Chapter, s: Stage) => (level === "all" || String(LEVELS[c.level]) === level) && matchesChapter(c, subject, query, s.logo);
+  const results = view.kind === "results";
+  const found = new Map(stages.map((s) => [s.no, results ? s.groups.reduce((n, g) => n + g.chapters.filter((c) => hit(c, s)).length, 0) : 0]));
+  const count = [...found.values()].reduce((n, k) => n + k, 0);
+  const supplements = results ? (level === "all" ? extras.filter((e) => matchesExtra(e, subject, query)) : []) : extras;
+  const picked = subject === "web" ? "웹" : subjects.find((s) => s.key === subject)?.name;
+  const home = view.kind === "all" || results;
 
   return (
-    <div className="lecture-catalog">
-      <div className="filters">
+    <div className="lecture-catalog" data-view={view.kind} onClick={go}>
+      {view.kind === "course" && <CourseStrip areas={areas} no={view.no} />}
+      <header className={home ? "ph" : "sr-only"}>
+        <h1 tabIndex={-1}>개발 기초</h1>
+        <p className="lede">배울 과목을 골라 주세요. 위에서 아래가 듣는 순서예요.</p>
+      </header>
+
+      <div className="filters" hidden={!home}>
         <label className="search-in">
           <Search aria-hidden />
-          <input ref={input} type="search" aria-label="강의명, 기술명, 강의 번호 검색" placeholder="강의명·기술·번호 검색"
-            value={search} onChange={(e) => { apply({ search: e.target.value }); setClosed([]); }} />
-          {search && <button type="button" className="clear" aria-label="검색어 지우기" onClick={() => { apply({ search: "" }); setClosed([]); input.current?.focus(); }}><X aria-hidden /></button>}
+          <input ref={input} type="search" aria-label="강의 이름, 기술 이름, 강의 번호로 찾기" placeholder="강의 이름이나 기술로 찾기"
+            value={search} onChange={(e) => apply({ search: e.target.value })} />
+          {search && <button type="button" className="clear" aria-label="검색어 지우기" onClick={() => { apply({ search: "" }); input.current?.focus(); }}><X aria-hidden /></button>}
         </label>
-        <select className="sel" value={level} aria-label="난이도" onChange={(e) => { apply({ level: e.target.value }); setClosed([]); }}>
-          <option value="all">모든 난이도</option>
-          {Object.entries(LEVELS).map(([label, value]) => <option value={value} key={value}>{label}</option>)}
-        </select>
-        <span className="count" role="status">{count}강{supplements.length ? ` · 번외 ${supplements.length}개` : ""}</span>
-        <div className="fchips subjects catalog-topics" role="group" aria-label="기술">
-          {subjects.map(({ key, name }) => (
-            <button key={key} type="button" aria-pressed={subject === key || (subject === "web" && key === "html")}
-              onClick={() => { apply({ subject: subject === key ? "all" : key }); setClosed([]); }}>
-              {subject === "web" && key === "html" ? "웹" : name}
-            </button>
-          ))}
-        </div>
+        {results && <>
+          {subject !== "all" && <button type="button" className="picked" aria-label={`${picked}만 보기 풀기`} onClick={() => apply({ subject: "all" })}>{picked} <X aria-hidden /></button>}
+          <select className="sel" value={level} aria-label="난이도" onChange={(e) => apply({ level: e.target.value })}>
+            <option value="all">모든 난이도</option>
+            {Object.entries(LEVELS).map(([label, value]) => <option value={value} key={value}>{label}</option>)}
+          </select>
+          <button type="button" className="btn" onClick={reset}>과목 고르기로</button>
+        </>}
+        <span className="count" role="status">{results ? `${count}강${supplements.length ? ` · 번외 ${supplements.length}개` : ""}` : ""}</span>
       </div>
-      <div className="catalog-layout">
-        <StageNav areas={areas} hasExtras={extras.length > 0} jump={jump} />
-        <div className="catalog-results" id="lec-list">
-          {visible.map((a) => (
-            <div className="area" id={`area-${a.id}`} key={a.id} style={rt}>
-              <header className="area-h">
-                <h2>{a.title}</h2>
-              </header>
-          {a.stages.map((s) => {
-            const isClosed = closed.includes(s.no);
-            const all = s.groups.flatMap((g) => g.chapters);
-            return (
-              <section className="stage" data-stage={s.no} id={`stage-${s.no}`} key={s.no}>
-                <h3>
-                  <button className="stage-tg" type="button" aria-expanded={!isClosed} aria-controls={`chapters-${s.no}`}
-                    onClick={() => setClosed(isClosed ? closed.filter((n) => n !== s.no) : [...closed, s.no])}>
-                    {!(s.logo === "python" && !/파이썬/.test(s.title)) && <Mark k={s.logo} size={24} decorative />}
-                    <span className="stage-t">{s.title}</span>
-                    <span className="stage-n">{all.length}강{isClosed && all.length > 1 && <span> · {plainInline(all[0].title)}부터 {plainInline(all.at(-1)!.title)}까지</span>}</span>
-                    <ChevronDown aria-hidden />
-                  </button>
-                </h3>
-                <ul className="line" id={`chapters-${s.no}`} hidden={isClosed}>
-                  {s.groups.flatMap((g) => g.chapters.map((c, k) => (
-                    <li key={c.dir} id={k === 0 ? `group-${g.from}` : undefined}>
-                      {k === 0 && s.groups.length > 1 && <h4>{g.title}</h4>}
-                      <Link className="stop ch-row" data-track={c.trackKey} data-level={LEVELS[c.level]} href={`/chapters/${c.dir}/`}>
-                        <span className="no">{c.seq}</span>
-                        <b>{plainInline(c.title)}{fresh.includes(c.dir) && <span className="badge ok">새 강의</span>}</b>
-                        <span className="ds" dangerouslySetInnerHTML={{ __html: renderInline(c.shortGoal ?? c.goal) }} />
-                        <Level name={c.level} />
-                      </Link>
-                    </li>
-                  )))}
-                  {s.project && (
-                    <li className="is-proj">
-                      <Link className="stop ch-row proj-row" href={`/lectures/projects/${s.project.dir}/`}>
-                        <span className="no" aria-hidden />
-                        <b>{s.project.title}</b>
-                        <span className="ds" dangerouslySetInnerHTML={{ __html: renderInline(s.project.goal) }} />
-                        <span className="badge">미니 프로젝트</span>
-                      </Link>
-                    </li>
-                  )}
-                </ul>
-              </section>
-            );
-          })}
+
+      <div className="catalog-topics" hidden={view.kind !== "all"}>
+        {areas.map((a) => (
+          <section className="area" id={`area-${a.id}`} key={a.id}>
+            <div className="area-h">
+              <h2>{a.title}</h2>
+              <p>{a.count}강</p>
             </div>
-          ))}
-          {!count && !supplements.length && <div className="catalog-empty">
-            <p>조건에 맞는 강의가 없어요.</p>
-            <button type="button" className="btn" onClick={reset}>전체 강의 보기</button>
-          </div>}
-          {supplements.length > 0 && <section className="stage" id="extras">
-            <h2 id="tips">번외 강의</h2>
-            <ul className="line is-list">
+            <ul>
+              {a.stages.map((s) => (
+                <li key={s.no}>
+                  <a className="course" href={`#stage-${s.no}`}>
+                    <Mark k={s.logo} size={32} />
+                    <span><b>{s.title}</b><small>{s.count}강</small></span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+        <section className="catalog-after">
+          <h2>과목이 끝나면</h2>
+          <ul className="rows">
+            <li><Link className="row" href="/lectures/projects/"><Flag className="lead" aria-hidden /><span className="tx"><b>미니 프로젝트 {projects}개</b><span>배운 것을 한 번에 써 봐요</span></span><ChevronRight className="go" aria-hidden /></Link></li>
+            <li><a className="row" href="#extras"><Plug className="lead" aria-hidden /><span className="tx"><b>번외 강의 {extras.length}개</b><span>개발 환경 준비, React 원리처럼 곁들여 보는 강의예요</span></span><ChevronRight className="go" aria-hidden /></a></li>
+          </ul>
+        </section>
+      </div>
+
+      <div className="catalog-results" id="lec-list">
+        {areas.flatMap((a) => a.stages.map((s) => {
+          const open = view.kind === "course" && view.no === s.no;
+          return (
+            <section className="stage" data-stage={s.no} id={`stage-${s.no}`} key={s.no} hidden={!open && !found.get(s.no)}>
+              <div className="stage-main">
+                <header className="stage-h">
+                  <Mark k={s.logo} size={results ? 26 : 56} />
+                  <div>
+                    <h2 className="stage-t" tabIndex={-1}>{results ? <a href={`#stage-${s.no}`}>{s.title}</a> : s.title}</h2>
+                    {!results && <p>{s.count}강, {s.line}</p>}
+                  </div>
+                </header>
+                {s.groups.map((g) => {
+                  const list = results ? g.chapters.filter((c) => hit(c, s)) : g.chapters;
+                  return list.length > 0 && (
+                    <div className="ch-group" id={`group-${g.from}`} key={g.from}>
+                      {!results && s.groups.length > 1 && <h3>{g.title}</h3>}
+                      <ul>{list.map((c) => <li key={c.dir}><Row c={c} /></li>)}</ul>
+                    </div>
+                  );
+                })}
+              </div>
+              {open && <Beside s={s} area={a} path={path} />}
+            </section>
+          );
+        }))}
+        {results && !count && !supplements.length && <div className="catalog-empty">
+          <p>조건에 맞는 강의가 없어요.</p>
+          <button type="button" className="btn" onClick={reset}>과목 고르기로</button>
+        </div>}
+        <section className="stage" id="extras" hidden={view.kind !== "extras" && !(results && supplements.length)}>
+          <div className="stage-main">
+            {view.kind === "extras" && <nav className="crumb" aria-label="현재 위치"><a href="#">개발 기초</a><ChevronRight aria-hidden /><span aria-current="page">번외 강의</span></nav>}
+            <header className="stage-h"><div><h2 className="stage-t" tabIndex={-1}>번외 강의</h2></div></header>
+            <ul className="rows">
               {supplements.map((e) => (
                 <li key={e.dir}>
-                  <Link className="stop" href={`/extras/${e.dir}/`}>
-                    <span className="no" aria-hidden />
-                    <b>{e.title}</b>
-                    <span className="ds">관련 강의 {e.relatedChapters.map((r) => r.label).join(", ")}</span>
+                  <Link className="row" href={`/extras/${e.dir}/`}>
+                    <span className="tx"><b>{e.title}</b><span>{e.relatedChapters.map((r) => r.label).join(", ")}</span></span>
+                    <ChevronRight className="go" aria-hidden />
                   </Link>
                 </li>
               ))}
             </ul>
-          </section>}
-        </div>
+          </div>
+        </section>
       </div>
     </div>
   );
