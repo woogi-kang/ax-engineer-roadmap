@@ -21,7 +21,8 @@ export default function LessonToc() {
       const heads = [...document.querySelectorAll<HTMLElement>(`${SHOWN} :is(h2, h3)[id]`)]
         // 접힌 칸 안의 제목과 화면에서 숨긴 제목은 빼요
         .filter((h) => !h.closest("details:not([open])") && !h.matches(".lesson-hide"));
-      const mixed = heads.some((h) => h.tagName === "H2");
+      // 맨 끝의 "이어서 볼 것"만 큰 제목이면 나머지를 들여 쓰지 않아요
+      const mixed = heads.slice(0, -1).some((h) => h.tagName === "H2");
       setItems(heads.map((h) => ({ id: h.id, text: label(h), sub: mixed && h.tagName === "H3" })));
     };
     const mark = () => {
