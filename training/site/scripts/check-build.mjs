@@ -18,7 +18,7 @@ if (names.size !== cur.chapters.length || foldersOnDisk.length !== names.size ||
 }
 const need = [
   "index.html", "_routes.json", "robots.txt", "legal/index.html",
-  "favicon.svg", "site.webmanifest", "favicon.ico", "brand/header.svg", "brand/header-dark.svg", "brand/header-bar.svg",
+  "favicon.svg", "site.webmanifest", "favicon.ico", "brand/logo.svg", "brand/logo-dark.svg", "brand/header-bar.svg",
   "apple-touch-icon.png", "brand/icon-192.png", "brand/icon-512.png",
   "decks/fonts/noto-sans-kr.css", "decks/fonts/jetbrains-mono.css",
   "404.html",

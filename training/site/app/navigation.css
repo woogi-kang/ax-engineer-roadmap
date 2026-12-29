@@ -12,8 +12,8 @@
 }
 .brand { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
 .brand b { font-size: var(--fs-title); font-weight: var(--fw-bold); color: var(--ink); }
-.brand .mk { width: 40px; height: 22px; background: url("/brand/header.svg") center / contain no-repeat; flex: none; }
-:root[data-theme="dark"] .brand .mk { background-image: url("/brand/header-dark.svg"); }
+.brand .mk { width: 40px; height: 22px; background: url("/brand/logo.svg") center / contain no-repeat; flex: none; }
+:root[data-theme="dark"] .brand .mk { background-image: url("/brand/logo-dark.svg"); }
 .tn { display: flex; align-items: center; gap: clamp(14px, 1.95vw, 28px); margin-left: clamp(16px, 2.5vw, 36px); }
 .tn a {
   position: relative;
