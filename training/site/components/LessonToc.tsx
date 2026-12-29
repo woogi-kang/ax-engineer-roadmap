@@ -2,7 +2,8 @@
 import { useEffect, useState } from "react";
 
 type Item = { id: string; text: string; sub: boolean };
-const SHOWN = ".chapter-reading [role='tabpanel']:not([hidden])";
+// 탭이 없는 글(실전 심화)은 .rd-doc 안의 제목을 모아요
+const SHOWN = ":is(.chapter-reading [role='tabpanel']:not([hidden]), .rd-doc)";
 
 /** 실습 제목은 번호 칸(.step-n)과 글이 붙어 있어서 "1. 제목"으로 떼어 적어요. */
 const label = (h: HTMLElement) => {
