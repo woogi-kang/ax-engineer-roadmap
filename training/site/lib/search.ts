@@ -2,7 +2,7 @@ import { lessons, projects, advanced } from "./ax";
 // 찾기 창이 읽는 목록을 만들어요. 빌드할 때 /search.json 한 파일로 나가요.
 import { load } from "./content";
 import { roadmap, readRm } from "./roadmap";
-import { FOOTER_LINKS, LIB_GROUP, LIB_HREF, LIB_NAME, stageShort } from "./site";
+import { MORE_LINKS, LIB_GROUP, LIB_HREF, LIB_NAME, stageShort } from "./site";
 
 export type SearchItem = { t: string; s: string; h: string; k?: string };
 
@@ -38,7 +38,7 @@ export function searchItems(): SearchItem[] {
     { t: "개발 기초", s: "강의 목록", h: "/lectures/" },
     ...LIB_GROUP.map((key) => ({ t: LIB_NAME[key], s: "사례·자료", h: LIB_HREF[key] })),
     { t: LIB_NAME.jobs, s: "채용", h: LIB_HREF.jobs, k: "채용 공고 AI AX 에이전트 FDE" },
-    ...FOOTER_LINKS.map(([t, h]) => ({ t, h, s: "이용 정보" })),
+    ...MORE_LINKS.map(([t, h]) => ({ t, h, s: "이용 정보" })),
     { t: "AX 엔지니어링", s: "AX 실무", h: "/ax/" },
     { t: "우리 회사에 맞는 AI 고르기", s: "AX 실험실", h: "/ax/lab/", k: "예산 내부망 GPU" },
     { t: "계약 전에 입찰 서류 검토하기", s: "AX 준서비스 캡스톤", h: "/ax/workbench/", k: "HWPX ACL HITL 나라장터 국세청 법제처 기업마당 FastAPI" },

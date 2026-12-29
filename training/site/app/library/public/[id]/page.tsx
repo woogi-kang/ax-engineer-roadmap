@@ -53,6 +53,9 @@ export default async function PublicCasePage({ params }: Params) {
   const k = PUB_ORDER.indexOf(id);
   const p = order[k];
   const show = PUBS[id];
+  const org = orgShort(p.org);
+  // 같은 회사의 사례가 둘 이상이면 제목만 보고 가릴 수 있게 업무 이름을 함께 적어요
+  const name = order.filter((x) => orgShort(x.org) === org).length > 1 ? `${org}, ${show.w}` : org;
   const src = "research/public-ax-cases.md";
   const md = (s: string) => renderRoadmapMd(src, s);
   const steps = p.parts.filter((x) => ![...RESULT, ...LEARN, ...EVID].includes(x.label));
@@ -88,7 +91,7 @@ export default async function PublicCasePage({ params }: Params) {
       />
       <LibRead
         crumb={[["사례·자료", "/cases/"], ["공개 사례", "/library/public/"]]}
-        head={<LibHead title={orgShort(p.org)} lede={show.lede} icon={<OrgTile id={p.id} org={p.org} size="lg" />} />}
+        head={<LibHead title={name} lede={show.lede} icon={<OrgTile id={p.id} org={p.org} size="lg" />} />}
         aside={
           <div className="lb-card">
             <Facts

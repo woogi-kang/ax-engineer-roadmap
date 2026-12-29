@@ -110,6 +110,8 @@ export function flowsToHtml(md: string) {
 }
 
 /** 절 하나를 HTML로 */
+/** 표, 목록, 코드가 아닌 첫 문단을 글자만 */
+export const firstPara = (md = "") => strip(md.split("\n\n").find((p) => p.trim() && !/^(\||```|- |\d+\. )/.test(p.trim())) ?? "").replace(/`([^`]+)`/g, "‘$1’").replace(/\n/g, " ");
 export const secHtml = (t: Topic, md: string) => renderRoadmapMd(t.path, flowsToHtml(md));
 
 /** 문서 안에서 실무 템플릿으로 가는 링크 */

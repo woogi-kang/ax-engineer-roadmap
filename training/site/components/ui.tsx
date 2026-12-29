@@ -14,19 +14,6 @@ export function Ic({ n, className = "i" }: { n: IconName; className?: string }) 
   return <C className={className} aria-hidden="true" />;
 }
 
-/** 아이콘 칸. size: sm, lg / tone: n(회색) */
-export function Ict({ n, size, tone }: { n: IconName; size?: "sm" | "lg"; tone?: "n" }) {
-  return (
-    <span className={["ict", size, tone].filter(Boolean).join(" ")}>
-      <Ic n={n} />
-    </span>
-  );
-}
-/** 번호 칸(예: 3.4) */
-export function NumBox({ children }: { children: React.ReactNode }) {
-  return <span className="ict sm n num">{children}</span>;
-}
-
 /** 도구 로고 그림 */
 export function Logo({ k, size = 28 }: { k: LogoKey; size?: number }) {
   return (
@@ -34,39 +21,9 @@ export function Logo({ k, size = 28 }: { k: LogoKey; size?: number }) {
     <img className={`lg${DARK_LOGOS.includes(k) ? " dk" : ""} lg-${k}`} src={logoSrc(k)} alt={LOGOS[k].title} title={LOGOS[k].title} width={size} height={size} style={{ "--s": `${size}px` } as React.CSSProperties} />
   );
 }
-export function Logos({ ks, size = 28 }: { ks: LogoKey[]; size?: number }) {
-  return (
-    <span className="lgs">
-      {ks.map((k) => (
-        <Logo key={k} k={k} size={size} />
-      ))}
-    </span>
-  );
-}
-
 /** 챕터 표지 그림 주소 */
 export const coverSrc = (no: string) => `/img/covers/${no}.jpg`;
 export const extraCoverSrc = (dir: string) => `/img/covers/x-${dir}.jpg`;
-/** 파트 첫 장 그림 주소(scripts/shoot-parts.mjs가 찍어요). 꿀팁은 dir에 "extras/폴더" */
-export const partSrc = (dir: string, page: number) => `/img/parts/${dir}/${page}.jpg`;
-export function Cover({ src, alt = "" }: { src: string; alt?: string }) {
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img className="cv" src={src} alt={alt} loading="lazy" width={480} height={270} />;
-}
-
-/** 펼쳐 보기 */
-export function More({ label, children, open }: { label: React.ReactNode; children: React.ReactNode; open?: boolean }) {
-  return (
-    <details className="more" open={open}>
-      <summary>
-        <ChevronRight aria-hidden="true" />
-        {label}
-      </summary>
-      <div>{children}</div>
-    </details>
-  );
-}
-
 /** 현재 위치 */
 export function Crumb({ items }: { items: [string, string?][] }) {
   return (
@@ -110,18 +67,3 @@ export function SecHead({ title, right, as: H = "h2" }: { title: React.ReactNode
   );
 }
 
-/** 아직 만들지 않은 화면 */
-export function Soon({ children = "이 화면은 만들고 있어요." }: { children?: React.ReactNode }) {
-  return <p className="soonbox">{children}</p>;
-}
-
-/** 난이도 막대(1~5) */
-export function Diff({ v, max = 5 }: { v: number; max?: number }) {
-  return (
-    <span className="diff" title={`난이도 ${v} / ${max}`} aria-label={`난이도 ${v} / ${max}`}>
-      {Array.from({ length: max }, (_, k) => (
-        <i key={k} className={k < v ? "on" : ""} />
-      ))}
-    </span>
-  );
-}

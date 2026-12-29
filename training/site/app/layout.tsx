@@ -6,10 +6,8 @@ import "./tokens.css";
 import "./globals.css";
 import "./navigation.css";
 import JumpMenu from "@/components/JumpMenu";
-import SideNav from "@/components/SideNav";
 import TopMenu from "@/components/TopMenu";
 import MobileMenu from "@/components/MobileMenu";
-import SideToggle from "@/components/SideToggle";
 import MermaidRenderer from "@/components/MermaidRenderer";
 import SearchDialog from "@/components/SearchDialog";
 import Footer from "@/components/Footer";
@@ -87,7 +85,7 @@ export const viewport: Viewport = {
 };
 
 // 처음에는 밝은 화면이에요. 바닥글이나 메뉴에서 고른 화면은 이 브라우저에 남겨 둬요.
-const boot = `try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t==='dark'?'dark':'light'}catch(e){}try{if(localStorage.getItem('side-closed')==='1')document.documentElement.dataset.side='closed'}catch(e){}`;
+const boot = `try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t==='dark'?'dark':'light'}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -109,7 +107,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <TopMenu />
           </nav>
           <div className="top-tools">
-            <SideToggle />
             <button className="icon-btn sf" type="button" data-search aria-label="찾기" title="찾기 (/)">
               <Search aria-hidden="true" />
             </button>
@@ -117,7 +114,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
         </header>
         <div className="shell">
-          <SideNav />
           <div className="body">
             <main className="main" id="main">
               {children}

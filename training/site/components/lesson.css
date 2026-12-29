@@ -1,6 +1,5 @@
-/* 교안 절(components/Lesson.tsx, lib/lesson.ts): 챕터와 꿀팁 화면이 같이 써요 */
+/* 교안 본문(lib/lesson.ts가 만든 명령 카드, 접는 줄, 코드 칸): 챕터와 실전 심화 화면이 같이 써요 */
 .lesson summary .lt { flex: 1; min-width: 0; }
-.lesson summary .lc-n { font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--mute); font-family: var(--font-sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .lesson .prose { max-width: none; }
 .lesson .prose > *:first-child { margin-top: 4px; }
 
@@ -99,29 +98,6 @@
   .lesson .table-wrap td, .lesson .table-wrap th { min-width: 7.5em; padding: 8px 10px; font-size: var(--fs-ui); }
   .lesson .cmds,       .lesson .cb pre { font-size: var(--fs-ui); padding: 14px 16px 16px; }
   .lesson .cb-h { padding-left: 16px; }
-}
-
-/* 교안: 왼쪽 절 목록 + 고른 절 하나 */
-.lesson-v2 { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 32px; align-items: start; scroll-margin-top: calc(var(--top-h) + 60px); }
-.ls-toc { position: sticky; top: calc(var(--top-h) + 68px); display: flex; flex-direction: column; gap: 2px; }
-.ls-toc button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 9px 12px; border-radius: var(--r-s); font-size: var(--fs-ui); font-weight: var(--fw-medium); color: var(--sub); border-left: 2px solid transparent; }
-.ls-toc button:hover { background: var(--hover); color: var(--ink); }
-.ls-toc button[aria-current="true"] { color: var(--ac); font-weight: var(--fw-bold); background: var(--ac-s); }
-.ls-toc button:focus-visible { outline: 2px solid var(--ac); outline-offset: 1px; }
-.ls-toc small { font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: var(--fs-xs); color: var(--mute); font-weight: var(--fw-medium); white-space: nowrap; }
-.ls-sec { scroll-margin-top: calc(var(--top-h) + 60px); min-width: 0; }
-.ls-sec > h2 { font-size: var(--fs-h2); margin: 2px 0 12px; }
-.ls-sec .prose { font-size: var(--fs-body); line-height: 1.75; max-width: var(--w-text); }
-.ls-sec .prose > :first-child { margin-top: 0; }
-.ls-sec .prose h3 { font-size: var(--fs-h3); margin-top: 30px; }
-.ls-sec .prose .cmds, .ls-sec .prose .fixes, .ls-sec .prose .table-wrap { max-width: none; }
-
-@media (max-width: 900px) {
-  .lesson-v2 { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .ls-toc { position: static; flex-direction: row; flex-wrap: wrap; gap: 6px; }
-  .ls-toc button { border: 1px solid var(--line2); border-radius: var(--r-full); padding: 7px 13px; font-size: var(--fs-ui); }
-  .ls-toc button[aria-current="true"] { border-color: var(--ac-line); }
-  .ls-sec > h2 { font-size: var(--fs-h3); }
 }
 
 /* 접힌 줄 묶음: 막힐 때 */

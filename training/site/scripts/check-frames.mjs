@@ -14,7 +14,7 @@ const FRAMES = [
   [/^\/glossary\/$/, "용어 사전", "gl"],
   [/^\/lectures\/$/, "개발 기초", "lecture-catalog"],
   [/^\/lectures\/projects\/$/, "미니 프로젝트 목록", "pj-lv"],
-  [/^\/lectures\/projects\/[^/]+\/$/, "미니 프로젝트", null],
+  [/^\/lectures\/projects\/[^/]+\/$/, "미니 프로젝트", "proj-steps"],
   [/^\/(chapters|extras)\/[^/]+\/$/, "강의", "rd"],
   [/^\/roadmap\/$/, "로드맵", "rm-route"],
   [/^\/roadmap\/[^/]+\/$/, "로드맵 주제", "tp-page"],
@@ -24,16 +24,21 @@ const FRAMES = [
   [/^\/updates\/$/, "소식", "up"],
   [/^\/updates\/[^/]+\/$/, "소식 글", "ud"],
   [/^\/legal\/$/, "이용 안내", "lg-page"],
-  [/^\/ax\/(sim\/([^/]+\/)?)$/, "AX 시뮬레이션", null],
-  [/^\/ax\//, "AX 엔지니어링", null],
-  [/^\/(cases|library)\//, "사례·자료", null],
+  [/^\/ax\/$/, "AX 엔지니어링", "ax-key"],
+  [/^\/ax\/sim\/$/, "도입 시뮬레이션 목록", "ax-rows"],
+  [/^\/ax\/sim\//, "도입 시뮬레이션", "ax-sim-head"],
+  [/^\/ax\/(projects\/[^/]+|lab|workbench)\/$/, "AX 실무 과제", "ax-fold"],
+  [/^\/ax\/[^/]+\/$/, "AX 강의", "ax-lesson"],
+  [/^\/(cases|library)\/$/, "사례·자료", "lb-d"],
+  [/^\/library\/[^/]+\/$/, "사례·자료 목록", "lb-d"],
+  [/^\/library\//, "사례·자료 글", "lb-read"],
 ];
 
 /** 아직 옮기지 않아 예전 틀을 써도 되는 화면. 옮기는 PR에서 새 틀 이름을 FRAMES에 적고 여기서 지워요. */
-const STILL_OLD = ["미니 프로젝트", "AX 시뮬레이션", "AX 엔지니어링", "사례·자료"];
+const STILL_OLD = [];
 
 /** 예전 틀에만 있던 이름. 새 틀 표시가 있어도 하나라도 남으면 덜 옮긴 화면이에요. */
-const OLD_NAMES = ["tpc", "sibs", "goal2", "ckcols", "kn-chips", "up-month", "up-new", "up-same", "up-subject", "harness-text", "eyebrow", "proj-hero", "proj-rail", "ax-study", "ax-hub"];
+const OLD_NAMES = ["tpc", "sibs", "goal2", "ckcols", "kn-chips", "up-month", "up-new", "up-same", "up-subject", "harness-text", "eyebrow", "proj-hero", "proj-rail", "ax-pager", "ax-reading", "ax-practice-panel", "cs-group", "cs-links", "lb-diff"];
 
 const mainOf = (node) => {
   if (node.tagName === "main") return node;

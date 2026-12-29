@@ -267,10 +267,6 @@ export const ORG_WIDE = new Set(["samsung-sds.svg", "sk-telecom.svg", "morgan-st
 /** 자기 바탕색이 있는 정사각 아이콘: 칸을 꽉 채워요 */
 export const ORG_FULL = new Set(["jabil.svg", "carvana.svg", "bundesagentur.png", "minglabs.png", "scatterlab.png", "uk-dbt.jpg"]);
 export const ORG_NAME: Record<string, string> = { "kr-gov.svg": "대한민국 정부 상징" };
-/** 도입 단계 배지 색: 운영은 초록, 제한 운영·시범은 파랑, 그 밖은 회색 */
-export const stageTone = (s: string) => (s === "operation" ? "ok" : s === "limited-operation" || s === "pilot" ? "ac" : "");
-/** 성과 검증 배지 색 */
-export const verifyTone = (v: string) => (v === "cross-checked" ? "ok" : "");
 export type FailCase = {
   id: string;
   region: string;

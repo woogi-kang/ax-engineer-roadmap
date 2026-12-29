@@ -34,8 +34,7 @@
 .icon-btn svg { width: 22px; height: 22px; flex: none; }
 .top-tools .sf svg { width: 20px; height: 20px; stroke-width: 2.2; }
 .top-tools .mm-open svg { width: 24px; height: 24px; }
-.icon-btn.mm-open, .icon-btn.side-tg { display: none; }
-.shell > .side { display: none; }
+.icon-btn.mm-open { display: none; }
 
 /* 휴대폰과 태블릿의 전체 메뉴(components/MobileMenu.tsx) */
 .mm { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--bg); color: var(--ink); overflow-y: auto; }
@@ -73,5 +72,5 @@
   .brand-long { display: none; }
   html { scroll-padding-top: 16px; }
   html:has(.tabs.lesson-links) { scroll-padding-top: 64px; }
-  nav.tabs.lesson-links, body .study-bar { top: 0; }
+  nav.tabs.lesson-links { top: 0; }
 }

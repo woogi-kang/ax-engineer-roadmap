@@ -9,7 +9,7 @@ import { links, topicChapters } from "@/lib/links";
 import { chapterLogo } from "@/lib/logos";
 import { polite } from "@/lib/polite";
 import { shortTitle, stageShort } from "@/lib/site";
-import { topicSections, findSec, listOf, secHtml, templateLinks, type Sec } from "@/lib/topic";
+import { topicSections, findSec, firstPara, listOf, secHtml, templateLinks, type Sec } from "@/lib/topic";
 import { Check, ChevronRight, X } from "lucide-react";
 import { CurrentFlow } from "@/components/StudyFigures";
 import { Checks, Fold, PlainTable, StepFlow } from "@/components/Parts";
