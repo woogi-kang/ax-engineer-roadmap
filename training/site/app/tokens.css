@@ -62,6 +62,11 @@
   --pri: #1d4fd7;
   --pri-hover: #173fae;
   --pri-ink: #ffffff;
+  /* 막대와 칸 그림: 고르지 않은 막대, 건수 칸의 둘째, 셋째, 넷째 묶음 */
+  --bar-off: #b7c6ea;
+  --unit-2: #7f9fe8;
+  --unit-3: #b0b8c4;
+  --unit-4: #d3d8e0;
 }
 /* .on-dark는 밝은 화면에서도 언제나 어두운 자리예요(전체 화면 직접 해 보기). */
 .on-dark,
@@ -118,6 +123,7 @@
   --pri: #3565e8;
   --pri-hover: #4a77f0;
   --pri-ink: #ffffff;
+  --unit-2: #5d7fd0;
 }
 
 /* 코드 칸(IDE): 밝은 화면에서도 어두운 IDE 판을 그대로 써요. 글과 코드가 한눈에 갈려요.
@@ -188,6 +194,7 @@
   --fs-h2-home: clamp(22px, 2vw, 28px); /* 첫 화면의 절 제목 */
   --fs-h1: clamp(27px, 3vw, 36px);
   --fs-display: clamp(30px, 3.6vw, 44px); /* 첫 화면 머리에만 */
+  --fs-total: clamp(22px, 1.81vw, 26px); /* 채용 공고 건수 */
   --fs-num: clamp(26px, 2.1vw, 30px); /* 그림 안의 큰 값 */
   --fs-mono: 0.9em;
   /* 굵기 */
@@ -212,6 +219,8 @@
   --sp-14: 56px;
   --sp-20: 80px;
   /* 모서리 */
+  --r-bar: 2px;  /* 난이도의 가는 막대 */
+  --r-xs: 5px;   /* 가로 막대, 건수 칸 */
   --r-s: 6px;    /* 표시, 칩, 코드 */
   --r-b: 8px;    /* 거르기 단추, 작은 버튼 */
   --r-m: 10px;   /* 버튼, 입력 칸, 작은 카드 */

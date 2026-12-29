@@ -3,12 +3,14 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { ghBlob } from "@/lib/roadmap";
 import { renderRoadmapMd } from "@/lib/markdown";
-import { library, homeOf, regionKo, stageTone, verifyTone, IND_KO } from "@/lib/library";
-import { More, PageHead } from "@/components/ui";
+import { library, homeOf, IND_KO } from "@/lib/library";
+import { PUBS, PUB_FIRST, PUB_ORDER, STAGE_SHOW, VERIFY_SHOW } from "@/lib/library-show";
+import { PageHead } from "@/components/ui";
+import { Fold, OrgTile, orgShort } from "@/components/LibShow";
 import JsonLd from "@/components/JsonLd";
-import CaseMatrix from "@/components/CaseMatrix";
-import LibTiles from "@/components/LibTiles";
+import LibraryTabs from "@/components/LibraryTabs";
 import LibFilter from "@/components/LibFilter";
+import ListMore from "@/components/ListMore";
 import { breadcrumbJsonLd, collectionPageJsonLd, pageMeta } from "@/lib/seo";
 import "../library.css";
 
@@ -26,21 +28,16 @@ const count = <T,>(xs: T[], f: (x: T) => string) => {
   for (const x of xs) m.set(f(x), (m.get(f(x)) ?? 0) + 1);
   return [...m.entries()].sort((a, b) => b[1] - a[1]);
 };
-const order = (list: string[], key: string) => {
-  const idx = list.indexOf(key);
-  return idx < 0 ? list.length : idx;
-};
-const STAGE_ORDER = ["operation", "limited-operation", "pilot", "adjusted-operation", "unknown"];
-const VERIFY_ORDER = ["cross-checked", "self-reported", "none"];
+const at = (list: string[], key: string) => (list.indexOf(key) < 0 ? list.length : list.indexOf(key));
+const STAGES = ["operation", "limited-operation", "pilot", "adjusted-operation"];
 const SOURCE_ORDER = ["organization-official", "joint-official", "government-report", "mixed-official-independent", "vendor-customer-case"];
 
 export default async function PublicPage() {
   const lib = library();
-  const P = lib.pub;
+  const P = [...lib.pub].sort((a, b) => at(PUB_ORDER, a.id) - at(PUB_ORDER, b.id));
   const src = "research/public-ax-cases.md";
-  const stages = count(P, (p) => p.stage).sort((a, b) => order(STAGE_ORDER, a[0]) - order(STAGE_ORDER, b[0]));
-  const verifies = count(P, (p) => p.verify).sort((a, b) => order(VERIFY_ORDER, a[0]) - order(VERIFY_ORDER, b[0]));
-  const sources = count(P, (p) => p.source).sort((a, b) => order(SOURCE_ORDER, a[0]) - order(SOURCE_ORDER, b[0]));
+  const stage = new Map(count(P, (p) => p.stage));
+  const sources = count(P, (p) => p.source).sort((a, b) => at(SOURCE_ORDER, a[0]) - at(SOURCE_ORDER, b[0]));
   const inds = count(P, (p) => p.ind);
   const axesHtml = lib.pubMeta.axesMd ? await renderRoadmapMd(src, lib.pubMeta.axesMd) : "";
 
@@ -60,57 +57,46 @@ export default async function PublicPage() {
           }),
         ]}
       />
-      <PageHead crumb={[["사례·자료", "/cases/"], ["공개 AX 사례"]]} title="공개 AX 사례" lede="회사와 기관이 직접 공개한 AX 업무 사례예요. 사례를 누르면 업무 흐름과 근거를 볼 수 있어요." />
-      <LibTiles on="public" />
-
-      <div className="lb-pub">
-      <div className="lb-map">
-        <h2>어디까지 도입했고, 성과를 어떻게 확인했나</h2>
-        <CaseMatrix />
-      </div>
-
+      <PageHead title="공개 사례" lede={`회사가 직접 밝힌 도입 기록 ${P.length}건이에요.`} />
+      <LibraryTabs on="public" />
       <LibFilter
         target="#pub-list"
-        search="회사, 업무 찾기"
-        unit="개"
+        search="회사나 업무로 찾기"
         groups={[
-          { key: "home", label: "국내/해외", options: [{ value: "kr", label: "국내" }, { value: "abroad", label: "해외" }] },
-          { key: "ind", label: "산업", kind: "select", options: inds.map(([i]) => ({ value: i, label: IND_KO[i] ?? i })) },
-          { key: "stage", label: "도입 단계", kind: "fold", options: stages.map(([s]) => ({ value: s, label: lib.stageKo(s) })) },
-          { key: "verify", label: "성과 검증", kind: "fold", options: verifies.map(([v]) => ({ value: v, label: lib.verifyKo(v) })) },
-          { key: "source", label: "출처 유형", kind: "fold", options: sources.map(([s]) => ({ value: s, label: lib.sourceKo(s) })) },
+          { key: "stage", label: "도입 단계", options: STAGES.map((s) => ({ value: s, label: `${STAGE_SHOW[s]} ${stage.get(s) ?? 0}` })) },
+          { key: "home", label: "국내와 해외", kind: "fold", options: [{ value: "kr", label: "국내" }, { value: "abroad", label: "해외" }] },
+          { key: "ind", label: "산업", kind: "fold", options: inds.map(([i]) => ({ value: i, label: IND_KO[i] ?? i })) },
+          { key: "stage", label: "도입 단계", kind: "fold", options: [...STAGES, "unknown"].map((s) => ({ value: s, label: STAGE_SHOW[s] })) },
+          { key: "verify", label: "성과 근거", kind: "fold", options: ["self-reported", "cross-checked", "none"].map((v) => ({ value: v, label: VERIFY_SHOW[v] })) },
+          { key: "source", label: "출처", kind: "fold", options: sources.map(([s]) => ({ value: s, label: lib.sourceKo(s) })) },
         ]}
       />
-
-      {axesHtml && (
-        <More label="분류 기준 보기">
-          <div className="prose" dangerouslySetInnerHTML={{ __html: axesHtml }} />
-        </More>
-      )}
-
       <ul className="rows" id="pub-list">
-        {P.map((p) => (
-          <li key={p.id} id={p.id} data-item="" data-home={homeOf(p.region)} data-stage={p.stage} data-verify={p.verify} data-source={p.source} data-ind={p.ind} data-q={`${p.id} ${p.org} ${p.w} ${IND_KO[p.ind] ?? ""}`}>
+        {P.map((p, k) => (
+          <li key={p.id} id={p.id} data-item="" data-late={k >= PUB_FIRST ? "" : undefined} data-home={homeOf(p.region)} data-stage={p.stage} data-verify={p.verify} data-source={p.source} data-ind={p.ind} data-q={`${p.id} ${p.org} ${p.w} ${PUBS[p.id]?.w ?? ""} ${IND_KO[p.ind] ?? ""}`}>
             <Link className="row" href={`/library/public/${p.id}/`}>
+              <OrgTile id={p.id} org={p.org} />
               <span className="tx">
-                <b>{p.org}</b>
-                <span>{p.w}</span>
-                <small>
-                  {regionKo(p.region)} · {IND_KO[p.ind] ?? p.ind}
-                </small>
+                <b>{orgShort(p.org)}</b>
+                <span>{PUBS[p.id]?.w ?? p.w}</span>
               </span>
-              <span className="meta">
-                <span className={`badge lb-c ${stageTone(p.stage)}`}>{lib.stageKo(p.stage)}</span>
-                <span className={`badge lb-c ${verifyTone(p.verify)}`}>{lib.verifyKo(p.verify)}</span>
-              </span>
-              <ChevronRight className="go" aria-hidden="true" />
+              <span className="lb-v lb-st lb-d">{STAGE_SHOW[p.stage]}</span>
+              <span className="lb-v lb-ev lb-d">{p.verify === "none" ? "성과 공개 안 됨" : VERIFY_SHOW[p.verify]}</span>
+              <ChevronRight className="go lb-d" aria-hidden="true" />
             </Link>
           </li>
         ))}
       </ul>
-      </div>
+      <ListMore target="#pub-list" rest={P.length - PUB_FIRST} />
+      {axesHtml && (
+        <div className="lb-folds sec">
+          <Fold title="단계와 근거를 나눈 기준">
+            <div className="prose" dangerouslySetInnerHTML={{ __html: axesHtml }} />
+          </Fold>
+        </div>
+      )}
       <p className="lb-note">
-        확인 {lib.pubMeta.verified} · 업데이트 {lib.pubMeta.updated}. 성과는 회사가 직접 밝힌 내용이고 독립 검증이 아니에요. 상표는 각 회사의 것이에요(<Link className="lk" href="/legal/">이용 안내</Link>). 원본: <a className="lk" href={ghBlob(src)}>research/public-ax-cases.md</a>
+        {lib.pubMeta.verified}에 확인했어요. 성과는 회사가 밝힌 값이고 따로 검증하지 않았어요. 상표는 각 회사의 것이에요(<Link className="lk" href="/legal/">이용 안내</Link>). 원문은 <a className="lk" href={ghBlob(src)}>공개 사례 문서</a>에 있어요.
       </p>
     </>
   );

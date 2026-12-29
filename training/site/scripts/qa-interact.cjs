@@ -100,9 +100,9 @@ async function walk(p, w, errs) {
       const expected = Number(label.match(/(\d+)건$/)?.[1] ?? NaN);
       let right = pressed && vis > 0;
       if (jobs) {
-        // 채용 공고는 50건씩 보여요. 위에 적힌 건수와 처음에 보이는 줄 수를 함께 봐요.
+        // 채용 공고는 처음에 8건만 보여요. 위에 적힌 건수와 처음에 보이는 줄 수를 함께 봐요.
         const total = parseInt(await p.locator('main [role="status"]').innerText(), 10);
-        right = right && vis === Math.min(50, total) && (Number.isNaN(expected) || total === expected);
+        right = right && vis === Math.min(8, total) && (Number.isNaN(expected) || total === expected);
       } else if (!Number.isNaN(expected)) right = right && vis === expected;
       if (!right) bad.push(`${label}(${vis}줄)`);
     };
@@ -115,8 +115,8 @@ async function walk(p, w, errs) {
       }
       if (btns.length) await btns[0].click();
     }
-    // 접어 둔 고르기 상자는 먼저 펼쳐요.
-    for (const fold of await p.$$("main .lf-fold:not([open]) > summary")) await fold.click();
+    // "자세히 고르기"로 접어 둔 고르기 상자는 먼저 펼쳐요.
+    for (const more of await p.$$('main .lf-more[aria-expanded="false"]')) await more.click();
     for (const select of await p.$$("main select")) {
       const options = await select.$$eval("option", (xs) => xs.map((x) => ({ value: x.value, label: x.textContent })));
       for (const { value, label } of options.slice(1)) {
@@ -128,10 +128,10 @@ async function walk(p, w, errs) {
     ok(w, `거르기 ${u}`, n > 0 && !bad.length, `조건 ${n}개 ${bad.join(", ")}`);
     if (jobs) {
       const total = parseInt(await p.locator('main [role="status"]').innerText(), 10);
-      await p.getByRole("button", { name: /건 더 보기/ }).click();
+      await p.getByRole("button", { name: "더 보기", exact: true }).click();
       const more = await count();
       await p.getByRole("button", { name: "전체 보기", exact: true }).click();
-      ok(w, "채용 공고: 더 보기와 전체 보기", more === Math.min(100, total) && await count() === total, `50 → ${more} → ${await count()} / ${total}건`);
+      ok(w, "채용 공고: 더 보기와 전체 보기", more === Math.min(58, total) && await count() === total, `8 → ${more} → ${await count()} / ${total}건`);
     }
   }
   await p.locator("main details > summary").first().click();

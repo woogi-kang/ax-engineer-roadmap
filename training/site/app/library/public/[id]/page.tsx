@@ -1,17 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import { roadmap, ghBlob } from "@/lib/roadmap";
 import { renderRoadmapMd } from "@/lib/markdown";
-import { library, regionKo, stageTone, verifyTone, IND_KO } from "@/lib/library";
-import { More, PageHead, SecHead } from "@/components/ui";
+import { library, regionKo, IND_KO } from "@/lib/library";
+import { PUBLISHER, PUBS, PUB_ORDER, STAGE_SHOW, VERIFY_SHOW, caseShow } from "@/lib/library-show";
+import { Checks, Facts, Flow, Fold, IconRows, LibHead, LibRead, OrgTile, PrevNext, Sec, SideLinks, Sources, orgShort } from "@/components/LibShow";
 import JsonLd from "@/components/JsonLd";
-import OrgMark from "@/components/OrgMark";
 import { articleJsonLd, breadcrumbJsonLd, pageMeta } from "@/lib/seo";
 import { fitTitle } from "@/lib/seo-text";
 import "../../library.css";
-
-import flows from "@/content/public-flows.json";
 
 type Params = { params: Promise<{ id: string }> };
 export const dynamicParams = false;
@@ -52,21 +49,22 @@ export default async function PublicCasePage({ params }: Params) {
   const { id } = await params;
   const lib = library();
   const r = roadmap();
-  const k = lib.pub.findIndex((x) => x.id === id);
-  const p = lib.pub[k];
-  const prev = lib.pub[k - 1];
-  const next = lib.pub[k + 1];
-  const flow = (flows as Record<string, string[][]>)[id];
+  const order = PUB_ORDER.map((x) => lib.pub.find((p) => p.id === x)!);
+  const k = PUB_ORDER.indexOf(id);
+  const p = order[k];
+  const show = PUBS[id];
   const src = "research/public-ax-cases.md";
   const md = (s: string) => renderRoadmapMd(src, s);
   const steps = p.parts.filter((x) => ![...RESULT, ...LEARN, ...EVID].includes(x.label));
   const results = p.parts.filter((x) => RESULT.includes(x.label));
   const learns = p.parts.filter((x) => LEARN.includes(x.label));
-  // 근거 코드 문장은 위 표의 도입 단계와 성과가 같은 뜻을 한국어로 보여 줘서 빼요
+  // 근거 코드 문장은 옆 칸의 도입 단계와 성과가 같은 뜻을 한국어로 보여 줘서 빼요
   const evid = p.parts.filter((x) => EVID.includes(x.label)).map((x) => ({ ...x, md: x.md.replace(/\s*근거 코드는 `[^`]+`(이?다)\./, "") }));
-  const [stepsH, resultsH, learnsH, evidH, notesH] = await Promise.all([steps, results, learns, evid, p.notes].map((xs) => Promise.all(xs.map((x) => md(x.md)))));
+  const record = [...steps, ...results, ...learns, ...evid];
+  const [recordH, notesH] = await Promise.all([record, p.notes].map((xs) => Promise.all(xs.map((x) => md(x.md)))));
   const related = p.related.map((cid) => r.cases.find((x) => x.id === cid)).filter((x) => !!x);
-  const same = lib.pub.filter((x) => x.ind === p.ind && x.id !== p.id).slice(0, 4);
+  const same = order.filter((x) => x.ind === p.ind && x.id !== p.id).slice(0, 4);
+  const link = (x?: (typeof order)[number]) => x && { t: orgShort(x.org), h: `/library/public/${x.id}/` };
 
   return (
     <>
@@ -88,170 +86,97 @@ export default async function PublicCasePage({ params }: Params) {
           }),
         ]}
       />
-      <PageHead crumb={[["사례·자료", "/cases/"], ["공개 AX 사례", "/library/public/"], [p.org]]} icon={<OrgMark id={p.id} org={p.org} size="lg" />} title={p.org} lede={p.w} />
-
-      <dl className="lb-sum">
-        <div>
-          <dt>분류</dt>
-          <dd>
-            {regionKo(p.region)} · {IND_KO[p.ind] ?? p.ind}
-          </dd>
-        </div>
-        <div>
-          <dt>도입 단계와 성과</dt>
-          <dd>
-            <span className={`badge ${stageTone(p.stage)}`}>{lib.stageKo(p.stage)}</span> <span className={`badge ${verifyTone(p.verify)}`}>{lib.verifyKo(p.verify)}</span>
-          </dd>
-        </div>
-        <div>
-          <dt>출처</dt>
-          <dd>
-            {lib.sourceKo(p.source)} <span className="muted lb-num">· 원문 확인 {p.checked}</span>
-          </dd>
-        </div>
-      </dl>
-
-      <section className="sec">
-        <SecHead title="업무와 역할" />
-        {flow && (
-          <>
-            <ol className="line lb-steps-line">
-              {flow.map(([t, who]) => (
-                <li key={t} className={who ? "is-human" : undefined}>{t}</li>
-              ))}
-            </ol>
-            <p className="lb-note lb-lead">마름모는 사람이 하는 일이에요. 아래 공개 기록을 순서대로 옮겼어요.</p>
-          </>
+      <LibRead
+        crumb={[["사례·자료", "/cases/"], ["공개 사례", "/library/public/"]]}
+        head={<LibHead title={orgShort(p.org)} lede={show.lede} icon={<OrgTile id={p.id} org={p.org} size="lg" />} />}
+        aside={
+          <div className="lb-card">
+            <Facts
+              items={[
+                ["도입 단계", STAGE_SHOW[p.stage]],
+                ["성과", VERIFY_SHOW[p.verify]],
+                ["확인한 날", p.checked.replaceAll("-", ".")],
+              ]}
+            />
+            <SideLinks title="비슷한 업무 사례" items={related.map((c) => ({ t: caseShow(c.id).t, h: `/library/cases/${c.id}/` }))} />
+          </div>
+        }
+      >
+        <Sec title="일이 흘러가는 순서" className="lb-first">
+          <Flow steps={show.flow} />
+        </Sec>
+        {show.used && (
+          <Sec title="먼저 쓴 곳" sub={show.used.sub}>
+            <IconRows items={show.used.rows} />
+          </Sec>
         )}
-        <dl className="lb-sum lb-roles">
-          {steps.map((s, n) => (
-            <div key={s.label}>
-              <dt>{s.label}</dt>
-              <dd className="prose" dangerouslySetInnerHTML={{ __html: stepsH[n] }} />
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      {results.length > 0 && (
-        <section className="sec">
-          <SecHead title="회사가 발표한 결과" />
-          {resultsH.map((h, n) => (
-            <div key={n} className="prose lb-body" dangerouslySetInnerHTML={{ __html: h }} />
-          ))}
-        </section>
-      )}
-
-      <section className="sec">
-        <SecHead title="근거와 한계" />
-        {evidH.map((h, n) => (
-          <div key={n} className="prose lb-body" dangerouslySetInnerHTML={{ __html: h }} />
-        ))}
-        {p.notes.length > 0 && (
-          <More label="추가 확인과 정정">
-            <ul className="lb-notes">
-              {p.notes.map((x, n) => (
-                <li key={n}>
-                  {x.kind && <span className="badge">{x.kind}</span>}
-                  <div className="prose" dangerouslySetInnerHTML={{ __html: notesH[n] }} />
-                </li>
-              ))}
-            </ul>
-          </More>
+        {show.res && (
+          <Sec title="회사가 밝힌 것" sub={p.verify === "cross-checked" ? "처음 값은 회사가 발표했고, 뒤에 바뀐 점은 언론 보도로 확인했어요." : "회사가 발표한 값이에요. 따로 검증한 결과가 아니에요."}>
+            <IconRows items={show.res} />
+          </Sec>
         )}
-      </section>
-
-      {learns.length > 0 && (
-        <section className="sec">
-          <SecHead title="내 설계에서 볼 것" />
-          {learnsH.map((h, n) => (
-            <div key={n} className="prose lb-body" dangerouslySetInnerHTML={{ __html: h }} />
-          ))}
-        </section>
-      )}
-
-      <section className="sec">
-        <SecHead title="출처" />
-        <ul className="rows">
-          {p.urls.map((u) => (
-            <li key={u}>
-              <a className="row" href={u} target="_blank" rel="noopener">
-                <span className="tx">
-                  <b>{host(u)}</b>
-                  <span className="lb-url">{decodeURI(u.replace(/^https?:\/\/[^/]+/, "")).slice(0, 80) || "/"}</span>
-                </span>
-                <ChevronRight className="go" aria-hidden="true" />
-              </a>
-            </li>
-          ))}
-        </ul>
+        <Sec title="배울 점">
+          <Checks items={show.learn} />
+        </Sec>
+        <Sec title="공개되지 않은 것">
+          <Checks items={show.hidden} no />
+        </Sec>
+        <Sources
+          items={p.sources.map((s) => ({
+            t: PUBLISHER[host(s.url)] ?? host(s.url),
+            s: [s.published && `${s.published} 발행`, s.checked && `${s.checked} 확인`].filter(Boolean).join(", "),
+            h: s.url,
+          }))}
+        />
+        <div className="lb-folds sec">
+          <Fold title="확인한 내용 모두 보기">
+            <dl className="lb-sum">
+              <div>
+                <dt>분류</dt>
+                <dd>
+                  {regionKo(p.region)} · {IND_KO[p.ind] ?? p.ind} · {lib.sourceKo(p.source)}
+                </dd>
+              </div>
+              {record.map((s, n) => (
+                <div key={s.label + n}>
+                  <dt>{s.label}</dt>
+                  <dd className="prose" dangerouslySetInnerHTML={{ __html: recordH[n] }} />
+                </div>
+              ))}
+            </dl>
+          </Fold>
+          {p.notes.length > 0 && (
+            <Fold title="추가로 확인하고 고친 기록">
+              <ul className="lb-notes">
+                {p.notes.map((x, n) => (
+                  <li key={n}>
+                    {x.kind && <b>{x.kind}</b>}
+                    <div className="prose" dangerouslySetInnerHTML={{ __html: notesH[n] }} />
+                  </li>
+                ))}
+              </ul>
+            </Fold>
+          )}
+          {same.length > 0 && (
+            <Fold title={`같은 산업의 공개 사례: ${IND_KO[p.ind] ?? p.ind}`}>
+              <ul className="lb-links">
+                {same.map((x) => (
+                  <li key={x.id}>
+                    <Link className="lk" href={`/library/public/${x.id}/`}>
+                      {orgShort(x.org)}
+                    </Link>{" "}
+                    {PUBS[x.id].w}
+                  </li>
+                ))}
+              </ul>
+            </Fold>
+          )}
+        </div>
         <p className="lb-note">
-          원본: <a className="lk" href={ghBlob(src)}>research/public-ax-cases.md</a>. 주장마다 날짜, 표본, 방법, 한계는 <a className="lk" href={ghBlob("research/public-ax-cases.json")}>public-ax-cases.json</a>에 있어요.
+          원문은 <a className="lk" href={ghBlob(src)}>공개 사례 문서</a>에, 날짜와 표본은 <a className="lk" href={ghBlob("research/public-ax-cases.json")}>자료 파일</a>에 있어요. 상표는 각 회사의 것이에요(<Link className="lk" href="/legal/">이용 안내</Link>).
         </p>
-      </section>
-
-      {related.length > 0 && (
-        <section className="sec">
-          <SecHead title="비슷한 업무를 직접 설계해 봐요" />
-          <ul className="rows">
-            {related.map((c) => (
-              <li key={c.id}>
-                <Link className="row" href={`/library/cases/${c.id}/`}>
-                  <span className="tx">
-                    <b>{c.t}</b>
-                    <span>업무 사례 · {c.area}</span>
-                  </span>
-                  <ChevronRight className="go" aria-hidden="true" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {same.length > 0 && (
-        <section className="sec">
-          <SecHead title={`같은 산업의 공개 사례: ${IND_KO[p.ind] ?? p.ind}`} />
-          <ul className="rows">
-            {same.map((x) => (
-              <li key={x.id}>
-                <Link className="row" href={`/library/public/${x.id}/`}>
-                  <span className="tx">
-                    <b>{x.org}</b>
-                    <span>{x.w}</span>
-                  </span>
-                  <ChevronRight className="go" aria-hidden="true" />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      <nav className="pn" aria-label="이전, 다음 공개 사례">
-        {prev ? (
-          <Link href={`/library/public/${prev.id}/`}>
-            <ChevronLeft className="i" aria-hidden="true" />
-            <span>
-              <small>이전 사례</small>
-              <b>{prev.org}</b>
-            </span>
-          </Link>
-        ) : (
-          <span className="empty" />
-        )}
-        {next ? (
-          <Link className="r" href={`/library/public/${next.id}/`}>
-            <ChevronRight className="i" aria-hidden="true" />
-            <span>
-              <small>다음 사례</small>
-              <b>{next.org}</b>
-            </span>
-          </Link>
-        ) : (
-          <span className="empty" />
-        )}
-      </nav>
+        <PrevNext label="이전, 다음 공개 사례" prev={link(order[k - 1])} next={link(order[k + 1])} />
+      </LibRead>
     </>
   );
 }
