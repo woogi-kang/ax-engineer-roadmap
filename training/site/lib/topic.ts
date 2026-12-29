@@ -5,7 +5,6 @@ import { readRm, roadmap, strip, type Topic } from "./roadmap";
 import { renderRoadmapMd } from "./markdown";
 
 export type Sec = { title: string; md: string };
-export type Card = { t: string; d?: string; id?: string };
 
 /** "## 제목" 단위로 나눈 절(앞에 붙은 "1. " 번호는 그대로) */
 export function topicSections(t: Topic): { intro: string; secs: Sec[] } {
@@ -23,15 +22,6 @@ export const listOf = (md = "") =>
     .split("\n")
     .filter((l) => /^(- |\d+\. )/.test(l))
     .map((l) => strip(l.replace(/^(- |\d+\. )/, "")).replace(/`([^`]+)`/g, "‘$1’"));
-/** 첫 문단 */
-export const firstPara = (md = "") => strip(md.split("\n\n").find((p) => p.trim() && !/^(\||```|- |\d+\. )/.test(p.trim())) ?? "").replace(/`([^`]+)`/g, "‘$1’").replace(/\n/g, " ");
-/** "### 제목" 단위로 나눈 작은 절 */
-export function subSections(md: string): Sec[] {
-  return md
-    .split(/\n(?=### )/)
-    .filter((p) => p.startsWith("### "))
-    .map((p) => ({ title: p.split("\n")[0].slice(4).trim(), md: p.split("\n").slice(1).join("\n").trim() }));
-}
 
 /* ---------- 흐름 그림 ---------- */
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -118,14 +108,6 @@ export function flowsToHtml(md: string) {
     return f ? `\n${flowHtml(f)}\n` : all;
   });
 }
-export function firstFlow(md: string): Flow | null {
-  for (const m of md.matchAll(/```(mermaid|text)\n([\s\S]*?)```/g)) {
-    const f = m[1] === "mermaid" ? parseMermaid(m[2].trim()) : parseArrowText(m[2].trim());
-    if (f) return f;
-  }
-  return null;
-}
-export const flowMarkup = flowHtml;
 
 /** 절 하나를 HTML로 */
 export const secHtml = (t: Topic, md: string) => renderRoadmapMd(t.path, flowsToHtml(md));
@@ -138,30 +120,4 @@ export function templateLinks(t: Topic) {
   return [...md.matchAll(/\]\((?:\.\.\/)?toolkit\/([a-z0-9-]+)\.md\)/g)]
     .map((m) => r.templates.find((x) => x.slug === m[1]))
     .filter((x): x is NonNullable<typeof x> => !!x && !seen.has(x.slug) && !!seen.add(x.slug));
-}
-
-/** 단계 1 문서마다 한눈에 볼 카드. 어느 절에서 무엇을 뽑을지 문서에 맞춰 정해요 */
-export function docCards(t: Topic, secs: Sec[]): { title: string; cards: Card[]; cols: 2 | 3 | 4 } | null {
-  const slugId = (title: string) => secs.findIndex((s) => s.title === title);
-  if (t.slug === "role-model") {
-    const s = findSec(secs, /운영 모델/);
-    if (!s) return null;
-    const rows = s.md.split("\n").filter((l) => /^\|/.test(l) && !/^\|[\s|:-]+\|$/.test(l)).slice(1).map((l) => l.slice(1, -1).split("|").map((c) => strip(c)));
-    return { title: s.title.replace(/^\d+\.\s*/, ""), cols: 3, cards: rows.map(([a, b, c, d]) => ({ t: a, d: `${b}. 강점: ${c}. 주의: ${d}.` })) };
-  }
-  if (t.slug === "ax-engineer-role-review") {
-    const s = findSec(secs, /역할 형태/);
-    if (!s) return null;
-    return { title: s.title, cols: 3, cards: subSections(s.md).map((x) => ({ t: x.title.replace(/^\d+\.\s*/, ""), d: firstPara(x.md) })) };
-  }
-  if (t.slug === "competency-map") {
-    const areas = secs.filter((s) => /^[2-9]\. /.test(s.title));
-    return { title: "여덟 영역", cols: 4, cards: areas.map((s, n) => ({ t: `${n + 1}. ${s.title.replace(/^\d+\.\s*/, "")}`, d: listOf(subSections(s.md)[0]?.md).slice(0, 2).join(", "), id: `sec-${slugId(s.title)}` })) };
-  }
-  if (t.slug === "proficiency-levels") {
-    const s = findSec(secs, /네 단계/);
-    if (!s) return null;
-    return { title: s.title.replace(/^\d+\.\s*/, ""), cols: 4, cards: subSections(s.md).map((x) => ({ t: x.title, d: firstPara(x.md) })) };
-  }
-  return null;
 }

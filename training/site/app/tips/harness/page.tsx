@@ -6,7 +6,7 @@ export default function HarnessMoved() {
   return (
     <>
       <meta httpEquiv="refresh" content="0; url=/tips/#harness" />
-      <p className="note">
+      <p className="note moved">
         에이전트 심화 목록은 <Link href="/tips/#harness">실전 심화</Link> 화면으로 옮겼어요.
       </p>
     </>

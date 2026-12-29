@@ -51,6 +51,7 @@ npm run qa:click # 찾기, 거르기, 플레이어, 탭, 실습 칸, 확인 문�
 | 로드맵 5단계, 주제 문서, 업무 사례, 공개 사례, 실패·중단 사례, 템플릿, 채용 현황, 용어 사전 | [저장소 루트](../../README.md) (다른 작업본은 `ROADMAP_DIR`로 지정) |
 | 챕터 실습 칸(바로 쳐 보기) | 챕터 폴더의 `practice.json` (`scripts/practice/`의 스크립트가 수업 출력에서 만들어요. 형식과 만드는 법은 `scripts/practice/README.md`) |
 | 로드맵 주제와 강의 챕터 잇기 | `content/roadmap-links.json` |
+| 로드맵 주제 화면의 짧은 글, 소식의 짧은 이름과 그림 | `content/topic-view.json`, `content/updates-view.json` |
 | 덱 표지 그림 | `assets/covers/` (`npm run covers -- 폴더`로 찍어요. 표지의 옛 강의 이름은 사이트 이름으로 바꿔 찍어요) |
 | 파트 첫 장 그림 | `assets/parts/<폴더>/<쪽>.jpg`, 꿀팁은 `assets/parts/extras/<폴더>/` (`node scripts/shoot-parts.mjs [폴더]`로 찍어요. 덱이나 README 구성 표를 고치면 다시 찍어요) |
 | 미니 프로젝트 그림 | `../projects/<이름>/img/` (`npm run figures -- 이름`으로 찍어요. 도해는 `scripts/project-figures/diagrams.mjs`, 예시 답안 화면은 `screens.mjs`에 있어요) |
@@ -83,7 +84,7 @@ npm run qa:click # 찾기, 거르기, 플레이어, 탭, 실습 칸, 확인 문�
 | `components/ui.tsx` | `Ic`(lucide 아이콘 이름으로), `Ict`(아이콘 칸), `Logo`, `Cover`, `More`(펼쳐 보기), `Crumb`, `PageHead`, `SecHead`, `Diff` |
 | `components/` | `Lesson`(교안 절, `lib/lesson.ts`가 명령 카드, 문제 해결 카드, 코드 복사 버튼을 만들어요), `ReadingFrame`(강의 화면의 띠, 과목 목차, 제목, 이전·다음), `LessonToc`(이 글의 차례), `MobileMenu`, `SideNav`(미니 프로젝트 화면의 목차), `SearchDialog`, `FilterChips`(거르기), `DeckLayout`(슬라이드와 목차), `ChapterBody`(강의 탭), `LecCard`, `LibTiles` |
 | `lib/` | `content.ts`(강의), `roadmap.ts`(로드맵 레포), `links.ts`, `chapter.ts`, `markdown.ts`, `search.ts`, `site.ts`(이름, 메뉴, 아이콘), `logos.ts` |
-| `scripts/` | `copy-assets.mjs`, `copy-engines.mjs`, `check-build.mjs`, `practice-check.mjs`, `shoot-covers.mjs`, `shoot-parts.mjs`, `project-figures/`(미니 프로젝트 그림), `check-markdown.mjs`, `qa.cjs`, `practice/`(실습 칸 데이터 만들기) |
+| `scripts/` | `copy-assets.mjs`, `copy-engines.mjs`, `check-build.mjs`, `check-frames.mjs`(예전 틀로 남은 화면이 있으면 빌드 실패), `practice-check.mjs`, `shoot-covers.mjs`, `shoot-parts.mjs`, `project-figures/`(미니 프로젝트 그림), `check-markdown.mjs`, `qa.cjs`, `practice/`(실습 칸 데이터 만들기) |
 | `engines/` | 실습 칸 엔진 코드(파이썬 Pyodide, SQL PGlite, psql 화면 모양). 브라우저 워커와 `scripts/practice-check.mjs`가 같이 써요. `scripts/copy-engines.mjs`가 빌드 전에 `public/engines/`로 복사해요 |
 | `app/library/` | 업무 사례, 공개 AX 사례, 실패·중단 사례, 실무 템플릿을 탭으로 연결해요. 채용 현황은 머리글 메뉴에서 열어요. 모양은 `library.css`, 데이터는 `lib/library.ts`(case.json, 공개·실패 사례 JSON, 월간 채용 JSON, 직무 해설과 추가 공고), 거르기는 `components/LibFilter.tsx`(묶음 여러 개와 찾기 칸, 주소 뒤 `?키=값`), 복사 버튼은 `components/CopyText.tsx` |
 

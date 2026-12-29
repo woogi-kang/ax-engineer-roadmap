@@ -2,8 +2,8 @@
 import { useEffect, useState } from "react";
 
 type Item = { id: string; text: string; sub: boolean };
-// 개발 기초는 열린 탭의 제목을, 탭이 없는 AX 강의(.ax-lesson)는 큰 제목만 모아요
-const HEADS = ".chapter-reading [role='tabpanel']:not([hidden]) :is(h2, h3)[id], .ax-lesson h2[id]";
+// 개발 기초는 열린 탭의 제목을, 탭이 없는 글(실전 심화의 .rd-doc)은 글의 제목을, AX 강의(.ax-lesson)는 큰 제목만 모아요
+const HEADS = ".chapter-reading [role='tabpanel']:not([hidden]) :is(h2, h3)[id], .rd-doc :is(h2, h3)[id], .ax-lesson h2[id]";
 
 /** 실습 제목은 번호 칸(.step-n)과 글이 붙어 있어서 "1. 제목"으로 떼어 적어요. */
 const label = (h: HTMLElement) => {

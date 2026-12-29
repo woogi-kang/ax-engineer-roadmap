@@ -1,0 +1,16 @@
+/* 이용 안내(/legal/) */
+.lg-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px; }
+.lg-two h2 { margin-bottom: 12px; font-size: var(--fs-step); letter-spacing: 0; line-height: 1.5; }
+.lg-two ul { list-style: none; margin: 0; padding: 0; }
+.lg-two li { display: flex; gap: 14px; align-items: center; padding: 9px 0; font-size: var(--fs-lede); font-weight: var(--fw-medium); line-height: 1.5; }
+.lg-two svg { flex: none; width: 24px; height: 24px; color: var(--ok); stroke-width: 1.8; }
+.lg-two .is-keep svg { color: var(--ac); }
+.lg-private { display: flex; gap: 12px; margin-top: 36px; padding: 18px var(--sp-5); border-radius: var(--r-l); background: var(--surface-subtle); line-height: 1.6; color: var(--sub); }
+.lg-private svg { flex: none; width: 20px; height: 20px; color: var(--mute); }
+.lg-all { margin-bottom: var(--sp-2); }
+.lg-page section[id] { scroll-margin-top: calc(var(--top-h) + var(--sp-6)); }
+@media (max-width: 720px) {
+  .lg-two { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .lg-two h2 { font-size: var(--fs-h3); }
+  .lg-private { margin-top: 28px; }
+}
