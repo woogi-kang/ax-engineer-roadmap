@@ -11,7 +11,7 @@ function history(): Map<string, string> {
   const git = (...args: string[]) =>
     execFileSync("git", ["-c", "core.quotepath=false", ...args], { cwd: RM, encoding: "utf8", maxBuffer: 256 * 2 ** 20, stdio: ["ignore", "pipe", "ignore"] });
   try {
-    // 얕게 받은 레포는 모든 파일이 마지막 커밋 날짜로 보여서 쓰지 않아요
+    // 얕게 받은 레포는 모든 파일이 마지막 커밋 날짜로 보여서 쓰지 않아요. 빌드 서버에서는 scripts/fetch-history.mjs가 먼저 채워요
     if (git("rev-parse", "--is-shallow-repository").trim() !== "false") return cache;
     let date = "";
     for (const line of git("log", "--no-renames", "--format=@%cs", "--name-only").split("\n")) {
@@ -30,6 +30,15 @@ function history(): Map<string, string> {
 /** 레포 맨 위를 기준으로 적은 파일들 가운데 가장 최근에 바뀐 날(YYYY-MM-DD). 모르면 undefined예요. */
 export function changedOn(...files: string[]): string | undefined {
   return latest(...files.map((f) => history().get(f)));
+}
+
+/**
+ * 공개일이나 확인일처럼 원본에 적힌 날과 파일이 바뀐 날 가운데 나중 날. Git 기록이 없으면 undefined예요.
+ * 적힌 날만 쓰면 그 뒤에 고친 글이 옛 날짜로 나가요.
+ */
+export function changedSince(written: string | null | undefined, ...files: string[]): string | undefined {
+  const changed = changedOn(...files);
+  return changed && latest(written, changed);
 }
 
 /** 날짜 글자(YYYY-MM-DD) 가운데 가장 최근 날 */

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { advanced, lessons, projects } from "@/lib/ax";
 import { load, news } from "@/lib/content";
-import { changedOn, latest } from "@/lib/lastmod";
+import { changedOn, changedSince, latest } from "@/lib/lastmod";
 import { library } from "@/lib/library";
 import { readRmJson, roadmap } from "@/lib/roadmap";
 import { absUrl } from "@/lib/seo";
@@ -29,19 +29,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const ax = lessons.map((l) => [`/ax/${l.slug}/`, changedOn(`training/site/content/ax/${l.slug}.md`)] as const);
   const harness = advanced.map((h) => [`/tips/harness/${h.slug}/`, changedOn(`training/site/content/harness/${h.slug}.md`)] as const);
   // 개발 기초 강의, 번외 강의, 미니 프로젝트
-  const readme = (dir: string) => changedOn(`training/${dir}/README.md`, `training/${dir}/quiz.json`);
-  const chapters = content.chapters.map((c) => [`/chapters/${c.dir}/`, latest(c.added, readme(c.dir))] as const);
+  const readme = (dir: string, added?: string | null) => changedSince(added, `training/${dir}/README.md`, `training/${dir}/quiz.json`);
+  const chapters = content.chapters.map((c) => [`/chapters/${c.dir}/`, readme(c.dir, c.added)] as const);
   const extras = content.extras.map((e) => [`/extras/${e.dir}/`, readme(`extras/${e.dir}`)] as const);
   const minis = content.projects.map((p) => [`/lectures/projects/${p.dir}/`, readme(`projects/${p.dir}`)] as const);
   // 업무 사례, 공개 AX 사례, 실패·중단 사례, 실무 템플릿
   const cases = rm.cases.map((c) => {
     const meta = readRmJson<{ verified_at?: string }>(`case-studies/${c.id}/case.json`);
-    return [`/library/cases/${c.id}/`, latest(meta.verified_at, changedOn(c.path, `case-studies/${c.id}/case.json`))] as const;
+    return [`/library/cases/${c.id}/`, changedSince(meta.verified_at, c.path, `case-studies/${c.id}/case.json`)] as const;
   });
   const pub = lib.pub.map((p) => [`/library/public/${p.id}/`, p.checked] as const);
   const fails = lib.fails.map((f) => [`/library/failures/${f.id}/`, lib.failMeta.checked] as const);
   const templates = rm.templates.map((t) => [`/library/templates/${t.slug}/`, changedOn(t.path)] as const);
-  const updates = content.updates.map((u) => [`/updates/${u.dir}/`, latest(u.date, changedOn(`training/updates/${u.dir}/README.md`))] as const);
+  const updates = content.updates.map((u) => [`/updates/${u.dir}/`, changedSince(u.date, `training/updates/${u.dir}/README.md`)] as const);
 
   const dates = (rows: ReadonlyArray<readonly [string, string | null | undefined]>) => rows.map(([, d]) => d);
   const all = [...topics, ...ax, ...harness, ...chapters, ...extras, ...minis, ...cases, ...pub, ...fails, ...templates, ...updates];
