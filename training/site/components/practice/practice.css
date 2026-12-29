@@ -1,4 +1,5 @@
 /* 바로 쳐 보기(실습 칸). 색은 tokens.css 변수만 써요. */
+.practice-full { margin-top: var(--sp-6); }
 .practice .pc-lead { color: var(--sub); margin: 4px 0 0; font-size: var(--fs-body); }
 .pc-parts { margin: 14px 0 6px; }
 .pc-list { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 0; }

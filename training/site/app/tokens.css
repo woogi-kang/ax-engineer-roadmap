@@ -63,6 +63,8 @@
   --pri-hover: #173fae;
   --pri-ink: #ffffff;
 }
+/* .on-dark는 밝은 화면에서도 언제나 어두운 자리예요(전체 화면 직접 해 보기). */
+.on-dark,
 :root[data-theme="dark"] {
   --bg: #1b2536;
   --side: #1b2536;
@@ -156,6 +158,7 @@
   --lab-core-bg: #c9eee1;
 }
 
+.on-dark,
 :root[data-theme="dark"] {
   /* 어두운 화면은 바탕이 짙은 남색이라 코드 칸을 한 단계 더 어둡게 해요. */
   --ide-bg: #121a28;

@@ -15,7 +15,21 @@ export type ReadingCourse = {
   groups: { title: string; items: ReadingLink[] }[];
 };
 
-function LessonBar({ crumb, short, mini, list, prev, next }: { crumb: ReadingLink[]; short: string; mini: string; list: string; prev?: ReadingLink; next?: ReadingLink }) {
+export type LessonBarProps = {
+  /** 띠에 적는 짧은 이름, "1강 변수와 자료형" */
+  short: string;
+  /** 휴대폰 띠에 적는 이름, "파이썬 1강" */
+  mini: string;
+  crumb: ReadingLink[];
+  /** 목록 버튼이 여는 주소 */
+  list: string;
+  prev?: ReadingLink;
+  next?: ReadingLink;
+};
+
+/** 강의 띠. back이면 전체 화면 실습 위의 띠라서, 강의 이름과 목록이 읽던 강의로 돌아가요(PracticeScreen이 눌림을 받아요). */
+export function LessonBar({ crumb, short, mini, list, prev, next, back }: LessonBarProps & { back?: boolean }) {
+  const lesson = (text: string) => (back ? <a href="#lesson" data-practice-close title="강의로 돌아가기">{text}</a> : text);
   return (
     <div className="rd-bar">
       <Link className="rd-home" href="/" aria-label="첫 화면">
@@ -28,12 +42,12 @@ function LessonBar({ crumb, short, mini, list, prev, next }: { crumb: ReadingLin
             <ChevronRight aria-hidden="true" />
           </Fragment>
         ))}
-        <b aria-current="page">{short}</b>
+        <b aria-current="page">{lesson(short)}</b>
       </nav>
-      <b className="rd-mini">{mini}</b>
+      <b className="rd-mini">{lesson(mini)}</b>
       <div className="rd-go">
         {prev && <Link className="rd-prev" href={prev.href} title={prev.title}>이전 강의</Link>}
-        <Link href={list}>목록</Link>
+        {back ? lesson("목록") : <Link href={list}>목록</Link>}
         {next && <Link className="rd-next" href={next.href} title={next.title}><span className="t">다음 강의</span><ChevronRight aria-hidden="true" /></Link>}
       </div>
     </div>
@@ -76,18 +90,9 @@ export function LessonPager({ prev, next }: { prev?: ReadingLink; next?: Reading
 export default function ReadingFrame({ here, short, mini, crumb, list, prev, next, course, children }: {
   /** 지금 강의 주소 */
   here: string;
-  /** 띠에 적는 짧은 이름, "1강 변수와 자료형" */
-  short: string;
-  /** 휴대폰 띠에 적는 이름, "파이썬 1강" */
-  mini: string;
-  crumb: ReadingLink[];
-  /** 목록 버튼이 여는 주소 */
-  list: string;
-  prev?: ReadingLink;
-  next?: ReadingLink;
   course: ReadingCourse;
   children: React.ReactNode;
-}) {
+} & LessonBarProps) {
   const count = course.groups.reduce((sum, g) => sum + g.items.length, 0);
   return (
     <div className="rd">
