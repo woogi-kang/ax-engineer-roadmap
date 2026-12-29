@@ -58,21 +58,6 @@
 .mm .th-tg[aria-checked="true"] i { background: var(--pri); }
 .mm .th-tg[aria-checked="true"] i::before { transform: translateX(18px); }
 
-/* 미니 프로젝트에서는 전체 목차를 본문 옆에 고정해 둘 수 있어요. 강의 화면은 과목 목차(components/ReadingFrame.tsx)를 써요. */
-@media (min-width: 961px) {
-  body:has(.proj-page) .top .side-tg { display: inline-flex; }
-  :root:not([data-side="closed"]) .shell:has(.proj-page) {
-    display: grid;
-    grid-template-columns: var(--side-w) minmax(0, 1fr);
-  }
-  :root:not([data-side="closed"]) .shell:has(.proj-page) > .side {
-    display: block;
-    position: sticky;
-    width: auto;
-    z-index: 10;
-    box-shadow: none;
-  }
-}
 @media (max-width: 960px) {
   :root { --top-h: 56px; }
   .tn { display: none; }

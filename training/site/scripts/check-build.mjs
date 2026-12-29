@@ -32,6 +32,7 @@ const need = [
   ...cur.extras.map((e) => `extras/${e.dir}/index.html`),
   ...cur.extras.map((e) => `decks/extras/${e.dir}/${e.slides}`),
   ...cur.updates.map((u) => `updates/${u.dir}/index.html`),
+  ...cur.projects.map((p) => `lectures/projects/${p.dir}/index.html`),
 ];
 const missing = need.filter((p) => !fs.existsSync(path.join(OUT, p)));
 if (missing.length) {
@@ -84,6 +85,14 @@ const slidesByRoute = [
 const routes = slidesByRoute.map(([route]) => route);
 if (links.length !== routes.length || routes.some(route => !links.includes(route))) {
   throw new Error("개발 기초 목록과 커리큘럼의 주소가 다르거나 중복됐어요.");
+}
+// 미니 프로젝트는 단계와 마무리를 접어 두니, 예전 주소(#prep, #step-2, #answer 등)가 모두 남아 있는지 봐요.
+for (const p of cur.projects) {
+  const html = content(`lectures/projects/${p.dir}`);
+  const steps = fs.readFileSync(path.join(SITE, "..", "projects", p.dir, "README.md"), "utf8").match(/^### \d+\. /gm).length;
+  const ids = ["steps", "prep", "done", "check", "more", "answer", "review", ...Array.from({ length: steps }, (_, i) => `step-${i + 1}`)];
+  const lost = ids.filter((id) => html.split(`id="${id}"`).length !== 2);
+  if (lost.length) throw new Error(`/lectures/projects/${p.dir}/에 한 번씩 있어야 하는 자리: ${lost.join(", ")}`);
 }
 // 로드맵의 접힌 절도 원문에서 연결한 제목 주소로 열려야 해요.
 for (const name of fs.readdirSync(OUT, { recursive: true })) {

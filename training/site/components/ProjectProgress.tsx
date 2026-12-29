@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { Check } from "lucide-react";
 
 const EVT = "project-steps";
 const keyOf = (dir: string) => `project-steps:${dir}`;
@@ -13,95 +14,78 @@ function read(dir: string, n: number): number[] {
   }
 }
 
-/** 단계 카드의 "이 단계를 마쳤어요" 칸. 누른 단계는 이 브라우저에만 남아요(localStorage). */
-export function StepDone({ dir, n, total }: { dir: string; n: number; total: number }) {
-  const [on, setOn] = useState(false);
-  useEffect(() => {
-    const sync = () => setOn(read(dir, total).includes(n));
-    sync();
-    window.addEventListener(EVT, sync);
-    return () => window.removeEventListener(EVT, sync);
-  }, [dir, n, total]);
-  const toggle = () => {
-    const cur = read(dir, total);
-    const next = cur.includes(n) ? cur.filter((x) => x !== n) : [...cur, n].sort((a, b) => a - b);
-    try {
-      localStorage.setItem(keyOf(dir), JSON.stringify(next));
-    } catch {
-      /* 저장할 수 없는 브라우저에서도 화면에서는 바뀌어요 */
-    }
-    setOn(!on);
-    window.dispatchEvent(new Event(EVT));
-  };
-  return (
-    <label className="proj-stepdone">
-      <input type="checkbox" checked={on} onChange={toggle} />
-      <span>완료 기준을 모두 확인했어요</span>
-    </label>
-  );
-}
-
-type Item = { id: string; label: string; step?: number };
-
-/** 오른쪽 진행 패널. 지금 보는 칸을 켜 주고, 마친 단계 수를 막대로 보여 줘요. */
-export default function ProjectProgress({ dir, items, total }: { dir: string; items: Item[]; total: number }) {
+/** 이 프로젝트에서 마친 단계. 어느 칸에서 바꿔도 모두 같이 바뀌어요. */
+function useDone(dir: string, total: number) {
   const [done, setDone] = useState<number[]>([]);
-  const nav = useRef<HTMLDetailsElement>(null);
-  // 좁은 화면에서는 접어 두고, 필요할 때 펼쳐요
-  useEffect(() => { if (matchMedia("(max-width: 900px)").matches && nav.current) nav.current.open = false; }, []);
-  const [cur, setCur] = useState(items[0]?.id ?? "");
   useEffect(() => {
     const sync = () => setDone(read(dir, total));
     sync();
     window.addEventListener(EVT, sync);
     return () => window.removeEventListener(EVT, sync);
   }, [dir, total]);
-  useEffect(() => {
-    // 화면 위쪽(머리글 아래)을 지난 마지막 칸을 지금 보는 칸으로 켜요
-    let raf = 0;
-    const pick = () => {
-      raf = 0;
-      let id = items[0]?.id ?? "";
-      for (const i of items) {
-        const el = document.getElementById(i.id);
-        if (el && el.getBoundingClientRect().top < 160) id = i.id;
-      }
-      setCur(id);
-    };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(pick); };
-    pick();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("hashchange", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("hashchange", onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, [items]);
-  const pct = total ? Math.round((done.length / total) * 100) : 0;
+  return [done, setDone] as const;
+}
+
+type Props = { dir: string; n: number; total: number };
+
+/** 단계 줄 앞의 번호. 아직 안 마친 첫 단계가 파랑이고, 마친 단계는 체크로 바뀌어요. */
+export function StepNo({ dir, n, total }: Props) {
+  const [done] = useDone(dir, total);
+  const next = Array.from({ length: total }, (_, i) => i + 1).find((x) => !done.includes(x));
+  if (done.includes(n)) return <span className="proj-n d"><Check aria-hidden="true" /><span className="sr-only">마친 단계</span></span>;
+  return <span className={n === next ? "proj-n on" : "proj-n"}>{n}</span>;
+}
+
+/** 단계를 펼치면 나오는 "완료 기준을 모두 확인했어요" 칸. 누른 단계는 이 브라우저에만 남아요(localStorage). */
+export function StepDone({ dir, n, total }: Props) {
+  const [done, setDone] = useDone(dir, total);
+  const toggle = () => {
+    const cur = read(dir, total);
+    const next = cur.includes(n) ? cur.filter((x) => x !== n) : [...cur, n].sort((a, b) => a - b);
+    try {
+      localStorage.setItem(keyOf(dir), JSON.stringify(next));
+      window.dispatchEvent(new Event(EVT));
+    } catch {
+      /* 저장할 수 없는 브라우저에서도 이 칸은 바뀌어요 */
+      setDone(done.includes(n) ? done.filter((x) => x !== n) : [...done, n]);
+    }
+  };
   return (
-    <aside className="proj-rail" aria-label="진행">
-      <div className="proj-rail-card">
-        <b>내 진행</b>
-        <div className="proj-bar" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done.length} aria-label="마친 단계">
-          <i style={{ width: `${pct}%` }} />
-        </div>
-        <small>
-          {total}단계 중 {done.length}단계 마쳤어요 · 이 브라우저에만 남아요
-        </small>
-        <details className="proj-nav" ref={nav} open>
-          <summary>단계 목록</summary>
-        <ol className="proj-toc">
-          {items.map((i) => (
-            <li key={i.id} className={[i.step && done.includes(i.step) ? "d" : "", cur === i.id ? "cur" : ""].join(" ").trim() || undefined}>
-              <a href={`#${i.id}`} aria-current={cur === i.id ? "location" : undefined}>
-                {i.label}
-              </a>
-            </li>
-          ))}
-        </ol>
-        </details>
-      </div>
-    </aside>
+    <label className="proj-stepdone">
+      <input type="checkbox" checked={done.includes(n)} onChange={toggle} />
+      <span>완료 기준을 모두 확인했어요</span>
+      <small>이 브라우저에만 남아요</small>
+    </label>
   );
+}
+
+/** 주소의 # 뒤가 접힌 단계 안을 가리키면 그 단계를 펼쳐요. */
+export function OpenStep() {
+  useEffect(() => {
+    const open = () => {
+      let target: HTMLElement | null = null;
+      try {
+        target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      } catch {
+        return;
+      }
+      let box = target?.closest("details");
+      if (!target || !box) return;
+      for (; box; box = box.parentElement?.closest("details")) box.open = true;
+      target.scrollIntoView({ block: "start" });
+    };
+    // 접은 뒤에 같은 링크를 다시 누르면 hashchange가 오지 않아요
+    const again = (e: MouseEvent) => {
+      const a = (e.target as Element).closest?.<HTMLAnchorElement>('a[href^="#"]');
+      if (a && a.hash === location.hash) requestAnimationFrame(open);
+    };
+    open();
+    window.addEventListener("hashchange", open);
+    document.addEventListener("click", again);
+    return () => {
+      window.removeEventListener("hashchange", open);
+      document.removeEventListener("click", again);
+    };
+  }, []);
+  return null;
 }
