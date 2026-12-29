@@ -21,6 +21,7 @@ export const MORE_LINKS = [
   ["시작하기", "/start/"],
   ["용어 사전", "/glossary/"],
   ["소식", "/updates/"],
+  ["블로그", "/blog/"],
   ["이용 안내", "/legal/"],
 ] as const;
 
@@ -37,6 +38,7 @@ export const FOOTER_FIND = [
   ["채용 현황", "/library/jobs/"],
   ["용어 사전", "/glossary/"],
   ["소식", "/updates/"],
+  ["블로그", "/blog/"],
 ] as const;
 
 export function menuOf(path: string): MenuKey | "" {

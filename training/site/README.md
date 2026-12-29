@@ -46,6 +46,7 @@ npm run qa:click # 찾기, 거르기, 플레이어, 탭, 실습 칸, 확인 문�
 | 목록의 단계별 표시와 짧은 목표 | `content/course-display.json` |
 | 직접 해 보기 장면 | `content/experiments/<폴더>.json`. React 장면의 단계별 값은 `scripts/record-react.mjs`가 실제 React로 돌려 `content/experiments/recorded/`에 써요 |
 | 아직 장면으로 옮기지 않은 강의의 예측 문제 | `content/experiments.json` |
+| 블로그 글 | `training/blog/<이름>/README.md` 하나가 글 하나예요. 양식은 `lib/blog-files.mjs`가 확인해요 |
 | 챕터 교안, 학습 목표, 구성(파트와 쪽) | 챕터 `README.md` (`lib/chapter.ts`) |
 | 슬라이드, PDF | 빌드할 때 HTML을 `public/decks/`로 복사해요. PDF는 `pdf-manifest.json`에 등록한 버전만 R2에서 불러와요. |
 | 로드맵 5단계, 주제 문서, 업무 사례, 공개 사례, 실패·중단 사례, 템플릿, 채용 현황, 용어 사전 | [저장소 루트](../../README.md) (다른 작업본은 `ROADMAP_DIR`로 지정) |
@@ -71,6 +72,7 @@ npm run qa:click # 찾기, 거르기, 플레이어, 탭, 실습 칸, 확인 문�
 | `/library/public/`, `/library/failures/`, `/library/templates/`(+`<양식>/`) | 공개 사례, 실패·중단, 템플릿 | 사례와 자료 |
 | `/library/jobs/` | 채용 현황. 머리글 메뉴에만 두고 사례·자료 탭에는 넣지 않아요 | 채용 |
 | `/updates/`, `/updates/<폴더>/`, `/legal/` | 소식, 이 사이트에 대해 | 공통 |
+| `/blog/`, `/blog/<이름>/`, `/blog/feed.xml` | 강의에 넣지 않은 뉴스·팁·후기, 블로그 RSS | 공통 |
 | `/search.json` | 찾기 창 목록(`lib/search.ts`) | 공통 |
 
 ## 폴더

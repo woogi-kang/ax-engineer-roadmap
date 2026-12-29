@@ -56,6 +56,9 @@ export function mapRepoLink(fromDir: string, href: string): string {
   if ((m = rel.match(/^updates\/([^/]+)(\/README\.md)?$/))) return `/updates/${m[1]}/${h}`;
   if (/^updates(\/README\.md)?$/.test(rel)) return `/updates/${h}`;
   if ((m = rel.match(/^updates\/([^/]+)\/img\/(.+)$/))) return `/updates/${m[1]}/img/${m[2]}`;
+  if ((m = rel.match(/^blog\/([^/]+)(\/README\.md)?$/)) && m[1] !== "README.md") return `/blog/${m[1]}/${h}`;
+  if (/^blog(\/README\.md)?$/.test(rel)) return `/blog/${h}`;
+  if ((m = rel.match(/^blog\/([^/]+)\/img\/(.+)$/))) return `/blog/${m[1]}/img/${m[2]}`;
   if ((m = rel.match(folderLink))) {
     const zip = `${m[1]}/${m[2].replace("/", "-")}.zip`;
     const url = zip.startsWith("projects/") ? `/${zip}` : `/decks/${zip}`;
