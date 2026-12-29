@@ -7,7 +7,8 @@
       "courses": [
         {
           "stage": 1,
-          "logo": "git"
+          "logo": "git",
+          "short": "Git"
         }
       ]
     },
@@ -18,37 +19,44 @@
       "courses": [
         {
           "stage": 2,
-          "logo": "python"
+          "logo": "python",
+          "short": "파이썬"
         }
       ]
     },
     {
       "id": "infra",
       "title": "인프라와 데이터베이스",
+      "short": "인프라",
       "summary": "서버를 띄우고 데이터를 저장하고 꺼내요.",
       "courses": [
         {
           "stage": 3,
-          "logo": "docker"
+          "logo": "docker",
+          "short": "Docker"
         },
         {
           "stage": 4,
-          "logo": "postgresql"
+          "logo": "postgresql",
+          "short": "SQL"
         }
       ]
     },
     {
       "id": "data-ai",
       "title": "데이터와 AI",
+      "short": "데이터",
       "summary": "표를 정리하고 모델을 학습해요.",
       "courses": [
         {
           "stage": 5,
-          "logo": "pandas"
+          "logo": "pandas",
+          "short": "데이터 분석"
         },
         {
           "stage": 6,
-          "logo": "sklearn"
+          "logo": "sklearn",
+          "short": "머신러닝"
         }
       ]
     },
@@ -59,19 +67,23 @@
       "courses": [
         {
           "stage": 7,
-          "logo": "html"
+          "logo": "html",
+          "short": "HTML·CSS"
         },
         {
           "stage": 8,
-          "logo": "js"
+          "logo": "js",
+          "short": "자바스크립트"
         },
         {
           "stage": 9,
-          "logo": "react"
+          "logo": "react",
+          "short": "React"
         },
         {
           "stage": 10,
-          "logo": "nextjs"
+          "logo": "nextjs",
+          "short": "Next.js"
         }
       ]
     },
@@ -82,58 +94,74 @@
       "courses": [
         {
           "stage": 11,
-          "logo": "supabase"
+          "logo": "supabase",
+          "short": "Supabase"
         },
         {
           "stage": 12,
-          "logo": "firebase"
+          "logo": "firebase",
+          "short": "Firebase"
         },
         {
           "stage": 13,
-          "logo": "fastapi"
+          "logo": "fastapi",
+          "short": "FastAPI"
         }
       ]
     },
     {
       "id": "ai",
       "title": "AI 엔지니어링",
+      "tab": {
+        "short": "AI",
+        "logo": "ollama"
+      },
       "summary": "내 컴퓨터의 모델과 LLM에 묻고, 자료를 찾아 넣고, 도구와 에이전트를 붙이고, 서비스로 운영하고, 맡은 일에 맞춰 넘겨요.",
       "courses": [
         {
           "stage": 14,
-          "logo": "python"
+          "logo": "huggingface",
+          "short": "로컬 LLM"
         },
         {
           "stage": 15,
-          "logo": "python"
+          "logo": "ollama",
+          "short": "LLM API"
         },
         {
           "stage": 16,
-          "logo": "python"
+          "logo": "compare",
+          "short": "모델 고르기"
         },
         {
           "stage": 17,
-          "logo": "python"
+          "logo": "rag",
+          "short": "RAG"
         },
         {
           "stage": 18,
-          "logo": "python"
+          "logo": "mcp",
+          "short": "MCP"
         },
         {
           "stage": 19,
-          "logo": "python"
+          "logo": "langchain",
+          "short": "LangChain"
         },
         {
           "stage": 20,
-          "logo": "claude"
+          "logo": "claude",
+          "short": "하네스"
         },
         {
           "stage": 21,
-          "logo": "python"
+          "logo": "ops",
+          "short": "LLM 운영"
         },
         {
           "stage": 22,
-          "logo": "python"
+          "logo": "agent",
+          "short": "에이전트 실무"
         }
       ]
     }
@@ -436,5 +464,21 @@
     "211-choose-task": "단계마다 누가 할지 고르고 세 방법을 재 봐요",
     "212-pass-conditions": "바라는 말을 테스트할 수 있는 조건으로 바꿔요",
     "213-demo-handoff": "보내지 않는 시연을 맡겨 보고 한 장으로 넘겨요"
+  },
+  "projectGoals": {
+    "git-study-notes": "이슈부터 충돌, 되돌리기까지 한 번씩",
+    "library-loans": "하루 대출을 처리하고 인기 순위 찍기",
+    "docker-dev-server": "웹 서버와 데이터베이스를 한 번에 켜기",
+    "gym-pt-booking": "표를 설계하고 질문 10개에 SQL로 답하기",
+    "bike-rentals": "1년 치 기록을 다듬고 그래프로 보기",
+    "used-car-ml": "가격을 맞히고 빨리 팔릴 차 고르기",
+    "flea-market": "두 쪽짜리 안내 페이지 만들기",
+    "vocab-quiz": "카드를 그리고 답을 채점하기",
+    "reading-log": "책을 검색하고 별점 남기기",
+    "study-board": "게시판을 만들어 Vercel에 올리기",
+    "study-board-supabase": "로그인한 사람만 글 쓰게 하기",
+    "queue-ticket": "번호표를 뽑고 실시간으로 부르기",
+    "offline-inbox": "인터넷 없이 꽃집 문의 나누기",
+    "cafe-manual-bot": "매뉴얼에서 찾아 출처를 달아 답하기"
   }
 }

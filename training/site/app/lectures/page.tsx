@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import CurriculumList from "@/components/CurriculumList";
-import Link from "next/link";
-import { PageHead } from "@/components/ui";
 import JsonLd from "@/components/JsonLd";
 import { isNew, load } from "@/lib/content";
+import { chapterLogo } from "@/lib/logos";
+import startPaths from "@/content/start-paths.json";
 import { breadcrumbJsonLd, courseJsonLd, pageMeta } from "@/lib/seo";
 import "./lectures.css";
 
@@ -15,8 +15,12 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default function LecturesPage() {
-  const { areas, chapters, extras } = load();
+  const { areas, chapters, extras, projects } = load();
   const fresh = chapters.filter((c) => isNew(c)).map((c) => c.dir);
+  const path = startPaths.paths.new.chapters.map((no) => {
+    const c = chapters.find((x) => x.no === no)!;
+    return { dir: c.dir, title: c.title, logo: chapterLogo(c.no, c.track, c.dir), stageNo: c.stageNo };
+  });
   return (
     <>
       <JsonLd
@@ -30,8 +34,8 @@ export default function LecturesPage() {
           }),
         ]}
       />
-      <PageHead title="개발 기초" lede={<>위에서부터 차례로 들으면 돼요. 꼭 필요한 강의만 먼저 보려면 <Link href="/start/">시작하기</Link>의 순서를 따라요. 막대 세 칸은 난이도예요.</>} />
-      <CurriculumList areas={areas} extras={extras} fresh={fresh} />
+      <noscript><style>{`.catalog-results .stage[hidden] { display: grid !important; }`}</style></noscript>
+      <CurriculumList areas={areas} extras={extras} fresh={fresh} path={path} projects={projects.length} />
     </>
   );
 }

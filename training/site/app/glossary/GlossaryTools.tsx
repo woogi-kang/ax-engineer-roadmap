@@ -41,7 +41,7 @@ export default function GlossaryTools({ total }: { total: number }) {
     <div className="filters gl-tools">
       <label className="search-in">
         <Search aria-hidden="true" />
-        <input ref={input} type="search" aria-label="용어 안에서 찾기" aria-controls="glo" value={q} onChange={(e) => setQ(e.target.value)} placeholder="용어, 뜻, 질문에서 찾기" enterKeyHint="search" />
+        <input ref={input} type="search" aria-label="용어 안에서 찾기" aria-controls="glo" value={q} onChange={(e) => setQ(e.target.value)} placeholder="용어나 뜻으로 찾기" enterKeyHint="search" />
         {q && (
           <button type="button" className="clear" onClick={() => { setQ(""); input.current?.focus(); }} aria-label="검색어 지우기">
             <X aria-hidden="true" />

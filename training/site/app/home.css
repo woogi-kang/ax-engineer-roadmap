@@ -1,24 +1,51 @@
-/* 첫 화면: 머리 → 노선도 → 실무 과제 → 소식과 자료 */
-.home-head { margin-bottom: var(--sp-14); }
-.home-head h1 { font-size: var(--fs-display); max-width: 15em; letter-spacing: -.035em; }
-.home-head .lede { max-width: 34em; }
-.home-go { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-6); margin-top: var(--sp-6); }
-.home-try { font-weight: var(--fw-semibold); text-decoration: underline; text-decoration-color: var(--line2); text-underline-offset: 5px; min-height: 42px; display: inline-flex; align-items: center; }
-.home-try:hover { color: var(--ac); text-decoration-color: currentColor; }
-.home-task { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr) auto; }
-.home-task > span { color: var(--sub); font-size: var(--fs-ui); }
-.home-task:hover b { color: var(--ac); }
-.home-end { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--sp-14); margin-top: var(--sp-14); }
-.home-end .sh { min-height: 28px; }
-.home-refs { list-style: none; margin: 0; padding: 0; }
-.home-refs li { border-top: 1px solid var(--line); }
-.home-refs a { display: grid; padding: 9px 0; }
-.home-refs b { font-weight: var(--fw-semibold); }
-.home-refs span { font-size: var(--fs-sm); color: var(--mute); }
-.home-refs a:hover b { color: var(--ac); }
+/* 첫 화면: 머리와 실행 그림 → 배우는 순서 → 실무 과제 → 소식. 절 사이는 화면 폭을 다 쓰는 회색 띠로 갈라요. */
+.home-head { display: grid; grid-template-columns: minmax(0, 452px) minmax(0, 1fr); gap: var(--sp-14); align-items: center; padding: var(--sp-4) 0 var(--sp-14); }
+.home-head h1 { font-size: var(--fs-display); max-width: 9.6em; }
+.home-head .lede { margin-top: var(--sp-3); }
+.home-go { display: flex; gap: var(--sp-2); margin-top: var(--sp-6); }
+.home-go .btn { height: 52px; padding-inline: 18px; border-radius: var(--r-l); font-size: var(--fs-body); }
+.home-sec { padding: 0 0 var(--sp-14); }
+.home-sec:last-child { padding-bottom: 0; }
+.home-sec::before { content: ""; display: block; height: 12px; margin-bottom: var(--sp-14); background: var(--surface-subtle); box-shadow: 0 0 0 100vmax var(--surface-subtle); clip-path: inset(0 -100vmax); }
+.home-sec .sh { margin-bottom: var(--sp-3); }
+.home-sec .sh h2 { font-size: clamp(22px, 2.4vw, 28px); }
+.home-task, .home-news { display: flex; align-items: center; min-height: 68px; }
+.home-task b { flex: none; width: 240px; font-size: var(--fs-h3); font-weight: var(--fw-bold); }
+.home-task .go, .home-news .go { flex: none; width: 18px; height: 18px; margin-left: auto; color: var(--subtle-ink); }
+.home-flow { display: grid; grid-template-columns: repeat(3, 252px); }
+.home-flow > span { position: relative; display: flex; align-items: center; gap: var(--sp-2); font-weight: var(--fw-medium); color: var(--sub); }
+.home-flow svg { width: 24px; height: 24px; color: var(--mute); stroke-width: 1.8; }
+/* 다음 단계로 가는 화살표 */
+.home-flow > span:not(:last-child)::before { content: ""; position: absolute; right: 14px; top: 50%; width: 24px; height: 2px; background: var(--subtle-ink); opacity: .7; }
+.home-flow > span:not(:last-child)::after { content: ""; position: absolute; right: 14px; top: calc(50% - 3px); width: 8px; height: 8px; border: solid var(--subtle-ink); border-width: 2px 2px 0 0; transform: rotate(45deg); opacity: .7; }
+.home-flow > span:last-child { font-weight: var(--fw-semibold); color: var(--ink); }
+.home-flow > span:last-child svg { color: var(--ac); }
+.home-news { gap: 18px; min-height: 56px; }
+.home-news > svg.i { width: 26px; height: 26px; color: var(--ac); }
+.home-news b { font-size: var(--fs-lede); font-weight: var(--fw-medium); }
+.home-news time { margin-left: auto; color: var(--mute); font-variant-numeric: tabular-nums; }
+.home-news .go { margin-left: 0; }
+:is(.home-task, .home-news):hover b { color: var(--ac); }
+@media (max-width: 1180px) {
+  .home-head { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); padding-top: 0; }
+  .home-task { position: relative; flex-direction: column; align-items: flex-start; justify-content: center; gap: var(--sp-2); padding: 14px 28px 14px 0; }
+  .home-task .go { position: absolute; right: 0; top: 18px; }
+  .home-flow { grid-template-columns: repeat(3, auto); column-gap: 44px; }
+  .home-flow > span:not(:last-child)::before, .home-flow > span:not(:last-child)::after { right: -34px; }
+}
 @media (max-width: 860px) {
-  .home-head { margin-bottom: var(--sp-10); }
-  .home-task { grid-template-columns: minmax(0, 1fr) auto; row-gap: 2px; }
-  .home-task > span { grid-row: 2; grid-column: 1; }
-  .home-end { grid-template-columns: minmax(0, 1fr); gap: var(--sp-10); }
+  .home-head { padding-bottom: var(--sp-10); }
+  .home-sec { padding-bottom: var(--sp-10); }
+  .home-sec::before { height: 10px; margin-bottom: var(--sp-8); }
+  .home-sec .sh { margin-bottom: var(--sp-5); }
+}
+@media (max-width: 640px) {
+  .home-go .btn { flex: 1; }
+  .home-task b { width: auto; }
+  /* 좁으면 세 칸으로 나눠 그림 아래에 이름을 둬요 */
+  .home-flow { width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--sp-5); }
+  .home-flow > span { flex-direction: column; align-items: flex-start; gap: var(--sp-1); font-size: var(--fs-ui); line-height: var(--lh-snug); }
+  .home-flow > span:not(:last-child)::before { right: 0; top: 11px; width: calc(100% - 40px); }
+  .home-flow > span:not(:last-child)::after { right: 0; top: 8px; }
+  .home-news { gap: var(--sp-3); padding-block: var(--sp-3); }
 }

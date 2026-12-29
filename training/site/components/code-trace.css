@@ -1,0 +1,34 @@
+/* 첫 화면의 한 줄씩 실행 그림 */
+.ct { margin: 0; border: 1px solid var(--line); border-radius: var(--r-l); overflow: hidden; background: var(--bg); }
+.ct-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.ct-code { background: var(--ide-bg); color: var(--syn-fg); display: flex; flex-direction: column; }
+.ct-code ol { list-style: none; margin: 0; padding: var(--sp-3) 0; counter-reset: ct; }
+.ct-code li { display: flex; align-items: center; gap: var(--sp-3); min-height: 34px; padding: 0 var(--sp-4) 0 var(--sp-3); counter-increment: ct; }
+.ct-code li::before { content: counter(ct); width: 14px; flex: none; text-align: right; font-family: var(--font-mono); font-size: var(--fs-ui); color: var(--ide-gutter); }
+.ct-code li[aria-current] { background: var(--ide-sel); }
+.ct-code code { padding: 0; border: 0; background: none; color: inherit; font-size: var(--fs-body); font-weight: var(--fw-regular); white-space: pre; }
+.ct-code i { font-style: normal; }
+.ct-code .n { color: var(--syn-num); }
+.ct-code .f { color: var(--syn-fn); }
+.ct-out { flex: 1; padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--ide-line); }
+.ct-out span { font-size: var(--fs-sm); color: var(--ide-mute); }
+.ct-out pre { min-height: 48px; margin: var(--sp-1) 0 0; font-size: var(--fs-body); line-height: 24px; }
+.ct-vars { display: grid; align-content: start; gap: var(--sp-4); padding: var(--sp-5) var(--sp-6); }
+.ct-var > span { display: block; margin-bottom: 6px; font-family: var(--font-mono); font-size: var(--fs-body); font-weight: var(--fw-semibold); color: var(--sub); }
+.ct-var b { display: flex; align-items: center; gap: var(--sp-3); height: 68px; padding: 0 var(--sp-4); border: 2px solid var(--line); border-radius: var(--r-m); font-family: var(--font-mono); font-size: var(--fs-h2); font-weight: var(--fw-semibold); transition: background-color var(--t-ui), border-color var(--t-ui); }
+.ct-var.on b { border-color: var(--ac); background: var(--ac-s); }
+.ct-var s { font-size: var(--fs-lede); font-weight: var(--fw-regular); color: var(--mute); }
+.ct-var small { font-family: var(--font-sans); font-size: var(--fs-body); font-weight: var(--fw-regular); color: var(--mute); }
+.ct-vars p { min-height: 2lh; font-weight: var(--fw-semibold); line-height: var(--lh-snug); }
+.ct figcaption { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); border-top: 1px solid var(--line); }
+.ct figcaption span { flex: 1; font-weight: var(--fw-semibold); color: var(--mute); font-variant-numeric: tabular-nums; }
+.ct .btn { min-width: 96px; }
+.ct .btn:disabled { color: var(--subtle-ink); cursor: default; }
+@media (max-width: 560px) {
+  .ct-body { grid-template-columns: minmax(0, 1fr); }
+  .ct-vars { grid-template-columns: 1fr 1fr; gap: var(--sp-3) var(--sp-2); padding: var(--sp-4); }
+  .ct-vars p { grid-column: span 2; }
+  .ct-var b { height: 60px; padding: 0 var(--sp-3); gap: var(--sp-2); }
+  .ct-var s { font-size: var(--fs-ui); }
+  .ct .btn { flex: 1; min-width: 0; }
+}

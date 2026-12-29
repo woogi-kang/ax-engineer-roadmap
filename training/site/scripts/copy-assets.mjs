@@ -1,7 +1,7 @@
 // 배포본에는 슬라이드 HTML과 정적 자료를 넣어요. PDF는 개발 서버에서만 복사해요.
 import fs from "node:fs";
 import path from "node:path";
-import { siHtml5, siReact, siNextdotjs, siSupabase, siFirebase, siFastapi } from "simple-icons";
+import { siHtml5, siReact, siNextdotjs, siFastapi, siOllama, siModelcontextprotocol, siLangchain } from "simple-icons";
 import { folderZip, linkedFolders, zipPath } from "./folder-zip.mjs";
 
 const SITE = path.resolve(import.meta.dirname, "..");
@@ -138,8 +138,8 @@ if (fs.existsSync(caseDir)) {
     if (fs.existsSync(png)) copy(png, path.join(PUB, "img", "cases", `${entry.name}-dashboard.png`));
   }
 }
-// 웹과 React 강의도 같은 크기의 컬러 로고로 표시해요.
-for (const { slug, hex, path: shape } of [siHtml5, siReact, siNextdotjs, siSupabase, siFirebase, siFastapi]) {
+// 웹, React, AI 과목도 같은 크기의 컬러 로고로 표시해요.
+for (const { slug, hex, path: shape } of [siHtml5, siReact, siNextdotjs, siFastapi, siOllama, siModelcontextprotocol, siLangchain]) {
   fs.writeFileSync(path.join(PUB, "img", "logos", slug + ".svg"),
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#${hex}" d="${shape}"/></svg>\n`);
   files++;

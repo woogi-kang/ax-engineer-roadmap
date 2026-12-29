@@ -1,0 +1,28 @@
+/* 배우는 순서: 가로 선 하나에 분야가 역으로 놓여요 */
+.lr { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--sp-4); list-style: none; margin: 0; padding: 42px 0 0; }
+.lr > li { position: relative; padding-top: 36px; }
+/* 선은 다음 역까지. 마지막 역에는 없어요 */
+.lr > li:not(:last-child)::before { content: ""; position: absolute; left: 22px; right: calc(-22px - var(--sp-4)); top: 13px; height: 3px; background: var(--line2); }
+.lr > li::after { content: ""; position: absolute; left: 12px; top: 4px; width: 20px; height: 20px; border: 4px solid var(--subtle-ink); border-radius: var(--r-full); background: var(--bg); }
+.lr > .is-pin::after { border-color: var(--pri); background: var(--pri); }
+.lr-pin { position: absolute; left: 0; top: -38px; padding: 6px var(--sp-4); border-radius: var(--r-s); background: var(--pri); color: var(--pri-ink); font-size: var(--fs-ui); font-weight: var(--fw-semibold); line-height: 1.4; white-space: nowrap; }
+.lr-pin::after { content: ""; position: absolute; left: 14px; top: 100%; border: solid transparent; border-width: 7px 8px 0; border-top-color: var(--pri); }
+.lr-stop { display: grid; }
+.lr-stop b { font-size: var(--fs-lede); font-weight: var(--fw-bold); white-space: nowrap; }
+.lr-stop small { font-size: var(--fs-ui); color: var(--mute); }
+.lr ul { list-style: none; margin: var(--sp-2) 0 0; padding: 0; }
+.lr ul a { display: flex; align-items: center; gap: var(--sp-2); min-height: 40px; font-size: var(--fs-ui); font-weight: var(--fw-medium); color: var(--sub); white-space: nowrap; }
+.lr-ic { width: 26px; height: 26px; flex: none; color: var(--ac); stroke-width: 1.8; }
+.lr a:hover :is(b, span) { color: var(--ac); }
+
+@media (max-width: 1180px) {
+  .lr { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0; }
+  .lr > li { padding: 0 0 var(--sp-5) 28px; }
+  .lr > li:last-child { padding-bottom: 0; }
+  .lr > li:not(:last-child)::before { left: 6px; right: auto; top: 24px; bottom: -4px; width: 2px; height: auto; }
+  .lr > li::after { left: 0; top: 7px; width: 14px; height: 14px; border-width: 3px; }
+  .lr-stop { display: inline-flex; align-items: baseline; gap: var(--sp-2); }
+  .lr-pin { position: static; float: right; padding: 0; background: none; color: var(--ac); }
+  .lr-pin::after { display: none; }
+  .lr ul { display: flex; flex-wrap: wrap; gap: 0 var(--sp-4); margin-top: 0; }
+}

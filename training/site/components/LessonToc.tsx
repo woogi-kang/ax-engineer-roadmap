@@ -25,7 +25,7 @@ export default function LessonToc() {
       setItems(heads.map((h) => ({ id: h.id, text: label(h), sub: mixed && h.tagName === "H3" })));
     };
     const mark = () => {
-      const heads = [...document.querySelectorAll<HTMLElement>(`${SHOWN} :is(h2, h3)[id]`)].filter((h) => h.offsetParent);
+      const heads = [...document.querySelectorAll<HTMLElement>(`${SHOWN} :is(h2, h3)[id]`)].filter((h) => h.offsetParent && !h.matches(".lesson-hide"));
       let id = heads[0]?.id ?? "";
       for (const h of heads) if (h.getBoundingClientRect().top < 160) id = h.id;
       setOn(id);

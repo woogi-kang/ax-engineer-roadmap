@@ -54,13 +54,13 @@ npm run qa:click # 찾기, 거르기, 플레이어, 탭, 실습 칸, 확인 문�
 | 덱 표지 그림 | `assets/covers/` (`npm run covers -- 폴더`로 찍어요. 표지의 옛 강의 이름은 사이트 이름으로 바꿔 찍어요) |
 | 파트 첫 장 그림 | `assets/parts/<폴더>/<쪽>.jpg`, 꿀팁은 `assets/parts/extras/<폴더>/` (`node scripts/shoot-parts.mjs [폴더]`로 찍어요. 덱이나 README 구성 표를 고치면 다시 찍어요) |
 | 미니 프로젝트 그림 | `../projects/<이름>/img/` (`npm run figures -- 이름`으로 찍어요. 도해는 `scripts/project-figures/diagrams.mjs`, 예시 답안 화면은 `screens.mjs`에 있어요) |
-| 도구 로고 | `assets/logos/` (devicon MIT 컬러 로고, uv, HTML5, React, Next.js는 Simple Icons CC0) |
+| 도구 로고 | `assets/logos/` (devicon MIT 컬러 로고, uv, HTML5, React, Next.js, FastAPI, Ollama, MCP, LangChain은 Simple Icons CC0, 로고가 없는 과목의 그림은 Lucide ISC) |
 
 ## 주소
 
 | 주소 | 화면 | 영역 |
 | --- | --- | --- |
-| `/` | 교육 과정 세 가지, 실무 프로젝트 세 개, 로드맵과 소식 | 공통 |
+| `/` | 한 줄씩 실행해 보는 코드, 배우는 순서, 실무 과제 다섯 개, 소식 | 공통 |
 | `/start/`, `/glossary/` | 이 사이트가 누구를 위한 곳인지와 시작점, 용어 사전 | 공통 |
 | `/roadmap/`, `/roadmap/<주제>/` | 상황별 학습 경로 네 가지, 로드맵 5단계와 주제 | 로드맵 |
 | `/ax/`, `/ax/<주제>/`, `/ax/projects/<프로젝트>/`, `/ax/lab/` | 도해와 퀴즈가 있는 강의, 실무 프로젝트, 설계 실습 | AX 실무 |

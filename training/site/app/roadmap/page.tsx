@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { roadmap } from "@/lib/roadmap";
 import JsonLd from "@/components/JsonLd";
-import Link from "next/link";
 import { PageHead } from "@/components/ui";
 import { breadcrumbJsonLd, courseJsonLd, pageMeta } from "@/lib/seo";
 import RoadmapExplorer, { type RoadmapStageView } from "./RoadmapExplorer";
@@ -26,6 +25,13 @@ export const metadata: Metadata = pageMeta({
 const DESC_KO: Record<string, string> = {
   "proficiency-levels": "입문부터 팀을 이끄는 수준까지 네 단계를 가르는 기준",
   "competency-map": "맡은 일을 해내는 데 필요한 능력 여덟 가지",
+  "software-and-api": "기존 시스템에 안전하게 잇기",
+  "llm-foundations": "모델의 한계와 비용 알기",
+  "agent-systems": "맡길 때와 멈출 때 정하기",
+  "tools-and-mcp": "제안과 실행 사이에 승인 두기",
+  "evaluation-and-testing": "바꾸기 전과 후를 같은 문제로 재기",
+  "production-operations": "품질과 장애를 보고 되돌리기",
+  "security-and-privacy": "데이터와 권한을 단계마다 막기",
 };
 
 export default function RoadmapPage() {
@@ -68,7 +74,7 @@ export default function RoadmapPage() {
           }),
         ]}
       />
-      <PageHead title="로드맵" lede={<>AX 엔지니어가 단계마다 할 수 있어야 하는 일을 정리한 기준이에요. 강의를 듣는 순서는 <Link href="/start/">시작하기</Link>에 있어요.</>} acts={<Link className="btn pri" href="/start/">개발이 처음이면 시작하기로</Link>} />
+      <PageHead title="로드맵" lede="내 상황을 누르면 먼저 볼 단계가 켜져요." />
 
       <RoadmapExplorer stages={stages} cases={cases} />
     </div>

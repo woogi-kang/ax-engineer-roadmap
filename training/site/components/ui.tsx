@@ -1,7 +1,7 @@
 // 여러 화면이 같이 쓰는 작은 조각이에요. 서버에서 그리는 컴포넌트예요(브라우저 쪽 컴포넌트에서는 lucide-react를 직접 불러요).
 import Link from "next/link";
 import { icons, ChevronRight } from "lucide-react";
-import { LOGOS, logoSrc, type LogoKey } from "@/lib/logos";
+import { DARK_LOGOS, LOGOS, logoSrc, type LogoKey } from "@/lib/logos";
 
 export type IconName = string;
 const pascal = (n: string) => n.replace(/(^|-)([a-z0-9])/g, (_, __, c: string) => c.toUpperCase());
@@ -26,13 +26,11 @@ export function NumBox({ children }: { children: React.ReactNode }) {
   return <span className="ict sm n num">{children}</span>;
 }
 
-/** 어두운 화면에서 바탕과 대비가 낮아 밝은 바탕을 까는 로고(짙은 남색, 짙은 파랑, 검정, 가는 글자) */
-const DARK: LogoKey[] = ["nextjs", "github", "terminal", "mysql", "postgresql", "pandas", "nginx"];
 /** 도구 로고 그림 */
 export function Logo({ k, size = 28 }: { k: LogoKey; size?: number }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img className={`lg${DARK.includes(k) ? " dk" : ""} lg-${k}`} src={logoSrc(k)} alt={LOGOS[k].title} title={LOGOS[k].title} width={size} height={size} style={{ "--s": `${size}px` } as React.CSSProperties} />
+    <img className={`lg${DARK_LOGOS.includes(k) ? " dk" : ""} lg-${k}`} src={logoSrc(k)} alt={LOGOS[k].title} title={LOGOS[k].title} width={size} height={size} style={{ "--s": `${size}px` } as React.CSSProperties} />
   );
 }
 export function Logos({ ks, size = 28 }: { ks: LogoKey[]; size?: number }) {

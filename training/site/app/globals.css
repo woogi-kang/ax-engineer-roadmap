@@ -68,6 +68,7 @@ h3 { font-size: var(--fs-h3); font-weight: var(--fw-semibold); line-height: var(
 .lg { width: var(--s); height: var(--s); object-fit: contain; flex: none; }
 .lgs { display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 /* 어두운 화면에서 검은 로고가 묻히지 않게 밝은 바탕을 깔아요 */
+:root[data-theme="dark"] :is(.lg-compare, .lg-rag, .lg-ops, .lg-agent) { filter: brightness(2); }
 :root[data-theme="dark"] .lg-database { filter: brightness(1.75) saturate(0.85); }
 :root[data-theme="dark"] .lg.dk { background: var(--logo-bg); border-radius: var(--r-s); padding: 2px; }
 
@@ -317,6 +318,14 @@ a.row:hover > .go { color: var(--ac); }
 /* 소식처럼 날짜가 앞에 오는 줄은 좁은 화면에서 날짜를 제목 위로 올려요 */
 @media (max-width: 560px) { .row.nw { row-gap: 2px; } .row.nw > .no { flex: 1 0 100%; } .row.nw .meta { margin-top: 2px; padding-left: 0; } }
 
+/* 줄 앞의 그림 칸: 로고나 선 아이콘 하나 */
+.ib { flex: none; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: var(--r-m); background: var(--surface-subtle); color: var(--ac); }
+.ib svg { flex: none; width: 24px; height: 24px; }
+/* 난이도 */
+.lv { font-size: var(--fs-ui); font-weight: var(--fw-bold); color: var(--ac); white-space: nowrap; }
+.lv[data-lv="입문"] { color: var(--ok); }
+.lv[data-lv="응용"] { color: var(--warn); }
+
 /* 카드 */
 .card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--r-l); background: var(--card); box-shadow: var(--shadow-card); overflow: hidden; min-width: 0; transition: border-color var(--t-fast), box-shadow var(--t-fast), transform var(--t-fast); }
 a.card:hover { border-color: var(--ac); box-shadow: var(--shadow-card-hover); }
@@ -445,7 +454,3 @@ select.sel { border-color: var(--ctl); }
 
 .search-in:focus-within { outline: 2px solid var(--ac); outline-offset: 1px; }
 :is(.table-wrap, .tw) td code { overflow-wrap: normal; word-break: normal; }
-@media (min-width: 721px) { body .fchips.subjects.catalog-topics { mask: none; flex-wrap: wrap; overflow: visible; } }
-@media (max-width: 720px) {
-  body .fchips.subjects.catalog-topics { background: linear-gradient(to left, var(--bg) 50%, transparent) right / 40px 100% no-repeat local, linear-gradient(to left, var(--line2), transparent) right / 16px 100% no-repeat; }
-}

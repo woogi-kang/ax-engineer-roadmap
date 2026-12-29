@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
-import RouteMap, { type Route } from "@/components/RouteMap";
-import { SecHead } from "@/components/ui";
-import { advanced, lessons, parts, projects } from "@/lib/ax";
-import { load, news } from "@/lib/content";
-import { libCounts } from "@/lib/home";
+import CodeTrace from "@/components/CodeTrace";
+import LearnRoute, { type RouteStop } from "@/components/LearnRoute";
+import { Ic, Logo, SecHead } from "@/components/ui";
+import { lessons, projects } from "@/lib/ax";
+import { load } from "@/lib/content";
+import { homeNews, libCounts } from "@/lib/home";
 import { CORE_KEYWORDS, courseJsonLd, pageMeta } from "@/lib/seo";
 import "./home.css";
 
@@ -17,31 +18,40 @@ export const metadata: Metadata = pageMeta({
   keywords: CORE_KEYWORDS,
 });
 
+/** 실무 과제의 짧은 이름과 세 단계. 마지막 단계가 만들어지는 결과예요. */
+const FLOWS: Record<(typeof projects)[number]["slug"], { name: string; steps: [string, string][] }> = {
+  report: { name: "사내 보고서 자동화", steps: [["table-2", "주문 내역"], ["funnel", "취소와 중복 거르기"], ["file-text", "일일 보고서"]] },
+  support: { name: "고객 문의 처리", steps: [["messages-square", "반품 문의 20건"], ["git-fork", "자동 답변 범위 정하기"], ["reply", "답변 또는 담당자"]] },
+  intranet: { name: "사내 지식 검색", steps: [["search", "직원의 질문"], ["shield-check", "권한과 날짜 확인"], ["book-open", "근거가 있는 답"]] },
+  tools: { name: "도구 호출 멈추기", steps: [["repeat", "반복되는 호출"], ["coins", "예산과 허용 목록"], ["hand", "사람에게 인계"]] },
+  approval: { name: "승인과 재시도", steps: [["clipboard-check", "승인받은 요청"], ["file-search", "바뀐 내용 확인"], ["file-check-corner", "안전한 접수"]] },
+};
+
 export default function Home() {
   const { chapters, areas } = load();
   const counts = libCounts();
   const caseTotal = counts.cases + counts.public + counts.failures;
-  const all = news();
-  const latest = [...all.filter((n) => n.kind === "update").slice(0, 3), ...all.filter((n) => n.kind === "chapter").slice(0, 1)].sort((a, b) => b.date.localeCompare(a.date));
+  const latest = homeNews();
 
-  const routes: Route[] = [
-    {
-      href: "/lectures/",
-      name: "개발 기초",
-      note: `터미널부터 AI 엔지니어링까지 ${chapters.length}강이에요. 개발이 처음이면 여기서 시작해요.`,
-      stops: areas.map((a) => ({ href: `/lectures/#area-${a.id}`, name: a.title, sub: a.stages.length > 3 ? `${a.stages[0].title}부터 ${a.stages.at(-1)!.title}까지 ${a.stages.length}과목` : a.stages.map((s) => s.title).join(", ") })),
-    },
+  const stops: RouteStop[] = [
+    ...areas.map((a, i) => ({
+      href: `/lectures/#stage-${a.stages[0].no}`,
+      name: a.short,
+      count: `${a.count}강`,
+      pin: i === 0 ? "처음이면 여기" : undefined,
+      // 과목이 많은 분야는 도구 로고가 있는 과목만 보여요
+      items: a.stages.filter((s) => !a.tab || !["compare", "rag", "ops", "agent"].includes(s.logo)).map((s) => ({ href: `/lectures/#stage-${s.no}`, name: s.short, logo: s.logo })),
+    })),
     {
       href: "/ax/",
-      name: "AX 엔지니어링",
-      note: `회사 업무에 AI를 붙이는 순서대로 ${lessons.length}강이에요. 파이썬을 안다면 여기부터 봐도 돼요.`,
-      stops: parts.map((p) => ({ href: `/ax/#part-${p.id}`, name: p.title })),
-    },
-    {
-      href: "/tips/",
-      name: "실전 심화",
-      note: "팀에서 에이전트를 같이 쓸 때 필요한 설정이에요.",
-      stops: advanced.map((a) => ({ href: `/tips/harness/${a.slug}/`, name: a.title })),
+      name: "AX 실무",
+      count: `${lessons.length}강`,
+      pin: "업무를 알면 여기",
+      items: [
+        { href: "/ax/projects/report/", name: "보고서", icon: "file-text" },
+        { href: "/ax/projects/support/", name: "고객 문의", icon: "messages-square" },
+        { href: "/ax/projects/intranet/", name: "사내 검색", icon: "search" },
+      ],
     },
   ];
 
@@ -63,24 +73,32 @@ export default function Home() {
       />
 
       <header className="home-head">
-        <h1>업무에 AI를 붙이는 엔지니어가 되는 길</h1>
-        <p className="lede">AX는 회사 업무에 AI를 붙여 일하는 방식을 바꾸는 일이에요. 개발 기초부터 AX 실무까지 무료 강의로 배워요. 로그인 없이 브라우저에서 코드를 바로 실행해요.</p>
-        <p className="home-go">
-          <Link className="btn pri" href="/start/">시작점 찾기</Link>
-          <Link className="home-try" href="/chapters/12-python-basics/">파이썬 첫 강의 보기</Link>
-        </p>
+        <div>
+          <h1>업무에 AI를 붙이는 엔지니어가 되는 길</h1>
+          <p className="lede">무료 강의로 배우고, 브라우저에서 바로 실행해요.</p>
+          <p className="home-go">
+            <Link className="btn pri" href="/start/">시작점 찾기</Link>
+            <Link className="btn" href="/chapters/12-python-basics/">파이썬 첫 강의</Link>
+          </p>
+        </div>
+        <CodeTrace />
       </header>
 
-      <RouteMap routes={routes} className="home-paths" />
+      <section className="home-sec">
+        <SecHead title="배우는 순서" />
+        <LearnRoute stops={stops} className="home-paths" />
+      </section>
 
-      <section className="sec">
-        <SecHead title="직접 해 보는 실무 과제" />
+      <section className="home-sec">
+        <SecHead title="회사 일로 해 보는 과제" right={<Link href="/cases/">다른 회사 사례 <ChevronRight aria-hidden="true" /></Link>} />
         <ul className="rows">
           {projects.map((p) => (
             <li key={p.slug}>
-              <Link className="row home-task" href={`/ax/projects/${p.slug}/`}>
-                <b>{p.title}</b>
-                <span>{p.summary}</span>
+              <Link className="home-task" href={`/ax/projects/${p.slug}/`}>
+                <b>{FLOWS[p.slug].name}</b>
+                <span className="home-flow">
+                  {FLOWS[p.slug].steps.map(([icon, label]) => <span key={label}><Ic n={icon} />{label}</span>)}
+                </span>
                 <ChevronRight className="go" aria-hidden="true" />
               </Link>
             </li>
@@ -88,30 +106,21 @@ export default function Home() {
         </ul>
       </section>
 
-      <div className="home-end">
-        <section id="news">
-          <SecHead title="소식" right={<Link href="/updates/">모두 보기 <ChevronRight aria-hidden="true" /></Link>} />
-          <ul className="news">
-            {latest.map((n) => (
-              <li key={n.href}>
-                <Link href={n.href}>
-                  <time dateTime={n.date}>{n.date.slice(5).replace("-", ".")}</time>
-                  <span>{n.title}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-        <section>
-          <SecHead title="참고할 자료" />
-          <ul className="home-refs">
-            <li><Link href="/roadmap/"><b>5단계 로드맵</b><span>단계마다 할 수 있어야 하는 일</span></Link></li>
-            <li><Link href="/cases/"><b>사례 {caseTotal}개</b><span>업무 설계, 공개 도입, 실패와 중단</span></Link></li>
-            <li><Link href="/library/jobs/"><b>채용 현황</b><span>월별 AX·에이전트·FDE 공고</span></Link></li>
-            <li><Link href="/glossary/"><b>용어 사전</b><span>모르는 말 찾아보기</span></Link></li>
-          </ul>
-        </section>
-      </div>
+      <section className="home-sec" id="news">
+        <SecHead title="소식" right={<Link href="/updates/">모두 보기 <ChevronRight aria-hidden="true" /></Link>} />
+        <ul className="rows">
+          {latest.map((n) => (
+            <li key={n.href}>
+              <Link className="home-news" href={n.href}>
+                {n.logo ? <Logo k={n.logo} size={26} /> : <Ic n="megaphone" />}
+                <b>{n.title}</b>
+                <time dateTime={n.date}>{n.date.slice(5).replace("-", ".")}</time>
+                <ChevronRight className="go" aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }

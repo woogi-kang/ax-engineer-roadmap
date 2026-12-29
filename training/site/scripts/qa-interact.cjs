@@ -83,16 +83,15 @@ async function walk(p, w, errs) {
 
   // 2. 거르기. 목차에 숨겨 둔 링크는 세지 않아요.
   for (const [u, rows] of [
-    ["/lectures/", "#lec-list .ch-row"], ["/library/", "#case-list [data-item]"],
+    ["/library/", "#case-list [data-item]"],
     ["/library/public/", "#pub-list [data-item]"], ["/library/failures/", "#fail-list [data-item]"],
     ["/updates/", "#news-list [data-f]"], ["/glossary/", "#glo [data-g]"],
     ["/library/jobs/", "#job-list li[data-id]"],
   ]) {
     await open(BASE + u);
-    const groups = await p.$$('main .fchips, main .catalog-topics, main [aria-label="수집 월과 범위"]');
+    const groups = await p.$$('main .fchips, main [aria-label="수집 월과 범위"]');
     const count = () => p.locator(rows + ":visible").count();
     const jobs = u === "/library/jobs/";
-    const lectures = u === "/lectures/";
     let n = 0;
     const bad = [];
     const check = async (label, pressed = true) => {
@@ -105,8 +104,6 @@ async function walk(p, w, errs) {
         const total = parseInt(await p.locator('main [role="status"]').innerText(), 10);
         right = right && vis === Math.min(50, total) && (Number.isNaN(expected) || total === expected);
       } else if (!Number.isNaN(expected)) right = right && vis === expected;
-      // 강의 목록은 위에 적힌 강의 수와 보이는 줄 수가 같아야 해요. 미니 프로젝트 줄은 세지 않아요.
-      if (lectures) right = right && await p.locator(rows + ":not(.proj-row):visible").count() === parseInt(await p.locator('.filters [role="status"]').innerText(), 10);
       if (!right) bad.push(`${label}(${vis}줄)`);
     };
     if (jobs) await check("처음 화면");
@@ -129,11 +126,6 @@ async function walk(p, w, errs) {
       await select.selectOption(options[0].value);
     }
     ok(w, `거르기 ${u}`, n > 0 && !bad.length, `조건 ${n}개 ${bad.join(", ")}`);
-    if (lectures) {
-      await p.locator(".catalog-topics").getByRole("button", { name: "FastAPI", exact: true }).click();
-      const picked = await p.$$eval(rows + ":not(.proj-row)", (xs) => xs.map((x) => x.closest(".stage")?.querySelector(".stage-t")?.textContent ?? ""));
-      ok(w, "강의 거르기: FastAPI를 고르면 FastAPI 과목만", picked.length > 0 && picked.every((t) => t.includes("FastAPI")), `${picked.length}편`);
-    }
     if (jobs) {
       const total = parseInt(await p.locator('main [role="status"]').innerText(), 10);
       await p.getByRole("button", { name: /건 더 보기/ }).click();
@@ -158,6 +150,32 @@ async function walk(p, w, errs) {
   await template.click();
   await p.waitForURL(BASE + dest);
   ok(w, "실무 템플릿 열기", await p.locator("main h1").isVisible());
+
+  // 강의 목록: 과목을 고르면 그 과목만, 찾으면 맞는 강의만 보여요. 미니 프로젝트 줄은 세지 않아요.
+  await open(BASE + "/lectures/");
+  const lessons = p.locator("#lec-list .ch-row:not(.proj-row):visible");
+  ok(w, "강의 목록: 처음에는 과목만", await p.locator(".catalog-topics .course:visible").count() > 10 && await lessons.count() === 0);
+  const wrongCourse = [];
+  for (const [href, n] of await p.$$eval(".catalog-topics .course", (xs) => xs.map((x) => [x.getAttribute("href"), parseInt(x.querySelector("small").textContent, 10)]))) {
+    await p.locator(`.catalog-topics a[href="${href}"]`).click();
+    await p.waitForSelector(`${href}:not([hidden])`);
+    if (await lessons.count() !== n || await p.locator(".stage:visible").count() !== 1) wrongCourse.push(href);
+    await p.goBack();
+    await p.waitForSelector(".catalog-topics:not([hidden])");
+  }
+  ok(w, "강의 목록: 과목을 고르면 그 과목만", !wrongCourse.length, wrongCourse.join(", "));
+  await p.fill(".lecture-catalog .search-in input", "FastAPI");
+  await p.waitForSelector("#lec-list .ch-row:visible");
+  const found = await lessons.count();
+  ok(w, "강의 목록: 찾은 줄 수와 적힌 강의 수가 같음", found > 5 && found === parseInt(await p.locator('.filters [role="status"]').innerText(), 10), `${found}강`);
+  await p.locator(".stage-t a:visible").first().click();
+  await p.waitForSelector(".course-strip");
+  ok(w, "강의 목록: 결과에서 과목 열기", await p.locator(".course-strip [aria-current]").count() === 1);
+  await open(BASE + "/");
+  const line = () => p.locator(".ct li[aria-current]").innerText();
+  const at = await line();
+  await p.locator(".ct .btn.pri").click();
+  ok(w, "첫 화면: 다음 줄 실행", await line() !== at);
 
   // 3. 강의가 먼저 보이고 슬라이드는 탭 안에 있어요. 목차와 교안에서 고른 쪽은 덱 내부 주소로 확인해요.
   await open(BASE + "/chapters/36-sql-basics/");

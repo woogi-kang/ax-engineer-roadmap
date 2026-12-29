@@ -72,9 +72,6 @@ body:has(.rd) .shell { padding-top: var(--top-h); }
 .rd-head { --mark-size: 48px; display: flex; align-items: flex-start; gap: var(--sp-4); margin-bottom: var(--sp-4); }
 .rd-head > div { min-width: 0; flex: 1; }
 .rd-head h1 { display: inline; margin-right: var(--sp-3); }
-.lv { font-size: var(--fs-ui); font-weight: var(--fw-bold); color: var(--ac); white-space: nowrap; }
-.lv[data-lv="입문"] { color: var(--ok); }
-.lv[data-lv="응용"] { color: var(--warn); }
 
 @media (max-width: 960px) {
   /* 휴대폰에서는 화살표 대신 다음 강의만 둬요. 이전 강의는 글 끝에 있어요. */

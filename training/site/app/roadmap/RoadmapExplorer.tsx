@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { Activity, Bot, Briefcase, Check, ChartNoAxesColumn, ChevronRight, ClipboardCheck, Compass, Flag, Layers, ListChecks, MessageSquareCode, Plug, Shield, UserRound, Workflow, Wrench, type LucideIcon } from "lucide-react";
 import { stageShort } from "@/lib/site";
 
 export type RoadmapTopicView = {
@@ -28,6 +29,27 @@ export type RoadmapStageView = {
   checks: string[];
   topics: RoadmapTopicView[];
 };
+
+/** 다섯 단계의 그림. 브라우저 쪽이라 쓰는 아이콘만 골라 불러요. */
+const STAGE_ICON: LucideIcon[] = [Compass, Layers, Workflow, Flag, Briefcase];
+const TOPIC_ICON: Record<string, LucideIcon> = {
+  "role-model": UserRound, "ax-engineer-role-review": Briefcase, "competency-map": ListChecks, "proficiency-levels": ChartNoAxesColumn,
+  "software-and-api": Plug, "llm-foundations": MessageSquareCode, "agent-systems": Bot, "tools-and-mcp": Wrench,
+  "evaluation-and-testing": ClipboardCheck, "production-operations": Activity, "security-and-privacy": Shield,
+};
+
+/** 줄 하나. 그림이 없으면 순서 번호를 넣어요. */
+function Row({ href, slug, n, title, desc, badge }: { href: string; slug?: string; n: number | string; title: string; desc?: string; badge?: string }) {
+  const Icon = slug ? TOPIC_ICON[slug] : undefined;
+  return (
+    <Link className="row" href={href}>
+      <span className="ib">{Icon ? <Icon aria-hidden /> : <b>{n}</b>}</span>
+      <span className="tx"><b>{title}</b>{desc && <span>{desc}</span>}</span>
+      {badge && <span className="badge ok">{badge}</span>}
+      <ChevronRight className="go" aria-hidden />
+    </Link>
+  );
+}
 
 type GoalKey = "all" | "beginner" | "dev" | "onprem" | "team";
 
@@ -201,30 +223,26 @@ export default function RoadmapExplorer({
 
   return (
     <>
-      <nav className="rm-route" id="stages" aria-label="로드맵 5단계">
-        {stages.map((s) => {
-          const tag = goal.tags[s.no];
-          const skip = goal.dimStages.includes(s.no);
-          return (
-            <button key={s.no} type="button" className={skip ? "is-skip" : undefined} data-next-skip={goal.dimStages.includes(s.no + 1) || undefined} aria-current={activeStage === s.no ? "step" : undefined} onClick={() => selectStage(s.no)}>
-              <span className="rm-node">{s.no}</span>
-              <b>{stageShort(s.title)}</b>
-              {goal.isStudyPath && <span className="rm-tag">{tag.label}</span>}
-            </button>
-          );
-        })}
-      </nav>
-
-      <details className="rm-pick">
-        <summary>내 상황에 맞는 단계 표시하기</summary>
-      <div className="rm-goals" id="personas" role="group" aria-label="내 상황">
+      <div className="fchips rm-goals" id="personas" role="group" aria-label="내 상황">
         {GOALS.map((g) => (
           <button key={g.key} type="button" className={g.isStudyPath ? "study-path" : undefined} aria-pressed={goalKey === g.key} onClick={() => selectGoal(g)}>
             {g.title}
           </button>
         ))}
       </div>
-      </details>
+
+      <nav className="rm-route" id="stages" aria-label="로드맵 5단계">
+        {stages.map((s) => {
+          const Icon = STAGE_ICON[s.no - 1];
+          return (
+            <button key={s.no} type="button" className={goal.dimStages.includes(s.no) ? "is-skip" : undefined} aria-current={activeStage === s.no ? "step" : undefined} onClick={() => selectStage(s.no)}>
+              <span className="rm-node"><Icon aria-hidden /></span>
+              <b>{stageShort(s.title)}</b>
+              {goal.isStudyPath && <span className="rm-tag">{goal.tags[s.no].label}</span>}
+            </button>
+          );
+        })}
+      </nav>
 
       <div className="rm-path" aria-live="polite">
         {goal.isStudyPath && <p>{goal.summary}</p>}
@@ -254,25 +272,16 @@ export default function RoadmapExplorer({
                 <div className="rm-main">
                   <h3 tabIndex={-1}>{s.title}</h3>
                   <p className="rm-lede">{s.lede}</p>
-                  <ol className="line">
+                  <ol className="rows">
                     {s.no === 5
                       ? cases.map((c, idx) => (
                           <li key={c.id} hidden={!showAllCases && idx >= 6}>
-                            <Link className="stop" href={`/library/cases/${c.id}/`}>
-                              <span className="no">{idx + 1}</span>
-                              <b>{c.title}</b>
-                              <span className="ds">{c.area}, 난이도 {c.diff}</span>
-                              {c.runnable && <span className="badge ok">실행 예제</span>}
-                            </Link>
+                            <Row href={`/library/cases/${c.id}/`} n={idx + 1} title={c.title} desc={`${c.area}, 난이도 ${c.diff}`} badge={c.runnable ? "실행 예제" : undefined} />
                           </li>
                         ))
                       : s.topics.map((t) => (
-                          <li key={t.slug} className={t.kind === "project" ? "is-proj" : undefined}>
-                            <Link className="stop" href={`/roadmap/${t.slug}/`}>
-                              <span className="no">{s.no}.{t.n}</span>
-                              <b>{t.title}</b>
-                              <span className="ds">{t.desc}</span>
-                            </Link>
+                          <li key={t.slug}>
+                            <Row href={`/roadmap/${t.slug}/`} slug={t.slug} n={t.kind === "project" ? `P${t.n}` : t.n} title={t.title.replace(/^P\d · /, "")} desc={t.desc} />
                           </li>
                         ))}
                   </ol>
@@ -284,10 +293,10 @@ export default function RoadmapExplorer({
                 </div>
 
                 <aside className="rm-exit">
-                  <h4>다음으로 가기 전에</h4>
+                  <h4>다음 단계로 넘어가려면</h4>
                   <ul>
                     {s.checks.map((c) => (
-                      <li key={c}>{c}</li>
+                      <li key={c}><Check aria-hidden />{c}</li>
                     ))}
                   </ul>
                   {s.no < 5 && (

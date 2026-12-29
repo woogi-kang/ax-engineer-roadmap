@@ -42,7 +42,7 @@
 .mm-main a { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 var(--sp-5); font-size: var(--fs-h3); font-weight: var(--fw-semibold); }
 .mm-main a svg { width: 18px; height: 18px; color: var(--subtle-ink); }
 .mm-main a[aria-current] { color: var(--ac); font-weight: var(--fw-bold); }
-.mm-sub { margin-top: var(--sp-2); padding: var(--sp-3) var(--sp-5); border-top: 1px solid var(--line); }
+.mm .mm-sub { margin-top: var(--sp-2); padding: var(--sp-3) var(--sp-5); border-top: 1px solid var(--line); }
 .mm-sub a { display: flex; align-items: center; min-height: 44px; font-weight: var(--fw-medium); color: var(--sub); }
 .mm .th-tg { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 56px; padding: 0 var(--sp-5); border-top: 1px solid var(--line); font-weight: var(--fw-medium); color: var(--sub); }
 

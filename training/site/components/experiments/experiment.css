@@ -169,10 +169,10 @@
 #interactive .tt-term code { background: var(--ide-code); border: 1px solid var(--ide-line); color: var(--syn-fg); padding: 1px 6px; font-size: var(--fs-sm); }
 #interactive .tt-next code { margin-left: 6px; }
 #interactive .tt-queue { list-style: none; display: flex; flex-direction: column; gap: 6px; counter-reset: q; }
-#interactive .tt-queue li { counter-increment: q; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+#interactive .tt-queue li { counter-increment: q; display: grid; grid-template-columns: 2ch minmax(0, 1fr); justify-items: start; align-items: baseline; gap: 4px 10px; }
 #interactive .tt-queue li::before { content: counter(q); width: 2ch; text-align: right; color: var(--ide-gutter); font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 #interactive .tt-queue li.ask code { border-color: var(--ide-warn); }
-#interactive .tt-queue small { color: var(--ide-warn); font-size: var(--fs-xs); font-weight: var(--fw-semibold); }
+#interactive .tt-queue small { grid-column: 2; color: var(--ide-warn); font-size: var(--fs-xs); font-weight: var(--fw-semibold); }
 #interactive .tt-print { border-top: 1px solid var(--ide-line); padding: 8px 14px 12px; }
 #interactive .tt-print small { color: var(--ide-mute); font-size: var(--fs-xs); }
 #interactive .tt-print pre { padding: 4px 0 0; }

@@ -1,67 +1,91 @@
-/* 개발 기초(/lectures/): 거르기 줄 하나와 분야 > 과목별 줄 목록. 줄 모양은 globals.css의 .rows, .row를 써요. */
-.lecture-catalog { container: lectures / inline-size; }
-
-/* 거르기 줄: 찾기 칸, 난이도, 결과 개수, 그 아래 과목 칩 한 줄 */
-.lecture-catalog .search-in { flex: 1 1 280px; max-width: var(--w-text); }
+/* 개발 기초(/lectures/): 과목 고르기 → 과목 하나의 강의 줄. 어떤 화면을 보일지는 components/CurriculumList.tsx가 주소의 # 뒤로 정해요. */
+.lecture-catalog .ph { margin-bottom: var(--sp-5); }
+.lecture-catalog .filters { margin-bottom: var(--sp-3); }
+.lecture-catalog .search-in { flex: 1 1 320px; height: 52px; }
 .lecture-catalog .search-in input::-webkit-search-cancel-button { display: none; }
-.lecture-catalog .search-in .clear { display: grid; place-items: center; width: 28px; height: 28px; margin-right: calc(var(--sp-2) * -1); padding: 0; border: 0; background: none; color: var(--mute); cursor: pointer; }
+.lecture-catalog .search-in .clear { display: grid; place-items: center; width: 32px; height: 32px; margin-right: calc(var(--sp-2) * -1); padding: 0; border: 0; background: none; color: var(--mute); cursor: pointer; }
 .lecture-catalog .search-in .clear:hover { color: var(--ink); }
-.lecture-catalog .subjects { flex: 1 0 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
-.lecture-catalog .subjects::-webkit-scrollbar { display: none; }
-.lecture-catalog .subjects button { flex: none; }
+.lecture-catalog .picked { display: inline-flex; align-items: center; gap: var(--sp-2); height: 44px; padding: 0 var(--sp-4); border: 0; border-radius: var(--r-m); background: var(--ink); color: var(--bg); font-size: var(--fs-ui); font-weight: var(--fw-semibold); cursor: pointer; }
+.lecture-catalog .picked svg { width: 16px; height: 16px; }
+.lecture-catalog .count:empty { display: none; }
 
-/* 넓은 화면에서는 분야와 과목 목차를 목록 옆에 붙여요. 좁은 화면에서는 목차 없이 목록만 보여요. */
-.catalog-layout { display: grid; grid-template-columns: minmax(0, 1fr); }
-.catalog-nav { display: none; }
-.catalog-results { min-width: 0; }
-@container lectures (min-width: 940px) {
-  .catalog-layout { grid-template-columns: 200px minmax(0, 1fr); gap: var(--sp-8); }
-  .catalog-nav {
-    display: block;
-    position: sticky;
-    top: calc(var(--top-h) + var(--sp-6));
-    align-self: start;
-    max-height: calc(100dvh - var(--top-h) - var(--sp-10));
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
-}
-.catalog-area + .catalog-area { margin-top: var(--sp-4); }
-.catalog-nav h2 { font-size: var(--fs-sm); font-weight: var(--fw-bold); color: var(--rt); margin: 0 0 var(--sp-1); }
-.catalog-nav a { display: flex; align-items: center; gap: var(--sp-2); min-height: 34px; font-size: var(--fs-ui); color: var(--sub); line-height: var(--lh-snug); }
-.catalog-nav a .lg { flex: none; }
-.catalog-nav a:hover { color: var(--ac); }
-.catalog-nav a[aria-current] { color: var(--ac); font-weight: var(--fw-semibold); }
-.catalog-nav .catalog-extra { margin-top: var(--sp-4); }
-.catalog-nav a:focus-visible { outline-offset: -2px; }
-.catalog-subtopics { margin: 0 0 var(--sp-2) 7px; padding-left: var(--sp-4); border-left: 2px solid var(--rt); }
-.catalog-subtopics a { min-height: 32px; font-size: var(--fs-sm); }
-.catalog-nav .catalog-next { margin-top: var(--sp-3); padding-top: var(--sp-3); border-top: 1px solid var(--line); color: var(--ac); gap: var(--sp-1); }
-.catalog-nav .catalog-next svg { width: 16px; height: 16px; }
+/* 과목 고르기: 분야 이름이 왼쪽, 과목이 오른쪽 세 칸 */
+.area { display: grid; grid-template-columns: 240px minmax(0, 1fr); padding: var(--sp-4) 0; border-top: 1px solid var(--line); scroll-margin-top: var(--sp-6); }
+.area-h { padding: 9px 0; }
+.area h2 { font-size: var(--fs-h3); line-height: var(--lh-snug); }
+.area-h p, .course small { font-size: var(--fs-ui); color: var(--mute); }
+.area ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--sp-5); list-style: none; margin: 0; padding: 0; }
+.course { display: flex; align-items: center; gap: 14px; min-height: 62px; }
+.course span { display: grid; min-width: 0; }
+.course b { font-size: var(--fs-lede); font-weight: var(--fw-semibold); line-height: var(--lh-snug); }
+.course:hover b { color: var(--ac); }
+.catalog-after { margin-top: var(--sp-14); }
+.catalog-after h2 { margin-bottom: var(--sp-2); }
 
-/* 분야: 노선 하나. 과목 안의 강의가 역이에요. */
-.catalog-results .area { scroll-margin-top: calc(var(--top-h) + var(--sp-4)); }
-.catalog-results .area + .area, .catalog-results .area + .stage { margin-top: var(--sp-20); }
-.area-h h2 { margin: 0; font-size: var(--fs-h1); color: var(--rt); }
-.catalog-results .stage { scroll-margin-top: calc(var(--top-h) + var(--sp-4)); margin-top: var(--sp-6); }
-.catalog-results .stage h3 { margin: 0; font-size: var(--fs-h2); }
-.catalog-results #extras h2 { margin: 0 0 var(--sp-2); font-size: var(--fs-h1); }
-.catalog-results h4 { margin: 0; padding: var(--sp-3) 0 0; font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--rt); }
-.catalog-results li:has(> h4)::after { top: 47px; }
-.catalog-results li:first-child:has(> h4)::before { top: 54px; }
-.stage-tg { display: flex; align-items: center; gap: var(--sp-3); width: 100%; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
-.stage-tg .lg { flex: none; }
-.stage-tg svg { width: 20px; height: 20px; margin-left: auto; color: var(--mute); flex: none; }
-.stage-tg[aria-expanded="false"] svg { transform: rotate(-90deg); }
-.stage-tg:hover svg { color: var(--ac); }
-.catalog-results [id^="group-"] { scroll-margin-top: calc(var(--top-h) + var(--sp-4)); }
-.catalog-results .stop b .badge { margin-left: var(--sp-2); }
+/* 과목 띠 */
+.course-strip { position: relative; display: flex; margin: calc(var(--sp-6) * -1) 0 var(--sp-10); border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.course-strip::-webkit-scrollbar { display: none; }
+.course-strip a { flex: 1 0 auto; min-width: 78px; display: grid; justify-items: center; gap: var(--sp-2); padding: var(--sp-3) var(--sp-1); border-bottom: 3px solid transparent; font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--mute); white-space: nowrap; }
+.course-strip a:hover { color: var(--ink); }
+.course-strip a[aria-current] { border-color: var(--ink); color: var(--ink); font-weight: var(--fw-bold); }
+.course-strip a:focus-visible { outline-offset: -2px; }
+
+/* 과목 하나 */
+.catalog-results .stage { display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: var(--sp-14); align-items: start; margin: 0; padding: 0; border: 0; }
+.stage-h { display: flex; align-items: center; gap: var(--sp-5); margin-bottom: var(--sp-6); }
+.stage-t { font-size: var(--fs-h1); }
+.lecture-catalog :is(h1, .stage-t):focus:not(:focus-visible) { outline: none; }
+.stage-h p { margin-top: 2px; color: var(--mute); }
+.ch-group + .ch-group { margin-top: var(--sp-8); }
+.ch-group { scroll-margin-top: var(--sp-6); }
+.ch-group h3 { margin-bottom: var(--sp-1); }
+.ch-group ul { list-style: none; margin: 0; padding: 0; }
+.ch-row { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto 36px; align-items: center; gap: var(--sp-4); min-height: 56px; padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); }
+.ch-row .no { font-size: var(--fs-ui); font-weight: var(--fw-semibold); color: var(--mute); font-variant-numeric: tabular-nums; }
+.ch-row b { font-size: var(--fs-lede); font-weight: var(--fw-semibold); line-height: var(--lh-snug); }
+.ch-row b .badge { margin-left: var(--sp-2); }
+.ch-row .kw { font-family: var(--font-mono); font-size: var(--fs-ui); color: var(--mute); white-space: nowrap; }
+.ch-row .lv { grid-column: 4; justify-self: end; }
+.ch-row:hover b { color: var(--ac); }
+.proj-row svg { width: 22px; height: 22px; color: var(--ac); }
+.proj-row .kw { font-family: inherit; }
+.stage-next { display: flex; align-items: center; gap: var(--sp-2); min-height: 48px; margin-top: var(--sp-8); color: var(--mute); }
+.stage-next b { color: var(--ac); font-weight: var(--fw-semibold); }
+.stage-next svg { width: 18px; height: 18px; color: var(--ac); }
+
+/* 옆 칸 */
+.stage-side { display: grid; gap: var(--sp-5); position: sticky; top: calc(var(--top-h) + var(--sp-6)); }
+.side-card { padding: var(--sp-6); border: 1px solid var(--line); border-radius: var(--r-l); }
+.side-card > b { display: block; margin-bottom: var(--sp-3); font-size: var(--fs-h3); }
+.side-card :is(ol, ul) { list-style: none; margin: 0; padding: 0; }
+.side-card a { display: flex; align-items: center; gap: var(--sp-3); min-height: 44px; font-weight: var(--fw-medium); line-height: var(--lh-snug); }
+.side-card a:hover { color: var(--ac); }
+.side-card a:is(.on, [aria-current]) { font-weight: var(--fw-bold); }
+.side-path li + li::before { content: ""; display: block; width: 2px; height: 12px; margin-left: 13px; background: var(--line2); }
+
+/* 찾은 결과: 과목마다 이름 줄 하나와 맞는 강의만 */
+[data-view="results"] .catalog-results .stage { grid-template-columns: minmax(0, 1fr); margin-top: var(--sp-8); }
+[data-view="results"] .stage-h { gap: var(--sp-3); margin-bottom: 0; }
+[data-view="results"] .stage-t { font-size: var(--fs-h3); }
+[data-view="results"] .stage-t a:hover { color: var(--ac); }
+[data-view="results"] .ch-group { margin: 0; }
 .catalog-empty { padding-block: var(--sp-8); color: var(--sub); display: grid; gap: var(--sp-3); justify-items: start; }
 
-@media (prefers-reduced-motion: no-preference) {
-  .stage-tg svg { transition: transform var(--t-ui) ease-out; }
+@media (max-width: 1000px) {
+  .area { grid-template-columns: 180px minmax(0, 1fr); }
+  .area ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .catalog-results .stage { grid-template-columns: minmax(0, 1fr); gap: var(--sp-10); }
+  .stage-side { position: static; }
 }
-
-.pj-h { width: 90px; height: 6px; background: var(--line); }
-.pj-h i { display: block; height: 100%; background: var(--rt-1); }
-.pj-n { min-width: 4em; text-align: right; }
+@media (max-width: 640px) {
+  .area { grid-template-columns: minmax(0, 1fr); padding: var(--sp-5) 0 var(--sp-3); }
+  .area-h { display: flex; align-items: baseline; gap: var(--sp-2); padding: 0 0 var(--sp-1); }
+  .area ul { grid-template-columns: minmax(0, 1fr); }
+  .course { min-height: 58px; }
+  .course-strip { margin: calc(var(--sp-4) * -1) calc(var(--sp-4) * -1) var(--sp-6); padding-inline: var(--sp-2); }
+  .course-strip a { min-width: 72px; }
+  .stage-h { gap: var(--sp-4); }
+  .ch-row { grid-template-columns: 24px minmax(0, 1fr) 36px; gap: var(--sp-3); }
+  .ch-row .kw { display: none; }
+  .ch-row .lv { grid-column: 3; }
+}

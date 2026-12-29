@@ -6,7 +6,9 @@ import { load } from "@/lib/content";
 import { roadmap, readRm, strip, sections, mapRoadmapLink, topicBySlug } from "@/lib/roadmap";
 import { renderRoadmapMd } from "@/lib/markdown";
 import { START } from "@/lib/home";
-import { More, PageHead } from "@/components/ui";
+import { chapterLogo, type LogoKey } from "@/lib/logos";
+import { STAGE_IC } from "@/lib/site";
+import { Ic, Logo, More, PageHead, type IconName } from "@/components/ui";
 import StartPaths from "@/components/StartPaths";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, pageMeta } from "@/lib/seo";
@@ -35,12 +37,12 @@ function entryRoutes() {
   return { rows, detail };
 }
 
-/** 노선 위의 역 하나 */
-function Stop({ href, title, sub }: { href: string; title: string; sub?: string }) {
+/** 순서의 한 자리: 동그란 칸에 도구 로고나 아이콘, 옆에 이름 */
+function Stop({ href, title, sub, logo, icon }: { href: string; title: string; sub?: string; logo?: LogoKey; icon?: IconName }) {
   return (
-    <Link className="stop" href={href}>
-      <b>{title}</b>
-      <span className="ds">{sub}</span>
+    <Link className="st-stop" href={href}>
+      <span className="st-dot">{logo ? <Logo k={logo} size={26} /> : <Ic n={icon ?? "layers"} />}</span>
+      <span className="st-tx"><b>{title}</b><small>{sub}</small></span>
     </Link>
   );
 }
@@ -68,19 +70,12 @@ export default async function StartPage() {
   return (
     <div className="start-guide">
       <JsonLd data={breadcrumbJsonLd([["시작하기", "/start/"]])} />
-      <PageHead title="어디서 시작할까요" lede="지금 상황과 가까운 것을 고르면 첫 강의부터 첫 결과물까지 순서를 보여 줘요." />
+      <PageHead title="시작하기" lede="가장 가까운 것을 하나 골라 주세요." />
 
-      <StartPaths options={paths.map(({ key, st }) => ({ key, label: st.label, hint: st.hint }))}>
+      <StartPaths options={paths.map(({ key, st }) => ({ key, label: st.label }))}>
         {paths.map(({ key, c, s, row, det, detHtml, cs }) => (
           <div key={key}>
             <h2>{GOAL[key]}</h2>
-            <p className="st-who">첫 결과물은 {s.first}예요.</p>
-            {key !== "run" && (
-              <p>
-                <Link className="btn pri" href={key === "new" ? "/extras/dev-setup/" : c.chapters[0] ? `/chapters/${byNo.get(c.chapters[0])!.dir}/` : `/roadmap/${c.topics[0]}/`}>첫 순서부터 시작하기</Link>
-              </p>
-            )}
-
             {key === "run" && (
               <div className="st-run">
                 <p>저장소 맨 위 폴더에서 이 명령을 쳐요.</p>
@@ -90,34 +85,28 @@ export default async function StartPage() {
               </div>
             )}
 
-            <ol className="line">
-              {cs && (
-                <li className="is-proj">
-                  <Stop href={`/library/cases/${cs.id}/`} title={cs.t} sub="실행할 업무 사례" />
-                </li>
-              )}
-              {key === "new" && (
-                <li>
-                  <Stop href="/extras/dev-setup/" title="개발 환경 준비하기" sub="컴퓨터에 아무것도 없을 때" />
-                </li>
-              )}
+            <ol className="st-line">
+              {cs && <li><Stop href={`/library/cases/${cs.id}/`} title={cs.t} sub="실행할 업무 사례" icon="play" /></li>}
+              {key === "new" && <li><Stop href="/extras/dev-setup/" title="개발 환경 준비하기" sub="컴퓨터에 아무것도 없을 때" logo="terminal" /></li>}
               {c.chapters.map((n) => {
                 const ch = byNo.get(n)!;
-                return (
-                  <li key={n}>
-                    <Stop href={`/chapters/${ch.dir}/`} title={ch.title} sub={`${ch.stageTitle} ${ch.seq}강`} />
-                  </li>
-                );
+                return <li key={n}><Stop href={`/chapters/${ch.dir}/`} title={ch.title} sub={ch.label} logo={chapterLogo(ch.no, ch.track, ch.dir)} /></li>;
               })}
               {c.topics.map((slug) => {
-                const t = topicBySlug(slug);
-                return (
-                  <li key={slug} className={t.stage === 4 ? "is-proj" : "st-doc"}>
-                    <Stop href={`/roadmap/${slug}/`} title={t.t} sub={t.stage === 4 ? "실습 과제" : `로드맵 ${t.stage}단계`} />
-                  </li>
-                );
+                const topic = topicBySlug(slug);
+                return <li key={slug}><Stop href={`/roadmap/${slug}/`} title={topic.t.replace(/^P\d · /, "")} sub={topic.stage === 4 ? "실습 과제" : `로드맵 ${topic.stage}단계`} icon={topic.stage === 4 ? "list-checks" : STAGE_IC[topic.stage]} /></li>;
               })}
+              <li className="is-end">
+                <span className="st-stop">
+                  <span className="st-dot"><Ic n="flag" /></span>
+                  <span className="st-tx"><b>첫 결과물</b><small>{s.first}</small></span>
+                </span>
+              </li>
             </ol>
+
+            {key !== "run" && (
+              <Link className="btn pri st-go" href={key === "new" ? "/extras/dev-setup/" : c.chapters[0] ? `/chapters/${byNo.get(c.chapters[0])!.dir}/` : `/roadmap/${c.topics[0]}/`}>첫 강의 열기</Link>
+            )}
 
             <More label="왜 이 순서인가요">
               {c.chaptersWhy && <p>{c.chaptersWhy}</p>}
@@ -138,11 +127,6 @@ export default async function StartPage() {
         ))}
       </StartPaths>
 
-      <ul className="st-also">
-        <li>수업을 듣고 있다면 <Link href="/lectures/">강의 목록</Link>에서 오늘 강의를 찾아요.</li>
-        <li>모르는 말은 <Link href="/glossary/">용어 사전</Link>에서 찾아요.</li>
-        <li>취업을 준비한다면 <Link href="/library/jobs/">채용 현황</Link>에서 요구하는 기술을 함께 봐요.</li>
-      </ul>
     </div>
   );
 }

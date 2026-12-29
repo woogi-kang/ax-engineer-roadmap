@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Cover, PageHead, extraCoverSrc } from "@/components/ui";
+import { ChevronRight } from "lucide-react";
+import { Ic, PageHead, SecHead } from "@/components/ui";
 import JsonLd from "@/components/JsonLd";
 import { advanced } from "@/lib/ax";
 import { load } from "@/lib/content";
@@ -24,6 +25,15 @@ export const metadata: Metadata = pageMeta({
   ],
 });
 
+/** 네 편이 같이 다루는 반품 안내의 흐름. person은 사람이 확인하는 단계예요. */
+const FLOW = [["접수 프로그램"], ["분류 모델"], ["초안 붙이기"], ["상담원 확인", "person"], ["발송 직전 다시 대조"]] as const;
+const CARD: Record<(typeof advanced)[number]["slug"], [string, string]> = {
+  start: ["file-pen-line", "Claude Code, Codex, Gemini에 같은 규칙 쓰기"],
+  workflow: ["hand", "초안을 만든 에이전트가 바로 못 보내게 하기"],
+  security: ["shield", "분류에 따라 허용할 곳까지 정하기"],
+  operations: ["undo-2", "멈추는 기준 세우기"],
+};
+
 export default function TipsPage() {
   const harnessExtra = load().extras.find((e) => e.dir === "agent-harness");
 
@@ -44,29 +54,42 @@ export default function TipsPage() {
         ]}
       />
 
-      <PageHead title="실전 심화" lede="Claude Code 같은 AI 코딩 도구를 써 본 사람에게 맞아요. 팀에서 함께 쓸 때 필요한 지침, 승인, 권한, 복구를 차례로 정해요." />
+      <PageHead title="실전 심화" lede="한 쇼핑몰의 반품 안내를 끝까지 만들어요." />
 
-      <ol className="line tips-line" id="harness">
-        {advanced.map((lesson, i) => (
-          <li key={lesson.slug}>
-            <Link className="tips-stop" href={`/tips/harness/${lesson.slug}/`}>
-              <span>{i + 1}</span>
-              <b>{lesson.title}</b>
-              <p>{lesson.summary}</p>
-            </Link>
+      <ol className="tips-flow" aria-label="반품 안내의 흐름">
+        {FLOW.map(([name, person], i) => (
+          <li key={name} className={person ? "is-human" : undefined}>
+            <span>{person ? <Ic n="user" /> : i + 1}</span>
+            <b>{name}</b>
           </li>
         ))}
       </ol>
+      <p className="tips-key"><Ic n="user" />사람이 확인하는 단계</p>
+
+      <section className="sec" id="harness">
+        <SecHead title="네 편을 차례로 봐요" />
+        <ol className="rows">
+          {advanced.map((lesson, i) => (
+            <li key={lesson.slug}>
+              <Link className="row" href={`/tips/harness/${lesson.slug}/`}>
+                <span className="tips-no">{i + 1}</span>
+                <span className="ib"><Ic n={CARD[lesson.slug][0]} /></span>
+                <span className="tx"><b>{lesson.title}</b><span>{CARD[lesson.slug][1]}</span></span>
+                <ChevronRight className="go" aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </section>
 
       {harnessExtra && (
-        <section className="tips-extra" id="extras">
-          <Link href={`/extras/${harnessExtra.dir}/`}>
-            <Cover src={extraCoverSrc(harnessExtra.dir)} />
+        <section className="sec" id="extras">
+          <SecHead title="전체 구조 슬라이드" />
+          <Link className="row" href={`/extras/${harnessExtra.dir}/`}>
+            <span className="ib"><Ic n="presentation" /></span>
+            <span className="tx"><b>{harnessExtra.title}</b><span>규칙, 도구, 권한, 훅, 스킬이 맞물리는 모습을 한 장씩 봐요</span></span>
+            <ChevronRight className="go" aria-hidden="true" />
           </Link>
-          <div>
-            <h2><Link href={`/extras/${harnessExtra.dir}/`}>{harnessExtra.title}</Link></h2>
-            <p>규칙, 도구, 권한, 훅, 스킬이 어떻게 맞물리는지 슬라이드로 먼저 볼 수 있어요.</p>
-          </div>
         </section>
       )}
 

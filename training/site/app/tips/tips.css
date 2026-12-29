@@ -1,21 +1,21 @@
-/* 실전 심화(/tips/): 네 편의 노선과 전체 구조 슬라이드 */
-.tips-line { --rt: var(--rt-3); }
-.tips-line > li::before { left: 15px; width: 6px; }
-.tips-line > li:first-child::before { top: 36px; }
-.tips-line > li:last-child::before { height: 36px; }
-.tips-line > li { padding-left: 60px; }
-.tips-line > li::after { display: none; }
-.tips-stop { position: relative; display: block; padding: var(--sp-5) 0; border-bottom: 1px solid var(--line); }
-.tips-line > li:last-child .tips-stop { border: 0; }
-.tips-stop > span { position: absolute; left: -60px; top: 18px; display: grid; place-items: center; width: 36px; height: 36px; border: 5px solid var(--rt); border-radius: var(--r-full); background: var(--bg); font-weight: var(--fw-bold); line-height: 1; }
-.tips-stop:hover > span { background: var(--rt); color: var(--bg); }
-.tips-stop b { font-size: var(--fs-h3); font-weight: var(--fw-semibold); }
-.tips-stop:hover b { color: var(--ac); }
-.tips-stop p { margin-top: 2px; color: var(--sub); }
-.tips-extra { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: var(--sp-6); align-items: center; margin: var(--sp-8) 0; padding-block: var(--sp-6); border-block: 1px solid var(--line2); }
-.tips-extra .cv { border-radius: var(--r-s); }
-.tips-extra p { margin-top: var(--sp-2); color: var(--sub); }
-.tips-extra h2 a:hover { color: var(--ac); }
-.tips-page .note { font-size: var(--fs-ui); }
+/* 실전 심화(/tips/): 반품 안내의 흐름 → 네 편 → 전체 구조 슬라이드 */
+.tips-flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
+.tips-flow li { position: relative; }
+.tips-flow li:not(:last-child)::before { content: ""; position: absolute; left: 48px; right: 8px; top: 19px; height: 2px; background: var(--line); }
+.tips-flow span { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin-bottom: var(--sp-2); border-radius: var(--r-full); background: var(--surface-subtle); color: var(--mute); font-weight: var(--fw-bold); }
+.tips-flow b { font-weight: var(--fw-semibold); line-height: var(--lh-snug); }
+.tips-flow .is-human span { background: var(--ac-s); color: var(--ac); }
+.tips-flow .is-human b { color: var(--ac); }
+.tips-key { display: flex; align-items: center; gap: 6px; margin-top: var(--sp-4); font-size: var(--fs-ui); color: var(--mute); }
+.tips-key svg { color: var(--ac); }
+.tips-page .rows { list-style: none; }
+.tips-no { flex: none; width: 26px; text-align: center; font-size: var(--fs-h3); font-weight: var(--fw-bold); color: var(--ac); font-variant-numeric: tabular-nums; }
+.tips-page .note { margin-top: var(--sp-10); font-size: var(--fs-ui); }
 .tips-page .note a { color: var(--ac); font-weight: var(--fw-semibold); }
-@media (max-width: 720px) { .tips-extra { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) {
+  /* 좁으면 세로로 이어요 */
+  .tips-flow { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  .tips-flow li { display: flex; align-items: center; gap: var(--sp-3); }
+  .tips-flow li:not(:last-child)::before { left: 19px; right: auto; top: 42px; bottom: -14px; width: 2px; height: auto; }
+  .tips-flow span { margin: 0; }
+}

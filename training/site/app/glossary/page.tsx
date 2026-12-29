@@ -83,7 +83,7 @@ export default async function GlossaryPage() {
           }),
         ]}
       />
-      <PageHead title="용어 사전" lede="강의와 자료에 나오는 말을 풀어 썼어요." />
+      <PageHead title="용어 사전" />
       <GlossaryTools total={rows.length} />
       <dl className="gl-list" id="glo">
         {rows.map((x) => (
