@@ -26,13 +26,14 @@ function Box({ name, value, old, on }: { name: string; value?: number; old?: num
   );
 }
 
-export default function CodeTrace() {
+/** wide: 강의 본문처럼 넓은 자리에 놓을 때 */
+export default function CodeTrace({ wide }: { wide?: boolean }) {
   const [at, setAt] = useState(START);
   const s = STEPS[at];
   const before = STEPS[at - 1];
   const printed = STEPS.slice(0, at + 1).filter((x) => x.now === "out").map((x) => x.b);
   return (
-    <figure className="ct" aria-label="코드를 한 줄씩 실행하며 변수에 든 값을 보는 그림">
+    <figure className={wide ? "ct ct-wide" : "ct"} aria-label="코드를 한 줄씩 실행하며 변수에 든 값을 보는 그림">
       <div className="ct-body">
       <div className="ct-code">
         <ol>

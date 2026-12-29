@@ -76,9 +76,23 @@ export function LessonHead({ icon, title }: { icon?: React.ReactNode; title: str
   );
 }
 
-/** 글 끝의 이전 강의, 다음 강의 */
-export function LessonPager({ prev, next }: { prev?: ReadingLink; next?: ReadingLink }) {
+/** 글 끝의 이전 강의, 다음 강의. 다음 강의에 그림(pic)이 있으면 그림과 함께 다음 강의만 크게 보여요. */
+export function LessonPager({ prev, next, pic }: { prev?: ReadingLink; next?: ReadingLink; pic?: string }) {
   if (!prev && !next) return null;
+  if (next && pic) {
+    return (
+      <nav className="pn-next" aria-label="이전, 다음 강의">
+        <Link className="pn-go" href={next.href}>
+          <svg width="72" height="48" viewBox="0 0 72 48" aria-hidden="true"><use href={`/img/lesson-thumbs.svg#${pic}`} /></svg>
+          <span><small>다음 강의</small><b>{next.title}</b></span>
+          <i className="btn pri" aria-hidden="true">이어서 보기</i>
+          <ChevronRight aria-hidden="true" />
+        </Link>
+        {/* 휴대폰 띠에는 이전 강의가 없어서 여기에 둬요 */}
+        {prev && <Link className="pn-back" href={prev.href}>이전 강의: {prev.title}</Link>}
+      </nav>
+    );
+  }
   return (
     <nav className="pn" aria-label="이전, 다음 강의">
       {prev ? <Link href={prev.href}><span><small>이전 강의</small><b>{prev.title}</b></span></Link> : <span className="empty" />}

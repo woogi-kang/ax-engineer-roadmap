@@ -7,4 +7,5 @@
 .lesson-tab-n { font: inherit; }
 @media (width <= 720px) {
   .tabs.lesson-links { gap: 20px; }
+  .lesson-tab-n { display: none; }
 }

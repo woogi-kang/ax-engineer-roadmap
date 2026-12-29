@@ -1,6 +1,7 @@
 "use client";
 
 import { tabKeys } from "@/lib/tab-keys";
+import { openPractice } from "./practice/open";
 import { useEffect, useState } from "react";
 import "./chapter-tabs.css";
 
@@ -12,6 +13,8 @@ export type ChapterTab = {
   /** 개수 뒤에 붙는 말(예: 쪽) */
   unit?: string;
   matchHashes: string[];
+  /** 영역 대신 전체 화면 "직접 해 보기"를 여는 탭 */
+  practice?: boolean;
 };
 
 /** 강의 제목 아래 탭 버튼별로 수업 영역(#panel-*)을 전환해 보여 줘요.
@@ -40,6 +43,12 @@ export default function ChapterTabs({ tabs }: { tabs: ChapterTab[] }) {
     const syncFromHash = () => {
       const matched = findTabForHash(window.location.hash);
       if (matched) setActive(matched);
+      // 접어 둔 읽을거리 안의 자리면 펼치고 그 자리로 가요
+      const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+      let fold = target?.closest<HTMLDetailsElement>("details:not([open])");
+      if (!target || !fold) return;
+      for (; fold; fold = target.closest<HTMLDetailsElement>("details:not([open])")) fold.open = true;
+      requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
     };
     syncFromHash();
     window.addEventListener("hashchange", syncFromHash);
@@ -66,6 +75,7 @@ export default function ChapterTabs({ tabs }: { tabs: ChapterTab[] }) {
   }, [tabs]);
 
   const select = (tab: ChapterTab) => {
+    if (tab.practice) return openPractice();
     setActive(tab.id);
     if (typeof window !== "undefined") {
       history.replaceState(null, "", `#${tab.hash}`);
@@ -91,12 +101,13 @@ export default function ChapterTabs({ tabs }: { tabs: ChapterTab[] }) {
             role="tab"
             id={`tab-${tab.id}`}
             aria-selected={selected}
-            aria-controls={`panel-${tab.id}`}
+            aria-controls={tab.practice ? undefined : `panel-${tab.id}`}
+            aria-haspopup={tab.practice ? "dialog" : undefined}
             className="lesson-tab"
             onClick={() => select(tab)}
           >
             <span>{tab.label}</span>
-            {typeof tab.count === "number" && <small className="lesson-tab-n">{tab.count}{tab.unit}</small>}
+            {typeof tab.count === "number" && <small className="lesson-tab-n"> {tab.count}{tab.unit}</small>}
           </button>
         );
       })}

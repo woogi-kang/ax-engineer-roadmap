@@ -29,7 +29,7 @@
 #interactive button.ok { background: var(--ok-s); color: var(--ok); border-color: var(--ok); }
 #interactive button.wrong { background: var(--err-s); color: var(--err); border-color: var(--err); }
 #interactive .exp-kicker { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-2); }
-#interactive .exp-badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: var(--r-full); background: var(--ac-s); color: var(--ac); font-size: var(--fs-xs); font-weight: var(--fw-bold); }
+#interactive .exp-badge { font-size: var(--fs-ui); color: var(--mute); }
 #interactive .exp-how { margin-top: var(--sp-2); font-size: var(--fs-ui); color: var(--sub); }
 #interactive .exp-step-count { font-size: var(--fs-sm); color: var(--mute); font-variant-numeric: tabular-nums; }
 #interactive .exp-step-tag { display: inline-block; margin-right: 6px; padding: 2px 8px; border-radius: var(--r-s); background: var(--hover); color: var(--sub); font-size: var(--fs-xs); font-weight: var(--fw-bold); vertical-align: 0.1em; }
@@ -42,7 +42,7 @@
 #interactive .exp-think { margin-top: 16px; border: 1px solid var(--line2); border-radius: var(--r-m); background: var(--card); padding: 12px 14px; }
 #interactive .exp-think summary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 0; list-style: none; }
 #interactive .exp-think summary::-webkit-details-marker { display: none; }
-#interactive .exp-think-k { font-size: var(--fs-xs); font-weight: var(--fw-bold); color: var(--ac); background: var(--ac-s); padding: 2px 8px; border-radius: var(--r-full); }
+#interactive .exp-think-k { font-size: var(--fs-ui); font-weight: var(--fw-semibold); color: var(--mute); }
 #interactive .exp-think-q { flex: 1 1 220px; color: var(--ink); font-size: var(--fs-ui); }
 #interactive .exp-think-cta { font-size: var(--fs-xs); font-weight: var(--fw-semibold); color: var(--sub); border: 1px solid var(--line2); border-radius: var(--r-s); padding: 3px 9px; }
 #interactive .exp-think[open] .exp-think-cta { background: var(--hover); }

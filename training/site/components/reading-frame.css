@@ -62,8 +62,25 @@ body:has(.rd) .ft { display: none; }
 .rd-toc a:hover { color: var(--ink); }
 .rd-toc a[aria-current] { color: var(--ac); font-weight: var(--fw-semibold); }
 
-/* 이전, 다음 강의는 글을 읽는 탭의 끝에만 둬요 */
-.rd-main:has(#panel-lesson[hidden]) > .pn { display: none; }
+/* 글 끝의 다음 강의: 그림과 이름, 이어서 보기 */
+.pn-next { margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--line); }
+.pn-next .pn-go { display: flex; align-items: center; gap: var(--sp-4); }
+.pn-next .pn-go > svg:first-child { flex: none; border-radius: var(--r-b); background: var(--surface-subtle); }
+.pn-next .pn-go > span { flex: 1; min-width: 0; }
+.pn-next small { display: block; font-size: var(--fs-ui); font-weight: var(--fw-medium); line-height: 1.5; color: var(--mute); }
+.pn-next b { display: block; font-size: 20px; line-height: 1.4; }
+.pn-next .pn-go:hover b { color: var(--ac); }
+.pn-next .btn { font-style: normal; }
+.pn-next .pn-go > svg:last-child { display: none; width: 22px; height: 22px; flex: none; }
+.pn-back { display: none; }
+@media (max-width: 960px) {
+  .pn-back { display: flex; align-items: center; min-height: 44px; margin-top: var(--sp-3); font-size: var(--fs-ui); color: var(--sub); }
+}
+@media (max-width: 720px) {
+  .pn-next b { font-size: var(--fs-lede); }
+  .pn-next .pn-go .btn { display: none; }
+  .pn-next .pn-go > svg:last-child { display: block; }
+}
 
 /* 강의 제목 */
 .rd-head { --mark-size: 52px; display: flex; align-items: center; gap: var(--sp-4); }

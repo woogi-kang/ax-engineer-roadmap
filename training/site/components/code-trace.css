@@ -1,6 +1,7 @@
 /* 첫 화면의 한 줄씩 실행 그림 */
 .ct { margin: 0; border: 1px solid var(--line); border-radius: var(--r-l); overflow: hidden; background: var(--bg); }
 .ct-body { display: grid; grid-template-columns: 320px minmax(0, 1fr); }
+.ct-wide .ct-body { grid-template-columns: 372px minmax(0, 1fr); }
 .ct-code { background: var(--ide-bg); color: var(--syn-fg); }
 .ct-code ol { list-style: none; margin: 0; padding: var(--sp-3) 0; counter-reset: ct; }
 .ct-code li { display: flex; align-items: center; gap: var(--sp-3); height: 34px; padding: 0 var(--sp-4) 0 var(--sp-3); counter-increment: ct; }
@@ -25,7 +26,7 @@
 .ct .btn { width: 96px; padding: 0; }
 .ct .btn:disabled { color: var(--subtle-ink); cursor: default; }
 @media (max-width: 640px) {
-  .ct-body { grid-template-columns: minmax(0, 1fr); }
+  .ct-body, .ct-wide .ct-body { grid-template-columns: minmax(0, 1fr); }
   .ct-code li { padding: 0 14px 0 10px; }
   .ct-code code { font-size: var(--fs-ui); }
   .ct-vars { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 10px; padding: var(--sp-4); }

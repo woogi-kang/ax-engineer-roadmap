@@ -27,7 +27,7 @@
 .qz-c[aria-disabled="true"] { cursor: default; }
 .qz-t { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .qz-t code { font-size: 1em; background: none; padding: 0; }
-.qz-r { flex: none; display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-ui); font-weight: var(--fw-semibold); color: var(--ok); }
+.qz-r { flex: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-ui); font-weight: var(--fw-semibold); color: var(--ok); }
 .qz-r svg { width: 20px; height: 20px; stroke-width: 2.4; }
 .qz-c.ok { padding: 8px 17px; border: 2px solid var(--ok); background: var(--ok-s); font-weight: var(--fw-semibold); }
 .qz-c.no { padding: 8px 17px; border: 2px solid var(--err); background: var(--err-s); }

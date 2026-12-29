@@ -206,20 +206,29 @@ async function walk(p, w, errs) {
     await openTab(id);
     if ((await shown()).join() !== id || await p.getAttribute("#tab-" + id, "aria-selected") !== "true") wrongTab.push(id);
   }
-  ok(w, "탭을 누르면 그 내용만 보임", tabs.join() === "lesson,slides,interactive,steps,practice,quiz,ref" && !wrongTab.length, `${tabs.length}개 ${wrongTab.join(", ")}`);
+  ok(w, "탭을 누르면 그 내용만 보임", tabs.join() === "lesson,slides,steps,quiz" && !wrongTab.length, `${tabs.length}개 ${wrongTab.join(", ")}`);
   await open(BASE + "/chapters/36-sql-basics/#quiz");
   ok(w, "주소로 확인 문제 탭 열기", (await shown()).join() === "quiz");
-  await openTab("interactive");
-  const scene = p.locator('#panel-interactive a[href^="#slide-"]').first();
-  await checkPage(scene, (await scene.getAttribute("href")).slice(7), "직접 해 보기에서 해당 쪽으로 이동");
-  await openTab("practice");
-  const pg = p.locator("#panel-practice .pc-pg").first();
+  await open(BASE + "/chapters/36-sql-basics/#interactive");
+  const scene = p.locator('#interactive a[href^="#slide-"]').first();
+  ok(w, "주소로 접어 둔 칸 펼치기", await scene.isVisible());
+  await checkPage(scene, (await scene.getAttribute("href")).slice(7), "한 줄씩 해 보기에서 해당 쪽으로 이동");
+  await openTab("steps");
+  const pg = p.locator("#panel-steps .pc-pg").first();
   await checkPage(pg, String(parseInt(await pg.textContent(), 10)), "실습 칸에서 해당 쪽으로 이동");
 
-  // 4. 실습 칸: 파이썬(13), SQL(36)
-  for (const [u, name] of [["/chapters/13-python-strings-lists/", "파이썬"], ["/chapters/36-sql-basics/", "SQL"]]) {
+  // 파이썬 강의는 탭을 누르면 전체 화면이 열리고, 뒤로 가면 닫혀요.
+  await open(BASE + "/chapters/12-python-basics/");
+  await p.click("#tab-practice");
+  const full = p.locator(".ps").first();
+  ok(w, "직접 해 보기: 전체 화면 열기", await full.isVisible() && p.url().endsWith("#practice"));
+  await p.goBack();
+  ok(w, "직접 해 보기: 뒤로 가면 닫힘", !(await full.isVisible()) && await p.locator("#lesson").isVisible());
+
+  // 4. 실습 칸: 파이썬(45), SQL(36)
+  for (const [u, name] of [["/chapters/45-numpy-pandas/", "파이썬"], ["/chapters/36-sql-basics/", "SQL"]]) {
     await open(BASE + u);
-    await openTab("practice");
+    await openTab("steps");
     const cell = await p.$("article.pc:has(.pc-bar .btn.pri)");
     if (!cell) {
       ok(w, `실습 칸 ${name}`, false, "칸이 없어요");
@@ -253,7 +262,7 @@ async function walk(p, w, errs) {
 
   // 재생형(02)
   await open(BASE + "/chapters/02-git-basics/");
-  await openTab("practice");
+  await openTab("steps");
   const rin = await p.$(".rp-in input");
   if (rin) {
     await rin.scrollIntoViewIfNeeded();

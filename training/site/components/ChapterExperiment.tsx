@@ -50,7 +50,7 @@ export default async function ChapterExperiment({ dir }: { dir: string }) {
   return (
     <section id="interactive" aria-labelledby="experiment-title">
       <div className="exp-kicker">
-        <span className="exp-badge">단계별 상태 변화 시뮬레이션</span>
+        <span className="exp-badge">순서대로 눌러 보기</span>
         <a href={`#slide-${data.page}`}>슬라이드 {data.page}쪽</a>
       </div>
       <h2 id="experiment-title">{data.name}</h2>
