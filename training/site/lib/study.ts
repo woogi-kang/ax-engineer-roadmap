@@ -16,7 +16,7 @@ const FOLD = "<!-- 접기 -->";
 /** 교안을 큰 제목마다 나눠요. 제목 바로 위에 접기 표시(FOLD)가 있으면 그 절은 접어 둬요. */
 function sections(html: string): StudySection[] {
   const parts = `\n${html}`.split(/(?=<h2 id=")/);
-  if (parts[0].replace(/<!--[\s\S]*?-->/g, "").trim()) throw new Error("교안은 ## 제목으로 시작해요.");
+  if (parts[0].split("<!--").some((s, i) => (i ? s.slice(s.indexOf("-->") + 3) : s).trim())) throw new Error("교안은 ## 제목으로 시작해요.");
   return parts.slice(1).map((part, i) => {
     const m = /^<h2 id="([^"]*)">([\s\S]*?)<\/h2>/.exec(part)!;
     const body = part.slice(m[0].length).replaceAll(FOLD, "").replace(/<hr>/g, "").trim();

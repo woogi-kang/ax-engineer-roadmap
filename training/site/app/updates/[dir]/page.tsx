@@ -20,7 +20,7 @@ const get = (dir: string) => {
 };
 
 /** 제목 태그 안의 글만 */
-const plain = (h: string) => h.replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#x?27;|&#39;/g, "'").replace(/&amp;/g, "&").trim();
+const plain = (h: string) => h.split("<").map((s, i) => (i ? s.slice(s.indexOf(">") + 1) : s)).join("").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#x?27;|&#39;/g, "'").replace(/&amp;/g, "&").trim();
 
 export function generateStaticParams() {
   return load().updates.map((u) => ({ dir: u.dir }));
