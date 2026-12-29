@@ -51,130 +51,13 @@ function Row({ href, slug, n, title, desc, badge }: { href: string; slug?: strin
   );
 }
 
-type GoalKey = "all" | "beginner" | "dev" | "onprem" | "team";
-
-type GoalConfig = {
-  key: GoalKey;
-  title: string;
-  summary: string;
-  focusStage: number;
-  dimStages: number[];
-  tags: Record<number, { label: string; core: boolean }>;
-  steps: [string, string][];
-  isStudyPath: boolean;
-};
-
-const GOALS: GoalConfig[] = [
-  {
-    key: "all",
-    title: "순서대로 다 볼래요",
-    summary: "직무 이해부터 업무 사례까지 차례로 봐요.",
-    focusStage: 1,
-    dimStages: [],
-    tags: {
-      1: { label: "필수", core: true },
-      2: { label: "필수", core: true },
-      3: { label: "필수", core: true },
-      4: { label: "필수", core: true },
-      5: { label: "확장", core: false },
-    },
-    steps: [
-      ["직무 이해", "#stage-1"],
-      ["기술 기초", "#stage-2"],
-      ["전환 순서", "#stage-3"],
-      ["프로젝트", "#stage-4"],
-      ["업무 사례", "#stage-5"],
-    ],
-    isStudyPath: false,
-  },
-  {
-    key: "beginner",
-    title: "개발이 처음이에요",
-    summary: "터미널과 파이썬 기초를 익힌 뒤, 주문 파일에서 결제 금액을 계산하는 자동화를 만들어요.",
-    focusStage: 2,
-    dimStages: [3, 5],
-    tags: {
-      1: { label: "시작", core: true },
-      2: { label: "핵심", core: true },
-      3: { label: "참고", core: false },
-      4: { label: "추천", core: true },
-      5: { label: "참고", core: false },
-    },
-    steps: [
-      ["터미널", "/chapters/01-linux-terminal/"],
-      ["파이썬 설치", "/chapters/09-python-uv/"],
-      ["파이썬 기초", "/chapters/12-python-basics/"],
-      ["보고서 자동화", "/ax/projects/report/"],
-      ["로드맵 1단계", "#stage-1"],
-    ],
-    isStudyPath: true,
-  },
-  {
-    key: "dev",
-    title: "AI 적용이 막막해요",
-    summary: "개발 경험이 있다면 2단계는 건너뛰고 업무 분석, 모델 평가, 문의 처리 자동화를 봐요.",
-    focusStage: 3,
-    dimStages: [2, 5],
-    tags: {
-      1: { label: "시작", core: true },
-      2: { label: "선택", core: false },
-      3: { label: "핵심", core: true },
-      4: { label: "추천", core: true },
-      5: { label: "참고", core: false },
-    },
-    steps: [
-      ["AX의 역할", "/ax/role/"],
-      ["업무 분석", "/ax/analysis/"],
-      ["모델 평가", "/ax/models/"],
-      ["문의 처리", "/ax/projects/support/"],
-      ["로드맵 3단계", "#stage-3"],
-    ],
-    isStudyPath: true,
-  },
-  {
-    key: "onprem",
-    title: "데이터를 밖으로 못 보내요",
-    summary: "로컬 LLM을 쓰고, 직원 권한과 시행일에 맞는 문서만 찾는 사내 검색을 설계해요.",
-    focusStage: 2,
-    dimStages: [1, 5],
-    tags: {
-      1: { label: "참고", core: false },
-      2: { label: "핵심", core: true },
-      3: { label: "추천", core: true },
-      4: { label: "핵심", core: true },
-      5: { label: "참고", core: false },
-    },
-    steps: [
-      ["로컬 LLM", "/ax/local/"],
-      ["기업 환경 설계", "/ax/lab/"],
-      ["사내 지식 검색", "/ax/projects/intranet/"],
-      ["보안·데이터 기준", "/roadmap/security-and-privacy/"],
-    ],
-    isStudyPath: true,
-  },
-  {
-    key: "team",
-    title: "팀에서 에이전트를 운영해요",
-    summary: "승인받을 지점을 정하고, 실패 사례를 기준으로 언제 멈추고 되돌릴지 정해요.",
-    focusStage: 4,
-    dimStages: [1, 2],
-    tags: {
-      1: { label: "참고", core: false },
-      2: { label: "선택", core: false },
-      3: { label: "추천", core: true },
-      4: { label: "핵심", core: true },
-      5: { label: "핵심", core: true },
-    },
-    steps: [
-      ["워크플로", "/ax/workflow/"],
-      ["하네스 설정", "/tips/#harness"],
-      ["운영 검증", "/ax/operations/"],
-      ["업무 사례", "/cases/"],
-      ["로드맵 4~5단계", "#stage-4"],
-    ],
-    isStudyPath: true,
-  },
-];
+/** 내 상황을 고르면 먼저 볼 단계가 켜져요. 이름은 시작하기 화면의 길과 같아요. */
+const GOALS = [
+  { key: "new", title: "개발이 처음이에요", stage: 1 },
+  { key: "dev", title: "개발 경험이 있어요", stage: 2 },
+  { key: "biz", title: "업무는 잘 알아요", stage: 3 },
+  { key: "run", title: "코드부터 돌려 볼래요", stage: 4 },
+] as const;
 
 export default function RoadmapExplorer({
   stages,
@@ -183,39 +66,33 @@ export default function RoadmapExplorer({
   stages: RoadmapStageView[];
   cases: RoadmapCaseView[];
 }) {
-  const [goalKey, setGoalKey] = useState<GoalKey>("all");
-  const [activeStage, setActiveStage] = useState<number>(1);
+  const [goalKey, setGoalKey] = useState<string | null>("dev");
+  const [activeStage, setActiveStage] = useState<number>(2);
   const [showAllCases, setShowAllCases] = useState<boolean>(false);
-
-  const goal = GOALS.find((g) => g.key === goalKey) ?? GOALS[0];
 
   useEffect(() => {
     const syncFromHash = () => {
       const m = /^#stage-([1-5])$/.exec(window.location.hash);
-      if (m) setActiveStage(Number(m[1]));
+      if (!m) return;
+      setActiveStage(Number(m[1]));
+      setGoalKey(GOALS.find((g) => g.stage === Number(m[1]))?.key ?? null);
     };
     syncFromHash();
     window.addEventListener("hashchange", syncFromHash);
     return () => window.removeEventListener("hashchange", syncFromHash);
   }, []);
 
-  function selectGoal(next: GoalConfig) {
-    setGoalKey(next.key);
-    setActiveStage(next.focusStage);
-  }
-
   function selectStage(no: number) {
     setActiveStage(no);
-    if (typeof window !== "undefined") {
-      history.replaceState(history.state, "", `#stage-${no}`);
-    }
+    setGoalKey(GOALS.find((g) => g.stage === no)?.key ?? null);
+    history.replaceState(history.state, "", `#stage-${no}`);
   }
 
   /** 아래쪽 버튼으로 넘어가면 새 단계의 제목부터 보이게 초점도 함께 옮겨요. */
   function openNext(no: number) {
     selectStage(no);
     requestAnimationFrame(() => {
-      const title = document.querySelector<HTMLElement>(`#stage-${no} h3`);
+      const title = document.querySelector<HTMLElement>(`#stage-${no} h2`);
       title?.focus({ preventScroll: true });
       title?.scrollIntoView({ block: "start" });
     });
@@ -225,42 +102,24 @@ export default function RoadmapExplorer({
     <>
       <div className="fchips rm-goals" id="personas" role="group" aria-label="내 상황">
         {GOALS.map((g) => (
-          <button key={g.key} type="button" className={g.isStudyPath ? "study-path" : undefined} aria-pressed={goalKey === g.key} onClick={() => selectGoal(g)}>
+          <button key={g.key} type="button" aria-pressed={goalKey === g.key} onClick={() => selectStage(g.stage)}>
             {g.title}
           </button>
         ))}
       </div>
 
+      <div className="rm-rail">
       <nav className="rm-route" id="stages" aria-label="로드맵 5단계">
         {stages.map((s) => {
           const Icon = STAGE_ICON[s.no - 1];
           return (
-            <button key={s.no} type="button" className={goal.dimStages.includes(s.no) ? "is-skip" : undefined} aria-current={activeStage === s.no ? "step" : undefined} onClick={() => selectStage(s.no)}>
+            <button key={s.no} type="button" aria-current={activeStage === s.no ? "step" : undefined} onClick={() => selectStage(s.no)}>
               <span className="rm-node"><Icon aria-hidden /></span>
-              <b>{stageShort(s.title)}</b>
-              {goal.isStudyPath && <span className="rm-tag">{goal.tags[s.no].label}</span>}
+              <b>{stageShort(s.title).split(" ").map((w) => <span key={w}>{w} </span>)}</b>
             </button>
           );
         })}
       </nav>
-
-      <div className="rm-path" aria-live="polite">
-        {goal.isStudyPath && <p>{goal.summary}</p>}
-        {goal.isStudyPath && (
-          <ol aria-label="추천 순서">
-            {goal.steps.map(([label, href]) => (
-              <li key={href}>
-                {href.startsWith("#stage-") ? (
-                  <a href={href} onClick={(e) => { e.preventDefault(); selectStage(Number(href.replace("#stage-", ""))); }}>
-                    {label}
-                  </a>
-                ) : (
-                  <Link href={href}>{label}</Link>
-                )}
-              </li>
-            ))}
-          </ol>
-        )}
       </div>
 
       <div>
@@ -270,7 +129,7 @@ export default function RoadmapExplorer({
             return (
               <section key={s.no} id={`stage-${s.no}`} className="rm-stage-panel" hidden={activeStage !== s.no}>
                 <div className="rm-main">
-                  <h3 tabIndex={-1}>{s.title}</h3>
+                  <h2 tabIndex={-1}>{stageShort(s.title)}</h2>
                   <p className="rm-lede">{s.lede}</p>
                   <ol className="rows">
                     {s.no === 5
@@ -292,8 +151,8 @@ export default function RoadmapExplorer({
                   )}
                 </div>
 
-                <aside className="rm-exit">
-                  <h4>다음 단계로 넘어가려면</h4>
+                {s.checks.length > 0 && <aside className="rm-exit">
+                  <h3>다음 단계로 넘어가려면</h3>
                   <ul>
                     {s.checks.map((c) => (
                       <li key={c}><Check aria-hidden />{c}</li>
@@ -304,7 +163,7 @@ export default function RoadmapExplorer({
                       {nextStage}단계 보기
                     </button>
                   )}
-                </aside>
+                </aside>}
               </section>
             );
           })}

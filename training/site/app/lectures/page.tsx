@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import CurriculumList from "@/components/CurriculumList";
 import JsonLd from "@/components/JsonLd";
-import { isNew, load } from "@/lib/content";
+import { load } from "@/lib/content";
 import { chapterLogo } from "@/lib/logos";
 import startPaths from "@/content/start-paths.json";
 import { breadcrumbJsonLd, courseJsonLd, pageMeta } from "@/lib/seo";
@@ -16,10 +16,9 @@ export const metadata: Metadata = pageMeta({
 
 export default function LecturesPage() {
   const { areas, chapters, extras, projects } = load();
-  const fresh = chapters.filter((c) => isNew(c)).map((c) => c.dir);
   const path = startPaths.paths.new.chapters.map((no) => {
     const c = chapters.find((x) => x.no === no)!;
-    return { dir: c.dir, title: c.title, logo: chapterLogo(c.no, c.track, c.dir), stageNo: c.stageNo };
+    return { dir: c.dir, title: c.title.replace(/ \([^()]*\)$/, ""), logo: chapterLogo(c.no, c.track, c.dir), stageNo: c.stageNo };
   });
   return (
     <>
@@ -35,7 +34,7 @@ export default function LecturesPage() {
         ]}
       />
       <noscript><style>{`.catalog-results .stage[hidden] { display: grid !important; }`}</style></noscript>
-      <CurriculumList areas={areas} extras={extras} fresh={fresh} path={path} projects={projects.length} />
+      <CurriculumList areas={areas} extras={extras} path={path} projects={projects.length} />
     </>
   );
 }

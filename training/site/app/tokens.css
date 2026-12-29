@@ -21,6 +21,7 @@
   --subtle-ink: #8b95a5;
   --line: #e4e7ec;
   --line2: #d5dae2;
+  --node: #b6bfcc;  /* 노선 그림의 빈 역, 단계 사이 화살표 */
   --ctl: #858b98;
   /* 단일 주 키컬러 (Royal Blue) */
   --ac: #1d4fd7;
@@ -40,7 +41,7 @@
   --err-line: #fecaca;
   --cover-bg: #1b2536;
   --logo-bg: #ffffff;
-  --scrim: rgba(15, 23, 42, 0.42);
+  --scrim: rgba(17, 24, 39, 0.55);
   --shadow: 0 20px 50px rgba(15, 23, 42, 0.16);
   --shadow-xs: none;
   --shadow-card: none;
@@ -50,7 +51,7 @@
   --shadow-cta: none;
   --font-sans: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --font-mono: "D2Coding", ui-monospace, Menlo, Consolas, monospace;
-  --top-h: 64px;
+  --top-h: 65px;
   --side-w: 280px;
   color-scheme: light;
   --bar-bg: #111827;
@@ -82,6 +83,7 @@
   --subtle-ink: #8494ad;
   --line: #33415a;
   --line2: #435372;
+  --node: #5f7193;
   --ctl: #7486a3;
   --ac: #a3c0ff;
   --ac-hover: #c4d7ff;
@@ -98,8 +100,7 @@
   --err-s: #472f3b;
   --err-line: #80485a;
   --cover-bg: #121a28;
-  --logo-bg: #f1f5f9;
-  --scrim: rgba(0, 0, 0, 0.6);
+  --logo-bg: #ffffff;
   --shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
   --shadow-xs: none;
   --shadow-card: none;
@@ -110,8 +111,8 @@
   color-scheme: dark;
   --bar-bg: #0d1420;
   --bar-ink: #ffffff;
-  --bar-mute: #9aa8be;
-  --bar-btn: #243149;
+  --bar-mute: #aab6c8;
+  --bar-btn: #2a3750;
   --pri: #3565e8;
   --pri-hover: #4a77f0;
   --pri-ink: #ffffff;
@@ -125,8 +126,8 @@
   --ide-line: #33415a;
   --ide-code: #2a3750;
   --ide-mute: #9aa8be;
-  --ide-gutter: #75849c;
-  --ide-sel: #2c4a80;
+  --ide-gutter: #8493ab;
+  --ide-sel: #2c4470;
   --ide-now: rgba(86, 134, 240, 0.3);
   --ide-prompt: #6fdcaa;
   --ide-warn: #f7b267;
@@ -159,6 +160,7 @@
   /* 어두운 화면은 바탕이 짙은 남색이라 코드 칸을 한 단계 더 어둡게 해요. */
   --ide-bg: #121a28;
   --ide-head: #182234;
+  --ide-sel: #24365a;
 }
 
 /* ===== 디자인 시스템 v4 (DESIGN.md) =====
@@ -170,11 +172,19 @@
   --fs-sm: 14px;   /* 날짜, 개수, 보조 정보 */
   --fs-ui: 15px;   /* 버튼, 거르기, 표, 목차 */
   --fs-body: 16px; /* 본문 */
-  --fs-lede: 17px; /* 화면 머리 한 줄 설명 */
+  --fs-lede: 17px; /* 화면 머리 한 줄 설명, 줄 목록의 이름. 휴대폰은 16.5px */
+  --fs-title: 17px; /* 큰 버튼, 노선의 역 이름처럼 화면 폭과 상관없는 이름 */
+  --fs-tip: 14.5px; /* 찾기 창 아래 안내 */
+  --fs-hit: 16.5px; /* 찾기 결과의 이름 */
   --fs-h3: 18px;   /* 항목 제목 */
-  --fs-h2: clamp(21px, 2.1vw, 25px); /* 절 제목 */
+  --fs-step: 20px; /* 차례 목록의 순서 번호, 주제 목록의 이름 */
+  --fs-group: clamp(18px, 1.35vw, 19px); /* 목록의 분야 이름 */
+  --fs-h2: clamp(21px, 1.7vw, 24px); /* 절 제목 */
+  --fs-h2-read: clamp(22px, 1.8vw, 25px); /* 강의 본문의 절 제목 */
+  --fs-h2-home: clamp(22px, 2vw, 28px); /* 첫 화면의 절 제목 */
   --fs-h1: clamp(27px, 3vw, 36px);
   --fs-display: clamp(30px, 3.6vw, 44px); /* 첫 화면 머리에만 */
+  --fs-num: clamp(26px, 2.1vw, 30px); /* 그림 안의 큰 값 */
   --fs-mono: 0.9em;
   /* 굵기 */
   --fw-regular: 400;
@@ -199,21 +209,25 @@
   --sp-20: 80px;
   /* 모서리 */
   --r-s: 6px;    /* 표시, 칩, 코드 */
+  --r-b: 8px;    /* 거르기 단추, 작은 버튼 */
   --r-m: 10px;   /* 버튼, 입력 칸, 작은 카드 */
-  --r-l: 12px;   /* 카드, 목록 패널, 슬라이드 */
-  --r-xl: 14px;  /* 주요 워크스페이스 카드 */
+  --r-l: 12px;   /* 목록 패널, 슬라이드, 큰 버튼 */
+  --r-xl: 14px;  /* 옆 칸 카드 */
+  --r-2xl: 16px; /* 찾기 창, 강의 목록 옆 순서 칸 */
   --r-full: 999px;
   /* 폭: 화면 틀은 하나, 글 줄 길이는 하나 */
   --w-page: 1168px;   /* 강의 본문을 뺀 모든 화면의 틀 */
   --w-narrow: 1040px; /* AX 허브 등 집중형 1열 레이아웃 */
+  --w-read: 760px;    /* 강의 글. 목록 화면의 왼쪽 칸과 같은 폭이에요 */
   --w-text: 720px;    /* 설명 문단, 머리 설명, 마크다운 본문 */
   --w-lesson: 1084px; /* 목차가 옆에 붙는 강의 화면 */
   /* 움직임 */
   --t-fast: 140ms;
   --t-ui: 200ms;
   --fs-read: 17px; /* 강의 본문 */
-  --lh-read: 1.75; /* 강의 본문 */
+  --lh-read: 1.75; /* 강의 본문, 화면 머리 설명 */
 }
+@media (max-width: 640px) { :root { --fs-lede: 16.5px; --fs-read: 16.5px; } }
 
 /* 노선 색: 과정과 분야를 가를 때만 써요. 버튼이나 절 제목에는 쓰지 않아요. */
 :root {

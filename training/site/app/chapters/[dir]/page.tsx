@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { getChapter, load } from "@/lib/content";
+import { shortTitle } from "@/lib/site";
 import { chapterLogos } from "@/lib/logos";
-import { renderInline, plainInline } from "@/lib/inline";
+import { plainInline } from "@/lib/inline";
 import { MetadataPlaces } from "@/components/StudyFigures";
 import { coverSrc } from "@/components/ui";
 import ReadingFrame, { LessonHead, LessonPager, type ReadingLink } from "@/components/ReadingFrame";
@@ -49,16 +50,16 @@ export default async function ChapterPage({ params }: Params) {
   return (
     <ReadingFrame
       here={`/chapters/${c.dir}/`}
-      short={`${c.seq}강 ${c.title}`}
+      short={`${c.seq}강 ${shortTitle(c.title)}`}
+      mini={`${stage.short} ${c.seq}강`}
       crumb={[{ href: "/lectures/", title: "개발 기초" }, { href: list, title: c.stageTitle }]}
       list={list}
       prev={prev}
       next={next}
       course={{
-        title: stage.title,
+        title: stage.short,
         logo: stage.logo,
-        groups: stage.groups.map((g) => ({ title: g.title, items: g.chapters.map((x) => ({ href: `/chapters/${x.dir}/`, title: x.title })) })),
-        project: stage.project ? { href: `/lectures/projects/${stage.project.dir}/`, title: stage.project.title } : undefined,
+        groups: stage.groups.map((g) => ({ title: g.title, items: g.chapters.map((x) => ({ href: `/chapters/${x.dir}/`, title: shortTitle(x.title) })) })),
       }}
     >
       <JsonLd
@@ -84,12 +85,10 @@ export default async function ChapterPage({ params }: Params) {
       />
       <LessonHead
         icon={<TechnologyMark tools={chapterLogos(c.no, c.track, c.dir)} />}
-        title={c.title}
-        level={c.level}
-        lede={<span dangerouslySetInnerHTML={{ __html: renderInline(c.goal) }} />}
+        title={shortTitle(c.title)}
       />
       {c.dir === "101-next-metadata" && <MetadataPlaces />}
-      <ChapterBody chapter={c} />
+      <ChapterBody chapter={c} project={stage.project ? { dir: stage.project.dir, title: stage.project.title, logo: stage.logo } : undefined} />
       <LessonPager prev={prev} next={next} />
     </ReadingFrame>
   );

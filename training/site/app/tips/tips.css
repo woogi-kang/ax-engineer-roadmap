@@ -1,21 +1,24 @@
 /* 실전 심화(/tips/): 반품 안내의 흐름 → 네 편 → 전체 구조 슬라이드 */
-.tips-flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
+.tips-flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-2); list-style: none; margin: 0; padding: 0; }
 .tips-flow li { position: relative; }
-.tips-flow li:not(:last-child)::before { content: ""; position: absolute; left: 48px; right: 8px; top: 19px; height: 2px; background: var(--line); }
-.tips-flow span { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin-bottom: var(--sp-2); border-radius: var(--r-full); background: var(--surface-subtle); color: var(--mute); font-weight: var(--fw-bold); }
-.tips-flow b { font-weight: var(--fw-semibold); line-height: var(--lh-snug); }
+.tips-flow li:not(:last-child)::before { content: ""; position: absolute; left: 48px; right: 0; top: 19px; height: 2px; background: var(--line); }
+.tips-flow span { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: var(--r-full); background: var(--surface-subtle); color: var(--mute); font-size: var(--fs-ui); font-weight: var(--fw-bold); }
+.tips-flow span svg { width: 20px; height: 20px; }
+.tips-flow b { display: block; margin: 12px 14px 0 0; font-weight: var(--fw-medium); line-height: 1.45; }
 .tips-flow .is-human span { background: var(--ac-s); color: var(--ac); }
-.tips-flow .is-human b { color: var(--ac); }
-.tips-key { display: flex; align-items: center; gap: 6px; margin-top: var(--sp-4); font-size: var(--fs-ui); color: var(--mute); }
-.tips-key svg { color: var(--ac); }
+.tips-flow .is-human b { font-weight: var(--fw-semibold); color: var(--ac); }
+.tips-key { display: flex; align-items: center; gap: 6px; margin-top: 18px; font-size: var(--fs-ui); font-weight: var(--fw-medium); line-height: 1.5; color: var(--mute); }
+.tips-key svg { width: 18px; height: 18px; color: var(--ac); }
 .tips-page .rows { list-style: none; }
-.tips-no { flex: none; width: 26px; text-align: center; font-size: var(--fs-h3); font-weight: var(--fw-bold); color: var(--ac); font-variant-numeric: tabular-nums; }
-.tips-page .note { margin-top: var(--sp-10); font-size: var(--fs-ui); }
-.tips-page .note a { color: var(--ac); font-weight: var(--fw-semibold); }
-@media (max-width: 720px) {
+.tips-no { flex: none; width: 24px; text-align: center; font-size: var(--fs-step); font-weight: var(--fw-bold); color: var(--ac); }
+@media (max-width: 640px) {
   /* 좁으면 세로로 이어요 */
-  .tips-flow { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
-  .tips-flow li { display: flex; align-items: center; gap: var(--sp-3); }
-  .tips-flow li:not(:last-child)::before { left: 19px; right: auto; top: 42px; bottom: -14px; width: 2px; height: auto; }
-  .tips-flow span { margin: 0; }
+  .tips-flow { display: block; }
+  .tips-flow li { padding: 4px 0 22px 48px; }
+  .tips-flow li:last-child { padding-bottom: 0; }
+  .tips-flow li:not(:last-child)::before { left: 16px; right: auto; top: 38px; bottom: 4px; width: 2px; height: auto; }
+  .tips-flow span { position: absolute; left: 0; top: 0; width: 34px; height: 34px; font-size: var(--fs-sm); }
+  .tips-flow span svg { width: 18px; height: 18px; }
+  .tips-flow b { margin: 0; line-height: 1.5; }
+  .tips-page ol .row > .go { display: none; }
 }

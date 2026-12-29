@@ -19,7 +19,6 @@ export type ChapterTab = {
  *  해시(#practice, #quiz 등)로 들어오거나 본문 앵커를 누르면 해당 탭이 자동으로 열려요. */
 export default function ChapterTabs({ tabs }: { tabs: ChapterTab[] }) {
   const [active, setActive] = useState(tabs[0]?.id ?? "lesson");
-  const [showAll, setShowAll] = useState(false);
 
   const findTabForHash = (rawHash: string) => {
     const h = decodeURIComponent(rawHash.replace(/^#/, ""));
@@ -40,10 +39,7 @@ export default function ChapterTabs({ tabs }: { tabs: ChapterTab[] }) {
   useEffect(() => {
     const syncFromHash = () => {
       const matched = findTabForHash(window.location.hash);
-      if (matched) {
-        setShowAll(false);
-        setActive(matched);
-      }
+      if (matched) setActive(matched);
     };
     syncFromHash();
     window.addEventListener("hashchange", syncFromHash);
@@ -55,11 +51,10 @@ export default function ChapterTabs({ tabs }: { tabs: ChapterTab[] }) {
     for (const tab of tabs) {
       const el = document.getElementById(`panel-${tab.id}`);
       if (!el) continue;
-      el.hidden = !showAll && tab.id !== active;
+      el.hidden = tab.id !== active;
     }
-    document.querySelector(".chapter-reading")?.toggleAttribute("data-all", showAll);
     window.dispatchEvent(new Event("chapter-tab-shown"));
-  }, [active, showAll, tabs]);
+  }, [active, tabs]);
 
   useEffect(() => {
     const open = (event: Event) => {
@@ -71,7 +66,6 @@ export default function ChapterTabs({ tabs }: { tabs: ChapterTab[] }) {
   }, [tabs]);
 
   const select = (tab: ChapterTab) => {
-    setShowAll(false);
     setActive(tab.id);
     if (typeof window !== "undefined") {
       history.replaceState(null, "", `#${tab.hash}`);
@@ -89,7 +83,7 @@ export default function ChapterTabs({ tabs }: { tabs: ChapterTab[] }) {
   return (
     <nav id="study" className="tabs lesson-links" role="tablist" onKeyDown={tabKeys} aria-label="수업 영역 선택">
       {tabs.map((tab) => {
-        const selected = !showAll && active === tab.id;
+        const selected = active === tab.id;
         return (
           <button
             key={tab.id}
@@ -106,14 +100,6 @@ export default function ChapterTabs({ tabs }: { tabs: ChapterTab[] }) {
           </button>
         );
       })}
-      <button
-        type="button"
-        className="lesson-tab lesson-tab-all"
-        aria-pressed={showAll}
-        onClick={() => setShowAll((v) => !v)}
-      >
-        {showAll ? "탭으로 보기" : "전체 펼치기"}
-      </button>
     </nav>
   );
 }

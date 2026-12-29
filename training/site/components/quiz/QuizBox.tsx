@@ -145,29 +145,28 @@ export default function QuizBox({ parts }: { parts: ViewPart[] }) {
             </button>
           </p>
           <p className="qz-ask" dangerouslySetInnerHTML={{ __html: item.q.q }} />
+          <div className={item.q.code && item.q.choices.every((c) => textLength(c) <= 22) ? "qz-body pair" : "qz-body"}>
           {item.q.code && (
             <pre className="qz-code">
               {item.q.codeHtml ? <code className="hl" dangerouslySetInnerHTML={{ __html: item.q.codeHtml }} /> : <code>{item.q.code}</code>}
             </pre>
           )}
-          <div className={`qz-choices${item.q.choices.every((c) => textLength(c) <= 26) ? " short" : ""}`} role="group" aria-label="보기">
+          <div className="qz-choices" role="group" aria-label="보기">
             {item.q.choices.map((c, k) => {
               const state = !answered ? "" : k === item.q.answer ? "ok" : k === pick ? "no" : "dim";
               return (
                 <button key={k} type="button" className={`qz-c ${state}`} aria-pressed={pick === k} aria-disabled={answered} onClick={() => choose(k)}>
-                  <span className="qz-k" aria-hidden="true">
-                    {state === "ok" ? <Check /> : state === "no" ? <X /> : k + 1}
-                  </span>
                   <span className="qz-t" dangerouslySetInnerHTML={{ __html: c }} />
-                  {state === "ok" && <span className="sr-only">정답</span>}
-                  {state === "no" && <span className="sr-only">고른 답, 오답</span>}
+                  {state === "ok" && <span className="qz-r">{pick === k ? "맞았어요" : "정답"}<Check aria-hidden="true" /></span>}
+                  {state === "no" && <span className="qz-r">다시 볼까요<X aria-hidden="true" /></span>}
                 </button>
               );
             })}
           </div>
+          </div>
           {answered ? (
             <div className={`qz-fb ${pick === item.q.answer ? "ok" : "no"}`} role="status">
-              <b>{pick === item.q.answer ? "맞았어요" : `정답은 ${item.q.answer + 1}번이에요`}</b>
+              <span className="sr-only">{pick === item.q.answer ? "맞았어요" : `정답은 ${item.q.answer + 1}번이에요`}</span>
               {pick !== undefined && pick !== item.q.answer && item.q.notes?.[pick] && (
                 <p className="qz-why"><span>고른 {pick + 1}번</span> <span dangerouslySetInnerHTML={{ __html: item.q.notes[pick] }} /></p>
               )}

@@ -11,17 +11,17 @@ export default function LearnRoute({ stops, className = "" }: { stops: RouteStop
     <ol className={`lr ${className}`}>
       {stops.map((s) => (
         <li key={s.href} className={s.pin ? "is-pin" : undefined}>
-          {s.pin && <span className="lr-pin">{s.pin}</span>}
           <Link className="lr-stop" href={s.href}>
             <b>{s.name}</b>
             <small>{s.count}</small>
           </Link>
+          {s.pin && <span className="lr-pin">{s.pin}</span>}
           <ul>
             {s.items.map((x) => (
               <li key={x.name}>
                 <Link href={x.href}>
                   {x.logo ? <Logo k={x.logo} size={26} /> : <Ic n={x.icon!} className="lr-ic" />}
-                  <span>{x.name}</span>
+                  <span className="lr-name">{x.name}</span>
                 </Link>
               </li>
             ))}

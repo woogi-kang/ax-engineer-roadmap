@@ -1,4 +1,5 @@
 // 여러 화면이 같이 쓰는 작은 조각이에요. 서버에서 그리는 컴포넌트예요(브라우저 쪽 컴포넌트에서는 lucide-react를 직접 불러요).
+import { Fragment } from "react";
 import Link from "next/link";
 import { icons, ChevronRight } from "lucide-react";
 import { DARK_LOGOS, LOGOS, logoSrc, type LogoKey } from "@/lib/logos";
@@ -71,10 +72,10 @@ export function Crumb({ items }: { items: [string, string?][] }) {
   return (
     <nav className="crumb" aria-label="현재 위치">
       {items.map(([t, h], n) => (
-        <span key={n} style={{ display: "contents" }}>
+        <Fragment key={n}>
           {h ? <Link href={h}>{t}</Link> : <span aria-current="page">{t}</span>}
           {n < items.length - 1 && <ChevronRight aria-hidden="true" />}
-        </span>
+        </Fragment>
       ))}
     </nav>
   );

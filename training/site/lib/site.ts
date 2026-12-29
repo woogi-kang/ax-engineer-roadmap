@@ -29,6 +29,7 @@ export function menuOf(path: string): MenuKey | "" {
   if (section === "cases") return "library";
   if (section === "chapters" || section === "lectures") return "lectures";
   if (section === "extras" || section === "tips") return "tips";
+  if (section === "start") return "roadmap";
   if (section === "ax" || section === "roadmap") return section;
   return "";
 }
@@ -53,7 +54,8 @@ export const LIB_GROUP = ["cases", "public", "failures", "templates"] as const s
 export const CASE_IC: Record<string, string> = { "고객·매출": "messages-square", "사람·협업": "users", "재무·구매": "receipt", "데이터·운영": "database", "공통 기능·운영": "layers" };
 export const caseIcon = (area: string) => CASE_IC[area] ?? "briefcase";
 
-/** 로드맵 단계 이름 줄이기: "직무 이해하기" → "직무" */
-export const stageShort = (t: string) => ({ "프로젝트로 결과물 만들기": "프로젝트 만들기", "사례로 적용 범위 넓히기": "사례 비교하기" })[t] ?? t.replace(/ 익히기| 이해하기| 넓히기| 만들기/, "");
+/** 로드맵 단계 이름 줄이기: "직무 이해하기" → "직무 이해" */
+const STAGE_SHORT: Record<string, string> = { "직무 이해하기": "직무 이해", "기술 기초 익히기": "기술 기초", "업무를 바꾸는 순서 익히기": "일하는 순서", "프로젝트로 결과물 만들기": "프로젝트", "사례로 적용 범위 넓히기": "사례 비교" };
+export const stageShort = (t: string) => STAGE_SHORT[t] ?? t;
 /** 챕터 이름의 괄호 풀이 빼기 */
 export const shortTitle = (t: string) => t.replace(/\s*\(.*\)$/, "");

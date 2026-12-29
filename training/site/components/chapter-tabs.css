@@ -1,12 +1,10 @@
 /* 수업 영역 탭: 강의 제목 아래에 붙어 영역을 전환해요. 개발 기초와 AX 강의가 같이 써요. */
-.tabs.lesson-links { position: sticky; top: var(--top-h); z-index: 5; margin: var(--sp-4) 0 0; background: var(--bg); gap: 22px; align-items: center; }
-.lesson-tab { all: unset; box-sizing: border-box; cursor: pointer; flex: none; display: inline-flex; align-items: center; gap: 5px; padding: var(--sp-3) 0; font-size: var(--fs-body); font-weight: var(--fw-medium); color: var(--mute); border-bottom: 3px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+.tabs.lesson-links { position: sticky; top: var(--top-h); z-index: 5; margin: var(--sp-4) 0 0; background: var(--bg); gap: 28px; align-items: center; }
+.lesson-tab { all: unset; box-sizing: border-box; cursor: pointer; flex: none; display: inline-flex; align-items: center; gap: 5px; padding: var(--sp-3) 0; font-size: var(--fs-body); line-height: 1.5; font-weight: var(--fw-medium); color: var(--mute); border-bottom: 3px solid transparent; margin-bottom: -1px; white-space: nowrap; }
 .lesson-tab:hover { color: var(--ink); }
 .lesson-tab:focus-visible { outline: 2px solid var(--ac); outline-offset: -2px; border-radius: var(--r-s); }
 .lesson-tab[aria-selected="true"] { color: var(--ink); border-color: var(--ink); font-weight: var(--fw-bold); }
-.lesson-tab-n { font-size: var(--fs-sm); font-weight: var(--fw-regular); color: var(--mute); font-variant-numeric: tabular-nums; }
-.lesson-tab-all { margin-left: auto; font-size: var(--fs-sm); }
-.lesson-tab-all[aria-pressed="true"] { color: var(--ac); }
+.lesson-tab-n { font: inherit; }
 @media (width <= 720px) {
   .tabs.lesson-links { gap: 20px; }
 }

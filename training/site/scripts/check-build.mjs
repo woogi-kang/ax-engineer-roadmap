@@ -18,7 +18,7 @@ if (names.size !== cur.chapters.length || foldersOnDisk.length !== names.size ||
 }
 const need = [
   "index.html", "_routes.json", "robots.txt", "legal/index.html",
-  "favicon.svg", "site.webmanifest", "favicon.ico", "brand/header.svg", "brand/header-dark.svg",
+  "favicon.svg", "site.webmanifest", "favicon.ico", "brand/header.svg", "brand/header-dark.svg", "brand/header-bar.svg",
   "apple-touch-icon.png", "brand/icon-192.png", "brand/icon-512.png",
   "decks/fonts/noto-sans-kr.css", "decks/fonts/jetbrains-mono.css",
   "404.html",
@@ -71,9 +71,9 @@ for (const route of ["cases", ...collections]) {
   }
 }
 if (/<nav class="tabs"/.test(content("library/jobs"))) throw new Error("/library/jobs/에는 사례·자료 탭을 두지 않아요.");
-if ((content("roadmap").match(/class="[^"]*\bstudy-path\b[^"]*"/g) ?? []).length !== 4 ||
-    !content("").includes('href="/cases/"')) {
-  throw new Error("상황별 학습 경로와 홈의 사례·자료 링크를 확인하세요.");
+if ((content("roadmap").match(/id="personas"[^>]*>(.*?)<\/div>/s)?.[1].match(/<button/g) ?? []).length !== 4 ||
+    !fs.readFileSync(path.join(OUT, "index.html"), "utf8").includes('href="/cases/"')) {
+  throw new Error("로드맵의 내 상황 고르기와 머리글의 사례·자료 링크를 확인하세요.");
 }
 if (!content("legal").includes('id="terms"')) throw new Error("Missing /legal/#terms");
 const links = Array.from(listing.matchAll(/href="\/(chapters|extras)\/([^"/]+)\/"/g), m => m[1] + "/" + m[2]);
@@ -137,7 +137,7 @@ for (const [route, slides] of slidesByRoute) {
   const deck = fs.readFileSync(path.join(OUT, "decks", dir, slides), "utf8");
   if (!deck.includes("const PDF_NAME=" + JSON.stringify(pdf))) throw new Error(route + " 플레이어 PDF 이름이 달라요.");
   const experiment = experiments[dir];
-  if (!experiment || !html.includes('id="interactive"') || !html.includes(`data-n="${experiment.page}"`)) {
+  if (!experiment || !html.includes('id="interactive"') || !html.includes(`href="#slide-${experiment.page}"`)) {
     throw new Error(route + " 실험 또는 연결된 슬라이드가 없어요.");
   }
   if (!html.includes("<article") || !html.includes("<iframe")) throw new Error(route + " 교안 또는 슬라이드가 없어요.");

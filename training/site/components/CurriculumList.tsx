@@ -12,7 +12,7 @@ import { DARK_LOGOS, LOGOS, logoSrc, type LogoKey } from "@/lib/logos";
 
 /** 처음 온 사람에게 권하는 순서(content/start-paths.json의 new) */
 export type PathStop = { dir: string; title: string; logo: LogoKey; stageNo: number };
-type Props = { areas: Area[]; extras: Extra[]; fresh: string[]; path: PathStop[]; projects: number };
+type Props = { areas: Area[]; extras: Extra[]; path: PathStop[]; projects: number };
 
 // 화면은 네 가지예요. 과목 고르기(all), 과목 하나(#stage-N), 번외 강의(#extras), 찾은 결과(results).
 // 강의 줄은 모두 HTML에 넣어 두고 지금 화면에 맞는 것만 보여요.
@@ -69,12 +69,15 @@ function CourseStrip({ areas, no }: { areas: Area[]; no: number }) {
   );
 }
 
-function Row({ c, fresh }: { c: Chapter; fresh: boolean }) {
+/** 강의 줄. 앞의 작은 그림은 scripts/lesson-thumbs.mjs가 한 파일에 모아 둬요. */
+function Row({ c }: { c: Chapter }) {
   return (
     <Link className="ch-row" data-track={c.trackKey} data-level={LEVELS[c.level]} href={`/chapters/${c.dir}/`}>
-      <span className="no">{c.seq}</span>
-      <b>{plainInline(c.title)}{fresh && <span className="badge ok">새 강의</span>}</b>
-      {c.keyword && <span className="kw">{c.keyword}</span>}
+      <svg className="ch-pic" width="72" height="48" viewBox="0 0 72 48" aria-hidden="true"><use href={`/img/lesson-thumbs.svg#${c.dir}`} /></svg>
+      <span className="ch-t">
+        <b>{plainInline(c.title).replace("미니 프로젝트: ", "").replace(/ \(__.*__\)$/, "")}</b>
+        {c.keyword && <span className="kw">{c.keyword}</span>}
+      </span>
       <span className="lv" data-lv={c.level}>{c.level}</span>
     </Link>
   );
@@ -82,14 +85,15 @@ function Row({ c, fresh }: { c: Chapter; fresh: boolean }) {
 
 /** 과목 옆 칸. 이 과목이 처음 순서에 있으면 그 순서를, 같은 분야에 과목이 더 있으면 그 과목들을 보여요. */
 function Beside({ s, area, path }: { s: Stage; area: Area; path: PathStop[] }) {
+  const here = path.find((p) => p.stageNo === s.no);
   return (
     <aside className="stage-side">
-      {path.some((p) => p.stageNo === s.no) && (
+      {here && (
         <nav className="side-card" aria-label="처음이라면 이 순서로">
           <b>처음이라면 이 순서로</b>
           <ol className="side-path">
             {path.map((p) => (
-              <li key={p.dir}><Link href={`/chapters/${p.dir}/`} className={p.stageNo === s.no ? "on" : undefined}><Mark k={p.logo} size={28} />{p.title}</Link></li>
+              <li key={p.dir}><Link href={`/chapters/${p.dir}/`} className={p === here ? "on" : undefined}><Mark k={p.logo} size={30} />{p.title}</Link></li>
             ))}
           </ol>
         </nav>
@@ -108,7 +112,7 @@ function Beside({ s, area, path }: { s: Stage; area: Area; path: PathStop[] }) {
   );
 }
 
-export default function CurriculumList({ areas, extras, fresh, path, projects }: Props) {
+export default function CurriculumList({ areas, extras, path, projects }: Props) {
   const { subject, level, search, on, apply, reset } = useLectureFilter();
   const [hash, setHash] = useHash();
   const input = useRef<HTMLInputElement>(null);
@@ -196,8 +200,8 @@ export default function CurriculumList({ areas, extras, fresh, path, projects }:
         <section className="catalog-after">
           <h2>과목이 끝나면</h2>
           <ul className="rows">
-            <li><Link className="row" href="/lectures/projects/"><span className="ib"><Flag aria-hidden /></span><span className="tx"><b>미니 프로젝트 {projects}개</b><span>배운 것을 한 번에 써 봐요</span></span><ChevronRight className="go" aria-hidden /></Link></li>
-            <li><a className="row" href="#extras"><span className="ib"><Plug aria-hidden /></span><span className="tx"><b>번외 강의 {extras.length}개</b><span>개발 환경 준비, React 원리처럼 곁들여 보는 강의예요</span></span><ChevronRight className="go" aria-hidden /></a></li>
+            <li><Link className="row" href="/lectures/projects/"><Flag className="lead" aria-hidden /><span className="tx"><b>미니 프로젝트 {projects}개</b><span>배운 것을 한 번에 써 봐요</span></span><ChevronRight className="go" aria-hidden /></Link></li>
+            <li><a className="row" href="#extras"><Plug className="lead" aria-hidden /><span className="tx"><b>번외 강의 {extras.length}개</b><span>개발 환경 준비, React 원리처럼 곁들여 보는 강의예요</span></span><ChevronRight className="go" aria-hidden /></a></li>
           </ul>
         </section>
       </div>
@@ -205,15 +209,14 @@ export default function CurriculumList({ areas, extras, fresh, path, projects }:
       <div className="catalog-results" id="lec-list">
         {areas.flatMap((a) => a.stages.map((s) => {
           const open = view.kind === "course" && view.no === s.no;
-          const after = stages[s.no];
           return (
             <section className="stage" data-stage={s.no} id={`stage-${s.no}`} key={s.no} hidden={!open && !found.get(s.no)}>
               <div className="stage-main">
                 <header className="stage-h">
-                  <Mark k={s.logo} size={results ? 26 : 48} />
+                  <Mark k={s.logo} size={results ? 26 : 56} />
                   <div>
                     <h2 className="stage-t" tabIndex={-1}>{results ? <a href={`#stage-${s.no}`}>{s.title}</a> : s.title}</h2>
-                    {!results && <p>{s.count}강, {s.summary}</p>}
+                    {!results && <p>{s.count}강, {s.line}</p>}
                   </div>
                 </header>
                 {s.groups.map((g) => {
@@ -221,24 +224,10 @@ export default function CurriculumList({ areas, extras, fresh, path, projects }:
                   return list.length > 0 && (
                     <div className="ch-group" id={`group-${g.from}`} key={g.from}>
                       {!results && s.groups.length > 1 && <h3>{g.title}</h3>}
-                      <ul>{list.map((c) => <li key={c.dir}><Row c={c} fresh={fresh.includes(c.dir)} /></li>)}</ul>
+                      <ul>{list.map((c) => <li key={c.dir}><Row c={c} /></li>)}</ul>
                     </div>
                   );
                 })}
-                {!results && s.project && (
-                  <div className="ch-group">
-                    <h3>과목이 끝나면</h3>
-                    <Link className="ch-row proj-row" href={`/lectures/projects/${s.project.dir}/`}>
-                      <Flag aria-hidden />
-                      <b>{s.project.title}</b>
-                      <span className="kw">{s.project.hours}시간</span>
-                      <span className="lv" data-lv={s.project.level}>{s.project.level}</span>
-                    </Link>
-                  </div>
-                )}
-                {open && (after
-                  ? <a className="stage-next" href={`#stage-${after.no}`}>다음 과목은 <b>{after.title}</b><ChevronRight aria-hidden /></a>
-                  : <Link className="stage-next" href="/ax/">다음은 <b>AX 엔지니어링</b><ChevronRight aria-hidden /></Link>)}
               </div>
               {open && <Beside s={s} area={a} path={path} />}
             </section>

@@ -28,7 +28,7 @@ type RawExtra = { dir: string; title: string; related: string[]; summary: string
 type RawUpdate = { dir: string; date: string; title: string; summary: string };
 // also: from~to 밖에 있지만 이 묶음에 들어가는 폴더 번호예요. 나중에 나뉜 강의를 앞 묶음에 넣을 때 써요
 type RawStage = { title: string; summary: string; groups: { title: string; from: string; to: string; also?: string[] }[] };
-type RawArea = { id: string; title: string; short?: string; tab?: { short: string; logo: string }; summary: string; courses: { stage: number; logo: string; short?: string }[] };
+type RawArea = { id: string; title: string; short?: string; tab?: { short: string; logo: string }; summary: string; courses: { stage: number; logo: string; short?: string; line?: string }[] };
 type RawProject = { dir: string; title: string; goal: string; level: LevelName; hours: number; review: { from: string; to: string }[] };
 type Raw = { pages: string; stages: RawStage[]; chapters: RawChapter[]; extras: RawExtra[]; projects?: RawProject[]; updates: RawUpdate[] };
 
@@ -70,6 +70,8 @@ export type Stage = {
   logo: LogoKey; areaId: string; areaTitle: string;
   /** 과목 띠와 첫 화면에 쓰는 짧은 이름 */
   short: string;
+  /** 과목 화면 제목 아래 한 줄 */
+  line: string;
   project: { dir: string; title: string; goal: string; level: LevelName; hours: number } | null;
 };
 /** 분야. 과목 여러 개를 묶어요(개발 도구, 프로그래밍, 데이터와 AI 같은). course-display.json의 areas에 적어요. */
@@ -168,6 +170,7 @@ export function load() {
       areaId: "",
       areaTitle: "",
       short: s.title,
+      line: s.summary,
       project: null,
     };
   });
@@ -176,7 +179,7 @@ export function load() {
   // 그래야 목록 순서와 강의 화면의 이전, 다음이 어긋나지 않아요. 새 분야(백엔드, RAG 등)는 순서에 맞는 자리에 넣어요.
   const seen: number[] = [];
   const areas: Area[] = (display.areas as RawArea[]).map((a) => {
-    const list = a.courses.map(({ stage, logo, short }) => {
+    const list = a.courses.map(({ stage, logo, short, line }) => {
       const s = stages[stage - 1];
       if (!s) throw new Error(`분야 ${a.id}: 없는 과목 ${stage}`);
       if (seen.includes(stage)) throw new Error(`과목 ${stage}(${s.title})이 분야 두 곳에 들어 있어요`);
@@ -184,6 +187,7 @@ export function load() {
       seen.push(stage);
       s.logo = logo as LogoKey;
       s.short = short ?? s.title;
+      s.line = line ?? s.summary;
       s.areaId = a.id;
       s.areaTitle = a.title;
       return s;

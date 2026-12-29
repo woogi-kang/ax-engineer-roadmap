@@ -8,7 +8,8 @@
         {
           "stage": 1,
           "logo": "git",
-          "short": "Git"
+          "short": "Git",
+          "line": "터미널에서 시작해 팀 저장소까지 다뤄요"
         }
       ]
     },
@@ -20,7 +21,8 @@
         {
           "stage": 2,
           "logo": "python",
-          "short": "파이썬"
+          "short": "파이썬",
+          "line": "마지막에 장바구니를 만들어요"
         }
       ]
     },
@@ -33,12 +35,14 @@
         {
           "stage": 3,
           "logo": "docker",
-          "short": "Docker"
+          "short": "Docker",
+          "line": "웹 서버와 데이터베이스를 켜고 지워 봐요"
         },
         {
           "stage": 4,
           "logo": "postgresql",
-          "short": "SQL"
+          "short": "SQL",
+          "line": "표를 설계하고 질문에 답해요"
         }
       ]
     },
@@ -51,12 +55,14 @@
         {
           "stage": 5,
           "logo": "pandas",
-          "short": "데이터 분석"
+          "short": "데이터 분석",
+          "line": "빈칸과 튀는 값을 다듬고 그래프로 봐요"
         },
         {
           "stage": 6,
           "logo": "sklearn",
-          "short": "머신러닝"
+          "short": "머신러닝",
+          "line": "모델을 학습하고 처음 보는 데이터로 채점해요"
         }
       ]
     },
@@ -68,22 +74,26 @@
         {
           "stage": 7,
           "logo": "html",
-          "short": "HTML·CSS"
+          "short": "HTML·CSS",
+          "line": "프로필 페이지를 만들고 휴대폰에도 맞춰요"
         },
         {
           "stage": 8,
           "logo": "js",
-          "short": "자바스크립트"
+          "short": "자바스크립트",
+          "line": "값과 조건부터 화면을 바꾸는 이벤트까지 해요"
         },
         {
           "stage": 9,
           "logo": "react",
-          "short": "React"
+          "short": "React",
+          "line": "컴포넌트를 나눠 카페 앱을 만들어요"
         },
         {
           "stage": 10,
           "logo": "nextjs",
-          "short": "Next.js"
+          "short": "Next.js",
+          "line": "카페 앱을 옮기고 주문까지 완성해요"
         }
       ]
     },
@@ -95,17 +105,20 @@
         {
           "stage": 11,
           "logo": "supabase",
-          "short": "Supabase"
+          "short": "Supabase",
+          "line": "로그인과 사진 올리기를 붙여요"
         },
         {
           "stage": 12,
           "logo": "firebase",
-          "short": "Firebase"
+          "short": "Firebase",
+          "line": "주문 현황을 실시간으로 받아요"
         },
         {
           "stage": 13,
           "logo": "fastapi",
-          "short": "FastAPI"
+          "short": "FastAPI",
+          "line": "카페 API 서버를 만들고 배포를 준비해요"
         }
       ]
     },
@@ -121,47 +134,56 @@
         {
           "stage": 14,
           "logo": "huggingface",
-          "short": "로컬 LLM"
+          "short": "로컬 LLM",
+          "line": "내 컴퓨터에 맞는 모델을 받아 써요"
         },
         {
           "stage": 15,
           "logo": "ollama",
-          "short": "LLM API"
+          "short": "LLM API",
+          "line": "작은 모델에 묻고 답을 평가해요"
         },
         {
           "stage": 16,
           "logo": "compare",
-          "short": "모델 고르기"
+          "short": "모델 고르기",
+          "line": "같은 문의로 재서 모델을 골라요"
         },
         {
           "stage": 17,
           "logo": "rag",
-          "short": "RAG"
+          "short": "RAG",
+          "line": "매뉴얼에서 찾아 출처를 달아 답해요"
         },
         {
           "stage": 18,
           "logo": "mcp",
-          "short": "MCP"
+          "short": "MCP",
+          "line": "모델이 함수를 부르고 MCP 서버를 만들어요"
         },
         {
           "stage": 19,
           "logo": "langchain",
-          "short": "LangChain"
+          "short": "LangChain",
+          "line": "분기와 사람 승인이 있는 흐름을 만들어요"
         },
         {
           "stage": 20,
           "logo": "claude",
-          "short": "하네스"
+          "short": "하네스",
+          "line": "규칙과 훅, 권한으로 에이전트를 묶어요"
         },
         {
           "stage": 21,
           "logo": "ops",
-          "short": "LLM 운영"
+          "short": "LLM 운영",
+          "line": "비용을 세고 추적하고 나눠 내보내요"
         },
         {
           "stage": 22,
           "logo": "agent",
-          "short": "에이전트 실무"
+          "short": "에이전트 실무",
+          "line": "맡을 일을 정하고 시연으로 확인받아요"
         }
       ]
     }

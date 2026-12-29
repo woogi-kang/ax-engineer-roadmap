@@ -1,6 +1,10 @@
 /* 미니 프로젝트 목록과 상세 화면. 색과 간격은 tokens.css의 값만 써요. */
-.pj-n { min-width: 70px; text-align: right; font-size: var(--fs-ui); color: var(--mute); font-variant-numeric: tabular-nums; }
-@media (max-width: 560px) { .pj-n { min-width: 0; } }
+.pj-lv, .pj-n { flex: none; width: 60px; text-align: right; }
+.pj-n { width: 70px; font-size: var(--fs-ui); font-weight: var(--fw-medium); line-height: 1.4; color: var(--mute); }
+@media (max-width: 640px) {
+  .pj-n { width: 52px; }
+  #proj-list :is(.pj-lv, .go) { display: none; }
+}
 .proj-soon { margin-top: var(--sp-4); color: var(--sub); font-size: var(--fs-ui); }
 
 /* 상세: 머리(설명 + 완성 그림), 본문과 오른쪽 진행 패널 */

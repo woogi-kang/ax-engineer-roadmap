@@ -37,12 +37,12 @@ export default function ProjectsPage() {
         {list.map((p) => (
           <li key={p.dir} data-f={p.level}>
             <Link className="row" href={`/lectures/projects/${p.dir}/`}>
-              <span className="ib"><Logo k={stages[p.stageNo - 1].logo} size={28} /></span>
+              <span className="ib"><Logo k={p.dir === "offline-inbox" ? "ollama" : stages[p.stageNo - 1].logo} size={28} /></span>
               <span className="tx">
                 <b>{p.title}</b>
                 <span>{goals[p.dir] ?? `${p.stageTitle} 복습`}</span>
               </span>
-              <span className="lv" data-lv={p.level}>{p.level}</span>
+              <span className="lv pj-lv" data-lv={p.level}>{p.level}</span>
               <span className="pj-n">{p.hours}시간</span>
               <ChevronRight className="go" aria-hidden />
             </Link>

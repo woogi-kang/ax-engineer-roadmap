@@ -183,7 +183,7 @@ async function walk(p, w, errs) {
   await p.click("#tab-slides");
   const sheet = p.frameLocator("#player iframe");
   const sections = await sheet.locator("section").count();
-  ok(w, "탭을 누르면 슬라이드 표시", await p.locator("#player").isVisible() && sections > 10 && sections === await p.locator(".slide-index [data-n]").count(), `${sections}장`);
+  ok(w, "탭을 누르면 슬라이드 표시", await p.locator("#player").isVisible() && sections > 10, `${sections}장`);
   ok(w, "플레이어: 덱 첫 화면에 옛 과정 이름이 없어요", !(await sheet.locator("body").innerText()).includes("K" + "ANT"));
   const checkPage = async (button, page, label) => {
     await button.click();
@@ -191,8 +191,9 @@ async function walk(p, w, errs) {
       page, { timeout: 5000 }).then(() => true, () => false);
     ok(w, label, opened, `${page}쪽`);
   };
-  await p.click(".slide-index summary");
-  await checkPage(p.locator('.slide-index [data-n="4"]'), "4", "슬라이드 목차에서 이동");
+  await checkPage(p.locator(".deck-toc [data-n]").nth(1), await p.locator(".deck-toc [data-n]").nth(1).getAttribute("data-n"), "슬라이드 목차에서 이동");
+  const beforeNext = Number(await p.locator(".deck-nav span").innerText().then((t) => t.split(" / ")[0]));
+  await checkPage(p.locator(".deck-nav .btn.pri"), String(beforeNext + 1), "다음 단추로 넘기기");
   // 탭을 누르면 그 내용만 보여요. 실습 칸과 확인 문제도 탭 안에 있어요.
   const shown = () => p.$$eval('[role="tabpanel"][id^="panel-"]', (xs) => xs.filter((x) => x.offsetParent).map((x) => x.id.slice(6)));
   const openTab = async (id) => {
@@ -206,8 +207,6 @@ async function walk(p, w, errs) {
     if ((await shown()).join() !== id || await p.getAttribute("#tab-" + id, "aria-selected") !== "true") wrongTab.push(id);
   }
   ok(w, "탭을 누르면 그 내용만 보임", tabs.join() === "lesson,slides,interactive,steps,practice,quiz,ref" && !wrongTab.length, `${tabs.length}개 ${wrongTab.join(", ")}`);
-  await p.click(".lesson-tab-all");
-  ok(w, "전체 펼치기", (await shown()).sort().join() === [...tabs].sort().join(), `${(await shown()).length}개`);
   await open(BASE + "/chapters/36-sql-basics/#quiz");
   ok(w, "주소로 확인 문제 탭 열기", (await shown()).join() === "quiz");
   await openTab("interactive");

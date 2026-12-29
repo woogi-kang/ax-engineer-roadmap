@@ -7,6 +7,9 @@ import { rehypeLesson } from "@/lib/lesson";
 import { lessonFiles, rehypeSlideLinks, renderReadme, zipName } from "@/lib/markdown";
 import { chapterTopics } from "@/lib/links";
 import { topicBySlug } from "@/lib/roadmap";
+import type { LogoKey } from "@/lib/logos";
+import { STAGE_IC } from "@/lib/site";
+import { Ic, Logo } from "./ui";
 import ChapterExperiment, { hasExperiment } from "./ChapterExperiment";
 import ChapterTabs, { type ChapterTab } from "./ChapterTabs";
 import DeckLayout from "./DeckLayout";
@@ -41,10 +44,11 @@ function Materials({ dir, files }: { dir: string; files: string[] }) {
   );
 }
 
-function Row({ href, kind, title }: { href: string; kind: string; title: string }) {
+function Row({ href, kind, title, mark }: { href: string; kind: string; title: string; mark: React.ReactNode }) {
   return (
     <li>
       <Link className="row" href={href}>
+        <span className="ib">{mark}</span>
         <span className="tx"><b>{title}</b><span>{kind}</span></span>
         <ChevronRight className="go" aria-hidden />
       </Link>
@@ -85,10 +89,13 @@ function splitLesson(html: string) {
 export default async function ChapterBody({
   chapter,
   related,
+  project,
   inset,
 }: {
   chapter: { dir: string; title: string; slides: string; no?: string };
   related?: ChapterRef[];
+  /** 과목을 마치고 하는 미니 프로젝트 */
+  project?: { dir: string; title: string; logo: LogoKey };
   /** 이 id의 제목 바로 뒤에 넣을 그림 */
   inset?: { after: string; node: React.ReactNode };
 }) {
@@ -99,7 +106,6 @@ export default async function ChapterBody({
   const { html } = await renderReadme(dir, { dropTitle: true, plugins: [rehypeSlideLinks, rehypeLesson] });
   const topics = no ? chapterTopics(no).map(topicBySlug) : [];
   const applied = projects.filter(project => project.basics.some(id => id === dir));
-  const withNotes = slides.filter((s) => s.note);
   const files = lessonFiles(dir);
   const practiceData = practiceOf(dir);
   const practiceCount = practiceData?.cells.filter((cell) => !cell.hidden).length ?? 0;
@@ -107,6 +113,7 @@ export default async function ChapterBody({
   const quizData = loadQuiz(dir);
   const quizCount = quizData?.parts.reduce((sum, part) => sum + part.questions.length, 0) ?? 0;
   const quiz = quizCount > 0;
+  const parts = chapterInfo(dir).parts;
   const interactive = hasExperiment(dir);
   const { intro, core, stepsHead, steps, ref } = splitLesson(html);
   const at = inset ? core.indexOf(`id="${inset.after}"`) : -1;
@@ -122,28 +129,10 @@ export default async function ChapterBody({
     ...(quiz ? [{ id: "quiz", label: "확인 문제", hash: "quiz", count: quizCount, matchHashes: ["quiz"] }] : []),
     ...(refFirst ? [{ id: "ref", label: "찾아보기", hash: refFirst, matchHashes: [refFirst, "명령어-요약", "단축키-요약", "문제-해결"] }] : []),
   ];
-  const notes = withNotes.length > 0 && (
-    <details className="notes">
-      <summary>
-        발표자 노트<small>{withNotes.length}장</small>
-      </summary>
-      <ol>
-        {withNotes.map((s) => (
-          <li key={s.n}>
-            <a className="s" aria-label={`슬라이드 ${s.n}쪽 보기`} href={`#slide-${s.n}`}>{s.n}</a>
-            <div>
-              <b>{s.title}</b>
-              <p>{s.note}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </details>
-  );
   return (
-    <DeckLayout key={dir} title={title} slides={slides.map(({n, title}) => ({n, title}))}
+    <DeckLayout key={dir} title={title} slides={slides.map(({ n, title, note }) => ({ n, title, note }))} parts={parts}
       src={deckUrl(chapter.dir, file, extra)} pdf={pdfUrl(chapter.dir, file, extra)}
-      tabs={<ChapterTabs tabs={tabs} />} notes={notes}>
+      tabs={<ChapterTabs tabs={tabs} />}>
       <div id="panel-lesson" role="tabpanel" aria-labelledby="tab-lesson">
         <article id="lesson" aria-label="강의" className="lesson">
           {intro && (
@@ -162,6 +151,18 @@ export default async function ChapterBody({
             <div id="overview" className="prose" dangerouslySetInnerHTML={{ __html: core }} />
           )}
         </article>
+        {(!!related?.length || topics.length > 0 || applied.length > 0 || project) && (
+          <nav className="sec lesson-related" aria-labelledby="related-h">
+            <h2 id="related-h">이어서 볼 것</h2>
+            <ul className="rows">
+              {related?.map((r) => <Row key={r.dir} href={`/chapters/${r.dir}/`} kind={r.label} title={r.title} mark={<Ic n="book-open" />} />)}
+              {dir === "extras/agent-harness" && <Row href="/tips/#harness" kind="실전 심화" title="네 편을 차례로 보기" mark={<Ic n="hand" />} />}
+              {applied.map((p) => <Row key={p.slug} href={`/ax/projects/${p.slug}/`} kind="AX 실무 과제" title={p.title} mark={<Ic n="briefcase" />} />)}
+              {project && <Row href={`/lectures/projects/${project.dir}/`} kind="미니 프로젝트" title={project.title} mark={<Logo k={project.logo} size={28} />} />}
+              {topics.map((t) => <Row key={t.slug} href={`/roadmap/${t.slug}/`} kind={`로드맵 ${t.stage}단계`} title={t.t.replace(/^P\d · /, "")} mark={<Ic n={STAGE_IC[t.stage]} />} />)}
+            </ul>
+          </nav>
+        )}
       </div>
       {interactive && <div id="panel-interactive" role="tabpanel" aria-labelledby="tab-interactive" hidden><ChapterExperiment dir={dir} /></div>}
       {(hasSteps || !!files.length) && (
@@ -174,7 +175,7 @@ export default async function ChapterBody({
         </div>
       )}
       {practice && <div id="panel-practice" role="tabpanel" aria-labelledby="tab-practice" hidden><ChapterPractice dir={dir} no={no} /></div>}
-      {quiz && <div id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden><ChapterQuiz dir={dir} no={no} parts={chapterInfo(dir).parts} /></div>}
+      {quiz && <div id="panel-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden><ChapterQuiz dir={dir} no={no} parts={parts} /></div>}
       {ref && (
         <div id="panel-ref" role="tabpanel" aria-labelledby="tab-ref" hidden>
           <section aria-label="찾아보기" className="lesson lesson-ref">
@@ -183,17 +184,6 @@ export default async function ChapterBody({
         </div>
       )}
       <LessonTools />
-      {(!!related?.length || topics.length > 0 || applied.length > 0) && (
-        <nav className="sec lesson-related" aria-labelledby="related-h">
-          <h2 id="related-h">이어서 볼 것</h2>
-          <ul className="rows">
-            {related?.map(r => <Row key={r.dir} href={`/chapters/${r.dir}/`} kind="관련 강의" title={`${r.label} · ${r.title}`} />)}
-            {dir === "extras/agent-harness" && <Row href="/tips/#harness" kind="실전 심화" title="에이전트 심화" />}
-            {topics.map(t => <Row key={t.slug} href={`/roadmap/${t.slug}/`} kind={`로드맵 ${t.stage}단계`} title={t.t} />)}
-            {applied.map(p => <Row key={p.slug} href={`/ax/projects/${p.slug}/`} kind="AX 실습" title={p.title} />)}
-          </ul>
-        </nav>
-      )}
     </DeckLayout>
   );
 }

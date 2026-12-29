@@ -1,6 +1,6 @@
 // 챕터마다 다루는 도구의 로고를 정해요. 브라우저 쪽 컴포넌트도 쓰니 node 모듈을 쓰지 않아요.
 // assets/logos/ 원본은 devicon(MIT), uv는 Simple Icons(CC0), 데이터베이스와 로고가 없는 과목(compare, rag, ops, agent)의 그림은 Lucide(ISC)예요.
-// scripts/copy-assets.mjs에서 HTML5, React, Next.js, FastAPI, Ollama, MCP, LangChain 로고도 Simple Icons로 만들어요.
+// scripts/copy-assets.mjs에서 Ollama, MCP, LangChain 로고도 Simple Icons로 만들어요.
 // 도구를 가리키는 데만 쓰고 모양과 색을 바꾸지 않아요(이용 안내에 적어 둬요).
 
 import type { TrackName } from "./meta";
@@ -30,7 +30,7 @@ export const LOGOS = {
   ts: { title: "TypeScript", file: "typescript" },
   tailwind: { title: "Tailwind CSS", file: "tailwindcss" },
   react: { title: "React", file: "react" },
-  nextjs: { title: "Next.js", file: "nextdotjs" },
+  nextjs: { title: "Next.js", file: "nextjs" },
   supabase: { title: "Supabase", file: "supabase" },
   firebase: { title: "Firebase", file: "firebase" },
   fastapi: { title: "FastAPI", file: "fastapi" },
@@ -48,7 +48,7 @@ export type LogoKey = keyof typeof LOGOS;
 export const logoSrc = (k: LogoKey) => `/img/logos/${LOGOS[k].file}.svg`;
 
 /** 어두운 화면에서 바탕과 대비가 낮아 밝은 바탕을 까는 로고(짙은 남색, 짙은 파랑, 검정, 가는 글자) */
-export const DARK_LOGOS: LogoKey[] = ["nextjs", "github", "terminal", "mysql", "postgresql", "pandas", "nginx", "ollama", "mcp"];
+export const DARK_LOGOS: LogoKey[] = ["nextjs", "github", "terminal", "uv", "mysql", "pandas", "nginx", "ollama", "mcp"];
 
 const BY_CHAPTER: Record<string, LogoKey> = {
   "01": "terminal",

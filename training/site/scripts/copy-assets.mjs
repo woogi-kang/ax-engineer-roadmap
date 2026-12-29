@@ -1,7 +1,8 @@
 // 배포본에는 슬라이드 HTML과 정적 자료를 넣어요. PDF는 개발 서버에서만 복사해요.
 import fs from "node:fs";
 import path from "node:path";
-import { siHtml5, siReact, siNextdotjs, siFastapi, siOllama, siModelcontextprotocol, siLangchain } from "simple-icons";
+import { siOllama, siModelcontextprotocol, siLangchain } from "simple-icons";
+import { lessonThumbs } from "./lesson-thumbs.mjs";
 import { folderZip, linkedFolders, zipPath } from "./folder-zip.mjs";
 
 const SITE = path.resolve(import.meta.dirname, "..");
@@ -128,6 +129,8 @@ function copyTree(from, to, skip = () => false) {
   }
 }
 copyTree(path.join(SITE, "assets"), path.join(PUB, "img"));
+await lessonThumbs(cur.chapters.map((c) => c.dir), path.join(PUB, "img", "lesson-thumbs.svg"));
+files++;
 // 실행 가능한 업무 사례의 결과 대시보드 그림을 정적 파일로 복사해요(HTML에 base64로 넣지 않아요).
 const RM = process.env.ROADMAP_DIR ? path.resolve(process.env.ROADMAP_DIR) : path.resolve(ROOT, "..");
 const caseDir = path.join(RM, "case-studies");
@@ -138,10 +141,17 @@ if (fs.existsSync(caseDir)) {
     if (fs.existsSync(png)) copy(png, path.join(PUB, "img", "cases", `${entry.name}-dashboard.png`));
   }
 }
-// 웹, React, AI 과목도 같은 크기의 컬러 로고로 표시해요.
-for (const { slug, hex, path: shape } of [siHtml5, siReact, siNextdotjs, siFastapi, siOllama, siModelcontextprotocol, siLangchain]) {
+// Next.js와 AI 도구도 같은 크기의 컬러 로고로 표시해요.
+for (const { slug, hex, path: shape } of [siOllama, siModelcontextprotocol, siLangchain]) {
   fs.writeFileSync(path.join(PUB, "img", "logos", slug + ".svg"),
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#${hex}" d="${shape}"/></svg>\n`);
+  files++;
+}
+// 선으로 그린 과목 그림은 어두운 화면에서 밝은 강조색으로 바꿔 보여 줘요.
+for (const name of ["compare", "rag", "ops", "agent"]) {
+  const svg = fs.readFileSync(path.join(SITE, "assets", "logos", name + ".svg"), "utf8");
+  if (!svg.includes("#1D4FD7")) throw new Error(name + ".svg의 선 색이 달라요.");
+  fs.writeFileSync(path.join(PUB, "img", "logos", name + "-dark.svg"), svg.replaceAll("#1D4FD7", "#A3C0FF"));
   files++;
 }
 // 새 챕터인데 표지가 없으면 알려 줘요(node scripts/shoot-covers.mjs 폴더)

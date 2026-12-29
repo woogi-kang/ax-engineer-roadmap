@@ -46,7 +46,7 @@ export default function MobileMenu() {
             ))}
           </ul>
         </nav>
-        <ThemeToggle />
+        <ThemeToggle knob />
       </dialog>
     </>
   );

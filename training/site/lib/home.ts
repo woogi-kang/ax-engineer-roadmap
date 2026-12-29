@@ -38,7 +38,7 @@ export function homeNews(limit = 3): HomeNews[] {
     // 폴더 이름에 도구 이름이 있으면 그 로고를 써요(2026-12-15-nextjs-track)
     const words = u.dir.split("-").slice(3);
     const logo = words.includes("llm") ? "ollama" : words.find((w) => w in LOGOS);
-    return { href: `/updates/${u.dir}/`, date: u.date, title: u.title.replace(/가 올라왔어요$|이 올라왔어요$/, ""), logo: (logo as LogoKey) ?? null };
+    return { href: `/updates/${u.dir}/`, date: u.date, title: u.title.replace(/가 올라왔어요$|이 올라왔어요$/, "").replace(/강의 (\d+)개$/, (_, n: string) => `강의 ${COUNT[Number(n)] ?? n} 편`), logo: (logo as LogoKey) ?? null };
   });
   const added = stages.flatMap((s) => {
     const days = new Map<string, number>();

@@ -1,42 +1,53 @@
-/* 용어 사전(/glossary/). 폭은 .main이 정해요. */
-.gl-tools { position: sticky; top: var(--top-h); z-index: 5; padding-block: var(--sp-3); margin-bottom: 0; background: var(--bg); }
-.gl-tools .search-in { flex: 1 1 100%; max-width: var(--w-narrow); height: 52px; }
-.gl-tools .search-in input::-webkit-search-cancel-button { display: none; }
-.gl-tools .clear { display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--r-s); background: none; color: var(--mute); cursor: pointer; flex: none; }
-.gl-tools .clear:hover { color: var(--ink); background: var(--hover); }
-.gl-tools .count { font-variant-numeric: tabular-nums; }
+/* 용어 사전(/glossary/): 왼쪽은 묶음별 용어, 오른쪽은 고른 용어의 그림이나 질문과 이어서 볼 곳 */
+.gl { display: grid; grid-template-columns: 760px minmax(0, 1fr); gap: 72px; align-items: start; }
+.gl .search-in { margin-bottom: 12px; }
+.gl .search-in input::-webkit-search-cancel-button { display: none; }
+.gl .clear { display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--r-s); background: none; color: var(--mute); cursor: pointer; flex: none; }
+.gl .clear:hover { color: var(--ink); background: var(--hover); }
+.gl .fchips { margin: 0 0 8px; }
+.gl-none:not(:empty) { margin-top: var(--sp-6); color: var(--sub); }
+#glo { display: flow-root; }
+#glo h2 { margin: 32px 0 4px; }
 
-/* 용어 목록: 왼쪽에 용어, 오른쪽에 뜻과 이어서 볼 곳. 용어는 굵은 글(dt)이에요 */
-.gl-list { margin: 0; max-width: var(--w-narrow); }
-.gl-item { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 2px var(--sp-6); padding-block: 14px; scroll-margin-top: 140px; }
+.gl-list { margin: 0; }
 .gl-list > :not([hidden]) ~ :not([hidden]) { border-top: 1px solid var(--line); }
-.gl-item dt { grid-column: 1; grid-row: 1 / span 3; font-size: var(--fs-lede); font-weight: var(--fw-bold); line-height: var(--lh-body); }
-.gl-item dd { grid-column: 2; margin: 0; }
-.gl-item:target dt { color: var(--ac); }
+.gl-item { position: relative; display: flex; gap: var(--sp-6); padding: 14px 0; line-height: 1.6; scroll-margin-top: 140px; }
+.gl-item dt { flex: none; width: 200px; line-height: 1.5; }
+.gl-item dt button { padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: var(--fs-lede); font-weight: var(--fw-bold); text-align: left; cursor: pointer; }
+/* 줄 어디를 눌러도 용어가 골라져요 */
+.gl-item dt button::after { content: ""; position: absolute; inset: 0; }
+.gl-item:hover dt button, .gl-item:target dt button { color: var(--ac); }
+.gl-item dd { flex: 1; min-width: 0; margin: 0; }
 .gl-mean { font-size: var(--fs-lede); color: var(--sub); }
-.gl-ask { font-size: var(--fs-ui); color: var(--mute); }
-.gl-links { display: flex; flex-wrap: wrap; gap: 0 var(--sp-4); }
-.gl-topic { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 32px; font-size: var(--fs-ui); font-weight: var(--fw-medium); color: var(--ac); }
-.gl-topic span { flex: none; color: var(--mute); font-size: var(--fs-sm); font-weight: var(--fw-regular); }
-.gl-topic:hover { text-decoration: underline; }
+.gl-item .gl-more { display: none; }
 
-/* 로드맵 코드 */
-.gl-codes .row .no { min-width: 6ch; }
-.gl-note { margin-top: var(--sp-3); font-size: var(--fs-ui); color: var(--sub); max-width: var(--w-text); }
-.gl-src { margin-top: var(--sp-8); }
-.gl-src a { text-decoration: underline; }
+.gl-card { margin-top: 168px; padding: var(--sp-6); border: 1px solid var(--line); border-radius: var(--r-xl); }
+.gl-card h2 { font-size: var(--fs-h3); line-height: 1.5; letter-spacing: normal; }
+.gl-card > p:not(.gl-ask) { margin: 2px 0 14px; color: var(--sub); line-height: 1.6; }
+.gl-ask { color: var(--sub); line-height: 1.6; }
+.gl-ask span { display: block; font-size: var(--fs-ui); font-weight: var(--fw-semibold); color: var(--ink); }
+.gl-links { margin-top: 6px; }
+.gl-links .row { padding: 10px 0; }
+.gl-links li:last-child .row { padding-bottom: 0; }
+.gl-links .row .tx b { font-size: var(--fs-body); }
+.gl-pic { display: block; width: 286px; max-width: 100%; height: auto; }
+.gl-pic rect { fill: var(--bg); stroke: var(--mute); stroke-width: 1.8; }
+.gl-pic rect.b { fill: var(--ac-s); stroke: var(--pri); }
+.gl-pic path { fill: none; stroke: var(--mute); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.gl-pic text { fill: var(--ink); font-size: var(--fs-ui); font-weight: var(--fw-semibold); text-anchor: middle; }
+.gl-pic text.on { fill: var(--ac); font-size: var(--fs-sm); }
 
-@media (max-width: 760px) {
-  .gl-item { grid-template-columns: minmax(0, 1fr); }
-  .gl-item dt { grid-row: auto; }
-  .gl-item dd { grid-column: 1; }
-  .gl-tools { position: static; }
+@media (max-width: 1200px) { .gl { grid-template-columns: minmax(0, 1fr) 336px; gap: var(--sp-10); } }
+@media (max-width: 1000px) {
+  .gl { grid-template-columns: minmax(0, 1fr); }
+  .gl-card { display: none; }
+  .gl-item { flex-wrap: wrap; }
+  .gl-item .gl-more { display: block; position: relative; flex: 1 0 100%; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-l); background: var(--surface-subtle); }
 }
-@media (max-height: 500px) {
-  .gl-tools { position: static; }
-  .gl-item { scroll-margin-top: 0; }
+@media (max-width: 640px) {
+  .gl-item { display: block; padding: 12px 0; scroll-margin-top: 0; }
+  .gl-item dt { width: auto; }
+  .gl-item dt button { font-size: var(--fs-title); }
+  .gl-mean { font-size: 1rem; }
+  .gl-item .gl-more { margin-top: var(--sp-3); }
 }
-
-.gl-q { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; font-size: var(--fs-ui); cursor: pointer; }
-.gl-q input { width: 18px; height: 18px; accent-color: var(--ac); }
-.glossary-guide:not(:has(.gl-q input:checked)) .gl-ask { display: none; }

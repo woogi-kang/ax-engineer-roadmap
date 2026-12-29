@@ -18,13 +18,13 @@ export const metadata: Metadata = pageMeta({
   keywords: CORE_KEYWORDS,
 });
 
-/** 실무 과제의 짧은 이름과 세 단계. 마지막 단계가 만들어지는 결과예요. */
-const FLOWS: Record<(typeof projects)[number]["slug"], { name: string; steps: [string, string][] }> = {
-  report: { name: "사내 보고서 자동화", steps: [["table-2", "주문 내역"], ["funnel", "취소와 중복 거르기"], ["file-text", "일일 보고서"]] },
-  support: { name: "고객 문의 처리", steps: [["messages-square", "반품 문의 20건"], ["git-fork", "자동 답변 범위 정하기"], ["reply", "답변 또는 담당자"]] },
-  intranet: { name: "사내 지식 검색", steps: [["search", "직원의 질문"], ["shield-check", "권한과 날짜 확인"], ["book-open", "근거가 있는 답"]] },
-  tools: { name: "도구 호출 멈추기", steps: [["repeat", "반복되는 호출"], ["coins", "예산과 허용 목록"], ["hand", "사람에게 인계"]] },
-  approval: { name: "승인과 재시도", steps: [["clipboard-check", "승인받은 요청"], ["file-search", "바뀐 내용 확인"], ["file-check-corner", "안전한 접수"]] },
+/** 실무 과제의 짧은 이름과 세 단계. 마지막 단계가 만들어지는 결과예요. 휴대폰에서는 그림 하나와 결과만 보여요. */
+const FLOWS: Record<(typeof projects)[number]["slug"], { name: string; icon: string; steps: [string, string][] }> = {
+  report: { name: "사내 보고서 자동화", icon: "file-text", steps: [["table-2", "주문 내역"], ["funnel", "취소와 중복 거르기"], ["file-text", "일일 보고서"]] },
+  support: { name: "고객 문의 처리", icon: "messages-square", steps: [["messages-square", "반품 문의 20건"], ["git-fork", "자동 답변 범위 정하기"], ["reply", "답변 또는 담당자"]] },
+  intranet: { name: "사내 지식 검색", icon: "search", steps: [["search", "직원의 질문"], ["shield-check", "권한과 날짜 확인"], ["book-open", "근거가 있는 답"]] },
+  tools: { name: "도구 호출 멈추기", icon: "hand", steps: [["repeat", "반복되는 호출"], ["coins", "예산과 허용 목록"], ["hand", "사람에게 인계"]] },
+  approval: { name: "승인과 재시도", icon: "file-check-corner", steps: [["clipboard-check", "승인받은 요청"], ["file-search", "바뀐 내용 확인"], ["file-check-corner", "안전한 접수"]] },
 };
 
 export default function Home() {
@@ -33,19 +33,21 @@ export default function Home() {
   const caseTotal = counts.cases + counts.public + counts.failures;
   const latest = homeNews();
 
+  // 배우는 순서에서는 과목 이름 대신 도구 이름을 써요
+  const tool: Record<string, string> = { pandas: "pandas", sklearn: "scikit-learn", html: "HTML, CSS", ollama: "Ollama", claude: "Claude Code" };
   const stops: RouteStop[] = [
     ...areas.map((a, i) => ({
       href: `/lectures/#stage-${a.stages[0].no}`,
       name: a.short,
       count: `${a.count}강`,
       pin: i === 0 ? "처음이면 여기" : undefined,
-      // 과목이 많은 분야는 도구 로고가 있는 과목만 보여요
-      items: a.stages.filter((s) => !a.tab || !["compare", "rag", "ops", "agent"].includes(s.logo)).map((s) => ({ href: `/lectures/#stage-${s.no}`, name: s.short, logo: s.logo })),
+      // 과목이 많은 분야는 이름난 도구만 보여요
+      items: a.stages.filter((s) => !a.tab || ["ollama", "mcp", "langchain", "claude"].includes(s.logo)).map((s) => ({ href: `/lectures/#stage-${s.no}`, name: tool[s.logo] ?? s.short, logo: s.logo })),
     })),
     {
       href: "/ax/",
       name: "AX 실무",
-      count: `${lessons.length}강`,
+      count: `과제 ${projects.length}개`,
       pin: "업무를 알면 여기",
       items: [
         { href: "/ax/projects/report/", name: "보고서", icon: "file-text" },
@@ -74,11 +76,11 @@ export default function Home() {
 
       <header className="home-head">
         <div>
-          <h1>업무에 AI를 붙이는 엔지니어가 되는 길</h1>
+          <h1>업무에 AI를 붙이는<br />엔지니어가 되는 길</h1>
           <p className="lede">무료 강의로 배우고, 브라우저에서 바로 실행해요.</p>
           <p className="home-go">
-            <Link className="btn pri" href="/start/">시작점 찾기</Link>
-            <Link className="btn" href="/chapters/12-python-basics/">파이썬 첫 강의</Link>
+            <Link className="btn big pri" href="/start/">시작점 찾기</Link>
+            <Link className="btn big" href="/chapters/12-python-basics/">파이썬 첫 강의</Link>
           </p>
         </div>
         <CodeTrace />
@@ -89,15 +91,22 @@ export default function Home() {
         <LearnRoute stops={stops} className="home-paths" />
       </section>
 
-      <section className="home-sec">
-        <SecHead title="회사 일로 해 보는 과제" right={<Link href="/cases/">다른 회사 사례 <ChevronRight aria-hidden="true" /></Link>} />
+      <section className="home-sec home-work">
+        <SecHead title="회사 일로 해 보는 과제" />
         <ul className="rows">
           {projects.map((p) => (
             <li key={p.slug}>
               <Link className="home-task" href={`/ax/projects/${p.slug}/`}>
-                <b>{FLOWS[p.slug].name}</b>
+                <span className="ib"><Ic n={FLOWS[p.slug].icon} /></span>
+                <b>{FLOWS[p.slug].name}<small>{FLOWS[p.slug].steps[2][1]}</small></b>
                 <span className="home-flow">
-                  {FLOWS[p.slug].steps.map(([icon, label]) => <span key={label}><Ic n={icon} />{label}</span>)}
+                  {FLOWS[p.slug].steps.map(([icon, label], i) => (
+                    <span key={label}>
+                      <Ic n={icon} />
+                      {label}
+                      {i < 2 && <svg className="home-arr" width="28" height="12" viewBox="0 0 28 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M1 6h24M20 1l5 5l-5 5" /></svg>}
+                    </span>
+                  ))}
                 </span>
                 <ChevronRight className="go" aria-hidden="true" />
               </Link>
@@ -107,12 +116,12 @@ export default function Home() {
       </section>
 
       <section className="home-sec" id="news">
-        <SecHead title="소식" right={<Link href="/updates/">모두 보기 <ChevronRight aria-hidden="true" /></Link>} />
+        <SecHead title="소식" />
         <ul className="rows">
           {latest.map((n) => (
             <li key={n.href}>
               <Link className="home-news" href={n.href}>
-                {n.logo ? <Logo k={n.logo} size={26} /> : <Ic n="megaphone" />}
+                {n.logo ? <Logo k={n.logo} size={28} /> : <Ic n="megaphone" />}
                 <b>{n.title}</b>
                 <time dateTime={n.date}>{n.date.slice(5).replace("-", ".")}</time>
                 <ChevronRight className="go" aria-hidden="true" />
