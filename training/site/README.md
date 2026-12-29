@@ -99,6 +99,15 @@ npm run qa:click # 찾기, 거르기, 플레이어, 탭, 실습 칸, 확인 문�
 - `components/ChapterBody.tsx`는 교안을 먼저 보여 주고 슬라이드, 직접 해 보기, 실습, 확인 문제는 탭으로 나눠요. 바로 쳐 보기와 확인 문제 탭은 데이터가 있는 강의에만 나와요.
 - 올리기 전에 `npm run build`와 `npm run qa`가 문제 0건으로 끝나는지 보고, 고친 화면은 1440과 390 폭 스크린샷을 직접 열어 봐요(밝은 화면, 어두운 화면 모두).
 
+## 검색 결과에 보이는 값
+
+- 새 화면은 `lib/seo.ts`의 `pageMeta`로 제목, 설명, 대표 주소를 적어요. `metadata`에 `alternates`를 따로 적으면 RSS 연결이 빠져요.
+- 제목은 그 화면만의 말을 앞에 둬요. 길면 `fitTitle`이 사이트 이름부터 빼요. 강의 제목 앞의 과목 이름은 `lib/seo-text.ts`의 `lessonSubject`가 정해요.
+- 수정일은 `lib/lastmod.ts`가 Git 기록에서 읽어요. 얕게 받은 레포에서는 비워 두니 손으로 채우지 않아요.
+- 도입 시뮬레이션(`/ax/sim/`)은 학습자가 써 보기 전이라 noindex예요. 공개할 때 `scripts/check-seo.mjs`의 `SIMS`에서도 빼요.
+- 소유 확인 값은 배포 환경 변수 `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `NEXT_PUBLIC_NAVER_SITE_VERIFICATION`, `NEXT_PUBLIC_BING_SITE_VERIFICATION`에 넣어요.
+- `scripts/check-seo.mjs`가 빌드 뒤에 제목과 설명의 중복, RSS 연결, 빵 부스러기, 날짜를 화면마다 확인해요.
+
 ## 확인 문제
 
 챕터 화면의 "확인 문제"는 챕터 폴더의 `quiz.json`에서 와요(`components/quiz/`). 파트마다 2~3문제를 두고, 틀리면 "다시 보기" 버튼이 슬라이드 탭을 그 내용이 있는 쪽으로 열어요(`deck-go`). 고른 답은 화면에만 있고 저장하지 않아요.

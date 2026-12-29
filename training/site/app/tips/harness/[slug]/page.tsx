@@ -12,6 +12,8 @@ import { advanced, axNumber, lessons } from "@/lib/ax";
 import { rehypeLesson } from "@/lib/lesson";
 import { renderMarkdown } from "@/lib/markdown";
 import { articleJsonLd, breadcrumbJsonLd, pageMeta } from "@/lib/seo";
+import { joinDescription } from "@/lib/seo-text";
+import { changedOn } from "@/lib/lastmod";
 import "@/components/lesson.css";
 import "../../tips.css";
 
@@ -23,8 +25,9 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
   const {slug, title, summary} = find((await params).slug);
   return pageMeta({
     path: `/tips/harness/${slug}/`,
-    title: `${title} · 에이전트 심화`,
-    description: summary,
+    title: `${title} · AI 에이전트 하네스`,
+    description: joinDescription([summary, "쇼핑몰 반품 안내 업무로 배우는 AI 에이전트 하네스 심화 강의예요."]),
+    modifiedTime: changedOn(`training/site/content/harness/${slug}.md`),
     type: "article",
     section: "에이전트 심화",
     keywords: [title, "AI 에이전트 하네스", "에이전트 운영", "AX 심화"],
@@ -61,6 +64,7 @@ export default async function Deep({params}: Props) {
             headline: lesson.title,
             description: lesson.summary,
             path: `/tips/harness/${lesson.slug}/`,
+            dateModified: changedOn(`training/site/content/harness/${lesson.slug}.md`),
             section: "에이전트 심화",
             keywords: [lesson.title, "AI 에이전트", "하네스", "AX 엔지니어링"],
           }),

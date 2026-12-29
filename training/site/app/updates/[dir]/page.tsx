@@ -5,6 +5,7 @@ import JsonLd from "@/components/JsonLd";
 import { load } from "@/lib/content";
 import { renderReadme } from "@/lib/markdown";
 import { articleJsonLd, breadcrumbJsonLd, pageMeta } from "@/lib/seo";
+import { fitTitle } from "@/lib/seo-text";
 
 type Params = { params: Promise<{ dir: string }> };
 const get = (dir: string) => {
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const u = get((await params).dir);
   return pageMeta({
     path: `/updates/${u.dir}/`,
-    title: `${u.title} · 소식`,
+    title: fitTitle([`${u.title} · 소식`, u.title]),
     description: u.summary,
     type: "article",
     publishedTime: u.date,

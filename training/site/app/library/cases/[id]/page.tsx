@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     : undefined;
   return pageMeta({
     path: `/library/cases/${id}/`,
-    title: `${c?.t ?? ""} · 업무 사례`,
+    title: `${c?.t ?? ""} · AX 업무 설계 사례`,
     description: desc,
     type: "article",
     modifiedTime: meta?.verified_at,

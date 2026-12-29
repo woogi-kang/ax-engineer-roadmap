@@ -13,7 +13,7 @@ const DESC = "업무 발굴 카드, 유스케이스 스코어카드, 실행 계�
 
 export const metadata: Metadata = pageMeta({
   path: "/library/templates/",
-  title: "실무 템플릿",
+  title: "AX 실무 템플릿 · AI 프로젝트 마크다운 양식",
   description: DESC,
   keywords: ["AX 실무 템플릿", "AI 프로젝트 양식", "유스케이스 스코어카드", "실행 계약서", "실험 카드"],
 });

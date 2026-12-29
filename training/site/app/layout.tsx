@@ -15,7 +15,7 @@ import SearchDialog from "@/components/SearchDialog";
 import Footer from "@/components/Footer";
 import JsonLd from "@/components/JsonLd";
 import { COPYRIGHT, NAME } from "@/lib/site";
-import { CORE_KEYWORDS, DEFAULT_DESCRIPTION, DEFAULT_OG_IMAGE, SITE_ALT_NAME, SITE_URL, absUrl, siteGraphJsonLd } from "@/lib/seo";
+import { CORE_KEYWORDS, DEFAULT_DESCRIPTION, DEFAULT_OG_IMAGE, FEED_TYPES, HOME_TITLE, SITE_URL, absUrl, siteGraphJsonLd } from "@/lib/seo";
 
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 const naverVerification = process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION;
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   applicationName: NAME,
   manifest: "/site.webmanifest",
   icons: { icon: [{ url: "/favicon.ico" }, { url: "/favicon.svg", type: "image/svg+xml" }], apple: "/apple-touch-icon.png" },
-  title: { default: `${NAME} · AI/AX 엔지니어 무료 로드맵`, template: `%s · ${NAME}` },
+  title: { default: HOME_TITLE, template: `%s · ${NAME}` },
   description: DEFAULT_DESCRIPTION,
   keywords: CORE_KEYWORDS,
   authors: [{ name: COPYRIGHT, url: SITE_URL }],
@@ -40,23 +40,19 @@ export const metadata: Metadata = {
   publisher: COPYRIGHT,
   category: "technology",
   formatDetection: { telephone: false, email: false, address: false },
-  alternates: {
-    types: {
-      "application/rss+xml": [{ url: "/feed.xml", title: `${NAME} 새 소식 RSS` }],
-    },
-  },
+  alternates: { types: FEED_TYPES },
   openGraph: {
     type: "website",
     locale: "ko_KR",
     url: `${SITE_URL}/`,
     siteName: NAME,
-    title: `${NAME} · AI/AX 엔지니어 무료 로드맵`,
+    title: HOME_TITLE,
     description: DEFAULT_DESCRIPTION,
     images: [{ url: absUrl(DEFAULT_OG_IMAGE), width: 1200, height: 630, alt: NAME }],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${NAME} · AI/AX 엔지니어 무료 로드맵`,
+    title: HOME_TITLE,
     description: DEFAULT_DESCRIPTION,
     images: [absUrl(DEFAULT_OG_IMAGE)],
   },

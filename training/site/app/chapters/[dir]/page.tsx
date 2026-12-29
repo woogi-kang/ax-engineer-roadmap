@@ -10,29 +10,33 @@ import ChapterBody from "@/components/ChapterBody";
 import JsonLd from "@/components/JsonLd";
 import TechnologyMark from "@/components/TechnologyMark";
 import { breadcrumbJsonLd, learningResourceJsonLd, pageMeta } from "@/lib/seo";
+import { fitTitle, joinDescription, lessonName, lessonSubject } from "@/lib/seo-text";
+import { changedOn, latest } from "@/lib/lastmod";
 
 type Params = { params: Promise<{ dir: string }> };
 export const dynamicParams = false;
+const changed = (c: { dir: string; added: string | null }) => latest(c.added, changedOn(`training/${c.dir}/README.md`, `training/${c.dir}/quiz.json`));
 export function generateStaticParams() {
   return load().chapters.map((c) => ({ dir: c.dir }));
 }
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const c = getChapter((await params).dir);
   const desc = plainInline(c.goal);
-  const subjectLabel = c.stageTitle === "SQL" || c.dir.includes("-sql-") ? "SQL" : c.track;
-  const hasSubject = c.title.toLowerCase().includes(subjectLabel.toLowerCase());
-  const seoTitle = hasSubject ? `${c.title} · ${c.level} 무료 강의` : `${subjectLabel} ${c.title} · ${c.level} 무료 강의`;
+  const subject = lessonSubject(c);
+  const name = lessonName(c);
+  const basic = c.level !== "응용" && !name.includes("기초");
   return pageMeta({
     path: `/chapters/${c.dir}/`,
-    title: seoTitle,
-    description: `${subjectLabel} ${c.level} 강의(${c.label}): ${desc} 브라우저에서 바로 실습할 수 있어요.`,
+    title: fitTitle([...(basic ? [`${name} · 기초 무료 강의`] : []), `${name} · 무료 강의`]),
+    description: joinDescription([desc, `로그인 없이 브라우저에서 바로 실습하는 ${subject} 무료 강의예요.`]),
     image: coverSrc(c.no),
     imageAlt: `${c.label} ${c.title} 슬라이드 표지`,
     type: "article",
     publishedTime: c.added ?? undefined,
+    modifiedTime: changed(c),
     section: c.stageTitle,
-    tags: [subjectLabel, c.track, c.stageTitle, c.level, ...(c.keyword ? [c.keyword] : [])],
-    keywords: [c.title, subjectLabel, c.track, c.stageTitle, c.groupTitle, `${subjectLabel} 기초`, "무료 개발 강의", "브라우저 실습"],
+    tags: [subject, c.track, c.stageTitle, c.level, ...(c.keyword ? [c.keyword] : [])],
+    keywords: [c.title, subject, c.track, c.stageTitle, c.groupTitle, `${subject} 기초`, "무료 개발 강의", "브라우저 실습"],
   });
 }
 
@@ -79,6 +83,7 @@ export default async function ChapterPage({ params }: Params) {
             image: coverSrc(c.no),
             educationalLevel: c.level,
             datePublished: c.added,
+            dateModified: changed(c),
             teaches: plainInline(c.goal),
             isPartOfName: `개발 기초 · ${c.stageTitle}`,
             isPartOfPath: "/lectures/",

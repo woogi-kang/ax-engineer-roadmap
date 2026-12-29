@@ -10,6 +10,8 @@ import JsonLd from "@/components/JsonLd";
 import { advanced, axNumber, coverOf, lessons, parts, projects } from "@/lib/ax";
 import { axSlides } from "@/lib/ax-slides";
 import { REPO_URL, breadcrumbJsonLd, learningResourceJsonLd, pageMeta } from "@/lib/seo";
+import { joinDescription } from "@/lib/seo-text";
+import { changedOn } from "@/lib/lastmod";
 import { lessonText } from "@/lib/study";
 import LessonGraphic from "@/components/visuals/LessonGraphic";
 import "@/components/lesson.css";
@@ -18,6 +20,7 @@ import "../study.css";
 type Props = { params: Promise<{slug: string}> };
 export const dynamicParams = false;
 export const generateStaticParams = () => lessons.map(({slug}) => ({slug}));
+const changed = (slug: string) => changedOn(`training/site/content/ax/${slug}.md`);
 const find = (slug: string) => lessons.find(l => l.slug === slug) ?? notFound();
 const AX_SEO: Record<string, { title: string; keywords: string[] }> = {
   orientation: { title: "AX 엔지니어 과정 지도와 평가 기준", keywords: ["AX 엔지니어 과정", "AX 역량 진단", "P1 P5", "AX 엔지니어링"] },
@@ -55,10 +58,15 @@ const AX_SEO: Record<string, { title: string; keywords: string[] }> = {
 export async function generateMetadata({params}: Props): Promise<Metadata> {
   const lesson = find((await params).slug);
   const seo = AX_SEO[lesson.slug];
+  // 다루는 내용은 설명 길이에 들어가는 만큼만 앞에서부터 적어요
+  const topics = lesson.adds.split(" · ");
+  const lists = topics.map((_, i) => `다루는 내용: ${topics.slice(0, topics.length - i).join(", ")}`);
+  const tail = lists.find((x) => lesson.summary.length + x.length + 3 <= 160);
   return pageMeta({
     path: `/ax/${lesson.slug}/`,
     title: `${seo?.title ?? lesson.title} · AX 엔지니어링`,
-    description: `${lesson.summary} ${lesson.adds}`,
+    description: joinDescription([lesson.summary, tail]),
+    modifiedTime: changed(lesson.slug),
     image: coverOf(lesson),
     imageAlt: `${lesson.title} 커버 일러스트`,
     type: "article",
@@ -114,6 +122,7 @@ export default async function Lesson({params}: Props) {
             path: `/ax/${lesson.slug}/`,
             image: coverOf(lesson),
             teaches: lesson.adds,
+            dateModified: changed(lesson.slug),
             isPartOfName: `AX 엔지니어링 ${lessons.length}강`,
             isPartOfPath: "/ax/",
             keywords: [lesson.title, "AX 엔지니어링", "AI 실무"],

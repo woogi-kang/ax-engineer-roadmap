@@ -16,7 +16,7 @@ const DESC = "국내외 기업과 공공기관이 직접 공개한 AX(AI 전환)
 
 export const metadata: Metadata = pageMeta({
   path: "/library/public/",
-  title: "공개 AX 사례",
+  title: "기업 AI 도입 사례 · 국내외 공개 AX 사례",
   description: DESC,
   keywords: ["공개 AX 사례", "기업 AI 도입 사례", "국내 AI 전환 사례", "해외 AI 에이전트 사례", "AI ROI 근거"],
 });
