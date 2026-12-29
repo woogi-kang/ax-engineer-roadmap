@@ -50,10 +50,10 @@ npm run verify
 
 ## Blog posts
 
-News, tips, and hands-on reviews that do not belong to a lesson go on the [blog](https://axroadmap.com/blog/).
+News, tips, and hands-on reviews that do not belong to a lesson go on the [blog](../training/blog/README.md) (Korean).
 
 - Agree on the topic of a new post in a [blog post proposal](https://github.com/woogi-kang/ax-engineer-roadmap/issues/new?template=blog-proposal.yml) first. Send typo and broken-link fixes without a proposal.
-- One post is one `training/blog/<english-name>/README.md`. Open the pull request against `dev`. Follow the [blog writing guide](../training/blog/README.md) (Korean) for the format and acceptance criteria.
+- One post is one `training/blog/<english-name>/README.md`. Open the pull request against `dev`. Follow the [blog writing guide](../training/blog/README.md) for the format and acceptance criteria.
 - News links the official announcement and records the verification date. A review states the version, period, and scope the author actually used. Disclose interests and anything received in the post.
 - The blog is published in Korean only. An English edition is not required.
 

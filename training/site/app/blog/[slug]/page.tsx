@@ -6,7 +6,7 @@ import LessonTools from "@/components/LessonTools";
 import PageToc from "@/components/PageToc";
 import { StepFlow } from "@/components/Parts";
 import { Crumb, Ic, Logo, SecHead } from "@/components/ui";
-import { BLOG_FEED, CATEGORIES, DISCUSS_URL, KIND_IC, authorUrl, editUrl, getPost, historyUrl, postDescription, postHref, postLesson, postLogo, posts, renderPost, type BlogPost, type PostBlock } from "@/lib/blog";
+import { BLOG_FEED, CATEGORIES, DISCUSS_URL, KIND_IC, authorUrl, editUrl, getPost, historyUrl, postDescription, postHref, postLesson, postLogo, posts, renderPost, safeHref, type BlogPost, type PostBlock } from "@/lib/blog";
 import { articleJsonLd, breadcrumbJsonLd, pageMeta } from "@/lib/seo";
 import { fitTitle } from "@/lib/seo-text";
 import { dateKo } from "@/lib/updates-view";
@@ -46,7 +46,7 @@ function Facts({ p }: { p: BlogPost }) {
           <dt>{f.name}</dt>
           <dd>
             {i === 0 && logo && <Logo k={logo} size={20} />}
-            {f.href ? <a href={f.href} target="_blank" rel="noopener noreferrer">{f.value}<ArrowUpRight aria-hidden="true" /></a> : f.value}
+            {f.href ? <a href={safeHref(f.href)} target="_blank" rel="noopener noreferrer">{f.value}<ArrowUpRight aria-hidden="true" /></a> : f.value}
           </dd>
         </div>
       ))}

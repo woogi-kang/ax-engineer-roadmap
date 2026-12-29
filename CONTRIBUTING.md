@@ -50,7 +50,7 @@ npm run verify
 
 ## 블로그 글
 
-강의와 이어지지 않는 뉴스, 팁, 후기는 [블로그](https://axroadmap.com/blog/)에 올린다.
+강의와 이어지지 않는 뉴스, 팁, 후기는 [블로그](training/blog/README.md)에 올린다.
 
 - 새 글은 [글감 제안](https://github.com/woogi-kang/ax-engineer-roadmap/issues/new?template=blog-proposal.yml)에서 주제를 먼저 맞춘다. 오탈자와 깨진 링크는 제안 없이 고쳐서 보낸다.
 - 글 하나는 `training/blog/<영문-이름>/README.md` 하나이고, `dev`로 PR을 연다. 양식과 받는 기준은 [블로그 글 쓰는 법](training/blog/README.md)을 따른다.

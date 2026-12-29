@@ -60,6 +60,7 @@ test("숨은 표시 아래의 목록, 표, 링크를 칸으로 나눠요", () =>
   assert.deepEqual(blocks[2].rows, [{ title: "1", sub: "2", note: "3" }]);
   assert.deepEqual([blocks[3].label, blocks[3].href], ["열기", "https://example.com"]);
   has(checkPost("a", post({}, "<!-- steps -->\n그냥 글")), "바로 아래 줄");
+  assert.deepEqual(checkPost("a", post({}, "<!-- 나중에 고칠 것 -->\n그냥 글")), []);
   has(checkPost("a", post({}, "<!-- cards -->\n1. 가")), "모르는 표시");
 });
 

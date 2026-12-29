@@ -83,24 +83,30 @@ export function splitBlocks(body) {
     const f = /^(`{3,}|~{3,})/.exec(line);
     if (f && !fence) fence = f[1];
     else if (f && line.trim() === fence) fence = "";
-    const m = fence ? null : /^<!-- ([a-z]+) -->$/.exec(line.trim());
-    if (!m) {
+    const mark = fence ? null : markOf(line.trim());
+    if (!mark) {
       text.push(line);
       continue;
     }
     const part = [];
     while (i + 1 < lines.length && lines[i + 1].trim()) part.push(lines[++i].trim());
-    const block = BLOCKS[m[1]]?.(part);
-    if (!BLOCKS[m[1]]) errors.push(`모르는 표시 <!-- ${m[1]} -->`);
-    else if (!block) errors.push(`<!-- ${m[1]} --> 바로 아래 줄의 모양을 확인해요`);
+    const block = BLOCKS[mark]?.(part);
+    if (!BLOCKS[mark]) errors.push(`모르는 표시 <!-- ${mark} -->`);
+    else if (!block) errors.push(`<!-- ${mark} --> 바로 아래 줄의 모양을 확인해요`);
     else {
       flush();
-      blocks.push({ kind: m[1], ...block });
+      blocks.push({ kind: mark, ...block });
     }
   }
   flush();
   return { blocks, errors };
 }
+
+/** 숨은 표시의 이름. 영문 소문자 한 낱말이 아니면 글쓴이의 주석으로 보고 그대로 둬요. */
+const markOf = (line) => {
+  const name = line.startsWith("<!-- ") && line.endsWith(" -->") ? line.slice(5, -4) : "";
+  return /^[a-z]+$/.test(name) ? name : null;
+};
 
 const BLOCKS = {
   steps(part) {

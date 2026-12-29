@@ -21,7 +21,12 @@ export function getPost(slug: string) {
   return post;
 }
 
-export const postHref = (p: Pick<BlogPost, "slug">) => `/blog/${p.slug}/`;
+/** 글에 적힌 주소는 https나 사이트 안 주소만 받아요. 한글과 띄어쓰기는 주소 글자로 바꾸고, 이미 바꾼 %는 그대로 둬요. */
+export function safeHref(href: string) {
+  if (!/^(?:https:\/\/|\/(?!\/)|#)/.test(href)) throw new Error(`블로그 글에 쓸 수 없는 주소 ${href}`);
+  return encodeURI(href).replace(/%25/g, "%");
+}
+export const postHref = (p: Pick<BlogPost, "slug">) => `/blog/${encodeURIComponent(p.slug)}/`;
 /** 목록과 첫 화면에 적는 짧은 날짜, "12.28" */
 export const shortDate = (d: string) => d.slice(5).replace("-", ".");
 
@@ -37,14 +42,14 @@ export function postLogo(p: BlogPost): LogoKey | null {
   return p.logo as LogoKey;
 }
 export const postIcon = (p: BlogPost) => p.icon ?? KIND_IC[p.category];
-export const coverSrc = (p: BlogPost) => (p.cover?.startsWith("./") ? `/blog/${p.slug}/${p.cover.slice(2)}` : null);
+export const coverSrc = (p: BlogPost) => (p.cover?.startsWith("./") ? safeHref(`/blog/${p.slug}/${p.cover.slice(2)}`) : null);
 
 /** 이어서 볼 강의 */
 export function postLesson(p: BlogPost) {
   if (!p.lesson) return null;
   const c = load().chapters.find((x) => x.dir === p.lesson);
   if (!c) throw new Error(`blog/${p.slug}: 없는 강의 ${p.lesson}`);
-  return { href: `/chapters/${c.dir}/`, title: c.title, label: c.label, logo: chapterLogo(c.no, c.track, c.dir) };
+  return { href: `/chapters/${encodeURIComponent(c.dir)}/`, title: c.title, label: c.label, logo: chapterLogo(c.no, c.track, c.dir) };
 }
 
 export type PostBlock = Exclude<BlogBlock, { kind: "md" }> | { kind: "html"; html: string };
@@ -58,7 +63,7 @@ export async function renderPost(p: BlogPost): Promise<{ blocks: PostBlock[]; to
   const toc: { id: string; text: string }[] = [];
   const blocks: PostBlock[] = [];
   for (const b of splitBlocks(p.body).blocks) {
-    if (b.kind === "button") blocks.push({ ...b, href: map(b.href) });
+    if (b.kind === "button") blocks.push({ ...b, href: safeHref(map(b.href)) });
     else if (b.kind !== "md") blocks.push(b);
     else {
       const html = await renderMarkdown(b.text, map, [rehypeLesson]);
@@ -72,11 +77,11 @@ export async function renderPost(p: BlogPost): Promise<{ blocks: PostBlock[]; to
   return { blocks, toc };
 }
 
-const file = (p: BlogPost) => `training/blog/${p.slug}/README.md`;
+const file = (p: BlogPost) => `training/blog/${encodeURIComponent(p.slug)}/README.md`;
 /** 새 변경은 dev로 받아요(CONTRIBUTING.md). 레포에 쓰기 권한이 없으면 GitHub이 포크를 만들어 줘요. */
 export const editUrl = (p: BlogPost) => `${REPO_URL}/edit/dev/${file(p)}`;
 export const historyUrl = (p: BlogPost) => `${REPO_URL}/commits/dev/${file(p)}`;
-export const authorUrl = (p: BlogPost) => `https://github.com/${p.author}`;
+export const authorUrl = (p: BlogPost) => `https://github.com/${encodeURIComponent(p.author)}`;
 export const PROPOSE_URL = `${REPO_URL}/issues/new?template=blog-proposal.yml`;
 export const GUIDE_URL = `${REPO_URL}/blob/main/training/blog/README.md`;
 export const DISCUSS_URL = `${REPO_URL}/discussions`;
