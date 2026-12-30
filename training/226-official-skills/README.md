@@ -149,7 +149,7 @@ npm install
 npx skills add vercel/next.js --skill next-dev-loop -a claude-code -y
 ```
 
-`skills`를 받을지 물으면 `y`를 눌러요. `.claude/skills/next-dev-loop/SKILL.md`를 열어 무엇을 실행하라고 하는지 읽어요. `--skill`을 빼면 여덟 개가 한꺼번에 깔려요.
+`skills`를 받을지 물으면 `y`를 눌러요. 빨간 `[SKILLS_AUDIT_SKIPPED]` 줄이 나와도 `Installed 1 skill`이 보이면 깔린 거예요. `.claude/skills/next-dev-loop/SKILL.md`를 열어 무엇을 실행하라고 하는지 읽어요. `--skill`을 빼면 여덟 개가 한꺼번에 깔려요.
 
 ### 7. 개발 서버에 물어보기
 
@@ -303,7 +303,9 @@ uv run pytest -q test_order_rules.py test_layers.py
 | `/fastapi`가 목록에 없어요 | `.agents/skills`에만 이었어요 | `--claude`를 붙여 다시 치기 |
 | 스킬이 여덟 개나 깔렸어요 | `--skill`을 안 적었어요 | `npx skills remove`로 지우고 이름을 적어 다시 깔기 |
 | 깔았는데 에이전트가 안 써요 | 설명만 보고 고르지 못했어요 | `/이름`으로 부르거나 `AGENTS.md`에 쓰라고 적기 |
-| `fetch failed`, `ECONNREFUSED` | 개발 서버가 꺼졌거나 포트가 달라요 | `npm run dev`를 켜기. 3001번이면 `PORT=3001 node ask-dev.mjs` |
+| `fetch failed`, `ECONNREFUSED` | 개발 서버가 꺼졌어요 | `npm run dev`를 켜기 |
+| `reading 'slice'` | 3000번을 다른 프로그램이 써서 개발 서버가 3001번으로 켜졌어요 | `PORT=3001 node ask-dev.mjs` |
+| `422`와 `"loc":["query","conn"]` | `ConnDep`을 import하지 않았어요 | `from db import` 줄에 `ConnDep` 더하기 |
 | `문제 0개`인데 화면이 이상해요 | 화면을 그릴 때 나는 오류예요 | `npm run dev`를 켠 터미널의 `⨯` 줄 보기 |
 | `String to replace not found in file` | 모델이 바꿀 글을 파일과 다르게 적었어요 | `--max-turns`로 끊고 손으로 하거나 더 큰 모델 쓰기 |
 | `parameter without a default follows …` | 두 모양을 한 함수에 섞었어요 | 그 함수의 의존성을 함께 바꾸기 |

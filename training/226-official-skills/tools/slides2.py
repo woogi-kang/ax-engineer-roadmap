@@ -14,7 +14,7 @@ S7 = [["next-dev-loop", "고친 뒤 실행 중인 앱에서 정말 되는지 확
       ["next-partial-prefetching-adoption", "Partial Prefetching을 켜고 보이던 화면을 지켜요", "이미 켰어요"], ["next-partial-prefetching-optimizer", "누르기 전에 무엇을 미리 받을지 골라요", "나중에"]]
 o.append(table(96, 196, 1728, [("스킬", 680), ("하는 일", 798), ("우리 앱에서는", 250)], S7, 28, 84, attrs=STAGGER(1, 80), mono_cols=(0,), colors={(0, 0): PUR, (0, 2): PUR}))
 o.append(caption(906, "이름만 봐도 언제 쓸지 보여요. 우리 스킬 이름을 지을 때도 따라 할 점이에요", 2, size=34))
-W("seven", o, "Next.js 레포의 skills 폴더에 일곱 개가 있어요. 모두 일의 순서를 적은 스킬이에요. 카페 앱은 Cache Components와 Partial Prefetching을 이미 켜 두어서 켜는 스킬 두 개는 쓸 일이 없어요. 오늘 쓰는 것은 next-dev-loop예요. 코드를 고치면 개발 서버와 브라우저에서 정말 되는지 확인하라는 순서가 적혀 있어요. next-performance는 본문이 276낱말로 가장 짧고, 켜는 스킬은 5천 낱말 가까이 돼요.")
+W("seven", o, "Next.js 레포의 skills 폴더에 일곱 개가 있어요. 모두 일의 순서를 적은 스킬이에요. 카페 앱은 Cache Components와 Partial Prefetching을 이미 켜 두어서 켜는 스킬 두 개는 쓸 일이 없어요. 오늘 쓰는 것은 next-dev-loop예요. 코드를 고치면 개발 서버와 브라우저에서 정말 되는지 확인하라는 순서가 적혀 있어요. next-performance는 본문이 276낱말로 가장 짧고, Cache Components를 켜는 스킬은 5천 낱말 가까이 돼요.")
 
 o = [sec("add")] + head(P4, "--skill로 이름을 적어야 하나만 깔려요")
 al = [l for l in out("add", 0) if re.search(r"Found|Selected|copied|→|Done", l)]
@@ -24,7 +24,7 @@ o.append(t1.box(1, 0, "--skill next-dev-loop", PUR))
 o.append(note_box(1320, 206, 504, m("--skill", PUR) + f"을 빼면<br>{len(FACTS['listed'])}개가 한꺼번에 깔려요. 하나는 Next.js를 만드는 사람들의 것이에요", RED, 1, 28))
 o.append(note_box(1320, 400, 504, m("-a claude-code", OR) + "<br>Claude Code가 보는 " + m(".claude/skills", OR) + "에 복사해요", OR, 2, 28))
 yy = t1.top + t1.h + 40
-ed = editor(96, yy, 1180, ['"next-dev-loop": {', f'  "commit": "{LOCK["commit"][:16]}…",', f'  "source": "{LOCK["source"]}"', "}"], "skills-lock.json", 26, 3, lang="TS", folder="next-layers", min_fs=20, attrs=rise(3))
+ed = editor(96, yy, 1180, ['"next-dev-loop": {', f'  "commit": "{LOCK["commit"][:16]}…",', "  …", f'  "source": "{LOCK["source"]}",', "  …", "}"], "skills-lock.json", 24, 3, lang="TS", folder="next-layers", min_fs=20, attrs=rise(3), nums=[3, 4, None, 7, None, 9])
 o.append(ed.html())
 o.append(note_box(1320, yy + 10, 504, b("복사본이라 멈춰 있어요", PUR) + "<br>언제 것을 깔았는지 여기 적혀요. 새것으로 바꾸려면 " + m("npx skills update", PUR), PUR, 3, 28))
 W("add", o, "이번에는 바로 가기가 아니라 복사본이에요. 스킬이 GitHub에만 있어서 레포를 받아 와 폴더를 복사해요. 그래서 Next.js를 올려도 스킬은 그대로예요. 대신 어느 커밋을 받았는지 skills-lock.json에 적어 둬요. uv.lock과 같은 일이에요. 화면에 31개를 찾았다고 나오는데, 이름을 적으면 숨겨 둔 내부용까지 세기 때문이에요. 이름을 빼고 깔아 보니 8개가 깔렸고, 그중 storm-concurrency는 Next.js를 시험하는 사람들이 쓰는 스킬이었어요. 숫자는 레포가 바뀌면 달라져요." + LINUX)
@@ -71,7 +71,7 @@ rows = [("cmd", cmd("filter", 2)), ("err", fl[0])] + [("err", l.replace("[projec
 t1 = T(96, ed.top + ed.h + 24, 1728, rows, 25, "다른 터미널 · next-layers", rise(3), min_fs=20)
 o.append(t1.html())
 o.append(t1.box(4, 2, "components/MenuFilter.tsx:2", RED))
-W("askdev", o, "방금 조용했던 고장을 개발 서버는 다섯 줄로 짚어 줘요. 파일 이름, 줄 번호, 까닭이 함께 와요. 첫 줄을 지워서 줄 번호가 하나씩 당겨졌어요. 원래 글에는 'use client를 적어 고쳐요'라는 해결책까지 있는데 화면에서는 줄였어요. 이 짧은 스크립트가 하는 일은 에이전트가 하는 일과 같아요. 개발 서버에 JSON을 보내고, 돌아온 글에서 답을 꺼내 보기 좋게 찍어요. 첫 줄을 되돌리고 다시 물으면 '문제 0개'가 나와요." + LINUX)
+W("askdev", o, "방금 조용했던 고장을 개발 서버는 다섯 줄로 짚어 줘요. 파일 이름, 줄 번호, 까닭이 함께 와요. 첫 줄을 지워서 줄 번호가 하나씩 당겨졌어요. 원래 글에는 파일 이름 앞에 [project]/가 붙고 'use client를 적어 고쳐요'라는 해결책도 있는데 화면에서는 줄였어요. 이 짧은 스크립트가 하는 일은 에이전트가 하는 일과 같아요. 개발 서버에 JSON을 보내고, 돌아온 글에서 답을 꺼내 보기 좋게 찍어요. 첫 줄을 되돌리고 다시 물으면 '문제 0개'가 나와요." + LINUX)
 
 lg = FACTS["log_qty"][0]["message"].split("\n")[0].replace("⨯ ", "")
 o = [sec("blind")] + head(P4, "그런데 이번에는 개발 서버도 문제 0개라고 해요")
@@ -197,7 +197,7 @@ o = [sec("where")] + head(P6, "약속마다 자리가 달라요. 꼭 지켜야 �
 WH = [["AGENTS.md", "매번 지킬 짧은 약속", "규칙은 order_rules.py에, 새 코드도 우리 모양으로", "부탁"], ["우리 스킬", "가끔 하는 일의 순서", "주문 규칙 고치기", "부탁"], ["공식 스킬", "프레임워크를 쓰는 방법", "FastAPI 매개변수, 고친 뒤 확인하기", "부탁"], ["방향 시험", "어기면 안 되는 구조", "test_layers.py", "강제"], ["훅", "고칠 때마다 저절로 할 일", "방향 시험 돌리기", "강제"]]
 o.append(table(96, 200, 1728, [("자리", 300), ("이런 것을 둬요", 460), ("우리 프로젝트에서는", 768), ("성격", 200)], WH, 30, 106, attrs=STAGGER(1, 120), colors={**{(r, 3): OR for r in range(3)}, (3, 3): GR, (4, 3): GR, **{(r, 0): INK for r in range(5)}}))
 o.append(note_box(96, 860, 1728, "서로 다른 말을 하면 어느 쪽을 따를지 " + m("AGENTS.md", PUR) + "에 적어요. 매번 읽히는 자리니까요.", PUR, 2, 32))
-W("where", o, "하네스 과목에서 배운 자리를 우리 코드에 맞춰 채웠어요. 위의 세 줄은 부탁이에요. 읽고도 안 지킬 수 있어요. 아래 두 줄은 강제예요. 모델이 무슨 생각을 하든 시험은 돌고, 어기면 막혀요. 작은 모델일수록 아래쪽에 기대야 해요. 공식 스킬은 프레임워크를 만드는 사람들이 고쳐 주니 우리가 베껴 적지 않아요. 우리만 아는 것만 우리 글로 써요.")
+W("where", o, "하네스 과목에서 배운 자리를 우리 코드에 맞춰 채웠어요. 위의 세 줄은 부탁이에요. 읽고도 안 지킬 수 있어요. 아래 두 줄은 강제예요. 모델이 무슨 생각을 하든 시험은 돌고, 어기면 실패하고 훅이 까닭을 알려 줘요. 고친 것이 저절로 되돌아가지는 않아요. 작은 모델일수록 아래쪽에 기대야 해요. 공식 스킬은 프레임워크를 만드는 사람들이 고쳐 주니 우리가 베껴 적지 않아요. 우리만 아는 것만 우리 글로 써요.")
 
 # =====================================================================================================================
 # wrap-up
@@ -205,9 +205,9 @@ W("where", o, "하네스 과목에서 배운 자리를 우리 코드에 맞춰 �
 PW_ = "정리"
 o = [sec("trouble")] + head(PW_, "막힐 때 보는 표")
 TRB = [("/fastapi가 목록에 없어요", ".agents/skills에만 깔았어요", "--claude를 붙여 다시 치기"), ("스킬이 8개나 깔렸어요", "--skill을 안 적었어요", "npx skills remove, 이름 적고 다시"), ("깔았는데 안 써요", "설명만 보고 고르지 못했어요", "/이름으로 부르기, AGENTS.md에 적기"),
-       ("fetch failed, ECONNREFUSED", "개발 서버가 꺼졌거나 포트가 달라요", "npm run dev 켜기, PORT=3001 node …"), ("문제 0개인데 화면이 이상해요", "그릴 때 나는 오류예요", "npm run dev 터미널의 ⨯ 줄 보기"), ("parameter without a default …", "두 모양을 한 함수에 섞었어요", "그 함수의 의존성을 함께 바꾸기"), ("스킬에 있는 기능이 없대요", "스킬과 패키지 버전이 달라요", "uvx library-skills, npx skills update")]
+       ("fetch failed, ECONNREFUSED", "개발 서버가 꺼졌어요", "npm run dev 켜기"), ("문제 0개인데 화면이 이상해요", "그릴 때 나는 오류예요", "npm run dev 터미널의 ⨯ 줄 보기"), ("parameter without a default …", "두 모양을 한 함수에 섞었어요", "그 함수의 의존성을 함께 바꾸기"), ("스킬에 있는 기능이 없대요", "스킬과 패키지 버전이 달라요", "uvx library-skills, npx skills update")]
 o.append(table(96, 196, 1728, [("보이는 것", 560), ("원인", 560), ("해결", 608)], [[e(c) for c in r] for r in TRB], 27, 94, colors={(r, 0): RED for r in range(len(TRB))}))
-W("trouble", o, "가장 자주 만나는 것은 첫 줄이에요. 깔았다고 나왔는데 에이전트가 모른다고 하면 .claude/skills 폴더에 있는지부터 봐요. 넷째 줄은 다른 프로그램이 3000번을 쓰고 있어서 개발 서버가 3001번으로 켜졌을 때도 나와요. 그때는 앞에 PORT=3001을 붙여요. 마지막 줄은 복사해 둔 Next.js 스킬에서 생기기 쉬워요. FastAPI 스킬은 바로 가기라서 패키지를 따라 바뀌어요.")
+W("trouble", o, "가장 자주 만나는 것은 첫 줄이에요. 깔았다고 나왔는데 에이전트가 모른다고 하면 .claude/skills 폴더에 있는지부터 봐요. 넷째 줄은 개발 서버를 안 켰을 때 나와요. 다른 프로그램이 3000번을 쓰고 있어서 개발 서버가 3001번으로 켜졌다면 다른 오류가 나와요. 그때는 node 앞에 PORT=3001을 붙여요. 마지막 줄은 복사해 둔 Next.js 스킬에서 생기기 쉬워요. FastAPI 스킬은 바로 가기라서 패키지를 따라 바뀌어요.")
 
 o = [sec("course")] + head(PW_, "네 강의에서 한 일은 하나예요. 규칙이 있을 자리를 정했어요")
 CO = [("1강", "FastAPI", "규칙을 웹에서<br>떼었어요", "터미널 주문도<br>같은 규칙을 지켜요", ENTRY), ("2강", "Next.js", "화면, 규칙, 저장을<br>나눴어요", "두 길에서 온 99잔을<br>함께 막아요", STORE), ("3강", "에이전트", "자리를 적고<br>시험으로 지켰어요", "다시 시켜도<br>같은 파일을 고쳐요", FLOW), ("4강", "공식 스킬", "남의 말과 우리<br>약속을 맞췄어요", "모양이 바뀌어도<br>규칙은 그대로예요", OFF)]
@@ -231,7 +231,7 @@ o.append(note_box(96, 810, 1728, "나누면 파일이 늘고, 하나를 이해�
 W("when", o, "이 과목의 결론은 '늘 나눠요'가 아니에요. 주문은 입구가 둘이고 규칙이 늘고 있어서 나눴어요. 메뉴는 넣고 빼기뿐이라 1강에서 그대로 뒀어요. 에이전트를 쓴다고 해서 잘게 나눌수록 좋은 것도 아니에요. 큰 모델의 토큰은 줄지 않았고, 잘못 나눈 모양에서는 작은 모델이 더 자주 틀렸어요. 내 프로젝트의 파일 하나를 열고 왼쪽 네 줄 가운데 몇 개가 맞는지 세어 보세요. 하나도 없으면 그대로 두는 게 맞아요.")
 
 o = [sec("recap")] + head(PW_, "오늘 친 명령과 다음에 할 일")
-RC_ = [["찾아보기", "uvx library-skills --check", "설치한 패키지 속 스킬 보기"], ["잇기", "uvx library-skills --skill fastapi --yes --claude", "Claude Code가 보는 자리까지 잇기"], ["복사하기", "npx skills add vercel/next.js --skill next-dev-loop -a claude-code", "하나만 골라 받기"], ["부르기", "/fastapi, /next-dev-loop, /cafe-order-rule", "이름으로 불러 본문을 읽히기"], ["물어보기", "node ask-dev.mjs", "개발 서버에 틀린 파일과 줄 묻기"]]
+RC_ = [["찾아보기", "uvx library-skills --check", "설치한 패키지 속 스킬 보기"], ["잇기", "uvx library-skills --skill fastapi --yes --claude", "Claude Code가 보는 자리까지 잇기"], ["복사하기", "npx skills add vercel/next.js --skill next-dev-loop -a claude-code", "하나만 골라 받기"], ["부르기", "/fastapi, /cafe-order-rule", "이름으로 불러 본문을 읽히기"], ["물어보기", "node ask-dev.mjs", "개발 서버에 틀린 파일과 줄 묻기"]]
 o.append(table(96, 196, 1728, [("", 160), ("명령", 1140), ("하는 일", 428)], [[e(c) for c in r] for r in RC_], 27, 94, attrs=STAGGER(1, 100), mono_cols=(1,), colors={(r, 1): INK for r in range(5)}))
 o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:770px;width:1728px;height:170px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:32px;padding:0 36px">'
          + p(f"font-size:30px;font-weight:900;color:{GR};white-space:nowrap", "해 보기") + p(f"font-size:30px;line-height:1.5;color:{INK};word-break:keep-all", "next-layers에도 우리 스킬을 하나 써 보세요. 규칙은 rules/order.ts에만 더하고, npm test와 npx eslint .로 끝을 확인하는 스킬이에요.") + '</div>')

@@ -56,7 +56,7 @@ o.append(tag(1084, dr.top + dr.h + 40, "여기는 그대로예요. 몇 잔이든
 t = T(96, 760, 1100, rows("schemas"), 26, title="터미널 · ~/practice/next-layers")
 o.append(t.html())
 o.append(tag(1230, t.cy(1) + 20, "이름이 같은 검사가 두 개", INK, 2, 30))
-W("twocopies", o, "왼쪽은 장바구니가 부르는 actions.ts, 오른쪽은 주문 API인 route.ts예요. 14강에서 API를 만들 때 검사 코드를 한 벌 더 적었어요. 그때는 내용이 같아서 문제가 없었어요. 왼쪽에만 max(10)을 더하자 두 벌이 갈라졌어요. grep으로 찾으면 OrderSchema가 두 파일에서 나와요. 한쪽을 고칠 때 다른 쪽을 떠올려야 하는데, 컴퓨터는 알려 주지 않아요." + REAL)
+W("twocopies", o, "왼쪽은 장바구니가 부르는 actions.ts, 오른쪽은 주문 API인 route.ts예요. 14강에서 API를 만들 때 적은 검사 코드를 19강에서 장바구니에도 한 벌 더 적었어요. 그때는 내용이 같아서 문제가 없었어요. 왼쪽에만 max(10)을 더하자 두 벌이 갈라졌어요. grep으로 찾으면 OrderSchema가 두 파일에서 나와요. 한쪽을 고칠 때 다른 쪽을 떠올려야 하는데, 컴퓨터는 알려 주지 않아요." + REAL)
 
 o = [sec("soldout")] + head(P1, "품절은 두 길에서 모두 막혔어요. 왜 그럴까요?")
 o.append(nbox(96, 230, 400, 120, "장바구니", ENT, "placeOrder", tid="d1", fs=32))
@@ -213,7 +213,7 @@ d = ed("components/CartList.tsx", [(1, 4), None, (at(CL, "const items"), at(CL, 
 o.append(d.html())
 o.append(d.boxw(1, d.row(at(CL, "sumItems(items)")), "sumItems(items)", RUL))
 o.append(tag(1130, d.cy(d.row(at(CL, "sumItems(items)"))), "화면의 합계도 같은 함수예요", RUL, 1, 30))
-o.append(nbox(96, 700, 560, 180, "손님 브라우저", ENT, "담자마자 합계를 보여 줘요", 2, fs=34, sfs=26))
+o.append(nbox(96, 700, 560, 180, "손님 브라우저", ENT, "장바구니의 합계를 보여 줘요", 2, fs=34, sfs=26))
 o.append(nbox(1264, 700, 560, 180, "Next 서버", INK, "주문을 받을지 정해요", 3, fs=34, sfs=26))
 o.append(nbox(770, 720, 380, 140, "rules/order.ts", RUL, None, 2, fs=32, mono=True, fill="#EEF7F1"))
 o.append(arrow(666, 790, 760, 790, ENT, 2, 5, 18))

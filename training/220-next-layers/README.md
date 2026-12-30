@@ -68,7 +68,7 @@ Route Handler                                        읽고 써요
 | `package.json`의 `"type": "module"` | 시험은 돌지만 `Module type … is not specified` 경고가 나와요. `import`를 쓰는 파일이라고 Node.js에 알려 주는 줄이에요 |
 | `tsconfig.json`의 `"allowImportingTsExtensions": true` | `npx tsc`가 `TS5097` 오류를 내요. Node.js는 `./order.ts`처럼 확장자까지 적어야 파일을 찾는데, TypeScript는 이것을 원래 허락하지 않아요 |
 
-### 저장을 옮길 때는 읽기와 쓰기를 함께 (28~30쪽)
+### 저장을 옮길 때는 읽기와 쓰기를 함께 (28~29쪽)
 
 `getMenus`만 카페 API로 바꾸면 관리 화면의 품절 버튼은 여전히 `menus.json`에 적어요. 오류 없이 품절인 모카가 팔려요. 쓰는 함수를 아직 못 옮기면 오류를 던져서 막아 둬요.
 
@@ -347,7 +347,7 @@ npm run build
 
 ### 변형: 한 번에 12잔까지
 
-`rules/order.ts`의 `MAX_QTY`를 12로 바꾸고 `npm test`를 돌려요. 어느 시험이 왜 걸리는지 보고, 그 시험의 숫자와 이름을 새 규칙에 맞게 고쳐요. 장바구니와 API는 고칠 것이 없어요. 다음 강의를 위해 10으로 되돌려요.
+`rules/order.ts`의 `MAX_QTY`를 12로 바꾸고 `npm test`를 돌려요. 어느 시험이 왜 걸리는지 보고, 그 시험의 숫자와 이름을 새 규칙에 맞게 고쳐요. 장바구니와 API는 고칠 것이 없어요. 4강에서 이 코드를 이어 쓰니 `MAX_QTY`와 시험을 모두 원래대로 되돌려요.
 
 ## 명령어 요약
 

@@ -56,7 +56,7 @@ ms = float(re.search(r"duration_ms ([\d.]+)", SC["test_ok"][0]["out"]).group(1))
 o.append(p(f"position:absolute;left:1240px;top:230px;font-size:130px;font-weight:900;line-height:1.1;color:{RUL};white-space:nowrap", f'{ms / 1000:.2f}<span style="font-size:60px">초</span>', COUNT(2)))
 o.append(p(f"position:absolute;left:1240px;top:390px;width:580px;font-size:32px;line-height:1.5;color:{INK};word-break:keep-all", "서버도, JSON 파일도,<br>FastAPI도 켜지 않았어요", rise(2)))
 o.append(caption(880, "ℹ 줄 가운데 0인 줄 네 개는 접었어요. 시간은 컴퓨터마다 달라요", None, SUB, 26))
-W("run", o, f"npm test를 치면 시험 네 개가 통과했다고 나와요. 걸린 시간은 {ms / 1000:.2f}초예요. 앞에서는 99잔이 막히는지 보려고 앱을 켜고 장바구니를 채우고 curl을 쳤어요. 이제 규칙을 고칠 때마다 0.2초가 안 걸려 확인할 수 있어요. 물론 이 시험은 규칙만 봐요. 두 입구가 이 규칙을 정말 부르는지는 curl로 따로 확인했어요." + REAL)
+W("run", o, f"npm test를 치면 시험 네 개가 통과했다고 나와요. 걸린 시간은 {ms / 1000:.2f}초예요. 앞에서는 99잔이 막히는지 보려고 앱을 켜고 장바구니를 채우고 curl을 쳤어요. 이제 규칙을 고칠 때마다 0.2초 안에 확인할 수 있어요. 물론 이 시험은 규칙만 봐요. 두 입구가 이 규칙을 정말 부르는지는 curl로 따로 확인했어요." + REAL)
 
 o = [sec("breaktest")] + head(P3, "품절 검사를 끄면 시험이 바로 알려 줘요")
 src = [l.replace("if (menu.soldOut) {", "if (false) {") for l in RULES]
@@ -215,7 +215,7 @@ t = T(96, d.top + d.h + 50, 1300, [("err", err.strip()), ("out", re.sub(r" \(.*"
 o.append(t.html())
 o.append(tag(1430, t.cy(0), "까닭이 바로 보여요", OR, 2, 30))
 o.append(bar(96, t.y + t.h + 60, 1600, "메뉴 고치기는 카페 API에서 관리자로 로그인해야 해요. 이 앱에 로그인을 붙일 때 두 함수를 마저 옮겨요", INK, 3, 30))
-W("closed", o, "카페 API에서 메뉴를 고치려면 관리자 로그인이 필요해요. 오늘은 거기까지 가지 않으니 addMenu와 toggleMenuSoldOut이 오류를 던지게 해요. 품절 버튼을 누르면 화면에는 서버에 저장하지 못해서 되돌렸어요라고 나오고, 개발 서버에는 3번 메뉴의 품절은 카페 API에서 바꿔요라고 나와요. 되는 척하는 버튼보다 멈추는 버튼이 나아요. 손님에게 보이는 앱이라면 버튼도 숨겨요. data/menus.json은 이제 아무도 읽지 않으니 지워도 돼요." + REAL + " 오류의 나머지 줄과 걸린 시간은 줄였어요.")
+W("closed", o, "카페 API에서 메뉴를 고치려면 관리자 로그인이 필요해요. 오늘은 거기까지 가지 않으니 addMenu와 toggleMenuSoldOut이 오류를 던지게 해요. 품절 버튼을 누르면 화면에는 서버에 저장하지 못해서 되돌렸어요라고 나오고, 개발 서버에는 3번 메뉴의 품절은 카페 API에서 바꿔요라고 나와요. 되는 척하는 버튼보다 멈추는 버튼이 나아요. 손님에게 보이는 앱이라면 버튼도 숨겨요. data/menus.json은 이제 아무도 읽지 않으니 지워도 돼요." + REAL + " 오류의 나머지 줄과 걸린 시간의 자세한 내역은 줄였어요.")
 
 o = [sec("status")] + head(P4, "같은 상태를 두 앱이 다르게 불러요")
 SA = CODE["status"].rstrip("\n").split("\n")

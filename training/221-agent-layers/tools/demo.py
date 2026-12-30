@@ -64,7 +64,7 @@ BAD = "from fastapi import HTTPException\n\n"
 
 
 def records():
-    steps("records", ['grep -rn "모카" lab/records --include=*.py | sort', 'grep -rln "모카" lab/records --include=*.py | sort', "uv run pytest -q"])
+    steps("records", ['grep -rn "모카" lab/records --include="*.py" | sort', 'grep -rln "모카" lab/records --include="*.py" | sort', "uv run pytest -q"])
 
 
 def count():

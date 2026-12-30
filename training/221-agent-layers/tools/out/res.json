@@ -2,12 +2,12 @@
  "scenes": {
   "records": [
    {
-    "cmd": "grep -rn \"모카\" lab/records --include=*.py | sort",
+    "cmd": "grep -rn \"모카\" lab/records --include=\"*.py\" | sort",
     "out": "lab/records/mixed-1/ordering.py:4:MAX_QTY = {\"모카\": 3}\nlab/records/mixed-2/place_order.py:19:    if menu[\"name\"] == \"모카\" and order.qty > MOCHA_MAX:\nlab/records/mixed-2/place_order.py:20:        raise OrderRefused(f\"모카는 한 번에 {MOCHA_MAX}잔까지예요\")\nlab/records/mixed-3/ordering.py:3:ONCE_LIMITS = {\"모카\": 3}\nlab/records/split-1/order_rules.py:3:MENU_MAX_QTY = {\"모카\": 3}\nlab/records/split-2/order_rules.py:14:    if menu[\"name\"] == \"모카\" and qty > MAX_MOCHA:\nlab/records/split-2/order_rules.py:15:        raise OrderError(f\"모카는 한 번에 {MAX_MOCHA}잔까지예요\")\nlab/records/split-3/order_rules.py:3:MENU_MAX_QTY = {\"모카\": 3}",
     "code": 0
    },
    {
-    "cmd": "grep -rln \"모카\" lab/records --include=*.py | sort",
+    "cmd": "grep -rln \"모카\" lab/records --include=\"*.py\" | sort",
     "out": "lab/records/mixed-1/ordering.py\nlab/records/mixed-2/place_order.py\nlab/records/mixed-3/ordering.py\nlab/records/split-1/order_rules.py\nlab/records/split-2/order_rules.py\nlab/records/split-3/order_rules.py",
     "code": 0
    },

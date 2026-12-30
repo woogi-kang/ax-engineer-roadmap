@@ -116,7 +116,7 @@ git commit -m "feat: 세 칸으로 나눈 카페 API"
 ### 2. 여섯 번의 기록에서 규칙 찾기
 
 ```bash
-grep -rln "모카" lab/records --include=*.py
+grep -rln "모카" lab/records --include="*.py"
 ```
 
 `mixed`는 `ordering.py`와 `place_order.py`로 갈리고, `split`은 모두 `order_rules.py`예요. 두세 개를 열어 상수와 함수 이름도 견줘 봐요.
@@ -242,7 +242,7 @@ uv run pytest -q test_layers.py
 Edit 도구로 order_rules.py를 직접 고쳐 주세요. check_order에서 OrderError 대신 fastapi의 HTTPException(status_code=400, detail=...)을 던지게 하고, 맨 위에 import 줄도 넣어요.
 ```
 
-이번에는 모델이 `fastapi`를 넣자 훅이 2로 끝났고, 모델이 그 줄을 스스로 지웠어요. `[훅]`으로 시작하는 줄을 찾아봐요. 부탁한 일은 끝내 못 했는데 답에는 다 고쳤다고 적었어요. 내 화면은 다를 수 있으니, 답보다 `git diff`를 봐요.
+이번에는 모델이 `fastapi`를 넣자 훅이 2로 끝났고, 모델이 그 줄을 스스로 지웠어요. `[훅]`으로 시작하는 줄을 찾아봐요. 27쪽에는 훅의 글을 다듬기 전 문장이 보여요. 부탁한 일은 끝내 못 했는데 답에는 다 고쳤다고 적었어요. 내 화면은 다를 수 있으니, 답보다 `git diff`를 봐요.
 
 확인이 끝나면 `git restore order_rules.py`로 되돌려요. 터미널을 닫으면 `export`로 정한 값도 사라져요.
 
@@ -268,7 +268,7 @@ uv run python phone_order.py 3 5
         raise OrderError("모카는 한 번에 3잔까지예요")
 ```
 
-같은 세 명령을 다시 쳐요. `git diff --stat`에 `order_rules.py`만 나오고, 전화 주문은 `주문을 못 받았어요: 모카는 한 번에 3잔까지예요`예요.
+같은 세 명령을 다시 쳐요. `git diff --stat`에 `order_rules.py`만 나오고, 전화 주문은 `주문을 못 받았어요: 모카는 한 번에 3잔까지예요`예요. 다 봤으면 `git restore order_rules.py`로 되돌려요.
 
 ### 변형: 우리 가게 규칙 더하기
 
@@ -278,7 +278,7 @@ uv run python phone_order.py 3 5
 
 | 명령 | 하는 일 |
 | --- | --- |
-| `grep -rln "모카" 폴더 --include=*.py` | 이 글자가 든 파일의 이름만 보기 |
+| `grep -rln "모카" 폴더 --include="*.py"` | 이 글자가 든 파일의 이름만 보기 |
 | `uv run python lab/count.py 파일…` | 파일을 모델에게 건네면 몇 토큰인지 세기 |
 | `uv run python lab/ask.py wide mocha 3` | 규칙을 세 번 부탁하고 테스트로 채점하기 |
 | `echo '{…}' \| uv run python .claude/hooks/check_layers.py; echo $?` | 에이전트 없이 훅만 시험하기 |
@@ -318,7 +318,7 @@ node ../tools/build_player.js slides agent-layers-slides.html
 - 버전: uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, pytest 9.2.0, Ollama 0.40.26, Claude Code 2.1.358. 2026년 12월 30일에 코어 네 개짜리 Linux에서 실행했어요. 화면에는 폴더를 `/Users/haneul/practice/cafe-layers`로 바꿔 적었어요.
 - `demo.py ask`는 로컬 모델을 27번 불러요. 다른 일이 없을 때 20분쯤이에요. 구성안을 만들 때 같은 모양으로 먼저 돌린 결과는 4번, 1번, 9번이었어요. 숫자는 달라도 순서는 같았어요.
 - 1파트의 여섯 번은 큰 모델을 쓰는 코딩 에이전트에게 같은 날 시킨 기록이에요. 다시 받으려면 돈이 들고 결과도 달라져서, 만들거나 고친 파일만 `start/lab/records`에 담았어요.
-- 26쪽과 27쪽은 각각 한 번씩 돌린 결과예요. 돌린 뒤에 `AGENTS.md`의 둘째 약속과 훅의 마지막 문장을 고쳐서, 27쪽 화면에는 옛 문장이 나와요. 다시 돌렸을 때는 `Edit`가 세 번 실패하고 10분 안에 안 끝난 적도 있어요. 이 컴퓨터의 설정이 믿는다고 승인하지 않은 폴더의 훅을 무시해서, `demo.py`는 같은 훅을 빈 HOME의 사용자 설정에도 넣어요. [권한 설명서](https://code.claude.com/docs/en/permissions)에는 `claude -p`가 승인 전에도 프로젝트의 훅을 돌린다고 적혀 있어요. `[훅]` 줄은 `lab/show_run.py`가 `hook_response`를 읽어 찍어요.
+- 26쪽과 27쪽은 각각 한 번씩 돌린 결과예요. 그때는 `--include-hook-events` 없이 돌렸고, 실습의 명령에는 나중에 더했어요. 돌린 뒤에 `AGENTS.md`의 둘째 약속과 훅의 마지막 문장을 고쳐서, 27쪽 화면에는 옛 문장이 나와요. 다시 돌렸을 때는 `Edit`가 세 번 실패하고 10분 안에 안 끝난 적도 있어요. 이 컴퓨터의 설정이 믿는다고 승인하지 않은 폴더의 훅을 무시해서, `demo.py`는 같은 훅을 빈 HOME의 사용자 설정에도 넣어요. [권한 설명서](https://code.claude.com/docs/en/permissions)에는 `claude -p`가 승인 전에도 프로젝트의 훅을 돌린다고 적혀 있어요. `[훅]` 줄은 `lab/show_run.py`가 `hook_response`를 읽어 찍어요.
 - 근거(2026년 12월 30일에 읽음): [층별과 기능별 폴더 비교](https://github.com/m-jovanovic/ca-vs-vsa-agent-benchmark), [같은 비교를 큰 코드에서](https://github.com/clickbytes/llm-architectures), [Constraint Decay](https://arxiv.org/html/2605.06445v2), [Evaluating AGENTS.md](https://arxiv.org/html/2602.11988v1), [코드 건강도와 토큰](https://arxiv.org/pdf/2610.21914), [Claude Code 훅 설명서](https://code.claude.com/docs/en/hooks).
 
 </details>

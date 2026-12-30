@@ -10,7 +10,7 @@
    "title": "여섯 번의 기록에서 규칙이 든 파일 찾기",
    "steps": [
     {
-     "cmd": "grep -rln \"모카\" lab/records --include=*.py | sort",
+     "cmd": "grep -rln \"모카\" lab/records --include=\"*.py\" | sort",
      "out": [
       "lab/records/mixed-1/ordering.py",
       "lab/records/mixed-2/place_order.py",
