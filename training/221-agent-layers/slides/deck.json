@@ -1,0 +1,90 @@
+{
+  "v": 4,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-30T03:00:00Z"
+  },
+  "lists": "js",
+  "title": "에이전트와 함께 고치기",
+  "order": [
+    "cover",
+    "toc",
+    "three",
+    "names",
+    "same",
+    "changed",
+    "window",
+    "count",
+    "both",
+    "try",
+    "first",
+    "guess",
+    "wide",
+    "narrow",
+    "forgot",
+    "widen",
+    "score",
+    "fair",
+    "agents",
+    "whatwrite",
+    "request_gate",
+    "layers",
+    "hookcode",
+    "settings",
+    "hooktry",
+    "claimed",
+    "hookrun",
+    "webonly",
+    "stat",
+    "checklist",
+    "research",
+    "when",
+    "trouble",
+    "recap"
+  ],
+  "sections": {
+    "p1": {
+      "description": "같은 부탁, 다른 자리",
+      "start": "three"
+    },
+    "p2": {
+      "description": "규칙 하나를 고칠 때 읽을 양",
+      "start": "window"
+    },
+    "p3": {
+      "description": "잘못 나누면 더 자주 틀려요",
+      "start": "narrow"
+    },
+    "p4": {
+      "description": "규칙의 자리를 적어 두기",
+      "start": "agents"
+    },
+    "p5": {
+      "description": "방향 시험을 훅에 걸기",
+      "start": "layers"
+    },
+    "p6": {
+      "description": "고친 것은 사람이 검토해요",
+      "start": "webonly"
+    },
+    "wrap": {
+      "description": "정리",
+      "start": "trouble"
+    },
+    "intro": {
+      "description": "들어가기",
+      "start": "cover"
+    }
+  },
+  "faces": {
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

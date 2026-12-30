@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/203-cloud-choose/cloud-choose-slides.html) · [PDF 받기](https://axroadmap.com/decks/203-cloud-choose/cloud-choose-slides.pdf) | [AWS와 GCP 11강 · 에이전트에게 클라우드 맡기기](../202-cloud-agent-ops) | 준비 중 |
+| [브라우저로 열기](https://axroadmap.com/decks/203-cloud-choose/cloud-choose-slides.html) · [PDF 받기](https://axroadmap.com/decks/203-cloud-choose/cloud-choose-slides.pdf) | [AWS와 GCP 11강 · 에이전트에게 클라우드 맡기기](../202-cloud-agent-ops) | [풀스택 코드 구조 1강 · 규칙을 웹에서 떼어 내기](../219-fastapi-layers) |
 
 <!-- /curriculum:top -->
 
@@ -259,6 +259,6 @@ bash tools/demo.sh
 
 <!-- curriculum:nav -->
 
-[← 이전: AWS와 GCP 11강 · 에이전트에게 클라우드 맡기기](../202-cloud-agent-ops) · [커리큘럼](../README.md)
+[← 이전: AWS와 GCP 11강 · 에이전트에게 클라우드 맡기기](../202-cloud-agent-ops) · [커리큘럼](../README.md) · [다음: 풀스택 코드 구조 1강 · 규칙을 웹에서 떼어 내기 →](../219-fastapi-layers)
 
 <!-- /curriculum:nav -->

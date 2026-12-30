@@ -1,0 +1,224 @@
+{
+ "versions": {
+  "python": "3.15.3",
+  "fastapi": "0.168.3",
+  "psycopg": "3.3.10",
+  "psycopg-pool": "3.3.4",
+  "pydantic": "2.14.4",
+  "pytest": "9.2.0",
+  "redis": "8.2.1",
+  "uv": "uv 0.14.0 (x86_64-unknown-linux-gnu)",
+  "postgres": "18.7 (Debian 18.7-1.pgdg13+5)",
+  "redis-server": "Redis server v=8.12.2 sha=00000000:1 malloc=jemalloc-5.3.0 bits=64 build=4075812f0896f161"
+ },
+ "scenes": {
+  "load": [
+   {
+    "cmd": "docker exec -i my-pg psql -U postgres -d layers_demo < cafe.sql",
+    "out": "DROP TABLE\nDROP TABLE\nDROP TABLE\nCREATE TABLE\nCREATE TABLE\nCREATE TABLE\nINSERT 0 4\nINSERT 0 1"
+   },
+   {
+    "cmd": "docker exec -i my-pg psql -U postgres -d layers_test < cafe.sql",
+    "out": "DROP TABLE\nDROP TABLE\nDROP TABLE\nCREATE TABLE\nCREATE TABLE\nCREATE TABLE\nINSERT 0 4\nINSERT 0 1"
+   }
+  ],
+  "start_tests": [
+   {
+    "cmd": "uv run pytest -q",
+    "out": "................................................           [100%]\n48 passed in 15.70s"
+   }
+  ],
+  "first": [
+   {
+    "cmd": "uv run first_try.py 2 1",
+    "out": "Traceback (most recent call last):\n  File \"/Users/haneul/practice/cafe-layers/first_try.py\", line 13, in <module>\n    print(create_order(order, BackgroundTasks(), {\"id\": 1}, conn))\n          ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/haneul/practice/cafe-layers/orders.py\", line 31, in create_order\n    raise HTTPException(status_code=400, detail=f\"{menu['name']}는 품절이에요\")\nfastapi.exceptions.HTTPException: 400: 라떼는 품절이에요"
+   },
+   {
+    "cmd": "uv run first_try.py 3 2",
+    "out": "{'id': 1, 'menuId': 3, 'qty': 2, 'status': '접수'}"
+   },
+   {
+    "cmd": "docker exec my-pg psql -U postgres -d layers_demo -c \"SELECT * FROM orders\"",
+    "out": " id | menu_id | user_id | qty | status\n----+---------+---------+-----+--------\n  1 |       3 |       1 |   2 | 접수\n(1 row)"
+   },
+   {
+    "cmd": "docker exec my-redis redis-cli -n 2 LLEN jobs:waiting",
+    "out": "0"
+   }
+  ],
+  "rule_alone": [
+   {
+    "cmd": "uv run python -c \"from order_rules import check_order; check_order({'name': '모카', 'soldOut': False}, 3)\"",
+    "out": ""
+   },
+   {
+    "cmd": "uv run python -c \"from order_rules import check_order; check_order({'name': '라떼', 'soldOut': True}, 2)\"",
+    "out": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    from order_rules import check_order; check_order({'name': '라떼', 'soldOut': True}, 2)\n                                         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/haneul/practice/cafe-layers/order_rules.py\", line 9, in check_order\n    raise OrderError(f\"{menu['name']}는 품절이에요\")\norder_rules.OrderError: 라떼는 품절이에요"
+   }
+  ],
+  "t_rules": [
+   {
+    "cmd": "uv run pytest -q",
+    "out": "................................................           [100%]\n48 passed in 12.74s"
+   }
+  ],
+  "t_store": [
+   {
+    "cmd": "uv run pytest -q",
+    "out": "................................................           [100%]\n48 passed in 14.19s"
+   }
+  ],
+  "t_service": [
+   {
+    "cmd": "uv run pytest -q",
+    "out": "................................................           [100%]\n48 passed in 15.54s"
+   }
+  ],
+  "phone": [
+   {
+    "cmd": "uv run phone_order.py 2 1",
+    "out": "주문을 못 받았어요: 라떼는 품절이에요"
+   },
+   {
+    "cmd": "uv run phone_order.py 3 2",
+    "out": "2번 주문을 받았어요"
+   },
+   {
+    "cmd": "docker exec my-redis redis-cli -n 2 LLEN jobs:waiting",
+    "out": "1"
+   }
+  ],
+  "web": [
+   {
+    "cmd": "curl -X POST -s localhost:8000/users -H \"Content-Type: application/json\" -d '{\"name\": \"haneul\", \"password\": \"cafe-pass-1\"}'",
+    "out": "{\"id\":2,\"name\":\"haneul\",\"isAdmin\":false}"
+   },
+   {
+    "cmd": "curl -X POST -s localhost:8000/orders -H \"Authorization: Bearer $TOKEN\" -H \"Content-Type: application/json\" -d '{\"menuId\": 2, \"qty\": 1}'",
+    "out": "{\"detail\":\"라떼는 품절이에요\"}"
+   },
+   {
+    "cmd": "curl -X POST -s localhost:8000/orders -H \"Authorization: Bearer $TOKEN\" -H \"Content-Type: application/json\" -d '{\"menuId\": 3, \"qty\": 2}'",
+    "out": "{\"id\":3,\"menuId\":3,\"qty\":2,\"status\":\"접수\"}"
+   },
+   {
+    "cmd": "curl -X POST -s localhost:8000/orders -H \"Authorization: Bearer $TOKEN\" -H \"Content-Type: application/json\" -d '{\"menuId\": 3, \"qty\": 50}'",
+    "out": "{\"detail\":[{\"type\":\"less_than_equal\",\"loc\":[\"body\",\"qty\"],\"msg\":\"Input should be less than or equal to 10\",\"input\":50,\"ctx\":{\"le\":10}}]}"
+   }
+  ],
+  "web_queue": [
+   {
+    "cmd": "docker exec my-redis redis-cli -n 2 LLEN jobs:waiting",
+    "out": "2"
+   }
+  ],
+  "fifty": [
+   {
+    "cmd": "uv run phone_order.py 3 50",
+    "out": "Traceback (most recent call last):\n  File \"/Users/haneul/practice/cafe-layers/phone_order.py\", line 26, in <module>\n    order = phone_order(int(sys.argv[1]), int(sys.argv[2]))\n  File \"/Users/haneul/practice/cafe-layers/phone_order.py\", line 18, in phone_order\n    order = place_order(conn, later, PHONE_USER, menu_id, qty)\n  File \"/Users/haneul/practice/cafe-layers/order_service.py\", line 9, in place_order\n    order = order_store.add_order(conn, menu_id, user_id, qty)\n  File \"/Users/haneul/practice/cafe-layers/order_store.py\", line 14, in add_order\n    return conn.execute(sql, (menu_id, user_id, qty)).fetchone()\n           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/haneul/practice/cafe-layers/.venv/lib/python3.15/site-packages/psycopg/connection.py\", line 316, in execute\n    raise ex.with_traceback(None)\npsycopg.errors.CheckViolation: new row for relation \"orders\" violates check constraint \"orders_qty_check\"\nDETAIL:  Failing row contains (4, 3, 1, 50, 접수)."
+   }
+  ],
+  "fifty_fixed": [
+   {
+    "cmd": "uv run phone_order.py 3 50",
+    "out": "주문을 못 받았어요: 한 번에 1잔부터 10잔까지예요"
+   }
+  ],
+  "t_qty": [
+   {
+    "cmd": "uv run pytest -q",
+    "out": "................................................           [100%]\n48 passed in 15.11s"
+   }
+  ],
+  "time_rules": [
+   {
+    "cmd": "uv run pytest -q test_order_rules.py",
+    "out": ".....                                                      [100%]\n5 passed in 0.01s"
+   }
+  ],
+  "time_orders": [
+   {
+    "cmd": "uv run pytest -q test_orders.py",
+    "out": ".......                                                    [100%]\n7 passed in 2.19s"
+   }
+  ],
+  "t_all": [
+   {
+    "cmd": "uv run pytest -q",
+    "out": "........................................................   [100%]\n56 passed in 14.45s"
+   }
+  ],
+  "t_bad_orders": [
+   {
+    "cmd": "uv run pytest -q test_orders.py",
+    "out": ".......                                                    [100%]\n7 passed in 1.88s"
+   }
+  ],
+  "phone_bad": [
+   {
+    "cmd": "uv run phone_order.py 2 1",
+    "out": "Traceback (most recent call last):\n  File \"/Users/haneul/practice/cafe-layers/phone_order.py\", line 26, in <module>\n    order = phone_order(int(sys.argv[1]), int(sys.argv[2]))\n  File \"/Users/haneul/practice/cafe-layers/phone_order.py\", line 18, in phone_order\n    order = place_order(conn, later, PHONE_USER, menu_id, qty)\n  File \"/Users/haneul/practice/cafe-layers/order_service.py\", line 8, in place_order\n    check_order(menu, menu_id, qty)\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/haneul/practice/cafe-layers/order_rules.py\", line 14, in check_order\n    raise HTTPException(status_code=400, detail=f\"{menu['name']}는 품절이에요\")\nfastapi.exceptions.HTTPException: 400: 라떼는 품절이에요"
+   }
+  ],
+  "t_bad_rules": [
+   {
+    "cmd": "uv run pytest -q test_order_rules.py",
+    "out": "..F..                                                      [100%]\n============================ FAILURES ============================\n_ test_reject[menu1-2-1-\\ub77c\\ub5bc\\ub294 \\ud488\\uc808\\uc774\\uc5d0\\uc694] _\n\nmenu = {'name': '라떼', 'soldOut': True}, menu_id = 2, qty = 1\nreason = '라떼는 품절이에요'\n\n    @pytest.mark.parametrize(\n        \"menu, menu_id, qty, reason\",\n        [\n            (None, 99, 1, \"99번 메뉴는 없어요\"),\n            (LATTE, 2, 1, \"라떼는 품절이에요\"),\n            (MOCHA, 3, 0, \"한 번에 1잔부터 10잔까지예요\"),\n            (MOCHA, 3, 11, \"한 번에 1잔부터 10잔까지예요\"),\n        ],\n    )\n    def test_reject(menu, menu_id, qty, reason):\n        with pytest.raises(OrderError, match=reason):\n>           check_order(menu, menu_id, qty)\n\ntest_order_rules.py:24:\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\nmenu = {'name': '라떼', 'soldOut': True}, menu_id = 2, qty = 1\n\n    def check_order(menu, menu_id, qty):\n        if menu is None:\n            raise OrderError(f\"{menu_id}번 메뉴는 없어요\")\n        if menu[\"soldOut\"]:\n>           raise HTTPException(status_code=400, detail=f\"{menu['name']}는 품절이에요\")\nE           fastapi.exceptions.HTTPException: 400: 라떼는 품절이에요\n\norder_rules.py:14: HTTPException\n==================== short test summary info =====================\nFAILED test_order_rules.py::test_reject[menu1-2-1-\\ub77c\\ub5bc\\ub294 \\ud488\\uc808\\uc774\\uc5d0\\uc694]\n1 failed, 4 passed in 0.03s"
+   }
+  ],
+  "t_bad": [
+   {
+    "cmd": "uv run pytest -q test_layers.py",
+    "out": "F..                                                        [100%]\n============================ FAILURES ============================\n______ test_inside_does_not_import_outside[order_rules.py] _______\n\nname = 'order_rules.py'\n\n    @pytest.mark.parametrize(\"name\", FORBIDDEN)\n    def test_inside_does_not_import_outside(name):\n>       assert read_imports(name) & FORBIDDEN[name] == set()\nE       AssertionError: assert {'fastapi'} == set()\nE\nE         Extra items in the left set:\nE         'fastapi'\nE         Use -v to get more diff\n\ntest_layers.py:25: AssertionError\n==================== short test summary info =====================\nFAILED test_layers.py::test_inside_does_not_import_outside[order_rules.py]\n1 failed, 2 passed in 0.03s"
+   }
+  ],
+  "t_end": [
+   {
+    "cmd": "uv run pytest -q",
+    "out": "........................................................   [100%]\n56 passed in 15.97s"
+   }
+  ]
+ },
+ "code": {
+  "start/orders.py": "from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException\n\nfrom auth import get_admin, get_user\nfrom db import MENU_COLS, ORDER_COLS, get_conn\nfrom jobs import add_job\nfrom models import Order, OrderIn, OrderPatch\n\nrouter = APIRouter(prefix=\"/orders\", tags=[\"주문\"])\n\n\n@router.get(\"\")\ndef read_orders(user=Depends(get_user), conn=Depends(get_conn, scope=\"function\")) -> list[Order]:\n    if user[\"isAdmin\"]:\n        return conn.execute(f\"SELECT {ORDER_COLS} FROM orders ORDER BY id\").fetchall()\n    sql = f\"SELECT {ORDER_COLS} FROM orders WHERE user_id = %s ORDER BY id\"\n    return conn.execute(sql, (user[\"id\"],)).fetchall()\n\n\n@router.post(\"\", status_code=201)\ndef create_order(\n    order: OrderIn,\n    tasks: BackgroundTasks,\n    user=Depends(get_user),\n    conn=Depends(get_conn, scope=\"function\"),\n) -> Order:\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE id = %s\"\n    menu = conn.execute(sql, (order.menuId,)).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=400, detail=f\"{order.menuId}번 메뉴는 없어요\")\n    if menu[\"soldOut\"]:\n        raise HTTPException(status_code=400, detail=f\"{menu['name']}는 품절이에요\")\n    sql = f\"\"\"\n    INSERT INTO orders (menu_id, user_id, qty) VALUES (%s, %s, %s)\n    RETURNING {ORDER_COLS}\n    \"\"\"\n    saved = conn.execute(sql, (order.menuId, user[\"id\"], order.qty)).fetchone()\n    tasks.add_task(add_job, \"receipt\", saved[\"id\"])\n    return saved\n\n\n@router.patch(\"/{order_id}\", dependencies=[Depends(get_admin)])\ndef change_status(\n    order_id: int, body: OrderPatch, conn=Depends(get_conn, scope=\"function\")\n) -> Order:\n    sql = f\"UPDATE orders SET status = %s WHERE id = %s RETURNING {ORDER_COLS}\"\n    order = conn.execute(sql, (body.status, order_id)).fetchone()\n    if order is None:\n        raise HTTPException(status_code=404, detail=f\"{order_id}번 주문은 없어요\")\n    return order\n",
+  "start/models.py": "from typing import Literal\n\nfrom pydantic import BaseModel, Field\n\n\nclass MenuIn(BaseModel):\n    name: str\n    price: int = Field(gt=0)\n    soldOut: bool = False\n\n\nclass Menu(BaseModel):\n    id: int\n    name: str\n    price: int\n    soldOut: bool\n\n\nclass OrderIn(BaseModel):\n    menuId: int\n    qty: int = Field(default=1, ge=1, le=10)\n\n\nclass Order(BaseModel):\n    id: int\n    menuId: int\n    qty: int\n    status: str\n\n\nclass OrderPatch(BaseModel):\n    status: Literal[\"접수\", \"완료\"]\n\n\nclass UserIn(BaseModel):\n    name: str = Field(min_length=1)\n    password: str = Field(min_length=8, max_length=128)\n\n\nclass User(BaseModel):\n    id: int\n    name: str\n    isAdmin: bool\n\n\nclass Token(BaseModel):\n    access_token: str\n    token_type: str\n\n\nclass Fee(BaseModel):\n    company: str\n    fee: int\n\n\nclass Job(BaseModel):\n    id: int\n    kind: str\n    status: str\n    result: str | None = None\n",
+  "start/menus.py": "import psycopg\nfrom fastapi import APIRouter, Depends, HTTPException\n\nfrom auth import get_admin\nfrom cache import forget, load, save\nfrom db import MENU_COLS, connect, get_conn, wait_turn\nfrom models import Menu, MenuIn\n\nrouter = APIRouter(prefix=\"/menus\", tags=[\"메뉴\"])\n\n\ndef clear_menus():\n    yield\n    forget(\"menus\")\n\n\nchange = [Depends(clear_menus, scope=\"function\"), Depends(get_admin)]\n\n\n@router.get(\"\", dependencies=[Depends(wait_turn, scope=\"function\")])\ndef read_menus(maxPrice: int | None = None) -> list[Menu]:\n    if maxPrice is not None:\n        sql = f\"SELECT {MENU_COLS} FROM menus WHERE price <= %s ORDER BY id\"\n        with connect() as conn:\n            return conn.execute(sql, (maxPrice,)).fetchall()\n    menus = load(\"menus\")\n    if menus is None:\n        with connect() as conn:\n            menus = conn.execute(f\"SELECT {MENU_COLS} FROM menus ORDER BY id\").fetchall()\n        save(\"menus\", menus, 60)\n    return menus\n\n\n@router.get(\"/{menu_id}\")\ndef read_menu(menu_id: int, conn=Depends(get_conn, scope=\"function\")) -> Menu:\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE id = %s\"\n    menu = conn.execute(sql, (menu_id,)).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n    return menu\n\n\n@router.post(\"\", status_code=201, dependencies=change)\ndef create_menu(body: MenuIn, conn=Depends(get_conn, scope=\"function\")) -> Menu:\n    sql = f\"\"\"\n    INSERT INTO menus (name, price, sold_out) VALUES (%s, %s, %s)\n    RETURNING {MENU_COLS}\n    \"\"\"\n    return conn.execute(sql, (body.name, body.price, body.soldOut)).fetchone()\n\n\n@router.put(\"/{menu_id}\", dependencies=change)\ndef replace_menu(menu_id: int, body: MenuIn, conn=Depends(get_conn, scope=\"function\")) -> Menu:\n    sql = f\"\"\"\n    UPDATE menus SET name = %s, price = %s, sold_out = %s WHERE id = %s\n    RETURNING {MENU_COLS}\n    \"\"\"\n    values = (body.name, body.price, body.soldOut, menu_id)\n    menu = conn.execute(sql, values).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n    return menu\n\n\n@router.delete(\"/{menu_id}\", status_code=204, dependencies=change)\ndef delete_menu(menu_id: int, conn=Depends(get_conn, scope=\"function\")):\n    sql = \"DELETE FROM menus WHERE id = %s RETURNING id\"\n    try:\n        row = conn.execute(sql, (menu_id,)).fetchone()\n    except psycopg.errors.ForeignKeyViolation:\n        raise HTTPException(\n            status_code=400, detail=\"주문이 있는 메뉴는 지울 수 없어요. 품절로 바꿔 주세요\"\n        )\n    if row is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n",
+  "start/test_orders.py": "import pytest\n\n\ndef test_create_order(client, guest):\n    res = client.post(\"/orders\", json={\"menuId\": 1, \"qty\": 2}, headers=guest)\n    assert res.status_code == 201\n    assert res.json()[\"qty\"] == 2\n    assert res.json()[\"status\"] == \"접수\"\n\n\ndef test_sold_out_is_400(client, guest):\n    res = client.post(\"/orders\", json={\"menuId\": 2}, headers=guest)\n    assert res.status_code == 400\n    assert res.json()[\"detail\"] == \"라떼는 품절이에요\"\n    assert client.get(\"/orders\", headers=guest).json() == []\n\n\n@pytest.mark.parametrize(\"qty, status\", [(0, 422), (1, 201), (10, 201), (11, 422)])\ndef test_qty_limits(client, guest, qty, status):\n    res = client.post(\"/orders\", json={\"menuId\": 1, \"qty\": qty}, headers=guest)\n    assert res.status_code == status\n\n\ndef test_ordered_menu_cannot_be_deleted(client, guest, owner):\n    client.post(\"/orders\", json={\"menuId\": 1}, headers=guest)\n    res = client.delete(\"/menus/1\", headers=owner)\n    assert res.status_code == 400\n",
+  "start/cafe.sql": "DROP TABLE IF EXISTS orders;\nDROP TABLE IF EXISTS menus;\nDROP TABLE IF EXISTS users;\n\nCREATE TABLE menus (\n  id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  name text NOT NULL,\n  price integer NOT NULL CHECK (price > 0),\n  sold_out boolean NOT NULL DEFAULT false\n);\n\nCREATE TABLE users (\n  id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  name text NOT NULL UNIQUE,\n  password_hash text NOT NULL,\n  is_admin boolean NOT NULL DEFAULT false\n);\n\nCREATE TABLE orders (\n  id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  menu_id integer NOT NULL REFERENCES menus (id),\n  user_id integer NOT NULL REFERENCES users (id),\n  qty integer NOT NULL CHECK (qty BETWEEN 1 AND 10),\n  status text NOT NULL DEFAULT '접수'\n);\n\nINSERT INTO menus (name, price, sold_out) VALUES\n  ('아메리카노', 4500, false),\n  ('라떼', 5000, true),\n  ('모카', 5500, false),\n  ('녹차', 4800, false);\n\nINSERT INTO users (name, password_hash) VALUES\n  ('전화 주문', '$argon2id$v=19$m=65536,t=3,p=4$hus4ngkR9rfemFnAayGdlA$R+l2DO9soxCNRuIBl5qMwOWVH2OaaBhO95xdLcjM8PA');\n",
+  "start/.env.example": "DSN=\"host=localhost port=5432 dbname=layers_demo user=postgres password=여기에_비밀번호\"\nSECRET_KEY=여기에_openssl_rand_-hex_32로_만든_값\nALLOW_ORIGIN=http://localhost:5173\nFEE_URL=http://127.0.0.1:9000\nREDIS_URL=redis://localhost:6379/2\nMAIL_URL=http://127.0.0.1:9100\n",
+  "first_try.py": "import sys\n\nfrom fastapi import BackgroundTasks\n\nfrom db import connect, pool\nfrom models import OrderIn\nfrom orders import create_order\n\norder = OrderIn(menuId=int(sys.argv[1]), qty=int(sys.argv[2]))\n\nwith pool:\n    with connect() as conn:\n        print(create_order(order, BackgroundTasks(), {\"id\": 1}, conn))\n",
+  "steps/1-rules/order_rules.py": "class OrderError(Exception):\n    pass\n\n\ndef check_order(menu, menu_id):\n    if menu is None:\n        raise OrderError(f\"{menu_id}번 메뉴는 없어요\")\n    if menu[\"soldOut\"]:\n        raise OrderError(f\"{menu['name']}는 품절이에요\")\n",
+  "steps/1-rules/orders.py": "from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException\n\nfrom auth import get_admin, get_user\nfrom db import MENU_COLS, ORDER_COLS, get_conn\nfrom jobs import add_job\nfrom models import Order, OrderIn, OrderPatch\nfrom order_rules import OrderError, check_order\n\nrouter = APIRouter(prefix=\"/orders\", tags=[\"주문\"])\n\n\n@router.get(\"\")\ndef read_orders(user=Depends(get_user), conn=Depends(get_conn, scope=\"function\")) -> list[Order]:\n    if user[\"isAdmin\"]:\n        return conn.execute(f\"SELECT {ORDER_COLS} FROM orders ORDER BY id\").fetchall()\n    sql = f\"SELECT {ORDER_COLS} FROM orders WHERE user_id = %s ORDER BY id\"\n    return conn.execute(sql, (user[\"id\"],)).fetchall()\n\n\n@router.post(\"\", status_code=201)\ndef create_order(\n    order: OrderIn,\n    tasks: BackgroundTasks,\n    user=Depends(get_user),\n    conn=Depends(get_conn, scope=\"function\"),\n) -> Order:\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE id = %s\"\n    menu = conn.execute(sql, (order.menuId,)).fetchone()\n    try:\n        check_order(menu, order.menuId)\n    except OrderError as error:\n        raise HTTPException(status_code=400, detail=str(error))\n    sql = f\"\"\"\n    INSERT INTO orders (menu_id, user_id, qty) VALUES (%s, %s, %s)\n    RETURNING {ORDER_COLS}\n    \"\"\"\n    saved = conn.execute(sql, (order.menuId, user[\"id\"], order.qty)).fetchone()\n    tasks.add_task(add_job, \"receipt\", saved[\"id\"])\n    return saved\n\n\n@router.patch(\"/{order_id}\", dependencies=[Depends(get_admin)])\ndef change_status(\n    order_id: int, body: OrderPatch, conn=Depends(get_conn, scope=\"function\")\n) -> Order:\n    sql = f\"UPDATE orders SET status = %s WHERE id = %s RETURNING {ORDER_COLS}\"\n    order = conn.execute(sql, (body.status, order_id)).fetchone()\n    if order is None:\n        raise HTTPException(status_code=404, detail=f\"{order_id}번 주문은 없어요\")\n    return order\n",
+  "steps/2-store/orders.py": "from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException\n\nimport order_store\nfrom auth import get_admin, get_user\nfrom db import get_conn\nfrom jobs import add_job\nfrom models import Order, OrderIn, OrderPatch\nfrom order_rules import OrderError, check_order\n\nrouter = APIRouter(prefix=\"/orders\", tags=[\"주문\"])\n\n\n@router.get(\"\")\ndef read_orders(user=Depends(get_user), conn=Depends(get_conn, scope=\"function\")) -> list[Order]:\n    return order_store.list_orders(conn, None if user[\"isAdmin\"] else user[\"id\"])\n\n\n@router.post(\"\", status_code=201)\ndef create_order(\n    order: OrderIn,\n    tasks: BackgroundTasks,\n    user=Depends(get_user),\n    conn=Depends(get_conn, scope=\"function\"),\n) -> Order:\n    menu = order_store.find_menu(conn, order.menuId)\n    try:\n        check_order(menu, order.menuId)\n    except OrderError as error:\n        raise HTTPException(status_code=400, detail=str(error))\n    saved = order_store.add_order(conn, order.menuId, user[\"id\"], order.qty)\n    tasks.add_task(add_job, \"receipt\", saved[\"id\"])\n    return saved\n\n\n@router.patch(\"/{order_id}\", dependencies=[Depends(get_admin)])\ndef change_status(\n    order_id: int, body: OrderPatch, conn=Depends(get_conn, scope=\"function\")\n) -> Order:\n    order = order_store.set_status(conn, order_id, body.status)\n    if order is None:\n        raise HTTPException(status_code=404, detail=f\"{order_id}번 주문은 없어요\")\n    return order\n",
+  "end/order_store.py": "from db import MENU_COLS, ORDER_COLS\n\n\ndef find_menu(conn, menu_id):\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE id = %s\"\n    return conn.execute(sql, (menu_id,)).fetchone()\n\n\ndef add_order(conn, menu_id, user_id, qty):\n    sql = f\"\"\"\n    INSERT INTO orders (menu_id, user_id, qty) VALUES (%s, %s, %s)\n    RETURNING {ORDER_COLS}\n    \"\"\"\n    return conn.execute(sql, (menu_id, user_id, qty)).fetchone()\n\n\ndef list_orders(conn, user_id=None):\n    if user_id is None:\n        return conn.execute(f\"SELECT {ORDER_COLS} FROM orders ORDER BY id\").fetchall()\n    sql = f\"SELECT {ORDER_COLS} FROM orders WHERE user_id = %s ORDER BY id\"\n    return conn.execute(sql, (user_id,)).fetchall()\n\n\ndef set_status(conn, order_id, status):\n    sql = f\"UPDATE orders SET status = %s WHERE id = %s RETURNING {ORDER_COLS}\"\n    return conn.execute(sql, (status, order_id)).fetchone()\n",
+  "steps/3-service/order_service.py": "import order_store\nfrom jobs import add_job\nfrom order_rules import check_order\n\n\ndef place_order(conn, later, user_id, menu_id, qty):\n    menu = order_store.find_menu(conn, menu_id)\n    check_order(menu, menu_id)\n    order = order_store.add_order(conn, menu_id, user_id, qty)\n    later(add_job, \"receipt\", order[\"id\"])\n    return order\n",
+  "end/orders.py": "from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException\n\nimport order_store\nfrom auth import get_admin, get_user\nfrom db import get_conn\nfrom models import Order, OrderIn, OrderPatch\nfrom order_rules import OrderError\nfrom order_service import place_order\n\nrouter = APIRouter(prefix=\"/orders\", tags=[\"주문\"])\n\n\n@router.get(\"\")\ndef read_orders(user=Depends(get_user), conn=Depends(get_conn, scope=\"function\")) -> list[Order]:\n    return order_store.list_orders(conn, None if user[\"isAdmin\"] else user[\"id\"])\n\n\n@router.post(\"\", status_code=201)\ndef create_order(\n    order: OrderIn,\n    tasks: BackgroundTasks,\n    user=Depends(get_user),\n    conn=Depends(get_conn, scope=\"function\"),\n) -> Order:\n    try:\n        return place_order(conn, tasks.add_task, user[\"id\"], order.menuId, order.qty)\n    except OrderError as error:\n        raise HTTPException(status_code=400, detail=str(error))\n\n\n@router.patch(\"/{order_id}\", dependencies=[Depends(get_admin)])\ndef change_status(\n    order_id: int, body: OrderPatch, conn=Depends(get_conn, scope=\"function\")\n) -> Order:\n    order = order_store.set_status(conn, order_id, body.status)\n    if order is None:\n        raise HTTPException(status_code=404, detail=f\"{order_id}번 주문은 없어요\")\n    return order\n",
+  "end/phone_order.py": "import sys\n\nfrom db import connect, pool\nfrom order_rules import OrderError\nfrom order_service import place_order\n\nPHONE_USER = 1\n\n\ndef phone_order(menu_id, qty):\n    jobs = []\n\n    def later(*job):\n        jobs.append(job)\n\n    with pool:\n        with connect() as conn:\n            order = place_order(conn, later, PHONE_USER, menu_id, qty)\n        for add, *args in jobs:\n            add(*args)\n    return order\n\n\nif __name__ == \"__main__\":\n    try:\n        order = phone_order(int(sys.argv[1]), int(sys.argv[2]))\n        print(f\"{order['id']}번 주문을 받았어요\")\n    except OrderError as error:\n        print(f\"주문을 못 받았어요: {error}\")\n",
+  "end/order_rules.py": "MAX_QTY = 10\n\n\nclass OrderError(Exception):\n    pass\n\n\ndef check_order(menu, menu_id, qty):\n    if menu is None:\n        raise OrderError(f\"{menu_id}번 메뉴는 없어요\")\n    if menu[\"soldOut\"]:\n        raise OrderError(f\"{menu['name']}는 품절이에요\")\n    if not 1 <= qty <= MAX_QTY:\n        raise OrderError(f\"한 번에 1잔부터 {MAX_QTY}잔까지예요\")\n",
+  "end/order_service.py": "import order_store\nfrom jobs import add_job\nfrom order_rules import check_order\n\n\ndef place_order(conn, later, user_id, menu_id, qty):\n    menu = order_store.find_menu(conn, menu_id)\n    check_order(menu, menu_id, qty)\n    order = order_store.add_order(conn, menu_id, user_id, qty)\n    later(add_job, \"receipt\", order[\"id\"])\n    return order\n",
+  "end/models.py": "from typing import Literal\n\nfrom pydantic import BaseModel, Field\n\nfrom order_rules import MAX_QTY\n\n\nclass MenuIn(BaseModel):\n    name: str\n    price: int = Field(gt=0)\n    soldOut: bool = False\n\n\nclass Menu(BaseModel):\n    id: int\n    name: str\n    price: int\n    soldOut: bool\n\n\nclass OrderIn(BaseModel):\n    menuId: int\n    qty: int = Field(default=1, ge=1, le=MAX_QTY)\n\n\nclass Order(BaseModel):\n    id: int\n    menuId: int\n    qty: int\n    status: str\n\n\nclass OrderPatch(BaseModel):\n    status: Literal[\"접수\", \"완료\"]\n\n\nclass UserIn(BaseModel):\n    name: str = Field(min_length=1)\n    password: str = Field(min_length=8, max_length=128)\n\n\nclass User(BaseModel):\n    id: int\n    name: str\n    isAdmin: bool\n\n\nclass Token(BaseModel):\n    access_token: str\n    token_type: str\n\n\nclass Fee(BaseModel):\n    company: str\n    fee: int\n\n\nclass Job(BaseModel):\n    id: int\n    kind: str\n    status: str\n    result: str | None = None\n",
+  "end/test_order_rules.py": "import pytest\n\nfrom order_rules import OrderError, check_order\n\nMOCHA = {\"name\": \"모카\", \"soldOut\": False}\nLATTE = {\"name\": \"라떼\", \"soldOut\": True}\n\n\ndef test_ok():\n    check_order(MOCHA, 3, 2)\n\n\n@pytest.mark.parametrize(\n    \"menu, menu_id, qty, reason\",\n    [\n        (None, 99, 1, \"99번 메뉴는 없어요\"),\n        (LATTE, 2, 1, \"라떼는 품절이에요\"),\n        (MOCHA, 3, 0, \"한 번에 1잔부터 10잔까지예요\"),\n        (MOCHA, 3, 11, \"한 번에 1잔부터 10잔까지예요\"),\n    ],\n)\ndef test_reject(menu, menu_id, qty, reason):\n    with pytest.raises(OrderError, match=reason):\n        check_order(menu, menu_id, qty)\n",
+  "end/test_layers.py": "import ast\nfrom pathlib import Path\n\nimport pytest\n\nFORBIDDEN = {\n    \"order_rules.py\": {\"fastapi\", \"psycopg\", \"db\", \"jobs\", \"models\", \"order_store\", \"order_service\", \"orders\"},\n    \"order_store.py\": {\"fastapi\", \"jobs\", \"models\", \"order_service\", \"orders\"},\n    \"order_service.py\": {\"fastapi\", \"db\", \"models\", \"orders\"},\n}\n\n\ndef read_imports(name):\n    found = set()\n    for node in ast.walk(ast.parse(Path(name).read_text(encoding=\"utf-8\"))):\n        if isinstance(node, ast.Import):\n            found |= {alias.name.split(\".\")[0] for alias in node.names}\n        if isinstance(node, ast.ImportFrom):\n            found.add(node.module.split(\".\")[0])\n    return found\n\n\n@pytest.mark.parametrize(\"name\", FORBIDDEN)\ndef test_inside_does_not_import_outside(name):\n    assert read_imports(name) & FORBIDDEN[name] == set()\n",
+  "bad/order_rules.py": "from fastapi import HTTPException\n\nMAX_QTY = 10\n\n\nclass OrderError(Exception):\n    pass\n\n\ndef check_order(menu, menu_id, qty):\n    if menu is None:\n        raise OrderError(f\"{menu_id}번 메뉴는 없어요\")\n    if menu[\"soldOut\"]:\n        raise HTTPException(status_code=400, detail=f\"{menu['name']}는 품절이에요\")\n    if not 1 <= qty <= MAX_QTY:\n        raise OrderError(f\"한 번에 1잔부터 {MAX_QTY}잔까지예요\")\n"
+ },
+ "facts": {
+  "time_rules": [
+   0.02,
+   0.01,
+   0.01
+  ],
+  "time_orders": [
+   2.21,
+   2.18,
+   2.19
+  ],
+  "lines": {
+   "before": 49,
+   "orders.py": 38,
+   "order_rules.py": 14,
+   "order_service.py": 11,
+   "order_store.py": 26,
+   "phone_order.py": 29
+  }
+ }
+}
