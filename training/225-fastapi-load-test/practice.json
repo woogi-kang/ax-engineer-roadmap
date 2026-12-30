@@ -82,7 +82,7 @@
     "50% 3",
     "95% 900"
    ],
-   "diff": "순서를 안 세우고 자리만 골라서 `95%`가 5예요. `ordered`를 빠른 순서로 세워서 고쳐요."
+   "diff": "줄을 안 세우고 자리만 골라서 `95%`가 5예요. `ordered`를 빠른 순서로 세워서 고쳐요."
   },
   {
    "id": "before",
@@ -119,7 +119,7 @@
    "id": "turns",
    "page": 21,
    "part": "메뉴판이 왜 기다릴까",
-   "title": "로그인에게 따로 줄 세우기",
+   "title": "로그인만 따로 줄 세우기",
    "kind": "python",
    "code": "TURNS = 10  # 연결 번호표\nLOGIN_MS = 45  # 로그인 하나가 비밀번호를 계산하는 시간\n\n\ndef menu_wait(logins):\n    holding = min(logins, TURNS)  # 로그인이 쥐고 있는 번호표\n    if holding < TURNS:\n        return 0  # 남은 표가 있으면 메뉴판은 바로 떠요\n    return logins // TURNS * LOGIN_MS  # 앞의 로그인이 다 지나가야 해요\n\n\nfor logins in (1, 50, 200):\n    print(f\"로그인 {logins}명일 때 메뉴판이 기다리는 시간 {menu_wait(logins)}ms\")\n",
    "expect": [

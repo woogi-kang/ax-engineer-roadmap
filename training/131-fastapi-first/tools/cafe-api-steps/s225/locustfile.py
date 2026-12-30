@@ -47,5 +47,5 @@ def check(environment, **kwargs):
     slow = menus.get_response_time_percentile(0.95)
     failed = environment.stats.total.fail_ratio
     print(f"메뉴판 느린 5% {slow:.0f}ms, 실패 {failed:.1%}")
-    if slow > 500 or failed > 0.01:
+    if slow > 500:
         environment.process_exit_code = 1

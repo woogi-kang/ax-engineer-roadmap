@@ -577,7 +577,7 @@
      "goal": "화면 테스트도 API 테스트도 통과하는데 주문이 안 되는 카페를, 화면과 서버와 데이터베이스를 모두 켜고 진짜 브라우저로 주문해 보며 로그인을 붙이고 주방 화면까지 확인해요",
      "commands": "`npx playwright test` `webServer` `createdb -U postgres shop_e2e` `browser.newPage()` `request.put` `npx playwright show-trace`", "slides": "fullstack-e2e-slides.html", "level": "응용", "keyword": "Playwright · 서버 둘"},
     {"dir": "225-fastapi-load-test", "title": "부하 테스트", "short": "부하 테스트 (Locust)", "track": "파이썬",
-     "goal": "손님 쉰 명이 함께 로그인하면 메뉴판까지 1초 가까이 걸리는 점심시간을 Locust로 만들어 보고, 기준을 먼저 적은 다음 로그인에게 따로 줄을 세워 고쳐요",
+     "goal": "손님 쉰 명이 함께 로그인하면 메뉴판까지 1초 가까이 걸리는 점심시간을 Locust로 만들어 보고, 기준을 먼저 적은 다음 로그인만 따로 줄을 세워 고쳐요",
      "commands": "`uv add --dev locust` `uv run locust --headless -u 50 -r 50 -t 15s` `uv run --env-file` `on_start` `events.quitting` `asyncio.Semaphore`", "slides": "fastapi-load-test-slides.html", "level": "응용", "keyword": "Locust · 느린 5%"},
     {"dir": "180-why-local-llm", "title": "로컬 LLM은 언제 쓰나요", "short": "로컬 LLM은 언제 쓰나요", "track": "AI",
      "goal": "Ollama로 받은 모델에 와이파이를 끄고 물어본 다음, 다섯 가지 질문으로 로컬과 클라우드 가운데 어디에 맡길지 정해요",

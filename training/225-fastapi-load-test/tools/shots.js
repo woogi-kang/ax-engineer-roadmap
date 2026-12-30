@@ -27,7 +27,7 @@ const up = async (url) => {
     await up("http://127.0.0.1:8000/health");
     await up("http://127.0.0.1:8089/");
     const b = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined, args: ["--no-sandbox"] });
-    const p = await b.newPage({ viewport: { width: 1200, height: 900 }, deviceScaleFactor: 2, colorScheme: "light" });
+    const p = await b.newPage({ viewport: { width: 1700, height: 900 }, deviceScaleFactor: 1.5, colorScheme: "light" });
     await p.goto("http://127.0.0.1:8089/");
     await p.fill('input[name="userCount"]', "50");
     await p.fill('input[name="spawnRate"]', "50");

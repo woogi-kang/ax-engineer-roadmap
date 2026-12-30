@@ -3,14 +3,14 @@
 The project starts as ~/cafe-api stands at the end of 25강 (s224) and ends as s225. The load goes only to the server this script starts on
 this computer, with the shop_e2e database and Redis database 2 of 25강. Every load run starts from fresh tables and a fresh server.
 Usage: PG_CONTAINER=my-pg REDIS_CONTAINER=my-redis UV=… APP=<my-cafe as 25강 left it> python3 tools/demo.py [scene group …]
-Groups (all when none is given): basic load fix many soak e2e. A group run alone keeps the other scenes already in res.json.
+Groups (all when none is given): basic load fix tickets many soak e2e. A group run alone keeps the other scenes already in res.json.
 """
 import json, os, re, shutil, statistics, subprocess, sys, time
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
 from cafelab import Lab, edit, step_file
 
 lab = Lab(__file__, start="s224", end="s225", api=8000)
-want = sys.argv[1:] or ["basic", "load", "fix", "many", "soak", "e2e"]
+want = sys.argv[1:] or ["basic", "load", "fix", "tickets", "many", "soak", "e2e"]
 RES = os.path.join(lab.here, "out", "res.json")
 if sys.argv[1:] and os.path.exists(RES):
     old = json.load(open(RES, encoding="utf-8"))
@@ -123,6 +123,16 @@ if "fix" in want:
     load("after", 50, 50, 15, times=5)
     lab.sc.pop("api_after", None)
     lab.steps("api_after", ["uv run pytest -q"])
+
+if "tickets" in want:
+    # how many login tickets: the same run with 1, 4 and 8, and four server processes with 200 guests
+    lab.write("locustfile.py", V["check"])
+    for n in (1, 4, 8):
+        lab.write("auth.py", edit(NEW, ("Semaphore(2)", f"Semaphore({n})")))
+        load(f"tickets{n}", 50, 50, 15, times=3)
+    lab.write("auth.py", OLD)
+    lab.write("locustfile.py", FULL)
+    load("spike_workers4", 200, 200, 20, serve=SERVE + " --workers 4")
 
 if "many" in want:
     lab.write("locustfile.py", V["check"])

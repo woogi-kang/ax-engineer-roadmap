@@ -1,6 +1,6 @@
 # 225 부하 테스트 범위
 
-225 `fastapi-load-test`(부하 테스트, FastAPI 26강)는 화면, API, E2E 테스트가 모두 통과하는데 손님 50명이 함께 로그인하면 메뉴판의 느린 5%가 1초 가까이 되는 장면에서 시작해요. 25강 끝의 `~/cafe-api`(s224)에서 이어지고, Locust로 손님을 코드로 적어 원인을 찾고 로그인에게 따로 줄을 세워요.
+225 `fastapi-load-test`(부하 테스트, FastAPI 26강)는 화면, API, E2E 테스트가 모두 통과하는데 손님 50명이 함께 로그인하면 메뉴판의 느린 5%가 1초 가까이 되는 장면에서 시작해요. 25강 끝의 `~/cafe-api`(s224)에서 이어지고, Locust로 손님을 코드로 적어 원인을 찾고 로그인은 따로 줄을 세워요.
 
 ## 끝나면 할 수 있는 일
 
@@ -11,11 +11,11 @@
 
 ## 이어 쓰는 것
 
-- 191의 `argon2` 해시와 `/token`, 207의 메뉴 캐시와 로그인 횟수 제한, 209의 번호표(`asyncio.Semaphore`)와 `load.py`, 214에서 바꾼 `load.py`, 217의 종료 코드와 `--no-dev`, 224의 `shop_e2e`, `e2e_reset.py`, E2E 네 개.
+- 191의 `argon2` 해시와 `/token`, 207의 메뉴 캐시와 로그인 횟수 제한, 209의 번호표(`asyncio.Semaphore`)와 `load.py`, 214에서 바꾼 `load.py`, 217의 `--no-dev`와 GitHub의 빨간 X, 224의 `shop_e2e`, `e2e_reset.py`, E2E 네 개.
 
 ## 다루는 것
 
-- `HttpUser`, `wait_time`, `on_start`, `@task`의 비율, `name`, `fixed_count`, `events.quitting`, `process_exit_code`.
+- `HttpUser`, `wait_time`, `on_start`, `@task`의 비율, `name`, `fixed_count`, `events.quitting`, `process_exit_code`와 종료 코드(여기서 처음 배워요).
 - `uv run --env-file`, `--headless -u -r -t --only-summary`, 웹 화면의 그래프.
 - 연결 40개, 서버 네 개, 로그인용 번호표 두 장을 같은 조건으로 견주기. 번호표를 받는 순서.
 - 메뉴판을 한 번도 못 재고 0ms로 통과하는 시험.
