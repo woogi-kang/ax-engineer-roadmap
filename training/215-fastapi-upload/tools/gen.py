@@ -399,7 +399,7 @@ for k, (a_, b_, c_) in enumerate(RL):
     o.append(say(136, y + 18, a_, c_, 38, order=1 + k // 2))
     o.append(p(f"position:absolute;left:460px;top:{y + 20}px;width:1364px;font-size:34px;line-height:1.4;color:{INK};word-break:keep-all", b_, rise(1 + k // 2)))
 o.append(caption(900, "바이러스 검사와 동영상은 전용 서비스에 맡기는 일이 많아요", 4, size=36))
-d.save("real", o, "오늘 코드는 카페의 메뉴 사진에 맞춘 거예요. 다른 서비스에서는 이 다섯 가지를 더 생각해요. 폴더는 서버 한 대일 때만 통해요. 서버를 두 대로 늘리면 첫 서버에 올린 사진이 둘째 서버에는 없어요. 클라우드 과목 7강에서 S3로 옮겨요. RAG 과목에서 PDF를 받을 때도 순서는 같아요. 크기를 막고, 열어서 종류를 확인하고, 이름을 새로 짓고, 표와 어긋나지 않게 해요. " + f"{FACTS['one_s']:.1f}초는 이 컴퓨터에서 사진 한 장을 줄이고 저장하는 데 걸린 시간이에요.")
+d.save("real", o, "오늘 코드는 카페의 메뉴 사진에 맞춘 거예요. 다른 서비스에서는 이 다섯 가지를 더 생각해요. 폴더는 서버 한 대일 때만 통해요. 서버를 두 대로 늘리면 첫 서버에 올린 사진이 둘째 서버에는 없어요. AWS와 GCP 7강에서 S3로 옮겨요. RAG 과목에서 PDF를 받을 때도 순서는 같아요. 크기를 막고, 열어서 종류를 확인하고, 이름을 새로 짓고, 표와 어긋나지 않게 해요. " + f"{FACTS['one_s']:.1f}초는 이 컴퓨터에서 사진 한 장을 줄이고 저장하는 데 걸린 시간이에요.")
 
 d.trouble([("relation \"photos\" does not exist", "photos.sql을 안 넣었어요", "shop_demo와 shop_test 두 곳에 넣기"), ("422와 Field required", "-F의 이름이 file이 아니에요", "-F file=@samples/latte.jpg"), ("422와 Expected UploadFile", "@를 빼먹어서 글자로 갔어요", "file= 뒤에 @ 붙이기"), ("413인데 앱 기록에는 없어요", "앞에 있는 nginx가 막았어요", "client_max_body_size 맞추기"), ("cannot drop table menus", "photos가 menus를 가리켜요. 주문과 회원은 이미 지워졌어요", "DROP TABLE photos; 뒤에 모두 다시"),
            ("사진 주소가 500이에요", "표에는 있는데 files에 파일이 없어요", "폴더를 옮겼거나 지웠는지 보기"), ("아이폰 사진이 400이에요", "HEIC 형식이에요", "JPEG로 바꿔 보내기"), ("/menus/1/photos가 InvalidURL", "Git Bash가 경로를 바꿨어요", "export MSYS_NO_PATHCONV=1")],

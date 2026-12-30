@@ -621,10 +621,10 @@
     "htmlSha256": "531e2473818f1171d96acc62acec814a852d7547e62d8cbe36ce1e07d5f8ef6f"
   },
   "215-fastapi-upload/fastapi-upload-slides.pdf": {
-    "htmlSha256": "efb42f633bc39e8e92fdd5b75b05bc7e1c17d5c1f3c3f21120885fc137f294a7"
+    "htmlSha256": "b445f55aa703737348184c75725e9df706b247d455cfd0fca3c50aa8da50730c"
   },
   "216-fastapi-bulk-upload/fastapi-bulk-upload-slides.pdf": {
-    "htmlSha256": "f98a27618d5efa895eb196d32ffa8d61a91b2ae8bb078082a3d42b1b4f31c9e4"
+    "htmlSha256": "ee18ed28c76cc9b224cd641a6ca77b670b9aeb81bbb294f8ee887e5504461d5e"
   },
   "222-react-testing/react-testing-slides.pdf": {
     "htmlSha256": "06bb590001eaac21bcda558c027d903321edf9370f48f933056f68cc0461557e"
@@ -669,9 +669,9 @@
     "htmlSha256": "0935e49a6581fe27ccfdbc665bb629328d958d95f0fa4f6d81f2049f32389ae1"
   },
   "217-fastapi-ci/fastapi-ci-slides.pdf": {
-    "htmlSha256": "cd93d1923e9126978d7ccec7b01748317900829cbc2f62eb63823790188b677d"
+    "htmlSha256": "02acf344b09f9bc7c09b879e742e7c5d8b2083218f10761d3a1ffb34a8cf0d98"
   },
   "218-fastapi-msa/fastapi-msa-slides.pdf": {
-    "htmlSha256": "9e745b345d826164e3816c45c4b92a1a3be131f0c35d902ae5df75eda0c4e9e5"
+    "htmlSha256": "320c73640d13ee68f6381f3015bf85cf0683c9e663b5a1a57ded61ecbcf1917f"
   }
 }

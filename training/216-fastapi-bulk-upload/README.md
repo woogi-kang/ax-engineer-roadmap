@@ -190,8 +190,6 @@ def check_photo(file):
             raise Image.DecompressionBombError
     except Image.DecompressionBombError:
         raise HTTPException(status_code=400, detail="사진은 5천만 화소까지 올릴 수 있어요")
-    except FileNotFoundError:
-        return f"{photo_id}번 사진은 할 일이 없어요"
     except (OSError, SyntaxError, ValueError):
         raise HTTPException(status_code=400, detail="JPEG, PNG, WebP 사진만 올릴 수 있어요")
     file.seek(0)
