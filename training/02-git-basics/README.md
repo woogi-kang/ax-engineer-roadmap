@@ -52,8 +52,8 @@
 | ④ | 원격 저장소 (Remote) | GitHub |
 
 ```mermaid
-flowchart LR
-    W["① 작업 폴더"] -->|"git add"| S["② 대기실"] -->|"git commit"| R["③ 내 저장소"]:::hot -->|"git push<br/>origin main"| G["④ GitHub"]
+flowchart TB
+    W["① 작업 폴더"] -->|"git add"| S["② 대기실"] -->|"git commit"| R["③ 내 저장소"]:::hot -->|"git push origin main"| G["④ GitHub"]
     G -->|"git pull origin main"| W
 ```
 
