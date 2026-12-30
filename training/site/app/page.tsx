@@ -6,8 +6,10 @@ import CodeTrace from "@/components/CodeTrace";
 import LearnRoute, { type RouteStop } from "@/components/LearnRoute";
 import { Ic, Logo, SecHead } from "@/components/ui";
 import { lessons, projects } from "@/lib/ax";
+import { postHref, postIcon, postLogo, posts, shortDate } from "@/lib/blog";
 import { load } from "@/lib/content";
 import { homeNews, libCounts } from "@/lib/home";
+import type { LogoKey } from "@/lib/logos";
 import { CORE_KEYWORDS, courseJsonLd, pageMeta } from "@/lib/seo";
 import "./home.css";
 
@@ -27,11 +29,35 @@ const FLOWS: Record<(typeof projects)[number]["slug"], { name: string; icon: str
   approval: { name: "승인과 재시도", icon: "file-check-corner", steps: [["clipboard-check", "승인받은 요청"], ["file-search", "바뀐 내용 확인"], ["file-check-corner", "안전한 접수"]] },
 };
 
+type LatestItem = { href: string; date: string; title: string; logo: LogoKey | null; icon: string };
+
+/** 소식과 블로그의 최근 세 줄 */
+function Latest({ id, title, href, items }: { id: string; title: string; href: string; items: LatestItem[] }) {
+  return (
+    <section className="home-sec" id={id}>
+      <SecHead title={title} right={<Link href={href} aria-label={`${title} 모두 보기`}>모두 보기<ChevronRight aria-hidden="true" /></Link>} />
+      <ul className="rows">
+        {items.map((n) => (
+          <li key={n.href}>
+            <Link className="home-news" href={n.href}>
+              {n.logo ? <Logo k={n.logo} size={28} /> : <Ic n={n.icon} />}
+              <b>{n.title}</b>
+              <time dateTime={n.date}>{shortDate(n.date)}</time>
+              <ChevronRight className="go" aria-hidden="true" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export default function Home() {
   const { chapters, areas } = load();
   const counts = libCounts();
   const caseTotal = counts.cases + counts.public + counts.failures;
-  const latest = homeNews();
+  const news = homeNews().map((n) => ({ href: n.href, date: n.date, title: n.title, logo: n.logo, icon: "megaphone" }));
+  const blog = posts().slice(0, 3).map((p) => ({ href: postHref(p), date: p.date, title: p.title, logo: postLogo(p), icon: postIcon(p) }));
 
   // 배우는 순서에서는 과목 이름 대신 도구 이름을 써요
   const tool: Record<string, string> = { pandas: "pandas", sklearn: "scikit-learn", html: "HTML, CSS", ollama: "Ollama", claude: "Claude Code" };
@@ -115,21 +141,10 @@ export default function Home() {
         </ul>
       </section>
 
-      <section className="home-sec" id="news">
-        <SecHead title="소식" />
-        <ul className="rows">
-          {latest.map((n) => (
-            <li key={n.href}>
-              <Link className="home-news" href={n.href}>
-                {n.logo ? <Logo k={n.logo} size={28} /> : <Ic n="megaphone" />}
-                <b>{n.title}</b>
-                <time dateTime={n.date}>{n.date.slice(5).replace("-", ".")}</time>
-                <ChevronRight className="go" aria-hidden="true" />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <div className="home-two">
+        <Latest id="news" title="소식" href="/updates/" items={news} />
+        <Latest id="blog" title="블로그" href="/blog/" items={blog} />
+      </div>
     </div>
   );
 }

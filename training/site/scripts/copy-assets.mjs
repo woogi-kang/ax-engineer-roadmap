@@ -3,6 +3,7 @@ import fs from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { siOllama, siModelcontextprotocol, siLangchain } from "simple-icons";
+import { readPosts } from "../lib/blog-files.mjs";
 import { lessonThumbs } from "./lesson-thumbs.mjs";
 import { folderZip, linkedFolders, zip, zipPath } from "./folder-zip.mjs";
 
@@ -11,7 +12,7 @@ const ROOT = path.resolve(SITE, "..");
 const PUB = path.join(SITE, "public");
 const cur = JSON.parse(fs.readFileSync(path.join(ROOT, "curriculum.json"), "utf8"));
 
-for (const d of ["decks", "updates", "img", "projects"]) fs.rmSync(path.join(PUB, d), { recursive: true, force: true });
+for (const d of ["decks", "updates", "blog", "img", "projects"]) fs.rmSync(path.join(PUB, d), { recursive: true, force: true });
 
 // 별도 탭에서 여는 슬라이드에도 사이트 파비콘을 표시해요. 원본 덱은 그대로 둬요.
 const favicon = '<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">';
@@ -126,6 +127,11 @@ for (const u of cur.updates) {
   const img = path.join(ROOT, "updates", u.dir, "img");
   if (!fs.existsSync(img)) continue;
   for (const f of fs.readdirSync(img)) copy(path.join(img, f), path.join(PUB, "updates", u.dir, "img", f));
+}
+for (const post of readPosts(ROOT)) {
+  const img = path.join(ROOT, "blog", post.slug, "img");
+  if (!fs.existsSync(img)) continue;
+  for (const f of fs.readdirSync(img)) copy(path.join(img, f), path.join(PUB, "blog", post.slug, "img", f));
 }
 // 사이트 그림: assets/ (덱 표지, 도구 로고, 파트 그림)
 function copyTree(from, to, skip = () => false) {

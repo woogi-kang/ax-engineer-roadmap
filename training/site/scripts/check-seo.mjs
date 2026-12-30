@@ -1,6 +1,7 @@
 // 정적 빌드 결과(out/)의 SEO 필수 요소(sitemap, feed, robots, headers, canonical, OG, JSON-LD)를 검증해요.
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 
 const SITE = path.resolve(import.meta.dirname, "..");
 const OUT = path.join(SITE, "out");
@@ -159,6 +160,23 @@ for (const rel of htmlFiles) {
 const limit = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
 for (const [, date] of sitemapXml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)) {
   if (date.slice(0, 10) > limit) errors.push(`sitemap.xml에 앞날이 적혔어요: ${date}`);
+}
+
+// 수정일을 알 수 없는 화면은 여기에 적은 것뿐이에요. Git 기록이 모자라면 날짜를 비우고 빌드하므로 경고만 남겨요.
+const UNDATED = new Set(["/start/", "/glossary/", "/legal/", "/ax/lab/", "/ax/workbench/"]);
+const undated = Array.from(sitemapXml.matchAll(/<url>(.*?)<\/url>/gs), (m) => m[1])
+  .filter((entry) => !entry.includes("<lastmod>"))
+  .map((entry) => /<loc>([^<]+)<\/loc>/.exec(entry)[1].slice(ORIGIN.length))
+  .filter((route) => !UNDATED.has(route) && !/^\/ax\/projects\/[^/]+\/$/.test(route));
+if (undated.length) {
+  let full = false;
+  try {
+    const cwd = process.env.ROADMAP_DIR ? path.resolve(process.env.ROADMAP_DIR) : SITE;
+    full = execFileSync("git", ["rev-parse", "--is-shallow-repository"], { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim() === "false";
+  } catch {}
+  const message = `sitemap.xml에서 수정일이 빠진 페이지 ${undated.length}개: ${undated.slice(0, 5).join(", ")}`;
+  if (full) errors.push(message);
+  else console.warn(`check-seo: 경고 Git 기록이 모자라요. ${message}`);
 }
 
 for (const url of sitemapUrls) {

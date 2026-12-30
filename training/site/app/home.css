@@ -1,4 +1,4 @@
-/* 첫 화면: 머리와 실행 그림 → 배우는 순서 → 실무 과제 → 소식. 절 사이는 화면 폭을 다 쓰는 회색 띠로 갈라요. */
+/* 첫 화면: 머리와 실행 그림 → 배우는 순서 → 실무 과제 → 소식과 블로그. 절 사이는 화면 폭을 다 쓰는 회색 띠로 갈라요. */
 .main:has(.home) { padding-block: 0; }
 .home-head { display: grid; grid-template-columns: minmax(0, 452px) minmax(0, 1fr); gap: var(--sp-14); align-items: center; padding: 56px 0 64px; }
 .home-head h1 { font-size: var(--fs-display); }
@@ -28,6 +28,14 @@
 .home-news b { flex: 1; min-width: 0; font-size: var(--fs-lede); font-weight: var(--fw-medium); line-height: 1.45; }
 .home-news time { font-size: var(--fs-ui); font-weight: var(--fw-medium); line-height: 1.4; color: var(--mute); }
 .home-news .go { margin-left: 0; }
+/* 소식과 블로그는 나란히. 좁아지면 위아래로 놓고 절마다 회색 띠를 둬요 */
+.home-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 72px; }
+.home-two .sh { align-items: center; }
+.home-two .sh a { color: var(--mute); }
+.home-two .sh a:hover { color: var(--ac); }
+.home-two .go { display: none; }
+@media (min-width: 961px) { .home-two .home-sec + .home-sec::before { visibility: hidden; } }
+@media (max-width: 960px) { .home-two { display: block; } }
 :is(.home-task, .home-news):hover b { color: var(--ac); }
 
 @media (max-width: 1180px) {

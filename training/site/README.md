@@ -29,6 +29,8 @@ npm run qa:click # 찾기, 거르기, 플레이어, 탭, 실습 칸, 확인 문�
 
 저장소 루트에 로드맵과 강의 자료를 함께 체크아웃해요. 사이트의 작업 디렉터리는 `training/site`, 빌드 명령은 `npm run build`, 결과 폴더는 작업 디렉터리 기준 `out`이에요. Node.js 26을 사용하세요. Pages 환경에서는 Python으로 퀴즈 정답을 실행하는 단계만 건너뛰므로 병합 전 GitHub Actions의 `Validate training site` 결과를 확인하세요.
 
+Pages는 레포의 마지막 커밋만 받아요. `sitemap.xml`과 구조화 데이터의 수정일은 Git 기록에서 읽으므로 빌드를 시작할 때 `scripts/fetch-history.mjs`가 기록을 채워요. 파일 내용은 빼고 받아요. 기록을 받지 못하면 수정일을 비워 둔 채 빌드하고 경고를 남겨요.
+
 새 강의 표시는 `training/course-source.json`의 `published`에 기록한 최초 공개일을 기준으로 7일 동안 붙어요.
 
 슬라이드와 PDF는 모두 이 사이트의 `/decks/`에서 열려요. 미리보기와 운영 환경에 R2 바인딩 `COURSE_PDFS`를 설정하고 `functions/`도 함께 배포하세요. [강의 한 편을 만드는 법](../COURSE-WORKFLOW.md)에서 교안 제작부터 PDF 업로드와 운영 확인까지 순서대로 볼 수 있어요. 전환 전에는 미리보기에서 슬라이드 목차와 특정 쪽 링크, 플레이어 안팎의 PDF 버튼, Python·SQL 실행, HTML 미리보기, AX 프로젝트 다운로드를 확인하세요.
@@ -46,6 +48,7 @@ npm run qa:click # 찾기, 거르기, 플레이어, 탭, 실습 칸, 확인 문�
 | 목록의 단계별 표시와 짧은 목표 | `content/course-display.json` |
 | 직접 해 보기 장면 | `content/experiments/<폴더>.json`. React 장면의 단계별 값은 `scripts/record-react.mjs`가 실제 React로 돌려 `content/experiments/recorded/`에 써요 |
 | 아직 장면으로 옮기지 않은 강의의 예측 문제 | `content/experiments.json` |
+| 블로그 글 | `training/blog/<이름>/README.md` 하나가 글 하나예요. 양식은 `lib/blog-files.mjs`가 확인해요 |
 | 챕터 교안, 학습 목표, 구성(파트와 쪽) | 챕터 `README.md` (`lib/chapter.ts`) |
 | 슬라이드, PDF | 빌드할 때 HTML을 `public/decks/`로 복사해요. PDF는 `pdf-manifest.json`에 등록한 버전만 R2에서 불러와요. |
 | 로드맵 5단계, 주제 문서, 업무 사례, 공개 사례, 실패·중단 사례, 템플릿, 채용 현황, 용어 사전 | [저장소 루트](../../README.md) (다른 작업본은 `ROADMAP_DIR`로 지정) |
@@ -71,6 +74,7 @@ npm run qa:click # 찾기, 거르기, 플레이어, 탭, 실습 칸, 확인 문�
 | `/library/public/`, `/library/failures/`, `/library/templates/`(+`<양식>/`) | 공개 사례, 실패·중단, 템플릿 | 사례와 자료 |
 | `/library/jobs/` | 채용 현황. 머리글 메뉴에만 두고 사례·자료 탭에는 넣지 않아요 | 채용 |
 | `/updates/`, `/updates/<폴더>/`, `/legal/` | 소식, 이 사이트에 대해 | 공통 |
+| `/blog/`, `/blog/<이름>/`, `/blog/feed.xml` | 강의에 넣지 않은 뉴스·팁·후기, 블로그 RSS | 공통 |
 | `/search.json` | 찾기 창 목록(`lib/search.ts`) | 공통 |
 
 ## 폴더

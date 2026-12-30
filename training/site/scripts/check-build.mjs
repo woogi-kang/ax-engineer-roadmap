@@ -2,12 +2,14 @@
 import fs from "node:fs";
 import path from "node:path";
 import { parse, serialize } from "parse5";
+import { readPosts } from "../lib/blog-files.mjs";
 
 const SITE = path.resolve(import.meta.dirname, "..");
 const OUT = path.join(SITE, "out");
 const cur = JSON.parse(fs.readFileSync(path.join(SITE, "..", "curriculum.json"), "utf8"));
 const published = JSON.parse(fs.readFileSync(path.join(SITE, "..", "course-source.json"), "utf8")).published;
 const pdfs = JSON.parse(fs.readFileSync(path.join(SITE, "..", "pdf-manifest.json"), "utf8"));
+const posts = readPosts(path.join(SITE, ".."));
 const names = new Set(cur.chapters.map(c => c.dir));
 const intros = JSON.parse(fs.readFileSync(path.join(SITE, "content/course-intro.json"), "utf8"));
 const courses = cur.stages.map((s) => `lectures/${intros[s.title].slug}`);
@@ -37,6 +39,9 @@ const need = [
   ...cur.projects.map((p) => `lectures/projects/${p.dir}/index.html`),
   ...courses.map((d) => `${d}/index.html`),
   "ax-engineer/index.html",
+  "blog/index.html",
+  "blog/feed.xml",
+  ...posts.map((p) => `blog/${p.slug}/index.html`),
 ];
 const missing = need.filter((p) => !fs.existsSync(path.join(OUT, p)));
 if (missing.length) {
@@ -127,6 +132,13 @@ for (const route of [...routes, ...collections, ...courses, "ax-engineer", "lect
 for (const { dir } of cur.chapters) {
   if (!news.includes(`href="/chapters/${dir}/"`)) throw new Error(dir + " 새 소식 누락");
 }
+const blog = content("blog");
+const blogFeed = fs.readFileSync(path.join(OUT, "blog/feed.xml"), "utf8");
+for (const { slug } of posts) {
+  if (!blog.includes(`href="/blog/${slug}/"`)) throw new Error(slug + " 블로그 목록 누락");
+  if (!blogFeed.includes(`/blog/${slug}/</link>`)) throw new Error(slug + " 블로그 RSS 누락");
+  if (!indexed.has(`/blog/${slug}/`)) throw new Error(slug + " 검색 색인 누락");
+}
 const experiments = JSON.parse(fs.readFileSync(path.join(SITE, "content/experiments.json"), "utf8"));
 // 새 장면으로 옮긴 수업은 content/experiments/<폴더>.json에 따로 있어요. 슬라이드 쪽 번호는 slide에 적어요.
 const tryDir = path.join(SITE, "content/experiments");
@@ -183,7 +195,7 @@ for (const name of fs.readdirSync(decks, { recursive: true })) {
     }
   }
 }
-console.log(`check-build: 챕터 ${cur.chapters.length}개, 번외 ${cur.extras.length}개, 릴리스 노트 ${cur.updates.length}개, 파일 ${need.length}개가 모두 있어요`);
+console.log(`check-build: 챕터 ${cur.chapters.length}개, 번외 ${cur.extras.length}개, 릴리스 노트 ${cur.updates.length}개, 블로그 글 ${posts.length}개, 파일 ${need.length}개가 모두 있어요`);
 
 // 배포 파일만 집계해요. Git 이력과 빌드 캐시는 포함하지 않아요.
 const files = fs.readdirSync(OUT, { recursive: true, withFileTypes: true }).filter(file => file.isFile());
