@@ -1,0 +1,43 @@
+name: FastAPI 출력 다시 만들기
+on: {push: {branches: [sample/fastapi-run]}}
+permissions: {contents: write}
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs: {n: "${{ steps.x.outputs.n }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: x
+        run: echo "n=$(tr -s ' \n' '\n' < training/.fa-run | jq -Rnc '[inputs|select(.!="")]')" >> $GITHUB_OUTPUT
+  run:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy: {fail-fast: false, matrix: {n: "${{ fromJson(needs.list.outputs.n) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 26.15.1}
+      - run: |
+          python3 -m pip install -q --break-system-packages uv==0.14.0
+          sudo cp $(which uv) /usr/local/bin/uv; sudo cp $(which node) /usr/local/bin/node 2>/dev/null || true
+          sudo mkdir -p /tmp/node-v26.15.1-linux-x64/bin /home/claude /Users/haneul; sudo ln -sf $(which node) /tmp/node-v26.15.1-linux-x64/bin/node
+          sudo chown -R $USER /home/claude /Users /tmp/node-v26.15.1-linux-x64; sudo chmod 777 /usr/local/bin
+          uv python install 3.15.3; which zsh || sudo apt-get install -y zsh postgresql-client >/dev/null
+      - run: bash training/.fa-run.sh ${{ matrix.n }} > run.log 2>&1; tail -60 run.log
+      - if: always()
+        run: |
+          d=$(ls -d training/${{ matrix.n }}-*); mkdir -p up; tail -c 200000 run.log > up/run.log; cp -r $d/tools/out up/ || true; cp $d/tools/out.json up/ || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "fa-${{ matrix.n }}", path: up}
+  save:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: out}
+      - run: |
+          git init -q -b sample/fastapi-out . && git add out && git -c user.name=bot -c user.email=noreply@anthropic.com commit -qm out
+          git push -qf https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} HEAD:refs/heads/sample/fastapi-out
