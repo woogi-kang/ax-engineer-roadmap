@@ -1,5 +1,5 @@
 // 챕터마다 다루는 도구의 로고를 정해요. 브라우저 쪽 컴포넌트도 쓰니 node 모듈을 쓰지 않아요.
-// assets/logos/ 원본은 devicon(MIT), uv는 Simple Icons(CC0), 데이터베이스와 로고가 없는 과목(compare, rag, ops, agent, cloud)의 그림은 Lucide(ISC)예요.
+// assets/logos/ 원본은 devicon(MIT), uv는 Simple Icons(CC0), 데이터베이스와 로고가 없는 과목(compare, rag, ops, agent, cloud, layers)의 그림은 Lucide(ISC)예요.
 // scripts/copy-assets.mjs에서 Ollama, MCP, LangChain 로고도 Simple Icons로 만들어요.
 // 도구를 가리키는 데만 쓰고 모양과 색을 바꾸지 않아요(이용 안내에 적어 둬요).
 
@@ -44,6 +44,7 @@ export const LOGOS = {
   ops: { title: "운영 지표", file: "ops" },
   agent: { title: "업무 점검", file: "agent" },
   cloud: { title: "클라우드", file: "cloud" },
+  layers: { title: "코드 구조", file: "layers" },
 } as const;
 export type LogoKey = keyof typeof LOGOS;
 export const logoSrc = (k: LogoKey) => `/img/logos/${LOGOS[k].file}.svg`;
@@ -80,6 +81,8 @@ const BY_CHAPTER: Record<string, LogoKey> = {
   "167": "claude",
   "168": "claude",
   "169": "claude",
+  "221": "claude",
+  "226": "claude",
 };
 
 // 강의 번호가 달라지거나 새 강의가 들어와도 폴더 이름으로 세부 기술을 식별해요.

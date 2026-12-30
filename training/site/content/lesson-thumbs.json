@@ -218,5 +218,9 @@
   "200-cloud-models": "brain",
   "201-cloud-agents": "bot",
   "202-cloud-agent-ops": "shield-check",
-  "203-cloud-choose": "scale"
+  "203-cloud-choose": "scale",
+  "219-fastapi-layers": "layers",
+  "220-next-layers": "folder-tree",
+  "221-agent-layers": "users-round",
+  "226-official-skills": "book-open-check"
 }

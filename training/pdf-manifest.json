@@ -674,10 +674,22 @@
   "218-fastapi-msa/fastapi-msa-slides.pdf": {
     "htmlSha256": "320c73640d13ee68f6381f3015bf85cf0683c9e663b5a1a57ded61ecbcf1917f"
   },
+  "220-next-layers/next-layers-slides.pdf": {
+    "htmlSha256": "c975e7176448e9de3a8483b0539508e392ade5e6b7162def2f8f7c72ac0dafca"
+  },
+  "221-agent-layers/agent-layers-slides.pdf": {
+    "htmlSha256": "39cd9ad9692862230ea8a59d0ab9ceca2aeb757f6e0ef0fc362c8fef67a8af63"
+  },
+  "226-official-skills/official-skills-slides.pdf": {
+    "htmlSha256": "1f370955d6628d7aaa89016a5b0d33b041a3ec86f078165d68dd9ded2703197c"
+  },
+  "219-fastapi-layers/fastapi-layers-slides.pdf": {
+    "htmlSha256": "3b3df0b0eabd120013117d34a785c6eccfe98cb48cdb64f3caadbfe6892372f1"
+  },
   "224-fullstack-e2e/fullstack-e2e-slides.pdf": {
     "htmlSha256": "3c20128c1bb0d5d870c95c6a4f2a0ddc4112b863951f668a12acdf576ace1580"
   },
   "225-fastapi-load-test/fastapi-load-test-slides.pdf": {
-    "htmlSha256": "0b40af20da2eca3e9c9e55bd39b52220ee4e8f3e01d13423b5e2ee864d786720"
+    "htmlSha256": "f12edfb06051efe2daa487d457443c393f98668c7b4dcd4a6a335bd77aeb41a8"
   }
 }

@@ -39,6 +39,7 @@ const aliases: Record<LogoKey, string> = {
   huggingface: "허깅페이스", ollama: "올라마", mcp: "엠씨피 도구 호출", langchain: "랭체인 랭그래프",
   compare: "", rag: "래그", ops: "", agent: "에이전트",
   cloud: "cloud aws gcp 아마존 구글 클라우드 배포",
+  layers: "클린 아키텍처 clean architecture 계층 구조 리팩터링",
 };
 
 // FastAPI 과목의 강의는 분류가 파이썬이나 웹이라서 과목 이름으로 골라요.
