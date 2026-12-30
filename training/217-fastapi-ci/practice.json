@@ -6,24 +6,24 @@
   {
    "id": "leak",
    "page": 4,
-   "part": "테스트를 안 돌린 병합 하나",
-   "title": "병합한 코드로 내 주문 보기",
+   "part": "테스트 없이 병합한 PR",
+   "title": "병합한 코드에서 내 주문 조회하기",
    "steps": [
     {
-     "cmd": "curl localhost:8000/orders -H \"Authorization: Bearer $GUEST\"",
+     "cmd": "curl localhost:8000/orders -H \"Authorization: Bearer $CUSTOMER\"",
      "out": [
-      "[{\"id\":3,\"menuId\":4,\"qty\":1,\"status\":\"접수\",\"menuName\":\"녹차\"},{\"id\":2,\"menuId\":3,\"qty\":1,\"status\":\"접수\",\"menuName\":\"모카\"},{\"id\":1,\"menuId\":1,\"qty\":1,\"status\":\"접수\",\"menuName\":\"아메리카노\"}]"
+      "[{\"id\":3,\"productId\":4,\"qty\":1,\"status\":\"접수\",\"productName\":\"가위\"},{\"id\":2,\"productId\":3,\"qty\":1,\"status\":\"접수\",\"productName\":\"필통\"},{\"id\":1,\"productId\":1,\"qty\":1,\"status\":\"접수\",\"productName\":\"스프링노트\"}]"
      ],
-     "cwd": "~/cafe-api",
-     "note": "haneul이 시킨 것은 1번 하나예요."
+     "cwd": "~/shop-api",
+     "note": "haneul이 주문한 것은 1번 하나예요. 2번과 3번은 다른 사람의 주문이에요."
     }
    ]
   },
   {
    "id": "early",
    "page": 12,
-   "part": "빈 컴퓨터에 없는 것 채우기",
-   "title": "켜자마자 물어보기",
+   "part": "러너에 테스트 환경 만들기",
+   "title": "컨테이너를 시작하고 바로 접속하기",
    "steps": [
     {
      "cmd": "docker run -d --name early-pg -e POSTGRES_PASSWORD=only-for-test -p 5433:5432 postgres:18 > /dev/null; sleep 0.5; docker exec early-pg psql -h localhost -U postgres -c 'SELECT 1'; docker rm -f early-pg > /dev/null",
@@ -31,63 +31,63 @@
       "psql: error: connection to server at \"localhost\" (127.0.0.1), port 5432 failed: Connection refused",
       "\tIs the server running on that host and accepting TCP/IP connections?"
      ],
-     "cwd": "~/cafe-api",
-     "note": "컨테이너는 떴는데 안은 아직 준비 중이에요."
+     "cwd": "~/shop-api",
+     "note": "컨테이너는 시작됐지만 PostgreSQL은 아직 접속을 받지 못해요."
     }
    ]
   },
   {
    "id": "up",
    "page": 26,
-   "part": "받아서 켜고, 되돌리기",
-   "title": "새 이미지 켜기",
+   "part": "이미지 실행하고 되돌리기",
+   "title": "새 이미지 실행하기",
    "steps": [
     {
      "cmd": "docker compose up -d",
      "out": [
-      " Network cafe-api_default Creating",
-      " Network cafe-api_default Created",
-      " Container cafe-api-worker-1 Creating",
-      " Container cafe-api-app-1 Creating",
-      " Container cafe-api-worker-1 Created",
-      " Container cafe-api-app-1 Created",
-      " Container cafe-api-worker-1 Starting",
-      " Container cafe-api-app-1 Starting",
-      " Container cafe-api-worker-1 Started",
-      " Container cafe-api-app-1 Started"
+      " Network shop-api_default Creating",
+      " Network shop-api_default Created",
+      " Container shop-api-worker-1 Creating",
+      " Container shop-api-app-1 Creating",
+      " Container shop-api-worker-1 Created",
+      " Container shop-api-app-1 Created",
+      " Container shop-api-worker-1 Starting",
+      " Container shop-api-app-1 Starting",
+      " Container shop-api-worker-1 Started",
+      " Container shop-api-app-1 Started"
      ],
-     "cwd": "~/cafe-api",
-     "note": "서버와 작업자가 함께 켜져요."
+     "cwd": "~/shop-api",
+     "note": "서버와 작업자 컨테이너가 함께 실행돼요."
     },
     {
      "cmd": "curl localhost:8000/health",
      "out": [
       "{\"status\":\"ok\"}"
      ],
-     "cwd": "~/cafe-api",
-     "note": "데이터베이스까지 닿았어요."
+     "cwd": "~/shop-api",
+     "note": "데이터베이스까지 연결됐어요."
     },
     {
      "cmd": "curl localhost:8000/",
      "out": [
-      "{\"message\":\"카페 메뉴판 2판이에요\"}"
+      "{\"message\":\"우리 문구 API 버전 2예요\"}"
      ],
-     "cwd": "~/cafe-api",
-     "note": "새 판의 글자예요."
+     "cwd": "~/shop-api",
+     "note": "첫 화면에 새 버전의 문구가 나와요."
     }
    ]
   },
   {
    "id": "back",
    "page": 27,
-   "part": "받아서 켜고, 되돌리기",
-   "title": "앞의 이미지로 되돌리기",
+   "part": "이미지 실행하고 되돌리기",
+   "title": "이전 이미지로 되돌리기",
    "steps": [
     {
      "cmd": "TAG=e8c3a905a2e4e49974b39c0105e965b26499649b docker compose up -d",
      "out": [
-      " Image ghcr.io/haneul/cafe-api:e8c3a905a2e4e49974b39c0105e965b26499649b Pulling",
-      " Image ghcr.io/haneul/cafe-api:e8c3a905a2e4e49974b39c0105e965b26499649b Pulling",
+      " Image ghcr.io/haneul/shop-api:e8c3a905a2e4e49974b39c0105e965b26499649b Pulling",
+      " Image ghcr.io/haneul/shop-api:e8c3a905a2e4e49974b39c0105e965b26499649b Pulling",
       " 63a24e37032a Pulling fs layer 0B",
       " 9f8d37c48c14 Pulling fs layer 0B",
       " 40748add9f4f Pulling fs layer 0B",
@@ -134,27 +134,27 @@
       " bb4254242af3 Already exists 0B",
       " 9f8d37c48c14 Pull complete 0B",
       " 9f8d37c48c14 Pull complete 0B",
-      " Image ghcr.io/haneul/cafe-api:e8c3a905a2e4e49974b39c0105e965b26499649b Pulled",
-      " Image ghcr.io/haneul/cafe-api:e8c3a905a2e4e49974b39c0105e965b26499649b Pulled",
-      " Container cafe-api-worker-1 Recreate",
-      " Container cafe-api-app-1 Recreate",
-      " Container cafe-api-worker-1 Recreated",
-      " Container cafe-api-app-1 Recreated",
-      " Container cafe-api-worker-1 Starting",
-      " Container cafe-api-app-1 Starting",
-      " Container cafe-api-worker-1 Started",
-      " Container cafe-api-app-1 Started"
+      " Image ghcr.io/haneul/shop-api:e8c3a905a2e4e49974b39c0105e965b26499649b Pulled",
+      " Image ghcr.io/haneul/shop-api:e8c3a905a2e4e49974b39c0105e965b26499649b Pulled",
+      " Container shop-api-worker-1 Recreate",
+      " Container shop-api-app-1 Recreate",
+      " Container shop-api-worker-1 Recreated",
+      " Container shop-api-app-1 Recreated",
+      " Container shop-api-worker-1 Starting",
+      " Container shop-api-app-1 Starting",
+      " Container shop-api-worker-1 Started",
+      " Container shop-api-app-1 Started"
      ],
-     "cwd": "~/cafe-api",
-     "note": "번호는 커밋 번호예요."
+     "cwd": "~/shop-api",
+     "note": "TAG에는 이전 커밋의 번호를 적어요."
     },
     {
      "cmd": "curl localhost:8000/",
      "out": [
-      "{\"message\":\"우리 카페 API예요\"}"
+      "{\"message\":\"우리 문구 API예요\"}"
      ],
-     "cwd": "~/cafe-api",
-     "note": "앞 판의 글자가 돌아왔어요."
+     "cwd": "~/shop-api",
+     "note": "이전 버전의 문구가 다시 나와요."
     }
    ]
   }

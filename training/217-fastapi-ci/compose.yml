@@ -1,6 +1,6 @@
 services:
   worker:
-    image: ghcr.io/내아이디/cafe-api:${TAG:-latest}
+    image: ghcr.io/내아이디/shop-api:${TAG:-latest}
     platform: linux/amd64
     command: uv run --no-dev worker.py a
     env_file: .env

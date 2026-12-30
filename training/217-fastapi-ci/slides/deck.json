@@ -42,27 +42,27 @@
   ],
   "sections": {
     "p1": {
-      "description": "테스트를 안 돌린 병합 하나",
+      "description": "테스트 없이 병합한 PR",
       "start": "tidy"
     },
     "p2": {
-      "description": "빈 컴퓨터에 시킬 일 적기",
+      "description": "워크플로 파일 작성하기",
       "start": "file"
     },
     "p3": {
-      "description": "빈 컴퓨터에 없는 것 채우기",
+      "description": "러너에 테스트 환경 만들기",
       "start": "services"
     },
     "p4": {
-      "description": "실패하면 병합하지 못하게",
+      "description": "실패한 PR의 병합 막기",
       "start": "red"
     },
     "p5": {
-      "description": "통과한 코드만 이미지로",
+      "description": "통과한 코드로 이미지 만들기",
       "start": "job"
     },
     "p6": {
-      "description": "받아서 켜고, 되돌리기",
+      "description": "이미지 실행하고 되돌리기",
       "start": "compose"
     },
     "intro": {

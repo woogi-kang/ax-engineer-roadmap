@@ -1,8 +1,8 @@
 """Generates every slide of the deck "파일 나누기와 설정" (FastAPI 11강) and slides/deck.json.
 
-Story: 9강 ended with a cafe API in one 119-line main.py. Moving the menu functions out as they are fails twice: `app` is not
+Story: 9강 ended with a shop API in one 126-line main.py. Moving the product functions out as they are fails twice: `app` is not
 defined, and importing it back from main.py is a circle. APIRouter breaks the circle. The student then moves the code one file at
-a time (models, db, menus, orders, settings) with the server running, and sends the same three curl lines after every step.
+a time (models, db, products, orders, settings) with the server running, and sends the same three curl lines after every step.
 Parts: 1 why it does not just move, 2 the six files and the check, 3 models and db, 4 routers, 5 settings and .env, 6 errors,
 7 real situations (.env in a team, a leaked password, /docs a teammate can work from), then trouble and recap.
 
@@ -12,7 +12,7 @@ as the student's (8000, 5432, my-pg, /Users/haneul). The two pictures of /docs a
 The last three slides of part 7 come from tools/polish.py (out/polish.json); their /docs is drawn from the text the real Swagger UI shows.
 
 Layout rules (Stageshow, as in 136): one focal object per slide; terms sit on the code as leader tags; notes carry the
-explanation; a comparison changes one thing. One color per file on every slide: main slate, models magenta, db brown, menus green,
+explanation; a comparison changes one thing. One color per file on every slide: main slate, models magenta, db brown, products green,
 orders orange, settings and .env purple. Errors are red. Highlights come from tools/HIGHLIGHT.md. No typing effect.
 Usage: python3 tools/gen.py slides
 """
@@ -43,10 +43,10 @@ CLI, SRV, REQ, RESP, HDR, BODY = BL, GR, OR, TEAL, PUR, MAG   # one color per ro
 CONN, DB = "#56657A", "#8C5A2B"                               # new in this deck: the psycopg connection, the database and SQL
 CW = "#F6F5F1"
 V = RES["versions"]
-FC = {"main.py": SLATE, "models.py": MAG, "db.py": DB, "menus.py": GR, "orders.py": OR, "settings.py": PUR, ".env": PUR}   # one color per file
-REALN = (" 출력은 uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, pydantic-settings 2.16.4와 postgres:18 컨테이너(PostgreSQL 18.6)로 실제로 실행한 결과예요."
-         " 경로는 /Users/haneul로 바꿔 적었어요.")
-GITN = " Git 출력은 연습용 저장소에서 실제로 실행한 결과예요."
+FC = {"main.py": SLATE, "models.py": MAG, "db.py": DB, "products.py": GR, "orders.py": OR, "settings.py": PUR, ".env": PUR}   # one color per file
+REALN = (" 이 강의의 터미널 출력은 uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, pydantic-settings 2.16.4와 postgres:18 컨테이너(PostgreSQL 18.6)로 실제로 실행한 결과예요."
+         " 경로는 /Users/haneul로 바꿔 적었어요.")   # only on the first slide with output
+GITN = " Git 출력은 연습용 저장소에서 실행한 결과예요."      # only on the first slide with Git output
 
 exec(open(os.path.join(HERE, "base.py")).read())
 
@@ -202,7 +202,7 @@ class Term:
                 + f'<div style="padding:16px 24px 0 24px;display:flex;flex-direction:column">' + "".join(rows) + '</div></div>')
 
 
-def T(x, y, w, rows, fs=24, title="터미널 · 손님", attrs="", tid=None, min_fs=18, soft=True):
+def T(x, y, w, rows, fs=24, title="터미널 · curl", attrs="", tid=None, min_fs=18, soft=True):
     """A terminal: the font shrinks to min_fs, then long lines soft-wrap."""
     while fs > min_fs and max(tw(("$ " if k == "cmd" else "") + t, fs) for k, t in rows) > w - 52:
         fs -= 1
@@ -221,7 +221,7 @@ def crows(scene, cmd_start, nth=0, heads=False, keep=()):
 def logkind(l):
     if "▕" in l:
         return "lwarn" if "WatchFiles detected changes" in l else "lerr" if "Exception in ASGI" in l else "info"
-    if l.startswith(("psycopg.", "fastapi.exceptions", "NameError", "ImportError", "ValidationError", "ModuleNotFoundError", "dsn", "db_dsn", "cafe_name")) or l.lstrip().startswith(("^", "{'type'")):
+    if l.startswith(("psycopg.", "fastapi.exceptions", "NameError", "ImportError", "ValidationError", "ModuleNotFoundError", "dsn", "db_dsn", "shop_name")) or l.lstrip().startswith(("^", "{'type'")):
         return "err"
     if l.lstrip().startswith("File "):
         return "file"
@@ -235,7 +235,7 @@ def err_tail(lines, n):
     one gray line that says how many were left out."""
     k = max(i for i, l in enumerate(lines) if l.startswith("psycopg."))
     rest = len(lines) - k - n
-    return lines[k:k + n] + ([f"(아래 {rest}줄은 줄였어요)"] if rest > 0 else [])
+    return lines[k:k + n] + ([f"(아래 {rest}줄 생략)"] if rest > 0 else [])
 
 
 def tb(lines, tail):
@@ -243,7 +243,7 @@ def tb(lines, tail):
     if len(lines) <= tail + 3:
         return lines, 0
     cut = len(lines) - 3 - tail
-    return lines[:3] + [f"(중간 {cut}줄은 줄였어요)"] + lines[-tail:], cut
+    return lines[:3] + [f"(중간 {cut}줄 생략)"] + lines[-tail:], cut
 
 
 def S_(x, y, w, lines, fs=22, title="서버 터미널 · uv run fastapi dev", attrs="", tid=None, min_fs=16):
@@ -340,7 +340,7 @@ def fn_range(code, head):
 
 def PYED(left, top, w, code, a, b, fs=28, tid=None, attrs="", lines=None, min_fs=18, fname="main.py", lh=1.5, lang="PY"):
     ls = lines if lines is not None else lines_of(code, a, b)
-    return Ed(left, top, w, ls, fname, fs, a, tid, attrs, folder="cafe-api", lang=lang, min_fs=min_fs, lh=lh)
+    return Ed(left, top, w, ls, fname, fs, a, tid, attrs, folder="shop-api", lang=lang, min_fs=min_fs, lh=lh)
 
 
 def S(c, t):

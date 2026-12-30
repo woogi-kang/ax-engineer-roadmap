@@ -1,5 +1,5 @@
 """Checks the lesson without a browser: every slide in deck.json exists, the README's 구성 table matches the deck's parts,
-the README's code is s191's code, cafe.sql and test_auth.py are the s191 files, and nothing made on this machine
+the README's code is s191's code, shop.sql and test_auth.py are the s191 files, and nothing made on this machine
 (paths, ports, user name) is left in the results.
 Usage: python3 tools/verify.py"""
 import json, os, re, sys
@@ -7,7 +7,7 @@ import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 CH = os.path.dirname(HERE)
 ROOT = os.path.dirname(CH)
-S191 = os.path.join(ROOT, "131-fastapi-first", "tools", "cafe-api-steps", "s191")
+S191 = os.path.join(ROOT, "131-fastapi-first", "tools", "shop-api-steps", "s191")
 bad = []
 
 deck = json.load(open(os.path.join(CH, "slides", "deck.json")))
@@ -57,7 +57,7 @@ for b in blocks:
     for l in b.split("\n"):
         if l not in lines and "그대로" not in l:
             bad.append(f"README python line not in s191: {l}")
-for f in ("cafe.sql", "test_auth.py"):
+for f in ("shop.sql", "test_auth.py"):
     if open(os.path.join(CH, f)).read() != read(f):
         bad.append(f"{f} differs from s191:{f}")
 if readme.count("\n") >= 400:

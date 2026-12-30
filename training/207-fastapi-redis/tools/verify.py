@@ -1,14 +1,14 @@
 """Checks the lesson without a browser: every slide in deck.json exists, the README's 구성 table matches the deck's parts,
 the README's code is code demo.py ran or s207's, the handed-out files are the right ones, quiz and practice pages lie in their part,
 and nothing made on this machine (paths, ports, user name) is left in the results. With a project folder as argument (a student's
-~/cafe-api after the README) it also compares that project with s207.
-Usage: python3 tools/verify.py [~/cafe-api]"""
+~/shop-api after the README) it also compares that project with s207.
+Usage: python3 tools/verify.py [~/shop-api]"""
 import json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CH = os.path.dirname(HERE)
 ROOT = os.path.dirname(CH)
-S207 = os.path.join(ROOT, "131-fastapi-first", "tools", "cafe-api-steps", "s207")
+S207 = os.path.join(ROOT, "131-fastapi-first", "tools", "shop-api-steps", "s207")
 bad = []
 
 deck = json.load(open(os.path.join(CH, "slides", "deck.json")))
@@ -60,7 +60,7 @@ for b, n in zip(blocks, names):
         bad.append("README python block is neither a step nor lines of s207: " + b.split("\n")[0])
 if "v/cache1" not in names:
     bad.append("README has no whole first cache.py")
-for f in ("cache.py", "menus.py", "auth.py", "chat.py", "settings.py", "conftest.py", "test_cache.py"):
+for f in ("cache.py", "products.py", "auth.py", "chat.py", "settings.py", "conftest.py", "test_cache.py"):
     if whole["s207/" + f] != read(f):
         bad.append(f"res.json was made with another {f}: run demo.py again")
 for f in ("conftest.py", "test_cache.py"):
@@ -70,7 +70,7 @@ for f in ("count.py", "race.py", "two_rooms.py"):
     if open(os.path.join(CH, f)).read() != whole[f]:
         bad.append(f"{f} is not the file demo.py ran")
 
-# a project made by following the README (python3 tools/verify.py ~/cafe-api): its files equal s207
+# a project made by following the README (python3 tools/verify.py ~/shop-api): its files equal s207
 if len(sys.argv) > 1:
     for f in sorted(os.listdir(S207)):
         if f in ("uv.lock", ".env.example") or f.startswith("__"):

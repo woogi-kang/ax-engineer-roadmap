@@ -1,14 +1,14 @@
 """Checks the lesson without a browser: every slide in deck.json exists, the README's 구성 table matches the deck's parts,
 the README's code is code demo.py ran or s208's, the handed-out files are the right ones, quiz and practice pages lie in their part,
 and nothing made on this machine (paths, ports, user name) is left in the results. With a project folder as argument (a student's
-~/cafe-api after the README) it also compares that project with s208.
-Usage: python3 tools/verify.py [~/cafe-api]"""
+~/shop-api after the README) it also compares that project with s208.
+Usage: python3 tools/verify.py [~/shop-api]"""
 import json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CH = os.path.dirname(HERE)
 ROOT = os.path.dirname(CH)
-S208 = os.path.join(ROOT, "131-fastapi-first", "tools", "cafe-api-steps", "s208")
+S208 = os.path.join(ROOT, "131-fastapi-first", "tools", "shop-api-steps", "s208")
 bad = []
 
 deck = json.load(open(os.path.join(CH, "slides", "deck.json")))
@@ -73,7 +73,7 @@ for f in ("mail_server.py", "crash.py"):
     if open(os.path.join(CH, f)).read() != whole[f]:
         bad.append(f"{f} is not the file demo.py ran")
 
-# a project made by following the README (python3 tools/verify.py ~/cafe-api): its files equal s208
+# a project made by following the README (python3 tools/verify.py ~/shop-api): its files equal s208
 if len(sys.argv) > 1:
     for f in sorted(os.listdir(S208)):
         if f in ("uv.lock", ".env.example") or f.startswith("__"):

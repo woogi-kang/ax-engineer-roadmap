@@ -6,8 +6,8 @@ from psycopg_pool import ConnectionPool
 
 from settings import settings
 
-MENU_COLS = 'id, name, price, sold_out AS "soldOut"'
-ORDER_COLS = 'id, menu_id AS "menuId", qty, status'
+PRODUCT_COLS = 'id, name, price, sold_out AS "soldOut"'
+ORDER_COLS = 'id, product_id AS "productId", qty, status'
 USER_COLS = 'id, name, is_admin AS "isAdmin"'
 SIZE = 10
 

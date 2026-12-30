@@ -1,9 +1,9 @@
 """Runs every command of FastAPI 12강 (API 테스트) for real and saves the outputs to tools/out/res.json.
 
-- The project starts in a scratch folder as ~/cafe-api stands at the end of 11강 (s189 of 131's cafe-api-steps, uv.lock too);
+- The project starts in a scratch folder as ~/shop-api stands at the end of 11강 (s189 of 131's shop-api-steps, uv.lock too);
   `uv add --dev pytest` and the files of stages.py come next. Paths are rewritten to /Users/haneul.
 - PostgreSQL is a running postgres:18 container (PG_CONTAINER, PG_PORT; user postgres, password cafe1234). The databases
-  shop_demo and shop_test must exist; every scene loads cafe.sql into both (it DROPS menus and orders), and the scene without
+  shop_demo and shop_test must exist; every scene loads shop.sql into both (it DROPS products and orders), and the scene without
   shop_test drops that database and makes it again. Do not point this at a database with data you need.
 - pytest, curl and psql run in a pseudo terminal; COLUMNS=88 sets pytest's rules (====) and NO_COLOR its plain text.
 - With API_PORT or PG_PORT set, those ports are used for real and written as 8000 and 5432; the container is written my-pg.
@@ -22,7 +22,7 @@ API_PORT = os.environ.get("API_PORT", "8000")
 PG_PORT = os.environ.get("PG_PORT", "5432")
 PG = os.environ.get("PG_CONTAINER", "my-pg")
 WORK = os.path.realpath(tempfile.mkdtemp(prefix="l190-"))
-PROJ = os.path.join(WORK, "cafe-api")
+PROJ = os.path.join(WORK, "shop-api")
 HOME_SHOW = "/Users/haneul"
 ENV = {**os.environ, "NO_COLOR": "1", "TERM": "xterm-256color", "COLUMNS": "88", "LINES": "50"}
 ENV.pop("UV_NATIVE_TLS", None)
@@ -35,7 +35,7 @@ RES = {"versions": {}, "scenes": {}}
 
 def show(t):
     """What a student on a Mac sees: home, container and ports."""
-    t = t.replace(PROJ, HOME_SHOW + "/cafe-api").replace(WORK, HOME_SHOW)
+    t = t.replace(PROJ, HOME_SHOW + "/shop-api").replace(WORK, HOME_SHOW)
     t = re.sub(r"/\S+?(/cpython-3)", HOME_SHOW + r"/.local/share/uv/python\1", t)
     t = t.replace(os.path.expanduser("~"), HOME_SHOW).replace(PG, "my-pg")
     return re.sub(rf"\b{API_PORT}\b", "8000", re.sub(rf"\b{PG_PORT}\b", "5432", t))
@@ -96,20 +96,20 @@ def admin(args, stdin=None):
 
 
 def reset():
-    """Both databases as cafe.sql makes them, the API as 11강 left it, no test files."""
+    """Both databases as shop.sql makes them, the API as 11강 left it, no test files."""
     for db in ("shop_demo", "shop_test"):
-        admin(["-q", "-d", db], open(os.path.join(PROJ, "cafe.sql")))
+        admin(["-q", "-d", db], open(os.path.join(PROJ, "shop.sql")))
     for f in os.listdir(PROJ):
         if f.startswith("test_") or f == "conftest.py":
             os.remove(os.path.join(PROJ, f))
-    for f in ("menus.py", "orders.py", "db.py"):
+    for f in ("products.py", "orders.py", "db.py"):
         write(f, X.step("s189", f))
 
 
 def final():
     reset()
     write("conftest.py", X.CONFTEST)
-    write("test_menus.py", X.T_MENUS)
+    write("test_products.py", X.T_PRODUCTS)
     write("test_orders.py", X.T_ORDERS)
 
 
@@ -178,8 +178,8 @@ def scene(name):
 
 T = "uv run pytest -q"
 J = lambda d: "-H \"Content-Type: application/json\" -d '" + d + "'"
-YUJA = '{"name": "유자차", "price": 5200}'
-ALL = "SELECT * FROM menus"
+ERASER = '{"name": "지우개", "price": 5200}'
+ALL = "SELECT * FROM products"
 
 
 def main():
@@ -194,8 +194,8 @@ def main():
     # the four curls of every change
     s = scene("curls")
     srv = Server()
-    for c in ["curl localhost:8000/menus", "curl -i localhost:8000/menus/999", "curl -i -X POST localhost:8000/menus " + J(YUJA),
-              "curl -i -X POST localhost:8000/orders " + J('{"menuId": 2}')]:
+    for c in ["curl localhost:8000/products", "curl -i localhost:8000/products/999", "curl -i -X POST localhost:8000/products " + J(ERASER),
+              "curl -i -X POST localhost:8000/orders " + J('{"productId": 2}')]:
         do(s, c, srv)
     srv.stop()
 
@@ -208,19 +208,19 @@ def main():
     do(s, psql("shop_demo", ALL))
     s = scene("missing")
     write("test_first.py", X.FIRST + X.MISSING)
-    do(s, T + " test_first.py::test_missing_menu_is_404"); do(s, T + " test_first.py::test_missing_menu_is_404")
+    do(s, T + " test_first.py::test_missing_product_is_404"); do(s, T + " test_first.py::test_missing_product_is_404")
 
     # shop_test: made for real, then swapped in
     s = scene("mkdb")
     reset()
     admin(["-c", "DROP DATABASE shop_test"])
     do(s, 'docker exec -it my-pg psql -U postgres -c "CREATE DATABASE shop_test"')
-    do(s, "docker exec -i my-pg psql -U postgres -d shop_test < cafe.sql")
-    do(s, psql("shop_test", "SELECT count(*) FROM menus"))
+    do(s, "docker exec -i my-pg psql -U postgres -d shop_test < shop.sql")
+    do(s, psql("shop_test", "SELECT count(*) FROM products"))
     s = scene("swap")
     write("test_first.py", X.SWAP)
     do(s, T); do(s, T)
-    do(s, psql("shop_demo", "SELECT count(*) FROM menus")); do(s, psql("shop_test", "SELECT count(*) FROM menus"))
+    do(s, psql("shop_demo", "SELECT count(*) FROM products")); do(s, psql("shop_test", "SELECT count(*) FROM products"))
 
     # ROLLBACK
     s = scene("roll")
@@ -228,7 +228,7 @@ def main():
     write("test_first.py", X.ROLL)
     for _ in range(3):
         do(s, T)
-    do(s, psql("shop_test", "SELECT count(*) FROM menus"))
+    do(s, psql("shop_test", "SELECT count(*) FROM products"))
 
     # fixtures
     s = scene("fixture")
@@ -237,9 +237,9 @@ def main():
     do(s, T)
     s = scene("setup_show")
     final()
-    do(s, "uv run pytest -q --setup-show test_menus.py::test_create_menu")
-    write("test_menus.py", X.WRONG_201)
-    do(s, "uv run pytest -q --setup-show test_menus.py::test_create_menu")
+    do(s, "uv run pytest -q --setup-show test_products.py::test_create_product")
+    write("test_products.py", X.WRONG_201)
+    do(s, "uv run pytest -q --setup-show test_products.py::test_create_product")
     s = scene("which_db")
     final()
     write("test_which.py", X.WHICH_DB)
@@ -248,19 +248,19 @@ def main():
     # the finished files
     s = scene("final")
     final()
-    do(s, "ls"); do(s, T + " test_menus.py"); do(s, T + " test_orders.py"); do(s, "uv run pytest -v"); do(s, T); do(s, T)
-    do(s, psql("shop_demo", "SELECT count(*) FROM menus")); do(s, psql("shop_test", "SELECT count(*) FROM menus"))
+    do(s, "ls"); do(s, T + " test_products.py"); do(s, T + " test_orders.py"); do(s, "uv run pytest -v"); do(s, T); do(s, T)
+    do(s, psql("shop_demo", "SELECT count(*) FROM products")); do(s, psql("shop_test", "SELECT count(*) FROM products"))
     s = scene("id_trap")
     final()
-    write("test_menus.py", X.ID_TRAP)
-    do(s, T + " test_menus.py"); do(s, T + " test_menus.py")
+    write("test_products.py", X.ID_TRAP)
+    do(s, T + " test_products.py"); do(s, T + " test_products.py")
 
     # errors
     for name, text in (("e_name", X.NO_ARG), ("e_typo", X.TYPO)):
         s = scene(name)
         final()
-        write("test_menus.py", text)
-        do(s, T + " test_menus.py::test_read_menus")
+        write("test_products.py", text)
+        do(s, T + " test_products.py::test_read_products")
     s = scene("e_nodb")
     final()
     admin(["-c", "DROP DATABASE shop_test"])
@@ -276,30 +276,30 @@ def main():
     # real situations
     s = scene("x_change")
     final()
-    write("menus.py", X.BAD_MENUS); write("orders.py", X.BAD_ORDERS)
+    write("products.py", X.BAD_PRODUCTS); write("orders.py", X.BAD_ORDERS)
     srv = Server()
-    for c in ['curl "localhost:8000/menus?maxPrice=4900"', "curl -X POST localhost:8000/orders " + J('{"menuId": 1, "qty": 2}'), "curl -i -X POST localhost:8000/orders " + J('{"menuId": 2}')]:
+    for c in ['curl "localhost:8000/products?maxPrice=4900"', "curl -X POST localhost:8000/orders " + J('{"productId": 1, "qty": 2}'), "curl -i -X POST localhost:8000/orders " + J('{"productId": 2}')]:
         do(s, c, srv)
     srv.stop()
     do(s, T)
-    write("menus.py", X.MENUS)
+    write("products.py", X.PRODUCTS)
     do(s, T)
     write("orders.py", X.ORDERS)
     do(s, T)
     s = scene("x_put")
     final()
-    write("menus.py", X.BAD_PUT)
+    write("products.py", X.BAD_PUT)
     do(s, T)
     write("test_put.py", X.T_PUT)
     do(s, T + " test_put.py")
-    write("menus.py", X.MENUS)
+    write("products.py", X.PRODUCTS)
     do(s, T)
     s = scene("x_commit")
     final()
     write("db.py", X.NO_COMMIT)
     do(s, T)
     srv = Server()
-    for c in ["curl -X POST localhost:8000/menus " + J(YUJA), "curl localhost:8000/menus/5"]:
+    for c in ["curl -X POST localhost:8000/products " + J(ERASER), "curl localhost:8000/products/5"]:
         do(s, c, srv)
     srv.stop()
     s = scene("aborted")

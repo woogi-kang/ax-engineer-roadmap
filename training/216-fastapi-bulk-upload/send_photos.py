@@ -15,8 +15,8 @@ from pathlib import Path
 import httpx2
 
 way, count, more = sys.argv[1], int(sys.argv[2]), sys.argv[3:]
-paths = [*sorted(Path("samples").glob("menu*.jpg"))[:count], *map(Path, more)]
-URL = "/menus/1/photos"
+paths = [*sorted(Path("samples").glob("product*.jpg"))[:count], *map(Path, more)]
+URL = "/products/1/photos"
 
 
 async def send_one(client, path, turns):

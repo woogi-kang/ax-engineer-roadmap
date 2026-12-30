@@ -30,18 +30,18 @@ def client(conn):
 
 
 def login(client, name):
-    client.post("/users", json={"name": name, "password": "cafe-pass-1"})
-    res = client.post("/token", data={"username": name, "password": "cafe-pass-1"})
+    client.post("/users", json={"name": name, "password": "shop-pass-1"})
+    res = client.post("/token", data={"username": name, "password": "shop-pass-1"})
     return {"Authorization": f"Bearer {res.json()['access_token']}"}
 
 
 @pytest.fixture
-def guest(client):
+def customer(client):
     return login(client, "하늘")
 
 
 @pytest.fixture
-def owner(client, conn):
-    headers = login(client, "사장님")
-    conn.execute(text("UPDATE users SET is_admin = true WHERE name = '사장님'"))
+def admin(client, conn):
+    headers = login(client, "관리자")
+    conn.execute(text("UPDATE users SET is_admin = true WHERE name = '관리자'"))
     return headers

@@ -6,8 +6,8 @@ class Base(DeclarativeBase):
     pass
 
 
-class MenuRow(Base):
-    __tablename__ = "menus"
+class ProductRow(Base):
+    __tablename__ = "products"
     __table_args__ = (CheckConstraint("price > 0"),)
 
     id: Mapped[int] = mapped_column(Identity(always=True), primary_key=True)
@@ -30,7 +30,7 @@ class OrderRow(Base):
     __table_args__ = (CheckConstraint("qty BETWEEN 1 AND 10"),)
 
     id: Mapped[int] = mapped_column(Identity(always=True), primary_key=True)
-    menuId: Mapped[int] = mapped_column("menu_id", ForeignKey("menus.id"))
+    productId: Mapped[int] = mapped_column("product_id", ForeignKey("products.id"))
     userId: Mapped[int] = mapped_column("user_id", ForeignKey("users.id"))
     qty: Mapped[int]
     status: Mapped[str] = mapped_column(Text, server_default="접수")

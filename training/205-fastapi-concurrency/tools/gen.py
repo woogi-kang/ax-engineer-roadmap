@@ -1,10 +1,10 @@
 """Generates every slide of the deck "동시 처리와 병렬 처리" (FastAPI 15강) and slides/deck.json.
 
-Story: three customers ask the cafe API for a delivery fee that takes one second, and the third waits three. Part 1: that scene and
+Story: three requests ask the shop API for a delivery fee that takes one second, and the third takes three. Part 1: that scene and
 the one word that fixes it. Part 2: waiting (동시) against computing (병렬), where def and async def run, 40 at a time. Part 3: asking
-another company with httpx2, first in def, then with async and await. Part 4: three companies at once with asyncio.gather, a slow
-company, a time limit. Part 5: a computation blocks everyone, threads do not shorten it, processes do. Part 6: errors, one of them
-silent. Part 7: which one to pick, 50 customers, tests with pretend companies, what is left. Then trouble and recap.
+the carriers with httpx2, first in def, then with async and await. Part 4: three carriers at once with asyncio.gather, a slow
+carrier, a time limit. Part 5: a computation blocks everyone, threads do not shorten it, processes do. Part 6: errors, one of them
+silent. Part 7: which one to pick, 50 requests, tests with pretend carriers, what is left. Then trouble and recap.
 
 Every terminal line and every number is real: tools/demo.py ran it and saved tools/out/res.json. A timed line is the median of three
 runs. The timelines are drawn from those numbers (facts.lines is measured at the fee server). Ports and paths are the student's.
@@ -39,9 +39,8 @@ CW = "#F6F5F1"
 V = RES["versions"]
 PK = V["packages"]
 WAITC, QUEUE, CALC = CLI, "#9AA3B2", MAG   # waiting for an answer, standing in line, computing
-REALN = f" 출력은 uv 0.14.0, Python 3.15.3, FastAPI {PK['fastapi']}, httpx2 {PK['httpx2']}로 Linux에서 실제로 돌린 결과예요. 경로는 /Users/haneul로 바꿔 적었어요."
-TIMEN = " 시간은 세 번 재서 가운데 값을 적었어요. 컴퓨터마다 조금씩 달라요."
-TESTN = f" 출력은 pytest {PK['pytest']}로 실제로 돌린 결과예요."
+REALN = f" 출력은 uv 0.14.0, Python 3.15.3, FastAPI {PK['fastapi']}, httpx2 {PK['httpx2']}, pytest {PK['pytest']}으로 Linux에서 실행한 결과이고, 경로만 /Users/haneul로 바꿔 적었어요."
+TIMEN = " 시간은 세 번 재서 가운데 값을 적었고, 컴퓨터마다 조금씩 달라요."
 
 exec(open(os.path.join(HERE, "base.py")).read())
 PYRE = re.compile(PYRE.pattern.replace(r"|\d+|", r"|\d[\d_]*|"))   # 20_000_000 is one number
@@ -200,7 +199,7 @@ class Term:
                 + f'<div style="padding:16px 24px 0 24px;display:flex;flex-direction:column">' + "".join(rows) + '</div></div>')
 
 
-def T(x, y, w, rows, fs=24, title="터미널 · 손님", attrs="", tid=None, min_fs=18, soft=True):
+def T(x, y, w, rows, fs=24, title="터미널 · 고객", attrs="", tid=None, min_fs=18, soft=True):
     """A terminal: the font shrinks to min_fs, then long lines soft-wrap."""
     while fs > min_fs and max(tw(("$ " if k == "cmd" else "") + t, fs) for k, t in rows) > w - 52:
         fs -= 1
@@ -338,7 +337,7 @@ def fn_range(code, head):
 
 def PYED(left, top, w, code, a, b, fs=28, tid=None, attrs="", lines=None, min_fs=18, fname="delivery.py", lh=1.5, lang="PY"):
     ls = lines if lines is not None else lines_of(code, a, b)
-    return Ed(left, top, w, ls, fname, fs, a, tid, attrs, folder="cafe-api", lang=lang, min_fs=min_fs, lh=lh)
+    return Ed(left, top, w, ls, fname, fs, a, tid, attrs, folder="shop-api", lang=lang, min_fs=min_fs, lh=lh)
 
 
 def S(c, t):

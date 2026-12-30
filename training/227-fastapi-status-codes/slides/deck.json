@@ -48,7 +48,7 @@
   ],
   "sections": {
     "p1": {
-      "description": "400 하나로는 모자라요",
+      "description": "400 하나로는 부족한 이유",
       "start": "same"
     },
     "p2": {
@@ -56,19 +56,19 @@
       "start": "ask"
     },
     "p3": {
-      "description": "성공과 주소 옮기기",
+      "description": "성공 응답과 주소 옮기기",
       "start": "done"
     },
     "p4": {
-      "description": "손님 쪽에서 할 일",
+      "description": "400번대 구분하기",
       "start": "three"
     },
     "p5": {
-      "description": "서버 쪽에서 할 일",
+      "description": "500번대 구분하기",
       "start": "down"
     },
     "p6": {
-      "description": "번호를 받는 쪽",
+      "description": "상태 코드를 받는 쪽 고치기",
       "start": "next"
     },
     "intro": {

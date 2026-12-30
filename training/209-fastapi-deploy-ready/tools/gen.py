@@ -1,7 +1,7 @@
 """Generates every slide of the deck "배포 준비" (FastAPI 19강) and slides/deck.json.
 
-Story: alone the cafe API is fine, with 150 guests a third of the requests fail. Part 1: that load test, fastapi run, and "too many
-clients already". Part 2: a connection pool, which alone stops at 60 guests, and the turn (asyncio.Semaphore) in front of it.
+Story: alone the shop API is fine, with 150 customers a third of the requests fail. Part 1: that load test, fastapi run, and "too many
+clients already". Part 2: a connection pool, which alone stops at 60 customers, and the turn (asyncio.Semaphore) in front of it.
 Part 3: things made once when the server starts, the request client with its own limit of 100, and the tests that must start the app
 too. Part 4: a log line per request, delivery failures, a 500 with an inquiry number. Part 5: /health and a database that comes back.
 Part 6: behind a proxy, being turned off, several workers. Part 7: two pool errors, the numbers to choose, a checklist, what is next.
@@ -9,7 +9,7 @@ Part 6: behind a proxy, being turned off, several workers. Part 7: two pool erro
 Every terminal line and every number is real: tools/demo.py ran it and saved tools/out/res.json. A timed line is the median of three
 runs. Ports, container names and paths are the student's.
 
-Colors follow 15강's gen.py: guest blue, server green, database brown, a connection gray blue, failure red.
+Colors follow 15강's gen.py: customer blue, server green, database brown, a connection gray blue, failure red.
 Usage: python3 tools/gen.py slides
 """
 
@@ -39,9 +39,9 @@ CW = "#F6F5F1"
 V = RES["versions"]
 PK = V["packages"]
 WAITC, QUEUE, CALC = CLI, "#9AA3B2", MAG   # waiting for an answer, standing in line, computing
-REALN = f" 출력은 uv 0.14.0, Python 3.15.3, FastAPI {PK['fastapi']}, psycopg {PK['psycopg']}, psycopg-pool {PK['psycopg-pool']}, PostgreSQL 18.7로 Linux에서 실제로 돌린 결과예요."
-TIMEN = " 시간은 세 번 재서 가운데 값을 적었어요. 숫자는 컴퓨터마다 달라요."
-TESTN = f" 출력은 pytest {PK['pytest']}로 실제로 돌린 결과예요."
+REALN = f" 출력은 uv 0.14.0, Python 3.15.3, FastAPI {PK['fastapi']}, psycopg {PK['psycopg']}, psycopg-pool {PK['psycopg-pool']}, PostgreSQL 18.7로 Linux에서 실제로 실행한 결과예요."
+TIMEN = " 부하 테스트의 시간은 세 번 재서 가운데 값을 적었고, 컴퓨터마다 달라요."
+TESTN = f" 출력은 pytest {PK['pytest']}으로 실행한 결과예요."
 
 exec(open(os.path.join(HERE, "base.py")).read())
 PYRE = re.compile(PYRE.pattern.replace(r"|\d+|", r"|\d[\d_]*|"))   # 20_000_000 is one number
@@ -119,7 +119,7 @@ def wrap(rows, w, fs):
     return out
 
 
-PSQLROW = re.compile(r"\s*\d+ \||받은 답  |걸린 시간  |가운데 손님  |느린 5%  ")   # rows padded for two-cell Hangul: psql tables and load.py
+PSQLROW = re.compile(r"\s*\d+ \||받은 응답  |걸린 시간  |가운데 고객  |느린 5%  ")   # rows padded for two-cell Hangul: psql tables and load.py
 
 
 class Term:
@@ -200,7 +200,7 @@ class Term:
                 + f'<div style="padding:16px 24px 0 24px;display:flex;flex-direction:column">' + "".join(rows) + '</div></div>')
 
 
-def T(x, y, w, rows, fs=24, title="터미널 · 손님", attrs="", tid=None, min_fs=18, soft=True):
+def T(x, y, w, rows, fs=24, title="2번 터미널", attrs="", tid=None, min_fs=18, soft=True):
     """A terminal: the font shrinks to min_fs, then long lines soft-wrap."""
     while fs > min_fs and max(tw(("$ " if k == "cmd" else "") + t, fs) for k, t in rows) > w - 52:
         fs -= 1
@@ -342,7 +342,7 @@ def fn_range(code, head):
 
 def PYED(left, top, w, code, a, b, fs=28, tid=None, attrs="", lines=None, min_fs=18, fname="db.py", lh=1.5, lang="PY"):
     ls = lines if lines is not None else lines_of(code, a, b)
-    return Ed(left, top, w, ls, fname, fs, a, tid, attrs, folder="cafe-api", lang=lang, min_fs=min_fs, lh=lh)
+    return Ed(left, top, w, ls, fname, fs, a, tid, attrs, folder="shop-api", lang=lang, min_fs=min_fs, lh=lh)
 
 
 def S(c, t):

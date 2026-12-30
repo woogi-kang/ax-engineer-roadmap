@@ -14,7 +14,7 @@ from tables import UserRow
 
 router = APIRouter(tags=["로그인"])
 password_hash = PasswordHash.recommended()
-DUMMY_HASH = password_hash.hash("없는 손님에게도 같은 시간을 써요")
+DUMMY_HASH = password_hash.hash("없는 고객에게도 같은 시간을 써요")
 get_token = OAuth2PasswordBearer(tokenUrl="token")
 LOGIN_AGAIN = HTTPException(
     status_code=401,
@@ -44,7 +44,7 @@ def get_user(token=Depends(get_token), session=Depends(get_session)):
 
 def get_admin(user=Depends(get_user)):
     if not user.isAdmin:
-        raise HTTPException(status_code=403, detail="사장님만 할 수 있어요")
+        raise HTTPException(status_code=403, detail="관리자만 할 수 있어요")
     return user
 
 

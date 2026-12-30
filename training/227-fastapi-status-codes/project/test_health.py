@@ -19,6 +19,6 @@ def test_health_follows_database(client, conn, monkeypatch):
 
 
 def test_every_answer_has_number(client):
-    res = client.get("/menus/999")
+    res = client.get("/products/999")
     assert res.status_code == 404
     assert len(res.headers["X-Request-ID"]) == 8

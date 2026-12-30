@@ -1,2 +1,2 @@
-$ node -e 'fetch("http://localhost:8000/order", {method: "POST", headers: {Authorization: "Bearer " + process.env.TOKEN, "Content-Type": "application/json"}, body: JSON.stringify({menuId: 1})}).then(async (r) => console.log(r.status, r.url, await r.text()))'
-200 http://localhost:8000/orders [{"id":1,"menuId":1,"qty":1,"status":"접수"},{"id":2,"menuId":1,"qty":1,"status":"완료"},{"id":3,"menuId":3,"qty":1,"status":"접수"}]
+$ node -e 'fetch("http://localhost:8000/order", {method: "POST", headers: {Authorization: "Bearer " + process.env.TOKEN, "Content-Type": "application/json"}, body: JSON.stringify({productId: 1})}).then(async (r) => console.log(r.status, r.url, await r.text()))'
+200 http://localhost:8000/orders [{"id":1,"productId":1,"qty":1,"status":"접수"},{"id":2,"productId":1,"qty":1,"status":"완료"},{"id":3,"productId":3,"qty":1,"status":"접수"}]

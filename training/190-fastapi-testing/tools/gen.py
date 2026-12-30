@@ -1,7 +1,7 @@
 """Generates every slide of the deck "API 테스트" (FastAPI 12강) and slides/deck.json.
 
 Story: after every change the same four curls are typed and read by eye. Two of them become tests with TestClient, they pass,
-and the very same command fails the second time: the test wrote 유자차 into the real menu table. The deck then adds one thing at
+and the very same command fails the second time: the test wrote 지우개 into the real product table. The deck then adds one thing at
 a time, each because the one before is not enough: a practice database (shop_test) swapped in with dependency_overrides, a
 ROLLBACK the test can only do while it holds the connection itself, a fixture that keeps the set-up and the clean-up together
 (its yield next to 8강's get_conn), conftest.py for both test files. Fourteen tests, four errors, and two real situations: a
@@ -39,7 +39,7 @@ CW = "#F6F5F1"
 V = RES["versions"]
 PK = V["packages"]
 REALT = (f" 출력은 uv 0.14.0, Python 3.15.3, pytest {PK['pytest']}, FastAPI {PK['fastapi']}으로 실제로 실행한 결과이고, 걸린 시간은 실행할 때마다 달라요.")
-REALC = f" 출력은 FastAPI {PK['fastapi']} 서버를 켜고 curl 8.7.1로 실제로 보낸 결과예요. 헤더 네 줄은 줄였어요."
+REALC = f" 출력은 FastAPI {PK['fastapi']} 서버를 켜고 curl 8.7.1로 실제로 보낸 결과예요. 응답 헤더 다섯 줄은 줄였어요."
 PSQLN = " psql 출력은 postgres:18 컨테이너(PostgreSQL 18.6)에서 실제로 실행한 결과예요."
 sys.path.insert(0, HERE)
 sys.dont_write_bytecode = True
@@ -199,7 +199,7 @@ class Term:
                 + f'<div style="padding:16px 24px 0 24px;display:flex;flex-direction:column">' + "".join(rows) + '</div></div>')
 
 
-def T(x, y, w, rows, fs=24, title="터미널 · 손님", attrs="", tid=None, min_fs=18, soft=True):
+def T(x, y, w, rows, fs=24, title="요청을 보내는 터미널", attrs="", tid=None, min_fs=18, soft=True):
     """A terminal: the font shrinks to min_fs, then long lines soft-wrap."""
     while fs > min_fs and max(tw(("$ " if k == "cmd" else "") + t, fs) for k, t in rows) > w - 52:
         fs -= 1
@@ -378,7 +378,7 @@ def SRC(x, y, w, text, name, a=None, b=None, fs=26, attrs="", tid=None, min_fs=1
     """Lines a..b of a file from stages.py, numbered as in the file."""
     code = text.rstrip("\n").split("\n")
     a, b = a or 1, b or len(code)
-    return Ed(x, y, w, code[a - 1:b], name, fs, a, tid, attrs, folder="cafe-api", lang="PY", min_fs=min_fs)
+    return Ed(x, y, w, code[a - 1:b], name, fs, a, tid, attrs, folder="shop-api", lang="PY", min_fs=min_fs)
 
 
 def S(c, t):

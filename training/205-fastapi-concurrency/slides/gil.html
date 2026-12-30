@@ -1,11 +1,11 @@
 <section id="gil" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
-<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#3F5873">5. 계산은 프로세스로 나누기</p>
-<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">파이썬 하나에서는 한 번에 한 스레드만 계산해요</h2>
+<p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#3F5873">5. 계산을 프로세스로 나누기</p>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:52px;font-weight:700;line-height:1.2;color:#1D2330">파이썬 프로세스 하나에서는 한 번에 스레드 하나만 계산해요</h2>
 <div data-build-in="rise order 1" style="position:absolute;left:96px;top:196px;width:720px;height:560px;box-sizing:border-box;border-top:8px solid #B26A00;background:#FFFFFF;border-radius:0 0 16px 16px"></div>
-<p data-build-in="fade order 1" style="position:absolute;left:128px;top:220px;font-size:32px;font-weight:700;color:#B26A00">스레드 4개 · 파이썬 하나</p>
+<p data-build-in="fade order 1" style="position:absolute;left:128px;top:220px;font-size:32px;font-weight:700;color:#B26A00">스레드 4개 · 프로세스 1개</p>
 <div data-build-in="rise order 2" style="position:absolute;left:880px;top:196px;width:944px;height:560px;box-sizing:border-box;border-top:8px solid #A23B72;background:#FFFFFF;border-radius:0 0 16px 16px"></div>
-<p data-build-in="fade order 2" style="position:absolute;left:912px;top:220px;font-size:32px;font-weight:700;color:#A23B72">프로세스 4개 · 파이썬 넷</p>
-<p data-build-in="fade order 1" style="position:absolute;left:128px;top:280px;width:660px;font-size:27px;color:#4A5262">계산할 차례를 하나씩 돌려 써요</p>
+<p data-build-in="fade order 2" style="position:absolute;left:912px;top:220px;font-size:32px;font-weight:700;color:#A23B72">프로세스 4개</p>
+<p data-build-in="fade order 1" style="position:absolute;left:128px;top:280px;width:660px;font-size:27px;color:#4A5262">스레드가 번갈아 가며 계산해요</p>
 <p data-build-in="fade order 1" style="position:absolute;left:128px;top:348px;font-size:27px;font-weight:700;color:#1D2330">스레드 1</p>
 <div data-build-in="fade order 1" style="position:absolute;left:270px;top:340px;width:39px;height:56px;border-radius:6px;background:#B26A00"></div>
 <div data-build-in="fade order 1" style="position:absolute;left:313px;top:340px;width:39px;height:56px;border-radius:6px;background:#EFEDE7"></div>
@@ -58,33 +58,33 @@
 <div data-build-in="fade order 1" style="position:absolute;left:657px;top:592px;width:39px;height:56px;border-radius:6px;background:#EFEDE7"></div>
 <div data-build-in="fade order 1" style="position:absolute;left:700px;top:592px;width:39px;height:56px;border-radius:6px;background:#EFEDE7"></div>
 <div data-build-in="fade order 1" style="position:absolute;left:743px;top:592px;width:39px;height:56px;border-radius:6px;background:#B26A00"></div>
-<p data-build-in="fade order 1" style="position:absolute;left:128px;top:688px;width:660px;font-size:28px;font-weight:700;color:#B26A00">넷이 나눠 가져도 칸 수는 그대로예요</p>
+<p data-build-in="fade order 1" style="position:absolute;left:128px;top:688px;width:660px;font-size:28px;font-weight:700;color:#B26A00">번갈아 실행돼서 전체 시간은 줄지 않아요</p>
 <div data-build-in="fade order 2" style="position:absolute;left:912px;top:290px;width:206px;height:380px;box-sizing:border-box;border:4px solid #A23B72;border-radius:14px;background:#FBF1F6"></div>
-<p data-build-in="fade order 2" style="position:absolute;left:912px;top:306px;width:206px;text-align:center;font-size:26px;font-weight:700;color:#A23B72">파이썬 1</p>
+<p data-build-in="fade order 2" style="position:absolute;left:912px;top:306px;width:206px;text-align:center;font-size:26px;font-weight:700;color:#A23B72">프로세스 1</p>
 <div data-build-in="fade order 2" style="position:absolute;left:940px;top:358px;width:150px;height:56px;border-radius:6px;background:#A23B72"></div>
 <div data-build-in="fade order 2" style="position:absolute;left:940px;top:424px;width:150px;height:56px;border-radius:6px;background:#A23B72"></div>
 <div data-build-in="fade order 2" style="position:absolute;left:940px;top:490px;width:150px;height:56px;border-radius:6px;background:#A23B72"></div>
-<p data-build-in="fade order 2" style="position:absolute;left:912px;top:570px;width:206px;text-align:center;font-size:25px;line-height:1.5;color:#1D2330">1번 지점만<br>따로 계산</p>
+<p data-build-in="fade order 2" style="position:absolute;left:912px;top:570px;width:206px;text-align:center;font-size:25px;line-height:1.5;color:#1D2330">1번 지점만<br>계산</p>
 <div data-build-in="fade order 2" style="position:absolute;left:1138px;top:290px;width:206px;height:380px;box-sizing:border-box;border:4px solid #A23B72;border-radius:14px;background:#FBF1F6"></div>
-<p data-build-in="fade order 2" style="position:absolute;left:1138px;top:306px;width:206px;text-align:center;font-size:26px;font-weight:700;color:#A23B72">파이썬 2</p>
+<p data-build-in="fade order 2" style="position:absolute;left:1138px;top:306px;width:206px;text-align:center;font-size:26px;font-weight:700;color:#A23B72">프로세스 2</p>
 <div data-build-in="fade order 2" style="position:absolute;left:1166px;top:358px;width:150px;height:56px;border-radius:6px;background:#A23B72"></div>
 <div data-build-in="fade order 2" style="position:absolute;left:1166px;top:424px;width:150px;height:56px;border-radius:6px;background:#A23B72"></div>
 <div data-build-in="fade order 2" style="position:absolute;left:1166px;top:490px;width:150px;height:56px;border-radius:6px;background:#A23B72"></div>
-<p data-build-in="fade order 2" style="position:absolute;left:1138px;top:570px;width:206px;text-align:center;font-size:25px;line-height:1.5;color:#1D2330">2번 지점만<br>따로 계산</p>
+<p data-build-in="fade order 2" style="position:absolute;left:1138px;top:570px;width:206px;text-align:center;font-size:25px;line-height:1.5;color:#1D2330">2번 지점만<br>계산</p>
 <div data-build-in="fade order 2" style="position:absolute;left:1364px;top:290px;width:206px;height:380px;box-sizing:border-box;border:4px solid #A23B72;border-radius:14px;background:#FBF1F6"></div>
-<p data-build-in="fade order 2" style="position:absolute;left:1364px;top:306px;width:206px;text-align:center;font-size:26px;font-weight:700;color:#A23B72">파이썬 3</p>
+<p data-build-in="fade order 2" style="position:absolute;left:1364px;top:306px;width:206px;text-align:center;font-size:26px;font-weight:700;color:#A23B72">프로세스 3</p>
 <div data-build-in="fade order 2" style="position:absolute;left:1392px;top:358px;width:150px;height:56px;border-radius:6px;background:#A23B72"></div>
 <div data-build-in="fade order 2" style="position:absolute;left:1392px;top:424px;width:150px;height:56px;border-radius:6px;background:#A23B72"></div>
 <div data-build-in="fade order 2" style="position:absolute;left:1392px;top:490px;width:150px;height:56px;border-radius:6px;background:#A23B72"></div>
-<p data-build-in="fade order 2" style="position:absolute;left:1364px;top:570px;width:206px;text-align:center;font-size:25px;line-height:1.5;color:#1D2330">3번 지점만<br>따로 계산</p>
+<p data-build-in="fade order 2" style="position:absolute;left:1364px;top:570px;width:206px;text-align:center;font-size:25px;line-height:1.5;color:#1D2330">3번 지점만<br>계산</p>
 <div data-build-in="fade order 2" style="position:absolute;left:1590px;top:290px;width:206px;height:380px;box-sizing:border-box;border:4px solid #A23B72;border-radius:14px;background:#FBF1F6"></div>
-<p data-build-in="fade order 2" style="position:absolute;left:1590px;top:306px;width:206px;text-align:center;font-size:26px;font-weight:700;color:#A23B72">파이썬 4</p>
+<p data-build-in="fade order 2" style="position:absolute;left:1590px;top:306px;width:206px;text-align:center;font-size:26px;font-weight:700;color:#A23B72">프로세스 4</p>
 <div data-build-in="fade order 2" style="position:absolute;left:1618px;top:358px;width:150px;height:56px;border-radius:6px;background:#A23B72"></div>
 <div data-build-in="fade order 2" style="position:absolute;left:1618px;top:424px;width:150px;height:56px;border-radius:6px;background:#A23B72"></div>
 <div data-build-in="fade order 2" style="position:absolute;left:1618px;top:490px;width:150px;height:56px;border-radius:6px;background:#A23B72"></div>
-<p data-build-in="fade order 2" style="position:absolute;left:1590px;top:570px;width:206px;text-align:center;font-size:25px;line-height:1.5;color:#1D2330">4번 지점만<br>따로 계산</p>
-<p data-build-in="fade order 2" style="position:absolute;left:912px;top:688px;width:890px;font-size:28px;font-weight:700;color:#A23B72">같은 순간에 네 칸씩 끝나요</p>
-<div data-build-in="rise order 3" style="position:absolute;left:96px;top:792px;width:1728px;box-sizing:border-box;padding-left:24px;border-left:6px solid #B26A00"><p style="font-size:31px;line-height:1.5;color:#1D2330;word-break:keep-all">이 규칙을 <b style="color:#B26A00">GIL</b>이라고 불러요. 답을 기다리는 스레드는 차례를 내놓기 때문에, <b style="color:#2459C9">기다리는 일</b>에서는 스레드 40개가 도움이 됐어요.</p></div>
-<p data-build-in="rise order 4" style="position:absolute;left:96px;top:910px;width:1728px;font-size:38px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">기다리기는 스레드나 await, 계산은 프로세스예요</p>
-<aside>파이썬 프로그램 하나 안에서는 한 번에 한 스레드만 계산해요. GIL이라는 규칙이에요. 왼쪽처럼 네 스레드가 짧게 번갈아 돌 뿐이라 계산할 칸 수는 그대로예요. 프로세스는 파이썬을 네 개 켜는 거라 각자 자기 차례만 있어요. 그래서 코어 네 개가 같은 순간에 일해요. 1파트에서 def가 도움이 된 이유도 여기 있어요. 쉬거나 답을 기다리는 스레드는 차례를 내놓아요. 파이썬 3.15에는 GIL을 뺀 빌드도 따로 있지만, uv나 공식 설치 파일로 받는 보통 파이썬에는 GIL이 있어요. 이 교안을 돌린 파이썬에서도 켜져 있는 것을 확인했어요. 근거는 파이썬 3.15 공식 문서의 threading과 concurrent.futures이고 2026년 12월 28일에 봤어요. 칸의 수는 설명용이에요.</aside>
+<p data-build-in="fade order 2" style="position:absolute;left:1590px;top:570px;width:206px;text-align:center;font-size:25px;line-height:1.5;color:#1D2330">4번 지점만<br>계산</p>
+<p data-build-in="fade order 2" style="position:absolute;left:912px;top:688px;width:890px;font-size:28px;font-weight:700;color:#A23B72">코어 네 개가 같은 순간에 계산해요</p>
+<div data-build-in="rise order 3" style="position:absolute;left:96px;top:792px;width:1728px;box-sizing:border-box;padding-left:24px;border-left:6px solid #B26A00"><p style="font-size:31px;line-height:1.5;color:#1D2330;word-break:keep-all">이 규칙을 <b style="color:#B26A00">GIL</b>이라고 해요. 응답을 기다리는 스레드는 다른 스레드에 차례를 넘기기 때문에, <b style="color:#2459C9">기다리는 작업</b>에서는 스레드 40개가 도움이 됐어요.</p></div>
+<p data-build-in="rise order 4" style="position:absolute;left:96px;top:910px;width:1728px;font-size:38px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">기다리는 작업에는 스레드나 await, 계산에는 프로세스를 써요</p>
+<aside>파이썬은 프로세스 하나 안에서 한 번에 스레드 하나만 계산해요. 이 규칙을 GIL이라고 해요. 왼쪽 그림처럼 스레드 네 개가 짧게 번갈아 실행될 뿐이라 계산할 양도, 전체 시간도 그대로예요. 오른쪽은 파이썬을 네 개 실행한 경우예요. 프로세스마다 GIL이 따로 있어서 코어 네 개가 같은 순간에 계산해요. 1파트에서 def가 도움이 된 이유도 GIL로 설명돼요. time.sleep이나 응답을 기다리는 스레드는 다른 스레드에 차례를 넘겨요. 파이썬 3.15에는 GIL이 없는 빌드도 따로 있지만, uv나 공식 설치 파일로 받는 일반 파이썬에는 GIL이 있어요. 이 교안을 실행한 파이썬에서도 GIL이 켜져 있는 것을 확인했어요. 근거는 파이썬 3.15 공식 문서의 threading과 concurrent.futures이고 2026년 12월 28일에 확인했어요. 네모의 개수는 설명용이에요.</aside>
 </section>

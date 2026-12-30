@@ -2,7 +2,7 @@ $ curl -i -X POST localhost:8000/reports -H "Authorization: Bearer $BOSS"
 HTTP/1.1 202 Accepted
 date: Wed, 30 Dec 2026 05:41:45 GMT
 server: uvicorn
-content-length: 68
+content-length: 67
 content-type: application/json
 location: /jobs/114
 x-request-id: 30286611

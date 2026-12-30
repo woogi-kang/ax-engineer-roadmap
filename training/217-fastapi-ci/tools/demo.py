@@ -1,6 +1,6 @@
 """Runs FastAPI 23강 (테스트부터 배포까지 자동으로) for real and saves the outputs to tools/out/res.json.
 
-The project starts as ~/cafe-api stands at the end of 22강 (s216) and ends as s217. The workflow file runs in act (github.com/nektos/act), which
+The project starts as ~/shop-api stands at the end of 22강 (s216) and ends as s217. The workflow file runs in act (github.com/nektos/act), which
 reads the same file GitHub reads and makes the same containers here. Three GitHub actions are stand-ins (setup-uv prints the version, login prints
 who, build-push builds and pushes to a registry on this machine), and ghcr.io is that registry. Nothing goes to GitHub.
 ACT_RUNNER is an image with uv, psql, node and docker inside, as ubuntu-latest has psql and docker. PostgreSQL and Redis must listen on 0.0.0.0.
@@ -8,7 +8,7 @@ Usage: PG_CONTAINER=lab-pg3 PG_PORT=55416 REDIS_CONTAINER=lab-rd3 REDIS_PORT=564
 """
 import os, re, shutil, subprocess, sys, time
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
-from cafelab import ANSI, Lab, edit, step_file
+from shoplab import ANSI, Lab, edit, step_file
 
 REG = os.environ.get("REGISTRY", "localhost:55500")
 lab = Lab(__file__, start="s216", end="s217", api=8067)
@@ -71,7 +71,7 @@ def ci(name, event="pull_request", text=END):
     clone = os.path.join(lab.work, "clone")
     shutil.rmtree(clone, ignore_errors=True)
     subprocess.run(["git", "clone", "-q", lab.proj, clone], check=True)
-    subprocess.run(["git", "remote", "set-url", "origin", "https://github.com/haneul/cafe-api.git"], cwd=clone, check=True)
+    subprocess.run(["git", "remote", "set-url", "origin", "https://github.com/haneul/shop-api.git"], cwd=clone, check=True)
     t0 = time.time()
     use = [x for a, d in (("astral-sh/setup-uv@v10.4.0", "setup-uv"), ("docker/login-action@v4", "login-action"), ("docker/build-push-action@v7", "build-push-action"))
            for x in ("--local-repository", f"{a}={ACTIONS}/{d}")]
@@ -99,24 +99,24 @@ def ci(name, event="pull_request", text=END):
 
 lab.project()
 lab.sql_file("DROP TABLE IF EXISTS photos;")
-lab.sql_file("".join(step_file("s216", f) for f in ("cafe.sql", "indexes.sql", "photos.sql", "photos_status.sql")))
+lab.sql_file("".join(step_file("s216", f) for f in ("shop.sql", "indexes.sql", "photos.sql", "photos_status.sql")))
 lab.versions("pillow")
 git("init", "-q", "-b", "main")
-git("remote", "add", "origin", "https://github.com/haneul/cafe-api.git")
+git("remote", "add", "origin", "https://github.com/haneul/shop-api.git")
 
 # ---- part 1: the change nobody tested ----
 raw_write("orders.py", BAD)
 srv = lab.server()
 lab.people()
-ORDER = "curl -s -X POST localhost:8000/orders -H 'Content-Type: application/json' -H \"Authorization: Bearer $%s\" -d '{\"menuId\": %d}'"
-lab.sh(ORDER % ("GUEST", 1)); lab.sh(ORDER % ("BOSS", 3)); lab.sh(ORDER % ("BOSS", 4))
-lab.steps("leak", ['curl localhost:8000/orders -H "Authorization: Bearer $GUEST"'])
-lab.facts["me"] = lab.raw("curl -s localhost:8000/orders -H \"Authorization: Bearer $GUEST\"")
+ORDER = "curl -s -X POST localhost:8000/orders -H 'Content-Type: application/json' -H \"Authorization: Bearer $%s\" -d '{\"productId\": %d}'"
+lab.sh(ORDER % ("CUSTOMER", 1)); lab.sh(ORDER % ("BOSS", 3)); lab.sh(ORDER % ("BOSS", 4))
+lab.steps("leak", ['curl localhost:8000/orders -H "Authorization: Bearer $CUSTOMER"'])
+lab.facts["me"] = lab.raw("curl -s localhost:8000/orders -H \"Authorization: Bearer $CUSTOMER\"")
 srv.stop()
 lab.steps("local_bad", ["uv run pytest -q"])
 raw_write("orders.py", OLD)
 srv = lab.server()
-lab.steps("safe", ['curl localhost:8000/orders -H "Authorization: Bearer $GUEST"'])
+lab.steps("safe", ['curl localhost:8000/orders -H "Authorization: Bearer $CUSTOMER"'])
 srv.stop()
 
 # ---- part 2 and 3: an empty computer, one missing thing at a time ----
@@ -124,7 +124,7 @@ lab.put("Dockerfile", ".dockerignore")
 i, j = END.index("    services:"), END.index("    env:\n      DSN")
 k, l_ = END.index("    env:\n      DSN"), END.index("    steps:")
 SERVICES, ENV = END[i:j], END[k:l_]
-SQL = END[END.index("      - name: 표 만들기"):END.index("      - run: echo")]
+SQL = END[END.index("      - name: 테이블 만들기"):END.index("      - run: echo")]
 KEY = '      - run: echo "SECRET_KEY=$(openssl rand -hex 32)" >> "$GITHUB_ENV"\n'
 IMAGE = END[END.index("\n  image:"):]
 ONLY = END.replace(IMAGE, "\n")
@@ -150,7 +150,7 @@ ci("release1", event="push")
 sha1 = git("rev-parse", "HEAD")
 main = open(os.path.join(lab.proj, "main.py")).read()
 lab.facts["root_old"] = re.search(r'"message": "([^"]*)"', main)[1]
-raw_write("main.py", main.replace(lab.facts["root_old"], "카페 메뉴판 2판이에요"))
+raw_write("main.py", main.replace(lab.facts["root_old"], "우리 문구 API 버전 2예요"))
 ci("release2", event="push")
 sha2 = git("rev-parse", "HEAD")
 raw_write("main.py", main)
@@ -173,7 +173,7 @@ raw_write("compose.yml", comp)
 env = open(os.path.join(lab.proj, ".env")).read()
 raw_write(".env", env + "SECRET_KEY\n")   # the name alone: compose takes the value from this process, so the key is written to no file
 lab.env["COMPOSE_PROGRESS"] = "plain"
-IMG = f"{REG}/haneul/cafe-api"
+IMG = f"{REG}/haneul/shop-api"
 subprocess.run(f"docker rmi -f $(docker images -q {IMG})", shell=True, capture_output=True)
 do("inside", f"docker run --rm {IMG}:latest ls -A")
 subprocess.run(f"docker rmi -f $(docker images -q {IMG})", shell=True, capture_output=True)

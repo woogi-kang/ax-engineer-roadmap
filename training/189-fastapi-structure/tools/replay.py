@@ -9,11 +9,11 @@ import json, os, re, shutil, signal, subprocess, tempfile, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CH = os.path.dirname(HERE)
-STEPS = os.path.join(CH, "..", "131-fastapi-first", "tools", "cafe-api-steps")
+STEPS = os.path.join(CH, "..", "131-fastapi-first", "tools", "shop-api-steps")
 UV = os.environ.get("UV") or shutil.which("uv")
 API, PG_PORT, PG = os.environ.get("API_PORT", "8000"), os.environ.get("PG_PORT", "5432"), os.environ.get("PG_CONTAINER", "my-pg")
 W = os.path.realpath(tempfile.mkdtemp(prefix="r189-"))
-P = os.path.join(W, "cafe-api")
+P = os.path.join(W, "shop-api")
 shutil.copytree(os.path.join(STEPS, "s137"), P)
 open(os.path.join(P, "README.md"), "w").close()
 real = lambda t: t.replace("localhost:8000", "localhost:" + API).replace("port=5432", "port=" + PG_PORT)
@@ -82,7 +82,7 @@ def check(step):
     print("step", step, "ok: 3 answers as printed")
 
 
-with open(os.path.join(P, "cafe.sql")) as f:
+with open(os.path.join(P, "shop.sql")) as f:
     subprocess.run(["docker", "exec", "-i", PG, "psql", "-q", "-U", "postgres", "-d", "shop_demo"], stdin=f, check=True, capture_output=True)
 save("main.py", read("main.py"))
 subprocess.run([UV, "sync", "-q"], cwd=P, env=env, check=True)
@@ -92,7 +92,7 @@ srv = start()
 try:
     check(1)
     b = blocks(2, "python")
-    models, rest = move(read("main.py"), "class MenuIn", '@app.get("/")')
+    models, rest = move(read("main.py"), "class ProductIn", '@app.get("/")')
     save("models.py", b[0] + "\n\n" + models)
     save("main.py", top(rest, b[1]))
     check(2)
@@ -102,8 +102,8 @@ try:
     save("main.py", top(m, b[1]))
     check(3)
     b = blocks(4, "python")
-    funcs, rest = move(read("main.py"), '@app.get("/menus")', '@app.get("/orders")')
-    save("menus.py", b[0] + "\n\n" + edits(4, funcs))
+    funcs, rest = move(read("main.py"), '@app.get("/products")', '@app.get("/orders")')
+    save("products.py", b[0] + "\n\n" + edits(4, funcs))
     m = top(rest, b[1])
     save("main.py", m.replace('    allow_headers=["*"],\n)\n', '    allow_headers=["*"],\n)\n\n' + b[2]))
     check(4)
@@ -116,7 +116,7 @@ try:
     save(".env", blocks(6, "dotenv")[0])
     save("settings.py", b[0])
     imp = "from settings import settings\n"
-    d = cut(read("db.py"), "DSN = ", "MENU_COLS").replace("import dict_row\n", "import dict_row\n\n" + imp)
+    d = cut(read("db.py"), "DSN = ", "PRODUCT_COLS").replace("import dict_row\n", "import dict_row\n\n" + imp)
     for f, t in (("db.py", d), ("main.py", read("main.py").replace("import orders\n", "import orders\n" + imp))):
         old, new = re.search(r"^\| `" + f + r"` \| `(.*?)` \| `(.*?)` \|$", SEC[6], re.M).groups()
         assert t.count(old) == 1, old
@@ -124,7 +124,7 @@ try:
     check(6)
     assert open(log).read().count("Traceback") == 0, "the server stopped on the way"
     save(".env.example", blocks(7, "dotenv")[0])
-    END = {f: read(f) for f in ("menus.py", "models.py")}     # s189 ends here: step 8 only adds what /docs shows
+    END = {f: read(f) for f in ("products.py", "models.py")}     # s189 ends here: step 8 only adds what /docs shows
     fields, body, deco = blocks(8, "python")
     m = END["models.py"]
     for new in fields.rstrip("\n").split("\n"):
@@ -133,13 +133,13 @@ try:
     save("models.py", m + "\n\n" + body)
     imp = re.search(r"\(`(from models import [^`]*)`\)", SEC[8]).group(1)
     line = re.search(r"`(@router[^`]*)` 한 줄을", SEC[8]).group(1)
-    t = END["menus.py"]
+    t = END["products.py"]
     assert t.count(line + "\n") == 1
-    save("menus.py", re.sub(r"^from models import .*$", imp, t, flags=re.M).replace(line + "\n", deco))
+    save("products.py", re.sub(r"^from models import .*$", imp, t, flags=re.M).replace(line + "\n", deco))
     check(8)
     api = json.loads(subprocess.run(real("curl -s localhost:8000/openapi.json"), shell=True, capture_output=True, text=True).stdout)
-    one = api["paths"]["/menus/{menu_id}"]["get"]
-    print("step 8 /docs:", one["summary"], sorted(one["responses"]), api["components"]["schemas"]["MenuIn"]["properties"]["name"]["examples"])
+    one = api["paths"]["/products/{product_id}"]["get"]
+    print("step 8 /docs:", one["summary"], sorted(one["responses"]), api["components"]["schemas"]["ProductIn"]["properties"]["name"]["examples"])
     POL = json.load(open(os.path.join(HERE, "out", "polish.json")))["code"]["errors"]
     print("same as the slides" if {f: read(f) for f in POL} == POL else "DIFFERENT from the slides")
     for f, text in END.items():
@@ -147,7 +147,7 @@ try:
 finally:
     os.killpg(srv.pid, signal.SIGINT)
     srv.wait(30)
-for f in ("main.py", "menus.py", "orders.py", "models.py", "db.py", "settings.py", ".env.example", "pyproject.toml", "cafe.sql", "uv.lock"):
+for f in ("main.py", "products.py", "orders.py", "models.py", "db.py", "settings.py", ".env.example", "pyproject.toml", "shop.sql", "uv.lock"):
     want = open(os.path.join(STEPS, "s189", f)).read()
     print("same" if open(os.path.join(P, f)).read() in (want, real(want)) else "DIFFERENT", f)
 shutil.rmtree(W, ignore_errors=True)

@@ -1,34 +1,34 @@
 import pytest
 
 
-def order(client, headers, menu_id=1):
-    return client.post("/orders", json={"menuId": menu_id}, headers=headers).json()["id"]
+def order(client, headers, product_id=1):
+    return client.post("/orders", json={"productId": product_id}, headers=headers).json()["id"]
 
 
-def test_newest_first_with_menu_name(client, guest):
-    first, last = order(client, guest, 1), order(client, guest, 3)
-    lines = client.get("/orders", headers=guest).json()
+def test_newest_first_with_product_name(client, customer):
+    first, last = order(client, customer, 1), order(client, customer, 3)
+    lines = client.get("/orders", headers=customer).json()
     assert [line["id"] for line in lines] == [last, first]
-    assert [line["menuName"] for line in lines] == ["모카", "아메리카노"]
+    assert [line["productName"] for line in lines] == ["필통", "스프링노트"]
 
 
-def test_read_the_rest_with_before(client, guest):
-    ids = [order(client, guest) for _ in range(3)]
-    page = client.get("/orders?limit=2", headers=guest).json()
+def test_read_the_rest_with_before(client, customer):
+    ids = [order(client, customer) for _ in range(3)]
+    page = client.get("/orders?limit=2", headers=customer).json()
     assert [line["id"] for line in page] == [ids[2], ids[1]]
-    rest = client.get(f"/orders?limit=2&before={ids[1]}", headers=guest).json()
+    rest = client.get(f"/orders?limit=2&before={ids[1]}", headers=customer).json()
     assert [line["id"] for line in rest] == [ids[0]]
 
 
 @pytest.mark.parametrize("limit, status", [(0, 422), (1, 200), (100, 200), (101, 422)])
-def test_limit_range(client, guest, limit, status):
-    assert client.get(f"/orders?limit={limit}", headers=guest).status_code == status
+def test_limit_range(client, customer, limit, status):
+    assert client.get(f"/orders?limit={limit}", headers=customer).status_code == status
 
 
-def test_pages_hold_only_my_orders(client, guest, owner):
-    order(client, owner)
-    mine = order(client, guest)
-    order(client, owner)
-    lines = client.get("/orders?limit=100", headers=guest).json()
+def test_pages_hold_only_my_orders(client, customer, admin):
+    order(client, admin)
+    mine = order(client, customer)
+    order(client, admin)
+    lines = client.get("/orders?limit=100", headers=customer).json()
     assert [line["id"] for line in lines] == [mine]
-    assert len(client.get("/orders?limit=100", headers=owner).json()) == 3
+    assert len(client.get("/orders?limit=100", headers=admin).json()) == 3

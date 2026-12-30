@@ -48,23 +48,23 @@
   ],
   "sections": {
     "p1": {
-      "description": "새 주문이 와도 화면은 그대로예요",
+      "description": "새로고침해야 보이는 주문",
       "start": "still"
     },
     "p2": {
-      "description": "서버가 계속 보내게 하기",
+      "description": "SSE로 새 주문 보내기",
       "start": "tiny"
     },
     "p3": {
-      "description": "주방 화면 붙이기",
+      "description": "출고 화면 연결하기",
       "start": "eventsource"
     },
     "p4": {
-      "description": "화면이 열려 있는 동안 생기는 일",
+      "description": "오래 열린 연결 관리하기",
       "start": "held"
     },
     "p5": {
-      "description": "손님과 매장이 대화하기",
+      "description": "WebSocket으로 대화방 만들기",
       "start": "ws_why"
     },
     "p6": {

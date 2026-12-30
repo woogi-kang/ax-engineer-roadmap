@@ -6,8 +6,8 @@
   {
    "id": "bad",
    "page": 5,
-   "part": "열한 장 가운데 하나가 틀리면",
-   "title": "이상한 파일 하나 섞어 보내기",
+   "part": "한 요청에 여러 장 보내기",
+   "title": "사진 열 장에 텍스트 파일 하나 섞어 보내기",
    "steps": [
     {
      "cmd": "uv run send_photos.py all 10 samples/note.png",
@@ -15,42 +15,42 @@
       "400 {\"detail\":\"JPEG, PNG, WebP 사진만 올릴 수 있어요\"}",
       "기다린 시간      3.1초"
      ],
-     "cwd": "~/cafe-api",
-     "note": "멀쩡한 열 장도 함께 실패해요."
+     "cwd": "~/shop-api",
+     "note": "정상인 사진 열 장도 저장되지 않아요."
     },
     {
      "cmd": "ls files | wc -l",
      "out": [
       "10"
      ],
-     "cwd": "~/cafe-api",
-     "note": "표는 비었는데 파일은 남았어요."
+     "cwd": "~/shop-api",
+     "note": "테이블은 비어 있는데 파일은 열 개가 남았어요."
     }
    ]
   },
   {
    "id": "each",
    "page": 6,
-   "part": "열한 장 가운데 하나가 틀리면",
+   "part": "한 요청에 여러 장 보내기",
    "title": "파일마다 결과 받기",
    "steps": [
     {
      "cmd": "uv run send_photos.py all 10 samples/note.png",
      "out": [
-      "201 [{\"name\":\"menu01.jpg\",\"id\":1},{\"name\":\"menu02.jpg\",\"id\":2},{\"name\":\"menu03.jpg\",\"id\":3},{\"name\":\"menu04.jpg\",\"id\":4},{\"name\":\"menu05.jpg\",\"id\":5},{\"name\":\"menu06.jpg\",\"id\":6},{\"name\":\"menu07.jpg\",\"id\":7},{\"name\":\"menu08.jpg\",\"id\":8},{\"name\":\"menu09.jpg\",\"id\":9},{\"name\":\"menu10.jpg\",\"id\":10},{\"name\":\"note.png\",\"error\":\"JPEG, PNG, WebP 사진만 올릴 수 있어요\"}]",
+      "201 [{\"name\":\"product01.jpg\",\"id\":1},{\"name\":\"product02.jpg\",\"id\":2},{\"name\":\"product03.jpg\",\"id\":3},{\"name\":\"product04.jpg\",\"id\":4},{\"name\":\"product05.jpg\",\"id\":5},{\"name\":\"product06.jpg\",\"id\":6},{\"name\":\"product07.jpg\",\"id\":7},{\"name\":\"product08.jpg\",\"id\":8},{\"name\":\"product09.jpg\",\"id\":9},{\"name\":\"product10.jpg\",\"id\":10},{\"name\":\"note.png\",\"error\":\"JPEG, PNG, WebP 사진만 올릴 수 있어요\"}]",
       "기다린 시간      2.9초",
       "모두 준비되기까지 2.9초, 볼 수 있는 사진 10장"
      ],
-     "cwd": "~/cafe-api",
-     "note": "note.png만 오류예요."
+     "cwd": "~/shop-api",
+     "note": "열 장은 저장되고 note.png에만 오류가 나와요."
     }
    ]
   },
   {
    "id": "compare",
    "page": 10,
-   "part": "5.7초는 어디서 나오나요",
-   "title": "세 가지 방법으로 줄여 보기",
+   "part": "시간이 오래 걸리는 부분 찾기",
+   "title": "세 가지 방법으로 크기 줄이기",
    "steps": [
     {
      "cmd": "uv run compare_shrink.py",
@@ -59,16 +59,16 @@
       "스레드 네 개     1.5초",
       "프로세스 네 개   1.6초"
      ],
-     "cwd": "~/cafe-api",
-     "note": "코어가 적으면 덜 빨라져요."
+     "cwd": "~/shop-api",
+     "note": "코어가 네 개보다 적으면 이만큼 빨라지지 않아요."
     }
    ]
   },
   {
    "id": "howmany",
    "page": 13,
-   "part": "브라우저가 네 장씩 보내기",
-   "title": "한꺼번에 보내는 수 바꾸기",
+   "part": "브라우저에서 네 장씩 보내기",
+   "title": "동시에 보내는 수 바꾸기",
    "steps": [
     {
      "cmd": "uv run send_photos.py 1 20",
@@ -77,8 +77,8 @@
       "기다린 시간      6.0초",
       "모두 준비되기까지 6.0초, 볼 수 있는 사진 20장"
      ],
-     "cwd": "~/cafe-api",
-     "note": "한 장씩 차례로 보내요."
+     "cwd": "~/shop-api",
+     "note": "한 장의 응답을 받은 뒤 다음 장을 보내요."
     },
     {
      "cmd": "uv run send_photos.py 4 20",
@@ -87,8 +87,8 @@
       "기다린 시간      1.7초",
       "모두 준비되기까지 1.7초, 볼 수 있는 사진 20장"
      ],
-     "cwd": "~/cafe-api",
-     "note": "네 장씩이면 빨라져요."
+     "cwd": "~/shop-api",
+     "note": "동시에 네 장까지 보내요."
     },
     {
      "cmd": "uv run send_photos.py 20 20",
@@ -97,48 +97,48 @@
       "기다린 시간      1.8초",
       "모두 준비되기까지 1.9초, 볼 수 있는 사진 20장"
      ],
-     "cwd": "~/cafe-api",
-     "note": "스무 장을 한꺼번에 보내도 거의 그대로예요."
+     "cwd": "~/shop-api",
+     "note": "스무 장을 동시에 보내도 네 장일 때와 비슷해요."
     }
    ]
   },
   {
    "id": "status",
    "page": 17,
-   "part": "줄이는 일은 작업자에게",
-   "title": "상태 칸 더하기",
+   "part": "크기 줄이기를 작업자에게 맡기기",
+   "title": "status 열 추가하기",
    "steps": [
     {
      "cmd": "docker exec -i my-pg psql -U postgres -d shop_demo < photos_status.sql",
      "out": [
       "ALTER TABLE"
      ],
-     "cwd": "~/cafe-api",
-     "note": "있던 사진은 모두 완료가 돼요."
+     "cwd": "~/shop-api",
+     "note": "이미 저장된 사진의 상태는 모두 완료가 돼요."
     }
    ]
   },
   {
    "id": "worker",
    "page": 20,
-   "part": "줄이는 일은 작업자에게",
-   "title": "작업자를 켜고 섞어 보내기",
+   "part": "크기 줄이기를 작업자에게 맡기기",
+   "title": "작업자를 실행하고 파일 섞어 보내기",
    "steps": [
     {
-     "cmd": "curl localhost:8000/menus/1/photos",
+     "cmd": "curl localhost:8000/products/1/photos",
      "out": [
-      "[{\"id\":1,\"menuId\":1,\"status\":\"줄이는 중\"}]"
+      "[{\"id\":1,\"productId\":1,\"status\":\"줄이는 중\"}]"
      ],
-     "cwd": "~/cafe-api",
-     "note": "작업자를 켜기 전이에요."
+     "cwd": "~/shop-api",
+     "note": "작업자를 실행하기 전이라 줄이는 중으로 나와요."
     },
     {
-     "cmd": "curl localhost:8000/menus/1/photos",
+     "cmd": "curl localhost:8000/products/1/photos",
      "out": [
-      "[{\"id\":1,\"menuId\":1,\"status\":\"완료\"}]"
+      "[{\"id\":1,\"productId\":1,\"status\":\"완료\"}]"
      ],
-     "cwd": "~/cafe-api",
-     "note": "작업자를 켠 뒤예요."
+     "cwd": "~/shop-api",
+     "note": "작업자를 실행하고 다시 조회하면 완료로 나와요."
     },
     {
      "cmd": "uv run send_photos.py 4 10 samples/note.png samples/cut.jpg",
@@ -148,16 +148,16 @@
       "기다린 시간      0.2초",
       "모두 준비되기까지 3.1초, 볼 수 있는 사진 10장"
      ],
-     "cwd": "~/cafe-api",
-     "note": "글자 파일은 바로 400, 반쪽 사진은 나중에 실패예요."
+     "cwd": "~/shop-api",
+     "note": "텍스트 파일은 바로 400으로 거절되고, 뒷부분이 잘린 사진은 접수된 뒤 실패로 바뀌어요."
     }
    ]
   },
   {
    "id": "workers",
    "page": 21,
-   "part": "작업자를 넷으로",
-   "title": "작업자를 늘려 다시 재기",
+   "part": "작업자 여러 개 실행하기",
+   "title": "작업자 수를 바꿔 다시 재기",
    "steps": [
     {
      "cmd": "uv run send_photos.py 4 20",
@@ -166,8 +166,8 @@
       "기다린 시간      0.3초",
       "모두 준비되기까지 6.2초, 볼 수 있는 사진 20장"
      ],
-     "cwd": "~/cafe-api",
-     "note": "작업자 하나일 때예요."
+     "cwd": "~/shop-api",
+     "note": "작업자가 하나일 때예요."
     },
     {
      "cmd": "uv run send_photos.py 4 20",
@@ -176,8 +176,8 @@
       "기다린 시간      0.6초",
       "모두 준비되기까지 2.0초, 볼 수 있는 사진 20장"
      ],
-     "cwd": "~/cafe-api",
-     "note": "a, b, c, d 넷을 켰을 때예요."
+     "cwd": "~/shop-api",
+     "note": "a, b, c, d 네 개를 실행했을 때예요."
     }
    ]
   }

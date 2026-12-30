@@ -1,8 +1,8 @@
 """Generates every slide of the deck "Redis로 캐시와 요청 제한" (FastAPI 17강) and slides/deck.json.
 
-Story: the menu changes once a day and is asked of the database on every request. Part 1: 100 menus, 100 connections, and where else
+Story: the product changes once a day and is asked of the database on every request. Part 1: 100 products, 100 connections, and where else
 the answer could be kept. Part 2: Redis by hand (set, get, ex, ttl, incr) and from Python. Part 3: the list is kept for 60 seconds.
-Part 4: the old price stays, because clearing before the commit lets a guest put it back; a yield dependency clears after it.
+Part 4: the old price stays, because clearing before the commit lets a customer put it back; a yield dependency clears after it.
 Part 5: five logins a minute. Part 6: Redis is off, an old shape is kept, what must not be kept. Part 7: two servers split 16강's
 chat room and pub/sub joins it, tests use Redis database 1, what is left. Then trouble and recap.
 
@@ -25,7 +25,7 @@ RES = json.load(open(os.path.join(HERE, "out", "res.json")))
 SC = RES["scenes"]
 CODE = RES["code"]
 F = {k: v.rstrip("\n").split("\n") for k, v in CODE.items() if isinstance(v, str)}   # "s205/delivery.py" -> its lines
-MENUS, CACHE, AUTH, CHAT = F["s207/menus.py"], F["s207/cache.py"], F["s207/auth.py"], F["s207/chat.py"]
+PRODUCTS, CACHE, AUTH, CHAT = F["s207/products.py"], F["s207/cache.py"], F["s207/auth.py"], F["s207/chat.py"]
 FACTS = RES["facts"]
 SANS = "'Noto Sans KR', Arial, sans-serif"
 MONO = "'JetBrains Mono', 'Noto Sans KR', monospace"
@@ -40,9 +40,8 @@ V = RES["versions"]
 PK = V["packages"]
 RDC = PUR           # Redis
 OLDC, CLEARC = RED, OR
-REALN = f" 출력은 uv 0.14.0, Python 3.15.3, FastAPI {PK['fastapi']}, redis-py {PK['redis']}, Redis {V['redis']}로 Linux에서 실제로 돌린 결과예요. 경로는 /Users/haneul로 바꿔 적었어요."
-TIMEN = " 시간은 세 번 재서 가운데 값을 적었어요. 컴퓨터마다 조금씩 달라요."
-TESTN = f" 출력은 pytest {PK['pytest']}로 실제로 돌린 결과예요."
+REALN = (f" 이 강의의 출력은 uv 0.14.0, Python 3.15.3, FastAPI {PK['fastapi']}, redis-py {PK['redis']}, Redis {V['redis']}, pytest {PK['pytest']}로 Linux에서 실제로 실행한 결과예요. 경로는 /Users/haneul로 바꿔 적었어요."
+         " 시간은 따로 적은 곳을 빼면 세 번 재서 가운데 값을 썼고, 컴퓨터마다 조금씩 달라요.")   # said once, on page 3
 
 exec(open(os.path.join(HERE, "base.py")).read())
 PY_KW.add("async")
@@ -205,7 +204,7 @@ class Term:
                 + f'<div style="padding:16px 24px 0 24px;display:flex;flex-direction:column">' + "".join(rows) + '</div></div>')
 
 
-def T(x, y, w, rows, fs=24, title="터미널 · 손님", attrs="", tid=None, min_fs=18, soft=True):
+def T(x, y, w, rows, fs=24, title="터미널 · 고객", attrs="", tid=None, min_fs=18, soft=True):
     """A terminal: the font shrinks to min_fs, then long lines soft-wrap."""
     while fs > min_fs and max(tw(("$ " if k == "cmd" else "") + t, fs) for k, t in rows) > w - 52:
         fs -= 1
@@ -352,11 +351,11 @@ def cut(code, *spans):
     return ls, ns
 
 
-def PYED(left, top, w, code, a, b, fs=28, tid=None, attrs="", lines=None, min_fs=18, fname="menus.py", lh=1.5, lang="PY"):
+def PYED(left, top, w, code, a, b, fs=28, tid=None, attrs="", lines=None, min_fs=18, fname="products.py", lh=1.5, lang="PY"):
     """An editor with lines a..b of code, or with an excerpt made by cut() (lines=cut(…))."""
     ls, ns = lines if lines is not None else (lines_of(code, a, b), None)
     top_n = max((n for n in ns if n), default=1) if ns else 0
-    ed = Ed(left, top, w, ls, fname, fs, a if ns is None else max(1, top_n - len(ls) + 1), tid, attrs, folder="cafe-api", lang=lang, min_fs=min_fs, lh=lh)
+    ed = Ed(left, top, w, ls, fname, fs, a if ns is None else max(1, top_n - len(ls) + 1), tid, attrs, folder="shop-api", lang=lang, min_fs=min_fs, lh=lh)
     ed.nums = ns
     return ed
 

@@ -1,4 +1,4 @@
-shop_demo=# SELECT count(*) FROM cafe_order WHERE idem_key = 'burst-1';
+shop_demo=# SELECT count(*) FROM shop_order WHERE idem_key = 'burst-1';
  count
 -------
      1

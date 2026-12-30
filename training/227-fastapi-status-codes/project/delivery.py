@@ -7,7 +7,7 @@ from logs import log
 from models import Fee
 from settings import settings
 
-router = APIRouter(prefix="/delivery-fees", tags=["배달"])
+router = APIRouter(prefix="/delivery-fees", tags=["배송"])
 
 
 async def get_client():
@@ -23,7 +23,7 @@ async def ask(client, path):
         res = await client.get(path)
         res.raise_for_status()
     except httpx2.HTTPError as error:
-        log.warning("배달 요금을 못 받았어요 %s %r", path, error)
+        log.warning("배송비를 못 받았어요 %s %r", path, error)
         return None
     return res.json()
 

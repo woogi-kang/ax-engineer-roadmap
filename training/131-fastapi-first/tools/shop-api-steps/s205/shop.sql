@@ -1,0 +1,31 @@
+DROP TABLE IF EXISTS orders;
+DROP TABLE IF EXISTS products;
+DROP TABLE IF EXISTS users;
+
+CREATE TABLE products (
+  id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  name text NOT NULL,
+  price integer NOT NULL CHECK (price > 0),
+  sold_out boolean NOT NULL DEFAULT false
+);
+
+CREATE TABLE users (
+  id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  name text NOT NULL UNIQUE,
+  password_hash text NOT NULL,
+  is_admin boolean NOT NULL DEFAULT false
+);
+
+CREATE TABLE orders (
+  id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  product_id integer NOT NULL REFERENCES products (id),
+  user_id integer NOT NULL REFERENCES users (id),
+  qty integer NOT NULL CHECK (qty BETWEEN 1 AND 10),
+  status text NOT NULL DEFAULT '접수'
+);
+
+INSERT INTO products (name, price, sold_out) VALUES
+  ('스프링노트', 4500, false),
+  ('볼펜', 5000, true),
+  ('필통', 5500, false),
+  ('가위', 4800, false);

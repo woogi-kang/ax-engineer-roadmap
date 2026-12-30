@@ -50,31 +50,31 @@
   ],
   "sections": {
     "p1": {
-      "description": "같은 답을 매번 물어봐요",
+      "description": "캐시가 필요한 이유",
       "start": "every"
     },
     "p2": {
-      "description": "Redis와 인사하기",
+      "description": "Redis 명령어 익히기",
       "start": "run"
     },
     "p3": {
-      "description": "메뉴를 60초 담아 두기",
+      "description": "상품 목록 60초 저장하기",
       "start": "aside"
     },
     "p4": {
-      "description": "고친 가격이 안 보여요",
+      "description": "가격을 바꾼 뒤 캐시 지우기",
       "start": "stale"
     },
     "p5": {
-      "description": "로그인 횟수 세기",
+      "description": "로그인 시도 제한하기",
       "start": "guess"
     },
     "p6": {
-      "description": "Redis가 꺼졌을 때와 흔한 실수",
+      "description": "Redis 장애와 자주 하는 실수",
       "start": "off"
     },
     "p7": {
-      "description": "서버가 두 개일 때",
+      "description": "서버 두 개를 실행할 때",
       "start": "split"
     },
     "wrap": {

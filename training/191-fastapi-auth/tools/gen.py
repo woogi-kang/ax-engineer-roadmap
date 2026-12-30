@@ -1,6 +1,6 @@
 """Generates every slide of the deck "로그인과 권한" (FastAPI 13강) and slides/deck.json.
 
-Story: 12강's cafe API works and is tested, and anyone can send DELETE /menus/4. Part 1: that scene, the two questions (who, may
+Story: 12강's shop API works and is tested, and anyone can send DELETE /products/4. Part 1: that scene, the two questions (who, may
 you), the flow of one login. Part 2: the new tables, a password stored as it is, the same password as an Argon2 hash. Part 3: the
 secret key, a 30-minute JWT, the login function and why both failures get one answer. Part 4: get_user and /docs. Part 5: get_admin,
 my orders only, values in the body that are not believed. Part 6: 12강's tests break with 401 and show where to fix; the new tests.
@@ -26,7 +26,7 @@ RES = json.load(open(os.path.join(HERE, "out", "res.json")))
 SC = RES["scenes"]
 CODE = RES["code"]
 F = {k: v.rstrip("\n").split("\n") for k, v in CODE.items()}   # "s191/auth.py" -> its lines
-AUTH, MENUS, ORDERS = F["s191/auth.py"], F["s191/menus.py"], F["s191/orders.py"]
+AUTH, PRODUCTS, ORDERS = F["s191/auth.py"], F["s191/products.py"], F["s191/orders.py"]
 SANS = "'Noto Sans KR', Arial, sans-serif"
 MONO = "'JetBrains Mono', 'Noto Sans KR', monospace"
 INK, SUB, LINE, CARD = "#1D2330", "#4A5262", "#E1DED6", "#FFFFFF"
@@ -39,9 +39,8 @@ CW = "#F6F5F1"
 V = RES["versions"]
 TOK = PUR   # the token's color
 PK = V["packages"]
-REALN = f" 출력은 uv 0.14.0, Python 3.15.3, FastAPI {PK['fastapi']}으로 서버를 켜고 curl 8.7.1로 실제로 보낸 결과예요. 경로는 /Users/haneul로 바꿔 적었어요."
-PSQLN = " psql 출력은 postgres:18 컨테이너(PostgreSQL 18.6)에서 실제로 실행한 결과예요."
-TESTN = f" 출력은 pytest {PK['pytest']}로 실제로 돌린 결과예요."
+REALN = (f" 이 덱의 출력은 모두 실제로 실행한 결과예요. uv 0.14.0, Python 3.15.3, FastAPI {PK['fastapi']}, curl 8.7.1, PostgreSQL 18.6(postgres:18 컨테이너), "
+         f"pytest {PK['pytest']}을 썼고 경로는 /Users/haneul로 바꿔 적었어요.")   # only in the first terminal slide's note
 
 exec(open(os.path.join(HERE, "base.py")).read())
 
@@ -197,7 +196,7 @@ class Term:
                 + f'<div style="padding:16px 24px 0 24px;display:flex;flex-direction:column">' + "".join(rows) + '</div></div>')
 
 
-def T(x, y, w, rows, fs=24, title="터미널 · 손님", attrs="", tid=None, min_fs=18, soft=True):
+def T(x, y, w, rows, fs=24, title="요청을 보내는 터미널", attrs="", tid=None, min_fs=18, soft=True):
     """A terminal: the font shrinks to min_fs, then long lines soft-wrap."""
     while fs > min_fs and max(tw(("$ " if k == "cmd" else "") + t, fs) for k, t in rows) > w - 52:
         fs -= 1
@@ -335,7 +334,7 @@ def fn_range(code, head):
 
 def PYED(left, top, w, code, a, b, fs=28, tid=None, attrs="", lines=None, min_fs=18, fname="auth.py", lh=1.5, lang="PY"):
     ls = lines if lines is not None else lines_of(code, a, b)
-    return Ed(left, top, w, ls, fname, fs, a, tid, attrs, folder="cafe-api", lang=lang, min_fs=min_fs, lh=lh)
+    return Ed(left, top, w, ls, fname, fs, a, tid, attrs, folder="shop-api", lang=lang, min_fs=min_fs, lh=lh)
 
 
 def S(c, t):

@@ -46,23 +46,23 @@
   ],
   "sections": {
     "p1": {
-      "description": "셋째 손님은 3초를 기다려요",
+      "description": "응답 시간을 재서 원인 찾기",
       "start": "three"
     },
     "p2": {
-      "description": "기다리기와 계산하기",
+      "description": "동시 처리와 병렬 처리의 차이",
       "start": "two"
     },
     "p3": {
-      "description": "다른 회사에 배달비 물어보기",
+      "description": "택배사 서버에 배송비 요청하기",
       "start": "fee"
     },
     "p4": {
-      "description": "세 회사에 한꺼번에 묻기",
+      "description": "세 곳에 동시에 요청하기",
       "start": "gather"
     },
     "p5": {
-      "description": "계산은 프로세스로 나누기",
+      "description": "계산을 프로세스로 나누기",
       "start": "block"
     },
     "p6": {

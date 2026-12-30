@@ -1,9 +1,9 @@
-"""Runs every command of FastAPI 14강 (표 변경 기록과 ORM) for real and saves the outputs to tools/out/res.json.
+"""Runs every command of FastAPI 14강 (테이블 변경 기록과 ORM) for real and saves the outputs to tools/out/res.json.
 
-- The project starts in a scratch folder as ~/cafe-api stands at the end of 13강 (s191 of 131's cafe-api-steps, uv.lock too), is copied to
-  ~/cafe-orm as the README says, and ends as s204. Paths are rewritten to /Users/haneul.
+- The project starts in a scratch folder as ~/shop-api stands at the end of 13강 (s191 of 131's shop-api-steps, uv.lock too), is copied to
+  ~/shop-orm as the README says, and ends as s204. Paths are rewritten to /Users/haneul.
 - PostgreSQL is a running postgres:18 container (PG_CONTAINER, PG_PORT; user postgres, password cafe1234). The databases orm_demo, orm_test,
-  orm_new, orm_copy and orm_copy2 are DROPPED and made again; shop_test must exist and gets 13강's cafe.sql. Never run it on a container with real data.
+  orm_new, orm_copy and orm_copy2 are DROPPED and made again; shop_test must exist and gets 13강's shop.sql. Never run it on a container with real data.
 - The server is `uv run fastapi dev` in a pseudo terminal, as in 8강's demo.py. curl, psql, alembic and pytest get a pseudo terminal too.
 - With API_PORT or PG_PORT set, those ports are used for real and written as 8000 and 5432.
 - The revision ids are fixed (--rev-id) to those of s204, so the slides, the README and the end code agree; a student's ids differ.
@@ -19,9 +19,9 @@ API_PORT = os.environ.get("API_PORT", "8000")
 PG_PORT = os.environ.get("PG_PORT", "5432")
 PG = os.environ.get("PG_CONTAINER", "my-pg")
 WORK = os.path.realpath(tempfile.mkdtemp(prefix="l204-"))
-API = os.path.join(WORK, "cafe-api")
-PROJ = os.path.join(WORK, "cafe-orm")
-STEPS = os.path.join(CH, "..", "131-fastapi-first", "tools", "cafe-api-steps")
+API = os.path.join(WORK, "shop-api")
+PROJ = os.path.join(WORK, "shop-orm")
+STEPS = os.path.join(CH, "..", "131-fastapi-first", "tools", "shop-api-steps")
 HOME_SHOW = "/Users/haneul"
 ENV = {**os.environ, "NO_COLOR": "1", "TERM": "xterm-256color"}
 ENV.pop("UV_NATIVE_TLS", None)
@@ -202,9 +202,9 @@ def variant(base, *pairs):
 
 J = lambda d: "-H \"Content-Type: application/json\" -d '" + d + "'"
 AUTH = lambda v="TOKEN": f'-H "Authorization: Bearer ${v}"'
-LOGIN = lambda n: f'curl -s -X POST localhost:8000/token -d "username={n}" -d "password=cafe-pass-1"'
+LOGIN = lambda n: f'curl -s -X POST localhost:8000/token -d "username={n}" -d "password=shop-pass-1"'
 REV1, REV2, REV3 = "86887ad32c57", "ace397a3e6e1", "94d4d23a9dfb"
-S204 = ("auth.py", "conftest.py", "db.py", "menus.py", "models.py", "orders.py", "tables.py", "test_auth.py", "test_menus.py", "test_orders.py")
+S204 = ("auth.py", "conftest.py", "db.py", "products.py", "models.py", "orders.py", "tables.py", "test_auth.py", "test_products.py", "test_orders.py")
 DSN = "postgresql+psycopg://postgres:cafe1234@localhost:5432/"
 TRY = """from sqlalchemy import create_engine
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
@@ -216,8 +216,8 @@ class Base(DeclarativeBase):
     pass
 
 
-class MenuRow(Base):
-    __tablename__ = "menus"
+class ProductRow(Base):
+    __tablename__ = "products"
 
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str]
@@ -227,8 +227,8 @@ class MenuRow(Base):
 engine = create_engine(settings.dsn, echo=True)
 
 with Session(engine) as session:
-    menu = session.get(MenuRow, 1)
-    print(menu.name, menu.price)
+    product = session.get(ProductRow, 1)
+    print(product.name, product.price)
 """
 
 
@@ -256,9 +256,9 @@ def token(name):
 def main():
     ENV["TEST_DSN"] = real(DSN + "orm_test")
     end = {f: step("s204", f) for f in S204}
-    for f in S204 + (".env.example", "orm.sql", "menus.sql", "migrations/env.py", f"migrations/versions/{REV1}_create_tables.py", f"migrations/versions/{REV2}_add_memo.py"):
+    for f in S204 + (".env.example", "orm.sql", "products.sql", "migrations/env.py", f"migrations/versions/{REV1}_create_tables.py", f"migrations/versions/{REV2}_add_memo.py"):
         RES["code"]["s204/" + f] = step("s204", f)
-    for f in ("auth.py", "conftest.py", "db.py", "menus.py", "models.py", "orders.py", "test_auth.py", "cafe.sql"):
+    for f in ("auth.py", "conftest.py", "db.py", "products.py", "models.py", "orders.py", "test_auth.py", "shop.sql"):
         RES["code"]["s191/" + f] = step("s191", f)
     first = {**end, "tables.py": open(os.path.join(CH, "tables.py")).read(),
              "models.py": step("s191", "models.py"), "test_orders.py": step("s191", "test_orders.py"),
@@ -266,7 +266,7 @@ def main():
     RES["code"]["first/tables.py"], RES["code"]["first/orders.py"], RES["code"]["try_orm.py"] = first["tables.py"], first["orders.py"], TRY
     put = lambda files: [write(k, v) for k, v in files.items()]
 
-    # ---- ~/cafe-api as it stands after 13강, with its own .venv ----
+    # ---- ~/shop-api as it stands after 13강, with its own .venv ----
     shutil.copytree(os.path.join(STEPS, "s191"), API)
     open(os.path.join(API, "README.md"), "w").close()
     ENV["SECRET_KEY"] = subprocess.run(["openssl", "rand", "-hex", "32"], capture_output=True, text=True).stdout.strip()   # only in this process, never in a file
@@ -274,30 +274,30 @@ def main():
         f.write(f'DSN="host=localhost port={PG_PORT} dbname=shop_demo user=postgres password=cafe1234"\nALLOW_ORIGIN=http://localhost:5173\n')
     subprocess.run([UV, "sync"], cwd=API, env=ENV, capture_output=True, check=True)
 
-    # ---- why: cafe.sql again wipes the orders; ALTER TABLE by hand reaches one database only ----
+    # ---- why: shop.sql again wipes the orders; ALTER TABLE by hand reaches one database only ----
     new_db("orm_demo")
-    quiet("shop_test", step("s191", "cafe.sql"))
+    quiet("shop_test", step("s191", "shop.sql"))
     os.makedirs(PROJ)
-    for f in ("orm.sql", "cafe.sql", "menus.sql"):
+    for f in ("orm.sql", "shop.sql", "products.sql"):
         write(f, step("s204", f))
     COUNT = '-c "SELECT count(*) FROM orders"'
     steps("wipe", ["docker exec -i my-pg psql -U postgres -d orm_demo < orm.sql", ("orm_demo", "-c 'SELECT * FROM orders'"),
-                   "docker exec -i my-pg psql -U postgres -d orm_demo < cafe.sql", ("orm_demo", "-c 'SELECT * FROM orders'")])
+                   "docker exec -i my-pg psql -U postgres -d orm_demo < shop.sql", ("orm_demo", "-c 'SELECT * FROM orders'")])
     quiet("orm_demo", step("s204", "orm.sql"))
     steps("alter", [("orm_demo", "-c \"ALTER TABLE orders ADD COLUMN memo text NOT NULL DEFAULT ''\""), ("orm_demo", "-c 'SELECT id, qty, memo FROM orders'"),
                     ("shop_test", "-c 'SELECT id, qty, memo FROM orders'")])
     quiet("orm_demo", step("s204", "orm.sql"))
     shutil.rmtree(PROJ)
 
-    # ---- the copy: its .venv still points at ~/cafe-api ----
-    sh("cp -r cafe-api cafe-orm", cwd=WORK)
+    # ---- the copy: its .venv still points at ~/shop-api ----
+    sh("cp -r shop-api shop-orm", cwd=WORK)
     RES["scenes"]["uv_add_old"] = [{"cmd": "uv add sqlalchemy alembic", "out": sh(f"{UV} add sqlalchemy alembic")}]
     write("main.py", "import sqlalchemy\n" + step("s191", "main.py"))
     RES["scenes"]["oldvenv"] = [{"cmd": "head -1 .venv/bin/fastapi", "out": sh("head -1 .venv/bin/fastapi")},
                                 {"cmd": "uv run fastapi dev", "out": sh(f"timeout 15 {UV} run fastapi dev --port {API_PORT}")}]
     print("oldvenv", RES["scenes"]["oldvenv"][1]["out"][-160:])
     shutil.rmtree(PROJ)
-    sh("cp -r cafe-api cafe-orm", cwd=WORK)
+    sh("cp -r shop-api shop-orm", cwd=WORK)
     steps("newvenv", ["rm -rf .venv", "uv sync"])
     steps("uv_add", ["uv add sqlalchemy alembic"])
     pk = subprocess.run([UV, "pip", "list"], cwd=PROJ, env=ENV, capture_output=True, text=True).stdout
@@ -314,25 +314,25 @@ def main():
 
     # ---- the converted server, with echo=True to see its SQL ----
     put(first)
-    for f in ("orm.sql", "menus.sql"):
+    for f in ("orm.sql", "products.sql"):
         write(f, step("s204", f))
     write("db.py", variant(end["db.py"], ("create_engine(settings.dsn)", "create_engine(settings.dsn, echo=True)")))
     srv = Server()
     ENV["TOKEN"], ENV["BOSS"] = token("haneul"), token("boss")
     srv.new_lines()
-    steps("api", ["curl localhost:8000/menus", 'curl "localhost:8000/menus?maxPrice=4800"', "curl localhost:8000/menus/3", "curl -i localhost:8000/menus/9",
-                  "curl -X POST localhost:8000/menus " + AUTH("BOSS") + " " + J('{"name": "유자차", "price": 5200}'),
-                  "curl -X PUT localhost:8000/menus/3 " + AUTH("BOSS") + " " + J('{"name": "모카", "price": 5800}'),
-                  "curl -i -X DELETE localhost:8000/menus/1 " + AUTH("BOSS"), "curl -i -X DELETE localhost:8000/menus/5 " + AUTH("BOSS"),
-                  "curl localhost:8000/orders " + AUTH(), "curl -X POST localhost:8000/orders " + AUTH() + " " + J('{"menuId": 1, "qty": 2}')], srv)
+    steps("api", ["curl localhost:8000/products", 'curl "localhost:8000/products?maxPrice=4800"', "curl localhost:8000/products/3", "curl -i localhost:8000/products/9",
+                  "curl -X POST localhost:8000/products " + AUTH("BOSS") + " " + J('{"name": "지우개", "price": 5200}'),
+                  "curl -X PUT localhost:8000/products/3 " + AUTH("BOSS") + " " + J('{"name": "필통", "price": 5800}'),
+                  "curl -i -X DELETE localhost:8000/products/1 " + AUTH("BOSS"), "curl -i -X DELETE localhost:8000/products/5 " + AUTH("BOSS"),
+                  "curl localhost:8000/orders " + AUTH(), "curl -X POST localhost:8000/orders " + AUTH() + " " + J('{"productId": 1, "qty": 2}')], srv)
     srv.stop()
 
     # ---- commit left out of PUT: the answer looks right, the table is not changed ----
     put(first)
     quiet("orm_demo", step("s204", "orm.sql"))
-    write("menus.py", variant(end["menus.py"], ("    menu.soldOut = body.soldOut\n    session.commit()\n    session.refresh(menu)\n", "    menu.soldOut = body.soldOut\n")))
+    write("products.py", variant(end["products.py"], ("    product.soldOut = body.soldOut\n    session.commit()\n    session.refresh(product)\n", "    product.soldOut = body.soldOut\n")))
     srv = Server()
-    steps("nocommit", ["curl -X PUT localhost:8000/menus/3 " + AUTH("BOSS") + " " + J('{"name": "모카", "price": 5800}'), "curl localhost:8000/menus/3"], srv)
+    steps("nocommit", ["curl -X PUT localhost:8000/products/3 " + AUTH("BOSS") + " " + J('{"name": "필통", "price": 5800}'), "curl localhost:8000/products/3"], srv)
     srv.stop()
     put(first)
 
@@ -347,7 +347,7 @@ def main():
     assert body(made) == body(step("s204", f"migrations/versions/{REV1}_create_tables.py"))
     write(f"migrations/versions/{REV1}_create_tables.py", step("s204", f"migrations/versions/{REV1}_create_tables.py"))
     alembic("up_test", "upgrade head", test=True)
-    steps("dt", [("orm_test", "-c '\\dt'"), ("orm_test", "-c 'SELECT * FROM alembic_version'"), "docker exec -i my-pg psql -U postgres -d orm_test < menus.sql"])
+    steps("dt", [("orm_test", "-c '\\dt'"), ("orm_test", "-c 'SELECT * FROM alembic_version'"), "docker exec -i my-pg psql -U postgres -d orm_test < products.sql"])
     pyt("t23")
     alembic("dup", "upgrade head")
     alembic("stamp", "stamp head")
@@ -384,7 +384,7 @@ def main():
     alembic("history", "check")
     pyt("t24")
     srv = Server()
-    steps("memo", ["curl -X POST localhost:8000/orders " + AUTH() + " " + J('{"menuId": 1, "memo": "얼음 빼 주세요"}'), "curl localhost:8000/orders " + AUTH()], srv)
+    steps("memo", ["curl -X POST localhost:8000/orders " + AUTH() + " " + J('{"productId": 1, "memo": "문 앞에 놓아 주세요"}'), "curl localhost:8000/orders " + AUTH()], srv)
     srv.stop()
 
     # ---- a new teammate: an empty database, one line ----
@@ -393,7 +393,7 @@ def main():
     steps("fresh_dt", [("orm_new", "-c '\\dt'")])
 
     # ---- renaming a column: the made file drops the old one ----
-    quiet("orm_demo", "UPDATE orders SET memo = '포장해 주세요' WHERE id = 2")
+    quiet("orm_demo", "UPDATE orders SET memo = '경비실에 맡겨 주세요' WHERE id = 2")
     new_db("orm_copy", "orm_demo")
     new_db("orm_copy2", "orm_demo")
     write("tables.py", variant(end["tables.py"], ("    memo: Mapped", "    request: Mapped")))

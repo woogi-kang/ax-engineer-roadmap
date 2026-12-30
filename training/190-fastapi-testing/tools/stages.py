@@ -1,9 +1,9 @@
 """The code of FastAPI 12강 (API 테스트) at every step. demo.py writes these files and runs them, gen.py draws them,
-verify.py checks that the README teaches the same lines. The end is s190 of 131's cafe-api-steps."""
+verify.py checks that the README teaches the same lines. The end is s190 of 131's shop-api-steps."""
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-STEPS = os.path.join(HERE, "..", "..", "131-fastapi-first", "tools", "cafe-api-steps")
+STEPS = os.path.join(HERE, "..", "..", "131-fastapi-first", "tools", "shop-api-steps")
 
 
 def step(tag, name):
@@ -17,18 +17,18 @@ def swap(text, *pairs):
     return text
 
 
-CONFTEST, T_MENUS, T_ORDERS = (step("s190", f) for f in ("conftest.py", "test_menus.py", "test_orders.py"))
-MENUS, ORDERS, DB = (step("s189", f) for f in ("menus.py", "orders.py", "db.py"))
+CONFTEST, T_PRODUCTS, T_ORDERS = (step("s190", f) for f in ("conftest.py", "test_products.py", "test_orders.py"))
+PRODUCTS, ORDERS, DB = (step("s189", f) for f in ("products.py", "orders.py", "db.py"))
 
 TESTS = '''
 
-def test_read_menus():
-    res = client.get("/menus")
+def test_read_products():
+    res = client.get("/products")
     assert len(res.json()) == 4
 
 
-def test_create_menu():
-    res = client.post("/menus", json={"name": "유자차", "price": 5200})
+def test_create_product():
+    res = client.post("/products", json={"name": "지우개", "price": 5200})
     assert res.status_code == 201
 '''
 
@@ -43,10 +43,10 @@ client = TestClient(app)
 # a request that must fail: nothing is written, so it can run any number of times
 MISSING = '''
 
-def test_missing_menu_is_404():
-    res = client.get("/menus/999")
+def test_missing_product_is_404():
+    res = client.get("/products/999")
     assert res.status_code == 404
-    assert res.json()["detail"] == "999번 메뉴는 없어요"
+    assert res.json()["detail"] == "999번 상품은 없어요"
 '''
 
 HEAD = '''import psycopg
@@ -75,29 +75,29 @@ app.dependency_overrides[get_conn] = get_test_conn
 # 3. the test holds the connection and rolls it back
 ROLL = HEAD + '''
 
-def test_read_menus():
+def test_read_products():
     with psycopg.connect(TEST_DSN, row_factory=dict_row) as conn:
 
         def get_test_conn():
             return conn
 
         app.dependency_overrides[get_conn] = get_test_conn
-        res = client.get("/menus")
+        res = client.get("/products")
         assert len(res.json()) == 4
         conn.rollback()
     app.dependency_overrides.clear()
 
 
-def test_create_menu():
+def test_create_product():
     with psycopg.connect(TEST_DSN, row_factory=dict_row) as conn:
 
         def get_test_conn():
             return conn
 
         app.dependency_overrides[get_conn] = get_test_conn
-        res = client.post("/menus", json={"name": "유자차", "price": 5200})
+        res = client.post("/products", json={"name": "지우개", "price": 5200})
         assert res.status_code == 201
-        assert len(client.get("/menus").json()) == 5
+        assert len(client.get("/products").json()) == 5
         conn.rollback()
     app.dependency_overrides.clear()
 '''
@@ -118,18 +118,18 @@ def conn():
         conn.rollback()
 
 
-def test_four_menus(conn):
-    rows = conn.execute("SELECT * FROM menus").fetchall()
+def test_four_products(conn):
+    rows = conn.execute("SELECT * FROM products").fetchall()
     assert len(rows) == 4
 '''
 
 # traps
-ID_TRAP = swap(T_MENUS, ('''    new_id = res.json()["id"]
-    assert client.get(f"/menus/{new_id}").json()["name"] == "유자차"
+ID_TRAP = swap(T_PRODUCTS, ('''    new_id = res.json()["id"]
+    assert client.get(f"/products/{new_id}").json()["name"] == "지우개"
 ''', '''    assert res.json()["id"] == 5
 '''))
-NO_ARG = swap(T_MENUS, ("def test_read_menus(client):", "def test_read_menus():"))
-TYPO = swap(T_MENUS, ("def test_read_menus(client):", "def test_read_menus(clinet):"))
+NO_ARG = swap(T_PRODUCTS, ("def test_read_products(client):", "def test_read_products():"))
+TYPO = swap(T_PRODUCTS, ("def test_read_products(client):", "def test_read_products(clinet):"))
 NO_CLEAR = swap(CONFTEST, ("    app.dependency_overrides.clear()\n", ""))
 REAL = '''from fastapi.testclient import TestClient
 
@@ -137,27 +137,27 @@ from main import app
 
 
 def test_real_get_conn():
-    res = TestClient(app).get("/menus")
+    res = TestClient(app).get("/products")
     assert res.status_code == 200
 '''
-WRONG_201 = swap(T_MENUS, ("assert res.status_code == 201", "assert res.status_code == 200"))
+WRONG_201 = swap(T_PRODUCTS, ("assert res.status_code == 201", "assert res.status_code == 200"))
 
 # a colleague tidied two functions
-BAD_MENUS = swap(MENUS, ("WHERE price <= %s", "WHERE price < %s"))
-BAD_ORDERS = swap(ORDERS, ('''    if menu is None:
-        raise HTTPException(status_code=400, detail=f"{order.menuId}번 메뉴는 없어요")
-    if menu["soldOut"]:
-        raise HTTPException(status_code=400, detail=f"{menu['name']}는 품절이에요")
-''', '''    if menu is None or menu["soldOut"]:
-        raise HTTPException(status_code=400, detail=f"{order.menuId}번 메뉴는 없어요")
+BAD_PRODUCTS = swap(PRODUCTS, ("WHERE price <= %s", "WHERE price < %s"))
+BAD_ORDERS = swap(ORDERS, ('''    if product is None:
+        raise HTTPException(status_code=400, detail=f"{order.productId}번 상품은 없어요")
+    if product["soldOut"]:
+        raise HTTPException(status_code=400, detail=f"{product['name']} 상품은 품절이에요")
+''', '''    if product is None or product["soldOut"]:
+        raise HTTPException(status_code=400, detail=f"{order.productId}번 상품은 없어요")
 '''))
 # PUT without WHERE: no test covers it
-BAD_PUT = swap(MENUS, ("sold_out = %s WHERE id = %s\n", "sold_out = %s\n"),
-               ("values = (body.name, body.price, body.soldOut, menu_id)", "values = (body.name, body.price, body.soldOut)"))
-T_PUT = '''def test_put_changes_one_menu(client):
-    client.put("/menus/3", json={"name": "모카", "price": 5800})
-    menus = client.get("/menus").json()
-    assert [m["name"] for m in menus] == ["아메리카노", "라떼", "모카", "녹차"]
+BAD_PUT = swap(PRODUCTS, ("sold_out = %s WHERE id = %s\n", "sold_out = %s\n"),
+               ("values = (body.name, body.price, body.soldOut, product_id)", "values = (body.name, body.price, body.soldOut)"))
+T_PUT = '''def test_put_changes_one_product(client):
+    client.put("/products/3", json={"name": "필통", "price": 5800})
+    products = client.get("/products").json()
+    assert [p["name"] for p in products] == ["스프링노트", "볼펜", "필통", "가위"]
 '''
 # get_conn that forgets to COMMIT: the tests never call it
 NO_COMMIT = swap(DB, ('''    with psycopg.connect(settings.dsn, row_factory=dict_row) as conn:
@@ -167,10 +167,10 @@ NO_COMMIT = swap(DB, ('''    with psycopg.connect(settings.dsn, row_factory=dict
     conn.close()
 '''))
 # a second request after a database error in the same test
-ABORTED = '''def test_menu_is_still_there(client):
-    client.post("/orders", json={"menuId": 1})
-    client.delete("/menus/1")
-    assert client.get("/menus/1").status_code == 200
+ABORTED = '''def test_product_is_still_there(client):
+    client.post("/orders", json={"productId": 1})
+    client.delete("/products/1")
+    assert client.get("/products/1").status_code == 200
 '''
 WHICH_DB = '''def test_uses_shop_test(conn):
     assert conn.info.dbname == "shop_test"

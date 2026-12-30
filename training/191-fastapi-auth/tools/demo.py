@@ -1,15 +1,15 @@
 """Runs every command of FastAPI 13강 (로그인과 권한) for real and saves the outputs to tools/out/res.json.
 
-- The project starts in a scratch folder as ~/cafe-api stands at the end of 12강 (s190 of 131's cafe-api-steps, uv.lock too).
-  The new cafe.sql, `uv add "pwdlib[argon2]" pyjwt` and 13강's files (s191) come next. Paths are rewritten to /Users/haneul.
+- The project starts in a scratch folder as ~/shop-api stands at the end of 12강 (s190 of 131's shop-api-steps, uv.lock too).
+  The new shop.sql, `uv add "pwdlib[argon2]" pyjwt` and 13강's files (s191) come next. Paths are rewritten to /Users/haneul.
 - PostgreSQL is a running postgres:18 container (PG_CONTAINER, PG_PORT; user postgres, password cafe1234) with the databases
-  shop_demo and shop_test. Each scene loads a cafe.sql first (it DROPS the tables), so the rows and the ids are always the same.
+  shop_demo and shop_test. Each scene loads a shop.sql first (it DROPS the tables), so the rows and the ids are always the same.
 - The server is `uv run fastapi dev` in a pseudo terminal, as in 8강's demo.py. curl, psql and pytest get a pseudo terminal too.
 - With API_PORT or PG_PORT set, those ports are used for real and written as 8000 and 5432.
 - SECRET_KEY is made by `openssl rand -hex 32` on every run and thrown away with the scratch folder.
 - The expired token and the changed token are made here with the run's own key (the notes say so).
 Usage: python3 tools/demo.py
-  env: API_PORT (8000), PG_PORT (5432), PG_CONTAINER (my-pg), UV, UV_PYTHON, CAFE_REPO (a repo made by make_repo.sh),
+  env: API_PORT (8000), PG_PORT (5432), PG_CONTAINER (my-pg), UV, UV_PYTHON, SHOP_REPO (a repo made by make_repo.sh),
        NODE_PATH (site/node_modules, for the /docs pictures)
 """
 import base64, fcntl, http.client, json, os, pty, re, select, shutil, signal, statistics, struct, subprocess, tempfile, termios, threading, time
@@ -21,11 +21,11 @@ API_PORT = os.environ.get("API_PORT", "8000")
 PG_PORT = os.environ.get("PG_PORT", "5432")
 PG = os.environ.get("PG_CONTAINER", "my-pg")
 WORK = os.path.realpath(tempfile.mkdtemp(prefix="l191-"))
-PROJ = os.path.join(WORK, "cafe-api")
-GIT_SRC = os.environ.get("CAFE_REPO")
+PROJ = os.path.join(WORK, "shop-api")
+GIT_SRC = os.environ.get("SHOP_REPO")
 if not GIT_SRC:
     GIT_SRC = os.path.join(WORK, "steps")
-    subprocess.run(["bash", os.path.join(CH, "..", "131-fastapi-first", "tools", "cafe-api-steps", "make_repo.sh"), GIT_SRC], check=True, capture_output=True)
+    subprocess.run(["bash", os.path.join(CH, "..", "131-fastapi-first", "tools", "shop-api-steps", "make_repo.sh"), GIT_SRC], check=True, capture_output=True)
 HOME_SHOW = "/Users/haneul"
 ENV = {**os.environ, "NO_COLOR": "1", "TERM": "xterm-256color"}
 ENV.pop("UV_NATIVE_TLS", None)
@@ -40,7 +40,7 @@ RES = {"versions": {}, "scenes": {}, "code": {}, "facts": {}}
 def show(t):
     """Paths as a student on a Mac sees them. uv redraws its progress line, so only the last drawing of a line is kept."""
     t = "\n".join(re.split(r"\r\x1b\[2K", l)[-1].rstrip() for l in t.split("\n"))
-    t = t.replace(PROJ, HOME_SHOW + "/cafe-api").replace(WORK, HOME_SHOW)
+    t = t.replace(PROJ, HOME_SHOW + "/shop-api").replace(WORK, HOME_SHOW)
     t = re.sub(r'(File ")/\S+?(/cpython-3)', r"\1" + HOME_SHOW + r"/.local/share/uv/python\2", t)
     t = re.sub(r"/(?:private|Users|home|var|opt)/[^\s\"]*?/(cpython-3)", HOME_SHOW + r"/.local/share/uv/python/\1", t)
     t = t.replace(UV, "uv").replace(os.path.expanduser("~"), HOME_SHOW)
@@ -99,12 +99,12 @@ def psql(sql_or_flags, shown=None):
 def load_sql(ref="s191", dbs=("shop_demo", "shop_test")):
     for db in dbs:
         r = subprocess.run(f"docker exec -i {PG} psql -U postgres -d {db} -q", shell=True, env=ENV, capture_output=True, text=True,
-                           input=("DROP TABLE IF EXISTS orders, users CASCADE;" if ref == "s190" else "") + git_show(ref + ":cafe.sql"))
+                           input=("DROP TABLE IF EXISTS orders, users CASCADE;" if ref == "s190" else "") + git_show(ref + ":shop.sql"))
         assert r.returncode == 0, r.stderr
 
 
-CODE_FILES = ("auth.py", "db.py", "main.py", "menus.py", "models.py", "orders.py", "settings.py")
-TEST_FILES = ("conftest.py", "test_menus.py", "test_orders.py")
+CODE_FILES = ("auth.py", "db.py", "main.py", "products.py", "models.py", "orders.py", "settings.py")
+TEST_FILES = ("conftest.py", "test_products.py", "test_orders.py")
 
 
 def write(name, text):
@@ -221,7 +221,7 @@ def variant(base, *pairs):
 
 
 J = lambda d: "-H \"Content-Type: application/json\" -d '" + d + "'"
-PW = "cafe-pass-1"
+PW = "shop-pass-1"
 SIGNUP = lambda n: "curl -i -X POST localhost:8000/users " + J('{"name": "' + n + '", "password": "' + PW + '"}')
 LOGIN = lambda n, p=PW: f'curl -i -X POST localhost:8000/token -d "username={n}" -d "password={p}"'
 AUTH = lambda v="TOKEN": f'-H "Authorization: Bearer ${v}"'
@@ -255,11 +255,11 @@ def login_ms(name, n=15):
 def main():
     global PROJ
     os.makedirs(PROJ)
-    put("s190", CODE_FILES + TEST_FILES + ("pyproject.toml", "uv.lock", ".python-version", ".gitignore", ".env.example", "cafe.sql"))
+    put("s190", CODE_FILES + TEST_FILES + ("pyproject.toml", "uv.lock", ".python-version", ".gitignore", ".env.example", "shop.sql"))
     write("README.md", "")
     write_env()
     subprocess.run([UV, "sync"], cwd=PROJ, env=ENV, capture_output=True, check=True)
-    for f in CODE_FILES + TEST_FILES + ("test_auth.py", "cafe.sql", ".env.example"):
+    for f in CODE_FILES + TEST_FILES + ("test_auth.py", "shop.sql", ".env.example"):
         RES["code"]["s191/" + f] = git_show("s191:" + f)
         if f not in ("auth.py", "test_auth.py"):
             RES["code"]["s190/" + f] = git_show("s190:" + f)
@@ -268,27 +268,27 @@ def main():
     # ---- why: 12강's server lets anyone in ----
     load_sql("s190")
     srv = Server()
-    steps("open", ["curl -X POST localhost:8000/orders " + J('{"menuId": 1, "qty": 2}'),
-                   "curl -i -X DELETE localhost:8000/menus/4",
-                   "curl -X PUT localhost:8000/menus/1 " + J('{"name": "아메리카노", "price": 100}'),
-                   "curl localhost:8000/menus", "curl localhost:8000/orders"], srv)
+    steps("open", ["curl -X POST localhost:8000/orders " + J('{"productId": 1, "qty": 2}'),
+                   "curl -i -X DELETE localhost:8000/products/4",
+                   "curl -X PUT localhost:8000/products/1 " + J('{"name": "스프링노트", "price": 100}'),
+                   "curl localhost:8000/products", "curl localhost:8000/orders"], srv)
     srv.stop()
 
     # ---- the new tables, the two packages, the key ----
     load_sql("s190")
     pub = os.path.join(WORK, "pub")
     os.makedirs(os.path.join(pub, "191-fastapi-auth"))
-    shutil.copy(os.path.join(CH, "cafe.sql"), os.path.join(pub, "191-fastapi-auth"))
+    shutil.copy(os.path.join(CH, "shop.sql"), os.path.join(pub, "191-fastapi-auth"))
     shutil.copy(os.path.join(CH, "test_auth.py"), os.path.join(pub, "191-fastapi-auth"))
     files = Server(f"python3 -m http.server {API_PORT} --directory {pub}", pub)
-    dl = sh("curl -O http://localhost:8000/191-fastapi-auth/cafe.sql")
+    dl = sh("curl -O http://localhost:8000/191-fastapi-auth/shop.sql")
     files.stop()
-    RES["scenes"]["load"] = [{"cmd": "curl -O https://axroadmap.com/decks/191-fastapi-auth/cafe.sql", "out": dl}]
+    RES["scenes"]["load"] = [{"cmd": "curl -O https://axroadmap.com/decks/191-fastapi-auth/shop.sql", "out": dl}]
     for db in ("shop_demo", "shop_test"):
-        RES["scenes"]["load"].append({"cmd": f"docker exec -i my-pg psql -U postgres -d {db} < cafe.sql", "out": sh(f"docker exec -i {PG} psql -U postgres -d {db} < cafe.sql")})
+        RES["scenes"]["load"].append({"cmd": f"docker exec -i my-pg psql -U postgres -d {db} < shop.sql", "out": sh(f"docker exec -i {PG} psql -U postgres -d {db} < shop.sql")})
     # 12강's code on the new tables: orders.user_id must not be empty
     srv = Server()
-    steps("old_code", ["curl -i -X POST localhost:8000/orders " + J('{"menuId": 1, "qty": 2}')], srv)
+    steps("old_code", ["curl -i -X POST localhost:8000/orders " + J('{"productId": 1, "qty": 2}')], srv)
     srv.stop()
     RES["scenes"]["uv_add"] = [{"cmd": 'uv add "pwdlib[argon2]" pyjwt', "out": sh(f'{UV} add "pwdlib[argon2]" pyjwt')}]
     secret = sh("openssl rand -hex 32")
@@ -317,13 +317,13 @@ def main():
     RES["code"]["try_hash"] = """from pwdlib import PasswordHash
 
 password_hash = PasswordHash.recommended()
-first = password_hash.hash("cafe-pass-1")
-second = password_hash.hash("cafe-pass-1")
+first = password_hash.hash("shop-pass-1")
+second = password_hash.hash("shop-pass-1")
 print(first)
 print(second)
 print(first == second)
-print(password_hash.verify("cafe-pass-1", first))
-print(password_hash.verify("cafe-pass-2", first))
+print(password_hash.verify("shop-pass-1", first))
+print(password_hash.verify("shop-pass-2", first))
 """
     write("try_hash.py", RES["code"]["try_hash"])
     steps("hash", [f"{UV} run try_hash.py"])
@@ -336,7 +336,7 @@ print(password_hash.verify("cafe-pass-2", first))
     steps("signup", [SIGNUP("haneul"), SIGNUP("bada"), "psql:-c 'SELECT id, name, password_hash, is_admin FROM users'", SIGNUP("haneul"),
                      "curl -i -X POST localhost:8000/users " + J('{"name": "sora", "password": "short"}'),
                      "curl -i -X POST localhost:8000/users " + J('{"name": "sora", "password": "' + "a" * 129 + '"}')], srv)
-    r = steps("login", [LOGIN("haneul"), LOGIN("haneul", "cafe-pass-2"), LOGIN("nobody"),
+    r = steps("login", [LOGIN("haneul"), LOGIN("haneul", "shop-pass-2"), LOGIN("nobody"),
                         "curl -i -X POST localhost:8000/token " + J('{"username": "haneul", "password": "' + PW + '"}')], srv)
     tok = token_of(r, 0)
     ENV["TOKEN"] = tok
@@ -361,21 +361,21 @@ print(jwt.decode(token, options={{"verify_signature": False}}))
                  "curl -i localhost:8000/users/me " + AUTH("OLD"), 'curl -i localhost:8000/users/me -H "Authorization: $TOKEN"',
                  "curl -i localhost:8000/users/me " + AUTH("NOEXP")], srv)
 
-    # the owner: signing up cannot make one, psql does, and the token stays the same
-    steps("admin1", ["curl -i -X DELETE localhost:8000/menus/4", "curl -i -X DELETE localhost:8000/menus/4 " + AUTH(),
+    # the admin: signing up cannot make one, psql does, and the token stays the same
+    steps("admin1", ["curl -i -X DELETE localhost:8000/products/4", "curl -i -X DELETE localhost:8000/products/4 " + AUTH(),
                      "curl -X POST localhost:8000/users " + J('{"name": "boss", "password": "' + PW + '", "isAdmin": true}')], srv)
     r = steps("admin2", [LOGIN("boss")], srv)
     ENV["BOSS"] = token_of(r, 0)
-    steps("admin3", ["curl -i -X DELETE localhost:8000/menus/4 " + AUTH("BOSS"),
+    steps("admin3", ["curl -i -X DELETE localhost:8000/products/4 " + AUTH("BOSS"),
                      "psql:-c \"UPDATE users SET is_admin = true WHERE name = 'boss'\"",
-                     "curl -i -X DELETE localhost:8000/menus/4 " + AUTH("BOSS"), "curl localhost:8000/menus"], srv)
+                     "curl -i -X DELETE localhost:8000/products/4 " + AUTH("BOSS"), "curl localhost:8000/products"], srv)
 
     # my orders only; a userId in the body is ignored
     r = steps("login2", [LOGIN("bada")], srv)
     ENV["BADA"] = token_of(r, 0)
-    steps("orders", ["curl -i -X POST localhost:8000/orders " + J('{"menuId": 1, "qty": 2}'),
-                     "curl -X POST localhost:8000/orders " + AUTH() + " " + J('{"menuId": 1, "qty": 2}'),
-                     "curl -X POST localhost:8000/orders " + AUTH("BADA") + " " + J('{"menuId": 3, "qty": 1, "userId": 1}'),
+    steps("orders", ["curl -i -X POST localhost:8000/orders " + J('{"productId": 1, "qty": 2}'),
+                     "curl -X POST localhost:8000/orders " + AUTH() + " " + J('{"productId": 1, "qty": 2}'),
+                     "curl -X POST localhost:8000/orders " + AUTH("BADA") + " " + J('{"productId": 3, "qty": 1, "userId": 1}'),
                      "curl localhost:8000/orders " + AUTH(), "curl localhost:8000/orders " + AUTH("BADA"), "curl localhost:8000/orders " + AUTH("BOSS"),
                      "psql:-c 'SELECT * FROM orders'"], srv)
 
@@ -409,10 +409,10 @@ print(jwt.decode(token, options={{"verify_signature": False}}))
     put("s191", ("test_auth.py",))
     pyt("t_all")
     pyt("t_auth", " test_auth.py -v")
-    menus = RES["code"]["s191/menus.py"]
-    write("menus.py", variant(menus, ('@router.delete("/{menu_id}", status_code=204, dependencies=[Depends(get_admin)])', '@router.delete("/{menu_id}", status_code=204)')))
+    products = RES["code"]["s191/products.py"]
+    write("products.py", variant(products, ('@router.delete("/{product_id}", status_code=204, dependencies=[Depends(get_admin)])', '@router.delete("/{product_id}", status_code=204)')))
     pyt("t_hole")
-    write("menus.py", menus)
+    write("products.py", products)
     load_sql("s190", ("shop_test",))
     pyt("t_oldsql")
 

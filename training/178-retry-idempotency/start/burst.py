@@ -6,7 +6,7 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 URL = "http://127.0.0.1:8000/orders"
-BODY = json.dumps({"menuId": 3, "qty": 1}).encode("utf-8")
+BODY = json.dumps({"productId": 3, "qty": 1}).encode("utf-8")
 HEADERS = {"Content-Type": "application/json", "Idempotency-Key": '"burst-1"'}
 
 

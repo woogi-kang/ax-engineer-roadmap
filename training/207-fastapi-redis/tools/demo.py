@@ -1,9 +1,9 @@
 """Runs every command of FastAPI 17강 (Redis로 캐시와 요청 제한) for real and saves the outputs to tools/out/res.json.
 
-- The project starts in a scratch folder as ~/cafe-api stands at the end of 16강 (s206 of 131's cafe-api-steps, uv.lock too).
-  17강's files (s207) and the versions of cache.py, menus.py and auth.py the lesson passes through come next. Paths are rewritten to /Users/haneul.
+- The project starts in a scratch folder as ~/shop-api stands at the end of 16강 (s206 of 131's shop-api-steps, uv.lock too).
+  17강's files (s207) and the versions of cache.py, products.py and auth.py the lesson passes through come next. Paths are rewritten to /Users/haneul.
 - PostgreSQL is a running postgres:18 container (PG_CONTAINER, PG_PORT; user postgres, password cafe1234) with the databases
-  shop_demo and shop_test. cafe.sql is loaded first (it DROPS the tables).
+  shop_demo and shop_test. shop.sql is loaded first (it DROPS the tables).
 - Redis is a running redis:8 container (REDIS_CONTAINER, REDIS_PORT). It is FLUSHED, stopped and started again.
   The docker run scene starts and removes a container of its own (l207-first).
 - The servers are `uv run fastapi dev` in pseudo terminals. redis-cli runs in a pseudo terminal too, line by line.
@@ -17,7 +17,7 @@ import fcntl, json, os, pty, re, select, shutil, signal, statistics, struct, sub
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CH = os.path.dirname(HERE)
-STEPS = os.path.join(CH, "..", "131-fastapi-first", "tools", "cafe-api-steps")
+STEPS = os.path.join(CH, "..", "131-fastapi-first", "tools", "shop-api-steps")
 UV = os.environ.get("UV") or shutil.which("uv")
 API_PORT = os.environ.get("API_PORT", "8000")
 PG_PORT = os.environ.get("PG_PORT", "5432")
@@ -27,7 +27,7 @@ PG = os.environ.get("PG_CONTAINER", "my-pg")
 RDS = os.environ.get("REDIS_CONTAINER", "my-redis")
 FIRST = "l207-first"
 WORK = os.path.realpath(tempfile.mkdtemp(prefix="l207-"))
-PROJ = os.path.join(WORK, "cafe-api")
+PROJ = os.path.join(WORK, "shop-api")
 HOME_SHOW = "/Users/haneul"
 TIMES = 3
 ENV = {**os.environ, "NO_COLOR": "1", "TERM": "xterm-256color"}
@@ -43,8 +43,8 @@ RES = {"versions": {}, "scenes": {}, "code": {}, "facts": {"runs": {}}}
 def show(t):
     """Paths as a student on a Mac sees them. uv redraws its progress line, so only the last drawing of a line is kept."""
     t = "\n".join(re.split(r"\r\x1b\[2K", l)[-1].rstrip() for l in t.split("\n"))
-    t = t.replace(PROJ, HOME_SHOW + "/cafe-api").replace(WORK, HOME_SHOW)
-    t = re.sub(r"eyJ[\w-]+\.[\w-]+\.[\w-]+", "(가려 둔 출입증)", t)
+    t = t.replace(PROJ, HOME_SHOW + "/shop-api").replace(WORK, HOME_SHOW)
+    t = re.sub(r"eyJ[\w-]+\.[\w-]+\.[\w-]+", "(가려 둔 토큰)", t)
     t = re.sub(r'(File ")/\S+?(/cpython-3)', r"\1" + HOME_SHOW + r"/.local/share/uv/python\2", t)
     t = re.sub(r"/(?:private|Users|home|var|opt|root)/[^\s\"]*?/(cpython-3)", HOME_SHOW + r"/.local/share/uv/python/\1", t)
     t = t.replace(UV, "uv").replace(os.path.expanduser("~"), HOME_SHOW)
@@ -119,7 +119,7 @@ def put(step, names):
 
 def load_sql():
     for db in ("shop_demo", "shop_test"):
-        r = subprocess.run(f"docker exec -i {PG} psql -U postgres -d {db} -q", shell=True, env=ENV, capture_output=True, text=True, input=step_file("s207", "cafe.sql"))
+        r = subprocess.run(f"docker exec -i {PG} psql -U postgres -d {db} -q", shell=True, env=ENV, capture_output=True, text=True, input=step_file("s207", "shop.sql"))
         assert r.returncode == 0, r.stderr
 
 
@@ -303,8 +303,8 @@ def edit(t, *pairs):
     return t
 
 
-END = {n: step_file("s207", n) for n in ("cache.py", "menus.py", "auth.py", "chat.py", "settings.py", "conftest.py", "test_cache.py")}
-OLD = {n: step_file("s206", n) for n in ("menus.py", "auth.py", "chat.py")}
+END = {n: step_file("s207", n) for n in ("cache.py", "products.py", "auth.py", "chat.py", "settings.py", "conftest.py", "test_cache.py")}
+OLD = {n: step_file("s206", n) for n in ("products.py", "auth.py", "chat.py")}
 HANDED = ("count.py", "race.py", "two_rooms.py")
 V = {}
 # cache.py: load, save and forget with no except; then count_up; the except comes in part 6 (s207)
@@ -340,61 +340,61 @@ def count_up(key, seconds):
 # the same file made with redis.Redis(…), which tries again 10 times by default (from_url does not in redis-py 8.2.1), and with no time limit
 V["cache_slow"] = edit(END["cache.py"], ("redis.Redis.from_url(\n    settings.redis_url, decode_responses=True, socket_timeout=1, retry=None\n)", 'redis.Redis(host="localhost", port=6379, decode_responses=True)'))
 V["cache_wait"] = edit(END["cache.py"], (", socket_timeout=1, retry=None", ", retry=None"))
-CHANGE = 'change = [Depends(clear_menus, scope="function"), Depends(get_admin)]'
-SWAPPED = 'change = [Depends(get_admin), Depends(clear_menus, scope="function")]'
-CLEAR = END["menus.py"][END["menus.py"].index("def clear_menus"):END["menus.py"].index('@router.get("")')]
-ONE = "    menu = conn.execute(sql, values).fetchone()\n"
-READ_DB = '        with connect() as conn:\n            menus = conn.execute(f"SELECT {MENU_COLS} FROM menus ORDER BY id").fetchall()\n'
+CHANGE = 'change = [Depends(clear_products, scope="function"), Depends(get_admin)]'
+SWAPPED = 'change = [Depends(get_admin), Depends(clear_products, scope="function")]'
+CLEAR = END["products.py"][END["products.py"].index("def clear_products"):END["products.py"].index('@router.get("")')]
+ONE = "    product = conn.execute(sql, values).fetchone()\n"
+READ_DB = '        with connect() as conn:\n            products = conn.execute(f"SELECT {PRODUCT_COLS} FROM products ORDER BY id").fetchall()\n'
 
 
 def in_replace(t, new):
-    i = t.index("def replace_menu")
+    i = t.index("def replace_product")
     return t[:i] + edit(t[i:], (ONE, new))
 
 
-# menus.py: the list is kept 60 seconds and nothing clears it
-V["menus_keep"] = edit(END["menus.py"], (CLEAR, ""), ("dependencies=change", "dependencies=[Depends(get_admin)]"), ("import forget, load, save", "import load, save"))
+# products.py: the list is kept 60 seconds and nothing clears it
+V["products_keep"] = edit(END["products.py"], (CLEAR, ""), ("dependencies=change", "dependencies=[Depends(get_admin)]"), ("import forget, load, save", "import load, save"))
 # the same, cleared inside the function (before the commit); and the two dependencies in the wrong order
-V["menus_early"] = in_replace(edit(V["menus_keep"], ("import load, save", "import forget, load, save")), ONE + '    forget("menus")\n')
-V["menus_swapped"] = edit(END["menus.py"], (CHANGE, SWAPPED))
+V["products_early"] = in_replace(edit(V["products_keep"], ("import load, save", "import forget, load, save")), ONE + '    forget("products")\n')
+V["products_swapped"] = edit(END["products.py"], (CHANGE, SWAPPED))
 # db.py on a day when saving takes a second longer
 V["db_slow"] = "import time\n\n" + edit(step_file("s207", "db.py"), ("        yield conn\n", "        yield conn\n        time.sleep(1)\n"))
 # the list is kept, but the function still asks for a connection
-V["menus_conn"] = edit(V["menus_keep"], ("def read_menus(maxPrice: int | None = None)", 'def read_menus(maxPrice: int | None = None, conn=Depends(get_conn, scope="function"))'),
-                       (READ_DB, '        menus = conn.execute(f"SELECT {MENU_COLS} FROM menus ORDER BY id").fetchall()\n'))
+V["products_conn"] = edit(V["products_keep"], ("def read_products(maxPrice: int | None = None)", 'def read_products(maxPrice: int | None = None, conn=Depends(get_conn, scope="function"))'),
+                       (READ_DB, '        products = conn.execute(f"SELECT {PRODUCT_COLS} FROM products ORDER BY id").fetchall()\n'))
 # the list in a Python variable instead of Redis
-V["menus_var"] = in_replace(edit(OLD["menus.py"], ('router = APIRouter(prefix="/menus", tags=["메뉴"])\n', 'router = APIRouter(prefix="/menus", tags=["메뉴"])\nsaved = {}\n'),
-                                 ('        return conn.execute(f"SELECT {MENU_COLS} FROM menus ORDER BY id").fetchall()\n',
-                                  '        if "menus" not in saved:\n            saved["menus"] = conn.execute(f"SELECT {MENU_COLS} FROM menus ORDER BY id").fetchall()\n        return saved["menus"]\n')),
+V["products_var"] = in_replace(edit(OLD["products.py"], ('router = APIRouter(prefix="/products", tags=["상품"])\n', 'router = APIRouter(prefix="/products", tags=["상품"])\nsaved = {}\n'),
+                                 ('        return conn.execute(f"SELECT {PRODUCT_COLS} FROM products ORDER BY id").fetchall()\n',
+                                  '        if "products" not in saved:\n            saved["products"] = conn.execute(f"SELECT {PRODUCT_COLS} FROM products ORDER BY id").fetchall()\n        return saved["products"]\n')),
                             ONE + "    saved.clear()\n")
 V["try_redis"] = '''import redis
 
 store = redis.Redis(decode_responses=True)
-store.set("coffee", 4500, ex=60)
-print(repr(store.get("coffee")))
-print(store.ttl("coffee"))
+store.set("note", 4500, ex=60)
+print(repr(store.get("note")))
+print(store.ttl("note"))
 '''
 V["try_list"] = '''import json
 
 import redis
 
-menus = [{"name": "아메리카노", "price": 4500}]
+products = [{"name": "스프링노트", "price": 4500}]
 store = redis.Redis(decode_responses=True)
-store.set("menus", json.dumps(menus), ex=60)
-print(json.loads(store.get("menus")))
+store.set("products", json.dumps(products), ex=60)
+print(json.loads(store.get("products")))
 '''
-V["try_list_bad"] = edit(V["try_list"], ("import json\n\n", ""), ("json.dumps(menus)", "menus"), ('print(json.loads(store.get("menus")))\n', ""))
+V["try_list_bad"] = edit(V["try_list"], ("import json\n\n", ""), ("json.dumps(products)", "products"), ('print(json.loads(store.get("products")))\n', ""))
 
-LIST = ["curl localhost:8000/menus", "curl localhost:8001/menus"]
+LIST = ["curl localhost:8000/products", "curl localhost:8001/products"]
 WRONG = 'curl -s -o /dev/null -w "%{http_code}\\n" -X POST localhost:8000/token -d "username=haneul" -d "password=wrong"'
-RIGHT = WRONG.replace("password=wrong", "password=cafe-pass-1")
-TIMED = 'curl -s -o /dev/null -w "%{http_code}  %{time_total}초\\n" localhost:8000/menus'
+RIGHT = WRONG.replace("password=wrong", "password=shop-pass-1")
+TIMED = 'curl -s -o /dev/null -w "%{http_code}  %{time_total}초\\n" localhost:8000/products'
 RACE = "TOKEN=$BOSS uv run race.py "
 
 
 def price(won):
-    return ('curl -X PUT localhost:8000/menus/1 -H "Authorization: Bearer $BOSS" -H "Content-Type: application/json" -d '
-            + "'" + '{"name": "아메리카노", "price": %d}' % won + "'")
+    return ('curl -X PUT localhost:8000/products/1 -H "Authorization: Bearer $BOSS" -H "Content-Type: application/json" -d '
+            + "'" + '{"name": "스프링노트", "price": %d}' % won + "'")
 
 
 def loop(n):
@@ -402,7 +402,7 @@ def loop(n):
 
 
 def token(name):
-    return json.loads(raw(f'curl -s -X POST localhost:8000/token -d "username={name}" -d "password=cafe-pass-1"'))["access_token"]
+    return json.loads(raw(f'curl -s -X POST localhost:8000/token -d "username={name}" -d "password=shop-pass-1"'))["access_token"]
 
 
 def main():
@@ -425,20 +425,20 @@ def main():
     load_sql()
     flush()
 
-    # ---- part 1: every menu list asks the database ----
+    # ---- part 1: every product list asks the database ----
     srv = Server()
     for n in ("haneul", "boss"):
-        sh("curl -s -X POST localhost:8000/users -H 'Content-Type: application/json' -d '" + '{"name": "%s", "password": "cafe-pass-1"}' % n + "'")
+        sh("curl -s -X POST localhost:8000/users -H 'Content-Type: application/json' -d '" + '{"name": "%s", "password": "shop-pass-1"}' % n + "'")
     subprocess.run(PSQL + " -c \"UPDATE users SET is_admin = true WHERE name = 'boss'\"", shell=True, check=True, capture_output=True)
-    ENV["GUEST"], ENV["BOSS"] = token("haneul"), token("boss")
+    ENV["CUSTOMER"], ENV["BOSS"] = token("haneul"), token("boss")
     timed("count_db", ["uv run count.py 100"])
     steps("guess_free", [loop(10)], srv)
     # two servers with 16강's chat: one room, split in two
     two = Server("uv run fastapi dev --port 8001", API2_PORT)
-    steps("two_old", ["uv run two_rooms.py $GUEST $BOSS"])
+    steps("two_old", ["uv run two_rooms.py $CUSTOMER $BOSS"])
     # a Python variable keeps the list: each server has its own
     n2 = two.text().count("Application startup complete")
-    swap(srv, "menus.py", V["menus_var"])
+    swap(srv, "products.py", V["products_var"])
     two.started(n2 + 1)
     time.sleep(1)
     for c in LIST:
@@ -455,8 +455,8 @@ def main():
     RES["scenes"]["run"] = [{"cmd": "docker run --name my-redis -p 6379:6379 -d redis:8", "out": out.strip(), "server": []}, {"cmd": "docker exec my-redis redis-cli ping", "out": r, "server": []}]
     RES["versions"]["redis"] = subprocess.run(["docker", "exec", FIRST, "redis-server", "--version"], capture_output=True, text=True).stdout.split()[2].removeprefix("v=")
     subprocess.run(["docker", "rm", "-f", FIRST], capture_output=True)
-    cli("hello", ["set coffee 4500", "get coffee", "set coffee 4900", "get coffee", "del coffee", "get coffee"])
-    cli("life", ["set coffee 4500 ex 5", "ttl coffee", 2, "ttl coffee", 4, "get coffee"])
+    cli("hello", ["set note 4500", "get note", "set note 4900", "get note", "del note", "get note"])
+    cli("life", ["set note 4500 ex 5", "ttl note", 2, "ttl note", 4, "get note"])
     cli("incr", ["incr visits", "incr visits", "incr visits", "expire visits 60", "ttl visits"])
     steps("uv_add", ["uv add redis"])
     for name, f in (("try_redis", "try_redis.py"), ("try_list_bad", "try_list.py"), ("try_list", "try_list.py")):
@@ -470,43 +470,43 @@ def main():
     # ---- part 3: keep the list for 60 seconds ----
     flush()
     write("cache.py", V["cache1"])
-    swap(srv, "menus.py", V["menus_keep"])
-    steps("hit", ["curl localhost:8000/menus"], srv)
-    cli("hit_redis", ["ttl menus", "get menus"])
+    swap(srv, "products.py", V["products_keep"])
+    steps("hit", ["curl localhost:8000/products"], srv)
+    cli("hit_redis", ["ttl products", "get products"])
     timed("count_redis", ["uv run count.py 100"], before=flush)
-    swap(srv, "menus.py", V["menus_conn"])
-    sh("curl -s localhost:8000/menus")
+    swap(srv, "products.py", V["products_conn"])
+    sh("curl -s localhost:8000/products")
     timed("count_conn", ["uv run count.py 100"])
 
     # ---- part 4: the old price ----
-    swap(srv, "menus.py", V["menus_keep"])
+    swap(srv, "products.py", V["products_keep"])
     flush()
-    sh("curl -s localhost:8000/menus")
+    sh("curl -s localhost:8000/products")
     time.sleep(8)
     steps("stale", [price(4900), LIST[0]], srv)
-    cli("stale_redis", ["ttl menus"])
+    cli("stale_redis", ["ttl products"])
     sh(price(4500))
     db0 = open(os.path.join(PROJ, "db.py")).read()
-    for name, code, n in (("race_early", V["menus_early"], 200), ("race_early_slow", V["menus_early"], 5), ("race_swapped", V["menus_swapped"], 5), ("race_end_slow", END["menus.py"], 5)):
+    for name, code, n in (("race_early", V["products_early"], 200), ("race_early_slow", V["products_early"], 5), ("race_swapped", V["products_swapped"], 5), ("race_end_slow", END["products.py"], 5)):
         write("db.py", V["db_slow"] if n == 5 else db0)
         time.sleep(2)
-        swap(srv, "menus.py", code + "\n")
+        swap(srv, "products.py", code + "\n")
         flush()
         runs = [sh(RACE + str(n)) for _ in range(3)]
         RES["scenes"][name] = [{"cmd": RACE + str(n), "out": runs[0], "server": []}]
         RES["facts"][name] = [int(re.findall(r"(\d+)번", o)[-1]) for o in runs]
         print(name, RES["facts"][name], flush=True)
-    # the order in which the dependencies start and end, printed by a copy of db.py and menus.py
+    # the order in which the dependencies start and end, printed by a copy of db.py and products.py
     write("db.py", edit(db0, ("    with connect() as conn:\n        yield conn\n", '    print("ORDER get_conn 시작", flush=True)\n    with connect() as conn:\n        yield conn\n    print("ORDER get_conn 저장", flush=True)\n')))
     RES["facts"]["order"] = {}
-    for k, code in (("right", END["menus.py"]), ("swapped", V["menus_swapped"])):
-        swap(srv, "menus.py", edit(code, ('    yield\n    forget("menus")\n', '    print("ORDER clear_menus 시작", flush=True)\n    yield\n    forget("menus")\n    print("ORDER clear_menus 지움", flush=True)\n')))
+    for k, code in (("right", END["products.py"]), ("swapped", V["products_swapped"])):
+        swap(srv, "products.py", edit(code, ('    yield\n    forget("products")\n', '    print("ORDER clear_products 시작", flush=True)\n    yield\n    forget("products")\n    print("ORDER clear_products 지움", flush=True)\n')))
         sh(price(4500))
         RES["facts"]["order"][k] = [l.split("ORDER ")[1] for l in srv.new_lines() if "ORDER" in l]
         print("order", k, RES["facts"]["order"][k], flush=True)
     write("db.py", db0)
-    swap(srv, "menus.py", END["menus.py"])
-    sh("curl -s localhost:8000/menus")
+    swap(srv, "products.py", END["products.py"])
+    sh("curl -s localhost:8000/products")
     steps("fresh", [price(4900), LIST[0]], srv)
     sh(price(4500))
 
@@ -516,7 +516,7 @@ def main():
     flush()
     steps("limit", [loop(7)], srv)
     cli("limit_redis", ["get login:haneul", "ttl login:haneul"])
-    steps("limit_right", ['curl -i -X POST localhost:8000/token -d "username=haneul" -d "password=cafe-pass-1"'], srv)
+    steps("limit_right", ['curl -i -X POST localhost:8000/token -d "username=haneul" -d "password=shop-pass-1"'], srv)
     flush()
     steps("reset", [loop(4), RIGHT], srv)
     cli("reset_redis", ["get login:haneul"])
@@ -524,7 +524,7 @@ def main():
     # ---- part 6: redis is off ----
     redis(False)
     srv.new_lines()
-    steps("off500", ["curl -i localhost:8000/menus", RIGHT], srv)
+    steps("off500", ["curl -i localhost:8000/products", RIGHT], srv)
     swap(srv, "cache.py", V["cache_slow"])
     RES["facts"]["retry_default"], RES["facts"]["retry_none"] = [], []
     for name, code, fact in (("retry", None, "retry_default"), ("guard", END["cache.py"], "retry_none")):
@@ -544,18 +544,18 @@ def main():
         subprocess.run(["docker", "unpause", RDS], check=True, capture_output=True)
     RES["facts"]["retries"] = int(sh("""uv run python -c 'import redis; print(redis.Redis().connection_pool.connection_kwargs["retry"]._retries)'"""))
     # the model gets a new field while the old list is still kept
-    sh("curl -s localhost:8000/menus")
+    sh("curl -s localhost:8000/products")
     m0 = open(os.path.join(PROJ, "models.py")).read()
-    m1 = edit(m0, ("class Menu(BaseModel):\n    id: int\n    name: str\n    price: int\n    soldOut: bool\n", "class Menu(BaseModel):\n    id: int\n    name: str\n    price: int\n    soldOut: bool\n    isNew: bool\n"))
+    m1 = edit(m0, ("class Product(BaseModel):\n    id: int\n    name: str\n    price: int\n    soldOut: bool\n", "class Product(BaseModel):\n    id: int\n    name: str\n    price: int\n    soldOut: bool\n    isNew: bool\n"))
     d1 = edit(db0, ("""sold_out AS "soldOut"'""", """sold_out AS "soldOut", id > 3 AS "isNew"'"""))
     RES["code"]["v/models_new"], RES["code"]["v/db_new"] = m1, d1
     write("db.py", d1)
     swap(srv, "models.py", m1)
     time.sleep(1)
-    subprocess.run(["docker", "exec", RDS, "redis-cli", "expire", "menus", "60"], check=True, capture_output=True)
-    steps("shape", ["curl -i localhost:8000/menus"], srv)
-    cli("shape_redis", ["del menus"])
-    steps("shape", ["curl localhost:8000/menus"], srv)
+    subprocess.run(["docker", "exec", RDS, "redis-cli", "expire", "products", "60"], check=True, capture_output=True)
+    steps("shape", ["curl -i localhost:8000/products"], srv)
+    cli("shape_redis", ["del products"])
+    steps("shape", ["curl localhost:8000/products"], srv)
     write("db.py", db0)
     swap(srv, "models.py", m0)
     flush()
@@ -573,10 +573,10 @@ def main():
     print("pubsub", RES["scenes"]["pubsub"], flush=True)
     swap(srv, "chat.py", END["chat.py"])
     two = Server("uv run fastapi dev --port 8001", API2_PORT)
-    steps("two_new", ["uv run two_rooms.py $GUEST $BOSS"])
+    steps("two_new", ["uv run two_rooms.py $CUSTOMER $BOSS"])
     for c in LIST:
         sh(c)
-    steps("two_menu", [price(4900)] + LIST)
+    steps("two_product", [price(4900)] + LIST)
     sh(price(4500))
     flush()
     sh(loop(3))
@@ -598,7 +598,7 @@ def main():
     pyt("t_new", " test_cache.py -v")
     pyt("t_all")
     RES["facts"]["db0_after_tests"] = subprocess.run(["docker", "exec", RDS, "redis-cli", "get", "keep"], capture_output=True, text=True).stdout.strip()
-    write("menus.py", edit(END["menus.py"], ('    yield\n    forget("menus")\n', "    yield\n")))
+    write("products.py", edit(END["products.py"], ('    yield\n    forget("products")\n', "    yield\n")))
     pyt("t_mut")
     flush()
     load_sql()

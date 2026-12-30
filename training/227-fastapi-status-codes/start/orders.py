@@ -1,7 +1,7 @@
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
 
 from auth import get_admin, get_user
-from db import MENU_COLS, ORDER_COLS, get_conn
+from db import PRODUCT_COLS, ORDER_COLS, get_conn
 from jobs import add_job
 from models import Order, OrderIn, OrderPatch
 
@@ -23,17 +23,17 @@ def create_order(
     user=Depends(get_user),
     conn=Depends(get_conn, scope="function"),
 ) -> Order:
-    sql = f"SELECT {MENU_COLS} FROM menus WHERE id = %s"
-    menu = conn.execute(sql, (order.menuId,)).fetchone()
-    if menu is None:
-        raise HTTPException(status_code=400, detail=f"{order.menuId}번 메뉴는 없어요")
-    if menu["soldOut"]:
-        raise HTTPException(status_code=400, detail=f"{menu['name']}는 품절이에요")
+    sql = f"SELECT {PRODUCT_COLS} FROM products WHERE id = %s"
+    product = conn.execute(sql, (order.productId,)).fetchone()
+    if product is None:
+        raise HTTPException(status_code=400, detail=f"{order.productId}번 상품은 없어요")
+    if product["soldOut"]:
+        raise HTTPException(status_code=400, detail=f"{product['name']} 상품은 품절이에요")
     sql = f"""
-    INSERT INTO orders (menu_id, user_id, qty) VALUES (%s, %s, %s)
+    INSERT INTO orders (product_id, user_id, qty) VALUES (%s, %s, %s)
     RETURNING {ORDER_COLS}
     """
-    saved = conn.execute(sql, (order.menuId, user["id"], order.qty)).fetchone()
+    saved = conn.execute(sql, (order.productId, user["id"], order.qty)).fetchone()
     tasks.add_task(add_job, "receipt", saved["id"])
     return saved
 

@@ -32,8 +32,8 @@ def show_chat():
     return FileResponse("chat.html")
 
 
-@router.websocket("/{guest_id}")
-async def talk(socket: WebSocket, guest_id: int):
+@router.websocket("/{customer_id}")
+async def talk(socket: WebSocket, customer_id: int):
     await socket.accept()
     try:
         user = await asyncio.to_thread(find_user, await socket.receive_text())
@@ -42,10 +42,10 @@ async def talk(socket: WebSocket, guest_id: int):
         return
     except WebSocketDisconnect:
         return
-    if not user["isAdmin"] and user["id"] != guest_id:
+    if not user["isAdmin"] and user["id"] != customer_id:
         await socket.close(1008, "내 대화방이 아니에요")
         return
-    room = f"chat:{guest_id}"
+    room = f"chat:{customer_id}"
     async with Redis.from_url(settings.redis_url, decode_responses=True) as store:
         async with store.pubsub() as channel:
             await channel.subscribe(room)

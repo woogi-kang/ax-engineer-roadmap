@@ -14,16 +14,16 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env")
 
     dsn: str
-    cafe_url: str = "http://127.0.0.1:8000"
+    shop_url: str = "http://127.0.0.1:8000"
 
 
 settings = Settings()
-PHOTO_COLS = 'id, menu_id AS "menuId"'
+PHOTO_COLS = 'id, product_id AS "productId"'
 BOX = Path("files")
 BOX.mkdir(exist_ok=True)
 KINDS = ["JPEG", "PNG", "WEBP"]
 MAX_PIXELS = 50_000_000
-cafe_api = httpx2.Client(base_url=settings.cafe_url, timeout=2)
+shop_api = httpx2.Client(base_url=settings.shop_url, timeout=2)
 pool = ConnectionPool(settings.dsn, kwargs={"row_factory": dict_row}, max_size=10, open=False)
 
 
@@ -42,27 +42,27 @@ app = FastAPI(
 )
 
 
-def ask_cafe(path, headers=None):
+def ask_shop(path, headers=None):
     try:
-        res = cafe_api.get(path, headers=headers)
+        res = shop_api.get(path, headers=headers)
         if res.is_server_error:
             res.raise_for_status()
         return res
     except httpx2.HTTPError:
-        raise HTTPException(status_code=503, detail="카페 서버에 물어볼 수 없어요")
+        raise HTTPException(status_code=503, detail="쇼핑몰 서버에 물어볼 수 없어요")
 
 
 def get_admin(authorization: str = Header(default="")):
-    res = ask_cafe("/users/me", {"Authorization": authorization})
+    res = ask_shop("/users/me", {"Authorization": authorization})
     if res.status_code != 200:
         raise HTTPException(status_code=401, detail="다시 로그인해 주세요")
     if not res.json()["isAdmin"]:
-        raise HTTPException(status_code=403, detail="사장님만 할 수 있어요")
+        raise HTTPException(status_code=403, detail="관리자만 할 수 있어요")
 
 
-def check_menu(menu_id: int):
-    if ask_cafe(f"/menus/{menu_id}").status_code != 200:
-        raise HTTPException(status_code=404, detail=f"{menu_id}번 메뉴는 없어요")
+def check_product(product_id: int):
+    if ask_shop(f"/products/{product_id}").status_code != 200:
+        raise HTTPException(status_code=404, detail=f"{product_id}번 상품은 없어요")
 
 
 def make_small(file):
@@ -80,25 +80,25 @@ def make_small(file):
 
 
 @app.post(
-    "/menus/{menu_id}/photos",
+    "/products/{product_id}/photos",
     status_code=201,
-    dependencies=[Depends(get_admin), Depends(check_menu)],
+    dependencies=[Depends(get_admin), Depends(check_product)],
 )
-def upload_photo(menu_id: int, file: UploadFile, conn=Depends(get_conn, scope="function")):
+def upload_photo(product_id: int, file: UploadFile, conn=Depends(get_conn, scope="function")):
     photo = make_small(file.file)
     name = f"{uuid.uuid4().hex}.webp"
-    sql = f"INSERT INTO photos (menu_id, name) VALUES (%s, %s) RETURNING {PHOTO_COLS}"
-    saved = conn.execute(sql, (menu_id, name)).fetchone()
+    sql = f"INSERT INTO photos (product_id, name) VALUES (%s, %s) RETURNING {PHOTO_COLS}"
+    saved = conn.execute(sql, (product_id, name)).fetchone()
     photo.save(BOX / name)
     return saved
 
 
 @app.get("/photos")
 def read_photos(
-    menuId: list[int] = Query(max_length=500), conn=Depends(get_conn, scope="function")
+    productId: list[int] = Query(max_length=500), conn=Depends(get_conn, scope="function")
 ):
-    sql = f"SELECT {PHOTO_COLS} FROM photos WHERE menu_id = ANY(%s) ORDER BY id"
-    return conn.execute(sql, (menuId,)).fetchall()
+    sql = f"SELECT {PHOTO_COLS} FROM photos WHERE product_id = ANY(%s) ORDER BY id"
+    return conn.execute(sql, (productId,)).fetchall()
 
 
 @app.get("/photos/{photo_id}")

@@ -12,7 +12,7 @@ sys.path.insert(0, HERE)
 sys.dont_write_bytecode = True
 import stages as X
 
-S190 = os.path.join(ROOT, "131-fastapi-first", "tools", "cafe-api-steps", "s190")
+S190 = os.path.join(ROOT, "131-fastapi-first", "tools", "shop-api-steps", "s190")
 rd = lambda *a: open(os.path.join(*a), encoding="utf-8").read()
 bad = []
 
@@ -43,12 +43,12 @@ if got != ranges:
 if readme.count("\n") >= 400:
     bad.append("README has 400 lines or more")
 
-known = [X.FIRST, X.SWAP, X.ROLL, X.BAD_ORDERS, X.T_PUT] + [rd(S190, f) for f in ("conftest.py", "test_menus.py", "test_orders.py")]
+known = [X.FIRST, X.SWAP, X.ROLL, X.BAD_ORDERS, X.T_PUT] + [rd(S190, f) for f in ("conftest.py", "test_products.py", "test_orders.py")]
 blocks = re.findall(r"```python\n(.*?)```", readme, re.S)
 for b in blocks:
     if not any(b in k for k in known):
         bad.append("README code is not a slice of the lesson's code:\n" + b[:200])
-for name, text in (("conftest.py", X.CONFTEST), ("test_menus.py", X.T_MENUS), ("test_orders.py", X.T_ORDERS)):
+for name, text in (("conftest.py", X.CONFTEST), ("test_products.py", X.T_PRODUCTS), ("test_orders.py", X.T_ORDERS)):
     if text != rd(S190, name) or text.strip("\n") + "\n" not in blocks:
         bad.append(f"{name}: README or stages.py differs from s190")
 

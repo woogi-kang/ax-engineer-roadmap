@@ -4,7 +4,7 @@ Needs its own database and Redis, because it stops the database (README, 강사�
 Setup, from the lesson folder:
   docker run --name codes-pg -e POSTGRES_PASSWORD=cafe1234 -p 127.0.0.1:55427:5432 -d postgres:18
   docker run --name codes-redis -p 127.0.0.1:56327:6379 -d redis:8
-  for db in codes_demo codes_test; do docker exec codes-pg createdb -U postgres $db; docker exec -i codes-pg psql -U postgres -d $db < start/cafe.sql; done
+  for db in codes_demo codes_test; do docker exec codes-pg createdb -U postgres $db; docker exec -i codes-pg psql -U postgres -d $db < start/shop.sql; done
   (cd start && uv sync)
   npm install --prefix /tmp/shop jsdom
 Usage: PG_PORT=55427 REDIS_PORT=56327 PG_CONTAINER=codes-pg PYTHON=/path/to/.venv/bin/python NODE_PATH=/path/node_modules python3 tools/demo.py
@@ -55,7 +55,7 @@ def make(name, base, *edits):
 
 def clean(s):
     s = re.sub(r"\x1b\[[0-9;]*m", "", s).replace("\r", "").replace(f":{PORT}", ":8000").replace(TMP + "/", "/Users/haneul/practice/")
-    s = re.sub(r"/Users/haneul/practice/s\d+", "/Users/haneul/practice/cafe-codes", s)
+    s = re.sub(r"/Users/haneul/practice/s\d+", "/Users/haneul/practice/shop-codes", s)
     return re.sub(r"eyJ[\w.-]+", "…", s).rstrip() + "\n"
 
 
@@ -81,7 +81,7 @@ class Server:
         self.p.wait(10)
 
     def token(self, name):
-        r = subprocess.run(["curl", "-s", f"localhost:{PORT}/token", "-d", f"username={name}", "-d", "password=cafe-pass-1"], env=ENV, capture_output=True, text=True)
+        r = subprocess.run(["curl", "-s", f"localhost:{PORT}/token", "-d", f"username={name}", "-d", "password=shop-pass-1"], env=ENV, capture_output=True, text=True)
         return json.loads(r.stdout)["access_token"]
 
 
@@ -103,21 +103,21 @@ def db_up():
         time.sleep(0.3)
 
 
-ORDER = """curl -i localhost:8000/orders -H "Authorization: Bearer $TOKEN" --json '{"menuId": %d}'"""
+ORDER = """curl -i localhost:8000/orders -H "Authorization: Bearer $TOKEN" --json '{"productId": %d}'"""
 LINES409 = [("auth.py", ('status_code=400, detail="이미 있는 이름이에요"', 'status_code=409, detail="이미 있는 이름이에요"')),
-            ("menus.py", ('status_code=400, detail="주문이', 'status_code=409, detail="주문이')),
-            ("orders.py", ("status_code=400, detail=f\"{menu['name']}", "status_code=409, detail=f\"{menu['name']}"))]
+            ("products.py", ('status_code=400, detail="주문이', 'status_code=409, detail="주문이')),
+            ("orders.py", ("status_code=400, detail=f\"{product['name']}", "status_code=409, detail=f\"{product['name']}"))]
 
-FETCH = """node -e 'fetch("http://localhost:8000/order", {method: "POST", headers: {Authorization: "Bearer " + process.env.TOKEN, "Content-Type": "application/json"}, body: JSON.stringify({menuId: 1})}).then(async (r) => console.log(r.status, r.url, await r.text()))'"""
+FETCH = """node -e 'fetch("http://localhost:8000/order", {method: "POST", headers: {Authorization: "Bearer " + process.env.TOKEN, "Content-Type": "application/json"}, body: JSON.stringify({productId: 1})}).then(async (r) => console.log(r.status, r.url, await r.text()))'"""
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
     db_up()
     v0, v1, v3 = make("s0", "start"), make("s1", "start", *LINES409), make("s3", "project")
-    fixed = [("test_auth.py", ("test_same_name_is_400", "test_same_name_is_409"), ('"cafe-pass-1"})\n    assert res.status_code == 400', '"cafe-pass-1"})\n    assert res.status_code == 409')),
+    fixed = [("test_auth.py", ("test_same_name_is_400", "test_same_name_is_409"), ('"shop-pass-1"})\n    assert res.status_code == 400', '"shop-pass-1"})\n    assert res.status_code == 409')),
              ("test_orders.py", ("test_sold_out_is_400", "test_sold_out_is_409"), ('400\n    assert res.json()["detail"]', '409\n    assert res.json()["detail"]'),
-              ('client.delete("/menus/1", headers=owner)\n    assert res.status_code == 400', 'client.delete("/menus/1", headers=owner)\n    assert res.status_code == 409'))]
+              ('client.delete("/products/1", headers=admin)\n    assert res.status_code == 400', 'client.delete("/products/1", headers=admin)\n    assert res.status_code == 409'))]
     v2 = make("s2", "start", *LINES409, *fixed)
     front = ("from fastapi.middleware.cors import CORSMiddleware\n", "from fastapi.middleware.cors import CORSMiddleware\nfrom fastapi.responses import RedirectResponse\n")
     old = '@app.post("/order", include_in_schema=False)\ndef moved():\n    return RedirectResponse("/orders", status_code=%d)\n\n\n@app.get("/")'
@@ -133,27 +133,27 @@ def main():
         t = {"TOKEN": s.token("haneul"), "BOSS": s.token("boss")}
         sh(v0, ORDER % 2, "sold_400", **t)
         sh(v0, ORDER % 99, "none_400", **t)
-        sh(v0, """curl -i localhost:8000/users --json '{"name": "haneul", "password": "cafe-pass-1"}'""", "name_400", **t)
-        sh(v0, """curl -i -X DELETE localhost:8000/menus/1 -H "Authorization: Bearer $BOSS\"""", "menu_400", **t)
-        sh(v0, "curl -i localhost:8000/menus/", "slash_307")
+        sh(v0, """curl -i localhost:8000/users --json '{"name": "haneul", "password": "shop-pass-1"}'""", "name_400", **t)
+        sh(v0, """curl -i -X DELETE localhost:8000/products/1 -H "Authorization: Bearer $BOSS\"""", "product_400", **t)
+        sh(v0, "curl -i localhost:8000/products/", "slash_307")
         sh(v0, "curl localhost:8000/openapi.json | uv run python -c \"import json, sys; print(list(json.load(sys.stdin)['paths']['/orders']['post']['responses']))\"", "docs_start")
         shop(v0, "shop_start")
         sh(v0, "docker stop my-pg")
-        sh(v0, "curl -i -w '\\n%{time_total}초\\n' localhost:8000/menus/1", "down_500")
+        sh(v0, "curl -i -w '\\n%{time_total}초\\n' localhost:8000/products/1", "down_500")
         db_up()
     with Server(v302) as s:
         sh(v302, "uv run cards.py")
         t = {"TOKEN": s.token("haneul")}
         sh(v302, """curl localhost:8000/orders -H "Authorization: Bearer $TOKEN\"""", "before_302", **t)
-        sh(v302, """curl -i -L localhost:8000/order -H "Authorization: Bearer $TOKEN" --json '{"menuId": 1}'""", "moved_302", **t)
-        sh(v302, """curl -i -L -X POST localhost:8000/order -H "Authorization: Bearer $TOKEN" --json '{"menuId": 1}'""", "moved_302_x", **t)
-        sh(v302, """curl -L -v localhost:8000/order -H "Authorization: Bearer $TOKEN" --json '{"menuId": 1}'""", "moved_302_v", **t)
+        sh(v302, """curl -i -L localhost:8000/order -H "Authorization: Bearer $TOKEN" --json '{"productId": 1}'""", "moved_302", **t)
+        sh(v302, """curl -i -L -X POST localhost:8000/order -H "Authorization: Bearer $TOKEN" --json '{"productId": 1}'""", "moved_302_x", **t)
+        sh(v302, """curl -L -v localhost:8000/order -H "Authorization: Bearer $TOKEN" --json '{"productId": 1}'""", "moved_302_v", **t)
         sh(v302, """curl localhost:8000/orders -H "Authorization: Bearer $TOKEN\"""", "after_302", **t)
         sh(v302, FETCH, "fetch_302", **t)
     with Server(v308) as s:
         t = {"TOKEN": s.token("haneul")}
-        sh(v308, """curl -i -L localhost:8000/order -H "Authorization: Bearer $TOKEN" --json '{"menuId": 1}'""", "moved_308", **t)
-        sh(v308, """curl -L -v localhost:8000/order -H "Authorization: Bearer $TOKEN" --json '{"menuId": 1}'""", "moved_308_v", **t)
+        sh(v308, """curl -i -L localhost:8000/order -H "Authorization: Bearer $TOKEN" --json '{"productId": 1}'""", "moved_308", **t)
+        sh(v308, """curl -L -v localhost:8000/order -H "Authorization: Bearer $TOKEN" --json '{"productId": 1}'""", "moved_308_v", **t)
         sh(v308, FETCH, "fetch_308", **t)
     with Server(v204) as s:
         sh(v204, "uv run cards.py")
@@ -165,7 +165,7 @@ def main():
         sh(v3, ORDER % 2, "sold_409", **t)
         sh(v3, ORDER % 2, "sold_409_again", **t)
         sh(v3, ORDER % 1, "order_201", **t)
-        sh(v3, """curl -i -X DELETE localhost:8000/menus/4 -H "Authorization: Bearer $TOKEN\"""", "guest_403", **t)
+        sh(v3, """curl -i -X DELETE localhost:8000/products/4 -H "Authorization: Bearer $TOKEN\"""", "customer_403", **t)
         sh(v3, """curl -i -X POST localhost:8000/reports -H "Authorization: Bearer $BOSS\"""", "report_202", **t)
         for n, name in ((3, "get_200"), (99, "get_404"), ("abc", "get_422")):
             sh(v3, f"""curl -i localhost:8000/orders/{n} -H "Authorization: Bearer $TOKEN\"""", name, **t)
@@ -175,7 +175,7 @@ def main():
         sh(v3, "curl localhost:8000/openapi.json | uv run python -c \"import json, sys; print(list(json.load(sys.stdin)['paths']['/orders']['post']['responses']))\"", "docs_409")
         shop(v3, "shop_project", True)
         sh(v3, "docker stop my-pg")
-        sh(v3, "curl -i -w '\\n%{time_total}초\\n' localhost:8000/menus/1", "down_503")
+        sh(v3, "curl -i -w '\\n%{time_total}초\\n' localhost:8000/products/1", "down_503")
         sh(v3, "curl -i -w '\\n%{time_total}초\\n' localhost:8000/health", "down_health")
         db_up()
     versions()

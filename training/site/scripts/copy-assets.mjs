@@ -56,12 +56,12 @@ function deck(srcDir, destDir, slides) {
   if (dir === "61-css-box-model") materials.push("tools/stages");
   if (["62-css-flex", "63-css-grid", "64-css-responsive", "65-css-finish"].includes(dir)) materials.push("tools/stages");
   if (["62-css-flex", "63-css-grid"].includes(dir)) materials.push("tools/samples");
-  if (dir === "130-http-rest") materials.push("cafe_server.py");
-  if (dir === "136-fastapi-postgres") materials.push("cafe.sql");
-  if (dir === "191-fastapi-auth") materials.push("cafe.sql", "test_auth.py");
-  if (dir === "204-fastapi-orm") materials.push("orm.sql", "menus.sql", "tables.py", "auth.py", "conftest.py", "test_auth.py", "try_orm.py", "env.py");
+  if (dir === "130-http-rest") materials.push("shop_server.py", "products.json");
+  if (dir === "136-fastapi-postgres") materials.push("shop.sql");
+  if (dir === "191-fastapi-auth") materials.push("shop.sql", "test_auth.py");
+  if (dir === "204-fastapi-orm") materials.push("orm.sql", "products.sql", "tables.py", "auth.py", "conftest.py", "test_auth.py", "try_orm.py", "env.py");
   if (dir === "205-fastapi-concurrency") materials.push("ask.py", "fee_server.py", "compare.py", "test_delivery.py", "test_report.py");
-  if (dir === "206-fastapi-realtime") materials.push("kitchen.html", "chat.html", "conftest.py", "test_kitchen.py", "test_chat.py");
+  if (dir === "206-fastapi-realtime") materials.push("packing.html", "chat.html", "conftest.py", "test_packing.py", "test_chat.py");
   if (dir === "207-fastapi-redis") materials.push("count.py", "race.py", "two_rooms.py", "conftest.py", "test_cache.py");
   if (dir === "208-fastapi-job-queue") materials.push("mail_server.py", "crash.py", "conftest.py", "test_jobs.py", "test_report.py");
   if (dir === "209-fastapi-deploy-ready") materials.push("load.py", "conftest.py", "test_delivery.py", "test_health.py");

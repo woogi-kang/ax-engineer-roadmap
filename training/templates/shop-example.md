@@ -30,6 +30,8 @@
 - 앱과 폴더는 `my-shop`, `next-shop`, `shop-api`, `shop-report`처럼 `shop`을 넣어요.
 - 상품은 `product`, `products`, `productId`(파이썬과 SQL은 `product_id`)예요. 주소는 `/products`, `/products/[id]`예요.
 - 이름과 가격만 담은 파이썬 딕셔너리는 `prices`, 주문은 `orders`, 장바구니는 `cart`, 수량은 `qty`예요.
+- FastAPI 과목이 이어서 만드는 앱은 `~/shop-api`이고, 데이터베이스는 `shop_demo`와 `shop_test`예요. 고객 계정은 `haneul`, 관리자 계정은 `boss`이고, 출고 담당자가 보는 화면은 `/packing`이에요.
+- 단계마다 완성한 앱 코드는 `131-fastapi-first/tools/shop-api-steps/s<폴더 번호>`에 있어요. 앱 코드를 고치면 뒤 단계도 함께 고치고 `demo.py`를 다시 실행해요.
 - 딕셔너리의 `items()`와 헷갈리니 상품 목록을 `items`라고 짓지 마세요.
 
 이미 공개한 강의의 폴더 이름, 슬라이드 파일 이름, 사이트 주소는 `cafe`가 들어 있어도 바꾸지 마세요. 수강생이 저장한 링크가 깨져요.

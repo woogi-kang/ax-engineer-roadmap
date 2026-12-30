@@ -1,14 +1,14 @@
 """Checks the lesson without a browser: every slide in deck.json exists, the README's 구성 table matches the deck's parts,
-the README's code is code demo.py ran or s205's, the handed-out files are the right ones, quiz and practice pages lie in their part,
+the README's code is code demo.py ran (whole or a part) or s205's, the handed-out files are the right ones, quiz and practice pages lie in their part,
 and nothing made on this machine (paths, ports, user name) is left in the results. With a project folder as argument (a student's
-~/cafe-api after the README) it also compares that project with s205.
-Usage: python3 tools/verify.py [~/cafe-api]"""
+~/shop-api after the README) it also compares that project with s205.
+Usage: python3 tools/verify.py [~/shop-api]"""
 import json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CH = os.path.dirname(HERE)
 ROOT = os.path.dirname(CH)
-S205 = os.path.join(ROOT, "131-fastapi-first", "tools", "cafe-api-steps", "s205")
+S205 = os.path.join(ROOT, "131-fastapi-first", "tools", "shop-api-steps", "s205")
 bad = []
 
 deck = json.load(open(os.path.join(CH, "slides", "deck.json")))
@@ -55,8 +55,8 @@ whole = {k: v for k, v in RES["code"].items() if isinstance(v, str)}
 names = [next((k for k, v in whole.items() if v == b), None) for b in blocks]
 lines = {l for f in os.listdir(S205) if f.endswith(".py") for l in read(f).split("\n")}
 for b, n in zip(blocks, names):
-    if n is None and any(l not in lines for l in b.split("\n")):
-        bad.append("README python block is neither a step nor lines of s205: " + b.split("\n")[0])
+    if n is None and not any(b in v for v in whole.values()) and any(l not in lines for l in b.split("\n")):
+        bad.append("README python block is neither a step, a part of a step nor lines of s205: " + b.split("\n")[0])
 for f in ("delivery.py", "sales.py", "report.py"):
     if "s205/" + f not in names:
         bad.append(f"README has no whole {f} of s205")
@@ -69,7 +69,7 @@ for f in ("fee_server.py", "ask.py", "compare.py"):
     if open(os.path.join(CH, f)).read() != whole[f]:
         bad.append(f"{f} is not the file demo.py ran")
 
-# a project made by following the README (python3 tools/verify.py ~/cafe-api): its files equal s205
+# a project made by following the README (python3 tools/verify.py ~/shop-api): its files equal s205
 if len(sys.argv) > 1:
     for f in sorted(os.listdir(S205)):
         if f in ("uv.lock", ".env.example") or f.startswith("__"):

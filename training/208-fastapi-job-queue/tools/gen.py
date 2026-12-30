@@ -9,7 +9,7 @@ Redis, tests, RQ and Celery, what is left. Then trouble and recap.
 Every terminal line and every number is real: tools/demo.py ran it and saved tools/out/res.json. A timed line is the median of three
 runs. Ports and paths are the student's.
 
-Colors follow 13강's gen.py. Roles here: requests blue, the cafe server green, Redis (the line) brown, the worker magenta, the mail
+Colors follow 13강's gen.py. Roles here: requests blue, the shop server green, Redis (the line) brown, the worker magenta, the mail
 company orange.
 Usage: python3 tools/gen.py slides
 """
@@ -41,9 +41,9 @@ V = RES["versions"]
 PK = V["packages"]
 WAITC, QUEUE, CALC = CLI, "#9AA3B2", MAG
 RDS, WK, MAIL = DB, MAG, OR   # the line in Redis, the worker, the mail company
-REALN = f" 출력은 uv 0.14.0, Python 3.15.3, FastAPI {PK['fastapi']}, redis-py {PK['redis']}, Redis {V['redis']}으로 Linux에서 실제로 돌린 결과예요. 경로는 /Users/haneul로 바꿔 적었어요."
+REALN = f" 출력은 uv 0.14.0, Python 3.15.3, FastAPI {PK['fastapi']}, redis-py {PK['redis']}, Redis {V['redis']}로 Linux에서 실행한 결과예요. 경로는 /Users/haneul로 바꿔 적었어요."
 TIMEN = " 시간은 세 번 재서 가운데 값을 적었어요. 컴퓨터마다 조금씩 달라요."
-TESTN = f" 출력은 pytest {PK['pytest']}로 실제로 돌린 결과예요."
+TESTN = f" 출력은 pytest {PK['pytest']}로 실행한 결과예요."
 
 exec(open(os.path.join(HERE, "base.py")).read())
 PYRE = re.compile(PYRE.pattern.replace(r"|\d+|", r"|\d[\d_]*|"))   # 20_000_000 is one number
@@ -121,7 +121,7 @@ def wrap(rows, w, fs):
     return out
 
 
-PSQLROW = re.compile(r"\s*\d+ \|")   # psql rows, padded for two-cell Hangul
+PSQLROW = re.compile(r"\s*\d+ \||    text = f")   # psql rows, padded for two-cell Hangul
 
 
 class Term:
@@ -202,7 +202,7 @@ class Term:
                 + f'<div style="padding:16px 24px 0 24px;display:flex;flex-direction:column">' + "".join(rows) + '</div></div>')
 
 
-def T(x, y, w, rows, fs=24, title="터미널 · 손님", attrs="", tid=None, min_fs=18, soft=True):
+def T(x, y, w, rows, fs=24, title="터미널 · 고객", attrs="", tid=None, min_fs=18, soft=True):
     """A terminal: the font shrinks to min_fs, then long lines soft-wrap."""
     while fs > min_fs and max(tw(("$ " if k == "cmd" else "") + t, fs) for k, t in rows) > w - 52:
         fs -= 1
@@ -340,7 +340,7 @@ def fn_range(code, head):
 
 def PYED(left, top, w, code, a, b, fs=28, tid=None, attrs="", lines=None, min_fs=18, fname="orders.py", lh=1.5, lang="PY"):
     ls = lines if lines is not None else lines_of(code, a, b)
-    return Ed(left, top, w, ls, fname, fs, a, tid, attrs, folder="cafe-api", lang=lang, min_fs=min_fs, lh=lh)
+    return Ed(left, top, w, ls, fname, fs, a, tid, attrs, folder="shop-api", lang=lang, min_fs=min_fs, lh=lh)
 
 
 def S(c, t):

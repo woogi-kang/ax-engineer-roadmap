@@ -1,6 +1,6 @@
 # FastAPI 11강 · 파일 나누기와 설정
 
-> 9강까지 만든 `~/cafe-api`는 모델, 데이터베이스 연결, 메뉴와 주문, 비밀번호가 `main.py` 한 파일에 있어요. 이번 강의는 서버를 켜 둔 채로 이 파일을 여섯 개로 나누고, 비밀번호를 `.env`로 옮겨요. 한 파일을 옮길 때마다 같은 curl 세 줄을 보내서 손님이 받는 답이 그대로인지 확인해요. 10강의 `~/retry-lab`은 쓰지 않아요.
+> 9강까지 쓴 `~/shop-api`의 `main.py` 126줄을 여섯 파일로 나누고, 코드에 적힌 데이터베이스 비밀번호를 `.env`로 옮겨요. 서버를 실행해 둔 채 한 파일씩 옮기고, 그때마다 같은 curl 세 줄을 보내 응답이 바뀌지 않았는지 확인해요. 마지막에는 화면 개발자가 볼 `/docs`에 설명과 본문 예시, 404 응답을 적어요.
 
 <!-- curriculum:top -->
 
@@ -12,39 +12,46 @@
 
 ## 학습 목표
 
-- 함수를 그대로 옮기면 왜 `NameError`와 circular import로 막히는지 설명해요.
-- 모델, 연결, 메뉴, 주문을 어느 파일에 둘지 정하고, 불러오는 방향이 한쪽으로만 가게 해요.
-- `APIRouter`로 경로 함수를 옮기고 `include_router`로 `app`에 붙여요.
-- 옮길 때마다 같은 curl을 보내 주소와 답이 그대로인지 확인해요.
-- `BaseSettings`로 `.env`를 읽고, 빠진 값이 있으면 서버가 켜질 때 알아요.
-- `.env`는 Git에서 빼고 `.env.example`에 이름만 남겨요.
-- `/docs`에 설명, 예시, 오류 응답을 적어 화면을 만드는 사람이 문서만 보고 쓰게 해요.
+- 함수를 다른 파일로 그대로 옮겼을 때 `NameError`와 circular import 오류가 나는 이유를 설명해요.
+- 모델, 데이터베이스 연결, 상품, 주문을 어느 파일에 둘지 정하고, 두 파일이 서로를 불러오지 않게 `import`해요.
+- 경로 함수를 `APIRouter`로 옮겨 `app`에 연결하고, 옮길 때마다 같은 curl로 주소와 응답이 그대로인지 확인해요.
+- `BaseSettings`로 `.env`를 읽고, `.env` 대신 `.env.example`을 Git에 올려요.
+- `/docs`에 설명, 예시, 오류 응답을 적어서 화면 개발자가 코드를 열지 않고도 API를 쓰게 해요.
 
 ## 시작하기 전에
 
-- [FastAPI 9강](../137-fastapi-frontend)을 마친 `~/cafe-api`에서 이어서 해요. `main.py`에 `CORSMiddleware`와 `get_conn`이 있으면 돼요.
-- `my-pg` 컨테이너와 `shop_demo` 데이터베이스([FastAPI 8강](../136-fastapi-postgres)), 파일을 나누고 `import`하기([파이썬 프로그래밍 17강](../28-python-modules)), 환경 변수와 `.env`([18강](../175-python-cli))를 배운 것으로 써요.
-- 터미널은 둘을 써요. 서버(`uv run fastapi dev`)와 손님(curl)이에요. Windows는 Git Bash에서 쳐요.
+- [FastAPI 9강](../137-fastapi-frontend)을 마친 `~/shop-api`에서 이어서 해요. `main.py`에 `CORSMiddleware`와 `get_conn`이 있어야 해요. [8강](../136-fastapi-postgres)에서 쓴 `my-pg` 컨테이너와 `shop_demo` 데이터베이스도 필요해요. 10강의 `~/retry-lab`은 쓰지 않아요.
+- 파일을 나누고 `import`하는 방법([파이썬 프로그래밍 17강](../28-python-modules)), 환경 변수와 `.env`([파이썬 프로그래밍 18강](../175-python-cli))를 알고 있어야 해요. 터미널은 두 개를 열어, 하나에서는 `uv run fastapi dev`로 서버를 실행하고 다른 하나에서는 curl로 요청을 보내요. Windows에서는 Git Bash를 써요.
 
 ## 구성
 
 | 파트 | 쪽 | 내용 |
 | --- | --- | --- |
 | 들어가기 | 1~2 | 표지, 오늘의 순서 |
-| 1 · 왜 파일을 나누나요 | 3~5 | 한 파일에 섞인 다섯 가지 일, 그대로 옮긴 함수의 `NameError`, 서로 기다리는 circular import |
-| 2 · 큰 그림 | 6~7 | 여섯 파일과 불러오는 방향, 단계마다 보낼 curl 세 줄 |
-| 3 · 모델과 연결 옮기기 | 8~10 | `models.py`, 저장하는 순서, `db.py` |
-| 4 · 라우터로 함수 옮기기 | 11~17 | `APIRouter`와 `include_router`, `prefix`, 빈 글자 경로, `menus.py`, `orders.py`, `/docs`의 묶음 |
-| 5 · 비밀번호를 .env로 | 18~25 | 컴퓨터마다 다른 값, `uv add pydantic-settings`, `BaseSettings`, `.env`, 켤 때 나는 오류, 환경 변수가 먼저, `.gitignore`와 `.env.example` |
-| 6 · 자주 나는 오류 | 26~29 | 빼먹은 `include_router`, 두 번 적은 `/menus`, 틀린 이름, 다른 폴더 |
-| 7 · 실제 상황 | 30~36 | 팀원이 받은 레포, 화면 주소 바꾸기, 기록에 남은 비밀번호, 비밀번호 바꾸기, `/docs`에 적는 설명과 예시와 404 |
-| 정리 | 37~38 | 막힐 때 보는 표, 고칠 일과 여는 파일 |
+| 1 · 파일을 나누는 이유 | 3~5 | `main.py`에 섞인 다섯 가지 기능, 함수를 그대로 옮겼을 때의 `NameError`, circular import 오류 |
+| 2 · 나눌 구조와 확인 방법 | 6~7 | 여섯 파일과 `import` 방향, 파일을 옮길 때마다 보낼 curl 세 줄 |
+| 3 · 모델과 연결 옮기기 | 8~10 | `models.py`, 파일을 저장하는 순서, `db.py` |
+| 4 · 라우터로 함수 옮기기 | 11~17 | `APIRouter`와 `include_router`, `prefix`, 빈 문자열 경로, `products.py`, `orders.py`, `/docs`의 묶음 |
+| 5 · 비밀번호를 .env로 옮기기 | 18~25 | 컴퓨터마다 다른 값, `uv add pydantic-settings`, `BaseSettings`, `.env`, 빠진 설정의 오류, 환경 변수의 우선순위, `.gitignore`와 `.env.example` |
+| 6 · 자주 나는 오류 | 26~29 | 빠뜨린 `include_router`, 두 번 적은 `/products`, `.env`에 잘못 적은 이름, 다른 폴더에서 켠 서버 |
+| 7 · 실제 상황 | 30~36 | 레포를 받은 팀원, 바뀐 화면 주소, Git 기록에 남은 비밀번호, 비밀번호 바꾸기, `/docs`에 적는 설명과 예시와 404 |
+| 정리 | 37~38 | 오류 해결 표, 고칠 내용과 여는 파일 |
 
 ## 핵심 개념
 
+### 실무 상황 (3, 18쪽)
+
+주문 수량 한도를 10개에서 5개로 줄이려고 `main.py`를 열었어요. 한도는 42번째 줄의 모델에 있고, 함께 확인할 주문 함수는 115번째 줄에 있어요. 73줄 떨어진 두 코드 사이에는 이번 수정과 관계없는 상품 함수 다섯 개가 있었어요. 마침 다른 개발자도 같은 파일에서 상품 검색을 고치고 있어서, 두 사람의 수정이 Git에서 충돌하기 쉬웠어요.
+
+커밋하기 전에 파일을 다시 읽다가 7번째 줄에 적힌 `password=cafe1234`도 발견했어요. 그대로 GitHub에 올렸다면 레포를 볼 수 있는 사람 모두에게 데이터베이스 비밀번호가 알려졌을 거예요.
+
+### 배우는 내용 (6쪽)
+
+`main.py`의 코드를 하는 일에 따라 다섯 파일로 옮겨요. `main.py`에는 앱을 만들고 다른 파일을 연결하는 코드만 남아요. 동작은 그대로 두고 코드의 구조만 바꾸는 작업을 리팩터링이라고 해요.
+
 ```mermaid
 flowchart TB
-    M["main.py"]:::hot --> N["menus.py"] --> D["models.py"]
+    M["main.py"]:::hot --> N["products.py"] --> D["models.py"]
     M --> O["orders.py"] --> D
     N --> B["db.py"]
     O --> B
@@ -52,74 +59,98 @@ flowchart TB
     M --> S
 ```
 
-화살표는 "불러와요(import)"예요. 메뉴와 주문 파일은 둘 다 `models.py`와 `db.py`를 불러와요. 거꾸로 돌아오는 화살표는 없어요.
+실선 화살표는 `import` 방향이고, 점선 화살표는 `settings.py`가 읽는 파일을 가리켜요. 상품과 주문 파일은 둘 다 `models.py`와 `db.py`를 불러와요. 다른 파일에서 `main.py`로 돌아오는 화살표는 없어요.
 
-### 함수를 그대로 옮기면 왜 막히나요? (3~5쪽)
+### 필요한 이유 (3, 18, 23쪽)
 
-메뉴 함수 위에는 `@app.get`이 있고, `app`은 `main.py`에 있어요. 함수만 `menus.py`로 옮기면 `app`이 없어서 `NameError`예요. 그럼 `menus.py`에서 `from main import app`을 하면 될 것 같은데, 이번에는 `ImportError`예요. 파이썬은 파일을 위에서부터 실행해요. `main.py`는 `import menus`에서 멈춰 `menus.py`를 읽으러 가고, `menus.py`는 아직 만들지 않은 `app`을 `main.py`에서 찾아요. 두 파일이 서로 기다리는 이 모양이 circular import예요.
+| | 나누기 전 | 나눈 뒤 |
+| --- | --- | --- |
+| `main.py` | 126줄 | 23줄 |
+| 주문 수량 한도를 고칠 때 | `main.py`의 42번째 줄과 115번째 줄 | `models.py`와 `orders.py` |
+| 데이터베이스 비밀번호가 있는 곳 | 코드. Git에 함께 올라가요 | `.env`. Git에서 제외해요 |
+| 데이터베이스 설정이 잘못됐을 때 | `DSN`이 틀려도 서버가 켜지고, 요청이 와야 500이 나요 | `DSN`이 빠지면 서버가 켜지지 않아요. 비밀번호가 틀렸다면 전처럼 요청이 와야 500이 나요 |
 
-### APIRouter는 무엇을 바꾸나요? (11~16쪽)
+### 함수를 그대로 옮겼을 때의 오류 (4~5쪽)
 
-`APIRouter`는 경로를 모아 두는 상자예요. `app`이 없어도 만들 수 있어서 `menus.py`가 `main.py`를 몰라도 돼요. 붙이는 일은 `main.py`가 `app.include_router(menus.router)`로 해요.
+상품 함수를 `products.py`로 옮기면 저장하자마자 `NameError: name 'app' is not defined`가 나요. 함수 위의 `@app.get`에 `app`이 필요한데, `app`은 `main.py`에 있기 때문이에요.
 
-`prefix="/menus"`는 상자에 담긴 모든 경로 앞에 붙어요. 함수 위에는 뒷부분만 적어요. `@router.get("/{menu_id}")`의 실제 주소는 9강과 같은 `/menus/{menu_id}`이고, `@router.get("")`은 `/menus`예요.
+`products.py`에서 `app`을 불러와도 해결되지 않고 `ImportError`로 바뀌어요. 파이썬은 파일을 위에서부터 실행해요. `main.py`를 실행하다가 `import products`를 만나면 `products.py`로 넘어가고, `products.py`는 다시 `main.py`에서 `app`을 찾아요. 그런데 `main.py`는 아직 `import` 줄까지만 실행돼서 `app`이 없어요. 두 파일이 이렇게 서로를 불러오는 것을 circular import라고 해요.
 
-`""`가 어색하다고 `"/"`를 적으면 주소가 `/menus/`로 바뀌고, `/menus`에는 307이 와요(13쪽).
+### 한 파일씩 옮기고 확인하기 (7~10쪽)
 
-### 왜 한 단계마다 curl을 보내나요? (7~10쪽)
+`include_router`를 빠뜨리거나 `/products`를 두 번 적어도 서버는 오류 없이 켜져요. 요청을 보내 404를 받고 나서야 잘못을 알게 돼요. 여섯 파일을 한꺼번에 나눈 뒤 확인하면 어디에서 틀렸는지 찾기 어려워서, 한 파일을 옮길 때마다 같은 요청을 보내요.
 
-`include_router`를 빼먹거나 `/menus`를 두 번 적어도 서버는 오류 없이 켜져요. 요청을 보내야 404가 보여요. 여섯 파일을 한꺼번에 나누고 확인하면 어디서 틀렸는지 찾기 어려우니, 하나 옮기고 하나 확인해요. 하는 일은 그대로 두고 코드의 자리와 모양만 바꾸는 일을 리팩터링이라고 해요.
+상품 목록, 없는 9번 상품, 품절된 볼펜 주문을 요청하면 각각 200, 404, 400이 와요. 세 요청은 상품 함수와 주문 함수, 데이터베이스 연결을 모두 거치면서도 테이블을 바꾸지 않아서, 몇 번을 보내도 응답이 같아요. 그래서 파일을 옮긴 뒤의 응답이 옮기기 전과 글자까지 같은지 비교해요.
 
-### 설정은 왜 코드 밖에 두나요? (18~25쪽)
+옮기는 순서는 `models.py`, `db.py`, `products.py`, `orders.py`, `settings.py`예요. 상품과 주문 파일에서 불러올 두 파일부터 만들고, 비밀번호를 옮기는 `settings.py`는 파일을 다 나눈 뒤에 만들어요. 단계마다 새 파일을 먼저 저장하고 `main.py`를 나중에 저장해요. `main.py`부터 저장하면 `ModuleNotFoundError`로 서버가 멈추지만, 빠진 파일을 저장하면 자동으로 다시 시작돼요.
 
-경로 함수와 SQL은 어느 컴퓨터에서나 같아야 하지만, 데이터베이스 주소와 비밀번호는 컴퓨터마다 달라요. `BaseSettings`는 칸 이름과 타입을 보고 환경 변수, `.env`, 기본값 순서로 값을 찾아요. 기본값이 없는 `dsn`을 못 찾으면 서버가 켜지지 않아요. 값이 있는지와 타입만 보니, 비밀번호가 맞는지는 첫 요청에서 알아요.
+### APIRouter로 경로 나누기 (11~16쪽)
 
-`.env`로 옮겨도 이미 커밋한 `main.py`에는 비밀번호가 남아서 `git show`로 볼 수 있어요. 올린 적이 있는 비밀번호는 바꿔요(32~33쪽).
+`APIRouter`는 경로 함수를 모아 두는 객체예요. `app` 없이도 만들 수 있어서 `products.py`가 `main.py`를 불러오지 않아도 돼요. 쓰는 방법은 `app`과 같고, `main.py`에서 `app.include_router(products.router)`를 실행하면 모아 둔 경로가 `app`에 추가돼요.
 
-### /docs에 손으로 적을 것은 무엇인가요? (34~36쪽)
+`prefix="/products"`는 이 라우터의 모든 경로 앞에 붙어서, 함수 위에는 그 뒤에 올 부분만 적어요. 9강과 주소가 같으려면 상품 목록의 경로에 빈 문자열을 적어야 해요. `@router.get("")`은 `/products`, `@router.get("/{product_id}")`는 `/products/{product_id}`가 돼요. 빈 문자열 대신 `"/"`를 적으면 주소가 `/products/`로 바뀌고, `/products`로 보낸 요청에는 상품 대신 307이 와요. 브라우저는 307을 받으면 새 주소로 다시 요청하지만 curl은 그러지 않아요(13쪽).
 
-`/docs`는 함수 이름과 타입을 읽어 저절로 만들어져요. 타입만 보고는 알 수 없는 세 가지는 손으로 적어요. 이 주소가 하는 일, 우리 메뉴로 채운 본문 예시, 함수 안에서 `raise`로 보내는 404예요. 각각 `summary`와 `description`, `examples`, `responses`에 적어요.
+### 설정을 코드 밖에 두기 (18~25, 31~33쪽)
 
-셋 다 문서에만 쓰여요. `examples`에 `바닐라라떼`를 적어도 `name`을 빼고 보내면 422가 와요. `responses`에 404를 적어도 404를 보내는 것은 `raise HTTPException`이에요. `if menu is None:`과 `raise` 두 줄을 지우면 문서에는 404가 남는데 손님은 500을 받아요. 그러니 함수를 고칠 때 이 줄도 같이 봐요.
+경로 함수와 SQL은 어느 컴퓨터에서나 같지만, 데이터베이스 주소와 비밀번호는 컴퓨터마다 달라요. 그래서 이런 값은 `.env`에 적고, `pydantic-settings` 패키지의 `BaseSettings`로 읽어요. `BaseSettings`를 상속한 클래스에 필드 이름과 타입을 적으면 환경 변수, `.env`, 기본값 순서로 값을 찾아요. 어디에도 `dsn`이 없으면 빠진 필드 이름이 오류로 나오고 서버가 켜지지 않아요. 값이 있는지, 타입이 맞는지만 검사하니 비밀번호가 맞는지는 데이터베이스에 연결하는 첫 요청에서 알게 돼요.
+
+`.env`로 옮기기 전에 커밋한 `main.py`에는 비밀번호가 그대로 남아 있어요. 레포를 받은 사람이 `git show`로 지난 커밋을 열면 보이니, GitHub에 올린 적이 있다면 데이터베이스의 비밀번호부터 바꿔요. 파이썬 코드는 그대로 두고 `.env`에 적은 비밀번호만 새 값으로 고치면 돼요.
+
+### /docs에 설명과 오류 응답 적기 (34~36쪽)
+
+FastAPI는 함수 이름과 타입을 읽어 `/docs`를 만들어요. 타입에 드러나지 않는 내용은 직접 적어요. 주소가 하는 일은 `summary`와 `description`에, 본문 예시는 `Field`의 `examples`에, 함수 안에서 `raise`로 보내는 404는 `responses`에 적어요. 세 가지 모두 문서에만 나오고 서버의 동작은 바꾸지 않아요. `examples`에 `젤펜세트`를 적어 둬도 `name`을 빼고 요청하면 422가 와요. 실제로 404를 보내는 것은 함수 안의 `raise HTTPException`이에요. `if product is None:`과 `raise`를 지우면 문서에는 404가 남아 있어도 실제로는 500이 와요. 함수를 고칠 때 `responses`도 함께 확인하세요.
+
+### 장단점
+
+| 방법 | 장점 | 단점 |
+| --- | --- | --- |
+| 기능별로 파일 나누기 | 상품과 주문을 서로 다른 파일에서 고쳐서 충돌이 줄어요 | 응답에 열 하나를 추가할 때도 `db.py`와 `models.py`를 모두 열어야 해요. 라우터 연결을 빠뜨리면 요청을 보내야 알게 돼요 |
+| `BaseSettings`와 `.env` | 컴퓨터마다 다른 값을 코드 수정 없이 바꾸고, 빠진 값은 서버를 켤 때 알게 돼요 | 레포를 받은 사람마다 `.env`를 만들어야 해요. `.env`를 고친 뒤에는 서버를 직접 다시 켜야 해요 |
+| `/docs`에 `responses` 적기 | 화면 개발자가 파이썬 코드를 열지 않고 오류 화면을 준비해요 | 함수와 따로 고쳐야 해서, 한쪽만 바꾸면 문서와 실제 응답이 달라져요 |
+
+### 선택 기준 (18, 24, 38쪽)
+
+- 경로 함수가 두세 개인 연습용 서버는 한 파일로도 충분해요. 두 사람이 함께 고치거나 관련된 코드를 찾느라 파일을 오르내리게 되면 기능별로 나눠요. 여섯 파일 정도면 한 폴더에 둬요. 라우터가 많아지면 FastAPI 공식 문서처럼 `app` 폴더 안에 `routers` 폴더를 따로 만드는 구조를 참고해요.
+- 데이터베이스 주소, 비밀번호, 허용할 화면의 출처처럼 컴퓨터마다 다르거나 공개하면 안 되는 값은 설정으로 빼요. 주문 수량 한도처럼 어디서나 같아야 하는 규칙은 코드에 둬요. 내 컴퓨터에서는 `.env`를 쓰고, 배포한 서버에서는 환경 변수로 값을 넣어요.
 
 ## 실습
 
-### 1. 기준 답 받아 두기
+### 1. 기준 응답 받아 두기
 
-서버를 켜기 전에 메뉴와 주문을 처음 상태로 돌려요. 8강에서 받은 `cafe.sql`을 다시 넣으면 그동안 등록한 메뉴와 주문은 지워져요.
+서버를 실행하기 전에 상품과 주문을 처음 상태로 되돌려요. 8강에서 받은 `shop.sql`을 다시 실행하면 그동안 등록한 상품과 주문은 지워져요.
 
 ```bash
-cd ~/cafe-api
+cd ~/shop-api
 docker start my-pg
-docker exec -i my-pg psql -U postgres -d shop_demo < cafe.sql
+docker exec -i my-pg psql -U postgres -d shop_demo < shop.sql
 uv run fastapi dev
 ```
 
-다른 터미널에서 세 줄을 보내고 답을 적어 둬요. 셋 다 표를 바꾸지 않아서 몇 번을 보내도 답이 같아요.
+다른 터미널에서 요청 세 개를 보내고 응답을 적어 둬요.
 
 ```bash
-curl localhost:8000/menus
-curl localhost:8000/menus/9
-curl -X POST localhost:8000/orders -H "Content-Type: application/json" -d '{"menuId": 2, "qty": 1}'
+curl localhost:8000/products
+curl localhost:8000/products/9
+curl -X POST localhost:8000/orders -H "Content-Type: application/json" -d '{"productId": 2, "qty": 1}'
 ```
 
 ```
-[{"id":1,"name":"아메리카노","price":4500,"soldOut":false},{"id":2,"name":"라떼","price":5000,"soldOut":true},{"id":3,"name":"모카","price":5500,"soldOut":false},{"id":4,"name":"녹차","price":4800,"soldOut":false}]
-{"detail":"9번 메뉴는 없어요"}
-{"detail":"라떼는 품절이에요"}
+[{"id":1,"name":"스프링노트","price":4500,"soldOut":false},{"id":2,"name":"볼펜","price":5000,"soldOut":true},{"id":3,"name":"필통","price":5500,"soldOut":false},{"id":4,"name":"가위","price":4800,"soldOut":false}]
+{"detail":"9번 상품은 없어요"}
+{"detail":"볼펜 상품은 품절이에요"}
 ```
 
-2단계부터 5단계까지는 서버를 끄지 않아요. **새 파일을 먼저 저장하고 `main.py`를 나중에** 저장해요. 단계가 끝날 때마다 이 세 줄을 다시 보내서 답이 같은지, 서버 터미널에 `200`, `404`, `400`이 찍히는지 봐요.
+실습 6까지 서버를 종료하지 마세요. **새 파일을 먼저 저장하고 `main.py`를 나중에** 저장해요. 실습 하나를 마칠 때마다 위의 세 줄을 다시 보내서 응답이 같은지, 서버 로그에 `200`, `404`, `400`이 남는지 확인해요.
 
 ### 2. models.py
 
-`models.py`를 만들고 이 줄을 맨 위에 적어요. 그 아래에 `main.py`의 클래스 네 개(`MenuIn`, `Menu`, `OrderIn`, `Order`)를 잘라서 그대로 붙여요. `models.py`를 저장한 다음 `main.py`로 가요.
+`models.py`를 만들고 맨 위에 아래 줄을 적어요. 그다음 `main.py`의 클래스 네 개(`ProductIn`, `Product`, `OrderIn`, `Order`)를 잘라서 그 아래에 붙여 넣고 저장해요.
 
 ```python
 from pydantic import BaseModel, Field
 ```
 
-`main.py`에는 클래스 네 개가 없어야 해요. `app = FastAPI()` 위를 이렇게 바꿔요. `DSN`과 열 이름 세 줄은 아직 그대로 둬요.
+`main.py`에서는 `app = FastAPI()` 위의 `import`를 아래처럼 바꿔요. `DSN`과 `PRODUCT_COLS`, `ORDER_COLS`는 아직 그대로 둬요.
 
 ```python
 import psycopg
@@ -127,10 +158,10 @@ from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from psycopg.rows import dict_row
 
-from models import Menu, MenuIn, Order, OrderIn
+from models import Product, ProductIn, Order, OrderIn
 ```
 
-### 3. db.py
+### 3. db.py 만들기
 
 ```python
 import psycopg
@@ -138,8 +169,8 @@ from psycopg.rows import dict_row
 
 DSN = "host=localhost port=5432 dbname=shop_demo user=postgres password=cafe1234"
 
-MENU_COLS = 'id, name, price, sold_out AS "soldOut"'
-ORDER_COLS = 'id, menu_id AS "menuId", qty, status'
+PRODUCT_COLS = 'id, name, price, sold_out AS "soldOut"'
+ORDER_COLS = 'id, product_id AS "productId", qty, status'
 
 
 def get_conn():
@@ -147,68 +178,66 @@ def get_conn():
         yield conn
 ```
 
-`main.py`에서 `DSN`, `MENU_COLS`, `ORDER_COLS`, `get_conn`을 지우고 맨 위를 이렇게 바꿔요.
+`main.py`에서 `DSN`, `PRODUCT_COLS`, `ORDER_COLS`, `get_conn`을 지우고 맨 위를 아래처럼 바꿔요.
 
 ```python
 import psycopg
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
-from db import MENU_COLS, ORDER_COLS, get_conn
-from models import Menu, MenuIn, Order, OrderIn
+from db import PRODUCT_COLS, ORDER_COLS, get_conn
+from models import Product, ProductIn, Order, OrderIn
 ```
 
-### 4. menus.py
+### 4. products.py
 
-`menus.py`를 만들고 맨 위에 이 일곱 줄을 적어요. 그 아래에 `main.py`의 메뉴 함수 다섯 개를 잘라 붙여요.
+`products.py`를 만들고 맨 위에 아래 코드를 적어요. 그 아래에 `main.py`의 상품 함수 다섯 개를 잘라서 붙여 넣어요.
 
 ```python
 import psycopg
 from fastapi import APIRouter, Depends, HTTPException
 
-from db import MENU_COLS, get_conn
-from models import Menu, MenuIn
+from db import PRODUCT_COLS, get_conn
+from models import Product, ProductIn
 
-router = APIRouter(prefix="/menus", tags=["메뉴"])
+router = APIRouter(prefix="/products", tags=["상품"])
 ```
 
-함수 위의 다섯 줄만 고쳐요. 함수 본문은 그대로예요.
+함수 위의 `@app` 다섯 줄을 표처럼 고쳐요. 함수 본문은 그대로 둬요.
 
 | 고치기 전 | 고친 뒤 |
 | --- | --- |
-| `@app.get("/menus")` | `@router.get("")` |
-| `@app.get("/menus/{menu_id}")` | `@router.get("/{menu_id}")` |
-| `@app.post("/menus", status_code=201)` | `@router.post("", status_code=201)` |
-| `@app.put("/menus/{menu_id}")` | `@router.put("/{menu_id}")` |
-| `@app.delete("/menus/{menu_id}", status_code=204)` | `@router.delete("/{menu_id}", status_code=204)` |
+| `@app.get("/products")` | `@router.get("")` |
+| `@app.get("/products/{product_id}")` | `@router.get("/{product_id}")` |
+| `@app.post("/products", status_code=201)` | `@router.post("", status_code=201)` |
+| `@app.put("/products/{product_id}")` | `@router.put("/{product_id}")` |
+| `@app.delete("/products/{product_id}", status_code=204)` | `@router.delete("/{product_id}", status_code=204)` |
 
-`main.py`에서 메뉴 함수 다섯 개를 지우고 맨 위를 바꿔요.
+`main.py`에서는 상품 함수 다섯 개를 지우고 맨 위를 바꿔요.
 
 ```python
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
-import menus
-from db import MENU_COLS, ORDER_COLS, get_conn
+import products
+from db import PRODUCT_COLS, ORDER_COLS, get_conn
 from models import Order, OrderIn
 ```
 
-`app.add_middleware(…)` 바로 아래에는 이 줄을 더해요.
+`app.add_middleware(…)` 바로 아래에 이 줄을 추가해요. 주문 함수가 아직 `main.py`에 있어도 세 요청의 응답은 그대로예요.
 
 ```python
-app.include_router(menus.router)
+app.include_router(products.router)
 ```
-
-주문 함수가 아직 `main.py`에 있어도 세 줄의 답은 그대로예요.
 
 ### 5. orders.py
 
-`orders.py`의 맨 위예요. 그 아래에 주문 함수 두 개를 잘라 붙여요.
+`orders.py`를 만들고 맨 위에 아래 코드를 적은 다음, 주문 함수 두 개를 잘라서 붙여 넣어요.
 
 ```python
 from fastapi import APIRouter, Depends, HTTPException
 
-from db import MENU_COLS, ORDER_COLS, get_conn
+from db import PRODUCT_COLS, ORDER_COLS, get_conn
 from models import Order, OrderIn
 
 router = APIRouter(prefix="/orders", tags=["주문"])
@@ -219,13 +248,13 @@ router = APIRouter(prefix="/orders", tags=["주문"])
 | `@app.get("/orders")` | `@router.get("")` |
 | `@app.post("/orders", status_code=201)` | `@router.post("", status_code=201)` |
 
-이제 `main.py`는 이것만 남아요.
+`main.py`에는 아래 코드만 남겨요.
 
 ```python
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-import menus
+import products
 import orders
 
 app = FastAPI()
@@ -237,24 +266,20 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-app.include_router(menus.router)
+app.include_router(products.router)
 app.include_router(orders.router)
 
 
 @app.get("/")
 def home():
-    return {"message": "우리 카페 API예요"}
+    return {"message": "우리 문구 API예요"}
 ```
 
 ### 6. settings.py와 .env
 
-```bash
-uv add pydantic-settings
-```
+`~/shop-api`에서 `uv add pydantic-settings`를 실행해요. `fastapi[standard]`를 설치할 때 이 패키지도 함께 설치돼서, 새로 설치했다는 `+` 줄은 나오지 않아요. 그래도 우리 코드에서 직접 `import`하는 패키지는 `pyproject.toml`에 적어 둬야, 나중에 `fastapi[standard]`에서 빠져도 계속 설치돼요.
 
-새로 받은 패키지가 없어서 `+`로 시작하는 줄이 안 나와요. `fastapi[standard]`에 이미 딸려 와 있었어요. 그래도 우리 코드가 직접 `import`하는 패키지라 `pyproject.toml`에 적어 둬요. 나중에 `fastapi[standard]`가 이 패키지를 빼도 우리 코드는 그대로 돌아요.
-
-VS Code에서 `.env`를 만들어요. `cafe1234`는 연습용 컨테이너의 비밀번호예요. 실제로 쓰는 데이터베이스에는 화면에 나온 값을 쓰지 않아요.
+VS Code에서 `.env`를 만들어요. `cafe1234`는 연습용 컨테이너의 비밀번호예요. 실제로 운영하는 데이터베이스에는 이 값을 쓰지 마세요.
 
 ```dotenv
 DSN="host=localhost port=5432 dbname=shop_demo user=postgres password=cafe1234"
@@ -277,118 +302,91 @@ class Settings(BaseSettings):
 settings = Settings()
 ```
 
-`db.py`와 `main.py`는 값을 적는 대신 `settings`에서 꺼내 써요. 두 파일 모두 다른 `import` 아래에 `from settings import settings`를 더하고, `db.py`의 `DSN = …` 줄은 지워요.
+`db.py`와 `main.py`에 적었던 값을 `settings`에서 읽도록 바꿔요. 두 파일 모두 다른 `import` 아래에 `from settings import settings`를 추가하고, `db.py`의 `DSN = …` 줄은 지워요. 저장한 다음 세 요청을 다시 보내 실습 1의 응답과 같은지 확인해요.
 
 | 파일 | 고치기 전 | 고친 뒤 |
 | --- | --- | --- |
 | `db.py` | `psycopg.connect(DSN, row_factory=dict_row)` | `psycopg.connect(settings.dsn, row_factory=dict_row)` |
 | `main.py` | `allow_origins=["http://localhost:5173"],` | `allow_origins=[settings.allow_origin],` |
 
-세 줄을 다시 보내 1단계의 답과 같으면 다 옮긴 거예요.
-
 ### 7. .gitignore와 .env.example
 
-`uv init`이 만든 `.gitignore`에는 `.env`가 없어요. VS Code로 `.gitignore`를 열어 맨 아래에 `.env` 한 줄을 더해요. 그다음 `.env.example`을 만들어요.
+`uv init`이 만든 `.gitignore`에는 `.env`가 없어요. `.gitignore`를 열어 맨 아래에 `.env` 한 줄을 추가하고, `.env.example`을 만들어요.
 
 ```dotenv
 DSN="host=localhost port=5432 dbname=shop_demo user=postgres password=여기에_비밀번호"
 ALLOW_ORIGIN=http://localhost:5173
 ```
 
-`git status --short`를 치면 목록에 `.env.example`은 있고 `.env`는 없어야 해요. 이미 커밋한 적이 있는 `.env`라면 `git rm --cached .env`로 빼고, 적혀 있던 비밀번호를 바꿔요.
+`git status --short`의 결과에 `.env.example`이 있고 `.env`가 없으면 돼요. `.env`를 이미 커밋했다면 `git rm --cached .env`로 Git에서 빼고, 데이터베이스의 비밀번호도 바꿔요.
 
 ### 8. /docs 다듬기
 
-`localhost:8000/docs`에서 `GET /menus/{menu_id}`를 펼쳐요. 제목은 `Read Menu`이고 응답은 200과 422뿐이에요. 9번을 물으면 404가 오는데 문서에는 없어요. `models.py`부터 고쳐요. `MenuIn`의 두 줄을 바꾸고, 클래스 하나를 맨 아래에 더해요.
+`localhost:8000/docs`에서 `GET /products/{product_id}`를 펼치면 제목은 `Read Product`이고 응답은 200과 422뿐이에요. 9번 상품을 요청하면 404가 오지만 문서에는 나와 있지 않아요. 먼저 `models.py`에서 `ProductIn`의 두 줄을 바꾸고, 맨 아래에 클래스 하나를 추가해요.
 
 ```python
-    name: str = Field(examples=["바닐라라떼"])
+    name: str = Field(examples=["젤펜세트"])
     price: int = Field(gt=0, examples=[5500])
 ```
 
 ```python
 class ErrorBody(BaseModel):
-    detail: str = Field(examples=["9번 메뉴는 없어요"])
+    detail: str = Field(examples=["9번 상품은 없어요"])
 ```
 
-`menus.py`에서는 `from models` 줄에 `ErrorBody`를 더하고(`from models import ErrorBody, Menu, MenuIn`), `@router.get("/{menu_id}")` 한 줄을 이렇게 늘려요.
+`products.py`에서는 `from models` 줄에 `ErrorBody`를 추가하고(`from models import ErrorBody, Product, ProductIn`), `@router.get("/{product_id}")` 한 줄을 아래처럼 바꿔요.
 
 ```python
 @router.get(
-    "/{menu_id}",
-    summary="메뉴 하나 보기",
-    description="목록에서 받은 id를 주소에 넣어요. 품절인 메뉴도 보여 줘요.",
-    responses={404: {"model": ErrorBody, "description": "그 번호의 메뉴가 없어요"}},
+    "/{product_id}",
+    summary="상품 하나 보기",
+    description="목록에서 받은 id를 주소에 넣어요. 품절인 상품도 보여 줘요.",
+    responses={404: {"model": ErrorBody, "description": "그 번호의 상품이 없어요"}},
 )
 ```
 
-`/docs`를 새로고침하면 제목과 설명, 404가 보이고, `POST /menus`의 예시가 `바닐라라떼`와 `5500`으로 바뀌어요. 세 줄을 다시 보내면 답은 1단계 그대로예요. `POST /menus`에서 Execute까지 누르면 메뉴가 하나 늘어나니, 견주기 전에는 누르지 않아요. 이 줄들은 남겨 둬도 돼요. 다음 강의 화면에는 없어서 줄 번호만 조금 달라요.
+`/docs`를 새로고침하면 제목과 설명, 404가 나오고 `POST /products`의 예시는 `젤펜세트`와 `5500`으로 바뀌어요. 세 요청의 응답은 실습 1과 같아요. `POST /products`에서 Execute까지 누르면 상품이 하나 추가되니 응답을 비교하기 전에는 누르지 마세요. 추가한 코드는 지우지 않아도 돼요. 다음 강의 화면에는 이 코드가 없어서 줄 번호만 조금 달라요.
 
-### 변형: 빠진 설정으로 켜 보기
+### 변형: 설정 이름을 틀리게 적기
 
-`.env`의 `DSN`을 `DB_DSN`으로 바꾸고 저장해요. 서버가 바로 멈출지 먼저 예상해 보세요. 멈추지 않아요. `fastapi dev`는 파이썬 파일만 지켜보고, `.env`는 서버가 켜질 때 한 번 읽어요. `Ctrl+C`로 끄고 다시 켜면 `2 validation errors for Settings`로 끝나요. 빠진 이름 `dsn`의 `Field required`와 모르는 이름 `db_dsn`의 `Extra inputs are not permitted`가 같이 나와요. `input_value`에는 `.env`에 적은 값이 그대로 찍혀요. 이 화면을 질문 글에 붙일 때는 비밀번호를 지워요. 이름을 `DSN`으로 되돌리고 다시 켜요.
+`.env`의 `DSN`을 `DB_DSN`으로 바꿔 저장하고, 서버가 바로 멈출지 예상해 보세요. `fastapi dev`는 파이썬 파일의 변경만 감지하기 때문에 실행 중인 서버는 멈추지 않아요. `Ctrl+C`로 종료하고 다시 실행하면 `2 validation errors for Settings`가 나와요. `dsn`에는 `Field required`, `db_dsn`에는 `Extra inputs are not permitted`가 적혀 있어요. 오류의 `input_value`에는 `.env`에 적은 비밀번호까지 나오니, 이 화면을 질문 글에 올릴 때는 비밀번호를 지우세요. 확인이 끝나면 이름을 `DSN`으로 되돌리고 서버를 다시 실행해요.
 
 ## 명령어 요약
 
-| 명령 | 하는 일 |
+| 명령이나 코드 | 하는 일 |
 | --- | --- |
-| `router = APIRouter(prefix="/menus", tags=["메뉴"])` | 경로를 모아 둘 상자 만들기 |
-| `@router.get("")` | `prefix`와 똑같은 주소에 함수 붙이기 |
-| `app.include_router(menus.router)` | 상자에 모은 경로를 `app`에 붙이기 |
-| `uv add pydantic-settings` | 설정을 읽는 도구를 프로젝트에 적어 두기 |
-| `model_config = SettingsConfigDict(env_file=".env")` | 읽을 파일 정하기 |
-| `Field(gt=0, examples=[5500])` | `/docs`의 본문 예시 정하기 |
-| `responses={404: {"model": ErrorBody}}` | `raise`로 보내는 404를 `/docs`에 적기 |
-| `cp .env.example .env` | 받은 레포에서 `.env` 만들기 시작하기 |
-| `ALLOW_ORIGIN=http://localhost:3000 uv run fastapi dev` | 이번 한 번만 다른 값으로 켜기(Mac, Git Bash) |
+| `router = APIRouter(prefix="/products", tags=["상품"])` | 경로를 모을 라우터를 만들어요 |
+| `app.include_router(products.router)` | 라우터의 경로를 `app`에 추가해요 |
+| `uv add pydantic-settings` | 설정을 읽는 패키지를 `pyproject.toml`에 추가해요 |
+| `Field(gt=0, examples=[5500])` | `/docs`에 나올 본문 예시를 정해요 |
+| `responses={404: {"model": ErrorBody}}` | `raise`로 보내는 404를 `/docs`에 적어요 |
+| `ALLOW_ORIGIN=http://localhost:3000 uv run fastapi dev` | 이번에 실행하는 서버에만 다른 값을 넣어요(Mac, Git Bash) |
 
 ## 문제 해결
 
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
-| `NameError: name 'app' is not defined` | 옮긴 함수에 `@app`이 남았어요 | `@router`로 바꿔요 |
-| `ImportError: cannot import name 'MENU_COLS' from 'main'` (뒤에 `consider renaming` 또는 `circular import`) | `menus.py`가 `main.py`를 불러와요 | `main` 대신 `db`와 `models`에서 불러오고 `APIRouter`를 써요 |
-| `ModuleNotFoundError: No module named 'models'` | `main.py`를 먼저 저장했거나 파일 이름이 달라요 | `models.py`를 저장하면 서버가 다시 켜져요 |
-| 주문이 422이고 `"loc":["query","order"]`가 보여요 | `OrderIn`을 `import`하지 않았어요. 서버는 켜져요 | `from models import`에 이름을 더해요 |
-| 404 `{"detail":"Not Found"}` | `include_router`를 빼먹었거나 `/menus`를 두 번 적었어요 | `/docs`에서 붙은 주소를 보고 고쳐요 |
-| `307 Temporary Redirect` 또는 `405 Method Not Allowed` | 경로에 `""` 대신 `"/"`를 적었어요 | `@router.get("")`로 고쳐요 |
-| `ValidationError`와 `dsn` 아래 `Field required` | `.env`가 없거나, 다른 폴더에서 켰어요 | `cd ~/cafe-api`로 옮겨 켜고 `ls -a`로 `.env`를 확인해요 |
-| `Extra inputs are not permitted` | `.env`에 `settings.py`에 없는 이름이 있어요 | 칸 이름과 같게 고치거나 `settings.py`에 칸을 더해요 |
-| `NameError: name 'ErrorBody' is not defined` | `menus.py`의 `from models` 줄에 이름을 더하지 않았어요 | `from models import ErrorBody, Menu, MenuIn`으로 고쳐요 |
-| `.env`를 고쳤는데 값이 그대로예요 | 서버가 켜질 때 한 번만 읽어요 | `Ctrl+C`로 끄고 다시 켜요. 같은 이름의 환경 변수가 있으면 그 값이 이겨요 |
+| `NameError: name 'app' is not defined` | 옮긴 함수에 `@app`이 남아 있어요 | `@router`로 바꿔요 |
+| `ImportError: cannot import name 'PRODUCT_COLS' from 'main'` (뒤에 `consider renaming` 또는 `circular import`) | `products.py`가 `main.py`를 불러와요 | `main` 대신 `db`와 `models`에서 불러오고 `APIRouter`를 써요 |
+| `ModuleNotFoundError: No module named 'models'` | `main.py`를 먼저 저장했거나 파일 이름이 달라요 | `models.py`를 저장하면 서버가 다시 시작돼요 |
+| 주문이 422이고 `"loc":["query","order"]`가 보여요 | `OrderIn`을 `import`하지 않았어요. 서버는 켜져요 | `from models import`에 `OrderIn`을 추가해요 |
+| 404 `{"detail":"Not Found"}` | `include_router`를 빠뜨렸거나 `/products`를 두 번 적었어요 | `/docs`에서 실제 주소를 확인하고 고쳐요 |
+| `307 Temporary Redirect` 또는 `405 Method Not Allowed` | 경로에 `""` 대신 `"/"`를 적었어요 | `@router.get("")`으로 고쳐요 |
+| `ValidationError`와 `dsn` 아래 `Field required` | `.env`가 없거나 다른 폴더에서 서버를 켰어요 | `~/shop-api`에서 실행하고, `ls -a`로 `.env`가 있는지 확인해요 |
+| `Extra inputs are not permitted` | `.env`에 `settings.py`에 없는 이름이 있어요 | 필드 이름과 똑같이 고치거나 `settings.py`에 필드를 추가해요 |
+| `.env`를 고쳤는데 값이 그대로예요 | 서버를 켤 때 한 번만 읽어요 | `Ctrl+C`로 종료하고 다시 실행해요. 그래도 같으면 같은 이름의 환경 변수가 있는지 확인해요 |
 
 ## 강사용
 
 <details>
-<summary>파일 구조와 다시 만드는 법</summary>
+<summary>만드는 파일과 실행 환경</summary>
 
-```
-tools/demo.py      파일을 하나씩 나누며 서버, psql, git을 실제로 실행해 out/res.json에 모아요 (/docs 두 장은 docs.cjs가 Chromium으로 찍어요)
-tools/polish.py    34~36쪽의 코드를 실제로 켜서 out/polish.json에 모아요 (swagger.cjs로 Swagger UI의 글자를 읽어요)
-tools/gen.py       장 생성 (base.py, slides1.py, slides2.py를 읽어요)
-tools/replay.py    이 README의 코드만 옮겨 9강 끝 코드에서 11강 끝 코드까지 따라 해 봐요
-tools/verify.py    구성 표, README 코드, 덱 파일을 맞춰 봐요
-tools/practice.py  실행 결과로 practice.json(터미널 재생 칸)을 만들어요
-```
-
-```bash
-python3 tools/demo.py
-python3 tools/polish.py
-python3 tools/gen.py slides
-python3 tools/practice.py
-python3 tools/verify.py
-python3 tools/replay.py
-```
-
-그다음 화면 검사, 플레이어, PDF는 [강의 제작 절차](../COURSE-WORKFLOW.md)의 2절 명령을 그대로 써요.
-
-- 버전: FastAPI 0.168.3, fastapi-cli 0.0.34, Pydantic 2.14.4, pydantic-settings 2.16.4, Starlette 1.11.2, Uvicorn 0.58.0, psycopg 3.3.10, uv 0.14.0, Python 3.15.3, PostgreSQL 18.6, curl 8.7.1. 2026-12-23에 macOS에서 실행했어요. Windows Git Bash에서는 돌려 보지 못했어요.
-- 시작 코드는 131강 `tools/cafe-api-steps`의 `s137`, 끝 코드는 `s189`예요. 중간 코드는 `demo.py`가 두 코드에서 잘라 만들고, 단계마다 세 답과 `/openapi.json`의 주소가 처음과 같은지 확인해요.
-- 실제 포트는 8041과 55480, 컨테이너는 `fastapi-lab-189`였고 덱에는 8000, 5432, `my-pg`로 적었어요. `API_PORT`, `PG_PORT`, `PG_CONTAINER`, `UV`, `CAFE_REPO`로 바꿔요. `/docs`를 찍으려면 `NODE_PATH`에 playwright가 있어야 하고, `SKIP_DOCS=1`이면 건너뛰어요.
-- `demo.py`는 `menus`와 `orders` 표를 지우고 다시 만들어요. 33쪽 장면에서는 `postgres`의 비밀번호를 잠시 바꿨다가 `cafe1234`로 되돌려요. 수업용 데이터가 든 데이터베이스에서는 돌리지 않아요.
-- 34~36쪽은 2026-12-30에 Linux에서 실행했어요(PostgreSQL 18.7, 나머지 버전은 같아요). 공식 문서의 Path Operation Configuration, Declare Request Example Data, Additional Responses in OpenAPI를 확인했어요. `/docs`는 브라우저로 찍지 않고 실제 `openapi.json`을 Swagger UI 5.36.0에 넣어 나온 글자로 다시 그렸어요. `polish.py`에는 npm의 `swagger-ui-dist@5`와 `jsdom`이 `NODE_PATH`에 있어야 해요. 8단계의 줄은 `s189`에 넣지 않았어요. 넣은 채로 12강과 13강, 15~19강의 테스트를 돌려 모두 통과하는지 확인했어요. 14강은 복사본의 `menus.py`를 통째로 바꾸니 영향이 없어요.
-- 설명 그림(실행 결과가 아닌 것): 3쪽 줄 그림, 5쪽 순서, 6쪽 여섯 파일, 18쪽 표. 30쪽은 한 컴퓨터에서 레포를 따로 복제해 얻었어요.
-- 노트에 이름만 적은 것: 공식 문서의 `app/routers` 폴더, `lru_cache`로 설정 한 번만 만들기, psql의 `\password`, docstring으로 적는 긴 설명.
+- 다시 만들 때는 `python3 tools/demo.py`, `tools/polish.py`, `tools/gen.py slides`, `tools/practice.py`, `tools/verify.py`, `tools/replay.py` 순서로 실행해요. 화면 검사, 플레이어, PDF는 [강의 제작 절차](../COURSE-WORKFLOW.md)의 2절 명령으로 만들어요. `demo.py`는 파일을 하나씩 나누며 서버, psql, git을 실행해 `out/res.json`에, `polish.py`는 34~36쪽의 코드를 실행해 `out/polish.json`에 저장해요. `/docs` 사진 두 장은 `docs.cjs`가 Chromium으로 찍고, `swagger.cjs`는 Swagger UI의 글자를 읽어요. `gen.py`는 `base.py`, `slides1.py`, `slides2.py`를 읽어 슬라이드를 만들고, `practice.py`는 실행 결과로 `practice.json`을 만들어요. `verify.py`는 구성 표, README 코드, 슬라이드 파일을 대조하고, `replay.py`는 이 README의 코드만으로 9강 완성 코드를 11강 완성 코드까지 바꿔 봐요.
+- 버전: FastAPI 0.168.3, fastapi-cli 0.0.34, Pydantic 2.14.4, pydantic-settings 2.16.4, Starlette 1.11.2, Uvicorn 0.58.0, psycopg 3.3.10, uv 0.14.0, Python 3.15.3, PostgreSQL 18.6, curl 8.7.1. 2026-12-23에 macOS에서 실행했어요. Windows Git Bash에서는 실행해 보지 못했어요.
+- 시작 코드는 131강 `tools/shop-api-steps`의 `s137`, 완성 코드는 `s189`예요. 중간 코드는 `demo.py`가 두 코드에서 잘라 만들고, 파일을 옮길 때마다 세 요청의 응답과 `/openapi.json`의 주소가 처음과 같은지 확인해요.
+- 실제 포트는 8041과 55480, 컨테이너는 `fastapi-lab-189`였고 슬라이드에는 8000, 5432, `my-pg`로 적었어요. `API_PORT`, `PG_PORT`, `PG_CONTAINER`, `UV`, `SHOP_REPO`로 바꿔요. `/docs`를 찍으려면 `NODE_PATH`에 playwright가 있어야 하고, `SKIP_DOCS=1`이면 건너뛰어요. `demo.py`는 `products`와 `orders` 테이블을 지우고 다시 만들어요. 33쪽 장면에서는 `postgres`의 비밀번호를 잠시 바꿨다가 `cafe1234`로 되돌려요. 수업용 데이터가 있는 데이터베이스에서는 실행하지 마세요.
+- 34~36쪽은 2026-12-30에 Linux에서 실행했어요(PostgreSQL 18.7, 나머지 버전은 같아요). 공식 문서의 Path Operation Configuration, Declare Request Example Data, Additional Responses in OpenAPI를 확인했어요. `/docs`는 브라우저로 찍지 않고, 실제 `openapi.json`을 Swagger UI 5.36.0에 넣어 나온 글자로 다시 그렸어요. `polish.py`에는 npm의 `swagger-ui-dist@5`와 `jsdom`이 `NODE_PATH`에 있어야 해요. 실습 8의 코드는 `s189`에 넣지 않았어요. 넣은 채로 12강과 13강, 15~19강의 테스트를 실행해 모두 통과하는지 확인했어요. 14강은 복사본의 `products.py`를 통째로 바꾸니 영향이 없어요.
+- 실행 결과가 아닌 설명 그림은 3쪽 줄 그림, 5쪽 순서, 6쪽 여섯 파일, 18쪽 표예요. 30쪽은 한 컴퓨터에서 레포를 따로 복제해 얻었어요. 노트에는 이름만 적은 것: 공식 문서의 `app/routers` 폴더, `lru_cache`로 설정을 한 번만 만드는 방법, psql의 `\password`, docstring으로 적는 긴 설명.
 
 </details>
 

@@ -1,10 +1,10 @@
-$ curl -i localhost:8000/orders -H "Authorization: Bearer $TOKEN" --json '{"menuId": 2}'
+$ curl -i localhost:8000/orders -H "Authorization: Bearer $TOKEN" --json '{"productId": 2}'
 HTTP/1.1 409 Conflict
 date: Wed, 30 Dec 2026 05:41:45 GMT
 server: uvicorn
-content-length: 38
+content-length: 45
 content-type: application/json
 x-request-id: 1792abfe
 vary: Origin
 
-{"detail":"라떼는 품절이에요"}
+{"detail":"볼펜 상품은 품절이에요"}

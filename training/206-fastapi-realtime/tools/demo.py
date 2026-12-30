@@ -1,9 +1,9 @@
 """Runs every command of FastAPI 16강 (실시간으로 주고받기) for real and saves the outputs to tools/out/res.json.
 
-- The project starts in a scratch folder as ~/cafe-api stands at the end of 15강 (s205 of 131's cafe-api-steps, uv.lock too).
-  16강's files (s206) and the versions of kitchen.py the lesson passes through come next. Paths are rewritten to /Users/haneul.
+- The project starts in a scratch folder as ~/shop-api stands at the end of 15강 (s205 of 131's shop-api-steps, uv.lock too).
+  16강's files (s206) and the versions of packing.py the lesson passes through come next. Paths are rewritten to /Users/haneul.
 - PostgreSQL is a running postgres:18 container (PG_CONTAINER, PG_PORT; user postgres, password cafe1234) with the databases
-  shop_demo and shop_test. cafe.sql is loaded first (it DROPS the tables).
+  shop_demo and shop_test. shop.sql is loaded first (it DROPS the tables).
 - With API_PORT or PG_PORT set, those ports are used for real and written as 8000 and 5432.
 - SECRET_KEY is made for the run and only passed through the environment.
 - Streams (curl -N) are read line by line with the second each line arrived (facts). Timed measurements run three times; the median is kept.
@@ -15,13 +15,13 @@ import fcntl, json, os, pty, re, select, shutil, signal, statistics, struct, sub
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CH = os.path.dirname(HERE)
-STEPS = os.path.join(CH, "..", "131-fastapi-first", "tools", "cafe-api-steps")
+STEPS = os.path.join(CH, "..", "131-fastapi-first", "tools", "shop-api-steps")
 UV = os.environ.get("UV") or shutil.which("uv")
 API_PORT = os.environ.get("API_PORT", "8000")
 PG_PORT = os.environ.get("PG_PORT", "5432")
 PG = os.environ.get("PG_CONTAINER", "my-pg")
 WORK = os.path.realpath(tempfile.mkdtemp(prefix="l206-"))
-PROJ = os.path.join(WORK, "cafe-api")
+PROJ = os.path.join(WORK, "shop-api")
 HOME_SHOW = "/Users/haneul"
 TIMES = 3
 ENV = {**os.environ, "NO_COLOR": "1", "TERM": "xterm-256color"}
@@ -36,7 +36,7 @@ RES = {"versions": {}, "scenes": {}, "code": {}, "facts": {"runs": {}}}
 def show(t):
     """Paths as a student on a Mac sees them. uv redraws its progress line, so only the last drawing of a line is kept."""
     t = "\n".join(re.split(r"\r\x1b\[2K", l)[-1].rstrip() for l in t.split("\n"))
-    t = t.replace(PROJ, HOME_SHOW + "/cafe-api").replace(WORK, HOME_SHOW)
+    t = t.replace(PROJ, HOME_SHOW + "/shop-api").replace(WORK, HOME_SHOW)
     t = re.sub(r'(File ")/\S+?(/cpython-3)', r"\1" + HOME_SHOW + r"/.local/share/uv/python\2", t)
     t = re.sub(r"/(?:private|Users|home|var|opt|root)/[^\s\"]*?/(cpython-3)", HOME_SHOW + r"/.local/share/uv/python/\1", t)
     t = t.replace(UV, "uv").replace(os.path.expanduser("~"), HOME_SHOW)
@@ -101,7 +101,7 @@ def put(step, names):
 
 def load_sql():
     for db in ("shop_demo", "shop_test"):
-        r = subprocess.run(f"docker exec -i {PG} psql -U postgres -d {db} -q", shell=True, env=ENV, capture_output=True, text=True, input=step_file("s206", "cafe.sql"))
+        r = subprocess.run(f"docker exec -i {PG} psql -U postgres -d {db} -q", shell=True, env=ENV, capture_output=True, text=True, input=step_file("s206", "shop.sql"))
         assert r.returncode == 0, r.stderr
 
 
@@ -213,7 +213,7 @@ def swap(srv, name, text):
     srv.new_lines(wait=0)
 
 
-KIT = step_file("s206", "kitchen.py")
+KIT = step_file("s206", "packing.py")
 K = {"end": KIT}
 K["forever"] = KIT.replace("SECONDS = 10\n", "").replace("    for _ in range(SECONDS):\n", "    while True:\n")
 K["blocking"] = (K["forever"].replace("import asyncio\n", "import time\n").replace("async def watch_orders", "def watch_orders")
@@ -251,11 +251,11 @@ async def echo(socket: WebSocket):
             text = await socket.receive_text()
             await socket.send_text(f"{text} 잘 들었어요")
     except WebSocketDisconnect:
-        print("손님이 나갔어요")
+        print("고객이 나갔어요")
 '''
 A = {"B": '-H "Authorization: Bearer $BOSS"', "T": '-H "Authorization: Bearer $TOKEN"', "J": '-H "Content-Type: application/json"'}
-WATCH = f"curl -N localhost:8000/kitchen/orders {A['B']}"
-ORDER = f"""curl -X POST localhost:8000/orders {A['T']} {A['J']} -d '{{"menuId": 1, "qty": 2}}'"""
+WATCH = f"curl -N localhost:8000/packing/orders {A['B']}"
+ORDER = f"""curl -X POST localhost:8000/orders {A['T']} {A['J']} -d '{{"productId": 1, "qty": 2}}'"""
 STAT = """docker exec -it my-pg psql -U postgres -c "SELECT state, count(*) FROM pg_stat_activity WHERE datname = 'shop_demo' GROUP BY state\""""
 
 
@@ -338,14 +338,14 @@ def middle(name, f):
 
 
 def restart_after_save(srv):
-    """Seconds from saving menus.py until the restarted server answers, with one screen open; 12 at most."""
+    """Seconds from saving products.py until the restarted server answers, with one screen open; 12 at most."""
     st = Stream()
     time.sleep(1.5)
     n = srv.text().count("Application startup complete")
     srv.new_lines(wait=0)
-    text = open(os.path.join(PROJ, "menus.py"), encoding="utf-8").read()
+    text = open(os.path.join(PROJ, "products.py"), encoding="utf-8").read()
     t = time.time()
-    with open(os.path.join(PROJ, "menus.py"), "w", encoding="utf-8") as f:
+    with open(os.path.join(PROJ, "products.py"), "w", encoding="utf-8") as f:
         f.write(text.rstrip("\n") + "\n" * (2 if text.endswith("\n") and not text.endswith("\n\n") else 1))
     got = None
     while time.time() - t < 12.5:
@@ -373,7 +373,7 @@ def main():
     RES["versions"] = {"uv": sh("uv --version"), "python": sh("uv run python --version"), "curl": sh("curl --version").splitlines()[0],
                        "server": sh(f"{PSQL} -tA -c 'SHOW server_version'"),
                        "packages": {x.group(1): x.group(2) for x in re.finditer(r"^(fastapi|starlette|uvicorn|websockets|anyio|pytest|psycopg)\s+(\S+)", pk, re.M)}}
-    for f in ("kitchen.py", "chat.py", "db.py", "models.py", "orders.py", "main.py", "auth.py", "menus.py", "conftest.py", "test_kitchen.py", "test_chat.py", "kitchen.html", "chat.html"):
+    for f in ("packing.py", "chat.py", "db.py", "models.py", "orders.py", "main.py", "auth.py", "products.py", "conftest.py", "test_packing.py", "test_chat.py", "packing.html", "chat.html"):
         RES["code"]["s206/" + f] = step_file("s206", f)
     for f in ("orders.py", "db.py", "conftest.py"):
         RES["code"]["s205/" + f] = step_file("s205", f)
@@ -384,12 +384,12 @@ def main():
     # ---- 13강's two people ----
     srv = Server()
     for n in ("haneul", "boss"):
-        sh("curl -s -X POST localhost:8000/users " + A["J"] + f""" -d '{{"name": "{n}", "password": "cafe-pass-1"}}'""")
+        sh("curl -s -X POST localhost:8000/users " + A["J"] + f""" -d '{{"name": "{n}", "password": "shop-pass-1"}}'""")
     psql("UPDATE users SET is_admin = true WHERE name = 'boss'")
-    tok = lambda n: json.loads(sh(f'curl -s -X POST localhost:8000/token -d "username={n}" -d "password=cafe-pass-1"'))["access_token"]
+    tok = lambda n: json.loads(sh(f'curl -s -X POST localhost:8000/token -d "username={n}" -d "password=shop-pass-1"'))["access_token"]
     ENV["TOKEN"], ENV["BOSS"] = tok("haneul"), tok("boss")
 
-    # ---- part 1: the kitchen asks again and again ----
+    # ---- part 1: the packing asks again and again ----
     LIST = f"curl localhost:8000/orders {A['B']}"
     steps("still", [LIST, ORDER, LIST])
     srv.new_lines()
@@ -407,29 +407,29 @@ def main():
     srv.stop()
     os.remove(os.path.join(PROJ, "tick.py"))
 
-    # ---- the kitchen's stream, written the first way: endless, and get_conn as in 15강 ----
-    old_auth = {f: step_file("s205", f) for f in ("auth.py", "menus.py")}
-    put("s206", ("db.py", "models.py", "main.py", "chat.py", "kitchen.html", "chat.html"))
+    # ---- the packing stream, written the first way: endless, and get_conn as in 15강 ----
+    old_auth = {f: step_file("s205", f) for f in ("auth.py", "products.py")}
+    put("s206", ("db.py", "models.py", "main.py", "chat.py", "packing.html", "chat.html"))
     RES["code"]["o/patch"] = step_file("s206", "orders.py").replace(', scope="function"', "")
     write("orders.py", RES["code"]["o/patch"])
-    write("kitchen.py", K["forever"])
+    write("packing.py", K["forever"])
     psql("DELETE FROM orders")
     srv = Server()
     st = Stream()
     time.sleep(3)
     t = time.time() - st.t0
-    new = steps("kitchen_order", [ORDER])
+    new = steps("packing_order", [ORDER])
     time.sleep(2.5)
-    RES["facts"]["kitchen"] = {"sent": round(t, 2), "lines": st.stop()}
-    RES["scenes"]["kitchen"] = [{"cmd": WATCH, "out": "\n".join(l for _, l in RES["facts"]["kitchen"]["lines"]), "server": []}]
+    RES["facts"]["packing"] = {"sent": round(t, 2), "lines": st.stop()}
+    RES["scenes"]["packing"] = [{"cmd": WATCH, "out": "\n".join(l for _, l in RES["facts"]["packing"]["lines"]), "server": []}]
     oid = json.loads(new[0]["out"])["id"]
-    steps("no_token", ["curl -i localhost:8000/kitchen/orders"], srv)
-    steps("guest_watch", [f"curl -i localhost:8000/kitchen/orders {A['T']}"], srv)
+    steps("no_token", ["curl -i localhost:8000/packing/orders"], srv)
+    steps("customer_watch", [f"curl -i localhost:8000/packing/orders {A['T']}"], srv)
     PATCH = f"curl -X PATCH localhost:8000/orders/{oid} {A['B']} {A['J']} -d "
     steps("patch", [PATCH + """'{"status": "완료"}'""", PATCH + """'{"status": "다 됨"}'""", PATCH.replace("$BOSS", "$TOKEN") + """'{"status": "완료"}'"""], srv)
 
     # ---- resume: two orders came while the screen was off ----
-    ids = [json.loads(r["out"])["id"] for r in steps("resume_orders", [ORDER, ORDER.replace('"menuId": 1, "qty": 2', '"menuId": 3'), ORDER.replace('"menuId": 1, "qty": 2', '"menuId": 4')])]
+    ids = [json.loads(r["out"])["id"] for r in steps("resume_orders", [ORDER, ORDER.replace('"productId": 1, "qty": 2', '"productId": 3'), ORDER.replace('"productId": 1, "qty": 2', '"productId": 4')])]
     for name, extra in (("all", ""), ("last", f' -H "Last-Event-ID: {ids[0]}"')):
         st = Stream(WATCH + extra)
         time.sleep(1.5)
@@ -446,10 +446,10 @@ def main():
                 break
             time.sleep(0.3)
         RES["facts"][name] = [int(x) for x in re.findall(r"^\s*idle in transaction\s*\|\s*(\d+)", RES["scenes"][name][0]["out"], re.M)] or [0]
-        if n >= 50:   # what other guests get meanwhile: 20 requests for one menu, one after another
-            c = real("curl -s -o /dev/null -m 8 -w '%{http_code}' localhost:8000/menus/1")
+        if n >= 50:   # what other customers get meanwhile: 20 requests for one product, one after another
+            c = real("curl -s -o /dev/null -m 8 -w '%{http_code}' localhost:8000/products/1")
             codes = [subprocess.run(["bash", "-c", c], env=ENV, capture_output=True, text=True).stdout for _ in range(20)]
-            RES["facts"][name + "_menus"] = codes
+            RES["facts"][name + "_products"] = codes
             RES["facts"].setdefault(name + "_dead", []).append(sum(s.p.poll() is not None for s in ss))   # screens whose stream broke off
             RES["scenes"][name + "_log"] = [{"cmd": "uv run fastapi dev", "out": "", "server": [l for l in srv.new_lines() if "OperationalError" in l or "too many" in l][-3:]}]
             print(name, codes, RES["facts"][name + "_dead"], RES["scenes"][name + "_log"][0]["server"], flush=True)
@@ -469,7 +469,7 @@ CREATE CONSTRAINT TRIGGER stop_save AFTER INSERT ON orders DEFERRABLE INITIALLY 
     steps("commit_before", [ORDER_I], srv)
     RES["scenes"]["commit_before"].append(docker(COUNT))
     srv.stop()
-    put("s206", ("auth.py", "menus.py", "orders.py"))
+    put("s206", ("auth.py", "products.py", "orders.py"))
     srv = Server()
     steps("commit_after", [ORDER_I], srv)
     psql("DROP TRIGGER stop_save ON orders; DROP FUNCTION stop_save();")
@@ -491,15 +491,15 @@ CREATE CONSTRAINT TRIGGER stop_save AFTER INSERT ON orders DEFERRABLE INITIALLY 
 
     # ---- 40 screens written with def ----
     def blocked(name):
-        write("kitchen.py", K[name])
+        write("packing.py", K[name])
         srv = Server()
         ss = [Stream() for _ in range(40)]
         time.sleep(3)
-        v = times("curl localhost:8000/menus/1", 6)
+        v = times("curl localhost:8000/products/1", 6)
         for s in ss:
             s.p.terminate()
         time.sleep(2)
-        RES["facts"]["runs"].setdefault(name + " 40, screens closed", []).append(times("curl localhost:8000/menus/1", 6))
+        RES["facts"]["runs"].setdefault(name + " 40, screens closed", []).append(times("curl localhost:8000/products/1", 6))
         srv.stop()
         return v
     middle("def 40", lambda: blocked("blocking"))
@@ -517,50 +517,50 @@ CREATE CONSTRAINT TRIGGER stop_save AFTER INSERT ON orders DEFERRABLE INITIALLY 
 
     # ---- part 5: the smallest WebSocket, then the room ----
     srv.new_lines()
-    guest = json.loads(sh(f"curl -s localhost:8000/users/me {A['T']}"))["id"]
-    url = f"ws://localhost:8000/chat/{guest}"
+    customer = json.loads(sh(f"curl -s localhost:8000/users/me {A['T']}"))["id"]
+    url = f"ws://localhost:8000/chat/{customer}"
     g, s = Talk(url), Talk(url)
     g.say(ENV["TOKEN"]); s.say(ENV["BOSS"])
     g.say("몇 시까지 해요?"); s.say("9시까지요"); time.sleep(0.5)
-    talk = {"guest": g.stop(), "shop": s.stop()}
-    RES["scenes"]["talk"] = [{"cmd": f"uv run websockets {url}", "out": show(talk[w]), "server": srv.new_lines() if w == "guest" else []} for w in ("guest", "shop")]
-    for name, where, first in (("other", f"ws://localhost:8000/chat/{guest + 1}", ENV["TOKEN"]), ("wrong", url, "틀린 토큰")):
+    talk = {"customer": g.stop(), "shop": s.stop()}
+    RES["scenes"]["talk"] = [{"cmd": f"uv run websockets {url}", "out": show(talk[w]), "server": srv.new_lines() if w == "customer" else []} for w in ("customer", "shop")]
+    for name, where, first in (("other", f"ws://localhost:8000/chat/{customer + 1}", ENV["TOKEN"]), ("wrong", url, "틀린 토큰")):
         x = Talk(where); x.say(first); time.sleep(0.5)
         RES["scenes"]["closed_" + name] = [{"cmd": f"uv run websockets {where}", "out": show(x.stop()), "server": srv.new_lines()}]
-    x = Talk(f"ws://localhost:8000/chats/{guest}")
-    RES["scenes"]["e_path"] = [{"cmd": f"uv run websockets ws://localhost:8000/chats/{guest}", "out": show(x.stop()), "server": srv.new_lines()}]
+    x = Talk(f"ws://localhost:8000/chats/{customer}")
+    RES["scenes"]["e_path"] = [{"cmd": f"uv run websockets ws://localhost:8000/chats/{customer}", "out": show(x.stop()), "server": srv.new_lines()}]
 
     # ---- mistakes ----
     psql("DELETE FROM orders")
     steps("e_setup", [ORDER])
-    swap(srv, "kitchen.py", K["inside"])
-    steps("e_inside", ["curl -i -N localhost:8000/kitchen/orders"], srv)
-    swap(srv, "kitchen.py", K["end"])
-    steps("e_outside", ["curl -i -N localhost:8000/kitchen/orders"], srv)
-    swap(srv, "kitchen.py", K["plain"])
-    steps("e_plain", [f"curl -i -N localhost:8000/kitchen/orders {A['B']}"], srv)
+    swap(srv, "packing.py", K["inside"])
+    steps("e_inside", ["curl -i -N localhost:8000/packing/orders"], srv)
+    swap(srv, "packing.py", K["end"])
+    steps("e_outside", ["curl -i -N localhost:8000/packing/orders"], srv)
+    swap(srv, "packing.py", K["plain"])
+    steps("e_plain", [f"curl -i -N localhost:8000/packing/orders {A['B']}"], srv)
     srv.stop()
     write("echo.py", ECHO)
     srv = Server("uv run fastapi dev echo.py")
-    x = Talk("ws://localhost:8000/echo"); x.say("안녕하세요"); x.say("여기 와이파이 있어요?")
+    x = Talk("ws://localhost:8000/echo"); x.say("안녕하세요"); x.say("볼펜 언제 다시 들어와요?")
     RES["scenes"]["echo"] = [{"cmd": "uv run websockets ws://localhost:8000/echo", "out": show(x.stop()), "server": srv.new_lines()}]
     srv.stop()
     os.remove(os.path.join(PROJ, "echo.py"))
 
     # ---- tests ----
-    put("s206", ("kitchen.py", "test_kitchen.py", "test_chat.py", "conftest.py"))
+    put("s206", ("packing.py", "test_packing.py", "test_chat.py", "conftest.py"))
 
     def pyt(name, args=""):
         c = "uv run pytest" + args
         RES["scenes"][name] = [{"cmd": c, "out": sh(c, cols=100), "server": []}]
         print(name, "|", RES["scenes"][name][0]["out"].splitlines()[-1], flush=True)
     pyt("t_all")
-    pyt("t_new", " test_kitchen.py test_chat.py -v")
+    pyt("t_new", " test_packing.py test_chat.py -v")
     RES["code"]["k/no_status"] = KIT.replace(" AND status = '접수'", "")
     assert RES["code"]["k/no_status"] != KIT
-    write("kitchen.py", RES["code"]["k/no_status"])
+    write("packing.py", RES["code"]["k/no_status"])
     pyt("t_mut")
-    write("kitchen.py", KIT)
+    write("packing.py", KIT)
     # without the room check nobody closes the stranger's socket: the test waits for ever instead of failing
     write("chat.py", re.sub(r'        if not user\["isAdmin"\] and .*?return\n', "", step_file("s206", "chat.py"), flags=re.S))
     assert open(os.path.join(PROJ, "chat.py"), encoding="utf-8").read() != step_file("s206", "chat.py")
@@ -568,7 +568,7 @@ CREATE CONSTRAINT TRIGGER stop_save AFTER INSERT ON orders DEFERRABLE INITIALLY 
     RES["facts"]["no_check_hangs"] = r.returncode in (124, 137)
     print("without the room check the test hangs:", r.returncode, flush=True)
     load_sql()
-    text = json.dumps(RES, ensure_ascii=False, indent=1).replace(ENV["TOKEN"], "손님_토큰").replace(ENV["BOSS"], "사장님_토큰").replace(ENV["SECRET_KEY"], "")
+    text = json.dumps(RES, ensure_ascii=False, indent=1).replace(ENV["TOKEN"], "고객_토큰").replace(ENV["BOSS"], "관리자_토큰").replace(ENV["SECRET_KEY"], "")
     text = re.sub(r"eyJ[\w-]+(?:\.[\w-]+)*", "테스트_토큰", text)   # pytest prints the test users' tokens when a test fails
     with open(os.path.join(HERE, "out", "res.json"), "w", encoding="utf-8") as f:
         f.write(text)

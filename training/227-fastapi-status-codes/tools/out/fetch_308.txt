@@ -1,2 +1,2 @@
-$ node -e 'fetch("http://localhost:8000/order", {method: "POST", headers: {Authorization: "Bearer " + process.env.TOKEN, "Content-Type": "application/json"}, body: JSON.stringify({menuId: 1})}).then(async (r) => console.log(r.status, r.url, await r.text()))'
-201 http://localhost:8000/orders {"id":6,"menuId":1,"qty":1,"status":"접수"}
+$ node -e 'fetch("http://localhost:8000/order", {method: "POST", headers: {Authorization: "Bearer " + process.env.TOKEN, "Content-Type": "application/json"}, body: JSON.stringify({productId: 1})}).then(async (r) => console.log(r.status, r.url, await r.text()))'
+201 http://localhost:8000/orders {"id":6,"productId":1,"qty":1,"status":"접수"}

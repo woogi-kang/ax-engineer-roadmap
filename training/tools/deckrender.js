@@ -42,7 +42,8 @@ function loadIcons() {
 async function renderDeck(dir, extraCss = '') {
   const deck = JSON.parse(fs.readFileSync(path.join(dir, 'deck.json'), 'utf8'));
   const body = deck.order.map(id => fs.readFileSync(path.join(dir, id + '.html'), 'utf8')).join('\n');
-  const browser = await chromium.launch();
+  // 리눅스에서 글자 폭을 정수로 반올림하면 밑줄과 상자가 밀려서 힌팅을 꺼요
+  const browser = await chromium.launch({ args: ['--font-render-hinting=none'] });
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
   const head = `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="${FONTS}">
 <style>html,body{margin:0;padding:0}${BASE_CSS}${extraCss}</style></head><body>`;

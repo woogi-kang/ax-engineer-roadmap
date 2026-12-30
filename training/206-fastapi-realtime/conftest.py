@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 from psycopg.rows import dict_row
 
 import chat
-import kitchen
+import packing
 from db import get_conn
 from main import app
 from settings import settings
@@ -26,27 +26,27 @@ def client(conn, monkeypatch):
         return conn
 
     app.dependency_overrides[get_conn] = get_test_conn
-    monkeypatch.setattr(kitchen, "connect", lambda: nullcontext(conn))
+    monkeypatch.setattr(packing, "connect", lambda: nullcontext(conn))
     monkeypatch.setattr(chat, "connect", lambda: nullcontext(conn))
-    monkeypatch.setattr(kitchen, "SECONDS", 1)
+    monkeypatch.setattr(packing, "SECONDS", 1)
     with TestClient(app) as client:
         yield client
     app.dependency_overrides.clear()
 
 
 def login(client, name):
-    client.post("/users", json={"name": name, "password": "cafe-pass-1"})
-    res = client.post("/token", data={"username": name, "password": "cafe-pass-1"})
+    client.post("/users", json={"name": name, "password": "shop-pass-1"})
+    res = client.post("/token", data={"username": name, "password": "shop-pass-1"})
     return {"Authorization": f"Bearer {res.json()['access_token']}"}
 
 
 @pytest.fixture
-def guest(client):
+def customer(client):
     return login(client, "하늘")
 
 
 @pytest.fixture
-def owner(client, conn):
-    headers = login(client, "사장님")
-    conn.execute("UPDATE users SET is_admin = true WHERE name = %s", ("사장님",))
+def admin(client, conn):
+    headers = login(client, "관리자")
+    conn.execute("UPDATE users SET is_admin = true WHERE name = %s", ("관리자",))
     return headers

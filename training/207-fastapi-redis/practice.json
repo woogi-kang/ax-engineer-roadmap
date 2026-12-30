@@ -6,64 +6,64 @@
   {
    "id": "count",
    "page": 3,
-   "part": "같은 답을 매번 물어봐요",
-   "title": "메뉴판 100번에 접속 몇 번인지 세기",
+   "part": "캐시가 필요한 이유",
+   "title": "상품 목록을 100번 조회하고 접속 횟수 세기",
    "steps": [
     {
      "cmd": "uv run count.py 100",
      "out": [
-      "메뉴판 100번  1.23초",
+      "상품 목록 100번  1.23초",
       "데이터베이스 접속 100번"
      ],
-     "cwd": "~/cafe-api",
-     "note": "담아 둔 곳이 없어서 매번 접속해요."
+     "cwd": "~/shop-api",
+     "note": "캐시가 없어서 조회할 때마다 접속해요."
     }
    ]
   },
   {
    "id": "life",
    "page": 8,
-   "part": "Redis와 인사하기",
-   "title": "5초만 사는 값 넣기",
+   "part": "Redis 명령어 익히기",
+   "title": "5초 뒤에 만료되는 값 저장하기",
    "steps": [
     {
-     "cmd": "set coffee 4500 ex 5",
+     "cmd": "set note 4500 ex 5",
      "out": [
       "OK"
      ],
      "cwd": "redis-cli",
-     "note": "redis-cli 안에서 쳐요."
+     "note": "redis-cli 안에서 입력해요."
     },
     {
-     "cmd": "ttl coffee",
+     "cmd": "ttl note",
      "out": [
       "(integer) 5"
      ],
      "cwd": "redis-cli"
     },
     {
-     "cmd": "ttl coffee",
+     "cmd": "ttl note",
      "out": [
       "(integer) 2"
      ],
      "cwd": "redis-cli",
-     "note": "2초쯤 뒤예요."
+     "note": "2초쯤 뒤에 다시 확인했어요."
     },
     {
-     "cmd": "get coffee",
+     "cmd": "get note",
      "out": [
       "(nil)"
      ],
      "cwd": "redis-cli",
-     "note": "5초가 지나서 스스로 지워졌어요."
+     "note": "5초가 지나서 키가 지워졌어요."
     }
    ]
   },
   {
    "id": "incr",
    "page": 9,
-   "part": "Redis와 인사하기",
-   "title": "횟수를 세고 수명 붙이기",
+   "part": "Redis 명령어 익히기",
+   "title": "횟수를 세고 만료 시간 정하기",
    "steps": [
     {
      "cmd": "incr visits",
@@ -98,72 +98,72 @@
   {
    "id": "hit",
    "page": 15,
-   "part": "메뉴를 60초 담아 두기",
-   "title": "다시 세고 담긴 목록 보기",
+   "part": "상품 목록 60초 저장하기",
+   "title": "접속 횟수를 다시 세고 캐시 확인하기",
    "steps": [
     {
      "cmd": "uv run count.py 100",
      "out": [
-      "메뉴판 100번  0.29초",
+      "상품 목록 100번  0.29초",
       "데이터베이스 접속 1번"
      ],
-     "cwd": "~/cafe-api",
-     "note": "캐시가 빈 채로 시작했어요. 100번이 1번이 됐어요."
+     "cwd": "~/shop-api",
+     "note": "캐시가 빈 상태에서 시작했어요. 접속이 100번에서 1번으로 줄었어요."
     },
     {
-     "cmd": "curl localhost:8000/menus",
+     "cmd": "curl localhost:8000/products",
      "out": [
-      "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]"
+      "[{\"id\":1,\"name\":\"스프링노트\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"볼펜\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"필통\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"가위\",\"price\":4800,\"soldOut\":false}]"
      ],
-     "cwd": "~/cafe-api",
-     "note": "이번에는 Redis에 담긴 목록이 와요."
+     "cwd": "~/shop-api",
+     "note": "Redis에 저장한 목록으로 응답해요."
     },
     {
-     "cmd": "ttl menus",
+     "cmd": "ttl products",
      "out": [
       "(integer) 57"
      ],
      "cwd": "redis-cli",
-     "note": "60초에서 줄어드는 중이에요."
+     "note": "60초 가운데 남은 시간이에요."
     }
    ]
   },
   {
    "id": "stale",
    "page": 17,
-   "part": "고친 가격이 안 보여요",
-   "title": "가격을 바꾸고 메뉴판 다시 열기",
+   "part": "가격을 바꾼 뒤 캐시 지우기",
+   "title": "가격을 바꾸고 상품 목록 다시 조회하기",
    "steps": [
     {
-     "cmd": "curl -X PUT localhost:8000/menus/1 -H \"Authorization: Bearer $BOSS\" -H \"Content-Type: application/json\" -d '{\"name\": \"아메리카노\", \"price\": 4900}'",
+     "cmd": "curl -X PUT localhost:8000/products/1 -H \"Authorization: Bearer $BOSS\" -H \"Content-Type: application/json\" -d '{\"name\": \"스프링노트\", \"price\": 4900}'",
      "out": [
-      "{\"id\":1,\"name\":\"아메리카노\",\"price\":4900,\"soldOut\":false}"
+      "{\"id\":1,\"name\":\"스프링노트\",\"price\":4900,\"soldOut\":false}"
      ],
-     "cwd": "~/cafe-api"
+     "cwd": "~/shop-api"
     },
     {
-     "cmd": "curl localhost:8000/menus",
+     "cmd": "curl localhost:8000/products",
      "out": [
-      "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]"
+      "[{\"id\":1,\"name\":\"스프링노트\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"볼펜\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"필통\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"가위\",\"price\":4800,\"soldOut\":false}]"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "캐시를 지우지 않아서 아직 4,500원이에요."
     },
     {
-     "cmd": "ttl menus",
+     "cmd": "ttl products",
      "out": [
       "(integer) 48"
      ],
      "cwd": "redis-cli",
-     "note": "이만큼 더 옛 가격이 보여요."
+     "note": "이 시간이 지날 때까지 옛 가격이 나와요."
     }
    ]
   },
   {
    "id": "race",
    "page": 21,
-   "part": "고친 가격이 안 보여요",
-   "title": "저장보다 먼저 지울 때와 나중에 지울 때",
+   "part": "가격을 바꾼 뒤 캐시 지우기",
+   "title": "커밋하기 전에 지울 때와 커밋한 뒤에 지울 때",
    "steps": [
     {
      "cmd": "TOKEN=$BOSS uv run race.py 5",
@@ -171,8 +171,8 @@
       "가격을 바꾼 횟수  5번",
       "옛 가격이 남은 횟수  5번"
      ],
-     "cwd": "~/cafe-api",
-     "note": "UPDATE 바로 아래에서 지웠어요. 저장은 1초 늦췄어요."
+     "cwd": "~/shop-api",
+     "note": "UPDATE 바로 다음 줄에서 지웠어요. 커밋은 1초 늦췄어요."
     },
     {
      "cmd": "TOKEN=$BOSS uv run race.py 5",
@@ -180,16 +180,16 @@
       "가격을 바꾼 횟수  5번",
       "옛 가격이 남은 횟수  0번"
      ],
-     "cwd": "~/cafe-api",
-     "note": "저장한 다음에 지웠어요."
+     "cwd": "~/shop-api",
+     "note": "커밋한 다음에 지웠어요."
     }
    ]
   },
   {
    "id": "limit",
    "page": 25,
-   "part": "로그인 횟수 세기",
-   "title": "일곱 번 틀려 보기",
+   "part": "로그인 시도 제한하기",
+   "title": "틀린 비밀번호 일곱 번 보내기",
    "steps": [
     {
      "cmd": "for n in $(seq 7); do curl -s -o /dev/null -w \"%{http_code}\\n\" -X POST localhost:8000/token -d \"username=haneul\" -d \"password=wrong\"; done",
@@ -202,7 +202,7 @@
       "429",
       "429"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "여섯 번째부터 429예요."
     },
     {
@@ -213,7 +213,7 @@
      "cwd": "redis-cli"
     },
     {
-     "cmd": "curl -i -X POST localhost:8000/token -d \"username=haneul\" -d \"password=cafe-pass-1\"",
+     "cmd": "curl -i -X POST localhost:8000/token -d \"username=haneul\" -d \"password=shop-pass-1\"",
      "out": [
       "HTTP/1.1 429 Too Many Requests",
       "date: Mon, 28 Dec 2026 08:17:09 GMT",
@@ -225,19 +225,19 @@
       "",
       "{\"detail\":\"잠시 뒤에 다시 로그인해 주세요\"}"
      ],
-     "cwd": "~/cafe-api",
-     "note": "맞는 비밀번호도 1분 동안은 받지 않아요."
+     "cwd": "~/shop-api",
+     "note": "맞는 비밀번호로 보내도 1분 동안은 429예요."
     }
    ]
   },
   {
    "id": "off",
    "page": 28,
-   "part": "Redis가 꺼졌을 때와 흔한 실수",
-   "title": "Redis를 끄고 메뉴판 열기",
+   "part": "Redis 장애와 자주 하는 실수",
+   "title": "Redis를 끄고 상품 목록 조회하기",
    "steps": [
     {
-     "cmd": "curl -i localhost:8000/menus",
+     "cmd": "curl -i localhost:8000/products",
      "out": [
       "HTTP/1.1 500 Internal Server Error",
       "date: Mon, 28 Dec 2026 08:17:17 GMT",
@@ -247,41 +247,41 @@
       "",
       "Internal Server Error"
      ],
-     "cwd": "~/cafe-api",
-     "note": "except가 없을 때예요."
+     "cwd": "~/shop-api",
+     "note": "except가 없을 때의 응답이에요."
     },
     {
-     "cmd": "curl -s -o /dev/null -w \"%{http_code}  %{time_total}초\\n\" localhost:8000/menus",
+     "cmd": "curl -s -o /dev/null -w \"%{http_code}  %{time_total}초\\n\" localhost:8000/products",
      "out": [
       "200  0.012798초"
      ],
-     "cwd": "~/cafe-api",
-     "note": "except를 더한 뒤예요. 데이터베이스가 답해요."
+     "cwd": "~/shop-api",
+     "note": "except를 추가한 뒤의 응답이에요. 데이터베이스에서 읽었어요."
     }
    ]
   },
   {
    "id": "rooms",
    "page": 36,
-   "part": "서버가 두 개일 때",
-   "title": "서버 두 개의 대화방",
+   "part": "서버 두 개를 실행할 때",
+   "title": "서버 두 개에서 메시지 주고받기",
    "steps": [
     {
-     "cmd": "uv run two_rooms.py $GUEST $BOSS",
+     "cmd": "uv run two_rooms.py $CUSTOMER $BOSS",
      "out": [
-      "8000번 손님이 들은 말 | haneul: 지금 가도 돼요?",
-      "8001번 사장님이 들은 말 | 없음. 2초를 기다렸어요"
+      "8000번 고객이 들은 말 | haneul: 언제 배송돼요?",
+      "8001번 관리자가 들은 말 | 없음. 2초를 기다렸어요"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "rooms가 파이썬 변수일 때예요."
     },
     {
-     "cmd": "uv run two_rooms.py $GUEST $BOSS",
+     "cmd": "uv run two_rooms.py $CUSTOMER $BOSS",
      "out": [
-      "8000번 손님이 들은 말 | haneul: 지금 가도 돼요?",
-      "8001번 사장님이 들은 말 | haneul: 지금 가도 돼요?"
+      "8000번 고객이 들은 말 | haneul: 언제 배송돼요?",
+      "8001번 관리자가 들은 말 | haneul: 언제 배송돼요?"
      ],
-     "cwd": "~/cafe-api",
+     "cwd": "~/shop-api",
      "note": "Redis로 publish하고 subscribe한 뒤예요."
     }
    ]
