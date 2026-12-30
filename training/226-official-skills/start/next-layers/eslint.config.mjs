@@ -13,7 +13,7 @@ const eslintConfig = defineConfig([
         {
           patterns: [
             {
-              group: ["next", "next/*", "react", "@/*", "../*"],
+              group: ["next", "react", "react-dom", "@/*", "../*", "fs", "node:fs"],
               message: "규칙은 화면과 저장을 몰라요",
             },
           ],

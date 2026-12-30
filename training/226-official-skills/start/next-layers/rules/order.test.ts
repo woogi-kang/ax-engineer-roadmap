@@ -19,3 +19,12 @@ test("11잔은 막아요", () => {
   const body = { customer: "하늘", items: [{ menuId: 3, qty: 11 }] };
   assert.equal(OrderSchema.safeParse(body).success, false);
 });
+
+test("모두 더해 20잔이어도 막아요", () => {
+  const items = [
+    { menuId: 3, qty: 10 },
+    { menuId: 1, qty: 10 },
+  ];
+  const body = { customer: "하늘", items };
+  assert.equal(OrderSchema.safeParse(body).success, false);
+});

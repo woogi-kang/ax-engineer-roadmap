@@ -1,6 +1,6 @@
 /* 확인 문제 (components/quiz). 한 문제씩 푸는 카드 하나. 색은 tokens.css 변수만 써요. */
 .quiz-lede { margin: 0 0 20px; color: var(--sub); font-size: var(--fs-body); }
-.qz { max-width: var(--w-read); }
+.qz { max-width: var(--rd-w, var(--w-read)); }
 .qz-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
 .qz-prog { flex: 1; height: 6px; border-radius: var(--r-full); background: var(--line); overflow: hidden; }
 .qz-prog i { display: block; height: 100%; background: var(--pri); border-radius: inherit; transition: width 0.2s; }

@@ -24,7 +24,7 @@ body:has(.rd) .ft { display: none; }
 
 /* 세 칸: 과목 목차, 글, 이 글의 차례 */
 .rd { display: grid; grid-template-columns: minmax(0, 1fr); }
-.rd-main { width: min(var(--w-read), 100% - 40px); margin-inline: auto; padding: var(--sp-6) 0 48px; min-width: 0; }
+.rd-main { width: min(var(--rd-w, var(--w-read)), 100% - 40px); margin-inline: auto; padding: var(--sp-6) 0 48px; min-width: 0; }
 .rd-side, .rd-toc { display: none; }
 
 @media (min-width: 961px) {
@@ -35,6 +35,17 @@ body:has(.rd) .ft { display: none; }
 @media (min-width: 1280px) {
   .rd { grid-template-columns: var(--side-w) minmax(0, 1fr) 214px; }
   .rd-toc { display: block; }
+}
+
+/* 탭이 있는 강의(/chapters/, /extras/)는 넓은 칸을 써요. 코드와 표, 실습이 눌리지 않게요.
+   노트북에서는 글 폭이 먼저라서, 1400px보다 좁으면 이 글의 차례를 접어요. */
+.rd:has(#panel-lesson) { --rd-w: var(--w-wide); }
+@media (min-width: 961px) {
+  .rd:has(#panel-lesson) > .rd-main { width: min(var(--rd-w), 100% - 64px); }
+}
+@media (min-width: 1280px) and (max-width: 1399px) {
+  .rd:has(#panel-lesson) { grid-template-columns: var(--side-w) minmax(0, 1fr); }
+  .rd:has(#panel-lesson) > .rd-toc { display: none; }
 }
 
 /* 과목 목차 */
