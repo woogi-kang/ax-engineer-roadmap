@@ -10,6 +10,7 @@ AX Engineer Roadmap은 기술 이름을 늘리는 것보다 현장에서 검증�
 - 조직과 개인을 식별할 수 없게 정리한 배포 사례
 - 템플릿 개선
 - 오탈자, 깨진 링크, 접근성 개선
+- 블로그에 올릴 뉴스, 팁, 후기
 
 ## 작은 수정은 바로 보내도 된다
 
@@ -46,6 +47,15 @@ npm run verify
 - 사이트를 고쳤다면 [실행 안내](training/site/README.md)에 따라 타입 검사와 정적 빌드를 실행한다. AX 프로젝트의 예제는 `python3 training/site/scripts/test_ax_projects.py`로 확인한다.
 - 교안 목록이나 이동 링크를 고쳤다면 `training/`에서 `python3 tools/build_readme.py --check`를 실행한다. 학생이 쓰는 기존 주소는 유지한다.
 - 실습 버그를 제보할 때는 챕터 주소와 실습 제목, 브라우저, 재현 단계, 예상한 결과와 실제 결과를 적는다. 실명이나 실제 고객 데이터는 예제에 넣지 않는다.
+
+## 블로그 글
+
+강의와 이어지지 않는 뉴스, 팁, 후기는 [블로그](training/blog/README.md)에 올린다.
+
+- 새 글은 [글감 제안](https://github.com/woogi-kang/ax-engineer-roadmap/issues/new?template=blog-proposal.yml)에서 주제를 먼저 맞춘다. 오탈자와 깨진 링크는 제안 없이 고쳐서 보낸다.
+- 글 하나는 `training/blog/<영문-이름>/README.md` 하나이고, `dev`로 PR을 연다. 양식과 받는 기준은 [블로그 글 쓰는 법](training/blog/README.md)을 따른다.
+- 뉴스에는 공식 발표 링크와 확인일을, 후기에는 직접 써 본 버전·기간·범위를 적는다. 이해관계와 제공받은 것은 글에 밝힌다.
+- 블로그는 한국어로만 운영한다. 영어판은 만들지 않아도 된다.
 
 ## 로드맵 항목 형식
 

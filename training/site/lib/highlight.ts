@@ -8,8 +8,13 @@ import { toString } from "hast-util-to-string";
 import type { Root, Element, ElementContent } from "hast";
 
 const THEME = "dark-plus";
+/** dark-plus가 고른 색을 사이트 코드 칸 색(app/tokens.css의 --syn-*)으로 바꿔요. 실습 편집기와 같은 색이에요. shiki는 소문자 색으로 찾아요. */
+const COLORS: Record<string, string> = {
+  "#6a9955": "#9aa8be", "#c586c0": "#cdaeff", "#569cd6": "#cdaeff", "#ce9178": "#a5e0ae", "#d7ba7d": "#a5e0ae", "#d16969": "#a5e0ae",
+  "#b5cea8": "#f7bd7f", "#4fc1ff": "#f7bd7f", "#dcdcaa": "#9cc1ff", "#4ec9b0": "#8fd3e8", "#9cdcfe": "#e6ecf5", "#d4d4d4": "#e6ecf5", "#808080": "#9aa8be",
+};
 /** 터미널 기록의 프롬프트 색(VS Code 터미널의 초록 계열) */
-const PROMPT = "#4EC9B0";
+const PROMPT = "#6fdcaa";
 const LANGS = ["bash", "python", "sql", "yaml", "json", "powershell", "nginx", "html", "markdown", "css", "javascript", "typescript", "tsx", "jsx", "dotenv"] as const;
 const ALIAS: Record<string, string> = { sh: "bash", shell: "bash", console: "bash", py: "python", yml: "yaml", ps: "powershell", md: "markdown", "`markdown": "markdown", js: "javascript", ts: "typescript" };
 
@@ -107,7 +112,7 @@ function sessionHast(h: Highlighter, text: string): ElementContent[] {
       const [m, lang] = hit;
       kids.push(span({ content: m![1], color: PROMPT }));
       const rest = line.slice(m![1].length);
-      if (rest) for (const t of h.codeToTokensBase(rest, { lang: lang as BundledLanguage, theme: THEME })[0] ?? []) kids.push(span(t));
+      if (rest) for (const t of h.codeToTokensBase(rest, { lang: lang as BundledLanguage, theme: THEME, colorReplacements: COLORS })[0] ?? []) kids.push(span(t));
     } else if (line) kids.push({ type: "text", value: line });
     out.push({ type: "element", tagName: "span", properties: { className: hit ? ["line", "ln-cmd"] : ["line"] }, children: kids });
   });
@@ -134,7 +139,7 @@ function markPrompts(lines: ElementContent[]) {
 }
 
 function inside(h: Highlighter, text: string, lang: string): ElementContent[] {
-  const out = h.codeToHast(text, { lang, theme: THEME });
+  const out = h.codeToHast(text, { lang, theme: THEME, colorReplacements: COLORS });
   let inner: ElementContent[] = [];
   visit(out, "element", (el: Element) => {
     if (el.tagName === "code") {

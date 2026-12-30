@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import SimOrderCount from "@/components/sim/SimOrderCount";
-import { PageHead } from "@/components/ui";
+import SimHead from "@/components/sim/SimHead";
 import { pageMeta } from "@/lib/seo";
 import "../../study.css";
 
@@ -15,8 +15,7 @@ export const metadata: Metadata = pageMeta({
 export default function OrderCountSim() {
   return (
     <div className="ax-study">
-      <PageHead crumb={[["AX 엔지니어링", "/ax/"], ["도입 시뮬레이션"]]} title="주문 마흔 건이 서른일곱 건이 됐어요"
-        lede="가상의 디저트 가게 사장이 되어 보세요. AI가 카톡 주문을 옮긴 표를 대화와 견주고, 빠진 주문이 드러나도록 지시를 고쳐요." />
+      <SimHead slug="order-count" />
       <SimOrderCount />
     </div>
   );

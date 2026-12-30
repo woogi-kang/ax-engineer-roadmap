@@ -1,6 +1,7 @@
 import pytest
 from fastapi.testclient import TestClient
-from sqlmodel import Session, create_engine, text
+from sqlalchemy import create_engine, text
+from sqlalchemy.orm import Session
 
 from db import get_session
 from main import app

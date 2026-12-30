@@ -1,9 +1,9 @@
 export const projects = [
-  { slug: "report", title: "사내 보고서 자동화", summary: "주문 내역에서 취소와 중복을 걸러 일일 결제 보고서를 만들어요.", files: ["orders.csv", "report.py"], basics: ["09-python-uv", "15-python-dict", "39-sql-aggregate"] },
+  { slug: "report", title: "사내 보고서 자동화", summary: "취소와 중복을 걸러 하루 결제 보고서를 만들어요.", files: ["orders.csv", "report.py"], basics: ["09-python-uv", "15-python-dict", "39-sql-aggregate"] },
   { slug: "support", title: "고객 문의 처리 시스템", summary: "반품 문의 20건 중 자동으로 답해도 되는 범위를 정해요.", files: ["tickets.csv", "answers.csv", "evaluate.py", "tickets-new.csv", "answers-new.csv"], basics: ["17-python-if", "19-python-functions"] },
   { slug: "intranet", title: "내부망 사내 지식 검색", summary: "직원 권한과 출장 날짜에 맞는 규정만 찾아 근거와 함께 보여 줘요.", files: ["policies.json", "intranet.py"], basics: ["15-python-dict", "23-python-comprehension", "129-python-errors-files"] },
   { slug: "tools", title: "도구 호출을 멈추고 인계하기", summary: "반품 조회 에이전트 앞에 예산·허용 목록·반복 차단·인계 장치를 두고 하나씩 꺼 봐요.", files: ["guard.py"], basics: ["17-python-if", "19-python-functions"] },
-  { slug: "approval", title: "승인과 재시도 안전하게 처리하기", summary: "응답이 끊긴 접수, 승인 뒤 바뀐 요청, 바뀐 초안을 가상 주문 시스템으로 확인해요.", files: ["approval.py"], basics: ["19-python-functions", "43-sql-transaction"] },
+  { slug: "approval", title: "승인과 재시도 처리하기", summary: "응답이 끊긴 접수, 승인 뒤 바뀐 요청, 바뀐 초안을 가상 주문 시스템으로 확인해요.", files: ["approval.py"], basics: ["19-python-functions", "43-sql-transaction"] },
 ] as const;
 export const advanced = [
   {slug: "start", title: "팀 지침과 스킬로 반품 초안 만들기", summary: "같은 업무 규칙을 Claude Code, Codex, Gemini 환경에 적용해요."},
@@ -14,13 +14,14 @@ export const advanced = [
 
 export type PartId = 0 | 1 | 2 | 3 | 4 | 5;
 // 과정은 여섯 파트예요. gates는 파트를 마쳤을 때 근거를 모으기 시작하는 P단계이고, 통과 판정을 뜻하지 않아요.
-export const parts: { id: PartId; title: string; summary: string; deliverable: string; gates: string[]; competencies: number[] }[] = [
-  { id: 0, title: "오리엔테이션", summary: "과정 지도와 평가 방식을 확인하고, 코드 랩을 한 번 실행해 실습 환경을 준비해요.", deliverable: "자기 진단표", gates: [], competencies: [] },
-  { id: 1, title: "문제를 정의하고 재설계하기", summary: "AI를 붙이기 전에 업무를 관찰하고, 기준선과 실행 계약을 정한 뒤 흐름을 다시 설계해요.", deliverable: "업무 발굴 카드 · 실행 계약서(AI가 할 일과 하지 않을 일) · 현재·목표 흐름표", gates: ["P1"], competencies: [1, 2] },
-  { id: 2, title: "LLM을 붙이고 측정하기", summary: "프롬프트를 쓰고, 같은 평가셋으로 모델과 검색 결과를 비교해요.", deliverable: "모델 채택 기준표 · 평가셋(정답을 붙인 시험 문제) · 검색 방식 선택 기록", gates: ["P1"], competencies: [5, 3] },
-  { id: 3, title: "데이터·시스템과 연결하기", summary: "데이터 계약과 권한을 정하고, 도구 호출과 승인 흐름을 직접 짜거나 프레임워크로 묶어 안전하게 연결해요.", deliverable: "데이터 계약서(값의 형식과 책임자) · 연결 명세서 · 도구 정의서 · 에이전트 안전 경계표 · 프레임워크 선택 기록", gates: ["P2", "P3"], competencies: [3, 4] },
-  { id: 4, title: "경계 안에서 배포하기", summary: "데이터가 나가는 경로, 위협, 인프라와 비용 한도를 정해요.", deliverable: "데이터 경로도 · 위협 모델과 권한표(누가 무엇을 할 수 있나) · 직접 만들지 살지 정한 기록 · 비용 한도 정책서", gates: ["P3", "P4"], competencies: [6] },
-  { id: 5, title: "운영하고 정착시키기", summary: "운영 지표와 복구 기준을 세우고, 현업에 넘긴 뒤 두 번째 업무에 재사용해요.", deliverable: "운영 런북(문제가 났을 때 따라 하는 순서) · 인수인계 문서 · 캡스톤 증거 패키지", gates: ["P4", "P5"], competencies: [6, 7, 8] },
+/** icon은 lucide 이름, output은 목록에 적는 짧은 산출물 이름이에요. */
+export const parts: { id: PartId; projects: (typeof projects)[number]["slug"][]; title: string; icon: string; output: string; summary: string; deliverable: string; gates: string[]; competencies: number[] }[] = [
+  { id: 0, projects: [], title: "준비하기", icon: "compass", output: "자기 진단표", summary: "과정 지도와 평가 방식을 확인하고, 코드 랩을 한 번 실행해 실습 환경을 준비해요.", deliverable: "자기 진단표", gates: [], competencies: [] },
+  { id: 1, projects: ["report"], title: "문제를 정의하고 다시 설계하기", icon: "search", output: "업무 발굴 카드, 실행 계약서", summary: "AI를 붙이기 전에 업무를 관찰하고, 기준선과 실행 계약을 정한 뒤 흐름을 다시 설계해요.", deliverable: "업무 발굴 카드 · 실행 계약서(AI가 할 일과 하지 않을 일) · 현재·목표 흐름표", gates: ["P1"], competencies: [1, 2] },
+  { id: 2, projects: ["support", "intranet"], title: "LLM을 붙이고 재기", icon: "gauge", output: "평가 문제, 모델 고른 기록", summary: "프롬프트를 쓰고, 같은 평가셋으로 모델과 검색 결과를 비교해요.", deliverable: "모델 채택 기준표 · 평가셋(정답을 붙인 시험 문제) · 검색 방식 선택 기록", gates: ["P1"], competencies: [5, 3] },
+  { id: 3, projects: ["tools", "approval"], title: "데이터와 시스템에 잇기", icon: "plug", output: "데이터 계약서, 도구 정의서", summary: "데이터 계약과 권한을 정하고, 도구 호출과 승인 흐름을 직접 짜거나 프레임워크로 묶어 안전하게 연결해요.", deliverable: "데이터 계약서(값의 형식과 책임자) · 연결 명세서 · 도구 정의서 · 에이전트 안전 경계표 · 프레임워크 선택 기록", gates: ["P2", "P3"], competencies: [3, 4] },
+  { id: 4, projects: [], title: "안전하게 내보내기", icon: "shield", output: "데이터 경로도, 권한표", summary: "데이터가 나가는 경로, 위협, 인프라와 비용 한도를 정해요.", deliverable: "데이터 경로도 · 위협 모델과 권한표(누가 무엇을 할 수 있나) · 직접 만들지 살지 정한 기록 · 비용 한도 정책서", gates: ["P3", "P4"], competencies: [6] },
+  { id: 5, projects: [], title: "운영하고 자리 잡기", icon: "activity", output: "운영 런북, 인수인계 문서", summary: "운영 지표와 복구 기준을 세우고, 현업에 넘긴 뒤 두 번째 업무에 재사용해요.", deliverable: "운영 런북(문제가 났을 때 따라 하는 순서) · 인수인계 문서 · 캡스톤 증거 패키지", gates: ["P4", "P5"], competencies: [6, 7, 8] },
 ];
 
 export type Quiz = { question: string; options: [string, string, string]; correct: number; why: string };
@@ -177,9 +178,9 @@ export const lessons: Lesson[] = [
       {question: "상담원이 입력 칸에 /사과문을 쳐서 고르면 사과 답변 서식이 채워지게 하려고 해요. MCP 서버에서 무엇으로 내주는 편이 맞을까요?", options: ["도구", "리소스", "프롬프트"], correct: 2, why: "언제 쓸지 사용자가 직접 고르니 프롬프트예요. 도구는 모델이 필요할 때 고르고, 리소스는 앱이 알아서 넣어 주는 자료예요."},
       {question: "외부 MCP 서버가 도구에 readOnlyHint: true 주석을 붙여 보냈어요. ToolGuard 허용 목록에 바로 넣어도 될까요?", options: ["destructiveHint가 함께 붙지 않았으면 넣어요", "도구가 실제로 하는 일을 직접 확인하고 정해요", "읽기 전용이라고 적혀 있으니 바로 넣어요"], correct: 1, why: "MCP 명세는 믿을 수 있는 서버가 아니면 클라이언트가 도구 주석을 믿지 말아야 한다고 적어요. 주석이 있든 없든 서버가 적어 보낸 말일 뿐이라, 허용 목록은 우리가 확인해 정해요."},
     ] },
-  { slug: "workflow", version: "v0.8", part: 3, adds: "체크포인트/재개 · 멱등 복구 · 보상 트랜잭션", lab: "08-hitl-workflows", title: "워크플로우 설계", summary: "승인을 기다리거나 재시도해도 같은 요청이 두 번 처리되지 않게 해요.", project: "approval", extra: "workflow",
-    quizzes: [{question: "K9 접수를 요청했는데 응답이 끊겨 IN_PROGRESS에 남았어요. 주문 시스템에 K9를 조회하니 B-88이 나왔고, 뒤따르는 단계는 없어요. 어떻게 정리할까요?", options: ["엔진에 K9를 다시 요청해서 B-88을 받는다", "성공했다는 결과와 B-88을 엔진에 알려 COMPLETED로 바꾼다", "오류가 났으니 APPROVED로 되돌려 다시 접수한다"], correct: 1, why: "접수는 이미 끝났고 엔진만 번호를 몰라요. recover_in_progress_action에 성공과 B-88을 알려 줘요. 엔진에 K9를 다시 요청하면 번호가 빈 IN_PROGRESS가 그대로 와요. 접수가 있는데 되돌려 다시 보내면, 서버가 중복을 막지 않을 때 접수가 두 개 생겨요."},
-      {question: "상담원이 버전 3 화면을 열어 둔 사이 고객이 요청을 두 번 고쳤어요. 상담원이 그 화면에서 승인을 누르면?", options: ["지금 버전인 5가 승인된다", "버전 3의 내용으로 되돌려 실행한다", "승인이 거절되고 검토 대기에 남는다"], correct: 2, why: "본 버전은 3인데 지금 버전은 5라 record_decision이 거절해요. 버전 5를 승인하면 상담원이 본 적 없는 요청이 실행돼요. 버전 3으로 되돌리면 고객이 고친 내용이 사라져요. 화면을 새로 열어 버전 5를 확인하고 다시 승인해요."},
+  { slug: "workflow", version: "v0.8", part: 3, adds: "체크포인트/재개 · 멱등 복구 · 보상 트랜잭션", lab: "08-hitl-workflows", title: "워크플로우 설계", summary: "답이 끊겨도 같은 반품이 두 번 접수되지 않게 해요.", project: "approval", extra: "workflow",
+    quizzes: [{question: "화면을 연 사이 고객이 요청을 두 번 고쳤어요. 그 화면에서 승인을 누르면 어떻게 될까요?", options: ["지금 버전이 승인돼요", "보던 버전으로 되돌려요", "거절되고 기다려요"], correct: 2, why: "본 적 없는 요청이 실행되면 안 돼요. 화면을 새로 열고 다시 승인해요."},
+      {question: "K9 접수를 요청했는데 응답이 끊겨 IN_PROGRESS에 남았어요. 주문 시스템에 K9를 조회하니 B-88이 나왔고, 뒤따르는 단계는 없어요. 어떻게 정리할까요?", options: ["엔진에 K9를 다시 요청해서 B-88을 받는다", "성공했다는 결과와 B-88을 엔진에 알려 COMPLETED로 바꾼다", "오류가 났으니 APPROVED로 되돌려 다시 접수한다"], correct: 1, why: "접수는 이미 끝났고 엔진만 번호를 몰라요. recover_in_progress_action에 성공과 B-88을 알려 줘요. 엔진에 K9를 다시 요청하면 번호가 빈 IN_PROGRESS가 그대로 와요. 접수가 있는데 되돌려 다시 보내면, 서버가 중복을 막지 않을 때 접수가 두 개 생겨요."},
       {question: "두 담당자가 동시에 접수를 눌렀어요. 내 쪽 조건부 UPDATE가 0행을 돌려줬다면?", options: ["요청을 보내지 않고 현재 상태를 다시 조회한다", "같은 동작 번호로 바로 접수 요청을 보낸다", "새 동작 번호로 다시 접수한다"], correct: 0, why: "0행은 다른 쪽이 이미 실행권을 얻었거나 그 사이 요청이 바뀌었다는 뜻이에요. 한 행을 돌려받은 호출자만 접수를 진행해요. 새 동작 번호로 보내면 서버가 별개의 요청으로 받아 접수가 두 개 생겨요."},
       {question: "C-12를 접수한 뒤 환불을 요청했는데 시간이 초과됐어요. 자동 보상(auto_compensate)을 켜 둔 엔진은 어떻게 할까요?", options: ["C-12를 취소하는 보상을 바로 실행한다", "보상하지 않고 IN_PROGRESS에 남긴다", "환불을 한 번 더 요청한다"], correct: 1, why: "시간 초과는 돈이 나갔는지 모르는 상태예요. 바로 취소하면 돈은 나가고 접수는 사라질 수 있어요. 자동 보상은 환불이 분명히 거절됐을 때만 실행돼요. 다시 요청하기 전에 refund-C-12로 결제 시스템을 조회해요."},
     ] },
@@ -265,5 +266,34 @@ export const lessons: Lesson[] = [
       {question: "로컬 서버에서 보고서를 반려했는데 감사 로그에 반려 이유가 남지 않아요. 어디를 고칠까요?", options: ["static/index.html의 반려 버튼 옆에 이유를 적는 칸을 넣고, 적은 글을 보고서 목록 화면에 보여 줘요", "main.py의 ReportDecisionPayload로 이유를 받고 decide_report()가 감사 로그의 detail에 넣어요", "main.py의 get_audit_logs()에서 한 번에 돌려주는 줄 수를 20줄에서 100줄로 늘려 반려 줄을 찾아요"], correct: 1, why: "지금 decide_report()는 승인자와 파일 경로만 detail에 남겨요. 이유를 받는 입력과 기록하는 곳을 함께 바꿔야 P2의 ‘거절 이유’ 기준을 채워요. 화면에만 칸을 넣으면 서버로 가지 않고, 줄 수를 늘려도 기록하지 않은 이유는 나오지 않아요."},
     ] },
 ];
+/** 목록과 왼쪽 목차에 적는 짧은 이름. 없으면 제목을 그대로 써요. */
+const SHORT: Record<string, string> = {
+  orientation: "과정 지도와 평가 방식",
+  role: "AX 엔지니어의 역할",
+  discovery: "업무 발견 인터뷰",
+  prompting: "프롬프트 설계 기초",
+  evaluation: "평가 설계",
+  ingestion: "문서 수집과 갱신",
+  "vector-rag": "벡터 RAG",
+  "graph-rag": "그래프 RAG",
+  "data-contract": "데이터 계약",
+  integration: "시스템 통합",
+  "tool-calling": "도구 호출",
+  agents: "AI 에이전트",
+  "agent-frameworks": "에이전트 프레임워크",
+  "multi-agent": "멀티 에이전트",
+  "threat-model": "위협 모델",
+  "cost-control": "비용 한도",
+  operations: "서비스 운영",
+  adoption: "사용자 정착",
+  reuse: "두 번째 업무로 재사용",
+  "org-model": "조직 운영 모델",
+  evidence: "증거 정리",
+  support: "고객 문의 처리",
+  intranet: "내부망 지식 검색",
+  tools: "도구 호출 멈추기",
+  approval: "승인과 재시도",
+};
+export const shortName = (item: { slug: string; title: string }) => SHORT[item.slug] ?? item.title;
 export const axNumber = (index: number) => String(index + 1).padStart(2, "0");
 export const coverOf = (lesson: Lesson) => `/ax/covers/${lesson.cover ?? lesson.slug}.jpg`;

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import SimAdFace from "@/components/sim/SimAdFace";
-import { PageHead } from "@/components/ui";
+import SimHead from "@/components/sim/SimHead";
 import { pageMeta } from "@/lib/seo";
 import "../../study.css";
 
@@ -15,8 +15,7 @@ export const metadata: Metadata = pageMeta({
 export default function AdFaceSim() {
   return (
     <div className="ax-study">
-      <PageHead crumb={[["AX 엔지니어링", "/ax/"], ["도입 시뮬레이션"]]} title="써 본 적 없는 사람의 후기"
-        lede="혼자 꾸리는 가상의 온라인 가게 A상점의 주인이 되어 보세요. AI로 만든 상세 페이지를 조각마다 살펴보고, 올리기 전에 볼 규칙을 직접 정해요." />
+      <SimHead slug="ad-face" />
       <SimAdFace />
     </div>
   );

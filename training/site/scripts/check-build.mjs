@@ -2,13 +2,17 @@
 import fs from "node:fs";
 import path from "node:path";
 import { parse, serialize } from "parse5";
+import { readPosts } from "../lib/blog-files.mjs";
 
 const SITE = path.resolve(import.meta.dirname, "..");
 const OUT = path.join(SITE, "out");
 const cur = JSON.parse(fs.readFileSync(path.join(SITE, "..", "curriculum.json"), "utf8"));
 const published = JSON.parse(fs.readFileSync(path.join(SITE, "..", "course-source.json"), "utf8")).published;
 const pdfs = JSON.parse(fs.readFileSync(path.join(SITE, "..", "pdf-manifest.json"), "utf8"));
+const posts = readPosts(path.join(SITE, ".."));
 const names = new Set(cur.chapters.map(c => c.dir));
+const intros = JSON.parse(fs.readFileSync(path.join(SITE, "content/course-intro.json"), "utf8"));
+const courses = cur.stages.map((s) => `lectures/${intros[s.title].slug}`);
 const foldersOnDisk = fs.readdirSync(path.join(SITE, ".."), {withFileTypes:true})
   .filter(dir => dir.isDirectory() && /^\d{2,}-/.test(dir.name)).map(dir => dir.name);
 if (names.size !== cur.chapters.length || foldersOnDisk.length !== names.size ||
@@ -18,7 +22,7 @@ if (names.size !== cur.chapters.length || foldersOnDisk.length !== names.size ||
 }
 const need = [
   "index.html", "_routes.json", "robots.txt", "legal/index.html",
-  "favicon.svg", "site.webmanifest", "favicon.ico", "brand/header.svg", "brand/header-dark.svg",
+  "favicon.svg", "site.webmanifest", "favicon.ico", "brand/logo.svg", "brand/logo-dark.svg", "brand/header-bar.svg",
   "apple-touch-icon.png", "brand/icon-192.png", "brand/icon-512.png",
   "decks/fonts/noto-sans-kr.css", "decks/fonts/jetbrains-mono.css",
   "404.html",
@@ -32,6 +36,12 @@ const need = [
   ...cur.extras.map((e) => `extras/${e.dir}/index.html`),
   ...cur.extras.map((e) => `decks/extras/${e.dir}/${e.slides}`),
   ...cur.updates.map((u) => `updates/${u.dir}/index.html`),
+  ...cur.projects.map((p) => `lectures/projects/${p.dir}/index.html`),
+  ...courses.map((d) => `${d}/index.html`),
+  "ax-engineer/index.html",
+  "blog/index.html",
+  "blog/feed.xml",
+  ...posts.map((p) => `blog/${p.slug}/index.html`),
 ];
 const missing = need.filter((p) => !fs.existsSync(path.join(OUT, p)));
 if (missing.length) {
@@ -71,9 +81,9 @@ for (const route of ["cases", ...collections]) {
   }
 }
 if (/<nav class="tabs"/.test(content("library/jobs"))) throw new Error("/library/jobs/에는 사례·자료 탭을 두지 않아요.");
-if ((content("roadmap").match(/class="[^"]*\bstudy-path\b[^"]*"/g) ?? []).length !== 4 ||
-    !content("").includes('href="/cases/"')) {
-  throw new Error("상황별 학습 경로와 홈의 사례·자료 링크를 확인하세요.");
+if ((content("roadmap").match(/id="personas"[^>]*>(.*?)<\/div>/s)?.[1].match(/<button/g) ?? []).length !== 4 ||
+    !fs.readFileSync(path.join(OUT, "index.html"), "utf8").includes('href="/cases/"')) {
+  throw new Error("로드맵의 내 상황 고르기와 머리글의 사례·자료 링크를 확인하세요.");
 }
 if (!content("legal").includes('id="terms"')) throw new Error("Missing /legal/#terms");
 const links = Array.from(listing.matchAll(/href="\/(chapters|extras)\/([^"/]+)\/"/g), m => m[1] + "/" + m[2]);
@@ -84,6 +94,21 @@ const slidesByRoute = [
 const routes = slidesByRoute.map(([route]) => route);
 if (links.length !== routes.length || routes.some(route => !links.includes(route))) {
   throw new Error("개발 기초 목록과 커리큘럼의 주소가 다르거나 중복됐어요.");
+}
+// 강의는 과목 화면 한 곳에만 있어야 하고, 목록에서 모든 과목으로 갈 수 있어야 해요.
+const inCourses = courses.flatMap((d) => Array.from(content(d).matchAll(/class="ch-row"[^>]*href="\/chapters\/([^"/]+)\/"/g), (m) => m[1]));
+if (inCourses.length !== cur.chapters.length || cur.chapters.some((c) => !inCourses.includes(c.dir))) {
+  throw new Error("과목 화면에 빠지거나 겹친 강의가 있어요.");
+}
+const away = courses.filter((d) => !listing.includes(`href="/${d}/"`));
+if (away.length) throw new Error("개발 기초 목록에서 갈 수 없는 과목: " + away.join(", "));
+// 미니 프로젝트는 단계와 마무리를 접어 두니, 예전 주소(#prep, #step-2, #answer 등)가 모두 남아 있는지 봐요.
+for (const p of cur.projects) {
+  const html = content(`lectures/projects/${p.dir}`);
+  const steps = fs.readFileSync(path.join(SITE, "..", "projects", p.dir, "README.md"), "utf8").match(/^### \d+\. /gm).length;
+  const ids = ["steps", "prep", "done", "check", "more", "answer", "review", ...Array.from({ length: steps }, (_, i) => `step-${i + 1}`)];
+  const lost = ids.filter((id) => html.split(`id="${id}"`).length !== 2);
+  if (lost.length) throw new Error(`/lectures/projects/${p.dir}/에 한 번씩 있어야 하는 자리: ${lost.join(", ")}`);
 }
 // 로드맵의 접힌 절도 원문에서 연결한 제목 주소로 열려야 해요.
 for (const name of fs.readdirSync(OUT, { recursive: true })) {
@@ -101,11 +126,18 @@ for (const name of fs.readdirSync(OUT, { recursive: true })) {
 }
 const news = content("updates");
 const indexed = new Set(JSON.parse(fs.readFileSync(path.join(OUT, "search.json"), "utf8")).map(item => item.h));
-for (const route of [...routes, ...collections, "lectures", "start", "glossary", "updates", "legal"]) {
+for (const route of [...routes, ...collections, ...courses, "ax-engineer", "lectures", "start", "glossary", "updates", "legal"]) {
   if (!indexed.has("/" + route + "/")) throw new Error(route + " 검색 색인 누락");
 }
 for (const { dir } of cur.chapters) {
   if (!news.includes(`href="/chapters/${dir}/"`)) throw new Error(dir + " 새 소식 누락");
+}
+const blog = content("blog");
+const blogFeed = fs.readFileSync(path.join(OUT, "blog/feed.xml"), "utf8");
+for (const { slug } of posts) {
+  if (!blog.includes(`href="/blog/${slug}/"`)) throw new Error(slug + " 블로그 목록 누락");
+  if (!blogFeed.includes(`/blog/${slug}/</link>`)) throw new Error(slug + " 블로그 RSS 누락");
+  if (!indexed.has(`/blog/${slug}/`)) throw new Error(slug + " 검색 색인 누락");
 }
 const experiments = JSON.parse(fs.readFileSync(path.join(SITE, "content/experiments.json"), "utf8"));
 // 새 장면으로 옮긴 수업은 content/experiments/<폴더>.json에 따로 있어요. 슬라이드 쪽 번호는 slide에 적어요.
@@ -137,7 +169,7 @@ for (const [route, slides] of slidesByRoute) {
   const deck = fs.readFileSync(path.join(OUT, "decks", dir, slides), "utf8");
   if (!deck.includes("const PDF_NAME=" + JSON.stringify(pdf))) throw new Error(route + " 플레이어 PDF 이름이 달라요.");
   const experiment = experiments[dir];
-  if (!experiment || !html.includes('id="interactive"') || !html.includes(`data-n="${experiment.page}"`)) {
+  if (!experiment || !html.includes('id="interactive"') || !html.includes(`href="#slide-${experiment.page}"`)) {
     throw new Error(route + " 실험 또는 연결된 슬라이드가 없어요.");
   }
   if (!html.includes("<article") || !html.includes("<iframe")) throw new Error(route + " 교안 또는 슬라이드가 없어요.");
@@ -163,7 +195,7 @@ for (const name of fs.readdirSync(decks, { recursive: true })) {
     }
   }
 }
-console.log(`check-build: 챕터 ${cur.chapters.length}개, 번외 ${cur.extras.length}개, 릴리스 노트 ${cur.updates.length}개, 파일 ${need.length}개가 모두 있어요`);
+console.log(`check-build: 챕터 ${cur.chapters.length}개, 번외 ${cur.extras.length}개, 릴리스 노트 ${cur.updates.length}개, 블로그 글 ${posts.length}개, 파일 ${need.length}개가 모두 있어요`);
 
 // 배포 파일만 집계해요. Git 이력과 빌드 캐시는 포함하지 않아요.
 const files = fs.readdirSync(OUT, { recursive: true, withFileTypes: true }).filter(file => file.isFile());

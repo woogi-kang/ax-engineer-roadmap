@@ -1,0 +1,42 @@
+/* 소식 목록(/updates/)과 소식 글(/updates/<폴더>/) */
+.up .filters { margin-bottom: 0; }
+.up-group { margin-top: 40px; }
+.up-group + .up-group { margin-top: 32px; }
+.up-group .sh { margin-bottom: 4px; }
+.up-day { flex: none; width: 28px; font-size: var(--fs-title); font-weight: var(--fw-semibold); line-height: var(--lh-body); color: var(--mute); font-variant-numeric: tabular-nums; }
+.up-group .ib svg { width: 24px; height: 24px; }
+.up-count { margin-left: 6px; font-size: var(--fs-ui); font-weight: var(--fw-regular); color: var(--mute); }
+.up-lessons .row { align-items: flex-start; }
+.up-lessons time { flex: none; font-size: var(--fs-ui); line-height: 1.7; color: var(--mute); }
+@media (max-width: 640px) {
+  .up-group .row > .go { display: none; }
+  .up-day { font-size: var(--fs-title); }
+}
+
+.ud { max-width: var(--w-read); }
+.ud-start { margin: 0 0 var(--sp-4); font-size: var(--fs-lede); line-height: var(--lh-read); color: var(--sub); }
+.ud .prose { max-width: none; font-size: var(--fs-lede); line-height: var(--lh-read); color: var(--sub); }
+.ud .prose h2 { margin: 52px 0 14px; color: var(--ink); }
+.ud .prose > :first-child { margin-top: 0; }
+.ud-intro { margin-bottom: var(--sp-4); }
+.ud .prose img { border: 1px solid var(--line); }
+.up-img { display: block; margin: var(--sp-4) 0; text-decoration: none; }
+.up-img span { display: inline-block; margin-top: 6px; font-size: var(--fs-ui); font-weight: var(--fw-medium); }
+@media (max-width: 640px) { .ud .ph { margin-bottom: 28px; } .ud .prose h2 { margin-top: 40px; } }
+
+/* 로컬 LLM 그림 */
+.lp { margin: 0 0 28px; }
+.lp svg { max-width: 100%; height: auto; }
+.lp .is-narrow { display: none; }
+.lp text { font-family: var(--font-sans); font-weight: 600; fill: var(--ink); text-anchor: middle; }
+.lp .lp-name { font-weight: 700; }
+.lp .lp-note { fill: var(--ac); }
+.lp .lp-out { fill: var(--mute); }
+.lp-screen { fill: var(--bg); stroke: var(--mute); stroke-width: 2; }
+.lp-end { fill: var(--surface-subtle); stroke: var(--line); stroke-width: 1.5; }
+.lp path { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lp .lp-base { stroke: var(--mute); stroke-width: 4; }
+.lp .lp-in { stroke: var(--pri); }
+.lp .lp-cut { stroke: var(--warn); }
+.lp .lp-x { stroke-width: 2.6; }
+@media (max-width: 640px) { .lp .is-wide { display: none; } .lp .is-narrow { display: block; margin-inline: auto; } }

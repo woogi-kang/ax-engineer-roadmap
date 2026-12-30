@@ -1,6 +1,6 @@
 // 챕터마다 다루는 도구의 로고를 정해요. 브라우저 쪽 컴포넌트도 쓰니 node 모듈을 쓰지 않아요.
-// assets/logos/ 원본은 devicon(MIT), uv는 Simple Icons(CC0), 데이터베이스와 클라우드는 Lucide(ISC)예요.
-// scripts/copy-assets.mjs에서 HTML5, React, Next.js, Supabase, Firebase, FastAPI 로고도 Simple Icons로 만들어요.
+// assets/logos/ 원본은 devicon(MIT), uv는 Simple Icons(CC0), 데이터베이스와 로고가 없는 과목(compare, rag, ops, agent, cloud)의 그림은 Lucide(ISC)예요.
+// scripts/copy-assets.mjs에서 Ollama, MCP, LangChain 로고도 Simple Icons로 만들어요.
 // 도구를 가리키는 데만 쓰고 모양과 색을 바꾸지 않아요(이용 안내에 적어 둬요).
 
 import type { TrackName } from "./meta";
@@ -30,15 +30,26 @@ export const LOGOS = {
   ts: { title: "TypeScript", file: "typescript" },
   tailwind: { title: "Tailwind CSS", file: "tailwindcss" },
   react: { title: "React", file: "react" },
-  nextjs: { title: "Next.js", file: "nextdotjs" },
+  nextjs: { title: "Next.js", file: "nextjs" },
   supabase: { title: "Supabase", file: "supabase" },
   firebase: { title: "Firebase", file: "firebase" },
   fastapi: { title: "FastAPI", file: "fastapi" },
+  huggingface: { title: "Hugging Face", file: "huggingface" },
+  ollama: { title: "Ollama", file: "ollama" },
+  mcp: { title: "MCP", file: "modelcontextprotocol" },
+  langchain: { title: "LangChain", file: "langchain" },
   claude: { title: "Claude Code", file: "claude" },
+  compare: { title: "모델 비교", file: "compare" },
+  rag: { title: "문서 찾기", file: "rag" },
+  ops: { title: "운영 지표", file: "ops" },
+  agent: { title: "업무 점검", file: "agent" },
   cloud: { title: "클라우드", file: "cloud" },
 } as const;
 export type LogoKey = keyof typeof LOGOS;
 export const logoSrc = (k: LogoKey) => `/img/logos/${LOGOS[k].file}.svg`;
+
+/** 어두운 화면에서 바탕과 대비가 낮아 밝은 바탕을 까는 로고(짙은 남색, 짙은 파랑, 검정, 가는 글자) */
+export const DARK_LOGOS: LogoKey[] = ["nextjs", "github", "terminal", "uv", "mysql", "pandas", "nginx", "ollama", "mcp"];
 
 const BY_CHAPTER: Record<string, LogoKey> = {
   "01": "terminal",
@@ -113,15 +124,3 @@ export function chapterLogos(no: string, track: TrackName, dir?: string): LogoKe
 }
 export const chapterLogo = (no: string, track: TrackName, dir?: string) => chapterLogos(no, track, dir)[0];
 
-/** 여러 챕터의 대표 로고를 나오는 순서대로, 겹치지 않게 */
-export function logosOf(chapters: { no: string; track: TrackName; dir?: string }[]): LogoKey[] {
-  // 많이 나오는 로고부터(같으면 먼저 나온 순서). 단계 맨 앞 챕터가 그 단계 대표가 아닐 때도 있어서요(예: 파이썬 단계의 09 uv)
-  const out: LogoKey[] = [];
-  const n = new Map<LogoKey, number>();
-  for (const c of chapters)
-    for (const k of chapterLogos(c.no, c.track, c.dir)) {
-      if (!out.includes(k)) out.push(k);
-      n.set(k, (n.get(k) ?? 0) + 1);
-    }
-  return out.map((k, i) => [k, i] as const).sort((a, b) => n.get(b[0])! - n.get(a[0])! || a[1] - b[1]).map(([k]) => k);
-}

@@ -1,0 +1,170 @@
+/* 강의 본문. .lesson-show는 그림으로 다시 그린 강의(shows.tsx)이고, 나머지는 교안 글 그대로예요. */
+.lesson-body h2:not(.lesson-hide) { margin: 56px 0 8px; font-size: var(--fs-h2-read); font-weight: var(--fw-bold); line-height: 1.4; letter-spacing: -.01em; color: var(--ink); }
+.lesson-show > p { margin: 0 0 var(--sp-4); font-size: var(--fs-read); line-height: 1.75; color: var(--sub); }
+.lesson-show :is(p, .fold-b) :not(pre) > code, .lesson-show .qz-fb p > code { padding: 2px 5px; font-size: .94em; }
+.lesson-show .qz-ask code { padding: 2px 5px; font-weight: var(--fw-bold); }
+.lesson-show > h2:first-child { margin-top: 36px; }
+.lesson-show h2.lb-gap:not(.lesson-hide) { margin-bottom: var(--sp-4); }
+:where(.lesson-show) :is(ul, ol) { list-style: none; margin: 0; padding: 0; }
+.lesson-body :is(h2, h3) { scroll-margin-top: calc(var(--top-h) + var(--sp-14)); }
+
+/* 값의 모양과 타입. 색은 타입마다 같아요. */
+[data-t="int"] { --tc: var(--ac); --tb: var(--ac-s); }
+[data-t="float"] { --tc: var(--warn); --tb: var(--warn-s); }
+[data-t="str"] { --tc: var(--ok); --tb: var(--ok-s); }
+[data-t="bool"] { --tc: var(--ink); --tb: var(--surface-subtle); }
+.lesson-show .lb-types { display: grid; grid-template-columns: repeat(4, 1fr); margin-bottom: 20px; border: 1px solid var(--line); border-radius: var(--r-l); overflow: hidden; }
+.lb-types li { display: grid; padding-top: 14px; text-align: center; }
+.lb-types li + li { border-left: 1px solid var(--line); }
+.lb-types li > span:first-child { font-size: var(--fs-ui); line-height: 1.5; color: var(--mute); }
+.lb-types b { font-family: var(--font-mono); font-size: 32px; font-weight: var(--fw-semibold); line-height: 52px; }
+.lb-types em { font-style: normal; color: var(--tc); }
+.lb-type { display: flex; align-items: center; justify-content: center; gap: 6px; height: 36px; background: var(--tb); font-size: var(--fs-ui); font-weight: var(--fw-medium); color: var(--sub); }
+.lesson-show .lb-type code { padding: 0; border: 0; background: none; font-size: var(--fs-body); font-weight: var(--fw-bold); color: var(--tc); }
+.lesson-show .lb-conv { margin-bottom: 8px; }
+.lb-conv li { display: flex; align-items: center; gap: 12px; padding: 8px 0; }
+.lesson-show .lb-conv li > code { flex: none; width: 84px; padding: 0; border: 0; border-radius: var(--r-b); background: var(--tb); font-size: 22px; font-weight: var(--fw-semibold); line-height: 48px; text-align: center; color: var(--tc); }
+.lb-by { flex: none; width: 120px; text-align: center; }
+.lesson-show .lb-by code { display: block; padding: 0; border: 0; background: none; font-size: var(--fs-ui); font-weight: var(--fw-semibold); line-height: 1.3; color: var(--sub); }
+.lb-arrow { display: block; width: 100%; height: 12px; fill: none; stroke: var(--mute); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.lb-conv li > span:last-child { flex: 1; margin-left: var(--sp-4); font-weight: var(--fw-medium); line-height: 1.45; color: var(--sub); }
+
+/* 7을 3개씩 묶기 */
+.lb-divide { display: flex; align-items: center; justify-content: space-between; margin: 0 0 20px; padding: 26px 32px; border-radius: var(--r-l); background: var(--surface-subtle); }
+.lb-groups { --dot: 38px; --gap: 8px; --box: calc(var(--dot) * 3 + var(--gap) * 2 + 20px); flex: none; display: grid; grid-template-columns: var(--box) var(--box) calc(var(--dot) + 10px); align-items: center; column-gap: 24px; padding: 2px; }
+.lb-groups .g { display: flex; gap: var(--gap); padding: 8px; border: 2px solid var(--pri); border-radius: 12px; background: var(--bg); box-sizing: border-box; }
+.lb-groups i { flex: none; width: var(--dot); height: var(--dot); border-radius: 50%; background: var(--pri); }
+.lb-groups .left { justify-self: start; margin-left: 5px; border: 2.4px solid var(--warn); background: radial-gradient(circle, var(--warn) 13px, transparent 13.5px); box-sizing: border-box; }
+.lb-groups b { font-size: var(--fs-body); line-height: 1.5; text-align: center; white-space: nowrap; }
+.lb-groups .a { grid-column: span 2; margin-top: 4px; color: var(--ac); }
+.lb-groups .b { justify-self: center; width: 0; margin: 4px 0 0 5px; display: flex; justify-content: center; color: var(--warn); }
+.lb-divide dl { flex: none; width: 190px; margin: 0; }
+.lb-divide dl > div { display: flex; align-items: center; gap: 10px; height: 38px; }
+.lb-divide dt { font-family: var(--font-mono); font-size: 18px; font-weight: var(--fw-medium); white-space: nowrap; }
+.lb-divide dt::after { content: "="; margin-left: 10px; font-weight: var(--fw-regular); color: var(--mute); }
+.lb-divide dd { display: flex; align-items: center; gap: 10px; margin: 0; font-size: var(--fs-ui); font-weight: var(--fw-medium); white-space: nowrap; color: var(--mute); }
+.lb-divide dd b { font-family: var(--font-mono); font-size: 22px; color: var(--ac); }
+.lb-divide .left dd b { color: var(--warn); }
+
+/* 계산 순서 계단 */
+.lesson-show .lb-stairs { display: flex; align-items: flex-end; gap: 10px; margin: 20px 0; border-bottom: 2px solid var(--line); counter-reset: st; }
+.lb-stairs li { flex: 1; min-width: 0; text-align: center; counter-increment: st; }
+.lesson-show .lb-stairs code { display: block; padding: 0; border: 0; background: none; font-size: 22px; font-weight: var(--fw-bold); line-height: 1.2; color: var(--ink); white-space: nowrap; }
+.lb-stairs li > span { display: block; margin: 4px 0 8px; font-size: var(--fs-ui); font-weight: var(--fw-medium); line-height: 1.4; color: var(--sub); }
+.lb-stairs li > i { display: block; border-radius: 8px 8px 0 0; background: var(--ac-s); font-size: 18px; font-style: normal; font-weight: var(--fw-bold); line-height: 36px; color: var(--ac); }
+.lb-stairs li > i::before { content: counter(st); }
+.lb-stairs li:nth-child(1) > i { height: 140px; background: var(--pri); color: var(--pri-ink); }
+.lb-stairs li:nth-child(2) > i { height: 110px; }
+.lb-stairs li:nth-child(3) > i { height: 80px; }
+.lb-stairs li:nth-child(4) > i { height: 50px; }
+
+/* 한 줄씩 해 보기는 본문의 한 절이에요 */
+.lesson-body #interactive { margin-top: 56px; }
+.lesson-body #interactive h2 { margin-top: 4px; }
+.lesson-body .prose + .prose { margin-top: 0; }
+
+/* 확인 문제 하나 */
+.lb-quiz .qz-t code { font-size: var(--fs-lede); font-weight: var(--fw-medium); }
+.lb-quiz .pair .qz-t code { font-size: 18px; }
+.lb-quiz .ok .qz-t code { font-weight: var(--fw-bold); }
+.lb-quiz .qz-body:not(.pair) .qz-c { min-height: 52px; }
+@media (min-width: 641px) { .lb-quiz .qz-body.pair { grid-template-columns: minmax(0, 392fr) minmax(0, 352fr); } }
+.lb-again { margin-top: var(--sp-3); }
+
+.chapter-reading [role="tabpanel"] > .lesson-body + .lesson-related { margin-top: 44px; }
+.chapter-reading [role="tabpanel"] > .lesson-body + .lesson-related h2 { margin-bottom: 6px; }
+
+/* 글 끝에 접어 둔 읽을거리 */
+.lesson-folds { margin-top: 44px; }
+.lesson-more { margin-top: 64px; }
+.lesson-more > h2 { margin: 0 0 var(--sp-3); font-size: var(--fs-h3); }
+.lesson-more .in-more { margin-top: var(--sp-8); }
+.lesson-more .in-more h2 { font-size: var(--fs-h3); }
+.lesson-intro-b { padding: 0 var(--sp-5) var(--sp-5); }
+.lesson-folds .lesson-intro, .lesson-more .lesson-intro { margin-top: var(--sp-3); }
+
+@media (max-width: 720px) {
+  .lesson-body h2:not(.lesson-hide) { margin-top: 44px; }
+  .lesson-show > h2:first-child { margin-top: 28px; }
+  .lesson-show .lb-types { grid-template-columns: 1fr 1fr; }
+  .lb-types li:nth-child(3) { border-left: 0; }
+  .lb-types li:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .lb-types b { font-size: 28px; }
+  .lb-conv li { gap: 8px; }
+  .lesson-show .lb-conv li > code { width: 64px; }
+  .lb-by { width: 74px; }
+  .lb-conv li > span:last-child { margin-left: 4px; font-size: var(--fs-ui); }
+  .lb-divide { flex-direction: column; align-items: flex-start; gap: 14px; padding: 20px 14px; }
+  .lb-groups { --dot: 30px; --gap: 6px; column-gap: 14px; }
+  .lb-groups .left { background: radial-gradient(circle, var(--warn) 9px, transparent 9.5px); }
+  .lesson-show .lb-stairs { gap: 6px; }
+  .lesson-show .lb-stairs code { font-size: var(--fs-body); }
+  .lb-stairs li > span { font-size: var(--fs-sm); }
+  .lb-stairs .w { display: none; }
+  .lb-stairs li:nth-child(1) > i { height: 116px; }
+  .lb-stairs li:nth-child(2) > i { height: 92px; }
+  .lb-stairs li:nth-child(3) > i { height: 68px; }
+  .lb-stairs li:nth-child(4) > i { height: 44px; }
+  .lb-quiz .qz-body:not(.pair) .qz-t code { font-size: var(--fs-body); }
+  .lesson-intro-b { padding: 0 var(--sp-4) var(--sp-4); }
+}
+
+/* SQL 1강 */
+.lesson-show > p:first-child { margin: 36px 0 18px; }
+.lesson-show .lb-four { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-4); margin-bottom: 28px; }
+.lb-mini { display: flex; justify-content: center; padding: 12px 0; border-radius: var(--r-l); background: var(--surface-subtle); }
+.lb-mini rect { fill: var(--bg); stroke: var(--line); stroke-width: 1.4; }
+.lb-mini .in { fill: var(--ok-s); stroke: var(--ok); }
+.lb-mini .on { fill: var(--ac-s); stroke: var(--ac); }
+.lb-mini .now { fill: var(--pri); stroke: var(--pri); }
+.lb-mini .out { fill: none; stroke: var(--mute); }
+.lb-mini path { stroke: var(--warn); stroke-width: 2.4; stroke-linecap: round; }
+.lb-four b { display: block; margin-top: 10px; font-size: var(--fs-lede); line-height: 1.5; }
+.lesson-show .lb-four code { display: block; padding: 0; border: 0; background: none; font-size: var(--fs-ui); font-weight: var(--fw-regular); line-height: 1.5; color: var(--mute); }
+
+.lesson .lb-sql { margin: 0 0 20px; border: 0; }
+.lb-sql-h { display: flex; align-items: center; padding: 10px 18px; background: var(--ide-head); font-size: var(--fs-sm); font-weight: var(--fw-medium); line-height: 1.5; color: var(--ide-mute); }
+.lb-sql-h > span { flex: 1; }
+.lesson .lb-sql-h .copy.copy-tx { width: auto; height: 32px; margin: -6px -10px; padding: 0 10px; font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--ide-mute); }
+.lesson .lb-sql-h .copy .ck, .lesson .lb-sql-h .copy.done .cp { display: none; }
+.lesson .lb-sql-h .copy.done .ck { display: inline; }
+.lesson .lb-sql pre { padding: 16px 18px; border-radius: 0; }
+.lb-sql pre i { font-style: normal; color: var(--syn-sql); }
+.lb-sql-out { padding: 14px 18px 18px; border-top: 1px solid var(--ide-line); }
+.lb-sql-out span { display: block; margin-bottom: 6px; font-size: var(--fs-sm); font-weight: var(--fw-medium); line-height: 1.5; color: var(--ide-mute); }
+.lb-sql-out samp { display: block; font-family: var(--font-mono); font-size: var(--fs-ui); line-height: 1.65; color: var(--play-bg); }
+
+.lb-table { margin-bottom: 20px; border: 1px solid var(--line); border-radius: var(--r-l); overflow: hidden; }
+.lb-table table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.lb-table th { padding: 9px 14px; font-family: var(--font-mono); font-size: var(--fs-sm); font-weight: var(--fw-semibold); line-height: 1.5; text-align: left; color: var(--mute); background: none; }
+.lb-table td { padding: 8px 14px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: var(--fs-body); line-height: 1.5; color: var(--mute); }
+.lb-table td:nth-child(2) { font-family: inherit; }
+.lb-table tr > :last-child { text-align: right; }
+.lb-table th:nth-child(1) { width: 12%; }
+.lb-table th:nth-child(2) { width: 38%; }
+.lb-table th:nth-child(3) { width: 26%; }
+.lb-table .on td { background: var(--ac-s); font-weight: var(--fw-semibold); color: var(--ink); }
+
+.lb-hits { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); margin-bottom: 20px; }
+.lb-hit { --hc: var(--ok); padding: 16px 18px 12px; border: 1px solid var(--line); border-radius: var(--r-l); }
+.lb-hit[data-on="no"] { --hc: var(--warn); }
+.lb-hit p { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; line-height: 1.5; }
+.lb-hit svg { flex: none; width: 20px; height: 20px; stroke-width: 2.4; color: var(--ok); stroke: var(--ok); }
+.lb-hit[data-on="no"] svg { color: var(--warn); stroke: var(--warn); }
+.lb-hit p b { flex: 1; }
+.lb-hit strong { font-weight: var(--fw-bold); color: var(--hc); }
+.lb-hit div i { display: block; height: 10px; margin-bottom: 5px; border-radius: 3px; background: var(--line); }
+.lb-hit div .on { background: var(--hc); }
+
+@media (max-width: 720px) {
+  .lesson-show > p:first-child { margin-top: 28px; }
+  .lesson-show .lb-four { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .lb-four li { margin-bottom: 10px; }
+  .lesson .lb-sql pre { font-size: 14.5px; white-space: pre-wrap; }
+  .lb-sql-out samp { font-size: var(--fs-sm); }
+  .lb-table th { padding: 9px 10px; }
+  .lb-table td { padding: 7px 10px; font-size: 14.5px; }
+  .lb-table th:nth-child(2) { width: 40%; }
+  .lb-table th:nth-child(3) { width: 25%; }
+  .lb-hits { grid-template-columns: 1fr; gap: 12px; }
+}

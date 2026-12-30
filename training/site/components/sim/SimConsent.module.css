@@ -1,13 +1,13 @@
 /* "93%가 동의한 카메라"에서만 쓰는 모양. 함께 쓰는 틀은 SimKit.module.css에 있어요. */
 
 /* 종이 서식. 모서리를 둥글리지 않고 겹선을 둘러 사이트의 카드와 구별해요. */
-.paper { max-width: var(--w-text); margin-top: var(--sp-5); padding: var(--sp-6) var(--sp-8) var(--sp-8); border: 3px double var(--line2); background: var(--card); }
+.paper { max-width: var(--w-text); margin-top: var(--sp-5); padding: var(--sp-6) var(--sp-8) var(--sp-8); border: 3px double var(--line); background: var(--card); }
 .paper header { padding-bottom: var(--sp-4); border-bottom: 2px solid var(--ink); text-align: center; }
-.paper header small { display: block; font-size: var(--fs-xs); color: var(--sub); }
+.paper header small { display: block; font-size: var(--fs-sm); color: var(--sub); }
 .paper header h3 { margin-top: var(--sp-2); font-size: var(--fs-h2); letter-spacing: 0.12em; }
 .paper > div h4 { margin: var(--sp-5) 0 0; }
 .signRow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); margin-top: var(--sp-8); font-size: var(--fs-sm); color: var(--sub); }
-.signRow span { padding-bottom: var(--sp-6); border-bottom: 1px solid var(--line2); }
+.signRow span { padding-bottom: var(--sp-6); border-bottom: 1px solid var(--line); }
 
 /* 결과 제목으로 옮겨 갈 때 위쪽 메뉴에 가리지 않게 해요. */
 .head { scroll-margin-top: calc(var(--top-h) + var(--sp-5)); outline: none; }
@@ -19,7 +19,7 @@
 .sheets figure { margin: 0; }
 .sheets figcaption { margin-bottom: var(--sp-1); font-size: var(--fs-ui); font-weight: var(--fw-semibold); }
 .sheets svg { display: block; width: 100%; height: auto; }
-.cell { fill: none; stroke: var(--line2); stroke-width: 1; }
+.cell { fill: none; stroke: var(--line); stroke-width: 1; }
 .told { fill: var(--warn-s); stroke: var(--warn); stroke-width: 2; }
 .ink { fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-linecap: round; }
 
@@ -52,14 +52,14 @@ button.line:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
 .deny { color: var(--ink); }
 .gap { color: var(--warn); }
 .desk { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; gap: var(--sp-6); margin-top: var(--sp-5); }
-.memo { padding: var(--sp-5); border: 1px solid var(--line2); border-top: 6px solid var(--line2); background: var(--card); animation: arrive 260ms ease-out; }
+.memo { padding: var(--sp-5); border: 1px solid var(--line); border-top: 6px solid var(--line); background: var(--card); animation: arrive 260ms ease-out; }
 .memo header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--sp-3); margin-bottom: var(--sp-2); font-size: var(--fs-ui); color: var(--sub); }
 .facts { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-4); margin: var(--sp-3) 0 0; padding: 0; list-style: none; font-size: var(--fs-sm); color: var(--sub); }
 .reply { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--sp-4); margin-top: var(--sp-5); }
 .memo .reply p { margin: 0; }
 .stamp { padding: var(--sp-2) var(--sp-3); border: 3px solid currentColor; border-radius: var(--r-s); font-size: var(--fs-h3); font-weight: var(--fw-extra); white-space: nowrap; transform: rotate(-7deg); animation: press 220ms 260ms ease-in backwards; }
 .gap.stamp { border-style: dashed; }
-.sheet { padding: var(--sp-4) var(--sp-5); border: 3px double var(--line2); background: var(--card); font-size: var(--fs-ui); }
+.sheet { padding: var(--sp-4) var(--sp-5); border: 3px double var(--line); background: var(--card); font-size: var(--fs-ui); }
 .sheet ol { margin: var(--sp-2) 0 0; padding: 0; list-style: none; }
 .sheet li { padding: var(--sp-3); border-left: 3px solid transparent; border-bottom: 1px solid var(--line); }
 .sheet li[aria-current] { border-left-color: var(--ac); background: var(--ac-s); }
@@ -68,7 +68,7 @@ button.line:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
 
 /* 5. 실제 사건: 주장과 회사의 말을 나란히 */
 .sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5); margin: var(--sp-3) 0; }
-.sides > div { padding-top: var(--sp-2); border-top: 2px solid var(--line2); }
+.sides > div { padding-top: var(--sp-2); border-top: 2px solid var(--line); }
 
 @keyframes arrive { from { opacity: 0; transform: translateY(-14px); } }
 @keyframes press { from { opacity: 0; transform: rotate(-7deg) scale(1.9); } }

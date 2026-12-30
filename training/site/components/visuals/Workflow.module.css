@@ -1,7 +1,7 @@
 .visual {
   min-width: 0;
   color: var(--ink);
-  font-size: 15px;
+  font-size: var(--fs-ui);
   line-height: 1.5;
   overflow-wrap: anywhere;
   container-type: inline-size;
@@ -48,7 +48,7 @@
   width: 18px;
   height: 18px;
   margin: 0;
-  accent-color: var(--ac);
+  accent-color: var(--pri);
 }
 
 .head {
@@ -70,7 +70,7 @@
 .lanes {
   margin-inline: 2.5em;
   padding-block: 3px 10px;
-  border-inline: 1px dashed var(--line2);
+  border-inline: 1px dashed var(--line);
   color: var(--sub);
   text-align: center;
 }
@@ -78,7 +78,7 @@
 .arrow {
   position: relative;
   padding: 3px 0 9px;
-  font-size: 14px;
+  font-size: var(--fs-sm);
 }
 
 .arrow i {
@@ -127,7 +127,7 @@
 .result strong { display: block; margin-bottom: 4px; color: var(--ink); }
 
 @container (max-width: 22rem) {
-  .actions button, .check, .result { font-size: 14px; }
+  .actions button, .check, .result { font-size: var(--fs-sm); }
 }
 
 @media (prefers-reduced-motion: no-preference) {

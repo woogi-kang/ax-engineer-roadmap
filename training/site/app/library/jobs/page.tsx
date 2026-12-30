@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronDown } from "lucide-react";
 import { ghBlob } from "@/lib/roadmap";
 import { renderRoadmapMd } from "@/lib/markdown";
 import { library } from "@/lib/library";
 import { PageHead } from "@/components/ui";
+import { Fold } from "@/components/LibShow";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, collectionPageJsonLd, pageMeta } from "@/lib/seo";
 import Jobs from "./Jobs";
@@ -44,7 +44,7 @@ export default async function JobsPage() {
           }),
         ]}
       />
-      <PageHead title="채용 현황" lede="AX 엔지니어, AI 에이전트 개발, FDE(고객사에 들어가 시스템을 만드는 엔지니어) 공고를 달마다 모았어요. 막대를 누르면 아래 목록이 걸러져요." />
+      <PageHead title="채용 현황" lede="AX, AI 에이전트, FDE 공고를 달마다 모아요." />
       {hiringTotal > 0 ? (
         <Jobs
           months={months}
@@ -53,25 +53,30 @@ export default async function JobsPage() {
           roles={ROLE_KO}
           tags={TAG_KO}
         >
-          <nav aria-label="채용 관련 자료">
-            <a href={ghBlob(src)}>월간 수집 기준</a>
-            <a href={ghBlob("research/hiring-signals.md")}>공고로 보는 AX 직무 해설</a>
-            <Link href="/roadmap/#stage-1">로드맵 1단계</Link>
-            <a href={ghBlob("LICENSE")}>자료 이용 조건</a>
-          </nav>
-          <div className="doc">
-            {await Promise.all(
-              topics.map(async ([title, md]) => (
-                <details key={title}>
-                  <summary>
-                    월간 조사 · {title}
-                    <ChevronDown aria-hidden="true" />
-                  </summary>
-                  <div className="in prose" dangerouslySetInnerHTML={{ __html: await renderRoadmapMd(src, md) }} />
-                </details>
-              )),
-            )}
-          </div>
+          <ul className="lb-links">
+            <li>
+              <a className="lk" href={ghBlob(src)}>달마다 모으는 기준</a>
+            </li>
+            <li>
+              <a className="lk" href={ghBlob("research/hiring-signals.md")}>공고로 보는 AX 직무 해설</a>
+            </li>
+            <li>
+              <Link className="lk" href="/ax-engineer/">AX 엔지니어란?</Link>
+            </li>
+            <li>
+              <Link className="lk" href="/roadmap/#stage-1">로드맵 1단계</Link>
+            </li>
+            <li>
+              <a className="lk" href={ghBlob("LICENSE")}>자료 이용 조건</a>
+            </li>
+          </ul>
+          {await Promise.all(
+            topics.map(async ([title, md]) => (
+              <Fold key={title} title={title}>
+                <div className="prose" dangerouslySetInnerHTML={{ __html: await renderRoadmapMd(src, md) }} />
+              </Fold>
+            )),
+          )}
         </Jobs>
       ) : (
         <p className="soonbox">아직 모은 달이 없어요.</p>

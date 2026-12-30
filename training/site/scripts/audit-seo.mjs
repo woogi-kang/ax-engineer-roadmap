@@ -113,6 +113,7 @@ const KEYWORDS = [
   { group: "핵심 직무·로드맵", query: "AX 엔지니어 로드맵", tokens: ["AX", "엔지니어", "로드맵"], target: "/roadmap/" },
   { group: "핵심 직무·로드맵", query: "AI 엔지니어 로드맵", tokens: ["AI", "엔지니어", "로드맵"], target: "/" },
   { group: "핵심 직무·로드맵", query: "AX 엔지니어 역할", tokens: ["AX", "엔지니어", "역할"], target: "/roadmap/role-model/" },
+  { group: "핵심 직무·로드맵", query: "AX 엔지니어란", tokens: ["AX", "엔지니어란"], target: "/ax-engineer/" },
   { group: "핵심 직무·로드맵", query: "AX 엔지니어 시작하기", tokens: ["AX", "엔지니어", "시작"], target: "/start/" },
 
   // 2. AX 엔지니어링 · 아키텍처
@@ -136,12 +137,17 @@ const KEYWORDS = [
 
   // 5. 개발 기초 무료 강의 (롱테일 유입)
   { group: "개발 기초(롱테일)", query: "개발 기초 무료 강의", tokens: ["개발", "기초", "강의"], target: "/lectures/" },
-  { group: "개발 기초(롱테일)", query: "파이썬 기초 강의", tokens: ["파이썬", "기초"], target: "/chapters/12-python-basics/" },
-  { group: "개발 기초(롱테일)", query: "SQL 기초 실습", tokens: ["SQL", "기초"], target: "/chapters/36-sql-basics/" },
-  { group: "개발 기초(롱테일)", query: "Docker 기초", tokens: ["Docker", "기초"], target: "/chapters/29-docker-basics/" },
+  { group: "개발 기초(롱테일)", query: "파이썬 기초 강의", tokens: ["파이썬", "기초", "강의"], target: "/lectures/python/" },
+  { group: "개발 기초(롱테일)", query: "SQL 기초 강의", tokens: ["SQL", "기초", "강의"], target: "/lectures/sql/" },
+  { group: "개발 기초(롱테일)", query: "Docker 강의", tokens: ["Docker", "강의"], target: "/lectures/docker-database/" },
+  { group: "개발 기초(롱테일)", query: "React 기초 강의", tokens: ["React", "기초", "강의"], target: "/lectures/react/" },
+  { group: "개발 기초(롱테일)", query: "Next.js 강의", tokens: ["Next.js", "강의"], target: "/lectures/nextjs/" },
+  { group: "개발 기초(롱테일)", query: "Git 강의", tokens: ["Git", "강의"], target: "/lectures/terminal-git/" },
+  { group: "개발 기초(롱테일)", query: "프롬프트 엔지니어링 강의", tokens: ["프롬프트", "엔지니어링", "강의"], target: "/lectures/llm-prompting/" },
+  { group: "개발 기초(롱테일)", query: "RAG 강의", tokens: ["RAG", "강의"], target: "/lectures/rag/" },
+  { group: "개발 기초(롱테일)", query: "MCP 강의", tokens: ["MCP", "강의"], target: "/lectures/mcp/" },
+  { group: "개발 기초(롱테일)", query: "로컬 LLM 강의", tokens: ["로컬", "LLM", "강의"], target: "/lectures/local-llm/" },
   { group: "개발 기초(롱테일)", query: "React 컴포넌트 강의", tokens: ["React", "컴포넌트"], target: "/chapters/85-react-components/" },
-  { group: "개발 기초(롱테일)", query: "Next.js 강의", tokens: ["Next.js", "라우팅"], target: "/chapters/96-next-routing/" },
-  { group: "개발 기초(롱테일)", query: "Git 기초 명령어", tokens: ["Git", "기초"], target: "/chapters/02-git-basics/" },
 ];
 
 function tokenMatchRatio(text, tokens) {

@@ -36,6 +36,8 @@ const aliases: Record<LogoKey, string> = {
   firebase: "파이어베이스 파베 firestore 파이어스토어",
   fastapi: "패스트API 패스트에이피아이 fast api 백엔드",
   tailwind: "tailwindcss 테일윈드", react: "리액트", claude: "클로드 하네스 harness agent",
+  huggingface: "허깅페이스", ollama: "올라마", mcp: "엠씨피 도구 호출", langchain: "랭체인 랭그래프",
+  compare: "", rag: "래그", ops: "", agent: "에이전트",
   cloud: "cloud aws gcp 아마존 구글 클라우드 배포",
 };
 
@@ -66,7 +68,8 @@ function contains(query: string, fields: (string | undefined)[]) {
   );
 }
 
-export function matchesChapter(c: Chapter, subject: Subject, query: string) {
+/** course는 과목 로고예요. AI 과목 강의는 강의 로고가 파이썬이라 "랭체인" 같은 말을 과목 로고로 찾아요. */
+export function matchesChapter(c: Chapter, subject: Subject, query: string, course?: LogoKey) {
   const tools = chapterLogos(c.no, c.track, c.dir);
   if (!inSubject(c, tools, subject)) return false;
   if (!query) return true;
@@ -75,6 +78,7 @@ export function matchesChapter(c: Chapter, subject: Subject, query: string) {
     c.label, c.title, c.deckTitle, c.short, c.keyword, c.track, c.stageTitle, c.groupTitle, c.goal, c.shortGoal, c.commands,
     ...subjects.filter((s) => s.key !== "all" && s.key !== "html" && inSubject(c, tools, s.key)).map((s) => s.name),
     ...tools.flatMap((key) => [LOGOS[key].title, aliases[key]]),
+    course ? LOGOS[course].title : "", course ? aliases[course] : "",
     c.trackKey === "py" ? "python" : "",
     c.trackKey === "react" ? "리액트" : "",
   ]);

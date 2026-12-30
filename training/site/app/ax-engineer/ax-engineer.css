@@ -1,0 +1,19 @@
+/* AX 엔지니어 소개(/ax-engineer/). 표, 접는 줄, 차례는 components/parts.css, 일이 끝나는 곳의 그림은 roadmap/[slug]/topic.css에 있어요. */
+.axe section[id] { scroll-margin-top: calc(var(--top-h) + var(--sp-6)); }
+.axe .ptable b { font-weight: var(--fw-semibold); color: var(--ink); }
+.axe .folds p, .axe-note { max-width: none; line-height: var(--lh-read); color: var(--sub); }
+.axe .axe-note { margin: var(--sp-4) 0 0; font-size: var(--fs-ui); color: var(--mute); }
+
+/* 공부 순서: 번호를 이은 줄 */
+.axe-path { list-style: none; margin: 0; padding: 0; }
+.axe-path > li { position: relative; padding: 0 0 var(--sp-6) 56px; }
+.axe-path > li:last-child { padding-bottom: 0; }
+.axe-path > li:not(:last-child)::before { content: ""; position: absolute; left: 19px; top: 44px; bottom: 4px; width: 2px; background: var(--line); }
+.axe-path > li > span { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--r-full); background: var(--ac-s); color: var(--ac); font-size: var(--fs-ui); font-weight: var(--fw-bold); }
+.axe-path b { display: block; padding-top: 6px; font-size: var(--fs-lede); font-weight: var(--fw-semibold); line-height: 1.5; }
+.axe-path p { line-height: 1.6; color: var(--sub); }
+.axe-links { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
+.axe-links a { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 40px; padding: 0 var(--sp-3); border-radius: var(--r-m); background: var(--surface-subtle); font-size: var(--fs-ui); font-weight: var(--fw-medium); }
+.axe-links a:hover { color: var(--ac); }
+/* 답 아래 링크 */
+.axe .folds a { display: inline-block; margin-top: var(--sp-2); color: var(--ac); text-decoration: underline; text-underline-offset: 3px; }

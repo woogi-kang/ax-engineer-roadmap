@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { load } from "@/lib/content";
-import { renderInline } from "@/lib/inline";
+import FilterChips from "@/components/FilterChips";
+import display from "@/content/course-display.json";
 import { Logo, PageHead } from "@/components/ui";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, pageMeta } from "@/lib/seo";
@@ -15,6 +16,9 @@ export const metadata: Metadata = pageMeta({
   keywords: ["미니 프로젝트", "복습 과제", "파이썬 실습 과제", "Git 실습", "개발 기초 무료 강의"],
 });
 
+/** 목록에 쓰는 짧은 설명. 자세한 목표는 프로젝트 화면에 있어요. */
+const goals: Record<string, string> = display.projectGoals;
+
 export default function ProjectsPage() {
   const { stages, projects } = load();
   const list = [...projects].sort((a, b) => a.stageNo - b.stageNo);
@@ -24,17 +28,22 @@ export default function ProjectsPage() {
       <PageHead
         crumb={[["개발 기초", "/lectures/"], ["미니 프로젝트"]]}
         title="미니 프로젝트"
-        lede="과목을 마친 뒤 혼자 만들어 보는 과제예요. 막히면 힌트를 열고, 다 만든 뒤에 예시 답안과 비교해요."
+        lede="과목 하나를 마칠 때마다 하나씩 만들어 봐요."
       />
-      <ul className="rows proj-list">
+      <div className="filters">
+        <FilterChips target="#proj-list" param="level" label="난이도" options={[...new Set(list.map((p) => p.level))].map((v) => ({ value: v, label: v }))} />
+      </div>
+      <ul className="rows" id="proj-list">
         {list.map((p) => (
-          <li key={p.dir}>
+          <li key={p.dir} data-f={p.level}>
             <Link className="row" href={`/lectures/projects/${p.dir}/`}>
+              <span className="ib"><Logo k={p.dir === "offline-inbox" ? "ollama" : stages[p.stageNo - 1].logo} size={28} /></span>
               <span className="tx">
                 <b>{p.title}</b>
-                <span dangerouslySetInnerHTML={{ __html: renderInline(p.goal) }} />
+                <span>{goals[p.dir] ?? `${p.stageTitle} 복습`}</span>
               </span>
-              <span className="meta"><span>{p.stageTitle}</span><span className="pj-h"><i aria-hidden style={{ width: `${(Number(p.hours) / 6) * 100}%` }} /></span><span className="pj-n">{p.hours}시간</span></span>
+              <span className="lv pj-lv" data-lv={p.level}>{p.level}</span>
+              <span className="pj-n">{p.hours}시간</span>
               <ChevronRight className="go" aria-hidden />
             </Link>
           </li>

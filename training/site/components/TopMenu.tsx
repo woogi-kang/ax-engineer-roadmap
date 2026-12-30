@@ -22,7 +22,7 @@ export default function TopMenu() {
     <>
       {MENU.map(([k, t, h]) => (
         <Link key={k} href={h} aria-current={k === cur ? (path === h ? "page" : "location") : undefined}>
-          {k === "jobs" ? <>채용<span className="jobs-suffix">&nbsp;현황</span></> : t}
+          {t}
         </Link>
       ))}
     </>

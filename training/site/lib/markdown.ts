@@ -14,6 +14,7 @@ import { visit } from "unist-util-visit";
 import type { Root, Element } from "hast";
 import { ROOT, REPO_URL } from "./content";
 import { rehypeHighlight } from "./highlight";
+import { publicImageSize } from "./image-size";
 
 const courseDir = /^(?:\d+-[a-z0-9-]+|extras\/[a-z0-9-]+)$/;
 const decks = path.join(ROOT, "site/public/decks");
@@ -55,6 +56,9 @@ export function mapRepoLink(fromDir: string, href: string): string {
   if ((m = rel.match(/^updates\/([^/]+)(\/README\.md)?$/))) return `/updates/${m[1]}/${h}`;
   if (/^updates(\/README\.md)?$/.test(rel)) return `/updates/${h}`;
   if ((m = rel.match(/^updates\/([^/]+)\/img\/(.+)$/))) return `/updates/${m[1]}/img/${m[2]}`;
+  if ((m = rel.match(/^blog\/([^/]+)(\/README\.md)?$/)) && m[1] !== "README.md") return `/blog/${m[1]}/${h}`;
+  if (/^blog(\/README\.md)?$/.test(rel)) return `/blog/${h}`;
+  if ((m = rel.match(/^blog\/([^/]+)\/img\/(.+)$/))) return `/blog/${m[1]}/img/${m[2]}`;
   if ((m = rel.match(folderLink))) {
     const zip = `${m[1]}/${m[2].replace("/", "-")}.zip`;
     const url = zip.startsWith("projects/") ? `/${zip}` : `/decks/${zip}`;
@@ -134,7 +138,11 @@ function rewrite(map: Mapper) {
         el.properties.target = "_blank";
         el.properties.rel = ["noopener"];
       }
-      if (el.tagName === "img") el.properties.loading = "lazy";
+      if (el.tagName === "img") {
+        el.properties.loading = "lazy";
+        const size = publicImageSize(nv);
+        if (size) Object.assign(el.properties, size);
+      }
       // 폴더 링크는 여는 대신 zip을 받으니, 받는 파일이라고 링크에 적어요
       if (el.tagName === "a" && /^\/(?:decks|projects)\/.+\.zip$/.test(nv)) {
         el.properties.download = zipName(nv);

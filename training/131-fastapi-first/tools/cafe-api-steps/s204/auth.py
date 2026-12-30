@@ -4,8 +4,8 @@ import jwt
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from pwdlib import PasswordHash
+from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
-from sqlmodel import select
 
 from db import get_session
 from models import Token, User, UserIn
@@ -62,7 +62,7 @@ def create_user(body: UserIn, session=Depends(get_session)) -> User:
 
 @router.post("/token")
 def login(form: OAuth2PasswordRequestForm = Depends(), session=Depends(get_session)) -> Token:
-    row = session.exec(select(UserRow).where(UserRow.name == form.username)).first()
+    row = session.scalars(select(UserRow).where(UserRow.name == form.username)).first()
     saved = DUMMY_HASH if row is None else row.password_hash
     ok = password_hash.verify(form.password, saved)
     if row is None or not ok:

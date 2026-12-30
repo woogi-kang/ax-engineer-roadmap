@@ -27,6 +27,12 @@ const svg = (paths: string[], cls: string): Element =>
   );
 const COPY = ["M8 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z", "M4 16V8a2 2 0 0 1 2-2"];
 const CHECK = ["M20 6 9 17l-5-5"];
+const CHEVRON = ["m9 18 6-6-6-6"];
+/** 누르면 펼쳐지는 줄. 강의의 "막힐 때"가 써요(components/lesson/lesson-body.css). */
+const fold = (title: ElementContent[], body: ElementContent[]) =>
+  h("details", "fold", [h("summary", null, [h("span", null, title), svg(CHEVRON, "go")]), h("div", "fold-b", body)]);
+/** 표의 한 칸을 마침표가 있는 한 문장으로 바꿔요. */
+const sentence = (cell: ElementContent[]) => h("span", null, [...cell, t(/[.!?]\s*$/.test(toString(h("p", null, cell))) ? " " : ". ")]);
 const FLOW_ARROW = ["M5 12h14", "m13 6 6 6-6 6"];
 const FLOW_ARROW_DOWN = ["M12 5v14", "m6 13 6 6 6-6"];
 const FLOW_ARROW_UP = ["M12 19V5", "m6 11 6-6 6 6"];
@@ -316,22 +322,10 @@ export function rehypeLesson() {
       if (tb && /^문제 해결/.test(sec)) {
         const { head, body } = rows(tb);
         if (head.length >= 2) {
-          out.push(
-            h(
-              "div",
-              "fixes",
-              body.map((r) =>
-                h("div", "fix", [
-                  h("div", "fix-m", [h("span", "fix-k", [t(head[0])]), h("div", null, r[0].children)]),
-                  h(
-                    "dl",
-                    null,
-                    r.slice(1).flatMap((c, i) => [h("dt", null, [t(head[i + 1] ?? "")]), h("dd", null, c.children)]),
-                  ),
-                ]),
-              ),
-            ),
-          );
+          // 앞의 다섯 줄만 먼저 보이고, 나머지는 한 번 더 접어요.
+          const folds = body.map((r) => fold(r[0].children, r.slice(1).map((c) => sentence(c.children))));
+          const rest = folds.length > 6 ? folds.splice(5) : [];
+          out.push(h("div", "folds", [...folds, ...(rest.length ? [fold([t(`오류 ${rest.length}개 더 보기`)], rest)] : [])]));
           continue;
         }
       }

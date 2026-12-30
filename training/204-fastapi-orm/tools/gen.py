@@ -39,10 +39,10 @@ CW = "#F6F5F1"
 V = RES["versions"]
 PK = V["packages"]
 MIG = PUR   # the color of a migration file
-REALN = f" 출력은 uv 0.14.0, Python 3.15.3, FastAPI {PK['fastapi']}, SQLModel {PK['sqlmodel']}, SQLAlchemy {PK['sqlalchemy']}로 리눅스에서 실제로 실행한 결과예요. 경로는 /Users/haneul로 바꿔 적었어요."
-ALEMN = f" 출력은 Alembic {PK['alembic']}, SQLModel {PK['sqlmodel']}, PostgreSQL 18.7로 리눅스에서 실제로 실행한 결과예요."
+REALN = f" 출력은 uv 0.14.0, Python 3.15.3, FastAPI {PK['fastapi']}, SQLAlchemy {PK['sqlalchemy']}으로 리눅스에서 실제로 실행한 결과예요. 경로는 /Users/haneul로 바꿔 적었어요."
+ALEMN = f" 출력은 Alembic {PK['alembic']}, SQLAlchemy {PK['sqlalchemy']}, PostgreSQL 18.7로 리눅스에서 실제로 실행한 결과예요."
 PSQLN = " psql 출력은 postgres:18 컨테이너(PostgreSQL 18.7)에서 실제로 실행한 결과예요."
-TESTN = f" 출력은 pytest {PK['pytest']}로 실제로 돌린 결과예요."
+TESTN = f" 출력은 pytest {PK['pytest']}으로 실제로 돌린 결과예요."
 
 exec(open(os.path.join(HERE, "base.py")).read())
 
