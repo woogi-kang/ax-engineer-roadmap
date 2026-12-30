@@ -670,5 +670,8 @@
   },
   "217-fastapi-ci/fastapi-ci-slides.pdf": {
     "htmlSha256": "cd93d1923e9126978d7ccec7b01748317900829cbc2f62eb63823790188b677d"
+  },
+  "218-fastapi-msa/fastapi-msa-slides.pdf": {
+    "htmlSha256": "75c439cd9f0b713524e78c7df469bea166cc03c2fbde14b436aa2b6169dfe803"
   }
 }

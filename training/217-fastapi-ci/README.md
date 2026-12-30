@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/217-fastapi-ci/fastapi-ci-slides.html) · [PDF 받기](https://axroadmap.com/decks/217-fastapi-ci/fastapi-ci-slides.pdf) | [FastAPI 22강 · 여러 장을 나눠 처리하기](../216-fastapi-bulk-upload) | [로컬 LLM 시작하기 1강 · 로컬 LLM은 언제 쓰나요](../180-why-local-llm) |
+| [브라우저로 열기](https://axroadmap.com/decks/217-fastapi-ci/fastapi-ci-slides.html) · [PDF 받기](https://axroadmap.com/decks/217-fastapi-ci/fastapi-ci-slides.pdf) | [FastAPI 22강 · 여러 장을 나눠 처리하기](../216-fastapi-bulk-upload) | [FastAPI 24강 · 백엔드를 쪼갤까 말까](../218-fastapi-msa) |
 
 <!-- /curriculum:top -->
 
@@ -338,6 +338,6 @@ python3 tools/gen.py slides && python3 tools/practice.py && python3 tools/verify
 
 <!-- curriculum:nav -->
 
-[← 이전: FastAPI 22강 · 여러 장을 나눠 처리하기](../216-fastapi-bulk-upload) · [커리큘럼](../README.md) · [다음: 로컬 LLM 시작하기 1강 · 로컬 LLM은 언제 쓰나요 →](../180-why-local-llm)
+[← 이전: FastAPI 22강 · 여러 장을 나눠 처리하기](../216-fastapi-bulk-upload) · [커리큘럼](../README.md) · [다음: FastAPI 24강 · 백엔드를 쪼갤까 말까 →](../218-fastapi-msa)
 
 <!-- /curriculum:nav -->
