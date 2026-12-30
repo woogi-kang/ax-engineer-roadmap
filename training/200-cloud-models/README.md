@@ -36,7 +36,7 @@
 | 2 · 세 가지를 코드 밖으로 | 6~8 | 환경 변수로 바꾼 `ask.py`, `local.env`로 실행, 파일을 안 줬을 때 |
 | 3 · 클라우드로 바꾸면 | 9~13 | 파일 세 개 견주기, 모델 이름만 틀렸을 때, 이름 짓는 법, 모델 목록 화면과 사용 목적 내기, 두 콘솔에서 물어보기 |
 | 4 · 어느 나라에서 처리되나요 | 14~17 | 리전 안과 지역 묶음과 전역, 두 리전에서 불러 본 결과, 보내는 글로 방식 정하기, 고르는 표 |
-| 5 · 키와 권한 | 18~20 | 키 대신 붙이는 신분, 오류 번호로 막힌 곳 찾기, 짧은 키와 긴 키 |
+| 5 · 키와 권한 | 18~20 | 키 대신 붙이는 신분, 짧은 키와 긴 키, 오류 번호로 막힌 곳 찾기 |
 | 6 · 같은 일을 에이전트에게 | 21~24 | 틀린 두 곳, 글자 그대로 들어간 키, 지워진 import와 남은 옛 줄, 사람이 하는 두 가지 |
 | 정리 | 25~27 | 막힐 때 보는 표, 언제 쓰나요, 한 장 요약 |
 
@@ -157,8 +157,8 @@ openai.NotFoundError: Error code: 404 - model 'openai.gpt-oss-120b' not found
 
 시작하기 전에 2강의 한도나 예산 알림부터 걸어요. AWS에서 도쿄나 서울처럼 리전을 고르려면 고급(advanced) 가입 계정이어야 해서, 지출 한도 대신 예산 알림을 걸어요. 값은 `bedrock.env.example`과 `gcp.env.example`을 복사해 채워요.
 
-- **Bedrock**: 콘솔에서 Bedrock API 키를 짧은 기한으로 만들어요. API 키로 부르려면 `bedrock-mantle:CreateInference`와 `bedrock-mantle:CallWithBearerToken`이 필요해요. 서버에 붙인 역할로 부르면 `bedrock-mantle:CreateInference`만 있으면 돼요.
-- **주소가 두 가지예요**: 문서에는 `bedrock-runtime`으로 시작하는 주소도 있어요. 그쪽은 모델 이름이 `openai.gpt-oss-120b-1:0`처럼 버전까지 붙고, 권한도 `bedrock:InvokeModel`이에요. 주소와 모델 이름은 같은 쪽 것끼리 써요.
+- **Bedrock**: 콘솔의 리전을 도쿄로 바꾼 뒤 Bedrock API 키를 짧은 기한으로 만들어요. 짧은 키는 만든 리전에서만 쓸 수 있어요. API 키로 부르려면 `bedrock-mantle:CreateInference`와 `bedrock-mantle:CallWithBearerToken`이 필요해요. `ask.py`는 키를 받는 코드라서, 서버에서는 붙인 역할로 짧은 키를 만들어 넣어요. 그때도 두 권한이 모두 필요해요.
+- **주소가 두 가지예요**: 문서에는 `bedrock-runtime`으로 시작하는 주소도 있어요. 지금 AWS가 권하는 쪽이에요. 그쪽은 모델 이름이 `openai.gpt-oss-120b-1:0`처럼 버전까지 붙고, 권한도 `bedrock:InvokeModel`이에요. 이 강의는 가까운 도쿄에서 답이 깨끗하게 온 `bedrock-mantle`을 써요. 주소와 모델 이름은 같은 쪽 것끼리 써요.
 - **Bedrock의 Claude**: Claude Opus 4.7보다 먼저 나온 모델(Sonnet 4.6, Haiku 4.5 등)은 모델 목록 화면의 `Submit use case details`에서 사용 목적을 계정마다 한 번 내야 부를 수 있어요. 적은 내용은 Anthropic에도 전해져요([모델 접근 안내](https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html), 2026-12-28 확인).
 - **Gemini platform**: `gcloud auth print-access-token`이 한 시간짜리 토큰을 보여 줘요.
 
@@ -174,7 +174,7 @@ uv run --env-file bedrock.env ask.py
 | --- | --- |
 | 연습이거나 데이터를 밖에 못 보내요 | 로컬 모델 |
 | 회사가 이미 클라우드를 써요 | 그 클라우드의 모델 서비스 |
-| 데이터가 한국 안에서만 처리돼야 해요 | 서울 리전 안 처리를 지원하는 모델 |
+| 데이터가 한국 안에서만 처리돼야 해요 | 서울에서 실제로 답하는 것을 확인한 모델 |
 | 갓 나온 모델을 바로 써야 해요 | 모델 회사의 API |
 
 서버와 모델이 같은 회사일 필요는 없어요. 토큰 값은 12강 견적에서 서버 값과 함께 봐요.
@@ -247,7 +247,7 @@ bash tools/demo.sh
 python3 tools/gen.py slides
 ```
 
-- `demo.sh`는 1절, 2절, 5절의 출력을 `tools/out/200-NN.txt`에 다시 받아요. Ollama가 켜져 있고 모델이 있어야 해요. 에이전트가 고친 기록은 `200-agent-short.txt`(짧은 부탁)와 `200-agent.txt`(줄을 적어 준 부탁)에 있고, 덱의 코드는 이 기록에서 와요. Ollama 0.40.26, `qwen3:4b-instruct-2507-q4_K_M`으로 2026-12-28에 받았어요. 5절은 2026-12-30에 다시 받았고, `num_ctx`를 32768로 둔 같은 모델을 썼어요.
+- `demo.sh`는 1절, 2절, 5절의 출력을 `tools/out/200-NN.txt`에 다시 받아요. Ollama가 켜져 있고 모델이 있어야 해요. 에이전트가 고친 기록은 `200-agent-short.txt`(짧은 부탁)와 `200-agent.txt`(줄을 적어 준 부탁)에, 세 번씩의 기록과 고친 파일은 이름 끝에 `-runs`가 붙은 파일에 있고, 덱의 코드는 이 기록에서 와요. Ollama 0.40.26, `qwen3:4b-instruct-2507-q4_K_M`으로 2026-12-28에 받았어요. 5절은 2026-12-30에 다시 받았고, `num_ctx`를 32768로 둔 같은 모델을 썼어요.
 - Bedrock은 2026-12-30에 강사 계정에서 불러 봤어요. `bedrock-mantle` 주소는 도쿄, 버지니아, 오리건에서 답했고 서울은 150초를 기다려도 답이 없었어요. `bedrock-runtime` 주소는 버지니아와 오리건에서 답했지만 답 앞에 생각한 글이 붙었고, 서울은 모델 이름이 틀렸다고 했어요. 수업 전에 서울을 다시 불러 보고, 되면 예시를 서울로 바꿔요.
 - GCP의 OpenAI 호환 주소는 문서로만 확인했어요(2026-12-28). 콘솔에서 물어본 화면은 있어요. [Bedrock의 주소와 API](https://docs.aws.amazon.com/bedrock/latest/userguide/endpoints.html), [gpt-oss-120b](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-oss-120b.html), [Gemini platform의 OpenAI 호환 주소](https://docs.cloud.google.com/gemini/platform/models/start/openai), [인증](https://docs.cloud.google.com/gemini/platform/models/migrate/openai/auth-and-credentials)
 - 모델 목록은 몇 달 만에 바뀌어요. 수업 전에 `gemini-3.5-flash`와 `gpt-oss-120b`가 아직 있는지 봐요.
