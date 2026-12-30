@@ -1,6 +1,6 @@
 # FastAPI 5강 · POST와 Pydantic으로 주문 받기
 
-> 2강에서 연습 서버에 보낸 주문 요청을 `~/shop-api`에 보내면 지금은 `404 Not Found`가 와요. 같은 서버에 `POST /orders`를 추가하고, 요청 본문에 필요한 값을 Pydantic 모델로 정해서 상품 번호가 없거나 수량이 틀린 주문을 422로 막아요.
+> 2강에서 연습 서버에 보낸 주문 요청을 `~/shop-api` 서버에 보내면 지금은 `404 Not Found`가 와요. 이 서버에 `POST /orders`를 추가해 주문을 받고, 상품 번호가 없거나 수량이 틀린 주문은 Pydantic 모델로 검사해서 422로 막아요.
 
 <!-- curriculum:top -->
 
@@ -12,7 +12,7 @@
 
 ## 학습 목표
 
-- 새로 만들 내용을 쿼리 대신 본문에 담는 이유를 서버 기록과 주소 길이로 설명해요.
+- 새 주문을 쿼리 대신 본문에 담는 이유를 서버 기록과 주소 길이를 들어 설명해요.
 - `class OrderIn(BaseModel):`에 필드 이름과 타입을 적고, 필드 이름을 JSON과 똑같이 `productId`로 쓰는 이유를 말해요.
 - `@app.post("/orders")`와 `def create_order(order: OrderIn):`으로 본문을 받고, `order.productId`처럼 값을 꺼내 새 주문을 `orders`에 추가해요.
 - `qty: int = Field(default=1, ge=1, le=10)`으로 기본값과 범위를 정해요.
@@ -47,7 +47,7 @@
 
 ### 실무 상황 (15쪽)
 
-상품 목록만 보내던 서버에 주문 기능을 붙이면, 이제 서버는 앱과 웹이 보낸 값을 저장해야 해요. 앱 화면에서 수량을 1개부터 10개까지만 고르게 만들어도 안심할 수는 없어요. 서버 주소를 아는 사람은 앱을 거치지 않고 curl로도 주문을 보내니까요. 화면 코드에 실수가 있으면 상품 번호가 빠지거나 수량 자리에 `"두 개"`라는 글자가 들어오기도 해요.
+상품 목록만 보내던 서버에 주문 기능을 붙이면, 앱과 웹에서 들어온 값을 서버에 저장하게 돼요. 앱 화면에서 수량을 1개부터 10개까지만 고르게 만들어도 안심할 수는 없어요. 서버 주소를 아는 사람은 앱을 거치지 않고 curl로도 주문을 보낼 수 있으니까요. 화면 코드에 실수가 있으면 상품 번호가 빠지거나 수량 자리에 `"두 개"`라는 글자가 들어오기도 해요.
 
 수량이 정수인지만 확인하는 서버에 스프링노트 50개와 -3개를 주문했더니, 두 주문이 모두 저장됐어요.
 
@@ -56,11 +56,11 @@
 {"id":3,"productId":1,"qty":-3,"status":"접수"}
 ```
 
-스프링노트는 한 개에 4,500원이라서, -3개짜리 주문을 합산하면 매출이 13,500원 줄어요.
+스프링노트는 한 개에 4,500원이라서, -3개 주문까지 매출에 더하면 합계가 13,500원 줄어요.
 
 ### 배우는 내용 (7쪽)
 
-요청 본문(request body)은 HTTP 요청에서 헤더 다음에 오는 데이터예요. 2강에서 curl의 `-d` 뒤에 적은 JSON이 본문이었어요. FastAPI에서는 본문에 필요한 값을 클래스로 적어요. Pydantic의 `BaseModel`을 상속한 이 클래스를 모델이라고 하고, 모델에 적은 `productId`와 `qty` 같은 값을 필드라고 해요.
+요청 본문(request body)은 HTTP 요청에서 헤더 다음에 오는 데이터예요. 2강에서 curl의 `-d` 뒤에 적은 JSON이 본문이었어요. FastAPI에서는 본문에 필요한 값을 클래스로 적고, 검사는 Pydantic에 맡겨요. Pydantic은 데이터의 타입과 범위를 검사하는 파이썬 라이브러리예요. Pydantic의 `BaseModel`을 상속한 클래스를 모델이라고 하고, 모델에 적은 `productId`와 `qty` 같은 값을 필드라고 해요.
 
 ```mermaid
 flowchart LR
@@ -84,7 +84,7 @@ flowchart LR
 | `{'productId': 1, 'qty': 2}` | 본문이 JSON 형식이 아니에요 | `json_invalid` |
 | `{"productId": 1, "qty": "2"}` | 통과, qty는 정수 2 | 통과, qty는 정수 2 |
 
-통과한 본문과 막힌 본문은 같아요. 차이는 배송지나 쿠폰 번호 같은 항목을 추가할 때 커져요. 직접 작성한 함수에는 항목마다 `if`와 오류 문구를 더 써야 하지만, 모델에는 필드를 한 줄씩 추가하면 돼요.
+여섯 본문의 통과와 실패는 두 방법이 똑같아요. 차이는 배송지나 쿠폰 번호 같은 항목을 추가할 때 커져요. 직접 작성한 함수에는 항목마다 `if`와 오류 문구를 더 써야 하지만, 모델에는 필드를 한 줄씩 추가하면 돼요.
 
 ### 주문을 본문에 담는 이유 (3~6쪽)
 
@@ -94,7 +94,7 @@ flowchart LR
  ▕  127.0.0.1:54523 - "POST /orders?productId=1&qty=2 HTTP/1.1" 200
 ```
 
-상품 번호와 수량 대신 배송지나 전화번호를 이렇게 보내면 개인정보가 서버 기록에 쌓여요. 항목이 늘 때마다 주소가 길어지고, 너무 긴 주소는 서버가 받지 않는다는 문제도 있어요. 본문에 담으면 기록에는 `POST /orders`만 남고, 항목이 늘어도 주소는 바뀌지 않아요.
+배송지나 전화번호까지 쿼리로 보내면 개인정보가 서버 기록에 쌓여요. 항목이 늘 때마다 주소도 길어지는데, 너무 긴 주소는 서버가 받지 않아요. 본문에 담으면 기록에는 `POST /orders`만 남고, 항목이 늘어도 주소는 바뀌지 않아요.
 
 ### BaseModel로 본문 받기 (8~13쪽)
 
@@ -104,7 +104,7 @@ class OrderIn(BaseModel):
     qty: int
 ```
 
-필드는 1강의 타입 힌트처럼 `이름: 타입`으로 적어요. `__init__`은 `BaseModel`이 만들어 주니 따로 적지 않아요. 파이썬에서는 이름을 `product_id`처럼 짓는 편이지만, 여기서는 JSON의 이름인 `productId`를 그대로 써요. FastAPI가 두 이름을 글자 그대로 비교하기 때문이에요. 모델에만 `product_id`라고 적으면, `productId`를 보낸 요청에 본문에서 `product_id`를 찾지 못했다는 422가 와요.
+필드는 1강의 타입 힌트처럼 `이름: 타입`으로 적어요. `__init__`은 `BaseModel`이 만들어 주니 따로 적지 않아요. 파이썬에서는 이름을 `product_id`처럼 짓는 편이지만, 여기서는 JSON의 이름인 `productId`를 그대로 써요. FastAPI가 두 이름을 글자 그대로 비교하기 때문이에요. 모델의 필드만 `product_id`로 바꾸고 `productId`가 든 요청을 보내면, 본문에 `product_id`가 없다는 422가 와요.
 
 ```python
 @app.post("/orders")
@@ -129,7 +129,7 @@ def create_order(order: OrderIn):
 | `qty: int = 1` | 1개로 저장돼요 | 저장돼요 | 저장돼요 |
 | `qty: int = Field(default=1, ge=1, le=10)` | 1개로 저장돼요 | 422 `less_than_equal` | 422 `greater_than_equal` |
 
-`ge`는 greater than or equal, `le`는 less than or equal의 약자예요. 그래서 경계값인 1개와 10개도 받아요. 막힌 주문은 `orders`에 들어가지 않으니 번호도 차지하지 않아요. 50개와 0개를 먼저 보내 422를 받은 뒤 수량을 빼고 주문하면, 그 주문의 id는 1이에요. 정한 규칙은 `/docs`의 `OrderIn` 스키마에도 나와요. 기본값은 `default`, 1과 10은 `minimum`과 `maximum`이에요.
+`ge`는 greater than or equal, `le`는 less than or equal의 약자예요. 그래서 경계값인 1개와 10개도 받아요. 막힌 주문은 `orders`에 추가되지 않아서 주문 번호도 늘지 않아요. 50개와 0개를 먼저 보내 422를 받은 뒤 수량을 빼고 주문하면, 그 주문의 id는 1이에요. `/docs`의 `OrderIn` 스키마(필드 이름과 규칙을 적은 문서)에도 기본값은 `default`로, 1과 10은 `minimum`과 `maximum`으로 나와요.
 
 ### 422 응답 읽기 (18~21쪽)
 
@@ -154,9 +154,9 @@ def create_order(order: OrderIn):
 
 ### 모델이 막지 못하는 주문과 서버 오류 (28~31쪽)
 
-`OrderIn`은 본문만 검사하고 상품 목록은 확인하지 않아요. 그래서 없는 상품인 99번도, 품절인 볼펜(2번)도 주문이 저장돼요. 두 주문은 6강에서 `products`를 조회해 거절해요.
+`OrderIn`은 본문만 검사하고 상품 목록은 확인하지 않아요. 그래서 없는 상품인 99번을 주문해도, 품절인 볼펜(2번)을 주문해도 그대로 저장돼요. 두 주문은 6강에서 `products`를 조회해 거절해요.
 
-`order["productId"]`처럼 대괄호로 값을 꺼내면 `500 Internal Server Error`가 와요. 이유는 서버 터미널의 `TypeError: 'OrderIn' object is not subscriptable`에서 확인해요. 422가 오면 보낸 요청을 고치고, 500이 오면 서버 코드를 고쳐요.
+`order["productId"]`처럼 대괄호로 값을 꺼내면 `500 Internal Server Error`가 와요. 응답에는 이유가 없으니 서버 터미널을 봐요. `TypeError: 'OrderIn' object is not subscriptable`은 `OrderIn` 객체에 대괄호를 쓸 수 없다는 뜻이에요. 422가 오면 보낸 요청을 고치고, 500이 오면 서버 코드를 고쳐요.
 
 주문은 메모리에만 저장돼 있어서 `main.py`를 저장해 서버가 다시 시작하면 사라져요. 8강에서 PostgreSQL로 옮겨요. 새 주문을 만들었을 때의 상태 코드도 아직 `200`이고, `201 Created`로 바꾸는 방법은 6강에서 배워요.
 
@@ -349,7 +349,7 @@ curl -X POST -H "Content-Type: application/json" -d '{"productId": 1, "qty": 10}
 | `"type":"model_attributes_type"`, `Input should be a valid dictionary or object to extract fields from` | `-H "Content-Type: application/json"`을 빠뜨렸어요 | 헤더를 추가하거나 `--json`을 써요 |
 | `"loc":["body"],"msg":"Field required","input":null` | `-d`를 빠뜨려서 본문이 없어요 | `-d` 뒤에 주문을 적어 보내요 |
 | `500 Internal Server Error`, 서버에 `TypeError: 'OrderIn' object is not subscriptable` | `order["productId"]`처럼 대괄호로 값을 꺼냈어요 | `order.productId`로 고쳐요 |
-| `GET /orders`가 `[]` | `main.py`를 저장하거나 `Ctrl+C`로 종료해서 서버가 다시 시작했어요 | 주문이 메모리에만 있어서 사라졌어요. 다시 주문하고, 저장은 8강에서 PostgreSQL로 해요 |
+| `GET /orders`가 `[]` | `main.py`를 저장하거나 `Ctrl+C`로 종료한 뒤 다시 실행해서, 메모리에만 있던 주문이 사라졌어요 | 주문을 다시 보내요. 8강에서 PostgreSQL에 저장하면 다시 시작해도 남아요 |
 | 오류 없이 `"memo"` 같은 필드가 사라져요 | 모델에 없는 필드라서 무시됐어요 | 저장할 값이면 모델에 필드를 추가하고, 함수에서 `new`에도 넣어요 |
 
 ## 강사용

@@ -144,9 +144,9 @@ o.append(big(1490, t2.top + 4, 334, "0", "건", "받은 새 주문", SUB, 1))
 o.append(note_box(1130, t2.top + 210, 694, b("요청마다 서버가 하는 일") + "<br>토큰을 확인하고, 데이터베이스에 연결해서 주문을 모두 읽어요", OR, 2, 29))
 o.append(note_box(1130, t2.top + 380, 694, "화면 하나를 10시간 열어 두면 " + b("36,000번", RED) + "이에요. 화면이 다섯 개면 18만 번이에요", RED, 3, 29))
 o.append(caption(t2.top + t2.h + 60, "간격을 늘리면 요청은 줄지만, 새 주문도 그만큼 늦게 떠요", 4, size=30))
-W("poll", o, "화면이 정해진 간격으로 다시 요청하는 방식을 폴링이라고 해요. 1초마다 열 번을 요청하는 동안 새 주문은 없었고, 서버 터미널에는 같은 줄이 열 번 남았어요. 서버는 매번 토큰을 확인하고 데이터베이스에 연결해서 주문을 모두 읽었어요. 36,000번은 1초에 한 번씩 10시간 동안 요청한다고 보고 계산한 값이에요. 30초쯤 늦어도 되는 화면이라면 폴링이 가장 단순하고, 그것으로 충분해요. 출고 화면처럼 바로 떠야 하면 간격을 줄여야 해서 새 주문이 없는 요청이 많아져요.")
+W("poll", o, "화면이 정해진 간격으로 다시 요청하는 방식을 폴링이라고 해요. 1초마다 열 번을 요청하는 동안 새 주문은 없었고, 서버 터미널에는 같은 줄이 열 번 남았어요. 서버는 매번 토큰을 확인하고 데이터베이스에 연결해서 주문을 모두 읽었어요. 36,000번은 1초에 한 번씩 10시간 동안 요청한다고 보고 계산한 값이에요. 30초쯤 늦어도 되는 화면이라면 가장 단순한 폴링으로 충분해요. 출고 화면처럼 바로 떠야 하면 간격을 줄여야 해서 새 주문이 없는 요청이 많아져요.")
 
-o = [sec("flow")] + head(P1, "연결을 유지하면 서버가 먼저 보낼 수 있어요")
+o = [sec("flow")] + head(P1, "보통 요청, SSE, WebSocket의 차이")
 LANE = [("보통 요청", SUB, "요청 한 번에 응답 한 번", [(0, "d"), (1, "u")], "상품 조회, 주문", None),
         ("SSE", SSE, "요청 한 번에 서버가 계속 보내요", [(0, "d"), (1, "u"), (2, "u"), (4, "u")], "출고 화면에 새 주문 보내기", 1),
         ("WebSocket", WS, "양쪽이 아무 때나 보내요", [(0, "d"), (1, "u"), (2, "d"), (3, "d"), (4, "u")], "고객과 상담원의 대화방", 2)]
@@ -209,7 +209,7 @@ W("wire", o, "SSE 응답은 글자예요. data: 뒤에 값을 적고 빈 줄로 
 
 KF = F["k/forever"]
 a_ = line_no(KF, "@router.get(") + 1
-o = [sec("kitchen_code")] + head(P2, "1초마다 새 주문을 찾아서 있을 때만 보내요")
+o = [sec("kitchen_code")] + head(P2, "1초마다 찾아서 새 주문만 보내는 packing.py")
 ed = PYED(96, 190, 1728, KF, a_, len(KF), 27)
 o.append(ed.html())
 i1, i2, i3, i4 = ed.find("dependencies"), ed.find("while True"), ed.find("to_thread"), ed.find("yield")
@@ -292,7 +292,7 @@ W("eventsource", o, "SSE를 검색하면 브라우저에 들어 있는 EventSour
 a_ = next(k for k, l in enumerate(KH) if "async function read(res)" in l)
 z_ = next(k for k in range(a_, len(KH)) if KH[k] == "  }")
 RD = [l[2:] for l in KH[a_:z_ + 1]]
-o = [sec("reader")] + head(P3, "받은 글자를 빈 줄에서 나눠 주문을 꺼내요")
+o = [sec("reader")] + head(P3, "받은 글자를 빈 줄에서 나눠 주문 꺼내기")
 ed = PYED(96, 190, 1080, None, a_ + 1, z_ + 1, 25, lines=RD, fname="packing.html", lang="JS")
 o.append(ed.html())
 o.append(ed.lsp(1, ed.find("getReader"), 1, CLI))
@@ -339,7 +339,7 @@ def short(r):
 msg = json.loads(clean(pr[1]["out"]))["detail"][0]["msg"]
 RW = [[*short(pr[0]), m("200", SRV), clean(pr[0]["out"])], [*short(pr[1]), m("422", RED), msg], [*short(pr[2]), m("403", RED), json.loads(clean(pr[2]["out"]))["detail"]]]
 o.append(table(96, e2.top + e2.h + 18, 1728, [("보낸 사람", 180), ("보낸 값", 440), ("상태 코드", 130), ("응답", 978)], [[c if c.startswith("<") else e(c) for c in r] for r in RW], 26, 66, attrs=STAGGER(3, 120), mono_cols=(1, 3)))
-W("patch", o, "완료 버튼을 누르면 화면이 PATCH /orders/번호를 보내요. PATCH는 2강에서 본 메서드예요. PUT은 전체를 바꾸고 PATCH는 일부만 바꿔요. Literal에는 받을 수 있는 값을 적어요. str로 두면 다 됨처럼 아무 문자열이나 저장돼서 출고 화면이 그 주문을 찾지 못해요. 고객이 보내면 get_admin이 403으로 막아요. 출고 화면에는 접수 상태인 주문만 보내니, 완료로 바꾼 주문은 화면을 다시 열어도 나오지 않아요. 표의 422는 응답에서 msg만, 403은 detail만 옮겼어요.")
+W("patch", o, "완료 버튼을 누르면 화면이 PATCH /orders/번호를 보내요. PATCH는 2강에서 본 메서드예요. PUT은 전체를 바꾸고 PATCH는 일부만 바꿔요. Literal에는 받을 수 있는 값을 적어요. str로 두면 ‘다 됨’처럼 아무 문자열이나 저장돼서 출고 화면이 그 주문을 찾지 못해요. 고객이 보내면 get_admin이 403으로 막아요. 출고 화면에는 접수 상태인 주문만 보내니, 완료로 바꾼 주문은 화면을 다시 열어도 나오지 않아요. 표의 422는 응답에서 msg만, 403은 detail만 옮겼어요.")
 
 ra, rl = SC["resume_all"][0], SC["resume_last"][0]
 ids = [json.loads(clean(r["out"]))["id"] for r in SC["resume_orders"]]

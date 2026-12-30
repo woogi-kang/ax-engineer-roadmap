@@ -147,7 +147,7 @@ cov.append(svgpath("cov-req", "M1300,440 L1450,440"))
 cov.append(svgpath("cov-res", "M1600,620 L1450,620"))
 cov.append(p(f"position:absolute;left:1310px;top:414px;width:280px;padding:8px 0;border-radius:12px;background:#E79A2C;text-align:center;font-family:{MONO};font-size:26px;font-weight:700;color:{INK}", "GET /products/9", PATH(3, "cov-req", 1300)))
 cov.append(p(f"position:absolute;left:1310px;top:594px;width:280px;padding:8px 0;border-radius:12px;background:#FF8A80;text-align:center;font-family:{MONO};font-size:26px;font-weight:700;color:{INK}", "404 Not Found", PATH(4, "cov-res", 1300)))
-W("cover", cov, "5강에서 만든 서버는 없는 상품을 주문해도, 품절인 볼펜을 주문해도 200으로 응답해요. 그래서 쇼핑몰 화면은 실패한 주문에도 주문 번호를 보여 줘요. 이번 강의에서는 이 서버를 고쳐요. 실패하면 raise HTTPException으로 404나 400을 보내고, 주문이 만들어지면 201을 보내고, 응답에 들어갈 필드는 응답 모델로 정해요. 1강에서 배운 raise와 반환 타입 문법을 그대로 써요." + f" 쓴 버전은 {V_FASTAPI}, Pydantic {V['pydantic']}, Uvicorn {V['uvicorn']}, fastapi-cli {V['fastapi-cli']}, Python {V['python']}, uv 0.14.0이에요.")
+W("cover", cov, "5강에서 만든 서버는 없는 상품을 주문해도, 품절인 볼펜을 주문해도 200으로 응답해요. 그래서 쇼핑몰 화면은 실패한 주문에도 주문 번호를 보여 줘요. 실패하면 raise HTTPException으로 404나 400을, 주문이 만들어지면 201을 보내도록 이 서버를 고쳐요. 응답에 들어갈 필드는 응답 모델로 정해요. 1강에서 배운 raise와 반환 타입 문법을 그대로 써요." + f" 사용한 버전은 {V_FASTAPI}, Pydantic {V['pydantic']}, Uvicorn {V['uvicorn']}, fastapi-cli {V['fastapi-cli']}, Python {V['python']}, uv 0.14.0이에요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
@@ -175,7 +175,7 @@ logs = [l for i in range(4) for l in slog("start", i)]
 ts = sterm(96, tc.top + tc.h + 24, 1728, logs, 22, attrs=fade(5))
 o.append(ts.html())
 need("why", "bottom", ts.top + ts.h, 1030)
-W("why", o, "5강 끝 코드를 그대로 실행하고 curl을 네 번 보냈어요. 없는 99번 상품을 주문하자 200 OK와 함께 1번 주문이 만들어졌고, 품절인 2번 볼펜도 2번 주문으로 저장됐어요. 없는 9번 상품을 조회하면 본문에는 없다는 안내가 있지만 상태 코드는 200이에요. 마지막으로 스프링노트 2개를 제대로 주문한 요청에도 200이 왔어요. 2강에서 새로 만들었을 때는 201 Created를 쓴다고 배웠어요. 5강 코드에는 상태 코드를 정한 곳이 없어서 FastAPI가 모두 기본값 200으로 보냈어요. 이 강의의 슬라이드는 응답 헤더를 빼고 상태 줄과 본문만 보여 주는 곳이 많고, 긴 줄은 터미널처럼 다음 줄로 넘겼어요." + CURLN)
+W("why", o, "5강의 완성 코드를 그대로 실행하고 curl을 네 번 보냈어요. 없는 99번 상품을 주문하자 200 OK와 함께 1번 주문이 만들어졌고, 품절인 2번 볼펜도 2번 주문으로 저장됐어요. 없는 9번 상품을 조회하면 본문에는 없다는 안내가 있지만 상태 코드는 200이에요. 마지막으로 스프링노트 2개를 제대로 주문한 요청에도 200이 왔어요. 2강에서 데이터를 새로 만들면 201 Created로 응답한다고 배웠어요. 5강 코드에는 상태 코드를 정한 곳이 없어서 FastAPI가 모두 기본값 200으로 보냈어요. 이 강의의 슬라이드는 응답 헤더를 빼고 상태 줄과 본문만 보여 주는 곳이 많고, 긴 줄은 터미널처럼 다음 줄로 넘겼어요." + CURLN)
 
 # the client cannot tell
 o = H("why_app", P1, "res.ok만 확인하는 화면은 실패를 알 수 없어요")
@@ -193,7 +193,7 @@ RW = [("GET /products/9 · 없는 상품", "404 Not Found", "200 OK"), ("POST /o
 o.append(table(96, TBL_Y, 1728, cols, [[e(a), e(b), e(c)] for a, b, c in RW], 26, 62,
                colors={**{(r, 1): RESP for r in range(4)}, **{(r, 2): RED for r in range(4)}}, mono_cols=(0, 1, 2), attrs=STAGGER(3, 90)))
 need("why_app", "bottom", TBL_Y + 50 + 4 * 62, 1030)
-W("why_app", o, "화면 코드에서 보면 무엇이 문제인지 알 수 있어요. 2강과 React 14강에서는 fetch 응답이 성공인지 res.ok로 판단했어요. 상태 코드가 200번대면 true, 아니면 false예요. 없는 9번 상품을 요청했는데 res.ok가 true로 나와서, 화면은 이름도 가격도 없는 객체로 상품 상세를 그리게 돼요. 아래 표에는 2강에서 배운 상태 코드와 5강 서버가 보낸 상태 코드를 나란히 적었어요. 네 요청에 모두 200이 왔어요. 어떤 상황에 어떤 상태 코드를 보낼지는 서버 코드에서 정해야 해요." + NODEN)
+W("why_app", o, "2강과 React 14강에서는 fetch 응답이 성공인지 res.ok로 판단했어요. 상태 코드가 200번대면 true, 아니면 false예요. 없는 9번 상품을 요청했는데 res.ok가 true로 나와서, 화면은 이름도 가격도 없는 객체로 상품 상세를 그리게 돼요. 아래 표에는 2강에서 배운 상태 코드와 5강 서버가 보낸 상태 코드를 나란히 적었어요. 네 요청에 모두 200이 왔어요. 어떤 상황에 어떤 상태 코드를 보낼지는 서버 코드에서 정해야 해요." + NODEN)
 
 # big picture
 o = H("big", P1, "실패는 raise로, 성공은 return으로 응답해요")
@@ -282,7 +282,7 @@ o.append(e129.html())
 o.append(e129.mark(6, 2, "raise", RED))
 o.append(note(1260, e129.top + e129.h + 20, 564, "raise가 실행되면 return qty는 실행되지 않아요. read_product의 return product도 마찬가지예요.", SUB, 24, fade(6)))
 need("after", "bottom", lg.top + lg.h, 1030)
-W("after", o, "raise 앞뒤에 print를 하나씩 넣고 9번을 요청했어요. find_product가 None을 반환해서 if 안으로 들어가고, 첫 번째 print가 서버 터미널에 없는 번호: 9를 출력해요. 다음 줄의 raise에서 함수가 끝나기 때문에 바로 아래 print도, 맨 아래 return product도 실행되지 않아요. 서버 터미널에는 첫 print의 출력과 404로 끝나는 요청 기록만 남아요. 1강의 check_qty에서도 raise ValueError가 실행되면 return qty는 실행되지 않았어요. 1강에서는 except로 오류를 처리했지만, HTTPException은 FastAPI가 처리해서 응답으로 바꿔요. 그래서 우리 코드에는 try를 쓰지 않아요. 확인이 끝나면 두 print는 지우세요.")
+W("after", o, "raise 앞뒤에 print를 하나씩 넣고 9번을 요청했어요. find_product가 None을 반환해서 if 안으로 들어가고, 첫 번째 print가 서버 터미널에 \"없는 번호: 9\"를 출력해요. 다음 줄의 raise에서 함수가 끝나기 때문에 바로 아래 print도, 맨 아래 return product도 실행되지 않아요. 서버 터미널에는 첫 print의 출력과 404로 끝나는 요청 기록만 남아요. 1강의 check_qty에서도 raise ValueError가 실행되면 return qty는 실행되지 않았어요. 1강에서는 except로 오류를 처리했지만, HTTPException은 FastAPI가 처리해서 응답으로 바꿔요. 그래서 우리 코드에는 try를 쓰지 않아요. 확인이 끝나면 두 print는 지우세요.")
 
 # return next to raise
 o = H("ret_raise", P2, "return과 raise 비교")
@@ -346,7 +346,7 @@ o.append(tp.html())
 o.append(tp.box(3, status_line(tp.lines), "400 Bad Request", RED))
 o.append(caption(tp.top + tp.h + 30, "둘 다 요청을 보낸 쪽이 고쳐요. 404면 주소를, 400이면 본문을 확인해요", 4, SUB, 28))
 need("why400", "bottom", tp.top + tp.h + 30 + 44, 1030)
-W("why400", o, "둘 다 없는 상품인데 조회는 404, 주문은 400으로 응답해요. GET /products/9에서는 주소가 9번 상품을 가리키는데 그 상품이 없으니 404를 보내요. POST /orders의 주소는 주문 목록이고, 이 주소는 서버에 있어요. 본문에 적힌 productId 값이 틀렸기 때문에 요청 내용이 잘못됐다는 400을 보내요. 2강의 연습 서버에 없는 상품을 주문했을 때도 400이 왔어요. 4로 시작하는 상태 코드는 요청을 보낸 쪽이 고쳐야 한다는 뜻이에요. 404를 받으면 주소의 번호를, 400을 받으면 본문의 값을 고쳐요.")
+W("why400", o, "둘 다 없는 상품인데 조회는 404, 주문은 400으로 응답해요. GET /products/9에서는 주소가 9번 상품을 가리키는데 그 상품이 없으니 404를 보내요. POST /orders의 주소는 주문 목록이고, 이 주소는 서버에 있어요. 본문에 적힌 productId 값이 틀렸기 때문에 요청 내용이 잘못됐다는 뜻의 400을 보내요. 2강의 연습 서버에 없는 상품을 주문했을 때도 400이 왔어요. 4로 시작하는 상태 코드는 요청을 보낸 쪽이 고쳐야 한다는 뜻이에요. 404를 받으면 주소의 번호를, 400을 받으면 본문의 값을 고쳐요.")
 
 # 422 and 400
 o = H("v422", P2, "422는 함수 실행 전에, 400은 함수 안에서 보내요")
@@ -367,7 +367,7 @@ o.append(t4.html())
 o.append(t4.box(4, status_line(t4.lines, 0), "422 Unprocessable Content", RED))
 o.append(t4.box(4, status_line(t4.lines, 1), "400 Bad Request", RED))
 need("v422", "bottom", t4.top + t4.h, 1030)
-W("v422", o, "4강과 5강에서 본 422는 이번에 만든 400보다 먼저 검사해요. 요청이 오면 FastAPI가 본문을 OrderIn과 비교해요. qty가 0이면 1 이상이라는 규칙에 맞지 않아서 create_order를 호출하지 않고 422를 보내요. 형식이 맞으면 create_order가 실행되고, 상품이 없거나 품절이면 우리 코드가 400을 보내요. 그래서 422의 detail에는 FastAPI가 만든 영어 오류 목록이, 400의 detail에는 우리가 적은 한국어 문장이 들어 있어요. FastAPI는 products에 어떤 상품이 있는지 모르기 때문에, 상품이 있는지와 품절인지는 create_order에서 검사해야 해요.")
+W("v422", o, "4강과 5강에서 본 422는 이번에 만든 400보다 먼저 나와요. 요청이 오면 FastAPI가 본문을 OrderIn과 비교해요. qty가 0이면 1 이상이라는 규칙에 맞지 않아서 create_order를 호출하지 않고 422를 보내요. 형식이 맞으면 create_order가 실행되고, 상품이 없거나 품절이면 우리 코드가 400을 보내요. 그래서 422의 detail에는 FastAPI가 만든 영어 오류 목록이, 400의 detail에는 우리가 적은 한국어 문장이 들어 있어요. FastAPI는 products에 어떤 상품이 있는지 모르기 때문에, 상품이 있는지와 품절인지는 create_order에서 검사해야 해요.")
 
 # 201
 o = H("s201", P2, "주문 성공은 status_code=201로 알리기")
@@ -387,7 +387,7 @@ o.append(t1.box(3, status_line(t1.lines), "201 Created", RESP))
 o.append(note(96, max(eb1.top + eb1.h, t1.top + t1.h) + 40, 1728, "데코레이터의 status_code는 성공했을 때만 써요. raise로 끝나면 HTTPException에 적은 상태 코드를 보내요.", INK, 28, fade(4)))
 o.append(WHY("s201", "성공 상태 코드를 데코레이터에 적어 두면 함수에서는 반환할 값만 만들면 돼요.", 5))
 need("s201", "bottom", max(eb1.top + eb1.h, t1.top + t1.h) + 40 + 44, 960)
-W("s201", o, "2강에서 POST로 새로 만들면 201 Created를 쓴다고 배웠어요. 경로 함수 위의 @app.post에 status_code=201을 추가하면 돼요. 같은 주문을 보냈을 때 추가하기 전에는 200 OK, 추가한 뒤에는 201 Created가 왔어요. 이 값은 함수가 return까지 실행됐을 때만 쓰여요. 함수 안에서 raise HTTPException이 실행되면 거기에 적은 400이나 404를 보내요. 2강의 연습 서버는 Location 헤더도 보냈지만, 이번에는 상태 코드만 맞춰요.")
+W("s201", o, "2강에서 POST로 데이터를 새로 만들면 201 Created로 응답한다고 배웠어요. 경로 함수 위의 @app.post에 status_code=201을 추가하면 돼요. 같은 주문을 보냈을 때 추가하기 전에는 200 OK, 추가한 뒤에는 201 Created가 왔어요. 이 값은 함수가 return까지 실행됐을 때만 쓰여요. 함수 안에서 raise HTTPException이 실행되면 거기에 적은 400이나 404를 보내요. 2강의 연습 서버는 Location 헤더도 보냈지만, 이번에는 상태 코드만 맞춰요.")
 
 # =====================================================================================================================
 # Part 3: response models

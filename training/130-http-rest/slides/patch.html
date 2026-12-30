@@ -9,5 +9,5 @@
 <div data-build-in="fade order 3" style="position:absolute;left:699px;top:762px;width:252px;height:34px;border-radius:6px;background:rgba(31,138,76,0.38)"></div>
 <div data-build-in="fade order 4" style="position:absolute;left:278px;top:762px;width:397px;height:34px;border-radius:6px;background:rgba(36,89,201,0.25)"></div>
 <p data-build-in="fade order 4" style="position:absolute;left:1003px;top:761px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:26px;font-weight:700;line-height:1.45;color:#8FB3FF">← 상품과 수량은 그대로예요</p>
-<aside>만든 주문을 수정해요. 먼저 GET /orders/1로 조회하면 상태가 접수예요. 주문을 출고했으면 상태만 완료로 바꾸면 되니까 PATCH를 써요. 주소는 주문 하나를 가리키는 /orders/1이고, 본문에는 바꿀 필드인 status만 적어요. 응답 본문에서 status는 완료로 바뀌었고 productId와 qty는 그대로예요. 상태 코드는 200 OK예요.</aside>
+<aside>만든 주문을 수정해요. 먼저 GET /orders/1로 조회하면 상태가 접수예요. 출고한 주문은 상태만 완료로 바꾸면 되니 PATCH를 써요. 주소는 주문 하나를 가리키는 /orders/1이고, 본문에는 바꿀 필드인 status만 적어요. 응답 본문에서 status는 완료로 바뀌었고 productId와 qty는 그대로예요. 상태 코드는 200 OK예요.</aside>
 </section>

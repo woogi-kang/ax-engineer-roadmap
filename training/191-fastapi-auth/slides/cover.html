@@ -12,5 +12,5 @@
 <svg data-build-in="fade order 5" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><g fill="none" stroke="#2F9E5B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M1190,780 L1420,624"/><path d="M1410,641 L1420,624 L1400,627"/></g></svg>
 <p data-build-in="fade order 5" style="position:absolute;left:1010px;top:780px;transform:translate(-50%,-50%);padding:6px 16px;border-radius:999px;background:#2F9E5B;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:24px;font-weight:700;color:#FFFFFF;white-space:nowrap;text-align:center;box-shadow:0 4px 12px rgba(29,35,48,.18)">DELETE + 관리자 토큰</p>
 <p data-build-in="fade order 5" style="position:absolute;left:1250px;top:786px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:34px;font-weight:700;color:#7EE787">204</p>
-<aside>쇼핑몰 API에 로그인을 추가해요. 지금은 주소만 알면 누구나 상품을 지울 수 있어요. 강의를 마치면 토큰이 없는 요청은 401, 고객의 토큰으로 보낸 요청은 403, 관리자의 토큰으로 보낸 요청만 204를 받아요. 고객은 로그인한 뒤 자기 주문만 보게 되고, 고칠 곳은 12강에서 만든 테스트로 찾아요.</aside>
+<aside>쇼핑몰 API에 로그인을 추가해요. 지금은 주소만 알면 누구나 상품을 지울 수 있어요. 강의를 마치면 같은 DELETE 요청이라도 토큰이 없으면 401, 고객의 토큰이면 403을 보내고, 관리자의 토큰일 때만 상품을 지우고 204를 보내요. 고객은 로그인해서 자기 주문만 봐요. 로그인을 추가하느라 함께 고쳐야 할 곳은 12강에서 만든 테스트로 찾아요.</aside>
 </section>

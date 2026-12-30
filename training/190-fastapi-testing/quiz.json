@@ -54,15 +54,15 @@
           "answer": 0,
           "notes": [
             "",
-            "JSON에서 쓰는 표기예요. 파이썬은 이것을 변수 이름으로 읽어서 NameError가 나요.",
-            "`res.json()`에는 문자열이 아니라 참·거짓 값이 들어 있어서 비교한 결과가 달라요."
+            "JSON에서 쓰는 표기예요. 파이썬은 `true`를 변수 이름으로 읽어서 `NameError`가 나요.",
+            "`soldOut`은 참·거짓 값이라서 문자열과 비교하면 같지 않아요."
           ],
           "explain": "`res.json()`은 JSON을 파이썬 값으로 바꿔서 반환해요. JSON의 `true`는 파이썬의 `True`가 돼요.",
           "page": 8
         },
         {
           "id": "expect-422",
-          "q": "`/products?maxPrice=abc`를 요청하면 422가 와야 해요. 이를 확인하는 테스트의 마지막 줄로 맞는 것은 무엇인가요?",
+          "q": "`/products?maxPrice=abc`를 요청하면 422가 와야 해요. 이 응답을 확인하는 테스트의 마지막 줄은 무엇인가요?",
           "choices": [
             "`assert res.status_code != 422`",
             "`assert res.status_code == 200`",
@@ -164,7 +164,7 @@
       "questions": [
         {
           "id": "cup-order",
-          "q": "fixture 두 개에 `print`를 넣었어요. `test_pack`을 실행하면 어떤 순서로 출력되나요?",
+          "q": "fixture 두 개에 `print`를 넣었어요. `test_pack`을 실행하면 출력 순서는 무엇인가요?",
           "code": "@pytest.fixture\ndef box():\n    print(\"상자 열기\")\n    yield \"상자\"\n    print(\"상자 닫기\")\n\n\n@pytest.fixture\ndef pen(box):\n    print(\"볼펜 넣기\")\n    yield \"볼펜\"\n    print(\"볼펜 빼기\")\n\n\ndef test_pack(pen):\n    print(\"확인하기\")",
           "choices": [
             "상자 열기, 볼펜 넣기, 확인하기, 상자 닫기, 볼펜 빼기",

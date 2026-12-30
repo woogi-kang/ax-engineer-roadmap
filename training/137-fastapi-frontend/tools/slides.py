@@ -39,7 +39,7 @@ cov.append(svgpath("cov-req", "M1260,340 L1260,520"))
 cov.append(svgpath("cov-res", "M1640,750 L1640,600"))
 cov.append(p(f"position:absolute;left:1100px;top:500px;width:320px;padding:8px 0;border-radius:12px;background:#E79A2C;text-align:center;font-family:{MONO};font-size:26px;font-weight:700;color:{INK}", "GET /products", PATH(3, "cov-req", 1300)))
 cov.append(p(f"position:absolute;left:1480px;top:580px;width:320px;padding:8px 0;border-radius:12px;background:#4FC1C8;text-align:center;font-family:{MONO};font-size:26px;font-weight:700;color:{INK}", "200 + 허용 헤더", PATH(4, "cov-res", 1300)))
-W("cover", cov, "8강까지 만든 쇼핑몰 API를 React의 상품 목록과 Next.js의 서버 컴포넌트에 연결해요. fetch 주소만 바꾸면 될 것 같지만, 브라우저가 CORS 검사로 막아요. 서버가 보낸 응답을 화면 코드에 넘기지 않는 거예요. Vite proxy와 CORSMiddleware로 각각 해결해 보고, 상품 카드에 주문 버튼도 추가해요.")
+W("cover", cov, "8강까지 만든 쇼핑몰 API를 React의 상품 목록과 Next.js의 서버 컴포넌트에 연결해요. fetch 주소만 바꾸면 브라우저가 CORS 검사를 해서, 서버가 보낸 응답을 화면 코드에 넘기지 않아요. Vite proxy와 CORSMiddleware로 각각 해결해 보고, 상품 카드에 주문 버튼도 추가해요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
@@ -47,7 +47,7 @@ ORDER.append("toc")
 # =====================================================================================================================
 P1 = "1. CORS로 막힌 화면"
 
-o = [sec("why")] + H(P1, "fetch 주소를 FastAPI로 바꾸자 상품 대신 오류가 나와요")
+o = [sec("why")] + H(P1, "fetch 주소를 FastAPI로 바꾼 뒤 나온 CORS 오류")
 ml = src_lines("my-shop/src/components/ProductList.tsx", "start")
 k0 = ml.index("  useEffect(() => {")
 seg = ml[k0:k0 + 9]
@@ -65,7 +65,7 @@ o.append(drawn(1140, 196 + bw.h + 10, "브라우저 화면과 Console · 재구�
 cy = 196 + ed.h + 62
 CORS_MSG = "Access to fetch at 'http://localhost:8000/products' from origin 'http://localhost:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
 o.append(console(96, cy, 1000, [("error", CORS_MSG, ""), ("error", "Failed to load resource: net::ERR_FAILED", ""), ("error", "TypeError: Failed to fetch", "")], 19, rise(3)))
-W("why", o, "8강의 shop-api를 실행해 두고, my-shop의 fetch 주소 한 줄을 FastAPI 주소로 바꿨어요. my-shop은 새로 만든 Vite 프로젝트에 시작 파일을 덮어쓴 폴더이고, 코드는 React 14강을 마친 상태와 같아요. 저장하고 브라우저를 보면 상품 카드 대신 \"상품을 불러오지 못했어요\"가 나와요. F12의 Console에는 긴 오류가 있어요. 뒷부분에 Access-Control-Allow-Origin 헤더가 없어서 CORS 정책으로 막았다고 적혀 있어요. React 13강에서 본 오류예요. 맨 아래 TypeError: Failed to fetch는 catch의 console.error가 출력했어요. 개발 중에는 StrictMode 때문에 같은 줄이 두 번씩 나올 수 있어요." + RUNN + " Console의 CORS 문장은 실제 Chromium에서 이 화면을 열어 확인했어요.")
+W("why", o, "8강의 shop-api를 실행해 두고, my-shop의 fetch 주소 한 줄을 FastAPI 주소로 바꿨어요. my-shop은 새로 만든 Vite 프로젝트에 시작 파일을 덮어쓴 폴더이고, 코드의 구조는 React 14강을 마친 상태와 같아요. 저장하고 브라우저를 보면 상품 카드 대신 \"상품을 불러오지 못했어요\"가 나와요. F12의 Console에 나온 긴 오류의 뒷부분에는 Access-Control-Allow-Origin 헤더가 없어서 CORS 정책으로 막았다고 적혀 있어요. React 13강에서 본 오류예요. 맨 아래 TypeError: Failed to fetch는 catch의 console.error가 출력했어요. 개발 중에는 StrictMode 때문에 같은 줄이 두 번씩 나올 수 있어요." + RUNN + " Console의 CORS 문장은 실제 Chromium에서 이 화면을 열어 확인했어요.")
 
 o = [sec("why_log")] + H(P1, "서버 로그에는 200이 남아 있어요")
 st = sterm(96, 196, 1728, [l for l in SC["api_start_136"] if "Application startup" in l] + api_lines("why", 0), 24, tid="whylog")
@@ -81,7 +81,7 @@ x0, y0_, _, hh = tc.word(i_ct, tc.lines[i_ct][1])
 o.append(outline(3, tc.x + 14, tc.ly(2) - 1, 700, (i_ct - 1) * tc.fs * tc.lh + 6, lt(HDR), 3, 10, dash=True))
 o.append(tag(tc.x + 740, tc.y(3), "응답 헤더에 access-control-allow-origin이 없어요", lt(HDR), 3, 26))
 o.append(caption(tc.top + tc.h + 30, "서버는 상품을 보냈고, 브라우저가 이 응답을 코드에 넘기지 않았어요", 4))
-W("why_log", o, "FastAPI를 실행한 터미널에는 GET /products 200이 있어요. 요청이 서버에 도착했고 서버가 상품을 보냈다는 뜻이에요. 브라우저가 보낸 요청을 curl로 똑같이 보내 볼게요. 브라우저는 fetch를 보낼 때 화면의 출처인 http://localhost:5173을 Origin 헤더에 적어요. curl에서는 -H로 같은 헤더를 붙였어요. 응답은 200이고 본문에 상품 네 개가 모두 있지만, 헤더에 access-control-allow-origin이 없어요. 브라우저는 이 헤더가 있어야 다른 출처의 화면에 응답을 넘겨요. 이번에는 헤더가 없어서 fetch를 실패로 끝냈어요. curl은 브라우저가 아니라서 검사하지 않고 응답을 모두 보여 줘요.")
+W("why_log", o, "FastAPI를 실행한 터미널에는 GET /products 200이 있어요. 요청이 서버에 도착했고 서버가 상품을 보냈다는 뜻이에요. 브라우저가 보낸 요청을 curl로 똑같이 보내 볼게요. 브라우저는 fetch를 보낼 때 화면의 출처인 http://localhost:5173을 Origin 헤더에 적어요. curl에서는 -H로 같은 헤더를 붙였어요. 응답은 200이고 본문에 상품 네 개가 모두 있지만, 헤더에 access-control-allow-origin이 없어요. 브라우저는 이 헤더가 있어야 다른 출처의 화면에 응답을 넘기기 때문에, 이번에는 fetch를 실패로 끝냈어요. curl은 브라우저가 아니라서 검사하지 않고 응답을 모두 보여 줘요.")
 
 # =====================================================================================================================
 # Part 2: the big picture
@@ -100,7 +100,7 @@ o.append(arrow(546, 705, 1374, 705, REQ, 3, 5, 22, wipe=True))
 o.append(label(960, 664, "fetch(\"http://localhost:8000/products\")", REQ, 3, 24))
 o.append(p(f"position:absolute;left:810px;top:736px;width:300px;padding:8px 0;border-radius:12px;background:{GR};text-align:center;font-size:26px;font-weight:900;color:#FFFFFF", "검사 없음", fade(4)))
 o.append(label(960, 820, "서버끼리 주고받는 요청이에요", GR, 4, 24, mono=False))
-o.append(caption(890, "CORS는 화면 속 코드가 다른 출처의 응답을 함부로 읽지 못하게 하는 브라우저의 규칙이에요", 5, SUB, 28))
+o.append(caption(890, "브라우저는 다른 출처의 응답을 서버가 허용한 화면에만 넘겨요", 5, SUB, 28))
 W("big", o, "오른쪽이 8강까지 만든 FastAPI이고 포트는 8000번이에요. 왼쪽 위 브라우저는 5173번의 Vite에서 화면을 받았어요. 이 화면의 코드가 8000번에 fetch를 보내면 출처가 달라서 브라우저가 CORS 검사를 해요. 왼쪽 아래는 3000번의 Next 서버예요. Next.js 6강의 서버 컴포넌트는 Next 서버에서 실행되니, 같은 fetch라도 서버끼리 주고받는 요청이라 검사가 없어요. 앞 장의 curl이 막히지 않은 이유도 같아요. 모든 장에서 브라우저는 파랑, FastAPI는 초록, 화면을 보내는 Vite와 Next 서버는 갈색, 요청은 주황으로 표시해요.")
 
 o = [sec("origin")] + H(P2, "프로토콜, 호스트, 포트가 모두 같아야 같은 출처예요")
@@ -113,8 +113,8 @@ for k, (t_, nm, c) in enumerate(PARTS_URL):
     o.append(p(f"position:absolute;left:{x:.0f}px;top:216px;width:{w_:.0f}px;height:100px;box-sizing:border-box;border-bottom:8px {dash_} {c};text-align:center;font-family:{MONO};font-size:{fs_u}px;line-height:90px;font-weight:700;color:{c};white-space:nowrap", e(t_), rise(1 + k) if k else ""))
     o.append(p(f"position:absolute;left:{x + w_ / 2 - 160:.0f}px;top:336px;width:320px;text-align:center;font-size:30px;font-weight:900;color:{c}", e(nm), fade(1 + k) if k else ""))
     x += w_ + 6
-cols = [("http://localhost:5173 화면에서 요청한 주소", 980), ("같은 출처?", 300), ("다른 부분", 448)]
-RW = [("http://localhost:5173/api/products", "같아요", "없어요 (경로만 달라요)"),
+cols = [("http://localhost:5173 화면에서 요청한 주소", 980), ("화면과 출처가", 300), ("다른 부분", 448)]
+RW = [("http://localhost:5173/api/products", "같아요", "없음 (경로만 달라요)"),
       ("http://localhost:8000/products", "달라요", "포트"),
       ("http://127.0.0.1:5173/api/products", "달라요", "호스트"),
       ("https://localhost:5173/api/products", "달라요", "프로토콜")]
@@ -163,10 +163,10 @@ cols = [("", 200), ("화면 코드의 fetch", 420), ("Vite가 전달하는 주�
 RW = [("React 13강", '"/api/products.json"', "http://localhost:8000/api/products.json  (파이썬 http.server)"),
       ("이번 강의", '"/api/products"', "http://localhost:8000/products  (FastAPI, /api를 빼고)")]
 o.append(table(96, 580, 1728, cols, [[e(c) for c in r] for r in RW], 28, 88, colors={(1, 0): MID, (1, 2): SRV}, mono_cols=(1, 2), attrs=fade(4)))
-o.append(caption(850, "React 13강의 proxy 설정에, 전달할 때 경로를 바꾸는 한 줄을 추가해요", 5, SUB, 28))
-W("proxy_big", o, "첫 번째 방법은 React 13강에서 쓴 Vite proxy예요. 화면 코드는 화면을 받은 5173번에만 요청해요. 같은 출처라서 브라우저가 검사하지 않아요. 5173번에서 실행 중인 Vite 개발 서버가 /api로 시작하는 요청을 받아 8000번에 전달해요. 이 구간은 서버끼리 주고받아서 역시 검사가 없어요. React 13강의 파이썬 서버에는 api 폴더가 있어서 /api/products.json을 그대로 전달해도 맞았어요. FastAPI의 주소는 /products라서, 전달할 때 앞의 /api를 빼야 해요. 서버 코드는 바꾸지 않아요.")
+o.append(caption(850, "React 13강과 달리, 전달하기 전에 경로에서 /api를 빼요", 5, SUB, 28))
+W("proxy_big", o, "첫 번째 방법은 React 13강에서 쓴 Vite proxy예요. 화면 코드는 화면을 받은 5173번에만 요청해요. 같은 출처라서 브라우저가 검사하지 않아요. 5173번에서 실행 중인 Vite 개발 서버가 /api로 시작하는 요청을 받아 8000번에 전달해요. 이 구간은 서버끼리 주고받아서 역시 검사가 없어요. React 13강의 파이썬 서버에는 api 폴더가 있어서 /api/products.json을 그대로 전달해도 파일을 찾았어요. FastAPI의 주소는 /products라서, 전달할 때 앞의 /api를 빼야 해요. 서버 코드는 바꾸지 않아요.")
 
-o = [sec("proxy_code")] + H(P3, "vite.config.ts에서 /api를 빼고 전달하도록 설정해요")
+o = [sec("proxy_code")] + H(P3, "/api를 빼고 전달하는 vite.config.ts 설정")
 vc = res_file("my-shop/vite.config.ts")
 ed = Ed(96, 196, 1000, vc, "vite.config.ts", 25, path="my-shop", lang="TS")
 o.append(ed.html())
@@ -205,7 +205,7 @@ W("proxy_curl", o, "ProductList.tsx의 fetch 주소를 /api/products로 바꾸�
 # =====================================================================================================================
 P4 = "4. 방법 2: CORSMiddleware"
 
-o = [sec("cors_code")] + H(P4, "main.py에 여덟 줄을 추가해서 허용 헤더를 붙여요")
+o = [sec("cors_code")] + H(P4, "허용 헤더를 붙이려고 main.py에 추가하는 여덟 줄")
 L137 = RES["main"]["s137"].rstrip("\n").split("\n")
 pick = [0, 1, 2, 3, 4, None] + list(range(11, 19))
 lines_ = [L137[k] if k is not None else "⋯" for k in pick]
@@ -225,7 +225,7 @@ rows_ = [logrow(l) for l in rl if "WatchFiles" in l or "startup complete" in l]
 rt = T(96, 196 + ed.h + 26, 1728, rows_, 22, "서버 터미널 · uv run fastapi dev", fade(5))
 o.append(rt.html())
 o.append(why("미들웨어는 모든 요청과 응답에 적용돼서, 경로 함수마다 헤더를 적지 않아도 돼요.", 6))
-W("cors_code", o, "두 번째 방법은 서버가 허용 헤더를 붙이는 거예요. 3번 줄에서 CORSMiddleware를 불러오고, app = FastAPI() 바로 아래에서 app.add_middleware로 추가해요. 미들웨어는 모든 요청이 경로 함수에 도착하기 전과 응답이 나가기 전에 실행되는 코드예요. 그래서 경로 함수를 고치지 않아도 모든 경로에 적용돼요. allow_origins에는 허용할 화면의 출처를 적어요. 지금은 React 화면인 http://localhost:5173 하나예요. allow_methods와 allow_headers의 별표는 모든 메서드와 헤더를 허용한다는 뜻이고, JSON을 보낼 때 붙이는 Content-Type도 여기에 들어가요. 저장하면 fastapi dev가 서버를 자동으로 다시 시작해요. 6번부터 11번 줄은 8강과 같아서 생략했어요. 이 파일이 9강의 끝 코드예요.")
+W("cors_code", o, "두 번째 방법은 서버가 허용 헤더를 붙이는 거예요. 3번 줄에서 CORSMiddleware를 불러오고, app = FastAPI() 바로 아래에서 app.add_middleware로 추가해요. 미들웨어는 모든 요청이 경로 함수에 도착하기 전과 응답이 나가기 전에 실행되는 코드예요. 그래서 경로 함수를 고치지 않아도 모든 경로에 적용돼요. allow_origins에는 허용할 화면의 출처를 적어요. 지금은 React 화면의 출처인 http://localhost:5173 하나뿐이에요. allow_methods와 allow_headers의 별표는 모든 메서드와 헤더를 허용한다는 뜻이고, JSON을 보낼 때 붙이는 Content-Type도 여기에 들어가요. 저장하면 fastapi dev가 서버를 자동으로 다시 시작해요. 6번부터 11번 줄은 8강과 같아서 생략했어요. 이 파일이 9강의 끝 코드예요.")
 
 o = [sec("cors_curl")] + H(P4, "allow_origins에 적은 출처에만 허용 헤더가 붙어요")
 
@@ -252,7 +252,7 @@ o.append(tag(t2.x + 800, t2.y(iv), "허용 헤더가 없어요", lt(RED), 3, 26)
 o.append(caption(t2.top + t2.h + 30, "목록에 없는 출처의 화면에서 요청하면 1파트처럼 브라우저가 막아요", 4))
 W("cors_curl", o, "서버가 다시 시작된 뒤 같은 curl을 보내요. 출처가 http://localhost:5173이면 응답에 access-control-allow-origin: http://localhost:5173이 붙고, 브라우저는 응답을 화면 코드에 넘겨요. 출처를 3000번으로 바꿔도 상태 코드는 200이고 본문도 똑같이 와요. 하지만 허용 헤더가 없으니 3000번 화면에서 요청했다면 1파트처럼 막혀요. vary: Origin은 Origin 값에 따라 응답이 달라진다고 캐시에 알리는 헤더예요. 두 응답의 본문은 같은 상품 네 개라서 생략했고, date와 server 헤더도 뺐어요.")
 
-o = [sec("preflight")] + H(P4, "JSON POST를 보내기 전에 OPTIONS 요청이 먼저 가요")
+o = [sec("preflight")] + H(P4, "JSON POST보다 먼저 가는 OPTIONS 요청")
 # a sequence diagram on the left
 LX, RX = 180, 600
 o.append(p(f"position:absolute;left:{LX - 90}px;top:200px;width:180px;text-align:center;font-size:28px;font-weight:900;color:{CLI}", "브라우저"))
@@ -293,4 +293,4 @@ o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:{200 + 60 + 5 * 
          + p(f"font-family:{MONO};font-size:28px;font-weight:700;color:{RED};white-space:nowrap", e('allow_origins=["*"]'))
          + p(f"font-size:27px;line-height:1.45;color:{INK};word-break:keep-all", "어느 사이트의 화면 코드든 우리 API의 응답을 읽을 수 있게 돼요. 허용할 출처를 하나씩 적으세요.") + '</div>')
 o.append(caption(912, "끝 코드에는 둘 다 있어요. 화면은 proxy로 요청하고, 서버는 5173번만 허용해요", 3, SUB, 28))
-W("compare", o, "proxy는 화면 쪽 설정이라 서버를 고치지 않아요. 브라우저가 보기에 같은 출처라서 CORS 검사도 OPTIONS도 없어요. 대신 npm run dev로 실행한 Vite 개발 서버에서만 동작해요. npm run build로 만든 파일을 배포하면 proxy가 없으니, 화면과 API의 주소가 다르면 서버가 허용 헤더를 붙여야 해요. 배포하는 방법은 이 과목에서 다루지 않아요. allow_origins에 별표를 적으면 어느 사이트의 화면 코드든 우리 API의 응답을 읽을 수 있으니 허용할 출처를 하나씩 적으세요. 끝 코드에서는 화면이 proxy로 요청하고, 서버도 5173번을 허용해요. 그래서 화면에서 8000번으로 바로 요청해도 동작해요.")
+W("compare", o, "proxy는 화면 쪽 설정이라 서버를 고치지 않아요. 브라우저는 같은 출처로 요청하니 CORS 검사도 OPTIONS도 없어요. 대신 npm run dev로 실행한 Vite 개발 서버에서만 동작해요. npm run build로 만든 파일을 배포하면 proxy가 없으니, 화면과 API의 주소가 다르면 서버가 허용 헤더를 붙여야 해요. 배포하는 방법은 이 과목에서 다루지 않아요. allow_origins에 별표를 적으면 어느 사이트의 화면 코드든 우리 API의 응답을 읽을 수 있으니 허용할 출처를 하나씩 적으세요. 끝 코드에서는 화면이 proxy로 요청하고, 서버도 5173번을 허용해요. 그래서 화면에서 8000번으로 바로 요청해도 동작해요.")

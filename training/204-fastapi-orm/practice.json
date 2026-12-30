@@ -72,7 +72,7 @@
       "2026-12-30 00:36:42,031 INFO sqlalchemy.engine.Engine ROLLBACK"
      ],
      "cwd": "~/shop-orm",
-     "note": "SELECT와 WHERE는 SQLAlchemy가 만들었어요. 그 아래 스프링노트 4500이 print로 출력한 줄이에요."
+     "note": "SELECT와 WHERE는 SQLAlchemy가 만들었어요. 그 아래 스프링노트 4500은 print로 출력한 줄이에요."
     }
    ]
   },
@@ -228,7 +228,7 @@
       "No new upgrade operations detected."
      ],
      "cwd": "~/shop-orm",
-     "note": "클래스에 변경 파일로 만들지 않은 내용이 없어요."
+     "note": "클래스와 테이블이 같아서 새로 만들 변경 파일이 없어요."
     }
    ]
   },

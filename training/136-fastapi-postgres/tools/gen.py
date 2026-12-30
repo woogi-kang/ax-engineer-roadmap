@@ -51,7 +51,7 @@ CONN, DB = "#56657A", "#8C5A2B"                               # new in this deck
 CW = "#F6F5F1"
 V = RES["versions"]
 # said once, on slide 3
-REALN = (" 이 덱의 터미널 출력은 uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, psycopg 3.3.10, curl 8.7.1과 postgres:18 컨테이너(PostgreSQL 18.6)로"
+REALN = (" 강의에 나오는 터미널 출력은 uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, psycopg 3.3.10, curl 8.7.1과 postgres:18 컨테이너(PostgreSQL 18.6)로"
          " 실제로 실행한 결과예요. 경로는 /Users/haneul로 바꿔 적었어요.")
 
 exec(open(os.path.join(HERE, "base.py")).read())
@@ -241,7 +241,7 @@ def err_tail(lines, n):
     one gray line that says how many were left out."""
     k = max(i for i, l in enumerate(lines) if l.startswith("psycopg."))
     rest = len(lines) - k - n
-    return lines[k:k + n] + ([f"(아래 {rest}줄은 줄였어요)"] if rest > 0 else [])
+    return lines[k:k + n] + ([f"(아래 {rest}줄은 생략했어요)"] if rest > 0 else [])
 
 
 def tb(lines, tail):
@@ -249,7 +249,7 @@ def tb(lines, tail):
     if len(lines) <= tail + 3:
         return lines, 0
     cut = len(lines) - 3 - tail
-    return lines[:3] + [f"(중간 {cut}줄은 줄였어요)"] + lines[-tail:], cut
+    return lines[:3] + [f"(중간 {cut}줄은 생략했어요)"] + lines[-tail:], cut
 
 
 def S_(x, y, w, lines, fs=22, title="서버 터미널 · uv run fastapi dev", attrs="", tid=None, min_fs=16):

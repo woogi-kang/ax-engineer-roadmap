@@ -1,6 +1,6 @@
 # FastAPI 14강 · 테이블 변경 기록과 ORM
 
-> "문 앞에 놓아 주세요" 같은 배송 요청 사항을 주문마다 저장하려면 `orders` 테이블에 열이 하나 더 필요해요. 이미 받은 주문 3개를 지우지 않고 `memo` 열을 추가하면서 SQLAlchemy와 Alembic을 써요. SQLAlchemy로 테이블을 파이썬 클래스로 옮기고, Alembic으로 테이블을 바꾸는 순서를 파일에 남겨요. 앞 강의의 `~/shop-api`는 그대로 두고 복사본에서 작업해요.
+> "문 앞에 놓아 주세요" 같은 배송 요청 사항을 주문마다 저장하려면 `orders` 테이블에 열이 하나 더 필요해요. 이미 받은 주문 3개를 지우지 않고 `memo` 열을 추가하면서 SQLAlchemy와 Alembic을 써요. SQLAlchemy로는 테이블을 파이썬 클래스로 옮기고, Alembic으로는 테이블을 바꾸는 순서를 파일에 남겨요. 앞 강의의 `~/shop-api`는 그대로 두고 복사본에서 작업해요.
 
 <!-- curriculum:top -->
 
@@ -44,7 +44,7 @@
 
 ### 실무 상황 (3~4쪽)
 
-배송 요청 사항을 저장하려고 `orders`에 열을 추가할 때, 13강까지 하던 대로라면 `shop.sql`을 고쳐서 다시 실행하면 돼요. 그런데 `shop.sql`은 `DROP TABLE`로 시작해요. 주문 3개가 있는 연습용 DB에서 `shop.sql`을 다시 실행하고 `orders`를 조회했더니 0행이 나왔어요.
+쇼핑몰에서 주문마다 배송 요청 사항을 받기로 했어요. `orders`에 열을 하나 추가해야 하는데, 13강까지 하던 대로라면 `shop.sql`을 고쳐서 다시 실행하면 돼요. 그런데 이 파일은 `DROP TABLE`로 시작해요. 주문 3개가 있는 연습용 DB에서 `shop.sql`을 다시 실행하고 `orders`를 조회했더니 0행이 나왔어요.
 
 `ALTER TABLE`로 열만 추가하면 주문 3개가 그대로 남아요. 하지만 바뀐 것은 명령을 실행한 DB 하나뿐이에요. 테스트용 DB에서 같은 열을 조회하면 `column "memo" does not exist` 오류가 나요. 동료의 컴퓨터와 운영 서버에도 DB가 따로 있는데, 터미널에 입력한 명령은 Git에 남지 않아서 어느 DB까지 바꿨는지 알기 어려워요.
 
@@ -52,7 +52,7 @@
 
 테이블을 바꾸는 명령을 파일로 적어 Git에 남기고, 모든 DB에서 같은 순서로 실행해요. 이런 파일을 마이그레이션 파일이라고 하고, 이 강의에서는 짧게 변경 파일이라고 적어요.
 
-도구는 두 가지를 써요. SQLAlchemy는 테이블의 한 행을 파이썬 객체 하나로 다루는 ORM(Object-Relational Mapping)이에요. Alembic은 SQLAlchemy 클래스와 실제 테이블을 비교해서 변경 파일을 만들고, DB마다 어느 파일까지 실행했는지 기록해요. 파일은 Alembic이 만들지만, 실행하기 전에 ③에서 사람이 내용을 확인해요.
+도구는 두 가지를 써요. SQLAlchemy는 테이블의 한 행을 파이썬 객체 하나로 다루는 ORM(Object-Relational Mapping)이에요. Alembic은 SQLAlchemy 클래스와 실제 테이블을 비교해서 변경 파일을 만들고, DB마다 어느 파일까지 실행했는지 기록해요. 파일은 Alembic이 만들지만, 실행하기 전에 개발자가 내용을 읽고 틀린 곳을 고쳐요. 그림에서는 ③이 그 단계예요.
 
 ```mermaid
 flowchart TB
@@ -71,7 +71,7 @@ flowchart TB
 
 ### 테이블을 클래스로 옮기기 (8~11쪽)
 
-`Base`를 상속한 클래스 하나가 테이블 하나이고, `price: Mapped[int]` 한 줄이 열 하나예요. 기본 키나 외래 키처럼 설정을 더 적을 열에는 `mapped_column(...)`을 써요. FastAPI 공식 문서에 나오는 SQLModel은 SQLAlchemy 위에 Pydantic을 더한 도구라서, 테이블을 적는 모양을 빼면 거의 같은 방법으로 써요.
+`Base`를 상속한 클래스 하나가 테이블 하나이고, `price: Mapped[int]` 한 줄이 열 하나예요. 기본 키나 외래 키처럼 설정을 더 적을 열에는 `mapped_column(...)`을 써요. FastAPI 공식 문서에 나오는 SQLModel은 SQLAlchemy에 Pydantic을 더한 도구예요. 테이블을 적는 문법은 다르지만 나머지는 거의 같은 방법으로 써요.
 
 `models.py`의 `Product`와 `tables.py`의 `ProductRow`는 이름이 비슷하지만 역할이 달라요. `Product`는 고객에게 보내는 JSON의 모양을 정하고 값을 검사해요. `ProductRow`는 테이블의 모양만 정하고 값을 검사하지 않아요. 경로 함수가 `ProductRow`를 반환하면 FastAPI는 반환 타입인 `Product`에 있는 필드만 응답에 넣어요. 반환 타입을 빠뜨리면 `UserRow`의 `password_hash`까지 응답에 나가니 꼭 적어야 해요.
 
@@ -95,7 +95,7 @@ Alembic은 마지막으로 실행한 변경 파일의 번호를 DB의 `alembic_v
 
 ### 만들어진 파일 확인하기 (28~30쪽)
 
-클래스에서 `memo`를 `request`로 바꾸면 Alembic은 `request` 열을 추가하고 `memo` 열을 지우는 파일을 만들어요. 이 파일을 실행하면 오류 없이 끝나고 주문도 4개 그대로지만, 고객이 적은 요청 사항은 모두 빈 문자열이 돼요. 두 줄을 `op.alter_column` 한 줄로 바꾸면 이름만 바뀌고 내용은 남아요. 기본값과 CHECK 조건을 바꾼 것은 기본 설정에서 찾지 못하니 변경 파일에 직접 적어요.
+클래스에서 `memo`를 `request`로 바꾸면 Alembic은 `request` 열을 추가하고 `memo` 열을 지우는 파일을 만들어요. 이 파일을 실행하면 오류 없이 끝나고 주문도 4개 그대로지만, 고객이 적은 요청 사항은 모두 빈 문자열이 돼요. 두 줄을 `op.alter_column` 한 줄로 바꾸면 이름만 바뀌고 내용은 남아요. 기본값이나 CHECK 조건을 바꾼 것은 Alembic이 기본 설정에서 찾지 못하니, 변경 파일에 직접 적어요.
 
 ### 장단점 (17쪽)
 
@@ -109,7 +109,7 @@ Alembic은 마지막으로 실행한 변경 파일의 번호를 DB의 `alembic_v
 
 - 상품 하나를 조회하거나 고치는 코드, 검색 조건이 여러 개인 목록은 ORM으로 적어요. 상품별 매출 합계나 한 번에 많은 행을 바꾸는 코드는 `session.execute(text("SELECT …"))`로 SQL을 보내요. 한 앱에서 둘을 함께 써도 돼요.
 - 지워도 되는 데이터로 혼자 연습할 때는 `shop.sql`로도 충분해요. 데이터를 남겨야 하거나 DB가 두 개 이상이면 변경 파일을 써요.
-- 배포할 때 열을 추가한다면 테이블을 먼저 바꾸고 새 코드를 켜요. 열을 지울 때는 그 열을 쓰지 않는 코드를 먼저 켜요.
+- 열을 추가할 때는 테이블을 먼저 바꾸고 새 코드를 배포해요. 열을 지울 때는 반대로, 그 열을 쓰지 않는 코드를 먼저 배포해요.
 
 ## 실습
 
@@ -126,7 +126,7 @@ uv add sqlalchemy alembic
 curl -O "https://axroadmap.com/decks/204-fastapi-orm/{orm.sql,products.sql,tables.py,auth.py,conftest.py,test_auth.py,try_orm.py}"
 ```
 
-마지막 명령은 중괄호 안의 파일 일곱 개를 차례로 내려받아요. `auth.py`, `conftest.py`, `test_auth.py`는 앞 강의의 파일을 덮어써요. 하는 일은 같고 데이터베이스에 접속하는 코드만 SQLAlchemy로 바뀌었어요. `shop-api`를 GitHub에 올려 두었다면 복사본도 같은 저장소와 연결돼 있으니, 이 폴더에서는 커밋만 하고 push하지 마세요.
+마지막 명령을 실행하면 중괄호 안의 파일 일곱 개를 차례로 내려받아요. `auth.py`, `conftest.py`, `test_auth.py`는 앞 강의의 파일을 덮어써요. 하는 일은 같고 데이터베이스에 접속하는 코드만 SQLAlchemy로 바뀌었어요. `shop-api`를 GitHub에 올려 두었다면 복사본도 같은 저장소와 연결돼 있으니, 이 폴더에서는 커밋만 하고 push하지 마세요.
 
 ### 2. 주문이 지워지는지 확인하기
 
@@ -142,7 +142,7 @@ docker exec -it my-pg psql -U postgres -d orm_demo -c 'SELECT * FROM orders'
 docker exec -i my-pg psql -U postgres -d orm_demo < orm.sql
 ```
 
-주문을 조회한 결과가 3행에서 0행으로 줄어요. 마지막 명령은 `orm.sql`을 다시 실행해서 주문을 되살려요.
+주문을 조회한 결과가 3행에서 0행으로 줄어요. 마지막 명령으로 `orm.sql`을 다시 실행하면 주문 3개가 다시 저장돼요.
 
 ### 3. 상품 하나를 ORM으로 조회하기
 

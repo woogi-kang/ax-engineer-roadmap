@@ -127,7 +127,7 @@
     ],
     "answer": "3",
     "expr": "SELECT id FROM shop_order WHERE idem_key = 'lab-2'",
-    "why": "키가 겹쳐 저장하지 못한 주문도 번호를 하나 썼어요. 중간 번호가 비어도 주문이 사라진 것은 아니에요."
+    "why": "저장하지 못한 두 번째 INSERT가 2번을 썼어요. 중간 번호가 비어도 주문이 사라진 것은 아니에요."
    },
    "again": {
     "run": "INSERT INTO shop_order (idem_key, product_id, qty)\nVALUES ('lab-1', 1, 5)\nON CONFLICT (idem_key) DO NOTHING\nRETURNING id;",
@@ -154,7 +154,7 @@
    "slide": 25,
    "name": "두 배씩 늘어나는 대기 한도",
    "title": "네 번 보내는 동안 길면 몇 초를 기다릴까?",
-   "why": "보낼 때마다 한도를 두 배로 늘리면 바쁜 서버에 요청이 덜 쌓여요. 네 번 보내면 그 사이에 세 번 기다려요.",
+   "why": "기다리는 한도를 두 배씩 늘리면 바쁜 서버에 요청이 덜 쌓여요. 네 번 보내면 그 사이에 세 번 기다려요.",
    "code": [
     "wait = 1",
     "pauses = []",
@@ -267,7 +267,7 @@
     ],
     "answer": "[1, 2, 4, 5, 5]",
     "expr": "pauses",
-    "why": "두 배로 늘린 값이 5초를 넘으면 5초로 정해져요. 여러 번 보낼 때 대기 시간이 끝없이 길어지는 것을 막아요."
+    "why": "두 배로 늘린 값이 5초보다 크면 5초를 써요. 여러 번 보내도 한도가 5초보다 길어지지 않아요."
    }
   },
   {

@@ -14,5 +14,5 @@
 <div data-build-in="fade order 3" style="position:absolute;left:370px;top:742px;width:80px;height:29px;border-radius:6px;background:rgba(163,49,49,0.25)"></div>
 <div data-build-in="fade order 3" style="position:absolute;left:1258px;top:742px;width:94px;height:29px;border-radius:6px;background:rgba(163,49,49,0.25)"></div>
 <p data-build-in="rise order 4" style="position:absolute;left:96px;top:830px;width:1728px;font-size:28px;line-height:1.45;font-weight:700;color:#4A5262;word-break:keep-all">상태 코드는 같아요. 이유를 담는 키 이름은 서버마다 달라요</p>
-<aside>없는 9번 상품을 2강 연습 서버와 우리 서버에 똑같이 요청했어요. 상태 코드는 둘 다 404 Not Found이고, 이유를 담은 키 이름이 달라요. 연습 서버는 error, FastAPI는 detail이에요. 헤더도 달라서 연습 서버는 Server: BaseHTTP를, FastAPI는 server: uvicorn을 보내요. 화면 코드는 서버가 쓰는 키 이름에 맞춰야 해요. 연습 서버에 맞춘 data.error를 그대로 쓰면 undefined가 출력돼요. FastAPI는 HTTPException이든 422든 이유를 항상 detail에 담아요. 다만 422의 detail은 문자열이 아닌 오류 목록이라서 화면에 표시하려면 필요한 값을 꺼내야 해요. 연습 서버에는 품절 검사가 없어서 볼펜 주문을 201로 받아요.</aside>
+<aside>없는 9번 상품을 2강 연습 서버와 우리 서버에 똑같이 요청했어요. 상태 코드는 둘 다 404 Not Found이고, 이유를 담은 키 이름이 달라요. 연습 서버는 error, FastAPI는 detail이에요. 헤더도 달라서 연습 서버는 Server: BaseHTTP를, FastAPI는 server: uvicorn을 보내요. 화면 코드는 서버가 쓰는 키 이름에 맞춰야 해요. 연습 서버에 맞춘 data.error를 그대로 쓰면 undefined가 출력돼요. FastAPI는 HTTPException이든 422든 이유를 항상 detail에 담아요. 다만 422의 detail은 문자열 대신 오류 목록이라서 화면에 표시하려면 필요한 값을 꺼내야 해요. 연습 서버에는 품절 검사가 없어서 볼펜 주문을 201로 받아요.</aside>
 </section>

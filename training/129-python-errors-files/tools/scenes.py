@@ -66,21 +66,21 @@ print("4. 다음 줄")
 S("t-flow-bad", M(T_FLOW.replace("{v}", "두 개")), [RUN])
 S("t-flow-ok", M(T_FLOW.replace("{v}", "2")), [RUN])
 
-T_KIND = '''product = {"스프링노트": 4500, "볼펜": 5000}
+T_KIND = '''prices = {"스프링노트": 4500, "볼펜": 5000}
 try:
     qty = int("2")
-    price = product["필통"]
+    price = prices["필통"]
 except ValueError:
     print("숫자가 아니에요")
 print("다음 줄")
 '''
 S("t-kind", M(T_KIND), [RUN])
 
-T_MANY = '''product = {"스프링노트": 4500, "볼펜": 5000}
+T_MANY = '''prices = {"스프링노트": 4500, "볼펜": 5000}
 orders = [("볼펜", "2"), ("볼펜", "두 개"), ("필통", "1")]
 for name, q in orders:
     try:
-        print(name, product[name] * int(q), "원")
+        print(name, prices[name] * int(q), "원")
     except ValueError as e:
         print("수량 오류:", e)
     except KeyError as e:
@@ -88,12 +88,12 @@ for name, q in orders:
 '''
 S("t-many", M(T_MANY), [RUN])
 
-T_FINALLY = '''product = {"볼펜": 5000}
+T_FINALLY = '''prices = {"볼펜": 5000}
 
 
 def take(name, q):
     try:
-        print(product[name] * int(q), "원")
+        print(prices[name] * int(q), "원")
     except ValueError:
         print("다시 적어 주세요:", q)
     finally:
@@ -269,11 +269,11 @@ print(products, stock)
 '''
 S("h-types", M(H_TYPES), [RUN])
 
-H_NONE = '''PRODUCT: dict[str, int] = {"스프링노트": 4500, "볼펜": 5000}
+H_NONE = '''PRICES: dict[str, int] = {"스프링노트": 4500, "볼펜": 5000}
 
 
 def find_price(name: str) -> int | None:
-    return PRODUCT.get(name)
+    return PRICES.get(name)
 
 
 def order_line(product: str, qty: int = 1, memo: str | None = None) -> str:

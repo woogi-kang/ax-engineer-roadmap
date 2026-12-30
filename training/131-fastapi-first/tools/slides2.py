@@ -41,13 +41,13 @@ def bracket(order, i0, i1, text, color, sub=None, x=1000):
 
 
 o += bracket(1, 1, 1, "상태 줄", RESP, "HTTP 버전, 상태 코드, 이유")
-o += bracket(2, i_h0, i_blank - 1, "헤더", HDR, "응답에 대한 정보")
+o += bracket(2, i_h0, i_blank - 1, "헤더", HDR, "보낸 서버, 본문의 길이와 형식")
 o.append(tc.mark(2, next(k for k, r in enumerate(rows) if r[1].startswith("server:")), "server: uvicorn", HDR))
 o.append(tc.mark(2, next(k for k, r in enumerate(rows) if r[1].startswith("content-type:")), "content-type: application/json", HDR))
 o.append(tint(3, tc.x + 16, tc.ly(i_blank + 1), tc.w - 32, (len(rows) - i_blank - 1) * tc.fs * tc.lh, BODY, 0.22, dark=True))
 o.append(tag(tc.x + 24, tc.top + tc.h + 36, "본문: read_products가 반환한 리스트. 한 줄이 길어서 접혀 보여요", BODY, 3, 26, lead=False))
 o.append(caption(tc.top + tc.h + 100, "server 헤더에는 요청을 받은 프로그램이 나와요. uvicorn은 헤더 이름을 소문자로 보내요", 4))
-W("curl_i", o, "2강에서 쓴 -i 옵션을 붙여 /products를 다시 요청해요. 맨 위 HTTP/1.1 200 OK가 상태 줄이고, 그 아래 이름과 값으로 된 줄이 헤더예요. 빈 줄 다음부터는 본문이에요. server: uvicorn을 보면 요청을 받은 프로그램이 uvicorn이라는 것을 알 수 있어요. content-type: application/json은 본문이 JSON이라는 뜻이고, content-length: 225는 본문이 225바이트라는 뜻이에요. 2강 연습 서버는 Content-Type처럼 첫 글자를 대문자로 썼는데 uvicorn은 소문자로 보내요. 헤더 이름은 대소문자를 구분하지 않아서 뜻은 같아요.")
+W("curl_i", o, "2강에서 쓴 -i 옵션을 붙여 /products를 다시 요청해요. 맨 위 HTTP/1.1 200 OK가 상태 줄이고, 그 아래 이름과 값으로 된 줄이 헤더예요. 빈 줄 다음부터는 본문이에요. server: uvicorn은 요청을 받은 프로그램이 uvicorn이라는 뜻이에요. content-type: application/json은 본문의 형식이 JSON이라고 알려 주고, content-length: 225는 본문의 길이가 225바이트라고 알려 줘요. 2강 연습 서버는 Content-Type처럼 첫 글자를 대문자로 썼는데 uvicorn은 소문자로 보내요. 헤더 이름은 대소문자를 구분하지 않아서 뜻은 같아요.")
 
 # the server log line
 o = [sec("log")] + H(P5, "서버 로그 한 줄 읽기")
@@ -74,7 +74,7 @@ o.append(tl_.box(5, 0, "404", RED, nth=len(re.findall("404", more[0][1])) - 1))
 o.append(tl_.box(5, 1, "405", RED, nth=len(re.findall("405", more[1][1])) - 1))
 t2 = tterm(96, tl_.top + tl_.h + 20, 1728, [("log", pl[0])], 26, "2강 연습 서버의 같은 요청", fade(5))
 o.append(t2.html())
-W("log", o, "서버 로그를 한 줄 확대했어요. 맨 앞 막대의 청록은 INFO 등급이에요. 그다음 127.0.0.1은 요청을 보낸 컴퓨터의 주소이고, 콜론 뒤 숫자는 curl이 쓴 포트예요. 서버의 8000번과는 다른 번호이고 요청마다 바뀌어요. 따옴표 안은 받은 요청의 첫 줄로, 메서드와 경로, HTTP 버전이 들어 있어요. 마지막 숫자는 응답한 상태 코드예요. 가운데 터미널은 같은 서버가 404와 405로 응답한 기록이고, 다음 두 장에서 이유를 확인해요. 맨 아래는 2강 연습 서버가 같은 요청을 받았을 때의 기록이에요. 모양은 다르지만 보낸 곳, 요청, 상태 코드가 들어 있는 것은 같아요. uvicorn을 직접 실행하면 막대 대신 INFO:라는 글자가 나와요.")
+W("log", o, "서버 로그를 한 줄 확대했어요. 맨 앞 막대의 청록은 INFO 등급이에요. 그다음 127.0.0.1은 요청을 보낸 컴퓨터의 주소이고, 콜론 뒤 숫자는 curl이 쓴 포트예요. 서버의 8000번과는 다른 번호이고 요청마다 바뀌어요. 따옴표 안은 받은 요청의 첫 줄로, 메서드와 경로, HTTP 버전이 들어 있어요. 마지막 숫자는 응답한 상태 코드예요. 가운데 터미널은 같은 서버가 404와 405로 응답한 기록이고, 다음 두 장에서 이유를 확인해요. 맨 아래는 2강 연습 서버가 같은 요청을 받았을 때의 기록이에요. 모양은 달라도 보낸 곳, 요청, 상태 코드는 똑같이 들어 있어요. uvicorn을 직접 실행하면 막대 대신 INFO:라는 글자가 나와요.")
 
 # 404
 o = [sec("nf")] + H(P5, "등록하지 않은 주소에는 404와 detail이 와요")
@@ -114,7 +114,7 @@ ed = py_ed(96, t1.top + t1.h + 40, 1100, ['@app.get("/products")'], start=18, fs
 o.append(ed.html())
 o.append(ed.boxw(4, 0, "get", RED))
 o.append(tag(1240, ed.cy(0), "지금은 GET만 등록했어요", INK, 4, 28, w=584))
-W("na", o, "/products에 POST를 보내요. 주소는 등록돼 있지만 GET만 받게 만들어서 405 Method Not Allowed가 와요. allow 헤더에는 이 주소에서 쓸 수 있는 메서드가 적혀 있어요. 2강 연습 서버가 Allow: GET을 보낸 것과 같은 규칙이에요. 404가 오면 주소를, 405가 오면 메서드를 확인해요. 405 응답과 allow 헤더를 만드는 코드는 우리가 적지 않았어요. FastAPI가 등록된 주소와 메서드를 보고 만들어요. POST를 받는 @app.post는 5강에서 써요.")
+W("na", o, "/products에 POST를 보내요. 주소는 등록돼 있지만 GET만 받게 만들어서 405 Method Not Allowed가 와요. allow 헤더에는 이 주소에서 쓸 수 있는 메서드가 적혀 있어요. 2강 연습 서버가 Allow: GET을 보낸 것과 같은 규칙이에요. 404가 오면 주소를, 405가 오면 메서드를 확인해요. 405 응답과 allow 헤더는 FastAPI가 등록된 주소와 메서드를 보고 만들어서, 우리 코드에는 이 내용이 없어요. POST를 받는 @app.post는 5강에서 써요.")
 
 # saving restarts the server
 o = [sec("reload")] + H(P5, "main.py를 저장하면 서버가 다시 시작해요")
@@ -138,7 +138,7 @@ tcy = tterm(96, ts.top + ts.h + 20, 1728, rows, 21, "터미널 2 · 요청", fad
 o.append(tcy.html())
 i_y = next(k for k, r in enumerate(rows) if "지우개" in r[1])
 o.append(tcy.mark(4, i_y, "지우개", SRV))
-W("reload", o, "서버를 켜 둔 채로 상품에 지우개를 추가하고 저장해요. 서버 터미널에 노란 막대로 시작하는 로그가 나와요. WatchFiles가 main.py가 바뀐 것을 감지해서 앱을 다시 시작한다는 뜻이에요. 노랑은 WARNING 등급이지만 오류가 난 것은 아니에요. 이어서 앱이 종료되고 새 코드로 시작돼요. Application startup complete가 다시 나온 뒤 curl을 보내면 지우개까지 다섯 개가 와요. 확인했으면 지우개 줄을 지우고 저장하세요. 다음 강의는 상품 네 개로 시작해요.")
+W("reload", o, "서버를 켜 둔 채로 상품에 지우개를 추가하고 저장해요. 서버 터미널에 노란 막대로 시작하는 로그가 나와요. main.py가 바뀐 것을 WatchFiles가 감지해서 앱을 다시 시작한다는 뜻이에요. 노랑은 WARNING 등급이지만 오류가 난 것은 아니에요. 이어서 앱이 종료되고 새 코드로 시작돼요. Application startup complete가 다시 나온 뒤 curl을 보내면 지우개까지 다섯 개가 와요. 확인했으면 지우개 줄을 지우고 저장하세요. 다음 강의는 상품 네 개로 시작해요.")
 
 # =====================================================================================================================
 # Part 6: /docs and /openapi.json
@@ -187,8 +187,8 @@ for k, (fn_, deco) in enumerate([("home", '@app.get("/")'), ("read_products", '@
     o.append(arrow(fx_ - 10, yk + 4, 96 + 40 + 1080 + 10, yk + 4, FN, 2, 4, 14))
 o.append(tag(fx_, 722, "함수 이름이 설명으로 나와요", FN, 2, 26, lead=False))
 o.append(caption(838, "서버를 켠 채로 브라우저 주소창에 127.0.0.1:8000/docs를 입력해요", 3))
-o.append(why("코드에 등록한 주소가 문서에도 나와서, 화면 개발자가 주소와 응답을 직접 확인할 수 있어요.", 4))
-W("docs", o, "서버를 켠 채로 브라우저에서 http://127.0.0.1:8000/docs를 열어요. 실행할 때 Documentation at에 나온 주소예요. Swagger UI라는 문서 화면에 우리가 등록한 주소 두 개가 보여요. 오른쪽의 Home과 Read Products는 함수 이름 home과 read_products에서 왔어요. 밑줄은 띄어쓰기로, 각 단어의 첫 글자는 대문자로 바뀌었어요. 코드에 주소를 추가하면 이 화면에도 한 줄이 추가돼요. 2강에서 손으로 적은 API 표를 여기서는 코드에서 만드는 셈이에요. 이 그림은 서버의 실제 openapi.json으로 다시 그렸고, 실제 화면과는 색과 간격이 조금 달라요.")
+o.append(why("등록한 주소가 문서에도 나와서, 화면 개발자가 코드를 읽지 않고도 요청을 보내 볼 수 있어요.", 4))
+W("docs", o, "서버를 켠 채로 브라우저에서 http://127.0.0.1:8000/docs를 열어요. 실행할 때 Documentation at에 나온 주소예요. Swagger UI라는 문서 화면에 우리가 등록한 주소 두 개가 보여요. 오른쪽의 Home과 Read Products는 함수 이름 home과 read_products에서 왔어요. 밑줄은 띄어쓰기로, 각 단어의 첫 글자는 대문자로 바뀌었어요. 코드에 주소를 추가하면 이 화면에도 한 줄이 추가돼요. 2강에서는 API 표를 손으로 적었는데, 여기서는 FastAPI가 코드를 읽어 만들어요. 이 그림은 서버의 실제 openapi.json으로 다시 그렸고, 실제 화면과는 색과 간격이 조금 달라요.")
 
 # openapi.json
 o = [sec("openapi")] + H(P6, "/docs는 /openapi.json을 읽어 화면을 그려요")
@@ -207,12 +207,12 @@ TREE = [("openapi", '"3.1.0"', 0, GRAY), ("info", '{"title": "FastAPI", "version
         ('"/"', "", 1, REQ), ("get", "", 2, REQ), ("summary", '"Home"', 3, FN), ("responses", "{200: …}", 3, GRAY),
         ('"/products"', "", 1, REQ), ("get", "", 2, REQ), ("summary", '"Read Products"', 3, FN), ("responses", "{200: …}", 3, GRAY)]
 ty0 = to.top + to.h + 36
-o.append(p(f"position:absolute;left:96px;top:{ty0}px;font-size:26px;font-weight:700;color:{SUB}", "같은 내용을 단계별로 나눠 적은 모양 (responses 안은 줄였어요)", fade(2)))
+o.append(p(f"position:absolute;left:96px;top:{ty0}px;font-size:26px;font-weight:700;color:{SUB}", "같은 내용을 들여쓰기로 나눠 적었어요 (responses 안은 줄였어요)", fade(2)))
 o.append(f'<div{STAGGER(2, 50)} style="position:absolute;left:96px;top:{ty0 + 46}px;width:1728px;display:flex;flex-direction:column">'
          + "".join(f'<div style="height:40px;display:flex;flex-direction:row;align-items:center;padding-left:{40 * d}px">'
                    + p(f"font-family:{MONO};font-size:26px;font-weight:700;color:{c};white-space:pre", e(k_) + ":") + p(f"margin-left:14px;font-family:{MONO};font-size:26px;color:{SUB};white-space:pre", e(v_)) + '</div>' for k_, v_, d, c in TREE) + '</div>')
 o.append(tag(980, ty0 + 46 + 3 * 40 + 20, "주소마다 메서드, 설명, 응답이 들어 있어요", INK, 3, 26, lead=False))
-W("openapi", o, "/docs에 나온 주소 목록은 같은 서버의 /openapi.json에서 가져와요. curl로 요청하면 FastAPI가 우리 코드의 주소, 메서드, 함수 이름을 모아 만든 JSON이 와요. 한 줄로 와서 읽기 어려우니 아래에 단계별로 나눠 적었어요. paths 안에 /와 /products가 있고, 각각 get 아래에 summary와 responses가 있어요. API를 이런 형식의 문서로 적는 표준을 OpenAPI라고 해요. /docs뿐 아니라 다른 개발 도구도 이 JSON을 읽어 어떤 주소가 있는지 알아내요. 아래쪽의 responses 안 내용은 줄였어요.")
+W("openapi", o, "/docs에 나온 주소 목록은 같은 서버의 /openapi.json에서 가져와요. curl로 요청하면 FastAPI가 우리 코드의 주소, 메서드, 함수 이름을 모아 만든 JSON이 와요. 한 줄로 와서 읽기 어려우니 아래에 들여쓰기로 나눠 적었어요. paths 안에 /와 /products가 있고, 각각 get 아래에 summary와 responses가 있어요. API를 이런 형식의 문서로 적는 표준을 OpenAPI라고 해요. 다른 개발 도구도 /docs처럼 이 JSON을 읽어 어떤 주소가 있는지 알아내요. 아래쪽 responses의 내용은 줄였어요.")
 
 # Try it out
 o = [sec("tryit")] + H(P6, '"Try it out"으로 브라우저에서 요청 보내기')
@@ -251,7 +251,7 @@ o.append(tl2.html())
 o.append(p(f"position:absolute;left:1260px;top:{300 + tl2.h + 20}px;width:564px;font-size:24px;line-height:1.5;color:{SUB}", "서버 터미널에도 로그가 한 줄 남아요", fade(3)))
 o.append(p(f"position:absolute;left:1260px;top:560px;width:564px;font-size:24px;line-height:1.5;color:{SUB}", "Curl에는 같은 요청을 보내는 curl 명령이 나와요", fade(3)))
 o.append(note(1260, 900, 564, "재구성 그림: 응답 본문과 헤더, 서버 로그는 같은 서버에서 받은 실제 값이에요", GRAY, 20))
-W("tryit", o, "GET /products를 눌러 펼친 다음 Try it out과 파란 Execute를 차례로 눌러요. 그러면 브라우저가 서버에 GET /products를 보내요. Curl에는 같은 요청을 보내는 curl 명령이, Request URL에는 요청한 주소가 나와요. Server response의 200이 상태 코드이고, 아래 왼쪽은 응답 본문, 오른쪽은 응답 헤더예요. 본문은 Swagger UI가 줄을 나눠 보여 줘요. 서버 터미널에도 GET /products 로그가 추가돼요. 4강부터는 쿼리와 본문도 이 화면에서 입력해 보낼 수 있어요. 이 그림은 Swagger UI 화면을 다시 그린 것이고, 본문과 헤더, 서버 로그는 같은 서버에 curl로 요청해서 받은 값이에요. Curl에 적힌 명령은 Mac의 브라우저에서 Execute를 눌러 나온 그대로예요. 명령 끝의 accept: */*는 어떤 형식의 응답이든 받겠다는 뜻이에요. 실제 화면에서는 본문이 길어서 상자 안에서 스크롤해요.")
+W("tryit", o, "GET /products를 눌러 펼친 다음 Try it out과 파란 Execute를 차례로 눌러요. 그러면 브라우저가 서버에 GET /products를 보내요. Curl에는 같은 요청을 보내는 curl 명령이, Request URL에는 요청한 주소가 나와요. Server response의 200이 상태 코드이고, 아래 왼쪽은 응답 본문, 오른쪽은 응답 헤더예요. 본문은 Swagger UI가 줄을 나눠 보여 줘요. 서버 터미널에도 GET /products 로그가 추가돼요. 4강부터는 쿼리와 본문도 이 화면에서 입력해 보낼 수 있어요. 이 그림은 Swagger UI 화면을 다시 그린 것이고, 본문과 헤더, 서버 로그는 같은 서버에 curl로 요청해서 받은 값이에요. Curl의 명령은 Mac 브라우저에서 Execute를 눌렀을 때 나온 것과 같아요. 명령 끝의 accept: */*는 어떤 형식의 응답이든 받겠다는 뜻이에요. 실제 화면에서는 스크롤해야 본문을 끝까지 볼 수 있어요.")
 
 # =====================================================================================================================
 # Part 7: the earlier servers
@@ -297,7 +297,7 @@ o.append(poly([(866, yy + 80), (1040, yy + 130), (1180, yy + 130)], SRV, 3, 4, 1
 o.append(p(f"position:absolute;left:1190px;top:{yy - 28}px;font-family:{MONO};font-size:26px;color:{GRAY};white-space:pre", "/        → 화면 파일 (nginx가 직접)", fade(3)))
 o.append(p(f"position:absolute;left:1190px;top:{yy + 112}px;font-family:{MONO};font-size:26px;font-weight:700;color:{SRV};white-space:nowrap", "/api/... → FastAPI :8000", fade(3)))
 o.append(caption(890, "실제 서비스에서는 nginx가 앞에서 요청을 받아 둘로 나눠요. 배포 준비는 19강에서 다뤄요", 4, SUB, 28))
-W("cmp_roles", o, "Docker와 데이터베이스 3강에서 웹 서버와 앱 서버라는 말이 나왔어요. 웹 서버는 폴더에서 파일을 찾아 그대로 보내요. nginx와 React 13강의 http.server가 여기에 속해요. 앱 서버는 요청이 올 때마다 코드를 실행해서 응답을 만들고, 오늘 만든 서버가 앱 서버예요. 로고 그림이나 화면 파일은 누가 요청해도 같으니 웹 서버로 충분하지만, 주문이나 품절 여부는 요청할 때마다 달라질 수 있어서 앱 서버가 필요해요. 실제 서비스에서는 nginx가 앞에서 요청을 받아 화면 파일은 직접 보내고, /api로 시작하는 요청은 FastAPI로 넘겨요. Docker와 데이터베이스 3강에서 본 리버스 프록시예요. 배포하기 전에 서버에서 준비할 것은 19강에서 다뤄요. 아래 그림은 구조를 설명하는 그림이고 실행 결과가 아니에요.")
+W("cmp_roles", o, "Docker와 데이터베이스 3강에서 나온 웹 서버와 앱 서버를 비교해요. 웹 서버는 폴더에서 파일을 찾아 그대로 보내요. nginx와 React 13강의 http.server가 여기에 속해요. 앱 서버는 요청이 올 때마다 코드를 실행해서 응답을 만들고, 오늘 만든 서버가 앱 서버예요. 로고 그림이나 화면 파일은 누가 요청해도 같으니 웹 서버로 충분하지만, 주문이나 품절 여부는 요청할 때마다 달라질 수 있어서 앱 서버가 필요해요. 실제 서비스에서는 nginx가 앞에서 요청을 받아 화면 파일은 직접 보내고, /api로 시작하는 요청은 FastAPI로 넘겨요. Docker와 데이터베이스 3강에서 본 리버스 프록시예요. 배포하기 전에 서버에서 준비할 것은 19강에서 다뤄요. 아래 그림은 구조를 설명하는 그림이고 실행 결과가 아니에요.")
 
 # =====================================================================================================================
 # Part 8: errors
@@ -353,7 +353,7 @@ o.append(t3.html())
 o.append(t3.mark(3, 1, "main:shop", OR))
 o.append(tag(t3.x + 24, t3.top + t3.h + 30, "변수 이름이 app이 아니어도 찾아요. 수업에서는 app으로 써요", OR, 3, 26, lead=False))
 o.append(caption(t3.top + t3.h + 80, "fastapi dev는 main.py, app.py, api.py 순서로 파일을 찾아요. 수업에서는 main.py로 써요", 4, size=28))
-W("e_find", o, "main.py의 이름을 server.py로 바꾸고 uv run fastapi dev를 실행하면 Could not find a default file to run이 나와요. 파일 이름을 적지 않으면 main.py, app.py, api.py 순서로 찾는데 셋 다 없기 때문이에요. uv run fastapi dev server.py처럼 파일 이름을 적으면 그 파일의 app을 찾아 실행해요. 변수 이름 app은 shop으로 바꿔도 실행돼요. app이 없으면 파일 안에서 FastAPI 앱 객체를 찾기 때문이고, 출력에는 main:shop이 나와요. 수업에서는 파일 이름은 main.py, 변수 이름은 app으로 계속 써요.")
+W("e_find", o, "main.py의 이름을 server.py로 바꾸고 uv run fastapi dev를 실행하면 Could not find a default file to run이 나와요. 파일 이름을 적지 않으면 main.py, app.py, api.py 순서로 찾는데 셋 다 없기 때문이에요. uv run fastapi dev server.py처럼 파일 이름을 적으면 그 파일의 app을 찾아 실행해요. 변수 이름은 app 대신 shop으로 바꿔도 실행돼요. app이 없으면 파일 안에서 FastAPI 앱 객체를 찾기 때문이에요. 이때 출력에는 main:shop이 나와요. 수업에서는 파일 이름은 main.py, 변수 이름은 app으로 계속 써요.")
 
 o = [sec("e_null")] + H(P8, "return을 빠뜨리면 200이 와도 본문은 null이에요")
 NR = S131[17:20]
@@ -370,7 +370,7 @@ o.append(tn.box(2, 1, "200 OK", GR))
 o.append(tn.box(3, len(rows) - 1, "null", RED))
 o.append(tag(tn.xs(len(rows) - 1, "null") + 40, tn.y(len(rows) - 1), "함수가 반환한 None이 null로 바뀌었어요", lt(RED), 3, 26))
 o.append(caption(tn.top + tn.h + 34, "오류 메시지는 나오지 않아요. 본문이 null이면 함수에 return이 있는지 확인해요", 4))
-W("e_null", o, "read_products에서 return을 빼고 products만 적었어요. 파이썬 문법으로는 맞는 코드라 서버가 실행되고 요청에도 200 OK로 응답해요. 하지만 본문은 null이에요. 파이썬 프로그래밍 8강에서 배운 것처럼 return이 없는 함수는 None을 반환하고, FastAPI는 None을 JSON의 null로 바꿔요. 서버 로그에도 200으로 남아서 오류 메시지를 찾아도 나오지 않아요. 본문이 null이면 그 주소의 함수에 return이 있는지 확인하고, return products로 고쳐요.")
+W("e_null", o, "read_products에서 return을 빼고 products만 적었어요. 파이썬 문법으로는 맞는 코드라 서버가 실행되고 요청에도 200 OK로 응답해요. 하지만 본문은 null이에요. 파이썬 프로그래밍 8강에서 배운 것처럼 return이 없는 함수는 None을 반환하고, FastAPI는 None을 JSON의 null로 바꿔요. 서버 로그에도 200으로 남고 오류 메시지는 나오지 않아요. 본문이 null이면 그 주소의 함수에 return이 있는지 확인하고, return products로 고쳐요.")
 
 o = [sec("e_syntax")] + H(P8, "문법 오류가 있는 채로 저장하면 서버가 응답하지 않아요")
 ed = py_ed(96, 196, 1000, ["def read_products()"], start=19, fs=36)
@@ -411,11 +411,11 @@ XR = [("curl localhost:8000/products", f"상품 {cnt(step_of(pr['steps'], 'curl 
       ("curl -i -X POST localhost:8000/products", "405, Allow: GET", "405, allow: GET")]
 colors = {(0, 2): SRV, (4, 2): SRV, (1, 2): OR, (2, 2): OR, (3, 2): OR}
 o.append(table(96, 196, 1728, cols, [[e(c) for c in r] for r in XR], 25, 104, attrs=STAGGER(1, 100), colors=colors, mono_cols=(0,)))
-o.append(caption(820, "상품 목록과 405는 연습 서버와 같아요. 주황 줄은 아직 만들지 않은 기능이에요", 2))
+o.append(caption(820, "상품 목록과 405 응답은 연습 서버와 같아요. 주황 줄은 아직 만들지 않은 기능이에요", 2))
 o.append(note(96, 890, 1728, "maxPrice를 붙여도 오류 없이 네 개가 와요. FastAPI는 함수에 적지 않은 쿼리를 무시해요.", None, 26, fade(3)))
 W("x_same", o, "2강에서 연습 서버에 보낸 명령을 오늘 서버에 그대로 보냈어요. 상품 목록은 똑같이 네 개가 와요. 연습 서버는 줄을 나눠서, FastAPI는 한 줄로 보내지만 값은 같아요. /products에 POST를 보내면 두 서버 모두 405로 응답하고 GET만 쓸 수 있다고 알려 줘요. 주황 줄은 아직 만들지 않은 기능이에요. 연습 서버는 maxPrice=5000을 붙이면 5,500원인 필통을 빼고 세 개를 보내지만, 오늘 서버는 네 개를 모두 보내요. FastAPI는 함수에 적지 않은 쿼리를 오류 없이 무시해요. /products/2와 POST /orders는 404예요. 상품 조회와 가격 조건은 4강에서, 주문은 5강에서 만들어요.")
 
-o = [sec("x_change")] + H(P9, "볼펜 재입고: soldOut을 False로 바꾸기")
+o = [sec("x_change")] + H(P9, "재입고한 볼펜의 품절 풀기")
 LT_ = [l.replace('"soldOut": True', '"soldOut": False') if "볼펜" in l else l for l in S131[5:7]]
 ed = py_ed(96, 196, 1728, LT_, start=6, fs=30)
 o.append(ed.html())
@@ -448,7 +448,7 @@ RR = [("React 13강", 'fetch("/api/products.json")', 'fetch("/api/products")'),
       ("Next.js 6강", 'fetch("http://localhost:8000/api/products.json")', 'fetch("http://localhost:8000/products")')]
 o.append(table(96, 680, 1728, cols, [[e(c) for c in r] for r in RR], 24, 80, attrs=rise(3), colors={(0, 2): SRV, (1, 2): SRV}, mono_cols=(1, 2)))
 o.append(caption(930, "9강에서는 products.json 파일 대신 오늘 만든 함수의 응답을 받아요", 4))
-W("x_react", o, "9강에서 할 일을 미리 봐요. React 13강에서는 React 앱이 Vite의 proxy를 거쳐 http.server의 products.json을 받았고, Next.js 6강에서는 Next 서버가 같은 파일을 8000번 포트에서 받았어요. 9강에서는 http.server 대신 FastAPI 서버를 실행하고 요청 주소를 /products로 바꿔요. 파일이 아니라 함수가 응답하니, 7강에서 만들 기능으로 상품을 수정하면 화면에도 바뀐 값이 나와요. 브라우저가 5173번에서 8000번으로 직접 요청할 때 막히는 CORS도 9강에서 해결해요. 이 장은 설명하는 그림이고 실행 결과가 아니에요.")
+W("x_react", o, "9강에서는 React와 Next.js 화면을 오늘 만든 서버에 연결해요. React 13강에서는 React 앱이 Vite의 proxy를 거쳐 http.server의 products.json을 받았고, Next.js 6강에서는 Next 서버가 같은 파일을 8000번 포트에서 받았어요. 이제 http.server 대신 FastAPI 서버를 실행하고 요청 주소를 /products로 바꿔요. 파일 대신 함수의 반환값을 받으니, 7강에서 만들 기능으로 상품을 수정하면 화면에도 바뀐 값이 나와요. 브라우저가 5173번에서 8000번으로 직접 요청할 때 막히는 CORS도 9강에서 해결해요. 이 장은 설명하는 그림이고 실행 결과가 아니에요.")
 
 # =====================================================================================================================
 # wrap-up
@@ -465,7 +465,7 @@ TRB = [("zsh: no matches found: fastapi[standard]", "zsh가 [ ]를 파일 이름
        ("200인데 본문이 null", "return을 빠뜨렸어요", "함수에 return을 적어요"),
        ("SyntaxError, curl이 멈춰요", "문법 오류로 앱이 시작되지 않아요", "맨 아래 줄을 읽고 고쳐 저장해요")]
 o.append(table(96, 196, 1728, cols, [[e(c) for c in r] for r in TRB], 24, 82, colors={(r, 0): RED for r in range(len(TRB))}, mono_cols=(0,)))
-W("trouble", o, "오늘 나온 오류를 메시지로 찾아볼 수 있게 모았어요. 위 네 줄은 설치하거나 서버를 실행할 때, 아래 네 줄은 서버가 실행된 뒤에 만나요. curl: (7)은 요청이 서버에 도착하지 못한 경우이고, 404와 405는 서버가 요청을 받아 응답한 경우예요.")
+W("trouble", o, "오늘 나온 오류를 메시지별로 모았어요. 위 네 줄은 설치하거나 서버를 실행할 때, 아래 네 줄은 서버가 실행된 뒤에 만나요. curl: (7)은 요청이 서버에 도착하지 못한 경우이고, 404와 405는 서버가 요청을 받아 응답한 경우예요.")
 
 o = [sec("recap")] + H(PW, "하려는 일과 쓰는 코드")
 RCP = [("새 API 프로젝트 만들기", "uv init --no-package", 'uv add "fastapi[standard]"', CLI),

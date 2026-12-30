@@ -11,6 +11,6 @@
 <p style="position:absolute;left:96px;top:730px;width:310px;font-size:31px;font-weight:700;color:#1F8A4C;white-space:nowrap">상품 한 건 조회</p>
 <div data-build-in="wipe order 2" style="position:absolute;left:420px;top:716px;width:17px;height:78px;border-radius:12px;background:#1F8A4C"></div>
 <p data-build-in="fade order 2" style="position:absolute;left:455px;top:726px;font-size:40px;font-weight:900;color:#1F8A4C;white-space:nowrap">0.1ms</p>
-<p data-build-in="rise order 3" style="position:absolute;left:96px;top:870px;width:1728px;font-size:36px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">조회는 0.1ms인데 연결에 7ms가 걸려요. 연결을 재사용하면 두 문제가 함께 해결돼요</p>
+<p data-build-in="rise order 3" style="position:absolute;left:96px;top:870px;width:1728px;font-size:36px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">조회는 0.1ms인데 연결에 7ms가 걸려요. 연결을 재사용하면 이 시간도, 100개를 넘는 오류도 없어져요</p>
 <aside>연결을 열고 닫는 데 6.8ms, 상품 한 건을 조회하는 데 0.1ms가 걸렸어요. ms는 1000분의 1초예요. 연결할 때는 비밀번호를 확인하고, PostgreSQL이 그 연결을 맡을 프로세스를 새로 만들어요. 데이터베이스가 다른 컴퓨터에 있으면 네트워크로 오가는 시간까지 더해져서 차이가 더 커져요. 연결을 몇 개만 열어 두고 재사용하면 100개를 넘지 않고, 매번 연결하는 시간도 없어져요. 여기 적은 값은 50번 재서 고른 가운데 값이고 컴퓨터마다 달라요.</aside>
 </section>

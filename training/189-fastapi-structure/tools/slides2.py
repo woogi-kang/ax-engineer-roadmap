@@ -14,7 +14,7 @@ def ENV_ED(x, y, w, lines, fs=26, fname=".env", attrs="", start=1):
     return ed
 
 
-o = [sec("secret")] + head(P5, "db.py에 컴퓨터마다 다른 값이 적혀 있어요")
+o = [sec("secret")] + head(P5, "db.py에 남아 있는, 컴퓨터마다 다른 값")
 e1 = PYED(96, 196, 1728, DB1, 4, 4, 32, fname="db.py")
 o.append(e1.html())
 o.append(e1.boxw(1, 0, "host=localhost port=5432", OR, 4))
@@ -26,7 +26,7 @@ o.append(big_label(96, 740, 1728, "코드에 적으면 컴퓨터마다 db.py를 
 o.append(big_label(96, 800, 1728, "GitHub에 올리면 레포를 볼 수 있는 사람에게 비밀번호가 알려져요", RED, 5, 32))
 W("secret", o, "파일은 나눴지만 db.py의 네 번째 줄에 비밀번호가 그대로 있어요. 경로 함수와 SQL은 어느 컴퓨터에서나 같아야 하지만, 데이터베이스 주소와 비밀번호는 컴퓨터마다 달라요. 코드에 적어 두면 팀원 lee는 코드를 받을 때마다 db.py를 자기 컴퓨터에 맞게 고쳐야 하고, 그 수정이 Git에 섞여 올라오기도 해요. 게다가 레포를 볼 수 있는 사람은 비밀번호도 볼 수 있어요. 그래서 컴퓨터마다 다른 값은 코드와 다른 파일에 적어요. 표는 설명하려고 만들었고, lee의 컴퓨터와 서버의 값은 예시예요.")
 
-o = [sec("uv_add")] + head(P5, "uv add로 pydantic-settings를 pyproject.toml에 추가해요")
+o = [sec("uv_add")] + head(P5, "pydantic-settings를 pyproject.toml에 추가하기")
 UA = SC["step_settings"][0]
 t1 = T(96, 196, 800, [("cmd", UA["cmd"])] + [("out", l) for l in clean(UA["out"]).split("\n") if l.strip()], 30, "터미널 · shop-api")
 o.append(t1.html())
@@ -36,7 +36,7 @@ o.append(t2.html())
 o.append(t2.mark(2, t2.find("pydantic-settings"), '"pydantic-settings>=2.16.4"', PUR))
 o.append(big_label(96, t1.top + t1.h + 40, 800, "fastapi[standard]와 함께 이미 설치돼 있어서 새로 설치한 패키지가 없어요", SUB, 3, 30))
 o.append(why("직접 import하는 패키지를 적어 두면, 나중에 fastapi[standard]에서 빠져도 계속 설치돼요.", 4))
-W("uv_add", o, "설정은 pydantic-settings 패키지로 읽어요. uv add로 추가했는데 새로 설치했다는 줄이 없어요. fastapi[standard]를 설치할 때 함께 설치됐기 때문이에요. 그래도 우리 코드에서 직접 import하는 패키지는 pyproject.toml에 적어 둬요. 적지 않으면 나중에 fastapi[standard]에서 이 패키지가 빠졌을 때 갑자기 ModuleNotFoundError가 나요. 출력의 걸린 시간은 컴퓨터마다 달라요.")
+W("uv_add", o, "설정은 pydantic-settings 패키지로 읽어요. uv add로 추가했는데 새로 설치했다는 줄이 없어요. fastapi[standard]를 설치할 때 함께 설치됐기 때문이에요. 그래도 우리 코드에서 직접 import하는 패키지는 pyproject.toml에 적어 둬요. 적지 않으면 나중에 fastapi[standard]에서 이 패키지가 빠졌을 때 ModuleNotFoundError가 나요. 출력의 걸린 시간은 컴퓨터마다 달라요.")
 
 o = [sec("settings")] + head(P5, "BaseSettings는 필드에 넣을 값을 .env에서 읽어요")
 ST = END["settings.py"]
@@ -71,7 +71,7 @@ RUL = [("= 양쪽에 공백을 넣지 마세요", "DSN=…"), ("공백이 든 �
 o.append(table(96, yb, 1728, [(".env 적는 법", 800), ("예", 928)], [[e(a), e(b)] for a, b in RUL], 27, 68, attrs=fade(4), mono_cols=(1,)))
 W("dotenv", o, "비밀번호를 .env로 옮겨요. 한 줄에 이름=값을 하나씩 적어요. DSN은 settings.py의 dsn 필드에, ALLOW_ORIGIN은 allow_origin 필드에 들어가요. DSN 값에는 공백이 있어서 큰따옴표로 감쌌어요. .env는 VS Code에서 새 파일로 만드세요. 터미널에서 echo로 만들면 비밀번호가 명령 기록에 남아요. 화면의 cafe1234는 연습용 컨테이너의 비밀번호이니 실제로 운영하는 데이터베이스에는 쓰지 마세요.")
 
-o = [sec("use")] + head(P5, "db.py와 main.py는 settings에서 값을 읽어요") + [strip(4)]
+o = [sec("use")] + head(P5, "db.py와 main.py의 값을 settings에서 읽기") + [strip(4)]
 DBE, ME = END["db.py"], END["main.py"]
 e1 = PYED(96, 190, 1010, DBE, 1, len(DBE), 21, fname="db.py")
 o.append(e1.html())
@@ -86,7 +86,7 @@ o.append(e2.boxw(2, e2.find("settings.allow_origin"), "settings.allow_origin", P
 ts = log_term("settings", 96, max(e1.top + e1.h, e2.top + e2.h) + 18, 1090, 3, 20)
 o.append(ts.html())
 o.append(big_label(1230, ts.top + 30, 594, "파이썬 코드에서 비밀번호가 없어졌고, 응답은 7쪽과 같아요", GR, 4, 32))
-W("use", o, "이제 두 파일에서 settings를 써요. db.py에서는 DSN 줄을 지우고 연결할 때 settings.dsn을 넘겨요. main.py에서는 CORS의 출처를 settings.allow_origin으로 바꿔요. 저장하는 순서는 .env, settings.py, db.py, main.py예요. fastapi dev는 파이썬 파일의 변경만 감지해서 .env를 저장할 때는 서버가 다시 시작되지 않아요. curl 세 줄을 보내면 이번에도 200, 404, 400이고 본문도 7쪽과 같아요. 이렇게 여섯 파일을 모두 만들었고, 어느 파이썬 파일에도 비밀번호가 없어요.")
+W("use", o, "이제 두 파일에서 settings를 써요. db.py에서는 DSN 줄을 지우고 연결할 때 settings.dsn을 넘겨요. main.py에서는 CORS의 출처를 settings.allow_origin으로 바꿔요. 저장하는 순서는 .env, settings.py, db.py, main.py예요. fastapi dev는 파이썬 파일의 변경만 감지해서 .env를 저장할 때는 서버가 다시 시작되지 않아요. curl 세 줄을 보내면 이번에도 200, 404, 400이고 본문도 7쪽과 같아요. 여섯 파일을 모두 만들었고, 어느 파이썬 파일에도 비밀번호가 없어요.")
 
 o = [sec("start")] + head(P5, ".env가 없으면 서버가 켜지지 않고 빠진 이름이 나와요")
 EM = SC["e_missing"][0]["server"]
@@ -102,7 +102,7 @@ o.append(table(96, ts.top + ts.h + 50, 1728, [("잘못된 DB 설정", 620), ("�
 o.append(caption(850, "값이 있는지와 타입만 검사해요. 비밀번호가 맞는지는 첫 요청에서 알게 돼요", 4, SUB, 28))
 W("start", o, ".env를 잠시 다른 곳으로 옮기고 서버를 켰더니 ValidationError로 멈췄어요. 5강에서는 요청 본문이 모델과 맞지 않을 때 422가 왔어요. 이번에는 설정이 Settings와 맞지 않아서 서버가 시작되지 않은 거예요. dsn 아래의 Field required는 dsn 값이 없다는 뜻이에요. 8강에서는 DSN이 틀려도 서버가 켜졌고, 요청이 와서 500이 난 뒤에야 알았어요. 빠진 설정을 서버를 켤 때 찾으면 고객이 오류를 겪기 전에 고칠 수 있어요. BaseSettings는 값이 있는지와 타입만 검사해요. 비밀번호가 맞는지는 데이터베이스에 연결하는 첫 요청에서 알게 돼요.")
 
-o = [sec("override")] + head(P5, "환경 변수의 값을 .env보다 먼저 써요")
+o = [sec("override")] + head(P5, "값을 찾는 순서: 환경 변수, .env, 기본값")
 t1 = T(96, 196, 1728, [("cmd", OV[0]["cmd"]), ("out", clean(OV[0]["out"])), ("dim", ""), ("cmd", OV[1]["cmd"]), ("out", clean(OV[1]["out"]))], 28, "터미널 · shop-api")
 o.append(t1.html())
 o.append(t1.under(1, t1.find("ALLOW_ORIGIN="), "ALLOW_ORIGIN=http://localhost:3000", OR))
@@ -179,7 +179,7 @@ o.append(tag(tc.xs(i_t, tc.lines[i_t][1]) + 30, tc.y(i_t), "실제 주소", lt(O
 o.append(fixline(tc.top + tc.h + 40, '함수 위에는 prefix 다음에 올 부분만 적어요. @router.get("")', 4))
 W("e_prefix", o, "@app을 @router로 바꾸면서 경로의 /products를 지우지 않았어요. prefix의 /products 뒤에 한 번 더 붙어서 실제 주소가 /products/products가 됐어요. 원래 주소인 /products로 요청하면 404가 와요. 서버 터미널에는 startup complete가 정상으로 나오기 때문에 이 줄만 보고 넘어가면 놓치기 쉬워요. 파일을 옮길 때마다 같은 curl을 보내면 바로 찾을 수 있어요.")
 
-o = [sec("e_name")] + head(P6, ".env의 이름이 틀리면 오류가 두 개 나요")
+o = [sec("e_name")] + head(P6, ".env의 이름이 틀렸을 때 나오는 오류 두 개")
 e1 = ENV_ED(96, 196, 1728, [ENVL[0].replace("DSN=", "DB_DSN=")], 28)
 o.append(e1.html())
 o.append(e1.boxw(1, 0, "DB_DSN", RED, 4))
@@ -193,7 +193,7 @@ o.append(ts.box(3, i_n, "dsn", PUR, pad=4)); o.append(tag(ts.xs(i_n, "dsn") + 40
 o.append(ts.box(4, i_x, "db_dsn", RED, pad=4)); o.append(tag(ts.xs(i_x, "db_dsn") + 40, ts.y(i_x), "settings.py에 없는 이름", lt(RED), 4, 24))
 o.append(fixline(ts.top + ts.h + 30, ".env의 이름을 settings.py의 필드 이름과 똑같이 적어요", 5))
 o.append(big_label(96, ts.top + ts.h + 92, 1728, "오류에 .env의 값까지 나와요. 이 화면을 질문 글에 올릴 때는 비밀번호를 지우세요", RED, 6, 28))
-W("e_name", o, ".env에 DSN 대신 DB_DSN을 적었더니 오류가 두 개 나왔어요. 첫 번째는 dsn 필드에 넣을 값이 없다는 Field required, 두 번째는 settings.py에 db_dsn 필드가 없다는 Extra inputs are not permitted예요. BaseSettings는 .env에 모르는 이름이 있으면 서버를 시작하지 않아요. 다른 도구에서 쓸 값을 .env에 추가했을 때도 같은 오류가 나니, settings.py에 필드를 함께 추가하세요. 오류의 input_value에는 .env에 적은 값이 그대로 나와요. 도움을 구하려고 이 화면을 올릴 때는 비밀번호부터 지우세요. 위쪽의 긴 오류는 생략했어요.")
+W("e_name", o, ".env에 DSN 대신 DB_DSN을 적었더니 오류가 두 개 나왔어요. 첫 번째는 dsn 필드에 넣을 값이 없다는 Field required, 두 번째는 settings.py에 db_dsn 필드가 없다는 Extra inputs are not permitted예요. BaseSettings는 .env에 모르는 이름이 있으면 서버를 시작하지 않아요. 다른 도구에서 쓸 값을 .env에 추가했을 때도 같은 오류가 나니, settings.py에 필드를 함께 추가하세요. 오류의 input_value에는 .env에 적은 값이 그대로 나와요. 도움을 구하려고 이 화면을 올릴 때는 비밀번호부터 지우세요.")
 
 o = [sec("e_folder")] + head(P6, "다른 폴더에서 서버를 켜면 .env를 찾지 못해요")
 EF = SC["e_folder"][0]["server"]
@@ -218,7 +218,7 @@ W("e_folder", o, ".env가 있는데도 Field required가 나오면 서버를 켠
 # Part 7: real situations
 # =====================================================================================================================
 P7 = "7. 실제 상황"
-o = [sec("x_lee")] + head(P7, "레포를 받은 팀원 lee는 .env부터 만들어요")
+o = [sec("x_lee")] + head(P7, "레포를 받은 팀원 lee가 .env를 만드는 과정")
 LF = G["lee_fail"]["server"]
 i_v = vline(LF)
 ls_out = [l for l in L(clean(G["ls"]["out"])) if l.strip()]
@@ -257,7 +257,7 @@ o.append(tag(96, tC.top + tC.h + 44, "아직 허용 헤더가 없어요", RED, 3
 o.append(tC.box(4, len(tC.lines) - 1, "access-control-allow-origin: http://localhost:5174", GR))
 o.append(tag(975, tC.top + tC.h + 44, "허용 헤더가 붙었어요", GR, 4, 27, lead=False))
 o.append(caption(tC.top + tC.h + 104, "fastapi dev는 .env의 변경을 감지하지 않아요. 고친 뒤에는 서버를 직접 다시 켜요", 5, size=30))
-W("x_origin", o, "다른 프로그램이 5173번을 쓰고 있으면 Vite가 화면을 5174번으로 열어요. 서버가 허용한 출처는 5173번이라 9강에서 본 CORS 오류가 다시 나요. 9강에서는 main.py를 고쳤지만 이제는 .env의 ALLOW_ORIGIN만 바꾸면 돼요. 저장만 했을 때는 응답에 허용 헤더가 없어요. fastapi dev는 파이썬 파일이 바뀔 때만 서버를 다시 시작하고, .env는 서버를 켤 때 한 번 읽기 때문이에요. Ctrl+C로 종료하고 다시 실행하면 허용 헤더가 붙어요. 확인이 끝나면 5173으로 되돌려요. 다른 헤더와 본문은 생략했어요.")
+W("x_origin", o, "다른 프로그램이 5173번을 쓰고 있으면 Vite가 화면을 5174번으로 열어요. 서버가 허용한 출처는 5173번이라 9강에서 본 CORS 오류가 다시 나요. 9강에서는 main.py를 고쳤지만 이제는 .env의 ALLOW_ORIGIN만 바꾸면 돼요. 저장만 했을 때는 응답에 허용 헤더가 없어요. fastapi dev는 파이썬 파일이 바뀔 때만 서버를 다시 시작하고, .env는 서버를 켤 때 한 번 읽기 때문이에요. Ctrl+C로 끄고 다시 켜면 허용 헤더가 붙어요. 확인이 끝나면 5173으로 되돌려요. 다른 헤더와 본문은 생략했어요.")
 
 o = [sec("x_history")] + head(P7, "커밋한 적이 있는 비밀번호는 Git 기록에 남아요")
 LG = L(clean(G["log"]["out"]))
@@ -273,7 +273,7 @@ yb = t2.top + t2.h + 110
 for k, (t_, c) in enumerate((("비밀번호를 바꿔서 기록에 남은 값을 쓸 수 없게 해요", GR), ("새 비밀번호는 .env에만 적고 Git에 올리지 않아요", PUR))):
     o.append(badge(96, yb + k * 74, k + 1, c, 4, 50))
     o.append(p(f"position:absolute;left:168px;top:{yb + k * 74 + 4}px;font-size:31px;line-height:42px;font-weight:700;color:{INK};white-space:nowrap", e(t_), fade(4)))
-W("x_history", o, "비밀번호가 든 main.py를 커밋한 다음에 .env로 옮겼어요. 지금 파일에서 cafe1234를 찾으면 아무것도 나오지 않아요. 하지만 Git에는 지난 커밋의 내용이 모두 남아 있어서, git show로 첫 커밋을 열면 비밀번호가 보여요. GitHub에 올렸다면 레포를 받은 사람은 누구나 볼 수 있어요. 기록을 고치는 방법도 있지만, 그사이에 누가 받아 갔는지는 알 수 없어요. 그래서 비밀번호부터 바꿔요. 기록에 남은 옛 비밀번호로는 더 이상 접속할 수 없게 돼요. my-pg는 내 컴퓨터에서만 쓰는 연습용이라 바꾸지 않아도 돼요. 커밋 해시는 컴퓨터마다 달라요.")
+W("x_history", o, "비밀번호가 든 main.py를 커밋한 다음에 .env로 옮겼어요. 지금 파일에서 cafe1234를 찾으면 아무것도 나오지 않아요. 하지만 Git에는 지난 커밋의 내용이 모두 남아 있어서, git show로 첫 커밋을 열면 비밀번호가 보여요. GitHub에 올렸다면 레포를 받은 사람은 누구나 볼 수 있어요. 기록을 고치는 방법도 있지만, 그사이에 누가 받아 갔는지는 알 수 없어요. 그래서 비밀번호부터 바꿔서, 기록에 남은 옛 비밀번호로는 접속할 수 없게 해요. my-pg는 내 컴퓨터에서만 쓰는 연습용이라 바꾸지 않아도 돼요. 커밋 해시는 컴퓨터마다 달라요.")
 
 o = [sec("x_rotate")] + head(P7, "DB 비밀번호를 바꿀 때 고칠 파일은 .env 하나예요")
 RO = SC["rotate"]
@@ -355,7 +355,7 @@ inner = p(f"margin:24px 22px 0;font-size:27px;line-height:1.5;color:#3B4151", e(
 o.append(swop(96, ya, 1728, 160, "GET", "/products/{product_id}", A["summary"], inner, fade(4), sumid="sum1"))
 o.append(REDRAWN(ya + 176))
 o.append(why("화면 개발자는 파이썬 코드를 열지 않고 /docs를 보며 요청할 주소를 골라요.", 5))
-W("d_words", o, "화면 개발자 park가 우리 /docs를 열고 세 가지를 물었어요. 이 주소에서 무엇을 받는지, 본문에 무엇을 보내는지, 상품이 없으면 어떻게 되는지예요. 지금부터 세 장에 걸쳐 문서에 하나씩 적어요. 상품 하나를 조회하는 GET /products/{product_id}의 제목은 Read Product예요. FastAPI가 함수 이름 read_product를 띄어 써서 만든 제목이라, 품절 상품도 나오는지, 상품 번호는 어디에서 얻는지 알 수 없어요. @router.get의 괄호 안에 summary와 description을 추가해요. summary는 접혀 있을 때도 보이는 제목이고, description은 펼쳤을 때 나오는 설명이에요. 괄호 안이 길어져서 한 줄에 하나씩 적었어요. 함수 이름과 본문은 바꾸지 않아요. 품절 상품도 나온다는 사실처럼 코드를 열어야 알 수 있는 내용을 적으세요. 긴 설명은 함수 첫 줄에 docstring으로 적기도 하는데, 지금은 이름만 알아 두세요." + POLN)
+W("d_words", o, "화면 개발자 park가 우리 /docs를 열고 세 가지를 물었어요. 이 주소에서 무엇을 받는지, 본문에 무엇을 보내는지, 상품이 없으면 어떻게 되는지예요. 세 장에 걸쳐 답을 하나씩 문서에 적어요. 상품 하나를 조회하는 GET /products/{product_id}의 제목은 Read Product예요. FastAPI가 함수 이름 read_product를 띄어 써서 만든 제목이라, 품절 상품도 나오는지, 상품 번호는 어디에서 얻는지 알 수 없어요. @router.get의 괄호 안에 summary와 description을 추가해요. summary는 접혀 있을 때도 보이는 제목이고, description은 펼쳤을 때 나오는 설명이에요. 괄호 안이 길어져서 한 줄에 하나씩 적었어요. 함수 이름과 본문은 바꾸지 않아요. 품절 상품도 나온다는 사실처럼 코드를 열어야 알 수 있는 내용을 적으세요. 긴 설명은 함수 첫 줄에 docstring으로 적기도 해요." + POLN)
 
 o = [sec("d_example")] + head(P7, "examples에 적은 값이 본문 예시로 나와요") + [asks(1)]
 X1 = PCODE["examples"]["models.py"]
@@ -438,7 +438,7 @@ o.append(table(96, 190, 1728, cols, [[e(a), e(b), e(c)] for a, b, c, _ in RCP], 
 o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:800px;width:1728px;height:150px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:28px;padding:0 36px">'
          + p(f"font-size:28px;font-weight:700;color:{RC};white-space:nowrap", "다음 강의")
          + p(f"font-size:28px;line-height:1.45;color:{INK}", "오늘은 curl 세 줄을 손으로 여섯 번 보냈어요. 12강에서는 이 확인을 테스트로 바꿔서 uv run pytest 한 번으로 끝내요.") + '</div>')
-W("recap", o, "상품 검색 조건을 추가하려면 products.py를, 주문 수량 한도를 줄이려면 models.py를, 비밀번호를 바꾸려면 .env를 열어요. 새 기능은 라우터 파일을 하나 만들고 main.py에 import와 include_router 두 줄을 추가해서 연결해요. 코드의 위치는 달라졌지만 curl로 확인한 응답은 9강과 같아요. 오늘은 파일을 옮기기 전에 한 번, 옮길 때마다 한 번씩 같은 curl을 손으로 보냈어요. 12강에서는 이 확인을 pytest로 작성해서 명령 한 번으로 실행해요.")
+W("recap", o, "상품 검색 조건을 추가하려면 products.py를, 주문 수량 한도를 줄이려면 models.py를, 비밀번호를 바꾸려면 .env를 열어요. 새 기능은 라우터 파일을 하나 만들고 main.py에 import와 include_router 두 줄을 추가해서 연결해요. 코드의 위치는 달라졌지만 curl로 확인한 응답은 9강과 같아요. 같은 curl을 여섯 번 보내며 확인하던 일은 12강에서 pytest로 바꿔요.")
 
 # ---------- order and toc ----------
 PARTS = [("Lightbulb", RED, "파일을 나누는 이유", "onefile", "circular"), ("Search", SLATE, "나눌 구조와 확인 방법", "six", "check"),
@@ -467,7 +467,7 @@ for i, (ic, c, h, a_, b_) in enumerate(PARTS):
              f'<p style="flex:1;font-size:34px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:26px;color:{GRAY}">{rng}</p></div>')
 t.append(f'<p style="position:absolute;left:96px;top:{210 + 4 * 150 + 40}px;width:1728px;font-size:28px;line-height:1.5;color:{SUB}">{page.get("trouble", 0)}–{page.get("recap", 0)}쪽에는 오류 해결 표와 정리가 있어요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("1파트에서 배운 대로 함수를 옮겨 보고 어디에서 막히는지 확인해요. 2파트에서는 여섯 파일의 구조와, 옮길 때마다 보낼 curl 세 줄을 정해요. 직접 코드를 옮기는 부분은 3파트부터 5파트까지예요. 3파트에서 모델과 데이터베이스 연결을, 4파트에서 상품과 주문 함수를, 5파트에서 비밀번호를 옮겨요. 6파트에서는 자주 나는 오류를 다루고, 7파트에서는 팀원이 레포를 받았을 때, 비밀번호를 바꿀 때, 화면 개발자에게 /docs를 보여 줄 때 할 일을 확인해요.") + "</aside>\n</section>\n")
+    f.write("\n".join(t) + "\n<aside>" + e("1파트에서는 파이썬 프로그래밍 17강에서 배운 방법으로 함수를 옮겨 보고, 어디에서 오류가 나는지 확인해요. 2파트에서는 여섯 파일의 구조와, 옮길 때마다 보낼 curl 세 줄을 정해요. 코드는 3파트부터 5파트까지 직접 옮겨요. 3파트에서 모델과 데이터베이스 연결을, 4파트에서 상품과 주문 함수를, 5파트에서 비밀번호를 옮겨요. 6파트에서는 자주 나는 오류를 다루고, 7파트에서는 팀원이 레포를 받았을 때, 비밀번호를 바꿀 때, 화면 개발자에게 /docs를 보여 줄 때 할 일을 확인해요.") + "</aside>\n</section>\n")
 deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-23T06:00:00Z"}, "lists": "js", "title": "파일 나누기와 설정", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

@@ -13,7 +13,7 @@ for k, (ltr, m, path) in enumerate(COVR):
     cov.append(p(f"position:absolute;left:1130px;top:{y}px;width:90px;font-family:{MONO};font-size:84px;font-weight:900;line-height:110px;color:#F6F5F1;text-align:center", ltr, fade(2) + DELAY(k * 120)))
     cov.append(p(f"position:absolute;left:1250px;top:{y + 30}px;width:170px;padding:6px 0;border-radius:12px;background:#E79A2C;text-align:center;font-family:{MONO};font-size:26px;font-weight:700;color:{INK}", m, fade(2) + DELAY(k * 120 + 60)))
     cov.append(p(f"position:absolute;left:1446px;top:{y + 36}px;font-family:{MONO};font-size:26px;color:#BFC6D4;white-space:nowrap", e(path), fade(2) + DELAY(k * 120 + 60)))
-W("cover", cov, "6강까지 만든 서버에서는 상품을 조회만 할 수 있어요. 여기에 상품을 등록하고 수정하고 삭제하는 API를 추가해요. 데이터를 다루는 네 가지 작업인 Create, Read, Update, Delete의 첫 글자를 모아 CRUD라고 불러요. 주소는 2강의 REST 규칙에 따라 /products와 /products/{product_id} 두 개만 쓰고, 어떤 작업인지는 메서드로 구분해요. 마지막에는 서버를 다시 시작하면 바꾼 상품이 모두 사라지는 것을 확인해요. 이 문제는 8강에서 상품을 PostgreSQL에 저장해서 해결해요.")
+W("cover", cov, "6강까지 만든 서버에서는 상품을 조회만 할 수 있어요. 여기에 상품을 등록하고 수정하고 삭제하는 API를 추가해요. 데이터를 다루는 네 작업인 Create, Read, Update, Delete의 첫 글자를 모아 CRUD라고 해요. 주소는 2강의 REST 규칙에 따라 /products와 /products/{product_id} 두 개만 쓰고, 어떤 작업인지는 메서드로 구분해요. 마지막에는 서버를 다시 시작해서 바꾼 내용이 모두 사라지는 것을 확인해요. 8강에서 상품을 PostgreSQL에 저장하면 이 문제가 해결돼요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
@@ -48,7 +48,7 @@ o.append(tc.stretch(bot_h).html())
 o.append(tc.mark(4, tc.find("지우개"), '"name":"지우개"', GR, 0, 0.35))
 room("why", max(ts.bottom, tc.bottom), 960)
 o.append(caption(max(ts.bottom, tc.bottom) + 18, "관리자는 main.py를 열 수 없어서 바꿀 것이 생길 때마다 개발자에게 부탁해요", 5, CLI, 30))
-W("why", o, "상품을 담당하는 관리자가 개발자에게 세 가지를 부탁했어요. 지우개를 새로 등록하고, 볼펜의 품절을 풀고, 가위는 이제 팔지 않으니 목록에서 빼 달라는 내용이에요. 지금 서버에서는 main.py의 products 리스트를 직접 고쳐야 해요. 볼펜 줄의 True를 False로 바꾸고, 가위 줄을 지운 자리에 지우개를 적어서 저장했어요. fastapi dev는 파일이 바뀐 것을 감지해서 서버를 다시 시작해요. 서버 터미널에 나온 Reloading이 그 기록이에요. curl로 목록을 다시 조회하면 세 가지가 모두 반영돼 있어요. 고친 코드는 두 줄이지만, 관리자는 코드를 열 수 없으니 가격 하나를 바꿀 때도 개발자를 거쳐야 해요. 서버 터미널에서는 다시 시작하는 과정의 다섯 줄을 생략했어요." + REALN + SPLITN)
+W("why", o, "상품을 담당하는 관리자가 개발자에게 세 가지를 부탁했어요. 지우개를 새로 등록하고, 볼펜의 품절을 풀고, 가위는 이제 팔지 않으니 목록에서 빼 달라는 내용이에요. 지금 서버에서는 main.py의 products 리스트를 직접 고쳐야 해요. 볼펜 줄의 True를 False로 바꾸고, 가위 줄을 지운 자리에 지우개를 적어서 저장했어요. fastapi dev는 파일이 바뀐 것을 감지해서 서버를 다시 시작해요. 서버 터미널의 Reloading이 다시 시작했다는 기록이에요. curl로 목록을 다시 조회하면 세 가지가 모두 반영돼 있어요. 고친 코드는 두 줄이지만, 관리자는 코드를 열 수 없으니 가격 하나를 바꿀 때도 개발자를 거쳐야 해요. 서버 터미널에서는 다시 시작하는 과정의 다섯 줄을 생략했어요." + REALN + SPLITN)
 
 # big picture
 o = [sec("big")] + head(P1, "관리 화면에서 버튼을 누르면 서버가 상품 리스트를 고쳐요")
@@ -91,7 +91,7 @@ for k, (key, lab, code_, od) in enumerate(REQS):
     o.append(arrow(sx - 14, yy + 56, ax + aw + 14, yy + 56, RESP, od, 4, 16, dash=True))
     o.append(label((ax + aw + sx) / 2, yy + 56, code_, RESP, od, 24))
 o.append(caption(860, "오늘은 오른쪽 서버의 API 세 개를 만들고, 관리 화면 대신 curl로 요청을 보내요", 4, SUB, 28))
-W("big", o, "관리자가 코드를 열지 않고 상품을 바꾸려면 관리 화면이 있어야 해요. 화면에서 버튼을 누르면 서버로 요청이 가요. 지우개를 등록할 때는 POST /products, 볼펜의 품절을 해제할 때는 PUT /products/2, 가위를 삭제할 때는 DELETE /products/4를 보내요. 서버는 요청을 받아 products 리스트를 고치고 201, 200, 204로 응답해요. 이번에는 서버 쪽을 만들고, 관리 화면은 그림으로만 보여 줘요. 요청은 2강처럼 curl로 보내요. 브라우저 화면에서 요청을 보내는 방법은 9강에서 React와 Next.js를 연결하며 다루고, 관리자만 상품을 바꾸게 하는 로그인은 13강에서 추가해요.")
+W("big", o, "관리자가 코드를 열지 않고 상품을 바꾸려면 관리 화면과, 그 화면의 요청을 받을 서버 API가 필요해요. 지우개를 등록할 때는 POST /products, 볼펜의 품절을 해제할 때는 PUT /products/2, 가위를 삭제할 때는 DELETE /products/4를 보내요. 서버는 요청을 받아 products 리스트를 고치고 201, 200, 204로 응답해요. 이번에는 서버의 API만 만들고, 요청은 2강처럼 curl로 보내요. 왼쪽 관리 화면은 설명하려고 그린 그림이에요. 브라우저 화면에서 요청을 보내는 방법은 9강에서 React와 Next.js를 연결하며 다루고, 관리자만 상품을 바꾸게 하는 로그인은 13강에서 추가해요.")
 
 # CRUD = methods = SQL
 o = [sec("crud")] + head(P1, "CRUD와 HTTP 메서드, SQL의 관계")
@@ -115,7 +115,7 @@ o.append(card_note(96, 752, 1728, 120,
                    + p(f"font-size:26px;color:{SUB};white-space:nowrap", "상품 하나")
                    + p(f"font-size:26px;font-weight:700;color:{REQ};white-space:nowrap", "작업은 메서드로 구분"), attrs=rise(3)))
 o.append(caption(900, "주소 두 개는 그대로 쓰고 메서드 세 개를 추가해요", 4))
-W("crud", o, "데이터를 다루는 네 가지 작업은 HTTP 메서드, SQL 문과 하나씩 대응돼요. 2강에서 본 표를 상품에 맞춰 다시 적었어요. 등록은 POST와 SQL의 INSERT이고, 성공하면 201을 보내요. 조회는 GET과 SELECT예요. 3강과 4강에서 이미 만들어서 회색으로 표시했어요. 수정은 PUT과 UPDATE이고, 삭제는 HTTP 메서드와 SQL 모두 DELETE예요. 주소는 2강의 REST 규칙에 따라 상품 전체를 가리키는 /products와 상품 하나를 가리키는 /products/{product_id}만 써요. /addProduct나 /deleteProduct처럼 작업을 적은 주소는 만들지 않아요.")
+W("crud", o, "CRUD의 네 작업마다 짝이 되는 HTTP 메서드와 SQL 문이 하나씩 있어요. 2강에서 본 표를 상품에 맞춰 다시 적었어요. 등록은 POST와 SQL의 INSERT이고, 성공하면 201을 보내요. 조회는 GET과 SELECT예요. 3강과 4강에서 이미 만들었으니 회색으로 표시했어요. 수정은 PUT과 UPDATE이고, 삭제는 HTTP 메서드와 SQL 모두 DELETE예요. 주소는 2강의 REST 규칙에 따라 상품 전체를 가리키는 /products와 상품 하나를 가리키는 /products/{product_id}만 써요. /addProduct나 /deleteProduct처럼 작업을 적은 주소는 만들지 않아요.")
 
 # =====================================================================================================================
 # Part 2: POST /products
@@ -157,7 +157,7 @@ for k, (i, n, t, c) in enumerate(TG):
 o.append(lspot_off(6))
 o.append(caption(ed.top + ed.h + 50, "len(products) + 1에서 생기는 문제는 4파트에서 고쳐요", 6, SUB, 28))
 room("post_code", ed.top + ed.h + 100)
-W("post_code", o, "@app.post에 status_code=201을 적어서 등록에 성공하면 201을 보내요. 6강에서 주문 POST를 고친 것과 같은 방법이에요. 매개변수 body의 타입은 ProductIn, 반환 타입은 Product예요. body는 Pydantic 모델이라서 body.model_dump()를 호출해 딕셔너리로 변환해요. 변환하기 전과 후의 모양은 9쪽에서 출력해 봐요. 번호는 5강의 주문 번호처럼 len(products) + 1로 붙여요. 지금 상품이 네 개니까 5번이 돼요. 마지막으로 리스트에 추가하고 반환해요. 번호를 이렇게 붙이면 상품을 삭제한 뒤에 같은 번호가 또 나와서 4파트에서 고쳐요. 슬라이드의 코드는 고치기 전 단계예요.")
+W("post_code", o, "@app.post에 status_code=201을 적어서 등록에 성공하면 201을 보내요. 6강에서 주문 POST를 고친 것과 같은 방법이에요. 매개변수 body의 타입은 ProductIn, 반환 타입은 Product예요. body는 Pydantic 모델이라서 body.model_dump()를 호출해 딕셔너리로 변환해요. 변환하기 전과 후의 모양은 9쪽에서 출력해서 비교해요. 번호는 5강의 주문 번호처럼 len(products) + 1로 붙여요. 지금 상품이 네 개니까 5번이 돼요. 마지막으로 리스트에 추가하고 반환해요. 개수로 번호를 붙이면 상품을 삭제한 뒤에 같은 번호가 또 나와요. 지금 코드는 고치기 전 단계이고, 4파트에서 고쳐요.")
 
 # POST run
 o = [sec("post_run")] + head(P2, "지우개를 등록하면 201과 5번 상품이 와요")
@@ -197,7 +197,7 @@ o.append(p(f"position:absolute;left:96px;top:{ts.bottom + 24:.0f}px;font-size:28
 o.append(p(f"position:absolute;left:600px;top:{ts.bottom + 22:.0f}px;font-family:{MONO};font-size:26px;font-weight:700;color:{MOUT};white-space:nowrap", e(body), fade(4)))
 room("peek", ts.bottom + 70)
 o.append(why("products의 상품이 모두 딕셔너리라서 새 상품도 딕셔너리로 바꿔 추가해요.", 5))
-W("peek", o, "경로 함수에 print를 세 줄 넣고 지우개를 다시 보냈어요. print의 출력은 서버 터미널에 나와요. 1번 body는 Pydantic 모델이라서 name='지우개'처럼 필드 이름과 값이 등호로 이어져요. 2번은 model_dump()로 변환한 딕셔너리이고, products 리스트에 있는 다른 상품과 모양이 같아요. 3번에서 id를 넣으면 딕셔너리 맨 뒤에 추가돼요. 그런데 응답 본문에서는 id가 맨 앞에 있어요. FastAPI가 반환값을 Product에 적은 필드 순서인 id, name, price, soldOut으로 정리해서 보내기 때문이에요. 확인이 끝나면 print 세 줄은 지워요.")
+W("peek", o, "경로 함수에 print를 세 줄 넣고 지우개를 다시 등록했어요. print의 출력은 서버 터미널에 나와요. 1번 body는 Pydantic 모델이라서 name='지우개'처럼 필드 이름과 값이 등호로 이어져요. 2번은 model_dump()로 변환한 딕셔너리예요. products 리스트에 있는 다른 상품과 모양이 같아요. 3번에서 id를 넣으면 딕셔너리 맨 뒤에 추가돼요. 그런데 응답 본문에서는 id가 맨 앞에 있어요. FastAPI가 반환값을 Product에 적은 필드 순서인 id, name, price, soldOut으로 정리해서 보내기 때문이에요. 확인이 끝나면 print 세 줄은 지워요.")
 
 # no model_dump: 500
 o = [sec("nodump")] + head(P2, "model_dump()를 빠뜨리면 500이 나요")
@@ -218,7 +218,7 @@ o.append(ts.html())
 o.append(ts.box(3, len(tail) - 1, "TypeError: 'ProductIn' object does not support item assignment", RED))
 room("nodump", ts.bottom)
 o.append(why("Pydantic 모델에는 [\"id\"]로 값을 넣을 수 없어서 딕셔너리로 먼저 바꿔요.", 4))
-W("nodump", o, "new = body.model_dump() 대신 new = body로 적으면 다음 줄의 new[\"id\"]에 값을 넣다가 실행이 멈춰요. 요청을 보낸 쪽은 500 Internal Server Error를 받아요. 2강에서 본 것처럼 5로 시작하는 상태 코드는 서버 쪽 오류예요. 원인은 서버 터미널에 나온 긴 Traceback의 맨 아래에서 찾아요. main.py의 71번째 줄에서 TypeError: 'ProductIn' object does not support item assignment가 났어요. ProductIn 모델에는 대괄호로 값을 넣을 수 없다는 뜻이에요. 파이썬 프로그래밍 4강에서 배운 딕셔너리에는 대괄호로 새 키를 넣을 수 있으니, 딕셔너리로 변환한 다음에 id를 넣어요. Traceback에서 FastAPI 안쪽 줄은 생략했어요." + CUTN)
+W("nodump", o, "new = body.model_dump() 대신 new = body로 적으면 다음 줄에서 new[\"id\"]에 값을 넣다가 오류가 나요. 요청을 보낸 쪽은 500 Internal Server Error를 받아요. 5로 시작하는 상태 코드는 2강에서 본 서버 쪽 오류예요. 원인은 서버 터미널에 나온 Traceback의 맨 아래에서 찾아요. main.py의 71번째 줄에서 TypeError: 'ProductIn' object does not support item assignment가 났어요. ProductIn 모델에는 대괄호로 값을 넣을 수 없다는 뜻이에요. 파이썬 프로그래밍 4강에서 배운 딕셔너리에는 대괄호로 새 키를 넣을 수 있으니, 딕셔너리로 변환한 다음에 id를 넣어요. Traceback에서 FastAPI 안쪽 줄은 생략했어요.")
 
 # client-sent id is dropped
 o = [sec("extra_id")] + head(P2, "요청에 id를 넣어도 ProductIn에 없는 필드는 버려져요")
@@ -238,7 +238,7 @@ o.append(tc.box(3, 1, '"id":6', MID))
 o.append(tag(tc.end(1) + 30, tc.y(1), "서버에서 정한 6번", lt(MID), 3, 26))
 o.append(caption(ts.bottom + 40, "본문에 어떤 번호를 넣어도 서버에서 정한 번호로 등록돼요", 4))
 room("extra_id", ts.bottom + 90)
-W("extra_id", o, "앞 장의 서버에 마스킹테이프를 등록하면서 본문에 id 99를 함께 넣었어요. 오류 없이 등록되고 번호는 6이에요. 서버 터미널에 출력된 body에도 id가 없어요. Pydantic은 ProductIn에 적은 필드만 읽고 나머지는 알리지 않고 버려요. 그래서 요청에 어떤 번호를 넣더라도 상품 번호는 서버에서 정한 값이 돼요. 서버 코드에는 앞 장에서 넣은 print가 그대로 있어요.")
+W("extra_id", o, "9쪽에서 print를 넣은 서버에 마스킹테이프를 등록하면서 본문에 id 99를 함께 넣었어요. 오류 없이 등록되고 번호는 6이에요. 서버 터미널에 출력된 body에도 id가 없어요. Pydantic은 ProductIn에 적은 필드만 읽고 나머지는 알리지 않고 버려요. 그래서 요청에 어떤 번호를 넣더라도 상품 번호는 서버에서 정한 값이 돼요.")
 
 # =====================================================================================================================
 # Part 3: PUT
@@ -280,7 +280,7 @@ o.append(text(4, "upd_v", "False"))
 o.append(tag(DX, 200 + bh + 70 + nh + 40, "같은 키는 새 값으로, id는 그대로예요", SRV, 4, 26, lead=False))
 room("put_code", 200 + bh + 70 + nh + 70)
 o.append(why("update를 쓰면 필드마다 값을 따로 넣지 않고 한 번에 덮어써요.", 5))
-W("put_code", o, "주소의 product_id로 상품을 찾고, 없으면 404를 보내는 세 줄은 6강의 read_product와 같아요. 상품이 있으면 product.update(body.model_dump())로 값을 덮어써요. update는 괄호에 넣은 딕셔너리의 키와 값을 모두 넣는 딕셔너리 메서드예요. 키가 이미 있으면 새 값으로 바꿔요. 오른쪽 그림에서 2번 상품의 soldOut이 True에서 False로 바뀌고, body에 없는 id는 그대로 남아요. find_product가 반환한 product는 products 리스트에 들어 있는 바로 그 딕셔너리예요. 그래서 product만 고쳐도 상품 목록이 바뀌어요. 파이썬 프로그래밍 9강에서 함수에 넘긴 딕셔너리를 고쳤을 때 원본이 바뀐 것과 같은 이유예요.")
+W("put_code", o, "주소의 product_id로 상품을 찾고, 없으면 404를 보내는 세 줄은 6강의 read_product와 같아요. 상품이 있으면 product.update(body.model_dump())로 값을 덮어써요. update는 괄호에 넣은 딕셔너리의 키와 값을 product에 한꺼번에 넣는 메서드예요. 이미 있는 키의 값은 새 값으로 바꿔요. 오른쪽 그림에서 2번 상품의 soldOut이 True에서 False로 바뀌고, body에 없는 id는 그대로 남아요. find_product가 반환한 product는 products 리스트에 들어 있는 바로 그 딕셔너리예요. 그래서 product만 고쳐도 상품 목록이 바뀌어요. 파이썬 프로그래밍 9강에서 함수에 넘긴 딕셔너리를 고쳤을 때 원본이 바뀐 것과 같은 이유예요.")
 
 # PUT run
 o = [sec("put_run")] + head(P3, "볼펜의 품절만 해제할 때도 세 필드를 모두 보내요")
@@ -298,7 +298,7 @@ o.append(t3.mark(4, 1, '"soldOut":false', GR, 0, 0.45))
 o.append(tag(t3.end(1) + 30, t3.y(1), "품절이 해제됐어요", lt(GR), 4, 26))
 room("put_run", t3.bottom)
 o.append(caption(t3.bottom + 20, "바꾸지 않을 이름과 가격도 지금 값 그대로 보내요", 5, SUB, 28))
-W("put_run", o, "수정하기 전에 2번 볼펜을 조회하면 soldOut이 true예요. PUT은 2강에서 배운 대로 정보를 통째로 바꾸는 메서드예요. 그래서 soldOut만 바꾸더라도 이름과 가격까지 ProductIn의 세 필드를 모두 보내요. 응답은 200 OK이고 본문에 바뀐 상품이 들어 있어요. 다시 조회하면 soldOut이 false로 나와요." + CUTN)
+W("put_run", o, "수정하기 전에 2번 볼펜을 조회하면 soldOut이 true예요. PUT은 2강에서 배운 대로 정보를 통째로 바꾸는 메서드예요. 그래서 soldOut만 바꾸더라도 이름과 가격까지 ProductIn의 세 필드를 모두 보내요. 응답은 200 OK이고 본문에 바뀐 상품이 들어 있어요. 다시 조회하면 soldOut이 false로 나와요.")
 
 # PUT missing fields
 o = [sec("put_missing")] + head(P3, "이름과 가격이 빠진 PUT에는 422가 와요")
@@ -316,10 +316,10 @@ cols = [("", 260), ("본문에 넣는 값", 520), ("빠진 필드", 520), ("이�
 PP = [("PUT", "모든 필드", "기본값이 없으면 422, 있으면 기본값", "만들어요"), ("PATCH", "바꿀 필드만", "지금 값 유지", "만들지 않아요")]
 o.append(table(96, y0, 1728, cols, [[e(c) for c in r] for r in PP], 28, 84, attrs=STAGGER(4, 120), colors={(0, 0): REQ, (1, 0): REQ}, mono_cols=(0,)))
 room("put_missing", y0 + 60 + 2 * 84)
-W("put_missing", o, "soldOut 하나만 보내면 422 Unprocessable Content가 와요. FastAPI가 본문을 ProductIn에 맞춰 검사하다가 막은 거예요. detail에 항목이 두 개 있고, type은 둘 다 missing, loc는 각각 body의 name과 price예요. 꼭 보내야 하는 필드 두 개가 빠졌다는 뜻이에요. soldOut은 기본값이 있어서 빠져도 422가 나지 않고 False가 들어가요. 품절인 볼펜의 가격을 바꾸려고 이름과 가격만 보내면 200을 받지만 품절도 함께 해제돼요. 그래서 PUT에는 세 필드를 모두 보내야 해요. 2강의 연습 서버는 PUT에서 필드가 빠지면 400을 보냈고, FastAPI는 422를 보내요. 일부 필드만 바꾸는 메서드는 PATCH인데 이번 강의에서는 만들지 않아요.")
+W("put_missing", o, "soldOut 하나만 보내면 422 Unprocessable Content가 와요. FastAPI가 본문을 ProductIn에 맞춰 검사하다가, 꼭 있어야 하는 필드 두 개가 빠진 것을 찾았어요. 그래서 detail에 항목이 두 개 있고, type은 둘 다 missing, loc는 각각 body의 name과 price예요. soldOut은 기본값이 있어서 빠져도 422가 나지 않고 False가 들어가요. 품절인 볼펜의 가격을 바꾸려고 이름과 가격만 보내면 200을 받지만 품절도 함께 해제돼요. 그래서 PUT에는 세 필드를 모두 보내야 해요. 2강의 연습 서버는 PUT에서 필드가 빠지면 400을 보냈고, FastAPI는 422를 보내요. 일부 필드만 바꾸는 메서드는 PATCH인데 이번 강의에서는 만들지 않아요.")
 
 # PATCH not built
-o = [sec("patch_405")] + head(P3, "만들지 않은 PATCH를 보내면 405가 와요")
+o = [sec("patch_405")] + head(P3, "만들지 않은 PATCH를 보냈을 때의 405")
 tc = cterm(96, 196, 1728, "put", 4, 28)
 o.append(tc.html())
 o.append(tc.under(1, 0, "-X PATCH", REQ))
@@ -333,7 +333,7 @@ o.append(ts.html())
 o.append(card_note(96, ts.bottom + 36, 1728, 110,
                    p(f"font-size:28px;color:{INK};word-break:keep-all", f'<span style="font-family:{MONO};font-size:30px;font-weight:700;color:{REQ}">PUT</span>도 이 주소에 있어요. 쓸 수 있는 메서드는 5파트의 /docs에서 확인하세요'), attrs=rise(5)))
 room("patch_405", ts.bottom + 146)
-W("patch_405", o, "이 주소에는 PATCH를 처리할 함수가 없어서 405 Method Not Allowed가 와요. allow 헤더는 이 주소에서 쓸 수 있는 메서드를 알려 주는데, PUT도 만들었지만 GET만 나왔어요. FastAPI에서는 메서드마다 경로를 따로 등록하고, 주소가 가장 먼저 맞은 GET 경로에서 405 응답을 만들기 때문이에요. allow 헤더만 보고 이 주소에 GET만 있다고 판단하면 안 되고, 5파트에서 볼 /docs를 확인해야 해요. PATCH를 만들지 않았으니 필드 하나만 바꿀 때도 PUT으로 세 필드를 보내요.")
+W("patch_405", o, "이 주소에는 PATCH를 처리할 함수가 없어서 405 Method Not Allowed가 와요. allow는 이 주소에서 쓸 수 있는 메서드를 알려 주는 헤더인데, PUT도 만들었지만 GET만 나왔어요. FastAPI에서는 메서드마다 경로를 따로 등록하고, 주소가 맞는 첫 번째 경로인 GET에서 405 응답을 만들기 때문이에요. 그래서 allow 헤더만 보고 GET만 있다고 판단하지 말고, 5파트에서 볼 /docs를 확인해야 해요. PATCH를 만들지 않았으니 필드 하나만 바꿀 때도 PUT으로 세 필드를 보내요.")
 
 # =====================================================================================================================
 # Part 4: DELETE and the product number
@@ -352,7 +352,7 @@ for i, needle, t, c, od in TG:
 o.append(tag(96, ed.top + ed.h + 40, "return이 없는 함수는 None을 반환하고, FastAPI는 본문 없이 204를 보내요", SUB, 4, 26, lead=False))
 room("delete_code", ed.top + ed.h + 80)
 o.append(why("삭제한 뒤에는 보낼 상품이 없어서 본문이 없는 204로 응답해요.", 5))
-W("delete_code", o, "@app.delete에 status_code=204를 적어요. 2강에서 본 204 No Content는 요청에 성공했고 응답 본문은 없다는 뜻이에요. 본문이 없으니 반환 타입 -> Product도 적지 않아요. 상품을 찾고 없으면 404를 보내는 세 줄은 PUT과 같아요. 상품이 있으면 파이썬 프로그래밍 2강에서 배운 remove로 리스트에서 삭제해요. 함수에 return이 없어서 None을 반환하고, FastAPI는 본문 없이 204를 보내요. 여기에 반환 타입을 적었을 때 나는 오류는 6파트에서 확인해요.")
+W("delete_code", o, "@app.delete에 status_code=204를 적어요. 2강에서 본 204 No Content는 요청이 성공했고 응답 본문은 없다는 뜻이에요. 본문이 없으니 반환 타입 -> Product도 적지 않아요. 상품을 찾고 없으면 404를 보내는 세 줄은 PUT과 같아요. 상품이 있으면 파이썬 프로그래밍 2강에서 배운 remove로 리스트에서 삭제해요. return이 없는 함수는 None을 반환하고, FastAPI는 본문 없이 204를 보내요. 반환 타입을 적었을 때 나는 오류는 6파트에서 확인해요.")
 
 # DELETE run
 o = [sec("delete_run")] + head(P4, "처음 삭제하면 204, 한 번 더 삭제하면 404")
@@ -368,7 +368,7 @@ t3 = cterm(96, max(t1.bottom, t2.bottom) + 80, 1728, "delete", 2, 26, attrs=fade
 o.append(t3.html())
 o.append(tag(t3.end(len(t3.lines) - 1) + 30, t3.y(len(t3.lines) - 1), "가위를 뺀 세 개가 남았어요", lt(SRV), 3, 26))
 room("delete_run", t3.bottom, 1040)
-W("delete_run", o, "4번 가위를 삭제해요. curl -i로 응답을 보면 204 No Content이고 헤더 아래에 본문이 없어요. 본문이 없으니 길이를 알리는 content-length 헤더도 없어요. content-type 헤더는 본문이 없어도 붙어 있어요. 같은 요청을 한 번 더 보내면 4번이 이미 없어서 404와 '4번 상품은 없어요'가 와요. 2강에서 DELETE를 두 번 보냈을 때와 같은 결과예요. 목록을 조회하면 상품 세 개가 남아 있어요.")
+W("delete_run", o, "4번 가위를 삭제하고 curl -i로 응답을 보면 204 No Content이고 헤더 아래에 본문이 없어요. 본문의 길이를 알리는 content-length 헤더도 없지만, content-type 헤더는 그대로 붙어 있어요. 같은 요청을 한 번 더 보내면 4번이 이미 없어서 404와 '4번 상품은 없어요'가 와요. 2강에서 DELETE를 두 번 보냈을 때와 같은 결과예요. 목록을 조회하면 상품 세 개가 남아 있어요.")
 
 # number clash with len(products) + 1
 o = [sec("dup")] + head(P4, "len(products) + 1은 삭제한 뒤에 같은 번호를 또 만들어요")
@@ -396,7 +396,7 @@ o.append(t2.mark(5, 1, '"지우개"', RED, 0, 0.3))
 yb = max(t2.bottom, 210 + 3 * 146 + 96)
 o.append(caption(yb + 30, "5번을 조회하면 지우개만 나와서 마스킹테이프는 번호로 조회할 수 없어요", 5))
 room("dup", yb + 120)
-W("dup", o, "결과를 보여 주기 전에 마스킹테이프가 몇 번을 받을지 먼저 물어보세요. 처음에는 상품이 네 개예요. 지우개를 등록하면 4에 1을 더해 5번이 돼요. 4번 가위를 삭제하면 상품이 다시 네 개가 되고, 이어서 등록한 마스킹테이프도 4에 1을 더한 5번을 받아요. 오른쪽은 같은 순서로 요청을 보낸 결과예요. 목록에 5번 상품이 두 개 있어요. /products/5를 조회하면 find_product가 앞에서부터 찾다가 먼저 나온 지우개를 반환해요. 마스킹테이프는 번호로 조회하거나 수정할 수 없고, 5번을 삭제하면 지우개가 삭제돼요. 5강의 주문 번호도 같은 방법으로 붙이지만, 주문은 삭제하는 API가 없어서 번호가 겹치지 않아요.")
+W("dup", o, "결과를 보여 주기 전에 마스킹테이프가 몇 번을 받을지 먼저 물어보세요. 처음에는 상품이 네 개예요. 지우개를 등록하면 4에 1을 더해 5번이 돼요. 4번 가위를 삭제하면 상품이 다시 네 개가 되고, 이어서 등록한 마스킹테이프도 4에 1을 더한 5번을 받아요. 오른쪽은 같은 순서로 요청을 보낸 결과예요. 목록에 5번 상품이 두 개 있어요. /products/5를 조회하면 find_product가 앞에서부터 찾다가 먼저 나온 지우개를 반환해요. 그래서 마스킹테이프는 번호로 조회하거나 수정할 수 없고, 5번을 삭제하면 지우개가 지워져요. 5강의 주문 번호도 같은 방법으로 붙이지만, 주문은 삭제하는 API가 없어서 번호가 겹치지 않아요.")
 
 # next_product_id
 o = [sec("next_id")] + head(P4, "가장 큰 번호에 1을 더해서 새 번호 만들기")
@@ -426,4 +426,4 @@ o.append(tc.box(5, 1, '"id":6', MID))
 o.append(note(96, ed.top + ed.h + 16, 960, 'create_product에서는 new["id"] = next_product_id()로 고쳐요', SUB, 24, fade(5)))
 room("next_id", tc.bottom)
 o.append(why("가장 큰 번호에 1을 더하면 지금 있는 상품의 번호와 겹치지 않아요.", 6))
-W("next_id", o, "이번에는 지금 있는 번호 가운데 가장 큰 값에 1을 더해서 새 번호를 정해요. next_product_id는 biggest를 0으로 두고 products를 하나씩 확인하면서 더 큰 id가 나올 때마다 biggest를 바꿔요. 파이썬 프로그래밍 7강에서 반복문으로 최댓값을 구한 방법이에요. id가 1, 2, 3, 5라면 biggest는 5가 되고 함수는 6을 반환해요. create_product의 len(products) + 1을 next_product_id()로 고치고 앞 장과 같은 순서로 요청을 보내면 마스킹테이프가 6번을 받아요. 삭제한 번호를 따로 저장하지는 않아서, 번호가 가장 큰 상품을 삭제하고 새로 등록하면 그 번호가 다시 나와요. 상품이 하나도 없으면 반복문이 실행되지 않고 1을 반환해요. max()를 쓰면 더 짧지만 빈 리스트에서 오류가 나서 반복문으로 적었어요. 여기까지 고치면 이번 강의의 완성 코드예요.")
+W("next_id", o, "이번에는 지금 있는 번호 가운데 가장 큰 값에 1을 더해서 새 번호를 정해요. next_product_id는 biggest를 0으로 두고 products를 하나씩 확인하면서 더 큰 id가 나올 때마다 biggest를 바꿔요. 파이썬 프로그래밍 7강에서 반복문으로 최댓값을 구한 방법이에요. id가 1, 2, 3, 5라면 biggest는 5가 되고 함수는 6을 반환해요. create_product의 len(products) + 1을 next_product_id()로 고치고 앞 장과 같은 순서로 요청을 보내면 마스킹테이프가 6번을 받아요. 삭제한 번호를 따로 저장하지는 않아서, 번호가 가장 큰 상품을 삭제하고 새로 등록하면 그 번호가 다시 나와요. 상품이 하나도 없으면 반복문이 실행되지 않고 1을 반환해요. max()를 쓰면 더 짧지만 빈 리스트에서 오류가 나서 반복문으로 적었어요. 여기까지 고친 main.py가 이번 강의의 완성 코드예요.")

@@ -44,11 +44,11 @@ print("오늘 주문 끝")
      hint="지금은 두 번째 수량에서 멈춰요. \"숫자가 아니에요: 두 개\"를 출력하고 \"1 개 접수\"와 \"오늘 주문 끝\"까지 나오게 고치세요.")
 
 MANY = '''
-product = {"스프링노트": 4500, "볼펜": 5000}
+prices = {"스프링노트": 4500, "볼펜": 5000}
 orders = [("볼펜", "2"), ("필통", "1"), ("볼펜", "두 개")]
 for name, q in orders:
     try:
-        print(name, product[name] * int(q), "원")
+        print(name, prices[name] * int(q), "원")
     except ValueError as e:
         print("수량 오류:", e)
 '''

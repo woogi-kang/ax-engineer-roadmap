@@ -56,7 +56,7 @@ o.append(ed.tint(3, 9, 1, SRV))
 o.append(ed.tint(3, 14, 1, SRV))
 o.append(tr.box(4, 1, "2 passed", SRV))
 o.append(caption(ed.top + ed.h + 34, "서버를 켜지 않고도 요청을 보내 응답을 받았어요. 테스트 두 개가 모두 통과해요", 5, size=34))
-W("first", o, "먼저 uv add --dev pytest로 pytest를 설치해요. 파이썬 프로그래밍 19강에서 쓴 명령과 같아요. test_first.py에서 처음 보는 이름은 TestClient예요. main.py의 app을 넘기면 요청을 보내는 client가 만들어지고, client.get은 GET을, client.post는 POST를 보내요. 첫 번째 테스트는 상품이 네 개인지, 두 번째는 지우개를 등록했을 때 201이 오는지 확인해요. uv run pytest -q를 실행하면 둘 다 통과해요. 서버 없이 응답을 받는 과정은 2파트에서 설명해요. 통과를 나타내는 점 줄은 이 덱의 화면에서 모두 뺐어요." + REALT)
+W("first", o, "먼저 uv add --dev pytest로 pytest를 설치해요. 파이썬 프로그래밍 19강에서 쓴 명령과 같아요. test_first.py에서 처음 보는 이름은 TestClient예요. main.py의 app을 넘기면 요청을 보내는 client가 만들어지고, client.get은 GET을, client.post는 POST를 보내요. 첫 번째 테스트는 상품이 네 개인지, 두 번째는 지우개를 등록했을 때 201이 오는지 확인해요. uv run pytest -q를 실행하면 둘 다 통과해요. 서버 없이 응답을 받는 과정은 2파트에서 설명해요. 통과를 나타내는 점 줄은 이 강의의 화면에서 모두 뺐어요." + REALT)
 
 o = [sec("second")] + head(P1, "코드를 그대로 두고 다시 실행했더니 실패해요")
 t = T(96, 196, 1728, py("first", 2, ["def test_read_products", "res = client", ">  ", "E       Assertion", "FAILED", "1 failed"]), 30, "터미널 · shop-api")
@@ -66,7 +66,7 @@ o.append(t.box(1, i, "5 == 4", RED, pad=6))
 o.append(tag(t.xs(i, t.lines[i][1]) + 40, t.y(i), "상품이 다섯 개예요", lt(RED), 1, 30))
 o.append(t.box(2, t.find("1 failed"), "1 failed", RED))
 o.append(caption(t.top + t.h + 40, "코드도 테스트도 고치지 않았는데, 첫 번째 실행 뒤에 상품이 하나 늘었어요", 3, size=36))
-W("second", o, "같은 명령을 한 번 더 실행하면 1 failed가 나와요. 실패 화면에서는 E로 시작하는 줄을 먼저 봐요. API가 보낸 상품은 5개인데 테스트에는 4개라고 적었다는 뜻이에요. API 코드도 테스트도 고치지 않았으니 원인은 다른 곳에 있어요. 다음 장으로 넘어가기 전에 무엇이 달라졌을지 수강생에게 물어봐요. 실패 화면 가운데의 긴 줄은 뺐어요.")
+W("second", o, "같은 명령을 한 번 더 실행하면 1 failed가 나와요. 실패 화면에서는 E로 시작하는 줄을 먼저 봐요. 5 == 4는 API가 보낸 상품이 5개인데 테스트에는 4개라고 적었다는 뜻이에요. API 코드도 테스트도 고치지 않았으니 원인은 다른 곳에 있어요. 다음 장으로 넘어가기 전에 무엇이 달라졌을지 수강생에게 물어봐요. 이 강의의 실패 화면은 모두 필요한 줄만 옮겼어요.")
 
 o = [sec("left")] + head(P1, "테스트가 등록한 지우개가 shop_demo에 남았어요")
 cmd, out = run_of("first", 3)
@@ -106,7 +106,7 @@ o.append(arrow(1210, 480, 1300, 480, CONN, 3, 6, 18))
 o.append(arrow(1520, 480, 1610, 480, DB, 3, 6, 18))
 o.append(caption(800, "서버만 건너뛰어요. 경로 함수, 422 검사, get_conn, SQL은 curl로 보냈을 때와 똑같이 실행돼요", 4, size=34))
 o.append(why("서버를 켜고 끌 필요가 없고, 응답을 파이썬 값으로 받아 assert로 바로 확인해요.", 5))
-W("tc_big", o, "curl은 8000번 포트에서 기다리는 서버에 요청을 보내고, 서버가 그 요청을 app에 전달해요. TestClient는 서버 없이 app에 바로 요청을 보내는 클라이언트예요. 그래서 uv run fastapi dev를 실행하지 않아도 되고, 다른 프로그램이 8000번을 쓰고 있어도 상관없어요. app 안에서 하는 일은 같아요. 주소에 맞는 경로 함수를 찾고, 값이 잘못됐으면 422를 보내고, get_conn으로 연결을 열어 SQL을 실행해요. 1파트에서 지우개가 shop_demo에 저장된 것도 이 때문이에요. TestClient에 필요한 패키지는 fastapi[standard]에 들어 있어서 따로 설치하지 않아요. 이 장은 설명용 그림이에요.")
+W("tc_big", o, "curl은 8000번 포트에서 기다리는 서버에 요청을 보내고, 서버가 그 요청을 app에 전달해요. TestClient는 서버 없이 app에 바로 요청을 보내는 클라이언트예요. 그래서 uv run fastapi dev를 실행하지 않아도 되고, 다른 프로그램이 8000번을 쓰고 있어도 상관없어요. app 안에서 하는 일은 같아요. 주소에 맞는 경로 함수를 찾고, 값이 잘못됐으면 422를 보내고, get_conn으로 연결을 열어 SQL을 실행해요. 1파트에서 지우개가 shop_demo에 저장된 것도 SQL이 실제로 실행됐기 때문이에요. TestClient에 필요한 패키지는 fastapi[standard]에 들어 있어서 따로 설치하지 않아요.")
 
 o = [sec("tc_map")] + head(P2, "curl 화면에서 읽던 값을 파이썬 코드로 꺼내기")
 r = SC["curls"][2]
@@ -137,7 +137,7 @@ t = T(96, ed.top + ed.h + 30, 1728, last("missing", 0) + last("missing", 1), 28,
 o.append(t.html())
 o.append(tag(t.xs(3, t.lines[3][1]) + 40, t.y(3), "두 번째도 통과", lt(SRV), 3, 28))
 o.append(caption(t.top + t.h + 40, "조회만 하는 테스트는 여러 번 실행해도 결과가 같아요. 1파트에서는 등록 요청 때문에 실패했어요", 4, size=32))
-W("tc_404", o, "없는 상품을 조회하면 404가 와야 하니, 404가 왔을 때 통과하는 테스트를 적어요. detail 문장까지 확인하면 주소를 잘못 적어서 나온 404와 구별돼요. 이 테스트는 두 번 실행해도 모두 통과해요. 조회만 하고 데이터를 저장하지 않기 때문이에요. POST처럼 데이터를 바꾸는 요청이 문제이고, 3파트부터 이 문제를 고쳐요. 파일 이름 뒤에 콜론 두 개와 함수 이름을 붙이면 그 테스트만 실행해요. 파이썬 프로그래밍 19강에서 배운 방법이에요.")
+W("tc_404", o, "없는 상품을 조회하면 404가 와야 하니, 404가 왔을 때 통과하는 테스트를 적어요. detail 문장까지 확인하면 주소를 잘못 적어서 나온 404와 구별돼요. 이 테스트는 두 번 실행해도 모두 통과해요. 조회만 하고 데이터를 저장하지 않기 때문이에요. POST처럼 데이터를 바꾸는 테스트는 3파트부터 고쳐요. 파일 이름 뒤에 콜론 두 개와 함수 이름을 붙이면 그 테스트만 실행해요. 파이썬 프로그래밍 19강에서 배운 방법이에요.")
 
 # =====================================================================================================================
 # Part 3: a practice database, swapped in
@@ -158,7 +158,7 @@ o.append(p(f"position:absolute;left:1350px;top:222px;width:474px;text-align:cent
 o.append(cyl(1420, 290, 334, 210, "shop_demo", DB, "서버가 써요"))
 o.append(cyl(1420, 560, 334, 210, "shop_test", TDB, "테스트할 때만 써요", rise(2)))
 o.append(caption(t.top + t.h + 34, "같은 shop.sql을 실행해서 테이블 두 개와 상품 네 개가 똑같아요", 3, size=32, w=1200))
-W("mkdb", o, "shop_demo를 지키려면 테스트가 쓸 데이터베이스를 따로 만들어야 해요. 컨테이너를 하나 더 만들 필요는 없어요. my-pg 안에 shop_test라는 데이터베이스를 추가하면 돼요. 8강에서 shop_demo를 만든 명령과 이름만 달라요. 여기에 같은 shop.sql을 실행하면 products와 orders 테이블, 상품 네 개가 똑같이 만들어져요. -d 뒤에 shop_demo를 적으면 지금까지 저장한 상품과 주문이 처음 상태로 돌아가니, 실행하기 전에 이름을 확인해요. NOTICE와 DROP TABLE 줄은 순서가 섞여 나오기도 해요. 데이터베이스는 한 번만 만들면 돼요.")
+W("mkdb", o, "shop_demo를 지키려면 테스트가 쓸 데이터베이스를 따로 만들어야 해요. 컨테이너를 하나 더 만들 필요는 없어요. my-pg 안에 shop_test라는 데이터베이스를 추가하면 돼요. 8강에서 shop_demo를 만든 명령과 이름만 달라요. 여기에 같은 shop.sql을 실행하면 products와 orders 테이블, 상품 네 개가 똑같이 만들어져요. -d 뒤에 shop_demo를 적으면 지금까지 저장한 상품과 주문이 처음 상태로 돌아가니, 실행하기 전에 이름을 확인하세요. NOTICE와 DROP TABLE 줄은 순서가 섞여 나오기도 해요. 데이터베이스는 한 번만 만들면 돼요.")
 
 o = [sec("swap_pic")] + head(P3, "테스트할 때만 get_conn을 다른 함수로 교체해요")
 o.append(nbox(96, 300, 420, 150, "read_products", SRV, "conn=Depends(get_conn)", None, fs=34))
@@ -179,7 +179,7 @@ o.append(f'<div{fade(4)} style="opacity:.55">' + nbox(700, 660, 520, 100, "get_c
 o.append(tag(990, 588, "딕셔너리가 비어 있으면 원래 함수를 호출해요", GRAY, 4, 26, lead=False))
 o.append(caption(850, "FastAPI는 Depends에 적힌 함수를 호출하기 전에 이 딕셔너리를 확인하고, 교체할 함수가 있으면 그것을 호출해요", 5, size=31))
 o.append(why(".env의 DSN을 고치면 서버도 shop_test에 연결돼요. 딕셔너리에 적으면 테스트할 때만 바뀌어요.", 6))
-W("swap_pic", o, "shop_test를 만들었어도 API는 아직 shop_demo에 연결해요. Depends가 호출하는 get_conn이 .env에 적힌 shop_demo를 쓰기 때문이에요. 테스트할 때마다 .env를 고치고 되돌리면, 한 번만 잊어도 서버가 shop_test에 연결돼요. FastAPI에는 이럴 때 쓰는 app.dependency_overrides 딕셔너리가 있어요. 키에는 원래 함수를, 값에는 대신 호출할 함수를 적어요. FastAPI는 Depends에 적힌 함수를 호출하기 전에 이 딕셔너리를 확인해요. 같은 함수가 키로 있으면 값에 적은 함수를 호출하고, 없으면 평소처럼 get_conn을 호출해요. API 파일은 고치지 않아요. 이 장은 설명용 그림이에요.")
+W("swap_pic", o, "shop_test를 만들었어도 API는 아직 shop_demo에 연결해요. Depends가 호출하는 get_conn이 .env에 적힌 shop_demo를 쓰기 때문이에요. 테스트할 때마다 .env를 고치고 되돌리면, 한 번만 잊어도 서버가 shop_test에 연결돼요. FastAPI에는 이럴 때 쓰는 app.dependency_overrides 딕셔너리가 있어요. 키에는 원래 함수를, 값에는 대신 호출할 함수를 적어요. FastAPI는 Depends에 적힌 함수를 호출하기 전에 이 딕셔너리를 확인해요. 같은 함수가 키로 있으면 값에 적은 함수를 호출하고, 없으면 평소처럼 get_conn을 호출해요. API 파일은 고치지 않아요.")
 
 o = [sec("swap_code")] + head(P3, "get_test_conn을 만들어 get_conn 대신 쓰기")
 ed = SRC(96, 196, 1728, X.SWAP, "test_first.py", 1, 19, fs=23)
@@ -191,7 +191,7 @@ o.append(tag(ed.end(13) + 30, ed.cy(13), "8강 get_conn과 같은 구조", lt(TD
 o.append(ed.boxw(3, 17, "app.dependency_overrides[get_conn] = get_test_conn", lt(OR)))
 o.append(tag(ed.end(17) + 34, ed.cy(17), "괄호 없이 함수 이름만", lt(OR), 3, 26))
 o.append(why("괄호를 붙이면 그 줄에서 함수가 호출돼요. 호출은 요청이 올 때 FastAPI가 해요.", 4))
-W("swap_code", o, "test_first.py의 앞부분을 이렇게 바꿔요. 9번 줄은 .env에서 읽은 DSN에서 데이터베이스 이름만 shop_test로 바꾼 문자열이에요. 비밀번호를 테스트 파일에 다시 적지 않아도 돼요. .env에 dbname=shop_demo가 없으면 바뀌는 글자가 없어서 .env에 적힌 데이터베이스에 그대로 연결돼요. 11강에서 만든 .env를 먼저 확인해요. get_test_conn은 DSN만 다르고 8강의 get_conn과 구조가 같아요. 마지막 줄에서 get_conn을 get_test_conn으로 교체해요. 함수를 호출하는 것이 아니므로 키와 값 모두 괄호 없이 이름만 적어요. 아래의 테스트 두 개는 1파트에서 쓴 코드 그대로예요.")
+W("swap_code", o, "test_first.py의 앞부분을 화면처럼 바꿔요. 9번 줄은 .env에서 읽은 DSN에서 데이터베이스 이름만 shop_test로 바꾼 문자열이에요. 비밀번호를 테스트 파일에 다시 적지 않아도 돼요. .env에 dbname=shop_demo가 없으면 바뀌는 글자가 없어서 .env에 적힌 데이터베이스에 그대로 연결돼요. 11강에서 만든 .env를 먼저 확인하세요. get_test_conn은 DSN만 다르고 8강의 get_conn과 구조가 같아요. 마지막 줄에서 get_conn을 get_test_conn으로 교체해요. 함수를 호출하는 것이 아니므로 키와 값 모두 괄호 없이 이름만 적어요. 아래의 테스트 두 개는 1파트에서 쓴 코드 그대로예요.")
 
 o = [sec("still")] + head(P3, "shop_demo는 그대로인데 두 번째 실행은 또 실패해요")
 t1 = T(96, 196, 1728, last("swap", 0) + py("swap", 1, ["E       Assertion", "FAILED", "1 failed"], gap=None), 27, "터미널 · shop-api")
@@ -209,7 +209,7 @@ ib = max(k for k, (_, l) in enumerate(tb_.lines) if l.strip() == "6")
 o.append(ta.box(2, ia, "4", SRV, pad=8)); o.append(tag(ta.xs(ia, ta.lines[ia][1]) + 34, ta.y(ia), "바뀌지 않았어요", lt(SRV), 2, 26))
 o.append(tb_.box(3, ib, "6", RED, pad=8)); o.append(tag(tb_.xs(ib, tb_.lines[ib][1]) + 34, tb_.y(ib), "지우개 두 개가 남았어요", lt(RED), 3, 26))
 o.append(caption(ta.top + ta.h + 34, "지우개가 저장되는 곳만 shop_test로 바뀌었어요. 테스트가 끝난 뒤 되돌리는 코드가 필요해요", 4, size=34))
-W("still", o, "두 번 실행하면 첫 번째는 통과하고, 두 번째는 1파트와 똑같이 5 == 4로 실패해요. 달라진 것은 지우개가 저장된 곳이에요. shop_demo의 상품은 네 개 그대로이고, shop_test에는 지우개 두 개가 남아 여섯 개가 됐어요. 데이터베이스를 따로 두는 것만으로는 부족하고, 테스트가 끝날 때 저장한 데이터를 없애야 해요. DELETE로 지우려면 테스트마다 무엇을 저장했는지 일일이 적어야 해요. 그래서 SQL 8강에서 배운 ROLLBACK을 써요. 실패 화면은 필요한 줄만 옮겼어요.")
+W("still", o, "두 번 실행하면 첫 번째는 통과하고, 두 번째는 1파트와 똑같이 5 == 4로 실패해요. 달라진 것은 지우개가 저장된 곳이에요. shop_demo의 상품은 네 개 그대로이고, shop_test에는 지우개 두 개가 남아 여섯 개가 됐어요. 데이터베이스를 따로 두는 것만으로는 부족하고, 테스트가 끝날 때 저장한 데이터를 없애야 해요. DELETE로 지우려면 테스트마다 무엇을 저장했는지 일일이 적어야 해요. 그래서 SQL 8강에서 배운 ROLLBACK을 써요.")
 
 # =====================================================================================================================
 # Part 4: ROLLBACK
@@ -235,7 +235,7 @@ o.append(f'<div style="position:absolute;left:96px;top:586px;width:1728px;height
          + lane(890, 380, "assert", CLI, True, rise(4), mono=True) + lane(1300, 428, "ROLLBACK · 닫기", SRV, True, rise(5)) + '</div>')
 o.append(tag(1396, 740, "등록한 상품이 취소돼요", SRV, 5, 28, lead=False))
 o.append(caption(850, "COMMIT하기 전에 ROLLBACK을 실행하면 그동안 보낸 SQL이 모두 취소돼요. SQL 8강에서 배운 방법이에요", 6, size=32))
-W("commit_when", o, "ROLLBACK은 COMMIT하기 전에만 효과가 있어요. 그런데 지금은 요청이 끝날 때 COMMIT하고 연결을 닫아요. 3파트의 get_test_conn도 with 블록이 끝나면서 COMMIT했어요. assert를 실행할 때는 이미 저장된 뒤라 되돌릴 수 없어요. 그래서 연결을 여는 코드를 테스트로 옮겨요. 테스트가 연결을 열고 요청에서는 그 연결을 쓰기만 하면, 요청이 끝나도 COMMIT하지 않아요. 응답을 모두 확인한 다음 테스트에서 ROLLBACK하면 돼요. SQL 8강에서 BEGIN 다음에 ROLLBACK을 실행한 것과 같아요. 이 장은 설명용 그림이에요.")
+W("commit_when", o, "ROLLBACK은 COMMIT하기 전에만 효과가 있어요. 그런데 지금은 요청이 끝날 때 COMMIT하고 연결을 닫아요. 3파트의 get_test_conn도 with 블록이 끝나면서 COMMIT했어요. assert를 실행할 때는 이미 저장된 뒤라 되돌릴 수 없어요. 그래서 연결을 여는 코드를 테스트로 옮겨요. 테스트가 연결을 열고 요청에서는 그 연결을 쓰기만 하면, 요청이 끝나도 COMMIT하지 않아요. 응답을 모두 확인한 다음 테스트에서 ROLLBACK하면 돼요. SQL 8강에서 BEGIN 다음에 ROLLBACK을 실행한 것과 같아요.")
 
 ROLLS = X.ROLL.rstrip("\n").split("\n")
 r0 = next(k for k, l in enumerate(ROLLS) if l.startswith("def test_create_product")) + 1
@@ -254,7 +254,7 @@ rows = last("roll", 0) + last("roll", 1) + last("roll", 2)
 t = T(96, ed.top + ed.h + 24, 1240, rows, 21, "터미널 · shop-api · 세 번 실행", fade(6))
 o.append(t.html())
 o.append(tag(1366, t.y(5), "세 번째도 통과해요", SRV, 6, 28))
-W("rb_code", o, "test_create_product를 이렇게 바꿔요. 먼저 테스트에서 psycopg.connect로 shop_test에 연결해요. get_test_conn은 연결을 새로 열지 않고 테스트가 연 연결을 return해요. 8강에서는 return을 쓰면 with 블록이 끝나 닫힌 연결이 전달됐어요. 여기서는 with 블록이 함수 바깥의 테스트에 있어서 연결이 열려 있어요. POST로 등록하고, 같은 연결로 목록을 조회해 다섯 개인지도 확인해요. 그다음 conn.rollback()으로 등록을 취소하고, clear()로 교체한 함수를 지워요. test_read_products도 같은 구조로 바꾸면 세 번 실행해도 모두 통과해요.")
+W("rb_code", o, "test_create_product를 화면처럼 바꿔요. 먼저 테스트에서 psycopg.connect로 shop_test에 연결해요. get_test_conn은 연결을 새로 열지 않고 테스트가 연 연결을 return해요. 8강에서는 return을 쓰면 with 블록이 끝나 닫힌 연결이 전달됐어요. 여기서는 with 블록이 함수 바깥의 테스트에 있어서 연결이 열려 있어요. POST로 등록하고, 같은 연결로 목록을 조회해 다섯 개인지도 확인해요. 그다음 conn.rollback()으로 등록을 취소하고, clear()로 교체한 함수를 지워요. test_read_products도 같은 구조로 바꾸면 세 번 실행해도 모두 통과해요.")
 
 o = [sec("rb_see")] + head(P4, "ROLLBACK하기 전까지 지우개는 이 연결에서만 보여요")
 o.append(nbox(96, 236, 470, 130, "테스트의 연결", TDB, "INSERT는 했고 COMMIT은 안 했어요", None, fs=32))
@@ -276,4 +276,4 @@ o.append(tag(840, 796, "4개. COMMIT하지 않은 지우개는 안 보여요", D
 o.append(p(f"position:absolute;left:840px;top:480px;width:984px;height:76px;box-sizing:border-box;border-radius:14px;background:{SRV};color:#FFFFFF;font-family:{MONO};font-size:30px;font-weight:700;line-height:76px;text-align:center", "conn.rollback() → 지우개가 사라져요", rise(3)))
 c_, o_ = run_of("roll", 3)
 o.append(caption(880, "등록하고, 목록으로 확인하고, 되돌리는 과정을 테스트 하나에 적어요", 4, size=34))
-W("rb_see", o, "COMMIT하지 않은 데이터는 저장한 연결에서만 보여요. SQL 8강에서 터미널 두 개로 확인한 내용이에요. 테스트는 POST와 GET을 같은 연결로 처리해서, 방금 등록한 지우개까지 다섯 개를 받아요. 앞 장의 assert에 5를 적은 이유예요. 같은 순간에 psql로 shop_test를 조회하면 네 개만 나와요. rollback을 실행하면 지우개가 사라지고, 다음 테스트는 다시 상품 네 개에서 시작해요. 앞 장에서 세 번 실행한 뒤 psql로 세어 봐도 네 개였어요. 이 장은 설명용 그림이에요.")
+W("rb_see", o, "COMMIT하지 않은 데이터는 저장한 연결에서만 보여요. SQL 8강에서 터미널 두 개로 확인한 내용이에요. 테스트는 POST와 GET을 같은 연결로 처리해서, 방금 등록한 지우개까지 다섯 개를 받아요. 앞 장의 assert에 5를 적은 이유예요. 같은 순간에 psql로 shop_test를 조회하면 네 개만 나와요. rollback을 실행하면 지우개가 사라지고, 다음 테스트는 다시 상품 네 개에서 시작해요. 앞 장에서 세 번 실행한 뒤 psql로 세어 봐도 네 개였어요.")

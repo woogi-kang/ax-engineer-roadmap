@@ -93,8 +93,8 @@
     "out": [
      "Traceback (most recent call last):",
      "  File \"/Users/haneul/shop-orders/main.py\", line 4, in <module>",
-     "    price = product[\"필통\"]",
-     "            ~~~~~~~^^^^^^^^",
+     "    price = prices[\"필통\"]",
+     "            ~~~~~~^^^^^^^^",
      "KeyError: '필통'"
     ]
    }
@@ -129,8 +129,8 @@
      "    take(\"필통\", \"1\")",
      "    ~~~~^^^^^^^^^^^^^",
      "  File \"/Users/haneul/shop-orders/main.py\", line 6, in take",
-     "    print(product[name] * int(q), \"원\")",
-     "          ~~~~~~~^^^^^^",
+     "    print(prices[name] * int(q), \"원\")",
+     "          ~~~~~~^^^^^^",
      "KeyError: '필통'"
     ]
    }
@@ -151,8 +151,8 @@
      "    take(\"필통\", \"1\")",
      "    ~~~~^^^^^^^^^^^^^",
      "  File \"/Users/haneul/shop-orders/main.py\", line 6, in take",
-     "    print(product[name] * int(q), \"원\")",
-     "          ~~~~~~~^^^^^^",
+     "    print(prices[name] * int(q), \"원\")",
+     "          ~~~~~~^^^^^^",
      "KeyError: '필통'"
     ]
    }

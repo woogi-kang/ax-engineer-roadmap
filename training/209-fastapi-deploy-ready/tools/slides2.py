@@ -34,7 +34,7 @@ o.append(arrow(446, yy + 115, 744, yy + 115, CLI, 2, 6, 20))
 o.append(arrow(1176, yy + 115, 1464, yy + 115, RED, 2, 6, 20, dash=True))
 o.append(note_box(96, yy + 290, 1728, "프로그램이 실행 중인지만 확인하면 " + b("정상", SRV) + "으로 보여요. 상품을 조회할 수 있는지는 데이터베이스까지 확인해야 알아요.", RED, 3, 32))
 o.append(caption(yy + 390, "서버의 상태를 알려 주는 주소를 만들어요. 이름은 보통 /health로 지어요", 4, size=36))
-W("off", o, "데이터베이스가 꺼져도 쇼핑몰 서버는 계속 실행돼요. 첫 주소인 /는 데이터베이스를 쓰지 않아서 200으로 응답하기 때문에, 이 주소만 확인하면 문제를 알 수 없어요. 하지만 상품을 조회한 고객은 모두 500을 받아요. 그래서 많은 서버가 요청을 처리할 수 있는 상태인지 알려 주는 주소를 따로 만들어요. 영어로 헬스 체크(health check)라고 해요. 이름이 정해져 있지는 않고 /health나 /healthz를 자주 써요.")
+W("off", o, "데이터베이스가 꺼져도 쇼핑몰 서버는 계속 실행돼요. 첫 주소인 /는 데이터베이스를 쓰지 않아서 200으로 응답하기 때문에, 이 주소만 확인하면 문제를 알 수 없어요. 하지만 상품을 조회한 고객은 모두 500을 받아요. 그래서 요청을 처리할 수 있는 상태인지 알려 주는 주소를 따로 만드는 서버가 많아요. 영어로 헬스 체크(health check)라고 해요. 이름이 정해져 있지는 않고 /health나 /healthz를 자주 써요.")
 
 o = [sec("health")] + head(P5, "health.py: SELECT 1을 보내 보고, 실패하면 503")
 ed = PYED(96, 190, 1120, HEALTH, 1, len(HEALTH), 26, fname="health.py")
@@ -47,8 +47,8 @@ o.append(note_box(1260, 214, 564, m("SELECT 1", DB) + "<br>테이블을 읽지 �
 o.append(note_box(1260, 394, 564, m("timeout=2", OR) + "<br>상품 조회는 5초까지 기다리지만, 상태는 2초까지만 기다려요", OR, 1, 28))
 o.append(note_box(1260, 574, 564, b("503 Service Unavailable", RED) + "<br>서버가 지금 요청을 처리할 수 없다는 상태 코드예요", RED, 2, 28))
 o.append(note_box(96, ed.top + ed.h + 40, 1728, m("main.py", PUR) + "에는 " + m("import health", PUR) + "와 " + m("app.include_router(health.router)", PUR) + " 두 줄을 추가해요.", PUR, 4, 30))
-o.append(why("세마포어를 거치지 않아요. 요청이 몰려도 상태는 빨리 응답해야 해요.", 5))
-W("health", o, "health.py는 풀에서 연결을 하나 빌려 SELECT 1을 보내요. 테이블을 읽지 않는 짧은 SQL이라 자주 실행해도 부담이 작아요. 연결을 얻지 못하면 PoolTimeout이, 연결을 얻은 뒤 SQL을 보내다 실패하면 psycopg의 Error가 나요. 둘 다 잡아서 503으로 응답해요. 500은 코드에서 예상하지 못한 오류가 났다는 뜻이고, 503은 지금은 처리할 수 없으니 나중에 다시 요청하라는 뜻이에요. 확인하는 쪽도 오래 기다리지 않기 때문에 제한 시간을 2초로 짧게 정했어요. Redis와 택배사는 확인하지 않아요. 꺼져 있어도 상품을 조회하고 주문할 수 있기 때문이에요. 다만 Redis가 꺼져 있는 동안 들어온 주문은 영수증 메일이 나가지 않으니, cache.py의 경고를 보면 바로 다시 실행해야 해요. 없으면 서비스를 할 수 없는 것만 /health에서 확인하세요.")
+o.append(why("세마포어를 거치지 않아요. 요청이 몰려도 서버의 상태는 빨리 알려야 해요.", 5))
+W("health", o, "health.py는 풀에서 연결을 하나 빌려 SELECT 1을 보내요. 테이블을 읽지 않는 짧은 SQL이라 자주 실행해도 부담이 작아요. 연결을 얻지 못하면 PoolTimeout이, 연결을 얻은 뒤 SQL을 보내다 실패하면 psycopg의 Error가 나요. 둘 다 잡아서 503으로 응답해요. 500은 코드에서 예상하지 못한 오류가 났다는 뜻이고, 503은 지금은 처리할 수 없으니 나중에 다시 요청하라는 뜻이에요. 확인하는 쪽도 오래 기다리지 않기 때문에 제한 시간을 2초로 짧게 정했어요. Redis와 택배사는 확인하지 않아요. 꺼져 있어도 상품을 조회하고 주문할 수 있기 때문이에요. 다만 Redis가 꺼져 있는 동안 들어온 주문은 영수증 메일이 나가지 않으니, cache.py의 경고를 보면 바로 다시 실행해야 해요. 꺼지면 서비스를 할 수 없는 것만 /health에서 확인하세요.")
 
 o = [sec("ask_health")] + head(P5, "클라우드가 몇 초마다 /health를 확인해요")
 t1 = T(96, 196, 850, heads(HL[0]), 26, "데이터베이스가 실행 중일 때")
@@ -92,9 +92,9 @@ o.append(arrow(516, yy + 85, 744, yy + 85, CLI, 1, 7, 22)); o.append(arrow(1180,
 o.append(p(f"position:absolute;left:506px;top:{yy + 20}px;width:244px;text-align:center;font-size:30px;font-weight:700;color:{CLI}", "https", fade(1)))
 o.append(p(f"position:absolute;left:1170px;top:{yy + 20}px;width:244px;text-align:center;font-size:30px;font-weight:700;color:{OR}", "http", fade(1)))
 o.append(note_box(96, 200, 1728, "Docker 3강에서 앞에 둔 nginx가 프록시예요. 배포 환경에는 대부분 프록시가 있고, https 암호화도 프록시가 처리해요.", PUR, None, 30))
-o.append(card(96, 560, 844, 250, RED, "프록시 때문에 달라지는 정보", "고객의 주소가 모두 프록시의 주소로 남아요.<br>https로 온 요청도 http로 처리돼요.", 2, 31))
-o.append(card(980, 560, 844, 250, PUR, "프록시가 원래 정보를 헤더에 적어요", m("X-Forwarded-For", PUR) + " 고객의 주소<br>" + m("X-Forwarded-Proto", PUR) + " 고객이 쓴 방식(https)", 3, 31))
-o.append(caption(870, "서버가 이 헤더를 읽으면 로그에 고객의 주소가 남고, 주소도 https로 만들어요", 4, size=34))
+o.append(card(96, 560, 844, 250, RED, "프록시 때문에 달라지는 정보", "로그의 IP 주소가 모두 프록시의 주소예요.<br>https로 온 요청도 http로 처리돼요.", 2, 31))
+o.append(card(980, 560, 844, 250, PUR, "프록시가 원래 정보를 헤더에 적어요", m("X-Forwarded-For", PUR) + " 고객의 IP 주소<br>" + m("X-Forwarded-Proto", PUR) + " 고객이 쓴 방식(https)", 3, 31))
+o.append(caption(870, "서버가 이 헤더를 읽으면 로그에 고객의 IP 주소가 남고, 응답에 적는 주소도 https로 시작해요", 4, size=34))
 W("proxy", o, "배포하면 고객의 요청은 우리 서버로 바로 오지 않고 프록시를 먼저 거쳐요. Docker 3강에서 nginx로 만든 리버스 프록시와 같은 역할이에요. 클라우드에서는 직접 실행하지 않아도 앞에 프록시가 있어요. https 암호를 푸는 일도 프록시가 하기 때문에 우리 서버에는 http로 요청이 와요. 그래서 두 가지가 달라져요. 로그에는 모든 요청이 프록시의 주소에서 온 것으로 남고, 우리 서버가 만드는 주소는 http로 시작해요. 프록시는 원래 정보를 X-Forwarded로 시작하는 헤더에 적어 보내요. 203.0.113.7은 설명서의 예시에 쓰도록 정해진 주소예요.")
 
 px, pn = SC["proxy"], SC["proxy_no"]
@@ -112,7 +112,7 @@ o.append(t3.html())
 o.append(t3.box(3, 0, "127.0.0.1", RED)); o.append(t3.box(3, 1, "203.0.113.7", SRV))
 o.append(note_box(96, t3.top + t3.h + 44, 1728, "주소 끝에 " + m("/", OR) + "가 있으면 FastAPI가 " + m("location", CLI) + "에 올바른 주소를 적어 응답해요. 여기에 http 주소가 있으면 https 화면에서 막혀요.", OR, 4, 31))
 o.append(caption(t3.top + t3.h + 150, "fastapi run이 이 헤더를 읽어서, 코드를 따로 쓰지 않아도 돼요", 5, size=33))
-W("forwarded", o, "프록시가 없어도 curl로 같은 헤더를 붙여 확인할 수 있어요. /products/처럼 끝에 빗금이 있는 주소로 요청하면 FastAPI는 307로 응답하면서 올바른 주소를 location 헤더에 적어요. X-Forwarded-Proto가 없을 때는 http로 시작하는 주소가 나와요. https로 연 화면에서 http 주소로 이동하라고 하면 브라우저가 막기 때문에, 개발할 때는 없던 오류가 배포한 뒤에 생겨요. 헤더를 붙이면 https로 바뀌어요. 서버 로그의 고객 주소도 127.0.0.1에서 203.0.113.7로 바뀌었어요. localhost:8000은 curl에 적은 주소라서 그대로예요. 다른 헤더와 날짜는 화면에서 뺐어요.")
+W("forwarded", o, "프록시가 없어도 curl로 같은 헤더를 붙여 확인할 수 있어요. /products/처럼 끝에 빗금이 있는 주소로 요청하면 FastAPI는 307로 응답하면서 올바른 주소를 location 헤더에 적어요. X-Forwarded-Proto가 없을 때는 http로 시작하는 주소가 나와요. https로 연 화면에서 http 주소로 이동하라고 하면 브라우저가 막기 때문에, 개발할 때는 없던 오류가 배포한 뒤에 생겨요. 헤더를 붙이면 https로 바뀌어요. 서버 로그의 IP 주소도 127.0.0.1에서 203.0.113.7로 바뀌었어요. localhost:8000은 curl에 적은 주소라서 그대로예요. 다른 헤더와 날짜는 화면에서 뺐어요.")
 
 o = [sec("trust")] + head(P6, "믿을 수 있는 프록시가 붙인 헤더만 읽어요")
 t1 = T(96, 190, 1728, [("cmd", "uv run fastapi run --forwarded-allow-ips 10.0.0.9")], 28, "서버 터미널 · 믿을 프록시의 주소를 10.0.0.9로 설정")
@@ -124,8 +124,8 @@ o.append(t2.box(1, 1, "http://", RED))
 o.append(tag(t2.xs(1, t2.lines[1][1]) + 40, t2.y(1), "헤더를 무시했어요", lt(RED), 1, 27))
 RW = [["기본값", m("127.0.0.1", CLI), "같은 컴퓨터에 있는 프록시만 믿어요"], ["프록시가 다른 컴퓨터에 있을 때", m("--forwarded-allow-ips 10.0.0.9", PUR), "10.0.0.9에서 온 헤더만 믿어요"], ["모든 요청이 프록시를 거칠 때", m('--forwarded-allow-ips "*"', OR), "서버에 바로 접속할 수 없을 때만 써요"]]
 o.append(table(96, t2.top + t2.h + 40, 1728, [("상황", 460), ("믿는 주소", 640), ("설명", 628)], RW, 29, 96, attrs=STAGGER(2, 120)))
-o.append(why("헤더는 누구나 적을 수 있어서, 모두 믿으면 고객이 자기 주소를 속일 수 있어요.", 3))
-W("trust", o, "헤더는 요청을 보내는 사람이 마음대로 적을 수 있어요. 방금도 curl로 직접 붙였어요. 모든 헤더를 믿으면 고객이 자기 주소를 속일 수 있고, 주소별로 요청 횟수를 세는 제한이나 로그를 믿을 수 없게 돼요. 그래서 fastapi run은 기본값으로 같은 컴퓨터인 127.0.0.1에서 온 헤더만 읽어요. 프록시가 다른 컴퓨터에 있으면 그 주소를 --forwarded-allow-ips에 적어요. 별표는 모든 주소를 믿는다는 뜻이에요. 클라우드처럼 프록시를 거치지 않으면 서버에 접속할 수 없을 때만 쓰세요. FORWARDED_ALLOW_IPS 환경 변수로 설정해도 돼요. 17강에서 만든 로그인 제한은 아이디로 횟수를 세기 때문에 주소를 속여도 피할 수 없어요. 설치된 uvicorn 0.58.0의 코드에서 확인한 내용이에요.")
+o.append(why("헤더는 누구나 적을 수 있어서, 모두 믿으면 고객이 자기 IP 주소를 속일 수 있어요.", 3))
+W("trust", o, "헤더는 요청을 보내는 사람이 마음대로 적을 수 있어요. 방금도 curl로 직접 붙였어요. 모든 헤더를 믿으면 고객이 자기 IP 주소를 속일 수 있어요. 그러면 IP 주소별로 요청 횟수를 제한해도 피해 갈 수 있고, 로그에 남은 주소도 믿을 수 없어요. 그래서 fastapi run은 기본값으로 같은 컴퓨터인 127.0.0.1에서 온 헤더만 읽어요. 프록시가 다른 컴퓨터에 있으면 그 주소를 --forwarded-allow-ips에 적어요. 별표는 모든 주소를 믿는다는 뜻이에요. 클라우드처럼 프록시를 거치지 않으면 서버에 접속할 수 없을 때만 쓰세요. FORWARDED_ALLOW_IPS 환경 변수로 설정해도 돼요. 17강에서 만든 로그인 제한은 아이디로 횟수를 세기 때문에 주소를 속여도 피할 수 없어요. 설치된 uvicorn 0.58.0의 코드에서 확인한 내용이에요.")
 
 oi, ok_ = SC["off_int"][0], SC["off_kill"][0]
 o = [sec("graceful")] + head(P6, "종료 신호를 받아도 처리 중인 요청에는 응답해요")
@@ -232,13 +232,13 @@ for k, (t_, d_, c_) in enumerate(CK):
     x_, y_ = 96 + (k % 2) * 876, 196 + (k // 2) * 178
     o.append(f'<div{rise(k // 2 + 1)} style="position:absolute;left:{x_}px;top:{y_}px;width:852px;height:160px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:26px;padding:0 32px">'
              f'<div style="width:52px;height:52px;flex:none;box-sizing:border-box;border:5px solid {c_};border-radius:12px"></div><div style="flex:1;display:flex;flex-direction:column;gap:8px">' + p(f"font-size:32px;font-weight:700;color:{INK};word-break:keep-all", e(t_)) + p(f"font-size:27px;color:{SUB};word-break:keep-all", e(d_)) + '</div></div>')
-W("checklist", o, "배포하기 전에 하나씩 확인할 목록이에요. 위의 두 가지가 가장 중요해요. .env가 한 번이라도 GitHub에 올라갔다면 파일을 지워도 기록에 남으니, 안에 있던 비밀번호와 키를 새로 만들어요. SECRET_KEY가 알려지면 누구나 관리자 토큰을 만들 수 있어요. ALLOW_ORIGIN은 지금 localhost:5173이라서 그대로 두면 배포한 화면의 요청이 막혀요. /docs는 모든 주소와 요청 형식을 보여 줘요. 연습용 서비스라면 공개해도 되고, 숨기려면 FastAPI를 만들 때 docs_url, redoc_url, openapi_url을 None으로 적어요. 아래 네 가지는 오늘 만든 것이에요. 비밀번호 같은 값은 배포한 환경의 환경 변수나 비밀 보관함에 저장해요. 클라우드 과목에서 해 봐요.")
+W("checklist", o, "배포하기 전에 하나씩 확인할 목록이에요. 위의 두 가지가 가장 중요해요. .env가 한 번이라도 GitHub에 올라갔다면 파일을 지워도 기록에 남으니, 안에 있던 비밀번호와 키를 새로 만들어요. SECRET_KEY가 알려지면 누구나 관리자 토큰을 만들 수 있어요. ALLOW_ORIGIN은 지금 localhost:5173이라서 그대로 두면 배포한 화면의 요청이 막혀요. /docs는 모든 주소와 요청 형식을 보여 줘요. 연습용 서비스라면 공개해도 되고, 숨기려면 FastAPI를 만들 때 docs_url, redoc_url, openapi_url을 None으로 적어요. 아래 네 가지는 오늘 고친 코드로 확인해요. 비밀번호 같은 값은 배포한 환경의 환경 변수나 비밀 보관함에 저장해요. 클라우드 과목에서 해 봐요.")
 
 o = [sec("next")] + head(P7, "배포할 때 남은 일은 클라우드 과목에서 해요")
 LF = [["다른 컴퓨터에서 똑같이 실행하기", "uv와 코드를 직접 옮겨야 해요", "Dockerfile로 이미지 만들기"], ["https로 접속하기", "서버가 http로만 응답해요", "클라우드의 프록시와 인증서"], ["비밀번호 보관하기", ".env 파일이 내 컴퓨터에 있어요", "비밀 보관함과 환경 변수"], ["로그와 /health 확인하기", "터미널을 직접 봐야 해요", "로그 모아 보기와 알림"]]
 o.append(table(96, 200, 1728, [("남은 일", 640), ("지금", 560), ("클라우드 과목에서 할 일", 528)], [[e(c) for c in r] for r in LF], 30, 116, attrs=STAGGER(1, 130), colors={(r, 2): SRV for r in range(4)}))
 o.append(note_box(96, 830, 1728, "클라우드 과목은 오늘 완성한 " + m("~/shop-api", SRV) + "에서 시작해요. " + b("코드를 GitHub에 올려 두세요.", RC), RC, 2, 32))
-W("next", o, "오늘은 코드를 준비했고, 인터넷에 올리는 일은 클라우드 과목에서 해요. 우리 앱을 이미지로 만드는 Dockerfile, https에 필요한 인증서, 비밀번호를 저장하는 보관함, 로그를 모아 보는 화면을 거기서 만들어요. 오늘 만든 코드는 그대로 써요. 클라우드 서비스는 대부분 서버가 SIGTERM을 받으면 처리 중인 요청을 마치고, 상태를 확인하는 요청에 응답하고, 로그를 터미널에 출력하기를 기대해요. 요청을 여러 컴퓨터에 나눠 보내는 방법이나 쿠버네티스는 이 과정에서 다루지 않아요. 완성한 코드는 커밋해서 GitHub에 올려 두세요. 올리기 전에 .env가 빠졌는지 먼저 확인해요.")
+W("next", o, "오늘은 코드를 준비했고, 인터넷에 올리는 일은 클라우드 과목에서 해요. 우리 앱을 이미지로 만드는 Dockerfile, https에 필요한 인증서, 비밀번호를 저장하는 보관함, 로그를 모아 보는 화면을 거기서 만들어요. 오늘 만든 코드는 그대로 써요. 클라우드에 올리는 서버는 대부분 SIGTERM을 받으면 처리 중인 요청을 마치고, 상태를 확인하는 요청에 응답하고, 로그를 터미널에 출력해야 해요. 요청을 여러 컴퓨터에 나눠 보내는 방법이나 쿠버네티스는 이 과정에서 다루지 않아요. 완성한 코드는 커밋해서 GitHub에 올려 두세요. 올리기 전에 .env가 빠졌는지 먼저 확인해요.")
 
 # =====================================================================================================================
 # wrap-up

@@ -10,5 +10,5 @@
 <p data-build-in="fade order 3" style="position:absolute;left:1111px;top:559px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:24px;font-weight:700;line-height:1.45;color:#FF8A80">← 5,500원인데도 와요</p>
 <p data-build-in="rise order 4" style="position:absolute;left:96px;top:654px;width:1728px;font-size:28px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">read_product에는 maxPrice 매개변수가 없어서 이 쿼리는 무시돼요</p>
 <p data-build-in="fade order 4" style="position:absolute;left:96px;top:714px;width:1728px;font-size:26px;line-height:1.5;color:#4A5262;word-break:keep-all">상품 하나를 조회할 때도 조건이 필요하면 read_product 함수에 매개변수를 추가해요.</p>
-<aside>고객이 5,000원 이하 목록에서 가위를 누르면, 앱은 4번 상품 하나를 다시 요청해서 상세 화면에 보여 줘요. 목록을 거를 때는 쿼리를, 상품 하나를 가리킬 때는 경로를 썼어요. 마지막 명령에서는 일부러 /products/3에 ?maxPrice=5000을 붙였는데 5,500원 필통이 그대로 왔어요. 이 주소를 처리하는 read_product 함수에는 maxPrice 매개변수가 없어서 FastAPI가 쿼리를 무시했기 때문이에요. 7파트에서 소문자 maxprice가 무시된 것과 같은 이유예요.</aside>
+<aside>고객이 5,000원 이하 목록에서 가위를 누르면, 앱은 4번 상품 하나를 다시 요청해서 상세 화면에 보여 줘요. 목록을 거를 때는 쿼리를, 상품 하나를 가리킬 때는 경로를 썼어요. 마지막 명령에서는 일부러 /products/3에 ?maxPrice=5000을 붙였는데도 5,500원 필통이 왔어요. 이 주소를 처리하는 read_product 함수에는 maxPrice 매개변수가 없어서 FastAPI가 쿼리를 무시했기 때문이에요. 7파트에서 소문자 maxprice가 무시된 것과 같은 이유예요.</aside>
 </section>

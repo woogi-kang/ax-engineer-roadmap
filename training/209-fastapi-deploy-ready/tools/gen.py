@@ -41,7 +41,7 @@ PK = V["packages"]
 WAITC, QUEUE, CALC = CLI, "#9AA3B2", MAG   # waiting for an answer, standing in line, computing
 REALN = f" 출력은 uv 0.14.0, Python 3.15.3, FastAPI {PK['fastapi']}, psycopg {PK['psycopg']}, psycopg-pool {PK['psycopg-pool']}, PostgreSQL 18.7로 Linux에서 실제로 실행한 결과예요."
 TIMEN = " 부하 테스트의 시간은 세 번 재서 가운데 값을 적었고, 컴퓨터마다 달라요."
-TESTN = f" 출력은 pytest {PK['pytest']}로 실행한 결과예요."
+TESTN = f" 출력은 pytest {PK['pytest']}으로 실행한 결과예요."
 
 exec(open(os.path.join(HERE, "base.py")).read())
 PYRE = re.compile(PYRE.pattern.replace(r"|\d+|", r"|\d[\d_]*|"))   # 20_000_000 is one number

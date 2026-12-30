@@ -5,7 +5,7 @@ from lessoncheck import cell, practice, step
 
 practice(__file__, [
     cell("million", "grown", "주문 100만 건에서 목록 조회하기", [step("many", 0, "관리자의 목록이에요. 주문이 네 건일 때는 7ms였어요."), step("many", 1, "고객 한 명의 목록은 혼자 열면 32ms예요.")]),
-    cell("crowd", "crowd", "고객 50명으로 부하 테스트 하기", [step("load_before", 0, "가운데 고객은 응답 시간의 중간값이에요. 내 컴퓨터에서 실행한 서버에만 보내세요.")]),
+    cell("crowd", "crowd", "고객 50명으로 부하 테스트하기", [step("load_before", 0, "가운데 고객은 응답 시간의 중간값이에요. 내 컴퓨터에서 실행한 서버에만 보내세요.")]),
     cell("scan", "explain", "user_id로 찾는 조회의 실행 계획", [step("scan", 0, "Seq Scan, Rows Removed by Filter, Execution Time을 찾아보세요.")]),
     cell("pkey", "pkey", "기본 키로 찾는 조회의 실행 계획", [step("pkey", 0, "기본 키에는 인덱스가 자동으로 생겨서 Index Scan이 나와요.")]),
     cell("create", "create", "인덱스를 만들고 다시 조회하기", [step("create", 0, "100만 행에 인덱스를 만드는 데 1초도 걸리지 않았어요."), step("index", 0, "같은 조회인데 Bitmap Index Scan이 나오고 Rows Removed가 없어졌어요."), step("load_after", 0, "고객 50명의 중간값이 724ms에서 430ms로 줄었어요.")]),

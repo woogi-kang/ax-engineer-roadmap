@@ -15,5 +15,5 @@
 <div data-build-in="fade order 3" style="position:absolute;left:500px;top:904px;width:85px;height:48px;border-radius:8px;background:#1F8A4C"></div>
 <p data-build-in="fade order 3" style="position:absolute;left:605px;top:909px;white-space:nowrap;text-align:left;font-family:'Noto Sans KR', Arial, sans-serif;font-size:32px;font-weight:900;line-height:1.45;color:#1F8A4C">8.5ms</p>
 <p data-build-in="rise order 4" style="position:absolute;left:96px;top:974px;width:1728px;font-size:38px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">한 번으로 모아도 분리하기 전보다는 두 배 걸려요</p>
-<aside>상품 번호를 모아서 한 번에 요청해요. 주소는 /photos?productId=1&amp;productId=2처럼 돼요. 사진 서버는 번호 여러 개를 받고, SQL의 ANY로 그 번호에 맞는 사진을 찾아요. 응답을 받으면 상품 번호별로 사진을 나눠요. defaultdict(list)는 처음 나온 번호를 꺼낼 때 빈 목록을 만들어 주는 딕셔너리예요. 데이터베이스가 하던 일을 파이썬 코드로 하는 셈이에요. 걸린 시간은 8.5밀리초로 줄었어요. 그래도 다른 서버에 한 번은 요청해야 해서 분리하기 전의 4.1밀리초보다는 느려요. 한 번에 보내는 번호는 500개까지로 제한했으니, 상품이 더 많으면 나눠서 요청해요.</aside>
+<aside>상품 번호를 모아서 한 번에 요청해요. 주소는 /photos?productId=1&amp;productId=2처럼 돼요. 사진 서버는 번호 여러 개를 받고, SQL의 ANY로 그 번호에 맞는 사진을 찾아요. 응답을 받으면 상품 번호별로 사진을 나눠요. defaultdict(list)는 처음 나온 번호를 꺼낼 때 빈 목록을 만들어 주는 딕셔너리예요. SQL로 하던 묶기를 파이썬 코드로 직접 하는 거예요. 걸린 시간은 8.5밀리초로 줄었어요. 그래도 다른 서버에 한 번은 요청해야 해서 분리하기 전의 4.1밀리초보다는 느려요. 한 번에 보내는 번호는 500개까지로 제한했으니, 상품이 더 많으면 나눠서 요청해요.</aside>
 </section>

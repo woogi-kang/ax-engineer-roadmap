@@ -61,7 +61,7 @@ for k, (y, base_, part, c, prm, val, pid) in enumerate(CV):
     pc = x0 + 29 + tw("def …(", 34) + tw(name, 34) / 2      # the value lands on the parameter's name
     cov.append(svgpath(pid, f"M{px:.0f},{y + 60} C{px:.0f},{y + 105} {pc:.0f},{y + 95} {pc:.0f},{y + 142}"))
     cov.append(p(f"position:absolute;left:{pc - 70:.0f}px;top:{y + 120}px;width:140px;padding:4px 0;border-radius:12px;background:{c};text-align:center;font-family:{MONO};font-size:26px;font-weight:700;color:{INK}", e(val), PATH(3 + k, pid, 1100)))
-W("cover", cov, "온라인 쇼핑몰 우리 문구의 상품 API에 상품 하나만 조회하는 주소와 가격으로 거르는 조건을 추가해요. 3강에서 만든 서버는 상품 목록 전체만 보내서, 2강의 연습 서버가 처리하던 /products/2나 ?maxPrice=5000에 맞는 응답을 보내지 못해요. 주소의 경로에서 꺼내는 값은 경로 매개변수, 물음표 뒤에서 꺼내는 값은 쿼리 매개변수라고 해요. 매개변수에 타입 힌트를 붙이면 FastAPI가 값을 숫자로 바꾸고, 바꿀 수 없을 때 422로 응답하는 것까지 확인해요." + f" 기준 버전은 {VERS}예요.", ("intro", "들어가기"))
+W("cover", cov, "온라인 쇼핑몰 우리 문구의 상품 API에 상품 하나만 조회하는 주소와 가격으로 거르는 조건을 추가해요. 3강에서 만든 서버는 상품 목록 전체만 보내서, 2강의 연습 서버가 처리하던 /products/2나 ?maxPrice=5000에 맞는 응답을 보내지 못해요. 주소의 경로에서 꺼내는 값은 경로 매개변수로, 물음표 뒤에서 꺼내는 값은 쿼리 매개변수로 받아요. 매개변수에 타입 힌트를 붙이면 FastAPI가 값을 숫자로 바꾸고, 바꿀 수 없을 때 422로 응답하는 것까지 확인해요.", ("intro", "들어가기"))
 ORDER.append("toc")
 
 # =====================================================================================================================
@@ -117,8 +117,8 @@ o += addr_rows(96, L, PATHC, 1)
 o.append(p(f"position:absolute;left:1004px;top:210px;font-size:30px;font-weight:900;color:{QRYC}", "가격 조건마다 함수 하나", fade(2)))
 o += addr_rows(1004, R, QRYC, 2)
 o.append(p(f"position:absolute;left:1004px;top:{290 + 4 * 92 + 10}px;width:820px;font-size:26px;line-height:1.5;color:{SUB}", "앞 장의 방법을 100개까지 늘렸을 때를 그렸어요. 실행한 코드는 아니에요", fade(2)))
-o.append(caption(900, "주소마다 다른 부분은 숫자뿐이에요. 이 숫자를 매개변수로 받으면 함수 하나로 처리해요", 4, size=28))
-W("why2", o, "상품이 100개면 함수도 100개를 만들어야 해요. 5,000원 이하인 상품만 보여 주는 화면을 만들려면 함수가 또 필요하고, 기준 가격을 4,500원이나 5,500원으로 바꿀 때마다 하나씩 늘어나요. 두 번째 클릭에서 색칠한 부분을 보면 주소마다 달라지는 것은 숫자 하나예요. 그 숫자를 매개변수로 받으면 함수 하나로 모든 번호와 가격을 처리해요. 이 그림은 앞 장의 방법을 100개까지 늘렸을 때를 그린 것이라 실행 결과는 없어요.")
+o.append(caption(900, "주소마다 다른 부분은 숫자뿐이에요. 이 숫자를 매개변수로 받으면 함수를 늘리지 않아도 돼요", 4, size=28))
+W("why2", o, "상품이 100개면 함수도 100개를 만들어야 해요. 5,000원 이하인 상품만 보여 주는 화면을 만들려면 함수가 또 필요하고, 기준 가격을 4,500원이나 5,500원으로 바꿀 때마다 하나씩 늘어나요. 클릭했을 때 색칠되는 부분을 보면 주소마다 달라지는 것은 숫자 하나예요. 이 숫자를 매개변수로 받으면 번호로 찾는 함수 하나, 가격으로 거르는 함수 하나로 모두 처리해요. 앞 장의 방법을 100개까지 늘렸다고 보고 그린 그림이라 실행 결과는 없어요.")
 
 # big picture
 o = [sec("big")] + head(P1, "FastAPI가 주소의 값을 꺼내 매개변수에 넣어요")
@@ -146,7 +146,7 @@ for k, (y, parts, code, prm, val, show_, c, pid) in enumerate(UROWS):
     o.append(svgpath(pid, f"M{vx:.0f},{y + 84} C{vx:.0f},{y + 140} {pxm:.0f},{cy - 80} {pxm:.0f},{cy - 24}"))
     o.append(dot(pxm, cy - 24, e(show_), c, PATH(2 + 2 * k, pid, 1300), 26))
 o.append(caption(916, "경로에 든 값은 경로 매개변수로, ? 뒤의 값은 쿼리 매개변수로 받아요", 5, SUB, 28))
-W("big", o, "2강에서 주소를 나눠 읽을 때 경로는 무엇을 요청하는지, 물음표 뒤의 쿼리는 어떤 조건인지를 나타냈어요. 위 줄의 /products/3에서는 경로 끝의 3이 read_product 함수의 매개변수 product_id로 들어가요. 아래 줄의 /products?maxPrice=5000에서는 물음표 뒤의 5000이 read_products 함수의 매개변수 maxPrice로 들어가요. 주소를 나누고 값을 꺼내는 일은 FastAPI가 하니까 함수에는 매개변수만 적으면 돼요. 두 코드는 이번 강의에서 완성할 main.py에서 가져왔어요. 함수 이름이 read_products와 read_product로 s 한 글자만 다르니 구분해서 보세요.")
+W("big", o, "2강에서 주소를 나눠 읽을 때 경로는 무엇을 요청하는지, 물음표 뒤의 쿼리는 어떤 조건인지를 나타냈어요. 위 줄의 /products/3에서는 경로 끝의 3이 read_product 함수의 매개변수 product_id로 들어가요. 아래 줄의 /products?maxPrice=5000에서는 물음표 뒤의 5000이 read_products 함수의 매개변수 maxPrice로 들어가요. 주소를 나누고 값을 꺼내는 일은 FastAPI가 하니까 함수에는 매개변수만 적으면 돼요. 두 코드는 이번 강의에서 완성할 main.py에서 가져왔어요. 두 함수 이름 read_products와 read_product는 s 한 글자만 다르니 구분해서 보세요.")
 
 # =====================================================================================================================
 # Part 2: the path parameter
@@ -231,7 +231,7 @@ o.append(p(f"position:absolute;left:1240px;top:{260 + 4 * 116 + 6}px;width:584px
 o.append(f'<div{rise(5)} style="position:absolute;left:96px;top:{el.top + el.h + 40}px;width:1080px;height:100px;box-sizing:border-box;padding:0 28px;border-radius:14px;background:#FFFFFF;border:3px solid {RESP};display:flex;align-items:center;gap:20px">'
          + p(f"font-size:26px;font-weight:900;color:{RESP};white-space:nowrap", "응답") + p(f"font-family:{MONO};font-size:26px;color:{INK};white-space:pre", e('{"id":3,"name":"필통","price":5500,"soldOut":false}')) + '</div>')
 o.append(why("return을 실행하면 함수가 끝나서, 남은 상품은 비교하지 않고 바로 응답해요.", 6))
-W("path_loop", o, "product_id에 3이 들어온 상태에서 함수를 한 줄씩 실행해요. for 문은 products에서 상품을 하나씩 꺼내 p에 넣어요. 첫 상품의 id는 1이라 1 == 3은 False이고, 두 번째도 False예요. 세 번째 필통에서 3 == 3이 True가 되어 return m을 실행해요. 함수가 여기서 끝나기 때문에 4번 가위는 비교하지 않아요. 왼쪽 아래의 응답은 앞 장에서 curl로 받은 값이고, 오른쪽 비교는 실행 순서를 보여 주려고 그린 그림이에요.")
+W("path_loop", o, "product_id에 3이 들어온 상태에서 함수를 한 줄씩 실행해요. for 문은 products에서 상품을 하나씩 꺼내 p에 넣어요. 첫 상품의 id는 1이라 1 == 3은 False이고, 두 번째도 False예요. 세 번째 필통에서 3 == 3이 True가 되어 return p를 실행해요. 함수가 여기서 끝나기 때문에 4번 가위는 비교하지 않아요. 왼쪽 아래의 응답은 앞 장에서 curl로 받은 값이고, 오른쪽 비교는 실행 순서를 보여 주려고 그린 그림이에요.")
 
 # a missing product
 o = [sec("path_none")] + head(P2, "없는 9번을 요청해도 200 OK가 와요")
@@ -251,8 +251,8 @@ o.append(t2_.html())
 o.append(t2_.box(2, 1, "404 Not Found", RED))
 o.append(T(t9.end(1) + 26, t9.y(1), "상품이 없다는 내용은 본문에만 있어요", lt(OR), 1, 26))
 o.append(T(t2_.end(1) + 26, t2_.y(1), "2강 연습 서버는 404로 응답했어요", lt(RED), 2, 26))
-o.append(caption(t2_.top + t2_.h + 34, "상태 코드가 200이면 fetch의 res.ok가 true라서 화면은 성공으로 처리해요. 6강에서 404로 고쳐요", 3, size=28))
-W("path_none", o, "없는 9번을 요청하면 for 문이 상품 네 개를 모두 비교하고도 찾지 못해서 마지막 줄의 return이 실행돼요. 본문에는 9번 상품은 없어요라고 나오지만 -i로 상태 줄을 보면 200 OK예요. 2강의 연습 서버는 같은 요청에 404 Not Found로 응답했어요. React 14강에서는 res.ok로 요청이 성공했는지 확인했는데, 상태 코드가 200이면 res.ok도 true라서 화면은 상품을 찾은 것으로 처리해요. 함수에서 404로 응답하는 방법은 6강에서 배우니 이번에는 그대로 둬요. 아래 터미널은 2강 슬라이드를 만들 때 연습 서버에서 실행한 결과이고, 두 터미널 모두 헤더는 빼고 상태 줄과 본문만 옮겼어요.")
+o.append(caption(t2_.top + t2_.h + 34, "상태 코드가 200이면 fetch의 res.ok가 true라서 화면은 상품을 찾은 것으로 처리해요. 6강에서 고쳐요", 3, size=28))
+W("path_none", o, "없는 9번을 요청하면 for 문이 상품 네 개를 모두 비교하고도 찾지 못해서 마지막 줄의 return이 실행돼요. 본문에는 9번 상품은 없어요라고 나오지만 -i로 상태 줄을 보면 200 OK예요. 2강의 연습 서버는 같은 요청에 404 Not Found로 응답했어요. React 14강에서는 res.ok로 요청이 성공했는지 확인했는데, 상태 코드가 200이면 res.ok도 true라서 화면은 상품을 찾은 것으로 처리해요. 함수에서 404로 응답하는 방법은 6강에서 배우니 이번에는 그대로 둬요. 두 터미널 모두 헤더는 빼고 상태 줄과 본문만 옮겼어요. 이 강의에 나오는 연습 서버의 결과는 모두 2강 슬라이드를 만들 때 실행한 거예요.")
 
 # =====================================================================================================================
 # Part 3: the type hint
@@ -291,7 +291,7 @@ o.append(ts.box(3, i_s, "<class 'str'>", RED))
 o.append(ts.box(3, ts.find("product_id: 1"), "<class 'str'>", RED))
 o.append(T(ts.end(i_s) + 30, ts.y(i_s), "주소에서 꺼낸 3은 문자열 \"3\"이에요", lt(RED), 3, 26))
 o.append(why("print로 값과 type()을 출력하면, 함수에 어떤 값이 들어왔는지 서버 터미널에 나와요.", 4))
-W("hint_trap", o, "타입 힌트 : int를 빼고, 함수 첫 줄에 product_id의 값과 타입을 출력하는 print를 넣었어요. type()은 파이썬 프로그래밍 1강에서 배웠어요. 3번 필통은 products에 있는데도 3번 상품은 없어요라는 응답이 와요. 1번도 마찬가지예요. 서버 터미널을 보면 product_id의 값은 3이지만 타입은 class str, 문자열이에요. 주소는 전체가 문자열이라서 타입 힌트가 없으면 FastAPI가 꺼낸 값을 문자열 그대로 전달해요. print의 출력은 서버 터미널에만 나오고 curl을 실행한 터미널에는 나오지 않아요. 서버 기록에서 127.0.0.1 뒤의 포트 번호는 요청할 때마다 달라요.")
+W("hint_trap", o, "타입 힌트 : int를 빼고, 함수 첫 줄에 product_id의 값과 타입을 출력하는 print를 넣었어요. type()은 파이썬 프로그래밍 1강에서 배웠어요. products에 3번 필통이 있는데도 3번 상품은 없어요라는 응답이 와요. 1번을 요청해도 마찬가지예요. 서버 터미널을 보면 product_id의 값은 3이지만 타입은 class str, 문자열이에요. 주소는 전체가 문자열이라서 타입 힌트가 없으면 FastAPI가 꺼낸 값을 문자열 그대로 전달해요. print의 출력은 서버 터미널에만 나오고 curl을 실행한 터미널에는 나오지 않아요. 서버 기록에서 127.0.0.1 뒤의 포트 번호는 요청할 때마다 달라요.")
 
 # why "3" != 3
 o = [sec("hint_why")] + head(P3, "문자열 \"3\"과 숫자 3은 == 결과가 False예요")
@@ -309,7 +309,7 @@ o.append(box(2, 85, 270 + 2 * 118 - 11, 1506, 118, RED, 5, 18))
 o.append(T(1620, 270 + 2 * 118 + 48, "숫자와 문자열이라 타입이 달라요", RED, 2, 26, w=240))
 o.append(caption(790, "네 번 모두 False라서 for 문이 끝나고, 마지막 줄의 \"3번 상품은 없어요\"를 보내요", 3, size=28))
 o.append(note(96, 870, 1728, "파이썬 프로그래밍 1강에서 int()로 타입을 바꿨어요. 3 == int(\"3\")처럼 숫자로 바꿔서 비교하면 True가 나와요.", None, 26, fade(3)))
-W("hint_why", o, "for 문 안에서 어떤 비교를 했는지 펼쳐 봤어요. products의 id는 숫자 1, 2, 3, 4이고 product_id는 따옴표가 붙은 문자열 3이에요. 파이썬에서 정수와 문자열을 ==로 비교하면 False라서, 세 번째 줄의 3과 문자열 3도 같지 않아요. 상품 네 개를 모두 비교한 뒤 마지막 줄의 return이 없다는 응답을 보내요. 서버는 오류 없이 200으로 응답하기 때문에 상태 코드만 봐서는 원인을 알 수 없고, 앞 장처럼 타입을 출력해 봐야 해요. 이 장은 비교 과정을 그린 그림이에요.")
+W("hint_why", o, "for 문 안에서 어떤 비교를 했는지 펼쳐 봤어요. products의 id는 숫자 1, 2, 3, 4이고 product_id는 따옴표가 붙은 문자열 3이에요. 파이썬에서 정수와 문자열을 ==로 비교하면 False라서, 세 번째 줄의 3과 문자열 3도 같지 않아요. 그래서 상품 네 개를 모두 비교한 뒤 마지막 줄의 return이 실행되고, 없다는 응답이 와요. 서버는 오류 없이 200으로 응답하기 때문에 상태 코드만 봐서는 원인을 알 수 없고, 앞 장처럼 타입을 출력해 봐야 해요. 이 장은 비교 과정을 그린 그림이에요.")
 
 # with : int
 o, eh, tr, ts = hint_slide("hint_int", "int_print", "product_id: int를 붙이면 정수로 바꿔서 전달해요",
@@ -336,7 +336,7 @@ colors = {(r, 2): HINT for r in (1, 2, 3)}
 o.append(table(96, 200, 1728, cols, [list(r) for r in CR], 26, 104, attrs=STAGGER(1, 110), colors=colors))
 o.append(f'<div{fade(2)} style="position:absolute;left:{96 + 290 + 476 - 26}px;top:192px;width:{500 + 2}px;height:{92 + 5 * 104 + 16}px;box-sizing:border-box;border:4px solid {HINT};border-radius:16px"></div>')
 o.append(caption(856, "파이썬은 타입 힌트를 검사하지 않고 실행하지만, FastAPI는 요청마다 읽어서 변환하고 검사해요", 3, size=28))
-W("hint_cmp", o, "타입 힌트를 적는 방법은 비슷해도 하는 일은 서로 달라요. 1강에서 파이썬 함수에 타입 힌트를 붙였을 때는 다른 타입을 넣어도 그대로 실행됐어요. 힌트는 사람과 VS Code가 참고하는 정보였어요. React 4강의 TypeScript는 실행하기 전에 tsc와 VS Code가 타입을 검사하고, 실행할 때는 타입이 사라져요. FastAPI는 요청이 올 때마다 매개변수의 타입 힌트를 읽고 주소의 값을 그 타입으로 바꿔요. 바꿀 수 없으면 함수를 실행하지 않고 422로 응답해요. print를 넣은 앞 장의 코드에 /products/abc를 보냈을 때도 서버 터미널에는 product_id 줄 없이 422 한 줄만 나왔어요.")
+W("hint_cmp", o, "타입 힌트를 적는 방법은 비슷하지만 하는 일은 서로 달라요. 1강에서 파이썬 함수에 타입 힌트를 붙였을 때는 다른 타입을 넣어도 그대로 실행됐어요. 그때 힌트는 사람과 VS Code가 참고하는 정보였어요. React 4강의 TypeScript는 실행하기 전에 tsc와 VS Code가 타입을 검사하고, 실행할 때는 타입이 사라져요. FastAPI는 요청이 올 때마다 매개변수의 타입 힌트를 읽고 주소의 값을 그 타입으로 바꿔요. 바꿀 수 없으면 함수를 실행하지 않고 422로 응답해요. print를 넣은 앞 장의 코드에 /products/abc를 보냈을 때도 서버 터미널에는 product_id 줄 없이 422 한 줄만 나왔어요.")
 
 # =====================================================================================================================
 # Part 4: reading a 422
@@ -353,7 +353,7 @@ o.append(T(te.end(te.find('"detail"')) + 26, te.y(te.find('"detail"')), "틀린 
 ts = sterm(96, te.top + te.h + 36, 1728, step("hint", "curl -i localhost:8000/products/abc", 0)["server"], 28, "서버 터미널 · uv run fastapi dev", fade(3))
 o.append(ts.html())
 o.append(T(ts.x + 20, ts.top + ts.h + 40, "서버 터미널에도 422가 나와요. read_product 함수는 실행되지 않았어요", RED, 3, 26, lead=False))
-W("e422", o, "product_id를 int로 받는 함수에 숫자가 아닌 abc를 보내 봐요. 상태 줄에 422 Unprocessable Content가 나와요. 요청은 받았지만 안에 든 값을 처리할 수 없다는 뜻이에요. 본문의 detail에는 어떤 값이 왜 틀렸는지 적혀 있어요. 2.5처럼 소수를 보내도 같은 422가 와요. 서버 터미널에도 422가 한 줄 나오지만 read_product 함수는 실행되지 않았어요. 3파트에서 print를 넣은 코드에 같은 요청을 보냈을 때 product_id 줄이 나오지 않은 이유도 같아요.")
+W("e422", o, "product_id를 int로 받는 함수에 숫자가 아닌 abc를 보내면 상태 줄에 422 Unprocessable Content가 나와요. 요청은 받았지만 안에 든 값을 처리할 수 없다는 뜻이에요. 본문의 detail에는 어떤 값이 왜 틀렸는지 적혀 있어요. 2.5처럼 소수를 보내도 같은 422가 와요. 서버 터미널에도 422가 한 줄 나오지만 read_product 함수는 실행되지 않았어요. 3파트에서 print를 넣은 코드에 같은 요청을 보냈을 때 product_id 줄이 나오지 않은 것도 함수가 실행되지 않았기 때문이에요.")
 
 # the detail tags
 o = [sec("detail")] + head(P4, "detail의 네 필드에서 틀린 값 찾기")
@@ -396,4 +396,4 @@ body2 = clean(r2a["out"]).rstrip("\n").split("\n")[-1]
 o.append(f'<div{rise(3)} style="position:absolute;left:96px;top:790px;width:1728px;height:120px;box-sizing:border-box;padding:0 32px;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};display:flex;flex-direction:column;justify-content:center;gap:6px">'
          + p(f"font-size:26px;color:{SUB}", "2강 연습 서버는 오류 내용을 error에, FastAPI는 detail에 담아 보내요")
          + p(f"font-family:{MONO};font-size:26px;color:{INK};white-space:pre", e(body2) + "   " + f'<span style="color:{RED}">{DETAIL_SHORT}</span>') + '</div>')
-W("who422", o, "2강에서 4로 시작하는 상태 코드는 요청을 보낸 쪽에서 고쳐야 한다고 배웠어요. 422도 마찬가지라서 주소의 abc를 숫자로 고쳐 다시 보내면 해결돼요. FastAPI는 주소나 본문에 든 값이 정해 둔 타입과 맞지 않을 때 422를 써요. 오류 본문의 모양도 2강과 달라요. 연습 서버는 error에 한국어 문장 하나를 담았고, FastAPI는 detail에 목록을 담아요. 화면에서 fetch로 받은 오류 내용을 보여 줄 때도 error 대신 detail을 읽어야 해요. 아래 연습 서버의 본문은 2강 슬라이드를 만들 때 ?maxPrice=abc에 실제로 받은 응답이에요.")
+W("who422", o, "2강에서 4로 시작하는 상태 코드는 요청을 보낸 쪽에서 고쳐야 한다고 배웠어요. 422도 마찬가지라서 주소의 abc를 숫자로 고쳐 다시 보내면 해결돼요. FastAPI는 주소나 본문에 든 값이 정해 둔 타입과 맞지 않을 때 422를 써요. 오류 본문의 모양도 2강과 달라요. 연습 서버는 error에 한국어 문장 하나를 담았고, FastAPI는 detail에 목록을 담아요. 화면에서 fetch로 받은 오류 내용을 보여 줄 때도 error 대신 detail을 읽어야 해요. 아래에 적은 연습 서버의 본문은 ?maxPrice=abc를 보냈을 때 받은 응답이에요.")

@@ -6,7 +6,7 @@
 P6 = "6. 주문 보내기"
 MC = res_file("my-shop/src/components/ProductCard.tsx")
 
-o = [sec("order_code")] + H(P6, "주문 버튼은 2강에서 본 fetch POST를 보내요")
+o = [sec("order_code")] + H(P6, "2강의 fetch POST로 주문을 보내는 버튼")
 k0 = MC.index("  async function handleOrder() {")
 k1 = k0 + MC[k0:].index("  }")
 seg = MC[k0:k1 + 1]
@@ -85,7 +85,7 @@ W("order_cmp", o, "React 14강의 상품 조회와 이번 주문 요청은 구�
 # =====================================================================================================================
 P7 = "7. Next.js 서버 컴포넌트"
 
-o = [sec("next_code")] + H(P7, "Next.js의 getProducts는 주소 한 줄만 바꿔요")
+o = [sec("next_code")] + H(P7, "Next.js의 getProducts에서 바꿀 주소 한 줄")
 nm = res_file("next-shop/data/products.ts")
 ed = Ed(96, 196, 1100, nm, "products.ts", 28, path="next-shop/data", lang="TS")
 o.append(ed.html())
@@ -100,7 +100,7 @@ o.append(nbox(1250, 650, 574, 120, "FastAPI", SRV, ":8000 /products", 2, fs=32))
 o.append(small_label(1560, 568, "서버끼리 · 검사 없음", GR, 3, 22))
 o.append(p(f"position:absolute;left:1250px;top:812px;width:574px;font-size:24px;line-height:1.5;color:{SUB};word-break:keep-all", "~/next-shop은 새로 만든 뒤 시작 파일을 덮어써요<br>(README 실습 6). ~/next-cafe는 그대로 둬요"))
 o.append(why("서버 컴포넌트는 Next 서버에서 실행돼서 CORS 검사가 없고, 주소는 http://부터 모두 적어야 해요.", 4))
-W("next_code", o, "next-shop도 새로 만들어요. npx create-next-app@latest next-shop으로 프로젝트를 만들고 시작 파일을 덮어쓰면 Next.js 6강을 마친 상태와 같아져요. 명령은 README의 실습 6에 있어요. 시작 파일의 data/products.ts에서 getProducts는 파이썬 서버의 /api/products.json을 요청해요. 이 주소를 http://localhost:8000/products로 바꾸면 끝이에요. 상품 목록 page와 상세 page가 모두 이 함수를 쓰고, 상품의 id, name, price, soldOut은 그대로라서 Product 타입과 page는 고치지 않아요. getProducts는 서버 컴포넌트에서 호출되니 Next 서버에서 실행돼요. 서버끼리 주고받는 요청이라 CORS 검사도 proxy도 필요 없어요. 다만 서버에는 기준이 되는 화면 주소가 없어서 http://부터 모두 적어야 해요. 줄여 적으면 Next.js 6강에서 본 Failed to parse URL이 나와요. 이 코드는 npx tsc --noEmit을 통과했어요.")
+W("next_code", o, "next-shop도 새로 만들어요. npx create-next-app@latest next-shop으로 프로젝트를 만들고 시작 파일을 덮어쓰면 코드의 구조가 Next.js 6강을 마친 상태와 같아져요. 명령은 README의 실습 6에 있어요. 시작 파일의 data/products.ts에서 getProducts는 파이썬 서버의 /api/products.json을 요청해요. 이 주소를 http://localhost:8000/products로 바꿔요. 상품 목록 page와 상세 page가 모두 이 함수를 쓰고, 상품의 id, name, price, soldOut은 그대로라서 Product 타입과 page는 고치지 않아요. getProducts는 서버 컴포넌트에서 호출되니 Next 서버에서 실행돼요. 서버끼리 주고받는 요청이라 CORS 검사도 proxy도 필요 없어요. 다만 서버에는 기준이 되는 화면 주소가 없어서 http://부터 모두 적어야 해요. 줄여 적으면 Next.js 6강에서 본 Failed to parse URL이 나와요. 이 코드는 npx tsc --noEmit을 통과했어요.")
 
 o = [sec("next_curl")] + H(P7, "CORS 설정이 없는 8강 서버에서도 Next 서버는 상품을 받아요")
 t1 = cterm(96, 196, 1728, "next", 0, 30, "터미널 · curl")
@@ -120,7 +120,7 @@ o.append(tag(t3.xs(0, t3.lines[0][1]) + 30, t3.y(0), "Origin 헤더가 없는 �
 o.append(caption(t3.top + t3.h + 30, "Next 서버는 브라우저가 아니라서 허용 헤더가 없는 응답도 읽어요", 5, SUB, 28))
 W("next_curl", o, "~/next-shop에서 npm run dev를 실행하고 3000번의 /products를 curl로 요청해요. 받은 HTML에서 가위를 찾으면 두 번 나와요. 하나는 화면에 보이는 상품 이름이고, 다른 하나는 브라우저가 이어서 쓸 데이터에 들어 있어요. Next 터미널과 FastAPI 터미널에 각각 GET /products 200이 남아요. 이 장은 CORSMiddleware를 추가하기 전인 8강 서버로 실행했어요. Next 서버의 fetch는 Origin 헤더를 붙이지 않고 허용 헤더도 검사하지 않아서 상품을 그대로 받아요.")
 
-o = [sec("next_table")] + H(P7, "fetch를 실행하는 곳에 따라 CORS 검사가 달라져요")
+o = [sec("next_table")] + H(P7, "서버 컴포넌트와 브라우저 코드의 fetch 비교")
 cols = [("", 360), ("서버 컴포넌트 (Next 서버)", 660), ("브라우저 코드 (Vite 앱, 'use client')", 708)]
 RW = [("실행되는 곳", "Next 서버 (3000)", "브라우저 (화면의 출처)"),
       ("FastAPI에 바로 요청하면", "검사 없음", "CORS 검사. 허용 헤더가 있어야 읽어요"),
@@ -129,7 +129,7 @@ RW = [("실행되는 곳", "Next 서버 (3000)", "브라우저 (화면의 출처
       ("우리 앱에서", "app/products/page.tsx의 getProducts", "ProductCard의 주문 버튼, KioskBoard")]
 o.append(table(96, 200, 1728, cols, [[e(c) for c in r] for r in RW], 26, 100, colors={(1, 1): GR, (1, 2): RED}, attrs=STAGGER(1, 110)))
 o.append(caption(200 + 60 + 5 * 100 + 50, "브라우저에서 실행되는 fetch만 CORS 검사를 받아요", 2, SUB, 28))
-W("next_table", o, "Next.js 5강에서 배운 서버 컴포넌트와 클라이언트 컴포넌트를 CORS 기준으로 비교한 표예요. 서버 컴포넌트의 fetch는 Next 서버에서 실행돼서 검사가 없고, 주소를 http://부터 적어요. use client를 적은 컴포넌트와 Vite 앱의 코드는 브라우저에서 실행돼서 다른 출처에 요청하면 CORS 검사를 받아요. 그래서 처음 보여 줄 상품 목록은 서버 컴포넌트에서 받고, 버튼을 눌러 보내는 주문은 브라우저 코드에서 proxy나 서버가 허용한 주소로 보내요. Next.js 6강의 KioskBoard처럼 Next의 Route Handler인 /api/products를 거치는 방법도 있어요. Route Handler도 proxy처럼 요청을 대신 전달하는데, 여기서는 이런 방법이 있다는 것만 알아 두세요.")
+W("next_table", o, "Next.js 5강에서 배운 서버 컴포넌트와 클라이언트 컴포넌트를 CORS 기준으로 비교한 표예요. 서버 컴포넌트의 fetch는 Next 서버에서 실행돼서 검사가 없고, 주소를 http://부터 적어요. use client를 적은 컴포넌트와 Vite 앱의 코드는 브라우저에서 실행돼서 다른 출처에 요청하면 CORS 검사를 받아요. 그래서 처음 보여 줄 상품 목록은 서버 컴포넌트에서 받고, 버튼을 눌러 보내는 주문은 브라우저 코드에서 proxy나 서버가 허용한 주소로 보내요. Next.js 6강의 KioskBoard처럼 Next의 Route Handler인 /api/products를 거치는 방법도 있어요. Route Handler도 proxy처럼 요청을 대신 전달하는데, 여기서는 직접 만들지 않아요.")
 
 # =====================================================================================================================
 # Part 8: errors
@@ -170,7 +170,7 @@ o.append(outline(3, t2.x + 14, t2.ly(iv) + 2, 600, t2.fs * t2.lh, lt(RED), 3, 8,
 o.append(tag(t2.x + 640, t2.y(iv), "허용 헤더 없음", lt(RED), 3, 24))
 W("e_origin", o, "CORSMiddleware는 Origin 헤더와 allow_origins의 값을 문자 그대로 비교해요. 위쪽은 allow_origins 끝에 슬래시를 붙인 서버예요. 브라우저가 보내는 Origin에는 끝 슬래시가 없어서 서로 다른 값이 돼요. 서버는 오류 없이 200을 보내지만 허용 헤더가 없으니 브라우저가 막아요. 아래쪽은 끝 코드 서버에 127.0.0.1:5173 출처로 요청한 결과예요. 가리키는 컴퓨터는 같아도 적힌 문자가 달라서 다른 출처예요. 화면은 npm run dev가 알려 준 http://localhost:5173으로 여세요. 두 응답의 본문과 date, server 헤더는 생략했어요.")
 
-o = [sec("e_off")] + H(P8, "FastAPI가 꺼져 있으면 연결 거절 오류가 나와요")
+o = [sec("e_off")] + H(P8, "FastAPI가 꺼져 있을 때 나오는 연결 거절 오류")
 tl = cterm(96, 196, 850, "e_off", 0, 28, "터미널 · curl · Vite proxy", keep=lambda r: short(no_date(r)), min_fs=18)
 o.append(tl.html())
 o.append(tl.box(1, 1, "502 Bad Gateway", RED))
@@ -218,7 +218,7 @@ o.append(tc.html())
 ia = tc.find("access-control-allow-origin")
 o.append(tc.box(3, ia, tc.lines[ia][1], HDR))
 o.append(caption(tc.top + tc.h + 30, "서버가 시작되기 전에만 추가하면 돼요. 찾기 쉽게 app = FastAPI() 바로 아래에 둬요", 4, SUB, 28))
-W("e_bottom", o, "add_middleware를 경로 함수보다 아래에 두면 위의 경로에는 적용되지 않을까요? 파일 맨 끝으로 옮긴 서버에 요청해 보면 허용 헤더가 그대로 붙어요. uv run fastapi dev는 main.py를 끝까지 읽은 다음 서버를 시작하고, 그 전에 추가한 미들웨어는 모든 경로에 적용돼요. 끝 코드에서는 앱에 무엇을 추가했는지 찾기 쉽도록 app = FastAPI() 바로 아래에 뒀어요. 응답 본문과 date, server 헤더는 생략했어요.")
+W("e_bottom", o, "add_middleware를 파일 맨 끝으로 옮긴 서버에 요청해도 허용 헤더가 그대로 붙어요. 위에 있는 경로 함수에도 적용된다는 뜻이에요. uv run fastapi dev는 main.py를 끝까지 읽은 다음 서버를 시작하고, 그 전에 추가한 미들웨어는 모든 경로에 적용돼요. 끝 코드에서는 앱에 무엇을 추가했는지 찾기 쉽도록 app = FastAPI() 바로 아래에 뒀어요. 응답 본문과 date, server 헤더는 생략했어요.")
 
 # =====================================================================================================================
 # Part 9: real situations
@@ -281,7 +281,7 @@ o.append(cursor(2, bx + bww / 2, by + bh / 2))
 ex, ey, ew, eh = bw.rect("err1", 4)
 o.append(box(3, ex, ey, ew, eh, RED, 4, 10))
 o.append(cursor_off(3))
-W("x_stale", o, "고객이 상품 목록을 열어 둔 사이 볼펜 재고가 떨어져서, 관리자가 soldOut을 다시 true로 바꿨어요. 고객의 화면은 아까 받은 상품 정보를 보여 주니까 볼펜에 주문 버튼이 남아 있어요. 버튼을 누르면 FastAPI가 데이터베이스를 다시 조회하고 400과 \"볼펜 상품은 품절이에요\"를 보내요. 6파트에서 만든 대로 이 문구가 카드 아래에 나오고, 주문은 그대로 두 건이에요. 화면의 품절 표시는 상품을 받은 시점의 값이라서, 버튼을 숨겼더라도 서버에서 한 번 더 확인해야 해요. 새로고침하면 볼펜이 품절로 바뀌어요.")
+W("x_stale", o, "고객이 상품 목록을 열어 둔 사이 볼펜 재고가 떨어져서, 관리자가 soldOut을 다시 true로 바꿨어요. 고객의 화면은 아까 받은 상품 정보를 보여 주니까 볼펜에 주문 버튼이 남아 있어요. 버튼을 누르면 FastAPI가 데이터베이스를 다시 조회하고 400과 \"볼펜 상품은 품절이에요\"를 보내요. 6파트에서 만든 대로 이 문구가 카드 아래에 나오고, 주문은 그대로 두 건이에요. 화면의 품절 표시는 상품을 받았을 때의 값이라서, 서버가 주문을 저장하기 전에 다시 확인해야 해요. 새로고침하면 볼펜이 품절로 바뀌어요.")
 
 # =====================================================================================================================
 # wrap-up
@@ -331,7 +331,7 @@ for k, (nm, rng, items, c) in enumerate(STG):
         o.append(arrow(x + bx_w + 8, 470, x + bx_w + gap - 8, 470, SUB, 1, 4, 14))
 o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:780px;width:1728px;height:150px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:28px;padding:0 36px">'
          + p(f"font-size:28px;font-weight:700;color:{RC};white-space:nowrap", "다음에 배울 것")
-         + p(f"font-size:27px;line-height:1.45;color:{INK};word-break:keep-all", "10강에서는 응답이 없어 다시 보낸 주문이 두 건으로 저장되지 않게 막아요. 11강부터 shop-api로 돌아오고, 13강에서 로그인을 추가해요.") + '</div>')
+         + p(f"font-size:27px;line-height:1.45;color:{INK};word-break:keep-all", "10강에서는 응답이 없어서 다시 보낸 주문도 한 건만 저장되게 만들어요. 11강부터 shop-api로 돌아오고, 13강에서 로그인을 추가해요.") + '</div>')
 W("map", o, "1강에서는 파이썬으로 주문을 파일에 저장했고, 2강에서는 클라이언트와 서버가 주고받는 HTTP를 curl로 확인했어요. 3강부터 7강까지 FastAPI로 경로와 쿼리, POST와 BaseModel, 상태 코드와 HTTPException, 상품 CRUD를 차례로 만들었어요. 8강에서는 PostgreSQL에 저장해서 서버를 다시 시작해도 주문이 남게 했고, 9강에서는 이 API를 React와 Next.js 화면에 연결했어요. 10강은 새 폴더에서 진행하고, 주문을 다시 보내도 한 건만 저장되게 해요. 11강부터 shop-api로 돌아와 파일을 나누고 비밀번호를 .env로 옮겨요. 12강에서 테스트를, 13강에서 로그인을 추가해요. 쿠키와 credentials, 배포는 이 강의에서 다루지 않았어요.")
 
 # ---------- order and toc ----------
@@ -360,7 +360,7 @@ for i, (ic, c, h, a_, b_) in enumerate(PARTS):
     t.append(f'<div{rise(1)}{DELAY(i * 60)} style="position:absolute;left:{x}px;top:{y}px;width:844px;height:112px;display:flex;flex-direction:row;align-items:center;gap:24px;border-bottom:2px solid {LINE}">'
              f'<p style="width:56px;font-size:56px;font-weight:900;color:{c}">{i + 1}</p><x-icon name="{ic}" style="width:44px;height:44px;color:{c}"></x-icon>'
              f'<p style="flex:1;font-size:34px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:26px;color:{GRAY}">{rng}</p></div>')
-t.append(f'<p style="position:absolute;left:980px;top:{210 + 4 * 132 + 30}px;width:844px;font-size:28px;line-height:1.5;color:{SUB}">{page["trouble"]}–{page["map"]}쪽은 오류 표, 상황별 코드, 과목 지도예요.</p>')
+t.append(f'<p style="position:absolute;left:980px;top:{210 + 4 * 132 + 30}px;width:844px;font-size:28px;line-height:1.5;color:{SUB}">{page["trouble"]}–{page["map"]}쪽은 오류 메시지 표, 상황별 코드, 1~9강 정리예요.</p>')
 # 준비: the two front-end projects are made anew (the React and Next.js lessons' my-cafe and next-cafe stay as they are)
 t.append(f'<div style="position:absolute;left:96px;top:868px;width:1728px;height:146px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};padding:16px 30px">'
          + p(f"font-size:24px;line-height:36px;font-weight:700;color:{INK}", "준비: ~/my-cafe와 ~/next-cafe는 그대로 두고, 새 폴더를 만들어 시작 파일을 덮어써요 (전체 명령은 README 실습 1, 6)")
@@ -368,7 +368,7 @@ t.append(f'<div style="position:absolute;left:96px;top:868px;width:1728px;height
              "npm create vite@latest my-shop -- --template react-ts --no-interactive  →  cp -R shop-start/my-shop/. my-shop/",
              "npx create-next-app@latest next-shop  →  cp -R shop-start/next-shop/. next-shop/")) + "</div>")
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("1파트에서 CORS로 막히는 화면을 만들고, 2파트에서 출처와 허용 헤더로 원인을 찾아요. 3파트와 4파트에서 Vite proxy와 CORSMiddleware로 각각 해결하고, 5파트에서 두 방법을 비교해요. 6파트에서는 주문 버튼을 추가하고, 7파트에서는 Next.js 서버 컴포넌트를 연결해요. 8파트와 9파트는 자주 나는 오류와 상품이 바뀌었을 때의 화면이에요. 시작하기 전에 폴더 두 개를 준비해요. React와 Next.js 강의에서 만든 my-cafe와 next-cafe는 고치지 않아요. my-shop과 next-shop을 새로 만들고, 이 강의의 시작 파일을 받아 덮어써요. my-shop을 만든 뒤에는 npm install과 npm install tailwindcss @tailwindcss/vite도 실행해야 해요. my-cafe의 npm run dev가 켜져 있으면 종료하세요. 5173번을 이미 쓰고 있으면 Vite가 다른 포트를 골라서 화면의 출처가 달라져요.") + "</aside>\n</section>\n")
+    f.write("\n".join(t) + "\n<aside>" + e("1파트에서 CORS로 막히는 화면을 만들고, 2파트에서 출처와 허용 헤더로 원인을 찾아요. 3파트와 4파트에서 Vite proxy와 CORSMiddleware로 각각 해결하고, 5파트에서 두 방법을 비교해요. 6파트에서는 주문 버튼을 추가하고, 7파트에서는 Next.js 서버 컴포넌트를 연결해요. 8파트에서는 자주 나는 오류를, 9파트에서는 상품이 바뀌었을 때의 화면을 확인해요. 시작하기 전에 폴더 두 개를 준비해요. React와 Next.js 강의에서 만든 my-cafe와 next-cafe는 고치지 않아요. my-shop과 next-shop을 새로 만들고, 이 강의의 시작 파일을 받아 덮어써요. my-shop을 만든 뒤에는 npm install과 npm install tailwindcss @tailwindcss/vite도 실행해야 해요. my-cafe의 npm run dev가 켜져 있으면 종료하세요. 그대로 두면 Vite가 5173번 대신 다른 포트를 골라서 화면의 출처가 달라져요.") + "</aside>\n</section>\n")
 deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-21T06:00:00Z"}, "lists": "js", "title": "React와 Next.js에 붙이기", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

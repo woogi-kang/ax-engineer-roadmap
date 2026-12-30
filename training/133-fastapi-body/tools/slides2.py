@@ -43,7 +43,7 @@ i_ = t2.find('"json_invalid"')
 o.append(t2.box(3, i_, '"json_invalid"', RED))
 o.append(note(96, t2.top + t2.h + 12, 1728, "json_invalid: JSON 문법이 틀려서 필드 검사는 시작하지 못했어요", RED, 26, fade(3)))
 o.append(caption(t2.top + t2.h + 90, "앞에서 본 missing, less_than_equal과 함께 자주 만나는 type이에요", 4, SUB, 28))
-W("e_types", o, "위쪽 요청은 qty에 두 개라는 글자를 보냈어요. type은 int_parsing이고 loc는 body와 qty예요. 보낸 글자는 input에 그대로 들어 있어요. qty를 숫자로 고쳐서 보내면 돼요. 아래쪽 요청은 본문에 작은따옴표를 썼어요. 2강 연습 서버에서는 400을 받았던 요청이에요. FastAPI의 type은 json_invalid예요. JSON을 읽는 단계에서 막혀서 필드는 검사하지 않았어요. ctx의 error는 이름을 큰따옴표로 감싸야 한다는 뜻이고, 1강에서 json.loads가 낸 JSONDecodeError의 문구와 같아요. loc의 1은 문제가 된 글자의 위치예요. 0부터 세니 여는 중괄호 바로 다음의 작은따옴표를 가리켜요.")
+W("e_types", o, "위쪽 요청은 qty에 \"두 개\"라는 글자를 보냈어요. type은 int_parsing이고 loc는 body와 qty예요. 보낸 글자는 input에 그대로 들어 있어요. qty를 숫자로 고쳐서 보내면 돼요. 아래쪽 요청은 본문에 작은따옴표를 썼어요. 2강 연습 서버에서는 400을 받았던 요청이에요. FastAPI의 type은 json_invalid예요. JSON을 읽는 단계에서 막혀서 필드는 검사하지 않았어요. ctx의 error는 이름을 큰따옴표로 감싸야 한다는 뜻이고, 1강에서 json.loads가 낸 JSONDecodeError의 문구와 같아요. loc의 1은 문제가 된 글자의 위치예요. 0부터 세니 여는 중괄호 바로 다음의 작은따옴표를 가리켜요.")
 
 o = [sec("e_ctype")] + head(P4, "Content-Type이 없으면 FastAPI는 422로 응답해요")
 t1 = cterm(96, 196, 1728, "e422", 3, 25, "터미널 · 우리 서버 (FastAPI)", keep=drop_headers, lh=1.6)
@@ -57,7 +57,7 @@ t2 = raw_term(96, t1.top + t1.h + 40, 1728, f["cmd"], f["out"], 25, "터미널 �
 o.append(t2.html())
 o.append(t2.box(3, t2.find("415"), "415 Unsupported Media Type", RED))
 o.append(caption(t2.top + t2.h + 40, "상태 코드는 달라도 원인은 같아요. -H \"Content-Type: application/json\"을 추가해요", 4, size=30))
-W("e_ctype", o, "curl에서 -H를 빼고 -d만 적으면 Content-Type이 JSON으로 설정되지 않아요. 2강 연습 서버는 이 요청에 415 Unsupported Media Type으로 응답했는데 FastAPI는 422로 응답해요. Content-Type이 JSON이 아니면 FastAPI는 본문을 JSON으로 읽지 않고 문자열 그대로 모델에 넘겨요. 문자열에서는 필드를 꺼낼 수 없어서 type이 model_attributes_type이 되고, input에는 보낸 문자열 전체가 들어가요. 헤더를 추가하거나 2강에서 배운 --json으로 보내면 돼요. 아래 화면은 2강에서 연습 서버를 실행해 얻은 실제 출력이에요.")
+W("e_ctype", o, "curl에서 -H를 빼고 -d만 적으면 Content-Type이 JSON으로 설정되지 않아요. 2강 연습 서버는 이 요청에 415 Unsupported Media Type으로 응답했는데 FastAPI는 422로 응답해요. Content-Type이 JSON이 아니면 FastAPI는 본문을 JSON으로 읽지 않고 문자열 그대로 모델에 넘겨요. 문자열에서는 필드를 꺼낼 수 없어서 type이 model_attributes_type이 되고, input에는 보낸 문자열 전체가 들어가요. 헤더를 추가하거나 2강에서 배운 --json으로 보내면 돼요. 아래 화면은 2강에서 연습 서버를 실행해 얻은 출력이에요.")
 
 o = [sec("conv")] + head(P4, "문자열 \"2\"는 정수 2로 바꿔서 저장해요")
 tm = multi(96, 196, 1728, [("e422", 4), ("e422", 5)], 26, "터미널 · 우리 서버 (FastAPI)", lh=1.7)
@@ -71,7 +71,7 @@ t2 = raw_term(96, tm.top + tm.h + 40, 1728, f["cmd"], f["out"], 25, "터미널 �
 o.append(t2.html())
 o.append(t2.box(3, t2.find("400"), "400 Bad Request", RED))
 o.append(caption(t2.top + t2.h + 40, "Pydantic은 정수로 바꿀 수 있는 문자열은 바꿔서 받고, \"두 개\"처럼 못 바꾸면 422로 막아요", 4, size=30))
-W("conv", o, "qty를 따옴표로 감싸 문자열 2로 보내요. 우리 서버는 200으로 받고, 목록을 조회하면 qty가 따옴표 없는 정수 2로 저장돼 있어요. Pydantic은 값을 검사하면서 필드의 타입으로 바꿀 수 있는 값은 바꿔요. 두 개처럼 정수로 바꿀 수 없는 문자열만 int_parsing으로 막아요. 그래서 함수 안에서 order.qty는 늘 정수예요. 2강 연습 서버는 같은 요청을 400으로 막았어요. 아래 화면은 2강의 실제 출력이고 헤더 줄은 생략했어요.")
+W("conv", o, "qty를 따옴표로 감싸 문자열 2로 보내요. 우리 서버는 200으로 받고, 목록을 조회하면 qty가 따옴표 없는 정수 2로 저장돼 있어요. Pydantic은 값을 검사하면서 필드의 타입으로 바꿀 수 있는 값은 바꿔요. \"두 개\"처럼 정수로 바꿀 수 없는 문자열만 int_parsing으로 막아요. 그래서 함수 안에서 order.qty는 늘 정수예요. 2강 연습 서버는 같은 요청을 400으로 막았어요. 아래 화면에서 헤더 줄은 생략했어요.")
 
 # =====================================================================================================================
 # Part 5: /docs
@@ -164,7 +164,7 @@ o.append(f'<div{rise(4)} style="position:absolute;left:1200px;top:{tm.top + tm.h
          + p(f"margin-top:10px;font-size:24px;color:{INK}", "6강에서 상태 코드를 201로 바꿔요") + '</div>')
 ts = sterm(96, ef.top + ef.h + 30, 1060, NR["post"]["server"], 20, "서버 터미널", fade(5))
 o.append(ts.html())
-W("fetch", o, "2강에서 연습 서버에 주문을 보낸 fetch 코드를 고치지 않고 우리 서버에 보내요. method, headers, body는 curl의 -X, -H, -d와 같은 역할을 해요. 응답으로 200 OK와 주문이 와요. 2강 연습 서버와 다른 점은 두 가지예요. 상태 코드가 201 대신 200이고, Location 헤더가 없어서 res.headers.get이 null을 반환해요. 연습 서버는 새 주문의 주소를 Location으로 알려 줬어요. 상태 코드는 6강에서 201로 바꾸고, React와 Next.js 화면에서 이 코드로 주문을 보내는 것은 9강에서 해요." + NODEN)
+W("fetch", o, "2강에서 연습 서버에 주문을 보낸 fetch 코드를 고치지 않고 우리 서버에 보내요. method, headers, body는 curl의 -X, -H, -d와 같은 역할을 해요. 응답으로 200 OK와 주문이 와요. 2강 연습 서버는 201과 함께 새 주문의 주소를 Location 헤더로 보냈어요. 우리 서버의 상태 코드는 200이고, Location 헤더가 없어서 res.headers.get이 null을 반환해요. 상태 코드는 6강에서 201로 바꾸고, React와 Next.js 화면에서 이 코드로 주문을 보내는 것은 9강에서 해요." + NODEN)
 
 o = [sec("fetch422")] + head(P6, "fetch로 받은 422는 res.ok로 확인해요")
 cl = NR["bad"]["code"].rstrip("\n").split("\n")
@@ -210,7 +210,7 @@ o.append(e3.html())
 mo = RES["manual"]["out"].split("\n")
 tm = Term(1120, e3.top + e3.h + 30, 704, [("cmd", "uv run python check_manual.py")] + [("out", l) for l in mo], 21, "터미널 · 직접 작성한 검사 (참고)", fade(3))
 o.append(tm.html())
-o.append(note(1120, tm.top + tm.h + 22, 704, "OrderIn도 여섯 본문의 통과와 실패가 똑같아요. 실패하면 type과 loc까지 알려 줘요.", INK, 25, fade(4)))
+o.append(note(1120, tm.top + tm.h + 22, 704, "OrderIn에 넣어도 여섯 본문의 통과와 실패가 같고, 실패하면 type과 loc도 나와요.", INK, 25, fade(4)))
 W("cmp_manual", o, "모델 없이 1강에서 배운 문법만으로 같은 검사를 작성한 코드예요. json.loads로 본문을 읽고, 필드가 있는지, 정수인지, 1부터 10까지인지 if로 하나씩 확인해요. 함수만 " + str(NMAN) + "줄이에요. 오른쪽 터미널은 이 함수에 본문 여섯 개를 넣은 결과이고, 통과와 실패가 OrderIn을 썼을 때와 같아요. 직접 작성하면 필드가 늘 때마다 if도 늘고, 처음 걸린 오류 하나만 알려 줘요. 모델은 필드마다 한 줄이면 되고 막힌 필드를 모두 detail에 담아 줘요. 비교하려고 만든 코드라 따라 입력하지 않아도 돼요.")
 
 # =====================================================================================================================
@@ -256,7 +256,7 @@ ts = sterm(996, 196, 828, slines, 20, "서버 터미널 · uv run fastapi dev", 
 o.append(ts.html())
 o.append(ts.box(2, ts.find("WatchFiles"), ts.lines[ts.find("WatchFiles")][1], OR))
 o.append(caption(max(ts.top + ts.h, tc.top + tc.h) + 40, "orders는 메모리에만 있어서 서버가 다시 시작하면 빈 리스트가 돼요. 8강에서 PostgreSQL에 저장해요", 4, size=28))
-W("e_reload", o, "주문을 하나 넣고 목록을 조회하면 그 주문이 들어 있어요. 이 상태에서 main.py를 저장해 봐요. 코드를 고치지 않고 저장만 해도 서버 터미널에 WatchFiles detected changes in 'main.py'. Reloading이 나오고 서버가 다시 시작해요. fastapi dev는 파일이 저장될 때마다 서버를 다시 시작하기 때문이에요. 다시 조회하면 빈 리스트예요. 서버가 시작하면서 orders = []를 다시 실행했어요. Ctrl+C로 종료하고 다시 실행해도 마찬가지예요. 실습하면서 코드를 고치면 주문이 사라지니 필요할 때 다시 넣으세요. 8강에서 PostgreSQL에 저장하면 서버를 다시 시작해도 남아요. 이 화면은 스크립트로 같은 내용의 파일을 다시 저장해서 얻었어요.")
+W("e_reload", o, "주문을 하나 넣고 목록을 조회하면 그 주문이 들어 있어요. 이 상태에서 main.py를 저장해 봐요. 코드를 고치지 않고 저장만 해도 서버 터미널에 WatchFiles detected changes로 시작하는 줄이 나오고 서버가 다시 시작해요. fastapi dev는 파일이 저장될 때마다 서버를 다시 시작하기 때문이에요. 다시 조회하면 빈 리스트예요. 서버가 시작하면서 orders = []를 다시 실행했어요. Ctrl+C로 종료하고 다시 실행해도 마찬가지예요. 실습하면서 코드를 고치면 주문이 사라지니 필요할 때 다시 넣으세요. 8강에서 PostgreSQL에 저장하면 서버를 다시 시작해도 남아요. 이 화면은 스크립트로 같은 내용의 파일을 다시 저장해서 얻었어요.")
 
 o = [sec("e_holes")] + head(P7, "없는 99번 상품과 품절인 볼펜도 주문돼요")
 tm = multi(96, 196, 1728, [("holes", 0), ("holes", 1), ("holes", 2)], 26, "터미널 · 주문 보내기", lh=1.7)
@@ -268,7 +268,7 @@ o.append(t2.html())
 o.append(t2.mark(3, 1, t2.lines[1][1], RED, 0, 0.25))
 o.append(t2.box(4, 3, '"soldOut":true', RED))
 o.append(caption(t2.top + t2.h + 40, "OrderIn은 필드, 타입, 범위만 검사해요. 상품이 있는지와 품절인지는 6강에서 products를 조회해 확인해요", 5, size=28))
-W("e_holes", o, "productId 99와 2는 모두 정수라서 모델의 검사를 통과하고 주문 목록에 저장돼요. 하지만 4강에서 만든 상품 조회로 확인하면 99번은 없는 상품이고, 2번 볼펜은 soldOut이 true예요. OrderIn에는 상품 목록에 관한 규칙이 없어서 이런 주문을 막지 못해요. 상품이 있는지, 품절인지는 함수 안에서 products를 조회해서 확인해야 해요. 이런 주문을 상태 코드와 함께 거절하는 방법은 6강에서 배워요.")
+W("e_holes", o, "productId 99와 2는 모두 정수라서 모델의 검사를 통과하고 주문 목록에 저장돼요. 하지만 4강에서 만든 상품 조회로 확인하면 99번은 없는 상품이고, 2번 볼펜은 soldOut이 true예요. OrderIn에는 상품 목록에 관한 규칙이 없어서 이런 주문을 막지 못해요. 상품이 있는지, 품절인지는 함수 안에서 products를 조회해서 확인해야 해요. 확인한 뒤 알맞은 상태 코드로 거절하는 방법은 6강에서 배워요.")
 
 o = [sec("e_200")] + head(P7, "새 주문을 만들어도 상태 코드는 200이에요")
 t1 = cterm(96, 196, 840, "a", 0, 24, "터미널 · 우리 서버 (FastAPI)", lh=1.85)
@@ -280,7 +280,7 @@ o.append(t2.html())
 o.append(t2.box(2, t2.find("201 Created"), "201 Created", RESP))
 o.append(t2.box(2, t2.find("Location"), "Location: /orders/1", RESP))
 o.append(caption(max(t1.top + t1.h, t2.top + t2.h) + 40, "상태 코드를 따로 정하지 않으면 FastAPI는 성공한 요청에 200으로 응답해요. 6강에서 201로 바꿔요", 3, size=28))
-W("e_200", o, "2강에서는 POST로 새 데이터를 만들면 201 Created와 Location 헤더로 응답한다고 배웠어요. 오른쪽 연습 서버의 응답이 그래요. 우리 서버는 200 OK로 응답하고 Location 헤더도 없어요. FastAPI에서는 상태 코드를 따로 정하지 않으면 성공 응답이 200이에요. 주문은 저장됐지만, 200만 보고는 새 주문이 만들어졌는지 단순한 조회였는지 알 수 없어요. 6강에서 상태 코드를 201로 정하고, 응답의 필드를 모델로 정하고, 없는 상품과 품절 상품을 거절해요. 오른쪽 화면은 2강에서 얻은 실제 출력이에요.")
+W("e_200", o, "2강에서는 POST로 새 데이터를 만들면 201 Created와 Location 헤더로 응답한다고 배웠어요. 오른쪽 2강 연습 서버는 그렇게 응답했는데, 우리 서버는 200 OK로 응답하고 Location 헤더도 없어요. FastAPI에서는 상태 코드를 따로 정하지 않으면 성공 응답이 200이에요. 주문은 저장됐지만, 200만 보고는 새 주문이 만들어졌는지 단순한 조회였는지 알 수 없어요. 6강에서 상태 코드를 201로 정하고, 응답의 필드를 모델로 정하고, 없는 상품과 품절 상품을 거절해요.")
 
 # =====================================================================================================================
 # Part 8: real situations
@@ -321,7 +321,7 @@ o.append(tm.lsp(2, tm.find('[{"id":1'), len(tm.lines) - tm.find('[{"id":1'), SRV
 o.append(lspot_off(3))
 ts = sterm(96, tm.top + tm.h + 26, 1728, sum((slog("x_many", k) for k in range(4)), []), 22, "서버 터미널 · uv run fastapi dev", fade(3))
 o.append(ts.html())
-W("x_many", o, "주문이 연달아 들어오는 상황이에요. 2강에서 배운 --json을 쓰면 -X POST, Content-Type과 Accept 헤더, -d를 옵션 하나로 줄여요. 스프링노트 2개, 수량을 뺀 필통, 가위 3개를 차례로 주문해요. id는 1, 2, 3으로 늘고 필통의 수량은 기본값인 1이에요. GET /orders에서 세 주문을 모두 확인해요. 서버 터미널에는 POST 세 줄과 GET 한 줄이 남아요.")
+W("x_many", o, "주문이 연달아 들어오는 상황이라 명령이 짧은 --json을 써요. 2강에서 배운 이 옵션 하나가 -X POST, Content-Type과 Accept 헤더, -d를 대신해요. 스프링노트 2개, 수량을 뺀 필통, 가위 3개를 차례로 주문해요. id는 1, 2, 3으로 늘고 필통의 수량은 기본값인 1이에요. GET /orders에서 세 주문을 모두 확인해요. 서버 터미널에는 POST 세 줄과 GET 한 줄이 남아요.")
 
 # =====================================================================================================================
 # wrap
@@ -389,7 +389,7 @@ for i, (ic, c, h, a_, b_) in enumerate(PARTS):
              f'<p style="flex:1;font-size:34px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:26px;color:{GRAY}">{rng}</p></div>')
 t.append(f'<p style="position:absolute;left:96px;top:{210 + 4 * 150 + 40}px;width:1728px;font-size:28px;line-height:1.5;color:{SUB}">{page.get("trouble", 0)}–{page.get("recap", 0)}쪽에 오류 메시지 표와 정리가 있어요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f_:
-    f_.write("\n".join(t) + "\n<aside>" + e("1파트에서는 2강의 주문 요청이 우리 서버에서 404로 막히는 것을 보고, 쿼리로 받는 방법과 본문으로 받는 방법을 비교해요. 2파트에서 BaseModel과 @app.post로 주문을 받는 코드를 완성하고, 3파트에서 수량의 기본값과 범위를 정해요. 4파트에서는 422 응답을 읽어요. 5파트에서 /docs에 나온 본문과 스키마를 확인하고, 6파트에서 fetch로 주문을 보내고 4강, 1강에서 쓴 방법과 비교해요. 7파트에는 자주 하는 실수와 모델이 막지 못하는 주문이 있고, 8파트에서는 주문 과정을 처음부터 끝까지 따라가요. 출력을 얻은 환경은 3쪽과 24쪽 노트에 적었어요.") + "</aside>\n</section>\n")
+    f_.write("\n".join(t) + "\n<aside>" + e("1파트에서는 2강의 주문 요청이 우리 서버에서 404로 막히는 것을 보고, 쿼리로 받는 방법과 본문으로 받는 방법을 비교해요. 2파트에서 BaseModel과 @app.post로 주문을 받는 코드를 완성하고, 3파트에서 수량의 기본값과 범위를 정해요. 4파트에서는 422 응답을 읽어요. 5파트에서 /docs에 나온 본문과 스키마를 확인하고, 6파트에서 fetch로 주문을 보내고 4강과 1강에서 쓴 방법과 비교해요. 7파트에는 자주 하는 실수와 모델이 막지 못하는 주문이 있고, 8파트에서는 주문 과정을 처음부터 끝까지 따라가요. 출력을 얻은 환경은 3쪽과 24쪽 노트에 적었어요.") + "</aside>\n</section>\n")
 deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-21T06:00:00Z"}, "lists": "js", "title": "POST와 Pydantic으로 주문 받기", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

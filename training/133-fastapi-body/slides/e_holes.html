@@ -8,5 +8,5 @@
 <div data-build-in="fade order 3" style="position:absolute;left:116px;top:692px;width:456px;height:38px;border-radius:6px;background:rgba(163,49,49,0.25);mix-blend-mode:screen"></div>
 <svg data-build-in="draw order 4" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#FF8A80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="649.4399999999999" y="779.6" width="222.4" height="40.199999999999996" rx="8"/></g></svg>
 <p data-build-in="rise order 5" style="position:absolute;left:96px;top:879px;width:1728px;font-size:28px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">OrderIn은 필드, 타입, 범위만 검사해요. 상품이 있는지와 품절인지는 6강에서 products를 조회해 확인해요</p>
-<aside>productId 99와 2는 모두 정수라서 모델의 검사를 통과하고 주문 목록에 저장돼요. 하지만 4강에서 만든 상품 조회로 확인하면 99번은 없는 상품이고, 2번 볼펜은 soldOut이 true예요. OrderIn에는 상품 목록에 관한 규칙이 없어서 이런 주문을 막지 못해요. 상품이 있는지, 품절인지는 함수 안에서 products를 조회해서 확인해야 해요. 이런 주문을 상태 코드와 함께 거절하는 방법은 6강에서 배워요.</aside>
+<aside>productId 99와 2는 모두 정수라서 모델의 검사를 통과하고 주문 목록에 저장돼요. 하지만 4강에서 만든 상품 조회로 확인하면 99번은 없는 상품이고, 2번 볼펜은 soldOut이 true예요. OrderIn에는 상품 목록에 관한 규칙이 없어서 이런 주문을 막지 못해요. 상품이 있는지, 품절인지는 함수 안에서 products를 조회해서 확인해야 해요. 확인한 뒤 알맞은 상태 코드로 거절하는 방법은 6강에서 배워요.</aside>
 </section>

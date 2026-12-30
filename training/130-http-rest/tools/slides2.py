@@ -35,7 +35,7 @@ o.append(t2.html())
 o.append(t2.under(2, 0, '-H "Content-Type: application/json"', HDR))
 o.append(t2.box(3, 1, "201 Created", RESP))
 o.append(why("본문은 바이트로 전송돼서, 어떤 형식인지 헤더에 적어야 서버가 맞게 읽어요.", 4))
-W("ctype", o, "두 명령은 -H 옵션만 달라요. 위처럼 -H를 빼고 보내면 415 Unsupported Media Type이 와요. 서버가 처리하지 않는 형식이라는 뜻이에요. -d만 적으면 curl은 본문을 form 형식이라고 표시해서 보내요. 연습 서버는 Content-Type이 application/json이 아니면 본문을 해석하지 않고 415로 응답해요. 아래처럼 Content-Type: application/json을 추가하면 201이 오고 주문이 만들어져요. 두 요청의 본문은 똑같아요. 응답에도 Content-Type이 있어서, 요청을 보낸 프로그램이 받은 본문을 어떤 형식으로 읽을지 알 수 있어요.")
+W("ctype", o, "두 명령은 -H 옵션만 달라요. 위처럼 -H를 빼고 보내면, 서버가 처리하지 않는 형식이라는 뜻의 415 Unsupported Media Type이 와요. -d만 적으면 curl은 본문을 form 형식이라고 표시해서 보내요. 연습 서버는 Content-Type이 application/json이 아니면 본문을 해석하지 않고 415로 응답해요. 아래처럼 Content-Type: application/json을 추가하면 201이 오고 주문이 만들어져요. 두 요청의 본문은 똑같아요. 응답에도 Content-Type이 있어서, 요청을 보낸 프로그램이 받은 본문을 어떤 형식으로 읽을지 알 수 있어요.")
 
 # header table
 o = [sec("headers")] + head(P5, "지금까지 나온 요청 헤더와 응답 헤더")
@@ -69,9 +69,9 @@ zc, zo, _ = cmdout("zsh", 0)
 t3 = Term(96, t2.top + t2.h + 28, 1728, [("cmd", zc), ("err", zo)], 22, "터미널 · Mac(zsh) · 따옴표 없이", fade(3))
 o.append(t3.html())
 o.append(t3.box(3, 1, "no matches found", RED))
-o.append(tag(t3.xs(1, zo) + 40, t3.y(1), "zsh가 ?를 파일 이름 패턴으로 읽어요", lt(RED), 3, 24))
+o.append(tag(t3.xs(1, zo) + 40, t3.y(1), "zsh가 ?를 파일을 찾는 기호로 읽어요", lt(RED), 3, 24))
 o.append(why("경로는 그대로 두고 쿼리만 바꾸면, 같은 목록을 여러 조건으로 조회할 수 있어요.", 4))
-W("query", o, "주소 끝에 물음표를 붙이고 이름=값을 적으면 쿼리예요. maxPrice=5000을 붙이면 5000원 이하인 상품 세 개만 와요. 경로는 /products 그대로예요. 조건이 여럿이면 HTML과 CSS 5강의 form 주소처럼 &로 연결해요. maxPrice=abc처럼 숫자가 아닌 값을 보내면 400이 와요. 쿼리 값은 Next.js 3강의 주소 id처럼 항상 문자열로 오고, 연습 서버는 그 문자열이 숫자인지 먼저 확인해요. 400 응답에서 헤더 줄은 생략했어요. 쿼리가 있는 주소는 큰따옴표로 감싸요. Mac의 기본 셸인 zsh는 물음표를 파일 이름 패턴으로 읽어서, 따옴표가 없으면 no matches found를 출력하고 curl을 실행하지 않아요. Windows의 Git Bash에서는 따옴표가 없어도 실행되지만, 큰따옴표로 감싸 두면 어느 셸에서나 쓸 수 있어요.")
+W("query", o, "주소 끝에 물음표를 붙이고 이름=값을 적으면 쿼리예요. maxPrice=5000을 붙이면 5000원 이하인 상품 세 개만 와요. 경로는 /products 그대로예요. 조건이 여럿이면 HTML과 CSS 5강의 form 주소처럼 &로 연결해요. maxPrice=abc처럼 숫자가 아닌 값을 보내면 400이 와요. 쿼리 값은 Next.js 3강의 주소 id처럼 항상 문자열로 오고, 연습 서버는 그 문자열이 숫자인지 먼저 확인해요. 400 응답에서 헤더 줄은 생략했어요. 쿼리가 있는 주소는 큰따옴표로 감싸요. Mac의 기본 셸인 zsh는 물음표를 파일을 찾는 기호로 읽어요. 그래서 따옴표가 없으면 맞는 파일이 없다는 no matches found를 출력하고 curl을 실행하지 않아요. Windows의 Git Bash에서는 따옴표가 없어도 실행되지만, 큰따옴표로 감싸 두면 어느 셸에서나 쓸 수 있어요.")
 
 # --json
 o = [sec("json")] + head(P5, "--json 하나로 -X POST, -H, -d를 대신해요")
@@ -122,7 +122,7 @@ o.append(why("기능마다 주소를 따로 지으면 주소가 기능 수만큼
 W("rest", o, "먼저 보이는 것은 주소에 할 일까지 적은 방식이에요. getProducts, addOrder, updateOrderStatus, deleteOrder처럼 기능마다 주소를 하나씩 정했어요. 이렇게 해도 동작하지만 주소가 기능 수만큼 늘고, 이름 짓는 방식도 사람마다 달라요. 마지막 줄처럼 GET으로 삭제하는 주소가 생기기도 해요. 다음으로 넘기면 REST 방식으로 바뀌어요. 주소에는 대상을 명사로 적고, 할 일은 3파트에서 배운 메서드로 구분해요. 주문 목록은 /orders, 주문 한 건은 /orders/1이고, 조건은 쿼리로 붙여요. REST는 Representational State Transfer의 약자예요. 많은 웹 API가 이 방식을 따라서, 처음 보는 API도 메서드와 주소를 보고 하는 일을 짐작할 수 있어요.")
 
 # the API sheet
-o = [sec("api")] + head(P6, "연습 서버의 API를 표로 정리했어요")
+o = [sec("api")] + head(P6, "연습 서버의 API 명세")
 cols = [("메서드", 200), ("주소", 300), ("보내는 본문", 470), ("성공", 330), ("실패", 428)]
 AR = [("GET", "/products", "(쿼리 maxPrice)", "200 상품 목록", "400 숫자가 아닌 maxPrice"),
       ("GET", "/products/{id}", "", "200 상품 하나", "404 없는 번호"),
@@ -140,7 +140,7 @@ for r in range(len(AR)):
         colors[(r, 4)] = RED
 o.append(table(96, 196, 1728, cols, [[e(c) for c in r] for r in AR], 25, 74, attrs=STAGGER(1, 80), colors=colors, mono_cols=(0, 1, 2)))
 o.append(caption(880, "{id}에는 번호가 들어가요. 서버를 만들 때는 이 표의 한 줄이 함수 하나가 돼요", 2, SUB, 28))
-W("api", o, "연습 서버가 받는 요청을 표로 정리했어요. 이런 문서를 API 명세라고 해요. 화면을 만드는 사람은 서버 코드를 열지 않고 이 표를 보면서 요청을 작성해요. 주소의 중괄호 id에는 번호가 들어가요. Next.js 3강의 [id] 폴더와 같은 역할이에요. 성공했을 때와 실패했을 때의 상태 코드를 함께 적어 두면, 화면을 만드는 사람이 오류 안내를 미리 준비할 수 있어요. FastAPI로 서버를 만들 때는 이 표의 한 줄을 함수 하나로 작성해요.")
+W("api", o, "연습 서버가 받는 요청을 표로 정리했어요. 어떤 요청을 보내면 어떤 응답이 오는지 적은 문서를 API 명세라고 해요. 화면을 만드는 사람은 서버 코드를 열지 않고 이 표를 보면서 요청을 작성해요. 주소의 중괄호 id에는 번호가 들어가요. Next.js 3강의 [id] 폴더와 같은 역할이에요. 성공했을 때와 실패했을 때의 상태 코드를 함께 적어 두면, 화면을 만드는 사람이 오류 안내를 미리 준비할 수 있어요. FastAPI로 서버를 만들 때는 이 표의 한 줄을 함수 하나로 작성해요.")
 
 # =====================================================================================================================
 # Part 7: the same requests with fetch
@@ -163,7 +163,7 @@ o.append(tm.mark(5, 1, "201 Created", RESP))
 o.append(tm.mark(5, 2, "/orders/1", RESP))
 o.append(p(f"position:absolute;left:1240px;top:{tm.top + tm.h + 24}px;font-size:28px;font-weight:900;color:{RESP}", "curl -i로 받은 응답과 같아요", fade(5)))
 o.append(why("두 번째 인자를 생략하면 GET으로 요청해요. 주문을 만들려면 method를 POST로 정해요.", 6))
-W("fetch", o, "React 13강과 Next.js 6강에서는 fetch에 주소만 넘겼고, 그러면 GET으로 요청해요. 주문을 만드는 요청은 두 번째 인자에 객체를 넘겨서 보내요. method는 curl의 -X, headers는 -H, body는 -d에 해당해요. body에는 자바스크립트 7강에서 배운 JSON.stringify로 객체를 JSON 문자열로 바꿔 넣어요. 응답을 받으면 res.status와 res.statusText로 201 Created를, res.headers.get으로 Location 헤더를 읽어요. 본문은 React 13강처럼 await res.json()으로 읽어요. 서버 터미널에는 POST /orders와 201이 적힌 로그가 추가돼요. 브라우저의 fetch도 사용법이 같아서 React나 Next.js 화면에서도 이렇게 작성해요. 코드는 Prettier로 정리했어요.")
+W("fetch", o, "React 13강과 Next.js 6강에서는 fetch에 주소만 넘겼고, 그러면 GET으로 요청해요. 주문을 만드는 요청은 두 번째 인자에 객체를 넘겨서 보내요. method는 curl의 -X, headers는 -H, body는 -d에 해당해요. body에는 자바스크립트 7강에서 배운 JSON.stringify로 객체를 JSON 문자열로 바꿔 넣어요. 응답을 받으면 res.status와 res.statusText로 201 Created를, res.headers.get으로 Location 헤더를 읽어요. 본문은 React 13강처럼 await res.json()으로 읽어요. 서버 터미널에는 POST /orders와 201이 적힌 로그가 추가돼요. 브라우저의 fetch도 사용법이 같아서 React나 Next.js 화면에서도 이렇게 작성해요.")
 
 # curl, fetch, form
 o = [sec("fetchmap")] + head(P7, "같은 요청을 curl, fetch, form으로 보내는 방법")
@@ -226,7 +226,7 @@ fix = ["if (!res.ok) {", '  throw new Error("요청 실패: " + res.status);', "
 ef = Ed(96, ee.top + ee.h + 40, 1000, fix, fname="React 14강의 코드", fs=26, start=4, path="", lang="JS", attrs=fade(4))
 o.append(ef.html())
 o.append(tag(1140, ef.top + ef.h / 2 + 20, "React 14강처럼 res.ok를 확인하고 직접 throw해요", GR, 4, 28, lead=False, w=680))
-W("e_404", o, "없는 9번 주문을 지우는 요청을 fetch로 보냈어요. 서버는 404로 응답했는데, 코드는 다음 줄로 넘어가서 여기까지 왔어요를 출력해요. fetch는 서버의 응답을 받으면 상태 코드가 404든 500이든 오류를 내지 않아요. 서버에 연결하지 못했을 때처럼 응답을 받지 못한 경우에만 오류를 내요. 그래서 React 14강처럼 res.ok를 확인하고, false이면 직접 throw해서 catch에서 처리해요. 아래 세 줄이 React 14강에서 쓴 코드예요.")
+W("e_404", o, "없는 9번 주문을 지우는 요청을 fetch로 보냈어요. 서버는 404로 응답했는데, 코드는 다음 줄로 넘어가서 '여기까지 왔어요'를 출력해요. fetch는 서버의 응답을 받으면 상태 코드가 404든 500이든 오류를 내지 않아요. 서버에 연결하지 못했을 때처럼 응답을 받지 못한 경우에만 오류를 내요. 그래서 React 14강처럼 res.ok를 확인하고, false이면 직접 throw해서 catch에서 처리해요. 아래 세 줄이 React 14강에서 쓴 코드예요.")
 
 o = [sec("e_conn")] + head(P8, "서버에 연결하지 못하면 상태 코드도 없어요")
 t1 = cterm(96, 196, 1728, "errors", 4, 24, "요청을 보내는 터미널 · 포트를 8001로 잘못 적음")
@@ -278,7 +278,7 @@ o.append(lspot_off(len(cmd_idx) + 1))
 last = len(tf.lines) - 3
 o.append(tf.mark(len(cmd_idx) + 1, last, '"status": "완료"', SRV))
 o.append(caption(tf.top + tf.h + 30, "주문은 POST, 상태 변경은 PATCH, 취소는 DELETE, 확인은 GET", len(cmd_idx) + 2))
-W("x_flow", o, "쇼핑몰에서 주문을 처리하는 과정을 요청으로 따라가요. 고객 세 명이 스프링노트 2개, 필통 1개, 가위 1개를 주문해요. POST를 세 번 보내면 1번, 2번, 3번 주문이 만들어져요. 1번 주문은 출고를 마쳐서 PATCH로 상태를 완료로 바꿔요. 3번 고객은 주문을 취소해서 DELETE를 보내고, 204가 와요. 마지막으로 GET /orders를 보내면 완료된 1번과 접수 상태인 2번만 남아 있어요. 화살표 키로 넘기면 요청이 하나씩 강조돼요.")
+W("x_flow", o, "쇼핑몰에서 주문을 처리할 때 보내는 요청을 차례로 실행했어요. 고객 세 명이 스프링노트 2개, 필통 1개, 가위 1개를 주문해요. POST를 세 번 보내면 1번, 2번, 3번 주문이 만들어져요. 1번 주문은 출고를 마쳐서 PATCH로 상태를 완료로 바꿔요. 3번 고객은 주문을 취소해서 DELETE를 보내고, 204가 와요. 마지막으로 GET /orders를 보내면 완료된 1번과 접수 상태인 2번만 남아 있어요. 화살표 키로 넘기면 요청이 하나씩 강조돼요.")
 
 o = [sec("x_twice")] + head(P9, "주문 버튼을 두 번 누르면 주문이 두 건 생겨요")
 rows = []
@@ -297,7 +297,7 @@ TR = [("POST", "주문이 두 건 생겨요 (1번, 2번)", "요청이 끝날 때
       ("DELETE", "첫 번째는 204, 두 번째는 404", "상태 코드만 다르고, 주문은 지워져 있어요")]
 colors = {(0, 0): REQ, (1, 0): REQ, (2, 0): REQ, (3, 0): REQ, (0, 1): RED}
 o.append(table(96, tt_.top + tt_.h + 40, 1728, cols, [[e(c) for c in r] for r in TR], 26, 76, attrs=STAGGER(2, 120), colors=colors, mono_cols=(0,)))
-W("x_twice", o, "고객이 주문 버튼을 빠르게 두 번 누르면 같은 POST가 두 번 전송돼요. 서버는 POST를 받을 때마다 새 주문을 만들어서, 내용이 같은 1번과 2번 주문이 생겨요. 같은 PUT을 두 번 보내면 두 번 모두 보낸 값으로 바뀌니 결과가 같아요. 상태를 완료로 바꾸는 PATCH도 두 번 보낸 결과가 같아요. 하지만 수량을 1 늘리는 PATCH는 두 번 보내면 2가 늘어요. HTTP 표준은 PUT과 DELETE를 여러 번 보내도 결과가 같은 메서드로 정했고, PATCH는 그렇게 정하지 않았어요. 같은 DELETE를 두 번 보내면 처음에는 204, 두 번째에는 404가 오지만 주문이 지워진 결과는 같아요. POST를 보내는 버튼은 요청이 끝날 때까지 다시 누르지 못하게 막아 둬요. 표의 PUT, PATCH, DELETE도 같은 요청을 두 번씩 보내 확인했어요.")
+W("x_twice", o, "고객이 주문 버튼을 빠르게 두 번 누르면 같은 POST가 두 번 전송돼요. 서버는 POST를 받을 때마다 새 주문을 만들어서, 내용이 같은 1번과 2번 주문이 생겨요. 같은 PUT을 두 번 보내면 두 번 모두 보낸 값으로 바뀌니 결과가 같아요. 상태를 완료로 바꾸는 PATCH도 두 번 보낸 결과가 같아요. 하지만 수량을 1 늘리는 PATCH는 두 번 보내면 2가 늘어요. HTTP 표준에서는 PUT과 DELETE를 여러 번 보내도 결과가 같은 메서드로 정했고, PATCH는 여기에 넣지 않았어요. 같은 DELETE를 두 번 보내면 처음에는 204, 두 번째에는 404가 오지만 주문이 지워진 결과는 같아요. POST를 보내는 버튼은 요청이 끝날 때까지 다시 누르지 못하게 막아 둬요. 표의 PUT, PATCH, DELETE도 같은 요청을 두 번씩 보내 확인했어요.")
 
 o = [sec("x_members")] + head(P9, "회원 API의 메서드와 주소를 정해 봐요")
 cols = [("하고 싶은 일", 520), ("주소에 동사를 적은 방식", 560), ("REST 방식", 648)]
@@ -361,9 +361,9 @@ PW = "정리"
 o = [sec("trouble")] + head(PW, "문제가 생겼을 때 확인할 것")
 cols = [("메시지", 700), ("원인", 520), ("해결", 508)]
 TRB = [("curl: (7) Failed to connect", "서버가 꺼졌거나 포트가 달라요", "서버 터미널과 포트를 확인해요"),
-       ("zsh: no matches found", "zsh가 ?를 파일 이름 패턴으로 읽어요", "주소를 큰따옴표로 감싸요"),
+       ("zsh: no matches found", "zsh가 ?를 파일을 찾는 기호로 읽어요", "주소를 큰따옴표로 감싸요"),
        ("415 Content-Type이 application/json이 아니에요", "-H나 headers를 빠뜨렸어요", "-H \"Content-Type: application/json\""),
-       ("400 본문이 JSON 형식이 아니에요", "작은따옴표, 끝 쉼표, JSON.stringify 누락", "자바스크립트 7강의 JSON 문법에 맞춰요"),
+       ("400 본문이 JSON 형식이 아니에요", "작은따옴표, 끝 쉼표, 빠진 JSON.stringify", "자바스크립트 7강의 JSON 문법에 맞춰요"),
        ("405 Method Not Allowed", "그 주소에서 쓸 수 없는 메서드예요", "Allow 헤더에 적힌 메서드를 써요"),
        ("TypeError: fetch failed", "서버에 연결하지 못했어요", "서버를 켜고 주소를 확인해요"),
        ("501 Unsupported method", "http.server는 POST를 처리하지 못해요", "주문은 연습 서버로 보내요")]

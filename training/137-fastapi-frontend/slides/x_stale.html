@@ -12,5 +12,5 @@
 <div data-build-in="click order 2" style="position:absolute;left:1351.5px;top:715.5999999999999px;width:2px;height:2px"></div>
 <svg data-build-in="draw order 3" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#A33131" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="1304.8" y="751.7" width="394.4" height="63.199999999999996" rx="10"/></g></svg>
 <div data-build-in="cursor-off order 3" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
-<aside>고객이 상품 목록을 열어 둔 사이 볼펜 재고가 떨어져서, 관리자가 soldOut을 다시 true로 바꿨어요. 고객의 화면은 아까 받은 상품 정보를 보여 주니까 볼펜에 주문 버튼이 남아 있어요. 버튼을 누르면 FastAPI가 데이터베이스를 다시 조회하고 400과 "볼펜 상품은 품절이에요"를 보내요. 6파트에서 만든 대로 이 문구가 카드 아래에 나오고, 주문은 그대로 두 건이에요. 화면의 품절 표시는 상품을 받은 시점의 값이라서, 버튼을 숨겼더라도 서버에서 한 번 더 확인해야 해요. 새로고침하면 볼펜이 품절로 바뀌어요.</aside>
+<aside>고객이 상품 목록을 열어 둔 사이 볼펜 재고가 떨어져서, 관리자가 soldOut을 다시 true로 바꿨어요. 고객의 화면은 아까 받은 상품 정보를 보여 주니까 볼펜에 주문 버튼이 남아 있어요. 버튼을 누르면 FastAPI가 데이터베이스를 다시 조회하고 400과 "볼펜 상품은 품절이에요"를 보내요. 6파트에서 만든 대로 이 문구가 카드 아래에 나오고, 주문은 그대로 두 건이에요. 화면의 품절 표시는 상품을 받았을 때의 값이라서, 서버가 주문을 저장하기 전에 다시 확인해야 해요. 새로고침하면 볼펜이 품절로 바뀌어요.</aside>
 </section>

@@ -344,7 +344,7 @@
             "{\"id\":5,\"name\":\"지우개\",\"price\":5200,\"soldOut\":false}"
           ],
           "cwd": "~/shop-api",
-          "note": "서버를 켜고 등록하면 id 5번을 응답해요."
+          "note": "서버를 켜고 등록하면 201과 함께 5번 상품이 와요."
         },
         {
           "cmd": "curl localhost:8000/products/5",

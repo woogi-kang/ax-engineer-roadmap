@@ -5,7 +5,7 @@
 # =====================================================================================================================
 P4 = "4. 앞 강의와 비교"
 
-o = H("codes", P4, "2강에서 배운 상태 코드와 지금 서버가 쓰는 것")
+o = H("codes", P4, "2강의 상태 코드 가운데 우리 서버가 쓰는 것")
 CODES = [("200", "OK", "상품 조회, 주문 목록 조회", GR, True), ("201", "Created", "POST /orders 성공", GR, True), ("204", "No Content", "7강에서 상품을 삭제할 때", GRAY, False),
          ("400", "Bad Request", "본문의 상품이 없거나 품절", RED, True), ("404", "Not Found", "없는 상품 번호나 주소", RED, True), ("405", "Method Not Allowed", "만들지 않은 메서드로 요청", GRAY, False),
          ("415", "Unsupported Media Type", "FastAPI는 대신 422를 보내요", GRAY, False), ("422", "Unprocessable Content", "요청 형식이 틀림 (4·5강)", RED, True), ("500", "Internal Server Error", "서버 코드 오류 (prise)", RED, True)]
@@ -21,7 +21,7 @@ for k, (n, nm, d, c, used) in enumerate(CODES):
     need("codes", "cell " + n, 28 + tw(n, 60) + 16 + tw(nm, 22) + 28, 560)
 o.append(f'<div{STAGGER(1, 80)} style="position:absolute;left:0;top:0;width:1920px;height:1080px">' + "".join(cells) + '</div>')
 o.append(caption(920, "흰색은 이번 강의에서 우리 서버가 보낸 상태 코드예요. 회색은 이번에 다루지 않아요", 2, SUB, 26))
-W("codes", o, "흰색은 이번 강의에서 우리 서버가 보낸 상태 코드예요. 200은 상품과 주문 목록을 조회할 때, 201은 주문을 만들었을 때 보내요. 본문의 상품이 없거나 품절이면 400, 상품 번호나 주소가 없으면 404예요. 422는 4강과 5강에서 본 요청 형식 검사이고, 500은 price를 prise로 적었을 때처럼 서버 코드가 틀렸을 때 나와요. 4로 시작하면 요청을 보낸 쪽이, 5로 시작하면 서버를 만든 쪽이 고쳐요. 회색 가운데 204는 7강에서 상품을 삭제할 때 써요. 405는 DELETE /products/1처럼 만들지 않은 메서드로 요청하면 FastAPI가 보내요. 2강 연습 서버는 Content-Type이 빠진 요청에 415를 보냈지만, FastAPI는 본문을 JSON으로 읽지 못하면 422를 보내요. 405와 422는 6강 끝 서버에 요청을 보내 확인했어요.")
+W("codes", o, "흰색은 이번 강의에서 우리 서버가 보낸 상태 코드예요. 200은 상품과 주문 목록을 조회할 때, 201은 주문을 만들었을 때 보내요. 본문의 상품이 없거나 품절이면 400, 상품 번호나 주소가 없으면 404예요. 422는 4강과 5강에서 본 요청 형식 검사이고, 500은 price를 prise로 적었을 때처럼 서버 코드가 틀렸을 때 나와요. 4로 시작하면 요청을 보낸 쪽이, 5로 시작하면 서버를 만든 쪽이 고쳐요. 회색 가운데 204는 7강에서 상품을 삭제할 때 써요. 405는 DELETE /products/1처럼 만들지 않은 메서드로 요청하면 FastAPI가 보내요. 2강 연습 서버는 Content-Type이 빠진 요청에 415를 보냈지만, FastAPI는 본문을 JSON으로 읽지 못하면 422를 보내요. 405와 422는 6강을 마친 서버에 요청을 보내 확인했어요.")
 
 # error vs detail
 o = H("detail", P4, "2강 연습 서버는 error, FastAPI는 detail에 이유를 담아요")
@@ -44,7 +44,7 @@ o.append(fx.mark(3, 1, "error", RED, alpha=0.25))
 o.append(fy.mark(3, 1, "detail", RED, alpha=0.25))
 o.append(caption(fy.top + fy.h + 30, "상태 코드는 같아요. 이유를 담는 키 이름은 서버마다 달라요", 4, SUB, 28))
 need("detail", "bottom", fy.top + fy.h + 30 + 44, 1030)
-W("detail", o, "없는 9번 상품을 2강 연습 서버와 우리 서버에 똑같이 요청했어요. 상태 코드는 둘 다 404 Not Found이고, 이유를 담은 키 이름이 달라요. 연습 서버는 error, FastAPI는 detail이에요. 헤더도 달라서 연습 서버는 Server: BaseHTTP를, FastAPI는 server: uvicorn을 보내요. 화면 코드는 서버가 쓰는 키 이름에 맞춰야 해요. 연습 서버에 맞춘 data.error를 그대로 쓰면 undefined가 출력돼요. FastAPI는 HTTPException이든 422든 이유를 항상 detail에 담아요. 다만 422의 detail은 문자열이 아닌 오류 목록이라서 화면에 표시하려면 필요한 값을 꺼내야 해요. 연습 서버에는 품절 검사가 없어서 볼펜 주문을 201로 받아요.")
+W("detail", o, "없는 9번 상품을 2강 연습 서버와 우리 서버에 똑같이 요청했어요. 상태 코드는 둘 다 404 Not Found이고, 이유를 담은 키 이름이 달라요. 연습 서버는 error, FastAPI는 detail이에요. 헤더도 달라서 연습 서버는 Server: BaseHTTP를, FastAPI는 server: uvicorn을 보내요. 화면 코드는 서버가 쓰는 키 이름에 맞춰야 해요. 연습 서버에 맞춘 data.error를 그대로 쓰면 undefined가 출력돼요. FastAPI는 HTTPException이든 422든 이유를 항상 detail에 담아요. 다만 422의 detail은 문자열 대신 오류 목록이라서 화면에 표시하려면 필요한 값을 꺼내야 해요. 연습 서버에는 품절 검사가 없어서 볼펜 주문을 201로 받아요.")
 
 # throw / raise / HTTPException
 o = H("throw", P4, "throw, raise ValueError, raise HTTPException 비교")
@@ -77,7 +77,7 @@ ta = cterm(96, er.top + er.h + 62, 1728, "ret_no", 0, 22, keep=short_i, attrs=fa
 o.append(ta.html())
 o.append(ta.box(2, status_line(ta.lines), "200 OK", RED))
 o.append(ta.box(2, body_line(ta.lines), '"status_code":404', OR))
-o.append(sat_label(96, ta.top + ta.h + 26, "-> Product가 있을 때 (6강 끝 코드에서 raise만 return으로)", MDL, fade(3), 24))
+o.append(sat_label(96, ta.top + ta.h + 26, "-> Product가 있을 때 (6강 완성 코드에서 raise만 return으로)", MDL, fade(3), 24))
 tb2 = cterm(96, ta.top + ta.h + 62, 840, "ret_yes", 0, 22, keep=short_i, attrs=fade(3), lh=1.65)
 o.append(tb2.html())
 o.append(tb2.box(3, status_line(tb2.lines), "500 Internal Server Error", RED))
@@ -85,7 +85,7 @@ lgr = lterm(960, ta.top + ta.h + 62, 864, [l for l in tb_short(slog("ret_yes", 0
 o.append(lgr.html())
 o.append(tag(960, max(tb2.top + tb2.h, lgr.top + lgr.h) + 34, "고치는 방법: return을 raise로 바꿔요", GR, 4, 28, lead=False))
 need("e_return", "bottom", max(tb2.top + tb2.h, lgr.top + lgr.h) + 34 + 30, 1030)
-W("e_return", o, "raise를 써야 할 자리에 return을 쓴 코드예요. 반환 타입이 없는 함수라면 FastAPI는 HTTPException 객체를 보통 값처럼 JSON으로 바꿔서 200 OK로 보내요. 본문에 status_code 404가 적혀 있어도 상태 줄이 200이라서 res.ok는 true예요. 6강 끝 코드처럼 -> Product가 있으면 HTTPException 객체가 Product 형식과 맞지 않아서 500과 ResponseValidationError가 나요. 서버 로그에는 id, name, price, soldOut이 없다는 줄이 네 개 출력되는데 여기서는 한 줄만 옮겼어요. 두 경우 모두 return을 raise로 바꾸면 404가 와요.")
+W("e_return", o, "raise를 써야 할 자리에 return을 쓴 코드예요. 반환 타입이 없는 함수라면 FastAPI는 HTTPException 객체를 다른 반환값처럼 JSON으로 바꿔서 200 OK로 보내요. 본문에 status_code 404가 적혀 있어도 상태 줄이 200이라서 res.ok는 true예요. 6강의 완성 코드처럼 -> Product가 있으면 HTTPException 객체가 Product 형식과 맞지 않아서 500과 ResponseValidationError가 나요. 서버 로그에는 id, name, price, soldOut이 없다는 줄이 네 개 출력되는데 여기서는 한 줄만 옮겼어요. 두 경우 모두 return을 raise로 바꾸면 404가 와요.")
 
 o = H("e_str", P5, "status_code를 문자열로 적으면 500")
 L0 = line_no("strcode", 'status_code="404"')
@@ -128,7 +128,7 @@ tn = cterm(96, 236, 1728, "final", 3, 28, keep=short_i, lh=1.7)
 o.append(sat_label(96, 196, "s를 빠뜨린 주소 /product/9", GRAY, size=24))
 o.append(tn.html())
 o.append(tn.box(1, body_line(tn.lines), '"Not Found"', RED))
-o.append(tag(tn.xs(body_line(tn.lines), tn.lines[body_line(tn.lines)][1]) + 40, tn.y(body_line(tn.lines)), "FastAPI가 보낸 이유: 이런 주소가 없어요", lt(RED), 1, 26))
+o.append(tag(tn.xs(body_line(tn.lines), tn.lines[body_line(tn.lines)][1]) + 40, tn.y(body_line(tn.lines)), "FastAPI가 적은 이유: 이 주소가 없어요", lt(RED), 1, 26))
 tm = cterm(96, tn.top + tn.h + 76, 1728, "final", 0, 28, keep=short_i, attrs=fade(2), lh=1.7)
 o.append(sat_label(96, tn.top + tn.h + 36, "맞는 주소 /products/9", GRAY, fade(2), 24))
 o.append(tm.html())
@@ -157,9 +157,9 @@ ph_y = lx.top + lx.h + 30
 o.append(f'<div{rise(4)} style="position:absolute;left:1200px;top:{ph_y}px;width:624px;height:150px;box-sizing:border-box;border-radius:20px;background:#FFFFFF;border:3px solid {CLI};padding:20px 26px;display:flex;flex-direction:column;gap:8px">'
          + p(f"font-size:22px;font-weight:700;color:{CLI}", "쇼핑몰 화면") + p(f"font-size:30px;font-weight:700;color:{INK}", "볼펜 상품은 품절이에요") + '</div>')
 need("x_sold", "bottom", max(tx.top + tx.h, ph_y + 150), 1030)
-W("x_sold", o, "볼펜 재고가 떨어져서 관리자가 soldOut을 True로 바꿨어요. 그 전에 화면을 열어 둔 고객은 품절인 줄 모르고 볼펜을 주문할 수 있어요. create_order는 find_product로 볼펜을 찾고, soldOut이 True라서 400과 함께 볼펜 상품은 품절이에요를 보내요. 주문을 만드는 코드까지 가지 않으니 주문 목록에도 남지 않아요. 화면은 res.ok가 false일 때 detail을 그대로 보여 주면 돼요. 안내 문구를 서버에서 정하기 때문에 앱과 웹에서 문구를 따로 만들지 않아도 돼요. 오른쪽 아래 쇼핑몰 화면은 이해를 돕는 그림이에요.")
+W("x_sold", o, "볼펜 재고가 떨어져서 관리자가 soldOut을 True로 바꿨어요. 그 전에 화면을 열어 둔 고객은 품절인 줄 모르고 볼펜을 주문할 수 있어요. create_order는 find_product로 볼펜을 찾고, soldOut이 True라서 400과 함께 \"볼펜 상품은 품절이에요\"라는 이유를 보내요. 주문을 만드는 코드까지 가지 않으니 주문 목록에도 남지 않아요. 화면은 res.ok가 false일 때 detail을 그대로 보여 주면 돼요. 안내 문구를 서버에서 정하기 때문에 앱과 웹에서 문구를 따로 만들지 않아도 돼요. 오른쪽 아래 쇼핑몰 화면은 이해를 돕는 그림이에요.")
 
-o = H("x_menu", P6, "/products/ 뒤의 값에 따라 갈리는 200, 404, 422")
+o = H("x_menu", P6, "/products/ 뒤의 값에 따라 달라지는 200, 404, 422")
 XM = [(1, "2번은 품절이지만 있는 상품이라 200이에요", GR), (0, "9번은 없는 상품이라 우리 코드가 404를 보내요", RED), (2, "abc는 정수가 아니라서 FastAPI가 422를 보내요 (4강)", RED)]
 y = 196
 for k, (i, msg, c) in enumerate(XM):
@@ -183,10 +183,10 @@ i_else = jf.find("} else {")
 o.append(jf.tint(2, i_ok, 2, GR, 0.22))
 o.append(jf.tint(3, i_400, 2, OR, 0.22))
 o.append(jf.tint(4, i_else, 2, RED, 0.22))
-o.append(sat_label(1140, 196, "5강 끝 서버", GRAY, fade(1), 24))
+o.append(sat_label(1140, 196, "5강을 마친 서버", GRAY, fade(1), 24))
 na = nterm(1140, 236, 684, NR["order_start"]["out"], 24, attrs=fade(1))
 o.append(na.html())
-o.append(sat_label(1140, na.top + na.h + 30, "6강 끝 서버", GR, fade(2), 24))
+o.append(sat_label(1140, na.top + na.h + 30, "6강을 마친 서버", GR, fade(2), 24))
 nb = nterm(1140, na.top + na.h + 70, 684, NR["order_final"]["out"], 24, attrs=fade(2))
 o.append(nb.html())
 o.append(nb.mark(2, 1, NR["order_final"]["out"].split("\n")[0], GR, alpha=0.3))
@@ -194,7 +194,7 @@ o.append(nb.mark(3, 2, NR["order_final"]["out"].split("\n")[1], OR, alpha=0.35))
 o.append(nb.mark(3, 3, NR["order_final"]["out"].split("\n")[2], OR, alpha=0.35))
 o.append(nb.mark(4, 4, NR["order_final"]["out"].split("\n")[3], RED, alpha=0.35))
 need("x_fetch", "bottom", max(jf.top + jf.h, nb.top + nb.h), 1030)
-W("x_fetch", o, "2강에서 fetch로 주문을 보낸 코드에 분기를 추가했어요. res.ok가 true면 주문 번호를, 400이면 서버가 보낸 detail을 출력하고, 나머지는 수량을 확인하라고 안내해요. 스프링노트 2개, 품절인 볼펜, 없는 99번, 수량 0을 차례로 주문했어요. 5강 끝 서버에서는 앞의 세 주문이 모두 성공으로 처리돼서 주문 번호 1, 2, 3이 나왔어요. 수량 0만 5강에서 만든 OrderIn 검사 때문에 422로 막혔어요. 6강 끝 서버에서는 스프링노트만 201로 주문 번호 1을 받고, 볼펜과 99번은 400으로 거절되면서 서버가 적은 이유가 출력돼요. fetch 코드는 고치지 않았고 서버가 보내는 상태 코드만 달라졌어요. 두 서버 모두 새로 실행한 뒤 주문을 보냈어요.")
+W("x_fetch", o, "2강에서 fetch로 주문을 보낸 코드에 분기를 추가했어요. res.ok가 true면 주문 번호를, 400이면 서버가 보낸 detail을 출력하고, 나머지는 수량을 확인하라고 안내해요. 스프링노트 2개, 품절인 볼펜, 없는 99번, 수량 0을 차례로 주문했어요. 5강 서버에서는 앞의 세 주문이 모두 성공으로 처리돼서 주문 번호 1, 2, 3이 나왔어요. 수량 0만 5강에서 만든 OrderIn 검사 때문에 422로 막혔어요. 6강 서버에서는 스프링노트만 201로 주문 번호 1을 받고, 볼펜과 99번은 400으로 거절되면서 서버가 적은 이유가 출력돼요. fetch 코드는 고치지 않았고 서버가 보내는 상태 코드만 달라졌어요. 두 서버 모두 새로 실행한 뒤 주문을 보냈어요.")
 
 # pick a number and who sends it: the seven answers of today's shop API, first hidden and then shown
 PICK = [("주소의 99번 상품이 없어요", "GET /products/99", "404", "우리 코드", "read_product의 raise", OR),
@@ -231,8 +231,8 @@ W("x_pick", o, "일곱 가지 상황에 알맞은 상태 코드를 고르고, Fa
 o = [sec("x_pick_a")] + head(P6, "네 개는 우리 코드가, 세 개는 FastAPI가 보내요")
 o.append(pick_rows(True))
 o.append(caption(876, "4번과 7번은 원인이 다르지만 둘 다 400이에요. 어느 쪽인지는 detail을 읽어야 알 수 있어요", 7))
-o.append(p(f"position:absolute;left:96px;top:930px;width:1728px;font-size:26px;line-height:1.5;color:{SUB}", "품절에 다른 상태 코드를 보내는 작업은 FastAPI 27강에서 해요", fade(7)))
-W("x_pick_a", o, "답을 하나씩 확인해요. 200은 상태 코드를 적지 않았을 때 FastAPI가 쓰는 기본값이고, 201은 우리가 데코레이터에 적은 값이에요. 404와 400은 우리 함수의 raise가 보내요. 주소가 가리키는 상품이 없으면 404, 본문에 적힌 값이 틀리면 400이에요. 422와 500은 FastAPI가 보내요. 요청이 OrderIn과 맞지 않으면 422, 반환한 값이 Product와 맞지 않으면 500이에요. 4번과 7번은 원인이 다르지만 둘 다 400이에요. 지금은 화면이 안내 문구만 보여 주면 되니 상태 코드를 나누지 않아도 돼요. 품절일 때 화면이 다르게 동작해야 하면 상태 코드도 나눠야 하고, 이 작업은 FastAPI 27강에서 해요.")
+o.append(p(f"position:absolute;left:96px;top:930px;width:1728px;font-size:26px;line-height:1.5;color:{SUB}", "품절에 다른 상태 코드를 보내는 방법은 FastAPI 27강에서 배워요", fade(7)))
+W("x_pick_a", o, "200은 상태 코드를 적지 않았을 때 FastAPI가 쓰는 기본값이고, 201은 우리가 데코레이터에 적은 값이에요. 404와 400은 우리 함수의 raise가 보내요. 주소가 가리키는 상품이 없으면 404, 본문에 적힌 값이 틀리면 400이에요. 422와 500은 FastAPI가 보내요. 요청이 OrderIn과 맞지 않으면 422, 반환한 값이 Product와 맞지 않으면 500이에요. 4번과 7번은 원인이 다르지만 둘 다 400이에요. 지금은 화면이 안내 문구만 보여 주면 되니 상태 코드를 나누지 않아도 돼요. 품절일 때 화면이 다르게 동작해야 하면 상태 코드도 나눠야 하고, 그 방법은 FastAPI 27강에서 배워요.")
 
 # =====================================================================================================================
 # wrap-up
@@ -319,7 +319,7 @@ for i, (ic, c, h, a_, b_) in enumerate(PARTS):
     need("toc", h, 56 + 24 + 44 + 24 + sw(h, 34) + 24 + 100, 844)
 t.append(f'<p style="position:absolute;left:96px;top:{210 + 3 * 160 + 50}px;width:1728px;font-size:28px;line-height:1.5;color:{SUB}">{page.get("trouble", 0)}–{page.get("cheatsheet", 0)}쪽에는 오류 메시지 표, 정리, 한 장 요약이 있어요. 예제는 5강의 ~/shop-api를 이어서 고쳐요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("1파트에서는 5강 끝 서버가 실패한 주문에도 200을 보내는 것을 확인하고, raise와 return으로 응답이 나뉘는 순서를 봐요. 2파트에서는 find_product와 raise HTTPException으로 404와 400을 보내고, 주문 성공에는 201을 보내요. 3파트에서는 응답 모델 Product와 Order를 반환 타입에 적고, 문서와 응답과 서버 로그가 어떻게 달라지는지 확인해요. 4파트에서는 2강의 상태 코드표와 연습 서버, 1강의 raise, 자바스크립트 10강의 throw와 비교해요. 5파트는 코드를 잘못 적었을 때 나는 오류, 6파트는 품절 주문과 화면 코드 예제예요. 마지막에는 상황을 읽고 상태 코드를 맞혀 봐요.") + "</aside>\n</section>\n")
+    f.write("\n".join(t) + "\n<aside>" + e("1파트에서는 5강을 마친 서버가 실패한 주문에도 200을 보내는 것을 확인하고, raise와 return으로 응답이 나뉘는 순서를 봐요. 2파트에서는 find_product와 raise HTTPException으로 404와 400을 보내고, 주문 성공에는 201을 보내요. 3파트에서는 응답 모델 Product와 Order를 반환 타입에 적고, 문서, 응답, 서버 로그가 어떻게 달라지는지 확인해요. 4파트에서는 2강의 상태 코드표와 연습 서버, 1강의 raise, 자바스크립트 10강의 throw와 비교해요. 5파트는 코드를 잘못 적었을 때 나는 오류, 6파트는 품절 주문과 화면 코드 예제예요. 마지막에는 상황을 읽고 상태 코드를 맞혀 봐요.") + "</aside>\n</section>\n")
 deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-21T07:00:00Z"}, "lists": "js", "title": "응답 모델과 상태 코드", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

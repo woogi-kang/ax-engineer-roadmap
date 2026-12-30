@@ -130,7 +130,7 @@
       "[{\"id\":1,\"productId\":1,\"status\":\"줄이는 중\"}]"
      ],
      "cwd": "~/shop-api",
-     "note": "작업자를 실행하기 전이에요."
+     "note": "작업자를 실행하기 전이라 줄이는 중으로 나와요."
     },
     {
      "cmd": "curl localhost:8000/products/1/photos",
@@ -138,7 +138,7 @@
       "[{\"id\":1,\"productId\":1,\"status\":\"완료\"}]"
      ],
      "cwd": "~/shop-api",
-     "note": "작업자를 실행한 뒤예요."
+     "note": "작업자를 실행하고 다시 조회하면 완료로 나와요."
     },
     {
      "cmd": "uv run send_photos.py 4 10 samples/note.png samples/cut.jpg",

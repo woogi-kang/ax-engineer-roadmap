@@ -9,5 +9,5 @@
 <div data-build-in="fade order 4" style="position:absolute;left:602px;top:745px;width:105px;height:21px;border-radius:6px;background:rgba(178,106,0,0.38);mix-blend-mode:screen"></div>
 <div data-build-in="fade order 4" style="position:absolute;left:1581px;top:745px;width:181px;height:21px;border-radius:6px;background:rgba(163,49,49,0.38);mix-blend-mode:screen"></div>
 <p data-build-in="rise order 5" style="position:absolute;left:96px;top:846px;width:1728px;font-size:32px;line-height:1.45;font-weight:700;color:#1F8A4C;word-break:keep-all">고치기: AS "soldOut"처럼 큰따옴표로 감싸고, 파이썬 문자열은 작은따옴표로 적어요</p>
-<aside>PRODUCT_COLS에서 soldOut의 큰따옴표를 빼도 SQL은 오류 없이 실행되고, 열 이름만 soldout으로 바뀌어요. 응답 모델 Product에는 soldOut 필드가 필요한데 딕셔너리에는 soldout만 있어서, FastAPI가 응답을 검사하다가 ResponseValidationError를 내요. 서버가 응답을 잘못 만든 것이라서 500이에요. 오류의 loc에는 빠진 필드 soldOut이, input에는 soldout: False가 나와요. 상품 네 개가 모두 걸려서 4 validation errors이고, 화면에는 첫 번째 오류만 옮겼어요. 이 오류가 나면 PRODUCT_COLS와 응답 모델의 필드 이름을 나란히 놓고 비교해요.</aside>
+<aside>PRODUCT_COLS에서 soldOut의 큰따옴표를 빼도 SQL은 오류 없이 실행되고, 열 이름만 soldout으로 바뀌어요. 응답 모델 Product에는 soldOut 필드가 필요한데 딕셔너리에는 soldout만 있어서, FastAPI가 응답을 검사하다가 ResponseValidationError를 내요. 서버에서 응답을 잘못 만들었으니 500이에요. 오류의 loc에는 빠진 필드 soldOut이, input에는 soldout: False가 나와요. 상품 네 개가 모두 걸려서 4 validation errors이고, 화면에는 첫 번째 오류만 옮겼어요. 이 오류가 나면 PRODUCT_COLS와 응답 모델의 필드 이름을 나란히 놓고 비교해요.</aside>
 </section>

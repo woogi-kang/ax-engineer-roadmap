@@ -57,7 +57,7 @@ def step_of(lst, cmd):
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
        '<p style="font-size:28px;font-weight:700;color:#9FB6D0;letter-spacing:2px">풀스택 AI/AX 엔지니어 · FastAPI 3강</p>',
        f'<h1 id="cov-h1"{SLAM(1)} style="font-size:88px;font-weight:900;line-height:1.14;color:#F6F5F1">첫 FastAPI<br>서버</h1>',
-       '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">주소마다 함수 하나가<br>응답을 만들어요</p>']
+       '<p style="font-size:38px;line-height:1.45;color:#BFC6D4">주소마다 함수 하나로<br>응답 만들기</p>']
 cov.append(p(f"position:absolute;left:1120px;top:170px;width:660px;height:96px;box-sizing:border-box;border-radius:16px;border:4px solid #E79A2C;background:#252C3A;text-align:center;line-height:88px;font-family:{MONO};font-size:34px;font-weight:700;color:#F2B66D", "GET /products", rise(2)))
 cov.append(f'<div{rise(3)} style="position:absolute;left:1120px;top:380px;width:660px;height:230px;box-sizing:border-box;border-radius:16px;border:4px solid #5BC48A;background:#1F1F1F;padding:30px 36px;display:flex;flex-direction:column;justify-content:center;gap:10px">'
            + "".join(p(f"font-family:{MONO};font-size:30px;white-space:pre", py_line(l)) for l in ['@app.get("/products")', "def read_products():", "    return products"]) + '</div>')
@@ -93,7 +93,7 @@ ts = Term(96, tc.top + tc.h + 24, 1728, [("out", sl[0])] + [("err" if "501" in l
 check_fit(ts, "why server")
 o.append(ts.html())
 o.append(caption(ts.top + ts.h + 22, "이 서버는 폴더의 파일만 보내요. 주문을 받으려면 요청마다 코드를 실행하는 서버가 필요해요", 5, size=28))
-W("why", o, "상품 목록은 고객이 보는 웹 화면, 휴대폰 앱, 직원이 쓰는 사내 화면에 모두 필요해요. 화면마다 파일을 복사해 두지 않으려면 서버 한 곳에서 받아 가야 해요. 그래서 React 13강에서 products.json을 보내 주던 파이썬 서버를 다시 실행했어요. 상품 목록을 받는 GET은 성공해요. 이번에는 2강에서 연습 서버에 보냈던 주문을 이 서버로 보내요. 501 Unsupported method가 오고, 서버 터미널에도 code 501이 기록돼요. http.server는 폴더에서 파일을 찾아 그대로 보내는 서버라서, 주문 본문을 읽고 처리하는 일은 하지 못해요. 501을 설명하는 기본 HTML " + str(N_HTML) + "줄은 화면에서 줄였어요. 확인했으면 Ctrl+C로 이 서버를 꺼요. 켜 둔 채로 오늘 서버를 실행하면 다른 서버의 응답을 받을 수 있어요. 이 강의의 터미널 출력은 모두 실제로 실행한 결과예요. uv 0.14.0, Python 3.15.3, " + VER + ", curl 8.5.0을 썼고, 경로는 /Users/haneul로 맞췄어요. date 헤더는 실행한 시각이라 화면마다 달라요.")
+W("why", o, "상품 목록은 고객이 보는 웹 화면, 휴대폰 앱, 직원이 쓰는 사내 화면에 모두 필요해요. 화면마다 파일을 복사해 두지 않으려면 세 곳 모두 한 서버에서 목록을 받아 가야 해요. 그래서 React 13강에서 products.json을 보내던 파이썬 서버를 다시 실행했어요. 상품 목록을 받는 GET은 성공해요. 이번에는 2강에서 연습 서버에 보냈던 주문을 이 서버에 보내요. 그러면 501 Unsupported method가 오고, 서버 터미널에도 code 501이 기록돼요. http.server는 폴더에서 파일을 찾아 그대로 보내는 서버라서, 주문 본문을 읽고 처리하는 일은 하지 못해요. 501을 설명하는 기본 HTML " + str(N_HTML) + "줄은 화면에서 줄였어요. 확인했으면 Ctrl+C로 이 서버를 꺼요. 켜 둔 채로 오늘 서버를 실행하면 다른 서버의 응답을 받을 수 있어요. 이 강의의 터미널 출력은 모두 실제로 실행한 결과예요. uv 0.14.0, Python 3.15.3, " + VER + ", curl 8.5.0을 썼고, 경로는 /Users/haneul로 맞췄어요. date 헤더는 실행한 시각이라 화면마다 달라요.")
 
 # the practice server works, but nobody read it
 o = [sec("why2")] + H(P1, "191줄짜리 연습 서버와 20줄로 만드는 FastAPI 서버")
@@ -119,8 +119,8 @@ o.append(p(f"position:absolute;left:{96 + n_m * SCALE + 24:.0f}px;top:{by + 198}
 tw_ = Term(1224, by + 140, 600, [("cmd", SC["wc_main"]["cmd"]), ("out", scene_out(SC["wc_main"]))], 24, "터미널 · shop-api (오늘 완성한 코드)", fade(4))
 check_fit(tw_, "wc main")
 o.append(tw_.html())
-o.append(caption(by + 330, "주소를 나누고 JSON으로 바꾸는 일은 FastAPI가 맡고, 우리는 반환할 값만 적어요", 5))
-W("why2", o, "2강의 연습 서버에 같은 POST를 보내면 201 Created가 와요. 주문을 받는 서버는 이미 있었던 거예요. 하지만 2강에서는 이 서버를 내려받아 실행만 했고 코드는 읽지 않았어요. 파일의 줄 수를 세는 wc -l로 확인하면 shop_server.py는 191줄이에요. 주소를 나누고, 본문을 읽고, 헤더를 쓰는 코드를 파이썬 표준 라이브러리로 모두 적었기 때문이에요. FastAPI를 쓰면 이 일은 FastAPI가 맡고, 우리는 주소마다 무엇을 반환할지만 적어요. 오늘 완성할 main.py는 20줄이고, 오른쪽 아래 터미널이 그 줄 수를 센 결과예요. 다만 연습 서버에는 주문을 받고 고치고 지우는 기능도 들어 있어서, 줄 수의 차이가 모두 FastAPI 덕분은 아니에요. 확인했으면 연습 서버도 Ctrl+C로 꺼요.")
+o.append(caption(by + 330, "주소를 나누고 JSON으로 바꾸는 일은 FastAPI에 맡기고, 우리는 반환할 값만 적어요", 5))
+W("why2", o, "2강의 연습 서버에 같은 POST를 보내면 201 Created가 와요. 주문을 받는 서버는 이미 있지만, 2강에서는 내려받아 실행만 했고 코드는 읽지 않았어요. 파일의 줄 수를 세는 wc -l로 확인하면 shop_server.py는 191줄이에요. 주소를 나누고, 본문을 읽고, 헤더를 쓰는 코드를 파이썬 표준 라이브러리로 모두 적었기 때문이에요. FastAPI를 쓰면 이런 코드 대신 주소마다 무엇을 반환할지만 적으면 돼요. 오늘 완성할 main.py는 20줄이고, 오른쪽 아래 터미널이 그 줄 수를 센 결과예요. 다만 연습 서버에는 주문을 받고 고치고 지우는 기능도 들어 있어서, 줄 수의 차이가 모두 FastAPI 덕분은 아니에요. 확인했으면 연습 서버도 Ctrl+C로 꺼요.")
 
 # big picture
 o = [sec("big")] + H(P1, "요청은 uvicorn과 FastAPI를 거쳐 함수에 도착해요")
@@ -145,9 +145,9 @@ o.append(poly(resp, RESP, 5, 5, 18, dash=True, wipe=True))
 o.append(svgpath("big-back", f"M1600,{yb + 330} L560,{yb + 330}"))
 o.append(dot(560, yb + 330, "200 · JSON", RESP, PATH(5, "big-back", 1600), 26))
 o.append(label(1020, yb + 384, "반환한 리스트 → JSON", RESP, 5, 24, mono=False))
-o.append(caption(820, "API 서버는 정해 둔 주소로 요청을 받아 데이터를 응답하는 서버예요", 5))
+o.append(caption(820, "API 서버는 정해 둔 주소로 요청을 받아 데이터로 응답하는 서버예요", 5))
 o.append(note(96, 890, 1728, "uvicorn과 FastAPI는 uv add로 함께 설치해요(2파트). 우리는 main.py에 app과 함수를 적어요.", None, 26, fade(5)))
-W("big", o, "요청 하나가 응답으로 돌아오는 길이에요. 클라이언트는 요청을 보내는 프로그램이고, 오늘은 curl과 브라우저를 써요. 클라이언트가 GET /products를 보내면 8000번 포트에서 기다리던 uvicorn이 받아서 FastAPI 앱에 넘겨요. FastAPI는 메서드와 경로를 보고 실행할 함수를 골라요. GET /products에는 read_products가 등록돼 있어요. 함수가 상품 리스트를 반환하면 FastAPI가 JSON으로 바꿔 응답 본문에 넣고, 응답은 청록 점선을 따라 클라이언트로 돌아가요. uvicorn과 FastAPI는 설치해서 쓰고, 우리는 app을 만드는 줄과 함수를 적어요. 이렇게 정해 둔 주소로 요청을 받아 데이터를 응답하는 서버를 API 서버라고 해요.")
+W("big", o, "요청 하나가 응답으로 돌아오는 길이에요. 클라이언트는 요청을 보내는 프로그램이고, 오늘은 curl과 브라우저를 써요. 클라이언트가 GET /products를 보내면 8000번 포트에서 기다리던 uvicorn이 받아서 FastAPI 앱에 넘겨요. FastAPI는 메서드와 경로를 보고 실행할 함수를 골라요. GET /products에는 read_products가 등록돼 있어요. 함수가 상품 리스트를 반환하면 FastAPI가 JSON으로 바꿔 응답 본문에 넣고, 이 응답이 청록 점선을 따라 클라이언트로 돌아가요. uvicorn과 FastAPI는 설치해서 쓰고, 우리가 적는 것은 app을 만드는 줄과 함수예요. 정해 둔 주소로 요청을 받아 데이터로 응답하는 서버를 API 서버라고 해요.")
 
 # the API sheet for this subject
 o = [sec("api")] + H(P1, "3강부터 9강까지 만들 API")
@@ -184,7 +184,7 @@ o.append(ti.mark(2, 5, "pyproject.toml", SRV))
 o.append(tint(3, ti.x + 16, ti.ly(7), ti.w - 32, len(m0) * ti.fs * ti.lh, "#FFFFFF", 0.06, dark=True))
 o.append(tag(ti.x + 760, ti.y(9), "uv가 만든 예시 코드예요. 지우고 FastAPI 코드를 적어요", lt(SUB), 3, 26, w=900))
 o.append(caption(ti.top + ti.h + 36, "shop-api 폴더는 다음 강의에서도 이어서 써요", 4))
-W("init", o, "FastAPI 1강에서 shop-orders를 만들 때와 같은 명령을 써요. 홈 폴더에서 uv init --no-package shop-api를 실행하면 shop-api 폴더가 생겨요. uv 0.12부터는 uv init만 쓰면 src 폴더가 있는 패키지 구조가 만들어져요. main.py 하나로 시작하려고 --no-package를 붙였어요. 폴더로 이동해 ls를 실행하면 README.md, main.py, pyproject.toml이 보여요. .python-version, .gitignore, .git도 있지만 이름이 점으로 시작해서 ls에는 나오지 않아요. main.py에는 uv가 만든 예시 코드가 들어 있어요. 3파트에서 이 코드를 지우고 FastAPI 코드를 적어요.")
+W("init", o, "FastAPI 1강에서 shop-orders를 만들 때 쓴 명령이에요. 홈 폴더에서 uv init --no-package shop-api를 실행하면 shop-api 폴더가 생겨요. uv 0.12부터는 uv init만 쓰면 src 폴더가 있는 패키지 구조가 만들어져서, main.py 하나로 시작하려고 --no-package를 붙였어요. 폴더로 이동해 ls를 실행하면 README.md, main.py, pyproject.toml이 보여요. .python-version, .gitignore, .git도 있지만 이름이 점으로 시작해서 ls에는 나오지 않아요. main.py에는 uv가 만든 예시 코드가 들어 있어요. 3파트에서 이 코드를 지우고 FastAPI 코드를 적어요.")
 
 # zsh and the brackets
 o = [sec("zsh")] + H(P2, "대괄호가 있는 패키지 이름은 큰따옴표로 감싸요")
@@ -208,7 +208,7 @@ o.append(tq.html())
 o.append(tq.under(3, 0, '"fastapi[standard]"', GR))
 o.append(tag(tq.xs(0, SC["add"]["cmd"]) + 40, tq.y(0), "uv에 그대로 전달돼요", lt(GR), 3, 26))
 o.append(why("zsh는 [ ]를 파일 이름 패턴으로 읽어요. 큰따옴표로 감싸야 이름이 uv에 그대로 전달돼요.", 4))
-W("zsh", o, "FastAPI는 fastapi[standard]라는 이름으로 설치해요. 대괄호 안의 standard는 함께 설치할 패키지 묶음의 이름이고, 서버 프로그램 uvicorn과 fastapi dev 명령이 이 묶음에 들어 있어요. Mac의 기본 셸인 zsh에서 따옴표 없이 입력하면 no matches found가 나오고 uv는 실행되지 않아요. zsh가 대괄호를 파일 이름 패턴으로 읽어서 맞는 파일을 찾다가 멈췄기 때문이에요. 2강에서 물음표가 있는 주소를 큰따옴표로 감싼 것과 같은 이유예요. 큰따옴표로 감싸면 이름이 uv에 그대로 전달돼요. Windows의 Git Bash는 맞는 파일이 없으면 대괄호를 그대로 넘겨서 따옴표가 없어도 설치돼요. bash에서 echo fastapi[standard]를 실행해 확인했어요. 그래도 어느 셸에서나 되도록 따옴표로 감싸요. 위쪽 화면은 zsh 5.9에서 실행했어요.")
+W("zsh", o, "FastAPI는 fastapi[standard]라는 이름으로 설치해요. 대괄호 안의 standard는 함께 설치할 패키지 묶음의 이름이고, 서버 프로그램 uvicorn과 fastapi dev 명령이 이 묶음에 들어 있어요. Mac의 기본 셸인 zsh에서 따옴표 없이 입력하면 no matches found가 나오고 uv는 실행되지 않아요. zsh가 대괄호를 파일 이름 패턴으로 읽어서 맞는 파일을 찾다가 멈췄기 때문이에요. 2강에서 물음표가 있는 주소를 큰따옴표로 감싼 것과 같은 이유예요. 큰따옴표로 감싸면 이름이 uv에 그대로 전달돼요. Windows의 Git Bash는 맞는 파일이 없으면 대괄호를 그대로 넘겨서 따옴표가 없어도 설치돼요. bash에서 echo fastapi[standard]를 실행해 확인했어요. 그래도 팀원 모두 같은 명령을 쓸 수 있게 따옴표로 감싸서 적어요. 위쪽 화면은 zsh 5.9에서 실행했어요.")
 
 # what uv add brought
 o = [sec("add")] + H(P2, "uv add로 FastAPI와 서버 프로그램 설치하기")
@@ -254,7 +254,7 @@ ed = py_ed(96, 196, 1100, HOME_ONLY, fs=38)
 o.append(ed.html())
 o.append(ed.lsp(1, 0))
 o.append(tag(1240, ed.cy(0) - 18, "패키지에서 FastAPI를 가져와요", INK, 1, 28, w=584))
-o.append(note(1240, ed.cy(0) + 12, 584, "파이썬 17강의 from import", GRAY, 24, fade(1)))
+o.append(note(1240, ed.cy(0) + 12, 584, "파이썬 17강의 from … import", GRAY, 24, fade(1)))
 o.append(ed.lsp(2, 2))
 o.append(tag(1240, ed.cy(2) - 18, "앱 객체를 만들어 app에 저장해요", SRV, 2, 28, w=584))
 o.append(note(1240, ed.cy(2) + 12, 584, "파이썬 13강에서 객체를 만들 때와 같은 문법", GRAY, 24, fade(2)))
@@ -283,8 +283,8 @@ o.append(arrow(520, ry + 30, 820, ry + 30, GRAY, 4, 4, 16))
 o.append(dot(980, ry + 30, "home()", FN, rise(4), 30))
 o.append(arrow(1120, ry + 30, 1360, ry + 30, GRAY, 4, 4, 16))
 o.append(dot(1590, ry + 30, '{"message": …}', RESP, rise(4), 30))
-o.append(why("메서드와 주소가 함수 바로 위에 있어서, 어느 요청에 어느 함수가 실행되는지 함께 읽어요.", 5))
-W("code_home", o, "@로 시작하는 줄을 데코레이터라고 해요. 바로 아래 함수에 기능을 추가하는 문법이고, 파이썬 프로그래밍 16강의 @property도 데코레이터예요. app.get의 get은 GET 메서드, 괄호 안의 \"/\"는 경로예요. 그래서 이 줄은 GET / 요청이 오면 아래 함수를 실행하도록 app에 등록해요. 데코레이터가 안에서 어떻게 동작하는지는 이 과목에서 다루지 않아요. home 함수는 딕셔너리를 반환하고, 이 값이 응답 본문이 돼요. 함수 이름은 주소와 달라도 되니 하는 일을 알 수 있게 지어요. 15강에서 async def를 배우기 전까지는 경로 함수를 모두 def로 만들어요.")
+o.append(why("함수 바로 위에 메서드와 주소를 적으니, 어느 요청에 실행되는 함수인지 찾기 쉬워요.", 5))
+W("code_home", o, "@로 시작하는 줄을 데코레이터라고 해요. 바로 아래 함수에 기능을 추가하는 문법이고, 파이썬 프로그래밍 16강의 @property도 데코레이터예요. app.get의 get은 GET 메서드, 괄호 안의 \"/\"는 경로예요. 그래서 이 줄을 적으면 GET / 요청이 왔을 때 아래 함수를 실행하도록 app에 등록돼요. 데코레이터가 안에서 어떻게 동작하는지는 이 과목에서 다루지 않아요. home 함수는 딕셔너리를 반환하고, 이 값이 응답 본문이 돼요. 함수 이름은 주소와 달라도 되니 하는 일을 알 수 있게 지어요. FastAPI 15강에서 async def를 배우기 전까지는 경로 함수를 모두 def로 만들어요.")
 
 # uv run fastapi dev
 o = [sec("dev")] + H(P3, "uv run fastapi dev로 서버 실행하기")
@@ -305,7 +305,7 @@ o.append(td.lsp(4, i_ok))
 o.append(tag(TX, td.y(i_ok), "요청을 받을 준비가 됐어요", lt(SRV), 4, 26))
 o.append(lspot_off(5))
 o.append(why("fastapi dev가 app을 찾아 서버를 실행하고, 파일을 저장할 때마다 다시 시작해요.", 5))
-W("dev", o, "shop-api 폴더에서 uv run fastapi dev를 실행해요. fastapi dev가 main.py를 찾고 그 안에서 app을 찾았다는 뜻으로 Using import string: main:app을 출력해요. 그 아래 entrypoint 안내는 앱의 위치를 pyproject.toml에 적어 두는 방법이고, 오늘은 쓰지 않아요. 서버 주소는 Server started at에 적힌 http://127.0.0.1:8000이에요. 127.0.0.1은 localhost처럼 내 컴퓨터를 가리켜요. Documentation at의 /docs는 6파트에서 열어요. Logs 아래는 uvicorn이 남기는 로그예요. Will watch for changes는 이 폴더의 파일이 바뀌면 서버를 다시 시작한다는 뜻이고, Application startup complete가 나오면 요청을 받을 준비가 끝난 거예요. 로그 앞의 막대 색은 등급을 나타내고, 청록은 일반 알림인 INFO예요. 빈 줄은 줄였어요. 괄호 안의 프로세스 번호는 실행할 때마다 달라요.")
+W("dev", o, "shop-api 폴더에서 uv run fastapi dev를 실행해요. Using import string: main:app은 fastapi dev가 main.py를 찾고, 그 안에서 app도 찾았다는 뜻이에요. 그 아래 entrypoint 안내는 앱의 위치를 pyproject.toml에 적어 두는 방법이고, 오늘은 쓰지 않아요. 서버 주소는 Server started at에 적힌 http://127.0.0.1:8000이에요. 127.0.0.1은 localhost처럼 내 컴퓨터를 가리켜요. Documentation at의 /docs는 6파트에서 열어요. Logs 아래는 uvicorn이 남기는 로그예요. Will watch for changes는 이 폴더의 파일이 바뀌면 서버를 다시 시작한다는 뜻이고, Application startup complete가 나오면 요청을 받을 준비가 끝난 거예요. 로그 앞의 막대 색은 등급을 나타내고, 청록은 일반 알림인 INFO예요. 괄호 안의 프로세스 번호는 실행할 때마다 달라요. 화면에서는 빈 줄을 뺐어요.")
 
 # the first request
 o = [sec("first_curl")] + H(P3, "새 터미널을 열어 첫 요청 보내기")
@@ -323,7 +323,7 @@ o.append(ts.box(3, 1, "200", SRV, nth=0 if srows[1][1].count("200") == 1 else 1)
 o.append(tag(ts.xs(1, srows[1][1]) + 40, ts.y(1), "받은 요청과 상태 코드", lt(SUB), 3, 28))
 o.append(caption(ts.top + ts.h + 40, "서버 터미널은 그대로 두고, VS Code에서 터미널을 하나 더 열어 요청을 보내요", 4, size=28))
 o.append(caption(ts.top + ts.h + 96, "Mac에서는 본문 끝에 %가 보여요. 줄바꿈 없이 끝난 출력에 zsh가 붙이는 표시이고, 응답에는 없는 글자예요", 4, size=28))
-W("first_curl", o, "서버를 실행한 터미널은 요청을 기다리고 있어서 다른 명령을 입력할 수 없어요. VS Code 터미널 창의 + 버튼으로 터미널을 하나 더 열고 curl localhost:8000/을 실행해요. home 함수가 반환한 딕셔너리가 JSON으로 와요. Mac에서는 본문 바로 뒤에 색이 뒤집힌 %가 하나 보여요. FastAPI는 본문 끝에 줄바꿈을 넣지 않는데, zsh는 줄바꿈 없이 끝난 출력 뒤에 이 표시를 붙여요. 응답에 들어 있는 글자는 아니에요. 서버 터미널에는 로그가 한 줄 추가돼요. 따옴표 안의 GET / HTTP/1.1이 받은 요청이고, 끝의 200이 응답한 상태 코드예요. 2강에서 연습 서버 터미널에 나오던 기록과 하는 일이 같아요.")
+W("first_curl", o, "서버를 실행한 터미널은 요청을 기다리고 있어서 다른 명령을 입력할 수 없어요. VS Code 터미널 창의 + 버튼으로 터미널을 하나 더 열고 curl localhost:8000/을 실행해요. home 함수가 반환한 딕셔너리가 JSON으로 와요. Mac에서는 본문 바로 뒤에 색이 뒤집힌 %가 하나 보여요. FastAPI는 본문 끝에 줄바꿈을 넣지 않는데, zsh는 줄바꿈 없이 끝난 출력 뒤에 이 표시를 붙여요. 응답에 들어 있는 글자는 아니에요. 서버 터미널에는 로그가 한 줄 추가돼요. 따옴표 안의 GET / HTTP/1.1이 받은 요청이고, 끝의 200이 응답한 상태 코드예요. 2강에서 연습 서버 터미널에 나오던 기록과 같은 내용이에요.")
 
 # Ctrl+C
 o = [sec("stop")] + H(P3, "서버를 실행한 터미널에서 Ctrl+C로 종료해요")
@@ -348,7 +348,7 @@ W("stop", o, "서버를 종료할 때는 서버가 실행 중인 터미널을 �
 # =====================================================================================================================
 P4 = "4. 상품 주소 추가하기"
 
-o = [sec("code_menus")] + H(P4, "상품 네 개를 리스트에 저장해요")
+o = [sec("code_menus")] + H(P4, "딕셔너리 네 개로 상품 리스트 만들기")
 ed = py_ed(96, 196, 1728, S131[4:10], start=5, fs=30, unsaved=False)
 o.append(ed.html())
 o.append(ed.tint(1, 1, 4, SRV, 0.18))
@@ -383,4 +383,4 @@ i_t = next(k for k, r in enumerate(mrows) if '"soldOut":true' in r[1])
 o.append(tm.box(3, i_t, '"soldOut":true', BODY))
 o.append(tm.mark(3, 1, "[", RESP, 0, 0.5))
 o.append(why("반환한 파이썬 값은 FastAPI가 JSON으로 바꿔요. json.dumps를 직접 쓰지 않아도 돼요.", 4))
-W("code_route", o, "home 아래에 주소를 하나 더 등록해요. GET /products 요청이 오면 read_products가 실행되고, 위에서 만든 products 리스트를 반환해요. 저장한 뒤 curl localhost:8000/products를 보내면 상품 네 개가 JSON 배열로 와요. 서버를 다시 실행하지 않아도 되는 이유는 5파트에서 확인해요. 오른쪽 표는 FastAPI가 파이썬 값을 JSON으로 바꾸는 규칙이에요. 딕셔너리는 객체, 리스트는 배열, True는 true, None은 null이 돼요. FastAPI 1강에서 json.dumps로 하던 변환을 FastAPI가 맡은 거예요. 응답은 띄어쓰기 없이 한 줄로 오기 때문에 터미널 끝에서 접혀 보여요.")
+W("code_route", o, "home 아래에 주소를 하나 더 등록해요. GET /products 요청이 오면 read_products가 실행되고, 위에서 만든 products 리스트를 반환해요. 저장한 뒤 curl localhost:8000/products를 보내면 상품 네 개가 JSON 배열로 와요. 서버를 다시 실행하지 않아도 되는 이유는 5파트에서 확인해요. 오른쪽 표는 FastAPI가 파이썬 값을 JSON으로 바꾸는 규칙이에요. 딕셔너리는 객체, 리스트는 배열, True는 true, None은 null이 돼요. FastAPI 1강에서는 이 변환을 json.dumps로 직접 했어요. 응답은 띄어쓰기 없이 한 줄로 오기 때문에 터미널 끝에서 접혀 보여요.")

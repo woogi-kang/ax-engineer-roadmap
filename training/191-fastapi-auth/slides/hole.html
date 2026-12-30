@@ -7,5 +7,5 @@
 <svg data-build-in="draw order 3" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#A33131" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="519.2" y="723.0" width="293.6" height="38.0" rx="8"/></g></svg>
 <p data-build-in="fade order 3" style="position:absolute;left:849px;top:723px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:27px;font-weight:700;line-height:1.45;color:#FF8A80">← 403을 받아야 하는데 삭제됐어요</p>
 <p data-build-in="rise order 4" style="position:absolute;left:96px;top:939px;width:1728px;font-size:34px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">새 주소를 만들 때는 거절해야 하는 요청의 테스트도 함께 적어요</p>
-<aside>DELETE의 데코레이터에서 dependencies를 지우고 테스트를 실행했어요. 고객의 토큰으로 볼펜이 삭제되고 204가 와서, 403이어야 하는 테스트가 실패했어요. 23개 중 하나만 실패했고, 오류가 난 줄에 delete 요청이 나와 있어서 고칠 곳을 바로 찾을 수 있어요. 이 테스트가 없으면 관리자의 삭제도 잘 되고 오류도 나지 않아서 권한이 빠진 줄 모르고 배포하게 돼요. 확인한 뒤에는 지운 부분을 되돌려요.</aside>
+<aside>DELETE의 데코레이터에서 dependencies를 지우고 테스트를 실행했어요. 고객의 토큰으로 볼펜이 삭제되고 204가 와서, 403이어야 하는 테스트가 실패했어요. 23개 중 하나만 실패했고, 오류가 난 줄에 delete 요청이 나와 있어서 고칠 곳을 바로 찾을 수 있어요. 이 테스트가 없으면 관리자의 삭제는 평소처럼 되고 오류도 나지 않아서, 권한 확인이 빠진 줄 모르고 배포하게 돼요. 확인한 뒤에는 지운 부분을 되돌려요.</aside>
 </section>

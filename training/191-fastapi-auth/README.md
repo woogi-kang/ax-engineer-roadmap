@@ -15,9 +15,9 @@
 - 로그인과 권한이 각각 무엇을 확인하는지 구분하고, 상황에 맞게 401과 403을 보내요.
 - 비밀번호를 Argon2 해시로 저장하고, `==` 대신 `verify`로 비교하는 이유를 설명해요.
 - `POST /token`에서 30분짜리 JWT를 발급하고, 내용을 고친 토큰이 401을 받는 이유를 서명으로 설명해요.
-- `get_token`, `get_user`, `get_admin`을 `Depends`로 연결해 경로 함수보다 먼저 실행해요.
+- `get_token`, `get_user`, `get_admin`을 `Depends`로 연결해서 경로 함수보다 먼저 실행되게 해요.
 - 토큰에서 찾은 사용자 번호로 주문을 저장하고, `WHERE user_id = %s`로 자기 주문만 조회해요.
-- 실패한 테스트를 고치고 거절해야 하는 요청의 테스트를 추가해요. 이 코드를 운영하기 전에 더 필요한 기능을 설명해요.
+- 실패한 테스트를 고치고, 거절해야 하는 요청을 확인하는 테스트를 추가해요. 이 코드를 운영하기 전에 더 만들어야 할 기능도 설명해요.
 
 ## 시작하기 전에
 
@@ -79,15 +79,17 @@ sequenceDiagram
 
 ### 비밀번호를 해시로 저장하기 (6~11쪽)
 
-비밀번호를 그대로 저장하면 데이터베이스에 접속하는 동료나 유출된 백업 파일을 얻은 사람이 바로 읽을 수 있어요. 그래서 원래 값으로 되돌릴 수 없는 해시로 바꿔 저장해요. `password_hash.hash()`를 호출할 때마다 솔트(salt)라는 무작위 값이 섞여서, `shop-pass-1`로 두 번 만든 해시도 서로 달라요. `==`로는 비교할 수 없으니, 저장한 해시에서 솔트를 꺼내 다시 계산하는 `verify()`를 써요. sha256은 계산이 빨라서, 해시가 유출되면 흔한 비밀번호를 많이 대입해 볼 수 있어요. Argon2는 한 번 계산할 때마다 메모리 64MiB를 쓰고 3번 반복해서 이런 시도를 늦춰요.
+비밀번호를 그대로 저장하면 데이터베이스에 접속하는 동료나 유출된 백업 파일을 얻은 사람이 바로 읽을 수 있어요. 그래서 비밀번호 대신 해시를 저장해요. 해시는 원래 값으로 되돌릴 수 없게 계산한 값이에요. `password_hash.hash()`를 호출할 때마다 솔트(salt)라는 무작위 값이 섞여서, `shop-pass-1`로 두 번 만든 해시도 서로 달라요. `==`로는 비교할 수 없으니, 저장한 해시에서 솔트를 꺼내 다시 계산하는 `verify()`를 써요. 파일이 바뀌었는지 확인할 때 쓰는 sha256은 계산이 빨라서, 해시가 유출되면 흔한 비밀번호를 짧은 시간에 많이 대입해 볼 수 있어요. Argon2는 한 번 계산할 때마다 메모리 64MiB를 쓰고 3번 반복하기 때문에 대입하는 속도가 느려져요.
 
 ### 토큰 발급하기 (12~17쪽)
 
-JWT(JSON Web Token)는 점 두 개로 나뉜 헤더(header), 내용(payload), 서명(signature)으로 이루어져요. 내용에는 사용자 번호 `sub`와 만료 시각 `exp`를 넣어요. 암호화한 값이 아니라서 비밀 키가 없어도 읽을 수 있으니 비밀번호나 전화번호는 넣지 마세요. 서명은 `SECRET_KEY`로 계산해요. 누군가 `sub`를 1에서 2로 고치면 서명이 맞지 않아 401을 받아요. 반대로 키가 유출되면 누구의 토큰이든 만들 수 있으니 `.env`에만 적고 Git에 올리지 않아요.
+JWT(JSON Web Token)는 점 두 개로 나뉜 헤더(header), 내용(payload), 서명(signature)으로 이루어져요. 내용에는 사용자 번호 `sub`와 만료 시각 `exp`를 넣어요. 내용은 암호화하지 않아서 비밀 키가 없는 사람도 읽을 수 있으니, 비밀번호나 전화번호는 넣지 마세요. 서명은 `SECRET_KEY`로 계산해요. 누군가 `sub`를 1에서 2로 고치면 서명이 맞지 않아 401을 받아요. 반대로 키가 유출되면 누구의 토큰이든 만들 수 있으니 `.env`에만 적고 Git에 올리지 않아요.
 
-로그인에 실패하면 이름이 없을 때도, 비밀번호가 틀렸을 때도 똑같이 401과 "이름이나 비밀번호가 달라요"를 보내요. 응답이 다르면 누가 가입했는지 알아낼 수 있기 때문이에요. 응답 시간도 비슷하게 맞춰요. 없는 이름일 때 해시 계산을 건너뛰면 있는 이름은 38ms, 없는 이름은 11ms가 걸려서 가입했는지가 드러나요. 없는 이름도 `DUMMY_HASH`와 한 번 비교하게 고치자 41ms와 40ms로 비슷해졌어요.
+로그인에 실패하면 이름이 없을 때도, 비밀번호가 틀렸을 때도 똑같이 401과 "이름이나 비밀번호가 달라요"를 보내요. 응답이 다르면 누가 가입했는지 알아낼 수 있기 때문이에요. 응답 시간도 비슷하게 맞춰요. 없는 이름일 때 해시 계산을 건너뛰면 있는 이름은 38ms, 없는 이름은 11ms가 걸려서, 시간만 재도 가입한 이름인지 알 수 있어요. 그래서 비교용 해시 `DUMMY_HASH`를 미리 만들어 두고 없는 이름일 때 이 값과 비교해요. 고친 뒤에는 41ms와 40ms로 비슷해졌어요.
 
 ### 경로 함수보다 먼저 확인하기 (18~23쪽)
+
+확인하는 코드는 함수 세 개로 나눠 `auth.py`에 적고 `Depends`로 연결해요. `DELETE /products/4`를 보내면 아래 순서로 실행되고, 중간에 401이나 403을 보내면 경로 함수는 실행되지 않아요.
 
 1. `get_token`에서 `Authorization: Bearer …` 헤더의 토큰을 꺼내요. 없으면 401을 보내요.
 2. `get_user`에서 서명과 만료 시각을 확인하고, 토큰의 번호로 `users` 테이블을 조회해요. 토큰이 잘못됐거나 사용자가 없으면 401을 보내요.
@@ -128,7 +130,7 @@ JWT(JSON Web Token)는 점 두 개로 나뉜 헤더(header), 내용(payload), �
 
 ### 2. 테이블과 패키지 준비하기
 
-새 `shop.sql`을 받으면 12강의 파일을 덮어써요. 서버가 쓰는 `shop_demo`와 테스트가 쓰는 `shop_test`에 모두 실행해요.
+새 `shop.sql`을 받으면 12강의 파일을 덮어써요. 이 파일은 서버가 쓰는 `shop_demo`와 테스트가 쓰는 `shop_test`에서 모두 실행해요.
 
 ```bash
 cd ~/shop-api
@@ -140,8 +142,7 @@ uv add "pwdlib[argon2]" pyjwt
 
 ### 3. 비밀 키 만들기
 
-`openssl rand -hex 32`를 실행하고, 출력된 64글자를 `.env`에 `SECRET_KEY=출력된_값`처럼 한 줄로 추가해요. 슬라이드에 나온 키는 공개된 값이니 쓰지 마세요. `.env`는 11강에서 `.gitignore`에 적어 두었어요. `.env.example`에는 `SECRET_KEY=여기에_openssl_rand_-hex_32로_만든_값`처럼 이름만 적어요.
-`settings.py`에는 맨 위에 `from pydantic import Field`를, `dsn` 아래에 `secret_key: str = Field(min_length=32)`를 추가해요. `min_length`는 글자 수만 확인하므로 짧은 단어를 반복한 값도 통과해요. 반드시 명령으로 만든 값을 넣으세요.
+`openssl rand -hex 32`를 실행하고, 출력된 64글자를 `.env`에 `SECRET_KEY=출력된_값`처럼 한 줄로 추가해요. 슬라이드에 나온 키는 공개된 값이니 쓰지 마세요. `.env`는 11강에서 `.gitignore`에 적어 두었어요. `.env.example`에는 `SECRET_KEY=여기에_openssl_rand_-hex_32로_만든_값`처럼 이름만 적어요. `settings.py`에는 맨 위에 `from pydantic import Field`를, `dsn` 아래에 `secret_key: str = Field(min_length=32)`를 추가해요. `min_length`는 글자 수만 확인하므로 짧은 단어를 반복한 값도 통과해요. 반드시 명령으로 만든 값을 넣으세요.
 
 ### 4. 모델과 auth.py 작성하기
 
@@ -164,7 +165,7 @@ class Token(BaseModel):
     token_type: str
 ```
 
-`auth.py`를 새로 만들고 아래 코드 두 개를 이어서 적어요. 두 코드 사이는 두 줄을 비워요. 첫 번째 코드에는 토큰을 만드는 함수와 요청을 확인하는 함수가 있어요. 서명 방식은 `algorithms`에 직접 적어서 토큰 헤더에 적힌 방식을 따르지 않게 해요. `require`를 지정하면 `exp`나 `sub`가 없는 토큰도 401을 받아요.
+`auth.py`를 새로 만들고 아래 코드 두 개를 이어서 적어요. 두 코드 사이는 두 줄을 비워요. 첫 번째 코드에는 토큰을 만드는 함수와 요청을 확인하는 함수가 있어요. 토큰의 헤더는 보내는 사람이 고칠 수 있으니, 헤더에 적힌 서명 방식을 따르지 않고 `algorithms`에 직접 적어요. `require`를 지정하면 `exp`나 `sub`가 없는 토큰도 401을 받아요.
 
 ```python
 from datetime import datetime, timedelta, timezone
@@ -216,7 +217,7 @@ def get_admin(user=Depends(get_user)):
     return user
 ```
 
-두 번째 코드에서는 가입, 로그인, 내 정보 요청을 처리해요. 이름이 겹치면 데이터베이스의 UNIQUE 규칙에 걸려 오류가 나고, 이 오류를 잡아 400으로 응답해요.
+두 번째 코드에서는 가입, 로그인, 내 정보 요청을 처리해요. 같은 이름으로 또 가입하면 데이터베이스의 UNIQUE 규칙 때문에 오류가 나는데, 이 오류를 `except`로 잡아 400을 보내요.
 
 ```python
 @router.post("/users", status_code=201)
@@ -345,8 +346,7 @@ def admin(client, conn):
 
 ### 변형: 권한 하나 빠뜨려 보기
 
-`products.py`의 `@router.delete`에서 `, dependencies=[Depends(get_admin)]`을 지워요. 23개 중 어느 테스트가 실패할지 먼저 적고 `uv run pytest`를 실행해요. `test_customer_cannot_change_products`가 `assert 204 == 403`으로 실패하면 지운 코드를 되돌려요.
-더 해 보려면 주문 하나를 조회하는 `GET /orders/{order_id}`를 만들어요. 다른 고객의 주문 번호에는 404를 보내고, 테스트도 추가해요.
+`products.py`의 `@router.delete`에서 `, dependencies=[Depends(get_admin)]`을 지워요. 23개 중 어느 테스트가 실패할지 먼저 적고 `uv run pytest`를 실행해요. `test_customer_cannot_change_products`가 `assert 204 == 403`으로 실패하면 지운 코드를 되돌려요. 더 해 보려면 주문 하나를 조회하는 `GET /orders/{order_id}`를 만들어요. 다른 고객의 주문 번호에는 404를 보내고, 테스트도 추가해요.
 
 ## 명령어 요약
 
@@ -368,7 +368,7 @@ def admin(client, conn):
 | `401` `다시 로그인해 주세요` | 30분이 지났거나 `SECRET_KEY`를 바꿨어요 | `POST /token`으로 토큰을 새로 받아요 |
 | 로그인할 때 `422`, `username`에 `Field required` | 본문을 JSON으로 보냈어요 | `-d "username=…" -d "password=…"`로 보내요 |
 | `ValidationError … secret_key` | `.env`에 키가 없거나 32자보다 짧아요 | `openssl rand -hex 32`로 만든 값을 넣고 서버를 다시 실행해요 |
-| `relation "users" does not exist` | 새 `shop.sql`을 그 데이터베이스에 실행하지 않았어요 | `shop_demo`와 `shop_test`에 모두 실행해요 |
+| `relation "users" does not exist` | 새 `shop.sql`을 그 데이터베이스에서 실행하지 않았어요 | `shop_demo`와 `shop_test`에서 모두 실행해요 |
 | `null value in column "user_id"` | `orders.py`가 아직 12강 코드예요 | 실습 6번처럼 두 함수를 고쳐요 |
 
 `ValidationError`의 `input_value`에는 `.env`에 적은 비밀번호나 키가 나오기도 해요. 질문 글이나 AI 대화에 붙여 넣기 전에 지우세요.

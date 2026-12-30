@@ -1,6 +1,6 @@
 # FastAPI 16강 · 실시간으로 주고받기
 
-> 새 주문이 저장되면 서버가 출고 화면에 먼저 보내도록 SSE로 만들어요. 화면을 오래 열어 두었을 때 묶이는 데이터베이스 연결과 다시 시작되지 않는 서버도 재 보고 고쳐요. 고객과 고객센터 상담원이 함께 쓰는 문의 대화방은 WebSocket으로 만들어요. 화면 파일은 나눠 드리니 파이썬 코드만 작성해요.
+> 새로고침하지 않아도 새 주문이 뜨는 출고 화면을 SSE로 만들어요. SSE는 서버가 화면에 데이터를 계속 보내는 방식이에요. 화면을 오래 열어 두면 데이터베이스 연결이 묶이고 서버가 다시 시작되지 않는데, 이 문제도 직접 재서 고쳐요. 고객과 고객센터 상담원이 함께 쓰는 문의 대화방은 WebSocket으로 만들어요. 화면 파일은 나눠 드리니 파이썬 코드만 작성해요.
 
 <!-- curriculum:top -->
 
@@ -15,7 +15,7 @@
 - 1초마다 다시 요청하는 방법과 서버가 먼저 보내는 방법을 요청 수로 비교해요.
 - `yield`와 `EventSourceResponse`로 새 주문을 출고 화면에 보내고, 연결이 끊기면 마지막 번호 다음부터 받아요.
 - `PATCH`와 `Literal`로 정해 둔 상태만 받아 주문을 완료로 바꿔요.
-- 오래 열린 화면이 데이터베이스 연결, 서버 재시작, 스레드에 주는 영향을 재고 고쳐요.
+- 화면을 오래 열어 두었을 때 데이터베이스 연결, 서버 재시작, 스레드에 생기는 문제를 재고 고쳐요.
 - WebSocket 대화방에서 첫 메시지로 받은 토큰을 확인하고, 다른 고객의 방에 들어오면 이유를 보내고 연결을 닫아요.
 - 보통 요청, SSE, WebSocket 가운데 기능에 맞는 방법을 골라요.
 
@@ -44,7 +44,7 @@
 
 ### 실무 상황 (3~4쪽)
 
-출고 담당자가 아침에 연 출고 화면에는 "주문 없음"이라고 나와 있어요. 그사이 고객이 스프링노트 두 개를 주문해서 서버에는 1번 주문이 저장됐지만, 화면은 새로고침을 누르기 전까지 바뀌지 않아요. 바쁜 시간에 새로고침을 잊으면 그만큼 출고가 늦어져요. 고객센터도 마찬가지라서, 상담원이 문의에 답을 남겨도 고객은 새로고침해야 볼 수 있어요.
+출고 담당자가 아침에 연 출고 화면에는 "주문 없음"이라고 나와 있어요. 그사이 고객이 스프링노트 두 개를 주문해서 서버에는 1번 주문이 저장됐지만, 화면은 새로고침을 누르기 전까지 바뀌지 않아요. 바쁜 시간에 새로고침을 잊으면 그만큼 출고가 늦어져요. 고객센터도 마찬가지라서, 상담원이 문의에 답변을 남겨도 고객은 새로고침해야 볼 수 있어요.
 
 화면이 1초마다 주문 목록을 다시 요청하게 만들면 새로고침은 필요 없어요. 하지만 열 번 요청하는 동안 새 주문은 0건이었고, 서버는 그때마다 토큰을 확인하고 데이터베이스에 연결해 주문을 모두 읽었어요. 화면 하나를 10시간 열어 두면 이런 요청이 36,000번 쌓여요.
 
@@ -64,14 +64,14 @@
 
 ### yield로 새 주문 보내기 (6~10쪽)
 
-경로에 `response_class=EventSourceResponse`를 적고 함수에서 `yield`를 쓰면, 값이 나올 때마다 FastAPI가 바로 전송해요. 출고 화면으로 보내는 함수는 마지막으로 보낸 번호보다 큰 주문만 찾아서 하나씩 보내고 1초 쉬어요. psycopg는 `await`를 지원하지 않으니 조회는 `asyncio.to_thread`로 스레드에서 실행하고, 데이터베이스 연결도 조회할 때만 열어요. 새 주문이 생기면 화면에는 아래 글자가 와요.
+경로에 `response_class=EventSourceResponse`를 적고 함수에서 `yield`를 쓰면, 값이 나올 때마다 FastAPI가 바로 전송해요. 출고 화면으로 보내는 함수는 마지막으로 보낸 번호보다 큰 주문만 찾아서 하나씩 보내고 1초 쉬어요. psycopg는 `await`를 지원하지 않으니 조회는 `asyncio.to_thread`로 스레드에서 실행하고, 데이터베이스 연결도 조회할 때만 열어요. 새 주문이 생기면 화면은 아래와 같은 글자를 받아요.
 
 ```
 data: {"id": 2, "productId": 1, "qty": 2, "status": "\uc811\uc218"}
 id: 2
 ```
 
-`data:`는 보낸 값, `id:`는 이벤트 번호이고, 그다음 빈 줄이 오면 이벤트 하나가 끝나요. `\uc811\uc218`는 깨진 글자가 아니에요. JSON에서 "접수"를 이렇게 적기도 하고, 화면에서 JSON으로 읽으면 한글이 돼요.
+`data:`는 보낸 값, `id:`는 이벤트 번호이고, 그다음 빈 줄이 오면 이벤트 하나가 끝나요. `\uc811\uc218`는 깨진 글자가 아니라 JSON에서 한글 "접수"를 적는 방법 가운데 하나예요. 화면에서 JSON으로 읽으면 다시 한글이 돼요.
 
 ### 토큰을 보내고 이어서 받기 (11~15쪽)
 
@@ -87,7 +87,7 @@ id: 2
 | 코드를 저장하고 12초가 지나도 서버가 다시 시작되지 않았어요 | 서버가 열린 연결이 끝나기를 기다려요 | `for _ in range(SECONDS):`로 10초마다 응답을 끝내요 | 10초쯤 뒤에 다시 시작 |
 | `def`로 만들고 화면 40개를 열자 상품 목록이 6초 넘게 응답하지 않았어요 | 화면마다 스레드를 하나씩 계속 차지해요 | `async def`와 `await asyncio.sleep(1)` | 0.015초 |
 
-`yield`로 만든 의존성은 원래 응답을 다 보낸 뒤에 정리돼요. SSE는 응답이 끝나지 않으니 연결도 닫히지 않아요. PostgreSQL은 연결을 기본으로 100개까지만 받아서, 화면 100개를 열었을 때는 15~32개가 연결 오류로 끊겼어요. `scope="function"`을 적으면 응답을 보내기 전에 연결을 닫아요. 주문을 저장할 때도 커밋한 뒤에 응답하게 되어, 저장에 실패했는데 고객이 `201`을 받던 문제가 함께 해결돼요.
+`yield`로 만든 의존성은 원래 응답을 다 보낸 뒤에 정리돼요. SSE는 응답이 끝나지 않으니 연결도 닫히지 않아요. PostgreSQL은 연결을 기본으로 100개까지만 받아서, 화면 100개를 열었을 때는 15~32개가 연결 오류로 끊겼어요. `scope="function"`을 적으면 응답을 보내기 전에 연결을 닫아요. 주문을 저장할 때도 변경을 확정(커밋)한 뒤에 응답하게 돼서, 저장에 실패했는데 고객이 `201`을 받던 문제도 함께 해결돼요.
 
 10초마다 응답을 끝내면 다시 연결할 때 로그인도 다시 확인해요. 계속 열어 두었을 때는 30분짜리 토큰이 만료돼도 주문을 받을 수 있었지만, 이제는 다음 연결에서 `401`로 거절해요.
 
@@ -99,9 +99,9 @@ id: 2
 
 ### 로그인을 확인하는 위치 (29~30쪽)
 
-SSE의 로그인과 권한은 `Depends`로 연결한 함수에서 확인해요. `yield`가 있는 함수는 상태 코드 `200`을 보낸 뒤에 실행돼서, 그 안에서 `401`을 내도 클라이언트는 `200`을 받아요. WebSocket에서 이유 없이 `403`이 오면 권한보다 주소를 먼저 봐요. 맞는 WebSocket 주소가 없을 때 서버가 `403`으로 거절해요.
+SSE의 로그인과 권한은 `Depends`로 연결한 함수에서 확인해요. `yield`가 있는 함수는 상태 코드 `200`을 보낸 뒤에 실행돼서, 그 안에서 `401`을 내도 클라이언트는 `200`을 받아요. WebSocket에서 이유 없이 `403`이 오면 권한보다 주소를 먼저 봐요. 서버는 맞는 WebSocket 주소가 없을 때도 `403`으로 거절하기 때문이에요.
 
-### 장단점
+### 장단점 (32, 36쪽)
 
 | 방법 | 장점 | 단점 |
 | --- | --- | --- |
@@ -137,7 +137,7 @@ curl -X POST localhost:8000/token -d "username=haneul" -d "password=shop-pass-1"
 TOKEN=복사한_토큰
 ```
 
-주문 목록을 받고, 주문을 넣고, 다시 받아요. 새 주문은 마지막 요청의 응답에만 있어요.
+주문 목록을 요청하고, 주문을 하나 넣은 뒤 목록을 다시 요청해요. 새 주문은 마지막 요청의 응답에만 있어요.
 
 ```bash
 curl localhost:8000/orders -H "Authorization: Bearer $BOSS"
@@ -222,14 +222,14 @@ curl -N localhost:8000/packing/orders -H "Authorization: Bearer $BOSS"
 
 ### 4. 완료 버튼 연결하기
 
-`models.py` 맨 위의 `from pydantic …` 줄 위에 `from typing import Literal`을 적고 한 줄을 띄워요. `Order` 아래에는 모델을 추가해요.
+`models.py` 맨 위의 `from pydantic …` 줄 위에 `from typing import Literal`을 적고 한 줄을 비워요. `Order` 아래에는 모델을 추가해요.
 
 ```python
 class OrderPatch(BaseModel):
     status: Literal["접수", "완료"]
 ```
 
-`orders.py`의 가져오는 줄 두 개를 `from auth import get_admin, get_user`와 `from models import Order, OrderIn, OrderPatch`로 고치고, 맨 아래에 함수를 추가해요.
+`orders.py`에서 `auth`와 `models`를 가져오는 두 줄을 `from auth import get_admin, get_user`와 `from models import Order, OrderIn, OrderPatch`로 고치고, 맨 아래에 함수를 추가해요.
 
 ```python
 @router.patch("/{order_id}", dependencies=[Depends(get_admin)])
@@ -342,11 +342,11 @@ curl -O https://axroadmap.com/decks/206-fastapi-realtime/test_chat.py
 uv run pytest
 ```
 
-`36 passed`가 나오면 끝이에요. `conftest.py`는 새 파일로 바뀌어요. 달라진 곳은 `monkeypatch`가 있는 줄과 `with TestClient(app)`이에요. `with`로 열어야 대화방 테스트의 두 연결이 같은 이벤트 루프를 써요.
+`36 passed`가 나오면 끝이에요. 원래 있던 `conftest.py`는 내려받은 파일로 바뀌어요. 달라진 곳은 `monkeypatch`가 있는 줄과 `with TestClient(app)`이에요. `with`로 열어야 대화방 테스트의 두 연결이 같은 이벤트 루프를 써요.
 
 ### 변형: 조건을 지우고 테스트하기
 
-`packing.py`에서 `AND status = '접수'`를 지우면 어떤 테스트가 실패할지 먼저 적고 `uv run pytest`를 실행해요. 확인했으면 되돌려요. 하나 더 해 보려면, 연결하고 10초 안에 토큰을 보내지 않는 사람의 대화방 연결을 `1008`로 닫아요. `async with asyncio.timeout(10):`과 `except TimeoutError:`를 써요.
+`packing.py`에서 `AND status = '접수'`를 지우면 어떤 테스트가 실패할지 먼저 적고 `uv run pytest`를 실행해요. 확인했으면 되돌려요. 하나 더 해 보려면, 대화방에 연결하고 10초 안에 토큰을 보내지 않으면 `1008`로 닫게 만들어요. `async with asyncio.timeout(10):`과 `except TimeoutError:`를 써요.
 
 ## 명령어 요약
 
@@ -366,7 +366,7 @@ uv run pytest
 | 화면이 비어 있고 오류도 없어요 | `response_class=EventSourceResponse`가 빠졌어요 | `curl -i -N`으로 `content-type`이 `text/event-stream`인지 확인해요 |
 | 저장한 뒤 서버가 `Waiting for connections to close`에서 멈춰 있어요 | 열린 화면의 연결이 끝나기를 기다려요 | 10초 기다리거나 `Ctrl+C`로 종료하고 다시 실행해요 |
 | `FATAL: sorry, too many clients already` | 열린 화면이 데이터베이스 연결을 계속 쓰고 있어요 | `scope="function"`을 빠뜨린 `Depends(get_conn)`을 찾아요 |
-| `ImportError: cannot import name 'EventSourceResponse'` 또는 `No module named 'fastapi.sse'` | FastAPI가 0.135보다 낮아요 | `uv add "fastapi[standard]" --upgrade-package fastapi`를 실행해요 |
+| `ImportError: cannot import name 'EventSourceResponse'` 또는 `No module named 'fastapi.sse'` | FastAPI 버전이 0.135보다 낮아요 | `uv add "fastapi[standard]" --upgrade-package fastapi`를 실행해요 |
 | 토큰 없이 요청했는데 `200`이 와요 | `yield`가 있는 함수 안에서 확인했어요 | 경로에 `dependencies=[Depends(get_admin)]`을 적어요 |
 | `server rejected WebSocket connection: HTTP 403` | 맞는 WebSocket 주소가 없어요 | 주소가 `/chat/번호`인지 확인해요 |
 | 대화방 연결이 `1008`로 닫혀요 | 토큰이 만료됐거나 다른 고객의 방이에요 | 함께 온 이유를 읽고, 토큰 문제면 다시 로그인해요 |
@@ -384,7 +384,7 @@ python3 tools/gen.py slides && python3 tools/practice.py && python3 tools/verify
 node ../tools/build_player.js slides fastapi-realtime-slides.html
 ```
 
-- 끝 코드는 `../131-fastapi-first/tools/shop-api-steps/s206`에 있고, `demo.py`는 같은 폴더의 `s205`에서 시작해요. 버전: uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, PostgreSQL 18.7. 나머지는 `tools/out/res.json`의 `versions`에 있어요. 2026년 12월 28일에 코어 네 개짜리 Linux에서 실행했어요. 실제 포트는 API 8056, PostgreSQL 55496이고, 화면에는 8000, 5432, `my-pg`로 바꿔 적었어요. 시간은 세 번 재서 가운데 값을 썼어요. 세 번의 값은 `res.json`의 `facts.runs`에 있어요. 토큰은 `고객_토큰`, `관리자_토큰`으로 바꿔 적었어요.
+- 완성 코드는 `../131-fastapi-first/tools/shop-api-steps/s206`에 있고, `demo.py`는 같은 폴더의 `s205`에서 시작해요. 버전: uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, PostgreSQL 18.7. 나머지는 `tools/out/res.json`의 `versions`에 있어요. 2026년 12월 28일에 코어 네 개짜리 Linux에서 실행했어요. 실제 포트는 API 8056, PostgreSQL 55496이고, 화면에는 8000, 5432, `my-pg`로 바꿔 적었어요. 시간은 세 번 재서 가운데 값을 썼어요. 세 번의 값은 `res.json`의 `facts.runs`에 있어요. 토큰은 `고객_토큰`, `관리자_토큰`으로 바꿔 적었어요.
 - 13쪽과 28쪽의 브라우저 화면은 그림이에요. `tools/screens.mjs`가 `packing.html`과 `chat.html`을 jsdom으로 서버에 연결해 실행하고 글자를 읽었어요. 실제 브라우저에서는 확인하지 못했으니 수업 전에 한 번 열어 보세요. 18쪽의 결과는 커밋할 때 오류를 내는 트리거를 연습용 데이터베이스에 잠깐 만들고 실행한 것이에요.
 - 근거: FastAPI의 [Server-Sent Events](https://fastapi.tiangolo.com/tutorial/server-sent-events/), [WebSockets](https://fastapi.tiangolo.com/advanced/websockets/), [Dependencies with yield](https://fastapi.tiangolo.com/tutorial/dependencies/dependencies-with-yield/), MDN의 [Using server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events), [CloseEvent: code](https://developer.mozilla.org/en-US/docs/Web/API/CloseEvent/code)를 2026년 12월 28일에 확인했어요.
 

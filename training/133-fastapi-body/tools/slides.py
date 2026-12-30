@@ -69,7 +69,7 @@ for k, t_ in enumerate(["GET /", "GET /products", "GET /products/{product_id}"])
     x_ += tw(t_, 26) + 36 + 24
 o.append(p(f"position:absolute;left:{x_:.0f}px;top:{yy - 8}px;padding:6px 18px;border-radius:12px;border:3px dashed {RED};font-family:{MONO};font-size:26px;font-weight:700;color:{RED};white-space:nowrap", "POST /orders ?", fade(4)))
 o.append(caption(yy + 90, "상품을 조회하는 함수만 있고, 주문을 받는 함수는 아직 없어요", 5, size=30))
-W("why", o, "4강에서 만든 shop-api 서버를 실행하고, 2강에서 연습 서버에 보냈던 주문 요청을 보내 봐요. 메서드는 POST, 헤더는 Content-Type: application/json, 본문은 1번 상품 2개예요. curl의 옵션 순서만 2강과 다르고 요청은 같아요. 응답은 404 Not Found예요. 지금 서버에는 GET 요청을 받는 함수 세 개만 있고 POST /orders를 받는 함수가 없기 때문이에요. 2강 연습 서버는 오류 이유를 error에 적었는데 FastAPI는 detail에 적는다는 점도 확인하세요. 이제 주문을 받는 함수를 만들어요." + CURLN)
+W("why", o, "4강에서 만든 shop-api 서버를 실행하고, 2강에서 연습 서버에 보냈던 주문 요청을 보내 봐요. 메서드는 POST, 헤더는 Content-Type: application/json, 본문은 1번 상품 2개예요. curl의 옵션 순서만 2강과 다르고 요청은 같아요. 응답은 404 Not Found예요. 지금 서버에는 GET 요청을 받는 함수 세 개만 있고 POST /orders를 받는 함수가 없기 때문이에요. 2강 연습 서버는 오류 이유를 error에 적었는데 FastAPI는 detail에 적는다는 점도 확인하세요." + CURLN)
 
 # the 4강 way: query
 o = [sec("why_q")] + head(P1, "쿼리로 받으면 주문은 만들어져요")
@@ -110,7 +110,7 @@ W("why_q2", o, "이번에는 2강처럼 -d로 주문을 본문에 담아 보내�
 o = [sec("addr")] + head(P1, "주문 내용은 주소 대신 본문에 담아요")
 o.append(p(f"position:absolute;left:96px;top:200px;font-size:32px;font-weight:900;color:{HDR}", "주소(쿼리)에 담으면", fade(1)))
 ISS = [("항목이 늘수록 주소가 길어져요", "/orders?productId=1&qty=2&size=A5&color=blue&memo=…"),
-       ("주소의 길이에는 한계가 있어요", "너무 긴 주소는 서버가 받지 않아요"),
+       ("주소 길이에는 한계가 있어요", "너무 긴 주소는 서버가 받지 않아요"),
        ("주소는 서버 기록에 그대로 남아요", '"POST /orders?productId=1&qty=2 HTTP/1.1"')]
 for k, (a_, b_) in enumerate(ISS):
     yk = 280 + k * 200
@@ -132,7 +132,7 @@ for k, (nm, t_, c) in enumerate(PARTS):
 o.append(tag(LX, yk + 40, "항목이 많거나 길어도 여기에 담아요", BODY, 5, 28, lead=False))
 o.append(tag(LX, yk + 90, "주소에는 /orders만 남아요", BODY, 5, 28, lead=False))
 o.append(why("새로 만들 내용을 본문에 담으면 항목이 늘어도 주소는 /orders 그대로예요.", 6))
-W("addr", o, "주문을 주소에 담으면 세 가지가 불편해요. 항목이 늘 때마다 주소가 길어져요. 크기, 색, 배송 메모까지 붙이면 읽기 어려운 주소가 돼요. 주소의 길이에도 한계가 있어서 너무 길면 서버가 받지 않아요. 또 앞에서 본 것처럼 주소는 서버 기록에 그대로 남아요. 그래서 새로 만들 내용은 2강에서 본 요청의 네 부분 가운데 마지막인 본문에 담아요. 항목이 늘어도 주소는 /orders 그대로예요. 왼쪽 첫 번째 주소는 설명하려고 적은 예시이고, 세 번째 줄은 4쪽의 실제 서버 기록이에요.")
+W("addr", o, "주문을 주소에 담으면 항목이 늘 때마다 주소가 길어져요. 크기, 색, 배송 메모까지 붙이면 읽기 어렵고, 너무 길면 서버가 받지 않아요. 앞에서 본 것처럼 주소는 서버 기록에도 그대로 남아요. 그래서 새로 만들 내용은 2강에서 본 요청의 네 부분 가운데 마지막인 본문에 담아요. 항목이 늘어도 주소는 /orders 그대로예요. 왼쪽 첫 번째 주소는 설명하려고 적은 예시이고, 세 번째 줄은 4쪽의 실제 서버 기록이에요.")
 
 # big picture
 o = [sec("big")] + head(P1, "요청 본문이 검사를 거쳐 저장되기까지")
@@ -156,7 +156,7 @@ o.append(arrow(BX[2] - 10, R2 + BH / 2, BX[1] + BW + 10, R2 + BH / 2, SRV, 5, 5,
 o.append(arrow(BX[1] - 10, R2 + BH / 2, BX[0] + BW + 10, R2 + BH / 2, RESP, 6, 5, 18, dash=True, wipe=True))
 o.append(p(f"position:absolute;left:{BX[1] + 40}px;top:{R1 + BH + 40}px;width:{BW - 80}px;padding:10px 0;box-sizing:border-box;border-radius:12px;background:#FFFFFF;border:3px solid {RED};text-align:center;font-size:24px;font-weight:700;color:{RED};white-space:nowrap", "실패하면 ③ 없이 422 응답", fade(3)))
 o.append(caption(850, "직접 작성하는 코드는 ②의 클래스와 ③~⑤의 함수예요. JSON을 읽고 검사하는 일은 FastAPI와 Pydantic이 해요", 7, SUB, 28))
-W("big", o, "요청이 저장되기까지의 순서예요. 처음에 온 본문은 JSON 형식의 문자열이에요. FastAPI가 이 문자열을 읽고, OrderIn 모델에 적힌 대로 필드가 다 있는지, 타입과 범위가 맞는지 검사해요. 문자열 \"2\"처럼 정수로 바꿀 수 있는 값은 정수로 바꿔요. 검사를 통과하면 create_order가 실행되고, 매개변수 order에 OrderIn 객체가 들어와요. 함수는 이 객체로 새 주문 딕셔너리를 만들어 orders에 추가하고 반환해요. FastAPI가 반환값을 JSON으로 바꿔 응답해요. 검사에 실패하면 함수는 실행되지 않고 422 응답이 바로 나가요. 앞으로 나오는 화면에서도 모델은 갈색, 본문은 자주색, 서버 코드는 초록색, 응답은 청록색으로 칠해요.")
+W("big", o, "요청이 저장되기까지의 순서예요. 서버에 도착한 본문은 JSON 형식의 문자열이에요. FastAPI가 이 문자열을 읽고, OrderIn 모델에 적힌 대로 필드가 다 있는지, 타입과 범위가 맞는지 검사해요. 문자열 \"2\"처럼 정수로 바꿀 수 있는 값은 정수로 바꿔요. 검사를 통과하면 create_order가 실행되고, 매개변수 order에 OrderIn 객체가 들어와요. 함수는 이 객체로 새 주문 딕셔너리를 만들어 orders에 추가하고 반환해요. FastAPI가 반환값을 JSON으로 바꿔 응답해요. 검사에 실패하면 함수는 실행되지 않고 422 응답이 바로 나가요. 앞으로 나오는 화면에서도 모델은 갈색, 본문은 자주색, 서버 코드는 초록색, 응답은 청록색으로 칠해요.")
 
 # =====================================================================================================================
 # Part 2: BaseModel
@@ -177,8 +177,8 @@ o.append(note(1240, em.cy(17) + 24, 580, "1강에서 배운 타입 힌트와 같
 o.append(lspot_off(4))
 o.append(em.tint(4, 12, 1, SRV, 0.25))
 o.append(tag(1200, em.cy(12), "주문을 저장할 빈 리스트", SRV, 4, 26, mono=False))
-o.append(why("본문의 필드와 타입을 클래스에 모아 적으면, FastAPI가 읽어서 요청마다 검사해요.", 5))
-W("model", o, "main.py 맨 위에 from pydantic import BaseModel을 추가해요. Pydantic은 3강에서 fastapi[standard]를 설치할 때 함께 설치된 라이브러리예요. 그다음 주문 본문에 들어올 값을 클래스로 적어요. class OrderIn(BaseModel):은 BaseModel을 상속한 클래스를 만든다는 뜻이에요. 1강에서 읽어 보기만 했던 코드를 이번에는 직접 작성해요. 이렇게 데이터에 필요한 값을 정의한 클래스를 모델이라고 하고, 안에 적은 값 하나하나를 필드라고 해요. productId와 qty는 모두 정수 필드예요. __init__은 BaseModel이 만들어 주니 적지 않아요. 주문을 저장할 빈 리스트 orders도 만들어요. 지금은 두 필드가 모두 필수이고, 기본값은 3파트에서 추가해요.")
+o.append(why("본문의 필드와 타입을 클래스에 모아 적으면, FastAPI가 요청마다 이 클래스로 검사해요.", 5))
+W("model", o, "main.py 맨 위에 from pydantic import BaseModel을 추가해요. Pydantic은 데이터의 타입과 범위를 검사하는 라이브러리이고, 3강에서 fastapi[standard]를 설치할 때 함께 설치됐어요. 그다음 주문 본문에 들어올 값을 클래스로 적어요. class OrderIn(BaseModel):은 BaseModel을 상속한 클래스를 만든다는 뜻이에요. 1강에서 읽어 보기만 했던 코드를 이번에는 직접 작성해요. 이렇게 데이터에 필요한 값을 정의한 클래스를 모델이라고 하고, 안에 적은 값 하나하나를 필드라고 해요. productId와 qty는 모두 정수 필드예요. __init__은 BaseModel이 만들어 주니 적지 않아요. 주문을 저장할 빈 리스트 orders도 만들어요. 지금은 두 필드가 모두 필수이고, 기본값은 3파트에서 추가해요.")
 
 # the field names
 o = [sec("name")] + head(P2, "필드 이름은 JSON과 똑같이 productId로 적어요")
@@ -217,7 +217,7 @@ o.append(f'<div{rise(4)} style="position:absolute;left:1140px;top:{ep.cy(9):.0f}
          + p(f"font-size:24px;font-weight:700;color:{SUB}", "매개변수마다 값을 읽는 곳")
          + "".join(f'<div style="display:flex;flex-direction:row;gap:18px;margin-top:14px">' + p(f"width:330px;flex:none;font-family:{MONO};font-size:24px;font-weight:700;color:{c}", e(a_)) + p(f"font-size:24px;color:{INK}", e(b_)) + '</div>'
                    for a_, b_, c in [("product_id: int", "경로 (4강)", INK), ("maxPrice: int", "쿼리 (4강)", INK), ("order: OrderIn", "본문 (5강)", MDL)]) + '</div>')
-o.append(why("매개변수의 이름과 타입으로 읽을 곳이 정해져서, 요청에서 값을 꺼내는 코드를 쓰지 않아요.", 5))
+o.append(why("FastAPI가 매개변수의 이름과 타입으로 읽을 곳을 정해서, 값을 꺼내는 코드가 필요 없어요.", 5))
 W("post_route", o, "함수를 두 개 추가해요. 위에 있는 GET /orders는 저장된 주문 리스트를 그대로 반환해요. 아래가 주문을 받는 함수예요. 데코레이터를 @app.get 대신 @app.post로 적으면 POST 요청을 받아요. 주소는 둘 다 /orders이고 메서드만 달라요. 매개변수는 order: OrderIn 하나예요. 4강에서 product_id: int는 경로에서, maxPrice: int는 쿼리에서 읽었어요. 매개변수의 타입이 BaseModel을 상속한 클래스이면 FastAPI는 요청 본문에서 읽어요. 본문을 OrderIn으로 검사하고 객체로 만들어 order에 넣어요.")
 
 # first run
@@ -308,7 +308,7 @@ igc = max(k for k, r_ in enumerate(tm.lines) if r_[0] == "cmd")
 o.append(tm.lsp(3, igc + 1, len(tm.lines) - igc - 1, RED))
 o.append(lspot_off(4))
 o.append(caption(tm.top + tm.h + 50, "정수인지만 검사해서 50도 -3도 통과했어요. 받을 수량의 범위는 따로 정해야 해요", 4, size=30))
-W("hole_qty", o, "기본값을 추가한 서버에 몇 가지를 더 보내 봐요. 스프링노트 50개도, -3개도 주문으로 저장됐어요. 마지막 GET /orders의 응답에 두 주문이 그대로 있어요. 모델에는 qty가 정수라고만 적혀 있고, 50과 -3도 정수라서 검사를 통과한 거예요. 스프링노트는 4,500원이니 -3개 주문의 금액은 -13,500원이 돼요. 함수 안에서 if로 막을 수도 있지만, 다음 쪽에서는 모델에 범위를 적어요.")
+W("hole_qty", o, "기본값을 추가한 서버에 스프링노트 50개와 -3개를 주문했더니 둘 다 저장됐어요. 마지막 GET /orders의 응답에 두 주문이 그대로 있어요. 모델에는 qty가 정수라고만 적혀 있고, 50과 -3도 정수라서 검사를 통과했어요. 스프링노트는 4,500원이니 -3개 주문의 금액은 -13,500원이 돼요. 함수 안에서 if로 막을 수도 있지만, 다음 쪽에서는 모델에 범위를 적어요.")
 
 o = [sec("field")] + head(P3, "Field(ge=1, le=10)로 1개부터 10개까지만 받아요")
 ei = ed(96, 196, 1728, "final", 1, 2, 30)

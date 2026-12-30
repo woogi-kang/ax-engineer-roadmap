@@ -62,7 +62,7 @@
     "200 {\"id\": 2, \"name\": \"볼펜\", \"price\": 5000, \"soldOut\": true}",
     "404 {\"detail\": \"9번 상품은 없어요\"}"
    ],
-   "diff": "고쳐 보는 셀이에요. 없는 9번 상품이 `200`으로 나가요. 한 줄만 바꿔서 `404`와 `detail`이 나오게 해 보세요. 브라우저에서는 FastAPI를 실행할 수 없어서, `HTTPException`을 받아 상태 코드와 본문을 출력하는 `send`와 6쪽의 `find_product`를 미리 준비해 뒀어요."
+   "diff": "없는 9번 상품이 `200`으로 나가요. 한 줄만 바꿔서 `404`와 `detail`이 나오게 해 보세요. 브라우저에서는 FastAPI를 실행할 수 없어서, `HTTPException`을 받아 상태 코드와 본문을 출력하는 `send`와 6쪽의 `find_product`를 미리 준비해 뒀어요."
   },
   {
    "id": "who",
@@ -126,7 +126,7 @@
    "expect": [
     "{\"id\": 1, \"name\": \"스프링노트\", \"price\": 4500, \"soldOut\": false}"
    ],
-   "diff": "고쳐 보는 셀이에요. `-> Product`가 응답에서 필드를 빼는 일을 직접 코드로 만들어요. 관리자 메모가 응답에 들어가지 않게 `for` 줄을 고쳐 보세요. 고친 뒤 `row`의 `price`를 `prise`로 바꾸면 `KeyError`가 나요. FastAPI에서는 이때 500을 보내요."
+   "diff": "`-> Product`가 응답에서 필드를 빼는 일을 직접 코드로 만들어요. 관리자 메모가 응답에 들어가지 않게 `for` 줄을 고쳐 보세요. 고친 뒤 `row`의 `price`를 `prise`로 바꾸면 `KeyError`가 나요. FastAPI에서는 이때 500을 보내요."
   },
   {
    "id": "model",
@@ -177,9 +177,9 @@
    "code": "import json\n\nanswers = [\n    (400, '{\"detail\":\"볼펜 상품은 품절이에요\"}'),\n    (422, '{\"detail\":[{\"type\":\"greater_than_equal\",\"loc\":[\"body\",\"qty\"],\"msg\":\"Input should be greater than or equal to 1\",\"input\":0,\"ctx\":{\"ge\":1}}]}'),\n]\n\nfor status, text in answers:\n    data = json.loads(text)\n    print(\"안내: \" + data[\"detail\"])",
    "expect": [
     "안내: 볼펜 상품은 품절이에요",
-    "안내: qty 칸을 다시 봐 주세요"
+    "안내: qty 값을 다시 봐 주세요"
    ],
-   "diff": "고쳐 보는 셀이에요. 422의 `detail`은 리스트라서 문자열과 `+`로 이을 수 없어요. 422일 때는 `loc`에서 필드 이름을 꺼내 `안내: qty 칸을 다시 봐 주세요`가 출력되게 고쳐 보세요. 두 본문은 수업 서버가 실제로 보낸 응답이에요."
+   "diff": "422의 `detail`은 리스트라서 문자열과 `+`로 이을 수 없어요. 422일 때는 `loc`에서 필드 이름을 꺼내 `안내: qty 값을 다시 봐 주세요`가 출력되게 고쳐 보세요. 두 본문은 수업 서버가 실제로 보낸 응답이에요."
   },
   {
    "id": "ret",
@@ -255,7 +255,7 @@
     "201 {\"id\": 1, \"productId\": 1, \"qty\": 2, \"status\": \"접수\"}",
     "남은 주문: 1 건"
    ],
-   "diff": "고쳐 보는 셀이에요. 앞의 두 주문은 400으로 거절했는데 목록에는 세 건이 남고, 스프링노트의 주문 번호도 3이에요. 한 줄을 옮겨서 정상 주문만 목록에 남겨 보세요. 브라우저에서는 FastAPI를 실행할 수 없어서, `HTTPException`을 받아 상태 코드와 본문을 출력하는 `send`와 6쪽의 `find_product`를 미리 준비해 뒀어요."
+   "diff": "앞의 두 주문은 400으로 거절했는데 목록에는 세 건이 남고, 스프링노트의 주문 번호도 3이에요. 한 줄을 옮겨서 정상 주문만 목록에 남겨 보세요. 브라우저에서는 FastAPI를 실행할 수 없어서, `HTTPException`을 받아 상태 코드와 본문을 출력하는 `send`와 6쪽의 `find_product`를 미리 준비해 뒀어요."
   },
   {
    "id": "three",

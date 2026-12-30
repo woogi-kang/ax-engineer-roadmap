@@ -40,7 +40,7 @@ CELLS = [
     cell("life", "life", "5초 뒤에 만료되는 값 저장하기", [step("life", "set note 4500 ex 5", "redis-cli 안에서 입력해요."), step("life", "ttl note"), step("life", "ttl note", "2초쯤 뒤에 다시 확인했어요.", 1), step("life", "get note", "5초가 지나서 키가 지워졌어요.")]),
     cell("incr", "incr", "횟수를 세고 만료 시간 정하기", [step("incr", "incr visits"), step("incr", "incr visits", None, 1), step("incr", "expire visits 60"), step("incr", "ttl visits")]),
     cell("hit", "saved", "접속 횟수를 다시 세고 캐시 확인하기", [step("count_redis", COUNT, "캐시가 빈 상태에서 시작했어요. 접속이 100번에서 1번으로 줄었어요."), step("hit", PRODUCTS, "Redis에 저장한 목록으로 응답해요."), step("hit_redis", "ttl products", "60초 가운데 남은 시간이에요.")]),
-    cell("stale", "stale", "가격을 바꾸고 상품 목록 다시 조회하기", [step("stale", PUT), step("stale", PRODUCTS, "캐시를 지우지 않아서 아직 4,500원이에요."), step("stale_redis", "ttl products", "이 시간 동안 옛 가격이 더 나와요.")]),
+    cell("stale", "stale", "가격을 바꾸고 상품 목록 다시 조회하기", [step("stale", PUT), step("stale", PRODUCTS, "캐시를 지우지 않아서 아직 4,500원이에요."), step("stale_redis", "ttl products", "이 시간이 지날 때까지 옛 가격이 나와요.")]),
     cell("race", "zero", "커밋하기 전에 지울 때와 커밋한 뒤에 지울 때", [step("race_early_slow", RACE, "UPDATE 바로 다음 줄에서 지웠어요. 커밋은 1초 늦췄어요."), step("race_end_slow", RACE, "커밋한 다음에 지웠어요.")]),
     cell("limit", "six", "틀린 비밀번호 일곱 번 보내기", [step("limit", find("limit", "for n in $(seq 7)"), "여섯 번째부터 429예요."), step("limit_redis", "get login:haneul"), step("limit_right", find("limit_right", "curl -i"), "맞는 비밀번호로 보내도 1분 동안은 429예요.")]),
     cell("off", "guard", "Redis를 끄고 상품 목록 조회하기", [step("off500", "curl -i localhost:8000/products", "except가 없을 때의 응답이에요."), step("guard", find("guard", "curl -s -o"), "except를 추가한 뒤의 응답이에요. 데이터베이스에서 읽었어요.", 2)]),

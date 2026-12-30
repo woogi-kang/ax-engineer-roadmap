@@ -55,7 +55,7 @@
     "{'id': 3, 'name': '필통', 'price': 5500}",
     "{'message': '9번 상품은 없어요'}"
    ],
-   "diff": "코드를 고쳐 보세요. 2번 상품을 지운 목록이라 리스트의 순서와 상품 번호가 달라요. 3번을 찾으면 필통이, 없는 9번을 찾으면 안내 메시지가 나오도록 `read_product`를 고쳐요."
+   "diff": "2번 상품을 지운 목록이라 리스트의 순서와 상품 번호가 맞지 않아요. 3번을 찾으면 필통이, 없는 9번을 찾으면 안내 메시지가 나오도록 `read_product`를 고쳐요."
   },
   {
    "id": "text",
@@ -69,7 +69,7 @@
     "3 <class 'int'>",
     "찾았어요: 필통"
    ],
-   "diff": "코드를 고쳐 보세요. 주소에서 꺼낸 `3`이 문자열이라 3번 필통을 찾지 못해요. 둘째 줄에서 정수로 바꾸세요. FastAPI에서는 `product_id: int`라고 적으면 이 변환을 대신 해요."
+   "diff": "주소에서 꺼낸 `3`이 문자열이라 3번 필통을 찾지 못해요. 둘째 줄에서 정수로 바꾸세요. `product_id: int`라고 적으면 FastAPI가 이 변환을 대신 해요."
   },
   {
    "id": "e422",
@@ -116,12 +116,12 @@
    "page": 15,
    "part": "4 · 422 응답 읽기",
    "title": "422 본문에서 틀린 값 꺼내기",
-   "code": "import json\n\nbodies = [\n    '{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"path\",\"product_id\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"abc\"}]}',\n    '{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"query\",\"maxPrice\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"abc\"}]}',\n]\n\nfor text in bodies:\n    data = json.loads(text)\n    error = data[\"detail\"]\n    print(error[\"loc\"][1], \"칸에 보낸 값:\", error[\"input\"])",
+   "code": "import json\n\nbodies = [\n    '{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"path\",\"product_id\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"abc\"}]}',\n    '{\"detail\":[{\"type\":\"int_parsing\",\"loc\":[\"query\",\"maxPrice\"],\"msg\":\"Input should be a valid integer, unable to parse string as an integer\",\"input\":\"abc\"}]}',\n]\n\nfor text in bodies:\n    data = json.loads(text)\n    error = data[\"detail\"]\n    print(error[\"loc\"][1], \"입력값:\", error[\"input\"])",
    "expect": [
-    "product_id 칸에 보낸 값: abc",
-    "maxPrice 칸에 보낸 값: abc"
+    "product_id 입력값: abc",
+    "maxPrice 입력값: abc"
    ],
-   "diff": "코드를 고쳐 보세요. 틀린 값이 여러 개일 수 있어서 `detail`은 목록이에요. 한 곳을 고쳐 두 줄이 출력되게 하세요. 두 본문은 수업 서버가 실제로 보낸 422 응답이에요."
+   "diff": "지금 실행하면 `TypeError`가 나요. 틀린 값이 여러 개일 수 있어서 `detail`이 목록이기 때문이에요. 한 곳을 고쳐 두 줄이 출력되게 하세요. 두 본문은 수업 서버가 실제로 보낸 422 응답이에요."
   },
   {
    "id": "query",
@@ -169,13 +169,13 @@
    "page": 19,
    "part": "5 · 쿼리 매개변수",
    "title": "0을 보냈을 때와 생략했을 때 구분하기",
-   "code": "products = [\n    {\"id\": 1, \"name\": \"스프링노트\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"볼펜\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"필통\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"가위\", \"price\": 4800, \"soldOut\": False},\n]\n\n\ndef read_products(maxPrice=None):\n    if not maxPrice:\n        return products\n    return [p for p in products if p[\"price\"] <= maxPrice]\n\n\nfor maxPrice in (None, 4800, 0):\n    print(maxPrice, [p[\"name\"] for m in read_products(maxPrice)])",
+   "code": "products = [\n    {\"id\": 1, \"name\": \"스프링노트\", \"price\": 4500, \"soldOut\": False},\n    {\"id\": 2, \"name\": \"볼펜\", \"price\": 5000, \"soldOut\": True},\n    {\"id\": 3, \"name\": \"필통\", \"price\": 5500, \"soldOut\": False},\n    {\"id\": 4, \"name\": \"가위\", \"price\": 4800, \"soldOut\": False},\n]\n\n\ndef read_products(maxPrice=None):\n    if not maxPrice:\n        return products\n    return [p for p in products if p[\"price\"] <= maxPrice]\n\n\nfor maxPrice in (None, 4800, 0):\n    print(maxPrice, [p[\"name\"] for p in read_products(maxPrice)])",
    "expect": [
     "None ['스프링노트', '볼펜', '필통', '가위']",
     "4800 ['스프링노트', '가위']",
     "0 []"
    ],
-   "diff": "코드를 고쳐 보세요. 0원 이하를 요청했는데 상품 네 개가 모두 나와요. 쿼리를 생략했을 때만 전체 목록을 반환하게 하세요."
+   "diff": "지금은 0원 이하를 요청해도 상품 네 개가 모두 나와요. 쿼리를 생략했을 때만 전체 목록을 반환하게 하세요."
   },
   {
    "id": "split",
@@ -190,7 +190,7 @@
     "경로 /products/3 | 쿼리 없음",
     "경로 /products/3 | 쿼리 maxPrice=5000"
    ],
-   "diff": "코드를 고쳐 보세요. 둘째 주소에는 물음표가 없어서 `IndexError`가 나요. 쿼리가 없으면 `없음`이라고 출력하게 하세요."
+   "diff": "둘째 주소에는 물음표가 없어서 `IndexError`가 나요. 쿼리가 없으면 `없음`이라고 출력하게 하세요."
   },
   {
    "id": "slash",

@@ -55,7 +55,7 @@ NEXT = '''def next_step(status):
 for status in (201, 401, 409, 422, 503, None):
     print(status, next_step(status))'''
 CELLS = [
-    {**head("cards", "first_run", "상황 열세 가지를 한 번에 보내기"), "steps": [step("cards_start", "고치기 전이에요. 품절은 400, 405는 세 줄, 마지막 줄은 404예요.")]},
+    {**head("cards", "first_run", "상황 열세 가지를 한 번에 보내기"), "steps": [step("cards_start", "고치기 전이에요. 품절된 볼펜은 400, 주문 취소 두 줄과 다른 고객의 주문은 405, 마지막 줄은 404예요.")]},
     {**head("moved", "gone", "옮긴 주소로 주문 보내기"), "steps": [step("moved_302", "302로 옮겼을 때예요. 200이 왔지만 본문은 주문 목록이에요."), step("moved_308", "308로 바꾸고 같은 명령을 실행했어요. 201이 오고 새 주문이 생겼어요.")]},
     {**head("three", "three", "품절된 볼펜에 다른 상태 코드 보내기"), "chain": "three", "kind": "python", "code": ORDER,
      "expect": ["필통 한 개 201", "필통 0개 422", "99번 상품 400", "품절된 볼펜 409"], "diff": "99번 상품과 품절된 볼펜이 둘 다 `400`이에요. 요청에는 틀린 값이 없는데 지금 재고 상태와 맞지 않는 쪽만 다른 상태 코드로 바꿔요."},

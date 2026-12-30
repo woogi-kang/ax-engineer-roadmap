@@ -21,7 +21,7 @@
 ## 시작하기 전에
 
 - [FastAPI 11강](../189-fastapi-structure)을 마친 `~/shop-api`에서 이어서 해요. 파이썬 파일 여섯 개(`main.py`, `products.py`, `orders.py`, `models.py`, `db.py`, `settings.py`)와 `.env`, `shop.sql`이 있어야 해요.
-- [파이썬 프로그래밍 19강](../176-pytest)의 `assert`, 실패 화면 읽기, `parametrize`와 [FastAPI 8강](../136-fastapi-postgres)의 `get_conn`, `Depends`, ROLLBACK을 배운 상태에서 시작해요.
+- [파이썬 프로그래밍 19강](../176-pytest)의 `assert`, 실패 화면 읽기, `parametrize`와 [FastAPI 8강](../136-fastapi-postgres)의 `get_conn`, `Depends`, ROLLBACK을 알고 있어야 해요.
 - `my-pg` 컨테이너를 켜 둬요. 꺼져 있으면 `docker start my-pg`를 실행해요. Windows에서는 Git Bash를 써요.
 
 ## 구성
@@ -63,7 +63,7 @@ curl의 `-X POST`와 주소는 `client.post("/products", …)`로 적고, `-d`�
 | 고장 두 곳 | 보낸 요청 두 번이 모두 정상이었어요 | 0.30초 만에 `2 failed, 12 passed` |
 | 고친 뒤 다시 확인할 때 | 요청을 처음부터 다시 보내요 | `uv run pytest -q`를 다시 실행해요 |
 
-한 곳을 고치고 다시 실행하면 `1 failed`, 두 곳을 모두 고치면 `14 passed`로 바뀌어요. 테스트에 적어 둔 요청은 급할 때도 빠지지 않고 매번 확인돼요.
+한 곳을 고치고 다시 실행하면 `1 failed`, 두 곳을 모두 고치면 `14 passed`로 바뀌어요. 급할 때도 테스트에 적어 둔 요청은 빠뜨리지 않고 모두 보내요.
 
 ### 두 번째 실행부터 실패하는 이유 (5~6쪽)
 
@@ -85,11 +85,11 @@ curl의 `-X POST`와 주소는 `client.post("/products", …)`로 적고, `-d`�
 
 COMMIT하지 않은 상품은 저장한 연결에서만 보여요. 테스트에서 목록을 조회하면 지우개까지 다섯 개가 나오지만, 같은 순간에 psql로 `shop_test`를 조회하면 네 개만 나와요.
 
-ROLLBACK해도 IDENTITY 번호는 되돌아가지 않아요. 새 상품의 `id`를 5로 적은 테스트는 다음 실행에서 `assert 6 == 5`로 실패하므로, 응답에서 받은 `id`를 변수에 저장해서 써요(26쪽).
+상품은 취소돼도 IDENTITY가 이미 쓴 번호는 다시 나오지 않아요. 그래서 새 상품의 `id`를 5로 적은 테스트는 다음 실행에서 `assert 6 == 5`로 실패해요. 번호를 직접 적지 말고 응답에서 받은 `id`를 변수에 저장해서 써요(26쪽).
 
 ### 준비와 정리 코드를 fixture로 묶기 (17~22쪽)
 
-테스트마다 연결을 열고 되돌리는 코드를 적으면 14번 반복해야 하고, `assert`가 실패했을 때 그 아래의 정리 코드가 실행되지 않아요. pytest의 fixture는 테스트에 필요한 값을 준비하고 정리하는 함수예요. `yield` 위에는 준비 코드를, 아래에는 정리 코드를 적어요.
+연결을 열고 되돌리는 코드를 테스트마다 적으면 같은 코드를 14번 적어야 하고, `assert`가 실패했을 때 그 아래의 정리 코드도 실행되지 않아요. pytest의 fixture는 테스트에 필요한 값을 준비하고 정리하는 함수예요. `yield` 위에는 준비 코드를, 아래에는 정리 코드를 적어요.
 
 테스트의 매개변수에 `client`라고 적으면 pytest가 이름이 같은 fixture를 실행하고 `yield`로 넘긴 값을 전달해요. `client`는 `conn`을 매개변수로 받기 때문에 `conn`이 먼저 준비되고, 정리할 때는 `client`가 먼저예요. 테스트가 실패해도 정리 코드는 실행돼요.
 
@@ -100,7 +100,7 @@ ROLLBACK해도 IDENTITY 번호는 되돌아가지 않아요. 새 상품의 `id`�
 | 방법 | 장점 | 단점 |
 | --- | --- | --- |
 | `TestClient`와 ROLLBACK | 서버 없이 14개를 0.20초에 실행하고, 끝나면 데이터가 처음 상태로 돌아가요 | 교체한 `get_conn`의 고장은 찾지 못해요. COMMIT을 빠뜨린 `get_conn`으로 바꿔도 `14 passed`가 나와요 |
-| 테스트마다 `shop.sql` 다시 실행 | COMMIT까지 그대로 실행하고, `id`도 매번 같은 번호에서 시작해요 | 테스트마다 테이블을 지우고 새로 만드는 시간이 들어요 |
+| 테스트마다 `shop.sql` 다시 실행 | COMMIT까지 서버와 똑같이 실행하고, `id`도 매번 같은 번호에서 시작해요 | 테스트마다 테이블을 지우고 새로 만드는 시간이 들어요 |
 | 서버를 켜고 curl로 확인 | 원래 `get_conn`으로 저장되는 것까지 확인해요 | 응답을 사람이 읽어야 하고, 코드를 고칠 때마다 다시 보내야 해요 |
 
 테스트가 모두 통과해도 적지 않은 요청은 확인되지 않아요. `replace_product`의 SQL에서 `WHERE`를 빠뜨려 상품이 모두 필통으로 바뀌어도, PUT 테스트가 없으면 14개는 통과해요. 브라우저가 검사하는 9강의 CORS와 여러 고객이 동시에 보내는 요청도 이 방식으로는 확인할 수 없어요. 한 테스트에서 데이터베이스 오류가 나면 같은 연결에 실패한 트랜잭션이 남으니, 그다음 요청은 새 테스트로 나눠 적어요.
@@ -155,7 +155,7 @@ docker exec -i my-pg psql -U postgres -d shop_test < shop.sql
 docker exec -it my-pg psql -U postgres -d shop_test -c "SELECT count(*) FROM products"
 ```
 
-마지막 명령의 결과가 `4`이면 준비가 끝났어요. 데이터베이스는 한 번만 만들면 돼요.
+마지막 명령의 결과가 `4`이면 준비가 끝났어요. `shop_test`는 한 번만 만들면 돼요.
 
 ### 3. get_conn을 get_test_conn으로 교체하기
 
@@ -209,7 +209,7 @@ def test_create_product():
 
 ### 5. fixture로 옮기기
 
-준비와 정리 코드를 `conftest.py`로 옮겨요. pytest가 이 이름의 파일을 찾아 읽으므로 이름을 바꾸면 안 돼요.
+준비와 정리 코드를 `conftest.py`로 옮겨요. pytest가 이 이름으로 파일을 찾으니 다른 이름을 쓰지 마세요.
 
 ```python
 import psycopg
@@ -342,7 +342,7 @@ def test_put_changes_one_product(client):
     assert [p["name"] for p in products] == ["스프링노트", "볼펜", "필통", "가위"]
 ```
 
-상품 이름이 `['필통', '필통', '필통', '필통']`로 나와 실패하는 것을 확인한 다음, 지운 두 곳을 되돌리면 `15 passed`가 나와요. 13강은 테스트 14개에서 시작해요. 강의와 개수를 맞추려면 `test_put.py`를 지워요. 남겨 둬도 되지만 13강에 나오는 테스트 개수보다 하나 많게 나와요.
+상품 이름이 `['필통', '필통', '필통', '필통']`로 나와 실패하는 것을 확인한 다음, 지운 두 곳을 되돌리면 `15 passed`가 나와요. 13강은 테스트 14개에서 시작해요. 강의와 개수를 맞추려면 `test_put.py`를 지워요. 남겨 두면 13강 화면보다 테스트가 하나 많게 나와요.
 
 ## 명령어 요약
 

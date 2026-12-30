@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CH = os.path.dirname(HERE)
 SC = json.load(open(os.path.join(HERE, "out", "res.json"), encoding="utf-8"))["scenes"]
 _, PAGE, RANGES = parts_of(CH)
-CUT = " 긴 출력에서 볼 줄만 옮겼고, 서버 기록의 시각과 요청 번호는 뺐어요."
+CUT = " 긴 출력에서 필요한 줄만 옮겼고, 서버 기록의 시각과 요청 번호는 뺐어요."
 
 
 def step(scene, note, keep=None, cwd="~/my-shop", i=0):
@@ -52,16 +52,16 @@ console.log(order(headers));
 '''
 API = "~/shop-api"
 CELLS = [
-    cell("green", "allgreen", "두 폴더에서 테스트 실행하기", [step("unit", "화면 테스트 여덟 개가 통과했어요. 볼 줄만 옮겼어요.", ["✓ src/components", "✓ src/App", "Test Files", "Tests"]), step("api", "API 테스트 예순여섯 개가 통과했어요.", None, API)]),
+    cell("green", "allgreen", "두 폴더에서 테스트 실행하기", [step("unit", "화면 테스트 여덟 개가 통과했어요. 필요한 줄만 옮겼어요.", ["✓ src/components", "✓ src/App", "Test Files", "Tests"]), step("api", "API 테스트 예순여섯 개가 통과했어요.", None, API)]),
     cell("together", "refused", "토큰 없이 주문하기", [step("together", "화면의 주문 버튼이 보내는 것과 같은 요청이에요. 토큰이 없어서 401로 거절돼요.")]),
     cell("guard", "guard", "데이터베이스를 만들고 안전장치 확인하기", [step("createdb", "아무것도 출력되지 않으면 만들어진 거예요.", None, API), step("guard", ".env에 적힌 데이터베이스가 shop_demo라서 지우지 않고 멈췄어요.", None, API)]),
-    cell("first", "first", "두 서버를 켜고 첫 테스트 실행하기", [step("first", "서버 켜기, 테스트, 서버 끄기를 명령 하나로 해요." + CUT, ["Application startup complete", "GET /health", "Running", "✓", "1 passed"])]),
+    cell("first", "first", "두 서버를 켜고 첫 테스트 실행하기", [step("first", "명령 하나로 두 서버를 켜고, 테스트하고, 다시 꺼요." + CUT, ["Application startup complete", "GET /health", "Running", "✓", "1 passed"])]),
     cell("header", "header", "주문에 토큰 넣어 보내기", chain="header", kind="js", code=HEADER, expect=["201 1번 주문을 받았어요"],
          diff="토큰을 받고도 보내지 않아서 401이 나와요. `headers`를 만드는 줄에 `...authHeader()`를 추가해서 주문이 되게 고쳐 보세요."),
     cell("forgot", "forgot", "토큰을 빠뜨렸을 때와 고친 뒤 비교하기", [step("no_header", "LoginBox만 추가했을 때예요." + CUT, ["POST /token 200", "POST /orders 401", "✘", "Locator:", "Error: element(s) not found", "1 failed"]),
                                                 step("order_ok", "ProductCard까지 고친 뒤예요." + CUT, ["POST /token 200", "POST /orders 201", "✓", "1 passed"])]),
     cell("fake", "fakereal", "실제 응답 확인하기", [step("products", "category가 없어요. 테스트의 가짜 응답도 이 형식으로 고쳐요.", None, API),
-                                            step("unit_real", "가짜 응답에서 분류를 지운 뒤예요. 볼 줄만 옮겼어요.", ["✓ 주문하면", "× 조건 지우기", "Tests  1 failed"])]),
+                                            step("unit_real", "가짜 응답에서 분류를 지운 뒤예요. 필요한 줄만 옮겼어요.", ["✓ 주문하면", "× 조건 지우기", "Tests  1 failed"])]),
     cell("lost", "lost", "저장되지 않은 주문 찾기", [step("e2e_commit", "db.py에서 COMMIT이 빠진 코드예요. 주문은 201인데 출고 화면에 나오지 않아요." + CUT, ["Running", "✓", "✓", "rolling back returned connection", "POST /orders 201", "✘", "✘", "Locator:", "2 failed", "2 passed"]),
                                          step("api_commit", "같은 코드로 실행해도 API 테스트는 모두 통과해요.", None, API)]),
 ]

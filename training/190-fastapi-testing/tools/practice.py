@@ -1,4 +1,4 @@
-"""이 챕터의 실습 칸이에요. practice.json을 다시 써요.
+"""이 강의의 직접 해 보기예요. practice.json을 다시 써요.
 
     python3 tools/practice.py
 
@@ -52,7 +52,7 @@ replay("find", "x_red", "실제 상황", "동료가 고친 코드에서 고장 �
        step("x_change", 0, "4,900원 이하 상품은 제대로 나와요."), step("x_change", 3, "가위가 빠졌고 품절 안내가 달라졌어요. E 줄과 요약만 옮겼어요.", E_),
        step("x_change", 4, "products.py의 <를 <=로 되돌리고 다시 실행했어요.", E_), step("x_change", 5, "orders.py의 if도 다시 둘로 나눴어요."))
 replay("commit", "x_commit", "실제 상황", "테스트는 통과하는데 상품이 저장되지 않는 서버",
-       step("x_commit", 0, "get_conn에서 COMMIT이 빠졌는데도 14개가 통과해요."), step("x_commit", 1, "서버를 켜고 등록하면 id 5번을 응답해요."), step("x_commit", 2, "바로 조회하면 없는 상품이에요. COMMIT하지 않아 저장되지 않았어요."))
+       step("x_commit", 0, "get_conn에서 COMMIT이 빠졌는데도 14개가 통과해요."), step("x_commit", 1, "서버를 켜고 등록하면 201과 함께 5번 상품이 와요."), step("x_commit", 2, "바로 조회하면 없는 상품이에요. COMMIT하지 않아 저장되지 않았어요."))
 
 v = RES["versions"]
 data = {"v": 1, "kind": "replay", "source": "190-fastapi-testing/tools/practice.py. 화면은 tools/demo.py가 pytest 9.2.0, FastAPI 0.168.3, PostgreSQL 18.6에서 실행한 것이에요.", "cells": CELLS}

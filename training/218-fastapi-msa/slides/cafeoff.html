@@ -10,5 +10,5 @@
 <div data-build-in="rise order 1" style="position:absolute;left:96px;top:748px;width:830px;box-sizing:border-box;padding-left:24px;border-left:6px solid #1F8A4C"><p style="font-size:36px;line-height:1.5;color:#1D2330;word-break:keep-all"><b style="color:#1F8A4C">사진 조회</b>는 다른 서버가 필요 없어서 계속 돼요.</p></div>
 <div data-build-in="rise order 2" style="position:absolute;left:990px;top:748px;width:834px;box-sizing:border-box;padding-left:24px;border-left:6px solid #A33131"><p style="font-size:36px;line-height:1.5;color:#1D2330;word-break:keep-all"><b style="color:#A33131">사진 업로드</b>는 shop-api에서 확인해야 해서 함께 멈춰요.</p></div>
 <p data-build-in="rise order 3" style="position:absolute;left:96px;top:918px;width:1728px;font-size:42px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">서로 보내는 요청이 적은 기능을 분리해야 해요</p>
-<aside>반대로 shop-api를 종료했어요. 사진 목록은 그대로 나오지만 사진 업로드는 503이에요. 관리자인지, 있는 상품인지 확인할 서버가 꺼졌기 때문이에요. 서버를 나눠도 요청을 주고받는 기능은 서로 영향을 받아요. 그래서 어디서 나눌지 정할 때는 기능의 크기보다 요청이 얼마나 오가는지를 봐요. 주문과 상품을 나누면 주문을 받을 때마다 가격을 요청해야 해요. 사진은 올릴 때만 확인 요청을 보내니 비교적 나누기 좋은 기능이에요.</aside>
+<aside>반대로 shop-api를 종료했어요. 사진 목록은 그대로 나오지만 사진 업로드는 503이에요. 관리자인지, 있는 상품인지 확인할 서버가 꺼졌기 때문이에요. 서버를 나눠도 요청을 주고받는 기능은 서로 영향을 받아요. 어디서 나눌지 정할 때 기능의 크기보다 요청이 얼마나 오가는지를 보는 이유예요. 주문과 상품을 나누면 주문을 받을 때마다 가격을 요청해야 해요. 사진은 올릴 때만 확인 요청을 보내니 비교적 나누기 좋은 기능이에요.</aside>
 </section>

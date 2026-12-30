@@ -29,7 +29,7 @@ for yy, t_, c_, r_, o_ in ((300, "DELETE /products/4", "#C74B4B", "401", 3), (54
     cov.append(arrow(1190, yy, 1420, 540 + (yy - 540) * 0.35, c_, o_, 5, 20))
     cov.append(dot(1010, yy, t_, c_, fade(o_), 24))
     cov.append(p(f"position:absolute;left:{1250}px;top:{yy - 62 if yy < 700 else yy + 6}px;font-family:{MONO};font-size:34px;font-weight:700;color:{lt(RED) if r_ == '401' else lt(OR) if r_ == '403' else lt(GR)}", r_, fade(o_)))
-W("cover", cov, "쇼핑몰 API에 로그인을 추가해요. 지금은 주소만 알면 누구나 상품을 지울 수 있어요. 강의를 마치면 토큰이 없는 요청은 401, 고객의 토큰으로 보낸 요청은 403, 관리자의 토큰으로 보낸 요청만 204를 받아요. 고객은 로그인한 뒤 자기 주문만 보게 되고, 고칠 곳은 12강에서 만든 테스트로 찾아요.")
+W("cover", cov, "쇼핑몰 API에 로그인을 추가해요. 지금은 주소만 알면 누구나 상품을 지울 수 있어요. 강의를 마치면 같은 DELETE 요청이라도 토큰이 없으면 401, 고객의 토큰이면 403을 보내고, 관리자의 토큰일 때만 상품을 지우고 204를 보내요. 고객은 로그인해서 자기 주문만 봐요. 로그인을 추가하느라 함께 고쳐야 할 곳은 12강에서 만든 테스트로 찾아요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
@@ -46,7 +46,7 @@ o.append(t1.box(2, t1.find('"price":100'), '"price":100', RED))
 o.append(tag(t1.xs(t1.find('"price":100'), t1.lines[t1.find('"price":100')][1]) + 40, t1.y(t1.find('"price":100')), "4,500원에서 100원으로", lt(RED), 2, 26))
 i_ = t1.find("/orders")
 o.append(tag(t1.xs(i_ + 1, t1.lines[i_ + 1][1]) + 40, t1.y(i_ + 1), "다른 고객의 주문도 보여요", lt(RED), 3, 26))
-o.append(caption(t1.top + t1.h + 40, "이 상태에서도 12강 테스트 14개는 모두 통과해요. 권한을 확인하는 테스트가 없어요", 4, size=34))
+o.append(caption(t1.top + t1.h + 40, "이 상태에서도 12강 테스트 14개는 모두 통과해요. 권한을 확인하는 테스트가 없어서예요", 4, size=34))
 W("open", o, "12강을 마친 서버에 로그인하지 않고 요청을 보냈어요. DELETE는 204를 받았고 가위가 상품 목록에서 사라졌어요. PUT으로 4,500원이던 스프링노트를 100원으로 바꿨고, GET /orders로는 다른 고객의 주문까지 조회했어요. 서버에는 요청을 보낸 사람이 누구인지 확인하는 코드가 없어요. 이 상태에서도 12강 테스트 14개는 모두 통과해요. 관리자만 지울 수 있다는 규칙을 테스트에 적지 않았기 때문이에요. 이 화면과 뒤의 화면에서는 설명에 필요 없는 응답 헤더를 뺐어요." + REALN)
 
 o = [sec("who")] + head(P1, "서버가 확인할 두 가지, 로그인과 권한")
@@ -57,7 +57,7 @@ for k, (q, c, name, code_, body_, fn) in enumerate((("누구인가요?", CLI, "�
              + p(f"font-family:{MONO};font-size:64px;font-weight:700;color:{RED};margin-top:12px", code_) + p(f"font-size:30px;line-height:1.45;color:{INK};word-break:keep-all", body_)
              + p(f"font-size:26px;color:{SUB}", "만들 함수 " + m(fn, c)) + '</div>')
 o.append(table(96, 720, 1728, [("요청", 700), ("보낼 수 있는 사람", 1028)], [["GET /products", "누구나. 로그인하지 않아도 상품 목록을 봐요"], ["POST · PUT · DELETE /products", "관리자만"], ["GET · POST /orders", "로그인한 고객. 목록에는 자기 주문만 나와요"]], 27, 68, attrs=STAGGER(3, 100), mono_cols=(0,), colors={(1, 1): OR, (2, 1): CLI}))
-W("who", o, "로그인으로는 누구인지 확인하고, 권한으로는 그 사람이 해도 되는 일인지 확인해요. 누구인지 모르면 401, 누구인지 알지만 권한이 없으면 403을 보내요. 401은 다시 로그인하면 해결되지만, 403은 고객이 다시 로그인해도 그대로예요. Next.js 20강에서도 401과 403을 나눠 썼어요. 그 강의를 듣지 않았어도 여기서 처음부터 만들어요. 아래 표는 이 API의 권한 규칙이에요. 상품 목록은 누구나 보고, 상품을 바꾸는 세 요청은 관리자만, 주문은 로그인한 고객만 보내요.")
+W("who", o, "로그인으로는 누구인지 확인하고, 권한으로는 그 사람이 해도 되는 일인지 확인해요. 누구인지 모르면 401, 누구인지 알지만 권한이 없으면 403을 보내요. 401은 다시 로그인하면 해결되지만, 403은 고객이 다시 로그인해도 그대로예요. Next.js 20강에서도 401과 403을 나눠 썼지만, 여기서 처음부터 다시 만드니 그 강의를 듣지 않았어도 괜찮아요. 아래 표는 이 API의 권한 규칙이에요. 상품 목록은 누구나 보고, 상품을 바꾸는 세 요청은 관리자만, 주문은 로그인한 고객만 보내요.")
 
 o = [sec("flow")] + head(P1, "비밀번호는 로그인할 때 한 번, 그 뒤로는 토큰을 보내요")
 cx = [260, 960, 1660]
@@ -72,7 +72,7 @@ for k, (a_, b_, t_, c_, od, ds) in enumerate(SEQ):
     o.append(arrow(cx[a_] + 10 * s_, yy, cx[b_] - 12 * s_, yy, c_, od, 5, 18, dash=ds))
     o.append(label((cx[a_] + cx[b_]) / 2, yy - 28, t_, c_, od, 26, mono=False))
 o.append(caption(960, "토큰을 가진 사람은 30분 동안 비밀번호 없이 요청을 보내요", 5, SUB, 30))
-W("flow", o, "먼저 POST /token에 이름과 비밀번호를 보내요. 서버는 users 테이블에서 그 이름의 해시를 찾아 비교하고, 맞으면 30분 동안 쓸 수 있는 토큰을 보내요. 그다음 요청부터는 비밀번호 대신 토큰을 헤더에 넣어요. 서버는 토큰에 적힌 번호로 누구의 요청인지 확인해요. users 테이블에는 고객과 관리자가 함께 들어 있어서, 둘을 합쳐 부를 때는 사용자라고 할게요. 토큰만 있으면 누구든 그 사용자로 요청을 보낼 수 있어서, 토큰이 유출됐을 때 생기는 문제는 8파트에서 다뤄요. 실행 결과가 아니라 설명용 그림이에요.")
+W("flow", o, "먼저 POST /token에 이름과 비밀번호를 보내요. 서버는 users 테이블에서 그 이름의 해시를 찾아 비교하고, 맞으면 30분 동안 쓸 수 있는 토큰을 보내요. 그다음 요청부터는 비밀번호 대신 토큰을 헤더에 넣어요. 서버는 토큰에 적힌 번호로 누구의 요청인지 확인해요. users 테이블에는 고객과 관리자가 함께 들어 있어서, 둘을 합쳐 부를 때는 사용자라고 할게요. 토큰만 있으면 누구든 그 사용자로 요청을 보낼 수 있어요. 토큰이 유출됐을 때 어떤 일이 생기는지는 8파트에서 다뤄요. 이 장은 실행 결과가 아니라 설명용 그림이에요.")
 
 # =====================================================================================================================
 # Part 2: users table and passwords
@@ -90,15 +90,15 @@ o.append(ed.boxw(2, 4, "is_admin", OR))
 i_ = ed.find("user_id")
 o.append(ed.boxw(3, i_, "user_id", CLI))
 x_ = 1240
-for k, (t_, tx, c_) in enumerate((("name UNIQUE", "같은 이름으로 두 번 가입할 수 없어요", DB), ("password_hash", "비밀번호를 해시로 바꿔 저장하는 열이에요", MAG), ("is_admin", "관리자인지 저장해요. 기본값은 false예요", OR), ("user_id", "주문한 사용자의 번호예요. 비워 둘 수 없어요", CLI))):
+for k, (t_, tx, c_) in enumerate((("name UNIQUE", "같은 이름으로 두 번 가입할 수 없어요", DB), ("password_hash", "비밀번호 대신 해시를 저장하는 열이에요", MAG), ("is_admin", "관리자인지 저장해요. 기본값은 false예요", OR), ("user_id", "주문한 사용자의 번호예요. 비워 둘 수 없어요", CLI))):
     yy = 206 + k * 138
     od = (1, 1, 2, 3)[k]
     o.append(p(f"position:absolute;left:{x_}px;top:{yy}px;width:584px;font-family:{MONO};font-size:30px;font-weight:700;color:{c_}", t_, fade(od)))
     o.append(p(f"position:absolute;left:{x_}px;top:{yy + 46}px;width:584px;font-size:27px;line-height:1.4;color:{INK};word-break:keep-all", tx, fade(od)))
-o.append(note_box(96, 880, 1728, b("이 파일을 실행하면 앞에서 만든 상품과 주문이 지워져요. ", RED) + "맨 위의 DROP TABLE 세 줄이 테이블을 지워요. 예전 주문에는 주문한 사람이 없어서 실습에서는 처음부터 다시 시작해요.", RED, 4, 30))
-W("tables", o, "새 shop.sql에는 users 테이블이 추가됐어요. name은 UNIQUE라서 같은 이름을 두 번 저장할 수 없고, password_hash에는 비밀번호를 바꾼 해시를 저장해요. 해시는 9쪽에서 설명해요. is_admin은 관리자인지 저장하는 열이고 기본값은 false예요. orders에는 user_id 열이 생겼어요. NOT NULL이라서 누가 주문했는지 모르는 주문은 저장되지 않아요. 이 파일을 실행하면 앞 강의에서 만든 상품과 주문이 지워져요. 실제 서비스에서는 테이블을 지우지 않고 ALTER TABLE로 열을 추가해요. 이때 예전 주문의 user_id를 어떻게 채울지 먼저 정해야 해요.")
+o.append(note_box(96, 880, 1728, b("이 파일을 실행하면 앞에서 만든 상품과 주문이 지워져요. ", RED) + "맨 위에 DROP TABLE이 세 줄 있어요. 예전 주문에는 누가 주문했는지 기록이 없어서, 실습에서는 처음부터 다시 시작해요.", RED, 4, 30))
+W("tables", o, "새 shop.sql에는 users 테이블이 추가됐어요. name은 UNIQUE라서 같은 이름을 두 번 저장할 수 없고, password_hash에는 비밀번호 대신 해시를 저장해요. 해시가 무엇인지는 9쪽에서 설명해요. is_admin은 관리자인지 저장하는 열이고 기본값은 false예요. orders에는 user_id 열이 생겼어요. NOT NULL이라서 누가 주문했는지 모르는 주문은 저장되지 않아요. 이 파일을 실행하면 앞 강의에서 만든 상품과 주문이 지워져요. 실제 서비스에서는 테이블을 지우지 않고 ALTER TABLE로 열을 추가해요. 이때 예전 주문의 user_id를 어떻게 채울지 먼저 정해야 해요.")
 
-o = [sec("load")] + head(P2, "두 데이터베이스에 shop.sql을 실행하고 패키지를 설치해요")
+o = [sec("load")] + head(P2, "두 데이터베이스에서 shop.sql을 실행하고 패키지 설치하기")
 L_ = SC["load"]
 lo = kinds(clean(L_[1]["out"]))
 rows = [("cmd", "cd ~/shop-api"), ("cmd", L_[0]["cmd"]), ("cmd", L_[1]["cmd"]), ("dim", f"(위 {len(lo) - 4}줄은 줄였어요)")] + lo[-4:] + [("cmd", L_[2]["cmd"]), ("dim", "(위와 같은 출력이에요)")]
@@ -106,7 +106,7 @@ t1 = T(96, 196, 1728, rows, 25, "터미널 · shop-api")
 o.append(t1.html())
 o.append(t1.under(1, t1.find("-d shop_demo"), "shop_demo", DB))
 o.append(t1.under(1, t1.find("-d shop_test"), "shop_test", OR))
-o.append(tag(t1.xs(t1.find("-d shop_test"), t1.lines[t1.find("-d shop_test")][1]) + 30, t1.y(t1.find("-d shop_test")), "테스트용 DB에도 실행해요", lt(OR), 1, 25))
+o.append(tag(t1.xs(t1.find("-d shop_test"), t1.lines[t1.find("-d shop_test")][1]) + 30, t1.y(t1.find("-d shop_test")), "테스트용 DB에서도 실행해요", lt(OR), 1, 25))
 u_ = SC["uv_add"][0]
 ul = [l for l in clean(u_["out"]).split("\n") if l.strip()]
 t2 = T(96, t1.top + t1.h + 26, 1728, [("cmd", u_["cmd"])] + [("ok" if l.startswith(" +") else "dim", l) for l in ul if "cffi" not in l and "pycparser" not in l], 24, "터미널 · shop-api", fade(2))
@@ -115,9 +115,9 @@ o.append(t2.box(3, t2.find("pwdlib=="), l_ := t2.lines[t2.find("pwdlib==")][1].s
 o.append(tag(t2.xs(t2.find("pwdlib=="), t2.lines[t2.find("pwdlib==")][1]) + 40, t2.y(t2.find("pwdlib==")), "비밀번호 해시", lt(MAG), 3, 25))
 o.append(t2.box(3, t2.find("pyjwt=="), t2.lines[t2.find("pyjwt==")][1].strip(), TOK))
 o.append(tag(t2.xs(t2.find("pyjwt=="), t2.lines[t2.find("pyjwt==")][1]) + 40, t2.y(t2.find("pyjwt==")), "토큰 발급과 확인", lt(TOK), 3, 25))
-W("load", o, "새 shop.sql은 두 데이터베이스에 모두 실행해요. shop_demo는 서버가, shop_test는 12강의 테스트가 써요. shop_test를 빠뜨리면 서버는 정상인데 테스트만 실패해요. 패키지는 두 개를 설치해요. pwdlib은 비밀번호를 해시로 바꾸고 비교할 때, pyjwt는 토큰을 발급하고 확인할 때 써요. FastAPI 공식 문서에서도 두 패키지를 함께 써요. 대괄호 안의 argon2는 해시 방식의 이름이에요. 터미널이 대괄호를 다르게 해석하지 않도록 큰따옴표로 감싸요. 파일을 받는 화면은 같은 파일을 연습용 서버에 올려 받은 결과예요.")
+W("load", o, "새 shop.sql은 두 데이터베이스에서 모두 실행해요. shop_demo는 서버가, shop_test는 12강의 테스트가 써요. shop_test를 빠뜨리면 서버는 정상인데 테스트만 실패해요. 패키지는 두 개를 설치해요. pwdlib은 비밀번호를 해시로 바꾸고 비교할 때, pyjwt는 토큰을 발급하고 확인할 때 써요. FastAPI 공식 문서에서도 두 패키지를 함께 써요. 대괄호 안의 argon2는 해시 방식의 이름이에요. 터미널에서는 대괄호가 다른 뜻으로 쓰일 수 있어서 큰따옴표로 감싸요. 파일을 받는 화면은 같은 파일을 연습용 서버에 올려 받은 결과예요.")
 
-o = [sec("plain")] + head(P2, "비밀번호를 그대로 저장하면 테이블에 글자 그대로 남아요")
+o = [sec("plain")] + head(P2, "입력받은 비밀번호를 저장하면 테이블에 글자 그대로 남아요")
 k_ = next(i for i, l in enumerate(AUTH) if "return conn.execute(sql, (body.name, password_hash.hash" in l)
 ed = PYED(96, 196, 1728, AUTH, k_ + 1, k_ + 1, 30, lines=[AUTH[k_].replace("password_hash.hash(body.password)", "body.password")])
 o.append(ed.html())
@@ -149,7 +149,7 @@ o.append(ed.lsp(4, 9, 1, RED))
 o.append(tag(t1.xs(5, "False") + 40, t1.y(5), "틀린 비밀번호", lt(RED), 4, 26))
 o.append(lspot_off(5))
 o.append(why("해시에서 비밀번호를 알아내는 함수는 없어요. 로그인할 때 받은 값을 다시 계산해서 비교해요.", 5))
-W("hash", o, "해시는 비밀번호를 원래 값으로 되돌릴 수 없게 바꾼 값이에요. PasswordHash.recommended()를 쓰면 pwdlib이 권장하는 설정으로 해시를 만들어요. 같은 비밀번호로 두 번 만들었는데 결과가 달라요. 해시를 만들 때마다 솔트라는 무작위 값을 섞기 때문이에요. ==로 비교하면 늘 False라서 verify를 써요. verify는 저장한 해시에서 솔트를 꺼내, 받은 비밀번호와 함께 다시 계산해요. 결과가 같으면 True, 다르면 False예요. 직접 실행하면 화면과 다른 해시가 나와요. try_hash.py는 확인한 뒤에 지워요.")
+W("hash", o, "해시는 원래 비밀번호로 되돌릴 수 없게 계산한 값이에요. PasswordHash.recommended()를 쓰면 pwdlib이 권장하는 설정으로 해시를 만들어요. 같은 비밀번호로 두 번 만들었는데 결과가 달라요. 해시를 만들 때마다 솔트라는 무작위 값을 섞기 때문이에요. ==로 비교하면 늘 False라서 verify를 써요. verify는 저장한 해시에서 솔트를 꺼내, 받은 비밀번호와 함께 다시 계산해요. 결과가 같으면 True, 다르면 False예요. 직접 실행하면 화면과 다른 해시가 나와요. try_hash.py는 확인한 뒤에 지워요.")
 
 o = [sec("anatomy")] + head(P2, "해시 한 줄에 들어 있는 방식, 비용, 솔트, 결과")
 hs = hl_[0]
@@ -182,13 +182,13 @@ rows = [("cmd", c_), ("ok", o_.split("\n")[0]), ("out", o_.split("\n")[-1]), ("c
 t1 = T(96, ed.top + ed.h + 22, 1728, rows, 22, "요청을 보내는 터미널", fade(4))
 o.append(t1.html())
 o.append(p(f"position:absolute;left:96px;top:{t1.top + t1.h + 22:.0f}px;width:1728px;font-size:27px;font-weight:700;color:{SUB}", "psql로 users를 조회하면 password_hash 값이 모두 " + m("$argon2id$…", MAG) + "로 시작해요", fade(5)))
-W("signup", o, "가입 함수예요. 비밀번호는 password_hash.hash로 해시를 만들어 INSERT해요. 응답 모델 User에 비밀번호 필드가 없어서, SQL에서 실수로 해시를 가져와도 응답에서는 빠져요. 같은 이름으로 가입하면 데이터베이스에서 UniqueViolation 오류가 나요. 8강에서 외래 키 오류를 처리한 것처럼 except로 잡아 400을 보내요. SELECT로 이름이 있는지 먼저 확인하고 저장하면, 두 사람이 동시에 가입할 때 둘 다 확인을 통과할 수 있어요. UNIQUE로 막으면 한 명만 저장돼요. 비밀번호가 8자보다 짧거나 128자보다 길면 5강에서 본 422를 보내요. 상한을 둔 이유는 아주 긴 값을 해시하느라 서버가 자원을 쓰는 일을 막기 위해서예요. 422 응답의 input에는 고객이 보낸 비밀번호가 그대로 들어 있으니 로그에 남기지 마세요.")
+W("signup", o, "가입 함수예요. 비밀번호는 password_hash.hash로 해시를 만들어 INSERT해요. 응답 모델 User에 비밀번호 필드가 없어서, SQL에서 실수로 해시를 가져와도 응답에서는 빠져요. 같은 이름으로 가입하면 데이터베이스에서 UniqueViolation 오류가 나요. 8강에서 외래 키 오류를 처리한 것처럼 except로 잡아 400을 보내요. SELECT로 이름이 있는지 먼저 확인하고 저장하면, 두 사람이 동시에 가입할 때 둘 다 확인을 통과할 수 있어요. UNIQUE로 막으면 한 명만 저장돼요. 비밀번호가 8자보다 짧거나 128자보다 길면 5강에서 본 422를 보내요. 길이를 128자까지로 정한 것은 아주 긴 값을 해시하느라 서버가 자원을 쓰지 않게 하려는 거예요. 422 응답의 input에는 고객이 보낸 비밀번호가 그대로 들어 있으니 로그에 남기지 마세요.")
 
 # =====================================================================================================================
 # Part 3: login gives a token
 # =====================================================================================================================
 P3 = "3. 로그인하고 토큰 발급하기"
-o = [sec("secret")] + head(P3, "토큰에 서명할 비밀 키를 만들어 .env에 추가해요")
+o = [sec("secret")] + head(P3, "토큰에 서명할 비밀 키를 만들어 .env에 추가하기")
 sk = clean(SC["secret"][0]["out"]).strip()
 t1 = T(96, 184, 1728, [("cmd", SC["secret"][0]["cmd"]), ("out", sk)], 27, "터미널 · shop-api")
 o.append(t1.html())
@@ -204,7 +204,7 @@ o.append(e2.html())
 o.append(e2.under(3, e2.find("secret_key"), "secret_key: str = Field(min_length=32)", TOK))
 o.append(tag(e2.end(e2.find("secret_key")) + 30, e2.cy(e2.find("secret_key")), "없거나 32자보다 짧으면 실행 오류", lt(TOK), 3, 24))
 o.append(why("키를 아는 사람은 누구의 토큰이든 만들 수 있어요. Git에 올리지 말고 .env에만 적어요.", 4))
-W("secret", o, "서버가 발급한 토큰인지 확인하려고 토큰에 서명을 붙여요. 서명은 서버만 아는 비밀 키로 계산해요. 키는 직접 지어내지 말고 openssl rand -hex 32로 만드세요. 32바이트, 256비트 길이의 무작위 값이 64글자로 나오고, HS256 서명에 알맞은 길이예요. 화면의 키는 촬영용으로 한 번 쓰고 버렸으니 각자 만든 값을 넣어요. 11강에서 만든 .env에 한 줄을 추가하고, settings.py의 Settings에도 secret_key를 추가해요. .env.example에는 이름만 적어요. min_length=32는 글자 수만 확인해서 cafe1234를 네 번 이어 적은 값도 통과해요. 그러니 명령으로 만든 값을 쓰세요. Windows에서는 Git Bash에 openssl이 들어 있지만, 직접 실행해서 확인하지는 못했어요.")
+W("secret", o, "서버가 발급한 토큰인지 확인하려고 토큰에 서명을 붙여요. 서명은 서버만 아는 비밀 키로 계산해요. 키는 직접 지어내지 말고 openssl rand -hex 32로 만드세요. 32바이트, 256비트 길이의 무작위 값이 64글자로 나와요. 다음 장에서 쓸 서명 방식 HS256에 알맞은 길이예요. 화면의 키는 촬영용으로 한 번 쓰고 버렸으니 각자 만든 값을 넣어요. 11강에서 만든 .env에 한 줄을 추가하고, settings.py의 Settings에도 secret_key를 추가해요. .env.example에는 이름만 적어요. min_length=32는 글자 수만 확인해서 cafe1234를 네 번 이어 적은 값도 통과해요. 그러니 명령으로 만든 값을 쓰세요. Windows에서는 Git Bash에 openssl이 들어 있지만, 직접 실행해서 확인하지는 못했어요.")
 
 o = [sec("make_token")] + head(P3, "토큰에는 사용자 번호와 만료 시각만 넣어요")
 a_, b_ = fn_range(AUTH, "def make_token")
@@ -214,7 +214,7 @@ o.append(ed.lsp(1, 1, 1, OR))
 o.append(ed.lsp(2, 2, 1, CLI))
 o.append(ed.lsp(3, 3, 1, TOK))
 o.append(lspot_off(4))
-NT = [("end", "지금 시각에 30분을 더해요. timezone.utc를 쓰면 서버가 있는 나라의 시간대와 관계없이 같아요", OR),
+NT = [("end", "지금 시각에 30분을 더해요. timezone.utc를 쓰면 서버가 어느 나라에 있어도 같은 시각이에요", OR),
       ("sub", "누구의 토큰인지 나타내요. 사용자 번호를 문자열로 바꿔 넣어요", CLI),
       ("exp", "만료 시각이에요. 이 시각이 지난 토큰을 확인하면 pyjwt에서 오류가 나요", OR),
       ("HS256", "비밀 키로 서명을 계산하는 방식이에요", TOK)]
@@ -276,7 +276,7 @@ for k, (nm, d_, od) in enumerate((("없는 이름이면 바로 401을 보낼 때
         o.append(f'<div{WIPE(od)} style="position:absolute;left:720px;top:{y_ + j * 56}px;width:{d_[key] * sc_:.0f}px;height:38px;border-radius:6px;background:{c_}"></div>')
         o.append(p(f"position:absolute;left:{736 + d_[key] * sc_:.0f}px;top:{y_ + j * 56}px;font-family:{MONO};font-size:26px;font-weight:700;color:{c_}", f"{d_[key]:.0f}ms", fade(od)))
 o.append(why("응답 시간이 다르면 가입한 이름을 알아낼 수 있어요. 없는 이름도 해시를 한 번 비교해요.", 4))
-W("same", o, f"없는 이름이라고 알려 주면, 이름을 바꿔 가며 요청해서 누가 가입했는지 알아낼 수 있어요. 그래서 두 경우에 같은 상태 코드와 같은 안내를 보내요. 응답 시간도 단서가 돼요. 없는 이름일 때 해시 계산을 건너뛰면, 있는 이름은 {mp['known']:.0f}밀리초, 없는 이름은 {mp['unknown']:.0f}밀리초가 걸렸어요. auth.py에서는 서버를 시작할 때 DUMMY_HASH를 하나 만들어 두고, 없는 이름이면 이 해시와 비교해요. 이렇게 하자 {md['known']:.0f}밀리초와 {md['unknown']:.0f}밀리초로 비슷해졌어요. 숫자는 컴퓨터마다 달라요. 가입 요청에는 아직 이미 있는 이름이라고 응답해요. 가입한 이름을 완전히 숨기려면 가입 방법도 바꿔야 하고, 35쪽 표에 정리했어요.")
+W("same", o, f"없는 이름이라고 알려 주면, 이름을 바꿔 가며 요청해서 누가 가입했는지 알아낼 수 있어요. 그래서 두 경우에 같은 상태 코드와 같은 안내를 보내요. 응답 시간도 단서가 돼요. 없는 이름일 때 해시 계산을 건너뛰면, 있는 이름은 {mp['known']:.0f}밀리초, 없는 이름은 {mp['unknown']:.0f}밀리초가 걸렸어요. auth.py에서는 서버를 시작할 때 DUMMY_HASH를 하나 만들어 두고, 없는 이름이면 이 해시와 비교해요. 고친 뒤에는 {md['known']:.0f}밀리초와 {md['unknown']:.0f}밀리초로 비슷해졌어요. 숫자는 컴퓨터마다 달라요. 다만 가입할 때는 이미 있는 이름이라고 알려 줘요. 가입한 이름을 완전히 숨기려면 가입 방법도 바꿔야 해서 35쪽 표에 적어 뒀어요.")
 
 o = [sec("form")] + head(P3, "로그인 요청의 본문은 JSON 대신 폼이에요")
 r3 = cmdout("login", "curl -i -X POST localhost:8000/token", 3)
@@ -344,7 +344,7 @@ for k, (h_, d_, c_) in enumerate(RT):
     yy = t1.ly(at_[k])
     o.append(note_box(1236, yy, 588, b(h_, c_) + "<br>" + f'<span style="font-size:26px">{e(d_)}</span>', c_, k + 1, 29))
 o.append(caption(t1.top + t1.h + 36, "토큰은 " + m('-H "Authorization: Bearer 토큰"', TOK) + " 형식으로 보내요", 5, size=32))
-W("tries", o, "GET /users/me는 get_user에서 찾은 사용자를 그대로 반환해요. 토큰을 네 가지로 바꿔 보냈어요. 토큰이 없으면 Not authenticated를 받아요. FastAPI에 미리 정해진 안내예요. 발급받은 토큰을 보내면 haneul의 정보가 와요. 세 번째는 토큰의 내용에서 sub를 2로 고쳐 2번 사용자로 바꾸려고 했어요. 내용을 고치면 서명도 새로 계산해야 하는데, 비밀 키가 없으면 만들 수 없어서 401을 받아요. 네 번째는 만료 시각이 1분 지난 토큰이에요. 30분을 기다리지 않으려고 수업용 키로 지난 시각을 넣어 만들었어요. $TOKEN은 TOKEN=발급받은_토큰으로 터미널에 저장해 둔 변수예요.")
+W("tries", o, "GET /users/me는 get_user에서 찾은 사용자를 그대로 반환해요. 토큰을 네 가지로 바꿔 보냈어요. 토큰이 없으면 Not authenticated를 받아요. FastAPI에 미리 정해진 안내예요. 발급받은 토큰을 보내면 haneul의 정보가 와요. 세 번째는 2번 사용자인 것처럼 보내려고 토큰 내용의 sub를 2로 고친 거예요. 내용을 고치면 서명도 새로 계산해야 하는데, 비밀 키가 없으면 계산할 수 없어서 401을 받아요. 네 번째는 만료 시각이 1분 지난 토큰이에요. 30분을 기다리지 않으려고 수업용 키로 지난 시각을 넣어 만들었어요. $TOKEN은 TOKEN=발급받은_토큰으로 터미널에 저장해 둔 변수예요.")
 
 OUTD = os.path.join(HERE, "out")
 o = [sec("docs")] + head(P4, "/docs의 Authorize 버튼으로 로그인하기")
@@ -358,4 +358,4 @@ o.append(outline(2, 984 + 1008 * zx, 196 + 618 * zx, 30 * zx, 32 * zx, OR, 5, 10
 o.append(p("position:absolute;left:96px;top:800px;width:840px;font-size:29px;line-height:1.45;color:" + INK, "1. username과 password만 입력하고 Authorize를 눌러요. client로 시작하는 두 필드는 비워 둬요", fade(1)))
 o.append(p("position:absolute;left:984px;top:800px;width:840px;font-size:29px;line-height:1.45;color:" + INK, "2. 자물쇠가 잠기면 Try it out에서 토큰을 함께 보내요. 자물쇠가 없는 주소는 누구나 요청해요", fade(2)))
 o.append(why('OAuth2PasswordBearer(tokenUrl="token")에 로그인 주소를 적어 두어서 이 창에서도 로그인돼요.', 3))
-W("docs", o, "브라우저에서 localhost:8000/docs를 열면 오른쪽 위에 Authorize 버튼이 있어요. 버튼을 누르고 이름과 비밀번호를 입력해요. client_id와 client_secret은 이 강의에서 쓰지 않으니 비워 둬요. 로그인하면 자물쇠가 잠긴 모양으로 바뀌고, 그 뒤로는 Try it out에서 요청에 토큰을 함께 보내요. 로그인이 필요한 주소에는 옆에 자물쇠가 있고, GET /products에는 없어요. 페이지를 새로고침하면 다시 로그인해야 해요. 강의의 완성 코드로 서버를 실행하고 찍은 화면이에요.")
+W("docs", o, "브라우저에서 localhost:8000/docs를 열면 오른쪽 위에 Authorize 버튼이 있어요. 이 버튼을 누르고 이름과 비밀번호를 입력해요. client_id와 client_secret은 이 강의에서 쓰지 않으니 비워 둬요. 로그인하면 자물쇠가 잠긴 모양으로 바뀌고, 그 뒤로는 Try it out에서 요청에 토큰을 함께 보내요. 로그인이 필요한 주소에는 옆에 자물쇠가 있고, GET /products에는 없어요. 페이지를 새로고침하면 다시 로그인해야 해요. 강의의 완성 코드로 서버를 실행하고 찍은 화면이에요.")

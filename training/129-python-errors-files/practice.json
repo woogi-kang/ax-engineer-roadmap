@@ -24,7 +24,7 @@
    "page": 11,
    "title": "가격표에 없는 상품도 처리하기",
    "part": "2 · try와 except",
-   "code": "product = {\"스프링노트\": 4500, \"볼펜\": 5000}\norders = [(\"볼펜\", \"2\"), (\"필통\", \"1\"), (\"볼펜\", \"두 개\")]\nfor name, q in orders:\n    try:\n        print(name, product[name] * int(q), \"원\")\n    except ValueError as e:\n        print(\"수량 오류:\", e)",
+   "code": "prices = {\"스프링노트\": 4500, \"볼펜\": 5000}\norders = [(\"볼펜\", \"2\"), (\"필통\", \"1\"), (\"볼펜\", \"두 개\")]\nfor name, q in orders:\n    try:\n        print(name, prices[name] * int(q), \"원\")\n    except ValueError as e:\n        print(\"수량 오류:\", e)",
    "expect": [
     "볼펜 10000 원",
     "없는 상품: '필통'",

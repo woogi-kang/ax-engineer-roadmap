@@ -104,8 +104,8 @@ def replay(id, slide, part, title, *s):
 
 # ---- 1. 응답이 오지 않은 주문
 replay("lost", "lost", P1, "응답이 없어서 한 번 더 보낸 뒤 저장된 주문 수 확인하기",
-       steps("lost", note="첫 요청은 시간 초과로 끝났고 두 번째는 응답이 왔어요. 테이블을 조회해서 몇 건인지 확인해요."),
-       steps("lost-db", note="두 건이에요. 첫 주문도 저장됐고 응답만 오지 않았어요."))
+       steps("lost", note="첫 번째 요청은 시간 초과로 끝났고 두 번째 요청에는 응답이 왔어요. 테이블을 조회해서 몇 건인지 확인해요."),
+       steps("lost-db", note="두 건이에요. 첫 번째 주문도 저장됐고 응답만 오지 않았어요."))
 
 # ---- 2. ON CONFLICT
 A = """INSERT INTO shop_order (idem_key, product_id, qty)
@@ -131,7 +131,7 @@ RETURNING id;""")
 
 # ---- 3. 멱등 키
 replay("three", "three", P3, "응답이 두 번 오지 않아 같은 키로 다시 보내기",
-       steps("three", note="세 번째 요청에 응답이 왔어요. 번호 1은 처음 저장한 주문이에요."), steps("three-db", note="세 번 보냈지만 한 건만 저장됐어요."))
+       steps("three", note="세 번째 요청에 응답이 왔어요. 1번은 첫 번째 요청에서 저장한 주문이에요."), steps("three-db", note="세 번 보냈지만 한 건만 저장됐어요."))
 SERVER = '''
 table = {}  # 키마다 주문을 하나씩 저장해요
 answers = []
@@ -154,12 +154,12 @@ for n in range(1, 4):
     status = post_order(key, order)
     print(n, key, status)
 
-print("표에 남은 주문:", len(table))'''
+print("저장된 주문:", len(table))'''
 cell("newkey", "python", "newkey", P3, "다시 보낼 때마다 주문이 늘어나는 코드 고치기", B,
      B.replace("    key = new_key()\n", "").replace("for n in", "key = new_key()\nfor n in"),
      [B.replace("    key = new_key()\n", "").replace('    print(n, key, status)', '    print(n, key, status)\n    key = new_key()').replace("for n in", "key = new_key()\nfor n in"),
       B.replace("range(1, 4)", "range(1, 2)")],
-     "직접 고쳐 보는 칸이에요. 연습용 서버는 처음 두 번은 주문을 저장하고도 응답하지 않아요(None). 코드 한 줄을 옮겨서 세 번 보내도 한 건만 남게 하세요. new_key()는 호출할 때마다 k-1, k-2처럼 새 키를 반환해요.",
+     "직접 고쳐 보는 칸이에요. 연습용 서버는 처음 두 번은 주문을 저장하고도 응답하지 않아요(None). 코드 한 줄을 옮겨서, 세 번 보내도 한 건만 저장되게 하세요. new_key()는 호출할 때마다 k-1, k-2처럼 새 키를 반환해요.",
      SERVER + "\nanswers[:] = [None, None, 201]")
 
 # ---- 4. 기다렸다 다시 보내기
@@ -187,7 +187,7 @@ for key, product_id in (("k-1", 1), ("k-2", 3)):
     print(f"{key} {n}번 보내고 끝: {status}")'''
 cell("stop", "python", "loop", P4, "네 번째에도 실패하면 결과를 반환하고 끝내기", L, L.replace("if status == 201:", "if n == tries or status == 201:"),
      [L.replace("if status == 201:", "if n == tries and status == 201:"), L.replace("if status == 201:", "if n > tries or status == 201:"), L.replace("if status == 201:", "if n == tries:")],
-     "직접 고쳐 보는 칸이에요. 연습용 서버는 k-1의 두 번째 요청에 201을 보내고, k-2에는 503만 보내요. 네 번째도 실패하면 쉬지 않고 바로 결과를 반환하게 if 줄을 고치세요. 201이면 바로 끝나는 동작은 그대로 둬요. 기다리지 않아도 되게 time.sleep은 뺐어요.",
+     "직접 고쳐 보는 칸이에요. 연습용 서버는 k-1의 두 번째 요청에 201을 보내고, k-2에는 503만 보내요. 네 번째도 실패하면 쉬지 않고 바로 결과를 반환하게 if 줄을 고치세요. 201이면 바로 끝나는 동작은 그대로 둬요. 결과를 바로 볼 수 있게 time.sleep은 뺐어요.",
      SERVER + "\nanswers[:] = [503, 201] + [503] * 10")
 
 # ---- 5. 실패한 주문 모아 두기

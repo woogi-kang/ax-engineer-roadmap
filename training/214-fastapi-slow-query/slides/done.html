@@ -13,5 +13,5 @@
 <div data-build-in="wipe order 3" style="position:absolute;left:400px;top:649px;width:1424px;height:44px;border-radius:8px;background:#B26A00"></div>
 <p data-build-in="fade order 3" style="position:absolute;left:400px;top:699px;white-space:nowrap;text-align:left;font-family:'Noto Sans KR', Arial, sans-serif;font-size:27px;font-weight:700;line-height:1.45;color:#B26A00">인덱스와 테이블을 번갈아 읽는 것보다 테이블만 처음부터 읽는 편이 빨라요</p>
 <p data-build-in="rise order 4" style="position:absolute;left:96px;top:795px;width:1728px;font-size:33px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">Seq Scan이 나왔다고 모두 문제는 아니에요. PostgreSQL이 더 빠른 방법을 골랐어요</p>
-<aside>앞에서 status 인덱스를 만들었는데도 완료된 주문을 찾을 때는 Seq Scan이 나왔어요. 100만 행 가운데 99만 9,970행이 완료 상태라서, 인덱스와 테이블을 번갈아 읽는 것보다 테이블을 처음부터 읽는 편이 빨라요. PostgreSQL은 값마다 행이 얼마나 있는지 통계로 저장해 두고 이렇게 골라요. 성별이나 예, 아니요처럼 값이 두세 가지이고 고르게 나뉜 열에는 인덱스를 만들어도 거의 쓰이지 않아요. 접수처럼 드문 값을 자주 찾는다면 만들 만해요. 몇백 행뿐인 작은 테이블에서도 Seq Scan이 나오는데, 이때도 고칠 필요는 없어요.</aside>
+<aside>앞에서 status 인덱스를 만들었는데도 완료된 주문을 찾을 때는 Seq Scan이 나왔어요. 100만 행 가운데 99만 9,970행이 완료 상태라서, 인덱스와 테이블을 번갈아 읽는 것보다 테이블을 처음부터 읽는 편이 빨라요. PostgreSQL은 값마다 행이 얼마나 있는지 통계로 저장해 두고, 그 통계를 보고 빠른 방법을 골라요. 성별이나 예, 아니요처럼 값이 두세 가지이고 고르게 나뉜 열에는 인덱스를 만들어도 거의 쓰이지 않아요. 접수처럼 드문 값을 자주 찾는다면 만들 만해요. 몇백 행뿐인 작은 테이블에서도 Seq Scan이 나오는데, 이때도 그대로 두면 돼요.</aside>
 </section>

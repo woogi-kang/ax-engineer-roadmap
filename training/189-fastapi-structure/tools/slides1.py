@@ -49,7 +49,7 @@ cov.append(f'<div{STAGGER(2, 110)} style="position:absolute;left:1450px;top:190p
            + "".join(p(f"height:116px;box-sizing:border-box;border-radius:16px;border:4px solid {c};background:#252C3A;font-family:{MONO};font-size:32px;font-weight:700;line-height:108px;text-align:center;color:{c}", f) for f, c in CF) + '</div>')
 for i, (f, c) in enumerate(CF):
     cov.append(arrow(1322, 540, 1436, 248 + i * 144, c, 2, 4, 14))
-W("cover", cov, f"9강까지 만든 main.py는 {len(S137)}줄이에요. 모델, 데이터베이스 연결, 상품, 주문, 비밀번호가 한 파일에 섞여 있어요. 이 코드를 models, db, products, orders로 차례로 옮기고, 비밀번호는 settings를 만들어 .env로 옮겨요. 서버를 실행해 둔 채 한 파일씩 옮기고, 그때마다 같은 curl을 보내서 응답이 바뀌지 않았는지 확인해요.")
+W("cover", cov, f"9강까지 만든 main.py는 {len(S137)}줄이에요. 모델, 데이터베이스 연결, 상품, 주문, 비밀번호가 한 파일에 섞여 있어요. 코드를 models.py, db.py, products.py, orders.py로 차례로 옮긴 다음, 비밀번호는 .env로 옮기고 settings.py에서 읽어요. 서버를 실행해 둔 채 한 파일씩 옮기고, 그때마다 같은 curl을 보내서 응답이 바뀌지 않았는지 확인해요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
@@ -118,9 +118,9 @@ o.append(ts.html())
 o.append(ts.box(2, len(ts.lines) - 1, "NameError: name 'app' is not defined", RED))
 tc = T(96, ts.top + ts.h + 18, 1728, [("cmd", R1["cmd"])] + [("err", l) for l in clean(R1["out"]).split("\n") if l.startswith("curl:")], 24, attrs=fade(3))
 o.append(tc.html())
-W("move", o, "파이썬 프로그래밍 17강에서 파일을 나누고 import로 불러오는 방법을 배웠어요. 배운 대로 상품 함수 다섯 개를 products.py로 옮기고, 필요한 import 두 줄을 적었어요. main.py에는 import products를 추가했어요. 저장하면 서버가 다시 시작되다가 멈춰요. 서버 터미널의 맨 아래에 NameError가 있어요. 함수 위의 @app.get에서 app을 쓰는데, app은 main.py에 있어서 찾지 못한 거예요. 이 상태에서는 curl을 보내도 응답이 오지 않아서, 10강에서 쓴 --max-time으로 3초만 기다렸어요. 긴 오류 화면은 끝의 다섯 줄만 옮겼어요." + REALN)
+W("move", o, "파이썬 프로그래밍 17강에서 배운 대로 상품 함수 다섯 개를 products.py로 옮기고, 필요한 import 두 줄을 적었어요. main.py에는 import products를 추가했어요. 저장하면 서버가 다시 시작되다가 멈추고, 서버 터미널의 맨 아래에 NameError가 나와요. 함수 위의 @app.get에서 app을 쓰는데, app은 main.py에 있어서 찾지 못한 거예요. 이 상태에서는 curl을 보내도 응답이 오지 않아서, 10강에서 쓴 --max-time으로 3초만 기다렸어요. 이 강의의 긴 오류 화면은 모두 끝부분만 옮겼어요." + REALN)
 
-o = [sec("circular")] + head(P1, "app을 main.py에서 불러오면 circular import 오류가 나요")
+o = [sec("circular")] + head(P1, "app을 main.py에서 불러왔을 때의 circular import 오류")
 CM = L(CODE["circ_products"])
 e1 = PYED(96, 196, 1040, CM, 1, 8, 24, fname="products.py", lines=CM[:7] + ["…"])
 o.append(e1.html())
@@ -144,7 +144,7 @@ ts2 = S_(96, ts.top + ts.h + 72, 1600, [next(l for l in cl2 if l.startswith("Imp
 o.append(ts2.html())
 i_c = next(k for k, (_, t) in enumerate(ts2.lines) if "circular import" in t)
 o.append(ts2.box(5, i_c, "circular import", RED))
-W("circular", o, "이번에는 products.py에서 app과 필요한 이름을 모두 main에서 불러왔어요. 그랬더니 ImportError가 나요. 파이썬은 main.py를 위에서부터 한 줄씩 실행해요. import products에서 products.py로 넘어가는데, products.py는 다시 main에서 app을 찾아요. main.py는 아직 import 줄까지만 실행돼서 app = FastAPI()에 도착하지 못했어요. 이렇게 두 파일이 서로를 불러오는 것을 circular import라고 해요. 오류에 app 대신 PRODUCT_COLS가 나오는 이유는 import 줄의 맨 앞에 적은 이름부터 찾기 때문이에요. 저장해서 서버가 다시 시작될 때는 main.py의 이름을 바꿔 보라는 제안이 붙는데, 지금은 파일 이름이 원인이 아니니 따르지 않아도 돼요. Ctrl+C로 종료하고 다시 실행하면 circular import가 원인일 수 있다고 알려 줘요. partially initialized module은 아직 끝까지 실행되지 않은 파일이라는 뜻이에요. products.py가 app 없이도 경로를 적을 수 있으면 이 문제가 없어지는데, 4파트의 APIRouter로 그렇게 해요. 오류 화면은 끝부분만 옮겼어요.")
+W("circular", o, "이번에는 products.py에서 app과 필요한 이름을 모두 main에서 불러왔어요. 그랬더니 ImportError가 나요. 파이썬은 main.py를 위에서부터 한 줄씩 실행해요. import products에서 products.py로 넘어가는데, products.py는 다시 main에서 app을 찾아요. main.py는 아직 import 줄까지만 실행됐고 app = FastAPI()는 실행하기 전이라 app이 없어요. 이렇게 두 파일이 서로를 불러오는 것을 circular import라고 해요. 오류에 app 대신 PRODUCT_COLS가 나오는 이유는 import 줄의 맨 앞에 적은 이름부터 찾기 때문이에요. 저장해서 서버가 다시 시작될 때는 main.py의 이름을 바꿔 보라는 제안이 붙는데, 지금은 파일 이름이 원인이 아니니 따르지 않아도 돼요. Ctrl+C로 종료하고 다시 실행하면 circular import가 원인일 수 있다고 알려 줘요. partially initialized module은 아직 끝까지 실행되지 않은 파일이라는 뜻이에요. 4파트에서 배울 APIRouter를 쓰면 app이 없어도 경로를 적을 수 있어서, products.py에서 main.py를 불러오지 않아도 돼요.")
 
 # =====================================================================================================================
 # Part 2: the six files and the check
@@ -171,7 +171,7 @@ o.append(arrow(1600, 540, 1672, 370, PUR, 4, 4, 14, dash=True))
 o.append(caption(860, "화살표는 import 방향이에요. main.py로 돌아오는 화살표가 없어서 circular import가 생기지 않아요", 5, size=32))
 W("six", o, "나눈 뒤의 구조예요. main.py는 앱을 만들고 라우터를 연결해요. 상품 함수는 products.py로, 주문 함수는 orders.py로 옮겨요. 두 파일에서 함께 쓰는 모델은 models.py에, 열 이름과 데이터베이스 연결은 db.py에 둬요. 비밀번호처럼 컴퓨터마다 다른 값은 settings.py가 .env에서 읽어요. 화살표는 불러오는 방향이에요. products.py에서 main.py로 돌아가는 화살표가 없어서 앞에서 본 circular import가 생기지 않아요. 옮기는 순서는 models, db, products, orders, settings예요. 다른 파일에서 불러올 models와 db부터 만들면, 옮기는 도중에도 서버가 계속 실행돼요. 공식 문서는 app 폴더 안에 routers 폴더를 따로 만들지만, 우리는 파일이 여섯 개뿐이라 한 폴더에 둬요.")
 
-o = [sec("check")] + head(P2, "파일을 옮기기 전에 curl 세 줄의 응답을 적어 둬요")
+o = [sec("check")] + head(P2, "파일을 옮기기 전에 적어 둘 curl 세 줄의 응답")
 B4 = SC["before"]
 rows = []
 for r in B4[1:]:
@@ -186,7 +186,7 @@ o.append(tag(tc.xs(il, tc.lines[il][1]) + 30, tc.y(il), "주문 함수의 400", 
 ts = S_(96, tc.top + tc.h + 26, 1728, [l for r in B4[1:] for l in r["server"] if " /docs " not in l and "openapi" not in l], 26, attrs=fade(3))
 o.append(ts.html())
 o.append(caption(ts.top + ts.h + 34, "셋 다 테이블을 바꾸지 않는 요청이라 몇 번을 보내도 응답이 같아요", 4, size=30))
-W("check", o, "옮기다가 빠뜨린 코드를 바로 찾으려면 비교할 기준이 필요해요. curl 세 줄로 상품 목록, 없는 9번 상품, 품절인 볼펜 주문을 요청하고 응답을 적어 둬요. 상품 함수와 주문 함수, 데이터베이스 연결을 모두 거치지만 테이블에는 아무것도 저장하지 않아서 몇 번을 보내도 응답이 같아요. 파일을 하나 옮길 때마다 이 세 줄을 다시 보내요. 본문이 지금과 같고 서버 로그에 200, 404, 400이 남으면 다음 파일로 넘어가요. 이렇게 동작은 그대로 두고 코드의 구조만 바꾸는 작업을 리팩터링이라고 해요. 손으로 보내던 이 확인은 12강에서 테스트로 바꿔요.")
+W("check", o, "옮기다가 빠뜨린 코드를 바로 찾으려면 비교할 기준이 필요해요. curl 세 줄로 상품 목록, 없는 9번 상품, 품절인 볼펜 주문을 요청하고 응답을 적어 둬요. 상품 함수와 주문 함수, 데이터베이스 연결을 모두 거치지만 테이블에는 아무것도 저장하지 않아서 몇 번을 보내도 응답이 같아요. 파일을 하나 옮길 때마다 이 세 줄을 다시 보내요. 본문이 지금과 같고 서버 로그에 200, 404, 400이 남으면 다음 파일로 넘어가요. 이렇게 동작은 그대로 두고 코드의 구조만 바꾸는 작업을 리팩터링이라고 해요. 12강에서는 손으로 보내던 이 요청을 테스트 코드로 바꿔요.")
 
 # =====================================================================================================================
 # Part 3: models and db
@@ -215,7 +215,7 @@ o.append(ts.mark(3, ts.find("200"), "200", GR)); o.append(ts.mark(3, ts.find("40
 o.append(caption(ts.top + ts.h + 22, "서버가 두 번 다시 시작됐고, 상태 코드는 7쪽과 같아요", 3, GR, 26, x=906, w=918))
 W("models", o, "모델부터 옮겨요. 모델은 우리가 만든 다른 코드를 불러오지 않아서 그대로 옮겨도 오류가 나지 않아요. models.py를 만들어 ProductIn, Product, OrderIn, Order를 붙여 넣고, 맨 위에는 pydantic에서 BaseModel과 Field를 불러오는 줄을 옮겨요. main.py에서는 클래스 네 개를 지우고 from models import로 불러와요. from 뒤에는 .py를 뺀 파일 이름을 적어요. 서버는 models.py를 저장할 때 한 번, main.py를 저장할 때 한 번 다시 시작돼요. 이어서 curl 세 줄을 보내면 200, 404, 400이 남고 본문도 앞 장과 같아요. import에 이름 네 개가 다 있는지 확인하세요. OrderIn을 빠뜨리면 서버는 켜지지만 주문이 422로 실패해요.")
 
-o = [sec("order")] + head(P3, "새 파일을 먼저 저장하고 main.py를 나중에 저장해요")
+o = [sec("order")] + head(P3, "저장하는 순서: 새 파일을 먼저, main.py를 나중에")
 TO = SC["try_order"]
 ts1 = S_(96, 262, 1728, tail(TO[0]["server"], 4), 24, attrs=fade(1), title="서버 터미널 · main.py를 먼저 저장했을 때")
 o.append(p(f"position:absolute;left:96px;top:200px;font-size:30px;font-weight:700;color:{RED}", "main.py를 먼저 저장하면 아직 없는 models.py를 찾다가 멈춰요", ))
@@ -227,9 +227,9 @@ ts2 = S_(96, y2 + 62, 1728, [l for l in TO[1]["server"]], 24, attrs=fade(2))
 o.append(ts2.html())
 o.append(ts2.mark(3, ts2.find("Application startup complete"), "Application startup complete.", GR))
 o.append(caption(ts2.top + ts2.h + 36, "서버를 종료하지 말고, 빠진 파일을 저장한 뒤 맨 아래 줄을 확인하세요", 4, size=30))
-W("order", o, "main.py를 먼저 저장하면 아직 없는 models.py를 불러오려다 ModuleNotFoundError로 멈춰요. 새 파일을 먼저 저장하고 main.py를 나중에 저장하면 서버가 멈추지 않아요. 순서를 틀렸더라도 서버를 종료할 필요는 없어요. fastapi dev는 멈춘 뒤에도 파일이 바뀌는지 계속 확인하기 때문에, 빠진 파일을 저장하면 서버가 다시 시작돼요. 맨 아래에 Application startup complete가 나오면 정상이에요. 위쪽 오류 화면은 끝부분만 옮겼어요.")
+W("order", o, "main.py를 먼저 저장하면 아직 없는 models.py를 불러오려다 ModuleNotFoundError로 멈춰요. 새 파일을 먼저 저장하고 main.py를 나중에 저장하면 서버가 멈추지 않아요. 순서를 틀렸더라도 서버를 종료할 필요는 없어요. fastapi dev는 멈춘 뒤에도 파일이 바뀌는지 계속 확인하기 때문에, 빠진 파일을 저장하면 서버가 다시 시작돼요. 맨 아래에 Application startup complete가 나오면 정상이에요.")
 
-o = [sec("db")] + head(P3, "DB 주소, 열 이름, get_conn은 db.py에 모아요") + [strip(1)]
+o = [sec("db")] + head(P3, "DB 주소, 열 이름, get_conn을 모은 db.py") + [strip(1)]
 DB1 = STEP["db"]["db.py"]
 e1 = PYED(96, 190, 1728, DB1, 1, len(DB1), 21, fname="db.py")
 n = upto(M2, "from models")
@@ -243,7 +243,7 @@ ts = log_term("db", 976, e2.top, 848, 3, 20)
 o.append(ts.html())
 o.append(tag(976, ts.top + ts.h + 32, "이번에도 200, 404, 400이에요", GR, 3, 26, lead=False))
 o.append(tag(e2.end(0) + 26, e2.cy(0), "delete_product에서 아직 써요", lt(SUB), 2, 21))
-W("db", o, "두 번째 파일은 db.py예요. DSN, PRODUCT_COLS와 ORDER_COLS, get_conn 함수를 옮겨요. dict_row는 get_conn에서만 쓰니 불러오는 줄도 함께 옮겨요. main.py에서는 열 이름 두 개와 get_conn을 db에서 불러와요. DSN은 get_conn 안에서만 쓰기 때문에 불러오지 않아요. import psycopg는 main.py에도 남겨 둬요. 상품을 지우는 함수에서 psycopg의 ForeignKeyViolation 오류를 처리하고 있거든요. 비밀번호는 아직 코드에 있어요. 파일을 나누는 일과 설정을 빼는 일을 한꺼번에 하면 어디에서 틀렸는지 찾기 어려워서, 비밀번호는 5파트에서 옮겨요.")
+W("db", o, "두 번째 파일은 db.py예요. DSN, PRODUCT_COLS와 ORDER_COLS, get_conn 함수를 옮겨요. dict_row는 get_conn에서만 쓰니 불러오는 줄도 함께 옮겨요. main.py에서는 열 이름 두 개와 get_conn을 db에서 불러와요. DSN은 get_conn 안에서만 쓰기 때문에 불러오지 않아요. 상품을 지우는 함수에서 psycopg의 ForeignKeyViolation 오류를 처리하기 때문에 import psycopg는 main.py에도 남겨 둬요. 비밀번호는 아직 코드에 있어요. 파일을 나누는 일과 설정을 빼는 일을 한꺼번에 하면 어디에서 틀렸는지 찾기 어려워서, 비밀번호는 5파트에서 옮겨요.")
 
 # =====================================================================================================================
 # Part 4: routers
@@ -268,7 +268,7 @@ t2 = T(1126, t1.top + t1.h + 100, 698, c2, 24, "터미널 · curl", fade(4))
 o.append(t2.html())
 o.append(t2.box(4, 1, "404 Not Found", RED))
 o.append(why("products.py에서 app을 불러올 필요가 없으니 5쪽의 circular import가 생기지 않아요.", 5))
-W("router", o, "APIRouter는 경로 함수를 모아 두는 객체예요. 가장 작은 예제로 확인해 볼게요. router를 만들고, @app.get 대신 @router.get을 적어요. 쓰는 방법은 app과 같지만 app이 없어도 만들 수 있어요. 마지막에 app.include_router를 호출하면 router에 모아 둔 경로가 app에 추가돼요. 이 줄을 빼면 함수는 있어도 app에 경로가 없어서 404가 와요. 쇼핑몰 API에서는 products.py가 router를 만들고 main.py가 app에 연결해요. products.py에서 main.py를 불러올 필요가 없으니 circular import도 생기지 않아요. hello_router.py는 설명하려고 따로 만든 파일이라 따라 만들지 않아도 돼요.")
+W("router", o, "APIRouter는 경로 함수를 모아 두는 객체예요. 화면의 작은 예제에서는 router를 만들고, @app.get 대신 @router.get을 적었어요. 쓰는 방법은 app과 같지만 app이 없어도 만들 수 있어요. 마지막에 app.include_router를 호출하면 router에 모아 둔 경로가 app에 추가돼요. 이 줄을 빼면 함수는 있어도 app에 경로가 없어서 404가 와요. 쇼핑몰 API에서는 products.py가 router를 만들고 main.py가 app에 연결해요. products.py에서 main.py를 불러올 필요가 없으니 circular import도 생기지 않아요. hello_router.py는 설명하려고 따로 만든 파일이라 따라 만들지 않아도 돼요.")
 
 o = [sec("prefix")] + head(P4, 'prefix="/products"는 이 라우터의 모든 경로 앞에 붙어요')
 MN = END["products.py"]
@@ -289,7 +289,7 @@ for a, b in zip(old, new):
 o.append(table(96, 340, 1728, cols, trs, 25, 88, attrs=STAGGER(2, 100), mono_cols=(0, 1, 2)))
 o.append(tag(96, 890, "tags는 /docs에서 경로를 묶는 이름이에요 (17쪽)", PUR, 3, 28, lead=False))
 o.append(why("상품 주소를 바꿀 때 prefix 하나만 고치면 다섯 경로가 함께 바뀌어요.", 4))
-W("prefix", o, "상품 경로 다섯 개는 모두 /products로 시작해요. 이 공통 부분을 APIRouter의 prefix에 적으면 라우터의 모든 경로 앞에 붙어요. 함수 위에는 나머지만 적어요. /products는 빈 문자열이 되고, /products/{product_id}는 /{product_id}가 돼요. 실제 주소는 prefix와 함수 위의 경로를 이은 것이라 9강과 같아요. prefix는 /로 시작하고, 끝에는 /를 붙이지 않아요. tags는 주소를 바꾸지 않고 /docs에서 경로를 묶을 때만 써요.")
+W("prefix", o, "상품 경로 다섯 개는 모두 /products로 시작해요. 이 공통 부분을 APIRouter의 prefix에 적으면 라우터의 모든 경로 앞에 붙어요. 함수 위에는 나머지만 적어요. /products는 빈 문자열이 되고, /products/{product_id}는 /{product_id}가 돼요. 실제 주소는 prefix와 함수 위의 경로를 이은 것이라 9강과 같아요. prefix는 /로 시작하고, 끝에는 /를 붙이지 마세요. tags는 주소를 바꾸지 않고 /docs에서 경로를 묶을 때만 써요.")
 
 o = [sec("slash")] + head(P4, '"" 대신 "/"를 적으면 주소가 /products/로 바뀌어요')
 SL = SC["slash"]
@@ -347,7 +347,7 @@ A3 = [r for r in SC["step_products"] if r.get("cmd", "").startswith("curl")]
 tc = T(1086, ts.top + ts.h + 24, 738, [x for r in A3[1:] for x in (("cmd", r["cmd"]), ("out", clean(r["out"])))], 20, "터미널 · curl", fade(3), min_fs=19)
 o.append(tc.html())
 o.append(caption(max(tc.top + tc.h, e1.top + e1.h) + 30, "상품 요청은 products.py가, 주문 요청은 아직 main.py가 처리해요. 응답은 그대로예요", 4, size=30))
-W("include", o, "main.py에서 상품 함수 다섯 개를 지우고 두 줄을 추가해요. import products로 파일 전체를 불러오고, app.include_router에 products.router를 넘겨요. products.router는 products.py 안에 있는 router를 가리켜요. 다음에 만들 orders.py에도 router가 있어서, from products import router로 불러오면 이름이 겹쳐요. 파일 이름을 앞에 적으면 둘을 구분할 수 있어요. import psycopg와 Product, ProductIn은 상품 함수에서만 써서 함께 지웠어요. 주문 함수가 아직 main.py에 남아 있어도 서버는 정상으로 실행되고 세 요청의 응답도 같아요. 오늘은 여기까지 하고 다음에 이어서 해도 돼요. 상품 목록을 받는 첫 번째 curl은 자리가 좁아 뺐고, 응답은 7쪽과 같았어요.")
+W("include", o, "main.py에서 상품 함수 다섯 개를 지우고 두 줄을 추가해요. import products로 파일 전체를 불러오고, app.include_router에 products.router를 넘겨요. products.router는 products.py 안에 있는 router를 가리켜요. 다음에 만들 orders.py에도 router가 있어서, from products import router로 불러오면 이름이 겹쳐요. products.router처럼 파일 이름을 앞에 적으면 둘이 구분돼요. import psycopg와 Product, ProductIn은 상품 함수에서만 써서 함께 지웠어요. 주문 함수가 아직 main.py에 남아 있어도 서버는 정상으로 실행되고 세 요청의 응답도 같아요. 오늘은 여기까지 하고 다음에 이어서 해도 돼요. 상품 목록을 받는 첫 번째 curl은 자리가 좁아 뺐고, 응답은 7쪽과 같았어요.")
 
 o = [sec("orders")] + head(P4, f"주문 함수까지 옮기면 main.py에 {len(M4)}줄만 남아요") + [strip(3)]
 OD = END["orders.py"]
@@ -367,7 +367,7 @@ def shot(name, crop):
     return img_uri(os.path.join(HERE, "out", name), crop)
 
 
-o = [sec("docs")] + head(P4, "/docs에서 경로가 상품과 주문으로 묶여요")
+o = [sec("docs")] + head(P4, "/docs에서 상품과 주문으로 묶인 경로")
 DH = 750
 DW = int(DH * 900 / 830)
 for x, name, t_, c, od in ((96, "docs137.png", "나누기 전", GRAY, None), (976, "docs189.png", "나눈 뒤", GR, 1)):

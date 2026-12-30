@@ -31,7 +31,7 @@
    "id": "crowd",
    "page": 5,
    "part": "주문 100만 건에서 3초 걸린 목록",
-   "title": "고객 50명으로 부하 테스트 하기",
+   "title": "고객 50명으로 부하 테스트하기",
    "steps": [
     {
      "cmd": "TOKEN=$CUSTOMER uv run load.py 50 500 /orders",

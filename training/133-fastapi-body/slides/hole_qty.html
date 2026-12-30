@@ -7,5 +7,5 @@
 <div data-build-in="lspot order 3" data-ly="661" data-lh="113" data-bg="#1E1E1E" data-bar="#A33131" style="position:absolute;left:96px;top:248px;width:1728px;height:544px"></div>
 <div data-build-in="lspot-off order 4" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
 <p data-build-in="rise order 4" style="position:absolute;left:96px;top:842px;width:1728px;font-size:30px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">정수인지만 검사해서 50도 -3도 통과했어요. 받을 수량의 범위는 따로 정해야 해요</p>
-<aside>기본값을 추가한 서버에 몇 가지를 더 보내 봐요. 스프링노트 50개도, -3개도 주문으로 저장됐어요. 마지막 GET /orders의 응답에 두 주문이 그대로 있어요. 모델에는 qty가 정수라고만 적혀 있고, 50과 -3도 정수라서 검사를 통과한 거예요. 스프링노트는 4,500원이니 -3개 주문의 금액은 -13,500원이 돼요. 함수 안에서 if로 막을 수도 있지만, 다음 쪽에서는 모델에 범위를 적어요.</aside>
+<aside>기본값을 추가한 서버에 스프링노트 50개와 -3개를 주문했더니 둘 다 저장됐어요. 마지막 GET /orders의 응답에 두 주문이 그대로 있어요. 모델에는 qty가 정수라고만 적혀 있고, 50과 -3도 정수라서 검사를 통과했어요. 스프링노트는 4,500원이니 -3개 주문의 금액은 -13,500원이 돼요. 함수 안에서 if로 막을 수도 있지만, 다음 쪽에서는 모델에 범위를 적어요.</aside>
 </section>

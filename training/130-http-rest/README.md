@@ -1,6 +1,6 @@
 # FastAPI 2강 · HTTP와 REST 기초
 
-> `curl`로 연습용 쇼핑몰 서버에 주문을 만들고, 고치고, 지우면서 요청과 응답을 한 줄씩 읽어요. 메서드와 상태 코드, 헤더, 쿼리를 익힌 다음 REST 방식으로 API 주소를 정하고, 같은 요청을 자바스크립트의 `fetch`로도 보내요. 서버는 만들어 둔 `shop_server.py`를 내려받아 실행하고, 서버 코드는 3강부터 작성해요.
+> `curl`로 연습용 쇼핑몰 서버에 주문을 만들고, 고치고, 지우면서 요청과 응답을 한 줄씩 읽어요. 메서드와 상태 코드, 헤더, 쿼리를 읽을 줄 알게 되면 REST 방식으로 API 주소를 정하고, 같은 요청을 자바스크립트의 `fetch`로도 보내요. 서버는 만들어 둔 `shop_server.py`를 내려받아 실행해요. 서버 코드는 3강부터 작성해요.
 
 <!-- curriculum:top -->
 
@@ -23,11 +23,10 @@
 
 ## 시작하기 전에
 
-- 터미널과 Git 10강의 uv, Docker와 데이터베이스 3강의 curl과 nginx, 자바스크립트 7강의 JSON, React 13강의 파이썬 서버(`http.server`), React 14강의 `res.ok`, Next.js 6강의 `fetch`를 이어서 써요.
+- 터미널과 Git 10강의 uv, Docker와 데이터베이스 3강의 curl과 nginx, 자바스크립트 7강의 JSON, React 13강의 파이썬 서버(`http.server`), React 14강의 `res.ok`, Next.js 6강의 `fetch`를 다시 써요.
 - 연습 서버는 파이썬 표준 라이브러리만 사용해서 새로 설치할 패키지가 없어요.
 - 터미널을 두 개 열어요. 하나에서는 서버를 실행하고, 다른 하나에서는 `curl`로 요청을 보내요.
 - Windows에서는 Git Bash를 써요. PowerShell의 `curl`은 `Invoke-WebRequest`라는 다른 명령이라 옵션이 달라요. PowerShell을 써야 한다면 `curl.exe`로 적어요.
-- Mac의 zsh에서는 `?`가 들어간 주소를 큰따옴표로 감싸야 해요(5파트).
 
 ## 구성
 
@@ -48,9 +47,9 @@
 
 ### 실무 상황 (18, 27쪽)
 
-화면 개발자가 주문 버튼을 눌러도 주문이 들어가지 않는다고 알려 왔어요. 그런데 서버 개발자가 같은 상품을 `curl`로 주문해 보니 `201 Created`가 오고 주문도 만들어졌어요. 화면 코드와 서버 코드를 각자 다시 읽어 봐도 이상한 곳을 찾지 못했어요.
+화면 개발자가 주문 버튼을 눌러도 주문이 들어가지 않는다고 알려 왔어요. 그런데 서버 개발자가 같은 상품을 `curl`로 주문해 보니 `201 Created`가 오고 주문도 만들어졌어요. 각자 화면 코드와 서버 코드를 다시 읽어 봤지만 이상한 곳을 찾지 못했어요.
 
-두 사람은 코드 대신 요청과 응답을 비교하기로 했어요. 서버 로그에는 화면에서 보낸 `POST /orders`에 `415`로 응답한 기록이 있었어요. 본문은 `curl`로 보낸 것과 같았지만 `Content-Type: application/json` 헤더가 없었어요. 화면의 `fetch`에 `headers`를 추가하자 `201`이 왔어요.
+그래서 화면에서 보낸 요청을 `curl`로 보낸 요청과 비교했어요. 서버 로그에는 화면에서 보낸 `POST /orders`에 `415`로 응답한 기록이 있었어요. 본문은 같았지만 화면에서 보낸 요청에는 `Content-Type: application/json` 헤더가 없었어요. 화면의 `fetch`에 `headers`를 추가하자 `201`이 왔어요.
 
 ### 배우는 내용 (4, 11쪽)
 
@@ -75,11 +74,11 @@ sequenceDiagram
 
 ### 필요한 이유 (17, 29쪽)
 
-"주문이 안 돼요"라는 말만으로는 화면, 서버, 네트워크 가운데 어디가 문제인지 알 수 없어요. 요청과 응답을 읽을 줄 알면 확인할 곳을 바로 좁힐 수 있어요. 아래는 슬라이드에서 실제로 받은 응답과 오류예요.
+"주문이 안 돼요"라는 말만으로는 화면, 서버, 네트워크 가운데 어디가 문제인지 알 수 없어요. 요청과 응답을 읽으면 어디부터 확인할지 정할 수 있어요. 아래 표에는 슬라이드에서 실제로 받은 응답과 오류를 모았어요.
 
 | 받은 결과 | 원인 | 확인할 곳 |
 | --- | --- | --- |
-| `415 Unsupported Media Type` | 본문이 JSON이라고 알리지 않았어요 | 요청의 `Content-Type` 헤더 |
+| `415 Unsupported Media Type` | 본문이 JSON이라고 헤더에 적지 않았어요 | 요청의 `Content-Type` 헤더 |
 | `400 Bad Request` | 본문에 `qty`가 빠졌거나 JSON 문법이 틀렸어요 | 요청의 본문 |
 | `404 Not Found` | 서버에 없는 주소이거나 없는 번호예요 | 요청의 경로 |
 | `501 Unsupported method` | 서버에 POST를 처리하는 코드가 없어요 | 서버 코드 |
@@ -101,7 +100,7 @@ sequenceDiagram
 
 ### 메서드로 작업 구분하기 (10~15, 32쪽)
 
-메서드는 대상에 어떤 작업을 할지 나타내요. 주문 API는 주소 두 개에 메서드를 바꿔 가며 요청해요.
+메서드는 대상에 어떤 작업을 할지 나타내요. 주문 API에서는 같은 주소라도 메서드에 따라 다른 작업을 해서, 주소 두 개로 아래 작업을 모두 처리해요.
 
 | 메서드 | 주소 | 성공했을 때 | 하는 일 | 비슷한 SQL (SQL 1강) |
 | --- | --- | --- | --- | --- |
@@ -117,13 +116,13 @@ PUT과 PATCH는 보내지 않은 필드를 다르게 처리해요. 완료된 주
 
 ### 상태 코드와 Content-Type 확인하기 (16~18쪽)
 
-상태 코드는 첫 자리로 결과의 종류를 나타내요. 2xx는 성공, 3xx는 다른 주소나 저장해 둔 응답을 쓰라는 안내예요. 4xx를 받으면 보낸 요청을 고치고, 5xx를 받으면 서버를 확인해요. 1xx는 처리 중이라는 알림이고 직접 볼 일은 거의 없어요.
+상태 코드는 첫 자리로 결과의 종류를 나타내요. 2xx는 성공, 3xx는 다른 주소나 저장해 둔 응답을 쓰라는 안내예요. 4xx를 받으면 보낸 요청을 고치고, 5xx를 받으면 서버를 확인해요. 1xx는 아직 처리 중이라는 알림이라 직접 볼 일이 거의 없어요.
 
 `Content-Type`은 본문의 형식을 적는 헤더예요. `curl`은 `-d`만 적으면 본문을 form 형식이라고 표시해서 보내요. 그래서 본문이 올바른 JSON이어도 `-H "Content-Type: application/json"`을 빠뜨리면 연습 서버가 415로 응답해요.
 
 ### REST 방식으로 주소 정하기 (22~23쪽)
 
-REST 방식에서는 주소에 대상을 명사로 적고, 할 일은 메서드로 나타내요. 주문 목록은 `/orders`, 주문 한 건은 `/orders/1`이고, 목록을 거르는 조건은 쿼리로 붙여요. 기능마다 주소를 만들 때와 비교하면 아래와 같아요.
+REST 방식에서는 주소에 대상을 명사로 적고, 할 일은 메서드로 나타내요. 주문 목록은 `/orders`, 주문 한 건은 `/orders/1`이고, 목록을 거르는 조건은 쿼리로 붙여요. 아래 표에서 기능마다 주소를 따로 만드는 방식과 비교해요.
 
 | 하려는 일 | 주소에 동사를 적은 방식 | REST 방식 |
 | --- | --- | --- |
@@ -184,7 +183,7 @@ uv run shop_server.py
 쇼핑몰 연습 서버를 켰어요: http://localhost:8000/products (멈추기: Ctrl+C)
 ```
 
-이 터미널은 그대로 두고 새 터미널을 하나 더 열어요. 2번부터는 새 터미널에서 실행해요.
+서버가 실행 중인 이 터미널은 그대로 두고, 2번부터는 새 터미널을 열어 실행해요.
 
 ### 2. 상품 조회하기
 
@@ -201,7 +200,7 @@ curl localhost:8000/products
 ]
 ```
 
-`-i`를 붙여 상태 줄과 헤더도 확인해요. `Date`는 요청을 보낸 시각이라 아래와 달라요. 내가 보낸 요청(`>` 줄)까지 보려면 `-i` 대신 `-v`를 붙여요.
+`-i`를 붙여 상태 줄과 헤더도 확인해요. `Date`는 응답을 보낸 시각이라 아래와 달라요. 내가 보낸 요청(`>` 줄)까지 보려면 `-i` 대신 `-v`를 붙여요.
 
 ```bash
 curl -i localhost:8000/products/2
@@ -354,15 +353,14 @@ curl -i localhost:8000/orders --json '{"productId": 1, "qty": 2,}'
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
 | 연습 서버를 실행할 때 `OSError: [Errno 48] Address already in use` (Linux는 `[Errno 98]`) | 다른 서버가 8000번 포트를 쓰고 있어요. 3쪽에서 실행한 `http.server`일 때가 많아요 | 그 서버의 터미널에서 `Ctrl+C`로 종료하고 다시 실행해요 |
-| `curl: (7) Failed to connect to localhost port 8000` | 서버가 꺼져 있거나 포트가 달라요 | 서버 터미널과 주소의 포트를 확인해요 |
-| `zsh: no matches found: localhost:8000/products?maxPrice=5000` | zsh가 `?`를 파일 이름 패턴으로 읽어요 | 주소를 큰따옴표로 감싸요 |
+| `curl: (7) Failed to connect to localhost port 8000`이나 `fetch`의 `TypeError: fetch failed` | 서버가 꺼져 있거나 주소의 포트가 달라서 연결하지 못했어요 | 서버가 실행 중인지, 주소와 포트가 맞는지 확인해요 |
+| `zsh: no matches found: localhost:8000/products?maxPrice=5000` | zsh가 `?`를 파일을 찾는 기호로 읽어요 | 주소를 큰따옴표로 감싸요 |
 | `415 Unsupported Media Type` | `-H "Content-Type: application/json"`이나 `fetch`의 `headers`를 빠뜨렸어요 | 헤더를 추가하거나 `--json`을 써요 |
 | `{"error": "본문이 JSON 형식이 아니에요"}` (400) | JSON에 작은따옴표를 썼거나, 끝에 쉼표가 있거나, `fetch`에서 `JSON.stringify`를 빠뜨렸어요 | JSON에는 큰따옴표를 쓰고 끝 쉼표를 지워요. `curl`에서는 본문 전체를 작은따옴표로 감싸요 |
 | `{"error": "qty는 1 이상의 숫자예요"}` (400) | 숫자를 `"2"`처럼 문자열로 보냈어요 | 따옴표 없이 `2`로 적어요 |
 | `405 Method Not Allowed` | 그 주소에서 쓸 수 없는 메서드예요 | 응답의 `Allow` 헤더에 적힌 메서드를 써요 |
 | `404 Not Found` | 주소를 잘못 적었거나(`/product`) 없는 번호예요 | 주소와 번호를 확인해요 |
 | `501 Unsupported method` | React 13강의 `http.server`에 POST를 보냈어요 | 주문은 연습 서버(`shop_server.py`)로 보내요 |
-| `TypeError: fetch failed` | 서버에 연결하지 못했어요 | 서버가 실행 중인지, 주소가 맞는지 확인해요 |
 | 오류 없이 `404 false`가 출력돼요 | `fetch`는 404나 500에도 오류를 내지 않아요 | React 14강처럼 `res.ok`를 확인하고 `throw`해요 |
 | PowerShell에서 `-X`나 `-d`를 쓰면 오류가 나요 | PowerShell의 `curl`은 다른 명령이에요 | Git Bash를 쓰거나 `curl.exe`로 적어요 |
 
@@ -373,20 +371,14 @@ curl -i localhost:8000/orders --json '{"productId": 1, "qty": 2,}'
 
 ```
 shop_server.py        연습 서버(파이썬 표준 라이브러리, 8000번). 수강생이 curl -O로 받아요
-slides/
-  deck.json           슬라이드 순서와 파트 구분
-  *.html              한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
-tools/
-  demo.py             curl, fetch, zsh 장면을 실제로 실행해 out/res.json에 모아요
-  gen.py              슬라이드 생성(base.py, slides.py, slides2.py를 읽어요)
-  practice.py         실습 셀 정의. shop_server.py의 처리 코드로 실행해 practice.json을 써요
-http-rest-slides.html 배포용 HTML
-http-rest-slides.pdf  슬라이드 PDF
+slides/               한 장에 한 파일(1920×1080, 발표자 노트는 <aside>). 순서와 파트는 deck.json에 있어요
+tools/demo.py         curl, fetch, zsh 장면을 실제로 실행해 out/res.json에 모아요
+tools/gen.py          슬라이드를 만들어요(base.py, slides.py, slides2.py를 읽어요)
+tools/practice.py     실습 셀 정의. shop_server.py의 처리 코드로 실행해 practice.json을 써요
+http-rest-slides.*    배포용 HTML과 PDF
 ```
 
-`tools/demo.py`는 연습 서버를 `uv run shop_server.py`로 실행하고 요청을 보내 출력을 모아요. curl 8.5.0, uv 0.14.0, Python 3.15.3, Node.js v26.15.1, zsh 5.9를 썼고, 터미널 경로는 `/Users/haneul/http-lab`으로 맞췄어요. Mac의 curl은 버전이 달라서 `-v`의 `*` 줄이 조금 다를 수 있어요. 3쪽의 501은 React 13강의 `http.server`에 실제로 보낸 결과이고, 응답으로 온 HTML 본문 21줄은 생략했어요. Windows 명령은 실행해 보지 않았어요.
-
-검사, HTML, PDF를 만드는 공용 도구(`check.js`, `build_player.js`, `export.js`)는 [tools/](../tools)에 있어요. 아래 명령은 이 폴더에서 실행해요.
+`tools/demo.py`는 연습 서버를 `uv run shop_server.py`로 실행하고 요청을 보내 출력을 모아요. curl 8.5.0, uv 0.14.0, Python 3.15.3, Node.js v26.15.1, zsh 5.9를 썼고, 터미널 경로는 `/Users/haneul/http-lab`으로 맞췄어요. Mac의 curl은 버전이 달라서 `-v`의 `*` 줄이 조금 다를 수 있어요. 3쪽의 501은 React 13강의 `http.server`에 실제로 보낸 결과이고, 응답으로 온 HTML 본문 21줄은 생략했어요. Windows 명령은 실행해 보지 않았어요. 아래 명령은 이 폴더에서 실행해요. 검사, HTML, PDF는 [tools/](../tools)의 공용 도구로 만들어요.
 
 ```bash
 python3 tools/demo.py

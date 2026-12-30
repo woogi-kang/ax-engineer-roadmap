@@ -1,6 +1,6 @@
 # FastAPI 27강 · 상황에 맞는 상태 코드 고르기
 
-> 19강까지 나온 상태 코드에 302, 308, 409를 더하고, 상황에 맞는 코드를 고르는 순서를 정해요. 그 순서대로 실습 앱의 서버를 고친 뒤, 주문 화면도 받은 상태 코드에 따라 상품 목록을 새로 받거나, 로그인 화면을 다시 보여 주거나, 주문 버튼을 잠시 잠그게 바꿔요. FastAPI 과목의 마지막 강의예요.
+> 19강까지 나온 상태 코드에 302, 308, 409를 더하고, 상황에 맞는 코드를 고르는 순서를 정해요. 그 순서대로 실습 앱의 서버를 고쳐요. 주문 화면도 받은 상태 코드에 따라 상품 목록을 새로 받거나, 로그인 화면을 다시 보여 주거나, 주문 버튼을 잠시 잠그게 바꿔요. FastAPI 과목의 마지막 강의예요.
 
 <!-- curriculum:top -->
 
@@ -124,7 +124,7 @@ flowchart TB
 
 ### 1. 새 폴더와 데이터베이스 준비하기
 
-앞 강의의 서버가 실행 중이면 그 터미널에서 `Ctrl+C`로 먼저 종료해요. 두 서버 모두 8000번 포트를 써요.
+앞 강의의 서버가 실행 중이면 그 터미널에서 `Ctrl+C`로 먼저 종료해요. 두 서버가 모두 8000번 포트를 쓰기 때문이에요.
 
 [시작 파일](./start/)을 받아요. `.env.example`처럼 점으로 시작하는 파일은 Finder에 보이지 않아서 명령으로 압축을 풀어요. Windows에서 `unzip: command not found`가 나오면 `unzip -o`를 `/c/Windows/System32/tar.exe -xf`로, `-d`를 `-C`로 바꿔서 실행해요.
 
@@ -139,7 +139,7 @@ docker exec -i my-pg psql -U postgres -d codes_demo < shop.sql
 docker exec -i my-pg psql -U postgres -d codes_test < shop.sql
 ```
 
-`.env`를 열어 `여기에_비밀번호`와 `SECRET_KEY`를 `~/shop-api/.env`에 적은 값으로 바꿔요. 그다음 테스트를 돌리고 서버를 실행해요. `48 passed`가 나오고 서버가 켜지면 준비가 끝난 거예요.
+`.env`를 열어 `여기에_비밀번호`와 `SECRET_KEY`를 `~/shop-api/.env`에 적은 값으로 바꿔요. 그다음 테스트와 서버를 차례로 실행해요. `48 passed`가 나오고 서버가 켜지면 준비가 끝나요.
 
 ```bash
 uv run pytest
@@ -159,7 +159,7 @@ cd ~/practice/shop-codes
 uv run cards.py
 ```
 
-적은 것과 다른 줄에 표시해요. 품절은 400, 405는 세 줄, 마지막 줄은 404예요. 이 다섯 줄을 앞으로 고쳐요.
+적은 것과 다른 줄에 표시해요. 품절된 볼펜은 400, 주문 취소 두 줄과 다른 고객의 주문은 405, 마지막 줄의 옮긴 주소는 404로 나와요. 이 다섯 줄을 앞으로 고쳐요.
 
 `cards.py`가 만든 고객 `haneul`로 로그인해요. `복사한_토큰` 자리에는 응답의 `access_token` 값을 붙여 넣어요. 30분이 지나 401이 나오면 토큰을 다시 받아요.
 
@@ -197,7 +197,7 @@ curl localhost:8000/orders -H "Authorization: Bearer $TOKEN"
 
 세 파일에서 아래 문구와 함께 있는 `status_code=400`을 `409`로 바꿔요. `orders.py`에는 400이 하나 더 있는데, 없는 상품을 주문했을 때 보내는 코드라서 그대로 둬요.
 
-- `orders.py`: `는 품절이에요`
+- `orders.py`: `상품은 품절이에요`
 - `auth.py`: `이미 있는 이름이에요`
 - `products.py`: `주문이 있는 상품은 지울 수 없어요`
 
@@ -205,7 +205,7 @@ curl localhost:8000/orders -H "Authorization: Bearer $TOKEN"
 uv run pytest
 ```
 
-`3 failed, 45 passed`가 나와요. 실패한 세 테스트에서 `400`을 `409`로 바꾸고, `test_same_name_is_400`과 `test_sold_out_is_400`은 이름도 바꿔요. 다시 돌려서 `48 passed`가 나오면 돼요.
+`3 failed, 45 passed`가 나와요. 실패한 세 테스트에서 `400`을 `409`로 바꾸고, `test_same_name_is_400`과 `test_sold_out_is_400`은 이름도 바꿔요. 다시 실행해서 `48 passed`가 나오면 돼요.
 
 API 문서에도 409를 적어요. `orders.py`의 `@router.post("", status_code=201)`을 아래처럼 바꾸고, `localhost:8000/docs`에서 `POST /orders`를 열어 409가 생겼는지 확인해요.
 
@@ -284,7 +284,7 @@ def database_is_down(request, error):
     return JSONResponse(body, status_code=503, headers={"Retry-After": "10"})
 ```
 
-같은 `curl`을 다시 실행하면 503과 `retry-after: 10`이 와요. 파일을 저장하면 서버가 다시 시작되면서 데이터베이스에 연결하려고 해요. 그래서 응답이 없거나 아직 500이면 몇 초 뒤에 다시 실행해요. 확인이 끝나면 `docker start my-pg`로 컨테이너를 켜요. 켠 뒤 첫 요청은 한 번 더 503일 수 있어요.
+같은 `curl`을 다시 실행하면 503과 `retry-after: 10`이 와요. 파일을 저장하면 서버가 다시 시작되면서 데이터베이스에 연결하려고 해요. 응답이 없거나 아직 500이면 몇 초 뒤에 다시 실행해요. 확인이 끝나면 `docker start my-pg`로 컨테이너를 켜요. 켠 뒤 첫 요청은 한 번 더 503일 수 있어요.
 
 ### 7. 상태 코드를 받는 쪽 고치기 (29~31쪽)
 
@@ -382,8 +382,8 @@ python3 tools/gen.py slides && python3 tools/practice.py
 node ../tools/build_player.js slides fastapi-status-codes-slides.html
 ```
 
-- `demo.py`는 `start`와 `project`를 임시 폴더에 복사해 실제 서버를 실행하고, 데이터베이스를 껐다 켜요. 그래서 따로 만든 컨테이너에서만 돌려야 해요. 컨테이너를 만드는 명령과 환경 변수는 `demo.py` 맨 위에 적어 두었어요.
-- 버전: Python 3.15.3, FastAPI 0.168.3, Starlette 1.11.2, uvicorn 0.58.0, psycopg 3.3.10, psycopg-pool 3.3.4, PostgreSQL 18.7, Redis 8, curl 8.5.0. 2026년 12월 30일에 Linux에서 실행했어요. Mac과 Windows에서는 돌려 보지 못했어요.
+- `demo.py`는 `start`와 `project`를 임시 폴더에 복사해 실제 서버를 실행하고, 데이터베이스를 껐다 켜요. 그래서 따로 만든 컨테이너에서만 실행해야 해요. 컨테이너를 만드는 명령과 환경 변수는 `demo.py` 맨 위에 적어 두었어요.
+- 버전: Python 3.15.3, FastAPI 0.168.3, Starlette 1.11.2, uvicorn 0.58.0, psycopg 3.3.10, psycopg-pool 3.3.4, PostgreSQL 18.7, Redis 8, curl 8.5.0. 2026년 12월 30일에 Linux에서 실행했어요. Mac과 Windows에서는 실행해 보지 못했어요.
 - 주문 화면의 문구는 `tools/shop.js`가 실제 서버의 `shop.html`을 `jsdom`(브라우저를 흉내 내는 도구)에서 실행해 얻은 결과예요. 실제 브라우저에서는 아직 확인하지 못했어요. 슬라이드의 화면은 이 문구로 다시 그렸어요.
 - 302에서 `POST`가 `GET`으로 바뀌는 것은 curl 8.5.0과 Node.js 22의 `fetch`로 확인했어요. `httpx2`는 따로 설정하지 않으면 새 주소로 요청하지 않아요.
 - 502와 504는 다시 실행하지 않았어요. [Docker와 데이터베이스 3강](../31-nginx-basics)에 실행한 화면이 있어요.

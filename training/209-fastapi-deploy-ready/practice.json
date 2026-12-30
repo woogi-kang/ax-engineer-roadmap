@@ -190,7 +190,7 @@
       "{\"status\":\"ok\"}"
      ],
      "cwd": "~/shop-api",
-     "note": "docker start my-pg로 다시 실행하고 몇 초 뒤예요."
+     "note": "docker start my-pg로 다시 실행하고 몇 초 지난 뒤예요."
     }
    ]
   },

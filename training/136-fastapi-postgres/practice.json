@@ -1,7 +1,7 @@
 {
  "v": 1,
  "kind": "sql",
- "source": "터미널 칸은 tools/demo.py가 실제 서버에 curl로 요청을 보내 tools/out/res.json에 저장한 출력이에요(date와 server 줄은 뺐어요). SQL 칸은 postgres:18의 psql, 파이썬 칸은 파이썬 3.14에서 정답 코드를 실행한 출력이에요.",
+ "source": "터미널 셀은 tools/demo.py에서 실제 서버에 curl로 요청을 보내 tools/out/res.json에 저장한 출력이에요(date와 server 줄은 뺐어요). SQL 셀은 postgres:18의 psql에서, 파이썬 셀은 파이썬 3.14에서 정답 코드를 실행한 출력이에요.",
  "prompt": "shop_demo",
  "setup": "DROP TABLE IF EXISTS orders;\nDROP TABLE IF EXISTS products;\n\nCREATE TABLE products (\n  id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  name text NOT NULL,\n  price integer NOT NULL CHECK (price > 0),\n  sold_out boolean NOT NULL DEFAULT false\n);\n\nCREATE TABLE orders (\n  id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  product_id integer NOT NULL REFERENCES products (id),\n  qty integer NOT NULL CHECK (qty BETWEEN 1 AND 10),\n  status text NOT NULL DEFAULT '접수'\n);\n\nINSERT INTO products (name, price, sold_out) VALUES\n  ('스프링노트', 4500, false),\n  ('볼펜', 5000, true),\n  ('필통', 5500, false),\n  ('가위', 4800, false);\n",
  "cells": [
@@ -52,7 +52,7 @@
     "실행: SELECT * FROM products",
     "COMMIT, 연결 닫기"
    ],
-   "diff": "고쳐 보는 칸이에요. 연결을 연 채로 넘기려면 `get_conn`에서 어느 단어를 바꿔야 하나요? 한 단어만 바꿔서 열기, 실행, 닫기 순서로 출력되게 해요. 진짜 psycopg와 FastAPI 대신 실행 순서만 흉내 낸 코드예요.",
+   "diff": "직접 고쳐 보는 코드예요. 지금은 SQL을 보내기 전에 연결이 닫혀서 오류가 나요. `get_conn`에서 한 단어만 바꿔서 연결 열기, SQL 실행, 연결 닫기 순서로 출력되게 만드세요. 여기서는 psycopg와 FastAPI를 설치하지 않고 실행 순서만 흉내 냈어요.",
    "kind": "python"
   },
   {
@@ -72,7 +72,7 @@
     "(1 row)",
     ""
    ],
-   "diff": "고쳐 보는 칸이에요. 열 이름이 `soldout`으로 나와서 `Product` 모델의 `soldOut`과 맞지 않아요. 첫 줄만 고쳐서 열 이름을 `soldOut`으로 바꿔요.",
+   "diff": "직접 고쳐 보는 코드예요. 열 이름이 `soldout`으로 나와서 `Product` 모델의 `soldOut`과 맞지 않아요. 첫 줄만 고쳐서 열 이름이 `soldOut`으로 나오게 만드세요.",
    "kind": "sql"
   },
   {
@@ -93,7 +93,7 @@
     "",
     "INSERT 0 1"
    ],
-   "diff": "고쳐 보는 칸이에요. 지금은 `INSERT 0 1`만 나와서 주문 번호를 알 수 없어요. INSERT 문장 끝에 한 줄을 더해 id, `\"productId\"`, qty, status 네 열을 받아요. `create_order`는 이 행을 그대로 응답해요.",
+   "diff": "직접 고쳐 보는 코드예요. 지금은 `INSERT 0 1`만 나와서 주문 번호를 알 수 없어요. INSERT 문장 끝에 한 줄을 추가해서 id, `\"productId\"`, qty, status 네 열을 받으세요. `create_order`는 이 행을 그대로 응답해요.",
    "kind": "sql"
   },
   {
@@ -205,7 +205,7 @@
       "[{\"id\":1,\"productId\":5,\"qty\":1,\"status\":\"접수\"}]"
      ],
      "cwd": "~/shop-api",
-     "note": "7강에서는 서버를 다시 켜면 지우개와 주문이 모두 사라졌어요. 이제는 데이터베이스에 저장돼 남아 있어요."
+     "note": "7강에서는 서버를 다시 켜면 지우개와 주문이 모두 사라졌어요. 이제는 데이터베이스에 저장해서 둘 다 남아 있어요."
     }
    ]
   }

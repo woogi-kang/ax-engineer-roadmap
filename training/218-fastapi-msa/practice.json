@@ -55,7 +55,7 @@
       "{\"detail\":\"잠시 뒤에 다시 해 주세요. 문의 번호 19278833\"}"
      ],
      "cwd": "~/shop-msa/apps/shop-api",
-     "note": "고치기 전에는 상품 정보도 볼 수 없어요."
+     "note": "고치기 전에는 사진 서버만 꺼져도 상품 정보까지 볼 수 없어요."
     },
     {
      "cmd": "curl -s localhost:8000/board | head -c 170",

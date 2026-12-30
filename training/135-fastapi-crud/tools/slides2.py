@@ -21,7 +21,7 @@ for k, (first, m, act, word) in enumerate(PAT):
     o.append(p(f"position:absolute;left:1440px;top:{y + 162}px;width:384px;font-family:{MONO};font-size:20px;font-weight:700;color:{GR};word-break:break-all", e(act), fade(2)))
     y = ed.top + ed.h + 16
 room("pattern", y, 1000)
-W("pattern", o, "6강의 read_product와 이번에 만든 replace_product, delete_product를 나란히 놓았어요. 빨간색으로 표시한 세 줄이 모두 같아요. 주소에 적힌 번호로 상품을 찾고, 없으면 404를 보내는 코드예요. 그다음 줄에서 조회는 상품을 반환하고, 수정은 update로 값을 덮어쓰고, 삭제는 리스트에서 상품을 빼요. 반복되는 세 줄을 함수 하나로 줄이는 방법도 있지만 이번 강의에서는 다루지 않아요.")
+W("pattern", o, "6강의 read_product와 이번에 만든 replace_product, delete_product를 나란히 놓았어요. 빨간색으로 표시한 세 줄이 모두 같아요. 주소에 적힌 번호로 상품을 찾고, 없으면 404를 보내는 코드예요. 그다음 줄에서 조회는 상품을 반환하고, 수정은 update로 값을 덮어쓰고, 삭제는 리스트에서 상품을 빼요. 반복되는 세 줄은 함수 하나로 줄일 수도 있지만 이번 강의에서는 그대로 둬요.")
 
 # /docs, redrawn from openapi.json
 o = [sec("docs")] + head(P5, "/docs에서 이번에 추가한 API 세 개 확인하기")
@@ -54,14 +54,14 @@ for path, ops in OA["paths"].items():
         yy += 58
 o.append(caption(BY + BH + 20, "/products/{product_id} 주소 하나로 GET, PUT, DELETE를 모두 받아요", 2, SUB, 28))
 room("docs", BY + BH + 70, 1040)
-W("docs", o, "서버가 실행 중일 때 브라우저에서 localhost:8000/docs를 열어요. 3강에서 본 자동 문서예요. 이번에 추가한 POST /products, PUT /products/{product_id}, DELETE /products/{product_id}가 목록에 있어요. 주소 옆의 이름은 함수 이름에서 가져와서 create_product가 Create Product로 나와요. 3파트의 405 응답에서는 allow 헤더에 GET만 나왔지만, 여기에는 /products/{product_id}의 GET, PUT, DELETE가 모두 나와요. 항목을 펼쳐 Try it out을 누르면 요청도 보낼 수 있어요. 이 장의 화면은 실제 서버의 openapi.json에 있는 paths를 보고 Swagger UI의 색으로 다시 그렸어요.")
+W("docs", o, "서버가 실행 중일 때 브라우저에서 localhost:8000/docs를 열어요. 3강에서 본 자동 문서예요. 이번에 추가한 POST /products, PUT /products/{product_id}, DELETE /products/{product_id}가 목록에 있어요. 주소 옆의 이름은 함수 이름에서 가져와서 create_product가 Create Product로 나와요. 3파트의 405 응답에서는 allow 헤더에 GET만 나왔지만, 여기에는 /products/{product_id}의 GET, PUT, DELETE가 모두 나와요. 항목을 펼쳐 Try it out을 누르면 요청도 보낼 수 있어요. 이 화면은 캡처가 아니라, 실제 서버의 openapi.json을 보고 Swagger UI와 비슷하게 그린 그림이에요.")
 
 # =====================================================================================================================
 # Part 6: errors and traps
 # =====================================================================================================================
 P6 = "6. 자주 나는 오류"
 
-o = [sec("e_price")] + head(P6, "가격에 0을 넣으면 422와 greater_than이 와요")
+o = [sec("e_price")] + head(P6, "가격에 0을 넣었을 때의 422와 greater_than")
 s1, l1 = block("end", "class ProductIn(BaseModel):")
 ed = Ed(96, 196, 980, l1, fname="main.py", fs=34, start=s1, lang="PY", folder="shop-api")
 o.append(ed.html())
@@ -77,7 +77,7 @@ o.append(tc.box(3, ib, '"greater_than"', RED))
 o.append(tc.box(3, ib, '"Input should be greater than 0"', RED))
 o.append(caption(tc.bottom + 30, "loc에서 잘못된 필드를, type에서 어긋난 조건을 찾아요. 가격은 1 이상으로 보내요", 4, SUB, 28))
 room("e_price", tc.bottom + 80)
-W("e_price", o, "가격이 0원인 상품을 등록하면 422가 와요. ProductIn의 price에 Field(gt=0)을 적었기 때문이에요. loc에는 body의 price, type에는 greater_than, msg에는 Input should be greater than 0이 나와요. 5강에서 qty에 ge=1과 le=10을 붙인 것과 같은 방법이에요. gt=0은 0을 포함하지 않고, 음수를 보내도 같은 422가 와요." + CUTN)
+W("e_price", o, "가격이 0원인 상품을 등록하면 422가 와요. ProductIn의 price에 Field(gt=0)을 적었기 때문이에요. loc에는 body의 price, type에는 greater_than, msg에는 Input should be greater than 0이 나와요. 5강에서 qty에 ge=1과 le=10을 붙인 것과 같은 방법이에요. gt=0은 0을 포함하지 않으니 0원은 막히고, 음수를 보내도 같은 422가 와요.")
 
 o = [sec("e_twice")] + head(P6, "같은 POST를 두 번 보내면 상품도 두 개 등록돼요")
 tc = cterm(96, 196, 1728, "errors", [1, 2], 24)
@@ -94,9 +94,9 @@ cols = [("메서드", 220), ("같은 요청을 두 번 보내면", 760), ("2강�
 TT = [("POST", "보낸 수만큼 새 상품이 생겨요", "같은 주문도 두 건이 됐어요"), ("PUT", "같은 값으로 덮어써서 결과가 같아요", "정보를 통째로 바꾸는 메서드")]
 o.append(table(96, t2.bottom + 30, 1728, cols, [[e(c) for c in r] for r in TT], 26, 70, attrs=STAGGER(4, 120), colors={(0, 0): REQ, (1, 0): REQ, (0, 1): RED}, mono_cols=(0,)))
 room("e_twice", t2.bottom + 30 + 60 + 140, 1040)
-W("e_twice", o, "결과를 보여 주기 전에 상품이 몇 개가 될지 물어보세요. 관리자가 등록 버튼을 두 번 누르면 같은 POST 요청이 두 번 가요. 서버는 요청을 받을 때마다 새 상품을 만들어서 지우개가 5번과 6번으로 두 개 등록돼요. 본문도 서버 코드도 정상이라 오류는 나지 않아요. 2강에서 같은 주문을 두 번 보냈을 때도 주문이 두 건 생겼어요. PUT은 같은 값으로 덮어쓰기 때문에 두 번 보내도 결과가 같아요. 화면에서는 응답이 올 때까지 등록 버튼을 다시 누르지 못하게 막아요. 응답을 받지 못해 같은 요청을 다시 보내더라도 한 건만 남기는 방법은 10강에서 다뤄요.")
+W("e_twice", o, "결과를 보여 주기 전에 상품이 몇 개가 될지 물어보세요. 관리자가 등록 버튼을 두 번 누르면 같은 POST 요청이 두 번 가요. 서버는 요청을 받을 때마다 새 상품을 만들어서 지우개가 5번과 6번으로 두 개 등록돼요. 본문과 서버 코드가 모두 정상이라 오류는 나지 않아요. 2강에서 같은 주문을 두 번 보냈을 때도 주문이 두 건 생겼어요. PUT은 같은 값으로 덮어쓰기 때문에 두 번 보내도 결과가 같아요. 화면에서는 응답이 올 때까지 등록 버튼을 다시 누르지 못하게 막아요. 응답을 받지 못해 같은 요청을 다시 보냈을 때 한 건만 남기는 방법은 10강에서 다뤄요.")
 
-o = [sec("e_404")] + head(P6, "없는 번호를 수정하거나 삭제하면 404가 와요")
+o = [sec("e_404")] + head(P6, "없는 번호를 수정하거나 삭제했을 때의 404")
 t1 = cterm(96, 196, 1728, "errors", 4, 24, keep=headless)
 o.append(t1.html())
 o.append(t1.box(1, 1, "404 Not Found", RED))
@@ -111,7 +111,7 @@ o.append(p(f"position:absolute;left:96px;top:{yb}px;font-size:26px;font-weight:7
 o.append(p(f"position:absolute;left:96px;top:{yb + 50}px;font-family:{MONO};font-size:28px;color:{GRAY};white-space:nowrap", e('{"error": "…"}  2강 연습 서버'), fade(4)))
 o.append(p(f"position:absolute;left:96px;top:{yb + 100}px;font-family:{MONO};font-size:28px;font-weight:700;color:{RED};white-space:nowrap", e('{"detail": "…"}  FastAPI의 HTTPException'), fade(4)))
 room("e_404", yb + 150)
-W("e_404", o, "9번 상품은 없어요. PUT으로 수정하거나 DELETE로 삭제하려고 하면 둘 다 404 Not Found와 '9번 상품은 없어요'가 와요. 5파트에서 본 세 줄이 두 함수에 똑같이 들어 있어서 오류 문장도 같아요. 2강의 연습 서버는 오류 이유를 error 키에 담았지만 FastAPI의 HTTPException은 detail 키에 담아요. 화면에서 오류 문장을 꺼낼 때는 detail을 읽어야 해요. 번호가 맞는지 확인하려면 GET /products로 목록을 먼저 조회하세요." + CUTN)
+W("e_404", o, "9번 상품은 없어요. PUT으로 수정하거나 DELETE로 삭제하려고 하면 둘 다 404 Not Found와 '9번 상품은 없어요'가 와요. 5파트에서 본 세 줄이 두 함수에 똑같이 들어 있어서 오류 문장도 같아요. 2강의 연습 서버는 오류 이유를 error 키에 담았지만 FastAPI의 HTTPException은 detail 키에 담아요. 화면에서 오류 문장을 꺼낼 때는 detail을 읽어야 해요. 번호가 맞는지 확인하려면 GET /products로 목록을 먼저 조회하세요.")
 
 o = [sec("e_204")] + head(P6, "204로 응답하는 함수에서 값을 반환했을 때")
 CW_ = 840
@@ -142,7 +142,7 @@ o.append(tb.box(4, len(tl) - 1, tl[-1], RED))
 o.append(note(984, tb.bottom + 12, CW_, "저장하자마자 오류가 나서 서버가 시작되지 않아요", RED, 24, fade(4)))
 room("e_204", max(ta.bottom, tb.bottom) + 60)
 o.append(why("204에는 본문이 없어야 해서 delete_product에 return과 반환 타입을 적지 않아요.", 5))
-W("e_204", o, "왼쪽 A는 삭제한 뒤에 안내 문장을 반환해요. 요청을 보내면 상품은 삭제되고 204가 오지만 본문은 비어 있어요. 상태 코드가 204이면 FastAPI가 반환값을 응답에 넣지 않아요. 오른쪽 B는 반환 타입 -> Product를 적고 삭제한 상품을 반환하게 했어요. 이번에는 저장하자마자 서버가 시작되지 않고 AssertionError: Status code 204 must not have a response body가 나와요. 본문이 없어야 하는 204에 응답 본문의 타입을 적어서 난 오류예요. 삭제한 상품을 응답으로 보내야 한다면 상태 코드를 200으로 바꾸면 되지만, 이번 강의에서는 2강에서 배운 204를 써요. 확인한 뒤에는 원래 코드로 되돌리고 저장하세요.")
+W("e_204", o, "왼쪽 A는 삭제한 뒤에 안내 문장을 반환해요. 요청을 보내면 상품은 삭제되고 204가 오지만 본문은 비어 있어요. 상태 코드가 204이면 FastAPI가 반환값을 응답에 넣지 않기 때문이에요. 오른쪽 B는 반환 타입 -> Product를 적고 삭제한 상품을 반환하게 했어요. 이번에는 저장하자마자 AssertionError: Status code 204 must not have a response body가 나고 서버가 시작되지 않아요. 본문이 없어야 하는 204에 응답 본문의 타입을 적었기 때문이에요. 삭제한 상품을 응답으로 보내야 한다면 상태 코드를 200으로 바꾸면 되지만, 이번 강의에서는 2강에서 배운 204를 써요. 확인한 뒤에는 원래 코드로 되돌리고 저장하세요.")
 
 o = [sec("e_405")] + head(P6, "상품이 삭제되지 않는 요청 두 가지")
 t1 = cterm(96, 196, 1728, "errors", 6, 26, keep=headless)
@@ -157,7 +157,7 @@ o.append(tag(t2.end(len(t2.lines) - 1) + 30, t2.y(len(t2.lines) - 1), "삭제되
 o.append(card_note(96, t2.bottom + 40, 1728, 110,
                    p(f"font-size:28px;color:{INK};word-break:keep-all", f'<span style="font-weight:900;color:{CLI}">브라우저 주소창</span>에 주소를 넣으면 GET을 보내요. DELETE는 curl이나 /docs, fetch로 보내요'), attrs=rise(4)))
 room("e_405", t2.bottom + 150)
-W("e_405", o, "첫 번째는 상품 번호를 빠뜨리고 /products로 DELETE를 보낸 경우예요. 상품 전체를 삭제하는 함수는 만들지 않아서 405 Method Not Allowed가 와요. /products에는 POST도 있지만, 앞에서 PATCH를 보냈을 때와 같은 이유로 allow 헤더에는 GET만 나와요. 두 번째는 /products/4에 GET을 보낸 결과예요. 브라우저 주소창에 이 주소를 넣으면 GET 요청이 가기 때문에, 가위가 삭제되지 않고 조회만 돼요. 삭제하려면 curl -X DELETE나 /docs의 Try it out을 쓰고, 화면에서는 2강에서 본 fetch의 method에 DELETE를 적어요." + CUTN)
+W("e_405", o, "첫 번째는 상품 번호를 빠뜨리고 /products로 DELETE를 보낸 경우예요. 상품 전체를 삭제하는 함수는 만들지 않아서 405 Method Not Allowed가 와요. /products에는 POST도 있지만, 앞에서 PATCH를 보냈을 때와 같은 이유로 allow 헤더에는 GET만 나와요. 두 번째는 /products/4에 GET을 보낸 결과예요. 브라우저 주소창에 이 주소를 넣으면 GET 요청이 가기 때문에, 가위가 삭제되지 않고 조회만 돼요. 삭제하려면 curl -X DELETE나 /docs의 Try it out을 쓰고, 화면에서는 2강에서 본 fetch의 method에 DELETE를 적어요.")
 
 # =====================================================================================================================
 # Part 7: real situations
@@ -179,7 +179,7 @@ _, _, l3 = R("admin", 3)
 ts = sterm(96, tc.bottom + 24, 1728, l0 + l1 + l2 + l3, 22, attrs=fade(5))
 o.append(ts.html())
 room("x_admin", ts.bottom, 1040)
-W("x_admin", o, "3쪽에서 관리자가 부탁한 세 가지를 이번에는 요청으로 처리해요. POST로 지우개를 등록하면 5번이 되고, PUT으로 볼펜의 세 필드를 보내면 품절이 해제돼요. DELETE로 4번 가위를 삭제하면 204가 와요. 마지막으로 목록을 조회하면 스프링노트, 볼펜, 필통, 지우개가 있어요. main.py를 고쳐서 만든 3쪽의 목록과 같지만, 이번에는 코드를 고치거나 서버를 다시 시작하지 않았어요. 서버 터미널에는 201, 200, 204, 200이 차례로 남아요. 관리 화면을 만들면 버튼을 누를 때 이 요청을 보내면 돼요." + CUTN)
+W("x_admin", o, "3쪽에서 관리자가 부탁한 세 가지를 이번에는 요청으로 처리해요. POST로 지우개를 등록하면 5번이 되고, PUT으로 볼펜의 세 필드를 보내면 품절이 해제돼요. DELETE로 4번 가위를 삭제하면 204가 와요. 마지막으로 목록을 조회하면 스프링노트, 볼펜, 필통, 지우개가 있어요. main.py를 고쳐서 만든 3쪽의 목록과 같지만, 이번에는 코드를 고치거나 서버를 다시 시작하지 않았어요. 서버 터미널에는 201, 200, 204, 200이 차례로 남아요. 관리 화면을 만들면 버튼을 눌렀을 때 이 요청들을 보내면 돼요.")
 
 o = [sec("x_order")] + head(P7, "삭제한 가위를 주문하면 400이 와요")
 so, lo = block("end", "def create_order", n=6)
@@ -218,7 +218,7 @@ o.append(f'<div{rise(4)} style="position:absolute;left:1024px;top:{yb}px;width:8
          + p(f"font-size:28px;font-weight:900;color:{SRV}", "8강 · PostgreSQL 테이블에 저장")
          + p(f"margin-top:12px;font-size:25px;line-height:1.45;color:{INK};word-break:keep-all", "Docker와 데이터베이스 7강에서 만든 my-pg의 shop_demo에 저장해서, 다시 시작해도 상품이 남아요") + '</div>')
 room("x_restart", yb + 170, 1000)
-W("x_restart", o, "상품을 바꾼 상태에서 main.py를 다시 저장했어요. fastapi dev가 서버를 다시 시작한 뒤 목록을 조회하면 지우개는 없고, 가위가 다시 있고, 볼펜은 품절로 나와요. products 리스트는 실행 중인 서버의 메모리에만 있어요. 서버를 다시 시작하면 main.py를 처음부터 실행하기 때문에 코드에 적힌 상품 네 개로 돌아가요. Ctrl+C로 종료한 뒤 uv run fastapi dev로 다시 실행해도 결과가 같아요. 이대로 쓰면 코드를 고칠 때마다 관리자가 바꾼 상품이 사라져요. 8강에서는 Docker와 데이터베이스 7강에서 만든 my-pg 컨테이너의 shop_demo 데이터베이스에 상품을 저장해요.")
+W("x_restart", o, "상품을 바꾼 상태에서 main.py를 다시 저장했어요. fastapi dev가 서버를 다시 시작한 뒤 목록을 조회하면 지우개는 없고, 가위가 다시 있고, 볼펜은 품절로 나와요. products 리스트는 실행 중인 서버의 메모리에만 있어요. 서버를 다시 시작하면 main.py를 처음부터 실행하기 때문에 코드에 적힌 상품 네 개로 돌아가요. Ctrl+C로 종료한 뒤 uv run fastapi dev로 다시 실행해도 결과가 같아요. 이대로 쓰면 개발자가 코드를 고칠 때마다 관리자가 바꾼 내용이 사라져요. 8강에서는 Docker와 데이터베이스 7강에서 만든 my-pg 컨테이너의 shop_demo 데이터베이스에 상품을 저장해요.")
 
 # =====================================================================================================================
 # wrap-up
@@ -235,7 +235,7 @@ TRB = [("422 missing (PUT)", "PUT 본문에 name이나 price가 없어요", "세
        ("id가 같은 상품이 두 개예요", "len(products) + 1로 번호를 붙였어요", "next_product_id()로 바꿔요"),
        ("서버를 다시 시작하니 상품이 처음으로 돌아갔어요", "상품이 서버 메모리에만 있어요", "8강에서 PostgreSQL에 저장해요")]
 o.append(table(96, 196, 1728, cols, [[e(c) for c in r] for r in TRB], 23, 86, colors={(r, 0): RED for r in range(len(TRB))}, mono_cols=(0,)))
-W("trouble", o, "422는 본문이 ProductIn과 맞지 않을 때, 404는 상품 번호가 없을 때, 405는 그 주소에 없는 메서드를 보냈을 때 나와요. 500과 AssertionError는 서버 코드를 고쳐야 해결돼요. 아래 두 줄은 오류 메시지 없이 결과만 달라지는 경우라서, 목록을 조회해 상품과 번호를 직접 확인해야 해요.")
+W("trouble", o, "422는 본문이 ProductIn과 맞지 않을 때, 404는 상품 번호가 없을 때, 405는 그 주소에 없는 메서드를 보냈을 때 나와요. 500과 AssertionError는 서버 코드를 고쳐야 해결돼요. 아래 두 줄은 오류 메시지가 나오지 않으니, 목록을 조회해 상품과 번호를 직접 확인해야 해요.")
 
 o = [sec("recap")] + head(PW, "완성한 상품 API 다섯 개")
 cols = [("메서드", 220), ("주소", 420), ("성공", 300), ("실패", 300), ("함수", 488)]
@@ -255,7 +255,7 @@ o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:760px;width:1728
          + f'<div style="display:flex;flex-direction:column;gap:10px">'
          + p(f"font-size:28px;line-height:1.45;color:{INK};word-break:keep-all", "8강에서는 상품을 PostgreSQL 테이블에 저장해서 서버를 다시 시작해도 남게 해요.")
          + p(f"font-size:24px;line-height:1.45;color:{SUB};word-break:keep-all", "관리자만 상품을 바꾸게 하는 로그인은 13강에서 추가해요.") + '</div></div>')
-W("recap", o, "상품 API는 모두 다섯 개예요. 회색으로 표시한 조회 두 개는 3강과 4강에서 만들고 6강에서 고쳤어요. 이번에는 등록, 수정, 삭제를 추가했고 성공하면 각각 201, 200, 204를 보내요. 없는 상품 번호에는 404, ProductIn과 맞지 않는 본문에는 422를 보내요. GET과 DELETE에서는 4강처럼 maxPrice나 product_id 자리에 글자를 넣었을 때 422가 나와요. 8강에서는 상품을 PostgreSQL 테이블에 저장해서 서버를 다시 시작해도 남게 하고, 관리자만 상품을 바꾸게 하는 로그인은 13강에서 추가해요.")
+W("recap", o, "상품 API는 모두 다섯 개예요. 회색으로 표시한 조회 두 개는 3강과 4강에서 만들고 6강에서 고쳤어요. 이번에는 등록, 수정, 삭제를 추가했고 성공하면 각각 201, 200, 204를 보내요. 없는 상품 번호에는 404, ProductIn과 맞지 않는 본문에는 422를 보내요. 본문이 없는 GET과 DELETE에서는 maxPrice나 product_id 자리에 글자를 넣었을 때 422가 와요. 4강에서 본 것과 같아요. 8강에서는 상품을 PostgreSQL 테이블에 저장해서 서버를 다시 시작해도 남게 하고, 관리자만 상품을 바꾸게 하는 로그인은 13강에서 추가해요.")
 
 o = [sec("code_sum", bg="#FFFFFF")] + head("한 장 요약", "이번 강의에서 main.py에 추가한 코드")
 e1 = PyEd(96, 196, 720, "end", "class ProductIn(BaseModel):", fs=24)
@@ -298,7 +298,7 @@ for i, (ic, c, h, a_, b_) in enumerate(PARTS):
              f'<p style="flex:1;font-size:34px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:26px;color:{GRAY}">{rng}</p></div>')
 t.append(f'<p style="position:absolute;left:980px;top:{210 + 3 * 150 + 30}px;width:844px;font-size:28px;line-height:1.5;color:{SUB}">{page.get("trouble", 0)}–{page.get("code_sum", 0)}쪽에는 오류와 해결 방법, 완성한 API, 추가한 코드가 있어요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("1파트에서는 관리자의 부탁을 main.py를 고쳐서 처리해 보고, CRUD와 HTTP 메서드의 관계를 정리해요. 2파트에서는 ProductIn 모델과 POST /products를 만들어요. 3파트에서는 PUT으로 상품을 수정하고, 만들지 않은 PATCH를 보냈을 때의 응답도 확인해요. 4파트에서는 DELETE로 상품을 삭제하고, 삭제한 뒤에 번호가 겹치는 문제를 고쳐요. 5파트에서는 세 함수의 공통점과 /docs를 보고, 6파트에서는 자주 나는 오류를 모아서 봐요. 7파트에서는 1파트의 부탁을 API로 다시 처리한 다음, 서버를 다시 시작했을 때 상품이 남는지 확인해요.") + "</aside>\n</section>\n")
+    f.write("\n".join(t) + "\n<aside>" + e("1파트에서는 관리자의 부탁을 받아 main.py를 직접 고쳐 보고, CRUD와 HTTP 메서드의 관계를 정리해요. 2파트에서는 ProductIn 모델과 POST /products를 만들어요. 3파트에서는 PUT으로 상품을 수정하고, 만들지 않은 PATCH를 보냈을 때의 응답도 확인해요. 4파트에서는 DELETE로 상품을 삭제하고, 삭제한 뒤에 번호가 겹치는 문제를 고쳐요. 5파트에서는 조회, 수정, 삭제 함수에 똑같이 들어가는 코드와 /docs를 확인하고, 6파트에서는 자주 나는 오류를 다뤄요. 7파트에서는 1파트의 부탁을 API로 다시 처리한 다음, 서버를 다시 시작했을 때 상품이 남는지 확인해요.") + "</aside>\n</section>\n")
 deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-21T06:00:00Z"}, "lists": "js", "title": "상품 CRUD와 REST", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

@@ -1,6 +1,6 @@
 # FastAPI 8강 · PostgreSQL에 저장하기
 
-> 7강의 쇼핑몰 API에서 상품과 주문을 저장하는 곳을 파이썬 리스트에서 PostgreSQL 테이블로 옮겨요. Docker와 데이터베이스 7강의 `my-pg` 컨테이너에 `products`와 `orders` 테이블을 만들고, 리스트를 다루던 경로 함수를 하나씩 SQL로 바꿔요. 요청마다 연결을 열고 닫는 코드는 `get_conn` 함수에 모으고 `Depends`로 연결해요. 주문을 저장하다가 오류가 났을 때 테이블에 무엇이 남는지도 psql로 확인해요.
+> 7강의 쇼핑몰 API에서 상품과 주문을 저장하는 곳을 파이썬 리스트에서 PostgreSQL 테이블로 옮겨요. Docker와 데이터베이스 7강의 `my-pg` 컨테이너에 `products`와 `orders` 테이블을 만들고, 경로 함수의 리스트 코드를 하나씩 SQL로 바꿔요. 요청마다 연결을 열고 닫는 코드는 `get_conn` 함수에 모으고 `Depends`로 연결해요. 주문을 저장하다가 오류가 났을 때 테이블에 무엇이 남는지도 psql로 확인해요.
 
 <!-- curriculum:top -->
 
@@ -12,7 +12,7 @@
 
 ## 학습 목표
 
-- 서버를 다시 켜면 리스트에 담은 데이터가 사라지는 이유를 설명하고, 파일과 데이터베이스에 저장할 때의 차이를 말해요.
+- 서버를 다시 켜면 리스트에 담은 데이터가 사라지는 이유와, 파일에 저장할 때와 데이터베이스에 저장할 때의 차이를 설명해요.
 - `shop.sql`로 `shop_demo`에 테이블을 만들고, `IDENTITY`와 `REFERENCES`가 하는 일을 설명해요.
 - `uv add "psycopg[binary]"`로 psycopg를 설치하고, `docker run` 옵션에 맞춰 DSN을 적어요.
 - `get_conn`과 `Depends`를 써서 요청마다 연결을 열고 닫아요.
@@ -22,7 +22,7 @@
 
 ## 시작하기 전에
 
-- FastAPI 7강까지 만든 `~/shop-api`에서 이어서 해요. 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 `~/shop-api` 폴더에 덮어써요. 폴더부터 없으면 [3강 실습 1번](../131-fastapi-first)으로 먼저 만들어요.
+- 7강까지 만든 `~/shop-api`를 이어서 써요. 파일이 없거나 코드가 다르면 [시작 파일](./start/)을 받아 `~/shop-api` 폴더에 덮어쓰세요. 폴더가 없으면 [3강 실습 1번](../131-fastapi-first)을 보고 먼저 만들어요.
 - Docker와 데이터베이스 7강에서 만든 `my-pg` 컨테이너(비밀번호 `cafe1234`, `-p 5432:5432`)와 `shop_demo` 데이터베이스를 써요. 지웠다면 실습 1번에서 다시 만들어요.
 - SQL 과목에서 배운 IDENTITY와 REFERENCES(2강), 트랜잭션(8강), psycopg(9강)를 써요. FastAPI 1강의 `try`/`except`, 2강의 curl, 6강의 `HTTPException`도 다시 나와요.
 - 터미널은 세 개를 열어요. 하나는 서버(`uv run fastapi dev`), 하나는 요청을 보내는 curl, 하나는 psql에 써요.
@@ -33,7 +33,7 @@
 | --- | --- | --- |
 | 들어가기 | 1~2 | 표지, 오늘의 순서 |
 | 1 · 데이터베이스에 저장하는 이유 | 3~5 | 지우개를 등록하고 주문한 뒤 `main.py`를 저장했을 때 사라진 데이터, 리스트와 파일과 데이터베이스 비교 |
-| 2 · 큰 그림 | 6~7 | curl, FastAPI, psycopg, PostgreSQL이 주고받는 내용, 요청마다 여는 연결 |
+| 2 · 요청이 처리되는 과정 | 6~7 | curl, FastAPI, psycopg, PostgreSQL이 주고받는 데이터, 요청마다 여는 연결 |
 | 3 · 데이터베이스 준비하기 | 8~12 | `my-pg`와 `shop.sql`, 테이블 두 개, psql로 조회한 상품, `uv add "psycopg[binary]"`, DSN |
 | 4 · 요청마다 연결을 여는 get_conn | 13~15 | `with`와 `yield`, `Depends(get_conn)`의 실행 순서, `return`으로 바꿨을 때의 오류 |
 | 5 · 함수마다 SQL로 바꾸기 | 16~24 | `fetchall`, `AS "soldOut"`, `WHERE price <= %s`, `fetchone`과 None, `RETURNING`, 주문 함수 두 개, f-string과 `%s` 비교 |
@@ -48,11 +48,11 @@
 
 오전에 받은 주문을 출고하려고 주문 목록을 열었더니 비어 있었어요. 오류 기록은 없었고, 점심 무렵 코드를 고치느라 서버를 한 번 다시 켠 것이 전부였어요.
 
-7강까지 만든 쇼핑몰 API에서도 똑같은 일이 일어나요. 지우개를 등록하면 5번 상품이 되고, 한 개를 주문하면 주문 목록에 한 건이 생겨요. 이 상태에서 `main.py`를 저장하면 `fastapi dev`가 서버를 다시 시작해요. 상품은 다섯 개에서 네 개로 줄고, 주문 한 건은 사라져서 `/orders`의 응답이 `[]`가 돼요.
+7강까지 만든 쇼핑몰 API에서도 같은 일이 생겨요. 지우개를 등록하면 5번 상품이 되고, 한 개를 주문하면 주문 목록에 한 건이 생겨요. 이 상태에서 `main.py`를 저장하면 `fastapi dev`가 서버를 다시 시작해요. 상품은 다섯 개에서 네 개로 줄고, 주문 한 건은 사라져서 `/orders`의 응답이 `[]`가 돼요.
 
 ### 배우는 내용 (6~7쪽)
 
-상품과 주문을 PostgreSQL에 저장하도록 바꿔요. PostgreSQL은 FastAPI와 따로 실행되는 데이터베이스 서버라서 FastAPI를 종료해도 데이터가 남아요. 둘을 연결할 때는 SQL 9강에서 쓴 파이썬 패키지 psycopg를 써요. 상품 목록을 요청하면 데이터가 아래 순서로 오가요.
+상품과 주문을 PostgreSQL에 저장하도록 바꿔요. PostgreSQL은 FastAPI와 따로 실행되는 데이터베이스 서버라서 FastAPI를 종료해도 데이터가 남아요. FastAPI에서 PostgreSQL에 접속할 때는 SQL 9강에서 쓴 파이썬 패키지 psycopg를 써요. 상품 목록을 요청하면 데이터가 아래 순서로 오가요.
 
 ```mermaid
 sequenceDiagram
@@ -68,7 +68,7 @@ sequenceDiagram
     F-->>C: JSON 배열
 ```
 
-주소와 메서드, 응답 모델은 7강 그대로 두고 경로 함수 안의 코드만 바꿔요. 같은 curl 명령으로 상품 목록을 요청하면 7강과 글자 하나까지 같은 응답이 와요.
+주소와 메서드, 응답 모델은 7강 그대로 두고 경로 함수 안의 코드만 바꿔요. 그래서 상품 목록을 요청하면 7강과 글자 하나까지 같은 응답이 와요.
 
 ### 필요한 이유 (4~5쪽)
 
@@ -78,15 +78,15 @@ sequenceDiagram
 
 | | 서버를 다시 켜면 | 두 요청이 동시에 저장하면 | 주문 만 개 중 하나를 고치면 |
 | --- | --- | --- | --- |
-| 파이썬 리스트 | 처음 값으로 돌아가요 | 프로세스마다 따로 저장돼요 | `for`로 처음부터 찾아요 |
+| 파이썬 리스트 | 처음 값으로 돌아가요 | 프로세스가 여러 개면 따로 저장돼요 | `for`로 처음부터 찾아요 |
 | `orders.json` | 남아요 | 나중에 쓴 내용만 남아요 | 파일 전체를 다시 써요 |
 | PostgreSQL | 남아요 | 두 주문이 모두 남아요 | `WHERE`로 그 행만 바꿔요 |
 
 ### 테이블 만들고 접속하기 (8~12쪽)
 
-`products`의 `id`는 `GENERATED ALWAYS AS IDENTITY`로 만들어서 데이터베이스가 번호를 붙여요. 7강에서 번호를 계산하던 `next_product_id()`는 지워도 돼요. `orders`의 `product_id`에는 외래 키인 `REFERENCES products (id)`를 지정해요. 없는 상품 번호로는 주문을 저장할 수 없고, 주문이 있는 상품은 지울 수 없어요.
+`products`의 `id`는 `GENERATED ALWAYS AS IDENTITY`로 만들어서 데이터베이스가 번호를 붙여요. 그래서 7강에서 번호를 계산하던 `next_product_id()`는 필요 없어요. `orders`의 `product_id`에는 `REFERENCES products (id)`로 외래 키를 지정해요. 외래 키가 있으면 없는 상품 번호로 주문을 저장하거나 주문이 있는 상품을 지울 때 오류가 나요.
 
-접속 정보는 DSN이라는 문자열 하나에 적어요. `port`는 `docker run`의 `-p`에서 왼쪽 번호와, `password`는 `POSTGRES_PASSWORD`와 같아야 해요. 하나라도 다르면 데이터베이스를 쓰는 요청이 모두 500이 돼요(29~30쪽).
+접속할 주소와 데이터베이스 이름, 계정은 DSN이라는 문자열 하나에 적어요. `port`는 `docker run`의 `-p`에서 왼쪽 번호와, `password`는 `POSTGRES_PASSWORD`와 같아야 해요. 하나라도 다르면 데이터베이스를 쓰는 요청이 모두 500이 돼요(29~30쪽).
 
 ### 요청마다 연결 열고 닫기 (13~15쪽)
 
@@ -97,7 +97,7 @@ sequenceDiagram
 3. 경로 함수가 반환한 값으로 응답을 보내요.
 4. `yield` 다음부터 이어서 실행해요. `with` 블록이 끝나면서 commit하고 연결을 닫아요.
 
-`yield`는 값을 넘긴 뒤 그 자리에서 멈춰 있어서 경로 함수가 실행되는 동안 연결이 열려 있어요. `return`으로 바꾸면 함수와 함께 `with` 블록도 끝나요. 경로 함수는 닫힌 연결을 받고, `psycopg.OperationalError: the connection is closed` 오류로 500이 나요.
+`yield`는 값을 넘긴 뒤 그 자리에서 멈춰 있어서 경로 함수가 실행되는 동안 연결이 열려 있어요. `return`으로 바꾸면 함수와 함께 `with` 블록도 끝나서 경로 함수는 닫힌 연결을 받아요. 이 연결로 SQL을 보내면 `psycopg.OperationalError: the connection is closed` 오류가 나고 500으로 응답해요.
 
 ### 리스트 코드를 SQL로 바꾸기 (16~24쪽)
 
@@ -109,32 +109,32 @@ sequenceDiagram
 | 수정 | `product.update(…)` | `UPDATE … RETURNING` |
 | 삭제 | `products.remove(product)` | `DELETE … RETURNING id` |
 
-`RETURNING`을 붙이면 방금 저장하거나 고친 행을 바로 받아요. 조건에 맞는 행이 없으면 `fetchone()`이 None을 반환하므로, 이때 404를 보내면 돼요.
+`RETURNING`을 붙이면 방금 저장하거나 고친 행을 바로 받아요. 상품 하나를 조회하거나 수정, 삭제할 때 그 번호의 행이 없으면 `fetchone()`이 None을 반환하니, 이때 404를 보내요.
 
 SQL의 열 이름은 `sold_out`이고 JSON의 이름은 `soldOut`이라서 `sold_out AS "soldOut"`으로 바꿔 가져와요. 큰따옴표를 빼면 PostgreSQL이 이름을 소문자 `soldout`으로 바꾸고, 응답 모델 `Product`와 맞지 않아 500이 나요(32쪽).
 
-고객이 보낸 값은 `%s` 자리에 튜플로 넘겨요. f-string으로 SQL에 넣으면 `만년'필`처럼 작은따옴표가 든 이름 하나로도 문법 오류가 나요. 누군가 SQL 문장을 끼워 넣어 데이터를 지우거나 훔치는 SQL 인젝션도 막지 못해요. `PRODUCT_COLS`는 우리가 코드에 적은 열 이름이라 f-string으로 넣어도 안전해요.
+고객이 보낸 값은 `%s` 자리에 튜플로 넘겨요. f-string으로 SQL에 넣으면 `만년'필`처럼 작은따옴표가 든 이름 하나로도 문법 오류가 나요. 값에 SQL 문장을 끼워 넣어 데이터를 지우거나 훔치는 공격인 SQL 인젝션도 막지 못해요. `PRODUCT_COLS`는 우리가 코드에 적은 열 이름이라 f-string으로 넣어도 안전해요.
 
 ### 요청 하나를 트랜잭션 하나로 처리하기 (25~28쪽)
 
-트랜잭션은 여러 SQL을 모두 저장하거나 모두 취소하는 단위예요. `get_conn`의 `with` 블록은 오류 없이 끝나면 COMMIT, 오류가 나면 ROLLBACK을 실행해요. 요청마다 블록이 하나씩 열리니 요청 하나가 트랜잭션 하나가 돼요.
+트랜잭션은 여러 SQL을 모두 저장하거나 모두 취소하는 단위예요. `get_conn`의 `with` 블록은 오류 없이 끝나면 COMMIT, 오류가 나면 ROLLBACK을 실행해요. 요청마다 이 블록을 한 번씩 거치니 요청 하나가 트랜잭션 하나가 돼요.
 
 26쪽에서는 주문을 `INSERT`한 다음 줄에서 일부러 `KeyError`를 냈어요. 응답은 500이고, psql로 조회한 `orders`는 `(0 rows)`였어요. 코드를 되돌리고 다시 주문하면 저장되지만 `id`는 2예요. 실패한 `INSERT`도 IDENTITY 번호를 하나 쓰기 때문이에요.
 
-주문이 있는 상품을 지우면 외래 키 규칙에 걸려 `psycopg.errors.ForeignKeyViolation`이 나고, 처리하지 않으면 500으로 응답해요. 요청을 보낸 쪽에서 해결할 수 있는 문제라서 이 오류만 `except`로 잡아 400과 "품절로 바꿔 주세요"라는 안내를 보내요.
+주문이 있는 상품을 지우면 외래 키 때문에 `psycopg.errors.ForeignKeyViolation`이 나고, 처리하지 않으면 500으로 응답해요. 상품을 지우는 대신 품절로 바꾸면 해결되는 문제라서, 이 오류만 `except`로 잡아 400과 "품절로 바꿔 주세요"라는 안내를 보내요.
 
 ### 장단점
 
 | 방법 | 장점 | 단점 |
 | --- | --- | --- |
-| PostgreSQL에 저장 | 서버를 다시 켜도 데이터가 남고, 외래 키와 `CHECK`로 잘못된 값을 막아요 | 데이터베이스 서버를 따로 켜 둬야 해요. `my-pg`가 꺼지면 데이터를 쓰는 요청이 모두 500이에요 |
+| PostgreSQL에 저장 | 서버를 다시 켜도 데이터가 남고, 외래 키와 `CHECK`로 잘못된 값을 막아요 | 데이터베이스 서버를 따로 켜 둬야 해요. `my-pg`가 꺼지면 상품과 주문을 다루는 요청이 모두 500을 받아요 |
 | 요청마다 연결 열기 | 한 요청의 오류가 다른 요청의 연결에 남지 않아요 | 요청마다 연결을 새로 여는 시간이 들어요. 요청이 많은 서비스에서는 연결 몇 개를 미리 열어 두고 번갈아 쓰는 연결 풀을 써요(이 강의에서는 다루지 않아요) |
-| SQL 직접 쓰기 | 어떤 SQL이 실행되는지 코드에서 바로 확인해요 | 열 이름과 JSON 이름을 직접 맞춰야 하고, 틀리면 실행한 뒤에야 알아요 |
+| SQL 직접 쓰기 | 어떤 SQL이 실행되는지 코드에 그대로 적혀 있어요 | 열 이름과 JSON 이름을 직접 맞춰야 하고, 틀려도 요청을 보내 보기 전에는 몰라요 |
 
 ### 선택 기준
 
 - 주문, 회원, 재고처럼 사라지면 안 되고 여러 요청이 함께 고치는 데이터는 데이터베이스에 저장해요.
-- 혼자 실행하는 스크립트의 결과나 설정처럼 한 프로그램만 쓰는 데이터는 파일로도 충분해요.
+- 스크립트의 결과나 설정처럼 프로그램 하나만 쓰는 데이터는 파일로도 충분해요.
 - 화면 개발에 쓰는 예시 응답처럼 다시 시작하면 처음 값으로 돌아가도 되는 데이터는 리스트에 둬도 돼요.
 
 ## 실습
@@ -169,7 +169,7 @@ docker exec -it my-pg psql -U postgres -d shop_demo -c "SELECT * FROM products"
 (4 rows)
 ```
 
-`shop.sql`을 처음 실행할 때 나오는 `NOTICE: … does not exist, skipping` 두 줄은 지울 테이블이 아직 없다는 알림이라 그대로 둬도 돼요. 같은 명령을 다시 실행하면 저장한 상품과 주문까지 지우고 새로 만들어요. 데이터를 처음 상태로 되돌릴 때만 실행하세요.
+`shop.sql`을 처음 실행할 때 나오는 `NOTICE: … does not exist, skipping` 두 줄은 지울 테이블이 아직 없다는 알림이라 신경 쓰지 않아도 돼요. 같은 명령을 다시 실행하면 저장한 상품과 주문까지 지우고 새로 만들어요. 데이터를 처음 상태로 되돌릴 때만 실행하세요.
 
 ### 2. psycopg 설치하기
 
@@ -177,7 +177,7 @@ docker exec -it my-pg psql -U postgres -d shop_demo -c "SELECT * FROM products"
 
 ### 3. main.py 바꾸기
 
-`products`, `orders` 리스트와 `find_product`, `next_product_id` 함수를 지워요. 파일 맨 위와 경로 함수는 아래 코드로 바꾸고, `ProductIn`, `Product`, `OrderIn`, `Order` 모델과 `home()`은 7강 코드를 그대로 둬요.
+`products`, `orders` 리스트와 `find_product`, `next_product_id` 함수를 지워요. 파일 맨 위와 경로 함수는 아래 두 코드로 바꾸고, `ProductIn`, `Product`, `OrderIn`, `Order` 모델과 `home()`은 7강 코드를 그대로 둬요.
 
 ```python
 import psycopg
@@ -294,7 +294,7 @@ curl localhost:8000/products
 curl localhost:8000/orders
 ```
 
-상품 목록 끝에 `{"id":5,"name":"지우개","price":5200,"soldOut":false}`가 있고, 주문 목록은 `[{"id":1,"productId":5,"qty":1,"status":"접수"}]`예요. 지우개와 주문이 모두 남아 있어요. psql에서 `SELECT * FROM orders`를 실행해도 같은 주문이 나와요(34쪽).
+상품 목록 끝에 `{"id":5,"name":"지우개","price":5200,"soldOut":false}`가 있고, 주문 목록은 `[{"id":1,"productId":5,"qty":1,"status":"접수"}]`예요. 서버를 다시 켰는데도 둘 다 남아 있어요. psql에서 `SELECT * FROM orders`를 실행해도 같은 주문이 나와요(34쪽).
 
 ### 6. 주문이 있는 상품 지우기
 
@@ -308,7 +308,7 @@ curl -i -X DELETE localhost:8000/products/1
 ```
 {"id":2,"productId":1,"qty":2,"status":"접수"}
 HTTP/1.1 400 Bad Request
-(헤더 네 줄은 줄였어요)
+(헤더 네 줄은 생략했어요)
 {"detail":"주문이 있는 상품은 지울 수 없어요. 품절로 바꿔 주세요"}
 ```
 
@@ -322,7 +322,7 @@ HTTP/1.1 400 Bad Request
     return new
 ```
 
-`shop.sql`을 다시 실행해 데이터를 처음 상태로 되돌리고 스프링노트를 두 개 주문하면 500이 와요. `orders` 테이블에 몇 행이 있을지 먼저 예상한 뒤 psql로 확인하고, 결과를 26쪽과 비교해요.
+`shop.sql`을 다시 실행해 데이터를 처음 상태로 되돌리고 스프링노트를 두 개 주문하면 500이 와요. `orders` 테이블에 몇 행이 있을지 먼저 예상한 뒤 psql로 확인해요. 정답은 26쪽에 있어요.
 
 ```bash
 docker exec -it my-pg psql -U postgres -d shop_demo -c 'SELECT * FROM orders'
@@ -334,15 +334,15 @@ docker exec -it my-pg psql -U postgres -d shop_demo -c 'SELECT * FROM orders'
 
 | 명령 | 하는 일 |
 | --- | --- |
-| `docker start my-pg` | Docker와 데이터베이스 7강에서 만든 컨테이너 켜기 |
-| `curl -O https://axroadmap.com/decks/136-fastapi-postgres/shop.sql` | 테이블 두 개를 만드는 SQL 파일 받기 |
-| `docker exec -i my-pg psql -U postgres -d shop_demo < shop.sql` | `shop.sql`을 실행해 테이블을 처음 상태로 만들기 |
-| `uv add "psycopg[binary]"` | 프로젝트에 psycopg 설치하기 |
-| `yield conn` | 연결을 연 채로 경로 함수에 넘기기(`get_conn` 안) |
-| `conn=Depends(get_conn)` | 경로 함수의 매개변수로 연결 받기 |
-| `conn.execute(sql, (값,)).fetchall()` | 결과의 모든 행 받기 |
-| `conn.execute(sql, (값,)).fetchone()` | 한 행 받기, 없으면 None |
-| `INSERT … RETURNING {PRODUCT_COLS}` | 저장한 행을 `id`까지 받기 |
+| `docker start my-pg` | Docker와 데이터베이스 7강에서 만든 컨테이너를 켜요 |
+| `curl -O https://axroadmap.com/decks/136-fastapi-postgres/shop.sql` | 테이블 두 개를 만드는 SQL 파일을 받아요 |
+| `docker exec -i my-pg psql -U postgres -d shop_demo < shop.sql` | `shop.sql`을 실행해 테이블을 처음 상태로 만들어요 |
+| `uv add "psycopg[binary]"` | 프로젝트에 psycopg를 설치해요 |
+| `yield conn` | `get_conn`에서 연결을 연 채로 경로 함수에 넘겨요 |
+| `conn=Depends(get_conn)` | 경로 함수의 매개변수로 연결을 받아요 |
+| `conn.execute(sql, (값,)).fetchall()` | 결과의 모든 행을 리스트로 받아요 |
+| `conn.execute(sql, (값,)).fetchone()` | 한 행을 받아요. 없으면 None이에요 |
+| `INSERT … RETURNING {PRODUCT_COLS}` | 저장한 행을 `id`까지 함께 받아요 |
 
 ## 문제 해결
 

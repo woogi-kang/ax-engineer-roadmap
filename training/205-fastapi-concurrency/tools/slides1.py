@@ -96,7 +96,7 @@ ORDER.append("toc")
 # =====================================================================================================================
 P1 = "1. 응답 시간을 재서 원인 찾기"
 SA = F["d/sleep_async"]
-o = [sec("three")] + head(P1, "1초 걸리는 배송비를 세 명이 동시에 조회하면 세 번째는 3초예요")
+o = [sec("three")] + head(P1, "배송비를 세 명이 동시에 조회하면 세 번째 응답은 3초 뒤에 와요")
 ed = PYED(96, 196, 1060, SA, 1, len(SA), 28)
 o.append(ed.html())
 i_ = ed.find("time.sleep")
@@ -107,9 +107,9 @@ o.append(t1.html())
 i_ = t1.find("3번째 응답")
 o.append(t1.box(3, i_, "3.0초", RED))
 o.append(tag(t1.xs(i_, t1.lines[i_][1]) + 40, t1.y(i_), "앞의 두 요청이 끝날 때까지 기다렸어요", lt(RED), 3, 26))
-o.append(note_box(1200, 210, 624, b("배송비를 조회하는 새 주소") + "<br>" + m("GET /delivery-fees", REQ) + "예요. 택배사에 요청하는 시간을 우선 1초 대기로 대신했어요", REQ, 1, 28))
+o.append(note_box(1200, 210, 624, b("배송비를 조회하는 새 주소") + "<br>" + m("GET /delivery-fees", REQ) + "예요. 택배사에 요청하는 시간은 우선 1초 대기로 대신해요", REQ, 1, 28))
 o.append(note_box(1200, 420, 624, m("ask.py", CLI) + "<br>내려받아 쓰는 파일이에요. 요청 여러 개를 동시에 보내고 응답이 오기까지 걸린 시간을 출력해요", CLI, 2, 28))
-W("three", o, "배송비를 조회하는 주소를 만들었어요. 요청을 하나만 보내면 1초인데, 세 개를 동시에 보내면 응답이 1초, 2초, 3초에 와요. 원래는 택배사 서버에 요청하느라 걸리는 시간이에요. 아직 그 서버가 없어서 time.sleep(1)로 1초를 기다리게 했어요. 함수 앞의 async는 3파트에서 배워요. 공식 문서의 예제에 자주 나와서 뜻을 모른 채 따라 적기 쉬운 단어예요. ask.py는 나눠 드리는 파일이고, 숫자 3은 동시에 보낼 요청 수, 그 뒤는 주소예요. Windows의 Git Bash에서는 새 창을 열 때마다 export MSYS_NO_PATHCONV=1을 먼저 실행해요. 실행하지 않으면 주소 앞에 C:/Program Files/Git이 붙어요." + REALN + TIMEN)
+W("three", o, "배송비를 조회하는 주소를 만들었어요. 요청을 하나만 보내면 1초인데, 세 개를 동시에 보내면 응답이 1초, 2초, 3초에 와요. 이 1초는 원래 택배사 서버에 요청하고 응답을 받는 데 걸리는 시간이에요. 아직 그 서버가 없어서 time.sleep(1)로 1초를 기다리게 했어요. 함수 앞의 async는 3파트에서 배워요. 공식 문서의 예제에 자주 나와서 뜻을 모른 채 따라 적기 쉬운 단어예요. ask.py는 나눠 드리는 파일이고, 숫자 3은 동시에 보낼 요청 수, 그 뒤는 주소예요. Windows의 Git Bash에서는 새 창을 열 때마다 export MSYS_NO_PATHCONV=1을 먼저 실행해요. 실행하지 않으면 주소 앞에 C:/Program Files/Git이 붙어요." + REALN + TIMEN)
 
 s3 = secs("sleep_async", 2)
 o = [sec("queue")] + head(P1, "앞 요청이 끝나야 다음 요청을 처리해요")
@@ -125,7 +125,7 @@ o.append(L.name(3, "요청 4", OR, fade(3), sub="/products"))
 o.append(L.bar(3, 0.1, 0.1 + s3[3], None, "상품 목록 요청도 대기", 3, ghost=True))
 o.append(L.end(3, 0.1 + s3[3], f"{s3[3]:.1f}초", RED, 3))
 o.append(note_box(96, 770, 1728, b("배송비와 상관없는 상품 목록도 느려졌어요. ", RED) + "0.1초 늦게 보낸 /products 요청도 앞의 세 요청이 끝날 때까지 기다렸어요.", RED, 3, 31))
-o.append(caption(890, "3초 동안 서버는 계산을 하지 않았어요. 세 요청의 " + b("기다리는 시간", WAITC) + "이 겹치지 못했어요", 4, size=34))
+o.append(caption(890, "서버는 3초 동안 기다리기만 했어요. 세 요청의 " + b("기다리는 시간", WAITC) + "이 하나도 겹치지 않았어요", 4, size=34))
 W("queue", o, "첫 요청의 1초가 끝나야 두 번째 요청의 1초가 시작돼요. 파란 막대는 요청을 처리한 시간이고, 회색 막대는 앞 요청이 끝나기를 기다린 시간이에요. 네 번째 요청은 배송비와 상관없는 상품 목록이에요. 0.1초 늦게 보냈는데 3초 가까이 기다렸어요. 배송비 기능 하나 때문에 다른 화면까지 느려진 거예요. 이 3초 동안 서버는 계산을 하지 않고 기다리기만 했어요. 막대 길이는 uv run ask.py 3 /delivery-fees /products가 출력한 시간으로 그렸고, 요청 번호는 응답이 온 순서예요.")
 
 o = [sec("remove")] + head(P1, "async 한 단어를 지우면 세 요청 모두 1초 만에 끝나요")
@@ -141,8 +141,8 @@ t1 = T(96, 366, 1000, ask_rows("sleep_def", 1), 27, "다른 터미널 · shop-ap
 o.append(t1.html())
 o.append(t1.box(3, t1.find("/products  200"), clean(SC["sleep_def"][1]["out"]).split("\n")[-1].split()[-1], SRV))
 sd = secs("sleep_def", 1)
-o.append(big(1160, 372, 320, f"{s3[2]:.0f}", "초", "세 번째, 지우기 전", RED, 2))
-o.append(big(1500, 372, 324, f"{sd[2]:.0f}", "초", "세 번째, 지운 뒤", SRV, 2))
+o.append(big(1160, 372, 320, f"{s3[2]:.0f}", "초", "세 번째 응답, 지우기 전", RED, 2))
+o.append(big(1500, 372, 324, f"{sd[2]:.0f}", "초", "세 번째 응답, 지운 뒤", SRV, 2))
 o.append(note_box(1160, 560, 664, "상품 목록은 " + b("0.02초", SRV) + ". 배송비 요청을 기다리지 않아요", SRV, 3, 29))
 o.append(note_box(96, 700, 1728, b("지금까지 만든 쇼핑몰 API의 함수는 모두 def였어요. ") + "그래서 요청이 동시에 와도 데이터베이스의 응답을 기다리는 동안 서로 막지 않았어요. " + m("async", RED) + "를 붙인다고 빨라지지는 않아요.", RC, 4, 32))
 o.append(caption(850, "나머지 코드가 같은데 결과가 다른 이유는 두 함수가 실행되는 곳이 달라서예요", 5, size=36))
@@ -152,7 +152,7 @@ W("remove", o, "함수 앞의 async 하나만 지웠는데 세 요청이 모두 
 # Part 2: waiting and computing
 # =====================================================================================================================
 P2 = "2. 동시 처리와 병렬 처리의 차이"
-o = [sec("two")] + head(P2, "기다리는 시간은 겹치고, 계산은 코어 여러 개로 나눠요")
+o = [sec("two")] + head(P2, "기다리는 시간을 겹치는 동시 처리, 계산을 나누는 병렬 처리")
 for k, (t_, q, c, ex, en) in enumerate((("동시 처리", "한 작업이 응답을 기다리는 동안 다른 작업을 시작해요", WAITC, "다른 서버에 요청, 데이터베이스 조회, 파일 읽기", "concurrency"), ("병렬 처리", "코어 여러 개가 같은 순간에 각자 계산해요", CALC, "매출 합계 계산, 사진 크기 줄이기, 압축", "parallelism"))):
     x = 96 + k * 884
     o.append(f'<div{rise(k + 1)} style="position:absolute;left:{x}px;top:196px;width:844px;height:640px;box-sizing:border-box;border-top:8px solid {c};background:#FFFFFF;border-radius:0 0 16px 16px"></div>')
@@ -176,7 +176,7 @@ for k in range(3):
 o.append(caption(876, "먼저 " + b("응답을 기다리는 시간인지, 계산하는 시간인지", RC) + "부터 구분해요", 3, size=36))
 W("two", o, "왼쪽이 동시 처리예요. 스레드 하나가 빠른배송에 요청을 보내고, 응답을 기다리는 동안 동네배송과 새벽배송에도 요청을 보내요. 기다리는 시간이 겹쳐서 전체 시간이 줄어요. 오른쪽은 병렬 처리예요. 계산하는 동안에는 CPU가 계속 일해서 겹칠 시간이 없어요. 빨라지려면 코어 여러 개가 나눠서 계산해야 해요. 코어는 CPU 안에서 실제로 계산을 하는 부품이에요. 앞에서 느렸던 배송비 조회는 응답을 기다리는 작업인데 그 시간을 겹치지 못한 경우예요. 매출 합계처럼 CPU가 계속 일하는 작업은 5파트에서 다뤄요. 이 장은 설명용 그림이에요.")
 
-o = [sec("where")] + head(P2, "async def는 이벤트 루프 하나, def는 스레드 40개에서 실행돼요")
+o = [sec("where")] + head(P2, "async def는 이벤트 루프 하나, def는 스레드 40개")
 o.append(nbox(96, 440, 250, 150, "요청", REQ, "동시에 여러 개", None, fs=36))
 o.append(f'<div style="position:absolute;left:470px;top:196px;width:1354px;height:640px;box-sizing:border-box;border:4px solid {SRV};border-radius:20px;background:#FFFFFF"></div>')
 o.append(p(f"position:absolute;left:500px;top:212px;font-size:27px;font-weight:700;color:{SRV}", "FastAPI 서버 (프로세스 하나)"))
@@ -190,11 +190,11 @@ o.append(p(f"position:absolute;left:1190px;top:356px;width:580px;font-size:26px;
 o.append(f'<div{fade(2)} style="position:absolute;left:530px;top:506px;width:1260px;height:300px;box-sizing:border-box;border-radius:14px;background:#EAF5EE;border:3px solid {SRV}"></div>')
 o.append(p(f"position:absolute;left:560px;top:524px;font-size:32px;font-weight:700;color:{SRV};white-space:nowrap", m("def", SRV) + '&#160; 스레드 40개', fade(2)))
 o.append(f'<div{fade(2)} style="position:absolute;left:560px;top:592px;width:600px;display:flex;flex-direction:row;flex-wrap:wrap;gap:12px">' + "".join(f'<div style="width:46px;height:36px;border-radius:8px;background:{SRV if k < 3 else "#B9DCC6"}"></div>' for k in range(40)) + '</div>')
-o.append(p(f"position:absolute;left:1190px;top:592px;width:580px;font-size:26px;line-height:1.45;color:{INK};word-break:keep-all", "요청마다 스레드 하나가 맡아요. 하나가 기다려도 나머지 스레드가 다른 요청을 처리해요", fade(2)))
+o.append(p(f"position:absolute;left:1190px;top:592px;width:580px;font-size:26px;line-height:1.45;color:{INK};word-break:keep-all", "요청 하나를 스레드 하나가 맡아요. 하나가 기다려도 나머지 스레드가 다른 요청을 처리해요", fade(2)))
 o.append(caption(872, "앞에서는 " + m("async def", OR) + " 안에서 " + m("time.sleep", RED) + "으로 기다려서 하나뿐인 이벤트 루프를 막았어요", 3, size=32))
 W("where", o, "def와 async def는 실행되는 곳이 달라요. async def 함수는 모두 이벤트 루프 하나에서 실행돼요. 이벤트 루프는 함수를 한 번에 하나씩 실행하다가, 함수가 await로 응답을 기다리기 시작하면 다음 함수를 실행해요. time.sleep은 await 없이 기다려서, 끝날 때까지 이벤트 루프가 다른 함수를 실행하지 못해요. 이렇게 다른 실행을 막는 것을 블로킹이라고 해요. def 함수는 FastAPI가 스레드에 맡겨요. 스레드는 한 프로세스 안에서 코드를 실행하는 단위예요. 40개까지 쓰기 때문에 요청 세 개가 와도 스레드 세 개가 하나씩 처리해요. 상품 목록도 def인데 앞에서 함께 느려진 이유는, 이벤트 루프가 막혀 있어서 요청을 스레드에 넘기지 못했기 때문이에요. FastAPI 공식 문서의 Concurrency and async / await를 2026년 12월 28일에 확인했고, 40은 FastAPI가 쓰는 AnyIO의 기본값이에요.")
 
-o = [sec("forty")] + head(P2, "def는 요청 40개까지 동시에 처리하고, 41번째부터 기다려요")
+o = [sec("forty")] + head(P2, "def가 동시에 처리하는 요청은 40개까지")
 f4, f5 = secs("sleep_def", 2), secs("sleep_def", 3)
 t1 = T(96, 196, 800, ask_rows("sleep_def", 2) + ask_rows("sleep_def", 3), 26, "다른 터미널 · shop-api")
 o.append(t1.html())
@@ -203,7 +203,7 @@ o.append(p(f"position:absolute;left:960px;top:200px;font-size:30px;font-weight:7
 o.append(f'<div{STAGGER(1, 18)} style="position:absolute;left:960px;top:256px;width:864px;display:flex;flex-direction:row;flex-wrap:wrap;gap:14px">'
          + "".join(f'<div style="width:73px;height:60px;border-radius:12px;box-sizing:border-box;background:{SRV if k < 40 else "#FFFFFF"};border:4px solid {SRV if k < 40 else RED};display:flex;align-items:center;justify-content:center">' + p(f"font-size:24px;font-weight:700;color:{'#FFFFFF' if k < 40 else RED}", str(k + 1)) + '</div>' for k in range(50)) + '</div>')
 o.append(p(f"position:absolute;left:960px;top:634px;width:864px;font-size:29px;line-height:1.5;color:{INK}", b("40개", SRV) + "는 스레드를 바로 받아 1초, " + b("10개", RED) + "는 빈 스레드가 생길 때까지 기다려 2초", fade(2)))
-o.append(note_box(96, t1.top + t1.h + 50, 800, b("한 요청이 3초씩 걸린다면") + "<br>41번째 요청부터는 3초를 더 기다려요. 스레드가 모두 차 있으면 상품 목록도 함께 느려져요.", OR, 3, 29))
+o.append(note_box(96, t1.top + t1.h + 50, 800, b("한 요청이 3초씩 걸린다면") + "<br>41번째 요청부터는 3초를 더 기다려요. 스레드를 모두 쓰고 있으면 상품 목록도 함께 느려져요.", OR, 3, 29))
 o.append(caption(790, "응답을 기다리는 요청이 많으면 스레드를 늘리기보다 이벤트 루프에서 await로 기다려요", 4, size=33))
 o.append(why("스레드가 응답을 기다리느라 묶여 있지 않게 하려고 async와 await를 써요.", 5))
 W("forty", o, "def 함수는 요청을 40개까지 동시에 처리하고, 41번째부터는 빈 스레드가 생길 때까지 기다려요. 40개를 보내면 모두 1초, 50개를 보내면 가장 늦은 응답은 2초쯤이에요. 앞의 40개가 끝나야 남은 10개가 스레드를 받아요. 작은 쇼핑몰이라면 40개로도 충분해요. 하지만 한 요청이 3초씩 걸리고 요청이 몰리면 스레드 40개가 모두 응답을 기다리기만 하는 순간이 생겨요. 이때는 상품 목록처럼 금방 끝나는 요청도 스레드를 받지 못해요. 스레드 수를 늘리는 방법도 있지만, 응답을 기다리는 작업이라면 스레드를 차지하지 않는 await가 더 알맞아요. 3파트에서 다른 서버에 실제로 요청을 보내면서 써 봐요.")
@@ -212,7 +212,7 @@ W("forty", o, "def 함수는 요청을 40개까지 동시에 처리하고, 41번
 # Part 3: asking another company
 # =====================================================================================================================
 P3 = "3. 택배사 서버에 배송비 요청하기"
-o = [sec("fee")] + head(P3, "택배사 세 곳을 대신할 서버를 9000번 포트에서 실행해요")
+o = [sec("fee")] + head(P3, "택배사 세 곳을 대신하는 9000번 포트의 배송비 서버")
 t1 = T(96, 196, 1728, [("cmd", SC["fee_on"][0]["cmd"]), ("out", clean(SC["fee_on"][0]["out"]))], 28, "세 번째 터미널 · 배송비 서버")
 o.append(t1.html())
 o.append(t1.under(1, 1, "9000", OR))
@@ -229,7 +229,7 @@ for x_, nm, c_, sb in ((96, "터미널", CLI, "ask.py"), (760, "쇼핑몰 API", 
 o.append(arrow(506, yy + 60, 750, yy + 60, CLI, 2, 6, 20))
 o.append(arrow(1170, yy + 60, 1414, yy + 60, SRV, 3, 6, 20))
 o.append(p(f"position:absolute;left:1170px;top:{yy + 84}px;width:244px;text-align:center;font-size:25px;font-weight:700;color:{SRV}", "여기를 만들어요", fade(3)))
-W("fee", o, "1초 대기로 대신했던 부분을 실제 요청으로 바꿔요. 실제 택배사의 API를 쓰려면 계약이 필요해서, 세 곳을 대신할 서버를 파일로 나눠 드려요. 터미널을 하나 더 열어 실행해 두면 되고, 코드는 읽지 않아도 괜찮아요. 9000번 포트에서 빠른배송, 동네배송, 새벽배송이 각각 1초 뒤에 응답해요. 쇼핑몰 API는 고객의 요청을 받을 때는 서버이고, 택배사에 요청할 때는 클라이언트예요. 지금까지 curl로 보내던 요청을 파이썬 코드에서 보내는 거예요. 주소는 localhost 대신 127.0.0.1로 적었어요. 둘 다 내 컴퓨터를 가리키지만, 127.0.0.1은 이름을 주소로 바꾸는 과정이 없어서 시간을 더 고르게 재요.")
+W("fee", o, "1초 대기로 대신했던 부분을 실제 요청으로 바꿔요. 실제 택배사의 API를 쓰려면 계약이 필요해서, 세 곳을 대신할 서버를 파일로 나눠 드려요. 터미널을 하나 더 열어 실행해 두면 되고, 코드는 읽지 않아도 괜찮아요. 9000번 포트에서 빠른배송, 동네배송, 새벽배송이 각각 1초 뒤에 응답해요. 쇼핑몰 API는 고객의 요청을 받을 때는 서버이고, 택배사에 요청할 때는 클라이언트예요. 지금까지 curl로 보내던 요청을 파이썬 코드에서 보내는 거예요. 주소는 localhost 대신 127.0.0.1로 적었어요. 둘 다 내 컴퓨터를 가리키지만, 127.0.0.1은 이름을 주소로 바꾸는 과정이 없어서 시간을 더 고르게 잴 수 있어요.")
 
 SD = F["d/seq_def"]
 o = [sec("seqdef")] + head(P3, "httpx2로 세 곳에 차례로 요청하면 3초가 걸려요")
@@ -265,12 +265,12 @@ o.append(ed.boxw(3, i3, "await", CLI))
 o.append(tag(ed.end(i3) + 40, ed.cy(i3), "기다리는 동안 다른 요청을 처리해요", lt(CLI), 3, 27))
 yy = ed.top + ed.h + 34
 NT = [("async def", "안에서 await를 쓸 수 있는 함수예요. 자바스크립트 12강의 async function과 같은 뜻이에요", OR, 1),
-      ("AsyncClient", "await로 요청을 보내는 도구예요. with처럼 다 쓰면 연결을 닫고, 앞에 async를 붙여요", MAG, 2),
+      ("AsyncClient", "await로 요청을 보내는 객체예요. 블록이 끝나면 연결을 닫고, with 앞에 async를 붙여요", MAG, 2),
       ("await", "응답이 올 때까지 이 함수만 멈춰요. 그동안 서버는 다른 요청을 처리해요", CLI, 3)]
 o.append(f'<div style="position:absolute;left:96px;top:{yy}px;width:1728px;display:flex;flex-direction:column">'
          + "".join(f'<div{rise(od)} style="height:92px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">' + p(f"width:300px;flex:none;font-family:{MONO};font-size:32px;font-weight:700;color:{c}", t) + p(f"flex:1;font-size:29px;line-height:1.4;color:{INK};word-break:keep-all", d) + '</div>' for t, d, c, od in NT) + '</div>')
 o.append(why("응답을 기다리는 동안 스레드를 차지하지 않아서, 이벤트 루프 하나로 여러 요청을 처리해요.", 4))
-W("await", o, "await는 응답이 올 때까지 이 함수를 멈추고, 그동안 이벤트 루프가 다른 함수를 실행하게 해요. time.sleep은 기다리는 동안 이벤트 루프를 막았지만 await는 막지 않아요. await는 async def 안에서만 써요. AsyncClient는 httpx2에서 await와 함께 쓰는 요청 도구예요. async with는 8강에서 배운 with처럼 블록이 끝나면 연결을 닫아요. base_url에 주소의 앞부분을 적어 두면 get에는 뒤의 경로만 적어요. 자바스크립트 12강의 async, await와 모양도 뜻도 비슷한데 한 가지가 달라요. 파이썬에서는 async def로 만든 함수를 await 없이 호출하면 아예 실행되지 않아요. 6파트에서 이 오류를 직접 봐요.")
+W("await", o, "await는 응답이 올 때까지 이 함수를 멈추고, 그동안 이벤트 루프가 다른 함수를 실행하게 해요. time.sleep은 기다리는 동안 이벤트 루프를 막았지만 await는 막지 않아요. await는 async def 안에서만 써요. AsyncClient는 httpx2에서 await와 함께 요청을 보낼 때 쓰는 클래스예요. async with는 8강에서 배운 with처럼 블록이 끝나면 연결을 닫아요. base_url에 주소의 앞부분을 적어 두면 get에는 뒤의 경로만 적어요. 자바스크립트 12강의 async, await와 모양도 뜻도 비슷한데 한 가지가 달라요. 파이썬에서는 async def로 만든 함수를 await 없이 호출하면 아예 실행되지 않아요. 6파트에서 이 오류를 직접 봐요.")
 
 sa1, sa3 = secs("seq_async", 0), secs("seq_async", 1)
 o = [sec("still")] + head(P3, "상품 목록은 막지 않지만, 배송비 응답은 아직 3초예요")
@@ -355,9 +355,9 @@ for k, q in enumerate(("/quick", "/town", "/dawn")):
     o.append(arrow(560 + j * 420 + 180, yy + 76, 560 + k * 420 + 180, yy + 180, NM[q][1], 3, 5, 18))
     o.append(f'<div{fade(3)} style="position:absolute;left:{560 + k * 420}px;top:{yy + 190}px;width:360px;height:90px;border-radius:14px;background:{NM[q][1]};display:flex;align-items:center;justify-content:center">' + p("font-size:32px;font-weight:700;color:#FFFFFF", NM[q][0]) + '</div>')
 o.append(note_box(96, 790, 1728, "그래서 " + m("quick, town, dawn = await asyncio.gather(…)", CLI) + "처럼 변수 세 개로 받아도 섞이지 않아요. 먼저 끝난 응답부터 처리하려면 다른 함수를 써야 해요.", CLI, 4, 31))
-W("order", o, f"gather는 응답이 온 순서와 상관없이 괄호 안에 적은 순서대로 결과를 반환해요. 이번 기록에서는 {NM[fin[0]][0]}이 가장 먼저 응답했어요. 차이가 100분의 1초도 안 돼서 잴 때마다 순서가 바뀌지만, 결과는 늘 빠른배송, 동네배송, 새벽배송 순서예요. 택배사 이름으로 다시 정렬할 필요가 없어요. 파이썬 공식 문서의 asyncio.gather 설명에도 결과는 넣은 순서라고 적혀 있어요. 2026년 12월 28일에 확인했어요. 문서에는 TaskGroup이라는 방법도 나와요. TaskGroup은 작업 하나가 실패하면 나머지를 취소해요. 응답한 곳의 결과만 모으려는 이번 코드에는 gather가 맞아요.")
+W("order", o, f"gather는 응답이 온 순서와 상관없이 괄호 안에 적은 순서대로 결과를 반환해요. 이번 기록에서는 {NM[fin[0]][0]}이 가장 먼저 응답했어요. 차이가 100분의 1초도 안 돼서 잴 때마다 순서가 바뀌지만, 결과는 늘 빠른배송, 동네배송, 새벽배송 순서예요. 택배사 이름으로 다시 정렬할 필요가 없어요. 파이썬 공식 문서의 asyncio.gather 설명에도 결과는 넣은 순서라고 적혀 있어요. 2026년 12월 28일에 확인했어요. 같은 문서에 나오는 TaskGroup은 작업 하나가 실패하면 나머지를 취소해서, 응답한 곳의 결과만 모으려는 이번 코드에는 gather가 맞아요.")
 
-o = [sec("slow")] + head(P4, "한 곳이 10초 걸리면 5초 뒤에 전체가 500이 돼요")
+o = [sec("slow")] + head(P4, "한 곳이 10초 걸리면 5초 뒤에 요청 전체가 500으로 끝나요")
 sl = SC["slow"][1]
 log = [l for l in sl["server"]]
 t1 = T(96, 196, 1728, [("cmd", "uv run fee_server.py 10")], 27, "세 번째 터미널 · 새벽배송만 10초 뒤에 응답")
@@ -375,7 +375,7 @@ o.append(note_box(990, yy, 834, b("결과가 하나도 없는 이유") + "<br>�
 o.append(caption(yy + 220, "두 곳은 1초 만에 응답했는데, 고객은 5초를 기다리고도 배송비를 하나도 못 봤어요", 4, size=36))
 W("slow", o, "새벽배송만 10초가 걸리게 실행했더니, 배송비 요청이 5초 뒤에 500으로 끝났어요. 실제로도 다른 회사의 서버는 느려지거나 꺼지는 날이 있고, 그날은 우리 화면도 함께 고장 나요. 5초는 httpx2의 기본 제한 시간이에요. 제한이 없었다면 10초를 다 기다렸을 거예요. 서버 터미널에는 긴 오류가 나오고, 맨 아래 줄이 httpx2.ReadTimeout이에요. gather는 작업 하나에서 오류가 나면 그 오류를 바로 내고 다른 결과는 반환하지 않아요. 빠른배송과 동네배송은 1초 만에 응답했는데도 고객에게 전달되지 않았어요.")
 
-o = [sec("limit")] + head(P4, "2초까지만 기다리고, 응답한 곳의 배송비만 보여 줘요")
+o = [sec("limit")] + head(P4, "제한 시간은 2초, 화면에는 응답한 곳의 배송비만")
 a_, z_ = rng(DLV, "async def get_client")
 ed = PYED(96, 180, 1130, DLV, a_, z_, 25)
 o.append(ed.html())
@@ -385,12 +385,12 @@ o.append(ed.tint(2, i2, 5, RED, 0.20))
 o.append(ed.under(3, i3, "if answer is not None", SRV))
 o.append(ed.boxw(4, i4, "Depends(get_client)", PUR))
 x_ = 1270
-o.append(note_box(x_, 190, 554, m("timeout=2", OR) + "<br>2초 동안 응답이 없으면 기다리지 않아요", OR, 1, 28))
+o.append(note_box(x_, 190, 554, m("timeout=2", OR) + "<br>2초 동안 응답이 없으면 그만 기다려요", OR, 1, 28))
 o.append(note_box(x_, 320, 554, m("httpx2.HTTPError", RED) + "<br>늦은 응답, 꺼진 서버, 500 응답을 한 번에 처리해요. 그 택배사의 결과는 " + m("None", RED) + "이에요", RED, 2, 28))
 o.append(note_box(x_, 526, 554, m("raise_for_status()", RED) + "<br>응답이 왔어도 404나 500이면 오류로 바꿔요", RED, 2, 28))
 o.append(note_box(x_, 670, 554, b("응답한 곳만", SRV) + "<br>None을 빼고 남은 결과만 반환해요", SRV, 3, 28))
-o.append(note_box(x_, 800, 554, m("Depends(get_client)", PUR) + "<br>요청 도구를 의존성으로 옮겨서 테스트에서 가짜로 바꿔요", PUR, 4, 28))
-W("limit", o, "느린 택배사를 끝까지 기다리지 않고 2초로 제한해요. AsyncClient에 timeout=2를 적으면 이 도구로 보내는 요청마다 적용돼요. 정확히는 서버에 연결하는 데 2초, 연결한 뒤 아무 데이터도 오지 않는 시간이 2초예요. ask 안에서는 오류를 잡아 None을 반환해요. 오류가 gather까지 올라가지 않으니 다른 택배사의 결과를 그대로 받아요. raise_for_status는 상태 코드가 400번대나 500번대면 오류를 내는 함수예요. 이 줄을 빼면 고장 난 택배사의 오류 안내가 배송비 자리에 들어가요. 마지막 줄에서는 None을 뺀 결과만 반환해요. 응답 모델은 list[Fee]이고, Fee에는 company와 fee 두 필드가 있어요. 이 화면이 delivery.py의 끝 코드예요.")
+o.append(note_box(x_, 800, 554, m("Depends(get_client)", PUR) + "<br>AsyncClient를 의존성으로 옮겨서 테스트에서 가짜로 바꿔요", PUR, 4, 28))
+W("limit", o, "느린 택배사를 끝까지 기다리지 않고 2초로 제한해요. AsyncClient에 timeout=2를 적으면 여기서 보내는 요청마다 적용돼요. 정확히는 서버에 연결할 때 2초까지, 연결한 뒤에는 데이터가 오지 않는 상태로 2초까지 기다려요. ask 안에서는 오류를 잡아 None을 반환해요. 오류가 gather까지 올라가지 않으니 다른 택배사의 결과를 그대로 받아요. raise_for_status는 상태 코드가 400번대나 500번대면 오류를 내는 함수예요. 이 줄을 빼면 고장 난 택배사의 오류 안내가 배송비 자리에 들어가요. 마지막 줄에서는 None을 뺀 결과만 반환해요. 응답 모델은 list[Fee]이고, Fee에는 company와 fee 두 필드가 있어요. 화면의 코드가 delivery.py의 완성 코드예요.")
 
 sw, lm = FACTS["lines"]["slow"], FACTS["lines"]["limit"]
 o = [sec("two_fees")] + head(P4, "제한 시간을 정하면 2초 만에 두 곳의 배송비를 보여 줘요")
@@ -426,4 +426,4 @@ for k, (t_, q, a, c) in enumerate((("화면에서 할 일", "빈 목록일 때 �
     o.append(f'<div{rise(k + 2)} style="position:absolute;left:{x}px;top:490px;width:844px;height:290px;box-sizing:border-box;border-top:8px solid {c};background:#FFFFFF;border-radius:0 0 16px 16px;padding:34px 40px;display:flex;flex-direction:column;gap:18px">'
              + p(f"font-size:29px;font-weight:700;color:{c}", t_) + p(f"font-size:38px;font-weight:900;color:{INK};word-break:keep-all", q) + p(f"font-size:30px;line-height:1.45;color:{INK};word-break:keep-all", a) + '</div>')
 o.append(caption(850, "오류를 None으로 바꾸면 서버 터미널에도 오류가 나오지 않아요. 문제를 알릴 방법을 따로 정해 둬요", 4, size=34))
-W("nobody", o, "배송비 서버를 꺼도 쇼핑몰 서버는 200과 빈 목록으로 응답해요. 연결하지 못한 오류도 httpx2.HTTPError에 들어 있어서 세 곳의 결과가 모두 None이 됐어요. 서버에서 오류가 나지 않은 것은 좋지만, 빈 목록을 받은 화면에 아무 안내가 없으면 고객은 배송이 안 되는 쇼핑몰이라고 생각해요. 화면에서 빈 목록일 때 보여 줄 문구를 정해 둬요. 지금 코드는 어느 택배사가 빠졌는지도 기록하지 않아요. 새벽배송이 며칠째 응답하지 않아도 모르고 지나갈 수 있어요. 기록을 남기는 방법은 19강에서 배워요. 화면에서 헤더는 줄였어요.")
+W("nobody", o, "배송비 서버를 꺼도 쇼핑몰 서버는 200과 빈 목록으로 응답해요. 연결하지 못한 오류도 httpx2.HTTPError에 들어 있어서 세 곳의 결과가 모두 None이 됐어요. 서버에서 오류가 나지 않은 것은 좋지만, 빈 목록을 받은 화면에 아무 안내가 없으면 고객은 배송이 안 되는 쇼핑몰이라고 생각할 수 있어요. 화면에서 빈 목록일 때 보여 줄 문구를 정해 둬요. 지금 코드는 어느 택배사가 빠졌는지도 기록하지 않아요. 새벽배송이 며칠째 응답하지 않아도 모르고 지나갈 수 있어요. 기록을 남기는 방법은 19강에서 배워요. 응답 헤더는 화면에서 뺐어요.")

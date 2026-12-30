@@ -14,7 +14,7 @@ from apideck import *
 
 use(__file__)
 d = Deck(sys.argv[1], "느린 조회 찾아 고치기", subject="FastAPI", n=20, created="2026-12-30T06:00:00Z")
-REALN = (f" 이 강의의 출력은 uv 0.14.0, Python 3.15.3, FastAPI {V['packages']['fastapi']}, PostgreSQL {V['server'].split()[0]}으로 Linux에서 실제로 실행한 결과예요. 경로는 /Users/haneul로 바꿔 적었어요."
+REALN = (f" 이 강의의 출력은 uv 0.14.0, Python 3.15.3, FastAPI {V['packages']['fastapi']}, PostgreSQL {V['server'].split()[0]}로 Linux에서 실제로 실행한 결과예요. 경로는 /Users/haneul로 바꿔 적었어요."
          " 시간은 여러 번 재서 중간값을 적었고, 컴퓨터마다 달라요.")   # once, on page 3
 NEW, OLD = CODE["s214/orders.py"], CODE["s209/orders.py"]
 T1, T2, T3 = "주문 100만 건에서 3초 걸린 목록", "EXPLAIN ANALYZE로 원인 찾기", "인덱스 만들기"
@@ -44,7 +44,7 @@ d.cover(["느린 조회", "찾아 고치기"], ["PostgreSQL의 실행 계획에�
 
 # ================================================================ part 1
 o = d.page("grown", P1, f"주문이 100만 건 쌓이자 목록 하나에 {own_s:.0f}초가 걸려요")
-t1 = T(96, 196, 1728, short("few"), 30, "다른 터미널 · 주문이 네 건일 때")
+t1 = T(96, 196, 1728, short("few"), 30, "2번 터미널 · 주문이 네 건일 때")
 t2 = T(96, t1.top + t1.h + 28, 1728, short("many", 0), 30, "주문이 1,000,004건일 때", fade(1))
 o += [t1.html(), t2.html(), t2.box(1, 1, out("many", 0).split("초")[0] + "초", RED), t2.under(1, 1, out("many", 0).split("  ")[1], OR)]
 yy = t2.top + t2.h + 56
@@ -69,7 +69,7 @@ for (n, v_, c_, s_) in (("조회", sql_s, DB, "PostgreSQL"), ("파이썬으로 �
 o.append(note_box(96, 580, 830, b("응답이 커서 느린 요청", OR) + "<br>관리자의 목록은 주문 100만 건을 모두 보내요. 5파트에서 스무 건씩 보내게 고쳐요.", OR, 2, 37))
 o.append(note_box(990, 580, 834, b("찾는 데 오래 걸리는 요청", DB) + "<br>고객의 목록은 그 고객의 주문을 찾느라 100만 행을 읽어요. 2~4파트에서 고쳐요.", DB, 2, 37))
 o.append(caption(880, "느린 부분이 다르면 고치는 방법도 달라서, 시간부터 나눠 재요", 3, size=40))
-d.save("where", o, f"관리자의 요청을 세 단계로 나눠 쟀어요. PostgreSQL이 100만 행을 읽는 데 {sql_s:.2f}초, 그 행을 받아 파이썬 딕셔너리로 옮기는 데 {py_s:.1f}초, 모델로 검사하고 JSON으로 바꾸는 데 {js_s:.1f}초예요. 보통 데이터베이스부터 의심하지만 여기서는 조회가 가장 짧아요. 이 요청은 큰 응답을 만드느라 느린 거예요. 반대로 고객 한 명의 주문 목록은 응답이 작고, 그 고객의 주문을 찾는 데 시간을 써요. 이 요청은 다음 슬라이드에서 재요. 나눠 잰 코드는 tools/demo.py에 있고, 수업에서 따라 할 필요는 없어요.")
+d.save("where", o, f"관리자의 요청을 세 단계로 나눠 쟀어요. PostgreSQL이 100만 행을 읽는 데 {sql_s:.2f}초, 그 행을 받아 파이썬 딕셔너리로 옮기는 데 {py_s:.1f}초, 모델로 검사하고 JSON으로 바꾸는 데 {js_s:.1f}초예요. 보통 데이터베이스부터 의심하지만 여기서는 조회가 가장 짧아요. 관리자의 요청은 큰 응답을 만드느라 느려요. 반대로 고객 한 명의 주문 목록은 응답이 작고, 그 고객의 주문을 찾는 데 시간을 써요. 이 요청은 다음 슬라이드에서 재요. 나눠 잰 코드는 tools/demo.py에 있고, 수업에서 따라 할 필요는 없어요.")
 
 o = d.page("crowd", P1, f"혼자 열면 {gst_s * 1000:.0f}ms, 50명이 함께 열면 {mid_b}ms예요")
 t1 = T(96, 196, 1000, short("many", 1), 26, "고객 haneul의 주문 목록")
@@ -81,7 +81,7 @@ o.append(t2.box(3, t2.find("가운데"), re.search(r"\d+ms", out("load_before"))
 o.append(note_box(1150, t1.top + 30, 674, f"혼자 열면 {gst_s * 1000:.0f}ms라서 느린 줄 몰라요.", SRV, 1, 33))
 o.append(note_box(1150, t2.top + 20, 674, f"50명이 함께 열면 응답 시간의 중간값이 {mid_b}ms예요.<br><br>요청마다 100만 행을 읽느라 코어가 모자라고, 다른 요청도 함께 늦어져요.", RED, 3, 33))
 o.append(caption(t2.top + t2.h + 54, "load.py는 토큰을 보낼 수 있게 고친 새 파일을 받아서 써요", 4, SUB, 31))
-d.save("crowd", o, f"고객 haneul의 주문 목록이에요. 주문이 천 건쯤이라 응답은 50KB예요. 혼자 열면 {gst_s * 1000:.0f}ms라서 빠르게 느껴져요. 그런데 고객 50명이 함께 열면 응답 시간의 중간값이 {mid_b}ms로 늘어요. load.py가 출력하는 가운데 고객이 이 중간값이에요. 요청 하나가 하는 일이 많으면 고객이 늘 때 그만큼 곱해지기 때문에, 혼자 쟀을 때 빨라도 여러 명일 때를 다시 재 봐야 해요. load.py는 19강의 파일에 토큰을 보내는 코드를 추가한 것이라 새로 받아야 해요. 로그인이 필요한 주소에 보낼 때는 명령 앞에 TOKEN을 적어요. 부하 테스트은 내 컴퓨터에서 실행한 서버에만 하세요.")
+d.save("crowd", o, f"고객 haneul의 주문 목록이에요. 주문이 천 건쯤이라 응답은 50KB예요. 혼자 열면 {gst_s * 1000:.0f}ms라서 빠르게 느껴져요. 그런데 고객 50명이 함께 열면 응답 시간의 중간값이 {mid_b}ms로 늘어요. load.py가 출력하는 가운데 고객이 이 중간값이에요. 요청마다 100만 행을 읽으니, 고객이 50명이면 서버가 읽을 양도 50배가 돼요. 혼자 쟀을 때 빨라도 여러 명일 때를 다시 재 봐야 해요. load.py는 19강의 파일에 토큰을 보내는 코드를 추가한 것이라 새로 받아야 해요. 로그인이 필요한 주소에 보낼 때는 명령 앞에 TOKEN을 적어요. 부하 테스트는 내 컴퓨터에서 실행한 서버에만 하세요.")
 
 o = d.page("slowlog", P1, "오래 걸린 SQL을 PostgreSQL 로그에 남기기")
 SETQ = "ALTER SYSTEM SET log_min_duration_statement = '100'"
@@ -89,7 +89,7 @@ t1 = T(96, 196, 1728, [("cmd2", PSQL + SETQ + ";"), ("out", "ALTER SYSTEM"), ("c
 o.append(t1.html())
 o.append(t1.under(1, 0, "'100'", OR))
 o.append(t1.tag(1, 0, "100ms를 넘긴 SQL만 남겨요", OR, size=28))
-t2 = T(96, t1.top + t1.h + 44, 1728, [("cmd", "docker logs --since 1m my-pg")] + [("out", l) for l in out("slow_log").split("\n") if "duration" in l][:1], 26, "다른 터미널 · 주문 목록을 한 번 연 뒤", fade(2))
+t2 = T(96, t1.top + t1.h + 44, 1728, [("cmd", "docker logs --since 1m my-pg")] + [("out", l) for l in out("slow_log").split("\n") if "duration" in l][:1], 26, "2번 터미널 · 주문 목록을 한 번 연 뒤", fade(2))
 o.append(t2.html())
 dur = re.search(r"duration: ([\d.]+) ms", out("slow_log"))[0]
 o.append(t2.box(3, None, dur, RED))
@@ -197,7 +197,7 @@ mx = max(int(mid_b), int(mid_a))
 for k, (n, v_, c_) in enumerate((("없을 때", int(mid_b), RED), ("만든 뒤", int(mid_a), SRV))):
     o.append(bar(330, yy + 70 + k * 96, 1200 * v_ / mx, 72, c_, 2, label_=n, value=f"{v_}ms", fs=28))
 o.append(note_box(96, yy + 300, 1728, f"조회 시간은 {SEQ / IDX:.0f}분의 1로 줄었지만 응답 시간은 40%쯤 줄었어요. 남은 시간에는 " + b("주문 986건을 파이썬으로 옮기고 JSON으로 바꿔요", OR) + ". 보내는 주문을 줄여야 더 빨라져요.", OR, 3, 34))
-d.save("after", o, f"같은 부하 테스트을 다시 했더니 응답 시간의 중간값이 {mid_b}ms에서 {mid_a}ms로 줄었어요. 조회 시간은 {SEQ / IDX:.0f}분의 1이 됐는데 응답 시간은 그만큼 줄지 않았어요. 조회한 다음에도 주문 986건을 파이썬으로 옮기고 JSON으로 바꾸는 일이 남아 있기 때문이에요. 이 시간은 인덱스로 줄일 수 없고, 5파트에서 스무 건씩만 보내면 줄어요. 한 곳을 고친 뒤에는 같은 시험을 다시 해서 다음으로 느린 곳을 찾아요.")
+d.save("after", o, f"같은 부하 테스트를 다시 했더니 응답 시간의 중간값이 {mid_b}ms에서 {mid_a}ms로 줄었어요. 조회 시간은 {SEQ / IDX:.0f}분의 1이 됐는데 응답 시간은 그만큼 줄지 않았어요. 조회한 다음에도 주문 986건을 파이썬으로 옮기고 JSON으로 바꾸는 일이 남아 있기 때문이에요. 이 시간은 인덱스로 줄일 수 없고, 5파트에서 스무 건씩만 보내면 줄어요. 한 곳을 고친 뒤에는 같은 테스트를 다시 해서 다음으로 느린 곳을 찾아요.")
 
 # ================================================================ part 4
 KQ = "SELECT id, product_id, qty, status FROM orders WHERE id > 0 AND status = '접수' ORDER BY id"
@@ -213,7 +213,7 @@ yy = t1.top + t1.h + 60
 o += [big(96, yy, 540, f"{kb:.0f}", "ms", "인덱스가 없을 때. 100만 행을 읽어요", RED, 3, 104), big(700, yy, 500, f"{ka:.2f}", "ms", "인덱스를 만든 뒤. 34행만 읽어요", SRV, 3, 104)]
 o.append(note_box(1260, yy + 10, 564, "주문 100만 건 가운데 " + b("접수", OR) + "는 34건이에요. 찾을 행이 적을수록 인덱스의 효과가 커요.", OR, 4, 33))
 o.append(caption(yy + 260, "인덱스가 없고 접수된 주문도 없으면, 1초마다 100만 행을 다시 읽어요", 5, size=34))
-d.save("kitchen", o, f"16강에서 만든 출고 화면은 새 주문이 있는지 1초마다 조회해요. packing.py의 find_new_orders 함수가 이 SQL을 보내요. 화면을 처음 열면 마지막 주문 번호가 0이라서 접수 상태인 주문을 모두 찾아요. 인덱스가 없을 때는 {kb:.0f}ms였고, status와 id를 묶은 인덱스를 만드니 {ka:.2f}ms가 됐어요. 완료된 주문은 100만 건에 가깝고 접수는 34건뿐이라 찾을 행이 아주 적어요. 열 두 개를 묶는 이유는 5파트에서 다시 설명해요. 주문을 한 번 받은 다음에는 마지막 번호보다 큰 주문만 찾으면 되니까, 기본 키 인덱스만으로도 {ms('packing_next'):.2f}ms예요. 그런데 접수된 주문이 하나도 없으면 마지막 번호가 계속 0이에요. 인덱스가 없다면 주문이 없는 날에 1초마다 테이블을 모두 읽게 돼요.", part=("p4", T4))
+d.save("kitchen", o, f"16강에서 만든 출고 화면은 새 주문이 있는지 1초마다 조회해요. packing.py의 find_new_orders 함수가 이 SQL을 보내요. 화면을 처음 열면 마지막으로 받은 주문 번호가 0이라서 접수 상태인 주문을 모두 찾아요. 인덱스가 없을 때는 {kb:.0f}ms였고, status와 id를 묶은 인덱스를 만드니 {ka:.2f}ms가 됐어요. 완료된 주문은 100만 건에 가깝고 접수는 34건뿐이라 찾을 행이 아주 적어요. 열 두 개를 묶는 이유는 5파트에서 다시 설명해요. 주문을 한 번 받은 다음에는 마지막 번호보다 큰 주문만 찾으면 되니까, 기본 키 인덱스만으로도 {ms('packing_next'):.2f}ms예요. 그런데 접수된 주문이 하나도 없으면 마지막 번호가 계속 0이에요. 인덱스가 없다면 주문이 없는 날에 1초마다 테이블을 모두 읽게 돼요.", part=("p4", T4))
 
 o = d.page("done", P4, "대부분의 행을 찾을 때는 인덱스를 쓰지 않아요")
 t1 = T(96, 190, 1160, plan("done"), 26, "psql · shop_demo")
@@ -229,7 +229,7 @@ for k, (n, a_, c_, tx) in enumerate((("접수 34건", 12, SRV, "인덱스에서 
     o.append(f'<div{WIPE(3)} style="position:absolute;left:400px;top:{y}px;width:{1424 if k else 10}px;height:44px;border-radius:8px;background:{c_}"></div>')
     o.append(say(400, y + 50, tx, c_, 27, order=3))
 o.append(caption(yy + 280, "Seq Scan이 나왔다고 모두 문제는 아니에요. PostgreSQL이 더 빠른 방법을 골랐어요", 4, size=33))
-d.save("done", o, "앞에서 status 인덱스를 만들었는데도 완료된 주문을 찾을 때는 Seq Scan이 나왔어요. 100만 행 가운데 99만 9,970행이 완료 상태라서, 인덱스와 테이블을 번갈아 읽는 것보다 테이블을 처음부터 읽는 편이 빨라요. PostgreSQL은 값마다 행이 얼마나 있는지 통계로 저장해 두고 이렇게 골라요. 성별이나 예, 아니요처럼 값이 두세 가지이고 고르게 나뉜 열에는 인덱스를 만들어도 거의 쓰이지 않아요. 접수처럼 드문 값을 자주 찾는다면 만들 만해요. 몇백 행뿐인 작은 테이블에서도 Seq Scan이 나오는데, 이때도 고칠 필요는 없어요.")
+d.save("done", o, "앞에서 status 인덱스를 만들었는데도 완료된 주문을 찾을 때는 Seq Scan이 나왔어요. 100만 행 가운데 99만 9,970행이 완료 상태라서, 인덱스와 테이블을 번갈아 읽는 것보다 테이블을 처음부터 읽는 편이 빨라요. PostgreSQL은 값마다 행이 얼마나 있는지 통계로 저장해 두고, 그 통계를 보고 빠른 방법을 골라요. 성별이나 예, 아니요처럼 값이 두세 가지이고 고르게 나뉜 열에는 인덱스를 만들어도 거의 쓰이지 않아요. 접수처럼 드문 값을 자주 찾는다면 만들 만해요. 몇백 행뿐인 작은 테이블에서도 Seq Scan이 나오는데, 이때도 그대로 두면 돼요.")
 
 o = d.page("plus", P4, "조건에서 열을 계산하면 인덱스를 쓰지 못해요")
 t1 = T(96, 196, 1728, plan("plus"), 25, "psql · shop_demo · user_id 인덱스가 있어요")
@@ -256,11 +256,11 @@ o.append(note_box(990, yy + 360, 834, b("느린 조회에 필요한 열에만", 
 d.save("cost", o, f"인덱스는 테이블과 따로 디스크에 저장돼요. 100만 행으로 만든 user_id 인덱스의 크기는 7MB쯤이에요. 주문을 저장할 때마다 테이블에 한 행을 쓰고 인덱스에도 값을 추가하기 때문에 저장 시간도 늘어요. 10만 건을 한꺼번에 저장하니 {i0 / 1000:.2f}초에서 {i2_ / 1000:.2f}초로 늘었어요. 주문을 한 건씩 받을 때는 느끼기 어려운 차이지만, 모든 열에 인덱스를 만들면 그만큼 더해져요. 느린 조회를 먼저 찾고, 그 조회의 WHERE와 ORDER BY에 맞춰 하나씩 만드세요.")
 
 o = d.page("choose", P4, "인덱스를 만들 열 고르기")
-CH = [("WHERE에 자주 나오는 열", "user_id = %s", "만들어요", SRV), ("다른 테이블을 가리키는 외래 키", "product_id, user_id", "자동으로 안 생겨서, 찾는 데 쓰면 만들어요", SRV), ("UNIQUE를 적은 열", "users.name", "이미 있어서 만들지 않아요", OR),
+CH = [("WHERE에 자주 나오는 열", "user_id = %s", "만들어요", SRV), ("다른 테이블을 가리키는 외래 키", "product_id, user_id", "자동으로 생기지 않으니, 조회에 쓰면 만들어요", SRV), ("UNIQUE를 적은 열", "users.name", "이미 있어서 만들지 않아요", OR),
       ("값이 두세 가지이고 고르게 섞인 열", "sold_out", "만들어도 거의 쓰이지 않아요", RED), ("몇백 행뿐인 작은 테이블", "products", "모두 읽는 편이 더 빨라요", RED)]
 o.append(table(96, 196, 1728, [("열의 특징", 640), ("우리 문구의 예", 460), ("인덱스를 만들까요", 628)], [[e(a_), m(b_), e(c_)] for a_, b_, c_, _ in CH], 30, 100, attrs=STAGGER(1, 110), colors={(k, 2): q[3] for k, q in enumerate(CH)}))
 o.append(caption(790, "만들기 전과 후에 " + m("EXPLAIN ANALYZE") + "를 실행해 시간을 비교해요", 2, size=36))
-o.append(note_box(96, 870, 1728, "운영 중인 테이블에는 " + m("CREATE INDEX CONCURRENTLY", OR) + "로 만들어요. 이 단어를 빼면 인덱스를 만드는 동안 주문을 저장하지 못해요.", OR, 3, 29))
+o.append(note_box(96, 870, 1728, "운영 중인 테이블에는 " + m("CREATE INDEX CONCURRENTLY", OR) + "로 만들어요. CONCURRENTLY를 빼면 인덱스를 만드는 동안 주문을 저장하지 못해요.", OR, 3, 29))
 d.save("choose", o, "어떤 열에 인덱스를 만들지 정할 때 보는 표예요. WHERE에 자주 나오는 열부터 확인해요. 인덱스는 기본 키와 UNIQUE를 적은 열에만 자동으로 생기고, user_id처럼 다른 테이블을 가리키는 외래 키에는 생기지 않아요. users의 name은 UNIQUE라서 이미 인덱스가 있어요. 품절 여부처럼 참과 거짓뿐인 열이나 상품처럼 행이 적은 테이블에는 만들지 않아요. 인덱스를 만드는 동안에는 그 테이블에 행을 저장할 수 없어요. 연습에서는 1초도 걸리지 않지만 수억 행이면 몇 분이 걸려요. 운영 중인 서비스에서는 CONCURRENTLY를 붙여요. 시간은 더 걸리지만 그동안에도 고객이 주문할 수 있어요. 만들다가 실패하면 쓸 수 없는 인덱스가 남아요. 역슬래시 d의 결과에 INVALID가 보이면 지우고 다시 만드세요.")
 
 # ================================================================ part 5
@@ -334,7 +334,7 @@ o.append(why("최대 개수를 서버가 정하지 않으면 요청 하나로 10
 d.save("code", o, "4강에서 배운 쿼리 매개변수 두 개를 추가해요. limit은 몇 건을 받을지 정하고, Query의 ge와 le로 1에서 100까지만 받아요. before에는 마지막으로 본 주문 번호를 적어요. 적지 않으면 LAST_ID를 쓰는데, integer 열에 저장할 수 있는 가장 큰 수라서 모든 주문이 그보다 작아요. 덕분에 첫 페이지와 다음 페이지를 같은 SQL로 조회해요. 관리자와 고객을 나누는 if는 13강에서 만든 그대로예요. 고객 쪽 SQL에서 user_id 조건을 빠뜨리면 다른 고객의 주문이 보여요. LAST_ID는 router 줄 아래에 적고, import 줄에도 Query를 추가하세요.")
 
 o = d.page("use", P5, "다음 페이지는 마지막 주문 번호로 요청해요")
-t1 = T(96, 190, 1728, rows("page_curl", 0) + rows("page_curl", 1), 24, "다른 터미널", min_fs=18)
+t1 = T(96, 190, 1728, rows("page_curl", 0) + rows("page_curl", 1), 24, "2번 터미널", min_fs=18)
 o.append(t1.html())
 lastid = re.search(r"before=(\d+)", SC["page_curl"][1]["cmd"])[1]
 o += [t1.box(1, None, f'"id":{lastid}', OR), t1.box(2, t1.find("before="), f"before={lastid}", OR)]
@@ -346,7 +346,7 @@ po = nums("page", 0)[0]
 o += [big(96, yy, 560, f"{own_s:.1f}", "초", "관리자의 주문 목록, 고치기 전", RED, 5, 96), big(760, yy, 500, f"{po * 1000:.0f}", "ms", "스무 건씩 보낸 뒤", SRV, 5, 96)]
 o.append(note_box(1290, yy + 6, 534, m("le=100", OR) + "이 없으면 " + m("limit=1000000") + "을 보낸 요청이 다시 3초 걸려요.", OR, 5, 30))
 o.append(caption(yy + 236, f"고객 50명일 때 중간값: 고치기 전 {mid_b}ms, 인덱스를 만든 뒤 {mid_a}ms, 스무 건씩 보낸 뒤 {mid_p}ms", 6, size=34))
-d.save("use", o, f"두 건씩 받아 볼게요. 첫 응답의 마지막 주문 번호가 {lastid}이면 다음 요청에 before={lastid}을 적어요. 화면에서는 목록의 마지막 항목에서 id를 꺼내 넣으면 되고, 받은 개수가 limit보다 적으면 마지막 페이지예요. limit에 100만을 적으면 422가 와요. 최대 개수를 정하지 않으면 요청 하나로도 서버가 다시 느려질 수 있어요. 관리자의 목록은 {own_s:.1f}초에서 {po * 1000:.0f}ms로 줄었어요. 고객 50명으로 부하 테스트을 다시 해 보니 중간값이 처음 {mid_b}ms, 인덱스를 만든 뒤 {mid_a}ms, 지금 {mid_p}ms예요. 응답의 주문 번호가 이어지지 않는 이유는 그 사이에 다른 고객의 주문이 있기 때문이에요.")
+d.save("use", o, f"두 건씩 받아 볼게요. 첫 응답의 마지막 주문 번호가 {lastid}이면 다음 요청에 before={lastid}을 적어요. 화면에서는 목록의 마지막 항목에서 id를 꺼내 넣으면 되고, 받은 개수가 limit보다 적으면 마지막 페이지예요. limit에 100만을 적으면 422가 와요. 최대 개수를 정하지 않으면 요청 하나로도 서버가 다시 느려질 수 있어요. 관리자의 목록은 {own_s:.1f}초에서 {po * 1000:.0f}ms로 줄었어요. 고객 50명으로 부하 테스트를 다시 해 보니 중간값이 처음 {mid_b}ms, 인덱스를 만든 뒤 {mid_a}ms, 지금 {mid_p}ms예요. 응답의 주문 번호가 이어지지 않는 이유는 그 사이에 다른 고객의 주문이 있기 때문이에요.")
 
 N1, N2, M1, M2 = ms("newbie_one"), ms("newbie_two"), ms("my20_one"), ms("my20_two")
 o = d.page("newbie", P5, f"주문이 없는 새 고객의 조회가 {N1:.0f}ms나 걸려요")
@@ -375,7 +375,7 @@ for k, (u, i_) in enumerate((("1", "24"), ("1", "1810"), ("1", "…"), ("1", las
 o.append(arrow(720, yy + 48 + 3 * 56 + 24, 672, yy + 48 + 3 * 56 + 24, SRV, 2, 5, 16))
 o.append(say(740, yy + 48 + 3 * 56 + 2, "여기부터 거꾸로 스무 건", SRV, 28, order=2))
 o.append(table(1180, yy, 644, [("고객", 220), ("(user_id)", 200), ("(user_id, id)", 224)], [["haneul", f"{M1:.1f}ms", f"{M2:.2f}ms"], ["새 고객", f"{N1:.0f}ms", f"{N2:.2f}ms"]], 29, 84, attrs=rise(3), colors={(1, 1): RED, (0, 2): SRV, (1, 2): SRV}))
-o.append(note_box(1180, yy + 270, 644, b("열을 적는 순서", OR) + "<br>= 로 찾는 열을 앞에, 정렬하는 열을 뒤에 적어요. (id, user_id)로 만들면 고객을 바로 찾지 못해요.", OR, 4, 28))
+o.append(note_box(1180, yy + 270, 644, b("열을 적는 순서", OR) + "<br>=로 찾는 열을 앞에, 정렬하는 열을 뒤에 적어요. (id, user_id)로 만들면 고객을 바로 찾지 못해요.", OR, 4, 28))
 o.append(why("user_id만으로 찾는 조회도 이 인덱스를 써서, 앞에서 만든 인덱스는 지워요.", 5))
 d.save("two", o, f"인덱스에는 열을 여러 개 적을 수 있어요. (user_id, id)로 만들면 먼저 user_id로 정렬하고, 같은 고객 안에서는 id로 정렬해요. 고객 1의 위치를 찾으면 그 안이 이미 번호 순서라서 뒤에서부터 스무 건만 읽고 멈춰요. 새 고객은 저장된 값이 없으니 바로 끝나요. {N1:.0f}ms가 {N2:.2f}ms로 줄었어요. 이 인덱스는 앞의 열인 user_id만으로 찾는 조회에도 쓸 수 있어서, user_id만 넣은 인덱스는 지웠어요. 순서를 바꿔 (id, user_id)로 만들면 한 고객의 주문이 인덱스 곳곳에 흩어져서 이 조회에는 도움이 되지 않아요. 출고 화면에 쓴 (status, id)도 찾는 열을 앞에, 정렬하는 열을 뒤에 적은 거예요.")
 
@@ -427,7 +427,7 @@ o += [c1.box(1, None, "JOIN products ON products.id = orders.product_id", SRV), 
 d.save("final", o, "관리자와 고객의 SQL에서 같은 SELECT 부분을 LINES라는 변수로 뺐어요. OrderLine은 Order에 productName을 추가한 모델이고, 파이썬 15강에서 배운 상속을 써요. 주문을 받는 POST는 지금처럼 Order로 응답하고 목록만 OrderLine으로 응답해요. 두 SQL은 WHERE만 달라요. import 줄에 OrderLine도 추가하세요. LINES와 ORDER_COLS는 우리가 코드에 적은 문자열이라 f-string으로 넣어도 괜찮아요. 고객이 보낸 값은 지금처럼 %s로만 넣어야 해요.")
 
 o = d.page("result", P6, "SQL 101번이 1번으로 줄고, 응답도 빨라졌어요")
-t1 = T(96, 190, 1728, rows("final"), 23, "다른 터미널", min_fs=18)
+t1 = T(96, 190, 1728, rows("final"), 23, "2번 터미널", min_fs=18)
 o.append(t1.html())
 o.append(t1.box(1, None, '"productName":"스프링노트"', SRV))
 yy = t1.top + t1.h + 60
@@ -447,7 +447,7 @@ o.append(t1.html())
 t2 = T(1200, t1.top + t1.h + 24, 624, [("cmd", "uv run pytest"), ("ok", out("tests_all").split("\n")[-1].strip("= "))], 24, "되돌린 뒤", fade(4))
 o.append(t2.html())
 o.append(note_box(1200, t2.top + t2.h + 40, 624, b("before로 이어 받는지", OR) + ", " + b("다른 고객의 주문이 섞이지 않는지", SRV) + " 확인해요. SQL을 고치다 WHERE 조건을 빠뜨리면 이 테스트가 실패해요.", SRV, 4, 30))
-d.save("tests", o, "SQL을 고치다가 조건 하나를 빠뜨리면 다른 고객의 주문이 보일 수 있어서 테스트 파일을 추가해요. 위의 테스트는 세 건을 주문하고 두 건씩 받아서, 다음 페이지에 남은 한 건이 오는지 확인해요. 아래 테스트는 관리자의 주문 사이에 고객의 주문을 하나 넣고, 고객에게 본인 주문만 보이는지 확인해요. user_id 조건을 일부러 빼면 새 테스트와 13강의 테스트가 함께 실패하고, 되돌리면 55개가 모두 통과해요. 테스트 데이터베이스에는 몇 행뿐이라 속도는 확인할 수 없어요. 속도는 EXPLAIN ANALYZE와 부하 테스트으로 확인해요.")
+d.save("tests", o, "SQL을 고치다가 조건 하나를 빠뜨리면 다른 고객의 주문이 보일 수 있어서 테스트 파일을 추가해요. 위의 테스트는 세 건을 주문하고 두 건씩 받아서, 다음 페이지에 남은 한 건이 오는지 확인해요. 아래 테스트는 관리자의 주문 사이에 고객의 주문을 하나 넣고, 고객에게 본인 주문만 보이는지 확인해요. user_id 조건을 일부러 빼면 새 테스트와 13강의 테스트가 함께 실패하고, 되돌리면 55개가 모두 통과해요. 테스트 데이터베이스에는 몇 행뿐이라 속도는 확인할 수 없어요. 속도는 EXPLAIN ANALYZE와 부하 테스트로 확인해요.")
 
 o = d.page("steps", P6, "느리다는 문의가 왔을 때 확인하는 순서")
 ST = [("시간 재기", "서버 로그에서 어느 주소가 몇 ms 걸리는지 확인해요", "19강의 logs.py"), ("SQL 찾기", "오래 걸린 하나인지, 짧은 SQL 여러 번인지 구분해요", "느린 SQL 로그, 모든 SQL 로그"), ("원인 찾기", "Seq Scan이 있는지, 버린 행이 많은지 확인해요", "EXPLAIN ANALYZE"),
@@ -476,10 +476,10 @@ d.recap([("한 고객의 주문을 찾을 때", "INDEX", "CREATE INDEX orders_us
          ("두 테이블의 값이 필요할 때", "JOIN", "JOIN products ON products.id = orders.product_id", SRV),
          ("느린 SQL을 찾을 때", "느린 SQL 로그", "log_min_duration_statement = '100'", RED)],
         "21강에서는 상품 사진을 업로드해요. 로그인하지 않은 사람이 보낸 300MB 파일을 서버가 끝까지 받는 문제부터 고쳐요.",
-        "어떤 상황에 무엇을 쓰는지 모았어요. 마지막으로 직접 해 볼 문제가 있어요. 출고 화면은 접수 상태인 주문만 찾는데, 완료된 주문 가운데 최근 스무 건을 찾는 조회를 적어 보세요. EXPLAIN ANALYZE로 테이블을 모두 읽는지, 어떤 인덱스를 쓰는지 확인해요. 힌트는 WHERE status = '완료' ORDER BY id DESC LIMIT 20이에요. 완료는 거의 모든 행이지만 스무 건만 찾으면 되니까 이번에는 테이블을 모두 읽지 않아요. 우리 테이블에서는 기본 키 인덱스를 큰 번호부터 거꾸로 읽다가 스무 건을 찾고 멈췄어요. 다 했으면 TRUNCATE orders로 비워요. 그동안 넣은 내 주문도 함께 지워지니, 남기고 싶으면 먼저 옮겨 두세요. 21강은 주문이 몇 건이든 시작할 수 있어요.")
+        "어떤 상황에 무엇을 쓰는지 모았어요. 마지막으로 직접 해 볼 문제가 있어요. 출고 화면은 접수 상태인 주문만 찾는데, 완료된 주문 가운데 최근 스무 건을 찾는 조회를 적어 보세요. EXPLAIN ANALYZE로 테이블을 모두 읽는지, 어떤 인덱스를 쓰는지 확인해요. 힌트는 WHERE status = '완료' ORDER BY id DESC LIMIT 20이에요. 완료는 거의 모든 행이지만 스무 건만 찾으면 되니까 이번에는 테이블을 모두 읽지 않아요. 우리 테이블에서는 기본 키 인덱스를 큰 번호부터 거꾸로 읽다가 스무 건을 찾고 멈췄어요. 다 했으면 TRUNCATE orders로 비워요. 그동안 넣은 내 주문도 함께 지워지니, 남기고 싶으면 먼저 백업하세요. 21강은 주문이 몇 건이든 시작할 수 있어요.")
 d.cheatsheet("느린 조회 찾아 고치기", ("psql에서 쓰는 명령", DB, [("EXPLAIN SELECT …", "실행하지 않고 계획만 보기"), ("EXPLAIN ANALYZE SELECT …", "실제로 실행하고 걸린 시간까지 보기"), ("CREATE INDEX 이름 ON 테이블 (열)", "인덱스 만들기"), ("DROP INDEX 이름", "쓰지 않는 인덱스 지우기"), ("\\d orders", "테이블의 열과 인덱스 보기"), ("VACUUM ANALYZE orders", "행을 많이 저장한 뒤 통계 새로 만들기"), ("TRUNCATE orders", "주문을 모두 지우기")]),
              ("코드와 주소에 쓰는 표현", SRV, [("Query(default=20, ge=1, le=100)", "한 번에 받을 개수를 1~100으로 제한하기"), ("WHERE id < %s", "마지막으로 본 번호부터 이어 받기"), ("ORDER BY id DESC LIMIT %s", "최근 것부터 정한 개수만 조회하기"), ("JOIN products ON …", "for 문 대신 한 번에 조회하기"), ("orders.id", "두 테이블에 있는 열은 테이블 이름 붙이기"), ("(user_id, id)", "찾는 열을 앞에, 정렬하는 열을 뒤에"), ("/orders?limit=2&before=77", "77번보다 앞의 주문 두 건 받기")]),
-             "이번에 쓴 명령과 코드예요. 왼쪽은 psql에서, 오른쪽은 코드와 주소에서 써요. VACUUM ANALYZE는 many_orders.sql이 마지막에 실행해 줘요. 행을 많이 저장한 직후에는 PostgreSQL의 통계가 예전 값이라 느린 방법을 고를 수 있어요. 평소에는 PostgreSQL이 자동으로 실행해요. 완성한 코드는 커밋해 두세요. indexes.sql도 함께 올려야 다른 팀원의 데이터베이스에 같은 인덱스를 만들 수 있어요.", kw=(420, 440))
+             "이번에 쓴 명령과 코드예요. 왼쪽은 psql에서, 오른쪽은 코드와 주소에서 써요. VACUUM ANALYZE는 many_orders.sql의 끝부분에 들어 있어요. 행을 많이 저장한 직후에는 PostgreSQL의 통계가 예전 값이라 느린 방법을 고를 수 있어요. 평소에는 PostgreSQL이 자동으로 실행해요. 완성한 코드는 커밋해 두세요. indexes.sql도 함께 올려야 다른 팀원의 데이터베이스에 같은 인덱스를 만들 수 있어요.", kw=(420, 440))
 
 ORDER = ["cover", "toc", "grown", "where", "crowd", "slowlog", "explain", "fullscan", "really", "pkey", "what", "create", "after", "kitchen", "done", "plus", "cost", "choose",
          "limit", "offset", "shift", "before", "code", "use", "newbie", "two", "which", "loop", "join", "final", "result", "tests", "steps", "trouble", "recap", "cheatsheet"]

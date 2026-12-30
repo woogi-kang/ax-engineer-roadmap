@@ -22,7 +22,7 @@ cov.append(svgpath("cov-down", "M1440,340 L1440,520"))
 cov.append(svgpath("cov-up", "M1560,620 L1560,440"))
 cov.append(dot(1440, 520, "INSERT 지우개", "#E79A2C", PATH(3, "cov-down", 1300), 24))
 cov.append(dot(1560, 440, "RETURNING 5번", "#3FA7AE", PATH(4, "cov-up", 1300), 24))
-W("cover", cov, "7강에서 만든 쇼핑몰 API는 상품과 주문을 파이썬 리스트에 보관해서, 서버를 다시 시작하면 처음 값으로 돌아가요. 오늘은 이 데이터를 PostgreSQL에 저장해요. Docker와 데이터베이스 7강에서 만든 my-pg 컨테이너의 shop_demo에 테이블 두 개를 만들고, SQL 9강에서 배운 psycopg로 FastAPI에서 그 테이블을 읽고 써요. 수업이 끝나면 서버를 껐다 켜도 등록한 상품과 주문이 남아 있어요.")
+W("cover", cov, "7강에서 만든 쇼핑몰 API는 상품과 주문을 파이썬 리스트에 보관해서, 서버를 다시 시작하면 처음 값으로 돌아가요. 오늘은 이 데이터를 PostgreSQL에 저장해요. Docker와 데이터베이스 7강에서 만든 my-pg 컨테이너의 shop_demo에 테이블 두 개를 만들고, SQL 9강에서 배운 psycopg로 FastAPI에서 두 테이블을 읽고 써요. 수업이 끝나면 서버를 껐다 켜도 등록한 상품과 주문이 남아 있어요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
@@ -36,7 +36,7 @@ c1, o1, s1 = cmdout("why", "curl -i -X POST localhost:8000/products")
 c2, o2, s2 = cmdout("why", "curl -X POST localhost:8000/orders")
 c3, o3, s3 = cmdout("why", "curl localhost:8000/products")
 r1 = kinds(o1)
-rows = [("cmd", c1), r1[0], ("dim", "(헤더 4줄은 줄였어요)"), r1[-1], ("cmd", c2), ("out", o2), ("cmd", c3), ("out", o3)]
+rows = [("cmd", c1), r1[0], ("dim", "(헤더 4줄은 생략했어요)"), r1[-1], ("cmd", c2), ("out", o2), ("cmd", c3), ("out", o3)]
 tc = T(96, 196, 1728, rows, 24, "요청을 보내는 터미널", min_fs=21)
 o.append(tc.html())
 o.append(tc.box(1, 1, "201 Created", RESP))
@@ -50,7 +50,7 @@ log = s1 + s2 + s3
 ts = S_(96, tc.top + tc.h + 28, 1728, log, 28, "서버 터미널 · uv run fastapi dev", fade(4))
 o.append(ts.html())
 o.append(caption(ts.top + ts.h + 34, "지금 상품은 5개, 주문은 1건이에요. 여기까지는 7강에서 본 결과와 같아요", 5, SUB, 32))
-W("why", o, "7강 끝 코드로 서버를 켜고 시작해요. POST로 지우개를 등록하면 201과 함께 5번이 붙어요. 이어서 지우개 한 개를 주문하고 상품 목록을 받으면 지우개까지 다섯 개가 나와요. 서버 터미널에는 요청마다 기록이 한 줄씩 남아요. 다음 장에서는 이 상태로 main.py를 고쳐 저장해 봐요. 첫 응답의 헤더 네 줄은 줄였어요." + REALN)
+W("why", o, "7강 끝 코드로 서버를 켜고 시작해요. POST로 지우개를 등록하면 201과 함께 5번이 붙어요. 이어서 지우개 한 개를 주문하고 상품 목록을 받으면 지우개까지 다섯 개가 나와요. 서버 터미널에는 요청마다 기록이 한 줄씩 남아요. 다음 장에서는 이 상태로 main.py를 고쳐 저장해 봐요. 응답 헤더 네 줄은 뒤에 나오는 장에서도 생략했어요." + REALN)
 
 # lost: the reload
 o = [sec("lost")] + head(P1, "main.py를 저장했더니 지우개와 주문이 사라졌어요")
@@ -70,7 +70,7 @@ tc = T(96, ts.top + ts.h + 30, 1080, [("cmd", c4), ("out", o4), ("cmd", c5), ("o
 o.append(tc.html())
 o.append(tc.box(4, len(tc.lines) - 1, "[]", RED, pad=4))
 o.append(tag(tc.xs(len(tc.lines) - 1, "[]") + 30, tc.y(len(tc.lines) - 1), "주문도 사라졌어요", lt(RED), 4, 22))
-o.append(tag(96, tc.top + tc.h + 40, "상품은 다시 4개이고 지우개가 없어요", RED, 3, 26, lead=False))
+o.append(tag(96, tc.top + tc.h + 40, "상품은 다시 4개로 줄었고 지우개가 없어요", RED, 3, 26, lead=False))
 # the two processes
 px, pw = 1240, 584
 
@@ -87,12 +87,12 @@ o.append(arrow(px + 160, 426, px + 160, 514, SRV, 2, 5, 18))
 o.append(p(f"position:absolute;left:{px + 190}px;top:450px;font-size:26px;font-weight:700;color:{SUB}", "main.py 저장 → 새로 시작", fade(2)))
 o.append(proc(526, pid_new, [("products", "4개 (코드에 적힌 처음 값)"), ("orders", "[]")], SRV, fade(3)))
 o.append(caption(776, "리스트는 서버 프로세스의 메모리에만 있어요. 새 프로세스는 코드에 적힌 처음 값으로 시작해요", 5, x=1240, w=584, size=26))
-W("lost", o, "main.py를 저장하면 fastapi dev가 변경을 감지하고 서버를 다시 시작해요. 서버 터미널을 보면 " + pid_old + "번 프로세스가 끝나고 " + pid_new + "번 프로세스가 시작했어요. 상품 목록을 다시 받으면 지우개가 없고, 주문 목록은 빈 배열이에요. 7강의 products와 orders는 파이썬 리스트라서 서버 프로세스의 메모리에만 있어요. 새 프로세스는 main.py를 처음부터 다시 읽기 때문에 코드에 적힌 상품 네 개와 빈 주문 리스트로 시작해요. 서버를 직접 껐다 켜거나 컴퓨터를 다시 시작해도 결과는 같아요. 프로세스 번호는 실행할 때마다 달라요.")
+W("lost", o, "main.py를 저장하면 fastapi dev가 변경을 감지하고 서버를 다시 시작해요. 서버 터미널을 보면 " + pid_old + "번 프로세스가 끝나고 " + pid_new + "번 프로세스가 시작했어요. 상품 목록을 다시 받으면 지우개가 없고, 주문 목록은 빈 배열이에요. 7강의 products와 orders는 파이썬 리스트라서 서버 프로세스의 메모리에만 있어요. 새 프로세스는 main.py를 처음부터 다시 실행하기 때문에 코드에 적힌 상품 네 개와 빈 주문 리스트로 시작해요. 서버를 직접 껐다 켜거나 컴퓨터를 다시 시작했을 때도 데이터가 사라져요. 프로세스 번호는 실행할 때마다 달라요.")
 
 # file vs database
 o = [sec("file_db")] + head(P1, "파일에 저장하면 동시에 들어온 주문 하나가 사라져요")
 cols = [("", 330), ("서버를 다시 켜면", 380), ("두 요청이 동시에 저장하면", 520), ("주문 만 개 중 하나를 고치면", 498)]
-FR = [("파이썬 리스트 (7강)", "처음 값으로 돌아가요", "프로세스마다 따로 저장돼요", "for로 처음부터 찾아요"),
+FR = [("파이썬 리스트 (7강)", "처음 값으로 돌아가요", "프로세스가 여러 개면 따로 저장돼요", "for로 처음부터 찾아요"),
       ("파일 orders.json (1강)", "남아요", "나중에 쓴 내용만 남아요", "파일 전체를 읽고 다시 써요"),
       ("데이터베이스", "남아요", "두 주문이 모두 남아요", "WHERE로 그 행만 바꿔요")]
 colors = {(0, 1): RED, (1, 2): RED, (1, 3): RED, (2, 1): SRV, (2, 2): SRV, (2, 3): SRV}
@@ -110,14 +110,14 @@ o.append(arrow(930, fy + 50, 1080, fy + 100, REQ, 4, 4, 14))
 o.append(arrow(930, fy + 190, 1080, fy + 140, REQ, 4, 4, 14))
 o.append(nbox(1090, fy + 60, 300, 120, "orders.json", RED, "주문 4개", 4, fs=26))
 o.append(tag(1420, fy + 120, "5개여야 하는데 먼저 쓴 주문이 없어졌어요", RED, 4, 26, w=404))
-o.append(caption(940, "그래서 데이터베이스에 저장해요. Docker와 데이터베이스 4강에서 배운 이유와 같아요", 5, SUB, 28))
-W("file_db", o, "1강에서는 주문을 orders.json 파일에 저장했어요. 파일은 서버를 다시 켜도 남지만, 서버는 여러 요청을 동시에 받아요. 두 요청이 같은 순간에 파일을 읽으면 둘 다 주문 3개를 읽고, 각자 하나씩 더해 4개를 저장해요. 나중에 저장한 내용이 앞의 내용을 덮어써서 주문 하나가 사라져요. 주문이 만 개로 늘면 하나를 고칠 때도 파일 전체를 읽고 다시 써야 해요. 데이터베이스는 동시에 들어온 주문을 모두 저장하고, WHERE로 고칠 행만 찾아요. Docker와 데이터베이스 4강에서 데이터베이스를 쓰는 이유로 배운 내용이에요. 아래 그림은 설명용이고 실행 결과는 아니에요.")
+o.append(caption(940, "주문처럼 여러 요청이 함께 쓰는 데이터는 데이터베이스에 저장해요", 5, SUB, 28))
+W("file_db", o, "1강에서는 주문을 orders.json 파일에 저장했어요. 파일은 서버를 다시 켜도 남지만, 요청이 동시에 들어올 때 문제가 생겨요. 두 요청이 같은 순간에 파일을 읽으면 둘 다 주문 3개를 읽고, 각자 하나씩 더해 4개를 저장해요. 나중에 저장한 내용이 앞의 내용을 덮어써서 주문 하나가 사라져요. 주문이 만 개로 늘면 하나를 고칠 때도 파일 전체를 읽고 다시 써야 해요. 데이터베이스는 동시에 들어온 주문을 모두 저장하고, WHERE로 고칠 행만 찾아요. Docker와 데이터베이스 4강에서 데이터베이스를 쓰는 이유로 배운 내용이에요. 아래 그림은 설명용이고 실행 결과는 아니에요.")
 
 # =====================================================================================================================
 # Part 2: big picture
 # =====================================================================================================================
-P2 = "2. 큰 그림"
-o = [sec("big")] + head(P2, "요청이 들어와 응답이 나가기까지")
+P2 = "2. 요청이 처리되는 과정"
+o = [sec("big")] + head(P2, "상품 목록을 요청했을 때 데이터가 오가는 순서")
 yb, hb = 230, 260
 ya, yr = yb + 80, yb + 180   # the request arrows and the answer arrows, one height each
 o.append(nbox(96, yb, 220, hb, "curl", CLI, "클라이언트", None, fs=36))
@@ -137,7 +137,7 @@ o.append(f'<div{STAGGER(6, 100)} style="position:absolute;left:96px;top:600px;wi
          + "".join(f'<div style="height:112px;display:flex;flex-direction:row;align-items:center;border-top:2px solid {LINE}">'
                    + p(f"width:540px;font-family:{MONO};font-size:32px;font-weight:700;color:{c}", e(a)) + p(f"width:900px;font-size:34px;color:{INK}", e(b))
                    + p(f"flex:1;text-align:right;font-size:28px;color:{GRAY}", e(n)) + '</div>' for a, b, n, c in LK) + '</div>')
-W("big", o, "오늘 만들 서버의 전체 구조예요. curl로 GET /products를 보내면 FastAPI가 받아요. 여기까지는 7강과 같아요. FastAPI의 경로 함수는 psycopg로 my-pg 컨테이너의 shop_demo에 SELECT를 보내고, PostgreSQL은 상품 네 행을 보내요. psycopg가 각 행을 파이썬 딕셔너리로 바꾸면 FastAPI가 7강처럼 JSON 배열로 응답해요. 아래 표는 구간마다 쓰는 형식이에요. curl과 FastAPI는 2강의 HTTP로, psycopg와 PostgreSQL은 SQL로 주고받아요. 이 덱에서 psycopg 연결은 회청색, 데이터베이스와 SQL은 갈색으로 표시했어요.")
+W("big", o, "오늘 만들 서버의 전체 구조예요. curl로 GET /products를 보내면 FastAPI가 받아요. 여기까지는 7강과 같아요. FastAPI의 경로 함수는 psycopg로 my-pg 컨테이너의 shop_demo에 SELECT를 보내고, PostgreSQL은 상품 네 행으로 응답해요. psycopg가 각 행을 파이썬 딕셔너리로 바꾸면 FastAPI가 7강처럼 JSON 배열로 응답해요. 아래 표는 구간마다 쓰는 형식이에요. curl과 FastAPI는 2강의 HTTP로, psycopg와 PostgreSQL은 SQL로 주고받아요. 슬라이드에서 psycopg 연결은 회청색, 데이터베이스와 SQL은 갈색으로 표시했어요.")
 
 # one connection per request
 o = [sec("borrow")] + head(P2, "요청마다 연결을 새로 열고, 응답한 뒤 닫아요")
@@ -157,7 +157,7 @@ o.append(arrow(96, 790, 1740, 790, GRAY, 4, 4, 16, wipe=True))
 o.append(p(f"position:absolute;left:1760px;top:770px;font-size:28px;font-weight:700;color:{GRAY}", "시간", fade(4)))
 o.append(caption(860, "연결은 요청을 처리하는 동안만 열려 있어요. 다음 요청은 새 연결을 써요", 5, size=32))
 o.append(why("요청마다 따로 열면 한 요청에서 난 오류가 다른 요청의 연결에 남지 않아요.", 6))
-W("borrow", o, "서버는 연결 하나를 계속 열어 두지 않아요. 요청이 들어올 때마다 데이터베이스 연결을 열어 SQL을 보내고, 응답을 보낸 뒤 commit하고 닫아요. 다음 요청은 새 연결을 써요. 연결을 나눠 두면 한 요청에서 난 오류가 다음 요청의 연결에 남지 않아요. 대신 요청마다 연결을 새로 여는 시간이 들어요. 요청이 많은 서비스에서는 연결 몇 개를 미리 열어 두고 번갈아 쓰는 연결 풀을 쓰는데, 오늘은 다루지 않아요. 이 장은 설명용 그림이에요.")
+W("borrow", o, "서버는 연결 하나를 계속 열어 두지 않아요. 요청이 들어올 때마다 데이터베이스 연결을 열어 SQL을 보내고, 응답을 보낸 뒤 commit하고 닫아요. 다음 요청은 새 연결을 써요. 요청마다 연결을 따로 쓰면 한 요청에서 난 오류가 다음 요청의 연결에 남지 않지만, 연결을 새로 여는 시간이 매번 들어요. 요청이 많은 서비스에서는 연결 몇 개를 미리 열어 두고 번갈아 쓰는 연결 풀을 쓰는데, 오늘은 다루지 않아요. 이 장은 설명용 그림이에요.")
 
 # =====================================================================================================================
 # Part 3: preparing the database
@@ -189,7 +189,7 @@ o.append(tag(t2.xs(i_n, t2.lines[i_n][1]) + 30, t2.y(i_n), "첫 실행에만 나
 i_i = t2.find("INSERT 0 4")
 o.append(t2.box(5, i_i, "INSERT 0 4", SRV))
 o.append(tag(t2.xs(i_i, "INSERT 0 4") + 30, t2.y(i_i), "상품 4개 저장", lt(SRV), 5, 22))
-W("prep", o, "데이터베이스부터 준비해요. Docker와 데이터베이스 7강에서 만든 my-pg 컨테이너가 있으면 docker start my-pg로 켜요. 없으면 그때와 같은 docker run으로 만들고, 새 컨테이너에는 shop_demo가 없으니 CREATE DATABASE도 한 번 실행해요. 데이터베이스가 준비되기 전에는 psql이 접속하지 못했다는 오류가 나요. docker logs my-pg에 ready to accept connections가 두 번 나온 뒤에 실행하면 돼요. 비밀번호 cafe1234와 포트 5432는 DSN을 적을 때 다시 써요. 다음으로 테이블을 만드는 shop.sql을 curl -O로 받아 psql로 실행해요. 파일을 docker exec -i와 꺾쇠로 넘기는 방법은 Docker와 데이터베이스 7강에서 배웠어요. 처음 실행하면 지울 테이블이 없다는 NOTICE가 두 번 나오고, 테이블 두 개와 상품 네 개가 만들어져요. NOTICE와 DROP TABLE은 순서가 섞여 나오기도 해요. 다시 실행하면 NOTICE 없이 테이블을 지우고 새로 만들어서, 데이터를 처음 상태로 되돌릴 때 써요. 맨 위 창에는 실행할 명령만 적고 출력은 뺐어요. 내려받는 화면은 같은 파일을 연습용 서버에 올려 받은 결과예요.")
+W("prep", o, "데이터베이스부터 준비해요. Docker와 데이터베이스 7강에서 만든 my-pg 컨테이너가 있으면 docker start my-pg로 켜요. 없으면 그때와 같은 docker run으로 만들고, 새 컨테이너에는 shop_demo가 없으니 CREATE DATABASE도 한 번 실행해요. 데이터베이스가 준비되기 전에는 psql이 접속하지 못했다는 오류가 나요. docker logs my-pg에 ready to accept connections가 두 번 나온 뒤에 실행하면 돼요. 비밀번호 cafe1234와 포트 5432는 DSN을 적을 때 다시 써요. 다음으로 테이블을 만드는 shop.sql을 curl -O로 받아 psql로 실행해요. docker exec -i와 꺾쇠로 파일을 넘기는 방법은 Docker와 데이터베이스 7강에서 배웠어요. 처음 실행하면 지울 테이블이 없다는 NOTICE가 두 번 나오고, 테이블 두 개와 상품 네 개가 만들어져요. NOTICE와 DROP TABLE은 순서가 섞여 나오기도 해요. 같은 명령을 다시 실행하면 NOTICE 없이 테이블을 지우고 새로 만드니, 데이터를 처음 상태로 되돌릴 때만 실행하세요. 맨 위 창에는 실행할 명령만 적고 출력은 뺐어요. 내려받는 화면은 같은 파일을 연습용 서버에 올려 받은 결과예요.")
 
 # the two tables
 o = [sec("tables")] + head(P3, "products와 orders 테이블의 열과 외래 키")
@@ -220,7 +220,7 @@ o.append(f'<svg{fade(3)} viewBox="0 0 1920 1080" style="position:absolute;left:0
 o.append(tag(1580, 702, "products에 있는 id만 저장돼요", RED, 3, 24, lead=False, w=244))
 o.append(tag(1580, 293, "id는 DB가 1부터 차례로 붙여요", DB, 1, 24, lead=False, w=244))
 o.append(why("SQL 이름은 sold_out처럼 밑줄로 써요. 따옴표가 없으면 PostgreSQL이 이름을 소문자로 바꿔요.", 4))
-W("tables", o, "shop.sql로 만드는 테이블 두 개예요. products의 id는 SQL 2강에서 배운 GENERATED ALWAYS AS IDENTITY라서 데이터베이스가 1부터 차례로 번호를 붙여요. 7강에서는 next_product_id 함수로 하던 일이에요. 품절 열의 이름은 soldOut이 아닌 sold_out이에요. PostgreSQL은 따옴표 없이 쓴 이름을 소문자로 바꾸기 때문에 soldOut이라고 적어도 soldout이 돼요. 그래서 SQL에서는 밑줄을 쓰고, JSON 이름으로 바꾸는 방법은 5파트에서 봐요. orders의 product_id에는 REFERENCES products (id), 곧 외래 키가 있어요. products에 없는 번호로는 주문을 저장할 수 없고, 주문이 있는 상품은 지울 수 없어요. 이 규칙 때문에 나는 오류를 6파트에서 처리해요. qty의 CHECK는 7강의 Field(ge=1, le=10)과 같은 범위예요.")
+W("tables", o, "shop.sql로 만드는 테이블 두 개예요. products의 id는 SQL 2강에서 배운 GENERATED ALWAYS AS IDENTITY라서 데이터베이스가 1부터 차례로 번호를 붙여요. 7강에서는 next_product_id 함수로 하던 일이에요. 품절 열의 이름은 soldOut이 아닌 sold_out이에요. PostgreSQL은 따옴표 없이 쓴 이름을 소문자로 바꾸기 때문에 soldOut이라고 적어도 soldout이 돼요. 그래서 SQL에서는 밑줄을 쓰고, JSON 이름으로 바꾸는 방법은 5파트에서 봐요. orders의 product_id에는 REFERENCES products (id)로 외래 키를 지정했어요. 그래서 products에 없는 번호로는 주문을 저장할 수 없고, 주문이 있는 상품은 지울 수 없어요. 상품을 지우려다 나는 오류는 6파트에서 처리해요. qty의 CHECK는 7강의 Field(ge=1, le=10)과 같은 범위예요.")
 
 # rows: the list became rows
 o = [sec("rows")] + head(P3, "7강 리스트의 상품 네 개가 테이블에 들어갔어요")
@@ -239,7 +239,7 @@ o.append(ed.boxw(2, 2, '"soldOut"', OR))
 o.append(tp.box(3, i_l, "t", OR, pad=6))
 o.append(ed.boxw(3, 2, "True", OR))
 o.append(caption(ed.top + ed.h + 30, "psql은 참과 거짓을 t와 f로 표시해요. psycopg로 받으면 True와 False예요", 4, size=28))
-W("rows", o, "위는 psql로 SELECT * FROM products를 실행한 결과이고, 아래는 7강 main.py의 products 리스트예요. 볼펜은 위에서 2번 행, 아래에서 두 번째 딕셔너리예요. 열 이름은 sold_out과 soldOut으로 달라요. 참과 거짓은 psql에서 t와 f로 나오지만, 파이썬에서 psycopg로 받으면 True와 False가 돼요.")
+W("rows", o, "위는 psql로 SELECT * FROM products를 실행한 결과이고, 아래는 7강 main.py의 products 리스트예요. 위 테이블의 2번 행과 아래의 두 번째 딕셔너리가 같은 볼펜이에요. 품절 여부의 이름은 테이블에서 sold_out, 리스트에서 soldOut으로 달라요. 참과 거짓은 psql에서 t와 f로 나오지만, 파이썬에서 psycopg로 받으면 True와 False가 돼요.")
 
 # uv add psycopg
 o = [sec("uv_add")] + head(P3, "uv add로 shop-api에 psycopg 설치하기")
@@ -302,7 +302,7 @@ o.append(lspot_off(4))
 o.append(ed.tint(4, 0, 3, SRV, 0.22))
 o.append(tag(ed.end(1) + 30, ed.cy(1), "import에 추가: psycopg, Depends, dict_row", lt(SRV), 4, 24))
 o.append(why("return을 쓰면 함수와 함께 with 블록도 끝나 연결이 닫혀요. yield는 연결을 연 채로 넘겨요.", 5))
-W("get_conn", o, "main.py 맨 위에 import와 DSN, get_conn 함수를 추가해요. 함수 안은 SQL 9강에서 쓴 with psycopg.connect 블록이에요. row_factory=dict_row를 지정하면 각 행을 딕셔너리로 받아서, 7강 리스트에 있던 딕셔너리와 모양이 같아요. yield는 오늘 처음 나와요. return을 쓰면 함수가 끝나면서 with 블록도 끝나 연결이 닫혀요. yield는 값을 넘긴 뒤 그 자리에서 멈춰 있어서 연결이 열린 채로 남아요. 경로 함수가 끝나면 FastAPI가 yield 다음부터 이어서 실행하고, with 블록이 끝나면서 commit하고 연결을 닫아요. yield가 든 함수가 동작하는 원리는 오늘 다루지 않아요. PRODUCT_COLS와 ORDER_COLS는 5파트에서 설명해요.")
+W("get_conn", o, "main.py 맨 위에 import와 DSN, get_conn 함수를 추가해요. 함수 안은 SQL 9강에서 쓴 with psycopg.connect 블록이에요. row_factory=dict_row를 지정하면 각 행을 딕셔너리로 받아서, 7강 리스트에 있던 딕셔너리와 모양이 같아요. yield는 오늘 처음 나와요. return을 쓰면 함수가 끝나면서 with 블록도 끝나 연결이 닫히지만, yield는 값을 넘긴 뒤 그 자리에서 멈춰 있어서 연결이 열린 채로 남아요. 경로 함수가 끝나면 FastAPI가 yield 다음부터 이어서 실행하고, with 블록이 끝나면서 commit하고 연결을 닫아요. yield가 든 함수의 동작 원리는 오늘 다루지 않아요. PRODUCT_COLS와 ORDER_COLS는 5파트에서 설명해요.")
 
 # Depends
 o = [sec("depends")] + head(P4, "conn=Depends(get_conn)이 실행되는 순서")
@@ -324,7 +324,7 @@ o.append(er.boxw(3, 1, "read_products", SRV, 4))
 o.append(eg.lsp(5, 2, 1, CONN))
 o.append(lspot_off(6))
 o.append(why("Depends를 쓰면 경로 함수마다 연결을 열고 닫는 코드를 적지 않아도 돼요.", 7))
-W("depends", o, "경로 함수의 매개변수에 conn=Depends(get_conn)을 적으면, FastAPI가 요청마다 get_conn을 실행하고 그 연결을 conn에 넣어 줘요. 요청이 들어오면 get_conn을 yield까지 실행해 연결을 열고, 그 연결로 read_products를 호출해요. read_products가 값을 반환하면 먼저 응답을 보내고, 그다음 get_conn의 나머지를 실행해 commit하고 연결을 닫아요. 우리 코드에서 get_conn()을 직접 호출하는 곳은 없어요. Depends는 의존한다는 뜻으로, 이 함수를 실행하려면 연결이 필요하다고 FastAPI에 알리는 표시예요. FastAPI 문서에는 Annotated로 감싼 표기도 나와요. 뜻은 같고, 오늘은 화면에 있는 표기만 써요.")
+W("depends", o, "경로 함수의 매개변수에 conn=Depends(get_conn)을 적으면, FastAPI가 요청마다 get_conn을 실행하고 그 연결을 conn에 넣어요. 요청이 들어오면 get_conn을 yield까지 실행해 연결을 열고, 그 연결로 read_products를 호출해요. read_products가 값을 반환하면 먼저 응답을 보내고, 그다음 get_conn의 나머지를 실행해 commit하고 연결을 닫아요. 우리 코드에서 get_conn()을 직접 호출하는 곳은 없어요. depend는 의존한다는 뜻이고, Depends는 이 함수를 실행하려면 연결이 필요하다고 FastAPI에 알리는 표시예요. FastAPI 문서에는 Annotated로 감싼 표기도 나와요. 뜻은 같고, 오늘은 화면에 있는 표기만 써요.")
 
 # return instead of yield
 o = [sec("ret")] + head(P4, "yield를 return으로 바꾸면 연결이 먼저 닫혀요")
@@ -340,10 +340,10 @@ tc = T(96, e1.top + e1.h + 30, 840, no_headers([("cmd", cc)] + kinds(co)), 24, "
 o.append(tc.html())
 o.append(tc.box(2, 1, "500 Internal Server Error", RED))
 cut = len(cs) - 6
-lines = cs[:1] + [f"(중간 {cut}줄은 줄였어요)"] + cs[-5:]
+lines = cs[:1] + [f"(중간 {cut}줄은 생략했어요)"] + cs[-5:]
 ts = S_(96, tc.top + tc.h + 24, 1728, lines, 20, attrs=fade(3))
 o.append(ts.html())
 i_e = len(ts.lines) - 1
 o.append(ts.box(4, i_e, "psycopg.OperationalError: the connection is closed", RED))
-o.append(tag(984, tc.top + 60, "return에서 with 블록이 끝나 연결이 닫혀요.<br>read_products는 닫힌 연결로 SQL을 보내게 돼요", RED, 4, 26, lead=False, w=840))
-W("ret", o, "yield를 return으로 바꾸고 같은 요청을 보냈어요. 서버는 켜지지만 응답은 500이고, 서버 터미널 맨 아래에 psycopg.OperationalError: the connection is closed가 나와요. return으로 함수가 끝날 때 with 블록도 끝나서 연결이 닫혀요. FastAPI가 닫힌 연결을 conn에 넣기 때문에 read_products에서 SQL을 보낼 때 오류가 나요. SQL 9강에서 with 블록 밖에서 연결을 썼을 때와 같은 오류예요. 서버 기록 가운데 " + str(cut) + "줄은 FastAPI 내부 코드라서 줄였고, 응답 헤더 네 줄도 줄였어요.")
+o.append(tag(984, tc.top + 60, "return에서 with 블록이 끝나 연결이 닫혀요.<br>read_products가 닫힌 연결로 SQL을 보내서 오류가 나요", RED, 4, 26, lead=False, w=840))
+W("ret", o, "yield를 return으로 바꾸고 같은 요청을 보냈어요. 서버는 켜지지만 응답은 500이고, 서버 터미널 맨 아래에 psycopg.OperationalError: the connection is closed가 나와요. return으로 함수가 끝날 때 with 블록도 끝나서 연결이 닫혀요. FastAPI가 닫힌 연결을 conn에 넣기 때문에 read_products에서 SQL을 보낼 때 오류가 나요. SQL 9강에서 with 블록 밖에서 연결을 썼을 때와 같은 오류예요. 서버 기록 가운데 " + str(cut) + "줄은 FastAPI 내부 코드라서 생략했어요.")

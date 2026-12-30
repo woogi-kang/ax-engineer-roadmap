@@ -51,7 +51,7 @@ SHOTS = None
 CURLN = (f" 출력은 shop-api를 uv 0.14.0, Python {V['python']}, FastAPI {V['fastapi']}, Pydantic {V['pydantic']}, Uvicorn {V['uvicorn']}"
          f"(fastapi-cli {V['fastapi-cli']})의 uv run fastapi dev로 실행하고 curl 8.5.0으로 요청을 보낸 결과예요. 경로는 /Users/haneul/shop-api로 맞췄어요.")
 NODEN = (f" 출력은 ~/web 폴더에서 Node {V['node']}로 node main.js를 실행한 결과이고,"
-         f" 코드는 저장할 때 Prettier {V['prettier']}가 정리했어요.")
+         f" 코드는 저장할 때 Prettier {V['prettier']}로 정리했어요.")
 
 exec(open(os.path.join(HERE, "base.py")).read())
 

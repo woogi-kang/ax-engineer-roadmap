@@ -13,5 +13,5 @@
 <p data-build-in="fade order 2" style="position:absolute;left:840px;top:774px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:30px;font-weight:700;line-height:1.45;color:#8C5A2B">4개. COMMIT하지 않은 지우개는 안 보여요</p>
 <p data-build-in="rise order 3" style="position:absolute;left:840px;top:480px;width:984px;height:76px;box-sizing:border-box;border-radius:14px;background:#1F8A4C;color:#FFFFFF;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;line-height:76px;text-align:center">conn.rollback() → 지우개가 사라져요</p>
 <p data-build-in="rise order 4" style="position:absolute;left:96px;top:880px;width:1728px;font-size:34px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">등록하고, 목록으로 확인하고, 되돌리는 과정을 테스트 하나에 적어요</p>
-<aside>COMMIT하지 않은 데이터는 저장한 연결에서만 보여요. SQL 8강에서 터미널 두 개로 확인한 내용이에요. 테스트는 POST와 GET을 같은 연결로 처리해서, 방금 등록한 지우개까지 다섯 개를 받아요. 앞 장의 assert에 5를 적은 이유예요. 같은 순간에 psql로 shop_test를 조회하면 네 개만 나와요. rollback을 실행하면 지우개가 사라지고, 다음 테스트는 다시 상품 네 개에서 시작해요. 앞 장에서 세 번 실행한 뒤 psql로 세어 봐도 네 개였어요. 이 장은 설명용 그림이에요.</aside>
+<aside>COMMIT하지 않은 데이터는 저장한 연결에서만 보여요. SQL 8강에서 터미널 두 개로 확인한 내용이에요. 테스트는 POST와 GET을 같은 연결로 처리해서, 방금 등록한 지우개까지 다섯 개를 받아요. 앞 장의 assert에 5를 적은 이유예요. 같은 순간에 psql로 shop_test를 조회하면 네 개만 나와요. rollback을 실행하면 지우개가 사라지고, 다음 테스트는 다시 상품 네 개에서 시작해요. 앞 장에서 세 번 실행한 뒤 psql로 세어 봐도 네 개였어요.</aside>
 </section>

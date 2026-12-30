@@ -119,7 +119,7 @@ W("reload", o, "출고 화면을 하나 열어 둔 채 products.py를 저장했�
 
 a_ = line_no(KIT, "@router.get(") + 1
 rt_ = runs("restart ten")
-o = [sec("ten")] + head(P4, "10초마다 응답을 끝내고, 화면이 다시 연결해요")
+o = [sec("ten")] + head(P4, "10초마다 응답을 끝내고 다시 연결하기")
 c0 = PYED(96, 190, 1020, None, 1, 1, 27, lines=[l for l in KF[line_no(KF, "    while True:") - 1:line_no(KF, "    while True:") + 2]])
 c0.start = line_no(KF, "    while True:")
 k_ = next(k for k, l in enumerate(KIT) if "range(SECONDS)" in l)
@@ -140,7 +140,7 @@ for k in range(3):
 o.append(p(f"position:absolute;left:{L.x(9.6):.0f}px;top:{yy + 186}px;font-size:26px;font-weight:700;color:{PUR}", "↑ 1초 쉬고 " + m("Last-Event-ID", PUR) + "와 함께 다시 요청해요", fade(2)))
 o.append(big(96, yy + 256, 420, f"{sorted(rt_)[1]:.0f}", "초", "저장한 뒤 서버가 다시 시작될 때까지", SRV, 3, size=74))
 o.append(note_box(560, yy + 262, 1264, b("연결할 때마다 토큰도 다시 확인해요") + "<br>만료된 토큰은 다음에 연결할 때 401을 받아요. 끊긴 1초 동안의 주문은 이어서 받아요", PUR, 3, 29))
-W("ten", o, f"응답을 10초마다 끝내면 앞 장의 문제가 함께 해결돼요. while True를 for _ in range(SECONDS)로 바꾸고, 파일 위쪽에 SECONDS = 10을 적어요. 화면을 연 채 저장했을 때 세 번 재 보니 {', '.join(str(x) for x in rt_)}초 뒤에 새 서버가 시작됐어요. 열린 연결이 끝나기를 기다린 시간이라 길어도 10초쯤이에요. 화면은 응답이 끝나면 1초 쉬고 마지막 번호와 함께 다시 요청하니, 사용자는 끊긴 것을 알아채기 어려워요. 연결할 때마다 get_admin이 다시 실행돼서 만료된 토큰은 거절해요. 11초에 한 번 요청하니 1초마다 요청할 때의 11분의 1이에요. SECONDS를 늘리면 요청은 더 줄지만 서버를 종료할 때 더 오래 기다려요. 막대의 간격은 코드에 적은 시간으로 그렸어요.")
+W("ten", o, f"응답을 10초마다 끝내면 앞 장의 문제가 함께 해결돼요. while True를 for _ in range(SECONDS)로 바꾸고, 파일 위쪽에 SECONDS = 10을 적어요. 화면을 연 채 저장했을 때 세 번 재 보니 {', '.join(str(x) for x in rt_)}초 뒤에 새 서버가 시작됐어요. 열린 연결이 끝나기를 기다린 시간이라 길어도 10초쯤이에요. 화면은 응답이 끝나면 1초 쉬고 마지막 번호와 함께 다시 요청하니, 출고 담당자는 끊긴 것을 거의 알아채지 못해요. 연결할 때마다 get_admin이 다시 실행돼서 만료된 토큰은 거절해요. 11초에 한 번 요청하니 1초마다 요청할 때의 11분의 1이에요. SECONDS를 늘리면 요청은 더 줄지만 서버를 종료할 때 더 오래 기다려요. 막대의 간격은 코드에 적은 시간으로 그렸어요.")
 
 KB = F["k/blocking"]
 a_ = line_no(KB, "@router.get(") + 4
@@ -205,7 +205,7 @@ def talk_rows(raw):
 TC["cmd2"] = "#FFFFFF"
 EC = F["echo.py"]
 ec = SC["echo"][0]
-o = [sec("echo")] + head(P5, "가장 작은 WebSocket은 수락하고, 받고, 보내요")
+o = [sec("echo")] + head(P5, "연결을 수락하고, 메시지를 받아서 다시 보내는 예제")
 ed = PYED(96, 190, 960, EC, 1, len(EC), 26, fname="echo.py")
 o.append(ed.html())
 o.append(ed.lsp(1, ed.find("socket.accept"), 1, SRV))
@@ -218,7 +218,7 @@ for k, (t_, d, c) in enumerate(((m("accept()", SRV), "연결을 수락해요. �
     o.append(note_box(1100, t1.top + t1.h + 20 + k * 103, 724, t_ + "<br>" + d, c, k + 1, 27))
 o.append(t1.html())
 o.append(why("대화가 언제 끝날지 몰라서 while True로 계속 받고, 상대가 나가면 except로 끝내요.", 5))
-W("echo", o, "연결을 수락하고, 메시지를 받고, 보내는 세 줄이 WebSocket의 기본이에요. app.get 대신 app.websocket을 쓰고 함수는 WebSocket 객체를 받아요. 이 예제는 받은 메시지 뒤에 잘 들었어요를 붙여서 다시 보내요. 오른쪽 터미널의 websockets는 메시지를 직접 입력해 보는 명령이고, fastapi[standard]를 설치할 때 함께 설치됐어요. 오른쪽을 향한 꺾쇠가 보낸 메시지, 왼쪽을 향한 꺾쇠가 받은 메시지예요. Ctrl+C를 누르면 끝나요. 상대가 나가면 receive_text가 WebSocketDisconnect 오류를 내요. 잡지 않으면 누가 나갈 때마다 서버 터미널에 긴 오류가 나와요. 한 연결의 메시지를 await로 기다리는 동안 서버는 다른 연결의 메시지를 처리해요.")
+W("echo", o, "연결을 수락하고, 메시지를 받고, 보내는 세 줄이 WebSocket의 기본이에요. app.get 대신 app.websocket을 쓰고 함수는 WebSocket 객체를 받아요. 이 예제는 받은 메시지 뒤에 ‘잘 들었어요’를 붙여서 다시 보내요. 오른쪽 터미널의 websockets는 메시지를 직접 입력해 보는 명령이고, fastapi[standard]를 설치할 때 함께 설치됐어요. 오른쪽을 향한 꺾쇠가 보낸 메시지, 왼쪽을 향한 꺾쇠가 받은 메시지예요. Ctrl+C를 누르면 끝나요. 상대가 나가면 receive_text가 WebSocketDisconnect 오류를 내요. 잡지 않으면 누가 나갈 때마다 서버 터미널에 긴 오류가 나와요. 한 연결의 메시지를 await로 기다리는 동안 서버는 다른 연결의 메시지를 처리해요.")
 
 a_ = line_no(CHAT, '@router.websocket("/{customer_id}")') + 1
 o = [sec("talk1")] + head(P5, "첫 메시지로 토큰을 받고, 다른 고객의 방이면 닫아요")
@@ -329,8 +329,8 @@ sv = [l for l in ei["server"] if "HTTPException" in l or "401" in l]
 o.append(note_box(1250, 200, 574, b("200으로 응답한 이유") + "<br>yield가 있는 함수는 응답을 시작한 뒤에 실행돼요. 상태 코드 200을 이미 보냈어요", RED, 2, 28))
 o.append(note_box(1250, 420, 574, b("화면에 보이는 것") + "<br>화면은 성공으로 알고 기다려요. 오류는 서버 터미널에만 나와요", RED, 2, 28))
 o.append(note_box(1250, 610, 574, b("의존성은 먼저 실행돼요") + "<br>get_admin은 응답을 시작하기 전에 확인해서 401과 403을 보내요", SRV, 3, 28))
-o.append(fix(max(t2.top + t2.h + 24, 880), "로그인, 권한, 번호가 있는지는 " + m("Depends", SRV) + "에서 확인해요", 4))
-W("e_200", o, "yield가 있는 함수 안에서 HTTPException을 내면 클라이언트는 401 대신 200을 받아요. 이 함수는 응답을 시작한 뒤에 첫 줄부터 실행되는데, 상태 코드 200은 이미 보냈으니 바꿀 수 없어요. 본문은 비어 있고, 아래의 curl 메시지는 응답이 정상으로 끝나지 않고 끊겼다는 뜻이에요. 화면은 연결에 성공한 줄 알고 계속 다시 연결하고, 오류는 서버 터미널에만 길게 나와요. 의존성은 응답을 시작하기 전에 실행되니 401, 403, 404를 제대로 보내요. 토큰, 권한, 번호가 있는지는 Depends로 연결한 함수에서 확인해요. 우리 코드에서는 dependencies=[Depends(get_admin)]이 그 역할을 해요.")
+o.append(fix(max(t2.top + t2.h + 24, 880), "로그인과 권한, 요청한 번호가 있는지는 " + m("Depends", SRV) + "에서 확인해요", 4))
+W("e_200", o, "yield가 있는 함수 안에서 HTTPException을 내면 클라이언트는 401 대신 200을 받아요. 이 함수는 응답을 시작한 뒤에 첫 줄부터 실행되는데, 상태 코드 200은 이미 보냈으니 바꿀 수 없어요. 본문은 비어 있고, 아래의 curl 메시지는 응답이 정상으로 끝나지 않고 끊겼다는 뜻이에요. 화면은 연결에 성공한 줄 알고 계속 다시 연결하고, 오류는 서버 터미널에만 길게 나와요. 의존성은 응답을 시작하기 전에 실행되니 401, 403, 404를 제대로 보내요. 토큰과 권한, 요청한 번호가 있는지는 Depends로 연결한 함수에서 확인해요. 우리 코드에서는 dependencies=[Depends(get_admin)]이 그 역할을 해요.")
 
 ep = SC["e_path"][0]
 o = [sec("e_path")] + head(P6, "없는 WebSocket 주소에는 404 대신 403이 와요")
@@ -366,7 +366,7 @@ W("e_plain", o, "response_class를 빠뜨려도 오류는 나지 않아요. Fast
 # Part 7: real situations
 # =====================================================================================================================
 P7 = "7. 실제 상황"
-o = [sec("choose")] + head(P7, "단순한 방법부터 차례로 확인해요")
+o = [sec("choose")] + head(P7, "보통 요청, SSE, WebSocket을 고르는 순서")
 QS = [("1", "몇 분 늦게 떠도 괜찮나요?", "보통 요청", "상품 목록, 어제 매출. 필요하면 1분마다 다시 요청하기", RC),
       ("2", "서버만 보내면 되나요?", "SSE", "출고 화면의 새 주문, 배송 위치, 조금씩 나오는 AI 답변", SSE),
       ("3", "양쪽이 자주 보내나요?", "WebSocket", "문의 대화방, 여러 사람이 함께 고치는 문서, 게임", WS)]
@@ -459,7 +459,7 @@ W("trouble", o, "오늘 나온 문제를 한 표에 모았어요. 화면이 비�
 o = [sec("recap")] + head(PW_, "받기만 하면 SSE, 서로 보내면 WebSocket을 써요")
 RCP = [("새 주문 표시하기", "SSE", "EventSourceResponse + yield", "1~2초 안에 화면에 떠요"), ("끊긴 뒤 이어서 받기", "SSE", "id, Last-Event-ID", "마지막 번호 뒤의 주문부터 와요"),
        ("주문 완료하기", "보통 요청", "PATCH + Literal", "정해 둔 상태만 받아요"), ("문의 대화방", "WebSocket", "accept, 토큰 확인, 1008", "자기 방에서만 대화해요")]
-o.append(table(96, 196, 1728, [("하는 일", 380), ("방법", 260), ("쓰는 것", 560), ("결과", 528)], [[e(c) for c in r] for r in RCP], 29, 84, attrs=STAGGER(1, 100), colors={(0, 1): SSE, (1, 1): SSE, (2, 1): OR, (3, 1): WS}, mono_cols=(2,)))
+o.append(table(96, 196, 1728, [("하는 일", 380), ("방법", 260), ("사용하는 도구", 560), ("결과", 528)], [[e(c) for c in r] for r in RCP], 29, 84, attrs=STAGGER(1, 100), colors={(0, 1): SSE, (1, 1): SSE, (2, 1): OR, (3, 1): WS}, mono_cols=(2,)))
 o.append(note_box(96, 640, 1728, "오래 유지하는 연결에서는 " + b("DB 연결을 빨리 닫고", RED) + ", " + b("await로 기다리고", OR) + ", " + b("10초마다 다시 연결해요", SRV) + ".", RC, 2, 34))
 o.append(f'<div{rise(3)} style="position:absolute;left:96px;top:750px;width:1728px;height:190px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:28px;padding:0 36px">'
          + p(f"font-size:28px;font-weight:700;color:{RC};white-space:nowrap", "해 보기")

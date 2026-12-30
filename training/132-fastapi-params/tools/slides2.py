@@ -40,7 +40,7 @@ o.append(label(96 + 420, en.top + en.h + 40, "maxPrice = None → 4개", QRYC, 1
 o.append(label(984 + 420, en.top + en.h + 40, "maxPrice = 5000 → 3개", QRYC, 2, 26))
 o.append(en.boxw(3, 2, "is None", QRYC))
 o.append(why("is None으로 비교하면 쿼리를 생략했을 때와 0을 보냈을 때를 구분해요.", 3))
-W("query_none", o, "쿼리 없이 /products를 요청하면 maxPrice에 기본값 None이 들어가요. 그러면 if maxPrice is None이 True라서 3강과 똑같이 상품 네 개를 모두 보내요. ?maxPrice=5000을 붙이면 FastAPI가 문자열 5000을 정수로 바꿔 maxPrice에 넣고, 마지막 줄에서 5,000원 이하인 상품 세 개만 골라요. is None은 값이 None인지 확인하는 문법이에요. if not maxPrice로 적으면 0을 보냈을 때 결과가 틀려요. 파이썬 프로그래밍 6강에서 배운 것처럼 if는 0도 False로 보기 때문이에요. 실제로 if not maxPrice로 바꾸고 ?maxPrice=0을 보냈더니 상품 네 개가 모두 왔고, is None으로 적은 코드에서는 빈 목록이 왔어요. 0원 이하인 상품은 없으니 빈 목록이 맞아요.")
+W("query_none", o, "쿼리 없이 /products를 요청하면 maxPrice에 기본값 None이 들어가요. 그러면 maxPrice is None이 True라서 3강과 똑같이 상품 네 개를 모두 보내요. ?maxPrice=5000을 붙이면 FastAPI가 문자열 5000을 정수로 바꿔 maxPrice에 넣고, 마지막 줄에서 5,000원 이하인 상품 세 개만 골라요. is None은 값이 None인지 확인하는 문법이에요. 파이썬 프로그래밍 6강에서 배운 것처럼 if는 0도 False로 보기 때문에, if not maxPrice로 적으면 0을 보냈을 때 결과가 틀려요. 실제로 바꿔서 ?maxPrice=0을 보냈더니 상품 네 개가 모두 왔어요. 0원 이하인 상품은 없으니 빈 목록이 와야 하고, is None으로 적은 코드에서는 빈 목록이 왔어요.")
 
 o = [sec("query_filter")] + head(P5, "maxPrice 이하인 상품만 새 목록에 담기")
 CODEQ = code_lines("s132")[QN + 3].strip()
@@ -67,7 +67,7 @@ t45 = cterm(96, 660, 1728, "query", 'curl "localhost:8000/products?maxPrice=4500
 o.append(t45.html())
 o.append(t45.under(4, 0, "4500", QRYC))
 o.append(T(t45.end(1) + 30, t45.y(1), "4,500원도 포함돼요. <=는 이하예요", lt(QRYC), 4, 26))
-o.append(why("빈 목록을 만들고 append를 반복하는 코드 없이, 고른 목록을 바로 return해요.", 5))
+o.append(why("빈 목록을 만들고 append로 하나씩 넣는 코드를 한 줄로 줄여, 고른 목록을 바로 return해요.", 5))
 W("query_filter", o, "마지막 줄은 파이썬 프로그래밍 12강에서 배운 리스트 컴프리헨션이에요. products에서 상품을 하나씩 꺼내 가격이 maxPrice 이하인 것만 새 리스트에 넣어요. maxPrice가 5000이면 4,500원 스프링노트, 5,000원 볼펜, 4,800원 가위가 들어가고 5,500원 필통은 빠져요. 볼펜은 품절이지만 가격만 비교하기 때문에 결과에 들어가요. 4500을 보내면 스프링노트 하나만 와요. <=는 작거나 같다는 뜻이라 4,500원도 조건에 맞아요. 카드는 비교 과정을 그린 그림이고 아래 터미널은 실제 응답이에요.")
 
 o = [sec("query_req")] + head(P5, "기본값이 없는 쿼리를 빠뜨리면 422가 와요")
@@ -87,7 +87,7 @@ cols = [("적는 방법", 290), ("쿼리를 생략하면", 294)]
 RQ = [[C("maxPrice: int", INK), "422 missing"], [C("= None", HINT) + " 추가", "None이 들어가요"], [C("= 5000", HINT) + " 추가", "5000이 들어가요"]]
 o.append(table(1240, 196, 584, cols, RQ, 24, 92, attrs=STAGGER(4, 120), colors={(0, 1): RED}))
 o.append(note(1240, 196 + 80 + 3 * 92 + 30, 584, "기본값이 있으면 생략할 수 있고, 없으면 꼭 보내야 해요. 파이썬 프로그래밍 9강의 기본값과 규칙이 같아요.", INK, 26, fade(5)))
-W("query_req", o, "maxPrice에서 기본값 = None을 지우고 저장한 다음 쿼리 없이 /products를 요청했어요. 422가 오고 type은 missing, loc은 query의 maxPrice예요. 꼭 있어야 할 maxPrice가 쿼리에서 빠졌다는 뜻이고, 보낸 값이 없어서 input은 null이에요. ?maxPrice=5000을 붙이면 상품 세 개가 와요. 기본값이 있으면 생략할 수 있고 없으면 꼭 넣어야 한다는 규칙은 파이썬 함수와 같아요. 다만 파이썬 함수에서 값을 빠뜨리면 TypeError가 나고, FastAPI에서는 요청을 보낸 쪽에 422로 알려 줘요. 표의 = 5000은 실행하지 않고 같은 규칙에 따라 적은 예예요. 확인을 마치면 = None을 다시 붙이세요.")
+W("query_req", o, "maxPrice에서 기본값 = None을 지우고 저장한 다음 쿼리 없이 /products를 요청했어요. 422가 오고 type은 missing, loc은 query의 maxPrice예요. 꼭 있어야 할 maxPrice가 쿼리에서 빠졌다는 뜻이고, 보낸 값이 없어서 input은 null이에요. ?maxPrice=5000을 붙이면 상품 세 개가 와요. 기본값이 있으면 생략할 수 있고 없으면 꼭 넣어야 한다는 규칙은 파이썬 함수와 같아요. 다만 값을 빠뜨렸을 때 파이썬 함수에서는 TypeError가 나고, FastAPI에서는 요청을 보낸 쪽에 422가 가요. 표의 = 5000은 실행한 결과가 아니라 같은 규칙에 따라 적은 예예요. 확인을 마치면 = None을 다시 붙이세요.")
 
 o = [sec("query_abc")] + head(P5, "?maxPrice=abc: 2강 서버는 400, 우리 서버는 422")
 r2a = R2["scenes"]["read"][6]
@@ -102,7 +102,7 @@ o.append(tq.box(2, 1, "422 Unprocessable Content", RED))
 il = tq.find('"loc":["query","maxPrice"]')
 o.append(tq.box(3, il, '"loc":["query","maxPrice"]', RED))
 o.append(T(tq.end(il) + 30, tq.y(il), "query: 쿼리에서 꺼낸 값", lt(RED), 3, 24))
-W("query_abc", o, "2강의 연습 서버에 ?maxPrice=abc를 보내면 400 Bad Request와 함께 maxPrice는 숫자로 적어 주세요라는 문장이 왔어요. 연습 서버에는 숫자로 바꾸는 코드와 오류 문장이 직접 적혀 있어요. 우리 서버에는 그런 코드가 없지만 FastAPI가 int | None이라는 타입 힌트를 보고 422로 응답했어요. 4파트에서는 loc의 첫 번째 값이 path였고 이번에는 query예요. 이 값을 보면 경로와 쿼리 가운데 어느 쪽을 고쳐야 하는지 알 수 있어요. 위 터미널은 2강 슬라이드를 만들 때 실행한 결과예요.")
+W("query_abc", o, "2강의 연습 서버에 ?maxPrice=abc를 보냈을 때는 400 Bad Request와 함께 maxPrice는 숫자로 적어 주세요라는 문장이 왔어요. 숫자로 바꾸는 코드와 오류 문장이 연습 서버에 직접 적혀 있기 때문이에요. 우리 서버에는 그런 코드가 없지만 FastAPI가 int | None이라는 타입 힌트를 보고 422로 응답했어요. 4파트에서는 loc의 첫 번째 값이 path였고 이번에는 query예요. 그래서 이번에는 경로가 아닌 쿼리의 값을 고쳐요.")
 
 # =====================================================================================================================
 # Part 6: path or query, and /docs
@@ -176,7 +176,7 @@ ybC = y0 + hA + 14 + hB + 14 + 56 + 44 + 38
 o.append(T(860, ybB + 54, "(query): 쿼리로 받고, 별표가 없어서 비워도 돼요", QRYC, 1, 26))
 o.append(T(860, ybC + 54, "(path): 경로로 받고, * required라서 꼭 입력해요", PATHC, 2, 26))
 o.append(p(f"position:absolute;left:96px;top:970px;width:1728px;font-size:24px;color:{GRAY}", "실제 /openapi.json의 parameters를 Swagger UI 모양으로 다시 그린 그림이에요", fade(3)))
-W("docs", o, "매개변수를 추가한 뒤 3강에서 본 /docs를 새로 고치면 입력란이 생겨요. GET /products에는 maxPrice 입력란이 있고 아래에 (query)라고 적혀 있어요. 별표가 없으니 비워 둬도 돼요. GET /products/{product_id}의 product_id에는 (path)와 빨간 별표, required가 붙어 있어서 꼭 입력해야 해요. 타입 힌트 int는 integer로 표시돼요. Try it out을 누르면 값을 입력해서 요청을 보낼 수 있어요. maxPrice의 integer | (integer | null)은 Swagger UI가 int | None을 표시하는 방식이고, 정수이거나 값이 없다는 뜻이에요. 서버가 보낸 /openapi.json의 내용으로 다시 그린 그림이라 실제 화면과 글꼴, 간격이 조금 달라요.")
+W("docs", o, "매개변수를 추가한 뒤 3강에서 본 /docs를 새로 고치면 입력란이 생겨요. GET /products에는 maxPrice 입력란이 있고 아래에 (query)라고 적혀 있어요. 별표가 없으니 비워 둬도 돼요. GET /products/{product_id}의 product_id에는 (path)와 빨간 별표, required가 붙어 있어서 꼭 입력해야 해요. 타입 힌트 int는 integer로 표시돼요. Try it out을 누르면 값을 입력해서 요청을 보낼 수 있어요. maxPrice의 integer | (integer | null)은 Swagger UI가 int | None을 표시하는 방식이고, 정수이거나 값이 없다는 뜻이에요. 이 장은 서버가 보낸 /openapi.json으로 다시 그린 그림이라 실제 화면과 글꼴, 간격이 조금 달라요.")
 
 # =====================================================================================================================
 # Part 7: errors and traps
@@ -245,7 +245,7 @@ o.append(tz.under(2, 2, '"localhost:8000/products?maxPrice=5000"', GR))
 ts = sterm(96, tz.top + tz.h + 40, 1728, SC["zsh"]["server"], 32, attrs=fade(3))
 o.append(ts.html())
 o.append(T(96, ts.top + ts.h + 40, "서버에는 큰따옴표로 감싼 요청만 도착했어요", GR, 3, 26, lead=False))
-W("e_zsh", o, "2강에서 본 오류가 우리 서버에 요청할 때도 나와요. Mac의 기본 셸인 zsh는 물음표를 파일 이름을 찾는 패턴으로 해석해요. 따옴표 없이 입력하면 맞는 파일이 없어서 no matches found를 출력하고 curl은 실행하지 않아요. 그래서 서버 터미널에는 첫 번째 명령의 기록이 없어요. 주소를 큰따옴표로 감싸면 요청이 서버까지 도착해요. Windows의 Git Bash에서는 따옴표가 없어도 되지만, Mac을 쓰는 팀원도 같은 명령을 쓸 수 있게 감싸서 적어요. 터미널 화면은 zsh 5.9에서 실행한 결과예요.")
+W("e_zsh", o, "2강에서 본 오류가 우리 서버에 요청할 때도 나와요. Mac의 기본 셸인 zsh는 물음표를 파일 이름 패턴으로 해석해요. 따옴표 없이 입력하면 맞는 파일이 없어서 no matches found를 출력하고 curl은 실행하지 않아요. 그래서 서버 터미널에는 첫 번째 명령의 기록이 없어요. 주소를 큰따옴표로 감싸면 요청이 서버까지 도착해요. Windows의 Git Bash에서는 따옴표가 없어도 되지만, Mac을 쓰는 팀원도 같은 명령을 쓸 수 있게 감싸서 적어요. 터미널 화면은 zsh 5.9에서 실행한 결과예요.")
 
 # =====================================================================================================================
 # Part 8: real situations
@@ -263,7 +263,7 @@ for k, nm in enumerate(("스프링노트", "볼펜", "가위")):
     o.append(t2_.mark(2, t2_.find(nm), nm, SRV, 0, 0.3))
     o.append(tq.mark(2, tq.find(nm), nm, SRV, 0, 0.3))
 o.append(T(96, tq.top + tq.h + 40, "상품 세 개가 똑같이 와요. 연습 서버는 상품마다 줄을 바꾸고, FastAPI는 한 줄로 보내요", INK, 3, 26, lead=False))
-W("x_cheap", o, "쇼핑몰 앱에서 5,000원 이하 상품만 모아 보여 줄 때 쓰는 요청이에요. 2강에서 연습 서버에 보낸 curl 명령을 한 글자도 바꾸지 않고 우리 서버에 보냈어요. 주소와 쿼리 이름이 같아서 스프링노트, 볼펜, 가위가 똑같이 와요. 연습 서버는 읽기 쉽게 상품마다 줄을 바꿔 보내고 FastAPI는 공백 없이 한 줄로 보내지만, JSON으로 읽으면 같은 값이에요. 위 터미널은 2강 슬라이드를 만들 때 실행한 결과예요.")
+W("x_cheap", o, "쇼핑몰 앱에서 5,000원 이하 상품만 모아 보여 줄 때는 이 요청을 보내요. 2강에서 연습 서버에 보낸 curl 명령을 그대로 우리 서버에 보냈어요. 주소와 쿼리 이름이 같아서 스프링노트, 볼펜, 가위가 똑같이 와요. 연습 서버는 읽기 쉽게 상품마다 줄을 바꿔 보내고 FastAPI는 공백 없이 한 줄로 보내지만, JSON으로 읽으면 같은 값이에요.")
 
 o = [sec("x_one")] + head(P8, "2강의 요청 다섯 개를 두 서버에 보낸 결과")
 
@@ -317,7 +317,7 @@ o.append(tx.box(3, i3 + 1, '"price":5500', RED))
 o.append(T(tx.end(i3 + 1) + 30, tx.y(i3 + 1), "5,500원인데도 와요", lt(RED), 3, 24))
 o.append(caption(tx.top + tx.h + 36, "read_product에는 maxPrice 매개변수가 없어서 이 쿼리는 무시돼요", 4, size=28))
 o.append(note(96, tx.top + tx.h + 96, 1728, "상품 하나를 조회할 때도 조건이 필요하면 read_product 함수에 매개변수를 추가해요.", None, 26, fade(4)))
-W("x_mix", o, "고객이 5,000원 이하 목록에서 가위를 누르면, 앱은 4번 상품 하나를 다시 요청해서 상세 화면에 보여 줘요. 목록을 거를 때는 쿼리를, 상품 하나를 가리킬 때는 경로를 썼어요. 마지막 명령에서는 일부러 /products/3에 ?maxPrice=5000을 붙였는데 5,500원 필통이 그대로 왔어요. 이 주소를 처리하는 read_product 함수에는 maxPrice 매개변수가 없어서 FastAPI가 쿼리를 무시했기 때문이에요. 7파트에서 소문자 maxprice가 무시된 것과 같은 이유예요.")
+W("x_mix", o, "고객이 5,000원 이하 목록에서 가위를 누르면, 앱은 4번 상품 하나를 다시 요청해서 상세 화면에 보여 줘요. 목록을 거를 때는 쿼리를, 상품 하나를 가리킬 때는 경로를 썼어요. 마지막 명령에서는 일부러 /products/3에 ?maxPrice=5000을 붙였는데도 5,500원 필통이 왔어요. 이 주소를 처리하는 read_product 함수에는 maxPrice 매개변수가 없어서 FastAPI가 쿼리를 무시했기 때문이에요. 7파트에서 소문자 maxprice가 무시된 것과 같은 이유예요.")
 
 # =====================================================================================================================
 # wrap-up
@@ -334,7 +334,7 @@ TRB = [('{"detail":"Not Found"}', "요청한 주소를 받는 함수가 없어�
        ("아무것도 출력되지 않아요 (307)", "주소 끝에 /를 붙였어요", "/products로 요청해요"),
        ("zsh: no matches found", "zsh가 ?를 파일 이름 패턴으로 읽어요", "주소를 큰따옴표로 감싸요")]
 o.append(table(96, 192, 1728, cols, [[e(c) for c in r] for r in TRB], 23, 86, colors={(r, 0): RED for r in range(len(TRB))}, mono_cols=(0,)))
-W("trouble", o, "이번 강의에서 만난 오류를 모은 표예요. 422가 오면 detail의 loc부터 확인하세요. 첫 번째 값이 path면 경로에, query면 쿼리에 문제가 있어요. 상태 코드는 200인데 결과가 틀리는 경우도 있어요. 타입 힌트가 없으면 있는 상품도 없다고 나오고, 쿼리 이름의 대소문자가 다르면 조건이 무시돼요. 이때는 함수 첫 줄에서 값과 type()을 출력해 보거나 쿼리 이름의 철자를 확인하세요.")
+W("trouble", o, "이번 강의에서 만난 오류를 모은 표예요. 422가 오면 detail의 loc부터 확인하세요. 첫 번째 값이 path면 경로에, query면 쿼리에 문제가 있어요. 상태 코드가 200인데 결과가 틀릴 때도 있어요. 타입 힌트가 없으면 목록에 있는 상품도 없다고 나오고, 쿼리 이름의 대소문자가 다르면 조건이 무시돼요. 이때는 함수 첫 줄에서 값과 type()을 출력해 보거나 쿼리 이름의 철자를 확인하세요.")
 
 o = [sec("recap")] + head(PW, "하려는 일에 맞는 문법 고르기")
 RCP = [("상품 하나를 조회하기", "경로 매개변수", '@app.get("/products/{product_id}")', PATHC),
@@ -392,7 +392,7 @@ for i, (ic, c, h, a_, b_) in enumerate(PARTS):
              f'<p style="flex:1;font-size:34px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:26px;color:{GRAY}">{rng}</p></div>')
 t.append(f'<p style="position:absolute;left:96px;top:{210 + 4 * 150 + 40}px;width:1728px;font-size:28px;line-height:1.5;color:{SUB}">{page["trouble"]}–{page["cheatsheet"]}쪽은 막힐 때 보는 표, 정리, 끝 코드예요. 3강에서 완성한 ~/shop-api/main.py에 이어서 적어요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("상품 하나를 조회하려고 번호마다 함수를 만들었다가 막히는 장면에서 시작해요. 그다음 경로 매개변수로 함수를 하나로 줄이고, 타입 힌트를 뺐을 때 생기는 문제와 422 응답을 읽는 방법을 확인해요. 5파트에서는 쿼리 매개변수를 추가하고, 6파트에서는 경로와 쿼리를 언제 쓰는지 비교하고 /docs를 다시 열어요. 7파트에는 자주 나는 오류가, 8파트에는 2강의 curl 명령을 우리 서버에 보낸 결과가 있어요.") + "</aside>\n</section>\n")
+    f.write("\n".join(t) + "\n<aside>" + e("1파트에서는 상품 하나를 조회하려고 번호마다 함수를 만들었을 때의 문제를 봐요. 2파트에서 경로 매개변수로 함수를 하나로 줄이고, 3파트와 4파트에서는 타입 힌트를 뺐을 때 생기는 문제와 422 응답을 읽는 방법을 확인해요. 5파트에서는 쿼리 매개변수를 추가해요. 6파트에서는 경로와 쿼리를 언제 쓰는지 비교한 뒤 /docs를 다시 열어요. 7파트에는 자주 나는 오류가, 8파트에는 2강의 curl 명령을 우리 서버에 보낸 결과가 있어요.") + "</aside>\n</section>\n")
 deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-21T06:00:00Z"}, "lists": "js", "title": "경로와 쿼리 매개변수", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

@@ -11,5 +11,5 @@
 <svg data-build-in="draw order 3" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#A33131" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="1050.0" y="743.0" width="28.0" height="26.0" rx="8"/></g></svg>
 <p data-build-in="fade order 3" style="position:absolute;left:1104px;top:737px;white-space:nowrap;font-family:'Noto Sans KR', Arial, sans-serif;font-size:26px;font-weight:700;line-height:1.45;color:#FF8A80">← 지우개 두 개가 남았어요</p>
 <p data-build-in="rise order 4" style="position:absolute;left:96px;top:853px;width:1728px;font-size:34px;line-height:1.45;font-weight:700;color:#1D2330;word-break:keep-all">지우개가 저장되는 곳만 shop_test로 바뀌었어요. 테스트가 끝난 뒤 되돌리는 코드가 필요해요</p>
-<aside>두 번 실행하면 첫 번째는 통과하고, 두 번째는 1파트와 똑같이 5 == 4로 실패해요. 달라진 것은 지우개가 저장된 곳이에요. shop_demo의 상품은 네 개 그대로이고, shop_test에는 지우개 두 개가 남아 여섯 개가 됐어요. 데이터베이스를 따로 두는 것만으로는 부족하고, 테스트가 끝날 때 저장한 데이터를 없애야 해요. DELETE로 지우려면 테스트마다 무엇을 저장했는지 일일이 적어야 해요. 그래서 SQL 8강에서 배운 ROLLBACK을 써요. 실패 화면은 필요한 줄만 옮겼어요.</aside>
+<aside>두 번 실행하면 첫 번째는 통과하고, 두 번째는 1파트와 똑같이 5 == 4로 실패해요. 달라진 것은 지우개가 저장된 곳이에요. shop_demo의 상품은 네 개 그대로이고, shop_test에는 지우개 두 개가 남아 여섯 개가 됐어요. 데이터베이스를 따로 두는 것만으로는 부족하고, 테스트가 끝날 때 저장한 데이터를 없애야 해요. DELETE로 지우려면 테스트마다 무엇을 저장했는지 일일이 적어야 해요. 그래서 SQL 8강에서 배운 ROLLBACK을 써요.</aside>
 </section>

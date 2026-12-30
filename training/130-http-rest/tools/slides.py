@@ -29,7 +29,7 @@ cov.append(svgpath("cov-req", "M1330,450 L1450,450"))
 cov.append(svgpath("cov-res", "M1570,640 L1450,640"))
 cov.append(p(f"position:absolute;left:1325px;top:422px;width:250px;padding:8px 0;border-radius:12px;background:#E79A2C;text-align:center;font-family:{MONO};font-size:26px;font-weight:700;color:{INK}", "POST /orders", PATH(3, "cov-req", 1300)))
 cov.append(p(f"position:absolute;left:1325px;top:612px;width:250px;padding:8px 0;border-radius:12px;background:#4FC1C8;text-align:center;font-family:{MONO};font-size:26px;font-weight:700;color:{INK}", "201 Created", PATH(4, "cov-res", 1300)))
-W("cover", cov, "오늘은 HTTP를 배워요. HTTP는 브라우저 같은 프로그램과 서버가 요청과 응답을 주고받을 때 지키는 규칙이에요. Docker와 데이터베이스 3강에서는 curl로 nginx에 요청했고, React 13강에서는 fetch로 products.json을 받았고, Next.js 6강에서는 Next 서버가 파이썬 서버에 요청했어요. 세 번 모두 HTTP로 통신했어요. 이번에는 요청과 응답을 열어 메서드, 상태 코드, 헤더, 본문을 하나씩 읽고, API 주소를 정하는 REST 방식까지 배워요. 3강부터 FastAPI로 서버를 만들 때도 같은 용어를 써요.")
+W("cover", cov, "HTTP는 브라우저 같은 프로그램과 서버가 요청과 응답을 주고받을 때 지키는 규칙이에요. Docker와 데이터베이스 3강에서는 curl로 nginx에 요청했고, React 13강에서는 fetch로 products.json을 받았고, Next.js 6강에서는 Next 서버가 파이썬 서버에 요청했어요. 세 번 모두 HTTP로 통신했어요. 이번에는 요청과 응답을 열어 메서드, 상태 코드, 헤더, 본문을 하나씩 읽고, API 주소를 정하는 REST 방식까지 배워요. 3강부터 FastAPI로 서버를 만들 때도 같은 용어를 써요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
@@ -56,7 +56,7 @@ sl = SC["why"][1]["server"]
 ts = sterm(96, tc.top + tc.h + 28, 1728, sl, 22, "서버 터미널 · uv run python -m http.server 8000", fade(4))
 o.append(ts.html())
 o.append(caption(ts.top + ts.h + 24, "새 데이터를 받으려면 서버에 POST를 처리하는 코드가 있어야 해요", 5, size=28))
-W("why", o, "React 13강의 파이썬 서버를 다시 실행하고 curl로 요청을 보내요. 상품 목록을 가져오는 요청은 성공해요. 이번에는 같은 주소로 딸기볼펜을 새로 등록하는 요청을 보내요. -X POST와 -d를 붙이는데, 두 옵션의 뜻은 3파트에서 자세히 봐요. 서버는 501 Unsupported method로 응답하고, 서버 터미널에도 501이 남아요. http.server에는 폴더 안의 파일을 보내는 기능만 있고 POST를 처리하는 코드가 없기 때문이에요. 주문을 받는 서버를 만들려면 요청에 무엇을 적고 응답에서 무엇을 읽는지부터 알아야 해요. 본문으로 온 HTML 21줄은 501을 설명하는 기본 페이지라서 생략했어요. 이 덱의 출력은 uv 0.14.0, Python 3.15.3, curl 8.5.0, zsh 5.9, Node.js 26.15.1로 실제로 실행한 결과예요.")
+W("why", o, "React 13강의 파이썬 서버를 다시 실행하고 curl로 요청을 보내요. 상품 목록을 가져오는 요청은 성공해요. 이번에는 같은 주소로 딸기볼펜을 새로 등록하는 요청을 보내요. 여기에 붙인 -X POST와 -d의 뜻은 3파트에서 자세히 봐요. 서버는 501 Unsupported method로 응답하고, 서버 터미널에도 501이 남아요. http.server에는 폴더 안의 파일을 보내는 기능만 있고 POST를 처리하는 코드가 없기 때문이에요. 주문을 받는 서버를 만들려면 요청에 무엇을 적고 응답에서 무엇을 읽는지부터 알아야 해요. 본문으로 온 HTML 21줄은 501을 설명하는 기본 페이지라서 생략했어요. 이 덱의 출력은 uv 0.14.0, Python 3.15.3, curl 8.5.0, zsh 5.9, Node.js 26.15.1로 실제로 실행한 결과예요.")
 
 # big picture
 o = [sec("big")] + head(P1, "요청 하나를 보내면 응답 하나가 와요")
@@ -98,11 +98,11 @@ o.append(tag(ts.xs(1, "cd ~/http-lab") + 80, ts.y(1), "-O: 주소 끝에 있는 
 o.append(ts.mark(2, len(rows) - 3, "shop_server.py", SRV))
 o.append(ts.lsp(3, len(rows) - 1))
 o.append(lspot_off(4))
-o.append(p(f"position:absolute;left:96px;top:{ts.top + ts.h + 40}px;width:1080px;font-size:28px;line-height:1.5;font-weight:700;color:{INK}", "이 터미널은 서버가 쓰니 그대로 두고, 새 터미널을 열어 요청을 보내요", fade(4)))
+o.append(p(f"position:absolute;left:96px;top:{ts.top + ts.h + 40}px;width:1080px;font-size:28px;line-height:1.5;font-weight:700;color:{INK}", "서버를 실행한 터미널은 그대로 두고, 새 터미널을 열어 요청을 보내요", fade(4)))
 o.append(p(f"position:absolute;left:1240px;top:{ts.top + ts.h + 44}px;font-size:26px;font-weight:700;color:{SUB}", "종료는 서버 터미널에서", fade(5)))
 o.append(keys(5, 1560, ts.top + ts.h + 30, "Ctrl+C", 28))
 o.append(why("서버 코드는 3강부터 작성하고, 오늘은 만들어 둔 서버로 요청과 응답만 읽어요.", 6))
-W("start", o, "연습 서버를 받아서 실행해요. 먼저 3쪽에서 실행한 http.server를 그 터미널에서 Ctrl+C로 종료해요. 두 서버가 모두 8000번 포트를 써서, 종료하지 않으면 연습 서버가 Address already in use 오류를 내고 실행되지 않아요. 홈 폴더에 http-lab 폴더를 만들어 이동한 다음 curl -O로 파일을 받아요. -O는 주소 끝에 있는 이름으로 파일을 저장하는 옵션이에요. ls로 shop_server.py가 있는지 확인하고 uv run shop_server.py로 실행해요. 파이썬 표준 라이브러리만 써서 설치할 패키지는 없어요. 안내 문장이 나오면 서버가 8000번에서 요청을 기다리고 있어요. 이 터미널은 그대로 두고 VS Code에서 터미널을 하나 더 열어 요청을 보내요. 서버를 종료할 때는 서버 터미널에서 Ctrl+C를 눌러요. 파일을 받는 화면은 같은 파일을 연습용 서버에 올려서 받은 결과예요.")
+W("start", o, "연습 서버를 받아서 실행해요. 먼저 3쪽에서 실행한 http.server를 그 터미널에서 Ctrl+C로 종료해요. 두 서버가 모두 8000번 포트를 써서, 종료하지 않으면 연습 서버가 Address already in use 오류를 내고 실행되지 않아요. 홈 폴더에 http-lab 폴더를 만들어 이동한 다음 curl -O로 파일을 받아요. -O는 주소 끝에 있는 이름으로 파일을 저장하는 옵션이에요. ls로 shop_server.py가 있는지 확인하고 uv run shop_server.py로 실행해요. 파이썬 표준 라이브러리만 써서 설치할 패키지는 없어요. 안내 문장이 나오면 서버가 8000번 포트에서 요청을 기다리는 상태예요. 이 터미널은 그대로 두고 VS Code에서 터미널을 하나 더 열어 요청을 보내요. 서버를 종료할 때는 서버 터미널에서 Ctrl+C를 눌러요. 파일을 받는 화면은 같은 파일을 연습용 서버에 올려서 받은 결과예요.")
 
 # =====================================================================================================================
 # Part 2: reading a request and a response
@@ -159,14 +159,14 @@ def bracket(order, i0, i1, text, color, sub=None):
     lab = f'<b style="font-size:30px;font-weight:900;color:{color}">{e(text)}</b>' + (f'<span style="margin-left:16px;font-size:24px;color:{SUB}">{e(sub)}</span>' if sub else "")
     return [f'<div{fade(order)} style="position:absolute;left:1300px;top:{y0:.0f}px;width:14px;height:{y1 - y0:.0f}px;box-sizing:border-box;border:4px solid {color};border-left:none;border-radius:0 8px 8px 0"></div>',
             p(f"position:absolute;left:1336px;top:{(y0 + y1) / 2 - 22:.0f}px;white-space:nowrap", lab, fade(order))]
-o += bracket(2, 1, 1, "상태 줄", RESP, "HTTP 버전, 상태 코드, 이유")
+o += bracket(2, 1, 1, "상태 줄", RESP, "HTTP 버전, 상태 코드, 설명")
 o += bracket(3, 2, 5, "헤더", HDR, "응답과 본문의 정보")
 o += bracket(4, 6, 6, "빈 줄", GRAY, "헤더가 끝났다는 표시")
 o += bracket(5, 7, 7, "본문", BODY, "요청한 데이터")
 o.append(tc.box(2, 1, "200 OK", RESP))
 o.append(caption(tc.top + tc.h + 40, "-i가 없으면 맨 아래 본문만 출력돼요", 6, SUB, 28, w=1180))
 o.append(why("본문만으로는 성공인지 실패인지 모를 때가 있어서, 상태 코드와 헤더를 함께 확인해요.", 7))
-W("dash_i", o, "curl에 -i를 붙이면 응답 전체가 나와요. 맨 위 HTTP/1.1 200 OK는 상태 줄이고, HTTP 버전, 상태 코드, 그 코드의 짧은 설명이 차례로 있어요. 그 아래 이름: 값 형식의 줄이 헤더예요. 서버 프로그램, 응답을 보낸 시각, 본문의 형식과 길이가 적혀 있어요. 빈 줄은 헤더가 끝났다는 표시이고, 그 뒤가 본문이에요. -i를 붙이지 않으면 이 본문만 나와요. 실제 터미널에서는 헤더 이름이 굵게 보여요. Date는 요청을 보낸 시각이라서 수강생 화면에서는 값이 달라요.")
+W("dash_i", o, "curl에 -i를 붙이면 응답 전체가 나와요. 맨 위 HTTP/1.1 200 OK는 상태 줄이고, HTTP 버전, 상태 코드, 그 코드의 짧은 설명이 차례로 있어요. 그 아래 이름: 값 형식의 줄은 헤더예요. 서버 프로그램, 응답을 보낸 시각, 본문의 형식과 길이가 여기에 적혀요. 빈 줄은 헤더가 끝났다는 표시이고, 그 뒤가 본문이에요. -i를 붙이지 않으면 이 본문만 나와요. 실제 터미널에서는 헤더 이름이 굵게 보여요. Date는 응답을 보낸 시각이라서 수강생 화면에서는 값이 달라요.")
 
 # curl -v
 o = [sec("dash_v")] + head(P2, "-v를 붙이면 내가 보낸 요청도 출력돼요")
@@ -209,7 +209,7 @@ tg = cterm(96, tc.top + tc.h + 30, 1728, "orders", 2, 26, "요청을 보내는 �
 o.append(tg.html())
 o.append(tg.mark(6, 2, '{"id": 1, "productId": 1, "qty": 2, "status": "접수"}', SRV, 0, 0.28))
 o.append(why("서버는 메서드로 할 일을, 헤더로 본문의 형식을 확인한 다음 본문을 읽어요.", 7))
-W("post", o, "주문을 만드는 요청을 보내요. -X POST는 새 데이터를 만드는 메서드를 지정해요. -H는 헤더를 추가하는 옵션이고, Content-Type: application/json은 본문이 JSON이라는 뜻이에요. -d 뒤의 작은따옴표 안이 본문이에요. 1번 상품 2개를 주문해요. 서버는 201 Created로 응답해요. 201은 요청을 처리하면서 새 데이터를 만들었다는 상태 코드예요. Location 헤더에는 새 주문의 주소 /orders/1이 있고, 본문에는 서버가 추가한 id와 접수 상태가 있어요. GET /orders로 다시 조회하면 주문 한 건이 보여요. 명령이 길면 Docker와 데이터베이스 7강처럼 줄 끝에 역슬래시를 적고 나눠 입력해도 돼요.")
+W("post", o, "주문을 만드는 요청을 보내요. -X는 메서드를 정하는 옵션이고, POST는 새 데이터를 만드는 메서드예요. -H는 헤더를 추가하는 옵션이고, Content-Type: application/json은 본문이 JSON이라는 뜻이에요. -d 뒤의 작은따옴표 안이 본문이고, 1번 상품을 2개 주문한다는 내용이에요. 서버는 201 Created로 응답해요. 201은 요청을 처리하면서 새 데이터를 만들었다는 상태 코드예요. Location 헤더에는 새 주문의 주소 /orders/1이 있고, 본문에는 서버가 추가한 id와 접수 상태가 있어요. GET /orders로 다시 조회하면 주문 한 건이 보여요. 명령이 길면 Docker와 데이터베이스 7강처럼 줄 끝에 역슬래시를 적고 나눠 입력해도 돼요.")
 
 # the two messages
 o = [sec("msg")] + head(P3, "요청과 응답은 네 부분으로 이루어져요")
@@ -262,7 +262,7 @@ o.append(tp.under(2, 0, "-d '{\"status\": \"완료\"}'", BODY))
 o.append(tp.mark(3, len(tp.lines) - 1, '"status": "완료"', SRV))
 o.append(tp.mark(4, len(tp.lines) - 1, '"productId": 1, "qty": 2', CLI, 0, 0.25))
 o.append(tag(tp.xs(len(tp.lines) - 1, tp.lines[-1][1]) + 40, tp.y(len(tp.lines) - 1), "상품과 수량은 그대로예요", lt(CLI), 4, 26))
-W("patch", o, "만든 주문을 수정해요. 먼저 GET /orders/1로 조회하면 상태가 접수예요. 주문을 출고했으면 상태만 완료로 바꾸면 되니까 PATCH를 써요. 주소는 주문 하나를 가리키는 /orders/1이고, 본문에는 바꿀 필드인 status만 적어요. 응답 본문에서 status는 완료로 바뀌었고 productId와 qty는 그대로예요. 상태 코드는 200 OK예요.")
+W("patch", o, "만든 주문을 수정해요. 먼저 GET /orders/1로 조회하면 상태가 접수예요. 출고한 주문은 상태만 완료로 바꾸면 되니 PATCH를 써요. 주소는 주문 하나를 가리키는 /orders/1이고, 본문에는 바꿀 필드인 status만 적어요. 응답 본문에서 status는 완료로 바뀌었고 productId와 qty는 그대로예요. 상태 코드는 200 OK예요.")
 
 # PUT
 o = [sec("put")] + head(P3, "PUT은 전체를 바꿔요. 필드를 빠뜨리면 400이 와요")
@@ -277,7 +277,7 @@ o.append(t2.html())
 o.append(t2.mark(4, len(t2.lines) - 1, '"productId": 3, "qty": 1', SRV))
 o.append(t2.box(5, len(t2.lines) - 1, '"status": "접수"', OR))
 o.append(tag(t2.xs(len(t2.lines) - 1, t2.lines[-1][1]) + 40, t2.y(len(t2.lines) - 1), "보내지 않은 status는 처음 값으로 바뀌어요", lt(OR), 5, 26))
-W("put", o, "PUT도 수정하는 메서드예요. PATCH와 달리 주문 전체를 보낸 값으로 바꿔요. 상품만 3번으로 바꾸려고 productId 하나만 보내면 400 Bad Request와 함께 qty가 빠졌어요라는 안내가 와요. 전체를 바꾸는 요청이라 필요한 필드를 모두 보내야 해요. productId와 qty를 다 보내면 200이 오고 주문이 바뀌어요. 그런데 12쪽에서 완료로 바꾼 status가 접수로 돌아갔어요. status를 보내지 않아서 처음 값으로 바뀐 거예요. 한두 필드만 바꿀 때는 PATCH, 전체를 바꿀 때는 PUT을 써요. 빠진 필드를 어떻게 처리할지는 서버를 만드는 사람이 정해요. 연습 서버는 qty가 빠지면 400으로 막고, status가 빠지면 접수로 저장해요.")
+W("put", o, "PUT도 수정하는 메서드예요. PATCH와 달리 주문 전체를 보낸 값으로 바꿔요. 상품만 3번으로 바꾸려고 productId 하나만 보내면 400 Bad Request와 함께 'qty가 빠졌어요'라는 안내가 와요. 전체를 바꾸는 요청이라 필요한 필드를 모두 보내야 해요. productId와 qty를 다 보내면 200이 오고 주문이 바뀌어요. 그런데 12쪽에서 완료로 바꾼 status가 접수로 돌아갔어요. status를 보내지 않아서 처음 값으로 바뀐 거예요. 한두 필드만 바꿀 때는 PATCH, 전체를 바꿀 때는 PUT을 써요. 빠진 필드를 어떻게 처리할지는 서버를 만드는 사람이 정해요. 연습 서버는 qty가 빠지면 400으로 막고, status가 빠지면 접수로 저장해요.")
 
 # DELETE
 o = [sec("delete")] + head(P3, "DELETE에 성공하면 204, 한 번 더 보내면 404가 와요")
@@ -311,7 +311,7 @@ for r in range(len(MR)):
     colors[(r, 3)] = RESP
 o.append(table(96, 200, 1728, cols, [[e(c) for c in r] for r in MR], 28, 88, attrs=STAGGER(1, 110), colors=colors, mono_cols=(0, 1, 3, 4)))
 o.append(caption(860, "주소는 대상을, 메서드는 할 일을 나타내요", 2))
-W("methods", o, "지금까지 쓴 메서드를 표로 모았어요. 주소는 /orders와 /orders/1 두 개인데, 메서드를 바꿔서 여섯 가지 작업을 해요. GET은 조회, POST는 생성, PUT은 전체 수정, PATCH는 일부 수정, DELETE는 삭제예요. SQL 1강에서 배운 SELECT, INSERT, UPDATE, DELETE와 하는 일이 비슷해요. 성공했을 때 오는 상태 코드도 작업마다 달라요. POST는 목록 주소 /orders에, PUT과 PATCH와 DELETE는 주문 한 건의 주소 /orders/1에 보내요. FastAPI로 서버를 만들 때도 메서드와 주소를 이렇게 짝지어요.")
+W("methods", o, "지금까지 쓴 메서드를 표로 모았어요. 주소는 /orders와 /orders/1 두 개뿐이지만, 메서드를 바꿔서 여섯 가지 작업을 해요. GET은 조회, POST는 생성, PUT은 전체 수정, PATCH는 일부 수정, DELETE는 삭제예요. SQL 1강에서 배운 SELECT, INSERT, UPDATE, DELETE와 하는 일이 비슷해요. 성공했을 때 오는 상태 코드도 작업마다 달라요. POST는 목록 주소 /orders에, PUT과 PATCH와 DELETE는 주문 한 건의 주소 /orders/1에 보내요. FastAPI로 서버를 만들 때도 메서드와 주소를 이렇게 짝지어요.")
 
 # =====================================================================================================================
 # Part 4: status codes

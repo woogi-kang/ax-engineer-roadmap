@@ -81,7 +81,7 @@ for k, (nm, s_) in enumerate((("orm_demo", "서버가 써요"), ("orm_test", "�
     o.append(arrow(1170, 395, 1388, yy + 76, MIG, 3, 5, 20, wipe=True))
 o.append(label(1262, 250, "같은 파일을 차례로", MIG, 3, 24, mono=False))
 o.append(table(96, 730, 1728, [("오늘 쓰는 도구", 420), ("하는 일", 1308)], [[m("SQLAlchemy", GR), "테이블의 한 행을 파이썬 객체 하나로 읽고 저장해요. 이런 도구를 ORM이라고 해요"], [m("Alembic", MIG), "클래스와 실제 테이블을 비교해 변경 파일을 만들고, DB마다 어디까지 실행했는지 기록해요"]], 28, 82, attrs=STAGGER(4, 110)))
-W("plan", o, "테이블을 바꾸는 명령을 파일로 적어 Git에 남기고, 모든 DB에서 같은 순서로 실행해요. 이런 파일을 마이그레이션 파일이라고 하고, 오늘은 짧게 변경 파일이라고 부를게요. SQLAlchemy는 테이블을 파이썬 클래스로 적고 행 하나를 객체 하나로 다루는 ORM이에요. 파이썬에서 널리 쓰여서 회사 코드에서도 자주 만나요. Alembic은 클래스와 실제 테이블을 비교해서 바꿀 내용을 파일로 만들고, DB마다 어느 파일까지 실행했는지 기록해요. FastAPI 공식 문서의 예제에 나오는 SQLModel은 SQLAlchemy 위에 Pydantic을 더한 도구예요. 테이블을 적는 모양은 다르지만 세션, select, Alembic을 쓰는 방법은 오늘 배우는 것과 거의 같아요. 이 장은 설명용 그림이에요.")
+W("plan", o, "테이블을 바꾸는 명령을 파일로 적어 Git에 남기고, 모든 DB에서 같은 순서로 실행해요. 이런 파일을 마이그레이션 파일이라고 하고, 오늘은 짧게 변경 파일이라고 부를게요. SQLAlchemy는 테이블을 파이썬 클래스로 적고 행 하나를 객체 하나로 다루는 ORM이에요. 파이썬에서 널리 쓰여서 회사 코드에서도 자주 만나요. Alembic은 클래스와 실제 테이블을 비교해서 바꿀 내용을 파일로 만들고, DB마다 어느 파일까지 실행했는지 기록해요. FastAPI 공식 문서의 예제에 나오는 SQLModel은 SQLAlchemy에 Pydantic을 더한 도구예요. 테이블을 적는 문법은 다르지만 세션, select, Alembic을 쓰는 방법은 오늘 배우는 것과 거의 같아요. 이 장은 설명용 그림이에요.")
 
 # =====================================================================================================================
 # Part 2
@@ -113,7 +113,7 @@ for nm, tx, c_ in (("sqlalchemy==", "테이블을 클래스로", GR), ("alembic=
     i_ = t1.find(nm)
     o.append(tag(t1.xs(i_, t1.lines[i_][1]) + 40, t1.y(i_), tx, lt(c_), 3, 25))
 o.append(why(m(".venv") + " 안의 명령에는 만들 때의 폴더 경로가 적혀 있어요. 폴더를 복사했으면 " + m("uv sync") + "로 다시 만들어요.", 4))
-W("setup", o, "폴더를 복사하면 .venv도 함께 복사되는데, 그 안의 명령은 옛 폴더를 가리켜요. .venv/bin/fastapi의 첫 줄에 /Users/haneul/shop-api가 적혀 있어요. 이 상태로 새 패키지를 설치하고 서버를 켜면 옛 폴더의 파이썬이 실행돼서 sqlalchemy가 없다는 오류가 나요. 이 오류는 7파트에서 다시 봐요. .venv를 지우고 uv sync를 실행하면 uv.lock에 적힌 버전대로 다시 설치해요. 그다음 sqlalchemy와 alembic을 설치해요. 화면의 bin 폴더는 리눅스와 Mac의 이름이고 Windows에서는 Scripts예요.")
+W("setup", o, "폴더를 복사하면 .venv도 함께 복사되는데, 그 안의 명령은 옛 폴더를 가리켜요. .venv/bin/fastapi의 첫 줄에 /Users/haneul/shop-api가 적혀 있어요. 이 상태로 새 패키지를 설치하고 서버를 실행하면 옛 폴더의 파이썬이 실행돼서 sqlalchemy가 없다는 오류가 나요. 이 오류는 7파트에서 다시 봐요. .venv를 지우고 uv sync를 실행하면 uv.lock에 적힌 버전대로 다시 설치해요. 그다음 sqlalchemy와 alembic을 설치해요. 화면의 bin 폴더는 리눅스와 Mac의 이름이고 Windows에서는 Scripts예요.")
 
 SQL191 = F["s191/shop.sql"]
 a_ = next(k for k, l in enumerate(SQL191) if l.startswith("CREATE TABLE products")) + 1
@@ -167,7 +167,7 @@ o.append(e1.under(4, i_, 'server_default=text("false")', GR))
 yy = e1.top + e1.h + 34
 o.append(note_box(96, yy, 830, m("soldOut", OR) + "은 파이썬에서 쓰는 이름이고 " + m("sold_out", OR) + "는 테이블의 열 이름이에요. 둘을 연결하면 응답 모델도 그대로 써요.", OR, 4, 28))
 o.append(note_box(994, yy, 830, m("server_default", GR) + "는 데이터베이스가, " + m("default", GR) + "는 SQLAlchemy가 넣는 기본값이에요. 이 차이 때문에 5파트에서 오류가 나요.", GR, 5, 28))
-W("tables", o, "tables.py는 내려받아서 읽어 보는 파일이에요. 앞 장의 작은 클래스에 shop.sql의 규칙을 추가했어요. CHECK는 CheckConstraint, 자동 번호는 Identity, 문자열 열은 Text로 적어요. price처럼 더 적을 설정이 없는 열은 Mapped[int]만 적어요. Text를 빼면 SQLAlchemy가 문자열 열을 varchar로 만들어요. 쓰는 데 문제는 없지만 shop.sql의 text와 달라져요. soldOut은 파이썬과 JSON에서, sold_out은 테이블에서 쓰는 이름이라 mapped_column의 첫 번째 인자로 테이블의 열 이름을 적어요. 대문자로 시작하는 Text는 열의 타입이고, 소문자 text는 SQL 조각을 그대로 적을 때 쓰는 함수예요. server_default에 접수 같은 문자열을 적으면 그 문자열이 기본값이 되고, false 같은 SQL 키워드는 text로 감싸요. CheckConstraint 뒤의 쉼표는 (maxPrice,)처럼 값이 하나인 튜플을 만드는 쉼표라서 빼면 안 돼요. users와 orders도 같은 방법으로 적어서 화면에는 products만 실었어요. 이 클래스로 만든 DB와 shop.sql로 만든 DB의 테이블 정의를 pg_dump로 뽑아 비교했더니 똑같았어요.")
+W("tables", o, "tables.py는 내려받아서 읽어 보는 파일이에요. 8쪽에서 본 작은 클래스에 shop.sql의 규칙을 추가했어요. CHECK는 CheckConstraint, 자동 번호는 Identity, 문자열 열은 Text로 적어요. price처럼 더 적을 설정이 없는 열은 Mapped[int]만 적어요. Text를 빼면 SQLAlchemy가 문자열 열을 varchar로 만들어요. varchar로도 저장은 되지만 shop.sql의 text와 달라져요. soldOut은 파이썬과 JSON에서, sold_out은 테이블에서 쓰는 이름이라 mapped_column의 첫 번째 인자로 테이블의 열 이름을 적어요. 대문자로 시작하는 Text는 열의 타입이고, 소문자 text는 SQL 조각을 그대로 적을 때 쓰는 함수예요. server_default에 접수 같은 문자열을 적으면 그 문자열이 기본값이 되고, false 같은 SQL 키워드는 text로 감싸요. CheckConstraint 뒤의 쉼표는 (maxPrice,)처럼 값이 하나인 튜플을 만드는 쉼표라서 빼면 안 돼요. users와 orders도 같은 방법으로 적어서 화면에는 products만 실었어요. 이 클래스로 만든 DB와 shop.sql로 만든 DB의 테이블 정의를 pg_dump로 뽑아 비교했더니 똑같았어요.")
 
 DBN, DBO = F["s204/db.py"], F["s191/db.py"]
 o = [sec("session")] + head(P2, "요청마다 연결 대신 세션을 하나씩 열어요")
@@ -225,9 +225,9 @@ o.append(t1.box(2, t1.find("WHERE"), "products.price <= %(price_1)s::INTEGER", O
 o.append(eb.boxw(3, eb.find("session.scalars"), "session.scalars(query).all()", GR))
 o.append(tag(eb.cx(eb.find("session.scalars"), eb.lines[eb.find("session.scalars")]) + 14, eb.cy(eb.find("session.scalars")), "이때 보내요", lt(GR), 3, 22))
 yy = t1.top + t1.h + 36
-o.append(note_box(96, yy, 830, "13강은 " + m("if") + "로 나눠 SQL을 두 번 적었어요. 이제는 조건이 있을 때만 " + m("where") + "를 추가해요.", OR, 4, 28))
+o.append(note_box(96, yy, 830, "13강에서는 " + m("if") + "로 나눠 SQL을 두 번 적었어요. 이제는 조건이 있을 때만 " + m("where") + "를 추가해요.", OR, 4, 28))
 o.append(note_box(960, yy, 864, "열 이름을 속성으로 적어서, 이름이 틀리면 SQL을 보내기 전에 파이썬 오류가 나요.", GR, 4, 28))
-W("select", o, "select(ProductRow)는 쿼리를 만들기만 하고, session.scalars에 넘길 때 데이터베이스로 보내요. scalars는 행마다 ProductRow 객체를 하나씩 꺼내 줘요. session.execute를 쓰면 객체가 Row에 한 번 더 싸여서 나와요. 왼쪽 13강 코드는 maxPrice가 있을 때와 없을 때의 SQL을 따로 적었어요. 오른쪽은 query를 만들어 두고 조건이 있을 때만 where를 추가해요. 조건이 서너 개로 늘면 직접 적어야 하는 SQL의 수가 크게 차이 나요. ProductRow.price <= maxPrice는 True나 False로 계산되지 않고 WHERE 조건으로 바뀌어요. .all()은 모든 행을, .first()는 첫 행 하나를 반환해요. 아래 창은 curl로 maxPrice=4800을 보냈을 때 서버가 보낸 SQL이에요. 코드는 함수 안쪽만 실었고, 로그 앞의 날짜와 이름은 줄였어요.")
+W("select", o, "select(ProductRow)는 쿼리를 만들기만 하고, session.scalars에 넘길 때 데이터베이스로 보내요. scalars를 쓰면 행마다 ProductRow 객체가 하나씩 나와요. session.execute를 쓰면 이 객체가 Row에 한 번 더 싸여서 나와요. 왼쪽의 13강 코드에서는 maxPrice가 있을 때와 없을 때의 SQL을 따로 적었어요. 오른쪽에서는 query를 만들어 두고 조건이 있을 때만 where를 추가해요. 조건이 서너 개로 늘면 직접 적어야 하는 SQL의 수가 크게 차이 나요. ProductRow.price <= maxPrice는 True나 False로 계산되지 않고 WHERE 조건으로 바뀌어요. .all()은 모든 행을, .first()는 첫 행 하나를 반환해요. 아래 창은 curl로 maxPrice=4800을 보냈을 때 서버가 보낸 SQL이에요. 코드는 함수 안쪽만 실었고, 로그 앞의 날짜와 이름은 줄였어요.")
 
 o = [sec("get")] + head(P3, "번호로 찾을 때는 session.get을 쓰고, 없으면 None을 받아요")
 a, z = fn_range(PRODUCTS, "def find_product")
@@ -258,7 +258,7 @@ o.append(t1.box(3, t1.find("COMMIT"), "COMMIT", GR))
 i_ = t1.find("201")
 o.append(tag(t1.xs(i_, t1.lines[i_][1]) + 40, t1.y(i_), "저장이 끝난 다음에 응답해요", lt(GR), 5, 24))
 o.append(note_box(96, t1.top + t1.h + 30, 1728, "저장에 실패하면 고객도 오류 응답을 받아요. 8강에서는 응답을 먼저 보내서, 저장에 실패해도 201을 받을 수 있었어요.", GR, 5, 28))
-W("insert", o, "add는 새 객체를 세션에 추가하기만 하고 SQL을 보내지 않아요. commit을 호출할 때 INSERT와 COMMIT을 보내요. id는 INSERT의 RETURNING으로 이미 받았어요. commit을 하면 객체에 있던 값이 비워져서 refresh로 그 행을 다시 조회해요. 13강은 RETURNING으로 모든 열을 한 번에 받았으니, SELECT가 한 번 더 나가는 셈이에요. 로그의 ::VARCHAR는 값을 보낼 때 붙는 표시이고 열의 타입은 그대로 text예요. 로그에서 COMMIT은 201보다 먼저 나와요. 8강의 get_conn은 응답을 보낸 뒤에 저장해서, 저장에 실패해도 고객이 201을 받을 수 있었어요. 지금은 경로 함수 안에서 commit을 호출하니 저장이 끝난 다음에 응답해요. ProductRow는 값을 검사하지 않지만, 요청 본문을 받을 때 ProductIn이 이미 검사했어요. 코드는 함수 안쪽만 실었고, 로그인한 관리자를 찾는 SELECT와 날짜는 줄였어요.")
+W("insert", o, "add는 새 객체를 세션에 추가하기만 하고 SQL을 보내지 않아요. commit을 호출할 때 INSERT와 COMMIT을 보내요. id는 INSERT의 RETURNING으로 이미 받았어요. commit을 하면 객체에 있던 값이 비워져서 refresh로 그 행을 다시 조회해요. 13강에서는 RETURNING으로 모든 열을 한 번에 받았으니, 그때보다 SELECT를 한 번 더 보내요. 로그의 ::VARCHAR는 값을 보낼 때 붙는 표시이고 열의 타입은 그대로 text예요. 로그에서 COMMIT은 201보다 먼저 나와요. 8강의 get_conn은 응답을 보낸 뒤에 저장해서, 저장에 실패해도 고객이 201을 받을 수 있었어요. 지금은 경로 함수 안에서 commit을 호출하기 때문에 저장이 끝난 다음에 응답해요. ProductRow는 값을 검사하지 않지만, 요청 본문을 받을 때 ProductIn이 이미 검사했어요. 코드는 함수 안쪽만 실었고, 로그인한 관리자를 찾는 SELECT와 날짜는 줄였어요.")
 
 o, ea, eb, t1 = pair("update", "속성을 바꾸고 commit하면 달라진 열만 UPDATE해요", "replace_product", 5, log_fs=22, clip=(20, None),
                      keep=lambda rows: rows[:next(k for k, r in enumerate(rows) if r[1] == "COMMIT") + 1])
@@ -268,7 +268,7 @@ o.append(t1.box(3, i_, "SET price=%(price)s::INTEGER", OR))
 o.append(tag(t1.xs(i_, t1.lines[i_][1]) + 40, t1.y(i_), "이름과 품절 여부는 그대로라 빠졌어요", lt(OR), 3, 24))
 yy = t1.top + t1.h + 34
 o.append(note_box(96, yy, 1728, "세션은 조회했을 때의 값을 보관해요. 가격만 5,500원에서 5,800원으로 달라져서 " + m("SET", OR) + "에는 " + m("price", OR) + " 하나만 있어요.", OR, 4, 29))
-W("update", o, "수정할 때는 UPDATE를 직접 적지 않아요. 조회한 객체의 속성에 새 값을 넣고 commit하면 세션이 조회했을 때의 값과 지금 값을 비교해서 달라진 열만 UPDATE해요. 요청에는 이름과 품절 여부도 있었지만 필통은 가격만 달라져서 SQL에도 price만 있어요. 대신 수정하기 전에 SELECT를 한 번 보내요. 13강은 UPDATE 한 번으로 끝냈어요. 수정할 행이 많으면 이 차이가 커지니, 그때는 UPDATE를 직접 적는 편이 나아요. 관리자를 찾는 SELECT, commit 다음의 refresh, 날짜는 화면에서 줄였어요.")
+W("update", o, "수정할 때는 UPDATE를 직접 적지 않아요. 조회한 객체의 속성에 새 값을 넣고 commit하면 세션이 조회했을 때의 값과 지금 값을 비교해서 달라진 열만 UPDATE해요. 요청에는 이름과 품절 여부도 있었지만 필통은 가격만 달라져서 SQL에도 price만 있어요. 대신 수정하기 전에 SELECT를 한 번 보내요. 13강에서는 UPDATE 한 번으로 끝났어요. 수정할 행이 많으면 이 차이가 커지니, 그때는 UPDATE를 직접 적는 편이 나아요. 관리자를 찾는 SELECT, commit 다음의 refresh, 날짜는 화면에서 줄였어요.")
 
 o, ea, eb, t1 = pair("delete", "주문이 있는 상품을 지우면 IntegrityError가 나요", "delete_product", 6, log_fs=22, clip=(20, 20),
                      keep=lambda rows: [r for r in rows if not r[1].startswith("BEGIN")][-4:])
@@ -280,10 +280,10 @@ i_ = t1.find("ROLLBACK")
 o.append(t1.box(4, i_, "ROLLBACK", RED))
 o.append(tag(t1.xs(i_, "ROLLBACK") + 40, t1.y(i_), "삭제를 취소했어요", lt(RED), 4, 24))
 yy = t1.top + t1.h + 34
-o.append(note_box(96, yy, 1728, m("IntegrityError", RED) + "는 외래 키, 중복된 이름, NOT NULL, CHECK처럼 테이블의 제약 조건을 어긴 오류를 묶은 이름이에요.", RED, 5, 29))
-W("delete", o, "스프링노트에는 주문이 있어서 데이터베이스가 삭제를 막아요. 8강에서는 psycopg의 ForeignKeyViolation을 잡았는데, SQLAlchemy는 이 오류를 IntegrityError로 감싸서 보내요. try로 감싸는 줄도 달라졌어요. session.delete는 지울 객체로 표시만 하고, DELETE는 commit할 때 보내요. 그래서 commit을 try 안에 넣어요. IntegrityError는 여러 오류를 묶은 이름이라, 한 함수에서 두 가지 오류가 날 수 있으면 e.orig로 원래 오류를 확인해서 나눠요. 여기서는 외래 키 오류만 나므로 그대로 써요. 화면은 DELETE /products/1을 보냈을 때의 로그이고, 관리자와 상품을 찾는 SELECT 두 개와 날짜는 줄였어요.")
+o.append(note_box(96, yy, 1728, m("IntegrityError", RED) + "는 외래 키, 중복된 이름, NOT NULL, CHECK처럼 테이블의 제약 조건을 어겼을 때 나는 오류를 묶은 이름이에요.", RED, 5, 29))
+W("delete", o, "스프링노트에는 주문이 있어서 데이터베이스가 삭제를 막아요. 8강에서는 psycopg의 ForeignKeyViolation을 잡았는데, SQLAlchemy를 쓰면 이 오류가 IntegrityError라는 이름으로 나와요. try 안에 넣는 줄도 달라졌어요. session.delete는 지울 객체로 표시만 하고, DELETE는 commit할 때 보내요. 그래서 commit을 try 안에 넣어요. IntegrityError는 여러 오류를 묶은 이름이라, 한 함수에서 두 가지 오류가 날 수 있으면 e.orig로 원래 오류를 확인해서 나눠요. 여기서는 외래 키 오류만 나므로 그대로 써요. 화면은 DELETE /products/1을 보냈을 때의 로그이고, 관리자와 상품을 찾는 SELECT 두 개와 날짜는 줄였어요.")
 
-o = [sec("when")] + head(P3, "ORM과 SQL은 잘하는 일이 달라요")
+o = [sec("when")] + head(P3, "하는 일에 따라 ORM과 SQL 고르기")
 WH = [("한 행을 조회, 저장, 수정하기", "코드가 짧고 객체로 다뤄요", "열 이름과 %s를 매번 적어요", 1), ("조건에 따라 달라지는 목록", "where를 추가하면 돼요", "SQL을 조건마다 따로 적어요", 1),
       ("테이블을 바꿀 때", "클래스와 비교해 변경 파일을 만들어요", "ALTER TABLE을 직접 적어요", 1), ("상품별 매출 합계 같은 집계", "가능하지만 읽기 어려워져요", "GROUP BY가 더 잘 읽혀요", 2),
       ("많은 행을 한꺼번에 수정하기", "한 행씩 조회하면 SQL이 많아져요", "UPDATE 한 번으로 끝나요", 2), ("배울 것", "SQL과 ORM을 모두 알아야 해요", "SQL만 알면 돼요", 2)]
@@ -295,7 +295,7 @@ W("when", o, "초록 글씨는 그 일에 더 알맞은 쪽이에요. 한 행씩
 # Part 4
 # =====================================================================================================================
 P4 = "4. 테이블을 만드는 변경 파일"
-o = [sec("init")] + head(P4, "alembic init으로 폴더를 만들고 env.py만 바꿔요")
+o = [sec("init")] + head(P4, "alembic init으로 폴더를 만들고 env.py 바꾸기")
 t1 = T(96, 190, 620, [("cmd", SC["init"][0]["cmd"])], 25)
 o.append(t1.html())
 FL = [("alembic.ini", "Alembic 설정 파일이에요. 그대로 둬요", GRAY), ("migrations/env.py", "어느 DB와 클래스를 비교할지 적어요", OR), ("migrations/script.py.mako", "변경 파일의 템플릿이에요. 그대로 둬요", GRAY), ("migrations/versions/", "변경 파일이 저장돼요. 아직 비어 있어요", MIG)]
@@ -367,7 +367,7 @@ t2 = T(96, t1.top + t1.h + 20, 1728, [("cmd", DT[2]["cmd"]), ("out", clean(DT[2]
 o.append(t2.html())
 o.append(t2.box(4, 3, "23 passed", GR))
 o.append(tag(t2.xs(3, t2.lines[3][1]) + 40, t2.y(3), "13강의 테스트가 ORM 코드에서도 통과해요", lt(GR), 4, 25))
-W("empty", o, "upgrade head는 아직 실행하지 않은 변경 파일을 마지막 파일까지 차례로 실행해요. head가 마지막 파일을 가리켜요. 테이블 네 개 가운데 셋은 우리가 적은 테이블이고 하나는 alembic_version이에요. 여기에는 마지막으로 실행한 파일의 번호가 한 행으로 저장돼 있어서, 다음에 upgrade를 실행하면 그 뒤의 파일만 실행해요. 변경 파일은 테이블만 만들고 상품은 저장하지 않으니, 테스트에 필요한 상품 4개는 products.sql로 넣어요. pytest를 실행하면 13강의 테스트 23개가 모두 통과해요. 테스트는 주소와 응답만 확인하므로, 안쪽 코드를 SQL에서 ORM으로 바꿔도 고칠 필요가 없어요.")
+W("empty", o, "upgrade head는 아직 실행하지 않은 변경 파일을 마지막 파일까지 차례로 실행해요. head는 마지막 파일이라는 뜻이에요. 테이블 네 개 가운데 셋은 우리가 적은 테이블이고 하나는 alembic_version이에요. 여기에는 마지막으로 실행한 파일의 번호가 한 행으로 저장돼 있어서, 다음에 upgrade를 실행하면 그 뒤의 파일만 실행해요. 변경 파일은 테이블만 만들고 상품은 저장하지 않으니, 테스트에 필요한 상품 4개는 products.sql로 넣어요. pytest를 실행하면 13강의 테스트 23개가 모두 통과해요. 테스트는 주소와 응답만 확인하므로, 안쪽 코드를 SQL에서 ORM으로 바꿔도 고칠 필요가 없어요.")
 
 DU, ST = SC["dup"][0], SC["stamp"]
 o = [sec("stamp")] + head(P4, "테이블이 이미 있는 DB에는 stamp head로 번호만 저장해요")
@@ -376,7 +376,7 @@ el = next(l for l in du if "DuplicateTable" in l and l.startswith("sqlalchemy"))
 t1 = T(96, 190, 1728, [("cmd", DU["cmd"]), ("dim", "(위쪽 화면은 줄였어요)"), ("err", el)], 25)
 o.append(t1.html())
 o.append(t1.box(1, t1.find("already exists"), 'relation "products" already exists', RED))
-o.append(note_box(96, t1.top + t1.h + 30, 1728, m("orm_demo") + "의 테이블은 " + m("orm.sql") + "로 이미 만들었어요. Alembic에는 실행 기록이 없어서 처음부터 만들려고 했어요.", RED, 1, 30))
+o.append(note_box(96, t1.top + t1.h + 30, 1728, m("orm_demo") + "의 테이블은 " + m("orm.sql") + "로 이미 만들었어요. Alembic의 실행 기록은 없어서 첫 파일부터 실행하려고 했어요.", RED, 1, 30))
 rows = [(k, l.replace("INFO  [alembic.runtime.migration] ", "")) for k, l in alem("stamp") + alem("stamp", 1)]
 t2 = T(96, t1.top + t1.h + 120, 1728, rows, 27, attrs=fade(2))
 o.append(t2.html())
