@@ -1,14 +1,19 @@
-from sqlmodel import Field, Session, SQLModel, create_engine
+from sqlalchemy import create_engine
+from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
 
 from settings import settings
 
 
-class MenuRow(SQLModel, table=True):
+class Base(DeclarativeBase):
+    pass
+
+
+class MenuRow(Base):
     __tablename__ = "menus"
 
-    id: int | None = Field(default=None, primary_key=True)
-    name: str
-    price: int
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str]
+    price: Mapped[int]
 
 
 engine = create_engine(settings.dsn, echo=True)

@@ -1,43 +1,36 @@
-from sqlmodel import CheckConstraint, Field, Identity, SQLModel, Text, text
+from sqlalchemy import CheckConstraint, ForeignKey, Identity, Text, text
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
-class MenuRow(SQLModel, table=True):
+class Base(DeclarativeBase):
+    pass
+
+
+class MenuRow(Base):
     __tablename__ = "menus"
     __table_args__ = (CheckConstraint("price > 0"),)
 
-    id: int | None = Field(
-        default=None, primary_key=True, sa_column_args=[Identity(always=True)]
-    )
-    name: str = Field(sa_type=Text)
-    price: int
-    soldOut: bool = Field(
-        default=False, sa_column_kwargs={"name": "sold_out", "server_default": text("false")}
-    )
+    id: Mapped[int] = mapped_column(Identity(always=True), primary_key=True)
+    name: Mapped[str] = mapped_column(Text)
+    price: Mapped[int]
+    soldOut: Mapped[bool] = mapped_column("sold_out", server_default=text("false"))
 
 
-class UserRow(SQLModel, table=True):
+class UserRow(Base):
     __tablename__ = "users"
 
-    id: int | None = Field(
-        default=None, primary_key=True, sa_column_args=[Identity(always=True)]
-    )
-    name: str = Field(sa_type=Text, unique=True)
-    password_hash: str = Field(sa_type=Text)
-    isAdmin: bool = Field(
-        default=False, sa_column_kwargs={"name": "is_admin", "server_default": text("false")}
-    )
+    id: Mapped[int] = mapped_column(Identity(always=True), primary_key=True)
+    name: Mapped[str] = mapped_column(Text, unique=True)
+    password_hash: Mapped[str] = mapped_column(Text)
+    isAdmin: Mapped[bool] = mapped_column("is_admin", server_default=text("false"))
 
 
-class OrderRow(SQLModel, table=True):
+class OrderRow(Base):
     __tablename__ = "orders"
     __table_args__ = (CheckConstraint("qty BETWEEN 1 AND 10"),)
 
-    id: int | None = Field(
-        default=None, primary_key=True, sa_column_args=[Identity(always=True)]
-    )
-    menuId: int = Field(foreign_key="menus.id", sa_column_kwargs={"name": "menu_id"})
-    userId: int = Field(foreign_key="users.id", sa_column_kwargs={"name": "user_id"})
-    qty: int
-    status: str = Field(
-        default="접수", sa_type=Text, sa_column_kwargs={"server_default": "접수"}
-    )
+    id: Mapped[int] = mapped_column(Identity(always=True), primary_key=True)
+    menuId: Mapped[int] = mapped_column("menu_id", ForeignKey("menus.id"))
+    userId: Mapped[int] = mapped_column("user_id", ForeignKey("users.id"))
+    qty: Mapped[int]
+    status: Mapped[str] = mapped_column(Text, server_default="접수")

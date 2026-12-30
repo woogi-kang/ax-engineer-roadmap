@@ -24,8 +24,8 @@ def mig_body(lines):
 P5 = "5. 주문에 요청 사항 더하기"
 o = [sec("memo")] + head(P5, "클래스에 한 줄을 더하면, 변경 파일은 명령이 만들어요")
 BT = F["bad/tables.py"]
-i0 = next(k for k, l in enumerate(BT) if l.startswith("    qty: int"))
-e1 = PYED(96, 190, 1728, BT, i0 + 2, i0 + 5, 23)
+i0 = next(k for k, l in enumerate(BT) if l.startswith("    qty:"))
+e1 = PYED(96, 190, 1728, BT, i0, i0 + 3, 26)
 o.append(e1.html())
 o.append(e1.lsp(1, 3, 1, OR))
 o.append(tag(e1.end(3) + 40, e1.cy(3), "얼음 빼 주세요 같은 요청 사항", lt(OR), 1, 25))
@@ -40,7 +40,7 @@ o.append(e2.html())
 o.append(e2.boxw(3, 0, "'86887ad32c57'", MIG))
 o.append(tag(e2.end(0) + 40, e2.cy(0), "앞 파일 뒤에 이어져요", lt(MIG), 3, 25))
 o.append(e2.boxw(4, e2.find("add_column"), "nullable=False", RED))
-W("memo", o, "이제 카페가 주문마다 요청 사항을 받아요. tables.py의 OrderRow에 memo 한 줄을 더하고 revision --autogenerate를 쳐요. Alembic이 orders에 memo 열이 늘었다고 알아채고 파일을 만들었어요. ALTER TABLE을 직접 적지 않아도 돼요. 파일을 열어 읽어 봐요. down_revision에 첫 파일의 번호가 있어서 그 뒤에 이어져요. add_column은 ADD COLUMN과 같고, nullable=False는 NOT NULL이라는 뜻이에요. 내릴 때는 열을 지워요. 파이썬의 default는 파일에 나오지 않아요. 여기에 다음 장의 함정이 있어요. models.py의 OrderIn과 Order, orders.py에도 memo를 한 줄씩 더해요. 화면에서는 파일의 자동 주석과 INFO 준비 줄을 줄였어요." + ALEMN)
+W("memo", o, "이제 카페가 주문마다 요청 사항을 받아요. tables.py의 OrderRow에 memo 한 줄을 더하고 revision --autogenerate를 쳐요. Alembic이 orders에 memo 열이 늘었다고 알아채고 파일을 만들었어요. ALTER TABLE을 직접 적지 않아도 돼요. 파일을 열어 읽어 봐요. down_revision에 첫 파일의 번호가 있어서 그 뒤에 이어져요. add_column은 ADD COLUMN과 같고, nullable=False는 NOT NULL이라는 뜻이에요. 내릴 때는 열을 지워요. 클래스에 적은 default는 파일에 나오지 않아요. 여기에 다음 장의 함정이 있어요. models.py의 OrderIn과 Order, orders.py에도 memo를 한 줄씩 더해요. 화면에서는 파일의 자동 주석과 INFO 준비 줄을 줄였어요." + ALEMN)
 
 NN = SC["notnull"]
 o = [sec("notnull")] + head(P5, "빈 표에서는 됐는데, 주문이 있는 표에서는 막혔어요")
@@ -55,7 +55,7 @@ o.append(tag(t2.xs(len(t2.lines) - 1, t2.lines[-1][1]) + 40, t2.y(len(t2.lines) 
 yy = t2.top + t2.h + 34
 o.append(table(96, yy, 1100, [("id", 160), ("qty", 160), ("status", 240), ("memo", 540)], [["1", "2", "접수", "무엇을 적죠?"], ["2", "1", "접수", "무엇을 적죠?"], ["3", "3", "접수", "무엇을 적죠?"]], 28, 66, attrs=fade(3), colors={(r, 3): RED for r in range(3)}))
 o.append(note_box(1240, yy + 40, 584, "이미 있던 주문 3개에는 memo 값이 없어요. 비워 둘 수 없는 열인데 채울 값을 안 알려 줘서 거절했어요.", RED, 3, 29))
-W("notnull", o, "같은 파일인데 orm_test에서는 되고 orm_demo에서는 NotNullViolation이 나요. 차이는 이미 들어 있는 주문이에요. 열을 더하는 순간 데이터베이스는 있던 줄 세 개의 memo에도 무언가를 넣어야 해요. NOT NULL이라 비워 둘 수 없고, 무엇을 넣을지는 아무도 알려 주지 않았어요. tables.py에 적은 default는 파이썬이 새 주문을 만들 때만 쓰는 값이라 데이터베이스는 몰라요. 그래서 테스트용 DB만 보고 배포하면 서비스에서 처음 실패해요. 다행히 PostgreSQL은 표를 바꾸는 명령도 되돌릴 수 있어서, 실패하면 처음 상태로 돌아가요. current를 보면 번호가 첫 파일 그대로예요. MySQL은 표를 바꾸는 명령을 이렇게 되돌리지 못해요." + ALEMN)
+W("notnull", o, "같은 파일인데 orm_test에서는 되고 orm_demo에서는 NotNullViolation이 나요. 차이는 이미 들어 있는 주문이에요. 열을 더하는 순간 데이터베이스는 있던 줄 세 개의 memo에도 무언가를 넣어야 해요. NOT NULL이라 비워 둘 수 없고, 무엇을 넣을지는 아무도 알려 주지 않았어요. tables.py에 적은 default는 SQLAlchemy가 새 주문을 INSERT할 때만 쓰는 값이라 데이터베이스는 몰라요. 그래서 테스트용 DB만 보고 배포하면 서비스에서 처음 실패해요. 다행히 PostgreSQL은 표를 바꾸는 명령도 되돌릴 수 있어서, 실패하면 처음 상태로 돌아가요. current를 보면 번호가 첫 파일 그대로예요. MySQL은 표를 바꾸는 명령을 이렇게 되돌리지 못해요." + ALEMN)
 
 o = [sec("default")] + head(P5, "있던 주문에 넣을 값을 server_default로 알려 줘요")
 t1 = T(96, 190, 1728, runs(alem("down")), 25)
@@ -79,9 +79,9 @@ e2 = PYED(96, y1 + 50, 1728, [], 1, 1, 27, lines=[bm, TABLES[ml]], attrs=fade(4)
 o.append(e2.html())
 o.append(e2.tint(4, 0, 1, RED, 0.20))
 o.append(e2.tint(4, 1, 1, GR, 0.20))
-o.append(e2.boxw(4, 1, '"server_default": ""', GR))
+o.append(e2.boxw(4, 1, 'server_default=""', GR))
 o.append(why("파일만 고치면 클래스와 표가 달라져요. " + m("check") + "는 기본값의 차이를 알려 주지 않으니 둘을 함께 고쳐요.", 5))
-W("default", o, "있던 줄에 넣을 값을 server_default로 적어 줘요. 여기서는 빈 글자예요. 먼저 orm_test에는 고치기 전 파일이 이미 들어가 있으니 downgrade -1로 한 칸 내려요. 그다음 변경 파일의 add_column 줄에 server_default를 더하고, tables.py에도 같은 값을 적어요. 아직 다른 사람에게 나누지 않은 파일이라 고쳐도 돼요. 이미 동료나 서비스에서 실행한 파일은 고치지 않고 새 파일을 더해요. Alembic은 기본값의 차이를 처음 설정에서는 비교하지 않아요. compare_server_default를 켜야 봐요. 그래서 둘을 손으로 함께 고쳐요. 빈 글자를 넣어도 되는지는 데이터마다 달라요. 어떤 열은 우선 NULL을 허락하고, 값을 채운 다음 NOT NULL로 바꾸는 세 단계로 나눠요. 화면에서는 두 파일의 앞뒤 줄을 나란히 놓으려고 두 줄만 실었어요." + ALEMN)
+W("default", o, "있던 줄에 넣을 값을 server_default로 적어 줘요. 여기서는 빈 글자예요. 먼저 orm_test에는 고치기 전 파일이 이미 들어가 있으니 downgrade -1로 한 칸 내려요. 그다음 변경 파일의 add_column 줄에 server_default를 더하고, tables.py에서는 default를 server_default로 바꿔요. 이제 데이터베이스가 빈 글자를 넣으니 default는 없어도 돼요. 아직 다른 사람에게 나누지 않은 파일이라 고쳐도 돼요. 이미 동료나 서비스에서 실행한 파일은 고치지 않고 새 파일을 더해요. Alembic은 기본값의 차이를 처음 설정에서는 비교하지 않아요. compare_server_default를 켜야 봐요. 그래서 둘을 손으로 함께 고쳐요. 빈 글자를 넣어도 되는지는 데이터마다 달라요. 어떤 열은 우선 NULL을 허락하고, 값을 채운 다음 NOT NULL로 바꾸는 세 단계로 나눠요. 화면에서는 두 파일의 앞뒤 줄을 나란히 놓으려고 두 줄만 실었어요." + ALEMN)
 
 UB, RW, MM = SC["up_both"], SC["rows"], SC["memo"]
 o = [sec("apply")] + head(P5, "두 데이터베이스가 같은 파일로 바뀌고, 주문 3개도 그대로예요")
@@ -166,7 +166,7 @@ RV = [("표와 열을 더하고 지우기", "알아채요", "drop이 보이면 �
       ("server_default", "처음 설정에서는 안 봐요", "파일과 클래스에 함께 적어요", RED), ("CHECK 조건", "처음 설정에서는 못 알아채요", "op.create_check_constraint를 직접 적어요", RED), ("있던 줄의 값 바꾸기", "하지 않아요", "op.execute로 UPDATE를 적어요", RED)]
 o.append(table(96, 190, 1728, [("바꾼 것", 480), ("--autogenerate는", 520), ("내가 할 일", 728)], [[e(c) for c in r[:3]] for r in RV], 28, 94, attrs=STAGGER(1, 100), colors={(r, 1): RV[r][3] for r in range(6)}))
 o.append(note_box(96, 880, 1728, b("자동으로 만든 파일은 초안이에요. ", MIG) + "읽고, 테스트용 DB에 먼저 올리고, 테스트를 돌린 다음 다른 DB에 올려요.", MIG, 2, 31))
-W("review", o, "autogenerate가 잘하는 것과 못하는 것을 나눠 두면 읽을 곳이 정해져요. 표와 열이 생기고 없어지는 것, 비워도 되는지는 알아채요. 이름 바꾸기는 더하기와 지우기로 나오고, 기본값은 처음 설정에서는 비교하지 않아요. CHECK 조건을 새로 넣거나 바꾼 것도 알아채지 못해서 손으로 적어요. 이름을 붙인 CHECK가 생기고 없어지는 것은 설정을 더하면 찾아 주지만, 조건의 내용이 바뀐 것은 그래도 몰라요. 이미 들어 있는 값을 바꾸는 일은 아예 하지 않아요. AI에게 변경 파일을 맡겨도 확인할 곳은 같아요. drop이 있는지, 있던 줄은 어떻게 되는지를 봐요. 기준은 Alembic 1.20 문서의 Auto Generating Migrations이고 2026년 12월 28일에 확인했어요. CHECK와 기본값은 우리 카페에서도 바꿔 보고 check가 아무 말도 하지 않는 것을 봤어요.")
+W("review", o, "autogenerate가 잘하는 것과 못하는 것을 나눠 두면 읽을 곳이 정해져요. 표와 열이 생기고 없어지는 것, 비워도 되는지는 알아채요. 이름 바꾸기는 더하기와 지우기로 나오고, 기본값은 처음 설정에서는 비교하지 않아요. CHECK 조건을 새로 넣거나 바꾼 것도 알아채지 못해서 손으로 적어요. 이름을 붙인 CHECK가 생기고 없어지는 것은 설정을 더하면 찾아 주지만, 조건의 내용이 바뀐 것은 그래도 몰라요. 이미 들어 있는 값을 바꾸는 일은 아예 하지 않아요. AI에게 변경 파일을 맡겨도 확인할 곳은 같아요. drop이 있는지, 있던 줄은 어떻게 되는지를 봐요. 기준은 Alembic 1.20 문서의 Auto Generating Migrations이고 2026년 12월 30일에 확인했어요. CHECK와 기본값은 우리 카페에서도 바꿔 보고 check가 아무 말도 하지 않는 것을 봤어요.")
 
 # =====================================================================================================================
 # Part 7
@@ -231,17 +231,17 @@ o = [sec("e_venv")] + head(P7, "분명히 넣은 패키지가 없다고 하면, 
 pth = next(l for l in ov if "cafe-api/.venv" in l)
 pth = pth.strip("│ ").strip()
 last_ = next(l for l in reversed(ov) if l.startswith("ModuleNotFoundError"))
-t1 = T(96, 190, 1728, [("cmd", UA["cmd"]), ("ok", " + sqlmodel==" + PK["sqlmodel"]), ("dim", "(다른 줄은 줄였어요)"), ("cmd", OV["cmd"]), ("dim", "(위쪽 화면은 줄였어요)"), ("out", pth), ("dim", "(중간 화면은 줄였어요)"), ("err", last_)], 26, "서버 터미널 · ~/cafe-orm")
+t1 = T(96, 190, 1728, [("cmd", UA["cmd"]), ("ok", " + sqlalchemy==" + PK["sqlalchemy"]), ("dim", "(다른 줄은 줄였어요)"), ("cmd", OV["cmd"]), ("dim", "(위쪽 화면은 줄였어요)"), ("out", pth), ("dim", "(중간 화면은 줄였어요)"), ("err", last_)], 26, "서버 터미널 · ~/cafe-orm")
 o.append(t1.html())
 i_ = t1.find("cafe-api/.venv")
 o.append(t1.box(1, i_, "/Users/haneul/cafe-api/.venv", RED))
 o.append(tag(t1.xs(i_, t1.lines[i_][1]) + 40, t1.y(i_), "옛 폴더의 파이썬", lt(RED), 1, 26))
-o.append(t1.box(1, t1.find("ModuleNotFoundError"), "No module named 'sqlmodel'", RED))
+o.append(t1.box(1, t1.find("ModuleNotFoundError"), "No module named 'sqlalchemy'", RED))
 yy = t1.top + t1.h + 50
 o.append(fix(yy, m("rm -rf .venv", SRV) + "로 지우고 " + m("uv sync", SRV) + "로 다시 만들어요", 2))
 o.append(note_box(96, yy + 90, 1728, "가상 환경은 언제든 지우고 다시 만들 수 있어요. 무엇을 넣을지는 " + m("pyproject.toml") + "과 " + m("uv.lock") + "에 적혀 있으니까요.", GR, 3, 30))
 o.append(caption(yy + 180, "폴더를 옮기거나 이름을 바꾼 다음에도 똑같이 새로 만들어요", 4, size=34))
-W("e_venv", o, "2파트에서 .venv를 지운 까닭이 이 화면이에요. 복사한 .venv를 그대로 두고 uv add를 하면 새 폴더에 잘 들어가요. 그런데 서버를 켜는 fastapi 명령의 첫 줄에는 옛 폴더의 파이썬이 적혀 있어서, 옛 폴더의 패키지만 찾아요. 오류에 나온 경로를 읽으면 바로 알 수 있어요. cafe-orm에서 켰는데 cafe-api의 .venv가 나와요. 폴더를 옮기거나 이름을 바꿨을 때도 같은 오류가 나요. 이 화면은 main.py 맨 위에 import sqlmodel을 넣고 돌린 결과예요." + REALN)
+W("e_venv", o, "2파트에서 .venv를 지운 까닭이 이 화면이에요. 복사한 .venv를 그대로 두고 uv add를 하면 새 폴더에 잘 들어가요. 그런데 서버를 켜는 fastapi 명령의 첫 줄에는 옛 폴더의 파이썬이 적혀 있어서, 옛 폴더의 패키지만 찾아요. 오류에 나온 경로를 읽으면 바로 알 수 있어요. cafe-orm에서 켰는데 cafe-api의 .venv가 나와요. 폴더를 옮기거나 이름을 바꿨을 때도 같은 오류가 나요. 이 화면은 main.py 맨 위에 import sqlalchemy를 넣고 돌린 결과예요." + REALN)
 
 # =====================================================================================================================
 # Part 8
@@ -269,7 +269,7 @@ for k, (n_, t_, s_, c_) in enumerate(ST_):
 o.append(note_box(96, 480, 830, b("2번이 먼저인 까닭") + "<br>열이 하나 더 있어도 옛 코드는 잘 돌아요. 반대로 새 코드가 먼저 켜지면 7파트의 500이 나요.", MIG, 4, 30))
 o.append(note_box(990, 480, 834, b("서버를 켤 때마다 실행하지 않아요") + "<br>서버를 여러 대 켜면 같은 파일을 동시에 실행하려고 해요. 켜기 전에 따로 한 번만 해요.", OR, 4, 30))
 o.append(table(96, 690, 1728, [("바꾸는 것", 520), ("안전한 순서", 1208)], [["열 더하기", "표를 올리고, 새 코드를 켜요. server_default가 있으면 옛 코드의 INSERT도 통과해요"], ["열 지우기", "그 열을 안 쓰는 코드를 먼저 켜고, 다음 배포에서 지워요"]], 28, 92, attrs=STAGGER(5, 110)))
-W("deploy", o, "배포 순서는 표가 먼저, 코드가 나중이에요. memo 열이 생겨도 옛 코드는 그 열을 모르고 지나가요. INSERT에 memo가 없어도 server_default가 채워 줘요. 반대로 코드를 먼저 켜면 없는 열을 찾다가 500이 나요. 열을 지울 때는 거꾸로예요. 쓰지 않는 코드부터 켜고 나중에 지워요. FastAPI 공식 문서도 서비스에서는 앱을 켜기 전에 도는 별도의 스크립트로 변경 파일을 실행하라고 적었어요. 표가 크면 열을 바꾸는 동안 다른 요청이 기다릴 수 있으니, 손님이 적은 시간에 해요. 배포 자체는 19강과 클라우드 과목에서 배워요. 이 장은 설명이고 실제 서비스에 배포해 본 결과는 아니에요. FastAPI 문서는 SQL (Relational) Databases 쪽을 2026년 12월 28일에 확인했어요.")
+W("deploy", o, "배포 순서는 표가 먼저, 코드가 나중이에요. memo 열이 생겨도 옛 코드는 그 열을 모르고 지나가요. INSERT에 memo가 없어도 server_default가 채워 줘요. 반대로 코드를 먼저 켜면 없는 열을 찾다가 500이 나요. 열을 지울 때는 거꾸로예요. 쓰지 않는 코드부터 켜고 나중에 지워요. FastAPI 공식 문서도 서비스에서는 앱을 켜기 전에 도는 별도의 스크립트로 변경 파일을 실행하라고 적었어요. 표가 크면 열을 바꾸는 동안 다른 요청이 기다릴 수 있으니, 손님이 적은 시간에 해요. 배포 자체는 19강과 클라우드 과목에서 배워요. 이 장은 설명이고 실제 서비스에 배포해 본 결과는 아니에요. FastAPI 문서는 SQL (Relational) Databases 쪽을 2026년 12월 30일에 확인했어요.")
 
 # =====================================================================================================================
 # wrap-up
@@ -279,7 +279,7 @@ o = [sec("trouble")] + head(PW_, "막힐 때 보는 표")
 TRB = [("UndefinedColumn … does not exist", "표를 아직 안 올렸어요", "alembic upgrade head"), ("DuplicateTable … already exists", "이미 표가 있는 DB예요", "check로 보고 alembic stamp head"),
        ("NotNullViolation … null values", "있던 줄에 넣을 값이 없어요", "server_default를 파일과 클래스에"), ("Target database is not up to date", "실행 안 한 파일이 있어요", "alembic upgrade head"),
        ("Can't locate revision", "실행한 파일이 폴더에 없어요", "Git에서 파일 되살리기"), ("200인데 저장이 안 돼요", "commit을 빼먹었어요", "session.commit()"),
-       ("No module named 'sqlmodel'", "복사한 .venv예요", "rm -rf .venv 다음 uv sync")]
+       ("No module named 'sqlalchemy'", "복사한 .venv예요", "rm -rf .venv 다음 uv sync")]
 o.append(table(96, 196, 1728, [("보이는 것", 660), ("원인", 480), ("해결", 588)], [[e(c) for c in r] for r in TRB], 26, 94, colors={(r, 0): RED for r in range(len(TRB))}, mono_cols=(0, 2)))
 W("trouble", o, "오늘 만난 오류를 한 표에 모았어요. 앞의 다섯은 표, 클래스, 변경 파일, DB의 번호 가운데 무엇이 뒤처졌는지의 문제예요. alembic current로 DB가 어디 있는지, alembic check로 클래스와 표가 같은지 보면 대부분 풀려요. commit을 빼먹은 것은 오류가 나지 않으니 테스트로 잡아요. 오류가 길게 나오면 맨 아래에서 위로 읽어요.")
 
@@ -289,7 +289,7 @@ for k, (t_, s_, c_) in enumerate((("tables.py 고치기", "클래스에 한 줄"
     o.append(nbox(x, 200, 396, 140, t_, c_, s_, k + 1, fs=30))
     if k:
         o.append(arrow(x - 44, 270, x - 6, 270, GRAY, k + 1, 6, 18))
-RCP = [("메뉴 읽기", "conn.execute(\"SELECT …\")", "session.exec(select(MenuRow))"), ("저장", "함수가 끝나면 저절로", "session.commit()"), ("표 바꾸기", "cafe.sql 다시 넣기", "alembic upgrade head"), ("있던 주문", "모두 사라져요", "그대로 남아요"), ("테스트", "23개", "24개. 요청 사항까지")]
+RCP = [("메뉴 읽기", "conn.execute(\"SELECT …\")", "session.scalars(select(MenuRow))"), ("저장", "함수가 끝나면 저절로", "session.commit()"), ("표 바꾸기", "cafe.sql 다시 넣기", "alembic upgrade head"), ("있던 주문", "모두 사라져요", "그대로 남아요"), ("테스트", "23개", "24개. 요청 사항까지")]
 o.append(table(96, 390, 1728, [("", 380), ("13강", 620), ("14강", 728)], [[e(c) for c in r] for r in RCP], 27, 68, attrs=STAGGER(5, 80), colors={(r, 2): SRV for r in range(len(RCP))}, mono_cols=(1, 2)))
 o.append(f'<div{rise(6)} style="position:absolute;left:96px;top:826px;width:1728px;height:140px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:28px;padding:0 36px">'
          + p(f"font-size:28px;font-weight:700;color:{RC};white-space:nowrap", "해 보기")

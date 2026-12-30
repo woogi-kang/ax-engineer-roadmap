@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException
-from sqlmodel import select
+from sqlalchemy import select
 
 from auth import get_user
 from db import get_session
@@ -14,7 +14,7 @@ def read_orders(user=Depends(get_user), session=Depends(get_session)) -> list[Or
     query = select(OrderRow).order_by(OrderRow.id)
     if not user.isAdmin:
         query = query.where(OrderRow.userId == user.id)
-    return session.exec(query).all()
+    return session.scalars(query).all()
 
 
 @router.post("", status_code=201)

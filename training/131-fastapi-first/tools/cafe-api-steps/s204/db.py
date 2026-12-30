@@ -1,4 +1,5 @@
-from sqlmodel import Session, create_engine
+from sqlalchemy import create_engine
+from sqlalchemy.orm import Session
 
 from settings import settings
 
