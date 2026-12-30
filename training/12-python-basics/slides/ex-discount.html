@@ -14,5 +14,5 @@
 <p data-build-in="fade order 4" style="position:absolute;left:1230px;top:693px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.45;color:#A33131">← 하나도 안 맞아서 False</p>
 <div data-build-in="fade order 5" style="position:absolute;left:183px;top:574px;width:1011px;height:44px;background:rgba(36,89,201,.13);border-radius:6px"></div>
 <p data-build-in="fade order 5" style="position:absolute;left:1230px;top:747px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.45;color:#5A3BB8">← not False · 회원이 아닌가요?</p>
-<aside>쇼핑몰의 두 가지 혜택을 조건으로 적었어요. 무료 배송은 15000원 이상이고 쿠폰도 있어야 해서 and로 이어요. 18500 &gt;= 15000이 True, has_coupon이 True라서 True and True는 True예요. 할인은 회원이거나 50000원 이상이면 돼서 or로 이어요. 회원이 아니고 18500원이라 False or False는 False예요. 4파트의 순서대로 비교를 먼저 하고 and, or를 나중에 해서 괄호가 없어도 돼요. not is_member는 '회원이 아닌가요?'라는 질문이라 True예요. True, False를 담는 이름은 is_, has_로 시작하면 질문처럼 읽혀요. 출력은 hello-uv 커널에서 실제로 실행한 결과예요.</aside>
+<aside>쇼핑몰의 두 가지 혜택을 조건으로 적었어요. 무료 배송은 15000원 이상이고 쿠폰도 있어야 해서 and로 이어요. 18500 &gt;= 15000이 True이고 has_coupon도 True라서 결과는 True예요. 할인은 회원이거나 50000원 이상이면 돼서 or로 이어요. 회원이 아니고 금액도 18500원이라 False or False, 결과는 False예요. 4파트에서 배운 순서대로 비교를 먼저 하고 and, or를 나중에 처리하기 때문에 괄호가 없어도 돼요. is_member가 False라서 not is_member는 True이고, 비회원이라는 뜻이에요. True나 False를 담는 변수 이름은 is_, has_로 시작하면 질문처럼 읽혀요. 출력은 hello-uv 커널에서 실제로 실행한 결과예요.</aside>
 </section>

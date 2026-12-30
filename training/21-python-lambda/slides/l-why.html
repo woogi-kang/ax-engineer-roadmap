@@ -10,9 +10,9 @@
 <div data-build-in="lspot order 2" data-ly="496" data-lh="174" data-bg="#FFFFFF" data-bar="#1E5FA8" style="position:absolute;left:181px;top:196px;width:1215px;height:542px"></div>
 <p data-build-in="fade order 2" style="position:absolute;left:813px;top:531px;font-size:32px;font-weight:700;line-height:1.45;color:#1E5FA8;white-space:nowrap">← 500원 내리는 세 줄</p>
 <div data-build-in="lspot-off order 3" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
-<p data-build-in="fade order 3" style="position:absolute;left:813px;top:387px;font-size:30px;font-weight:700;line-height:1.45;color:#B26A00;white-space:nowrap">← 계산은 여기만 달라요</p>
-<p data-build-in="fade order 3" style="position:absolute;left:813px;top:619px;font-size:30px;font-weight:700;line-height:1.45;color:#B26A00;white-space:nowrap">← 계산은 여기만 달라요</p>
+<p data-build-in="fade order 3" style="position:absolute;left:813px;top:387px;font-size:30px;font-weight:700;line-height:1.45;color:#B26A00;white-space:nowrap">← 계산이 다른 곳</p>
+<p data-build-in="fade order 3" style="position:absolute;left:813px;top:619px;font-size:30px;font-weight:700;line-height:1.45;color:#B26A00;white-space:nowrap">← 계산이 다른 곳</p>
 <div data-build-in="rise order 4" style="position:absolute;left:1030px;top:700px;width:794px;height:180px;background:#FFFFFF;border-radius:20px;box-shadow:0 1px 0 #E1DED6,0 14px 34px rgba(29,35,48,0.16);padding:28px 34px;display:flex;flex-direction:column;justify-content:center;gap:12px"><p style="font-size:26px;font-weight:700;color:#0F7C86">map과 lambda로 적으면 한 줄이에요</p><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;color:#1D2330;white-space:pre">up = list(map(lambda p: p + 500, prices))</p></div>
-<p id="caption" style="position:absolute;left:96px;top:944px;width:1728px;font-size:34px;font-weight:700;line-height:1.4;color:#1D2330">변수 이름을 빼면 p + 500과 p - 500만 달라요.</p>
-<aside>변수 이름을 빼면 두 코드는 더하고 빼는 부분만 달라요. 우리 문구의 상품을 외부 판매처 두 곳에 등록하면서, 한 곳에는 500원 올린 가격을, 다른 곳에는 500원 내린 가격을 보내요. 빈 리스트를 만들고, for로 가격을 꺼내고, append로 추가하는 세 줄이 두 번 나와요. 계산이 다른 곳은 p + 500과 p - 500뿐이에요. 값마다 같은 계산을 해서 새 리스트를 만드는 코드는 앞으로도 자주 나와요. 오른쪽 아래 한 줄이 이번 챕터에서 배울 코드예요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요. 출력은 실제로 실행한 결과예요.</aside>
+<p id="caption" style="position:absolute;left:96px;top:944px;width:1728px;font-size:34px;font-weight:700;line-height:1.4;color:#1D2330">변수 이름을 빼면 두 코드는 계산만 달라요.</p>
+<aside>가격을 올리는 코드와 내리는 코드는 변수 이름을 빼면 계산만 달라요. 우리 문구의 상품을 외부 판매처 두 곳에 등록하면서, 한 곳에는 500원 올린 가격을, 다른 곳에는 500원 내린 가격을 보내요. 그래서 빈 리스트를 만들고, for로 가격을 꺼내고, append로 추가하는 세 줄이 두 번 나와요. 앞의 세 줄에서는 p + 500을, 뒤의 세 줄에서는 p - 500을 계산해요. 값마다 같은 계산을 해서 새 리스트를 만들 때마다 이 세 줄을 다시 적어야 해요. 이번 챕터에서는 이 세 줄을 오른쪽 아래처럼 한 줄로 적어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요. 출력은 실제로 실행한 결과예요.</aside>
 </section>

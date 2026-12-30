@@ -1,6 +1,6 @@
 <section id="s-big" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
 <p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#1E5FA8">1. 왜 필요한가</p>
-<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">기본값은 미리 정한 값, 변수는 함수 안과 밖이 달라요</h2>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">기본값과 함수 안팎의 변수</h2>
 <p data-build-in="fade order 1" style="position:absolute;left:96px;top:226px;font-size:28px;font-weight:700;color:#A0620A">기본값</p>
 <p data-build-in="fade order 1" style="position:absolute;left:96px;top:290px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:34px;font-weight:700;color:#1D2330;white-space:pre">def order(product_name, size="A5"):</p>
 <div data-build-in="rise order 1" style="position:absolute;left:96px;top:380px;width:300px;height:220px;border:3px dashed #B4B9C3;border-radius:20px;display:flex;flex-direction:column;overflow:hidden"><p style="height:64px;flex:none;background:#ECEAE3;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;line-height:64px;padding:0 22px;color:#1D2330">product_name</p><p style="flex:1;font-size:28px;font-weight:700;color:#6A7180;text-align:center;line-height:150px">꼭 넣어요</p></div>
@@ -14,5 +14,5 @@
 <p data-delay="300" data-build-in="fade order 4" style="position:absolute;left:1440px;top:572px;font-size:44px;font-weight:900;line-height:1.2;color:#A33131">✕</p>
 <p data-delay="300" data-build-in="fade order 4" style="position:absolute;left:1500px;top:640px;font-size:28px;font-weight:700;line-height:1.45;color:#A33131;white-space:nowrap">밖에서는 못 써요</p>
 <p id="caption" data-build-in="rise order 5" style="position:absolute;left:96px;top:944px;width:1728px;font-size:34px;font-weight:700;line-height:1.4;color:#1D2330">함수 안에서는 바깥 변수를 읽을 수 있지만, 밖에서는 안쪽 변수를 쓸 수 없어요.</p>
-<aside>왼쪽은 기본값이에요. def 줄에서 size에 "A5"를 정해 두면 호출할 때 빼도 A5가 들어가요. 오른쪽은 변수를 쓸 수 있는 범위예요. 노트북에서 함수 밖에 만든 변수는 전역 변수, 함수 안에서 만든 변수와 매개변수는 지역 변수라고 해요. 함수 안에서는 바깥 변수를 읽을 수 있지만, 밖에서는 함수 안의 변수를 쓸 수 없어요. 함수가 끝나면 안에서 만든 변수가 사라지기 때문이에요.</aside>
+<aside>왼쪽 그림은 기본값이에요. def 줄에서 size에 "A5"를 정해 두면 호출할 때 빼도 A5가 들어가요. 오른쪽은 변수를 쓸 수 있는 범위예요. 노트북에서 함수 밖에 만든 변수는 전역 변수, 함수 안에서 만든 변수와 매개변수는 지역 변수라고 해요. 함수 안에서는 바깥 변수를 읽을 수 있어요. 반대로 안에서 만든 변수는 함수가 끝나면 사라져서 밖에서 쓸 수 없어요.</aside>
 </section>

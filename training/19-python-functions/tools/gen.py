@@ -251,8 +251,7 @@ def rows_table(left, top, widths, header, rows, order0=1, rh=78, fs=28, ids=None
 
 
 EB1, EB2, EB3, EB4, EB5, EB6 = "1. 왜 필요한가", "2. 정의와 호출", "3. 매개변수와 인자", "4. return", "5. 오류와 함정", "6. 실습"
-REAL = " 출력은 실제로 실행한 결과예요."
-NEWK = " 이 파트는 새 커널이라 셀 번호가 [1]부터예요."
+NEWK = " 이 파트는 새 커널에서 실행해서 셀 번호가 다시 [1]부터 시작해요."
 PRICES = 'prices = {"note": 4500, "pen": 5000, "stamp": 6500}'
 
 
@@ -266,12 +265,12 @@ for line, c in [("def calc_total(cart, prices):", "#9DBDEB"), ("    total = 0", 
     cov.append(p(f"font-family:{MONO};font-size:38px;font-weight:700;line-height:1.5;color:{c};white-space:pre", e(line) if line else "&#160;"))
 cov.append('</div>')
 cov.append(shine(2, "cov-code"))
-W("cover", cov, "이번 챕터부터 함수를 배워요. 자주 쓰는 코드에 이름을 붙여 두고, 필요할 때 그 이름으로 실행해요. 함수에 값을 넣고 결과를 받는 데까지 다뤄요. 기본값, 지역 변수와 전역 변수는 9강에서 이어서 배워요. 6, 7강과 같은 온라인 문구 쇼핑몰 예제를 써요.", ("intro", "들어가기"))
+W("cover", cov, "이번 챕터부터 함수를 배워요. 함수는 자주 쓰는 코드에 이름을 붙여 두고, 필요할 때 그 이름으로 실행하는 기능이에요. 오늘은 함수에 값을 넣고 결과를 받는 데까지 다루고, 기본값과 지역 변수, 전역 변수는 9강에서 배워요. 예제는 6, 7강과 같은 온라인 문구 쇼핑몰이에요.", ("intro", "들어가기"))
 
 ORDER.append("toc")
 
 # ---------- ready: plain checklist and four steps, no cards ----------
-o = [sec("ready")] + head("들어가기", "7강에서 이어서 해요", JP)
+o = [sec("ready")] + head("들어가기", "7강에서 쓰던 노트북 이어서 쓰기", JP)
 done = [("hello-uv 노트북, 커널 .venv", "터미널과 Git 10강"), ("변수 이름 규칙, Restart", "터미널과 Git 11강"), ("f-string, 리스트, for, 튜플 꺼내 담기", "2강"), ("딕셔너리 prices[\"pen\"], None", "4강"), ("if, elif, else", "6강"), ("range, while, break", "7강")]
 for i, (a_, b_) in enumerate(done):
     o.append(f'<div{bi("rise", 1)}{DELAY(i * 90)} style="position:absolute;left:96px;top:{220 + i * 112}px;width:800px;height:100px;display:flex;flex-direction:row;gap:24px;align-items:center;border-bottom:2px solid {LINE}">'
@@ -281,15 +280,15 @@ for i, (a_, b_) in enumerate(done):
 o.append(p(f"position:absolute;left:1000px;top:236px;font-size:36px;font-weight:700;color:{JP}", "노트북 다시 열기", bi("rise", 2)))
 steps_ = [p(f"font-size:32px;color:{INK}", "VS Code로 hello-uv 폴더 열기"),
           p(f"font-size:32px;color:{INK}", "탐색기에서") + p(f"font-family:{MONO};font-size:30px;font-weight:700;color:{JP}", NB) + p(f"font-size:32px;color:{INK}", "열기"),
-          p(f"font-size:32px;color:{INK}", "오른쪽 위 커널이 .venv인지 보기"),
+          p(f"font-size:32px;color:{INK}", "오른쪽 위 커널이 .venv인지 확인"),
           p(f"font-size:32px;color:{INK}", "셀에 적고") + kbd("Shift+Enter", 26) + p(f"font-size:32px;color:{INK}", "로 실행")]
 for i, inner in enumerate(steps_):
     o.append(f'<div{bi("rise", 2)}{DELAY(90 + i * 90)} style="position:absolute;left:1000px;top:{320 + i * 112}px;width:824px;height:100px;display:flex;flex-direction:row;gap:20px;align-items:center;border-bottom:2px solid {LINE}">' + num(i + 1, JP, 36) + inner + '</div>')
-o.append(caption("기억나지 않는 내용이 있으면 왼쪽에 적힌 챕터를 먼저 다시 봐요.", 920, 3))
-W("ready", o, "터미널과 Git 10강에서 만든 hello-uv 폴더를 VS Code로 열고, 1강부터 쓰던 basics.ipynb를 다시 열어요. 터미널과 Git 11강의 변수 이름 규칙은 함수 이름에도 그대로 써요. 2강의 f-string과 for, 튜플 꺼내 담기, 4강의 딕셔너리와 None, 6강의 if, 7강의 반복을 함수 안에서 그대로 써요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 셀 번호는 파트마다 [1]부터 다시 셌어요.")
+o.append(caption("기억나지 않는 내용은 왼쪽에 적힌 강의에서 먼저 다시 봐요.", 920, 3))
+W("ready", o, "터미널과 Git 10강에서 만든 hello-uv 폴더를 VS Code로 열고, 1강부터 쓰던 basics.ipynb를 다시 열어요. 터미널과 Git 11강에서 배운 변수 이름 규칙은 함수 이름에도 똑같이 적용돼요. 2강의 f-string과 for, 튜플 꺼내 담기, 4강의 딕셔너리와 None, 6강의 if, 7강의 반복은 함수를 만들 때 다시 써요. 슬라이드에 적힌 출력은 모두 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 파트마다 새 커널을 띄워서 셀 번호도 파트마다 [1]부터 시작해요.")
 
 # ---------- part 1 ----------
-o = [sec("f-why")] + head(EB1, "같은 계산을 고객마다 복사하고 있어요", K1)
+o = [sec("f-why")] + head(EB1, "고객마다 복사한 합계 계산", K1)
 WHY = [PRICES, 'cart = ["note", "stamp"]', "total = 0", "for name in cart:", "    total += prices[name]", 'print(f"합계 {total:,}원")', 'cart = ["pen", "pen", "stamp"]', "total = 0", "for name in cart:", "    total += prices[name]", 'print(f"합계 {total:,}원")']
 T, FS, CW = 200, 32, 1160
 TX = 96 + CW + 40
@@ -299,11 +298,11 @@ o.append(lspot(1, *CB, T + 10 + 2 * LH(FS), 4 * LH(FS), bar=K1))
 o.append(tag(TX, (ly(T, 2, FS) + ly(T, 5, FS)) / 2, "첫 고객 합계 4줄", K1, 1))
 o.append(lspot(2, *CB, T + 10 + 7 * LH(FS), 4 * LH(FS), bar=K1))
 o.append(lspot_off(3))
-o.append(tag(TX, (ly(T, 7, FS) + ly(T, 10, FS)) / 2, "둘째 고객, 글자까지 같은 4줄", K1, 2))
+o.append(tag(TX, (ly(T, 7, FS) + ly(T, 10, FS)) / 2, "둘째 고객도 똑같은 4줄", K1, 2))
 o.append(tag(TX, oy(T, 11, 0, FS), "주문이 늘면 또 복사해야 해요", RED, 3, lead=False))
-o.append(tag(TX, oy(T, 11, 1, FS), "할인이 생기면 모두 찾아 고쳐요", RED, 3, lead=False))
-o.append(caption("함수는 코드 여러 줄에 이름을 붙이고, 그 이름으로 실행하는 기능이에요.", 944, 4))
-W("f-why", o, "같은 계산을 고객마다 복사하면 코드가 길어지고, 고칠 때 한 곳을 빠뜨리기 쉬워요. 4강의 가격표 딕셔너리로 장바구니 합계를 구했어요. 첫 고객과 둘째 고객의 계산 4줄이 글자 하나까지 똑같고 장바구니만 달라요. 주문이 늘면 이 4줄을 계속 복사해야 해요. 할인 규칙이 생기면 복사한 곳을 모두 찾아서 고쳐야 하고, 한 곳만 빠뜨려도 고객마다 금액이 달라져요. 이 4줄을 함수로 만들면 고칠 곳이 한 곳으로 줄어요." + NEWK + REAL, ("p1", "왜 필요한가"))
+o.append(tag(TX, oy(T, 11, 1, FS), "할인이 생기면 모두 고쳐야 해요", RED, 3, lead=False))
+o.append(caption("함수는 코드 여러 줄을 묶어 이름을 붙이고, 그 이름으로 실행하는 기능이에요.", 944, 4))
+W("f-why", o, "4강에서 만든 가격표 딕셔너리로 고객 두 명의 장바구니 합계를 구했어요. 두 고객은 장바구니만 다르고, 합계를 구하는 4줄은 글자 하나까지 똑같아요. 이대로라면 주문이 늘 때마다 4줄을 또 복사해야 해요. 할인 규칙이 생기면 복사한 곳을 모두 찾아 고쳐야 하는데, 한 곳만 빠뜨려도 고객마다 금액이 달라져요. 이 4줄을 함수로 만들면 고칠 곳이 한 곳으로 줄어요." + NEWK, ("p1", "왜 필요한가"))
 
 # f-big: three functions; each result flies out of its function
 o = [sec("f-big")] + head(EB1, "함수에 값을 넣으면 결과가 나와요", K1)
@@ -324,26 +323,26 @@ for i, (inp, name, res, c, bg) in enumerate(MACH):
     o.append(f'<div data-build-in="fly order {i + 1}" data-from="m-{name}" style="position:absolute;left:{OX}px;top:{y + 18}px;height:64px;display:flex;align-items:center">' + mono(res, 30, INK, bg, f"border:3px solid {c}") + '</div>')
 T2, FS2 = 660, 28
 o += cell({"id": "c-big", "lines": ['cart = ["note", "stamp"]', "print(len(cart))", "print(sorted([6500, 4500, 5000]))", "print(sum([4500, 6500]))"], "n": 2, "out": ["2", "[4500, 5000, 6500]", "11000"]}, 96, T2, 1000, FS2, attrs=bi("rise", 4))
-o.append(tag(96 + 1000 + 40, ly(T2, 1.5, FS2), "2강에서 써 본 함수들이에요", K1, 4))
-o.append(tag(96 + 1000 + 40, oy(T2, 4, 1, FS2), "오늘은 이런 함수를 def로 만들어요", INK, 5, 32, lead=False))
-W("f-big", o, "함수는 괄호 안에 넣은 값으로 정해진 일을 하고 결과를 내놓아요. 2강에서 len, sum, sorted를 함수라고 불렀어요. len에 장바구니를 넣으면 2가 나오고, sorted에 가격 리스트를 넣으면 작은 순서로 정렬한 리스트가 나와요. 지금까지는 파이썬에 이미 있는 함수만 썼어요. 오늘은 앞 장의 합계 계산 같은 코드를 직접 함수로 만들어요." + REAL)
+o.append(tag(96 + 1000 + 40, ly(T2, 1.5, FS2), "2강에서 이미 써 본 함수예요", K1, 4))
+o.append(tag(96 + 1000 + 40, oy(T2, 4, 1, FS2), "오늘은 함수를 def로 직접 만들어요", INK, 5, 32, lead=False))
+W("f-big", o, "2강에서 쓴 len, sorted, sum이 모두 함수예요. 괄호 안에 값을 넣으면 함수마다 정해진 계산을 하고, 그 결과가 나와요. len에 장바구니를 넣으면 상품 개수인 2가, sorted에 가격 리스트를 넣으면 작은 값부터 정렬한 리스트가 나와요. 지금까지는 파이썬에 이미 있는 함수만 썼는데, 오늘은 앞 장의 합계 계산을 비롯해 필요한 함수를 직접 만들어요.")
 
 o = [sec("f-min")] + head(EB1, "def로 만들고, 이름()으로 호출해요", K1)
 T, FS, CW = 220, 48, 1000
 o += cell({"id": "c-min", "lines": ["def hello():", '    print("어서 오세요")', "", "hello()", "hello()"], "n": 3, "out": ["어서 오세요", "어서 오세요"]}, 96, T, CW, FS, sel="c-min")
 TX = 96 + CW + 48
 o.append(hl(96, T, CW, 0, 2, "mark", 1, FS))
-o.append(tag(TX, ly(T, 0.5, FS), "정의: 만들어 두기", K1, 1, 36))
+o.append(tag(TX, ly(T, 0.5, FS), "정의: 함수 만들기", K1, 1, 36))
 o.append(hl(96, T, CW, 3, 2, "run", 2, FS))
-o.append(tag(TX, ly(T, 3.5, FS), "호출: 실행하기", GR, 2, 36))
+o.append(tag(TX, ly(T, 3.5, FS), "호출: 함수 실행하기", GR, 2, 36))
 for j in range(2):
     o.append(link(3, lx(96, "hello()", FS) + 24, ly(T, 3 + j, FS), lx(96, "어서 오세요", FS) + 24, oy(T, 5, j, FS), OR, 4))
 o.append(tag(TX, (oy(T, 5, 0, FS) + oy(T, 5, 1, FS)) / 2, "두 번 호출해서 두 번 출력돼요", OR, 3, 36, lead=False))
-o.append(caption("본문은 한 번만 적고, 호출한 만큼 실행돼요.", 900, 4))
-W("f-min", o, "def로 함수를 만들고, 이름 뒤에 괄호를 적어 호출해요. def 다음에 함수 이름 hello와 빈 괄호, 콜론을 적어요. 다음 줄은 4칸 들여써서 함수가 할 일을 적어요. 여기까지가 함수를 만드는 정의예요. 아래 hello()는 만든 함수를 실행하는 호출이에요. 두 번 호출해서 어서 오세요가 두 번 출력됐어요." + REAL)
+o.append(caption("본문은 한 번만 적었지만, 호출한 횟수만큼 실행돼요.", 900, 4))
+W("f-min", o, "def 다음에 함수 이름 hello와 빈 괄호, 콜론을 적고, 다음 줄에 함수에서 실행할 코드를 4칸 들여써요. 여기까지가 함수를 만드는 정의예요. 만든 함수를 실행하려면 아래처럼 이름 뒤에 괄호를 적어 hello()라고 호출해요. 두 번 호출했더니 어서 오세요가 두 번 출력됐어요.")
 
 # ---------- part 2 ----------
-o = [sec("d-shape")] + head(EB2, "def 문은 다섯 부분으로 이루어져요", K2)
+o = [sec("d-shape")] + head(EB2, "def 문의 다섯 부분", K2)
 PT, PX, FSP = 330, 96, 96
 CH = FSP * 0.6
 X0 = PX + 72                         # text left inside the panel
@@ -353,7 +352,7 @@ o.append(f'<div style="position:absolute;left:{PX}px;top:{PT}px;width:1728px;hei
 o.append(f'<div{bi("fade", 2)} style="position:absolute;left:{X0}px;top:{L2Y - LH(FSP) / 2 + 10:.0f}px;width:{4 * CH:.0f}px;height:{LH(FSP) - 20:.0f}px;background:rgba(122,214,140,0.28);border-radius:10px"></div>')
 o.append(p(f"position:absolute;left:{X0}px;top:{PT + 44}px;font-family:{MONO};font-size:{FSP}px;font-weight:700;line-height:1.45;color:#E6E9EF;white-space:pre",
            '<span style="color:#9DBDEB">def</span> <span style="color:#E3B877">hello</span><span style="color:#8FD8DE">()</span><span style="color:#F2A0A0">:</span><br>    print("어서 오세요")'))
-PIECES = [("def", 0, 3, "만든다는 표시", BL, 0), ("hello", 4, 5, "함수 이름", OR, 0), ("()", 9, 2, "매개변수 자리", TEAL, 1), (":", 11, 1, "콜론 (if, for와 같아요)", RED, 2)]
+PIECES = [("def", 0, 3, "함수를 만든다는 뜻", BL, 0), ("hello", 4, 5, "함수 이름", OR, 0), ("()", 9, 2, "매개변수 자리", TEAL, 1), (":", 11, 1, "콜론 (if, for와 같아요)", RED, 2)]
 LBL_Y = [230, 230, 230, 230]
 lab_x = [X0 - 10, X0 + 4 * CH + 60, X0 + 9 * CH + 120, X0 + 12 * CH + 240]
 for k, (t_, c0, n_, lab, col, _) in enumerate(PIECES):
@@ -364,27 +363,27 @@ for k, (t_, c0, n_, lab, col, _) in enumerate(PIECES):
 IND_X = X0 + 2 * CH
 o.append(leader([(IND_X, 780), (IND_X, L2Y + LH(FSP) / 2 - 6)], GR, 2))
 o.append(p(f"position:absolute;left:{IND_X - 30:.0f}px;top:790px;font-size:30px;font-weight:700;color:{GR};white-space:nowrap", "4칸 들여쓴 줄이 함수 본문이에요", bi("fade", 2) + DELAY(150)))
-o.append(tag(1080, 811, "이름은 하는 일로: calc_total, print_order", GRAY, 3, 30, lead=False))
-o.append(caption("if, for처럼 콜론을 적고, 다음 줄부터 4칸 들여써요.", 930, 4))
-W("d-shape", o, "def 문은 def, 이름, 괄호, 콜론, 들여쓴 본문의 다섯 부분으로 이루어져요. def는 함수를 만든다는 표시예요. hello는 함수 이름이고 터미널과 Git 11강에서 배운 변수 이름 규칙을 그대로 따라요. 괄호에는 함수가 받을 값의 이름을 적는데 지금은 비어 있어요. 3파트에서 채워요. 줄 끝 콜론과 다음 줄 4칸 들여쓰기는 6강의 if, 2강의 for와 같아요. 함수 이름은 calc_total처럼 하는 일이 드러나게 지으면 나중에 읽기 쉬워요.", ("p2", "정의와 호출"))
+o.append(tag(1080, 811, "하는 일로 이름 짓기: calc_total, print_order", GRAY, 3, 30, lead=False))
+o.append(caption("if, for처럼 줄 끝에 콜론을 적고, 다음 줄부터 4칸 들여써요.", 930, 4))
+W("d-shape", o, "def 문은 def, 함수 이름, 괄호, 콜론, 들여쓴 본문으로 이루어져요. 함수를 만들 때는 맨 앞에 def를 적고, 그 뒤에 함수 이름을 적어요. 이름은 터미널과 Git 11강에서 배운 변수 이름 규칙대로 지어요. 괄호 안에는 함수에 넣을 값의 이름을 적는데, 지금은 비워 두고 3파트에서 채워요. 줄 끝에 콜론을 적고 다음 줄을 4칸 들여쓰는 것은 6강의 if, 2강의 for와 같아요. 함수 이름을 calc_total처럼 하는 일이 드러나게 지으면 나중에 코드를 읽기 쉬워요.", ("p2", "정의와 호출"))
 
 o = [sec("d-def")] + head(EB2, "정의만 하면 아무것도 출력되지 않아요", K2)
 T, FS, CW = 220, 40, 1000
 TX = 96 + CW + 48
 o += cell({"id": "c-def", "lines": ["def hello():", '    print("어서 오세요")', '    print("우리 문구예요")'], "n": 1}, 96, T, CW, FS)
 o.append(tag(201, box_bottom(T, 3, FS) + 46, "출력 없음", GRAY, 1, 32, lead=False))
-o.append(tag(TX, ly(T, 1, FS), "hello라는 이름에", K2, 1, 32))
+o.append(tag(TX, ly(T, 1, FS), "hello라는 이름으로", K2, 1, 32))
 o.append(tag(TX + 44, ly(T, 2, FS), "본문을 저장만 해요", K2, 1, 32, lead=False))
 T2 = 560
 o += cell({"id": "c-call", "lines": ["hello()"], "n": None}, 96, T2, CW, FS, sel="c-call", attrs=bi("rise", 2))
 o.append(keys(2, TX, T2 - 4, "Shift+Enter", 32))
 o.append(outlines(96, box_bottom(T2, 1, FS), ["어서 오세요", "우리 문구예요"], FS, 3))
 o.append(tag(TX, oy(T2, 1, 0.5, FS), "호출하면 그때 실행돼요", GR, 3, 32))
-o.append(caption("def는 본문을 저장만 하고, 이름()으로 호출할 때 실행해요.", 930, 4))
-W("d-def", o, "def 셀은 실행해도 아무것도 출력되지 않고, 이름()으로 호출해야 본문이 실행돼요. def 셀을 실행하면 파이썬은 hello라는 이름에 본문 두 줄을 저장만 해요. 다음 셀에서 hello()를 실행하면 저장한 본문이 실행돼서 두 줄이 출력돼요. 노트북에서는 def 셀을 한 번 실행해 두면 다른 셀에서도 이 함수를 호출할 수 있어요." + NEWK + REAL)
+o.append(caption("def에서는 본문을 저장만 하고, 이름()으로 호출할 때 실행해요.", 930, 4))
+W("d-def", o, "def 셀을 실행하면 본문 두 줄이 hello라는 이름으로 저장되기만 하고 실행되지는 않아요. 그래서 print가 있는데도 아무것도 출력되지 않아요. 다음 셀에서 hello()로 호출하면 그때 본문이 실행돼서 두 줄이 출력돼요. 노트북에서는 def 셀을 한 번 실행해 두면 다른 셀에서도 이 함수를 호출할 수 있어요." + NEWK)
 
 # d-flow: a spotlight walks the lines in run order; badges keep the order for the PDF
-o = [sec("d-flow")] + head(EB2, "호출하면 본문을 실행하고 제자리로 돌아와요", K2)
+o = [sec("d-flow")] + head(EB2, "함수를 호출했을 때의 실행 순서", K2)
 FS = 34
 TA, LA, WA = 250, 96, 1000        # hello's def (top)
 TB, LB, WB = 520, 96, 1000        # the calling cell (below)
@@ -417,12 +416,12 @@ for (cl, ln), ks in badges.items():
         x = left + w - 200 + m * 50
         o.append(p(f"position:absolute;left:{x}px;top:{cy - 20:.0f}px;width:40px;height:40px;border-radius:50%;background:{K2};color:#FFFFFF;font-size:22px;font-weight:900;line-height:40px;text-align:center", str(k), bi("fade", k)))
 o.append(run_off(5))
-o.append(tag(LB + 105, 790, "본문이 끝나면 호출한 줄의 다음 줄로 돌아와요", K2, 5, 32, lead=False))
-o.append(caption("호출할 때마다 본문을 처음부터 끝까지 실행하고 돌아와요.", 930, 5))
-W("d-flow", o, "함수를 호출하면 본문을 끝까지 실행한 뒤, 호출한 자리의 다음 줄로 돌아와요. 앞 셀에서 hello를 정의해 뒀어요. 아래 셀은 위에서부터 차례로 실행돼요. 첫 줄을 출력하고, hello()를 만나면 위쪽 셀의 본문으로 가서 두 줄을 실행해요. 본문이 끝나면 돌아와서 다음 고객을 출력해요. 다시 hello()를 만나서 본문을 한 번 더 실행해요. 초록 막대가 지금 실행하는 줄이고, 동그라미 숫자가 실행 순서예요. 출력 여섯 줄이 이 순서대로 나와요." + REAL)
+o.append(tag(LB + 105, 790, "본문이 끝나면 호출한 줄의 다음 줄을 실행해요", K2, 5, 32, lead=False))
+o.append(caption("함수를 호출할 때마다 본문을 처음부터 끝까지 다시 실행해요.", 930, 5))
+W("d-flow", o, "위쪽은 앞 셀에서 정의해 둔 hello이고, 아래쪽이 이번에 실행하는 셀이에요. 아래 셀은 위에서부터 한 줄씩 실행돼요. 첫 줄에서 첫 번째 고객을 출력하고, 다음 줄의 hello()에서는 위쪽 셀에 적은 본문 두 줄을 실행해요. 본문이 끝나면 아래 셀로 돌아와서 다음 고객을 출력하고, 마지막 hello()에서 본문을 한 번 더 실행해요. 초록 막대가 지금 실행하는 줄이고, 동그라미 숫자가 실행 순서예요. 오른쪽 출력에도 같은 숫자를 적어서, 어느 줄에서 나온 출력인지 찾을 수 있어요.")
 
 # ---------- part 3 ----------
-o = [sec("a-one")] + head(EB3, "괄호 안에 매개변수를 적어요", K3)
+o = [sec("a-one")] + head(EB3, "매개변수로 값 받기", K3)
 T, FS, CW = 230, 40, 1190
 A1 = [f'def greet({tok("name", "t-name", TEAL)}):', e('    print(f"{name}님, 어서 오세요")'), "", f'greet({tok(chr(34) + "kim" + chr(34), "t-kim", OR)})', f'greet({tok(chr(34) + "lee" + chr(34), "t-lee", OR)})']
 o += cell({"id": "c-a1", "raw": True, "lines": A1, "n": 1, "out": [e("kim님, 어서 오세요"), e("lee님, 어서 오세요")]}, 96, T, CW, FS, sel="c-a1")
@@ -433,11 +432,11 @@ o.append(tag(VX, 230 + VH + 34, 'greet("kim")를 호출할 때', GRAY, 1, 26, le
 o.append(var_box("v-name2", "name", VX, 520, TEAL, VW, VH, bi("rise", 2)))
 o.append(val(VX, 520, VW, VH, '"lee"', OR, 2, "t-lee"))
 o.append(tag(VX, 520 + VH + 34, 'greet("lee")를 호출할 때', GRAY, 2, 26, lead=False))
-o.append(p(f"position:absolute;left:96px;top:810px;font-size:34px;font-weight:700;color:{INK};white-space:nowrap", f'<span style="font-family:{MONO};color:{TEAL}">name</span>  매개변수, def 괄호 안에 적은 이름', bi("fade", 3)))
-o.append(p(f"position:absolute;left:96px;top:880px;font-size:34px;font-weight:700;color:{INK};white-space:nowrap", f'<span style="font-family:{MONO};color:{OR}">"kim"</span>  인자, 호출할 때 괄호에 넣는 값', bi("fade", 4)))
-W("a-one", o, "호출할 때 넣은 값이 괄호 안의 이름에 저장돼서 본문에서 쓰여요. def 줄의 괄호 안에 name을 적으면 함수가 값을 받을 수 있어요. 이 이름을 매개변수라고 해요. greet(\"kim\")처럼 호출할 때 넣는 값은 인자라고 해요. 호출하면 \"kim\"이 name에 들어가고, 본문의 f-string이 name 자리에 kim을 넣어 출력해요. greet(\"lee\")로 호출하면 name에 lee가 들어가요. 함수는 하나인데 넣는 값에 따라 결과가 달라져요." + NEWK + REAL, ("p3", "매개변수와 인자"))
+o.append(p(f"position:absolute;left:96px;top:810px;font-size:34px;font-weight:700;color:{INK};white-space:nowrap", f'<span style="font-family:{MONO};color:{TEAL}">name</span>  매개변수: def 줄의 괄호 안에 적은 이름', bi("fade", 3)))
+o.append(p(f"position:absolute;left:96px;top:880px;font-size:34px;font-weight:700;color:{INK};white-space:nowrap", f'<span style="font-family:{MONO};color:{OR}">"kim"</span>  인자: 호출할 때 괄호에 넣는 값', bi("fade", 4)))
+W("a-one", o, "def 줄의 괄호 안에 name이라고 이름을 적어 두면, 호출할 때 넣은 값이 name에 담겨요. 이 이름을 매개변수라고 하고, greet(\"kim\")처럼 호출할 때 넣는 값을 인자라고 해요. greet(\"kim\")을 호출하면 \"kim\"이 name에 들어가고, 본문의 f-string에서 name 자리에 kim이 들어간 글이 출력돼요. greet(\"lee\")를 호출하면 name에 lee가 들어가서, 같은 함수인데도 다른 이름이 출력돼요." + NEWK, ("p3", "매개변수와 인자"))
 
-o = [sec("a-two")] + head(EB3, "매개변수는 쉼표로 나눠 여러 개 적어요", K3)
+o = [sec("a-two")] + head(EB3, "매개변수가 여러 개면 쉼표로 나눠요", K3)
 FS = 36
 def mk(text, tid, color, bg, order):
     i_ = f' id="{tid}"' if tid else ""
@@ -448,10 +447,10 @@ o.append(var_box("v-mn", "product_name", VX, 230, OR, VW, VH, bi("rise", 1)))
 o.append(val(VX, 230, VW, VH, '"pen"', INK, 2, "t-pen"))
 o.append(var_box("v-qty", "qty", VX, 470, BL, VW, VH, bi("rise", 1)))
 o.append(val(VX, 470, VW, VH, "2", INK, 2, "t-2"))
-o.append(tag(VX, 720, "첫째 값은 첫째 매개변수에", INK, 2, 32, lead=False).replace("order 2", "order 2\" data-delay=\"300"))
-o.append(tag(VX, 770, "둘째 값은 둘째 매개변수에", INK, 2, 32, lead=False).replace("order 2", "order 2\" data-delay=\"300"))
-o.append(caption("매개변수가 여러 개면 호출할 때 넣는 값도 쉼표로 나눠 적어요.", 930, 3))
-W("a-two", o, "함수에 값이 두 개 필요하면 괄호 안에 매개변수 두 개를 쉼표로 나눠 적어요. order는 상품 이름과 수량을 받아요. order(\"pen\", 2)로 호출하면 첫째 인자 \"pen\"이 첫째 매개변수 product_name에, 둘째 인자 2가 둘째 매개변수 qty에 들어가요. 매개변수 이름은 들어갈 값이 무엇인지 알 수 있게 지어요." + REAL)
+o.append(tag(VX, 720, "첫째 인자는 첫째 매개변수에", INK, 2, 32, lead=False).replace("order 2", "order 2\" data-delay=\"300"))
+o.append(tag(VX, 770, "둘째 인자는 둘째 매개변수에", INK, 2, 32, lead=False).replace("order 2", "order 2\" data-delay=\"300"))
+o.append(caption("호출할 때 넣는 인자도 쉼표로 나눠 적어요.", 930, 3))
+W("a-two", o, "함수에 값을 두 개 넘기려면 괄호 안에 매개변수 두 개를 쉼표로 나눠 적어요. order에는 상품 이름과 수량을 넣어요. order(\"pen\", 2)로 호출하면 첫째 인자 \"pen\"이 첫째 매개변수 product_name에, 둘째 인자 2가 둘째 매개변수 qty에 들어가요. 매개변수 이름은 어떤 값이 들어갈지 알 수 있게 지어요.")
 
 o = [sec("a-order")] + head(EB3, "인자는 적은 순서대로 매개변수에 들어가요", K3)
 T, FS = 230, 40
@@ -463,18 +462,18 @@ o.append(var_box("v-qty2", "qty", VX, 470, BL, VW, VH, bi("rise", 1)))
 o.append(val(VX, 470, VW, VH, '"pen"', RED, 1, "t-penb"))
 OY = oy(T, 1, 0, FS)
 o.append(underline(2, 96 + 105, int(96 + 105 + tw("2 pen개", FS)), int(OY + 30), RED))
-o.append(tag(int(96 + 105 + tw("2 pen개 주문 받았어요", FS) + 36), OY, "오류 없이 잘못 출력돼요", RED, 2, 30))
+o.append(tag(int(96 + 105 + tw("2 pen개 주문 받았어요", FS) + 36), OY, "오류 없이 틀린 문장이 나와요", RED, 2, 30))
 o.append(mono("def order(product_name, qty):", 32, GRAY, None, "position:absolute;left:96px;top:600px", bi("fade", 3)))
-o.append(tag(96 + 29 * 19.2 + 40, 622, "def 줄에 적힌 순서를 보고 넣어요", GRAY, 3, 30))
+o.append(tag(96 + 29 * 19.2 + 40, 622, "def 줄에 적힌 순서를 먼저 확인해요", GRAY, 3, 30))
 MS = f"position:absolute;left:96px;top:730px;font-family:{MONO};font-size:40px;font-weight:700;line-height:1.4;white-space:pre;padding:6px 22px;border-radius:14px"
 o.append(p(MS + f";color:{RED};background:{K5BG}", "order(" + mtok("a", "2") + ", " + mtok("b", '"pen"') + ")", ' id="ao-a"' + bi("fade", 3) + MORPH_FROM()))
 o.append(p(MS + f";color:{INK};background:{GRBG}", "order(" + mtok("b", '"pen"') + ", " + mtok("a", "2") + ")", MORPH(4, "ao-a")))
 o.append(tag(96 + 44 + tw('order("pen", 2)', 40) + 40, 758, "매개변수 순서대로 바꿔 넣어요", GR, 4, 30))
 o.append(caption('순서를 바꿔 넣으면 product_name에 2, qty에 "pen"이 들어가요.', 930, 5))
-W("a-order", o, "파이썬은 인자의 뜻을 살피지 않고 적은 순서대로 매개변수에 넣어요. 같은 order에 순서를 바꿔 2, \"pen\"을 넣었어요. 첫째 값이 첫째 매개변수에 들어가서 product_name은 2, qty는 pen이 되고 2 pen개라고 출력돼요. 실행은 끝까지 되니까 출력된 글을 읽어야 순서가 바뀐 걸 알 수 있어요. 호출할 때는 def 줄에 적힌 순서를 보고 넣어요. 매개변수 이름을 직접 적어서 순서와 상관없이 넣는 방법은 9강에서 배워요." + REAL)
+W("a-order", o, "인자는 값의 뜻과 상관없이 적은 순서대로 매개변수에 들어가요. 앞 장의 order에 이번에는 순서를 바꿔 2, \"pen\"을 넣었어요. product_name에 2, qty에 pen이 들어가서 2 pen개라고 출력돼요. 오류가 나지 않으니 출력된 글을 읽어 봐야 순서가 바뀐 걸 알 수 있어요. 호출하기 전에 def 줄에 적힌 매개변수 순서를 확인해요. 매개변수 이름을 함께 적어서 순서와 상관없이 넣는 방법은 9강에서 배워요.")
 
 # ---------- part 4 ----------
-o = [sec("r-ret")] + head(EB4, "return은 결과를 호출한 곳으로 반환해요", K4)
+o = [sec("r-ret")] + head(EB4, "return으로 결과 반환하기", K4)
 T, FS, CW = 220, 36, 980
 R1 = [e("def price_of(qty):"), f'    return {tok("4500 * qty", "t-ret", K4)}', "", e("x = price_of(2)"), e("print(x)"), e("print(price_of(3) + 1000)")]
 o += cell({"id": "c-r1", "raw": True, "lines": R1, "n": 1, "out": ["9000", "14500"]}, 96, T, CW, FS, sel="c-r1")
@@ -487,8 +486,8 @@ o.append(text(3, "rv-a", "x = 9000"))
 o.append(p(VS + ";top:520px", "13500 + 1000 = 14500", ' id="rv-b" data-start="price_of(3) + 1000"' + bi("rise", 2)))
 o.append(text(4, "rv-b", "13500 + 1000"))
 o.append(text(5, "rv-b", "13500 + 1000 = 14500"))
-o.append(caption("return 뒤의 값이 함수를 호출한 자리에 들어가요.", 930, 5))
-W("r-ret", o, "return은 계산한 값을 함수를 호출한 자리로 보내고 함수를 끝내요. 이렇게 값을 보내는 것을 값을 반환한다고 해요. 지금까지 만든 함수는 print로 출력만 했어요. price_of는 수량을 받아 4500을 곱한 값을 반환해요. x = price_of(2)는 호출한 자리가 9000으로 바뀌어서 x = 9000이 돼요. price_of(3) + 1000도 13500 + 1000으로 바뀐 뒤 14500이 돼요. 2강에서 len과 sum의 결과를 변수에 담을 수 있었던 것도 두 함수가 값을 반환하기 때문이에요." + NEWK + REAL, ("p4", "return"))
+o.append(caption("함수를 호출한 자리에 return 뒤의 값이 들어가요.", 930, 5))
+W("r-ret", o, "지금까지 만든 함수에서는 print로 출력만 했어요. 함수에서 계산한 값을 밖에서 쓰려면 return 뒤에 그 값을 적어요. 그러면 함수가 끝나면서 그 값이 호출한 자리에 들어가는데, 이때 함수가 값을 반환한다고 말해요. price_of는 수량에 4500을 곱한 값을 반환해요. x = price_of(2)에서는 price_of(2) 자리에 9000이 들어가서 x = 9000이 돼요. price_of(3) + 1000은 13500 + 1000이 되어 14500이 나와요. 2강에서 len과 sum의 결과를 변수에 담을 수 있었던 것도 두 함수가 값을 반환하기 때문이에요." + NEWK, ("p4", "return"))
 
 o = [sec("r-vs")] + head(EB4, "print는 화면에 출력하고, return은 값을 반환해요", K4)
 T, FS, CW = 270, 32, 840
@@ -497,7 +496,7 @@ o.append(p(f"position:absolute;left:96px;top:205px;font-size:30px;font-weight:70
 o += cell({"id": "c-r2", "lines": ["def show(qty):", "    print(4500 * qty)", "", "a = show(2)", 'print("a:", a)'], "n": 2, "out": ["9000", "a: None"]}, 96, T, CW, FS)
 o.append(hl(96, T, CW, 1, 1, "skip", None, FS))
 o.append(box(1, 96 + 105 - 14, int(oy(T, 5, 1, FS) - 28), int(tw("a: None", FS)) + 28, 56, OR))
-o.append(tag(96 + 105, 750, "9000은 출력됐지만 a는 None이에요", OR, 1, 32, lead=False))
+o.append(tag(96 + 105, 750, "9000을 출력했지만 a는 None이에요", OR, 1, 32, lead=False))
 o.append('</div>')
 o.append('<div id="vs-r" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none">')
 o.append(p(f"position:absolute;left:984px;top:205px;font-size:30px;font-weight:700;color:{K4}", "return으로 반환하는 함수"))
@@ -509,8 +508,8 @@ o.append('</div>')
 o.append(blur(1, "vs-l"))
 o.append(blur(2, "vs-r"))
 o.append(blur_off(3))
-o.append(caption("사람이 볼 값은 print, 다음 계산에 쓸 값은 return이에요.", 930, 3))
-W("r-vs", o, "print는 화면에 출력만 하고, return은 값을 반환해서 변수에 담을 수 있어요. 가장 많이 헷갈리는 부분이라 본문 한 줄만 다른 두 함수를 나란히 놓았어요. 왼쪽 show는 9000을 출력하지만 반환한 값이 없어서 a에는 None이 담겨요. 오른쪽 calc는 화면에 출력하지 않지만 b에 9000이 담겨서 1000을 더할 수 있어요. 화면에 숫자가 보인다고 변수에도 담긴 것은 아니에요." + REAL)
+o.append(caption("화면으로 볼 값은 print로, 다음 계산에 쓸 값은 return으로 적어요.", 930, 3))
+W("r-vs", o, "print와 return은 처음 배울 때 가장 많이 헷갈려서, 본문 한 줄만 다른 두 함수를 나란히 놓았어요. 왼쪽 show는 9000을 화면에 출력하지만 return이 없어서 a에는 None이 담겨요. 오른쪽 calc는 화면에 아무것도 출력하지 않는 대신 9000을 반환해요. b에 9000이 담겼으니 1000을 더할 수 있어요. 화면에 숫자가 보여도 변수에 담겼는지는 따로 확인해야 해요.")
 
 o = [sec("r-none")] + head(EB4, "return이 없으면 None을 반환해요", K4)
 T, FS, CW = 220, 36, 900
@@ -518,12 +517,12 @@ TX = 96 + CW + 48
 o += cell({"id": "c-r4", "lines": ['result = print("안녕")', "print(result)", "print(type(result))"], "n": 4, "out": ["안녕", "None", "<class 'NoneType'>"]}, 96, T, CW, FS, sel="c-r4")
 y1 = oy(T, 3, 1, FS)
 o.append(underline(1, 96 + 105, int(96 + 105 + tw("None", FS)), int(y1 + 28), K4))
-o.append(tag(TX, y1, "print도 반환하는 값이 없어요", K4, 1, 32))
-o.append(tag(TX, oy(T, 3, 2, FS), "None은 '값이 없음', 4강의 get과 같아요", GRAY, 2, 30))
+o.append(tag(TX, y1, "print도 None을 반환해요", K4, 1, 32))
+o.append(tag(TX, oy(T, 3, 2, FS), "None은 값이 없다는 뜻이에요 (4강)", GRAY, 2, 30))
 T2 = 650
 o += cell({"id": "c-r5", "lines": ["def hi():", '    print("안녕")', "print(hi())"], "n": 5, "out": ["안녕", "None"]}, 96, T2, CW, FS, attrs=bi("rise", 3))
-o.append(tag(TX, oy(T2, 3, 1, FS), "직접 만든 함수도 return이 없으면 None", K4, 3, 32))
-W("r-none", o, "본문이 끝날 때까지 return을 만나지 않으면 파이썬이 None을 반환해요. print도 함수라서 결과를 변수에 담아 볼 수 있어요. 안녕은 화면에 출력되고, result에는 None이 담겨요. type으로 보면 NoneType이에요. 4강에서 get이 없는 키를 만났을 때 나온 그 None이에요. 5번 셀의 hi도 return이 없어서 print(hi())가 None을 출력해요. 함수의 결과가 None이면 return이 있는지 먼저 확인해요." + REAL)
+o.append(tag(TX, oy(T2, 3, 1, FS), "직접 만든 함수도 마찬가지예요", K4, 3, 32))
+W("r-none", o, "print도 함수라서 결과를 변수에 담아 볼 수 있어요. 안녕은 화면에 출력되고, result에는 None이 담겨요. type으로 자료형을 보면 NoneType이에요. 4강에서 딕셔너리에 없는 키를 get으로 꺼냈을 때 나온 None과 같은 값이에요. 직접 만든 함수도 본문이 끝날 때까지 return을 만나지 않으면 None을 반환해요. 5번 셀의 hi에 return이 없어서 print(hi())에서 안녕 다음에 None이 출력됐어요. 함수의 결과가 None으로 나오면 return을 적었는지 먼저 확인해요.")
 
 o = [sec("r-stop")] + head(EB4, "return을 만나면 함수가 바로 끝나요", K4)
 T, FS, CW = 220, 34, 960
@@ -535,46 +534,46 @@ o.append(tag(TX, ly(T, 2, FS), "check(0)은 여기서 끝", GR, 1, 30))
 o.append(hl(96, T, CW, 3, 1, "skip", 1, FS))
 o.append(tag(TX, ly(T, 3, FS), "check(0)은 실행하지 않아요", GRAY, 1, 30))
 o += rows_table(TX, 560, [190, 170, 280], ["호출", "stock == 0", "만난 return"], [("check(0)", "True", 'return "품절"'), ("check(3)", "False", 'return "주문 가능"')], 2, 80, 26, mono_cols=(0, 2))
-o.append(caption("return은 값을 반환하면서 함수를 끝내요. 그래서 else가 없어도 돼요.", 930, 4))
-W("r-stop", o, "return은 값을 반환하는 동시에 함수를 끝내요. 7강의 break가 반복을 끝낸 것과 비슷해요. check(0)은 if가 True라서 return \"품절\"을 만나고 바로 끝나요. 그 아래 return \"주문 가능\"은 실행하지 않아요. check(3)은 if가 False라서 아래로 내려가 주문 가능을 반환해요. 그래서 else를 쓰지 않아도 돼요. 6강처럼 if, else로 나눠 써도 결과는 같아요." + REAL)
+o.append(caption("return에서 함수가 끝나기 때문에 else를 적지 않아도 돼요.", 930, 4))
+W("r-stop", o, "7강에서 break를 만나면 반복이 끝났던 것처럼, return을 만나면 함수가 끝나요. check(0)은 재고가 0이라 if 조건이 True예요. return \"품절\"에서 함수가 끝나고, 그 아래 return \"주문 가능\"은 실행되지 않아요. check(3)은 조건이 False라서 마지막 줄까지 내려가 주문 가능을 반환해요. 품절일 때는 마지막 줄까지 가지 않으니 else를 적지 않아도 돼요. 6강처럼 if와 else로 나눠 적어도 결과는 같아요.")
 
-o = [sec("r-multi")] + head(EB4, "쉼표로 값 여러 개를 한 번에 반환해요", K4)
+o = [sec("r-multi")] + head(EB4, "값 두 개를 한 번에 반환하기", K4)
 T, FS, CW = 220, 38, 1010
 RM = [e("def summary(prices):"), e("    return sum(prices), len(prices)"), "", e("print(summary([4500, 5000, 6500]))"), e("total, n = summary([4500, 5000, 6500])"), e("print(total, n)")]
 o += cell({"id": "c-r7", "raw": True, "lines": RM, "n": 7, "out": [f'({tok("16000", "t-16000")}, {tok("3", "t-3")})', e("16000 3")]}, 96, T, CW, FS, sel="c-r7")
 y0 = oy(T, 6, 0, FS)
 o.append(underline(1, 96 + 105, int(96 + 105 + tw("(16000, 3)", FS)), int(y0 + 28), K4))
-o.append(tag(int(96 + 105 + tw("(16000, 3)", FS) + 36), y0, "괄호로 묶인 튜플 하나예요 (2강)", K4, 1, 30))
+o.append(tag(int(96 + 105 + tw("(16000, 3)", FS) + 36), y0, "튜플 하나로 묶여 나와요 (2강)", K4, 1, 30))
 VX2 = 1170
 o.append(var_box("v-total", "total", VX2, 230, K4, 370, 230, bi("rise", 2)))
 o.append(val(VX2, 230, 370, 230, "16000", INK, 2, "t-16000", 60))
 o.append(var_box("v-n", "n", VX2 + 400, 230, BL, 254, 230, bi("rise", 2)))
 o.append(val(VX2 + 400, 230, 254, 230, "3", INK, 2, "t-3", 60))
-o.append(tag(VX2, 520, "2강의 꺼내 담기와 같아요", INK, 3, 30, lead=False))
-o.append(tag(VX2, 575, "왼쪽 변수 수 = 반환한 값 수", GRAY, 3, 28, lead=False))
-o.append(caption("return a, b는 튜플을 반환하고, x, y = 함수()로 나눠 받아요.", 930, 4))
-W("r-multi", o, "return 뒤에 쉼표로 값을 이어 적으면 튜플 하나로 반환해요. 합계와 개수를 함께 구할 때 써요. 그대로 출력하면 괄호로 묶인 (16000, 3)이 나와요. 2강에서 배운 튜플이에요. 받을 때는 2강의 꺼내 담기처럼 total, n = summary(...)로 적으면 두 변수에 하나씩 담겨요. 이 장은 가볍게 보고 넘어가도 돼요." + REAL)
+o.append(tag(VX2, 520, "2강의 튜플 꺼내 담기와 같아요", INK, 3, 30, lead=False))
+o.append(tag(VX2, 575, "변수 수와 반환한 값 수를 맞춰요", GRAY, 3, 28, lead=False))
+o.append(caption("return a, b로 튜플을 반환하고, x, y = 함수()로 나눠 받아요.", 930, 4))
+W("r-multi", o, "합계와 개수처럼 결과가 두 개 필요하면 return 뒤에 값을 쉼표로 이어 적어요. 두 값은 2강에서 배운 튜플 하나로 묶여서, 그대로 출력하면 (16000, 3)이 나와요. 값을 하나씩 쓰려면 2강의 튜플 꺼내 담기처럼 total, n = summary(...)로 받아요. total에는 16000, n에는 3이 담겨요. 처음에는 가볍게 보고 넘어가도 돼요.")
 
 # ---------- part 5 ----------
-o = [sec("t-paren")] + head(EB5, "괄호를 빼면 실행되지 않고 함수 자체가 나와요", K5)
+o = [sec("t-paren")] + head(EB5, "괄호를 빼면 함수가 실행되지 않아요", K5)
 T, FS, CW = 220, 34, 1100
 o += cell({"id": "c-t1", "lines": ["def hello():", '    print("어서 오세요")', "", "hello"], "n": 1, "out": ["<function __main__.hello()>"]}, 96, T, CW, FS, sel="c-t1")
 y0 = oy(T, 4, 0, FS)
 s0 = "<function __main__.hello()>"
 o.append(underline(1, 96 + 105, int(96 + 105 + tw(s0, FS)), int(y0 + 28), RED))
-o.append(tag(int(96 + 105 + tw(s0, FS) + 36), y0, "실행하지 않고 함수만 보여 줘요", RED, 1, 30))
+o.append(tag(int(96 + 105 + tw(s0, FS) + 36), y0, "실행되지 않고 함수 정보만 나와요", RED, 1, 30))
 T2 = 560
 s1 = "<function hello at 0x7efc68143530>"
 o += cell({"id": "c-t2", "lines": ["print(hello)"], "n": 2, "out": [s1]}, 96, T2, CW, FS, attrs=bi("rise", 2))
-o.append(tag(int(96 + 105 + tw(s1, FS) + 36), oy(T2, 1, 0, FS), "0x 뒤 숫자는 실행마다 달라요", GRAY, 2, 30))
+o.append(tag(int(96 + 105 + tw(s1, FS) + 36), oy(T2, 1, 0, FS), "0x 뒤 숫자는 매번 달라요", GRAY, 2, 30))
 MS = f"position:absolute;left:96px;top:790px;font-family:{MONO};font-size:44px;font-weight:700;line-height:1.4;white-space:pre;padding:6px 24px;border-radius:14px"
 o.append(p(MS + f";color:{RED};background:{K5BG}", mtok("h", "hello"), ' id="tp-a"' + bi("fade", 2) + MORPH_FROM()))
 o.append(p(MS + f";color:{INK};background:{GRBG}", mtok("h", "hello") + mtok("p", "()", f"color:{GR}"), MORPH(3, "tp-a")))
-o.append(tag(96 + 48 + tw("hello()", 44) + 40, 821, "괄호를 붙여야 실행돼요", GR, 3, 30))
-o.append(caption("호출할 때는 넣을 값이 없어도 괄호 ()를 적어요.", 930, 4))
-W("t-paren", o, "괄호를 빼고 이름만 적으면 함수가 실행되지 않고 함수 자체가 나와요. 셀 마지막 줄에 hello만 적으면 노트북이 함수 자체를 보여 주고, print(hello)로 출력하면 function hello at 뒤에 숫자가 나와요. 그 숫자는 함수가 저장된 메모리 위치라서 실행할 때마다 달라져요. 수강생 화면과 슬라이드 숫자가 달라도 괜찮아요. 함수를 실행하려면 넣을 값이 없어도 괄호를 적어야 해요." + NEWK + REAL, ("p5", "오류와 함정"))
+o.append(tag(96 + 48 + tw("hello()", 44) + 40, 821, "괄호를 적어야 실행돼요", GR, 3, 30))
+o.append(caption("넣을 값이 없어도 호출할 때는 괄호 ()를 적어요.", 930, 4))
+W("t-paren", o, "괄호를 빼고 hello라고만 적었더니 어서 오세요가 출력되지 않았어요. 함수를 실행하지 않고, hello가 어떤 함수인지만 나온 거예요. print(hello)로 출력하면 function hello at 뒤에 숫자가 나와요. 함수가 저장된 메모리 위치라서 실행할 때마다 달라지고, 여러분 화면의 숫자가 슬라이드와 달라도 괜찮아요. 함수를 실행하려면 넣을 값이 없어도 괄호를 적어야 해요." + NEWK, ("p5", "오류와 함정"))
 
-o = [sec("t-args")] + head(EB5, "매개변수와 인자 수가 다르면 TypeError가 나요", K5)
+o = [sec("t-args")] + head(EB5, "인자 수가 맞지 않을 때의 TypeError", K5)
 T, FS, CW = 220, 30, 1728
 E1 = "TypeError: order() missing 1 required positional argument: 'qty'"
 E2 = "TypeError: order() takes 2 positional arguments but 3 were given"
@@ -590,8 +589,8 @@ y2 = oy(T2, 1, 0, FS)
 o.append(underline(3, int(lx(96, "TypeError: order() ", FS)), int(lx(96, E2, FS)), int(y2 + 24), RED))
 o.append(tag(int(lx(96, E2, FS) + 60), y2, "매개변수 2개, 인자 3개", RED, 3, 30))
 o.append(fix(96, 790, ['order("pen")', 'order("pen", 2, "red")'], 'order("pen", 2)', 4, 32))
-o.append(caption("def 줄에 적힌 매개변수 수만큼 인자를 넣어요.", 930, 5))
-W("t-args", o, "def 줄의 매개변수 수와 호출할 때 넣은 인자 수가 다르면 TypeError가 나요. 매개변수가 두 개인 order에 인자를 하나만 넣으면 missing 1 required positional argument: 'qty'가 나요. qty에 넣을 값이 없다는 뜻이에요. 세 개를 넣으면 takes 2 positional arguments but 3 were given이 나요. 두 개를 받는 함수에 세 개를 넣었다는 뜻이에요. 오류가 나면 def 줄에서 매개변수가 몇 개인지 세어 봐요. Traceback 위쪽 줄은 빼고 마지막 줄만 옮겼어요." + REAL)
+o.append(caption("인자는 def 줄에 적힌 매개변수 수만큼 넣어요.", 930, 5))
+W("t-args", o, "order의 매개변수는 두 개인데 첫 셀에서는 인자를 하나만 넣었어요. missing 1 required positional argument: 'qty'는 필요한 인자 하나, 즉 qty에 넣을 값이 빠졌다는 뜻이에요. 다음 셀처럼 세 개를 넣으면 takes 2 positional arguments but 3 were given이 나와요. 두 개만 넣어야 하는데 세 개를 넣었다는 뜻이에요. 둘 다 def 줄에서 매개변수가 몇 개인지 세어 보고 그 수에 맞추면 돼요. 화면에는 Traceback의 마지막 줄만 옮겼어요.")
 
 o = [sec("t-dead")] + head(EB5, "return 아래에 적은 줄은 실행되지 않아요", K5)
 T, FS, CW = 220, 36, 980
@@ -603,13 +602,13 @@ o.append(tag(TX, ly(T, 2, FS), "여기서 함수가 끝나요", GR, 1, 30))
 o.append(hl(96, T, CW, 3, 1, "skip", 1, FS))
 o.append(tag(TX, ly(T, 3, FS), "이 줄은 실행되지 않아요", GRAY, 1, 30))
 yo = oy(T, 6, 0, FS)
-o.append(tag(int(96 + 105 + tw("9000", FS) + 36), yo, "계산 끝이 빠졌는데 오류는 없어요", RED, 2, 30))
+o.append(tag(int(96 + 105 + tw("9000", FS) + 36), yo, "오류는 없는데 계산 끝이 안 나와요", RED, 2, 30))
 o.append(p(f"position:absolute;left:{TX}px;top:560px;font-size:28px;font-weight:700;color:{GR}", "print를 return 위로 옮겨요", bi("rise", 3)))
 FIXD = ["def calc(qty):", "    total = 4500 * qty", '    print("계산 끝")', "    return total"]
 o += cell({"id": "c-t5b", "lines": FIXD, "n": None}, TX - 85, 610, 1824 - TX + 85, 28, attrs=bi("rise", 3))
 o.append(hl(TX - 85, 610, 1824 - TX + 85, 2, 1, "run", 3, 28))
-o.append(caption("함수에서 할 일을 모두 적고 return은 마지막에 둬요.", 930, 4))
-W("t-dead", o, "return 아래에 적은 줄은 실행되지 않아요. 이 셀을 실행하면 9000만 나오고 계산 끝은 출력되지 않아요. return에서 함수가 이미 끝났기 때문이에요. 파이썬은 이 경우를 오류로 알리지 않으니, 있어야 할 출력이 없으면 return의 위치를 확인해요. 함수 안에서 할 일을 모두 적은 뒤 return을 마지막에 둬요. 앞의 check처럼 if 안에 있는 return은 괜찮아요. 조건이 맞을 때만 실행되기 때문이에요." + REAL)
+o.append(caption("함수에서 할 일을 모두 적은 다음, 마지막 줄에 return을 적어요.", 930, 4))
+W("t-dead", o, "이 셀을 실행하면 9000만 나오고 계산 끝은 출력되지 않아요. return total에서 함수가 이미 끝났기 때문이에요. 오류 메시지가 없으니, 나와야 할 출력이 안 보이면 그 줄이 return 아래에 있는지 확인해요. 고칠 때는 print를 return 위로 옮기면 돼요. 앞에서 본 check처럼 return이 if 안에 있을 때는 아래에 줄이 있어도 괜찮아요. 조건이 맞을 때만 return에서 끝나고, 아니면 아래 줄이 실행돼요.")
 
 o = [sec("t-none")] + head(EB5, "출력만 하는 함수로 계산하면 TypeError가 나요", K5)
 T, FS, CW = 220, 32, 1728
@@ -619,13 +618,13 @@ ye = oy(T, 4, 2, FS)
 o.append(box(1, int(lx(96, "TypeError: unsupported operand type(s) for +: ", FS)) - 8, int(ye - 27), int(tw("'NoneType'", FS)) + 16, 54, RED))
 o.append(p(f"position:absolute;left:96px;top:660px;font-family:{MONO};font-size:38px;font-weight:700;line-height:1.4;color:{RED};white-space:pre;padding:4px 18px;border-radius:10px;background:{K5BG}", "None + 1000", ' id="tn-v" data-start="show(2) + 1000"' + bi("rise", 2)))
 o.append(text(3, "tn-v", "None + 1000"))
-o.append(tag(96 + 36 + int(tw("show(2) + 1000", 38)) + 50, 687, "show(2)가 반환한 None으로 바뀌어요", RED, 3, 30))
+o.append(tag(96 + 36 + int(tw("show(2) + 1000", 38)) + 50, 687, "show(2) 자리에 None이 들어가요", RED, 3, 30))
 MS = f"position:absolute;left:96px;top:800px;font-family:{MONO};font-size:38px;font-weight:700;line-height:1.4;white-space:pre;padding:6px 22px;border-radius:14px"
 o.append(p(MS + f";color:{RED};background:{K5BG}", mtok("k", "print") + mtok("o", "(") + mtok("v", "4500 * qty") + mtok("c", ")"), ' id="tn-a"' + bi("fade", 3) + MORPH_FROM()))
 o.append(p(MS + f";color:{INK};background:{GRBG}", mtok("r", "return ", f"color:{GR}") + mtok("v", "4500 * qty"), MORPH(4, "tn-a")))
-o.append(tag(96 + 44 + int(tw("return 4500 * qty", 38)) + 40, 827, "계산에 쓸 값은 return으로", GR, 4, 30))
-o.append(caption("오류에 NoneType이 보이면 return이 빠진 함수를 찾아요.", 930, 5))
-W("t-none", o, "출력만 하는 함수는 None을 반환해서, 그 값으로 계산하면 TypeError가 나요. show(2)는 9000을 출력하지만 반환하는 값은 None이에요. 그래서 show(2) + 1000은 None + 1000이 되고, None과 정수는 더할 수 없다는 오류가 나요. print와 return을 비교한 장의 a와 같아요. 오류 메시지에 NoneType이 보이면 return이 빠진 함수가 있는지 찾아요. 계산에 쓸 값은 print 대신 return으로 반환해요." + REAL)
+o.append(tag(96 + 44 + int(tw("return 4500 * qty", 38)) + 40, 827, "계산에 쓸 값은 return으로 반환해요", GR, 4, 30))
+o.append(caption("오류에 NoneType이 보이면 return이 빠진 함수가 있는지 찾아요.", 930, 5))
+W("t-none", o, "앞에서 print와 return을 비교할 때 쓴 show예요. show(2)를 호출하면 화면에 9000이 출력되지만 반환하는 값은 None이에요. 그래서 show(2) + 1000은 None + 1000이 되고, None과 정수는 더할 수 없다는 TypeError가 나요. 오류 메시지에 NoneType이 보이면 return이 빠진 함수가 있는지 찾아보고, 계산에 쓸 값은 print 대신 return으로 반환하게 고쳐요.")
 
 o = [sec("t-name")] + head(EB5, "정의하기 전에 호출하면 NameError가 나요", K5)
 T, FS, CW = 210, 34, 1000
@@ -634,25 +633,25 @@ E4 = "NameError: name 'welcome' is not defined"
 o += cell({"id": "c-t7", "lines": ["welcome()", "", "def welcome():", '    print("어서 오세요")'], "n": 1, "out": [E4], "err": True}, 96, T, CW, FS, sel="c-t7")
 o.append(hl(96, T, CW, 0, 1, "err", 1, FS))
 o.append(shake(1, "c-t7"))
-o.append(tag(TX, ly(T, 0, FS), "아직 def를 실행하기 전이에요", RED, 1, 30))
-o.append(tag(TX, ly(T, 2.5, FS), "오류로 멈춰서 실행되지 않아요", GRAY, 1, 30))
+o.append(tag(TX, ly(T, 0, FS), "아직 def를 실행하지 않았어요", RED, 1, 30))
+o.append(tag(TX, ly(T, 2.5, FS), "위에서 멈춰서 실행되지 않아요", GRAY, 1, 30))
 T2 = 530
 o += cell({"id": "c-t8", "lines": ["welcome()"], "n": 2, "out": [E4], "err": True}, 96, T2, CW, FS, attrs=bi("rise", 2))
-o.append(tag(TX, oy(T2, 1, 0, FS), "다시 호출해도 같은 오류", RED, 2, 30))
+o.append(tag(TX, oy(T2, 1, 0, FS), "다시 호출해도 같은 오류가 나요", RED, 2, 30))
 BY = 740
 bar = [f'<div id="nb-bar" style="position:absolute;left:96px;top:{BY}px;width:1000px;height:64px;background:#ECEAE3;border-radius:14px;display:flex;flex-direction:row;align-items:center;padding:0 22px;gap:26px">',
        p(f"font-family:{MONO};font-size:22px;font-weight:700;color:{INK}", NB),
        p(f"font-size:20px;color:{SUB}", "▷ Run All"), p(f"font-size:20px;font-weight:700;color:{INK}", "↻ Restart", ' id="nb-restart"'), p(f"font-size:20px;color:{SUB}", "Clear All Outputs"), '</div>']
 o.append(f'<div{bi("rise", 3)}>' + "".join(bar) + '</div>')
 o.append(cursor(3, target="nb-restart"))
-o.append(tag(TX, BY + 32, "def 셀을 지워도 커널은 기억해요", OR, 3, 30))
-o.append(tag(TX, BY + 84, "Restart 뒤 위에서부터 실행하면 드러나요", OR, 3, 28, lead=False))
+o.append(tag(TX, BY + 32, "def 셀을 지워도 커널에 남아 있어요", OR, 3, 30))
+o.append(tag(TX, BY + 84, "Restart 뒤 다시 실행하면 오류가 나요", OR, 3, 28, lead=False))
 o.append(cursor_off(4))
-o.append(caption("def 셀을 먼저 실행하고, 호출하는 셀은 아래에 둬요.", 930, 4))
-W("t-name", o, "파이썬은 위에서부터 실행해서, def보다 먼저 호출하면 그런 이름이 없다는 NameError가 나요. 첫 줄에서 welcome을 찾았는데 아직 def를 실행하지 않았어요. 오류에서 셀이 멈춰서 아래 def도 실행되지 않았어요. 그래서 다음 셀에서 다시 호출해도 같은 오류가 나요. 노트북에서는 def 셀을 지워도 커널에 함수가 남아 있어서 계속 호출할 수 있어요. 그러다 터미널과 Git 11강에서 배운 Restart 뒤에 위에서부터 실행하면 오류가 나요. 이 두 셀은 따로 띄운 새 커널에서 실행했어요." + REAL)
+o.append(caption("def 셀을 위에 두고, 호출하는 셀은 그 아래에 둬요.", 930, 4))
+W("t-name", o, "셀은 위에서부터 실행되는데, 첫 줄에서 welcome을 호출할 때는 아직 def를 실행하지 않았어요. 그래서 그런 이름이 없다는 NameError가 나요. 셀이 첫 줄에서 멈추는 바람에 아래의 def도 실행되지 않았고, 다음 셀에서 다시 호출해도 같은 오류가 나요. 노트북에서는 def 셀을 지워도 함수가 커널에 남아 있어서 한동안 문제없이 호출돼요. 그러다 터미널과 Git 11강에서 배운 Restart를 하고 위에서부터 다시 실행하면 그때 NameError가 나요. 이 두 셀은 따로 띄운 새 커널에서 실행했어요.")
 
 # ---------- part 6 ----------
-o = [sec("x-total")] + head(EB6, "장바구니 총액을 함수로 만들어요", K6)
+o = [sec("x-total")] + head(EB6, "장바구니 총액 함수 만들기", K6)
 T, FS, CW = 196, 30, 1100
 TX = 96 + CW + 40
 TOT = [PRICES, "", "def calc_total(cart, prices):", "    total = 0", "    for name in cart:", "        total += prices[name]", "    return total", "", 'cart1 = ["note", "stamp"]', 'cart2 = ["pen", "pen", "stamp"]', 'print(f"합계 {calc_total(cart1, prices):,}원")', 'print(f"합계 {calc_total(cart2, prices):,}원")']
@@ -661,12 +660,12 @@ o.append(hl(96, T, CW, 3, 3, "mark", 1, FS))
 o.append(tag(TX, ly(T, 4, FS), "1파트에서 복사하던 계산", K1, 1))
 o.append(hl(96, T, CW, 10, 2, "run", 2, FS))
 o = [re.sub(r'<p( style="[^"]*">합계 (11,000|16,500)원</p>)', lambda m: "<p" + COUNT(2) + m.group(1), x) for x in o]
-o.append(tag(TX, ly(T, 10.5, FS), "고객마다 한 줄", GR, 2))
+o.append(tag(TX, ly(T, 10.5, FS), "합계는 calc_total로 구해요", GR, 2))
 o.append(tag(TX, ly(T, 2, FS), "할인이 생기면 여기만 고쳐요", K6, 3))
-o.append(caption("반복해서 쓰는 계산은 함수로 만들고, return으로 결과를 받아요.", 944, 4))
-W("x-total", o, "1파트에서 고객마다 복사했던 합계 계산을 calc_total 함수 하나로 바꿨어요. calc_total은 장바구니와 가격표를 받아서 합계를 반환해요. 복사하던 4줄 가운데 앞의 세 줄을 그대로 옮기고, print 자리에 return total을 적었어요. 호출은 f-string 안에서 바로 하고, 2강의 천 단위 콤마로 출력했어요. 주문이 늘어도 한 줄씩만 더 적으면 되고, 할인이 생기면 calc_total만 고치면 돼요." + NEWK + REAL, ("p6", "실습"))
+o.append(caption("고객마다 복사하던 4줄이 호출 한 줄로 줄었어요.", 944, 4))
+W("x-total", o, "1파트에서 고객마다 복사했던 합계 계산을 calc_total 함수 하나로 바꿨어요. 장바구니와 가격표를 넣으면 합계를 반환해요. 복사하던 4줄 가운데 앞의 세 줄은 그대로 옮기고, print를 적던 자리에는 return total을 적었어요. 함수는 f-string 안에서 바로 호출하고, 2강에서 배운 천 단위 콤마를 넣어 출력했어요. 이제 주문이 늘어도 호출하는 줄만 추가하면 되고, 할인이 생기면 calc_total만 고치면 돼요." + NEWK, ("p6", "실습"))
 
-o = [sec("x-soldout")] + head(EB6, "주문할 수 있는지 True, False로 반환해요", K6)
+o = [sec("x-soldout")] + head(EB6, "주문할 수 있는지 True나 False로 반환해요", K6)
 T, FS, CW = 196, 30, 1060
 CAN = ["def can_order(stock, name):", "    if stock[name] > 0:", "        return True", "    return False", "", 'stock = {"note": 3, "pen": 0, "stamp": 2}', 'for o in ["note", "pen", "stamp"]:', "    if can_order(stock, o):", '        print(o, "주문 받았어요")', "    else:", '        print(o, "품절이에요")']
 o += cell({"id": "c-x2", "lines": CAN, "n": 2, "out": ["note 주문 받았어요", "pen 품절이에요", "stamp 주문 받았어요"]}, 96, T, CW, FS, sel="c-x2")
@@ -682,16 +681,16 @@ o.append(f'<div{bi("fade", 3)} style="position:absolute;left:{TBX - 12}px;top:42
 o.append(box(3, TBX - 12, 206 + 56 + 80 - 4, 604, 88, RED))
 o.append(tag(TBX, 560, "False라서 else로 가요", RED, 3, 30, lead=False))
 o.append(caption("True, False를 반환하는 함수는 if 뒤에 바로 써요.", 944, 4))
-W("x-soldout", o, "True나 False를 반환하는 함수는 if 뒤에 바로 쓸 수 있어요. 4강의 재고 딕셔너리로 주문할 수 있는지 확인하는 함수를 만들었어요. 재고가 0보다 크면 True를 반환하고 끝나요. 아니면 아래 return False까지 가요. 반복에서는 if can_order(stock, o):처럼 if 뒤에 함수를 바로 써요. 반환한 True나 False가 if의 조건이 돼요. pen은 재고가 0이라 False를 반환해서 else로 가요." + REAL)
+W("x-soldout", o, "4강에서 쓴 재고 딕셔너리로 상품을 주문할 수 있는지 확인하는 함수를 만들었어요. 재고가 0보다 크면 True를 반환하면서 끝나고, 아니면 아래로 내려가 False를 반환해요. 반환한 값이 True나 False라서 if can_order(stock, o):처럼 if의 조건 자리에 함수를 바로 적어요. pen은 재고가 0이라 False가 나오고, else로 가서 pen 품절이에요가 출력돼요.")
 
-o = [sec("x-grade")] + head(EB6, "6강의 등급 계산을 함수로 바꿔요", K6)
+o = [sec("x-grade")] + head(EB6, "6강의 등급 계산을 함수로 바꾸기", K6)
 T, FS, CW = 190, 28, 1210
 GRD = ["def grade(score):", "    if score >= 90:", '        return "A"', "    elif score >= 80:", '        return "B"', "    elif score >= 70:", '        return "C"', '    return "F"', "", 'scores = [["kim", 92], ["lee", 78], ["park", 85], ["choi", 59]]', "for name, score in scores:", '    print(f"{name:<5}{score:>3}  {grade(score)}")']
 o += cell({"id": "c-x3", "lines": GRD, "n": 3, "out": ["kim   92  A", "lee   78  C", "park  85  B", "choi  59  F"]}, 96, T, CW, FS, sel="c-x3")
 SX = 96 + CW + 40
 o.append(hl(96, T, CW, 0, 8, "mark", 1, FS))
-o.append(tag(SX, ly(T, 3.5, FS), "등급 정하기만 함수로 뺐어요", K6, 1, 30))
-o.append(p(f"position:absolute;left:{SX}px;top:540px;font-size:26px;font-weight:700;color:{GRAY}", "6강에서는 for 안에 이만큼 있었어요", bi("rise", 2)))
+o.append(tag(SX, ly(T, 3.5, FS), "등급을 정하는 코드만 옮겼어요", K6, 1, 30))
+o.append(p(f"position:absolute;left:{SX}px;top:540px;font-size:26px;font-weight:700;color:{GRAY}", "6강에서는 for 안에 모두 적었어요", bi("rise", 2)))
 OLD = ["for name, score in scores:", "    if score >= 90:", '        grade = "A"', "    elif score >= 80:", '        grade = "B"', "    ...", "    print(... grade)"]
 o.append(f'<div{bi("rise", 2)} style="position:absolute;left:{SX}px;top:590px;width:{1824 - SX}px;padding:16px 22px;background:#ECEAE3;border-radius:14px;display:flex;flex-direction:column">'
          + "".join(p(f"font-family:{MONO};font-size:22px;line-height:1.45;white-space:pre;color:{SUB}", e(l)) for l in OLD) + '</div>')
@@ -699,7 +698,7 @@ o.append(hl(96, T, CW, 11, 1, "run", 3, FS))
 o.append(tag(520, oy(T, 12, 1.5, FS), "for 안에는 출력하는 줄 하나만 남았어요", GR, 3, 30))
 o.append(zoom(3, 96, int(ly(T, 9.5, FS)), 1240, int(oy(T, 12, 3, FS) - ly(T, 9.5, FS) + 30), 30, 1.6))
 o.append(zoom_off(4))
-W("x-grade", o, "6강의 성적표에서 등급을 정하는 부분만 grade 함수로 뺐어요. 6강에서는 for 안에 if, elif를 길게 적고 grade 변수에 등급을 담았어요. 이번에는 조건마다 바로 return해서 grade 변수가 필요 없어요. for 안에는 출력하는 줄 하나만 남았어요. 점수 기준이 바뀌면 grade 함수만 고쳐요." + REAL)
+W("x-grade", o, "6강에서 만든 성적표에서 등급을 정하는 코드만 grade 함수로 옮겼어요. 6강에서는 for 안에 if와 elif를 길게 적고 grade 변수에 등급을 담았어요. 함수에서는 조건에 맞는 등급을 바로 반환하니 변수가 필요 없고, for 안에는 출력하는 줄 하나만 남았어요. 점수 기준이 바뀌면 grade 함수만 고치면 돼요.")
 
 o = [sec("x-pay")] + head(EB6, "함수 안에서 다른 함수를 호출해요", K6)
 T, FS, CW = 180, 28, 980
@@ -711,21 +710,21 @@ o += rows_table(PX2, 200, [140, 100, 120, 164], ["total", "rate", "sale", "pay()
 for k in range(3):
     o.append(spot(2 + k, target=f"pr{k}", pad=10, r="12", dim=0.5))
 o.append(spot_off(5))
-o.append(tag(PX2, 600, "15500원은 5% 할인, 775원이 빠져요", INK, 5, 30, lead=False))
+o.append(tag(PX2, 600, "15500원에서는 5%인 775원을 빼요", INK, 5, 30, lead=False))
 o.append(tag(PX2, 660, "기준이 바뀌면 discount_rate만 고쳐요", K6, 5, 30, lead=False))
-W("x-pay", o, "함수 안에서 다른 함수를 호출해서 일을 나눌 수 있어요. 6강에서 합계에 따라 할인율을 정했던 규칙을 함수 두 개로 나눴어요. discount_rate는 합계를 받아 할인율을 반환해요. pay는 그 함수를 호출해서 할인율을 받고, 할인 금액을 뺀 결제 금액을 반환해요. 표를 보면 15500원은 5% 할인으로 775원이 빠져 14725원이에요. 함수를 이렇게 나누면 할인율과 결제 금액을 따로 확인하고 고칠 수 있어요." + REAL)
+W("x-pay", o, "6강에서 만든 할인 계산을 함수 두 개로 나눴어요. discount_rate에 합계를 넣으면 할인율을 반환해요. pay에서는 discount_rate를 호출해 할인율을 받고, 합계에서 할인 금액을 뺀 결제 금액을 반환해요. 표의 둘째 줄을 보면 15500원의 5%인 775원을 빼서 14725원이 됐어요. 할인율을 정하는 코드가 따로 있으니, 기준이 바뀌면 discount_rate만 고치면 돼요.")
 
 # ---------- wrap up ----------
-o = [sec("trouble")] + head("정리", "막히면 오류의 마지막 줄을 봐요", RED)
-tr = [("<function hello at 0x...>", "괄호를 빼서 실행하지 않았어요", "hello()"),
-      ("missing 1 required positional argument", "인자를 덜 넣었어요", "매개변수 개수 세기"),
-      ("takes 2 positional arguments but 3 were given", "인자를 더 넣었어요", "매개변수 개수 세기"),
+o = [sec("trouble")] + head("정리", "막힐 때는 오류의 마지막 줄부터 봐요", RED)
+tr = [("<function hello at 0x...>", "괄호가 없어 실행되지 않았어요", "hello()"),
+      ("missing 1 required positional argument", "인자가 모자라요", "매개변수 수만큼 넣기"),
+      ("takes 2 positional arguments but 3 were given", "인자가 더 많아요", "매개변수 수만큼 넣기"),
       ("NameError: name 'welcome' is not defined", "def 셀보다 먼저 호출했어요", "def 셀 먼저 실행"),
-      ("반환값이 None", "함수에 return이 없어요", "print 대신 return"),
-      ("'NoneType' and 'int'", "None으로 계산했어요", "return 넣기"),
+      ("함수의 결과가 None이에요", "함수에 return이 없어요", "print 대신 return"),
+      ("'NoneType' and 'int'", "None으로 계산했어요", "함수에 return 적기"),
       ("return 아래 print가 실행되지 않아요", "return에서 함수가 끝났어요", "return 위로 옮기기")]
 o.append(f'<div style="position:absolute;left:96px;top:196px;width:1728px;height:50px;display:flex;flex-direction:row;gap:30px;border-bottom:3px solid {INK}">'
-         + p(f"width:900px;font-size:24px;font-weight:700;color:{GRAY}", "보이는 것") + p(f"width:460px;font-size:24px;font-weight:700;color:{GRAY}", "원인") + p(f"font-size:24px;font-weight:700;color:{GRAY}", "고치기") + '</div>')
+         + p(f"width:900px;font-size:24px;font-weight:700;color:{GRAY}", "증상") + p(f"width:460px;font-size:24px;font-weight:700;color:{GRAY}", "원인") + p(f"font-size:24px;font-weight:700;color:{GRAY}", "고치기") + '</div>')
 o.append(f'<div{STAGGER(1, 90)} style="position:absolute;left:0;top:0;width:1920px;height:1px">')
 for i, (q, a_, cmd) in enumerate(tr):
     o.append(f'<div style="position:absolute;left:96px;top:{252 + i * 94}px;width:1728px;height:94px;display:flex;flex-direction:row;gap:30px;align-items:center;border-bottom:2px solid {LINE}">'
@@ -733,8 +732,8 @@ for i, (q, a_, cmd) in enumerate(tr):
              + p(f"width:460px;flex:none;font-size:28px;color:{SUB}", e(a_))
              + p(f"{'font-family:' + MONO + ';font-size:28px;' if cmd.isascii() else 'font-size:28px;'}font-weight:700;color:{GR};white-space:nowrap", e(cmd)) + '</div>')
 o.append('</div>')
-o.append(caption("결과가 이상하면 함수 안에 print를 넣어 받은 값을 출력해 봐요.", 944, 2))
-W("trouble", o, "함수에서 자주 만나는 일곱 가지와 고치는 방법이에요. 첫째 줄은 괄호를 빼서 함수를 실행하지 않은 경우예요. 둘째와 셋째 줄은 매개변수와 인자의 수가 맞지 않는 경우라서 def 줄의 매개변수를 세어 봐요. 넷째 줄은 노트북에서 셀을 순서대로 실행하지 않았을 때 자주 나요. 다섯째와 여섯째 줄은 return이 빠진 함수예요. return이 if 안에만 있어도 조건이 False면 None을 반환해요. 합계가 첫 값만 나오면 return이 for 안에 들어가 있지 않은지 들여쓰기를 확인해요. 마지막 줄은 오류 없이 출력이 빠지는 경우예요. 결과가 이상하면 함수 안에 print를 넣어 매개변수에 어떤 값이 들어왔는지 출력해 보면 원인을 찾기 쉬워요.", ("trouble", "정리"))
+o.append(caption("결과가 이상하면 함수 안에서 매개변수를 print로 출력해 봐요.", 944, 2))
+W("trouble", o, "함수를 쓰면서 자주 만나는 증상 일곱 가지와 고치는 방법이에요. 첫째 줄처럼 나오면 이름 뒤에 괄호를 적었는지 봐요. 둘째와 셋째 줄은 인자 수가 맞지 않을 때 나오니 def 줄의 매개변수를 세어 봐요. 넷째 줄은 노트북에서 셀을 순서대로 실행하지 않았을 때 자주 나요. 다섯째와 여섯째 줄이 나오면 함수에 return이 빠졌는지 확인해요. return이 if 안에만 있어도 조건이 False면 None을 반환해요. 마지막 줄은 오류 없이 출력만 빠지는 경우예요. 표에는 없지만 합계를 구했는데 첫 번째 값만 나오면, return이 for 안에 들어가 있는지 들여쓰기를 봐요. 그래도 원인을 모르겠으면 함수 안에서 매개변수를 print로 출력해 어떤 값이 들어왔는지 확인해요.", ("trouble", "정리"))
 
 # cheatsheet: one annotated function instead of eight cards
 o = [sec("cheatsheet")]
@@ -743,7 +742,7 @@ PT, FSC = 200, 40
 CHL = [("def calc(price, qty):", "#9DBDEB"), ("    return price * qty", "#F2A0A0"), ("", "#E6E9EF"), ("x = calc(4500, 2)", "#8FD8DE"), ("a, b = summary(prices)", "#E3B877")]
 o.append(f'<div style="position:absolute;left:96px;top:{PT}px;width:900px;height:{80 + len(CHL) * LH(FSC):.0f}px;background:#252B36;border-radius:24px;padding:40px 48px;display:flex;flex-direction:column">'
          + "".join(p(f"font-family:{MONO};font-size:{FSC}px;font-weight:700;line-height:1.45;color:{c};white-space:pre", e(l) if l else "&#160;") for l, c in CHL) + '</div>')
-LBLS = [(0, "정의", "def 이름(매개변수):, 콜론 뒤 4칸 본문", K2), (1, "return", "값을 반환하고 바로 끝내요. 없으면 None", K4), (3, "호출", "이름(인자), 인자는 적은 순서대로 들어가요", K3), (4, "값 두 개", "return a, b는 튜플, 받을 때는 꺼내 담기", K4)]
+LBLS = [(0, "정의", "def 이름(매개변수): 아래에 4칸 들여쓴 본문", K2), (1, "return", "값을 반환하고 함수를 끝내요. 없으면 None", K4), (3, "호출", "인자는 적은 순서대로 매개변수에 들어가요", K3), (4, "값 두 개", "return a, b로 묶인 튜플을 나눠 담아요", K4)]
 for k, (ln, t_, d_, c) in enumerate(LBLS):
     cy = PT + 40 + ln * LH(FSC) + LH(FSC) / 2
     o.append(f'<div{bi("rise", k + 1)}{DIM("cs")} style="position:absolute;left:1040px;top:{cy - 24:.0f}px;display:flex;flex-direction:row;align-items:baseline;gap:20px;white-space:nowrap">'
@@ -752,15 +751,15 @@ o.append(f'<div{bi("rise", 5)} style="position:absolute;left:0;top:0;width:1920p
 o += rows_table(96, 620, [220, 1000], ["", "언제 쓰나요"], [("print", "사람이 화면에서 볼 값을 출력할 때"), ("return", "결과를 변수에 담거나 다음 계산에 쓸 때")], None, 80, 30, mono_cols=(0,))
 o.append('</div>')
 o.append(p(f"position:absolute;left:96px;top:880px;width:1728px;font-size:32px;font-weight:700;color:{INK}", "다음 9강: 기본값, 키워드 인자, 지역 변수와 전역 변수"))
-W("cheatsheet", o, "이번 챕터에서 쓴 문법을 함수 하나에 모았어요. def로 만들고 이름과 괄호로 호출해요. def 줄의 괄호 안에 적은 이름이 매개변수, 호출할 때 넣는 값이 인자이고 순서대로 짝을 지어요. return은 값을 반환하면서 함수를 끝내고, return이 없으면 None을 반환해요. 9강에서는 인자를 안 넣어도 되는 기본값, 매개변수 이름을 적어서 넣는 키워드 인자, 함수 안과 밖의 변수가 어떻게 다른지 배워요.")
+W("cheatsheet", o, "이번 챕터에서 배운 문법을 코드 몇 줄에 모았어요. 함수는 def로 만들고, 이름 뒤에 괄호를 적어 호출해요. def 줄의 괄호 안에 적은 이름이 매개변수, 호출할 때 넣는 값이 인자이고, 인자는 적은 순서대로 들어가요. return을 만나면 값을 반환하면서 함수가 끝나고, return이 없는 함수는 None을 반환해요. 9강에서는 인자를 넣지 않을 때 대신 쓰는 기본값, 매개변수 이름을 함께 적는 키워드 인자, 함수 안의 변수와 밖의 변수가 어떻게 다른지 배워요.")
 
 # ---------- toc: one row per part, hairlines ----------
 page = {sid: i + 1 for i, sid in enumerate(ORDER)}
-parts = [("Lightbulb", K1, "왜 필요한가", "복사한 계산, 넣는 값과 결과, 가장 짧은 def", "f-why", "f-min"),
-         ("Code", K2, "정의와 호출", "def 문의 다섯 부분, 정의만 하면 출력 없음, 실행 순서", "d-shape", "d-flow"),
-         ("Key", K3, "매개변수와 인자", "매개변수 하나, 여러 개, 인자를 넣는 순서", "a-one", "a-order"),
-         ("PaperPlane", K4, "return", "값 반환, print와 비교, None, 바로 끝, 값 두 개", "r-ret", "r-multi"),
-         ("Warning", K5, "오류와 함정", "괄호 빼기, 인자 수, return 아래 줄, None 계산, NameError", "t-paren", "t-name"),
+parts = [("Lightbulb", K1, "왜 필요한가", "복사한 계산, 넣는 값과 나오는 결과, 첫 함수 만들기", "f-why", "f-min"),
+         ("Code", K2, "정의와 호출", "def 문의 다섯 부분, 정의와 호출의 차이, 실행 순서", "d-shape", "d-flow"),
+         ("Key", K3, "매개변수와 인자", "매개변수가 하나일 때와 여러 개일 때, 인자 순서", "a-one", "a-order"),
+         ("PaperPlane", K4, "return", "값 반환하기, print와 비교, None, 값 두 개 반환하기", "r-ret", "r-multi"),
+         ("Warning", K5, "오류와 함정", "괄호 빠뜨리기, 인자 수, return 아래 줄, None, NameError", "t-paren", "t-name"),
          ("Star", K6, "실습", "장바구니 총액, 품절 확인, 성적 등급, 할인 결제", "x-total", "x-pay")]
 t = [sec("toc"), f'<h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">오늘의 순서</h2>']
 for i, (ic, c, h, s, a, b) in enumerate(parts, 1):
@@ -770,8 +769,8 @@ for i, (ic, c, h, s, a, b) in enumerate(parts, 1):
              + p(f"width:340px;flex:none;font-size:38px;font-weight:700;color:{INK}", e(h))
              + p(f"flex:1;font-size:30px;color:{SUB}", e(s))
              + p(f"font-size:30px;font-weight:700;color:{c};white-space:nowrap", f"{page[a]}–{page[b]}쪽") + '</div>')
-t.append(p(f"position:absolute;left:96px;top:940px;width:1728px;font-size:30px;color:{SUB}", f"{page['ready']}쪽은 노트북 준비, {page['trouble']}–{page['cheatsheet']}쪽은 막힐 때와 한 장 요약이에요."))
-TOC_NOTE = "여섯 파트로 나눴어요. 1파트에서는 함수가 왜 필요한지, 2파트에서는 def로 만들고 호출하는 방법을 봐요. 3파트에서는 괄호 안의 매개변수로 값을 넘기고, 4파트에서는 return으로 결과를 받아요. print와 return의 차이를 꼭 짚어요. 5파트는 자주 나는 오류, 6파트는 앞 챕터에서 쓴 쇼핑몰 코드를 함수로 바꾸는 실습이에요. 파트마다 새 커널에서 위에서부터 차례로 실행해요."
+t.append(p(f"position:absolute;left:96px;top:940px;width:1728px;font-size:30px;color:{SUB}", f"{page['ready']}쪽은 노트북 준비, {page['trouble']}–{page['cheatsheet']}쪽은 자주 나는 오류와 한 장 요약이에요."))
+TOC_NOTE = "1파트에서 함수가 왜 필요한지 보고, 2파트에서 def로 함수를 만들어 호출해요. 3파트에서는 매개변수로 값을 넘기고, 4파트에서는 return으로 결과를 받아요. print와 return을 많이 헷갈리니 4파트에서 둘을 나란히 비교해요. 5파트에서는 자주 나는 오류를 고치고, 6파트에서는 앞 챕터에서 쓴 코드를 함수로 바꿔요."
 with open(os.path.join(OUT, "toc.html"), "w") as f:
     f.write("\n".join(t) + f"\n<aside>{e(TOC_NOTE)}</aside>\n</section>\n")
 

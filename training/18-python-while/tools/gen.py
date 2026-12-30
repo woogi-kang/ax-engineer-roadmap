@@ -325,7 +325,7 @@ def state_row(left, top, items, states, order, title=None, color=INK, w=110, h=1
     """Orders in a row with what happened to each: 받음, 출고, 멈춤, 건너뜀, 안 봄 (same look in part 4 and 6)."""
     o = [p(f"position:absolute;left:{left}px;top:{top}px;font-size:26px;font-weight:700;color:{color};white-space:nowrap", e(title), bi("fade", order))] if title else []
     y = top + (48 if title else 0)
-    sty = {"받음": (GR, GRBG, INK, GR), "출고": (GR, GRBG, INK, GR), "멈춤": (RED, REDBG, INK, RED), "건너뜀": (OR, ORBG, INK, OR), "안 봄": ("#D5D8DE", "#F1F0EC", FAINT, GRAY)}
+    sty = {"받음": (GR, GRBG, INK, GR), "출고": (GR, GRBG, INK, GR), "멈춤": (RED, REDBG, INK, RED), "건너뜀": (OR, ORBG, INK, OR), "틀림": (OR, ORBG, INK, OR), "맞힘": (GR, GRBG, INK, GR), "안 봄": ("#D5D8DE", "#F1F0EC", FAINT, GRAY)}
     for i, (m, st) in enumerate(zip(items, states)):
         b, f, t_, sc = sty[st]
         o.append(f'<div{bi("rise", order)} style="position:absolute;left:{left + i * (w + gap)}px;top:{y}px;width:{w}px;height:{h}px;border-radius:14px;border:3px solid {b};background:{f};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px">'
@@ -337,12 +337,11 @@ EB1 = "1. 왜 필요한가"
 EB2 = "2. range와 번호"
 EB3 = "3. while"
 EB4 = "4. break와 continue"
-EB5 = "5. 쌓기와 겹친 반복"
-EB6 = "6. 함정과 실습"
+EB5 = "5. 합계와 중첩 반복"
+EB6 = "6. 자주 하는 실수와 실습"
 K1, K2, K3, K4, K5, K6 = "#1E5FA8", "#A0620A", TEAL, "#A23B72", GR, PUR
 K2BG, K6BG = "#F7EEDD", "#ECE7F8"
-REAL = " 출력은 실제로 실행한 결과예요."
-NEWK = " 이 파트는 새 커널이라 셀 번호가 [1]부터예요."
+NEWK = " 이 파트는 커널을 새로 시작해서 셀 번호가 [1]부터예요."
 PRODUCTS = 'products = ["note", "pen", "stamp"]'
 NB = "basics.ipynb"
 T0 = 220            # top of the focal object under the title
@@ -358,7 +357,7 @@ for line, c in [("for i in range(1, 4):", "#9DBDEB"), ("    print(i)", "#E6E9EF"
     cov.append(p(f"font-family:{MONO};font-size:40px;font-weight:700;line-height:1.55;color:{c};white-space:pre", e(line) if line else "&#160;"))
 cov.append('</div>')
 cov.append(shine(2, "cov-code"))
-W("cover", cov, "결제가 끝났는지 몇 번 확인해야 할지, 사용자가 비밀번호를 몇 번 만에 맞힐지는 미리 알 수 없어요. 이번 챕터에서는 이렇게 횟수를 모르는 일을 while로 반복해요. 2강의 for는 리스트의 값을 처음부터 끝까지 하나씩 꺼냈어요. 오늘은 range로 정한 횟수만큼 반복하는 방법과, break와 continue로 도중에 끝내거나 건너뛰는 방법도 배워요. 예제는 6강에 이어 문구 쇼핑몰의 상품과 주문을 써요.", ("intro", "들어가기"))
+W("cover", cov, "결제가 끝났는지 몇 번이나 확인해야 할지, 사용자가 비밀번호를 몇 번 만에 맞힐지는 미리 알 수 없어요. 이번 챕터에서는 이렇게 횟수를 모르는 일을 while로 반복해요. 2강에서 for로 리스트의 값을 처음부터 끝까지 하나씩 꺼냈는데, 리스트 대신 range를 쓰면 정한 횟수만큼 반복해요. 반복을 도중에 끝내는 break와 이번 차례만 건너뛰는 continue도 배워요. 예제에는 6강에 이어 문구 쇼핑몰의 상품과 주문이 나와요.", ("intro", "들어가기"))
 
 ORDER.append("toc")
 
@@ -373,12 +372,12 @@ for i, (a_, b_) in enumerate(done):
 o.append(p(f"position:absolute;left:1000px;top:{T0 + 14}px;font-size:36px;font-weight:700;color:{JP}", "노트북 다시 열기", bi("rise", 2)))
 steps_ = [p(f"font-size:32px;color:{INK}", "VS Code로 hello-uv 폴더 열기"),
           p(f"font-size:32px;color:{INK}", "탐색기에서") + p(f"font-family:{MONO};font-size:30px;font-weight:700;color:{JP}", NB) + p(f"font-size:32px;color:{INK}", "열기"),
-          p(f"font-size:32px;color:{INK}", "오른쪽 위 커널이 .venv인지 보기"),
+          p(f"font-size:32px;color:{INK}", "오른쪽 위 커널이 .venv인지 확인"),
           p(f"font-size:32px;color:{INK}", "셀에 적고") + kbd("Shift+Enter", 26) + p(f"font-size:32px;color:{INK}", "로 실행")]
 for i, inner in enumerate(steps_):
     o.append(f'<div{bi("rise", 2)}{DELAY(90 + i * 90)} style="position:absolute;left:1000px;top:{T0 + 108 + i * 120}px;width:824px;height:104px;display:flex;flex-direction:row;gap:20px;align-items:center">' + num(i + 1, JP, 40) + inner + '</div>')
 o.append(caption("기억이 안 나면 왼쪽에 적힌 챕터를 먼저 다시 봐요.", 3, 900))
-W("ready", o, "1강부터 쓰던 basics.ipynb를 열고 시작해요. 터미널과 Git 10강에서 만든 hello-uv 폴더를 VS Code로 열어요. 1강의 +=와 -=, 2강의 for와 f-string, print의 end, 3강의 2차원 리스트, 4강의 딕셔너리 값 바꾸기, 6강의 if를 그대로 써요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 셀 번호는 파트마다 [1]부터 다시 셌어요.")
+W("ready", o, "터미널과 Git 10강에서 만든 hello-uv 폴더를 VS Code로 열고, 1강부터 쓰던 basics.ipynb를 열어요. 1강의 +=와 -=, 2강의 for와 f-string, print의 end, 3강의 2차원 리스트, 4강의 딕셔너리 값 바꾸기, 6강의 if는 다시 설명하지 않고 바로 써요. 슬라이드에 적힌 출력은 모두 같은 셀을 hello-uv 커널에서 실제로 실행한 결과예요. 셀 번호는 파트마다 [1]부터 다시 시작해요.")
 
 # ---------- part 1 ----------
 FS[0] = 38
@@ -392,8 +391,8 @@ x3 = cx(96, 0) + tw("3개째, 남은 돈 ")
 o.append(ring(2, x3 + 16, oy(T0, 4, 2) - LH() / 2, tw("-3500원") - 32, LH(), RED))
 o.append(tag(cx(96, 0) + tw("3개째, 남은 돈 -3500원") + 70, oy(T0, 4, 2), "돈이 모자라도 세 번째를 사요", RED, 2))
 o.append(strike_fix(96, 760, "for n in [1, 2, 3]:", "돈이 4500원 이상인 동안 사요", 3, 36, "몇 개 살 수 있는지 모르니 횟수 대신 조건을 적어요"))
-o.append(caption("\"~인 동안 반복\"을 적는 문법이 while이에요.", 4))
-W("w-why", o, "10000원으로 4500원짜리 스프링노트를 몇 개 살 수 있는지 구하려고 해요. 2강에서 for는 리스트의 값 개수만큼 반복했어요. 여기서는 1, 2, 3을 적어서 세 번으로 정했어요. 그런데 10000원으로는 두 개만 살 수 있어서 세 번째에 남은 돈이 -3500원이 돼요. for는 남은 돈을 확인하지 않고 정한 횟수만큼 실행해요. 몇 개를 살 수 있는지가 바로 알고 싶은 값이라 횟수를 미리 적을 수도 없어요. 돈이 4500원 이상인 동안 반복하라고 적을 때 while을 써요." + NEWK + REAL, ("p1", "왜 필요한가"))
+o.append(caption("\"~인 동안 반복\"하는 문법이 while이에요.", 4))
+W("w-why", o, "10000원으로 4500원짜리 스프링노트를 몇 개 살 수 있는지 구하려고 해요. 2강에서 배운 for는 리스트에 든 값의 개수만큼 반복하니, 여기서는 1, 2, 3을 적어 세 번으로 정했어요. 그런데 10000원으로는 두 개만 살 수 있어서 세 번째에 남은 돈이 -3500원이 돼요. for는 남은 돈을 확인하지 않고 정한 횟수만큼 실행해요. 몇 개를 살 수 있는지 구하는 중이라 횟수를 미리 맞춰 적을 수도 없어요. 그래서 횟수 대신 돈이 4500원 이상인 동안 반복하라고 적는데, 이때 쓰는 문법이 while이에요." + NEWK, ("p1", "왜 필요한가"))
 
 o = [sec("w-big")] + head(EB1, "for는 값을 하나씩, while은 조건이 True인 동안", K1)
 o.append(p(f"position:absolute;left:96px;top:{T0}px;font-size:30px;font-weight:700;color:{BL}", "for", bi("fade", 1)))
@@ -413,8 +412,8 @@ o.append(flow(1020, T0 + 60, 804, 630,
               [dict(pts=[(400, 192), (400, 286)], color=GR, order=4, label="True", lx=420, ly=214),
                dict(pts=[(630, 340), (760, 340), (760, 95), (654, 95)], color=GR, order=4, label="다시 확인", lx=640, ly=40),
                dict(pts=[(150, 95), (50, 95), (50, 550), (166, 550)], color=RED, order=4, label="False", lx=66, ly=300)]))
-o.append(caption("횟수를 알면 for, 조건만 알면 while이에요.", 5))
-W("w-big", o, "왼쪽 for는 리스트에 든 값을 하나씩 꺼내서 들여쓴 줄을 실행하고, 값을 다 꺼내면 끝나요. 몇 번 반복할지 처음부터 정해져 있어요. 오른쪽 while은 6강의 if처럼 마름모에서 조건을 확인해요. True면 들여쓴 줄을 실행하고, 다시 마름모로 돌아가 조건을 확인해요. False가 나오면 반복을 끝내고 다음 줄로 가요. if는 조건을 한 번만 확인하지만 while은 False가 될 때까지 계속 확인해요.")
+o.append(caption("횟수를 알면 for, 조건만 알면 while을 써요.", 5))
+W("w-big", o, "왼쪽 for는 리스트에 든 값을 하나씩 꺼내서 들여쓴 줄을 실행하고, 값을 다 꺼내면 끝나요. 그래서 몇 번 반복할지 처음부터 정해져 있어요. 오른쪽 while은 6강의 if처럼 마름모에서 조건을 확인해요. True면 들여쓴 줄을 실행한 뒤 다시 마름모로 돌아가고, False면 반복을 끝내고 다음 줄로 가요. if는 조건을 한 번만 확인하지만 while은 False가 될 때까지 되풀이해서 확인해요.")
 
 FS[0] = 34
 o = [sec("w-min")] + head(EB1, "while로 몇 개 살 수 있는지 구해요", K1)
@@ -429,8 +428,8 @@ o += trace(183, 640, [("money", 190), (">= 4500", 200), ("count", 130), ("", 160
            [("10000", "True", "0", "사요"), ("5500", "True", "1", "사요"), ("1000", "False", "2", "멈춰요")], 3, 68, 32, rid="wm-r", each=False, delay=160)
 o.append(spot(4, target="wm-r2", pad=10, r=12))
 o.append(spot_off(5))
-o.append(caption("while 조건: 은 조건이 True인 동안 들여쓴 줄을 반복해요.", 5))
-W("w-min", o, "앞 장의 문제를 while로 풀었어요. while 뒤에 적은 조건이 True인 동안 들여쓴 줄을 반복해요. money가 4500 이상인 동안 스프링노트를 사고, 살 때마다 money에서 4500을 빼고 count에 1을 더해요. 아래 표처럼 10000일 때 True, 5500일 때 True, 1000일 때 False라서 두 개에서 멈춰요. 모양은 6강의 if와 같아서 조건 뒤에 콜론을 적고 다음 줄을 4칸 들여써요. if와 달리 들여쓴 줄을 다 실행하면 다시 조건을 확인하러 올라가요. money -= 4500 줄이 money를 줄이기 때문에 언젠가 조건이 False가 돼요." + REAL)
+o.append(caption("while은 조건이 True인 동안 들여쓴 줄을 반복해요.", 5))
+W("w-min", o, "앞 장의 계산을 while로 바꿨어요. money가 4500 이상인 동안 스프링노트를 한 개씩 사면서 money에서 4500을 빼고 count에 1을 더해요. 아래 표를 보면 money가 10000, 5500일 때는 조건이 True이고, 1000이 되면 False라서 두 개에서 멈춰요. 모양은 6강의 if와 같아서 조건 뒤에 콜론을 적고 다음 줄을 4칸 들여써요. if와 달리 들여쓴 줄을 다 실행하면 조건을 다시 확인하러 올라가요. 반복할 때마다 money가 4500씩 줄어들기 때문에 언젠가 조건이 False가 돼요.")
 
 # ---------- part 2 ----------
 FS[0] = 44
@@ -439,7 +438,7 @@ c = {"id": "c-r1", "lines": ["print(range(5))", "print(list(range(5)))", "print(
 cw = cell_w(c["lines"])
 o += cell(c, 96, T0, cw)
 ox = cx(96, 0) + tw("[0, 1, 2, 3, 4]") + 50
-o.append(tag(ox, oy(T0, 3, 0), "그냥 출력하면 이렇게만 나와요", GRAY, 1))
+o.append(tag(ox, oy(T0, 3, 0), "그냥 출력하면 숫자가 안 보여요", GRAY, 1))
 o.append(tag(ox, oy(T0, 3, 1), "list()로 감싸면 숫자가 보여요", K2, 2))
 o.append(tag(ox, oy(T0, 3, 2), "다섯 개", K2, 2))
 o.append(p(f"position:absolute;left:96px;top:680px;font-family:{MONO};font-size:30px;font-weight:700;color:{K2}", "range(5)", bi("fade", 3)))
@@ -447,7 +446,7 @@ o.append(slots(["0", "1", "2", "3", "4"], 96, 730, 170, 130, idx=False, attrs=ST
 o.append(p(f"position:absolute;left:996px;top:730px;width:170px;height:130px;border-radius:14px;border:3px dashed {RED};font-family:{MONO};font-size:56px;font-weight:700;line-height:124px;text-align:center;color:{RED}", "5", bi("rise", 4)))
 o.append(tag(1200, 795, "끝 숫자 5는 안 들어가요. 2강의 [0:5]와 같아요", RED, 4))
 o.append(caption("range(n)은 0부터 n-1까지, n개예요.", 5))
-W("r-range", o, "range(n)은 0부터 n-1까지 정수 n개를 만들어요. range(5)는 0, 1, 2, 3, 4 다섯 개예요. print로 그냥 출력하면 range(0, 5)라고만 나와서 2강의 list()로 감싸 확인해요. 끝 숫자 5는 들어가지 않아요. 2강에서 문자열과 리스트를 [0:5]로 자를 때 5번 값이 빠진 것과 같은 규칙이에요." + NEWK + REAL, ("p2", "range와 번호"))
+W("r-range", o, "range(n)은 0부터 n-1까지 정수 n개를 만들어요. range(5)라면 0, 1, 2, 3, 4 다섯 개예요. print로 그냥 출력하면 range(0, 5)라고만 나오기 때문에, 어떤 숫자가 들어 있는지 보려면 2강에서 배운 list()로 감싸요. 끝 숫자 5는 들어가지 않아요. 2강에서 문자열과 리스트를 [0:5]로 자를 때 5번 값이 빠진 것과 같은 규칙이에요." + NEWK, ("p2", "range와 번호"))
 
 FS[0] = 38
 o = [sec("r-step")] + head(EB2, "시작, 끝, 간격을 정할 수 있어요", K2)
@@ -467,7 +466,7 @@ o.append(underline(4, end_x - 4, end_x + tw("끝", 52) + 4, SIG + 86, RED))
 o.append(tag(end_x - 10, SIG + 124, "끝은 늘 빠져요", RED, 4, 26, False))
 o.append(tag(96 + tw("range(시작, 끝, 간격)", 52) + 60, SIG + 38, "2강의 자르기 [시작:끝:간격]과 같은 순서", GRAY, 3, 28, False))
 o.append(caption("1부터 5까지는 range(1, 6)이에요.", 5))
-W("r-step", o, "range에 숫자를 두 개 넣으면 시작과 끝이에요. range(1, 6)은 1부터 6 바로 앞인 5까지예요. 세 개를 넣으면 셋째가 간격이에요. range(0, 10, 2)는 0부터 2씩 건너뛰어 짝수만 나와요. 간격을 -1로 하면 거꾸로 세는데, 이때는 시작 5가 끝 0보다 커야 해요. 시작과 끝이 같으면 숫자가 하나도 나오지 않아요. 2강의 자르기 [시작:끝:간격]과 순서도 같고, 끝이 빠지는 규칙도 같아요." + REAL)
+W("r-step", o, "range에 숫자를 두 개 적으면 앞이 시작, 뒤가 끝이에요. range(1, 6)은 1부터 6 바로 앞인 5까지예요. 세 개를 적으면 셋째가 간격이라서, range(0, 10, 2)는 0부터 2씩 건너뛰어 0, 2, 4, 6, 8이 나와요. 간격을 -1로 적으면 거꾸로 세는데, 이때는 5와 0처럼 시작이 끝보다 커야 해요. 시작과 끝이 같으면 숫자가 하나도 나오지 않아요. 적는 순서와 끝이 빠지는 규칙은 2강의 자르기 [시작:끝:간격]과 같아요.")
 
 FS[0] = 40
 o = [sec("r-for")] + head(EB2, "for와 range로 정한 횟수만큼 반복해요", K2)
@@ -488,8 +487,8 @@ for k in range(3):
 o.append(tag(PX + 230, T0 + 335, "다음 숫자가 들어가요", BL, 2))
 o.append(hl(96, T0, cw, 2, 1, "note", 5))
 o.append(rtag(96, cw, ly(T0, 2), "보일 번호는 1부터", OR, 5))
-o.append(caption("\"n번 반복\"은 for i in range(n): 이에요.", 5))
-W("r-for", o, "for 뒤에 리스트 대신 range를 넣으면 정한 횟수만큼 반복해요. range(3)은 0, 1, 2라서 세 번 반복하고, i에는 차례로 0, 1, 2가 들어가요. 고객 번호처럼 화면에 보일 번호는 1부터 세는 게 자연스러워서 range(1, 4)로 1, 2, 3을 만들었어요. i는 번호를 뜻하는 index의 앞 글자예요. 관례로 많이 쓰지만 n이나 k로 적어도 돼요. 1파트의 [1, 2, 3] 리스트도 range(1, 4)로 바꿔 쓸 수 있어요." + REAL)
+o.append(caption("n번 반복하려면 for i in range(n): 이라고 적어요.", 5))
+W("r-for", o, "for에 리스트 대신 range를 적으면 정한 횟수만큼 반복해요. range(3)은 0, 1, 2를 만드니 세 번 반복하고, i에는 0, 1, 2가 차례로 들어가요. 고객 번호처럼 화면에 보이는 번호는 보통 1부터 세기 때문에 range(1, 4)로 1, 2, 3을 만들었어요. i는 번호를 뜻하는 index의 앞 글자예요. 많이 쓰는 이름일 뿐이라 n이나 k로 적어도 돼요. 1파트에서 적은 [1, 2, 3]도 range(1, 4)로 바꿀 수 있어요.")
 
 FS[0] = 30
 o = [sec("r-index")] + head(EB2, "번호와 값을 같이 쓰려면 range(len())", K2)
@@ -512,7 +511,7 @@ o += cell(c5, 96, T5, cw, sel=False, attrs=bi("rise", 5))
 o.append(rtag(96, cw, ly(T5, 0), "번호를 직접 세는 방법, 결과가 같아요", GRAY, 5))
 o.append(hl(96, T5, cw, 3, 1, "mark", 5))
 o.append(caption("번호가 필요하면 range(len(리스트))로 반복하고 [i]로 꺼내요.", 5))
-W("r-index", o, "상품 이름 앞에 번호를 붙이려면 값과 함께 번호가 필요해요. range(len(products))는 range(3)이라 i에 0, 1, 2가 차례로 들어가요. 값은 2강에서 배운 대로 products[i]로 꺼내요. 상품을 추가해서 리스트가 길어져도 len이 개수를 다시 세니 코드를 고치지 않아도 돼요. 아래 셀은 번호를 직접 세는 방법이에요. i를 0으로 두고 한 번 반복할 때마다 1을 더해요. 결과는 같아요. 다음 장에서는 enumerate로 이 코드를 더 짧게 써요." + REAL)
+W("r-index", o, "상품 이름 앞에 번호를 붙이려면 번호와 값이 둘 다 필요해요. range(len(products))는 range(3)이라 i에 0, 1, 2가 차례로 들어가요. 값은 2강에서 배운 대로 products[i]로 꺼내요. 상품을 추가하면 len(products)도 함께 늘어나서 코드를 고치지 않아도 돼요. 아래 셀에서는 번호를 직접 셌어요. i를 0으로 두고 한 번 반복할 때마다 1을 더하면 결과가 같아요. 다음 장에서는 enumerate로 이 코드를 더 짧게 써요.")
 
 FS[0] = 30
 o = [sec("r-enum")] + head(EB2, "enumerate로 번호와 값을 함께 꺼내요", K2)
@@ -531,11 +530,11 @@ o.append(tag(cx(96, 0) + tw(c7["out"][0]) + 50, oy(T7, 1, 0), "(번호, 값) 튜
 # the three ways, quiet, top right
 RX, RY = 1080, 440
 o.append(p(f"position:absolute;left:{RX}px;top:{RY}px;font-size:26px;font-weight:700;color:{GRAY}", "결과가 같은 세 가지 방법", bi("fade", 4)))
-for k, (code, lab, col) in enumerate([("enumerate(products)", "줄인 방법", K2), ("range(len(products))", "앞 장", GRAY), ("i = 0 … i += 1", "직접 세기", GRAY)]):
+for k, (code, lab, col) in enumerate([("enumerate(products)", "이번 장", K2), ("range(len(products))", "앞 장", GRAY), ("i = 0 … i += 1", "직접 세기", GRAY)]):
     o.append(f'<div{bi("rise", 4)} style="position:absolute;left:{RX}px;top:{RY + 52 + k * 84}px;width:744px;height:76px;display:flex;flex-direction:row;align-items:center;gap:20px;border-bottom:2px solid {LINE}">'
              + p(f"flex:1;font-family:{MONO};font-size:26px;font-weight:700;color:{col};white-space:pre", e(code)) + p(f"font-size:24px;font-weight:700;color:{GRAY}", e(lab)) + '</div>')
 o.append(caption("번호와 값이 둘 다 필요하면 enumerate를 써요.", 5, 960))
-W("r-enum", o, "enumerate를 쓰면 번호와 값을 한 번에 꺼낼 수 있어요. list()로 감싸 출력해 보면 (번호, 값) 튜플이 든 리스트예요. 그래서 2강에서 튜플 리스트를 다룰 때처럼 for i, name in으로 두 이름에 나눠 담아요. 괄호 안 둘째 자리에 1을 넣으면 번호가 1부터 시작해서, 화면에 보일 상품 목록에 번호를 붙일 때 편해요. 앞 장의 range(len())과 결과가 같으니 읽기 편한 쪽으로 시작해도 괜찮아요." + REAL)
+W("r-enum", o, "enumerate를 쓰면 번호와 값을 한 번에 꺼내요. list()로 감싸 출력해 보면 (번호, 값) 튜플이 든 리스트가 나와요. 그래서 2강에서 튜플 리스트를 다룰 때처럼 for i, name in이라고 적어 두 변수에 나눠 담아요. 괄호 안 둘째 자리에 1을 적으면 번호가 1부터 시작해서, 화면에 보여 줄 상품 목록에 번호를 붙이기 편해요. 앞 장의 range(len())과 결과가 같으니 읽기 편한 쪽을 먼저 써도 괜찮아요.")
 
 # ---------- part 3 ----------
 FS[0] = 44
@@ -550,7 +549,7 @@ o.append(run_off(5))
 o.append(jump(96, T0, cw, 3, 1, BL, "", 5, 110))
 o.append(tag(cx(96, 0) + tw("끝, count는 4") + 50, oy(T0, 5, 3), "4 <= 3이 False라서 멈춘 뒤의 값", K3, 5))
 o.append(caption("while에는 시작값, 조건, 값 바꾸기가 모두 있어야 해요.", 5))
-W("w-shape", o, "먼저 반복 전에 시작값을 정해요. count는 1이에요. 다음으로 조건을 확인해서 True면 들여쓴 줄을 실행해요. 들여쓴 줄의 마지막에서 count에 1을 더하고, 화살표처럼 다시 조건으로 돌아가요. count가 4가 되면 4 <= 3이 False라서 반복이 끝나고, count에는 4가 남아 있어요. 시작값이 없으면 조건을 확인할 때 NameError가 나고, 값을 바꾸는 줄이 없으면 반복이 끝나지 않아요." + NEWK + REAL, ("p3", "while"))
+W("w-shape", o, "반복하기 전에 시작값부터 정해요. 여기서는 count가 1이에요. 그다음 조건을 확인해서 True면 들여쓴 줄을 실행해요. 들여쓴 줄의 마지막에서 count에 1을 더하고, 화살표를 따라 다시 조건으로 돌아가요. count가 4가 되면 4 <= 3이 False라서 반복이 끝나고, count에는 4가 남아 있어요. 시작값이 없으면 조건을 확인할 때 NameError가 나고, 값을 바꾸는 줄이 없으면 반복이 끝나지 않아요." + NEWK, ("p3", "while"))
 
 FS[0] = 28
 o = [sec("w-trace")] + head(EB3, "재고가 0이 될 때까지 주문을 받아요", K3)
@@ -569,7 +568,7 @@ o.append(rtag(96, cw, ly(T3, 0.5), "처음부터 0 > 0은 False", RED, 3))
 o.append(hl(96, T3, cw, 2, 2, "skip", 4))
 o.append(rtag(96, cw, ly(T3, 2.5), "한 번도 실행하지 않아요", GRAY, 4))
 o.append(caption("조건은 반복할 때마다 맨 먼저 확인해요.", 5, 960))
-W("w-trace", o, "재고 3개에서 시작해 주문을 받을 때마다 하나씩 줄여요. 오른쪽 표처럼 stock이 3, 2, 1일 때는 조건이 True라서 주문을 받아요. 0이 되면 0 > 0이 False라서 반복을 끝내고 품절이에요를 출력해요. 아래 셀은 재고가 처음부터 0이에요. while은 들여쓴 줄을 실행하기 전에 조건부터 확인하기 때문에, 처음부터 False면 들여쓴 줄을 한 번도 실행하지 않아요." + REAL)
+W("w-trace", o, "재고 3개로 시작해서 주문을 받을 때마다 하나씩 줄여요. 오른쪽 표처럼 stock이 3, 2, 1일 때는 조건이 True라서 주문을 받아요. 0이 되면 0 > 0이 False라서 반복을 끝내고 품절이에요를 출력해요. 아래 셀에서는 재고를 처음부터 0으로 뒀어요. while은 들여쓴 줄을 실행하기 전에 조건부터 확인하기 때문에, 처음부터 False면 들여쓴 줄을 한 번도 실행하지 않아요.")
 
 FS[0] = 36
 o = [sec("w-inf")] + head(EB3, "값을 바꾸지 않으면 반복이 끝나지 않아요", RED)
@@ -595,7 +594,7 @@ for k, (lab, combo, col) in enumerate([("Windows", "Ctrl+C", WIN), ("Mac", "cont
     o.append(p(f"position:absolute;left:1300px;top:{708 + k * 96}px;width:140px;font-size:26px;font-weight:700;color:{col}", lab, bi("rise", 5)))
     o.append(keys(5, 1450, 694 + k * 96, combo, 26))
 o.append(caption("조건에 쓴 값을 바꾸는 줄이 while 안에 있는지 먼저 확인해요.", 5))
-W("w-inf", o, "앞에서 본 while에서 count += 1을 빠뜨렸어요. count가 계속 1이라 조건이 늘 True이고 반복이 끝나지 않아요. 이런 반복을 무한 반복이라고 해요. 노트북에서는 실행 중인 셀 왼쪽 버튼이 네모난 정지 버튼으로 바뀌어요. 그 버튼이나 위쪽의 Interrupt를 누르면 멈추고 KeyboardInterrupt가 나와요. 터미널과 Git 10강처럼 터미널에서 uv run으로 실행했다면 Ctrl+C, Mac은 control+C를 눌러요. 1초 만에 멈췄는데도 1이 17만 줄 넘게 출력됐어요. 출력이 너무 많으면 VS Code가 느려질 수 있으니 바로 멈추세요. 슬라이드에는 앞의 네 줄과 마지막 줄만 옮겼어요.")
+W("w-inf", o, "이 파트 첫 셀과 비슷한 코드인데 count += 1이 빠졌어요. count가 계속 1이라 조건이 늘 True이고, 반복이 끝나지 않아요. 이것을 무한 반복이라고 해요. 노트북에서 셀을 실행하는 동안에는 셀 왼쪽 버튼이 네모난 정지 버튼으로 바뀌어요. 그 버튼이나 위쪽의 Interrupt를 누르면 실행이 멈추고 KeyboardInterrupt가 나와요. 터미널과 Git 10강처럼 터미널에서 uv run으로 실행했다면 Ctrl+C, Mac은 control+C를 눌러요. 1초 만에 멈췄는데도 1이 17만 줄 넘게 출력돼서, 슬라이드에는 앞의 네 줄과 마지막 줄만 옮겼어요. 출력이 너무 많으면 VS Code가 느려질 수 있으니 바로 멈추세요.")
 
 FS[0] = 34
 o = [sec("w-vs")] + head(EB3, "for와 while 고르기", K3)
@@ -606,14 +605,14 @@ o.append(hl(96, T0, cw, 0, 2, "mark", 1))
 o.append(rtag(96, cw, ly(T0, 0.5), "2줄", BL, 1))
 o.append(hl(96, T0, cw, 2, 4, "note", 2))
 o.append(rtag(96, cw, ly(T0, 3.5), "4줄", OR, 2))
-o += plain_rows(1000, T0, 824, [("언제", "횟수나 값의 개수가 정해졌을 때", "조건이 False가 될 때까지"), ("예", "상품 하나씩, 10번 반복", "재고가 있는 동안, 응답이 올 때까지"),
-                                 ("멈춤", "값을 다 꺼내면 끝", "값 바꾸는 줄을 직접 적기"), ("실수", "끝 숫자, 반복 중에 지우기", "무한 반복")],
+o += plain_rows(1000, T0, 824, [("언제", "횟수나 값의 개수가 정해졌을 때", "몇 번 반복할지 모를 때"), ("예", "상품 하나씩, 10번 반복", "재고가 있는 동안, 응답이 올 때까지"),
+                                 ("멈춤", "값을 다 꺼내면 끝", "값을 바꾸는 줄을 직접 적기"), ("실수", "끝 숫자, 반복 중에 지우기", "무한 반복")],
                 [90, 330, 340], 3, 112, ["", "for", "while"], 28, [GRAY, BL, OR], step=False)
 o.append(f'<div id="wv-stop" style="position:absolute;left:1000px;top:{T0 + 60 + 2 * 112}px;width:824px;height:112px"></div>')
 o.append(spot(4, target="wv-stop", pad=4, r=12))
 o.append(spot_off(5))
 o.append(caption("둘 다 쓸 수 있으면 더 짧은 for를 써요.", 5))
-W("w-vs", o, "횟수나 꺼낼 값의 개수가 정해져 있으면 for, 몇 번 반복할지 모르면 while을 써요. 1부터 3까지 출력하는 일은 둘 다 할 수 있어요. for는 range가 다음 숫자를 꺼내 줘서 두 줄이면 돼요. while은 시작값과 값 바꾸기를 직접 적어서 네 줄이에요. 재고가 있는 동안, 응답이 올 때까지처럼 횟수를 모를 때는 while이 맞아요. while을 쓸 때는 값을 바꾸는 줄부터 확인하세요. for에서 자주 하는 실수는 끝 숫자를 하나 더 적는 것과 반복 중인 리스트에서 값을 지우는 것인데, 6파트에서 직접 실행해 봐요." + REAL)
+W("w-vs", o, "횟수나 꺼낼 값의 개수가 정해져 있으면 for, 몇 번 반복할지 모르면 while을 써요. 1부터 3까지 출력하는 코드는 for로도 while로도 쓸 수 있어요. for는 다음 숫자로 넘어가는 줄을 적지 않아서 두 줄이면 되고, while은 시작값과 값을 바꾸는 줄을 직접 적어서 네 줄이에요. 재고가 있는 동안 주문을 받거나 응답이 올 때까지 기다리는 일처럼 횟수를 모를 때는 while을 써요. 이때 값을 바꾸는 줄이 있는지부터 확인하세요. for에서는 range의 끝 숫자를 잘못 적거나 반복 중인 리스트에서 값을 지우는 실수가 많은데, 6파트에서 직접 실행해 봐요.")
 
 # ---------- part 4 ----------
 ORD = ['orders = ["note", "stamp", "pen", "scissors", "stamp"]', 'soldout = ["pen"]']
@@ -633,22 +632,22 @@ o.append(hl(96, T0, cw, 7, 1, "run", 2))
 o.append(jump(96, T0, cw, 5, 7, RED, "for 밖으로", 2))
 o += state_row(1234, 600, ORDERS, ["받음", "받음", "멈춤", "안 봄", "안 봄"], 3, "주문 다섯 건 중 세 건만 확인했어요", K4, fs=20)
 o.append(tag(1234, 800, "남은 scissors, stamp는 확인하지 않아요", GRAY, 4, 26, False))
-o.append(caption("break를 만나면 남은 값을 꺼내지 않고 반복 아래 줄로 가요.", 5))
-W("b-break", o, "주문을 하나씩 확인하다가 품절 상품을 만나면 더 받지 않는 코드예요. orders에 주문이 다섯 건 있고 pen이 품절이에요. note와 stamp는 품절이 아니라서 주문 받았어요를 출력해요. pen에서 if가 True가 되면 품절이라고 출력하고 break를 만나요. break를 만나면 빨간 화살표처럼 for 밖의 다음 줄로 가서 끝을 출력해요. break 아래의 주문 받았어요 줄도, 남은 scissors와 stamp도 실행하지 않아요. if 없이 break만 쓰면 첫 주문에서 바로 끝나기 때문에 언제 끝낼지를 if로 적어요." + NEWK + REAL, ("p4", "break와 continue"))
+o.append(caption("break를 만나면 남은 값을 꺼내지 않고 반복 다음 줄로 가요.", 5))
+W("b-break", o, "주문을 하나씩 확인하다가 품절 상품이 나오면 더 받지 않는 코드예요. orders에는 주문이 다섯 건 있고, 그중 pen이 품절이에요. note와 stamp는 품절이 아니라서 주문 받았어요를 출력해요. pen 차례에는 if의 조건이 True라서 품절이라고 출력한 뒤 break를 만나고, 빨간 화살표처럼 for 밖의 다음 줄로 가서 끝을 출력해요. 그래서 pen 차례의 주문 받았어요 줄은 실행하지 않고, 남은 scissors와 stamp는 꺼내지도 않아요. if 없이 break만 쓰면 첫 주문에서 바로 끝나기 때문에, 언제 끝낼지를 if로 적어요." + NEWK, ("p4", "break와 continue"))
 
 FS[0] = 30
 o = [sec("b-continue")] + head(EB4, "continue는 이번 차례만 건너뛰고 계속 반복해요", K4)
 c = {"id": "c-b2", "lines": CNT, "n": 2, "out": ["note 주문 받았어요", "stamp 주문 받았어요", "pen 품절, 건너뛰어요", "scissors 주문 받았어요", "stamp 주문 받았어요", "끝"]}
 cw = cell_w(c["lines"], -60)
 o += cell(c, 96, T0, cw)
-o.append(tag(tx(96, ["        continue"]) + 10, ly(T0, 3), "break만 바꿨어요", OR, 1))
+o.append(tag(tx(96, ["        continue"]) + 10, ly(T0, 3), "break 대신 continue", OR, 1))
 o.append(hl(96, T0, cw, 0, 1, "run", 2))
 o.append(jump(96, T0, cw, 3, 0, OR, "다음 주문", 2, 260))
 o += state_row(1234, T0 + 380, ORDERS, ["받음", "받음", "멈춤", "안 봄", "안 봄"], 3, "break · 셀 [1]", RED, fs=20)
 o += state_row(1234, T0 + 590, ORDERS, ["받음", "받음", "건너뜀", "받음", "받음"], 4, "continue · 셀 [2]", OR, fs=20)
 o.append(caption("continue를 만나면 아래 줄을 건너뛰고 다음 값으로 가요.", 5))
 o = [x.replace(">        continue</p>", f'>        <span{MARK(1)} style="color:{OR};background:{ORBG};border-radius:6px">continue</span></p>', 1) if 'id="c-b2"' in x or ">        continue</p>" in x else x for x in o]
-W("b-continue", o, "앞 장과 같은 주문 리스트에서 break만 continue로 바꿨어요. pen에서 품절이라고 출력한 뒤 continue를 만나면, 주황 화살표처럼 for 줄로 돌아가 다음 주문을 꺼내요. 그래서 pen만 빠지고 scissors와 stamp는 주문을 받아요. 오른쪽에 두 결과를 나란히 놓았어요. break는 세 건만 확인했고, continue는 다섯 건을 모두 확인했어요. while에서 continue를 쓸 때는 i += 1을 continue 위에 적어요. 아래에 적으면 그 줄까지 건너뛰어서 같은 값만 되풀이해요. 셀 [2]는 셀 [1]의 orders와 soldout을 그대로 써요." + REAL)
+W("b-continue", o, "셀 [1]의 orders와 soldout을 그대로 쓰면서, break를 continue로 바꾸고 메시지도 건너뛰어요로 고쳤어요. pen에서 품절이라고 출력한 뒤 continue를 만나면, 주황 화살표처럼 for 줄로 돌아가 다음 주문을 꺼내요. 그래서 pen만 빠지고 scissors와 stamp는 주문을 받아요. 오른쪽에서 두 결과를 비교해 보면 break는 세 건만 확인했고, continue는 다섯 건을 모두 확인했어요. while에서 continue를 쓸 때는 continue 위에 i += 1을 적어요. 아래에만 적으면 그 줄까지 건너뛰어서 같은 값만 되풀이해요.")
 
 FS[0] = 30
 o = [sec("b-jump")] + head(EB4, "break와 continue 다음에 실행되는 줄", K4)
@@ -670,8 +669,8 @@ for row, (lbl, kind) in enumerate([("break", "b"), ("continue", "c")]):
         fc = GRBG if on else ((REDBG if kind == "b" else ORBG) if v == 3 else "#F1F0EC")
         o.append(p(f"position:absolute;left:{1100 + j * 145}px;top:{y + 56}px;width:130px;height:110px;border-radius:16px;border:3px solid {bc};background:{fc};font-family:{MONO};font-size:44px;font-weight:700;line-height:104px;text-align:center;color:{INK if on or v == 3 else FAINT}", str(v), bi("rise", row + 1)))
     o.append(p(f"position:absolute;left:1100px;top:{y + 190}px;width:724px;font-size:26px;font-weight:700;color:{SUB}", "3에서 반복이 끝나서 4, 5는 나오지 않아요" if kind == "b" else "3만 건너뛰고 4, 5는 출력해요", bi("fade", row + 1)))
-o.append(caption("break 화살표는 반복 아래로, continue 화살표는 반복 맨 위로 가요.", 3, 960))
-W("b-jump", o, "1부터 5까지 반복하면서 3에서 break와 continue를 써 봐요. 빨간 화살표의 break는 반복 아래 줄인 대시 줄로 가요. 그래서 1, 2만 출력되고 4, 5는 나오지 않아요. 주황 화살표의 continue는 for 줄로 돌아가 다음 숫자 4를 꺼내요. 3만 빠지고 1, 2, 4, 5가 출력돼요." + REAL)
+o.append(caption("break는 반복 다음 줄로, continue는 반복 맨 위로 가요.", 3, 960))
+W("b-jump", o, "1부터 5까지 반복하다가 3이 되면 위쪽 코드는 break를, 아래쪽 코드는 continue를 실행해요. break를 만나면 빨간 화살표처럼 반복 다음에 있는 줄로 가서 대시를 출력해요. 그래서 1, 2만 나오고 4, 5는 나오지 않아요. continue를 만나면 주황 화살표처럼 for 줄로 돌아가 다음 숫자 4를 꺼내요. 그래서 3만 빠지고 1, 2, 4, 5가 나와요.")
 
 FS[0] = 30
 o = [sec("b-long")] + head(EB4, "continue 대신 if, else로 쓸 수도 있어요", K4)
@@ -692,10 +691,10 @@ o.append(hl(RX, RY + 50, ccw, 4, 1, "note", 3))
 o.append(tag(RX + 87, RY + 50 + cell_h(cc) + 44, "주문 받는 줄의 들여쓰기가 4칸이에요", OR, 3, 28, False))
 o.append(tag(RX + 87, RY + 50 + cell_h(cc) + 96, "출력은 왼쪽과 똑같아요", GRAY, 3, 26, False))
 o.append(caption("continue를 쓰면 건너뛸 주문을 맨 위에서 먼저 처리해요.", 4, 960))
-W("b-long", o, "continue 없이 6강의 if, else로 써도 결과가 같아요. 품절이면 건너뛴다고 출력하고, 아니면 else에서 주문을 받아요. 오른쪽은 셀 [2]의 continue 버전이에요. continue를 쓰면 건너뛸 주문을 맨 위에서 먼저 처리하니 나머지 코드를 else 안에 넣지 않아도 돼요. 주문을 받는 코드가 여러 줄로 길어지면 들여쓰기가 한 단계 줄어서 읽기 편해요. 처음에는 if, else로 적어도 괜찮아요." + REAL)
+W("b-long", o, "continue 없이 6강의 if, else로 써도 결과가 같아요. 품절이면 건너뛴다고 출력하고, 아니면 else에서 주문을 받아요. 오른쪽은 continue를 쓴 셀 [2]예요. 건너뛸 주문을 맨 위에서 먼저 처리하기 때문에 나머지 코드를 else 안에 넣지 않아도 돼요. 들여쓰기가 한 단계 줄어서, 주문을 받는 코드가 여러 줄로 길어질수록 읽기 편해요. 처음에는 if, else로 적어도 괜찮아요.")
 
 FS[0] = 30
-o = [sec("b-true")] + head(EB4, "while True와 break로 될 때까지 반복해요", K4)
+o = [sec("b-true")] + head(EB4, "while True는 break를 만날 때까지 반복해요", K4)
 c = {"id": "c-b5", "lines": ["left = 3", "n = 0", "while True:", "    if left == 0:", '        print("재고가 떨어졌어요")', "        break", "    left -= 1", "    n += 1", '    print(f"{n}번째 주문, 남은 재고 {left}")'], "n": 5, "out": ["1번째 주문, 남은 재고 2", "2번째 주문, 남은 재고 1", "3번째 주문, 남은 재고 0", "재고가 떨어졌어요"]}
 cw = cell_w(c["lines"])
 o += cell(c, 96, T0, cw)
@@ -706,7 +705,7 @@ o.append(jump(96, T0, cw, 5, 9, RED, "반복 밖으로", 2))
 o.append(ohl(96, T0, 9, 3, tw("재고가 떨어졌어요") + 30, "err", 3))
 o.append(tag(cx(96, 0) + tw("1번째 주문, 남은 재고 2") + 60, oy(T0, 9, 3), "재고가 0이 되면 끝내요", RED, 3))
 o.append(caption("while True:에는 반복을 끝낼 break를 꼭 적어요.", 4, 960))
-W("b-true", o, "while True:는 조건이 늘 True라서 안쪽의 break를 만나야 끝나요. 재고가 0이 되면 재고가 떨어졌어요를 출력하고 break로 반복을 끝내요. 이 코드는 while left > 0으로도 쓸 수 있어요. while True는 끝낼 조건을 반복 중간에서 확인해야 할 때 써요. 결제 결과를 받아 온 다음에야 끝났는지 알 수 있는 경우가 그래요. break를 빠뜨리면 3파트의 무한 반복이 돼요." + REAL)
+W("b-true", o, "while True:는 조건이 늘 True라서 안쪽의 break를 만나야 끝나요. 여기서는 재고가 0이 되면 재고가 떨어졌어요를 출력하고 break로 끝내요. 이 코드는 while left > 0으로도 쓸 수 있어요. 하지만 결제 결과를 받아 온 다음에야 끝났는지 알 수 있는 일은 반복 중간에서 끝낼지 확인해야 해서 while True를 써요. break를 빠뜨리면 3파트에서 본 무한 반복이 돼요.")
 
 # ---------- part 5 ----------
 FS[0] = 34
@@ -719,9 +718,9 @@ o.append(rtag(96, cw, ly(T0, 2), "반복 밖에서 0, 안에서 +=", BL, 1))
 o += trace(1060, 545, [("p", 120), ("total += p", 280), ("total", 160)],
            [("", "", "0"), ("4500", "0 + 4500", "4500"), ("5000", "4500 + 5000", "9500"), ("6500", "9500 + 6500", "16000"), ("4500", "16000 + 4500", "20500")], 2, 62, 30, rid="as-r", each=False, delay=160)
 o.append(hl(96, T0, cw, 5, 1, "run", 4))
-o.append(rtag(96, cw, ly(T0, 5), "2강의 sum()은 위 세 줄을 대신해요", GR, 4))
+o.append(rtag(96, cw, ly(T0, 5), "2강의 sum()을 쓰면 한 줄이에요", GR, 4))
 o.append(caption("합계 변수를 반복 밖에서 0으로 두고, 안에서 +=로 더해요.", 5))
-W("a-sum", o, "합계는 반복 밖에서 0으로 두고 안에서 가격을 하나씩 더해서 구해요. 오른쪽 표처럼 0에서 4500, 9500, 16000, 20500으로 늘어요. 2강에서 배운 sum(prices)도 결과가 20500으로 같아요. 숫자 리스트의 합계만 필요하면 sum을 쓰면 돼요. 직접 더하는 방법을 배우는 이유는, 5000원 이상만 세는 것처럼 조건이 붙은 계산을 같은 모양으로 할 수 있기 때문이에요. 다음 장에서 해 봐요." + NEWK + REAL, ("p5", "쌓기와 겹친 반복"))
+W("a-sum", o, "total을 반복 밖에서 0으로 두고, 안에서 가격을 하나씩 더해요. 오른쪽 표처럼 total이 0에서 4500, 9500, 16000, 20500으로 늘어요. 2강에서 배운 sum(prices)도 결과가 20500으로 같으니, 합계만 필요하면 sum을 쓰면 돼요. 그래도 직접 더해 보는 이유는, 다음 장에서 5000원 이상인 상품만 셀 때처럼 조건이 붙은 계산도 같은 모양으로 쓰기 때문이에요." + NEWK, ("p5", "합계와 중첩 반복"))
 
 FS[0] = 30
 o = [sec("a-count")] + head(EB5, "조건에 맞는 값을 세고 모아요", K5)
@@ -740,7 +739,7 @@ o.append(tag(tx(984, ["        big.append(p)"]), ly(TA, 3), "모으기", GR, 4))
 o.append(tag(cx(984, 0) + tw("[5000, 6500]") + 40, oy(TA, 6, 0), "6강에서 쓴 if와 append", GRAY, 5, 26))
 o.append(tag(cx(984, 0) + 40, oy(TA, 6, 1), "모은 리스트의 len이 개수", GRAY, 5, 26))
 o.append(caption("세기는 n += 1, 모으기는 append예요. 둘 다 if 안에 둬요.", 5))
-W("a-count", o, "가격이 5000원 이상인 상품이 몇 개인지 세어 봐요. n을 0으로 두고 조건이 True일 때만 1을 더하면 5000과 6500, 두 개가 나와요. 그 아래 줄의 count는 2강에서 배웠어요. 5000과 같은 값만 세서 1이 나와요. 5000 이상처럼 범위로 된 조건에는 count를 쓸 수 없어요. 오른쪽은 같은 조건에 맞는 가격을 새 리스트에 모은 코드예요. 모은 리스트의 len을 보면 개수도 알 수 있어요. 가격까지 필요하면 모으고, 개수만 필요하면 n에 1씩 더해요." + REAL)
+W("a-count", o, "가격이 5000원 이상인 상품이 몇 개인지 세어 봐요. n을 0으로 두고 조건이 True일 때만 1을 더하면, 5000과 6500에서 한 번씩 더해져 2가 나와요. 마지막 줄의 count는 2강에서 배웠어요. 5000과 같은 값만 세서 1이 나오기 때문에, 5000 이상처럼 범위로 된 조건에는 쓸 수 없어요. 오른쪽에서는 같은 조건에 맞는 가격을 새 리스트에 모았어요. 이 리스트의 len을 구하면 개수도 나와요. 개수만 필요하면 n에 1씩 더하고, 어떤 가격인지도 필요하면 리스트에 모아요.")
 
 FS[0] = 34
 o = [sec("a-max")] + head(EB5, "가장 큰 값은 하나씩 비교해서 찾아요", K5)
@@ -758,7 +757,7 @@ o.append(spot_off(5))
 o.append(hl(96, T0, cw, 5, 1, "run", 5))
 o.append(rtag(96, cw, ly(T0, 5), "2강의 max()와 min()은 한 줄", GR, 5))
 o.append(caption("지금까지 가장 큰 값을 big에 두고, 더 큰 값을 만나면 바꿔요.", 5))
-W("a-max", o, "big에 리스트의 첫 값을 넣고 시작해요. 가격을 하나씩 꺼내 big보다 크면 big을 그 값으로 바꿔요. 오른쪽 표처럼 5000, 6500에서 바뀌고, 마지막 4500에서는 그대로예요. 시작값을 0으로 두면 값이 모두 음수일 때 리스트에 없는 0이 답으로 나와요. 그래서 첫 값으로 시작해요. 2강의 max와 min을 쓰면 같은 결과를 한 줄로 구할 수 있어요." + REAL)
+W("a-max", o, "big에 리스트의 첫 값을 넣고 시작해요. 가격을 하나씩 꺼내 big보다 크면 big을 그 값으로 바꿔요. 오른쪽 표처럼 5000, 6500에서 바뀌고, 마지막 4500에서는 그대로예요. 시작값을 0으로 두면 값이 모두 음수일 때 리스트에 없는 0이 답으로 나오기 때문에, 리스트의 첫 값으로 시작해요. 최댓값만 필요하면 2강에서 배운 max로 한 줄에 구해요. 최솟값은 min이에요.")
 
 FS[0] = 32
 o = [sec("n-gugu")] + head(EB5, "반복 안에 반복을 넣어 표를 만들어요", K5)
@@ -775,8 +774,8 @@ o.append(tag(GX, 470, "바깥이 한 번 반복할 때 안쪽은 세 번", GR, 3
 o.append(ohl(96, 200, 4, 0, tw("2 x 1 = 2") + 30, "run", 3, 3))
 o.append(hl(96, 200, cw, 3, 1, "note", 4))
 o.append(rtag(96, cw, ly(200, 3), "4칸, 단마다 한 번", OR, 4))
-o.append(caption("바깥 2번 × 안쪽 3번 = 모두 6번 실행해요.", 5, 960))
-W("n-gugu", o, "반복 안에 반복을 넣으면 바깥이 한 번 반복할 때 안쪽이 처음부터 끝까지 반복해요. 바깥 for가 dan에 2를 넣으면 안쪽 for가 i에 1, 2, 3을 차례로 넣어요. 그다음 dan이 3으로 바뀌고 안쪽이 다시 1부터 시작해요. 그래서 곱셈은 2 곱하기 3, 모두 여섯 줄이 출력돼요. 안쪽 print는 8칸, 대시를 출력하는 줄은 4칸 들여써서 대시는 단마다 한 번씩 나와요." + REAL)
+o.append(caption("안쪽 print는 바깥 2번 × 안쪽 3번, 모두 6번 실행해요.", 5, 960))
+W("n-gugu", o, "반복 안에 또 반복을 넣은 것을 중첩 반복이라고 해요. 바깥이 한 번 반복할 때마다 안쪽은 처음부터 끝까지 반복해요. dan이 2일 때 i에 1, 2, 3이 차례로 들어가고, dan이 3으로 바뀌면 i가 다시 1부터 시작해요. 바깥 두 번에 안쪽 세 번씩이라 곱셈은 모두 여섯 줄이 나와요. 곱셈을 출력하는 줄은 8칸, 대시를 출력하는 줄은 4칸 들여썼기 때문에 대시는 단마다 한 번만 나와요.")
 
 FS[0] = 30
 o = [sec("n-2d")] + head(EB5, "3강의 성적표를 행과 열 번호로 확인해요", K5)
@@ -794,10 +793,10 @@ o.append(spot_off(4))
 o.append(ohl(96, T0, 7, 0, tw("2행 0열: 60점") + 30, "err", 4))
 o.append(tag(cx(96, 0) + tw("2행 0열: 60점") + 60, oy(T0, 7, 0), "scores[2][0], 3강의 [행][열] 순서", RED, 4))
 o.append(caption("2차원 리스트는 바깥 for가 행, 안쪽 for가 열이에요.", 5))
-W("n-2d", o, "3강에서는 for row in scores로 행을 통째로 꺼냈어요. 이번에는 몇 행 몇 열인지도 필요해서 range(len())을 두 번 썼어요. 바깥 for의 i가 행 번호, 안쪽 for의 j가 열 번호예요. 안쪽에서 쓰는 길이는 그 행의 길이인 len(scores[i])예요. 70점보다 낮은 점수를 찾으면 행과 열 번호를 출력해요. 2행 0열의 60점 하나가 나와요. 번호를 적는 순서는 3강과 같은 [행][열]이에요." + REAL)
+W("n-2d", o, "3강에서는 for row in scores로 행을 통째로 꺼냈어요. 이번에는 몇 행 몇 열인지도 필요해서 range(len())을 두 번 썼어요. 바깥 for의 i가 행 번호, 안쪽 for의 j가 열 번호예요. 안쪽에는 지금 보는 행에 값이 몇 개인지가 필요해서 len(scores[i])라고 적어요. 70점보다 낮은 점수를 찾으면 행과 열 번호를 출력하는데, 여기서는 2행 0열의 60점 하나예요. 번호는 3강과 똑같이 [행][열] 순서로 적어요.")
 
 FS[0] = 30
-o = [sec("n-break")] + head(EB5, "안쪽 break는 안쪽 반복만 멈춰요", K5)
+o = [sec("n-break")] + head(EB5, "안쪽 break는 안쪽 반복만 끝내요", K5)
 c = {"id": "c-n3", "lines": ["for row in scores:", "    for s in row:", "        if s < 80:", '            print("80점 아래", s, "찾음")', "            break", '    print("이 행 확인 끝", row)'], "n": 7, "out": ["80점 아래 77 찾음", "이 행 확인 끝 [90, 85, 77]", "80점 아래 70 찾음", "이 행 확인 끝 [70, 95, 88]", "80점 아래 60 찾음", "이 행 확인 끝 [60, 75, 99]"]}
 cw = cell_w(c["lines"])
 o += cell(c, 96, T0, cw)
@@ -811,11 +810,11 @@ st = {(0, 2): "hit", (1, 0): "hit", (2, 0): "hit", (1, 1): "off", (1, 2): "off",
 o.append(grid(SC, GX, 600, 150, 80, states=st, attrs=bi("rise", 3), fs=32))
 o.append(p(f"position:absolute;left:{GX}px;top:548px;font-size:26px;font-weight:700;color:{SUB}", "빨강은 찾은 값, 회색은 확인하지 않은 값", bi("fade", 3)))
 o.append(caption("행마다 처음 찾은 값에서 멈추고, 다음 행은 계속 확인해요.", 4, 960))
-W("n-break", o, "break는 그 줄을 감싼 가장 가까운 반복 하나만 끝내요. 행마다 80점보다 낮은 값을 처음 찾으면 break해요. 첫 행은 77에서 안쪽 for가 끝나고, 바깥 for의 이 행 확인 끝을 출력한 뒤 다음 행으로 가요. 둘째 행은 첫 값 70에서 바로 끝나서 95와 88은 확인하지 않아요. 오른쪽 표의 회색이 확인하지 않은 값이에요. 바깥 반복까지 한 번에 끝내는 방법은 이번 챕터에서 다루지 않아요." + REAL)
+W("n-break", o, "break는 그 줄을 감싼 가장 가까운 반복 하나만 끝내요. 여기서는 행마다 80점보다 낮은 값을 처음 찾았을 때 break를 실행해요. 첫 행은 77에서 안쪽 for가 끝나고, 바깥 for에 있는 이 행 확인 끝을 출력한 뒤 다음 행으로 가요. 둘째 행은 첫 값 70에서 바로 끝나서 95와 88은 확인하지 않아요. 확인하지 않은 값은 오른쪽 표에서 회색으로 칠했어요. 바깥 반복까지 한 번에 끝내는 방법은 이번 챕터에서 다루지 않아요.")
 
 # ---------- part 6 ----------
 FS[0] = 28
-o = [sec("t-remove")] + head(EB6, "반복 중인 리스트에서 지우면 하나를 놓쳐요", RED)
+o = [sec("t-remove")] + head(EB6, "반복 중인 리스트에서 지우면 하나가 남아요", RED)
 c1 = {"id": "c-t1", "lines": ['orders = ["pen", "pen", "note", "pen", "stamp"]', "for o in orders:", '    if o == "pen":', "        orders.remove(o)", "print(orders)"], "n": 1, "out": ["['note', 'pen', 'stamp']"]}
 c2 = {"id": "c-t2", "lines": ['orders = ["pen", "pen", "note", "pen", "stamp"]', "keep = []", "for o in orders:", '    if o != "pen":', "        keep.append(o)", "print(keep)"], "n": 2, "out": ["['note', 'stamp']"]}
 cw = cell_w(c1["lines"])
@@ -837,7 +836,7 @@ o += cell(c2, 96, T2, cw, sel=False, attrs=bi("rise", 6))
 o.append(hl(96, T2, cw, 4, 1, "run", 6))
 o.append(tag(tx(96, ["        keep.append(o)"]), ly(T2, 4), "남길 값만 새 리스트에 추가해요", GR, 6))
 o.append(caption("반복 중인 리스트는 그대로 두고, 남길 값만 새 리스트에 모아요.", 7, 960))
-W("t-remove", o, "주문에서 pen을 모두 지우려고 반복하면서 remove했는데 pen이 하나 남았어요. 0번 pen을 지우면 뒤의 값이 앞으로 당겨져서 둘째 pen이 0번이 돼요. for는 이미 0번을 확인했으니 다음 차례인 1번 note로 넘어가요. 셋째 차례에는 2번인 뒤쪽 pen을 만나요. 그런데 remove는 지금 확인하는 값이 아니라 맨 앞의 pen을 지워요. 그래서 건너뛴 둘째 pen이 지워지고 뒤쪽 pen이 남아요. 오류 메시지가 없으니 결과를 직접 확인해야 해요. 아래 셀처럼 원래 리스트는 그대로 두고 남길 값만 새 리스트에 모으세요." + NEWK + REAL, ("p6", "함정과 실습"))
+W("t-remove", o, "주문에서 pen을 모두 지우려고 반복하면서 remove했는데 pen이 하나 남았어요. 0번 pen을 지우면 뒤의 값이 앞으로 당겨져서 둘째 pen이 0번이 돼요. for는 이미 0번을 확인했으니 다음 차례인 1번 note로 넘어가요. 셋째 차례에는 2번에 있는 뒤쪽 pen을 꺼내요. 그런데 remove는 리스트의 맨 앞에서부터 찾아서 지우기 때문에, 건너뛰었던 둘째 pen이 지워지고 뒤쪽 pen이 남아요. 아래 셀처럼 원래 리스트는 그대로 두고, 남길 값만 새 리스트에 모으세요." + NEWK, ("p6", "자주 하는 실수와 실습"))
 
 FS[0] = 26
 o = [sec("t-indent")] + head(EB6, "들여쓰기 한 단계 차이로 결과가 달라져요", RED)
@@ -851,7 +850,7 @@ for i, (cid, lines, n_, out, t_, d, li, kind, col) in enumerate(cs):
     o.append(p(f"position:absolute;left:{x + 87}px;top:590px;width:470px;font-size:36px;font-weight:700;color:{col}", e(t_), bi("rise", i + 1)))
     o.append(p(f"position:absolute;left:{x + 87}px;top:650px;width:470px;font-size:30px;line-height:1.5;color:{SUB}", e(d), bi("rise", i + 1)))
 o.append(caption("합계 변수는 for 위에서 0으로 두고, 결과는 for 아래에서 출력해요.", 4))
-W("t-indent", o, "세 셀은 들여쓰기나 줄 위치만 다른데 결과가 모두 달라요. 첫째는 print가 for 안에 있어서 반복할 때마다 그때까지의 합계를 출력해요. 둘째는 print를 for 밖에 적어서 반복이 끝난 뒤 16000을 한 번만 출력해요. 셋째는 total = 0을 for 안에 넣었어요. 반복할 때마다 0으로 돌아가서 마지막 가격 6500만 남아요. 세 상품의 합계는 16000원인데 6500원으로 나온 거예요. 합계가 이상하면 total = 0과 print가 for 안에 있는지부터 확인하세요." + REAL)
+W("t-indent", o, "세 셀은 들여쓰기나 줄 위치만 다른데 결과가 모두 달라요. 첫째는 print가 for 안에 있어서 반복할 때마다 그때까지의 합계를 출력해요. 둘째는 print를 for 밖에 적어서 반복이 끝난 뒤 16000을 한 번만 출력해요. 셋째는 total = 0을 for 안에 넣어서, 반복할 때마다 0으로 돌아가고 마지막 가격 6500만 남아요. 세 상품의 합계는 16000원인데 6500원이 나온 거예요. 합계가 이상하면 total = 0과 print가 for 안에 있는지부터 확인하세요.")
 
 FS[0] = 32
 o = [sec("t-range")] + head(EB6, "range(len())에 1을 더하면 없는 번호를 꺼내요", RED)
@@ -870,9 +869,9 @@ o.append(p(f"position:absolute;left:{SX + 3 * 150}px;top:420px;width:140px;heigh
 T7 = 640
 o += cell(c7, 96, T7, cw, sel=False, attrs=bi("rise", 3))
 o.append(tag(cx(96, 0) + tw("[1, 2, 3, 4]") + 50, oy(T7, 2, 0), "1부터 5까지는 range(1, 6)", GRAY, 3, 26))
-o.append(tag(cx(96, 0) + tw("[1, 2, 3, 4]") + 50, oy(T7, 2, 1), "딱 맞는 번호", K2, 3, 26))
+o.append(tag(cx(96, 0) + tw("[1, 2, 3, 4]") + 50, oy(T7, 2, 1), "리스트 번호와 같아요", K2, 3, 26))
 o.append(caption("IndexError가 나면 range의 끝 숫자부터 확인해요.", 4, 960))
-W("t-range", o, "products에는 값이 세 개라 번호가 0, 1, 2이고 len은 3이에요. range(len(products))는 0, 1, 2를 만들어서 번호와 정확히 맞아요. 여기에 1을 더하면 없는 3번을 꺼내려다 IndexError가 나요. 오류가 나기 전까지 note, pen, stamp는 출력돼요. 반대로 1부터 5까지 필요한데 range(1, 5)라고 적으면 4에서 끝나요. range의 끝 숫자는 빠지기 때문이에요." + REAL)
+W("t-range", o, "products에는 값이 세 개 있어서 번호가 0, 1, 2이고 len은 3이에요. range(len(products))는 0, 1, 2를 만드니 리스트의 번호와 같아요. 여기에 1을 더하면 note, pen, stamp까지 출력한 다음, 없는 3번을 꺼내려다 IndexError가 나요. 반대로 1부터 5까지 필요한데 range(1, 5)라고 적으면 4에서 끝나요. range의 끝 숫자는 빠지기 때문이에요.")
 
 FS[0] = 26
 o = [sec("x-stock")] + head(EB6, "재고가 모자랄 때까지 주문을 받아요", K6)
@@ -891,7 +890,7 @@ o += trace(1290, 560, [("고객", 90), ("want", 90), ("stock", 110), ("", 110)],
 o.append(spot(4, target="xs-r2", pad=8, r=12))
 o.append(spot_off(5))
 o.append(caption("멈출 조건이 두 개면 하나는 while에, 하나는 if와 break로 적어요.", 5, 970))
-W("x-stock", o, "재고 5개로 고객의 주문을 차례로 받아요. 고객마다 주문한 개수는 orders 리스트에 있어요. while은 i가 주문 수보다 작은 동안 반복해요. 주문한 개수가 재고보다 많으면 재고가 모자란다고 알리고 break해요. 아니면 재고에서 빼고 판매에 더한 뒤, i를 1 늘려 다음 고객으로 가요. 3번 고객은 3개를 주문했는데 재고가 2개뿐이라 여기서 끝나요. i는 0부터 세니 화면에는 i + 1로 보여 줘요. 여기서 break만 continue로 바꾸면 맨 아래의 i += 1까지 건너뛰어서 3번 고객만 끝없이 되풀이해요. 3번 고객만 건너뛰려면 continue 바로 위에 i += 1을 한 줄 더 적어요." + REAL)
+W("x-stock", o, "재고 5개로 고객의 주문을 차례로 받아요. 고객마다 주문한 개수는 orders 리스트에 있어요. while은 i가 주문 수보다 작은 동안 반복해요. 주문한 개수가 재고보다 많으면 재고가 모자란다고 출력하고 break로 끝내요. 아니면 재고에서 빼고 판매한 개수에 더한 뒤, i를 1 늘려 다음 고객으로 가요. 3번 고객은 3개를 주문했는데 재고가 2개뿐이라 여기서 끝나요. i는 0부터 세기 때문에 화면에는 i + 1을 출력해요. 여기서 break를 continue로 바꾸면 맨 아래의 i += 1까지 건너뛰어서 3번 고객만 끝없이 되풀이해요. 3번 고객만 건너뛰려면 continue 바로 위에 i += 1을 한 줄 더 적어요.")
 
 FS[0] = 28
 o = [sec("x-soldout")] + head(EB6, "처음 품절이 나오면 주문을 멈춰요", K6)
@@ -905,7 +904,7 @@ o.append(hl(96, T0, cw, 6, 1, "mark", 2))
 o.append(rtag(96, cw, ly(T0, 6), "4강처럼 값 바꾸기", BL, 2))
 o += state_row(1234, 640, ["note", "pen", "note", "pen", "stamp"], ["출고", "출고", "출고", "멈춤", "안 봄"], 3, "stamp는 재고가 있어도 확인하지 않아요", K6)
 o.append(caption("break를 continue로, 멈춰요를 건너뛰어요로 바꾸면 stamp도 출고해요.", 4, 960))
-W("x-soldout", o, "상품별 재고가 든 딕셔너리와 주문 리스트가 있어요. 주문을 하나씩 꺼내 재고가 0인지 확인해요. 0이 아니면 4강에서 배운 대로 stock[o] -= 1로 재고를 줄여요. pen은 둘째 주문에서 마지막 하나를 출고해서 0이 됐어요. 넷째 주문이 다시 pen이라 품절이에요를 출력하고 break해요. 그래서 다섯째 stamp는 재고가 있어도 출고하지 않았어요. break를 continue로 바꿔 실행하면 stamp까지 출고해요. 이때 메시지의 주문을 멈춰요도 건너뛰어요로 바꿔요. 그대로 두면 멈춘다고 출력한 뒤에 stamp를 출고해서 메시지와 동작이 맞지 않아요." + REAL)
+W("x-soldout", o, "상품별 재고가 든 딕셔너리와 주문 리스트가 있어요. 주문을 하나씩 꺼내 재고가 0인지 확인해요. 0이 아니면 4강에서 배운 대로 stock[o] -= 1로 재고를 줄여요. pen은 둘째 주문에서 마지막 하나를 출고해서 0이 됐어요. 넷째 주문이 다시 pen이라 품절이라고 출력하고 break로 끝내요. 그래서 다섯째 stamp는 재고가 있어도 출고하지 않았어요. break를 continue로 바꿔 실행하면 stamp까지 출고해요. 이때 메시지의 주문을 멈춰요도 건너뛰어요로 바꾸세요. 그대로 두면 주문을 멈춘다고 출력해 놓고 stamp를 출고하게 돼요.")
 
 FS[0] = 34
 o = [sec("x-gugu")] + head(EB6, "구구단 표를 한 번에 출력해요", K6)
@@ -922,7 +921,7 @@ o.append(spot(4, target="xg-row", pad=8, r=10))
 o.append(tag(cx(96, 0) + tw("2단   2  4  6  8 10 12 14 16 18") + 180, oy(196, 5, 0), "안쪽 for가 채운 한 줄", GR, 4))
 o.append(spot_off(5))
 o.append(caption("안쪽 for는 한 줄을 채우고, 바깥 for는 단을 바꿔요.", 5, 970))
-W("x-gugu", o, "5파트에서 배운 겹친 반복으로 2단부터 9단까지 표를 출력해요. 바깥 for는 단, 안쪽 for는 곱하는 수예요. 줄 앞에 몇 단인지 출력하고, 2강에서 배운 end로 줄을 바꾸지 않아요. 안쪽에서 곱한 값을 3칸 오른쪽 맞춤으로 이어서 출력해 줄마다 자리가 맞아요. 안쪽 for가 끝나면 괄호만 있는 print()로 줄을 바꿔요. 출력의 한글은 영어 두 칸 너비로 그렸어요." + REAL)
+W("x-gugu", o, "5파트에서 배운 중첩 반복으로 2단부터 9단까지 표를 출력해요. 바깥 for는 단, 안쪽 for는 곱하는 수예요. 줄 맨 앞에 몇 단인지 출력할 때는 2강에서 배운 end를 써서 줄이 바뀌지 않게 해요. 안쪽에서는 곱한 값을 3칸에 오른쪽으로 맞춰 이어서 출력하기 때문에 줄마다 숫자 자리가 맞아요. 안쪽 for가 끝나면 괄호만 있는 print()로 줄을 바꿔요.")
 
 FS[0] = 30
 o = [sec("x-guess")] + head(EB6, "숫자 맞히기, 맞히면 멈춰요", K6)
@@ -934,14 +933,14 @@ o.append(hl(96, T0, cw, 5, 3, "run", 1))
 o.append(rtag(96, cw, ly(T0, 6), "맞히면 break", GR, 1))
 o.append(hl(96, T0, cw, 8, 4, "mark", 2))
 o.append(rtag(96, cw, ly(T0, 9.5), "6강의 elif로 힌트", BL, 2))
-o += state_row(1300, 700, ["50", "25", "37", "40"], ["받음", "받음", "멈춤", "안 봄"], 3, "네 번째 추측 40은 확인하지 않아요", K6, 120, 118, 30)
+o += state_row(1300, 700, ["50", "25", "37", "40"], ["틀림", "틀림", "맞힘", "안 봄"], 3, "네 번째 추측 40은 확인하지 않아요", K6, 120, 118, 30)
 o.append(caption("guesses에 정답이 없으면 힌트만 출력하고 끝나요.", 4, 960))
-W("x-guess", o, "맞힐 때까지 몇 번 걸릴지 모르는 일이에요. 입력은 아직 배우지 않아서 추측을 리스트에 미리 적었어요. 추측마다 시도 횟수를 1 늘리고 6강의 if, elif, else로 비교해요. 같으면 정답이라고 출력하고 break해요. 크면 더 작다, 작으면 더 크다고 힌트를 출력해요. 셋째 추측 37에서 맞혀서 넷째 40은 확인하지 않아요. guesses를 [10, 90, 50]처럼 바꿔 끝까지 못 맞히는 경우도 실행해 보세요." + REAL)
+W("x-guess", o, "숫자를 몇 번 만에 맞힐지는 미리 알 수 없어요. 사용자에게 입력받는 방법은 아직 배우지 않아서 추측한 숫자를 리스트에 미리 적었어요. 추측을 하나 꺼낼 때마다 시도 횟수를 1 늘리고, 6강의 if, elif, else로 정답과 비교해요. 정답과 같으면 정답이라고 출력하고 break로 끝내요. 추측이 정답보다 크면 더 작아요, 작으면 더 커요를 힌트로 출력해요. 셋째 추측 37이 정답이라서 넷째 40은 확인하지 않아요. guesses를 [10, 90, 50]처럼 바꿔서 끝까지 못 맞히는 경우도 실행해 보세요.")
 
 # ---------- summary ----------
 o = [sec("trouble")] + head("정리", "막히면 오류의 마지막 줄부터 확인해요", RED)
-tr = [("셀이 끝나지 않고 출력이 계속 나와요", "while 조건이 늘 True예요", "■ 또는 Interrupt, 값 바꾸기 줄 넣기"),
-      ("값 바꾸기 줄이 있는데도 안 끝나요", "continue가 아래의 i += 1을 건너뛰어요", "continue 위에 i += 1"),
+tr = [("셀이 끝나지 않고 출력이 계속 나와요", "while 조건이 늘 True예요", "■로 멈추고 값을 바꾸는 줄 넣기"),
+      ("값을 바꾸는 줄이 있는데 안 끝나요", "continue가 아래의 i += 1을 건너뛰어요", "continue 위에 i += 1"),
       ("IndexError: list index out of range", "range(len(xs) + 1)로 없는 번호를 꺼냈어요", "range(len(xs))"),
       ("1부터 5까지 세려는데 4에서 끝나요", "range의 끝 숫자는 빠져요", "range(1, 6)"),
       ("지웠는데 하나가 남아요", "반복 중인 리스트에서 remove했어요", "새 리스트에 append"),
@@ -956,21 +955,21 @@ for i, (q, a_, cmd) in enumerate(tr):
              + p(f"width:600px;flex:none;font-size:25px;color:{SUB}", e(a_))
              + p(f"flex:1;{'font-family:' + MONO + ';font-size:24px;' if cmd.isascii() else 'font-size:25px;'}font-weight:700;color:{INK}", e(cmd)) + '</div>')
 o.append(caption("결과가 이상하면 반복 안에 print를 넣어 값이 어떻게 바뀌는지 출력해 봐요.", 4, 960))
-W("trouble", o, "1번과 2번은 무한 반복이에요. 정지 버튼으로 멈추고 값을 바꾸는 줄을 넣어요. 멈출 때 나오는 KeyboardInterrupt는 직접 멈췄다는 표시라 고칠 필요가 없어요. 값을 바꾸는 줄이 있는데도 끝나지 않으면 continue가 그 줄을 건너뛰는지 확인해요. 3번과 4번은 range의 끝 숫자를 잘못 적은 경우예요. 5번부터 7번은 오류 메시지 없이 결과만 달라요. 반복 안에 print를 넣어 변수가 바뀌는 순서를 출력하면 어디서 달라지는지 찾을 수 있어요.", ("trouble", "정리"))
+W("trouble", o, "1번과 2번은 무한 반복이에요. 정지 버튼으로 멈추고 값을 바꾸는 줄을 넣어요. 그 줄이 있는데도 끝나지 않으면 continue가 그 줄을 건너뛰는지 확인해요. 멈출 때 나오는 KeyboardInterrupt는 직접 멈췄다는 표시라 따로 고치지 않아도 돼요. 3번과 4번은 range의 끝 숫자를 잘못 적은 경우예요. 5번부터 7번은 오류 메시지 없이 결과만 달라요. 반복 안에 print를 넣어 변수가 바뀌는 순서를 출력하면 어디서 달라지는지 찾을 수 있어요.", ("trouble", "정리"))
 
 o = [f'<section id="cheatsheet" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">한 장 요약</h2>']
-cheat = [("range(1, 6)", "1부터 5까지, 끝은 빠져요", K2), ("for i in range(n):", "n번 반복", K2), ("enumerate(xs, 1)", "번호와 값을 같이", K2), ("while 조건:", "True인 동안 반복", K3),
+cheat = [("range(1, 6)", "1부터 5까지, 끝은 빠져요", K2), ("for i in range(n):", "n번 반복하기", K2), ("enumerate(xs, 1)", "번호와 값을 함께 꺼내기", K2), ("while 조건:", "True인 동안 반복하기", K3),
          ("break", "반복을 바로 끝내기", K4), ("continue", "이번 차례만 건너뛰기", K4), ("total += p", "0에서 시작해 더하기", K5), ("for 안의 for", "표 만들기, 2차원 리스트", K5)]
 for i, (k, d, col) in enumerate(cheat):
     x, y = 96 + (i // 4) * 888, 200 + (i % 4) * 116
     o.append(f'<div style="position:absolute;left:{x}px;top:{y}px;width:840px;height:116px;display:flex;flex-direction:row;align-items:center;gap:28px;border-bottom:2px solid {LINE}">'
              + f'<div style="width:12px;height:56px;flex:none;border-radius:6px;background:{col}"></div>'
              + p(f"width:380px;flex:none;font-family:{MONO if k.isascii() else SANS};font-size:32px;font-weight:700;color:{col};white-space:pre", e(k)) + p(f"flex:1;font-size:30px;font-weight:700;color:{INK}", e(d)) + '</div>')
-o.append(p(f"position:absolute;left:96px;top:740px;width:1728px;font-size:40px;font-weight:700;line-height:1.5;color:{INK}", "횟수를 알면 for, 조건만 알면 while이에요."))
+o.append(p(f"position:absolute;left:96px;top:740px;width:1728px;font-size:40px;font-weight:700;line-height:1.5;color:{INK}", "횟수를 알면 for, 조건만 알면 while을 써요."))
 o.append(p(f"position:absolute;left:96px;top:810px;width:1728px;font-size:40px;font-weight:700;line-height:1.5;color:{INK}", "while에는 시작값, 조건, 값 바꾸기가 모두 있어야 해요."))
 o.append(p(f"position:absolute;left:96px;top:910px;width:1728px;font-size:28px;font-weight:700;color:{GRAY}", "다음 8강에서는 여러 줄을 함수로 묶고 이름을 붙여요."))
-W("cheatsheet", o, "이번 챕터에서 쓴 반복 코드를 한 장에 모았어요. range는 끝 숫자가 빠져요. 정한 횟수만큼 반복할 때는 for와 range, 번호와 값이 함께 필요하면 enumerate, 조건이 맞는 동안 반복할 때는 while을 써요. break는 반복을 끝내고, continue는 이번 차례만 건너뛰어요. 합계, 개수, 최댓값은 반복 밖에서 시작값을 정하고 안에서 바꿔요. 이 장을 노트북 마크다운 셀에 정리해 두면 복습할 때 편해요.")
+W("cheatsheet", o, "이번 챕터에서 쓴 반복 코드를 한 장에 모았어요. 정한 횟수만큼 반복할 때는 for와 range를 쓰고, range의 끝 숫자는 빠져요. 번호와 값이 함께 필요하면 enumerate, 조건이 맞는 동안 반복할 때는 while을 써요. break는 반복을 끝내고, continue는 이번 차례만 건너뛰어요. 합계, 개수, 최댓값은 반복 밖에서 시작값을 정하고 안에서 바꿔요. 이 장을 노트북 마크다운 셀에 정리해 두면 복습할 때 편해요.")
 
 # ---------- toc ----------
 page = {sid: i + 1 for i, sid in enumerate(ORDER)}
@@ -978,9 +977,9 @@ parts = [(K1, "왜 필요한가", "횟수를 정할 수 없는 상황, for와 wh
          (K2, "range와 번호", "range(5), 시작과 끝과 간격, for i in range, range(len()), enumerate", "r-range", "r-enum"),
          (K3, "while", "조건 확인, 실행, 값 바꾸기, 재고 줄이기, 무한 반복과 멈추는 법, for와 비교", "w-shape", "w-vs"),
          (K4, "break와 continue", "같은 주문으로 break와 continue, 다음에 실행되는 줄, if와 else로 쓰기, while True", "b-break", "b-true"),
-         (K5, "쌓기와 겹친 반복", "합계, 세기와 모으기, 최댓값, 구구단, 2차원 리스트, 안쪽 break", "a-sum", "n-break"),
-         (K6, "함정과 실습", "반복 중에 지우기, 들여쓰기, range 끝, 재고, 품절, 구구단 표, 숫자 맞히기", "t-remove", "x-guess")]
-TOC_NOTE = "파트는 여섯 개예요. 1파트에서 while이 필요한 상황을 보고, 2파트에서 range로 번호를 만들어요. 3파트는 while의 모양과 무한 반복, 4파트는 같은 주문 리스트로 break와 continue를 비교해요. 5파트에서는 합계, 개수, 최댓값을 직접 구해서 sum, max와 비교하고, 반복 안에 반복을 넣어요. 6파트는 자주 하는 실수와 재고, 주문 실습이에요. 파트마다 새 커널에서 위에서부터 차례로 실행해요. 막히면 끝의 두 장을 보세요."
+         (K5, "합계와 중첩 반복", "합계, 세기와 모으기, 최댓값, 구구단, 2차원 리스트, 안쪽 break", "a-sum", "n-break"),
+         (K6, "자주 하는 실수와 실습", "반복 중에 지우기, 들여쓰기, range 끝 숫자, 재고와 품절, 구구단 표, 숫자 맞히기", "t-remove", "x-guess")]
+TOC_NOTE = "1파트에서 while이 필요한 상황을 보고, 2파트에서 range로 번호를 만들어요. 3파트에서는 while의 모양과 무한 반복을 멈추는 방법을 배우고, 4파트에서는 같은 주문 리스트로 break와 continue를 비교해요. 5파트에서는 합계, 개수, 최댓값을 직접 구해서 sum, count, max의 결과와 비교하고, 반복 안에 반복을 넣어요. 6파트에서는 자주 하는 실수를 고쳐 보고, 재고와 주문을 다루는 코드와 구구단 표를 만들어요. 파트마다 커널을 새로 시작하고 위에서부터 차례로 실행하세요. 실행하다 막히면 마지막 두 장을 보세요."
 
 DECK_TITLE = "반복문 (while, break)"
 t = [f'<section id="toc" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',

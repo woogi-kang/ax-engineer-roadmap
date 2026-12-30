@@ -27,6 +27,6 @@
 <div data-build-in="spot order 5" data-target="fr1" data-pad="8" data-r="12px" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
 <p data-build-in="fade order 6" style="position:absolute;left:1060px;top:700px;font-size:30px;font-weight:700;line-height:1.4;color:#B26A00;white-space:nowrap">&gt;=라서 5000도 True예요</p>
 <div data-build-in="spot-off order 6" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
-<p id="caption" style="position:absolute;left:96px;top:944px;width:1728px;font-size:34px;font-weight:700;line-height:1.4;color:#1D2330">filter에는 True나 False를 반환하는 조건 함수를 넘겨요.</p>
-<aside>filter는 함수가 True를 반환한 원래 값만 모아요. 값이 하나씩 lambda에 들어가요. 4500과 3000은 False라서 버리고, 5000과 6500은 True라서 남겨요. 오른쪽 표는 같은 lambda를 check라는 변수에 담고 값마다 직접 호출한 결과예요. &gt;=는 같은 값도 포함해서 5000도 True예요. map은 함수가 반환한 값을 모으고, filter는 True가 나온 원래 값을 모아요. 표의 True, False는 check(4500), check(5000), check(6500), check(3000)을 실제로 실행한 결과예요.</aside>
+<p id="caption" style="position:absolute;left:96px;top:944px;width:1728px;font-size:34px;font-weight:700;line-height:1.4;color:#1D2330">4500과 3000은 조건에 맞지 않아서 결과에서 빠져요.</p>
+<aside>filter는 함수가 True를 반환한 값만 모아요. 네 가격이 하나씩 lambda에 들어가서, 4500과 3000은 False라서 버리고 5000과 6500은 True라서 남겨요. 오른쪽 표는 같은 lambda를 check라는 변수에 담고 값마다 직접 호출한 결과예요. &gt;=는 같은 값도 포함해서 5000도 True예요. map은 함수가 반환한 값을 모으고, filter는 True가 나온 원래 값을 모은다는 점이 달라요. 표의 True와 False는 check(4500), check(5000), check(6500), check(3000)을 실제로 실행한 결과예요.</aside>
 </section>

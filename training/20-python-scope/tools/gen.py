@@ -275,7 +275,7 @@ for line, c in [('def order(product_name, size="A5"):', "#9DBDEB"), ('order("not
     cov.append(p(f"font-family:{MONO};font-size:34px;font-weight:700;line-height:1.45;color:{c};white-space:pre", e(line) if line else "&#160;"))
 cov.append('</div>')
 cov.append(shine(2, "cov-code"))
-W("cover", cov, "이번 챕터에서는 호출할 때 생략할 수 있는 매개변수와 변수의 범위를 배워요. 8강에서 def로 함수를 만들고 return으로 값을 반환했어요. 먼저 기본값과 키워드 인자를 배우고, 그다음 함수 안에서 만든 변수와 밖에서 만든 변수를 어디까지 쓸 수 있는지, 바깥 값을 바꾸려면 어떻게 하는지 확인해요. 예제는 8강처럼 온라인 문구 쇼핑몰의 주문을 써요.", ("intro", "들어가기"))
+W("cover", cov, "8강에서는 def로 함수를 만들고 return으로 값을 반환했어요. 이번 챕터에서는 먼저 매개변수의 기본값과 키워드 인자를 배우고, 그다음 함수 안에서 만든 변수와 밖에서 만든 변수를 각각 어디까지 쓸 수 있는지, 바깥 값을 바꾸려면 어떻게 하는지 확인해요. 예제로는 8강처럼 온라인 문구 쇼핑몰의 주문을 써요.", ("intro", "들어가기"))
 
 ORDER.append("toc")
 
@@ -298,13 +298,13 @@ o.append(p(f"position:absolute;left:1060px;top:360px;font-size:24px;font-weight:
 done = [("print의 sep, end", "2강"), ("copy()", "2강"), ("get, stock[name] -= 1", "4강"), ("sorted(..., reverse=True)", "5강"), ("if, for", "6, 7강"), ("def, return, None", "8강")]
 o += rows(1060, 400, [520, 160], done, None, 74, None, 27)
 o.append(caption("기억이 안 나는 내용이 있으면 오른쪽에 적힌 강의를 먼저 다시 보세요.", 900, 4))
-W("ready", o, "1강부터 쓰던 basics.ipynb에 이어서 적어요. 터미널과 Git 10강에서 만든 hello-uv 폴더를 VS Code로 열고, 노트북 오른쪽 위 커널이 .venv인지 꼭 확인해요. 이번에는 Restart를 누르고 시작해요. 앞 강의 셀에서 만든 total이나 name이 커널에 남아 있으면, 오늘 볼 NameError 대신 예전 값이 출력돼요. 2강의 print sep, end와 copy, 4강의 get과 재고 줄이기, 5강의 sorted reverse를 다시 쓰고, 8강의 def와 return은 이번 챕터 내내 써요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 셀 번호는 파트마다 [1]부터 다시 셌어요.")
+W("ready", o, "1강부터 쓰던 basics.ipynb에 이어서 적어요. 터미널과 Git 10강에서 만든 hello-uv 폴더를 VS Code로 열고, 노트북 오른쪽 위 커널이 .venv인지 꼭 확인해요. 이번에는 Restart를 누르고 시작해요. 앞 강의 셀에서 만든 total이나 name이 커널에 남아 있으면, 오늘 볼 NameError 대신 예전 값이 출력돼요. 2강의 print sep, end와 copy, 4강의 get과 재고 줄이기, 5강의 sorted reverse도 다시 나와요. 8강의 def와 return은 이번 챕터 내내 써요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 셀 번호는 파트마다 [1]부터 다시 셌어요.")
 
 # ---------- part 1 ----------
-o = [sec("s-why")] + head(EB1, "8강에서 만든 함수에는 불편한 점이 두 가지 있어요", K1)
+o = [sec("s-why")] + head(EB1, "매번 적는 A5와 밖에서 못 쓰는 total", K1)
 FS[0] = 30
 W1 = ["def order(product_name, size):", '    print(f"{product_name} {size} 사이즈")', "", 'order("note", "A5")', 'order("file", "A5")', 'order("memo", "A5")']
-o.append(p(f"position:absolute;left:96px;top:196px;font-size:28px;font-weight:700;color:{K1}", "대부분 같은 값인데 매번 적어요"))
+o.append(p(f"position:absolute;left:96px;top:196px;font-size:28px;font-weight:700;color:{K1}", "대부분 A5인데 매번 적어야 해요"))
 o += cell({"id": "c-w1", "lines": W1, "n": 1, "out": ["note A5 사이즈", "file A5 사이즈", "memo A5 사이즈"]}, 96, 244, 880)
 for i in (3, 4, 5):
     col = len(W1[i]) - 5
@@ -315,11 +315,11 @@ o.append(out_ring(96, 730, 1, 0, "TypeError: order() missing 1 required position
 o.append(p(f"position:absolute;left:1000px;top:196px;font-size:28px;font-weight:700;color:{K3}", "함수 안에서 만든 변수를 밖에서 못 써요", at("fade", 3)))
 o += cell({"id": "c-w3", "lines": ["def calc():", "    total = 4500 * 2", "", "calc()", "print(total)"], "n": 3, "out": ["NameError: name 'total' is not defined"], "err": True}, 1000, 244, 824, sel=False, attrs=at("rise", 3))
 o.append(out_ring(1000, 244, 5, 0, "NameError: name 'total' is not defined", 4))
-o.append(caption("오늘은 기본값과 변수를 쓸 수 있는 범위를 배워요.", 944, 5))
-W("s-why", o, "8강의 함수로는 같은 값을 매번 적어야 하고, 함수 안에서 만든 값을 밖에서 쓸 수 없어요. 우리 문구의 노트, 파일, 메모지는 대부분 A5로 팔리는데도 주문할 때마다 A5를 적어야 해요. 빼면 8강에서 본 TypeError가 나요. 오른쪽은 다른 문제예요. calc 안에서 total을 만들었는데 밖에서 출력하면 그런 이름이 없다고 나와요. NameError 대신 숫자가 출력되면 앞 강의 셀에서 만든 total이 남아 있는 거예요. Restart를 누르고 다시 실행해요. 앞의 문제는 기본값으로, 뒤의 문제는 변수의 범위를 알고 return을 써서 해결해요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p1", "왜 필요한가"))
+o.append(caption("A5를 매번 적는 문제는 기본값으로, total은 return으로 해결해요.", 944, 5))
+W("s-why", o, "8강의 함수로는 같은 값을 매번 적어야 하고, 함수 안에서 만든 값을 밖에서 쓸 수 없어요. 우리 문구의 노트, 파일, 메모지는 대부분 A5로 팔리는데도 주문할 때마다 A5를 적어야 해요. 크기를 빼면 8강에서 본 TypeError가 나요. 오른쪽 셀에서는 calc 안에서 만든 total을 밖에서 출력했더니, 그런 이름이 없다는 NameError가 나요. NameError 대신 숫자가 출력되면 앞 강의 셀에서 만든 total이 남아 있는 거니까 Restart를 누르고 다시 실행해요. 왼쪽 문제는 기본값으로 해결하고, 오른쪽 문제는 변수를 어디까지 쓸 수 있는지 배운 다음 return으로 해결해요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p1", "왜 필요한가"))
 
 # ---------- s-big: default slots on the left, the scope picture as the hero on the right ----------
-o = [sec("s-big")] + head(EB1, "기본값은 미리 정한 값, 변수는 함수 안과 밖이 달라요", K1)
+o = [sec("s-big")] + head(EB1, "기본값과 함수 안팎의 변수", K1)
 o.append(p(f"position:absolute;left:96px;top:226px;font-size:28px;font-weight:700;color:{K2}", "기본값", at("fade", 1)))
 o.append(p(f"position:absolute;left:96px;top:290px;font-family:{MONO};font-size:34px;font-weight:700;color:{INK};white-space:pre", e('def order(product_name, size="A5"):'), at("fade", 1)))
 o.append(f'<div{at("rise", 1)} style="position:absolute;left:96px;top:380px;width:300px;height:220px;border:3px dashed #B4B9C3;border-radius:20px;display:flex;flex-direction:column;overflow:hidden">'
@@ -342,10 +342,10 @@ o.append(line_svg([(1790, 600), (1480, 600)], RED, 4, dash=True, width=5, anim="
 o.append(dl(p(f"position:absolute;left:1440px;top:572px;font-size:44px;font-weight:900;line-height:1.2;color:{RED}", "✕", at("fade", 4)), 300))
 o.append(dl(tag(1500, 660, "밖에서는 못 써요", RED, 4, 28, False), 300))
 o.append(caption("함수 안에서는 바깥 변수를 읽을 수 있지만, 밖에서는 안쪽 변수를 쓸 수 없어요.", 944, 5))
-W("s-big", o, "왼쪽은 기본값이에요. def 줄에서 size에 \"A5\"를 정해 두면 호출할 때 빼도 A5가 들어가요. 오른쪽은 변수를 쓸 수 있는 범위예요. 노트북에서 함수 밖에 만든 변수는 전역 변수, 함수 안에서 만든 변수와 매개변수는 지역 변수라고 해요. 함수 안에서는 바깥 변수를 읽을 수 있지만, 밖에서는 함수 안의 변수를 쓸 수 없어요. 함수가 끝나면 안에서 만든 변수가 사라지기 때문이에요.")
+W("s-big", o, "왼쪽 그림은 기본값이에요. def 줄에서 size에 \"A5\"를 정해 두면 호출할 때 빼도 A5가 들어가요. 오른쪽은 변수를 쓸 수 있는 범위예요. 노트북에서 함수 밖에 만든 변수는 전역 변수, 함수 안에서 만든 변수와 매개변수는 지역 변수라고 해요. 함수 안에서는 바깥 변수를 읽을 수 있어요. 반대로 안에서 만든 변수는 함수가 끝나면 사라져서 밖에서 쓸 수 없어요.")
 
 # ---------- s-min ----------
-o = [sec("s-min")] + head(EB1, "def 줄에서 매개변수=값으로 기본값을 정해요", K1)
+o = [sec("s-min")] + head(EB1, "기본값은 def 줄에 매개변수=값으로 적어요", K1)
 FS[0] = 40
 T = 226
 SM = ['def order(product_name, size="A5"):', '    print(f"{product_name} {size} 사이즈")', "", 'order("note")', 'order("note", "A4")']
@@ -362,10 +362,10 @@ o.append(tag(cx(96, 18), oy(T, 5, 0), "기본값 A5", K2, 2, 32))
 o.append(tag(cx(96, 18), oy(T, 5, 1), "넣은 값 A4", K1, 3, 32))
 o.append(p(f"position:absolute;left:96px;top:820px;font-size:30px;font-weight:700;color:{SUB}", '괄호 안의 =는 앞뒤를 띄우지 않고 <span style="font-family:' + MONO + ';color:' + INK + '">size="A5"</span>처럼 붙여 써요.', at("fade", 4)))
 FS[0] = 30
-W("s-min", o, "def 줄에서 매개변수 뒤에 = 값을 적으면 그 매개변수의 기본값이 돼요. order(\"note\")처럼 size를 빼고 호출하면 size에 \"A5\"가 들어가요. order(\"note\", \"A4\")처럼 넣으면 넣은 \"A4\"를 써요. 기본값이 없는 product_name은 8강처럼 꼭 넣어야 해요. 괄호 안의 =는 앞뒤를 띄우지 않고 붙여 쓰는 게 관례예요." + REAL)
+W("s-min", o, "def 줄에서 매개변수 뒤에 =와 값을 적으면, 그 값이 매개변수의 기본값이 돼요. order(\"note\")처럼 size를 빼고 호출하면 size에 \"A5\"가 들어가요. order(\"note\", \"A4\")처럼 크기를 적으면 기본값 대신 \"A4\"를 써요. 기본값이 없는 product_name은 8강처럼 꼭 넣어야 해요. 괄호 안의 =는 앞뒤를 띄우지 않고 붙여 쓰는 게 관례예요." + REAL)
 
 # ---------- part 2 ----------
-o = [sec("k-default")] + head(EB2, "기본값이 여러 개면 앞 매개변수부터 채워요", K2)
+o = [sec("k-default")] + head(EB2, "기본값이 여러 개일 때 값이 들어가는 순서", K2)
 T = 210
 KD = ['def order(product_name, size="A5", qty=1):', '    print(f"{product_name} {size} {qty}개")', "", 'order("note")', 'order("note", "A4")', 'order("note", "A4", 2)', 'order("note", qty=3)']
 o += cell({"id": "c-k1", "lines": KD, "n": 1, "out": ["note A5 1개", "note A4 1개", "note A4 2개", "note A5 3개"]}, 96, T, 1728)
@@ -376,7 +376,7 @@ o.append(underline(4, cx(96, 14), cx(96, 19), ly(T, 6) + 20, OR))
 o.append(dl(tag(TX, ly(T, 6), "이름을 붙이면 qty만 바꿔요", OR, 4), 0).replace(DELAY(0), DIM("kd")))
 o.append(tag(cx(96, 14), oy(T, 7, 3), "size는 기본값 그대로", OR, 4))
 o.append(caption("넣은 값은 앞에서부터 들어가고, 값을 넣지 않은 매개변수만 기본값을 써요.", 944, 5))
-W("k-default", o, "기본값이 있는 매개변수가 여러 개면, 넣은 값은 앞에서부터 차례로 들어가고 값을 넣지 않은 매개변수만 기본값을 써요. order(\"note\", \"A4\", 2)는 size에 A4, qty에 2가 들어가요. 수량만 3으로 바꾸려고 순서대로 적으면 size까지 적어야 해요. 마지막 줄처럼 qty=3으로 매개변수 이름을 붙이면 size는 기본값 A5로 두고 qty만 바꿀 수 있어요. 이렇게 이름을 붙여 넣는 인자를 키워드 인자라고 해요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p2", "기본값과 키워드 인자"))
+W("k-default", o, "기본값이 있는 매개변수가 여러 개면, 넣은 값은 앞에서부터 차례로 들어가고 값을 넣지 않은 매개변수만 기본값을 써요. order(\"note\", \"A4\", 2)는 size에 A4, qty에 2가 들어가요. 이 순서대로면 수량만 3으로 바꾸고 싶을 때도 size까지 적어야 해요. 마지막 줄처럼 qty=3이라고 매개변수 이름을 붙이면 size는 기본값 A5로 두고 qty만 바꿔요. 이름을 붙여 넣는 인자를 키워드 인자라고 해요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p2", "기본값과 키워드 인자"))
 
 o = [sec("k-keyword")] + head(EB2, "매개변수 이름을 붙이면 순서를 바꿔도 돼요", K2)
 T = 210
@@ -390,7 +390,7 @@ o.append(var_box("v-k2", "size", ['', '"A4"'], 576, 640, BL, 300, 220, "", 64, [
 o.append(var_box("v-k3", "qty", ["1"], 916, 640, GRAY, 220, 220, "", 64))
 o.append(tag(1180, 750, "넣지 않아서 기본값", GRAY, 3, 28))
 o.append(tag(cx(96, 13), oy(T, 2, 0), "이름이 같은 매개변수에 들어가요", K2, 2))
-W("k-keyword", o, "키워드 인자는 이름이 같은 매개변수에 들어가서, 적는 순서를 바꿔도 돼요. size=\"A4\"를 먼저 적어도 size에 들어가고, \"memo\"는 product_name에 들어가요. qty는 넣지 않았으니 기본값 1이에요. 8강에서 수량과 상품 이름의 순서를 바꿔 적어 출력이 이상했던 문제도 이름을 붙이면 생기지 않아요. 적은 순서대로 들어가는 인자는 위치 인자, 이름을 붙인 인자는 키워드 인자라고 해요. 둘을 같이 쓸 때는 위치 인자를 앞에 적어요. 매개변수 이름을 siz=\"A4\"처럼 틀리면 TypeError가 나고 끝에 Did you mean 'size'?라고 나와요." + REAL)
+W("k-keyword", o, "키워드 인자는 이름이 같은 매개변수에 들어가서, 적는 순서를 바꿔도 돼요. size=\"A4\"를 먼저 적어도 size에 들어가고, \"memo\"는 product_name에 들어가요. qty는 넣지 않았으니 기본값 1이에요. 8강에서는 상품 이름과 수량의 순서를 바꿔 적었더니 출력이 이상했는데, 이름을 붙이면 순서가 바뀌어도 맞는 매개변수에 들어가요. 이름을 붙이지 않아 적은 순서대로 들어가는 인자는 위치 인자라고 해요. 둘을 같이 쓸 때는 위치 인자를 앞에 적어요. 매개변수 이름을 siz=\"A4\"처럼 틀리면 TypeError가 나고 끝에 Did you mean 'size'?라고 나와요." + REAL)
 
 o = [sec("k-rule")] + head(EB2, "기본값과 키워드 인자는 뒤에 적어요", K2)
 T1, T2 = 210, 580
@@ -405,11 +405,11 @@ o += cell({"id": "c-k4", "lines": ['order(size="A4", "memo")'], "n": 4, "out": [
 o.append(morph_fix("kr-b", 201, T2 + 230, [("o", "order("), ("s", 'size="A4"'), ("c", ", "), ("t", '"memo"'), ("e", ")")],
                    [("o", "order("), ("t", '"memo"'), ("c", ", "), ("s", 'size="A4"'), ("e", ")")], 2, 3, 34))
 o.append(tag(830, T2 + 260, "이름 없는 값을 앞으로", GR, 3, 28))
-o.append(caption("두 오류는 코드를 실행하기 전에 SyntaxError로 나와요.", 944, 4))
+o.append(caption("둘 다 문법 오류라서 셀의 코드는 한 줄도 실행되지 않아요.", 944, 4))
 FS[0] = 30
-W("k-rule", o, "기본값이 있는 매개변수는 def 줄 뒤쪽에, 키워드 인자는 호출할 때 뒤쪽에 적어요. 함수를 만들 때 기본값이 있는 매개변수를 앞에 두면 SyntaxError가 나요. 호출할 때 키워드 인자 뒤에 이름 없는 값을 적어도 SyntaxError가 나요. 두 오류는 실행하기 전에 문법 검사에서 나와요. 실제 메시지 끝에는 셀마다 다른 파일 이름과 줄 번호가 괄호로 붙는데, 그 부분은 빼고 옮겼어요." + REAL)
+W("k-rule", o, "기본값이 있는 매개변수는 def 줄 뒤쪽에, 키워드 인자는 호출할 때 뒤쪽에 적어요. 함수를 만들 때 기본값이 있는 매개변수를 앞에 두거나, 호출할 때 키워드 인자 뒤에 이름 없는 값을 적으면 SyntaxError가 나요. 파이썬은 실행하기 전에 문법부터 검사하기 때문에, 이때 셀의 코드는 한 줄도 실행되지 않아요. 실제 메시지 끝에는 셀마다 다른 파일 이름과 줄 번호가 괄호로 붙는데, 그 부분은 빼고 옮겼어요." + REAL)
 
-o = [sec("k-known")] + head(EB2, "키워드 인자는 이미 써 봤어요", K2)
+o = [sec("k-known")] + head(EB2, "print와 sorted에서 쓴 키워드 인자", K2)
 FS[0] = 36
 T = 220
 KK = ['print("note", "pen", sep=" / ")', 'print("note", end=" ")', 'print("pen")', "print(sorted([5000, 4500, 6500], reverse=True))"]
@@ -420,7 +420,7 @@ for i, (a_, b_, txt, order) in enumerate([(24, 33, "2강 · 기본값은 빈칸 
     o.append(tag(1250, ly(T, li), txt, K2, order))
 o.append(p(f"position:absolute;left:96px;top:820px;font-size:30px;font-weight:700;color:{SUB}", '<span style="font-family:' + MONO + ';color:' + INK + '">print()</span>만 적으면 빈 줄이 출력돼요. end의 기본값이 줄바꿈이기 때문이에요.', at("fade", 4)))
 FS[0] = 30
-W("k-known", o, "print의 sep, end와 sorted의 reverse가 이미 써 본 키워드 인자예요. 2강에서 print의 sep과 end를, 5강에서 sorted의 reverse=True를 썼어요. 셋 다 기본값이 있어서 평소에는 생략했어요. sep의 기본값은 빈칸 하나라서 값 사이가 한 칸씩 띄워졌고, end의 기본값은 줄바꿈이라서 print마다 줄이 바뀌었어요. 7강의 구구단에서 print()로 줄을 바꾼 것도 end의 기본값을 쓴 거예요." + REAL)
+W("k-known", o, "2강에서 쓴 print의 sep과 end, 5강에서 쓴 sorted의 reverse=True가 모두 키워드 인자예요. 셋 다 기본값이 있어서 평소에는 생략했어요. sep의 기본값은 빈칸 하나라서 값 사이에 빈칸이 들어갔고, end의 기본값은 줄바꿈이라서 print마다 줄이 바뀌었어요. 7강의 구구단에서 print()로 줄을 바꾼 것도 end의 기본값을 쓴 거예요." + REAL)
 
 # ---------- part 3 ----------
 o = [sec("l-local")] + head(EB3, "함수 안에서 만든 변수는 밖에서 쓸 수 없어요", K3)
@@ -440,9 +440,9 @@ for x, code, why in [(96, "return total", "함수 안 맨 끝에서 반환하기
     o.append(f'<div{at("rise", 4)} style="position:absolute;left:{x}px;top:832px;display:flex;flex-direction:row;align-items:center;gap:22px">' + chip(code, GR, K5BG, 32) + p(f"font-size:28px;font-weight:700;color:{SUB};white-space:nowrap", why) + '</div>')
 o.append(caption("return total만 적고 calc()로 호출하면 여전히 NameError가 나요.", 944, 5))
 FS[0] = 30
-W("l-local", o, "함수 안에서 만든 변수는 함수가 끝나면 사라져서 밖에서 쓸 수 없어요. calc 안에서 total을 만들고 출력하면 9000이 나와요. 그런데 밖에서 total을 출력하면 그런 이름이 없다는 NameError가 나요. 이렇게 함수가 실행되는 동안만 있는 변수를 지역 변수라고 해요. 함수 안의 값을 밖에서 쓰려면 두 줄이 필요해요. 함수 안 맨 끝에 return total을 적고, 밖에서 total = calc()로 저장해요. return만 적고 calc()로 호출하면 반환한 값을 저장하지 않아서 NameError가 그대로 나요. 밖에서 다른 숫자가 출력되면 앞에서 실행한 셀의 total이 남아 있는 거예요. 함수 안의 9000이 나온 게 아니에요. Restart를 누르고 이 셀만 다시 실행해요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p3", "지역 변수"))
+W("l-local", o, "함수 안에서 만든 변수는 함수가 끝나면 사라져서 밖에서 쓸 수 없어요. calc 안에서 total을 만들고 출력하면 9000이 나와요. 그런데 밖에서 total을 출력하면 그런 이름이 없다는 NameError가 나요. total처럼 함수가 실행되는 동안만 있는 변수를 지역 변수라고 해요. 함수 안의 값을 밖에서 쓰려면 두 줄이 필요해요. 함수 안 맨 끝에 return total을 적고, 밖에서 total = calc()로 저장해요. return만 적고 calc()로 호출하면 반환한 값을 저장하지 않아서 NameError가 그대로 나요. NameError 대신 숫자가 출력되면 함수 안의 total을 읽은 게 아니고, 앞에서 실행한 셀의 total이 커널에 남아 있는 거예요. 그럴 때는 Restart를 누르고 이 셀만 다시 실행해요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p3", "지역 변수"))
 
-o = [sec("l-param")] + head(EB3, "매개변수도 함수 안에서만 쓰는 변수예요", K3)
+o = [sec("l-param")] + head(EB3, "매개변수도 지역 변수예요", K3)
 FS[0] = 32
 T = 220
 o += cell({"id": "c-l2", "lines": ["def greet(name):", '    print(f"{name}님, 어서 오세요")', "", 'greet("kim")', "print(name)"], "n": 2, "out": ["kim님, 어서 오세요", "", "NameError: name 'name' is not defined"], "err": True}, 96, T, 1040)
@@ -454,9 +454,9 @@ o.append(tag(1240, T + 250, "호출할 때 넣은 값이 저장돼요", K3, 1, 2
 o.append(out_ring(96, T, 5, 2, "NameError: name 'name' is not defined", 2))
 o.append(caption("8강의 calc_total(cart, prices)에서 매개변수 prices는 바깥 prices와 이름만 같아요.", 944, 3))
 FS[0] = 30
-W("l-param", o, "매개변수도 지역 변수라서 함수가 끝나면 사라져요. greet(\"kim\")을 호출하면 name에 kim이 들어가고, 함수가 끝나면 name은 없어져요. 그래서 밖에서 name을 출력하면 NameError가 나요. 앞에서 name을 만든 셀을 실행했다면 그 값이 출력되니 Restart부터 눌러요. 매개변수 이름은 바깥 변수와 같아도 서로 섞이지 않아요. 8강의 calc_total(cart, prices)에서 매개변수 prices는 바깥의 prices와 이름만 같은 다른 변수였어요. 함수 안의 값을 밖에서 쓰려면 return한 값을 저장해요." + REAL)
+W("l-param", o, "매개변수도 지역 변수라서 함수가 끝나면 사라져요. greet(\"kim\")을 호출하면 name에 kim이 들어가고, 함수가 끝나면 name은 없어져요. 그래서 밖에서 name을 출력하면 NameError가 나요. 앞에서 name을 만든 셀을 실행했다면 그 값이 출력되니 Restart부터 눌러요. 매개변수 이름은 바깥 변수와 같아도 서로 섞이지 않아요. 8강의 calc_total(cart, prices)에서 매개변수 prices는 바깥의 prices와 이름만 같은 다른 변수였어요." + REAL)
 
-o = [sec("l-life")] + head(EB3, "지역 변수는 호출할 때마다 새로 만들어져요", K3)
+o = [sec("l-life")] + head(EB3, "지역 변수는 호출할 때마다 새로 생겨요", K3)
 FS[0] = 34
 T = 220
 o += cell({"id": "c-l3", "lines": ["def add_order():", "    count = 0", "    count += 1", '    print("주문", count)', "", "add_order()", "add_order()", "add_order()"], "n": 3, "out": ["주문 1", "주문 1", "주문 1"]}, 96, T, 900)
@@ -471,9 +471,9 @@ for i in range(3):
              + p(f"width:96px;height:96px;border-radius:50%;background:{K3BG};border:3px solid {K3};font-family:{MONO};font-size:44px;font-weight:700;line-height:90px;text-align:center;color:{INK}", "1") + '</div>')
 o.append(ring(4, cx(96, 0) - 6, oy(T, 8, 0) - LH() / 2, tw("주문 1") + 12, 3 * LH() + 20, RED))
 o.append(tag(cx(96, 9), oy(T, 8, 1), "늘지 않아요", RED, 4))
-o.append(caption("값을 누적하려면 함수 밖에 변수를 둬야 해요. 다음 파트에서 배워요.", 944, 5))
+o.append(caption("호출할 때마다 늘어나게 하려면 변수를 함수 밖에 둬야 해요.", 944, 5))
 FS[0] = 30
-W("l-life", o, "지역 변수는 호출할 때마다 새로 생기고 끝나면 사라져서, 지난번 값이 남지 않아요. 주문이 들어올 때마다 주문 수를 하나씩 늘리려고 add_order를 만들었어요. 그런데 세 번 호출해도 1, 1, 1이 나와요. 호출할 때마다 count = 0부터 다시 시작하기 때문이에요. 값을 누적하려면 함수 밖에 변수를 둬야 해요. 다음 파트에서 바깥 변수를 읽고 바꾸는 방법을 배워요." + REAL)
+W("l-life", o, "지역 변수는 호출할 때마다 새로 생기고 끝나면 사라져서, 지난번 값이 남지 않아요. 주문이 들어올 때마다 주문 수를 하나씩 늘리려고 add_order를 만들었어요. 그런데 세 번 호출해도 1, 1, 1이 나와요. 호출할 때마다 count = 0부터 다시 시작하기 때문이에요. 주문 수가 계속 늘어나게 하려면 변수를 함수 밖에 둬야 해요. 다음 파트에서 바깥 변수를 읽고 바꾸는 방법을 배워요." + REAL)
 
 # ---------- part 4 ----------
 o = [sec("g-read")] + head(EB4, "함수 밖에서 만든 변수는 안에서 읽을 수 있어요", K4)
@@ -489,7 +489,7 @@ o.append(f'<div{PATH(2, "rd-path")} style="position:absolute;left:{cx(96, 2) - 1
 o.append(tag(sx + 24, ly(T, 1), "안에 없으면 밖에서 찾아요", K4, 2, 28, False))
 o.append(caption("쇼핑몰 이름처럼 바뀌지 않는 값은 밖에 두고 안에서 읽어도 괜찮아요.", 944, 3))
 FS[0] = 30
-W("g-read", o, "함수 안에서 이름을 찾을 때는 먼저 안을 보고, 없으면 밖을 봐요. shop처럼 함수 밖에서 만든 변수를 전역 변수라고 해요. hello 안에는 shop이 없지만 출력하면 우리 문구가 나와요. 함수 안에서 전역 변수를 읽었기 때문이에요. 쇼핑몰 이름처럼 바뀌지 않는 값은 전역 변수로 두고 읽기만 해도 괜찮아요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p4", "전역 변수"))
+W("g-read", o, "함수 안에서 이름을 찾을 때는 먼저 안을 보고, 없으면 밖을 봐요. shop처럼 함수 밖에서 만든 변수를 전역 변수라고 해요. hello 안에는 shop이 없으니, 밖에 있는 shop을 읽어서 우리 문구를 출력해요. 쇼핑몰 이름처럼 바뀌지 않는 값은 전역 변수로 두고 읽기만 해도 괜찮아요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p4", "전역 변수"))
 
 o = [sec("g-same")] + head(EB4, "안에서 같은 이름에 값을 넣으면 새 지역 변수가 생겨요", K4)
 FS[0] = 32
@@ -505,7 +505,7 @@ o.append(tag(cx(96, 10), oy(T, 8, 1), "바깥 변수는 그대로", K4, 2))
 o.append(pulse(2, "v-out"))
 o.append(caption("함수 안에서 =로 값을 넣은 이름은 지역 변수가 돼요.", 944, 3))
 FS[0] = 30
-W("g-same", o, "함수 안에서 =로 값을 넣으면 바깥 변수는 바뀌지 않고, 같은 이름의 지역 변수가 새로 생겨요. 바깥 price는 4500이에요. set_price 안에서 price = 5000을 넣고 출력하면 5000이 나와요. 그런데 밖에서 다시 출력하면 4500 그대로예요. 이름만 같고 서로 다른 변수예요. 바깥 값을 바꾸는 방법은 두 장 뒤에 나와요." + REAL)
+W("g-same", o, "함수 안에서 =로 값을 넣으면 바깥 변수는 바뀌지 않고, 같은 이름의 지역 변수가 새로 생겨요. 바깥 price는 4500이에요. set_price 안에서 price에 5000을 넣고 출력하면 5000이 나오지만, 밖에서 다시 출력하면 4500 그대로예요. 두 price는 이름만 같고 서로 다른 변수예요. 바깥 값을 바꾸는 방법은 두 장 뒤에 나와요." + REAL)
 
 o = [sec("g-unbound")] + head(EB4, "바깥 변수에 1을 더하면 UnboundLocalError가 나요", K4)
 FS[0] = 40
@@ -529,9 +529,9 @@ o.append(ring(3, 201, EY + 2, 26 * 0.6 * 17, 34, RED))
 o.append(tag(201, EY + 110, "③ 지역 count에는 아직 값이 없어요", RED, 3, 28, False))
 o.append(caption("함수 안에 count = 이 있으면, 어느 줄에 있든 count는 처음부터 지역 변수예요.", 944, 4))
 FS[0] = 30
-W("g-unbound", o, "함수 안에 count = 이 있으면 count는 처음부터 지역 변수라서, 바깥 count를 읽지 못해요. 방문자 수를 세려고 함수 안에서 count = count + 1을 했더니 UnboundLocalError가 나요. 파이썬은 함수를 실행하기 전에 코드를 훑어서 =로 값을 넣는 이름을 지역 변수로 정해요. 오른쪽 count + 1을 계산하려면 지역 변수 count를 읽어야 하는데, 아직 저장한 값이 없어요. 오류 메시지도 지역 변수 count에 값이 없다는 뜻이에요." + REAL)
+W("g-unbound", o, "함수 안에 count = 이 있으면 count는 처음부터 지역 변수라서, 바깥 count를 읽지 못해요. 방문자 수를 세려고 함수 안에서 count = count + 1을 실행하면 UnboundLocalError가 나요. 파이썬은 함수를 실행하기 전에 코드를 훑어서 =로 값을 넣는 이름을 지역 변수로 정해요. 오른쪽 count + 1을 계산하려면 지역 변수 count를 읽어야 하는데, 아직 저장한 값이 없어요. 오류 메시지도 지역 변수 count에 값이 없다는 뜻이에요." + REAL)
 
-o = [sec("g-global")] + head(EB4, "global을 적으면 바깥 변수를 바꿀 수 있어요", K4)
+o = [sec("g-global")] + head(EB4, "global로 바깥 변수 바꾸기", K4)
 FS[0] = 34
 T = 210
 GG = ["count = 0", "", "def visit():", "    global count", "    count = count + 1", "", "visit()", "visit()", "visit()", "print(count)"]
@@ -545,9 +545,9 @@ for k in range(3):
     o.append(run(2 + k, 96 + 89, T + 10 + (6 + k) * LH(), 1000 - 93, LH()))
     o.append(text(2 + k, "cnt-v", str(k + 1)))
 o.append(run_off(5))
-o.append(caption("global이라는 문법이 있다는 것만 알아 두세요. 다음 장에서 return과 비교해요.", 944, 5))
+o.append(caption("global은 다른 사람의 코드를 읽을 때 알아볼 정도면 충분해요.", 944, 5))
 FS[0] = 30
-W("g-global", o, "함수 첫 줄에 global count를 적으면 그 함수 안의 count는 바깥 count를 가리켜요. 그래서 세 번 호출하면 바깥 count가 3이 돼요. 이런 문법이 있다는 것만 알아 두면 돼요. 함수 여러 개가 같은 바깥 값을 바꾸면, 값이 틀렸을 때 어느 함수가 바꿨는지 찾기 어려워요. 다음 장에서 return을 쓰는 방법과 비교해요." + REAL)
+W("g-global", o, "함수 첫 줄에 global count를 적으면 그 함수 안의 count는 바깥 count를 가리켜요. 그래서 세 번 호출하면 바깥 count가 3이 돼요. 직접 쓰지는 말고, 다른 사람의 코드를 읽을 때 알아볼 정도면 충분해요. 함수 여러 개가 같은 바깥 값을 바꾸면, 값이 틀렸을 때 어느 함수가 바꿨는지 찾기 어렵기 때문이에요. 다음 장에서 return을 쓰는 방법과 비교해요." + REAL)
 
 o = [sec("g-return")] + head(EB4, "바깥 값을 바꿀 때는 return한 값을 저장해요", K4)
 FS[0] = 32
@@ -569,9 +569,9 @@ o.append('</div>')
 o.append(blur(1, "c-g4b"))
 o.append(blur(2, "c-g5"))
 o.append(blur_off(3))
-o.append(caption("오른쪽 방법을 권해요. 함수는 받은 값으로 계산한 결과만 반환해요.", 944, 3))
+o.append(caption("오른쪽을 권해요. 함수는 계산한 값만 반환하고, count는 밖에서 바꿔요.", 944, 3))
 FS[0] = 30
-W("g-return", o, "바깥 값을 바꿔야 하면 global보다 인자로 넣고 return한 값을 저장하는 방법을 권해요. 같은 방문자 세기를 두 가지로 썼어요. 왼쪽은 global로 함수 안에서 바깥 count를 직접 바꿔요. visit()만 봐서는 count가 바뀌는지 알 수 없어요. 오른쪽은 count를 인자로 넣고, 1을 더해 반환한 값을 다시 count에 저장해요. 그래서 count가 바뀌는 줄을 밖에서 찾을 수 있어요. 이 함수는 받은 값으로 계산만 하니까 따로 실행해서 확인하기도 쉬워요." + REAL)
+W("g-return", o, "바깥 값을 바꿔야 하면 global보다 인자로 넣고 return한 값을 저장하는 방법을 권해요. 방문자 수를 세는 코드를 두 가지로 적었어요. 왼쪽은 global로 함수 안에서 바깥 count를 직접 바꾸기 때문에, visit()만 봐서는 count가 바뀌는지 알 수 없어요. 오른쪽은 count를 인자로 넣고, 1을 더해 반환한 값을 다시 count에 저장해요. 그래서 count가 바뀌는 줄을 밖에서 찾을 수 있어요. 이 함수는 받은 값으로 계산만 하니까 따로 실행해서 확인하기도 쉬워요." + REAL)
 
 # ---------- part 5 ----------
 o = [sec("m-list")] + head(EB5, "리스트를 넘겨서 append하면 원본이 바뀌어요", K5)
@@ -590,7 +590,7 @@ o.append(tag(1180, 680, "변수는 두 개, 리스트는 하나", INK, 1, 30, Fa
 o.append(tag(cx(96, 28), oy(T, 7, 0), "return 없이도 바뀌었어요", K5, 4))
 o.append(caption("my_cart와 cart는 같은 리스트를 가리켜요.", 944, 5))
 FS[0] = 30
-W("m-list", o, "리스트를 함수에 넘기면 복사본이 아니라 같은 리스트가 들어가서, 안에서 고치면 원본이 바뀌어요. 장바구니 리스트를 함수에 넘기고 안에서 append했어요. return이 없는데도 밖에서 my_cart를 출력하면 stamp와 pen이 들어 있어요. my_cart와 cart는 이름이 다르지만 같은 리스트를 가리켜요. 원본을 지키는 방법은 22쪽에 나와요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p5", "리스트와 딕셔너리 넘기기"))
+W("m-list", o, "리스트를 함수에 넘기면 복사본이 아니라 같은 리스트가 들어가서, 안에서 고치면 원본이 바뀌어요. 장바구니 리스트를 함수에 넘기고 안에서 append했더니, return이 없는데도 밖의 my_cart에 stamp와 pen이 들어 있어요. my_cart와 cart는 이름만 다르고 같은 리스트를 가리키기 때문이에요. 원본을 지키는 방법은 22쪽에 나와요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p5", "리스트와 딕셔너리 넘기기"))
 
 o = [sec("m-int")] + head(EB5, "숫자는 안에서 바꿔도 밖의 값이 그대로예요", K5)
 FS[0] = 30
@@ -600,9 +600,9 @@ o.append(var_box("v-x", "밖 x", "1", 1180, T, K4, 300, 220))
 o.append(var_box("v-n", "안 n", ["1", "2"], 1524, T, K3, 300, 220, "", 72, [None, 1]))
 o.append(tag(cx(96, 12), ly(T, 1), "n에 새 값 2를 저장해요", K3, 1))
 o += rows(96, 690, [440, 600, 580], [("n += 1", "숫자와 문자열은 새 값을 저장해요", "밖은 그대로"), ("cart.append(...)", "받은 리스트를 고쳐요", "밖도 바뀌어요"), ('cart += ["stamp"]', "리스트의 +=도 받은 리스트를 고쳐요", "밖도 바뀌어요"), ("stock[name] -= 1", "받은 딕셔너리의 값을 고쳐요", "밖도 바뀌어요")], 2, 66, None, 30, [K3, K5, K5, K5], "mi")
-W("m-int", o, "숫자를 넘기고 안에서 새 값을 넣으면 밖의 변수는 그대로예요. n += 1을 하면 n은 2가 되지만 밖의 x는 1이에요. n += 1은 n에 새 값 2를 저장하는 코드라서 x는 바뀌지 않아요. 앞 장의 append는 받은 리스트 자체를 고쳐서 밖에서도 바뀌었어요. 같은 +=라도 리스트에 쓰면 결과가 달라요. cart += [\"stamp\"]는 append처럼 받은 리스트 뒤에 값을 추가해서 밖도 바뀌어요. 리스트나 딕셔너리를 메서드나 [키]로 고칠 때도 밖이 바뀌어요." + REAL)
+W("m-int", o, "숫자를 넘기고 안에서 새 값을 넣으면 밖의 변수는 그대로예요. n += 1은 안쪽 변수 n에 새 값 2를 저장하는 코드라서, n은 2가 되고 밖의 x는 1로 남아요. 앞 장의 append는 받은 리스트 자체를 고쳐서 밖에서도 바뀌었어요. 같은 +=라도 리스트에 쓰면 결과가 달라요. cart += [\"stamp\"]는 append처럼 받은 리스트 뒤에 값을 추가해서 밖도 바뀌어요. 리스트나 딕셔너리를 메서드나 [키]로 고칠 때도 밖이 바뀌어요." + REAL)
 
-o = [sec("m-dict")] + head(EB5, "딕셔너리를 넘기면 함수 안에서 재고를 줄일 수 있어요", K5)
+o = [sec("m-dict")] + head(EB5, "받은 딕셔너리에서 재고 줄이기", K5)
 FS[0] = 36
 T = 220
 o += cell({"id": "c-n3", "lines": ["def sell(stock, name):", "    stock[name] -= 1", "", 'stock = {"note": 3, "pen": 1}', 'sell(stock, "pen")', 'sell(stock, "note")', "print(stock)"], "n": 3, "out": ["{'note': 2, 'pen': 0}"]}, 96, T, 1100)
@@ -616,9 +616,9 @@ o.append(tag(cx(96, 21), ly(T, 4), "pen 1 → 0", K5, 2, 28))
 o.append(tag(cx(96, 22), ly(T, 5), "note 3 → 2", K5, 3, 28))
 o.append(caption("받은 딕셔너리 안의 값만 고치면 global이 필요 없어요.", 944, 4))
 FS[0] = 30
-W("m-dict", o, "받은 딕셔너리의 값을 고치면 global 없이도 원본 딕셔너리가 바뀌어요. 7강에서 재고를 줄일 때 쓴 stock[o] -= 1을 함수로 만들었어요. 재고 딕셔너리와 상품 이름을 받아서 그 상품의 재고를 1 줄여요. 두 번 호출한 뒤 밖에서 출력하면 pen은 0, note는 2로 바뀌어 있어요. 4파트의 count와 달리 global이 필요 없어요. stock에 새 딕셔너리를 넣지 않고, 받은 딕셔너리 안의 값만 고쳤기 때문이에요." + REAL)
+W("m-dict", o, "받은 딕셔너리의 값을 고치면 global 없이도 원본 딕셔너리가 바뀌어요. 7강에서 재고를 줄일 때 쓴 stock[o] -= 1을 함수로 만들었어요. 재고 딕셔너리와 상품 이름을 받아서 그 상품의 재고를 1 줄여요. 두 번 호출한 뒤 밖에서 출력하면 pen은 0, note는 2로 바뀌어 있어요. 4파트의 count와 달리 global이 필요 없는 이유는, stock에 새 딕셔너리를 넣지 않고 받은 딕셔너리 안의 값만 고쳤기 때문이에요." + REAL)
 
-o = [sec("m-copy")] + head(EB5, "원본을 지키려면 copy()로 복사해서 반환해요", K5)
+o = [sec("m-copy")] + head(EB5, "원본을 지키려면 copy()로 복사한 뒤 고쳐요", K5)
 FS[0] = 34
 T = 210
 o += cell({"id": "c-n4", "lines": ["def with_item(cart, name):", "    new_cart = cart.copy()", "    new_cart.append(name)", "    return new_cart", "", 'my_cart = ["note"]', 'big_cart = with_item(my_cart, "stamp")', "print(my_cart)", "print(big_cart)"], "n": 4, "out": ["['note']", "['note', 'stamp']"]}, 96, T, 1100)
@@ -631,7 +631,7 @@ o.append(p(f"position:absolute;left:1240px;top:{T + 200}px;font-family:{MONO};fo
 o.append(slot_row(["note", "stamp"], 1240, T + 252, K5, K5BG, 160, 92, 26, attrs=at("rise", 3)))
 o.append(caption("원본을 고칠지, 복사본을 고쳐서 반환할지 먼저 정하세요.", 944, 4))
 FS[0] = 30
-W("m-copy", o, "원본은 그대로 두고 결과만 받고 싶으면 copy()로 만든 복사본을 고쳐서 return해요. 함수 안에서 2강의 copy로 복사본을 만들고, 복사본에 append한 뒤 반환해요. my_cart에는 note만 있고 big_cart에는 stamp까지 들어 있어요. 원본을 바꾸는 게 목적이면 앞에서처럼 바로 고치고, 원본이 나중에 필요하면 복사본을 고쳐서 반환해요." + REAL)
+W("m-copy", o, "원본은 그대로 두고 결과만 받고 싶으면 copy()로 만든 복사본을 고쳐서 return해요. 함수 안에서 2강의 copy로 복사본을 만들고, 복사본에 append한 뒤 반환해요. my_cart에는 note만 있고 big_cart에는 stamp까지 들어 있어요. 재고 줄이기처럼 원본을 바꾸는 게 목적이면 바로 고치고, 원본이 나중에 필요하면 복사본을 고쳐서 반환해요." + REAL)
 
 # ---------- part 6 ----------
 o = [sec("x-order")] + head(EB6, "주문 함수: 기본값과 재고 딕셔너리", K6)
@@ -651,7 +651,7 @@ o.append(spot(4, cx(96, 0) - 10, oy(T, 14, 2) - LH() / 2 - 6, tw("stamp 3개: �
 o.append(spot_off(5))
 o.append(tag(cx(96, 0) + tw("{'note': 1, 'pen': 0, 'stamp': 2}") + 30, oy(T, 14, 4), "밖의 stock이 줄었어요", K5, 5, 26))
 FS[0] = 30
-W("x-order", o, "기본값, 딕셔너리 넘기기, return을 모두 써서 주문 함수를 만들어요. qty는 기본값이 1이라 한 개 주문할 때는 생략해요. 재고가 모자라면 안내를 출력하고 return False로 바로 끝나요. 8강에서 배운 대로 함수는 return을 만나면 끝나요. 재고가 있으면 받은 딕셔너리의 값을 줄이고 True를 반환해요. 마지막에 밖에서 stock을 출력하면 재고가 줄어 있어요. 반환한 True, False는 이 셀에서는 쓰지 않았지만, 8강의 can_order처럼 if 뒤에 바로 쓸 수 있어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p6", "실습"))
+W("x-order", o, "기본값, 딕셔너리 넘기기, return을 모두 써서 주문 함수를 만들어요. qty는 기본값이 1이라 한 개 주문할 때는 생략해요. 재고가 모자라면 안내를 출력하고 return False를 실행해요. 8강에서 배운 대로 함수는 여기서 끝나고, 아래에 있는 재고를 줄이는 줄은 실행하지 않아요. 재고가 충분하면 받은 딕셔너리의 값을 줄이고 True를 반환해요. 마지막에 밖에서 stock을 출력하면 재고가 줄어 있어요. 반환한 True, False는 이 셀에서는 쓰지 않았지만, 8강의 can_order처럼 if 뒤에 바로 쓸 수 있어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p6", "실습"))
 
 o = [sec("x-receipt")] + head(EB6, "주문 내역 함수: 함수 안에서 함수 호출하기", K6)
 FS[0] = 24
@@ -671,7 +671,7 @@ o.append(zoom(4, 1130, oy(T, 5, 5) - LH(), 694, oy(T, 5, 8) - oy(T, 5, 5) + 2 * 
 o.append(zoom_off(5))
 FS[0] = 30
 o.append(caption("할인이 없으면 rate를 생략하고, 있을 때만 rate=10처럼 넣어요.", 944, 5))
-W("x-receipt", o, "주문 내역을 출력하는 함수 안에서 합계 함수를 호출하고, 할인율에는 기본값을 써요. 6강에서 쓴 장바구니 딕셔너리를 그대로 써요. calc_total은 합계만 반환하고, print_order는 그 합계로 할인과 결제 금액을 계산해서 출력해요. 할인율 rate는 기본값이 0이라서 할인이 없으면 생략해요. 두 번째 고객만 키워드 인자 rate=10을 넣었어요. 한글은 두 칸을 차지해서 2강에서처럼 할인, 결제 뒤 빈칸 수를 맞췄어요." + REAL)
+W("x-receipt", o, "주문 내역을 출력하는 함수 안에서 합계 함수를 호출하고, 할인율에는 기본값을 써요. 6강에서 쓴 장바구니 딕셔너리를 그대로 써요. calc_total은 합계만 반환하고, print_order는 그 합계로 할인과 결제 금액을 계산해서 출력해요. 할인율 rate는 기본값이 0이라서 할인이 없으면 생략해요. 두 번째 고객만 키워드 인자 rate=10을 넣었어요. 한글 한 글자는 화면에서 두 칸을 차지하기 때문에, 2강에서처럼 할인과 결제 뒤에 넣는 빈칸 수를 조절해 줄을 맞췄어요." + REAL)
 
 o = [sec("x-point")] + head(EB6, "적립 함수: get과 기본값으로 포인트 쌓기", K6)
 FS[0] = 30
@@ -696,7 +696,7 @@ tr = [("SyntaxError: parameter without a default follows ...", "def 줄에서 �
       ("함수에 넘긴 리스트가 바뀌었어요", "받은 리스트를 append로 고쳤어요", "copy()로 복사해 쓰기"),
       ("호출할 때마다 값이 처음으로 돌아가요", "지역 변수는 호출마다 새로 생겨요", "값을 밖에 두고 넘기기")]
 o.append(f'<div style="position:absolute;left:96px;top:200px;width:1728px;height:46px;display:flex;flex-direction:row;gap:24px;border-bottom:3px solid {INK}">'
-         + "".join(p(f"width:{w}px;flex:none;font-size:23px;font-weight:700;color:{GRAY}", t) for t, w in [("보이는 것", 900), ("이유", 520), ("고치기", 260)]) + '</div>')
+         + "".join(p(f"width:{w}px;flex:none;font-size:23px;font-weight:700;color:{GRAY}", t) for t, w in [("증상", 900), ("이유", 520), ("해결", 260)]) + '</div>')
 for i, (q, a_, cmd) in enumerate(tr):
     y = 254 + i * 92
     color = RED if q.isascii() else OR
@@ -714,15 +714,15 @@ cheat = [('def f(a, b="A5"):', "기본값이 있는 매개변수는 def 줄 뒤�
          ("x = f(x)", "global 대신 return한 값을 저장해서 바꿔요", "바깥 값 바꾸기", K4), ("cart.append(x)", "받은 리스트를 고치면 원본이 바뀌어요", "리스트, 딕셔너리", K5),
          ("cart.copy()", "원본을 지키려면 복사해서 써요", "원본 지키기", K5)]
 o.append(f'<div style="position:absolute;left:96px;top:210px;width:1728px;height:46px;display:flex;flex-direction:row;gap:24px;border-bottom:3px solid {INK}">'
-         + "".join(p(f"width:{w}px;flex:none;font-size:23px;font-weight:700;color:{GRAY}", t) for t, w in [("이름", 300), ("모양", 520), ("기억할 것", 860)]) + '</div>')
+         + "".join(p(f"width:{w}px;flex:none;font-size:23px;font-weight:700;color:{GRAY}", t) for t, w in [("이름", 300), ("코드", 520), ("설명", 860)]) + '</div>')
 for i, (code, d, name, c) in enumerate(cheat):
     y = 264 + i * 96
     o.append(f'<div{at("rise", 1)}{DELAY(i * 80)} style="position:absolute;left:96px;top:{y}px;width:1728px;height:96px;display:flex;flex-direction:row;align-items:center;gap:24px;border-bottom:2px solid {LINE}">'
              + p(f"width:300px;flex:none;font-size:28px;font-weight:700;color:{c}", e(name))
              + p(f"width:520px;flex:none;font-family:{MONO};font-size:30px;font-weight:700;color:{INK};white-space:pre", e(code))
              + p(f"width:860px;flex:none;font-size:29px;font-weight:500;color:{INK}", e(d)) + '</div>')
-o.append(p(f"position:absolute;left:96px;top:966px;width:1728px;font-size:30px;font-weight:700;color:{SUB}", "다음 10강에서는 함수를 값처럼 넘기는 lambda를 배워요."))
-W("cheatsheet", o, "함수 안에서 =로 값을 넣은 이름은 지역 변수이고, 바깥 값을 바꿀 때는 global보다 인자와 return을 써요. 기본값이 있는 매개변수는 def 줄 뒤쪽에, 키워드 인자는 호출할 때 뒤쪽에 적어요. 밖에서 만든 전역 변수는 함수 안에서 읽을 수 있어요. 리스트와 딕셔너리는 넘긴 원본이 바뀔 수 있어요. 함수는 8강과 9강에서 마쳤고, 10강에서는 함수를 값처럼 다른 함수에 넘기는 lambda를 배워요.")
+o.append(p(f"position:absolute;left:96px;top:966px;width:1728px;font-size:30px;font-weight:700;color:{SUB}", "10강에서는 lambda로 짧은 함수를 만들어 다른 함수에 넘겨요."))
+W("cheatsheet", o, "함수 안에서 =로 값을 넣은 이름은 지역 변수이고, 바깥 값을 바꿀 때는 global보다 인자와 return을 써요. 기본값이 있는 매개변수는 def 줄 뒤쪽에, 키워드 인자는 호출할 때 뒤쪽에 적어요. 밖에서 만든 전역 변수는 함수 안에서 읽을 수 있어요. 리스트와 딕셔너리는 넘긴 원본이 바뀔 수 있어요. 10강에서는 lambda로 짧은 함수를 만들어 다른 함수에 넘기는 방법을 배워요.")
 
 # ---------- toc: number, title, what is in it, pages; hairlines only ----------
 page = {sid: i + 1 for i, sid in enumerate(ORDER)}
@@ -732,7 +732,7 @@ parts = [(K1, "왜 필요한가", "매번 적는 A5, 사라진 total, 함수 안
          (K4, "전역 변수", "밖의 변수 읽기, 같은 이름, UnboundLocalError, global과 return", "g-read", "g-return"),
          (K5, "리스트와 딕셔너리 넘기기", "append로 원본 바뀌기, 숫자와 비교, 재고 줄이기, copy", "m-list", "m-copy"),
          (K6, "실습", "주문 함수, 주문 내역 함수, 포인트 적립", "x-order", "x-point")]
-TOC_NOTE = "여섯 파트 중 3파트와 4파트, 지역 변수와 전역 변수가 이번 챕터의 중심이에요. 1파트에서는 8강의 함수로는 불편한 장면 두 가지와 전체 그림을 봐요. 2파트는 기본값과 키워드 인자예요. 5파트에서는 리스트와 딕셔너리를 넘겼을 때 원본이 바뀌는 경우를 확인하고, 6파트에서는 쇼핑몰 주문으로 실습해요. 파트마다 새 커널에서 위에서부터 차례로 실행해요."
+TOC_NOTE = "이번 챕터의 중심은 지역 변수와 전역 변수를 다루는 3파트와 4파트예요. 1파트에서는 8강에서 만든 함수의 불편한 점 두 가지를 보고, 변수의 범위를 그림으로 확인해요. 2파트에서는 기본값과 키워드 인자를 배워요. 5파트에서는 리스트와 딕셔너리를 넘겼을 때 원본이 바뀌는 경우를 확인하고, 6파트에서는 쇼핑몰 주문으로 실습해요. 파트마다 새 커널에서 위에서부터 차례로 실행해요."
 t = [f'<section id="toc" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">오늘의 순서</h2>']
 for i, (c, h, s, a, b) in enumerate(parts):

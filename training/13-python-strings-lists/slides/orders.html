@@ -37,5 +37,5 @@
 <div data-build-in="spot order 4" data-pad="10" data-r="18px" data-dim="0.5" style="position:absolute;left:1356px;top:768px;width:460px;height:90px"></div>
 <div data-build-in="spot-off order 5" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
 <p data-build-in="fade order 5" style="position:absolute;left:930px;top:890px;width:900px;font-size:28px;line-height:1.5;color:#1D2330">앞 번호는 몇째 주문, 뒤 번호는 그 안의 몇째 값이에요.</p>
-<aside>주문 여러 건은 튜플 한 건씩을 리스트에 담아요. orders에는 튜플이 세 개 있어서 len은 3이에요. orders[1]은 둘째 주문 튜플이에요. orders[1][0]은 둘째 주문의 0번 값 pen이에요. orders[2][1] * orders[2][2]는 stamp의 가격과 수량을 곱해 19500이에요. 앞 번호는 몇째 주문, 뒤 번호는 그 안의 몇째 값이에요.</aside>
+<aside>주문 한 건은 튜플로 묶고, 여러 건은 그 튜플을 리스트에 담아요. orders에는 튜플이 세 개 있어서 len은 3이에요. orders[1]은 둘째 주문 튜플이고, orders[1][0]은 그 주문의 0번 값 pen이에요. 앞 번호로 몇째 주문인지, 뒤 번호로 그 안의 몇째 값인지 골라요. orders[2][1] * orders[2][2]는 stamp의 가격과 수량을 곱해서 19500이에요.</aside>
 </section>

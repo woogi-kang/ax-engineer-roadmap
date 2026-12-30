@@ -9,7 +9,7 @@
       "code": ["total = 0", "def calc():", "    total = 9000", "    return total", "", "calc()", "total = calc()", "print(\"밖:\", total)"],
       "intro": "밖에 total = 0을 두고, calc 안에서도 total에 9000을 넣은 뒤 반환해요.",
       "steps": [
-        { "line": 1, "rows": [{ "name": "total", "value": "0" }], "note": "함수 밖에서 total을 만들었어요. 다음 def 세 줄은 함수를 만들기만 하고, 안쪽 줄은 아직 실행하지 않아요." },
+        { "line": 1, "rows": [{ "name": "total", "value": "0" }], "note": "함수 밖에서 total을 만들었어요. 다음 세 줄은 calc를 만들기만 하고, 함수 안의 코드는 아직 실행하지 않아요." },
         { "line": 6, "rows": [{ "name": "total", "value": "0" }], "note": "calc()를 호출하면 안쪽 total이 따로 생겼다가 함수가 끝날 때 사라져요. 반환한 9000을 저장하지 않아서 밖의 total은 0이에요." },
         { "line": 7, "rows": [{ "name": "total", "value": "9000" }], "note": "이번에는 반환한 9000을 밖의 total에 저장했어요." },
         { "line": 8, "rows": [{ "name": "total", "value": "9000" }], "out": "밖: 9000", "note": "밖에서 출력하면 저장한 9000이 나와요." }
@@ -30,7 +30,7 @@
         "expr": "total",
         "rows": [{ "name": "total", "value": "None" }],
         "out": "밖: None",
-        "why": "return이 없는 함수는 None을 반환해요. 안쪽 9000은 사라지고, 밖의 total에는 None이 들어가요. return total과 total = calc()가 둘 다 있어야 해요."
+        "why": "return이 없는 함수는 None을 반환해요. 안쪽 9000은 사라지고, 밖의 total에는 None이 들어가요. 9000을 저장하려면 return total과 total = calc()가 둘 다 있어야 해요."
       }
     },
     {
@@ -44,7 +44,7 @@
       "steps": [
         { "line": 7, "rows": [{ "name": "a", "value": "['note']" }], "note": "함수 두 개를 만든 다음, 밖에서 리스트 a를 만들었어요." },
         { "line": 8, "rows": [{ "name": "a", "value": "['note', 'stamp']" }], "note": "cart는 a와 같은 리스트를 가리켜요. +=가 그 리스트 뒤에 stamp를 추가해서 밖의 a도 바뀌었어요." },
-        { "line": 9, "rows": [{ "name": "a", "value": "['note', 'stamp']" }], "note": "swap은 cart에 새 리스트를 넣었어요. a가 가리키는 리스트는 바뀌지 않았어요." },
+        { "line": 9, "rows": [{ "name": "a", "value": "['note', 'stamp']" }], "note": "swap은 안쪽 변수 cart에 새 리스트를 넣었을 뿐이라, a가 가리키는 리스트는 바뀌지 않았어요." },
         { "line": 10, "rows": [{ "name": "a", "value": "['note', 'stamp']" }], "out": "['note', 'stamp']", "note": "밖의 a에는 add가 추가한 stamp까지 들어 있어요." }
       ],
       "predict": {

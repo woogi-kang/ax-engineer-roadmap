@@ -1,6 +1,6 @@
 <section id="fmt-sd" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
 <p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#1F8A4C">1. 문자열과 출력</p>
-<h2 id="title" style="position:absolute;left:96px;top:90px;width:1728px;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">%는 자리 순서대로, f-string은 이름을 바로 적어요</h2>
+<h2 id="title" style="position:absolute;left:96px;top:90px;width:1728px;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">%는 값을 순서대로 넣고, f-string은 이름을 바로 적어요</h2>
 <p style="position:absolute;left:96px;top:240px;font-size:26px;font-weight:700;color:#B26A00">% 포맷팅</p>
 <p style="position:absolute;left:96px;top:296px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:56px;font-weight:700;line-height:76px;white-space:pre;color:#1D2330">"</p>
 <p data-build-in="mark order 1" style="position:absolute;left:130px;top:296px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:56px;font-weight:700;line-height:76px;white-space:pre;color:#B26A00">%s</p>
@@ -14,7 +14,7 @@
 <p style="position:absolute;left:925px;top:296px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:56px;font-weight:700;line-height:76px;white-space:pre;color:#1D2330">)</p>
 <svg data-build-in="draw order 1" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#B26A00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M639,378 L639,428 L163,428 L163,382"/><path d="M151,404 L163,382 L175,404"/></g></svg>
 <svg data-build-in="draw order 2" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#1F8A4C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M874,378 L874,458 L264,458 L264,382"/><path d="M252,404 L264,382 L276,404"/></g></svg>
-<p data-build-in="fade order 2" style="position:absolute;left:1028px;top:302px;font-size:28px;line-height:1.55;color:#1D2330;width:796px"><span style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-weight:700;color:#B26A00;white-space:pre">%s</span> 글자 자리, <span style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-weight:700;color:#1F8A4C;white-space:pre">%d</span> 정수 자리<br>값은 뒤 괄호에 순서대로</p>
+<p data-build-in="fade order 2" style="position:absolute;left:1028px;top:302px;font-size:28px;line-height:1.55;color:#1D2330;width:796px"><span style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-weight:700;color:#B26A00;white-space:pre">%s</span> 글자 자리, <span style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-weight:700;color:#1F8A4C;white-space:pre">%d</span> 정수 자리<br>값은 뒤 괄호에 순서대로 적어요</p>
 <p data-build-in="fade order 3" style="position:absolute;left:96px;top:534px;font-size:26px;font-weight:700;color:#1F8A4C">f-string</p>
 <p data-build-in="fade order 3" style="position:absolute;left:96px;top:590px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:56px;font-weight:700;line-height:76px;white-space:pre;color:#1F8A4C">f</p>
 <p data-build-in="fade order 3" style="position:absolute;left:130px;top:590px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:56px;font-weight:700;line-height:76px;white-space:pre;color:#1D2330">"{</p>
@@ -36,5 +36,5 @@
 <p id="fmt-sd-O2" data-build-in="fade order 4" style="position:absolute;left:203px;top:986px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;line-height:44px;white-space:pre;color:#1D2330">볼펜 3개</p>
 <div data-build-in="fade order 5" style="position:absolute;left:189px;top:830px;width:642px;height:44px;background:rgba(31,138,76,0.16);border-radius:6px"></div>
 <div data-build-in="fade order 5" style="position:absolute;left:191px;top:986px;width:260px;height:44px;background:rgba(31,138,76,0.16);border-radius:6px"></div>
-<aside>% 방식은 %s, %d 자리에 뒤 괄호의 값이 순서대로 들어가고, f-string은 자리에 이름을 바로 적어요. %s는 글자 자리, %d는 정수 자리예요. 자리 수와 값 수가 같아야 하고 순서도 맞아야 해요. f-string은 따옴표 앞에 f를 적고 중괄호 안에 변수 이름을 적어요. 중괄호 안에 qty + 1 같은 계산식을 넣어도 돼요. 아래 셀은 앞 장 셀에 이어서 실행한 결과예요.</aside>
+<aside>% 방식은 %s, %d 자리에 뒤 괄호의 값이 순서대로 들어가고, f-string은 자리에 변수 이름을 바로 적어요. %s는 글자 자리, %d는 정수 자리예요. % 방식에서는 자리 수와 값 수가 같아야 하고 순서도 맞아야 해요. f-string은 따옴표 앞에 f를 적고 중괄호 안에 변수 이름을 적는데, qty + 1 같은 계산식을 넣어도 돼요. 아래 셀은 앞 장 셀에 이어서 실행한 결과예요.</aside>
 </section>

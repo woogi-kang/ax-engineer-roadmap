@@ -54,7 +54,7 @@ run([ORD + '\nfor o in orders:\n    if o in soldout:\n        print(f"{o} 품절
      'for o in orders:\n    if o in soldout:\n        print(f"{o} 품절, 건너뛰어요")\n    else:\n        print(f"{o} 주문 받았어요")\nprint("끝")',
      'left = 3\nn = 0\nwhile True:\n    if left == 0:\n        print("재고가 떨어졌어요")\n        break\n    left -= 1\n    n += 1\n    print(f"{n}번째 주문, 남은 재고 {left}")'])
 
-print("=== 5. 누적과 중첩")
+print("=== 5. 합계와 중첩 반복")
 run(['prices = [4500, 5000, 6500, 4500]\ntotal = 0\nfor p in prices:\n    total += p\nprint(total)\nprint(sum(prices))',
      'n = 0\nfor p in prices:\n    if p >= 5000:\n        n += 1\nprint(n)\nprint(prices.count(5000))',
      'big = []\nfor p in prices:\n    if p >= 5000:\n        big.append(p)\nprint(big)\nprint(len(big))',
@@ -63,7 +63,7 @@ run(['prices = [4500, 5000, 6500, 4500]\ntotal = 0\nfor p in prices:\n    total 
      'scores = [[90, 85, 77],\n          [70, 95, 88],\n          [60, 75, 99]]\nfor i in range(len(scores)):\n    for j in range(len(scores[i])):\n        if scores[i][j] < 70:\n            print(f"{i}행 {j}열: {scores[i][j]}점")',
      'for row in scores:\n    for s in row:\n        if s < 80:\n            print("80점 아래", s, "찾음")\n            break\n    print("이 행 확인 끝", row)'])
 
-print("=== 6. 함정과 실습")
+print("=== 6. 자주 하는 실수와 실습")
 run(['orders = ["pen", "pen", "note", "pen", "stamp"]\nfor o in orders:\n    if o == "pen":\n        orders.remove(o)\nprint(orders)',
      'orders = ["pen", "pen", "note", "pen", "stamp"]\nkeep = []\nfor o in orders:\n    if o != "pen":\n        keep.append(o)\nprint(keep)',
      'total = 0\nfor p in [4500, 5000, 6500]:\n    total += p\n    print(total)',
