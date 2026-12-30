@@ -296,6 +296,123 @@ o.append(caption(ts.top + ts.h + 40, "고친 곳은 데이터베이스와 .env �
 o.append(caption(ts.top + ts.h + 96, "실습에서는 cafe1234를 그대로 써요. 12강과 13강도 이 값으로 이어져요", 6, SUB, 27))
 W("x_rotate", o, "앞 장에서 말한 비밀번호 바꾸기를 직접 해 본 화면이에요. psql에서 ALTER USER로 postgres의 비밀번호를 바꾸면 ALTER ROLE이라고 답해요. .env가 옛 값이면 요청이 500이고, 서버 기록에 password authentication failed가 찍혀요. .env의 비밀번호를 새 값으로 고치고 서버를 다시 켜면 200이에요. 파이썬 코드는 한 줄도 고치지 않았어요. 새 값은 이 장면에서만 쓴 연습용이에요. 화면에 나온 값은 실제로 쓰지 마세요. 명령에 비밀번호를 적으면 터미널 기록에 남으니, 실제로는 psql 안에서 \\password를 치고 입력해요. 이 장은 읽기만 하고, 실습용 my-pg는 cafe1234로 둬요." + REALN)
 
+# ---------- /docs a teammate can work from: words, examples, the 404 (tools/polish.py) ----------
+POLN = (f" 답은 {POL['versions']['uv']}, {POL['versions']['python']}, FastAPI {POL['versions']['fastapi']}에서 실제로 받았고, /docs는 그 서버의 openapi.json을"
+        f" Swagger UI {POL['versions']['swagger_ui']}에 넣었을 때 나온 글자로 다시 그린 재구성 그림이에요.")
+PDOC, PCODE = POL["docs"], {k: {f: L(t) for f, t in v.items()} for k, v in POL["code"].items()}
+SWC = {"GET": ("#61AFFE", "#EBF3FB"), "POST": ("#49CC90", "#E8F6F0")}
+
+
+def asks(k):
+    """park's three questions at the top right; the one this slide answers is filled."""
+    out = []
+    for i, t_ in enumerate(("무엇을 주나요?", "무엇을 보내나요?", "없으면 뭐가 오나요?")):
+        look = f"background:{TEAL};color:#FFFFFF;border:3px solid {TEAL}" if i == k else (f"background:#FFFFFF;color:{TEAL};border:3px solid {TEAL}" if i < k else f"background:#FFFFFF;color:#6A7180;border:3px solid {LINE}")
+        out.append(p(f"padding:4px 16px;border-radius:999px;{look};font-size:20px;font-weight:700;white-space:nowrap", f"{i + 1} {t_}"))
+    return ('<div style="position:absolute;right:96px;top:44px;display:flex;flex-direction:row;align-items:center;gap:12px">'
+            + p(f"font-size:20px;font-weight:700;color:{SUB};white-space:nowrap", "화면을 만드는 park") + "".join(out) + '</div>')
+
+
+def swop(x, y, w, h, method, path_, summary, inner="", attrs="", sumid=None):
+    """One operation of Swagger UI: the colored bar with its summary, and what is open below it."""
+    c, bg = SWC[method]
+    return (f'<div{attrs} style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h}px;box-sizing:border-box;border:2px solid {c};border-radius:10px;background:#FFFFFF;overflow:hidden">'
+            f'<div style="height:64px;display:flex;flex-direction:row;align-items:center;gap:18px;padding:0 16px;background:{bg}">'
+            + p(f"width:96px;padding:7px 0;border-radius:5px;background:{c};text-align:center;font-family:Arial,sans-serif;font-size:21px;font-weight:700;color:#FFFFFF", method)
+            + p(f"font-family:{MONO};font-size:25px;font-weight:700;color:#3B4151;white-space:nowrap", e(path_))
+            + p(f"font-size:25px;color:#3B4151;white-space:nowrap", e(summary), f' id="{sumid}"' if sumid else "") + f'</div>{inner}</div>')
+
+
+def exval(x, y, w, text_, color, order=None, fs=28, label_="Example Value"):
+    """Swagger UI's dark Example Value box with its label above. Changed lines are painted with color."""
+    ls = text_.split("\n")
+    h = int(len(ls) * fs * 1.45 + 40)
+    BOXES.append((CUR[0], "example " + label_, x, y, w, h + 40, max(tw(l, fs) for l in ls) + 48))
+    rows = "".join(p(f"font-family:{MONO};font-size:{fs}px;line-height:{fs * 1.45:.1f}px;white-space:pre;color:{color.get(i, '#FFFFFF')}", e(l)) for i, l in enumerate(ls))
+    return (f'<div{fade(order) if order else ""} style="position:absolute;left:{x}px;top:{y}px;width:{w}px;height:{h + 40}px">'
+            + p("height:40px;font-family:Arial,sans-serif;font-size:21px;font-weight:700;color:#3B4151;line-height:30px", label_)
+            + f'<div style="height:{h}px;box-sizing:border-box;padding:20px 24px;border-radius:8px;background:#333333">{rows}</div></div>'), y + 40 + h
+
+
+REDRAWN = lambda y, t_="/docs는 재구성 그림": p(f"position:absolute;right:96px;top:{y}px;font-size:20px;font-weight:700;color:{GRAY}", t_)
+
+o = [sec("d_words")] + head(P7, "park가 /docs만 봐도 알게, 이 주소가 하는 일을 적어요") + [asks(0)]
+B, A = PDOC["before"]["read_menu"], PDOC["words"]["read_menu"]
+o.append(swop(96, 196, 1728, 68, "GET", "/menus/{menu_id}", B["summary"], sumid="sum0"))
+o.append(tag(680, 230, "함수 이름 read_menu에서 온 말이에요", RED, 1, 26))
+W1 = PCODE["words"]["menus.py"]
+a_, b_ = fn_range(W1, "def read_menu(")
+a_ = next(k for k, l in enumerate(W1) if l == "@router.get(") + 1
+e1 = PYED(96, 296, 1728, W1, a_, a_ + 5, 32, fname="menus.py")
+o.append(e1.html())
+i_s, i_d = e1.find("summary="), e1.find("description=")
+o.append(e1.tint(2, i_s, 1, GR, 0.25))
+o.append(tag(e1.end(i_s) + 30, e1.cy(i_s), "제목 자리", lt(GR), 2, 25))
+o.append(e1.tint(3, i_d, 1, TEAL, 0.30))
+o.append(tag(e1.end(i_d) + 30, e1.cy(i_d), "펼치면 보이는 설명", lt(TEAL), 3, 25))
+ya = e1.top + e1.h + 36
+inner = p(f"margin:24px 22px 0;font-size:27px;line-height:1.5;color:#3B4151", e(A["description"]))
+o.append(swop(96, ya, 1728, 160, "GET", "/menus/{menu_id}", A["summary"], inner, fade(4), sumid="sum1"))
+o.append(REDRAWN(ya + 176))
+o.append(why("화면을 만드는 사람은 파이썬 코드를 열지 않고 /docs만 보고 어느 주소를 부를지 골라요.", 5))
+W("d_words", o, "summary와 description에 적은 말이 /docs의 제목과 설명으로 나와요. 화면을 만드는 park가 우리 /docs를 열고 세 가지를 물어요. 무엇을 주나요, 무엇을 보내나요, 없으면 뭐가 오나요. 이 장부터 세 장에 걸쳐 하나씩 답을 적어요. 먼저 메뉴 하나를 주는 GET /menus/{menu_id}예요. 지금 제목은 Read Menu예요. 함수 이름 read_menu를 띄어쓰기로 바꾼 말이라 품절 메뉴도 나오는지, 번호는 어디서 얻는지 알 수 없어요. @router.get의 괄호 안에 summary와 description을 더해요. summary는 접힌 줄에 보이는 제목, description은 펼쳤을 때 나오는 설명이에요. 괄호가 길어져서 한 줄에 하나씩 적었어요. 함수 이름과 본문은 그대로예요. 주소만 봐도 아는 말은 빼고, 품절 메뉴도 나온다는 것처럼 코드를 열어야 아는 사실을 적어요. 설명이 길면 함수 첫 줄에 큰따옴표 세 개로 적는 방법도 있는데, 이름만 알아 둬요. docstring이라고 해요." + POLN)
+
+o = [sec("d_example")] + head(P7, "examples를 적으면 본문 예시가 우리 메뉴로 바뀌어요") + [asks(1)]
+X1 = PCODE["examples"]["models.py"]
+i_c = next(k for k, l in enumerate(X1) if l.startswith("class MenuIn"))
+e1 = PYED(96, 196, 1728, X1, i_c + 1, i_c + 4, 30, fname="models.py")
+o.append(e1.html())
+o.append(e1.boxw(1, 1, 'examples=["바닐라라떼"]', MAG, 4))
+o.append(e1.boxw(1, 2, "examples=[5500]", MAG, 4))
+yb = e1.top + e1.h + 30
+o.append(p(f"position:absolute;left:96px;top:{yb}px;font-size:28px;font-weight:700;color:{GRAY}", "적기 전 · POST /menus"))
+o.append(p(f"position:absolute;left:975px;top:{yb}px;font-size:28px;font-weight:700;color:{MAG}", "적은 뒤 · POST /menus", fade(2)))
+s0, y0 = exval(96, yb + 50, 849, PDOC["before"]["create_menu"]["body"], {})
+s1, y1 = exval(975, yb + 50, 849, PDOC["examples"]["create_menu"]["body"], {1: "#F29AC6", 2: "#F29AC6"}, 2)
+o += [s0, s1]
+o.append(caption(y1 + 28, "예시는 문서에만 보여요. name을 빼고 보내면 전처럼 422가 와요", 3, size=30))
+o.append(REDRAWN(y1 + 40))
+o.append(why("Try it out을 누르면 이 예시가 본문 칸에 먼저 들어가서, 값만 고쳐 바로 보내 봐요.", 4))
+W("d_example", o, "본문에 무엇을 넣을지는 examples로 알려 줘요. 이번에는 본문을 받는 POST /menus예요. 5강에서 본 대로 /docs는 타입을 보고 예시를 지어내요. 글자 칸은 string, 0보다 큰 가격은 1이에요. 모양은 맞지만 가격을 원으로 적는지 천 원으로 적는지 알 수 없어요. models.py의 MenuIn에서 name과 price의 Field에 examples를 더해요. 예시는 여러 개 적을 수 있어서 대괄호로 감싸요. /docs는 그중 첫 번째를 보여 줘요. gt=0 같은 검사는 그대로 남아요. examples는 기본값이 아니에요. name을 빼고 보내면 바닐라라떼가 채워지지 않고 422가 와요. 직접 보내서 확인했어요. soldOut은 기본값 false가 이미 예시로 나와서 그대로 둬요." + POLN)
+
+o = [sec("d_error")] + head(P7, "raise로 보내는 404는 문서에 없어요. responses에 적어요") + [asks(2)]
+E1 = PCODE["errors"]["models.py"]
+i_e = next(k for k, l in enumerate(E1) if l.startswith("class ErrorBody"))
+e1 = PYED(96, 190, 1000, E1, i_e + 1, i_e + 2, 25, fname="models.py")
+o.append(e1.html())
+o.append(tag(1130, e1.top + 40, "적기 전 /docs에는 200과 422뿐이에요", RED, None, 26, lead=False))
+o.append(tag(1130, e1.top + 88, "9번을 물으면 404가 오는데도요", SUB, None, 26, lead=False))
+o.append(tag(1130, e1.top + 138, "menus.py의 from models 줄에 ErrorBody도 더해요", MAG, 1, 26, lead=False))
+E2 = PCODE["errors"]["menus.py"]
+a_ = next(k for k, l in enumerate(E2) if l == "@router.get(") + 1
+e2 = PYED(96, e1.top + e1.h + 18, 1728, E2, a_, a_ + 6, 23, fname="menus.py")
+o.append(e2.html())
+i_r = e2.find("responses=")
+o.append(e1.boxw(1, 0, "ErrorBody", MAG, 4))
+o.append(e2.tint(2, i_r, 1, OR, 0.22))
+o.append(e2.boxw(2, i_r, "ErrorBody", MAG, 4))
+RS = PDOC["errors"]["read_menu"]["responses"]
+yr = e2.top + e2.h + 18
+rh = {"200": 46, "404": 128, "422": 46}
+o.append(f'<div{fade(3)} style="position:absolute;left:96px;top:{yr}px;width:1150px;height:{sum(rh.values()) + 4}px;box-sizing:border-box;border:2px solid #D8DCE3;border-radius:10px;background:#FFFFFF"></div>')
+y_ = yr + 2
+for r_ in RS:
+    hot = r_["code"] == "404"
+    if hot:
+        o.append(tint(3, 98, y_, 1146, rh["404"], "#F2B66D", 0.22, 0))
+    o.append(p(f"position:absolute;left:124px;top:{y_ + 7}px;font-family:Arial,sans-serif;font-size:25px;line-height:32px;font-weight:{700 if hot else 400};color:#3B4151", r_["code"], fade(3)))
+    o.append(p(f"position:absolute;left:224px;top:{y_ + 7}px;font-size:25px;line-height:32px;font-weight:{700 if hot else 400};color:#3B4151;white-space:nowrap", e(r_["description"]), fade(3)))
+    if hot:
+        ls = r_["example"].split("\n")
+        o.append(f'<div{fade(3)} style="position:absolute;left:660px;top:{y_ + 9}px;width:560px;height:110px;box-sizing:border-box;padding:10px 22px;border-radius:8px;background:#333333">'
+                 + "".join(p(f"font-family:{MONO};font-size:23px;line-height:30px;white-space:pre;color:#FFFFFF", e(l)) for l in ls) + '</div>')
+    y_ += rh[r_["code"]]
+BOXES.append((CUR[0], "responses", 96, yr, 1150, y_ - yr, 0))
+o.append(big_label(1290, yr + 6, 534, "responses는 문서에만 쓰여요.<br>404는 함수 안의 raise가 보내요", INK, 4, 29))
+o.append(REDRAWN(yr + 188))
+o.append(why("없는 번호를 물었을 때 올 답을 알면, 화면에 “없는 메뉴예요”를 미리 만들어 둘 수 있어요.", 5))
+W("d_error", o, "문서에 저절로 안 생기는 답은 responses에 적어요. 다시 GET /menus/{menu_id}로 돌아왔어요. FastAPI는 반환 타입을 보고 200을, 매개변수의 타입을 보고 422를 적어요. 함수 안에서 raise로 보내는 404는 읽지 못해요. 6강에서 잠깐 말한 자리예요. models.py 맨 아래에 오류 본문의 모양 ErrorBody를 만들어요. HTTPException의 답은 detail 한 칸이니 칸도 하나예요. menus.py에서는 from models import에 ErrorBody를 더하고, responses에 번호 404와 모양, 설명을 적어요. 이제 park는 없는 번호를 물었을 때 무엇이 오는지 알아요. 다만 responses는 문서에 적는 말일 뿐이에요. 함수에서 if menu is None과 raise 두 줄을 지워도 문서에는 404가 그대로 남아요. 코드를 고치면 이 줄도 같이 고쳐요. 세 군데를 다 고친 뒤 curl 세 줄을 다시 보냈고, 답은 7쪽과 한 글자도 다르지 않았어요. 이 줄들은 남겨 둬도 다음 강의가 그대로 돌아가요. 다음 강의 화면에는 이 줄이 없어서 줄 번호만 조금 달라요." + POLN)
+
 # =====================================================================================================================
 # wrap-up
 # =====================================================================================================================
@@ -327,13 +444,13 @@ W("recap", o, "이제 고칠 일을 떠올리면 열 파일이 정해져요. 메
 PARTS = [("Lightbulb", RED, "왜 파일을 나누나요", "onefile", "circular"), ("Search", SLATE, "큰 그림", "six", "check"),
          ("Archive", DB, "모델과 연결 옮기기", "models", "db"), ("Link", GR, "라우터로 함수 옮기기", "router", "docs"),
          ("Key", PUR, "비밀번호를 .env로", "secret", "ignore"), ("Warning", RED, "자주 나는 오류", "e_include", "e_folder"),
-         ("Star", TEAL, "실제 상황", "x_lee", "x_rotate")]
+         ("Star", TEAL, "실제 상황", "x_lee", "d_error")]
 for k, (_, _, h_, a_, _) in enumerate(PARTS):
     SECTIONS[f"p{k + 1}"] = {"description": h_, "start": a_}
 SECTIONS["wrap"] = {"description": "정리", "start": "trouble"}
 want = ["cover", "toc", "onefile", "move", "circular", "six", "check", "models", "order", "db", "router", "prefix", "slash", "menus", "include", "orders", "docs",
         "secret", "uv_add", "settings", "dotenv", "use", "start", "override", "ignore", "e_include", "e_prefix", "e_name", "e_folder",
-        "x_lee", "x_origin", "x_history", "x_rotate", "trouble", "recap"]
+        "x_lee", "x_origin", "x_history", "x_rotate", "d_words", "d_example", "d_error", "trouble", "recap"]
 if sorted(want) == sorted(ORDER):
     ORDER[:] = want
 else:
@@ -350,7 +467,7 @@ for i, (ic, c, h, a_, b_) in enumerate(PARTS):
              f'<p style="flex:1;font-size:34px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:26px;color:{GRAY}">{rng}</p></div>')
 t.append(f'<p style="position:absolute;left:96px;top:{210 + 4 * 150 + 40}px;width:1728px;font-size:28px;line-height:1.5;color:{SUB}">{page.get("trouble", 0)}–{page.get("recap", 0)}쪽은 막힐 때 보는 표와 정리예요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("3파트부터 5파트까지가 손으로 옮기는 부분이에요. 1파트는 배운 대로 함수를 옮겨 보다 막히는 장면, 2파트는 여섯 파일의 그림과 옮길 때마다 쓸 curl 세 줄이에요. 3파트에서 모델과 데이터베이스 연결을, 4파트에서 메뉴와 주문 함수를 옮기고, 5파트에서 비밀번호를 .env로 빼요. 6파트는 자주 나는 오류, 7파트는 팀원이 레포를 받을 때와 비밀번호를 바꿀 때예요.") + "</aside>\n</section>\n")
+    f.write("\n".join(t) + "\n<aside>" + e("3파트부터 5파트까지가 손으로 옮기는 부분이에요. 1파트는 배운 대로 함수를 옮겨 보다 막히는 장면, 2파트는 여섯 파일의 그림과 옮길 때마다 쓸 curl 세 줄이에요. 3파트에서 모델과 데이터베이스 연결을, 4파트에서 메뉴와 주문 함수를 옮기고, 5파트에서 비밀번호를 .env로 빼요. 6파트는 자주 나는 오류, 7파트는 팀원이 레포를 받을 때와 비밀번호를 바꿀 때, 그리고 화면을 만드는 팀원이 볼 /docs를 다듬을 때예요.") + "</aside>\n</section>\n")
 deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-23T06:00:00Z"}, "lists": "js", "title": "파일 나누기와 설정", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},

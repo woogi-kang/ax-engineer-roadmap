@@ -1,0 +1,213 @@
+{
+ "code": {
+  "words": {
+   "menus.py": "import psycopg\nfrom fastapi import APIRouter, Depends, HTTPException\n\nfrom db import MENU_COLS, get_conn\nfrom models import Menu, MenuIn\n\nrouter = APIRouter(prefix=\"/menus\", tags=[\"메뉴\"])\n\n\n@router.get(\"\")\ndef read_menus(maxPrice: int | None = None, conn=Depends(get_conn)) -> list[Menu]:\n    if maxPrice is None:\n        return conn.execute(f\"SELECT {MENU_COLS} FROM menus ORDER BY id\").fetchall()\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE price <= %s ORDER BY id\"\n    return conn.execute(sql, (maxPrice,)).fetchall()\n\n\n@router.get(\n    \"/{menu_id}\",\n    summary=\"메뉴 하나 보기\",\n    description=\"목록에서 받은 id를 주소에 넣어요. 품절인 메뉴도 보여 줘요.\",\n)\ndef read_menu(menu_id: int, conn=Depends(get_conn)) -> Menu:\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE id = %s\"\n    menu = conn.execute(sql, (menu_id,)).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n    return menu\n\n\n@router.post(\"\", status_code=201)\ndef create_menu(body: MenuIn, conn=Depends(get_conn)) -> Menu:\n    sql = f\"\"\"\n    INSERT INTO menus (name, price, sold_out) VALUES (%s, %s, %s)\n    RETURNING {MENU_COLS}\n    \"\"\"\n    return conn.execute(sql, (body.name, body.price, body.soldOut)).fetchone()\n\n\n@router.put(\"/{menu_id}\")\ndef replace_menu(menu_id: int, body: MenuIn, conn=Depends(get_conn)) -> Menu:\n    sql = f\"\"\"\n    UPDATE menus SET name = %s, price = %s, sold_out = %s WHERE id = %s\n    RETURNING {MENU_COLS}\n    \"\"\"\n    values = (body.name, body.price, body.soldOut, menu_id)\n    menu = conn.execute(sql, values).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n    return menu\n\n\n@router.delete(\"/{menu_id}\", status_code=204)\ndef delete_menu(menu_id: int, conn=Depends(get_conn)):\n    sql = \"DELETE FROM menus WHERE id = %s RETURNING id\"\n    try:\n        row = conn.execute(sql, (menu_id,)).fetchone()\n    except psycopg.errors.ForeignKeyViolation:\n        raise HTTPException(\n            status_code=400, detail=\"주문이 있는 메뉴는 지울 수 없어요. 품절로 바꿔 주세요\"\n        )\n    if row is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n"
+  },
+  "examples": {
+   "models.py": "from pydantic import BaseModel, Field\n\n\nclass MenuIn(BaseModel):\n    name: str = Field(examples=[\"바닐라라떼\"])\n    price: int = Field(gt=0, examples=[5500])\n    soldOut: bool = False\n\n\nclass Menu(BaseModel):\n    id: int\n    name: str\n    price: int\n    soldOut: bool\n\n\nclass OrderIn(BaseModel):\n    menuId: int\n    qty: int = Field(default=1, ge=1, le=10)\n\n\nclass Order(BaseModel):\n    id: int\n    menuId: int\n    qty: int\n    status: str\n"
+  },
+  "errors": {
+   "menus.py": "import psycopg\nfrom fastapi import APIRouter, Depends, HTTPException\n\nfrom db import MENU_COLS, get_conn\nfrom models import ErrorBody, Menu, MenuIn\n\nrouter = APIRouter(prefix=\"/menus\", tags=[\"메뉴\"])\n\n\n@router.get(\"\")\ndef read_menus(maxPrice: int | None = None, conn=Depends(get_conn)) -> list[Menu]:\n    if maxPrice is None:\n        return conn.execute(f\"SELECT {MENU_COLS} FROM menus ORDER BY id\").fetchall()\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE price <= %s ORDER BY id\"\n    return conn.execute(sql, (maxPrice,)).fetchall()\n\n\n@router.get(\n    \"/{menu_id}\",\n    summary=\"메뉴 하나 보기\",\n    description=\"목록에서 받은 id를 주소에 넣어요. 품절인 메뉴도 보여 줘요.\",\n    responses={404: {\"model\": ErrorBody, \"description\": \"그 번호의 메뉴가 없어요\"}},\n)\ndef read_menu(menu_id: int, conn=Depends(get_conn)) -> Menu:\n    sql = f\"SELECT {MENU_COLS} FROM menus WHERE id = %s\"\n    menu = conn.execute(sql, (menu_id,)).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n    return menu\n\n\n@router.post(\"\", status_code=201)\ndef create_menu(body: MenuIn, conn=Depends(get_conn)) -> Menu:\n    sql = f\"\"\"\n    INSERT INTO menus (name, price, sold_out) VALUES (%s, %s, %s)\n    RETURNING {MENU_COLS}\n    \"\"\"\n    return conn.execute(sql, (body.name, body.price, body.soldOut)).fetchone()\n\n\n@router.put(\"/{menu_id}\")\ndef replace_menu(menu_id: int, body: MenuIn, conn=Depends(get_conn)) -> Menu:\n    sql = f\"\"\"\n    UPDATE menus SET name = %s, price = %s, sold_out = %s WHERE id = %s\n    RETURNING {MENU_COLS}\n    \"\"\"\n    values = (body.name, body.price, body.soldOut, menu_id)\n    menu = conn.execute(sql, values).fetchone()\n    if menu is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n    return menu\n\n\n@router.delete(\"/{menu_id}\", status_code=204)\ndef delete_menu(menu_id: int, conn=Depends(get_conn)):\n    sql = \"DELETE FROM menus WHERE id = %s RETURNING id\"\n    try:\n        row = conn.execute(sql, (menu_id,)).fetchone()\n    except psycopg.errors.ForeignKeyViolation:\n        raise HTTPException(\n            status_code=400, detail=\"주문이 있는 메뉴는 지울 수 없어요. 품절로 바꿔 주세요\"\n        )\n    if row is None:\n        raise HTTPException(status_code=404, detail=f\"{menu_id}번 메뉴는 없어요\")\n",
+   "models.py": "from pydantic import BaseModel, Field\n\n\nclass MenuIn(BaseModel):\n    name: str = Field(examples=[\"바닐라라떼\"])\n    price: int = Field(gt=0, examples=[5500])\n    soldOut: bool = False\n\n\nclass Menu(BaseModel):\n    id: int\n    name: str\n    price: int\n    soldOut: bool\n\n\nclass OrderIn(BaseModel):\n    menuId: int\n    qty: int = Field(default=1, ge=1, le=10)\n\n\nclass Order(BaseModel):\n    id: int\n    menuId: int\n    qty: int\n    status: str\n\n\nclass ErrorBody(BaseModel):\n    detail: str = Field(examples=[\"9번 메뉴는 없어요\"])\n"
+  }
+ },
+ "docs": {
+  "before": {
+   "read_menu": {
+    "swagger_ui": "5.36.0",
+    "summary": "Read Menu",
+    "description": "",
+    "body": "",
+    "responses": [
+     {
+      "code": "200",
+      "description": "Successful Response",
+      "example": "{\n  \"id\": 0,\n  \"name\": \"string\",\n  \"price\": 0,\n  \"soldOut\": true\n}"
+     },
+     {
+      "code": "422",
+      "description": "Validation Error",
+      "example": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        \"string\",\n        0\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"string\",\n      \"ctx\": {}\n    }\n  ]\n}"
+     }
+    ]
+   },
+   "create_menu": {
+    "swagger_ui": "5.36.0",
+    "summary": "Create Menu",
+    "description": "",
+    "body": "{\n  \"name\": \"string\",\n  \"price\": 1,\n  \"soldOut\": false\n}",
+    "responses": [
+     {
+      "code": "201",
+      "description": "Successful Response",
+      "example": "{\n  \"id\": 0,\n  \"name\": \"string\",\n  \"price\": 0,\n  \"soldOut\": true\n}"
+     },
+     {
+      "code": "422",
+      "description": "Validation Error",
+      "example": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        \"string\",\n        0\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"string\",\n      \"ctx\": {}\n    }\n  ]\n}"
+     }
+    ]
+   }
+  },
+  "words": {
+   "read_menu": {
+    "swagger_ui": "5.36.0",
+    "summary": "메뉴 하나 보기",
+    "description": "목록에서 받은 id를 주소에 넣어요. 품절인 메뉴도 보여 줘요.",
+    "body": "",
+    "responses": [
+     {
+      "code": "200",
+      "description": "Successful Response",
+      "example": "{\n  \"id\": 0,\n  \"name\": \"string\",\n  \"price\": 0,\n  \"soldOut\": true\n}"
+     },
+     {
+      "code": "422",
+      "description": "Validation Error",
+      "example": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        \"string\",\n        0\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"string\",\n      \"ctx\": {}\n    }\n  ]\n}"
+     }
+    ]
+   },
+   "create_menu": {
+    "swagger_ui": "5.36.0",
+    "summary": "Create Menu",
+    "description": "",
+    "body": "{\n  \"name\": \"string\",\n  \"price\": 1,\n  \"soldOut\": false\n}",
+    "responses": [
+     {
+      "code": "201",
+      "description": "Successful Response",
+      "example": "{\n  \"id\": 0,\n  \"name\": \"string\",\n  \"price\": 0,\n  \"soldOut\": true\n}"
+     },
+     {
+      "code": "422",
+      "description": "Validation Error",
+      "example": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        \"string\",\n        0\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"string\",\n      \"ctx\": {}\n    }\n  ]\n}"
+     }
+    ]
+   }
+  },
+  "examples": {
+   "read_menu": {
+    "swagger_ui": "5.36.0",
+    "summary": "메뉴 하나 보기",
+    "description": "목록에서 받은 id를 주소에 넣어요. 품절인 메뉴도 보여 줘요.",
+    "body": "",
+    "responses": [
+     {
+      "code": "200",
+      "description": "Successful Response",
+      "example": "{\n  \"id\": 0,\n  \"name\": \"string\",\n  \"price\": 0,\n  \"soldOut\": true\n}"
+     },
+     {
+      "code": "422",
+      "description": "Validation Error",
+      "example": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        \"string\",\n        0\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"string\",\n      \"ctx\": {}\n    }\n  ]\n}"
+     }
+    ]
+   },
+   "create_menu": {
+    "swagger_ui": "5.36.0",
+    "summary": "Create Menu",
+    "description": "",
+    "body": "{\n  \"name\": \"바닐라라떼\",\n  \"price\": 5500,\n  \"soldOut\": false\n}",
+    "responses": [
+     {
+      "code": "201",
+      "description": "Successful Response",
+      "example": "{\n  \"id\": 0,\n  \"name\": \"string\",\n  \"price\": 0,\n  \"soldOut\": true\n}"
+     },
+     {
+      "code": "422",
+      "description": "Validation Error",
+      "example": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        \"string\",\n        0\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"string\",\n      \"ctx\": {}\n    }\n  ]\n}"
+     }
+    ]
+   }
+  },
+  "errors": {
+   "read_menu": {
+    "swagger_ui": "5.36.0",
+    "summary": "메뉴 하나 보기",
+    "description": "목록에서 받은 id를 주소에 넣어요. 품절인 메뉴도 보여 줘요.",
+    "body": "",
+    "responses": [
+     {
+      "code": "200",
+      "description": "Successful Response",
+      "example": "{\n  \"id\": 0,\n  \"name\": \"string\",\n  \"price\": 0,\n  \"soldOut\": true\n}"
+     },
+     {
+      "code": "404",
+      "description": "그 번호의 메뉴가 없어요",
+      "example": "{\n  \"detail\": \"9번 메뉴는 없어요\"\n}"
+     },
+     {
+      "code": "422",
+      "description": "Validation Error",
+      "example": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        \"string\",\n        0\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"string\",\n      \"ctx\": {}\n    }\n  ]\n}"
+     }
+    ]
+   },
+   "create_menu": {
+    "swagger_ui": "5.36.0",
+    "summary": "Create Menu",
+    "description": "",
+    "body": "{\n  \"name\": \"바닐라라떼\",\n  \"price\": 5500,\n  \"soldOut\": false\n}",
+    "responses": [
+     {
+      "code": "201",
+      "description": "Successful Response",
+      "example": "{\n  \"id\": 0,\n  \"name\": \"string\",\n  \"price\": 0,\n  \"soldOut\": true\n}"
+     },
+     {
+      "code": "422",
+      "description": "Validation Error",
+      "example": "{\n  \"detail\": [\n    {\n      \"loc\": [\n        \"string\",\n        0\n      ],\n      \"msg\": \"string\",\n      \"type\": \"string\",\n      \"input\": \"string\",\n      \"ctx\": {}\n    }\n  ]\n}"
+     }
+    ]
+   }
+  }
+ },
+ "same": [
+  {
+   "cmd": "curl localhost:8000/menus",
+   "out": "[{\"id\":1,\"name\":\"아메리카노\",\"price\":4500,\"soldOut\":false},{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true},{\"id\":3,\"name\":\"모카\",\"price\":5500,\"soldOut\":false},{\"id\":4,\"name\":\"녹차\",\"price\":4800,\"soldOut\":false}]"
+  },
+  {
+   "cmd": "curl localhost:8000/menus/9",
+   "out": "{\"detail\":\"9번 메뉴는 없어요\"}"
+  },
+  {
+   "cmd": "curl -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"menuId\": 2, \"qty\": 1}'",
+   "out": "{\"detail\":\"라떼는 품절이에요\"}"
+  },
+  {
+   "cmd": "curl localhost:8000/menus/2",
+   "out": "{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true}"
+  }
+ ],
+ "no_name": {
+  "cmd": "curl -i -X POST localhost:8000/menus -H \"Content-Type: application/json\" -d '{\"price\": 5500}'",
+  "out": "HTTP/1.1 422 Unprocessable Content\ndate: Wed, 30 Dec 2026 01:07:00 GMT\nserver: uvicorn\ncontent-length: 99\ncontent-type: application/json\nvary: Origin\n\n{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"name\"],\"msg\":\"Field required\",\"input\":{\"price\":5500}}]}"
+ },
+ "no_raise": {
+  "cmd": "curl -i localhost:8000/menus/9",
+  "out": "HTTP/1.1 500 Internal Server Error\ndate: Wed, 30 Dec 2026 01:07:08 GMT\nserver: uvicorn\ncontent-length: 21\ncontent-type: text/plain; charset=utf-8\n\nInternal Server Error",
+  "codes": [
+   "200",
+   "404",
+   "422"
+  ],
+  "error": "fastapi.exceptions.ResponseValidationError: 1 validation error:"
+ },
+ "no_import": "NameError: name 'ErrorBody' is not defined",
+ "versions": {
+  "python": "Python 3.15.3",
+  "fastapi": "0.168.3",
+  "uv": "uv 0.14.0",
+  "server": "18.7",
+  "swagger_ui": "5.36.0"
+ }
+}
