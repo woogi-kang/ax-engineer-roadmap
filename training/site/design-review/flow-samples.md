@@ -124,10 +124,10 @@ Mermaid로 옮긴 흐름도
 
 ```mermaid
 %%{init: {"theme":"base","fontFamily":"Pretendard, sans-serif","themeVariables":{"fontSize":"15px","primaryColor":"#f7f8fb","primaryTextColor":"#0f172a","primaryBorderColor":"#cbd0d8","lineColor":"#475569","edgeLabelBackground":"#ffffff","clusterBkg":"#ffffff","clusterBorder":"#cbd0d8","actorBkg":"#f7f8fb","actorBorder":"#cbd0d8","actorTextColor":"#0f172a","actorLineColor":"#cbd0d8","signalColor":"#475569","signalTextColor":"#0f172a","noteBkgColor":"#eaf0ff","noteBorderColor":"#1d4fd7","noteTextColor":"#0f172a"},"sequence":{"mirrorActors":false},"flowchart":{"curve":"linear","nodeSpacing":36,"rankSpacing":52,"padding":14}}}%%
-flowchart LR
+flowchart TB
     subgraph CSR["브라우저에서 그리기 (CSR, Vite 앱)"]
         direction LR
-        a1["빈 HTML + JS"] --> a2["JS 받기"] --> a3["데이터 받기"] --> a4["그리기<br/>이제 보여요"]
+        a1["빈 HTML + JS"] --> a2["JS 받기"] --> a3["데이터 받기"] --> a4["그리기<br/>이제야 보여요"]
     end
     subgraph SSR["서버에서 그리기 (SSR, Next.js 앱)"]
         direction LR
