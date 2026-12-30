@@ -46,7 +46,7 @@ for name, body in {
     "setup-uv": "name: setup-uv\nruns:\n  using: composite\n  steps:\n    - run: uv --version\n      shell: bash\n",
     "login-action": "name: login\ninputs: {registry: {}, username: {}, password: {}}\nruns:\n  using: composite\n  steps:\n    - run: echo \"Login Succeeded!\"\n      shell: bash\n",
     "build-push-action": """name: build
-inputs: {push: {}, tags: {}}
+inputs: {push: {}, tags: {}, context: {}}
 runs:
   using: composite
   steps:
@@ -84,7 +84,7 @@ def ci(name, event="pull_request", text=END):
             continue
         job, t = m[1], m[2]
         if r := re.match(r"⭐ Run (Main|Set up|Complete|Post) (.*)", t):
-            cur = {"job": job, "kind": r[1], "name": r[2], "log": [], "ok": None, "sec": 0}
+            cur = {"job": job, "kind": r[1], "name": r[2].replace(REG, "ghcr.io"), "log": [], "ok": None, "sec": 0}
             steps.append(cur)
         elif t.startswith("| ") and cur:
             cur["log"].append(lab.show(t[2:].replace("lab-token", "***").replace(REG, "ghcr.io")))
@@ -135,6 +135,7 @@ ci("no_services", text=ONLY.replace(SERVICES, ""))
 # why the health line is there: PostgreSQL is not ready the moment its container is up
 early = "docker run -d --name early-pg -e POSTGRES_PASSWORD=only-for-test -p 5433:5432 postgres:18 > /dev/null; sleep 0.5; docker exec early-pg psql -h localhost -U postgres -c 'SELECT 1'"
 lab.keep("early", early, lab.sh(early).replace("early-pg", "postgres"))
+lab.sc["early"][-1]["cmd"] += "; docker rm -f early-pg > /dev/null"   # so that nothing is left running at a student's
 subprocess.run("docker rm -fv early-pg", shell=True, capture_output=True)
 ci("no_sql", text=ONLY.replace(SQL, ""))
 ci("green", text=ONLY)

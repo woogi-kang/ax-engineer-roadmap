@@ -122,10 +122,10 @@ for k, (n, c_, who) in enumerate(BX):
     if k < 4:
         o.append(arrow(x + 304, 395, x + 350, 395, SUB, 1 + (k > 0) + (k > 2), 6, 18))
 o.append(f'<div{fade(2)} style="position:absolute;left:452px;top:520px;width:300px;text-align:center"></div>')
-o.append(note_box(452, 540, 640, "실패하면 " + b("여기서 멈춰요", RED) + ". 병합 단추가 안 눌려요.", RED, 2, 34))
+o.append(note_box(452, 540, 640, "실패하면 " + b("여기서 멈춰요", RED) + ". 병합 버튼이 안 눌려요.", RED, 2, 34))
 o.append(note_box(96, 720, 830, b("CI", SRV) + "는 코드를 합칠 때마다 저절로 확인하는 일이에요. 오늘의 1~4파트예요.", SRV, 3, 36))
 o.append(note_box(990, 720, 834, b("CD", PUR) + "는 통과한 코드를 켤 수 있는 데까지 저절로 가져가는 일이에요. 5~6파트예요.", PUR, 3, 36))
-d.save("map", o, "오늘 만들 흐름이에요. 사람은 PR을 올리고 병합 단추를 눌러요. 테스트와 이미지 만들기는 GitHub이 해요. CI는 Continuous Integration의 줄임말로, 여러 사람의 코드를 자주 합치면서 그때마다 저절로 확인한다는 뜻이에요. CD는 Continuous Delivery로, 통과한 코드를 언제든 내보낼 수 있게 준비해 둔다는 뜻이에요. GitHub에서 이 일을 해 주는 기능의 이름이 GitHub Actions예요. 공개 레포에서는 기본 컴퓨터를 무료로 써요.")
+d.save("map", o, "오늘 만들 흐름이에요. 사람은 PR을 올리고 병합 버튼을 눌러요. 테스트와 이미지 만들기는 GitHub이 해요. CI는 Continuous Integration의 줄임말로, 여러 사람의 코드를 자주 합치면서 그때마다 저절로 확인한다는 뜻이에요. CD는 Continuous Delivery로, 통과한 코드를 언제든 내보낼 수 있게 준비해 둔다는 뜻이에요. GitHub에서 이 일을 해 주는 기능의 이름이 GitHub Actions예요. 공개 레포에서는 기본 컴퓨터를 무료로 써요.")
 
 # ================================================================ part 2
 o = d.page("file", P2, "파일 하나를 넣으면 GitHub이 읽고 따라 해요")
@@ -145,12 +145,12 @@ c1 = C(96, 200, 1000, "\n".join(FIRST.split("\n")[-4:]), "test.yml의 steps 아�
 o.append(c1.html())
 o += [c1.box(1, 0, "actions/checkout@v7", CLI), c1.box(2, 1, "astral-sh/setup-uv@v10.4.0", OR), c1.box(3, 2, "--locked", SRV)]
 o.append(note_box(1160, 214, 664, "빈 컴퓨터에는 " + b("우리 코드도 없어요", CLI) + ". 맨 먼저 받아 와요.", CLI, 1, 33))
-o.append(note_box(1160, 350, 664, "@ 뒤는 " + b("버전", OR) + "이에요. 적어 두면 어느 날 갑자기 바뀌지 않아요.", OR, 2, 33))
+o.append(note_box(1160, 350, 664, "@ 뒤는 " + b("버전", OR) + "이에요. 적어 두면 어느 날 갑자기 크게 바뀌지 않아요.", OR, 2, 33))
 yy = c1.top + c1.h + 60
 o.append(note_box(96, yy, 830, m("uv.lock", SRV) + "에 적힌 버전 그대로 깔아요. 내 컴퓨터와 다르면 테스트의 뜻이 없어요.", SRV, 3, 35))
 o.append(note_box(990, yy, 834, "남이 만든 코드가 내 레포에서 돌아요. " + b("잘 알려진 것만", RED) + " 써요.", RED, 4, 35))
 o.append(caption(yy + 220, "마지막 두 줄은 내가 터미널에서 늘 치던 명령이에요", 5, size=40))
-d.save("steps", o, "steps에는 할 일을 차례로 적어요. uses는 다른 사람이 만들어 둔 묶음을 가져다 쓰는 것이고, 액션이라고 불러요. checkout은 이 레포의 코드를 받아 오고, setup-uv는 uv를 깔아 줘요. run은 터미널에 치는 명령 그대로예요. 골뱅이 뒤의 버전은 꼭 적어요. checkout은 v7처럼 큰 번호만 적어도 되고, setup-uv는 만든 쪽에서 끝 번호까지 적으라고 해요. --locked는 uv.lock과 pyproject.toml이 안 맞으면 고치지 않고 멈춰요.")
+d.save("steps", o, "steps에는 할 일을 차례로 적어요. uses는 다른 사람이 만들어 둔 묶음을 가져다 쓰는 것이고, 액션이라고 불러요. checkout은 이 레포의 코드를 받아 오고, setup-uv는 uv를 깔아 줘요. run은 터미널에 치는 명령 그대로예요. 골뱅이 뒤의 버전은 꼭 적어요. checkout은 v7처럼 큰 번호만 적어도 되는데, setup-uv는 v10처럼 큰 번호만 적은 이름이 없어서 끝 번호까지 적어요. --locked는 uv.lock과 pyproject.toml이 안 맞으면 고치지 않고 멈춰요.")
 
 o = d.page("first", P2, "첫 실행은 빨간 X예요")
 os_, yy = jobsteps("first", 130, 300, 560)
@@ -195,7 +195,7 @@ yy = c1.top + c1.h + 60
 o.append(note_box(96, yy, 830, "2초마다 " + m("pg_isready", SRV) + "로 물어보고, 괜찮다고 할 때까지 " + b("다음 단계로 안 가요", SRV) + ".", SRV, 2, 35))
 o.append(note_box(990, yy, 834, "이 줄이 없으면 " + b("될 때도 있고 안 될 때도", RED) + " 있어요. 가장 찾기 힘든 실패예요.", RED, 3, 35))
 o.append(caption(yy + 220, "가끔만 실패하는 테스트는 사람들이 X를 무시하게 만들어요", 4, size=40))
-d.save("ready", o, "PostgreSQL 컨테이너를 켜고 0.5초 뒤에 물어봤어요. 컨테이너는 떴지만 안의 프로그램이 아직 준비 중이라 거절당했어요. 처음 켤 때는 데이터 폴더를 만드느라 몇 초가 걸려요. 어떤 날은 앞 단계가 오래 걸려서 그사이 준비가 끝나고, 어떤 날은 안 끝나요. 코드는 그대로인데 어제는 초록, 오늘은 빨강이면 사람들은 다시 돌리기 단추만 눌러요. 그러다 진짜 실패도 지나쳐요. health로 시작하는 옵션은 docker run에 쓰는 것과 같아요. 19강의 /health와도 같은 생각이에요. 명령의 점 세 개 자리에는 이름과 비밀번호 옵션이 있어요.")
+d.save("ready", o, "PostgreSQL 컨테이너를 켜고 0.5초 뒤에 물어봤어요. 컨테이너는 떴지만 안의 프로그램이 아직 준비 중이라 거절당했어요. 처음 켤 때는 데이터 폴더를 만드느라 몇 초가 걸려요. 어떤 날은 앞 단계가 오래 걸려서 그사이 준비가 끝나고, 어떤 날은 안 끝나요. 코드는 그대로인데 어제는 초록, 오늘은 빨강이면 사람들은 다시 돌리기 버튼만 눌러요. 그러다 진짜 실패도 지나쳐요. health로 시작하는 옵션은 docker run에 쓰는 것과 같아요. 19강의 /health와도 같은 생각이에요. 명령의 점 세 개 자리에는 이름과 비밀번호 옵션이 있어요.")
 
 o = d.page("sql", P3, "표가 없으면 테스트가 한꺼번에 무너져요")
 ns = log("no_sql")
@@ -241,7 +241,7 @@ o += [dot(172, 442, False, 1, 24), say(240, 444, "Some checks were not successfu
 o.append(note_box(1150, 210, 674, "테스트를 돌리라고 말한 사람이 없는데도 " + b("병합하기 전에", RED) + " 알려 줘요.", RED, 1, 35))
 o.append(note_box(1150, 400, 674, b("Details", CLI) + "를 누르면 어느 테스트가 왜 실패했는지 나와요.", CLI, 2, 35))
 o.append(note_box(1150, 590, 674, "동료도 리뷰하는 사람도 " + b("같은 화면", SRV) + "을 봐요. “돌려 봤어요”라고 말할 필요가 없어요.", SRV, 3, 35))
-d.save("red", o, "처음의 그 PR을 다시 올렸다고 해 봐요. 이번에는 GitHub이 테스트를 돌리고 PR 화면 아래에 빨간 X를 띄워요. 이름의 앞은 워크플로 이름, 뒤는 job 이름이에요. 병합 단추가 흐린 까닭은 다음다음 장에서 봐요. 처음에는 X가 있어도 병합할 수 있어요." + DRAWN, part=("p4", "실패하면 병합하지 못하게"))
+d.save("red", o, "처음의 그 PR을 다시 올렸다고 해 봐요. 이번에는 GitHub이 테스트를 돌리고 PR 화면 아래에 빨간 X를 띄워요. 이름의 앞은 워크플로 이름, 뒤는 job 이름이에요. 병합 버튼이 흐린 까닭은 다음다음 장에서 봐요. 처음에는 X가 있어도 병합할 수 있어요." + DRAWN, part=("p4", "실패하면 병합하지 못하게"))
 
 o = d.page("read", P4, "기록에서는 FAILED 줄부터 찾아요")
 rl = log("red")
@@ -254,9 +254,9 @@ o.append(note_box(96, yy, 830, b("이름", OR) + "이 무엇이 깨졌는지 말
 o.append(note_box(990, yy, 834, "내 주문은 14번뿐인데 " + b("15번과 13번", RED) + "이 섞였어요. user_id 조건이 빠진 거예요.", RED, 2, 36))
 c1 = T(96, yy + 190, 1728, [("cmd", "uv run pytest -q test_order_pages.py")], 28, "고칠 때는 내 컴퓨터에서 그 파일만", fade(3))
 o.append(c1.html())
-d.save("read", o, "실패한 단계의 기록은 아주 길어요. 맨 아래의 요약에서 FAILED로 시작하는 줄을 먼저 봐요. 파일 이름, 테스트 이름, 무엇이 달랐는지가 한 줄에 있어요. 12강에서 테스트 이름을 문장처럼 지은 것이 여기서 도움이 돼요. 고칠 때는 GitHub에 올렸다 기다리기를 되풀이하지 말고, 내 컴퓨터에서 그 테스트만 돌리며 고쳐요. 초록이 되면 커밋해서 같은 브랜치에 올려요. PR이 저절로 다시 돌아가요. 터미널에서는 gh pr checks로 결과를, gh run view --log-failed로 실패한 기록만 볼 수도 있어요." + REALN)
+d.save("read", o, "실패한 단계의 기록은 아주 길어요. 맨 아래의 요약에서 FAILED로 시작하는 줄을 먼저 봐요. 파일 이름, 테스트 이름, 무엇이 달랐는지가 한 줄에 있어요. 테스트 이름을 문장처럼 지어 둔 것이 여기서 도움이 돼요. 고칠 때는 GitHub에 올렸다 기다리기를 되풀이하지 말고, 내 컴퓨터에서 그 테스트만 돌리며 고쳐요. 초록이 되면 커밋해서 같은 브랜치에 올려요. PR이 저절로 다시 돌아가요. 터미널에서는 gh pr checks로 결과를, gh run view --log-failed로 실패한 기록만 볼 수도 있어요." + REALN)
 
-o = d.page("block", P4, "X가 있으면 병합 단추가 안 눌리게 해요")
+o = d.page("block", P4, "X가 있으면 병합 버튼이 안 눌리게 해요")
 o.append(window(96, 196, 1040, 640, "Settings › Branches › main"))
 RW = [("Require a pull request before merging", "main에 바로 올리지 못하게", True, 1), ("Require status checks to pass before merging", "정한 확인이 초록이어야 병합", True, 1), ("test", "골라 둔 확인", None, 2), ("Do not allow bypassing the above settings", "관리자도 똑같이", True, 3)]
 yy = 286
@@ -272,10 +272,10 @@ o.append(note_box(1190, 210, 634, "터미널과 Git 13강의 " + b("main 보호"
 o.append(note_box(1190, 380, 634, "목록에는 " + b("지난 7일 안에 초록이었던", OR) + " 확인만 나와요. 그래서 먼저 한 번 통과시켜요.", OR, 2, 34))
 o.append(note_box(1190, 600, 634, "무료 계정에서는 " + b("공개 레포", RED) + "에서만 켤 수 있어요.", RED, 3, 34))
 o.append(caption(880, "규칙은 사람을 못 믿어서가 아니라, 급한 날의 나를 위해서예요", 4, size=40))
-d.save("block", o, "지금까지는 X가 있어도 병합 단추를 누를 수 있었어요. 레포의 Settings에서 main 브랜치 규칙을 열고, 상태 확인이 통과해야 병합한다는 칸을 켜요. 그리고 어떤 확인을 볼지 골라요. 우리 job 이름인 test예요. GitHub 문서에는 최근 7일 안에 성공한 적이 있는 확인이어야 한다고 적혀 있어요. 그래서 워크플로를 먼저 올려 초록을 한 번 본 다음에 켜요. 비공개 레포에서 이 규칙을 쓰려면 유료 요금제가 필요해요. 2026년 12월에 GitHub 문서에서 확인했어요. job 이름을 나중에 바꾸면 기다리는 이름이 안 와서 병합이 영영 막히니 여기서도 바꿔요." + DRAWN)
+d.save("block", o, "지금까지는 X가 있어도 병합 버튼을 누를 수 있었어요. 레포의 Settings에서 main 브랜치 규칙을 열고, 상태 확인이 통과해야 병합한다는 칸을 켜요. 그리고 어떤 확인을 볼지 골라요. 우리 job 이름인 test예요. GitHub 문서에는 최근 7일 안에 성공한 적이 있는 확인이어야 한다고 적혀 있어요. 그래서 워크플로를 먼저 올려 초록을 한 번 본 다음에 켜요. 비공개 레포에서 이 규칙을 쓰려면 유료 요금제가 필요해요. 2026년 12월에 GitHub 문서에서 확인했어요. job 이름을 나중에 바꾸면 기다리는 이름이 안 와서 병합이 영영 막히니 여기서도 바꿔요." + DRAWN)
 
 o = d.page("loop", P4, "고쳐서 다시 올리면 저절로 다시 돌아요")
-ST = [("PR 올리기", "커밋 a1f3", None, CLI), ("테스트", "2 failed", False, RED), ("고치기", "WHERE에 user_id 되살리기", None, CLI), ("같은 브랜치에 push", "커밋 7c20", None, CLI), ("테스트", "66 passed", True, SRV), ("병합", "단추가 켜져요", None, SRV)]
+ST = [("PR 올리기", "커밋 a1f3", None, CLI), ("테스트", "2 failed", False, RED), ("고치기", "WHERE에 user_id 되살리기", None, CLI), ("같은 브랜치에 push", "커밋 7c20", None, CLI), ("테스트", "66 passed", True, SRV), ("병합", "버튼이 켜져요", None, SRV)]
 for k, (n, s_, ok, c_) in enumerate(ST):
     x, y = 96 + (k % 3) * 596, 220 + (k // 3) * 270
     od = 1 + (k > 1) + (k > 3)
@@ -287,7 +287,7 @@ for k, (n, s_, ok, c_) in enumerate(ST):
         o.append(arrow(x + 540, y + 95, x + 592, y + 95, SUB, od, 6, 18))
 o.append(note_box(96, 790, 830, "PR을 닫고 새로 열지 않아요. " + b("같은 브랜치", CLI) + "에 올리면 마지막 커밋으로 다시 확인해요.", CLI, 3, 36))
 o.append(note_box(990, 790, 834, "에이전트가 쓴 코드도 " + b("똑같이", SRV) + " 이 문을 지나요. 누가 썼는지는 상관없어요.", SRV, 3, 36))
-d.save("loop", o, "실패하면 고쳐서 같은 브랜치에 커밋을 더 올려요. pull_request라고 적었기 때문에 커밋이 올라올 때마다 다시 돌아요. 전부 초록이면 병합 단추가 켜져요. 이 흐름은 코딩 에이전트에게 일을 시킬 때 더 큰 힘이 돼요. 에이전트도 다 했다고 말하고 틀릴 때가 있어요. PR을 올리게 하고 초록이 될 때까지 고치라고 시키면, 사람은 초록이 된 코드만 읽으면 돼요. 커밋 번호는 설명을 위해 지은 거예요.")
+d.save("loop", o, "실패하면 고쳐서 같은 브랜치에 커밋을 더 올려요. pull_request라고 적었기 때문에 커밋이 올라올 때마다 다시 돌아요. 전부 초록이면 병합 버튼이 켜져요. 이 흐름은 코딩 에이전트에게 일을 시킬 때 더 큰 힘이 돼요. 에이전트도 다 했다고 말하고 틀릴 때가 있어요. PR을 올리게 하고 초록이 될 때까지 고치라고 시키면, 사람은 초록이 된 코드만 읽으면 돼요. 커밋 번호는 설명을 위해 지은 거예요.")
 
 # ================================================================ part 5
 o = d.page("job", P5, "병합된 코드로 이미지 만들 일을 하나 더 적어요")
@@ -304,7 +304,7 @@ d.save("job", o, "jobs 아래에 image라는 일을 하나 더 적어요. 원래
 o = d.page("dockerfile", P5, "이미지는 앱과 파이썬을 한 덩어리로 묶은 거예요")
 c1 = C(96, 196, 1130, CODE["s217/Dockerfile"].strip(), "Dockerfile", 30, lh=1.75, lang="docker")
 o.append(c1.html())
-o += [c1.box(1, 0, "astral/uv:python3.15-trixie-slim", CLI), c1.box(2, 3, "uv sync --locked --no-dev", SRV), c1.box(3, 5, '"main.py"', PUR)]
+o += [c1.box(1, 0, "astral/uv:python3.15-trixie-slim", CLI), c1.box(2, 3, "uv sync --locked --no-dev", SRV), c1.box(3, 5, '["uv", "run", "--no-dev", "fastapi", "run", "main.py"]', PUR)]
 o.append(note_box(1280, 210, 544, "uv와 파이썬이 든 이미지에서 " + b("시작", CLI) + "해요.", CLI, 1, 33))
 o.append(note_box(1280, 350, 544, "패키지를 깔아요. pytest는 " + b("빼요", SRV) + ".", SRV, 2, 33))
 o.append(note_box(1280, 490, 544, "켤 때 할 명령이에요.", PUR, 3, 33))
@@ -327,7 +327,7 @@ for k, (n, s_) in enumerate((("1판", S7), ("2판", FACTS["sha"][1][:7]))):
 o.append(arrow(1160, 480, 1040, 520, SRV, 3, 6, 20)); o.append(say(1180, 458, "latest", SRV, 32, order=3, mono=True))
 o.append(note_box(1240, 560, 584, "새 이미지가 이상하면 " + b("앞의 번호", PUR) + "로 켜면 돼요. 6파트에서 해 봐요.", PUR, 4, 34))
 o.append(note_box(96, 780, 1728, "latest만 있으면 “어제 것”을 가리킬 방법이 없어요. 번호가 커밋이니 " + b("어떤 코드인지", CLI) + "도 git log로 바로 알아요.", CLI, 4, 37))
-d.save("tags", o, "같은 이미지에 이름표 두 개를 붙여요. latest는 늘 가장 새 이미지를 가리켜요. 또 하나는 커밋 번호예요. github.sha가 채워 주는 마흔 글자이고, 여기서는 앞의 일곱 글자만 적었어요. 깃의 브랜치 이름과 커밋 번호의 관계와 같아요. 브랜치는 움직이고 번호는 안 움직여요. 창고에는 옛 이미지도 그대로 남아 있어서 언제든 다시 받을 수 있어요. 레포 이름이 ghcr.io 뒤에 그대로 들어가는데, 이미지 이름에는 대문자를 못 써요. 내 GitHub 아이디에 대문자가 있으면 소문자로 직접 적어요.")
+d.save("tags", o, "같은 이미지에 이름표 두 개를 붙여요. latest는 늘 가장 새 이미지를 가리켜요. 또 하나는 커밋 번호예요. github.sha가 채워 주는 마흔 글자이고, 여기서는 앞의 일곱 글자만 적었어요. Git의 브랜치 이름과 커밋 번호의 관계와 같아요. 브랜치는 움직이고 번호는 안 움직여요. 창고에는 옛 이미지도 그대로 남아 있어서 언제든 다시 받을 수 있어요. 레포 이름이 ghcr.io 뒤에 그대로 들어가는데, 이미지 이름에는 대문자를 못 써요. 내 GitHub 아이디에 대문자가 있으면 소문자로 직접 적어요.")
 
 o = d.page("perm", P5, "열쇠는 그 일에 필요한 만큼만 줘요")
 c1 = C(96, 196, 830, "permissions:\n  contents: read", "맨 위: 모든 일에", 32, lh=1.8, lang="yml"); c2 = C(990, 196, 834, "    permissions:\n      contents: read\n      packages: write", "image에만", 32, lh=1.8, lang="yml", attrs=fade(1))
@@ -346,7 +346,7 @@ o.append(note_box(1150, 210, 674, "레포가 공개여도 이미지는 " + b("�
 o.append(note_box(1150, 400, 674, "공개로 바꾸면 " + b("로그인 없이", SRV) + " 받아요. 안에 든 것은 어차피 공개 레포의 코드예요.", SRV, 2, 34))
 o.append(note_box(1150, 610, 674, "공개로 바꾼 이미지는 " + b("다시 비공개로 못 바꿔요", RED) + ". 비밀 값이 없는지 먼저 봐요.", RED, 3, 34))
 o.append(caption(830, "회사 이미지라면 비공개로 두고, 받는 쪽에서 로그인해요", 4, size=40))
-d.save("public", o, "첫 이미지가 올라가면 프로필의 Packages에 나타나요. GitHub 문서에는 처음 올린 패키지는 비공개라고 적혀 있어요. Package settings의 맨 아래에서 공개로 바꿔요. 이름을 한 번 더 적으라고 물어봐요. 한번 공개하면 비공개로 되돌릴 수 없다고 문서에 나와 있으니, 이미지에 .env가 안 들어갔는지 먼저 확인해요. 비공개로 두고 싶다면 받는 컴퓨터에서 docker login ghcr.io를 해요. 이때 비밀번호 자리에는 read:packages 권한만 있는 토큰을 넣어요." + DRAWN)
+d.save("public", o, "첫 이미지가 올라가면 프로필의 Packages에 나타나요. GitHub 문서에는 처음 올린 패키지는 비공개라고 적혀 있어요. Package settings의 맨 아래에서 공개로 바꿔요. 이름을 한 번 더 적으라고 물어봐요. 한번 공개하면 비공개로 되돌릴 수 없다고 문서에 나와 있으니, 이미지에 .env가 안 들어갔는지 먼저 확인해요. 비공개로 두고 싶다면 받는 컴퓨터에서 docker login ghcr.io를 해요. 이때 비밀번호 자리에는 read:packages 권한만 있는 토큰(classic)을 넣어요." + DRAWN)
 
 # ================================================================ part 6
 o = d.page("compose", P6, "받아서 켜는 방법도 파일로 적어요")
@@ -366,9 +366,9 @@ t1 = T(96, 196, 1728, [("cmd", "docker compose pull"), ("dim", "… (받는 과�
 o.append(t1.html())
 o.append(t1.box(2, [i for i, r in enumerate(t1.rows) if "2판" in r[1]][0], "카페 메뉴판 2판이에요", PUR))
 yy = t1.top + t1.h + 50
-o.append(note_box(96, yy, 830, "git pull도 uv sync도 안 했어요. " + b("테스트를 지난 그 이미지", SRV) + "를 그대로 켰어요.", SRV, 1, 36))
+o.append(note_box(96, yy, 830, "git pull도 uv sync도 안 했어요. " + b("테스트를 지난 코드", SRV) + "로 만든 이미지를 켰어요.", SRV, 1, 36))
 o.append(note_box(990, yy, 834, "실제 서버에서도 " + b("똑같은 두 줄", PUR) + "이에요. 서버를 빌리는 법은 AWS와 GCP 과목에 있어요.", PUR, 2, 36))
-d.save("up", o, "pull은 창고에서 새 이미지를 받고, up은 바뀐 것이 있으면 컨테이너를 새로 만들어요. -d는 뒤에서 켜 두라는 뜻이에요. 19강의 /health로 데이터베이스까지 닿는지 확인해요. 첫 화면 글자를 2판으로 바꾼 커밋이 병합된 뒤라 새 글자가 나와요. 여기서는 내 컴퓨터가 서버 노릇을 했어요. 서버가 이 두 줄을 스스로 치게 만들면 완전히 자동이 돼요. 그 일은 서비스마다 방법이 달라서 클라우드 과목에 있어요. 결과는 창고를 내 컴퓨터에 하나 만들어 실행한 것이고, 주소만 ghcr.io로 바꿔 적었어요.")
+d.save("up", o, "pull은 창고에서 새 이미지를 받고, up은 바뀐 것이 있으면 컨테이너를 새로 만들어요. -d는 뒤에서 켜 두라는 뜻이에요. 19강의 /health로 데이터베이스까지 닿는지 확인해요. 첫 화면 글자를 2판으로 바꾼 커밋이 병합된 뒤라 새 글자가 나와요. 여기서는 내 컴퓨터가 서버 노릇을 했어요. 서버가 이 두 줄을 스스로 치게 만들면 완전히 자동이 돼요. 그 일은 서비스마다 방법이 달라서 AWS와 GCP 과목에 있어요. 켠 다음 서버가 답하기까지 5초쯤 걸려서, 잠깐 기다렸다가 curl을 쳤어요. 결과는 창고를 내 컴퓨터에 하나 만들어 실행한 것이고, 주소만 ghcr.io로 바꿔 적었어요.")
 
 o = d.page("back", P6, "이상하면 앞의 번호로 다시 켜요")
 t1 = T(96, 196, 1728, [("cmd", f"TAG={SHA} docker compose up -d"), ("dim", "… (줄였어요)"), ("cmd", "curl localhost:8000/"), ("ok", out("back", 1))], 28, "바로 앞 이미지로", lh=1.8)
@@ -383,7 +383,7 @@ for k, (n, c_) in enumerate((("되돌리기", PUR), ("까닭 찾기", OR), ("고
     if k < 3:
         o.append(arrow(96 + k * 446 + 384, yy + 55, 96 + k * 446 + 442, yy + 55, SUB, 3, 6, 18))
 o.append(caption(yy + 170, "먼저 되돌려 손님을 쉬게 하고, 까닭은 그다음에 찾아요", 4, size=40))
-d.save("back", o, "새 판이 이상할 때 가장 빠른 방법은 앞의 이미지를 켜는 거예요. TAG에 커밋 번호를 적으면 compose.yml이 그 이미지를 써요. 명령 앞에 이름=값을 적으면 그 명령에만 쓰는 환경 변수가 돼요. 1판의 글자가 다시 나왔어요. 이런 일을 롤백이라고 불러요. 되돌린 다음에 코드를 고쳐 PR을 올리고, 새 이미지가 나오면 그걸로 켜요. main을 그대로 두면 다음 병합 때 문제가 다시 나가니 고치거나 git revert로 되돌리는 PR도 올려요. 결과는 로컬에서 실행한 거예요.")
+d.save("back", o, "새 판이 이상할 때 가장 빠른 방법은 앞의 이미지를 켜는 거예요. TAG에 커밋 번호를 적으면 compose.yml이 그 이미지를 써요. 명령 앞에 이름=값을 적으면 그 명령에만 쓰는 환경 변수가 돼요. 5초쯤 기다렸다가 물어보니 1판의 글자가 다시 나왔어요. 이런 일을 롤백이라고 불러요. 되돌린 다음에 코드를 고쳐 PR을 올리고, 새 이미지가 나오면 그걸로 켜요. main을 그대로 두면 다음 병합 때 문제가 다시 나가니 고치거나 git revert로 되돌리는 PR도 올려요. 결과는 로컬에서 실행한 거예요.")
 
 o = d.page("tables", P6, "코드는 되돌려도 표는 안 돌아가요")
 o.append(table(96, 196, 1728, [("새 판에서 표를 이렇게 바꾸면", 700), ("앞의 이미지로 되돌렸을 때", 1028)],
@@ -412,7 +412,7 @@ d.recap([("PR마다 저절로 확인할 때", "on: pull_request", ".github/workf
          ("통과한 것만 다음으로 보낼 때", "needs", "needs: test, if: push", SRV),
          ("앞의 판으로 되돌릴 때", "커밋 번호 이름표", "TAG=커밋_번호 docker compose up -d", PUR)],
         "24강에서는 사진 기능을 다른 서버로 떼어 봐요. 좋아지는 것과 나빠지는 것을 하나씩 재요.",
-        "언제 무엇을 쓰는지 한 표에 모았어요. 해 보기는 ruff를 끼워 넣는 거예요. uv add --dev ruff를 하고, pytest 앞에 uv run ruff check . 한 줄을 더해요. 일부러 안 쓰는 import를 하나 넣고 PR을 올려서 빨간 X가 뜨는지 봐요. 그다음 지우고 다시 올려요. 끝낸 코드는 커밋해요.")
+        "언제 무엇을 쓰는지 한 표에 모았어요. 해 보기는 ruff를 끼워 넣는 거예요. uv add --dev ruff를 하고, uv run ruff check --select F --fix .으로 지금 있는 것부터 고쳐요. 그다음 pytest 앞에 uv run ruff check --select F . 한 줄을 더해요. 일부러 안 쓰는 import를 하나 넣고 PR을 올려서 빨간 X가 뜨는지 봐요. 그다음 지우고 다시 올려요. 끝낸 코드는 커밋해요.")
 d.cheatsheet("테스트부터 배포까지", ("워크플로 파일", CLI, [("on: pull_request", "PR에 커밋이 올 때마다"), ("push: branches: [main]", "main에 병합될 때"), ("uses: 이름@버전", "남이 만든 묶음 쓰기"), ("run: 명령", "터미널 명령 치기"), ('>> "$GITHUB_ENV"', "다음 단계에 값 넘기기"), ("needs: test", "test가 초록일 때만")]),
              ("터미널", PUR, [("gh pr checks", "PR의 확인 결과 보기"), ("gh run view --log-failed", "실패한 기록만 보기"), ("docker compose pull", "새 이미지 받기"), ("docker compose up -d", "뒤에서 켜기"), ("TAG=번호 docker compose up -d", "그 번호로 켜기"), ("docker compose down", "모두 끄기")]),
              "오늘 쓴 것만 모았어요. 왼쪽은 워크플로 파일에 적는 말이고 오른쪽은 터미널에서 치는 명령이에요. gh로 시작하는 명령은 레포 폴더에서 쳐요. compose 명령은 compose.yml이 있는 폴더에서 쳐요.", kw=(430, 440))

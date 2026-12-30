@@ -16,7 +16,7 @@ jobs:
           POSTGRES_DB: shop_test
           POSTGRES_PASSWORD: only-for-test
         ports: ["5432:5432"]
-        options: --health-cmd "pg_isready -U postgres" --health-interval 2s --health-retries 15
+        options: --health-cmd "pg_isready -h localhost -U postgres" --health-interval 2s --health-retries 15
       redis:
         image: redis:8
         ports: ["6379:6379"]
@@ -51,6 +51,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       - uses: docker/build-push-action@v7
         with:
+          context: .
           push: true
           tags: |
             ghcr.io/${{ github.repository }}:latest

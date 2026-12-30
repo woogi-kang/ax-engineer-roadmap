@@ -23,7 +23,6 @@
 - FastAPI 22강 끝의 `~/cafe-api`에서 이어 해요. `uv run pytest`가 `66 passed`인 상태면 돼요.
 - GitHub 계정과 `gh` 로그인이 필요해요. 터미널과 Git 12강에서 했어요.
 - 레포는 **공개**로 만들어요. 병합 막기는 무료 계정이면 공개 레포에서만 켤 수 있고, 공개 레포는 GitHub의 기본 컴퓨터를 무료로 써요.
-- 공개하기 전에 `git status`와 `git ls-files | grep env`로 `.env`가 안 올라가는지 봐요. `.env.example`만 나와야 해요.
 - `my-pg`와 `my-redis` 컨테이너가 켜져 있어야 해요. Windows는 Git Bash에서 치고 `export MSYS_NO_PATHCONV=1`을 먼저 쳐요.
 
 ## 구성
@@ -47,7 +46,7 @@ GitHub Actions는 PR마다 새 리눅스 컴퓨터를 켜서 파일에 적힌 �
 
 ### 규칙을 켜야 막혀요 (16~19쪽)
 
-X가 떠도 병합 단추는 눌려요. Settings › Branches의 main 규칙에서 `Require status checks to pass before merging`을 켜고 `test`를 골라요. 최근 7일 안에 통과한 적이 있는 이름만 고를 수 있으니 한 번 통과시킨 다음 켜요.
+X가 떠도 병합 버튼은 눌려요. Settings › Branches의 main 규칙에서 `Require status checks to pass before merging`을 켜고 `test`를 골라요. 최근 7일 안에 통과한 적이 있는 이름만 고를 수 있으니 한 번 통과시킨 다음 켜요.
 
 ### 이미지에는 이름표가 두 개예요 (20~24쪽)
 
@@ -74,13 +73,22 @@ curl -O "https://axroadmap.com/decks/217-fastapi-ci/{Dockerfile,dockerignore.txt
 mv dockerignore.txt .dockerignore
 ```
 
-아직 GitHub에 레포가 없다면 만들어요. 이미 있다면 건너뛰어요.
+지금까지 한 것을 커밋하고, 공개해도 되는지 봐요.
 
 ```bash
-git add -A
+git add .
 git commit -m "feat: 여러 장 올리기"
+git ls-files | grep env
+git log --oneline -- .env
+```
+
+앞의 명령에는 `.env.example`만, 뒤의 명령에는 아무것도 안 나와야 해요. 뒤에 무엇이 나오면 `.env`가 옛 커밋에 남아 있는 거예요. 지금 지워도 기록에서 읽을 수 있으니 이 폴더를 공개하지 않아요. 코드만 새 폴더에 복사해서 `git init`부터 다시 하고, `.env`에 있던 비밀 값은 새로 만들어요.
+
+아직 GitHub에 레포가 없다면 만들어요. 이미 있다면 마지막 줄만 쳐요.
+
+```bash
 gh repo create cafe-api --public --source=. --remote=origin
-git push -u origin main
+git push origin main
 ```
 
 ### 2. 첫 워크플로 올리기
@@ -112,14 +120,14 @@ jobs:
 ```
 
 ```bash
-git add -A
+git add .
 git commit -m "ci: PR마다 테스트 돌리기"
-git push -u origin ci
+git push origin ci
 gh pr create --fill
 gh pr checks --watch
 ```
 
-확인이 없다고 나오면 몇 초 뒤에 다시 쳐요. `test`가 실패해요. `gh run view --log-failed`로 기록을 보면 `dsn`과 `secret_key`가 없다고 나와요.
+확인이 없다고 나오면 몇 초 뒤에 다시 쳐요. `test`가 실패해요. `gh run view --log-failed`를 치고 목록에서 방금 실패한 것을 고르면 기록에 `dsn`과 `secret_key`가 없다고 나와요.
 
 ### 3. 빠진 것 채우기
 
@@ -133,7 +141,7 @@ gh pr checks --watch
           POSTGRES_DB: shop_test
           POSTGRES_PASSWORD: only-for-test
         ports: ["5432:5432"]
-        options: --health-cmd "pg_isready -U postgres" --health-interval 2s --health-retries 15
+        options: --health-cmd "pg_isready -h localhost -U postgres" --health-interval 2s --health-retries 15
       redis:
         image: redis:8
         ports: ["6379:6379"]
@@ -157,23 +165,34 @@ gh pr checks --watch
 
 ```bash
 curl -o check.yml https://axroadmap.com/decks/217-fastapi-ci/test.yml
-diff .github/workflows/test.yml check.yml
+diff --strip-trailing-cr .github/workflows/test.yml check.yml
 rm check.yml
 ```
 
 지금은 맨 아래의 `image` 부분만 다르면 돼요. 커밋해서 같은 브랜치에 올리면 다시 돌아요. 초록이 되면 병합해요.
 
 ```bash
-git add -A
+git add .
 git commit -m "ci: PostgreSQL과 Redis 켜기"
-git push
+git push origin ci
+gh pr checks --watch
+gh pr merge --squash --delete-branch
+```
+
+앞으로 PR을 올릴 때는 이 여섯 줄을 그대로 써요. 브랜치 이름과 글만 바꿔요.
+
+```bash
+git add .
+git commit -m "무엇을 했는지"
+git push origin 브랜치_이름
+gh pr create --fill
 gh pr checks --watch
 gh pr merge --squash --delete-branch
 ```
 
 ### 4. 실패하면 막기
 
-레포의 Settings › Branches에서 main 규칙을 만들거나 열어요. 터미널과 Git 13강의 규칙에 한 칸을 더 켜는 거예요.
+레포의 Settings › Branches에서 main 규칙을 열어요. 없으면 Add classic branch protection rule을 누르고 Branch name pattern에 `main`을 적어요. 터미널과 Git 13강의 규칙에 한 칸을 더 켜는 거예요. 다 켰으면 맨 아래에서 저장해요.
 
 | 설정 | 어떻게 |
 | --- | --- |
@@ -188,7 +207,7 @@ gh pr merge --squash --delete-branch
     return conn.execute(sql, (before, limit)).fetchall()
 ```
 
-커밋해서 PR을 올리면 X가 뜨고 병합 단추가 막혀요. Details에서 `FAILED`로 시작하는 줄을 찾아요. 다 봤으면 PR을 닫고 돌아와요.
+3번의 여섯 줄 가운데 다섯째 줄까지 쳐요. X가 뜨고 병합 버튼이 막혀요. Details에서 `FAILED`로 시작하는 줄을 찾아요. 다 봤으면 PR을 닫고 돌아와요.
 
 ```bash
 git switch main
@@ -216,15 +235,16 @@ gh pr close tidy --delete-branch
           password: ${{ secrets.GITHUB_TOKEN }}
       - uses: docker/build-push-action@v7
         with:
+          context: .
           push: true
           tags: |
             ghcr.io/${{ github.repository }}:latest
             ghcr.io/${{ github.repository }}:${{ github.sha }}
 ```
 
-내 아이디에 대문자가 있으면 `${{ github.repository }}` 자리에 소문자로 `아이디/cafe-api`를 적어요. 커밋하고 PR을 올려 병합해요. 병합된 다음에 `image`가 돌아요. Actions 탭에서 봐요.
+내 아이디에 대문자가 있으면 `${{ github.repository }}` 자리에 소문자로 `아이디/cafe-api`를 적어요. 3번의 여섯 줄로 올리고 병합해요. 병합된 다음에 `image`가 돌아요. Actions 탭에서 봐요.
 
-프로필 › Packages › `cafe-api` › Package settings에서 Change visibility를 눌러 공개로 바꿔요. **한번 공개하면 비공개로 되돌릴 수 없어요.** 비공개로 두고 싶으면 `docker login ghcr.io`를 하고 `read:packages` 권한만 있는 토큰을 넣어요.
+프로필 › Packages › `cafe-api` › Package settings에서 Change visibility를 눌러 공개로 바꿔요. **한번 공개하면 비공개로 되돌릴 수 없어요.** 비공개로 두고 싶으면 `docker login ghcr.io`를 하고 `read:packages` 권한만 있는 토큰(classic)을 넣어요.
 
 ### 6. 받아서 켜기
 
@@ -233,20 +253,33 @@ gh pr close tidy --delete-branch
 ```bash
 docker compose pull
 docker compose up -d
+```
+
+서버가 켜지는 데 5초쯤 걸려요. `Connection reset`이나 `Empty reply`가 나오면 잠깐 기다렸다 다시 쳐요. 30초가 지나도 같으면 `docker compose logs app`을 봐요.
+
+```bash
 curl localhost:8000/health
 curl localhost:8000/
 ```
 
-`{"status":"ok"}`가 나오면 컨테이너가 `my-pg`에 닿은 거예요. 안 나오면 `docker compose logs app`을 봐요.
+`{"status":"ok"}`가 나오면 컨테이너가 `my-pg`에 닿은 거예요.
 
 ### 7. 새 판을 켜고 되돌리기
 
-`main.py`의 `우리 카페 API예요`를 다른 글로 바꿔 PR을 올리고 병합해요. `image`가 끝나면 5번에서 만든 앞의 이미지로 되돌려 봐요. 번호는 `git log --format=%H`에서 앞의 병합 커밋을 골라요.
+`main.py`의 `우리 카페 API예요`를 다른 글로 바꾸고, `git switch -c second`로 만든 브랜치에서 3번의 여섯 줄을 쳐요. `image`가 끝나면 5번에서 만든 앞의 이미지로 되돌려 봐요. `up`을 친 다음에는 5초쯤 기다렸다 `curl`을 쳐요.
+
+먼저 새 판을 켜고, 번호 목록에서 둘째 줄이 앞의 병합 커밋이에요.
 
 ```bash
 docker compose pull
 docker compose up -d
 curl localhost:8000/
+git switch main
+git pull origin main
+git log --format=%H
+```
+
+```bash
 TAG=앞의_커밋_번호 docker compose up -d
 curl localhost:8000/
 docker compose down
@@ -254,7 +287,7 @@ docker compose down
 
 ### 변형: 글 모양 검사 끼워 넣기
 
-`uv add --dev ruff`를 하고 `pytest` 앞에 `- run: uv run ruff check .` 한 줄을 더해요. 안 쓰는 `import`를 일부러 하나 넣고 PR을 올려 X가 뜨는지 봐요. 지우고 다시 올리면 초록이에요.
+`uv add --dev ruff`를 하고 `uv run ruff check --select F --fix .`을 쳐요. 안 쓰는 `import`처럼 틀림없는 것만 찾아 지워 줘요. 그다음 `pytest` 앞에 `- run: uv run ruff check --select F .` 한 줄을 더해요. 안 쓰는 `import`를 일부러 하나 넣고 PR을 올려 X가 뜨는지 봐요. 지우고 다시 올리면 초록이에요.
 
 ## 명령어 요약
 
@@ -278,6 +311,7 @@ docker compose down
 | `repository name must be lowercase` | 아이디나 레포 이름에 대문자가 있어요 | `tags`에 소문자로 직접 적기 |
 | `docker compose pull`이 `denied` | 이미지가 비공개예요 | 공개로 바꾸거나 `docker login ghcr.io` |
 | 규칙에서 `test`를 못 찾아요 | 최근 7일 안에 통과한 적이 없어요 | 먼저 한 번 통과시키기 |
+| `invalid reference format` | `compose.yml`의 `내아이디`를 안 바꿨어요 | 소문자 아이디로 바꾸기 |
 | `port is already allocated` | 8000번을 다른 서버가 써요 | 켜 둔 `fastapi run` 끄기 |
 
 <details>
