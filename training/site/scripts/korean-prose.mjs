@@ -2,13 +2,16 @@
 // node scripts/korean-prose.mjs ../88-react-state-effect/README.md ../88-react-state-effect/quiz.json > /tmp/prose.md
 import fs from "node:fs";
 
+/** 태그와 주석을 빼요 */
+const untag = (s) => s.split("<").map((x, i) => (i === 0 ? x : /^[a-z/!]/i.test(x) ? x.slice(x.indexOf(">") + 1) : "<" + x)).join("");
 const plain = (s) =>
+  untag(
   s
-    .replace(/<!--[\s\S]*?-->/g, "")
     .replace(/^(`{3,}|~{3,})[\s\S]*?^\1`*$/gm, "") // 코드 칸과 도해
     .replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
-    .replace(/<[^>\n]+>/g, "")
-    .replace(/`[^`\n]+`/g, "코드")
+    .replace(/`[^`\n]+`/g, "코드"),
+  )
+    .replace(/&#?\w+;/g, "")
     .replace(/https?:\/\/\S+/g, "")
     .replace(/^\s*\|?[\s:|-]+\|?\s*$/gm, "") // 표의 구분 줄
     .replace(/\s*\|\s*/g, "\n");

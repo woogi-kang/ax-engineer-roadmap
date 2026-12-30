@@ -6,7 +6,7 @@ const width = (line) => [...line].reduce((w, c) => w + (/[ㄱ-힣①-⑳]/.test(
 const label = (text) => Math.max(...text.replace(/#quot;/g, '"').replace(/#[lg]t;/g, "<").split(/<br\s*\/?>/).map(width));
 
 const NODE = /([A-Za-z]\w*)(?:(\[\(|\(\(|\(\[|\[|\{|\()(?:"([^"]*)"|([^"\])}]*))(?:\)\]|\)\)|\]\)|\]|\}|\)))?(?::::\w+)?/y;
-const EDGE = /\s*(?:<?(?:-->|---|-\.->|-\.-|==>|~~~)(?:\|"?([^"|]*)"?\|)?|--\s*"([^"]*)"\s*-->)\s*/y;
+const EDGE = /\s*(?:<?(?:-{2}[>-]|-\.->|-\.-|==>|~~~)(?:\|"?([^"|]*)"?\|)?|--\s*"([^"]*)"\s*-{2}[>])\s*/y;
 
 function graph(lines) {
   const size = {}, edges = [];
@@ -63,7 +63,7 @@ export function flowWidth(source) {
 /** 글자로 그린 흐름도인지: 화살표가 둘 이상이거나, 화살표와 갈래가 같이 있거나, 상자나 줄표로 이었어요. 폴더 구조(├──)만 있으면 걸리지 않아요. */
 export function isTextFlow(text) {
   if (/^\s*\$ /.test(text)) return false; // 터미널 기록
-  const arrows = text.match(/[─-]+[▶>]|[◀<][─-]{2,}|[→⇒▼▲◀▶]/g) ?? [];
+  const arrows = text.match(/[─-]+▶|-+[>]|─+[>]|[◀<][─-]{2,}|[→⇒▼▲◀▶]/g) ?? [];
   const boxes = text.match(/[┌┐┘][─━]|[─━][┐┘]/g) ?? [];
   const lines = text.replace(/[├└]──/g, "").match(/──+/g) ?? [];
   return arrows.length > 1 || boxes.length > 1 || lines.length > 1 || (arrows.length > 0 && /[└├]─/.test(text));
