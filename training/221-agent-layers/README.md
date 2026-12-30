@@ -3,6 +3,11 @@
 > 코딩 에이전트에게 “모카는 3잔까지”를 세 번 부탁했더니, 맞게 고쳤는데도 규칙이 든 파일이 부탁마다 달랐어요. 1강처럼 나눈 코드에서는 세 번 모두 같은 파일이었어요. 규칙 하나를 고칠 때 모델이 읽을 양을 세고, 로컬 모델에게 직접 시켜 채점하고, 잘못 나누면 더 자주 틀리는지도 봐요. 규칙의 자리를 `AGENTS.md`에 적고, 1강의 방향 시험을 훅에 걸고, 남은 것은 사람이 검토해요.
 
 <!-- curriculum:top -->
+
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/221-agent-layers/agent-layers-slides.html) · [PDF 받기](https://axroadmap.com/decks/221-agent-layers/agent-layers-slides.pdf) | [풀스택 코드 구조 2강 · 화면, 규칙, 저장 나누기](../220-next-layers) | [풀스택 코드 구조 4강 · 공식 스킬로 함께 만들기](../226-official-skills) |
+
 <!-- /curriculum:top -->
 
 ## 학습 목표
@@ -320,4 +325,7 @@ node ../tools/build_player.js slides agent-layers-slides.html
 ---
 
 <!-- curriculum:nav -->
+
+[← 이전: 풀스택 코드 구조 2강 · 화면, 규칙, 저장 나누기](../220-next-layers) · [커리큘럼](../README.md) · [다음: 풀스택 코드 구조 4강 · 공식 스킬로 함께 만들기 →](../226-official-skills)
+
 <!-- /curriculum:nav -->

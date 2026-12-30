@@ -3,6 +3,11 @@
 > 전화로 받은 주문을 터미널에서 넣으려고 `create_order`를 불렀더니 품절 안내 대신 `HTTPException` 오류 화면이 나와요. FastAPI 19강에서 끝낸 카페 API를 받아서 주문 규칙, SQL, 일의 순서를 파일로 나누고, 전화 주문도 웹 주문도 같은 규칙을 지나가게 해요. 기능은 그대로라 테스트 48개가 옮길 때마다 통과해요. 나눠서 얻는 것과 내는 값을 재고, 나누지 않을 코드도 골라요.
 
 <!-- curriculum:top -->
+
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/219-fastapi-layers/fastapi-layers-slides.html) · [PDF 받기](https://axroadmap.com/decks/219-fastapi-layers/fastapi-layers-slides.pdf) | [AWS와 GCP 12강 · 어느 클라우드를 고를까요](../203-cloud-choose) | [풀스택 코드 구조 2강 · 화면, 규칙, 저장 나누기](../220-next-layers) |
+
 <!-- /curriculum:top -->
 
 ## 학습 목표
@@ -392,4 +397,7 @@ node ../tools/build_player.js slides fastapi-layers-slides.html
 ---
 
 <!-- curriculum:nav -->
+
+[← 이전: AWS와 GCP 12강 · 어느 클라우드를 고를까요](../203-cloud-choose) · [커리큘럼](../README.md) · [다음: 풀스택 코드 구조 2강 · 화면, 규칙, 저장 나누기 →](../220-next-layers)
+
 <!-- /curriculum:nav -->

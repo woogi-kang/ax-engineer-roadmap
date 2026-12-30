@@ -3,6 +3,11 @@
 > 한 번에 10잔까지라고 장바구니 쪽에 적었는데, 주문 API로는 99잔이 들어와요. Next.js 카페 앱의 주문 규칙을 `rules/order.ts` 한 파일로 모으고, 화면과 저장이 그 파일을 부르게 바꿔요. 규칙은 앱을 켜지 않고 0.2초에 시험하고, 메뉴의 저장은 JSON 파일에서 1강의 FastAPI로 바꿔요. 화면 파일은 그대로예요.
 
 <!-- curriculum:top -->
+
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/220-next-layers/next-layers-slides.html) · [PDF 받기](https://axroadmap.com/decks/220-next-layers/next-layers-slides.pdf) | [풀스택 코드 구조 1강 · 규칙을 웹에서 떼어 내기](../219-fastapi-layers) | [풀스택 코드 구조 3강 · 에이전트와 함께 고치기](../221-agent-layers) |
+
 <!-- /curriculum:top -->
 
 ## 학습 목표
@@ -392,4 +397,7 @@ node ../tools/build_player.js slides next-layers-slides.html
 ---
 
 <!-- curriculum:nav -->
+
+[← 이전: 풀스택 코드 구조 1강 · 규칙을 웹에서 떼어 내기](../219-fastapi-layers) · [커리큘럼](../README.md) · [다음: 풀스택 코드 구조 3강 · 에이전트와 함께 고치기 →](../221-agent-layers)
+
 <!-- /curriculum:nav -->

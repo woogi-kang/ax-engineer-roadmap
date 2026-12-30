@@ -3,6 +3,11 @@
 > 코딩 에이전트에게 FastAPI 공식 스킬을 읽히고 쿠폰 기능을 맡겼더니, 테스트는 통과했는데 새 파일만 말투가 달라요. 공식 스킬을 사람이 먼저 읽고, 필요한 것만 깔고, 불러 써 봐요. 우리 약속과 다른 곳은 하나로 정해서 적고, 3강에서 정한 규칙의 자리를 우리 스킬로 옮겨 적으며 과목을 마쳐요.
 
 <!-- curriculum:top -->
+
+| 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
+| --- | --- | --- |
+| [브라우저로 열기](https://axroadmap.com/decks/226-official-skills/official-skills-slides.html) · [PDF 받기](https://axroadmap.com/decks/226-official-skills/official-skills-slides.pdf) | [풀스택 코드 구조 3강 · 에이전트와 함께 고치기](../221-agent-layers) | 준비 중 |
+
 <!-- /curriculum:top -->
 
 ## 학습 목표
@@ -323,4 +328,7 @@ node ../tools/build_player.js slides official-skills-slides.html
 ---
 
 <!-- curriculum:nav -->
+
+[← 이전: 풀스택 코드 구조 3강 · 에이전트와 함께 고치기](../221-agent-layers) · [커리큘럼](../README.md)
+
 <!-- /curriculum:nav -->
