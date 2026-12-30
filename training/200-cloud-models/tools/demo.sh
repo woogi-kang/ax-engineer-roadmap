@@ -26,5 +26,6 @@ cat > ask.py <<'P'
 import os
 
 client = OpenAI(base_url="https://bedrock-mantle.ap-northeast-1.api.aws/v1", api_key=os.environ["AWS_BEARER_TOKEN_BEDROCK"])
+client = OpenAI(base_url="http://localhost:11434/v1", api_key="ollama")
 P
 rec 200-05 'uv run ask.py' 1

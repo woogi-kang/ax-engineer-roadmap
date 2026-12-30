@@ -3,8 +3,8 @@
 Story: an old ask.py has the address, the key and the model name of the local model written into it. Part 2 moves the
 three out of the code. Part 3 changes only the file to go to Bedrock or Gemini platform, and forgets one of the three on
 purpose. Part 4 asks in which country a question is handled. Part 5 is about keys and about which gate stopped a request.
-Part 6 gives the old file to an agent: the first try leaves two mistakes, the second try with exact rules breaks the
-import, and both answers say it is done.
+Part 6 gives the old file to an agent: the first try leaves two mistakes, the second try with exact rules breaks
+another line, and both answers say it is done.
 
 Real output: tools/demo.sh (tools/out/200-01..05.txt), Ollama 0.40.26 with qwen3:4b-instruct-2507-q4_K_M, 2026-12-28.
 200-agent-short.txt is the first of three runs of Claude Code with qwen3-4b-32k and one sentence as the request,
@@ -70,12 +70,14 @@ answer = client.chat.completions.create(
 )
 print(answer.choices[0].message.content)'''
 edits = {}
-for name in ("agent-short", "agent"):
+for name in ("agent-short",):
     line = next(l for l in O(name).split("\n") if l.startswith("[도구] Edit "))
     edits[name] = json.loads(line[len("[도구] Edit "):])
     assert edits[name]["old_string"] in OLD
 LONG = "https://bedrock-mantle.ap-northeast-1.api.aws/v1"
 # the long address is cut with "…" on the slides (the notes say so); nothing else of the edited file changes
+# the file the agent really left behind (its answer showed another one)
+MADE = O("agent-runs").split("[ask.py]\n")[1].replace(LONG, "https://…/v1")
 AFTER = {k: OLD.replace(v["old_string"], v["new_string"]).replace(LONG, "https://…/v1") for k, v in edits.items()}
 
 # cover ---------------------------------------------------------------------------------------------------------------
@@ -310,19 +312,21 @@ for k, (w_, v, c_, s_) in enumerate((("터미널", "$AWS_BEARER_TOKEN_BEDROCK", 
 o.append(caption(y + 310, "이대로 부르면 키가 틀렸다는 오류가 나요. 키를 새로 만들어도 안 풀려요.", 4, size=36))
 d.save("literal", o, "키 자리에 무엇이 들어갔는지 직접 찍어 봤어요. 환경 변수에 practice-key라는 연습용 값을 넣어 두고, 에이전트가 쓴 줄로 클라이언트를 만든 다음 키를 출력했어요. practice-key가 아니라 달러 표시부터 중괄호까지 글자 그대로 나왔어요. 터미널에서는 달러 표시를 붙이면 값으로 바뀌어요. 파이썬 문자열은 그렇지 않아서 os.environ으로 꺼내야 해요. 에이전트는 두 언어의 습관을 섞어 쓴 거예요. 이런 실수는 눈으로 보면 그럴듯해서, 돌려 봐야 잡혀요.")
 
-o = d.page("ag2", "6. 같은 일을 에이전트에게", "바꿀 줄을 글자까지 적어 줬더니 다른 줄을 지웠어요")
-top = "\n".join(AFTER["agent"].split("\n")[:6])
+o = d.page("ag2", "6. 같은 일을 에이전트에게", "바꿀 줄을 글자까지 적어 줬더니 다른 곳이 망가졌어요")
+top = "\n".join(MADE.split("\n")[:6])
 c = Code(96, 200, 1728, top, title="ask.py · 규칙을 적어 준 뒤", lang="py", fs=25, sid="ag2")
 o.append(c.html())
-o.append(c.mark(1, 2, 'os.environ["AWS_BEARER_TOKEN_BEDROCK"]', OK, alpha=0.39))
+o.append(c.mark(1, 1, 'os.environ["AWS_BEARER_TOKEN_BEDROCK"]', OK, alpha=0.39))
 o.append(c.mark(1, 5, "openai.gpt-oss-120b", OK, alpha=0.39))
 o.append(c.box(3, 0, "import os", ERR))
 o.append(c.tag(3, 0, "from openai import OpenAI가 있던 자리예요", ERR, size=30))
+o.append(c.box(4, 2, "http://localhost:11434/v1", ERR))
+o.append(c.tag(4, 2, "옛 줄이 남아서 이 주소로 가요", ERR, size=30))
 t = term(rows_of(O("05")), y=200 + c.h + 36, max_h=260, hi=45, sid="ag2")
 o.append(f'<div{rise(2)}>' + t.html() + '</div>')
 o.append(t.box(2, None, "'OpenAI'", ERR))
-o.append(caption(200 + c.h + 36 + t.h + 40, "세 번 돌려 세 번 모두 같은 실수를 했고, 세 번 모두 다 고쳤다고 답했어요.", 4, size=38))
-d.save("ag2", o, "그래서 바꿀 줄 세 개를 CLAUDE.md에 글자까지 적어 주고 다시 시켰어요. 초록색을 봐요. 키와 모델 이름을 이번에는 맞게 바꿨어요. 그런데 돌려 보니 NameError가 나왔어요. OpenAI라는 이름이 없대요. 맨 위를 봐요. import os를 넣어 달라고 했더니, 원래 있던 from openai import OpenAI를 지우고 그 자리에 넣었어요. 세 번 모두 그랬어요. 규칙을 자세히 적으면 시킨 일은 잘하게 되지만, 시키지 않은 곳이 망가질 수 있어요. 화면은 고친 파일의 앞부분이고, 주소의 가운데는 줄여 적었어요.")
+o.append(caption(200 + c.h + 36 + t.h + 40, "두 번째는 줄 번호까지 적어 넣고, 세 번째는 하나도 못 고쳤어요. 답은 모두 \"고쳤어요\"였어요.", 5, size=38))
+d.save("ag2", o, "그래서 바꿀 줄 세 개를 CLAUDE.md에 글자까지 적어 주고 다시 시켰어요. 초록색을 봐요. 키와 모델 이름을 이번에는 맞게 넣었어요. 그런데 돌려 보니 NameError가 나왔어요. OpenAI라는 이름이 없대요. 맨 위를 봐요. import os를 넣어 달라고 했더니, 원래 있던 from openai import OpenAI를 지우고 그 자리에 넣었어요. 하나가 더 있어요. 셋째 줄에 옛 client가 그대로 남았어요. import만 되살리면 뒤에 적은 줄이 이겨서 질문이 Bedrock이 아니라 내 컴퓨터로 가요. 내 컴퓨터에는 그 모델이 없으니 앞에서 본 404가 나와요. 에이전트는 답에 옛 줄이 없는 깨끗한 코드를 적어 놓고 모두 적용했다고 했어요. 답에 적힌 코드와 파일이 달랐던 거예요. 세 번 돌렸는데 망가진 모양이 모두 달랐어요. 두 번째는 화면에 보인 줄 번호까지 파일에 적어 넣었고, 세 번째는 파일을 한 글자도 못 고쳤어요. 그런데 세 번 모두 다 고쳤다고 답했어요. 규칙을 자세히 적는 것만으로는 모자라요. 화면은 고친 파일의 앞부분이고, 주소의 가운데는 줄여 적었어요.")
 
 o = d.page("verify", "6. 같은 일을 에이전트에게", "\"고쳤어요\" 다음에 사람이 두 가지를 해요")
 V = [("1", "git diff", "지운 줄까지 봐요. 빨간 줄에 import가 있으면 바로 보여요", ERR), ("2", "uv run ask.py", "한 번 불러 봐요. 답이 와야 끝난 거예요", OK)]
