@@ -1,0 +1,46 @@
+Running 4 tests using 1 worker
+
+  ✓  1 e2e/order.spec.ts:8:1 › 품절인 라떼에는 담는 버튼이 없어요 (591ms)
+  ✘  2 e2e/order.spec.ts:14:1 › 아메리카노 두 잔을 주문하면 주문 현황에 떠요 (5.7s)
+  ✓  3 e2e/order.spec.ts:32:1 › 이름을 비우면 주문이 저장되지 않아요 (570ms)
+  ✓  4 e2e/order.spec.ts:43:1 › 사장님이 완료로 바꾸면 손님 화면도 바뀌어요 (5.5s)
+
+
+  1) e2e/order.spec.ts:14:1 › 아메리카노 두 잔을 주문하면 주문 현황에 떠요 ────────────────────────────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('1번 주문을 받았어요')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('1번 주문을 받았어요') with timeout 5000ms
+      - waiting for getByText('1번 주문을 받았어요')
+
+
+      24 |   await page.getByPlaceholder("주문하는 분 이름").fill("하늘");
+      25 |   await page.getByRole("button", { name: "주문하기" }).click();
+    > 26 |   await expect(page.getByText("1번 주문을 받았어요")).toBeVisible();
+         |                                               ^
+      27 |
+      28 |   await page.getByRole("link", { name: "주문 현황 보기" }).click();
+      29 |   await expect(page.getByText("하늘 님 · 아메리카노 2잔")).toBeVisible();
+        at /home/me/next-cafe/e2e/order.spec.ts:26:47
+
+    Error Context: test-results/order-아메리카노-두-잔을-주문하면-주문-현황에-떠요/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/order-아메리카노-두-잔을-주문하면-주문-현황에-떠요/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/order-아메리카노-두-잔을-주문하면-주문-현황에-떠요/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    e2e/order.spec.ts:14:1 › 아메리카노 두 잔을 주문하면 주문 현황에 떠요 ─────────────────────────────────────────────
+  3 passed (14.0s)
+
+[exit 1]

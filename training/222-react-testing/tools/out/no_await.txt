@@ -1,0 +1,9 @@
+ RUN  v5.1.2 /home/me/my-cafe
+
+ ✓ src/App.test.tsx (1 test) 117ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  03:18:51
+   Duration  904ms (environment 59%, tests 15%, transform 13%, setup 11%, import 2%)
+[exit 0]

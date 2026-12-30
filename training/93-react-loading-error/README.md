@@ -6,7 +6,7 @@
 
 | 슬&#8288;라&#8288;이&#8288;드 | 이전 챕터 | 다음 챕터 |
 | --- | --- | --- |
-| [브라우저로 열기](https://axroadmap.com/decks/93-react-loading-error/react-loading-error-slides.html) · [PDF 받기](https://axroadmap.com/decks/93-react-loading-error/react-loading-error-slides.pdf) | [React 13강 · 서버에서 데이터 불러오기](../92-react-fetch) | [Next.js 1강 · Next.js 소개](../94-why-nextjs) |
+| [브라우저로 열기](https://axroadmap.com/decks/93-react-loading-error/react-loading-error-slides.html) · [PDF 받기](https://axroadmap.com/decks/93-react-loading-error/react-loading-error-slides.pdf) | [React 13강 · 서버에서 데이터 불러오기](../92-react-fetch) | [React 15강 · 화면 단위 테스트](../222-react-testing) |
 
 <!-- /curriculum:top -->
 
@@ -200,6 +200,6 @@ node ../tools/export.js slides react-loading-error-slides.pdf
 
 <!-- curriculum:nav -->
 
-[← 이전: React 13강 · 서버에서 데이터 불러오기](../92-react-fetch) · [커리큘럼](../README.md) · [다음: Next.js 1강 · Next.js 소개 →](../94-why-nextjs)
+[← 이전: React 13강 · 서버에서 데이터 불러오기](../92-react-fetch) · [커리큘럼](../README.md) · [다음: React 15강 · 화면 단위 테스트 →](../222-react-testing)
 
 <!-- /curriculum:nav -->
