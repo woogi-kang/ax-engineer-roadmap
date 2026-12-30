@@ -13,6 +13,8 @@ def shrink(photo_id):
     try:
         with Image.open(source, formats=photos.KINDS) as photo:
             small = ImageOps.exif_transpose(photo)
+    except FileNotFoundError:
+        return f"{photo_id}번 사진은 할 일이 없어요"
     except (OSError, SyntaxError, ValueError):
         status = "실패"
     else:

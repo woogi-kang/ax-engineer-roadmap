@@ -68,7 +68,7 @@ t1 = T(96, 196, 1728, rows("too_big", kind="err"), 31, "사진 열 장을 한 �
 o.append(t1.html())
 o.append(t1.box(1, 1, "413", RED))
 yy = t1.top + t1.h + 50
-o.append(tiles(96, yy, 92, 10, 10, 1, colors={k: (SRV if k < 4 else RED) for k in range(10)}, labels={k: "2.2" for k in range(10)}))
+o.append(tiles(96, yy, 92, 10, 10, 1, colors={k: (SRV if k < 4 else RED) for k in range(10)}, labels={k: "2.2" for k in range(10) if k != 4}))
 o.append(f'<div{fade(1)} style="position:absolute;left:{96 + 4.6 * 102:.0f}px;top:{yy - 16}px;width:5px;height:124px;background:{INK}"></div>')
 o.append(say(96 + 4.6 * 102 + 16, yy + 102, "10MB", INK, 28, order=1))
 o.append(note_box(1190, yy, 634, "한 장은 2.2MB인데 열 장이면 22MB예요. 21강의 " + b("10MB 제한", RED) + "에 걸려요.", RED, 1, 33))
@@ -149,10 +149,10 @@ top_ = CMP[0]
 for k, (n, v_, c_) in enumerate((("차례로", CMP[0], RED), ("스레드 4", CMP[1], SRV), ("프로세스 4", CMP[2], SRV))):
     o.append(bar(1160, 216 + k * 112, 520 * v_ / top_, 84, c_, 1, label_=n, value=f"{v_:.1f}초", fs=30))
 yy = 600
-o.append(note_box(96, yy, 830, "15강의 매출 계산은 " + b("파이썬 코드", RED) + "였어요. 파이썬 잠금 때문에 한 번에 한 스레드만 움직였어요.", RED, 2, 34))
-o.append(note_box(990, yy, 834, "Pillow의 계산은 " + b("C 언어로 만든 부분", SRV) + "이에요. 그동안 잠금을 풀어 줘서 스레드 넷이 함께 일해요.", SRV, 2, 34))
+o.append(note_box(96, yy, 830, "15강의 매출 계산은 " + b("파이썬 코드", RED) + "였어요. GIL이라는 잠금 때문에 한 번에 한 스레드만 움직였어요.", RED, 2, 34))
+o.append(note_box(990, yy, 834, "Pillow의 계산은 " + b("C 언어로 만든 부분", SRV) + "이에요. 그동안 이 잠금을 풀어 줘서 스레드 넷이 함께 일해요.", SRV, 2, 34))
 o.append(caption(yy + 220, "“계산은 프로세스”도 어림이에요. 짧은 코드로 재 보고 골라요", 3, size=40))
-d.save("threads", o, f"사진 스무 장을 줄이는 코드만 따로 재 봤어요. 차례로 하면 {CMP[0]:.1f}초, 스레드 넷이면 {CMP[1]:.1f}초, 프로세스 넷이면 {CMP[2]:.1f}초예요. 15강에서 파이썬으로 계산할 때는 스레드를 늘려도 그대로였어요. 파이썬에는 한 번에 한 스레드만 파이썬 코드를 돌리게 하는 잠금이 있거든요. Pillow는 사진을 펴고 줄이는 동안 이 잠금을 풀어요. numpy나 압축 라이브러리도 비슷해요. 그래서 우리 서버의 일꾼 스레드도 사진을 여러 장 동시에 줄일 수 있어요. compare_shrink.py는 나눠 드리는 파일이에요. 코어 네 개인 컴퓨터에서 쟀어요. 코어가 적으면 덜 빨라져요." + REALN + TIMEN)
+d.save("threads", o, f"사진 스무 장을 줄이는 코드만 따로 재 봤어요. 차례로 하면 {CMP[0]:.1f}초, 스레드 넷이면 {CMP[1]:.1f}초, 프로세스 넷이면 {CMP[2]:.1f}초예요. 15강에서 파이썬으로 계산할 때는 스레드를 늘려도 그대로였어요. 파이썬에는 한 번에 한 스레드만 파이썬 코드를 돌리게 하는 잠금이 있거든요. 15강에서 GIL이라고 부른 규칙이에요. Pillow는 사진을 펴고 줄이는 동안 이 잠금을 풀어요. numpy나 압축 라이브러리도 비슷해요. 그래서 우리 서버의 일꾼 스레드도 사진을 여러 장 동시에 줄일 수 있어요. compare_shrink.py는 나눠 드리는 파일이에요. 코어 네 개인 컴퓨터에서 쟀어요. 코어가 적으면 덜 빨라져요." + REALN + TIMEN)
 
 # ================================================================ part 3
 o = d.page("sendall", P3, "전송 네 개가 남은 사진을 하나씩 가져가요")
@@ -165,7 +165,7 @@ o.append(note_box(1280, 214, 544, m("waiting", CLI) + "은 아직 안 보낸 사
 o.append(note_box(1280, 370, 544, "하나를 " + b("다 보내면", OR) + " 다음 사진을 꺼내요. 줄이 빌 때까지 되풀이해요.", OR, 2, 33))
 o.append(note_box(1280, 570, 544, "이런 일꾼을 " + b("넷", SRV) + " 만들어 한꺼번에 돌려요.", SRV, 3, 33))
 o.append(caption(c1.top + c1.h + 70, "19강의 번호표를 브라우저에 옮겨 놓은 모양이에요. 한 번에 네 장까지만 나가요", last_, size=37))
-d.save("sendall", o, "화면 파일 upload.html은 나눠 드려요. 이 몇 줄만 읽어 봐요. 자바스크립트 14강에서 배운 async와 await예요. waiting은 보낼 사진의 목록이에요. sendNext는 줄에서 하나를 꺼내 보내고, 끝나면 또 꺼내요. shift는 배열의 맨 앞을 꺼내요. 자바스크립트는 한 번에 한 줄씩만 돌아서 둘이 같은 사진을 꺼낼 일이 없어요. Array.from은 sendNext를 네 번 불러 네 개의 약속을 만들고, Promise.all은 넷이 모두 끝나기를 기다려요. 스무 장을 한 번에 다 보내는 코드가 더 짧지만, 왜 그러지 않는지 다음다음 장에서 재 봐요.", part=("p3", "브라우저가 네 장씩 보내기"))
+d.save("sendall", o, "화면 파일 upload.html은 나눠 드려요. 이 몇 줄만 읽어 봐요. 자바스크립트 12강에서 배운 async와 await예요. waiting은 보낼 사진의 목록이에요. sendNext는 줄에서 하나를 꺼내 보내고, 끝나면 또 꺼내요. shift는 배열의 맨 앞을 꺼내요. 자바스크립트는 한 번에 한 줄씩만 돌아서 둘이 같은 사진을 꺼낼 일이 없어요. Array.from은 sendNext를 네 번 불러 네 개의 약속을 만들고, Promise.all은 넷이 모두 끝나기를 기다려요. 스무 장을 한 번에 다 보내는 코드가 더 짧지만, 왜 그러지 않는지 다음다음 장에서 재 봐요.", part=("p3", "브라우저가 네 장씩 보내기"))
 
 o = d.page("lanes", P3, "네 줄로 나눠 보내면 빈 시간이 없어요")
 import random
@@ -212,9 +212,9 @@ for k, (n, s_, c_, pn, od) in enumerate((("menu01.jpg", "완료", SRV, "m1", 1),
     o.append(say(520, y + 18, s_, c_, 29, order=od))
 o.append(f'<div{fade(2)} style="position:absolute;left:1050px;top:{402 + 4 * 90 + 16}px;width:80px;height:52px;border:2px solid {SUB};border-radius:8px;box-sizing:border-box;display:flex;align-items:center;justify-content:center">' + p(f"font-size:26px;color:{INK}", "다시") + "</div>")
 o.append(note_box(1240, 214, 584, "파일마다 " + b("상태 한 줄", CLI) + "이에요. 끝난 것은 사진이 보여요.", CLI, 1, 34))
-o.append(note_box(1240, 400, 584, "틀린 파일은 " + b("까닭과 다시 단추", RED) + "가 나와요. 다른 사진은 멈추지 않아요.", RED, 2, 34))
+o.append(note_box(1240, 400, 584, "거절된 파일은 " + b("까닭과 다시 단추", RED) + "가 나와요. 다른 사진은 멈추지 않아요.", RED, 2, 34))
 o.append(note_box(1240, 610, 584, "“20장 가운데 12장”처럼 " + b("전체 진행", OR) + "도 보여 줘요. 기다리는 사람은 이것부터 봐요.", OR, 3, 34))
-d.save("page", o, "나눠 드리는 upload.html의 모습을 그린 그림이에요. 사진은 연습용 사진이에요. 로그인하고 메뉴 번호를 적고 사진을 여러 장 골라요. 한 장마다 기다리는 중, 보내는 중, 줄이는 중, 완료로 바뀌어요. 실패하면 서버가 보낸 까닭이 그대로 나오고 다시 단추가 생겨요. 한 장씩 보내기로 한 덕분에 이 모든 것이 쉬워졌어요. 파일 고르기에는 accept를 적어서 사진만 보이게 해요. 그래도 서버의 확인은 그대로 둬요. accept는 화면의 편의일 뿐이에요.")
+d.save("page", o, "나눠 드리는 upload.html의 모습을 그린 그림이에요. 이 화면을 여는 주소와 상태는 4파트에서 서버를 고치면 생겨요. 사진은 연습용 사진이에요. 로그인하고 메뉴 번호를 적고 사진을 여러 장 골라요. 한 장마다 기다리는 중, 보내는 중, 줄이는 중, 완료로 바뀌어요. 실패하면 서버가 보낸 까닭이 그대로 나오고 다시 단추가 생겨요. 한 장씩 보내기로 한 덕분에 이 모든 것이 쉬워졌어요. 파일 고르기에는 accept를 적어서 사진만 보이게 해요. 그래도 서버의 확인은 그대로 둬요. accept는 화면의 편의일 뿐이에요.")
 
 o = d.page("retry", P3, "실패한 한 장만 다시 보내요")
 sn = part_of("\n".join(l[2:] if l.startswith("  ") else l for l in HTML_.split("\n")), "async function send(row)", "async function sendAll").rstrip()
@@ -223,7 +223,7 @@ c1 = C(96, 186, 1180, sn, "upload.html", 25, lh=1.5, lang="js")
 o.append(c1.html())
 sp, last_ = lspots(c1, [('form.append("file"', 1, CLI), ("const why", 2, OR), ("} catch (error)", 3, RED)])
 o += sp
-o.append(note_box(1330, 210, 494, "21강과 " + b("같은 주소, 같은 칸 이름", CLI) + "이에요. 서버는 안 고쳤어요.", CLI, 1, 32))
+o.append(note_box(1330, 210, 494, "보내는 " + b("주소와 칸 이름", CLI) + "은 21강 그대로예요.", CLI, 1, 32))
 o.append(note_box(1330, 410, 494, m("fetch", OR) + "는 400이어도 오류를 안 내요. 직접 봐야 해요.", OR, 2, 32))
 o.append(note_box(1330, 600, 494, "인터넷이 끊긴 것도 여기로 와요. 단추를 누르면 " + b("이 한 장만", RED) + " 다시 보내요.", RED, 3, 32))
 d.save("retry", o, "한 장을 보내는 함수예요. FormData에 파일을 담으면 브라우저가 21강에서 본 폼 모양으로 만들어 줘요. Content-Type은 직접 적지 않아요. 금을 뭘로 그었는지 브라우저만 알거든요. fetch는 답이 400이나 500이어도 성공으로 쳐요. 그래서 res.ok를 보고 직접 오류를 내요. 서버가 준 detail을 그대로 보여 주면 사장님이 무엇을 고칠지 알아요. 점 세 개 자리에는 다시 단추를 만드는 줄이 있어요. 답을 못 받고 끊긴 사진을 다시 보내면 같은 사진이 두 번 들어갈 수 있어요. 메뉴 사진은 하나를 지우면 되지만, 주문이라면 10강의 멱등 키를 붙여요.")
@@ -239,17 +239,17 @@ o.append(caption(910, "18강의 영수증 메일과 같은 모양이에요. 202�
 d.save("handoff", o, "18강에서 영수증 메일을 작업 큐에 맡겼어요. 사진 줄이기도 똑같이 맡겨요. 카페 API는 원본을 저장하고 표에 적은 다음 바로 202로 답하고, 줄에 번호만 세워요. 작업자가 줄에서 꺼내 줄이고, 끝나면 표의 상태를 완료로 바꿔요. 화면은 1초마다 목록을 물어보고 완료가 된 사진을 보여 줘요. 서버는 이제 사진을 펴지 않으니 메모리도 덜 써요. 파일 자체를 줄에 넣지 않고 번호만 넣는 까닭은 Redis가 메모리에 담기 때문이에요.", part=("p4", "줄이는 일은 작업자에게"))
 
 o = d.page("status", P4, "표에 상태 칸을 하나 더해요")
-c1 = C(96, 196, 1728, CODE["s216/photos_status.sql"].strip(), "photos_status.sql", 29)
+c1 = C(96, 196, 1728, CODE["s216/photos_status.sql"].strip(), "photos_status.sql", 31, lh=2.0)
 o.append(c1.html())
 o += [c1.box(1, 0, "ADD COLUMN", DB), c1.box(2, 0, "DEFAULT '완료'", SRV)]
 yy = c1.top + c1.h + 60
 for k, (n, c_, s_) in enumerate((("줄이는 중", OR, "원본은 inbox 폴더에 있어요"), ("완료", SRV, "작은 사진이 files 폴더에 있어요"), ("실패", RED, "열 수 없는 사진이었어요"))):
     x = 96 + (k * 640 if k < 2 else 640)
-    y = yy if k < 2 else yy + 250
-    o.append(nbox(x + (0 if k < 2 else 0), y, 440, 130, n, c_, s_, 3, fs=38, mono=False))
-o.append(arrow(556, yy + 65, 720, yy + 65, SRV, 3, 6, 20)); o.append(arrow(556, yy + 100, 720, yy + 290, RED, 3, 6, 20))
+    y = yy if k < 2 else yy + 330
+    o.append(nbox(x, y, 440, 170, n, c_, s_, 3, fs=42, mono=False))
+o.append(arrow(556, yy + 85, 720, yy + 85, SRV, 3, 6, 20)); o.append(arrow(556, yy + 130, 720, yy + 400, RED, 3, 6, 20))
 o.append(note_box(1240, yy - 6, 584, "이미 올린 사진은 모두 " + b("완료", SRV) + "가 돼요. 기본값 덕분에 지우고 다시 만들지 않아요.", SRV, 2, 33))
-o.append(note_box(1240, yy + 230, 584, "14강에서 본 " + b("표 바꾸기", DB) + "예요. 있던 줄은 그대로 두고 칸만 더해요.", DB, 1, 33))
+o.append(note_box(1240, yy + 330, 584, "14강에서 본 " + b("표 바꾸기", DB) + "예요. 있던 줄은 그대로 두고 칸만 더해요.", DB, 1, 33))
 d.save("status", o, "사진이 지금 어떤 상태인지 표에 적어 둬요. ALTER TABLE ADD COLUMN은 있는 표에 칸을 더해요. 14강에서는 Alembic이 만들어 줬고, 여기서는 직접 적어요. NOT NULL이라 이미 있는 줄에도 값이 필요한데, DEFAULT를 적으면 PostgreSQL이 채워 줘요. 21강에서 올린 사진은 이미 줄여서 저장했으니 완료가 맞아요. 작업의 상태는 Redis에도 있지만 하루가 지나면 지워져요. 손님에게 보여 줄 상태는 데이터베이스에 둬요. shop_test에도 넣어야 테스트가 돌아요.")
 
 o = d.page("accept", P4, "받는 함수에서는 펴지 않고 저장만 해요")
@@ -266,16 +266,16 @@ o.append(t1.html())
 d.save("accept", o, "upload_photo의 안쪽이에요. check_photo는 21강의 make_small에서 앞의 절반이에요. 파일의 머리말만 읽어 종류와 화소 수를 봐요. 21강에서 한 장에 0.3초쯤 걸리던 일이 빠졌어요. 원본은 inbox라는 다른 폴더에 저장해요. 밖으로 내주지 않는 폴더예요. add_task는 18강처럼 답을 보낸 뒤에 줄에 세우는 일을 해요. 그때는 표의 줄이 확정돼 있어서 작업자가 바로 찾을 수 있어요. 표를 확정한 다음 줄에 세우기 전에 서버가 꺼지면 줄이는 중에 멈춘 사진이 남아요. 이런 사진을 찾아 다시 세우는 것이 오늘의 해 보기예요." + REALN)
 
 o = d.page("shrink", P4, "작업자는 번호를 받아 줄이고 상태를 바꿔요")
-c1 = C(96, 186, 1180, CODE["s216/shrink.py"].strip("\n").split("import connect\n\n\n")[1], "shrink.py", 22, lh=1.48)
+c1 = C(96, 186, 1180, CODE["s216/shrink.py"].strip("\n").split("import connect\n\n\n")[1], "shrink.py", 23, lh=1.55)
 o.append(c1.html())
-sp, last_ = lspots(c1, [("if row is None", 2, SUB), ("    try:", 5, RED), ("    else:", 4, SRV), ("    with connect() as conn:\n" if False else "conn.execute(\"UPDATE", 1, DB), ("source.unlink", 1, OR)])
+sp, last_ = lspots(c1, [("if row is None", 2, SUB), ("    try:", 7, RED), ("    else:", 4, SRV), ("    with connect() as conn:\n" if False else "conn.execute(\"UPDATE", 1, DB), ("source.unlink", 1, OR)])
 o += sp
 o.append(note_box(1330, 200, 494, "할 일이 없으면 그냥 끝내요. 5파트에서 까닭을 봐요", SUB, 1, 29))
 o.append(note_box(1330, 330, 494, "끝까지 " + b("펴 보는 곳", RED) + "이에요. 반쪽 사진은 여기서 걸려요", RED, 2, 29))
 o.append(note_box(1330, 460, 494, "21강의 줄이기와 저장이 그대로 왔어요", SRV, 3, 29))
 o.append(note_box(1330, 590, 494, "손님이 볼 상태를 바꿔요", DB, 4, 29))
 o.append(note_box(1330, 680, 494, "원본은 맨 마지막에 지워요", OR, 5, 29))
-c2 = C(96, c1.top + c1.h + 24, 1180, '    if job["kind"] == "photo":\n        return shrink(int(job["target"]))', "worker.py의 run 함수에 두 줄", 24, attrs=fade(last_), lang="py")
+c2 = C(1330, 790, 494, 'if job["kind"] == "photo":\n    return shrink(int(job["target"]))', "worker.py의 run 함수에 두 줄", 22, attrs=fade(last_), lang="py")
 o.append(c2.html())
 d.save("shrink", o, "작업자가 부르는 함수예요. 사진 번호를 받아 표에서 이름을 찾고, inbox의 원본을 열어 줄여요. 사진을 펴는 줄만 try로 감쌌어요. 디스크가 꽉 차서 저장을 못 하는 것까지 실패로 적으면, 멀쩡한 사진을 못 쓰는 사진이라고 하게 돼요. 그런 오류는 밖으로 나가서 작업이 실패로 남고, 원본은 inbox에 그대로 있어요. 작은 사진을 저장하고, 상태를 바꾸고, 마지막에 원본을 지워요. 중간에 꺼져도 원본이 남아 있으니 다시 할 수 있어요. 연결은 필요한 순간에만 잠깐씩 빌려요. 18강의 worker.py에는 import 한 줄과 이 두 줄만 더해요.")
 
@@ -309,15 +309,15 @@ o = d.page("shared", P5, "18강의 작업자를 둘 켜면 같은 사진을 두 
 A_, B_ = [l for l in out("shared_a").split("\n") if l.strip()], [l for l in out("shared_b").split("\n") if l.strip()]
 tw_ = FACTS["twice"]
 ia = next((i for i, l in enumerate(A_) if tw_ and l.startswith(tw_[0] + "번 작업")), len(A_) - 3)
-t1 = T(96, 196, 850, [("cmd", "uv run worker.py")] + [("out", A_[0]), ("dim", "…")] + [("err" if tw_ and l.startswith(tw_[0] + "번 작업") else "out", l) for l in A_[max(1, ia - 1):ia + 2]], 25, "먼저 켠 작업자", lh=1.7)
-t2 = T(970, 196, 854, [("cmd", "uv run worker.py")] + [("err" if l.startswith("하다 만") or (tw_ and l.startswith(tw_[0] + "번 작업")) else "out", l) for l in B_[:5]], 25, "2초 뒤에 켠 작업자", fade(1), lh=1.7)
+t1 = T(96, 196, 850, [("cmd", "uv run worker.py")] + [("out", A_[0]), ("dim", "…")] + [("err" if tw_ and l.startswith(tw_[0] + "번 작업") else "out", l) for l in A_[max(1, ia - 1):ia + 2]], 28, "먼저 켠 작업자", lh=1.95)
+t2 = T(970, 196, 854, [("cmd", "uv run worker.py")] + [("err" if l.startswith("하다 만") or (tw_ and l.startswith(tw_[0] + "번 작업")) else "out", l) for l in B_[:5]], 28, "2초 뒤에 켠 작업자", fade(1), lh=1.95)
 o += [t1.html(), t2.html(), t2.box(2, next(i for i, r in enumerate(t2.rows) if r[1].startswith("하다 만")), "하다 만 작업을 다시 줄에 세웠어요", RED)]
 yy = max(t1.top + t1.h, t2.top + t2.h) + 50
-o.append(nbox(96, yy, 420, 110, "하는 중인 줄", RED, "jobs:working 하나", 3, fs=31, mono=False))
+o.append(nbox(96, yy, 420, 130, "하는 중인 줄", RED, "jobs:working 하나", 3, fs=31, mono=False))
 o.append(arrow(530, yy + 55, 690, yy + 55, RED, 3, 5, 18))
 o.append(note_box(720, yy - 4, 1104, "둘이 " + b("하는 중인 줄 하나", RED) + "를 같이 써요. 나중에 켠 쪽은 거기 있는 일을 죽은 작업자가 남긴 것으로 알고 다시 줄에 세워요.", RED, 3, 34))
-o.append(caption(yy + 190, "먼저 켠 쪽은 멀쩡히 일하고 있었어요. 혼자일 때만 맞는 코드였어요", 4, size=39))
-d.save("shared", o, f"18강의 worker.py는 켜질 때 bring_back으로 하다 만 일을 다시 줄에 세워요. 갑자기 꺼졌다 다시 켜졌을 때 일을 잃지 않으려고 만들었어요. 그런데 작업자를 하나 더 켜면, 새 작업자가 먼저 있던 작업자의 하는 중인 일까지 되돌려요. 그래서 {', '.join(tw_) or '한'}번 작업을 두 작업자가 저마다 했어요. 사진이라면 힘만 낭비하지만, 메일이라면 두 통이 가요. 혼자 돌 때는 아무 문제도 없던 코드가 여럿이 되는 순간 틀리는 일은 아주 흔해요." + REALN)
+o.append(caption(yy + 210, "먼저 켠 쪽은 멀쩡히 일하고 있었어요. 혼자일 때만 맞는 코드였어요", 4, size=39))
+d.save("shared", o, f"18강의 worker.py는 켜질 때 bring_back으로 하다 만 일을 다시 줄에 세워요. 갑자기 꺼졌다 다시 켜졌을 때 일을 잃지 않으려고 만들었어요. 그런데 작업자를 하나 더 켜면, 새 작업자가 먼저 있던 작업자의 하는 중인 일까지 되돌려요. 그래서 {', '.join(tw_) or '한'}번 작업을 두 작업자가 저마다 했어요. 사진이라면 힘만 낭비하지만, 멱등 키가 없는 메일이라면 두 통이 가요. 혼자 돌 때는 아무 문제도 없던 코드가 여럿이 되는 순간 틀리는 일은 아주 흔해요." + REALN)
 
 o = d.page("own", P5, "하는 중인 줄을 작업자마다 따로 둬요")
 c1 = C(96, 190, 1180, 'mine = f"{jobs.WORKING}:{sys.argv[1]}" if len(sys.argv) > 1 else jobs.WORKING\nbring_back(mine)', "worker.py 맨 아래", 25, lh=1.8)
@@ -356,10 +356,10 @@ o.append(caption(960, "하루에 사진 한두 장이면 21강의 코드로 충�
 d.save("sum", o, f"오늘 잰 것을 한 표에 모았어요. 기다린 시간은 {all_s:.1f}초에서 1초 안으로 줄었고, 서버의 메모리도 줄었어요. 대신 복잡해졌어요. 작업자를 켜 둬야 하고, Redis가 필요하고, 화면은 상태를 물어봐야 하고, 두 번 하는 경우까지 생각해야 해요. 메뉴 사진을 가끔 한 장 올리는 카페라면 21강에서 멈추는 게 나아요. 여러 장을 자주 올리거나, 한 장 처리하는 데 몇 초씩 걸리는 일이라면 이쪽이에요. 숫자는 코어 네 개짜리 컴퓨터 한 대에서 잰 거예요." + TIMEN, part=("p6", "다른 일에도 쓰기"))
 
 o = d.page("docs", P6, "RAG 문서 여러 개를 받을 때도 같은 모양이에요")
-o.append(table(96, 196, 1728, [("하는 일", 420), ("메뉴 사진", 600), ("RAG 과목의 문서", 708)],
-               [["싼 확인", "종류, 화소 수", "종류, 쪽 수, 크기"], ["오래 걸리는 일", "펴서 줄이기 0.3초", "글자 뽑고 나누고 임베딩하기, 몇십 초"], ["상태", "줄이는 중, 완료, 실패", "읽는 중, 찾을 수 있음, 실패"], ["작업자 수", "코어 수만큼", "GPU나 모델이 받아 주는 만큼"], ["두 번 하면", "할 일이 없어요", "같은 문서의 조각을 지우고 다시 넣기"]], 32, 116, attrs=STAGGER(1, 110), colors={(1, 2): RED}))
+o.append(table(96, 196, 1728, [("하는 일", 420), ("메뉴 사진", 600), ("RAG 문서 (나중에 배워요)", 708)],
+               [["싼 확인", "종류, 화소 수", "종류, 쪽 수, 크기"], ["오래 걸리는 일", "펴서 줄이기 0.3초", "글자를 뽑고 잘라 숫자로 바꾸기, 몇십 초"], ["상태", "줄이는 중, 완료, 실패", "읽는 중, 찾을 수 있음, 실패"], ["작업자 수", "코어 수만큼", "GPU나 모델이 받아 주는 만큼"], ["두 번 하면", "할 일이 없어요", "같은 문서의 조각을 지우고 다시 넣기"]], 32, 116, attrs=STAGGER(1, 110), colors={(1, 2): RED}))
 o.append(caption(910, "바뀌는 것은 작업자가 부르는 함수 하나예요. 받고, 줄 세우고, 상태를 보여 주는 코드는 그대로예요", 2, size=35))
-d.save("docs", o, "RAG 과목에서는 문서를 미리 넣어 두고 물어봤어요. 실제 서비스에서는 사용자가 PDF 여러 개를 올려요. 글자를 뽑고 조각으로 나누고 임베딩하는 데는 사진보다 훨씬 오래 걸려요. 요청 안에서 하면 브라우저가 기다리다 끊어요. 그래서 받아 두고 줄에 세우는 모양이 거의 꼭 필요해요. 작업자 수를 정하는 기준은 달라요. 임베딩은 GPU나 모델 서버가 하니 코어 수가 아니라 그쪽이 한꺼번에 받아 주는 수에 맞춰요. 문서 이야기의 시간은 어림이고, 이 강의에서 재지는 않았어요.")
+d.save("docs", o, "RAG는 문서에서 답의 근거를 찾아 주는 방법이에요. 뒤의 RAG 과목에서 배워요. 실제 서비스에서는 사용자가 PDF 여러 개를 올려요. 글자를 뽑고 조각으로 자르고 숫자 묶음으로 바꾸는 데는 사진보다 훨씬 오래 걸려요. 요청 안에서 하면 브라우저가 기다리다 끊어요. 그래서 받아 두고 줄에 세우는 모양이 거의 꼭 필요해요. 작업자 수를 정하는 기준은 달라요. 숫자로 바꾸는 계산은 GPU나 모델 서버가 하니 코어 수가 아니라 그쪽이 한꺼번에 받아 주는 수에 맞춰요. 문서 이야기의 시간은 어림이고, 이 강의에서 재지는 않았어요.")
 
 o = d.page("direct", P6, "더 커지면 파일이 우리 서버를 안 거치게 해요")
 for k, (x, n, c_) in enumerate(((330, "브라우저", CLI), (930, "카페 API", SRV), (1530, "S3 같은 저장소", OR))):

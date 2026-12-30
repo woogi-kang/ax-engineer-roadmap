@@ -52,7 +52,7 @@
 | 카페 API | 다른 손님이 기다리는 시간 | 일꾼 스레드, 번호표 |
 | 작업자 | 줄이는 계산 | 줄에 세우고 여러 명이 꺼내 가기 |
 
-15강의 매출 계산은 스레드로 나눠도 그대로였어요. 사진 줄이기는 스레드로도 빨라져요. Pillow의 계산은 C 언어로 만든 부분이 하고, 그동안 파이썬 잠금을 풀어 줘요.
+15강의 매출 계산은 스레드로 나눠도 그대로였어요. 사진 줄이기는 스레드로도 빨라져요. Pillow의 계산은 C 언어로 만든 부분이 하고, 그동안 파이썬의 잠금(15강의 GIL)을 풀어 줘요.
 
 ### 받았다고 먼저 답하기 (16~20쪽)
 
@@ -84,6 +84,8 @@ uv run fastapi run
 curl -X POST localhost:8000/token -d "username=boss" -d "password=cafe-pass-1"
 export BOSS=복사한_토큰
 ```
+
+새 `conftest.py`와 `sweep.py`는 4번까지 고친 다음에 돌아가요. 그 전에는 `uv run pytest`가 `No module named 'shrink'`로 멈춰요.
 
 21강과 달리 `export`를 붙여요. `send_photos.py`가 읽어야 해서예요. 토큰은 30분짜리라 `401`이 나오면 다시 받아요.
 
@@ -130,11 +132,7 @@ uv run send_photos.py 20 20
 
 첫째 숫자가 한꺼번에 보내는 수예요. 넷까지는 빨라지고 스물은 거의 그대로예요. 메모리는 작업 관리자나 활성 상태 보기에서 python을 찾아 봐요.
 
-줄이는 계산만 따로 재고 싶으면 이걸 쳐요.
-
-```bash
-uv run compare_shrink.py
-```
+줄이는 계산만 따로 재고 싶으면 `uv run compare_shrink.py`를 쳐요.
 
 ### 4. 줄이는 일을 작업자에게 맡기기
 
@@ -175,6 +173,7 @@ from db import PHOTO_COLS, get_conn
 from jobs import add_job
 from models import Photo
 
+router = APIRouter(tags=["사진"])
 BOX = Path("files")
 INBOX = Path("inbox")
 BOX.mkdir(exist_ok=True)
@@ -191,6 +190,8 @@ def check_photo(file):
             raise Image.DecompressionBombError
     except Image.DecompressionBombError:
         raise HTTPException(status_code=400, detail="사진은 5천만 화소까지 올릴 수 있어요")
+    except FileNotFoundError:
+        return f"{photo_id}번 사진은 할 일이 없어요"
     except (OSError, SyntaxError, ValueError):
         raise HTTPException(status_code=400, detail="JPEG, PNG, WebP 사진만 올릴 수 있어요")
     file.seek(0)
@@ -254,6 +255,8 @@ def shrink(photo_id):
     try:
         with Image.open(source, formats=photos.KINDS) as photo:
             small = ImageOps.exif_transpose(photo)
+    except FileNotFoundError:
+        return f"{photo_id}번 사진은 할 일이 없어요"
     except (OSError, SyntaxError, ValueError):
         status = "실패"
     else:
@@ -299,12 +302,13 @@ def work_once(mine=jobs.WORKING):
     job_id = jobs.store.blmove(jobs.WAITING, mine, 1, "RIGHT", "LEFT")
 ```
 
-`work_once`의 맨 끝과 `bring_back`은 이렇게 바꿔요.
+`work_once`의 `lrem` 줄과 `bring_back`은 이렇게 바꿔요. `lrem` 아래의 `print` 줄은 그대로 둬요.
 
 ```python
     jobs.store.lrem(mine, 1, job_id)
+```
 
-
+```python
 def bring_back(mine=jobs.WORKING):
     while jobs.store.lmove(mine, jobs.WAITING, "RIGHT", "RIGHT"):
 ```

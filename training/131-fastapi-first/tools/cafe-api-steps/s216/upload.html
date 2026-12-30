@@ -58,9 +58,9 @@
         headers: { Authorization: `Bearer ${token}` },
         body: form,
       });
-      const body = await res.json();
-      const why = typeof body.detail === "string" ? body.detail : "올리지 못했어요";
-      if (!res.ok) throw new Error(why);
+      const body = await res.json().catch(() => ({}));
+      const why = res.status === 413 ? "10MB까지 올릴 수 있어요" : body.detail;
+      if (!res.ok) throw new Error(typeof why === "string" ? why : "올리지 못했어요");
       row.id = body.id;
       mark(row, body.status);
       watch();
@@ -92,7 +92,7 @@
         for (const photo of await res.json()) {
           const row = rows.find((r) => r.id === photo.id);
           if (!row || row.state.textContent === photo.status) continue;
-          mark(row, photo.status);
+          mark(row, photo.status === "실패" ? "사진을 열 수 없어요" : photo.status);
           if (photo.status === "완료") {
             const small = document.createElement("img");
             small.src = `/photos/${photo.id}`;
