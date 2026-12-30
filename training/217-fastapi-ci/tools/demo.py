@@ -171,7 +171,7 @@ def do(name, cmd, wait=0):
 comp = lab.real(step_file("s217", "compose.yml")).replace("ghcr.io/내아이디", REG + "/haneul").replace("8000:8000", lab.api + ":8000").replace(".internal:6379", ".internal:" + lab.rd_port)
 raw_write("compose.yml", comp)
 env = open(os.path.join(lab.proj, ".env")).read()
-raw_write(".env", env + "SECRET_KEY=" + lab.env["SECRET_KEY"] + "\n")
+raw_write(".env", env + "SECRET_KEY\n")   # the name alone: compose takes the value from this process, so the key is written to no file
 lab.env["COMPOSE_PROGRESS"] = "plain"
 IMG = f"{REG}/haneul/cafe-api"
 subprocess.run(f"docker rmi -f $(docker images -q {IMG})", shell=True, capture_output=True)
