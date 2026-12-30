@@ -1,7 +1,7 @@
 {
  "v": 1,
  "kind": "replay",
- "source": "189-fastapi-structure/tools/demo.py가 실제로 실행한 출력이에요(tools/out/res.json).",
+ "source": "189-fastapi-structure/tools/demo.py가 실제로 실행한 출력이에요(tools/out/res.json). 36쪽은 tools/polish.py의 출력이에요(tools/out/polish.json).",
  "cells": [
   {
    "id": "base",
@@ -172,6 +172,30 @@
      ],
      "cwd": "~/cafe-api",
      "note": "첫 커밋에는 그대로 있어요."
+    }
+   ]
+  },
+  {
+   "id": "docs-only",
+   "page": 36,
+   "part": "실제 상황",
+   "title": "문서를 다듬은 뒤에도 답이 그대로인지 보기",
+   "steps": [
+    {
+     "cmd": "curl localhost:8000/menus/2",
+     "out": [
+      "{\"id\":2,\"name\":\"라떼\",\"price\":5000,\"soldOut\":true}"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "품절인 메뉴도 보여 준다고 적은 대로예요."
+    },
+    {
+     "cmd": "curl localhost:8000/menus/9",
+     "out": [
+      "{\"detail\":\"9번 메뉴는 없어요\"}"
+     ],
+     "cwd": "~/cafe-api",
+     "note": "문서에 적은 404의 예시와 같은 글자예요. 보내는 것은 함수 안의 raise예요."
     }
    ]
   }

@@ -1,11 +1,11 @@
-"""Follows the README's 실습 with nothing but the README's own code, from 9강's end code (s137) to 11강's (s189).
+"""Follows the README's 실습 with nothing but the README's own code, from 9강's end code (s137) to 11강's (s189), then step 8 on top.
 
 Whole files are written as printed. Classes and functions the README says to cut and paste are moved from main.py by this script,
 and the before/after tables are applied to them. One `uv run fastapi dev` runs from step 1 to step 6, and the three curl lines of step 1
 must answer the README's printed output after every step.
 Usage: python3 tools/replay.py   env: UV, API_PORT (8000), PG_PORT (5432), PG_CONTAINER (my-pg)
 """
-import os, re, shutil, signal, subprocess, tempfile, time
+import json, os, re, shutil, signal, subprocess, tempfile, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CH = os.path.dirname(HERE)
@@ -20,7 +20,7 @@ real = lambda t: t.replace("localhost:8000", "localhost:" + API).replace("port=5
 env = {k: v for k, v in os.environ.items() if k != "VIRTUAL_ENV"}
 lab = open(os.path.join(CH, "README.md")).read().split("## 실습")[1].split("## 명령어 요약")[0]
 SEC = {int(s[0]): s for s in re.split(r"\n### (?=\d)", lab)[1:]}
-SEC[7] = SEC[7].split("\n### ")[0]
+SEC[8] = SEC[8].split("\n### ")[0]
 blocks = lambda n, lang: re.findall(r"```" + lang + r"\n(.*?)```", SEC[n], re.S)
 code = {}
 
@@ -124,6 +124,26 @@ try:
     check(6)
     assert open(log).read().count("Traceback") == 0, "the server stopped on the way"
     save(".env.example", blocks(7, "dotenv")[0])
+    END = {f: read(f) for f in ("menus.py", "models.py")}     # s189 ends here: step 8 only adds what /docs shows
+    fields, body, deco = blocks(8, "python")
+    m = END["models.py"]
+    for new in fields.rstrip("\n").split("\n"):
+        old = re.search(r"^" + re.escape(new.split(":")[0]) + r":.*$", m, re.M).group(0)
+        m = m.replace(old, new, 1)
+    save("models.py", m + "\n\n" + body)
+    imp = re.search(r"\(`(from models import [^`]*)`\)", SEC[8]).group(1)
+    line = re.search(r"`(@router[^`]*)` 한 줄을", SEC[8]).group(1)
+    t = END["menus.py"]
+    assert t.count(line + "\n") == 1
+    save("menus.py", re.sub(r"^from models import .*$", imp, t, flags=re.M).replace(line + "\n", deco))
+    check(8)
+    api = json.loads(subprocess.run(real("curl -s localhost:8000/openapi.json"), shell=True, capture_output=True, text=True).stdout)
+    one = api["paths"]["/menus/{menu_id}"]["get"]
+    print("step 8 /docs:", one["summary"], sorted(one["responses"]), api["components"]["schemas"]["MenuIn"]["properties"]["name"]["examples"])
+    POL = json.load(open(os.path.join(HERE, "out", "polish.json")))["code"]["errors"]
+    print("same as the slides" if {f: read(f) for f in POL} == POL else "DIFFERENT from the slides")
+    for f, text in END.items():
+        save(f, text)
 finally:
     os.killpg(srv.pid, signal.SIGINT)
     srv.wait(30)
