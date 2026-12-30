@@ -426,9 +426,9 @@
    " POST /api/orders 201 in 7ms (next.js: 0.9ms, application-code: 7ms)"
   ],
   "screens_changed": [
-   "Files /home/claude/woogi-kang/ax-engineer-roadmap/training/220-next-layers/start/app/api/orders/route.ts and /Users/haneul/practice/next-layers/app/api/orders/route.ts differ",
-   "Files /home/claude/woogi-kang/ax-engineer-roadmap/training/220-next-layers/start/app/cart/actions.ts and /Users/haneul/practice/next-layers/app/cart/actions.ts differ",
-   "Files /home/claude/woogi-kang/ax-engineer-roadmap/training/220-next-layers/start/components/CartList.tsx and /Users/haneul/practice/next-layers/components/CartList.tsx differ"
+   "Files /Users/haneul/start/220-next-layers/start/app/api/orders/route.ts and /Users/haneul/practice/next-layers/app/api/orders/route.ts differ",
+   "Files /Users/haneul/start/220-next-layers/start/app/cart/actions.ts and /Users/haneul/practice/next-layers/app/cart/actions.ts differ",
+   "Files /Users/haneul/start/220-next-layers/start/components/CartList.tsx and /Users/haneul/practice/next-layers/components/CartList.tsx differ"
   ],
   "closed_log": [
    " Cache  카페 API에 메뉴를 물어요",
