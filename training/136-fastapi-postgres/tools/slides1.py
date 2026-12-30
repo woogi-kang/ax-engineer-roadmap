@@ -37,7 +37,7 @@ c2, o2, s2 = cmdout("why", "curl -X POST localhost:8000/orders")
 c3, o3, s3 = cmdout("why", "curl localhost:8000/products")
 r1 = kinds(o1)
 rows = [("cmd", c1), r1[0], ("dim", "(헤더 4줄은 생략했어요)"), r1[-1], ("cmd", c2), ("out", o2), ("cmd", c3), ("out", o3)]
-tc = T(96, 196, 1728, rows, 24, "요청을 보내는 터미널", min_fs=21)
+tc = T(96, 196, 1728, rows, 20, "요청을 보내는 터미널", min_fs=20)
 o.append(tc.html())
 o.append(tc.box(1, 1, "201 Created", RESP))
 o.append(tc.mark(1, 3, '"name":"지우개"', SRV))

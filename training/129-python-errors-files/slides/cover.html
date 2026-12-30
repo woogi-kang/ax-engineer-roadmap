@@ -3,15 +3,15 @@
 <h1 data-build-in="slam order 1" style="font-size:86px;font-weight:900;line-height:1.1;color:#F6F5F1">파이썬 보충<br>예외, 파일,<br>타입 힌트</h1>
 <p style="font-size:40px;line-height:1.4;color:#BFC6D4">FastAPI를 시작하기 전에<br>익혀 둘 문법</p>
 <div id="cov-code" style="position:absolute;left:880px;top:250px;width:920px;height:580px;background:#252B36;border-radius:24px;padding:44px 52px;display:flex;flex-direction:column;justify-content:center;gap:4px">
-<p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;line-height:1.45;color:#8FB4F2;white-space:pre">try:</p>
-<p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;line-height:1.45;color:#E6E9EF;white-space:pre">    orders = load_orders()</p>
-<p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;line-height:1.45;color:#F2C48D;white-space:pre">except FileNotFoundError:</p>
-<p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;line-height:1.45;color:#E6E9EF;white-space:pre">    orders = []</p>
-<p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;line-height:1.45;color:#E6E9EF;white-space:pre">&#160;</p>
-<p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;line-height:1.45;color:#8FD8DE;white-space:pre">with open("orders.json", "w") as f:</p>
-<p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;line-height:1.45;color:#E6E9EF;white-space:pre">    json.dump(orders, f)</p>
-<p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;line-height:1.45;color:#E6E9EF;white-space:pre">&#160;</p>
-<p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;line-height:1.45;color:#E6A6C8;white-space:pre">def add_order(product: str, qty: int) -&gt; int:</p>
+<p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;line-height:1.45;color:#8FB4F2;white-space:pre">try:</p>
+<p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;line-height:1.45;color:#E6E9EF;white-space:pre">    orders = load_orders()</p>
+<p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;line-height:1.45;color:#F2C48D;white-space:pre">except FileNotFoundError:</p>
+<p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;line-height:1.45;color:#E6E9EF;white-space:pre">    orders = []</p>
+<p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;line-height:1.45;color:#E6E9EF;white-space:pre">&#160;</p>
+<p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;line-height:1.45;color:#8FD8DE;white-space:pre">with open("orders.json", "w") as f:</p>
+<p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;line-height:1.45;color:#E6E9EF;white-space:pre">    json.dump(orders, f)</p>
+<p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;line-height:1.45;color:#E6E9EF;white-space:pre">&#160;</p>
+<p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:30px;font-weight:700;line-height:1.45;color:#E6A6C8;white-space:pre">def add_order(product: str, qty: int) -&gt; int:</p>
 </div>
 <div data-build-in="shine order 1" data-target="cov-code" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
 <aside>주문을 받아 파일에 저장하는 프로그램을 만들면서 FastAPI에 필요한 파이썬 문법을 배워요. 오류가 나도 프로그램이 멈추지 않게 하는 try와 except, 프로그램이 끝난 뒤에도 주문을 남기는 파일과 JSON, 함수가 받을 값과 반환할 값을 적는 타입 힌트예요. 파일 읽기와 raise는 파이썬 18강과 19강에서 잠깐 썼는데, 이번에 자세히 다뤄요. 오른쪽 코드에는 세 문법을 색으로 나눠 표시했어요. FastAPI에서는 요청으로 들어온 값을 검사하고 데이터를 저장할 때 이 문법을 써요.</aside>

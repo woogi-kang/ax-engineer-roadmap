@@ -313,7 +313,7 @@ def cover(lines, h1, sub, note, accent="#F2B27A", h1size=92):
            f'<p style="font-size:40px;line-height:1.4;color:#BFC6D4">{sub}</p>']
     cov.append('<div id="cov-code" style="position:absolute;left:880px;top:250px;width:920px;height:580px;background:#252B36;border-radius:24px;padding:44px 52px;display:flex;flex-direction:column;justify-content:center;gap:4px">')
     for line, c in lines:
-        cov.append(p(f"font-family:{MONO};font-size:32px;font-weight:700;line-height:1.45;color:{c};white-space:pre", e(line) if line else "&#160;"))
+        cov.append(p(f"font-family:{MONO};font-size:30px;font-weight:700;line-height:1.45;color:{c};white-space:pre", e(line) if line else "&#160;"))
     cov.append('</div>')
     cov.append(shine(1, "cov-code"))
     W("cover", cov, note, ("intro", "들어가기"))

@@ -123,7 +123,7 @@ W("rest", o, "먼저 보이는 것은 주소에 할 일까지 적은 방식이�
 
 # the API sheet
 o = [sec("api")] + head(P6, "연습 서버의 API 명세")
-cols = [("메서드", 200), ("주소", 300), ("보내는 본문", 470), ("성공", 330), ("실패", 428)]
+cols = [("메서드", 200), ("주소", 270), ("보내는 본문", 500), ("성공", 330), ("실패", 428)]
 AR = [("GET", "/products", "(쿼리 maxPrice)", "200 상품 목록", "400 숫자가 아닌 maxPrice"),
       ("GET", "/products/{id}", "", "200 상품 하나", "404 없는 번호"),
       ("GET", "/orders", "", "200 주문 목록", ""),
@@ -156,7 +156,7 @@ o.append(tag(1240, ef.cy(iM), "-X POST", REQ, 1, 28, mono=True))
 o.append(ef.tint(2, iH, 1, HDR, 0.3))
 o.append(tag(1240, ef.cy(iH), '-H "Content-Type: …"', HDR, 2, 28, mono=True))
 o.append(ef.tint(3, iB, 1, BODY, 0.3))
-o.append(tag(1240, ef.cy(iB), "-d '{…}' (자바스크립트 7강의 JSON.stringify)", BODY, 3, 28, mono=False))
+o.append(tag(1240, ef.cy(iB), "-d '{…}' (자바스크립트 7강의 JSON.stringify)", BODY, 3, 26, mono=False))
 tm = Term(1240, 620, 584, [("cmd", "node main.js")] + out_rows("post"), 20, "터미널 · node", fade(4))
 o.append(tm.html())
 o.append(tm.mark(5, 1, "201 Created", RESP))

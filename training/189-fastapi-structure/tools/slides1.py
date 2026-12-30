@@ -136,7 +136,7 @@ for k, (t_, c) in enumerate(STP):
     o.append(badge(bx, yy, k + 1, c, k + 1 if k < 3 else 3, 36))
     o.append(p(f"position:absolute;left:{bx + 52}px;top:{yy}px;font-size:24px;line-height:36px;color:{INK};white-space:nowrap", e(t_), fade(k + 1 if k < 3 else 3)))
 cl, cl2 = SC["try_circular"][0]["server"], SC["try_circular"][1]["server"]
-ts = S_(96, 616, 1728, tail(cl, 5), 21, attrs=fade(4))
+ts = S_(96, 616, 1728, tail(cl, 5), 15, attrs=fade(4), min_fs=15)
 o.append(ts.html())
 o.append(ts.under(4, next(k for k, (_, t) in enumerate(ts.lines) if t.startswith("ImportError")), "cannot import name 'PRODUCT_COLS' from 'main'", RED))
 o.append(tag(96, ts.top + ts.h + 40, "서버를 종료하고 다시 실행하면 원인도 나와요", SUB, 5, 25, lead=False))
@@ -217,13 +217,13 @@ W("models", o, "모델부터 옮겨요. 모델은 우리가 만든 다른 코드
 
 o = [sec("order")] + head(P3, "저장하는 순서: 새 파일을 먼저, main.py를 나중에")
 TO = SC["try_order"]
-ts1 = S_(96, 262, 1728, tail(TO[0]["server"], 4), 24, attrs=fade(1), title="서버 터미널 · main.py를 먼저 저장했을 때")
+ts1 = S_(96, 262, 1728, tail(TO[0]["server"], 4), 25, attrs=fade(1), title="서버 터미널 · main.py를 먼저 저장했을 때")
 o.append(p(f"position:absolute;left:96px;top:200px;font-size:30px;font-weight:700;color:{RED}", "main.py를 먼저 저장하면 아직 없는 models.py를 찾다가 멈춰요", ))
 o.append(ts1.html())
 o.append(ts1.box(1, len(ts1.lines) - 1, "ModuleNotFoundError: No module named 'models'", RED))
 y2 = ts1.top + ts1.h + 44
 o.append(p(f"position:absolute;left:96px;top:{y2}px;font-size:30px;font-weight:700;color:{GR}", "models.py를 저장하면 서버가 자동으로 다시 시작돼요", fade(2)))
-ts2 = S_(96, y2 + 62, 1728, [l for l in TO[1]["server"]], 24, attrs=fade(2))
+ts2 = S_(96, y2 + 62, 1728, [l for l in TO[1]["server"]], 25, attrs=fade(2))
 o.append(ts2.html())
 o.append(ts2.mark(3, ts2.find("Application startup complete"), "Application startup complete.", GR))
 o.append(caption(ts2.top + ts2.h + 36, "서버를 종료하지 말고, 빠진 파일을 저장한 뒤 맨 아래 줄을 확인하세요", 4, size=30))
@@ -231,7 +231,7 @@ W("order", o, "main.py를 먼저 저장하면 아직 없는 models.py를 불러�
 
 o = [sec("db")] + head(P3, "DB 주소, 열 이름, get_conn을 모은 db.py") + [strip(1)]
 DB1 = STEP["db"]["db.py"]
-e1 = PYED(96, 190, 1728, DB1, 1, len(DB1), 21, fname="db.py")
+e1 = PYED(96, 190, 1728, DB1, 1, len(DB1), 20, fname="db.py")
 n = upto(M2, "from models")
 o.append(e1.html())
 o.append(e1.boxw(1, 3, "password=cafe1234", RED, 4))
@@ -273,7 +273,7 @@ W("router", o, "APIRouter는 경로 함수를 모아 두는 객체예요. 화면
 o = [sec("prefix")] + head(P4, 'prefix="/products"는 이 라우터의 모든 경로 앞에 붙어요')
 MN = END["products.py"]
 i_rt = next(k for k, l in enumerate(MN) if l.startswith("router"))
-e1 = PYED(96, 196, 1728, MN, i_rt + 1, i_rt + 1, 34, fname="products.py")
+e1 = PYED(96, 196, 1728, MN, i_rt + 1, i_rt + 1, 35, fname="products.py")
 o.append(e1.html())
 o.append(e1.boxw(1, 0, 'prefix="/products"', GR, 4))
 o.append(e1.under(3, 0, 'tags=["상품"]', PUR))
@@ -298,7 +298,7 @@ e2 = PYED(975, 196, 849, MN, i_rt + 4, i_rt + 4, 30, fname="products.py", lines=
 o += [e1.html(), e2.html()]
 o.append(e1.boxw(1, 0, '"/"', RED, 4)); o.append(e2.boxw(1, 0, '""', GR, 4))
 r0 = no_headers([("cmd", SL[1]["cmd"])] + kinds(clean(SL[1]["out"]).rstrip("\n")), ("location",))
-t1 = T(96, e1.top + e1.h + 28, 849, [r for r in r0 if r[1] != ""], 26, "터미널 · curl", fade(2))
+t1 = T(96, e1.top + e1.h + 28, 849, [r for r in r0 if r[1] != ""], 25, "터미널 · curl", fade(2))
 B1 = row_of("before", "curl localhost:8000/products")
 t2 = T(975, t1.top, 849, [("cmd", B1["cmd"]), ("out", clean(B1["out"]))], 22, "터미널 · curl", fade(3), min_fs=20)
 o += [t1.html(), t2.html()]
@@ -306,7 +306,7 @@ o.append(t1.box(2, 1, "307 Temporary Redirect", RED))
 i_loc = next(k for k, (kk, t) in enumerate(t1.lines) if t.startswith("location"))
 o.append(t1.under(2, i_loc, t1.lines[i_loc][1], OR))
 yb = max(t1.top + t1.h, t2.top + t2.h) + 40
-o.append(big_label(96, yb, 849, "상품 대신 /products/로 다시 요청하라는 307이 와요. curl은 다시 요청하지 않아서 본문이 비어 있어요", RED, 2, 28))
+o.append(big_label(96, yb, 849, "상품 목록 대신 /products/로 다시 요청하라는 307이 와요. curl은 다시 요청하지 않아서 본문이 비어 있어요", RED, 2, 28))
 o.append(big_label(975, yb, 849, "주소와 응답이 9강과 같아요", GR, 3, 28))
 o.append(table(96, yb + 130, 1728, [("함수 위에 적은 경로", 620), ("실제 주소", 620), ("/products로 요청하면", 488)],
                [['@router.get("/")', "/products/", "307"], ['@router.get("")', "/products", "200"]], 28, 80, attrs=fade(4), colors={(0, 1): RED, (0, 2): RED, (1, 1): GR, (1, 2): GR}, mono_cols=(0, 1, 2)))
@@ -370,7 +370,8 @@ def shot(name, crop):
 o = [sec("docs")] + head(P4, "/docs에서 상품과 주문으로 묶인 경로")
 DH = 750
 DW = int(DH * 900 / 830)
-for x, name, t_, c, od in ((96, "docs137.png", "나누기 전", GRAY, None), (976, "docs189.png", "나눈 뒤", GR, 1)):
+# the last px row to show: between two schema rows on the left, above the Schemas box on the right
+for x, name, t_, c, od, end_ in ((96, "docs137.png", "나누기 전", GRAY, None, 1620), (976, "docs189.png", "나눈 뒤", GR, 1, 1600)):
     o.append(p(f"position:absolute;left:{x}px;top:184px;font-size:28px;font-weight:700;color:{c}", t_, fade(od) if od else ""))
-    o.append(f'<div{fade(od) if od else ""} style="position:absolute;left:{x}px;top:236px;width:848px;height:{DH}px;border-radius:14px;overflow:hidden;background:#FFFFFF;border:3px solid {LINE};box-sizing:border-box"><img src="{shot(name, (30, 90, 1770, 90 + int(1740 * (DH - 6) / 842)))}" style="width:842px"></div>')
+    o.append(f'<div{fade(od) if od else ""} style="position:absolute;left:{x}px;top:236px;width:848px;height:{DH}px;border-radius:14px;overflow:hidden;background:#FFFFFF;border:3px solid {LINE};box-sizing:border-box"><img src="{shot(name, (30, 90, 1770, end_))}" style="display:block;width:842px"></div>')
 W("docs", o, "브라우저에서 localhost:8000/docs를 열어요. 나누기 전에는 모든 경로가 default 아래에 있었어요. 지금은 tags에 적은 상품과 주문으로 묶이고, tags가 없는 home만 default에 남아요. 경로의 수와 주소는 바뀌지 않았어요. 화면 개발자도 보는 문서라서 tags에는 팀이 함께 쓰는 이름을 적어요. 설명과 예시, 오류 응답을 적는 방법은 34쪽부터 나와요. 두 화면은 나누기 전과 후의 서버를 실제 Chromium으로 열어 찍었어요.")

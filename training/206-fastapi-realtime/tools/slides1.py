@@ -124,7 +124,7 @@ for k, (cap, rows_, c, od) in enumerate((("화면을 열었을 때", [], SUB, No
     o.append(drawn(x_, 236, 552, 210, "출고 태블릿", "들어온 주문", None, rows_, od, empty="주문 없음"))
 st_ = SC["still"]
 o.append(p(f"position:absolute;left:96px;top:456px;font-size:22px;color:{GRAY}", "위의 세 화면은 설명용 그림이고, 아래 터미널은 실제로 실행한 결과예요"))
-t1 = T(96, 506, 1728, [("cmd", st_[0]["cmd"]), ("out", st_[0]["out"]), ("cmd", st_[1]["cmd"]), ("ok", st_[1]["out"]), ("cmd", st_[2]["cmd"]), ("out", st_[2]["out"])], 24, "요청을 보내는 터미널 · shop-api", soft=True, min_fs=24)
+t1 = T(96, 506, 1728, [("cmd", st_[0]["cmd"]), ("out", st_[0]["out"]), ("cmd", st_[1]["cmd"]), ("ok", st_[1]["out"]), ("cmd", st_[2]["cmd"]), ("out", st_[2]["out"])], 25, "요청을 보내는 터미널 · shop-api", soft=True, min_fs=25)
 o.append(t1.html())
 o.append(t1.box(1, t1.find('{"id"'), st_[1]["out"], OR))
 o.append(t1.box(2, t1.find('[{"id"'), st_[2]["out"], SRV))
@@ -175,19 +175,19 @@ P2 = "2. SSE로 새 주문 보내기"
 TK = F["tick.py"]
 tk = FACTS["tick"]
 o = [sec("tiny")] + head(P2, "yield를 실행할 때마다 값이 바로 전송돼요")
-ed = PYED(96, 196, 960, TK, 1, len(TK), 27, fname="tick.py")
+ed = PYED(96, 196, 960, TK, 1, len(TK), 25, fname="tick.py")
 o.append(ed.html())
 i1, i2 = ed.find("response_class"), ed.find("yield")
 o.append(ed.boxw(1, i1, "response_class=EventSourceResponse", SSE))
 o.append(ed.boxw(2, i2, 'yield {"number": number}', OR))
-t1 = T(1100, 196, 724, [("cmd", SC["tick"][0]["cmd"])] + srows([l for _, l in tk]), 26, "요청을 보내는 터미널 · shop-api", fade(2))
+t1 = T(1100, 196, 724, [("cmd", SC["tick"][0]["cmd"])] + srows([l for _, l in tk]), 25, "요청을 보내는 터미널 · shop-api", fade(2))
 o.append(t1.html())
 for k, (s_, l) in enumerate(tk):
     if l.startswith("data:"):
         o.append(tag(t1.xs(k + 1, l) + 34, t1.y(k + 1), f"{s_:.1f}초", lt(OR), 3, 26))
-o.append(note_box(1100, t1.top + t1.h + 34, 724, m("EventSourceResponse", SSE) + "<br>응답을 끝내지 않고 값을 나눠 보내는 클래스예요. FastAPI에 들어 있어요", SSE, 1, 28))
-o.append(note_box(1100, t1.top + t1.h + 200, 724, m("yield", OR) + "<br>8강의 get_conn에서도 썼어요. 여기서는 값을 하나 보내고 다음 줄을 이어서 실행해요", OR, 2, 28))
-o.append(note_box(1100, t1.top + t1.h + 366, 724, m("curl -N", CLI) + "<br>받은 내용을 모아 두지 않고 바로 출력해요", CLI, 3, 28))
+o.append(note_box(1100, t1.top + t1.h + 24, 724, m("EventSourceResponse", SSE) + "<br>응답을 끝내지 않고 값을 나눠 보내는 클래스예요. FastAPI에 들어 있어요", SSE, 1, 28))
+o.append(note_box(1100, t1.top + t1.h + 172, 724, m("yield", OR) + "<br>8강의 get_conn에서도 썼어요. 여기서는 값을 하나 보내고 다음 줄을 이어서 실행해요", OR, 2, 28))
+o.append(note_box(1100, t1.top + t1.h + 320, 724, m("curl -N", CLI) + "<br>받은 내용을 모아 두지 않고 바로 출력해요", CLI, 3, 28))
 o.append(why("return은 값을 한 번 반환하고 함수를 끝내서, 여러 번 보내려면 yield를 써야 해요.", 4))
 W("tiny", o, "가장 작은 예제예요. 1을 보내고 1초 쉬고, 2를 보내고 1초 쉬어요. 오른쪽 숫자는 각 줄이 도착한 시각이에요. 세 줄이 3초 뒤에 한꺼번에 오지 않고 1초 간격으로 왔어요. response_class에는 이 주소가 어떤 응답을 보내는지 적어요. 쉬는 동안 다른 요청을 처리하도록 15강의 await asyncio.sleep을 썼어요. curl은 받은 글자를 모았다가 출력할 때가 있어서 -N을 붙여요. 이 파일은 쇼핑몰 앱과 상관없는 연습용이에요. uv run fastapi dev tick.py로 실행하고, 확인한 뒤 서버를 종료하고 지워요.")
 
@@ -210,7 +210,7 @@ W("wire", o, "SSE 응답은 글자예요. data: 뒤에 값을 적고 빈 줄로 
 KF = F["k/forever"]
 a_ = line_no(KF, "@router.get(") + 1
 o = [sec("kitchen_code")] + head(P2, "1초마다 찾아서 새 주문만 보내는 packing.py")
-ed = PYED(96, 190, 1728, KF, a_, len(KF), 27)
+ed = PYED(96, 190, 1728, KF, a_, len(KF), 25)
 o.append(ed.html())
 i1, i2, i3, i4 = ed.find("dependencies"), ed.find("while True"), ed.find("to_thread"), ed.find("yield")
 o.append(ed.boxw(1, i1, "Depends(get_admin)", PUR))
@@ -230,10 +230,10 @@ kf = FACTS["packing"]
 kl = kf["lines"]
 o = [sec("kitchen_run")] + head(P2, "주문을 넣으면 연결해 둔 터미널에 바로 나와요")
 r_ = SC["packing"][0]
-t1 = T(96, 196, 1728, [("cmd", r_["cmd"])] + srows([l for _, l in kl if l]), 28, "관리자 터미널 · 연결을 유지하는 중")
+t1 = T(96, 196, 1728, [("cmd", r_["cmd"])] + srows([l for _, l in kl if l]), 30, "관리자 터미널 · 연결을 유지하는 중")
 o.append(t1.html())
 ko = SC["packing_order"][0]
-t2 = T(96, t1.top + t1.h + 28, 1728, [("cmd", ko["cmd"]), ("ok", ko["out"])], 26, "고객 터미널", fade(1), min_fs=26)
+t2 = T(96, t1.top + t1.h + 28, 1728, [("cmd", ko["cmd"]), ("ok", ko["out"])], 25, "고객 터미널", fade(1), min_fs=25)
 o.append(t2.html())
 i_ = t1.find("data:")
 dt_ = next(s for s, l in kl if l.startswith("data:")) - kf["sent"]
@@ -248,16 +248,16 @@ W("kitchen_run", o, f"한 터미널은 연결해 둔 채로 두고 다른 터미
 DBP = F["s206/db.py"]
 o = [sec("connect")] + head(P2, "데이터베이스에는 새 주문을 찾을 때만 연결해요")
 a1, z1 = rng(DBP, "def connect", "        yield conn")
-e1 = PYED(96, 190, 940, DBP, a1, z1, 27, fname="db.py")
+e1 = PYED(96, 190, 940, DBP, a1, z1, 25, fname="db.py")
 a2, z2 = fn_range(KF, "def find_new_orders")
-e2 = PYED(96, e1.top + e1.h + 22, 1728, KF, a2, z2, 27)
+e2 = PYED(96, e1.top + e1.h + 22, 1728, KF, a2, z2, 25)
 o.append(e1.html()); o.append(e2.html())
 o.append(e1.boxw(1, 0, "def connect():", CONN))
 o.append(e2.boxw(2, e2.find("with connect()"), "with connect() as conn:", CONN))
 o.append(tag(e2.end(e2.find("with connect()")) + 40, e2.cy(e2.find("with connect()")), "찾고 나면 연결을 닫아요", lt(CONN), 2, 26))
 o.append(note_box(1080, 200, 744, m("connect", CONN) + "를 " + m("get_conn", CONN) + "에서 분리했어요<br>잠깐만 연결하는 곳에서도 호출하려고요", CONN, 1, 28))
 yy = e2.top + e2.h + 26
-e3 = PYED(96, yy, 1728, None, 1, 1, 27, lines=[l.strip() for l in KF if "to_thread" in l], attrs=fade(3))
+e3 = PYED(96, yy, 1728, None, 1, 1, 25, lines=[l.strip() for l in KF if "to_thread" in l], attrs=fade(3))
 e3.start = next(k for k, l in enumerate(KF) if "to_thread" in l) + 1
 o.append(e3.html())
 o.append(e3.boxw(3, 0, "asyncio.to_thread(find_new_orders, last_id)", OR))
@@ -279,12 +279,12 @@ o.append(e1.html())
 t1 = T(96, e1.top + e1.h + 24, 740, [("cmd", nt["cmd"])] + no_headers(kinds(clean(nt["out"]))), 27, "요청을 보내는 터미널 · 토큰 없이", fade(1))
 o.append(t1.html())
 o.append(t1.box(1, 1, "401", RED))
-o.append(p(f"position:absolute;left:870px;top:190px;font-size:30px;font-weight:700;color:{SRV}", "나눠 드린 packing.html", fade(2)))
-e2 = PYED(870, 240, 954, None, i_ + 1, i_ + 3, 26, lines=FW, fname="packing.html", lang="JS", attrs=fade(2), min_fs=16)
+o.append(p(f"position:absolute;left:848px;top:190px;font-size:30px;font-weight:700;color:{SRV}", "나눠 드린 packing.html", fade(2)))
+e2 = PYED(848, 240, 976, None, i_ + 1, i_ + 3, 20, lines=FW, fname="packing.html", lang="JS", attrs=fade(2), min_fs=16)
 o.append(e2.html())
 o.append(e2.under(2, 1, "Authorization", PUR))
 yy = max(t1.top + t1.h, e2.top + e2.h) + 40
-o.append(note_box(870, e2.top + e2.h + 40, 954, m("fetch", CLI) + "는 헤더를 직접 적을 수 있고, 조금씩 오는 응답도 읽을 수 있어요", CLI, 2, 28))
+o.append(note_box(848, e2.top + e2.h + 40, 976, m("fetch", CLI) + "는 헤더를 직접 적을 수 있고, 조금씩 오는 응답도 읽을 수 있어요", CLI, 2, 28))
 o.append(table(96, yy, 1728, [("", 380), ("EventSource", 640), ("fetch", 708)],
                [["토큰 헤더", "적을 곳이 없어요", "headers에 적어요"], ["끊겼을 때", "브라우저가 다시 연결해요", "while로 다시 연결하는 코드를 써요"], ["알맞은 곳", "로그인이 필요 없는 알림, 쿠키로 로그인하는 사이트", "토큰으로 로그인하는 우리 문구"]], 27, 78, attrs=STAGGER(3, 110), colors={(0, 1): RED, (0, 2): SRV}))
 W("eventsource", o, "SSE를 검색하면 브라우저에 들어 있는 EventSource가 먼저 나와요. 한 줄이면 연결되지만 헤더를 적을 곳이 없어서 토큰을 보낼 수 없고, 우리 서버는 401로 응답해요. 토큰을 주소 뒤에 물음표로 붙이는 예제도 있는데, 주소는 서버 로그와 방문 기록에 남으니 권하지 않아요. fetch는 헤더를 적을 수 있고 조금씩 오는 응답도 읽어요. 대신 끊겼을 때 다시 연결하는 코드를 직접 써야 해서 packing.html에 넣어 뒀어요. 쿠키로 로그인하는 사이트라면 브라우저가 쿠키를 함께 보내니 EventSource가 편해요.")
@@ -327,7 +327,7 @@ e1 = PYED(96, 190, 860, MD, i_ + 1, i_ + 2, 28, fname="models.py")
 o.append(e1.html())
 o.append(e1.boxw(1, 1, 'Literal["접수", "완료"]', OR))
 a_, z_ = fn_range(OP, "def change_status")
-e2 = PYED(96, e1.top + e1.h + 20, 1140, OP, a_, z_, 24, fname="orders.py")
+e2 = PYED(96, e1.top + e1.h + 20, 1140, OP, a_, z_, 20, fname="orders.py", lh=1.65)
 o.append(e2.html())
 o.append(e2.under(2, e2.find("@router.patch"), "Depends(get_admin)", PUR))
 o.append(note_box(1000, 200, 824, m("Literal", OR) + "<br>적어 둔 문자열만 받아요. 다른 값에는 FastAPI가 422로 응답해요", OR, 1, 28))
@@ -346,8 +346,8 @@ ids = [json.loads(clean(r["out"]))["id"] for r in SC["resume_orders"]]
 o = [sec("resume")] + head(P3, "마지막 번호를 보내면 끊긴 뒤의 주문부터 받아요")
 def srv_rows(r):
     return [("cmd", r["cmd"])] + srows([l for l in clean(r["out"]).split("\n") if l])
-t1 = T(96, 184, 1728, srv_rows(ra), 21, "번호 없이 연결하면 접수된 주문을 모두 받아요")
-t2 = T(96, t1.top + t1.h + 18, 1728, srv_rows(rl), 21, f"{ids[0]}번까지 받았다고 보내면", fade(1))
+t1 = T(96, 184, 1728, srv_rows(ra), 20, "번호 없이 연결하면 접수된 주문을 모두 받아요")
+t2 = T(96, t1.top + t1.h + 18, 1728, srv_rows(rl), 20, f"{ids[0]}번까지 받았다고 보내면", fade(1))
 o.append(t1.html()); o.append(t2.html())
 o.append(t2.box(1, t2.find("Last-Event-ID"), f"Last-Event-ID: {ids[0]}", PUR))
 o.append(tag(t1.xs(1, t1.lines[1][1]) + 60, t1.y(3), f"{len(ids)}건", lt(OR), None, 28))

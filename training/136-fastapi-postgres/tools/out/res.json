@@ -755,7 +755,7 @@
    },
    {
     "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo -c 'SELECT * FROM orders'",
-    "out": " id | product_id | qty | status \n----+---------+-----+--------\n(0 rows)",
+    "out": " id | product_id | qty | status \n----+------------+-----+--------\n(0 rows)",
     "server": []
    },
    {
@@ -796,7 +796,7 @@
    },
    {
     "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo -c 'SELECT * FROM orders'",
-    "out": " id | product_id | qty | status \n----+---------+-----+--------\n  2 |          1 |   2 | 접수\n(1 row)",
+    "out": " id | product_id | qty | status \n----+------------+-----+--------\n  2 |          1 |   2 | 접수\n(1 row)",
     "server": []
    },
    {
@@ -1500,7 +1500,7 @@
    },
    {
     "cmd": "docker exec -it my-pg psql -U postgres -d shop_demo -c \"SELECT * FROM orders\"",
-    "out": " id | product_id | qty | status \n----+---------+-----+--------\n  1 |          5 |   1 | 접수\n(1 row)"
+    "out": " id | product_id | qty | status \n----+------------+-----+--------\n  1 |          5 |   1 | 접수\n(1 row)"
    }
   ],
   "lesson2": [

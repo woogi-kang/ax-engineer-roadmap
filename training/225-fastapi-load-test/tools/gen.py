@@ -100,7 +100,7 @@ o.append(note_box(990, yy, 834, "로그인을 마치고 상품을 보는 고객�
 d.save("noon", o, f"왼쪽은 아무도 없을 때 상품 목록을 한 번 요청한 시간이고, {PRODUCT1:.0f}밀리초예요. 오른쪽은 50명이 한꺼번에 가입하고 로그인하는 동안 잰 시간이에요. 상품 목록 요청 100개를 빠른 순서로 세웠을 때 95번째 요청이 {sec(B95)} 걸렸고, 뒤의 다섯 개는 그보다 더 걸렸어요. 서버 로그에도 1초를 넘긴 상품 목록 요청이 남아 있는데 상태 코드는 모두 200이에요. 상품 목록은 17강에서 Redis에 저장해 두어서 원래 빠른 주소예요. 그런데도 로그인이 몰리자 함께 느려졌어요. 로그는 시각과 요청 번호를 빼고 옮겼어요." + RUN)
 
 o = d.page("loadpy", P1, "19강의 load.py로는 이 문제가 보이지 않아요")
-t1 = T(96, 200, 1728, rows("loadpy", kind="ok"), 31, "~/shop-api", lh=1.6)
+t1 = T(96, 200, 1728, rows("loadpy", kind="ok"), 30, "~/shop-api", lh=1.6)
 o += [t1.html(), t1.box(1, None, "200 1500번", SRV), t1.box(1, None, f"1초에 {LP}번", OR)]
 yy = t1.top + t1.h + 54
 o.append(note_box(96, yy, 830, "상품 목록 하나만 요청했어요. " + b("로그인하는 고객이 없어요", RED) + ".", RED, 2, 36))
@@ -127,13 +127,13 @@ d.save("person", o, f"고객 한 명이 하는 일을 왼쪽부터 순서대로 
 o = d.page("rules", P2, "부하는 내 컴퓨터에서 켠 서버에만 보내요")
 o.append(card(96, 200, 834, 250, RED, "다른 사람의 서버에는 금지", "허락 없이 요청을 몰아 보내면 공격이에요. 배포한 우리 서버도 클라우드 회사의 규칙과 요금이 있어서 쓰지 않아요.", None, 38, 31))
 o.append(card(990, 200, 834, 250, SRV, "지워도 되는 데이터베이스만", "테스트하는 동안 고객과 주문이 수백 개 저장돼요. 25강의 " + m("shop_e2e", DB) + "를 다시 써요.", 1, 38, 31))
-t1 = T(96, 500, 1728, [("cmd", c) for c in ("cd ~/shop-api", "sed 's/shop_demo/shop_e2e/; /REDIS_URL/d' .env > .env.load", "echo 'REDIS_URL=redis://localhost:6379/2' >> .env.load", "echo .env.load | tee -a .gitignore .dockerignore")], 29, lh=1.65)
+t1 = T(96, 500, 1728, [("cmd", c) for c in ("cd ~/shop-api", "sed 's/shop_demo/shop_e2e/; /REDIS_URL/d' .env > .env.load", "echo 'REDIS_URL=redis://localhost:6379/2' >> .env.load", "echo .env.load | tee -a .gitignore .dockerignore")], 30, lh=1.6)
 o += [t1.html(), t1.box(2, 1, "s/shop_demo/shop_e2e/", DB), t1.box(2, 2, "6379/2", RED), t1.box(3, 3, ".gitignore", OR)]
 o.append(note_box(96, t1.top + t1.h + 44, 1728, m(".env", SRV) + "를 복사하면서 데이터베이스 이름과 Redis 번호만 바꿔요. 비밀번호가 있으니 " + b("커밋하거나 이미지에 넣으면 안 돼요", OR) + ".", OR, 3, 36))
 d.save("rules", o, "시작하기 전에 두 가지를 정해요. 첫째, 부하는 내 컴퓨터에서 켠 서버에만 보내요. 19강에서도 말한 규칙이에요. 다른 사람의 서버에 보내면 공격이고, 처벌받을 수도 있어요. 둘째, 지워도 되는 데이터베이스만 써요. 테스트할 때마다 고객 수십 명이 가입하고 주문을 넣기 때문이에요. 25강에서 만든 shop_e2e와 Redis 2번 데이터베이스를 그대로 써요. .env는 고치지 않고 .env.load 파일을 따로 만들어요. sed는 글자를 찾아 바꾸는 명령이에요. 데이터베이스 이름을 바꾸고 REDIS_URL 줄은 지운 다음, 2번 데이터베이스를 가리키는 줄을 새로 넣어요. 이 파일에도 데이터베이스 비밀번호가 있으니 .gitignore와 .dockerignore에 적어요. 25강을 안 했으면 README에 데이터베이스를 만드는 명령이 있어요.", part=("p2", "고객의 행동을 코드로 적기"))
 
 o = d.page("install", P2, "Locust 설치하고 서버 켜기")
-t1 = T(96, 200, 1728, [("cmd", "uv add --dev locust"), ("cmd", "uv run --env-file .env.load e2e_reset.py"), ("cmd", "uv run --env-file .env.load fastapi run --host 127.0.0.1")], 31, "첫 번째 터미널 · ~/shop-api", lh=1.75)
+t1 = T(96, 200, 1728, [("cmd", "uv add --dev locust"), ("cmd", "uv run --env-file .env.load e2e_reset.py"), ("cmd", "uv run --env-file .env.load fastapi run --host 127.0.0.1")], 30, "첫 번째 터미널 · ~/shop-api", lh=1.75)
 o += [t1.html(), t1.under(1, 0, "--dev", OR), t1.under(2, 1, "--env-file .env.load", DB), t1.box(3, 2, "fastapi run", SRV)]
 yy = t1.top + t1.h + 60
 for k, (h1, t_, c_) in enumerate((("--dev", "개발할 때만 쓰는 도구로 설치해요. 배포하는 이미지에는 들어가지 않아요.", OR), ("--env-file", "파일의 값을 환경 변수로 넣고 실행해요. 환경 변수가 .env보다 먼저 쓰여요.", DB), ("run", "dev는 파일을 저장하면 서버가 다시 시작돼요. 도중에 끊기지 않게 run으로 켜요.", SRV))):
@@ -168,7 +168,7 @@ d.save("onstart", o, "on_start는 고객이 접속할 때 한 번만 실행되�
 
 o = d.page("weights", P2, "상품 조회는 자주, 주문은 가끔")
 TS = FIRST[FIRST.index("    @task(6)"):].rstrip()
-c1 = C(96, 196, 1100, "\n".join(l[4:] for l in TS.split("\n")), "locustfile.py", 28, lh=1.5)
+c1 = C(96, 196, 1140, "\n".join(l[4:] for l in TS.split("\n")), "locustfile.py", 25, lh=1.5)
 o.append(c1.html())
 o += [c1.box(1, None, "@task(6)", CLI), c1.box(1, None, "@task(3)", CLI), c1.box(1, None, "@task(1)", SRV), c1.box(2, None, 'name="/products/{id}"', OR)]
 o.append(say(1250, 206, "열 번에 실행하는 횟수", INK, 34, 574, 1))
@@ -182,7 +182,7 @@ d.save("weights", o, "@task 옆의 숫자는 그 함수를 고르는 비율이�
 o = d.page("run", P2, "고객 50명을 한꺼번에 보내기")
 CMD = SC["before"][0]["cmd"]
 ls = [shorter(l) for l in out("before").split("\n") if "haneul/INFO" in l]
-t1 = T(96, 200, 1728, [("cmd", CMD)] + [("dim", l) for l in ls], 28, "두 번째 터미널 · ~/shop-api", lh=1.6)
+t1 = T(96, 200, 1728, [("cmd", CMD)] + [("dim", l) for l in ls], 30, "두 번째 터미널 · ~/shop-api", lh=1.6)
 o += [t1.html(), t1.box(1, 0, "-u 50", CLI), t1.box(2, 0, "-r 50", OR), t1.box(3, 0, "-t 15s", SRV)]
 yy = t1.top + t1.h + 50
 for k, (h1, t_, c_) in enumerate((("-u 50", "고객 수예요. users의 u예요.", CLI), ("-r 50", "1초에 접속하는 고객 수예요. 50이면 한꺼번에 들어와요.", OR), ("-t 15s", "15초 동안 재고 끝나요.", SRV))):
@@ -192,7 +192,7 @@ d.save("run", o, "서버를 켜 둔 채로 다른 터미널에서 실행해요. 
 
 o = d.page("webui", P2, "웹 화면에서는 언제 느렸는지 보여요")
 s_, h1 = base.shot(HERE, "ui", 96, 190, 1130, (150, 0, 2400, 170), url="127.0.0.1:8089")
-s2, h2 = base.shot(HERE, "ui", 96, 190 + h1 + 14, 1130, (150, 655, 1520, 1012))
+s2, h2 = base.shot(HERE, "ui", 96, 190 + h1 + 14, 1130, (150, 655, 1562, 1012))
 h_ = h1 + 14 + h2
 o += [s_, s2]
 o.append(note_box(1290, 210, 534, m("--headless", CLI) + "를 빼면 브라우저에서 볼 수 있어요.", CLI, None, 33))
@@ -200,7 +200,7 @@ o.append(note_box(1290, 340, 534, "모든 요청을 합친 그래프예요. 보�
 o.append(note_box(1290, 530, 534, b("모두가 로그인할 때", HASH) + " 가장 느려요. 최근 10초를 묶어 그려서 선은 늦게 내려와요.", HASH, 2, 32))
 t1 = T(96, 190 + h_ + 34, 1130, [("cmd", "uv run locust --web-host 127.0.0.1")], 29, lh=1.6)
 o.append(t1.html())
-d.save("webui", o, "같은 테스트를 웹 화면으로도 볼 수 있어요. --headless를 빼고 실행한 뒤 127.0.0.1:8089를 열어요. 고객 수와 1초에 접속할 고객 수를 적고 시작을 누르면 돼요. --web-host는 이 화면을 내 컴퓨터에서만 열리게 하는 옵션이에요. 적지 않으면 같은 와이파이를 쓰는 다른 사람도 이 화면을 열어 부하를 보낼 수 있어요. 그림은 Charts 탭의 응답 시간 그래프에서 앞쪽만 잘랐어요. 노란색 선이 가운데 값이고 보라색 선이 느린 5%예요. 모든 요청을 합친 숫자라서 오래 걸리는 로그인이 큰 비중을 차지해요. 선은 처음에 높이 올랐다가 바닥까지 내려와요. 최근 10초를 묶어서 그리기 때문에 실제보다 늦게 내려오고, 모두가 로그인을 마친 다음에는 빨라요. 표에는 언제 느렸는지가 나오지 않으니 원인을 찾을 때는 그래프도 같이 봐요.")
+d.save("webui", o, "같은 테스트를 웹 화면으로도 볼 수 있어요. --headless를 빼고 실행한 뒤 127.0.0.1:8089를 열어요. 고객 수와 1초에 접속할 고객 수를 적고 시작을 누르면 돼요. --web-host는 이 화면을 내 컴퓨터에서만 열리게 하는 옵션이에요. 적지 않으면 같은 와이파이를 쓰는 다른 사람도 이 화면을 열어 부하를 보낼 수 있어요. 그림은 Charts 탭의 응답 시간 그래프에서 앞쪽만 잘랐어요. 주황색 선이 가운데 값이고 보라색 선이 느린 5%예요. 모든 요청을 합친 숫자라서 오래 걸리는 로그인이 큰 비중을 차지해요. 선은 처음에 높이 올랐다가 바닥까지 내려와요. 최근 10초를 묶어서 그리기 때문에 실제보다 늦게 내려오고, 모두가 로그인을 마친 다음에는 빨라요. 표에는 언제 느렸는지가 나오지 않으니 원인을 찾을 때는 그래프도 같이 봐요.")
 
 # ================================================================ part 3
 o = d.page("result", P3, "결과 표 두 개 읽기")
@@ -229,7 +229,7 @@ o.append(note_box(96, 480, 830, "상품 목록을 본 100명을 " + b("빠른 �
 o.append(note_box(990, 480, 834, "뒤쪽 고객은 1초 안팎을 기다렸어요. 평균 " + b(f"{B['avg']}ms", OR) + "로는 이 고객들이 보이지 않아요.", RED, 3, 36))
 o.append(caption(700, "95번째 고객이 기다린 시간을 “느린 5%”라고 부르고, 이 값으로 판단해요", 4, size=44))
 o.append(say(96, 790, "책이나 다른 도구에서는 p95라고 적어요", SUB, 32, 1728, 4, 400))
-d.save("p95", o, f"상품 목록을 본 고객 100명을 빠른 순서로 세운 그림이에요. 초록은 바로 본 고객이고 노랑과 빨강은 기다린 고객이에요. 50번째 고객의 시간이 가운데 값이고 {B['p50']}밀리초예요. 95번째 고객은 {B['p95']:,}밀리초를 기다렸어요. 평균은 {B['avg']}밀리초인데, 바로 본 고객의 시간과도 기다린 고객의 시간과도 멀어요. 느리다는 문의는 뒤쪽 고객이 하기 때문에 부하 테스트에서는 95번째 고객의 시간을 봐요. 19강의 load.py가 출력한 느린 5%도 같은 값이에요. 100번째 값은 어쩌다 한 번 느린 요청까지 들어가서 실행할 때마다 크게 달라져요. 50명이 보낸 상품 목록 요청은 {B['reqs']}번이고, 그림은 비율에 맞춰 100명으로 바꿔 그렸어요.")
+d.save("p95", o, f"상품 목록을 본 고객 100명을 빠른 순서로 세운 그림이에요. 초록은 바로 본 고객이고 주황과 빨강은 기다린 고객이에요. 50번째 고객의 시간이 가운데 값이고 {B['p50']}밀리초예요. 95번째 고객은 {B['p95']:,}밀리초를 기다렸어요. 평균은 {B['avg']}밀리초인데, 바로 본 고객의 시간과도 기다린 고객의 시간과도 멀어요. 느리다는 문의는 뒤쪽 고객이 하기 때문에 부하 테스트에서는 95번째 고객의 시간을 봐요. 19강의 load.py가 출력한 느린 5%도 같은 값이에요. 100번째 값은 어쩌다 한 번 느린 요청까지 들어가서 실행할 때마다 크게 달라져요. 50명이 보낸 상품 목록 요청은 {B['reqs']}번이고, 그림은 비율에 맞춰 100명으로 바꿔 그렸어요.")
 
 o = d.page("time", P3, "오래 재면 느린 5%가 작게 나와요")
 o.append(table(96, 200, 1728, [("재는 시간", 480), ("상품 목록 요청 수", 500), ("느린 5%", 748)],
@@ -262,7 +262,7 @@ d.save("suspect", o, f"원인을 좁히려고 아무도 없을 때 하나씩 쟀
 
 o = d.page("turns", P4, "로그인이 연결 자리 열 개를 모두 차지해요")
 c1 = C(96, 196, 760, "\n".join([l for l in DBPY.split("\n") if l.startswith(("SIZE", "turns"))]) + "\n\n\n" + part_of(DBPY, "def get_conn"), "db.py", 27, lh=1.5)
-c2 = C(96, c1.top + c1.h + 24, 760, '@router.get(\n    "",\n    dependencies=[\n        Depends(wait_turn, scope="function")\n    ],\n)', "products.py", 27, lh=1.5)
+c2 = C(96, c1.top + c1.h + 24, 760, '@router.get(\n    "",\n    dependencies=[\n        Depends(wait_turn, scope="function")\n    ],\n)', "products.py", 25, lh=1.5)
 assert '@router.get("", dependencies=[Depends(wait_turn, scope="function")])' in step_file("s224", "products.py")
 o += [c1.html(), c2.html(), c1.box(1, None, "Semaphore(SIZE)", DB), c1.box(2, None, "wait_turn", DB), c2.box(3, None, "wait_turn", DB)]
 o.append(say(930, 196, "연결을 쓸 수 있는 자리 10개", DB, 32, 894, 1))
@@ -344,7 +344,7 @@ d.save("kinds", o, "지금까지는 첫 번째인 부하 테스트를 했어요.
 
 EM = L["empty"]["table"]
 o = d.page("empty", P5, "200명을 보냈더니 0ms로 통과했어요")
-t1 = T(96, 196, 1728, [("cmd", SC["empty"][0]["cmd"]), ("ok", limit_line("empty"))] + summary("empty", *[k for k in EM if k != "Aggregated"]) + [("cmd", "echo $?"), ("ok", str(SC["empty"][0]["exit"]))], 28, "고치기 전의 코드로", lh=1.5)
+t1 = T(96, 196, 1728, [("cmd", SC["empty"][0]["cmd"]), ("ok", limit_line("empty"))] + summary("empty", *[k for k in EM if k != "Aggregated"]) + [("cmd", "echo $?"), ("ok", str(SC["empty"][0]["exit"]))], 30, "고치기 전의 코드로", lh=1.45)
 o += [t1.html(), t1.box(1, 1, "0ms", RED), t1.box(2, t1.find("/products"), "0", RED)]
 yy = t1.top + t1.h + 46
 o.append(note_box(96, yy, 830,  m("/products", CLI) + "의 요청 수가 " + b("0", RED) + "이에요. 8초 동안 아무도 상품 목록을 요청하지 못했어요.", RED, 2, 36))

@@ -62,6 +62,11 @@ def tw(s, fs):
     return sum(fs * (0.92 if '가' <= ch <= '힣' else 0.6) for ch in s)
 
 
+def twr(s, fs):
+    """Width when the browser rounds each letter to whole pixels (Linux, Windows): the wider of that and tw()."""
+    return sum(max(fs * k, round(fs * k)) for k in (0.92 if '가' <= ch <= '힣' else 0.6 for ch in s))
+
+
 ANSI = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]|\x1b\]8;;[^\x1b]*\x1b\\")
 
 
@@ -115,12 +120,12 @@ def wrap(rows, w, fs):
     room = w - 48 - 4
     out = []
     for k, t in rows:
-        pre = tw("$ ", fs) if k == "cmd" else 0
-        if tw(t, fs) + pre <= room:
+        pre = twr("$ ", fs) if k == "cmd" else 0
+        if twr(t, fs) + pre <= room:
             out.append((k, t)); continue
         cur, first = "", True
         for ch in t:
-            if tw(cur + ch, fs) + (pre if first else 0) > room:
+            if twr(cur + ch, fs) + (pre if first else 0) > room:
                 out.append((k if first else ("werr" if k == "err" else "wrap"), cur)); cur, first = "", False
             cur += ch
         out.append((k if first else ("werr" if k == "err" else "wrap"), cur))
@@ -128,6 +133,7 @@ def wrap(rows, w, fs):
 
 
 PSQLROW = re.compile(r"\s*\d+ \|")
+CARET = re.compile(r"\s*[~^]+\s*$")
 
 
 class Term:
@@ -137,6 +143,10 @@ class Term:
         self.x, self.top, self.w, self.lines, self.fs, self.lh = x, y, w, lines, fs, lh
         self.title, self.attrs, self.tid = title, attrs, tid
         self.h = int(52 + 16 + len(lines) * fs * lh + 18)
+
+    def wide(self, i):
+        """psql rows and lines with a ^ line below them were padded for a terminal where Hangul takes two cells."""
+        return bool(PSQLROW.match(self.lines[i][1])) or (i + 1 < len(self.lines) and bool(CARET.match(self.lines[i + 1][1])))
 
     def y(self, i):
         return self.top + 52 + 16 + i * self.fs * self.lh + self.fs * self.lh / 2
@@ -151,8 +161,8 @@ class Term:
         return self.x0(i) + self.tw(i, prefix)
 
     def tw(self, i, s):
-        """Width of s on line i. psql pads its rows for a terminal where Hangul takes two cells, so those rows use 1.2 em."""
-        return tw(s, self.fs) + (0.28 * self.fs * len(re.findall("[가-힣]", s)) if PSQLROW.match(self.lines[i][1]) else 0)
+        """Width of s on line i. Rows padded for two-cell Hangul (see wide) use 1.2 em."""
+        return tw(s, self.fs) + (0.28 * self.fs * len(re.findall("[가-힣]", s)) if self.wide(i) else 0)
 
     def find(self, needle, nth=0):
         return [k for k, (_, t) in enumerate(self.lines) if needle in t][nth]
@@ -188,10 +198,10 @@ class Term:
         idt = f' id="{self.tid}"' if self.tid else ""
         lh = self.fs * self.lh
         rows = []
-        for kind, text in self.lines:
+        for i, (kind, text) in enumerate(self.lines):
             pre = p(f"font-family:{MONO};font-size:{self.fs}px;color:#8B949E;white-space:pre", "$&#160;") if kind == "cmd" else ""
             body = e(text).replace(" ", "&#160;")
-            if PSQLROW.match(text):
+            if self.wide(i):
                 body = re.sub("[가-힣]+", lambda m: f'<span style="letter-spacing:{0.28 * self.fs:.2f}px">{m.group(0)}</span>', body)
             if kind in BAR and "▕" in text:
                 a, b = text.split("▕", 1)
@@ -210,7 +220,7 @@ class Term:
 
 def T(x, y, w, rows, fs=24, title="요청을 보내는 터미널", attrs="", tid=None, min_fs=18, soft=True):
     """A terminal: the font shrinks to min_fs, then long lines soft-wrap."""
-    while fs > min_fs and max(tw(("$ " if k == "cmd" else "") + t, fs) for k, t in rows) > w - 52:
+    while fs > min_fs and max(twr(("$ " if k == "cmd" else "") + t, fs) for k, t in rows) > w - 52:
         fs -= 1
     if soft:
         rows = wrap(rows, w, fs)

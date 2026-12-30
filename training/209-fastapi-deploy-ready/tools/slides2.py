@@ -51,8 +51,8 @@ o.append(why("세마포어를 거치지 않아요. 요청이 몰려도 서버의
 W("health", o, "health.py는 풀에서 연결을 하나 빌려 SELECT 1을 보내요. 테이블을 읽지 않는 짧은 SQL이라 자주 실행해도 부담이 작아요. 연결을 얻지 못하면 PoolTimeout이, 연결을 얻은 뒤 SQL을 보내다 실패하면 psycopg의 Error가 나요. 둘 다 잡아서 503으로 응답해요. 500은 코드에서 예상하지 못한 오류가 났다는 뜻이고, 503은 지금은 처리할 수 없으니 나중에 다시 요청하라는 뜻이에요. 확인하는 쪽도 오래 기다리지 않기 때문에 제한 시간을 2초로 짧게 정했어요. Redis와 택배사는 확인하지 않아요. 꺼져 있어도 상품을 조회하고 주문할 수 있기 때문이에요. 다만 Redis가 꺼져 있는 동안 들어온 주문은 영수증 메일이 나가지 않으니, cache.py의 경고를 보면 바로 다시 실행해야 해요. 꺼지면 서비스를 할 수 없는 것만 /health에서 확인하세요.")
 
 o = [sec("ask_health")] + head(P5, "클라우드가 몇 초마다 /health를 확인해요")
-t1 = T(96, 196, 850, heads(HL[0]), 26, "데이터베이스가 실행 중일 때")
-t2 = T(974, 196, 850, heads(HL[1]), 26, "데이터베이스를 종료했을 때", fade(1))
+t1 = T(96, 196, 850, heads(HL[0]), 25, "데이터베이스가 실행 중일 때")
+t2 = T(974, 196, 850, heads(HL[1]), 25, "데이터베이스를 종료했을 때", fade(1))
 o.append(t1.html()); o.append(t2.html())
 o.append(t1.mark(1, 1, "200 OK", SRV)); o.append(t2.mark(1, 1, "503 Service Unavailable", RED))
 yy = t1.top + t1.h + 70
@@ -115,7 +115,7 @@ o.append(caption(t3.top + t3.h + 150, "fastapi run이 이 헤더를 읽어서, �
 W("forwarded", o, "프록시가 없어도 curl로 같은 헤더를 붙여 확인할 수 있어요. /products/처럼 끝에 빗금이 있는 주소로 요청하면 FastAPI는 307로 응답하면서 올바른 주소를 location 헤더에 적어요. X-Forwarded-Proto가 없을 때는 http로 시작하는 주소가 나와요. https로 연 화면에서 http 주소로 이동하라고 하면 브라우저가 막기 때문에, 개발할 때는 없던 오류가 배포한 뒤에 생겨요. 헤더를 붙이면 https로 바뀌어요. 서버 로그의 IP 주소도 127.0.0.1에서 203.0.113.7로 바뀌었어요. localhost:8000은 curl에 적은 주소라서 그대로예요. 다른 헤더와 날짜는 화면에서 뺐어요.")
 
 o = [sec("trust")] + head(P6, "믿을 수 있는 프록시가 붙인 헤더만 읽어요")
-t1 = T(96, 190, 1728, [("cmd", "uv run fastapi run --forwarded-allow-ips 10.0.0.9")], 28, "서버 터미널 · 믿을 프록시의 주소를 10.0.0.9로 설정")
+t1 = T(96, 190, 1728, [("cmd", "uv run fastapi run --forwarded-allow-ips 10.0.0.9")], 30, "서버 터미널 · 믿을 프록시의 주소를 10.0.0.9로 설정")
 o.append(t1.html())
 o.append(t1.under(1, 0, "10.0.0.9", PUR))
 t2 = T(96, t1.top + t1.h + 24, 1728, [("cmd", pn[0]["cmd"]), ("hdr", loc(pn[0]))], 27, "2번 터미널 · 127.0.0.1에서 헤더를 붙여 보낸 요청", fade(1))
@@ -197,14 +197,14 @@ o = [sec("closed")] + head(P7, "풀이 열려 있지 않을 때 나는 오류 �
 MS, MO = F["d/main_no_scope"], F["d/main_no_open"]
 i1 = next(k for k, l in enumerate(MS) if l.startswith("app = FastAPI")) + 1
 i2 = next(k for k, l in enumerate(MO) if l.startswith("app = FastAPI")) + 1
-e1 = PYED(96, 190, 1728, MS, i1, i1, 28, fname="main.py")
+e1 = PYED(96, 190, 1728, MS, i1, i1, 30, fname="main.py")
 o.append(e1.html())
 o.append(e1.boxw(1, 0, "Depends(open_pool)", RED))
 o.append(tag(e1.end(0) + 40, e1.cy(0), 'scope="lifespan"이 없어요', lt(RED), 1, 27))
 t1 = S_(96, e1.top + e1.h + 14, 1728, [pline("e_no_scope")], 25, "서버 터미널 · 두 번째 요청부터 나는 오류", fade(1))
 o.append(t1.html())
 o.append(t1.under(1, 0, "already been opened/closed", RED))
-e2 = PYED(96, t1.top + t1.h + 40, 1728, MO, i2, i2, 28, fname="main.py", attrs=fade(2))
+e2 = PYED(96, t1.top + t1.h + 40, 1728, MO, i2, i2, 30, fname="main.py", attrs=fade(2))
 o.append(e2.html())
 o.append(tag(e2.end(0) + 40, e2.cy(0), "open_pool이 없어요", lt(RED), 2, 27))
 t2 = S_(96, e2.top + e2.h + 14, 1728, [pline("e_no_open")], 25, "서버 터미널 · 첫 번째 요청부터 나는 오류", fade(2))

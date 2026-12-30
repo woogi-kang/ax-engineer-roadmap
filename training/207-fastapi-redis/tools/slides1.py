@@ -210,7 +210,7 @@ o.append(caption(880, "캐시에는 항상 만료 시간을 정해요. 지우는
 W("life", o, "Redis는 키마다 만료 시간을 정할 수 있어서 캐시로 쓰기 좋아요. set 뒤에 ex와 초를 적으면 그 시간이 지난 뒤 Redis가 키를 지워요. ex는 EXPIRE의 앞 두 글자예요. 남은 시간은 ttl로 확인하고, ttl은 time to live의 줄임말이에요. 2초 뒤에 다시 확인하니 숫자가 줄었고, 5초가 지나니 get의 결과가 (nil)이에요. ttl의 결과가 -1이면 만료 시간이 없는 키, -2면 이미 없는 키예요. 가격을 바꾼 뒤 캐시를 지우는 코드가 빠졌을 때 만료 시간이 없으면 누가 지울 때까지 옛 가격이 나와요. 60초로 정해 두면 길어도 60초 뒤에는 새 가격이 나와요. 그래서 캐시에 저장하는 값에는 항상 만료 시간을 정해요.")
 
 o = [sec("incr")] + head(P2, "incr은 읽기, 더하기, 쓰기를 한 번에 처리해요")
-t1 = T(96, 190, 800, rows_of("incr"), 26, "다른 터미널 · redis-cli")
+t1 = T(96, 190, 800, rows_of("incr"), 25, "다른 터미널 · redis-cli")
 o.append(t1.html())
 o.append(t1.under(1, 0, "incr visits", RDC))
 o.append(note_box(960, t1.y(0) - 26, 864, "없던 키면 " + m("0", RDC) + "에서 시작해서 1을 더하고, 더한 값을 반환해요", RDC, 1, 30))
@@ -358,7 +358,7 @@ P4 = "4. 가격을 바꾼 뒤 캐시 지우기"
 left_ = re.search(r"\d+", clean(SC["stale_redis"][0]["out"])).group(0)
 o = [sec("stale")] + head(P4, "가격을 4,900원으로 바꿔도 상품 목록에는 4,500원이 나와요")
 r_ = [("cmd", SC["stale"][0]["cmd"]), ("out", clean(SC["stale"][0]["out"]))] + list_rows("stale", 1)
-t1 = T(96, 196, 1728, r_, 26, "다른 터미널 · shop-api", min_fs=26)
+t1 = T(96, 196, 1728, r_, 25, "다른 터미널 · shop-api", min_fs=25)
 o.append(t1.html())
 o.append(t1.box(1, t1.find('"price":4900'), '"price":4900', SRV))
 o.append(t1.box(2, t1.find('"price":4500'), '"price":4500', RED))
@@ -374,7 +374,7 @@ ME, DS = F["v/products_early"], F["v/db_slow"]
 o = [sec("early")] + head(P4, "UPDATE 바로 다음에 지우면 옛 가격이 다시 저장돼요")
 a_ = at(ME, '@router.put("/{product_id}"')
 k_ = at(ME[a_:], "    values =") + a_
-ed = PYED(96, 180, 1728, None, 0, 0, 24, lines=cut(ME, (a_, a_ + 1), "    …", (k_, k_ + 2), "    …"))
+ed = PYED(96, 180, 1728, None, 0, 0, 25, lines=cut(ME, (a_, a_ + 1), "    …", (k_, k_ + 2), "    …"))
 o.append(ed.html())
 i1 = ed.find('forget("products")')
 o.append(ed.boxw(1, i1, 'forget("products")', OR))

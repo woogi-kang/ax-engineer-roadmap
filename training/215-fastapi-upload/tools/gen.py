@@ -72,7 +72,7 @@ o = d.page("form", P1, "파일을 보낼 때는 multipart/form-data를 써요")
 fr = out("form").split("\n")
 bd = re.search(r"boundary=(\w+)", fr[0])[1]
 short_ = lambda l: l.replace(bd, bd[:8] + "…")
-t1 = T(96, 200, 1130, [("out", short_(l)) for l in fr], 29, "note.txt를 보내는 요청의 헤더와 본문", lh=1.6)
+t1 = T(96, 200, 1130, [("out", short_(l)) for l in fr], 25, "note.txt를 보내는 요청의 헤더와 본문", lh=1.6)
 o.append(t1.html())
 o += [t1.box(1, 0, "multipart/form-data", CLI), t1.under(2, t1.find("Content-Disposition"), 'filename="note.txt"', OR), t1.under(2, t1.find("Content-Type: text/plain"), "text/plain", OR), t1.box(3, t1.find("hello shop"), "hello shop", SRV)]
 o.append(note_box(1280, 210, 544, "본문을 " + b("여러 필드", CLI) + "로 나눠요. boundary가 필드 사이의 구분선이에요.", CLI, 1, 32))
@@ -89,7 +89,7 @@ o += sp
 o.append(note_box(1380, 210, 444, m("file: UploadFile", CLI) + "<br>폼에서 이름이 file인 필드를 받아요", CLI, 1, 30))
 o.append(note_box(1380, 370, 444, m("file.file", OR) + "에서 내용을 조금씩 읽어 새 파일에 복사해요", OR, 2, 30))
 o.append(note_box(1380, 530, 444, "파일 이름, 종류, 크기로 응답해요", SRV, 3, 30))
-t1 = T(96, max(c1.top + c1.h, 590) + 36, 1728, trow("first", 0) + trow("first", 1)[1:], 26, "관리자 토큰으로 사진 올리기", fade(last_))
+t1 = T(96, max(c1.top + c1.h, 590) + 36, 1728, trow("first", 0) + trow("first", 1)[1:], 25, "관리자 토큰으로 사진 올리기", fade(last_))
 o.append(t1.html())
 o.append(t1.box(last_ + 1, None, '"size":' + str(photo_b), SRV))
 o.append(why("bytes로 받으면 파일 전체가 메모리에 올라가요. UploadFile은 1MB가 넘는 내용을 디스크에 저장해요.", last_ + 2))
@@ -97,7 +97,7 @@ d.save("first", o, "photos.py를 새로 만들어요. 매개변수의 타입을 
 
 # ================================================================ part 2
 o = d.page("evil", P2, "파일 이름에 ../를 넣으면 폴더 밖에 저장돼요")
-t1 = T(96, 196, 1728, trow("evil", 0) + [("cmd", "cat hello.txt"), ("err", out("evil", 2))], 27, "파일 이름을 ../hello.txt로 보내기")
+t1 = T(96, 196, 1728, trow("evil", 0) + [("cmd", "cat hello.txt"), ("err", out("evil", 2))], 25, "파일 이름을 ../hello.txt로 보내기")
 o.append(t1.html())
 o += [t1.box(1, 0, "filename=../hello.txt", RED), t1.box(2, t1.find(out("evil", 2)), out("evil", 2), RED)]
 yy = t1.top + t1.h + 50
@@ -160,7 +160,7 @@ d.save("name", o, "uuid4는 겹칠 걱정이 거의 없는 긴 값을 무작위�
 # ================================================================ part 3
 o = d.page("big", P3, "로그인하지 않은 요청도 300MB를 끝까지 받아요")
 SENT = [("cmd", "curl … -F file=@samples/big.bin localhost:8000/products/1/photos"), ("out", out("big_before"))]
-t1 = T(96, 200, 1728, SENT, 31, "토큰 없이 300MB 보내기")
+t1 = T(96, 200, 1728, SENT, 30, "토큰 없이 300MB 보내기")
 o.append(t1.html())
 o += [t1.box(1, 1, "401", SRV), t1.box(2, 1, "300000211바이트", RED)]
 yy = t1.top + t1.h + 70
@@ -179,7 +179,7 @@ c1 = C(96, 196, 1100, part_of(CODE["s215/main.py"], "app = FastAPI("), "main.py"
 o.append(c1.html())
 o.append(c1.box(1, c1.find("max_body_size"), "max_body_size=10 * 1024 * 1024", SRV))
 o.append(note_box(1250, 214, 574, "모든 주소에서 " + b("10MB", SRV) + "가 넘는 요청을 거절해요. 휴대폰 사진은 보통 2~8MB예요.", SRV, 1, 34))
-t1 = T(96, c1.top + c1.h + 36, 1728, [("cmd", SENT[0][1]), ("ok", out("big_after"))], 31, "서버를 다시 실행하고 같은 파일 보내기", fade(2))
+t1 = T(96, c1.top + c1.h + 36, 1728, [("cmd", SENT[0][1]), ("ok", out("big_after"))], 30, "서버를 다시 실행하고 같은 파일 보내기", fade(2))
 o.append(t1.html())
 o += [t1.box(3, 1, "413", SRV), t1.box(3, 1, "보낸 양 0바이트", SRV)]
 yy = t1.top + t1.h + 60
@@ -243,7 +243,7 @@ d.save("lying", o, "휴대폰을 세워서 찍어도 원본은 옆으로 누운 
 
 o = d.page("gps", P4, "사진에 들어 있는 촬영 위치")
 el = out("exif").split("\n")
-t1 = T(96, 200, 1728, [("cmd", "uv run look.py")] + [("out", l) for l in el], 31, "pen.jpg와 새로 저장한 small.webp의 EXIF", lh=1.7)
+t1 = T(96, 200, 1728, [("cmd", "uv run look.py")] + [("out", l) for l in el], 30, "pen.jpg와 새로 저장한 small.webp의 EXIF", lh=1.7)
 o.append(t1.html())
 g = el[1]
 o += [t1.box(1, 2, g, RED), t1.box(2, 3, "남은 정보 {}", SRV)]
@@ -254,7 +254,7 @@ o.append(caption(yy + 230, "고객이 올린 후기 사진을 다른 고객에�
 d.save("gps", o, "휴대폰에서 위치 저장을 켜 두면 사진을 찍은 곳의 위도와 경도가 EXIF에 들어가요. 연습용 사진에는 서울 시청 근처의 좌표를 넣어 뒀어요. 후기나 중고 거래 사진을 원본 그대로 보여 주면, 사진을 내려받은 사람이 올린 사람의 집 위치를 알게 될 수도 있어요. Pillow로 WebP를 새로 저장할 때 EXIF를 따로 넘기지 않으면 새 파일에는 EXIF가 빠져요. 저장하는 형식에 따라 다를 수 있으니, 6파트의 테스트에서 위치가 정말 빠졌는지 확인해요.")
 
 o = d.page("small", P4, f"긴 쪽을 1200화소로 줄이면 {photo_b / 1e6:.1f}MB가 {small_b / 1e3:.0f}KB가 돼요")
-c1 = C(96, 196, 1140, "photo = ImageOps.exif_transpose(photo)\nphoto.thumbnail((1200, 1200))\nphoto.save(BOX / name)", "photos.py · 관련된 세 줄", 34, lh=1.8)
+c1 = C(96, 196, 1140, "photo = ImageOps.exif_transpose(photo)\nphoto.thumbnail((1200, 1200))\nphoto.save(BOX / name)", "photos.py · 관련된 세 줄", 35, lh=1.8)
 o.append(c1.html())
 o += [c1.box(1, 1, "(1200, 1200)", OR), c1.under(2, 2, "name", SRV)]
 o.append(note_box(1290, 206, 534, m("thumbnail", OR) + "은 비율을 지키면서 긴 쪽을 1200으로 줄여요. 더 작은 사진은 그대로 둬요.", OR, 1, 32))
@@ -284,7 +284,7 @@ o.append(arrow(310, 385, 744, 585, OR, 2, 5, 18)); o.append(label(480, 510, "파
 o.append(note_box(1290, 210, 534, "테이블에는 " + b("상품 번호와 파일 이름", DB) + "을 저장해요. SQL로 상품의 사진을 찾아요.", DB, 1, 33))
 o.append(note_box(1290, 490, 534, "용량이 큰 " + b("사진 내용", OR) + "은 폴더에 저장해요. 데이터베이스 백업이 커지지 않아요.", OR, 2, 33))
 o.append(note_box(96, 770, 1728, "사진을 테이블에 바이트로 저장하는 방법도 있어요. 사진이 많아지면 데이터베이스와 백업이 몇 GB씩 커져서 보통은 나눠 저장해요.", SUB, 3, 34))
-o.append(caption(890, "나눠 저장하면 한쪽만 저장되고 다른 쪽은 실패하는 경우를 처리해야 해요", 4, size=38))
+o.append(caption(910, "나눠 저장하면 한쪽만 저장되고 다른 쪽은 실패하는 경우를 처리해야 해요", 4, size=38))
 d.save("places", o, "PostgreSQL에도 바이트를 저장하는 열 타입이 있어서 사진을 테이블에 넣을 수는 있어요. 하지만 사진이 만 장이면 테이블이 몇 GB가 되고 백업과 복사가 모두 느려져요. 그래서 파일은 폴더에 저장하고, 테이블에는 파일 이름과 상품 번호만 저장해요. 클라우드에서는 폴더 대신 S3나 Cloud Storage를 쓰는데, 테이블에 이름만 저장했다면 테이블은 바꾸지 않아도 돼요. 두 곳에 나눠 저장하면 한쪽만 저장되고 다른 쪽은 실패할 수 있어요. 그때 무엇이 남는지는 다음 장부터 확인해요.", part=("p5", N5))
 
 o = d.page("sql", P5, "photos.sql로 테이블 추가하기")
@@ -301,11 +301,11 @@ o.append(why("shop.sql을 다시 실행하면 주문이 지워져서, 새 테이
 d.save("sql", o, "사진을 저장할 테이블을 추가해요. product_id는 products 테이블을 가리키는 외래 키예요. ON DELETE CASCADE를 적으면 상품을 삭제할 때 그 상품의 사진 행도 함께 삭제돼요. 주문은 지난 기록을 남겨야 해서 주문이 있는 상품을 삭제하지 못하게 했지만, 사진은 상품이 없어지면 쓸 일이 없어요. 테스트에서 쓰는 shop_test에도 같은 파일을 실행하세요. 이제 shop.sql을 다시 실행하려면 photos 테이블을 먼저 삭제해야 해요. 그대로 실행하면 주문과 회원은 지워지는데 products는 지워지지 않아서 상품이 두 번씩 들어가요. 테이블을 자주 바꾸게 되면 14강의 Alembic 같은 마이그레이션 도구를 써요.")
 
 o = d.page("leftover", P5, "없는 상품에 올렸더니 파일만 남았어요")
-c1 = C(96, 190, 1240, part_of(CODE["v/leftover"], "def upload_photo"), "photos.py · 파일을 먼저 저장하는 코드", 25, lh=1.6)
+c1 = C(96, 190, 1300, part_of(CODE["v/leftover"], "def upload_photo"), "photos.py · 파일을 먼저 저장하는 코드", 25, lh=1.6)
 o.append(c1.html())
 o += [c1.box(1, c1.find("photo.save"), "photo.save(BOX / name)", OR), c1.under(2, c1.find("return conn"), "conn.execute", RED)]
-o.append(note_box(1390, 206, 434, b("파일을 먼저", OR) + " 저장해요", OR, 1, 33))
-o.append(note_box(1390, 300, 434, b("999번 상품이 없어서", RED) + " 테이블에는 저장하지 못해요", RED, 2, 33))
+o.append(note_box(1430, 206, 394, b("파일을 먼저", OR) + " 저장해요", OR, 1, 30))
+o.append(note_box(1430, 300, 394, b("999번 상품이 없어서", RED) + "<br>테이블에는 저장하지 못해요", RED, 2, 30))
 t1 = T(96, c1.top + c1.h + 34, 1728, [("cmd", cut(SC["leftover"][0]["cmd"])), ("err", out("leftover", 0)), ("cmd", "ls files"), ("err", out("leftover", 1))], 28, "999번 상품에 사진 올리기", fade(2))
 o.append(t1.html())
 o.append(t1.box(3, 3, out("leftover", 1), RED))
@@ -327,7 +327,7 @@ o.append(why("되돌릴 수 있는 테이블 저장을 먼저 하면, 중간에 
 d.save("order", o, "파일을 저장하는 단계를 맨 뒤로 옮겼어요. 먼저 사진을 메모리에서 줄여 보고, 사진이 아니면 400으로 끝나요. 다음으로 테이블에 저장해요. 상품이 없으면 ForeignKeyViolation이 나고, 이 오류를 404로 바꿔 응답해요. 파일은 마지막에 저장해요. 디스크가 가득 차서 파일을 저장하지 못하면 get_conn이 트랜잭션을 되돌려서 테이블에 저장한 행도 사라져요. 다만 파일을 저장한 직후, 트랜잭션이 확정되기 전에 서버가 꺼지면 파일만 남을 수 있어요. 이렇게 남은 파일은 뒤에서 볼 sweep.py로 지워요. PHOTO_COLS는 db.py에, Photo는 models.py에 추가해요.")
 
 o = d.page("show", P5, "사진 주소에는 파일 이름 대신 번호를 써요")
-c1 = C(96, 190, 1728, part_of(END, '@router.get("/photos/'), "photos.py", 29, lh=1.6)
+c1 = C(96, 190, 1728, part_of(END, '@router.get("/photos/'), "photos.py", 30, lh=1.6)
 o.append(c1.html())
 o += [c1.box(1, c1.find("def show_photo"), "photo_id: int", CLI), c1.box(2, c1.find("SELECT name"), "SELECT name FROM photos WHERE id = %s", DB), c1.box(3, c1.find("return FileResponse"), "FileResponse", SRV)]
 yy = c1.top + c1.h + 50
@@ -351,7 +351,7 @@ d.save("seen", o, f"관리자가 사진을 올리자 응답에 {pid}번이라는
 
 o = d.page("sweep", P5, "상품을 삭제하면 사진 파일이 남아요")
 n0, n1 = out("product", 2).strip(), out("product", 4).strip()
-t1 = T(96, 196, 1728, [("cmd", cut(SC["product"][1]["cmd"])), ("cmd", "ls files | wc -l"), ("err", n0), ("cmd", "uv run sweep.py 0"), ("ok", out("product", 3)), ("cmd", "ls files | wc -l"), ("ok", n1)], 31, "사진이 있는 상품을 삭제한 뒤 파일 세기", lh=1.65)
+t1 = T(96, 196, 1728, [("cmd", cut(SC["product"][1]["cmd"])), ("cmd", "ls files | wc -l"), ("err", n0), ("cmd", "uv run sweep.py 0"), ("ok", out("product", 3)), ("cmd", "ls files | wc -l"), ("ok", n1)], 30, "사진이 있는 상품을 삭제한 뒤 파일 세기", lh=1.65)
 o.append(t1.html())
 o += [t1.box(1, 2, n0, RED), t1.box(2, 4, f"테이블에 없는 {int(n0) - int(n1)}개를 지웠어요", SRV)]
 yy = t1.top + t1.h + 60

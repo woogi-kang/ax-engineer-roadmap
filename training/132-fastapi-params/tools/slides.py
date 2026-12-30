@@ -186,7 +186,7 @@ o.append(p(f"position:absolute;left:96px;top:420px;font-family:{MONO};font-size:
 o.append(p(f"position:absolute;left:{cx3:.0f}px;top:420px;font-family:{MONO};font-size:{fsb}px;font-weight:700;color:{PATHC};white-space:pre", "3", fade(1)))
 o.append(outline(1, cx3 - 8, 250, tw("{product_id}", fsb) + 16, 84, PATHC, 4, 12, dash=True))
 o.append(outline(1, cx3 - 8, 420, tw("3", fsb) + 16, 84, PATHC, 4, 12))
-o.append(T(cx3 + tw("{product_id}", fsb) + 30, 292, "이 자리에 온 값을 꺼내요", PATHC, 1, 26))
+o.append(T(cx3 - 8, 366, "↑ 이 자리에 온 값을 꺼내요", PATHC, 1, 26, lead=False))
 dcx = 96 + 30 + tw("def read_product(", 36) + tw("product_id", 36) / 2
 o.append(svgpath("pin", f"M{cx3 + tw('3', fsb) / 2:.0f},510 C{cx3 + tw('3', fsb) / 2:.0f},580 {dcx:.0f},580 {dcx:.0f},650"))
 o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:690px;width:860px;height:100px;box-sizing:border-box;padding:0 30px;border-radius:14px;background:{ED_BG};display:flex;align-items:center">'
@@ -363,7 +363,7 @@ PRETTY = ['{', '  "detail": [', '    {', f'      "type": "{d["type"]}",', f'    
           f'      "msg": "{d["msg"]}",', f'      "input": "{d["input"]}"', '    }', '  ]', '}']
 fsd = 31
 lhd = fsd * 1.62
-cw_ = int(max(tw(l, fsd) for l in PRETTY) + 64)
+cw_ = int(max(tw(l, fsd) for l in PRETTY) + 104)
 o.append(f'<div id="dcard" style="position:absolute;left:96px;top:206px;width:{cw_}px;height:{int(len(PRETTY) * lhd + 48)}px;box-sizing:border-box;padding:24px 32px;border-radius:16px;background:#FFFFFF;border:3px solid {RED}">'
          + "".join(p(f"height:{lhd:.0f}px;font-family:{MONO};font-size:{fsd}px;line-height:{lhd:.0f}px;color:{INK};white-space:pre", e(l)) for l in PRETTY) + '</div>')
 dy = lambda i: 206 + 24 + i * lhd + lhd / 2

@@ -252,7 +252,7 @@ o.append(ed.tint(3, i_ - 1, 6, RED, 0.18))
 i_ = ed.find("make_token(")
 o.append(ed.under(4, i_, 'make_token(row["id"])', TOK))
 c_, o_, _ = cmdout("login", "curl -i -X POST localhost:8000/token")
-t1 = T(96, ed.top + ed.h + 24, 1728, [("cmd", c_), ("ok", o_.split("\n")[0]), ("out", o_.split("\n")[-1])], 23, "요청을 보내는 터미널", fade(5))
+t1 = T(96, ed.top + ed.h + 24, 1728, [("cmd", c_), ("ok", o_.split("\n")[0]), ("out", o_.split("\n")[-1])], 20, "요청을 보내는 터미널", fade(5), min_fs=20)
 o.append(t1.html())
 W("login", o, "로그인 함수예요. OAuth2PasswordRequestForm을 쓰면 폼으로 온 username과 password를 읽어요. 두 이름은 로그인과 토큰 발급 방식을 정한 OAuth2 규격에 나와 있어요. 이름으로 사용자를 찾고, 받은 비밀번호를 저장된 해시와 verify로 비교해요. 다르면 401을 보내고, WWW-Authenticate 헤더로 토큰이 필요하다고 알려요. 맞으면 make_token으로 만든 토큰을 access_token이라는 이름으로 보내요. token_type의 bearer는 이 토큰을 가진 사람을 그 사용자로 인정한다는 뜻이에요. curl에 -d를 두 번 쓰면 폼 필드 두 개를 보내요.")
 
@@ -351,10 +351,11 @@ o = [sec("docs")] + head(P4, "/docs의 Authorize 버튼으로 로그인하기")
 for k, (fn_, x_) in enumerate((("authorize.png", 96), ("logged.png", 984))):
     o.append(f'<div{rise(k + 1)} style="position:absolute;left:{x_}px;top:196px;width:840px;height:581px;border-radius:14px;overflow:hidden;border:2px solid {LINE};background:#FFFFFF">'
              f'<img src="{img_uri(os.path.join(OUTD, fn_))}" style="{"position:absolute;left:-105px;top:-71px;width:1045px;height:721px" if k == 0 else "width:836px;height:577px"};display:block"></div>')
-zx = 836 / 1100
-o.append(outline(1, 88 + (266 * zx - 84) * 1.25, 196 + (342 * zx - 57) * 1.25, 230 * zx * 1.25 + 16, 100 * zx * 1.25 + 10, OR, 5, 10))
-o.append(outline(2, 984 + 920 * zx, 196 + 197 * zx, 152 * zx, 34 * zx, SRV, 5, 10))
-o.append(outline(2, 984 + 1008 * zx, 196 + 618 * zx, 30 * zx, 32 * zx, OR, 5, 10))
+zl, zr = 1045 / 1100, 836 / 1100   # the pictures are 1100 x 760 CSS pixels; the left one is enlarged and cropped to the login box
+lx, ly = 98 - 105, 198 - 71        # where the left picture's corner falls on the stage (2px border included)
+o.append(outline(1, lx + 266 * zl - 10, ly + 338 * zl - 6, 230 * zl + 20, 100 * zl + 12, OR, 5, 10))    # username and password
+o.append(outline(2, 986 + 920 * zr - 6, 198 + 198 * zr - 6, 152 * zr + 12, 34 * zr + 12, SRV, 4, 10))   # Authorize
+o.append(outline(2, 986 + 1016.7 * zr - 7, 198 + 626.7 * zr - 7, 14.6 * zr + 14, 18.6 * zr + 14, OR, 4, 8))   # the lock of POST /products
 o.append(p("position:absolute;left:96px;top:800px;width:840px;font-size:29px;line-height:1.45;color:" + INK, "1. username과 password만 입력하고 Authorize를 눌러요. client로 시작하는 두 필드는 비워 둬요", fade(1)))
 o.append(p("position:absolute;left:984px;top:800px;width:840px;font-size:29px;line-height:1.45;color:" + INK, "2. 자물쇠가 잠기면 Try it out에서 토큰을 함께 보내요. 자물쇠가 없는 주소는 누구나 요청해요", fade(2)))
 o.append(why('OAuth2PasswordBearer(tokenUrl="token")에 로그인 주소를 적어 두어서 이 창에서도 로그인돼요.', 3))

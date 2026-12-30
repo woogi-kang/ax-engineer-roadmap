@@ -189,8 +189,8 @@ for k, (n, t_, ex) in enumerate(AUTO):
     o += [num(96, y, n, 38, "", 108), T(232, y - 2, t_, 30, INK), T(232, y + 38, e(ex), 23, SUB, mono=True, weight=400)]
 o.append(f'<div style="position:absolute;left:930px;top:210px;width:2px;height:640px;background:{LINE}"></div>')
 o.append(T(990, 208, "우리가 골라요", 38, ME, attrs=rise(1)))
-c = Code(990, 280, 834, 'raise HTTPException(status_code=409, detail="…")', "실패", "py", 26, attrs=rise(1))
-c2 = Code(990, 280 + c.h + 28, 834, '@router.post("", status_code=201)', "성공", "py", 26, attrs=rise(1))
+c = Code(990, 280, 834, 'raise HTTPException(status_code=409, detail="…")', "실패", "py", 25, attrs=rise(1))
+c2 = Code(990, 280 + c.h + 28, 834, '@router.post("", status_code=201)', "성공", "py", 25, attrs=rise(1))
 o += [c.html(), c.box(2, 0, "409", C4), c2.html(), c2.box(2, 0, "201", C2)]
 o.append(T(990, 280 + c.h + 28 + c2.h + 34, "상품이 있는지, 품절인지, 누구 주문인지는<br>함수 안에서 조회해야 알 수 있어요.", 32, INK, 834, attrs=rise(2)))
 o.append(caption(890, "FastAPI는 주소와 형식까지만 확인해요. 데이터베이스를 조회해야 아는 일은 우리가 상태 코드를 골라요.", 3))
@@ -221,10 +221,10 @@ o.append(caption(880, "cards.py는 테이블을 처음 상태로 되돌리고 �
 d.save("first_run", o, "시작 파일에 있는 cards.py는 상황 열세 가지를 쇼핑몰 API에 실제로 보내고, 서버가 보낸 상태 코드를 출력해요. 빨간 다섯 줄을 오늘 고쳐요. 품절은 400이라 없는 상품과 구분되지 않아요. 405가 세 줄 나온 것은 주문을 취소하거나 하나만 조회하는 기능이 아직 없어서예요. 주소는 있는데 그 메서드를 지원하지 않는다는 뜻이에요. 마지막 줄은 예전 주소로 보낸 주문에 404가 온 거예요. 데이터베이스가 꺼졌을 때는 5파트에서 직접 꺼 보면서 확인해요. cards.py는 데이터베이스 codes_demo를 매번 처음 상태로 되돌리기 때문에, 다른 데이터베이스에 연결되어 있으면 실행하지 않고 멈추게 했어요.")
 
 o = d.page("name", E2, "숫자 대신 이름으로 적어도 돼요")
-c = Code(96, 204, 1728, 'from fastapi import HTTPException, status\n\nraise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="볼펜 상품은 품절이에요")', "이름으로 적기", "py", 29)
+c = Code(96, 204, 1728, 'from fastapi import HTTPException, status\n\nraise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="볼펜 상품은 품절이에요")', "이름으로 적기", "py", 30)
 o += [c.html(), c.box(1, 2, "status.HTTP_409_CONFLICT", C4)]
 y = 204 + c.h + 30
-t = Term(96, y, 1728, [("cmd", 'uv run python -c "from fastapi import status; print(status.HTTP_409_CONFLICT)"'), ("ok", out_lines(HERE, "name")[1]), ("", ""), ("cmd", 'uv run python -c "from fastapi import status; print(status.HTTP_422_UNPROCESSABLE_ENTITY)"')] + [("out", out_lines(HERE, "old_name")[1])] + [("warn", l) for l in out_lines(HERE, "old_name")[2:]], 24, "터미널 · shop-codes", sid="name")
+t = Term(96, y, 1728, [("cmd", 'uv run python -c "from fastapi import status; print(status.HTTP_409_CONFLICT)"'), ("ok", out_lines(HERE, "name")[1]), ("", ""), ("cmd", 'uv run python -c "from fastapi import status; print(status.HTTP_422_UNPROCESSABLE_ENTITY)"')] + [("out", out_lines(HERE, "old_name")[1])] + [("warn", l) for l in out_lines(HERE, "old_name")[2:]], 25, "터미널 · shop-codes", sid="name")
 o += [t.html(), t.box(2, t.find("is deprecated"), "is deprecated", RED)]
 o.append(caption(886, "이름에 들어 있는 값이 숫자 409라서 서버는 똑같이 동작해요. 이 강의의 코드는 앞 강의처럼 숫자로 적어요.", 3))
 o.append(why("409를 처음 보는 동료도 CONFLICT라는 이름을 보면 뜻을 짐작할 수 있어요", 3))
@@ -245,17 +245,17 @@ assert any(l.startswith("location: /jobs/") for l in out_lines(HERE, "report_202
 d.save("done", o, "성공했을 때 200만 보내도 되지만, 나눠 보내면 받는 쪽이 다음에 할 일을 알 수 있어요. 200은 결과를 본문에 담아 보내요. 201은 새로 만들었다는 뜻이라 새 주문의 번호가 본문에 있어요. 202는 18강의 보고서처럼 접수해서 큐에 넣었고 아직 처리하지 않았다는 뜻이에요. 그래서 끝났는지 확인할 주소를 location 헤더로 함께 보내요. 204는 처리했지만 보낼 내용이 없다는 뜻이라 본문이 비어 있어요. 응답을 받았을 때 주문은 이미 저장돼 있으니 201이고, 보고서는 아직 없으니 202예요. 주문 하나를 조회하고 취소하는 기능은 4파트에서 만드니 지금은 상태 코드만 봐요.", part=("p3", "성공 응답과 주소 옮기기"))
 
 o = d.page("lost", E3, "204로 정하면 함수가 반환한 값이 빠져요")
-c = Code(96, 204, 1000, '@router.delete("/{order_id}", status_code=204)\ndef cancel_order(…):\n    …\n    return {"message": "취소했어요"}', "orders.py", "py", 29, "shop-codes")
-t = Term(96, 204 + c.h + 30, 1000, [("cmd", 'curl -i -X DELETE localhost:8000/orders/3 -H "Authorization: Bearer $TOKEN"')] + P("lost_204", ("ok", "HTTP/1.1"), ("dim", "…"), ("out", "x-request-id"), ("out", "vary"), ""), 24, "터미널 · 본문이 없어요", sid="lost")
+c = Code(96, 204, 1000, '@router.delete("/{order_id}", status_code=204)\ndef cancel_order(…):\n    …\n    return {"message": "취소했어요"}', "orders.py", "py", 30, "shop-codes")
+t = Term(96, 204 + c.h + 30, 1000, [("cmd", 'curl -i -X DELETE localhost:8000/orders/3 -H "Authorization: Bearer $TOKEN"')] + P("lost_204", ("ok", "HTTP/1.1"), ("dim", "…"), ("out", "x-request-id"), ("out", "vary"), ""), 25, "터미널 · 본문이 없어요", sid="lost")
 o += [c.html(), c.box(1, 0, "204", C2), c.under(1, 3, '{"message": "취소했어요"}', RED), t.html(), t.box(2, t.find("204"), "204 No Content", C2)]
 o.append(sides(1150, 250, 674, [("오류도 경고도 없어요", "204라서 FastAPI가 본문을 빼고 보내요.", RED, 2), ("안내를 보내려면 200", "데코레이터의 status_code를 지우면 message가 나가요.", C2, 3), ("화면 코드도 주의해요", "204 응답에 res.json()을 호출하면 읽을 본문이 없어서 오류가 나요.", C4, 4)], 46, 32))
 o.append(why("본문이 없다고 미리 알려 주면 받는 쪽이 본문을 읽으려고 하지 않아요", 4))
 d.save("lost", o, "204를 쓸 때 자주 하는 실수예요. 취소했어요라는 안내를 반환하도록 적었지만 응답에는 본문이 없어요. 204는 본문이 없다는 뜻이라 FastAPI가 반환한 값을 빼고 보내요. 오류도 경고도 나오지 않으니, 본문이 비어 있으면 데코레이터의 status_code부터 확인해요. 안내를 보내고 싶으면 200으로 둬요. 응답을 받는 화면에서도 204를 받고 res.json을 호출하면 읽을 본문이 없어서 오류가 나요. 7강에서 상품 삭제를 204로 정했으니 이미 겪었을 수도 있어요. 주문 취소는 4파트에서 만들기 때문에 지금 따라 하면 405가 와요.")
 
 o = d.page("gone", E3, "302로 옮기면 200이 오지만 주문은 없어요")
-c = Code(96, 200, 1728, src("project/main.py")[src("project/main.py").index('@app.post("/order"'):].split("\n\n")[0].replace("308", "302"), "main.py", "py", 28, "예전 앱은 아직 /order로 주문을 보내요")
+c = Code(96, 200, 1728, src("project/main.py")[src("project/main.py").index('@app.post("/order"'):].split("\n\n")[0].replace("308", "302"), "main.py", "py", 30, "예전 앱은 아직 /order로 주문을 보내요")
 o += [c.html(), c.box(1, 2, "302", C3)]
-t = Term(96, 200 + c.h + 26, 1728, [("cmd", """curl -i -L localhost:8000/order -H "Authorization: Bearer $TOKEN" --json '{"productId": 1}'""")] + P("moved_302", ("hdr", "302 Found"), ("dim", "…"), ("hdr", "location"), ("dim", "…"), ("ok", "200 OK"), ("dim", "…"), ("out", '[{"id"')), 27, "터미널 · -L은 옮긴 주소로 이어서 요청하는 옵션이에요", sid="gone")
+t = Term(96, 200 + c.h + 26, 1728, [("cmd", """curl -i -L localhost:8000/order -H "Authorization: Bearer $TOKEN" --json '{"productId": 1}'""")] + P("moved_302", ("hdr", "302 Found"), ("dim", "…"), ("hdr", "location"), ("dim", "…"), ("ok", "200 OK"), ("dim", "…"), ("out", '[{"id"')), 25, "터미널 · -L은 옮긴 주소로 이어서 요청하는 옵션이에요", sid="gone")
 o += [t.html(), t.box(1, t.find("302 Found"), "302 Found", C3), t.box(2, t.find("200 OK"), "200 OK", C2), t.box(3, t.find('[{"id"'), "[", RED), t.tag(3, t.find("200 OK"), "새로 만들었으면 201이 와야 해요", RED)]
 o.append(caption(906, "본문에 온 것은 지금까지의 주문 목록이에요. 상태 코드만 보면 주문에 성공한 것 같아요.", 3))
 assert out_lines(HERE, "before_302")[1] == out_lines(HERE, "after_302")[1]
@@ -264,7 +264,7 @@ d.save("gone", o, "쇼핑몰의 예전 앱은 아직 슬래시 order로 주문�
 o = d.page("why302", E3, "302를 받으면 POST가 GET으로 바뀌어요")
 V2 = out_lines(HERE, "moved_302_v")
 rows = [(k, v) for k, v in P("moved_302_v", ("hdr", "> POST /order"), ("dim", "…"), ("out", "< HTTP/1.1 302"), ("dim", "…"), ("warn", "Switch from POST to GET"), ("dim", "…"), ("hdr", "> GET /orders"), ("dim", "…"), ("out", "< HTTP/1.1 200"))]
-t = Term(96, 200, 840, rows, 29, "curl -L -v로 본 요청과 응답", sid="why302")
+t = Term(96, 200, 840, rows, 30, "curl -L -v로 본 요청과 응답", sid="why302")
 o += [t.html(), t.box(1, t.find("Switch"), "Switch from POST to GET", C4), t.box(2, t.find("GET /orders"), "GET", RED)]
 for k, (y, a_, b_, lab, col) in enumerate(((250, "POST /order", "302", "처음 보낸 요청", C3), (470, "GET /orders", "200", "302를 받고 보낸 요청", RED))):
     o.append(T(1000, y, lab, 28, SUB, attrs=rise(1 + k)))
@@ -277,9 +277,9 @@ o.append(caption(890, "GET 요청을 옮길 때는 302를 써도 괜찮아요. �
 d.save("why302", o, "curl에 -v를 붙여 주고받은 내용을 자세히 봤어요. 처음에는 POST로 보냈는데, 302를 받은 다음 Switch from POST to GET이라는 줄이 나와요. curl이 메서드를 GET으로 바꾸고 본문도 버렸어요. 새 주소에는 GET orders로 도착했으니 서버는 주문 목록을 보냈어요. curl의 버그는 아니에요. HTTP 표준은 예전 브라우저들의 동작을 고려해서 301과 302를 받으면 POST를 GET으로 바꿔도 된다고 허용해요. Node.js의 fetch도 똑같이 바꿨어요. 파이썬의 httpx2는 따로 설정하지 않으면 새 주소로 요청하지 않아요. 중간의 다른 줄은 점으로 줄였어요.")
 
 o = d.page("keep", E3, "308로 바꾸면 주문이 그대로 전달돼요")
-c = Code(96, 200, 1728, src("project/main.py")[src("project/main.py").index('@app.post("/order"'):].split("\n\n")[0], "main.py", "py", 28, "숫자 하나만 달라요")
+c = Code(96, 200, 1728, src("project/main.py")[src("project/main.py").index('@app.post("/order"'):].split("\n\n")[0], "main.py", "py", 30, "숫자 하나만 달라요")
 o += [c.html(), c.box(1, 2, "308", GR)]
-t = Term(96, 200 + c.h + 26, 1728, [("cmd", """curl -i -L localhost:8000/order -H "Authorization: Bearer $TOKEN" --json '{"productId": 1}'""")] + P("moved_308", ("hdr", "308 Permanent"), ("dim", "…"), ("hdr", "location"), ("dim", "…"), ("ok", "201 Created"), ("dim", "…"), ("out", '{"id"')), 27, "터미널 · shop-codes", sid="keep")
+t = Term(96, 200 + c.h + 26, 1728, [("cmd", """curl -i -L localhost:8000/order -H "Authorization: Bearer $TOKEN" --json '{"productId": 1}'""")] + P("moved_308", ("hdr", "308 Permanent"), ("dim", "…"), ("hdr", "location"), ("dim", "…"), ("ok", "201 Created"), ("dim", "…"), ("out", '{"id"')), 25, "터미널 · shop-codes", sid="keep")
 o += [t.html(), t.box(1, t.find("308"), "308 Permanent Redirect", C3), t.box(2, t.find("201"), "201 Created", C2), t.tag(2, t.find('{"id"'), "새 주문이 생겼어요", C2)]
 o.append(caption(906, "308은 메서드와 본문을 바꾸지 말고 새 주소로 보내라는 뜻이에요. 예전 앱을 고치지 않아도 주문이 들어와요.", 3))
 d.save("keep", o, "302를 308로 바꿨어요. 이번에는 308 다음에 201이 왔고, 본문에 새 주문이 있어요. 308을 받으면 메서드와 본문을 그대로 새 주소로 보내요. Node.js의 fetch로 보내도 결과가 같았어요. include_in_schema=False를 적으면 API 문서에 예전 주소가 나오지 않아요. 새로 개발하는 사람은 orders만 알면 되니까요. 예전 앱을 모두 업데이트한 뒤에는 이 함수를 지워요. 308은 완전히 옮겼다는 뜻이라 브라우저가 저장해 둘 수 있어요. 되돌릴 가능성이 있으면 다음 쪽의 307을 써요.")
@@ -324,25 +324,25 @@ for k, (f, s_, n, why_) in enumerate((("orders.py", "is_sold", 2, "품절된 상
     else:
         code = lines("project/products.py", "except psycopg.errors.ForeignKeyViolation", 4)
     code = "\n".join(l[4:] for l in code.split("\n"))
-    c = Code(96, y, 1180, code, f, "py", 25, "shop-codes")
+    c = Code(96, y, 1236, code, f, "py", 25, "shop-codes")
     i = c.find("409")
     o += [c.html(), c.box(1 + k, i, "409", C4)]
-    s2, _ = side(1320, y + 60, 504, why_, "", C4, 1 + k, 32)
+    s2, _ = side(1364, y + 60, 460, why_, "", C4, 1 + k, 32)
     o.append(s2)
     y += c.h + 22
-o.append(T(1320, 700, "없는 99번 상품은<br>400으로 둬요. 어제도<br>실패했을 주문이에요.", 32, INK, 504, attrs=rise(4)))
+o.append(T(1364, 700, "없는 99번 상품은<br>400으로 둬요. 어제도<br>실패했을 주문이에요.", 32, INK, 460, attrs=rise(4)))
 d.save("edit", o, "세 파일에서 한 줄씩 고쳐요. orders.py에서는 품절된 상품을 주문했을 때, auth.py에서는 이미 있는 이름으로 가입했을 때, products.py에서는 주문이 있는 상품을 지우려고 할 때의 400을 409로 바꿔요. 셋 다 요청의 형식은 맞지만 지금 데이터와 맞지 않는 경우예요. products.py의 detail에는 품절로 바꿔 주세요처럼 해결 방법도 적혀 있어요. 없는 상품을 주문했을 때 보내는 400은 그대로 둬요. 언제 보내도 실패하는 주문이라 상태가 바뀌기를 기다릴 필요가 없어요.")
 
 o = d.page("tests", E4, "상태 코드를 바꾸면 테스트 세 개가 실패해요")
 FL = [l for l in out_lines(HERE, "test_409") if l.startswith("FAILED") or " failed, " in l]
 assert len(FL) == 4, FL
-t = Term(96, 200, 1728, [("cmd", "uv run pytest"), ("dim", "…")] + [("err", l) for l in FL], 27, "터미널 · 409로 바꾼 직후", sid="tests")
+t = Term(96, 200, 1728, [("cmd", "uv run pytest"), ("dim", "…")] + [("err", l) for l in FL], 25, "터미널 · 409로 바꾼 직후", sid="tests")
 o += [t.html(), t.box(1, t.find("3 failed"), "3 failed, 45 passed", RED)]
 code = lines("project/test_orders.py", "def test_sold_out_is_409", 5)
-c = Code(96, 200 + t.h + 26, 1130, code, "test_orders.py", "py", 25, "이름과 숫자를 함께 고쳐요", attrs=rise(2))
+c = Code(96, 200 + t.h + 26, 1156, code, "test_orders.py", "py", 25, "이름과 숫자를 함께 고쳐요", attrs=rise(2))
 o += [c.html(), c.box(3, 0, "409", GR), c.box(3, 2, "409", GR)]
 ok = next(l for l in out_lines(HERE, "test_fixed") if " passed" in l).strip("= ")
-o.append(sides(1270, 200 + t.h + 70, 554, [("테스트도 고칠 차례예요", "실패한 세 테스트는 아직 400이 오는지 확인하고 있어요.", RED, 2), ("셋을 고치면 " + ok.split(" in ")[0], "이름에 적힌 400도 409로 바꿔요.", GR, 3)], 40, 32))
+o.append(sides(1290, 200 + t.h + 70, 534, [("테스트도 고칠 차례예요", "실패한 세 테스트는 아직 400이 오는지 확인하고 있어요.", RED, 2), ("셋을 고치면 " + ok.split(" in ")[0], "이름에 적힌 400도 409로 바꿔요.", GR, 3)], 40, 32))
 o.append(why("화면도 이 상태 코드를 보고 동작해서, 테스트가 실패하면 화면에서도 고칠 곳을 찾아요", 3))
 d.save("tests", o, "코드를 바꾸고 테스트를 실행하면 세 개가 실패해요. 코드를 잘못 고친 것은 아니고, 세 테스트가 아직 400이 오는지 확인하기 때문이에요. 12강에서 만들어 둔 테스트가 응답이 바뀐 곳을 모두 찾아 줬어요. 숫자를 409로 바꾸고, 이름에 들어 있는 400도 함께 바꿔요. 이름을 그대로 두면 나중에 테스트가 실패했을 때 헷갈려요. 다시 실행하면 48개가 모두 통과해요. 회사에서는 화면 개발자에게도 알려야 해요. 품절일 때 400이 오는 것을 기준으로 만든 화면이 있을 수 있어요. 출력이 길어서 실패한 테스트 이름만 남겼어요.")
 
@@ -395,7 +395,7 @@ d.save("six", o, "서버를 실행하고 하나씩 보내 본 결과예요. 눌�
 
 o = d.page("docs", E4, "raise로 보내는 상태 코드는 /docs에 직접 적어요")
 code = lines("project/orders.py", '@router.post(""', 2)
-c = Code(96, 204, 1728, code, "orders.py", "py", 27, "shop-codes")
+c = Code(96, 204, 1728, code, "orders.py", "py", 30, "shop-codes")
 o += [c.html(), c.box(1, 0, 'responses={409: {"description": "그사이 품절된 상품"}}', C4)]
 b0, b1 = (json.loads(out_lines(HERE, n)[1].replace("'", '"')) for n in ("docs_start", "docs_409"))
 assert b0 == ["201", "422"] and b1 == ["201", "409", "422"]
@@ -427,10 +427,10 @@ d.save("down", o, "19강처럼 데이터베이스를 꺼 봐요. 5초쯤 기다�
 
 o = d.page("handler", E5, "PoolTimeout이 나면 503으로 응답하기")
 M = src("project/main.py")
-c = Code(96, 200, 1130, "from fastapi.responses import JSONResponse\nfrom psycopg_pool import PoolTimeout\n\n" + M[M.index("@app.exception_handler"):].split("\n\n\n")[0], "main.py", "py", 26, "shop-codes")
+c = Code(96, 200, 1150, "from fastapi.responses import JSONResponse\nfrom psycopg_pool import PoolTimeout\n\n" + M[M.index("@app.exception_handler"):].split("\n\n\n")[0], "main.py", "py", 26, "shop-codes")
 o += [c.html(), c.lsp(1, c.find("@app.exception")), c.lsp(2, c.find("status_code=503")), lspot_off(3), c.box(3, c.find("Retry-After"), '"Retry-After": "10"', C5)]
-o.append(sides(1270, 214, 554, [("이 오류가 나면 이 함수로", "어느 주소에서 나든 여기서 응답해요.", ME, 1), ("503과 안내 한 줄", "고칠 코드가 없으니 문의 번호는 빼요.", C5, 2), ("10초 뒤에 다시 요청하기", "17강의 429에 붙인 헤더와 같아요.", C5, 3)], 14, 28))
-t = Term(96, 200 + max(c.h, 330) + 26, 1728, [("cmd", "curl -i localhost:8000/products/1")] + P("down_503", ("err", "HTTP/1.1"), ("dim", "…"), ("hdr", "retry-after"), ("dim", "…"), ("out", "detail")), 26, "터미널 · 데이터베이스는 아직 꺼져 있어요", sid="handler", attrs=rise(4))
+o.append(sides(1284, 214, 540, [("이 오류가 나면 이 함수로", "어느 주소에서 나든 여기서 응답해요.", ME, 1), ("503과 안내 한 줄", "고칠 코드가 없으니 문의 번호는 빼요.", C5, 2), ("10초 뒤에 다시 요청하기", "17강의 429에 붙인 헤더와 같아요.", C5, 3)], 14, 28))
+t = Term(96, 200 + max(c.h, 330) + 26, 1728, [("cmd", "curl -i localhost:8000/products/1")] + P("down_503", ("err", "HTTP/1.1"), ("dim", "…"), ("hdr", "retry-after"), ("dim", "…"), ("out", "detail")), 25, "터미널 · 데이터베이스는 아직 꺼져 있어요", sid="handler", attrs=rise(4))
 o += [t.html(), t.box(5, t.find("503"), "503 Service Unavailable", C5), t.box(5, t.find("retry-after"), "retry-after: 10", C5)]
 o.append(caption(906, "응답은 여전히 5초 뒤에 와요. 연결 풀이 기다리는 시간은 바뀌지 않았어요.", 5))
 d.save("handler", o, "예외 처리기를 하나 추가해요. PoolTimeout은 19강에서 본 오류이고, 연결 풀에서 5초 안에 연결을 얻지 못했을 때 나요. exception_handler에 오류 이름을 적으면 어느 주소에서 오류가 나든 이 함수가 응답을 만들어요. 상품, 주문, 로그인 함수를 하나씩 고치지 않아도 돼요. 응답은 503과 안내 문구, 그리고 10초 뒤에 다시 요청하라는 Retry-After 헤더예요. 데이터베이스가 꺼진 상태에서 다시 요청하면 503이 와요. 연결 풀이 기다리는 시간은 그대로라 응답은 여전히 5초 뒤에 와요. 나머지 오류는 그대로 500으로 둬야 버그를 찾을 수 있어요.")
@@ -498,7 +498,7 @@ CARD2 = [("매출 보고서 요청을 큐에 넣었어요", 202, "보고서가 �
          ("데이터베이스가 잠깐 꺼졌어요", 503, "기다리면 해결되니 500이 아니에요"), ("/order를 /orders로 완전히 옮겼어요", 308, "302를 쓰면 POST가 GET으로 바뀌어요")]
 for k, (t_, n, why_) in enumerate(CARD2):
     o.append(situation(k + 1, 96, 196 + k * 88, 1728, t_, n, why_, 1 + k, 88).replace(f"font-size:34px", "font-size:32px"))
-o.append(caption(912, "답을 확인하기 전에 상태 코드와 이유를 한 문장으로 적어요.", 0))
+o.append(caption(922, "답을 확인하기 전에 상태 코드와 이유를 한 문장으로 적어요.", 0))
 d.save("cards2", o, "헷갈리는 상황만 모은 여덟 장이에요. 하나씩 골라 적고 눌러서 확인해요. 보고서는 아직 만들지 않았으니 202예요. 취소는 보낼 내용이 없어서 204예요. 본문에 적힌 99번 상품이 없으면 400이에요. 404는 주소가 가리키는 데이터가 없을 때 쓰기로 6강에서 정했어요. 품절은 409예요. 다른 고객의 주문은 404로 숨겨요. 여섯 번째 로그인은 429이고 Retry-After를 붙여요. 데이터베이스가 꺼졌으면 503, 주소를 완전히 옮겼으면 308이에요. 이유를 쓰지 못한 카드가 있으면 그 상태 코드가 나온 쪽을 다시 봐요. 확인 문제에는 헬스장이나 도서관처럼 쇼핑몰이 아닌 서비스의 상황이 나와요.")
 
 o = d.page("all", E6, "고친 뒤 cards.py를 다시 실행하면 다섯 줄이 바뀌어요")

@@ -128,7 +128,7 @@ o.append(e2.html())
 o.append(e2.boxw(2, e2.find("return 0"), "return 0", RED))
 o.append(tag(e2.end(e2.find("return 0")) + 30, e2.cy(e2.find("return 0")), "못 세면 0을 반환", lt(RED), 2, 25))
 yy = max(ed.top + ed.h, e2.top + e2.h) + 24
-t1 = T(96, yy, 1100, [("cmd", "docker stop my-redis"), ("cmd", TIMED_ := gu[0]["cmd"]), ("ok", clean(gu[2]["out"])), ("cmd", "for n in $(seq 7); do …"), ("err", " ".join(clean(gu[-1]["out"]).split()))], 24, "다른 터미널", fade(3))
+t1 = T(96, yy, 1100, [("cmd", "docker stop my-redis"), ("cmd", TIMED_ := gu[0]["cmd"]), ("ok", clean(gu[2]["out"])), ("cmd", "for n in $(seq 7); do …"), ("err", " ".join(clean(gu[-1]["out"]).split()))], 20, "다른 터미널", fade(3))
 o.append(t1.html())
 o.append(t1.box(3, t1.find("200  "), "200", SRV))
 o.append(note_box(1240, yy + 10, 584, m("redis.RedisError", OR) + "<br>연결 실패와 시간 초과를 모두 포함해요. 이 오류만 잡아요", OR, 1, 27))
@@ -140,7 +140,7 @@ rd, rn = FACTS["retry_default"], FACTS["retry_none"]
 pd_, po_ = float(re.search(r"([\d.]+)초", clean(SC["pause_default"][0]["out"])).group(1)), float(re.search(r"([\d.]+)초", clean(SC["pause_ours"][0]["out"])).group(1))
 o = [sec("retry")] + head(P6, f"기본 설정으로 연결하면 꺼진 Redis를 {min(rd):.0f}초에서 {max(rd):.0f}초까지 기다려요")
 i_ = next(k for k, l in enumerate(CACHE) if l.startswith("store ="))
-ed = PYED(96, 190, 1728, CACHE, i_ + 1, i_ + 3, 28, fname="cache.py")
+ed = PYED(96, 190, 1728, CACHE, i_ + 1, i_ + 3, 25, fname="cache.py")
 o.append(ed.html())
 o.append(ed.boxw(1, 1, "socket_timeout=1", CLI))
 o.append(ed.boxw(2, 1, "retry=None", OR))
@@ -178,7 +178,7 @@ o.append(t1.box(1, i_, "'missing'", RED))
 yy = max(ed.top + ed.h, t1.top + t1.h) + 34
 o.append(note_box(96, yy, 1728, "코드에는 틀린 곳이 없어요. 모델을 바꾸기 전에 저장한 " + b("isNew가 없는 목록", RED) + "이 캐시에 남아 있어서 나는 오류예요", RED, 2, 31))
 r_ = [("cmd", "docker exec my-redis redis-cli del products"), ("out", re.search(r"\d+", clean(SC["shape_redis"][0]["out"])).group(0)), ("cmd", sh_[1]["cmd"]), ("out", first_product(clean(sh_[1]["out"])))]
-t2 = T(96, yy + 90, 1728, r_, 26, "다른 터미널 · shop-api", fade(3))
+t2 = T(96, yy + 90, 1728, r_, 25, "다른 터미널 · shop-api", fade(3))
 o.append(t2.html())
 o.append(t2.box(3, 3, '"isNew":false', SRV))
 o.append(note_box(96, t2.top + t2.h + 30, 1728, b("고치기: ", SRV) + "모델을 바꿀 때 키도 " + m('"products:2"', SRV) + "처럼 바꿔요. 옛 서버와 새 서버가 서로의 캐시를 읽지 않아요", SRV, 4, 31))
@@ -236,16 +236,16 @@ W("pubsub", o, "Redis의 pub/sub는 메시지를 전달하는 기능이에요. s
 
 o = [sec("passon")] + head(P7, "create_task로 Redis와 고객의 메시지를 함께 기다리기")
 a_, z_ = rng(CHAT, "async def pass_on", "        await socket.close(1011")
-ed = PYED(96, 180, 1080, CHAT, a_, z_, 23, fname="chat.py")
+ed = PYED(96, 180, 1108, CHAT, a_, z_, 25, fname="chat.py", lh=1.35)
 o.append(ed.html())
 i_ = next(k for k, l in enumerate(CHAT) if "create_task" in l)
-e2 = PYED(96, ed.top + ed.h + 16, 1080, CHAT, i_ + 1, i_ + 1, 25, fname="chat.py", attrs=fade(2))
+e2 = PYED(96, ed.top + ed.h + 16, 1108, CHAT, i_ + 1, i_ + 1, 25, fname="chat.py", attrs=fade(2))
 o.append(e2.html())
 o.append(ed.boxw(1, ed.find("listen()"), "channel.listen()", RDC))
 o.append(e2.boxw(2, 0, "asyncio.create_task", CLI))
 o.append(ed.boxw(1, ed.find("except"), "except RedisError", RED))
-o.append(note_box(1220, 190, 604, b("Redis 메시지를 소켓으로 전달", RDC) + "<br>메시지가 오면 소켓으로 보내요. Redis 연결이 끊기면 소켓도 닫아서 고객에게 알려요", RDC, 1, 28))
-o.append(note_box(1220, e2.top + 4, 604, m("create_task", CLI) + "<br>작업을 시작하고 바로 다음 줄을 실행해요. 끝날 때까지 기다리지 않아요", CLI, 2, 28))
+o.append(note_box(1236, 190, 588, b("Redis 메시지를 소켓으로 전달", RDC) + "<br>메시지가 오면 소켓으로 보내요. Redis 연결이 끊기면 소켓도 닫아서 고객에게 알려요", RDC, 1, 28))
+o.append(note_box(1236, e2.top + 4, 588, m("create_task", CLI) + "<br>작업을 시작하고 바로 다음 줄을 실행해요. 끝날 때까지 기다리지 않아요", CLI, 2, 28))
 yy = e2.top + e2.h + 50
 L0, LW = 96, 1728
 for k, (nm, c, words) in enumerate((("pass_on", RDC, ["관리자 메시지를 기다리는 중", "보내기", "기다리는 중", "보내기", "기다리는 중"]), ("while True", CLI, ["고객 메시지 대기 중", "publish", "기다리는 중", "", ""]))):
@@ -261,7 +261,7 @@ W("passon", o, "대화방을 처리하는 함수는 두 가지를 함께 기다�
 
 o = [sec("talk")] + head(P7, "받은 메시지는 publish하고, 연결이 끊기면 작업을 취소해요")
 i_ = next(k for k, l in enumerate(CHAT) if l.startswith('    room = f"chat:'))
-ed = PYED(96, 184, 1728, CHAT, i_ + 1, len(CHAT), 27, fname="chat.py")
+ed = PYED(96, 184, 1728, CHAT, i_ + 1, len(CHAT), 25, fname="chat.py")
 o.append(ed.html())
 i1, i2, i3, i4 = ed.find("subscribe"), ed.find("create_task"), ed.find("store.publish"), ed.find("hearing.cancel()")
 for od_, i_, w_, c_, t_ in ((1, i1, "channel.subscribe(room)", RDC, "먼저 채널을 구독하고"), (2, i2, "asyncio.create_task(pass_on(channel, socket))", CLI, "Redis 메시지는 따로 전달하고"), (3, i3, "store.publish", OR, None), (4, i4, "hearing.cancel()", RED, "소켓이 닫히면 작업 취소")):
@@ -290,7 +290,7 @@ W("joined", o, "chat.py를 바꾸고 같은 two_rooms.py를 실행하니 관리�
 CF = F["s207/conftest.py"]
 o = [sec("tests")] + head(P7, "테스트는 Redis의 1번 데이터베이스를 쓰고 매번 비워요")
 i_ = next(k for k, l in enumerate(CF) if '"redis_url"' in l)
-ed = PYED(96, 176, 1728, CF, i_ + 1, i_ + 4, 24, fname="conftest.py")
+ed = PYED(96, 176, 1728, CF, i_ + 1, i_ + 4, 25, fname="conftest.py")
 o.append(ed.html())
 o.append(ed.boxw(1, 0, "localhost:6379/1", RDC))
 o.append(tag(ed.end(0) + 30, ed.cy(0), "앱이 쓰는 0번은 그대로", lt(PUR), 1, 26))

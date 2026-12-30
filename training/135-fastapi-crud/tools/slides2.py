@@ -18,7 +18,7 @@ for k, (first, m, act, word) in enumerate(PAT):
     o.append(ed.tint(2, i_a, 1, GR, 0.25))
     o.append(p(f"position:absolute;left:1440px;top:{y + 70}px;font-family:{MONO};font-size:30px;font-weight:700;color:{REQ};white-space:nowrap", m))
     o.append(p(f"position:absolute;left:1440px;top:{y + 118}px;font-size:26px;font-weight:700;color:{INK};white-space:nowrap", e(word)))
-    o.append(p(f"position:absolute;left:1440px;top:{y + 162}px;width:384px;font-family:{MONO};font-size:20px;font-weight:700;color:{GR};word-break:break-all", e(act), fade(2)))
+    o.append(p(f"position:absolute;left:1440px;top:{y + 162}px;width:384px;font-family:{MONO};font-size:19px;font-weight:700;color:{GR};word-break:break-all", e(act), fade(2)))
     y = ed.top + ed.h + 16
 room("pattern", y, 1000)
 W("pattern", o, "6강의 read_product와 이번에 만든 replace_product, delete_product를 나란히 놓았어요. 빨간색으로 표시한 세 줄이 모두 같아요. 주소에 적힌 번호로 상품을 찾고, 없으면 404를 보내는 코드예요. 그다음 줄에서 조회는 상품을 반환하고, 수정은 update로 값을 덮어쓰고, 삭제는 리스트에서 상품을 빼요. 반복되는 세 줄은 함수 하나로 줄일 수도 있지만 이번 강의에서는 그대로 둬요.")

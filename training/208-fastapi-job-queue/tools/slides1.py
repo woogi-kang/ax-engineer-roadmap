@@ -189,9 +189,9 @@ OB = F["o/bg"]
 tb_ = secs("bg", 0)[0]
 o = [sec("bg")] + head(P2, 'BackgroundTasks에 등록하면 응답이 먼저 나가요')
 a_ = next(k for k, l in enumerate(OB) if l.startswith("def create_order"))
-e1 = part(OB, a_ + 1, a_ + 6, w=1000, fs=26)
+e1 = part(OB, a_ + 1, a_ + 6, w=1000, fs=25)
 z_ = next(k for k, l in enumerate(OB) if l.startswith("    saved ="))
-e2 = part(OB, z_ + 1, z_ + 3, y=e1.top + e1.h + 16, w=1728, fs=26)
+e2 = part(OB, z_ + 1, z_ + 3, y=e1.top + e1.h + 16, w=1728, fs=25)
 o.append(e1.html()); o.append(e2.html())
 o.append(e1.under(1, e1.find("tasks:"), "tasks: BackgroundTasks", PUR))
 o.append(tag(e1.end(e1.find("tasks:")) + 36, e1.cy(e1.find("tasks:")), "FastAPI가 값을 넣어 줘요", lt(PUR), 1, 26))
@@ -242,7 +242,7 @@ OE = F["o/early"]
 er = SC["early"][0]
 o = [sec("early")] + head(P2, 'scope="function"이 없으면 저장하기 전에 메일을 보내요')
 a_ = next(k for k, l in enumerate(OE) if l.startswith("def create_order"))
-e1 = part(OE, a_ + 1, a_ + 6, w=860, fs=26)
+e1 = part(OE, a_ + 1, a_ + 6, w=860, fs=25)
 o.append(e1.html())
 k_ = e1.find("conn=")
 o.append(e1.under(1, k_, "Depends(get_conn)", RED))
@@ -348,10 +348,10 @@ q0 = SC["queue"][0]
 t1 = T(96, 336, 1728, cmdrows("queue", 0), 27, ASKT, fade(2))
 o.append(t1.html())
 o.append(t1.box(3, len(t1.lines) - 1, t1.lines[-1][1], SRV))
-t2 = T(96, t1.top + t1.h + 22, 800, [("cmd", "uv run mail_server.py"), ("out", clean(SC["mail_on"][0]["out"]))], 25, MAILT, fade(3))
+t2 = T(96, t1.top + t1.h + 22, 860, [("cmd", "uv run mail_server.py"), ("out", clean(SC["mail_on"][0]["out"]))], 25, MAILT, fade(3))
 o.append(t2.html())
 o.append(tag(t2.xs(1, t2.lines[1][1]) + 20, t2.y(1), "보낸 메일이 없어요", lt(OR), 3, 25))
-o.append(note_box(960, t2.top + 6, 864, b("메일은 아직 나가지 않았어요. ", OR) + "큐에 작업만 들어 있어요. 작업자는 다음 파트에서 만들어요", OR, 3, 29))
+o.append(note_box(990, t2.top + 6, 834, b("메일은 아직 나가지 않았어요. ", OR) + "큐에 작업만 들어 있어요. 작업자는 다음 파트에서 만들어요", OR, 3, 29))
 yy = t2.top + t2.h + 30
 o.append(note_box(96, yy, 1728, m("add_job", GR) + "도 " + m("add_task", PUR) + "로 등록해서 " + b("주문 저장이 끝난 뒤", DB) + " 큐에 넣어요. 먼저 넣으면 작업자가 저장되기 전의 주문을 찾다가 실패할 수 있어요.", DB, 4, 30))
 o.append(why("서버의 스레드가 3초 동안 메일을 기다리지 않아도 돼요.", 5))
@@ -431,7 +431,7 @@ W0 = F["w/zero"]
 k_ = next(k for k, l in enumerate(W0) if "blmove" in l)
 ed = part(W0, k_ + 1, k_ + 1, w=1728, fs=30, fname="worker.py")
 o.append(ed.html())
-o.append(ed.boxw(1, 0, " 0,", RED))
+o.append(ed.boxw(1, 0, "0", RED))
 zl = zr[1:] if zr[0].startswith("작업을") else zr
 tail_ = zr[-4:]
 t1 = T(96, ed.top + ed.h + 26, 1728, [("cmd", "uv run worker.py"), ("out", zr[0]), ("dim", f"(중간 {len(zr) - 1 - len(tail_)}줄은 줄였어요)")] + [("file" if l.lstrip().startswith("File") else "err" if l.startswith("redis.") else "code", l) for l in tail_], 25, WORKT, fade(1))

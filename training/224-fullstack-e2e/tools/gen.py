@@ -97,12 +97,12 @@ d.save("refused", o, "shop-api와 my-shop을 둘 다 켜고 스프링노트의 �
 
 o = d.page("faked", P1, "두 테스트 모두 상대를 가짜로 바꿨어요")
 FAKE = CODE["start/src/App.test.tsx"]
-c1 = ts(96, 200, 844, "\n".join(l for l in block_of("beforeEach(", text=FAKE).split("\n")), "App.test.tsx", 27, "my-shop › src")
+c1 = ts(96, 200, 844, "\n".join(l for l in block_of("beforeEach(", text=FAKE).split("\n")), "App.test.tsx", 25, "my-shop › src")
 CONFT, TORD = step_file("s217", "conftest.py"), step_file("s217", "test_orders.py")
 CUSTOMER = "@pytest.fixture\n" + part_of(CONFT, "def customer(")
 USE = next(l for l in TORD.split("\n") if "headers=customer" in l and "post(" in l).strip()
 USE = re.sub(r"\((\"/orders\"), (json=.*?\}), (headers=customer)\)", r"(\n    \1,\n    \2,\n    \3,\n)", USE)
-c2 = C(980, 200, 844, CUSTOMER + "\n\n# test_orders.py\n" + USE, "conftest.py", 27)
+c2 = C(980, 200, 844, CUSTOMER + "\n\n# test_orders.py\n" + USE, "conftest.py", 25)
 o += [c1.html(), c2.html(), c1.box(1, None, "Response.json(saved, { status: 201 })", RED), c2.box(2, None, "headers=customer", RED)]
 yy = max(c1.top + c1.h, c2.top + c2.h) + 44
 o.append(note_box(96, yy, 844, "화면 테스트의 가짜 서버는 " + b("토큰을 확인하지 않고", UI) + " 201을 보내요.", UI, 1, 35))
@@ -152,7 +152,7 @@ for k, (n_, s1, s2, c_) in enumerate((("shop_demo", "실습용", "넣어 둔 주
     o.append(say(x, 410, s2, INK, 30, 540, 1 if k == 2 else None, align="center"))
 t1 = T(96, 490, 1728, [("cmd", SC["createdb"][0]["cmd"])], 30, lh=1.7)
 HEADC = CONF[CONF.index("process.loadEnvFile"):CONF.index("\n\nexport")]
-c1 = ts(96, 640, 1728, HEADC, "playwright.config.ts 위쪽", 29, lh=1.6)
+c1 = ts(96, 640, 1728, HEADC, "playwright.config.ts 위쪽", 30, lh=1.55)
 o += [t1.html(), c1.html(), c1.box(2, 0, '"../shop-api/.env"', API), c1.box(3, None, '"shop_demo", "shop_e2e"', OR), c1.box(3, None, "6379/2", OR)]
 o.append(caption(c1.top + c1.h + 30, "비밀번호는 .env에서 읽고, 설정 파일에는 적지 않아요", 4, size=38))
 d.save("threedb", o, "실습하며 넣어 둔 주문을 테스트가 지우면 안 돼요. API 테스트는 shop_test에 쓰고 끝나면 ROLLBACK으로 되돌렸어요. E2E 테스트에서는 서버가 주문을 실제로 저장해야 출고 화면에서도 보이니 되돌리는 방법을 쓸 수 없어요. 그래서 지워도 되는 데이터베이스를 하나 더 만들어요. 설정 파일 위쪽 세 줄은 shop-api의 .env를 읽고, 접속 주소에서 데이터베이스 이름만 바꾸고, Redis는 2번 데이터베이스를 쓰게 해요. 여기서 바꾼 환경 변수는 Playwright가 켜는 서버에도 전달돼요. 11강에서 본 것처럼 환경 변수가 .env보다 먼저 적용돼요.")
@@ -168,7 +168,7 @@ d.save("resetpy", o, "가운데의 if는 다른 데이터베이스를 지우지 
 
 o = d.page("guard", P2, "직접 실행해도 실습용 데이터는 남아요")
 t1 = T(96, 200, 1728, rows("guard", kind="ok"), 32, "~/shop-api", lh=1.7)
-t2 = T(96, 440, 1728, [("cmd", "npx playwright test"), ("err", out("busy"))], 28, "~/my-shop · 서버를 켜 둔 채로 실행하면", lh=1.65, min_fs=28)
+t2 = T(96, 440, 1728, [("cmd", "npx playwright test"), ("err", out("busy"))], 30, "~/my-shop · 서버를 켜 둔 채로 실행하면", lh=1.6, min_fs=30)
 o += [t1.html(), t2.html(), t1.box(1, 1, "지우지 않았어요", SRV), t2.box(2, None, "already used", RED)]
 yy = t2.top + t2.h + 54
 o.append(note_box(96, yy, 830, "직접 실행하면 " + m(".env", API) + "의 " + b("shop_demo", CLI) + "에 연결해요. 그래서 지우지 않고 멈췄어요.", CLI, 1, 35))
@@ -178,7 +178,7 @@ d.save("guard", o, "shop-api 폴더에서 e2e_reset.py를 직접 실행하면 .e
 
 o = d.page("first", P2, "상품 네 개가 보이는지 확인하는 첫 테스트")
 FS = CODE["v/first.spec.ts"].rstrip()
-c1 = ts(96, 196, 1728, FS, "e2e/order.spec.ts", 29, lh=1.55)
+c1 = ts(96, 196, 1728, FS, "e2e/order.spec.ts", 30, lh=1.5)
 t1 = T(96, c1.top + c1.h + 34, 1728, lines("first", ("ok", "✓"), ("ok", "1 passed")), 29, lh=1.6)
 o += [c1.html(), t1.html(), c1.box(1, None, 'getByText("4개", { exact: true })', TEST), t1.box(2, None, "1 passed", SRV)]
 yy = t1.top + t1.h + 44
@@ -189,7 +189,7 @@ d.save("first", o, "가장 짧은 테스트부터 써요. page.goto로 첫 화�
 o = d.page("vitestpick", P2, "Vitest가 Playwright 테스트까지 실행해요")
 t1 = T(96, 200, 1728, lines("vitest_e2e", ("err", "FAIL"), ("err", "Error: Playwright Test did not expect"), ("dim", "…")), 28, lh=1.65)
 VC = CODE["end/vite.config.ts"]
-c1 = ts(96, t1.top + t1.h + 36, 1100, VC[VC.index("  test: {"):VC.index("\n});")], "vite.config.ts", 29, lh=1.55)
+c1 = ts(96, t1.top + t1.h + 36, 1100, VC[VC.index("  test: {"):VC.index("\n});")], "vite.config.ts", 30, lh=1.5)
 o += [t1.html(), c1.html(), t1.box(1, None, "e2e/order.spec.ts", RED), c1.box(2, None, 'include: ["src/**/*.test.tsx"]', SRV)]
 o.append(note_box(1250, c1.top + 40, 574, "Vitest는 이름에 " + m(".spec", RED) + "이나 " + m(".test", RED) + "가 들어간 파일을 모두 실행해요.", RED, 1, 33))
 o.append(note_box(1250, c1.top + 220, 574, "화면 테스트는 " + m("src", UI) + " 안에서만 찾도록 적어요.", SRV, 2, 33))
@@ -198,7 +198,7 @@ d.save("vitestpick", o, "e2e 폴더를 만든 뒤에 화면 테스트를 실행�
 
 # ================================================================ part 3
 o = d.page("testfirst", P3, "고객이 하는 일을 테스트로 먼저 적어요")
-c2 = ts(96, 200, 1728, CODE["v/order"].rstrip(), "e2e/order.spec.ts", 32, lh=1.65)
+c2 = ts(96, 200, 1728, CODE["v/order"].rstrip(), "e2e/order.spec.ts", 30, lh=1.75)
 o.append(c2.html())
 for k, (n_, t_, c_) in enumerate((('login(page, "haneul")', "이름과 비밀번호로 로그인해요", UI), ('productCard(page, "필통")', "필통 카드의 주문 버튼을 눌러요", UI), ("1번 주문을 받았어요", "주문 번호가 나오면 통과예요", TEST))):
     o.append(c2.box(k + 1, None, n_, c_))
@@ -230,7 +230,7 @@ d.save("nofield", o, "테스트를 실행하면 이름이라는 라벨이 붙은
 o = d.page("loginbox", P3, "LoginBox를 화면에 추가해요")
 LB = CODE["end/src/components/LoginBox.tsx"] if "end/src/components/LoginBox.tsx" in CODE else CODE["start/src/components/LoginBox.tsx"]
 HL = LB[LB.index("  async function handleLogin"):LB.index("  if (name)")].rstrip()
-c1 = ts(96, 190, 1040, "\n".join(l[2:] for l in HL.split("\n")), "LoginBox.tsx", 25, "my-shop › src › components", lh=1.36)
+c1 = ts(96, 190, 1080, "\n".join(l[2:] for l in HL.split("\n")), "LoginBox.tsx", 25, "my-shop › src › components", lh=1.36)
 o.append(c1.html())
 o += [c1.box(1, None, "new URLSearchParams({ username, password })", OR), c1.box(2, None, "saveToken(data.access_token)", SRV)]
 s_, h_ = shot("login", 1180, 190, 644, (180, 420, 1340, 960))
@@ -245,7 +245,7 @@ o = d.page("header", P3, "주문할 때 토큰을 함께 보내요")
 c1 = ts(96, 196, 1728, CODE["start/src/token.ts"].rstrip(), "token.ts", 25, "my-shop › src", lh=1.38)
 MC = CODE["end/src/components/ProductCard.tsx"]
 FE = MC[MC.index('      const res = await fetch("/api/orders"'):MC.index("        body: JSON")] + "        // …\n      });\n      // …\n" + MC[MC.index("      if (!res.ok) {"):MC.index("      setMessage(`")].rstrip()
-c2 = ts(96, c1.top + c1.h + 30, 1728, "\n".join(l[6:] for l in FE.split("\n")), "ProductCard.tsx", 24, "my-shop › src › components", lh=1.3)
+c2 = ts(96, c1.top + c1.h + 30, 1728, "\n".join(l[6:] for l in FE.split("\n")), "ProductCard.tsx", 25, "my-shop › src › components", lh=1.25)
 o += [c1.html(), c2.html(), c1.box(1, None, "Authorization: `Bearer ${token}`", SRV), c2.box(2, None, "...authHeader()", SRV), c2.box(3, None, "로그인하고 주문해 주세요", UI)]
 d.save("header", o, "token.ts는 토큰을 변수 하나에 저장해요. authHeader를 호출하면 토큰이 있을 때는 Authorization 헤더를, 없을 때는 빈 객체를 반환해요. ProductCard에서는 headers 안에 점 세 개를 붙여 그 객체를 펼쳐 넣어요. 객체를 펼쳐서 합치는 문법은 React 10강에서 장바구니를 고칠 때 썼어요. 응답이 401이면 Not authenticated라는 영어 대신 로그인하고 주문해 주세요라고 안내하고, 품절 같은 나머지 오류는 서버가 보낸 메시지를 그대로 보여 줘요.")
 
@@ -318,21 +318,21 @@ d.save("sequence", o, "방금 테스트가 실행되는 동안 오간 요청이�
 
 # ================================================================ part 5
 o = d.page("coffee", P5, "문구 버튼을 누르면 상품이 모두 사라져요")
-s_, h_ = shot("note", 96, 196, 760, (320, 520, 1200, 1200), url="localhost:5173")
+s_, h_ = shot("note", 96, 196, 700, (320, 520, 1200, 1200), url="localhost:5173")
 o.append(s_)
-t1 = T(900, 196, 924, lines("note", ("err", "✘"), ("out", "Locator:"), ("err", "element(s) not found")), 27, "E2E: 문구를 누르면 문구만 남아요", lh=1.7)
+t1 = T(840, 196, 984, lines("note", ("err", "✘"), ("out", "Locator:"), ("err", "element(s) not found")), 27, "E2E: 문구를 누르면 문구만 남아요", lh=1.7)
 o += [t1.html(), t1.box(1, None, "'필통'", RED)]
 yy = t1.top + t1.h + 40
-t2 = T(900, yy, 924, lines("unit", ("ok", "✓ src/App.test"), ("ok", "Tests  8 passed")), 27, "화면 테스트", lh=1.7)
+t2 = T(840, yy, 984, lines("unit", ("ok", "✓ src/App.test"), ("ok", "Tests  8 passed")), 27, "화면 테스트", lh=1.7)
 o += [t2.html(), t2.box(2, None, "8 passed", SRV)]
 yy = t2.top + t2.h + 50
-o.append(note_box(900, yy, 924, "화면 테스트에도 분류 버튼을 누르는 테스트가 있지만 " + b("통과해요", SRV) + ".", SRV, 2, 35))
-o.append(caption(yy + 160, "두 테스트가 받은 상품이 달라요", 3, size=42, x=900, w=924))
+o.append(note_box(840, yy, 984, "화면 테스트에도 분류 버튼을 누르는 테스트가 있지만 " + b("통과해요", SRV) + ".", SRV, 2, 35))
+o.append(caption(yy + 160, "두 테스트가 받은 상품이 달라요", 3, size=42, x=840, w=984))
 d.save("coffee", o, "주문이 되니 다른 버튼도 눌러 봐요. 문구를 누르면 찾는 상품이 없어요가 나와요. 9강에서 이미 본 문제인데, 그때는 전체를 선택한 채로 두고 넘어갔어요. E2E 테스트로 쓰면 필통이 보이지 않아서 실패해요. 화면 테스트에도 분류 버튼을 누르고 상품이 한 개로 줄어드는지 확인하는 테스트가 있는데, 이 테스트는 통과해요. 코드와 버튼은 같고, 테스트가 받은 상품 데이터만 달라요.", part=("p5", "가짜 응답과 실제 응답 맞추기"))
 
 o = d.page("fakereal", P5, "가짜 응답에만 분류가 들어 있어요")
 F1 = FAKE[FAKE.index("const products"):FAKE.index("const saved")].rstrip()
-c1 = ts(96, 200, 1728, F1, "App.test.tsx · 테스트에 적은 가짜 응답", 28, "my-shop › src", lh=1.55)
+c1 = ts(96, 200, 1728, F1, "App.test.tsx · 테스트에 적은 가짜 응답", 30, "my-shop › src", lh=1.45)
 import json as _j
 real = _j.loads(out("products"))
 t1 = T(96, c1.top + c1.h + 34, 1728, [("cmd", "curl localhost:8000/products")] + [("out", ("[" if k == 0 else " ") + _j.dumps(r_, ensure_ascii=False) + ("]" if k == 3 else ",")) for k, r_ in enumerate(real)], 28, "실제 서버의 응답", lh=1.55)
@@ -354,7 +354,7 @@ d.save("realunit", o, "가짜 상품에서 분류를 지워 실제 응답과 같
 o = d.page("fixui", P5, "분류가 없으면 분류 버튼을 숨겨요")
 ML = CODE["end/src/components/ProductList.tsx"].split("\n")
 i_ = next(k for k, l in enumerate(ML) if "hasCategory && (" in l)
-c1 = ts(96, 196, 1100, "\n".join([next(l for l in ML if "const hasCategory" in l).strip(), "// …"] + [l[6:] for l in ML[i_:i_ + 13]]), "ProductList.tsx", 24, "my-shop › src › components", lh=1.36)
+c1 = ts(96, 196, 1100, "\n".join([next(l for l in ML if "const hasCategory" in l).strip(), "// …"] + [l[6:] for l in ML[i_:i_ + 13]]), "ProductList.tsx", 25, "my-shop › src › components", lh=1.31)
 o += [c1.html(), c1.box(1, 0, "products.some((p) => p.category)", SRV), c1.box(2, 2, "hasCategory", SRV)]
 o.append(note_box(1250, 220, 574, "분류가 있는 상품이 " + b("하나라도", SRV) + " 있는지 확인해요.", SRV, 1, 34))
 o.append(note_box(1250, 390, 574, "없으면 분류 버튼을 " + b("모두", SRV) + " 숨겨요. 테스트도 분류 대신 " + b("품절 빼기", TEST) + "를 눌러요.", SRV, 2, 34))
@@ -378,7 +378,7 @@ d.save("soldout", o, "고객이 상품 목록을 보는 사이에 마지막 한 
 
 # ================================================================ part 6
 o = d.page("lost", P6, "주문 번호는 받았는데 출고 화면에는 없어요")
-t1 = T(96, 196, 1728, lines("e2e_commit", ("ok", "✓  2"), ("dim", "rolling back returned connection"), ("out", "POST /orders 201"), ("err", "✘  3"), ("dim", "…"), ("out", '> 49 |' if '> 49 |' in out("e2e_commit") else "> 5"), ("dim", "…")), 27, "동료가 db.py를 고친 뒤", lh=1.5)
+t1 = T(96, 196, 1728, lines("e2e_commit", ("ok", "✓  2"), ("dim", "rolling back returned connection"), ("out", "POST /orders 201"), ("err", "✘  3"), ("dim", "…"), ("out", '> 49 |' if '> 49 |' in out("e2e_commit") else "> 5"), ("dim", "…")), 25, "동료가 db.py를 고친 뒤", lh=1.6)
 t2 = T(96, t1.top + t1.h + 26, 1728, [("cmd", "uv run pytest -q"), ("ok", out("api_commit").split("\n")[-1])], 27, "~/shop-api", lh=1.5)
 o += [t1.html(), t2.html(), t1.box(1, None, "201", OR), t1.box(1, None, "packing.getByText", RED), t2.box(2, None, "66 passed", SRV)]
 yy = t2.top + t2.h + 46

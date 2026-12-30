@@ -417,7 +417,7 @@
      "    return function(**arguments)",
      "  File \"/Users/haneul/shop-api/main.py\", line 50, in create_order",
      "    \"productId\": order[\"productId\"],",
-     "              ~~~~~^^^^^^^^^^",
+     "              ~~~~~^^^^^^^^^^^^^",
      "TypeError: 'OrderIn' object is not subscriptable"
     ]
    },

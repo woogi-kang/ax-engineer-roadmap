@@ -117,7 +117,7 @@ def main():
     srv.new_lines()
     rows = []
     for c in ["curl localhost:8000/api/products.json",
-              """curl -i -X POST localhost:8000/api/products.json -H "Content-Type: application/json" -d '{"name": "딸기볼펜", "price": 6000}'"""]:
+              """curl -i -X POST localhost:8000/api/products.json -H "Content-Type: application/json" -d '{"name": "형광펜", "price": 6000}'"""]:
         rows.append({"cmd": c, "out": sh(c, SHOP), "server": srv.new_lines()})
     rows.append({"stopped": srv.stop()})
     RES["scenes"]["why"] = rows

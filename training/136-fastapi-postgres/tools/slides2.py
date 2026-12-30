@@ -156,10 +156,10 @@ o.append(eo2.boxw(2, k_so, 'product["soldOut"]', SRV, 3))
 o.append(eo2.lsp(3, k_so + 1 + 1, 4, DB))
 o.append(lspot_off(4))
 rows = crows("final", "curl -X POST localhost:8000/orders") + crows("final", "curl localhost:8000/orders")
-tc = T(1236, 196, 588, rows, 20, "요청을 보내는 터미널", fade(4), min_fs=20)
+tc = T(1224, 196, 600, rows, 18, "요청을 보내는 터미널", fade(4), min_fs=18)
 o.append(tc.html())
-o.append(tag(1236, eo2.cy(k_so) - 14, 'AS "soldOut"으로 꺼내서 7강의 product["soldOut"]을 그대로 써요', SRV, 2, 26, lead=False, w=588))
-o.append(tag(1236, eo2.cy(k_so + 3), "status는 테이블의 DEFAULT 값 '접수'로 저장돼요", DB, 3, 26, lead=False, w=588))
+o.append(tag(1224, eo2.cy(k_so) - 14, 'AS "soldOut"으로 꺼내서 7강의 product["soldOut"]을 그대로 써요', SRV, 2, 26, lead=False, w=600))
+o.append(tag(1224, eo2.cy(k_so + 3), "status는 테이블의 DEFAULT 값 '접수'로 저장돼요", DB, 3, 26, lead=False, w=600))
 W("orders", o, "주문 목록은 ORDER_COLS를 넣은 SELECT로 가져와요. 주문을 받을 때는 먼저 상품을 SELECT로 찾고, 상품이 없거나 품절이면 400을 보내요. PRODUCT_COLS에서 sold_out을 soldOut으로 바꿔 가져오니 product[\"soldOut\"]은 7강 코드 그대로 써요. 주문을 INSERT할 때는 product_id와 qty만 넣어요. id는 IDENTITY가 붙이고 status는 테이블의 DEFAULT 값인 '접수'로 저장돼요. RETURNING으로 받은 행을 그대로 응답해요.")
 
 # %s vs f-string
@@ -316,7 +316,7 @@ o.append(ts.box(4, 0, "ResponseValidationError", RED))
 o.append(ts.mark(4, 1, "'soldOut'", OR))
 o.append(ts.mark(4, 1, "'soldout': False", RED))
 o.append(p(f"position:absolute;left:96px;top:{ts.top + ts.h + 32:.0f}px;width:1728px;font-size:32px;line-height:1.45;font-weight:700;color:{SRV};word-break:keep-all", e('고치기: AS "soldOut"처럼 큰따옴표로 감싸고, 파이썬 문자열은 작은따옴표로 적어요'), rise(5)))
-W("e_quote", o, "PRODUCT_COLS에서 soldOut의 큰따옴표를 빼도 SQL은 오류 없이 실행되고, 열 이름만 soldout으로 바뀌어요. 응답 모델 Product에는 soldOut 필드가 필요한데 딕셔너리에는 soldout만 있어서, FastAPI가 응답을 검사하다가 ResponseValidationError를 내요. 서버에서 응답을 잘못 만들었으니 500이에요. 오류의 loc에는 빠진 필드 soldOut이, input에는 soldout: False가 나와요. 상품 네 개가 모두 걸려서 4 validation errors이고, 화면에는 첫 번째 오류만 옮겼어요. 이 오류가 나면 PRODUCT_COLS와 응답 모델의 필드 이름을 나란히 놓고 비교해요.")
+W("e_quote", o, "PRODUCT_COLS에서 soldOut의 큰따옴표를 빼도 SQL은 오류 없이 실행되고, 열 이름만 soldout으로 바뀌어요. 응답 모델 Product에는 soldOut 필드가 필요한데 딕셔너리에는 soldout만 있어서, FastAPI가 응답을 검사하다가 ResponseValidationError를 내요. 서버에서 응답을 잘못 만들었으니 500이에요. 오류의 loc에는 빠진 필드 soldOut이, input에는 soldout: False가 나와요. 상품 네 개가 모두 걸려서 4 validation errors이고, 화면에는 앞의 두 개만 옮겼어요. 이 오류가 나면 PRODUCT_COLS와 응답 모델의 필드 이름을 나란히 놓고 비교해요.")
 
 # =====================================================================================================================
 # Part 8: real situations
@@ -380,7 +380,7 @@ def us(start):
     return clean(r["out"])
 
 
-cases = [("curl localhost:8000/products/2", p2("read", "curl localhost:8000/products/2"), us("curl localhost:8000/products/2"), False),
+cases = [("curl …/products/2", p2("read", "curl localhost:8000/products/2"), us("curl localhost:8000/products/2"), False),
          ("curl -i …/products/9", p2("read", "curl -i localhost:8000/products/9"), us("curl -i localhost:8000/products/9"), True),
          ('curl -i "…?maxPrice=abc"', p2("read", 'curl -i "localhost:8000/products?maxPrice=abc"'), us('curl -i "localhost:8000/products?maxPrice=abc"'), True),
          ("POST /orders (상품 9)", p2("errors", "curl -i -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"productId\": 9"), us("curl -i -X POST localhost:8000/orders -H \"Content-Type: application/json\" -d '{\"productId\": 9"), True),

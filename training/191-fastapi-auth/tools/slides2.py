@@ -225,7 +225,7 @@ W("e_sql", o, "새 shop.sql을 shop_demo에서만 실행하면 서버는 정상�
 P8 = "8. 운영하기 전에 필요한 것"
 o = [sec("brute")] + head(P8, "비밀번호를 100번 틀려도 101번째 로그인이 성공해요")
 BR = SC["brute"]
-t1 = T(96, 196, 1728, [("cmd", BR[0]["cmd"]), ("err", last(BR[0])), ("cmd", BR[1]["cmd"]), ("ok", first(BR[1]))], 27, "터미널 · 비밀번호를 하나씩 넣어 보는 사람", min_fs=26)
+t1 = T(96, 196, 1728, [("cmd", BR[0]["cmd"]), ("err", last(BR[0])), ("cmd", BR[1]["cmd"]), ("ok", first(BR[1]))], 25, "터미널 · 비밀번호를 하나씩 넣어 보는 사람", min_fs=25)
 o.append(t1.html())
 i_ = t1.find("100 401")
 o.append(t1.box(1, i_, "100 401", RED))

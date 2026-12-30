@@ -85,11 +85,11 @@ d.save("crowd", o, f"고객 haneul의 주문 목록이에요. 주문이 천 건�
 
 o = d.page("slowlog", P1, "오래 걸린 SQL을 PostgreSQL 로그에 남기기")
 SETQ = "ALTER SYSTEM SET log_min_duration_statement = '100'"
-t1 = T(96, 196, 1728, [("cmd2", PSQL + SETQ + ";"), ("out", "ALTER SYSTEM"), ("cmd2", PSQL + "SELECT pg_reload_conf();")], 32, "psql · shop_demo")
+t1 = T(96, 196, 1728, [("cmd2", PSQL + SETQ + ";"), ("out", "ALTER SYSTEM"), ("cmd2", PSQL + "SELECT pg_reload_conf();")], 30, "psql · shop_demo")
 o.append(t1.html())
 o.append(t1.under(1, 0, "'100'", OR))
 o.append(t1.tag(1, 0, "100ms를 넘긴 SQL만 남겨요", OR, size=28))
-t2 = T(96, t1.top + t1.h + 44, 1728, [("cmd", "docker logs --since 1m my-pg")] + [("out", l) for l in out("slow_log").split("\n") if "duration" in l][:1], 26, "2번 터미널 · 주문 목록을 한 번 연 뒤", fade(2))
+t2 = T(96, t1.top + t1.h + 44, 1728, [("cmd", "docker logs --since 1m my-pg")] + [("out", l) for l in out("slow_log").split("\n") if "duration" in l][:1], 25, "2번 터미널 · 주문 목록을 한 번 연 뒤", fade(2), min_fs=25)
 o.append(t2.html())
 dur = re.search(r"duration: ([\d.]+) ms", out("slow_log"))[0]
 o.append(t2.box(3, None, dur, RED))
@@ -144,7 +144,7 @@ t1 = T(96, 196, 1728, plan("pkey"), 31, "psql · shop_demo")
 o.append(t1.html())
 o += [t1.box(1, t1.find("Index Scan"), "Index Scan using orders_pkey", SRV), t1.under(2, t1.find("Index Cond"), "Index Cond: (id = 500000)", OR)]
 yy = t1.top + t1.h + 90
-t2 = T(96, yy, 1000, [("cmd2", PSQL + "\\d orders")] + [("out", l) for l in out("describe").split("\n") if "Indexes" in l or "orders_pkey" in l], 29, "psql · shop_demo", fade(3))
+t2 = T(96, yy, 1000, [("cmd2", PSQL + "\\d orders")] + [("out", l) for l in out("describe").split("\n") if "Indexes" in l or "orders_pkey" in l], 30, "psql · shop_demo", fade(3))
 o.append(t2.html())
 o.append(t2.box(3, 2, '"orders_pkey" PRIMARY KEY, btree (id)', SRV))
 o.append(note_box(1160, yy + 14, 664, b("기본 키에는 인덱스가 자동으로 생겨요", SRV) + "<br>테이블을 만들 때 PRIMARY KEY를 적으면 PostgreSQL이 " + m("orders_pkey", SRV) + "를 만들어요.", SRV, 3, 34))
@@ -202,10 +202,10 @@ d.save("after", o, f"같은 부하 테스트를 다시 했더니 응답 시간�
 # ================================================================ part 4
 KQ = "SELECT id, product_id, qty, status FROM orders WHERE id > 0 AND status = '접수' ORDER BY id"
 o = d.page("kitchen", P4, "출고 화면을 처음 열 때도 100만 행을 읽어요")
-c1 = C(96, 190, 1728, "\n".join(l.strip() if l.strip().startswith("sql") else l for l in ['sql = f"SELECT {ORDER_COLS} FROM orders WHERE id > %s AND status = \'접수\' ORDER BY id"']), "packing.py", 29)
+c1 = C(96, 190, 1728, "\n".join(l.strip() if l.strip().startswith("sql") else l for l in ['sql = f"SELECT {ORDER_COLS} FROM orders WHERE id > %s AND status = \'접수\' ORDER BY id"']), "packing.py", 30)
 o.append(c1.html())
 o.append(c1.box(1, 0, "status = '접수'", OR))
-t1 = T(96, c1.top + c1.h + 22, 1728, [("cmd2", PSQL + "CREATE INDEX orders_status_id_idx ON orders (status, id);"), ("out", "CREATE INDEX")], 31, "psql · shop_demo", fade(2))
+t1 = T(96, c1.top + c1.h + 22, 1728, [("cmd2", PSQL + "CREATE INDEX orders_status_id_idx ON orders (status, id);"), ("out", "CREATE INDEX")], 30, "psql · shop_demo", fade(2))
 o.append(t1.html())
 o.append(t1.under(2, 0, "(status, id)", OR))
 kb, ka = ms("packing_before"), ms("packing_after")
@@ -259,8 +259,8 @@ o = d.page("choose", P4, "인덱스를 만들 열 고르기")
 CH = [("WHERE에 자주 나오는 열", "user_id = %s", "만들어요", SRV), ("다른 테이블을 가리키는 외래 키", "product_id, user_id", "자동으로 생기지 않으니, 조회에 쓰면 만들어요", SRV), ("UNIQUE를 적은 열", "users.name", "이미 있어서 만들지 않아요", OR),
       ("값이 두세 가지이고 고르게 섞인 열", "sold_out", "만들어도 거의 쓰이지 않아요", RED), ("몇백 행뿐인 작은 테이블", "products", "모두 읽는 편이 더 빨라요", RED)]
 o.append(table(96, 196, 1728, [("열의 특징", 640), ("우리 문구의 예", 460), ("인덱스를 만들까요", 628)], [[e(a_), m(b_), e(c_)] for a_, b_, c_, _ in CH], 30, 100, attrs=STAGGER(1, 110), colors={(k, 2): q[3] for k, q in enumerate(CH)}))
-o.append(caption(790, "만들기 전과 후에 " + m("EXPLAIN ANALYZE") + "를 실행해 시간을 비교해요", 2, size=36))
-o.append(note_box(96, 870, 1728, "운영 중인 테이블에는 " + m("CREATE INDEX CONCURRENTLY", OR) + "로 만들어요. CONCURRENTLY를 빼면 인덱스를 만드는 동안 주문을 저장하지 못해요.", OR, 3, 29))
+o.append(caption(812, "만들기 전과 후에 " + m("EXPLAIN ANALYZE") + "를 실행해 시간을 비교해요", 2, size=36))
+o.append(note_box(96, 892, 1728, "운영 중인 테이블에는 " + m("CREATE INDEX CONCURRENTLY", OR) + "로 만들어요. CONCURRENTLY를 빼면 인덱스를 만드는 동안 주문을 저장하지 못해요.", OR, 3, 29))
 d.save("choose", o, "어떤 열에 인덱스를 만들지 정할 때 보는 표예요. WHERE에 자주 나오는 열부터 확인해요. 인덱스는 기본 키와 UNIQUE를 적은 열에만 자동으로 생기고, user_id처럼 다른 테이블을 가리키는 외래 키에는 생기지 않아요. users의 name은 UNIQUE라서 이미 인덱스가 있어요. 품절 여부처럼 참과 거짓뿐인 열이나 상품처럼 행이 적은 테이블에는 만들지 않아요. 인덱스를 만드는 동안에는 그 테이블에 행을 저장할 수 없어요. 연습에서는 1초도 걸리지 않지만 수억 행이면 몇 분이 걸려요. 운영 중인 서비스에서는 CONCURRENTLY를 붙여요. 시간은 더 걸리지만 그동안에도 고객이 주문할 수 있어요. 만들다가 실패하면 쓸 수 없는 인덱스가 남아요. 역슬래시 d의 결과에 INVALID가 보이면 지우고 다시 만드세요.")
 
 # ================================================================ part 5
@@ -282,7 +282,7 @@ d.save("limit", o, f"관리자의 요청이 {own_s:.0f}초 걸린 이유는 큰 
 
 OF = FACTS["offset"]
 o = d.page("offset", P5, "OFFSET은 뒤 페이지로 갈수록 느려져요")
-t1 = T(96, 190, 1728, plan("offset900000"), 25, "psql · shop_demo")
+t1 = T(96, 190, 1728, plan("offset900000"), 20, "psql · shop_demo")
 o.append(t1.html())
 o += [t1.under(1, 0, "OFFSET 900000", OR), t1.box(2, t1.find("Index Scan Backward"), "rows=900020", RED)]
 yy = t1.top + t1.h + 40
@@ -295,7 +295,7 @@ o.append(note_box(1000, yy + 74, 824, b("건너뛸 행도 하나씩 읽어요", 
 d.save("offset", o, f"SQL 1강에서 배운 OFFSET은 앞의 행을 건너뛰어요. 페이지 번호가 있는 화면은 보통 LIMIT 20 OFFSET 40처럼 조회해요. 앞 페이지는 빠르지만 90만 행을 건너뛰면 {OF['900000']:.0f}ms가 걸려요. 실행 계획의 rows를 보면 90만 20행을 읽었어요. PostgreSQL은 90만 번째 행이 어디에 있는지 알지 못해서, 건너뛸 행도 처음부터 하나씩 읽으며 세요. PostgreSQL 문서에도 OFFSET으로 건너뛴 행 역시 서버가 계산하므로 큰 OFFSET은 느릴 수 있다고 나와 있어요. 관리자가 오래된 주문을 찾거나 검색 로봇이 뒤 페이지를 열 때 문제가 돼요.")
 
 o = d.page("shift", P5, "보는 사이에 주문이 들어오면 같은 주문이 또 나와요")
-t1 = T(96, 190, 1010, rows("shift", 0) + rows("shift", 1) + rows("shift", 2), 27, "psql · shop_demo")
+t1 = T(96, 190, 1010, rows("shift", 0) + rows("shift", 1) + rows("shift", 2), 20, "psql · shop_demo")
 o.append(t1.html())
 dup = out("shift", 0).split("\n")[4].split("|")[0].strip()
 rowsd = [k for k, (_, q) in enumerate(t1.rows) if dup in q]
@@ -308,7 +308,7 @@ d.save("shift", o, f"OFFSET을 쓰면 같은 주문이 두 번 나올 수도 있
 
 BM = FACTS["before_ms"]
 o = d.page("before", P5, "마지막으로 본 번호부터 이어서 조회하기")
-t1 = T(96, 190, 1728, plan("before"), 27, "psql · shop_demo")
+t1 = T(96, 190, 1728, plan("before"), 20, "psql · shop_demo")
 o.append(t1.html())
 o += [t1.box(1, 0, f"WHERE id < {FACTS['last']}", SRV), t1.under(2, t1.find("Index Cond"), t1.rows[t1.find("Index Cond")][1].strip(), OR)]
 yy = t1.top + t1.h + 56
@@ -326,7 +326,7 @@ o += sp
 NX = 1370
 o.append(note_box(NX, 200, 454, m("ge=1, le=100", OR) + "<br>1건부터 100건까지 받아요. 적지 않으면 20건이에요", OR, 1, 28))
 o.append(note_box(NX, 350, 454, m("LAST_ID", CLI) + "<br>before가 없을 때 쓰는 가장 큰 번호예요. 첫 페이지가 나와요", CLI, 2, 28))
-o.append(note_box(NX, 500, 454, b("관리자", SRV) + "는 모든 주문을, " + b("고객", SRV) + "은 본인 주문만 조회해요. 13강의 권한 확인 그대로예요", SRV, 3, 28))
+o.append(note_box(NX, 500, 454, b("관리자", SRV) + "는 모든 주문을, " + b("고객", SRV) + "은 본인 주문만 조회해요. 13강의 권한 확인은 그대로예요", SRV, 3, 28))
 c2 = C(96, c1.top + c1.h + 40, 1240, "LAST_ID = 2_147_483_647", "orders.py", 23, attrs=fade(last_))
 o.append(c2.html())
 o.append(note_box(NX, c2.top + 24, 454, "integer 열에 저장할 수 있는<br>가장 큰 수예요", CLI, last_, 28))
@@ -334,11 +334,11 @@ o.append(why("최대 개수를 서버가 정하지 않으면 요청 하나로 10
 d.save("code", o, "4강에서 배운 쿼리 매개변수 두 개를 추가해요. limit은 몇 건을 받을지 정하고, Query의 ge와 le로 1에서 100까지만 받아요. before에는 마지막으로 본 주문 번호를 적어요. 적지 않으면 LAST_ID를 쓰는데, integer 열에 저장할 수 있는 가장 큰 수라서 모든 주문이 그보다 작아요. 덕분에 첫 페이지와 다음 페이지를 같은 SQL로 조회해요. 관리자와 고객을 나누는 if는 13강에서 만든 그대로예요. 고객 쪽 SQL에서 user_id 조건을 빠뜨리면 다른 고객의 주문이 보여요. LAST_ID는 router 줄 아래에 적고, import 줄에도 Query를 추가하세요.")
 
 o = d.page("use", P5, "다음 페이지는 마지막 주문 번호로 요청해요")
-t1 = T(96, 190, 1728, rows("page_curl", 0) + rows("page_curl", 1), 24, "2번 터미널", min_fs=18)
+t1 = T(96, 190, 1728, rows("page_curl", 0) + rows("page_curl", 1), 25, "2번 터미널")
 o.append(t1.html())
 lastid = re.search(r"before=(\d+)", SC["page_curl"][1]["cmd"])[1]
 o += [t1.box(1, None, f'"id":{lastid}', OR), t1.box(2, t1.find("before="), f"before={lastid}", OR)]
-t2 = T(96, t1.top + t1.h + 26, 1728, [("cmd", SC["page_curl"][2]["cmd"]), ("err", out("page_curl", 2))], 24, "100만 건을 한 번에 요청하면", fade(3), min_fs=18)
+t2 = T(96, t1.top + t1.h + 26, 1728, [("cmd", SC["page_curl"][2]["cmd"]), ("err", out("page_curl", 2))], 20, "100만 건을 한 번에 요청하면", fade(3), min_fs=20)
 o.append(t2.html())
 o.append(t2.box(4, None, '"msg":"Input should be less than or equal to 100"', RED))
 yy = t2.top + t2.h + 60
@@ -362,7 +362,7 @@ o.append(caption(yy + 360, "찾는 열(user_id)과 정렬하는 열(id)의 인�
 d.save("newbie", o, f"LIMIT을 추가하자 새로운 문제가 생겼어요. 방금 가입해서 주문이 하나도 없는 고객이 가장 오래 기다려요. 실행 계획을 보면 우리가 만든 orders_user_idx를 쓰지 않고 기본 키 인덱스를 큰 번호부터 거꾸로 읽었어요. 최근 주문부터 이 고객의 것인지 확인하면서 스무 건을 찾으면 멈추려는 계획이에요. 주문이 많은 고객은 스무 건을 금방 찾아서 {M1:.1f}ms예요. 새 고객은 주문이 없어서 100만 행을 끝까지 읽어요. 전체 요청의 평균 시간만 보면 이런 고객이 있는 줄 모르고 지나가기 쉬워요. 어떤 인덱스를 쓸지는 PostgreSQL의 예상에 달려 있어서, 행 수나 버전에 따라 내 화면의 계획은 다를 수 있어요.")
 
 o = d.page("two", P5, "user_id와 id를 묶어 인덱스 하나로 만들기")
-t1 = T(96, 184, 1728, rows("two_cols", 0) + rows("two_cols", 1), 26, "psql · shop_demo")
+t1 = T(96, 184, 1728, rows("two_cols", 0) + rows("two_cols", 1), 25, "psql · shop_demo")
 o.append(t1.html())
 o.append(t1.under(1, t1.find("CREATE INDEX orders"), "(user_id, id)", OR))
 yy = t1.top + t1.h + 26
@@ -381,7 +381,7 @@ d.save("two", o, f"인덱스에는 열을 여러 개 적을 수 있어요. (user
 
 o = d.page("which", P5, "OFFSET과 before 가운데 고르기")
 o.append(table(96, 200, 1728, [("", 380), ("OFFSET", 660), ("before", 688)],
-               [["37페이지로 바로 가기", "할 수 있어요", "못 해요. 다음과 더 보기만 만들어요"], ["뒤 페이지로 갈수록", "느려져요", "시간이 거의 같아요"], ["보는 사이에 행이 바뀌면", "겹치거나 빠져요", "겹치지 않아요"], ["알맞은 화면", "상품 관리처럼 행이 적은 목록", "주문, 채팅, 알림처럼 계속 쌓이는 목록"]], 32, 122, attrs=STAGGER(1, 110), colors={(0, 1): SRV, (1, 1): RED, (2, 1): RED, (1, 2): SRV, (2, 2): SRV, (0, 2): OR}))
+               [["37페이지로 바로 가기", "할 수 있어요", "못 해요. 다음, 더 보기 버튼만 만들 수 있어요"], ["뒤 페이지로 갈수록", "느려져요", "시간이 거의 같아요"], ["보는 사이에 행이 바뀌면", "겹치거나 빠져요", "겹치지 않아요"], ["알맞은 화면", "상품 관리처럼 행이 적은 목록", "주문, 채팅, 알림처럼 계속 쌓이는 목록"]], 32, 122, attrs=STAGGER(1, 110), colors={(0, 1): SRV, (1, 1): RED, (2, 1): RED, (1, 2): SRV, (2, 2): SRV, (0, 2): OR}))
 o.append(note_box(96, 850, 1728, "전체 개수를 세는 " + m("SELECT count(*)", OR) + "도 100만 행을 모두 읽어서 " + f"{ms('count'):.0f}ms" + "가 걸렸어요. 개수가 꼭 필요한 화면에서만 세요.", OR, 2, 31))
 d.save("which", o, f"before가 모든 화면에 맞는 것은 아니에요. 페이지 번호가 필요한 화면이 있고, 몇백 행뿐인 테이블이라면 OFFSET을 써도 느려지지 않아요. 주문이나 채팅처럼 계속 쌓이고 최근 것부터 보는 목록에는 before를 써요. 전체 개수를 함께 보여 달라는 요청도 자주 받는데, count(*)는 조건에 맞는 행을 모두 세기 때문에 테이블이 크면 느려요. 우리 테이블에서는 {ms('count'):.0f}ms였어요. 목록을 열 때마다 세지 말고, 개수가 꼭 필요한지 화면을 기획한 사람에게 먼저 확인하세요. 17강의 캐시에 1분쯤 저장해 두는 방법도 있어요.")
 
@@ -407,7 +407,7 @@ o = d.page("join", P6, "JOIN으로 상품 이름까지 한 번에 조회하기")
 t1 = T(96, 190, 1728, rows("join"), 25, "psql · shop_demo")
 o.append(t1.html())
 o.append(t1.under(1, 0, "JOIN products ON products.id = orders.product_id", SRV))
-t2 = T(96, t1.top + t1.h + 26, 1728, [("cmd2", PSQL + SC["ambiguous"][0]["cmd"] + ";")] + [(("err" if "ERROR" in l else "out"), l) for l in out("ambiguous").split("\n")], 25, "테이블 이름을 빼면 나는 오류", fade(2))
+t2 = T(96, t1.top + t1.h + 26, 1728, [("cmd2", PSQL + SC["ambiguous"][0]["cmd"] + ";")] + [(("err" if "ERROR" in l else "out"), l) for l in out("ambiguous").split("\n")], 20, "테이블 이름을 빼면 나는 오류", fade(2))
 o.append(t2.html())
 o.append(t2.box(3, None, 'column reference "id" is ambiguous', RED))
 yy = t2.top + t2.h + 40
@@ -418,8 +418,8 @@ d.save("join", o, "SQL 5강에서 배운 JOIN을 써요. 상품 번호가 같은
 
 o = d.page("final", P6, "read_orders에 JOIN을 넣고 응답 모델 바꾸기")
 LN = NEW[NEW.index("LINES = f"):NEW.index("\n\n\n")]
-c1 = C(96, 184, 900, LN, "orders.py", 23)
-c2 = C(1020, 184, 804, part_of(CODE["s214/models.py"], "class OrderLine"), "models.py", 23)
+c1 = C(96, 184, 980, LN, "orders.py", 25)
+c2 = C(1100, 184, 724, part_of(CODE["s214/models.py"], "class OrderLine"), "models.py", 25)
 RD = part_of(NEW, '@router.get("")', "@router.post")
 c3 = C(96, c1.top + c1.h + 18, 1728, RD, "orders.py", 23, lh=1.45)
 o += [c1.html(), c2.html(), c3.html()]
@@ -427,14 +427,14 @@ o += [c1.box(1, None, "JOIN products ON products.id = orders.product_id", SRV), 
 d.save("final", o, "관리자와 고객의 SQL에서 같은 SELECT 부분을 LINES라는 변수로 뺐어요. OrderLine은 Order에 productName을 추가한 모델이고, 파이썬 15강에서 배운 상속을 써요. 주문을 받는 POST는 지금처럼 Order로 응답하고 목록만 OrderLine으로 응답해요. 두 SQL은 WHERE만 달라요. import 줄에 OrderLine도 추가하세요. LINES와 ORDER_COLS는 우리가 코드에 적은 문자열이라 f-string으로 넣어도 괜찮아요. 고객이 보낸 값은 지금처럼 %s로만 넣어야 해요.")
 
 o = d.page("result", P6, "SQL 101번이 1번으로 줄고, 응답도 빨라졌어요")
-t1 = T(96, 190, 1728, rows("final"), 23, "2번 터미널", min_fs=18)
+t1 = T(96, 190, 1728, rows("final"), 20, "2번 터미널", min_fs=20)
 o.append(t1.html())
 o.append(t1.box(1, None, '"productName":"스프링노트"', SRV))
-yy = t1.top + t1.h + 60
+yy = t1.top + t1.h + 36
 lt_, jt_ = nums("loop_time")[0], nums("joined_time")[0]
 o.append(table(96, yy, 1728, [("주문 100건과 상품 이름", 560), ("주문마다 조회", 584), ("JOIN으로 한 번에 조회", 584)], [["실행한 SQL (로그인 확인 제외)", "101번", "1번"], ["걸린 시간", f"{lt_ * 1000:.0f}ms", f"{jt_ * 1000:.0f}ms"]], 38, 136, attrs=rise(2), colors={(0, 1): RED, (1, 1): RED, (0, 2): SRV, (1, 2): SRV}))
 o.append(note_box(96, yy + 440, 1728, "지금은 서버와 데이터베이스가 한 컴퓨터에 있어요. 다른 컴퓨터에 있고 한 번 오가는 데 1ms가 걸린다면, " + b("SQL 101번에 0.1초가 더 걸려요", RED) + ".", RED, 3, 32))
-o.append(caption(yy + 570, "for 문 안에서 SQL을 실행하는 코드가 있는지 확인해요", 4, size=40))
+o.append(caption(yy + 562, "for 문 안에서 SQL을 실행하는 코드가 있는지 확인해요", 4, size=40))
 d.save("result", o, f"응답에 productName이 추가됐고 SQL은 한 번만 나가요. 주문 100건을 조회하는 시간은 {lt_ * 1000:.0f}ms에서 {jt_ * 1000:.0f}ms로 줄었어요. 서버와 데이터베이스가 같은 컴퓨터에 있어서 차이가 작은 편이에요. 배포하면 둘을 다른 컴퓨터에 두는 일이 많고, SQL을 보낼 때마다 네트워크를 오가는 시간이 더 걸려요. 1ms는 계산하려고 정한 값이에요. 주문이 늘면 SQL도 그 수만큼 늘어나서 시간 차이도 함께 커져요. 로그인을 확인하는 SQL은 두 방법에 똑같이 한 번 있어서 표에서 뺐어요.")
 
 o = d.page("tests", P6, "이어 받기와 고객별 조회 테스트하기")
@@ -442,7 +442,7 @@ TX = CODE["s214/test_order_pages.py"]
 c1 = C(96, 184, 1080, part_of(TX, "def test_read_the_rest") + "\n\n\n" + part_of(TX, "def test_pages_hold"), "test_order_pages.py", 24, lh=1.6)
 o.append(c1.html())
 o += [c1.under(1, None, "&before={ids[1]}", OR), c1.under(2, None, "== [mine]", SRV)]
-t1 = T(1200, 184, 624, [("cmd", "uv run pytest -q"), ("err", "(user_id 조건을 뺀 코드)")] + [("err", l) for l in out("tests_broken").split("\n") if l.startswith("FAILED")][:2] + [("err", [l for l in out("tests_broken").split("\n") if "failed" in l][-1].strip("= "))], 21, "조건을 일부러 뺐을 때", fade(3))
+t1 = T(1200, 184, 624, [("cmd", "uv run pytest -q"), ("dim", "(user_id 조건을 뺀 코드)")] + [("err", l) for l in out("tests_broken").split("\n") if l.startswith("FAILED")][:2] + [("err", [l for l in out("tests_broken").split("\n") if "failed" in l][-1].strip("= "))], 21, "조건을 일부러 뺐을 때", fade(3))
 o.append(t1.html())
 t2 = T(1200, t1.top + t1.h + 24, 624, [("cmd", "uv run pytest"), ("ok", out("tests_all").split("\n")[-1].strip("= "))], 24, "되돌린 뒤", fade(4))
 o.append(t2.html())
@@ -478,8 +478,8 @@ d.recap([("한 고객의 주문을 찾을 때", "INDEX", "CREATE INDEX orders_us
         "21강에서는 상품 사진을 업로드해요. 로그인하지 않은 사람이 보낸 300MB 파일을 서버가 끝까지 받는 문제부터 고쳐요.",
         "어떤 상황에 무엇을 쓰는지 모았어요. 마지막으로 직접 해 볼 문제가 있어요. 출고 화면은 접수 상태인 주문만 찾는데, 완료된 주문 가운데 최근 스무 건을 찾는 조회를 적어 보세요. EXPLAIN ANALYZE로 테이블을 모두 읽는지, 어떤 인덱스를 쓰는지 확인해요. 힌트는 WHERE status = '완료' ORDER BY id DESC LIMIT 20이에요. 완료는 거의 모든 행이지만 스무 건만 찾으면 되니까 이번에는 테이블을 모두 읽지 않아요. 우리 테이블에서는 기본 키 인덱스를 큰 번호부터 거꾸로 읽다가 스무 건을 찾고 멈췄어요. 다 했으면 TRUNCATE orders로 비워요. 그동안 넣은 내 주문도 함께 지워지니, 남기고 싶으면 먼저 백업하세요. 21강은 주문이 몇 건이든 시작할 수 있어요.")
 d.cheatsheet("느린 조회 찾아 고치기", ("psql에서 쓰는 명령", DB, [("EXPLAIN SELECT …", "실행하지 않고 계획만 보기"), ("EXPLAIN ANALYZE SELECT …", "실제로 실행하고 걸린 시간까지 보기"), ("CREATE INDEX 이름 ON 테이블 (열)", "인덱스 만들기"), ("DROP INDEX 이름", "쓰지 않는 인덱스 지우기"), ("\\d orders", "테이블의 열과 인덱스 보기"), ("VACUUM ANALYZE orders", "행을 많이 저장한 뒤 통계 새로 만들기"), ("TRUNCATE orders", "주문을 모두 지우기")]),
-             ("코드와 주소에 쓰는 표현", SRV, [("Query(default=20, ge=1, le=100)", "한 번에 받을 개수를 1~100으로 제한하기"), ("WHERE id < %s", "마지막으로 본 번호부터 이어 받기"), ("ORDER BY id DESC LIMIT %s", "최근 것부터 정한 개수만 조회하기"), ("JOIN products ON …", "for 문 대신 한 번에 조회하기"), ("orders.id", "두 테이블에 있는 열은 테이블 이름 붙이기"), ("(user_id, id)", "찾는 열을 앞에, 정렬하는 열을 뒤에"), ("/orders?limit=2&before=77", "77번보다 앞의 주문 두 건 받기")]),
-             "이번에 쓴 명령과 코드예요. 왼쪽은 psql에서, 오른쪽은 코드와 주소에서 써요. VACUUM ANALYZE는 many_orders.sql의 끝부분에 들어 있어요. 행을 많이 저장한 직후에는 PostgreSQL의 통계가 예전 값이라 느린 방법을 고를 수 있어요. 평소에는 PostgreSQL이 자동으로 실행해요. 완성한 코드는 커밋해 두세요. indexes.sql도 함께 올려야 다른 팀원의 데이터베이스에 같은 인덱스를 만들 수 있어요.", kw=(420, 440))
+             ("코드와 주소에 쓰는 표현", SRV, [("Query(default=20, ge=1, le=100)", "받을 개수를 1~100으로 제한하기"), ("WHERE id < %s", "마지막으로 본 번호부터 이어 받기"), ("ORDER BY id DESC LIMIT %s", "최근 것부터 정한 개수만 조회하기"), ("JOIN products ON …", "for 문 대신 한 번에 조회하기"), ("orders.id", "두 테이블에 있는 열은 테이블 이름 붙이기"), ("(user_id, id)", "찾는 열을 앞에, 정렬하는 열을 뒤에"), ("/orders?limit=2&before=77", "77번보다 앞의 주문 두 건 받기")]),
+             "이번에 쓴 명령과 코드예요. 왼쪽은 psql에서, 오른쪽은 코드와 주소에서 써요. VACUUM ANALYZE는 many_orders.sql의 끝부분에 들어 있어요. 행을 많이 저장한 직후에는 PostgreSQL의 통계가 예전 값이라 느린 방법을 고를 수 있어요. 평소에는 PostgreSQL이 자동으로 실행해요. 완성한 코드는 커밋해 두세요. indexes.sql도 함께 올려야 다른 팀원의 데이터베이스에 같은 인덱스를 만들 수 있어요.", kw=(440, 470))
 
 ORDER = ["cover", "toc", "grown", "where", "crowd", "slowlog", "explain", "fullscan", "really", "pkey", "what", "create", "after", "kitchen", "done", "plus", "cost", "choose",
          "limit", "offset", "shift", "before", "code", "use", "newbie", "two", "which", "loop", "join", "final", "result", "tests", "steps", "trouble", "recap", "cheatsheet"]

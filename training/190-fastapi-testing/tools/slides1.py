@@ -110,10 +110,10 @@ W("tc_big", o, "curl은 8000번 포트에서 기다리는 서버에 요청을 �
 
 o = [sec("tc_map")] + head(P2, "curl 화면에서 읽던 값을 파이썬 코드로 꺼내기")
 r = SC["curls"][2]
-t = T(96, 196, 1728, [("cmd", r["cmd"])] + [x for x in no_headers(kinds(clean(r["out"]).rstrip("\n"))) if x[1].strip()], 27)
+t = T(96, 196, 1728, [("cmd", r["cmd"])] + [x for x in no_headers(kinds(clean(r["out"]).rstrip("\n"))) if x[1].strip()], 20)
 o.append(t.html())
 code = ['res = client.post("/products", json={"name": "지우개", "price": 5200})', "assert res.status_code == 201", 'assert res.json()["name"] == "지우개"']
-ed = Ed(96, t.top + t.h + 30, 1728, code, "테스트 코드", 32, 1, None, "", folder="shop-api", lang="PY")
+ed = Ed(96, t.top + t.h + 30, 1728, code, "테스트 코드", 30, 1, None, "", folder="shop-api", lang="PY")
 o.append(ed.html())
 o.append(t.mark(1, 0, "-X POST localhost:8000/products", REQ, 0, .40)); o.append(ed.under(1, 0, 'client.post("/products"', lt(REQ)))
 o.append(t.mark(2, 0, '\'{"name": "지우개", "price": 5200}\'', BODY, 0, .45)); o.append(ed.under(2, 0, 'json={"name": "지우개", "price": 5200}', lt(BODY)))
@@ -128,7 +128,7 @@ o.append(table(96, ed.top + ed.h + 30, 1728, cols, [[e(c) for c in r_] for r_ in
 W("tc_map", o, "curl 명령과 응답에서 보던 값을 테스트 코드에서는 어디에 적는지 짝지어 봐요. 메서드는 client.post의 이름에, 주소는 첫 번째 인자에 적어요. -d로 보내던 본문은 json=에 딕셔너리로 적어요. Content-Type 헤더는 TestClient가 추가하므로 -H에 해당하는 코드는 없어요. 응답 첫 줄의 201은 res.status_code에 숫자로 들어 있고, 본문은 res.json()으로 꺼내요. 상품 하나면 딕셔너리, 목록이면 리스트예요. 삭제 요청은 client.delete, 수정 요청은 client.put으로 보내요. 응답 헤더 다섯 줄은 줄였어요.")
 
 o = [sec("tc_404")] + head(P2, "오류 응답이 와야 통과하는 테스트")
-ed = Ed(96, 196, 1728, X.MISSING.strip("\n").split("\n"), "test_first.py", 34, 18, None, "", folder="shop-api", lang="PY")
+ed = Ed(96, 196, 1728, X.MISSING.strip("\n").split("\n"), "test_first.py", 35, 18, None, "", folder="shop-api", lang="PY")
 o.append(ed.html())
 o.append(ed.boxw(1, 2, "404", lt(RESP)))
 o.append(ed.under(2, 3, '"999번 상품은 없어요"', lt(SRV)))
@@ -148,7 +148,7 @@ rows = []
 for k in range(3):
     cmd, out = run_of("mkdb", k)
     rows += [("cmd", cmd)] + [x for x in kinds("\n".join(out)) if x[1].strip()]
-t = T(96, 196, 1200, rows, 25, "터미널 · shop-api", min_fs=22)
+t = T(96, 196, 1200, rows, 20, "터미널 · shop-api", min_fs=20)
 o.append(t.html())
 o.append(t.under(1, 0, "CREATE DATABASE shop_test", lt(TDB)))
 i = t.find("< shop.sql")
@@ -176,7 +176,7 @@ o.append(arrow(1230, 375, 1392, 300, TDB, 2, 6, 20))
 o.append(arrow(1612, 344, 1612, 402, TDB, 3, 6, 18))
 o.append(f'<div{fade(4)} style="opacity:.55">' + nbox(700, 660, 520, 100, "get_conn", DB, None, None, fs=30) + cyl(1470, 630, 284, 160, "shop_demo", DB) + arrow(1230, 710, 1460, 710, DB, None, 5, 18, dash=True)
          + arrow(960, 524, 960, 650, DB, None, 5, 18, dash=True) + '</div>')
-o.append(tag(990, 588, "딕셔너리가 비어 있으면 원래 함수를 호출해요", GRAY, 4, 26, lead=False))
+o.append(tag(985, 600, "딕셔너리가 비어 있으면 원래 함수를 호출해요", GRAY, 4, 24, lead=False))
 o.append(caption(850, "FastAPI는 Depends에 적힌 함수를 호출하기 전에 이 딕셔너리를 확인하고, 교체할 함수가 있으면 그것을 호출해요", 5, size=31))
 o.append(why(".env의 DSN을 고치면 서버도 shop_test에 연결돼요. 딕셔너리에 적으면 테스트할 때만 바뀌어요.", 6))
 W("swap_pic", o, "shop_test를 만들었어도 API는 아직 shop_demo에 연결해요. Depends가 호출하는 get_conn이 .env에 적힌 shop_demo를 쓰기 때문이에요. 테스트할 때마다 .env를 고치고 되돌리면, 한 번만 잊어도 서버가 shop_test에 연결돼요. FastAPI에는 이럴 때 쓰는 app.dependency_overrides 딕셔너리가 있어요. 키에는 원래 함수를, 값에는 대신 호출할 함수를 적어요. FastAPI는 Depends에 적힌 함수를 호출하기 전에 이 딕셔너리를 확인해요. 같은 함수가 키로 있으면 값에 적은 함수를 호출하고, 없으면 평소처럼 get_conn을 호출해요. API 파일은 고치지 않아요.")
@@ -188,7 +188,7 @@ o.append(ed.tint(1, 8, 1, TDB, .35))
 o.append(tag(ed.end(8) + 30, ed.cy(8), "이름만 shop_test로", lt(TDB), 1, 26))
 o.append(ed.tint(2, 12, 3, TDB, .35))
 o.append(tag(ed.end(13) + 30, ed.cy(13), "8강 get_conn과 같은 구조", lt(TDB), 2, 26))
-o.append(ed.boxw(3, 17, "app.dependency_overrides[get_conn] = get_test_conn", lt(OR)))
+o.append(ed.boxw(3, 17, "app.dependency_overrides[get_conn] = get_test_conn", lt(OR), pad=10))
 o.append(tag(ed.end(17) + 34, ed.cy(17), "괄호 없이 함수 이름만", lt(OR), 3, 26))
 o.append(why("괄호를 붙이면 그 줄에서 함수가 호출돼요. 호출은 요청이 올 때 FastAPI가 해요.", 4))
 W("swap_code", o, "test_first.py의 앞부분을 화면처럼 바꿔요. 9번 줄은 .env에서 읽은 DSN에서 데이터베이스 이름만 shop_test로 바꾼 문자열이에요. 비밀번호를 테스트 파일에 다시 적지 않아도 돼요. .env에 dbname=shop_demo가 없으면 바뀌는 글자가 없어서 .env에 적힌 데이터베이스에 그대로 연결돼요. 11강에서 만든 .env를 먼저 확인하세요. get_test_conn은 DSN만 다르고 8강의 get_conn과 구조가 같아요. 마지막 줄에서 get_conn을 get_test_conn으로 교체해요. 함수를 호출하는 것이 아니므로 키와 값 모두 괄호 없이 이름만 적어요. 아래의 테스트 두 개는 1파트에서 쓴 코드 그대로예요.")
@@ -240,7 +240,7 @@ W("commit_when", o, "ROLLBACK은 COMMIT하기 전에만 효과가 있어요. 그
 ROLLS = X.ROLL.rstrip("\n").split("\n")
 r0 = next(k for k, l in enumerate(ROLLS) if l.startswith("def test_create_product")) + 1
 o = [sec("rb_code")] + head(P4, "테스트가 연결을 열어 넘기고, 확인한 뒤 ROLLBACK해요")
-ed = SRC(96, 196, 1240, X.ROLL, "test_first.py", r0, None, fs=25)
+ed = SRC(96, 196, 1256, X.ROLL, "test_first.py", r0, None, fs=25)
 o.append(ed.html())
 ln_ = lambda needle: ed.find(needle)
 o.append(ed.tint(1, ln_("with psycopg"), 1, TDB, .38))
@@ -251,7 +251,7 @@ o.append(ed.boxw(5, ln_("dependency_overrides.clear"), "app.dependency_overrides
 for n, (k, txt, c) in enumerate([("with psycopg", "테스트가 연결을 열어요", TDB), ("return conn", "열려 있는 연결을 넘겨요", TDB), ("res = client.post", "요청을 보내고 확인해요", CLI), ("conn.rollback()", "등록을 취소해요", SRV), ("dependency_overrides.clear", "교체한 함수를 지워요", OR)]):
     o.append(tag(1366, ed.cy(ln_(k)), txt, c, n + 1, 28))
 rows = last("roll", 0) + last("roll", 1) + last("roll", 2)
-t = T(96, ed.top + ed.h + 24, 1240, rows, 21, "터미널 · shop-api · 세 번 실행", fade(6))
+t = T(96, ed.top + ed.h + 24, 1256, rows, 21, "터미널 · shop-api · 세 번 실행", fade(6))
 o.append(t.html())
 o.append(tag(1366, t.y(5), "세 번째도 통과해요", SRV, 6, 28))
 W("rb_code", o, "test_create_product를 화면처럼 바꿔요. 먼저 테스트에서 psycopg.connect로 shop_test에 연결해요. get_test_conn은 연결을 새로 열지 않고 테스트가 연 연결을 return해요. 8강에서는 return을 쓰면 with 블록이 끝나 닫힌 연결이 전달됐어요. 여기서는 with 블록이 함수 바깥의 테스트에 있어서 연결이 열려 있어요. POST로 등록하고, 같은 연결로 목록을 조회해 다섯 개인지도 확인해요. 그다음 conn.rollback()으로 등록을 취소하고, clear()로 교체한 함수를 지워요. test_read_products도 같은 구조로 바꾸면 세 번 실행해도 모두 통과해요.")

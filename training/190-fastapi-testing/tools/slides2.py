@@ -65,8 +65,8 @@ ed = SRC(96, 196, 1100, X.CONFTEST, "conftest.py", 11, None, fs=25)
 o.append(ed.html())
 ic = ed.find("def client(conn)")
 o.append(ed.boxw(1, ic, "conn", lt(TDB)))
-o.append(ed.boxw(2, ed.find("app.dependency_overrides[get_conn]"), "app.dependency_overrides[get_conn] = get_test_conn", lt(OR)))
-o.append(ed.boxw(3, ed.find("yield TestClient(app)"), "yield TestClient(app)", lt(CLI)))
+o.append(ed.boxw(2, ed.find("app.dependency_overrides[get_conn]"), "app.dependency_overrides[get_conn] = get_test_conn", lt(OR), pad=10))
+o.append(ed.boxw(3, ed.find("yield TestClient(app)"), "yield TestClient(app)", lt(CLI), pad=8))
 o.append(ed.boxw(4, ed.find(".clear()"), "app.dependency_overrides.clear()", lt(OR)))
 X0, CW_ = 1300, 524
 for k, (tt, sub, c) in enumerate([("conn", "shop_test에 연결해요", TDB), ("client", "get_conn 대신 이 연결을 써요", CLI), ("test_create_product", "client로 요청을 보내요", SRV)]):
@@ -209,16 +209,16 @@ def err(sid, title, ed, mark, rows, ring_text, fix, notes, say=None, fs=27, min_
     W(sid, o, notes)
 
 
-err("e_name", "매개변수에 client를 안 적었을 때의 NameError", SRC(96, 196, 1728, X.NO_ARG, "test_products.py", 4, 7, fs=34), (0, "()"),
+err("e_name", "매개변수에 client를 안 적었을 때의 NameError", SRC(96, 196, 1728, X.NO_ARG, "test_products.py", 4, 7, fs=35), (0, "()"),
     py("e_name", 0, [">  ", "^^^^", "E       NameError", "FAILED", "1 failed"], gap=None), "NameError: name 'client' is not defined", "def test_read_products(client):처럼 매개변수에 fixture 이름을 적어요",
     "conftest.py에 client가 있는데도 이름이 정의되지 않았다는 오류가 나요. fixture의 값은 매개변수에 이름을 적은 테스트에만 전달돼요. 1파트의 test_first.py에는 맨 위에 client = TestClient(app)이 있어서 매개변수 없이도 쓸 수 있었지만, 지금은 그 줄이 없어요. 괄호 안에 client를 적으면 고쳐져요.")
 rows = py("e_typo", 0, ["ERROR at setup", "def test_read_products", "E       fixture", "available fixtures", "1 error"], gap=None)
 rows = [(k, (l[:98] + " …") if "available fixtures" in l else l) for k, l in rows]
-err("e_typo", "fixture 이름의 철자가 틀렸을 때", SRC(96, 196, 1728, X.TYPO, "test_products.py", 4, 7, fs=34), (0, "clinet"),
+err("e_typo", "fixture 이름의 철자가 틀렸을 때", SRC(96, 196, 1728, X.TYPO, "test_products.py", 4, 7, fs=35), (0, "clinet"),
     rows, "fixture 'clinet' not found", "available fixtures 목록에서 client를 찾아 똑같이 적어요",
     "매개변수에 client를 clinet으로 잘못 적었어요. pytest는 매개변수 이름으로 fixture를 찾는데, 이름이 같은 fixture가 없어서 테스트를 시작하지 못했어요. 그래서 1 failed가 아니라 1 error가 나와요. failed는 확인한 값이 다르다는 뜻이고, error는 준비하는 단계에서 오류가 났다는 뜻이에요. 아래 available fixtures 줄에는 쓸 수 있는 이름이 모두 나오고, 뒤쪽에 client와 conn이 있어요. conftest.py의 파일 이름을 잘못 적었을 때도 같은 오류가 나요. 긴 이름 목록은 뒤쪽을 줄였어요.")
 rows = [("cmd", UT)] + [("err", l.strip()) for l in run_of("e_nodb", 0)[1] if l.startswith("E           psycopg.OperationalError")][:1] + [("dim", "(다른 테스트 13개도 같은 오류예요)"), ("err", run_of("e_nodb", 0)[1][-1])]
-o_db = Ed(96, 196, 1728, X.CONFTEST.split("\n")[c0 - 1:c0 + 2], "conftest.py", 32, c0, None, "", folder="shop-api", lang="PY")
+o_db = Ed(96, 196, 1728, X.CONFTEST.split("\n")[c0 - 1:c0 + 2], "conftest.py", 30, c0, None, "", folder="shop-api", lang="PY")
 err("e_nodb", "shop_test가 없으면 테스트 14개가 모두 error예요", o_db, (1, '"dbname=shop_test"'), rows, 'database "shop_test" does not exist',
     "CREATE DATABASE shop_test를 실행하고, 그 데이터베이스에 shop.sql도 실행해요",
     "14 errors가 나와도 원인은 하나예요. 모든 테스트가 conn을 쓰는데 conn에서 연결을 열지 못했어요. OperationalError 줄의 끝에 shop_test 데이터베이스가 없다고 나와요. 컨테이너를 새로 만든 뒤에 자주 나는 오류예요. 데이터베이스만 만들고 shop.sql을 실행하지 않으면 8강에서 본 UndefinedTable이 나요. Connection refused가 나오면 my-pg가 꺼져 있는 거예요. 모든 테스트가 한꺼번에 error로 끝나면 테스트보다 fixture를 먼저 확인해요. localhost의 주소마다 되풀이되는 줄은 뺐어요.", fs=25, min_fs=25)
@@ -235,7 +235,7 @@ o.append(tag(e1.end(len(e1.lines) - 1) + 30, e1.cy(len(e1.lines) - 1), "아래�
 o.append(e2.under(2, 1, "TestClient(app)", lt(SRV)))
 rows = last("e_clear", 1)
 rows = [("cmd", UT)] + [("err", l.strip()) for l in run_of("e_clear", 1)[1] if l.startswith("E           psycopg.OperationalError")] + [("err", l) for l in run_of("e_clear", 1)[1] if l.startswith("FAILED")] + [("err", run_of("e_clear", 1)[1][-1])]
-t = T(96, e1.top + e1.h + 28, 1728, rows, 28, "터미널 · shop-api", fade(3))
+t = T(96, e1.top + e1.h + 28, 1728, rows, 30, "터미널 · shop-api", fade(3))
 o.append(t.html())
 o.append(t.box(4, t.find("connection is closed"), "the connection is closed", RED))
 o.append(p(f"position:absolute;left:96px;top:{t.top + t.h + 30:.0f}px;width:1728px;font-size:30px;line-height:1.5;color:{INK};word-break:keep-all", "앞 테스트의 연결은 이미 닫혔는데, 그 연결을 반환하는 get_test_conn이 아직 get_conn을 대신하고 있어요", rise(4)))
@@ -269,7 +269,7 @@ o_red = run_of("x_change", 3)[1]
 E_ = lambda s: next(l for l in o_red if s in l)
 rows = [("cmd", UT), ("dim", "__ test_sold_out_is_400 __"), ("cmd0", E_('>       assert res.json()["detail"]')), ("err", E_("E         - 볼펜")), ("err", E_("E         + 2번")),
         ("dim", "__ test_read_products_max_price __"), ("cmd0", E_('>       assert names')), ("err", E_("E       AssertionError: assert ['스프링노트']")), ("err", E_("Right contains one more")), ("err", o_red[-1])]
-t = T(96, 196, 1728, rows, 28, "터미널 · shop-api")
+t = T(96, 196, 1728, rows, 30, "터미널 · shop-api")
 o.append(t.html())
 o.append(t.box(1, 4, "2번 상품은 없어요", RED))
 o.append(tag(t.xs(4, t.lines[4][1]) + 40, t.y(4), "품절인데 없는 상품이라고 나와요. 상태 코드는 그대로예요", lt(OR), 1, 27))
@@ -282,7 +282,7 @@ W("x_red", o, "14개 가운데 2개가 실패했어요. 첫 번째는 품절 테
 o = [sec("x_fix")] + head(P8, "한 곳씩 고치고 그때마다 테스트를 실행해요")
 gm, go_ = X.PRODUCTS.split("\n"), X.ORDERS.split("\n")
 v0 = next(k for k, l in enumerate(go_) if "if product is None" in l) + 1
-e1 = SRC(96, 196, 1080, X.PRODUCTS, "products.py", m0, m0 + 1, fs=25)
+e1 = SRC(96, 196, 1080, X.PRODUCTS, "products.py", m0, m0 + 1, fs=20)
 e2 = SRC(96, 420, 1080, X.ORDERS, "orders.py", v0, v0 + 3, fs=25, attrs=fade(2))
 t1 = T(1206, 196, 618, last("x_change", 4), 28, "products.py만 고치고", fade(1))
 e1.h = t1.h = max(e1.h, t1.h)

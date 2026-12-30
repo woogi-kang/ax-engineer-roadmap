@@ -104,7 +104,7 @@ d.save("leak", o, "병합된 코드로 서버를 실행하고, 고객으로 로�
 
 o = d.page("knew", P1, "이 오류를 찾는 테스트가 이미 있었어요")
 fl = [l for l in out("local_bad").split("\n") if l.startswith("FAILED")]
-t1 = T(96, 196, 1728, [("cmd", "uv run pytest -q"), ("dim", "… (가운데 생략)")] + [("err", l) for l in fl] + [("err", re.search(r"\d+ failed.*", out("local_bad"))[0])], 29, "병합한 코드에서 테스트 실행하기", lh=1.75)
+t1 = T(96, 196, 1728, [("cmd", "uv run pytest -q"), ("dim", "… (가운데 생략)")] + [("err", l) for l in fl] + [("err", re.search(r"\d+ failed.*", out("local_bad"))[0])], 30, "병합한 코드에서 테스트 실행하기", lh=1.75)
 o.append(t1.html())
 o.append(t1.box(1, 3, "test_pages_hold_only_my_orders", OR))
 yy = t1.top + t1.h + 60
@@ -184,7 +184,7 @@ o.append(c2.box(4, 1, "dbname=shop_test", OR))
 d.save("services", o, "services에 적은 컨테이너는 테스트하는 동안 러너에서 함께 실행돼요. POSTGRES_DB를 적으면 컨테이너가 처음 시작할 때 그 이름의 데이터베이스를 만들어요. ports를 적어야 러너의 localhost로 접속할 수 있어요. options 줄은 길어서 생략했고 다음 장에서 봐요. env에는 앱이 .env에서 읽던 접속 주소를 적어요. 비밀번호가 그대로 보이지만, 이 데이터베이스는 테스트가 끝나면 사라지고 러너 밖에서 접속할 수도 없어요. PGPASSWORD는 psql이 비밀번호를 묻지 않게 하는 환경 변수예요. dbname에 shop_test를 적었으니 테스트가 다른 데이터베이스를 건드리지 않아요.", part=("p3", "러너에 테스트 환경 만들기"))
 
 o = d.page("ready", P3, "컨테이너가 시작돼도 바로 접속되지는 않아요")
-t1 = T(96, 196, 1728, [("cmd", "docker run -d … postgres:18; sleep 0.5; docker exec … psql -h localhost … -c 'SELECT 1'")] + [("err", l.strip()) for l in out("early").split("\n")], 28, "컨테이너를 시작하고 0.5초 뒤에 접속하기", lh=1.75)
+t1 = T(96, 196, 1728, [("cmd", "docker run -d … postgres:18; sleep 0.5; docker exec … psql -h localhost … -c 'SELECT 1'")] + [("err", l.strip()) for l in out("early").split("\n")], 85 / 3, "컨테이너를 시작하고 0.5초 뒤에 접속하기", lh=1.75)
 o.append(t1.html())
 o.append(t1.box(1, 1, "Connection refused", RED))
 yy = t1.top + t1.h + 40
@@ -199,10 +199,10 @@ d.save("ready", o, "PostgreSQL 컨테이너를 시작하고 0.5초 뒤에 접속
 
 o = d.page("sql", P3, "테이블이 없으면 66개 중 7개만 통과해요")
 ns = log("no_sql")
-t1 = T(96, 196, 1728, [("cmd", "uv run pytest -q"), ("err", next(l for l in ns if "UndefinedTable" in l)), ("dim", "… (생략)"), ("err", ns[-1])], 29, "SQL 파일을 실행하지 않았을 때", lh=1.7)
+t1 = T(96, 196, 1728, [("cmd", "uv run pytest -q"), ("err", next(l for l in ns if "UndefinedTable" in l)), ("dim", "… (생략)"), ("err", ns[-1])], 30, "SQL 파일을 실행하지 않았을 때", lh=1.7)
 o.append(t1.html())
 o.append(t1.box(1, 1, 'relation "users" does not exist', RED))
-c1 = C(96, t1.top + t1.h + 36, 1130, seg("      - name: 표 만들기", "      - run: echo"), "test.yml, uv sync 다음", 27, lh=1.65, lang="yml", attrs=fade(2))
+c1 = C(96, t1.top + t1.h + 36, 1130, seg("      - name: 표 만들기", "      - run: echo"), "test.yml, uv sync 다음", 20, lh=1.73, lang="yml", attrs=fade(2))
 o.append(c1.html())
 o.append(c1.box(3, 3, "ON_ERROR_STOP=1", OR))
 o.append(note_box(1280, c1.top + 10, 544, "지금까지 쓴 SQL 파일 네 개를 " + b("배운 순서대로", DB) + " 실행해요. photos는 products가 있어야 만들어져요.", DB, 2, 32))
@@ -246,7 +246,7 @@ d.save("red", o, "3쪽의 PR을 다시 올린 상황이에요. 이번에는 GitH
 o = d.page("read", P4, "로그에서는 FAILED로 시작하는 줄부터 찾아요")
 rl = log("red")
 f2 = [l for l in rl if l.startswith("FAILED")]
-t1 = T(96, 196, 1728, [("cmd", "uv run pytest -q"), ("dim", "… (앞부분 생략)")] + [("err", f2[0]), ("err", f2[1]), ("dim", "…"), ("err", rl[-1])], 29, "Details › uv run pytest -q", lh=1.75)
+t1 = T(96, 196, 1728, [("cmd", "uv run pytest -q"), ("dim", "… (앞부분 생략)")] + [("err", f2[0]), ("err", f2[1]), ("dim", "…"), ("err", rl[-1])], 30, "Details › uv run pytest -q", lh=1.75)
 o.append(t1.html())
 o += [t1.box(1, 3, "test_pages_hold_only_my_orders", OR), t1.box(2, 3, "[15, 14, 13] == [14]", RED)]
 yy = t1.top + t1.h + 60

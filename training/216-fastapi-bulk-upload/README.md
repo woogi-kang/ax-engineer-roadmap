@@ -136,7 +136,7 @@ curl -O "https://axroadmap.com/decks/216-fastapi-bulk-upload/{send_photos.py,com
 uv run make_photos.py 20
 ```
 
-`samples` 폴더에 `product01.jpg`부터 `product20.jpg`까지 생기고, 크기를 모두 더하면 43MB예요. `uv run fastapi run`으로 서버를 실행한 뒤 다른 터미널에서 관리자 토큰을 받아요. `복사한_토큰` 자리에는 응답에 있는 `access_token` 값을 넣어요.
+`samples` 폴더에 `product01.jpg`부터 `product20.jpg`까지 생기고, 크기를 모두 더하면 44MB예요. `uv run fastapi run`으로 서버를 실행한 뒤 다른 터미널에서 관리자 토큰을 받아요. `복사한_토큰` 자리에는 응답에 있는 `access_token` 값을 넣어요.
 
 ```bash
 curl -X POST localhost:8000/token -d "username=boss" -d "password=shop-pass-1"

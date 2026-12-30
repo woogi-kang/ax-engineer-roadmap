@@ -49,14 +49,14 @@ o.append(tc.mark(1, i_g + 1, "스프링노트", GR, 0, 0.3))
 o.append(tag(tc.x + 1100, tc.y(i_g + 2), "GET 요청은 성공해요", lt(GR), 1, 28))
 i_p = next(k for k, r in enumerate(rows) if r[1] == p_cmd)
 o.append(tc.under(2, i_p, '-X POST', REQ))
-o.append(tc.under(2, i_p, '-d \'{"name": "딸기볼펜", "price": 6000}\'', BODY))
+o.append(tc.under(2, i_p, '-d \'{"name": "형광펜", "price": 6000}\'', BODY))
 o.append(tc.box(3, i_p + 1, "501 Unsupported method ('POST')", RED))
 o.append(shake(3, "whyterm"))
 sl = SC["why"][1]["server"]
 ts = sterm(96, tc.top + tc.h + 28, 1728, sl, 22, "서버 터미널 · uv run python -m http.server 8000", fade(4))
 o.append(ts.html())
 o.append(caption(ts.top + ts.h + 24, "새 데이터를 받으려면 서버에 POST를 처리하는 코드가 있어야 해요", 5, size=28))
-W("why", o, "React 13강의 파이썬 서버를 다시 실행하고 curl로 요청을 보내요. products.json은 강의 글의 실습 1번에서 api 폴더에 받아 둔 파일이에요. 상품 목록을 가져오는 요청은 성공해요. 이번에는 같은 주소로 딸기볼펜을 새로 등록하는 요청을 보내요. 여기에 붙인 -X POST와 -d의 뜻은 3파트에서 자세히 봐요. 서버는 501 Unsupported method로 응답하고, 서버 터미널에도 501이 남아요. http.server에는 폴더 안의 파일을 보내는 기능만 있고 POST를 처리하는 코드가 없기 때문이에요. 주문을 받는 서버를 만들려면 요청에 무엇을 적고 응답에서 무엇을 읽는지부터 알아야 해요. 본문으로 온 HTML 18줄은 501을 설명하는 기본 페이지라서 생략했어요. 이 덱의 출력은 uv 0.14.0, Python 3.15.3, curl 8.5.0, zsh 5.9, Node.js 26.15.1로 실제로 실행한 결과예요.")
+W("why", o, "React 13강의 파이썬 서버를 다시 실행하고 curl로 요청을 보내요. products.json은 강의 글의 실습 1번에서 api 폴더에 받아 둔 파일이에요. 상품 목록을 가져오는 요청은 성공해요. 이번에는 같은 주소로 형광펜을 새로 등록하는 요청을 보내요. 여기에 붙인 -X POST와 -d의 뜻은 3파트에서 자세히 봐요. 서버는 501 Unsupported method로 응답하고, 서버 터미널에도 501이 남아요. http.server에는 폴더 안의 파일을 보내는 기능만 있고 POST를 처리하는 코드가 없기 때문이에요. 주문을 받는 서버를 만들려면 요청에 무엇을 적고 응답에서 무엇을 읽는지부터 알아야 해요. 본문으로 온 HTML 18줄은 501을 설명하는 기본 페이지라서 생략했어요. 이 덱의 출력은 uv 0.14.0, Python 3.15.3, curl 8.5.0, zsh 5.9, Node.js 26.15.1로 실제로 실행한 결과예요.")
 
 # big picture
 o = [sec("big")] + head(P1, "요청 하나를 보내면 응답 하나가 와요")
@@ -191,7 +191,7 @@ W("dash_v", o, "-v를 붙이면 연결 과정과 내가 보낸 요청까지 나�
 P3 = "3. 메서드로 작업 구분하기"
 
 o = [sec("post")] + head(P3, "POST로 주문을 만들면 201과 새 주문의 주소가 와요")
-tc = cterm(96, 220, 1728, "orders", 1, 26, "요청을 보내는 터미널", tid="postterm")
+tc = cterm(96, 220, 1728, "orders", 1, 24, "요청을 보내는 터미널", tid="postterm")
 o.append(tc.html())
 o.append(tc.under(1, 0, "-X POST", REQ))
 def seg_c(needle):

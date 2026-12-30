@@ -506,8 +506,8 @@ W("lost", o, "첫 번째 curl은 오류로 끝났지만 주문은 저장됐어�
 EB2 = "2. ON CONFLICT"
 o = [sec("dup")] + head(EB2, "UNIQUE를 건 idem_key에 같은 키를 두 번 넣은 결과", GR)
 al = ses("alter")
-o.append(term(al, L, 190, 1728, size=28, tid="t-al", title="psql"))
-o.append(under(1, al, 2, "idem_key TEXT NOT NULL UNIQUE", L, 190, 28, OR))
+o.append(term(al, L, 190, 1728, size=30, tid="t-al", title="psql"))
+o.append(under(1, al, 2, "idem_key TEXT NOT NULL UNIQUE", L, 190, 30, OR))
 dp = ses("dup")
 o.append(term(dp, L, 480, 1420, size=28, tid="t-dup", title="psql"))
 o.append(lab(1556, 580, "첫 번째는<br>저장되고", GR, 34))
@@ -622,8 +622,8 @@ o = [sec("differ")] + head(EB3, "같은 키로 다른 주문을 보내면 422로
 df = ses("differ")
 i2 = next(i for i, l in enumerate(df) if i and l[0] == "$")
 show = [df[0], ("e", df[1][1]), ("e", df[i2 - 1][1]), df[i2], ("e", df[i2 + 1][1]), ("e", df[-1][1])]
-o.append(term(show, L, 190, 1728, size=26, tid="t-df", title="명령 터미널 (헤더 일부 생략)"))
-o.append(under(1, show, 0, '"qty": 5', L, 190, 26, T_ERR))
+o.append(term(show, L, 190, 1728, size=25, tid="t-df", title="명령 터미널 (헤더 일부 생략)"))
+o.append(under(1, show, 0, '"qty": 5', L, 190, 25, T_ERR))
 data = [["처음 온 키", m("201", GR, 34), "저장하고 주문 번호를 알려 줘요"],
         ["이미 저장한 키, 같은 내용", m("201", GR, 34), "처음과 같은 주문 번호를 알려 줘요"],
         ["이미 저장한 키, 다른 내용", m("422", RED, 34), "저장하지 않고 내용이 다르다고 알려 줘요"],
@@ -684,8 +684,8 @@ SO = "src/send_order.py"
 p0, p1 = find(SO, "def post_order"), find(SO, "답을 못 받았어요")
 o = [sec("post")] + head(EB4, "urlopen으로 주문 보내기", OR)
 r0 = find(SO, "req = Request")
-o.append(codebox("send_order.py", stage(SO, r0, r0 + 7), L, 200, 1420, 26, fid="c-post", hot={r0 + 2: (PUR, 1), r0 + 3: (BL, 2), r0 + 7: (OR, 3)}))
-at = lambda n: 200 + 76 + (n - r0) * lh(26)
+o.append(codebox("send_order.py", stage(SO, r0, r0 + 7), L, 200, 1420, 25, fid="c-post", hot={r0 + 2: (PUR, 1), r0 + 3: (BL, 2), r0 + 7: (OR, 3)}))
+at = lambda n: 200 + 76 + (n - r0) * lh(25)
 o.append(lab(1550, at(r0 + 2) - 40, "딕셔너리를<br>JSON 문자열로", PUR, 30, order=1))
 o.append(lab(1550, at(r0 + 3) + 8, "헤더에 키", BL, 30, order=2))
 o.append(lab(1550, at(r0 + 7) - 34, "1초까지만<br>기다려요", OR, 30, order=3))
@@ -859,10 +859,10 @@ W("sort", o, "응답이 없었던 주문은 내용에 문제가 없으니, 서�
 o = [sec("resend")] + head(EB5, "그대로 다시 보내니 하나는 201, 하나는 또 400이에요", TEAL)
 RS = "src/resend.py"
 q0 = find(RS, "for no, key, body")
-o.append(codebox("resend.py", stage(RS, q0, find(RS, "SET resent_at")), L, 190, 1500, 26, fid="c-rs", hot={find(RS, "= send("): (OR, 1), find(RS, "SET resent_at"): (GR, 2)}))
+o.append(codebox("resend.py", stage(RS, q0, find(RS, "SET resent_at")), L, 190, 1500, 25, fid="c-rs", hot={find(RS, "= send("): (OR, 1), find(RS, "SET resent_at"): (GR, 2)}))
 r1_ = ses("resend1", err=())
-o.append(lab(1620, 190 + 76 + 2 * lh(26) - 22, "저장한 키로<br>보내기", OR, 32, order=1))
-o.append(lab(1620, 190 + 76 + 5 * lh(26) - 22, "성공하면<br>시각 저장", GR, 32, order=2))
+o.append(lab(1620, 190 + 76 + 2 * lh(25) - 22, "저장한 키로<br>보내기", OR, 32, order=1))
+o.append(lab(1620, 190 + 76 + 5 * lh(25) - 22, "성공하면<br>시각 저장", GR, 32, order=2))
 o.append(term(r1_, L, 552, 1300, size=28, tid="t-rs", title="명령 터미널 (서버를 옵션 없이 실행)", attrs=bi("rise", 1)))
 o.append(under(1, r1_, 2, '"id": 1', L, 552, 28, T_OK))
 o.append(lab(1430, 672, "처음 저장한<br>1번 주문이에요", GR, 32, order=1))
@@ -872,8 +872,8 @@ W("resend", o, "resend.py는 resent_at이 비어 있는 행을 조회해서, 저
 
 o = [sec("fix")] + head(EB5, "상품을 고치고 새 키로 보내니 세 건이 모두 저장됐어요", TEAL)
 fx = ses("fix", 0, 3)
-o.append(term(fx, L, 190, 1340, size=28, tid="t-fx", title="psql"))
-o.append(under(1, fx, 1, "idem_key = 'k1-0002-2'", L, 190, 28, OR))
+o.append(term(fx, L, 190, 1340, size=25, tid="t-fx", title="psql"))
+o.append(under(1, fx, 1, "idem_key = 'k1-0002-2'", L, 190, 25, OR))
 o.append(lab(1480, 250, "9번 상품을<br>4번 가위로", INK, 34))
 o.append(lab(1480, 360, "키도 새로 적기", OR, 34, order=1))
 r2_ = ses("resend2", err=())

@@ -62,6 +62,11 @@ def tw(s, fs):
     return sum(fs * (0.92 if '가' <= ch <= '힣' else 0.6) for ch in s)
 
 
+def twr(s, fs):
+    """Width when the browser rounds each letter to whole pixels (Linux, Windows): the wider of that and tw()."""
+    return sum(max(fs * k, round(fs * k)) for k in (0.92 if '가' <= ch <= '힣' else 0.6 for ch in s))
+
+
 def sw(s, fs):
     """Rough width of Noto Sans KR text: Hangul 1 em, digits and letters 0.56 em, a space 0.26 em."""
     return sum(fs * (1.0 if '가' <= ch <= '힣' else (0.26 if ch == " " else 0.56)) for ch in s)
@@ -232,7 +237,7 @@ class Term:
 def fit(lines, w, fs, min_fs=15):
     """Largest font size (<= fs) at which every line fits a terminal w wide."""
     while fs > min_fs:
-        if max(tw(("$ " if k == "cmd" else "") + t, fs) for k, t in lines) <= w - 52:
+        if max(twr(("$ " if k == "cmd" else "") + t, fs) for k, t in lines) <= w - 52:
             break
         fs -= 1
     return fs

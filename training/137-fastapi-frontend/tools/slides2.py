@@ -331,7 +331,7 @@ for k, (nm, rng, items, c) in enumerate(STG):
         o.append(arrow(x + bx_w + 8, 470, x + bx_w + gap - 8, 470, SUB, 1, 4, 14))
 o.append(f'<div{rise(2)} style="position:absolute;left:96px;top:780px;width:1728px;height:150px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border:2px solid {LINE};display:flex;flex-direction:row;align-items:center;gap:28px;padding:0 36px">'
          + p(f"font-size:28px;font-weight:700;color:{RC};white-space:nowrap", "다음에 배울 것")
-         + p(f"font-size:27px;line-height:1.45;color:{INK};word-break:keep-all", "10강에서는 응답이 없어서 다시 보낸 주문도 한 건만 저장되게 만들어요. 11강부터 shop-api로 돌아오고, 13강에서 로그인을 추가해요.") + '</div>')
+         + p(f"font-size:27px;line-height:1.45;color:{INK};word-break:keep-all", "10강에서는 응답을 받지 못해 다시 보낸 주문도 한 건만 저장되게 만들어요. 11강부터 shop-api로 돌아오고, 13강에서 로그인을 추가해요.") + '</div>')
 W("map", o, "1강에서는 파이썬으로 주문을 파일에 저장했고, 2강에서는 클라이언트와 서버가 주고받는 HTTP를 curl로 확인했어요. 3강부터 7강까지 FastAPI로 경로와 쿼리, POST와 BaseModel, 상태 코드와 HTTPException, 상품 CRUD를 차례로 만들었어요. 8강에서는 PostgreSQL에 저장해서 서버를 다시 시작해도 주문이 남게 했고, 9강에서는 이 API를 React와 Next.js 화면에 연결했어요. 10강은 새 폴더에서 진행하고, 주문을 다시 보내도 한 건만 저장되게 해요. 11강부터 shop-api로 돌아와 파일을 나누고 비밀번호를 .env로 옮겨요. 12강에서 테스트를, 13강에서 로그인을 추가해요. 쿠키와 credentials, 배포는 이 강의에서 다루지 않았어요.")
 
 # ---------- order and toc ----------

@@ -37,7 +37,7 @@ def med(name):
 # =====================================================================================================================
 P4 = "4. 오래 열린 연결 관리하기"
 o = [sec("held")] + head(P4, "화면 20개를 열면 데이터베이스 연결 20개가 묶여요")
-t1 = psql_t(96, 190, 1728, "held", 0, 26, "다른 터미널 · 화면 20개를 열어 둔 동안")
+t1 = psql_t(96, 190, 1728, "held", 0, 20, "다른 터미널 · 화면 20개를 열어 둔 동안")
 o.append(t1.html())
 i_ = t1.find("idle in transaction")
 o.append(t1.box(1, i_, "idle in transaction", RED))
@@ -120,10 +120,10 @@ W("reload", o, "출고 화면을 하나 열어 둔 채 products.py를 저장했�
 a_ = line_no(KIT, "@router.get(") + 1
 rt_ = runs("restart ten")
 o = [sec("ten")] + head(P4, "10초마다 응답을 끝내고 다시 연결하기")
-c0 = PYED(96, 190, 1020, None, 1, 1, 27, lines=[l for l in KF[line_no(KF, "    while True:") - 1:line_no(KF, "    while True:") + 2]])
+c0 = PYED(96, 190, 1020, None, 1, 1, 20, lines=[l for l in KF[line_no(KF, "    while True:") - 1:line_no(KF, "    while True:") + 2]])
 c0.start = line_no(KF, "    while True:")
 k_ = next(k for k, l in enumerate(KIT) if "range(SECONDS)" in l)
-c1 = PYED(96, c0.top + c0.h + 22, 1020, KIT, k_, k_ + 2, 27, attrs=fade(1))
+c1 = PYED(96, c0.top + c0.h + 22, 1020, KIT, k_, k_ + 2, 20, attrs=fade(1))
 o.append(c0.html()); o.append(c1.html())
 o.append(c0.boxw(1, 1, "while True:", RED))
 o.append(c1.boxw(1, 1, "for _ in range(SECONDS):", SRV))
@@ -145,7 +145,7 @@ W("ten", o, f"응답을 10초마다 끝내면 앞 장의 문제가 함께 해결
 KB = F["k/blocking"]
 a_ = line_no(KB, "@router.get(") + 4
 o = [sec("defstream")] + head(P4, "def로 만들면 화면 40개에서 다른 요청까지 멈춰요")
-ed = PYED(96, 190, 1010, KB, a_, len(KB), 26)
+ed = PYED(96, 190, 1034, KB, a_, len(KB), 25)
 o.append(ed.html())
 o.append(ed.boxw(1, 0, "def", RED))
 o.append(ed.boxw(1, ed.find("time.sleep"), "time.sleep(1)", RED))
@@ -222,7 +222,7 @@ W("echo", o, "연결을 수락하고, 메시지를 받고, 보내는 세 줄이 
 
 a_ = line_no(CHAT, '@router.websocket("/{customer_id}")') + 1
 o = [sec("talk1")] + head(P5, "첫 메시지로 토큰을 받고, 다른 고객의 방이면 닫아요")
-ed = PYED(96, 184, 1728, CHAT, a_, len(CHAT), 22)
+ed = PYED(96, 184, 1728, CHAT, a_, len(CHAT), 20, lh=1.65)
 ed.fname = "chat.py"
 o.append(ed.html())
 i1, i2, i3, i4 = ed.find("find_user"), ed.find('if not user["isAdmin"]'), ed.find('close(1008, "내'), ed.find("except HTTPException")
@@ -239,10 +239,10 @@ W("talk1", o, "대화방 주소는 /chat/고객번호예요. 연결을 수락한
 
 a1, z1 = fn_range(CHAT, "async def send_all")
 o = [sec("talk2")] + head(P5, "방마다 연결을 모아 두고 모두에게 보내요")
-e1 = PYED(96, 190, 1000, CHAT, a1, z1, 27, fname="chat.py")
+e1 = PYED(96, 190, 1000, CHAT, a1, z1, 25, fname="chat.py")
 o.append(e1.html())
 pick_ = lambda s: next(k for k, l in enumerate(CHAT) if s in l) + 1
-e2 = PYED(96, e1.top + e1.h + 20, 1000, None, 1, 4, 27, lines=[CHAT[pick_("rooms = {}") - 1], CHAT[pick_("rooms.setdefault") - 1].strip(), CHAT[pick_("people.add(") - 1].strip(), CHAT[pick_("    finally:") - 1].strip(), "    people.discard(socket)"], fname="chat.py", attrs=fade(1))
+e2 = PYED(96, e1.top + e1.h + 20, 1000, None, 1, 4, 25, lines=[CHAT[pick_("rooms = {}") - 1], CHAT[pick_("rooms.setdefault") - 1].strip(), CHAT[pick_("people.add(") - 1].strip(), CHAT[pick_("    finally:") - 1].strip(), "    people.discard(socket)"], fname="chat.py", attrs=fade(1))
 o.append(e2.html())
 o.append(tag(e2.end(0) + 40, e2.cy(0), "여러 곳에 있는 줄을 모았어요", lt(GRAY), 1, 24))
 o.append(e2.boxw(1, 1, "setdefault(customer_id, set())", OR))
@@ -334,11 +334,11 @@ W("e_200", o, "yield가 있는 함수 안에서 HTTPException을 내면 클라�
 
 ep = SC["e_path"][0]
 o = [sec("e_path")] + head(P6, "없는 WebSocket 주소에는 404 대신 403이 와요")
-t1 = T(96, 200, 1728, [("cmd", ep["cmd"])] + talk_rows(ep["out"]), 28, "다른 터미널 · 주소의 chat 뒤에 s가 하나 더 있어요")
+t1 = T(96, 200, 1728, [("cmd", ep["cmd"])] + talk_rows(ep["out"]), 25, "다른 터미널 · 주소의 chat 뒤에 s가 하나 더 있어요")
 o.append(t1.html())
 o.append(t1.under(1, 0, "chats", RED))
 o.append(t1.box(1, t1.find("403"), "403", RED))
-t2 = S_(96, t1.top + t1.h + 28, 1728, ep["server"], 27, attrs=fade(2))
+t2 = S_(96, t1.top + t1.h + 28, 1728, ep["server"], 25, attrs=fade(2))
 o.append(t2.html())
 yy = t2.top + t2.h + 44
 o.append(note_box(96, yy, 844, b("권한 때문에 난 403이 아니에요", RED) + "<br>주소에 맞는 경로 함수가 없으면 서버가 연결 요청을 거절하고 403을 보내요", RED, 3, 30))
@@ -382,9 +382,9 @@ W("choose", o, "실시간 기능이라고 하면 WebSocket부터 찾기 쉬운�
 TKT, TC_, CF = F["s206/test_packing.py"], F["s206/test_chat.py"], F["s206/conftest.py"]
 o = [sec("tests")] + head(P7, "SSE 테스트에서는 1초만 받고 본문을 확인해요")
 a1 = next(k for k, l in enumerate(CF) if "monkeypatch.setattr" in l) + 1
-e1 = PYED(96, 184, 1130, CF, a1, a1 + 4, 23, fname="conftest.py")
+e1 = PYED(96, 184, 1144, CF, a1, a1 + 4, 20, fname="conftest.py")
 a2, z2 = fn_range(TKT, "def test_done_order")
-e2 = PYED(96, e1.top + e1.h + 16, 1130, TKT, a2, z2, 23, fname="test_packing.py")
+e2 = PYED(96, e1.top + e1.h + 16, 1144, TKT, a2, z2, 20, fname="test_packing.py")
 o.append(e1.html()); o.append(e2.html())
 o.append(e1.under(1, 0, "nullcontext(conn)", CONN))
 o.append(e1.boxw(2, 2, '"SECONDS", 1', SRV))
@@ -421,7 +421,7 @@ o.append(ed.html())
 o.append(tag(ed.end(1) + 40, ed.cy(1), "AND status = '접수'를 지웠어요", lt(RED), 1, 27))
 fl = [l for l in mt if l.startswith(("FAILED", "E  "))]
 fl = [l if tw(l, 25) < 1650 else l[:104] + "…" for l in fl if "Use -v" not in l][:4]
-t1 = T(96, ed.top + ed.h + 28, 1728, [("cmd", "uv run pytest"), ("dim", "(화면 일부는 줄였어요)")] + trows(fl + [mt[-1].strip("= ")]), 26, "다른 터미널 · shop-api", fade(2))
+t1 = T(96, ed.top + ed.h + 28, 1728, [("cmd", "uv run pytest"), ("dim", "(화면 일부는 줄였어요)")] + trows(fl + [mt[-1].strip("= ")]), 25, "다른 터미널 · shop-api", fade(2))
 o.append(t1.html())
 o.append(t1.mark(3, t1.find("FAILED"), "test_done_order_leaves_packing", RED))
 yy = t1.top + t1.h + 32

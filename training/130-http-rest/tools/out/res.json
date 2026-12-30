@@ -16,7 +16,7 @@
     ]
    },
    {
-    "cmd": "curl -i -X POST localhost:8000/api/products.json -H \"Content-Type: application/json\" -d '{\"name\": \"딸기볼펜\", \"price\": 6000}'",
+    "cmd": "curl -i -X POST localhost:8000/api/products.json -H \"Content-Type: application/json\" -d '{\"name\": \"형광펜\", \"price\": 6000}'",
     "out": "HTTP/1.0 501 Unsupported method ('POST')\r\n\u001b[1mServer\u001b[0m: SimpleHTTP Python/3.15.3\r\n\u001b[1mDate\u001b[0m: Sat, 19 Dec 2026 16:23:49 GMT\r\n\u001b[1mConnection\u001b[0m: close\r\n\u001b[1mContent-Type\u001b[0m: text/html;charset=utf-8\r\n\u001b[1mContent-Length\u001b[0m: 482\r\n\r\n<!DOCTYPE HTML>\n<html lang=\"en\">\n    <head>\n        <meta charset=\"utf-8\">\n        <style type=\"text/css\">\n            :root {\n                color-scheme: light dark;\n            }\n        </style>\n        <title>Error response</title>\n    </head>\n    <body>\n        <h1>Error response</h1>\n        <p>Error code: 501</p>\n        <p>Message: Unsupported method ('POST').</p>\n        <p>Error code explanation: 501 - Server does not support this operation.</p>\n    </body>\n</html>",
     "server": [
      "127.0.0.1 - - [19/Dec/2026 16:23:49] code 501, message Unsupported method ('POST')",

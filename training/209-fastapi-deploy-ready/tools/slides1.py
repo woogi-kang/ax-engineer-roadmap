@@ -223,10 +223,10 @@ t0 = T(96, 186, 900, [("cmd", u_["cmd"])], 26, "터미널 · shop-api")
 o.append(t0.html())
 o.append(note_box(1040, 196, 784, b("연결 풀(pool)", CONN) + "은 열어 둔 연결을 여러 요청이 번갈아 쓰게 관리해요", CONN, None, 28))
 a_, z_ = rng(PO, "SIZE", ")")
-e1 = PYED(96, t0.top + t0.h + 22, 1060, PO, a_, z_, 26)
+e1 = PYED(96, t0.top + t0.h + 22, 1060, PO, a_, z_, 25)
 o.append(e1.html())
 a2 = next(k for k, l in enumerate(PO) if l.startswith("def connect")) + 1
-e2 = PYED(96, e1.top + e1.h + 18, 1060, PO, a2, a2 + 1, 26)
+e2 = PYED(96, e1.top + e1.h + 18, 1060, PO, a2, a2 + 1, 25)
 o.append(e2.html())
 o.append(e1.lsp(1, e1.find("max_size"), 1, CONN))
 o.append(e1.lsp(2, e1.find("timeout"), 1, OR))
@@ -247,7 +247,7 @@ a_ = next(k for k, l in enumerate(PO) if l.startswith("def open_pool")) + 1
 e1 = PYED(96, 200, 700, PO, a_, a_ + 2, 30)
 o.append(e1.html())
 i_ = next(k for k, l in enumerate(MP) if l.startswith("app = FastAPI"))
-e2 = PYED(840, 200, 984, MP, i_ + 1, i_ + 1, 30, fname="main.py", min_fs=20)
+e2 = PYED(840, 200, 984, MP, i_ + 1, i_ + 1, 20, fname="main.py", min_fs=20)
 o.append(e2.html())
 o.append(e2.boxw(1, 0, 'scope="lifespan"', PUR))
 o.append(note_box(840, e2.top + e2.h + 20, 984, m("lifespan", PUR) + "은 서버가 실행되는 동안을 뜻해요. " + m("yield", SRV) + " 앞은 시작할 때, 뒤는 종료할 때 실행돼요", PUR, 1, 28))
@@ -280,7 +280,7 @@ o.append(t1.html()); o.append(t2.html())
 o.append(t2.box(2, 1, f"500 {st['500']}번", RED))
 o.append(t2.box(2, 2, f"{took('pool_only', 2)[0]}초", RED))
 sl_ = next(l for l in FACTS["stuck_log"] if "PoolTimeout" in l)
-t3 = S_(96, t1.top + t1.h + 28, 1728, [sl_], 28, attrs=fade(3))
+t3 = S_(96, t1.top + t1.h + 28, 1728, [sl_], 30, attrs=fade(3))
 o.append(t3.html())
 o.append(t3.under(3, 0, "after 5.00 sec", OR))
 o.append(note_box(96, t3.top + t3.h + 44, 830, b("60번 중 40번 실패", RED) + "<br>50명까지 문제가 없던 서버인데, 이제 60명이 한 번씩만 요청해도 셋 중 둘이 실패해요.", RED, 3, 31))
@@ -309,11 +309,11 @@ o = [sec("turn")] + head(P2, "세마포어로 요청을 10개씩만 통과시켜
 a_ = next(k for k, l in enumerate(DB_) if l.startswith("turns")) + 1
 b_ = next(k for k, l in enumerate(DB_) if l.startswith("async def wait_turn")) + 1
 g_ = next(k for k, l in enumerate(DB_) if l.startswith("def get_conn")) + 1
-e1 = PYED(96, 190, 1080, DB_, a_, a_, 28)
-e2 = PYED(96, e1.top + e1.h + 14, 1080, DB_, b_, b_ + 2, 28)
-e3 = PYED(96, e2.top + e2.h + 14, 1080, DB_, g_, g_ + 2, 28)
+e1 = PYED(96, 190, 1080, DB_, a_, a_, 25)
+e2 = PYED(96, e1.top + e1.h + 14, 1080, DB_, b_, b_ + 2, 25)
+e3 = PYED(96, e2.top + e2.h + 14, 1080, DB_, g_, g_ + 2, 25)
 i_ = next(k for k, l in enumerate(F["s209/products.py"]) if l.startswith('@router.get("", dep')) + 1
-e4 = PYED(96, e3.top + e3.h + 14, 1080, F["s209/products.py"], i_, i_ + 1, 28, fname="products.py", min_fs=22)
+e4 = PYED(96, e3.top + e3.h + 14, 1080, F["s209/products.py"], i_, i_ + 1, 20, fname="products.py", min_fs=20)
 for e_ in (e1, e2, e3, e4):
     o.append(e_.html())
 o.append(e1.boxw(1, 0, "asyncio.Semaphore(SIZE)", OR))
@@ -392,7 +392,7 @@ t1 = T(96, 196, 1728, [("cmd", "uv run pytest"), ("dim", "(위쪽 화면은 줄�
 o.append(t1.html())
 o.append(t1.box(1, 2, "2 passed, 44 errors", RED))
 pc = re.sub(r"^E\s+", "", next(l for l in tlines("t_old") if "PoolClosed" in l and l.startswith("E ")))
-t2 = S_(96, t1.top + t1.h + 28, 1728, [pc], 26, "오류의 마지막 줄", fade(2), min_fs=24)
+t2 = S_(96, t1.top + t1.h + 28, 1728, [pc], 25, "오류의 마지막 줄", fade(2), min_fs=24)
 o.append(t2.html())
 o.append(t2.under(2, 0, "cannot be reused", RED))
 o.append(note_box(96, t2.top + t2.h + 40, 1728, b("테스트마다 서버를 시작하고 종료해요", RED) + "<br>16강부터 " + m("with TestClient(app)", RED) + "을 써서, 테스트가 끝날 때마다 서버가 종료되고 풀도 닫혀요.", RED, 3, 31))
@@ -401,7 +401,7 @@ W("oldtests", o, "코드를 고친 뒤 테스트를 실행하니 46개 가운데
 
 o = [sec("newtests")] + head(P3, "테스트에서는 실제 풀을 열지 않게 바꿔요")
 a_ = next(k for k, l in enumerate(CONF) if "dependency_overrides[get_conn]" in l) + 1
-c1 = PYED(96, 190, 1080, CONF, a_, a_ + 1, 27, fname="conftest.py")
+c1 = PYED(96, 190, 1080, CONF, a_, a_ + 1, 25, fname="conftest.py")
 TD = F["s209/test_delivery.py"]
 z_ = next(k for k, l in enumerate(TD) if "app.dependency_overrides = {" in l) + 1
 c2 = PYED(96, c1.top + c1.h + 16, 1080, TD, z_, z_ + 2, 27, fname="test_delivery.py")
@@ -412,10 +412,10 @@ o.append(note_box(1220, 200, 604, b("풀을 여는 함수를 바꿔요", PUR) + 
 o.append(note_box(1220, 380, 604, b("가짜 AsyncClient는 with보다 먼저", SRV) + "<br>서버가 시작한 뒤에 바꾸면 적용되지 않아요", SRV, 2, 28))
 lt_ = tlines("t_late")
 fl = next(l for l in lt_ if l.startswith("FAILED"))
-t1 = T(96, c2.top + c2.h + 24, 1728, [("cmd", SC["t_late"][0]["cmd"]), ("err", fl), ("err", lt_[-1])], 26, "conftest.py만 고치고 배송비 테스트를 실행했을 때", fade(3))
+t1 = T(96, c2.top + c2.h + 24, 1728, [("cmd", SC["t_late"][0]["cmd"]), ("err", fl), ("err", lt_[-1])], 25, "conftest.py만 고치고 배송비 테스트를 실행했을 때", fade(3))
 o.append(t1.html())
 o.append(t1.under(3, 1, "assert [] == [3500, 3000, 2500]", RED))
-t2 = T(96, t1.top + t1.h + 24, 1728, [("cmd", "uv run pytest")] + trows([tlines("t_all")[-1].strip("= ")]), 26, "둘 다 고친 뒤", fade(4))
+t2 = T(96, t1.top + t1.h + 24, 1728, [("cmd", "uv run pytest")] + trows([tlines("t_all")[-1].strip("= ")]), 25, "둘 다 고친 뒤", fade(4))
 o.append(t2.html())
 W("newtests", o, "고칠 곳은 두 군데예요. 먼저 conftest.py에서 open_pool을 아무 일도 하지 않는 함수로 바꿔요. 12강부터 테스트는 shop_test에 연결 하나를 열고 끝나면 되돌리는 방법을 써서, 실제 풀이 필요하지 않아요. 배송비 테스트도 고쳐야 해요. AsyncClient는 이제 서버가 시작할 때 한 번 만들어지기 때문에, 서버가 시작한 뒤에 가짜로 바꾸면 이미 만든 실제 AsyncClient를 계속 써요. 배송비 서버를 실행하지 않은 컴퓨터에서는 빈 목록이 나와요. 가짜로 먼저 바꾼 다음 with로 서버를 시작해야 해서, conftest.py의 client를 쓰지 않고 테스트 함수 안에서 직접 만들어요. 고친 conftest.py와 테스트 파일은 나눠 드려요. 48개에는 4파트의 로그와 5파트의 /health를 확인하는 테스트 두 개가 들어 있어요.")
 
@@ -451,7 +451,7 @@ o.append(ed.lsp(3, ed.find("response = await call_next"), 1, SRV))
 o.append(ed.lsp(4, ed.find("except Exception"), 4, RED))
 o.append(ed.lsp(5, ed.find("ms = "), 7, OR))
 o.append(lspot_off(6))
-NT = [(m("logging", CLI), "파이썬에 들어 있는 로그 도구예요. 시각과 등급을 함께 적어요", CLI), (b("httpx2의 로그 줄이기", CLI), "요청마다 한 줄씩 남겨서, 경고부터만 남기게 해요", CLI), (b("번호와 시작 시각", PUR), "요청마다 번호를 만들고 시각을 저장해요", PUR), (m("call_next(request)", SRV), "경로 함수를 실행하고 응답을 받아요", SRV),
+NT = [(m("logging", CLI), "파이썬의 로그 도구예요. 시각과 등급도 적어요", CLI), (b("httpx2의 로그 줄이기", CLI), "요청마다 한 줄씩 남겨서, 경고부터만 남기게 해요", CLI), (b("번호와 시작 시각", PUR), "요청마다 번호를 만들고 시각을 저장해요", PUR), (m("call_next(request)", SRV), "경로 함수를 실행하고 응답을 받아요", SRV),
       (b("예상하지 못한 오류", RED), "자세한 내용은 로그에, 번호는 고객에게", RED), (b("로그 남기기", OR), "응답 헤더 " + m("X-Request-ID", OR) + "에도 번호를 넣어요", OR)]
 for k, (t_, d_, c_) in enumerate(NT):
     o.append(note_box(1262, 184 + k * 130, 562, t_ + "<br>" + d_, c_, [1, 1, 2, 3, 4, 5][k], 25))
@@ -497,7 +497,7 @@ W("warn", o, "15강에서는 택배사 서버가 꺼져 있으면 그곳을 빼�
 e5 = SC["e500"][0]
 n5 = re.search(r"문의 번호 (\w{8})", clean(e5["out"])).group(1)
 o = [sec("inquiry")] + head(P4, "고객에게는 문의 번호만, 자세한 오류는 로그에 남겨요")
-t1 = T(96, 196, 1728, [("cmd", "curl localhost:8000/products/1"), ("err", clean(e5["out"]).split("\n")[-1])], 28, "2번 터미널 · 데이터베이스를 종료한 상태")
+t1 = T(96, 196, 1728, [("cmd", "curl localhost:8000/products/1"), ("err", clean(e5["out"]).split("\n")[-1])], 30, "2번 터미널 · 데이터베이스를 종료한 상태")
 o.append(t1.html())
 o.append(t1.box(1, 1, n5, PUR))
 sl = [srow(l) for l in e5["server"]]

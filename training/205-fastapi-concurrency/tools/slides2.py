@@ -199,7 +199,7 @@ o.append(p(f"position:absolute;left:96px;top:{ed.top + ed.h + 26:.0f}px;width:17
 RWS = [[m("time.sleep(1)", RED), m("await asyncio.sleep(1)", SRV)], [m("httpx2.get(…)", RED) + ", requests", m("await client.get(…)", SRV)],
        ["psycopg의 " + m("conn.execute(…)", RED), "함수를 " + m("def", SRV) + "로 만들기"], ["오래 걸리는 계산", "함수를 " + m("def", SRV) + "로 만들고 프로세스로 나누기"]]
 o.append(table(96, ed.top + ed.h + 92, 1728, [("async def 안에서 모든 요청을 막는 코드", 860), ("바꿀 방법", 868)], RWS, 29, 74, attrs=STAGGER(3, 110)))
-W("silent", o, "async def 안에서 await 없는 httpx2.get을 쓰면 오류는 나지 않는데 요청이 모두 차례로 처리돼요. 세 개를 동시에 보냈더니 세 번째 응답은 9초, 상품 목록도 9초가 걸렸어요. 요청을 하나만 보내면 def일 때와 같은 3초라서 혼자 테스트할 때는 차이가 보이지 않아요. 표의 왼쪽은 이벤트 루프를 막는 코드예요. 우리 문구 API의 데이터베이스 코드도 여기에 들어가요. psycopg의 conn.execute는 await 없이 응답을 기다리니, 그 함수에는 async를 붙이면 안 돼요. psycopg에는 await를 지원하는 연결도 따로 있지만 이 과정에서는 다루지 않아요. 지금까지 만든 함수는 def 그대로 두면 돼요.")
+W("silent", o, "async def 안에서 await 없는 httpx2.get을 쓰면 오류는 나지 않는데 요청이 모두 차례로 처리돼요. 세 개를 동시에 보냈더니 세 번째 응답은 9초, 상품 목록도 9초가 걸렸어요. 요청을 하나만 보내면 def일 때와 같은 3초라서 혼자 테스트할 때는 차이가 보이지 않아요. 표의 왼쪽은 이벤트 루프를 막는 코드예요. 우리 쇼핑몰 API의 데이터베이스 코드도 여기에 들어가요. psycopg의 conn.execute는 await 없이 응답을 기다리니, 그 함수에는 async를 붙이면 안 돼요. psycopg에는 await를 지원하는 연결도 따로 있지만 이 과정에서는 다루지 않아요. 지금까지 만든 함수는 def 그대로 두면 돼요.")
 
 eg = clean(SC["e_guard"][0]["out"]).split("\n")
 CB = F["compare_bad.py"]
@@ -236,8 +236,8 @@ for k, (n_, q, y_, a, ex, c) in enumerate(QS):
     o.append(f'<div{rise(k + 1)} style="position:absolute;left:96px;top:{yy}px;width:1728px;height:150px;box-sizing:border-box;border-radius:16px;background:#FFFFFF;border-left:10px solid {c};display:flex;flex-direction:row;align-items:center;padding:0 36px;gap:28px">'
              + p(f"width:56px;flex:none;font-size:52px;font-weight:900;color:{c}", n_) + p(f"width:760px;flex:none;font-size:33px;font-weight:700;color:{INK};word-break:keep-all", q)
              + f'<div style="flex:1;display:flex;flex-direction:column;gap:6px">' + p(f"font-family:{MONO};font-size:36px;font-weight:700;color:{c}", a) + p(f"font-size:26px;color:{SUB}", ex) + '</div></div>')
-o.append(caption(900, "주소마다 다르게 골라도 돼요. 우리 문구 API에는 세 가지가 모두 들어 있어요", 5, size=34))
-W("choose", o, "위에서부터 확인하다가 처음 해당하는 방법을 써요. 안에서 쓰는 라이브러리가 await를 지원하면 async def예요. await 없이 응답을 기다리는 라이브러리라면 def로 두고 FastAPI의 스레드에서 실행해요. 몇 초씩 걸리는 계산은 def 안에서 프로세스로 나눠요. 어느 쪽인지 모르겠으면 def를 써요. FastAPI 공식 문서도 잘 모르겠으면 일반 def를 쓰라고 안내해요. 주소마다 다르게 골라도 돼서, 우리 문구 API의 상품과 주문은 def, 배송비는 async def, 매출은 def와 프로세스를 써요. 한 주소에서 데이터베이스도 조회하고 다른 서버에도 요청해야 한다면, 데이터베이스를 조회하는 코드는 def 함수로 옮기고 Depends로 결과를 받아요. 근거는 FastAPI 공식 문서의 Concurrency and async / await이고 2026년 12월 28일에 확인했어요.")
+o.append(caption(900, "주소마다 다르게 골라도 돼요. 우리 쇼핑몰 API에는 세 가지가 모두 들어 있어요", 5, size=34))
+W("choose", o, "위에서부터 확인하다가 처음 해당하는 방법을 써요. 안에서 쓰는 라이브러리가 await를 지원하면 async def예요. await 없이 응답을 기다리는 라이브러리라면 def로 두고 FastAPI의 스레드에서 실행해요. 몇 초씩 걸리는 계산은 def 안에서 프로세스로 나눠요. 어느 쪽인지 모르겠으면 def를 써요. FastAPI 공식 문서도 잘 모르겠으면 일반 def를 쓰라고 안내해요. 주소마다 다르게 골라도 돼서, 우리 쇼핑몰 API의 상품과 주문은 def, 배송비는 async def, 매출은 def와 프로세스를 써요. 한 주소에서 데이터베이스도 조회하고 다른 서버에도 요청해야 한다면, 데이터베이스를 조회하는 코드는 def 함수로 옮기고 Depends로 결과를 받아요. 근거는 FastAPI 공식 문서의 Concurrency and async / await이고 2026년 12월 28일에 확인했어요.")
 
 f1, f2 = secs("seq_def", 1), secs("done", 1)
 o = [sec("fifty")] + head(P7, "요청 50개를 동시에 보냈을 때, 6초에서 1초대로")

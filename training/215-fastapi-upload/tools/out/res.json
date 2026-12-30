@@ -339,7 +339,7 @@
   "product": [
    {
     "cmd": "curl -X POST localhost:8000/products -H \"Authorization: Bearer $BOSS\" -H \"Content-Type: application/json\" -d @new_product.json",
-    "out": "{\"id\":5,\"name\":\"딸기 볼펜\",\"price\":6000,\"soldOut\":false}",
+    "out": "{\"id\":5,\"name\":\"형광펜\",\"price\":6000,\"soldOut\":false}",
     "server": []
    },
    {

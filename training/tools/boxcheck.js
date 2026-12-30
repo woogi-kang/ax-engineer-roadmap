@@ -11,7 +11,7 @@ const [dir, ...only] = process.argv.slice(2);
 const src = fs.readFileSync(path.join(__dirname, 'check.js'), 'utf8');
 const head = src.match(/const head = `([\s\S]*?)`;/)[1];
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ['--font-render-hinting=none'] });
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
   let files = fs.readdirSync(dir).filter(f => f.endsWith('.html')).sort();
   if (only.length) files = files.filter(f => only.includes(f.replace('.html', '')));

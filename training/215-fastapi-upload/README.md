@@ -305,7 +305,7 @@ ls -l files
 새 상품에 사진을 올린 다음 그 상품을 삭제해요. 주소의 `5`는 첫 응답에 나온 상품 번호로 바꿔요.
 
 ```bash
-curl -X POST localhost:8000/products -H "Authorization: Bearer $BOSS" -H "Content-Type: application/json" -d '{"name": "딸기 볼펜", "price": 6000}'
+curl -X POST localhost:8000/products -H "Authorization: Bearer $BOSS" -H "Content-Type: application/json" -d '{"name": "형광펜", "price": 6000}'
 curl -F file=@samples/pen.jpg localhost:8000/products/5/photos -H "Authorization: Bearer $BOSS"
 curl -X DELETE localhost:8000/products/5 -H "Authorization: Bearer $BOSS"
 ls files

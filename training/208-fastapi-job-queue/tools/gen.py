@@ -121,7 +121,7 @@ def wrap(rows, w, fs):
     return out
 
 
-PSQLROW = re.compile(r"\s*\d+ \|")   # psql rows, padded for two-cell Hangul
+PSQLROW = re.compile(r"\s*\d+ \||    text = f")   # psql rows, padded for two-cell Hangul
 
 
 class Term:

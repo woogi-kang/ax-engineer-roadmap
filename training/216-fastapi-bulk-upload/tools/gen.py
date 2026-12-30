@@ -73,7 +73,7 @@ o.append(tiles(96, yy, 92, 10, 10, 1, colors={k: (SRV if k < 4 else RED) for k i
 o.append(f'<div{fade(1)} style="position:absolute;left:{96 + 4.6 * 102:.0f}px;top:{yy - 16}px;width:5px;height:124px;background:{INK}"></div>')
 o.append(say(96 + 4.6 * 102 + 16, yy + 102, "10MB", INK, 28, order=1))
 o.append(note_box(1190, yy, 634, "한 장은 2.2MB, 열 장은 22MB예요. 21강에서 정한 " + b("10MB 제한", RED) + "을 넘어요.", RED, 1, 33))
-c1 = C(96, yy + 180, 1000, '@router.post(\n    "/products/{product_id}/photos/all",\n    status_code=201,\n    dependencies=[Depends(get_admin)],\n    max_body_size=100 * 1024 * 1024,\n)', "photos.py", 26, lh=1.55, attrs=fade(2))
+c1 = C(96, yy + 180, 1000, '@router.post(\n    "/products/{product_id}/photos/all",\n    status_code=201,\n    dependencies=[Depends(get_admin)],\n    max_body_size=100 * 1024 * 1024,\n)', "photos.py", 25, lh=1.55, attrs=fade(2))
 o.append(c1.html())
 o.append(c1.box(3, 4, "max_body_size=100 * 1024 * 1024", OR))
 o.append(note_box(1190, c1.top + 20, 634, "이 주소의 제한만 " + b("100MB", OR) + "로 늘릴 수 있지만, 로그인하지 않은 사람이 보낸 100MB도 끝까지 받게 돼요.", OR, 3, 33))
@@ -240,7 +240,7 @@ o.append(caption(910, "202는 요청을 접수했고 아직 처리가 끝나지 
 d.save("handoff", o, "18강에서 영수증 메일을 작업 큐에 넣고 작업자가 보내게 했어요. 사진 크기 줄이기도 같은 방법으로 옮겨요. 쇼핑몰 서버는 원본을 저장하고 테이블에 한 행을 추가한 뒤 바로 202로 응답하고, 대기 큐에 작업을 넣어요. 작업자가 작업을 꺼내 크기를 줄이고, 끝나면 테이블의 상태를 완료로 바꿔요. 화면은 1초마다 목록을 요청해서 완료된 사진을 보여 줘요. 서버는 사진의 압축을 풀지 않으니 메모리도 덜 써요. Redis는 데이터를 메모리에 저장하기 때문에 큐에는 사진 파일 대신 번호만 넣어요.", part=("p4", N4))
 
 o = d.page("status", P4, "photos 테이블에 status 열 추가하기")
-c1 = C(96, 196, 1728, CODE["s216/photos_status.sql"].strip(), "photos_status.sql", 31, lh=2.0)
+c1 = C(96, 196, 1728, CODE["s216/photos_status.sql"].strip(), "photos_status.sql", 30, lh=2.0)
 o.append(c1.html())
 o += [c1.box(1, 0, "ADD COLUMN", DB), c1.box(2, 0, "DEFAULT '완료'", SRV)]
 yy = c1.top + c1.h + 60
@@ -321,7 +321,7 @@ o.append(caption(yy + 210, "먼저 실행한 작업자는 그 사진을 처리�
 d.save("shared", o, f"18강의 worker.py는 시작할 때 bring_back으로 처리 중 목록의 번호를 대기 큐로 되돌려요. 작업자가 강제 종료됐을 때 중단된 작업을 다시 처리하려고 만든 함수예요. 작업자를 하나 더 실행하면 이 함수가 먼저 실행한 작업자가 처리하고 있는 작업까지 되돌려요. 그래서 이번 측정에서는 {', '.join(tw_) or '한'}번 작업을 두 작업자가 한 번씩 처리했어요. 사진이라면 같은 계산을 한 번 더 할 뿐이지만, 멱등 키가 없는 메일이었다면 고객에게 두 통이 나가요. 작업자가 하나일 때는 드러나지 않던 문제라서, 작업자를 늘릴 때 꼭 확인해야 해요. 터미널에 나온 “하다 만 작업을 대기 큐에 다시 넣었어요”는 18강의 코드에 적은 문구예요.")
 
 o = d.page("own", P5, "작업자마다 처리 중 목록을 따로 두기")
-c1 = C(96, 190, 1180, 'mine = f"{jobs.WORKING}:{sys.argv[1]}" if len(sys.argv) > 1 else jobs.WORKING\nbring_back(mine)', "worker.py 맨 아래", 25, lh=1.8)
+c1 = C(96, 190, 1180, 'mine = f"{jobs.WORKING}:{sys.argv[1]}" if len(sys.argv) > 1 else jobs.WORKING\nbring_back(mine)', "worker.py 맨 아래", 70 / 3, lh=1.8)
 o.append(c1.html())
 c2 = C(96, c1.top + c1.h + 24, 1180, 'def work_once(mine=jobs.WORKING):\n    job_id = jobs.store.blmove(jobs.WAITING, mine, 1, "RIGHT", "LEFT")', "worker.py", 25, lh=1.8)
 o.append(c2.html())
@@ -338,7 +338,7 @@ o.append(caption(yy + 330, "꺼진 작업자를 " + b("같은 이름", OR) + "�
 d.save("own", o, "대기 큐는 함께 쓰고 처리 중 목록만 나눠요. sys.argv에는 명령 뒤에 적은 값이 들어 있어요. uv run worker.py a로 실행하면 이름이 a가 되고, 이름을 적지 않으면 18강과 똑같이 동작해요. BLMOVE는 대기 큐에서 번호를 꺼내 처리 중 목록에 넣는 일을 한 번에 해요. 그래서 두 작업자가 동시에 꺼내도 같은 번호를 가져가지 않아요. 작업자를 시작할 때는 자기 이름의 목록에 남은 번호만 대기 큐로 되돌려요. 두 작업자에게 같은 이름을 붙이면 같은 사진을 두 번 처리하는 문제가 다시 생겨요. Docker로 작업자를 여러 개 실행할 때는 컨테이너 이름처럼 서로 다른 값을 넘기면 돼요.", )
 
 o = d.page("twice", P5, "같은 작업을 두 번 실행해도 결과가 같게 만들기")
-c1 = C(96, 196, 1728, 'if row is None or not (photos.INBOX / row["name"]).exists():\n    return f"{photo_id}번 사진은 할 일이 없어요"', "shrink.py", 29, lh=1.8)
+c1 = C(96, 196, 1728, 'if row is None or not (photos.INBOX / row["name"]).exists():\n    return f"{photo_id}번 사진은 할 일이 없어요"', "shrink.py", 30, lh=1.8)
 o.append(c1.html())
 o.append(c1.box(1, 0, "not (photos.INBOX / row[\"name\"]).exists()", SRV))
 yy = c1.top + c1.h + 60

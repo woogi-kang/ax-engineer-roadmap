@@ -15,7 +15,7 @@ def ENV_ED(x, y, w, lines, fs=26, fname=".env", attrs="", start=1):
 
 
 o = [sec("secret")] + head(P5, "db.py에 남아 있는, 컴퓨터마다 다른 값")
-e1 = PYED(96, 196, 1728, DB1, 4, 4, 32, fname="db.py")
+e1 = PYED(96, 196, 1728, DB1, 4, 4, 30, fname="db.py")
 o.append(e1.html())
 o.append(e1.boxw(1, 0, "host=localhost port=5432", OR, 4))
 o.append(e1.boxw(2, 0, "password=cafe1234", RED, 4))
@@ -40,7 +40,7 @@ W("uv_add", o, "설정은 pydantic-settings 패키지로 읽어요. uv add로 �
 
 o = [sec("settings")] + head(P5, "BaseSettings는 필드에 넣을 값을 .env에서 읽어요")
 ST = END["settings.py"]
-e1 = PYED(96, 196, 1100, ST, 1, len(ST), 29, fname="settings.py")
+e1 = PYED(96, 196, 1100, ST, 1, len(ST), 25, fname="settings.py")
 o.append(e1.html())
 i_c, i_m, i_d, i_a, i_s = (e1.find(t) for t in ("class Settings", "model_config", "dsn: str", "allow_origin", "settings = "))
 o.append(e1.boxw(1, i_c, "BaseSettings", PUR, 4))
@@ -73,13 +73,13 @@ W("dotenv", o, "비밀번호를 .env로 옮겨요. 한 줄에 이름=값을 하�
 
 o = [sec("use")] + head(P5, "db.py와 main.py의 값을 settings에서 읽기") + [strip(4)]
 DBE, ME = END["db.py"], END["main.py"]
-e1 = PYED(96, 190, 1010, DBE, 1, len(DBE), 21, fname="db.py")
+e1 = PYED(96, 190, 1010, DBE, 1, len(DBE), 20, fname="db.py")
 o.append(e1.html())
 o.append(e1.tint(1, e1.find("from settings"), 1, PUR, 0.3))
 o.append(e1.boxw(1, e1.find("settings.dsn"), "settings.dsn", PUR, 4))
 i0 = next(k for k, l in enumerate(ME) if l.startswith("import products"))
 i1 = next(k for k, l in enumerate(ME) if "allow_origin" in l)
-e2 = PYED(1136, 190, 688, ME, i0 + 1, i1 + 1, 23)
+e2 = PYED(1136, 190, 688, ME, i0 + 1, i1 + 1, 20)
 o.append(e2.html())
 o.append(e2.tint(2, e2.find("from settings"), 1, PUR, 0.3))
 o.append(e2.boxw(2, e2.find("settings.allow_origin"), "settings.allow_origin", PUR, 4))
@@ -130,7 +130,7 @@ t2 = T(1196, 196, 628, [("cmd", G["status_after"]["cmd"])] + [("out", l) for l i
 o.append(t2.html())
 yb = max(t1.top + t1.h, t2.top + t2.h) + 36
 EX = L(CODE["end"][".env.example"])
-e2 = ENV_ED(96, yb, 1728, EX, 27, ".env.example", fade(4))
+e2 = ENV_ED(96, yb, 1728, EX, 25, ".env.example", fade(4))
 o.append(e2.html())
 o.append(e2.boxw(5, 0, "여기에_비밀번호", PUR, 4))
 o.append(why(".env.example이 있으면 레포를 받은 사람이 어떤 값을 채워야 하는지 알아요.", 6))
@@ -151,10 +151,11 @@ MX = [l for l in ME if l != "app.include_router(orders.router)"]
 i0 = next(k for k, l in enumerate(MX) if l.startswith("import products"))
 i1 = next(k for k, l in enumerate(MX) if l.startswith("app.include_router"))
 e1 = PYED(96, 196, 780, MX, i0 + 1, i1 + 1, 25)
+e1.h += 64  # room for the label where the missing line belongs
 o.append(e1.html())
 o.append(e1.under(1, 1, "import orders", OR))
 o.append(tag(e1.end(1) + 30, e1.cy(1), "import는 했어요", lt(OR), 1, 24))
-o.append(tag(e1.end(e1.find("products.router")) + 24, e1.cy(e1.find("products.router")), "주문은 없어요", lt(RED), 1, 24))
+o.append(tag(e1.left + e1.gut, e1.cy(e1.find("products.router") + 1), "주문 라우터를 연결하는 줄이 없어요", lt(RED), 1, 24, lead=False))
 rows = crows("e_include", "curl localhost:8000/products/1") + crows("e_include", "curl -i localhost:8000/orders")
 tc = T(906, 196, 918, [r for r in rows if r[1] != ""], 25, "터미널 · curl", fade(2))
 o.append(tc.html())
@@ -222,7 +223,7 @@ o = [sec("x_lee")] + head(P7, "레포를 받은 팀원 lee가 .env를 만드는 
 LF = G["lee_fail"]["server"]
 i_v = vline(LF)
 ls_out = [l for l in L(clean(G["ls"]["out"])) if l.strip()]
-t1 = T(96, 196, 1728, [("cmd", "ls -a")] + [("out", re.sub(r"\t+", "   ", l)) for l in ls_out] + [("cmd", "uv run fastapi dev"), ("dim", f"(위 {i_v}줄 생략)")] + [(logkind(l), l) for l in LF[i_v:i_v + 3]], 24, "터미널 · lee의 shop-api")
+t1 = T(96, 196, 1728, [("cmd", "ls -a")] + [("out", re.sub(r"\t+", "   ", l)) for l in ls_out] + [("cmd", "uv run fastapi dev"), ("dim", f"(위 {i_v}줄 생략)")] + [(logkind(l), l) for l in LF[i_v:i_v + 3]], 25, "터미널 · lee의 shop-api")
 o.append(t1.html())
 i_e = t1.find(".env.example")
 o.append(t1.mark(1, i_e, ".env.example", PUR))
@@ -247,25 +248,25 @@ CC = q[1]["cmd"]
 tA = T(96, 196, 1728, [("cmd", CC)] + acao(q[1]), 25, "터미널 · curl · 고치기 전")
 o.append(tA.html())
 o.append(tag(tA.xs(1, tA.lines[1][1]) + 30, tA.y(1), "허용 헤더가 없어요", lt(RED), 1, 25))
-e1 = ENV_ED(96, tA.top + tA.h + 24, 1728, ["ALLOW_ORIGIN=http://localhost:5174"], 26, ".env", fade(2), start=2)
+e1 = ENV_ED(96, tA.top + tA.h + 24, 1728, ["ALLOW_ORIGIN=http://localhost:5174"], 25, ".env", fade(2), start=2)
 o.append(e1.html())
 o.append(e1.boxw(2, 0, "5174", PUR, 4))
 tB = T(96, e1.top + e1.h + 24, 849, [("cmd", CC)] + acao(q[2]), 21, "저장만 했을 때", fade(3))
 tC = T(975, tB.top, 849, [("cmd", q[3]["cmd"])] + acao(q[3]), 21, "Ctrl+C로 끄고 다시 켰을 때", fade(4))
 o += [tB.html(), tC.html()]
 o.append(tag(96, tC.top + tC.h + 44, "아직 허용 헤더가 없어요", RED, 3, 27, lead=False))
-o.append(tC.box(4, len(tC.lines) - 1, "access-control-allow-origin: http://localhost:5174", GR))
+o.append(tC.box(4, len(tC.lines) - 1, "access-control-allow-origin: http://localhost:5174", GR, pad=12))
 o.append(tag(975, tC.top + tC.h + 44, "허용 헤더가 붙었어요", GR, 4, 27, lead=False))
 o.append(caption(tC.top + tC.h + 104, "fastapi dev는 .env의 변경을 감지하지 않아요. 고친 뒤에는 서버를 직접 다시 켜요", 5, size=30))
 W("x_origin", o, "다른 프로그램이 5173번을 쓰고 있으면 Vite가 화면을 5174번으로 열어요. 서버가 허용한 출처는 5173번이라 9강에서 본 CORS 오류가 다시 나요. 9강에서는 main.py를 고쳤지만 이제는 .env의 ALLOW_ORIGIN만 바꾸면 돼요. 저장만 했을 때는 응답에 허용 헤더가 없어요. fastapi dev는 파이썬 파일이 바뀔 때만 서버를 다시 시작하고, .env는 서버를 켤 때 한 번 읽기 때문이에요. Ctrl+C로 끄고 다시 켜면 허용 헤더가 붙어요. 확인이 끝나면 5173으로 되돌려요. 다른 헤더와 본문은 생략했어요.")
 
 o = [sec("x_history")] + head(P7, "커밋한 적이 있는 비밀번호는 Git 기록에 남아요")
 LG = L(clean(G["log"]["out"]))
-t1 = T(96, 196, 1728, [("cmd", G["log"]["cmd"])] + [("out", l) for l in LG] + [("cmd", G["grep_now"]["cmd"])] + ([("out", clean(G["grep_now"]["out"]))] if clean(G["grep_now"]["out"]).strip() else []), 27, "터미널 · shop-api")
+t1 = T(96, 196, 1728, [("cmd", G["log"]["cmd"])] + [("out", l) for l in LG] + [("cmd", G["grep_now"]["cmd"])] + ([("out", clean(G["grep_now"]["out"]))] if clean(G["grep_now"]["out"]).strip() else []), 25, "터미널 · shop-api")
 o.append(t1.html())
 i_g = t1.find("grep cafe1234")
 o.append(tag(t1.xs(i_g, t1.lines[i_g][1]) + 30, t1.y(i_g), "지금 코드에는 없어요", lt(GR), 1, 26))
-t2 = T(96, t1.top + t1.h + 28, 1728, [("cmd", G["show"]["cmd"])] + [("out", l) for l in L(clean(G["show"]["out"]))], 27, "터미널 · shop-api", fade(2))
+t2 = T(96, t1.top + t1.h + 28, 1728, [("cmd", G["show"]["cmd"])] + [("out", l) for l in L(clean(G["show"]["out"]))], 25, "터미널 · shop-api", fade(2))
 o.append(t2.html())
 o.append(t2.box(3, 1, "password=cafe1234", RED))
 o.append(tag(96, t2.top + t2.h + 44, "첫 커밋에는 그대로 있어요", RED, 3, 28, lead=False))
@@ -277,19 +278,19 @@ W("x_history", o, "비밀번호가 든 main.py를 커밋한 다음에 .env로 �
 
 o = [sec("x_rotate")] + head(P7, "DB 비밀번호를 바꿀 때 고칠 파일은 .env 하나예요")
 RO = SC["rotate"]
-t1 = T(96, 196, 1728, [("cmd", RO[0]["cmd"]), ("out", clean(RO[0]["out"]))], 24, "터미널 · 따라 하지 말고 읽기만 해요")
+t1 = T(96, 196, 1728, [("cmd", RO[0]["cmd"]), ("out", clean(RO[0]["out"]))], 25, "터미널 · 따라 하지 말고 읽기만 해요")
 o.append(t1.html())
 o.append(t1.box(1, 1, "ALTER ROLE", GR))
 c1 = no_headers([("cmd", RO[1]["cmd"])] + kinds(clean(RO[1]["out"]).rstrip("\n")))
-t2 = T(96, t1.top + t1.h + 26, 849, [r for r in c1 if r[1]], 24, "터미널 · .env가 옛 비밀번호일 때", fade(2))
+t2 = T(96, t1.top + t1.h + 26, 849, [r for r in c1 if r[1]], 25, "터미널 · .env가 옛 비밀번호일 때", fade(2))
 o.append(t2.html())
 o.append(t2.box(2, 1, "500 Internal Server Error", RED))
 pe = next(l for l in RO[1]["server"] if "password authentication failed" in l)
 c2 = no_headers([("cmd", RO[2]["cmd"])] + kinds(clean(RO[2]["out"]).rstrip("\n")))
-t3 = T(975, t2.top, 849, [r for r in c2 if r[1]], 24, "터미널 · .env를 고치고 다시 켰을 때", fade(4))
+t3 = T(975, t2.top, 849, [r for r in c2 if r[1]], 25, "터미널 · .env를 고치고 다시 켰을 때", fade(4))
 o.append(t3.html())
 o.append(t3.box(4, 1, "200 OK", GR))
-ts = S_(96, max(t2.top + t2.h, t3.top + t3.h) + 26, 1728, [pe], 22, attrs=fade(3))
+ts = S_(96, max(t2.top + t2.h, t3.top + t3.h) + 26, 1728, [pe], 20, attrs=fade(3), min_fs=20)
 o.append(ts.html())
 o.append(ts.under(3, len(ts.lines) - 1 if len(ts.lines) > 1 and "password authentication failed" in ts.lines[-1][1] else 0, "password authentication failed", RED) if any("password authentication failed" in t for _, t in ts.lines) else "")
 o.append(caption(ts.top + ts.h + 40, "데이터베이스와 .env에서만 비밀번호를 바꿨고, 파이썬 코드는 고치지 않았어요", 5, size=32))
@@ -339,7 +340,7 @@ REDRAWN = lambda y, t_="/docs는 다시 그린 그림": p(f"position:absolute;ri
 o = [sec("d_words")] + head(P7, "summary와 description에 주소가 하는 일을 적어요") + [asks(0)]
 B, A = PDOC["before"]["read_product"], PDOC["words"]["read_product"]
 o.append(swop(96, 196, 1728, 68, "GET", "/products/{product_id}", B["summary"], sumid="sum0"))
-o.append(tag(680, 230, "함수 이름 read_product로 만든 제목이에요", RED, 1, 26))
+o.append(tag(800, 230, "함수 이름 read_product로 만든 제목이에요", RED, 1, 26))
 W1 = PCODE["words"]["products.py"]
 a_, b_ = fn_range(W1, "def read_product(")
 a_ = next(k for k, l in enumerate(W1) if l == "@router.get(") + 1
@@ -385,14 +386,14 @@ o.append(tag(1130, e1.top + 88, "9번을 요청하면 실제로는 404가 와요
 o.append(tag(1130, e1.top + 138, "products.py에서 ErrorBody도 불러와요", MAG, 1, 26, lead=False))
 E2 = PCODE["errors"]["products.py"]
 a_ = next(k for k, l in enumerate(E2) if l == "@router.get(") + 1
-e2 = PYED(96, e1.top + e1.h + 18, 1728, E2, a_, a_ + 6, 23, fname="products.py")
+e2 = PYED(96, e1.top + e1.h + 14, 1728, E2, a_, a_ + 6, 25, fname="products.py")
 o.append(e2.html())
 i_r = e2.find("responses=")
 o.append(e1.boxw(1, 0, "ErrorBody", MAG, 4))
 o.append(e2.tint(2, i_r, 1, OR, 0.22))
 o.append(e2.boxw(2, i_r, "ErrorBody", MAG, 4))
 RS = PDOC["errors"]["read_product"]["responses"]
-yr = e2.top + e2.h + 18
+yr = e2.top + e2.h + 14
 rh = {"200": 46, "404": 128, "422": 46}
 o.append(f'<div{fade(3)} style="position:absolute;left:96px;top:{yr}px;width:1150px;height:{sum(rh.values()) + 4}px;box-sizing:border-box;border:2px solid #D8DCE3;border-radius:10px;background:#FFFFFF"></div>')
 y_ = yr + 2

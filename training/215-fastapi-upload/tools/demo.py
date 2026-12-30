@@ -221,7 +221,7 @@ lab.sc["good"].pop()
 lab.steps("good", ['curl -s -o seen.webp -w "%{http_code}  %{content_type}  %{size_download}바이트\\n" localhost:8000/photos/' + pid])
 lab.facts["photo_id"] = int(pid)
 lab.steps("refused", [UP.format(f) for f in ("note.png", "wide.png", "cut.jpg")] + ["curl -F file=@samples/pen.jpg localhost:8000/products/1/photos" + AUTH.replace("$BOSS", "$CUSTOMER")])
-lab.write("new_product.json", '{"name": "딸기 볼펜", "price": 6000}')
+lab.write("new_product.json", '{"name": "형광펜", "price": 6000}')
 made = lab.steps("product", ["curl -X POST localhost:8000/products" + AUTH + ' -H "Content-Type: application/json" -d @new_product.json'])
 mid = re.search(r'"id":(\d+)', made[0]["out"])[1]
 lab.sh(f"curl -s -F file=@samples/pen.jpg localhost:8000/products/{mid}/photos" + AUTH)

@@ -137,10 +137,10 @@ d.save("tree", o, "다음 강의에서 shop-api를 이어서 쓰기 때문에, s
 
 # ================================================================ part 3
 o = d.page("photoapi", P3, "사진 코드를 새 앱으로 옮기기")
-c1 = C(96, 196, 1080, part_of(PHOTO, "@app.post(", "@app.get(").rstrip(), "photo-api › main.py", 25, lh=1.5, lang="py")
+c1 = C(96, 196, 1100, part_of(PHOTO, "@app.post(", "@app.get(").rstrip(), "photo-api › main.py", 55 / 3, lh=1.5, lang="py")
 o.append(c1.html())
 o += [c1.box(1, 3, "Depends(get_admin)", OR), c1.box(1, 3, "Depends(check_product)", OR)]
-c2 = C(96, c1.top + c1.h + 24, 1080, "\n".join(CODE["photo-api/photos.sql"].split("\n")[:6]), "photo-api › photos.sql", 25, lh=1.5, lang="sql")
+c2 = C(96, c1.top + c1.h + 24, 1100, "\n".join(CODE["photo-api/photos.sql"].split("\n")[:6]), "photo-api › photos.sql", 25, lh=1.5, lang="sql")
 o.append(c2.html()); o.append(c2.box(2, 2, "product_id integer NOT NULL", RED))
 o.append(note_box(1230, 220, 594, "함수 안쪽은 " + b("21강 코드와 같아요", SRV) + ". 사진을 줄이고, 이름을 정하고, 저장해요.", SRV, 1, 33))
 o.append(note_box(1230, 400, 594, "확인하는 방법이 달라졌어요. 관리자인지, 있는 상품인지 " + b("shop-api에 요청해요", OR) + ".", OR, 1, 33))
@@ -148,7 +148,7 @@ o.append(note_box(1230, c2.top + 10, 594, m("REFERENCES products", RED) + "가 �
 d.save("photoapi", o, "photo-api의 main.py예요. 사진을 확인하고 줄이는 make_small은 21강과 같아서 화면에서 뺐어요. 22강의 작업 큐까지 옮기면 코드가 길어져서, 요청 안에서 바로 줄이는 21강 방식을 써요. 21강과 다른 점은 두 가지예요. 권한과 상품을 확인할 때 테이블을 읽지 않고 shop-api에 요청하고, 테이블을 만드는 SQL에서는 products를 참조하던 외래 키를 뺐어요. 21강에서는 없는 상품의 사진을 데이터베이스가 거절했고, 상품을 삭제하면 사진도 함께 삭제했어요. 이제 두 가지 모두 코드로 처리해야 해요. status 열은 22강의 데이터를 그대로 옮기려고 남겼고, 새로 올린 사진은 항상 완료로 저장해요.", part=("p3", "사진 서버 분리하기"))
 
 o = d.page("move", P3, "사진 테이블을 새 데이터베이스로 옮기기")
-t1 = T(96, 196, 1728, [*cmd_row("move", 0), *cmd_row("move", 1)] + [("dim", l) for l in out("move", 1).split("\n")] + [*cmd_row("move", 2), ("dim", "… (일부만 보여 줘요)"), *cmd_row("move", 3)] + [("ok", l) for l in out("move", 3).split("\n")], 23, "~/shop-msa에서", lh=1.75)
+t1 = T(96, 196, 1728, [*cmd_row("move", 0), *cmd_row("move", 1)] + [("dim", l) for l in out("move", 1).split("\n")] + [*cmd_row("move", 2), ("dim", "… (일부만 보여 줘요)"), *cmd_row("move", 3)] + [("ok", l) for l in out("move", 3).split("\n")], 20, "~/shop-msa에서", lh=1.8)
 o.append(t1.html())
 o.append(t1.box(1, 4, "pg_dump", DB)); o.append(t1.box(2, 9, "60 |  60", SRV))
 yy = t1.top + t1.h + 50
@@ -160,7 +160,7 @@ d.save("move", o, "같은 PostgreSQL 컨테이너 안에 데이터베이스를 �
 o = d.page("menu", P3, "없는 상품의 사진도 저장돼요")
 t1 = T(96, 190, 1728, [*cmd_row("nocheck", 0), ("err", out("nocheck"))], 25, "상품 확인을 뺀 코드로", lh=1.6)
 o.append(t1.html()); o.append(t1.box(1, 1, '"productId":999', RED))
-c1 = C(96, t1.top + t1.h + 20, 1080, part_of(PHOTO, "def ask_shop", "def get_admin").rstrip() + "\n\n" + part_of(PHOTO, "def check_product", "def make_small").rstrip(), "photo-api › main.py", 25, lh=1.33, lang="py", attrs=fade(2))
+c1 = C(96, t1.top + t1.h + 20, 1080, part_of(PHOTO, "def ask_shop", "def get_admin").rstrip() + "\n\n" + part_of(PHOTO, "def check_product", "def make_small").rstrip(), "photo-api › main.py", 20, lh=1.4, lang="py", attrs=fade(2))
 o.append(c1.html())
 o += [c1.box(2, 10, 'f"/products/{product_id}"', OR), c1.box(3, 7, "503", RED)]
 o.append(note_box(1230, c1.top + 2, 594, "999번 상품은 없는데, 외래 키가 없어서 " + b("그대로 저장돼요", RED) + ".", RED, 1, 33))
@@ -171,7 +171,7 @@ o.append(t2.html())
 d.save("menu", o, "사진 서버에는 상품 테이블이 없어서 999번 상품의 사진도 그대로 저장해요. 21강에서는 외래 키가 있어서 데이터베이스가 거절했어요. 이제는 shop-api에 GET /products/999를 보내고, 404가 오면 사진 서버도 404로 응답해요. 테이블을 한 번 조회하던 일이 다른 서버에 보내는 요청으로 바뀌면서, 상대 서버가 응답하지 못하는 경우도 처리해야 해요. shop-api가 꺼져 있으면 상품이 있는지 알 수 없으니, 지금은 처리할 수 없다는 뜻의 503으로 응답해요. shop-api가 500을 보냈을 때도 상품이 없다는 뜻은 아니라서 503으로 응답해요. 확인하고 저장하는 사이에 상품이 삭제되면 이 확인만으로는 막지 못해요. 이때 남는 사진은 4파트에서 찾아요.")
 
 o = d.page("who", P3, "관리자인지도 shop-api에 확인해요")
-c1 = C(96, 200, 1728, part_of(PHOTO, "def get_admin", "def check_product").rstrip(), "photo-api › main.py", 28, lh=1.6, lang="py")
+c1 = C(96, 200, 1728, part_of(PHOTO, "def get_admin", "def check_product").rstrip(), "photo-api › main.py", 85 / 3, lh=1.6, lang="py")
 o.append(c1.html())
 o += [c1.box(1, 1, '"/users/me"', OR), c1.box(1, 1, '{"Authorization": authorization}', CLI)]
 yy = c1.top + c1.h + 46
@@ -202,7 +202,7 @@ o.append(caption(t1.top + t1.h + 30, "화면에는 상품과 사진 번호가 �
 d.save("join", o, f"상품 목록 화면에 쓸 GET /board예요. 상품 30개와 각 상품의 사진 번호를 보내요. 테이블이 한 데이터베이스에 있을 때는 SQL 한 번으로 조회했고 {MS['join']}밀리초가 걸렸어요. ARRAY는 괄호 안의 SQL이 찾은 값을 목록 하나로 묶어요. photos 테이블을 다른 데이터베이스로 옮기면 이 SQL은 쓸 수 없어요. measure.py는 같은 주소를 50번 요청하고, 걸린 시간을 순서대로 놓았을 때 가운데 값을 출력해요.", part=("p4", "나빠진 점 측정하기"))
 
 o = d.page("each", P4, f"상품마다 요청하면 {MS['each'] / MS['join']:.0f}배 느려요")
-c1 = C(96, 196, 1100, part_of(CODE["v/each"], "def ask_photos", "~~").replace("\n\n\n", "\n\n").rstrip(), "분리 후 · 처음 작성한 board.py", 25, lh=1.5, lang="py")
+c1 = C(96, 196, 1100, part_of(CODE["v/each"], "def ask_photos", "~~").replace("\n\n\n", "\n\n").rstrip(), "분리 후 · 처음 작성한 board.py", 55 / 3, lh=1.55, lang="py")
 o.append(c1.html())
 ln = [k for k, l in enumerate(part_of(CODE["v/each"], "def ask_photos", "~~").replace("\n\n\n", "\n\n").rstrip().split("\n")) if "for product in products" in l][0]
 o.append(c1.box(1, ln, "for product in products", RED)); o.append(c1.box(1, ln + 1, 'ask_photos([product["id"]])', RED))
@@ -218,7 +218,7 @@ o = d.page("once", P4, "상품 번호를 모아 한 번에 요청하기")
 ONCE_ = part_of(CODE["v/once"], "    found = defaultdict", None).rstrip()
 c1 = C(96, 196, 1728, ONCE_, "board.py", 25, lh=1.45, lang="py")
 o.append(c1.html()); o.append(c1.box(1, 1, '[product["id"] for product in products]', SRV))
-c2 = C(96, c1.top + c1.h + 24, 1728, part_of(PHOTO, '@app.get("/photos")', '@app.get("/photos/{').rstrip(), "photo-api › main.py", 24, lh=1.4, lang="py", attrs=fade(2))
+c2 = C(96, c1.top + c1.h + 24, 1728, part_of(PHOTO, '@app.get("/photos")', '@app.get("/photos/{').rstrip(), "photo-api › main.py", 25, lh=1.35, lang="py", attrs=fade(2))
 o.append(c2.html()); o.append(c2.box(2, 4, "ANY(%s)", DB))
 yy = c2.top + c2.h + 34
 mx = MS["each"]
@@ -242,7 +242,7 @@ d.save("off", o, "사진 서버를 종료하고 상품 화면을 열었더니 50
 
 o = d.page("safe", P4, "사진을 못 받아도 상품은 보여 주기")
 BOARD_ = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "131-fastapi-first", "tools", "shop-api-steps", "s218", "apps", "shop-api", "board.py"), encoding="utf-8").read()
-c1 = C(96, 196, 1080, [l for l in BOARD_.split("\n") if l.startswith("photo_api")][0] + "\n\n" + part_of(BOARD_, "def ask_photos", "@router").rstrip(), "board.py", 25, lh=1.42, lang="py")
+c1 = C(96, 196, 1090, [l for l in BOARD_.split("\n") if l.startswith("photo_api")][0] + "\n\n" + part_of(BOARD_, "def ask_photos", "@router").rstrip(), "board.py", 70 / 3, lh=1.42, lang="py")
 o.append(c1.html())
 o += [c1.box(1, 0, "timeout=0.5", OR), c1.box(2, 6, "except httpx2.HTTPError", SRV), c1.box(2, 8, "return []", SRV)]
 o.append(note_box(1230, 206, 594, b("0.5초", OR) + "까지만 기다려요. 정하지 않으면 5초를 기다려요.", OR, 1, 33))

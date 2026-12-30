@@ -235,7 +235,7 @@ for i, (prob, tool, kw, part, c_, bg_) in enumerate(PB):
              + f'<div style="width:880px;height:110px;box-sizing:border-box;background:{bg_};border:3px solid {c_};border-radius:20px;display:flex;flex-direction:row;align-items:center;gap:26px;padding:0 30px">'
              + p(f"width:270px;flex:none;font-size:36px;font-weight:900;color:{c_}", e(tool)) + p(f"flex:1;font-family:{MONO};font-size:26px;font-weight:700;color:{INK};white-space:nowrap", e(kw)) + '</div>'
              + p(f"font-size:28px;font-weight:700;color:{GRAY};white-space:nowrap", e(part)) + '</div>')
-FY = 680
+FY = 716
 o.append(label(96, FY - 56, "FastAPI 서버가 주문 하나를 받는 순서", INK, 4, size=30))
 FL = [("요청", '{"product": "볼펜",\n "qty": 2}', FILE_C), ("함수", "def add_order(\n  order: Order)", HINT), ("잘못된 값", "오류 응답\n(예외)", TRY), ("저장", "orders.json", FILE_C)]
 for i, (a_, b_, c_) in enumerate(FL):
@@ -670,7 +670,7 @@ for k, (sc, code, why_, fx) in enumerate(ERRS):
     last = runs(sc)[0]["out"][-1]
     o.append(f'<div{at(k + 1)} style="position:absolute;left:96px;top:{y}px;width:1728px;height:216px;display:flex;flex-direction:row;gap:30px">'
              + f'<div style="width:760px;flex:none;box-sizing:border-box;background:{CARD};border:2px solid {LINE};border-radius:16px;padding:16px 22px;display:flex;flex-direction:column;justify-content:center">'
-             + "".join(p(f"font-family:{MONO};font-size:23px;line-height:1.45;white-space:pre;color:{INK}", e(l) if l else "&#160;") for l in L(code)) + '</div>'
+             + "".join(p(f"font-family:{MONO};font-size:22px;line-height:1.45;white-space:pre;color:{INK}", e(l) if l else "&#160;") for l in L(code)) + '</div>'
              + '<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px">'
              + p(f"font-family:{MONO};font-size:27px;font-weight:700;color:{RED};white-space:pre", e(last))
              + p(f"font-size:27px;color:{SUB}", e(why_))

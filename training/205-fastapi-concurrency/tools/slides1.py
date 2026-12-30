@@ -202,7 +202,7 @@ o.append(t1.box(2, 5, f"{f5[1]:.1f}초", RED))
 o.append(p(f"position:absolute;left:960px;top:200px;font-size:30px;font-weight:700;color:{INK}", "요청 50개를 동시에 보냈을 때"))
 o.append(f'<div{STAGGER(1, 18)} style="position:absolute;left:960px;top:256px;width:864px;display:flex;flex-direction:row;flex-wrap:wrap;gap:14px">'
          + "".join(f'<div style="width:73px;height:60px;border-radius:12px;box-sizing:border-box;background:{SRV if k < 40 else "#FFFFFF"};border:4px solid {SRV if k < 40 else RED};display:flex;align-items:center;justify-content:center">' + p(f"font-size:24px;font-weight:700;color:{'#FFFFFF' if k < 40 else RED}", str(k + 1)) + '</div>' for k in range(50)) + '</div>')
-o.append(p(f"position:absolute;left:960px;top:634px;width:864px;font-size:29px;line-height:1.5;color:{INK}", b("40개", SRV) + "는 스레드를 바로 받아 1초, " + b("10개", RED) + "는 빈 스레드가 생길 때까지 기다려 2초", fade(2)))
+o.append(p(f"position:absolute;left:960px;top:634px;width:864px;font-size:29px;line-height:1.5;color:{INK}", b("40개", SRV) + "는 스레드를 바로 받아 1초, " + b("10개", RED) + "는 빈 스레드를 기다려 2초", fade(2)))
 o.append(note_box(96, t1.top + t1.h + 50, 800, b("한 요청이 3초씩 걸린다면") + "<br>41번째 요청부터는 3초를 더 기다려요. 스레드를 모두 쓰고 있으면 상품 목록도 함께 느려져요.", OR, 3, 29))
 o.append(caption(790, "응답을 기다리는 요청이 많으면 스레드를 늘리기보다 이벤트 루프에서 await로 기다려요", 4, size=33))
 o.append(why("스레드가 응답을 기다리느라 묶여 있지 않게 하려고 async와 await를 써요.", 5))
@@ -377,7 +377,7 @@ W("slow", o, "새벽배송만 10초가 걸리게 실행했더니, 배송비 요�
 
 o = [sec("limit")] + head(P4, "제한 시간은 2초, 화면에는 응답한 곳의 배송비만")
 a_, z_ = rng(DLV, "async def get_client")
-ed = PYED(96, 180, 1130, DLV, a_, z_, 25)
+ed = PYED(96, 180, 1130, DLV, a_, z_, 20, lh=1.55)
 o.append(ed.html())
 i1, i2, i3, i4 = ed.find("timeout=2"), ed.find("try:"), ed.find("if answer is not None"), ed.find("Depends(get_client)")
 o.append(ed.boxw(1, i1, "timeout=2", OR))
