@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronRight, Menu, Search, X } from "lucide-react";
-import { FOOTER_LINKS, MENU, menuOf } from "@/lib/site";
+import { MORE_LINKS, MENU, menuOf } from "@/lib/site";
 import ThemeToggle from "./ThemeToggle";
 
 /** 좁은 화면(960px 이하)의 메뉴. 햄버거 버튼으로 열고, 다른 화면으로 가거나 Esc를 누르면 닫혀요. */
@@ -39,7 +39,7 @@ export default function MobileMenu() {
             ))}
           </ul>
           <ul className="mm-sub">
-            {FOOTER_LINKS.map(([title, href]) => (
+            {MORE_LINKS.map(([title, href]) => (
               <li key={href}>
                 <Link href={href} onClick={close}>{title}</Link>
               </li>

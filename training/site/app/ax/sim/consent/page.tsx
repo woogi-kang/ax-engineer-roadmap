@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import SimConsent from "@/components/sim/SimConsent";
-import { PageHead } from "@/components/ui";
+import SimHead from "@/components/sim/SimHead";
 import { pageMeta } from "@/lib/seo";
 import "../../study.css";
 
@@ -15,8 +15,7 @@ export const metadata: Metadata = pageMeta({
 export default function ConsentSim() {
   return (
     <div className="ax-study">
-      <PageHead crumb={[["AX 엔지니어링", "/ax/"], ["도입 시뮬레이션"]]} title="93%가 동의한 카메라"
-        lede="가상의 A조선에서 안전혁신팀의 AI 담당자가 되어 보세요. 동의서를 읽고 고친 다음, 그 문서로 영상 요청 20건에 답해요." />
+      <SimHead slug="consent" />
       <SimConsent />
     </div>
   );

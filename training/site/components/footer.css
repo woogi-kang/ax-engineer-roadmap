@@ -1,0 +1,44 @@
+/* 바닥글(components/Footer.tsx) */
+.ft { padding: var(--sp-10) max(20px, (100% - var(--w-page)) / 2) 28px; background: var(--surface-subtle); }
+.ft-in { display: flex; justify-content: space-between; gap: var(--sp-8); }
+.ft-about { flex: 1; min-width: 0; }
+.ft-in > nav { flex: none; width: 176px; }
+.ft-about p { max-width: 19em; margin-top: 14px; font-size: var(--fs-ui); line-height: var(--lh-body); color: var(--sub); }
+.ft .brand { width: fit-content; }
+.ft nav > b { display: block; margin-bottom: 6px; font-size: var(--fs-sm); font-weight: var(--fw-semibold); line-height: 22px; color: var(--mute); }
+.ft :is(ol, ul) { list-style: none; margin: 0; padding: 0; }
+.ft li { display: flex; }
+.ft li a { display: flex; white-space: nowrap; align-items: center; gap: 10px; min-height: 34px; font-size: var(--fs-ui); font-weight: var(--fw-medium); color: var(--ink); }
+.ft li a:hover, .ft-end a:hover, .ft .th-tg:hover { color: var(--ac); }
+.ft-ic svg { width: 17px; height: 17px; flex: none; color: var(--mute); }
+
+/* 배우는 순서: 첫 화면의 노선처럼 역을 선으로 이어요 */
+.ft-path li { position: relative; padding-left: 26px; }
+.ft-path li::before { content: ""; position: absolute; z-index: 1; left: 0; top: 50%; width: 13px; height: 13px; margin-top: -6.5px; box-sizing: border-box; border: 2.5px solid var(--pri); border-radius: 50%; background: var(--bg); }
+.ft-path li + li::after { content: ""; position: absolute; left: 5px; bottom: 50%; width: 3px; height: 100%; background: var(--pri); }
+.ft-path .on::before { background: var(--pri); }
+.ft-path .on a { font-weight: var(--fw-bold); color: var(--ac); }
+
+.ft-end { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-6); margin-top: var(--sp-8); padding-top: var(--sp-4); border-top: 1px solid var(--line2); }
+.ft-end p { flex: 1; min-width: 0; font-size: var(--fs-sm); line-height: 32px; color: var(--mute); }
+.ft-end p > * { display: inline-block; margin-right: var(--sp-5); }
+.ft-end a { text-decoration: underline; text-decoration-color: var(--line2); text-underline-offset: 4px; }
+.ft .th-tg { display: inline-flex; align-items: center; gap: var(--sp-2); height: 32px; font-size: var(--fs-ui); font-weight: var(--fw-medium); color: var(--sub); }
+
+@media (max-width: 960px) {
+  .ft-in { flex-wrap: wrap; }
+  .ft-about { flex: 0 0 100%; }
+  .ft-about p { max-width: none; margin-top: 10px; }
+  .ft-in > nav { width: 28%; }
+}
+/* 휴대폰에서는 화면 밝기를 전체 메뉴에서 바꿔요 */
+@media (max-width: 720px) {
+  .ft { padding: 32px 20px 28px; }
+  .ft-in { display: block; }
+  .ft-in > nav { display: inline-block; width: 50%; margin-top: 28px; vertical-align: top; }
+  .ft-in > nav:last-child { width: 100%; }
+  .ft li a { min-height: 44px; }
+  .ft-ic li { display: inline-flex; width: 50%; vertical-align: top; }
+  .ft .th-tg { display: none; }
+  .ft-end { margin-top: 20px; }
+}

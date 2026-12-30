@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import SimBudgetYear from "@/components/sim/SimBudgetYear";
-import { PageHead } from "@/components/ui";
+import SimHead from "@/components/sim/SimHead";
 import { pageMeta } from "@/lib/seo";
 import "../../study.css";
 
@@ -15,8 +15,7 @@ export const metadata: Metadata = pageMeta({
 export default function BudgetYearSim() {
   return (
     <div className="ax-study">
-      <PageHead crumb={[["AX 엔지니어링", "/ax/"], ["도입 시뮬레이션"]]} title="10월에 예산이 떨어졌어요"
-        lede="가상의 C교육청에서 교육정보과 주무관이 되어 보세요. 쓴 만큼 돈을 내는 AI의 내년 예산과 사용 규칙을 정하고, 12달을 돌려 돈이 언제 떨어지는지 확인해요." />
+      <SimHead slug="budget-year" />
       <SimBudgetYear />
     </div>
   );

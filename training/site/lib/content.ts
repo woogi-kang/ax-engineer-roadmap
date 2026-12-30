@@ -278,13 +278,6 @@ export function news(): NewsItem[] {
   return items.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.kind === "update" && b.kind === "update" ? 0 : a.kind === b.kind ? b.href.localeCompare(a.href, "en", { numeric: true }) : a.kind === "update" ? -1 : 1));
 }
 
-/** 빌드한 날 기준 7일 안에 처음 올라온 챕터에 "새 챕터" 표시를 달아요. */
-export function isNew(c: Chapter, today = new Date()) {
-  if (!c.added) return false;
-  const days = (today.getTime() - new Date(c.added + "T00:00:00+09:00").getTime()) / 86400000;
-  return days >= 0 && days < 7;
-}
-
 export function deckUrl(dir: string, slides: string, extra = false) {
   return `/decks/${extra ? "extras/" : ""}${dir}/${slides}`;
 }

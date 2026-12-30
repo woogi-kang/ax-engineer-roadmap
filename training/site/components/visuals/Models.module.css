@@ -8,7 +8,7 @@
 .hint, .explain p {
   margin: 0;
   color: var(--sub);
-  font-size: 15px;
+  font-size: var(--fs-ui);
 }
 
 .matrix {
@@ -16,7 +16,7 @@
   table-layout: fixed;
   border-spacing: 0;
   margin: 14px 0 18px;
-  font-size: 15px;
+  font-size: var(--fs-ui);
 }
 
 .matrix th, .matrix td {
@@ -60,10 +60,10 @@
 .matrix .active th { box-shadow: inset 3px 0 var(--ac); }
 .matrix .error { color: var(--err); font-weight: 700; }
 .matrix tfoot { font-weight: 700; }
-.explain p:first-child { font-size: 17px; color: var(--ink); margin-bottom: 6px; }
+.explain p:first-child { font-size: var(--fs-read); color: var(--ink); margin-bottom: 6px; }
 .explain strong { color: var(--ac); }
 
 @container (max-width: 22rem) {
-  .matrix, .hint, .explain p { font-size: 14px; }
-  .explain p:first-child { font-size: 16px; }
+  .matrix, .hint, .explain p { font-size: var(--fs-sm); }
+  .explain p:first-child { font-size: var(--fs-body); }
 }

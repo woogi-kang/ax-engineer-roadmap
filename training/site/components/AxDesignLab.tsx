@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, Cloud, FileText, MessageSquare, RotateCcw, Search, Server, UserRound } from "lucide-react";
+import { Check, Cloud, FileSearch, Server, X } from "lucide-react";
+import Fold from "./ax/Fold";
+import { Field, Switch, labStyles } from "./ax/controls";
 import styles from "./AxDesignLab.module.css";
 
-const initial = { draft: true, budget: 50, daily: 500, seconds: 3, personal: false, api: true, gpu: true };
-type Input = typeof initial;
+type Input = { draft: boolean; budget: number; daily: number; seconds: number; personal: boolean; api: boolean; gpu: boolean };
 
 const presets: { label: string; values: Input }[] = [
   {
@@ -18,22 +19,24 @@ const presets: { label: string; values: Input }[] = [
     values: { draft: true, budget: 10, daily: 100, seconds: 3, personal: false, api: true, gpu: false },
   },
   {
-    label: "고트래픽 자동화",
+    label: "요청이 많은 자동화",
     values: { draft: true, budget: 200, daily: 3000, seconds: 3, personal: false, api: true, gpu: true },
   },
   {
-    label: "개인정보 포함 초안",
+    label: "개인정보가 있는 초안",
     values: { draft: true, budget: 50, daily: 500, seconds: 3, personal: true, api: true, gpu: false },
   },
 ];
 
+/** 처음에는 첫 상황을 펼쳐 둬요 */
+const initial = presets[0].values;
 const sameInput = (a: Input, b: Input) =>
   a.draft === b.draft && a.budget === b.budget && a.daily === b.daily &&
   a.seconds === b.seconds && a.personal === b.personal && a.api === b.api && a.gpu === b.gpu;
 const switches = [
-  ["personal", "개인정보 포함", "질문에 이름이나 전화번호가 들어가요"],
-  ["api", "외부 API 허용", "다른 회사의 AI에 질문을 보내요"],
-  ["gpu", "사내 GPU 보유", "회사 컴퓨터로 AI를 돌려요"],
+  ["personal", "개인정보가 들어가요"],
+  ["api", "외부 API를 써도 돼요"],
+  ["gpu", "사내 GPU가 있어요"],
 ] as const;
 
 const limits = [
@@ -51,9 +54,8 @@ type Route = {
 };
 
 const format = (n: number) => n.toLocaleString("ko-KR");
-const estimate = (r: Route) => `월 ${format(r.cost)}원 · ${r.seconds}초`;
 
-function simulate(input: typeof initial) {
+function simulate(input: Input) {
   const base = 50_000;
   const search: Route = { id: "search", label: "문서 검색", cost: base, seconds: 0.2, reasons: [] };
   const routes = [search];
@@ -62,15 +64,15 @@ function simulate(input: typeof initial) {
       id: "api", label: "외부 API", cost: base + input.daily * 30 * 10, seconds: 2.5, reasons: [],
     };
     const gpu: Route = { id: "gpu", label: "사내 모델", cost: base + 300_000, seconds: 1.5, reasons: [] };
-    if (!input.api) api.reasons.push("외부 API 사용 금지");
-    if (input.personal) api.reasons.push("실습 정책상 개인정보 반출 금지");
-    if (!input.gpu) gpu.reasons.push("실습용 GPU 없음");
-    if (input.daily > 2000) gpu.reasons.push("하루 2,000건 초과");
+    if (input.personal) api.reasons.push("개인정보를 밖으로 보낼 수 없어요");
+    if (!input.api) api.reasons.push("외부 API를 쓰지 않기로 했어요");
+    if (!input.gpu) gpu.reasons.push("돌릴 사내 GPU가 없어요");
+    if (input.daily > 2000) gpu.reasons.push("하루 2,000건까지만 처리할 수 있어요");
     routes.push(api, gpu);
   }
   for (const route of routes) {
-    if (route.cost > input.budget * 10_000) route.reasons.push("예산 초과");
-    if (route.seconds > input.seconds) route.reasons.push("시간 초과");
+    if (route.cost > input.budget * 10_000) route.reasons.push(`월 ${format(route.cost / 10_000)}만 원이라 예산을 넘어요`);
+    if (route.seconds > input.seconds) route.reasons.push(`${route.seconds}초가 걸려서 너무 늦어요`);
   }
 
   const drafts = routes.filter((r) => r.id !== "search" && !r.reasons.length);
@@ -98,125 +100,98 @@ function simulate(input: typeof initial) {
   return { routes, selected, reason };
 }
 
-/** 값 막대와 한도 선. 선을 넘으면 붉은색이에요. */
-function Gauge({ label, text, value, limit, max }: { label: string; text: string; value: number; limit: number; max: number }) {
-  return (
-    <span className={styles.gauge} data-over={value > limit}>
-      <span>{label}</span>
-      <i aria-hidden="true"><i style={{ width: `${(value / max) * 100}%` }} /><u style={{ left: `${(limit / max) * 100}%` }} /></i>
-      <b>{text}</b>
-    </span>
-  );
-}
+const ICON = { search: FileSearch, api: Cloud, gpu: Server };
+const HEAD = { gpu: "이 조건이면 사내 모델이 맞아요", api: "이 조건이면 외부 API가 맞아요", search: "이 조건이면 문서 검색만 해요" };
 
-export default function AxDesignLab() {
+export default function AxDesignLab({ children }: { children?: React.ReactNode }) {
   const [input, setInput] = useState(initial);
   const { routes, selected, reason } = simulate(input);
-  const steps = [{ icon: MessageSquare, text: "사내 질문" }];
+  const steps = ["직원이 질문해요"];
   if (selected) {
-    steps.push({ icon: Search, text: "권한 내 검색" });
-    if (selected.id === "search") steps.push({ icon: FileText, text: "원문 확인" });
-    else {
-      steps.push({ icon: selected.id === "api" ? Cloud : Server, text: selected.label });
-      steps.push({ icon: FileText, text: "초안과 출처" });
-    }
+    steps.push("볼 수 있는 문서에서만 찾아요");
+    if (selected.id === "search") steps.push("찾은 원문을 보여 줘요");
+    else steps.push(selected.id === "api" ? "외부 API가 답을 써요" : "사내 모델이 답을 써요", "초안과 출처를 함께 보여 줘요");
   }
-  if (!selected || (input.draft && selected.id === "search")) steps.push({ icon: UserRound, text: "담당자 처리" });
+  if (!selected || (input.draft && selected.id === "search")) steps.push("담당자가 직접 답해요");
 
-  const maxCost = Math.max(input.budget * 10_000, ...routes.map((r) => r.cost)) * 1.05;
-  const maxSec = Math.max(input.seconds, ...routes.map((r) => r.seconds)) * 1.05;
+  // 고른 방법, 다른 방법, 원문 검색, 못 쓰는 방법 순서예요
+  const rank = (r: Route) => (r === selected ? 0 : r.reasons.length ? 3 : r.id === "search" ? 2 : 1);
+  const cards = [...routes].sort((a, b) => rank(a) - rank(b));
 
   return (
-    <div className={styles.lab}>
-      <div className={styles.heading}>
-        <h2>운영 조건</h2>
-        <button className={styles.reset} type="button" onClick={() => setInput(initial)}>
-          <RotateCcw size={15} aria-hidden="true" /> 초기화
-        </button>
-      </div>
-      <div className="ax-presets" role="group" aria-label="상황 예시">
+    <div className={styles.wrap}>
+      <div className="fchips ax-chips" role="group" aria-label="상황 예시">
         {presets.map((preset) => (
-          <button
-            key={preset.label}
-            type="button"
-            aria-pressed={sameInput(input, preset.values)}
-            onClick={() => setInput(preset.values)}
-          >
+          <button key={preset.label} type="button" aria-pressed={sameInput(input, preset.values)} onClick={() => setInput(preset.values)}>
             {preset.label}
           </button>
         ))}
       </div>
-      <div className={styles.fields}>
-        <label>
-          필요한 결과
-          <select value={input.draft ? "draft" : "search"}
-            onChange={(e) => setInput({ ...input, draft: e.target.value === "draft" })}>
-            <option value="draft">답변 초안</option>
-            <option value="search">원문 검색</option>
-          </select>
-        </label>
-        {limits.map(({ name, label, unit, options }) => (
-          <label key={name}>
-            {label}
-            <select value={input[name]} onChange={(e) => setInput({ ...input, [name]: Number(e.target.value) })}>
-              {options.map((value) => <option key={value} value={value}>{value === 0 ? "0원" : format(value) + unit}</option>)}
-            </select>
-          </label>
-        ))}
-      </div>
-      <div className={styles.checks}>
-        {switches.map(([name, label, hint]) => (
-          <label key={name}>
-            <input type="checkbox" checked={input[name]} disabled={!input.draft}
-              onChange={(e) => setInput({ ...input, [name]: e.target.checked })} />
-            <span>{label}<small>{hint}</small></span>
-          </label>
-        ))}
-      </div>
-
-      <div className={styles.result}>
-        <div role="status" aria-atomic="true">
-          <div className={styles.heading}>
-            <h2>{selected ? selected.label : "자동화 보류"}</h2>
-            {selected && <span>{estimate(selected)}</span>}
-          </div>
-          <p>{reason}</p>
-        </div>
-        <ol className={styles.flow} aria-label="요청 처리 순서" key={steps.map((s) => s.text).join("-")}>
-          {steps.map(({ icon: Icon, text }, index) => (
-            <li key={text}>
-              {index > 0 && <ArrowRight size={16} className={styles.connector} aria-hidden="true" />}
-              <Icon size={21} aria-hidden="true" />
-              {text}
-            </li>
+      <div className={styles.cols}>
+        <div className={labStyles.form}>
+          {limits.map(({ name, label, unit, options }) => (
+            <Field key={name} label={label} value={input[name]} onChange={(v) => setInput({ ...input, [name]: v })}
+              options={(options as readonly number[]).map((v) => [v, v === 0 ? "0원" : format(v) + unit] as const)} />
           ))}
-        </ol>
-      </div>
-      {(input.draft || !selected) && <dl className={styles.routes}>
-        {routes.map((route) => (
-          <div key={route.id}>
-            <dt>{route.label}</dt>
-            <dd className={styles.gauges}>
-              <Gauge label="월 비용" text={`${format(route.cost / 10_000)}만 원`} value={route.cost} limit={input.budget * 10_000} max={maxCost} />
-              <Gauge label="응답" text={`${route.seconds}초`} value={route.seconds} limit={input.seconds} max={maxSec} />
-            </dd>
-            <dd className={route.reasons.length ? styles.blocked : undefined}>
-              {route.reasons.length ? `제외 · ${route.reasons.join(", ")}`
-                : route === selected ? "선택" : route.id === "search" ? "원문만 제공" : "대안"}
-            </dd>
+          <div className={labStyles.switches}>
+            {switches.map(([name, label]) => (
+              <Switch key={name} label={label} on={input[name]} disabled={!input.draft} onChange={(v) => setInput({ ...input, [name]: v })} />
+            ))}
           </div>
-        ))}
-      </dl>}
-      {(input.draft || !selected) && <p className={styles.key}>검은 선이 위에서 고른 월 예산과 최대 응답 시간이에요.</p>}
-      <details className={styles.assumptions}>
-        <summary>비용과 응답 시간은 실습용 가정이에요</summary>
-        <p>사내 검색은 월 5만 원이에요. 외부 API를 쓰면 한 달 30일 동안 요청당 10원을 더해요.
-          사내 모델은 보유한 GPU 한 대로 하루 2,000건까지 처리하고 월 30만 원을 더 쓴다고 가정해요.
-          이미 산 GPU라 구입비나 대여비는 뺐어요. <Link href="/ax/local/">로컬 LLM과 인프라</Link> 4절은 GPU 월 비용과 운영비를 모두 넣고
-          API 단가도 다르게 잡아서, 사내 모델이 더 싸지는 요청 수가 여기와 달라요.</p>
-        <p>응답 시간은 검색부터 결과 표시까지 걸리는 시간이에요. 초안을 만들 수 있는 방식 중 비용이 적은 쪽을 우선해요.
-          실제 적용 전에는 문서별 접근 권한과 반출 범위를 확인하고, 동시 요청이 몰릴 때도 응답 시간과 답변 품질을 측정하세요.</p>
-      </details>
+        </div>
+        <section className={styles.out} aria-live="polite">
+          <h2>{selected ? HEAD[selected.id] : "이 조건이면 담당자가 직접 처리해요"}</h2>
+          <ul>
+            {cards.map((r) => {
+              const Icon = ICON[r.id];
+              const no = r.reasons.length > 0;
+              const only = !no && r.id === "search" && input.draft;
+              return (
+                <li key={r.id} data-best={r === selected && !only} data-no={no || only}>
+                  <div className={styles.name}>
+                    <Icon aria-hidden="true" />
+                    <b>{r.label}</b>
+                    <span data-tone={no ? "warn" : only ? undefined : "ok"}>
+                      {no ? <X aria-hidden="true" /> : !only && <Check aria-hidden="true" />}
+                      {no ? "쓸 수 없어요" : only ? "원문만 찾아요" : "쓸 수 있어요"}
+                    </span>
+                  </div>
+                  {no ? <p>{r.reasons[0]}</p> : (
+                    <>
+                      <i className={styles.bar} aria-hidden="true"><i style={{ width: `${Math.min(100, (r.cost / (input.budget * 10_000)) * 100)}%` }} /></i>
+                      <div className={styles.cost}><span>월 {format(r.cost / 10_000)}만 원</span><span>{r.seconds}초</span></div>
+                    </>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+          {cards.some((r) => !r.reasons.length) && <p className={styles.key}>막대는 월 예산 {format(input.budget)}만 원 가운데 쓰는 만큼이에요.</p>}
+        </section>
+      </div>
+      {children}
+      <div>
+        <Fold title="왜 이 방법인가요?">
+          <p>{reason}</p>
+          {routes.some((r) => r.reasons.length > 0) && (
+            <ul>{routes.filter((r) => r.reasons.length).map((r) => <li key={r.id}>{r.label}: {r.reasons.join(", ")}</li>)}</ul>
+          )}
+          <p>질문은 이 순서로 처리돼요.</p>
+          <ol>{steps.map((s) => <li key={s}>{s}</li>)}</ol>
+          <div className={styles.kind}>
+            <Field label="필요한 결과" value={input.draft ? "draft" : "search"} options={[["draft", "답변 초안"], ["search", "원문 검색"]] as const}
+              onChange={(v) => setInput({ ...input, draft: v === "draft" })} />
+          </div>
+        </Fold>
+        <Fold title="비용과 응답 시간은 이렇게 정했어요">
+          <p>실습용으로 정한 값이에요. 사내 검색은 월 5만 원이에요. 외부 API를 쓰면 한 달 30일 동안 요청마다 10원을 더해요.
+            사내 모델은 가진 GPU 한 대로 하루 2,000건까지 처리하고 월 30만 원을 더 쓴다고 봐요.
+            이미 산 GPU라 구입비나 대여비는 뺐어요. <Link href="/ax/local/">로컬 LLM과 인프라</Link> 4절은 GPU 월 비용과 운영비를 모두 넣고
+            API 단가도 다르게 잡아서, 사내 모델이 더 싸지는 요청 수가 여기와 달라요.</p>
+          <p>응답 시간은 검색부터 결과가 나올 때까지예요. 초안을 만들 수 있는 방법 가운데 비용이 적은 쪽을 골라요.
+            실제로 쓰기 전에는 문서마다 누가 볼 수 있는지와 밖으로 내보내도 되는 범위를 확인하고, 요청이 몰릴 때의 응답 시간과 답변 품질을 재 보세요.</p>
+        </Fold>
+      </div>
     </div>
   );
 }

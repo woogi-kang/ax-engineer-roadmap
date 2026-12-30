@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import SimReportNumber from "@/components/sim/SimReportNumber";
-import { PageHead } from "@/components/ui";
+import SimHead from "@/components/sim/SimHead";
 import { pageMeta } from "@/lib/seo";
 import "../../study.css";
 
@@ -15,8 +15,7 @@ export const metadata: Metadata = pageMeta({
 export default function ReportNumberSim() {
   return (
     <div className="ax-study">
-      <PageHead crumb={[["AX 엔지니어링", "/ax/"], ["도입 시뮬레이션"]]} title="30분이 3분이 됐다는 보고서"
-        lede="가상의 B공단에서 AI 성과 보고를 맡은 디지털혁신부 담당자가 되어 보세요. 공급사가 준 숫자를 고르고, 각주를 열어 본 뒤 보고서에 실을 문장으로 고쳐요." />
+      <SimHead slug="report-number" />
       <SimReportNumber />
     </div>
   );

@@ -171,6 +171,8 @@ export type PubCase = {
   source: string;
   checked: string;
   urls: string[];
+  /** 출처마다 발행일과 마지막 확인일. 모르면 빈 글이에요. */
+  sources: { url: string; published: string; checked: string }[];
   related: string[];
   /** public-ax-cases.md의 그 사례 절 */
   md: string;
@@ -265,10 +267,6 @@ export const ORG_WIDE = new Set(["samsung-sds.svg", "sk-telecom.svg", "morgan-st
 /** 자기 바탕색이 있는 정사각 아이콘: 칸을 꽉 채워요 */
 export const ORG_FULL = new Set(["jabil.svg", "carvana.svg", "bundesagentur.png", "minglabs.png", "scatterlab.png", "uk-dbt.jpg"]);
 export const ORG_NAME: Record<string, string> = { "kr-gov.svg": "대한민국 정부 상징" };
-/** 도입 단계 배지 색: 운영은 초록, 제한 운영·시범은 파랑, 그 밖은 회색 */
-export const stageTone = (s: string) => (s === "operation" ? "ok" : s === "limited-operation" || s === "pilot" ? "ac" : "");
-/** 성과 검증 배지 색 */
-export const verifyTone = (v: string) => (v === "cross-checked" ? "ok" : "");
 export type FailCase = {
   id: string;
   region: string;
@@ -295,7 +293,7 @@ export function library() {
 function build() {
   /* 공개 사례 */
   type Ko = { ko: string };
-  type Claim = { checked_at: string | null; source_urls: string[] };
+  type Claim = { checked_at: string | null; published_at?: string | null; source_urls: string[] };
   type Pub = { id: string; region: string; organization: string; workflow: Ko; industry: string; source_type: string; deployment_stage: string; outcome_verification: string; source_urls: string[]; related_cases?: string[]; claims: Claim[] };
   const pj = readRmJson<{ verified_at: string; updated_at: string; cases: Pub[] }>("research/public-ax-cases.json");
   const pmd = readRm("research/public-ax-cases.md");
@@ -316,6 +314,8 @@ function build() {
   const SOURCE_CODE: Record<string, string> = { "organization-official": "ORG", "joint-official": "JOINT", "vendor-customer-case": "VENDOR", "mixed-official-independent": "MIXED", "government-report": "GOV" };
   const pub: PubCase[] = pj.cases.map((c) => {
     const checked = c.claims.map((x) => x.checked_at ?? "").filter(Boolean).sort().at(-1) ?? "";
+    const urls = uniq([...c.source_urls, ...c.claims.flatMap((x) => x.source_urls)]);
+    const last = (u: string, f: "published_at" | "checked_at") => c.claims.filter((x) => x.source_urls.includes(u)).map((x) => x[f] ?? "").sort().at(-1) ?? "";
     return {
       id: c.id,
       region: c.region,
@@ -326,7 +326,8 @@ function build() {
       verify: c.outcome_verification,
       source: c.source_type,
       checked,
-      urls: uniq([...c.source_urls, ...c.claims.flatMap((x) => x.source_urls)]),
+      urls,
+      sources: urls.map((url) => ({ url, published: last(url, "published_at"), checked: last(url, "checked_at") })),
       related: c.related_cases ?? [],
       md: pubSec(c.id),
       ...splitPub(pubSec(c.id)),

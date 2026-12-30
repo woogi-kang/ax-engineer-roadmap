@@ -40,13 +40,20 @@ export function useSteps(): Steps {
   return { step, reached, go, reset, title };
 }
 
-export function SimFrame({ names, steps, children }: { names: readonly string[]; steps: Steps; children: ReactNode }) {
+/** `short`는 좁은 화면에서 쓰는 짧은 단계 이름이에요. */
+export function SimFrame({ names, short, steps, children }: { names: readonly string[]; short?: readonly string[]; steps: Steps; children: ReactNode }) {
+  const list = useRef<HTMLOListElement>(null);
+  // 좁은 화면에서는 단계 줄이 옆으로 넘쳐서, 지금 단계가 보이게 옮겨요
+  useEffect(() => {
+    const now = list.current?.children[steps.step] as HTMLElement | undefined;
+    if (now) list.current!.scrollLeft = now.offsetLeft - list.current!.offsetLeft - 40;
+  }, [steps.step]);
   return (
     <div className={kit.sim}>
-      <ol className={kit.steps} style={{ gridTemplateColumns: `repeat(${names.length}, minmax(0, 1fr))` }} aria-label="시뮬레이션 단계">
+      <ol ref={list} className={kit.steps} aria-label="시뮬레이션 단계">
         {names.map((s, i) => (
           <li key={s}>
-            <button type="button" aria-current={i === steps.step ? "step" : undefined} disabled={i > steps.reached} onClick={() => steps.go(i)}><small>{i + 1}</small>{s}</button>
+            <button type="button" aria-current={i === steps.step ? "step" : undefined} disabled={i > steps.reached} onClick={() => steps.go(i)}>{short && short[i] !== s ? <><span className={kit.long}>{s}</span><span className={kit.short}>{short[i]}</span></> : s}</button>
           </li>
         ))}
       </ol>

@@ -48,8 +48,6 @@ export function sections(md: string): { title: string; body: string }[] {
     .slice(1)
     .map((p) => ({ title: p.split("\n")[0].slice(3).trim(), body: p.split("\n").slice(1).join("\n").trim() }));
 }
-export const titleOf = (md: string) => (/^# (.+)$/m.exec(md)?.[1] ?? "").trim();
-
 /* ---------- 타입 ---------- */
 export type TopicKind = "doc" | "area" | "step" | "project";
 export type Topic = {

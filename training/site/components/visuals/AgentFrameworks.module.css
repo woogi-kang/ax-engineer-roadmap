@@ -1,7 +1,7 @@
 .visual {
   min-width: 0;
   color: var(--ink);
-  font-size: 15px;
+  font-size: var(--fs-ui);
   line-height: 1.55;
   overflow-wrap: anywhere;
   container-type: inline-size;
@@ -13,14 +13,14 @@
   cursor: pointer;
   background: var(--card);
   color: var(--sub);
-  font-size: 14px;
+  font-size: var(--fs-sm);
   text-align: left;
   padding: 9px 12px;
-  border: 1px solid var(--line2);
+  border: 1px solid var(--line);
   border-radius: var(--r-m);
 }
-.buttons button:hover { border-color: var(--ac); }
-.buttons button[aria-pressed="true"] { border-color: var(--ac); background: var(--ac-s); color: var(--ink); }
+.buttons button:hover { border-color: var(--pri); }
+.buttons button[aria-pressed="true"] { border-color: var(--pri); background: var(--ac-s); color: var(--ink); }
 
 .table { margin-top: 18px; display: grid; gap: 6px; }
 .head, .row {
@@ -28,17 +28,17 @@
   grid-template-columns: 1fr 1.3fr 1.3fr;
   gap: 12px;
   padding: 8px 12px;
-  font-size: 14px;
+  font-size: var(--fs-sm);
 }
 .head { color: var(--sub); font-weight: 650; }
 .row {
-  border: 1px solid var(--line2);
+  border: 1px solid var(--line);
   border-radius: var(--r-m);
   background: var(--card);
   color: var(--sub);
 }
 .row strong { display: block; color: var(--ink); }
-.row em { font-style: normal; font-size: 12.5px; color: var(--ac); }
+.row em { font-style: normal; font-size: var(--fs-sm); color: var(--ac); }
 .row[data-own="true"] { border-color: var(--warn); }
 .row[data-own="true"] em { color: var(--warn); }
 
@@ -52,7 +52,7 @@
 .outcome strong { display: block; color: var(--ok); }
 .outcome p { margin: 6px 0 0; color: var(--sub); }
 
-.foot { display: block; margin-top: 12px; color: var(--sub); font-size: 13px; }
+.foot { display: block; margin-top: 12px; color: var(--sub); font-size: var(--fs-sm); }
 
 @media (prefers-reduced-motion: no-preference) {
   .buttons button { transition: background-color var(--t-ui), border-color var(--t-ui), color var(--t-ui); }
@@ -62,5 +62,5 @@
   .buttons { display: grid; }
   .head { display: none; }
   .row { grid-template-columns: 1fr; gap: 4px; }
-  .outcome { padding: 12px; font-size: 14px; }
+  .outcome { padding: 12px; font-size: var(--fs-sm); }
 }

@@ -16,6 +16,11 @@ import { changedOn, latest } from "@/lib/lastmod";
 
 type Params = { params: Promise<{ dir: string }> };
 export const dynamicParams = false;
+/** 이름이 같은 강의가 다른 과목에도 있으면 제목만 보고 가릴 수 있게 과목 이름을 붙여요 */
+const headOf = (c: ReturnType<typeof getChapter>) => {
+  const t = shortTitle(c.title);
+  return load().chapters.filter((x) => shortTitle(x.title) === t).length > 1 ? `${lessonSubject(c)} ${t}` : t;
+};
 const changed = (c: { dir: string; added: string | null }) => latest(c.added, changedOn(`training/${c.dir}/README.md`, `training/${c.dir}/quiz.json`));
 export function generateStaticParams() {
   return load().chapters.map((c) => ({ dir: c.dir }));
@@ -96,7 +101,7 @@ export default async function ChapterPage({ params }: Params) {
       />
       <LessonHead
         icon={<TechnologyMark tools={chapterLogos(c.no, c.track, c.dir)} />}
-        title={shortTitle(c.title)}
+        title={headOf(c)}
       />
       {c.dir === "101-next-metadata" && <MetadataPlaces />}
       <ChapterBody chapter={c} bar={<LessonBar {...bar} back />} pager={<LessonPager prev={prev} next={next} pic={pic} />} project={stage.project ? { dir: stage.project.dir, title: stage.project.title, logo: stage.logo } : undefined} />

@@ -20,7 +20,7 @@
 .ps-list li button { all: unset; box-sizing: border-box; display: flex; align-items: baseline; gap: var(--sp-3); width: 100%; min-height: 44px; padding: 10px var(--sp-3); border-radius: var(--r-b); font-size: var(--fs-ui); line-height: 24px; color: var(--sub); cursor: pointer; }
 .ps-list li button:hover { background: var(--hover); }
 .ps-list li button:focus-visible { outline: 2px solid var(--ac); outline-offset: -2px; }
-.ps-list li button > span:first-child { flex: none; width: 2ch; text-align: right; color: var(--mute); font-variant-numeric: tabular-nums; }
+.ps-list li button > span:first-child { flex: none; width: 22px; white-space: nowrap; text-align: right; color: var(--mute); font-variant-numeric: tabular-nums; }
 .ps-list li b { flex: 1; min-width: 0; font-weight: inherit; }
 .ps-list li small { flex: none; font-size: var(--fs-sm); color: var(--mute); }
 .ps-list li [aria-current="true"] { background: var(--ac-s); color: var(--ac); font-weight: var(--fw-semibold); }

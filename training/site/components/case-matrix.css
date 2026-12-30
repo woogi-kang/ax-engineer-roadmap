@@ -1,16 +1,34 @@
-/* 공개 사례 분포: 네모 하나가 사례 하나 */
-.cmx ul { display: flex; flex-wrap: wrap; gap: var(--sp-5) var(--sp-8); list-style: none; margin: 0; padding: 0; }
-.cmx h3 { margin-bottom: var(--sp-2); font-size: var(--fs-ui); font-weight: var(--fw-medium); color: var(--sub); }
-.cmx h3 span { color: var(--ink); font-weight: var(--fw-bold); }
-.cmx div { display: grid; grid-template-columns: repeat(6, 24px); gap: 4px; }
-.cmx a { position: relative; height: 24px; }
-.cmx a, .cmx i { background: color-mix(in srgb, var(--rt-2) 50%, var(--bg)); }
-.cmx [data-v="cross-checked"] { background: var(--rt-2); }
-.cmx [data-v="none"] { background: none; border: 2px solid var(--rt-2); }
-.cmx a:hover, .cmx a:focus-visible { background: var(--ink); }
-.cmx a:hover::after, .cmx a:focus-visible::after { content: attr(data-tip); position: absolute; z-index: 2; top: 28px; left: 0; padding: 3px 8px; background: var(--ink); color: var(--bg); font-size: var(--fs-sm); white-space: nowrap; }
-.cmx p { display: flex; flex-wrap: wrap; gap: 4px var(--sp-4); margin-top: var(--sp-4); font-size: var(--fs-sm); color: var(--mute); }
-.cmx p span { display: inline-flex; align-items: center; gap: 6px; }
-.cmx i { width: 14px; height: 14px; }
-
-.cmx a[data-dim] { opacity: .18; }
+/* 공개 사례 분포: 넓은 화면은 로고 표, 휴대폰은 단계마다 네모 */
+.cmx table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.cmx col { width: 11.13%; }
+.cmx thead td { padding: 0; }
+.cmx col.s-pilot { width: 14.55%; }
+.cmx col.s-limited-operation { width: 24.83%; }
+.cmx col.s-operation { width: 35.45%; }
+.cmx col.s-adjusted-operation { width: 14.04%; }
+.cmx th { text-align: left; font-size: var(--fs-ui); font-weight: var(--fw-semibold); line-height: 1.5; }
+.cmx thead th { padding: 0 0 10px 14px; color: var(--ink); }
+.cmx tbody tr { border-top: 1px solid var(--line); }
+.cmx tbody th { padding: 20px 0 0; vertical-align: top; color: var(--mute); }
+.cmx tbody td { padding: 14px 0 14px 14px; border-left: 1px solid var(--line); vertical-align: top; }
+.cmx tbody td > div { display: grid; grid-template-columns: repeat(auto-fill, 44px); gap: 8px; }
+.cmx td a { display: block; border-radius: var(--r-b); }
+.cmx td a:hover .lb-org { border-color: var(--ac); }
+.cmx-note { margin-top: var(--sp-3); font-size: var(--fs-ui); line-height: 1.5; color: var(--mute); }
+.cmx-m { display: none; }
+@media (max-width: 860px) {
+  .cmx table, .cmx-note { display: none; }
+  .cmx-m { display: block; }
+  .cmx-m ul { list-style: none; margin: 0; padding: 0; }
+  .cmx-m li + li { border-top: 1px solid var(--line); }
+  .cmx-m li > a { display: flex; gap: 14px; align-items: flex-start; padding: 10px 0; }
+  .cmx-m li > a > span:first-child { flex: none; width: 84px; }
+  .cmx-m li b { display: block; font-size: var(--fs-ui); font-weight: var(--fw-semibold); line-height: 1.35; white-space: nowrap; }
+  .cmx-m li small { display: block; font-size: var(--fs-sm); line-height: 1.5; color: var(--mute); }
+  .cmx-m li > a > span:last-child { flex: 1; min-width: 0; font-size: 0; }
+  .cmx-m i { display: inline-block; width: 16px; height: 16px; margin: 0 5px 9px 0; border: 1.5px solid var(--unit-3); border-radius: var(--r-xs); }
+  .cmx-m i.on { border-color: var(--pri); background: var(--pri); }
+  .cmx-m p { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: var(--sp-3); }
+  .cmx-m p span { display: flex; align-items: center; white-space: nowrap; font-size: var(--fs-tip); font-weight: var(--fw-medium); line-height: 1.5; color: var(--sub); }
+  .cmx-m p i { flex: none; width: 14px; height: 14px; margin: 0 6px 0 0; }
+}

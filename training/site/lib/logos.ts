@@ -122,15 +122,3 @@ export function chapterLogos(no: string, track: TrackName, dir?: string): LogoKe
 }
 export const chapterLogo = (no: string, track: TrackName, dir?: string) => chapterLogos(no, track, dir)[0];
 
-/** 여러 챕터의 대표 로고를 나오는 순서대로, 겹치지 않게 */
-export function logosOf(chapters: { no: string; track: TrackName; dir?: string }[]): LogoKey[] {
-  // 많이 나오는 로고부터(같으면 먼저 나온 순서). 단계 맨 앞 챕터가 그 단계 대표가 아닐 때도 있어서요(예: 파이썬 단계의 09 uv)
-  const out: LogoKey[] = [];
-  const n = new Map<LogoKey, number>();
-  for (const c of chapters)
-    for (const k of chapterLogos(c.no, c.track, c.dir)) {
-      if (!out.includes(k)) out.push(k);
-      n.set(k, (n.get(k) ?? 0) + 1);
-    }
-  return out.map((k, i) => [k, i] as const).sort((a, b) => n.get(b[0])! - n.get(a[0])! || a[1] - b[1]).map(([k]) => k);
-}

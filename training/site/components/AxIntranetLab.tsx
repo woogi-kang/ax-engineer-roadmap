@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import policies from "../public/ax/intranet/policies.json";
-import styles from "./AxIntranetLab.module.css";
+import { Field, labStyles as styles } from "./ax/controls";
 
 // 아래 질문은 모든 실습 참여자에게 공개하는 테스트 입력이에요.
 const questions = ["출장 식비 한도", "정산 예외 처리", "숙박비 한도", "택시비 마감일", "식대 얼마예요?"];
@@ -25,43 +25,25 @@ export default function AxIntranetLab() {
 
   return (
     <div className={styles.lab}>
-      <h3>같은 질문에 답이 달라질까요?</h3>
-      <p>출장 식비는 5월 31일과 6월 1일을, 정산 예외 처리는 직원과 재무팀을 비교해 보세요.</p>
-      <div className={styles.fields}>
-        <label>
-          질문
-          <select value={question} onChange={(event) => setQuestion(event.target.value)}>
-            {questions.map((q) => <option key={q}>{q}</option>)}
-          </select>
-        </label>
-        <label>
-          역할
-          <select value={role} onChange={(event) => setRole(event.target.value)}>
-            <option value="staff">직원</option>
-            <option value="finance">재무팀</option>
-          </select>
-        </label>
-        <label>
-          적용 기준일
-          <select value={day} onChange={(event) => setDay(event.target.value)}>
-            {days.map((date) => <option key={date}>{date}</option>)}
-          </select>
-        </label>
+      <div className={styles.form}>
+        <Field label="질문" value={question} options={questions.map((q) => [q, q] as const)} onChange={setQuestion} wide />
+        <Field label="묻는 사람" value={role} options={[["staff", "직원"], ["finance", "재무팀"]]} onChange={setRole} wide />
+        <Field label="출장일" value={day} options={days.map((d) => [d, d] as const)} onChange={setDay} wide />
       </div>
-      <div className={styles.result} role="status" aria-atomic="true">
+      <div className={styles.card} data-tone={evidence ? "ok" : "bad"} role="status" aria-atomic="true">
         {evidence ? (
           <>
-            <strong>{evidence.text}</strong>
-            <span>근거 {evidence.id} · {evidence.effective} 시행</span>
+            <div className={styles.top}><strong>{evidence.text}</strong></div>
+            <p>근거 {evidence.id}, {evidence.effective} 시행</p>
           </>
         ) : (
           <>
-            <strong>답변 보류 · 담당자에게 문의하세요.</strong>
-            <span>이 조건에서는 근거를 한 건으로 확정할 수 없어요.</span>
+            <div className={styles.top}><strong>답변 보류</strong><span>담당자에게 문의하세요</span></div>
+            <p>이 조건에서는 근거를 한 건으로 확정할 수 없어요.</p>
           </>
         )}
       </div>
-      <small>모두에게 공개된 가상 자료로 연습해요. 역할 선택은 실제 접근 권한을 제한하지 않아요.</small>
+      <p className={styles.note}>모두에게 공개된 가상 자료로 연습해요. 역할 선택은 실제 접근 권한을 제한하지 않아요.</p>
     </div>
   );
 }
