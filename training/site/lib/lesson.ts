@@ -405,7 +405,11 @@ export function rehypeLesson() {
           const box = h("div", "cb", [h("div", "cb-h", headItems), bodyEl]);
           box.properties = { ...box.properties, className: clsList };
           (parent.children as ElementContent[])[i] = box;
-        } else if (!c.properties?.className || !(c.properties.className as string[]).includes("cb")) wrap(c);
+        } else {
+          // Mermaid 도해 칸은 MermaidRenderer가 그려요. 코드 칸으로 싸지 않아요
+          const names = (c.properties?.className as string[] | undefined) ?? [];
+          if (!names.includes("cb") && !names.includes("ax-mermaid")) wrap(c);
+        }
       });
     };
     wrap(tree);

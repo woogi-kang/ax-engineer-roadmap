@@ -6,8 +6,7 @@
 .ax-mermaid .mermaid-fallback { margin: 0; text-align: left; font-size: var(--fs-sm); color: var(--sub); background: transparent; border: none; padding: 0; white-space: pre; }
 
 /* 도구 기본 모양의 그림자와 하늘색 바탕을 빼요 */
-.ax-mermaid svg :is(.node, .state, .statediagram-state) :is(rect, path, polygon) { filter: none !important; }
-.ax-mermaid svg [style*="drop-shadow"], .ax-mermaid svg [filter] { filter: none !important; }
+.ax-mermaid svg * { filter: none !important; }
 
 /* 그리기 전에는 적어 둔 글을 감춰요. 그리지 못했거나 스크립트가 꺼진 화면에서는 보여요. */
 @media (scripting: enabled) {

@@ -71,7 +71,7 @@ export default function MermaidRenderer() {
         theme: "base",
         fontFamily: "'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif",
         fontSize: 15,
-        flowchart: { htmlLabels: true, curve: "linear", padding: 14, nodeSpacing: 32, rankSpacing: 48, wrappingWidth: 280 },
+        flowchart: { htmlLabels: true, curve: "linear", padding: 14, nodeSpacing: 32, rankSpacing: 48, wrappingWidth: 280, subGraphTitleMargin: { top: 10, bottom: 6 } },
         sequence: { mirrorActors: false },
         state: { dividerMargin: 10 },
         themeVariables: themeVariables(),

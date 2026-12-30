@@ -49,9 +49,9 @@
 ## 핵심 개념
 
 ```mermaid
-flowchart LR
-    F["contact.html<br/>form action=#quot;...#quot;<br/>칸, 칸, 칸, button"] -->|"보내기를<br/>누르면"| A["① 검사<br/>required, email, min"]:::hot
-    A --> B["② name이 있는<br/>칸만 모으기"] --> C["③ &로 잇고<br/>한글은 %로"] --> D["④ action 주소로 이동<br/>thanks.html<br/>?name=...&email=..."]
+flowchart TB
+    F["contact.html<br/>form action=#quot;...#quot;<br/>칸, 칸, 칸, button"] -->|"보내기를 누르면"| A["① 검사<br/>required, email, min"]:::hot
+    A --> B["② name이 있는 칸만 모으기"] --> C["③ &로 잇고 한글은 %로"] --> D["④ action 주소로 이동<br/>thanks.html?name=...&email=..."]
 ```
 
 | 칸 | 태그 | 주소에 실리는 값 |
