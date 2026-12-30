@@ -3,8 +3,8 @@
     python3 tools/demo.py 작업폴더          uv(PATH)로 새 프로젝트를 만들고 pytest를 넣어 모든 장면을 실행해요
     python3 tools/demo.py 작업폴더 --check  실행한 결과가 tools/out/과 같은지만 봐요
 
-작업 폴더는 비어 있거나 없어야 해요. 가짜 터미널(pty, 80칸)에서 bash로 실행해서 화면에 나오는 순서 그대로 담고,
-색 코드는 빼요. 작업 폴더의 경로는 /Users/haneul로 바꿔 적고, pytest가 재는 시간은 돌릴 때마다 달라서 0.01s로 맞춰요.
+작업 폴더는 비어 있거나 없어야 해요. 가짜 터미널(pty, 80칸)에서 bash로 실행해서 화면에 나오는 순서대로 저장하고,
+색 코드는 빼요. 작업 폴더의 경로는 /Users/haneul로 바꿔 적고, pytest가 재는 시간은 실행할 때마다 달라서 0.01s로 맞춰요.
 이 컴퓨터에 따로 깔린 pytest가 끼어들지 않게 PATH에는 uv, git, 기본 명령만 둬요.
 """
 import fcntl
@@ -29,13 +29,13 @@ OUT.mkdir(exist_ok=True)
 ROOT.mkdir(parents=True, exist_ok=True)
 if any(ROOT.iterdir()):
     raise SystemExit(f"작업 폴더가 비어 있지 않아요: {ROOT}")
-PROJ = ROOT / "cafe-report"
+PROJ = ROOT / "shop-report"
 BIN = ROOT / ".bin"
 BIN.mkdir()
 (BIN / "uv").symlink_to(shutil.which("uv"))
 ENV = {k: v for k, v in os.environ.items() if k.startswith("UV_") or k in ("TMPDIR",)}
 ENV |= {"HOME": str(ROOT), "PATH": f"{BIN}:/usr/bin:/bin", "TERM": "xterm-256color", "LANG": "ko_KR.UTF-8", "UV_PYTHON": os.environ.get("DEMO_PYTHON", "3.15"), "PS1": "", "GIT_PAGER": "cat",
-        # 같은 크기의 파일을 1초 안에 바꿔 쓰면 파이썬이 옛 .pyc를 그대로 읽어요. 장면을 이어 돌리는 여기서는 .pyc를 만들지 않아요
+        # 같은 크기의 파일을 1초 안에 바꿔 쓰면 파이썬이 옛 .pyc를 그대로 읽어요. 장면을 이어서 실행하는 여기서는 .pyc를 만들지 않아요
         "PYTHONDONTWRITEBYTECODE": "1",
         "GIT_CONFIG_GLOBAL": str(ROOT / ".gitconfig"), "GIT_AUTHOR_DATE": "2026-12-23T10:00:00+09:00", "GIT_COMMITTER_DATE": "2026-12-23T10:00:00+09:00"}
 (ROOT / ".gitconfig").write_text("[user]\n\tname = haneul\n\temail = haneul@example.com\n[init]\n\tdefaultBranch = main\n", "utf-8")
@@ -44,7 +44,7 @@ bad = []
 
 
 def session(cmds, cwd):
-    """명령을 한 셸에서 차례로 실행하고 명령마다 화면에 나온 줄을 돌려줘요. 앞 명령의 $?가 이어져요."""
+    """명령을 한 셸에서 차례로 실행하고 명령마다 화면에 나온 줄을 반환해요. 앞 명령의 $?가 이어져요."""
     script = "".join(f"{c}\n__r=$?; printf '{MARK}'; (exit $__r)\n" for c in cmds)
     pid, fd = pty.fork()
     if pid == 0:
@@ -62,10 +62,10 @@ def session(cmds, cwd):
         raw += chunk
     os.waitpid(pid, 0)
     text = raw.decode().replace("\r\n", "\n")
-    # uv의 돌아가는 표시처럼 지우고 다시 쓴 줄은 마지막에 남은 글자만 담아요
+    # uv의 진행 표시처럼 지우고 다시 쓴 줄은 마지막에 남은 글자만 저장해요
     text = "\n".join(re.split(r"\r|\x1b\[2K", t)[-1] for t in text.split("\n"))
     text = re.sub(r"\x1b\[[0-9;?]*[A-Za-z]|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)", "", text).replace(str(ROOT), "/Users/haneul")
-    text = re.sub(r"[^\s']*(/lib/python3\.\d+/)", r"...\1", text)  # uv가 파이썬을 둔 자리는 컴퓨터마다 달라요
+    text = re.sub(r"[^\s']*(/lib/python3\.\d+/)", r"...\1", text)  # uv가 파이썬을 설치한 경로는 컴퓨터마다 달라요
     # 걸린 시간의 자릿수가 바뀌면 = 줄 길이도 바뀌어요. 0.01s로 맞춰요
     text = re.sub(r"^(=+) (.* in )\d+\.\d+s (=+)$", clock, text, flags=re.M)
     text = re.sub(r"^(\d+ (?:passed|failed|error).* in )\d+\.\d+s$", r"\g<1>0.01s", text, flags=re.M)
@@ -110,7 +110,7 @@ def test(name):
 
 RUN = "uv run pytest"
 
-save("init", ["uv init --no-package cafe-report", "cd cafe-report", "uv run main.py"], ROOT)
+save("init", ["uv init --no-package shop-report", "cd shop-report", "uv run main.py"], ROOT)
 for n, t in {"report.py": REPORT, **ORDERS}.items():
     put(n, t)
 
@@ -213,7 +213,7 @@ for d, fs in EXAMPLES.items():
         else:
             f.parent.mkdir(parents=True, exist_ok=True)
             f.write_text(t, "utf-8")
-        if d == "cafe-report" and (PROJ / n).read_text("utf-8") != t:
+        if d == "shop-report" and (PROJ / n).read_text("utf-8") != t:
             bad.append(f"작업 폴더의 {n}")
 ver = subprocess.run("uv --version; uv run python --version; uv run pytest --version", shell=True, cwd=PROJ, env=ENV, capture_output=True, text=True).stdout
 print(ver.strip().replace("\n", ", "), "/ 장면", len(list(OUT.glob("*.txt"))), "개", "/ 다름 " + ", ".join(bad) if bad else "/ 모두 같음" if CHECK else "")

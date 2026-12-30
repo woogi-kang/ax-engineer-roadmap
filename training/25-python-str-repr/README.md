@@ -1,6 +1,6 @@
 # 파이썬 프로그래밍 14강 · 객체를 글자로 보여 주기 (__str__, __repr__)
 
-> 13강에서 만든 붕어빵을 통째로 print하면 `<__main__.Bread object at 0x...>`가 나왔어요. 이번 챕터는 파이썬이 정해진 순간에 알아서 부르는 메서드 `__str__`과 `__repr__`으로 그 글자를 바꿔요. 왜 필요한지, 언제 불리는지, 둘이 어떻게 다른지를 차례로 보고, 붕어빵 여러 개를 정렬하고 재고가 줄어드는 노점을 만들어요.
+> 객체를 `print`하면 `<__main__.Product object at 0x...>`처럼 클래스 이름과 주소만 나와요. 오류 기록에 이런 글자가 남으면 어느 주문인지 알 수 없어요. 이번 강의에서는 `__str__`과 `__repr__`을 만들어 이름과 가격이 보이게 하고, 두 메서드가 언제 호출되는지 비교해요. 그다음 상품 여러 개를 정렬하고, 판매할 때마다 재고가 줄어드는 클래스를 만들어요.
 
 <!-- curriculum:top -->
 
@@ -14,18 +14,18 @@
 
 이 챕터를 마치면 다음을 할 수 있어요.
 
-- 앞뒤 밑줄 두 개짜리 메서드는 직접 부르지 않고, 정해진 순간에 파이썬이 찾아 부른다는 걸 설명해요.
-- `__str__`을 만들어 `print(a)`, `str(a)`, f-string에서 붕어빵이 보기 좋게 나오게 해요.
-- `__repr__`을 만들어 셀 마지막 줄과 리스트 안에서도 붕어빵이 보이게 해요.
-- 셀의 `'팥'`과 `print`의 `팥`이 repr과 str의 차이라는 걸 알고, 하나만 만든다면 `__repr__`이라는 걸 알아요.
-- 붕어빵 리스트를 컴프리헨션과 `sorted(key=lambda ...)`로 다뤄요.
-- 메서드로 재고 같은 상태를 바꾸고 `if`와 `return`으로 막아요.
+- 앞뒤에 밑줄이 두 개씩 붙은 메서드는 정해진 순간에 파이썬이 찾아서 호출한다는 걸 설명해요.
+- `__str__`을 만들어 `print(a)`, `str(a)`, f-string에서 상품 이름과 가격이 나오게 해요.
+- `__repr__`을 만들어 셀 마지막 줄과 리스트 안에서도 값이 보이게 해요.
+- 셀의 `'연필'`과 `print`의 `연필`로 repr과 str의 차이를 설명하고, 하나만 만든다면 왜 `__repr__`인지 말해요.
+- 상품 객체를 담은 리스트에서 컴프리헨션으로 고르고 `sorted(key=lambda ...)`로 정렬해요.
+- 메서드로 재고 같은 상태를 바꾸고, 재고보다 많이 팔지 않게 `if`와 `return`으로 막아요.
 
 ## 시작하기 전에
 
-13강의 `Bread` 틀과 `basics.ipynb`에서 이어서 해요.
+13강의 `Product` 클래스와 `basics.ipynb`에서 이어서 해요.
 
-| 할 일 | 챕터 |
+| 할 일 | 강의 |
 | --- | :---: |
 | `class`, `__init__`, `self`, 메서드 | 13강 |
 | f-string, 칸 맞추기, 천 단위 콤마 | 2강 |
@@ -38,156 +38,272 @@
 | 파트 | 쪽 | 내용 |
 | --- | :---: | --- |
 | 들어가기 | 1–3 | 표지, 오늘의 순서, `basics.ipynb` 다시 열기 |
-| 1. 왜 필요한가 | 4–6 | 숫자와 리스트는 보이는데 붕어빵은 안 보이는 장면(왜 필요한가), 파이썬이 정해진 순간에 찾아 부르는 메서드 그림(큰 그림), 가장 짧은 `__str__` |
-| 2. `__str__` | 7–9 | `self`의 값으로 붕어빵마다 다르게, `str()`과 f-string에서도 불리기, 13강의 `intro()`와 비교 |
-| 3. `__repr__` | 10–16 | `__str__`이 못 바꾸는 곳(셀 마지막 줄, 리스트 안), `'팥'`과 `팥`, `__repr__` 만들기, 언제 어느 쪽이 불리는지 표, 눌러 보기(누가 불릴까), 하나만 만든다면 `__repr__`, 참고로 읽기만 하는 `len`과 `+` |
-| 4. 붕어빵 여러 개 다루기 | 17–21 | 리스트와 `for`, 컴프리헨션, `key=lambda` 정렬과 `max`, 재고 바꾸는 메서드, `if`로 막기 |
-| 5. 오류와 함정 | 22–25 | `__str__` 안의 print, 숫자 돌려주기, 밑줄 하나, 글자에 붕어빵 더하기 |
-| 6. 실습 | 26–28 | 붕어빵 노점의 하루 두 장, 카페 메뉴판 |
+| 1. 왜 필요한가 | 4–6 | 숫자와 리스트는 값이 보이는데 상품 객체는 안 보이는 장면, 파이썬이 정해진 순간에 찾아 호출하는 메서드 그림, 가장 짧은 `__str__` |
+| 2. `__str__` | 7–9 | `self`의 값으로 상품마다 다르게, `str()`과 f-string에서도 호출되는 것 확인, 13강의 `intro()`와 비교 |
+| 3. `__repr__` | 10–16 | `__str__`을 쓰지 않는 곳(셀 마지막 줄, 리스트 안), `'연필'`과 `연필`, `__repr__` 만들기, 언제 어느 쪽이 호출되는지 표, 눌러 보기(어느 메서드가 호출될까요), 하나만 만든다면 `__repr__`, 참고로 읽기만 하는 `len`과 `+` |
+| 4. 상품 여러 개 다루기 | 17–21 | 리스트와 `for`, 컴프리헨션, `key=lambda` 정렬과 `max`, 재고 바꾸는 메서드, `if`로 막기 |
+| 5. 오류와 함정 | 22–25 | `__str__` 안의 print, 숫자 반환하기, 밑줄 하나, 글자에 객체 더하기 |
+| 6. 실습 | 26–28 | 상품 재고 관리 두 장, 노트 상품 목록 |
 | 정리 | 29–30 | 막힐 때, 한 장 요약 |
 
 ## 핵심 개념
 
-### 파이썬이 알아서 부르는 메서드
+### 실무 상황
+
+새벽에 결제가 몇 건 실패했다는 연락을 받고 서버의 오류 기록을 열었어요. 결제가 실패할 때마다 주문 객체를 함께 남기도록 해 뒀는데, 주문 번호 대신 클래스 이름과 주소만 적혀 있었어요.
+
+```python
+class Order:
+    def __init__(self, number, total):
+        self.number = number
+        self.total = total
+
+order = Order(1042, 15500)
+print("결제 실패:", order)
+# 결제 실패: <__main__.Order object at 0x7f2fb64dee40>
+```
+
+`0x`로 시작하는 글자는 객체가 저장된 메모리 주소예요. 프로그램을 실행할 때마다 달라져서 이 값으로는 어느 주문인지 찾을 수 없어요. 고객에게 연락하려면 주문 번호가 필요한데, 정작 번호는 기록에 남지 않았어요.
+
+### 배우는 내용 (5쪽)
+
+`__str__`과 `__repr__`은 객체를 글자로 보여 줘야 할 때 파이썬이 자동으로 호출하는 메서드예요. 13강의 `__init__`처럼 이름은 파이썬이 정해 뒀고, 어떤 글자를 보여 줄지는 클래스를 만들 때 직접 적어요. `__str__`은 고객처럼 결과를 읽는 사람에게 보여 줄 글자를, `__repr__`은 개발자가 값을 확인할 때 볼 글자를 반환해요.
 
 | 이렇게 쓰면 | 파이썬이 찾는 메서드 | 없으면 |
 | --- | --- | --- |
-| `Bread("팥", 1000)` | `__init__` | `TypeError: Bread() takes no arguments` |
-| `print(a)`, `str(a)`, `f"{a}"` | `__str__` (없으면 `__repr__`을 빌려 써요) | `<__main__.Bread object at 0x...>` |
-| 셀 마지막 줄의 `a` | `__repr__` | `<__main__.Bread at 0x...>` |
-| `print([a, b])` | 안의 값은 `__repr__` | `[<__main__.Bread object at 0x...>, ...]` |
+| `Product("연필", 1000)` | `__init__` | `TypeError: Product() takes no arguments` |
+| `print(a)`, `str(a)`, `f"{a}"` | `__str__` (없으면 `__repr__`) | `<__main__.Product object at 0x...>` |
+| 셀 마지막 줄의 `a` | `__repr__` | `<__main__.Product at 0x...>` |
+| `print([a, b])` | 안의 값은 `__repr__` | `[<__main__.Product object at 0x...>, ...]` |
 
-### 손님용과 만든 사람용
+이 강의에서는 13강의 `Product` 클래스에 두 메서드를 추가해요. 그다음 상품 여러 개를 고르고 정렬하고, 판매할 때마다 재고가 바뀌는 클래스를 만들어요.
 
-| | `__str__` | `__repr__` |
+### 필요한 이유 (4, 15쪽)
+
+앞의 `Order` 클래스에 `__repr__`을 추가하면 같은 코드로 주문 번호와 금액이 기록돼요.
+
+```python
+    def __repr__(self):
+        return f"Order({self.number}, {self.total})"
+```
+
+| 코드 | 추가하기 전 | 추가한 뒤 |
 | --- | --- | --- |
-| 비유 | 손님에게 보여 주는 메뉴판 글씨 | 만든 사람이 보는 주문표 |
-| 예 | `팥 붕어빵 1,000원` | `Bread('팥', 1000)` |
-| 이미 본 모양 | `print("팥")`의 `팥` | 셀 마지막 줄 `"팥"`의 `'팥'` |
+| `print("결제 실패:", order)` | `결제 실패: <__main__.Order object at 0x...>` | `결제 실패: Order(1042, 15500)` |
+| `print([order])` | `[<__main__.Order object at 0x...>]` | `[Order(1042, 15500)]` |
 
-두 메서드 모두 꼭 글자를 `return`해요. 하나만 만든다면 더 많은 곳을 해결하는 `__repr__`이에요.
+`print(order.number, order.total)`처럼 속성을 직접 적어도 값은 볼 수 있어요. 하지만 기록을 남기는 곳마다 같은 코드를 적어야 하고, 주문을 여러 개 담은 리스트는 `for`로 하나씩 꺼내야 해요. `__repr__`은 클래스에 한 번만 적으면 돼요.
+
+### 고객에게 보여 줄 글자 만들기 (6~9쪽)
+
+`__str__`에서 `self`의 값을 f-string에 넣어 반환하면 상품마다 다른 글자가 나와요.
+
+```python
+class Product:
+    def __init__(self, name, price):
+        self.name = name
+        self.price = price
+
+    def __str__(self):
+        return f"{self.name} {self.price:,}원"
+
+a = Product("연필", 1000)
+print(a)                  # 연필 1,000원
+print(f"주문: {a}")       # 주문: 연필 1,000원
+```
+
+`print`, `str()`, f-string은 모두 객체를 글자로 바꿔야 해서 `__str__`을 호출해요. 13강의 `intro`는 `a.intro()`로 직접 호출해야 하고 안에서 바로 출력하기 때문에, 그 내용을 주문 확인 메일에 넣을 수 없었어요. `__str__`이 반환한 글자는 변수에 담거나 다른 글자와 이어 쓸 수 있어요.
+
+### 셀과 리스트에서 값 확인하기 (10~15쪽)
+
+`__str__`만 만들면 셀 마지막 줄과 리스트 안에서는 여전히 주소가 나와요. 두 곳에서는 `__repr__`을 쓰기 때문이에요. 글자 하나를 출력할 때도 같은 차이가 있어요. `print("연필")`은 `연필`을, 셀 마지막 줄의 `"연필"`은 따옴표까지 붙은 `'연필'`을 보여 줘요.
+
+`__repr__`에는 보통 그 객체를 다시 만드는 코드를 적어요. 출력에 나온 `Product('연필', 1000)`을 셀에 붙여 넣으면 이름과 가격이 같은 상품을 만들어서 문제를 다시 확인할 수 있어요.
+
+| 클래스에 있는 메서드 | `print(a)` | `print([a, b])` |
+| --- | --- | --- |
+| 둘 다 없음 | `<__main__.Product object at 0x...>` | `[<__main__.Product object at 0x...>, ...]` |
+| `__str__`만 | `연필 1,000원` | `[<__main__.Product object at 0x...>, ...]` |
+| `__repr__`만 | `Product('연필', 1000)` | `[Product('연필', 1000), Product('지우개', 1200)]` |
+| 둘 다 있음 | `연필 1,000원` | `[Product('연필', 1000), Product('지우개', 1200)]` |
+
+`print`는 `__str__`이 없으면 `__repr__`을 대신 쓰지만, 리스트는 `__repr__`이 없어도 `__str__`을 쓰지 않아요. 그래서 하나만 만든다면 `__repr__`을 만들어요.
+
+### 상품 여러 개를 고르고 정렬하기 (17~19쪽)
+
+객체를 담은 리스트에도 12강의 컴프리헨션과 11강의 `key`를 쓸 수 있어요. 아래 결과는 모두 리스트라서 안의 상품이 `__repr__`의 모양으로 나와요.
+
+```python
+products = [Product("연필", 1000), Product("지우개", 1200), Product("자", 1500)]
+print([p for p in products if p.price >= 1200])
+# [Product('지우개', 1200), Product('자', 1500)]
+print(sorted(products, key=lambda p: p.price, reverse=True))
+# [Product('자', 1500), Product('지우개', 1200), Product('연필', 1000)]
+```
+
+`key` 없이 `sorted(products)`를 실행하면 `TypeError`가 나요. 이름으로 비교할지 가격으로 비교할지 `Product` 클래스에 정해져 있지 않기 때문이에요.
+
+### 메서드로 재고 바꾸기 (20~21쪽)
+
+객체가 지금 가지고 있는 값을 상태라고 해요. 재고처럼 계속 바뀌는 상태는 메서드로 바꾸고, 바꿔도 되는지 메서드 안에서 먼저 확인해요.
+
+```python
+    def sell(self, qty):
+        if qty > self.stock:
+            return "재고가 모자라요"
+        self.stock = self.stock - qty
+        self.sold = self.sold + qty
+        return "판매 완료"
+```
+
+재고가 5개일 때 `sell(3)`을 실행하면 2개가 남아요. 이어서 `sell(4)`를 실행하면 `if`에서 함수가 끝나서 재고 2개와 판매 3개가 그대로 남아요. `if`가 없었다면 재고가 -2개로 기록됐을 거예요.
+
+### 글자를 반환하지 않았을 때 (22~24쪽)
+
+두 메서드는 글자를 `return`해야 해요. `return` 대신 `print`를 쓰거나 가격 숫자를 그대로 반환하면 `TypeError: __str__ returned non-string`이 나오고, 뒤에 붙은 `(type NoneType)`이나 `(type int)`로 무엇을 반환했는지 알 수 있어요.
+
+밑줄을 하나씩만 적어 `_str_`이라고 쓰면 오류 없이 주소가 나와요. 파이썬이 찾는 이름과 달라서 호출되지 않은 거예요. 메서드를 만들었는데도 주소가 나오면 밑줄 개수부터 확인하세요.
+
+### 장단점
+
+| 방법 | 장점 | 단점 |
+| --- | --- | --- |
+| `print(order.number)`처럼 속성을 직접 출력하기 | 클래스를 고치지 않고 필요한 값만 볼 수 있어요 | 출력하는 곳마다 적어야 하고, 객체를 담은 리스트는 `for`로 꺼내야 해요 |
+| `__repr__`만 만들기 | 메서드 하나로 오류 기록, 셀, 리스트에서 모두 값이 보여요 | 코드 모양이라서 고객에게 보여 줄 문구로는 맞지 않아요 |
+| `__repr__`과 `__str__` 만들기 | 고객에게 보여 줄 문구를 바꿔도 `__repr__`로 남기는 기록은 그대로예요 | 출력할 속성이 늘면 두 메서드를 모두 고쳐야 해요 |
+
+속성을 새로 추가해도 두 메서드에 적지 않으면 출력에 나오지 않아요. 전화번호나 비밀번호 같은 값을 `__repr__`에 넣으면 오류 기록에도 그대로 남으니 이런 속성은 빼고 적어요.
+
+### 선택 기준
+
+| 필요한 것 | 만드는 메서드 | 예 |
+| --- | --- | --- |
+| 개발하거나 오류를 찾을 때 값을 확인해요 | `__repr__` | 주문, 재고, 회원 |
+| 고객이 읽을 문구로도 출력해요 | `__repr__`과 `__str__` | 상품 목록, 주문 확인 메일 |
+| 화면마다 다른 문구를 보여 줘요 | 이름을 직접 지은 메서드 | 목록에는 이름만, 상세 화면에는 가격까지 |
+| 객체를 출력할 일이 없어요 | 만들지 않아요 | 한 번 실행하고 버리는 코드 |
 
 ## 실습
 
 VS Code에서 `hello-uv` 폴더를 열고 `basics.ipynb`를 열어요. 아래 코드를 셀 하나에 한 덩어리씩 적고 `Shift+Enter`로 실행해요. 주석(`#` 뒤)은 실제 출력이에요. `0x`로 시작하는 주소는 실행할 때마다 달라요.
 
-### 1. 붕어빵을 print하면
+### 1. 상품 객체를 print하면
 
 ```python
-class Bread:
-    def __init__(self, flavor, price):
-        self.flavor = flavor
+class Product:
+    def __init__(self, name, price):
+        self.name = name
         self.price = price
 
-a = Bread("팥", 1000)
+a = Product("연필", 1000)
 print(a)
-# <__main__.Bread object at 0x7f6735bb38c0>
+# <__main__.Product object at 0x7f6735bb38c0>
 ```
 
 ### 2. `__str__`
 
 ```python
-class Bread:
-    def __init__(self, flavor, price):
-        self.flavor = flavor
+class Product:
+    def __init__(self, name, price):
+        self.name = name
         self.price = price
 
     def __str__(self):
-        return f"{self.flavor} 붕어빵 {self.price:,}원"
+        return f"{self.name} {self.price:,}원"
 
-a = Bread("팥", 1000)
-b = Bread("슈크림", 1200)
+a = Product("연필", 1000)
+b = Product("지우개", 1200)
 print(a)
 print(f"주문: {a}")
-print("오늘의 빵:", b)
+print("오늘의 상품:", b)
 print([a, b])
-# 팥 붕어빵 1,000원
-# 주문: 팥 붕어빵 1,000원
-# 오늘의 빵: 슈크림 붕어빵 1,200원
-# [<__main__.Bread object at 0x7febaa53c6e0>, <__main__.Bread object at 0x7febaa7fb890>]
+# 연필 1,000원
+# 주문: 연필 1,000원
+# 오늘의 상품: 지우개 1,200원
+# [<__main__.Product object at 0x7febaa53c6e0>, <__main__.Product object at 0x7febaa7fb890>]
 ```
 
 ### 3. `__repr__`까지
 
 ```python
-class Bread:
-    def __init__(self, flavor, price):
-        self.flavor = flavor
+class Product:
+    def __init__(self, name, price):
+        self.name = name
         self.price = price
 
     def __str__(self):
-        return f"{self.flavor} 붕어빵 {self.price:,}원"
+        return f"{self.name} {self.price:,}원"
 
     def __repr__(self):
-        return f"Bread('{self.flavor}', {self.price})"
+        return f"Product('{self.name}', {self.price})"
 
-a = Bread("팥", 1000)
-b = Bread("슈크림", 1200)
+a = Product("연필", 1000)
+b = Product("지우개", 1200)
 print(a)
 print([a, b])
-# 팥 붕어빵 1,000원
-# [Bread('팥', 1000), Bread('슈크림', 1200)]
+# 연필 1,000원
+# [Product('연필', 1000), Product('지우개', 1200)]
 ```
 
-셀 마지막 줄에 `a`만 적으면 `Bread('팥', 1000)`이 보여요.
+셀 마지막 줄에 `a`만 적으면 `Product('연필', 1000)`이 보여요.
 
-### 4. 붕어빵 여러 개
+### 4. 상품 여러 개
 
 ```python
-breads = [Bread("팥", 1000), Bread("슈크림", 1200), Bread("피자", 1500)]
-for b in breads:
-    print(b)
-print([b for b in breads if b.price >= 1200])
-print(sorted(breads, key=lambda b: b.price, reverse=True))
-print(max(breads, key=lambda b: b.price))
-# 팥 붕어빵 1,000원
-# 슈크림 붕어빵 1,200원
-# 피자 붕어빵 1,500원
-# [Bread('슈크림', 1200), Bread('피자', 1500)]
-# [Bread('피자', 1500), Bread('슈크림', 1200), Bread('팥', 1000)]
-# 피자 붕어빵 1,500원
+products = [Product("연필", 1000), Product("지우개", 1200), Product("자", 1500)]
+for p in products:
+    print(p)
+print([p for p in products if p.price >= 1200])
+print(sorted(products, key=lambda p: p.price, reverse=True))
+print(max(products, key=lambda p: p.price))
+# 연필 1,000원
+# 지우개 1,200원
+# 자 1,500원
+# [Product('지우개', 1200), Product('자', 1500)]
+# [Product('자', 1500), Product('지우개', 1200), Product('연필', 1000)]
+# 자 1,500원
 ```
 
-### 5. 실습: 붕어빵 노점의 하루
+### 5. 실습: 상품 재고 관리
 
 ```python
-class Stall:
-    def __init__(self, flavor, price, stock):
-        self.flavor = flavor
+class Inventory:
+    def __init__(self, name, price, stock):
+        self.name = name
         self.price = price
         self.stock = stock
         self.sold = 0
 
     def sell(self, qty):
         if qty > self.stock:
-            return f"{self.flavor} 재고가 모자라요"
+            return f"{self.name} 재고가 모자라요"
         self.stock = self.stock - qty
         self.sold = self.sold + qty
-        return f"{self.flavor} {qty}개 판매"
+        return f"{self.name} {qty}개 판매"
 
     def __str__(self):
-        return f"{self.flavor}: 판매 {self.sold}개, 매출 {self.sold * self.price:,}원"
+        return f"{self.name}: 판매 {self.sold}개, 매출 {self.sold * self.price:,}원"
 ```
 
 ```python
-pat = Stall("팥", 1000, 20)
-cream = Stall("슈크림", 1200, 10)
-print(pat.sell(5))
-print(cream.sell(12))
-print(cream.sell(4))
-print(pat)
-print(cream)
-# 팥 5개 판매
-# 슈크림 재고가 모자라요
-# 슈크림 4개 판매
-# 팥: 판매 5개, 매출 5,000원
-# 슈크림: 판매 4개, 매출 4,800원
+pencil = Inventory("연필", 1000, 20)
+eraser = Inventory("지우개", 1200, 10)
+print(pencil.sell(5))
+print(eraser.sell(12))
+print(eraser.sell(4))
+print(pencil)
+print(eraser)
+# 연필 5개 판매
+# 지우개 재고가 모자라요
+# 지우개 4개 판매
+# 연필: 판매 5개, 매출 5,000원
+# 지우개: 판매 4개, 매출 4,800원
 ```
 
-### 6. 실습: 카페 메뉴판
+### 6. 실습: 노트 상품 목록
 
 ```python
-class Drink:
+class Notebook:
     def __init__(self, name, price):
         self.name = name
         self.price = price
@@ -196,16 +312,16 @@ class Drink:
         return f"{self.name:<7}{self.price:>6,}원"
 
     def __repr__(self):
-        return f"Drink('{self.name}', {self.price})"
+        return f"Notebook('{self.name}', {self.price})"
 
-menu = [Drink("latte", 5000), Drink("tea", 4000), Drink("coffee", 4500)]
-for d in sorted(menu, key=lambda d: d.price):
-    print(d)
-print([d for d in menu if d.price < 5000])
-# tea     4,000원
-# coffee  4,500원
-# latte   5,000원
-# [Drink('tea', 4000), Drink('coffee', 4500)]
+products = [Notebook("lined", 5000), Notebook("grid", 4000), Notebook("plain", 4500)]
+for n in sorted(products, key=lambda n: n.price):
+    print(n)
+print([n for n in products if n.price < 5000])
+# grid    4,000원
+# plain   4,500원
+# lined   5,000원
+# [Notebook('grid', 4000), Notebook('plain', 4500)]
 ```
 
 다 했으면 `Ctrl+S`(Mac `Cmd+S`)로 저장해요.
@@ -216,27 +332,25 @@ print([d for d in menu if d.price < 5000])
 | --- | --- |
 | `def __str__(self):` | print, `str()`, f-string에서 보일 글자 |
 | `def __repr__(self):` | 셀 마지막 줄, 리스트 안에서 보일 글자 |
-| `return f"..."` | 두 메서드 모두 꼭 글자를 돌려줘요 |
-| `str(a)` `repr(a)` | 글자로 바꾸기. 각각 `__str__`, `__repr__`을 불러요 |
-| `sorted(xs, key=lambda b: b.price)` | 붕어빵을 가격으로 줄 세우기 |
+| `return f"..."` | 두 메서드 모두 꼭 글자를 반환해요 |
+| `str(a)` `repr(a)` | 글자로 바꾸기. 각각 `__str__`, `__repr__`을 호출해요 |
+| `sorted(products, key=lambda p: p.price)` | 상품을 가격순으로 정렬하기 |
 | `self.stock = self.stock - qty` | 메서드로 상태 바꾸기 |
 
 ## 문제 해결
 
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
-| `<__main__.Bread object at 0x...>` | `__str__`, `__repr__`이 없거나 밑줄이 하나예요 | 앞뒤 밑줄 두 개로 `__repr__` 만들기 |
-| 이름을 고쳤는데도 주소가 그대로예요 | 고치기 전 틀로 찍은 붕어빵이거나, `def`가 클래스 밖에 있어요 | 클래스 셀을 실행한 뒤 붕어빵을 다시 찍어요. `def`가 클래스 안에 4칸 들어가 있는지도 봐요 |
+| `<__main__.Product object at 0x...>` | `__str__`, `__repr__`이 없거나 밑줄이 하나예요 | 앞뒤 밑줄 두 개로 `__repr__` 만들기 |
+| 이름을 고쳤는데도 주소가 그대로예요 | 고치기 전 클래스로 만든 객체이거나, `def`가 클래스 밖에 있어요 | 클래스 셀을 실행한 뒤 객체를 다시 만들어요. `def`가 클래스 안에 4칸 들여쓰여 있는지도 확인해요 |
 | 리스트 안만 `<... object ...>` | `__str__`만 만들었어요 | `__repr__`도 만들어요 |
-| `TypeError: __str__ returned non-string (type NoneType)` | 안에서 print했어요 | `return`으로 글자를 돌려줘요 |
-| `TypeError: __str__ returned non-string (type int)` | 숫자를 돌려줬어요 | `str()`이나 f-string으로 감싸요 |
-| `TypeError: can only concatenate str (not "Bread") to str` | 글자에 붕어빵을 바로 더했어요 | `str(a)`, `f"{a}"`, `print("주문:", a)` |
-| `TypeError: '<' not supported between instances of 'Bread' and 'Bread'` | 붕어빵끼리 비교할 기준이 없어요 | `key=lambda b: b.price` |
+| `TypeError: __str__ returned non-string (type NoneType)` | 안에서 return 대신 print했어요 | `return`으로 글자를 반환해요 |
+| `TypeError: __str__ returned non-string (type int)` | 숫자를 반환했어요 | `str()`로 바꾸거나 f-string에 넣어요 |
+| `TypeError: can only concatenate str (not "Product") to str` | 글자에 객체를 바로 더했어요 | `str(a)`, `f"{a}"`, `print("주문:", a)` |
+| `TypeError: '<' not supported between instances of 'Product' and 'Product'` | 상품끼리 비교할 기준이 없어요 | `key=lambda p: p.price` |
 | 재고가 마이너스가 돼요 | 메서드에서 값을 확인하지 않았어요 | `if`와 `return`으로 막아요 |
 
-파이썬 3.15부터는 `returned non-string` 오류의 글자가 `Bread.__str__() must return a str, not NoneType`으로 바뀌었어요. 원인과 해결은 같아요.
-
-낯선 글자가 나오면 "지금 파이썬이 어느 메서드를 찾았을까"부터 생각해요.
+파이썬 3.15부터는 `returned non-string` 오류의 글자가 `Product.__str__() must return a str, not NoneType`으로 바뀌었어요. 원인과 해결은 같아요.
 
 ## 강사용
 
@@ -248,15 +362,15 @@ slides/
   deck.json        슬라이드 순서와 파트 구분 (gen.py가 만들어요)
   *.html           한 장에 한 파일 (1920×1080, 발표자 노트는 <aside>)
 tools/
-  gen.py           모든 장과 deck.json 생성 (노트북 셀, 파이썬이 찾는 메서드 그림, 불리는 곳 표)
+  gen.py           모든 장과 deck.json 생성 (노트북 셀, 파이썬이 찾는 메서드 그림, 호출되는 곳 표)
   demo.sh          hello-uv를 새로 만들고 노트북 셀을 실제로 실행해 출력 확인
-  run_nb.py        셀을 프로젝트 커널로 실행 (demo.sh가 불러요)
-  lab_who.js       14쪽 누가 불릴까의 버튼 동작 (gen.py가 그 장에 넣어요)
+  run_nb.py        셀을 프로젝트 커널로 실행 (demo.sh가 실행해요)
+  lab_who.js       14쪽 눌러 보기의 버튼 동작 (gen.py가 그 장에 넣어요)
 python-str-repr-slides.html  배포용 HTML
 python-str-repr-slides.pdf   슬라이드 PDF
 ```
 
-검사, HTML, PDF를 만드는 공용 도구는 맨 위 [tools/](../tools)에 한 벌만 있어요. 명령은 이 폴더에서 쳐요.
+검사, HTML, PDF를 만드는 공용 도구는 맨 위 [tools/](../tools)에 한 벌만 있어요. 명령은 이 폴더에서 실행해요.
 
 ```bash
 bash tools/demo.sh /tmp/str-repr-demo > /tmp/str-repr-demo.log 2>&1
@@ -266,11 +380,11 @@ node ../tools/build_player.js slides python-str-repr-slides.html
 node ../tools/export.js slides python-str-repr-slides.pdf
 ```
 
-셀 출력은 `tools/demo.sh`가 hello-uv(Python 3.14.6)를 만들고 `tools/run_nb.py`로 그 커널에서 실제로 실행한 결과예요. 파트마다 새 커널에서 차례로 실행해서 셀 번호가 파트마다 [1]부터 시작해요. 오류는 Traceback 마지막 줄만 옮겼어요. `0x` 주소는 다시 실행하면 바뀌니, 출력을 다시 받으면 gen.py의 주소도 같이 바꿔요. 노트북은 셀 마지막 줄의 객체를 `<__main__.Bread at 0x...>`처럼 `object` 없이 보여 줘요(10쪽).
+셀 출력은 `tools/demo.sh`가 hello-uv(Python 3.14.6)를 만들고 `tools/run_nb.py`로 그 커널에서 실제로 실행한 결과예요. 파트마다 새 커널에서 차례로 실행해서 셀 번호가 파트마다 [1]부터 시작해요. 오류는 Traceback 마지막 줄만 옮겼어요. `0x` 주소는 다시 실행하면 바뀌니, 출력을 다시 받으면 gen.py의 주소도 같이 바꿔요. 노트북은 셀 마지막 줄의 객체를 `<__main__.Product at 0x...>`처럼 `object` 없이 보여 줘요(10쪽).
 
 눌러 보기 장은 장 안의 `<script type="text/slide-js">`를 `build_player.js`가 실행해서 움직여요. 그래서 버튼은 배포용 HTML에서만 눌러지고, PDF에는 처음 화면이 들어가요. 눌러 보기에 나오는 출력도 `tools/run_nb.py`로 실제로 실행한 결과예요.
 
-장 디자인은 `tools/DESIGN.md`(Stageshow 원칙)와 `tools/HIGHLIGHT.md`를 따라요. 장마다 노트북 셀 하나를 크게 두고, 설명은 셀 옆 "← 짧은 글"로 달아요. 긴 설명은 발표자 노트에 둬요. 오류 장은 틀린 줄에 줄을 긋고 고친 줄을 옆에 둬요(22, 23쪽은 틀린 줄이 고친 줄로 바뀌는 코드 모핑이에요). 강조는 장마다 다른 기법을 써요. 표지는 제목 들어오기와 빛 훑기, 7쪽은 같은 색 짝 맞추기, 8쪽은 줄 스포트라이트, 9쪽은 배경 흐리기, 12쪽은 확대, 17쪽은 실행 막대, 18쪽은 숫자 올라가기, 20쪽은 값 바꾸기, 22쪽은 흔들기예요. 14쪽 눌러 보기의 출력은 글자를 하나씩 찍지 않고 한 줄이 한 번에 나타나요.
+장 디자인은 `tools/DESIGN.md`(Stageshow 원칙)와 `tools/HIGHLIGHT.md`를 따라요. 장마다 노트북 셀 하나를 크게 두고, 설명은 셀 옆 "← 짧은 글"로 달아요. 긴 설명은 발표자 노트에 둬요. 오류 장은 틀린 줄에 줄을 긋고 고친 줄을 옆에 둬요(22, 23쪽은 틀린 줄이 고친 줄로 바뀌는 코드 모핑이에요). 강조는 장마다 다른 기법을 써요. 표지는 제목 들어오기와 빛 훑기, 7쪽은 같은 색 짝 맞추기, 8쪽은 줄 스포트라이트, 9쪽은 배경 흐리기, 12쪽은 확대, 17쪽은 실행 막대, 18쪽은 숫자 올라가기, 20쪽은 값 바꾸기, 22쪽은 흔들기예요. 14쪽 눌러 보기의 출력은 한 줄이 한 번에 나타나요.
 
 범위: `__str__`, `__repr__`, `repr()`, 메서드로 상태 바꾸기를 처음 다뤄요. `__len__`, `__add__`는 16쪽에서 읽기만 보여 줘요. 그 밖의 매직 메서드, `__eq__`, `!r` 포맷은 다루지 않아요. `@property`는 16강에서 다뤄요.
 

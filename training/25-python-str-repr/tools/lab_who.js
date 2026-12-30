@@ -1,21 +1,21 @@
-// 누가 불릴까 (25): switch __str__ and __repr__ on or off, press a way of showing a, and watch which method Python
+// 어느 메서드가 호출될까 (25): switch __str__ and __repr__ on or off, press a way of showing a, and watch which method Python
 // looks for, in order, before the output appears. Runs inside the slide player as function(sec, api).
 // The outputs are the ones the real kernel printed in tools/demo.sh (the 0x addresses change every run).
 const $ = id => sec.querySelector('#' + id);
 const has = { str: true, repr: true };
-const OBJ = { a: ['팥', 1000, '0x7f6735bb38c0'], b: ['슈크림', 1200, '0x7f6735dc4a50'] };
+const OBJ = { a: ['연필', 1000, '0x7f6735bb38c0'], b: ['지우개', 1200, '0x7f6735dc4a50'] };
 const won = n => n.toLocaleString('en-US');
 const FX = {
-  str: k => `${OBJ[k][0]} 붕어빵 ${won(OBJ[k][1])}원`,
-  repr: k => `Bread('${OBJ[k][0]}', ${OBJ[k][1]})`,
-  base: (k, cell) => `<__main__.Bread ${cell ? '' : 'object '}at ${OBJ[k][2]}>`,
+  str: k => `${OBJ[k][0]} ${won(OBJ[k][1])}원`,
+  repr: k => `Product('${OBJ[k][0]}', ${OBJ[k][1]})`,
+  base: (k, cell) => `<__main__.Product ${cell ? '' : 'object '}at ${OBJ[k][2]}>`,
 };
 // what each button asks Python for: the methods it tries in order, and how the found text is put together
 const ASK = {
   print: { order: ['str', 'repr', 'base'], show: f => f('a'), why: 'print는 글자가 필요해서 __str__부터 찾아요.' },
   fstr: { order: ['str', 'repr', 'base'], show: f => '주문: ' + f('a'), why: 'f-string 중괄호도 글자가 필요해서 __str__부터 찾아요.' },
-  cell: { order: ['repr', 'base'], cell: true, show: f => f('a'), why: '셀 마지막 줄은 만든 사람이 보는 곳이라 __repr__만 찾아요. __str__은 보지 않아요.' },
-  list: { order: ['repr', 'base'], show: f => `[${f('a')}, ${f('b')}]`, why: '리스트는 안의 a, b를 __repr__로 보여 줘요. __str__은 보지 않아요.' },
+  cell: { order: ['repr', 'base'], cell: true, show: f => f('a'), why: '셀 마지막 줄은 개발자가 값을 확인하는 곳이라 __repr__만 찾아요. __str__은 쓰지 않아요.' },
+  list: { order: ['repr', 'base'], show: f => `[${f('a')}, ${f('b')}]`, why: '리스트는 안의 a, b를 __repr__로 보여 줘요. __str__은 쓰지 않아요.' },
 };
 let busy = false, timers = [];
 const later = (ms, fn) => timers.push(setTimeout(fn, ms));
@@ -34,7 +34,7 @@ function lane(state) {
   for (const k of ['str', 'repr', 'base']) {
     const box = $('lw-l-' + k), st = state[k] || 'idle';
     box.dataset.st = st;
-    $('lw-s-' + k).textContent = { idle: '', skip: '안 봐요', look: '찾는 중', no: '없어요', yes: '찾았어요' }[st];
+    $('lw-s-' + k).textContent = { idle: '', skip: '안 찾아요', look: '찾는 중', no: '없어요', yes: '찾았어요' }[st];
   }
 }
 function glow(k) {
@@ -66,8 +66,8 @@ function run(kind) {
       later(t, () => {
         out(ask.show(x => k === 'base' ? FX.base(x, ask.cell) : FX[k](x)), ask.cell);
         $('lw-msg').textContent = k === 'base'
-          ? '틀에 없어서 파이썬이 정한 기본 모양을 써요. 주소는 실행할 때마다 달라요.'
-          : `틀의 ${k === 'str' ? '__str__' : '__repr__'}이 돌려준 글자를 보여 줘요.`;
+          ? '클래스에 없어서 파이썬이 정한 기본 모양을 써요. 주소는 실행할 때마다 달라요.'
+          : `클래스의 ${k === 'str' ? '__str__' : '__repr__'}이 반환한 글자를 보여 줘요.`;
         busy = false; lockButtons(false);
       });
       break;

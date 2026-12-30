@@ -1,10 +1,10 @@
-"""이 챕터의 실습 칸이에요. pytest가 있는 파이썬으로 돌려요(practice.json을 다시 써요).
+"""이 챕터의 실습 셀이에요. pytest가 있는 파이썬으로 실행해요(practice.json을 다시 써요).
 
     uv run --no-project --with pytest python tools/practice.py
 
-칸마다 처음 코드, 맞는 답(fix), 흔한 틀린 답(wrong)을 실제 pytest로 실행해요. 처음 코드나 틀린 답의 출력이 맞는 답과
-같으면 멈춰요. 같은 코드를 test_*.py 파일로 저장해서 명령으로 돌린 pytest -q의 출력과도 견줘요(걸린 시간만 빼고).
-화면에는 처음 코드와 hint(노란 줄)만 나가요. 브라우저는 Pyodide에 들어 있는 pytest로 돌려요.
+셀마다 처음 코드, 맞는 답(fix), 흔한 틀린 답(wrong)을 실제 pytest로 실행해요. 처음 코드나 틀린 답의 출력이 맞는 답과
+같으면 멈춰요. 같은 코드를 test_*.py 파일로 저장해서 명령으로 실행한 pytest -q의 출력과도 비교해요(걸린 시간만 빼고).
+화면에는 처음 코드와 hint(노란 줄)만 나가요. 브라우저에서는 Pyodide에 들어 있는 pytest를 써요.
 """
 import json
 import os
@@ -48,7 +48,7 @@ sys.stdout = real
 print(json.dumps([out.getvalue().rstrip("\n").split("\n") if out.getvalue() else [], err], ensure_ascii=True))
 '''
 
-# 칸에 적은 코드를 그대로 test_*.py로 저장하고 진짜 pytest를 불러요. 칸의 코드는 실행하는 쪽(cell 함수)의 src에 있어요.
+# 셀에 적은 코드를 그대로 test_*.py로 저장하고 실제 pytest를 호출해요. 셀의 코드는 실행하는 쪽(cell 함수)의 src에 있어요.
 PREP = f'''
 import contextlib
 import io
@@ -98,7 +98,7 @@ def run(before, code):
 
 
 def command(code):
-    """같은 코드를 파일로 저장해서 명령으로 돌려요(uv run pytest -q test_price.py와 같아요)."""
+    """같은 코드를 파일로 저장해서 명령으로 실행해요(uv run pytest -q test_price.py와 같아요)."""
     name = re.search(r'run_pytest\((?:"(.+?)")?\)\s*$', code)[1] or "test_price.py"
     with tempfile.TemporaryDirectory() as d:
         pathlib.Path(d, name).write_text(code[: code.rindex("run_pytest(")].rstrip() + "\n", encoding="utf-8")
@@ -112,7 +112,7 @@ C = []
 
 
 def cell(id, slide, part, title, code, **kw):
-    # 칸마다 흐름을 따로 둬요. 한 흐름으로 이으면 뒤 칸을 돌릴 때 앞 칸의 pytest까지 다시 돌아요
+    # 셀마다 흐름을 따로 둬요. 한 흐름으로 이으면 뒤 셀을 실행할 때 앞 셀의 pytest까지 다시 실행돼요
     C.append({"id": id[0] + "0" + id[1], "chain": id, "page": PAGE[slide], "part": part, "title": "준비", "code": PREP.strip("\n"), "hidden": True})
     C.append({"id": id, "chain": id, "page": PAGE[slide], "part": part, "title": title, "code": code.strip("\n"),
               **{k: ([x.strip("\n") for x in v] if k == "wrong" else v.strip("\n") if isinstance(v, str) else v) for k, v in kw.items()}})
@@ -128,7 +128,7 @@ run_pytest()
 '''
 cell("a1", "names", P1, "pytest가 찾는 이름으로 바꾸기", A1, fix=A1.replace("check_small", "test_small"), wrong=[
     A1.replace("check_small", "check_test"), A1.replace("def check_small_order", "def small_order_test"), A1.replace("check_small", "tset_small")],
-     hint="고쳐 보는 칸이에요. pytest가 테스트를 하나도 못 찾았어요. 함수 이름을 고쳐서 1 passed가 나오게 해요. 맨 아래 run_pytest()는 이 칸을 test_price.py로 저장하고 uv run pytest -q를 치는 일을 대신해요.")
+     hint="코드를 고쳐 봐요. pytest가 테스트를 하나도 못 찾았어요. 함수 이름을 고쳐서 1 passed가 나오게 해요. 맨 아래 run_pytest()는 이 셀을 test_price.py로 저장하고 uv run pytest -q를 실행하는 일을 대신해요.")
 
 # ---- 2. 실패 화면 읽기
 B1 = PRICE["bug"] + '''
@@ -144,7 +144,7 @@ run_pytest()
 '''
 cell("b1", "fix", P2, "실패 화면을 읽고 함수 고치기", B1, fix=B1.replace("total > 10000", "total >= 10000"), wrong=[
     B1.replace("total > 10000", "total => 10000"), B1.replace("total > 10000", "total == 10000"), B1.replace("total > 10000", "total > 10000 - 1").replace("total - 1000", "total - 999")],
-     hint="고쳐 보는 칸이에요. 먼저 그대로 실행해서 E로 시작하는 줄을 찾아요. 만 원 이상이면 1,000원을 깎는 것이 약속이에요. 테스트는 두고 pay만 고쳐서 2 passed가 나오게 해요.")
+     hint="코드를 고쳐 봐요. 먼저 그대로 실행해서 E로 시작하는 줄을 찾아요. 만 원 이상이면 1,000원을 할인하는 것이 규칙이에요. 테스트는 두고 pay만 고쳐서 2 passed가 나오게 해요.")
 
 B2 = PRICE["fixed"].replace("total - 1000", "total - 100") + '''
 
@@ -155,7 +155,7 @@ run_pytest()
 '''
 cell("b2", "whowrong", P2, "언제나 통과하는 테스트 고치기", B2, fix=B2.replace("    pay(15000) ==", "    assert pay(15000) =="), wrong=[
     B2.replace("    pay(15000) ==", "    print(pay(15000)) =="), B2.replace("    pay(15000) ==", "    return pay(15000) ==")],
-     hint="고쳐 보는 칸이에요. 100원만 깎는 틀린 함수인데도 1 passed가 나와요. 견주기만 하고 확인하지 않아서 그래요. 함수는 두고 테스트에 낱말 하나를 더해서, 틀린 함수가 실패로 드러나게 해요.")
+     hint="코드를 고쳐 봐요. 100원만 할인하는 틀린 함수인데도 1 passed가 나와요. 두 값을 비교만 하고 결과를 확인하지 않았기 때문이에요. 함수는 두고 테스트에 단어 하나를 추가해서 실패가 나오게 해요.")
 
 # ---- 3. 값만 바꿔 여러 번
 C1 = "import pytest\n\n\n" + PRICE["bug"] + '''
@@ -170,9 +170,9 @@ def test_pay(total, want):
 run_pytest()
 '''
 LAST = "    (15000, 14000),\n"
-cell("c1", "param", P3, "버그를 잡는 값 한 줄 더하기", C1, fix=C1.replace(LAST, LAST + "    (10000, 9000),\n"), wrong=[
+cell("c1", "param", P3, "버그를 찾는 값 한 줄 추가하기", C1, fix=C1.replace(LAST, LAST + "    (10000, 9000),\n"), wrong=[
     C1.replace(LAST, LAST + "    (9999, 9999),\n"), C1.replace(LAST, LAST + "    (10001, 9001),\n"), C1.replace(LAST, LAST + "    (10000, 10000),\n")],
-     hint="고쳐 보는 칸이에요. pay에는 만 원 이상이어야 할 자리에 >가 적혀 있는데 두 값으로는 드러나지 않아요. 함수는 두고 표 맨 아래에 (금액, 낼 돈) 한 줄을 더해서 이 버그를 실패로 드러나게 해요.")
+     hint="코드를 고쳐 봐요. pay에는 만 원 이상이어야 할 자리에 >가 적혀 있는데 두 값으로는 찾을 수 없어요. 함수는 두고 리스트 맨 아래에 (주문 금액, 결제 금액) 한 줄을 추가해서 이 버그 때문에 실패가 나오게 해요.")
 
 C2 = "import pytest\n\n\n" + PRICE["order"] + '''
 
@@ -185,7 +185,7 @@ run_pytest()
 '''
 cell("c2", "order", P3, "실패한 값 두 개로 원인 찾기", C2, fix=C2.replace(PRICE["order"], PRICE["two"]), wrong=[
     C2.replace("total >= 50000", "total > 50000"), C2.replace("total >= 10000", "total > 10000"), C2.replace("total - 1000\n", "total - 5000\n")],
-     hint="고쳐 보는 칸이에요. 실행하면 5만 원과 7만 원만 틀려요. 두 값이 어느 줄에서 return하는지 짚어 보고, if 두 개의 순서를 바꿔서 5 passed가 나오게 해요.")
+     hint="코드를 고쳐 봐요. 실행하면 5만 원과 7만 원만 틀려요. 두 값이 어느 줄에서 return하는지 찾아보고, if 두 개의 순서를 바꿔서 5 passed가 나오게 해요.")
 
 # ---- 4. 오류가 나야 맞을 때
 D1 = "import pytest\n\n\n" + PRICE["raise"] + '''
@@ -198,7 +198,7 @@ run_pytest()
 CALL = "    pay(-500)\n"
 cell("d1", "raises", P4, "오류가 나면 통과하게 만들기", D1, fix=D1.replace(CALL, "    with pytest.raises(ValueError):\n        pay(-500)\n"), wrong=[
     D1.replace(CALL, "    with pytest.raises(TypeError):\n        pay(-500)\n"), D1.replace(CALL, "    assert pay(-500) == ValueError\n"), D1.replace(CALL, "    with pytest.raises(ValueError):\n        pass\n    pay(-500)\n")],
-     hint="고쳐 보는 칸이에요. 음수 금액에 ValueError를 내는 함수는 맞게 움직였는데 테스트가 실패로 끝나요. pay(-500)을 pytest.raises(ValueError)로 감싸서 1 passed가 나오게 해요.")
+     hint="코드를 고쳐 봐요. 음수 금액에 ValueError를 내는 함수는 맞게 동작했는데 테스트가 실패해요. pay(-500)을 pytest.raises(ValueError)로 감싸서 1 passed가 나오게 해요.")
 
 D2 = "import pytest\n\n\n" + PRICE["raise"] + '''
 
@@ -208,29 +208,29 @@ def test_minus_is_an_error():
 
 run_pytest()
 '''
-cell("d2", "wide", P4, "너무 넓게 받아서 숨은 오타 드러내기", D2, fix=D2.replace("raises(Exception)", "raises(ValueError)"), wrong=[
+cell("d2", "wide", P4, "Exception 때문에 놓친 오타 찾기", D2, fix=D2.replace("raises(Exception)", "raises(ValueError)"), wrong=[
     D2.replace("raises(Exception)", "raises(NameError)"), D2.replace("raises(Exception)", "raises(ValueError)").replace("pya(", "pay(")],
-     hint="고쳐 보는 칸이에요. pay를 pya로 잘못 적었는데도 통과해요. 오타는 그대로 두고 pytest.raises 괄호 안만 좁혀서, 이 오타가 실패로 드러나게 해요.")
+     hint="코드를 고쳐 봐요. pay를 pya로 잘못 적었는데도 통과해요. 오타는 그대로 두고 pytest.raises 괄호 안의 오류 이름만 바꿔서, 이 오타 때문에 실패가 나오게 해요.")
 
 # ---- 5. 고장 난 코드 찾기
-TWO = TEAM["both"][TEAM["both"].index("# 메뉴마다"):TEAM["both"].index("def main")].rstrip("\n") + "\n"
+TWO = TEAM["both"][TEAM["both"].index("# 상품마다"):TEAM["both"].index("def main")].rstrip("\n") + "\n"
 E1 = TWO + '''
 
-def test_same_menu_is_added_up():
-    orders = [("라떼", 5000, 1), ("모카", 5500, 1), ("라떼", 5000, 2)]
-    assert sales_by_menu(orders) == {"라떼": 15000, "모카": 5500}
+def test_same_product_is_added_up():
+    orders = [("볼펜", 5000, 1), ("필통", 5500, 1), ("볼펜", 5000, 2)]
+    assert sales_by_product(orders) == {"볼펜": 15000, "필통": 5500}
 
 
 def test_same_amount_stays():
-    assert at_least({"라떼": 5000, "모카": 5500}, 5500) == {"모카": 5500}
+    assert at_least({"볼펜": 5000, "필통": 5500}, 5500) == {"필통": 5500}
 
 run_pytest("test_report.py")
 '''
-SUM, MIN = ("sales[menu] = price * qty", "sales[menu] = sales.get(menu, 0) + price * qty"), ("won > minimum", "won >= minimum")
+SUM, MIN = ("sales[product] = price * qty", "sales[product] = sales.get(product, 0) + price * qty"), ("won > minimum", "won >= minimum")
 assert E1.count(SUM[0]) == 1 and E1.count(MIN[0]) == 1 and SUM[1] in REPORT and MIN[1] in REPORT
-cell("e1", "caught", P5, "동료가 고친 함수 두 개 되살리기", E1, fix=E1.replace(*SUM).replace(*MIN), wrong=[
-    E1.replace(*SUM), E1.replace(*MIN), E1.replace(SUM[0], "sales[menu] += price * qty").replace(*MIN)],
-     hint="고쳐 보는 칸이에요. 두 테스트의 E 줄을 읽고 함수마다 한 줄씩 고쳐요. 무엇이 맞는지는 함수 위 주석에 적혀 있어요. 2 passed가 나오게 해요.")
+cell("e1", "caught", P5, "동료가 잘못 고친 함수 두 개 고치기", E1, fix=E1.replace(*SUM).replace(*MIN), wrong=[
+    E1.replace(*SUM), E1.replace(*MIN), E1.replace(SUM[0], "sales[product] += price * qty").replace(*MIN)],
+     hint="코드를 고쳐 봐요. 두 테스트의 E 줄을 읽고 함수마다 한 줄씩 고쳐요. 무엇이 맞는지는 함수 위 주석에 적혀 있어요. 2 passed가 나오게 해요.")
 
 out, before = [], [PREP.strip("\n")]
 for c in C:
@@ -244,14 +244,14 @@ for c in C:
         sys.exit(f"{c['id']}: 처음 코드가 이미 맞거나 맞는 답이 오류로 끝나요 {expect}")
     for code, got in ((c["code"], first), (c["fix"], expect)):
         if command(code) != got:
-            sys.exit(f"{c['id']}: 명령으로 돌린 pytest와 출력이 달라요\n" + "\n".join(command(code)) + "\n---\n" + "\n".join(got))
+            sys.exit(f"{c['id']}: 명령으로 실행한 pytest와 출력이 달라요\n" + "\n".join(command(code)) + "\n---\n" + "\n".join(got))
     print(f"{c['id']} {c['title']}\n  처음 {first[-1]}\n  맞는 답 {expect[-1]}")
     for w in c["wrong"]:
         got = run(before, w)[0]
         if w == c["code"] or got == expect:
             sys.exit(f"{c['id']}: 틀린 답이 맞는 답과 같은 출력을 내거나 처음 코드와 같아요\n{w}")
-        if not got[-1].startswith("SyntaxError") and command(w) != got:  # 문법 오류는 칸이 먼저 멈춰요
-            sys.exit(f"{c['id']}: 틀린 답의 출력이 명령으로 돌린 pytest와 달라요\n" + "\n".join(command(w)) + "\n---\n" + "\n".join(got))
+        if not got[-1].startswith("SyntaxError") and command(w) != got:  # 문법 오류는 셀이 먼저 멈춰요
+            sys.exit(f"{c['id']}: 틀린 답의 출력이 명령으로 실행한 pytest와 달라요\n" + "\n".join(command(w)) + "\n---\n" + "\n".join(got))
         print(f"  틀린 답 {got[-1]}")
     out.append({**d, "expect": expect, "diff": c["hint"]})
 import pytest  # noqa: E402
@@ -260,4 +260,4 @@ f = HERE.parent / "practice.json"
 f.write_text(json.dumps({"v": 1, "kind": "python", "packages": ["pytest", "packaging"],
                          "source": f"176-pytest/tools/practice.py의 맞는 답을 실제 pytest {pytest.__version__}로 실행한 출력이에요. 걸린 시간은 뺐어요.", "cells": out},
                         ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-print("칸", sum("expect" in c for c in out), "개, Python", sys.version.split()[0], "pytest", pytest.__version__)
+print("셀", sum("expect" in c for c in out), "개, Python", sys.version.split()[0], "pytest", pytest.__version__)

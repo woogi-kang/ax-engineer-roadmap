@@ -29,102 +29,102 @@ def run(cells, timeout=None):
 
 
 print("=== 1. 왜 필요한가")
-run(['''b1 = {"flavor": "팥", "price": 1000}
-b2 = {"flavor": "슈크림", "price": 1200}
+run(['''p1 = {"name": "연필", "price": 1000}
+p2 = {"name": "지우개", "price": 1200}
 
-def intro(bread):
-    print(bread["flavor"], "붕어빵", bread["price"], "원")
+def intro(product):
+    print(product["name"], product["price"], "원")
 
-intro(b1)
-intro(b2)''',
-     '''b3 = {"flavr": "피자", "price": 1500}
-intro(b3)''',
+intro(p1)
+intro(p2)''',
+     '''p3 = {"nmae": "자", "price": 1500}
+intro(p3)''',
      '''print(type(3))
-print(type("팥"))
+print(type("연필"))
 print(type([1, 2]))''',
      '''xs = [1, 2]
 xs.append(3)
 print(xs)
 print("Pat".lower())'''])
 
-print("=== 2. 가장 작은 틀")
-run(['''class Bread:
+print("=== 2. 가장 작은 클래스")
+run(['''class Product:
     pass
 
-a = Bread()
-b = Bread()
+a = Product()
+b = Product()
 print(type(a))''',
-     '''a.flavor = "팥"
+     '''a.name = "연필"
 a.price = 1000
-b.flavor = "슈크림"
+b.name = "지우개"
 b.price = 1200
-print(a.flavor, a.price)
-print(b.flavor, b.price)''',
-     '''c = Bread()
-c.flavor = "피자"
+print(a.name, a.price)
+print(b.name, b.price)''',
+     '''c = Product()
+c.name = "자"
 print(c.price)'''])
 
 print("=== 3. self와 __init__")
-run(['''class Bread:
+run(['''class Product:
     pass
 
-def setup(bread, flavor, price):
-    bread.flavor = flavor
-    bread.price = price
+def setup(product, name, price):
+    product.name = name
+    product.price = price
 
-a = Bread()
-setup(a, "팥", 1000)
-print(a.flavor, a.price)''',
-     '''class Bread:
-    def __init__(self, flavor, price):
-        self.flavor = flavor
+a = Product()
+setup(a, "연필", 1000)
+print(a.name, a.price)''',
+     '''class Product:
+    def __init__(self, name, price):
+        self.name = name
         self.price = price
 
-a = Bread("팥", 1000)
-print(a.flavor, a.price)''',
-     '''class Bread:
-    def __init__(self, flavor, price):
-        print("반죽 붓는 중:", flavor)
-        self.flavor = flavor
+a = Product("연필", 1000)
+print(a.name, a.price)''',
+     '''class Product:
+    def __init__(self, name, price):
+        print("상품 만드는 중:", name)
+        self.name = name
         self.price = price
 
-a = Bread("팥", 1000)
-b = Bread("슈크림", 1200)
-print(a.flavor, b.flavor)''',
-     '''class Bread:
-    def __init__(self, flavor, price):
-        flavor = flavor
+a = Product("연필", 1000)
+b = Product("지우개", 1200)
+print(a.name, b.name)''',
+     '''class Product:
+    def __init__(self, name, price):
+        name = name
         price = price
 
-a = Bread("팥", 1000)
-print(a.flavor)''',
-     '''class Bread:
-    def __init__(self, flavor, price):
-        self.flavor = flavor
+a = Product("연필", 1000)
+print(a.name)''',
+     '''class Product:
+    def __init__(self, name, price):
+        self.name = name
         self.price = price
-        self.baked = False
+        self.sold_out = False
 
-a = Bread("팥", 1000)
-print(a.flavor, a.price, a.baked)'''])
+a = Product("연필", 1000)
+print(a.name, a.price, a.sold_out)'''])
 
 print("=== 4. 메서드")
-run(['''class Bread:
-    def __init__(self, flavor, price):
-        self.flavor = flavor
+run(['''class Product:
+    def __init__(self, name, price):
+        self.name = name
         self.price = price
 
     def intro(self):
-        print(self.flavor, "붕어빵", self.price, "원")
+        print(self.name, self.price, "원")
 
-a = Bread("팥", 1000)
-b = Bread("슈크림", 1200)
+a = Product("연필", 1000)
+b = Product("지우개", 1200)
 a.intro()
 b.intro()''',
-     '''Bread.intro(a)
-Bread.intro(b)''',
-     '''class Bread:
-    def __init__(self, flavor, price):
-        self.flavor = flavor
+     '''Product.intro(a)
+Product.intro(b)''',
+     '''class Product:
+    def __init__(self, name, price):
+        self.name = name
         self.price = price
 
     def discount(self, won):
@@ -133,68 +133,68 @@ Bread.intro(b)''',
     def total(self, qty):
         return self.price * qty
 
-a = Bread("팥", 1000)
-b = Bread("슈크림", 1200)
+a = Product("연필", 1000)
+b = Product("지우개", 1200)
 a.discount(200)
 print(a.price, b.price)
 print(a.total(3))'''])
 
 print("=== 5. 오류와 함정")
-run(['''class Bread:
-    def __init__(self, flavor, price):
-        self.flavor = flavor
+run(['''class Product:
+    def __init__(self, name, price):
+        self.name = name
         self.price = price
 
     def intro():
-        print("붕어빵")
+        print("상품")
 
-a = Bread("팥")''',
-     '''a = Bread("팥", 1000)
+a = Product("연필")''',
+     '''a = Product("연필", 1000)
 a.intro()''',
-     '''class Bread:
-    def _init_(self, flavor, price):
-        self.flavor = flavor
+     '''class Product:
+    def _init_(self, name, price):
+        self.name = name
         self.price = price
 
-a = Bread("팥", 1000)''',
-     '''class Bread:
-    def __init__(self, flavor, price):
-        self.flavor = flavor
+a = Product("연필", 1000)''',
+     '''class Product:
+    def __init__(self, name, price):
+        self.name = name
         self.price = price
 
-a = Bread("팥", 1000)
+a = Product("연필", 1000)
 print(a)''',
-     '''class Bread:
-    def __init__(self, flavor, price):
-        self.flavor = flavor
+     '''class Product:
+    def __init__(self, name, price):
+        self.name = name
         self.price = price
 
     def intro(self):
-        print(flavor, "붕어빵")
+        print(price, "원")
 
-a = Bread("팥", 1000)
+a = Product("연필", 1000)
 a.intro()''',
-     '''a = Bread
+     '''a = Product
 a.intro()''',
-     '''a = Bread("팥", 1000)
-print(a.flavr)'''])
+     '''a = Product("연필", 1000)
+print(a.nmae)'''])
 
 print("=== 6. 실습")
-run(['''class Bread:
-    def __init__(self, flavor, price):
-        self.flavor = flavor
+run(['''class Product:
+    def __init__(self, name, price):
+        self.name = name
         self.price = price
 
     def intro(self):
-        print(self.flavor, "붕어빵", self.price, "원")
+        print(self.name, self.price, "원")
 
-order = [Bread("팥", 1000), Bread("슈크림", 1200), Bread("팥", 1000)]
-for b in order:
-    b.intro()
-total = sum([b.price for b in order])
+order = [Product("연필", 1000), Product("지우개", 1200), Product("연필", 1000)]
+for p in order:
+    p.intro()
+total = sum([p.price for p in order])
 print("합계", total, "원")''',
-     '''class Drink:
-    def __init__(self, name, price, size="M"):
+     '''class Notebook:
+    def __init__(self, name, price, size="A5"):
         self.name = name
         self.price = price
         self.size = size
@@ -202,23 +202,23 @@ print("합계", total, "원")''',
     def label(self):
         return f"{self.name}({self.size}) {self.price:,}원"
 
-d1 = Drink("latte", 5000)
-d2 = Drink("tea", 4000, "L")
-print(d1.label())
-print(d2.label())''',
-     '''class Card:
+n1 = Notebook("lined", 5000)
+n2 = Notebook("grid", 4000, "A4")
+print(n1.label())
+print(n2.label())''',
+     '''class Member:
     def __init__(self, name):
         self.name = name
-        self.stamps = 0
+        self.points = 0
 
     def add(self):
-        self.stamps = self.stamps + 1
+        self.points = self.points + 1
 
-kim = Card("kim")
-lee = Card("lee")
+kim = Member("kim")
+lee = Member("lee")
 kim.add()
 kim.add()
 kim.add()
 lee.add()
-print(kim.name, kim.stamps)
-print(lee.name, lee.stamps)'''])
+print(kim.name, kim.points)
+print(lee.name, lee.points)'''])

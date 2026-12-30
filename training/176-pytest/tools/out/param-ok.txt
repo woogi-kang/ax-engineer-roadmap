@@ -3,9 +3,9 @@ $ uv run pytest -q
 5 passed in 0.01s
 $ uv run pytest -v
 ============================= test session starts ==============================
-platform darwin -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0 -- /Users/haneul/cafe-report/.venv/bin/python
+platform darwin -- Python 3.15.3, pytest-9.2.0, pluggy-1.7.0 -- /Users/haneul/shop-report/.venv/bin/python
 cachedir: .pytest_cache
-rootdir: /Users/haneul/cafe-report
+rootdir: /Users/haneul/shop-report
 configfile: pyproject.toml
 collected 5 items                                                              
 

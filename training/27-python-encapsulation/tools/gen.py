@@ -1,10 +1,10 @@
 """Generates every slide of the encapsulation deck (27) and slides/deck.json.
 
-Story: the 도장 카드 from chapters 24 to 26 lets anyone write kim.stamps = 100. Part 2 puts one underscore on the slot
-(_stamps): a promise, not a lock. Part 3 uses two underscores on a Secret's password: Python renames it to
-_Secret__password, so mypass.__password fails but mypass._Secret__password still reads it. Part 4 opens a door with a
+Story: the Member class from chapters 24 to 26 lets anyone write kim.points = 100. Part 2 puts one underscore on the
+attribute (_points): a convention that Python does not enforce. Part 3 uses two underscores on a Secret's password: Python
+renames it to _Secret__password, so mypass.__password fails but mypass._Secret__password still reads it. Part 4 adds a
 getter and a setter that checks the value, then writes the same with @property and @password.setter. Part 5 collects the
-usual traps, part 6 is a stamp card that stops at 10 and a kiosk password that changes only with the old one.
+usual traps, part 6 is a Member whose points stop at 10 and an admin password that changes only with the old one.
 Every cell and output comes from tools/demo.sh (tools/run_nb.py runs the cells with the project kernel).
 
 Layout rules (Stageshow skill and tools/DESIGN.md): one focal object per slide (the code cell at 30px, pictures smaller),
@@ -36,9 +36,9 @@ K3, K3BG = TEAL, "#E2F2F3"
 K4, K4BG = "#A23B72", "#F6E7EF"
 K5, K5BG = RED, "#F8E6E6"
 K6, K6BG = PUR, "#ECE7F8"
-BR, BRBG = "#9A5B13", "#FBF0E0"      # 붕어빵 (an object)
-MD, MDBG = "#5B4636", "#EFE8DF"      # 틀 (the class)
-CR, CRBG = "#2F7D6B", "#E3F2EE"      # 슈크림 붕어빵 (child class)
+BR, BRBG = "#9A5B13", "#FBF0E0"      # an object
+MD, MDBG = "#5B4636", "#EFE8DF"      # the class
+CR, CRBG = "#2F7D6B", "#E3F2EE"      # child class
 W_ = "#E6E9EF"
 REAL = " 출력은 실제로 실행한 결과예요."
 
@@ -230,8 +230,8 @@ def mfix(left, top, sid, bad, good, order, size=30, label=None):
     return "".join(o)
 
 
-def obj(name, rows, left, top, w=440, color=BR, bg=BRBG, cls="Bread", attrs="", sid=None, rh=60, empty=None, fs=28, vid=None, kw="44%"):
-    """A 붕어빵 (object) as a card: its name on a band, one line per attribute.
+def obj(name, rows, left, top, w=440, color=BR, bg=BRBG, cls="Product", attrs="", sid=None, rh=60, empty=None, fs=28, vid=None, kw="44%"):
+    """An object as a card: its name on a band, one line per attribute.
     rows: (attribute, value) or (attribute, value, row background). value None draws an empty dashed slot."""
     idp = f' id="{sid}"' if sid else ""
     vid = vid or {}
@@ -258,12 +258,12 @@ def obj_h(n, rh=60):
 
 
 def mold(left, top, w, title, lines, attrs="", color=MD, bg=MDBG, fs=30, tfs=34, sid=None, h=None):
-    """A 붕어빵 틀 (class): a thick dashed frame, the class line on top, what it holds inside."""
+    """A class: a thick dashed frame, the class line on top, what it holds inside."""
     idp = f' id="{sid}"' if sid else ""
     hh = f"height:{h}px;" if h else ""
     body = "".join(p(f"font-family:{MONO};font-size:{fs}px;font-weight:700;line-height:1.5;color:{INK};white-space:pre", e(l) if l else "&#160;") for l in lines)
     return (f'<div{idp}{attrs} style="position:absolute;left:{left}px;top:{top}px;width:{w}px;{hh}background:{bg};border:6px dashed {color};border-radius:30px;padding:24px 34px;display:flex;flex-direction:column;gap:10px">'
-            + '<div style="display:flex;flex-direction:row;align-items:center;gap:14px">' + p(f"font-size:22px;font-weight:700;color:#FFFFFF;background:{color};border-radius:10px;padding:4px 14px", "틀")
+            + '<div style="display:flex;flex-direction:row;align-items:center;gap:14px">' + p(f"font-size:22px;font-weight:700;color:#FFFFFF;background:{color};border-radius:10px;padding:4px 14px", "클래스")
             + p(f"font-family:{MONO};font-size:{tfs}px;font-weight:700;color:{color};white-space:pre", e(title)) + '</div>'
             + f'<div style="display:flex;flex-direction:column">{body}</div></div>')
 
@@ -365,8 +365,8 @@ def slot_row(left, top, label, items, order, lw=360, w=200, h=72, fs=26):
 
 
 
-CD, CDBG = "#1E5FA8", "#E5EEF8"      # 도장 카드 (Card)
-SC, SCBG = "#3F4A63", "#E7EAF0"      # 비밀 금고 (Secret)
+CD, CDBG = "#1E5FA8", "#E5EEF8"      # 회원 (Member)
+SC, SCBG = "#3F4A63", "#E7EAF0"      # 비밀번호 (Secret)
 EB1 = "1. 왜 필요한가"
 EB2 = "2. 밑줄 하나 _"
 EB3 = "3. 밑줄 두 개 __"
@@ -406,8 +406,8 @@ def spot_block(order, left, top, i, n, w=1728):
 # ---------- cover ----------
 cover([("class Secret:", "#C7B8F2"), ("    def __init__(self):", W_), ("        self.__password = 1234", "#F2C48D"), ("", W_),
        ("mypass = Secret()", W_), ("print(mypass._Secret__password)", "#8FD8DE"), ("# 1234", "#B8E8BE")],
-      "캡슐화와<br>property", "칸은 안에 두고<br>문으로만 드나들기",
-      "클래스 네 번째 챕터예요. 13강부터 15강까지 만든 붕어빵 틀과 도장 카드는 밖에서 아무 칸이나 바로 바꿀 수 있었어요. 이번에는 칸을 안에 감춰 두고, 메서드라는 문으로만 꺼내고 바꾸게 만들어요. 이걸 캡슐화라고 불러요. 밑줄 하나, 밑줄 두 개, getter와 setter, property를 차례로 봐요. 오른쪽 코드처럼 밑줄 두 개로 숨겨도 우회하는 길이 있다는 것까지 봐요.", h1size=96)
+      "캡슐화와<br>property", "값을 검사한 뒤에만<br>속성 바꾸기",
+      "클래스를 다루는 네 번째 강의예요. 13강부터 15강까지 만든 상품과 회원 클래스는 밖에서 어떤 속성이든 바로 바꿀 수 있었어요. 이번에는 메서드로만 속성을 읽고 바꾸게 만들어요. 이 방법을 캡슐화라고 해요. 밑줄 하나, 밑줄 두 개, getter와 setter, property 순서로 배워요. 밑줄 두 개를 붙여도 오른쪽 코드처럼 밖에서 읽는 방법이 남아 있다는 점도 확인해요.", h1size=96)
 
 # ---------- ready ----------
 o = [sec("ready")] + head("들어가기", "15강에서 이어서 해요", JP)
@@ -427,124 +427,124 @@ steps_ = [p(f"font-size:32px;color:{INK}", "VS Code로 hello-uv 폴더 열기"),
 for i, inner in enumerate(steps_):
     o.append(f'<div style="position:absolute;left:1000px;top:{352 + i * 120}px;width:824px;height:104px;display:flex;flex-direction:row;align-items:center;gap:18px">' + num(i + 1, JP, 40) + inner + '</div>')
 o.append('</div>')
-o.append(caption("기억이 안 나면 왼쪽에 적힌 챕터를 먼저 다시 봐요.", 900, 3))
-W("ready", o, "터미널과 Git 10강에서 만든 hello-uv 폴더를 VS Code로 열고 basics.ipynb를 다시 열어요. 13강의 도장 카드에서 이어서 해요. 메서드 안에서 if로 값을 막는 건 14강에서, 상속과 super는 15강에서 배웠어요. 3파트에서 객체 속을 딕셔너리로 들여다보니 4강의 딕셔너리 모양도 떠올려 두세요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요.")
+o.append(caption("기억이 안 나면 왼쪽에 적힌 강의를 먼저 다시 보세요.", 900, 3))
+W("ready", o, "터미널과 Git 10강에서 만든 hello-uv 폴더를 VS Code로 열고 basics.ipynb를 다시 열어요. 13강에서 만든 회원 클래스 Member를 이어서 써요. 메서드 안에서 if로 값을 막는 방법은 14강에서, 상속과 super는 15강에서 배웠어요. 3파트에서 객체의 속성을 딕셔너리 모양으로 출력하니 4강의 딕셔너리도 떠올려 두세요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요.")
 
 # ---------- part 1 ----------
-o = [sec("w-why")] + head(EB1, "도장 수를 밖에서 아무 값으로나 바꿀 수 있어요", K1)
-WY = ["class Card:", "    def __init__(self, name):", "        self.name = name", "        self.stamps = 0", "", "    def add(self):", "        self.stamps = self.stamps + 1", "",
-      'kim = Card("kim")', "kim.add()", "kim.stamps = 100", "print(kim.name, kim.stamps)"]
+o = [sec("w-why")] + head(EB1, "회원 포인트를 밖에서 아무 값으로나 바꿀 수 있어요", K1)
+WY = ["class Member:", "    def __init__(self, name):", "        self.name = name", "        self.points = 0", "", "    def add(self):", "        self.points = self.points + 1", "",
+      'kim = Member("kim")', "kim.add()", "kim.points = 100", "print(kim.name, kim.points)"]
 FW = 1170
 o += cell({"id": "c-w1", "lines": WY, "n": 1, "out": ["kim 100"]}, 96, T, FW)
 T2 = cell_bottom(T, {"lines": WY, "out": [1]}) + 30
-o += cell({"id": "c-w2", "lines": ["kim.stamps = -5", "print(kim.name, kim.stamps)"], "n": 2, "out": ["kim -5"], "attrs": at(3)}, 96, T2, FW)
+o += cell({"id": "c-w2", "lines": ["kim.points = -5", "print(kim.name, kim.points)"], "n": 2, "out": ["kim -5"], "attrs": at(3)}, 96, T2, FW)
 o.append(hl(96, T, FW, 5, 2, "run", 1))
-o.append(tag(tx(96, [WY[6]], 30), ly(T, 5.5), "도장은 add()로 한 개씩", GR, 1))
+o.append(tag(tx(96, [WY[6]], 30), ly(T, 5.5), "포인트는 add()로 1점씩", GR, 1))
 o.append(hl(96, T, FW, 10, 1, "err", 2))
-o.append(tag(tx(96, [WY[10]], 30), ly(T, 10), "직접 100을 넣었어요", RED, 2))
+o.append(tag(tx(96, [WY[10]], 30), ly(T, 10), "100을 직접 저장했어요", RED, 2))
 o.append(hl(96, T2, FW, 0, 1, "err", 3))
-o.append(tag(tx(96, ["kim.stamps = -5"], 30), ly(T2, 0), "음수도 들어가요", RED, 3))
+o.append(tag(tx(96, ["kim.points = -5"], 30), ly(T2, 0), "음수도 저장돼요", RED, 3))
 RX, RW = 1290, 534
-o.append(obj("kim", [("name", '"kim"'), ("stamps", "-5")], RX, T, RW, cls="Card", color=CD, bg=CDBG, vid={"stamps": ' id="w-st" data-start="1"'}))
+o.append(obj("kim", [("name", '"kim"'), ("points", "-5")], RX, T, RW, cls="Member", color=CD, bg=CDBG, vid={"points": ' id="w-st" data-start="1"'}))
 o.append(text(2, "w-st", "100"))
 o.append(text(3, "w-st", "-5"))
-o.append(tag(RX, T + obj_h(2) + 80, "카드에는 오류도 경고도 없어요", RED, 4, lead=False, w=RW, size=32))
-o.append(tag(RX, T + obj_h(2) + 170, "도장 열 개를 모으지 않고도\n다 채울 수 있어요", INK, 4, lead=False, w=RW, size=32, ex=DELAY(200)))
-W("w-why", o, "13강에서 만든 도장 카드예요. 도장은 add()로 한 개씩 찍기로 했어요. 그런데 kim.stamps = 100처럼 밖에서 칸에 바로 넣어도 아무 말이 없어요. 음수를 넣어도 그대로 들어가요. 오른쪽 kim 카드의 stamps 칸이 1에서 100, -5로 바뀌는 걸 보세요. 카드를 만든 사람은 add()로만 바꾸라고 생각했지만, 코드에는 그 약속이 어디에도 없어요. 이번 챕터는 이 칸을 안으로 감추는 방법을 배워요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p1", "왜 필요한가"))
+o.append(tag(RX, T + obj_h(2) + 80, "오류도 경고도 나오지 않아요", RED, 4, lead=False, w=RW, size=32))
+o.append(tag(RX, T + obj_h(2) + 170, "한 번만 적립했는데\n포인트가 100점, -5점이 돼요", INK, 4, lead=False, w=RW, size=32, ex=DELAY(200)))
+W("w-why", o, "13강에서 만든 회원 클래스예요. 포인트는 add()로 1점씩 적립하기로 했어요. 그런데 kim.points = 100처럼 밖에서 속성에 값을 바로 저장해도 오류가 나지 않아요. 음수도 그대로 저장돼요. 오른쪽에서 kim의 points가 1에서 100, -5로 바뀌는 걸 보세요. 실무에서는 환불 코드처럼 다른 파일에 있는 코드가 포인트를 직접 고쳐서 이런 일이 생겨요. 클래스를 만든 사람은 add()로만 바꾸라고 생각했어도, 코드를 읽는 사람은 그 사실을 알 수 없어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p1", "왜 필요한가"))
 
-o = [sec("w-big")] + head(EB1, "칸은 안에 감추고, 메서드라는 문으로만 드나들어요", K1)
+o = [sec("w-big")] + head(EB1, "속성은 클래스 안에 두고, 밖에서는 메서드로 바꿔요", K1)
 BX, BY, BW, BH = 1000, 230, 824, 560
 o.append(f'<div id="wb-obj" style="position:absolute;left:{BX}px;top:{BY}px;width:{BW}px;height:{BH}px;background:{CDBG};border:6px dashed {CD};border-radius:36px"></div>')
-o.append(p(f"position:absolute;left:{BX + 40}px;top:{BY + 30}px;font-family:{MONO};font-size:34px;font-weight:700;color:{CD}", "kim (Card)"))
-o.append(p(f"position:absolute;left:{BX + 250}px;top:{BY + 220}px;width:480px;height:120px;background:{CARD};border:3px solid {LINE};border-radius:18px;font-family:{MONO};font-size:44px;font-weight:700;line-height:114px;text-align:center;color:{INK}", "__stamps  2", ' id="wb-slot"'))
-o.append(p(f"position:absolute;left:{BX + 250}px;top:{BY + 360}px;width:480px;text-align:center;font-size:26px;font-weight:700;color:{SUB}", "속 칸: 밖에서 안 보여요", at(1, "fade")))
-# the door on the left wall
+o.append(p(f"position:absolute;left:{BX + 40}px;top:{BY + 30}px;font-family:{MONO};font-size:34px;font-weight:700;color:{CD}", "kim (Member)"))
+o.append(p(f"position:absolute;left:{BX + 250}px;top:{BY + 220}px;width:480px;height:120px;background:{CARD};border:3px solid {LINE};border-radius:18px;font-family:{MONO};font-size:44px;font-weight:700;line-height:114px;text-align:center;color:{INK}", "__points  2", ' id="wb-slot"'))
+o.append(p(f"position:absolute;left:{BX + 250}px;top:{BY + 360}px;width:480px;text-align:center;font-size:26px;font-weight:700;color:{SUB}", "클래스 안에서만 쓰는 속성", at(1, "fade")))
+# the add() method, a green bar on the left edge
 DY = BY + 230
 o.append(f'<div{at(2)} style="position:absolute;left:{BX - 26}px;top:{DY}px;width:52px;height:140px;background:{GR};border-radius:14px"></div>')
-o.append(p(f"position:absolute;left:{BX + 40}px;top:{DY + 40}px;font-size:28px;font-weight:700;color:{GR};white-space:nowrap", "문 = 메서드", at(2, "fade") + DELAY(150)))
+o.append(p(f"position:absolute;left:{BX + 40}px;top:{DY + 40}px;font-size:28px;font-weight:700;color:{GR};white-space:nowrap", "add()", at(2, "fade") + DELAY(150)))
 # outside code
 o.append(p(f"position:absolute;left:96px;top:{BY + 20}px;font-size:30px;font-weight:700;color:{SUB}", "밖의 코드"))
-o.append(code_big(96, DY - 110, "kim.stamps = 100", 36, RED, at(3)))
+o.append(code_big(96, DY - 110, "kim.points = 100", 36, RED, at(3)))
 o.append(harrow(560, DY - 100, 400, RED, WIPE(3)))
 o.append(p(f"position:absolute;left:{BX - 60}px;top:{DY - 128}px;font-size:56px;font-weight:900;color:{RED}", "✕", at(3, "fade") + DELAY(400)))
-o.append(tag(96, DY - 28, "속 칸은 안 바뀌어요", RED, 3, lead=False, ex=DELAY(400)))
+o.append(tag(96, DY - 28, "__points는 안 바뀌어요", RED, 3, lead=False, ex=DELAY(400)))
 o.append(code_big(96, DY + 50, "kim.add()", 36, GR, at(4)))
 o.append(harrow(340, DY + 60, 600, GR, WIPE(4)))
 o.append(pulse(4, "wb-slot"))
-o.append(tag(96, DY + 170, "문 안에서 검사한 뒤에 칸을 바꿔요", GR, 4, lead=False, ex=DELAY(400)))
+o.append(tag(96, DY + 170, "메서드가 검사한 뒤에 값을 바꿔요", GR, 4, lead=False, ex=DELAY(400)))
 # three tools, one line each
-LG = [("_stamps", "2파트: 밑줄 하나, 손대지 말자는 약속"), ("__stamps", "3파트: 밑줄 두 개, 이름이 바뀌어 숨어요"), ("get_, set_, property", "4파트: 꺼내고 넣는 문 만들기")]
+LG = [("_points", "2파트: 밑줄 하나, 안에서만 쓴다는 표시"), ("__points", "3파트: 밑줄 두 개, 다른 이름으로 저장돼요"), ("get_, set_, property", "4파트: 값을 읽고 바꾸는 메서드 만들기")]
 for i, (k, d) in enumerate(LG):
     o.append(f'<div{at(5 + i)}{DIM("lg")} style="position:absolute;left:96px;top:{830 + i * 70}px;width:1728px;height:70px;display:flex;flex-direction:row;align-items:center;gap:30px;border-bottom:2px solid {LINE}">'
              + p(f"width:400px;flex:none;font-family:{MONO};font-size:30px;font-weight:700;color:{CD}", e(k)) + p(f"font-size:30px;font-weight:700;color:{INK}", e(d)) + '</div>')
-W("w-big", o, "그림으로 먼저 봐요. 카드의 도장 칸을 안에 감춰서 밖에서 바로 손대지 못하게 하고, 메서드라는 문을 하나 열어 둬요. 밖의 코드는 kim.stamps = 100처럼 칸을 바로 바꾸지 않고 kim.add()처럼 문으로 들어와요. 칸 이름만 __stamps로 감춘 카드에 kim.stamps = 100을 적으면 오류 없이 stamps라는 새 칸이 생기고, 속 칸은 2 그대로예요. 막히는 오류는 5파트에서 봐요. 문 안에서는 값이 맞는지 검사한 뒤에 칸을 바꿀 수 있어요. 이렇게 칸과 그 칸을 다루는 메서드를 한 덩어리로 묶고, 밖에는 문만 보여 주는 걸 캡슐화라고 해요. 아래 세 가지를 차례로 배워요.")
+W("w-big", o, "이번 강의에서 만들 구조예요. 포인트는 클래스 안에서만 쓰는 속성 __points에 저장하고, 밖에서는 add() 메서드를 호출해서 바꿔요. 속성 이름이 __points일 때 밖에서 kim.points = 100을 실행하면, 오류 없이 points라는 새 속성이 생기고 __points는 2 그대로예요. 오류가 나면서 막히는 경우는 5파트에서 봐요. 메서드 안에서는 값이 맞는지 검사한 뒤에 바꿀 수 있어요. 이렇게 속성과 그 속성을 다루는 메서드를 클래스 하나에 묶고, 밖에서는 메서드로만 다루게 하는 방법을 캡슐화라고 해요. 아래 세 가지를 차례로 배워요.")
 
 # ---------- part 2 ----------
-o = [sec("u-basic")] + head(EB2, "밑줄 하나로 시작하는 칸은 안에서만 써요", K2)
-UB = ["class Card:", "    def __init__(self, name):", "        self.name = name", "        self._stamps = 0", "", "    def add(self):", "        self._stamps = self._stamps + 1", "",
-      "    def count(self):", "        return self._stamps", "", 'kim = Card("kim")', "kim.add()", "kim.add()", "print(kim.count())"]
+o = [sec("u-basic")] + head(EB2, "밑줄 하나로 시작하는 속성은 클래스 안에서만 써요", K2)
+UB = ["class Member:", "    def __init__(self, name):", "        self.name = name", "        self._points = 0", "", "    def add(self):", "        self._points = self._points + 1", "",
+      "    def count(self):", "        return self._points", "", 'kim = Member("kim")', "kim.add()", "kim.add()", "print(kim.count())"]
 FW = 1100
 CB = cell_h({"lines": UB})
 o += cell({"id": "c-u1", "lines": UB, "n": 1, "out": ["2"]}, 96, T, FW)
-for k, (i, n, t_, col) in enumerate([(3, 1, "칸 이름 앞에 _ 하나", K2), (5, 2, "도장 찍는 문", GR), (8, 2, "도장 수를 꺼내 주는 문", GR), (12, 3, "밖에서는 문만 써요", BL)]):
+for k, (i, n, t_, col) in enumerate([(3, 1, "속성 이름 앞에 _ 하나", K2), (5, 2, "적립하는 메서드", GR), (8, 2, "포인트를 반환하는 메서드", GR), (12, 3, "밖에서는 메서드만 호출해요", BL)]):
     o.append(lspot(k + 1, 96 + 87, T, FW - 87, CB, T + 10 + i * LHf(), n * LHf(), bar=col))
     o.append(tag(tx(96, [UB[j] for j in range(i, i + n)], 30), ly(T, i + (n - 1) / 2), t_, col, k + 1))
 o.append(lspot_off(5))
 for i in (3, 6, 9):
-    pre = UB[i][:UB[i].index("_stamps")]
-    o.append(over(96, T, i, pre, "_stamps", K2, 5))
+    pre = UB[i][:UB[i].index("_points")]
+    o.append(over(96, T, i, pre, "_points", K2, 5))
     if i == 6:
-        pre2 = UB[i][:UB[i].index("_stamps", len(pre) + 3)]
-        o.append(over(96, T, i, pre2, "_stamps", K2, 5))
-o.append(obj("kim", [("name", '"kim"'), ("_stamps", "2")], 1260, T, 564, cls="Card", color=CD, bg=CDBG, attrs=at(4), vid={"_stamps": ' id="ub-st" data-start="0"'}))
+        pre2 = UB[i][:UB[i].index("_points", len(pre) + 3)]
+        o.append(over(96, T, i, pre2, "_points", K2, 5))
+o.append(obj("kim", [("name", '"kim"'), ("_points", "2")], 1260, T, 564, cls="Member", color=CD, bg=CDBG, attrs=at(4), vid={"_points": ' id="ub-st" data-start="0"'}))
 o.append(text(5, "ub-st", "2"))
-o.append(tag(1260, T + obj_h(2) + 60, "밖의 코드는 _stamps를 직접 적지 않았어요", K2, 5, lead=False, w=564))
-W("u-basic", o, "칸 이름 앞에 밑줄을 하나 붙였어요. 파이썬에서 밑줄 하나로 시작하는 이름은 클래스 안에서만 쓰겠다는 표시예요. 카드 안의 메서드는 self._stamps를 평소처럼 읽고 바꿔요. 밖에서 쓸 수 있게 add와 count 두 메서드를 문으로 열어 뒀어요. 밖의 코드는 kim.add()와 kim.count()만 써서 도장 수 2를 꺼냈어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p2", "밑줄 하나 _"))
+o.append(tag(1260, T + obj_h(2) + 60, "클래스 밖의 코드에는 _points가 없어요", K2, 5, lead=False, w=564))
+W("u-basic", o, "속성 이름 앞에 밑줄을 하나 붙였어요. 파이썬에서 밑줄 하나로 시작하는 이름은 클래스 안에서만 쓰겠다는 표시예요. 클래스 안의 메서드는 self._points를 평소처럼 읽고 바꿔요. 밖에서 쓸 메서드로는 add와 count를 만들었어요. 밖의 코드는 kim.add()와 kim.count()만 호출해서 포인트 2를 얻었어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p2", "밑줄 하나 _"))
 
-o = [sec("u-sign")] + head(EB2, "밑줄 하나는 '직원만 들어와요' 표지판이에요", K2)
+o = [sec("u-sign")] + head(EB2, "밑줄 하나는 '안에서만 쓰는 속성'이라는 표시예요", K2)
 OX0, OY0, OW, OH = 96, 230, 1060, 640
 o.append(f'<div style="position:absolute;left:{OX0}px;top:{OY0}px;width:{OW}px;height:{OH}px;background:{CARD};border:3px solid {CD};border-radius:30px;overflow:hidden">'
-         + f'<div style="height:72px;background:{CD};display:flex;align-items:center;padding:0 30px">' + p(f"font-family:{MONO};font-size:34px;font-weight:700;color:#FFFFFF", "kim") + '<div style="flex:1"></div>' + p("font-size:24px;font-weight:700;color:#FFFFFF", "Card") + '</div></div>')
+         + f'<div style="height:72px;background:{CD};display:flex;align-items:center;padding:0 30px">' + p(f"font-family:{MONO};font-size:34px;font-weight:700;color:#FFFFFF", "kim") + '<div style="flex:1"></div>' + p("font-size:24px;font-weight:700;color:#FFFFFF", "Member") + '</div></div>')
 # outside zone (public) on the left, staff zone on the right
 ZX = OX0 + 40
-o.append(p(f"position:absolute;left:{ZX}px;top:{OY0 + 110}px;font-size:28px;font-weight:700;color:{GR}", "밖에서 써요", at(1, "fade")))
+o.append(p(f"position:absolute;left:{ZX}px;top:{OY0 + 110}px;font-size:28px;font-weight:700;color:{GR}", "밖에서 써도 되는 이름", at(1, "fade")))
 for i, s_ in enumerate(["name", "add()", "count()"]):
     o.append(p(f"position:absolute;left:{ZX}px;top:{OY0 + 170 + i * 110}px;width:400px;height:88px;background:#E6F4EC;border:3px solid {GR};border-radius:16px;font-family:{MONO};font-size:34px;font-weight:700;line-height:82px;padding-left:28px;color:{INK}", e(s_), at(1)))
 SX = OX0 + 540
 o.append(f'<div{at(2)} style="position:absolute;left:{SX}px;top:{OY0 + 110}px;width:480px;height:490px;background:{K2BG};border:4px dashed {K2};border-radius:22px"></div>')
-o.append(p(f"position:absolute;left:{SX + 30}px;top:{OY0 + 140}px;font-size:28px;font-weight:700;color:#FFFFFF;background:{K2};border-radius:10px;padding:6px 18px", "직원만 들어와요", at(2)))
-o.append(p(f"position:absolute;left:{SX + 40}px;top:{OY0 + 280}px;width:400px;height:88px;background:{CARD};border:3px solid {K2};border-radius:16px;font-family:{MONO};font-size:34px;font-weight:700;line-height:82px;text-align:center;color:{INK}", "_stamps", at(2)))
+o.append(p(f"position:absolute;left:{SX + 30}px;top:{OY0 + 140}px;font-size:28px;font-weight:700;color:#FFFFFF;background:{K2};border-radius:10px;padding:6px 18px", "클래스 안에서만 쓰는 이름", at(2)))
+o.append(p(f"position:absolute;left:{SX + 40}px;top:{OY0 + 280}px;width:400px;height:88px;background:{CARD};border:3px solid {K2};border-radius:16px;font-family:{MONO};font-size:34px;font-weight:700;line-height:82px;text-align:center;color:{INK}", "_points", at(2)))
 o.append(p(f"position:absolute;left:{SX + 40}px;top:{OY0 + 400}px;width:400px;font-size:26px;line-height:1.45;color:{SUB};text-align:center", "add와 count가\n안에서 읽고 바꿔요".replace("\n", "<br>"), at(2, "fade") + DELAY(200)))
 RX = 1220
-for i, (t_, d_, col) in enumerate([("표지판", "_는 '안에서만 쓸게요'라는 표시예요", K2), ("문은 안 잠겨요", "밖에서 kim._stamps로 읽고 바꿀 수는 있어요", RED), ("약속을 지켜요", "밑줄 하나짜리 이름은 밖에서 안 써요", GR)]):
+for i, (t_, d_, col) in enumerate([("이름으로 알려요", "_를 보면 안에서만 쓰는 속성인 걸 알아요", K2), ("막지는 않아요", "밖에서 kim._points로 읽고 바꿀 수 있어요", RED), ("밖에서는 쓰지 마세요", "메서드 add()와 count()를 호출해요", GR)]):
     o.append(f'<div{at(3 + i)}{DIM("sg")} style="position:absolute;left:{RX}px;top:{OY0 + i * 210}px;width:604px;height:190px;display:flex;flex-direction:column;justify-content:center;gap:10px;border-bottom:2px solid {LINE}">'
              + p(f"font-size:34px;font-weight:700;color:{col}", e(t_)) + p(f"font-size:28px;line-height:1.4;color:{INK}", e(d_)) + '</div>')
-o.append(caption("파이썬은 잠그지 않아요. 밑줄은 사람끼리 지키는 약속이에요.", 920, 6))
-W("u-sign", o, "밑줄 하나는 가게의 '직원만 들어와요' 표지판과 같아요. 카드의 name, add, count는 밖에서 쓰라고 열어 둔 것이고, _stamps는 카드 안의 메서드만 쓰는 칸이에요. 표지판이 붙은 문은 잠겨 있지 않아요. 밖에서 kim._stamps라고 적으면 읽을 수도, 바꿀 수도 있어요. 다만 밑줄을 본 사람은 '이건 안에서 쓰는 거구나' 하고 밖에서 쓰지 않아요. 파이썬은 이걸 사람끼리 지키는 약속으로 둬요.")
+o.append(caption("파이썬이 막아 주지는 않아요. 개발자들이 함께 지키는 규칙이에요.", 920, 6))
+W("u-sign", o, "Member의 name, add, count는 밖에서 써도 되는 이름이고, _points는 Member 안의 메서드만 쓰는 속성이에요. 밑줄 하나는 둘을 구분하는 표시예요. 파이썬이 접근을 막지는 않아서 밖에서 kim._points라고 적으면 읽을 수도, 바꿀 수도 있어요. 그래도 밑줄을 본 개발자는 안에서만 쓰는 속성이라는 걸 알고 밖에서 쓰지 않아요. 파이썬 개발자들이 함께 지키는 규칙이에요.")
 
-o = [sec("u-outside")] + head(EB2, "밖에서 _stamps에 넣어도 오류가 나지 않아요", K2)
-UO = ["kim._stamps = 100", "print(kim.count())"]
+o = [sec("u-outside")] + head(EB2, "밖에서 _points를 바꿔도 오류가 나지 않아요", K2)
+UO = ["kim._points = 100", "print(kim.count())"]
 FW = 1100
 o += cell({"id": "c-u2", "lines": UO, "n": 2, "out": ["100"]}, 96, T, FW)
 o.append(hl(96, T, FW, 0, 1, "err", 1))
-o.append(tag(tx(96, UO, 40), ly(T, 0), "표지판을 무시하고 들어갔어요", RED, 1))
+o.append(tag(tx(96, UO, 40), ly(T, 0), "밑줄이 있어도 값이 저장돼요", RED, 1))
 o.append(ring(2, 201, int(oy(T, 2, 0) - 24), int(tw("100")), 48, RED))
-o.append(tag(tx(96, ["100"], 70), oy(T, 2, 0), "add를 안 거치고 100이 됐어요", RED, 2))
+o.append(tag(tx(96, ["100"], 70), oy(T, 2, 0), "add()를 거치지 않고 100이 됐어요", RED, 2))
 RX, RW = 1240, 584
-o.append(obj("kim", [("name", '"kim"'), ("_stamps", "100", K5BG)], RX, T, RW, cls="Card", color=CD, bg=CDBG, vid={"_stamps": ' id="u-st" data-start="2"'}))
+o.append(obj("kim", [("name", '"kim"'), ("_points", "100", K5BG)], RX, T, RW, cls="Member", color=CD, bg=CDBG, vid={"_points": ' id="u-st" data-start="2"'}))
 o.append(text(1, "u-st", "100"))
 CY = T + 330
-o += table(96, CY, 1728, [["kim.stamps = 100", "1파트: 누구나 바꿔도 되는 칸처럼 보여요"], ["kim._stamps = 100", "되긴 되지만, 밑줄을 보고도 약속을 어긴 코드예요"]], [520, 1160], order0=3, rh=120, head_=["밖의 코드", "읽는 사람에게는"], fs=32)
-o.append(caption("밑줄 하나는 실수를 막아 주지, 일부러 하는 사람은 못 막아요.", 900, 5))
-W("u-outside", o, "앞 셀의 kim 카드에서 밖의 코드가 kim._stamps에 100을 넣었어요. 오류 없이 들어가고, count()도 100을 돌려줘요. 밑줄 하나는 자물쇠가 아니라 표지판이라서 그래요. 그래도 밑줄이 있으면 코드를 읽는 사람이 '이건 밖에서 쓰면 안 되는 칸'이라는 걸 바로 알아요. 1파트처럼 이름만 있을 땐 그 차이가 보이지 않았어요." + REAL)
+o += table(96, CY, 1728, [["kim.points = 100", "1파트: 누구나 바꿔도 되는 속성처럼 보여요"], ["kim._points = 100", "실행은 되지만, 고쳐야 할 코드라는 걸 알 수 있어요"]], [520, 1160], order0=3, rh=120, head_=["밖의 코드", "읽는 사람에게는"], fs=32)
+o.append(caption("밑줄 하나는 실수를 줄여 줘요. 일부러 바꾸는 코드는 막지 못해요.", 900, 5))
+W("u-outside", o, "앞 셀에서 만든 kim의 _points에 밖에서 100을 저장했어요. 오류 없이 저장되고 count()도 100을 반환해요. 밑줄 하나는 표시일 뿐이고 파이썬이 접근을 막지는 않기 때문이에요. 그래도 밑줄이 있으면 코드를 읽는 사람이 밖에서 쓰면 안 되는 속성이라는 걸 알고 고칠 수 있어요. 1파트의 points는 이름만 봐서는 밖에서 바꿔도 되는지 알 수 없었어요." + REAL)
 
 # ---------- part 3 ----------
-o = [sec("d-basic")] + head(EB3, "밑줄 두 개로 시작하는 칸은 밖에서 이름으로 못 찾아요", K3)
+o = [sec("d-basic")] + head(EB3, "밑줄 두 개로 시작하는 속성은 밖에서 그 이름으로 못 찾아요", K3)
 DB = ["class Secret:", "    def __init__(self):", "        self.__password = 1234", "", "mypass = Secret()", "print(mypass.__password)"]
 ERR = "AttributeError: 'Secret' object has no attribute '__password'"
 o += cell({"id": "c-d1", "lines": DB, "n": 1, "out": [ERR], "err": True, "oid": "d1-err"}, 96, T, 1728)
 o.append(hl(96, T, 1728, 2, 1, "mark", 1))
-o.append(tag(tx(96, [DB[2]], 40), ly(T, 2), "칸 이름 앞에 _ 두 개", K3, 1))
+o.append(tag(tx(96, [DB[2]], 40), ly(T, 2), "속성 이름 앞에 _ 두 개", K3, 1))
 o.append(hl(96, T, 1728, 5, 1, "err", 2))
 o.append(box(2, 186, int(oy(T, 6, 0) - 28), int(tw(ERR)) + 30, 56, RED))
 o.append(shake(2, "d1-err"))
@@ -552,9 +552,9 @@ k = ERR.index("'__password'")
 SY = cell_bottom(T, {"lines": DB, "out": [1]}) + 70
 RX = 96
 o.append(obj("mypass", [("??", "1234")], RX, SY, 640, cls="Secret", color=SC, bg=SCBG, attrs=at(3), rh=80, fs=34))
-o.append(tag(RX + 690, SY + 66 + 14 + 40, "칸은 분명히 있어요\n그런데 이름이 __password가 아니에요", SC, 3, lead=False, w=1000, size=32))
-o.append(caption("안에 1234가 있는데 왜 못 찾을까요? 두 장 뒤에서 봐요.", 920, 4))
-W("d-basic", o, "이번에는 금고 Secret을 만들어요. 비밀번호 칸 이름 앞에 밑줄을 두 개 붙였어요. 밖에서 mypass.__password로 꺼내려 하니 AttributeError가 나요. Secret 객체에 __password라는 이름이 없다는 뜻이에요. 분명히 __init__에서 1234를 넣었는데 말이에요. 칸은 있지만 이름이 바뀌어 있어서 그래요. 무슨 이름으로 바뀌었는지는 두 장 뒤에서 봐요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p3", "밑줄 두 개 __"))
+o.append(tag(RX + 690, SY + 66 + 14 + 40, "1234는 저장돼 있어요\n다만 속성 이름이 __password와 달라요", SC, 3, lead=False, w=1000, size=32))
+o.append(caption("실제로 저장된 이름은 두 장 뒤에서 확인해요.", 920, 4))
+W("d-basic", o, "이번에는 비밀번호를 저장하는 클래스 Secret을 만들어요. 비밀번호 속성 이름 앞에 밑줄을 두 개 붙였어요. 밖에서 mypass.__password로 읽으려고 하면 AttributeError가 나요. Secret 객체에 __password라는 속성이 없다는 뜻이에요. __init__에서 1234를 저장했지만, 저장할 때 속성 이름이 바뀌었어요. 어떤 이름으로 바뀌었는지는 두 장 뒤에서 확인해요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p3", "밑줄 두 개 __"))
 
 o = [sec("d-inside")] + head(EB3, "클래스 안의 메서드는 self.__password를 그대로 써요", K3)
 DI = ["class Secret:", "    def __init__(self):", "        self.__password = 1234", "", "    def check(self, pw):", "        return self.__password == pw", "", "mypass = Secret()", "print(mypass.check(1234))", "print(mypass.check(1111))"]
@@ -562,18 +562,18 @@ DO = ["True", "False"]
 FW = 1728
 o += cell({"id": "c-d2", "lines": DI, "n": 2, "out": DO}, 96, T, FW)
 o.append(hl(96, T, FW, 4, 2, "run", 1))
-o.append(tag(tx(96, [DI[5]], 40), ly(T, 4.5), "안에서는 이름 그대로 읽혀요", GR, 1))
+o.append(tag(tx(96, [DI[5]], 40), ly(T, 4.5), "안에서는 적은 이름 그대로 읽어요", GR, 1))
 LX = tx(96, [DI[9]], 60)
 o.append(clink(2, 96, T, 10, 8, 0, DI[8], DO[0], LX, GR))
 o.append(tag(LX + 90, oy(T, 10, 0), "1234가 맞아요", GR, 2, ex=DELAY(300)))
 o.append(clink(3, 96, T, 10, 9, 1, DI[9], DO[1], LX + 40, RED))
 o.append(tag(LX + 90, oy(T, 10, 1), "1111은 틀려요", RED, 3, ex=DELAY(300)))
-o.append(caption("밖에는 맞는지 틀린지만 알려 주고, 비밀번호는 보여 주지 않아요.", 944, 4))
-W("d-inside", o, "같은 클래스 안의 메서드에서는 self.__password가 문제없이 읽혀요. check는 넣은 번호가 비밀번호와 같은지 True나 False로 돌려줘요. 밖의 코드는 비밀번호를 직접 보지 않고, check라는 문으로 맞는지만 물어봐요. 이게 캡슐화의 모양이에요. 칸은 안에 있고, 밖에는 꼭 필요한 문만 열려 있어요." + REAL)
+o.append(caption("밖에서는 맞는지 틀린지만 알 수 있고, 비밀번호 값은 볼 수 없어요.", 944, 4))
+W("d-inside", o, "같은 클래스 안의 메서드에서는 self.__password를 그대로 읽을 수 있어요. check는 받은 번호가 비밀번호와 같으면 True, 다르면 False를 반환해요. 밖의 코드는 비밀번호를 직접 읽지 않고 check를 호출해서 맞는지만 확인해요. 속성은 클래스 안에서만 쓰고, 밖에서는 꼭 필요한 메서드만 호출하는 구조예요." + REAL)
 
-o = [sec("d-mangle")] + head(EB3, "파이썬이 __password를 _Secret__password로 바꿔 둬요", K3)
+o = [sec("d-mangle")] + head(EB3, "파이썬은 __password를 _Secret__password로 저장해요", K3)
 o += cell({"id": "c-d3", "lines": ["print(mypass.__dict__)"], "n": 3, "out": ["{'_Secret__password': 1234}"]}, 96, T, 1100)
-o.append(tag(tx(96, ["print(mypass.__dict__)"], 40), ly(T, 0), "객체 속 칸을 딕셔너리로 보여 줘요", SUB, 1, size=26))
+o.append(tag(tx(96, ["print(mypass.__dict__)"], 40), ly(T, 0), "객체의 속성을 딕셔너리로 출력해요", SUB, 1, size=26))
 o.append(underline(2, 201 + int(tw("{")), 201 + int(tw("{'_Secret__password'")), int(oy(T, 1, 0) + 24), K3))
 NY = 520
 o.append(p(f"position:absolute;left:96px;top:{NY - 70}px;font-size:28px;font-weight:700;color:{SUB}", "클래스 안에 적은 이름"))
@@ -583,27 +583,27 @@ o.append(p(f"position:absolute;left:96px;top:{NY}px;font-family:{MONO};font-size
            tok("s", "self.") + tok("cls", "_Secret", f"color:{SC};background:#FFE08A;border-radius:10px") + tok("pw", "__password", f"color:{K3}"), MORPH(3, "mg-a")))
 o.append(p(f"position:absolute;left:96px;top:{NY + 130}px;font-size:30px;font-weight:700;color:{SC}", "앞에 _클래스이름을 붙여서 저장해요", at(3, "fade") + DELAY(500)))
 RY = 790
-o += table(96, RY, 1728, [["mypass.__password", "그런 이름은 없어요", "AttributeError"], ["mypass._Secret__password", "바뀐 이름 그대로 적으면", "1234"]], [620, 640, 420], mono=(0, 2), order0=4, rh=90, fs=30, colors=[None, None, None])
-W("d-mangle", o, "객체에 붙은 칸은 __dict__로 딕셔너리처럼 들여다볼 수 있어요. 키가 _Secret__password예요. 클래스 안에서 밑줄 두 개로 시작하는 이름을 적으면, 파이썬이 앞에 밑줄과 클래스 이름을 붙여서 저장해요. 이걸 이름 바꾸기, 영어로 name mangling이라고 해요. 그래서 밖에서 __password로 찾으면 없다고 하고, 안의 메서드에서는 파이썬이 같은 규칙으로 바꿔 읽어서 잘 찾아요. __dict__는 들여다볼 때만 쓰고 실습 코드에는 쓰지 않아요." + REAL)
+o += table(96, RY, 1728, [["mypass.__password", "없는 이름이에요", "AttributeError"], ["mypass._Secret__password", "저장된 이름으로 읽으면", "1234"]], [620, 640, 420], mono=(0, 2), order0=4, rh=90, fs=30, colors=[None, None, None])
+W("d-mangle", o, "객체의 속성은 __dict__를 출력하면 딕셔너리 모양으로 볼 수 있어요. 키가 _Secret__password예요. 클래스 안에서 밑줄 두 개로 시작하는 이름을 적으면, 파이썬이 앞에 밑줄과 클래스 이름을 붙여서 저장해요. 이 동작을 이름 바꾸기, 영어로 name mangling이라고 해요. 밖에서 __password로 찾으면 없는 이름이라 오류가 나고, 안의 메서드에서는 파이썬이 같은 규칙으로 이름을 바꿔 읽어서 값을 찾아요. __dict__는 확인할 때만 쓰고 실습 코드에는 쓰지 않아요." + REAL)
 
-o = [sec("d-bypass")] + head(EB3, "바뀐 이름을 알면 밖에서도 꺼내고 바꿀 수 있어요", K3)
+o = [sec("d-bypass")] + head(EB3, "저장된 이름을 알면 밖에서도 읽고 바꿀 수 있어요", K3)
 B1 = ["print(mypass._Secret__password)"]
 o += cell({"id": "c-d4", "lines": B1, "n": 4, "out": ["1234"]}, 96, T, 1100)
 o.append(hl(96, T, 1100, 0, 1, "err", 1))
-o.append(tag(tx(96, B1, 40), ly(T, 0), "바뀐 이름으로 돌아서 조회", RED, 1))
+o.append(tag(tx(96, B1, 40), ly(T, 0), "저장된 이름으로 읽기", RED, 1))
 T2 = cell_bottom(T, {"lines": B1, "out": [1]}) + 40
 B2 = ["mypass._Secret__password = 5678", "print(mypass.check(5678))"]
 o += cell({"id": "c-d5", "lines": B2, "n": 5, "out": ["True"], "attrs": at(2)}, 96, T2, 1100)
 o.append(hl(96, T2, 1100, 0, 1, "err", 2))
-o.append(tag(tx(96, B2, 40), ly(T2, 0), "바꾸기까지 돼요", RED, 2))
+o.append(tag(tx(96, B2, 40), ly(T2, 0), "값도 바뀌어요", RED, 2))
 RX, RW = 1290, 534
 o.append(obj("mypass", [("_Secret__password", "5678", K5BG)], RX, T, RW, cls="Secret", color=SC, bg=SCBG, fs=28, kw="62%", vid={"_Secret__password": ' id="byp-v" data-start="1234"'}))
 o.append(text(2, "byp-v", "5678"))
 SY = 640
-for i, (t_, d_, col) in enumerate([("자물쇠가 아니에요", "밑줄 두 개도 이름을 바꿔 둔 것뿐이에요", RED), ("그래서 쓰는 곳", "실수로 같은 이름을 쓰는 걸 막을 때 (5파트)", SC), ("우회는 하지 않아요", "_Secret__password를 밖에서 쓰는 코드는 만들지 않아요", GR)]):
+for i, (t_, d_, col) in enumerate([("완전히 막지는 못해요", "밑줄 두 개는 저장하는 이름만 바꿔요", RED), ("쓰는 경우", "자식 클래스와 속성 이름이 겹치지 않게 할 때 (5파트)", SC), ("밖에서 쓰지 마세요", "_Secret__password는 이번 확인용으로만 써요", GR)]):
     o.append(f'<div{at(3 + i)}{DIM("bp")} style="position:absolute;left:96px;top:{SY + i * 96}px;width:1728px;height:96px;display:flex;flex-direction:row;align-items:center;gap:30px;border-bottom:2px solid {LINE}">'
              + p(f"width:360px;flex:none;font-size:32px;font-weight:700;color:{col}", e(t_)) + p(f"font-size:30px;color:{INK}", e(d_)) + '</div>')
-W("d-bypass", o, "앞 장에서 본 바뀐 이름 _Secret__password를 밖에서 그대로 적으면 1234가 나와요. 이렇게 돌아서 조회할 수 있어요. 값을 넣으면 비밀번호가 5678로 바뀌어서 check(5678)이 True예요. 밑줄 두 개도 자물쇠가 아니라 이름을 바꿔 둔 것뿐이에요. 파이썬에는 밖에서 절대 못 여는 칸이 없어요. 밑줄 두 개는 주로 상속한 자식 틀이 실수로 같은 이름을 덮어쓰지 않게 할 때 써요. 5파트에서 다시 봐요. 바뀐 이름을 밖에서 쓰는 건 표지판을 뜯고 들어가는 것과 같으니 실제 코드에서는 하지 않아요." + REAL)
+W("d-bypass", o, "앞 장에서 확인한 이름 _Secret__password를 밖에서 그대로 적으면 1234가 나와요. 값을 저장하면 비밀번호가 5678로 바뀌어서 check(5678)이 True예요. 밑줄 두 개는 저장하는 이름만 바꿀 뿐이고, 파이썬에는 밖에서 속성을 읽지 못하게 완전히 막는 방법이 없어요. 밑줄 두 개는 주로 자식 클래스가 실수로 같은 이름의 속성을 덮어쓰지 않게 할 때 써요. 5파트에서 다시 봐요. 클래스 이름이 바뀌면 저장된 이름도 바뀌니, 실제 코드에서는 밖에서 이 이름을 쓰지 마세요." + REAL)
 
 # ---------- 이름 바꾸기: a slide students press in the browser (tools/lab_name.js) ----------
 LN_CSS = ("<style>"
@@ -617,11 +617,11 @@ LN_CSS = ("<style>"
           "#d-lab .ln-box.ln-bad{background:#F8E6E6}"
           "#d-lab .ln-box.ln-bad p{color:#A33131!important}"
           "</style>")
-o = [sec("d-lab"), LN_CSS] + head(EB3, "눌러 보기: 어떤 이름으로 저장되고, 어떤 이름으로 찾힐까요", K3)
+o = [sec("d-lab"), LN_CSS] + head(EB3, "눌러 보기: 저장된 이름과 밖에서 읽을 이름 비교하기", K3)
 o.append(p(f"position:absolute;left:96px;top:206px;font-size:28px;font-weight:700;color:{SUB}", "① 클래스 안에 적을 이름"))
 o.append('<div id="ln-in" style="position:absolute;left:96px;top:256px;width:820px;display:flex;flex-direction:row;gap:14px">'
          + "".join(f'<button data-n="{n}"{" id=\"ln-b-in\"" if n == "__password" else ""}>self.{n}</button>' for n in ["password", "_password", "__password"]) + '</div>')
-o.append(p(f"position:absolute;left:96px;top:356px;font-size:28px;font-weight:700;color:{SUB}", "② 밖에서 꺼낼 이름"))
+o.append(p(f"position:absolute;left:96px;top:356px;font-size:28px;font-weight:700;color:{SUB}", "② 밖에서 읽을 이름"))
 o.append('<div id="ln-out" style="position:absolute;left:96px;top:406px;width:820px;display:flex;flex-direction:row;flex-wrap:wrap;gap:14px">'
          + "".join(f'<button data-n="{n}"{" id=\"ln-b-out\"" if n == "_Secret__password" else ""}>mypass.{n}</button>' for n in ["password", "_password", "__password", "_Secret__password"]) + '</div>')
 o.append(f'<button id="ln-go" style="position:absolute;left:96px;top:600px;width:300px">③ 실행 ▶</button>')
@@ -632,14 +632,14 @@ o.append(f'<div id="ln-dict-box" class="ln-box" style="position:absolute;left:98
 o.append(f'<div id="ln-res-box" class="ln-box" style="position:absolute;left:980px;top:684px;width:844px;height:150px;background:{CARD};border:2px solid {LINE};border-left:10px solid {JP};border-radius:20px;padding:14px 28px;display:flex;flex-direction:column;gap:6px">'
          + p(f"font-size:24px;font-weight:700;color:{JP}", "출력") + p(f"font-family:{MONO};font-size:24px;font-weight:700;line-height:1.4;color:{INK};white-space:pre-wrap", "실행을 누르면 나와요", ' id="ln-res"') + '</div>')
 o.append(f'<div style="position:absolute;left:96px;top:870px;width:1728px;height:120px;background:{CARD};border:2px solid {LINE};border-left:10px solid {K3};border-radius:18px;padding:0 30px;display:flex;align-items:center">'
-         + p(f"font-size:30px;font-weight:500;line-height:1.4;color:{INK}", "안에 적을 이름과 밖에서 꺼낼 이름을 고르고 실행을 눌러요. 브라우저로 슬라이드를 열면 눌러져요.", ' id="ln-msg"') + '</div>')
+         + p(f"font-size:30px;font-weight:500;line-height:1.4;color:{INK}", "클래스 안에 적을 이름과 밖에서 읽을 이름을 고르고 실행을 누르세요. 브라우저로 연 슬라이드에서 누를 수 있어요.", ' id="ln-msg"') + '</div>')
 o += [cursor(1, target="ln-b-in"), cursor(2, target="ln-b-out"), cursor(3, target="ln-go"), cursor_off(4)]
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "lab_name.js")) as f:
     o.append('<script type="text/slide-js">\n' + f.read() + '</script>')
-W("d-lab", o, "이름이 어떻게 저장되는지 직접 눌러 보는 장이에요. 브라우저로 슬라이드를 열면 버튼이 눌러져요. 위에서 클래스 안에 적을 이름을, 아래에서 밖에서 꺼낼 이름을 고르고 실행을 눌러요. 밑줄이 없거나 하나면 적은 이름 그대로 저장되고, 밑줄 두 개면 앞에 _Secret이 붙어요. 밖에서 꺼낼 이름이 저장된 이름과 똑같아야 1234가 나와요. 처음 세 번 넘기면 커서가 누를 곳을 짚어 줘요. 누르기 전에 결과가 어떻게 나올지 수강생에게 먼저 물어보세요. 출력은 tools/demo.sh로 실제로 실행한 결과예요.")
+W("d-lab", o, "속성이 어떤 이름으로 저장되는지 직접 눌러 보는 장이에요. 버튼은 브라우저로 연 슬라이드에서 누를 수 있어요. 위에서 클래스 안에 적을 이름을, 아래에서 밖에서 읽을 이름을 고르고 실행을 눌러요. 밑줄이 없거나 하나면 적은 이름 그대로 저장되고, 밑줄 두 개면 앞에 _Secret이 붙어요. 밖에서 읽을 이름이 저장된 이름과 똑같아야 1234가 나와요. 처음 세 번 넘기면 커서가 누를 곳을 알려 줘요. 누르기 전에 어떤 결과가 나올지 수강생에게 먼저 물어보세요. 출력은 tools/demo.sh로 실제로 실행한 결과예요.")
 
 # ---------- part 4 ----------
-o = [sec("g-get")] + head(EB4, "꺼내는 문은 getter, 넣는 문은 setter예요", K4)
+o = [sec("g-get")] + head(EB4, "값을 읽는 메서드는 getter, 바꾸는 메서드는 setter예요", K4)
 GS = ["class Secret:", "    def __init__(self):", "        self.__password = 1234", "", "    def get_password(self):", "        return self.__password", "",
       "    def set_password(self, new):", "        if 1000 <= new <= 9999:", "            self.__password = new", "        else:", '            print("비밀번호는 네 자리 숫자예요")', "",
       "mypass = Secret()", "print(mypass.get_password())"]
@@ -647,15 +647,15 @@ CFS[0] = 28
 FW = 1180
 CB = cell_h({"lines": GS})
 o += cell({"id": "c-g1", "lines": GS, "n": 1, "out": ["1234"]}, 96, T - 10, FW)
-for k, (i, n, t_, col) in enumerate([(4, 2, "getter: 값을 꺼내 돌려줘요", GR), (7, 5, "setter: 검사하고 넣어요", BL), (13, 2, "밖에서는 문으로", K4)]):
+for k, (i, n, t_, col) in enumerate([(4, 2, "getter: 값을 반환해요", GR), (7, 5, "setter: 검사하고 저장해요", BL), (13, 2, "밖에서는 메서드로 읽어요", K4)]):
     o.append(lspot(k + 1, 96 + 87, T - 10, FW - 87, CB, T + i * LHf(), n * LHf(), bar=col))
     o.append(bracket(96 + FW + 14, T + i * LHf() + 4, T + (i + n) * LHf() - 4, col, k + 1))
     o.append(tag(96 + FW + 42, T + (i + n / 2) * LHf(), t_, col, k + 1, lead=False, w=540))
 o.append(lspot_off(4))
 CFS[0] = 30
-W("g-get", o, "칸을 감췄으니 밖에서 꺼내고 넣을 문이 필요해요. 꺼내 주는 메서드를 getter, 넣어 주는 메서드를 setter라고 불러요. 이름은 보통 get_칸이름, set_칸이름으로 지어요. get_password는 비밀번호를 돌려줘요. set_password는 새 번호가 네 자리 숫자인지 if로 검사하고, 맞을 때만 칸을 바꿔요. 밖의 코드는 mypass.get_password()로 1234를 꺼냈어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p4", "getter와 setter"))
+W("g-get", o, "__password를 밖에서 직접 쓰지 않기로 했으니, 값을 읽고 바꾸는 메서드가 필요해요. 값을 반환하는 메서드를 getter, 값을 바꾸는 메서드를 setter라고 불러요. 이름은 보통 get_ 뒤와 set_ 뒤에 속성 이름을 붙여요. get_password는 비밀번호를 반환해요. set_password는 새 번호가 네 자리 숫자인지 if로 검사하고, 맞을 때만 저장해요. 밖의 코드는 mypass.get_password()로 1234를 읽었어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p4", "getter와 setter"))
 
-o = [sec("g-set")] + head(EB4, "setter가 검사해서 틀린 값은 안 넣어요", K4)
+o = [sec("g-set")] + head(EB4, "setter는 검사를 통과한 값만 저장해요", K4)
 GSet = ["mypass.set_password(12)", "print(mypass.get_password())", "mypass.set_password(5678)", "print(mypass.get_password())"]
 GO = ["비밀번호는 네 자리 숫자예요", "1234", "5678"]
 FW = 1060
@@ -665,39 +665,39 @@ o.append(obj("mypass", [("_Secret__password", "5678")], RX, T, RW, cls="Secret",
 for k in range(4):
     o.append(run(k + 1, 96 + 87, T + 10 + k * LHf(), FW - 89, LHf()))
 o.append(tag(tx(96, GSet, 30), ly(T, 0), "12는 네 자리가 아니에요", RED, 1, ex=DELAY(200)))
-o.append(tag(tx(96, GSet, 30), ly(T, 1), "그대로 1234", GRAY, 2, ex=DELAY(200)))
+o.append(tag(tx(96, GSet, 30), ly(T, 1), "1234 그대로예요", GRAY, 2, ex=DELAY(200)))
 o.append(tag(tx(96, GSet, 30), ly(T, 2), "검사를 통과해요", GR, 3, ex=DELAY(200)))
 o.append(text(3, "gs-v", "5678"))
 o.append(tag(tx(96, GSet, 30), ly(T, 3), "5678로 바뀌었어요", GR, 4, ex=DELAY(200)))
 o.append(run_off(5))
 OY = cell_bottom(T, {"lines": GSet, "out": GO}) + 60
-o.append(p(f"position:absolute;left:96px;top:{OY}px;font-size:28px;font-weight:700;color:{SUB}", "검사 없이 칸을 그대로 열어 두면 (참고)", at(5)))
+o.append(p(f"position:absolute;left:96px;top:{OY}px;font-size:28px;font-weight:700;color:{SUB}", "검사 없이 self.password에 바로 저장하면 (참고)", at(5)))
 PB = ["class Secret:", "    def __init__(self):", "        self.password = 1234", "", "mypass = Secret()", "mypass.password = 12", "print(mypass.password)"]
 CFS[0] = 26
 o += cell({"id": "c-g3", "lines": PB[4:], "out": ["12"], "attrs": at(5)}, 96, OY + 50, FW, gut=False)
-o.append(tag(tx(96, PB[4:], 30), ly(OY + 50, 1), "12가 그대로 들어가요", RED, 5))
+o.append(tag(tx(96, PB[4:], 30), ly(OY + 50, 1), "12가 그대로 저장돼요", RED, 5))
 CFS[0] = 30
-W("g-set", o, "실행 막대를 따라 한 줄씩 봐요. set_password(12)는 네 자리가 아니라서 안내 문구만 찍고 칸을 그대로 둬요. 그래서 get_password()는 아직 1234예요. set_password(5678)은 검사를 통과해서 칸이 5678로 바뀌어요. 아래는 비밀번호를 그냥 self.password로 열어 둔 금고예요. 이때는 12도 검사 없이 들어가요. setter를 두는 이유가 이 검사예요. 비밀번호 규칙이 바뀌어도 setter 한 곳만 고치면 돼요." + REAL)
+W("g-set", o, "실행 막대를 따라 한 줄씩 봐요. set_password(12)는 네 자리가 아니라서 안내 문구만 출력하고 값을 바꾸지 않아요. 그래서 get_password()는 아직 1234를 반환해요. set_password(5678)은 검사를 통과해서 비밀번호가 5678로 바뀌어요. 아래는 밑줄 없이 self.password로 만든 클래스예요. 여기서는 12도 검사 없이 저장돼요. 비밀번호 규칙이 바뀌면 setter 한 곳만 고치면 돼요." + REAL)
 
-o = [sec("p-basic")] + head(EB4, "@property를 붙이면 괄호 없이 꺼내요", K4)
+o = [sec("p-basic")] + head(EB4, "@property를 붙이면 괄호 없이 읽어요", K4)
 PP = ["class Secret:", "    def __init__(self):", "        self.__password = 1234", "", "    @property", "    def password(self):", "        return self.__password", "", "mypass = Secret()", "print(mypass.password)"]
 FW = 1240
 o += cell({"id": "c-p1", "lines": PP, "n": 3, "out": ["1234"]}, 96, T, FW)
 o.append(hl(96, T, FW, 4, 1, "mark", 1))
-o.append(tag(tx(96, [PP[6]], 30), ly(T, 4), "def 바로 위에 붙이는 표시", BL, 1))
+o.append(tag(tx(96, [PP[6]], 30), ly(T, 4), "def 바로 위에 붙여요", BL, 1))
 o.append(hl(96, T, FW, 5, 2, "run", 1))
-o.append(tag(tx(96, [PP[6]], 30), ly(T, 5.5), "getter와 같은 일, 이름은 칸 이름", GR, 1, ex=DELAY(200)))
+o.append(tag(tx(96, [PP[6]], 30), ly(T, 5.5), "getter와 같은 일을 해요", GR, 1, ex=DELAY(200)))
 o.append(hl(96, T, FW, 9, 1, "run", 2))
-o.append(tag(tx(96, [PP[9]], 30), ly(T, 9), "괄호 없이 칸처럼 읽어요", GR, 2))
+o.append(tag(tx(96, [PP[9]], 30), ly(T, 9), "괄호 없이 속성처럼 읽어요", GR, 2))
 MY = 860
-o.append(p(f"position:absolute;left:96px;top:{MY - 60}px;font-size:28px;font-weight:700;color:{SUB}", "꺼내는 코드가 이렇게 짧아져요", at(3)))
+o.append(p(f"position:absolute;left:96px;top:{MY - 60}px;font-size:28px;font-weight:700;color:{SUB}", "값을 읽는 코드", at(3)))
 o.append(p(f"position:absolute;left:96px;top:{MY}px;font-family:{MONO};font-size:60px;font-weight:700;line-height:1.3;white-space:pre;color:{INK}",
            tok("m", "mypass.") + tok("g", "get_", f"color:{RED}") + tok("pw", "password") + tok("pa", "()", f"color:{RED}"), ' id="pm-a"' + at(3) + MORPH_FROM()))
 o.append(p(f"position:absolute;left:96px;top:{MY}px;font-family:{MONO};font-size:60px;font-weight:700;line-height:1.3;white-space:pre;color:{INK}",
            tok("m", "mypass.") + tok("pw", "password", f"color:{GR}"), MORPH(4, "pm-a")))
-W("p-basic", o, "getter를 더 짧게 쓰는 방법이에요. 메서드 이름을 칸 이름 password로 짓고, def 바로 위에 @property라는 표시를 붙여요. 그러면 밖에서 mypass.password처럼 괄호 없이 칸을 읽듯 꺼내요. 안에서는 getter와 같이 감춰 둔 __password를 돌려줘요. 아래 줄에서 get_와 괄호가 빠지는 걸 보세요. @ 표시가 어떻게 동작하는지는 이 과정에서 다루지 않고, 쓰는 모양만 기억해요." + REAL)
+W("p-basic", o, "getter를 속성처럼 읽게 만드는 방법이에요. 메서드 이름을 password로 짓고 def 바로 위에 @property를 붙여요. 그러면 밖에서 mypass.password처럼 괄호 없이 읽을 수 있어요. 메서드 안에서는 getter와 똑같이 __password를 반환해요. 아래 줄에서 get_와 괄호가 빠지는 걸 보세요. @로 시작하는 표시를 데코레이터라고 해요. 동작하는 원리는 이 과정에서 다루지 않으니 쓰는 모양만 기억해요." + REAL)
 
-o = [sec("p-setter")] + head(EB4, "@password.setter를 붙이면 = 으로 넣어도 검사해요", K4)
+o = [sec("p-setter")] + head(EB4, "@password.setter를 붙이면 = 으로 저장할 때도 검사해요", K4)
 PS = ["class Secret:", "    def __init__(self):", "        self.__password = 1234", "", "    @property", "    def password(self):", "        return self.__password", "",
       "    @password.setter", "    def password(self, new):", "        if 1000 <= new <= 9999:", "            self.__password = new", "        else:", '            print("비밀번호는 네 자리 숫자예요")', "",
       "mypass = Secret()", "mypass.password = 12", "print(mypass.password)", "mypass.password = 5678", "print(mypass.password)"]
@@ -708,160 +708,160 @@ o += cell({"id": "c-p2", "lines": PS, "n": 4, "out": PO}, 96, 196, FW)
 o.append(hl(96, 196, FW, 8, 6, "mark", 1))
 o.append(tag(tx(96, [PS[13]], 24), ly(196, 10.5), "set_password와 같은 검사", BL, 1, size=26))
 o.append(hl(96, 196, FW, 16, 1, "err", 2))
-o.append(tag(tx(96, [PS[16]], 24), ly(196, 16), "= 으로 넣어도 setter가 불려요", RED, 2, size=26))
+o.append(tag(tx(96, [PS[16]], 24), ly(196, 16), "= 으로 저장해도 setter가 실행돼요", RED, 2, size=26))
 o.append(hl(96, 196, FW, 18, 1, "run", 3))
-o.append(tag(tx(96, [PS[18]], 24), ly(196, 18), "통과", GR, 3, size=26))
+o.append(tag(tx(96, [PS[18]], 24), ly(196, 18), "검사 통과", GR, 3, size=26))
 CFS[0] = 30
 RX = 1270
-o.append(p(f"position:absolute;left:{RX}px;top:220px;font-size:28px;font-weight:700;color:{SUB}", "같은 일, 두 가지 모양", at(4)))
-o += table(RX, 270, 554, [["꺼내기", "get_password()"], ["", "password"], ["넣기", "set_password(5678)"], ["", "password = 5678"]], [110, 440], mono=(1,), order0=4, rh=80, fs=28)
-o.append(tag(RX, 650, "둘 다 같은 일을 해요\n밖에서 칸처럼 쓰고 싶으면 property를 골라요", K4, 5, lead=False, w=554, size=28))
-W("p-setter", o, "넣는 문도 property로 만들 수 있어요. 같은 이름 password로 메서드를 하나 더 적고, 위에 @password.setter를 붙여요. 안의 검사는 set_password와 똑같아요. 이제 밖에서 mypass.password = 12처럼 칸에 넣듯 적어도 setter가 불려서 검사해요. 12는 막히고 5678은 들어가요. 오른쪽처럼 getter, setter 메서드와 property는 같은 일을 하는 두 가지 모양이에요. 밖에서 칸처럼 쓰고 싶으면 property를 골라요." + REAL)
+o.append(p(f"position:absolute;left:{RX}px;top:220px;font-size:28px;font-weight:700;color:{SUB}", "메서드와 property 비교", at(4)))
+o += table(RX, 270, 554, [["읽기", "get_password()"], ["", "password"], ["바꾸기", "set_password(5678)"], ["", "password = 5678"]], [110, 440], mono=(1,), order0=4, rh=80, fs=28)
+o.append(tag(RX, 650, "검사 결과는 같아요\n속성처럼 쓰고 싶으면 property를 골라요", K4, 5, lead=False, w=554, size=28))
+W("p-setter", o, "값을 바꾸는 메서드도 property로 만들 수 있어요. 같은 이름 password로 메서드를 하나 더 만들고 위에 @password.setter를 붙여요. 안의 검사는 set_password와 똑같아요. 이제 밖에서 mypass.password = 12처럼 속성에 저장하듯 적어도 setter가 실행돼서 검사해요. 12는 막히고 5678은 저장돼요. 오른쪽 표처럼 메서드로 만들어도, property로 만들어도 하는 일은 같아요. 밖에서 속성처럼 쓰고 싶으면 property를 골라요." + REAL)
 
-o = [sec("cmp-table")] + head(EB4, "다섯 가지를 한 표로 비교해요", K4)
+o = [sec("cmp-table")] + head(EB4, "속성을 만드는 다섯 가지 방법을 비교해요", K4)
 CWS = [380, 300, 330, 674]
-TRo = [["self.stamps", "읽기, 바꾸기", "그대로 열림", "아무나 바꿔도 될 때 (보통은 이것)"],
-       ["self._stamps", "되긴 해요", "약속", "안에서만 쓰는 칸, 자식 틀도 쓸 칸"],
-       ["self.__stamps", "이름으로는 안 돼요", "이름이 바뀜", "자식 틀과 이름이 겹치면 안 될 때"],
-       ["get_, set_", "메서드로", "문", "꺼내고 넣을 때 검사가 필요할 때"],
-       ["@property", "칸처럼", "문", "getter, setter를 칸처럼 쓰고 싶을 때"]]
-o += table(96, T, 1728, TRo, CWS, order0=None, rh=104, head_=["안에 적는 모양", "밖에서", "잠금", "언제"], fs=30, colors=[CD, None, None, None])
+TRo = [["self.points", "읽기, 바꾸기", "제한 없음", "밖에서 바꿔도 되는 값 (대부분 이 방법)"],
+       ["self._points", "오류 없이 돼요", "안에서만 쓴다는 표시", "안에서 쓰고, 자식 클래스도 쓰는 값"],
+       ["self.__points", "이름으로 못 읽어요", "저장하는 이름이 바뀜", "자식 클래스와 이름이 겹치면 안 될 때"],
+       ["get_, set_", "메서드 호출", "검사할 수 있음", "읽거나 바꿀 때 검사가 필요할 때"],
+       ["@property", "속성처럼", "검사할 수 있음", "검사하면서 속성처럼 쓰고 싶을 때"]]
+o += table(96, T, 1728, TRo, CWS, order0=None, rh=104, head_=["클래스 안의 코드", "밖에서 쓸 때", "특징", "쓰는 경우"], fs=30, colors=[CD, None, None, None])
 for i in range(len(TRo)):
     o.append(spot(i + 1, 96, T + 52 + i * 104, 1728, 104, pad=6, r=12))
 o.append(spot_off(len(TRo) + 1))
-o.append(caption("밑줄은 자물쇠가 아니에요. 밖에서 쓸 문을 정해 두는 게 캡슐화예요.", 870, len(TRo) + 1))
-W("cmp-table", o, "지금까지 본 방법을 한 줄씩 비춰 가며 비교해요. 그냥 이름은 누구나 읽고 바꿔도 되는 칸이고, 대부분의 칸은 이렇게 둬요. 밑줄 하나는 안에서만 쓰자는 약속이에요. 자식 틀에서도 써야 하는 칸은 밑줄 하나로 둬요. 밑줄 두 개는 이름이 바뀌어서 밖에서도, 자식 틀에서도 그 이름으로는 못 찾아요. getter와 setter는 꺼내고 넣는 문이고, property는 그 문을 칸처럼 쓰게 해 줘요. 어느 것도 완전히 잠그지는 못해요. 밖에서 쓸 문을 정해 두는 방법이에요.")
+o.append(caption("어느 방법도 밖에서 쓰는 걸 완전히 막지는 못해요.", 870, len(TRo) + 1))
+W("cmp-table", o, "지금까지 본 방법을 한 줄씩 비교해요. 밑줄 없는 이름은 누구나 읽고 바꿔도 되는 속성이고, 대부분의 속성은 이렇게 만들어요. 밑줄 하나는 클래스 안에서만 쓴다는 표시예요. 자식 클래스에서도 써야 하는 속성은 밑줄 하나로 적어요. 밑줄 두 개는 저장하는 이름이 바뀌어서 밖에서도, 자식 클래스에서도 적은 이름으로는 찾지 못해요. getter와 setter는 값을 읽고 바꾸는 메서드이고, property는 그 메서드를 속성처럼 쓰게 해 줘요. 어느 방법도 밖에서 쓰는 걸 완전히 막지는 못해요. 어떤 메서드로 값을 다뤄야 하는지 알려 주는 방법이에요.")
 
 # ---------- part 5 ----------
-o = [sec("t-outset")] + head(EB5, "밖에서 mypass.__password = 0 이라고 적으면 새 칸이 생겨요", K5)
+o = [sec("t-outset")] + head(EB5, "밖에서 mypass.__password = 0 을 실행하면 새 속성이 생겨요", K5)
 TO = ["class Secret:", "    def __init__(self):", "        self.__password = 1234", "", "    def check(self, pw):", "        return self.__password == pw", "",
       "mypass = Secret()", "mypass.__password = 0", "print(mypass.check(1234))", "print(mypass.__dict__)"]
 TOO = ["True", "{'_Secret__password': 1234, '__password': 0}"]
 FW = 1728
 o += cell({"id": "c-t1", "lines": TO, "n": 1, "out": TOO}, 96, T, FW)
 o.append(hl(96, T, FW, 8, 1, "err", 1))
-o.append(tag(tx(96, [TO[8]], 40), ly(T, 8), "비밀번호를 0으로 바꾼 줄 알았어요", RED, 1))
-o.append(tag(tx(96, ["True"], 40), oy(T, 11, 0), "1234가 아직 맞아요", GR, 2))
+o.append(tag(tx(96, [TO[8]], 40), ly(T, 8), "비밀번호를 0으로 바꾸려고 했어요", RED, 1))
+o.append(tag(tx(96, ["True"], 40), oy(T, 11, 0), "비밀번호는 아직 1234예요", GR, 2))
 OO = TOO[1]
 a0 = OO.index("'_Secret__password'"); a1 = OO.index("1234") + 4
 b0 = OO.index("'__password'"); b1 = len(OO) - 1
 yy = oy(T, 11, 1) - LHf() / 2
 o.append(p(f"position:absolute;left:{201 + tw(OO[:a0]):.1f}px;top:{yy:.1f}px;font-family:{MONO};font-size:30px;line-height:1.45;white-space:pre;color:{SC};background:{SCBG};border-radius:6px", e(OO[a0:a1]), MARK(3)))
 o.append(p(f"position:absolute;left:{201 + tw(OO[:b0]):.1f}px;top:{yy:.1f}px;font-family:{MONO};font-size:30px;line-height:1.45;white-space:pre;color:{RED};background:{K5BG};border-radius:6px", e(OO[b0:b1]), MARK(4)))
-o.append(tag(201 + int(tw(OO[:a0])), yy + 90, "진짜 비밀번호 칸", SC, 3, lead=False, size=26))
-o.append(tag(201 + int(tw(OO[:b0])), yy + 90, "밖에서 새로 붙은 칸", RED, 4, lead=False, size=26))
-o.append(caption("이름 바꾸기는 클래스 안에서만 일어나요. 밖에서 적은 __password는 그냥 새 칸이에요.", 944, 5))
-W("t-outset", o, "밖에서 mypass.__password = 0이라고 적었어요. 오류가 안 나니까 비밀번호가 바뀐 것 같지만, check(1234)는 여전히 True예요. __dict__를 보면 칸이 두 개예요. 이름 바꾸기는 클래스 안에 적은 이름에만 일어나요. 밖에서 적은 __password는 바뀌지 않고, 13강에서 점으로 칸을 붙인 것처럼 새 칸이 하나 생겨요. 15강의 a.shop = 함정과 비슷해요. 비밀번호를 바꾸려면 setter를 써요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p5", "오류와 함정"))
+o.append(tag(201 + int(tw(OO[:a0])), yy + 90, "원래 비밀번호 속성", SC, 3, lead=False, size=26))
+o.append(tag(201 + int(tw(OO[:b0])), yy + 90, "밖에서 새로 생긴 속성", RED, 4, lead=False, size=26))
+o.append(caption("이름은 클래스 안에서만 바뀌어요. 밖에서 적은 __password는 새 속성이 돼요.", 944, 5))
+W("t-outset", o, "밖에서 mypass.__password = 0을 실행했어요. 오류가 나지 않아 비밀번호가 바뀐 것 같지만 check(1234)는 여전히 True예요. __dict__를 출력하면 속성이 두 개예요. 파이썬은 클래스 안에 적은 이름만 바꿔요. 밖에서 적은 __password는 그대로 저장되기 때문에, 13강에서 점으로 속성을 추가한 것처럼 새 속성이 하나 생겨요. 15강에서 본 a.shop = 함정과 비슷해요. 비밀번호를 바꾸려면 setter를 써요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p5", "오류와 함정"))
 
-o = [sec("t-child")] + head(EB5, "자식 틀에서 부모의 __stamps를 쓰면 이름이 달라서 못 찾아요", K5)
-TC = ["class Card:", "    def __init__(self, name):", "        self.name = name", "        self.__stamps = 0", "", "    def add(self):", "        self.__stamps = self.__stamps + 1", "",
-      "class VipCard(Card):", "    def add(self):", "        self.__stamps = self.__stamps + 2", "", 'lee = VipCard("lee")', "lee.add()"]
-ERR = "AttributeError: 'VipCard' object has no attribute '_VipCard__stamps'"
+o = [sec("t-child")] + head(EB5, "자식 클래스에서 부모의 __points를 쓰면 이름이 달라 못 찾아요", K5)
+TC = ["class Member:", "    def __init__(self, name):", "        self.name = name", "        self.__points = 0", "", "    def add(self):", "        self.__points = self.__points + 1", "",
+      "class VipMember(Member):", "    def add(self):", "        self.__points = self.__points + 2", "", 'lee = VipMember("lee")', "lee.add()"]
+ERR = "AttributeError: 'VipMember' object has no attribute '_VipMember__points'"
 CFS[0] = 28
 FW = 1728
 o += cell({"id": "c-t2", "lines": TC, "n": 2, "out": [ERR], "err": True}, 96, 196, FW)
 o.append(hl(96, 196, FW, 3, 1, "mark", 1))
-o.append(tag(tx(96, [TC[6]], 30), ly(196, 3), "Card 안: _Card__stamps로 저장", SC, 1, size=26))
+o.append(tag(tx(96, [TC[6]], 30), ly(196, 3), "Member 안: _Member__points로 저장", SC, 1, size=26))
 o.append(hl(96, 196, FW, 10, 1, "err", 2))
-o.append(tag(tx(96, [TC[10]], 30), ly(196, 10), "VipCard 안: _VipCard__stamps를 찾아요", RED, 2, size=26))
-k = ERR.index("'_VipCard__stamps'")
-o.append(underline(3, int(201 + tw(ERR[:k])), int(201 + tw(ERR[:k + 18])), int(oy(196, 14, 0) + 22), RED))
+o.append(tag(tx(96, [TC[10]], 30), ly(196, 10), "VipMember 안: _VipMember__points를 찾아요", RED, 2, size=26))
+k = ERR.index("'_VipMember__points'")
+o.append(underline(3, int(201 + tw(ERR[:k])), int(201 + tw(ERR[:k + 20])), int(oy(196, 14, 0) + 22), RED))
 CFS[0] = 30
 FY = 950
-o.append(mfix(96, FY, "tc-bad", [(None, "self."), (None, "__"), ("st", "stamps")], [(None, "self."), ("u", "_"), ("st", "stamps")], 5, size=30, label="부모와 자식이 같이 쓰는 칸은 밑줄 하나로"))
-o.append(p(f"position:absolute;left:760px;top:{FY + 8}px;font-size:28px;color:{SUB}", "고친 뒤 lee.add() 하면 lee._stamps는 2 (실행 결과)", at(5, "fade")))
-W("t-child", o, "15강의 VIP 카드처럼 Card를 물려받아 add를 덮어썼어요. 부모 Card 안에 적은 __stamps는 _Card__stamps로 저장돼요. 자식 VipCard 안에 적은 __stamps는 _VipCard__stamps로 바뀌어서, 그런 칸이 없다는 AttributeError가 나요. 밑줄 두 개는 원래 자식 틀이 같은 이름을 써도 서로 부딪히지 않게 하려고 만든 거라서 그래요. 부모와 자식이 같이 쓰는 칸은 밑줄 하나로 적어요. 고치고 다시 실행하면 lee._stamps가 2예요." + REAL)
+o.append(mfix(96, FY, "tc-bad", [(None, "self."), (None, "__"), ("st", "points")], [(None, "self."), ("u", "_"), ("st", "points")], 5, size=30, label="부모와 자식이 함께 쓰는 속성은 밑줄 하나로"))
+o.append(p(f"position:absolute;left:760px;top:{FY + 8}px;font-size:28px;color:{SUB}", "고친 뒤 lee.add()를 실행하면 lee._points는 2예요", at(5, "fade")))
+W("t-child", o, "15강의 VipMember처럼 Member를 상속하고 add를 다시 정의했어요. 부모 Member 안에 적은 __points는 _Member__points로 저장돼요. 자식 VipMember 안에 적은 __points는 _VipMember__points로 바뀌어요. 그런 속성이 없어서 AttributeError가 나요. 밑줄 두 개는 자식 클래스가 같은 이름을 써도 부모의 속성과 겹치지 않게 하려고 만든 문법이에요. 부모와 자식이 함께 쓰는 속성은 밑줄 하나로 적어요. 고치고 다시 실행하면 lee._points가 2예요." + REAL)
 
 o = [sec("t-paren")] + head(EB5, "property에 괄호를 붙이면 'int' object is not callable", K5)
-TP = ["class Card:", "    def __init__(self, name):", "        self.name = name", "        self.__stamps = 0", "", "    @property", "    def stamps(self):", "        return self.__stamps", "", 'kim = Card("kim")', "print(kim.stamps())"]
+TP = ["class Member:", "    def __init__(self, name):", "        self.name = name", "        self.__points = 0", "", "    @property", "    def points(self):", "        return self.__points", "", 'kim = Member("kim")', "print(kim.points())"]
 ERR = "TypeError: 'int' object is not callable"
 FW = 1728
 o += cell({"id": "c-t3", "lines": TP, "n": 3, "out": [ERR], "err": True}, 96, T, FW)
 o.append(hl(96, T, FW, 10, 1, "err", 1))
 o.append(tag(tx(96, [TP[10]], 40), ly(T, 10), "메서드처럼 괄호를 붙였어요", RED, 1))
 o.append(box(2, 186, int(oy(T, 11, 0) - 28), int(tw(ERR)) + 30, 56, RED))
-o.append(tag(tx(96, [ERR], 60), oy(T, 11, 0), "kim.stamps가 벌써 0이라서 0()이 돼요", RED, 2))
+o.append(tag(tx(96, [ERR], 60), oy(T, 11, 0), "kim.points가 이미 0이라 0()을 실행해요", RED, 2))
 FY = cell_bottom(T, {"lines": TP, "out": [1]}) + 60
-o.append(fix(96, FY, "print(kim.stamps())", "print(kim.stamps)", 3, w=1728))
-W("t-paren", o, "property로 만든 stamps에 메서드처럼 괄호를 붙였어요. kim.stamps는 이미 메서드가 불려서 숫자 0이 돼요. 그 뒤에 괄호가 붙으니 0()처럼 숫자를 함수처럼 부른 셈이라 TypeError가 나요. callable은 괄호로 부를 수 있다는 뜻이에요. property는 괄호 없이 kim.stamps로 써요." + REAL)
+o.append(fix(96, FY, "print(kim.points())", "print(kim.points)", 3, w=1728))
+W("t-paren", o, "property로 만든 points에 메서드처럼 괄호를 붙였어요. kim.points까지만 적어도 메서드가 실행돼서 숫자 0이 나와요. 그 뒤에 괄호가 있으니 0()처럼 숫자를 함수로 호출한 셈이라 TypeError가 나요. callable은 괄호를 붙여 호출할 수 있다는 뜻이에요. property는 괄호 없이 kim.points로 써요." + REAL)
 
-o = [sec("t-noset")] + head(EB5, "setter가 없는 property에 넣으면 has no setter", K5)
-ERR = "AttributeError: property 'stamps' of 'Card' object has no setter"
-o += cell({"id": "c-t4", "lines": ["kim.stamps = 100"], "n": 4, "out": [ERR], "err": True}, 96, T, 1728)
+o = [sec("t-noset")] + head(EB5, "setter가 없는 property에 저장하면 has no setter 오류가 나요", K5)
+ERR = "AttributeError: property 'points' of 'Member' object has no setter"
+o += cell({"id": "c-t4", "lines": ["kim.points = 100"], "n": 4, "out": [ERR], "err": True}, 96, T, 1728)
 o.append(hl(96, T, 1728, 0, 1, "err", 1))
-o.append(tag(tx(96, ["kim.stamps = 100"], 40), ly(T, 0), "앞 장의 kim, getter만 있어요", RED, 1))
+o.append(tag(tx(96, ["kim.points = 100"], 40), ly(T, 0), "앞 장의 kim에는 setter가 없어요", RED, 1))
 k = ERR.index("has no setter")
 o.append(underline(2, int(201 + tw(ERR[:k])), int(201 + tw(ERR)), int(oy(T, 1, 0) + 24), RED))
 DY = 470
 o.append(f'<div id="ns-door" style="position:absolute;left:96px;top:{DY}px;width:820px;height:300px;background:{CDBG};border:4px solid {CD};border-radius:28px"></div>')
-o.append(p(f"position:absolute;left:136px;top:{DY + 30}px;font-family:{MONO};font-size:32px;font-weight:700;color:{CD}", "kim.stamps"))
-o.append(p(f"position:absolute;left:136px;top:{DY + 110}px;width:740px;height:66px;background:#E6F4EC;border:3px solid {GR};border-radius:14px;font-size:30px;font-weight:700;line-height:60px;padding-left:24px;color:{INK}", "✓ 꺼내는 문 (@property)"))
-o.append(p(f"position:absolute;left:136px;top:{DY + 196}px;width:740px;height:66px;background:{CARD};border:3px dashed {RED};border-radius:14px;font-size:30px;font-weight:700;line-height:60px;padding-left:24px;color:{RED}", "✕ 넣는 문 없음", ' id="ns-set"'))
+o.append(p(f"position:absolute;left:136px;top:{DY + 30}px;font-family:{MONO};font-size:32px;font-weight:700;color:{CD}", "kim.points"))
+o.append(p(f"position:absolute;left:136px;top:{DY + 110}px;width:740px;height:66px;background:#E6F4EC;border:3px solid {GR};border-radius:14px;font-size:30px;font-weight:700;line-height:60px;padding-left:24px;color:{INK}", "✓ 읽기: @property가 있어요"))
+o.append(p(f"position:absolute;left:136px;top:{DY + 196}px;width:740px;height:66px;background:{CARD};border:3px dashed {RED};border-radius:14px;font-size:30px;font-weight:700;line-height:60px;padding-left:24px;color:{RED}", "✕ 바꾸기: setter가 없어요", ' id="ns-set"'))
 o.append(pulse(3, "ns-set"))
-o.append(tag(980, DY + 60, "읽기만 열어 둔 칸이에요", CD, 3, lead=False))
-o.append(tag(980, DY + 140, "도장 수처럼 밖에서 바꾸면 안 되는 값은 일부러 이렇게 둬요", INK, 4, lead=False, w=844, size=28))
-o.append(tag(980, DY + 250, "바꾸게 하려면 @stamps.setter나 add() 같은 메서드를 만들어요", GR, 5, lead=False, w=844, size=28))
-o.append(caption("오류처럼 보여도, 읽기만 열어 둔 것도 캡슐화예요.", 900, 5))
-W("t-noset", o, "앞 장의 Card는 @property로 꺼내는 문만 만들었어요. 밖에서 kim.stamps = 100이라고 넣으면 setter가 없다는 AttributeError가 나요. 이건 고장이 아니라 일부러 읽기만 열어 둔 거예요. 도장 수는 add()로만 늘어나야 하니 넣는 문을 만들지 않았어요. 밖에서 바꾸게 하고 싶으면 4파트처럼 @stamps.setter를 만들거나, add() 같은 메서드를 둬요." + REAL)
+o.append(tag(980, DY + 60, "읽기 전용 속성이에요", CD, 3, lead=False))
+o.append(tag(980, DY + 140, "포인트처럼 밖에서 바꾸면 안 되는 값은 일부러 setter를 만들지 않아요", INK, 4, lead=False, w=844, size=28))
+o.append(tag(980, DY + 250, "밖에서 바꿔야 하면 @points.setter나 add() 같은 메서드를 만들어요", GR, 5, lead=False, w=844, size=28))
+o.append(caption("포인트를 직접 바꾸려는 코드가 있으면 바로 이 오류가 나요.", 900, 5))
+W("t-noset", o, "앞 장의 Member에는 @property로 만든 읽기용 메서드만 있어요. 밖에서 kim.points = 100을 실행하면 setter가 없다는 AttributeError가 나요. 1파트에서는 같은 코드가 오류 없이 실행돼서 포인트가 100이 됐어요. 포인트는 add()로만 늘어야 하니 일부러 setter를 만들지 않았어요. 밖에서 바꿔야 하는 값이면 4파트처럼 @points.setter를 만들거나 add() 같은 메서드를 만들어요." + REAL)
 
 # ---------- part 6 ----------
-o = [sec("x-card")] + head(EB6, "도장 카드 ①: 열 개에서 멈추고, 읽기만 열어 두기", K6)
-XC = ["class Card:", "    goal = 10", "", "    def __init__(self, name):", "        self.name = name", "        self.__stamps = 0", "", "    def add(self):", "        if self.__stamps < Card.goal:", "            self.__stamps = self.__stamps + 1", "",
-      "    @property", "    def stamps(self):", "        return self.__stamps", "", "    def __str__(self):", '        return f"{self.name}: 도장 {self.__stamps}/{Card.goal}"']
+o = [sec("x-card")] + head(EB6, "회원 포인트 ①: 10점까지만 적립하고, 밖에서는 읽기만 하기", K6)
+XC = ["class Member:", "    goal = 10", "", "    def __init__(self, name):", "        self.name = name", "        self.__points = 0", "", "    def add(self):", "        if self.__points < Member.goal:", "            self.__points = self.__points + 1", "",
+      "    @property", "    def points(self):", "        return self.__points", "", "    def __str__(self):", '        return f"{self.name}: 적립 {self.__points}/{Member.goal}점"']
 CFS[0] = 28
 XT = 200
 CB = cell_h({"lines": XC})
 o += cell({"id": "c-x1", "lines": XC, "n": 1}, 96, XT, 1728)
-for k, (i, n, kind, ti, t_, col) in enumerate([(5, 1, "mark", 5, "도장 칸은 밑줄 두 개로 감춰요", BL), (7, 3, "run", 8, "문 안에서 열 개를 넘지 않게 검사", GR), (11, 3, "err", 11, "읽기만: setter는 일부러 안 만들어요", RED)]):
+for k, (i, n, kind, ti, t_, col) in enumerate([(5, 1, "mark", 5, "속성 이름에 밑줄 두 개를 붙여요", BL), (7, 3, "run", 8, "10점을 넘지 않게 검사해요", GR), (11, 3, "err", 11, "읽기 전용: setter는 만들지 않아요", RED)]):
     o.append(hl(96, XT, 1728, i, n, kind, k + 1))
     o.append(lspot(k + 1, 96 + 87, XT, 1728 - 87, CB, XT + 10 + i * LHf(), n * LHf(), bar=col))
     o.append(tag(tx(96, [XC[ti]], 30), ly(XT, ti), t_, col, k + 1))
 o.append(lspot_off(4))
-o.append(p(f"position:absolute;left:201px;top:{XT + CB + 14:.0f}px;font-size:24px;color:{GRAY}", "출력 없이 틀만 만드는 셀이에요"))
+o.append(p(f"position:absolute;left:201px;top:{XT + CB + 14:.0f}px;font-size:24px;color:{GRAY}", "클래스만 만드는 셀이라 출력이 없어요"))
 CFS[0] = 30
-W("x-card", o, "도장 카드를 캡슐화해서 완성해요. 도장 칸은 밑줄 두 개로 감췄어요. add는 14강에서 배운 것처럼 if로 막아서, 목표 열 개를 넘으면 더 찍지 않아요. 도장 수는 property로 읽기만 열어 두고 setter는 만들지 않았어요. __str__은 14강처럼 카드를 글자로 보여 줘요. 이 셀은 틀만 만들어서 출력이 없어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요.", ("p6", "실습"))
+W("x-card", o, "지금까지 배운 방법으로 회원 클래스를 완성해요. 포인트 속성에는 밑줄 두 개를 붙였어요. add는 14강에서 배운 것처럼 if로 검사해서, 목표 10점을 채우면 더 적립하지 않아요. 포인트는 property로 읽을 수만 있고 setter는 만들지 않았어요. __str__은 14강처럼 회원 정보를 글자로 반환해요. 이 셀은 클래스만 만들어서 출력이 없어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요.", ("p6", "실습"))
 
-o = [sec("x-card2")] + head(EB6, "도장 카드 ②: 열두 번 찍어도 열 개", K6)
-XC2 = ['kim = Card("kim")', "for i in range(12):", "    kim.add()", "print(kim)", "print(kim.stamps)"]
-XO2 = ["kim: 도장 10/10", "10"]
+o = [sec("x-card2")] + head(EB6, "회원 포인트 ②: 열두 번 적립해도 10점이에요", K6)
+XC2 = ['kim = Member("kim")', "for i in range(12):", "    kim.add()", "print(kim)", "print(kim.points)"]
+XO2 = ["kim: 적립 10/10점", "10"]
 FW = 1000
 CFS[0] = 36
 o += cell({"id": "c-x2", "lines": XC2, "n": 2, "out": XO2}, 96, T, FW)
 o.append(hl(96, T, FW, 1, 2, "run", 1))
-o.append(tag(tx(96, XC2, 30), ly(T, 1.5), "add를 열두 번", GR, 1))
+o.append(tag(tx(96, XC2, 30), ly(T, 1.5), "add()를 열두 번 호출해요", GR, 1))
 RX, RW = 1180, 644
 o.append(f'<div style="position:absolute;left:{RX}px;top:{T}px;width:{RW}px;height:300px;background:{CARD};border:3px solid {CD};border-radius:26px;overflow:hidden">'
-         + p(f"position:absolute;left:32px;top:22px;font-family:{MONO};font-size:30px;font-weight:700;color:{CD}", "kim.stamps")
+         + p(f"position:absolute;left:32px;top:22px;font-family:{MONO};font-size:30px;font-weight:700;color:{CD}", "kim.points")
          + p(f"position:absolute;left:0;top:80px;width:{RW - 6}px;height:180px;text-align:center;font-family:{MONO};font-size:150px;font-weight:700;line-height:180px;color:{INK}", "10", COUNT(2, 1800)) + '</div>')
-o.append(tag(RX, T + 350, "11번째, 12번째 add는 if에서 막혀요", RED, 3, lead=False, w=RW))
+o.append(tag(RX, T + 350, "11번째, 12번째 add()는 if에서 막혀요", RED, 3, lead=False, w=RW))
 o.append(tag(tx(96, XO2, 40), oy(T, 5, 0), "__str__", SUB, 4, size=26))
-o.append(tag(tx(96, XO2, 40), oy(T, 5, 1), "property로 꺼낸 값", SUB, 4, size=26))
+o.append(tag(tx(96, XO2, 40), oy(T, 5, 1), "property로 읽은 값", SUB, 4, size=26))
 CFS[0] = 30
-o.append(caption("밖의 코드는 add()와 stamps만 알면 돼요. 칸이 어떻게 생겼는지는 몰라도 돼요.", 900, 5))
-W("x-card2", o, "앞 셀의 틀로 kim 카드를 만들고 7강에서 배운 range로 add를 열두 번 불렀어요. 열한 번째부터는 if에서 막혀서 도장은 열 개에서 멈춰요. print(kim)은 __str__을, kim.stamps는 property를 거쳐서 10을 보여 줘요. 밖의 코드는 add()와 stamps만 알면 돼요. 나중에 도장 칸 모양을 바꿔도 이 두 문만 그대로면 밖의 코드는 안 고쳐도 돼요." + REAL)
+o.append(caption("add()와 points가 그대로면, 속성 이름을 바꿔도 밖의 코드는 고치지 않아도 돼요.", 900, 5))
+W("x-card2", o, "앞 셀의 클래스로 회원 kim을 만들고, 7강에서 배운 range로 add를 열두 번 호출했어요. 열한 번째부터는 if에서 막혀서 포인트가 10점에서 멈춰요. print(kim)은 __str__을, kim.points는 property를 실행해서 10을 보여 줘요. 밖의 코드는 add()와 points만 써요. 나중에 클래스 안에서 속성 이름이나 저장하는 방식을 바꿔도 이 두 가지가 그대로면 밖의 코드는 고치지 않아도 돼요." + REAL)
 
-o = [sec("x-lock")] + head(EB6, "키오스크 비밀번호 ①: 옛 번호를 알아야 바꿔요", K6)
-XK = ["class Kiosk:", "    def __init__(self, password):", "        self.__password = password", "", "    def login(self, pw):", "        if pw == self.__password:", '            print("관리자 화면을 열어요")', "        else:", '            print("비밀번호가 틀렸어요")', "",
+o = [sec("x-lock")] + head(EB6, "관리자 비밀번호 ①: 지금 번호를 알아야 바꿔요", K6)
+XK = ["class Admin:", "    def __init__(self, password):", "        self.__password = password", "", "    def login(self, pw):", "        if pw == self.__password:", '            print("관리자 화면을 열어요")', "        else:", '            print("비밀번호가 틀렸어요")', "",
       "    def change(self, old, new):", "        if old == self.__password:", "            self.__password = new", '            print("비밀번호를 바꿨어요")', "        else:", '            print("지금 비밀번호가 틀려서 못 바꿔요")']
 CFS[0] = 28
 CB = cell_h({"lines": XK})
 o += cell({"id": "c-x3", "lines": XK, "n": 3}, 96, XT, 1728)
-for k, (i, n, col, t_) in enumerate([(2, 1, BL, "재료로 받은 번호를 감춰요"), (4, 5, GR, "맞는지만 확인해요"), (10, 6, OR, "옛 번호가 맞을 때만 바꿔요")]):
+for k, (i, n, col, t_) in enumerate([(2, 1, BL, "받은 번호를 __password에 저장해요"), (4, 5, GR, "맞는지만 확인해요"), (10, 6, OR, "지금 번호가 맞을 때만 바꿔요")]):
     o.append(spot_block(k + 1, 96, XT, i, n))
     o.append(tag(tx(96, [XK[j] for j in range(i, i + n)], 30), ly(XT, i + (n - 1) / 2), t_, col, k + 1))
 o.append(spot_off(4))
-o.append(p(f"position:absolute;left:201px;top:{XT + CB + 14:.0f}px;font-size:24px;color:{GRAY}", "이 셀도 출력이 없어요"))
+o.append(p(f"position:absolute;left:201px;top:{XT + CB + 14:.0f}px;font-size:24px;color:{GRAY}", "이 셀도 클래스만 만들어서 출력이 없어요"))
 CFS[0] = 30
-W("x-lock", o, "카페 키오스크의 관리자 비밀번호를 금고처럼 만들어요. 만들 때 받은 번호를 밑줄 두 개로 감춰요. getter는 일부러 만들지 않았어요. 비밀번호는 밖에서 꺼내 볼 일이 없으니까요. login은 맞는지만 확인하고, change는 지금 번호를 맞혀야 새 번호로 바꿔요. setter에 검사를 넣은 것과 같은 생각이에요. 이 셀도 틀만 만들어서 출력이 없어요.")
+W("x-lock", o, "쇼핑몰 관리자 화면의 비밀번호를 Secret처럼 클래스로 만들어요. 객체를 만들 때 받은 번호를 밑줄 두 개를 붙인 속성에 저장해요. 비밀번호를 밖에서 읽을 일은 없어서 getter는 만들지 않았어요. login은 번호가 맞는지만 확인하고, change는 지금 번호가 맞을 때만 새 번호로 바꿔요. 값을 바꾸기 전에 검사한다는 점은 setter와 같아요. 실제 서비스에서는 비밀번호를 코드에 그대로 두지 않지만, 여기서는 클래스를 연습하려고 숫자로 적었어요. 이 셀도 클래스만 만들어서 출력이 없어요.")
 
-o = [sec("x-lock2")] + head(EB6, "키오스크 비밀번호 ②: 틀리면 안 열리고 안 바뀌어요", K6)
-XK2 = ["k = Kiosk(1234)", "k.login(1111)", "k.change(1111, 5678)", "k.change(1234, 5678)", "k.login(5678)"]
+o = [sec("x-lock2")] + head(EB6, "관리자 비밀번호 ②: 번호가 틀리면 바꿀 수 없어요", K6)
+XK2 = ["admin = Admin(1234)", "admin.login(1111)", "admin.change(1111, 5678)", "admin.change(1234, 5678)", "admin.login(5678)"]
 XKO = ["비밀번호가 틀렸어요", "지금 비밀번호가 틀려서 못 바꿔요", "비밀번호를 바꿨어요", "관리자 화면을 열어요"]
 FW = 1040
 CFS[0] = 34
 o += cell({"id": "c-x4", "lines": XK2, "n": 4, "out": XKO}, 96, T, FW)
 RX, RW = 1180, 644
-o.append(obj("k", [("_Kiosk__password", "5678")], RX, T, RW, cls="Kiosk", color=SC, bg=SCBG, fs=28, kw="62%", vid={"_Kiosk__password": ' id="kk-v" data-start="1234"'}))
+o.append(obj("admin", [("_Admin__password", "5678")], RX, T, RW, cls="Admin", color=SC, bg=SCBG, fs=28, kw="62%", vid={"_Admin__password": ' id="kk-v" data-start="1234"'}))
 for k in range(4):
     o.append(run(k + 1, 96 + 87, T + 10 + (k + 1) * LHf(), FW - 89, LHf()))
 o.append(text(3, "kk-v", "5678"))
@@ -870,19 +870,19 @@ for j, (t_, col) in enumerate([("✕ 로그인", RED), ("✕ 변경", RED), ("�
     o.append(tag(OXk, oy(T, 5, j), t_, col, j + 1, lead=False, size=30, ex=DELAY(250)))
 o.append(run_off(5))
 CFS[0] = 30
-o.append(tag(RX, T + obj_h(1) + 60, "칸이 바뀐 건 옛 번호를 맞힌 한 번뿐이에요", SC, 5, lead=False, w=RW))
-o.append(caption("밖의 코드는 비밀번호를 한 번도 꺼내 보지 않았어요.", 900, 5))
-W("x-lock2", o, "1234로 키오스크를 만들고 차례로 불러 봐요. 실행 막대를 따라가면, 1111로는 로그인도 안 되고 번호를 바꾸지도 못해요. 1234를 맞히자 5678로 바뀌고, 그 뒤로는 5678로 열려요. 오른쪽 칸이 바뀐 건 옛 번호를 맞힌 그 한 줄뿐이에요. 밖의 코드는 비밀번호를 한 번도 꺼내 보지 않고 login과 change라는 문만 썼어요." + REAL)
+o.append(tag(RX, T + obj_h(1) + 60, "지금 번호가 맞았을 때만 값이 바뀌었어요", SC, 5, lead=False, w=RW))
+o.append(caption("밖의 코드는 비밀번호를 읽지 않고 login()과 change()만 호출했어요.", 900, 5))
+W("x-lock2", o, "1234로 객체를 만들고 메서드를 차례로 호출해요. 1111로는 로그인도 안 되고 번호를 바꿀 수도 없어요. 지금 번호 1234를 넣자 5678로 바뀌고, 그 뒤로는 5678로 로그인해요. 오른쪽 값은 지금 번호가 맞았던 세 번째 호출에서만 바뀌었어요. 밖의 코드는 비밀번호를 한 번도 읽지 않고 login과 change만 호출했어요." + REAL)
 
 # ---------- wrap up ----------
 o = [sec("trouble")] + head("정리", "막히면 오류의 마지막 줄을 봐요", RED)
-TR = [("AttributeError: 'Secret' object has no attribute '__password'", "밑줄 두 개짜리 칸을 밖에서 이름으로 찾았어요", "getter, property"),
-      ("AttributeError: ... no attribute '_VipCard__stamps'", "자식 틀에서 부모의 __칸을 썼어요", "밑줄 하나 _stamps"),
-      ("TypeError: 'int' object is not callable", "property에 괄호를 붙였어요", "kim.stamps"),
-      ("AttributeError: property 'stamps' of 'Card' object has no setter", "읽기만 연 property에 넣었어요", "@stamps.setter, 메서드"),
-      ("RecursionError: maximum recursion depth exceeded", "문 안에서 문 이름을 다시 불렀어요 (return self.password)", "self.__password"),
-      ("밖에서 __password = 0 했는데 안 바뀌어요", "밖에서는 이름이 안 바뀌어서 새 칸이 생겼어요", "setter로 바꾸기"),
-      ("_stamps를 밖에서 바꿨더니 값이 이상해요", "약속을 어기고 검사를 건너뛰었어요", "add() 같은 메서드로")]
+TR = [("AttributeError: 'Secret' object has no attribute '__password'", "밑줄 두 개로 적은 속성을 밖에서 그 이름으로 읽었어요", "getter, property"),
+      ("AttributeError: ... no attribute '_VipMember__points'", "자식 클래스에서 부모의 __points를 썼어요", "밑줄 하나 _points"),
+      ("TypeError: 'int' object is not callable", "property에 괄호를 붙였어요", "kim.points"),
+      ("AttributeError: property 'points' of 'Member' object has no setter", "setter가 없는 property에 저장했어요", "@points.setter, 메서드"),
+      ("RecursionError: maximum recursion depth exceeded", "property 안에서 자기 이름을 다시 읽었어요 (return self.password)", "self.__password"),
+      ("밖에서 __password = 0을 실행했는데 비밀번호가 그대로예요", "__password라는 새 속성이 따로 생겼어요", "setter로 바꾸기"),
+      ("_points에 잘못된 값이 들어 있어요", "밖에서 값을 직접 바꿔서 검사를 거치지 않았어요", "add() 같은 메서드로")]
 o.append(f'<div{STAGGER(1, 90)} style="position:absolute;left:0;top:0;width:1920px;height:1080px">')
 for i, (q, a_, cmd) in enumerate(TR):
     o.append(f'<div style="position:absolute;left:96px;top:{T + i * 98}px;width:1728px;height:98px;display:flex;flex-direction:row;align-items:center;gap:28px;border-bottom:2px solid {LINE}">'
@@ -890,13 +890,13 @@ for i, (q, a_, cmd) in enumerate(TR):
              + '<div style="flex:1;display:flex;flex-direction:column;gap:2px">' + p(f"{'font-family:' + MONO + ';' if q.isascii() else ''}font-size:26px;font-weight:700;color:{INK};white-space:nowrap", e(q)) + p(f"font-size:24px;color:{SUB}", e(a_)) + '</div>'
              + p(f"{'font-family:' + MONO + ';font-size:24px;' if cmd.replace(',', '').replace(' ', '').isascii() else 'font-size:25px;'}font-weight:700;line-height:1.4;color:{INK};background:#E6F4EC;padding:6px 18px;border-radius:12px;white-space:pre", e(cmd)) + '</div>')
 o.append('</div>')
-o.append(caption("헷갈리면 __dict__로 실제 저장된 이름을 들여다봐요.", 920, 2))
-W("trouble", o, "이번 챕터에서 자주 만나는 일을 모았어요. 1번은 감춘 칸을 밖에서 찾을 때예요. getter나 property를 만들어 꺼내요. 2번은 자식 틀에서 부모의 밑줄 두 개짜리 칸을 쓸 때예요. 같이 쓰는 칸은 밑줄 하나로 둬요. 3번부터 5번은 property에서 나요. 5번은 문 안에서 감춘 칸이 아니라 문 이름을 다시 적어서 끝없이 자기를 부르는 오류예요. 6번과 7번은 오류가 없어서 더 찾기 어려워요. 헷갈리면 __dict__로 실제로 어떤 이름이 저장됐는지 들여다봐요.", ("trouble", "정리"))
+o.append(caption("원인을 모르겠으면 __dict__를 출력해서 저장된 이름을 확인하세요.", 920, 2))
+W("trouble", o, "이번 강의에서 자주 나는 오류를 모았어요. 1번은 밑줄 두 개로 적은 속성을 밖에서 읽을 때 나요. getter나 property를 만들어서 읽어요. 2번은 자식 클래스에서 부모의 밑줄 두 개짜리 속성을 쓸 때 나요. 함께 쓰는 속성은 밑줄 하나로 적어요. 3번부터 5번은 property에서 나는 오류예요. 5번은 property 안에서 __password 대신 password를 적어서 자기 자신을 끝없이 호출한 경우예요. 6번과 7번은 오류 메시지가 나오지 않아요. 값이 이상하면 __dict__를 출력해서 어떤 이름에 어떤 값이 저장됐는지 확인하세요.", ("trouble", "정리"))
 
 o = [f'<section id="cheatsheet" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:96px;top:80px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">한 장 요약</h2>']
-CH = [[("self._stamps", "안에서만 쓰자는 약속", K2), ("self.__password", "이름이 _Secret__password로 바뀌어요", K3), ("mypass._Secret__password", "알면 우회할 수 있어요. 쓰지는 않아요", RED), ("__dict__", "저장된 이름 들여다보기", SUB)],
-      [("get_password(), set_password()", "꺼내는 문, 검사하고 넣는 문", K4), ("@property", "괄호 없이 칸처럼 꺼내기", K4), ("@password.setter", "= 으로 넣어도 검사하기", K4), ("setter 없는 property", "읽기만 열어 두기", K6)]]
+CH = [[("self._points", "클래스 안에서만 쓴다는 표시", K2), ("self.__password", "_Secret__password로 저장돼요", K3), ("mypass._Secret__password", "밖에서 읽을 수 있지만 쓰지 마세요", RED), ("__dict__", "저장된 속성 이름과 값 확인하기", SUB)],
+      [("get_password(), set_password()", "값을 읽는 메서드, 검사하고 바꾸는 메서드", K4), ("@property", "메서드를 괄호 없이 속성처럼 읽기", K4), ("@password.setter", "= 으로 저장할 때 검사하기", K4), ("setter 없는 property", "읽기 전용 속성 만들기", K6)]]
 o.append(f'<div{STAGGER(1, 80)} style="position:absolute;left:0;top:0;width:1920px;height:1080px">')
 for col, items in enumerate(CH):
     for i, (k, d, c) in enumerate(items):
@@ -904,15 +904,15 @@ for col, items in enumerate(CH):
                  + p(f"font-family:{MONO};font-size:32px;font-weight:700;color:{c};white-space:pre", e(k))
                  + p(f"font-size:28px;color:{INK}", e(d)) + '</div>')
 o.append('</div>')
-o.append(p(f"position:absolute;left:96px;top:780px;width:1728px;font-size:36px;font-weight:700;line-height:1.4;color:{INK}", "칸은 안에 두고, 밖에는 문만 열어 둬요. 파이썬의 밑줄은 자물쇠가 아니라 약속이에요.", at(2)))
-o.append(p(f"position:absolute;left:96px;top:860px;width:1728px;font-size:30px;line-height:1.4;color:{SUB}", "13강부터 16강까지 붕어빵 틀과 도장 카드로 클래스를 만들고, 꾸미고, 물려받고, 감췄어요.", at(2)))
-W("cheatsheet", o, "이번 챕터를 한 장에 모았어요. 밑줄 하나는 안에서만 쓰자는 약속, 밑줄 두 개는 이름이 바뀌어 숨는 칸이에요. 바뀐 이름을 알면 밖에서도 꺼낼 수 있으니 자물쇠는 아니에요. 밖에서 꺼내고 넣을 일이 있으면 getter와 setter로 문을 만들고, setter에서 값을 검사해요. property를 쓰면 같은 문을 칸처럼 쓸 수 있고, setter를 안 만들면 읽기만 열려요. 13강부터 16강까지 클래스 네 챕터를 마쳤어요.")
+o.append(p(f"position:absolute;left:96px;top:780px;width:1728px;font-size:36px;font-weight:700;line-height:1.4;color:{INK}", "속성은 클래스 안에서만 쓰고, 밖에서는 값을 검사하는 메서드로 바꿔요.", at(2)))
+o.append(p(f"position:absolute;left:96px;top:860px;width:1728px;font-size:30px;line-height:1.4;color:{SUB}", "13강부터 16강까지 상품과 회원 클래스로 메서드, 출력, 상속, 캡슐화를 배웠어요.", at(2)))
+W("cheatsheet", o, "이번 강의의 코드를 한 장에 모았어요. 밑줄 하나는 클래스 안에서만 쓴다는 표시이고, 밑줄 두 개는 클래스 이름을 붙인 다른 이름으로 저장돼요. 저장된 이름을 알면 밖에서도 읽을 수 있으니 완전히 막는 방법은 아니에요. 밖에서 값을 읽고 바꿔야 하면 getter와 setter를 만들고, setter에서 값을 검사해요. property를 쓰면 이 메서드들을 속성처럼 쓸 수 있고, setter를 만들지 않으면 읽기 전용이 돼요. 13강부터 16강까지 클래스를 다룬 네 강의를 마쳤어요.")
 
-finish([(K1, "왜 필요한가", "아무 값이나 들어가는 도장 칸, 칸과 문 그림", "w-why", "w-big"),
-        (K2, "밑줄 하나 _", "안에서만 쓰는 칸, 표지판, 밖에서도 바뀌어요", "u-basic", "u-outside"),
-        (K3, "밑줄 두 개 __", "못 찾는 이름, 바뀐 이름, 우회해서 조회, 눌러 보기", "d-basic", "d-lab"),
-        (K4, "getter와 setter", "꺼내는 문과 검사하는 문, 괄호 없이, 한 표 비교", "g-get", "cmp-table"),
-        (K5, "오류와 함정", "밖에서 붙은 새 칸, 자식 틀, 괄호, setter 없음", "t-outset", "t-noset"),
-        (K6, "실습", "열 개에서 멈추는 도장 카드, 키오스크 비밀번호", "x-card", "x-lock2")],
-       "여섯 파트로 나눴어요. 1파트는 밖에서 아무 값이나 넣을 수 있는 문제와 큰 그림이에요. 2파트는 밑줄 하나, 3파트는 밑줄 두 개와 우회하는 길이에요. 4파트는 getter, setter와 property로 문을 만들어요. 5파트는 자주 나는 오류, 6파트는 도장 카드와 키오스크 실습이에요. 파트마다 새 커널에서 위에서부터 차례로 실행해요.",
+finish([(K1, "왜 필요한가", "밖에서 바뀌는 회원 포인트, 속성과 메서드 그림", "w-why", "w-big"),
+        (K2, "밑줄 하나 _", "안에서만 쓴다는 표시, 밖에서 바꿔 보기", "u-basic", "u-outside"),
+        (K3, "밑줄 두 개 __", "AttributeError, 저장된 이름, 밖에서 읽기, 눌러 보기", "d-basic", "d-lab"),
+        (K4, "getter와 setter", "읽는 메서드와 검사하는 메서드, @property, 다섯 가지 비교", "g-get", "cmp-table"),
+        (K5, "오류와 함정", "밖에서 생긴 새 속성, 자식 클래스, 괄호, setter 없음", "t-outset", "t-noset"),
+        (K6, "실습", "10점까지 적립하는 회원, 관리자 비밀번호", "x-card", "x-lock2")],
+       "여섯 파트로 나눴어요. 1파트는 회원 포인트를 밖에서 아무 값으로나 바꿀 수 있는 문제와 이번에 만들 구조예요. 2파트는 밑줄 하나, 3파트는 밑줄 두 개예요. 4파트에서는 getter, setter와 property로 값을 검사해요. 5파트는 자주 나는 오류, 6파트는 회원 포인트와 관리자 비밀번호 실습이에요. 파트마다 새 커널에서 위에서부터 차례로 실행해요.",
        "캡슐화와 property")

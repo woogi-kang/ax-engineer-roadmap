@@ -49,7 +49,7 @@
     "[5000, 6500]"
    ],
    "page": 9,
-   "title": "뒤에 if를 붙이면 골라 담아요",
+   "title": "뒤에 if를 적으면 조건에 맞는 값만 모아요",
    "part": "2. 만들기와 고르기"
   },
   {
@@ -72,7 +72,7 @@
     "['보통', '비쌈', '비쌈', '보통']"
    ],
    "page": 11,
-   "title": "앞에 한 줄 if else를 넣으면 값을 바꿔 적어요",
+   "title": "앞에 한 줄 if else를 넣으면 조건에 따라 값을 바꿔요",
    "part": "2. 만들기와 고르기"
   },
   {
@@ -90,11 +90,11 @@
   {
    "id": "r3c1",
    "chain": "r3",
-   "code": "names = [\"latte\", \"tea\", \"coffee\"]\nprint([len(m) for m in names])\nprint([m[0] for m in names])\nprint([c for c in \"tea\"])\nprint([n * n for n in range(1, 6)])",
+   "code": "names = [\"pen\", \"scissors\", \"note\"]\nprint([len(name) for name in names])\nprint([name[0] for name in names])\nprint([c for c in \"pen\"])\nprint([n * n for n in range(1, 6)])",
    "expect": [
-    "[5, 3, 6]",
-    "['l', 't', 'c']",
-    "['t', 'e', 'a']",
+    "[3, 8, 4]",
+    "['p', 's', 'n']",
+    "['p', 'e', 'n']",
     "[1, 4, 9, 16, 25]"
    ],
    "page": 13,
@@ -104,23 +104,23 @@
   {
    "id": "r3c2",
    "chain": "r3",
-   "code": "orders = [(\"kim\", \"latte\", 2), (\"lee\", \"cake\", 1), (\"park\", \"coffee\", 3), (\"kim\", \"tea\", 1)]\nprint([o[0] for o in orders])\nprint([menu_name for name, menu_name, qty in orders if qty >= 2])",
+   "code": "orders = [(\"kim\", \"pen\", 2), (\"lee\", \"stamp\", 1), (\"park\", \"note\", 3), (\"kim\", \"scissors\", 1)]\nprint([o[0] for o in orders])\nprint([product for buyer, product, qty in orders if qty >= 2])",
    "expect": [
     "['kim', 'lee', 'park', 'kim']",
-    "['latte', 'coffee']"
+    "['pen', 'note']"
    ],
    "page": 14,
-   "title": "튜플 리스트는 꺼내 담기로 이름을 붙여요",
+   "title": "튜플에 든 값은 이름을 붙여 꺼내요",
    "part": "3. 여러 데이터에 쓰기"
   },
   {
    "id": "r3c3",
    "chain": "r3",
-   "code": "menu = {\"coffee\": 4500, \"latte\": 5000, \"cake\": 6500}\nprint({m: p * 11 // 10 for m, p in menu.items()})\nstock = {\"coffee\": 3, \"latte\": 0, \"cake\": 2}\nprint({m: n for m, n in stock.items() if n > 0})\nprint([m for m in stock if stock[m] == 0])",
+   "code": "prices = {\"note\": 4500, \"pen\": 5000, \"stamp\": 6500}\nprint({name: p * 11 // 10 for name, p in prices.items()})\nstock = {\"note\": 3, \"pen\": 0, \"stamp\": 2}\nprint({name: n for name, n in stock.items() if n > 0})\nprint([name for name in stock if stock[name] == 0])",
    "expect": [
-    "{'coffee': 4950, 'latte': 5500, 'cake': 7150}",
-    "{'coffee': 3, 'cake': 2}",
-    "['latte']"
+    "{'note': 4950, 'pen': 5500, 'stamp': 7150}",
+    "{'note': 3, 'stamp': 2}",
+    "['pen']"
    ],
    "page": 15,
    "title": "중괄호와 키: 값으로 딕셔너리도 만들어요",
@@ -141,10 +141,10 @@
   {
    "id": "r4c1",
    "chain": "r4",
-   "code": "menu = {\"coffee\": 4500, \"latte\": 5000, \"cake\": 6500, \"tea\": 4000}\ncart = [\"coffee\", \"cake\", \"latte\", \"latte\"]\nprint(sum([menu[m] for m in cart]))\nprint(max([len(m) for m in menu]))",
+   "code": "prices = {\"note\": 4500, \"pen\": 5000, \"stamp\": 6500, \"scissors\": 4000}\ncart = [\"note\", \"stamp\", \"pen\", \"pen\"]\nprint(sum([prices[name] for name in cart]))\nprint(max([len(name) for name in prices]))",
    "expect": [
     "21000",
-    "6"
+    "8"
    ],
    "page": 17,
    "title": "sum, max에 바로 넘겨요",
@@ -153,14 +153,14 @@
   {
    "id": "r4c2",
    "chain": "r4",
-   "code": "stock = {\"coffee\": 3, \"latte\": 0, \"cake\": 2, \"tea\": 5}\nok = [m for m in menu if stock[m] > 0]\nprint(ok)\nprint(sorted(ok, key=menu.get))\nprint(min(ok, key=menu.get))",
+   "code": "stock = {\"note\": 3, \"pen\": 0, \"stamp\": 2, \"scissors\": 5}\nok = [name for name in prices if stock[name] > 0]\nprint(ok)\nprint(sorted(ok, key=prices.get))\nprint(min(ok, key=prices.get))",
    "expect": [
-    "['coffee', 'cake', 'tea']",
-    "['tea', 'coffee', 'cake']",
-    "tea"
+    "['note', 'stamp', 'scissors']",
+    "['scissors', 'note', 'stamp']",
+    "scissors"
    ],
    "page": 18,
-   "title": "고른 다음 11강의 sorted, min으로 이어요",
+   "title": "고른 결과를 11강의 sorted, min에 넘겨요",
    "part": "4. 함수와 함께 쓰기"
   },
   {
@@ -171,7 +171,7 @@
     "[90, 80, 70, 60]"
    ],
    "page": 19,
-   "title": "이럴 땐 for가 더 읽기 쉬워요",
+   "title": "for가 더 읽기 쉬운 경우도 있어요",
    "part": "4. 함수와 함께 쓰기"
   },
   {
@@ -183,16 +183,16 @@
    ],
    "err": true,
    "page": 20,
-   "title": "뒤의 if에 else를 붙이면 SyntaxError가 나요",
+   "title": "뒤의 if에 else를 적으면 SyntaxError가 나요",
    "part": "5. 오류와 함정"
   },
   {
    "id": "r5c2",
    "chain": "r5",
-   "code": "[print(m) for m in [\"latte\", \"tea\"]]",
+   "code": "[print(name) for name in [\"pen\", \"note\"]]",
    "expect": [
-    "latte",
-    "tea",
+    "pen",
+    "note",
     "[None, None]"
    ],
    "page": 21,
@@ -226,27 +226,27 @@
   {
    "id": "r6c1",
    "chain": "r6",
-   "code": "menu = {\"coffee\": 4500, \"latte\": 5000, \"cake\": 6500}\ncart = [\"latte\", \"cake\", \"coffee\"]\nlines = [f\"{m:<7}{menu[m]:>6,}원\" for m in cart]\nprint(\"\\n\".join(lines))\nprint(f\"합계   {sum([menu[m] for m in cart]):>6,}원\")",
+   "code": "prices = {\"note\": 4500, \"pen\": 5000, \"stamp\": 6500}\ncart = [\"pen\", \"stamp\", \"note\"]\nlines = [f\"{name:<7}{prices[name]:>6,}원\" for name in cart]\nprint(\"\\n\".join(lines))\nprint(f\"합계   {sum([prices[name] for name in cart]):>6,}원\")",
    "expect": [
-    "latte   5,000원",
-    "cake    6,500원",
-    "coffee  4,500원",
+    "pen     5,000원",
+    "stamp   6,500원",
+    "note    4,500원",
     "합계   16,000원"
    ],
    "page": 24,
-   "title": "장바구니 영수증을 컴프리헨션으로 찍어요",
+   "title": "장바구니의 주문 내역을 한 줄씩 만들어요",
    "part": "6. 실습"
   },
   {
    "id": "r6c2",
    "chain": "r6",
-   "code": "menu = {\"coffee\": 4500, \"latte\": 5000, \"cake\": 6500, \"tea\": 4000}\nstock = {\"coffee\": 3, \"latte\": 0, \"cake\": 2, \"tea\": 0}\nsoldout = [m for m in stock if stock[m] == 0]\nprint(\"품절:\", \", \".join(soldout))\nboard = {m: menu[m] * 11 // 10 for m in menu if stock[m] > 0}\nprint(board)",
+   "code": "prices = {\"note\": 4500, \"pen\": 5000, \"stamp\": 6500, \"scissors\": 4000}\nstock = {\"note\": 3, \"pen\": 0, \"stamp\": 2, \"scissors\": 0}\nsoldout = [name for name in stock if stock[name] == 0]\nprint(\"품절:\", \", \".join(soldout))\nnew_prices = {name: prices[name] * 11 // 10 for name in prices if stock[name] > 0}\nprint(new_prices)",
    "expect": [
-    "품절: latte, tea",
-    "{'coffee': 4950, 'cake': 7150}"
+    "품절: pen, scissors",
+    "{'note': 4950, 'stamp': 7150}"
    ],
    "page": 25,
-   "title": "품절 목록과 주문 가능 메뉴판을 만들어요",
+   "title": "품절 목록과 새 가격표를 만들어요",
    "part": "6. 실습"
   },
   {
@@ -260,7 +260,7 @@
     "kim"
    ],
    "page": 26,
-   "title": "성적표에서 합격자, 결과표, 평균, 1등을 뽑아요",
+   "title": "성적표에서 80점 이상, 합격 여부, 평균, 1등을 구해요",
    "part": "6. 실습"
   }
  ]

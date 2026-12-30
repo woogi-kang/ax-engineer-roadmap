@@ -80,7 +80,7 @@ print(list(m))''',
      '''print(list(map(str, prices)))
 print(", ".join(map(str, prices)))
 print(list(map(int, ["3", "1", "2"])))
-print(list(map(len, ["coffee", "latte", "tea"])))'''])
+print(list(map(len, ["note", "pen", "scissors"])))'''])
 
 print("=== 4. filter")
 run(['''prices = [4500, 5000, 6500, 3000]
@@ -93,8 +93,8 @@ print(list(filter(lambda p: p >= 5000, prices)))''',
      '''check = lambda p: p >= 5000
 print(check(4500), check(5000))
 print(check(6500), check(3000))''',
-     '''stock = {"coffee": 3, "latte": 0, "cake": 2, "tea": 0}
-print(list(filter(lambda m: stock[m] > 0, stock)))''',
+     '''stock = {"note": 3, "pen": 0, "stamp": 2, "scissors": 0}
+print(list(filter(lambda name: stock[name] > 0, stock)))''',
      '''big = list(filter(lambda p: p >= 5000, prices))
 print(big)
 print(list(map(lambda p: p * 9 // 10, big)))
@@ -131,20 +131,37 @@ print(label(6500), label(5000), label(3000))''',
 print(label(6500), label(5000), label(3000))'''])
 
 print("=== 6. 실습")
-run(['''menu = {"coffee": 4500, "latte": 5000, "cake": 6500}
-print(list(map(lambda m: menu[m] * 11 // 10, menu)))
+run(['''prices = {"note": 4500, "pen": 5000, "stamp": 6500}
+print(list(map(lambda name: prices[name] * 11 // 10, prices)))
 
-def line(m):
-    new = menu[m] * 11 // 10
-    return f"{m:<7}{menu[m]:>6,}원 → {new:>6,}원"
+def line(name):
+    new = prices[name] * 11 // 10
+    return f"{name:<7}{prices[name]:>6,}원 → {new:>6,}원"
 
-print("\\n".join(map(line, menu)))''',
-     '''menu = {"coffee": 4500, "latte": 5000, "cake": 6500, "tea": 4000}
-stock = {"coffee": 3, "latte": 0, "cake": 2, "tea": 5}
-print(list(filter(lambda m: stock[m] > 0, menu)))
-print(list(filter(lambda m: stock[m] > 0 and menu[m] < 5000, menu)))''',
-     '''orders = [("kim", "latte", 2), ("lee", "cake", 1), ("park", "coffee", 3), ("kim", "tea", 1)]
+print("\\n".join(map(line, prices)))''',
+     '''prices = {"note": 4500, "pen": 5000, "stamp": 6500, "scissors": 4000}
+stock = {"note": 3, "pen": 0, "stamp": 2, "scissors": 5}
+print(list(filter(lambda name: stock[name] > 0, prices)))
+print(list(filter(lambda name: stock[name] > 0 and prices[name] < 5000, prices)))''',
+     '''orders = [("kim", "pen", 2), ("lee", "stamp", 1), ("park", "note", 3), ("kim", "scissors", 1)]
 many = list(filter(lambda o: o[2] >= 2, orders))
 print(many)
 print(list(map(lambda o: o[0], many)))
 print(sum(map(lambda o: o[2], orders)))'''])
+
+print("=== 7. README의 실무 상황과 실무 예제 (슬라이드에는 없어요)")
+run(['''prices = [4500, 5000, 6500]
+up = []
+for p in prices:
+    up.append(p + 500)
+down = []
+for p in prices:
+    up.append(p - 500)
+print(up)
+print(down)''',
+     '''names = ["note", "pen", "stamp"]
+prices = [4500, 5000, 6500]
+print(list(map(lambda n: f"[우리 문구] {n}", names)))
+print(list(map(lambda p: f"{p:,}원", prices)))''',
+     '''add10 = lambda x: x + 10
+print(add10.__name__)'''])

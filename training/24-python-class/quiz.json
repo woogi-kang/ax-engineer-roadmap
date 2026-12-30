@@ -5,27 +5,27 @@
       "questions": [
         {
           "id": "w1",
-          "q": "붕어빵을 딕셔너리로 담다가 키를 잘못 적었어요. 언제 어떤 오류가 나요?",
-          "code": "def intro(bread):\n    print(bread[\"flavor\"], \"붕어빵\", bread[\"price\"], \"원\")\nb3 = {\"flavr\": \"피자\", \"price\": 1500}\nintro(b3)",
+          "q": "상품을 딕셔너리로 저장하면서 키를 잘못 적었어요. 언제 어떤 오류가 나요?",
+          "code": "def intro(product):\n    print(product[\"name\"], product[\"price\"], \"원\")\np3 = {\"nmae\": \"자\", \"price\": 1500}\nintro(p3)",
           "choices": [
-            "`b3 = ...` 줄에서 바로 `SyntaxError`가 나요",
-            "`intro(b3)`를 부를 때 `KeyError: 'flavor'`가 나요",
-            "오류 없이 `피자 붕어빵 1500 원`이 찍혀요",
-            "`intro(b3)`를 부를 때 `AttributeError`가 나요"
+            "`p3 = ...` 줄에서 바로 `SyntaxError`가 나요",
+            "`intro(p3)`를 호출할 때 `KeyError: 'name'`이 나요",
+            "오류 없이 `자 1500 원`이 출력돼요",
+            "`intro(p3)`를 호출할 때 `AttributeError`가 나요"
           ],
           "answer": 1,
           "notes": [
-            "딕셔너리를 만드는 문법은 맞아요. 키 이름이 틀렸는지는 파이썬이 몰라요.",
+            "딕셔너리를 만드는 문법은 맞아요. 키 이름이 틀렸는지는 파이썬이 알 수 없어요.",
             "",
-            "`flavr`과 `flavor`는 다른 키예요. 비슷한 이름을 대신 찾아 주지 않아요.",
-            "`AttributeError`는 점으로 속성을 꺼낼 때 나요. 딕셔너리에 없는 키는 `KeyError`예요."
+            "`nmae`와 `name`은 다른 키예요. 파이썬이 비슷한 이름을 대신 찾아 주지는 않아요.",
+            "`AttributeError`는 점으로 없는 속성을 꺼낼 때 나요. 딕셔너리에 없는 키를 꺼내면 `KeyError`가 나요."
           ],
-          "explain": "딕셔너리는 키를 `flavr`로 틀려도 만들 때는 아무 말이 없어요. 나중에 `bread[\"flavor\"]`를 꺼낼 때 `KeyError`가 나요.",
+          "explain": "키를 `nmae`로 잘못 적어도 딕셔너리는 오류 없이 만들어져요. 나중에 `product[\"name\"]`을 꺼낼 때 `KeyError`가 나요.",
           "page": 4
         },
         {
           "id": "w2",
-          "q": "틀로 찍어 낸 붕어빵 하나하나를 무엇이라고 부르나요?",
+          "q": "`Product(\"연필\", 1000)`으로 만든 상품 하나를 무엇이라고 하나요?",
           "choices": [
             "클래스",
             "메서드",
@@ -34,17 +34,17 @@
           ],
           "answer": 2,
           "notes": [
-            "클래스는 찍어 내는 틀이에요. 틀은 하나이고 붕어빵은 여러 개예요.",
-            "메서드는 `intro()`처럼 붕어빵이 하는 일이에요.",
+            "클래스는 상품이 가질 값과 기능을 정한 코드예요. `Product` 클래스 하나로 상품을 여러 개 만들 수 있어요.",
+            "메서드는 `intro()`처럼 클래스 안에 정의한 함수예요.",
             "",
-            "속성은 맛이나 가격처럼 붕어빵에 든 값이에요."
+            "속성은 이름이나 가격처럼 객체에 저장된 값이에요."
           ],
-          "explain": "틀이 클래스, 찍어 낸 붕어빵이 객체예요. 붕어빵에 든 값은 속성, 붕어빵이 하는 일은 메서드예요.",
+          "explain": "클래스로 만든 값 하나하나를 객체라고 해요. 객체에 저장된 값은 속성, 클래스 안에 정의한 함수는 메서드예요.",
           "page": 5
         },
         {
           "id": "w3",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
+          "q": "아래 코드를 실행하면 무엇이 출력되나요?",
           "code": "x = \"3\"\ny = int(x)\nprint(type(x), type(y))",
           "choices": [
             "`<class 'str'> <class 'int'>`",
@@ -55,58 +55,58 @@
           "answer": 0,
           "notes": [
             "",
-            "`int(x)`는 새 값을 만들어 `y`에 줘요. `x`에 든 글자는 그대로예요.",
+            "`int(x)`는 새 값을 만들어 `y`에 저장해요. `x`의 문자열은 그대로예요.",
             "`y`에는 `int`로 바꾼 숫자 3이 들어 있어요.",
-            "`type()`은 이름만 주지 않아요. 찍으면 `<class '...'>` 모양으로 나와요."
+            "`type()`의 결과를 출력하면 이름만 나오지 않고 `<class '...'>` 모양으로 나와요."
           ],
-          "explain": "따옴표가 있는 `\"3\"`은 `str` 틀로, 3은 `int` 틀로 찍은 객체예요.",
+          "explain": "따옴표가 있는 `\"3\"`은 `str` 클래스의 객체이고, 3은 `int` 클래스의 객체예요.",
           "page": 6,
           "verify": "py"
         }
       ]
     },
     {
-      "part": "가장 작은 틀",
+      "part": "가장 작은 클래스",
       "questions": [
         {
           "id": "m1",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "class Cup:\n    pass\n\nx = Cup()\ny = Cup()\nx.size = \"L\"\ny.size = \"M\"\nx.size = \"S\"\nprint(x.size, y.size)",
+          "q": "아래 코드를 실행하면 무엇이 출력되나요?",
+          "code": "class Notebook:\n    pass\n\nx = Notebook()\ny = Notebook()\nx.size = \"A4\"\ny.size = \"A5\"\nx.size = \"A6\"\nprint(x.size, y.size)",
           "choices": [
-            "`L M`",
-            "`S M`",
-            "`S S`",
-            "`M M`"
+            "`A4 A5`",
+            "`A6 A5`",
+            "`A6 A6`",
+            "`A5 A5`"
           ],
           "answer": 1,
           "notes": [
-            "`x.size`에 `\"S\"`를 다시 넣었어요. 같은 칸에 넣으면 새 값으로 바뀌어요.",
+            "`x.size`에 `\"A6\"`을 다시 저장했어요. 같은 속성에 저장하면 새 값으로 바뀌어요.",
             "",
-            "같은 틀로 찍었어도 `y`의 칸은 따로예요. `x`를 바꿔도 그대로예요.",
-            "`y.size`에 넣은 값은 `x`에 들어가지 않아요. 점 앞의 이름을 봐요."
+            "같은 클래스로 만들었어도 `y`의 속성은 따로 저장돼요. `x`를 바꿔도 그대로예요.",
+            "`y.size`에 저장한 값은 `x`에 영향을 주지 않아요. 점 앞의 이름을 확인하세요."
           ],
-          "explain": "점 앞의 객체에만 값이 붙어요. `x.size`는 마지막에 넣은 `S`, `y.size`는 `M`이에요.",
+          "explain": "점 앞에 적은 객체의 속성만 바뀌어요. `x.size`는 마지막에 저장한 `A6`이고 `y.size`는 `A5`예요.",
           "page": 8,
           "verify": "py"
         },
         {
           "id": "m2",
           "q": "아래 코드를 실행하면 어떻게 되나요?",
-          "code": "class Bread:\n    pass\nc = Bread()\nc.flavor = \"피자\"\nprint(c.price)",
+          "code": "class Product:\n    pass\nc = Product()\nc.name = \"자\"\nprint(c.price)",
           "choices": [
-            "`None`이 찍혀요",
-            "`0`이 찍혀요",
+            "`None`이 출력돼요",
+            "`0`이 출력돼요",
             "`KeyError: 'price'`",
-            "`AttributeError: 'Bread' object has no attribute 'price'`"
+            "`AttributeError: 'Product' object has no attribute 'price'`"
           ],
           "answer": 3,
           "notes": [
-            "빈 칸을 `None`으로 채워 주지 않아요. 칸 자체가 없어요.",
-            "숫자 칸이라고 0이 들어 있지 않아요. 붙인 적이 없으면 칸이 없어요.",
-            "`KeyError`는 딕셔너리에 없는 키를 꺼낼 때 나요. 여기서는 점으로 꺼냈어요.",
+            "저장하지 않은 속성을 `None`으로 채워 주지는 않아요. 속성 자체가 없어요.",
+            "`price`라는 이름만 보고 0을 넣어 주지는 않아요. 저장한 적이 없으면 속성이 없어요.",
+            "`KeyError`는 딕셔너리에 없는 키를 꺼낼 때 나요. 여기서는 점으로 속성을 꺼냈어요.",
             ""
           ],
-          "explain": "`c`에는 `flavor` 칸만 붙이고 `price` 줄을 빠뜨렸어요. 찍을 때 재료를 한 번에 넣게 하는 방법이 `__init__`이에요.",
+          "explain": "`c`에는 `name`만 저장하고 `price`는 저장하지 않았어요. 객체를 만들 때 필요한 값을 한꺼번에 받으려면 `__init__`을 써요.",
           "page": 9
         }
       ]
@@ -116,46 +116,46 @@
       "questions": [
         {
           "id": "i1",
-          "q": "`def __init__(self, flavor, price):`인 틀로 붕어빵을 찍을 때 맞게 적은 것은 어느 것인가요?",
+          "q": "`def __init__(self, name, price):`가 있는 클래스로 객체를 맞게 만든 것은 어느 것인가요?",
           "choices": [
-            "`a = Bread(self, \"팥\", 1000)`",
-            "`a = Bread.__init__(\"팥\", 1000)`",
-            "`a = Bread(a, \"팥\", 1000)`",
-            "`a = Bread(\"팥\", 1000)`"
+            "`a = Product(self, \"연필\", 1000)`",
+            "`a = Product.__init__(\"연필\", 1000)`",
+            "`a = Product(a, \"연필\", 1000)`",
+            "`a = Product(\"연필\", 1000)`"
           ],
           "answer": 3,
           "notes": [
-            "`self`는 파이썬이 채워요. 적으면 `NameError: name 'self' is not defined`가 나요.",
-            "직접 부르면 `\"팥\"`이 `self` 칸에 들어가 재료가 하나 모자라요.",
-            "`a`는 다 찍은 뒤에 붙는 이름이에요. 처음 찍을 때는 아직 없어요.",
+            "`self`에는 파이썬이 객체를 넣어요. 직접 적으면 `NameError: name 'self' is not defined`가 나요.",
+            "직접 호출하면 `\"연필\"`이 `self`에 들어가서 인자가 하나 모자라요.",
+            "객체는 `__init__`이 끝난 뒤에 `a`에 저장돼요. 처음 만들 때는 아직 `a`가 없어요.",
             ""
           ],
-          "explain": "칸은 셋이지만 `self` 칸은 파이썬이 방금 찍은 붕어빵으로 채워요. 그래서 괄호에는 `self`를 뺀 재료 두 개만 적어요.",
+          "explain": "매개변수는 세 개지만 `self`에는 파이썬이 새 객체를 넣어요. 그래서 괄호에는 `self`를 뺀 인자 두 개만 적어요.",
           "page": 12
         },
         {
           "id": "i2",
           "q": "아래 코드를 실행하면 어떻게 되나요?",
-          "code": "class Bread:\n    def __init__(self, flavor, price):\n        flavor = flavor\n        price = price\na = Bread(\"팥\", 1000)\nprint(a.flavor)",
+          "code": "class Product:\n    def __init__(self, name, price):\n        name = name\n        price = price\na = Product(\"연필\", 1000)\nprint(a.name)",
           "choices": [
-            "`팥`이 찍혀요",
-            "`AttributeError: 'Bread' object has no attribute 'flavor'`",
-            "`NameError: name 'flavor' is not defined`",
-            "`None`이 찍혀요"
+            "`연필`이 출력돼요",
+            "`AttributeError: 'Product' object has no attribute 'name'`",
+            "`NameError: name 'name' is not defined`",
+            "`None`이 출력돼요"
           ],
           "answer": 1,
           "notes": [
-            "재료로는 들어왔지만 붕어빵 칸에 담지 않았어요.",
+            "`\"연필\"`이 매개변수에는 들어왔지만 객체의 속성으로 저장하지 않았어요.",
             "",
-            "`flavor`는 매개변수라 `__init__` 안에서는 있어요. 오류는 `a.flavor`를 꺼낼 때 나요.",
-            "없는 속성을 꺼내면 `None`이 아니라 오류가 나요."
+            "`name`은 매개변수라서 `__init__` 안에서는 쓸 수 있어요. 오류는 `a.name`을 꺼낼 때 나요.",
+            "없는 속성을 꺼내면 `None`이 나오지 않고 오류가 나요."
           ],
-          "explain": "`flavor = flavor`는 들어온 재료를 자기 자신에게 다시 넣었을 뿐이에요. 붕어빵에 남길 값은 `self.flavor = flavor`로 적어요.",
+          "explain": "`name = name`은 매개변수에 자기 값을 다시 넣는 줄이에요. 객체에 저장하려면 `self.name = name`으로 적어요.",
           "page": 19
         },
         {
           "id": "i3",
-          "q": "재료를 받았는데 칸에는 다른 값을 넣었어요. 무엇이 찍히나요?",
+          "q": "인자로 받은 값과 다른 값을 속성에 저장했어요. 무엇이 출력되나요?",
           "code": "class Phone:\n    def __init__(self, owner, battery):\n        self.owner = owner\n        self.battery = 100\n\np = Phone(\"kim\", 30)\nprint(p.battery)",
           "choices": [
             "`100`",
@@ -166,11 +166,11 @@
           "answer": 0,
           "notes": [
             "",
-            "30은 `battery` 재료로 들어왔지만 칸에 옮겨 담는 줄이 없어요. `__init__`이 끝나면 사라져요.",
-            "`owner` 칸에 든 값이에요. 찍은 것은 `battery` 칸이에요.",
-            "재료 두 개를 맞게 넣었어요. 받은 재료를 안 써도 오류는 안 나요."
+            "30은 매개변수 `battery`에 들어왔지만 속성에 저장하는 줄이 없어요. `__init__`이 끝나면 사라져요.",
+            "`kim`은 `owner` 속성의 값이에요. 출력한 것은 `battery` 속성이에요.",
+            "인자 두 개를 맞게 넣었어요. 받은 값을 쓰지 않아도 오류는 나지 않아요."
           ],
-          "explain": "붕어빵에 남는 건 `self.` 뒤 칸에 넣은 값이에요. 받은 값을 남기려면 `self.battery = battery`로 적어요.",
+          "explain": "객체에는 `self.battery = 100`으로 저장한 값만 남아요. 받은 값을 저장하려면 `self.battery = battery`로 적어요.",
           "page": 20,
           "verify": "py"
         }
@@ -181,8 +181,8 @@
       "questions": [
         {
           "id": "t1",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "class Bread:\n    def __init__(self, flavor, price):\n        self.flavor = flavor\n        self.price = price\n    def discount(self, won):\n        self.price = self.price - won\na = Bread(\"팥\", 1000)\nb = Bread(\"슈크림\", 1200)\na.discount(200)\nprint(a.price, b.price)",
+          "q": "아래 코드를 실행하면 무엇이 출력되나요?",
+          "code": "class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n    def discount(self, won):\n        self.price = self.price - won\na = Product(\"연필\", 1000)\nb = Product(\"지우개\", 1200)\na.discount(200)\nprint(a.price, b.price)",
           "choices": [
             "`800 1000`",
             "`1000 1200`",
@@ -191,52 +191,52 @@
           ],
           "answer": 2,
           "notes": [
-            "`b`에서 200을 뺐어요. 점 앞에 적은 것은 `a`예요.",
-            "`discount`가 `self.price`에 새 값을 넣어요. `a`의 가격이 바뀌어요.",
+            "`b`에서 200을 뺐어요. 점 앞에 적은 객체는 `a`예요.",
+            "`discount`가 `self.price`에 새 값을 저장해요. `a`의 가격이 바뀌어요.",
             "",
-            "`b`는 슈크림이고 처음부터 1200원이에요. 같은 틀로 찍어도 칸은 따로예요."
+            "`b`는 처음부터 1200원인 지우개예요. 같은 클래스로 만들어도 속성은 따로 저장돼요."
           ],
-          "explain": "`a.discount(200)`을 부르면 `self`는 `a`라서 `a`의 가격만 800이 돼요. `b`는 칸이 따로라 1200 그대로예요.",
+          "explain": "`a.discount(200)`을 호출하면 `self`가 `a`라서 `a`의 가격만 800이 돼요. `b`의 가격은 1200 그대로예요.",
           "page": 23,
           "verify": "py"
         },
         {
           "id": "t2",
-          "q": "`a.intro()`와 똑같이 동작하는 줄은 어느 것인가요?",
+          "q": "`a.intro()`와 똑같이 동작하는 코드는 어느 것인가요?",
           "choices": [
-            "`Bread.intro()`",
+            "`Product.intro()`",
             "`intro(a)`",
             "`a.intro(a)`",
-            "`Bread.intro(a)`"
+            "`Product.intro(a)`"
           ],
           "answer": 3,
           "notes": [
-            "`self` 칸에 넣을 붕어빵이 없어요. `missing 1 required positional argument: 'self'`가 나요.",
-            "`intro`는 틀 안에 있어요. 그냥 부르면 `NameError`가 나요.",
-            "점 앞의 `a`가 이미 들어가요. 하나 더 넣으면 `TypeError`가 나요.",
+            "`self`에 넣을 객체가 없어요. `missing 1 required positional argument: 'self'`가 나요.",
+            "`intro`는 클래스 안에 있어요. 이름만 적어 호출하면 `NameError`가 나요.",
+            "점 앞의 `a`가 이미 `self`로 들어가요. 인자를 하나 더 넣으면 `TypeError`가 나요.",
             ""
           ],
-          "explain": "파이썬은 `a.intro()`를 `Bread` 틀의 `intro`에 점 앞의 `a`를 넣어 부르는 것으로 바꿔요.",
+          "explain": "`a.intro()`를 호출하면 `Product` 클래스의 `intro`에 점 앞의 `a`가 첫 번째 인자로 들어가요.",
           "page": 22
         },
         {
           "id": "t3",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "class Cart:\n    def __init__(self):\n        self.items = []\n\n    def add(self, name):\n        self.items.append(name)\n\na = Cart()\nb = Cart()\na.add(\"tea\")\na.add(\"cake\")\nb.add(\"latte\")\nprint(len(a.items), b.items)",
+          "q": "아래 코드를 실행하면 무엇이 출력되나요?",
+          "code": "class Cart:\n    def __init__(self):\n        self.items = []\n\n    def add(self, name):\n        self.items.append(name)\n\na = Cart()\nb = Cart()\na.add(\"scissors\")\na.add(\"stamp\")\nb.add(\"pen\")\nprint(len(a.items), b.items)",
           "choices": [
-            "`3 ['tea', 'cake', 'latte']`",
-            "`2 ['tea', 'cake', 'latte']`",
-            "`1 ['latte']`",
-            "`2 ['latte']`"
+            "`3 ['scissors', 'stamp', 'pen']`",
+            "`2 ['scissors', 'stamp', 'pen']`",
+            "`1 ['pen']`",
+            "`2 ['pen']`"
           ],
           "answer": 3,
           "notes": [
-            "장바구니를 하나로 봤어요. `Cart()`를 두 번 불러서 `items`도 두 개예요.",
-            "`b.add`를 부르면 `self`가 `b`예요. `a`에 담은 것은 `b`에 없어요.",
-            "`a.add`를 두 번 불렀으니 `a.items`에는 두 개가 있어요.",
+            "`Cart()`를 두 번 실행해서 장바구니가 두 개예요. `items`도 따로 있어요.",
+            "`b.add`를 호출하면 `self`가 `b`예요. `a`에 담은 상품은 `b`에 없어요.",
+            "`a.add`를 두 번 호출했으니 `a.items`에는 두 개가 있어요.",
             ""
           ],
-          "explain": "찍을 때마다 `__init__`이 빈 리스트를 새로 붙여요. `add`는 점 앞의 장바구니에만 담아요.",
+          "explain": "객체를 만들 때마다 `__init__`이 빈 리스트를 새로 만들어요. `add`는 점 앞에 적은 장바구니에만 상품을 담아요.",
           "page": 23,
           "verify": "py"
         }
@@ -247,61 +247,61 @@
       "questions": [
         {
           "id": "e1",
-          "q": "`def __init__(self, flavor, price):`인 틀에 `Bread(\"팥\", 1000, \"대\")`를 치면 어떻게 되나요?",
+          "q": "`def __init__(self, name, price):`가 있는 클래스로 `Product(\"연필\", 1000, \"빨강\")`을 실행하면 어떻게 되나요?",
           "code": null,
           "choices": [
-            "`TypeError: Bread.__init__() takes 3 positional arguments but 4 were given`",
-            "`TypeError: Bread.__init__() takes 2 positional arguments but 3 were given`",
-            "`TypeError: Bread.__init__() missing 1 required positional argument: 'price'`",
-            "오류 없이 찍히고 `\"대\"`는 버려져요"
+            "`TypeError: Product.__init__() takes 3 positional arguments but 4 were given`",
+            "`TypeError: Product.__init__() takes 2 positional arguments but 3 were given`",
+            "`TypeError: Product.__init__() missing 1 required positional argument: 'price'`",
+            "오류 없이 객체가 만들어지고 `\"빨강\"`은 무시돼요"
           ],
           "answer": 0,
           "notes": [
             "",
             "`self`를 빼고 센 수예요. 파이썬은 `self`까지 세어서 알려 줘요.",
-            "재료가 모자랄 때 나는 오류예요. 여기서는 하나 더 넣었어요.",
-            "남는 재료를 버리지 않아요. 칸 수가 안 맞으면 찍지 않고 멈춰요."
+            "인자가 모자랄 때 나는 오류예요. 여기서는 하나 더 넣었어요.",
+            "남는 인자를 무시하지 않아요. 매개변수 수와 맞지 않으면 오류가 나요."
           ],
-          "explain": "칸은 `self`까지 3개이고, 들어온 것은 새 붕어빵까지 4개예요. 우리가 넣을 재료는 `self`를 뺀 두 개예요.",
+          "explain": "매개변수는 `self`까지 3개이고, 들어온 인자는 새 객체까지 4개예요. 직접 적을 인자는 `self`를 뺀 두 개예요.",
           "page": 25
         },
         {
           "id": "e2",
-          "q": "`a.intro()`에서 `TypeError: Bread.intro() takes 0 positional arguments but 1 was given`가 났어요. 어떻게 고치나요?",
+          "q": "`a.intro()`에서 `TypeError: Product.intro() takes 0 positional arguments but 1 was given`이 났어요. 어떻게 고치나요?",
           "choices": [
-            "`a.intro(a)`로 불러요",
+            "`a.intro(a)`로 호출해요",
             "`def intro(self):`로 고쳐요",
             "`a.intro`처럼 괄호를 빼요",
             "`def __intro__():`로 고쳐요"
           ],
           "answer": 1,
           "notes": [
-            "점 앞의 `a`에 하나를 더 넣게 돼요. `but 2 were given`으로 바뀔 뿐이에요.",
+            "점 앞의 `a`에 인자를 하나 더 넣게 돼요. 오류 메시지가 `but 2 were given`으로 바뀔 뿐이에요.",
             "",
-            "괄호를 빼면 오류는 안 나지만 메서드를 부르지도 않아요.",
-            "밑줄 두 개는 파이썬과 약속한 이름에만 써요. 그리고 첫 칸 `self`가 여전히 없어요."
+            "괄호를 빼면 오류는 나지 않지만 메서드가 호출되지도 않아요.",
+            "앞뒤 밑줄 두 개는 파이썬이 정해 둔 이름에만 써요. 그리고 매개변수 `self`가 여전히 없어요."
           ],
-          "explain": "`a.intro()`는 `Bread.intro(a)`라서 `a`가 하나 들어가요. 받을 칸이 없으니 오류가 나요. 메서드의 첫 칸에는 꼭 `self`를 적어요.",
+          "explain": "`a.intro()`는 `Product.intro(a)`와 같아서 `a`가 인자로 하나 들어가요. 메서드의 첫 번째 매개변수로 `self`를 적어야 해요.",
           "page": 26
         },
         {
           "id": "e3",
           "q": "아래 코드를 실행하면 어떤 오류가 나요?",
-          "code": "class Bread:\n    def _init_(self, flavor, price):\n        self.flavor = flavor\n        self.price = price\na = Bread(\"팥\", 1000)",
+          "code": "class Product:\n    def _init_(self, name, price):\n        self.name = name\n        self.price = price\na = Product(\"연필\", 1000)",
           "choices": [
-            "`TypeError: Bread.__init__() missing 2 required positional arguments`",
+            "`TypeError: Product.__init__() missing 2 required positional arguments`",
             "`SyntaxError: invalid syntax`",
-            "`TypeError: Bread() takes no arguments`",
-            "`AttributeError: 'Bread' object has no attribute '_init_'`"
+            "`TypeError: Product() takes no arguments`",
+            "`AttributeError: 'Product' object has no attribute '_init_'`"
           ],
           "answer": 2,
           "notes": [
-            "`__init__`을 찾았을 때 나는 오류예요. 여기서는 이름이 달라서 못 찾아요.",
+            "`__init__`이 있는데 인자가 모자랄 때 나는 오류예요. 여기서는 이름이 달라서 `__init__`이 없어요.",
             "`_init_`도 메서드 이름으로 쓸 수 있어서 문법에는 맞아요.",
             "",
-            "`_init_`은 틀 안에 있어요. 파이썬이 찍을 때 부르지 않을 뿐이에요."
+            "`_init_`은 클래스 안에 있어요. 객체를 만들 때 파이썬이 호출하지 않을 뿐이에요."
           ],
-          "explain": "밑줄을 하나씩만 적어서 파이썬이 약속된 이름 `__init__`을 못 찾아요. 재료를 받지 않는 틀이 돼서 `takes no arguments`가 나요.",
+          "explain": "밑줄을 하나씩만 적어서 파이썬이 `__init__`을 찾지 못해요. 그래서 `Product()`에 인자를 넣으면 `takes no arguments`가 나요.",
           "page": 27
         }
       ]
@@ -311,8 +311,8 @@
       "questions": [
         {
           "id": "p1",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "class Card:\n    def __init__(self, name):\n        self.name = name\n        self.stamps = 0\n\n    def add(self):\n        self.stamps = self.stamps + 1\n\ncards = [Card(\"kim\"), Card(\"lee\")]\nfor c in cards:\n    c.add()\ncards[0].add()\nprint([c.stamps for c in cards])",
+          "q": "아래 코드를 실행하면 무엇이 출력되나요?",
+          "code": "class Member:\n    def __init__(self, name):\n        self.name = name\n        self.points = 0\n\n    def add(self):\n        self.points = self.points + 1\n\nmembers = [Member(\"kim\"), Member(\"lee\")]\nfor m in members:\n    m.add()\nmembers[0].add()\nprint([m.points for m in members])",
           "choices": [
             "`[2, 1]`",
             "`[3, 3]`",
@@ -322,53 +322,53 @@
           "answer": 0,
           "notes": [
             "",
-            "모두 더하면 세 번이지만 도장은 카드마다 따로 쌓여요.",
-            "`for`가 끝난 뒤 `cards[0].add()`를 한 번 더 불렀어요.",
-            "마지막 `add()`는 `cards[0]`인 kim만 늘려요. lee는 그대로예요."
+            "`add()`는 모두 세 번 호출했지만 점수는 회원마다 따로 쌓여요.",
+            "`for`가 끝난 뒤 `members[0].add()`를 한 번 더 호출했어요.",
+            "마지막 `add()`는 `members[0]`인 kim의 점수만 늘려요. lee는 그대로예요."
           ],
-          "explain": "`for`에서 하나씩 찍고, 첫 카드에 한 번 더 찍었어요.",
+          "explain": "`for`에서 모든 회원이 1점씩 받고, 첫 번째 회원이 1점을 더 받았어요.",
           "page": 31,
           "verify": "py"
         },
         {
           "id": "p2",
-          "q": "사이즈를 넣지 않고 음료를 찍었어요. 무엇이 찍히나요?",
-          "code": "class Drink:\n    def __init__(self, name, price, size=\"M\"):\n        self.name = name\n        self.price = price\n        self.size = size\n    def label(self):\n        return f\"{self.name}({self.size}) {self.price:,}원\"\nd1 = Drink(\"latte\", 5000)\nprint(d1.label())",
+          "q": "크기를 넣지 않고 노트 객체를 만들었어요. 무엇이 출력되나요?",
+          "code": "class Notebook:\n    def __init__(self, name, price, size=\"A5\"):\n        self.name = name\n        self.price = price\n        self.size = size\n    def label(self):\n        return f\"{self.name}({self.size}) {self.price:,}원\"\nn1 = Notebook(\"lined\", 5000)\nprint(n1.label())",
           "choices": [
-            "`latte() 5,000원`",
-            "`latte(M) 5000원`",
-            "`latte(L) 5,000원`",
-            "`latte(M) 5,000원`"
+            "`lined() 5,000원`",
+            "`lined(A5) 5000원`",
+            "`lined(A4) 5,000원`",
+            "`lined(A5) 5,000원`"
           ],
           "answer": 3,
           "notes": [
-            "기본값 `\"M\"`이 있어서 칸이 비지 않아요.",
+            "기본값 `\"A5\"`가 있어서 `size`가 비어 있지 않아요.",
             "f-string의 `:,`가 천 단위마다 콤마를 넣어요.",
-            "`\"L\"`을 넣은 적이 없어요. 안 넣으면 기본값을 써요.",
+            "`\"A4\"`를 넣은 적이 없어요. 넣지 않으면 기본값을 써요.",
             ""
           ],
-          "explain": "`__init__`에도 9강의 기본값을 쓸 수 있어요. `size`를 안 넣으면 `\"M\"`이 들어가요.",
+          "explain": "`__init__`에도 9강의 기본값을 쓸 수 있어요. `size`를 넣지 않으면 `\"A5\"`가 저장돼요.",
           "page": 30,
           "verify": "py"
         },
         {
           "id": "p3",
-          "q": "아래 코드를 실행하면 무엇이 찍히나요?",
-          "code": "class Bread:\n    def __init__(self, flavor, price):\n        self.flavor = flavor\n        self.price = price\n\norder = [Bread(\"팥\", 1000), Bread(\"슈크림\", 1200), Bread(\"피자\", 1500)]\nprint([b.flavor for b in order if b.price >= 1200])",
+          "q": "아래 코드를 실행하면 무엇이 출력되나요?",
+          "code": "class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\norder = [Product(\"연필\", 1000), Product(\"지우개\", 1200), Product(\"자\", 1500)]\nprint([p.name for p in order if p.price >= 1200])",
           "choices": [
             "`[1200, 1500]`",
-            "`['슈크림', '피자']`",
-            "`['팥', '슈크림', '피자']`",
+            "`['지우개', '자']`",
+            "`['연필', '지우개', '자']`",
             "`[False, True, True]`"
           ],
           "answer": 1,
           "notes": [
-            "가격은 조건에만 써요. 모으는 값은 `b.flavor`예요.",
+            "가격은 조건에만 써요. 리스트에 담는 값은 `p.name`이에요.",
             "",
-            "뒤의 `if`가 1000원인 팥을 걸러요.",
-            "조건의 답을 모으지 않아요. True인 붕어빵의 맛만 모아요."
+            "뒤의 `if`가 1000원인 연필을 제외해요.",
+            "조건의 결과를 담지 않아요. 조건이 True인 상품의 이름만 담아요."
           ],
-          "explain": "리스트에서 붕어빵을 하나씩 꺼내 가격 칸으로 고르고 맛 칸을 모아요.",
+          "explain": "리스트에서 상품을 하나씩 꺼내 `price`가 1200 이상인지 확인하고, 조건에 맞는 상품의 `name`만 담아요.",
           "page": 29,
           "verify": "py"
         }
