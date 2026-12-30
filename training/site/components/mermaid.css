@@ -1,5 +1,11 @@
 /* Mermaid 도해 칸. AX 강의와 로드맵 문서가 같이 써요. */
 .ax-mermaid { margin: var(--sp-5) 0; padding: clamp(14px, 2.5vw, 24px); border-block: 1px solid var(--line2); overflow-x: auto; text-align: center; }
+/* 옆으로 더 있으면 그쪽 끝에 옅은 그늘을 보여 줘요. 끝까지 밀면 사라져요. */
+.ax-mermaid { background:
+  linear-gradient(90deg, var(--bg) 40%, transparent) 0 0 / 40px 100% no-repeat local,
+  linear-gradient(270deg, var(--bg) 40%, transparent) 100% 0 / 40px 100% no-repeat local,
+  linear-gradient(90deg, var(--line2), transparent) 0 0 / 14px 100% no-repeat scroll,
+  linear-gradient(270deg, var(--line2), transparent) 100% 0 / 14px 100% no-repeat scroll; }
 .ax-mermaid svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
 /* 글자가 원래 크기의 75%보다 작아지지 않게 하고, 넘치면 가로로 밀어 봐요. */
 .ax-mermaid svg { min-width: calc(var(--natural, 0px) * .75); }
@@ -7,8 +13,9 @@
 
 /* 도구 기본 모양의 그림자와 하늘색 바탕을 빼요 */
 .ax-mermaid svg * { filter: none !important; }
-/* 글자 칸이 몇 px 좁게 재어져도 끝 글자가 잘리지 않게 해요 */
+/* 강의 칸의 줄바꿈 규칙(overflow-wrap: anywhere)이 도해에 들어오면 긴 이름의 끝 글자만 다음 줄로 밀려나요 */
 .ax-mermaid svg foreignObject { overflow: visible; }
+.ax-mermaid svg foreignObject :is(div, span, p) { overflow-wrap: normal; }
 
 /* 그리기 전에는 적어 둔 글을 감춰요. 그리지 못했거나 스크립트가 꺼진 화면에서는 보여요. */
 @media (scripting: enabled) {
