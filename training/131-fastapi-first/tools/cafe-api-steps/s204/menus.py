@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
-from sqlmodel import select
 
 from auth import get_admin
 from db import get_session
@@ -22,7 +22,7 @@ def read_menus(maxPrice: int | None = None, session=Depends(get_session)) -> lis
     query = select(MenuRow).order_by(MenuRow.id)
     if maxPrice is not None:
         query = query.where(MenuRow.price <= maxPrice)
-    return session.exec(query).all()
+    return session.scalars(query).all()
 
 
 @router.get("/{menu_id}")

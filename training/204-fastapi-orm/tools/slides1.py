@@ -32,7 +32,7 @@ for k, (t_, s_, c_) in enumerate((("tables.py", "표를 적은 파이썬 클래�
     cov.append(nbox(1190, 210 + k * 250, 560, 150, t_, c_, s_, 2 + k, fill="#252C3A", subc="#C9D2E3"))
     cov.append(arrow(1470, 372 + k * 250, 1470, 448 + k * 250, "#8B95A8", 3 + k, 5, 20))
 cov.append(cyl(1190, 710, 560, 190, "orders", "#E0A872", "주문 3개는 그대로, 열만 하나 늘어요", fade(4), fill="#252C3A", subc="#C9D2E3"))
-W("cover", cov, "오늘은 주문을 지우지 않고 표를 바꿔요. 지금까지는 표가 바뀔 때마다 cafe.sql을 다시 넣었고, 그때마다 메뉴와 주문이 처음으로 돌아갔어요. 표를 파이썬 클래스로 적어 두면, 바뀐 곳을 찾아 표를 바꾸는 파일을 만들어 주는 도구를 쓸 수 있어요. 클래스로 표를 다루는 도구가 SQLModel이고, 표를 바꾸는 파일을 관리하는 도구가 Alembic이에요.")
+W("cover", cov, "오늘은 주문을 지우지 않고 표를 바꿔요. 지금까지는 표가 바뀔 때마다 cafe.sql을 다시 넣었고, 그때마다 메뉴와 주문이 처음으로 돌아갔어요. 표를 파이썬 클래스로 적어 두면, 바뀐 곳을 찾아 표를 바꾸는 파일을 만들어 주는 도구를 쓸 수 있어요. 클래스로 표를 다루는 도구가 SQLAlchemy이고, 표를 바꾸는 파일을 관리하는 도구가 Alembic이에요.")
 ORDER.append("toc")
 
 # =====================================================================================================================
@@ -80,8 +80,8 @@ for k, (nm, s_) in enumerate((("orm_demo", "서버가 써요"), ("orm_test", "�
     o.append(cyl(1400, yy, 424, 144, nm, DB, s_, fade(3)))
     o.append(arrow(1170, 395, 1388, yy + 76, MIG, 3, 5, 20, wipe=True))
 o.append(label(1262, 250, "같은 파일을 차례로", MIG, 3, 24, mono=False))
-o.append(table(96, 730, 1728, [("오늘 쓰는 도구", 420), ("하는 일", 1308)], [[m("SQLModel", GR), "표의 한 줄을 파이썬 객체 하나로 읽고 써요. 이런 도구를 ORM이라고 불러요"], [m("Alembic", MIG), "클래스와 실제 표를 비교해 변경 파일을 만들고, DB마다 어디까지 했는지 적어 둬요"]], 28, 82, attrs=STAGGER(4, 110)))
-W("plan", o, "표를 바꾸는 명령을 파일로 적어 Git에 남기고, 모든 DB에 같은 순서로 실행하는 것이 오늘의 답이에요. 이런 파일을 마이그레이션이라고 불러요. 도구는 두 개예요. SQLModel은 표를 파이썬 클래스로 적게 해 줘요. 표의 한 줄이 파이썬 객체 하나가 되는 도구를 ORM이라고 해요. Alembic은 그 클래스와 실제 표를 비교해서 바꿀 곳을 파일로 적어 주고, DB마다 어느 파일까지 실행했는지 기억해요. SQLModel은 FastAPI를 만든 사람이 만든 도구이고, 안에서 SQLAlchemy라는 오래 쓰인 ORM을 불러요. 설명용 그림이에요.")
+o.append(table(96, 730, 1728, [("오늘 쓰는 도구", 420), ("하는 일", 1308)], [[m("SQLAlchemy", GR), "표의 한 줄을 파이썬 객체 하나로 읽고 써요. 이런 도구를 ORM이라고 불러요"], [m("Alembic", MIG), "클래스와 실제 표를 비교해 변경 파일을 만들고, DB마다 어디까지 했는지 적어 둬요"]], 28, 82, attrs=STAGGER(4, 110)))
+W("plan", o, "표를 바꾸는 명령을 파일로 적어 Git에 남기고, 모든 DB에 같은 순서로 실행하는 것이 오늘의 답이에요. 이런 파일을 마이그레이션이라고 불러요. 도구는 두 개예요. SQLAlchemy는 표를 파이썬 클래스로 적게 해 줘요. 표의 한 줄이 파이썬 객체 하나가 되는 도구를 ORM이라고 해요. Alembic은 그 클래스와 실제 표를 비교해서 바꿀 곳을 파일로 적어 주고, DB마다 어느 파일까지 실행했는지 기억해요. SQLAlchemy는 파이썬에서 가장 많이 쓰는 ORM이라 회사 코드에서도 자주 만나요. FastAPI 공식 문서의 예제는 SQLModel이라는 도구를 써요. SQLAlchemy 위에 Pydantic을 얹은 것이라, 세션과 select와 Alembic을 쓰는 방법은 오늘 배우는 것과 거의 같고 표를 적는 모양이 달라요. 설명용 그림이에요.")
 
 # =====================================================================================================================
 # Part 2
@@ -109,35 +109,36 @@ sy = [l for l in clean(NV[1]["out"]).split("\n") if l.strip()]
 ul = [l for l in clean(UA["out"]).split("\n") if l.strip()]
 t1 = T(96, t0.top + t0.h + 26, 1728, [("cmd", "cd ~/cafe-orm"), ("cmd", "rm -rf .venv"), ("cmd", "uv sync")] + [("dim", l) for l in sy[1:2]] + [("dim", l) for l in sy if l.startswith("Installed")] + [("dim", "(아래 71줄은 줄였어요)"), ("cmd", UA["cmd"])] + [("ok" if l.startswith(" +") else "dim", l) for l in ul], 25, attrs=fade(2))
 o.append(t1.html())
-for nm, tx, c_ in (("sqlmodel==", "표를 클래스로", GR), ("alembic==", "표 변경 파일", MIG), ("sqlalchemy==", "SQLModel이 안에서 불러요", GRAY)):
+for nm, tx, c_ in (("sqlalchemy==", "표를 클래스로", GR), ("alembic==", "표 변경 파일", MIG)):
     i_ = t1.find(nm)
     o.append(tag(t1.xs(i_, t1.lines[i_][1]) + 40, t1.y(i_), tx, lt(c_), 3, 25))
 o.append(why(m(".venv") + " 안의 명령에는 만들 때의 폴더 주소가 적혀 있어요. 그래서 복사하지 않고 " + m("uv sync") + "로 다시 만들어요.", 4))
-W("setup", o, "폴더를 복사하면 .venv도 따라오는데, 그 안의 명령은 옛 폴더를 가리켜요. .venv/bin/fastapi의 첫 줄을 보면 /Users/haneul/cafe-api가 적혀 있어요. 이대로 새 패키지를 넣고 서버를 켜면 옛 폴더의 파이썬이 돌아서, 방금 넣은 sqlmodel이 없다고 나와요. 이 오류는 7파트에서 다시 봐요. .venv를 지우고 uv sync를 치면 uv.lock에 적힌 그대로 새로 만들어 줘요. 그다음 sqlmodel과 alembic을 더해요. 덱 화면의 파일 목록은 리눅스와 Mac의 폴더 모양이에요. Windows에서는 bin 대신 Scripts예요." + REALN)
+W("setup", o, "폴더를 복사하면 .venv도 따라오는데, 그 안의 명령은 옛 폴더를 가리켜요. .venv/bin/fastapi의 첫 줄을 보면 /Users/haneul/cafe-api가 적혀 있어요. 이대로 새 패키지를 넣고 서버를 켜면 옛 폴더의 파이썬이 돌아서, 방금 넣은 sqlalchemy가 없다고 나와요. 이 오류는 7파트에서 다시 봐요. .venv를 지우고 uv sync를 치면 uv.lock에 적힌 그대로 새로 만들어 줘요. 그다음 sqlalchemy와 alembic을 더해요. 덱 화면의 파일 목록은 리눅스와 Mac의 폴더 모양이에요. Windows에서는 bin 대신 Scripts예요." + REALN)
 
 SQL191 = F["s191/cafe.sql"]
 a_ = next(k for k, l in enumerate(SQL191) if l.startswith("CREATE TABLE menus")) + 1
 TRYL = F["try_orm.py"]
-c0 = next(k for k, l in enumerate(TRYL) if l.startswith("class MenuRow"))
+c0 = next(k for k, l in enumerate(TRYL) if l.startswith("class Base"))   # Base and MenuRow, up to price
 o = [sec("class")] + head(P2, "CREATE TABLE의 한 줄이 클래스의 한 줄이 돼요")
 e1 = PYED(96, 250, 800, SQL191, a_, a_ + 5, 26, fname="cafe.sql", lang="SQL", folder="cafe-api")
-e2 = PYED(960, 250, 864, TRYL, c0 + 1, c0 + 6, 26, fname="try_orm.py")
+e2 = PYED(960, 250, 864, TRYL, c0 + 1, c0 + 10, 26, fname="try_orm.py")
 o += [colhead(96, 196, "지금까지", DB), colhead(960, 196, "오늘", GR), e1.html(), e2.html()]
-for od, l1, w1, l2, w2, c_ in ((1, 0, "menus", 1, '"menus"', OR), (2, 2, "name text NOT NULL", 4, "name: str", CLI), (3, 3, "price integer NOT NULL", 5, "price: int", MAG), (4, 1, "PRIMARY KEY", 3, "primary_key=True", MIG)):
+o.append(note_box(96, e1.top + e1.h + 36, 800, m("models.py", TEAL) + "의 Menu는 JSON의 모양이고 값을 검사해요. " + m("MenuRow", GR) + "는 표의 모양이고 검사하지 않아요.", GR, 5, 28))
+for od, l1, w1, l2, w2, c_ in ((1, 0, "menus", 5, '"menus"', OR), (2, 2, "name text NOT NULL", 8, "name: Mapped[str]", CLI), (3, 3, "price integer NOT NULL", 9, "price: Mapped[int]", MAG), (4, 1, "PRIMARY KEY", 7, "primary_key=True", MIG)):
     o.append(e1.boxw(od, l1, w1, c_))
     o.append(e2.boxw(od, l2, w2, c_))
-yy = e2.top + e2.h + 44
-o.append(table(96, yy, 1728, [("파이썬", 620), ("뜻", 1108)], [["SQLModel, table=True", "Pydantic 모델이면서 표이기도 해요. table=True가 없으면 표가 아닌 모델이에요"], ["name: str", "비워 둘 수 없는 열이에요. str | None이라고 적으면 비워도 되는 열이 돼요"], ["id: int | None", "번호는 INSERT할 때 데이터베이스가 정해서, 만들기 직전에는 None이에요"]], 27, 82, attrs=STAGGER(5, 100), mono_cols=(0,)))
-W("class", o, "표 하나가 클래스 하나, 열 하나가 속성 하나예요. 왼쪽은 cafe.sql의 menus 표이고 오른쪽은 같은 표를 SQLModel로 적은 모양이에요. 5강부터 쓴 Pydantic 모델과 닮았어요. SQLModel은 Pydantic 모델에 표 기능을 더한 클래스예요. table=True를 붙여야 표로 써요. 클래스 이름을 MenuRow라고 지은 까닭은 models.py에 이미 응답용 Menu가 있어서예요. Row는 표의 한 줄이라는 뜻이에요. id가 int | None인 까닭은, 새 메뉴를 만드는 순간에는 아직 번호가 없고 INSERT한 뒤에 데이터베이스가 번호를 주기 때문이에요. 품절 열과 가격 검사는 두 장 뒤에 더해요. 여기서는 가장 작은 모양만 봐요.")
+yy = e2.top + e2.h + 30
+o.append(table(96, yy, 1728, [("파이썬", 620), ("뜻", 1108)], [["class Base(DeclarativeBase)", "표 클래스의 부모예요. Base를 물려받은 클래스가 표로 등록돼요"], ["name: Mapped[str]", "비워 둘 수 없는 열이에요. Mapped[str | None]이라고 적으면 비워도 되는 열이 돼요"], ["mapped_column(…)", "기본 키나 외래 키처럼 더 적을 것이 있는 열에만 붙여요"]], 27, 72, attrs=STAGGER(5, 100), mono_cols=(0,)))
+W("class", o, "표 하나가 클래스 하나, 열 하나가 속성 하나예요. 왼쪽은 cafe.sql의 menus 표이고 오른쪽은 같은 표를 SQLAlchemy로 적은 모양이에요. Base는 표 클래스들의 부모이고, 파일에 한 번만 적어요. 다음 장에서 전체를 봐요. Mapped 안의 파이썬 형식을 보고 SQLAlchemy가 열의 형식을 정해요. 5강부터 쓴 Pydantic 모델과 닮았지만 하는 일이 달라요. models.py의 Pydantic 모델은 손님과 주고받는 JSON의 모양이고 값을 검사해요. 이 클래스는 표의 모양이고 값을 검사하지 않아요. 클래스 이름을 MenuRow라고 지은 까닭은 models.py에 이미 응답용 Menu가 있어서예요. Row는 표의 한 줄이라는 뜻이에요. id는 새 메뉴 객체를 만드는 순간에는 None이고, INSERT할 때 데이터베이스가 번호를 정해 줘요. 품절 열과 가격 검사는 두 장 뒤에 더해요. 여기서는 가장 작은 모양만 봐요.")
 
-o = [sec("try")] + head(P2, "번호로 메뉴 하나를 꺼내면, SQL은 SQLModel이 만들어 보내요")
-e1 = PYED(96, 190, 830, TRYL, 1, len(TRYL), 24, fname="try_orm.py")
+o = [sec("try")] + head(P2, "번호로 메뉴 하나를 꺼내면, SQL은 SQLAlchemy가 만들어 보내요")
+e1 = PYED(96, 190, 1010, TRYL, 1, len(TRYL), 21, fname="try_orm.py")
 o.append(e1.html())
 tr = [l for l in clean(SC["try"][0]["out"]).split("\n") if l.strip()]
 j = next(k for k, l in enumerate(tr) if "SELECT menus.id" in l)
 cut = lambda l: re.sub(r"^\S+ \S+ INFO sqlalchemy\.engine\.Engine ", "", l)
-rows = [("cmd", SC["try"][0]["cmd"]), ("dim", f"(위 {j - 1}줄은 줄였어요)")] + [("req", cut(l)) for l in tr[j:j + 3]] + [("dim", re.sub(r"\[.*?\]", "값", cut(tr[j + 3]))), ("ok", tr[j + 4]), ("dim", cut(tr[j + 5]))]
-t1 = T(960, 190, 864, rows, 23)
+rows = [("cmd", SC["try"][0]["cmd"]), ("dim", f"(위 {j}줄은 줄였어요)")] + [("req", cut(l)) for l in tr[j:j + 3]] + [("dim", re.sub(r"\[.*?\]", "값", cut(tr[j + 3]))), ("ok", tr[j + 4]), ("dim", cut(tr[j + 5]))]
+t1 = T(1130, 190, 694, rows, 22)
 o.append(t1.html())
 i_ = next(k for k, l in enumerate(TRYL) if "session.get" in l)
 o.append(e1.lsp(1, i_, 1, OR))
@@ -146,27 +147,27 @@ o.append(e1.lsp(2, i_ + 1, 1, GR))
 o.append(t1.box(2, t1.find("아메리카노"), t1.lines[t1.find("아메리카노")][1], GR))
 o.append(lspot_off(3))
 yy = t1.top + t1.h + 40
-o.append(note_box(960, yy, 864, m("menu.name", GR) + "처럼 점으로 읽어요. 앞에서는 " + m('menu["name"]') + "으로 읽었어요.", GR, 2, 29))
-o.append(note_box(960, yy + 130, 864, m("echo=True", OR) + "를 적으면 보낸 SQL이 터미널에 나와요. 배울 때와 이상할 때만 켜요.", OR, 3, 29))
-o.append(caption(890, "ORM을 써도 데이터베이스가 받는 것은 SQL이에요", 4, size=34))
-W("try", o, "session.get에 클래스와 번호를 주면 그 줄이 객체로 돌아와요. 오른쪽이 실제로 보낸 SQL이에요. 우리가 쓰던 SELECT와 WHERE가 그대로 있어요. 값 1은 SQL에 붙이지 않고 따로 보내요. 8강에서 %s로 하던 일을 SQLModel이 대신해요. 그래서 SQL 인젝션 걱정도 같은 방법으로 막아져요. ORM을 써도 데이터베이스가 받는 것은 SQL이에요. echo=True를 켜 두면 언제든 확인할 수 있어요. 화면에서는 줄마다 앞에 붙는 날짜와 이름을 줄였고, 위쪽의 접속 준비 줄도 줄였어요. try_orm.py는 보고 나서 지워요." + REALN)
+o.append(note_box(1130, yy, 694, m("menu.name", GR) + "처럼 점으로 읽어요. 앞에서는 " + m('menu["name"]') + "으로 읽었어요.", GR, 2, 29))
+o.append(note_box(1130, yy + 160, 694, m("echo=True", OR) + "를 적으면 보낸 SQL이 터미널에 나와요. 배울 때와 이상할 때만 켜요.", OR, 3, 29))
+o.append(caption(yy + 330, "ORM을 써도 데이터베이스가 받는 것은 SQL이에요", 4, size=30, x=1130, w=694))
+W("try", o, "session.get에 클래스와 번호를 주면 그 줄이 객체로 돌아와요. 오른쪽이 실제로 보낸 SQL이에요. 우리가 쓰던 SELECT와 WHERE가 그대로 있어요. 값 1은 SQL에 붙이지 않고 따로 보내요. 8강에서 %s로 하던 일을 SQLAlchemy가 대신해요. SQL 인젝션도 같은 방법으로 막혀요. ORM을 써도 데이터베이스가 받는 것은 SQL이에요. echo=True를 켜 두면 언제든 확인할 수 있어요. 화면에서는 줄마다 앞에 붙는 날짜와 이름을 줄였고, 위쪽의 접속 준비 줄도 줄였어요. 돌리기 전에 .env의 DSN부터 11쪽의 주소로 바꿔요. 13강의 주소를 그대로 두면 Could not parse SQLAlchemy URL이라는 오류가 나요. try_orm.py는 보고 나서 지워요." + REALN)
 
 FT = F["first/tables.py"]
 o = [sec("tables")] + head(P2, "cafe.sql의 약속을 빠짐없이 옮기면 표가 똑같아져요")
 n_ = next(k for k, l in enumerate(FT) if l.startswith("class UserRow")) - 2
 e1 = PYED(96, 190, 1728, FT, 1, n_, 25)
 o.append(e1.html())
-for od, w_, tx, c_ in ((1, "CheckConstraint(\"price > 0\")", "CHECK (price > 0)", MAG), (2, "Identity(always=True)", "GENERATED ALWAYS AS IDENTITY", MIG), (3, "sa_type=Text", "text 형식. 안 적으면 varchar가 돼요", CLI)):
+for od, w_, tx, c_ in ((1, "CheckConstraint(\"price > 0\")", "CHECK (price > 0)", MAG), (2, "Identity(always=True)", "GENERATED ALWAYS AS IDENTITY", MIG), (3, "mapped_column(Text)", "text 형식. 안 적으면 varchar가 돼요", CLI)):
     i_ = e1.find(w_)
     o.append(e1.boxw(od, i_, w_, c_))
     o.append(tag(e1.end(i_) + (20 if od == 2 else 36), e1.cy(i_), tx, lt(c_), od, 23 if od == 2 else 25))
 i_ = e1.find('"sold_out"')
-o.append(e1.under(4, i_, '"name": "sold_out"', OR))
-o.append(e1.under(4, i_, '"server_default": text("false")', GR))
+o.append(e1.under(4, i_, '"sold_out"', OR))
+o.append(e1.under(4, i_, 'server_default=text("false")', GR))
 yy = e1.top + e1.h + 34
 o.append(note_box(96, yy, 830, m("soldOut", OR) + "은 파이썬에서 쓰는 이름, " + m("sold_out", OR) + "은 표의 열 이름이에요. 이름을 이어 주면 응답 모델까지 그대로 통해요.", OR, 4, 28))
-o.append(note_box(994, yy, 830, m("default", GR) + "는 파이썬이 넣는 값, " + m("server_default", GR) + "는 데이터베이스가 넣는 값이에요. 5파트에서 이 차이로 오류가 나요.", GR, 5, 28))
-W("tables", o, "tables.py는 받아서 읽어 보는 파일이에요. 앞 장의 작은 클래스에 cafe.sql의 약속을 더했어요. CHECK는 CheckConstraint, 자동 번호는 Identity, 글자 열은 Text예요. sa_로 시작하는 이름은 SQLAlchemy에 그대로 넘기는 설정이에요. sa_type=Text를 안 적으면 SQLModel은 글자 열을 varchar로 만들어요. 쓰는 데 문제는 없지만 cafe.sql의 text와 달라져요. soldOut은 파이썬과 JSON에서 쓰는 이름이고 sold_out은 표의 이름이라, name으로 이어 줘요. users와 orders도 같은 방법이라 화면에는 menus만 실었어요. 이 클래스로 만든 DB와 cafe.sql로 만든 DB의 표 정의를 pg_dump로 뽑아 비교했더니 똑같았어요.")
+o.append(note_box(994, yy, 830, m("server_default", GR) + "는 데이터베이스가 넣는 값, " + m("default", GR) + "는 파이썬이 넣는 값이에요. 5파트에서 이 차이로 오류가 나요.", GR, 5, 28))
+W("tables", o, "tables.py는 받아서 읽어 보는 파일이에요. 앞 장의 작은 클래스에 cafe.sql의 약속을 더했어요. CHECK는 CheckConstraint, 자동 번호는 Identity, 글자 열은 Text예요. price처럼 더 적을 것이 없는 열은 Mapped[int]로 끝나요. Text를 안 적으면 SQLAlchemy는 글자 열을 varchar로 만들어요. 쓰는 데 문제는 없지만 cafe.sql의 text와 달라져요. soldOut은 파이썬과 JSON에서 쓰는 이름이고 sold_out은 표의 이름이라, mapped_column의 맨 앞에 표의 이름을 적어 이어 줘요. 대문자 Text는 열의 형식이고, 소문자 text는 SQL 조각을 그대로 적을 때 쓰는 함수예요. server_default에 접수처럼 글자를 적으면 글자 값이 되고, false 같은 SQL의 말은 text로 감싸요. CheckConstraint 뒤의 쉼표는 빼면 안 돼요. (maxPrice,)처럼 하나만 든 튜플을 만드는 쉼표예요. users와 orders도 같은 방법이라 화면에는 menus만 실었어요. 이 클래스로 만든 DB와 cafe.sql로 만든 DB의 표 정의를 pg_dump로 뽑아 비교했더니 똑같았어요.")
 
 DBN, DBO = F["s204/db.py"], F["s191/db.py"]
 o = [sec("session")] + head(P2, "요청마다 접속 하나 대신, 세션 하나를 빌려줘요")
@@ -221,12 +222,12 @@ o, ea, eb, t1 = pair("select", "select는 SELECT, where는 WHERE예요", "read_m
 o.append(ea.boxw(2, ea.find("sql = "), "WHERE price <= %s", OR))
 o.append(eb.boxw(2, eb.find("query.where"), "MenuRow.price <= maxPrice", OR))
 o.append(t1.box(2, t1.find("WHERE"), "menus.price <= %(price_1)s::INTEGER", OR))
-o.append(eb.boxw(3, eb.find("session.exec"), "session.exec(query).all()", GR))
-o.append(tag(eb.cx(eb.find("session.exec"), eb.lines[eb.find("session.exec")]) + 14, eb.cy(eb.find("session.exec")), "이때 보내요", lt(GR), 3, 22))
+o.append(eb.boxw(3, eb.find("session.scalars"), "session.scalars(query).all()", GR))
+o.append(tag(eb.cx(eb.find("session.scalars"), eb.lines[eb.find("session.scalars")]) + 14, eb.cy(eb.find("session.scalars")), "이때 보내요", lt(GR), 3, 22))
 yy = t1.top + t1.h + 36
 o.append(note_box(96, yy, 830, "SQL이 두 벌이던 " + m("if") + "가 한 벌로 줄었어요. 조건이 있을 때만 " + m("where") + "를 덧붙여요.", OR, 4, 28))
 o.append(note_box(960, yy, 864, "열 이름이 글자가 아니라 속성이라, 틀리게 적으면 SQL을 보내기 전에 파이썬이 알려 줘요.", GR, 4, 28))
-W("select", o, "select(MenuRow)는 문장을 만들기만 하고, session.exec에 넘겨야 실제로 보내요. 왼쪽 13강 코드는 maxPrice가 있을 때와 없을 때의 SQL을 따로 적었어요. 오른쪽은 query를 만들어 두고 필요할 때 where를 덧붙여요. 조건이 셋, 넷으로 늘어나면 차이가 커져요. MenuRow.price <= maxPrice는 파이썬에서 바로 계산하는 비교가 아니라 WHERE 조건을 만드는 식이에요. .all()은 전부, .first()는 첫 줄 하나예요. 아래 창은 curl로 maxPrice=4800을 보냈을 때 서버가 보낸 SQL이에요. 코드는 함수의 안쪽만 실었고, 줄마다 앞에 붙는 날짜와 이름은 줄였어요." + REALN)
+W("select", o, "select(MenuRow)는 문장을 만들기만 하고, session.scalars에 넘겨야 실제로 보내요. scalars는 줄마다 MenuRow 객체 하나씩만 꺼내 달라는 말이에요. session.execute를 쓰면 객체가 한 칸짜리 줄에 담겨서 나와요. 왼쪽 13강 코드는 maxPrice가 있을 때와 없을 때의 SQL을 따로 적었어요. 오른쪽은 query를 만들어 두고 필요할 때 where를 덧붙여요. 조건이 셋, 넷으로 늘어나면 차이가 커져요. MenuRow.price <= maxPrice는 파이썬에서 바로 계산하는 비교가 아니라 WHERE 조건을 만드는 식이에요. .all()은 전부, .first()는 첫 줄 하나예요. 아래 창은 curl로 maxPrice=4800을 보냈을 때 서버가 보낸 SQL이에요. 코드는 함수의 안쪽만 실었고, 줄마다 앞에 붙는 날짜와 이름은 줄였어요." + REALN)
 
 o = [sec("get")] + head(P3, "번호로 찾기는 session.get 한 줄이고, 없으면 None이에요")
 a, z = fn_range(MENUS, "def find_menu")
@@ -243,7 +244,7 @@ o.append(tag(e2.end(1) + 40, e2.cy(1), "응답은 Menu 모양으로 나가요", 
 t1 = T(96, e2.top + e2.h + 24, 1728, [("cmd", AP[2]["cmd"])] + kinds(clean(AP[2]["out"])) + [("cmd", AP[3]["cmd"])] + no_headers(kinds(clean(AP[3]["out"]))), 26, "터미널 · 손님", attrs=fade(5))
 t1 = T(96, e2.top + e2.h + 24, 1728, [r for r in t1.lines if r[1].strip()], 26, "터미널 · 손님", attrs=fade(5)); BOXES.pop(-2)
 o.append(t1.html())
-W("get", o, "session.get은 기본 키로 한 줄을 찾아 주고, 없으면 None을 돌려줘요. 404를 보내는 코드는 우리가 적어요. 보기, 고치기, 지우기 세 곳에서 똑같이 쓰니까 find_menu라는 함수로 뺐어요. 앞에 밑줄이나 데코레이터가 없는 보통 함수예요. read_menu는 MenuRow 객체를 그대로 돌려주는데, 반환 타입이 Menu라서 FastAPI가 속성을 읽어 Menu 모양의 JSON으로 바꿔요. 6강에서 배운 응답 모델이 여기서도 나갈 칸을 정해요. users 표를 돌려줄 때 password_hash가 새지 않는 것도 이 덕분이에요. 404 응답의 헤더는 줄였어요." + REALN)
+W("get", o, "session.get은 기본 키로 한 줄을 찾아 주고, 없으면 None을 돌려줘요. 404를 보내는 코드는 우리가 적어요. 보기, 고치기, 지우기 세 곳에서 똑같이 쓰니까 find_menu라는 함수로 뺐어요. 앞에 밑줄이나 데코레이터가 없는 보통 함수예요. read_menu는 MenuRow 객체를 그대로 돌려주는데, 반환 타입이 Menu라서 FastAPI가 속성을 읽어 Menu 모양의 JSON으로 바꿔요. 6강에서 배운 응답 모델이 여기서도 나갈 칸을 정해요. 그래서 반환 타입을 꼭 적어요. UserRow를 반환 타입 없이 돌려주면 password_hash까지 JSON에 그대로 나가는 것을 직접 확인했어요. 404 응답의 헤더는 줄였어요." + REALN)
 
 o, ea, eb, t1 = pair("insert", "add로 올리고, commit으로 저장하고, refresh로 다시 읽어요", "create_menu", 4, log_fs=22, clip=(20, None), split=(780, 924))
 for od, w_, needle, c_ in ((1, "session.add(menu)", None, GRAY), (2, "session.commit()", "INSERT INTO", OR), (3, "session.refresh(menu)", "SELECT menus.id", CLI)):
@@ -257,7 +258,7 @@ o.append(t1.box(3, t1.find("COMMIT"), "COMMIT", GR))
 i_ = t1.find("201")
 o.append(tag(t1.xs(i_, t1.lines[i_][1]) + 40, t1.y(i_), "저장한 다음에 응답이 나가요", lt(GR), 5, 24))
 o.append(note_box(96, t1.top + t1.h + 30, 1728, "저장이 실패하면 손님도 오류를 받아요. 8강의 방식은 응답을 먼저 보내서, 저장이 실패해도 201이 나갈 수 있었어요.", GR, 5, 28))
-W("insert", o, "넣기는 세 단계예요. add는 세션에 올려 두기만 하고 SQL을 보내지 않아요. commit을 부르는 순간 INSERT와 COMMIT이 나가요. refresh는 방금 넣은 줄을 다시 읽어, 데이터베이스가 정한 id와 기본값을 객체에 채워요. 13강은 RETURNING으로 한 번에 받았으니 SQL이 한 번 더 나가는 셈이에요. 순서도 봐요. 로그에서 COMMIT이 201보다 먼저예요. 8강의 get_conn은 응답을 보낸 뒤에 저장이 끝나서, 저장이 실패해도 손님은 201을 받을 수 있었어요. 지금은 경로 함수 안에서 commit을 부르니 저장이 끝난 다음에 응답이 나가요. MenuRow(...)를 만들 때는 Pydantic 검사를 하지 않아요. 검사는 body를 받을 때 MenuIn이 이미 했어요. 코드는 함수의 안쪽만 실었고, 로그인한 사장님을 찾는 SELECT와 날짜는 줄였어요." + REALN)
+W("insert", o, "넣기는 세 단계예요. add는 세션에 올려 두기만 하고 SQL을 보내지 않아요. commit을 부르는 순간 INSERT와 COMMIT이 나가요. id는 INSERT의 RETURNING으로 이미 받았어요. commit을 하면 객체에 담아 둔 값이 비워져서, refresh로 그 줄을 다시 읽어요. 13강은 RETURNING으로 모든 칸을 한 번에 받았으니 SQL이 한 번 더 나가는 셈이에요. 로그의 ::VARCHAR는 값을 보낼 때 붙는 표시이고, 열의 형식은 그대로 text예요. 순서도 봐요. 로그에서 COMMIT이 201보다 먼저예요. 8강의 get_conn은 응답을 보낸 뒤에 저장이 끝나서, 저장이 실패해도 손님은 201을 받을 수 있었어요. 지금은 경로 함수 안에서 commit을 부르니 저장이 끝난 다음에 응답이 나가요. MenuRow는 Pydantic 모델이 아니라서 값을 검사하지 않아요. 검사는 body를 받을 때 MenuIn이 이미 했어요. 코드는 함수의 안쪽만 실었고, 로그인한 사장님을 찾는 SELECT와 날짜는 줄였어요." + REALN)
 
 o, ea, eb, t1 = pair("update", "속성을 바꾸고 commit하면, 바뀐 열만 UPDATE해요", "replace_menu", 5, log_fs=22, clip=(20, None),
                      keep=lambda rows: rows[:next(k for k, r in enumerate(rows) if r[1] == "COMMIT") + 1])
@@ -267,7 +268,7 @@ o.append(t1.box(3, i_, "SET price=%(price)s::INTEGER", OR))
 o.append(tag(t1.xs(i_, t1.lines[i_][1]) + 40, t1.y(i_), "이름과 품절은 그대로라 안 보내요", lt(OR), 3, 24))
 yy = t1.top + t1.h + 34
 o.append(note_box(96, yy, 1728, "세션은 꺼냈을 때의 값을 기억해요. 가격만 5,500원에서 5,800원으로 달라져서 " + m("SET", OR) + "에는 " + m("price", OR) + " 하나만 있어요.", OR, 4, 29))
-W("update", o, "고치기에는 UPDATE라는 말이 안 나와요. 표에서 꺼낸 객체의 속성에 새 값을 넣고 commit하면 돼요. 세션이 꺼냈을 때 값과 지금 값을 비교해서 달라진 열만 UPDATE로 만들어요. 요청에는 이름도 품절도 들어 있었지만 모카의 이름은 그대로라 SQL에는 가격만 있어요. 대신 고치기 전에 SELECT가 한 번 나가요. 13강은 UPDATE 한 번으로 끝냈어요. 한 번에 많은 줄을 고칠 때는 이 차이가 커져서, 그때는 SQL의 UPDATE를 직접 쓰는 편이 나아요. commit 다음의 refresh 부분과 날짜는 화면에서 줄였어요." + REALN)
+W("update", o, "고치기에는 UPDATE라는 말이 안 나와요. 표에서 꺼낸 객체의 속성에 새 값을 넣고 commit하면 돼요. 세션이 꺼냈을 때 값과 지금 값을 비교해서 달라진 열만 UPDATE로 만들어요. 요청에는 이름도 품절도 들어 있었지만 모카의 이름은 그대로라 SQL에는 가격만 있어요. 대신 고치기 전에 SELECT가 한 번 나가요. 13강은 UPDATE 한 번으로 끝냈어요. 한 번에 많은 줄을 고칠 때는 이 차이가 커져서, 그때는 SQL의 UPDATE를 직접 쓰는 편이 나아요. 사장님을 찾는 SELECT와 commit 다음의 refresh 부분, 날짜는 화면에서 줄였어요." + REALN)
 
 o, ea, eb, t1 = pair("delete", "주문이 있는 메뉴를 지우면 IntegrityError가 나요", "delete_menu", 6, log_fs=22, clip=(20, 20),
                      keep=lambda rows: [r for r in rows if not r[1].startswith("BEGIN")][-4:])
@@ -286,7 +287,7 @@ o = [sec("when")] + head(P3, "ORM이 SQL보다 나은 자리와 아닌 자리가
 WH = [("한 줄을 찾고, 넣고, 고치기", "짧고 안전해요. 객체로 다뤄요", "열 이름과 %s를 매번 적어요", 1), ("조건이 붙었다 빠지는 목록", "where를 덧붙이면 돼요", "글자를 이어 붙여야 해요", 1),
       ("표가 바뀔 때", "클래스를 고치면 변경 파일을 만들어 줘요", "ALTER TABLE을 직접 적어요", 1), ("메뉴별 매출 합계 같은 집계", "되지만 읽기 어려워져요", "GROUP BY가 더 잘 읽혀요", 2),
       ("많은 줄을 한꺼번에 고치기", "한 줄씩 꺼내면 SQL이 많아져요", "UPDATE 한 번이에요", 2), ("배울 것", "SQL도 알고 ORM도 알아야 해요", "SQL만 알면 돼요", 2)]
-o.append(table(96, 190, 1728, [("하는 일", 560), ("SQLModel (ORM)", 600), ("SQL 직접", 568)], [[e(c) for c in r[:3]] for r in WH], 28, 92, attrs=STAGGER(1, 100), colors={(r, WH[r][3]): GR for r in range(6)}))
+o.append(table(96, 190, 1728, [("하는 일", 560), ("SQLAlchemy (ORM)", 600), ("SQL 직접", 568)], [[e(c) for c in r[:3]] for r in WH], 28, 92, attrs=STAGGER(1, 100), colors={(r, WH[r][3]): GR for r in range(6)}))
 o.append(note_box(96, 860, 1728, b("한 앱에서 섞어 써도 돼요. ", GR) + "세션에서 " + m('session.execute(text("SELECT …"))') + "로 SQL을 그대로 보낼 수 있어요. 카페 정도의 앱이면 둘 중 무엇을 골라도 괜찮아요.", GR, 2, 30))
 W("when", o, "ORM은 SQL을 몰라도 되게 해 주는 도구가 아니에요. 한 줄씩 다루는 일과 조건이 바뀌는 목록은 ORM이 편하고, 집계나 한꺼번에 고치기는 SQL이 나아요. 느릴 때 무엇이 나가는지 보려면 결국 SQL을 읽어야 해요. 그래서 이 과목은 SQL을 먼저 배우고 ORM을 나중에 배워요. 회사에서는 이미 고른 방식을 따르면 돼요. 표의 초록 글씨는 그 일에 더 어울리는 쪽이에요. 의견이 갈리는 부분이라, 여러 프로젝트를 겪으며 스스로 판단해도 좋아요. orders.py와 auth.py도 같은 방법으로 바꿔요. orders.py는 실습에서 직접 고치고 auth.py는 받아요. 성능 이야기는 재지 않은 설명이에요.")
 
@@ -306,10 +307,10 @@ e1 = PYED(760, 190, 1064, EN, 1, len(EN), 24, fname="env.py", attrs=fade(2))
 o.append(e1.html())
 o.append(e1.boxw(3, e1.find("import tables"), "import tables", GR))
 o.append(e1.boxw(3, e1.find("from db"), "from db import engine", OR))
-o.append(e1.under(4, e1.find("tables.SQLModel.metadata"), "tables.SQLModel.metadata", GR))
+o.append(e1.under(4, e1.find("tables.Base.metadata"), "tables.Base.metadata", GR))
 yy = e1.top + e1.h + 28
 o.append(note_box(760, yy, 1064, "서버와 같은 " + m("engine", OR) + "을 써서 " + m(".env") + "의 주소 하나만 맞으면 돼요. " + m("alembic.ini") + "에 비밀번호를 적지 않아요.", OR, 4, 28))
-W("init", o, "alembic init migrations를 치면 설정 파일 하나와 migrations 폴더가 생겨요. 고칠 파일은 env.py 하나예요. 처음 들어 있는 80줄쯤을 오른쪽 내용으로 바꿔요. 실습에서는 받은 파일로 덮어써요. import tables가 있어야 표 클래스가 등록돼요. 등록된 클래스가 없으면 Alembic은 클래스 쪽에 표가 하나도 없다고 보고, 있는 표를 지우자는 파일을 만들어요. 접속은 db.py의 engine을 그대로 써요. 원래는 alembic.ini의 sqlalchemy.url에 주소를 적는데, 그 파일은 Git에 올라가니 비밀번호를 적지 않아요. ini 파일에서는 % 기호도 따로 처리해야 해서 번거로워요. 그 줄은 예시 주소가 적힌 채로 두어도 쓰지 않아요. SQL만 뽑아 보는 --sql 기능은 이 짧은 env.py에서 뺐어요. 파일을 만들었다는 화면은 줄였어요." + ALEMN)
+W("init", o, "alembic init migrations를 치면 설정 파일 하나와 migrations 폴더가 생겨요. 고칠 파일은 env.py 하나예요. 처음 들어 있는 80줄쯤을 오른쪽 내용으로 바꿔요. 실습에서는 받은 파일로 덮어써요. import tables가 있어야 표 클래스가 Base에 등록돼요. 등록된 클래스가 없으면 Alembic은 클래스 쪽에 표가 하나도 없다고 보고, 있는 표를 지우자는 파일을 만들어요. 접속은 db.py의 engine을 그대로 써요. 원래는 alembic.ini의 sqlalchemy.url에 주소를 적는데, 그 파일은 Git에 올라가니 비밀번호를 적지 않아요. ini 파일에서는 % 기호도 따로 처리해야 해서 번거로워요. 그 줄은 예시 주소가 적힌 채로 두어도 쓰지 않아요. SQL만 뽑아 보는 --sql 기능은 이 짧은 env.py에서 뺐어요. 파일을 만들었다는 화면은 줄였어요." + ALEMN)
 
 o = [sec("rev1")] + head(P4, "빈 데이터베이스와 비교하면, 표 3개를 만드는 파일이 나와요")
 CK = alem("check")
@@ -347,7 +348,7 @@ o.append(tag(e1.end(i_) + 40, e1.cy(i_), "올릴 때: 표를 만들어요", lt(G
 i_ = e1.find("def downgrade")
 o.append(e1.under(3, i_, "downgrade", RED))
 o.append(tag(e1.end(i_) + 40, e1.cy(i_), "내릴 때: 거꾸로 지워요. 안에 든 줄도 사라져요", lt(RED), 3, 25))
-W("file", o, "만들어진 파일은 실행하기 전에 사람이 읽어요. 자동으로 만든 파일은 초안이에요. Alembic 문서도 만들어진 내용을 늘 손으로 확인하고 고쳐야 한다고 적었어요. revision은 이 파일의 번호이고 down_revision은 바로 앞 파일의 번호예요. 이 두 줄로 파일들이 한 줄로 이어져요. 번호는 무작위라 여러분의 화면과 달라요. upgrade에는 op.create_table이 표마다 하나씩 있어요. cafe.sql의 CREATE TABLE과 한 줄씩 견줘 보세요. orders를 맨 나중에 만들고 맨 먼저 지우는 까닭은 menus와 users를 가리키는 외래 키 때문이에요. 화면은 users와 orders 부분, 파일 위쪽의 import와 자동으로 붙은 주석을 줄인 모양이고 줄 번호도 다시 매겼어요. Alembic 문서는 2026년 12월 28일에 확인했어요.")
+W("file", o, "만들어진 파일은 실행하기 전에 사람이 읽어요. 자동으로 만든 파일은 초안이에요. Alembic 문서도 만들어진 내용을 늘 손으로 확인하고 고쳐야 한다고 적었어요. revision은 이 파일의 번호이고 down_revision은 바로 앞 파일의 번호예요. 이 두 줄로 파일들이 한 줄로 이어져요. 번호는 무작위라 여러분의 화면과 달라요. upgrade에는 op.create_table이 표마다 하나씩 있어요. cafe.sql의 CREATE TABLE과 한 줄씩 견줘 보세요. orders를 맨 나중에 만들고 맨 먼저 지우는 까닭은 menus와 users를 가리키는 외래 키 때문이에요. 화면은 users와 orders 부분, 파일 위쪽의 import와 자동으로 붙은 주석을 줄인 모양이고 줄 번호도 다시 매겼어요. Alembic 문서는 2026년 12월 30일에 확인했어요.")
 
 DT = SC["dt"]
 o = [sec("empty")] + head(P4, "빈 데이터베이스는 upgrade head 한 줄로 표가 다 생겨요")

@@ -8073,7 +8073,7 @@
     "ask": "server_default 없이 memo 열을 더하는 파일이 주문이 0개인 orm_test에서 통과했어요. 주문이 3개 든 orm_demo에 같은 파일을 실행하면 어떻게 될까요?",
     "answer": "NotNullViolation",
     "wrong": "통과하고 memo는 빈 글자",
-    "hint": "tables.py의 default는 파이썬이 새 주문을 만들 때만 써요. 데이터베이스가 있던 줄에 넣을 값을 아는지 보세요.",
+    "hint": "tables.py의 default는 SQLAlchemy가 새 주문을 INSERT할 때만 써요. 데이터베이스가 있던 줄에 넣을 값을 아는지 보세요.",
     "try": "memo를 비워도 되는 열(str | None)로 바꾸면, server_default 없이 orm_demo에서 통과할까요?",
     "check": "통과해요. 있던 주문 3개의 memo에는 NULL이 들어가요."
   },

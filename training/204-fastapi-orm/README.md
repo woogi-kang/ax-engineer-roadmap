@@ -1,6 +1,6 @@
 # FastAPI 14강 · 표 변경 기록과 ORM
 
-> `cafe.sql`을 다시 넣어 표를 바꾸면 손님의 주문이 모두 사라져요. 카페 API의 복사본에서 표를 파이썬 클래스(SQLModel)로 옮기고, 표를 바꾸는 순서를 파일(Alembic)로 남겨서 주문을 지우지 않고 요청 사항 열을 더해요. 앞 강의의 SQL과 나란히 놓고 보면서 ORM이 나은 자리와 SQL이 나은 자리도 나눠요. `~/cafe-api`는 고치지 않아요.
+> `cafe.sql`을 다시 넣어 표를 바꾸면 손님의 주문이 모두 사라져요. 카페 API의 복사본에서 표를 파이썬 클래스(SQLAlchemy)로 옮기고, 표를 바꾸는 순서를 파일(Alembic)로 남겨서 주문을 지우지 않고 요청 사항 열을 더해요. 앞 강의의 SQL과 나란히 놓고 보면서 ORM이 나은 자리와 SQL이 나은 자리도 나눠요. `~/cafe-api`는 고치지 않아요.
 
 <!-- curriculum:top -->
 
@@ -12,7 +12,7 @@
 
 ## 학습 목표
 
-- 표 하나를 SQLModel 클래스로 적고, `CREATE TABLE`의 어느 줄과 같은지 짚고, `select`와 `commit`이 보내는 SQL을 읽어요.
+- 표 하나를 SQLAlchemy 클래스로 적고, `CREATE TABLE`의 어느 줄과 같은지 짚고, `select`와 `commit`이 보내는 SQL을 읽어요.
 - `alembic revision --autogenerate`로 변경 파일을 만들고, 실행하기 전에 읽고 고쳐요.
 - 빈 데이터베이스에는 `upgrade head`, 이미 표가 있는 데이터베이스에는 `stamp head`를 골라 써요.
 - 주문이 들어 있는 표에 비워 둘 수 없는 열을 더할 때 `server_default`가 필요한 까닭을 설명해요.
@@ -45,9 +45,12 @@
 
 `cafe.sql`은 `DROP TABLE`로 시작해서, 다시 넣으면 안에 든 주문까지 지워요. `ALTER TABLE`을 손으로 치면 주문은 남지만, 서버용 DB와 테스트용 DB와 동료의 DB 가운데 어디에 쳤는지 기록이 없어요. 그래서 바꾸는 순서를 파일로 적어 Git에 넣고, 모든 DB에서 같은 순서로 실행해요. 이런 파일을 마이그레이션이라고 불러요.
 
-### SQLModel과 Alembic은 무엇을 하나요? (6~11쪽)
+### SQLAlchemy와 Alembic은 무엇을 하나요? (6~11쪽)
 
-SQLModel은 표의 한 줄을 파이썬 객체 하나로 다루게 해 주는 ORM이에요. Pydantic 모델에 표 기능을 더한 클래스이고, 안에서 SQLAlchemy를 불러요.
+SQLAlchemy는 표의 한 줄을 파이썬 객체 하나로 다루게 해 주는 ORM이에요. 파이썬에서 가장 많이 쓰는 ORM이라 회사 코드에서도 자주 만나요. FastAPI 공식 문서에는 SQLModel이 나오는데, SQLAlchemy 위에 Pydantic을 얹은 도구라 표를 적는 모양 말고는 거의 같은 방법으로 써요. `Base`를 물려받은 클래스 하나가 표 하나이고, `price: Mapped[int]` 한 줄이 열 하나예요. 기본 키나 외래 키처럼 더 적을 것이 있으면 `mapped_column(...)`을 붙여요.
+
+`models.py`의 `Menu`와 `tables.py`의 `MenuRow`는 하는 일이 달라요. `Menu`는 손님과 주고받는 JSON의 모양이고 값을 검사해요. `MenuRow`는 표의 모양이고 값을 검사하지 않아요. 경로 함수가 `MenuRow`를 돌려주면 FastAPI가 반환 타입 `Menu`에 있는 칸만 골라 내보내요. 반환 타입을 빼면 `password_hash` 같은 열까지 그대로 나가니 꼭 적어요.
+
 Alembic은 그 클래스와 실제 표를 비교해 변경 파일을 만들고, DB마다 어느 파일까지 실행했는지 `alembic_version` 표에 적어 둬요. `engine`은 앱에 하나이고, `Session`은 요청마다 하나예요. 세션은 꺼낸 객체를 지켜보다가 `commit()` 때 달라진 것만 SQL로 보내요. 부르지 않으면 저장되지 않아요.
 
 ### ORM을 쓰면 SQL은 몰라도 되나요? (12~17쪽)
@@ -60,7 +63,7 @@ Alembic은 그 클래스와 실제 표를 비교해 변경 파일을 만들고, 
 
 ### `default`와 `server_default`는 무엇이 다른가요? (23~27쪽)
 
-`default`는 파이썬이 새 객체를 만들 때 넣는 값이라 데이터베이스는 몰라요. `server_default`는 데이터베이스가 가진 기본값이에요. 비워 둘 수 없는 열을 더하면 있던 줄에도 값이 필요한데, 이때 데이터베이스가 쓸 수 있는 것은 `server_default`뿐이에요. 표가 비어 있으면 없어도 통과하니, 테스트용 DB만 보고 안심하면 안 돼요.
+`default`는 SQLAlchemy가 새 줄을 INSERT할 때 넣는 값이라 데이터베이스는 몰라요. `server_default`는 데이터베이스가 가진 기본값이에요. 비워 둘 수 없는 열을 더하면 있던 줄에도 값이 필요한데, 이때 데이터베이스가 쓸 수 있는 것은 `server_default`뿐이에요. 표가 비어 있으면 없어도 통과하니, 테스트용 DB만 보고 안심하면 안 돼요.
 
 ### 만들어진 파일을 왜 읽나요? (28~30쪽)
 
@@ -78,11 +81,11 @@ cp -r ~/cafe-api ~/cafe-orm
 cd ~/cafe-orm
 rm -rf .venv
 uv sync
-uv add sqlmodel alembic
+uv add sqlalchemy alembic
 ```
 
 `rm -rf`는 되묻지 않고 지워요. 치기 전에 `pwd`로 `cafe-orm` 안인지 봐요. `cafe-api`를 GitHub에 올려 두었다면 복사본도 같은 저장소를 가리켜요. 이 폴더에서는 커밋만 하고 올리지 않아요.
-파일 일곱 개를 받아요. 중괄호 안의 이름을 차례로 받는 명령이라 한 줄로 쳐요. `auth.py`, `conftest.py`, `test_auth.py`는 앞 강의의 파일을 덮어써요. 하는 일은 같고 SQL 자리만 ORM으로 바꾼 파일이에요.
+파일 일곱 개를 받아요. 중괄호 안의 이름을 차례로 받는 명령이라 한 줄로 쳐요. `auth.py`, `conftest.py`, `test_auth.py`는 앞 강의의 파일을 덮어써요. 하는 일은 같고 데이터베이스에 접속하는 자리를 SQLAlchemy로 바꾼 파일이에요.
 
 ```bash
 curl -O "https://axroadmap.com/decks/204-fastapi-orm/{orm.sql,menus.sql,tables.py,auth.py,conftest.py,test_auth.py,try_orm.py}"
@@ -124,7 +127,8 @@ DSN=postgresql+psycopg://postgres:cafe1234@localhost:5432/orm_demo
 받은 `tables.py`를 열어 `cafe.sql`과 한 줄씩 견줘 봐요. 그다음 `db.py`를 모두 지우고 이렇게 적어요.
 
 ```python
-from sqlmodel import Session, create_engine
+from sqlalchemy import create_engine
+from sqlalchemy.orm import Session
 
 from settings import settings
 
@@ -140,8 +144,8 @@ def get_session():
 
 ```python
 from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
-from sqlmodel import select
 
 from auth import get_admin
 from db import get_session
@@ -163,7 +167,7 @@ def read_menus(maxPrice: int | None = None, session=Depends(get_session)) -> lis
     query = select(MenuRow).order_by(MenuRow.id)
     if maxPrice is not None:
         query = query.where(MenuRow.price <= maxPrice)
-    return session.exec(query).all()
+    return session.scalars(query).all()
 
 
 @router.get("/{menu_id}")
@@ -207,7 +211,7 @@ def delete_menu(menu_id: int, session=Depends(get_session)):
 
 ```python
 from fastapi import APIRouter, Depends, HTTPException
-from sqlmodel import select
+from sqlalchemy import select
 
 from auth import get_user
 from db import get_session
@@ -222,7 +226,7 @@ def read_orders(user=Depends(get_user), session=Depends(get_session)) -> list[Or
     query = select(OrderRow).order_by(OrderRow.id)
     if not user.isAdmin:
         query = query.where(OrderRow.userId == user.id)
-    return session.exec(query).all()
+    return session.scalars(query).all()
 
 
 @router.post("", status_code=201)
@@ -284,7 +288,7 @@ uv run alembic current
 
 ### 6. 요청 사항 열 더하기
 
-`tables.py`의 `OrderRow` 맨 아래에 `memo: str = Field(default="", sa_type=Text)`를 더해요. 일부러 `server_default`를 뺀 모양이에요.
+`tables.py`의 `OrderRow` 맨 아래에 `memo: Mapped[str] = mapped_column(Text, default="")`를 더해요. 일부러 `server_default`를 뺀 모양이에요.
 
 `models.py`의 `OrderIn` 맨 아래에 첫 줄을, `Order` 맨 아래에 둘째 줄을 더해요.
 
@@ -304,11 +308,7 @@ uv run alembic upgrade head
 uv run alembic current
 ```
 
-`orm_test`는 되고 `orm_demo`는 `NotNullViolation`이에요. `current`는 첫 파일의 번호 그대로예요. `DSN=$TEST_DSN uv run alembic downgrade -1`로 `orm_test`를 한 칸 내린 다음, `add_memo.py`의 `add_column` 줄에서 `sa.Text(), ` 뒤에 `server_default='', `를 끼워 넣어요. `tables.py`의 `memo` 줄도 같은 값으로 고쳐요.
-
-```python
-    memo: str = Field(default="", sa_type=Text, sa_column_kwargs={"server_default": ""})
-```
+`orm_test`는 되고 `orm_demo`는 `NotNullViolation`이에요. `current`는 첫 파일의 번호 그대로예요. `DSN=$TEST_DSN uv run alembic downgrade -1`로 `orm_test`를 한 칸 내린 다음, `add_memo.py`의 `add_column` 줄에서 `sa.Text(), ` 뒤에 `server_default='', `를 끼워 넣어요. `tables.py`의 `memo` 줄에서는 `default`를 `server_default`로 바꿔요. `memo: Mapped[str] = mapped_column(Text, server_default="")`가 되면 돼요.
 
 `test_orders.py` 맨 아래에 두 줄을 비우고 테스트를 더해요.
 
@@ -344,13 +344,13 @@ uv run alembic check
 
 ### 변형: 비워도 되는 열 더하기
 
-`UserRow` 맨 아래에 `phone: str | None = Field(default=None, sa_type=Text)`를 더해요. `orm_demo`에는 손님이 두 명 있어요. `server_default` 없이 올리면 실패할지 먼저 적고, `revision`과 `upgrade head`를 해 봐요. 이번에는 통과하고, 있던 두 사람의 `phone`은 NULL이에요. `orm_test`에는 올리지 않았으니 이 상태로 `uv run pytest`를 돌리면 실패해요. 되돌리려면 `uv run alembic downgrade -1`로 내린 다음 파일과 `phone` 줄을 지워요. 순서를 바꾸면 32쪽의 `Can't locate revision`을 만나요.
+`UserRow` 맨 아래에 `phone: Mapped[str | None] = mapped_column(Text)`를 더해요. `orm_demo`에는 손님이 두 명 있어요. `server_default` 없이 올리면 실패할지 먼저 적고, `revision`과 `upgrade head`를 해 봐요. 이번에는 통과하고, 있던 두 사람의 `phone`은 NULL이에요. `orm_test`에는 올리지 않았으니 이 상태로 `uv run pytest`를 돌리면 실패해요. 되돌리려면 `uv run alembic downgrade -1`로 내린 다음 파일과 `phone` 줄을 지워요. 순서를 바꾸면 32쪽의 `Can't locate revision`을 만나요.
 
 ## 명령어 요약
 
 | 명령 | 하는 일 |
 | --- | --- |
-| `session.exec(select(MenuRow)).all()` | 표의 줄을 객체 목록으로 읽기 |
+| `session.scalars(select(MenuRow)).all()` | 표의 줄을 객체 목록으로 읽기 |
 | `uv run alembic init migrations` | 설정과 변경 파일 폴더 만들기 |
 | `uv run alembic revision --autogenerate -m "add memo"` | 클래스와 표를 비교해 변경 파일 만들기 |
 | `uv run alembic upgrade head` | 실행 안 한 파일을 끝까지 실행하기 |
@@ -369,7 +369,7 @@ uv run alembic check
 | `Target database is not up to date` | 실행하지 않은 파일이 있어요 | `upgrade head`를 먼저 하기 |
 | `Can't locate revision identified by` | 실행한 파일이 `versions/`에 없어요 | Git에서 되살리기. 다음부터는 `downgrade`한 뒤 지우기 |
 | `200`인데 다시 읽으면 옛 값이에요 | `session.commit()`이 없어요 | `return` 앞에 넣기 |
-| `No module named 'sqlmodel'` | 복사한 `.venv`가 옛 폴더를 가리켜요 | `rm -rf .venv` 다음 `uv sync` |
+| `No module named 'sqlalchemy'` | 복사한 `.venv`가 옛 폴더를 가리켜요 | `rm -rf .venv` 다음 `uv sync` |
 | 테스트가 `relation "menus" does not exist` | `orm_test`에 표가 없어요 | `DSN=$TEST_DSN uv run alembic upgrade head` |
 
 <details>
@@ -384,9 +384,9 @@ API_PORT=8054 PG_PORT=55494 PG_CONTAINER=fastapi-lab-204 python3 tools/demo.py
 python3 tools/gen.py slides && python3 tools/practice.py && python3 tools/verify.py
 ```
 
-- 버전: uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, SQLModel 0.0.53, SQLAlchemy 2.1.10, Alembic 1.20.1, psycopg 3.3.10, pytest 9.2.0, PostgreSQL 18.7. 2026년 12월 28일에 리눅스에서 실행했어요. 실제 포트는 API 8054, PostgreSQL 55494이고, 화면에는 8000, 5432, `my-pg`, `/Users/haneul`로 바꿔 적었어요.
+- 버전: uv 0.14.0, Python 3.15.3, FastAPI 0.168.3, SQLAlchemy 2.1.10, Alembic 1.20.1, psycopg 3.3.10, pytest 9.2.0, PostgreSQL 18.7. 2026년 12월 30일에 리눅스에서 실행했어요. 실제 포트는 API 8054, PostgreSQL 55494이고, 화면에는 8000, 5432, `my-pg`, `/Users/haneul`로 바꿔 적었어요.
 - `demo.py`는 `orm_`으로 시작하는 데이터베이스를 지우고 다시 만들어요. 수업에 쓰는 컨테이너에는 돌리지 않아요. 변경 파일의 번호는 `--rev-id`로 끝 코드와 맞췄고, 화면에는 그 옵션을 적지 않았어요. 29쪽은 `orm_demo`의 복사본 두 개, 33쪽은 두 줄을 지운 코드, 34쪽은 `.venv`를 지우지 않은 폴더에서 돌린 결과예요. 36쪽은 설명용 그림이에요.
-- 기준은 [SQLModel의 FastAPI 세션 문서](https://sqlmodel.tiangolo.com/tutorial/fastapi/session-with-dependency/), [FastAPI의 SQL 데이터베이스 문서](https://fastapi.tiangolo.com/tutorial/sql-databases/), [Alembic의 자동 생성 문서](https://alembic.sqlalchemy.org/en/latest/autogenerate.html), [SQLAlchemy의 테스트용 세션 문서](https://docs.sqlalchemy.org/en/21/orm/session_transaction.html)이고 2026년 12월 28일에 확인했어요. 공식 문서는 `SessionDep`이라는 이름을 만들어 쓰지만, 앞 강의와 맞추려고 `Depends`를 그대로 썼어요.
+- 기준은 [SQLAlchemy의 ORM 빠른 시작](https://docs.sqlalchemy.org/en/21/orm/quickstart.html), [FastAPI의 SQL 데이터베이스 문서](https://fastapi.tiangolo.com/tutorial/sql-databases/), [Alembic의 자동 생성 문서](https://alembic.sqlalchemy.org/en/latest/autogenerate.html), [SQLAlchemy의 테스트용 세션 문서](https://docs.sqlalchemy.org/en/21/orm/session_transaction.html)이고 2026년 12월 30일에 확인했어요. FastAPI 문서는 `SessionDep`이라는 이름을 만들어 쓰지만, 앞 강의와 맞추려고 `Depends`를 그대로 썼어요.
 
 </details>
 

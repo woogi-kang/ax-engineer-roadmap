@@ -45,7 +45,7 @@
     {
      "id": "nullable-by-type",
      "q": "`BookRow`에 이렇게 적었어요. 데이터베이스에서 비워 둘 수 있는 열은 무엇인가요?",
-     "code": "title: str\nsubtitle: str | None = None\npages: int",
+     "code": "title: Mapped[str]\nsubtitle: Mapped[str | None]\npages: Mapped[int]",
      "choices": [
       "`subtitle`만요",
       "`title`과 `subtitle`",
@@ -54,7 +54,7 @@
      "answer": 0,
      "notes": [
       "",
-      "`str`이라고만 적으면 비워 둘 수 없는 열이에요.",
+      "`Mapped[str]`이라고만 적으면 비워 둘 수 없는 열이에요.",
       "`int`도 `None`을 허락하지 않으면 비워 둘 수 없어요."
      ],
      "explain": "`| None`이 붙은 `subtitle`만 NULL을 넣을 수 있는 열이 돼요. 나머지는 NOT NULL이에요.",
@@ -102,7 +102,7 @@
     {
      "id": "when-sql-sent",
      "q": "이 코드에서 데이터베이스로 SQL이 처음 나가는 줄은 몇 번째인가요?",
-     "code": "query = select(BookRow)\nquery = query.where(BookRow.pages > 300)\nbooks = session.exec(query).all()",
+     "code": "query = select(BookRow)\nquery = query.where(BookRow.pages > 300)\nbooks = session.scalars(query).all()",
      "choices": [
       "첫째 줄",
       "둘째 줄",
@@ -114,7 +114,7 @@
       "`where`는 만든 문장에 조건을 덧붙이기만 해요.",
       ""
      ],
-     "explain": "`session.exec`에 넘길 때 SQL이 나가요. 그 전까지는 파이썬 안에서 문장을 만드는 중이에요.",
+     "explain": "`session.scalars`에 넘길 때 SQL이 나가요. 그 전까지는 파이썬 안에서 문장을 만드는 중이에요.",
      "page": 12
     },
     {
@@ -231,7 +231,7 @@
     },
     {
      "id": "python-default",
-     "q": "`tables.py`에 `level: str = Field(default=\"일반\")`만 적었어요. 동료가 `psql`에서 `level`을 빼고 회원을 INSERT하면 어떻게 되나요?",
+     "q": "`tables.py`에 `level: Mapped[str] = mapped_column(default=\"일반\")`만 적었어요. 동료가 `psql`에서 `level`을 빼고 회원을 INSERT하면 어떻게 되나요?",
      "choices": [
       "`일반`이 들어가요",
       "빈 글자가 들어가요",
@@ -239,12 +239,12 @@
      ],
      "answer": 2,
      "notes": [
-      "`default`는 파이썬이 객체를 만들 때만 써요. psql은 이 코드를 몰라요.",
+      "`default`는 SQLAlchemy가 INSERT할 때만 써요. psql은 이 코드를 몰라요.",
       "정해 둔 기본값이 없으면 빈 글자가 아니라 NULL을 넣으려고 해요.",
       ""
      ],
      "explain": "데이터베이스가 아는 기본값은 `server_default`뿐이에요. 파이썬을 거치지 않으면 `default`는 쓰이지 않아요.",
-     "page": 25
+     "page": 24
     },
     {
      "id": "after-failed-upgrade",

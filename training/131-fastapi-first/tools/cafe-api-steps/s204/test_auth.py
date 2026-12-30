@@ -1,7 +1,7 @@
 from datetime import datetime, timedelta, timezone
 
 import jwt
-from sqlmodel import text
+from sqlalchemy import text
 
 from conftest import login
 from settings import settings

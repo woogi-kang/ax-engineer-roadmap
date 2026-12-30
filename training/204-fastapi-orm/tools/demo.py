@@ -206,17 +206,22 @@ LOGIN = lambda n: f'curl -s -X POST localhost:8000/token -d "username={n}" -d "p
 REV1, REV2, REV3 = "86887ad32c57", "ace397a3e6e1", "94d4d23a9dfb"
 S204 = ("auth.py", "conftest.py", "db.py", "menus.py", "models.py", "orders.py", "tables.py", "test_auth.py", "test_menus.py", "test_orders.py")
 DSN = "postgresql+psycopg://postgres:cafe1234@localhost:5432/"
-TRY = """from sqlmodel import Field, Session, SQLModel, create_engine
+TRY = """from sqlalchemy import create_engine
+from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
 
 from settings import settings
 
 
-class MenuRow(SQLModel, table=True):
+class Base(DeclarativeBase):
+    pass
+
+
+class MenuRow(Base):
     __tablename__ = "menus"
 
-    id: int | None = Field(default=None, primary_key=True)
-    name: str
-    price: int
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str]
+    price: Mapped[int]
 
 
 engine = create_engine(settings.dsn, echo=True)
@@ -286,19 +291,19 @@ def main():
 
     # ---- the copy: its .venv still points at ~/cafe-api ----
     sh("cp -r cafe-api cafe-orm", cwd=WORK)
-    RES["scenes"]["uv_add_old"] = [{"cmd": "uv add sqlmodel alembic", "out": sh(f"{UV} add sqlmodel alembic")}]
-    write("main.py", "import sqlmodel\n" + step("s191", "main.py"))
+    RES["scenes"]["uv_add_old"] = [{"cmd": "uv add sqlalchemy alembic", "out": sh(f"{UV} add sqlalchemy alembic")}]
+    write("main.py", "import sqlalchemy\n" + step("s191", "main.py"))
     RES["scenes"]["oldvenv"] = [{"cmd": "head -1 .venv/bin/fastapi", "out": sh("head -1 .venv/bin/fastapi")},
                                 {"cmd": "uv run fastapi dev", "out": sh(f"timeout 15 {UV} run fastapi dev --port {API_PORT}")}]
     print("oldvenv", RES["scenes"]["oldvenv"][1]["out"][-160:])
     shutil.rmtree(PROJ)
     sh("cp -r cafe-api cafe-orm", cwd=WORK)
     steps("newvenv", ["rm -rf .venv", "uv sync"])
-    steps("uv_add", ["uv add sqlmodel alembic"])
+    steps("uv_add", ["uv add sqlalchemy alembic"])
     pk = subprocess.run([UV, "pip", "list"], cwd=PROJ, env=ENV, capture_output=True, text=True).stdout
     RES["versions"] = {"uv": sh(f"{UV} --version"), "python": sh(f"{UV} run python --version"), "curl": sh("curl --version").splitlines()[0],
                        "server": sh(f"{PSQL} -tA -c 'SHOW server_version'"),
-                       "packages": {m.group(1): m.group(2) for m in re.finditer(r"^(fastapi|pydantic|starlette|uvicorn|psycopg|sqlmodel|sqlalchemy|alembic|pytest)\s+(\S+)", pk, re.M)}}
+                       "packages": {m.group(1): m.group(2) for m in re.finditer(r"^(fastapi|pydantic|starlette|uvicorn|psycopg|sqlalchemy|alembic|pytest)\s+(\S+)", pk, re.M)}}
     env = real(f"DSN={DSN}orm_demo\nALLOW_ORIGIN=http://localhost:5173\n")
     write(".env", env)
 
@@ -353,7 +358,7 @@ def main():
     assert RES["facts"]["same_schema"]
 
     # ---- memo: made without a default, fine on an empty table, refused where orders exist ----
-    bad = variant(end["tables.py"], (', sa_column_kwargs={"server_default": ""})', ")"))
+    bad = variant(end["tables.py"], ('mapped_column(Text, server_default="")', 'mapped_column(Text, default="")'))
     RES["code"]["bad/tables.py"] = bad
     put({**end, "tables.py": bad})
     f2 = f"migrations/versions/{REV2}_add_memo.py"
@@ -391,7 +396,7 @@ def main():
     quiet("orm_demo", "UPDATE orders SET memo = '포장해 주세요' WHERE id = 2")
     new_db("orm_copy", "orm_demo")
     new_db("orm_copy2", "orm_demo")
-    write("tables.py", variant(end["tables.py"], ("    memo: str", "    request: str")))
+    write("tables.py", variant(end["tables.py"], ("    memo: Mapped", "    request: Mapped")))
     alembic("rename", 'revision --autogenerate -m "rename memo"', REV3)
     f3 = f"migrations/versions/{REV3}_rename_memo.py"
     made = open(os.path.join(PROJ, f3)).read()
