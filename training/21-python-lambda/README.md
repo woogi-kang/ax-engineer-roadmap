@@ -87,7 +87,7 @@ print(list(filter(lambda p: p >= 5000, prices)))    # [5000, 6500]
 | 500원 올린 가격 | `up = []`<br>`for p in prices:`<br>`up.append(p + 500)` | `up = list(map(lambda p: p + 500, prices))` |
 | 500원 내린 가격 | `down = []`<br>`for p in prices:`<br>`down.append(p - 500)` | `down = list(map(lambda p: p - 500, prices))` |
 
-새 리스트의 이름도 `=` 왼쪽에 한 번만 적어서, 앞에서처럼 내린 가격이 `up`에 추가되는 실수가 생기지 않아요.
+새 리스트의 이름도 `=` 왼쪽에 한 번만 적어서, 앞에서처럼 두 곳 중 한 곳만 고쳐 내린 가격이 `up`에 추가되는 실수가 생기지 않아요. 다만 복사한 줄에서 그 이름을 고치지 않으면 `up`에 내린 가격이 저장되니, 이름은 여전히 확인해야 해요.
 
 ### 함수를 변수에 담고 넘기기 (7~8, 22쪽)
 

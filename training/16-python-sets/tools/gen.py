@@ -854,7 +854,7 @@ for j, (t, col, k) in enumerate([("딕셔너리를 넣으면 키만 남아요", 
     o.append(tag(CX + 105 + w_ + 40, oy(CY, 5, j), t, col, k, 26))
 CF[0] = 30
 o.append(venn(1120, 280, ["scissors", "tape"], ["note", "stamp"], ["pen"], "set(orders)", "set(prices)", w=720, h=470, fs=30, hi=[("a-b", RED, 2), ("inter", GR, 3)]))
-o.append(p(f"position:absolute;left:96px;top:700px;width:1000px;font-size:30px;font-weight:700;line-height:1.5;color:{SUB}", "4강에서 sorted(prices)도 키만 정렬했어요.<br>pen은 가격표에 있지만 주문한 고객이 없어요.", at("rise", 4)))
+o.append(p(f"position:absolute;left:96px;top:700px;width:1000px;font-size:30px;font-weight:700;line-height:1.5;color:{SUB}", "4강에서 sorted(cart)도 키만 정렬했어요.<br>pen은 가격표에 있지만 주문한 고객이 없어요.", at("rise", 4)))
 W("x-menu", o, "두 목록을 비교할 때는 둘 다 집합으로 바꾼 뒤 - 와 & 를 써요. prices는 4강에서 만든 가격표이고, orders는 고객이 주문한 상품 리스트예요. 딕셔너리를 set()에 넣으면 키만 남아서 상품 이름끼리 비교할 수 있어요. 주문 집합에서 가격표 집합을 빼면 가격표에 없는 scissors와 tape가 나와요. 교집합으로 나온 note와 stamp는 가격표에 있으니 팔 수 있는 주문이에요. pen은 가격표에 있지만 주문한 고객이 없어요." + REAL)
 
 o = [sec("x-bill")] + head(EB5, "팔 수 있는 주문만 계산해요", K4)

@@ -149,7 +149,7 @@ for row in sales:
 print("pen:", pen, "합계:", sum(pen))    # pen: [8, 9, 11] 합계: 28
 ```
 
-`products`에 적은 순서와 `sales`의 열 순서가 다르면 합계가 틀려요. `products`를 `["pen", "note", "stamp"]`로 잘못 적으면 `col`이 0이 되어 노트(note) 열을 더하고, 28개여야 할 볼펜 합계가 37개로 나와요.
+`products`에 적은 순서와 `sales`의 열 순서가 다르면 합계가 틀려요. `products`를 `["pen", "note", "stamp"]`로 잘못 적으면 `col`이 0이 되어 스프링노트(note) 열을 더하고, 28개여야 할 볼펜 합계가 37개로 나와요.
 
 ### 0으로 채운 표 만들기
 

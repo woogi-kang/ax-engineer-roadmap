@@ -22,7 +22,7 @@
 
 ## 시작하기 전에
 
-터미널과 Git 10강에서 만든 `hello-uv` 폴더에서 실습하고, 노트북은 터미널과 Git 11강에서 배운 방법으로 써요. 터미널과 Git 12강(gh)은 파이썬과 이어지는 내용이 아니라서 이 챕터를 먼저 봐도 돼요. 기억나지 않는 내용이 있으면 아래 슬라이드를 다시 보세요.
+터미널과 Git 10강에서 만든 `hello-uv` 폴더에서 실습하고, 노트북은 터미널과 Git 11강에서 배운 방법으로 써요. 터미널과 Git 12~20강은 이 챕터에서 쓰지 않으니 나중에 봐도 돼요. 기억나지 않는 내용이 있으면 아래 슬라이드를 다시 보세요.
 
 - 터미널과 Git 10강 · 25–27쪽: VS Code에 Python, Jupyter 확장 설치, `uv add --dev ipykernel`, 커널로 `.venv` 고르기
 - 터미널과 Git 11강 · 24–28쪽: 변수 이름 규칙과 스네이크 표기법(`user_name`), 자료형 다섯 가지와 `type()`
@@ -113,7 +113,7 @@ print(total)     # 14600
 | `%` | 나머지 | `7 % 3` | `1` |
 | `**` | 거듭제곱 | `2 ** 3` | `8` |
 
-`//`는 나눈 값을 작은 쪽 정수로 내려요. `7 // 2`는 3.5를 내린 `3`이고, `-7 // 2`는 -3.5를 내린 `-4`예요. `7.0 // 2`처럼 실수가 섞이면 결과도 실수인 `3.0`이에요. 0으로 나누면 `ZeroDivisionError: division by zero`가 나요.
+`//`는 나눈 값을 작은 쪽 정수로 내려요. `7 // 2`는 3.5를 내린 `3`이고, `-7 // 2`는 -3.5를 내린 `-4`예요. `7.0 // 2`처럼 실수가 섞이면 결과도 실수인 `3.0`이에요. `10 / 0`처럼 0으로 나누면 `ZeroDivisionError: division by zero`가 나요.
 
 `score += 10`은 `score = score + 10`을 줄여 쓴 코드예요. `-=`, `*=`, `/=`도 같은 방법으로 써요.
 
@@ -351,7 +351,7 @@ print("비회원:", not is_member)    # 비회원: True
 | `NameError: name 'true' is not defined` | `True`, `False`는 첫 글자가 대문자예요 |
 | `TypeError: can only concatenate str (not "int") to str` | 문자열과 숫자를 더했어요. `int("3") + 3`처럼 타입을 맞춰서 더해요 |
 | `ValueError: invalid literal for int() with base 10: '삼'` | `int()`에 정수로 바꿀 수 없는 문자열을 넣었어요. 소수점이 있는 문자열은 `float()`로 바꿔요 |
-| `ZeroDivisionError: division by zero` | 0으로 나눴어요. 나누는 수에 어떤 값이 들어 있는지 확인해요 |
+| `ZeroDivisionError: division by zero` | 0으로 나눴어요. 나누는 수에 어떤 값이 들어 있는지 확인해요. `//`나 `%`로 나눴을 때는 파이썬 버전에 따라 콜론 뒤의 문구가 다를 수 있어요 |
 | 비교했는데 값이 바뀌었어요 | `=`를 하나만 썼어요. 비교할 때는 `==`를 써요 |
 | `TypeError: print() got an unexpected keyword argument 'age'` | `print(age = 25)`처럼 괄호 안에 `=`를 하나만 썼어요. `print(age == 25)`로 고쳐요 |
 | 가격을 바꿨는데 합계가 그대로예요 | 합계 변수에 예전 가격으로 계산한 값이 남아 있어요. 합계 식을 다시 실행해요 |

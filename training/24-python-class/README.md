@@ -87,7 +87,7 @@ intro(p3)                             # KeyError: 'name'
 | 상품을 소개하는 기능 | 딕셔너리 밖에 따로 만든 함수예요. `intro(p1)` | 클래스 안의 메서드예요. `a.intro()` |
 | 이름 꺼내기 | `p1["name"]` | `a.name` |
 
-상품을 소개하고, 가격을 할인하고, 수량만큼 금액을 계산하는 코드도 모두 `Product` 안에 모여 있어요. 상품과 관련된 코드를 고칠 때는 이 클래스만 보면 돼요.
+상품을 소개하고, 가격을 할인하고, 수량만큼 금액을 계산하는 코드도 모두 `Product` 안에 모여 있어요. 할인이나 금액 계산을 고칠 때는 이 클래스부터 열어 보면 돼요.
 
 ### 클래스 정의하고 객체 만들기 (7~9쪽)
 
@@ -367,7 +367,7 @@ python-class-slides.html  배포용 HTML
 python-class-slides.pdf   슬라이드 PDF
 ```
 
-검사, HTML, PDF를 만드는 공용 도구(`check.js`, `build_player.js`, `export.js`)는 맨 위 [tools/](../tools)에 한 벌만 있어요. 명령은 이 폴더에서 쳐요.
+검사, HTML, PDF를 만드는 공용 도구(`check.js`, `build_player.js`, `export.js`)는 맨 위 [tools/](../tools)에 한 벌만 있어요. 명령은 이 폴더에서 실행해요.
 
 슬라이드 HTML을 직접 고치지 말고 스크립트를 고친 뒤 다시 만들어요.
 

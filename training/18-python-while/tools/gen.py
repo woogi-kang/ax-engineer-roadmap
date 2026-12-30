@@ -632,7 +632,7 @@ o.append(hl(96, T0, cw, 7, 1, "run", 2))
 o.append(jump(96, T0, cw, 5, 7, RED, "for 밖으로", 2))
 o += state_row(1234, 600, ORDERS, ["받음", "받음", "멈춤", "안 봄", "안 봄"], 3, "주문 다섯 건 중 세 건만 확인했어요", K4, fs=20)
 o.append(tag(1234, 800, "남은 scissors, stamp는 확인하지 않아요", GRAY, 4, 26, False))
-o.append(caption("break를 만나면 남은 값을 꺼내지 않고 반복 다음 줄로 가요.", 5))
+o.append(caption("break를 만나면 남은 값을 꺼내지 않고 반복 밖으로 나가요.", 5))
 W("b-break", o, "주문을 하나씩 확인하다가 품절 상품이 나오면 더 받지 않는 코드예요. orders에는 주문이 다섯 건 있고, 그중 pen이 품절이에요. note와 stamp는 품절이 아니라서 주문 받았어요를 출력해요. pen 차례에는 if의 조건이 True라서 품절이라고 출력한 뒤 break를 만나고, 빨간 화살표처럼 for 밖의 다음 줄로 가서 끝을 출력해요. 그래서 pen 차례의 주문 받았어요 줄은 실행하지 않고, 남은 scissors와 stamp는 꺼내지도 않아요. if 없이 break만 쓰면 첫 주문에서 바로 끝나기 때문에, 언제 끝낼지를 if로 적어요." + NEWK, ("p4", "break와 continue"))
 
 FS[0] = 30
@@ -669,7 +669,7 @@ for row, (lbl, kind) in enumerate([("break", "b"), ("continue", "c")]):
         fc = GRBG if on else ((REDBG if kind == "b" else ORBG) if v == 3 else "#F1F0EC")
         o.append(p(f"position:absolute;left:{1100 + j * 145}px;top:{y + 56}px;width:130px;height:110px;border-radius:16px;border:3px solid {bc};background:{fc};font-family:{MONO};font-size:44px;font-weight:700;line-height:104px;text-align:center;color:{INK if on or v == 3 else FAINT}", str(v), bi("rise", row + 1)))
     o.append(p(f"position:absolute;left:1100px;top:{y + 190}px;width:724px;font-size:26px;font-weight:700;color:{SUB}", "3에서 반복이 끝나서 4, 5는 나오지 않아요" if kind == "b" else "3만 건너뛰고 4, 5는 출력해요", bi("fade", row + 1)))
-o.append(caption("break는 반복 다음 줄로, continue는 반복 맨 위로 가요.", 3, 960))
+o.append(caption("break는 반복 밖으로, continue는 반복 맨 위로 가요.", 3, 960))
 W("b-jump", o, "1부터 5까지 반복하다가 3이 되면 위쪽 코드는 break를, 아래쪽 코드는 continue를 실행해요. break를 만나면 빨간 화살표처럼 반복 다음에 있는 줄로 가서 대시를 출력해요. 그래서 1, 2만 나오고 4, 5는 나오지 않아요. continue를 만나면 주황 화살표처럼 for 줄로 돌아가 다음 숫자 4를 꺼내요. 그래서 3만 빠지고 1, 2, 4, 5가 나와요.")
 
 FS[0] = 30
