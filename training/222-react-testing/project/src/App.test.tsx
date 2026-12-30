@@ -46,6 +46,7 @@ test("서버가 500이면 안내와 다시 시도가 나와요", async () => {
   );
   render(<App />);
   const retry = await screen.findByRole("button", { name: "다시 시도" });
+  expect(screen.getByText("메뉴를 불러오지 못했어요")).toBeInTheDocument();
   await userEvent.click(retry);
   const tea = await screen.findByRole("heading", { name: "녹차" });
   expect(tea).toBeInTheDocument();

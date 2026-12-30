@@ -72,7 +72,7 @@ art = []
 for k, (n, bad) in enumerate(zip(["메뉴를 찾아요", "두 잔을 담아요", "장바구니로 가요", "이름을 적고 주문해요", "주문 현황에서 봐요"], [0, 0, 0, 1, 2])):
     y = 262 + k * 112
     col = lt(ERR) if bad == 1 else "#6B7488" if bad else lt(OK)
-    art.append(plate(1040, y, 64, 64, "transparent", col, 32, rise(1) + DELAY(k * 80), cell("×" if bad == 1 else "" if bad else "✓", 34, col), 4))
+    art.append(plate(1040, y, 64, 64, "transparent", col, 32, rise(1) + DELAY(k * 80), cell("×" if bad == 1 else "" if bad else "✓", 34, col, True), 4))
     if k < 4:
         art.append(f'<div{fade(1)} style="position:absolute;left:1070px;top:{y + 68}px;width:4px;height:40px;background:#3A4356"></div>')
     art.append(T(1140, y + 8, n, 36, col if bad else "#DDE2EC", attrs=rise(1) + DELAY(k * 80), lh=1.3))
@@ -101,7 +101,7 @@ o.append(caption(200 + t.h + 46, "세 가지는 코드가 규칙에 맞는지 �
 o.append(why("눌러 봐야 아는 고장은 눌러 보는 도구로 찾아요", 3))
 d.save("green", o, "배포하기 전에 하는 세 가지를 다 돌려 봤어요. 빌드는 페이지를 모두 만들었고, 타입 검사와 ESLint는 아무 말 없이 끝났어요. 아무 말이 없으면 통과라는 뜻이에요. 이대로 배포하면 주문이 안 되는 카페가 나가요. 이 도구들이 나쁜 것은 아니에요. 문법과 타입이 맞는지를 보는 도구라서 주문이 되는지는 처음부터 보지 않아요. 가운데 줄은 줄여서 점으로 표시했어요. 고장 난 앱에서 실제로 돌린 출력이에요.")
 
-o = d.page("twofiles", E1, "두 파일이 같은 글자를 약속하고 있었어요")
+o = d.page("twofiles", E1, "두 파일이 같은 이름을 쓰기로 약속했어요")
 c1 = Code(96, 210, 830, '<input\n  type="hidden"\n  name="cart"\n  value={JSON.stringify(…)}\n/>', "OrderForm.tsx", "tsx", 30, "components")
 c2 = Code(994, 210, 830, 'function readItems(formData: FormData) {\n  try {\n    return JSON.parse(\n      String(formData.get("items") ?? "[]"),\n    );', "actions.ts", "ts", 30, "app › cart")
 assert 'formData.get("items") ?? "[]"' in src("start/app/cart/actions.ts")
@@ -114,20 +114,24 @@ for k, (a_, b_, col, od) in enumerate((("폼이 보낸 이름", "cart", ERR, 1),
     if k:
         o.append(arrow(x - 42, y + 75, x - 6, y + 75, SUB, od, 5, 16))
 o.append(caption(890, "타입스크립트에게는 둘 다 그냥 글자예요. 서로 같아야 한다는 것을 몰라요.", 3))
-d.save("twofiles", o, "원인은 이름이 어긋난 거예요. 11강에서 폼의 name은 서버가 값을 꺼낼 때 쓰는 이름이라고 배웠어요. OrderForm은 장바구니를 숨은 칸에 담아 보내는데, 그 이름을 items에서 cart로 바꿨어요. 서버 쪽 actions.ts는 여전히 items를 찾아요. 없으니 물음표 두 개 뒤의 빈 배열을 쓰고, 검사에서 장바구니가 비었다고 나와요. 두 글자는 서로 다른 파일에 있고 타입으로 이어져 있지 않아요. 그래서 화면과 서버를 함께 켜고 눌러 봐야만 보여요.")
+d.save("twofiles", o, "원인은 이름이 어긋난 거예요. 11강에서 폼의 name은 서버가 값을 꺼낼 때 쓰는 이름이라고 배웠어요. OrderForm은 장바구니를 숨은 칸에 담아 보내는데, 그 이름을 items에서 cart로 바꿨어요. 서버 쪽 actions.ts는 여전히 items를 찾아요. 없으니 물음표 두 개 뒤의 빈 배열을 쓰고, 검사에서 장바구니가 비었다고 나와요. 두 이름은 서로 다른 파일에 있고 타입으로 이어져 있지 않아요. 그래서 화면과 서버를 함께 켜고 눌러 봐야만 보여요.")
 
 o = d.page("big", E1, "E2E 테스트는 손님이 지나는 길을 전부 지나가요")
-ST = [("화면 조각", "버튼과 폼", APP), ("진짜 브라우저", "CSS와 화면 이동", TEST), ("Next.js 서버", "페이지와 Server Action", SRV), ("파일", "orders.json", SRV), ("파이썬 서버", "공지", SRV)]
+ST = [("화면 조각", "버튼과 폼", APP), ("진짜 브라우저", "CSS와 화면 이동", TEST), ("Next.js 서버", "페이지와 Server Action", SRV)]
 for k, (h, t_, col) in enumerate(ST):
-    x = 96 + k * 352
-    o.append(plate(x, 250, 316, 170, "#FFFFFF", col, 18, "", cell(h, 34, col) + '<div style="height:8px"></div>' + cell(t_, 26, SUB), 4))
+    x = 96 + k * 440
+    o.append(plate(x, 226, 390, 200, "#FFFFFF", col, 18, "", cell(h, 36, col) + '<div style="height:8px"></div>' + cell(t_, 27, SUB), 4))
     if k:
-        o.append(arrow(x - 34, 335, x - 4, 335, SUB, None, 5, 14))
-for k, (nm, w, col, tx, od) in enumerate((("단위 테스트", 316, OR, "서버의 답은 우리가 적어 줘요", 1), ("E2E 테스트", 1724, GR, "전부 진짜를 켜고 지나가요", 2))):
+        o.append(arrow(x - 46, 326, x - 6, 326, SUB, None, 5, 16))
+for k, (h, t_) in enumerate((("파일", "orders.json"), ("파이썬 서버", "공지"))):
+    y = 226 + k * 108
+    o.append(plate(1416, y, 408, 92, "#FFFFFF", SRV, 16, "", cell(h, 30, SRV) + cell(t_, 24, SUB), 4))
+    o.append(arrow(1370, 326 + (k * 2 - 1) * 14, 1410, y + 46, SUB, None, 5, 16))
+for k, (nm, w, col, tx, od) in enumerate((("단위 테스트", 390, OR, "서버의 답은 우리가 적어 줘요", 1), ("E2E 테스트", 1728, GR, "전부 진짜를 켜고 지나가요", 2))):
     y = 490 + k * 150
     o.append(bar(96, y, w, 60, col, od))
     o.append(T(116, y + 9, nm, 30, "#FFFFFF", attrs=fade(od)))
-    o.append(T(440 if k == 0 else 440, y + 8, tx, 30, INK if k == 0 else "#FFFFFF", attrs=fade(od)))
+    o.append(T(520, y + 8, tx, 30, INK if k == 0 else "#FFFFFF", attrs=fade(od)))
 o.append(T(96, 806, "대신 서버를 켜고 브라우저를 여느라 느려요. 그래서 꼭 되어야 하는 길 몇 개만 골라요.", 32, INK, attrs=fade(3)))
 o.append(why("어긋난 이름처럼 칸과 칸 사이에서 생긴 고장은 전부 지나가야 보여요", 3))
 d.save("big", o, "손님이 주문 한 번을 할 때 지나는 칸을 늘어놓았어요. 화면 조각을 누르면 브라우저가 서버로 보내고, 서버가 파일에 적어요. 메뉴 화면은 파이썬 서버에서 공지도 받아 와요. React 15강의 단위 테스트는 첫 칸만 봐요. 서버의 답을 우리가 적어 주니 빠르지만 칸 사이의 약속은 못 봐요. E2E 테스트는 전부 진짜를 켜요. 그래서 방금 같은 고장이 보여요. 대신 느려서 모든 것을 이렇게 보지는 않아요. 몇 개를 쓸지는 " + f"{PG('howmany')}쪽에서 정해요.")
@@ -149,10 +153,10 @@ o = d.page("config", E2, "서버 두 개는 Playwright가 켜고 꺼요")
 conf = src(CONF).replace('      env: { ORDERS_FILE: "orders.e2e.json" },\n', "")
 c = Code(96, 190, 1130, conf, "playwright.config.ts", "ts", 23, "next-cafe", lh=1.36)
 o += [c.html(), c.band(1, c.find("testDir"), c.find("workers"), TEST), c.band(2, c.find("use: {"), c.find("trace:") + 1, OR), c.band(3, c.find("python") - 1, c.find("reuse") + 1, SRV), c.band(4, c.find("npm run build") - 1, c.find("timeout") + 1, GR)]
-o.append(sides(1280, c.ly(c.find("testDir")) - 50, 544, [("테스트가 있는 폴더", "한 번에 하나씩 돌려요.", TEST, 1)], 26))
+o.append(sides(1280, c.ly(c.find("testDir")) - 50, 544, [("e2e 폴더의 테스트를", "한 번에 하나씩 돌려요.", TEST, 1)], 26))
 o.append(sides(1280, c.ly(c.find("use: {")) + 6, 544, [("열 주소", "3002번이에요. 실패하면 기록을 남겨요.", OR, 2)], 26))
 o.append(sides(1280, c.ly(c.find("python")) - 10, 544, [("공지를 주는 파이썬 서버", "이미 켜져 있으면 그대로 써요.", SRV, 3)], 26))
-o.append(sides(1280, c.ly(c.find("npm run build")) - 10, 544, [("우리 앱", "빌드한 다음 3002번에 띄워요. 2분까지 기다려요.", GR, 4)], 26))
+o.append(sides(1280, c.ly(c.find("npm run build")) - 10, 544, [("우리 앱", "손님이 보는 것처럼 빌드해서 띄워요. 2분까지 기다려요.", GR, 4)], 26))
 d.save("config", o, "next-cafe 폴더에 playwright.config.ts를 만들어요. testDir은 테스트를 둘 폴더예요. workers 1은 한 번에 하나씩 돌리라는 뜻이고 까닭은 " + f"{PG('parallel')}쪽에서 봐요." + " baseURL을 적어 두면 테스트에서 슬래시 menu처럼 짧게 적어요. 3000번은 개발 서버가 쓰니까 3002번을 골랐어요. trace는 실패한 테스트의 기록을 남기라는 말이에요. webServer에는 켤 서버를 적어요. url에 답이 올 때까지 기다렸다가 테스트를 시작하고, 끝나면 꺼 줘요. 개발 서버 대신 빌드한 앱을 쓰는 까닭은 손님이 보는 것이 빌드한 앱이기 때문이에요.")
 
 o = d.page("first", E2, "첫 테스트는 품절인 라떼예요")
@@ -166,8 +170,8 @@ for k, (h, tx, col) in enumerate((("goto", "주소를 열어요. 앞부분은 ba
     s2, hh = side(96, yy, 1160, h, tx, col, 1 + k, 30)
     o.append(s2)
     yy += hh + 22
-o.append(caption(966, "파일 이름은 .spec.ts로 끝내고, 모든 줄 앞에 await를 붙여요.", 4))
-d.save("first", o, "e2e 폴더에 order.spec.ts를 만들어요. 가장 짧은 것부터 써요. page는 새로 연 브라우저 탭이에요. goto로 라떼를 찾은 주소를 열고, 품절 안내가 보이는지 확인하고, 더하기 버튼이 없는지 확인해요. getByRole과 getByText는 React 15강에서 쓰던 것과 이름도 뜻도 같아요. 역할과 글자로 찾아요. 다른 점은 toBeVisible이에요. 진짜 브라우저라서 화면에 정말 보이는지까지 알아요. 브라우저에게 시키는 일은 모두 조금씩 걸려서 줄마다 await가 붙어요.")
+o.append(caption(966, "파일 이름은 .spec.ts로 끝내요. 브라우저에게 시키거나 확인하는 줄 앞에는 await를 붙여요.", 4))
+d.save("first", o, "e2e 폴더에 order.spec.ts를 만들어요. 가장 짧은 것부터 써요. page는 새로 연 브라우저 탭이에요. goto로 라떼를 찾은 주소를 열고, 품절 안내가 보이는지 확인하고, 더하기 버튼이 없는지 확인해요. getByRole과 getByText는 React 15강에서처럼 역할과 글자로 찾는 말이에요. 새로 나온 것은 toBeVisible이에요. 진짜 브라우저라서 화면에 정말 보이는지까지 알아요. 브라우저에게 시키는 일은 모두 조금씩 걸려서 await가 붙어요.")
 
 o = d.page("run", E2, "npx playwright test 한 줄이면 끝까지 돌아요")
 t = Term(96, 200, 1728, [("cmd", "npx playwright test")] + P("first", ("out", "Running 1 test"), "", ("ok", "✓"), "", ("ok", "1 passed")), 30, "터미널 · next-cafe", sid="run")
@@ -179,8 +183,8 @@ for k, (h, b_, col) in enumerate((("테스트 하나", "브라우저를 열고 �
     o.append(s_)
 o.append(T(96, y + 180, "눈으로 보고 싶을 때", 30, SUB, attrs=fade(3)))
 t2 = Term(96, y + 230, 1728, [("cmd", "npx playwright test --headed"), ("cmd", "npx playwright test --ui")], 28, "터미널 · next-cafe", attrs=fade(3), sid="run")
-o += [t2.html(), t2.tag(3, 0, "창을 띄우고 돌려요", TEST), t2.tag(3, 1, "한 걸음씩 멈춰 보며 돌려요", TEST)]
-d.save("run", o, f"개발 서버를 따로 켜지 않아도 돼요. npx playwright test를 치면 설정에 적은 두 서버를 켜고, 브라우저를 열고, 끝나면 모두 꺼요. 체크 표시 줄이 테스트 하나예요. 괄호 안은 그 테스트가 걸린 시간이에요. 아래 {al:g}초에는 빌드하고 서버를 켠 시간이 들어 있어요. 시간은 컴퓨터마다 달라요. 보통은 창을 띄우지 않고 돌아요. 눈으로 보고 싶으면 headed를 붙이고, 한 걸음씩 보고 싶으면 ui를 붙여요." + RUNN)
+o += [t2.html(), t2.tag(3, 0, "창을 띄우고 돌려요", TEST), t2.tag(3, 1, "돌린 뒤 한 걸음씩 되돌려 봐요", TEST)]
+d.save("run", o, f"개발 서버를 따로 켜지 않아도 돼요. npx playwright test를 치면 설정에 적은 두 서버를 켜고, 브라우저를 열고, 끝나면 모두 꺼요. 체크 표시 줄이 테스트 하나예요. 괄호 안은 그 테스트가 걸린 시간이에요. 아래 {al:g}초에는 빌드하고 서버를 켠 시간이 들어 있어요. 시간은 컴퓨터마다 달라요. 보통은 창을 띄우지 않고 돌아요. 눈으로 보고 싶으면 headed를 붙이고, 돌린 뒤에 한 걸음씩 되돌려 보고 싶으면 ui를 붙여요. 결과 사이에 WebServer로 시작하는 줄이 섞여 나오기도 하는데, 켜 둔 서버가 남긴 말이라 넘겨도 돼요." + RUNN)
 
 o = d.page("timeline", E2, "이 한 줄이 다섯 가지 일을 차례로 해요")
 fa, fo = took("full")
@@ -212,7 +216,7 @@ o += [c.html(), c.lsp(1, c.find("fill")), c.lsp(2, c.find("const plus"), 2), c.l
 s_, h_ = shot(HERE, "menu", 1240, 200, 584, None, rise(3), url="localhost:3002/menu?q=아메리카노")
 o.append(s_)
 yy = 200 + c.h + 40
-for k, (h, tx, col) in enumerate((("fill로 적기", "칸에 글자를 적으면 15강에서 만든 대로 주소가 바뀌고 목록이 줄어요.", OR), ("버튼이 하나가 될 때까지", "목록이 줄기 전에 누르면 다른 메뉴가 담길 수 있어요. 하나 남을 때까지 기다려요.", GR), ("두 번 누르기", "손님이 하는 그대로예요.", TEST))):
+for k, (h, tx, col) in enumerate((("fill로 적기", "칸에 글자를 적으면 15강에서 만든 대로 주소가 바뀌고 목록이 줄어요.", OR), ("버튼이 하나가 될 때까지", f"목록이 줄기 전에는 버튼이 셋이라 누르지 못하고 멈춰요({PG('strict')}쪽). 하나 남을 때까지 기다려요.", GR), ("두 번 누르기", "손님이 하는 그대로예요.", TEST))):
     s2, hh = side(96, yy, 1100, h, tx, col, 1 + k, 29)
     o.append(s2)
     yy += hh + 24
@@ -226,7 +230,7 @@ o.append(sides(1280, c.ly(c.find("하늘\")")) + 6, 544, [("이름 적고 주문
 o.append(sides(1280, c.ly(c.find("주문 현황 보기")) - 8, 544, [("주문 현황", "이름, 메뉴, 잔 수를 한 줄로 봐요.", GR, 3)], 26))
 y = 196 + c.h + 36
 SC = (0, 90, 1800, 800)
-for k, (nm, u) in enumerate((("cart", "/cart"), ("ordered_good", "/cart"), ("guest_before", "/orders"))):
+for k, (nm, u) in enumerate((("cart", "/cart"), ("ordered_good", "/cart"), ("orders", "/orders"))):
     s_, h_ = shot(HERE, nm, 96 + k * 590, y, 548, SC, rise(1 + k), url="localhost:3002" + u)
     o.append(s_)
     if k:
@@ -245,34 +249,38 @@ for k, (h, code, tx, col) in enumerate((("먼저 좁히기", 'goto("/menu?q=모�
     o.append(T(x, y, h, 34, col, attrs=rise(2)))
     o.append(T(x, y + 54, e(code), 28, INK, mono=True, attrs=rise(2)))
     o.append(T(x, y + 104, tx, 27, SUB, 540, weight=400, attrs=rise(2)))
-o.append(caption(890, "아무거나 눌러 버리면 라떼를 담고도 통과할 수 있어요. 멈춰 주는 편이 나아요.", 3))
+o.append(caption(890, "아무거나 눌러 버리면 모카를 담고도 통과할 수 있어요. 멈춰 주는 편이 나아요.", 3))
 d.save("strict", o, "메뉴 화면에서 바로 더하기를 누르려고 하면 이 메시지가 나와요. 더하기 버튼이 세 개라서 무엇을 누를지 모르겠다는 뜻이에요. Playwright는 하나로 정해지지 않으면 누르지 않아요. 답답해 보여도 엉뚱한 버튼을 누르고 통과하는 것보다 나아요. 가장 쉬운 방법은 손님처럼 먼저 찾아서 하나로 줄이는 거예요. 카드 하나를 찾고 그 안에서 버튼을 찾는 방법도 있어요. first로 첫 번째를 고르면 당장은 되지만 메뉴 순서가 바뀌면 다른 것을 눌러요. 버튼의 긴 클래스 이름은 점으로 줄였어요." + RUNN)
 
-o = d.page("hiddenpage", E3, "9000원이 두 곳에 있으면 합계라고 적어요")
-c = Code(96, 200, 1100, 'await expect(\n  page.getByText("9000원", { exact: true }),\n).toBeVisible();', "장바구니에서 값 찾기", "tsx", 28)
-rows = [(k, re.sub(r'<span class=.*?>…', '<span class="…">…', v)) for k, v in P("twice", ("err", "strict mode violation"), ("out", "1) <span>"), ("out", "2) <span"))]
+o = d.page("hiddenpage", E3, "앞 화면이 숨어 남아서 9000원이 두 개예요")
+c = Code(96, 200, 1000, 'await expect(\n  page.getByText("9000원", { exact: true }),\n).toBeVisible();', "장바구니에서 값 찾기", "ts", 28)
+rows = [(k, re.sub(r'<span class=.*?>…', '<span class="ml-auto …">…', v)) for k, v in P("twice", ("err", "strict mode violation"), ("out", "1) <span>"), ("out", "2) <span"))]
 rows = [(k, v.replace("Error: strict mode violation: getByText('9000원', { exact: true })", "Error: strict mode violation: …")) for k, v in rows]
-t = Term(96, 200 + c.h + 24, 1100, rows, 24, "터미널 · next-cafe", attrs=fade(1), sid="hiddenpage")
+t = Term(96, 200 + c.h + 24, 1000, rows, 23, "터미널 · next-cafe", attrs=fade(1), sid="hiddenpage")
 o += [c.html(), t.html(), t.box(1, 0, "resolved to 2 elements", ERR)]
-CR = (30, 160, 1800, 640)
-s_, h_ = shot(HERE, "cart", 1240, 200, 584, CR, url="localhost:3002/cart")
-o.append(s_)
-kk = 584 / 1770
-o += [box(1, round(1240 + (1494 - 30) * kk), round(248 + (342 - 160) * kk), round(146 * kk), round(56 * kk), ERR, 4, 0), box(1, round(1240 + (1576 - 30) * kk), round(248 + (448 - 160) * kk), round(152 * kk), round(60 * kk), ERR, 4, 0)]
-o.append(T(1240, 248 + h_ + 0 + 20, "줄의 값과 합계의 값이에요", 28, ERR, attrs=fade(1)))
-y = 200 + c.h + 24 + t.h + 40
-c2 = Code(96, y, 1100, 'await expect(page.getByText("합계 9000원")).toBeVisible();', "order.spec.ts", "ts", 28, "이렇게 적었어요", attrs=fade(2))
+y = 200 + c.h + 24 + t.h + 24
+c2 = Code(96, y, 1000, 'await expect(page.getByText("합계 9000원")).toBeVisible();', "order.spec.ts", "ts", 28, "이렇게 적었어요", attrs=fade(2))
 o += [c2.html(), c2.box(2, 0, '"합계 9000원"', GR)]
-o.append(sides(1240, y + 10, 584, [("앞의 글자까지", "손님이 읽는 대로 적으면 하나로 정해져요.", GR, 2)], 26))
-o.append(caption(900, "링크로 화면을 옮기면 앞 화면이 숨은 채 남기도 해요. 버튼과 링크를 getByRole로 찾으면 숨은 것은 빼고 찾아요.", 3))
-d.save("hiddenpage", o, "같은 글자가 두 곳에 있어도 멈춰요. 아메리카노 두 잔만 담으면 줄의 값도 9000원이고 합계도 9000원이에요. 그래서 합계라는 글자까지 붙여 찾았어요. 하나 더 있어요. 우리 앱은 링크로 화면을 옮기면 앞 화면을 지우지 않고 숨겨 둘 때가 있어요. 7강에서 본 Cache Components 설정 때문이에요. 이때 getByText는 숨은 글자까지 세어서 두 개라고 할 수 있어요. getByRole은 손님에게 안 보이는 것을 빼고 찾아요. 그래서 버튼과 링크, 제목은 getByRole로 찾는 편이 안전해요." + RUNN)
+CR, CM = (30, 160, 1800, 520), (30, 1320, 1800, 1620)
+kk = 660 / 1770
+o.append(T(1164, 200, "지금 보이는 장바구니", 28, OK, attrs=fade(1)))
+s1, h1 = shot(HERE, "cart", 1164, 248, 660, CR, fade(1), url="localhost:3002/cart")
+yb = 248 + h1 + 36
+o.append(T(1164, yb, "숨은 채 남은 메뉴 화면", 28, ERR, attrs=fade(1)))
+s2, h2 = shot(HERE, "menu", 1164, yb + 48, 660, CM, fade(1))
+o += [s1, s2, box(1, round(1164 + (1494 - 30) * kk), round(296 + (342 - 160) * kk), round(146 * kk), round(58 * kk), ERR, 4, 0)]
+MB = (1558, 1500, 140, 66)   # 9000원 in menu.png
+o.append(box(1, round(1164 + (MB[0] - 30) * kk), round(yb + 48 + (MB[1] - CM[1]) * kk), round(MB[2] * kk), round(MB[3] * kk), ERR, 4, 0))
+o.append(sides(1164, y + 6, 660, [("합계라고 적으면 하나예요", "숨은 메뉴 화면에는 합계라는 글이 없어요.", GR, 2)], size=28))
+o.append(caption(904, "getByText는 숨은 글까지 세고, 글의 일부만 같아도 찾아요. getByRole은 숨은 것을 빼고 찾아요.", 3))
+d.save("hiddenpage", o, "장바구니에는 9000원만 적힌 글이 줄에 하나뿐이에요. 합계는 앞에 합계라는 글이 붙어 있으니까요. 그런데 두 개라고 해요. 둘째는 방금 떠나온 메뉴 화면의 값이에요. 우리 앱은 링크로 화면을 옮기면 앞 화면을 지우지 않고 숨겨 둬요. 7강에서 본 Cache Components 설정 때문이에요. getByText는 숨은 글까지 세어요. 그래서 합계라는 글자까지 붙여 하나로 정했어요. 하나 더 기억해요. React 15강의 getByText는 글 전체가 같아야 찾지만, Playwright의 getByText는 일부만 같아도 찾아요. 전체가 같은 것만 찾으려면 exact를 true로 줘요. 버튼과 링크, 제목은 getByRole로 찾는 편이 안전해요. 숨은 것을 빼고 찾거든요." + RUNN)
 
 o = d.page("visible", E3, "expect는 나타날 때까지 5초를 기다려요")
 V = [("바로 묻기", 'expect(\n  await page.getByText("1번 주문을 받았어요").isVisible(),\n).toBe(true);', "isVisible()", ERR, 1, "누르자마자 한 번만 봐요. 서버가 아직 답하기 전이라 없다고 해요."),
      ("기다리며 묻기", 'await expect(\n  page.getByText("1번 주문을 받았어요"),\n).toBeVisible();', "toBeVisible()", OK, 2, "보일 때까지 다시 봐요. 5초가 지나도 없으면 실패해요.")]
 for k, (h, code, w_, col, od, tx) in enumerate(V):
     x = 96 + k * 894
-    c = Code(x, 200, 834, code, h, "tsx", 26, attrs=fade(od) if k else "")
+    c = Code(x, 200, 834, code, h, "ts", 22.5, attrs=fade(od) if k else "")
     o += [c.html(), c.box(od, c.find(w_), w_, col), T(x, 200 + c.h + 22, tx, 29, INK, 834, attrs=fade(od), weight=400)]
 rows = [("cmd", "npx playwright test")] + P("visible", ("err", "바로 묻기"), ("ok", "기다리며 묻기"), "", ("ok", "Expected: true"), ("err", "Received: false"))
 t = Term(96, 200 + c.h + 150, 1728, rows, 28, "터미널 · next-cafe", attrs=fade(2), sid="visible")
@@ -285,7 +293,7 @@ E4 = "4. 테스트끼리 안 섞이게"
 o = d.page("second", E4, "한 번 더 돌렸더니 같은 테스트가 실패해요")
 for k, (nm, sp, col) in enumerate((("no_reset1", [("ok", "✓"), ("ok", "1 passed")], OK), ("no_reset2", [("err", "✘"), ("err", "toBeVisible() failed"), ("out", "Locator:"), ("err", "1 failed")], ERR))):
     y = 200 if k == 0 else 200 + t.h + 26
-    t = Term(96, y, 1728, [("cmd", 'npx playwright test -g "두 잔을"')] + P(nm, *sp), 27, "첫 번째" if k == 0 else "두 번째", attrs=fade(1) if k else "", sid="second")
+    t = Term(96, y, 1728, [("cmd", 'npx playwright test -g "두 잔을"')] + P(nm, *sp), 27, "첫 번째" if k == 0 else "두 번째, 같은 명령", attrs=fade(1) if k else "", sid="second")
     o.append(t.html())
     if k:
         o.append(t.box(1, t.find("Locator"), "1번 주문을 받았어요", ERR))
@@ -420,7 +428,7 @@ for k, (h, nm, was) in enumerate(F):
     o.append(T(96, y + 26, h, 34, INK) + T(96, y + 78, was, 27, GRAY, weight=400))
     for j, r in enumerate(res):
         bad = r == "✘"
-        o.append(plate(760 + j * 170 + 35, y + 35, 80, 80, "#FFFFFF", ERR if bad else OK, 12, rise(1 + k), cell("×" if bad else "✓", 40, ERR if bad else OK), 4))
+        o.append(plate(760 + j * 170 + 35, y + 35, 80, 80, "#FFFFFF", ERR if bad else OK, 12, rise(1 + k), cell("×" if bad else "✓", 40, ERR if bad else OK, True), 4))
     o.append(T(1480, y + 50, f"{res.count('✘')}개가 알려 줘요", 32, ERR, attrs=fade(1 + k)))
 o.append(T(96, 760, "숨은 버튼은 진짜 브라우저라서, 틀린 주소는 진짜 서버라서 보여요.", 34, INK, attrs=fade(4)))
 o.append(caption(890, "사장님 테스트는 담는 버튼을 안 눌러서, 버튼을 숨겨도 통과해요. 길마다 보는 고장이 달라요.", 4))
@@ -442,12 +450,12 @@ d.save("howmany", o, f"둘 중 하나를 고르는 것이 아니라 나눠 맡�
 d.trouble([
     [e("Executable doesn't exist at …"), "브라우저를 안 받았어요", code_("npx playwright install chromium") + "을 한 번 쳐요"],
     [e("… is already used"), "3002번을 다른 것이 쓰고 있어요", "켜 둔 서버를 끄거나 번호 두 곳을 같이 바꿔요"],
-    [e("Process from config.webServer was not able to start"), "빌드가 실패했어요", "바로 위의 " + code_("[WebServer]") + " 줄이나 " + code_("npm run build") + "로 오류를 봐요"],
+    [e("Process from config.webServer was not able to start"), "빌드가 실패했거나 8000번을 다른 서버가 써요", code_("npm run build") + "를 따로 쳐서 오류를 봐요. 빌드가 되면 8000번을 쓰는 서버를 꺼요"],
     [e("strict mode violation … resolved to 3 elements"), "같은 것이 여러 개예요", "먼저 찾아서 줄이거나 앞의 글자까지 적어요"],
     [e("toBeVisible() failed … element(s) not found"), "5초 동안 안 나타났어요", code_("show-trace") + "로 그 순간의 화면을 봐요"],
     ["첫 번째는 통과, 두 번째는 실패", "앞에서 넣은 주문이 남았어요", code_("beforeEach") + "에서 테스트용 파일을 비워요"],
-    ["메뉴를 여는 테스트만 실패", "파이썬 서버가 안 켜졌어요", code_("cwd") + "의 폴더 이름이 " + code_("../cafe-server") + "인지 봐요"],
-], "막혔을 때 보는 표예요. 위의 셋은 준비가 안 된 경우, 가운데 둘은 찾기와 기다리기, 아래 둘은 데이터와 서버 문제예요. 메시지가 길면 첫 줄만 견줘 봐요. element not found가 나오면 코드부터 고치지 말고 기록을 열어 그때 화면을 먼저 봐요.", rowh=92)
+    [e("Failed to launch: … ENOENT"), "cafe-server 폴더를 못 찾았어요", "next-cafe 옆에 있는지, " + code_("cwd") + "의 이름이 맞는지 봐요"],
+], "막혔을 때 보는 표예요. 위의 셋과 맨 아래는 준비가 안 된 경우, 가운데 둘은 찾기와 기다리기, 그다음은 남은 주문 문제예요. 메시지가 길면 첫 줄만 견줘 봐요. element not found가 나오면 코드부터 고치지 말고 기록을 열어 그때 화면을 먼저 봐요.", rowh=92)
 
 d.recap([
     ("화면을 열 때", "goto", 'await page.goto("/menu")', OR),
@@ -457,10 +465,10 @@ d.recap([
     ("서버에 바로 물을 때", "request", 'await request.get("/api/orders")', PUR),
     ("한 사람이 더 필요할 때", "newPage", "await browser.newPage()", TEST),
     ("시작을 똑같이 맞출 때", "beforeEach", 'writeFile("data/orders.e2e.json", "[]")', PUR),
-], "FastAPI 25강에서는 이 화면과 우리가 만든 API 서버를 함께 켜고 봐요.", "오늘 배운 것을 언제 쓰는지 모았어요. 열고, 찾고, 누르고, 보일 때까지 기다리는 네 가지가 대부분이에요. 데이터는 테스트마다 똑같이 맞추고, 화면으로 확인할 수 없는 것은 request로 서버에 물어요. FastAPI 과목 25강에서는 데이터베이스가 있는 진짜 API 서버까지 함께 켜고 같은 일을 해요.")
+], "Supabase로 가요. 데이터베이스가 있는 API 서버와 함께 켜 보는 테스트는 FastAPI 25강에서 해요.", "오늘 배운 것을 언제 쓰는지 모았어요. 열고, 찾고, 누르고, 보일 때까지 기다리는 네 가지가 대부분이에요. 데이터는 테스트마다 똑같이 맞추고, 화면으로 확인할 수 없는 것은 request로 서버에 물어요. FastAPI 과목 25강에서는 데이터베이스가 있는 진짜 API 서버까지 함께 켜고 같은 일을 해요.")
 
 d.cheatsheet("E2E 테스트 한 장 요약", ("명령과 파일", TEST, [
-    ("npx playwright test", "서버를 켜고 전부 돌려요"), ('… -g "두 잔을"', "이름이 맞는 것만 돌려요"), ("… --headed", "브라우저 창을 띄워요"), ("… --ui", "한 걸음씩 보며 돌려요"),
+    ("npx playwright test", "서버를 켜고 전부 돌려요"), ('… -g "두 잔을"', "이름이 맞는 것만 돌려요"), ("… --headed", "브라우저 창을 띄워요"), ("… --ui", "돌린 뒤 한 걸음씩 되돌려 봐요"),
     ("… show-trace 파일", "실패한 순간을 다시 봐요"), ("webServer", "켤 서버를 모두 적어요")]),
     ("테스트 안에서", GR, [
         ('page.goto("/menu")', "주소를 열어요"), (".click() .fill()", "누르고 적어요"), ("toBeVisible()", "보일 때까지 5초 기다려요"), ("toHaveCount(1)", "개수가 맞을 때까지 기다려요"),

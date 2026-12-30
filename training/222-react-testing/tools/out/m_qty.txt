@@ -1,17 +1,17 @@
  RUN  v5.1.2 /home/me/my-cafe
 
- ✓ src/components/Cart.test.tsx (2 tests) 145ms
- ❯ src/App.test.tsx (5 tests | 1 failed) 323ms
-   × 같은 메뉴를 두 번 담으면 한 줄에 두 잔이에요 178ms
-   ✓ 품절 메뉴에는 담기 버튼이 없어요 20ms
-   ✓ 이름으로 찾으면 맞는 메뉴만 남아요 38ms
-   ✓ 서버가 500이면 안내와 다시 시도가 나와요 38ms
-   ✓ 조건 지우기를 누르면 처음 목록으로 돌아가요 43ms
+ ✓ src/components/Cart.test.tsx (2 tests) 138ms
+ ❯ src/App.test.tsx (5 tests | 1 failed) 305ms
+   × 같은 메뉴를 두 번 담으면 한 줄에 두 잔이에요 168ms
+   ✓ 품절 메뉴에는 담기 버튼이 없어요 17ms
+   ✓ 이름으로 찾으면 맞는 메뉴만 남아요 32ms
+   ✓ 서버가 500이면 안내와 다시 시도가 나와요 35ms
+   ✓ 조건 지우기를 누르면 처음 목록으로 돌아가요 50ms
 
  Test Files  1 failed | 1 passed (2)
       Tests  1 failed | 6 passed (7)
-   Start at  02:37:33
-   Duration  1.21s (environment 50%, tests 24%, setup 10%, transform 10%, import 4%)
+   Start at  03:18:55
+   Duration  1.22s (environment 55%, tests 23%, setup 9%, transform 8%, import 4%)
 
 stderr | src/App.test.tsx > 서버가 500이면 안내와 다시 시도가 나와요
 Error: 서버 응답 오류: 500

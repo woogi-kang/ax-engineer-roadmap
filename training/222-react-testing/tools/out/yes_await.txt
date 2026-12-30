@@ -1,12 +1,12 @@
  RUN  v5.1.2 /home/me/my-cafe
 
- ❯ src/App.test.tsx (1 test | 1 failed) 1047ms
-   × 없는 메뉴를 찾아요 1045ms
+ ❯ src/App.test.tsx (1 test | 1 failed) 1043ms
+   × 없는 메뉴를 찾아요 1041ms
 
  Test Files  1 failed (1)
       Tests  1 failed (1)
-   Start at  02:37:30
-   Duration  1.85s (tests 60%, environment 25%, transform 9%, setup 5%, import 1%)
+   Start at  03:18:52
+   Duration  1.90s (tests 59%, environment 28%, transform 8%, setup 4%, import 1%)
 
 
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯

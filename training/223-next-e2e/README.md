@@ -23,10 +23,12 @@
 ## 시작하기 전에
 
 - 19강의 끝 모양 `~/next-cafe`에서 시작해요. 앞 강의 파일이 없거나 다르면 [시작 파일](./start/)을 받아 덮어써요. 폴더부터 없으면 [19강의 시작하기 전에](../112-next-cafe-order)에 적힌 차례대로 만들고, 이 강의의 시작 파일을 덮어써요.
+- `data/menus.json`에 메뉴가 네 개(아메리카노 4500원, 품절인 라떼, 모카 5500원, 녹차)인지 봐요. 12강과 13강에서 메뉴를 더하거나 품절을 바꿨다면 시작 파일의 `data/menus.json`으로 바꿔요. 테스트가 이 메뉴를 보고 눌러요.
+- 시작 파일에는 빈 `data/orders.json`도 있어요. 전부 덮어쓰면 넣어 둔 주문이 사라지니, 남기고 싶으면 먼저 복사해 둬요.
 - `~/cafe-server`가 `~/next-cafe`와 나란히 있어야 해요. 공지(`api/notice.json`)를 주는 파이썬 서버예요. 켜 두지 않아도 돼요. 테스트가 켜고 꺼요.
 - 브라우저를 내려받아요. 인터넷이 느리면 실습 1의 명령 두 줄을 미리 쳐 둬요.
 - 11강의 Server Action, 14강의 주문 API, 15강의 찾기 주소, 17강과 18강의 주문 현황과 완료 처리를 배운 것으로 써요.
-- [React 15강](../222-react-testing)의 `getByRole`, `getByText`, `beforeEach`와 뜻이 같아요. 안 들었어도 처음부터 하나씩 적어요.
+- [React 15강](../222-react-testing)의 `getByRole`, `getByText`, `beforeEach`가 다시 나와요. 안 들었어도 처음부터 하나씩 적어요.
 - 다루지 않아요: 여러 종류의 브라우저, 화면 사진 비교, Cypress 같은 다른 도구, GitHub Actions에서 돌리기.
 
 ## 구성
@@ -46,7 +48,7 @@
 
 ### 빌드가 통과했는데 왜 주문이 안 되나요
 
-`OrderForm`은 장바구니를 숨은 칸에 담아 보내요. 서버의 `actions.ts`는 `formData.get("items")`로 꺼내요. 숨은 칸의 이름을 `cart`로 바꾸면 서버는 `items`를 못 찾고 빈 장바구니로 알아요. 두 글자는 서로 다른 파일에 있고, 타입스크립트에게는 둘 다 그냥 글자라서 어긋난 것을 몰라요.
+`OrderForm`은 장바구니를 숨은 칸에 담아 보내요. 서버의 `actions.ts`는 `formData.get("items")`로 꺼내요. 숨은 칸의 이름을 `cart`로 바꾸면 서버는 `items`를 못 찾고 빈 장바구니로 알아요. 두 이름은 서로 다른 파일에 있고, 타입스크립트에게는 둘 다 그냥 글자라서 어긋난 것을 몰라요.
 
 이런 고장은 화면과 서버를 함께 켜고 눌러 봐야 보여요. 손님이 지나는 길을 끝에서 끝까지 보는 테스트를 E2E(End to End) 테스트라고 해요.
 
@@ -60,6 +62,12 @@
 ### 언제까지 기다리나요
 
 주문하기를 누르면 서버가 답할 때까지 잠깐 걸려요. `isVisible()`은 부르는 순간에 한 번만 봐요. 그래서 주문이 잘 돼도 "없다"고 답할 수 있어요. `await expect(...).toBeVisible()`은 나타날 때까지 5초 동안 다시 봐요. 나타나면 바로 다음 줄로 가요. 몇 초를 무조건 쉬는 코드는 쓰지 않아요.
+
+### 왜 글이 두 개라고 하나요
+
+링크로 화면을 옮기면 Next.js가 앞 화면을 지우지 않고 숨겨 둘 때가 있어요(7강의 Cache Components). `getByText`는 숨은 글까지 세고, `getByRole`은 숨은 것을 빼고 찾아요. 그래서 버튼과 링크는 `getByRole`로 찾고, 값은 `합계 9000원`처럼 앞의 글자까지 적어요.
+
+React 15강의 `getByText`는 글 전체가 같아야 찾지만, Playwright의 `getByText`는 일부만 같아도 찾아요. 전체가 같은 것만 찾으려면 `{ exact: true }`를 붙여요. 5번 실습에서 "완료"라는 글만 정확히 찾을 때 이렇게 써요.
 
 ### 왜 두 번째에 실패하나요
 
@@ -85,7 +93,7 @@ npm install -D @playwright/test
 npx playwright install chromium
 ```
 
-`next-cafe` 폴더에 `playwright.config.ts`를 만들어요.
+`next-cafe` 폴더에 `playwright.config.ts`를 만들어요. 개발 서버 대신 빌드한 앱을 켜요. 손님이 보는 것이 빌드한 앱이라서예요.
 
 ```ts
 import { defineConfig } from "@playwright/test";
@@ -148,7 +156,7 @@ Running 1 test using 1 worker
   1 passed (9.2s)
 ```
 
-빌드부터 하느라 처음에는 조금 걸려요. `--headed`를 붙이면 창이 뜨고, `--ui`를 붙이면 한 걸음씩 볼 수 있어요.
+빌드부터 하느라 처음에는 조금 걸려요. `[WebServer]`로 시작하는 줄이 섞여 나오면 서버가 남긴 말이니 넘겨요. `--headed`를 붙이면 창이 뜨고, `--ui`를 붙이면 돌린 뒤 한 걸음씩 되돌려 볼 수 있어요.
 
 ### 3. 손님 한 명의 길을 써요 (12~16쪽)
 
@@ -263,7 +271,7 @@ Running 4 tests using 1 worker
 
 ### 6. 앱을 고장 내 봐요 (25~27쪽)
 
-하나씩 고치고 `npx playwright test`를 돌린 다음 되돌려요. 돌리기 전에 어느 테스트가 실패할지 먼저 적어 봐요.
+하나씩 바꾸고 `npx playwright test`를 돌린 다음 되돌려요. 돌리기 전에 어느 테스트가 실패할지 먼저 적어 봐요.
 
 | 번호 | 파일 | 이렇게 바꿔요 | 실패하는 테스트 |
 | --- | --- | --- | --- |
@@ -289,7 +297,7 @@ npx playwright test
 | `npx playwright test` | 서버를 켜고 테스트를 모두 돌린 다음 꺼요 |
 | `npx playwright test -g "두 잔을"` | 이름에 그 글자가 든 테스트만 돌려요 |
 | `npx playwright test --headed` | 브라우저 창을 띄우고 돌려요 |
-| `npx playwright test --ui` | 한 걸음씩 보며 돌려요 |
+| `npx playwright test --ui` | 돌린 뒤 한 걸음씩 되돌려 봐요 |
 | `npx playwright show-trace 파일` | 실패한 순간의 화면을 다시 봐요 |
 | `await page.goto("/menu")` | 주소를 열어요 |
 | `page.getByRole("button", { name: "주문하기" })` | 역할과 글자로 찾아요 |
@@ -303,11 +311,13 @@ npx playwright test
 | --- | --- | --- |
 | `browserType.launch: Executable doesn't exist at ...` | 브라우저를 안 받았어요 | `npx playwright install chromium`을 한 번 쳐요 |
 | `http://localhost:3002 is already used` | 3002번을 다른 서버가 쓰고 있어요 | 그 서버를 끄거나, `baseURL`과 `webServer`의 번호를 같이 바꿔요 |
-| `Process from config.webServer was not able to start` | 빌드가 실패했어요 | 바로 위의 `[WebServer]` 줄을 보거나 `npm run build`를 따로 쳐서 오류를 봐요 |
+| `Process from config.webServer was not able to start` | 빌드가 실패했거나, 8000번을 다른 서버(FastAPI 등)가 쓰고 있어요 | `npm run build`를 따로 쳐서 오류를 봐요. 빌드가 되면 8000번을 쓰는 서버를 꺼요 |
+| `Failed to launch: Error: spawn ... ENOENT` | `cwd`에 적은 폴더가 없어요 | `cafe-server`가 `next-cafe`와 나란히 있는지 봐요 |
+| `Timed out waiting 120000ms from config.webServer` | `~/cafe-server/api/notice.json`이 없거나 빌드가 오래 걸려요 | 파일이 있는지 보고, 있으면 `timeout`을 늘려요 |
 | `strict mode violation: ... resolved to 3 elements` | 같은 버튼이나 글이 여러 개예요 | 먼저 찾아서 줄이거나 `합계 9000원`처럼 앞의 글자까지 적어요 |
 | `toBeVisible() failed`, `element(s) not found` | 5초 동안 안 나타났어요 | `show-trace`로 그 순간의 화면을 봐요 |
 | 처음에는 통과, 두 번째는 실패 | 앞에서 넣은 주문이 남았어요 | `beforeEach`에서 `orders.e2e.json`을 비우고, `env` 줄이 있는지 봐요 |
-| 메뉴를 여는 테스트만 실패 | 공지를 주는 파이썬 서버가 안 켜졌어요 | `cwd`의 `../cafe-server`가 실제 폴더 자리와 같은지 봐요 |
+| 메뉴를 여는 테스트만 실패 | `data/menus.json`이 달라졌거나, `webServer`에 파이썬 서버를 안 적었어요 | 메뉴 네 개가 시작 파일과 같은지 보고, 설정의 칸 두 개를 확인해요 |
 | 주문 현황에서 `완료`를 못 기다림 | 5초마다 다시 받아서 늦게 바뀌어요 | 그 `toBeVisible`에만 `timeout: 8000`을 줘요 |
 
 ## 강사용

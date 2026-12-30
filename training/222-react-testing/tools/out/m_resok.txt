@@ -1,18 +1,18 @@
  RUN  v5.1.2 /home/me/my-cafe
 
- ✓ src/components/Cart.test.tsx (2 tests) 157ms
- ❯ src/App.test.tsx (5 tests | 1 failed) 1336ms
-   ✓ 같은 메뉴를 두 번 담으면 한 줄에 두 잔이에요 207ms
-   ✓ 품절 메뉴에는 담기 버튼이 없어요 15ms
+ ✓ src/components/Cart.test.tsx (2 tests) 130ms
+ ❯ src/App.test.tsx (5 tests | 1 failed) 1338ms
+   ✓ 같은 메뉴를 두 번 담으면 한 줄에 두 잔이에요 214ms
+   ✓ 품절 메뉴에는 담기 버튼이 없어요 24ms
    ✓ 이름으로 찾으면 맞는 메뉴만 남아요 37ms
-   × 서버가 500이면 안내와 다시 시도가 나와요 1013ms
-   ✓ 조건 지우기를 누르면 처음 목록으로 돌아가요 63ms
+   × 서버가 500이면 안내와 다시 시도가 나와요 1011ms
+   ✓ 조건 지우기를 누르면 처음 목록으로 돌아가요 49ms
 
  Test Files  1 failed | 1 passed (2)
       Tests  1 failed | 6 passed (7)
      Errors  1 error
-   Start at  02:37:37
-   Duration  2.33s (tests 48%, environment 37%, setup 6%, transform 5%, import 3%)
+   Start at  03:18:59
+   Duration  2.33s (tests 47%, environment 37%, setup 7%, transform 6%, import 3%)
 
 stderr | src/App.test.tsx > 서버가 500이면 안내와 다시 시도가 나와요
 An error occurred in the <MenuList> component.
@@ -43,8 +43,8 @@ Ignored nodes: comments, script, style
      47|   render(<App />);
      48|   const retry = await screen.findByRole("button", { name: "다시 시도" });
        |                              ^
-     49|   await userEvent.click(retry);
-     50|   const tea = await screen.findByRole("heading", { name: "녹차" });
+     49|   expect(screen.getByText("메뉴를 불러오지 못했어요")).toBeInTheDocument();
+     50|   await userEvent.click(retry);
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
 

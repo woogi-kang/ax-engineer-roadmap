@@ -1,14 +1,14 @@
  RUN  v5.1.2 /home/me/my-cafe
 
- ❯ src/components/Cart.test.tsx (2 tests | 1 failed) 184ms
-   × 합계는 가격과 수량을 곱해 더해요 58ms
-   ✓ 빼기를 누르면 그 메뉴 번호를 알려 줘요 124ms
- ✓ src/App.test.tsx (5 tests) 426ms
+ ❯ src/components/Cart.test.tsx (2 tests | 1 failed) 139ms
+   × 합계는 가격과 수량을 곱해 더해요 43ms
+   ✓ 빼기를 누르면 그 메뉴 번호를 알려 줘요 93ms
+ ✓ src/App.test.tsx (5 tests) 392ms
 
  Test Files  1 failed | 1 passed (2)
       Tests  1 failed | 6 passed (7)
-   Start at  02:37:35
-   Duration  1.44s (environment 49%, tests 28%, setup 10%, transform 8%, import 5%)
+   Start at  03:18:56
+   Duration  1.39s (environment 48%, tests 24%, transform 12%, setup 9%, import 6%, worker 1%)
 
 stderr | src/App.test.tsx > 서버가 500이면 안내와 다시 시도가 나와요
 Error: 서버 응답 오류: 500

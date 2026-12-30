@@ -1,9 +1,9 @@
 Running 1 test using 1 worker
 
-  ✘  1 e2e/order.spec.ts:10:1 › 아메리카노 두 잔을 주문하면 주문 현황에 떠요 (6.2s)
+  ✘  1 e2e/order.spec.ts:9:1 › 아메리카노 두 잔을 주문하면 주문 현황에 떠요 (6.1s)
 
 
-  1) e2e/order.spec.ts:10:1 › 아메리카노 두 잔을 주문하면 주문 현황에 떠요 ────────────────────────────────────────────
+  1) e2e/order.spec.ts:9:1 › 아메리카노 두 잔을 주문하면 주문 현황에 떠요 ─────────────────────────────────────────────
 
     Error: expect(locator).toBeVisible() failed
 
@@ -17,14 +17,14 @@ Running 1 test using 1 worker
       - waiting for getByText('1번 주문을 받았어요')
 
 
-      20 |   await page.getByPlaceholder("주문하는 분 이름").fill("하늘");
-      21 |   await page.getByRole("button", { name: "주문하기" }).click();
-    > 22 |   await expect(page.getByText("1번 주문을 받았어요")).toBeVisible();
+      19 |   await page.getByPlaceholder("주문하는 분 이름").fill("하늘");
+      20 |   await page.getByRole("button", { name: "주문하기" }).click();
+    > 21 |   await expect(page.getByText("1번 주문을 받았어요")).toBeVisible();
          |                                               ^
-      23 |
-      24 |   await page.getByRole("link", { name: "주문 현황 보기" }).click();
-      25 |   await expect(page.getByText("하늘 님 · 아메리카노 2잔")).toBeVisible();
-        at /home/me/next-cafe/e2e/order.spec.ts:22:47
+      22 |
+      23 |   await page.getByRole("link", { name: "주문 현황 보기" }).click();
+      24 |   await expect(page.getByText("하늘 님 · 아메리카노 2잔")).toBeVisible();
+        at /home/me/next-cafe/e2e/order.spec.ts:21:47
 
     Error Context: test-results/order-아메리카노-두-잔을-주문하면-주문-현황에-떠요/error-context.md
 
@@ -37,6 +37,6 @@ Running 1 test using 1 worker
     ────────────────────────────────────────────────────────────────────────────────────────────────
 
   1 failed
-    e2e/order.spec.ts:10:1 › 아메리카노 두 잔을 주문하면 주문 현황에 떠요 ─────────────────────────────────────────────
+    e2e/order.spec.ts:9:1 › 아메리카노 두 잔을 주문하면 주문 현황에 떠요 ──────────────────────────────────────────────
 
 [exit 1]

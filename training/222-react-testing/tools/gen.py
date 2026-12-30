@@ -66,7 +66,7 @@ art = []
 for k, n in enumerate(NAMES):
     bad = k == 6
     y = 250 + k * 84
-    art.append(T(1010, y, "×" if bad else "✓", 44, lt(ERR if bad else OK), attrs=rise(1 + (1 if bad else 0)) + DELAY(k * 70 if not bad else 0), lh=1.3))
+    art.append(T(1010, y, "×" if bad else "✓", 44, lt(ERR if bad else OK), mono=True, attrs=rise(1 + (1 if bad else 0)) + DELAY(k * 70 if not bad else 0), lh=1.3))
     art.append(T(1072, y + 5, n, 32, lt(ERR) if bad else "#DDE2EC", attrs=rise(1 + (1 if bad else 0)) + DELAY(k * 70 if not bad else 0), lh=1.4))
 d.cover(["화면 단위", "테스트"], ["버튼을 눌러 보고 확인하는 일을", "코드가 대신 해요"], art,
         "오늘은 버튼을 눌러 보고 확인하는 일을 코드에게 맡겨요. 오른쪽은 오늘 쓸 테스트 일곱 개의 이름이에요. 마지막 하나가 실패했다고 알려 주는데, 이 고장은 화면을 열어 보는 것만으로는 아무도 몰랐던 거예요. 14강까지 만든 my-cafe를 그대로 써요. 서버를 켜지 않아도 테스트는 돌아가요. 파이썬 프로그래밍 19강의 pytest를 들었다면 같은 생각이고, 안 들었어도 처음부터 하나씩 적어요.")
@@ -108,7 +108,7 @@ for n in range(32):
     good = n < 8
     if n % 8 == 0:
         o.append(T(1080, yy + 26, DIMS[1][1][n // 8], 28, OR, attrs=fade(2)))
-    o.append(plate(x, yy, 64, 94, "#FFFFFF", OK if good else ERR, 10, fade(2) + (DELAY(n // 8 * 60)), cell("✓" if good else "×", 34, OK if good else ERR), 3))
+    o.append(plate(x, yy, 64, 94, "#FFFFFF", OK if good else ERR, 10, fade(2) + (DELAY(n // 8 * 60)), cell("✓" if good else "×", 34, OK if good else ERR, True), 3))
 o.append(T(1080, 730, "앞의 고장은 분류가 '전체'일 때만<br>지워 봤다면 안 보여요", 30, INK, 760, attrs=fade(3)))
 o.append(caption(890, "한 줄 고칠 때마다 32가지를 다시 눌러 보기는 어려워요. 그래서 눌러 보는 일을 코드로 적어 둬요.", 3))
 d.save("combos", o, "11강에서 만든 메뉴 찾기에는 조건이 네 가지 있어요. 검색어는 비웠을 때와 적었을 때 두 가지로 쳐요. 분류는 네 가지, 가격은 두 가지, 품절도 두 가지예요. 섞으면 32가지 화면이에요. 오른쪽은 32칸에서 조건 지우기를 눌러 본 결과예요. 분류가 전체인 첫 줄 여덟 칸은 멀쩡해 보여요. 여기만 눌러 본 사람은 방금 같은 고장을 몰라요. 눌러 보는 순서를 코드로 적어 두면 컴퓨터가 고칠 때마다 다시 눌러 줘요. 이것이 테스트예요.")
@@ -134,14 +134,14 @@ o = d.page("install", E2, "도구 다섯 개를 개발용으로 설치해요")
 rows = [("cmd", "cd ~/my-cafe"), ("cmd", "npm install -D vitest jsdom @testing-library/react @testing-library/user-event @testing-library/jest-dom")]
 ins = out_lines(HERE, "install")
 rows += [("out", next(l for l in ins if l.startswith("added"))), ("ok", next(l for l in ins if l.startswith("found")))]
-t = Term(96, 200, 1728, rows, 28, "터미널 · my-cafe", sid="install")
+t = Term(96, 200, 1728, rows, 26, "터미널 · my-cafe", sid="install")
 o.append(t.html())
 y = 200 + t.h + 44
 for k, (n_, v_, col) in enumerate((("vitest", "테스트를 돌려요", TEST), ("jsdom", "브라우저 창 대신 쓰는 가짜 화면이에요", FAKE), ("@testing-library/react", "컴포넌트를 그리고 화면에서 찾아요", OR),
                                    ("@testing-library/user-event", "사람처럼 누르고 글자를 적어요", OR), ("@testing-library/jest-dom", "\"화면에 있어요\" 같은 확인 말을 더해요", OK))):
     o.append(T(96, y + k * 72, n_, 32, col, mono=True, attrs=rise(1) + DELAY(k * 60)))
     o.append(T(760, y + k * 72 + 2, v_, 30, INK, weight=400, attrs=rise(1) + DELAY(k * 60)))
-o.append(why("-D로 넣으면 테스트 도구가 손님에게 보내는 앱에는 들어가지 않아요", 2))
+o.append(why("-D로 넣으면 package.json에서 앱이 쓰는 것과 만들 때만 쓰는 것이 나뉘어요", 2))
 d.save("install", o, "my-cafe 폴더에서 도구 다섯 개를 설치해요. 이름이 길어도 하는 일은 하나씩이에요. vitest가 테스트를 돌리고, jsdom이 가짜 화면이 되고, testing-library 세 개가 그리기, 누르기, 확인하기를 맡아요. -D는 개발할 때만 쓰는 도구라는 표시예요. added 뒤의 숫자는 그때그때 달라요. 여기 적은 다섯 개는 모두 널리 쓰는 것이고, 버전은 README에 적어 뒀어요.", part=("p2", "첫 테스트"))
 
 o = d.page("config", E2, "설정은 두 곳이에요: vite.config.ts와 setup.ts")
@@ -149,13 +149,13 @@ conf = src("project/vite.config.ts").split("\n")
 short = "\n".join([conf[0], "", "export default defineConfig({", "  // plugins와 server는 14강 그대로예요"] + conf[next(k for k, l in enumerate(conf) if "test: {" in l):])
 c1 = Code(96, 200, 1010, short, "vite.config.ts", "ts", 28, "my-cafe")
 o += [c1.html(), c1.box(1, 0, '"vitest/config"', TEST), c1.box(2, c1.find("test: {"), "test: {", TEST), c1.band(2, c1.find("test: {"), c1.find("test: {") + 3, TEST)]
-o.append(sides(1150, c1.ly(0) - 8, 674, [("불러오는 곳을 바꿔요", "vite가 아니라 vitest/config에서 가져와야 아래 test 칸을 알아봐요.", TEST, 1)]))
+o.append(sides(1150, c1.ly(0) - 8, 674, [("불러오는 곳을 바꿔요", "vite에서 가져오면 test 칸에 빨간 줄이 생기고 빌드가 멈춰요.", TEST, 1)]))
 o.append(sides(1150, c1.ly(c1.find("test: {")) - 26, 674, [("environment", "가짜 화면 jsdom을 켜요.", FAKE, 2), ("setupFiles", "테스트보다 먼저 읽을 파일이에요. 다음 쪽에서 써요.", OK, 2)], 22))
 c2_t = {"scripts": 1}
 c2 = Code(96, 200 + c1.h + 28, 1010, '"scripts": {\n  "dev": "vite",\n  "test": "vitest",', "package.json", "json", 28, "my-cafe", attrs=fade(3))
 o += [c2.html(), c2.band(3, 2, 2, TEST)]
 o.append(sides(1150, c2.ly(1) - 4, 674, [("npm test", "이제 이 두 낱말로 테스트가 돌아요.", TEST, 3)]))
-d.save("config", o, "설정 파일은 있던 것에 조금만 더해요. vite.config.ts에서 첫 줄의 vite를 vitest/config로 바꿔요. 이렇게 해야 test라는 칸을 적었을 때 타입스크립트가 빨간 줄을 긋지 않아요. test 칸에는 두 줄이에요. environment는 가짜 화면을 켜는 말이고, setupFiles는 테스트를 시작하기 전에 읽을 파일이에요. 플러그인과 proxy는 14강까지 쓰던 그대로예요. package.json의 scripts에는 test 한 줄을 더해요. dev 아래에 넣고, 나머지 줄은 지우지 않아요.")
+d.save("config", o, "설정 파일은 있던 것에 조금만 더해요. vite.config.ts에서 첫 줄의 vite를 vitest/config로 바꿔요. vite에서 그대로 가져오면 타입스크립트가 test라는 칸을 몰라서 빨간 줄을 긋고 npm run build도 멈춰요. test 칸에는 두 줄이에요. environment는 가짜 화면을 켜는 말이고, setupFiles는 테스트를 시작하기 전에 읽을 파일이에요. 플러그인과 proxy는 14강까지 쓰던 그대로예요. package.json의 scripts에는 test 한 줄을 더해요. dev 아래에 넣고, 나머지 줄은 지우지 않아요.")
 
 o = d.page("setup", E2, "setup.ts는 테스트가 끝날 때마다 자리를 치워요")
 c = Code(96, 210, 1040, src("project/src/setup.ts"), "setup.ts", "ts", 31, "my-cafe › src")
@@ -208,7 +208,7 @@ for k, (nm, need, h, fix, frag, col) in enumerate((("no_env", "document is not d
     o.append(T(670, y + t.h + 28, e(fix), 32, OK, mono=True, attrs=fade(1 + k)))
     o.append(T(1290, y + t.h + 29, "줄이 test 칸에 있는지 봐요", 30, INK, attrs=fade(1 + k), weight=400))
 o.append(caption(896, "vite.config.ts를 고쳤는데도 같으면 파일을 저장했는지, test 칸이 defineConfig 안에 있는지 봐요.", 2))
-d.save("conf_err", o, "처음에 가장 자주 만나는 두 메시지예요. document is not defined는 가짜 화면이 없어서 그릴 곳이 없다는 뜻이에요. environment 줄이 빠졌거나 오타가 난 거예요. Invalid Chai property는 toBeInTheDocument라는 말을 모르겠다는 뜻이에요. setup.ts를 안 읽었으니 setupFiles 줄을 봐요. Chai는 Vitest 안에서 확인을 맡는 부품 이름이에요. 설정을 한 줄씩 지우고 실제로 돌려서 옮긴 메시지예요.")
+d.save("conf_err", o, "처음에 가장 자주 만나는 두 메시지예요. document is not defined는 가짜 화면이 없어서 그릴 곳이 없다는 뜻이에요. environment 줄이 빠졌거나 오타가 난 거예요. 아래에 clear를 읽을 수 없다는 오류가 하나 더 나와도 원인은 같아요. Invalid Chai property는 toBeInTheDocument라는 말을 모르겠다는 뜻이에요. setup.ts를 안 읽었으니 setupFiles 줄을 봐요. Chai는 Vitest 안에서 확인을 맡는 부품 이름이에요. 설정을 한 줄씩 지우고 실제로 돌려서 옮긴 메시지예요.")
 
 # =====================================================================================================================
 E3 = "3. 손님처럼 찾고 누르기"
@@ -258,19 +258,19 @@ rows = [("dim", "담기 버튼을 bg-green-700에서 bg-amber-700으로 바꾼 �
 t = Term(96, 200 + c1.h + 40, 1728, rows, 30, "터미널 · my-cafe", attrs=fade(2), sid="classname")
 o += [t.html(), t.tag(2, t.find("× 클래스로"), "버튼은 멀쩡한데 실패했어요", ERR), t.tag(2, t.find("✓ 역할과"), "색이 바뀌어도 담기는 담기예요", GR)]
 o.append(caption(880, "손님에게 달라진 것이 없는데 실패하는 테스트가 쌓이면, 진짜 실패도 안 보게 돼요.", 3))
-d.save("classname", o, "같은 버튼을 두 가지로 찾아 놓고 색만 바꿔 봤어요. 왼쪽처럼 클래스로 찾은 테스트는 실패해요. 담기는 그대로 되는데도요. 오른쪽처럼 역할과 글자로 찾으면 통과해요. 이유 없이 실패하는 테스트가 많아지면 사람들은 빨간 줄을 그냥 넘기게 돼요. 그래서 테스트는 손님에게 달라진 것이 있을 때만 실패하는 편이 좋아요. 비교하려고 잠깐 만든 파일이라 실습 파일에는 없어요." + RUNN)
+d.save("classname", o, "같은 버튼을 두 가지로 찾아 놓고 색만 바꿔 봤어요. 왼쪽의 container는 render가 돌려주는, 그린 화면을 담은 상자예요. 거기서 클래스로 찾은 테스트는 실패해요. 담기는 그대로 되는데도요. 오른쪽처럼 역할과 글자로 찾으면 통과해요. 이유 없이 실패하는 테스트가 많아지면 사람들은 빨간 줄을 그냥 넘기게 돼요. 그래서 테스트는 손님에게 달라진 것이 있을 때만 실패하는 편이 좋아요. 비교하려고 잠깐 만든 파일이라 실습 파일에는 없어요." + RUNN)
 
 # =====================================================================================================================
 E4 = "4. 서버 없이 App 전체 보기"
 o = d.page("noserver", E4, "App을 그리면 메뉴 대신 오류 안내가 나와요")
 c = Code(96, 200, 1060, "\n".join(demo.S["no_server"][0][demo.TA].strip("\n").split("\n")[4:]), "App.test.tsx", "tsx", 24, "my-cafe › src")
-t = Term(96, 200 + c.h + 26, 1060, P("no_server", ("err", "× 메뉴가"), ("dim", "…"), ("err", "Failed to parse URL"), ("dim", "…"), ("err", "Unable to find role")), 26, "터미널 · my-cafe", attrs=fade(1), sid="noserver")
+t = Term(96, 200 + c.h + 26, 1060, P("no_server", ("err", "× 메뉴가"), ("dim", "…"), ("err", "Failed to parse URL"), ("dim", "…"), ("err", "Unable to find role")), 22.5, "터미널 · my-cafe", attrs=fade(1), sid="noserver")
 s_, h_ = shot(HERE, "error", 1230, 200, 594, (110, 930, 1010, 1360), rise(2))
 o += [c.html(), t.html(), t.box(1, t.find("parse URL"), "/api/menus.json", ERR), s_]
 o.append(T(1230, 200 + h_ + 24, "가짜 화면에도 이 안내가 떴어요", 28, ERR, 594, attrs=fade(2)))
-o.append(sides(1230, 200 + h_ + 100, 594, [("테스트에는 서버가 없어요", "Vite도, proxy도, 파이썬 서버도 켜지 않았어요. 물어볼 곳이 없어서 14강의 catch로 갔어요.", ERR, 2)]))
-o.append(caption(890, "서버를 켜면 풀리지만, 그러면 서버가 꺼진 날 화면 테스트까지 실패해요.", 3))
-d.save("noserver", o, "이제 App 전체를 그려 봐요. App 안의 MenuList는 켜지자마자 fetch로 메뉴를 물어봐요. 그런데 테스트에는 서버가 없어요. 개발할 때는 Vite의 proxy가 대신 다녀왔는데, 지금은 Vite 서버도 안 켰어요. 그래서 주소를 읽을 수 없다는 오류가 나고, 14강에서 만든 메뉴를 불러오지 못했어요 안내가 가짜 화면에 떴어요. 오른쪽은 같은 화면을 브라우저에서 찍은 거예요. 서버를 켜고 테스트하는 방법은 Next.js 21강에서 해요. 오늘은 서버의 답까지 우리가 적어요." + RUNN, part=("p4", "서버 없이 App 전체 보기"))
+o.append(sides(1230, 200 + h_ + 100, 594, [("테스트에는 주소가 없어요", "브라우저는 /api 앞에 localhost:5173을 붙여 줘요. 테스트는 붙일 주소를 몰라서 14강의 catch로 갔어요.", ERR, 2)]))
+o.append(caption(890, "서버를 켜도 똑같이 실패해요. 그래서 fetch를 가짜로 바꾸고 답을 직접 적어요.", 3))
+d.save("noserver", o, "이제 App 전체를 그려 봐요. App 안의 MenuList는 켜지자마자 fetch로 메뉴를 물어봐요. 적은 주소는 슬래시 api로 시작해요. 브라우저에서는 지금 열린 주소를 앞에 붙여 주는데, 테스트에는 열린 주소가 없어요. 그래서 주소를 읽을 수 없다는 오류가 나고, 14강에서 만든 메뉴를 불러오지 못했어요 안내가 가짜 화면에 떴어요. 오른쪽은 같은 화면을 브라우저에서 찍은 거예요. 서버를 켜고 테스트하는 방법은 Next.js 21강에서 해요. 오늘은 서버의 답까지 우리가 적어요." + RUNN, part=("p4", "서버 없이 App 전체 보기"))
 
 o = d.page("fake", E4, "fetch를 가짜로 바꾸고, 답도 직접 적어요")
 top = src(AT)
@@ -284,7 +284,7 @@ for k, (nm, col) in enumerate((("App", OR), ("fetch(…)", OR), ("ask", PUR), ("
     if k:
         o.append(arrow(x - 90, y + 42, x - 12, y + 42, SUB, 5, 5, 18))
 o.append(T(96, y + 106, "beforeEach는 테스트마다 먼저 실행돼요. 앞 테스트가 바꾼 답이 남지 않아요.", 28, INK, attrs=fade(5)))
-d.save("fake", o, "App은 fetch라는 이름만 불러요. 그래서 그 이름에 우리 함수를 끼우면 서버 없이도 답이 와요. 먼저 서버가 줄 메뉴를 세 개만 적어요. 라떼는 일부러 품절로 뒀어요. ask는 기록하는 가짜 함수예요. mockImplementation에는 불렸을 때 할 일을 적어요. Response.json은 진짜 서버의 답과 같은 모양을 만들어 줘서 res.ok와 res.json이 그대로 돼요. vi.stubGlobal이 전체에서 쓰는 fetch를 ask로 바꿔요. beforeEach로 감싸면 테스트마다 새로 끼워요. 끝나면 setup.ts의 unstubAllGlobals가 되돌려요.")
+d.save("fake", o, "App은 fetch라는 이름만 불러요. 그래서 그 이름에 우리 함수를 끼우면 서버 없이도 답이 와요. 먼저 서버가 줄 메뉴를 세 개만 적어요. 라떼는 일부러 품절로 뒀어요. ask는 기록하는 가짜 함수예요. mockImplementation에는 불렸을 때 할 일을 적어요. Response.json은 진짜 서버의 답과 같은 모양을 만들어 줘서 res.ok와 res.json이 그대로 돼요. vi.stubGlobal이 전체에서 쓰는 fetch를 ask로 바꿔요. mockReset은 앞 테스트에서 적어 둔 답과 기록을 비우는 말이에요. beforeEach로 감싸면 테스트마다 새로 끼워요. 끝나면 setup.ts의 unstubAllGlobals가 되돌려요.")
 
 o = d.page("wait", E4, "메뉴는 조금 뒤에 뜨니까 findBy로 기다려요")
 X = lambda v: 160 + v * 1600  # noqa: E731
@@ -296,9 +296,9 @@ for v, h, b_, col in ((0.0, "render", "첫 화면", TEST), (0.42, "가짜 답 �
 o.append(plate(X(0) + 20, 372, X(0.6) - X(0) - 40, 60, "#FFF3D6", None, 8, "", cell("메뉴를 불러오는 중이에요…", 26, OR)))
 o.append(plate(X(0.6) + 4, 372, X(1) - X(0.6), 60, "#DDF1E3", None, 8, "", cell("아메리카노 · 라떼 · 녹차", 26, OK)))
 o.append(T(X(0) + 4, 470, "↑ getBy는 여기서 바로 봐요", 30, ERR, attrs=fade(1)))
-o.append(T(X(0.6) - 60, 470, "↑ findBy는 여기까지 기다려요", 30, OK, attrs=fade(2)))
+o.append(T(X(0.6) - 10, 470, "↑ findBy는 여기까지 기다려요", 30, OK, attrs=fade(2)))
 rows = [("cmd2", 'const tea = screen.getByRole("heading", { name: "녹차" });')] + P("getby_now", ("err", "× 메뉴가"), ("err", "Unable to find an accessible"))
-t = Term(96, 540, 1728, rows, 28, "바로 찾으면", attrs=fade(1), sid="wait")
+t = Term(96, 540, 1728, rows, 26, "바로 찾으면", attrs=fade(1), sid="wait")
 c = Code(96, 540 + t.h + 26, 1728, 'const tea = await screen.findByRole("heading", { name: "녹차" });', "App.test.tsx", "tsx", 28, attrs=fade(2))
 o += [t.html(), c.html(), c.box(2, 0, "await screen.findByRole", GR)]
 d.save("wait", o, "가짜 답도 바로 오지는 않아요. 앱은 먼저 불러오는 중 화면을 그리고, 답이 오면 메뉴를 다시 그려요. 14강에서 본 순서 그대로예요. render 바로 다음 줄에서 getBy로 찾으면 아직 불러오는 중이라 녹차가 없어요. 그래서 실패해요. findBy는 나타날 때까지 조금씩 다시 찾아보고, 나타나면 바로 다음 줄로 가요. 처음 한 번만 findBy로 기다리면 그다음부터는 getBy를 써도 돼요. 시간 막대의 길이는 순서를 보이려고 그린 거라 실제 시간과는 달라요." + RUNN)
@@ -326,18 +326,18 @@ o.append(caption(936, "녹차가 남았는지만 보면, 아무것도 안 걸러
 d.save("search", o, "걸러 주는 기능은 두 가지를 확인해요. 남아야 할 것이 남았는지, 없어져야 할 것이 없어졌는지예요. 녹만 치고 녹차가 있는지만 보면 검색이 고장 나서 전부 나와도 통과해요. 그래서 아메리카노가 없는지도 봐요. 없어야 하는 것은 queryBy로 찾고 not을 붙여요. 아래는 품절 테스트예요. 메뉴는 셋인데 담기 버튼은 둘이어야 해요. toHaveLength는 배열의 길이를 봐요. 가짜 메뉴에 품절을 하나 넣어 둔 덕분에 확인할 수 있어요.")
 
 o = d.page("retry", E4, "서버가 500인 날도 만들어 볼 수 있어요")
-c = Code(96, 200, 1180, block(AT, 'test("서버가'), "App.test.tsx", "tsx", 26, "my-cafe › src")
-o += [c.html(), c.band(1, 1, 3, ERR), c.band(2, 5, 6, OR), c.band(3, 7, 8, GR)]
-o.append(sides(1320, c.ly(0), 504, [("첫 답만 500", "Once가 붙으면 한 번만 이렇게 답해요.", ERR, 1), ("다시 시도 누르기", "14강에서 만든 버튼이에요.", OR, 2), ("이번에는 메뉴", "두 번째부터는 원래 답이에요.", GR, 3)], 24))
-y = 200 + c.h + 40
+c = Code(96, 196, 1180, block(AT, 'test("서버가'), "App.test.tsx", "tsx", 25, "my-cafe › src")
+o += [c.html(), c.band(1, 1, 3, ERR), c.band(2, 5, 7, OR), c.band(3, 8, 9, GR)]
+o.append(sides(1320, c.ly(0), 504, [("첫 답만 500", "Once가 붙으면 한 번만 이렇게 답해요.", ERR, 1), ("안내와 다시 시도", "글을 확인하고 버튼을 눌러요.", OR, 2), ("이번에는 메뉴", "두 번째부터는 원래 답이에요.", GR, 3)], 24))
+y = 196 + c.h + 34
 SEQ = [("1번째 fetch", "500", ERR, 1), ("화면", "불러오지 못했어요", ERR, 1), ("다시 시도", "누르기", OR, 2), ("2번째 fetch", "메뉴 3개", GR, 3), ("화면", "녹차", GR, 3)]
 for k, (a_, b_, col, od) in enumerate(SEQ):
     x = 96 + k * 354
     o.append(plate(x, y, 312, 140, "#FFFFFF", col, 16, rise(od), cell(a_, 25, SUB) + cell(b_, 32, col), 4))
     if k:
         o.append(arrow(x - 36, y + 70, x - 8, y + 70, SUB, od, 5, 16))
-o.append(caption(890, "진짜 서버로는 원할 때 500을 내기 어려워요. 가짜 답이 가장 쓸모 있는 자리예요.", 3))
-d.save("retry", o, "14강에서는 서버를 껐다 켜며 다시 시도 버튼을 확인했어요. 가짜 답을 쓰면 껐다 켤 필요가 없어요. mockResolvedValueOnce는 다음 한 번만 이렇게 답하라는 뜻이에요. 첫 번째 fetch는 500을 받고, 화면에 다시 시도 버튼이 떠요. 그 버튼을 누르면 두 번째 fetch가 가고, 이번에는 beforeEach에 적어 둔 원래 답이 와서 녹차가 보여요. 14강의 res.ok 확인을 지우면 이 테스트가 실패해요. 이때 터미널에 빨간 글로 서버 응답 오류 500이 같이 나오는데, 앱의 console.error가 찍은 거라 테스트가 통과했으면 괜찮아요.")
+o.append(caption(y + 164, "진짜 서버로는 원할 때 500을 내기 어려워요. 가짜 답이 가장 쓸모 있는 자리예요.", 3))
+d.save("retry", o, "14강에서는 서버를 껐다 켜며 다시 시도 버튼을 확인했어요. 가짜 답을 쓰면 껐다 켤 필요가 없어요. mockResolvedValueOnce는 다음 한 번만 이렇게 답하라는 뜻이에요. 첫 번째 fetch는 500을 받고, 화면에 안내와 다시 시도 버튼이 떠요. 버튼만 보면 안내 글이 빠져도 모르니 글도 확인해요. 그 버튼을 누르면 두 번째 fetch가 가고, 이번에는 beforeEach에 적어 둔 원래 답이 와서 녹차가 보여요. 14강의 res.ok 확인을 지우면 이 테스트가 실패해요. 이때 터미널에 빨간 글로 서버 응답 오류 500이 같이 나오는데, 앱의 console.error가 찍은 거라 테스트가 통과했으면 괜찮아요.")
 
 o = d.page("caught", E4, "맨 처음 고장은 이 테스트가 잡아요")
 c = Code(96, 200, 1180, block(AT, 'test("조건'), "App.test.tsx", "tsx", 26, "my-cafe › src")
@@ -346,7 +346,7 @@ o.append(sides(1320, c.ly(2) - 2, 504, [("차를 고르면 1개", "먼저 걸러
 rows = [("dim", "reset()에서 setCategory(\"전체\"); 줄을 지운 뒤"), ("cmd", "npx vitest run")] + P("m_reset", ("ok", "Cart.test.tsx"), ("err", "App.test.tsx"), ("err", "× 조건"), "", ("err", "Tests"))
 t = Term(96, 200 + c.h + 34, 1728, rows, 28, "터미널 · my-cafe", attrs=fade(3), sid="caught")
 o += [t.html(), t.box(3, t.find("× 조건"), "조건 지우기를 누르면 처음 목록으로 돌아가요", ERR), t.tag(3, t.find("× 조건"), f"{PG('broke')}쪽의 그 고장이에요", ERR)]
-d.save("caught", o, "처음에 아무도 몰랐던 고장으로 돌아왔어요. 차를 골라 1개가 된 것을 먼저 확인하고, 조건 지우기를 눌러 3개로 돌아오는지 봐요. 중간에 1개를 확인하지 않으면 차 버튼이 아예 안 눌려도 통과해 버려요. setCategory 줄을 지우고 전체를 돌리면 이 테스트만 빨간색이에요. 나머지 여섯 개는 통과라서 어디를 볼지도 바로 알아요. 줄을 되돌리면 다시 일곱 개 모두 초록색이에요." + RUNN)
+d.save("caught", o, "처음에 아무도 몰랐던 고장으로 돌아왔어요. 차를 골라 1개가 된 것을 먼저 확인하고, 조건 지우기를 눌러 3개로 돌아오는지 봐요. 중간에 1개를 확인하지 않으면 차 버튼이 아예 안 눌려도 통과해 버려요. 이 테스트는 분류만 봐요. 검색어와 품절은 실습에서 같은 모양으로 더해요. setCategory 줄을 지우고 전체를 돌리면 이 테스트만 빨간색이에요. 나머지 여섯 개는 통과라서 어디를 볼지도 바로 알아요. 줄을 되돌리면 다시 일곱 개 모두 초록색이에요." + RUNN)
 
 o = d.page("clean", E4, "치우지 않으면 앞 테스트의 장바구니가 남아요")
 c = Code(96, 200, 800, "// setup.ts에서 이 줄을 빼면\nlocalStorage.clear();", "setup.ts", "ts", 28)
@@ -358,24 +358,24 @@ o.append(sides(960, 212, 864, [("12강의 저장이 테스트끼리도 이어져
 yy = 200 + c.h + 26 + t.h + 30
 t2 = Term(96, yy, 1728, P("no_cleanup", ("err", "Found multiple elements")), 26, "cleanup();을 빼면", attrs=fade(2), sid="clean")
 o += [t2.html()]
-d.save("clean", o, "setup.ts에 적은 줄이 왜 필요한지 지워 보면 알아요. localStorage.clear를 지우고 두 손님이 한 잔씩 담는 테스트를 돌렸어요. 첫 손님은 1잔이라 통과해요. 둘째 손님은 자기가 한 잔만 담았는데 2잔이에요. 앞 테스트가 저장한 장바구니를 읽은 거예요. cleanup을 지우면 앞에서 그린 화면이 남아서 녹차가 두 개 있다는 오류가 나요. 테스트 하나만 돌리면 통과하는데 전부 돌리면 실패할 때는 대개 이런 흔적 때문이에요. 두 손님 테스트는 보여 주려고 잠깐 만든 거예요." + RUNN)
+d.save("clean", o, "setup.ts에 적은 줄이 왜 필요한지 지워 보면 알아요. localStorage.clear를 지우고 두 손님이 한 잔씩 담는 테스트를 돌렸어요. 첫 손님은 1잔이라 통과해요. 둘째 손님은 자기가 한 잔만 담았는데 2잔이에요. 앞 테스트가 저장한 장바구니를 읽은 거예요. cleanup을 지우면 앞에서 그린 화면이 남아서 녹차가 여러 개 있다는 오류가 나요. 테스트 하나만 돌리면 통과하는데 전부 돌리면 실패할 때는 대개 이런 흔적 때문이에요. 두 손님 테스트는 보여 주려고 잠깐 만든 거예요." + RUNN)
 
 # =====================================================================================================================
 E5 = "5. 통과했는데 틀린 경우"
 o = d.page("noawait", E5, "await를 빠뜨리면 없는 메뉴를 찾아도 통과해요")
 for k, (nm, code, spec, col, od) in enumerate((("no_await", 'const bread = screen.findByRole("heading", { name: "붕어빵" });\nexpect(bread).toBeTruthy();', [("ok", "✓ src"), ("ok", "Tests")], ERR, 1),
                                                ("yes_await", 'const bread = await screen.findByRole("heading", { name: "붕어빵" });\nexpect(bread).toBeTruthy();', [("err", "× 없는"), ("err", "Unable to find role")], GR, 3))):
-    y = 200 + k * 354
+    y = 196 + k * 366
     c = Code(96, y, 1728, code, "await가 없어요" if k == 0 else "await를 붙였어요", "tsx", 26, attrs=fade(od) if k else "")
-    t = Term(96, y + c.h + 12, 1728, P(nm, *spec), 25, "터미널 · my-cafe", attrs=fade(od), sid="noawait")
+    t = Term(96, y + c.h + 4, 1728, P(nm, *spec), 25, "터미널 · my-cafe", attrs=fade(od), sid="noawait")
     o += [c.html(), t.html()]
     if k == 0:
         o += [c.box(2, 1, "bread", ERR), t.tag(2, 1, "붕어빵은 메뉴에 없는데 통과했어요", ERR)]
     else:
         o += [c.box(3, 0, "await", GR)]
-o.append(caption(908, "findBy가 돌려준 것은 Promise예요. 비어 있지 않으니 toBeTruthy를 통과해요.", 2))
+o.append(caption(916, "findBy가 돌려준 것은 Promise예요. 비어 있지 않으니 toBeTruthy를 통과해요.", 2))
 o.append(why("새 테스트는 일부러 한 번 실패시켜 보면, 이런 가짜 통과를 바로 찾아요", 3))
-d.save("noawait", o, "통과했다고 다 맞는 것은 아니에요. 메뉴에 없는 붕어빵을 찾았는데 초록색이에요. await가 없어서 메뉴가 아니라 Promise를 확인했기 때문이에요. 자바스크립트 12강에서 본 아직 안 끝난 약속이에요. 약속은 비어 있는 값이 아니니 toBeTruthy가 참이에요. await를 붙이면 1초를 기다린 뒤 못 찾았다고 실패해요. 이런 실수는 눈으로 찾기 어려워요. 그래서 테스트를 새로 쓰면 앱을 일부러 고장 내서 빨간색이 되는지 한 번 봐요." + RUNN, part=("p5", "통과했는데 틀린 경우"))
+d.save("noawait", o, "통과했다고 다 맞는 것은 아니에요. 메뉴에 없는 붕어빵을 찾았는데 초록색이에요. await가 없어서 메뉴가 아니라 Promise를 확인했기 때문이에요. 자바스크립트 12강에서 본 아직 안 끝난 약속이에요. 약속은 비어 있는 값이 아니니 toBeTruthy가 참이에요. await를 붙이면 1초를 기다린 뒤 못 찾았다고 실패해요. 뒤에 오래 걸리는 테스트가 있으면 Unhandled Rejection이라는 글로 늦게 나타나기도 해요. 이런 실수는 눈으로 찾기 어려워요. 그래서 테스트를 새로 쓰면 앱을 일부러 고장 내서 빨간색이 되는지 한 번 봐요." + RUNN, part=("p5", "통과했는데 틀린 경우"))
 
 o = d.page("url", E5, "주소를 틀리게 적어도 일곱 개가 모두 통과해요")
 c = Code(96, 200, 1060, 'const res = await fetch("/api/menu.json", {', "MenuList.tsx", "tsx", 28, "s가 빠졌어요")
@@ -425,7 +425,7 @@ d.save("faults", o, "우리 테스트가 얼마나 쓸모 있는지 직접 재 �
 
 o = d.page("what", E6, "틀리면 손님이 손해 보는 것부터 적어요")
 L6 = [("먼저 적어요", OK, [("계산", "합계, 개수, 할인"), ("조건", "품절, 찾기, 지우기"), ("실패했을 때", "500, 빈 목록, 다시 시도"), ("고친 적 있는 고장", "다시 안 생기게 하나 남겨요")]),
-      ("안 적어도 돼요", GRAY, [("색과 여백", "눈으로 봐요"), ("늘 같은 글", "주소, 영업 시간 같은 것"), ("남이 만든 도구", "React와 Tailwind는 거기서 확인해요"), ("속에 숨은 state 값", "화면에 나온 결과만 봐요")])]
+      ("안 적어도 돼요", GRAY, [("색과 여백", "눈으로 봐요"), ("늘 같은 글", "가게 주소, 영업 시간"), ("남이 만든 도구", "React와 Tailwind는 거기서 확인해요"), ("속에 숨은 state 값", "화면에 나온 결과만 봐요")])]
 for k, (h, col, items) in enumerate(L6):
     x = 96 + k * 894
     o.append(T(x, 206, h, 40, col, attrs=fade(1 + k)))
@@ -465,7 +465,7 @@ d.recap([
     ("손님처럼 누르고 적을 때", "userEvent", 'await userEvent.type(칸, "녹")', OR),
     ("서버 답을 정할 때", "vi.stubGlobal", 'vi.stubGlobal("fetch", ask)', PUR),
     ("부모에게 알린 것을 볼 때", "vi.fn", "expect(onRemove).toHaveBeenCalledWith(3)", PUR),
-], "Next.js로 가요. 오늘 놓친 두 고장은 Next.js 21강에서 진짜 브라우저를 열어 잡아요.", "오늘 배운 것을 언제 쓰는지 모았어요. 찾을 때는 getByRole부터 떠올리고, 없어야 하면 queryBy, 늦게 뜨면 findBy로 바꿔요. 서버가 필요하면 fetch를 가짜로 바꾸고, 부모에게 알려 주는 일은 vi.fn으로 기록해요. 다음 과목은 Next.js예요. 오늘 못 잡은 주소와 CSS 고장은 Next.js 21강에서 Playwright로 잡아요.")
+], "Next.js로 가요. 오늘 놓친 것 같은 고장은 Next.js 21강에서 진짜 브라우저를 열어 잡아요.", "오늘 배운 것을 언제 쓰는지 모았어요. 찾을 때는 getByRole부터 떠올리고, 없어야 하면 queryBy, 늦게 뜨면 findBy로 바꿔요. 서버가 필요하면 fetch를 가짜로 바꾸고, 부모에게 알려 주는 일은 vi.fn으로 기록해요. 다음 과목은 Next.js예요. 오늘 못 잡은 주소와 CSS 같은 고장은 Next.js 21강에서 Playwright로 잡아요.")
 
 d.cheatsheet("화면 단위 테스트 한 장 요약", ("명령과 파일", TEST, [
     ("npm test", "켜 두고 저장할 때마다 돌려요. 끄기는 q"), ("npx vitest run", "전부 한 번 돌리고 끝나요"), ("npx vitest run 파일", "그 파일만 돌려요"), ("Cart.test.tsx", "테스트할 파일 옆에 둬요"),

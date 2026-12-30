@@ -80,7 +80,7 @@ CELLS = [
     {**head("strict", "strict", "버튼이 셋일 때 돌리기"), "steps": [step("strict", ALL, "메뉴를 찾지 않고 바로 +를 누르게 쓴 테스트예요. 버튼의 클래스 이름도 그대로 나와요." + CUT, ["✘", "strict mode violation", "1) <button", "2) <button", "3) <button", "1 failed"])]},
     {**head("wait", "visible", "기다렸다가 확인하기"), "chain": "wait", "kind": "js", "code": WAIT, "expect": ["통과"],
      "diff": "주문은 잘 되는데 실패라고 나와요. 밑에서 둘째 줄을 `await toBeVisible(...)`로 바꿔서 통과하게 해요."},
-    {**head("second", "second", "같은 테스트를 두 번 돌리기"), "steps": [step("no_reset1", TWO, "첫 번째예요. 주문 파일이 비어 있었어요.", ["Running", "✓", "1 passed"]),
+    {**head("second", "second", "같은 테스트를 두 번 돌리기"), "steps": [step("no_reset1", TWO, "첫 번째예요. 주문 파일이 비어 있었어요. 걸린 시간에는 빌드도 들어 있어요.", ["Running", "✓", "1 passed"]),
                                                                 step("no_reset2", TWO, "두 번째예요. 앞에서 넣은 주문이 남아 있어요." + CUT, ["Running", "✘", "Error:", "Locator:", "1 failed"])]},
     {**head("all", "server", "테스트 네 개를 모두 돌리기"), "steps": [step("full", ALL, "주문 파일을 나누고 두 개를 더한 뒤예요.")]},
     {**head("caught", "caught", "주문이 안 되는 고장 잡기"), "steps": [step("bug_items", ALL, 'OrderForm.tsx의 name="items"를 name="cart"로 바꾼 뒤예요.' + CUT, ["Running", "✓", "✘", "✓", "✓", "Locator:", "> 26", "1 failed", "3 passed"])]},

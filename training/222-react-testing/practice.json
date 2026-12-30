@@ -23,12 +23,12 @@
      "out": [
       " RUN  v5.1.2 /home/me/my-cafe",
       "",
-      " ✓ src/components/Cart.test.tsx (1 test) 32ms",
+      " ✓ src/components/Cart.test.tsx (1 test) 35ms",
       "",
       " Test Files  1 passed (1)",
       "      Tests  1 passed (1)",
-      "   Start at  02:37:25",
-      "   Duration  1.06s (environment 81%, setup 9%, transform 6%, tests 3%, import 1%)"
+      "   Start at  03:18:47",
+      "   Duration  756ms (environment 73%, setup 13%, transform 7%, tests 6%, import 1%, worker 1%)"
      ],
      "cwd": "~/my-cafe",
      "note": "걸린 시간은 컴퓨터마다 달라요."
@@ -44,7 +44,7 @@
     {
      "cmd": "npx vitest run src/components/Cart.test.tsx",
      "out": [
-      "   × 합계는 가격과 수량을 곱해 더해요 41ms",
+      "   × 합계는 가격과 수량을 곱해 더해요 59ms",
       "      Tests  1 failed (1)",
       "TestingLibraryElementError: Unable to find an element with the text: 합계 14500원. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.",
       "        10000"
@@ -89,9 +89,9 @@
     {
      "cmd": "npx vitest run",
      "out": [
-      " ✓ src/components/Cart.test.tsx (2 tests) 178ms",
-      " ❯ src/App.test.tsx (5 tests | 1 failed) 399ms",
-      "   × 조건 지우기를 누르면 처음 목록으로 돌아가요 73ms",
+      " ✓ src/components/Cart.test.tsx (2 tests) 159ms",
+      " ❯ src/App.test.tsx (5 tests | 1 failed) 382ms",
+      "   × 조건 지우기를 누르면 처음 목록으로 돌아가요 66ms",
       "      Tests  1 failed | 6 passed (7)"
      ],
      "cwd": "~/my-cafe",
@@ -130,7 +130,7 @@
     {
      "cmd": "npx vitest run",
      "out": [
-      "   × 같은 메뉴를 두 번 담으면 한 줄에 두 잔이에요 153ms",
+      "   × 같은 메뉴를 두 번 담으면 한 줄에 두 잔이에요 164ms",
       "Expected: \"/api/menus.json\"",
       "Received: \"/api/menu.json\""
      ],

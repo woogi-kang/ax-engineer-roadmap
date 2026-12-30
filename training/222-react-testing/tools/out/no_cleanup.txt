@@ -1,16 +1,16 @@
  RUN  v5.1.2 /home/me/my-cafe
 
- ❯ src/App.test.tsx (5 tests | 3 failed) 3296ms
-   ✓ 같은 메뉴를 두 번 담으면 한 줄에 두 잔이에요 160ms
-   ✓ 품절 메뉴에는 담기 버튼이 없어요 14ms
-   × 이름으로 찾으면 맞는 메뉴만 남아요 1017ms
-   × 서버가 500이면 안내와 다시 시도가 나와요 1088ms
-   × 조건 지우기를 누르면 처음 목록으로 돌아가요 1015ms
+ ❯ src/App.test.tsx (5 tests | 3 failed) 3264ms
+   ✓ 같은 메뉴를 두 번 담으면 한 줄에 두 잔이에요 134ms
+   ✓ 품절 메뉴에는 담기 버튼이 없어요 21ms
+   × 이름으로 찾으면 맞는 메뉴만 남아요 1019ms
+   × 서버가 500이면 안내와 다시 시도가 나와요 1071ms
+   × 조건 지우기를 누르면 처음 목록으로 돌아가요 1014ms
 
  Test Files  1 failed (1)
       Tests  3 failed | 2 passed (5)
-   Start at  02:37:31
-   Duration  4.06s (tests 84%, environment 10%, transform 3%, setup 2%, import 1%)
+   Start at  03:18:53
+   Duration  4.05s (tests 84%, environment 10%, transform 3%, setup 2%, import 1%)
 
 stderr | src/App.test.tsx > 서버가 500이면 안내와 다시 시도가 나와요
 Error: 서버 응답 오류: 500
@@ -858,13 +858,13 @@ Ignored nodes: comments, script, style
           ...
  ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
  ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
- ❯ src/App.test.tsx:50:28
-     48|   const retry = await screen.findByRole("button", { name: "다시 시도" });
-     49|   await userEvent.click(retry);
-     50|   const tea = await screen.findByRole("heading", { name: "녹차" });
+ ❯ src/App.test.tsx:51:28
+     49|   expect(screen.getByText("메뉴를 불러오지 못했어요")).toBeInTheDocument();
+     50|   await userEvent.click(retry);
+     51|   const tea = await screen.findByRole("heading", { name: "녹차" });
        |                            ^
-     51|   expect(tea).toBeInTheDocument();
-     52| });
+     52|   expect(tea).toBeInTheDocument();
+     53| });
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
 
@@ -1293,13 +1293,13 @@ Ignored nodes: comments, script, style
           ...
  ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
  ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
- ❯ src/App.test.tsx:56:16
-     54| test("조건 지우기를 누르면 처음 목록으로 돌아가요", async () => {
-     55|   render(<App />);
-     56|   await screen.findByRole("heading", { name: "녹차" });
+ ❯ src/App.test.tsx:57:16
+     55| test("조건 지우기를 누르면 처음 목록으로 돌아가요", async () => {
+     56|   render(<App />);
+     57|   await screen.findByRole("heading", { name: "녹차" });
        |                ^
-     57|   await userEvent.click(screen.getByRole("button", { name: "차" }));
-     58|   expect(screen.getByText("1개")).toBeInTheDocument();
+     58|   await userEvent.click(screen.getByRole("button", { name: "차" }));
+     59|   expect(screen.getByText("1개")).toBeInTheDocument();
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
 [exit 1]

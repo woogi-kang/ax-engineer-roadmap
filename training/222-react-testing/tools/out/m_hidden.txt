@@ -1,14 +1,16 @@
  RUN  v5.1.2 /home/me/my-cafe
 
- ✓ src/components/Cart.test.tsx (2 tests) 180ms
- ✓ src/App.test.tsx (5 tests) 309ms
+ ✓ src/components/Cart.test.tsx (2 tests) 189ms
+ ✓ src/App.test.tsx (5 tests) 450ms
 
  Test Files  2 passed (2)
       Tests  7 passed (7)
-   Start at  02:37:37
-   Duration  1.50s (environment 57%, tests 22%, setup 9%, transform 6%, import 4%)
+   Start at  03:18:58
+   Duration  1.35s (environment 50%, tests 30%, setup 9%, transform 7%, import 4%)
 
 stderr | src/App.test.tsx > 서버가 500이면 안내와 다시 시도가 나와요
 Error: 서버 응답 오류: 500
     at loadMenus (/home/me/my-cafe/src/components/MenuList.tsx:47:17)
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processTimers (node:internal/timers:615:9)
 [exit 0]

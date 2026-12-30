@@ -1,12 +1,12 @@
  RUN  v5.1.2 /home/me/my-cafe
 
- ❯ src/App.test.tsx (1 test | 1 failed) 1039ms
-   × 메뉴가 나와요 1038ms
+ ❯ src/App.test.tsx (1 test | 1 failed) 1038ms
+   × 메뉴가 나와요 1036ms
 
  Test Files  1 failed (1)
       Tests  1 failed (1)
-   Start at  02:37:29
-   Duration  1.86s (tests 60%, environment 27%, transform 7%, setup 5%, import 1%)
+   Start at  03:18:50
+   Duration  1.90s (tests 59%, environment 27%, transform 8%, setup 6%, import 1%)
 
 stderr | src/App.test.tsx > 메뉴가 나와요
 [TypeError: Failed to parse URL from /api/menus.json] {

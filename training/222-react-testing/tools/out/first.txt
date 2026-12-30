@@ -1,9 +1,9 @@
  RUN  v5.1.2 /home/me/my-cafe
 
- ✓ src/components/Cart.test.tsx (1 test) 32ms
+ ✓ src/components/Cart.test.tsx (1 test) 35ms
 
  Test Files  1 passed (1)
       Tests  1 passed (1)
-   Start at  02:37:25
-   Duration  1.06s (environment 81%, setup 9%, transform 6%, tests 3%, import 1%)
+   Start at  03:18:47
+   Duration  756ms (environment 73%, setup 13%, transform 7%, tests 6%, import 1%, worker 1%)
 [exit 0]

@@ -1,13 +1,13 @@
  RUN  v5.1.2 /home/me/my-cafe
 
- ❯ src/App.test.tsx (2 tests | 1 failed) 168ms
-   ✓ 1번째 손님이 한 잔 담아요 133ms
-   × 2번째 손님이 한 잔 담아요 33ms
+ ❯ src/App.test.tsx (2 tests | 1 failed) 160ms
+   ✓ 1번째 손님이 한 잔 담아요 127ms
+   × 2번째 손님이 한 잔 담아요 32ms
 
  Test Files  1 failed (1)
       Tests  1 failed | 1 passed (2)
-   Start at  02:37:31
-   Duration  925ms (environment 51%, tests 21%, transform 12%, setup 11%, import 5%)
+   Start at  03:18:53
+   Duration  900ms (environment 52%, tests 21%, transform 13%, setup 9%, import 4%)
 
 
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯

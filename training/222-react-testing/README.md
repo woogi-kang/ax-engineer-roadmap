@@ -67,7 +67,7 @@
 
 ### 서버가 없는데 메뉴는 어디서 오나요
 
-`App`을 그냥 그리면 `/api/menus.json`에 물어볼 곳이 없어서 14강에서 만든 오류 안내가 떠요. 그래서 `fetch`라는 이름에 우리 함수를 끼우고, 답도 우리가 적어요.
+`App`을 그냥 그리면 14강에서 만든 오류 안내가 떠요. 브라우저는 `/api/menus.json` 앞에 `http://localhost:5173`을 붙여 주는데, 테스트에는 그 주소가 없거든요. 개발 서버를 켜 둬도 똑같이 실패해요. 그래서 `fetch`라는 이름에 우리 함수를 끼우고, 답도 우리가 적어요.
 
 ```tsx
 const ask = vi.fn();
@@ -156,12 +156,12 @@ npx vitest run
 ```
  RUN  v5.1.2 /home/me/my-cafe
 
- ✓ src/components/Cart.test.tsx (1 test) 32ms
+ ✓ src/components/Cart.test.tsx (1 test) 35ms
 
  Test Files  1 passed (1)
       Tests  1 passed (1)
-   Start at  02:37:25
-   Duration  1.06s (environment 81%, setup 9%, transform 6%, tests 3%, import 1%)
+   Start at  03:18:47
+   Duration  756ms (environment 73%, setup 13%, transform 7%, tests 6%, import 1%, worker 1%)
 ```
 
 통과했으면 `Cart.tsx`에서 `total`을 계산하는 줄의 `* c.qty`를 지우고 다시 돌려요. 화면 내용 가운데 합계가 10000으로 나와요. 확인했으면 되돌려요.
@@ -183,6 +183,8 @@ test("빼기를 누르면 그 메뉴 번호를 알려 줘요", async () => {
   expect(onRemove).toHaveBeenCalledWith(3);
 });
 ```
+
+`npx vitest run`을 쳐서 `Tests  2 passed (2)`가 나오면 돼요.
 
 ### 4. App 전체를 테스트해요 (17~23쪽)
 
@@ -241,6 +243,7 @@ test("서버가 500이면 안내와 다시 시도가 나와요", async () => {
   );
   render(<App />);
   const retry = await screen.findByRole("button", { name: "다시 시도" });
+  expect(screen.getByText("메뉴를 불러오지 못했어요")).toBeInTheDocument();
   await userEvent.click(retry);
   const tea = await screen.findByRole("heading", { name: "녹차" });
   expect(tea).toBeInTheDocument();
@@ -261,16 +264,16 @@ test("조건 지우기를 누르면 처음 목록으로 돌아가요", async () 
 ```
  RUN  v5.1.2 /home/me/my-cafe
 
- ✓ src/components/Cart.test.tsx (2 tests) 146ms
- ✓ src/App.test.tsx (5 tests) 301ms
+ ✓ src/components/Cart.test.tsx (2 tests) 138ms
+ ✓ src/App.test.tsx (5 tests) 319ms
 
  Test Files  2 passed (2)
       Tests  7 passed (7)
-   Start at  02:37:33
-   Duration  1.25s (environment 57%, tests 22%, transform 8%, setup 8%, import 4%)
+   Start at  03:18:54
+   Duration  1.25s (environment 54%, tests 23%, transform 10%, setup 9%, import 4%)
 ```
 
-`서버 응답 오류: 500`이라는 빨간 글이 같이 나와요. 500을 받았을 때 앱의 `console.error`가 찍은 거예요. 테스트가 통과했으면 괜찮아요.
+`ask.mockReset()`은 앞 테스트에서 적어 둔 답과 기록을 비워요. `서버 응답 오류: 500`이라는 빨간 글이 같이 나와요. 500을 받았을 때 앱의 `console.error`가 찍은 거예요. 테스트가 통과했으면 괜찮아요.
 
 ### 5. 앱을 고장 내 봐요 (25~28쪽)
 
@@ -285,7 +288,7 @@ test("조건 지우기를 누르면 처음 목록으로 돌아가요", async () 
 | 5 | `MenuList.tsx` | `/api/menus.json`을 `/api/menu.json`으로 |
 | 6 | `MenuCard.tsx` | 담기 버튼 `className` 맨 앞에 `hidden ` 넣기 |
 
-1~4번은 하나씩 실패해요. 5번과 6번은 일곱 개가 모두 통과해요. 5번은 서버를 켜고 브라우저로 열면 메뉴가 안 나오고, 6번은 담기 버튼이 안 보여요. 그래도 테스트는 몰라요. 이 둘은 Next.js 21강에서 진짜 브라우저로 잡아요.
+1~4번은 하나씩 실패해요. 4번은 `menus.filter is not a function`이라는 오류도 같이 나와요. 500 답을 메뉴로 알고 그리다가 화면이 통째로 멈춘 거예요. `Tests` 줄이 `1 failed | 6 passed`면 맞아요. 5번과 6번은 일곱 개가 모두 통과해요. 5번은 서버를 켜고 브라우저로 열면 메뉴가 안 나오고, 6번은 담기 버튼이 안 보여요. 그래도 테스트는 몰라요. 이런 고장은 Next.js 21강에서 진짜 브라우저로 잡아요.
 
 다 했으면 여섯 곳을 모두 되돌렸는지 확인해요.
 
@@ -301,7 +304,9 @@ npm test
 
 그대로 두고 `Cart.tsx`를 고쳐 저장해 봐요. 이어진 테스트만 바로 다시 돌아요. `q`를 누르면 꺼져요.
 
-더 해 보고 싶으면 "비우기를 누르면 아직 담은 메뉴가 없어요가 나와요"라는 테스트를 `App.test.tsx`에 써 봐요. 아메리카노를 하나 담고, 비우기를 누르고, 글을 확인하면 돼요. 다 쓰면 `handleClear`를 고장 내서 실패하는지도 봐요.
+조건 지우기 테스트는 분류만 봐요. 검색어와 품절도 같은 모양으로 확인하게 더해 봐요. 녹을 적고 품절 빼기를 켠 다음 조건 지우기를 누르면 3개로 돌아와야 해요.
+
+하나 더 써 보고 싶으면 "비우기를 누르면 아직 담은 메뉴가 없어요가 나와요"라는 테스트를 `App.test.tsx`에 써 봐요. 아메리카노를 하나 담고, 비우기를 누르고, 글을 확인하면 돼요. 다 쓰면 `handleClear`를 고장 내서 실패하는지도 봐요.
 
 ## 명령어 요약
 
@@ -322,7 +327,7 @@ npm test
 
 | 메시지 | 원인 | 해결 |
 | --- | --- | --- |
-| `ReferenceError: document is not defined` | 가짜 화면이 안 켜졌어요 | `vite.config.ts`의 `test` 칸에 `environment: "jsdom"`을 적어요 |
+| `ReferenceError: document is not defined` | 가짜 화면이 안 켜졌어요 | `vite.config.ts`의 `test` 칸에 `environment: "jsdom"`을 적어요. 아래에 `reading 'clear'` 오류가 하나 더 나와도 원인은 같아요 |
 | `Error: Invalid Chai property: toBeInTheDocument` | `setup.ts`를 안 읽었어요 | `setupFiles: "./src/setup.ts"`와 파일 자리를 봐요 |
 | `Unable to find role="heading" and name "녹차"` | 아직 안 떴거나 글자가 달라요 | `await findByRole`로 기다리고, 출력에 붙은 화면 내용에서 글자를 확인해요 |
 | `Found multiple elements with the role "heading" and name "녹차"` | 앞 테스트의 화면이 남았거나 진짜로 여러 개예요 | `setup.ts`의 `cleanup()`을 보고, 여러 개가 맞으면 `getAllByRole`을 써요 |

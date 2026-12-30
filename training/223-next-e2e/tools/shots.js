@@ -66,11 +66,19 @@ const FONT = {
     };
     const shot = (p, n) => p.screenshot({ path: path.join(OUT, n + ".png") });
     const order = async (port, tag) => {
-      const p = await open(`http://localhost:${port}/menu?q=아메리카노`);
+      const p = await open(
+        `http://localhost:${port}/menu?q=아메리카노`,
+        900,
+        820,
+      );
       const plus = p.getByRole("button", { name: "+" });
       await plus.click();
       await plus.click();
-      if (tag === "good") await shot(p, "menu");
+      if (tag === "good") {
+        await p.evaluate(() => scrollTo(0, 0));
+        await shot(p, "menu");
+      }
+      await p.setViewportSize({ width: 900, height: 640 });
       await p.getByRole("link", { name: "장바구니 2잔" }).click();
       await p.getByText("합계 9000원").waitFor();
       await p.getByPlaceholder("주문하는 분 이름").fill("하늘");
@@ -89,8 +97,24 @@ const FONT = {
     await down.getByText("메뉴를 불러오지 못했어요").waitFor();
     await shot(down, "notice_off");
     await order(3121, "bad");
-    const guest = await order(3122, "good");
-    await guest.getByRole("link", { name: "주문 현황 보기" }).click();
+    const sky = await order(3122, "good");
+    await sky.getByRole("link", { name: "주문 현황 보기" }).click();
+    await sky.getByText("준비 중").waitFor();
+    await shot(sky, "orders");
+    // the fourth test: an order by API, then two browsers
+    fs.writeFileSync(
+      path.join(WORK, "all", "next-cafe", "data/orders.e2e.json"),
+      "[]",
+    );
+    await fetch("http://localhost:3122/api/orders", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        customer: "바다",
+        items: [{ menuId: 3, qty: 1 }],
+      }),
+    });
+    const guest = await open("http://localhost:3122/orders");
     await guest.getByText("준비 중").waitFor();
     await shot(guest, "guest_before");
     const owner = await open("http://localhost:3122/admin/orders");

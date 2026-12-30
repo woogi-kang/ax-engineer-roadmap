@@ -80,17 +80,17 @@
      "cmd": "npx playwright test -g \"두 잔을\"",
      "out": [
       "Running 1 test using 1 worker",
-      "  ✓  1 e2e/order.spec.ts:10:1 › 아메리카노 두 잔을 주문하면 주문 현황에 떠요 (1.4s)",
-      "  1 passed (2.6s)"
+      "  ✓  1 e2e/order.spec.ts:9:1 › 아메리카노 두 잔을 주문하면 주문 현황에 떠요 (1.0s)",
+      "  1 passed (9.6s)"
      ],
      "cwd": "~/next-cafe",
-     "note": "첫 번째예요. 주문 파일이 비어 있었어요."
+     "note": "첫 번째예요. 주문 파일이 비어 있었어요. 걸린 시간에는 빌드도 들어 있어요."
     },
     {
      "cmd": "npx playwright test -g \"두 잔을\"",
      "out": [
       "Running 1 test using 1 worker",
-      "  ✘  1 e2e/order.spec.ts:10:1 › 아메리카노 두 잔을 주문하면 주문 현황에 떠요 (6.2s)",
+      "  ✘  1 e2e/order.spec.ts:9:1 › 아메리카노 두 잔을 주문하면 주문 현황에 떠요 (6.1s)",
       "    Error: expect(locator).toBeVisible() failed",
       "    Locator: getByText('1번 주문을 받았어요')",
       "  1 failed"

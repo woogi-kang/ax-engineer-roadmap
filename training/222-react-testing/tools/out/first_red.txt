@@ -1,12 +1,12 @@
  RUN  v5.1.2 /home/me/my-cafe
 
- ❯ src/components/Cart.test.tsx (1 test | 1 failed) 42ms
-   × 합계는 가격과 수량을 곱해 더해요 41ms
+ ❯ src/components/Cart.test.tsx (1 test | 1 failed) 62ms
+   × 합계는 가격과 수량을 곱해 더해요 59ms
 
  Test Files  1 failed (1)
       Tests  1 failed (1)
-   Start at  02:37:25
-   Duration  1.09s (environment 79%, setup 10%, transform 5%, tests 5%, import 1%)
+   Start at  03:18:47
+   Duration  840ms (environment 71%, setup 12%, tests 9%, transform 7%, import 1%)
 
 
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯

@@ -1,17 +1,17 @@
  RUN  v5.1.2 /home/me/my-cafe
 
- ✓ src/components/Cart.test.tsx (2 tests) 178ms
- ❯ src/App.test.tsx (5 tests | 1 failed) 399ms
-   ✓ 같은 메뉴를 두 번 담으면 한 줄에 두 잔이에요 204ms
-   ✓ 품절 메뉴에는 담기 버튼이 없어요 33ms
-   ✓ 이름으로 찾으면 맞는 메뉴만 남아요 44ms
-   ✓ 서버가 500이면 안내와 다시 시도가 나와요 44ms
-   × 조건 지우기를 누르면 처음 목록으로 돌아가요 73ms
+ ✓ src/components/Cart.test.tsx (2 tests) 159ms
+ ❯ src/App.test.tsx (5 tests | 1 failed) 382ms
+   ✓ 같은 메뉴를 두 번 담으면 한 줄에 두 잔이에요 193ms
+   ✓ 품절 메뉴에는 담기 버튼이 없어요 21ms
+   ✓ 이름으로 찾으면 맞는 메뉴만 남아요 48ms
+   ✓ 서버가 500이면 안내와 다시 시도가 나와요 51ms
+   × 조건 지우기를 누르면 처음 목록으로 돌아가요 66ms
 
  Test Files  1 failed | 1 passed (2)
       Tests  1 failed | 6 passed (7)
-   Start at  02:37:35
-   Duration  1.44s (environment 47%, tests 26%, setup 11%, transform 10%, import 5%, worker 1%)
+   Start at  03:18:56
+   Duration  1.35s (environment 50%, tests 25%, transform 11%, setup 9%, import 5%, worker 1%)
 
 stderr | src/App.test.tsx > 서버가 500이면 안내와 다시 시도가 나와요
 Error: 서버 응답 오류: 500
@@ -177,13 +177,13 @@ Ignored nodes: comments, script, style
  ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
  ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
  ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
- ❯ src/App.test.tsx:60:17
-     58|   expect(screen.getByText("1개")).toBeInTheDocument();
-     59|   await userEvent.click(screen.getByRole("button", { name: "조건 지우기" })…
-     60|   expect(screen.getByText("3개")).toBeInTheDocument();
+ ❯ src/App.test.tsx:61:17
+     59|   expect(screen.getByText("1개")).toBeInTheDocument();
+     60|   await userEvent.click(screen.getByRole("button", { name: "조건 지우기" })…
+     61|   expect(screen.getByText("3개")).toBeInTheDocument();
        |                 ^
-     61| });
-     62|
+     62| });
+     63|
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
 [exit 1]

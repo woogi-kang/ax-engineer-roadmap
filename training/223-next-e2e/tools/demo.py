@@ -65,8 +65,8 @@ S = {
     "bug_items": ([(FORM, 'name="items"', 'name="cart"')], None, [], 1, {}),
     "bug_hidden": ([(QTY, 'className="mt-4 flex items-center"', 'className="hidden mt-4 flex items-center"')], None, [], 1, {}),
     "bug_url": ([(API, 'fetch("/api/orders")', 'fetch("/api/order")')], None, [], 1, {}),
-    # before part 4: no beforeEach and no ORDERS_FILE, so the test writes into data/orders.json
-    "no_reset": ([(SPEC, RESET, ""), ("playwright.config.ts", '      env: { ORDERS_FILE: "orders.e2e.json" },\n', "")], None, ["-g", "두 잔을"], 2, {}),
+    # before part 4: no beforeEach and no ORDERS_FILE, so the test writes into data/orders.json. Run it alone: python3 tools/demo.py no_reset
+    "no_reset": ([(SPEC, 'import { writeFile } from "node:fs/promises";\n', ""), (SPEC, RESET, ""), ("playwright.config.ts", '      env: { ORDERS_FILE: "orders.e2e.json" },\n', "")], None, ["-g", "두 잔을"], 2, {}),
     "parallel": ([], None, ["--fully-parallel", "--workers=4"], 1, {}),
     # the student's own command: build, both servers, the tests (port 3002). Run each alone: python3 tools/demo.py full
     "first": ([("playwright.config.ts", '      env: { ORDERS_FILE: "orders.e2e.json" },\n', "")], "FIRST", [], 1, {}),
@@ -77,7 +77,7 @@ S = {
     "twice": ([], HEAD + ONE["twice"], [], 1, {}),
     "visible": ([], HEAD.replace("expect, test }", "expect, test, type Page }") + ONE["visible"], [], 1, {}),
 }
-ALONE = ("full", "first", "no_notice")   # these start (or miss) the notice server themselves
+ALONE = ("full", "first", "no_reset", "no_notice")   # these start (or miss) the notice server themselves
 ports = itertools.count(3101)
 
 
@@ -120,12 +120,17 @@ def run(name, port):
     edits, spec, args, runs, extra = S[name]
     app = prepare(name, edits, spec)
     env = ENV | extra | {"E2E_PORT": str(port)}
-    if name in ("full", "first"):
+    if name in ("full", "first", "no_reset"):
         os.symlink(CAFE, os.path.join(WORK, name, "cafe-server"))
         open(os.path.join(app, "pw.local.config.ts"), "w").write(LOCAL.split("const [notice")[0] + "export default { ...config, use: { ...config.use, launchOptions: process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM, args: ['--no-sandbox'] } : {} } };")
-        text, code = sh(["npx", "playwright", "test", "-c", "pw.local.config.ts"], app, {**env, "FORCE_COLOR": "0"})
-        save(name, text + f"\n[exit {code}]")
-        return name, [code], re.findall(r"\d+ (?:passed|failed)", text)
+        codes = []
+        for i in range(runs):
+            text, code = sh(["npx", "playwright", "test", "-c", "pw.local.config.ts", *args], app, env)
+            save(name + (str(i + 1) if runs > 1 else ""), text + f"\n[exit {code}]")
+            codes.append(code)
+        if name == "no_reset":
+            shutil.copy(os.path.join(app, "data/orders.json"), os.path.join(OUT, "my_orders.json"))
+        return name, codes, re.findall(r"\d+ (?:passed|failed)", text)
     text, code = sh(["npm", "run", "build"], app, env)
     assert code == 0, text
     if name == "bug_items":
@@ -139,8 +144,6 @@ def run(name, port):
         text, code = sh(["npx", "playwright", "test", "-c", "pw.local.config.ts", *args], app, env)
         save(name + (str(i + 1) if runs > 1 else ""), text + f"\n[exit {code}]")
         codes.append(code)
-    if name == "no_reset":
-        shutil.copy(os.path.join(app, "data/orders.json"), os.path.join(OUT, "my_orders.json"))
     return name, codes, re.findall(r"\d+ (?:passed|failed)", text)
 
 

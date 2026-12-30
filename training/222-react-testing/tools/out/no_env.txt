@@ -1,14 +1,14 @@
  RUN  v5.1.2 /home/me/my-cafe
 
- ❯ src/components/Cart.test.tsx (1 test | 1 failed) 7ms
-   × 합계는 가격과 수량을 곱해 더해요 5ms
+ ❯ src/components/Cart.test.tsx (1 test | 1 failed) 5ms
+   × 합계는 가격과 수량을 곱해 더해요 4ms
 
  Test Files  1 failed (1)
       Tests  1 failed (1)
-   Start at  02:37:25
-   Duration  420ms (setup 65%, transform 26%, import 3%, worker 3%, tests 2%)
+   Start at  03:18:47
+   Duration  330ms (setup 52%, transform 38%, import 5%, tests 3%, worker 2%)
 
-(node:1707) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(node:27571) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
 (Use `node --trace-warnings ...` to show where the warning was created)
 
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
