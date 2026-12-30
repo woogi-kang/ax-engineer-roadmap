@@ -1,10 +1,10 @@
 <section id="lab" data-transition="none" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
 <p id="eyebrow" style="position:absolute;left:96px;top:44px;width:1728px;font-size:26px;font-weight:700;color:#B26A00">2. 실패 화면 읽기</p>
-<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">눌러 보기: 어떤 값이 버그를 찾을까요?</h2>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">눌러 보기: 어떤 금액을 넣어야 버그를 찾을까요?</h2>
 <style>.pl button{font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;height:64px;padding:0 26px;border-radius:14px;border:2px solid #CFCABF;background:#FFFFFF;color:#4A5262;cursor:pointer}.pl button.on{background:#B26A00;border-color:#B26A00;color:#FFFFFF}.pl button:focus-visible{outline:4px solid #2459C9;outline-offset:3px}</style>
 <p style="position:absolute;left:96px;top:196px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">price.py에 숨은 버그</p>
 <div id="pl-bug" class="pl" style="position:absolute;left:96px;top:240px;display:flex;flex-direction:row;gap:14px"><button data-v="gt" class=on>total &gt; 10000</button><button data-v="amt">return total - 100</button><button data-v="ok">틀린 곳 없음</button></div>
-<p style="position:absolute;left:96px;top:336px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">테스트에 넣을 값 (여러 개 고를 수 있어요)</p>
+<p style="position:absolute;left:96px;top:336px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">테스트에 넣을 값 (여러 개 골라도 돼요)</p>
 <div id="pl-val" class="pl" style="position:absolute;left:96px;top:380px;display:flex;flex-direction:row;gap:14px"><button data-v="0" class=on>4500</button><button data-v="1">9999</button><button data-v="2">10000</button><button data-v="3">10001</button><button data-v="4" class=on>15000</button></div>
 <div id="pl-tab" style="position:absolute;left:96px;top:500px;width:900px;height:420px"></div>
 <div id="pl-term" style="position:absolute;left:1050px;top:500px;width:774px;height:230px;background:#1B2029;border-radius:18px;padding:24px 32px;display:flex;flex-direction:column;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;overflow:hidden;"><div style="height:44px;flex:none;display:flex;flex-direction:row;gap:10px;align-items:flex-start"><div style="width:16px;height:16px;border-radius:8px;background:#F28B82"></div><div style="width:16px;height:16px;border-radius:8px;background:#F2C46D"></div><div style="width:16px;height:16px;border-radius:8px;background:#7FD18B"></div><p style="margin:-4px 0 0 14px;font-family:'Noto Sans KR', Arial, sans-serif;font-size:20px;font-weight:700;line-height:1.2;color:#8A93A3">테스트 결과</p></div><p style="height:45px;font-size:30px;line-height:45px;white-space:pre;color:#8A93A3">&#160;</p></div>
@@ -15,10 +15,10 @@ const VALS = [4500, 9999, 10000, 10001, 15000], WANT = [4500, 9999, 9000, 9001, 
 // gen.py puts VALS, WANT and GOT above this file. GOT comes from running the three functions, so nothing is computed here.
 const $ = id => sec.querySelector('#' + id);
 const SAY = {
-  miss: ['버그가 있는데 모두 통과해요', '이 버그 때문에 결과가 달라지는 값이 아직 없어요.', '#A33131'],
+  miss: ['버그가 있는데 모두 통과해요', '결과가 달라지는 값을 아직 고르지 않았어요.', '#A33131'],
   hit: ['버그를 찾았어요', '실패한 줄의 실제 값과 기대한 값을 비교해요.', '#1F8A4C'],
   ok: ['고른 값은 모두 맞아요', '고르지 않은 값은 확인하지 않았어요.', '#1D2330'],
-  none: ['고른 값이 없어요', '값이 없으면 확인한 것도 없어요.', '#6A7180']
+  none: ['고른 값이 없어요', '테스트에 넣을 값을 하나 이상 골라요.', '#6A7180']
 };
 let bug = 'gt', on = new Set([0, 4]);
 function draw() {
@@ -47,5 +47,5 @@ $('pl-bug').addEventListener('click', e => { const b = e.target.closest('button'
 $('pl-val').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { const i = +b.dataset.v; on.has(i) ? on.delete(i) : on.add(i); draw(); } });
 return { enter() { bug = 'gt'; on = new Set([0, 4]); draw(); } };
 </script>
-<aside>윗줄에서 버그를 하나 고르고, 아랫줄에서 테스트에 넣을 값을 켜고 꺼 봐요. 처음에는 크다로 잘못 적은 버그에 4500과 15000만 넣어 뒀어요. 버그가 있는데 2 passed가 나와요. 9999와 10001을 추가해도 그대로예요. 10000을 켜면 실패가 나와요. 할인 금액을 100원으로 잘못 적은 버그로 바꾸면 할인을 받는 값은 모두 실패해요. 조건이 틀렸는지 확인하려면 경계 값을, 계산이 틀렸는지 확인하려면 그 계산을 거치는 값을 넣어요. 표의 숫자는 세 함수를 파이썬으로 실제로 실행해서 얻었어요.</aside>
+<aside>윗줄에서 버그를 하나 고르고, 아랫줄에서 테스트에 넣을 값을 켜고 꺼 봐요. 처음에는 크거나 같다를 크다로 잘못 적은 버그에 4500과 15000만 넣어 둬서, 버그가 있는데도 2 passed가 나와요. 9999와 10001을 추가해도 모두 통과하고, 10000을 켜야 실패가 나와요. 할인 금액을 100원으로 잘못 적은 버그로 바꾸면 할인을 받는 값은 모두 실패해요. 조건이 틀렸는지 보려면 조건이 바뀌는 금액을, 계산이 틀렸는지 보려면 그 계산을 거치는 금액을 넣어요.</aside>
 </section>

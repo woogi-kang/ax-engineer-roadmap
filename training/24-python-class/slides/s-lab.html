@@ -9,8 +9,8 @@
 <div id="lb-locals" style="position:absolute;left:1400px;top:196px;width:424px;height:190px;background:#E2F2F3;border:3px dashed #0F7C86;border-radius:22px;padding:18px 26px;display:flex;flex-direction:column;gap:8px;opacity:0;transition:opacity .5s"><p style="font-size:22px;font-weight:700;color:#0F7C86">__init__의 매개변수 (지역 변수)</p><div style="display:flex;flex-direction:row;gap:12px"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;color:#4A5262">name =</p><p id="lb-ln" style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;color:#1D2330">&quot;연필&quot;</p></div><div style="display:flex;flex-direction:row;gap:12px"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;color:#4A5262">price =</p><p id="lb-lp" style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;color:#1D2330">1000</p></div></div>
 <div id="lb-self" style="position:absolute;left:980px;top:440px;width:310px;height:80px;display:flex;flex-direction:row;align-items:center;gap:14px;opacity:0;transition:opacity .4s"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;color:#1D2330;background:#F2C48D;border-radius:999px;padding:8px 26px">self</p><x-shape kind="arrow-right" style="width:130px;height:30px;background:#9A5B13"></x-shape></div>
 <p style="position:absolute;left:1300px;top:470px;width:480px;font-size:24px;color:#6A7180;text-align:center">버튼을 누르면 여기에 객체가 나타나요</p>
-<div style="position:absolute;left:960px;top:680px;width:864px;height:222px;border-top:3px solid #E1DED6;padding:18px 0;display:flex;flex-direction:column;gap:14px"><div style="display:flex;flex-direction:row;gap:14px;align-items:center"><p style="font-size:24px;font-weight:700;color:#9A5B13">만든 상품</p><p id="lb-count" style="font-size:24px;font-weight:700;color:#6A7180"></p></div><div id="lb-tray" style="display:flex;flex-direction:row;gap:16px;align-items:center;height:124px"><p style="font-size:24px;color:#6A7180">아직 없어요. 완성된 객체가 여기에 모여요.</p></div></div>
-<div style="position:absolute;left:96px;top:326px;width:820px;height:104px;display:flex;align-items:center"><p id="lb-msg" style="font-size:28px;font-weight:500;line-height:1.4;color:#1D2330">이름과 가격을 고르고 <b>한 단계씩</b>이나 <b>한 번에 만들기</b>를 눌러요. 브라우저로 연 슬라이드에서 눌러져요.</p></div>
+<div style="position:absolute;left:960px;top:680px;width:864px;height:222px;border-top:3px solid #E1DED6;padding:18px 0;display:flex;flex-direction:column;gap:14px"><div style="display:flex;flex-direction:row;gap:14px;align-items:center"><p style="font-size:24px;font-weight:700;color:#9A5B13">만든 상품</p><p id="lb-count" style="font-size:24px;font-weight:700;color:#6A7180"></p></div><div id="lb-tray" style="display:flex;flex-direction:row;gap:16px;align-items:center;height:124px"><p style="font-size:24px;color:#6A7180">아직 없어요. 객체를 완성하면 여기에 표시돼요.</p></div></div>
+<div style="position:absolute;left:96px;top:326px;width:820px;height:104px;display:flex;align-items:center"><p id="lb-msg" style="font-size:28px;font-weight:500;line-height:1.4;color:#1D2330">이름과 가격을 고르고 <b>한 단계씩</b>이나 <b>한 번에 만들기</b>를 눌러요. 브라우저로 연 슬라이드에서 눌려요.</p></div>
 <div data-build-in="click order 1" data-target="lb-next" style="position:absolute;left:-1px;top:-1px;width:2px;height:2px"></div>
 <div data-build-in="cursor-off order 2" style="position:absolute;left:0px;top:0px;width:1px;height:1px"></div>
 <script type="text/slide-js">
@@ -66,7 +66,7 @@ function tray() {
     + `<p style="height:40px;background:#9A5B13;color:#FFFFFF;font-family:${MONO};font-size:24px;font-weight:700;line-height:40px;padding:0 14px">${m.name}</p>`
     + `<p style="font-family:${MONO};font-size:20px;font-weight:700;color:#1D2330;padding:8px 14px 0">"${esc(m.label)}"</p>`
     + `<p style="font-family:${MONO};font-size:20px;font-weight:700;color:#1D2330;padding:0 14px">${m.price}</p></div>`).join('')
-    || `<p style="font-size:24px;color:#6A7180">아직 없어요. 완성된 객체가 여기에 모여요.</p>`;
+    || `<p style="font-size:24px;color:#6A7180">아직 없어요. 객체를 완성하면 여기에 표시돼요.</p>`;
   $('lb-count').textContent = made.length ? `${made.length}개` : '';
 }
 function setLocals(on) {
@@ -81,7 +81,7 @@ function advance() {
   step++;
   if (step === 1) {
     lock(true); callLine(); mark(6); card = newCard();
-    msg(1, `<code>${varName()} = Product("${esc(label)}", ${price})</code>을 실행해요. 먼저 빈 객체를 하나 만들어요.`);
+    msg(1, `<code>${varName()} = Product("${esc(label)}", ${price})</code>을 실행해요. 먼저 빈 객체가 하나 만들어져요.`);
   } else if (step === 2) {
     mark(2); setSelf(true); setLocals(true); card.querySelector('.lb-nm').textContent = 'self';
     msg(2, '파이썬이 빈 객체를 <b>self</b>에, 두 인자를 name과 price에 넣어 __init__을 호출해요.');
@@ -90,7 +90,7 @@ function advance() {
     msg(3, '<code>self.name = name</code>: self가 가리키는 객체에 name 속성을 추가해요.');
   } else if (step === 4) {
     mark(4); addRow('price', String(price));
-    msg(4, '<code>self.price = price</code>: price 속성도 추가해요.');
+    msg(4, '<code>self.price = price</code>: 같은 객체에 price 속성도 추가해요.');
   } else if (step === 5) {
     mark(6); setSelf(false); setLocals(false); card.querySelector('.lb-nm').textContent = varName();
     msg(5, `__init__이 끝나면 매개변수는 사라지고, 완성된 객체가 변수 <b>${varName()}</b>에 저장돼요.`);
@@ -101,7 +101,7 @@ function finishCard() {
   made.push({ name: varName(), label, price });
   if (card) { const c = card; c.style.opacity = 0; c.style.transform = 'translateY(260px) scale(.4)'; setTimeout(() => c.remove(), 800); card = null; }
   step = 0; mark(0); lock(false); tray(); callLine();
-  msg(0, made.length >= NAMES.length ? '클래스 하나로 객체 네 개를 만들었어요. <b>처음부터</b>를 누르면 다시 시작해요.' : '다른 이름과 가격을 골라 한 번 더 만들어 보세요. 이번에는 self가 새 객체를 가리켜요.');
+  msg(0, made.length >= NAMES.length ? '클래스 하나로 객체 네 개를 만들었어요. <b>처음부터</b>를 누르면 다시 시작해요.' : '다른 이름과 가격을 골라 한 번 더 만들어 보세요. 다음에는 self가 새 객체를 가리켜요.');
 }
 function stop() { clearInterval(timer); timer = null; }
 function auto() {
@@ -131,5 +131,5 @@ $('lb-reset').onclick = reset;
 reset();
 return { leave: stop };
 </script>
-<aside>앞 장의 다섯 단계를 버튼으로 하나씩 실행해 봐요. 브라우저로 슬라이드를 열면 버튼을 누를 수 있어요. 이름과 가격을 고르고 한 단계씩을 누르면 왼쪽 코드에서 지금 실행하는 줄이 표시돼요. 오른쪽에서는 빈 객체가 만들어지고, self가 그 객체를 가리키고, name 속성과 price 속성이 차례로 추가돼요. __init__이 끝나면 매개변수는 사라지고 객체가 a에 저장돼요. 한 번 더 만들면 이번에는 b가 만들어지고 self는 새 객체를 가리켜요. 수강생에게 다음 단계에서 무엇이 바뀔지 먼저 물어보고 눌러 보세요.</aside>
+<aside>앞 장의 다섯 단계를 버튼으로 하나씩 실행해 봐요. 버튼은 브라우저로 연 슬라이드에서만 눌려요. 이름과 가격을 고르고 한 단계씩 버튼을 누르면 왼쪽 코드에 지금 실행하는 줄이 표시돼요. 오른쪽에서는 빈 객체가 만들어지고, self가 그 객체를 가리키고, name 속성과 price 속성이 차례로 추가돼요. __init__이 끝나면 매개변수는 사라지고 객체가 a에 저장돼요. 한 번 더 만들면 이번에는 self가 새 객체를 가리키고, 완성된 객체는 b에 저장돼요. 버튼을 누르기 전에 무엇이 바뀔지 수강생에게 먼저 물어보세요.</aside>
 </section>

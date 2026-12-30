@@ -12,10 +12,10 @@ const FX = {
 };
 // what each button asks Python for: the methods it tries in order, and how the found text is put together
 const ASK = {
-  print: { order: ['str', 'repr', 'base'], show: f => f('a'), why: 'print는 글자가 필요해서 __str__부터 찾아요.' },
-  fstr: { order: ['str', 'repr', 'base'], show: f => '주문: ' + f('a'), why: 'f-string 중괄호도 글자가 필요해서 __str__부터 찾아요.' },
-  cell: { order: ['repr', 'base'], cell: true, show: f => f('a'), why: '셀 마지막 줄은 개발자가 값을 확인하는 곳이라 __repr__만 찾아요. __str__은 쓰지 않아요.' },
-  list: { order: ['repr', 'base'], show: f => `[${f('a')}, ${f('b')}]`, why: '리스트는 안의 a, b를 __repr__로 보여 줘요. __str__은 쓰지 않아요.' },
+  print: { order: ['str', 'repr', 'base'], show: f => f('a'), why: 'print에서는 객체를 문자열로 바꿔야 해서 __str__부터 찾아요.' },
+  fstr: { order: ['str', 'repr', 'base'], show: f => '주문: ' + f('a'), why: 'f-string 중괄호에서도 객체를 문자열로 바꿔야 해서 __str__부터 찾아요.' },
+  cell: { order: ['repr', 'base'], cell: true, show: f => f('a'), why: '셀 마지막 줄에서는 __repr__을 찾아요. __str__이 있어도 쓰지 않아요.' },
+  list: { order: ['repr', 'base'], show: f => `[${f('a')}, ${f('b')}]`, why: '리스트 안의 a와 b는 __repr__을 찾아서 보여 줘요. __str__이 있어도 쓰지 않아요.' },
 };
 let busy = false, timers = [];
 const later = (ms, fn) => timers.push(setTimeout(fn, ms));
@@ -34,7 +34,7 @@ function lane(state) {
   for (const k of ['str', 'repr', 'base']) {
     const box = $('lw-l-' + k), st = state[k] || 'idle';
     box.dataset.st = st;
-    $('lw-s-' + k).textContent = { idle: '', skip: '안 찾아요', look: '찾는 중', no: '없어요', yes: '찾았어요' }[st];
+    $('lw-s-' + k).textContent = { idle: '', skip: '찾지 않아요', look: '찾는 중', no: '없어요', yes: '찾았어요' }[st];
   }
 }
 function glow(k) {
@@ -66,8 +66,8 @@ function run(kind) {
       later(t, () => {
         out(ask.show(x => k === 'base' ? FX.base(x, ask.cell) : FX[k](x)), ask.cell);
         $('lw-msg').textContent = k === 'base'
-          ? '클래스에 없어서 파이썬이 정한 기본 모양을 써요. 주소는 실행할 때마다 달라요.'
-          : `클래스의 ${k === 'str' ? '__str__' : '__repr__'}이 반환한 글자를 보여 줘요.`;
+          ? '찾는 메서드가 클래스에 없어서 기본 모양이 나왔어요. 주소는 실행할 때마다 달라요.'
+          : `${k === 'str' ? '__str__' : '__repr__'}이 반환한 문자열이 출력됐어요.`;
         busy = false; lockButtons(false);
       });
       break;

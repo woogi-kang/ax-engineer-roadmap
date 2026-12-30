@@ -38,7 +38,6 @@ K1, K2, K3, K4, K5, K6 = "#1E5FA8", "#A0620A", TEAL, "#A23B72", RED, PUR
 BR, MD, MDBG = "#9A5B13", "#5B4636", "#EFE8DF"      # object and class, as in 24
 W_ = "#E6E9EF"
 CS, CA, CM, CK = "#F2C48D", "#8FD8DE", "#B8E8BE", "#C7B8F2"   # self / argument / method name / keyword on dark code
-REAL = " 출력은 실제로 실행한 결과예요."
 
 
 def e(s):
@@ -234,46 +233,46 @@ def widest(lines, fs):
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};font-variant-ligatures:none;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px">',
        f'<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">풀스택 AI/AX 엔지니어 · 파이썬 프로그래밍 14강</p>',
        f'<h1{SLAM(1)} style="font-size:76px;font-weight:900;line-height:1.1;color:#F6F5F1">객체를 글자로<br>보여 주기<br>__str__, __repr__</h1>',
-       f'<p style="font-size:40px;line-height:1.4;color:#BFC6D4">print했을 때<br>상품 이름과 가격이 보이게 만들기</p>',
+       f'<p style="font-size:40px;line-height:1.4;color:#BFC6D4">print하면<br>상품 이름과 가격이 보이게 만들기</p>',
        '<div id="cov-code" style="position:absolute;left:900px;top:300px;width:900px;height:480px;background:#252B36;border-radius:24px;padding:44px 48px;display:flex;flex-direction:column;justify-content:center;gap:16px">']
 for line, c in [("class Product:", CK), ("    def __str__(self):", W_), ('        return "연필 1,000원"', CS), ("", W_),
                 ("print(a)", CA), ("# 연필 1,000원", "#9AA1AE"), ("# (전에는 <__main__.Product object at ...>)", "#9AA1AE")]:
     cov.append(p(f"font-family:{MONO};font-size:30px;font-weight:700;line-height:1.45;color:{c};white-space:pre", e(line) if line else "&#160;"))
 cov.append('</div>')
 cov.append(shine(2, "cov-code"))
-W("cover", cov, "13강에서 상품 클래스를 만들었어요. 그런데 상품 객체를 print하면 이름과 가격 대신 꺾쇠괄호 안에 낯선 글자가 나왔어요. 이번 강의에서는 객체를 출력할 때 보일 글자를 직접 정해요. 이때 쓰는 메서드가 __str__과 __repr__이에요. 두 메서드가 언제 호출되고 무엇이 다른지 확인한 다음, 상품 여러 개를 정렬하고 판매할 때마다 재고가 줄어드는 클래스를 만들어요.", ("intro", "들어가기"))
+W("cover", cov, "13강에서 상품 클래스를 만들었어요. 그런데 상품 객체를 print하면 이름과 가격 대신 클래스 이름과 메모리 주소만 나왔어요. 이번 강의에서는 객체를 출력할 때 무엇을 보여 줄지 직접 정해요. 이때 쓰는 메서드가 __str__과 __repr__이에요. 두 메서드가 언제 호출되고 무엇이 다른지 확인한 다음, 상품 여러 개를 정렬하고 판매할 때마다 재고가 줄어드는 클래스를 만들어요.", ("intro", "들어가기"))
 ORDER.append("toc")
 
 # ---------- ready: a plain checklist and the four steps, no cards ----------
-o = [sec("ready")] + head("들어가기", "13강에서 이어서 해요", JP)
+o = [sec("ready")] + head("들어가기", "13강의 노트북을 이어서 써요", JP)
 rows_, _ = plain_rows(96, 196, 780, [("class, __init__, self", "13강"), ("메서드와 a.intro()", "13강"), ("f-string과 칸 맞추기", "2강"), ("return과 print의 차이", "8강"), ("sorted와 key=lambda", "11강")],
-                      [620, 100], head_=["이번에 다시 쓰는 것", "강의"], rh=96, fs=30,
+                      [620, 100], head_=["알고 있어야 하는 것", "배운 곳"], rh=96, fs=30,
                       row_attrs=[f' data-build-in="rise order 1"{DELAY(i * 90)}' for i in range(5)])
 o += rows_
 o.append(p(f"position:absolute;left:1000px;top:196px;font-size:24px;font-weight:700;color:{GRAY}", "노트북 다시 열기"))
 for i, part in enumerate([p(f"font-size:32px;color:{INK}", "VS Code로 hello-uv 폴더 열기"),
                           p(f"font-size:32px;color:{INK}", "탐색기에서") + p(f"font-family:{MONO};font-size:30px;font-weight:700;color:{JP}", "basics.ipynb") + p(f"font-size:32px;color:{INK}", "열기"),
-                          p(f"font-size:32px;color:{INK}", "오른쪽 위 커널이 .venv인지 보기"),
+                          p(f"font-size:32px;color:{INK}", "오른쪽 위 커널이 .venv인지 확인"),
                           p(f"font-size:32px;color:{INK}", "셀에 적고") + kbd("Shift+Enter", 28) + p(f"font-size:32px;color:{INK}", "로 실행")]):
     o.append(f'<div data-build-in="rise order {i + 2}" style="position:absolute;left:1000px;top:{262 + i * 112}px;width:824px;height:80px;display:flex;flex-direction:row;align-items:center;gap:20px">'
              + p(f"width:56px;height:56px;flex:none;border-radius:50%;background:{JP};color:#FFFFFF;font-size:30px;font-weight:900;line-height:56px;text-align:center", str(i + 1)) + part + '</div>')
-W("ready", o, "터미널과 Git 10강에서 만든 hello-uv 폴더를 VS Code로 열고, basics.ipynb를 다시 열어요. 13강의 Product 클래스에서 이어서 해요. 왼쪽 목록의 숫자는 그 내용을 배운 강의예요. 기억이 안 나면 그 강의를 먼저 다시 봐요. 이번에 배울 두 메서드는 글자를 return해야 해서, 8강에서 배운 return과 print의 차이를 알고 있어야 해요. 4파트에서는 11강의 sorted와 key=lambda를 써요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 0x로 시작하는 주소는 실행할 때마다 달라져요.")
+W("ready", o, "터미널과 Git 10강에서 만든 hello-uv 폴더를 VS Code로 열고, basics.ipynb를 다시 열어요. 13강에서 만든 Product 클래스를 이어서 써요. 왼쪽 목록에는 이번에 다시 쓰는 내용과 배운 강의를 적었어요. 기억나지 않는 내용이 있으면 그 강의를 먼저 다시 보세요. 이번에 배울 두 메서드는 문자열을 return해야 해서, 8강에서 배운 return과 print의 차이를 꼭 알고 있어야 해요. 11강의 sorted와 key=lambda는 4파트에서 써요. 슬라이드의 출력은 모두 tools/demo.sh로 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 0x로 시작하는 주소는 실행할 때마다 달라져요.")
 
 # ---------- part 1 ----------
-o = [sec("w-why")] + head(EB1, "숫자와 리스트는 값이 보이는데, 상품 객체는 안 보여요", K1)
+o = [sec("w-why")] + head(EB1, "값이 보이는 숫자와 리스트, 주소만 나오는 상품 객체", K1)
 c1 = {"id": "c-w1", "lines": ["print(3)", 'print("연필")', "print([1, 2])"], "n": 1, "out": ["3", "연필", "[1, 2]"]}
 o += cell(c1, 96, 196, 760, 30, sel=False)
-o.append(tag(500, oy(196, 3, 1), "넣은 그대로 보여요", GR))
+o.append(tag(500, oy(196, 3, 1), "넣은 값이 그대로 나와요", GR))
 c2 = {"id": "c-w2", "lines": B_INIT + [""] + AB + ["print(a)", "print([a, b])"], "n": 2, "err": False,
       "out": [f"<__main__.Product object at {ADDR}>", "[<__main__.Product object at 0x7f6735bb38c0>, <__main__.Product object at 0x7f6735dc4a50>]"]}
 o += cell(c2, 96, 500, 1728, 28, attrs=' data-build-in="rise order 1"', box_w=900)
 y0 = oy(500, 9, 0, 28)
 o.append(underline(2, 201, int(cx(96, c2["out"][0], 28)), int(y0 + 17), RED))
-o.append(tag(cx(96, c2["out"][0], 28) + 40, y0, "직접 만든 클래스라 보여 줄 방법이 정해지지 않았어요", RED, 2))
-W("w-why", o, "13강의 마지막 오류 장면에서 시작해요. 숫자, 글자, 리스트를 print하면 넣은 값이 그대로 보여요. 그런데 직접 만든 상품 객체를 print하면 꺾쇠괄호 안에 클래스 이름과 주소만 나오고, 리스트에 담아 출력해도 마찬가지예요. int, str, list는 파이썬에 들어 있는 클래스라서 어떻게 보여 줄지 이미 정해져 있어요. Product는 우리가 만든 클래스라서 보여 주는 방법을 클래스 안에 적어 줘야 해요. 주소는 실행할 때마다 달라요. 이 파트는 새 커널에서 시작해서 셀 번호가 [1]부터예요." + REAL, ("p1", "왜 필요한가"))
+o.append(tag(cx(96, c2["out"][0], 28) + 40, y0, "클래스 이름과 주소만 나와요", RED, 2))
+W("w-why", o, "숫자, 문자열, 리스트를 print하면 넣은 값이 그대로 나와요. 그런데 13강에서 본 것처럼 직접 만든 상품 객체를 print하면 꺾쇠괄호 안에 클래스 이름과 주소만 나오고, 리스트에 담아 출력해도 마찬가지예요. 이 출력을 앞으로 기본 모양이라고 부를게요. int, str, list는 파이썬에 들어 있는 클래스라서 어떻게 보여 줄지 이미 정해져 있어요. Product는 우리가 만든 클래스라서 보여 줄 방법을 클래스 안에 직접 적어야 해요. 주소는 실행할 때마다 달라요. 이 파트는 새 커널에서 시작해서 셀 번호가 [1]부터예요.", ("p1", "왜 필요한가"))
 
 # w-big: the class is the hero; each trigger on the left draws a line to the method Python looks for
-o = [sec("w-big")] + head(EB1, "정해진 순간에 파이썬이 클래스에서 찾아 호출하는 메서드", K1)
+o = [sec("w-big")] + head(EB1, "정해진 순간에 파이썬이 호출하는 메서드", K1)
 MX, MW = 1250, 574
 o.append(f'<div style="position:absolute;left:{MX}px;top:196px;width:{MW}px;height:720px;background:{MDBG};border:6px dashed {MD};border-radius:30px"></div>')
 o.append(f'<div style="position:absolute;left:{MX + 36}px;top:222px;display:flex;flex-direction:row;align-items:center;gap:14px">'
@@ -291,12 +290,12 @@ for text, y, ty, c, k in TRIG:
 for k, d, c in svg:
     o.append(f'<svg data-build-in="draw order {k}" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible">'
              f'<g fill="none" stroke="{c}" stroke-width="5" stroke-linecap="round">{d}</g></svg>')
-o.append(p(f"position:absolute;left:{MX + 60}px;top:{810 + 38}px;font-size:24px;font-weight:700;color:{GRAY}", "직접 지은 이름이라 직접 호출해요", ' data-build-in="fade order 5"'))
-o.append(caption("앞뒤 밑줄 두 개는 파이썬이 정해 둔 이름이에요. 클래스에 없으면 기본 모양이 나와요.", 950, 6))
-W("w-big", o, "클래스 안의 메서드 중에 앞뒤로 밑줄이 두 개씩 붙은 것은 파이썬이 이름과 쓰임을 정해 둔 메서드예요. 13강의 __init__도 그중 하나예요. 객체를 만들 때 파이썬이 클래스에서 __init__을 찾아 호출했어요. print할 때는 __str__을, 셀 마지막 줄이나 리스트 안에서 보여 줄 때는 __repr__을 찾아요. 이 메서드들은 클래스에 이름만 맞게 적어 두면 되고, 직접 호출하지 않아도 돼요. 클래스에 없으면 파이썬은 앞 장에서 본 기본 모양을 써요. intro처럼 우리가 이름을 지은 메서드는 직접 호출해야 해요.")
+o.append(p(f"position:absolute;left:{MX + 60}px;top:{810 + 38}px;font-size:24px;font-weight:700;color:{GRAY}", "직접 지은 메서드는 직접 호출해요", ' data-build-in="fade order 5"'))
+o.append(caption("이름 앞뒤에 밑줄이 두 개씩 붙은 메서드는 언제 호출될지 정해져 있어요.", 950, 6))
+W("w-big", o, "이름 앞뒤에 밑줄이 두 개씩 붙은 메서드는 언제 호출할지 파이썬이 정해 둔 메서드예요. 13강의 __init__도 그중 하나라서, 객체를 만들 때 파이썬이 클래스에서 찾아 호출했어요. print할 때는 __str__을, 셀 마지막 줄이나 리스트 안에서 보여 줄 때는 __repr__을 찾아요. 클래스에 이름만 맞게 적어 두면 되고, 우리가 직접 호출하지 않아도 돼요. __str__도 __repr__도 클래스에 없으면 앞 장에서 본 기본 모양이 나와요. 반면 intro처럼 우리가 이름을 지은 메서드는 직접 호출해야 실행돼요.")
 
 # w-min: the returned text flies from the return line to the output
-o = [sec("w-min")] + head(EB1, "가장 짧은 __str__: 글자 하나를 반환하기", K1)
+o = [sec("w-min")] + head(EB1, "가장 짧은 __str__: 문자열 하나만 반환하기", K1)
 FS = 36
 cm = {"id": "c-w3", "lines": B_INIT + ["", "    def __str__(self):", '        return "상품이에요"', "", 'a = Product("연필", 1000)', "print(a)"], "n": 3, "out": ["상품이에요"]}
 o += cell(cm, 96, 196, 1000, FS, out_attrs=' data-build-in="fly order 2" data-from="w-min-ret"')
@@ -304,11 +303,11 @@ o.append(hl(96, 196, 1000, 5, 2, "run", 1, FS))
 rx = cx(96, '        return ', FS)
 o.append(anchor("w-min-ret", rx, ly(196, 6, FS) - 24, tw('"상품이에요"', FS), 48))
 o.append(tag(1130, ly(196, 6, FS), "print하지 않고 return해요", GR, 1))
-o.append(tag(cx(96, "상품이에요", FS) + 40, oy(196, 10, 0, FS), "__str__이 반환한 글자를 print가 출력해요", K1, 3))
-W("w-min", o, "가장 짧은 __str__을 만들어요. 클래스 안에 def __str__(self)를 적고 글자 하나를 return했어요. print(a)를 실행하면 낯선 글자 대신 상품이에요가 나와요. print가 a의 클래스에서 __str__을 찾아 호출하고, 반환받은 글자를 출력한 거예요. 8강에서 배운 것처럼 __str__ 안에서는 print하지 않고 return해요. 지금은 어떤 상품이든 같은 글자가 나와요. 다음 파트에서 이름과 가격이 들어가게 바꿔요." + REAL)
+o.append(tag(cx(96, "상품이에요", FS) + 40, oy(196, 10, 0, FS), "__str__이 반환한 문자열이 출력돼요", K1, 3))
+W("w-min", o, "가장 짧은 __str__을 만들어요. 클래스 안에 def __str__(self):를 적고 문자열 하나를 return했어요. print(a)를 실행하면 주소 대신 상품이에요가 나와요. a의 클래스에 있는 __str__이 호출되고, 이 메서드가 반환한 문자열을 print가 출력한 거예요. __str__ 안에서는 print하지 않고, 8강에서 배운 return으로 문자열을 반환해야 해요. 지금은 어떤 상품을 출력해도 똑같이 상품이에요가 나와요. 다음 파트에서 이름과 가격이 들어가게 바꿔요.")
 
 # ---------- part 2 ----------
-o = [sec("s-basic")] + head(EB2, "__str__에 self의 값을 넣어 상품마다 다르게", K2)
+o = [sec("s-basic")] + head(EB2, "self의 속성을 넣으면 상품마다 다르게 나와요", K2)
 FS = 32
 # paired colors: {self.name} and the name in each output share orange, {self.price:,} and the price share blue
 mk = lambda s, c, k: f'<span{MARK(k)} style="color:{c};background:{c}1F;border-radius:6px">{e(s)}</span>'
@@ -317,28 +316,28 @@ cs = {"id": "c-s1", "raw": True, "lines": SB, "n": 1,
       "out": [mk("연필", OR, 2) + " " + mk("1,000", BL, 3) + "원", mk("지우개", OR, 2) + " " + mk("1,200", BL, 3) + "원"]}
 o += cell(cs, 96, 196, 1220, FS)
 o.append(hl(96, 196, 1220, 5, 2, "run", 1, FS))
-o.append(tag(1350, ly(196, 6, FS), "고객에게 보여 줄 글자", K2, 1))
+o.append(tag(1350, ly(196, 6, FS), "고객에게 보여 줄 문구", K2, 1))
 o.append(tag(cx(96, "지우개 1,200원", FS) + 50, oy(196, 12, 0, FS), "print(a): self가 a", K2, 4))
 o.append(tag(cx(96, "지우개 1,200원", FS) + 50, oy(196, 12, 1, FS), "print(b): self가 b", K2, 4))
-W("s-basic", o, "__str__ 안에서 self를 쓰면 상품마다 다른 글자를 반환할 수 있어요. 2강의 f-string에 self.name과 self.price를 넣고, 가격에는 천 단위 콤마를 넣었어요. print(a)에서는 self가 a라서 연필 1,000원이, print(b)에서는 self가 b라서 지우개 1,200원이 나와요. __str__에는 상품 목록이나 주문 확인 메일처럼 고객이 볼 글자를 적어요. 이 파트는 새 커널에서 시작해서 셀 번호가 [1]부터예요." + REAL, ("p2", "__str__"))
+W("s-basic", o, "__str__ 안에서 self를 쓰면 반환하는 문자열이 상품마다 달라져요. 2강의 f-string에 self.name과 self.price를 넣고, 가격에는 천 단위 콤마를 넣었어요. print(a)에서는 self가 a라서 연필 1,000원이, print(b)에서는 self가 b라서 지우개 1,200원이 나와요. __str__에는 상품 목록이나 주문 확인 메일처럼 고객이 읽을 문구를 적어요. 이 파트는 새 커널에서 시작해서 셀 번호가 [1]부터예요.", ("p2", "__str__"))
 
-o = [sec("s-where")] + head(EB2, "print 말고도 글자가 필요한 곳에서 호출돼요", K2)
+o = [sec("s-where")] + head(EB2, "__str__은 str()과 f-string에서도 호출돼요", K2)
 FS = 34
 c2a = {"id": "c-s2", "lines": ["print(str(a))", 'print(f"주문: {a}")', 'print("오늘의 상품:", b)'], "n": 2, "out": ["연필 1,000원", "주문: 연필 1,000원", "오늘의 상품: 지우개 1,200원"]}
 o += cell(c2a, 96, 196, 1000, FS)
 TX = 1160
-for i, t in enumerate(["1강의 타입 바꾸기 str()에 넣기", "f-string 중괄호 안에 넣기", "print에 쉼표로 넘기기"]):
+for i, t in enumerate(["1강에서 쓴 str()에 넣었어요", "f-string 중괄호에 넣었어요", "print에 쉼표로 넘겼어요"]):
     o.append(lspot(i + 1, *cbox(96, 196, 1000, 3, FS), 196 + 10 + i * LH(FS), LH(FS), bar=K2))
     o.append(tag(TX, ly(196, i, FS), t, K2, i + 1))
 o.append(lspot_off(4))
 c3a = {"id": "c-s3", "lines": ['msg = "출고할 상품: " + str(a)', "print(msg)"], "n": 3, "out": ["출고할 상품: 연필 1,000원"]}
 T3 = 600
 o += cell(c3a, 96, T3, 1000, FS, attrs=' data-build-in="rise order 4"')
-o.append(tag(TX, ly(T3, 0, FS), "글자로 바꾸면 더하기로 이을 수 있어요", K2, 4))
-o.append(caption("파이썬이 객체를 글자로 바꿔야 할 때마다 __str__을 호출해요.", 920, 5))
-W("s-where", o, "__str__은 print할 때만 호출되는 게 아니에요. 1강에서 숫자를 글자로 바꾸던 str()에 상품을 넣거나, f-string 중괄호 안에 넣거나, print에 쉼표로 여러 개를 넘겨도 호출돼요. 모두 파이썬이 객체를 글자로 바꿔야 하는 경우예요. str(a)로 바꾼 글자는 더하기로 다른 글자와 이을 수도 있어요." + REAL)
+o.append(tag(TX, ly(T3, 0, FS), "문자열로 바꿔서 더했어요", K2, 4))
+o.append(caption("객체를 문자열로 바꿔야 할 때마다 __str__이 호출돼요.", 920, 5))
+W("s-where", o, "__str__은 print(a)뿐 아니라 다른 코드에서도 호출돼요. 1강에서 숫자를 문자열로 바꾸던 str()에 상품을 넣거나, f-string 중괄호에 넣거나, print에 쉼표로 여러 개를 넘길 때예요. 모두 객체를 문자열로 바꿔야 하는 코드예요. 아래 셀처럼 str(a)로 바꾼 문자열은 다른 문자열과 더할 수도 있어요.")
 
-o = [sec("s-intro")] + head(EB2, "intro는 직접 호출하고, __str__은 파이썬이 호출해요", K2)
+o = [sec("s-intro")] + head(EB2, "직접 호출하는 intro, 파이썬이 호출하는 __str__", K2)
 FS = 26
 for k, (lbl, col, lines) in enumerate([("13강의 intro", GRAY, ["    def intro(self):", '        print(self.name, self.price, "원")', "", "a.intro()", "print(a)   # 여전히 <... object>"]),
                                        ("__str__", K2, ["    def __str__(self):", '        return f"{self.name} {self.price:,}원"', "", "print(a)", 'f"주문: {a}"'])]):
@@ -354,32 +353,32 @@ for k, (lbl, col, lines) in enumerate([("13강의 intro", GRAY, ["    def intro(
 o.append(blur(1, "si-0"))
 o.append(blur(2, "si-1"))
 o.append(blur_off(3))
-rows_, _ = plain_rows(96, 560, 1728, [["누가 호출하나요", "우리가 a.intro()로 직접", "print, str, f-string이 자동으로"],
-                                      ["무엇을 하나요", "안에서 바로 print", "글자를 return"],
-                                      ["다른 글자와 잇기", "안 돼요", "f-string, 더하기로 이어요"]],
+rows_, _ = plain_rows(96, 560, 1728, [["호출하는 방법", "a.intro()라고 직접 적어요", "print, str, f-string에서 자동으로"],
+                                      ["안에서 하는 일", "바로 print해요", "문자열을 return해요"],
+                                      ["다른 문자열과 잇기", "반환한 값이 없어서 못 이어요", "f-string이나 +로 이어요"]],
                       [300, 680, 680], order0=3, rh=96, head_=["", "intro", "__str__"], fs=30)
 o += rows_
-W("s-intro", o, "13강에서 만든 intro도 상품 정보를 보여 줬어요. 하지만 intro는 a.intro()로 직접 호출해야 하고, 안에서 바로 print해요. 그래서 print(a)에서는 여전히 낯선 글자가 나오고, intro가 출력한 내용을 주문 확인 메일에 넣을 수도 없어요. __str__은 print, str, f-string이 자동으로 호출하고 글자를 반환해요. 반환받은 글자는 변수에 담거나 다른 글자에 이어 쓸 수 있어요.")
+W("s-intro", o, "13강에서 만든 intro로도 상품 정보를 볼 수 있었어요. 하지만 a.intro()라고 직접 호출해야 하고, 안에서 바로 print해요. 그래서 print(a)에서는 여전히 주소가 나오고, intro로 출력한 내용은 주문 확인 메일에 넣을 수도 없어요. __str__은 print, str, f-string에서 자동으로 호출되고 문자열을 반환해요. 반환한 문자열은 변수에 담거나 다른 문자열에 이어서 쓸 수 있어요.")
 
 # ---------- part 3 ----------
-o = [sec("r-cell")] + head(EB3, "__str__을 만들었는데도 낯선 글자가 나오는 곳", K3)
+o = [sec("r-cell")] + head(EB3, "__str__을 만들었는데도 주소가 나오는 곳", K3)
 FS = 28
 cr = {"id": "c-r1", "lines": B_INIT + [""] + B_STR + [""] + AB + ["a"], "n": 1, "out": ["<__main__.Product at 0x7febaa53c6e0>"]}
 o += cell(cr, 96, 196, 1240, FS)
 o.append(hl(96, 196, 1240, 10, 1, "mark", 1, FS))
-o.append(tag(cx(96, "a", FS) + 40, ly(196, 10, FS), "print 없이 셀 마지막 줄에 이름만", BL, 1))
+o.append(tag(cx(96, "a", FS) + 40, ly(196, 10, FS), "print 없이 셀 마지막 줄에 a만", BL, 1))
 yo = oy(196, 11, 0, FS)
 o.append(box(2, 193, int(yo - 22), int(tw(cr["out"][0], FS)) + 16, 44, RED))
-o.append(tag(cx(96, cr["out"][0], FS) + 60, yo, "__str__을 쓰지 않아요", RED, 2))
+o.append(tag(cx(96, cr["out"][0], FS) + 60, yo, "__str__이 호출되지 않아요", RED, 2))
 T2 = 800
 cr2 = {"id": "c-r2", "lines": ["print([a, b])"], "n": 2, "out": ["[<__main__.Product object at 0x7febaa53c6e0>, <__main__.Product object at 0x7febaa7fb890>]"]}
 o += cell(cr2, 96, T2, 1728, FS, attrs=' data-build-in="rise order 3"', box_w=1155)
-o.append(tag(cx(96, "print([a, b])", FS) + 40, ly(T2, 0, FS), "리스트 안의 상품도 __str__을 쓰지 않아요", RED, 3))
+o.append(tag(cx(96, "print([a, b])", FS) + 40, ly(T2, 0, FS), "리스트 안의 상품도 마찬가지예요", RED, 3))
 o.append(underline(4, 201, int(cx(96, cr2["out"][0], FS)), int(oy(T2, 1, 0, FS) + 20), RED))
-W("r-cell", o, "__str__을 만들었는데도 낯선 글자가 나오는 곳이 두 군데 있어요. 하나는 셀 마지막 줄에 print 없이 이름만 적었을 때예요. 터미널과 Git 11강에서 배운 대로 셀 마지막 줄의 값은 저절로 보이는데, 이때는 __str__이 아닌 다른 메서드를 써요. 노트북은 object라는 말을 빼고 보여 줘서 모양이 조금 달라요. 다른 하나는 상품을 리스트에 담아 print했을 때예요. 리스트 안의 값은 __repr__이라는 메서드로 보여 줘요. 다음 장에서 이 차이를 이미 본 적이 있다는 걸 확인해요. 이 파트는 새 커널에서 시작해서 셀 번호가 [1]부터예요." + REAL, ("p3", "__repr__"))
+W("r-cell", o, "__str__을 만들었는데도 주소가 나오는 곳이 두 군데 있어요. 하나는 셀 마지막 줄에 print 없이 a만 적었을 때예요. 터미널과 Git 11강에서 배운 대로 셀 마지막 줄의 값은 print하지 않아도 보이는데, 이때는 __str__이 호출되지 않아요. 노트북에서는 object라는 말이 빠져서 모양이 조금 달라요. 다른 하나는 상품을 리스트에 담아 print했을 때예요. 두 곳에서는 모두 __repr__이라는 메서드가 호출되는데, 아직 만들지 않아서 기본 모양이 나왔어요. 이 파트는 새 커널에서 시작해서 셀 번호가 [1]부터예요.", ("p3", "__repr__"))
 
 # r-known: the big 연필 and '연필' fly out of the outputs they came from
-o = [sec("r-known")] + head(EB3, "str과 repr의 차이는 \"연필\"에서 이미 봤어요", K3)
+o = [sec("r-known")] + head(EB3, "연필과 '연필'로 보는 str과 repr의 차이", K3)
 FS = 32
 o += cell({"id": "c-r3", "lines": ['"연필"'], "n": 3, "out": ["'연필'"], "oids": ["rk-repr"]}, 96, 196, 820, FS)
 o += cell({"id": "c-r4", "lines": ['print("연필")', 'print(["연필", "지우개"])', 'print(str("연필"))', 'print(repr("연필"))'], "n": 4,
@@ -391,8 +390,8 @@ for k, (lbl, big, sub, col, src) in enumerate([("str  고객용", "연필", "pri
     o.append(p(f"position:absolute;left:{x}px;top:300px;font-family:{MONO};font-size:110px;font-weight:700;line-height:180px;color:{INK};white-space:pre", e(big), f' data-build-in="fly order {k + 1}" data-from="{src}"'))
     o.append(p(f"position:absolute;left:{x}px;top:520px;width:{400 if k == 0 else 394}px;font-size:26px;line-height:1.45;color:{SUB}", e(sub), f' data-build-in="fade order {k + 1}"'))
 o.append(ring(3, 1430, 332, int(tw("'연필'", 110)) - 8, 116, TEAL))
-o.append(caption("repr은 글자라는 걸 알 수 있게 따옴표까지 보여 줘요.", 920, 3))
-W("r-known", o, "str과 repr의 차이는 이미 본 적이 있어요. 셀 마지막 줄에 \"연필\"을 적으면 따옴표가 붙은 연필이 나오고, print하면 따옴표 없이 연필만 나와요. 2강에서 리스트를 출력했을 때 안의 글자마다 따옴표가 붙어 있던 것도 같은 이유예요. 파이썬은 값을 글자로 보여 주는 방법을 두 가지 갖고 있어요. str은 읽기 좋게 따옴표 없이 보여 주고, repr은 글자라는 걸 알 수 있게 따옴표까지 보여 줘요. str()과 repr() 함수로 직접 확인할 수도 있어요. 상품 클래스에 만드는 __str__과 __repr__이 이 두 방법을 정해요." + REAL)
+o.append(caption("repr에는 문자열이라는 것을 알 수 있게 따옴표가 붙어요.", 920, 3))
+W("r-known", o, "str과 repr의 차이는 앞 강의에서 이미 본 적이 있어요. 셀 마지막 줄에 연필이라는 문자열을 적으면 따옴표가 붙어서 나오고, print하면 따옴표 없이 나와요. 2강에서 리스트를 출력했을 때 안의 문자열마다 따옴표가 붙어 있던 것도 같은 이유예요. 파이썬에서 값을 문자열로 바꾸는 방법은 두 가지예요. str로 바꾸면 읽기 좋게 따옴표 없이 나오고, repr로 바꾸면 문자열이라는 것을 알 수 있게 따옴표까지 나와요. str()과 repr() 함수로 직접 확인해 보세요. 상품 객체를 두 방법으로 바꿨을 때 무엇이 나올지는 클래스의 __str__과 __repr__에 적어요.")
 
 o = [sec("r-basic")] + head(EB3, "__repr__까지 만들면 셀과 리스트에서도 값이 보여요", K3)
 FS = 26
@@ -402,8 +401,8 @@ o.append(hl(96, 196, 1100, 8, 2, "run", 1, FS))
 # the two new lines are small at 26px: the camera moves in on them once, then comes back for the tags
 o.append(zoom(1, 96 + 85, 196 + 10 + 8 * LH(FS), 1015, 2 * LH(FS), 40, 2.2))
 o.append(zoom_off(2))
-o.append(tag(1240, ly(196, 8.5, FS), "개발자가 값을 확인할 때 볼 글자", K3, 2))
-o.append(tag(1240, ly(196, 8.5, FS) + 44, "객체를 다시 만드는 코드 모양으로 적어요", K3, 2, size=24, lead=False))
+o.append(tag(1240, ly(196, 8.5, FS), "개발자가 값을 확인할 때 볼 내용", K3, 2))
+o.append(tag(1240, ly(196, 8.5, FS) + 44, "보통 객체를 다시 만드는 코드를 적어요", K3, 2, size=24, lead=False))
 yo = oy(196, 14, 0, FS)
 o.append(box(3, 186, int(yo - 22), int(tw(c5["out"][0], FS)) + 30, 44, TEAL))
 o.append(tag(cx(96, c5["out"][0], FS) + 50, yo, "셀 마지막 줄에서도 값이 보여요", K3, 3))
@@ -411,25 +410,25 @@ T6 = 812
 c6 = {"id": "c-r6", "lines": ["print(a)", "print([a, b])"], "n": 6, "out": ["연필 1,000원", "[Product('연필', 1000), Product('지우개', 1200)]"]}
 o += cell(c6, 96, T6, 1728, FS, attrs=' data-build-in="rise order 4"', box_w=1015)
 ox = cx(96, c6["out"][1], FS) + 50
-o.append(tag(ox, oy(T6, 2, 0, FS), "print는 여전히 __str__", K2, 4, size=26) .replace('data-build-in="fade order 4"', 'data-build-in="fade order 4" data-delay="300"'))
+o.append(tag(ox, oy(T6, 2, 0, FS), "print(a)는 여전히 __str__", K2, 4, size=26) .replace('data-build-in="fade order 4"', 'data-build-in="fade order 4" data-delay="300"'))
 o.append(tag(ox, oy(T6, 2, 1, FS), "리스트 안은 __repr__", K3, 4, size=26).replace('data-build-in="fade order 4"', 'data-build-in="fade order 4" data-delay="450"'))
-W("r-basic", o, "__repr__을 추가로 만들어요. __repr__에는 개발자가 값을 확인할 때 볼 글자를 적는데, 보통 그 객체를 다시 만드는 코드 모양으로 적어요. Product('연필', 1000)을 복사해서 셀에 붙여 넣으면 이름과 가격이 같은 상품이 만들어져요. 이름 양쪽의 따옴표는 f-string에 직접 적었어요. 이제 셀 마지막 줄과 리스트 안에서도 낯선 글자 대신 Product('연필', 1000)이 보여요. print(a)는 여전히 __str__이 반환한 글자를 써요." + REAL)
+W("r-basic", o, "이번에는 __repr__까지 만들어요. __repr__에는 개발자가 값을 확인할 때 볼 내용을 적는데, 보통 그 객체를 다시 만드는 코드를 적어요. Product('연필', 1000)을 복사해서 셀에서 실행하면 이름과 가격이 같은 상품이 만들어져요. 이름 양쪽의 따옴표는 f-string 안에 직접 적은 거예요. 이제 셀 마지막 줄과 리스트 안에서도 주소 대신 Product('연필', 1000)이 나와요. print(a)에서는 여전히 __str__이 반환한 문자열이 나와요.")
 
 # r-who: a plain table; the spotlight walks down the rows
-o = [sec("r-who")] + head(EB3, "print는 __str__, 셀과 리스트 안은 __repr__을 찾아요", K3)
+o = [sec("r-who")] + head(EB3, "출력하는 방법에 따라 호출되는 메서드", K3)
 CW = [440, 360, 460, 388]
-rows_, ys = plain_rows(96, 196, 1728, [['Product("연필", 1000)', "__init__", "객체 만들기", "TypeError"],
+rows_, ys = plain_rows(96, 196, 1728, [['Product("연필", 1000)', "__init__", "객체가 만들어져요", "TypeError"],
                                        ["print(a), str(a), f\"{a}\"", "__str__", "연필 1,000원", "<... object at 0x...>"],
                                        ["셀 마지막 줄의 a", "__repr__", "Product('연필', 1000)", "<... at 0x...>"],
-                                       ["print([a, b])", "안의 값은 __repr__", "[Product('연필', 1000), ...]", "[<... object ...>, ...]"],
-                                       ["a.intro()", "직접 호출", "직접 호출할 때만", "AttributeError"]],
-                       CW, rh=104, head_=["이렇게 쓰면", "호출되는 메서드", "둘 다 있을 때", "아무것도 없을 때"], fs=27)
+                                       ["print([a, b])", "값마다 __repr__", "[Product('연필', 1000), ...]", "[<... object ...>, ...]"],
+                                       ["a.intro()", "intro", "연필 1000 원", "AttributeError"]],
+                       CW, rh=104, head_=["실행하는 코드", "호출되는 메서드", "메서드가 모두 있을 때", "메서드가 하나도 없을 때"], fs=27)
 o += rows_
 for i, y in enumerate(ys):
     o.append(spot(i + 1, 96, y, 1728, 104, pad=6, r=12))
 o.append(spot_off(6))
-o.append(caption("고객에게 보여 줄 글자는 __str__, 값을 확인할 글자는 __repr__에 적어요.", 840, 6))
-W("r-who", o, "각 메서드가 언제 호출되는지 표로 모았어요. 한 줄씩 짚어 가며 봐요. 객체를 만들 때는 __init__, print와 str과 f-string은 __str__, 셀 마지막 줄과 리스트 안의 값은 __repr__이에요. 오른쪽 두 열은 메서드가 있을 때와 없을 때 무엇이 보이는지예요. __init__이 없는 클래스에 값을 넣으면 TypeError: Product() takes no arguments가 나요. intro처럼 우리가 이름을 지은 메서드는 직접 호출할 때만 실행돼요. 고객에게 보여 줄 글자는 __str__에, 개발하면서 값을 확인할 글자는 __repr__에 적어요.")
+o.append(caption("고객이 읽을 문구는 __str__에, 개발자가 확인할 내용은 __repr__에 적어요.", 840, 6))
+W("r-who", o, "코드마다 어느 메서드가 호출되는지 표로 모았어요. 한 줄씩 짚어 가며 보세요. 객체를 만들 때는 __init__, print와 str과 f-string에서는 __str__, 셀 마지막 줄과 리스트 안에서는 __repr__이 호출돼요. 오른쪽 두 열에는 메서드가 모두 있을 때와 하나도 없을 때의 결과를 적었어요. __init__이 없는 클래스에 값을 넣으면 TypeError: Product() takes no arguments가 나요. intro는 우리가 이름을 지은 메서드라서 직접 호출할 때만 실행돼요. 고객이 읽을 문구는 __str__에, 개발하면서 값을 확인할 내용은 __repr__에 적어요.")
 
 # ---------- 어느 메서드가 호출될까: a slide students press in the browser (tools/lab_who.js) ----------
 LW_CSS = ("<style>"
@@ -475,7 +474,7 @@ o.append('<div style="position:absolute;left:96px;top:196px;width:900px;height:5
 o.append('<div style="position:absolute;left:96px;top:744px;width:860px;display:flex;flex-direction:row;gap:16px;align-items:center">'
          + p(f"font-size:26px;font-weight:700;color:{SUB}", "클래스에")
          + '<button class="lw-tg">__str__ <span id="lw-t-str">있음</span></button><button class="lw-tg">__repr__ <span id="lw-t-repr">있음</span></button>'
-         + p(f"font-size:24px;color:{GRAY}", "눌러서 빼고 넣기") + '</div>')
+         + p(f"font-size:24px;color:{GRAY}", "눌러서 빼거나 넣기") + '</div>')
 RX = 1040
 o.append(lbl(RX, 196, "① 출력하는 방법", K3))
 o.append(f'<div id="lw-asks" style="position:absolute;left:{RX}px;top:240px;width:784px;display:grid;grid-template-columns:1fr 1fr;gap:14px">'
@@ -495,10 +494,10 @@ o.append(f'<div style="position:absolute;left:{RX}px;top:684px;width:784px;min-h
          + p(f"font-family:{MONO};font-size:26px;font-weight:700;color:{JP}", "", ' id="lw-n"')
          + p(f"flex:1;min-width:0;font-family:{MONO};font-size:26px;font-weight:700;line-height:1.45;color:{INK};white-space:pre-wrap;overflow-wrap:anywhere", "", ' id="lw-out"') + '</div>')
 o.append(f'<div style="position:absolute;left:96px;top:880px;width:1728px;border-left:8px solid {TEAL};padding:6px 0 6px 28px">'
-         + p(f"font-size:32px;font-weight:700;line-height:1.4;color:{INK}", "①의 버튼을 눌러 보세요. 브라우저로 연 슬라이드에서만 눌러져요.", ' id="lw-msg"') + '</div>')
+         + p(f"font-size:32px;font-weight:700;line-height:1.4;color:{INK}", "①의 버튼을 하나 눌러 보세요. 브라우저로 연 슬라이드에서만 움직여요.", ' id="lw-msg"') + '</div>')
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "lab_who.js")) as f:
     o.append('<script type="text/slide-js">\n' + f.read() + '</script>')
-W("r-lab", o, "앞 장의 표를 직접 눌러 보는 장이에요. 브라우저로 슬라이드를 열면 버튼을 누를 수 있어요. 오른쪽 위에서 출력하는 방법을 하나 고르면, 파이썬이 클래스에서 메서드를 찾는 순서대로 색이 바뀌고 출력이 나와요. print와 f-string은 __str__부터 찾고, 없으면 __repr__, 그것도 없으면 기본 모양을 써요. 셀 마지막 줄과 리스트 안은 __str__을 보지 않고 __repr__부터 찾아요. 왼쪽 아래 버튼으로 __str__이나 __repr__을 빼고 다시 눌러 보세요. 누르기 전에 무엇이 나올지 수강생에게 먼저 물어보면 좋아요. 출력은 데모에서 실제로 나온 글자예요. 주소는 실행할 때마다 달라요.")
+W("r-lab", o, "앞 장의 표를 직접 눌러 보며 확인하는 장이에요. 브라우저로 연 슬라이드에서만 버튼을 누를 수 있어요. 오른쪽 위에서 출력하는 방법을 하나 고르면, 파이썬이 메서드를 찾는 순서대로 색이 바뀌고 출력이 나와요. print와 f-string에서는 __str__부터 찾고, 없으면 __repr__을, 그것도 없으면 기본 모양을 써요. 셀 마지막 줄과 리스트 안에서는 __str__을 건너뛰고 __repr__부터 찾아요. 왼쪽 아래 버튼으로 __str__이나 __repr__을 빼고 다시 눌러 보세요. 버튼을 누르기 전에 무엇이 나올지 수강생에게 먼저 물어보세요.")
 
 o = [sec("r-only")] + head(EB3, "하나만 만든다면 __repr__을 만들어요", K3)
 FS = 30
@@ -509,22 +508,22 @@ o.append(tag(1310, ly(196, 5.5, FS), "__str__ 없이 __repr__만", K3, 1))
 yo = oy(196, 12, 0, FS)
 o.append(box(2, 193, int(yo - 21), int(tw(c7["out"][0], FS)) + 16, 42, TEAL))
 o.append(tag(cx(96, c7["out"][1], FS) + 50, yo, "print도 __repr__을 대신 써요", K3, 2))
-o.append(caption("주문 확인 메일처럼 고객에게 보여 줄 글자가 따로 필요할 때 __str__을 추가해요.", 920, 3))
-W("r-only", o, "이번에는 __str__ 없이 __repr__만 만들었어요. __str__이 없으면 print는 __repr__을 대신 써서, print(a)에서도 Product('연필', 1000)이 나왔어요. 반대로 __str__만 있으면 리스트 안이나 셀 마지막 줄에서는 대신 쓰지 않아서 3파트 첫 장처럼 낯선 글자가 나와요. 그래서 하나만 만든다면 더 많은 곳에서 값이 보이는 __repr__을 만들어요. 주문 확인 메일처럼 고객에게 보여 줄 글자가 따로 필요할 때 __str__을 추가해요." + REAL)
+o.append(caption("주문 확인 메일처럼 고객이 읽을 문구가 따로 필요할 때 __str__을 추가해요.", 920, 3))
+W("r-only", o, "이번에는 __str__ 없이 __repr__만 만들었어요. __str__이 없으면 print에서도 __repr__이 대신 호출돼서, print(a)에서도 Product('연필', 1000)이 나왔어요. 반대로 __str__만 있으면 셀 마지막 줄과 리스트 안에서는 __str__을 대신 쓰지 않아서 3파트 첫 장처럼 주소가 나와요. 그래서 하나만 만든다면 더 많은 곳에서 값이 보이는 __repr__을 만들어요. 주문 확인 메일처럼 고객이 읽을 문구가 따로 필요할 때 __str__을 추가해요.")
 
-o = [sec("r-more")] + head("3. __repr__ · 참고, 읽기만", "len과 +도 정해진 이름의 메서드를 호출해요", GRAY)
+o = [sec("r-more")] + head("3. __repr__ · 참고, 읽기만", "len과 +에서 호출되는 메서드", GRAY)
 FS = 36
 c8 = {"id": "c-r8", "lines": ["print(len([1, 2, 3]))", "print([1, 2, 3].__len__())", "print(3 + 4)", "print((3).__add__(4))"], "n": 8, "out": ["3", "3", "7", "7"]}
 o += cell(c8, 96, 230, 960, FS)
 o.append(hl(96, 230, 960, 0, 2, "skip", 1, FS))
-o.append(tag(1100, ly(230, 0.5, FS), "len은 리스트의 __len__을 호출해요", SUB, 1))
+o.append(tag(1100, ly(230, 0.5, FS), "len에서는 리스트의 __len__", SUB, 1))
 o.append(hl(96, 230, 960, 2, 2, "skip", 2, FS))
-o.append(tag(1100, ly(230, 2.5, FS), "+는 숫자의 __add__를 호출해요", SUB, 2))
-o.append(caption("따라 입력하지 않아도 돼요. 이 과정에서 직접 만드는 건 __init__, __str__, __repr__ 세 개예요.", 880, 3))
-W("r-more", o, "참고로 읽기만 하는 장이에요. 앞뒤에 밑줄이 두 개씩 붙은 메서드는 더 있어요. len을 호출하면 파이썬은 리스트의 __len__을, 더하기를 하면 숫자의 __add__를 찾아 호출해요. 직접 호출해도 같은 결과가 나와요. 지금까지 써 온 len과 더하기도 print와 같은 방식으로 정해진 이름의 메서드를 찾고 있었어요. 이 과정에서는 __init__, __str__, __repr__ 세 개만 직접 만들고, 나머지는 있다는 것만 알아 두면 돼요." + REAL)
+o.append(tag(1100, ly(230, 2.5, FS), "+에서는 숫자의 __add__", SUB, 2))
+o.append(caption("따라 입력하지 않아도 돼요. 이 과정에서는 __init__, __str__, __repr__만 직접 만들어요.", 880, 3))
+W("r-more", o, "참고로 읽기만 하는 장이에요. 이름 앞뒤에 밑줄이 두 개씩 붙은 메서드는 더 있어요. len에 리스트를 넣으면 리스트의 __len__이, 숫자끼리 더하면 숫자의 __add__가 호출돼요. 두 메서드를 직접 호출해도 결과가 같아요. 이 과정에서는 __init__, __str__, __repr__ 세 개만 직접 만들어요. 나머지는 이름 앞뒤의 밑줄을 보고 파이썬이 호출하는 메서드라는 것만 알아보면 돼요.")
 
 # ---------- part 4 ----------
-o = [sec("l-for")] + head(EB4, "상품 여러 개를 리스트에 담아 하나씩 출력해요", K4)
+o = [sec("l-for")] + head(EB4, "리스트에 담은 상품을 for로 하나씩 출력해요", K4)
 FS = 28
 LB = B_INIT + [""] + B_STR + [""] + B_REPR + ["", 'products = [Product("연필", 1000), Product("지우개", 1200), Product("자", 1500)]', "for p in products:", "    print(p)"]
 cl1 = {"id": "c-l1", "lines": LB, "n": 1, "out": ["연필 1,000원", "지우개 1,200원", "자 1,500원"]}
@@ -534,26 +533,26 @@ o += cell(cl1, 96, 196, 1500, FS)
 for k, i in enumerate([12, 13, 12, 13]):
     o.append(run(k + 1, 96 + 87, 196 + 10 + i * LH(FS), 1500 - 89, LH(FS)))
 o.append(run_off(5))
-o.append(tag(cx(96, "for p in products:", FS) + 40, ly(196, 12, FS), "하나씩 꺼내 print", GR, 1))
-o.append(tag(cx(96, "지우개 1,200원", FS) + 50, oy(196, 14, 1, FS), "p는 상품 하나라서 __str__을 써요", K4, 5))
-W("l-for", o, "__str__과 __repr__이 모두 있는 클래스로 상품 세 개를 만들어 리스트에 담아요. for로 하나씩 꺼내 print하면 p는 상품 하나라서 __str__이 반환한 글자가 나와요. 13강의 실습에서는 intro()를 호출했는데, 이제는 print(p)만 적어도 돼요. 이 셀의 products를 다음 두 장에서 계속 써요. 이 파트는 새 커널에서 시작해서 셀 번호가 [1]부터예요." + REAL, ("p4", "상품 여러 개 다루기"))
+o.append(tag(cx(96, "for p in products:", FS) + 40, ly(196, 12, FS), "하나씩 꺼내서 print", GR, 1))
+o.append(tag(cx(96, "지우개 1,200원", FS) + 50, oy(196, 14, 1, FS), "p는 상품 하나라서 __str__", K4, 5))
+W("l-for", o, "__str__과 __repr__이 모두 있는 클래스로 상품 세 개를 만들어 리스트에 담았어요. for로 하나씩 꺼내 print하면, p는 상품 하나라서 __str__이 반환한 문자열이 나와요. 13강 실습에서는 p.intro()를 호출했지만 이제 print(p)만 적어도 돼요. 이 셀에서 만든 products는 다음 두 장에서도 계속 써요. 이 파트는 새 커널에서 시작해서 셀 번호가 [1]부터예요.", ("p4", "상품 여러 개 다루기"))
 
-o = [sec("l-comp")] + head(EB4, "12강의 컴프리헨션으로 이름만, 가격만, 비싼 상품만", K4)
+o = [sec("l-comp")] + head(EB4, "컴프리헨션으로 이름, 가격, 비싼 상품만 골라내기", K4)
 FS = 40
 cl2 = {"id": "c-l2", "lines": ["print([p.name for p in products])", "print(sum([p.price for p in products]))", "print([p for p in products if p.price >= 1200])"], "n": 2,
        "out": ["['연필', '지우개', '자']", "3700", "[Product('지우개', 1200), Product('자', 1500)]"]}
 TC = 236
 cl2["oattrs"] = ["", COUNT(2)]     # the sum counts up to 3700 when its tag comes in
 o += cell(cl2, 96, TC, 1300, FS)
-for i, t in enumerate(["이름만 모아요", "가격만 모아 sum에 넘겨요", "비싼 상품을 객체 그대로"]):
+for i, t in enumerate(["이름만 모아요", "가격만 모아 더해요", "1,200원 이상인 상품"]):
     o.append(tag(1430, ly(TC, i, FS), t, K4, i + 1))
 y2 = oy(TC, 3, 2, FS)
 o.append(underline(4, 201, int(cx(96, cl2["out"][2], FS)), int(y2 + 26), TEAL))
-o.append(tag(cx(96, cl2["out"][2], FS) + 50, y2, "리스트 안이라 __repr__", K3, 4))
-o.append(caption("__repr__이 없었다면 마지막 줄에는 <... object at 0x...>만 나왔을 거예요.", 820, 5))
-W("l-comp", o, "12강의 컴프리헨션을 상품 리스트에 써요. p.name으로 이름만 모으고, p.price로 가격만 모아 sum에 넘겼어요. 마지막 줄은 1,200원 이상인 상품 객체를 골라 새 리스트에 담아요. 이 리스트를 print하면 안의 상품은 __repr__로 보여요. __repr__을 만들지 않았다면 어떤 상품이 골라졌는지 출력만 보고는 알 수 없어요." + REAL)
+o.append(tag(cx(96, cl2["out"][2], FS) + 50, y2, "리스트 안이라서 __repr__", K3, 4))
+o.append(caption("__repr__이 없었다면 마지막 줄에 <... object at 0x...>만 나왔을 거예요.", 820, 5))
+W("l-comp", o, "12강의 컴프리헨션을 상품 리스트에 써요. 첫 줄에서는 p.name으로 이름만 모았고, 둘째 줄에서는 p.price로 가격만 모아 sum으로 더했어요. 마지막 줄에서는 가격이 1,200원 이상인 상품 객체를 골라 새 리스트에 담았어요. 이 리스트를 print하면 안에 든 상품마다 __repr__이 호출돼요. __repr__을 만들지 않았다면 어떤 상품을 골랐는지 출력만 보고는 알 수 없어요.")
 
-o = [sec("l-sort")] + head(EB4, "11강의 key=lambda로 가격순 정렬과 가장 비싼 상품", K4)
+o = [sec("l-sort")] + head(EB4, "가격순으로 정렬하고 가장 비싼 상품 찾기", K4)
 FS = 32
 cl3 = {"id": "c-l3", "lines": ["print(sorted(products, key=lambda p: p.price, reverse=True))", "print(max(products, key=lambda p: p.price))"], "n": 3,
        "out": ["[Product('자', 1500), Product('지우개', 1200), Product('연필', 1000)]", "자 1,500원"]}
@@ -564,16 +563,16 @@ cl4 = {"id": "c-l4", "lines": ["print(sorted(products))"], "n": 4, "out": ["Type
 o += cell(cl4, 96, T4, 1728, FS, attrs=' data-build-in="rise order 2"', box_w=1215)
 ye = oy(T4, 1, 0, FS)
 o.append(box(3, 193, int(ye - 23), int(tw(cl4["out"][0], FS)) + 16, 46, RED))
-o.append(tag(cx(96, "print(sorted(products))", FS) + 40, ly(T4, 0, FS), "상품끼리는 무엇으로 비교할지 정해져 있지 않아요", RED, 3))
+o.append(tag(cx(96, "print(sorted(products))", FS) + 40, ly(T4, 0, FS), "상품끼리 비교할 기준이 없어요", RED, 3))
 o.append(fix(96, 760, "sorted(products)", "sorted(products, key=lambda p: p.price)", 4))
-W("l-sort", o, "11강에서 배운 key=lambda를 상품에 써요. 가격으로 비교하라고 정해 주면 비싼 순으로 정렬되고, max로 가장 비싼 상품을 고를 수 있어요. key 없이 sorted를 호출하면 TypeError가 나요. 숫자끼리는 크기를 비교할 수 있지만, 상품끼리는 이름으로 비교할지 가격으로 비교할지 정해져 있지 않기 때문이에요. max가 반환한 값은 상품 하나라서 print가 __str__의 글자를 출력했어요." + REAL)
+W("l-sort", o, "11강에서 배운 key=lambda를 상품에도 써요. 비교할 값을 가격으로 정하면 비싼 순서로 정렬하고, max로 가장 비싼 상품을 찾을 수 있어요. max가 반환한 값은 상품 하나라서 print에서 __str__이 호출됐어요. 반면 key 없이 sorted를 호출하면 TypeError가 나요. 숫자끼리는 크기를 비교할 수 있지만, 상품끼리 비교할 때는 이름을 볼지 가격을 볼지 정해져 있지 않기 때문이에요.")
 
-o = [sec("st-sell")] + head(EB4, "메서드로 재고와 판매 개수를 바꿔요", K4)
+o = [sec("st-sell")] + head(EB4, "판매할 때마다 재고를 줄이는 메서드", K4)
 FS = 27
 SS = ["class Inventory:", "    def __init__(self, name, stock):", "        self.name = name", "        self.stock = stock", "        self.sold = 0", "", "    def sell(self, qty):", "        self.stock = self.stock - qty", "        self.sold = self.sold + qty", "", "    def __str__(self):", '        return f"{self.name}: 남은 {self.stock}개, 판매 {self.sold}개"', "", 's = Inventory("연필", 10)', "print(s)", "s.sell(3)", "print(s)"]
 o += cell({"id": "c-st1", "lines": SS, "n": 5, "out": ["연필: 남은 10개, 판매 0개", "연필: 남은 7개, 판매 3개"]}, 96, 176, 1200, FS)
 o.append(hl(96, 176, 1200, 6, 3, "mark", 1, FS))
-o.append(tag(cx(96, "        self.stock = self.stock - qty", FS) + 40, ly(176, 7.5, FS), "값 바꾸기", BL, 1, size=26))
+o.append(tag(cx(96, "        self.stock = self.stock - qty", FS) + 40, ly(176, 7.5, FS), "속성 바꾸기", BL, 1, size=26))
 # the state of s: two value cells that change on the step sell(3) runs (text() flashes the new value)
 SX = 1350
 o.append(f'<div data-build-in="rise order 2" style="position:absolute;left:{SX}px;top:196px;width:474px;display:flex;flex-direction:column;gap:18px">'
@@ -587,47 +586,47 @@ o.append(f'<div data-build-in="rise order 2" style="position:absolute;left:{SX}p
 o.append(set_text(3, "ss-when", "sell(3) 뒤 s의 상태"))
 o.append(set_text(3, "ss-stock", "7"))
 o.append(set_text(3, "ss-sold", "3"))
-o.append(p(f"position:absolute;left:{SX}px;top:510px;width:474px;font-size:28px;font-weight:700;line-height:1.5;color:{INK}", "바뀐 값은 객체에 남아 있어요. 객체가 지금 가진 값을 상태라고 해요.", ' data-build-in="rise order 4"'))
-W("st-sell", o, "상품의 재고를 관리하는 클래스를 만들어요. 재고는 객체를 만들 때 받고, 판매 개수는 13강에서 본 것처럼 0에서 시작해요. sell 메서드는 판 개수만큼 재고를 빼고 판매 개수를 더해요. 바뀐 값은 객체에 남아 있어서 다음에 sell을 호출하면 거기서 이어서 계산해요. 이렇게 객체가 지금 가지고 있는 값을 상태라고 해요. __str__이 있어서 print(s)만 적어도 지금 상태가 보여요." + REAL)
+o.append(p(f"position:absolute;left:{SX}px;top:510px;width:474px;font-size:28px;font-weight:700;line-height:1.5;color:{INK}", "바뀐 값은 객체에 남아 있어요. 속성에 지금 들어 있는 값을 상태라고 해요.", ' data-build-in="rise order 4"'))
+W("st-sell", o, "상품의 재고를 관리하는 클래스를 만들어요. 재고는 객체를 만들 때 인자로 받고, 판매 개수는 13강의 적립 점수처럼 0에서 시작해요. sell 메서드에서는 판매한 개수만큼 재고를 줄이고 판매 개수를 늘려요. 바뀐 값은 객체에 남아 있어서, 다음에 sell을 호출하면 남은 재고에서 이어서 계산해요. 이처럼 객체의 속성에 지금 들어 있는 값을 상태라고 해요. __str__에 재고와 판매 개수를 적어 둬서 print(s)만 적어도 지금 상태가 나와요.")
 
 o = [sec("st-if")] + head(EB4, "재고가 모자라면 팔지 않게 if로 막아요", K4)
 SI = ["class Inventory:", "    def __init__(self, name, stock):", "        self.name = name", "        self.stock = stock", "        self.sold = 0", "", "    def sell(self, qty):", "        if qty > self.stock:", '            return "재고가 모자라요"', "        self.stock = self.stock - qty", "        self.sold = self.sold + qty", '        return "판매 완료"', "", 's = Inventory("연필", 5)', "print(s.sell(3))", "print(s.sell(4))", "print(s.stock, s.sold)"]
 o += cell({"id": "c-st2", "lines": SI, "n": 6, "out": ["판매 완료", "재고가 모자라요", "2 3"]}, 96, 176, 1200, FS)
 o.append(hl(96, 176, 1200, 7, 2, "err", 1, FS))
-o.append(tag(cx(96, '            return "재고가 모자라요"', FS) + 40, ly(176, 7.5, FS), "6강의 if로 막기", RED, 1, size=26))
+o.append(tag(cx(96, '            return "재고가 모자라요"', FS) + 40, ly(176, 7.5, FS), "재고보다 많으면 끝내기", RED, 1, size=26))
 OX = 520
-for j, (t, c) in enumerate([("5개 중 3개를 팔았어요", GR), ("4개는 재고보다 많아서 return에서 끝나요", RED), ("남은 2개, 판매 3개 그대로", GR)]):
+for j, (t, c) in enumerate([("5개 중 3개를 팔았어요", GR), ("4개는 남은 2개보다 많아서 return에서 끝나요", RED), ("재고 2개, 판매 3개 그대로예요", GR)]):
     o.append(tag(OX, oy(176, 17, j, FS), t, c, j + 2, size=26).replace("<p ", "<p" + DIM("st-if") + " ", 1))
-W("st-if", o, "재고보다 많이 팔면 재고가 마이너스가 돼요. sell 안에 6강의 if를 넣어서, 재고가 모자라면 글자를 return하고 바로 끝나게 했어요. 8강에서 배운 대로 return을 만나면 아래 줄은 실행하지 않아서 재고와 판매 개수가 바뀌지 않아요. 3개를 팔고 남은 2개는 그대로예요. 재고를 바꾸는 코드가 sell 안에 있으니 확인하는 코드도 한 번만 적으면 돼요." + REAL)
+W("st-if", o, "앞 장의 sell에서는 재고보다 많이 팔면 재고가 마이너스가 돼요. 그래서 6강의 if를 넣어, 재고보다 많이 팔려고 하면 안내 문구를 return하고 끝나게 했어요. 8강에서 배운 대로 return을 만나면 아래 줄은 실행되지 않으니 재고와 판매 개수가 바뀌지 않아요. 5개 중 3개를 판 다음 4개를 더 팔려고 하면 재고는 2개 그대로예요. 재고를 바꿀 때 항상 sell을 호출하면, 확인하는 코드를 다른 곳에 또 적지 않아도 돼요.")
 
 # ---------- part 5: the bad line, the error, one reading tag, the fix ----------
 FS = 30
-o = [sec("t-print")] + head(EB5, "__str__ 안에서 print하면 returned non-string", K5)
+o = [sec("t-print")] + head(EB5, "return 대신 print를 쓴 __str__", K5)
 ct = {"id": "c-t1", "lines": B_INIT + ["", "    def __str__(self):", '        print(self.name, self.price, "원")', ""] + AB + ["print(a)"], "n": 1, "out": ["연필 1000 원", "TypeError: __str__ returned non-string (type NoneType)"], "err": True, "oids": ["", "tp-err"]}
 o += cell(ct, 96, 196, 1300, FS)
 o.append(hl(96, 196, 1300, 6, 1, "err", 1, FS))
 o.append(tag(cx(96, ct["lines"][6], FS) + 40, ly(196, 6, FS), "return이 없어요", RED, 1))
 ye = oy(196, 11, 1, FS)
 o.append(box(2, 193, int(ye - 20), int(tw(ct["out"][1], FS)) + 16, 40, RED))
-o.append(tag(cx(96, ct["out"][1], FS) + 60, ye, "글자 대신 None을 반환", RED, 2))
+o.append(tag(cx(96, ct["out"][1], FS) + 60, ye, "문자열 대신 None을 반환", RED, 2))
 o.append(shake(2, "tp-err"))     # the one shake of the deck: the moment print(a) fails
 o += morph_fix("tp-bad", 96, 860, [("p", "print("), ("f", "self.name"), ("c", ", "), ("g", "self.price"), ("d", ", "), ("q1", '"'), ("s", "원"), ("q2", '"'), ("e", ")")],
                [("r", "return "), ("o", 'f"{'), ("f", "self.name"), ("m", "} {"), ("g", "self.price"), ("n", "}"), ("s", "원"), ("q2", '"')], 3, 4)
-W("t-print", o, "__str__을 만들 때 가장 많이 하는 실수예요. return 대신 print를 썼어요. 출력을 보면 연필 1000 원이 먼저 나오고 바로 TypeError가 나요. __str__ 안의 print는 실행됐지만, 반환한 값이 글자가 아니라 None이었기 때문이에요. 8강에서 배운 대로 return이 없는 함수는 None을 반환해요. __str__과 __repr__은 꼭 글자를 return해야 해요. 파이썬 3.15부터는 같은 오류가 Product.__str__() must return a str, not NoneType으로 나와요. 이 파트는 새 커널에서 시작해서 셀 번호가 [1]부터예요." + REAL, ("p5", "오류와 함정"))
+W("t-print", o, "__str__을 만들 때 자주 하는 실수예요. return 대신 print를 썼어요. 출력을 보면 연필 1000 원이 먼저 나오고 바로 TypeError가 나요. __str__ 안의 print는 실행됐지만, 반환한 값이 문자열이 아니라 None이었기 때문이에요. 8강에서 배운 대로 return이 없는 함수는 None을 반환해요. __str__과 __repr__에서는 꼭 문자열을 return해야 해요. 파이썬 3.15부터는 같은 오류가 Product.__str__() must return a str, not NoneType으로 나와요. 이 파트는 새 커널에서 시작해서 셀 번호가 [1]부터예요.", ("p5", "오류와 함정"))
 
-o = [sec("t-int")] + head(EB5, "숫자를 반환해도 returned non-string", K5)
+o = [sec("t-int")] + head(EB5, "숫자를 반환해도 같은 TypeError가 나요", K5)
 ct = {"id": "c-t2", "lines": B_INIT + ["", "    def __str__(self):", "        return self.price", ""] + AB + ["print(a)"], "n": 2, "out": ["TypeError: __str__ returned non-string (type int)"], "err": True}
 o += cell(ct, 96, 196, 1300, FS)
 o.append(hl(96, 196, 1300, 6, 1, "err", 1, FS))
-o.append(tag(cx(96, ct["lines"][6], FS) + 40, ly(196, 6, FS), "가격 숫자를 그대로 반환", RED, 1))
+o.append(tag(cx(96, ct["lines"][6], FS) + 40, ly(196, 6, FS), "가격을 숫자 그대로 반환", RED, 1))
 ye = oy(196, 11, 0, FS)
 xa = cx(96, "TypeError: __str__ returned non-string ", FS)
 o.append(underline(2, int(xa), int(xa + tw("(type int)", FS)), int(ye + 18), RED))
-o.append(tag(cx(96, ct["out"][0], FS) + 50, ye, "int = 숫자", RED, 2))
+o.append(tag(cx(96, ct["out"][0], FS) + 50, ye, "정수(int)를 반환했어요", RED, 2))
 o += morph_fix("ti-bad", 96, 830, [("r", "return "), ("v", "self.price")], [("r", "return "), ("o", 'f"{'), ("v", "self.price"), ("w", '}원"')], 3, 4)
-W("t-int", o, "이번에는 return은 했는데 가격 숫자를 그대로 반환했어요. 오류 끝의 type int가 숫자를 반환했다는 뜻이에요. __str__과 __repr__은 글자를 반환해야 해요. 1강에서 배운 str()로 바꿔 return str(self.price)라고 적거나, 화면처럼 f-string에 넣어서 반환해요." + REAL)
+W("t-int", o, "이번에는 return을 적었지만 가격을 숫자 그대로 반환했어요. 오류 끝에 나온 type int는 반환한 값이 정수라는 뜻이에요. __str__과 __repr__에서는 문자열을 반환해야 해요. 1강에서 배운 str()로 바꿔 return str(self.price)라고 적거나, 화면처럼 f-string에 넣어서 반환해요.")
 
-o = [sec("t-under")] + head(EB5, "밑줄이 하나씩이면 오류 없이 무시돼요", K5)
+o = [sec("t-under")] + head(EB5, "밑줄을 하나씩만 붙이면 호출되지 않아요", K5)
 ct = {"id": "c-t3", "lines": B_INIT + ["", "    def _str_(self):", '        return f"{self.name} {self.price:,}원"', ""] + AB + ["print(a)"], "n": 3, "out": ["<__main__.Product object at 0x7fc8a2a6bcb0>"]}
 o += cell(ct, 96, 196, 1300, FS)
 y5 = ly(196, 5, FS)
@@ -635,22 +634,22 @@ xs = cx(96, "    def ", FS)
 o.append(box(1, int(xs - 4), int(y5 - 21), int(tw("_str_", FS)) + 8, 42, RED))
 o.append(tag(cx(96, ct["lines"][5], FS) + 40, y5, "밑줄이 하나씩이에요", RED, 1))
 yo = oy(196, 11, 0, FS)
-o.append(tag(cx(96, ct["out"][0], FS) + 50, yo, "오류 없이 기본 모양", RED, 2))
+o.append(tag(cx(96, ct["out"][0], FS) + 50, yo, "오류 없이 주소가 나와요", RED, 2))
 us = lambda: f'<span{MARK(4)} style="color:{GR};background:#BFE5CC;border-radius:4px">_</span>'
 o.append(fix(96, 830, "def _str_(self):", "def _" + us() + "str_" + us() + "(self):", 3, raw=True))
-W("t-under", o, "밑줄을 하나씩만 적었어요. 13강의 __init__에서는 TypeError가 났는데, 이번에는 오류가 안 나요. 파이썬이 print할 때 __str__을 찾았지만 없어서 기본 모양을 쓴 거예요. _str_은 이름이 비슷할 뿐 우리가 지은 다른 메서드와 똑같이 다뤄요. __str__을 만들었는데도 낯선 글자가 나오면 밑줄 개수부터 확인하세요." + REAL)
+W("t-under", o, "이름에 밑줄을 하나씩만 붙였어요. 13강에서 __init__의 밑줄을 하나씩만 붙였을 때는 TypeError가 났는데, 이번에는 오류가 나지 않아요. print할 때 파이썬이 __str__을 찾았지만 클래스에 없어서 기본 모양이 나왔어요. _str_은 이름이 비슷해도 intro처럼 우리가 지은 메서드라서, 직접 호출하지 않으면 실행되지 않아요. __str__을 만들었는데도 주소가 나오면 밑줄 개수부터 확인하세요.")
 
-o = [sec("t-plus")] + head(EB5, "글자에 객체를 바로 더하면 can only concatenate", K5)
+o = [sec("t-plus")] + head(EB5, "문자열에 객체를 바로 더했을 때", K5)
 ct = {"id": "c-t4", "lines": B_INIT + [""] + B_STR + [""] + AB + ['print("주문: " + a)'], "n": 4, "out": ['TypeError: can only concatenate str (not "Product") to str'], "err": True}
 o += cell(ct, 96, 196, 1300, FS)
 o.append(hl(96, 196, 1300, 10, 1, "err", 1, FS))
-o.append(tag(cx(96, ct["lines"][10], FS) + 40, ly(196, 10, FS), "더하기는 __str__을 호출하지 않아요", RED, 1))
+o.append(tag(cx(96, ct["lines"][10], FS) + 40, ly(196, 10, FS), "더하기에서는 __str__이 호출되지 않아요", RED, 1))
 ye = oy(196, 11, 0, FS)
 o.append(underline(2, 201, int(cx(96, ct["out"][0], FS)), int(ye + 18), RED))
 sa = lambda s: f'<span{MARK(4)} style="color:{GR};background:#BFE5CC;border-radius:4px">{s}</span>'
 o.append(fix(96, 820, '"주문: " + a', e('"주문: " + ') + sa("str(") + "a" + sa(")"), 3, raw=True))
 o.append(caption('f"주문: {a}"나 print("주문:", a)처럼 적으면 __str__이 호출돼요.', 920, 5))
-W("t-plus", o, "__str__을 만들었으니 글자에 바로 더해도 될 것 같지만 TypeError가 나요. 글자에는 글자만 더할 수 있고, 더하기는 객체를 글자로 바꿔 주지 않아요. 2파트에서 본 것처럼 str(a)로 먼저 바꾸거나, f-string 중괄호에 넣거나, print에 쉼표로 넘기면 __str__이 호출돼요. 1강에서 글자와 숫자를 더할 때 난 오류도 같은 까닭이에요." + REAL)
+W("t-plus", o, "__str__을 만들었으니 문자열에 바로 더해도 될 것 같지만 TypeError가 나요. 문자열에는 문자열만 더할 수 있고, 더하기에서는 객체가 저절로 문자열로 바뀌지 않아요. 2파트에서 본 것처럼 str(a)로 먼저 바꾸거나, f-string 중괄호에 넣거나, print에 쉼표로 넘기면 __str__이 호출돼요. 1강에서 문자열과 숫자를 더했을 때 오류가 난 것도 같은 이유예요.")
 
 # ---------- part 6 ----------
 XS = ["class Inventory:", "    def __init__(self, name, price, stock):", "        self.name = name", "        self.price = price", "        self.stock = stock", "        self.sold = 0", "", "    def sell(self, qty):", "        if qty > self.stock:", '            return f"{self.name} 재고가 모자라요"', "        self.stock = self.stock - qty", "        self.sold = self.sold + qty", '        return f"{self.name} {qty}개 판매"', "", "    def __str__(self):", '        return f"{self.name}: 판매 {self.sold}개, 매출 {self.sold * self.price:,}원"']
@@ -658,50 +657,50 @@ XS2 = ['pencil = Inventory("연필", 1000, 20)', 'eraser = Inventory("지우개"
 FS = 28
 o = [sec("x-stall")] + head(EB6, "상품 재고 관리 ①: 재고 클래스 만들기", K6)
 o += cell({"id": "c-x1", "lines": XS, "n": 1}, 96, 176, 1728, FS)
-for k, (i, n, t, c) in enumerate([(1, 5, "__init__: 값 세 개, 판매는 0", BL), (7, 6, "sell: if로 막고 상태 바꾸기", RED), (14, 2, "__str__: 매출 글자", GR)]):
+for k, (i, n, t, c) in enumerate([(1, 5, "__init__: 판매 개수는 0부터", BL), (7, 6, "sell: 재고 확인하고 줄이기", RED), (14, 2, "__str__: 판매와 매출", GR)]):
     yt = 176 + 10 + i * LH(FS)
     o.append(spot(k + 1, 183, yt, 1638, n * LH(FS), pad=8, r=10))
     o.append(p(f"position:absolute;left:1430px;top:{yt + 4:.0f}px;width:370px;text-align:right;font-size:26px;font-weight:700;line-height:1.45;color:{c}", e(t), f' data-build-in="fade order {k + 1}"'))
 o.append(spot_off(4))
-o.append(caption("출력이 없는 셀이에요. 클래스를 정의하기만 했어요.", 900, 4))
-W("x-stall", o, "상품의 재고와 매출을 관리하는 코드를 두 장에 걸쳐 만들어요. 먼저 클래스를 한 덩어리씩 짚어 봐요. __init__은 이름, 가격, 재고를 받고 판매 개수는 0에서 시작해요. sell은 4파트처럼 재고를 확인하고, 팔 수 있으면 상태를 바꾼 뒤 글자를 return해요. __str__은 판매 개수와 가격을 곱한 매출을 천 단위 콤마로 보여 줘요. 이 셀은 클래스를 정의하기만 해서 출력이 없어요. 이 파트는 새 커널에서 시작해서 셀 번호가 [1]부터예요." + REAL, ("p6", "실습"))
+o.append(caption("클래스를 정의하기만 해서 출력이 없어요.", 900, 4))
+W("x-stall", o, "상품의 재고와 매출을 관리하는 코드를 두 장에 걸쳐 만들어요. 먼저 클래스를 메서드별로 짚어 봐요. __init__에서는 이름, 가격, 재고를 인자로 받고 판매 개수는 0으로 정해요. sell에서는 4파트처럼 재고를 먼저 확인하고, 팔 수 있으면 재고와 판매 개수를 바꾼 뒤 결과를 문자열로 return해요. __str__에서는 판매 개수와, 판매 개수에 가격을 곱한 매출을 보여 줘요. 매출에는 천 단위 콤마를 넣었어요. 이 셀은 클래스를 정의하기만 해서 출력이 없어요. 이 파트는 새 커널에서 시작해서 셀 번호가 [1]부터예요.", ("p6", "실습"))
 
-o = [sec("x-stall2")] + head(EB6, "상품 재고 관리 ②: 팔고, 막고, 매출 출력하기", K6)
+o = [sec("x-stall2")] + head(EB6, "상품 재고 관리 ②: 판매하고 매출 출력하기", K6)
 FS = 30
 o += cell({"id": "c-x1b", "lines": XS2, "n": 2, "out": ["연필 5개 판매", "지우개 재고가 모자라요", "지우개 4개 판매", "연필: 판매 5개, 매출 5,000원", "지우개: 판매 4개, 매출 4,800원"]}, 96, 176, 880, FS)
 rows_, ys = plain_rows(1060, 196, 764, [["만든 직후", "20", "10"], ["pencil.sell(5)", "15", "10"], ["eraser.sell(12)", "15", "10"], ["eraser.sell(4)", "15", "6"]],
                        [300, 180, 220], order0=1, rh=84, head_=["실행한 코드", "연필 재고", "지우개 재고"], fs=30)
 o += rows_
 o.append(box(5, 1050, ys[2] + 8, 774, 68, RED))
-o.append(p(f"position:absolute;left:1060px;top:{ys[3] + 110}px;width:764px;font-size:28px;font-weight:700;line-height:1.5;color:{RED}", "12개는 재고 10개보다 많아서 if에서 return했어요. 재고는 그대로예요.", ' data-build-in="rise order 5"'))
-o.append(caption("__init__으로 만들고, 메서드로 상태를 바꾸고, if로 막고, __str__로 출력했어요.", 900, 6))
-W("x-stall2", o, "앞 셀에서 만든 클래스로 연필과 지우개의 재고 객체를 따로 만들었어요. 연필은 5개 팔렸어요. 지우개 12개는 재고 10개보다 많아서 막혔고, 4개는 팔렸어요. 오른쪽 표에서 줄마다 재고가 어떻게 바뀌는지 보세요. 마지막에는 상품마다 판매 개수와 매출을 출력해요. __str__이 있어서 print(pencil)만 적어도 돼요." + REAL)
+o.append(p(f"position:absolute;left:1060px;top:{ys[3] + 110}px;width:764px;font-size:28px;font-weight:700;line-height:1.5;color:{RED}", "12개는 재고 10개보다 많아서 팔지 않았어요. 재고는 그대로예요.", ' data-build-in="rise order 5"'))
+o.append(caption("print(pencil)만 적어도 __str__에 적은 판매 개수와 매출이 나와요.", 900, 6))
+W("x-stall2", o, "앞 셀에서 만든 클래스로 연필과 지우개의 재고 객체를 따로 만들었어요. 연필은 5개를 팔았어요. 지우개는 12개를 팔려고 했지만 재고 10개보다 많아서 막혔고, 다음에 4개를 팔았어요. 코드를 한 줄씩 실행할 때마다 재고가 어떻게 바뀌는지 오른쪽 표에서 확인하세요. 마지막 두 줄에서는 상품마다 판매 개수와 매출을 출력했어요. 막힌 12개는 판매 개수에 들어가지 않아서 지우개 매출은 4,800원이에요.")
 
-o = [sec("x-menu")] + head(EB6, "노트 상품 목록: 고객용 줄 맞춤과 개발자용 확인", K6)
+o = [sec("x-menu")] + head(EB6, "노트 상품 목록: 고객용 출력과 개발자용 출력", K6)
 FS = 27
 XM = ["class Notebook:", "    def __init__(self, name, price):", "        self.name = name", "        self.price = price", "", "    def __str__(self):", '        return f"{self.name:<7}{self.price:>6,}원"', "", "    def __repr__(self):", "        return f\"Notebook('{self.name}', {self.price})\"", "", 'products = [Notebook("lined", 5000), Notebook("grid", 4000), Notebook("plain", 4500)]', "for n in sorted(products, key=lambda n: n.price):", "    print(n)", "print([n for n in products if n.price < 5000])"]
 o += cell({"id": "c-x2", "lines": XM, "n": 3, "out": ["grid    4,000원", "plain   4,500원", "lined   5,000원", "[Notebook('grid', 4000), Notebook('plain', 4500)]"]}, 96, 176, 1560, FS)
 o.append(hl(96, 176, 1560, 5, 2, "run", 1, FS))
 o.append(tag(cx(96, XM[9], FS) + 40, ly(176, 5.5, FS), "고객용: 2강의 칸 맞추기", GR, 1, size=26))
 o.append(hl(96, 176, 1560, 8, 2, "mark", 2, FS))
-o.append(tag(cx(96, XM[9], FS) + 40, ly(176, 8.5, FS), "개발자용: 코드 모양", BL, 2, size=26))
+o.append(tag(cx(96, XM[9], FS) + 40, ly(176, 8.5, FS), "개발자용: 다시 만드는 코드", BL, 2, size=26))
 mx = cx(96, "lined   5,000원", FS) + 60
 o.append(f'<div data-build-in="fade order 3" style="position:absolute;left:{mx - 30:.0f}px;top:{oy(176, 15, 0, FS) - 18:.0f}px;width:6px;height:{LH(FS) * 2 + 36:.0f}px;border-radius:3px;background:{GR}"></div>')
-o.append(tag(mx, oy(176, 15, 1, FS), "가격순으로 출력한 줄은 __str__", GR, 3, size=26, lead=False))
-o.append(tag(cx(96, "[Notebook('grid', 4000), Notebook('plain', 4500)]", FS) + 50, oy(176, 15, 3, FS), "골라 담은 리스트는 __repr__", BL, 4, size=26))
-W("x-menu", o, "파는 노트를 가격순으로 보여 주는 목록을 만들어요. lined는 줄 노트, grid는 모눈 노트, plain은 무지 노트예요. __str__은 2강의 칸 맞추기로 이름은 왼쪽 7칸, 가격은 오른쪽 6칸에 맞춰 고객에게 보여 줄 줄을 만들어요. __repr__은 개발자가 확인할 때 쓰는 코드 모양이에요. 11강의 sorted와 key로 가격순 정렬해 하나씩 print하면 줄을 맞춘 목록이 나오고, 12강의 컴프리헨션으로 골라 담은 리스트를 print하면 코드 모양이 나와요." + REAL)
+o.append(tag(mx, oy(176, 15, 1, FS), "하나씩 출력하면 __str__", GR, 3, size=26, lead=False))
+o.append(tag(cx(96, "[Notebook('grid', 4000), Notebook('plain', 4500)]", FS) + 50, oy(176, 15, 3, FS), "리스트로 출력하면 __repr__", BL, 4, size=26))
+W("x-menu", o, "쇼핑몰에서 파는 노트를 가격순으로 출력해요. lined는 줄 노트, grid는 모눈 노트, plain은 무지 노트예요. __str__에서는 2강의 칸 맞추기로 이름은 왼쪽 7칸, 가격은 오른쪽 6칸에 맞춰 고객이 볼 줄을 만들어요. __repr__에는 개발자가 확인할 때 볼 코드를 적었어요. 11강의 sorted와 key로 가격순으로 정렬해 하나씩 print하면 줄을 맞춘 목록이 나와요. 12강의 컴프리헨션으로 5,000원보다 싼 노트만 담은 리스트를 print하면 노트를 다시 만드는 코드가 나와요.")
 
 # ---------- wrap up: plain rows, no boxes ----------
-o = [sec("trouble")] + head("정리", "막히면 오류의 마지막 줄을 봐요", RED)
-TR = [("<__main__.Product object at 0x...>", "__str__이나 __repr__이 없거나 밑줄이 하나예요", "__repr__ 만들기"),
+o = [sec("trouble")] + head("정리", "자주 나는 오류와 고치는 법", RED)
+TR = [("<__main__.Product object at 0x...>", "__str__과 __repr__이 없거나 밑줄을 하나씩만 붙였어요", "__repr__ 만들기"),
       ("리스트 안만 <... object ...>", "__str__만 만들었어요", "__repr__도 만들기"),
-      ("TypeError: __str__ returned non-string (type NoneType)", "안에서 return 대신 print했어요", "return으로"),
-      ("TypeError: __str__ returned non-string (type int)", "숫자를 반환했어요", "str()이나 f-string"),
-      ("TypeError: can only concatenate str (not \"Product\") to str", "글자에 객체를 바로 더했어요", "str(a), f\"{a}\""),
+      ("TypeError: __str__ returned non-string (type NoneType)", "__str__ 안에서 return 대신 print를 썼어요", "문자열을 return"),
+      ("TypeError: __str__ returned non-string (type int)", "숫자를 그대로 반환했어요", "str()이나 f-string"),
+      ("TypeError: can only concatenate str (not \"Product\") to str", "문자열에 객체를 바로 더했어요", "str(a), f\"{a}\""),
       ("TypeError: '<' not supported between instances", "상품끼리 비교할 기준이 없어요", "key=lambda p: p.price"),
-      ("재고가 마이너스가 돼요", "메서드에서 값을 확인하지 않았어요", "if와 return으로 막기")]
+      ("재고가 마이너스가 돼요", "재고보다 많이 파는지 확인하지 않았어요", "if와 return으로 막기")]
 o.append(f'<div style="position:absolute;left:96px;top:196px;width:1728px;height:48px;display:flex;flex-direction:row;align-items:center;gap:24px;border-bottom:3px solid {INK}">'
-         + p(f"width:1300px;flex:none;font-size:24px;font-weight:700;color:{GRAY}", "보이는 것과 이유") + p(f"font-size:24px;font-weight:700;color:{GRAY}", "고치기") + '</div>')
+         + p(f"width:1300px;flex:none;font-size:24px;font-weight:700;color:{GRAY}", "메시지나 증상, 원인") + p(f"font-size:24px;font-weight:700;color:{GRAY}", "해결") + '</div>')
 g = []
 for i, (q, a_, cmd) in enumerate(TR):
     g.append(f'<div style="position:absolute;left:96px;top:{244 + i * 94}px;width:1728px;height:94px;display:flex;flex-direction:row;align-items:center;gap:24px;border-bottom:2px solid {HAIR}">'
@@ -710,31 +709,31 @@ for i, (q, a_, cmd) in enumerate(TR):
              + p(f"font-size:23px;color:{SUB}", e(a_)) + '</div>'
              + p(f"{'font-family:' + MONO + ';font-size:25px;' if cmd.isascii() else 'font-size:26px;'}font-weight:700;color:{GR};white-space:pre", e(cmd)) + '</div>')
 o += group(g, STAGGER(1, 90))
-o.append(caption("낯선 글자가 나오면 파이썬이 어느 메서드를 찾았는지부터 확인해요.", 944, 2))
-W("trouble", o, "이번 강의에서 자주 만나는 문제를 모았어요. 1번과 2번은 어느 메서드가 호출되는지와 관련돼요. print는 __str__, 리스트 안은 __repr__이에요. 1번에서 이름을 맞게 고쳤는데도 주소가 그대로 나오면, 클래스 셀을 실행한 뒤 객체를 다시 만들어요. 먼저 만들어 둔 a는 고치기 전 클래스로 만든 객체예요. 3번과 4번은 두 메서드가 글자를 반환하지 않아서, 5번은 글자에 객체를 바로 더해서 나는 오류예요. 6번은 11강의 key를, 7번은 6강의 if를 메서드 안에서 쓰면 해결돼요.", ("trouble", "정리"))
+o.append(caption("주소가 나오면 어느 메서드가 호출되는 코드인지부터 확인하세요.", 944, 2))
+W("trouble", o, "이번 강의에서 자주 만나는 문제를 모았어요. 1번과 2번처럼 주소가 나오면 어느 메서드가 호출되는 코드인지부터 확인해요. 상품 하나를 print하면 __str__, 리스트를 print하면 안의 상품마다 __repr__이에요. 1번에서 이름을 맞게 고쳤는데도 주소가 그대로 나오면, 클래스 셀을 실행한 뒤 객체를 다시 만들어요. 먼저 만들어 둔 a는 고치기 전 클래스로 만든 객체예요. 3번과 4번은 문자열을 반환하지 않아서, 5번은 문자열에 객체를 바로 더해서 나는 오류예요. 6번은 11강의 key로 비교할 값을 정하면 되고, 7번은 6강의 if로 재고를 먼저 확인하면 돼요.", ("trouble", "정리"))
 
 o = [sec("cheatsheet")] + [f'<h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">한 장 요약</h2>']
-CH = [("def __str__(self):", "print, str(), f-string에서 보일 글자", K2), ("def __repr__(self):", "셀 마지막 줄, 리스트 안에서 보일 글자", K3),
-      ('return f"..."', "두 메서드 모두 꼭 글자를 반환해요", K2), ("Product('연필', 1000)", "repr은 객체를 다시 만드는 코드 모양으로", K3),
-      ("str(a)", "글자로 바꿔 다른 글자와 잇기", K2), ("__repr__만", "하나만 만든다면. print도 대신 써요", K3),
-      ("key=lambda p: p.price", "상품을 가격순으로 정렬하기", K4), ("self.stock - qty", "메서드로 상태 바꾸기, if로 막기", K4)]
+CH = [("def __str__(self):", "print, str(), f-string에서 보일 문자열", K2), ("def __repr__(self):", "셀 마지막 줄, 리스트 안에서 보일 문자열", K3),
+      ('return f"..."', "두 메서드 모두 꼭 문자열을 반환해요", K2), ("Product('연필', 1000)", "__repr__에 적는, 객체를 다시 만드는 코드", K3),
+      ("str(a)", "문자열로 바꿔 다른 문자열과 잇기", K2), ("__repr__만", "하나만 만들 때. print에서도 호출돼요", K3),
+      ("key=lambda p: p.price", "상품을 가격순으로 정렬하기", K4), ("self.stock - qty", "재고 줄이기. 모자라면 if로 막기", K4)]
 g = []
 for i, (k, d, c) in enumerate(CH):
     x, y = 96 + (i % 2) * 884, 196 + (i // 2) * 150
     g.append(f'<div style="position:absolute;left:{x}px;top:{y}px;width:844px;height:150px;display:flex;flex-direction:column;justify-content:center;gap:10px;border-bottom:2px solid {HAIR}">'
              + p(f"font-family:{MONO};font-size:34px;font-weight:700;color:{c};white-space:pre", e(k)) + p(f"font-size:28px;font-weight:500;color:{INK}", e(d)) + '</div>')
 o += group(g, STAGGER(1, 90))
-o.append(p(f"position:absolute;left:96px;top:830px;width:1728px;font-size:34px;font-weight:700;line-height:1.5;color:{INK}", "__str__은 고객에게 보여 줄 글자, __repr__은 개발자가 값을 확인할 글자예요.", ' data-build-in="rise order 2"'))
-o.append(p(f"position:absolute;left:96px;top:900px;width:1728px;font-size:30px;font-weight:500;line-height:1.5;color:{SUB}", "다음: 15강에서 클래스를 상속해 강아지와 고양이 클래스를 만들어요."))
-W("cheatsheet", o, "이번 강의에서 배운 것을 한 장에 모았어요. print와 str과 f-string은 __str__을, 셀 마지막 줄과 리스트 안의 값은 __repr__을 찾아요. 둘 다 꼭 글자를 return해요. 하나만 만든다면 __repr__을 만들어요. 상품 여러 개는 11강의 key로 정렬하고, 재고 같은 상태는 메서드 안에서 바꿔요. 15강에서는 이미 만든 클래스를 바탕으로 새 클래스를 만드는 상속을 배워요.")
+o.append(p(f"position:absolute;left:96px;top:830px;width:1728px;font-size:34px;font-weight:700;line-height:1.5;color:{INK}", "고객이 읽을 문구는 __str__에, 개발자가 확인할 내용은 __repr__에 적어요.", ' data-build-in="rise order 2"'))
+o.append(p(f"position:absolute;left:96px;top:900px;width:1728px;font-size:30px;font-weight:500;line-height:1.5;color:{SUB}", "다음 15강에서는 클래스를 상속해 강아지와 고양이 클래스를 만들어요."))
+W("cheatsheet", o, "이번 강의에서 배운 내용을 한 장에 모았어요. print와 str과 f-string에서는 __str__이, 셀 마지막 줄과 리스트 안에서는 __repr__이 호출돼요. 두 메서드에서 모두 꼭 문자열을 return해야 하고, 하나만 만든다면 __repr__을 만들어요. 상품 여러 개는 11강의 key로 정렬하고, 재고 같은 상태는 메서드 안에서 바꿔요. 15강에서는 이미 만든 클래스를 바탕으로 새 클래스를 만드는 상속을 배워요.")
 
 # ---------- toc: number, title, what is inside, pages; split by hairlines ----------
 page = {sid: i + 1 for i, sid in enumerate(ORDER)}
-PARTS = [(K1, "왜 필요한가", "print했을 때 낯선 글자, 파이썬이 찾아 호출하는 메서드, 가장 짧은 __str__", "w-why", "w-min"),
-         (K2, "__str__", "상품마다 다른 글자, 호출되는 곳, intro와 비교", "s-basic", "s-intro"),
-         (K3, "__repr__", "__str__을 안 쓰는 곳, '연필'과 연필, 코드 모양, 한 장 표, 눌러 보기, 하나만 만든다면", "r-cell", "r-more"),
-         (K4, "상품 여러 개 다루기", "for, 컴프리헨션, key 정렬, 재고 바꾸기, if로 막기", "l-for", "st-if"),
-         (K5, "오류와 함정", "print를 쓴 __str__, 숫자 반환하기, 밑줄 하나, 글자 더하기", "t-print", "t-plus"),
+PARTS = [(K1, "왜 필요한가", "주소만 나오는 상품 객체, 파이썬이 호출하는 메서드, 가장 짧은 __str__", "w-why", "w-min"),
+         (K2, "__str__", "상품마다 다른 문자열, str()과 f-string, intro와 비교", "s-basic", "s-intro"),
+         (K3, "__repr__", "__str__을 쓰지 않는 곳, 연필과 '연필', __repr__ 만들기, 눌러 보기, 하나만 만든다면", "r-cell", "r-more"),
+         (K4, "상품 여러 개 다루기", "for, 컴프리헨션, 가격순 정렬, 재고 줄이기, if로 막기", "l-for", "st-if"),
+         (K5, "오류와 함정", "print를 쓴 __str__, 숫자 반환하기, 하나씩만 붙인 밑줄, 문자열에 객체 더하기", "t-print", "t-plus"),
          (K6, "실습", "상품 재고 관리 두 장, 노트 상품 목록", "x-stall", "x-menu")]
 t = [sec("toc"), f'<h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">오늘의 순서</h2>']
 g = []
@@ -746,9 +745,9 @@ for i, (c, h, s, a, b) in enumerate(PARTS):
              + p(f"flex:1;font-size:26px;line-height:1.4;color:{SUB}", e(s))
              + p(f"width:130px;flex:none;text-align:right;font-size:26px;font-weight:700;color:{GRAY}", f"{page[a]}–{page[b]}쪽") + '</div>')
 t += group(g, STAGGER(1, 90))
-t.append(p(f"position:absolute;left:96px;top:930px;font-size:26px;color:{SUB}", f"{page['ready']}쪽은 노트북 준비, {page['trouble']}–{page['cheatsheet']}쪽은 막힐 때와 한 장 요약이에요."))
+t.append(p(f"position:absolute;left:96px;top:930px;font-size:26px;color:{SUB}", f"{page['ready']}쪽은 노트북 준비, {page['trouble']}–{page['cheatsheet']}쪽은 자주 나는 오류와 한 장 요약이에요."))
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("여섯 파트로 나눴어요. 1파트는 상품 객체를 print했을 때의 문제와 파이썬이 자동으로 호출하는 메서드 그림이에요. 2파트와 3파트에서 __str__과 __repr__을 하나씩 만들고, 언제 어느 쪽이 호출되는지 표로 정리해요. 4파트는 상품 여러 개를 정렬하는 방법과 상태를 바꾸는 메서드, 5파트는 자주 나는 오류, 6파트는 재고 관리와 상품 목록 실습이에요. 파트마다 새 커널에서 위에서부터 차례로 실행해요.") + "</aside>\n</section>\n")
+    f.write("\n".join(t) + "\n<aside>" + e("여섯 파트로 나눴어요. 1파트에서는 상품 객체를 print하면 왜 주소가 나오는지, 파이썬이 자동으로 호출하는 메서드에는 무엇이 있는지 봐요. 2파트와 3파트에서 __str__과 __repr__을 하나씩 만들고, 언제 어느 쪽이 호출되는지 표로 확인해요. 4파트에서는 상품 여러 개를 정렬하고 재고를 줄이는 메서드를 만들어요. 5파트에서는 자주 나는 오류를 고치고, 6파트에서는 재고 관리와 노트 상품 목록을 만들어요. 파트가 바뀔 때마다 커널을 다시 시작하고 위에서부터 차례로 실행하세요.") + "</aside>\n</section>\n")
 
 deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-11-05T06:00:00Z"}, "lists": "css", "title": "객체를 글자로 보여 주기 (__str__, __repr__)", "order": ORDER,
         "sections": SECTIONS,

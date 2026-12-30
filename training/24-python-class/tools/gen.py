@@ -369,7 +369,6 @@ def table(left, top, w, cols, rows, order0=1, color=K3, rh=60, attrs_each=True, 
 
 K5, K5BG = RED, "#F8E6E6"
 K6, K6BG = PUR, "#ECE7F8"
-REAL = " 출력은 실제로 실행한 결과예요."
 
 def arrow(w=60, color="#C9CED8"):
     return f'<x-shape kind="arrow-right" style="width:{w}px;height:30px;flex:none;background:{color}"></x-shape>'
@@ -794,7 +793,7 @@ TX = 96 + FW + 30   # x of leader tags right of a cell
 cover([("class Product:", "#C7B8F2"), ("    def __init__(self, name, price):", W_), ("        self.name = name", "#F2C48D"), ("        self.price = price", "#F2C48D"), ("", W_),
        ('a = Product("연필", 1000)', "#8FD8DE"), ('b = Product("지우개", 1200)', "#8FD8DE")],
       "클래스와 객체", "클래스 하나로<br>상품 객체를 여러 개 만들기",
-      "클래스에는 상품이 가질 값과 기능을 정해 두고, 그 클래스로 상품 객체를 여러 개 만들어요. 이번 챕터부터 네 챕터 동안 클래스를 배워요. 오늘은 Product 클래스를 만들면서 객체를 만들 때 값을 저장하는 __init__과 self를 8강의 함수에서 출발해 차례로 익혀요. 그다음 상품을 소개하거나 할인하는 기능을 메서드로 추가해요. 14강에서는 객체를 print로 보기 좋게 출력하는 방법, 15강에서는 상속을 배워요.", h1size=84)
+      "클래스에는 상품에 필요한 값과 기능을 정해 두고, 그 클래스로 상품 객체를 여러 개 만들어요. 이번 챕터부터 네 챕터 동안 클래스를 배워요. 오늘은 8강에서 배운 함수를 조금씩 고치면서, 객체를 만들 때 값을 저장하는 __init__과 self를 익혀요. 그다음 상품을 소개하거나 할인하는 기능을 메서드로 추가해요. 14강에서는 객체를 print로 보기 좋게 출력하는 방법, 15강에서는 상속을 배워요.", h1size=84)
 
 # ---------- ready: plain checklist, one panel ----------
 o = [sec("ready")] + head("들어가기", "12강에서 이어서 해요", JP)
@@ -806,15 +805,15 @@ for i, (a_, b_) in enumerate([("변수, 타입, 함수 type()", "1강"), ("리�
 o.append(p(f"position:absolute;left:1000px;top:256px;font-size:36px;font-weight:700;color:{JP}", "노트북 다시 열기", ' data-build-in="rise order 2"'))
 steps_ = [p(f"font-size:32px;color:{INK}", "VS Code로 hello-uv 폴더 열기"),
           p(f"font-size:32px;color:{INK}", "탐색기에서") + p(f"font-family:{MONO};font-size:30px;font-weight:700;color:{JP}", NB) + p(f"font-size:32px;color:{INK}", "열기"),
-          p(f"font-size:32px;color:{INK}", "오른쪽 위 커널이 .venv인지 보기"),
+          p(f"font-size:32px;color:{INK}", "오른쪽 위 커널이 .venv인지 확인하기"),
           p(f"font-size:32px;color:{INK}", "셀에 적고") + kbd("Shift+Enter", 26) + p(f"font-size:32px;color:{INK}", "로 실행")]
 for i, inner in enumerate(steps_):
     o.append(row(1000, 352 + i * 120, 824, 104, num(i + 1, JP, 40) + inner, 2).replace('data-build-in="rise order 2"', 'data-build-in="rise order 2"' + DELAY(90 + i * 90), 1))
-o.append(caption2("기억이 안 나면 왼쪽에 적힌 챕터를 먼저 다시 봐요.", 900))
-W("ready", o, "1강부터 쓰던 basics.ipynb에 이어서 적어요. 터미널과 Git 10강에서 만든 hello-uv 폴더를 VS Code로 열고 basics.ipynb를 다시 열어요. 이번 챕터는 8강과 9강에서 배운 함수를 많이 써요. 인자가 매개변수에 순서대로 들어간다는 것과, 함수 안에서 만든 변수는 함수가 끝나면 사라진다는 것이 기억나지 않으면 두 챕터를 먼저 봐요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 셀 번호는 파트마다 [1]부터 다시 셌어요.")
+o.append(caption2("기억나지 않는 내용은 왼쪽에 적힌 챕터에서 다시 봐요.", 900))
+W("ready", o, "1강부터 쓰던 basics.ipynb에 이어서 적어요. 터미널과 Git 10강에서 만든 hello-uv 폴더를 VS Code로 열면 탐색기에 이 파일이 있어요. 이번 챕터에서는 8강과 9강에서 배운 함수를 많이 써요. 인자가 매개변수에 순서대로 들어가는 것과, 함수 안에서 만든 변수가 함수가 끝나면 사라지는 것이 기억나지 않으면 두 챕터를 먼저 봐요. 슬라이드에 적힌 출력은 모두 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요. 파트마다 새 커널을 띄워서 셀 번호도 파트마다 [1]부터 시작해요.")
 
 # ---------- part 1 ----------
-o = [sec("c-why")] + head(EB1, "상품을 딕셔너리로 저장하면 값과 기능이 따로 있어요", K1)
+o = [sec("c-why")] + head(EB1, "딕셔너리는 키 이름이 틀려도 그대로 저장돼요", K1)
 WHY = ['p1 = {"name": "연필", "price": 1000}', 'p2 = {"name": "지우개", "price": 1200}', "", "def intro(product):", '    print(product["name"], product["price"], "원")', "", "intro(p1)", "intro(p2)"]
 T1, T2 = 210, 710
 o += cell({"id": "c-why1", "lines": WHY, "n": 1, "out": ["연필 1000 원", "지우개 1200 원"]}, 96, T1, FW, sel="c-why1")
@@ -825,11 +824,11 @@ o.append(lsp(2, 96, T1, FW, len(WHY), 3, 2, K1))
 o.append(lspot_off(3))
 o.append(tag(TX, ly(T1, 3.5), "소개하는 기능은 함수에", K1, 2))
 o.append(code_ul(4, 96, T2, 0, 'p3 = {', '"nmae"', RED))
-o.append(tag(TX, ly(T2, 0), "키를 잘못 써도 저장돼요", RED, 4))
+o.append(tag(TX, ly(T2, 0), "name을 잘못 적었어요", RED, 4))
 o.append(out_ring(5, 96, T2, 2, 0, "", "KeyError: 'name'"))
-o.append(tag(TX, oy(T2, 2, 0), "값을 꺼낼 때 오류가 나요", RED, 5))
-o.append(caption2("클래스를 쓰면 상품의 값과 기능을 한곳에 정의할 수 있어요.", 960, 6))
-W("c-why", o, "딕셔너리는 키 이름을 잘못 써도 저장되고, 그 값을 꺼낼 때에야 오류가 나요. 상품 하나를 이름과 가격이 든 딕셔너리로 저장하고, 상품을 소개하는 기능은 함수로 따로 만들었어요. 첫 번째 셀은 잘 실행돼요. 두 번째 셀에서는 name을 nmae로 잘못 썼어요. 딕셔너리를 만드는 줄은 문제없이 지나가고, intro 함수가 name을 꺼낼 때 KeyError가 나요. 상품에 어떤 값이 있어야 하는지 파이썬이 알 수 없기 때문이에요. 클래스를 쓰면 상품에 필요한 값과 기능을 한곳에 적어 두고, 객체를 만들 때 값을 빠뜨리지 않았는지 확인할 수 있어요." + REAL, ("p1", "왜 필요한가"))
+o.append(tag(TX, oy(T2, 2, 0), "꺼낼 때에야 오류가 나요", RED, 5))
+o.append(caption2("클래스를 쓰면 상품의 값과 기능을 한곳에 정의해요.", 960, 6))
+W("c-why", o, "상품의 이름과 가격은 딕셔너리에 저장하고, 상품을 소개하는 기능은 함수로 따로 만들었어요. 첫 번째 셀은 잘 실행돼요. 두 번째 셀에서는 name을 nmae로 잘못 적었는데, 딕셔너리를 만드는 줄은 오류 없이 지나가고 intro 함수가 name을 꺼낼 때에야 KeyError가 나요. 딕셔너리에는 어떤 키든 저장할 수 있어서, 상품에 꼭 필요한 키가 있는지 확인하지 않아요. 클래스를 쓰면 상품에 필요한 값과 기능을 한곳에 정의하고, 빠뜨린 값이 있으면 객체를 만드는 줄에서 바로 알게 돼요.", ("p1", "왜 필요한가"))
 
 o = [sec("c-big")] + head(EB1, "클래스 하나로 객체를 여러 개 만들어요", K1)
 # geometry: two objects 300-545 and 580-825; the class box spans the same height so the three read as one row
@@ -854,7 +853,7 @@ o.append(tag(1100, OB + OH + 50, "객체: 클래스로 만든 상품 하나", BR
 # 속성: a bracket beside a's two rows
 o.append(f'<div data-build-in="fade order 5" style="position:absolute;left:1676px;top:{OA + 82}px;width:16px;height:150px;border:4px solid {K3};border-left:none;border-radius:0 10px 10px 0"></div>')
 o.append(tag(1708, OA + 82 + 75, "속성", K3, 5, 32, False))
-W("c-big", o, "클래스는 값과 기능을 정해 둔 코드이고, 그 클래스로 만든 상품 하나하나가 객체예요. 왼쪽 Product 클래스에는 상품마다 이름과 가격이 있다는 것, 그리고 상품을 소개하는 intro 기능이 있다는 것을 적었어요. 이 클래스에 연필과 1000원을 넣으면 객체 a가, 지우개와 1200원을 넣으면 객체 b가 만들어져요. 클래스는 한 번만 적고 객체는 필요한 만큼 만들 수 있어요. 객체에 저장된 값을 속성, 클래스 안에 정의한 함수를 메서드라고 해요. 객체는 인스턴스라고도 불러요. 클래스, 객체, 속성, 메서드 네 용어를 이번 챕터에서 계속 써요.")
+W("c-big", o, "클래스는 값과 기능을 정해 둔 코드이고, 그 클래스로 만든 상품 하나하나가 객체예요. 왼쪽 Product 클래스에는 상품마다 이름과 가격이 필요하다는 것과, 상품을 소개하는 intro 기능을 적었어요. 이 클래스에 연필과 1000원을 넣으면 객체 a가, 지우개와 1200원을 넣으면 객체 b가 만들어져요. 클래스는 한 번만 적고, 객체는 필요한 만큼 만들어요. 객체에 저장된 값은 속성, 클래스 안에 정의한 함수는 메서드라고 해요. 객체를 인스턴스라고 부르기도 해요.")
 
 o = [sec("c-type")] + head(EB1, "int, str, list도 클래스예요", K1)
 T1, T2 = 220, 590
@@ -869,10 +868,10 @@ o.append(tag(TC, ly(T2, 1), "list의 메서드 (2강)", K4, 4))
 o.append(code_ul(5, 96, T2, 3, 'print("Pat".', "lower", K4))
 o.append(tag(TC, ly(T2, 3), "str의 메서드 (11강)", K4, 5))
 o.append(caption2("이번에는 Product 클래스를 직접 만들어요.", 960, 6))
-W("c-type", o, "지금까지 쓴 int, str, list도 파이썬에 미리 정의된 클래스예요. 1강에서 type()을 출력했을 때 class int, class str이라고 나왔어요. 숫자 3은 int 클래스의 객체, 문자열 연필은 str 클래스의 객체, 리스트는 list 클래스의 객체예요. 2강에서 쓴 append와 11강에서 쓴 lower처럼 점 뒤에 적어 호출하던 함수가 메서드예요. 오늘은 Product라는 이름으로 클래스를 직접 만들어요." + REAL)
+W("c-type", o, "1강에서 type()의 결과를 출력했을 때 class int, class str이라고 나왔어요. int, str, list도 파이썬에 미리 정의된 클래스라서, 숫자 3은 int 클래스의 객체이고 문자열 연필은 str 클래스의 객체예요. 2강에서 쓴 append나 11강에서 쓴 lower처럼 점 뒤에 이름을 적어 호출하던 함수를 메서드라고 해요. 오늘은 Product 클래스를 직접 만들어요.")
 
 # ---------- part 2 ----------
-o = [sec("m-empty")] + head(EB2, "빈 클래스로 객체 두 개를 만들어요", K2)
+o = [sec("m-empty")] + head(EB2, "빈 클래스로 객체 두 개 만들기", K2)
 T1 = 300
 o += cell({"id": "c-m1", "lines": ["class Product:", "    pass", "", "a = Product()", "b = Product()", "print(type(a))"], "n": 1, "out": ["<class '__main__.Product'>"]}, 96, T1, 1000, sel="c-m1")
 o.append(lsp(1, 96, T1, 1000, 6, 0, 1, MD)); o.append(tag(tx(96, ["print(type(a))"]), ly(T1, 0), "클래스 이름은 대문자로 시작", MD, 1))
@@ -882,9 +881,9 @@ o.append(tag(tx(96, ["<class '__main__.Product'>"], out=True), oy(T1, 6, 0), "�
 o.append(obj("a", [], 1180, 300, 300, cls="", empty="빈 객체", rh=300, attrs=' data-build-in="rise order 3"'))
 o.append(obj("b", [], 1524, 300, 300, cls="", empty="빈 객체", rh=300, attrs=' data-build-in="rise order 3"'))
 o.append(caption2("a와 b는 같은 클래스로 만든 서로 다른 객체예요.", 900, 5))
-W("m-empty", o, "class 이름: 아래에 pass만 적어도 클래스가 되고, 클래스 이름 뒤에 괄호를 적으면 객체가 만들어져요. class 뒤에 클래스 이름을 적고 콜론을 붙여요. 클래스 이름은 첫 글자를 대문자로 적는 것이 관례예요. 클래스 안을 비워 두면 오류가 나니, 적을 내용이 없을 때는 pass를 적어요. Product()를 실행할 때마다 새 객체가 하나씩 만들어져서 a와 b는 서로 다른 객체예요. type(a)를 출력하면 지금 노트북에서 만든 Product 클래스의 객체라고 나와요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p2", "가장 작은 클래스"))
+W("m-empty", o, "class 뒤에 클래스 이름과 콜론을 적어요. 이름은 첫 글자를 대문자로 적는 것이 관례예요. 클래스 안을 비워 두면 오류가 나니, 아직 적을 내용이 없을 때는 pass를 적어요. 클래스 이름 뒤에 괄호를 적은 Product()를 실행할 때마다 새 객체가 하나씩 만들어져서, a와 b는 서로 다른 객체예요. type(a)를 출력하면 이 노트북에서 만든 Product 클래스의 객체라고 나와요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요.", ("p2", "가장 작은 클래스"))
 
-o = [sec("m-attr")] + head(EB2, "점(.)으로 객체에 속성을 추가해요", K2)
+o = [sec("m-attr")] + head(EB2, "점(.)으로 객체에 속성 추가하기", K2)
 T1 = 230
 o += cell({"id": "c-m2", "lines": ['a.name = "연필"', "a.price = 1000", 'b.name = "지우개"', "b.price = 1200", "print(a.name, a.price)", "print(b.name, b.price)"], "n": 2, "out": ["연필 1000", "지우개 1200"]}, 96, T1, 900, sel="c-m2")
 o.append(obj("a", [("name", '"연필"'), ("price", "1000")], 1060, 230, 360, cls="", rh=64, fs=30, attrs=' data-build-in="rise order 1"'))
@@ -895,7 +894,7 @@ o.append(spot(4, target="ma-r0", pad=8, r=12, dim=0.5))
 o.append(spot(5, target="ma-r1", pad=8, r=12, dim=0.5))
 o.append(spot_off(6))
 o.append(caption2("a.name은 \"a의 name\"이라고 읽어요.", 960, 6))
-W("m-attr", o, "객체 이름 뒤에 점과 속성 이름을 적으면 값을 저장하고 꺼낼 수 있어요. a.name에 연필을, a.price에 1000을 저장했어요. a.name은 a의 name이라고 읽어요. 객체에 저장된 값을 속성이라고 해요. b에는 지우개와 1200을 따로 저장했고, a의 속성에는 영향이 없어요. 4강의 딕셔너리에서는 대괄호와 따옴표를 썼는데, 객체에서는 점을 써요." + REAL)
+W("m-attr", o, "객체에 값을 저장하거나 꺼낼 때는 객체 이름 뒤에 점과 속성 이름을 적어요. a.name에는 연필을, a.price에는 1000을 저장했고, a.name은 a의 name이라고 읽어요. 객체에 저장된 값을 속성이라고 해요. b에 지우개와 1200을 저장해도 a의 속성은 바뀌지 않아요. 4강의 딕셔너리에서는 대괄호와 따옴표를 썼는데, 객체에서는 점을 써요.")
 
 o = [sec("m-tedious")] + head(EB2, "속성을 하나씩 추가하면 빠뜨리기 쉬워요", K2)
 T1 = 230
@@ -907,12 +906,12 @@ o.append(p(f"position:absolute;left:96px;top:560px;font-size:32px;font-weight:70
 for i in range(10):
     miss = i in (3, 7)
     o.append(mini(96 + i * 174, 630, [True, not miss], 3).replace('"rise order 3"', '"rise order 3"' + DELAY(120 + i * 60), 1))
-o.append(p(f"position:absolute;left:96px;top:800px;font-size:28px;font-weight:700;color:{RED}", "한 줄만 빠뜨려도 그 객체에는 속성이 없어요", ' data-build-in="fade order 4"'))
+o.append(p(f"position:absolute;left:96px;top:800px;font-size:28px;font-weight:700;color:{RED}", "한 줄을 빠뜨리면 그 객체에는 그 속성이 없어요", ' data-build-in="fade order 4"'))
 o.append(caption2("객체를 만들 때 필요한 값을 모두 받으면 빠뜨린 값을 바로 알 수 있어요.", 960, 5))
-W("m-tedious", o, "속성을 하나씩 추가하면 객체마다 줄이 늘고, 한 줄을 빠뜨려도 그 속성을 꺼낼 때까지 알 수 없어요. 객체 c에 이름만 저장하고 가격은 저장하지 않았어요. c.price를 꺼내면 Product 객체에 price라는 속성이 없다는 AttributeError가 나요. 상품이 열 개라면 객체를 만들고 이름과 가격을 저장하는 세 줄을 열 번 적어야 해요. 객체를 만들 때 이름과 가격을 한꺼번에 받으면 이 문제가 없어져요. 다음 파트에서 배울 __init__이 그 일을 해요." + REAL)
+W("m-tedious", o, "객체 c에 이름만 저장하고 가격을 저장하는 줄은 빠뜨렸어요. 그때는 오류가 나지 않고, c.price를 꺼낼 때에야 Product 객체에 price라는 속성이 없다는 AttributeError가 나요. 상품이 열 개라면 객체를 만들고 이름과 가격을 저장하는 세 줄을 열 번 적어야 하니, 한 줄을 빠뜨리기도 쉬워요. 다음 파트에서 배울 __init__을 쓰면 객체를 만들 때 이름과 가격을 한꺼번에 받기 때문에, 값을 빠뜨리면 그 줄에서 오류가 나요.")
 
 # ---------- part 3 ----------
-o = [sec("s-func")] + head(EB3, "먼저 8강의 함수로 속성을 한 번에 추가해요", K3)
+o = [sec("s-func")] + head(EB3, "8강의 함수로 속성을 한 번에 추가하기", K3)
 SF = ["class Product:", "    pass", "", "def setup(product, name, price):", "    product.name = name", "    product.price = price", "", "a = Product()", 'setup(a, "연필", 1000)', "print(a.name, a.price)"]
 T1 = 220
 o += cell({"id": "c-s1", "lines": SF, "n": 1, "out": ["연필 1000"]}, 96, T1, 900, sel="c-s1")
@@ -924,10 +923,10 @@ for i, (top_, bot, c, bg) in enumerate([("a", "product", BR, BRBG), ('"연필"',
     o.append(p(f"position:absolute;left:{x}px;top:480px;width:240px;height:96px;border-radius:18px;background:{bg};border:3px solid {c};font-family:{MONO};font-size:34px;font-weight:700;line-height:90px;text-align:center;color:{INK}", e(bot), f' data-build-in="rise order {3 + i}"'))
 o.append(tag(1060, 640, "첫 매개변수가 속성을 추가할 객체예요", BR, 6, 30, False))
 o.append(tag(1060, 700, "다음 장에서 이름이 self로 바뀌어요", K3, 6, 30, False))
-o.append(caption2("product.name = name은 a.name = \"연필\"과 같은 일을 해요.", 820, 7))
-W("s-func", o, "함수에 객체를 넘기면 함수 안에서 그 객체에 속성을 추가할 수 있어요. __init__을 배우기 전에, 이미 아는 함수로 같은 일을 해 봐요. setup 함수는 객체 하나와 이름, 가격을 받아요. 8강에서 배운 대로 인자는 순서대로 들어가서 product에는 a가, name에는 연필이, price에는 1000이 들어가요. 그래서 함수 안의 product.name = name은 a.name에 연필을 저장해요. 첫 번째 매개변수가 어느 객체에 속성을 추가할지 정해요. 다음 장에서 이 매개변수의 이름이 self로 바뀌어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p3", "self와 __init__"))
+o.append(caption2("이 호출에서 product.name = name은 a.name = \"연필\"과 같아요.", 820, 7))
+W("s-func", o, "__init__을 배우기 전에, 이미 아는 함수로 속성을 추가해 봐요. setup 함수는 객체 하나와 이름, 가격을 받아요. 8강에서 배운 대로 인자는 순서대로 들어가서 product에는 a가, name에는 연필이, price에는 1000이 들어가요. 그래서 함수 안의 product.name = name은 a.name에 연필을 저장해요. 속성은 첫 번째 인자로 넘긴 객체에 추가돼요. 다음 장에서는 이 첫 번째 매개변수의 이름이 self로 바뀌어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요.", ("p3", "self와 __init__"))
 
-o = [sec("s-move")] + head(EB3, "그 함수를 클래스 안에 넣으면 __init__이에요", K3)
+o = [sec("s-move")] + head(EB3, "setup 함수를 클래스 안으로 옮기면 __init__이 돼요", K3)
 L1 = ["class Product:", "    pass", "def setup(product, name, price):", "    product.name = name", "    product.price = price", "a = Product()", 'setup(a, "연필", 1000)', "print(a.name, a.price)"]
 L2 = ["class Product:", "    def __init__(self, name, price):", "        self.name = name", "        self.price = price", "", "", 'a = Product("연필", 1000)', "print(a.name, a.price)"]
 T1 = 230
@@ -939,10 +938,10 @@ o.append(lsp(2, 984, T1, 840, 8, 0, 1, MD))
 o.append(lsp(3, 984, T1, 840, 8, 1, 1, K3))
 o.append(lsp(4, 984, T1, 840, 8, 6, 1, BR))
 o.append(lspot_off(5))
-for i, (k, d, c, o_) in enumerate([("① 들여쓰기", "class 아래로 옮겨요", MD, 2), ("② setup → __init__", "객체를 만들 때 자동으로 호출되는 이름이에요", K3, 3), ("③ product → self", "이름만 바뀌고 하는 일은 같아요", BR, 3), ('④ Product("연필", 1000)', "a를 넘기지 않아요. 새 객체는 파이썬이 넘겨요", TEAL, 4)]):
+for i, (k, d, c, o_) in enumerate([("① 들여쓰기", "class 아래로 옮겨요", MD, 2), ("② setup → __init__", "객체를 만들 때 자동으로 호출되는 이름이에요", K3, 3), ("③ product → self", "이름만 바뀌고 하는 일은 같아요", BR, 3), ('④ Product("연필", 1000)', "a는 적지 않아요. 새 객체는 파이썬이 넣어요", TEAL, 4)]):
     y = 690 + i * 70
     o.append(row(96, y, 1728, 64, p(f"width:520px;flex:none;font-family:{MONO};font-size:30px;font-weight:700;color:{c};white-space:pre", e(k)) + p(f"font-size:30px;color:{INK}", e(d)), o_))
-W("s-move", o, "setup 함수를 클래스 안으로 옮기고 이름을 __init__으로 바꾸면, 객체를 만들 때 자동으로 호출돼요. 왼쪽은 앞 장의 setup 함수이고 오른쪽은 같은 일을 하는 __init__이에요. 다른 점은 네 가지예요. 첫째, 함수를 class 아래로 들여 써서 클래스 안에 넣었어요. 둘째, 이름을 __init__으로 바꿨어요. 파이썬은 객체를 만들 때 이 이름의 함수를 찾아 호출해요. 셋째, 첫 번째 매개변수의 이름이 product에서 self로 바뀌었어요. 속성을 추가할 객체를 받는다는 점은 같아요. 넷째, 호출할 때 a를 넘기지 않아요. 새로 만든 객체는 파이썬이 첫 번째 매개변수에 넣어요. 두 셀의 결과는 같아요." + REAL)
+W("s-move", o, "왼쪽은 앞 장의 setup 함수이고, 오른쪽은 같은 일을 하는 __init__이에요. 네 군데가 달라요. 첫째, 함수를 class 아래로 옮겨 들여 썼어요. 둘째, 이름을 __init__으로 바꿨어요. 객체를 만들면 파이썬이 이 이름의 함수를 찾아 자동으로 호출해요. 셋째, 첫 번째 매개변수의 이름이 product에서 self로 바뀌었는데, 속성을 추가할 객체를 받는다는 점은 같아요. 넷째, 호출할 때 a를 넘기지 않아요. 새로 만든 객체는 파이썬이 self에 넣어요. 두 코드의 출력은 같아요.")
 
 o = [sec("s-init")] + head(EB3, "괄호 안의 인자가 __init__의 매개변수로 들어가요", K3)
 o.append(code_box(96, 220, 1728, [[("a = ", W_), ("Product", W_, "si-new"), ("(", W_), ('"연필"', CA, "si-a1"), (", ", W_), ("1000", CA, "si-a2"), (")", W_)]], "", 44, 130))
@@ -955,20 +954,20 @@ o.append(code_box(96, 680, 1728, [[("def __init__(", W_), ("self", CS), (", ", W
 o.append(tag(96, 404, "파이썬이 넣어요", BR, 1, 28, False))
 o.append(tag(686, 404, "괄호 안의 인자가 순서대로 들어가요 (8강)", TEAL, 2, 28, False))
 o.append(underline(4, 473, 579, 778, CS))
-o.append(tag(96, 870, "매개변수는 셋, 적는 인자는 둘이에요. self 자리에는 아무것도 적지 않아요", BR, 4, 30, False))
+o.append(tag(96, 870, "매개변수는 3개, 괄호에 적는 인자는 2개예요. self에 넣을 값은 적지 않아요", BR, 4, 30, False))
 o.append(tag(96, 930, "__init__: 앞뒤에 밑줄 두 개씩. initialize(초기화)를 줄인 말", K3, 5, 30, False))
-W("s-init", o, "괄호 안의 인자는 self 다음 매개변수부터 순서대로 들어가고, self에는 파이썬이 새 객체를 넣어요. 객체를 만드는 줄과 __init__의 첫 줄을 위아래로 놓았어요. Product 괄호 안의 인자는 두 개인데 __init__의 매개변수는 세 개예요. 첫 번째 매개변수 self에는 파이썬이 방금 만든 빈 객체를 넣기 때문에 인자로 적지 않아요. 연필과 1000은 8강에서 배운 것처럼 name과 price에 순서대로 들어가요. __init__은 앞뒤에 밑줄을 두 개씩 적어요. init은 초기화한다는 뜻의 initialize를 줄인 말이에요.")
+W("s-init", o, "객체를 만드는 줄과 __init__의 첫 줄을 위아래로 놓고 비교해요. Product 괄호 안의 인자는 두 개인데 __init__의 매개변수는 세 개예요. 첫 번째 매개변수 self에는 파이썬이 방금 만든 빈 객체를 넣기 때문에 인자로 적지 않아요. 연필과 1000은 8강에서 배운 대로 self 다음의 name과 price에 순서대로 들어가요. __init__은 앞뒤에 밑줄을 두 개씩 적고, init은 초기화한다는 뜻의 initialize를 줄인 말이에요.")
 
 o = [sec("s-print")] + head(EB3, "__init__은 객체를 만들 때 자동으로 호출돼요", K3)
 SP = ["class Product:", "    def __init__(self, name, price):", '        print("상품 만드는 중:", name)', "        self.name = name", "        self.price = price", "", 'a = Product("연필", 1000)', 'b = Product("지우개", 1200)', "print(a.name, b.name)"]
 T1 = 220
 o += cell({"id": "c-s3", "lines": SP, "n": 3, "out": ["상품 만드는 중: 연필", "상품 만드는 중: 지우개", "연필 지우개"]}, 96, T1, FW, sel="c-s3")
 o.append(mk(96, T1, FW, 2, 1, "mark", 1)); o.append(tag(TX, ly(T1, 2), "확인용 print", BL, 1))
-o.append(mk(96, T1, FW, 6, 2, "run", 2)); o.append(tag(TX, ly(T1, 6.5), "__init__을 적은 줄은 없어요", GR, 2))
+o.append(mk(96, T1, FW, 6, 2, "run", 2)); o.append(tag(TX, ly(T1, 6.5), "__init__을 호출하는 줄은 없어요", GR, 2))
 o.append(tag(tx(96, ["상품 만드는 중: 지우개"], out=True), oy(T1, 9, 0), "a를 만들 때 한 번", GR, 3))
 o.append(tag(tx(96, ["상품 만드는 중: 지우개"], out=True), oy(T1, 9, 1), "b를 만들 때 한 번", GR, 3).replace('order 3"', 'order 3"' + DELAY(250), 1))
-o.append(caption2("모든 객체에 꼭 있어야 하는 값을 __init__에서 저장해요.", 880, 4))
-W("s-print", o, "__init__은 객체를 만들 때마다 한 번씩 자동으로 호출돼요. 정말 자동으로 호출되는지 보려고 __init__ 첫 줄에 print를 넣었어요. __init__을 호출하는 줄은 적지 않았는데, Product로 객체를 만드는 두 줄마다 상품 만드는 중이라는 글이 한 번씩 출력됐어요. 객체마다 꼭 있어야 하는 값은 __init__에서 저장해 두면 돼요. 확인이 끝나면 print 줄은 지워도 돼요." + REAL)
+o.append(caption2("객체마다 꼭 있어야 하는 값은 __init__에서 저장해요.", 880, 4))
+W("s-print", o, "__init__이 정말 자동으로 호출되는지 보려고 첫 줄에 print를 넣었어요. __init__을 호출하는 줄은 적지 않았는데, Product로 객체를 만들 때마다 상품 만드는 중이라는 글이 한 번씩 출력됐어요. 그래서 객체마다 꼭 있어야 하는 값은 __init__에서 저장해요. 확인이 끝나면 print 줄은 지워도 돼요.")
 
 SELF_CODE = [[("def __init__(", W_), ("self", CS), (", name, price):", W_)], [("    ", W_), ("self", CS), (".name = name", W_)], [("    ", W_), ("self", CS), (".price = price", W_)]]
 for k, (sid, cur_line) in enumerate([("s-self1", 0), ("s-self2", 1)]):
@@ -985,8 +984,8 @@ for k, (sid, cur_line) in enumerate([("s-self1", 0), ("s-self2", 1)]):
         o.append(pulse(1, "self-pill"))
     o.append(p(f"position:absolute;left:96px;top:880px;width:1728px;font-size:34px;font-weight:700;line-height:1.4;color:{INK}",
                ("첫째 줄에서는 a에 저장될 객체가, 둘째 줄에서는 b에 저장될 객체가 self예요. 같은 코드로 객체마다 다른 값을 저장해요." if k else "첫째 줄을 실행하는 동안에는 새로 만든 객체가 self예요. 이 객체는 __init__이 끝난 뒤 a에 저장돼요."), ' id="selfnote"'))
-    W(sid, o, ("self는 지금 만들고 있는 객체를 가리켜요. 첫째 줄을 실행하는 도중을 그린 그림이에요. 파이썬은 빈 객체를 하나 만들고, 그 객체를 self에 넣어 __init__을 호출해요. self.name = name을 실행하면 그 객체에 name 속성이 추가돼요. 객체는 __init__이 끝난 뒤에 a에 저장되기 때문에 그림의 이름이 아직 self예요. 다음 장에서 b를 만들 때를 봐요."
-                if not k else "둘째 줄을 실행할 때는 self가 새 객체를 가리켜요. 첫 번째 객체는 완성돼서 a에 저장됐어요. 둘째 줄에서는 새로운 빈 객체가 self에 들어가고, 같은 __init__ 코드가 이번에는 그 객체에 지우개와 1200을 저장해요. __init__이 끝나면 이 객체는 b에 저장돼요. 객체를 만들 때마다 self가 가리키는 객체가 달라지기 때문에, __init__을 한 번만 적어도 객체를 필요한 만큼 만들 수 있어요."))
+    W(sid, o, ("첫째 줄을 실행하는 도중의 그림이에요. 파이썬은 빈 객체를 하나 만들고, 그 객체를 self에 넣어 __init__을 호출해요. self.name = name을 실행하면 그 객체에 name 속성이 추가돼요. 이 객체는 __init__이 끝난 뒤에 a에 저장되기 때문에, 그림에는 이름을 아직 self라고 적었어요. 다음 장에서는 b를 만들 때를 봐요."
+                if not k else "첫 번째 객체는 완성돼서 a에 저장됐어요. 둘째 줄을 실행하면 새로 만든 빈 객체가 self에 들어가고, 같은 __init__ 코드가 이번에는 그 객체에 지우개와 1200을 저장해요. __init__이 끝나면 이 객체는 b에 저장돼요. 객체를 만들 때마다 self가 가리키는 객체가 달라지기 때문에, __init__을 한 번만 적어도 객체를 필요한 만큼 만들 수 있어요."))
 
 o = [sec("s-steps")] + head(EB3, "a = Product(\"연필\", 1000) 한 줄의 실행 순서", K3)
 ST5 = [("①", 'Product("연필", 1000)', "빈 객체를 하나 만들어요"),
@@ -1005,7 +1004,7 @@ o.append(obj("self", [("name", '"연필"')], 1260, 230, 564, cls="", rh=68, fs=3
 o.append(obj("self", [("name", '"연필"'), ("price", "1000")], 1260, 230, 564, cls="", rh=68, fs=32, attrs=' data-build-in="fly order 4" data-from="stp-4"'))
 o.append(obj("a", [("name", '"연필"'), ("price", "1000")], 1260, 230, 564, cls="", rh=68, fs=32, attrs=' data-build-in="fly order 5" data-from="stp-5"'))
 o.append(p(f"position:absolute;left:1260px;top:540px;width:564px;font-size:30px;font-weight:700;line-height:1.5;word-break:keep-all;color:{K3}", "②~④에서는 이 객체가 self예요. ⑤에서 변수 a에 저장돼요.", ' data-build-in="fade order 6"'))
-W("s-steps", o, "객체를 만드는 한 줄은 빈 객체 만들기, 속성 추가, 변수에 저장하기 순서로 실행돼요. a = Product(연필, 1000) 한 줄을 다섯 단계로 나눴어요. 먼저 빈 객체가 하나 만들어져요. 파이썬은 그 빈 객체를 self에, 연필과 1000을 name과 price에 넣어 __init__을 호출해요. __init__ 안에서 name 속성과 price 속성이 차례로 추가돼요. 오른쪽 그림에서 속성이 하나씩 늘어나는 것을 확인해요. __init__이 끝나면 완성된 객체가 등호 왼쪽의 a에 저장돼요. 1강에서 배운 것처럼 등호 오른쪽을 먼저 실행하고 결과를 왼쪽 변수에 저장하는 순서예요.")
+W("s-steps", o, "a = Product(연필, 1000) 한 줄을 다섯 단계로 나눴어요. 먼저 빈 객체가 하나 만들어져요. 파이썬은 그 빈 객체를 self에, 연필과 1000을 name과 price에 넣어 __init__을 호출해요. __init__ 안에서 name 속성과 price 속성이 차례로 추가되니, 오른쪽 그림에서 속성이 하나씩 늘어나는 것을 확인해요. __init__이 끝나면 완성된 객체가 등호 왼쪽의 a에 저장돼요. 1강에서 배운 대로 등호 오른쪽을 먼저 실행하고, 그 결과를 왼쪽 변수에 저장하는 순서예요.")
 
 # ---------- step-by-step object lab (positions are fixed by lab_stamp.js; only the help line loses its card) ----------
 LAB_CSS = ("<style>"
@@ -1054,16 +1053,16 @@ o.append(f'<div id="lb-self" style="position:absolute;left:980px;top:440px;width
 o.append(p(f"position:absolute;left:1300px;top:470px;width:480px;font-size:24px;color:{GRAY};text-align:center", "버튼을 누르면 여기에 객체가 나타나요"))
 o.append(f'<div style="position:absolute;left:960px;top:680px;width:864px;height:222px;border-top:3px solid {LINE};padding:18px 0;display:flex;flex-direction:column;gap:14px">'
          + '<div style="display:flex;flex-direction:row;gap:14px;align-items:center">' + p(f"font-size:24px;font-weight:700;color:{BR}", "만든 상품") + p(f"font-size:24px;font-weight:700;color:{GRAY}", "", ' id="lb-count"') + '</div>'
-         + f'<div id="lb-tray" style="display:flex;flex-direction:row;gap:16px;align-items:center;height:124px">{p(f"font-size:24px;color:{GRAY}", "아직 없어요. 완성된 객체가 여기에 모여요.")}</div></div>')
+         + f'<div id="lb-tray" style="display:flex;flex-direction:row;gap:16px;align-items:center;height:124px">{p(f"font-size:24px;color:{GRAY}", "아직 없어요. 객체를 완성하면 여기에 표시돼요.")}</div></div>')
 o.append(f'<div style="position:absolute;left:96px;top:326px;width:820px;height:104px;display:flex;align-items:center">'
-         + p(f"font-size:28px;font-weight:500;line-height:1.4;color:{INK}", "이름과 가격을 고르고 <b>한 단계씩</b>이나 <b>한 번에 만들기</b>를 눌러요. 브라우저로 연 슬라이드에서 눌러져요.", ' id="lb-msg"') + '</div>')
+         + p(f"font-size:28px;font-weight:500;line-height:1.4;color:{INK}", "이름과 가격을 고르고 <b>한 단계씩</b>이나 <b>한 번에 만들기</b>를 눌러요. 브라우저로 연 슬라이드에서 눌려요.", ' id="lb-msg"') + '</div>')
 o.append(cursor(1, target="lb-next"))
 o.append(cursor_off(2))
 with open(os.path.join(HERE, "lab_stamp.js")) as f:
     o.append('<script type="text/slide-js">\n' + f.read() + '</script>')
-W("s-lab", o, "앞 장의 다섯 단계를 버튼으로 하나씩 실행해 봐요. 브라우저로 슬라이드를 열면 버튼을 누를 수 있어요. 이름과 가격을 고르고 한 단계씩을 누르면 왼쪽 코드에서 지금 실행하는 줄이 표시돼요. 오른쪽에서는 빈 객체가 만들어지고, self가 그 객체를 가리키고, name 속성과 price 속성이 차례로 추가돼요. __init__이 끝나면 매개변수는 사라지고 객체가 a에 저장돼요. 한 번 더 만들면 이번에는 b가 만들어지고 self는 새 객체를 가리켜요. 수강생에게 다음 단계에서 무엇이 바뀔지 먼저 물어보고 눌러 보세요.")
+W("s-lab", o, "앞 장의 다섯 단계를 버튼으로 하나씩 실행해 봐요. 버튼은 브라우저로 연 슬라이드에서만 눌려요. 이름과 가격을 고르고 한 단계씩 버튼을 누르면 왼쪽 코드에 지금 실행하는 줄이 표시돼요. 오른쪽에서는 빈 객체가 만들어지고, self가 그 객체를 가리키고, name 속성과 price 속성이 차례로 추가돼요. __init__이 끝나면 매개변수는 사라지고 객체가 a에 저장돼요. 한 번 더 만들면 이번에는 self가 새 객체를 가리키고, 완성된 객체는 b에 저장돼요. 버튼을 누르기 전에 무엇이 바뀔지 수강생에게 먼저 물어보세요.")
 
-o = [sec("s-lr")] + head(EB3, "self.name = name의 왼쪽과 오른쪽은 달라요", K3)
+o = [sec("s-lr")] + head(EB3, "self.name = name의 왼쪽은 속성, 오른쪽은 매개변수", K3)
 o.append(code_box(96, 230, 1728, [[("self.name", CS), (" = ", W_), ("name", CA)]], ' data-build-in="rise order 1"', 72, 190, "24px 80px"))
 o.append(harrow(330, 470, 80, BR, ' data-build-in="fade order 2"', 90))
 o.append(harrow(800, 470, 80, TEAL, ' data-build-in="fade order 3"', 90))
@@ -1071,8 +1070,8 @@ o.append(obj("self", [("name", '"연필"')], 96, 560, 620, cls="", rh=72, fs=34,
 o.append(tag(96, 790, "객체에 저장되는 속성. a.name으로 꺼내요", BR, 2, 30, False))
 o.append(p(f"position:absolute;left:820px;top:580px;height:90px;border-radius:18px;border:3px dashed {TEAL};background:{K3BG};padding:0 30px;font-family:{MONO};font-size:36px;font-weight:700;line-height:84px;color:{INK}", 'name = "연필"', ' data-build-in="rise order 3"'))
 o.append(tag(820, 790, "인자를 받은 매개변수. __init__이 끝나면 사라져요 (9강)", TEAL, 3, 30, False))
-o.append(caption2("헷갈리면 이름 앞에 self.이 있는지 확인하세요.", 960, 4))
-W("s-lr", o, "왼쪽 self.name은 객체에 저장되는 속성이고, 오른쪽 name은 인자를 받은 매개변수예요. self.name에 저장한 값은 __init__이 끝난 뒤에도 남아서 a.name으로 꺼낼 수 있어요. 객체는 __init__이 끝난 뒤에 a에 저장되기 때문에 그림에는 self라고 적었어요. 오른쪽 name은 9강에서 배운 지역 변수라서 __init__이 끝나면 사라져요. 그래서 사라지기 전에 값을 속성으로 옮겨 저장해야 하고, 그 일을 하는 줄이 self.name = name이에요. 매개변수와 속성의 이름이 꼭 같을 필요는 없지만, 어떤 값인지 알아보기 쉽게 보통 같은 이름을 써요.")
+o.append(caption2("헷갈리면 이름 앞에 self.가 있는지 확인하세요.", 960, 4))
+W("s-lr", o, "왼쪽 self.name은 객체에 저장되는 속성이고, 오른쪽 name은 인자를 받은 매개변수예요. 매개변수는 9강에서 배운 지역 변수라서 __init__이 끝나면 사라지지만, self.name에 저장한 값은 그 뒤에도 남아서 a.name으로 꺼낼 수 있어요. 그래서 매개변수가 사라지기 전에 self.name = name으로 값을 객체에 저장해요. 객체는 __init__이 끝난 뒤에 a에 저장되기 때문에 그림에는 self라고 적었어요. 속성과 매개변수의 이름이 꼭 같을 필요는 없지만, 어떤 값인지 알아보기 쉽게 보통 같은 이름을 써요.")
 
 o = [sec("s-noself")] + head(EB3, "self.를 빼면 객체에 저장되지 않아요", K3)
 NS = ["class Product:", "    def __init__(self, name, price):", "        name = name", "        price = price", "", 'a = Product("연필", 1000)', "print(a.name)"]
@@ -1083,16 +1082,16 @@ o.append(obj("a", [], 1300, 220, 524, cls="", empty="저장된 속성이 없어�
 o.append(out_ul(2, 96, T1, 7, 0, "AttributeError: 'Product' object ", "has no attribute 'name'"))
 o.append(fix(96, 680, "name = name", "self.name = name", 3, 34, good_html=f'<span{MARK(4)} style="background:#FFE58A;border-radius:6px">self.</span>name = name'))
 o.append(caption2("객체에 저장할 값은 self.이름 = 값으로 적어요.", 820, 4))
-W("s-noself", o, "self.를 빼면 값이 객체에 저장되지 않아서 AttributeError가 나요. name = name은 매개변수 name에 자기 값을 다시 넣는 줄이에요. 객체에는 속성이 하나도 추가되지 않아요. 그래서 a.name을 꺼내면 name이라는 속성이 없다는 AttributeError가 나요. 9강에서 배운 것처럼 함수 안의 변수는 함수가 끝나면 사라지고, __init__도 함수라서 똑같이 동작해요. 객체에 저장하려면 self.name = name처럼 self.를 적어야 해요." + REAL)
+W("s-noself", o, "name = name은 매개변수 name에 자기 값을 다시 넣는 줄이라서, 객체에는 속성이 하나도 추가되지 않아요. 객체를 만드는 줄은 오류 없이 지나가고, a.name을 꺼낼 때 name이라는 속성이 없다는 AttributeError가 나요. 매개변수에 있던 연필과 1000은 9강에서 배운 것처럼 __init__이 끝날 때 사라졌어요. 객체에 저장하려면 self.name = name처럼 self.를 적어야 해요.")
 
-o = [sec("s-start")] + head(EB3, "인자로 받지 않는 속성도 만들 수 있어요", K3)
+o = [sec("s-start")] + head(EB3, "인자로 받지 않고 처음 값을 정하는 속성", K3)
 SS = B_INIT + ["        self.sold_out = False", "", 'a = Product("연필", 1000)', "print(a.name, a.price, a.sold_out)"]
 T1 = 250
 o += cell({"id": "c-s5", "lines": SS, "n": 5, "out": ["연필 1000 False"]}, 96, T1, 1100, sel="c-s5")
 o.append(code_ul(1, 96, T1, 4, "        ", "self.sold_out = False", GR)); o.append(tag(tx(96, ["        self.sold_out = False"]), ly(T1, 4), "항상 False로 시작해요", GR, 1))
 o.append(obj("a", [("name", '"연필"'), ("price", "1000"), ("sold_out", "False")], 1300, 250, 524, cls="", rh=68, fs=32, attrs=' data-build-in="rise order 2"'))
 o.append(caption2("적립 0점, 판매 0개처럼 모든 객체가 같은 값으로 시작하는 속성에 써요.", 800, 3))
-W("s-start", o, "모든 객체가 같은 값으로 시작하는 속성은 인자로 받지 않고 __init__ 안에서 정해요. sold_out은 품절인지 나타내는 속성이에요. 새로 등록하는 상품은 모두 판매 중이라서 처음 값을 False로 정했어요. 회원의 적립 점수나 상품의 판매 개수처럼 0에서 시작하는 값도 같은 방법으로 만들어요. 6파트의 회원 적립 실습에서 다시 써요." + REAL)
+W("s-start", o, "sold_out은 품절인지 나타내는 속성이에요. 새로 등록하는 상품은 모두 판매 중이라서, 인자로 받지 않고 __init__ 안에서 처음 값을 False로 정했어요. 회원의 적립 점수나 상품의 판매 개수처럼 0에서 시작하는 값도 같은 방법으로 만들어요. 6파트의 회원 적립 실습에서 다시 써요.")
 
 # ---------- part 4 ----------
 o = [sec("f-method")] + head(EB4, "클래스 안의 함수가 메서드예요", K4)
@@ -1103,8 +1102,8 @@ o.append(mk(96, T1, FW, 5, 2, "mark", 1)); o.append(tag(TX, ly(T1, 5), "메서�
 o.append(tag(TX, ly(T1, 6), "호출한 객체의 이름과 가격", BR, 2))
 o.append(rb(3, 96, T1, FW, 10, 2)); o.append(tag(TX, ly(T1, 10.5), "객체.메서드()로 호출", GR, 3))
 o.append(run_off(4))
-o.append(caption2("intro(p1)처럼 인자로 넘기지 않고 a.intro()로 호출해요.", 960, 4))
-W("f-method", o, "클래스 안에 정의한 함수를 메서드라고 하고, a.intro()처럼 객체 뒤에 점을 찍어 호출해요. __init__ 아래에 def intro를 같은 깊이로 들여 썼어요. 메서드의 첫 번째 매개변수도 self예요. 그래서 메서드 안에서 self.name과 self.price로 객체의 값을 꺼낼 수 있어요. 1파트에서는 intro(p1)처럼 딕셔너리를 함수에 넘겼는데, 이제는 객체 이름 뒤에 점과 메서드 이름을 적어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p4", "메서드"))
+o.append(caption2("상품을 인자로 넘기는 intro(p1) 대신 a.intro()로 호출해요.", 960, 4))
+W("f-method", o, "클래스 안에 정의한 함수를 메서드라고 해요. def intro는 __init__ 아래에 같은 깊이로 들여 썼어요. 메서드의 첫 번째 매개변수도 self라서, 메서드 안에서 self.name과 self.price로 객체에 저장된 값을 꺼내요. 1파트에서는 intro(p1)처럼 딕셔너리를 함수에 넘겼는데, 이제는 a.intro()처럼 객체 이름 뒤에 점과 메서드 이름을 적어 호출해요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요.", ("p4", "메서드"))
 
 o = [sec("f-same")] + head(EB4, "a.intro()는 Product.intro(a)와 같아요", K4)
 o.append(code_box(96, 270, 700, [[("a", CS), (".intro()", W_)]], ' id="fs-short" data-build-in="rise order 1"', 64, 170))
@@ -1114,9 +1113,9 @@ o.append(tag(1014, 490, "점 앞의 a가 self로 들어가요", BR, 3, 30, False
 T1 = 620
 o += cell({"id": "c-f2", "lines": ["Product.intro(a)", "Product.intro(b)"], "n": 2, "out": ["연필 1000 원", "지우개 1200 원"], "attrs": ' data-build-in="rise order 4"'}, 96, T1, 900, sel="c-f2")
 o.append(tag(tx(96, ["지우개 1200 원"], out=True), oy(T1, 2, 0.5), "a.intro(), b.intro()와 결과가 같아요", GRAY, 4))
-W("f-same", o, "a.intro()를 호출하면 점 앞의 a가 self로 들어가요. def intro(self)에는 매개변수가 하나 있는데 a.intro()의 괄호는 비어 있어요. 파이썬이 점 앞의 객체 a를 첫 번째 인자로 넣기 때문이에요. Product.intro(a)라고 적어도 결과가 같은 것을 셀에서 확인할 수 있어요. 평소에는 더 짧은 a.intro()를 써요. 정리하면 메서드의 self는 메서드를 호출한 객체이고, __init__의 self는 새로 만들고 있는 객체예요." + REAL)
+W("f-same", o, "def intro(self)에는 매개변수가 하나 있는데 a.intro()의 괄호는 비어 있어요. 파이썬이 점 앞의 객체 a를 첫 번째 인자로 넣기 때문이에요. 셀에서 Product.intro(a)라고 적어도 결과가 같은 것을 확인해요. 평소에는 더 짧은 a.intro()를 써요. __init__의 self는 새로 만들고 있는 객체이고, 다른 메서드의 self는 호출할 때 점 앞에 적은 객체예요.")
 
-o = [sec("f-change")] + head(EB4, "메서드로 속성을 바꾸고, 계산한 값을 반환해요", K4)
+o = [sec("f-change")] + head(EB4, "속성을 바꾸는 메서드와 값을 반환하는 메서드", K4)
 FC = B_INIT + ["", "    def discount(self, won):", "        self.price = self.price - won", "", "    def total(self, qty):", "        return self.price * qty", "", 'a = Product("연필", 1000)', 'b = Product("지우개", 1200)', "a.discount(200)", "print(a.price, b.price)", "print(a.total(3))"]
 T1 = 200
 o += cell({"id": "c-f3", "lines": FC, "n": 3, "out": ["800 1200", "2400"]}, 96, T1, 1100, sel="c-f3")
@@ -1128,20 +1127,20 @@ o.append(obj("b", [("name", '"지우개"'), ("price", "1200")], 1300, 480, 524, 
 o.append(mk(96, T1, 1100, 13, 1, "mark", 4))
 o.append(text(4, "fc-ap", "800"))
 o.append(tag(1300, 770, "self는 a라서 b의 가격은 그대로예요", K4, 5, 28, False))
-W("f-change", o, "메서드에서 self.price처럼 속성을 바꾸거나, 계산한 값을 return으로 반환할 수 있어요. self 뒤에는 매개변수를 더 적을 수 있어요. discount는 할인할 금액 won을 받아서 가격에서 빼요. a.discount(200)을 호출하면 self가 a라서 a의 가격만 800원이 되고, b의 가격은 1200원 그대로예요. 속성은 객체마다 따로 저장되기 때문이에요. total은 수량을 받아 가격에 곱한 값을 반환해요. 8강에서 배운 것처럼 반환한 값은 print로 출력하거나 변수에 담아 쓸 수 있어요." + REAL)
+W("f-change", o, "메서드에도 self 뒤에 매개변수를 더 적을 수 있어요. discount는 할인할 금액 won을 받아서 가격에서 빼요. a.discount(200)을 호출하면 self가 a라서 a의 가격만 800원이 되고, b의 가격은 1200원 그대로예요. total은 가격에 수량을 곱한 값을 return으로 반환해요. 8강에서 배운 것처럼 반환한 값은 print로 출력하거나 변수에 담아 쓸 수 있어요.")
 
 o = [sec("f-compare")] + head(EB4, "값을 빠뜨리면 객체를 만들 때 바로 오류가 나요", K4)
 CW = [330, 660, 660]
 o += plain_rows(96, 220, 1728, [["만들기", 'p1 = {"name": "연필", ...}', 'a = Product("연필", 1000)'],
                                 ["소개하기", "intro(p1)", "a.intro()"],
-                                ["기능의 위치", "딕셔너리와 따로", "클래스 안에 함께"],
+                                ["기능의 위치", "딕셔너리 밖의 함수", "클래스 안의 메서드"],
                                 ["값 꺼내기", 'p1["name"]', "a.name"],
                                 ["값을 빠뜨리면", "꺼낼 때 KeyError", "만들 때 TypeError"],
-                                ["알맞은 경우", "잠깐 저장하는 값", "같은 형식의 객체가 여러 개일 때"]], CW, 1, 104, ["", "딕셔너리와 함수 (1파트)", "클래스"], 30, rid="fc-r", same=True)
+                                ["알맞은 경우", "잠깐 저장했다가 꺼내 쓸 때", "같은 형식의 객체가 여러 개일 때"]], CW, 1, 104, ["", "딕셔너리와 함수 (1파트)", "클래스"], 30, rid="fc-r", same=True)
 o.append(spot(2, target="fc-r2", pad=6, r=12, dim=0.5))
 o.append(spot(3, target="fc-r4", pad=6, r=12, dim=0.5))
 o.append(spot_off(4))
-W("f-compare", o, "클래스는 값과 기능을 함께 정의하고, 필요한 값이 모자라면 객체를 만들 때 오류를 내요. 1파트의 딕셔너리 방식과 비교한 표예요. 딕셔너리에는 값만 저장하고 기능은 함수로 따로 만들었어요. 클래스에는 값과 기능을 함께 적어요. 값을 빠뜨렸을 때의 차이가 가장 커요. 딕셔너리는 나중에 값을 꺼낼 때 KeyError가 나지만, 클래스는 객체를 만들 때 TypeError가 나요. 객체를 만든 뒤에 생긴 오타는 클래스도 알려 주지 않아요. a.prcie = 800이라고 적으면 오류 없이 prcie 속성이 새로 생기고 a.price는 1000 그대로예요. 잠깐 저장할 값에는 딕셔너리가 간단하고, 같은 형식의 객체를 여러 개 만들어 쓸 때는 클래스가 알맞아요.")
+W("f-compare", o, "1파트의 딕셔너리 방식과 비교한 표예요. 딕셔너리에는 값만 저장하고 기능은 함수로 따로 만들었는데, 클래스에는 값과 기능을 함께 적어요. 값을 빠뜨렸을 때 오류가 나는 곳도 달라요. 딕셔너리는 나중에 값을 꺼낼 때 KeyError가 나지만, 클래스는 객체를 만들 때 바로 TypeError가 나요. 다만 객체를 만든 뒤에는 속성 이름을 잘못 적어 저장해도 오류가 나지 않아요. a.prcie = 800이라고 적으면 prcie 속성이 새로 생기고 a.price는 1000 그대로예요. 잠깐 저장할 값에는 딕셔너리가 간단하고, 같은 형식의 객체를 여러 개 만들어 쓸 때는 클래스가 알맞아요.")
 
 # ---------- part 5: the error line, one reading tag, the fix ----------
 o = [sec("t-missing")] + head(EB5, "인자가 모자라면 missing argument", K5)
@@ -1150,21 +1149,21 @@ T1 = 210
 o += cell({"id": "c-t1", "lines": TM, "n": 1, "out": ["TypeError: Product.__init__() missing 1 required positional argument: 'price'"], "err": True}, 96, T1, 1728, sel="c-t1")
 o.append(mk(96, T1, 1728, 8, 1, "err", 1)); o.append(shake(1, "c-t1")); o.append(tag(tx(96, ['a = Product("연필")']), ly(T1, 8), "인자가 하나뿐이에요", RED, 1))
 o.append(out_ul(2, 96, T1, 9, 0, "TypeError: Product.__init__() ", "missing 1 required positional argument: 'price'"))
-o.append(tag(96, 740, "뜻: __init__에 꼭 필요한 인자 1개, price가 없어요", RED, 2, 32, False))
+o.append(tag(96, 740, "뜻: __init__에 꼭 필요한 인자 1개, price가 빠졌어요", RED, 2, 32, False))
 o.append(fix(96, 820, 'a = Product("연필")', 'a = Product("연필", 1000)', 3, 34))
 o.append(caption2("self를 뺀 매개변수 수만큼 인자를 적어요.", 960, 4))
-W("t-missing", o, "missing argument는 객체를 만들 때 인자가 모자라다는 뜻이에요. 이름만 넣고 가격을 빠뜨려서, __init__에 꼭 필요한 인자 price가 없다는 TypeError가 났어요. self에는 파이썬이 객체를 넣으니까 self를 뺀 매개변수 수만큼 인자를 적으면 돼요. 1파트의 딕셔너리에서는 값을 꺼낼 때 오류가 났지만 클래스에서는 객체를 만드는 줄에서 바로 나요. 클래스 안의 intro에는 다음 장에서 볼 실수를 미리 넣어 뒀어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p5", "오류와 함정"))
+W("t-missing", o, "이름만 넣고 가격을 빠뜨려서, __init__에 꼭 필요한 인자 price가 없다는 TypeError가 났어요. self에는 파이썬이 객체를 넣으니까, self를 뺀 매개변수 수만큼 인자를 적으면 돼요. 1파트의 딕셔너리에서는 값을 꺼낼 때 오류가 났지만, 클래스에서는 객체를 만드는 줄에서 바로 나요. 이 클래스의 intro에는 다음 장에서 볼 실수를 미리 넣어 뒀어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요.", ("p5", "오류와 함정"))
 
-o = [sec("t-noself")] + head(EB5, "메서드에 self를 빼면 takes 0 positional arguments", K5)
+o = [sec("t-noself")] + head(EB5, "메서드에서 self를 빼면 takes 0 positional arguments", K5)
 o.append(side(96, 210, 900, 190, "앞 셀의 클래스 일부", ["    def intro():", '        print("상품")'], [], RED, "#F8E6E6", fs=28, dashed=True))
 T1 = 440
 o += cell({"id": "c-t2", "lines": ['a = Product("연필", 1000)', "a.intro()"], "n": 2, "out": ["TypeError: Product.intro() takes 0 positional arguments but 1 was given"], "err": True}, 96, T1, 1728, sel="c-t2")
 o.append(out_ul(1, 96, T1, 2, 0, "TypeError: Product.intro() ", "takes 0 positional arguments but 1 was given"))
-o.append(tag(96, 650, "뜻: 매개변수는 0개인데 점 앞의 a가 인자로 1개 들어왔어요", RED, 1, 32, False))
+o.append(tag(96, 650, "뜻: 매개변수는 0개인데 인자가 1개(점 앞의 a) 들어왔어요", RED, 1, 32, False))
 o.append(underline(2, 196, 398, 325, RED))
 o.append(fix(96, 740, "def intro():", "def intro(self):", 3, 34, good_html=f'def intro(<span{MARK(4)} style="background:#FFE58A;border-radius:6px">self</span>):'))
 o.append(caption2("a.intro()는 Product.intro(a)와 같아서 a가 인자로 들어가요.", 960, 4))
-W("t-noself", o, "메서드를 정의할 때 self를 빼면 a.intro()를 호출할 때 TypeError가 나요. 오류 메시지는 받을 매개변수가 0개인데 인자가 1개 들어왔다는 뜻이에요. 괄호를 비워 두고 호출했는데도 1개라고 나오는 것은, 4파트에서 본 것처럼 a.intro()가 Product.intro(a)와 같기 때문이에요. 메서드 안에서 self를 쓰지 않더라도 첫 번째 매개변수로 self를 적어야 해요." + REAL)
+W("t-noself", o, "오류 메시지는 매개변수가 0개인데 인자가 1개 들어왔다는 뜻이에요. 괄호를 비우고 호출했는데도 1개라고 나오는 까닭은, 4파트에서 본 것처럼 a.intro()가 Product.intro(a)와 같아서 a가 인자로 들어가기 때문이에요. 메서드 안에서 self를 쓰지 않더라도 첫 번째 매개변수로 self를 적어야 해요.")
 
 o = [sec("t-init")] + head(EB5, "밑줄을 하나만 적으면 takes no arguments", K5)
 TI = ["class Product:", "    def _init_(self, name, price):", "        self.name = name", "        self.price = price", "", 'a = Product("연필", 1000)']
@@ -1173,8 +1172,8 @@ o += cell({"id": "c-t4", "lines": TI, "n": 3, "out": ["TypeError: Product() take
 o.append(code_box_mark(1, 96, T1, 1, "    def ", "_init_")); o.append(tag(tx(96, ["    def _init_(self, name, price):"]), ly(T1, 1), "밑줄이 하나씩이에요", RED, 1))
 o.append(tag(96, 630, "뜻: __init__이 없어서 Product()에 인자를 넣을 수 없어요", RED, 2, 32, False))
 o.append(fix(96, 710, "def _init_(self, ...)", "def __init__(self, ...)", 3, 34, good_html=f'def _<span{MARK(4)} style="background:#FFE58A;border-radius:4px">_</span>init_<span{MARK(4)} style="background:#FFE58A;border-radius:4px">_</span>(self, ...)'))
-o.append(caption2("__int__처럼 글자가 빠져도 같은 오류가 나요.", 880, 4))
-W("t-init", o, "takes no arguments가 나오면 __init__의 이름을 먼저 확인해요. 밑줄을 앞뒤에 하나씩만 적었어요. 파이썬은 객체를 만들 때 밑줄이 앞뒤에 두 개씩 있는 __init__만 찾아 호출해요. _init_은 평범한 메서드로 취급해서 호출하지 않아요. 그래서 Product에는 인자를 넣을 수 없다는 TypeError가 나요. 밑줄이 두 개인지, init의 철자가 맞는지 확인해요. VS Code에서는 밑줄 두 개가 이어져 보여서 개수를 놓치기 쉬워요." + REAL)
+o.append(caption2("__int__처럼 철자가 틀려도 같은 오류가 나요.", 880, 4))
+W("t-init", o, "밑줄을 앞뒤에 하나씩만 적었어요. 파이썬은 객체를 만들 때 밑줄이 앞뒤에 두 개씩 있는 __init__만 찾아 호출하고, _init_은 호출하지 않아요. 그래서 Product에는 인자를 넣을 수 없다는 TypeError가 나요. takes no arguments가 나오면 밑줄이 두 개씩인지, init의 철자가 맞는지부터 확인해요. VS Code에서는 밑줄 두 개가 이어져 보여서 개수를 놓치기 쉬워요.")
 
 o = [sec("t-print")] + head(EB5, "객체를 print하면 클래스 이름과 주소가 나와요", K5)
 TP = B_INIT + ["", 'a = Product("연필", 1000)', "print(a)"]
@@ -1187,8 +1186,8 @@ o.append(code_box(96, 640, 1728, [[(t, c) for t, c, _ in segs]], "", 40, 120))
 for i, (x, txt, c) in enumerate([(154, "이 노트북의 Product 클래스", MD), (562, "객체", BR), (804, "메모리 주소. 실행할 때마다 달라요", GRAY)]):
     o.append(f'<div data-build-in="fade order {2 + i}" style="position:absolute;left:{x}px;top:774px;width:6px;height:44px;background:{c};border-radius:3px"></div>')
     o.append(p(f"position:absolute;left:{x}px;top:826px;font-size:30px;font-weight:700;color:{c};white-space:nowrap", e(txt), f' data-build-in="fade order {2 + i}"'))
-o.append(caption2("지금은 a.name처럼 속성을 출력하고, 14강에서 __str__로 바꿔요.", 940, 5))
-W("t-print", o, "객체를 그대로 print하면 오류는 아니지만 이름이나 가격이 나오지 않아요. 지금 노트북에서 만든 Product 클래스의 객체이고 메모리의 어느 주소에 있는지만 알려 줘요. 0x로 시작하는 주소는 실행할 때마다 달라서 내 화면과 슬라이드가 달라도 괜찮아요. 어떤 속성을 어떻게 보여 줄지 클래스에 정해 두지 않았기 때문이에요. 지금은 a.name처럼 속성을 꺼내 출력하고, 다음 챕터에서 __str__로 출력 모양을 정해요." + REAL)
+o.append(caption2("지금은 a.name처럼 속성을 출력하고, 14강에서 __str__을 배워요.", 940, 5))
+W("t-print", o, "객체를 그대로 print하면 이름과 가격 대신 클래스 이름과 메모리 주소가 나와요. 어떤 속성을 어떻게 보여 줄지 클래스에 정해 두지 않았기 때문이고, 오류는 아니에요. 0x로 시작하는 주소는 실행할 때마다 달라지니 슬라이드와 다르게 나와도 괜찮아요. 지금은 a.name처럼 속성을 꺼내 출력하고, 다음 챕터에서 __str__로 출력 모양을 정해요.")
 
 # ---------- part 6 ----------
 o = [sec("x-order")] + head(EB6, "상품 주문: 주문한 상품을 출력하고 합계 구하기", K6)
@@ -1201,7 +1200,7 @@ o.append(rb(2, 96, T1, 1340, 9, 2)); o.append(tag(1460, ly(T1, 9.5), "상품마�
 o.append(rb(3, 96, T1, 1340, 11)); o.append(run_off(4)); o.append(tag(1460, ly(T1, 11), "12강의 컴프리헨션", BL, 3))
 o.append(tag(tx(96, ["지우개 1200 원"], out=True), oy(T1, 13, 3), "p.price만 모아서 더했어요", K6, 4))
 CFS[0] = 30
-W("x-order", o, "객체도 리스트에 저장하고 for로 하나씩 꺼내 쓸 수 있어요. 고객 한 명이 주문한 상품 세 개를 객체로 만들어 리스트에 저장했어요. 숫자나 문자열을 리스트에 담을 때와 방법이 같아요. for로 상품을 하나씩 꺼내 p.intro()를 호출하면 각 상품의 이름과 가격이 출력돼요. 합계는 12강의 컴프리헨션으로 p.price만 모은 다음 sum으로 구했어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p6", "실습"))
+W("x-order", o, "고객 한 명이 주문한 상품 세 개를 객체로 만들어 리스트에 저장했어요. 숫자나 문자열을 리스트에 담을 때와 방법이 같아요. for로 상품을 하나씩 꺼내 p.intro()를 호출하면 각 상품의 이름과 가격이 출력돼요. 합계는 12강의 컴프리헨션으로 p.price만 모은 다음 sum으로 구했어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요.", ("p6", "실습"))
 
 o = [sec("x-drink")] + head(EB6, "노트 상품: 크기 기본값과 상품 이름표 만들기", K6)
 XD = ["class Notebook:", '    def __init__(self, name, price, size="A5"):', "        self.name = name", "        self.price = price", "        self.size = size", "", "    def label(self):", '        return f"{self.name}({self.size}) {self.price:,}원"', "", 'n1 = Notebook("lined", 5000)', 'n2 = Notebook("grid", 4000, "A4")', "print(n1.label())", "print(n2.label())"]
@@ -1212,7 +1211,7 @@ o.append(lsp(2, 96, T1, 1300, len(XD), 6, 2, GR)); o.append(lspot_off(3)); o.app
 o.append(obj("n1", [("name", '"lined"'), ("price", "5000"), ("size", '"A5"')], 1440, 200, 384, cls="", fs=26, rh=54, attrs=' data-build-in="rise order 3"'))
 o.append(obj("n2", [("name", '"grid"'), ("price", "4000"), ("size", '"A4"')], 1440, 500, 384, cls="", fs=26, rh=54, attrs=' data-build-in="rise order 4"'))
 o.append(tag(1440, 820, "size를 생략하면 \"A5\"", BL, 4, 26, False))
-W("x-drink", o, "__init__에도 기본값을 쓸 수 있고, 메서드에서 문자열을 만들어 반환할 수 있어요. 노트 상품을 나타내는 Notebook 클래스예요. 9강에서 배운 기본값을 size에 적어서, 크기를 넣지 않으면 A5가 저장돼요. label 메서드는 2강의 f-string과 천 단위 콤마로 상품 이름표에 쓸 문자열을 만들어 반환해요. 메서드 안에서 바로 출력하지 않고 문자열을 반환하면 화면에 출력할 수도 있고 주문 내역이나 상품 목록에 넣을 수도 있어요. 8강에서 배운 print와 return의 차이와 같아요." + REAL)
+W("x-drink", o, "노트 상품을 나타내는 Notebook 클래스예요. __init__에도 9강에서 배운 기본값을 쓸 수 있어서, 크기를 넣지 않으면 size에 A5가 저장돼요. label 메서드는 2강의 f-string과 천 단위 콤마로 상품 이름표에 쓸 문자열을 만들어 반환해요. 메서드 안에서 바로 출력하지 않고 반환하면, 같은 문자열을 화면에 출력할 수도 있고 주문 내역이나 상품 목록에 넣을 수도 있어요.")
 
 o = [sec("x-card")] + head(EB6, "회원 적립: 0점에서 시작해 회원마다 따로 쌓기", K6)
 XC = ["class Member:", "    def __init__(self, name):", "        self.name = name", "        self.points = 0", "", "    def add(self):", "        self.points = self.points + 1", "", 'kim = Member("kim")', 'lee = Member("lee")', "kim.add()", "kim.add()", "kim.add()", "lee.add()", "print(kim.name, kim.points)", "print(lee.name, lee.points)"]
@@ -1228,11 +1227,11 @@ o.append(rb(4, 96, T1, 1100, 13)); o.append(text(4, "xc-l", "1"))
 o.append(run_off(5))
 o.append(tag(1300, 770, "points는 회원마다 따로 저장돼요", K6, 5, 28, False))
 CFS[0] = 30
-W("x-card", o, "속성은 객체마다 따로 저장돼서 회원끼리 점수가 섞이지 않아요. 구매할 때마다 1점씩 적립하는 회원 클래스예요. 3파트에서 배운 것처럼 points는 인자로 받지 않고 0에서 시작해요. add 메서드는 호출한 회원의 points에 1을 더해요. kim.add()를 세 번 호출하면 self가 매번 kim이라서 kim의 점수만 3점이 되고, lee는 1점이에요. 15강에서는 이 클래스에 쇼핑몰 이름처럼 모든 회원이 함께 쓰는 값을 추가해요." + REAL)
+W("x-card", o, "구매할 때마다 1점씩 적립하는 회원 클래스예요. 3파트에서 배운 것처럼 points는 인자로 받지 않고 0에서 시작해요. add 메서드는 호출한 회원의 points에 1을 더해요. kim.add()를 세 번 호출하면 self가 매번 kim이라서 kim의 점수만 3점이 되고, 한 번 호출한 lee는 1점이에요. 점수가 객체마다 따로 저장돼서 회원끼리 섞이지 않아요. 15강에서는 이 클래스에 쇼핑몰 이름처럼 모든 회원이 함께 쓰는 값을 추가해요.")
 
 # ---------- wrap up ----------
 o = [sec("trouble")] + head("정리", "막히면 오류의 마지막 줄을 봐요", RED)
-TR = [("TypeError: ... missing 1 required positional argument", "객체를 만들 때 인자가 모자라요", "self 뒤 매개변수 수만큼"),
+TR = [("TypeError: ... missing 1 required positional argument", "객체를 만들 때 인자가 모자라요", "self를 뺀 수만큼 넣기"),
       ("TypeError: ... takes 0 positional arguments but 1 was given", "메서드를 정의할 때 self를 빠뜨렸어요", "def intro(self):"),
       ("TypeError: Product() takes no arguments", "__init__의 이름을 잘못 적었어요", "밑줄 두 개씩"),
       ("AttributeError: 'Product' object has no attribute ...", "속성 이름을 잘못 적었거나 self.를 뺐어요", "self.이름 = 값"),
@@ -1244,7 +1243,7 @@ for i, (q, a_, cmd) in enumerate(TR):
              + '<div style="flex:1;display:flex;flex-direction:column;gap:4px">' + p(f"font-family:{MONO};font-size:24px;font-weight:700;color:{RED};white-space:nowrap", e(q)) + p(f"font-size:26px;color:{INK}", e(a_)) + '</div>'
              + p(f"width:460px;flex:none;{'font-family:' + MONO + ';' if cmd.isascii() or '(' in cmd else ''}font-size:28px;font-weight:700;color:{GR};white-space:pre", f'<span style="font-family:{SANS}">✓</span> ' + e(cmd)) + '</div>')
 o.append(caption2("헷갈리면 self 자리에 객체 이름 a를 넣어 읽어 보세요.", 960))
-W("trouble", o, "막히면 오류의 마지막 줄을 읽고 이 표에서 찾아요. 1번부터 3번은 인자 수나 메서드 이름이 맞지 않을 때 나는 TypeError예요. 인자를 하나 더 넣으면 takes 3 positional arguments but 4 were given이 나와요. 3과 4는 self까지 센 수예요. 4번은 속성 이름을 잘못 적었거나 __init__에서 self.를 뺐을 때 나요. 클래스에 메서드를 추가한 뒤 그 전에 만든 객체를 써도 같은 오류가 나요. 클래스를 고쳤으면 객체도 다시 만들어요. 5번은 메서드 안에서 self.를 빼고 price라고만 적었을 때 나요. __init__의 매개변수 price는 __init__이 끝나면 사라져서 다른 메서드에서는 쓸 수 없어요. 6번은 오류가 아니고 14강에서 출력 모양을 바꿔요. 7번처럼 괄호 없이 a = Product라고 적으면 객체가 아닌 클래스가 a에 저장돼요. 그래서 a.intro()를 호출하면 self에 넣을 객체가 없다는 오류가 나요. self가 헷갈리면 self 자리에 a를 넣어 a.name = 연필처럼 읽어 보세요.", ("trouble", "정리"))
+W("trouble", o, "막히면 오류의 마지막 줄을 읽고 이 표에서 찾아요. 1번부터 3번은 인자 수나 메서드 이름이 맞지 않을 때 나는 TypeError예요. 인자를 하나 더 넣으면 takes 3 positional arguments but 4 were given이 나오는데, 3과 4는 self까지 센 수예요. 4번은 속성 이름을 잘못 적었거나 __init__에서 self.를 뺐을 때 나요. 클래스에 메서드를 추가한 뒤 그 전에 만든 객체를 써도 같은 오류가 나니, 클래스를 고쳤으면 객체도 다시 만들어요. 5번은 메서드 안에서 self.를 빼고 price라고만 적었을 때 나요. __init__의 매개변수 price는 __init__이 끝나면 사라져서 다른 메서드에서는 쓸 수 없어요. 6번은 오류가 아니에요. 출력 모양은 14강에서 바꿔요. 7번처럼 괄호 없이 a = Product라고 적으면 객체가 아닌 클래스가 a에 저장돼서, a.intro()를 호출할 때 self에 넣을 객체가 없다는 오류가 나요. self가 헷갈리면 self 자리에 a를 넣어 a.name = 연필처럼 읽어 보세요.", ("trouble", "정리"))
 
 o = [f'<section id="cheatsheet" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:96px;top:72px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">한 장 요약</h2>']
@@ -1255,7 +1254,7 @@ for i, (k, d, c) in enumerate(CH):
     o.append(f'<div style="position:absolute;left:{x}px;top:{y}px;width:844px;height:130px;display:flex;flex-direction:column;justify-content:center;gap:6px;border-bottom:2px solid {LINE}">'
              + p(f"font-family:{MONO};font-size:38px;font-weight:700;color:{c};white-space:pre", e(k)) + p(f"font-size:30px;color:{SUB}", e(d)) + '</div>')
 o.append(p(f"position:absolute;left:96px;top:850px;width:1728px;font-size:34px;font-weight:700;line-height:1.5;color:{INK}", "객체에 저장할 값은 self.이름 = 값으로 적고, 메서드의 첫 매개변수로 self를 적어요.<br>" + f'<span style="color:{GRAY}">다음: 14강에서 __str__, __repr__로 객체의 출력 모양을 정해요.</span>'))
-W("cheatsheet", o, "클래스로 필요한 값과 기능을 정하고, 클래스 이름 뒤에 괄호와 인자를 적어 객체를 만들어요. 객체를 만들면 __init__이 자동으로 호출되고, self.이름 = 값으로 객체에 속성을 저장해요. self는 __init__에서는 새로 만들고 있는 객체이고, 메서드에서는 그 메서드를 호출한 객체예요. 14강에서는 객체를 print했을 때 이름과 가격이 보이도록 출력 모양을 정해요.")
+W("cheatsheet", o, "클래스에는 필요한 값과 기능을 정하고, 클래스 이름 뒤에 괄호와 인자를 적어 객체를 만들어요. 객체를 만들면 __init__이 자동으로 호출되고, self.이름 = 값으로 객체에 속성을 저장해요. self는 __init__에서는 새로 만들고 있는 객체이고, 다른 메서드에서는 호출할 때 점 앞에 적은 객체예요. 14강에서는 객체를 print했을 때 이름과 가격이 보이도록 출력 모양을 정해요.")
 
 # ---------- toc: number, icon and title only ----------
 page = {sid: i + 1 for i, sid in enumerate(ORDER)}
@@ -1270,7 +1269,7 @@ for i, (ic, c, h, a, b) in enumerate(parts_):
              f'<p style="flex:1;font-size:44px;font-weight:700;color:{INK}">{e(h)}</p><p style="font-size:28px;color:{GRAY}">{page[a]}–{page[b]}쪽</p></div>')
 t.append(f'<p style="position:absolute;left:96px;top:880px;font-size:30px;color:{SUB}">{page["ready"]}쪽은 노트북 준비, {page["trouble"]}–{page["cheatsheet"]}쪽은 막힐 때와 한 장 요약이에요.</p>')
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + "\n<aside>" + e("__init__과 self를 배우는 3파트의 비중이 가장 커요. 1파트에서는 상품을 딕셔너리로 저장했을 때의 문제를 보고 클래스와 객체의 관계를 그림으로 확인해요. 2파트에서는 빈 클래스를 만들고 속성을 하나씩 추가해요. 3파트에서는 8강의 함수를 조금씩 바꿔 __init__으로 만들어요. 4파트는 메서드, 5파트는 자주 나는 오류, 6파트는 상품 주문과 회원 적립 실습이에요. 파트마다 새 커널에서 위에서부터 차례로 실행해요.") + "</aside>\n</section>\n")
+    f.write("\n".join(t) + "\n<aside>" + e("__init__과 self를 배우는 3파트의 비중이 가장 커요. 1파트에서는 상품을 딕셔너리로 저장했을 때의 문제를 보고 클래스와 객체의 관계를 그림으로 확인해요. 2파트에서는 빈 클래스를 만들고 속성을 하나씩 추가해요. 3파트에서는 8강의 함수를 조금씩 바꿔 __init__으로 만들어요. 4파트는 메서드, 5파트는 자주 나는 오류, 6파트는 상품 주문과 회원 적립 실습이에요. 파트를 시작할 때마다 커널을 다시 켜고 위에서부터 차례로 실행해요.") + "</aside>\n</section>\n")
 deck = {"v": 4, "lists": "css", "title": "클래스와 객체", "order": ORDER, "sections": SECTIONS,
         "faces": {"noto-sans-kr": {"family": "Noto Sans KR", "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap"},
                   "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}}, "designSystems": []}

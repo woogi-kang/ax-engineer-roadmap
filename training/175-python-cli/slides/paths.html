@@ -1,10 +1,10 @@
 <section id="paths" data-transition="none" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">
 <p id="eyebrow" style="position:absolute;left:96px;top:44px;width:1728px;font-size:26px;font-weight:700;color:#B26A00">3. 파이프와 표준 오류</p>
-<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">눌러 보기: 안내를 보내는 곳과 명령 끝을 바꿔 봐요</h2>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">눌러 보기: 안내를 보내는 곳과 명령 끝 바꾸기</h2>
 <style>.pl button{font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:28px;font-weight:700;height:64px;padding:0 26px;border-radius:14px;border:2px solid #CFCABF;background:#FFFFFF;color:#4A5262;cursor:pointer}.pl button.on{background:#B26A00;border-color:#B26A00;color:#FFFFFF}.pl button:focus-visible{outline:4px solid #2459C9;outline-offset:3px}</style>
-<p style="position:absolute;left:96px;top:190px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">‘건너뜀’을 보내는 곳</p>
+<p style="position:absolute;left:96px;top:190px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">‘건너뜀’ 안내를 보내는 곳</p>
 <div id="pl-way" class="pl" style="position:absolute;left:96px;top:234px;display:flex;flex-direction:row;gap:14px"><button data-v="out" class="on">print(...)</button><button data-v="err">print(..., file=sys.stderr)</button></div>
-<p style="position:absolute;left:984px;top:190px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">명령 끝에 붙이는 것</p>
+<p style="position:absolute;left:984px;top:190px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#4A5262;text-align:left;">명령 끝에 적는 것</p>
 <div id="pl-end" class="pl" style="position:absolute;left:984px;top:234px;display:flex;flex-direction:row;gap:14px"><button data-v="" >없음</button><button data-v="file">&gt; wed-report.txt</button><button data-v="pipe" class="on">| uv run bars.py</button></div>
 <p style="position:absolute;left:96px;top:420px;width:320px;height:260px;border-radius:24px;background:#1B2029;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:40px;font-weight:700;color:#F2C46D">report.py</p>
 <p style="position:absolute;left:440px;top:396px;white-space:nowrap;font-size:28px;font-weight:700;line-height:1.35;color:#B26A00;text-align:left;">표준 출력</p>
@@ -34,7 +34,7 @@ function draw() {
   const out = [chip('매출 두 줄', false)], err = [];
   (way === 'out' ? out : err).unshift(chip('건너뜀: …', true));
   $('pl-ro').innerHTML = out.join('');
-  $('pl-re').innerHTML = err.join('') || '<p style="font-size:24px;color:#6A7180;line-height:44px">나가는 내용이 없어요</p>';
+  $('pl-re').innerHTML = err.join('') || '<p style="font-size:24px;color:#6A7180;line-height:44px">나가는 글이 없어요</p>';
   $('pl-tot').textContent = TO[end];
   const box = $('pl-term');
   while (box.children.length > 1) box.lastChild.remove();
@@ -48,5 +48,5 @@ $('pl-way').addEventListener('click', e => { const b = e.target.closest('button'
 $('pl-end').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { end = b.dataset.v; draw(); } });
 return { enter() { way = 'out'; end = 'pipe'; draw(); } };
 </script>
-<aside>앞의 두 장에서 본 것을 직접 바꿔 봐요. 왼쪽 버튼으로 건너뜀 안내를 어디로 보낼지, 오른쪽 버튼으로 명령 끝에 무엇을 붙일지 골라요. 가운데 그림에서 글이 어디로 가는지 보고, 아래 화면에서 실제 결과를 비교해요. print로 보내고 파일로 저장하면 보고서 파일 안에 건너뜀 줄이 들어가요. 화면에는 아무것도 안 나와서 틀린 줄이 있었는지 모르고 지나가요. 표준 오류로 바꾸면 화면에는 안내가, 파일에는 매출만 남아요. 여섯 가지 모두 출력은 tools/demo.py에서 실제로 실행한 결과예요.</aside>
+<aside>앞의 두 장에서 본 것을 직접 바꿔 봐요. 왼쪽 버튼으로 건너뜀 안내를 보낼 곳을, 오른쪽 버튼으로 명령 끝에 적을 것을 골라요. 가운데 그림에서 안내와 매출이 어디로 가는지 보고, 아래 화면에서 실제로 실행한 결과를 비교해요. print로 보내고 파일로 저장하면 보고서 파일 안에 건너뜀 줄이 들어가요. 화면에는 아무것도 나오지 않아서 틀린 줄이 있었는지 모르고 지나가요. 표준 오류로 바꾸면 안내는 화면에 나오고, 파일에는 매출만 남아요.</aside>
 </section>

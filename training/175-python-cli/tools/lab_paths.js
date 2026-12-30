@@ -15,7 +15,7 @@ function draw() {
   const out = [chip('매출 두 줄', false)], err = [];
   (way === 'out' ? out : err).unshift(chip('건너뜀: …', true));
   $('pl-ro').innerHTML = out.join('');
-  $('pl-re').innerHTML = err.join('') || '<p style="font-size:24px;color:#6A7180;line-height:44px">나가는 내용이 없어요</p>';
+  $('pl-re').innerHTML = err.join('') || '<p style="font-size:24px;color:#6A7180;line-height:44px">나가는 글이 없어요</p>';
   $('pl-tot').textContent = TO[end];
   const box = $('pl-term');
   while (box.children.length > 1) box.lastChild.remove();

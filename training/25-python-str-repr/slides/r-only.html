@@ -9,6 +9,6 @@
 <p data-build-in="fade order 1" style="position:absolute;left:1310px;top:447px;font-size:28px;font-weight:700;line-height:1.45;color:#0F7C86;white-space:nowrap">← __str__ 없이 __repr__만</p>
 <svg data-build-in="draw order 2" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"><g fill="none" stroke="#0F7C86" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="193" y="748" width="382" height="42" rx="8"/></g></svg>
 <p data-build-in="fade order 2" style="position:absolute;left:1085px;top:749px;font-size:28px;font-weight:700;line-height:1.45;color:#0F7C86;white-space:nowrap">← print도 __repr__을 대신 써요</p>
-<p id="caption" data-build-in="rise order 3" style="position:absolute;left:96px;top:920px;width:1728px;font-size:34px;font-weight:700;line-height:1.4;color:#1D2330">주문 확인 메일처럼 고객에게 보여 줄 글자가 따로 필요할 때 __str__을 추가해요.</p>
-<aside>이번에는 __str__ 없이 __repr__만 만들었어요. __str__이 없으면 print는 __repr__을 대신 써서, print(a)에서도 Product('연필', 1000)이 나왔어요. 반대로 __str__만 있으면 리스트 안이나 셀 마지막 줄에서는 대신 쓰지 않아서 3파트 첫 장처럼 낯선 글자가 나와요. 그래서 하나만 만든다면 더 많은 곳에서 값이 보이는 __repr__을 만들어요. 주문 확인 메일처럼 고객에게 보여 줄 글자가 따로 필요할 때 __str__을 추가해요. 출력은 실제로 실행한 결과예요.</aside>
+<p id="caption" data-build-in="rise order 3" style="position:absolute;left:96px;top:920px;width:1728px;font-size:34px;font-weight:700;line-height:1.4;color:#1D2330">주문 확인 메일처럼 고객이 읽을 문구가 따로 필요할 때 __str__을 추가해요.</p>
+<aside>이번에는 __str__ 없이 __repr__만 만들었어요. __str__이 없으면 print에서도 __repr__이 대신 호출돼서, print(a)에서도 Product('연필', 1000)이 나왔어요. 반대로 __str__만 있으면 셀 마지막 줄과 리스트 안에서는 __str__을 대신 쓰지 않아서 3파트 첫 장처럼 주소가 나와요. 그래서 하나만 만든다면 더 많은 곳에서 값이 보이는 __repr__을 만들어요. 주문 확인 메일처럼 고객이 읽을 문구가 따로 필요할 때 __str__을 추가해요.</aside>
 </section>

@@ -84,7 +84,7 @@ def head(eyebrow, title, color):
             f'<h2 id="title" style="position:absolute;left:{L}px;top:92px;width:1728px;font-size:56px;font-weight:700;line-height:1.2;color:{INK}">{title}</h2>']
 
 
-PARTS = [("첫 테스트", BL), ("실패 읽기", OR), ("값 바꾸기", PUR), ("오류 확인", TEAL), ("고장 찾기", GR)]
+PARTS = [("첫 테스트", BL), ("실패 읽기", OR), ("여러 값", PUR), ("오류 확인", TEAL), ("틀린 곳 찾기", GR)]
 
 
 def progress(n):
@@ -334,7 +334,7 @@ def rows(x, y, w, data, cols, row_h, order_of=None, at_of=None, kind="fade"):
 def m(text, color=INK, size=30):
     return f'<span style="font-family:{MONO};font-size:{size}px;font-weight:700;color:{color};white-space:nowrap">{e(text)}</span>'
 
-RUN = "출력은 tools/demo.py에서 실제로 실행한 결과예요."
+RUN = "앞으로 나오는 터미널 출력은 모두 실제로 실행한 결과예요."
 
 
 
@@ -393,10 +393,10 @@ cov = [f'<section id="cover" data-transition="fade" style="background:{INK};colo
 fq = pt("fail-q")
 cov.append(term([fq[0], fq[1]] + fq[li(fq, "> "):li(fq, "where")] + [fq[-1], ("o", "")] + pt("fixed-q"), 1010, 268, 1120, size=26, tid="cov-term", extra="background:#262D3A"))
 cov.append(shine(2, "cov-term"))
-W("cover", cov, "결제 금액을 계산하는 짧은 함수 하나로 시작해요. 값을 두 번 넣어 봤을 때는 맞았는데, 딱 만 원을 주문한 고객만 할인을 못 받아요. 이런 값을 pytest로 확인하는 방법을 배워요. 테스트를 쓰고, 실패 화면을 읽고, 값을 바꿔 여러 번 실행해요. 마지막에는 지난 강의의 report.py에서 동료가 잘못 고친 줄을 테스트로 찾아요. 오른쪽 화면의 위는 고치기 전, 아래는 한 글자를 고친 뒤의 결과예요.", ("intro", "들어가기"))
+W("cover", cov, "할인 규칙을 테스트로 적어 두고 pytest로 확인하는 방법을 배워요. 처음에 쓸 코드는 결제 금액을 계산하는 짧은 함수예요. 금액 두 개를 넣어 봤을 때는 맞았는데, 딱 만 원을 주문한 고객은 할인을 못 받아요. 이 버그를 테스트로 찾고, 실패 화면을 읽고, 여러 금액을 한꺼번에 확인해요. 마지막에는 동료가 지난 강의의 report.py에서 잘못 고친 줄도 테스트로 찾아요. 오른쪽 화면은 위가 고치기 전, 아래가 등호 하나를 추가한 뒤의 결과예요.", ("intro", "들어가기"))
 ORDER.append("toc")
 
-o = [sec("prep")] + head("들어가기", "18강의 shop-report 폴더에서 이어 해요", BL)
+o = [sec("prep")] + head("들어가기", "18강의 shop-report 폴더 준비하기", BL)
 o.append(lab(L, 204, "18강을 했으면", BL, 34))
 o.append(term([("$", "~", "cd ~/shop-report")] + ses("report-ok", 3), L, 260, 836, size=32, tid="t-old", title="터미널"))
 o.append(lab(988, 204, "18강을 건너뛰었으면", OR, 34))
@@ -404,10 +404,10 @@ o.append(term([("$", "~", "uv init --no-package shop-report"), ("$", "~", "cd sh
 o.append(lab(988, 470, f'실습 1단계의 시작 파일 {m("report.py", OR, 30)} {m("mon.txt", OR, 30)}<br>{m("tue.txt", OR, 30)}를 이 폴더에 넣어요.', INK, 32))
 data = [[m("price.py", BL, 34), "결제 금액을 반환하는 함수", "1파트에서 만들어요"], [m("test_price.py", BL, 34), "price.py를 확인하는 테스트", "1~4파트에서 추가해요"], [m("test_report.py", BL, 34), "18강의 report.py를 확인하는 테스트", "5파트에서 만들어요"]]
 o += rows(L, 640, 1728, data, [(0, 420, ""), (440, 720, f"font-size:34px;font-weight:700;color:{INK}"), (1200, 520, f"font-size:32px;color:{SUB}")], 96)
-W("prep", o, "지난 강의에서 만든 shop-report 폴더에서 이어 해요. 18강을 건너뛰었으면 새 폴더를 만들고, 실습 1단계에 있는 시작 파일 세 개를 받아 넣어요. report.py는 5파트에서 써요. 그 전까지는 새로 만드는 price.py와 test_price.py만 써요. uv run report.py tue.txt를 실행해서 볼펜 15000이 나오면 준비가 끝났어요. " + RUN)
+W("prep", o, "지난 강의에서 만든 shop-report 폴더를 이어서 써요. 18강을 건너뛰었으면 새 폴더를 만들고, 실습 1단계에 있는 시작 파일 세 개를 받아 넣어요. uv run report.py tue.txt를 실행해서 볼펜 15000이 나오면 준비가 끝났어요. 4파트까지는 새로 만드는 price.py와 test_price.py만 쓰고, report.py는 5파트에서 써요. " + RUN)
 
 # ---------- part 1 ----------
-EB1 = "1. 눈 대신 테스트로"
+EB1 = "1. 첫 테스트 작성하기"
 o = [sec("look")] + head(EB1, "두 값을 넣어 봤더니 둘 다 맞아요", BL)
 o.append(p(f"position:absolute;left:{L}px;top:196px;width:1728px;font-size:38px;line-height:1.4;color:{INK}", f'할인 규칙: <b style="color:{BL}">10,000원 이상 주문하면 1,000원을 할인해요</b>'))
 o.append(codebox("price.py", stage("p-bug", 1, 4), L, 284, 836, 34, fid="c-price"))
@@ -415,9 +415,9 @@ o.append(codebox("try_price.py", LOOK.rstrip("\n").split("\n"), 988, 284, 836, 3
 o.append(term(ses("look"), L, 640, 836, size=36, tid="t-look", title="터미널", attrs=bi("rise", 1)))
 o.append(lab(988, 700, "4,500원은 그대로 4,500원", GR, 36, order=2))
 o.append(lab(988, 760, "15,000원은 할인해서 14,000원", GR, 36, order=2))
-o.append(lab(988, 846, "맞게 나왔으니 끝난 걸까요?", INK, 40, order=3))
+o.append(lab(988, 846, "그런데 이 코드에는 버그가 있어요.", INK, 40, order=3))
 o.append(progress(1))
-W("look", o, "price.py에는 주문 금액을 받아 결제 금액을 반환하는 pay 함수 하나가 있어요. 만 원 이상 주문하면 천 원을 할인하는 것이 규칙이에요. 지금까지는 이렇게 작은 파일을 만들어 값을 넣고 결과를 눈으로 확인했어요. 4500원은 그대로 나오고 15000원은 14000원이 나왔어요. 둘 다 맞아요. 코드에 틀린 곳이 하나 있는데 이 두 값으로는 보이지 않아요. 다음 장으로 넘어가기 전에 price.py 둘째 줄을 할인 규칙과 비교해 봐요. " + RUN, ("first", "눈 대신 테스트로"))
+W("look", o, "넣어 본 두 값이 맞아도 코드에 버그가 남아 있을 수 있어요. price.py의 pay 함수는 주문 금액을 받아 결제 금액을 반환해요. 규칙은 만 원 이상 주문하면 천 원을 할인하는 것이에요. try_price.py에서 두 금액을 넣어 출력하니 4500원은 그대로, 15000원은 14000원이 나왔어요. 둘 다 맞지만 코드에는 틀린 곳이 하나 있어요. 다음 장으로 넘어가기 전에 price.py 둘째 줄을 할인 규칙과 비교해 봐요.", ("first", "첫 테스트 작성하기"))
 
 o = [sec("edge")] + head(EB1, "딱 10,000원을 주문한 고객만 할인을 못 받았어요", BL)
 ax = lambda v: 260 + (v - 4000) / 12000 * 1440
@@ -427,28 +427,28 @@ o.append(dot(ax(10000), 330, GR))
 o.append(lab(L, 424, f'코드: {m("total > 10000", RED, 36)}', INK, 36, order=1))
 o.append(bar(ax(10000), 1700, 540, RED, order=1))
 o.append(dot(ax(10000), 540, RED, full=False, order=1))
-o.append(lab(int(ax(10000)) - 284, 512, "여기만 빠졌어요", RED, 36, order=1))
+o.append(lab(int(ax(10000)) - 284, 512, "10,000원만 빠져요", RED, 36, order=1))
 o.append(hair(200, 640, 1540, "#8E8A80", h=4))
 for v, t in ((4500, "4,500"), (10000, "10,000"), (15000, "15,000")):
     o.append(hair(int(ax(v)) - 2, 624, 4, "#8E8A80", h=34))
     o.append(lab(int(ax(v)) - 100, 668, t, INK, 32, w=200, align="center"))
 o.append(term([("$", PROMPT, "uv run try_price.py"), ("d", "..."), ("o", out("look3")[3])], L, 760, 836, size=34, tid="t-edge", title="pay(10000)을 추가로 출력하면", attrs=bi("rise", 2)))
 o.append(lab(988, 800, "9,000원이어야 하는데<br>10,000원이 나와요", RED, 40, order=2))
-o.append(lab(988, 924, "넣어 보지 않은 값에서 틀렸어요", INK, 34, order=2))
-W("edge", o, "이상은 그 값을 포함해요. 그런데 코드에는 등호 없이 크다만 적혀 있어서 딱 만 원이 빠졌어요. 그림에서 위 막대는 채운 점으로 시작하고 아래 막대는 빈 점으로 시작해요. 두 막대는 그 한 점만 달라요. 4500원과 15000원만 넣어 봐서 못 알아챘어요. 이 확인은 한 번으로 끝나지도 않아요. 내일 누가 price.py를 고치면 값을 처음부터 다시 출력하고 다시 눈으로 봐야 해요. " + RUN)
+o.append(lab(988, 924, "앞에서 넣어 보지 않은 금액이에요", INK, 34, order=2))
+W("edge", o, "만 원 이상이라는 말에는 만 원도 들어가는데, 코드에는 등호 없이 크다만 적혀 있어서 딱 만 원이 빠졌어요. 그림에서 위 막대는 채운 점으로, 아래 막대는 빈 점으로 시작해요. 차이는 이 점 하나, 만 원뿐이라서 4500원과 15000원을 넣었을 때는 몰랐어요. 게다가 누가 price.py를 고칠 때마다 이 금액들을 다시 출력해서 눈으로 비교해야 해요.")
 
 o = [sec("assert")] + head(EB1, "assert는 맞으면 넘어가고 틀리면 멈춰요", BL)
 o.append(codebox("try_price.py", [(3, "assert pay(15000) == 14000")], L, 206, 836, 34, fid="c-a1", hot={3: GR}))
 o.append(term(ses("assert-ok"), L, 390, 836, size=32, tid="t-a1", title="맞을 때"))
-o.append(lab(L, 640, "아무것도 안 나와요. 0은 성공했다는<br>종료 코드예요.", GR, 34))
+o.append(lab(L, 640, "아무것도 출력하지 않아요.<br>종료 코드 0은 성공했다는 뜻이에요.", GR, 34))
 o.append(codebox("try_price.py", [(4, "assert pay(10000) == 9000")], 988, 206, 836, 34, fid="c-a2", hot={4: RED}, attrs=bi("fade", 1)))
 ab = ses("assert-bad", err=["AssertionError"])
 o.append(term([ab[0], ab[1], ("d", "...")] + ab[3:], 988, 390, 836, size=26, tid="t-a2", title="틀릴 때", attrs=bi("rise", 1)))
-o.append(lab(988, 744, "멈췄지만 얼마가 나왔는지는<br>적혀 있지 않아요.", RED, 34, order=1))
-o.append(why("맞는 값을 코드로 적어 두면 같은 확인을 언제든 다시 실행할 수 있어요."))
-W("assert", o, "assert 뒤에는 맞아야 하는 조건을 적어요. 맞으면 아무 일도 하지 않고 다음 줄로 넘어가고, 틀리면 AssertionError로 멈춰요. 숫자를 눈으로 비교하지 않아도 돼요. 아쉬운 점이 두 가지 있어요. pay(10000)이 얼마를 반환했는지 알려 주지 않고, 처음 틀린 줄에서 멈춰서 그 아래 줄은 확인하지 못해요. pytest는 같은 assert를 쓰면서 이 두 가지를 해결해 줘요. 종료 코드는 18강에서 본 번호예요. 0이면 성공이에요. " + RUN)
+o.append(lab(988, 744, "멈췄지만 실제로 얼마가 나왔는지는<br>알 수 없어요.", RED, 34, order=1))
+o.append(why("맞는 값을 코드로 적어 두면, 고칠 때마다 눈으로 다시 비교하지 않아도 돼요."))
+W("assert", o, "assert 뒤에는 맞아야 하는 조건을 적어요. 조건이 맞으면 아무것도 출력하지 않고 다음 줄로 넘어가고, 틀리면 AssertionError로 멈춰요. 종료 코드는 18강에서 본 번호이고 0이면 성공이에요. 숫자를 눈으로 비교하지 않아도 되지만, pay(10000)이 얼마를 반환했는지는 나오지 않아요. 처음 틀린 줄에서 멈추니 그 아래 줄도 확인하지 못해요. pytest로 실행하면 같은 assert를 쓰면서 실제로 나온 값을 보고, 나머지 테스트도 끝까지 확인해요.")
 
-o = [sec("add")] + head(EB1, "pytest는 개발할 때만 쓰는 도구로 설치해요", BL)
+o = [sec("add")] + head(EB1, "pytest를 개발용 패키지로 추가하기", BL)
 ad = ses("add")
 o.append(term(ad, L, 206, 836, size=30, tid="t-add", title="터미널"))
 o.append(under(1, ad, 0, "--dev", L, 206, 30, T_OK))
@@ -457,20 +457,20 @@ dg = py.index("[dependency-groups]")
 o.append(codebox("pyproject.toml", [(dg - 1, py[dg - 2]), (dg, "")] + [(dg + 1 + i, t) for i, t in enumerate(py[dg:dg + 4])], 988, 206, 836, 32, fid="c-toml", hot={dg + 1: (BL, 1), dg + 3: (BL, 1)}))
 data = [[m("uv add 패키지", INK, 34), "프로그램을 실행할 때 필요한 것", m("dependencies", GRAY, 30)], [m("uv add --dev 패키지", BL, 34), "개발할 때만 필요한 것", m("[dependency-groups] dev", BL, 30)]]
 o += rows(L, 680, 1728, data, [(0, 560, ""), (580, 640, f"font-size:34px;font-weight:700;color:{INK}"), (1240, 488, "")], 100, order_of=lambda i: 2, at_of=lambda i: DELAY(i * 150))
-W("add", o, "pytest는 테스트를 찾아 실행해 주는 도구예요. report.py로 매출을 보는 팀원에게는 필요 없고 개발하는 사람에게만 필요해서 --dev를 붙여요. pyproject.toml을 열면 dependency-groups의 dev에 따로 적혀 있어요. pytest 하나를 추가했는데 다섯 줄이 나온 이유는 pytest가 쓰는 패키지도 함께 설치됐기 때문이에요. uv run은 dev에 적은 패키지도 함께 준비하니 따로 할 일은 없어요. " + RUN)
+W("add", o, "pytest는 테스트를 찾아 실행하는 도구예요. report.py로 매출만 보는 팀원에게는 필요 없고 개발하는 사람에게만 필요해서 --dev를 붙여요. pyproject.toml을 열면 dependency-groups의 dev에 따로 적혀 있어요. pytest 하나를 추가했는데 패키지 다섯 개가 나온 것은 pytest가 쓰는 패키지도 함께 설치됐기 때문이에요. uv run을 실행하면 dev에 적은 패키지도 준비되니 더 설정할 것은 없어요.")
 
-o = [sec("first")] + head(EB1, "할인 규칙을 테스트 함수로 적어요", BL)
+o = [sec("first")] + head(EB1, "할인 규칙을 테스트 함수로 적기", BL)
 o.append(codebox("test_price.py", TEST["one"].rstrip("\n").split("\n"), L, 206, 1000, 38, hot={1: (GR, 1), 4: (BL, 2), 5: (OR, 3)}, fid="c-one"))
-for i, (y, c, t, d) in enumerate([(276, GR, "확인할 함수를 불러와요", "17강의 import예요"), (396, BL, "이름은 test_로 시작해요", "그래야 pytest가 찾아요"), (516, OR, "맞아야 하는 것을 적어요", "왼쪽은 실제 값, 오른쪽은 기대한 값")], 1):
+for i, (y, c, t, d) in enumerate([(276, GR, "확인할 함수를 불러와요", "17강의 import예요"), (396, BL, "이름은 test_로 시작해요", "pytest가 이 이름을 보고 찾아요"), (516, OR, "맞아야 하는 조건을 적어요", "왼쪽은 실제 값, 오른쪽은 기대한 값")], 1):
     o.append(num(i, 1150, y, c, order=i))
     o.append(lab(1226, y - 6, t, c, 36, order=i))
     o.append(lab(1226, y + 44, d, SUB, 30, order=i))
 one = pt("one", pct=True)
 o.append(term([one[0]] + one[5:], L, 640, 1520, size=30, tid="t-one", title="터미널", attrs=bi("rise", 4)))
-W("first", o, "테스트도 함수예요. test_price.py를 만들고 price.py에서 pay를 불러와요. 함수 이름은 test_로 시작하고, 안에는 앞 장에서 쓴 assert를 그대로 적어요. 함수를 호출하는 줄은 적지 않아요. uv run pytest를 실행하면 pytest가 폴더에서 테스트를 찾아서 대신 호출해요. collected 1 item은 하나를 찾았다는 뜻이고, 점 하나는 통과 하나예요. 화면에서는 버전과 폴더를 적은 머리말 네 줄을 뺐어요. " + RUN)
+W("first", o, "테스트는 이름이 test_로 시작하는 함수예요. test_price.py를 만들고 price.py에서 pay를 불러온 다음, 함수 안에 앞 장에서 쓴 assert를 그대로 적어요. 왼쪽은 함수가 실제로 반환한 값, 오른쪽은 규칙대로라면 나와야 하는 기대한 값이에요. 테스트 함수는 pytest가 찾아서 호출하니, 호출하는 줄은 적지 않아도 돼요. collected 1 item은 테스트를 하나 찾았다는 뜻이고, 파일 이름 뒤의 점은 그 테스트가 통과했다는 표시예요. 화면에서는 맨 위의 버전과 폴더 정보를 뺐어요.")
 
-o = [sec("names")] + head(EB1, "이름이 test로 시작하지 않으면 못 찾아요", BL)
-tree = [("price.py", GRAY, "제외해요"), ("try_price.py", GRAY, "제외해요"), ("test_price.py", BL, "읽어요")]
+o = [sec("names")] + head(EB1, "이름이 test로 시작하지 않으면 pytest가 못 찾아요", BL)
+tree = [("price.py", GRAY, "읽지 않아요"), ("try_price.py", GRAY, "읽지 않아요"), ("test_price.py", BL, "읽어요")]
 o.append(lab(L, 206, "1. 파일 이름", BL, 34))
 for i, (f, c, d) in enumerate(tree):
     y = 266 + i * 84
@@ -487,18 +487,18 @@ n2 = [nn[0], ("o", nn[5][1].strip()), ("y", nn[7][1].strip("= ")), nn[-2], nn[-1
 assert "no tests ran in 0.01s" in nn[7][1]
 o.append(term(n2, 940, 206, 884, size=30, tid="t-nn", title="check_로 적었을 때", attrs=bi("rise", 2)))
 o.append(frame(3, n2, 2, "no tests ran", 940, 206, 30, T_ERR))
-o.append(lab(940, 580, "실패 표시가 없어서 통과했다고<br>착각하기 쉬워요", RED, 38, order=3))
-o.append(lab(940, 706, f'통과했으면 {m("1 passed", GR, 34)}가 있어야 해요.<br>종료 코드도 0이 아니라 5예요.', INK, 34, order=3))
-o.append(lab(L, 860, "처음 실행할 때는 테스트를 몇 개 찾았는지부터 확인해요.", INK, 38, order=3))
-W("names", o, "pytest는 정해진 이름만 찾아요. 파일은 test_로 시작하거나 _test로 끝나야 하고, 함수는 test로 시작해야 해요. try_price.py에 assert를 적어 두어도 읽지 않아요. 오른쪽은 함수 이름을 check_로 적었을 때예요. 오류 대신 no tests ran이 나와요. 실패 표시가 없으니 통과했다고 생각하고 넘어가기 쉬워요. collected 뒤의 숫자가 내가 쓴 테스트 수와 같은지 먼저 확인해요. 테스트를 하나도 못 찾으면 pytest는 종료 코드 5를 남겨요. 화면에서는 머리말과 등호로 그은 줄을 뺐어요. " + RUN)
+o.append(lab(940, 580, "실패 표시가 없어서<br>통과한 줄 알기 쉬워요", RED, 38, order=3))
+o.append(lab(940, 706, f'통과했으면 {m("1 passed", GR, 34)}가 나와요.<br>종료 코드도 0 대신 5가 나왔어요.', INK, 34, order=3))
+o.append(lab(L, 860, "테스트를 새로 쓰면 pytest가 몇 개를 찾았는지부터 확인해요.", INK, 38, order=3))
+W("names", o, "pytest는 이름을 보고 테스트를 찾아요. 파일 이름은 test_로 시작하거나 _test로 끝나야 하고, 함수 이름은 test로 시작해야 해요. 그래서 try_price.py에 적은 assert는 pytest로 실행되지 않아요. 오른쪽은 함수 이름을 check_로 시작하게 적었을 때예요. 실패했다는 표시 없이 no tests ran만 나와서 통과한 줄 알고 넘어가기 쉬워요. collected 뒤의 숫자가 내가 쓴 테스트 수와 같은지 먼저 확인해요. 테스트를 하나도 못 찾으면 종료 코드도 0이 아닌 5예요. 화면에서는 버전과 폴더 정보, 등호로 그은 줄을 뺐어요.")
 
 # ---------- part 2 ----------
 EB2 = "2. 실패 화면 읽기"
-o = [sec("fail")] + head(EB2, "실패 화면은 아래에서 위로 읽어요", OR)
+o = [sec("fail")] + head(EB2, "실패 화면을 아래에서 위로 읽는 순서", OR)
 SZ = 26
 ff = pt("fail-q", pct=True)
 o.append(term(ff, L, 196, 1312, size=SZ, tid="t-fail", title="10,000원 테스트를 추가하고 실행했어요"))
-for i, (t, y2, a_, b_) in enumerate([("1 failed", 878, "몇 개가 틀렸나", "하나 틀리고 하나 맞았어요"), ("FAILED", 742, "어느 테스트인가", "파일::함수 이름이에요"), ("> ", 392, "어느 줄에서 멈췄나", "꺾쇠가 붙은 줄이에요"), ("E       assert", 540, "무엇이 달랐나", "E로 시작하는 줄이에요")], 1):
+for i, (t, y2, a_, b_) in enumerate([("1 failed", 878, "몇 개가 틀렸나", "한 개 실패, 한 개 통과"), ("FAILED", 742, "어느 테스트인가", "파일::함수 이름"), ("> ", 392, "어느 줄에서 멈췄나", "꺾쇠(>)가 붙은 줄"), ("E       assert", 540, "무엇이 달랐나", "E로 시작하는 줄")], 1):
     k = li(ff, t)
     y, ln = ty(196, k, SZ), ff[k][1]
     x2 = L + 32 + int(tw(ln, SZ)) + 12
@@ -508,32 +508,32 @@ for i, (t, y2, a_, b_) in enumerate([("1 failed", 878, "몇 개가 틀렸나", "
     o.append(lab(1518, y2 - 4, a_, INK, 32, order=i))
     o.append(lab(1518, y2 + 42, b_, SUB, 24, order=i))
 o.append(progress(2))
-W("fail", o, "딱 만 원인 테스트를 하나 추가하고 실행했어요. 실패하면 글이 길게 나오지만 볼 곳은 네 군데예요. 맨 아래부터 봐요. 첫째, 마지막 줄에서 몇 개가 틀렸는지 봐요. 둘째, 그 위의 FAILED 줄에서 어느 파일의 어느 테스트인지 봐요. 셋째, 위로 올라가 꺾쇠가 붙은 줄을 찾아요. 이 줄에서 멈췄어요. 넷째, 바로 아래 E로 시작하는 줄에 이유가 있어요. 맨 위의 점과 F는 테스트를 실행한 순서예요. 점은 통과, F는 실패예요. -q는 머리말을 빼고 짧게 보여 주는 옵션이에요. " + RUN, ("failread", "실패 화면 읽기"))
+W("fail", o, "실패하면 화면이 길게 나오지만 맨 아래부터 네 군데만 보면 돼요. 딱 만 원을 넣는 테스트를 하나 추가하고 실행한 화면이에요. 먼저 마지막 줄에서 몇 개가 틀렸는지 보고, 그 위의 FAILED 줄에서 어느 파일의 어느 테스트인지 확인해요. 더 위로 올라가면 꺾쇠가 붙은 줄이 있는데, 여기서 멈췄다는 표시예요. 바로 아래 E로 시작하는 줄에는 실패한 이유가 나와요. 맨 위의 점과 F는 테스트를 실행한 순서대로 나오고, 점은 통과, F는 실패예요. -q는 버전과 폴더 정보를 빼고 짧게 보여 주는 옵션이에요.", ("failread", "실패 화면 읽기"))
 
-o = [sec("eline")] + head(EB2, "E 줄의 왼쪽은 실제 값, 오른쪽은 기대한 값이에요", OR)
+o = [sec("eline")] + head(EB2, "E 줄의 왼쪽은 실제 값, 오른쪽은 기대한 값", OR)
 o.append(term([("e", "E       assert 10000 == 9000"), ("e", "E        +  where 10000 = pay(10000)")], L, 206, 1728, size=60, tid="t-e"))
 yy = ty(206, 0, 60) + lh(60)
 o.append(underline(1, int(tx(L, 15, 60)), int(tx(L, 20, 60)), yy - 8, T_CMD, 7))
 o.append(underline(2, int(tx(L, 24, 60)), int(tx(L, 28, 60)), yy - 8, T_OK, 7))
 o.append(lab(L, 560, "실제 값", OR, 44, order=1))
-o.append(lab(L, 626, "함수가 반환한 값이에요.<br>둘째 줄에 어떤 호출의 결과인지 나와요.", INK, 34, order=1))
+o.append(lab(L, 626, "함수가 반환한 값이에요.<br>어떤 호출에서 나왔는지는 둘째 줄에 있어요.", INK, 34, order=1))
 o.append(lab(988, 560, "기대한 값", GR, 44, order=2))
-o.append(lab(988, 626, "테스트에 적은 값이에요.<br>할인 규칙대로면 이 값이어야 해요.", INK, 34, order=2))
-o.append(lab(L, 800, f'{m("10000", OR, 38)}이 나왔으니 할인이 안 됐어요. {m("pay", INK, 38)}에서 할인을 정하는 줄을 확인해요.', INK, 38, order=3))
-o.append(why("그냥 assert는 AssertionError만 남겨요. pytest는 두 값을 모두 보여 줘서 원인을 찾기 쉬워요.", OR))
-W("eline", o, "E 줄만 크게 봐요. 우리는 assert pay(10000) == 9000이라고 적었어요. pytest는 pay(10000) 자리에 함수가 반환한 값을 넣어 보여 줘요. 그래서 왼쪽 10000은 실제 값이고, 오른쪽 9000은 우리가 기대한 값이에요. where로 시작하는 줄은 이 10000이 pay(10000)에서 나왔다고 알려 줘요. 만 원을 넣었는데 만 원이 나왔으니 할인하는 줄이 실행되지 않았어요. assert의 양쪽을 바꿔 적으면 E 줄의 왼쪽과 오른쪽도 바뀌어요. 이 강의에서는 함수를 항상 왼쪽에 적어요. " + RUN)
+o.append(lab(988, 626, "테스트에 적은 값이에요.<br>할인 규칙대로면 9,000원이 나와야 해요.", INK, 34, order=2))
+o.append(lab(L, 800, f'{m("10000", OR, 38)}이 그대로 나왔으니 할인이 안 됐어요. {m("pay", INK, 38)}에서 할인을 정하는 줄을 확인해요.', INK, 38, order=3))
+o.append(why("그냥 assert로는 AssertionError만 나와요. pytest로 실행하면 두 값을 보고 원인을 찾아요.", OR))
+W("eline", o, "E 줄에는 실제로 나온 값과 테스트에 적은 값이 나란히 나와요. 테스트에는 assert pay(10000) == 9000이라고 적었는데, 화면에는 pay(10000) 자리에 함수가 반환한 10000이 나왔어요. where로 시작하는 둘째 줄은 이 10000이 pay(10000)에서 나왔다는 뜻이에요. 만 원을 넣었는데 만 원이 나왔으니 할인하는 줄이 실행되지 않았어요. assert의 양쪽을 바꿔 적으면 E 줄의 왼쪽과 오른쪽도 바뀌니, 이 강의에서는 함수를 항상 왼쪽에 적어요.")
 
-o = [sec("fix")] + head(EB2, "등호 하나를 고치면 두 테스트가 다 통과해요", OR)
+o = [sec("fix")] + head(EB2, "등호 하나를 추가하면 두 테스트가 모두 통과해요", OR)
 o.append(codebox("price.py", stage("p-bug", 1, 4), L, 206, 836, 38, fid="c-bug", hot={2: RED}))
 o.append(codebox("price.py", stage("p-fixed", 1, 4), 988, 206, 836, 38, fid="c-fixed", hot={2: (GR, 1)}, attrs=bi("fade", 1)))
-o.append(lab(L, 546, "딱 10,000원은 조건에 맞지 않아요", RED, 34))
-o.append(lab(988, 546, "이상이니까 등호를 붙여요", GR, 34, order=1))
+o.append(lab(L, 546, "딱 10,000원은 할인하지 않아요", RED, 34))
+o.append(lab(988, 546, "10,000원 이상이니 등호를 추가해요", GR, 34, order=1))
 o.append(term(pt("fixed-q"), L, 612, 1500, size=30, tid="t-fixq", title="터미널", attrs=bi("rise", 2)))
-o.append(lab(L, 858, "방금 고친 10,000원과 전에 맞던 15,000원을 함께 확인했어요.", INK, 38, order=2))
-o.append(why("전에 쓴 테스트를 남겨 두면, 하나를 고치다 다른 금액이 틀어졌을 때 바로 실패해요.", OR))
-W("fix", o, "크다를 크거나 같다로 고쳤어요. 같은 명령을 다시 실행하면 점 두 개와 2 passed가 나와요. 숫자 2를 확인해요. 방금 고친 만 원과 전에 맞던 만 오천 원을 모두 확인했다는 뜻이에요. 값을 출력해서 볼 때는 코드를 고칠 때마다 모든 값을 다시 봐야 했어요. 테스트로 적어 두면 전에 확인한 값까지 명령 한 줄로 다시 확인해요. " + RUN)
+o.append(lab(L, 858, "방금 고친 10,000원과 전에 맞던 15,000원을 명령 한 번으로 확인했어요.", INK, 38, order=2))
+o.append(why("전에 쓴 테스트를 남겨 두면, 한 곳을 고치다 다른 금액이 틀어졌을 때도 바로 알아요.", OR))
+W("fix", o, "크다를 크거나 같다로 고치니 두 테스트가 모두 통과했어요. 같은 명령을 다시 실행하면 점 두 개와 2 passed가 나와요. 방금 고친 만 원뿐 아니라 전에 맞던 만 오천 원도 그대로 맞는다는 뜻이에요. 값을 출력해서 볼 때는 코드를 고칠 때마다 모든 금액을 다시 비교해야 했는데, 테스트로 적어 두면 명령 한 줄로 끝나요.")
 
-o = [sec("whowrong")] + head(EB2, "실패하면 할인 규칙부터 확인해요", OR)
+o = [sec("whowrong")] + head(EB2, "함수와 테스트 중 무엇을 고칠지 정하기", OR)
 o.append(term([("$", PROMPT, "uv run pytest -q"), ("e", "E       assert 10000 == 9000")], L, 206, 836, size=32, tid="t-w1"))
 wr = pt("wrong")
 o.append(term([wr[0], wr[li(wr, "E       assert")]], 988, 206, 836, size=32, tid="t-w2"))
@@ -544,9 +544,9 @@ o.append(lab(988, 420, "규칙: 1,000원을 할인해요", INK, 36, order=2))
 o.append(lab(988, 480, "15,000원에서 할인하면 14,000원이 맞아요", SUB, 32, order=2))
 o.append(lab(988, 560, "테스트를 고쳐요", BL, 52, order=2, weight=900))
 o.append(hair(L, 700, 1728))
-o.append(lab(L, 730, "pytest는 두 값이 다르다고만 알려 줘요. 어느 쪽이 맞는지는 할인 규칙을 보고 정해요.", INK, 38, order=3))
-o.append(lab(L, 806, "규칙을 보지 않고 통과할 때까지 테스트를 고치면, 틀린 금액을 맞다고 적어 두게 돼요.", RED, 34, order=3))
-W("whowrong", o, "두 실패 화면은 모양이 똑같아요. 왼쪽은 규칙대로면 9000원이어야 하니 함수가 틀렸어요. 오른쪽은 테스트를 쓰다가 13500이라고 잘못 적었어요. 만 오천 원에서 천 원을 할인하면 만 사천 원이니 테스트가 틀렸어요. pytest는 두 값이 다르다고만 알려 줘요. 어느 쪽을 고칠지는 할인 규칙을 보고 정해요. 통과시키려고 기대한 값을 실제 값으로 바꾸면, 그 뒤로는 틀린 금액이 나와도 테스트가 통과해요. AI에게 테스트를 통과하게 고쳐 달라고 했을 때도 테스트 파일이 바뀌었는지 꼭 확인해요. " + RUN)
+o.append(lab(L, 730, "실패 화면에는 두 값이 다르다고만 나와요. 어느 쪽이 맞는지는 할인 규칙을 보고 정해요.", INK, 38, order=3))
+o.append(lab(L, 806, "규칙을 보지 않고 통과하도록 테스트를 고치면, 틀린 금액이 맞는 값으로 남아요.", RED, 34, order=3))
+W("whowrong", o, "실패 화면의 모양이 같아도 고칠 곳은 다를 수 있어서, 할인 규칙부터 확인해요. 왼쪽은 규칙대로면 9000원이 나와야 하니 함수가 틀렸어요. 오른쪽은 만 오천 원에서 천 원을 할인하면 만 사천 원인데, 테스트에 13500이라고 잘못 적었어요. 그래서 테스트를 고쳐요. 규칙을 보지 않고 기대한 값을 실제 값에 맞추면, 그 뒤로는 틀린 금액이 나와도 테스트가 통과해요. AI에게 테스트를 통과하게 고쳐 달라고 했을 때도 테스트 파일이 바뀌었는지 꼭 확인해요.")
 
 # the lab: which values reveal which bug (looked up in a table made by running the three functions)
 LABF = {"gt": ("total > 10000", PRICE["bug"]), "amt": ("return total - 100", PRICE["fixed"].replace("total - 1000", "total - 100")), "ok": ("틀린 곳 없음", PRICE["fixed"])}
@@ -556,34 +556,34 @@ for k, (_, src) in LABF.items():
     ns = {}
     exec(src, ns)
     got[k] = [ns["pay"](v) for v in LABV]
-o = [sec("lab", "none")] + head(EB2, "눌러 보기: 어떤 값이 버그를 찾을까요?", OR)
+o = [sec("lab", "none")] + head(EB2, "눌러 보기: 어떤 금액을 넣어야 버그를 찾을까요?", OR)
 o.append('<style>.pl button{font-family:' + MONO + ';font-size:28px;font-weight:700;height:64px;padding:0 26px;border-radius:14px;border:2px solid #CFCABF;background:#FFFFFF;color:#4A5262;cursor:pointer}'
          '.pl button.on{background:#B26A00;border-color:#B26A00;color:#FFFFFF}.pl button:focus-visible{outline:4px solid #2459C9;outline-offset:3px}</style>')
 o.append(lab(L, 196, "price.py에 숨은 버그", SUB, 28))
 o.append(f'<div id="pl-bug" class="pl" style="position:absolute;left:{L}px;top:240px;display:flex;flex-direction:row;gap:14px">' + "".join(f'<button data-v="{k}"{" class=on" if k == "gt" else ""}>{e(t)}</button>' for k, (t, _) in LABF.items()) + '</div>')
-o.append(lab(L, 336, "테스트에 넣을 값 (여러 개 고를 수 있어요)", SUB, 28))
+o.append(lab(L, 336, "테스트에 넣을 값 (여러 개 골라도 돼요)", SUB, 28))
 o.append(f'<div id="pl-val" class="pl" style="position:absolute;left:{L}px;top:380px;display:flex;flex-direction:row;gap:14px">' + "".join(f'<button data-v="{i}"{" class=on" if v in (4500, 15000) else ""}>{v}</button>' for i, v in enumerate(LABV)) + '</div>')
 o.append(f'<div id="pl-tab" style="position:absolute;left:{L}px;top:500px;width:900px;height:420px"></div>')
 o.append(term([("d", "")], 1050, 500, 774, size=30, tid="pl-term", title="테스트 결과", h=230))
 o.append(p(f"position:absolute;left:1050px;top:764px;width:774px;font-size:36px;font-weight:700;line-height:1.4;color:{INK}", "", ' id="pl-say"'))
 with open(os.path.join(HERE, "lab_values.js"), encoding="utf-8") as f:
     o.append('<script type="text/slide-js">\nconst VALS = ' + json.dumps(LABV) + ', WANT = ' + json.dumps(got["ok"]) + ', GOT = ' + json.dumps(got) + ';\n' + f.read() + '</script>')
-W("lab", o, "윗줄에서 버그를 하나 고르고, 아랫줄에서 테스트에 넣을 값을 켜고 꺼 봐요. 처음에는 크다로 잘못 적은 버그에 4500과 15000만 넣어 뒀어요. 버그가 있는데 2 passed가 나와요. 9999와 10001을 추가해도 그대로예요. 10000을 켜면 실패가 나와요. 할인 금액을 100원으로 잘못 적은 버그로 바꾸면 할인을 받는 값은 모두 실패해요. 조건이 틀렸는지 확인하려면 경계 값을, 계산이 틀렸는지 확인하려면 그 계산을 거치는 값을 넣어요. 표의 숫자는 세 함수를 파이썬으로 실제로 실행해서 얻었어요.")
+W("lab", o, "윗줄에서 버그를 하나 고르고, 아랫줄에서 테스트에 넣을 값을 켜고 꺼 봐요. 처음에는 크거나 같다를 크다로 잘못 적은 버그에 4500과 15000만 넣어 둬서, 버그가 있는데도 2 passed가 나와요. 9999와 10001을 추가해도 모두 통과하고, 10000을 켜야 실패가 나와요. 할인 금액을 100원으로 잘못 적은 버그로 바꾸면 할인을 받는 값은 모두 실패해요. 조건이 틀렸는지 보려면 조건이 바뀌는 금액을, 계산이 틀렸는지 보려면 그 계산을 거치는 금액을 넣어요.")
 
 # ---------- part 3 ----------
-EB3 = "3. 값만 바꿔 여러 번 (parametrize)"
+EB3 = "3. 여러 값으로 실행하기 (parametrize)"
 o = [sec("newrule")] + head(EB3, "할인을 추가했는데 테스트는 그대로 통과해요", PUR)
 o.append(p(f"position:absolute;left:{L}px;top:196px;width:1728px;font-size:38px;line-height:1.4;color:{INK}", f'추가한 규칙: <b style="color:{PUR}">50,000원 이상 주문하면 5,000원을 할인해요</b>'))
 o.append(codebox("price.py", stage("p-order", 1, 6), L, 284, 836, 34, hot={4: PUR, 5: PUR}, fid="c-order"))
 o.append(term(pt("order-old"), 988, 284, 836, size=32, tid="t-old2", title="전에 쓴 테스트 두 개", attrs=bi("rise", 1)))
-o.append(lab(988, 540, "둘 다 통과했어요.", GR, 38, order=1))
-o.append(lab(988, 604, "그런데 50,000원을 넣어 본<br>테스트는 하나도 없어요.", INK, 34, order=2))
-o.append(lab(L, 760, "통과는 테스트에 적은 값이 맞다는 뜻이에요. 적지 않은 값은 확인하지 않았어요.", INK, 40, order=2))
+o.append(lab(988, 540, "두 테스트가 모두 통과했어요.", GR, 38, order=1))
+o.append(lab(988, 604, "그런데 50,000원 이상을 넣은<br>테스트는 하나도 없어요.", INK, 34, order=2))
+o.append(lab(L, 760, "통과했다는 것은 테스트에 적은 15,000원과 10,000원이 맞다는 뜻일 뿐이에요.", INK, 40, order=2))
 o.append(lab(L, 836, "규칙을 추가하면 테스트도 추가해요.", SUB, 34, order=2))
 o.append(progress(3))
-W("newrule", o, "오만 원 이상이면 오천 원을 할인하는 규칙이 생겼어요. 전에 있던 if 아래에 새 if를 이어 적었어요. 두 테스트를 다시 실행하니 둘 다 통과해서 다 됐다고 생각하기 쉬워요. 하지만 이 테스트들은 만 오천 원과 만 원만 확인해요. 오만 원을 넣어 본 테스트는 없어요. 이 코드에도 틀린 곳이 하나 있어요. 어떤 값을 넣어야 찾을 수 있는지 다음 장에서 골라요. " + RUN, ("params", "값만 바꿔 여러 번"))
+W("newrule", o, "코드에 규칙을 추가했으면 테스트도 추가해야 해요. 오만 원 이상이면 오천 원을 할인하는 규칙이 생겨서, 전에 있던 if 아래에 새 if를 이어 적었어요. 두 테스트를 다시 실행하니 모두 통과했지만, 이 테스트는 만 오천 원과 만 원만 확인해요. 오만 원 이상을 넣은 테스트가 없어서 코드에 틀린 곳이 하나 있는데도 실패하지 않았어요. 어떤 금액을 넣어야 찾는지 다음 장에서 골라요.", ("params", "여러 값으로 실행하기"))
 
-o = [sec("values")] + head(EB3, "조건이 바뀌는 금액과 바로 아래 금액을 넣어요", PUR)
+o = [sec("values")] + head(EB3, "테스트에 넣을 금액 다섯 개 고르기", PUR)
 ax2 = lambda v: 220 + {0: 0, 9999: 330, 10000: 440, 49999: 920, 50000: 1030, 70000: 1360, 80000: 1500}[v]
 for a_, b_, c_, t_ in ((0, 10000, GRAY, "그대로"), (10000, 50000, OR, "1,000원 할인"), (50000, 80000, PUR, "5,000원 할인")):
     o.append(f'<div style="position:absolute;left:{ax2(a_)}px;top:300px;width:{ax2(b_) - ax2(a_)}px;height:110px;background:{tint(c_, .13)};border-left:6px solid {c_};display:flex;align-items:center;justify-content:center">' + p(f"font-size:38px;font-weight:700;color:{c_}", t_) + '</div>')
@@ -597,63 +597,63 @@ for i, (v, w_, c_) in enumerate([(9999, 9999, GRAY), (10000, 9000, OR), (49999, 
     o.append(lab(xx - 100, 508, f"{v:,}", INK, 34, w=200, align="center", order=od))
     o.append(lab(xx - 100, 556, f"결제 {w_:,}", SUB, 26, w=200, align="center", order=od))
 o.append(lab(L, 660, "10,000원 경계", OR, 36, order=1))
-o.append(lab(L + 330, 662, "1원 적은 9,999와 딱 10,000. 등호를 빠뜨렸는지 확인해요.", INK, 34, order=1))
+o.append(lab(L + 330, 662, "1원 적은 9,999와 딱 10,000을 넣어 등호를 빠뜨렸는지 확인해요.", INK, 34, order=1))
 o.append(lab(L, 734, "50,000원 경계", PUR, 36, order=2))
-o.append(lab(L + 330, 736, "1원 적은 49,999와 딱 50,000. 할인 금액이 맞는 곳에서 바뀌는지 확인해요.", INK, 34, order=2))
-o.append(lab(L, 808, "구간 안쪽 하나", GRAY, 36, order=3))
-o.append(lab(L + 330, 810, "70,000. 경계에서만 맞고 그 위 금액은 틀릴 수도 있어요.", INK, 34, order=3))
-o.append(why("코드를 실행해서 나온 값을 베끼면 틀린 값도 통과해요. 할인 규칙을 보고 직접 계산해요.", PUR))
-W("values", o, "모든 금액을 넣어 볼 수는 없으니 틀리기 쉬운 값만 골라요. 조건이 바뀌는 만 원과 오만 원이 경계예요. 경계마다 1원 적은 값과 딱 그 값을 넣어요. 등호를 빠뜨리거나 기준 금액을 1원 잘못 적으면 두 값 중 하나가 틀려요. 구간 안쪽 값도 하나 추가해요. 칠만 원이 그 값이에요. 결제 금액은 코드를 실행해서 나온 값을 적으면 안 돼요. 코드가 틀렸으면 틀린 값을 그대로 베끼게 돼요. 할인 규칙을 보고 직접 계산해서 적어요.")
+o.append(lab(L + 330, 736, "49,999와 50,000을 넣어 할인 금액이 50,000원부터 바뀌는지 확인해요.", INK, 34, order=2))
+o.append(lab(L, 808, "경계에서 먼 금액", GRAY, 36, order=3))
+o.append(lab(L + 330, 810, "70,000을 넣어 50,000원보다 큰 금액도 맞는지 확인해요.", INK, 34, order=3))
+o.append(why("코드에서 나온 값을 그대로 적으면 틀린 값도 통과해요. 결제 금액은 직접 계산해요.", PUR))
+W("values", o, "모든 금액을 넣어 볼 수는 없으니 틀리기 쉬운 금액만 골라요. 조건이 바뀌는 만 원과 오만 원을 경계라고 하고, 경계마다 1원 적은 금액과 딱 그 금액을 넣어요. 등호를 빠뜨리거나 기준 금액을 1원 잘못 적으면 두 금액 중 하나가 틀리게 나와요. 경계에서 먼 칠만 원도 하나 추가해요. 결제 금액은 할인 규칙을 보고 직접 계산해서 적어요. 코드를 실행해서 나온 값을 그대로 적으면, 코드가 틀렸을 때도 테스트가 통과해요.")
 
 o = [sec("loop")] + head(EB3, "for로 반복하면 처음 틀린 값에서 멈춰요", PUR)
 o.append(codebox("test_price.py", [(n, STAGES["t-loop"].split("\n")[n - 1]) for n in range(4, 13)], L, 200, 800, 31, fid="c-loop", hot={5: PUR}))
 lp = pt("loop")
 show = [lp[0], lp[1], ("d", "..."), lp[li(lp, ">      ")], lp[li(lp, "E           assert")], lp[li(lp, "where")], ("d", "..."), lp[-1]]
 o.append(term(show, 930, 200, 894, size=31, tid="t-loop", title="터미널", attrs=bi("rise", 1), h=cheight(9, 31)))
-o.append(lab(L, 730, "50,000에서 멈췄어요.", RED, 40, order=2))
-o.append(lab(L, 796, "70,000은 확인하지 못했어요.", INK, 36, order=2))
+o.append(lab(L, 730, "50,000원에서 멈췄어요.", RED, 40, order=2))
+o.append(lab(L, 796, "70,000원은 확인하지 못했어요.", INK, 36, order=2))
 for i, (v, c_, t_) in enumerate([("9999", GR, "."), ("10000", GR, "."), ("49999", GR, "."), ("50000", RED, "멈춤"), ("70000", GRAY, "?")]):
     x = 930 + i * 180
     o.append(f'<div{bi("fade", 2)} style="position:absolute;left:{x}px;top:730px;width:164px;height:124px;border-radius:14px;border:4px solid {c_};background:{CARD};display:flex;flex-direction:column;align-items:center;justify-content:center">'
              + p(f"font-family:{MONO};font-size:32px;font-weight:700;color:{INK}", v) + p(f"font-size:30px;font-weight:700;color:{c_}", t_) + '</div>')
-o.append(lab(L, 910, f"하나를 고치고 다시 실행해야 다음 값을 확인해요. 값은 다섯 개인데 결과는 {m('1 failed', RED, 34)} 하나예요.", INK, 36, order=3))
-W("loop", o, "값이 다섯 개니까 아는 방법인 for로 반복해 봤어요. 한 함수 안에서 반복하기 때문에 처음 틀린 assert에서 테스트가 끝나요. 오만 원이 틀렸다는 것은 알았는데 칠만 원은 확인하지 못했어요. 결과도 다섯 개가 아니라 1 failed 하나예요. 틀린 값이 하나인지 여러 개인지에 따라 의심할 원인이 달라지니, 값마다 결과를 따로 봐야 해요. 화면에서는 가운데의 긴 줄을 뺐어요. " + RUN)
+o.append(lab(L, 910, f"값은 다섯 개인데 결과는 {m('1 failed', RED, 34)} 하나예요. 이 값을 고친 다음에야 70,000원을 확인해요.", INK, 36, order=3))
+W("loop", o, "테스트 함수 안에서 for로 반복하면 처음 틀린 assert에서 테스트가 끝나요. 금액 다섯 개를 넣었지만 오만 원에서 멈춰서 칠만 원은 확인하지 못했고, 결과도 1 failed 하나로 나와요. 오만 원만 틀렸는지 칠만 원도 틀렸는지에 따라 의심할 원인이 달라지니, 금액마다 결과를 따로 봐야 해요. 화면에서는 가운데의 긴 줄을 뺐어요.")
 
 o = [sec("param")] + head(EB3, "parametrize는 값마다 테스트를 따로 실행해요", PUR)
 pr = STAGES["t-param"].rstrip("\n").split("\n")
 o.append(codebox("test_price.py", pr, L, 200, 1000, 33, fid="c-param", hot={1: (PUR, 1), 6: (PUR, 1), 7: (OR, 2), 8: (OR, 2), 9: (OR, 2), 10: (OR, 2), 11: (OR, 2), 13: (GR, 3), 14: (GR, 3)}))
-for i, (y, c, t, d) in enumerate([(500, PUR, "매개변수 이름을 정해요", "첫째 인자에 쉼표로 이어 적어요"), (640, OR, "한 줄이 테스트 하나예요", "(주문 금액, 기대한 값) 다섯 줄"), (810, GR, "같은 이름으로 받아요", "줄마다 total과 want에 들어와요")], 1):
+for i, (y, c, t, d) in enumerate([(500, PUR, "매개변수 이름을 정해요", "문자열 하나에 쉼표로 이어 적어요"), (640, OR, "한 줄이 테스트 하나예요", "(주문 금액, 기대한 값) 다섯 줄"), (810, GR, "함수에서 같은 이름으로 받아요", "줄마다 total과 want에 들어가요")], 1):
     o.append(num(i, 1150, y - 6, c, order=i))
     o.append(lab(1226, y - 12, t, c, 36, order=i))
     o.append(lab(1226, y + 38, d, SUB, 30, order=i))
 o.append(lab(1150, 230, f"{m('@', PUR, 34)}로 시작하는 줄은<br>바로 아래 함수에 적용돼요.<br>16강의 {m('@property', PUR, 30)}도 함수 위에 적어요.", INK, 32))
-W("param", o, "parametrize는 테스트 함수 하나를 여러 값으로 실행하는 방법이에요. 함수 바로 위에 골뱅이로 시작하는 줄을 적어요. 16강에서 @property를 적던 위치와 같아요. 첫째 인자에는 매개변수 이름 둘을 문자열 하나로 적고, 둘째 인자에는 튜플의 리스트를 적어요. 함수의 괄호에도 똑같은 이름을 적어요. pytest는 리스트에서 튜플을 하나씩 꺼내 total과 want에 넣고 함수를 따로따로 호출해요. assert 줄은 한 번만 적었어요. import pytest도 맨 위에 추가해요.")
+W("param", o, "parametrize를 쓰면 assert를 한 번만 적고도 금액마다 테스트를 따로 실행해요. 먼저 맨 위에 import pytest를 추가하고, 함수 바로 위에 골뱅이로 시작하는 줄을 적어요. 16강에서 @property를 적던 위치와 같아요. 괄호 안에는 매개변수 이름 두 개를 문자열 하나로 적고, 이어서 튜플을 모은 리스트를 적어요. 테스트 함수의 괄호에도 똑같은 이름을 적어요. pytest는 리스트에서 튜플을 하나씩 꺼내 total과 want에 넣고 함수를 다섯 번 호출해요.")
 
-o = [sec("paramrun")] + head(EB3, "틀린 값 두 개를 테스트 이름으로 알 수 있어요", PUR)
+o = [sec("paramrun")] + head(EB3, "테스트 이름에 틀린 금액이 함께 나와요", PUR)
 pm = pt("param")
 top = [pm[0], pm[1], ("d", "... (실패 두 개의 자세한 내용)")] + pm[-3:]
 o.append(term(top, L, 206, 1728, size=36, tid="t-pr", title="터미널"))
 o.append(under(1, top, 3, "[50000-45000]", L, 206, 36, T_CMD))
 o.append(under(1, top, 4, "[70000-65000]", L, 206, 36, T_CMD))
-o.append(lab(L, 640, f'{m("...FF", INK, 40)} 다섯 번 실행했어요', INK, 38))
+o.append(lab(L, 640, f'{m("...FF", INK, 40)} 세 개 통과, 두 개 실패', INK, 38))
 o.append(lab(988, 640, "대괄호 안은 넣은 값이에요", PUR, 38, order=1))
-o.append(lab(L, 730, "9,999 · 10,000 · 49,999는 맞고 50,000 · 70,000만 틀려요.", INK, 40, order=2))
-o.append(lab(L, 800, "50,000원 이상이 모두 틀렸으니 5,000원 할인이 한 번도 적용되지 않았어요.", PUR, 38, order=2))
-o.append(why("틀린 값을 한 번에 모두 보면 공통점을 찾아 원인을 좁힐 수 있어요.", PUR))
-W("paramrun", o, "같은 다섯 값인데 이번에는 2 failed, 3 passed예요. 점 셋과 F 둘은 적은 값의 순서와 같아요. 실패한 테스트 이름 뒤에는 대괄호로 넣은 값이 붙어서 이름만 봐도 어느 값인지 알아요. 오만 원만 틀렸다면 등호를 의심했겠지만 칠만 원도 틀렸어요. 49000과 69000은 천 원만 할인된 값이에요. 오천 원을 할인하는 줄이 한 번도 실행되지 않았다는 뜻이에요. " + RUN)
+o.append(lab(L, 730, "9,999, 10,000, 49,999는 맞고 50,000과 70,000만 틀렸어요.", INK, 40, order=2))
+o.append(lab(L, 800, "두 금액 모두 5,000원 대신 1,000원만 할인됐어요.", PUR, 38, order=2))
+o.append(why("틀린 금액이 모두 나와야 공통점을 찾아 원인을 좁혀요.", PUR))
+W("paramrun", o, "같은 금액 다섯 개를 넣었는데 이번에는 2 failed, 3 passed가 나와요. 점 셋과 F 둘은 금액을 적은 순서와 같고, 실패한 테스트 이름 뒤의 대괄호 안에는 넣은 값이 나와요. 오만 원만 틀렸다면 등호를 의심했겠지만 칠만 원도 틀렸어요. 49000과 69000은 둘 다 천 원만 할인된 금액이니, 오천 원을 할인하는 줄이 한 번도 실행되지 않은 거예요.")
 
 o = [sec("order")] + head(EB3, "50,000원도 첫 번째 if에서 return해요", PUR)
 o.append(codebox("price.py", stage("p-order", 1, 6), L, 206, 836, 36, fid="c-o1", hot={2: RED, 3: RED}))
 o.append(lab(L, 650, "50,000은 10,000 이상이기도 해요", RED, 36))
-o.append(lab(L, 706, "첫 if에서 return하면 아래 if는<br>실행되지 않아요.", INK, 34))
+o.append(lab(L, 706, "첫 번째 if에서 return하면<br>두 번째 if는 실행되지 않아요.", INK, 34))
 o.append(codebox("price.py", stage("p-two", 1, 6), 988, 206, 836, 36, fid="c-o2", hot={2: (GR, 1), 3: (GR, 1)}, attrs=bi("fade", 1)))
-o.append(lab(988, 650, "더 좁은 조건을 먼저 검사해요", GR, 36, order=1))
+o.append(lab(988, 650, "50,000원 이상인지 먼저 검사해요", GR, 36, order=1))
 po = pt("param-ok")
 o.append(term(po[:3], 988, 710, 836, size=28, tid="t-pok", attrs=bi("rise", 2)))
-o.append(why("return을 만나면 함수가 끝나서, 큰 금액부터 검사해야 5,000원 할인까지 갈 수 있어요.", PUR))
-W("order", o, "원인은 순서예요. 오만 원은 만 원 이상이기도 해서 첫 번째 if에서 천 원만 할인하고 return해요. 8강에서 본 것처럼 return을 만나면 함수가 끝나니까 아래 if는 실행되지 않아요. 더 좁은 조건인 오만 원을 먼저 검사하면 돼요. 두 if의 순서를 바꾸고 다시 실행하면 다섯 개가 모두 통과해요. 만 원 경계도 여전히 맞는다는 것까지 함께 확인했어요. " + RUN)
+o.append(why("return하면 함수가 끝나요. 큰 금액부터 검사해야 5,000원 할인도 적용돼요.", PUR))
+W("order", o, "if 두 개를 적은 순서 때문에 틀렸어요. 오만 원은 만 원 이상이기도 해서 첫 번째 if에서 천 원만 할인하고 return해요. 8강에서 배운 것처럼 return하면 함수가 끝나니 두 번째 if는 실행되지 않아요. 두 if의 순서를 바꿔 오만 원 이상인지 먼저 검사하면 다섯 개가 모두 통과해요. 9999원과 만 원도 통과했으니, 순서를 바꾸면서 만 원 할인이 틀어지지도 않았어요.")
 
-o = [sec("one")] + head(EB3, "실패한 테스트 하나만 다시 실행해요", PUR)
+o = [sec("one")] + head(EB3, "실패한 테스트 하나만 다시 실행하기", PUR)
 on = pt("param-one")
 o.append(term([on[0], on[1], ("d", "..."), on[-1]], L, 206, 1728, size=36, tid="t-on", title="고치기 전에 하나만 실행했을 때"))
 o.append(frame(1, [on[0]], 0, '"test_price.py::test_pay[50000-45000]"', L, 206, 36, T_ERR))
@@ -661,45 +661,45 @@ o.append(lab(L, 530, "FAILED 줄의 이름을 그대로 복사하고 큰따옴�
 o.append(lab(L, 590, f"macOS 터미널에서 따옴표를 빼면 대괄호 때문에 {m('no matches found', RED, 30)}로 멈춰요.", SUB, 32, order=1))
 vv = po[li(po, "PASSED"):li(po, "PASSED") + 5]
 o.append(term([("$", PROMPT, "uv run pytest -v")] + [("r", e(l[1]).replace("PASSED", f'<span style="color:{T_OK}">PASSED</span>')) for l in vv], L, 670, 1230, size=24, tid="t-v", attrs=bi("rise", 2)))
-o.append(lab(1360, 716, f"{m('-v', PUR, 36)}는 이름을 다 보여 줘요", INK, 36, order=2))
-o.append(lab(1360, 780, f"{m('-q', PUR, 36)}는 머리말을 빼요", INK, 36, order=2))
-W("one", o, "테스트가 많아지면 고치는 동안에는 실패한 테스트 하나만 실행하는 편이 빨라요. FAILED 줄에 나온 이름을 복사해서 pytest 뒤에 적어요. 이름에 대괄호가 있어서 큰따옴표로 감싸야 해요. macOS가 쓰는 zsh는 대괄호를 파일 이름을 찾는 기호로 해석해서, 따옴표가 없으면 pytest를 실행하기도 전에 멈춰요. 다 고쳤으면 이름을 빼고 전부 다시 실행해요. 하나만 통과한 것을 보고 끝내면 다른 테스트가 실패하는지 몰라요. " + RUN)
+o.append(lab(1360, 716, f"{m('-v', PUR, 36)}로 이름을 모두 봐요", INK, 36, order=2))
+o.append(lab(1360, 780, f"{m('-q', PUR, 36)}로 결과만 짧게 봐요", INK, 36, order=2))
+W("one", o, "테스트가 많아지면 고치는 동안에는 실패한 테스트 하나만 실행하는 편이 빨라요. FAILED 줄에 나온 이름을 복사해서 pytest 뒤에 적고 큰따옴표로 감싸요. macOS 터미널에서 쓰는 zsh에서는 대괄호가 파일 이름을 찾는 기호라서, 따옴표가 없으면 pytest를 실행하기도 전에 멈춰요. 다 고쳤으면 이름을 빼고 전부 다시 실행해요. 하나만 통과한 것을 보고 끝내면, 고치면서 다른 테스트가 실패하게 됐는지 알 수 없어요.")
 
 # ---------- part 4 ----------
-EB4 = "4. 오류가 나야 맞을 때 (pytest.raises)"
-o = [sec("minus")] + head(EB4, "금액이 음수면 계산하지 말고 멈춰야 해요", TEAL)
+EB4 = "4. 오류가 나는지 확인하기 (pytest.raises)"
+o = [sec("minus")] + head(EB4, "음수 금액이 들어오면 오류를 내고 멈추기", TEAL)
 o.append(term(ses("minus"), L, 206, 836, size=34, tid="t-m1", title="pay(-500)을 출력하면"))
-o.append(lab(L, 416, "결제 금액이 -500원으로 나와요.<br>오류가 없어서 계산이 이어져요.", RED, 36))
+o.append(lab(L, 416, "결제 금액이 -500원으로 나와요.<br>오류가 나지 않아 계산이 이어져요.", RED, 36))
 o.append(codebox("price.py", stage("p-raise", 1, 5), 988, 206, 836, 26, fid="c-raise", hot={2: (TEAL, 1), 3: (TEAL, 1)}))
 mr = ses("minus-raise", err=["ValueError"])
 o.append(term([mr[0], ("d", "..."), mr[-1]], 988, 560, 836, size=30, tid="t-m2", title="고친 뒤", attrs=bi("rise", 2)))
 o.append(lab(L, 600, m("raise ValueError(글)", TEAL, 42), INK, 42, order=1))
-o.append(lab(L, 670, "오류를 일부러 내는 문장이에요.<br>여기서 함수가 멈추고 괄호 안의 글이 나와요.", INK, 36, order=1))
-o.append(why("틀린 값을 그대로 반환하면 하루 매출 합계까지 틀려요. 값을 받을 때 멈추면 바로 찾을 수 있어요.", TEAL))
+o.append(lab(L, 670, "오류를 일부러 내는 문장이에요.<br>함수가 멈추고 괄호 안의 글이 나와요.", INK, 36, order=1))
+o.append(why("음수를 그대로 반환하면 하루 매출 합계까지 틀려요. 멈추면 어느 주문인지 바로 찾아요.", TEAL))
 o.append(progress(4))
-W("minus", o, "주문을 취소하다 실수로 마이너스 500이 들어왔어요. 지금 pay는 마이너스 500을 그대로 반환해요. 숫자가 나왔으니 다음 계산이 이어지고, 하루 매출을 합칠 때까지 알기 어려워요. 이런 값은 받자마자 멈추는 편이 나아요. raise는 오류를 일부러 내는 문장이에요. int에 글자를 넣었을 때 보던 ValueError를 이번에는 우리 코드에서 내요. 오류를 받아서 다르게 처리하는 방법은 FastAPI 1강에서 배워요. 여기서는 오류를 내는 것까지만 해요. " + RUN, ("raises", "오류가 나야 맞을 때"))
+W("minus", o, "음수 금액은 계산하지 말고 받자마자 멈추는 편이 나아요. 주문을 취소하다 실수로 마이너스 500이 들어오면 지금 pay는 마이너스 500을 그대로 반환해요. 오류가 없으니 다음 계산이 이어지고, 하루 매출을 합칠 때까지 모를 수 있어요. raise는 오류를 일부러 내는 문장이에요. int에 글자를 넣었을 때 보던 ValueError를 이번에는 우리 코드에서 내요. 오류가 났을 때 다르게 처리하는 방법은 FastAPI 1강에서 배우고, 여기서는 오류를 내는 것까지만 해요.", ("raises", "오류가 나는지 확인하기"))
 
 o = [sec("plain")] + head(EB4, "함수는 맞게 멈췄는데 테스트가 실패해요", TEAL)
 o.append(codebox("test_price.py", [(None, "def test_minus_is_an_error():"), (None, "    pay(-500)")], L, 206, 836, 34, fid="c-pl"))
 pl = pt("plain")
 i0 = li(pl, ">           raise")
 o.append(term([pl[0], pl[1], ("d", "...")] + pl[i0:i0 + 2] + [("d", "..."), pl[-1]], L, 420, 1500, size=32, tid="t-pl", title="터미널", attrs=bi("rise", 1)))
-o.append(lab(988, 236, "음수면 ValueError를 내야 해요.<br>함수는 맞는데 테스트가 실패했어요.", INK, 38, order=1))
-o.append(lab(L, 880, "반환한 값이 없어서 assert로 비교할 수 없어요. 오류가 났는지 확인해야 해요.", INK, 38, order=2))
-W("plain", o, "마이너스 500을 넣는 테스트를 평소처럼 적었어요. 함수는 규칙대로 ValueError를 냈는데 테스트는 실패했어요. pytest는 테스트 안에서 처리하지 않은 오류가 나면 실패로 표시해요. assert로 적으려 해도 pay가 값을 반환하기 전에 멈추니 비교할 값이 없어요. 오류가 나면 통과하고, 안 나면 실패하게 바꿔야 해요. " + RUN)
+o.append(lab(988, 236, "규칙대로 ValueError가 났는데<br>테스트는 실패로 처리됐어요.", INK, 38, order=1))
+o.append(lab(L, 880, "값을 반환하기 전에 멈춰서 assert로 비교할 값이 없어요. 오류가 났는지를 확인해야 해요.", INK, 38, order=2))
+W("plain", o, "마이너스 500을 넣는 테스트를 평소처럼 적었더니 실패했어요. 함수는 규칙대로 ValueError를 냈지만, pytest는 테스트 안에서 오류가 나면 실패로 처리해요. assert로 적으려 해도 pay가 값을 반환하기 전에 멈추니 비교할 값이 없어요. 그래서 오류가 나면 통과하고 나지 않으면 실패하도록 테스트를 바꿔야 해요.")
 
-o = [sec("raises")] + head(EB4, "with pytest.raises 안에서 오류가 나면 통과예요", TEAL)
+o = [sec("raises")] + head(EB4, "with pytest.raises 안에서 오류가 나면 통과해요", TEAL)
 rl = STAGES["t-raises"].rstrip("\n").split("\n")
 r0 = find("t-raises", "def test_minus")
 o.append(codebox("test_price.py", [(n, rl[n - 1]) for n in range(r0, r0 + 3)], L, 206, 1000, 40, fid="c-ra", hot={r0 + 1: (TEAL, 1), r0 + 2: (OR, 2)}))
-o.append(lab(1160, 236, "어떤 오류를 기다리는지", TEAL, 36, order=1))
+o.append(lab(1160, 236, "나야 하는 오류", TEAL, 36, order=1))
 o.append(lab(1160, 290, "괄호 안에 오류 이름을 적어요", SUB, 30, order=1))
-o.append(lab(1160, 380, "오류가 나야 하는 한 줄", OR, 36, order=2))
+o.append(lab(1160, 380, "오류가 나야 하는 코드", OR, 36, order=2))
 o.append(lab(1160, 434, "네 칸 들여 써요", SUB, 30, order=2))
 o.append(term(pt("raises"), L, 540, 1400, size=30, tid="t-ra", title="터미널", attrs=bi("rise", 3)))
 o.append(lab(L, 780, "with 안에는 오류가 나야 하는 한 줄만 적어요.", INK, 40, order=3))
-o.append(lab(L, 846, "다른 줄도 넣으면 그 줄에서 ValueError가 나도 통과해요.", SUB, 34, order=3))
-W("raises", o, "pytest.raises는 안쪽에서 정해 둔 오류가 나는지 확인해요. ValueError가 나면 통과시키고, 다음 테스트로 넘어가요. with는 18강에서 파일을 열 때도 썼어요. 그때는 안쪽 코드가 끝나면 파일을 닫았고, 이번에는 안쪽 코드가 끝나면 오류가 났는지 확인해요. 앞의 다섯 개와 합쳐 6 passed예요. with 안에는 오류가 나야 하는 한 줄만 적는 편이 좋아요. " + RUN)
+o.append(lab(L, 846, "다른 줄도 넣으면 그 줄에서 ValueError가 났을 때도 통과해요.", SUB, 34, order=3))
+W("raises", o, "pytest.raises 괄호에 나야 하는 오류의 이름을 적고, 그 안에 pay(-500)을 들여 써요. 안쪽에서 ValueError가 나면 테스트가 통과해요. with는 18강에서 파일을 열 때도 썼어요. 그때는 안쪽 코드가 끝나면 파일이 닫혔고, 이번에는 안쪽 코드가 끝나면 오류가 났는지 확인해요. 앞의 다섯 개와 합쳐 6 passed가 나와요. with 안에 여러 줄을 적으면 다른 줄에서 난 ValueError로도 통과하니, 오류가 나야 하는 한 줄만 적어요.")
 
 o = [sec("didnot")] + head(EB4, "오류가 나지 않으면 DID NOT RAISE가 나와요", TEAL)
 o.append(codebox("price.py", [(None, "def pay(total):"), (2, "    if total >= 50000:")], L, 206, 836, 34, fid="c-dn"))
@@ -710,45 +710,45 @@ o.append(term([dn[0], dn[1], ("d", "..."), dn[i0 - 2], dn[i0], ("d", "..."), dn[
 ln = [dn[0], dn[1], ("d", "..."), dn[i0 - 2], dn[i0]]
 o.append(under(2, ln, 4, "DID NOT RAISE ValueError", L, 420, 34, T_CMD))
 o.append(lab(L, 890, "ValueError가 나지 않아서 실패했어요. pay는 -500을 반환했어요.", INK, 38, order=2))
-W("didnot", o, "테스트가 정말로 음수를 확인하는지도 봐요. price.py에서 음수를 막는 두 줄을 잠깐 지우고 실행해요. 이번에는 Failed, DID NOT RAISE ValueError가 나와요. 기다린 오류가 나지 않았다는 뜻이에요. 테스트를 새로 쓰면 이렇게 코드를 일부러 틀리게 고쳐서 실패하는지 한 번은 확인해요. 실패한 적이 없는 테스트는 아무것도 확인하지 않을 수도 있어요. 확인했으면 지운 두 줄을 되돌려요. " + RUN)
+W("didnot", o, "음수를 막는 코드가 없으면 이 테스트가 실패하는지도 확인해요. price.py에서 음수를 막는 두 줄을 잠깐 지우고 실행하면 DID NOT RAISE ValueError가 나와요. ValueError가 나야 하는데 나지 않았다는 뜻이에요. 테스트를 새로 쓰면 코드를 일부러 틀리게 고쳐서 한 번은 실패하는지 확인해요. assert를 빠뜨린 테스트처럼 코드가 틀려도 통과하는 테스트를 이때 찾아요. 확인했으면 지운 두 줄을 되돌려요.")
 
 o = [sec("wide")] + head(EB4, "Exception으로 적으면 오타가 있어도 통과해요", TEAL)
 wl, tl = STAGES["t-wide"].split("\n"), STAGES["t-typo"].split("\n")
 o.append(codebox("test_price.py", [(n, wl[n - 1]) for n in range(r0 + 1, r0 + 3)], L, 206, 836, 34, fid="c-w1", hot={r0 + 2: RED}))
-o.append(term(pt("wide", 0, 3), L, 420, 836, size=28, tid="t-w1", h=230, title="Exception으로 기다리면"))
+o.append(term(pt("wide", 0, 3), L, 420, 836, size=28, tid="t-w1", h=230, title="Exception으로 적으면"))
 o.append(codebox("test_price.py", [(n, tl[n - 1]) for n in range(r0 + 1, r0 + 3)], 988, 206, 836, 34, fid="c-w2", hot={r0 + 1: (TEAL, 1)}, attrs=bi("fade", 1)))
 ty_ = pt("typo")
-o.append(term([ty_[0], ty_[li(ty_, "E           NameError")], ty_[-1]], 988, 420, 836, size=24, tid="t-w2", h=230, title="ValueError로 기다리면", attrs=bi("rise", 1)))
+o.append(term([ty_[0], ty_[li(ty_, "E           NameError")], ty_[-1]], 988, 420, 836, size=24, tid="t-w2", h=230, title="ValueError로 적으면", attrs=bi("rise", 1)))
 o.append(lab(L, 690, f"{m('pya', RED, 38)}는 없는 이름이라 NameError가 났는데<br>Exception에 포함돼서 통과했어요.", INK, 36))
-o.append(lab(988, 690, "ValueError가 아니라서 실패했어요.<br>오타를 찾았어요.", TEAL, 36, order=1))
-o.append(why("Exception은 거의 모든 오류를 뜻해요. 기다리는 오류의 이름을 정확히 적어요.", TEAL))
-W("wide", o, "왼쪽은 pay를 pya로 잘못 적었는데도 통과했어요. Exception은 거의 모든 오류를 묶어 부르는 이름이라서, 없는 이름을 써서 난 NameError도 기다리던 오류로 봤어요. pay는 한 번도 호출되지 않았어요. 오른쪽처럼 ValueError라고 적으면 NameError는 다른 오류라서 실패해요. 테스트가 통과했을 때도 확인하려던 오류가 나서 통과했는지 생각해 봐요. " + RUN)
+o.append(lab(988, 690, "NameError는 ValueError가 아니라서<br>실패했고, 오타를 찾았어요.", TEAL, 36, order=1))
+o.append(why("Exception에는 거의 모든 오류가 들어가요. 나야 하는 오류의 이름을 정확히 적어요.", TEAL))
+W("wide", o, "왼쪽은 pay를 pya로 잘못 적었는데도 통과했어요. Exception은 거의 모든 오류를 묶어 부르는 이름이라서, 없는 이름을 써서 난 NameError로도 통과해요. 정작 pay는 한 번도 호출되지 않았어요. 오른쪽처럼 ValueError라고 적으면 NameError가 났을 때는 실패하니 오타를 바로 찾아요.")
 
 # ---------- part 5 ----------
-EB5 = "5. 고장 난 코드 찾기"
-o = [sec("three")] + head(EB5, "코드가 맞게 동작할 때 테스트를 추가해요", GR)
+EB5 = "5. 잘못 고친 코드 찾기"
+o = [sec("three")] + head(EB5, "맞게 동작하는 report.py에 테스트 추가하기", GR)
 tr_ = TEST_REPORT.rstrip("\n").split("\n")
 o.append(codebox("test_report.py", tr_, L, 196, 1150, 25, fid="c-tr", hot={6: BL, 10: OR, 15: PUR, 16: PUR}))
-for y, c, t, d in ((286, BL, "sales_by_product", "같은 상품은 더해요"), (448, OR, "at_least", "기준과 같은 금액은 남겨요"), (596, PUR, "read_orders", "틀린 줄은 bad로 보내요")):
+for y, c, t, d in ((286, BL, "sales_by_product", "같은 상품은 더해요"), (448, OR, "at_least", "기준과 같은 금액은 남겨요"), (596, PUR, "read_orders", "틀린 줄은 bad에 모아요")):
     o.append(lab(1270, y, t, c, 36, mono=True))
     o.append(lab(1270, y + 52, d, INK, 32))
 ro = pt("report-ok")
 o.append(term(ro[:3], 1270, 720, 554, size=25, tid="t-ro", ))
-o.append(why("세 함수는 값을 받아 값을 반환해요. 그래서 주문 파일 없이도 확인할 수 있어요.", GR))
+o.append(why("세 함수는 값을 받아 값을 반환해요. 그래서 주문 파일을 만들지 않고도 테스트해요.", GR))
 o.append(progress(5))
-W("three", o, "18강에서 만든 report.py로 돌아가요. 지금은 맞게 동작해요. 이때 테스트를 추가해 두면, 나중에 누가 고쳤을 때 결과가 전과 같은지 바로 확인할 수 있어요. 함수마다 규칙을 하나씩 적었어요. 같은 상품이 두 번 팔리면 더한다, 기준과 똑같은 금액은 남긴다, 수량이 숫자가 아닌 줄은 bad로 보낸다예요. 마지막 테스트처럼 assert를 두 줄 적어도 돼요. 18강에서 계산과 명령줄을 나눠 둔 덕분에 파일을 만들지 않고도 확인할 수 있어요. 앞의 여섯 개와 합쳐 9 passed예요. " + RUN, ("find", "고장 난 코드 찾기"))
+W("three", o, "18강에서 만든 report.py가 맞게 동작하는 지금 테스트를 추가해 두면, 나중에 누가 고쳤을 때 결과가 전과 같은지 바로 확인해요. 함수마다 규칙을 하나씩 테스트로 적었어요. 같은 상품이 두 번 팔리면 금액을 더하고, 기준과 똑같은 금액은 남기고, 수량이 숫자가 아닌 줄은 bad에 모아요. 마지막 테스트처럼 한 함수 안에 assert를 두 줄 적어도 돼요. 18강에서 계산하는 함수와 명령줄을 처리하는 main을 나눠 뒀기 때문에 주문 파일은 필요 없어요. 앞의 여섯 개와 합쳐 9 passed가 나와요.", ("find", "잘못 고친 코드 찾기"))
 
 o = [sec("teammate")] + head(EB5, "동료가 고친 뒤에도 출력은 어제와 똑같아요", GR)
 o.append(lab(L, 200, "고치기 전", SUB, 34))
 o.append(term(ses("report-ok", 3), L, 262, 836, size=32, tid="t-t1", title="어제"))
 o.append(lab(988, 200, "동료가 주석을 추가하고 코드를 정리한 뒤", SUB, 34))
 o.append(term(ses("team-look"), 988, 262, 836, size=32, tid="t-t2", title="오늘", attrs=bi("rise", 1)))
-o.append(lab(L, 590, "세 줄이 모두 같아요. 이대로 병합해도 될까요?", INK, 42, order=1))
-o.append(lab(L, 690, "코드에는 잘못 고친 줄이 두 곳 있어요.", RED, 38, order=2))
-o.append(lab(L, 756, "화요일 파일에는 같은 상품이 두 번 나오지 않고, 기준 금액도 정하지 않았어요.<br>그래서 두 줄이 틀렸는데도 결과가 같았어요.", INK, 34, order=2))
-W("teammate", o, "동료가 report.py에 주석을 추가하고 코드를 정리해서 보내 줬어요. 확인하려고 늘 쓰던 명령을 실행했더니 어제와 똑같이 나와요. 1파트에서 4500원과 15000원만 넣어 본 것과 같은 상황이에요. 화요일 파일에는 볼펜, 스프링노트, 필통이 한 번씩만 있어서 금액을 더하지 않아도 결과가 같아요. 기준 금액도 0이라 경계가 틀린 것도 드러나지 않아요. 실습 9단계에서 이 파일을 받아 직접 확인해요. " + RUN)
+o.append(lab(L, 590, "출력만 보면 바뀐 것이 없어 보여요.", INK, 42, order=1))
+o.append(lab(L, 690, "하지만 잘못 고친 줄이 두 곳 있어요.", RED, 38, order=2))
+o.append(lab(L, 756, "화요일 파일에는 같은 상품이 두 번 나오지 않고, 기준 금액도 정하지 않았어요.<br>그래서 두 줄이 틀렸는데도 결과가 같아요.", INK, 34, order=2))
+W("teammate", o, "동료가 report.py를 고친 뒤에도 출력은 어제와 똑같지만, 코드에는 틀린 줄이 두 곳 있어요. 화요일 파일에는 볼펜, 스프링노트, 필통이 한 번씩만 있어서 같은 상품의 금액을 더하지 않아도 결과가 같아요. 기준 금액을 정하지 않으면 0이라서, 기준과 똑같은 금액이 빠지는 버그도 보이지 않아요. 1파트에서 4500원과 15000원만 넣어 봤을 때처럼, 버그가 나타나는 값을 넣지 않은 거예요. 실습 9단계에서 이 파일을 받아 직접 확인해요.")
 
-o = [sec("caught")] + head(EB5, "테스트 두 개가 고장 난 함수를 알려 줘요", GR)
+o = [sec("caught")] + head(EB5, "실패한 테스트 두 개로 틀린 함수 찾기", GR)
 tm = pt("team")
 a1, a2 = li(tm, "assert sales_by_product"), li(tm, "assert at_least")
 b1, b2 = li(tm, "{'볼펜': 10000} != "), li(tm, "Right contains")
@@ -756,55 +756,55 @@ t1 = [tm[a1], ("d", "..."), tm[b1 - 1], tm[b1]]
 o.append(term([tm[0], tm[1], tm[li(tm, "2 failed")]], L, 200, 1500, size=28, tid="t-c0", h=theight(3, 28)))
 o.append(term(t1, L, 448, 1300, size=29, tid="t-c1", attrs=bi("rise", 1), title="첫째 실패"))
 o.append(under(1, t1, 3, "{'볼펜': 10000} != {'볼펜': 15000}", L, 448, 29, T_CMD))
-o.append(lab(1430, 510, "값이 다른 키만 보여 줘요", BL, 34, order=1))
+o.append(lab(1430, 510, "값이 다른 키만 나와요", BL, 34, order=1))
 o.append(lab(1430, 566, "볼펜 5,000과 10,000을<br>더하지 않고 나중<br>금액만 남겼어요", INK, 30, order=1))
 t2 = [tm[a2], tm[b2 - 2], tm[b2], tm[b2 + 1]]
 o.append(term(t2, L, 742, 1300, size=27, tid="t-c2", attrs=bi("rise", 2), title="둘째 실패"))
-o.append(lab(1430, 790, "오른쪽에만 하나 더 있어요", OR, 34, order=2))
-o.append(lab(1430, 846, "남아야 할 필통이 없어요", INK, 30, order=2))
-W("caught", o, "같은 코드에 테스트를 실행하면 F가 두 개예요. 딕셔너리를 비교할 때 pytest는 값이 다른 키만 보여 줘요. 첫째는 볼펜이 만 오천 원이어야 하는데 만 원이에요. 오천 원과 만 원을 더하지 않고 나중 금액으로 덮어썼다는 뜻이에요. 둘째는 왼쪽이 빈 딕셔너리이고, 오른쪽에 필통이 하나 더 있어요. Right contains 1 more item은 기대한 값에만 있는 항목이 하나라는 뜻이에요. 기준과 같은 5500원이 빠졌으니 등호를 의심해요. 화면에서는 가운데 줄 몇 개를 뺐어요. " + RUN)
+o.append(lab(1430, 790, "오른쪽에 하나 더 있어요", OR, 34, order=2))
+o.append(lab(1430, 846, "결과에 필통이 빠졌어요", INK, 30, order=2))
+W("caught", o, "출력만 봐서는 똑같던 report.py에 테스트를 실행하면 두 개가 실패해요. 딕셔너리를 비교하는 테스트가 실패하면 값이 다른 키가 따로 나와요. 첫째 실패는 볼펜이 만 오천 원이어야 하는데 만 원이에요. 오천 원과 만 원을 더하지 않고 나중 금액으로 덮어썼어요. 둘째 실패는 왼쪽이 빈 딕셔너리예요. Right contains 1 more item은 오른쪽의 기대한 값에만 있는 항목이 하나라는 뜻이에요. 기준과 같은 5500원이 빠졌으니 등호를 의심해요. 화면에서는 가운데 줄 몇 개를 뺐어요.")
 
 o = [sec("repair")] + head(EB5, "주석에 적힌 규칙대로 한 줄씩 고쳐요", GR)
 bs, bm = find("r-both", "# 상품마다"), find("r-both", "# 기준 금액")
 o.append(codebox("report.py", stage("r-both", bs, bs + 5), L, 192, 1050, 30, fid="c-r1", hot={bs + 4: RED}))
-o.append(lab(1210, 236, "주석에는 모두 더한다고 했어요", INK, 34, order=1))
+o.append(lab(1210, 236, "주석에는 \"모두 더해요\"예요", INK, 34, order=1))
 o.append(lab(1210, 300, m("sales.get(product, 0) + price * qty", GR, 28), GR, 28, order=1))
-o.append(lab(1210, 352, "4강의 get으로 앞의 금액에 더해요", SUB, 28, order=1))
+o.append(lab(1210, 352, "4강의 get으로 앞의 금액을 꺼내 더해요", SUB, 28, order=1))
 o.append(codebox("report.py", stage("r-both", bm, bm + 2), L, 576, 1310, 26, fid="c-r2", hot={bm + 2: RED}))
-o.append(lab(1460, 640, "주석에는 이상이에요", INK, 34, order=2))
+o.append(lab(1460, 640, "주석에는 \"이상\"이에요", INK, 34, order=2))
 o.append(lab(1460, 700, m("won >= minimum", GR, 30), GR, 30, order=2))
 o.append(term([tk for tk in pt("team-ok")[:3]], L, 816, 1310, size=26, tid="t-rok", title="두 줄을 다 고친 뒤", attrs=bi("rise", 3)))
 o.append(lab(1460, 870, "한 줄 고칠 때마다<br>다시 실행해요", GR, 34, order=3))
-W("repair", o, "테스트가 함수 이름을 알려 줬으니 그 함수만 읽으면 돼요. 첫째 함수의 주석은 모두 더한다고 했는데 코드는 덮어써요. 4강에서 배운 get으로 앞의 금액을 꺼내 더하게 되돌려요. 둘째 함수의 주석은 이상이라고 했는데 등호가 없어요. 한 줄 고칠 때마다 테스트를 실행해요. 한꺼번에 고치면 어느 수정이 어느 실패를 해결했는지 알기 어려워요. 두 줄을 다 고치면 아홉 개가 모두 통과해요. 동료가 쓴 주석은 그대로 남겼어요. " + RUN)
+W("repair", o, "실패 화면에 함수 이름이 나왔으니 그 함수 두 개만 읽으면 돼요. 첫째 함수의 주석에는 모두 더한다고 적혀 있는데 코드는 앞의 금액을 덮어써요. 4강에서 배운 get으로 앞의 금액을 꺼내 더하도록 고쳐요. 둘째 함수의 주석에는 이상이라고 적혀 있는데 코드에는 등호가 없어요. 한꺼번에 고치면 어느 수정으로 어느 실패가 해결됐는지 알기 어려우니, 한 줄 고칠 때마다 테스트를 실행해요. 두 줄을 다 고치면 아홉 개가 모두 통과해요. 동료가 쓴 주석은 그대로 남겼어요.")
 
-o = [sec("gate")] + head(EB5, "통과했을 때만 커밋해요", GR)
+o = [sec("gate")] + head(EB5, "테스트가 통과했을 때만 커밋하기", GR)
 tg, gk = pt("team-gate"), pt("gate-ok")
 o.append(term([tg[1], tg[2], ("d", "...")] + tg[li(tg, "2 failed"):], L, 190, 1728, size=28, tid="t-g1", title="고치기 전"))
-o.append(lab(L, 552, f"실패하면 pytest가 종료 코드 {m('1', RED, 36)}을 남겨요. {m('&&', GR, 36)} 뒤의 커밋은 실행되지 않아요.", INK, 36, order=1))
+o.append(lab(L, 552, f"하나라도 실패하면 종료 코드가 {m('1', RED, 36)}이라서 {m('&&', GR, 36)} 뒤의 커밋은 실행되지 않아요.", INK, 36, order=1))
 o.append(term(gk[1:], L, 616, 1728, size=28, tid="t-g2", title="고친 뒤", attrs=bi("rise", 2)))
-o.append(lab(L, 988, f"모두 통과하면 {m('0', GR, 34)}이라 커밋까지 이어져요. 커밋할 파일은 먼저 git add로 추가해요.", INK, 34, order=2))
-W("gate", o, "앰퍼샌드 두 개는 앞 명령이 0으로 끝났을 때만 뒤 명령을 실행해요. 18강에서 배웠어요. pytest는 모두 통과하면 0, 하나라도 실패하면 1을 남겨요. 그래서 이렇게 이어 적으면 실패했을 때 커밋되지 않아요. 화면에는 뺐지만 git add report.py를 먼저 실행했어요. 추가하지 않으면 테스트가 통과해도 커밋할 것이 없다고 나와요. 위에서는 커밋 기록이 하나뿐이고, 고친 뒤에는 둘이 됐어요. 첫 커밋은 실습 8단계에서 만들어요. 회사에서 쓰는 자동 검사도 종료 코드로 성공과 실패를 판단해요. AX 코드 랩도 같은 명령으로 확인해요. uv run pytest 앞에 AX_LAB_TARGET=starter를 붙이면 내가 채운 코드를 테스트해요. " + RUN)
+o.append(lab(L, 988, f"모두 통과하면 {m('0', GR, 34)}이라서 커밋도 실행돼요. 고친 파일은 먼저 git add로 추가해요.", INK, 34, order=2))
+W("gate", o, "pytest와 커밋을 앰퍼샌드 두 개로 이어 적으면 테스트가 실패했을 때 커밋되지 않아요. 18강에서 배운 것처럼 앰퍼샌드 두 개는 앞 명령이 0으로 끝났을 때만 뒤 명령을 실행하고, pytest는 모두 통과하면 0, 하나라도 실패하면 1로 끝나요. 위에서는 커밋 기록이 실습 8단계에서 만든 하나뿐인데, 고친 뒤에는 둘이 됐어요. 화면에서는 뺐지만 git add report.py를 먼저 실행했어요. 추가하지 않으면 테스트가 통과해도 커밋할 것이 없다고 나와요. 회사에서 쓰는 자동 검사도 종료 코드로 성공과 실패를 판단해요. AX 코드 랩에서도 같은 명령을 쓰고, 내가 채운 코드를 테스트하려면 앞에 AX_LAB_TARGET=starter를 붙여요.")
 
 # ---------- summary ----------
 EB6 = "정리"
 o = [sec("trouble")] + head(EB6, "막히면 화면에 나온 글을 왼쪽에서 찾아요", RED)
 tr = [("Failed to spawn: pytest", "pytest를 추가하지 않았어요", "uv add --dev pytest"),
-      ("no tests ran", "이름이 test로 시작하지 않아요", "파일과 함수 이름을 봐요"),
+      ("no tests ran", "이름이 test로 시작하지 않아요", "파일과 함수 이름을 고쳐요"),
       ("ModuleNotFoundError: ... 'price'", "테스트가 다른 폴더에 있어요", "price.py 옆에 둬요"),
-      ("ERROR ... during collection", "테스트 파일을 불러오지 못했어요", "import 줄의 이름을 봐요"),
+      ("ERROR ... during collection", "테스트 파일을 불러오지 못했어요", "import 줄의 이름을 고쳐요"),
       ("zsh: no matches found", "대괄호를 따옴표 없이 적었어요", "이름을 큰따옴표로 감싸요"),
-      ("고쳤는데 결과가 그대로예요", "저장을 안 했어요", "저장하고 다시 실행해요")]
-o += [lab(L, 212, "보이는 것", GRAY, 26), lab(L + 720, 212, "원인", GRAY, 26), lab(L + 1290, 212, "할 일", GRAY, 26)]
+      ("고쳤는데 결과가 그대로예요", "파일을 저장하지 않았어요", "저장하고 다시 실행해요")]
+o += [lab(L, 212, "증상", GRAY, 26), lab(L + 720, 212, "원인", GRAY, 26), lab(L + 1290, 212, "할 일", GRAY, 26)]
 cols = [(0, 710, ""), (720, 560, f"font-size:30px;color:{SUB}"), (1290, 438, f"font-size:30px;font-weight:700;color:{INK}")]
 data = [[(f'<span style="font-size:32px;font-weight:700;color:{INK}">{e(q)}</span>' if q.startswith("고쳤") else m(q, RED, 28)), e(a_), e(c_)] for q, a_, c_ in tr]
 o += rows(L, 260, 1728, data, cols, 112, order_of=lambda i: 1, at_of=lambda i: DELAY(i * 100), kind="rise")
-W("trouble", o, "막혔을 때 화면에 나온 글을 왼쪽 열에서 찾아요. 셋째 줄은 테스트를 tests 폴더로 옮겼을 때 많이 나와요. 이 강의에서는 price.py 옆에 두면 돼요. 폴더를 나누는 방법은 강의 글의 문제 해결에 있어요. 넷째 줄의 ERROR는 F와 달라요. 값을 비교하기 전에 테스트 파일을 불러오다가 멈췄어요. 이름 하나를 잘못 적은 경우가 많아요. 다섯째 줄은 macOS에서 따옴표를 빠뜨렸을 때 나와요.", ("trouble", "정리"))
+W("trouble", o, "막혔을 때 화면에 나온 글을 왼쪽 열에서 찾아요. 셋째 줄은 테스트 파일을 tests 폴더로 옮겼을 때 많이 나와요. 이 강의에서는 price.py와 같은 폴더에 두면 되고, 폴더를 나누는 방법은 강의 글의 문제 해결에 있어요. 넷째 줄의 ERROR는 값이 틀려서 나오는 F와 달라요. 값을 비교하기 전에 테스트 파일을 불러오다가 멈췄다는 뜻이고, import 줄에 이름을 잘못 적은 경우가 많아요. 다섯째 줄은 macOS에서 따옴표를 빠뜨렸을 때 나와요.", ("trouble", "정리"))
 
 o = [f'<section id="cheatsheet" data-transition="fade" style="background:{BG};color:{INK};font-family:{SANS};font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:{L}px;top:72px;font-size:60px;font-weight:700;line-height:1.15;color:{INK}">한 장 요약</h2>']
-groups = [("쓰기", BL, [("def test_이름():", "test로 시작해야 찾아요"), ("assert 함수(값) == 기대한 값", "왼쪽은 실제 값, 오른쪽은 기대한 값"), ("@pytest.mark.parametrize", "값마다 따로 실행해요"), ("with pytest.raises(오류):", "오류가 나야 통과해요")]),
-          ("실행하기", GR, [("uv add --dev pytest", "프로젝트마다 한 번"), ("uv run pytest", "폴더의 테스트를 모두 실행해요"), ("uv run pytest -q", "머리말을 빼고 짧게"), ('uv run pytest "파일::이름"', "하나만 골라서")]),
-          ("읽기", OR, [("1 failed, 1 passed", "마지막 줄에서 개수부터"), ("FAILED 파일::이름", "어느 테스트인가"), (">", "멈춘 줄"), ("E", "실제 값과 기대한 값")])]
+groups = [("쓰기", BL, [("def test_이름():", "test로 시작해야 pytest가 찾아요"), ("assert 함수(값) == 기대한 값", "왼쪽은 실제 값, 오른쪽은 기대한 값"), ("@pytest.mark.parametrize", "값마다 따로 실행해요"), ("with pytest.raises(오류):", "오류가 나야 통과해요")]),
+          ("실행하기", GR, [("uv add --dev pytest", "프로젝트마다 한 번 실행해요"), ("uv run pytest", "폴더의 테스트를 모두 실행해요"), ("uv run pytest -q", "결과를 짧게 보여 줘요"), ('uv run pytest "파일::이름"', "테스트 하나만 실행해요")]),
+          ("읽기", OR, [("1 failed, 1 passed", "실패와 통과 개수"), ("FAILED 파일::이름", "실패한 테스트 이름"), (">", "멈춘 줄"), ("E", "실제 값과 기대한 값")])]
 for i, (t, c, rr) in enumerate(groups):
     x = L + i * 600
     if i:
@@ -814,17 +814,17 @@ for i, (t, c, rr) in enumerate(groups):
         o.append(lab(x, 268 + j * 130, e(k), INK, 28, mono=True))
         o.append(lab(x, 312 + j * 130, e(d), SUB, 28))
 o.append(hair(L, 816, 1728))
-o.append(lab(L, 846, "값은 경계 바로 아래, 딱 그 값, 구간 안쪽에서 골라요.", INK, 38))
-o.append(lab(L, 912, "실패하면 할인 규칙 같은 기준부터 보고, 함수와 테스트 중 무엇을 고칠지 정해요.", INK, 38))
-W("cheatsheet", o, "왼쪽은 테스트를 쓰는 네 가지 방법, 가운데는 실행하는 명령, 오른쪽은 실패 화면을 읽는 순서예요. 아래 두 줄은 값을 고르는 기준과 실패했을 때 할 일이에요. 새 함수를 만들 때 경계 값 두 개를 넣는 테스트부터 적어 보세요. AX 과정의 코드 랩도 테스트가 먼저 준비되어 있어서, 실패하는 테스트가 통과하게 코드를 채우면서 배워요.")
+o.append(lab(L, 846, "조건이 바뀌는 금액, 그보다 1원 적은 금액, 경계에서 먼 금액을 넣어요.", INK, 38))
+o.append(lab(L, 912, "실패하면 할인 규칙부터 확인하고, 함수와 테스트 중 무엇을 고칠지 정해요.", INK, 38))
+W("cheatsheet", o, "왼쪽은 테스트를 쓰는 법, 가운데는 실행하는 명령, 오른쪽은 실패 화면을 읽는 순서예요. 아래 두 줄은 넣을 값을 고르는 기준과 실패했을 때 할 일이에요. 새 함수를 만들 때 경계 값 두 개를 넣는 테스트부터 적어 보세요. AX 과정의 코드 랩에는 테스트가 미리 준비되어 있어서, 실패하는 테스트가 통과하도록 코드를 채우면서 배워요.")
 
 # ---------- toc (page numbers from ORDER) ----------
 page = {sid: i + 1 for i, sid in enumerate(ORDER)}
-parts = [(BL, "눈 대신 테스트로", "두 값만 넣어 본 함수의 빈틈, assert, uv run pytest", "look", "names"),
-         (OR, "실패 화면 읽기", "아래에서 위로, E 줄의 두 값, 고칠 곳 정하기", "fail", "lab"),
-         (PUR, "값만 바꿔 여러 번 (parametrize)", "경계 값 고르기, 함수 하나로 다섯 번, 하나만 다시", "newrule", "one"),
-         (TEAL, "오류가 나야 맞을 때 (pytest.raises)", "raise, DID NOT RAISE, 너무 넓은 오류 이름", "minus", "wide"),
-         (GR, "고장 난 코드 찾기", "report.py에 테스트 추가하기, 통과할 때만 커밋", "three", "gate")]
+parts = [(BL, "첫 테스트 작성하기", "두 값만 넣어 봐서 놓친 버그, assert, uv run pytest", "look", "names"),
+         (OR, "실패 화면 읽기", "아래에서 위로 읽는 순서, E 줄의 두 값, 고칠 곳 정하기", "fail", "lab"),
+         (PUR, "여러 값으로 실행하기 (parametrize)", "경계 값 고르기, 함수 하나로 다섯 번 실행하기, 하나만 다시 실행하기", "newrule", "one"),
+         (TEAL, "오류가 나는지 확인하기 (pytest.raises)", "raise, DID NOT RAISE, Exception을 적으면 안 되는 이유", "minus", "wide"),
+         (GR, "잘못 고친 코드 찾기", "report.py에 테스트 추가하기, 통과했을 때만 커밋하기", "three", "gate")]
 t = [f'<section id="toc" data-transition="fade" style="background:{BG};color:{INK};font-family:{SANS};word-break:keep-all;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:{L}px;top:80px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">오늘의 순서</h2>']
 for i, (c, h_, s_, a, b) in enumerate(parts, 1):
@@ -837,7 +837,7 @@ for i, (c, h_, s_, a, b) in enumerate(parts, 1):
 t.append(hair(L, 206 + 5 * 140, 1728))
 t.append(lab(L, 926, f"{page['prep']}쪽에서 폴더를 준비해요. {page['trouble']}쪽은 막힐 때 보는 표, {page['cheatsheet']}쪽은 한 장 요약이에요.", INK, 32))
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + f"\n<aside>{e('1파트와 2파트에서 테스트 하나를 쓰고 실패 화면을 읽어요. 뒤 파트에서 계속 쓰는 내용이에요. 3파트는 같은 테스트를 여러 값으로 실행하는 방법, 4파트는 오류가 나야 맞는 경우예요. 5파트에서는 동료가 잘못 고친 파일을 테스트로 찾아 직접 고쳐요. 시간이 모자라면 2파트까지 하고 쉬었다가 이어 가요.')}</aside>\n</section>\n")
+    f.write("\n".join(t) + f"\n<aside>{e('1파트와 2파트에서는 테스트를 하나 쓰고 실패 화면을 읽어요. 뒤 파트에서도 계속 쓰는 내용이에요. 3파트에서는 같은 테스트를 여러 금액으로 실행하고, 4파트에서는 음수 금액에서 오류가 나는지 확인해요. 5파트에서는 동료가 잘못 고친 줄을 테스트로 찾아 직접 고쳐요. 시간이 모자라면 2파트까지 하고 쉬었다가 이어서 해요.')}</aside>\n</section>\n")
 
 deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-23T09:00:00Z"}, "lists": "css", "title": "pytest로 코드 확인하기", "order": ORDER,
         "sections": SECTIONS,

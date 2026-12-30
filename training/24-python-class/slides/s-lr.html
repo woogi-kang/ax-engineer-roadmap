@@ -1,6 +1,6 @@
 <section id="s-lr" data-transition="fade" style="background:#F6F5F1;color:#1D2330;font-family:'Noto Sans KR', Arial, sans-serif;font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">
 <p id="eyebrow" style="position:absolute;left:96px;top:48px;width:1728px;font-size:26px;font-weight:700;color:#0F7C86">3. self와 __init__</p>
-<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">self.name = name의 왼쪽과 오른쪽은 달라요</h2>
+<h2 id="title" style="position:absolute;left:96px;top:92px;width:1728px;font-size:56px;font-weight:700;line-height:1.2;color:#1D2330">self.name = name의 왼쪽은 속성, 오른쪽은 매개변수</h2>
 <div data-build-in="rise order 1" style="position:absolute;left:96px;top:230px;width:1728px;height:190px;background:#252B36;border-radius:22px;padding:24px 80px;display:flex;flex-direction:column;justify-content:center;gap:2px"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:72px;font-weight:700;line-height:1.5;color:#E6E9EF;white-space:pre"><span style="color:#F2C48D">self.name</span><span style="color:#E6E9EF"> = </span><span style="color:#8FD8DE">name</span></p></div>
 <x-shape data-build-in="fade order 2" kind="arrow-right" style="position:absolute;left:330px;top:470px;width:80px;height:30px;transform:rotate(90deg);background:#9A5B13"></x-shape>
 <x-shape data-build-in="fade order 3" kind="arrow-right" style="position:absolute;left:800px;top:470px;width:80px;height:30px;transform:rotate(90deg);background:#0F7C86"></x-shape>
@@ -8,6 +8,6 @@
 <p data-build-in="fade order 2" style="position:absolute;left:96px;top:768px;font-size:30px;font-weight:700;line-height:1.45;color:#9A5B13;white-space:nowrap">객체에 저장되는 속성. a.name으로 꺼내요</p>
 <p data-build-in="rise order 3" style="position:absolute;left:820px;top:580px;height:90px;border-radius:18px;border:3px dashed #0F7C86;background:#E2F2F3;padding:0 30px;font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:36px;font-weight:700;line-height:84px;color:#1D2330">name = "연필"</p>
 <p data-build-in="fade order 3" style="position:absolute;left:820px;top:768px;font-size:30px;font-weight:700;line-height:1.45;color:#0F7C86;white-space:nowrap">인자를 받은 매개변수. __init__이 끝나면 사라져요 (9강)</p>
-<p id="caption" data-build-in="rise order 4" style="position:absolute;left:96px;top:960px;width:1728px;font-size:34px;font-weight:700;line-height:1.4;color:#1D2330">헷갈리면 이름 앞에 self.이 있는지 확인하세요.</p>
-<aside>왼쪽 self.name은 객체에 저장되는 속성이고, 오른쪽 name은 인자를 받은 매개변수예요. self.name에 저장한 값은 __init__이 끝난 뒤에도 남아서 a.name으로 꺼낼 수 있어요. 객체는 __init__이 끝난 뒤에 a에 저장되기 때문에 그림에는 self라고 적었어요. 오른쪽 name은 9강에서 배운 지역 변수라서 __init__이 끝나면 사라져요. 그래서 사라지기 전에 값을 속성으로 옮겨 저장해야 하고, 그 일을 하는 줄이 self.name = name이에요. 매개변수와 속성의 이름이 꼭 같을 필요는 없지만, 어떤 값인지 알아보기 쉽게 보통 같은 이름을 써요.</aside>
+<p id="caption" data-build-in="rise order 4" style="position:absolute;left:96px;top:960px;width:1728px;font-size:34px;font-weight:700;line-height:1.4;color:#1D2330">헷갈리면 이름 앞에 self.가 있는지 확인하세요.</p>
+<aside>왼쪽 self.name은 객체에 저장되는 속성이고, 오른쪽 name은 인자를 받은 매개변수예요. 매개변수는 9강에서 배운 지역 변수라서 __init__이 끝나면 사라지지만, self.name에 저장한 값은 그 뒤에도 남아서 a.name으로 꺼낼 수 있어요. 그래서 매개변수가 사라지기 전에 self.name = name으로 값을 객체에 저장해요. 객체는 __init__이 끝난 뒤에 a에 저장되기 때문에 그림에는 self라고 적었어요. 속성과 매개변수의 이름이 꼭 같을 필요는 없지만, 어떤 값인지 알아보기 쉽게 보통 같은 이름을 써요.</aside>
 </section>

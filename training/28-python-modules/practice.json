@@ -61,7 +61,7 @@
     "--------------------"
    ],
    "page": 7,
-   "title": "print(line)을 4칸 넣으면 줄이 몇 번 출력될까요?",
+   "title": "print(line)을 4칸 더 들여쓰면 줄이 몇 번 출력될까요?",
    "part": "2. 들여쓰기와 블록"
   },
   {
@@ -135,7 +135,7 @@
     "[('텀블러', 1), ('무선 이어폰', 2)]"
    ],
    "page": 13,
-   "title": "items()는 키와 값을 튜플 한 쌍씩 묶어 줘요",
+   "title": "items()는 키와 값을 한 쌍씩 튜플로 묶어요",
    "part": "3. `for p, q in items()`"
   },
   {
@@ -147,7 +147,7 @@
     "무선 이어폰 2"
    ],
    "page": 14,
-   "title": "for가 한 쌍씩 꺼내서 name과 qty에 나눠 담아요",
+   "title": "for로 한 쌍씩 꺼내 name과 qty에 나눠 담기",
    "part": "3. `for p, q in items()`"
   },
   {
@@ -202,7 +202,7 @@
     "193000"
    ],
    "page": 17,
-   "title": "합계는 for로 더해도, sum으로 구해도 같아요",
+   "title": "장바구니 합계를 구하는 세 가지 방법",
    "part": "3. `for p, q in items()`"
   },
   {
@@ -222,7 +222,7 @@
    ],
    "err": true,
    "page": 18,
-   "title": "키가 Product 객체일 때 .items()를 빠뜨리면?",
+   "title": "키가 Product 객체일 때 .items()를 빠뜨리면 어떻게 될까요?",
    "part": "3. `for p, q in items()`"
   },
   {
@@ -234,7 +234,7 @@
    ],
    "err": true,
    "page": 18,
-   "title": "키가 글자일 때 .items()를 빠뜨리면?",
+   "title": "키가 문자열일 때 .items()를 빠뜨리면 어떻게 될까요?",
    "part": "3. `for p, q in items()`"
   },
   {
@@ -252,7 +252,7 @@
     "1: 텀블러          15,000 재고 10개"
    ],
    "page": 21,
-   "title": "import product는 모듈을 통째로 불러와요",
+   "title": "import product로 모듈 전체를 가져와요",
    "part": "4. 모듈과 `import`"
   },
   {
@@ -270,7 +270,7 @@
     "1: 텀블러          15,000 재고 10개"
    ],
    "page": 22,
-   "title": "from product import Product는 하나만 가져와요",
+   "title": "from product import Product로 하나만 가져와요",
    "part": "4. 모듈과 `import`"
   },
   {
@@ -308,7 +308,7 @@
     "5000"
    ],
    "page": 24,
-   "title": "as로 모듈에 짧은 별명을 붙여요",
+   "title": "as로 모듈에 짧은 별명 정하기",
    "part": "4. 모듈과 `import`"
   },
   {
@@ -365,7 +365,7 @@
    ],
    "err": true,
    "page": 27,
-   "title": "import product만 하고 Product라고 쓰면?",
+   "title": "import product만 하고 Product라고 쓰면 어떤 오류가 날까요?",
    "part": "4. 모듈과 `import`"
   },
   {
@@ -426,7 +426,7 @@
     "import한 product.py: product"
    ],
    "page": 29,
-   "title": "직접 실행한 파일과 import한 모듈의 __name__을 비교해요",
+   "title": "직접 실행한 파일과 import한 모듈의 __name__ 비교하기",
    "part": "5. `if __name__ == \"__main__\"`"
   },
   {
@@ -486,7 +486,7 @@
     "2: 무선 이어폰       89,000 재고 2개"
    ],
    "page": 31,
-   "title": "main.py에서 상품과 장바구니를 import해 주문해요",
+   "title": "main.py에서 상품과 장바구니를 가져와 주문하기",
    "part": "6. 실습"
   },
   {
@@ -507,7 +507,7 @@
     "결제할 금액: 40,000원"
    ],
    "page": 32,
-   "title": "coupon.py를 추가해 쿠폰 할인을 적용해요",
+   "title": "coupon.py를 추가해 쿠폰 할인 적용하기",
    "part": "6. 실습"
   }
  ]

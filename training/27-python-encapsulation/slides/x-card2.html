@@ -11,6 +11,6 @@
 <p data-build-in="fade order 3" style="position:absolute;left:1180px;top:540px;width:644px;white-space:pre-line;font-size:28px;font-weight:700;line-height:1.45;color:#A33131">11번째, 12번째 add()는 if에서 막혀요</p>
 <p data-build-in="fade order 4" style="position:absolute;left:586px;top:508px;white-space:nowrap;font-size:26px;font-weight:700;line-height:1.45;color:#4A5262">← __str__</p>
 <p data-build-in="fade order 4" style="position:absolute;left:586px;top:570px;white-space:nowrap;font-size:26px;font-weight:700;line-height:1.45;color:#4A5262">← property로 읽은 값</p>
-<p id="caption" data-build-in="rise order 5" style="position:absolute;left:96px;top:900px;width:1728px;font-size:34px;font-weight:700;line-height:1.4;color:#1D2330">add()와 points가 그대로면, 속성 이름을 바꿔도 밖의 코드는 고치지 않아도 돼요.</p>
-<aside>앞 셀의 클래스로 회원 kim을 만들고, 7강에서 배운 range로 add를 열두 번 호출했어요. 열한 번째부터는 if에서 막혀서 포인트가 10점에서 멈춰요. print(kim)은 __str__을, kim.points는 property를 실행해서 10을 보여 줘요. 밖의 코드는 add()와 points만 써요. 나중에 클래스 안에서 속성 이름이나 저장하는 방식을 바꿔도 이 두 가지가 그대로면 밖의 코드는 고치지 않아도 돼요. 출력은 실제로 실행한 결과예요.</aside>
+<p id="caption" data-build-in="rise order 5" style="position:absolute;left:96px;top:900px;width:1728px;font-size:34px;font-weight:700;line-height:1.4;color:#1D2330">클래스 안의 속성 이름을 바꿔도, add()와 points가 그대로면 밖의 코드는 고치지 않아요.</p>
+<aside>앞 셀의 클래스로 회원 kim을 만들고, 7강에서 배운 range로 add를 열두 번 호출했어요. 열한 번째부터는 if에서 막혀서 포인트가 10점에 머물러요. print(kim)은 __str__이 반환한 문장을, print(kim.points)는 property가 반환한 10을 출력해요. 밖의 코드에서는 add()와 points만 써요. 나중에 클래스 안에서 속성 이름이나 저장하는 방식을 바꿔도, 이 두 가지가 그대로면 밖의 코드는 고치지 않아도 돼요.</aside>
 </section>

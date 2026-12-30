@@ -12,7 +12,7 @@
     "stamp"
    ],
    "page": 4,
-   "title": "가장 많이 팔린 상품을 물었는데 stamp가 나와요",
+   "title": "가장 많이 팔린 상품을 찾았는데 stamp가 나와요",
    "part": "1. 왜 필요한가"
   },
   {
@@ -38,7 +38,7 @@
     "[4500, 5000, 6500]"
    ],
    "page": 7,
-   "title": "sorted는 새 리스트, sort는 원본을 바꿔요",
+   "title": "sorted는 새 리스트를 만들고, sort는 원본을 바꿔요",
    "part": "2. sorted, sort, key"
   },
   {
@@ -49,7 +49,7 @@
     "None"
    ],
    "page": 8,
-   "title": "prices = prices.sort()를 하면 None만 남아요",
+   "title": "prices = prices.sort()라고 적으면 None만 남아요",
    "part": "2. sorted, sort, key"
   },
   {
@@ -61,7 +61,7 @@
     "[6500, 5000, 4500]"
    ],
    "page": 9,
-   "title": "큰 것부터 정렬하려면 reverse=True",
+   "title": "큰 값부터 정렬하려면 reverse=True",
    "part": "2. sorted, sort, key"
   },
   {
@@ -74,7 +74,7 @@
     "['10', '100', '9']"
    ],
    "page": 10,
-   "title": "글자는 앞 글자부터 하나씩 비교해요",
+   "title": "글자는 첫 글자부터 하나씩 비교해요",
    "part": "2. sorted, sort, key"
   },
   {
@@ -87,7 +87,7 @@
     "['scissors', 'note', 'case', 'pen']"
    ],
    "page": 11,
-   "title": "key=len: 길이를 재서 비교해요",
+   "title": "key=len으로 이름의 길이 비교하기",
    "part": "2. sorted, sort, key"
   },
   {
@@ -100,7 +100,7 @@
     "['9', '10', '100']"
    ],
    "page": 12,
-   "title": "key=str.lower, key=int로 비교 방법을 바꿔요",
+   "title": "key=str.lower와 key=int로 비교 기준 바꾸기",
    "part": "2. sorted, sort, key"
   },
   {
@@ -123,7 +123,7 @@
     "[('marker', 6500), ('pen', 5000), ('note', 4500)]"
    ],
    "page": 14,
-   "title": "key=lambda m: m[1]로 두 번째 값 기준",
+   "title": "key=lambda m: m[1]로 가격순 정렬하기",
    "part": "3. 튜플과 딕셔너리 정렬"
   },
   {
@@ -136,7 +136,7 @@
     "[('note', 30), ('pen', 30), ('scissors', 15), ('marker', 8)]"
    ],
    "page": 15,
-   "title": "판매량 많은 순, 같으면 이름순으로 정렬해요",
+   "title": "판매량이 많은 순, 같으면 이름순으로 정렬하기",
    "part": "3. 튜플과 딕셔너리 정렬"
   },
   {
@@ -149,7 +149,7 @@
     "[('note', 12), ('pen', 30), ('scissors', 15), ('stamp', 8)]"
    ],
    "page": 16,
-   "title": "딕셔너리는 키, 값, 쌍 중 무엇을 정렬할지 골라요",
+   "title": "딕셔너리의 키, 값, 쌍 가운데 골라서 정렬하기",
    "part": "3. 튜플과 딕셔너리 정렬"
   },
   {
@@ -164,7 +164,7 @@
     "stamp      8개"
    ],
    "page": 17,
-   "title": "items()에 key=lambda kv: kv[1]로 판매 순위",
+   "title": "items()를 판매량으로 정렬한 판매 순위",
    "part": "3. 튜플과 딕셔너리 정렬"
   },
   {
@@ -190,7 +190,7 @@
     "scissors"
    ],
    "page": 19,
-   "title": "max와 min도 key를 받아요",
+   "title": "max와 min에도 key 넣기",
    "part": "4. max와 min"
   },
   {
@@ -241,7 +241,7 @@
     "['pen', 'scissors', 'note']"
    ],
    "page": 22,
-   "title": "sum, len, 자르기와 같이 써요",
+   "title": "sum, len, 자르기로 평균과 상위 3개 구하기",
    "part": "4. max와 min"
   },
   {
@@ -300,7 +300,7 @@
    ],
    "err": true,
    "page": 25,
-   "title": "lambda나 key=를 빠뜨리면 생기는 오류",
+   "title": "lambda나 key=를 빠뜨렸을 때 나는 오류",
    "part": "5. 오류와 함정"
   },
   {
@@ -312,7 +312,7 @@
    ],
    "err": true,
    "page": 25,
-   "title": "lambda나 key=를 빠뜨리면 생기는 오류",
+   "title": "lambda나 key=를 빠뜨렸을 때 나는 오류",
    "part": "5. 오류와 함정"
   },
   {
@@ -325,7 +325,7 @@
     "3위 tape      15개"
    ],
    "page": 26,
-   "title": "판매 순위표 3위까지 찍기",
+   "title": "판매 순위표를 3위까지 출력하기",
    "part": "6. 실습"
   },
   {

@@ -50,7 +50,7 @@ function tray() {
     + `<p style="height:40px;background:#9A5B13;color:#FFFFFF;font-family:${MONO};font-size:24px;font-weight:700;line-height:40px;padding:0 14px">${m.name}</p>`
     + `<p style="font-family:${MONO};font-size:20px;font-weight:700;color:#1D2330;padding:8px 14px 0">"${esc(m.label)}"</p>`
     + `<p style="font-family:${MONO};font-size:20px;font-weight:700;color:#1D2330;padding:0 14px">${m.price}</p></div>`).join('')
-    || `<p style="font-size:24px;color:#6A7180">아직 없어요. 완성된 객체가 여기에 모여요.</p>`;
+    || `<p style="font-size:24px;color:#6A7180">아직 없어요. 객체를 완성하면 여기에 표시돼요.</p>`;
   $('lb-count').textContent = made.length ? `${made.length}개` : '';
 }
 function setLocals(on) {
@@ -65,7 +65,7 @@ function advance() {
   step++;
   if (step === 1) {
     lock(true); callLine(); mark(6); card = newCard();
-    msg(1, `<code>${varName()} = Product("${esc(label)}", ${price})</code>을 실행해요. 먼저 빈 객체를 하나 만들어요.`);
+    msg(1, `<code>${varName()} = Product("${esc(label)}", ${price})</code>을 실행해요. 먼저 빈 객체가 하나 만들어져요.`);
   } else if (step === 2) {
     mark(2); setSelf(true); setLocals(true); card.querySelector('.lb-nm').textContent = 'self';
     msg(2, '파이썬이 빈 객체를 <b>self</b>에, 두 인자를 name과 price에 넣어 __init__을 호출해요.');
@@ -74,7 +74,7 @@ function advance() {
     msg(3, '<code>self.name = name</code>: self가 가리키는 객체에 name 속성을 추가해요.');
   } else if (step === 4) {
     mark(4); addRow('price', String(price));
-    msg(4, '<code>self.price = price</code>: price 속성도 추가해요.');
+    msg(4, '<code>self.price = price</code>: 같은 객체에 price 속성도 추가해요.');
   } else if (step === 5) {
     mark(6); setSelf(false); setLocals(false); card.querySelector('.lb-nm').textContent = varName();
     msg(5, `__init__이 끝나면 매개변수는 사라지고, 완성된 객체가 변수 <b>${varName()}</b>에 저장돼요.`);
@@ -85,7 +85,7 @@ function finishCard() {
   made.push({ name: varName(), label, price });
   if (card) { const c = card; c.style.opacity = 0; c.style.transform = 'translateY(260px) scale(.4)'; setTimeout(() => c.remove(), 800); card = null; }
   step = 0; mark(0); lock(false); tray(); callLine();
-  msg(0, made.length >= NAMES.length ? '클래스 하나로 객체 네 개를 만들었어요. <b>처음부터</b>를 누르면 다시 시작해요.' : '다른 이름과 가격을 골라 한 번 더 만들어 보세요. 이번에는 self가 새 객체를 가리켜요.');
+  msg(0, made.length >= NAMES.length ? '클래스 하나로 객체 네 개를 만들었어요. <b>처음부터</b>를 누르면 다시 시작해요.' : '다른 이름과 가격을 골라 한 번 더 만들어 보세요. 다음에는 self가 새 객체를 가리켜요.');
 }
 function stop() { clearInterval(timer); timer = null; }
 function auto() {

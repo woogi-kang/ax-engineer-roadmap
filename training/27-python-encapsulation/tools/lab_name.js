@@ -5,7 +5,7 @@ const $ = id => sec.querySelector('#' + id);
 const STORED = { password: 'password', _password: '_password', __password: '_Secret__password' };
 const MSG = {
   password: '밑줄이 없으면 적은 이름 그대로 저장돼요.',
-  _password: '밑줄이 하나면 적은 이름 그대로 저장돼요.',
+  _password: '밑줄이 하나여도 적은 이름 그대로 저장돼요.',
   __password: '밑줄이 두 개면 앞에 _Secret이 붙어서 저장돼요.',
 };
 let inside = '__password', outside = '__password', timers = [], busy = false;
@@ -31,7 +31,7 @@ function run() {
   later(1100, () => {
     $('ln-res').textContent = ok ? '1234' : `AttributeError: 'Secret' object has no attribute '${outside}'`;
     $('ln-res-box').classList.add('ln-show', ok ? 'ln-ok' : 'ln-bad');
-    $('ln-msg').textContent = MSG[inside] + (ok ? ' 저장된 이름과 똑같이 적어서 값을 읽었어요.' : ` 저장된 이름은 ${st}라서 ${outside}로는 찾지 못해요.`);
+    $('ln-msg').textContent = MSG[inside] + (ok ? ' 밖에서 읽을 이름이 저장된 이름과 똑같아서 1234가 나왔어요.' : ` 저장된 이름이 ${st}라서 ${outside}로는 찾지 못했어요.`);
     lock(false);
   });
 }

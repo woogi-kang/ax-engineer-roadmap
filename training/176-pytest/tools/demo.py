@@ -114,7 +114,7 @@ save("init", ["uv init --no-package shop-report", "cd shop-report", "uv run main
 for n, t in {"report.py": REPORT, **ORDERS}.items():
     put(n, t)
 
-# ---- 1. 눈 대신 테스트로
+# ---- 1. 첫 테스트 작성하기
 price("bug")
 put("try_price.py", LOOK)
 save("look", ["uv run try_price.py"])
@@ -142,7 +142,7 @@ save("fixed-q", [RUN + " -q"])
 test("wrong")
 save("wrong", [RUN + " -q"])
 
-# ---- 3. 값만 바꿔 여러 번
+# ---- 3. 여러 값으로 실행하기
 price("order")
 test("two")
 save("order-old", [RUN + " -q"])
@@ -154,7 +154,7 @@ save("param-one", [RUN + ' "test_price.py::test_pay[50000-45000]" -q'])
 price("two")
 save("param-ok", [RUN + " -q", RUN + " -v"])
 
-# ---- 4. 오류가 나야 맞을 때
+# ---- 4. 오류가 나는지 확인하기
 put("try_price.py", "from price import pay\n\nprint(pay(-500))\n")
 save("minus", ["uv run try_price.py"])
 price("raise")
@@ -173,7 +173,7 @@ save("typo", [RUN + " -q"])
 test("raises")
 (PROJ / "try_price.py").unlink()
 
-# ---- 5. 고장 난 코드 찾기
+# ---- 5. 잘못 고친 코드 찾기
 put("test_report.py", TEST_REPORT)
 save("report-ok", [RUN + " -q", "uv run report.py tue.txt"])
 save("commit0", ["git add .", 'git commit -q -m "test: 할인과 매출 계산 테스트 추가"', "git log --oneline"])

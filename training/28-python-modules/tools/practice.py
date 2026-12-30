@@ -80,7 +80,7 @@ cart = Cart()
 cart.add(tumbler, 1)
 cart.show()''', SHOP),
     ("i-show-out", 7, P2, "print(line)이 for 밖에 있으면 줄이 몇 번 출력될까요?", SHOW % "", None),
-    ("i-show-in", 7, P2, "print(line)을 4칸 넣으면 줄이 몇 번 출력될까요?", SHOW % "    ", None),
+    ("i-show-in", 7, P2, "print(line)을 4칸 더 들여쓰면 줄이 몇 번 출력될까요?", SHOW % "    ", None),
     ("i-return-out", 8, P2, "return이 if 밖에 있으면 장바구니에 무엇이 담길까요?", ADD % (" " * 8), None),
     ("i-return-in", 8, P2, "return을 if 안에 넣으면 장바구니에 무엇이 담길까요?", ADD % (" " * 12), None),
     ("i-error-in", 10, P2, "def 다음 줄을 들여쓰지 않으면 어떤 오류가 날까요?", '''def is_empty(items):
@@ -92,30 +92,30 @@ if qty > 1:
     qty = qty - 1
   print("1개를 뺐습니다.")''', None),
     ("u-tuple", 12, P3, "a, b = (1, 2)는 두 값을 두 변수에 나눠 담아요", scene("tuple"), None),
-    ("u-pairs", 13, P3, "items()는 키와 값을 튜플 한 쌍씩 묶어 줘요", scene("pairs"), None),
-    ("u-for", 14, P3, "for가 한 쌍씩 꺼내서 name과 qty에 나눠 담아요", scene("for"), None),
+    ("u-pairs", 13, P3, "items()는 키와 값을 한 쌍씩 튜플로 묶어요", scene("pairs"), None),
+    ("u-for", 14, P3, "for로 한 쌍씩 꺼내 name과 qty에 나눠 담기", scene("for"), None),
     ("u-long", 15, P3, "pair[0], pair[1]로 꺼내도 결과가 같을까요?", scene("long"), None),
     ("u-two", 16, P3, "cart.items.items()를 for에 넣으면 p와 q에 무엇이 담길까요?", scene("twoitems"), SHOP),
-    ("u-sum", 17, P3, "합계는 for로 더해도, sum으로 구해도 같아요", scene("subtotal"), SHOP),
-    ("u-error-obj", 18, P3, "키가 Product 객체일 때 .items()를 빠뜨리면?", scene("err-noitems"), SHOP),
-    ("u-error-str", 18, P3, "키가 글자일 때 .items()를 빠뜨리면?", scene("err-str"), None),
-    ("m-import", 21, P4, "import product는 모듈을 통째로 불러와요", scene("import", "main.py"), SHOP),
-    ("m-from", 22, P4, "from product import Product는 하나만 가져와요", scene("from", "main.py"), SHOP),
+    ("u-sum", 17, P3, "장바구니 합계를 구하는 세 가지 방법", scene("subtotal"), SHOP),
+    ("u-error-obj", 18, P3, "키가 Product 객체일 때 .items()를 빠뜨리면 어떻게 될까요?", scene("err-noitems"), SHOP),
+    ("u-error-str", 18, P3, "키가 문자열일 때 .items()를 빠뜨리면 어떻게 될까요?", scene("err-str"), None),
+    ("m-import", 21, P4, "import product로 모듈 전체를 가져와요", scene("import", "main.py"), SHOP),
+    ("m-from", 22, P4, "from product import Product로 하나만 가져와요", scene("from", "main.py"), SHOP),
     ("m-many", 23, P4, "없는 쿠폰 HELLO를 넣으면 할인은 얼마일까요?", scene("from-many", "main.py"), SHOP),
-    ("m-as", 24, P4, "as로 모듈에 짧은 별명을 붙여요", scene("as", "main.py"), SHOP),
+    ("m-as", 24, P4, "as로 모듈에 짧은 별명 정하기", scene("as", "main.py"), SHOP),
     ("m-error-file", 26, P4, "파일 이름을 틀리면 어떤 오류가 날까요?", scene("err-typo", "main.py"), SHOP),
     ("m-error-name", 26, P4, "모듈 안의 이름을 틀리면 어떤 오류가 날까요?", scene("err-name", "main.py"), SHOP),
-    ("m-error-dot", 27, P4, "import product만 하고 Product라고 쓰면?", scene("err-noname", "main.py"), SHOP),
+    ("m-error-dot", 27, P4, "import product만 하고 Product라고 쓰면 어떤 오류가 날까요?", scene("err-noname", "main.py"), SHOP),
     ("n-leak", 28, P5, "cart.py 맨 아래에 테스트 코드를 그냥 두면 무엇이 먼저 출력될까요?", scene("leak", "main.py"), TEST_LEFT),
-    ("n-name", 29, P5, "직접 실행한 파일과 import한 모듈의 __name__을 비교해요", '''import product
+    ("n-name", 29, P5, "직접 실행한 파일과 import한 모듈의 __name__ 비교하기", '''import product
 
 print("직접 실행한 코드:", __name__)
 print("import한 product.py:", product.__name__)''', SHOP),
     ("n-fix", 30, P5, "cart.py의 테스트 코드를 if 안에 넣으면 무엇이 출력될까요?", scene("guarded", "main.py"), SHOP),
     ("n-self", 30, P5, "coupon.py를 직접 실행하면 if 안의 줄도 실행될까요?",
      COUPON + '\n\nif __name__ == "__main__":\n    print(discount("VIP"))', None),
-    ("x-shop", 31, P6, "main.py에서 상품과 장바구니를 import해 주문해요", scene("shop", "main.py"), SHOP),
-    ("x-coupon", 32, P6, "coupon.py를 추가해 쿠폰 할인을 적용해요", scene("coupon", "main.py"), SHOP),
+    ("x-shop", 31, P6, "main.py에서 상품과 장바구니를 가져와 주문하기", scene("shop", "main.py"), SHOP),
+    ("x-coupon", 32, P6, "coupon.py를 추가해 쿠폰 할인 적용하기", scene("coupon", "main.py"), SHOP),
 ]
 
 

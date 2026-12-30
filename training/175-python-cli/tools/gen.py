@@ -332,8 +332,6 @@ def rows(x, y, w, data, cols, row_h, order_of=None, at_of=None, kind="fade"):
 def m(text, color=INK, size=30):
     return f'<span style="font-family:{MONO};font-size:{size}px;font-weight:700;color:{color};white-space:nowrap">{e(text)}</span>'
 
-RUN = "출력은 tools/demo.py에서 실제로 실행한 결과예요."
-
 # ---------- cover ----------
 cov = [f'<section id="cover" data-transition="fade" style="background:{INK};color:#F6F5F1;font-family:{SANS};padding:128px;display:flex;flex-direction:column;justify-content:center;gap:40px;overflow:hidden">',
        '<p style="font-size:28px;font-weight:700;color:#F2B27A;letter-spacing:2px">파이썬 프로그래밍 18강</p>',
@@ -341,10 +339,10 @@ cov = [f'<section id="cover" data-transition="fade" style="background:{INK};colo
        '<p style="font-size:40px;line-height:1.4;color:#BFC6D4">코드를 고치지 않고<br>명령만 바꿔서 다시 쓰는 프로그램</p>']
 cov.append(term(ses("ap-min", 0, 3) + ses("stderr-pipe", 0, 4, err=["건너뜀"]) + ses("exit-three", 4, 8, err=["파일이"]), 930, 268, 1140, size=26, tid="cov-term", extra="background:#262D3A"))
 cov.append(shine(2, "cov-term"))
-W("cover", cov, "주문 파일을 읽어 상품별 매출을 출력하는 프로그램 하나를 끝까지 만들어요. 처음에는 파일 이름이 코드에 적혀 있어서 다른 날 매출을 보려면 코드를 고쳐야 해요. 옵션, 도움말, 파이프, 오류 안내, 종료 코드, 환경 변수를 하나씩 추가하고, 그때마다 같은 명령을 다시 실행해 결과를 비교해요. 오른쪽 화면은 완성한 뒤에 실행할 명령이에요.", ("intro", "들어가기"))
+W("cover", cov, "주문 파일을 읽어 상품별 매출을 출력하는 프로그램 하나를 끝까지 만들어요. 처음에는 파일 이름이 코드에 적혀 있어서 다른 날 매출을 보려면 코드를 고쳐야 해요. 여기에 옵션, 도움말, 파이프, 오류 안내, 종료 코드, 환경 변수를 하나씩 추가하면서 추가하기 전과 후의 결과를 비교해요. 오른쪽은 완성한 뒤에 실행할 명령과 그 결과예요.", ("intro", "들어가기"))
 ORDER.append("toc")
 
-o = [sec("prep")] + head("들어가기", "연습할 주문 파일 세 개를 만들어요", BL)
+o = [sec("prep")] + head("들어가기", "연습에 쓸 주문 파일 세 개 만들기", BL)
 o.append(term([("$", "~", "uv init --no-package shop-report"), ("$", "~", "cd shop-report")] + ses("orders", 0, 4), L, 200, 1728, size=32, tid="t-prep", title="터미널"))
 fx, fw = [L, L + 592, L + 1184], 544
 for k, (x, n) in enumerate(zip(fx, ("mon.txt", "tue.txt", "wed.txt"))):
@@ -352,19 +350,19 @@ for k, (x, n) in enumerate(zip(fx, ("mon.txt", "tue.txt", "wed.txt"))):
 o.append(underline(1, int(cx(fx[2], "필통 5500 ", 32)), int(cx(fx[2], "필통 5500 두개", 32)), 610 + 76 + 2 * lh(32) - 4, RED))
 o.append(lab(fx[2] + 236, 610 + 76 + 3 * lh(32) + 2, "일부러 틀리게 적었어요", RED, 26, order=1, at=DELAY(300), over=True))
 o.append(lab(L, 950, "한 줄에 상품, 가격, 수량을 적어요. 나머지 두 파일도 echo로 만들어요.", INK, 32))
-W("prep", o, "터미널과 Git 10강에서 한 것처럼 uv init --no-package로 새 폴더를 만들고 들어가요. 주문 파일은 echo와 꺾쇠로 만들어요. 꺾쇠 하나는 파일을 새로 쓰고, 두 개는 끝에 이어 써요. 터미널과 Git 1강에서 배웠어요. 한 줄이 주문 하나이고, 상품과 가격과 수량을 빈칸으로 띄워요. 수요일 파일의 둘째 줄은 수량을 숫자 대신 두개라고 적었어요. 이 줄 때문에 프로그램이 멈추는 장면을 3파트에서 봐요. VS Code로 만들어도 되지만 마지막 줄 끝에서 Enter를 한 번 눌러야 해요. 누르지 않으면 파일 두 개를 합칠 때 두 줄이 한 줄로 붙어요.")
+W("prep", o, "터미널과 Git 10강에서 한 것처럼 uv init --no-package로 새 폴더를 만들고 들어가요. 주문 파일은 터미널과 Git 1강에서 배운 echo와 꺾쇠로 만들어요. 꺾쇠 하나는 파일을 새로 쓰고, 두 개는 파일 끝에 이어 써요. 한 줄이 주문 하나이고, 상품과 가격과 수량을 빈칸으로 띄어 적어요. 수요일 파일의 둘째 줄은 수량을 숫자 대신 두개라고 적었어요. 3파트에서 이 줄 때문에 프로그램이 멈추는 것을 보고 고칠 거예요. VS Code로 만들어도 되지만 마지막 줄 끝에서도 Enter를 한 번 눌러야 해요. 누르지 않으면 파일 두 개를 합칠 때 두 주문이 한 줄로 붙어요. 이 강의에 나오는 터미널 출력은 모두 실제로 실행한 결과예요.")
 
 # ---------- part 1: the file name is in the code ----------
 EB1 = "1. 파일 이름이 코드 안에 있으면"
-o = [sec("hard")] + head(EB1, "주문 파일을 읽어 상품별 매출을 출력해요", BL)
+o = [sec("hard")] + head(EB1, "상품별 매출을 출력하는 첫 report.py", BL)
 o.append(codebox("report.py", stage("hard", 1, 13), L, 210, 910, 22, fid="code-a"))
 o.append(codebox("report.py", stage("hard", 16, 20), 1024, 210, 800, 22, fid="code-b", hot={find("hard", "with open"): (BL, 1)}))
 o.append(term(ses("hard-mon"), 1024, 526, 800, size=34, tid="t-hard", title="터미널"))
 o.append(lab(L, 860, "계산하는 함수 두 개", GR, 36))
 o.append(lab(L, 916, "한 줄을 셋으로 나누고, 상품별로 더해요", SUB, 28))
-o.append(lab(1024, 860, f"{m('with open(이름) as f:', BL, 28)}는 파일을 열어 f에 담고,<br>안쪽 줄이 끝나면 닫아요.", INK, 30, order=1))
+o.append(lab(1024, 860, f"{m('with open(이름) as f:', BL, 28)}는 파일을 열어 f에 담고,<br>들여쓴 줄이 끝나면 닫아요.", INK, 30, order=1))
 o.append(progress(1))
-W("hard", o, "처음 만든 report.py예요. read_orders는 줄을 하나씩 받아 빈칸으로 나누고 상품, 가격, 수량을 튜플로 모아요. 괄호를 비운 split은 빈칸을 기준으로 나누고 줄 끝의 줄바꿈도 없애요. sales_by_product는 딕셔너리에 상품별로 매출을 더해요. 4강의 get과 8강의 함수를 그대로 썼어요. 새로 나온 문법은 with open 하나예요. 파일을 열어 f에 담고, 안쪽 줄이 끝나면 자동으로 닫아요. for로 f를 반복하면 한 줄씩 나와요. encoding은 한글이 깨지지 않게 적어요. 파일 읽기는 FastAPI 1강에서 예외 처리와 함께 다시 배워요. 월요일 매출은 스프링노트 18000원, 볼펜 5000원, 필통 5500원이에요. " + RUN, ("filename", "파일 이름이 코드 안에 있으면"))
+W("hard", o, "처음 만든 report.py예요. read_orders는 한 줄씩 받아 빈칸에서 나누고, 상품과 가격과 수량을 튜플로 모아요. 괄호 안을 비운 split은 줄 끝의 줄바꿈도 없애요. sales_by_product는 4강에서 배운 get을 써서 딕셔너리에 상품별 매출을 더해요. 새로 나온 문법은 with open 하나예요. 파일을 열어 f에 담고, 들여쓴 줄을 모두 실행하면 파일을 닫아요. f를 for로 반복하면 파일 내용이 한 줄씩 나와요. encoding은 한글이 깨지지 않게 적어요. 파일 읽기는 FastAPI 1강에서 예외 처리와 함께 자세히 배워요. 월요일 매출은 스프링노트 18000원, 볼펜 5000원, 필통 5500원이에요.", ("filename", "파일 이름이 코드 안에 있으면"))
 
 o = [sec("forgot")] + head(EB1, "명령은 똑같은데 결과가 달라요", BL)
 o.append(codebox("report.py", [(16, 'with open("mon.txt", encoding="utf-8") as f:')], L, 214, 840, 27, fid="c-mon"))
@@ -375,8 +373,8 @@ yb = ty(400, 0, 38)
 o.append(pen_box(2, int(tx(L, 0, 38)) - 10, yb + 2, int(tw("~/shop-report $ uv run report.py", 38)) + 20, lh(38) - 4, OR))
 o.append(pen_box(2, int(tx(984, 0, 38)) - 10, yb + 2, int(tw("~/shop-report $ uv run report.py", 38)) + 20, lh(38) - 4, OR))
 o.append(lab(L, 760, "명령만 봐서는 어느 날 매출인지 몰라요.", INK, 42, order=2))
-o.append(lab(L, 832, "고친 것을 잊고 다시 실행하면 화요일 매출을 월요일 매출로 보고하게 돼요.", SUB, 34, order=2))
-W("forgot", o, "화요일 매출을 보려면 코드를 열어서 mon을 tue로 고치고 저장해야 해요. 고친 뒤에도 명령은 uv run report.py로 똑같고 결과만 달라요. 다음 날 이 명령을 다시 실행하면 어느 날 매출이 나올까요? 코드를 열어 봐야 알 수 있어요. 파일이 서른 개면 서른 번 고쳐야 하고, 원래대로 되돌리는 것을 잊으면 다른 날 매출을 보고하게 돼요. " + RUN)
+o.append(lab(L, 832, "mon으로 되돌리는 것을 잊으면 월요일 볼펜 매출을 15000원으로 보고하게 돼요.", SUB, 34, order=2))
+W("forgot", o, "화요일 매출을 보려면 코드를 열어 mon을 tue로 고치고 저장해야 해요. 고친 뒤에도 명령은 uv run report.py로 똑같고 결과만 달라요. 그래서 다음 날 이 명령을 다시 실행하면, 어느 날 매출이 나올지 코드를 열어 봐야 알 수 있어요. 파일이 서른 개면 서른 번 고쳐야 해요. 원래대로 되돌리는 것을 잊으면 5000원이어야 할 월요일 볼펜 매출을 15000원으로 보고하게 돼요.")
 
 DOORS_IN = [("인자와 옵션", "mon.txt --min 10000", BL, "1, 2파트"), ("표준 입력", "앞 명령의 출력", OR, "3파트"), ("환경 변수", "REPORT_MIN=10000", TEAL, "5파트")]
 FINAL_IN = [("인자와 옵션", "-", BL, ""), ("표준 입력", "cat이 출력한 사흘 치 주문", OR, ""), ("환경 변수", "REPORT_MIN=20000", TEAL, "")]
@@ -407,31 +405,31 @@ def doors(top, gap, step=True, tags=True, ins=DOORS_IN, outs=DOORS_OUT):
     return o
 
 
-o = [sec("doors")] + head(EB1, "프로그램의 입력과 출력은 세 가지씩이에요", BL)
+o = [sec("doors")] + head(EB1, "명령줄 도구의 입력 세 가지와 출력 세 가지", BL)
 o.append(lab(L, 206, "입력", SUB, 30))
 o.append(lab(1340, 206, "출력", SUB, 30))
 o += doors(270, 200, step=False)
 o.append(lab(L, 880, "지금 report.py는 표준 출력만 써요. 나머지 다섯 가지를 하나씩 배워요.", INK, 38))
 o.append(spot(1, L - 20, 270, 640, 130, pad=4))
 o.append(spot_off(2))
-W("doors", o, "오늘 만들 프로그램의 전체 그림이에요. 왼쪽 셋은 입력이에요. 명령 뒤에 적는 인자와 옵션, 앞 명령의 출력을 받는 표준 입력, 터미널에 저장해 두는 환경 변수예요. 오른쪽 셋은 출력이에요. 결과를 내보내는 표준 출력, 안내와 오류를 내보내는 표준 오류, 끝날 때 남기는 번호인 종료 코드예요. 이름은 지금 외우지 않아도 돼요. 파트마다 하나씩 직접 써 봐요. 왼쪽 맨 위의 인자부터 시작해요.")
+W("doors", o, "오늘 만들 프로그램이 받는 입력과 내보내는 출력을 모두 그렸어요. 왼쪽 세 가지는 입력이에요. 명령 뒤에 적는 인자와 옵션, 앞 명령의 출력을 받는 표준 입력, 터미널에 저장해 두는 환경 변수예요. 오른쪽 세 가지는 출력이에요. 결과는 표준 출력으로, 안내와 오류는 표준 오류로 내보내고, 끝날 때는 종료 코드라는 번호를 남겨요. 파트마다 하나씩 직접 써 보니까 이름은 지금 외우지 않아도 돼요. 왼쪽 맨 위의 인자부터 시작해요.")
 
-o = [sec("argv")] + head(EB1, "명령 뒤에 쓴 값은 sys.argv에 들어와요", BL)
+o = [sec("argv")] + head(EB1, "명령 뒤에 적은 값은 sys.argv에 들어와요", BL)
 o.append(codebox("show.py", ["import sys", "", "print(sys.argv)"], L, 210, 560, 36))
 o.append(term(ses("show", 0, 2), 700, 210, 1124, size=36, tid="t-show", title="터미널", h=cheight(3, 36)))
-cells = [("'show.py'", "[0]", "실행한 파일 이름", GRAY), ("'mon.txt'", "[1]", "첫 번째로 쓴 값", BL), ("'10000'", "[2]", "두 번째로 쓴 값", OR)]
+cells = [("'show.py'", "[0]", "실행한 파일 이름", GRAY), ("'mon.txt'", "[1]", "첫 번째로 적은 값", BL), ("'10000'", "[2]", "두 번째로 적은 값", OR)]
 for i, (v, ix, d, c) in enumerate(cells):
     x = L + i * 588
     o.append(f'<div{bi("rise", 1)}{DELAY(i * 150)} style="position:absolute;left:{x}px;top:540px;width:552px;height:150px;border-radius:20px;background:{CARD};border:4px solid {c};display:flex;align-items:center;justify-content:center">'
              + p(f"font-family:{MONO};font-size:56px;font-weight:700;color:{INK}", e(v)) + '</div>')
     o.append(lab(x, 710, f'{m("sys.argv" + ix, c, 34)}', INK, 34, order=1, at=DELAY(i * 150)))
     o.append(lab(x, 762, d, SUB, 32, order=1, at=DELAY(i * 150)))
-o.append(lab(L + 1176, 818, "따옴표가 있으니 글자예요", OR, 30, order=2))
+o.append(lab(L + 1176, 818, "따옴표가 있으니 문자열이에요", OR, 30, order=2))
 o.append(underline(2, L + 1176 + 100, L + 1176 + 450, 658, OR))
-o.append(why("코드 안에 있던 값을 명령으로 옮기면, 파일을 고치지 않고 값만 바꿔 실행할 수 있어요."))
-W("argv", o, "sys는 파이썬 프로그램의 실행 환경을 다루는 모듈이에요. 파이썬에 들어 있어서 따로 설치하지 않아요. sys.argv는 명령에 쓴 글이 빈칸으로 나뉘어 들어오는 리스트예요. uv run은 빠지고 파일 이름이 0번이에요. 그래서 우리가 처음 적은 값은 1번이에요. 10000은 숫자처럼 보이지만 따옴표가 붙어 있어요. 명령으로 들어온 값은 언제나 글자라서, 계산하려면 int로 바꿔야 해요. " + RUN)
+o.append(why("바뀌는 값을 명령에 적으면, 코드를 고치지 않고 다른 파일을 읽을 수 있어요."))
+W("argv", o, "sys는 파이썬의 실행 환경을 다루는 모듈이에요. 파이썬에 들어 있어서 따로 설치하지 않아요. sys.argv는 명령에 적은 글을 빈칸에서 나눠 담은 리스트예요. uv run은 빠지고 파일 이름이 0번이라, 우리가 처음 적은 값은 1번이에요. 10000은 숫자처럼 보이지만 따옴표가 붙어 있어요. 명령으로 들어온 값은 언제나 문자열이라서, 계산하려면 int로 바꿔야 해요.")
 
-o = [sec("argvuse")] + head(EB1, "파일 이름을 명령에서 받아요", BL)
+o = [sec("argvuse")] + head(EB1, "파일 이름을 명령에서 받기", BL)
 wa = find("argv", "with open")
 o.append(codebox("report.py", [(1, "import sys"), (None, "..."), (wa, 'with open(sys.argv[1], encoding="utf-8") as f:'), (wa + 1, "    orders = read_orders(f)")], L, 210, 1000, 32, hot={1: (BL, 1), wa: (BL, 1)}))
 o.append(lab(1140, 336, f'<span style="font-family:{MONO};color:{RED};text-decoration:line-through">"mon.txt"</span> 자리에', INK, 34, order=1))
@@ -441,33 +439,33 @@ o.append(term(argt[0:4], L, 550, 848, size=32, tid="t-a1", title="터미널"))
 o.append(term(argt[4:8], 976, 550, 848, size=32, tid="t-a2", title="터미널"))
 o.append(under(2, argt, 0, "mon.txt", L, 550, 32, T_OK))
 o.append(under(2, argt[4:8], 0, "tue.txt", 976, 550, 32, T_OK))
-o.append(lab(L, 860, "명령만 봐도 어느 날 매출인지 알 수 있어요. 코드는 고치지 않았어요.", INK, 38, order=2))
-W("argvuse", o, "따옴표로 적어 둔 mon.txt 자리에 sys.argv[1]을 넣었어요. import sys도 맨 위에 추가해요. 명령 끝의 파일 이름만 바꾸면 다른 날 매출이 나와요. 터미널에 남은 명령만 봐도 어느 날 매출인지 알 수 있어요. 파일이 서른 개여도 코드는 고치지 않아요. " + RUN)
+o.append(lab(L, 860, "코드는 그대로 두고 명령만 바꿨어요. 명령을 보면 어느 날 매출인지 알 수 있어요.", INK, 38, order=2))
+W("argvuse", o, "맨 위에 import sys를 추가하고, 따옴표로 적어 둔 mon.txt 자리에 sys.argv[1]을 넣었어요. 이제 명령 끝의 파일 이름만 바꾸면 다른 날 매출이 나와서, 파일이 서른 개여도 코드는 고치지 않아요. 나중에 터미널 기록을 봐도 어느 날 매출을 계산했는지 알 수 있어요.")
 
 o = [sec("argvmiss")] + head(EB1, "파일 이름을 빠뜨리면 IndexError로 멈춰요", BL)
 o.append(term(ses("argv-miss", err=["IndexError"]), L, 210, 1728, size=38, tid="t-am", title="터미널"))
 o.append(shake(1, "t-am"))
 o.append(under(1, ses("argv-miss"), 5, "IndexError: list index out of range", L, 210, 38, T_ERR))
-o.append(lab(L, 680, "이때 sys.argv", SUB, 32, order=2))
+o.append(lab(L, 680, "이때 sys.argv에 든 값", SUB, 32, order=2))
 o.append(lab(L, 736, "['report.py']", INK, 56, order=2, mono=True))
 o.append(lab(L + 560, 748, "0번뿐이라 1번을 꺼낼 수 없어요.", INK, 38, order=2))
 o.append(lab(L, 860, "처음 쓰는 사람은 이 오류만 보고 무엇을 더 적어야 하는지 알 수 없어요.", INK, 36, order=3))
-W("argvmiss", o, "파일 이름을 적지 않고 실행하면 멈춰요. sys.argv에 report.py 하나만 있는데 1번을 꺼내려 했기 때문이에요. 2강에서 본 IndexError와 같아요. 코드를 만든 사람은 맨 아래 줄을 보고 원인을 짐작할 수 있어요. 이 프로그램을 처음 받은 동료는 파일 이름을 적어야 한다는 것을 알 수 없어요. 다음 파트에서는 무엇이 빠졌는지 알려 주는 argparse를 써요. " + RUN)
+W("argvmiss", o, "파일 이름을 적지 않고 실행하면 멈춰요. sys.argv에 report.py 하나만 있는데 1번을 꺼내려 했기 때문이에요. 2강에서 본 IndexError와 같아요. 코드를 만든 사람은 맨 아래 줄을 보고 원인을 짐작하지만, 이 프로그램을 처음 받은 동료는 파일 이름을 적어야 한다는 것을 알 수 없어요. 그래서 다음 파트에서는 무엇이 빠졌는지 알려 주는 argparse를 써요.")
 
 # ---------- part 2: argparse ----------
 EB2 = "2. 옵션과 도움말 (argparse)"
-o = [sec("apfile")] + head(EB2, "argparse는 빠진 인자를 이름으로 알려 줘요", GR)
+o = [sec("apfile")] + head(EB2, "argparse를 쓰면 빠진 값의 이름이 나와요", GR)
 fa = find("file", "parser = ")
 o.append(codebox("report.py", stage("file", fa, fa + 2) + [(None, "...")] + stage("file", find("file", "with open"), find("file", "with open")), L, 206, 1728, 30, hot={fa + 1: (GR, 1), find("file", "with open"): (GR, 1)}))
 o.append(term(ses("ap-miss", err=["report.py: error"]), L, 556, 1728, size=32, tid="t-ap", title="파일 이름을 빠뜨렸을 때"))
 o.append(under(2, ses("ap-miss"), 2, "required: file", L, 556, 32, T_CMD))
-o.append(lab(L, 812, f'{m("add_argument(" + chr(34) + "file" + chr(34) + ")", GR, 32)}로 이름을 붙이면 {m("args.file", GR, 32)}로 꺼내 써요.', INK, 34, order=1))
+o.append(lab(L, 812, f'{m("add_argument(" + chr(34) + "file" + chr(34) + ")", GR, 32)}로 등록하면 {m("args.file", GR, 32)}로 꺼내 써요.', INK, 34, order=1))
 o.append(lab(L, 868, "맨 위에 import argparse를 추가해요. 파이썬에 들어 있어서 설치하지 않아요.", SUB, 30))
-o.append(why("받을 값을 한 번 적어 두면, 빠졌는지 확인하고 안내하는 일을 argparse가 해요.", GR))
+o.append(why("받을 값을 등록해 두면, 빠졌는지 확인하고 안내하는 코드를 쓰지 않아도 돼요.", GR))
 o.append(progress(2))
-W("apfile", o, "argparse는 명령 뒤에 쓴 값을 나눠서 이름을 붙여 주는 모듈이에요. 파이썬에 들어 있어요. 코드는 세 줄이에요. ArgumentParser로 준비하고, add_argument로 받을 값을 하나 적고, parse_args로 명령에 적힌 값을 읽어요. file이라는 이름으로 적었으니 args.file로 꺼내요. 파일 이름을 적고 실행하면 결과는 전과 같아요. 빠뜨리면 다른 글이 나와요. usage 줄은 사용법이고, 다음 줄은 file이 빠졌다고 알려 줘요. 실제 터미널에서는 파이썬 3.14부터 이 글에 색이 들어가요. " + RUN, ("argparse", "옵션과 도움말"))
+W("apfile", o, "argparse는 명령 뒤에 적은 값을 나눠서 이름을 붙여 주는 모듈이에요. 추가하는 코드는 세 줄이에요. ArgumentParser로 준비하고, add_argument로 받을 값을 등록하고, parse_args로 명령에 적힌 값을 읽어요. file이라는 이름으로 등록했으니 args.file로 꺼내요. 파일 이름을 적고 실행하면 결과는 전과 같아요. 빠뜨리면 IndexError 대신 두 줄이 나와요. usage 줄은 사용법이고, 그다음 줄은 file이 빠졌다고 알려 줘요. 실제 터미널에서는 파이썬 3.14부터 이 글에 색이 들어가요.", ("argparse", "옵션과 도움말"))
 
-o = [sec("aphelp")] + head(EB2, "--help 도움말은 argparse가 만들어 줘요", GR)
+o = [sec("aphelp")] + head(EB2, "설명만 적으면 만들어지는 --help 도움말", GR)
 o.append(codebox("report.py", stage("file", fa, fa + 1), L, 200, 1728, 30))
 o.append(term(ses("ap-help1"), L, 410, 1130, size=28, tid="t-help", title="터미널"))
 hy = lambda i: ty(410, i, 28) + lh(28) // 2
@@ -476,18 +474,18 @@ o.append(lab(1310, 520, "description에 적은 글", GR, 36, order=1))
 o.append(link(2, L + 32 + tw("  file        주문 파일 이름", 28) + 16, hy(6), 1290, 690, BL))
 o.append(lab(1310, 650, "help에 적은 글", BL, 36, order=2))
 o.append(lab(1310, 770, "-h와 --help는<br>argparse가 자동으로 추가해요", SUB, 32, order=2))
-o.append(why("도움말을 따로 쓰면 코드와 달라지기 쉬워요. 코드에 적은 설명이 도움말로 나와요.", GR, top=952))
-W("aphelp", o, "--help를 붙여 실행하면 사용법이 나와요. 이 글을 출력하는 코드는 적지 않았어요. 위 코드의 description과 help에 적은 글이 그대로 나와요. positional arguments는 이름 없이 순서대로 적는 값이고, options는 앞에 줄표를 붙여 적는 값이에요. 다른 사람이 만든 도구를 쓸 때도 --help부터 확인해요. git commit --help, uv run --help도 사용법을 보여 줘요. " + RUN)
+o.append(why("도움말을 다른 파일에 따로 쓰면, 코드만 고치고 도움말은 빠뜨리기 쉬워요.", GR, top=952))
+W("aphelp", o, "--help를 붙여 실행하면 사용법이 나와요. 이 글을 출력하는 코드는 적지 않았는데, 위 코드의 description과 help에 적은 글이 그대로 나와요. positional arguments는 이름 없이 순서대로 적는 값이고, options는 앞에 줄표를 붙여 적는 값이에요. 다른 사람이 만든 도구를 쓸 때도 --help부터 확인해요. git commit --help나 uv run --help를 실행해도 사용법이 나와요.")
 
-o = [sec("apmin")] + head(EB2, "--min으로 출력할 상품을 골라요", GR)
+o = [sec("apmin")] + head(EB2, "출력할 상품을 금액으로 고르는 --min", GR)
 mn = find("min", '"--min"')
 o.append(codebox("report.py", stage("min", find("min", "def at_least"), find("min", "won >= minimum")) + [(None, "...")] + stage("min", mn, mn), L, 200, 1728, 29, hot={mn: (GR, 1)}))
 o.append(term(ses("ap-min"), L, 494, 1000, size=30, tid="t-min", title="터미널"))
-for i, (k, d) in enumerate([("type=int", "받은 글자를 숫자로 바꿔요"), ("default=0", "안 적으면 0이에요"), ("--min", "줄표가 붙으면 빼도 되는 옵션")]):
+for i, (k, d) in enumerate([("type=int", "받은 문자열을 숫자로 바꿔요"), ("default=0", "안 적으면 0이에요"), ("--min", "줄표가 붙은 값은 빼도 돼요")]):
     o.append(lab(1150, 520 + i * 124, k, GR, 38, order=1, mono=True, at=DELAY(i * 150)))
     o.append(lab(1150, 574 + i * 124, d, INK, 32, order=1, at=DELAY(i * 150)))
-o.append(why("옵션을 빼면 결과가 전과 같아요. 기능을 추가해도 쓰던 명령을 바꾸지 않아도 돼요.", GR))
-W("apmin", o, "만 원 이상 팔린 상품만 보고 싶어요. 먼저 at_least 함수를 만들어요. 딕셔너리에서 기준 금액 이상인 것만 남기는 12강의 컴프리헨션이에요. 기준 금액은 --min으로 받아요. 줄표 두 개가 붙은 이름은 옵션이라서 적어도 되고 빼도 돼요. type=int는 들어온 글자를 숫자로 바꾸고, default=0은 적지 않았을 때 쓸 값이에요. 10000을 적으면 스프링노트가 빠지고, 적지 않으면 전처럼 세 줄이 나와요. 마지막 반복문에서는 sales_by_product의 결과를 at_least에 넣어요. " + RUN)
+o.append(why("옵션을 빼면 결과가 전과 같아서, 지금까지 쓰던 명령을 고치지 않아도 돼요.", GR))
+W("apmin", o, "만 원 이상 팔린 상품만 보고 싶어요. 먼저 기준 금액 이상인 상품만 남기는 at_least 함수를 만들어요. 12강에서 배운 딕셔너리 컴프리헨션이에요. 기준 금액은 --min으로 받아요. 줄표 두 개가 붙은 이름은 옵션이라서 적어도 되고 빼도 돼요. type=int는 들어온 문자열을 숫자로 바꾸고, default=0은 옵션을 적지 않았을 때 쓸 값이에요. 10000을 적으면 스프링노트가 빠지고, 적지 않으면 전처럼 세 줄이 나와요. 매출을 출력하는 마지막 반복문에서는 sales_by_product의 결과를 at_least에 넣어요.")
 
 o = [sec("apwrong")] + head(EB2, "잘못 입력하면 계산하기 전에 멈춰요", GR)
 o.append(term(ses("ap-type", err=["report.py: error"]), L, 214, 1728, size=36, tid="t-w1", title="숫자 자리에 글자를 적었을 때"))
@@ -496,7 +494,7 @@ o.append(under(1, ses("ap-type"), 2, "argument --min: invalid int value: '만원
 o.append(under(2, ses("ap-typo"), 2, "unrecognized arguments: --totla", L, 520, 36, T_CMD))
 o.append(lab(L, 830, "error: 뒤에 무엇이 틀렸는지 나와요.", INK, 40))
 o.append(why("type=int가 없으면 '만원'이 비교하는 줄까지 들어가서 TypeError로 멈춰요.", GR))
-W("apwrong", o, "잘못 입력한 명령 두 개예요. 위는 숫자 자리에 만원이라고 적었고, 아래는 --total을 --totla로 잘못 적었어요. --total은 다음 장에서 만들어요. 둘 다 파일을 열기도 전에 멈추고, error 뒤에 무엇이 틀렸는지 알려 줘요. type=int를 빼면 글자가 그대로 at_least까지 들어가서 비교하는 줄에서 TypeError가 나요. 값을 받을 때 검사하면 프로그램을 쓰는 사람이 바로 고칠 수 있어요. " + RUN)
+W("apwrong", o, "명령을 잘못 입력한 예 두 가지예요. 위는 숫자 자리에 만원이라고 적었고, 아래는 --total을 --totla로 잘못 적었어요. --total은 다음 장에서 만들어요. 둘 다 파일을 열기 전에 멈추고, error 뒤에 무엇이 틀렸는지 나와요. type=int를 빼면 문자열이 그대로 at_least까지 들어가서 금액을 비교하는 줄에서 TypeError가 나요. 값을 받을 때 검사하면 프로그램을 쓰는 사람이 잘못 적은 곳을 바로 고칠 수 있어요.")
 
 o = [sec("aptotal")] + head(EB2, "--total은 값을 적지 않는 옵션이에요", GR)
 tt = find("total", '"--total"')
@@ -506,7 +504,7 @@ o.append(lab(1370, 262, "적으면 True<br>안 적으면 False", GR, 38, order=1
 o.append(term(ses("ap-total"), L, 640, 1220, size=32, tid="t-tot", title="터미널"))
 o.append(lab(1370, 720, "합계만 출력해요", INK, 36, order=2))
 o.append(lab(1370, 806, "옵션은 같이 써도 돼요.<br>10000원 이상만 더해요", INK, 36, order=2))
-W("aptotal", o, "합계만 보고 싶을 때 쓰는 옵션이에요. action을 store_true로 적으면 옵션 뒤에 값을 적지 않아요. 명령에 --total이 있으면 args.total이 True, 없으면 False예요. True면 합계만 출력하고, False면 상품별로 출력해요. 화요일 합계는 30500원이고, 만 원 이상인 상품만 더하면 26000원이에요. 옵션 두 개는 어떤 순서로 적어도 결과가 같아요. " + RUN)
+W("aptotal", o, "상품별 매출 대신 합계만 볼 때 쓰는 옵션이에요. action을 store_true로 적으면 옵션 뒤에 값을 적지 않아요. 명령에 --total이 있으면 args.total이 True, 없으면 False예요. True면 합계만 출력하고, False면 상품별로 출력해요. 화요일 합계는 30500원이고, --min 10000을 함께 적으면 만 원 이상 팔린 상품만 더해서 26000원이에요. 옵션 두 개는 어떤 순서로 적어도 결과가 같아요.")
 
 o = [sec("trybad")] + head(EB2, "함수만 불러왔는데 usage가 나오고 멈춰요", GR)
 o.append(codebox("try_min.py", TRY_MIN.rstrip("\n").split("\n"), L, 210, 1100, 34))
@@ -515,7 +513,7 @@ o.append(under(1, ses("try-bad"), 1, "try_min.py", L, 500, 36, T_CMD))
 o.append(lab(1240, 290, "at_least가 5500원을<br>남기는지만 보고 싶어요", INK, 34))
 o.append(lab(L, 800, "import하면 report.py가 위에서부터 모두 실행돼요.", INK, 40, order=2))
 o.append(lab(L, 866, "parse_args()까지 실행됐는데, 명령에 파일 이름이 없어서 멈췄어요.", SUB, 34, order=2))
-W("trybad", o, "at_least가 기준과 똑같은 5500원을 남기는지 따로 확인하고 싶어서 작은 파일을 만들었어요. from report import at_least만 했는데 usage가 나오고 멈춰요. 17강에서 본 것처럼 import하면 그 파일이 위에서부터 모두 실행돼요. parse_args까지 실행됐는데 명령에 파일 이름이 없어서 멈췄어요. 계산하는 함수만 불러오려면 두 부분을 나눠야 해요. " + RUN)
+W("trybad", o, "at_least가 기준과 똑같은 5500원을 남기는지 따로 확인하려고 작은 파일을 만들었어요. from report import at_least만 했는데 usage가 나오고 멈춰요. 17강에서 본 것처럼 import하면 그 파일이 위에서부터 모두 실행돼요. 그래서 parse_args까지 실행됐고, 명령에 파일 이름이 없어서 멈췄어요. 계산하는 함수만 불러오려면 명령줄을 다루는 코드와 나눠야 해요.")
 
 o = [sec("main")] + head(EB2, "계산과 명령줄을 나누면 함수만 불러올 수 있어요", GR)
 o.append(f'<div style="position:absolute;left:{L}px;top:206px;width:820px;height:400px;border-radius:24px;background:{tint(GR, .10)}"></div>')
@@ -531,9 +529,9 @@ for i, t in enumerate(["def main():", "    args = parser.parse_args()", "", 'if 
         o.append(p(f"position:absolute;left:1044px;top:{316 + i * 54}px;font-family:{MONO};font-size:34px;font-weight:700;white-space:pre", pyhtml(t)))
 o.append(term(ses("try-good"), L, 636, 1100, size=32, tid="t-tg", title="터미널", attrs=bi("rise", 1)))
 o.append(lab(1240, 690, "함수만 불러와도<br>usage가 안 나와요", GR, 36, order=1))
-o.append(lab(1240, 810, "명령은 전과 같아요", INK, 34, order=1))
+o.append(lab(1240, 810, "쓰던 명령은 그대로예요", INK, 34, order=1))
 o.append(why("다음 강의에서 왼쪽 함수만 불러와 자동으로 검사해요.", GR))
-W("main", o, "명령줄을 다루는 줄을 모두 main 함수 안에 넣고, 17강에서 배운 if __name__ 줄로 직접 실행할 때만 호출해요. 네 칸 들여 쓰는 것 말고는 바뀐 줄이 없어요. 왼쪽 함수 세 개는 파일을 열지도, 화면에 출력하지도 않아요. 그래서 try_min.py가 함수만 불러올 수 있어요. 기준과 똑같은 5500원이 남는다는 것도 확인했어요. 명령으로 실행한 결과는 전과 같아요. 이 구조는 강의 끝까지 유지해요. " + RUN)
+W("main", o, "명령줄을 다루는 줄을 모두 main 함수 안에 넣고, 17강에서 배운 if __name__ 줄로 직접 실행할 때만 호출해요. main 안으로 옮긴 줄은 네 칸 들여쓰기만 했고 내용은 그대로예요. 왼쪽 함수 세 개는 파일을 열지도, 화면에 출력하지도 않아요. 그래서 try_min.py에서 함수만 불러올 수 있고, 기준과 똑같은 5500원이 남는 것도 확인했어요. 명령으로 실행한 결과는 전과 같아요. 이 구조는 강의 끝까지 유지해요.")
 
 # ---------- part 3: pipes, stdin, stdout, stderr ----------
 EB3 = "3. 파이프와 표준 오류"
@@ -553,9 +551,9 @@ o.append(lab(L, 768, "print와 cat의 출력이 나가는 곳", INK, 30, order=1
 o.append(lab(1000, 716, "표준 입력", OR, 36, order=1))
 o.append(lab(1000, 768, "프로그램이 입력을 받는 곳", INK, 30, order=1))
 o.append(lab(L, 860, "이틀 치를 합친 파일을 새로 만들지 않아도 돼요.", INK, 38))
-o.append(why("파일 합치기는 cat이 해요. report.py에 합치는 기능을 만들지 않아도 돼요.", OR))
+o.append(why("파일은 cat이 합쳐서, report.py에 합치는 코드를 추가하지 않아도 돼요.", OR))
 o.append(progress(3))
-W("pipe", o, "월요일과 화요일 주문을 합쳐서 보고 싶어요. cat에 파일을 여러 개 적으면 차례로 이어서 출력해요. 그 뒤에 세로줄을 두면 cat의 출력이 화면으로 가지 않고 report.py로 들어가요. 이 세로줄을 파이프라고 불러요. 프로그램이 결과를 내보내는 곳이 표준 출력, 입력을 받는 곳이 표준 입력이에요. 지금까지 print로 출력한 글도 표준 출력으로 나갔고, 표준 출력이 화면에 연결돼 있어서 화면에 보였어요. 명령 맨 끝의 줄표 하나는 다음 장에서 만들어요. " + RUN, ("pipes", "파이프와 표준 오류"))
+W("pipe", o, "월요일과 화요일 주문을 합쳐서 보려고 해요. cat에 파일을 여러 개 적으면 차례로 이어서 출력해요. 그 뒤에 세로줄을 적으면 cat의 출력이 화면에 나오지 않고 report.py로 들어가요. 이 세로줄을 파이프라고 불러요. 프로그램이 결과를 내보내는 곳이 표준 출력, 입력을 받는 곳이 표준 입력이에요. 지금까지 print로 출력한 글도 표준 출력으로 나갔고, 표준 출력이 화면에 연결돼 있어서 화면에 보였어요. 명령 맨 끝의 줄표 하나는 표준 입력에서 읽으라는 뜻이고, 다음 장에서 코드를 만들어요.", ("pipes", "파이프와 표준 오류"))
 
 o = [sec("stdin")] + head(EB3, "-를 적으면 파일 대신 표준 입력에서 읽어요", OR)
 sd = find("stdin", 'args.file == "-"')
@@ -563,41 +561,41 @@ o.append(codebox("report.py", stage("stdin", 2, 2) + [(None, "...")] + stage("st
 o.append(lab(1260, 392, f'{m("sys.stdin", OR, 40)}', INK, 36, order=1))
 o.append(lab(1260, 450, "파일처럼 for로 반복하면<br>한 줄씩 나와요", INK, 34, order=1))
 o.append(term(ses("pipe-in"), L, 648, 1728, size=30, tid="t-pi", title="터미널", h=None))
-W("stdin", o, "파일 이름 자리에 줄표 하나를 적으면 표준 입력에서 읽게 만들어요. 줄표를 표준 입력이라는 뜻으로 쓰는 도구가 많아요. sys.stdin을 쓰면 파이프로 들어온 글을 파일처럼 다룰 수 있어요. read_orders는 줄을 하나씩 받기만 하면 되기 때문에 고치지 않았어요. 이틀 합계는 59000원이에요. 파이프 없이 줄표만 적으면 프로그램이 키보드 입력을 기다려요. 멈춘 것처럼 보이면 Ctrl+C로 나와요. " + RUN)
+W("stdin", o, "파일 이름 자리에 줄표 하나를 적으면 표준 입력에서 읽도록 고쳐요. 줄표를 표준 입력이라는 뜻으로 쓰는 도구가 많아요. sys.stdin을 for로 반복하면 파이프로 들어온 글이 파일을 읽을 때처럼 한 줄씩 나와요. read_orders는 줄을 하나씩 받기만 하면 돼서 고치지 않았어요. 이틀 합계는 59000원이에요. 파이프 없이 줄표만 적으면 프로그램이 키보드 입력을 기다려요. 멈춘 것처럼 보이면 Ctrl+C로 나와요.")
 
-o = [sec("bars")] + head(EB3, "report.py의 출력도 다음 프로그램에 넘겨요", OR)
+o = [sec("bars")] + head(EB3, "report.py의 출력을 막대 그리는 프로그램에 넘기기", OR)
 o.append(codebox("bars.py", BARS.rstrip("\n").split("\n"), L, 206, 890, 30))
 o.append(lab(1020, 300, "한 줄을 상품과 금액<br><b>둘로</b> 나눠요", INK, 36))
 o.append(lead(1004, 326, 738, 206 + 76 + 3 * lh(30) + 22, OR))
 o.append(lab(1020, 450, "1000원마다 # 하나", INK, 36))
 o.append(term(ses("pipe-bars"), L, 600, 1728, size=38, tid="t-pb", title="터미널", attrs=bi("rise", 1)))
-W("bars", o, "이번에는 report.py가 앞 명령이에요. bars.py는 표준 입력으로 상품과 금액을 받아서 천 원마다 샵 하나를 출력하는 작은 프로그램이에요. 2강에서 구분선을 만들 때처럼 글자에 수를 곱해서 반복해요. 한 줄에 상품과 금액 두 개만 들어온다고 보고 product, won 두 변수에 나눠 담아요. report.py에는 bars.py에 관한 코드가 없어요. 표준 출력으로 내보내기만 해요. 줄을 둘로 나누는 이 코드가 몇 장 뒤에 오류를 내요. " + RUN)
+W("bars", o, "이번에는 report.py가 앞 명령이에요. bars.py는 표준 입력으로 상품과 금액을 받아서 천 원마다 샵을 하나씩 출력하는 작은 프로그램이에요. 2강에서 구분선을 만들 때처럼 문자열에 수를 곱해서 반복해요. 한 줄에 상품과 금액 두 값만 들어온다고 보고 product, won 두 변수에 나눠 담아요. report.py는 표준 출력으로 내보내기만 하고, bars.py에 맞춘 코드는 없어요. 줄을 둘로 나누는 이 코드가 세 장 뒤에 오류를 내요.")
 
 o = [sec("crash")] + head(EB3, "틀린 줄 하나 때문에 나머지 매출도 못 봐요", OR)
 o.append(term(ses("bad-crash", err=["ValueError"]), L, 206, 1290, size=30, tid="t-cr", title="터미널"))
 o.append(codebox("wed.txt", ORDERS["wed.txt"], 1426, 206, 398, 26, fid="wed", hot={2: RED}))
 o.append(under(1, ses("bad-crash"), 10, "ValueError: invalid literal for int() with base 10: '두개'", L, 206, 30, T_ERR))
-o.append(lab(L, 860, "맞는 두 줄은 계산하고, 틀린 줄은 건너뛰면서 알려 주기로 해요.", INK, 40, order=2))
-W("crash", o, "수요일 파일에는 수량을 두개라고 적은 줄이 있어요. int가 두개를 숫자로 바꾸지 못해서 ValueError로 멈췄어요. 틀린 줄은 하나인데 스프링노트와 볼펜 매출도 못 봐요. 이럴 때 멈출지 건너뛸지는 프로그램마다 달라요. 돈이 나가는 계산이라면 멈추는 쪽이 맞아요. 여기서는 참고용 보고서라서 틀린 줄은 건너뛰고, 어느 줄인지 반드시 알려 주기로 해요. 알리지 않고 건너뛰면 합계가 왜 모자라는지 알 수 없어요. " + RUN)
+o.append(lab(L, 860, "맞는 두 줄은 계산하고, 틀린 줄은 건너뛴 뒤 안내하도록 고쳐요.", INK, 40, order=2))
+W("crash", o, "수요일 파일에는 수량을 두개라고 적은 줄이 있어요. int가 두개를 숫자로 바꾸지 못해서 ValueError로 멈췄어요. 틀린 줄은 하나인데 스프링노트와 볼펜 매출도 나오지 않아요. 틀린 줄이 있을 때 멈출지 건너뛸지는 프로그램마다 달라요. 돈이 나가는 계산이라면 멈춰야 해요. 여기서는 참고용 보고서라서 틀린 줄은 건너뛰고, 어느 줄인지 반드시 알려 주기로 해요. 알리지 않고 건너뛰면 합계가 왜 모자라는지 알 수 없어요.")
 
-o = [sec("read2")] + head(EB3, "틀린 줄은 따로 모아서 함께 반환해요", OR)
+o = [sec("read2")] + head(EB3, "맞는 주문과 틀린 줄을 나눠서 반환하기", OR)
 r2 = find("badout", "def read_orders")
 o.append(codebox("report.py", stage("badout", r2, r2 + 9), L, 206, 1350, 27, hot={r2 + 2: (OR, 1), r2 + 5: (BL, 1), r2 + 8: (OR, 1), r2 + 9: (OR, 1)}))
-o.append(lab(1480, 440, "세 조각이고,<br>가격과 수량이<br>모두 숫자일 때만", BL, 34, order=1))
-o.append(lab(1480, 610, "아니면 bad에", OR, 34, order=1))
+o.append(lab(1480, 440, "값이 세 개이고,<br>가격과 수량이<br>모두 숫자일 때만", BL, 34, order=1))
+o.append(lab(1480, 610, "아니면 bad에 담기", OR, 34, order=1))
 o.append(lab(L, 790, f'{m("isdecimal()", BL, 32)}은 글자가 모두 숫자면 True예요. {m("strip()", OR, 32)}은 줄 끝의 줄바꿈을 없애요.', INK, 34))
-o.append(why("int로 바꾸기 전에 숫자인지 확인하면, 멈추지 않고 틀린 줄만 따로 모을 수 있어요.", OR))
-W("read2", o, "read_orders를 고쳐요. 줄을 나눈 조각이 세 개이고, 가격과 수량이 모두 숫자일 때만 orders에 담아요. 아니면 그 줄을 bad에 담아요. isdecimal은 글자가 모두 숫자면 True를 반환해요. 두개는 False예요. strip은 앞뒤 빈칸과 줄바꿈을 없애서, 나중에 출력할 때 빈 줄이 끼지 않게 해요. 마지막에 orders와 bad를 함께 반환하니까 받는 쪽도 orders, bad 두 변수로 받아요. 이 함수는 화면에 아무것도 출력하지 않아요. 안내는 main에서 해요.")
+o.append(why("int로 바꾸기 전에 숫자인지 확인하면, 틀린 줄이 있어도 멈추지 않아요.", OR))
+W("read2", o, "read_orders를 고쳐요. 한 줄을 나눈 값이 세 개이고 가격과 수량이 모두 숫자일 때만 orders에 담고, 아니면 그 줄을 bad에 담아요. isdecimal은 글자가 모두 숫자면 True를 반환해요. 두개는 False예요. strip은 앞뒤 빈칸과 줄바꿈을 없애서, 나중에 출력할 때 빈 줄이 끼지 않게 해요. 마지막에 orders와 bad를 함께 반환하니까 받는 쪽도 orders, bad 두 변수로 받아요. 이 함수는 화면에 아무것도 출력하지 않고, 안내는 main에서 출력해요.")
 
-o = [sec("badout")] + head(EB3, "안내를 print로 출력했더니 뒤 프로그램이 멈춰요", OR)
+o = [sec("badout")] + head(EB3, "안내를 print로 출력했더니 뒤 프로그램이 멈췄어요", OR)
 bo = find("badout", "for line in bad")
 o.append(codebox("report.py", stage("badout", bo, bo + 1), L, 206, 820, 32, hot={bo + 1: RED}))
-o.append(term(ses("badout"), 984, 206, 840, size=30, tid="t-bo", title="화면으로 보면 괜찮아 보여요"))
+o.append(term(ses("badout"), 984, 206, 840, size=30, tid="t-bo", title="화면에서는 문제가 없어 보여요"))
 o.append(term(ses("badout-pipe", err=["ValueError"]), L, 510, 1728, size=34, tid="t-bp", title="파이프로 연결하면", attrs=bi("rise", 1)))
 o.append(shake(2, "t-bp"))
 o.append(under(2, ses("badout-pipe"), 5, "ValueError: too many values to unpack (expected 2, got 4)", L, 510, 34, T_ERR))
-o.append(lab(L, 930, f'bars.py가 {m("건너뜀: 필통 5500 두개", RED, 32)}을 매출 줄로 받았어요. 둘로 나눠야 하는데 넷이에요.', INK, 34, order=2))
-W("badout", o, "main에서 틀린 줄을 print로 알렸어요. 화면에서 보면 문제가 없어 보여요. 그런데 파이프로 연결하면 bars.py가 멈춰요. print는 표준 출력으로 나가고, 파이프는 표준 출력을 그대로 넘겨요. 그래서 건너뜀 줄도 매출 줄과 함께 들어갔어요. bars.py는 상품과 금액 두 조각을 받아야 하는데 네 조각이 와서 too many values to unpack으로 멈췄어요. 오류가 난 곳은 bars.py인데 고칠 곳은 report.py예요. " + RUN)
+o.append(lab(L, 930, f'bars.py가 {m("건너뜀: 필통 5500 두개", RED, 32)}를 매출로 받았어요. 값이 두 개여야 하는데 네 개예요.', INK, 34, order=2))
+W("badout", o, "main에서 틀린 줄을 print로 안내했어요. 화면에서 보면 문제가 없어 보이는데, 파이프로 연결하면 bars.py가 멈춰요. print로 출력한 글은 모두 표준 출력으로 나가고, 파이프는 표준 출력을 그대로 넘겨요. 그래서 건너뜀 줄도 매출과 함께 bars.py로 들어갔어요. bars.py는 상품과 금액 두 값을 받아야 하는데 네 개가 와서 too many values to unpack으로 멈췄어요. 오류가 난 곳은 bars.py지만 고칠 곳은 안내를 출력한 report.py예요.")
 
 o = [sec("stderr")] + head(EB3, "안내는 표준 오류로 따로 내보내요", OR)
 se = find("stderr", "for line in bad")
@@ -606,16 +604,16 @@ o.append(lab(int(cx(L, '        print("건너뜀:", line, ', 38)), 434, "표준 
 o.append(term(ses("stderr-pipe", err=["건너뜀"]), L, 506, 1728, size=36, tid="t-sp", title="터미널", attrs=bi("rise", 2)))
 o.append(lab(1130, 636, "표준 오류는 파이프로 가지 않고<br>화면에 바로 나와요", T_ERR, 30, order=2, over=True))
 o.append(why("결과와 안내를 나눠 내보내면, 뒤 프로그램은 결과만 받고 안내는 화면에 남아요.", OR))
-W("stderr", o, "print에 file=sys.stderr를 추가하면 글이 표준 오류로 나가요. 표준 오류도 화면에 보이지만, 파이프와 꺾쇠로는 넘어가지 않아요. 그래서 건너뜀 줄은 화면에 바로 나오고, bars.py는 매출 두 줄만 받아 막대를 그렸어요. 고친 코드는 한 줄의 끝부분뿐이에요. 파이썬이 멈출 때 나오는 Traceback과 argparse의 usage도 표준 오류로 나가요. 결과는 표준 출력, 안내와 오류는 표준 오류로 내보내요. " + RUN)
+W("stderr", o, "print에 file=sys.stderr를 추가하면 글이 표준 오류로 나가요. 표준 오류도 화면에 보이지만, 파이프와 꺾쇠로는 넘어가지 않아요. 그래서 건너뜀 줄은 화면에 바로 나오고, bars.py는 매출 두 줄만 받아 막대를 그렸어요. 고친 곳은 print 줄의 끝부분뿐이에요. 파이썬이 멈출 때 나오는 Traceback과, 명령을 잘못 입력했을 때 argparse가 출력하는 usage도 표준 오류로 나가요.")
 
 # the lab: where the notice goes x how the command ends (six real runs)
-o = [sec("paths", "none")] + head(EB3, "눌러 보기: 안내를 보내는 곳과 명령 끝을 바꿔 봐요", OR)
+o = [sec("paths", "none")] + head(EB3, "눌러 보기: 안내를 보내는 곳과 명령 끝 바꾸기", OR)
 SVGB = 'viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;overflow:visible"'
 o.append('<style>.pl button{font-family:' + MONO + ';font-size:28px;font-weight:700;height:64px;padding:0 26px;border-radius:14px;border:2px solid #CFCABF;background:#FFFFFF;color:#4A5262;cursor:pointer}'
          '.pl button.on{background:#B26A00;border-color:#B26A00;color:#FFFFFF}.pl button:focus-visible{outline:4px solid #2459C9;outline-offset:3px}</style>')
-o.append(lab(L, 190, "‘건너뜀’을 보내는 곳", SUB, 28))
+o.append(lab(L, 190, "‘건너뜀’ 안내를 보내는 곳", SUB, 28))
 o.append(f'<div id="pl-way" class="pl" style="position:absolute;left:{L}px;top:234px;display:flex;flex-direction:row;gap:14px"><button data-v="out" class="on">print(...)</button><button data-v="err">print(..., file=sys.stderr)</button></div>')
-o.append(lab(984, 190, "명령 끝에 붙이는 것", SUB, 28))
+o.append(lab(984, 190, "명령 끝에 적는 것", SUB, 28))
 o.append('<div id="pl-end" class="pl" style="position:absolute;left:984px;top:234px;display:flex;flex-direction:row;gap:14px"><button data-v="" >없음</button><button data-v="file">&gt; wed-report.txt</button><button data-v="pipe" class="on">| uv run bars.py</button></div>')
 o.append(p(f"position:absolute;left:{L}px;top:420px;width:320px;height:260px;border-radius:24px;background:{T_BG};display:flex;align-items:center;justify-content:center;font-family:{MONO};font-size:40px;font-weight:700;color:{T_CMD}", "report.py"))
 o.append(lab(440, 396, "표준 출력", OR, 28))
@@ -630,7 +628,7 @@ LAB = {("out", ""): "badout", ("out", "file"): "badout-file", ("out", "pipe"): "
 runs = {f"{a}|{b}": out(n) for (a, b), n in LAB.items()}
 with open(os.path.join(HERE, "lab_paths.js"), encoding="utf-8") as f:
     o.append('<script type="text/slide-js">\nconst RUNS = ' + json.dumps(runs, ensure_ascii=False) + ';\n' + f.read() + '</script>')
-W("paths", o, "앞의 두 장에서 본 것을 직접 바꿔 봐요. 왼쪽 버튼으로 건너뜀 안내를 어디로 보낼지, 오른쪽 버튼으로 명령 끝에 무엇을 붙일지 골라요. 가운데 그림에서 글이 어디로 가는지 보고, 아래 화면에서 실제 결과를 비교해요. print로 보내고 파일로 저장하면 보고서 파일 안에 건너뜀 줄이 들어가요. 화면에는 아무것도 안 나와서 틀린 줄이 있었는지 모르고 지나가요. 표준 오류로 바꾸면 화면에는 안내가, 파일에는 매출만 남아요. 여섯 가지 모두 " + RUN)
+W("paths", o, "앞의 두 장에서 본 것을 직접 바꿔 봐요. 왼쪽 버튼으로 건너뜀 안내를 보낼 곳을, 오른쪽 버튼으로 명령 끝에 적을 것을 골라요. 가운데 그림에서 안내와 매출이 어디로 가는지 보고, 아래 화면에서 실제로 실행한 결과를 비교해요. print로 보내고 파일로 저장하면 보고서 파일 안에 건너뜀 줄이 들어가요. 화면에는 아무것도 나오지 않아서 틀린 줄이 있었는지 모르고 지나가요. 표준 오류로 바꾸면 안내는 화면에 나오고, 파일에는 매출만 남아요.")
 
 # ---------- part 4: exit code ----------
 EB4 = "4. 종료 코드"
@@ -645,9 +643,9 @@ o.append(frame(2, ses("return-and"), 2, "보고서를 보냈어요", L, 610, 32,
 o.append(lab(L, 860, f'{m("&&", PUR, 38)}는 앞 명령이 성공했을 때만 뒤 명령을 실행해요.', INK, 38, order=2))
 o.append(lab(L, 926, "파일이 없다고 안내했는데도 뒤 명령이 실행됐어요.", SUB, 32, order=2))
 o.append(progress(4))
-W("return", o, "sun.txt는 없는 파일이에요. 그냥 열면 Traceback이 길게 나와서, os.path.exists로 파일이 있는지 먼저 확인하고 없으면 안내를 출력한 뒤 return으로 끝냈어요. os.path.exists를 쓰려면 맨 위에 import os도 추가해요. 그런데 뒤에 앰퍼샌드 두 개로 연결한 명령이 그대로 실행됐어요. 앰퍼샌드 두 개는 앞 명령이 성공했을 때만 뒤 명령을 실행하라는 뜻이에요. 매출 보고서가 비어 있는데 보냈다고 나온 거예요. 터미널은 화면에 나온 안내를 읽고 성공과 실패를 가르지 않아요. 무엇으로 판단하는지 다음 장에서 봐요. " + RUN, ("exitcode", "종료 코드"))
+W("return", o, "sun.txt는 없는 파일이에요. 그냥 열면 Traceback이 길게 나와서, os.path.exists로 파일이 있는지 먼저 확인하고 없으면 안내를 출력한 뒤 return으로 끝냈어요. os.path.exists를 쓰려면 맨 위에 import os도 추가해요. 앰퍼샌드 두 개는 앞 명령이 성공했을 때만 뒤 명령을 실행하라는 뜻이에요. 그런데 매출 보고서가 비어 있는데도 뒤 명령이 실행돼서 보냈다고 나왔어요. 터미널은 화면에 나온 안내를 읽고 성공과 실패를 판단하지 않아요. 무엇으로 판단하는지는 다음 장에 나와요.", ("exitcode", "종료 코드"))
 
-o = [sec("exitcode")] + head(EB4, "프로그램은 끝날 때 종료 코드를 남겨요", PUR)
+o = [sec("exitcode")] + head(EB4, "프로그램이 끝날 때 남기는 종료 코드", PUR)
 o.append(term(ses("return", err=["파일이"]), L, 210, 1040, size=38, tid="t-rc", title="터미널"))
 o.append(frame(1, ses("return"), 3, "0", L, 210, 38, T_ERR))
 o.append(lab(1200, 250, "종료 코드", PUR, 44))
@@ -658,7 +656,7 @@ o.append(lab(L + 130, 700, "성공했어요", INK, 44, order=2))
 o.append(lab(L + 800, 656, "1, 2", RED, 120, weight=900, order=2, mono=True))
 o.append(lab(L + 1130, 700, "실패했어요", INK, 44, order=2))
 o.append(lab(L, 868, "return으로 main이 끝나면 0이 남아요. &&는 이 번호로 판단해요.", INK, 38, order=2))
-W("exitcode", o, "모든 프로그램은 끝날 때 종료 코드를 남겨요. 이 번호가 종료 코드예요. 0이면 성공이고 0이 아니면 실패예요. echo $?를 실행하면 바로 앞 명령이 남긴 번호를 볼 수 있어요. 파일이 없다고 안내했지만 return으로 정상 종료했기 때문에 0이 남았어요. 앰퍼샌드 두 개는 이 번호로 판단해서 뒤 명령을 실행했어요. echo도 명령이라서 echo $?를 두 번 실행하면 두 번째는 echo의 번호 0이 나와요. " + RUN)
+W("exitcode", o, "모든 프로그램은 끝날 때 번호를 하나 남기고, 이 번호를 종료 코드라고 불러요. 0이면 성공이고 0이 아니면 실패예요. echo $?를 실행하면 바로 앞 명령이 남긴 번호가 나와요. 파일이 없다고 안내했지만 return으로 정상 종료했기 때문에 0이 남았어요. 앰퍼샌드 두 개는 이 번호로 판단해서 뒤 명령을 실행했어요. echo도 번호를 남기는 명령이라서, echo $?를 두 번 실행하면 두 번째에는 echo가 남긴 0이 나와요.")
 
 o = [sec("exit")] + head(EB4, "실패했으면 sys.exit(1)로 끝내요", PUR)
 ex = find("exit", "sys.exit(1)")
@@ -667,32 +665,32 @@ o.append(lab(1430, 362, f'<span style="font-family:{MONO};color:{RED};text-decor
 o.append(term(ses("exit", err=["파일이"]), L, 462, 860, size=32, tid="t-ex", title="터미널", attrs=bi("rise", 1)))
 o.append(lab(1000, 540, "1이 남아서<br>뒤 명령이 실행되지 않아요.", INK, 38, order=1))
 o.append(term(ses("exit-and", err=["파일이"]), L, 770, 1728, size=28, tid="t-ea", attrs=bi("rise", 2)))
-W("exit", o, "return 대신 sys.exit(1)을 써요. 프로그램을 그 자리에서 끝내고 종료 코드 1을 남겨요. 같은 명령을 다시 실행하면, 없는 파일일 때는 안내만 나오고 뒤 명령이 실행되지 않아요. 월요일 파일로 실행하면 정상으로 끝나서 보냈다고 나와요. 배포 서버나 자동 검사도 이 번호로 멈출지 계속할지 정해요. 안내만 고치고 종료 코드를 고치지 않으면 자동으로 실행되는 작업은 실패한 뒤에도 다음 단계로 넘어가요. " + RUN)
+W("exit", o, "return 대신 sys.exit(1)을 써요. 프로그램을 그 자리에서 끝내고 종료 코드 1을 남겨요. 같은 명령을 다시 실행하면, 없는 파일일 때는 안내만 나오고 뒤 명령이 실행되지 않아요. 월요일 파일로 실행하면 정상으로 끝나서 보냈다고 나와요. 배포 서버나 자동 검사도 이 번호를 보고 멈출지 계속할지 정해요. 그래서 안내만 출력하고 종료 코드를 0으로 두면, 자동으로 실행되는 작업은 실패한 뒤에도 다음 단계로 넘어가요.")
 
-o = [sec("three")] + head(EB4, "종료 코드로 실패한 이유를 구분해요", PUR)
+o = [sec("three")] + head(EB4, "report.py가 남기는 종료 코드 0, 1, 2", PUR)
 data = [[f'<span style="font-family:{MONO};color:{GR}">0</span>', m("uv run report.py mon.txt --total", INK, 32), m("28500", INK, 32), "성공했어요"],
         [f'<span style="font-family:{MONO};color:{RED}">1</span>', m("uv run report.py sun.txt --total", INK, 32), m("파일이 없어요: sun.txt", RED, 30), "우리가 sys.exit(1)로 정했어요"],
         [f'<span style="font-family:{MONO};color:{OR}">2</span>', m("uv run report.py --total", INK, 32), m("... arguments are required: file", RED, 26), "argparse가 정한 번호예요"]]
 cols = [(0, 110, "font-size:96px;font-weight:900"), (120, 660, ""), (800, 540, ""), (1350, 378, f"font-size:30px;font-weight:700;color:{SUB}")]
-o += [lab(L, 210, "번호", GRAY, 26), lab(L + 120, 210, "실행한 명령", GRAY, 26), lab(L + 800, 210, "화면", GRAY, 26), lab(L + 1350, 210, "정한 곳", GRAY, 26)]
+o += [lab(L, 210, "번호", GRAY, 26), lab(L + 120, 210, "실행한 명령", GRAY, 26), lab(L + 800, 210, "화면", GRAY, 26), lab(L + 1350, 210, "설명", GRAY, 26)]
 o += rows(L, 256, 1728, data, cols, 180, order_of=lambda i: i + 1, kind="wipe")
 o.append(lab(L, 838, "파이썬이 오류로 멈출 때(Traceback)도 1이 남아요.", INK, 34, order=3))
-o.append(why("번호가 다르면, 명령을 고쳐야 하는지 파일을 찾아야 하는지 구분할 수 있어요.", PUR))
-W("three", o, "report.py가 남기는 번호는 세 가지예요. 0은 성공했을 때, 1은 파일이 없을 때 우리가 정해서 남긴 번호, 2는 명령을 잘못 입력했을 때 argparse가 남기는 번호예요. 유닉스 도구들은 명령을 잘못 쓴 경우에 2, 그 밖의 실패에 1을 쓰는 관례가 있고 파이썬 문서에도 그렇게 적혀 있어요. 틀린 줄을 건너뛴 경우는 매출을 출력했으니 0으로 뒀어요. 파이프로 연결하면 echo $?는 맨 뒤 프로그램의 번호를 보여 줘요. 앞 프로그램이 실패해도 0이 나올 수 있어요. " + RUN)
+o.append(why("번호가 다르면, 명령을 고쳐야 하는지 파일을 찾아야 하는지 번호만 보고 알아요.", PUR))
+W("three", o, "report.py가 남기는 번호는 세 가지예요. 0은 성공했을 때, 1은 파일이 없을 때 우리가 정해서 남긴 번호, 2는 명령을 잘못 입력했을 때 argparse가 남기는 번호예요. 유닉스 도구는 대체로 명령을 잘못 썼을 때 2, 그 밖의 실패에 1을 쓰고, 파이썬 문서에도 그렇게 적혀 있어요. 틀린 줄을 건너뛴 경우는 매출을 출력했으니 0으로 뒀어요. 파이프로 연결하면 echo $?는 맨 뒤 프로그램의 번호를 보여 줘요. 그래서 앞 프로그램이 실패해도 0이 나올 수 있어요.")
 
 # ---------- part 5: environment variables ----------
 EB5 = "5. 환경 변수와 비밀 값"
-o = [sec("envone")] + head(EB5, "매번 적던 --min을 환경 변수로 받아요", TEAL)
+o = [sec("envone")] + head(EB5, "매번 적던 --min 값을 환경 변수에서 받기", TEAL)
 en = find("env", "REPORT_MIN")
 o.append(codebox("report.py", stage("env", en, en + 1), L, 206, 1728, 31, hot={en: (TEAL, 1)}))
 o.append(term(ses("env-one"), L, 420, 1130, size=30, tid="t-e1", title="터미널"))
 o.append(under(2, ses("env-one"), 0, "REPORT_MIN=10000", L, 420, 30, T_OK))
 o.append(lab(1280, 470, "이름=값을 앞에 붙이면<br>그 명령에만 적용돼요", TEAL, 36, order=2))
 o.append(lab(1280, 620, "다음 명령에는<br>남아 있지 않아요", INK, 34, order=2))
-o.append(lab(L, 840, f'{m("os.environ", TEAL, 34)}에는 환경 변수가 딕셔너리처럼 들어 있어요. 4강의 {m("get(이름, 없을 때 값)", TEAL, 34)}을 그대로 써요.', INK, 34))
-o.append(why("환경 변수는 언제나 글자예요. argparse가 기본값 글자도 type=int로 바꿔 줘요.", TEAL))
+o.append(lab(L, 840, f'{m("os.environ", TEAL, 34)}에는 환경 변수가 딕셔너리처럼 들어 있어서, 4강의 {m("get(이름, 없을 때 값)", TEAL, 34)}을 그대로 써요.', INK, 34))
+o.append(why("환경 변수는 문자열이지만, argparse가 기본값도 type=int로 바꿔 줘요.", TEAL))
 o.append(progress(5))
-W("envone", o, "우리 문구는 늘 만 원 이상 팔린 상품만 봐요. 매번 --min 10000을 적는 대신 환경 변수로 정해 둘 수 있어요. 환경 변수는 터미널이 프로그램에 함께 넘겨주는 이름과 값이에요. default 자리에 os.environ.get을 넣었어요. REPORT_MIN이 있으면 그 값, 없으면 글자 0이에요. 명령 앞에 이름=값을 붙이면 그 명령 하나에만 적용돼요. 등호 양쪽에 빈칸을 두면 안 돼요. 환경 변수로 들어온 값은 글자인데, argparse는 기본값이 글자면 type으로 바꿔 줘요. 그래서 비교할 때는 숫자예요. " + RUN, ("env", "환경 변수와 비밀 값"))
+W("envone", o, "우리 문구는 늘 만 원 이상 팔린 상품만 봐요. 매번 --min 10000을 적는 대신 환경 변수로 정해 둘 수 있어요. 환경 변수는 터미널이 프로그램을 실행할 때 함께 넘겨주는 이름과 값이에요. default 자리에 os.environ.get을 넣어서, REPORT_MIN이 있으면 그 값을, 없으면 문자열 0을 쓰게 했어요. 명령 앞에 이름=값을 붙이면 그 명령 하나에만 적용돼요. 등호 양쪽에 빈칸을 두면 안 돼요. 환경 변수로 들어온 값은 문자열이지만, argparse는 기본값이 문자열이면 type으로 바꿔 줘요. 그래서 금액을 비교할 때는 숫자예요.", ("env", "환경 변수와 비밀 값"))
 
 o = [sec("export")] + head(EB5, "옵션, 환경 변수, 기본값 순서로 값을 정해요", TEAL)
 ee = ses("env-export")
@@ -704,19 +702,19 @@ for i, (t, v, c, d) in enumerate([("옵션", "--min 5500", GR, "이번 한 번�
     o.append(lab(1310, y + 60, e(v), INK, 32, order=i + 1, mono=True))
     o.append(lab(1310, y + 108, d, SUB, 30, order=i + 1))
 o.append(lab(1230, 868, "위에 있는 값을<br>먼저 써요", INK, 34, order=3))
-W("export", o, "export를 앞에 붙이면 그 터미널에서 뒤에 실행하는 모든 명령에 적용돼요. 월요일도 화요일도 만 원 이상만 나왔어요. 이번만 5500원 이상을 보고 싶으면 옵션을 적어요. 옵션이 있으면 환경 변수를 쓰지 않아요. unset으로 지우면 기본값 0으로 돌아와 세 줄이 모두 나와요. 명령에 직접 적은 값, 터미널에 저장한 값, 코드에 적은 값 순서예요. 다른 도구들도 거의 이 순서를 따라요. export한 값은 터미널을 닫으면 사라지고, 다른 터미널 창에는 없어요. " + RUN)
+W("export", o, "앞에 export를 붙이면 그 터미널에서 뒤에 실행하는 모든 명령에 적용돼요. 그래서 월요일도 화요일도 만 원 이상 팔린 상품만 나왔어요. 이번만 5500원 이상을 보고 싶으면 옵션을 적어요. 옵션이 있으면 환경 변수를 쓰지 않아요. unset으로 지우면 기본값 0으로 돌아가서 세 줄이 모두 나와요. 명령에 직접 적은 값, 터미널에 저장한 값, 코드에 적은 값 순서로 찾아서 먼저 있는 값을 써요. 다른 도구들도 거의 이 순서를 따라요. export한 값은 터미널을 닫으면 사라지고, 다른 터미널 창에는 적용되지 않아요.")
 
 o = [sec("secret")] + head(EB5, "비밀 값은 코드와 명령에 적지 마세요", TEAL)
-data = [["코드에 적으면", "커밋할 때 Git에 같이 올라가요"], ["옵션으로 넘기면", "터미널 기록에 남아 위 화살표로 다시 보여요"], [f'<span style="color:{TEAL}">환경 변수로 받으면</span>', "코드와 명령에는 이름만 있어요"]]
+data = [["코드에 적으면", "커밋할 때 함께 들어가요"], ["옵션으로 넘기면", "터미널 기록에 남아 위 화살표로 다시 보여요"], [f'<span style="color:{TEAL}">환경 변수로 받으면</span>', "코드에는 이름만 있어요"]]
 cols = [(0, 420, f"font-size:36px;font-weight:700;color:{INK}"), (440, 700, f"font-size:32px;color:{SUB}")]
 o += rows(L, 206, 1060, data, cols, 92)
 o.append(codebox("key_check.py", KEY_CHECK.rstrip("\n").split("\n"), L, 520, 1060, 30, hot={4: (TEAL, 1), 8: (TEAL, 2)}, h=cheight(8, 30)))
 o.append(term(ses("key-miss", err=["SHOP_API"]), 1186, 206, 638, size=27, tid="t-km", title="터미널"))
 o.append(lab(1200, 700, "없으면 바로 멈추고<br>1을 남겨요", INK, 34, order=1))
 o.append(lab(1200, 830, "값은 출력하지 않고<br>있는지만 알려요", TEAL, 36, order=2))
-W("secret", o, "비밀번호나 API 키 같은 비밀 값은 어디에 둘지 정해야 해요. 코드에 적으면 커밋할 때 같이 올라가요. 옵션으로 넘기면 입력한 명령이 터미널 기록에 남아서, 위 화살표를 누르면 키가 그대로 다시 나와요. 환경 변수로 받으면 코드에는 이름만 있어요. key_check.py는 키가 있는지 확인하는 작은 프로그램이에요. 없으면 표준 오류로 알리고 1로 끝나요. 키가 있을 때도 값은 출력하지 않아요. 화면을 녹화하거나 로그를 남기면 출력한 값이 함께 남기 때문이에요. " + RUN)
+W("secret", o, "비밀번호나 API 키 같은 비밀 값을 어디에 둘지 정해요. 코드에 적으면 커밋할 때 같이 올라가요. 옵션으로 넘기면 입력한 명령이 터미널 기록에 남아서, 위 화살표를 누르면 키가 그대로 다시 나와요. 환경 변수로 받으면 코드에는 이름만 있어요. key_check.py는 키가 있는지 확인하는 작은 프로그램이에요. 키가 없으면 표준 오류로 알리고 종료 코드 1로 끝나요. 키가 있을 때도 값은 출력하지 않아요. 화면을 녹화하거나 로그를 남기면 출력한 값이 함께 남기 때문이에요.")
 
-o = [sec("dotenv")] + head(EB5, ".env에 적어 두고 실행할 때 읽게 해요", TEAL)
+o = [sec("dotenv")] + head(EB5, ".env에 적어 두고 실행할 때 읽기", TEAL)
 for i, (t, c) in enumerate([("Git에서 .env를 제외해요", TEAL), (".env에 값을 적고 저장해요", TEAL), ("실행할 때 --env-file로 알려 줘요", TEAL)]):
     y = [200, 478, 706][i]
     o.append(num(i + 1, L, y, c, order=i or None))
@@ -725,24 +723,24 @@ o.append(term(ses("key-ignore", 0, 2), L + 80, 272, 1000, size=30, tid="t-gi"))
 o.append(codebox(".env", ["SHOP_API_KEY=demo-secret-123"], L + 80, 548, 700, 28, fid="envf", attrs=bi("rise", 1), h=cheight(1, 28)))
 o.append(lab(920, 640, "연습용으로 지어낸 값이에요", SUB, 30, order=1))
 o.append(term(ses("key-env", err=["SHOP_API_KEY가 없"])[0:2] + ses("key-env", 4, 6, err=["SHOP_API_KEY가 없"]), L + 80, 776, 1000, size=27, tid="t-ke", attrs=bi("rise", 2)))
-o.append(lab(1240, 290, f"{m('.env*', TEAL, 32)} .env로 시작하는 파일을<br>모두 빼요", INK, 30))
+o.append(lab(1240, 290, f"{m('.env*', TEAL, 32)} .env로 시작하는 파일을<br>모두 제외해요", INK, 30))
 o.append(lab(1240, 384, f"{m('!.env.example', TEAL, 32)} 예시 파일은<br>다시 포함해요", INK, 30))
 o.append(lab(1240, 800, "이 옵션이 없으면 못 읽어요", INK, 36, order=2))
 o.append(lab(1240, 862, "파이썬은 .env를<br>자동으로 읽지 않아요", SUB, 30, order=2))
-W("dotenv", o, "자주 쓰는 값은 .env라는 텍스트 파일에 이름=값으로 적어 둬요. 파일을 만들기 전에 .gitignore부터 적어서 Git에서 제외해요. uv init이 만든 .gitignore에는 .env가 없어요. 느낌표가 붙은 줄은 이름만 적은 예시 파일은 올리겠다는 뜻이에요. .env는 VS Code로 만들어요. echo로 만들면 값이 터미널 기록에 남아요. 실행할 때 --env-file .env를 붙이면 uv가 파일을 읽어 환경 변수로 넣어 줘요. 붙이지 않으면 키가 없다고 나와요. 화면의 값은 지어낸 연습용이에요. 비밀 값이 커밋에 들어갔을 때 할 일은 터미널과 Git 17강에 있어요. " + RUN)
+W("dotenv", o, "키처럼 계속 쓰는 값은 .env라는 텍스트 파일에 이름=값으로 적어 둬요. 파일을 만들기 전에 .gitignore부터 고쳐서 Git에서 제외해요. uv init이 만든 .gitignore에는 .env가 없어요. 느낌표가 붙은 줄은 이름만 적은 예시 파일은 올리겠다는 뜻이에요. .env는 VS Code로 만들어요. echo로 만들면 값이 터미널 기록에 남아요. 실행할 때 --env-file .env를 붙이면 uv가 파일을 읽어 환경 변수로 넣어 주고, 붙이지 않으면 키가 없다고 나와요. 화면의 값은 연습용으로 지어낸 거예요. 비밀 값이 커밋에 들어갔을 때 할 일은 터미널과 Git 17강에 있어요.")
 
-o = [sec("final")] + head(EB5, "여섯 가지를 모두 쓴 명령이에요", TEAL)
+o = [sec("final")] + head(EB5, "입력과 출력 여섯 가지를 모두 쓴 명령", TEAL)
 o += doors(206, 170, step=False, tags=False, ins=FINAL_IN, outs=FINAL_OUT)
 fl = ses("final", err=["건너뜀"])
 o.append(term(fl, L, 746, 1728, size=28, tid="t-fi", title="터미널", attrs=bi("rise", 1)))
-W("final", o, "처음에는 코드를 고쳐야 다른 날 매출을 볼 수 있었어요. 지금은 명령 한 줄로 사흘 치를 합치고, 이만 원 이상인 상품만 골라 막대로 그려요. 틀린 줄은 화면에 안내되고 막대에는 섞이지 않아요. 스프링노트는 36000원이라 샵이 서른여섯 개예요. 이만 원 기준은 이 명령에만 적용한 환경 변수로 넘겼어요. report.py는 주문을 끝까지 읽었으니 종료 코드 0을 남겨요. 이 명령을 실행하려고 코드를 고치지는 않았어요. 다음 강의에서는 이 report.py의 계산 함수를 불러와 자동으로 검사해요. " + RUN)
+W("final", o, "처음에는 코드를 고쳐야 다른 날 매출을 볼 수 있었어요. 지금은 명령 한 줄로 사흘 치를 합치고, 2만 원 이상 팔린 상품만 골라 막대로 그려요. 2만 원이라는 기준은 이 명령에만 적용한 환경 변수로 넘겼어요. 틀린 줄은 화면에 안내되고 막대에는 섞이지 않아요. 스프링노트는 36000원이라 샵이 서른여섯 개예요. report.py는 주문을 끝까지 읽었으니 종료 코드 0을 남겨요. 다음 강의에서는 이 report.py의 계산 함수를 불러와 자동으로 검사해요.")
 
 # ---------- summary ----------
 EB6 = "정리"
 o = [sec("trouble")] + head(EB6, "막히면 화면에 나온 글을 왼쪽에서 찾아요", RED)
 tr = [("the following arguments are required: file", "파일 이름을 안 적었어요", "이름이나 -를 적어요"),
       ("unrecognized arguments: --totla", "옵션 이름이 틀렸어요", "--help로 이름을 봐요"),
-      ("아무 일도 없이 멈춰 있어요", "-만 적고 파이프가 없어요", "Ctrl+C로 나와요"),
+      ("아무것도 안 나오고 멈춰 있어요", "-만 적고 파이프가 없어요", "Ctrl+C로 나와요"),
       ("too many values to unpack", "안내가 결과에 섞였어요", "file=sys.stderr를 추가해요"),
       ("한글이 깨져 나와요", "Windows의 파이썬 3.14 이하예요", "export PYTHONUTF8=1"),
       ("SHOP_API_KEY가 없어요", ".env를 안 읽었어요", "--env-file .env를 붙여요")]
@@ -750,12 +748,12 @@ o += [lab(L, 212, "보이는 것", GRAY, 26), lab(L + 800, 212, "원인", GRAY, 
 cols = [(0, 790, ""), (800, 480, f"font-size:30px;color:{SUB}"), (1290, 438, f"font-size:30px;font-weight:700;color:{INK}")]
 data = [[(m(q, RED, 28) if q.isascii() or "KEY" in q else f'<span style="font-size:32px;font-weight:700;color:{INK}">{e(q)}</span>'), e(a_), e(c_)] for q, a_, c_ in tr]
 o += rows(L, 260, 1728, data, cols, 112, order_of=lambda i: 1, at_of=lambda i: DELAY(i * 100), kind="rise")
-W("trouble", o, "막혔을 때 화면에 나온 글을 왼쪽 열에서 찾아요. 셋째 줄은 오류가 난 것이 아니에요. 프로그램이 키보드 입력을 기다리고 있으니 Ctrl과 C를 같이 눌러 나와요. 다섯째 줄은 Windows에서 파이썬 3.14 이하를 쓸 때 볼 수 있어요. 파이프로 들어온 한글을 다른 방식으로 읽어서 상품 이름이 엉뚱한 글자로 나와요. export PYTHONUTF8=1을 한 번 실행하고 다시 해요. 3.15부터는 UTF-8이 기본이에요.", ("trouble", "정리"))
+W("trouble", o, "막혔을 때 화면에 나온 글을 왼쪽 열에서 찾아요. 셋째 줄은 오류가 아니라 프로그램이 키보드 입력을 기다리는 상태예요. Ctrl과 C를 같이 눌러 나와요. 다섯째 줄은 Windows에서 파이썬 3.14 이하를 쓸 때 볼 수 있어요. 파이프로 들어온 한글을 UTF-8이 아닌 방식으로 읽어서 상품 이름이 엉뚱한 글자로 나와요. export PYTHONUTF8=1을 한 번 실행하고 같은 명령을 다시 실행해요. 3.15부터는 UTF-8이 기본이에요.", ("trouble", "정리"))
 
 o = [f'<section id="cheatsheet" data-transition="fade" style="background:{BG};color:{INK};font-family:{SANS};font-variant-ligatures:none;word-break:keep-all;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:{L}px;top:72px;font-size:60px;font-weight:700;line-height:1.15;color:{INK}">한 장 요약</h2>']
 groups = [("받기", GR, [('add_argument("file")', "꼭 적는 값"), ('add_argument("--min", type=int)', "빼도 되는 옵션"), ("for line in sys.stdin:", "파이프로 들어온 줄"), ('os.environ.get("이름", "0")', "환경 변수")]),
-          ("내보내기", OR, [("print(결과)", "표준 출력: 파이프와 >로 이어져요"), ("print(안내, file=sys.stderr)", "표준 오류: 화면에 바로 나와요"), ("sys.exit(1)", "실패. 정상으로 끝나면 0"), ("if not key:", "비밀 값은 있는지만 봐요")]),
+          ("내보내기", OR, [("print(결과)", "표준 출력: 파이프와 >로 이어져요"), ("print(안내, file=sys.stderr)", "표준 오류: 화면에 바로 나와요"), ("sys.exit(1)", "실패로 끝내요. 정상이면 0"), ("if not key:", "비밀 값은 있는지만 확인해요")]),
           ("터미널", PUR, [("앞 | 뒤", "앞의 출력을 뒤에 넘겨요"), ("앞 && 뒤", "앞이 0으로 끝나면 뒤를 실행해요"), ("echo $?", "바로 앞 명령의 종료 코드"), ("uv run --env-file .env ...", ".env를 읽고 실행해요")])]
 for i, (t, c, rr) in enumerate(groups):
     x = L + i * 600
@@ -766,9 +764,9 @@ for i, (t, c, rr) in enumerate(groups):
         o.append(lab(x, 268 + j * 130, e(k), INK, 28, mono=True))
         o.append(lab(x, 312 + j * 130, e(d), SUB, 28))
 o.append(hair(L, 816, 1728))
-o.append(lab(L, 846, "순서는 옵션, 환경 변수, 기본값이에요.", INK, 38))
+o.append(lab(L, 846, "값은 옵션, 환경 변수, 기본값 순서로 찾아요.", INK, 38))
 o.append(lab(L, 912, "계산하는 함수는 값을 반환하고, 출력은 main()에서 해요.", INK, 38))
-W("cheatsheet", o, "왼쪽은 값을 받는 네 가지 방법, 가운데는 내보내는 방법, 오른쪽은 터미널에서 쓰는 명령이에요. 다음 강의에서 이 report.py를 이어 쓰니 shop-report 폴더를 지우지 마세요. 계산하는 함수가 값을 반환하기 때문에, 화면을 눈으로 확인하지 않고도 결과가 맞는지 검사할 수 있어요.")
+W("cheatsheet", o, "왼쪽은 값을 받는 네 가지 방법, 가운데는 내보내는 방법, 오른쪽은 터미널에서 쓰는 명령이에요. 계산하는 함수가 값을 반환하기 때문에, 화면을 눈으로 확인하지 않고도 결과가 맞는지 코드로 검사할 수 있어요. 다음 강의에서 이 함수들을 검사하니 shop-report 폴더를 지우지 마세요.")
 
 # ---------- toc (page numbers from ORDER) ----------
 page = {sid: i + 1 for i, sid in enumerate(ORDER)}
@@ -789,7 +787,7 @@ for i, (c, h_, s_, a, b) in enumerate(parts, 1):
 t.append(hair(L, 206 + 5 * 140, 1728))
 t.append(lab(L, 926, f"{page['prep']}쪽에서 폴더와 주문 파일부터 만들어요. {page['trouble']}쪽은 막힐 때 보는 표, {page['cheatsheet']}쪽은 한 장 요약이에요.", INK, 32))
 with open(os.path.join(OUT, "toc.html"), "w") as f:
-    f.write("\n".join(t) + f"\n<aside>{e('report.py 하나에 다섯 파트에 걸쳐 기능을 추가해요. 파트마다 불편한 점을 먼저 확인하고, 코드 한두 줄을 추가한 뒤, 같은 명령을 다시 실행해 달라진 결과를 봐요. 1파트와 2파트를 가장 많이 써요. 시간이 모자라면 거기서 쉬었다가 3파트부터 이어 가요.')}</aside>\n</section>\n")
+    f.write("\n".join(t) + f"\n<aside>{e('report.py 하나에 다섯 파트에 걸쳐 기능을 추가해요. 파트마다 불편한 점을 먼저 확인하고, 코드를 조금 고친 뒤 같은 명령을 다시 실행해 달라진 결과를 봐요. 평소에는 1파트와 2파트의 내용을 가장 많이 써요. 시간이 모자라면 2파트까지 하고 쉬었다가 3파트부터 이어 가요.')}</aside>\n</section>\n")
 
 deck = {"v": 4, "createdOnFiles": {"v": 1, "at": "2026-12-23T09:00:00Z"}, "lists": "css", "title": "파이썬 명령줄 도구", "order": ORDER,
         "sections": SECTIONS,

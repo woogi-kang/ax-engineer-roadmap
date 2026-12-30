@@ -2,10 +2,10 @@
 // gen.py puts VALS, WANT and GOT above this file. GOT comes from running the three functions, so nothing is computed here.
 const $ = id => sec.querySelector('#' + id);
 const SAY = {
-  miss: ['버그가 있는데 모두 통과해요', '이 버그 때문에 결과가 달라지는 값이 아직 없어요.', '#A33131'],
+  miss: ['버그가 있는데 모두 통과해요', '결과가 달라지는 값을 아직 고르지 않았어요.', '#A33131'],
   hit: ['버그를 찾았어요', '실패한 줄의 실제 값과 기대한 값을 비교해요.', '#1F8A4C'],
   ok: ['고른 값은 모두 맞아요', '고르지 않은 값은 확인하지 않았어요.', '#1D2330'],
-  none: ['고른 값이 없어요', '값이 없으면 확인한 것도 없어요.', '#6A7180']
+  none: ['고른 값이 없어요', '테스트에 넣을 값을 하나 이상 골라요.', '#6A7180']
 };
 let bug = 'gt', on = new Set([0, 4]);
 function draw() {

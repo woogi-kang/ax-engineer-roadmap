@@ -5,21 +5,21 @@
       "questions": [
         {
           "id": "hard-coded",
-          "q": "`report.py` 안에 `with open(\"tue.txt\", encoding=\"utf-8\") as f:`가 적혀 있어요. 아직 `sys.argv`를 쓰지 않아요. `uv run report.py mon.txt`를 실행하면 어떤 매출이 나오나요?",
-          "choices": ["월요일 매출", "화요일 매출", "`IndexError`로 멈춰서 아무 매출도 안 나와요"],
+          "q": "`report.py` 안에 `with open(\"tue.txt\", encoding=\"utf-8\") as f:`가 적혀 있고, `sys.argv`는 쓰지 않아요. `uv run report.py mon.txt`를 실행하면 어떻게 되나요?",
+          "choices": ["월요일 매출이 나와요", "화요일 매출이 나와요", "`IndexError`로 멈춰요"],
           "answer": 1,
           "notes": ["`mon.txt`가 `sys.argv`에 들어오지만, 이 코드는 그 값을 쓰지 않아요.", "", "`IndexError`는 리스트에 없는 번호를 꺼낼 때 나요. 이 코드는 `sys.argv`에서 아무것도 꺼내지 않아요."],
-          "explain": "코드에서 `sys.argv`를 쓰지 않으면 명령에 적은 이름은 무시돼요. 여는 파일은 코드에 적힌 `tue.txt`예요.",
+          "explain": "코드에서 `sys.argv`를 쓰지 않으면 명령에 어떤 이름을 적어도 코드에 적힌 `tue.txt`를 열어요.",
           "page": 5
         },
         {
           "id": "argv-text",
-          "q": "`uv run report.py tue.txt 3`을 실행했을 때처럼 `sys.argv`를 채웠어요. 무엇이 출력되나요?",
+          "q": "`uv run report.py tue.txt 3`을 실행했을 때 들어오는 값을 `sys.argv`에 넣었어요. 무엇이 출력되나요?",
           "code": "import sys\n\nsys.argv = [\"report.py\", \"tue.txt\", \"3\"]\nprint(sys.argv[2] * 2)",
           "choices": ["`6`", "`33`", "`tue.txttue.txt`"],
           "answer": 1,
-          "notes": ["숫자 3이었다면 6이에요. 명령으로 들어온 값에는 따옴표가 붙어 있어요.", "", "`tue.txt`는 1번이에요. 0번이 파일 이름 `report.py`라서 하나씩 밀려요."],
-          "explain": "`sys.argv`에 담긴 값은 모두 글자예요. 글자에 2를 곱하면 두 번 이어져요. 계산하려면 `int(sys.argv[2])`로 바꿔요.",
+          "notes": ["숫자 3에 2를 곱했을 때의 값이에요. `sys.argv[2]`는 따옴표가 붙은 `\"3\"`이에요.", "", "`tue.txt`는 1번이에요. 0번이 파일 이름 `report.py`라서 하나씩 밀려요."],
+          "explain": "`sys.argv`에 담긴 값은 모두 문자열이에요. 문자열에 2를 곱하면 같은 글자가 두 번 이어져요. 숫자로 계산하려면 `int(sys.argv[2])`로 바꿔요.",
           "page": 7,
           "verify": "py"
         },
@@ -28,8 +28,8 @@
           "q": "`sys.argv[1]`을 쓰는 `report.py`가 `IndexError: list index out of range`로 멈췄어요. 실행한 명령은 `uv run report.py`예요. 어디를 고치나요?",
           "choices": ["명령 끝에 `mon.txt`를 적어요", "코드의 `sys.argv[1]`을 `sys.argv[0]`으로 바꿔요", "코드에서 `import sys`를 지워요"],
           "answer": 0,
-          "notes": ["", "0번은 `report.py`예요. `IndexError`는 사라지지만 코드를 주문 파일로 읽으려다 다시 멈춰요.", "`sys`를 안 불러오면 `sys.argv`라는 이름부터 못 찾아서 `NameError`가 나요."],
-          "explain": "리스트에 `report.py` 하나만 있어서 1번이 없었어요. 코드는 맞고, 명령에 적을 값이 빠졌어요.",
+          "notes": ["", "0번은 `report.py`예요. `IndexError`는 사라지지만 `report.py`를 주문 파일로 읽다가 다시 멈춰요.", "`sys`를 불러오지 않으면 `sys`라는 이름을 못 찾아서 `NameError`가 나요."],
+          "explain": "`sys.argv`에 `report.py` 하나만 있어서 1번이 없었어요. 코드가 아니라 명령에서 파일 이름이 빠졌어요.",
           "page": 9
         }
       ]
@@ -42,8 +42,8 @@
           "q": "`--min`에 `type=int`가 있어요. `uv run report.py tue.txt --min 5,500`을 실행하면 어떻게 되나요?",
           "choices": ["5500원 이상 팔린 상품이 나와요", "`--min`을 안 적은 것처럼 모든 상품이 나와요", "`invalid int value`로 멈춰요"],
           "answer": 2,
-          "notes": ["사람은 5500으로 읽지만 `int(\"5,500\")`은 쉼표 때문에 실패해요.", "잘못된 값이 오면 기본값으로 바꾸지 않고 멈춰요. 기본값은 옵션을 아예 안 적었을 때만 써요.", ""],
-          "explain": "`argparse`는 받은 글자를 `int`로 바꿔 보고, 안 되면 어느 옵션의 어떤 값이 틀렸는지 알리고 종료 코드 2로 끝내요.",
+          "notes": ["`int(\"5,500\")`은 쉼표 때문에 숫자로 바꾸지 못해요. 쉼표를 빼고 `5500`이라고 적어야 해요.", "잘못된 값이 오면 기본값으로 바꾸지 않고 멈춰요. 기본값은 옵션을 아예 안 적었을 때만 써요.", ""],
+          "explain": "`argparse`는 받은 문자열을 `int`로 바꿔 보고, 바꾸지 못하면 어느 옵션의 어떤 값이 틀렸는지 출력한 뒤 종료 코드 2로 끝나요.",
           "page": 13
         },
         {
@@ -57,10 +57,10 @@
         },
         {
           "id": "split-main",
-          "q": "다른 파일에서 `from report import at_least`만 했는데 `usage`를 출력하고 멈춰요. `report.py`를 어떻게 고치나요?",
+          "q": "다른 파일에서 `from report import at_least`만 했는데 `usage`가 나오고 멈춰요. `report.py`를 어떻게 고치나요?",
           "choices": ["`at_least`를 파일 맨 위, `import` 문 바로 아래로 옮겨요", "명령줄 부분을 `main()`에 넣고 직접 실행할 때만 호출해요", "`add_argument(\"file\")` 줄을 지워요"],
           "answer": 1,
-          "notes": ["함수의 위치를 바꿔도 import하면 파일 전체가 실행돼요. `parse_args()`까지 가서 똑같이 멈춰요.", "", "`usage`는 사라지지만 파일 이름을 받을 수 없어서 `report.py`를 못 쓰게 돼요."],
+          "notes": ["함수의 위치를 바꿔도 import하면 파일 전체가 실행돼요. `parse_args()`까지 실행돼서 똑같이 멈춰요.", "", "`usage`는 사라지지만 파일 이름을 받을 수 없어서 `report.py`를 못 쓰게 돼요."],
           "explain": "`import`는 파일을 위에서부터 실행해요. `if __name__ == \"__main__\":` 아래에서만 `main()`을 호출하면, import할 때는 함수만 만들어지고 끝나요.",
           "page": 16
         }
@@ -72,19 +72,19 @@
         {
           "id": "stderr-file",
           "q": "안내를 `file=sys.stderr`로 보내도록 고쳤어요. `wed.txt`에는 틀린 줄이 하나 있어요. `uv run report.py wed.txt > out.txt`를 실행하면 화면과 파일에 무엇이 남나요?",
-          "choices": ["화면에는 아무것도 없고, 파일에 안내와 매출이 있어요", "화면에 안내와 매출이 모두 나오고, 파일은 비어 있어요", "화면에는 안내가 나오고, 파일에는 매출이 있어요"],
+          "choices": ["화면에는 아무것도 안 나오고, 파일에는 안내와 매출이 있어요", "화면에 안내와 매출이 모두 나오고, 파일은 비어 있어요", "화면에는 안내가 나오고, 파일에는 매출이 있어요"],
           "answer": 2,
-          "notes": ["`print`에 `file=sys.stderr`를 안 적었을 때의 모습이에요.", "`>`를 적으면 표준 출력은 화면 대신 파일로 가요. 매출은 표준 출력이라 파일에 있어요.", ""],
-          "explain": "`>`는 표준 출력만 파일로 보내요. 표준 오류로 보낸 안내는 화면에 그대로 나와서, 틀린 줄이 있었다는 것을 바로 알 수 있어요.",
+          "notes": ["`print`에 `file=sys.stderr`를 적지 않았을 때의 결과예요.", "매출은 표준 출력으로 나가서, `>`를 적으면 화면 대신 파일에 저장돼요.", ""],
+          "explain": "`>`는 표준 출력만 파일로 보내요. 표준 오류로 보낸 안내는 화면에 그대로 나와서, 보고서를 열지 않아도 틀린 줄이 있었다는 것을 알 수 있어요.",
           "page": 24
         },
         {
           "id": "where-to-fix",
-          "q": "`uv run report.py wed.txt | uv run bars.py`가 `too many values to unpack`으로 멈췄고, 오류는 `bars.py` 4번 줄을 가리켜요. 다음에 또 틀린 줄이 와도 괜찮게 하려면 어디를 고치나요?",
+          "q": "`uv run report.py wed.txt | uv run bars.py`가 `too many values to unpack`으로 멈췄고, 오류는 `bars.py`의 `product, won = line.split()` 줄을 가리켜요. 다른 파일에 틀린 줄이 있어도 멈추지 않게 하려면 어디를 고치나요?",
           "choices": ["`report.py`에서 안내를 출력하는 `print`", "`bars.py`에서 줄을 나누는 `split()`", "`wed.txt`에서 `두개`라고 적은 줄"],
           "answer": 0,
-          "notes": ["", "`bars.py`는 상품과 금액만 받기로 정한 대로 동작했어요. 섞여 들어온 안내를 여기서 거르면 `report.py`를 쓰는 프로그램마다 거르는 줄을 넣어야 해요.", "오늘은 넘어가지만 다음 파일에 틀린 줄이 있으면 또 멈춰요."],
-          "explain": "안내가 표준 출력에 섞여 나간 것이 원인이에요. `report.py`의 `print`에 `file=sys.stderr`를 추가하면 뒤 프로그램은 매출만 받아요. 오류가 난 파일과 고칠 파일이 다를 수 있어요.",
+          "notes": ["", "`bars.py`는 상품과 금액만 받기로 정한 대로 동작했어요. 섞여 들어온 안내를 여기서 거르면 `report.py`를 쓰는 프로그램마다 거르는 줄을 넣어야 해요.", "이번에는 멈추지 않지만, 다른 파일에 틀린 줄이 있으면 또 멈춰요."],
+          "explain": "안내가 표준 출력에 섞여 나간 것이 원인이에요. `report.py`의 `print`에 `file=sys.stderr`를 추가하면 뒤 프로그램은 매출만 받아요.",
           "page": 22
         },
         {
@@ -103,10 +103,10 @@
       "questions": [
         {
           "id": "return-one",
-          "q": "파일이 없을 때 안내를 출력하고 `main()`에서 `return 1`을 했어요. 맨 아래에서는 `main()`만 호출해요. `uv run report.py sun.txt && echo \"완료\"`를 실행하면 `완료`가 나오나요?",
+          "q": "파일이 없을 때 안내를 출력하고 `main()`을 `return 1`로 끝냈어요. 맨 아래에서는 `main()`만 호출해요. `uv run report.py sun.txt && echo \"완료\"`를 실행하면 `완료`가 나오나요?",
           "choices": ["나와요. 종료 코드는 0이에요", "안 나와요. 종료 코드가 1이에요", "안 나와요. 안내가 먼저 나왔기 때문이에요"],
           "answer": 0,
-          "notes": ["", "`return 1`은 함수가 반환한 값이에요. 이 값을 받아 쓰는 코드가 없으면 사라지고, 종료 코드는 0이 돼요.", "`&&`는 화면에 나온 글과 상관없이 종료 코드로 판단해요."],
+          "notes": ["", "`return 1`은 함수가 반환한 값이에요. 이 값을 받아 쓰는 코드가 없어서 종료 코드는 0이에요.", "`&&`는 화면에 나온 글과 상관없이 종료 코드로 판단해요."],
           "explain": "`return`은 함수를 끝내고, `sys.exit(1)`은 프로그램을 끝내면서 번호를 남겨요. 실패를 알리려면 `sys.exit(1)`을 써요.",
           "page": 27
         },
@@ -115,8 +115,8 @@
           "q": "완성한 `report.py`로 `uv run report.py wed.txt && echo \"완료\"`를 실행했어요. `건너뜀` 안내가 표준 오류로 한 줄 나왔어요. `완료`는 나오나요?",
           "choices": ["안 나와요. 표준 오류로 글이 나가면 실패예요", "나와요. 끝까지 가서 0이 남았어요", "안 나와요. 틀린 줄이 있으면 1이 남아요"],
           "answer": 1,
-          "notes": ["표준 오류는 글을 내보내는 곳이고, 성공과 실패는 종료 코드로 정해요. 둘은 따로 정해져요.", "", "우리 코드는 틀린 줄을 건너뛰고 매출을 출력해요. `sys.exit(1)`은 파일이 없을 때만 실행돼요."],
-          "explain": "표준 오류에 글을 보냈다고 번호가 바뀌지는 않아요. 틀린 줄이 있을 때 멈추게 하고 싶다면 그 부분에 `sys.exit(1)`을 직접 적어야 해요.",
+          "notes": ["표준 오류는 글을 내보내는 곳일 뿐이고, 성공과 실패는 종료 코드로 정해요.", "", "우리 코드는 틀린 줄을 건너뛰고 매출을 출력해요. `sys.exit(1)`은 파일이 없을 때만 실행돼요."],
+          "explain": "표준 오류로 글을 내보내도 종료 코드는 바뀌지 않아요. 틀린 줄이 있을 때 실패로 끝내고 싶다면 그 부분에 `sys.exit(1)`을 직접 적어야 해요.",
           "page": 28
         },
         {
@@ -125,7 +125,7 @@
           "choices": ["`0`", "`1`", "`2`"],
           "answer": 2,
           "notes": ["파일 이름이 빠져서 합계를 출력하지 못했어요. 0은 성공했을 때예요.", "1은 파일이 없을 때 우리가 정한 번호예요. 여기서는 파일을 찾기도 전에 멈췄어요.", ""],
-          "explain": "꼭 적어야 할 `file`이 빠졌어요. 이렇게 명령을 잘못 입력했을 때는 `argparse`가 `usage`를 출력하고 2를 남겨요.",
+          "explain": "꼭 적어야 할 `file`이 빠졌어요. 명령을 잘못 입력하면 `argparse`가 `usage`를 출력하고 종료 코드 2를 남겨요.",
           "page": 28
         }
       ]
@@ -138,8 +138,8 @@
           "q": "`export REPORT_MIN=10000`을 실행한 터미널이에요. `mon.txt`의 매출은 스프링노트 18000, 볼펜 5000, 필통 5500이에요. `uv run report.py mon.txt --min 5500`을 실행하면 무엇이 나오나요?",
           "choices": ["스프링노트만", "스프링노트와 필통", "세 상품 모두"],
           "answer": 1,
-          "notes": ["환경 변수 10000을 썼을 때의 결과예요. 옵션을 적으면 환경 변수는 쓰지 않아요.", "", "볼펜은 5000원이라 기준 5500보다 적어요."],
-          "explain": "환경 변수는 기본값 자리에 있어서 옵션을 안 적었을 때만 쓰여요. 명령에 적은 5500이 기준이 되고, 필통은 기준과 똑같은 5500원이라 남아요.",
+          "notes": ["환경 변수 10000을 썼을 때의 결과예요. 옵션을 적으면 환경 변수는 쓰지 않아요.", "", "볼펜은 5000원이라 기준인 5500원보다 적어요."],
+          "explain": "환경 변수는 `default`에 넣은 값이라 옵션을 적지 않았을 때만 써요. 그래서 명령에 적은 5500이 기준이 되고, 필통은 기준과 똑같은 5500원이라 남아요.",
           "page": 30
         },
         {
@@ -148,17 +148,17 @@
           "code": "import argparse\nimport os\n\nos.environ[\"REPORT_MIN\"] = \"10000\"\nparser = argparse.ArgumentParser()\nparser.add_argument(\"--min\", type=int, default=os.environ.get(\"REPORT_MIN\", \"0\"))\nprint(parser.parse_args([]).min + 1)",
           "choices": ["`10001`", "`100001`", "`1`"],
           "answer": 0,
-          "notes": ["", "글자 10000 뒤에 1을 이어 붙인 값이에요. 글자에 숫자를 더하면 이어지지 않고 `TypeError`가 나요.", "`REPORT_MIN`이 없어서 기본값 0을 썼을 때의 결과예요. 위에서 값을 넣어 두었어요."],
-          "explain": "환경 변수의 값은 글자지만, `argparse`는 기본값이 글자면 `type=int`로 바꿔 줘요. 그래서 숫자 10000에 1을 더해요.",
+          "notes": ["", "문자열 `\"10000\"` 뒤에 1을 이어 붙인 모양이에요. 문자열에 숫자를 더하면 이어지지 않고 `TypeError`가 나요.", "`REPORT_MIN`이 없어서 기본값 0을 썼을 때의 결과예요. 위에서 값을 넣어 두었어요."],
+          "explain": "환경 변수의 값은 문자열이지만, `argparse`는 기본값이 문자열이면 `type=int`로 바꿔 줘요. 그래서 숫자 10000에 1을 더해요.",
           "page": 29,
           "verify": "py"
         },
         {
           "id": "env-file",
-          "q": "`.env`에 `SHOP_API_KEY=...`를 적고 저장했어요. `uv run key_check.py`를 실행하니 `SHOP_API_KEY가 없어요`라고 나와요. 어디를 고치나요?",
+          "q": "`.env`에 `SHOP_API_KEY=...`를 적고 저장했는데, `uv run key_check.py`를 실행하면 `SHOP_API_KEY가 없어요`가 나와요. 어디를 고치나요?",
           "choices": ["`key_check.py`에 키를 직접 적어요", "명령에 `--env-file .env`를 넣어요", "`.gitignore`에서 `.env*` 줄을 지워요"],
           "answer": 1,
-          "notes": ["확인은 통과하지만 키가 코드에 남아서 커밋할 때 같이 올라가요.", "", "`.gitignore`는 Git에서 제외할 파일을 정해요. 지우면 키가 든 파일이 Git에 올라갈 수 있어요."],
+          "notes": ["오류는 사라지지만 키가 코드에 남아서 커밋할 때 함께 들어가요.", "", "`.gitignore`는 Git에서 제외할 파일을 정해요. 지우면 키가 든 파일이 Git에 올라갈 수 있어요."],
           "explain": "파이썬은 `.env`를 자동으로 읽지 않아요. `uv run --env-file .env key_check.py`로 실행하면 `uv`가 읽어서 환경 변수로 넣어 줘요.",
           "page": 32
         }

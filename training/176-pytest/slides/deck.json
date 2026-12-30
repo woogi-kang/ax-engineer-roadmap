@@ -47,7 +47,7 @@
       "start": "cover"
     },
     "first": {
-      "description": "눈 대신 테스트로",
+      "description": "첫 테스트 작성하기",
       "start": "look"
     },
     "failread": {
@@ -55,15 +55,15 @@
       "start": "fail"
     },
     "params": {
-      "description": "값만 바꿔 여러 번",
+      "description": "여러 값으로 실행하기",
       "start": "newrule"
     },
     "raises": {
-      "description": "오류가 나야 맞을 때",
+      "description": "오류가 나는지 확인하기",
       "start": "minus"
     },
     "find": {
-      "description": "고장 난 코드 찾기",
+      "description": "잘못 고친 코드 찾기",
       "start": "three"
     },
     "trouble": {

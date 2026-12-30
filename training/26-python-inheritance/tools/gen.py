@@ -46,7 +46,6 @@ BR, BRBG = "#9A5B13", "#FBF0E0"      # an object
 MD, MDBG = "#5B4636", "#EFE8DF"      # a class
 CR, CRBG = "#2F7D6B", "#E3F2EE"      # child class (Dog)
 W_ = "#E6E9EF"
-REAL = " 출력은 실제로 실행한 결과예요."
 
 
 def e(s):
@@ -394,7 +393,7 @@ def mini(left, top, name, order_new=None):
 # ---------- cover ----------
 cover([("class Product:", "#C7B8F2"), ('    shop = "우리 문구 1호점"', "#F2C48D"), ("", W_), ("class Dog(Animal):", "#8FD8DE"), ("    def __init__(self, name, breed):", W_), ("        super().__init__(name)", "#B8E8BE"), ("        self.breed = breed", W_)],
       "상속과<br>클래스 변수", "객체가 함께 쓰는 값과<br>물려받는 클래스",
-      "클래스 세 번째 강의예요. 13강에서 상품(Product) 클래스를 만들고, 14강에서 print했을 때 읽기 좋은 글자가 나오게 바꿨어요. 이번에는 두 가지를 배워요. 클래스 변수는 객체마다 따로 저장하지 않고 클래스에 하나만 두어서 모든 객체가 함께 쓰는 값이에요. 상속은 이미 있는 클래스를 물려받아 새 클래스를 만드는 문법이에요. 동물(Animal) 클래스를 물려받아 개(Dog)와 고양이(Cat) 클래스를 만들면서, 같은 코드를 복사하지 않고 다른 점만 적는 방법을 익혀요.", h1size=76)
+      "클래스 세 번째 강의예요. 13강에서 상품(Product) 클래스를 만들고, 14강에서 print했을 때 읽기 좋은 글자가 나오게 바꿨어요. 이번에는 클래스 변수와 상속을 배워요. 클래스 변수는 클래스에 하나만 두고 모든 객체가 함께 쓰는 값이고, 상속은 이미 있는 클래스를 물려받아 새 클래스를 만드는 문법이에요. 동물(Animal) 클래스를 물려받는 개(Dog)와 고양이(Cat) 클래스를 만들면서, 같은 코드를 복사하지 않고 다른 점만 적는 방법을 익혀요.", h1size=76)
 
 # ---------- ready ----------
 o = [sec("ready")] + head("들어가기", "14강에서 이어서 해요", JP)
@@ -415,7 +414,7 @@ for i, inner in enumerate(steps_):
     o.append(f'<div style="position:absolute;left:1000px;top:{352 + i * 120}px;width:824px;height:104px;display:flex;flex-direction:row;align-items:center;gap:18px">' + num(i + 1, JP, 40) + inner + '</div>')
 o.append('</div>')
 o.append(caption("기억이 안 나면 왼쪽에 적힌 강의를 먼저 다시 봐요.", 900, 3))
-W("ready", o, "터미널과 Git 10강에서 만든 hello-uv 폴더를 VS Code로 열고, basics.ipynb를 다시 열어요. 13강의 Product 클래스에서 이어서 해요. self와 __init__이 헷갈리면 13강의 3파트를, __str__이 헷갈리면 14강을 먼저 봐요. 5파트에서 9강의 전역 변수와 비교하는 장면이 한 번 나와요. 슬라이드의 출력은 tools/demo.sh가 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요.")
+W("ready", o, "터미널과 Git 10강에서 만든 hello-uv 폴더를 VS Code로 열고, basics.ipynb를 다시 열어요. 13강의 Product 클래스에서 이어지는 내용이라, self와 __init__이 헷갈리면 13강의 3파트를, __str__이 헷갈리면 14강을 먼저 봐요. 9강의 전역 변수는 5파트에서 클래스 변수와 비교할 때 한 번 나와요. 슬라이드에 나오는 출력은 모두 hello-uv 커널에서 같은 셀을 실제로 실행한 결과예요.")
 
 # ---------- part 1 ----------
 o = [sec("w-why")] + head(EB1, "개와 고양이 클래스를 따로 만들면 같은 코드를 두 번 적어요", K1)
@@ -428,18 +427,18 @@ for k, (left, L_, out_) in enumerate([(96, WD, "초코가 멍멍 짖어요"), (9
     o.append(hl(left, T, FW, 1, 5, "skip", 1))
     o.append(tag(tx(left, [L_[2]], 30), ly(T, 3), "두 클래스가 똑같아요", GRAY, 1, size=26, ex=DELAY(150 * k)))
     o.append(hl(left, T, FW, 7, 2, "mark", 2))
-    o.append(tag(tx(left, ["    def speak(self):"], 30), ly(T, 7), "다른 건 여기뿐", BL, 2, size=26, ex=DELAY(150 * k)))
+    o.append(tag(tx(left, ["    def speak(self):"], 30), ly(T, 7), "여기만 달라요", BL, 2, size=26, ex=DELAY(150 * k)))
 CFS[0] = 30
 RY = 760
-o.append(p(f"position:absolute;left:96px;top:{RY}px;font-size:30px;font-weight:700;color:{RED}", "동물이 늘수록 같은 코드도 늘어나요", at(3, "fade")))
+o.append(p(f"position:absolute;left:96px;top:{RY}px;font-size:30px;font-weight:700;color:{RED}", "동물을 추가할 때마다 같은 코드를 또 적어요", at(3, "fade")))
 o.append(f'<div{STAGGER(3, 110)} style="position:absolute;left:0;top:0;width:1920px;height:1080px">')
 for i, nm in enumerate(["class Dog", "class Cat", "class Rabbit", "class Duck", "class Cow"]):
     o.append(f'<div style="position:absolute;left:{96 + i * 352}px;top:{RY + 60}px;width:320px;height:92px;border:3px dashed {GRAY};border-radius:18px;background:{CARD};display:flex;flex-direction:column;justify-content:center;padding:0 22px">'
              + p(f"font-family:{MONO};font-size:26px;font-weight:700;color:{INK}", e(nm)) + p(f"font-size:22px;color:{RED}", "__init__, eat 다시 적기") + '</div>')
 o.append('</div>')
-W("w-why", o, "지금까지 배운 방법만으로 개와 고양이 클래스를 만들면 같은 코드를 두 번 적게 돼요. 이름을 저장하는 __init__과 밥 먹는 eat는 두 클래스가 한 글자도 다르지 않아요. 다른 건 우는 소리를 내는 speak뿐이에요. 밥 먹는 문구를 고치려면 두 클래스를 다 고쳐야 하고, 하나를 빠뜨리면 서로 달라져요. 토끼, 오리, 소를 추가하면 같은 코드를 그만큼 또 복사해요. 3파트에서 상속으로 이 문제를 고쳐요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p1", "왜 필요한가"))
+W("w-why", o, "지금까지 배운 방법만으로 개와 고양이 클래스를 만들면 같은 코드를 두 번 적게 돼요. 이름을 저장하는 __init__과 밥 먹는 문구를 출력하는 eat는 두 클래스에서 한 글자도 다르지 않고, 우는 소리를 출력하는 speak만 달라요. 밥 먹는 문구를 고치려면 두 클래스를 모두 고쳐야 하고, 하나를 빠뜨리면 개와 고양이의 문구가 달라져요. 토끼, 오리, 소를 추가할 때도 같은 코드를 세 번 더 복사해야 해요. 이 문제는 3파트에서 상속으로 고쳐요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요.", ("p1", "왜 필요한가"))
 
-o = [sec("w-big")] + head(EB1, "함께 쓰는 값, 그리고 물려받는 클래스", K1)
+o = [sec("w-big")] + head(EB1, "그림으로 보는 클래스 변수와 상속", K1)
 M1 = class_h(3)
 o.append(class_box(96, T, 760, "class Product", ['shop = "우리 문구 1호점"', "__init__(name, price)", "intro()"], at(1)))
 o.append(tag(96 + 40 + int(tw('shop = "우리 문구 1호점"')) + 30, T + 6 + 24 + 48 + 10 + 22, "클래스 변수", K2, 3))
@@ -455,8 +454,8 @@ for k, (x_, nm, ln, col, bg) in enumerate([(96, "class Dog(Animal)", "speak()  �
     o.append(class_box(x_, YK, 440, nm, [ln], at(5), color=col, bg=bg, fs=26, tfs=26, chip_txt="클래스"))
     o.append(harrow(x_ + 220 - 35, int(YA + MA + 45) - 15, 70, col, WIPE(5), rot=-90))
 o.append(p(f"position:absolute;left:1100px;top:{YA + 40}px;font-size:34px;font-weight:700;color:{CR}", "물려받기 = 상속", at(5, "fade") + DELAY(250)))
-o.append(tag(1100, YK + 40, "Dog와 Cat에는 speak만 적어요.\n__init__과 eat는 Animal에게서\n물려받아요.", INK, 6, lead=False, w=724, size=30))
-W("w-big", o, "코드를 적기 전에 그림으로 먼저 봐요. 위는 2파트의 클래스 변수예요. Product 클래스에 가게 이름을 적어 두면, 객체 a와 b가 따로 저장하지 않아도 둘 다 클래스에 있는 값을 읽어요. 아래는 3파트의 상속이에요. Animal 클래스에 모든 동물이 함께 쓰는 __init__과 eat를 한 번만 적어요. Dog와 Cat은 Animal을 물려받아서 다른 점인 speak만 적어요. 이렇게 클래스를 물려받는 것을 상속이라고 해요. 화살표는 자식에서 부모 쪽을 가리켜요.")
+o.append(tag(1100, YK + 40, "Dog와 Cat에는 speak만 적어요.\n__init__과 eat는 Animal에서\n물려받아요.", INK, 6, lead=False, w=724, size=30))
+W("w-big", o, "코드를 적기 전에 그림으로 먼저 봐요. 위는 2파트의 클래스 변수예요. Product 클래스에 가게 이름을 적어 두면, 객체 a와 b에 따로 저장하지 않아도 a.shop과 b.shop으로 클래스에 있는 값을 읽어요. 아래는 3파트의 상속이에요. 모든 동물에게 필요한 __init__과 eat는 Animal 클래스에 한 번만 적고, Dog와 Cat에는 울음소리가 다른 speak만 적어요. 나머지는 Animal에서 물려받는데, 이 문법을 상속이라고 해요. 화살표는 자식에서 부모 쪽을 가리켜요.")
 
 # ---------- part 2 ----------
 o = [sec("cv-basic")] + head(EB2, "클래스에 바로 적은 값은 모든 객체가 함께 써요", K2)
@@ -483,9 +482,9 @@ for i, (n_, t_, r_, ok) in enumerate([("①", "a 안에서 shop 찾기", "없어
     o.append(f'<div{at(5 + i)}{DIM("look")} style="position:absolute;left:{RX}px;top:{SY + i * 80}px;width:{RW}px;height:80px;display:flex;flex-direction:row;align-items:center;gap:16px;border-bottom:2px solid {LINE}">'
              + p(f"width:40px;flex:none;font-size:30px;font-weight:900;color:{K2}", n_) + p(f"flex:1;font-size:28px;font-weight:700;color:{INK}", e(t_))
              + p(f"font-size:28px;font-weight:700;color:{GR if ok else RED};white-space:nowrap", ("✓ " if ok else "✕ ") + e(r_)) + '</div>')
-W("cv-basic", o, "class 바로 아래, def 밖에 shop을 적었어요. 앞에 self.이 없어요. 이렇게 클래스에 바로 적은 값을 클래스 변수라고 해요. 객체 a와 b에는 shop 속성이 없지만 a.shop을 조회하면 우리 문구 1호점이 나와요. 파이썬은 객체에서 먼저 찾고, 없으면 그 객체를 만든 클래스에서 찾아요. 클래스 이름으로 Product.shop이라고 적어도 같은 값이에요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p2", "클래스 변수"))
+W("cv-basic", o, "class 바로 아래, def 밖에 self. 없이 shop을 적었어요. 이 자리에 적은 값을 클래스 변수라고 해요. 객체 a와 b에는 shop 속성이 없지만 a.shop을 조회하면 우리 문구 1호점이 나와요. 파이썬은 객체에서 먼저 찾고, 없으면 그 객체를 만든 클래스에서 찾기 때문이에요. 클래스 이름으로 Product.shop이라고 적어도 같은 값이 나와요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요.", ("p2", "클래스 변수"))
 
-o = [sec("cv-change")] + head(EB2, "클래스의 값을 바꾸면 모든 객체에 반영돼요", K2)
+o = [sec("cv-change")] + head(EB2, "가게 이름을 클래스에서 한 번에 바꾸기", K2)
 CC = ['Product.shop = "우리 문구 2호점"', "print(a.shop)", "print(b.shop)"]
 o += cell({"id": "c-cv2", "lines": CC, "n": 2, "out": ["우리 문구 2호점", "우리 문구 2호점"]}, 96, T, 880)
 o.append(hl(96, T, 880, 0, 1, "mark", 1))
@@ -503,9 +502,9 @@ o.append(f'<svg style="position:absolute;left:0;top:0;width:1920px;height:1080px
 for i, x in enumerate(xs):
     o.append(mini(x, 690, "abcdefgh"[i], 3))
 o.append(caption("객체가 100개여도 Product.shop 한 줄만 바꾸면 돼요.", 900, 4))
-W("cv-change", o, "가게 이름을 2호점으로 바꿔요. Product.shop 한 줄만 바꿨는데 a와 b 모두 2호점이 나와요. 객체마다 가게 이름을 저장한 게 아니라 클래스에 있는 값 하나를 함께 읽기 때문이에요. 상품마다 self.shop으로 따로 저장했다면 객체 수만큼 바꿔야 했어요. 클래스 변수를 바꿀 때는 꼭 클래스 이름으로 적어요. 객체 이름으로 바꾸면 어떻게 되는지는 5파트에서 봐요." + REAL)
+W("cv-change", o, "가게 이름을 2호점으로 바꿔요. Product.shop 한 줄만 바꿨는데 a와 b 모두 2호점이 나와요. 두 객체가 클래스에 있는 값 하나를 함께 읽기 때문이에요. 상품마다 self.shop으로 따로 저장했다면 객체 수만큼 바꿔야 했을 거예요. 클래스 변수를 바꿀 때는 꼭 클래스 이름으로 적으세요. 객체 이름으로 바꾼 결과는 5파트에서 봐요.")
 
-o = [sec("cv-count")] + head(EB2, "객체를 만들 때마다 개수를 세어요", K2)
+o = [sec("cv-count")] + head(EB2, "지금까지 만든 객체의 개수 세기", K2)
 CV3 = ["class Product:", "    count = 0", "", "    def __init__(self, name, price):", "        self.name = name", "        self.price = price", "        Product.count = Product.count + 1", "", 'a = Product("연필", 1000)', 'b = Product("지우개", 1200)', 'c = Product("자", 1500)', "print(Product.count)"]
 CW = 960
 o += cell({"id": "c-cv3", "lines": CV3, "n": 3, "out": ["3"]}, 96, T, CW)
@@ -523,14 +522,14 @@ for k, ln in enumerate([8, 9, 10]):
              + p(f"flex:1;font-family:{MONO};font-size:28px;font-weight:700;color:{INK};white-space:pre", e(CV3[ln]))
              + p(f"font-size:28px;font-weight:700;color:{K2};white-space:nowrap", f"+1 → {k + 1}") + '</div>')
 o.append(run_off(5))
-o.append(caption("가게 이름, 전체 개수처럼 클래스에 하나만 있으면 되는 값에 써요.", 900, 5))
-W("cv-count", o, "클래스 변수로 지금까지 만든 상품 객체가 몇 개인지 세어요. count는 0으로 시작하고, __init__ 안에서 Product.count에 1을 더해요. 13강에서 본 것처럼 __init__은 객체를 만들 때마다 실행되니까, 세 개를 만들면 3이 돼요. 전체 개수는 상품 하나하나가 아니라 클래스에 하나만 있으면 되는 값이에요. 더할 때도 self.count가 아니라 Product.count로 적은 걸 보세요. 이유는 5파트에서 봐요." + REAL)
+o.append(caption("가게 이름이나 전체 개수처럼 하나만 있으면 되는 값을 클래스 변수로 둬요.", 900, 5))
+W("cv-count", o, "지금까지 상품 객체를 몇 개 만들었는지 클래스 변수로 세요. count는 0으로 시작하고, __init__ 안에서 Product.count에 1을 더해요. 13강에서 본 것처럼 __init__은 객체를 만들 때마다 실행되니까, 세 개를 만들면 3이 돼요. 전체 개수는 상품마다 저장할 필요 없이 하나만 있으면 되니 클래스 변수로 뒀어요. 1을 더하는 줄에도 self.count 대신 Product.count라고 적었어요. self.count로 적었을 때의 결과는 5파트에서 확인해요.")
 
 o = [sec("cv-table")] + head(EB2, "클래스 변수와 인스턴스 변수", K2)
 CWS = [300, 680, 676]
-TR = [["어디에 적나요", "__init__ 안, self.name = ...", 'class 바로 아래, shop = ...'],
-      ["어디에 있나요", "객체마다 따로", "클래스 하나에"],
-      ["몇 개 있나요", "만든 객체 수만큼", "하나"],
+TR = [["적는 곳", "__init__ 안, self.name = ...", 'class 바로 아래, shop = ...'],
+      ["저장되는 곳", "객체마다 따로", "클래스 하나에"],
+      ["개수", "만든 객체 수만큼", "하나"],
       ["조회하기", "a.name", "a.shop, Product.shop"],
       ["바꾸기", "a.name = ...", "Product.shop = ..."],
       ["예", "상품 이름, 가격, 적립 점수", "가게 이름, 전체 개수"]]
@@ -538,14 +537,14 @@ o += rows_list(96, T, 1728, TR, CWS, order0=None, rh=96, head_=["", "인스턴�
 for i in range(len(TR)):
     o.append(spot(i + 1, 96, T + 52 + i * 96, 1728, 96, pad=6, r=12))
 o.append(spot_off(len(TR) + 1))
-o.append(caption("인스턴스는 객체와 같은 말이에요. 객체마다 다르면 self.이름, 모두 같으면 클래스에 적어요.", 880, len(TR) + 1))
-W("cv-table", o, "두 가지 변수를 표로 비교해요. 한 줄씩 비춰 가며 읽어요. 13강에서 self.name처럼 객체에 저장한 값은 인스턴스 변수예요. 인스턴스는 객체와 같은 말로, 클래스로 만든 것 하나를 뜻해요. 인스턴스 변수는 객체 수만큼 따로 있어요. 클래스에 바로 적은 shop은 클래스 변수예요. 하나만 있고 모든 객체가 함께 써요. 상품 이름과 가격처럼 객체마다 다른 값은 self.이름으로, 가게 이름처럼 모두 같은 값은 클래스에 적어요.")
+o.append(caption("인스턴스는 객체와 같은 말이에요. 객체마다 다른 값은 self.이름으로, 모두 같은 값은 클래스에 적어요.", 880, len(TR) + 1))
+W("cv-table", o, "두 변수를 한 줄씩 비춰 가며 비교해요. 13강에서 self.name처럼 객체에 저장한 값은 인스턴스 변수예요. 인스턴스는 클래스로 만든 객체 하나를 뜻하는 말이라서, 인스턴스 변수도 객체 수만큼 따로 있어요. 클래스에 바로 적은 shop은 클래스 변수예요. 하나만 있고 모든 객체가 함께 써요. 상품 이름과 가격처럼 객체마다 다른 값은 self.이름으로, 가게 이름처럼 모두 같은 값은 클래스에 적어요.")
 
 
 # ---------- part 3 ----------
 AN = ["class Animal:", "    def __init__(self, name):", "        self.name = name", "", "    def eat(self):", '        print(f"{self.name}가 밥을 먹어요")', "",
       "    def speak(self):", '        print(f"{self.name}가 소리를 내요")']
-o = [sec("in-pass")] + head(EB3, "괄호에 부모 클래스를 적으면 전부 물려받아요", K3)
+o = [sec("in-pass")] + head(EB3, "괄호에 부모 클래스를 적으면 메서드를 모두 물려받아요", K3)
 o += cell({"id": "c-i0", "lines": AN, "n": 1}, 96, T, 900)
 o.append(tag(tx(96, [AN[2]], 30), ly(T, 3), "모든 동물이 쓰는 코드", MD, 1))
 IP = ["class Dog(Animal):", "    pass", "", 'd = Dog("초코")', "d.eat()", "d.speak()"]
@@ -559,7 +558,7 @@ o.append(over(RX0, T, 0, "class ", "Dog", CR, 2))
 y1, y2 = out_span(T, len(IP), 0, 2)
 OX = tx(RX0, OP, 24)
 o.append(bracket(OX, y1, y2, CR, 4))
-o.append(tag(OX + 30, (y1 + y2) / 2, "pass뿐인데\n둘 다 돼요", CR, 4, lead=False, w=220))
+o.append(tag(OX + 30, (y1 + y2) / 2, "pass만 적어도\n둘 다 실행돼요", CR, 4, lead=False, w=220))
 
 
 def role_box(left, top, w, title, lines, role, color, bg, attrs, fs=28):
@@ -575,9 +574,9 @@ o.append(p(f"position:absolute;left:668px;top:{int(PY + MP / 2) + 26}px;width:11
 o.append(role_box(786, PY, 420, "Dog(Animal)", ["pass"], "자식", CR, CRBG, at(2)))
 o.append(harrow(1226, int(PY + MP / 2) - 15, 90, CR, WIPE(3)))
 o.append(obj("d", [("name", '"초코"')], 1336, PY, 488, cls="Dog", color=CR, bg=CRBG, attrs=at(3)))
-W("in-pass", o, "상속하려면 class 이름 뒤 괄호에 물려받을 클래스를 적어요. 먼저 모든 동물이 함께 쓰는 Animal 클래스를 만들었어요. Dog 안에는 pass만 있어서 아무것도 적지 않은 것과 같아요. 그런데도 이름을 넣어 객체를 만들 수 있고, eat와 speak도 호출할 수 있어요. 부모 클래스 Animal의 __init__, eat, speak를 그대로 물려받았기 때문이에요. 물려주는 클래스를 부모 클래스, 물려받는 클래스를 자식 클래스라고 해요. 개가 \"소리를 내요\"라고 나오는 건 어색하죠. 두 장 뒤에서 멍멍으로 바꿔요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p3", "상속"))
+W("in-pass", o, "상속하려면 class 이름 뒤 괄호에 물려받을 클래스를 적어요. 먼저 모든 동물이 함께 쓰는 Animal 클래스를 만들었어요. Dog 안에는 아직 적을 내용이 없다는 표시인 pass만 있어요. 그런데도 이름을 넣어 객체를 만들 수 있고, eat와 speak도 호출할 수 있어요. Animal의 __init__, eat, speak를 그대로 물려받았기 때문이에요. 물려주는 클래스를 부모 클래스, 물려받는 클래스를 자식 클래스라고 해요. 지금은 개인데도 \"소리를 내요\"라고만 나와요. 두 장 뒤에서 멍멍 짖도록 바꿔요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요.", ("p3", "상속"))
 
-o = [sec("in-add")] + head(EB3, "자식 클래스에 메서드를 추가해요", K3)
+o = [sec("in-add")] + head(EB3, "자식 클래스에만 있는 메서드 추가하기", K3)
 IA = ["class Dog(Animal):", "    def fetch(self):", '        print(f"{self.name}가 공을 물어 와요")', "", 'a = Animal("하마")', 'd = Dog("초코")', "d.eat()", "d.fetch()"]
 OA = ["초코가 밥을 먹어요", "초코가 공을 물어 와요"]
 FW = 1150
@@ -588,14 +587,14 @@ o.append(tag(96 + FW + 46, ly(T, 1.5), "Dog에만 있는 메서드", BL, 1, lead
 LX = tx(96, OA, 50)
 o.append(clink(2, 96, T, 8, 6, 0, IA[6], OA[0], LX, MD))
 o.append(clink(2, 96, T, 8, 7, 1, IA[7], OA[1], LX + 30, BL))
-o.append(tag(LX + 60, oy(T, 8, 0.5), "eat는 부모에게서, fetch는 자기 클래스에서", CR, 2, ex=DELAY(400)))
+o.append(tag(LX + 60, oy(T, 8, 0.5), "eat는 부모 클래스에서, fetch는 Dog에서 찾아요", CR, 2, ex=DELAY(400)))
 T2 = int(T + cell_h({"lines": IA, "out": OA})) + 50
 ERR = "AttributeError: 'Animal' object has no attribute 'fetch'"
 o += cell({"id": "c-i3", "lines": ["a.fetch()"], "n": 4, "out": [ERR], "err": True, "attrs": at(3)}, 96, T2, FW)
 o.append(box(3, 186, int(oy(T2, 1, 0) - 28), int(tw(ERR)) + 30, 56, RED))
 o.append(tag(201 + int(tw(ERR)) + 44, oy(T2, 1, 0), "a는 Animal로 만들었어요", RED, 3))
-o.append(caption("물려받기는 부모에서 자식 쪽으로만 일어나요. 모든 동물이 공을 물어 오지는 않아요.", 920, 4))
-W("in-add", o, "자식 클래스에 새 메서드를 추가해요. 공을 물어 오는 건 개만 하니까 Dog에 fetch를 적었어요. d는 부모에게서 물려받은 eat와 자기 클래스의 fetch를 둘 다 쓸 수 있어요. 앞 셀의 Animal을 그대로 쓰고 있어요. 반대로 하마 a는 부모 클래스 Animal로 만들어서 fetch가 없어요. 부모에 있는 것은 자식이 쓸 수 있지만, 자식에 추가한 것은 부모가 쓸 수 없어요." + REAL)
+o.append(caption("부모의 메서드는 자식에서도 쓰지만, 자식에 추가한 메서드는 부모에서 쓸 수 없어요.", 920, 4))
+W("in-add", o, "공을 물어 오는 동작은 개에만 필요하니 Animal은 앞 셀 그대로 두고 Dog에 fetch를 적었어요. 그래서 d로는 Animal에서 물려받은 eat와 Dog에 적은 fetch를 둘 다 호출할 수 있어요. 반대로 하마 a는 부모 클래스 Animal로 만들어서 a.fetch()를 호출하면 AttributeError가 나요. 부모의 메서드는 자식 클래스로 만든 객체에서도 쓸 수 있지만, 자식에 추가한 메서드를 부모 클래스로 만든 객체에서 쓸 수는 없어요.")
 
 o = [sec("in-over")] + head(EB3, "같은 이름으로 다시 적으면 자식의 메서드가 실행돼요", K3)
 CFS[0] = 28
@@ -614,7 +613,7 @@ o.append(tag(tx(96, ["하마가 소리를 내요"], 30), oy(T2, 1, 0), "Animal�
 CFS[0] = 30
 LY = 760
 o.append(f'<div{STAGGER(5, 160)} style="position:absolute;left:0;top:0;width:1920px;height:1080px">')
-for i, (call, steps) in enumerate([("d.speak()", [("Dog에서 찾았어요", CR, CRBG, False), ("Animal은 안 봐요", GRAY, CARD, True)]),
+for i, (call, steps) in enumerate([("d.speak()", [("Dog에서 찾았어요", CR, CRBG, False), ("Animal에서는 안 찾아요", GRAY, CARD, True)]),
                                    ("a.speak()", [("Animal에서 찾았어요", MD, MDBG, False)])]):
     row = p(f"width:200px;flex:none;font-family:{MONO};font-size:30px;font-weight:700;color:{INK}", e(call))
     for t_, c_, b_, dash in steps:
@@ -622,15 +621,15 @@ for i, (call, steps) in enumerate([("d.speak()", [("Dog에서 찾았어요", CR,
     o.append(f'<div style="position:absolute;left:96px;top:{T2 + 170 + i * 84}px;height:64px;display:flex;flex-direction:row;align-items:center;gap:16px">{row}</div>')
 o.append('</div>')
 o.append(caption("메서드는 자식 클래스에서 먼저 찾고, 없으면 부모 클래스에서 찾아요.", 940, 5))
-W("in-over", o, "부모에게 물려받은 메서드와 같은 이름으로 자식 클래스에 다시 적으면, 자식의 메서드가 실행돼요. 이걸 메서드 재정의라고 하고, 오버라이딩이라고도 해요. 개는 멍멍, 고양이는 야옹으로 speak를 재정의했어요. 파이썬은 메서드를 자식 클래스에서 먼저 찾고, 없으면 부모 클래스에서 찾아요. d는 Dog에 speak가 있어서 Animal까지 가지 않아요. 하마 a는 Animal로 만들었으니 원래 speak를 써요." + REAL)
+W("in-over", o, "부모 클래스에 있는 메서드를 자식 클래스에서 같은 이름으로 다시 적으면 자식의 메서드가 실행돼요. 이 방법을 메서드 재정의 또는 오버라이딩이라고 해요. 개는 멍멍 짖고 고양이는 야옹 울도록 speak를 재정의했어요. 파이썬은 메서드를 자식 클래스에서 먼저 찾고, 없으면 부모 클래스에서 찾아요. d.speak()는 Dog에서 찾았으니 Animal에서는 찾지 않아요. 하마 a는 Animal로 만들었으니 Animal의 speak가 실행돼요.")
 
-o = [sec("in-supm")] + head(EB3, "super()로 부모의 메서드를 호출하고 한 줄을 추가해요", K3)
+o = [sec("in-supm")] + head(EB3, "super()로 부모의 메서드를 호출하고 한 줄 추가하기", K3)
 IS3 = ["class Dog(Animal):", "    def eat(self):", "        super().eat()", '        print(f"{self.name}가 꼬리를 흔들어요")', "", 'd = Dog("초코")', "d.eat()"]
 FW = 1728
 OUTS = ["초코가 밥을 먹어요", "초코가 꼬리를 흔들어요"]
 o += cell({"id": "c-i6", "lines": IS3, "n": 8, "out": OUTS}, 96, T, FW)
 o.append(hl(96, T, FW, 2, 1, "run", 1))
-o.append(tag(tx(96, [IS3[3]], 40), ly(T, 2), "super()는 부모 클래스. 부모의 eat를 그대로 호출해요", GR, 1))
+o.append(tag(tx(96, [IS3[3]], 40), ly(T, 2), "super()로 부모의 eat를 그대로 호출해요", GR, 1))
 o.append(hl(96, T, FW, 3, 1, "mark", 2))
 o.append(tag(tx(96, [IS3[3]], 40), ly(T, 3), "한 줄만 추가해요", BL, 2))
 OX = tx(96, OUTS, 40)
@@ -638,7 +637,7 @@ o.append(tag(OX, oy(T, 7, 0), "Animal의 eat가 출력한 줄", GR, 3, ex=DELAY(
 o.append(tag(OX, oy(T, 7, 1), "Dog에서 추가한 줄", BL, 3, ex=DELAY(200)))
 RY = int(T + cell_h({"lines": IS3, "out": OUTS})) + 50
 o += rows_list(96, RY, 1728, [["eat", "super().eat()", "부모의 eat 호출하기"], ["__init__", "super().__init__(name)", "부모의 __init__ 호출하기 (다음 장)"]], [200, 760, 700], order0=4, rh=72, fs=28)
-W("in-supm", o, "앞 장처럼 메서드를 통째로 다시 적으면 부모의 메서드는 실행되지 않아요. 부모의 eat를 그대로 쓰고 한 줄만 추가하고 싶을 땐 super().eat()를 써요. super()는 부모 클래스를 가리켜요. 밥 먹는 문구가 Animal에만 있어서, Animal을 고치면 Dog의 출력도 함께 바뀌어요. 1파트처럼 두 군데를 고치지 않아도 돼요. 노트북에서는 Animal 셀을 고쳐 실행한 뒤 Dog 셀과 d를 만드는 셀도 다시 실행해야 바뀐 문구가 나와요. 같은 방법으로 __init__도 호출할 수 있어요. 다음 장에서 봐요." + REAL)
+W("in-supm", o, "앞 장처럼 메서드를 통째로 다시 적으면 부모의 메서드는 실행되지 않아요. 부모의 eat를 그대로 쓰면서 한 줄만 추가하려면 super().eat()로 호출해요. super()를 적으면 부모 클래스에서 메서드를 찾아요. 밥 먹는 문구가 Animal에만 있어서 Animal을 고치면 Dog의 출력도 함께 바뀌고, 1파트처럼 두 군데를 고치지 않아도 돼요. 노트북에서는 Animal 셀을 고쳐 실행한 뒤 Dog 셀과 d를 만드는 셀도 다시 실행해야 바뀐 문구가 나와요. 다음 장에서는 같은 방법으로 부모의 __init__을 호출해요.")
 
 o = [sec("in-super")] + head(EB3, "속성을 추가할 때는 super().__init__부터 호출해요", K3)
 IS = ["class Dog(Animal):", "    def __init__(self, name, breed):", "        super().__init__(name)", "        self.breed = breed", "", "    def speak(self):", '        print(f"{self.name}가 멍멍 짖어요")', "",
@@ -646,31 +645,31 @@ IS = ["class Dog(Animal):", "    def __init__(self, name, breed):", "        sup
 FW = 1100
 o += cell({"id": "c-i4", "lines": IS, "n": 9, "out": ["초코 푸들", "초코가 멍멍 짖어요"]}, 96, T, FW)
 o.append(hl(96, T, FW, 5, 2, "skip", 1))
-o.append(tag(tx(96, [IS[5]], 30), ly(T, 5), "앞에서 본 멍멍", GRAY, 1, size=26))
+o.append(tag(tx(96, [IS[5]], 30), ly(T, 5), "앞에서 적은 speak 그대로", GRAY, 1, size=26))
 o.append(hl(96, T, FW, 2, 1, "run", 2))
 o.append(hl(96, T, FW, 3, 1, "mark", 3))
-o.append(tag(tx(96, [IS[3]], 30), ly(T, 3), "개에만 있는 속성을 저장해요", BL, 3))
+o.append(tag(tx(96, [IS[3]], 30), ly(T, 3), "Dog에만 있는 속성을 저장해요", BL, 3))
 RX, RW = 1250, 574
 BY, BF = T + 20, 40
 s1, s2 = "super()", ".__init__(name)"
 w1, w2 = tw(s1, BF), tw(s2, BF)
 o.append(p(f"position:absolute;left:{RX}px;top:{BY}px;font-family:{MONO};font-size:{BF}px;font-weight:700;line-height:1.3;white-space:pre;color:{INK}",
            f'<span style="color:{MD}">{e(s1)}</span>{e(s2)}', at(2)))
-for x0, ww, col, txt in [(RX, w1, MD, "부모\n클래스"), (RX + w1, w2, K3, "부모의 __init__에\nname을 넣어요.\nself는 안 적어요")]:
+for x0, ww, col, txt in [(RX, w1, MD, "부모\n클래스"), (RX + w1, w2, K3, "부모의 __init__에\nname을 넣어요.\nself는 적지 않아요")]:
     o.append(f'<div{at(2, "fade")} style="position:absolute;left:{x0 + 6:.0f}px;top:{BY + 58}px;width:{ww - 12:.0f}px;height:16px;border:4px solid {col};border-top:none;border-radius:0 0 8px 8px"></div>')
     o.append(p(f"position:absolute;left:{x0 + 6:.0f}px;top:{BY + 88}px;font-size:26px;font-weight:700;line-height:1.4;color:{col};white-space:pre", e(txt), at(2, "fade")))
 RY = 560
 o.append(obj("d", [("name", '"초코"', MDBG)], RX, RY, RW, cls="Dog", color=CR, bg=CRBG, attrs=at(2)))
 o.append(obj("d", [("name", '"초코"', MDBG), ("breed", '"푸들"', K1BG)], RX, RY, RW, cls="Dog", color=CR, bg=CRBG, attrs=at(3)))
 o.append(caption("name은 부모의 __init__이, breed는 자식의 __init__이 저장해요.", 916, 4))
-W("in-super", o, "개에는 견종(breed) 속성이 하나 더 있어요. 그래서 Dog에 __init__을 새로 적어야 해요. 이름은 부모의 __init__이 이미 저장하고 있으니 같은 코드를 다시 적지 않고 호출해요. 앞 장의 super().eat()처럼, super().__init__(name)은 부모의 __init__에 이름을 넣어 호출하는 줄이에요. self는 적지 않아요. 부모가 name을 저장한 뒤, 자식은 breed만 저장해요. speak는 앞에서 본 멍멍을 그대로 다시 적었어요." + REAL)
+W("in-super", o, "개에는 견종(breed) 속성을 하나 더 저장하려고 Dog에 __init__을 새로 적었어요. 이름을 저장하는 코드는 부모의 __init__에 이미 있으니, 다시 적지 않고 호출해요. 앞 장의 super().eat()처럼, super().__init__(name)은 부모의 __init__에 이름을 넣어 호출하는 줄이에요. self는 적지 않아요. 부모의 __init__이 name을 저장하고 나면 자식의 __init__에서는 breed만 저장해요. Dog를 새로 만드는 셀이라서 앞에서 적은 speak도 그대로 다시 적었어요.")
 
-o = [sec("in-super2")] + head(EB3, "Dog(\"초코\", \"푸들\") 한 줄에서 일어나는 일", K3)
-ST5 = [("①", "Dog.__init__", "자식의 __init__이 실행돼요. self는 새 객체", CR),
-       ("②", "super().__init__(name)", "부모의 __init__을 호출해요. 같은 self예요", MD),
+o = [sec("in-super2")] + head(EB3, "Dog(\"초코\", \"푸들\")을 실행했을 때의 순서", K3)
+ST5 = [("①", "Dog.__init__", "새 객체를 self에 넣고 자식의 __init__을 실행해요", CR),
+       ("②", "super().__init__(name)", "같은 self로 부모의 __init__을 호출해요", MD),
        ("③", "self.name = name", "부모의 __init__이 name을 저장해요", MD),
-       ("④", "self.breed = breed", "자식으로 돌아와 breed를 저장해요", CR),
-       ("⑤", "d = 다 만든 객체", "속성이 두 개인 객체가 d에 담겨요", CR)]
+       ("④", "self.breed = breed", "자식의 __init__으로 돌아와 breed를 저장해요", CR),
+       ("⑤", "d = 다 만든 객체", "속성이 두 개인 객체를 d에 저장해요", CR)]
 for i, (n_, code, what, col) in enumerate(ST5):
     o.append(f'<div id="stp-{i + 1}"{at(i + 1)}{DIM("st")} style="position:absolute;left:96px;top:{T + i * 136}px;width:1080px;height:136px;display:flex;flex-direction:row;align-items:center;gap:24px;border-bottom:2px solid {LINE}">'
              + p(f"width:48px;flex:none;font-size:40px;font-weight:900;color:{col}", e(n_))
@@ -681,10 +680,10 @@ o.append(obj("self", [], RX, T, RW, cls="Dog", color=CR, bg=CRBG, empty="아직 
 o.append(obj("self", [("name", '"초코"', MDBG)], RX, T, RW, cls="Dog", color=CR, bg=CRBG, rh=72, attrs=' data-build-in="fly order 3" data-from="stp-3"'))
 o.append(obj("self", [("name", '"초코"', MDBG), ("breed", '"푸들"', K1BG)], RX, T, RW, cls="Dog", color=CR, bg=CRBG, rh=72, attrs=' data-build-in="fly order 4" data-from="stp-4"'))
 o.append(obj("d", [("name", '"초코"', MDBG), ("breed", '"푸들"', K1BG)], RX, T, RW, cls="Dog", color=CR, bg=CRBG, rh=72, attrs=' data-build-in="fly order 5" data-from="stp-5"'))
-o.append(tag(RX, T + obj_h(2, 72) + 56, "부모의 __init__에서도 자식의 __init__에서도 같은 self예요", MD, 2, lead=False, w=RW))
-W("in-super2", o, "13강에서 객체 만드는 과정을 다섯 단계로 나눠 본 것처럼 이 줄도 나눠 봐요. 객체를 만들면 자식의 __init__이 먼저 실행돼요. 첫 줄에서 super().__init__을 만나 부모의 __init__을 호출해요. 부모가 같은 self에 name을 저장하고 끝나면, 자식이 breed를 저장해요. 오른쪽 그림에서 속성이 하나씩 늘어나는 걸 보세요. 부모의 __init__과 자식의 __init__에서 self는 같은 객체 하나예요.")
+o.append(tag(RX, T + obj_h(2, 72) + 56, "부모와 자식의 __init__에서 self는 같은 객체예요", MD, 2, lead=False, w=RW))
+W("in-super2", o, "13강에서 객체를 만드는 과정을 다섯 단계로 나눠 본 것처럼 이 줄도 나눠 봐요. 객체를 만들면 자식의 __init__이 먼저 실행되고, 그 첫 줄의 super().__init__(name)이 부모의 __init__을 호출해요. 부모의 __init__이 name을 저장하고 끝나면, 자식의 __init__으로 돌아와 breed를 저장해요. 두 __init__에서 self는 같은 객체라서, 오른쪽 그림처럼 한 객체에 속성이 하나씩 늘어나요.")
 
-o = [sec("in-list")] + head(EB3, "섞어 담아도 동물마다 자기 speak가 실행돼요", K3)
+o = [sec("in-list")] + head(EB3, "한 리스트에 섞어 담아도 동물마다 다른 speak가 실행돼요", K3)
 L1 = ['animals = [Dog("초코", "푸들"), Cat("나비"), Animal("하마")]', "for x in animals:", "    x.speak()"]
 O1 = ["초코가 멍멍 짖어요", "나비가 야옹 울어요", "하마가 소리를 내요"]
 o += cell({"id": "c-i7", "lines": L1, "n": 10, "out": O1}, 96, T, 1728)
@@ -698,11 +697,11 @@ o.append('</div>')
 T2 = int(T + cell_h({"lines": L1, "out": O1})) + 46
 L2 = ["print(isinstance(d, Dog))", "print(isinstance(d, Animal))", "print(isinstance(a, Dog))"]
 o += cell({"id": "c-i8", "lines": L2, "n": 11, "out": ["True", "True", "False"], "attrs": at(3)}, 96, T2, 1728)
-o.append(tag(tx(96, L2, 40), ly(T2, 0), "isinstance(값, 클래스): 그 클래스로 만들었나요?", CR, 3))
+o.append(tag(tx(96, L2, 40), ly(T2, 0), "isinstance(값, 클래스): 그 클래스나 자식으로 만들었으면 True", CR, 3))
 OX = tx(96, ["False"], 40)
-for j, (t_, col) in enumerate([("d는 Dog로 만들었어요", GR), ("개도 동물이에요", GR), ("하마는 개가 아니에요", RED)]):
+for j, (t_, col) in enumerate([("d는 Dog로 만들었어요", GR), ("Dog는 Animal의 자식이에요", GR), ("a는 Animal로 만들었어요", RED)]):
     o.append(tag(OX, oy(T2, 3, j), t_, col, 4 + j))
-W("in-list", o, "개, 고양이, 하마를 한 리스트에 섞어 담았어요. for로 하나씩 x.speak()를 호출하면 동물마다 자기 클래스의 speak가 실행돼요. 호출하는 코드에서 어떤 동물인지 if로 나누지 않아도 돼요. 어떤 클래스로 만들었는지 알고 싶으면 isinstance를 써요. 그 클래스나 그 클래스의 자식으로 만들었으면 True예요. d는 Dog이면서 Animal이기도 해서 둘 다 True예요. 하마 a는 Dog가 아니라서 False예요." + REAL)
+W("in-list", o, "개, 고양이, 하마를 한 리스트에 섞어 담았어요. for로 하나씩 x.speak()를 호출하면 동물마다 자기 클래스의 speak가 실행돼요. 호출하는 코드에서 어떤 동물인지 if로 구분하지 않아도 돼요. 어떤 클래스로 만든 객체인지 확인할 때는 isinstance를 써요. 괄호에 적은 클래스나 그 자식 클래스로 만든 객체면 True예요. d는 Dog로 만들었고 Dog는 Animal의 자식이라서 둘 다 True예요. 하마 a는 Animal로 만들어서 isinstance(a, Dog)는 False예요.")
 
 # ---------- 메서드 찾기: a slide students press in the browser (tools/lab_find.js) ----------
 LF_CSS = ("<style>"
@@ -738,7 +737,7 @@ def lf_obj(name, cls, rows, left, top, color):
             + '<div style="padding:10px 14px;display:flex;flex-direction:column;gap:6px">' + "".join(lf_row(f"lf-o-{name}-{k}", f"{k}  {v}", 21) for k, v in rows) + '</div></div>')
 
 
-o = [sec("in-lab"), LF_CSS] + head(EB3, "눌러 보기: 파이썬은 어디서부터 찾을까요", K3)
+o = [sec("in-lab"), LF_CSS] + head(EB3, "눌러 보기: 속성과 메서드를 찾는 순서", K3)
 o.append(lf_class("lf-m-Animal", 96, 196, "class Animal", [("__init__", "__init__(self, name)"), ("eat", "eat(self)"), ("speak", "speak(self)  # 소리를 내요")], MD, MDBG))
 o.append(f'<x-shape kind="arrow-right" style="position:absolute;left:366px;top:476px;width:80px;height:30px;transform:rotate(-90deg);background:{CR}"></x-shape>')
 o.append(p(f"position:absolute;left:456px;top:472px;font-size:24px;font-weight:700;color:{CR}", "물려받기"))
@@ -760,7 +759,7 @@ o.append(f'<div style="position:absolute;left:96px;top:930px;width:1728px;height
 o += [cursor(1, target="lf-b-d"), cursor(2, target="lf-b-eat"), cursor(3, target="lf-go"), cursor_off(4)]
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "lab_find.js")) as f:
     o.append('<script type="text/slide-js">\n' + f.read() + '</script>')
-W("in-lab", o, "메서드와 값을 어디서 찾는지 직접 눌러 보는 장이에요. 브라우저로 슬라이드를 열면 버튼이 동작해요. 객체와 찾을 것을 고르고 찾아보기를 누르면 파이썬이 찾는 순서대로 테두리가 켜져요. 객체를 먼저 보고, 그 객체를 만든 클래스, 부모 클래스 순서로 찾아요. d.speak()는 Dog에서 찾아서 멍멍이 나와요. d.eat()는 Dog에 없어서 Animal에서 찾아요. a.fetch()는 Animal에도 없어서 AttributeError가 나요. a는 Animal로 만들어서 자식 클래스 Dog는 보지 않아요. 처음 세 번 넘기면 커서가 누를 곳을 d, eat, 찾아보기 순서로 짚어 줘요. 누르기 전에 어디서 찾을지 수강생에게 먼저 물어보세요. 출력은 tools/demo.sh로 실제로 실행한 결과예요.")
+W("in-lab", o, "속성과 메서드를 어떤 순서로 찾는지 버튼을 눌러 확인하는 장이에요. 버튼은 브라우저로 슬라이드를 열었을 때만 동작해요. 객체와 찾을 것을 고르고 찾아보기를 누르면 파이썬이 찾는 순서대로 테두리가 켜져요. 객체, 그 객체를 만든 클래스, 부모 클래스 순서로 찾아요. d.speak()는 Dog에서 찾아서 멍멍이 나와요. d.eat()는 Dog에 없어서 Animal에서 찾아요. a.fetch()는 Animal에도 없어서 AttributeError가 나요. a는 Animal로 만든 객체라서 자식 클래스 Dog에서는 찾지 않아요. 처음 세 번 넘기면 커서가 누를 곳을 d, eat, 찾아보기 순서로 짚어 줘요. 누르기 전에 어디서 찾을지 수강생에게 먼저 물어보세요.")
 
 
 # ---------- part 4 ----------
@@ -774,14 +773,14 @@ for x, title, col in [(96, "복사 (1파트)", GRAY), (978, "상속 (3파트)", 
 o += cell({"id": "c-cp1", "lines": LC}, 96, CT, 846, gut=False)
 o += cell({"id": "c-cp2", "lines": LI, "attrs": at(2)}, 978, CT, 846, gut=False)
 o.append(hl(96, CT, 846, 1, 5, "err", 1))
-o.append(tag(tx(96, [LC[2]], 20), ly(CT, 3), "Dog에도 똑같이 적음", RED, 1, size=24))
+o.append(tag(tx(96, [LC[2]], 20), ly(CT, 3), "Dog에도 똑같이 있어요", RED, 1, size=24))
 o.append(hl(978, CT, 846, 1, 2, "mark", 2))
 o.append(tag(978 + 20, int(CT + cell_h({"lines": LI})) + 40, "__init__과 eat는 Animal에서 물려받아요.\n다른 점인 speak만 적어요.", GR, 2, lead=False, w=820, size=26))
 CFS[0] = 30
-o += rows_list(96, 680, 1728, [["eat를 고치면", "Dog, Cat 다 고쳐야 해요", "Animal 한 곳만 고쳐요"], ["적는 것", "모든 줄", "다른 점만"]], [340, 664, 664], order0=3, rh=90,
+o += rows_list(96, 680, 1728, [["eat를 고치면", "Dog와 Cat을 모두 고쳐요", "Animal 한 곳만 고쳐요"], ["적는 메서드", "모든 메서드", "다른 메서드만"]], [340, 664, 664], order0=3, rh=90,
                head_=["", "복사", "상속"], fs=30, colors=[None, GRAY, CR])
 o.append(caption("Animal 셀을 고쳤으면 Dog, Cat 셀과 객체를 만드는 셀도 차례로 다시 실행해요.", 944, 5))
-W("cmp-copy", o, "1파트에서 복사해 만든 Cat과 3파트에서 물려받은 Cat을 나란히 놓았어요. 복사한 Cat은 __init__과 eat를 Dog와 똑같이 다시 적었어요. 물려받은 Cat은 speak만 적고 나머지는 Animal에서 물려받아요. 밥 먹는 문구를 바꿀 때 고칠 곳은 Animal 한 곳이에요. 다만 노트북에서는 Animal 셀만 다시 실행하면 이미 만든 Dog가 고치기 전의 Animal을 계속 물려받아요. Dog, Cat 셀과 객체를 만드는 셀까지 위에서부터 차례로 다시 실행해요. 교안 실습 4번에서 직접 해 봐요.")
+W("cmp-copy", o, "1파트에서 복사해 만든 Cat과 3파트에서 상속으로 만든 Cat을 나란히 놓았어요. 왼쪽 Cat에는 Dog에 있던 __init__과 eat가 똑같이 또 들어 있어요. 오른쪽 Cat에는 speak만 적었고 나머지는 Animal에서 물려받아요. 그래서 밥 먹는 문구를 바꿀 때 Animal 한 곳만 고치면 돼요. 다만 노트북에서 Animal 셀만 다시 실행하면, 이미 만든 Dog는 고치기 전의 Animal을 계속 물려받고 있어요. Dog, Cat 셀과 객체를 만드는 셀까지 위에서부터 차례로 다시 실행하세요. 교안의 실습 4번에서 직접 확인해요.", ("p4", "복사와 상속 비교"))
 
 o = [sec("cmp-when")] + head(EB4, "\"~는 ~의 한 종류\"일 때 상속해요", K4)
 o.append(f'<div{STAGGER(1, 120)} style="position:absolute;left:0;top:0;width:1920px;height:1080px">')
@@ -795,11 +794,11 @@ for i, (q, ok, a_) in enumerate([("개는 동물의 한 종류예요", True, "Do
              + p(f"flex:1;font-size:34px;font-weight:700;color:{INK}", e(q))
              + p(f"font-family:{MONO if a_.isascii() else SANS};font-size:30px;font-weight:700;color:{CR if ok else SUB};white-space:nowrap", e(a_)) + '</div>')
 o.append('</div>')
-o.append(caption("코드가 비슷해 보여도 한 종류가 아니면 상속하지 않아요.", 880, 3))
-W("cmp-when", o, "상속은 자식이 부모의 한 종류일 때 써요. 개와 고양이는 동물의 한 종류라서 Animal을 물려받아요. 6파트에서 만들 묶음 상품도 상품의 한 종류예요. 동물원은 동물이 아니라 동물을 모아 두는 곳이니, Zoo 클래스를 따로 만들고 그 안에 동물 리스트를 두면 돼요. 사료도 동물의 한 종류가 아니니 따로 만들어요. 헷갈릴 때는 \"~는 ~의 한 종류예요\"에 클래스 이름을 넣어 읽어 보세요. 문장이 어색하면 상속하지 않아요.")
+o.append(caption("코드가 비슷해 보여도 한 종류가 아니면 상속하지 마세요.", 880, 3))
+W("cmp-when", o, "상속은 자식이 부모의 한 종류일 때 써요. 개와 고양이는 동물의 한 종류라서 Animal을 물려받아요. 6파트에서 만들 묶음 상품도 상품의 한 종류예요. 동물원은 동물을 모아 두는 곳이니, Zoo 클래스를 따로 만들고 그 안에 동물 리스트를 두면 돼요. 사료도 동물의 한 종류가 아니라서 클래스를 따로 만들어요. 헷갈릴 때는 \"~는 ~의 한 종류예요\"에 클래스 이름을 넣어 읽어 보세요. 문장이 어색하면 상속하지 마세요.")
 
 # ---------- part 5 ----------
-o = [sec("t-nosuper")] + head(EB5, "super().__init__을 빠뜨리면 name 속성이 없어요", K5)
+o = [sec("t-nosuper")] + head(EB5, "super().__init__을 빠뜨리면 name이 저장되지 않아요", K5)
 CFS[0] = 26
 TN = AN + ["", "class Dog(Animal):", "    def __init__(self, name, breed):", "        self.breed = breed", "", 'd = Dog("초코", "푸들")', "d.eat()"]
 ERR = "AttributeError: 'Dog' object has no attribute 'name'"
@@ -813,9 +812,9 @@ CFS[0] = 30
 RX, RW = 1250, 574
 o.append(obj("d", [("breed", '"푸들"'), ("name", None)], RX, T + 40, RW, cls="Dog", color=CR, bg=CRBG, attrs=at(3), rh=84, fs=32))
 o.append(fixv(RX, T + 40 + obj_h(2, 84) + 120, RW, None, "super().__init__(name)", 4, size=30, label="자식 __init__ 첫 줄에 적어요"))
-W("t-nosuper", o, "자식 클래스에 __init__을 새로 적으면 부모의 __init__은 자동으로 실행되지 않아요. 3파트에서 본 재정의와 같은 규칙이에요. Dog의 __init__에서 breed만 저장하고 super().__init__을 빠뜨려서, name 속성이 없는 객체가 만들어졌어요. 객체를 만드는 줄은 오류 없이 지나가고, eat에서 self.name을 읽을 때 AttributeError가 나요. 자식 __init__의 첫 줄에 super().__init__을 적어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요." + REAL, ("p5", "오류와 함정"))
+W("t-nosuper", o, "자식 클래스에 __init__을 새로 적으면 부모의 __init__은 자동으로 실행되지 않아요. 3파트에서 speak를 재정의했을 때와 같아요. 여기서는 Dog의 __init__에서 breed만 저장하고 super().__init__을 빠뜨려서, name 속성이 없는 객체가 만들어졌어요. 객체를 만드는 줄에서는 오류가 나지 않고, eat에서 self.name을 읽을 때 AttributeError가 나요. 자식 __init__의 첫 줄에 super().__init__(name)을 적어서 고쳐요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요.", ("p5", "오류와 함정"))
 
-o = [sec("t-superself")] + head(EB5, "super().__init__에 self를 넣으면 3 were given", K5)
+o = [sec("t-superself")] + head(EB5, "super().__init__에 self를 넣었을 때 나는 TypeError", K5)
 L = ["class Dog(Animal):", "    def __init__(self, name, breed):", "        super().__init__(self, name)", "        self.breed = breed", "", 'd = Dog("초코", "푸들")']
 ERR = "TypeError: Animal.__init__() takes 2 positional arguments but 3 were given"
 o += cell({"id": "c-t2", "lines": L, "n": 2, "out": [ERR], "err": True}, 96, T, 1728)
@@ -827,9 +826,9 @@ SY = int(T + cell_h({"lines": L, "out": [ERR]})) + 70
 o.append(slot_row(96, SY, "Animal.__init__의 매개변수", [("self", "slot"), ("name", "slot")], 3, lw=400))
 o.append(slot_row(96, SY + 100, "들어온 값 3개", [("self (자동)", "auto"), ("self", "extra"), ("name", "value")], 3, lw=400))
 o.append(mfix(96, SY + 222, "ss-bad", [("s", "super().__init__("), (None, "self, "), ("a", "name)")], [("s", "super().__init__("), ("a", "name)")], 4))
-W("t-superself", o, "super().__init__ 괄호에 self를 같이 적었어요. 부모의 __init__은 매개변수가 self, name 두 개인데 값이 세 개 들어왔다는 TypeError예요. super()로 호출할 때도 d.speak()처럼 파이썬이 self를 자동으로 넣어 줘요. 여기에 직접 적은 self까지 합쳐 세 개가 됐어요. super().__init__(name)처럼 self 없이 적어요." + REAL)
+W("t-superself", o, "super().__init__ 괄호에 self도 적었더니 TypeError가 났어요. 3 were given은 부모의 __init__에 매개변수가 self와 name 두 개뿐인데 값이 세 개 들어왔다는 뜻이에요. super()로 호출할 때도 d.speak()처럼 파이썬이 self를 자동으로 넣어 주는데, 직접 적은 self까지 더해져 세 개가 됐어요. super().__init__(name)처럼 self를 빼고 적으세요.")
 
-o = [sec("t-breed")] + head(EB5, "자식 클래스는 인자가 하나 더 필요해요", K5)
+o = [sec("t-breed")] + head(EB5, "Dog에 추가한 breed를 빠뜨렸을 때 나는 TypeError", K5)
 L = ["class Dog(Animal):", "    def __init__(self, name, breed):", "        super().__init__(name)", "        self.breed = breed", "", 'd = Dog("초코")']
 ERR = "TypeError: Dog.__init__() missing 1 required positional argument: 'breed'"
 o += cell({"id": "c-t3", "lines": L, "n": 3, "out": [ERR], "err": True}, 96, T, 1728)
@@ -841,8 +840,8 @@ SY = int(T + cell_h({"lines": L, "out": [ERR]})) + 70
 o.append(slot_row(96, SY, "Dog.__init__의 매개변수", [("self", "slot"), ("name", "slot"), ("breed", "slot")], 3, lw=400))
 o.append(slot_row(96, SY + 100, "들어온 값", [("self (자동)", "auto"), ('"초코"', "value"), ("없음", "missing")], 3, lw=400))
 o.append(fix(96, SY + 222, 'Dog("초코")', 'Dog("초코", "푸들")', 4, mark=(8, 14, 5)))
-o.append(p(f"position:absolute;left:96px;top:{SY + 316}px;font-size:28px;color:{SUB}", '견종을 모를 때가 많으면 9강에서 배운 기본값으로 breed="믹스"를 둘 수도 있어요.', at(5)))
-W("t-breed", o, "Animal처럼 이름만 넣어 만들었더니 breed가 빠졌다는 TypeError가 나요. Dog에 __init__을 새로 적었으니 객체를 만들 때 실행되는 건 Dog의 __init__이에요. 아래 그림에서 breed 매개변수에 들어갈 값이 없어요. 자식 __init__의 매개변수 수에 맞춰 인자를 넣어요. 견종을 모를 때가 많으면 9강에서 배운 기본값으로 breed=\"믹스\"를 둘 수도 있어요." + REAL)
+o.append(p(f"position:absolute;left:96px;top:{SY + 316}px;font-size:28px;color:{SUB}", '견종을 모를 때도 있다면 9강에서 배운 기본값으로 breed="믹스"를 둬도 돼요.', at(5)))
+W("t-breed", o, "Animal처럼 이름만 넣어 만들었더니 breed가 빠졌다는 TypeError가 나요. Dog에 __init__을 새로 적은 뒤로는 객체를 만들 때 Dog의 __init__이 실행되는데, 아래 그림처럼 breed 매개변수에 들어갈 값이 없어요. Dog(\"초코\", \"푸들\")처럼 자식 __init__의 매개변수에 맞춰 인자를 넣으세요. 견종을 모를 때도 있다면 9강에서 배운 기본값으로 breed=\"믹스\"를 둬도 돼요.")
 
 o = [sec("t-shop")] + head(EB5, "a.shop = 으로 바꾸면 a에만 새 속성이 생겨요", K5)
 TS = ["class Product:", '    shop = "우리 문구 1호점"', "", "    def __init__(self, name, price):", "        self.name = name", "        self.price = price", "", 'a = Product("연필", 1000)', 'b = Product("지우개", 1200)', 'a.shop = "다른 가게"', "print(a.shop)", "print(b.shop)", "print(Product.shop)"]
@@ -866,9 +865,9 @@ y1, y2 = out_span(T, 13, 1, 2)
 o.append(bracket(OX - 4, y1, y2, MD, 3))
 o.append(tag(OX + 26, (y1 + y2) / 2, "b와 클래스는 그대로", MD, 3, lead=False))
 o.append(fixv(RX, OY + obj_h(2, 56) + 50, RW, 'a.shop = "다른 가게"', 'Product.shop = "다른 가게"', 4, size=28, label="모두 바꾸려면 클래스 이름으로"))
-W("t-shop", o, "클래스 변수를 객체 이름으로 바꿨어요. 오류는 나지 않지만, 클래스의 값이 바뀌는 게 아니라 a에만 shop이라는 새 속성이 생겨요. 13강의 2파트에서 점을 찍어 속성을 추가한 것과 같아요. 이제 a.shop을 조회하면 a의 속성을 먼저 읽어서 다른 가게가 나오고, b와 클래스는 그대로 1호점이에요. 모든 객체의 값을 바꾸려면 Product.shop =처럼 클래스 이름으로 적어요." + REAL)
+W("t-shop", o, "a.shop처럼 객체 이름으로 가게 이름을 바꿨어요. 오류는 나지 않지만 클래스의 값은 그대로이고, a에만 shop이라는 새 속성이 생겨요. 13강의 2파트에서 점을 찍어 속성을 추가한 것과 같아요. 이제 a.shop을 조회하면 a의 속성을 먼저 읽어서 다른 가게가 나오고, b와 클래스는 그대로 1호점이에요. 모든 객체의 값을 바꾸려면 Product.shop =처럼 클래스 이름으로 적으세요.")
 
-o = [sec("t-count")] + head(EB5, "self.count로 세면 클래스의 개수가 안 늘어요", K5)
+o = [sec("t-count")] + head(EB5, "self.count로 세면 Product.count가 늘지 않아요", K5)
 TC = ["class Product:", "    count = 0", "", "    def __init__(self, name, price):", "        self.name = name", "        self.price = price", "        self.count = self.count + 1", "", 'a = Product("연필", 1000)', 'b = Product("지우개", 1200)', "print(a.count, b.count)", "print(Product.count)"]
 FW = 860
 o += cell({"id": "c-t5", "lines": TC, "n": 5, "out": ["1 1", "0"]}, 96, T, FW)
@@ -892,7 +891,7 @@ OY = int(MY + class_h(1, 28, 30)) + 30
 o.append(obj("a", [("name", '"연필"'), ("count", "1", K5BG)], RX, OY, 395, rh=52, fs=26, attrs=at(3)))
 o.append(obj("b", [("name", '"지우개"'), ("count", "1", K5BG)], RX + 419, OY, 395, rh=52, fs=26, attrs=at(3)))
 o.append(mfix(96, 906, "cnt-bad", [(None, "self"), ("c1", ".count = "), (None, "self"), ("c2", ".count + 1")], [(None, "Product"), ("c1", ".count = "), (None, "Product"), ("c2", ".count + 1")], 4, size=28))
-W("t-count", o, "2파트의 개수 세기를 self.count로 적었어요. 상품을 두 개 만들었는데 Product.count는 0이고, 객체마다 1이에요. 오른쪽 self.count는 객체에 count 속성이 없으니 클래스의 0을 읽어요. 왼쪽 self.count =은 앞 장처럼 객체에 새 속성을 만들어요. 그래서 클래스의 값은 한 번도 바뀌지 않아요. 9강에서 함수 안에서 전역 변수와 같은 이름에 값을 넣으면 새 지역 변수가 생기던 것과 비슷해요. 클래스의 값을 바꿀 땐 Product.count처럼 클래스 이름으로 적어요." + REAL)
+W("t-count", o, "2파트의 개수 세기를 self.count로 적었어요. 상품을 두 개 만들었는데 Product.count는 0이고, a.count와 b.count는 각각 1이에요. 등호 오른쪽의 self.count는 객체에 count 속성이 없으니 클래스의 0을 읽어요. 왼쪽의 self.count =은 앞 장처럼 객체에 새 속성을 만들어서, 클래스의 값은 한 번도 바뀌지 않아요. 9강에서 함수 안에서 전역 변수와 같은 이름에 값을 넣었을 때 새 지역 변수가 생긴 것과 비슷해요. 클래스의 값을 바꿀 때는 Product.count처럼 클래스 이름으로 적으세요.")
 
 # ---------- part 6 ----------
 
@@ -901,21 +900,21 @@ def spot_block(order, left, top, i, n, w=1728):
     return spot(order, left + 87, top + 10 + i * LHf() - 4, w - 89, n * LHf() + 8, pad=6, r=12, dim=0.55)
 
 
-o = [sec("x-card")] + head(EB6, "회원 적립 ①: 클래스에 가게와 목표, VIP는 두 배로", K6)
+o = [sec("x-card")] + head(EB6, "회원 적립 ①: 회원과 VIP 회원 클래스 만들기", K6)
 CFS[0] = 28
 XC = ["class Member:", '    shop = "우리 문구"', "    goal = 10", "", "    def __init__(self, name):", "        self.name = name", "        self.points = 0", "", "    def add(self):", "        self.points = self.points + 1", "", "    def __str__(self):", "        left = Member.goal - self.points", '        return f"[{Member.shop}] {self.name}: 적립 {self.points}점, {left}점 남음"', "", "class VipMember(Member):", "    def add(self):", "        self.points = self.points + 2"]
 XT = 200
 o += cell({"id": "c-x1", "lines": XC, "n": 1}, 96, XT, 1728)
-for k, (i, n, kind, ti, t_, col) in enumerate([(1, 2, "mark", 1, "모든 회원이 같은 값: 클래스 변수", BL), (11, 3, "run", 11, "남은 점수까지 글자로 (14강)", GR), (15, 3, "err", 15, "회원의 한 종류, add만 2점씩", RED)]):
+for k, (i, n, kind, ti, t_, col) in enumerate([(1, 2, "mark", 1, "모든 회원에게 같은 값: 클래스 변수", BL), (11, 3, "run", 11, "남은 점수도 함께 반환 (14강)", GR), (15, 3, "err", 15, "add만 재정의해서 2점씩 적립", RED)]):
     o.append(hl(96, XT, 1728, i, n, kind, k + 1))
     o.append(lspot(k + 1, 96 + 87, XT, 1728 - 87, cell_h({"lines": XC}), XT + 10 + i * LHf(), n * LHf(), bar=col))
     o.append(tag(tx(96, [XC[ti]], 30), ly(XT, ti), t_, col, k + 1))
 o.append(lspot_off(4))
 o.append(p(f"position:absolute;left:201px;top:{XT + cell_h({'lines': XC}) + 14:.0f}px;font-size:24px;color:{GRAY}", "출력 없이 클래스만 만드는 셀이에요"))
 CFS[0] = 30
-W("x-card", o, "13강에서 만든 회원 적립을 이어서 만들어요. 가게 이름과 목표 점수는 모든 회원이 같아서 클래스 변수로 적었어요. __str__은 14강에서 배운 대로 목표까지 남은 점수를 글자에 넣어 반환해요. VIP 회원은 회원의 한 종류라서 Member를 물려받고, add만 2점씩 적립하도록 재정의했어요. __init__과 __str__은 그대로 물려받아요. 이 셀은 클래스만 만들어서 출력이 없어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요.", ("p6", "실습"))
+W("x-card", o, "13강에서 만든 회원 적립을 이어서 만들어요. 가게 이름과 목표 점수는 모든 회원이 같아서 클래스 변수로 적었어요. __str__은 14강에서 배운 대로 글자를 반환하는데, 목표까지 남은 점수도 계산해서 넣었어요. VIP 회원은 회원의 한 종류라서 Member를 물려받고, 2점씩 적립하도록 add만 재정의했어요. __init__과 __str__은 그대로 물려받아요. 이 셀은 클래스만 만들기 때문에 출력이 없어요. 이 파트는 새 커널이라 셀 번호가 [1]부터예요.", ("p6", "실습"))
 
-o = [sec("x-card2")] + head(EB6, "회원 적립 ②: 같은 add인데 회원 등급마다 다르게", K6)
+o = [sec("x-card2")] + head(EB6, "회원 적립 ②: 두 회원에게 add를 두 번씩 호출하기", K6)
 XC2 = ['kim = Member("kim")', 'lee = VipMember("lee")', "kim.add()", "kim.add()", "lee.add()", "lee.add()", "print(kim)", "print(lee)"]
 o += cell({"id": "c-x2", "lines": XC2, "n": 2, "out": ["[우리 문구] kim: 적립 2점, 8점 남음", "[우리 문구] lee: 적립 4점, 6점 남음"]}, 96, T, 900)
 RX, RW = 1040, 784
@@ -931,10 +930,10 @@ for i, (call, meth, plus, col, bg) in enumerate([("kim.add()", "Member.add", "+1
              + f'<div style="width:240px;flex:none;display:flex">' + chip(call, GRAY, "#F1F0EC") + '</div>' + arrow(60)
              + f'<div style="width:300px;flex:none;display:flex">' + chip(meth, col, bg) + '</div>'
              + p(f"font-size:32px;font-weight:900;color:{col}", e(plus)) + '</div>')
-o.append(tag(RX, T + 2 * obj_h(2) + 34 + 70, "print와 가게 이름은 둘 다 Member에서 물려받아요", K6, 5, lead=False, w=RW))
-W("x-card2", o, "앞 셀의 클래스로 일반 회원 kim과 VIP 회원 lee를 만들었어요. 둘 다 add를 두 번 호출했는데 kim은 2점, lee는 4점이에요. lee는 VipMember에서 재정의한 add를 쓰기 때문이에요. print는 두 회원 모두 Member의 __str__을 쓰고, 가게 이름과 목표도 Member의 클래스 변수를 읽어요. 호출하는 코드는 똑같이 add()이고, 몇 점을 적립할지는 회원의 클래스가 정해요." + REAL)
+o.append(tag(RX, T + 2 * obj_h(2) + 34 + 70, "두 회원 모두 Member의 __str__과 가게 이름을 써요", K6, 5, lead=False, w=RW))
+W("x-card2", o, "앞 셀의 클래스로 일반 회원 kim과 VIP 회원 lee를 만들었어요. 둘 다 add를 두 번 호출했는데 kim은 2점, lee는 4점이에요. lee에서는 VipMember에서 재정의한 add가 실행되기 때문이에요. 호출하는 코드는 add()로 같고, 어느 클래스로 만든 회원인지에 따라 적립하는 점수가 달라요. 출력할 때는 두 회원 모두 Member의 __str__이 실행되고, 가게 이름과 목표도 Member의 클래스 변수를 읽어요.")
 
-o = [sec("x-mini")] + head(EB6, "상품 목록 ①: 상품을 물려받아 묶음 상품 만들기", K6)
+o = [sec("x-mini")] + head(EB6, "상품 목록 ①: Product를 물려받는 묶음 상품 만들기", K6)
 CFS[0] = 28
 XM = ["class Product:", "    count = 0", "", "    def __init__(self, name, price):", "        self.name = name", "        self.price = price", "        Product.count = Product.count + 1", "", "    def __str__(self):", '        return f"{self.name} {self.price:,}원"', "", "class BundleProduct(Product):", "    def __init__(self, name, price, qty):", "        super().__init__(name, price)", "        self.qty = qty", "", "    def __str__(self):", '        return f"묶음 {self.name} {self.qty}개 {self.price * self.qty:,}원"']
 o += cell({"id": "c-x3", "lines": XM, "n": 3}, 96, XT, 1728)
@@ -946,9 +945,9 @@ for k, (i, n, kind, tags_) in enumerate([(6, 1, "mark", [(6, "만들 때마다 �
 o.append(lspot_off(4))
 o.append(p(f"position:absolute;left:201px;top:{XT + cell_h({'lines': XM}) + 14:.0f}px;font-size:24px;color:{GRAY}", "이 셀도 출력이 없어요"))
 CFS[0] = 30
-W("x-mini", o, "묶음 상품에는 한 개 가격과 묶음 개수가 있어요. 묶음 상품도 상품의 한 종류라서 Product를 물려받았어요. 자식 __init__은 super().__init__으로 이름과 가격을 저장하고, 개수만 직접 저장해요. 부모 __init__ 안에서 Product.count가 늘어나니까 묶음 상품을 만들어도 개수에 들어가요. __str__은 묶음 가격이 나오도록 재정의했어요. 이 셀도 클래스만 만들어서 출력이 없어요.")
+W("x-mini", o, "묶음 상품에는 이름과 한 개 가격에 더해 묶음 개수(qty)가 필요해요. 묶음 상품도 상품의 한 종류라서 Product를 물려받았어요. 자식 __init__에서는 super().__init__으로 이름과 가격을 저장하고, 개수만 직접 저장해요. 만든 상품을 세는 줄이 부모의 __init__에 있어서 묶음 상품을 만들어도 Product.count가 늘어나요. __str__은 묶음 가격이 나오도록 재정의했어요. 이 셀도 클래스만 만들기 때문에 출력이 없어요.")
 
-o = [sec("x-mini2")] + head(EB6, "상품 목록 ②: 섞어 담고 출력하고 세기", K6)
+o = [sec("x-mini2")] + head(EB6, "상품 목록 ②: 목록을 출력하고 묶음 상품만 고르기", K6)
 CFS[0] = 26
 XM2 = ['products = [Product("연필", 1000), BundleProduct("연필", 300, 5),', '            Product("지우개", 1200), BundleProduct("지우개", 400, 5)]', "for product in products:", "    print(product)",
        'print("만든 상품:", Product.count)', "print([product.name for product in products if isinstance(product, BundleProduct)])"]
@@ -960,23 +959,23 @@ y1, y2 = out_span(T, 6, 0, 4)
 o.append(bracket(OX - 4, y1, y2, GR, 1))
 o.append(tag(OX + 26, (y1 + y2) / 2, "상품마다 자기 클래스의 __str__ (14강)", GR, 1, lead=False))
 o.append(hl(96, T, 1728, 4, 1, "mark", 2))
-o.append(tag(OX, oy(T, 6, 4), "묶음 상품도 부모 __init__을 거쳐서 4개", BL, 2, ex=DELAY(300)))
+o.append(tag(OX, oy(T, 6, 4), "묶음 상품도 부모의 __init__에서 세어서 4개", BL, 2, ex=DELAY(300)))
 o.append(hl(96, T, 1728, 5, 1, "err", 3))
 o.append(tag(OX, oy(T, 6, 5), "isinstance와 컴프리헨션(12강)으로 묶음 상품만", RED, 3, ex=DELAY(300)))
 CFS[0] = 30
-o.append(caption("이 셀만 다시 실행하면 만든 상품이 8, 12로 늘어나요. 클래스 셀부터 실행해요.", 880, 4))
-W("x-mini2", o, "일반 상품과 묶음 상품을 섞어 리스트에 담았어요. for로 print하면 상품마다 자기 클래스의 __str__이 실행돼서 묶음 상품은 묶음 가격이 나와요. 만든 상품은 묶음 상품까지 4개예요. 묶음 상품도 super().__init__으로 부모의 __init__을 거쳤기 때문이에요. 마지막 줄은 12강의 컴프리헨션과 isinstance로 묶음 상품의 이름만 골랐어요. 이 셀만 한 번 더 실행하면 만든 상품이 8, 12로 계속 늘어요. 클래스의 count가 남아 있어서예요. 다시 4부터 보려면 클래스 셀부터 실행해요." + REAL)
+o.append(caption("이 셀만 다시 실행하면 만든 상품이 8, 12로 늘어나요. 클래스 셀부터 다시 실행하세요.", 880, 4))
+W("x-mini2", o, "일반 상품과 묶음 상품을 한 리스트에 담았어요. for로 하나씩 print하면 상품마다 자기 클래스의 __str__이 실행돼서 묶음 상품은 묶음 가격이 나와요. 묶음 상품도 super().__init__으로 부모의 __init__을 실행했기 때문에 만든 상품은 4개예요. 마지막 줄은 12강의 컴프리헨션과 isinstance로 묶음 상품의 이름만 골랐어요. 이 셀만 다시 실행하면 클래스에 남아 있는 count에 이어서 더하기 때문에 만든 상품이 8, 12로 계속 늘어나요. 다시 4가 나오게 하려면 클래스 셀부터 실행하세요.")
 
 # ---------- wrap up ----------
-o = [sec("trouble")] + head("정리", "막히면 오류의 마지막 줄을 봐요", RED)
+o = [sec("trouble")] + head("정리", "막히면 오류 메시지나 출력을 왼쪽에서 찾아요", RED)
 TR = [("AttributeError: 'Dog' object has no attribute 'name'", "자식 __init__에서 super().__init__을 호출하지 않았어요", "super().__init__(...)"),
       ("TypeError: ... takes 2 positional arguments but 3 were given", "super().__init__에 self를 넣었어요", "self 빼기"),
       ("TypeError: Dog.__init__() missing ... 'breed'", "자식 __init__에 넣을 인자가 모자라요", "인자 수 맞추기, 기본값"),
-      ("NameError: name 'Anmal' is not defined", "괄호 안 부모 이름 오타이거나 부모를 아직 안 만들었어요", "부모 셀 먼저 실행"),
+      ("NameError: name 'Anmal' is not defined", "부모 이름을 잘못 적었거나 부모 셀을 아직 실행하지 않았어요", "이름 확인, 부모 셀 실행"),
       ("객체 하나만 값이 달라요", "a.shop = 으로 바꿨어요", "Product.shop ="),
-      ("개수가 0에서 안 늘어요", "self.count로 셌어요", "Product.count"),
-      ("부모 메서드를 고쳤는데 자식은 그대로예요", "자식이 같은 이름으로 재정의했어요", "super().메서드()"),
-      ("부모 셀을 고쳐 실행했는데 그대로예요", "부모 셀만 다시 실행했어요. 자식은 고치기 전 부모를 물려받아요", "아래 셀도 차례로 실행")]
+      ("개수가 0에서 늘지 않아요", "self.count로 셌어요", "Product.count"),
+      ("부모 메서드를 고쳤는데 자식은 그대로예요", "자식 클래스에서 그 메서드를 재정의했어요", "super().메서드()"),
+      ("부모 셀을 고쳐 실행했는데 출력이 그대로예요", "부모 셀만 다시 실행해서 자식은 고치기 전 부모를 물려받고 있어요", "아래 셀도 차례로 실행")]
 o.append(f'<div{STAGGER(1, 90)} style="position:absolute;left:0;top:0;width:1920px;height:1080px">')
 for i, (q, a_, cmd) in enumerate(TR):
     o.append(f'<div style="position:absolute;left:96px;top:{T + i * 90}px;width:1728px;height:90px;display:flex;flex-direction:row;align-items:center;gap:28px;border-bottom:2px solid {LINE}">'
@@ -984,8 +983,8 @@ for i, (q, a_, cmd) in enumerate(TR):
              + '<div style="flex:1;display:flex;flex-direction:column;gap:2px">' + p(f"{'font-family:' + MONO + ';' if q.isascii() else ''}font-size:26px;font-weight:700;color:{INK};white-space:nowrap", e(q)) + p(f"font-size:24px;color:{SUB}", e(a_)) + '</div>'
              + p(f"{'font-family:' + MONO + ';font-size:24px;' if cmd.isascii() else 'font-size:25px;'}font-weight:700;line-height:1.4;color:{INK};background:#E6F4EC;padding:6px 18px;border-radius:12px;white-space:pre", e(cmd)) + '</div>')
 o.append('</div>')
-o.append(caption("헷갈리면 \"자식 클래스에서 먼저 찾고, 없으면 부모 클래스\" 순서로 찾아봐요.", 956, 2))
-W("trouble", o, "이번 강의에서 자주 만나는 문제를 모았어요. 1번부터 3번은 자식 __init__과 super에서 생겨요. 4번은 부모 클래스 이름을 틀렸거나 부모 클래스 셀을 아직 실행하지 않았을 때 나요. 5번과 6번은 오류 메시지가 없으니 출력된 값을 보고 찾아야 해요. 클래스 변수를 바꾸는 줄이 클래스 이름으로 시작하는지 확인하세요. 7번은 자식이 재정의한 메서드라서 부모를 고쳐도 바뀌지 않는 경우예요. super로 부모의 메서드를 호출하면 함께 바뀌어요. 8번은 부모 셀만 다시 실행했을 때예요. 자식 셀과 객체를 만드는 셀도 차례로 다시 실행해요.", ("trouble", "정리"))
+o.append(caption("어느 메서드가 실행되는지 헷갈리면 자식 클래스, 부모 클래스 순서로 찾아보세요.", 956, 2))
+W("trouble", o, "이번 강의에서 자주 만나는 문제를 모았어요. 1번부터 3번은 자식의 __init__을 잘못 적었거나 인자를 빠뜨렸을 때 나는 오류예요. 4번은 부모 클래스 이름을 잘못 적었거나 부모 셀을 아직 실행하지 않았을 때 나요. 5번부터 8번은 오류 메시지가 없으니 출력된 값을 보고 찾아야 해요. 5번과 6번이라면 클래스 변수를 바꾸는 줄이 클래스 이름으로 시작하는지 확인하세요. 7번은 자식 클래스에서 재정의한 메서드라서 부모를 고쳐도 바뀌지 않는 경우예요. 자식의 메서드에서 super()로 부모의 메서드를 호출하면 함께 바뀌어요. 8번은 부모 셀만 다시 실행했을 때 생기니, 자식 셀과 객체를 만드는 셀도 차례로 다시 실행하세요.", ("trouble", "정리"))
 
 o = [f'<section id="cheatsheet" data-transition="fade" style="background:#F6F5F1;color:{INK};font-family:{SANS};font-variant-ligatures:none;padding:96px;display:flex;flex-direction:column">',
      f'<h2 style="position:absolute;left:96px;top:80px;font-size:64px;font-weight:700;line-height:1.15;color:{INK}">한 장 요약</h2>']
@@ -998,15 +997,15 @@ for col, items in enumerate(CH):
                  + p(f"{'font-family:' + MONO + ';' if k.isascii() else ''}font-size:32px;font-weight:700;color:{c};white-space:pre", e(k))
                  + p(f"font-size:28px;color:{INK}", e(d)) + '</div>')
 o.append('</div>')
-o.append(p(f"position:absolute;left:96px;top:780px;width:1728px;font-size:36px;font-weight:700;line-height:1.4;color:{INK}", "객체마다 다르면 self.이름, 모두 같으면 클래스에 적어요. 한 종류면 상속해요.", at(2)))
+o.append(p(f"position:absolute;left:96px;top:780px;width:1728px;font-size:36px;font-weight:700;line-height:1.4;color:{INK}", "객체마다 다른 값은 self.이름으로, 모두 같은 값은 클래스에 적어요.", at(2)))
 o.append(p(f"position:absolute;left:96px;top:860px;width:1728px;font-size:30px;line-height:1.4;color:{SUB}", "다음 16강에서는 밖에서 바로 고치지 못하게 속성을 보호하는 캡슐화를 배워요.", at(2)))
-W("cheatsheet", o, "이번 강의의 내용을 한 장에 모았어요. 모두 같은 값은 클래스 변수로 적고, 바꿀 땐 클래스 이름으로 바꿔요. 자식 클래스는 괄호에 부모 클래스를 적어 물려받고, 속성을 추가할 땐 super().__init__을 먼저 호출해요. 같은 이름의 메서드를 다시 적으면 재정의되고, 부모의 메서드도 쓰고 싶으면 super()로 호출해요. 상속은 자식이 부모의 한 종류일 때만 써요. 다음 16강에서는 밖에서 속성을 바로 고치지 않고 메서드를 거쳐 바꾸게 하는 캡슐화를 배워요.")
+W("cheatsheet", o, "이번 강의의 내용을 한 장에 모았어요. 모든 객체에서 같은 값은 클래스 변수로 두고, 바꿀 때는 클래스 이름으로 바꿔요. 괄호에 부모 클래스를 적으면 메서드를 물려받고, 자식에 속성을 추가할 때는 super().__init__을 먼저 호출해요. 부모와 같은 이름의 메서드를 적으면 자식의 메서드가 실행되고, 부모의 메서드도 실행하려면 super()로 호출해요. 상속은 자식이 부모의 한 종류일 때만 써요. 다음 16강에서는 밖에서 속성을 바로 고치지 않고 메서드를 거쳐 바꾸게 하는 캡슐화를 배워요.")
 
 finish([(K1, "왜 필요한가", "복사해서 만든 Dog와 Cat, 함께 쓰는 값과 물려받는 클래스", "w-why", "w-big"),
         (K2, "클래스 변수", "클래스에 적은 값, 한 번에 바꾸기, 개수 세기, 두 변수 비교", "cv-basic", "cv-table"),
-        (K3, "상속", "Animal, Dog, Cat으로 물려받기, 추가, 재정의, super(), 눌러 보기", "in-pass", "in-lab"),
-        (K4, "복사와 상속 비교", "고칠 곳 한 군데, 한 종류일 때만", "cmp-copy", "cmp-when"),
+        (K3, "상속", "Animal, Dog, Cat으로 메서드 추가, 재정의, super() 익히기", "in-pass", "in-lab"),
+        (K4, "복사와 상속 비교", "고칠 곳 비교, 상속할지 정하는 기준", "cmp-copy", "cmp-when"),
         (K5, "오류와 함정", "super 빠짐, self 두 번, 인자 수, a.shop, self.count", "t-nosuper", "t-count"),
         (K6, "실습", "회원과 VIP 회원 적립, 상품과 묶음 상품 목록", "x-card", "x-mini2")],
-       "여섯 파트로 나눴어요. 1파트는 개와 고양이 클래스를 복사로 만들 때의 문제와 전체 그림이에요. 2파트는 모든 객체가 함께 쓰는 클래스 변수, 3파트는 이번 강의의 중심인 상속이에요. 상속은 Animal, Dog, Cat으로 봐요. 4파트는 복사와 상속을 비교하고 언제 상속하는지 정해요. 5파트는 자주 나는 오류, 6파트는 회원 적립과 상품 목록 실습이에요. 파트마다 새 커널에서 위에서부터 차례로 실행해요.",
+       "여섯 파트로 나눴어요. 1파트에서는 개와 고양이 클래스를 복사해서 만들 때의 문제와 전체 그림을 봐요. 2파트는 모든 객체가 함께 쓰는 클래스 변수, 3파트는 Animal, Dog, Cat으로 익히는 상속이에요. 4파트에서는 복사와 상속을 비교하고 언제 상속할지 정해요. 5파트에서는 자주 나는 오류를 고치고, 6파트에서는 회원 적립과 상품 목록을 만들어요. 파트마다 새 커널에서 위에서부터 차례로 실행해요.",
        "상속과 클래스 변수")

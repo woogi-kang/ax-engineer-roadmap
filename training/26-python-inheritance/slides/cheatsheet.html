@@ -10,7 +10,7 @@
 <div style="position:absolute;left:984px;top:468px;width:840px;height:128px;display:flex;flex-direction:column;justify-content:center;gap:8px;border-bottom:2px solid #E1DED6"><p style="font-family:'JetBrains Mono', 'Noto Sans KR', monospace;font-size:32px;font-weight:700;color:#A23B72;white-space:pre">isinstance(d, Animal)</p><p style="font-size:28px;color:#1D2330">그 클래스나 자식으로 만들었으면 True</p></div>
 <div style="position:absolute;left:984px;top:596px;width:840px;height:128px;display:flex;flex-direction:column;justify-content:center;gap:8px;border-bottom:2px solid #E1DED6"><p style="font-size:32px;font-weight:700;color:#A23B72;white-space:pre">~는 ~의 한 종류</p><p style="font-size:28px;color:#1D2330">상속할지 정하는 기준</p></div>
 </div>
-<p data-build-in="rise order 2" style="position:absolute;left:96px;top:780px;width:1728px;font-size:36px;font-weight:700;line-height:1.4;color:#1D2330">객체마다 다르면 self.이름, 모두 같으면 클래스에 적어요. 한 종류면 상속해요.</p>
+<p data-build-in="rise order 2" style="position:absolute;left:96px;top:780px;width:1728px;font-size:36px;font-weight:700;line-height:1.4;color:#1D2330">객체마다 다른 값은 self.이름으로, 모두 같은 값은 클래스에 적어요.</p>
 <p data-build-in="rise order 2" style="position:absolute;left:96px;top:860px;width:1728px;font-size:30px;line-height:1.4;color:#4A5262">다음 16강에서는 밖에서 바로 고치지 못하게 속성을 보호하는 캡슐화를 배워요.</p>
-<aside>이번 강의의 내용을 한 장에 모았어요. 모두 같은 값은 클래스 변수로 적고, 바꿀 땐 클래스 이름으로 바꿔요. 자식 클래스는 괄호에 부모 클래스를 적어 물려받고, 속성을 추가할 땐 super().__init__을 먼저 호출해요. 같은 이름의 메서드를 다시 적으면 재정의되고, 부모의 메서드도 쓰고 싶으면 super()로 호출해요. 상속은 자식이 부모의 한 종류일 때만 써요. 다음 16강에서는 밖에서 속성을 바로 고치지 않고 메서드를 거쳐 바꾸게 하는 캡슐화를 배워요.</aside>
+<aside>이번 강의의 내용을 한 장에 모았어요. 모든 객체에서 같은 값은 클래스 변수로 두고, 바꿀 때는 클래스 이름으로 바꿔요. 괄호에 부모 클래스를 적으면 메서드를 물려받고, 자식에 속성을 추가할 때는 super().__init__을 먼저 호출해요. 부모와 같은 이름의 메서드를 적으면 자식의 메서드가 실행되고, 부모의 메서드도 실행하려면 super()로 호출해요. 상속은 자식이 부모의 한 종류일 때만 써요. 다음 16강에서는 밖에서 속성을 바로 고치지 않고 메서드를 거쳐 바꾸게 하는 캡슐화를 배워요.</aside>
 </section>
